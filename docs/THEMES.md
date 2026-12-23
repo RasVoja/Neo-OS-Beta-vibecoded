@@ -345,7 +345,7 @@ Two optional looks over the same theme file (K7), both **[lite]** and never the 
 - **Brass Works** (B1 to B8, steampunk): brass, copper, walnut and green glass, valve and cog gadgets, a pressure-gauge progress bar, a gear busy pointer, gauge Meter and pocket-watch Clock, a brass Time Traveller, steam and spring effects. Inspired by: steampunk (K. W. Jeter, 1987), Jules Verne illustrations (1860s on), Babbage's Difference Engine (1822).
 - **Anarcho** (X1 to X8, red and black cyberpunk): black and signal red, stencil titles, a signal-line progress bar, short glitch and scanlines (with *Reduced flashing*), zine backdrops. Inspired by: the red and black flag of anarcho-syndicalism (Spain, 1930s), punk zines (1970s on), cyberpunk (*Neuromancer*, William Gibson, 1984).
 - Both put **Pass it on**, **the Library**, **Strongroom**, **Beehive** and **Station** up front; those work in every look too.
-- **New for every theme:** a theme file may carry skins for the system programs (Gramophone first, then Clock, Calculator, Meter, Neo DOS, Cabinet's toolbar) and **one visualisation of its own** for Gramophone ([RETROFUTURE.md](RETROFUTURE.md), section 5; [LOOK-AND-KIT.md](LOOK-AND-KIT.md), K32). Since 2 December 2026 every theme has its row: the whole theme kit and a table of skins and visualisations for all themes are in [THEME-KIT.md](THEME-KIT.md) (steps 425 to 427).
+- **New for every theme:** a theme file may carry skins for the system programs (Gramophone first, then Clock, Calculator, Meter, Neo DOS, Cabinet's toolbar) and **one visualisation of its own** for Gramophone ([RETROFUTURE.md](RETROFUTURE.md), section 5; [LOOK-AND-KIT.md](LOOK-AND-KIT.md), K32). Since 2 December 2026 every theme has its row: the whole theme kit and a table of skins and visualisations for all themes are in [THEME-KIT.md](THEME-KIT.md) (steps 1051 to 1053).
 
 ## Osternostalgie: the East European space-age look (added 30 November 2026)
 
@@ -401,7 +401,7 @@ A joking folk look in which everything is in Serbian Cyrillic: Čika Bre in a gu
 
 **Planned for the three console looks:** three more tabs in the same demo (Lilac Pad with the tilted floor, Turbo Black with the 8-bit and 16-bit switch, Night Cat with the keypad overlay) and a Hall page with the skin switcher; one video for both. Made with step 381, at a milestone. Now only the small preview [console-looks.svg](img/console-looks.svg).
 
-**Planned for Retrofuture:** two more tabs in the same demo (Brass Works with the pressure gauge and the steam puff, Anarcho with the glitch and the zine backdrop, both with Gramophone's skin and visualisation) and a video; both made with step 389, at a milestone.
+**Planned for Retrofuture:** two more tabs in the same demo (Brass Works with the pressure gauge and the steam puff, Anarcho with the glitch and the zine backdrop, both with Gramophone's skin and visualisation) and a video; both made with step 1047, at a milestone.
 
 **Planned for Osternostalgie:** one more tab in the same demo (the crayon desk, the plan bar, Neo DOS in KC mode, Robi and the Sputnik beep beep beep) and a short video, EN and SR apart; made with step 418, at a milestone. Now only the small preview [osternostalgie.svg](img/osternostalgie.svg).
 
@@ -436,7 +436,7 @@ Also planned together with the Neo BASIC demo ([NEO-BASIC.md](NEO-BASIC.md)): th
 | 379 | Arcade Hall skins: the skin file (apart from the theme file), the skin picker in Arcade, *Follow the shelf*, seven skins: Platinum, Gold Cabinet, Silver Remote (CDTV), Blue Disc (CD32), Lilac Pad, Turbo Black, Night Cat ([GAMES.md](GAMES.md)) |
 | 380 | Consoles in the whole system: console games known by their content (datatypes and the offline libretro database), the engine per console, controller profiles per console, the BIOS and firmware check, *Play in Arcade* from Cabinet, the *Consoles* shelf |
 | 381 | The three looks in the theme picker, the brand check in the theme and skin tools, help pages, the demo tabs and the video at the next milestone |
-| 382 to 389 | Brass Works (382), Anarcho (383), skins for system programs and one visualisation per theme (384), then Pass it on, the Library, Strongroom, Beehive and Station, Zine mode, eggs, picker, help and demo (385 to 389); details in [RETROFUTURE.md](RETROFUTURE.md) |
+| 1040 to 1047 | Brass Works (1040), Anarcho (1041), skins for system programs and one visualisation per theme (1042), then Pass it on, the Library, Strongroom, Beehive and Station, Zine mode, eggs, picker, help and demo (1043 to 1047); details in [RETROFUTURE.md](RETROFUTURE.md) |
 | 412 to 418 | Osternostalgie: the look (412), Neo DOS KC mode (413), the five-year plan bar and Sputnik (414), Planetarium, Laser show and the lens (415), the cassette-deck skin (416), Comrade Robi, Dijana the cosmonaut and the eggs (417), picker, tone check, help and demo (418); details in [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md) |
 | 580 to 586 | Yugonostalgia: the look (580), Neo DOS Galaksija mode (581), push-to-start pointer, self-management bar and relay baton (582), test card and record-label skin (583), the non-aligned centre snap and Dijana on the Adriatic (584), eggs (585), picker, languages, tone check, help and demo (586); details in [YUGONOSTALGIA.md](YUGONOSTALGIA.md) |
 
@@ -448,7 +448,7 @@ The nine more looks, steps 316 to 324: about **6 person-months** (Grey Office 0.
 
 The three console looks, Hall skins and console support, steps 376 to 381: about **6 person-months** (Lilac Pad 0.5; Turbo Black 0.75, two modes; Night Cat 0.75 with the keypad overlay; Hall skins 1.5; consoles in the whole system 2; picker, brand check, help and demo 0.5). They need steps 222 to 224 (Neo Kit and the theme file), the gamepad navigation of step 306 and the Arcade Hall, steps 292 to 297. No new programs.
 
-Retrofuture, steps 382 to 389: about **12 person-months** (the two looks 1.75, skins and visualisations 1.5, the rest is sharing, the Library, Strongroom, Beehive and Station; see [RETROFUTURE.md](RETROFUTURE.md)). No new programs.
+Retrofuture, steps 1040 to 1047: about **12 person-months** (the two looks 1.75, skins and visualisations 1.5, the rest is sharing, the Library, Strongroom, Beehive and Station; see [RETROFUTURE.md](RETROFUTURE.md)). No new programs.
 
 See also [LOOK-AND-KIT.md](LOOK-AND-KIT.md), [NEO-BASIC.md](NEO-BASIC.md), [CLASSIC-MAC.md](CLASSIC-MAC.md), [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md).
 

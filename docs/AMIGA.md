@@ -50,3 +50,5 @@ The API layer waits until Neo runs on Genode and seL4 (decision 0001), so that i
 - Scalos: [Wikipedia](https://en.wikipedia.org/wiki/Scalos), [SourceForge](https://sourceforge.net/projects/scalos/)
 - Janus-UAE: [SourceForge](https://sourceforge.net/projects/janus-uae/)
 - FS-UAE: [fs-uae.net](https://next.fs-uae.net/download/source)
+
+Steps (23 December 2026): A1 to A9 are steps **1003 to 1011** in 1.0 (A1 1003, A2 1004, A3 1005, A4 1006, A5 1007, A6 1008, A7 1009, A8 1010, A9 1011), [ROADMAP-1.0.md](ROADMAP-1.0.md). A10 and A11 keep their steps (128, 129, 490 to 494).

@@ -47,3 +47,5 @@ About 6 person-months on top of the planned work: Neo Plumber 2, union mounts an
 4. The homage items with the desktop (screen saver, `PLAN9`).
 
 See also [FEATURES.md](FEATURES.md), [AMIGA.md](AMIGA.md), [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md).
+
+Steps (23 December 2026): Chronos, *Back to yesterday* as `CHRONOS:` folders, is step **1017** in 1.0, [ROADMAP-1.0.md](ROADMAP-1.0.md).

@@ -272,3 +272,5 @@ Pouka: lični meniji u Office 2000 (Microsoft, 1999) pomerali su stavke bez pita
 Ukupno **5,5 č-m**, sve 1.1. Srpski ugao: prozor za pristanak i strana po programu na jednostavnom srpskom, latinica i ćirilica; porodica na jednom računaru (roditelji i deca) je prvi primer u Pomoći.
 
 Izvori za telefon: [Redmi Turbo 5 Max (GSMArena)](https://www.gsmarena.com/redmi_turbo_5_max-14453.php), [Syncthing-Fork (F-Droid)](https://f-droid.org/en/packages/com.github.catfriend1.syncthingfork), [KDE Connect za iPhone (App Store)](https://apps.apple.com/us/app/kde-connect/id1580245991).
+
+Koraci (23. decembar 2026): lični adapter za Neo asistenta (ideja za 1.2 u odeljku 16) je korak **1037** u 1.2, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).

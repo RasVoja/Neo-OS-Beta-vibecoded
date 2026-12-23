@@ -259,7 +259,7 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serb
 - **The Library [lite]:** a shelf in Reader with OPDS catalogues of open libraries in English and Serbian (The Anarchist Library, Project Gutenberg, Standard Ebooks, Wikisource, Internet Archive, Projekat Rastko); links only, offline only where the licence allows. Inspired by: OPDS (2010), Calibre (2006).
 - **Strongroom, Beehive, Station, Zine mode [lite]:** an encrypted folder with *Lock and blank* (VeraCrypt, 2013; Cryptomator, 2016); exchange over Bluetooth and Wi-Fi Direct with no internet (Briar, 2018; FireChat, 2014); a local community stream with a board (PirateBox, 2011; Icecast, 1999); an eight-page fold zine in Quill.
 - **Skins and one visualisation per theme [lite]:** a theme file can skin Gramophone, Clock, Calculator, Meter, Neo DOS and Cabinet's toolbar, and bring one visualisation (Steam Organ, Pirate Signal, Platinum Ball…). Inspired by: Winamp skins (1997), Sonique (1998), MilkDrop (2001).
-- **Theme kit for every theme [lite]** (added 2 December 2026): every theme can carry program skins, one Gramophone visualisation, progress bar, pointers, sounds, effects, backdrops, a screen saver, Dijana's costume and a boot line; mix and match in the picker; a table for all 27 themes. Slogans shown while the system starts, at no boot cost. Classic anarchist eggs (`BAKUNIN`, `MAKHNO`, `KROPOTKIN`, `PROUDHON`, `MALATESTA`, `GOLDMAN`, `ANARCHY`). Steps 425 to 427, [THEME-KIT.md](THEME-KIT.md).
+- **Theme kit for every theme [lite]** (added 2 December 2026): every theme can carry program skins, one Gramophone visualisation, progress bar, pointers, sounds, effects, backdrops, a screen saver, Dijana's costume and a boot line; mix and match in the picker; a table for all 27 themes. Slogans shown while the system starts, at no boot cost. Classic anarchist eggs (`BAKUNIN`, `MAKHNO`, `KROPOTKIN`, `PROUDHON`, `MALATESTA`, `GOLDMAN`, `ANARCHY`). Steps 1051 to 1053, [THEME-KIT.md](THEME-KIT.md).
 - **Limits:** no Anarchist Cookbook or weapon instructions, no Tor or dark web feature, nothing that helps break the law; both looks optional, never default. Coding steps 382 to 389, about 12 person-months.
 
 **Osternostalgie, the East European space-age look** (added 30 November 2026, low priority; details, tone and credits in [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md))
@@ -360,7 +360,7 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serb
 - **Restore without fuss:** open the file, see the date and a **preview** of how things should look (the Desk picture from the backup beside today's, and a list of what changes), confirm **twice** (the second names the date), and a **return ticket** undoes it in one click. Single files and one program's settings too; the Installer offers a Time Traveller file after a fresh install, and old settings are converted by their `ENV:` versions on upgrade.
 - **Time Traveller Rescue**, apart and only for emergencies: a partition image and GPT backup from the boot menu or the USB stick when the system cannot start, in a red frame with a double confirmation.
 - **First Aid [lite]** (steps 504 to 507): a 256 MB signed slot with Neo DOS and an automatic restore ladder after three failed starts (settings from the last good start, safe start, previous A/B system, restore from the ISO, network), every step also by hand; the partition image above and a local ISO copy only with an explanation and consent to the space ([RECOVERY.md](RECOVERY.md)).
-- **Intelligent Crunch [lite]** (steps 508 to 514): `crunch.library` with signed sublibraries (zstd, LZ4, LZMA2 + BCJ for programs, FLAC, JPEG XL lossless, Brotli, Shrinkler), transparent in the Neo FS and a user Crunch only where it pays; reads old Amiga crunched files ([CRUNCH.md](CRUNCH.md)). Inspired by: XPK (Amiga, early 1990s), Turbo Imploder and PowerPacker (Amiga, late 1980s), Stacker and DoubleSpace (MS-DOS, 1990 and 1993), zstd in Btrfs (Linux, 2017).
+- **Intelligent Crunch [lite]** (steps 508, 509 and 1054 to 1058): `crunch.library` with signed sublibraries (zstd, LZ4, LZMA2 + BCJ for programs, FLAC, JPEG XL lossless, Brotli, Shrinkler), transparent in the Neo FS and a user Crunch only where it pays; reads old Amiga crunched files ([CRUNCH.md](CRUNCH.md)). Inspired by: XPK (Amiga, early 1990s), Turbo Imploder and PowerPacker (Amiga, late 1980s), Stacker and DoubleSpace (MS-DOS, 1990 and 1993), zstd in Btrfs (Linux, 2017).
 - Inspired by: Amiga Backup Version 3 (AmigaOS 3.2, 2020s), BackUp by Onyxsoft (AmigaOS 2.04, 1990s), AMI-Back and Diavolo Backup (Amiga, 1990s), DiskPart and Amiga Guardian (Amiga, 2020s), Video Backup System (Amiga, 1990s), Time Machine (macOS 10.5, 2007); exact years to be checked ([BACKUP.md](BACKUP.md)).
 - Coding steps 361 to 365, about 10 person-months. No new programs: Keeper grows into Time Traveller.
 
@@ -420,6 +420,26 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serb
 - **Tuned for the newest chips [lite]:** profiles per chip for the newest Intel and AMD processors (x86-64 v2/v3/v4, AVX-512, AVX10, AMX only after a CPUID check) and Neo RTG profiles for the newest graphics cards (Arc B580 first). *Inspired by: x86-64 microarchitecture levels (2020), CachyOS (2021), Picasso96 (Amiga, 1996).*
 - Coding steps 626 to 634, about 17 person-months ([ROADMAP-1.0.md](ROADMAP-1.0.md)).
 
+
+### Owner's additions of 3 December 2026 and features that had no step (added 23 December 2026)
+
+From [ADDITIONS-REVIEW.md](ADDITIONS-REVIEW.md) and [ADDITIONS-MAPPING.md](ADDITIONS-MAPPING.md). Details and estimates: [ROADMAP-1.0.md](ROADMAP-1.0.md), steps 572 to 581, 439 and 1001 to 1058.
+
+- **Theme Central [lite]** (step 439): detailed settings for every look, with a small theme editor, an icon editor and a pixel editor.
+- **Per-program look [lite]** (573): each program's gadgets, fonts, colours and frames set by you in Theme Central, kept in `ENVARC:`. Inspired by MUI per-application settings (Stefan Stuntz, Amiga, 1993).
+- **Dot look and the light strip [lite]** (574): dot-matrix font, monochrome widgets, one red accent, a thin strip on the Bar for notifications and progress (keyboard LEDs optional). Inspired by Nothing Phone (1) Glyph Interface (Nothing, 2022).
+- **`VOODOO` egg [lite]** (575): a drawn *Neo 3D* splash in Neo DOS, *SLI: two Dijanas draw every other line*; no 3dfx art. Inspired by the 3dfx Voodoo splash (PC, 1996).
+- **Slogan of the day [lite]** (576): one of Neo's own lines in About, at boot and in a screen saver. Inspired by 1980s computer ads.
+- **Offline day and the Paper look [lite]** (577): one switch or a schedule turns off the network, notifications and feeds; alarms and calls from favourites stay; a calm, E Ink-friendly look. Inspired by Mudita Pure (2021).
+- **Time-zoom calendar [lite]** (578): one timeline zoomed from hour to year. Inspired by BALMUDA Phone Scheduler (2021).
+- **Energy page in Meter [lite]** (579): power draw, battery or UPS, an *Eco* profile. Inspired by Puma Phone (2010).
+- **Warp3D and MiniGL in the Amiga layer [lite]** (580): Amiga 3D calls mapped to OpenGL and Vulkan. Inspired by Warp3D (Haage & Partner, 1998).
+- **Neo Everywhere [lite, ARM untested]** (581): a profile for cheap ARM boards with an offline knowledge pack, updates from a USB stick, a data saver and language packs. Inspired by OLPC XO (2007), Kiwix (2007).
+- **Several monitors and video walls [lite]** (1001, 1002); **AmigaOS feature set** (1003 to 1011: AROS API layer, Shell, Zune, Wanderer, Directory Opus 5, Galileo, Scalos, FS-UAE, Janus-UAE); **Classic Mac** (1012 to 1014); **`.info` icons** (1015) and **disk animations** (1016) at the end of 1.0; **Chronos** snapshots (1017); **Open Translation by right-click** (1018); the **classic games pack and Crystal** (1019); the "millionaires" egg (1020, text waits for the owner).
+- **1.1:** user profiles kid, normal and pro (1021), the Kids' room profile (1022), Language, Application and Theme SDK (1023 to 1025), the full native office over LibreOfficeKit (1026), Pro editions on ArtCraft (1027), a bridge to a school server (1028).
+- **1.2:** live language switching (1029), Neo Studio, Cut and Broadcast (1030), Neo Revive (1031), ReactOS box (1032), Lite on phones (1033), export to Android and iOS (1034), Gecko and Chromium in Voyager (1035), the Steam menu entry (1036), a personal adapter for the Neo Assistant (1037).
+- **1.3 and later:** Warblade Neo once licensed (1038); Neo Retro i686 stays an idea (1039).
+- **New numbers, nothing else changed:** Retrofuture is now 1040 to 1047, Neo ASIO 1048 to 1050, the theme kit 1051 to 1053, Intelligent Crunch 508, 509 and 1054 to 1058. Next free step: 1059.
 
 ## 3b. Moved from Pro to Lite (27 November 2026)
 

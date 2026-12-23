@@ -104,7 +104,7 @@ Ovo je korak 1 redosleda ispod, zvučni drajver i zvučni server koji treba svem
 
 ## M9: skinovi i jedna vizuelizacija po temi (dodato 30. novembra 2026)
 
-Svaka tema sada može da da skin Gramofonu (i Satu, Kalkulatoru, Meraču, Neo DOS-u i traci alata Ormara) i **jednu svoju vizuelizaciju** za prikaz plejera i Koncertni režim, pored projectM preseta: Parne orgulje (Mesingana radionica), Piratski signal (Anarho), Platinasta loptica (Neo Srebro), Copper trake (Workbench), Pruge okvira (Spectrum) i druge. Gramofon dobija i **Stanicu**, lokalni strim za kućnu, školsku ili klupsku mrežu. Koraci 384 i 388; vidi [RETROFUTURE.sr.md](RETROFUTURE.sr.md), odeljci 4.5 i 5.
+Svaka tema sada može da da skin Gramofonu (i Satu, Kalkulatoru, Meraču, Neo DOS-u i traci alata Ormara) i **jednu svoju vizuelizaciju** za prikaz plejera i Koncertni režim, pored projectM preseta: Parne orgulje (Mesingana radionica), Piratski signal (Anarho), Platinasta loptica (Neo Srebro), Copper trake (Workbench), Pruge okvira (Spectrum) i druge. Gramofon dobija i **Stanicu**, lokalni strim za kućnu, školsku ili klupsku mrežu. Koraci 1042 i 1046; vidi [RETROFUTURE.sr.md](RETROFUTURE.sr.md), odeljci 4.5 i 5.
 
 ## M10: Talas (Wave), režim Uredi u Gramofonu (dodato 17. decembra 2026, korak 867)
 
@@ -188,7 +188,7 @@ U poređenju sa FL Studiom, Produkcija je bila jaka u retro i pametnom delu (tre
 
 ## Zvuk po nivou: SB16, AWE32, AWE64 / EAX / 5.1
 
-Zahtevi za zvuk koriste imena Sound Blaster kartica kao meru onoga što čujete: **Minimum** = nivo SB16 (16-bitni stereo, 44,1 kHz, softverski MIDI), **Optimalno** = nivo AWE32 (wavetable u stilu EMU8000, 32 glasa, SoundFontovi, reverb i chorus; AWE32 nije imao EAX), **Maksimum** = nivo AWE64 / EAX / 5.1 (64+ glasova, sobe u stilu EAX-a preko OpenAL Soft, 5.1/7.1, malo kašnjenje). Sve ide kroz Sonic Weapon na bilo kom savremenom čipu; ISA kartice se samo emuliraju u Arkadi (DOSBox, 86Box). Šta je svaka kartica zaista imala, i **izvorni ASIO** (ASIO 2 interfejs ugrađen u Sonic Weapon, koraci 420–422), su u [REQUIREMENTS.sr.md](REQUIREMENTS.sr.md#3-zvuk-šta-ovde-znače-imena-sound-blaster-kartica).
+Zahtevi za zvuk koriste imena Sound Blaster kartica kao meru onoga što čujete: **Minimum** = nivo SB16 (16-bitni stereo, 44,1 kHz, softverski MIDI), **Optimalno** = nivo AWE32 (wavetable u stilu EMU8000, 32 glasa, SoundFontovi, reverb i chorus; AWE32 nije imao EAX), **Maksimum** = nivo AWE64 / EAX / 5.1 (64+ glasova, sobe u stilu EAX-a preko OpenAL Soft, 5.1/7.1, malo kašnjenje). Sve ide kroz Sonic Weapon na bilo kom savremenom čipu; ISA kartice se samo emuliraju u Arkadi (DOSBox, 86Box). Šta je svaka kartica zaista imala, i **izvorni ASIO** (ASIO 2 interfejs ugrađen u Sonic Weapon, koraci 1048–1050), su u [REQUIREMENTS.sr.md](REQUIREMENTS.sr.md#3-zvuk-šta-ovde-znače-imena-sound-blaster-kartica).
 
 ## Otvorena pitanja
 

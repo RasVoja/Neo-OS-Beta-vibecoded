@@ -154,7 +154,7 @@ In order inside the group: what other parts need comes first (Plan 9 `p9fs` befo
 | 245 to 250 | Neo DOS: `#?`, `ASSIGN`, `ASK`, `MOUNT SSH:`, `PING` | AmigaDOS (1985), MorphOS (2000s) | 5 pm | planned |
 | 251 to 257 | Two web engines, FinalBurn Neo, pixel art mode, Gramophone Production, Lock a folder | FinalBurn Neo (2019), Deluxe Paint (1985) | 16 pm | planned |
 | 258 to 266, 268 to 269 | Neo BASIC, the language core ([NEO-BASIC.md](NEO-BASIC.md)). **All of Neo BASIC is in 1.0** (the owner, 18 December 2026: *"Move the full BASIC into 1.0"*): 510 to 518 are here too, and 815, 865 and 866 moved to 1.0 in their own tables | SuperBASIC (QL, 1984), Toolkit II (1986), NextBASIC (2017), BASIC 65 (2020), SymbOS (2006) | 19 pm | planned (259 and 261 first part coded) |
-| 510 to 518 (Neo BASIC) | Neo BASIC in the Hollywood style: objects, layers, transitions, events, modules, `MAKE APP` and the Neo BASIC Player, forms from a file, visual coding (blocks, flow, stage), DreamCatcher map to program and back, demo and the shooter test ([NEO-BASIC.md](NEO-BASIC.md) sections 9 to 11). The numbers overlap Intelligent Crunch steps 510 to 514 ([CRUNCH.md](CRUNCH.md)); they stay, marked *(Neo BASIC)*. Until now they were in no version; in 1.0 since 18 December 2026 | Hollywood (Airsoft Softwair, Amiga, 2002), Hollywood Designer (2004), AMOS and AMAL (Amiga, 1990), AmigaVision (1990), Scratch (2007), Blockly (2012), DRAKON (1986), FreeMind (2000) | 16 pm | planned for 1.0 |
+| 510 to 518 (Neo BASIC) | Neo BASIC in the Hollywood style: objects, layers, transitions, events, modules, `MAKE APP` and the Neo BASIC Player, forms from a file, visual coding (blocks, flow, stage), DreamCatcher map to program and back, demo and the shooter test ([NEO-BASIC.md](NEO-BASIC.md) sections 9 to 11). Intelligent Crunch used 510 to 514 too; since 23 December 2026 its steps are 1054 to 1058 ([CRUNCH.md](CRUNCH.md)), so these numbers belong to Neo BASIC alone. Until now they were in no version; in 1.0 since 18 December 2026 | Hollywood (Airsoft Softwair, Amiga, 2002), Hollywood Designer (2004), AMOS and AMAL (Amiga, 1990), AmigaVision (1990), Scratch (2007), Blockly (2012), DRAKON (1986), FreeMind (2000) | 16 pm | planned for 1.0 |
 | 270 to 273 | Modules checked before use, task groups | OS-9 (Microware, 1979) | 6 pm | planned |
 | 274 to 276, 281 to 284 | `NIL:`, `PIPE:`, `TCP:`, `SPEAK`, AutoTune, screen savers, news widget | AmigaDOS handlers (1985), AmRSS (Amiga), Amiga `SPEAK:` (1985) | 10 pm | planned |
 | 286 to 291 | Video: FFV1, proxies, AV1 on the Arc, *Convert to…* | Cinelerra (2002), DaVinci Resolve (2010s), MovieShop (Amiga, 1995) | 9 pm | planned |
@@ -169,9 +169,9 @@ In order inside the group: what other parts need comes first (Plan 9 `p9fs` befo
 | 768 to 773 | OS features from the whole MorphOS history (the owner, 16 December 2026): a lock screen with a password on Win+Shift+L (Win+L stays the look switch, the owner's choice; all adopted on 16 December 2026), pause a program (`FREEZE`, `THAW`), event scripts in `S:`, every text on screen can be copied, archives as folders in Cabinet Pro, `neo:` links ([MORPHOS.md](MORPHOS.md), M17 to M22) | MorphOS 2.0 to 3.4, Windows XP (2001), xadmaster (Amiga, 1998) | 5 pm | planned |
 | 776 to 777 | Neo DOS commands from MorphOS (`HASH`, `TIMEIT`, `NEWER`, `PATHPART`, `TEE`, `REQUESTSTRING`, `REQUESTCHOICE`, `WAITFOR`, `BATTERY`, `NETSTAT`, `QUOTE`) and a TLSF allocator in the Fortress ([MORPHOS.md](MORPHOS.md) D12 to D19, S1; [NEO-DOS.md](NEO-DOS.md)). **Coding order** of all MorphOS steps: 776, 765, 763, 769 in the next rounds; 771, 768, 773, 762, 770, 759 with group 2; 764, 772, 760, 761 with their programs; 777 with Genode ([MORPHOS.md](MORPHOS.md), *In the coding order*) | MorphOS 2.0 to 3.20, TLSF (2004) | 2 pm | planned |
 | 789 to 790 | **Leaner Prefs and menus** (the owner, 16 December 2026, adopted the same evening): **789** Prefs hubs: 8 tiles (Look, Sound, Network, Language and keyboard, Screen and power, Devices, User and profiles, Privacy and security), 3 to 5 easy choices per hub with a live preview, *More…* unfolds in place, **Advanced Prefs becomes a switch in the same window** (changes step 699), an *Undo* bar for 10 s, the Neo DOS equivalent in small type next to every setting, search with synonyms in both scripts and English; **790** the menu rule: one submenu level at most, at most 7 items, *Settings…* opens the right hub, deep links `PREFS look/theme`. "The menu chooses, the hub adjusts." ([TASK-3D.md](TASK-3D.md) section 1) | AmigaOS Prefs drawer (1985), MUI (1993), Mac OS X System Preferences (2001), Android Settings (2008), Windows 11 Settings (2021), KDE System Settings (2008) | 2 pm | planned |
-| no number yet | Several monitors and video walls | | 18 pm | planned |
-| no number yet | AmigaOS feature set (AROS layer, Zune, Wanderer, Directory Opus 5, FS-UAE) | AmigaOS (1985 to 1994), AROS (1995) | 106 pm | planned |
-| no number yet | Classic Mac look and software | System 7 (Apple, 1991), Lisa (1983) | 13 pm | planned |
+| 1001, 1002 | Several monitors and video walls | | 18 pm | planned |
+| 1003 to 1011 | AmigaOS feature set (AROS layer, Zune, Wanderer, Directory Opus 5, FS-UAE) | AmigaOS (1985 to 1994), AROS (1995) | 106 pm | planned |
+| 1012 to 1014 | Classic Mac look and software | System 7 (Apple, 1991), Lisa (1983) | 13 pm | planned |
 | 577 to 581 | Offline day and Paper look, time-zoom calendar, Energy page in Meter, Warp3D and MiniGL in the Amiga layer, Neo Everywhere ARM profile (untested until an ARM tester reports) ([ADDITIONS-REVIEW.md](ADDITIONS-REVIEW.md)) | Mudita Pure (2021), BALMUDA Phone (2021), Puma Phone (2010), Warp3D (Haage & Partner, 1998), OLPC XO (2007), Kiwix (2007), Endless OS (2016) | 10 pm | planned |
 
 ### 1.0: HP LaserJet printing (steps 708 to 711)
@@ -212,11 +212,11 @@ On the owner's wish (3 December 2026) these steps come **after everything else o
 | 609 to 610 | Sound sets for every theme, and animations that follow the music | AHI (Amiga, 1996), PipeWire (2017) | 2.5 pm | **can start: the audio driver's first slice (step 146) is in**, not in the plan for now |
 | 611 | Help SR and EN, demo tab, video at a milestone | | 0.3 pm | planned |
 | 612 | **Animated backdrops for the looks** (eye candy, the owner's wish of 3 December 2026): a slowly moving backdrop per look (Neo Silver's drifting light, ICE's QL scan, Roots' waving palm and record grooves, the Cyrillic look's Kolo), by GPU class (still on class 0 and on battery, the Calm profile moves little), a menu item and a pull-down entry; it comes **last, after the other steps**, by the owner's rule | Amiga Workbench backdrops (1985), Windows DreamScene (2007), KDE animated wallpapers (2008) | 1.5 pm | planned, at the end |
-| no number yet | **Icons with `.info` files** (the owner, 11 December 2026: at the end of 1.0): icon sets, a program's start settings kept in its icon (tool types), and those icons in the backup | Workbench `.info` icons and tool types (Amiga, 1985), MagicWB (1993), NewIcons (1997) | to be estimated | planned, at the end of 1.0 |
-| no number yet | **Disk animations and little fun touches** (the owner, 11 December 2026: at the end of 1.0): a drive lamp on each disk icon (green read, amber write), a disk row with MB/s in the Meter (from `IOSTAT`), flying papers while copying, a stick sliding onto the desk and fading out at `DISMOUNT`, a magnifier for `FSCHECK` and `SYSCHECK`; with Effects Full: an optional floppy click while writing (off by default), Dijana lying on a busy disk, flying embroidery in *Ја волим Србију* and a cassette in the Galaksija look. Off and *reduced motion*: only the lamp | Amiga drive LED and floppy sound (1985, 1987), DiskSpeed (Amiga, 1989), Mac Finder copy and eject (1984), Windows 95 flying papers (1995), Galaksija cassette (1983) | to be estimated | planned, at the end of 1.0 |
+| 1015 | **Icons with `.info` files** (the owner, 11 December 2026: at the end of 1.0): icon sets, a program's start settings kept in its icon (tool types), and those icons in the backup | Workbench `.info` icons and tool types (Amiga, 1985), MagicWB (1993), NewIcons (1997) | to be estimated | planned, at the end of 1.0 |
+| 1016 | **Disk animations and little fun touches** (the owner, 11 December 2026: at the end of 1.0): a drive lamp on each disk icon (green read, amber write), a disk row with MB/s in the Meter (from `IOSTAT`), flying papers while copying, a stick sliding onto the desk and fading out at `DISMOUNT`, a magnifier for `FSCHECK` and `SYSCHECK`; with Effects Full: an optional floppy click while writing (off by default), Dijana lying on a busy disk, flying embroidery in *Ја волим Србију* and a cassette in the Galaksija look. Off and *reduced motion*: only the lamp | Amiga drive LED and floppy sound (1985, 1987), DiskSpeed (Amiga, 1989), Mac Finder copy and eject (1984), Windows 95 flying papers (1995), Galaksija cassette (1983) | to be estimated | planned, at the end of 1.0 |
 | 616 | **Warm restart (kexec) and RAD: on the disk** (the owner, 10 December 2026): Neo restarts without the BIOS, so RAD: stays on PCs that clear memory (ECC); Restart (BIOS) in the Neo menu, `RESTART FULL`, a GRUB entry; RAD: to DH0:radkeep/ at shut down when DH0: is a disk | kexec (Linux, 2005), the Amiga's warm reset with RAD: (1988), Windows 8 fast startup (2012) | 0.6 pm | done in QEMU, PR of 10 December 2026; real PC: REAL-PC-TEST 4ai |
 | 615 | **Language button on the Bar** (the owner's S-154 test, 4 December 2026): the language gets its own one-click button (S·E, ENG, SRP, СРП) left of Dijana, the clock shows the date; also in the Neo menu, View and the right-click menu | language bar (Windows XP, 2001), input menu (Mac OS X, 2001) | 0.25 pm | done, PR of 4 December 2026 |
-| 613 | **Right-click menu, one for the whole system** (the owner, 3 December 2026: "enter them and code them, without fail"): a right click on the desk, a window, a file in Cabinet, a Bar button or a tile opens a small menu of what can be done there; programs and system services add their entries (Open, Info, Crunch, Mount, Convert to…, Translate); keyboard: the Menu key and Shift+F10. Steps 215, 290 and 510 hang their entries on it | Workbench's right mouse button menus (Amiga, 1985), the context menu (Windows 95, 1995), the Services menu (NeXTSTEP, 1989) | 2 pm | first part done (3 December 2026): the desk's menu, a window's menu, Menu key and Shift+F10; entries from Cabinet and programs (Open, Info, Crunch, Translate) come with them |
+| 613 | **Right-click menu, one for the whole system** (the owner, 3 December 2026: "enter them and code them, without fail"): a right click on the desk, a window, a file in Cabinet, a Bar button or a tile opens a small menu of what can be done there; programs and system services add their entries (Open, Info, Crunch, Mount, Convert to…, Translate); keyboard: the Menu key and Shift+F10. Steps 215, 290 and 1054 hang their entries on it | Workbench's right mouse button menus (Amiga, 1985), the context menu (Windows 95, 1995), the Services menu (NeXTSTEP, 1989) | 2 pm | first part done (3 December 2026): the desk's menu, a window's menu, Menu key and Shift+F10; entries from Cabinet and programs (Open, Info, Crunch, Translate) come with them |
 | 614 | **Menu bar at the top of the screen, Amiga and Mac style** (the owner, 3 December 2026): the front program's menus in one bar along the top (Neo, File, Edit, View, Window, Help), opened by a click or, Amiga style, by holding the right button; Dijana's corner on the left, the time and the language on the right in looks that want it; the pull-down rule of 3 December 2026 (every feature gets a pull-down entry) lands here; a setting keeps the Bar alone for those who prefer it | Workbench screen title bar menus (Amiga, 1985), the Macintosh menu bar (1984), GEM (Atari ST, 1985), BeOS Deskbar (1998) | 3 pm | first part done (3 December 2026): Neo, Window, View, Help at the top, click or right button held, the front window's name on the right, `SETENV menubar off`; programs' own menus (File, Edit) come when programs send them |
 | 617 to 619 | **More from MUI 4 and MUI 5 in Neo Kit** (the owner, 10 December 2026: "take everything possible and sensible"): edit in the list, tabs and ToolBar by drag, button sets and sort arrows (617); Lamp, link gadget, one About window (618); background work and one colour picker (619); [LOOK-AND-KIT.md](LOOK-AND-KIT.md) K33 to K40 | MUI 4 (MorphOS and AmigaOS 4, 2005 to 2015), MUI 5 (AmigaOS 3 and 4, 2016 to 2021), MorphOS 3.10 (2018) | 3.5 pm | planned, after steps 222 to 224 and 436 |
 | 620 to 623 | **Pick your resident in the Neo menu** (the owner, 10 December 2026: "all residents, with a choice in the menu"): 620 the resident picker (Neo menu › Resident and the pull-down Settings › Resident: Dijana, Mangalica piglet, Cat, Chimpanzee, none; kept in `ENV:resident`; the system logo follows the pick, step 624); 621 the **Mangalica piglet** (curly, sniffs files like truffles, rolls in the Bin, bristles on an error); 622 the **Cat** (sleeps on the Bar, chases the pointer, purrs when a job is done); 623 the **Chimpanzee** (carries tools, "fixes" things, for Neo DOS and the Toolbox). All drawn by us, same seven states as Dijana, own progress-bar touch (PB7), off with *Calm* and *Reduced motion* ([RESIDENTS.md](RESIDENTS.md)) | Clippy and the Office Assistants (Office 97, 1997), Neko (Mac, 1989), BonziBuddy (Windows, 1999, the opposite of what we want: no ads, no data), Tamagotchi (1996) | 3.5 pm | planned, not coded |
@@ -262,13 +262,13 @@ Serbian angle: the Wi-Fi box and the Bluetooth panel speak Serbian Latin and Cyr
 
 | Item | Earlier target |
 | --- | --- |
-| Live language switching of every open window | 1.5, 2.0 at the latest |
-| Neo Studio, Cut, Broadcast (P2), stream across several Neo computers at home | 1.5 |
-| Neo Revive for old x86 and ARM computers | 1.5 |
-| ReactOS box (experimental) | 2.0 |
-| Lite on phones (experimental) | 2.0 |
-| Export from Neo Studio to Android and iOS | 2.0 |
-| **Steam in the Linux box**, the user installs it on their own (the owner, 10 December 2026): Valve's licence does not allow us to ship Steam on the ISO, so a menu entry (Neo menu › Games › Get Steam, pull-down Arkada › Get Steam) only fetches Valve's own installer; games run through Proton; needs the GPU support of steps 333 to 336 and 634 first. *Inspired by: Valve Steam for Linux (2013), Proton (Valve, 2018).* | new, after step 634 |
+| Live language switching of every open window (step 1029) | 1.5, 2.0 at the latest |
+| Neo Studio, Cut, Broadcast (P2), stream across several Neo computers at home (step 1030) | 1.5 |
+| Neo Revive for old x86 and ARM computers (step 1031) | 1.5 |
+| ReactOS box (experimental, step 1032) | 2.0 |
+| Lite on phones (experimental, step 1033) | 2.0 |
+| Export from Neo Studio to Android and iOS (step 1034) | 2.0 |
+| **Steam in the Linux box** (menu entry: step 1036), the user installs it on their own (the owner, 10 December 2026): Valve's licence does not allow us to ship Steam on the ISO, so a menu entry (Neo menu › Games › Get Steam, pull-down Arkada › Get Steam) only fetches Valve's own installer; games run through Proton; needs the GPU support of steps 333 to 336 and 634 first. *Inspired by: Valve Steam for Linux (2013), Proton (Valve, 2018).* | new, after step 634 |
 | VR and mixed reality through OpenXR and Monado, steps 663 to 667 (the owner, 11 December 2026) | new |
 | Neo Assistant: an open model on your own computer for work and web search, steps 668 to 672 (the owner, 11 December 2026) | new |
 | Handwriting, touch-first desk, the residents' humour file and assembly where it is measured to help, steps 692 to 695 (the owner, 11 December 2026) | new |
@@ -284,8 +284,8 @@ Serbian angle: the Wi-Fi box and the Bluetooth panel speak Serbian Latin and Cyr
 - **Patches upstream as a standard way, 1.1, step 788** (the owner, 16 December 2026): what Neo add-ons (step 787) cannot do goes to the program's own project as a merge request with a test: GIMP (GNOME GitLab), Inkscape (GitLab), Kdenlive and MLT (KDE Invent); Serbian translations to the GNOME and KDE translation teams. A **fork only if upstream refuses**: a small public Neo branch with only the refused change and the reason, rebased on every upstream release. Accepted patches leave Neo with the next upstream release. The same way for every new upstream release (with step 732) and for **every FLOSS program Neo adds or extends later** (gThumb, the Open Games Pack, LibreOffice, step 750): a standard feature of the OS, shown in About (*Neo add-ons: 6, accepted upstream: 2*) and in the Treasury. About **2 pm**. Inspired by: Fedora "upstream first" (2008, to be checked); Debian DEP-3 (2009); ChromeOS upstream first for the kernel (2010s, to be checked); MorphOS and Haiku ports sending fixes back (2000s, to be checked). See [UPSTREAM.md](UPSTREAM.md).
 - **Games made at home in Neo**: 1.1, steps 566 to 571, about 24 pm. In 1.0 the Open Games Pack (strategy shelf, steps 560 to 565) runs unchanged in the Linux box; 1.1 ports it natively through SDL on Neo Kit ([GAMES.md](GAMES.md)).
 - **Version 1.3, Neo's own games** (the owner, 23 December 2026): indie-level games made in Neo BASIC and Rust with CC0 and free art restyled to the Neo look. Steps 924 to 940: game tools and the first batch, a puzzle (*Dijana's Trail*), a platformer (*Forest Bane*) and a shooter (*Sputnik 89*); steps 941 to 949 and 960 to 971: seven 2.5D and 3D engine demos that grow into full games, the games of [GAMES.md](GAMES.md) that had no version (Grandmaster, Cosmos Pinball, School Bell, Midnight Poker, Block 70, Uskoks, Potjera), five new games, and Orbit and Arena 22 as full games (inspired by Frontier: First Encounters and Trex Warrior: 22nd Century Gladiator); about 90.5 pm. The *Neo's own games* item of 1.1 without a step now lives there ([ROADMAP-1.3.md](ROADMAP-1.3.md)).
-- **Neo Retro i686** (32-bit PCs): only an idea.
-- **Browser in 1.2: three web engines, in this order** (the owner, 10 December 2026, revised the same evening). **WebKit first**, as the fastest; **Gecko second**, when a page does not show well; **Chromium third**, as the last fallback, kept as first choice only for the sites where it proves to show pages best (many sites today are made for Chrome). The default search engine is one **without AI answers** that looks like the search of old: **Mojeek** (its own index, no AI answers), with **DuckDuckGo NoAI** (`noai.duckduckgo.com`) as the quick choice in the same menu and a SearXNG server of your own as a further choice (the owner, 10 December 2026, Mojeek made the default). Google is not the default anywhere, in the DeGoogled spirit of the system. No step number yet and not in the 1.0 or 1.1 count; steps 251 to 257 are unchanged. Promo slogans: *End of Web Wars* and *Calm browsing, your rules* (Serbian *Mirno pregledanje, tvoja pravila*, the owner, 12 December 2026; promo only, not a step). Overview of the Browser in 1.0, 1.1 and 1.2: [BROWSER.md](BROWSER.md). Inspired by: Odyssey Web Browser (MorphOS, 2008), Microsoft Edge IE mode (2021), Mojeek (2004), DuckDuckGo NoAI (2025), /e/OS (2020).
+- **Neo Retro i686** (32-bit PCs): only an idea, step 1039 (version undecided).
+- **Browser in 1.2: three web engines, in this order** (Gecko and Chromium: step 1035) (the owner, 10 December 2026, revised the same evening). **WebKit first**, as the fastest; **Gecko second**, when a page does not show well; **Chromium third**, as the last fallback, kept as first choice only for the sites where it proves to show pages best (many sites today are made for Chrome). The default search engine is one **without AI answers** that looks like the search of old: **Mojeek** (its own index, no AI answers), with **DuckDuckGo NoAI** (`noai.duckduckgo.com`) as the quick choice in the same menu and a SearXNG server of your own as a further choice (the owner, 10 December 2026, Mojeek made the default). Google is not the default anywhere, in the DeGoogled spirit of the system. No step number yet and not in the 1.0 or 1.1 count; steps 251 to 257 are unchanged. Promo slogans: *End of Web Wars* and *Calm browsing, your rules* (Serbian *Mirno pregledanje, tvoja pravila*, the owner, 12 December 2026; promo only, not a step). Overview of the Browser in 1.0, 1.1 and 1.2: [BROWSER.md](BROWSER.md). Inspired by: Odyssey Web Browser (MorphOS, 2008), Microsoft Edge IE mode (2021), Mojeek (2004), DuckDuckGo NoAI (2025), /e/OS (2020).
 - **ARM (Raspberry Pi 5)**: the ARM branch has an untested, unfixed kernel panic; ARM bugs stay "untested, unfixed" until an ARM tester reports.
 
 ### Version 1.1: hardware support from 2000 to 2027 (steps 635 to 654)
@@ -693,6 +693,80 @@ The owner decided (17 December 2026): *"We need the first browser, now Voyager, 
 
 **Engines by version.** 1.0: WebKit first (894), a second engine per tab when a page fails (251, as already planned); 1.1 adds the NetSurf core only for Retro view (877), never as a fallback. 1.2: **WebKit, then Gecko, then Chromium**, unchanged. Step 894 uses the engine that was already first, so the 1.2 order does not change; any change of that order stays the owner's decision.
 
+### Versions 1.0 to 1.3: features that had no step, and four number clashes resolved (steps 1001 to 1058)
+
+The owner asked on 23 December 2026, after the check in [ADDITIONS-MAPPING.md](ADDITIONS-MAPPING.md): *"Add steps, update readme and other doc files."* Documentation only, nothing is coded. Every feature that the docs described but that had no step now has one. The BeOS ideas H5 and H8 to H11 ([BEOS-HAIKU.md](BEOS-HAIKU.md)) and the RISC OS ideas R4 and R7 ([RISC-OS.md](RISC-OS.md)) wait for the owner's choice and get no step yet. Amithlon and Umilator ([ADVANCED.md](ADVANCED.md)) are a design note, not a feature, so they get no step either. No new programs: every step grows a program Neo already has, and every new function gets its place in the start menu or a program's menu and an item in the pull-down menu.
+
+**1.0**
+
+| Step | What | Inspired by (platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 1001 | **Several monitors**: one desk across monitors with mixed resolution and scaling, windows remember their monitor, *Move to* and keys, the Bar on one or every monitor, monitor profiles, one window shown on another monitor ([MULTI-MONITOR.md](MULTI-MONITOR.md) 1 to 5, 7) | Amiga screens (1985), Xinerama (X11, 1998) | 10.5 pm | planned (was "no number yet") |
+| 1002 | **Video walls**: on one computer (bezel correction, layout page) and across several computers, plus Neo Kit hints for programs ([MULTI-MONITOR.md](MULTI-MONITOR.md) 6, 8) | | 7.5 pm | planned |
+| 1003 | **AmigaOS API layer** from AROS hosted on Neo (A1, [AMIGA.md](AMIGA.md)) | AROS (1995), AmigaOS (1985 to 1994) | 60 pm | planned (was "AmigaOS feature set, no number yet") |
+| 1004 | AROS Shell and `C:` commands behind Neo DOS (A2) | AmigaDOS (1985) | 8 pm | planned |
+| 1005 | MUI programs through Zune (A3) | MUI (Stefan Stuntz, Amiga, 1993), Zune (AROS) | 12 pm | planned |
+| 1006 | AROS Wanderer as an optional classic desk (A4) | Workbench (1985) | 10 pm | planned |
+| 1007 | Directory Opus 5 as a separate program (A5) | Directory Opus 5 (GPSoftware, Amiga, 1995) | 10 pm | planned |
+| 1008 | Galileo, evaluation only (A6) | Galileo (DOpus 5 fork) | 2 pm | planned |
+| 1009 | Scalos as a second classic desk (A7) | Scalos (Amiga, 1999) | 8 pm | planned |
+| 1010 | FS-UAE in Arcade (A8) | FS-UAE (2011), UAE (1995) | 6 pm | planned |
+| 1011 | Janus-UAE coherent mode (A9) | Janus-UAE | 10 pm | planned |
+| 1012 | **Classic Mac**: First Desk classic windows and controls (C1, [CLASSIC-MAC.md](CLASSIC-MAC.md)) | System 7 (Apple, 1991) | 6 pm | planned (was "no number yet") |
+| 1013 | Classic Mac software in Arcade: Basilisk II and SheepShaver (C2) | Basilisk II (1997), SheepShaver (1998) | 6 pm | planned |
+| 1014 | System 7 reimplementation, evaluation (C3) | | 1 pm | planned |
+| 1015 | **Icons with `.info` files**: icon sets, start settings in the icon (tool types), icons in the backup | Workbench `.info` (Amiga, 1985), MagicWB (1993), NewIcons (1997) | 2 pm (estimate) | planned, end of 1.0 |
+| 1016 | **Disk animations and small fun touches**: drive lamp, MB/s row in the Meter, flying papers, a stick sliding off at `DISMOUNT`; only the lamp with *reduced motion* | Amiga drive light (1985), Mac OS copy dialog (1984) | 1.5 pm (estimate) | planned, end of 1.0 |
+| 1017 | **Chronos**: snapshots, *Back to yesterday* opens a past day read-only as `CHRONOS:2026-11-27/` ([PLAN9.md](PLAN9.md)) | Plan 9 Venti and Fossil (Bell Labs, 2002) | in the base estimate | planned |
+| 1018 | **Open Translation by right-click**: *Translate to…* in Cabinet, Quill, Voyager, Reader and Letter, offline (LibreTranslate or Argos), never Google | LibreTranslate (2020), Argos Translate (2020) | 3 pm (estimate) | planned |
+| 1019 | **Classic games pack** (Solitaire, FreeCell, Hearts, Minesweeper) and the **Crystal** base game ([GAMES.md](GAMES.md)) | Windows classics (1990 to 1992), Columns (Sega, 1990) | 2 pm (estimate) | planned, first game to ship |
+| 1020 | **"Millionaires" easter egg** for the milestone, low priority, after the ISO; the text waits for the owner | Only Fools and Horses (BBC, 1981) | 0.1 pm | waits for the owner's text |
+
+**1.1**
+
+| Step | What | Inspired by | About | State |
+| --- | --- | --- | --- | --- |
+| 1021 | **User profiles**: kid, normal, pro; each with its own `ENV:` and documents; signature and mail only if ticked; sharing only through BBBS, chat or Hive with clear consent (their Brain is 895 to 897) | Amiga multi-user (MultiUser, 1990s), Mac OS 9 Multiple Users (1999) | 5 pm | planned |
+| 1022 | **Kids' room** as a profile: the smaller program set, what is locked, time and rest ([KIDS.md](KIDS.md)) | Kid Pix (1989) | 2 pm (estimate) | planned |
+| 1023 | **Language SDK**: catalogs, plural rules, a check tool, a new language in a day | Amiga `locale.library` and catalogs (1992) | 6 pm | planned |
+| 1024 | **Application SDK**: Neo Kit, `LIBS:` libraries, templates, docs from code | Amiga NDK (1985 onward), BeOS Be Book (1996) | 11 pm | planned |
+| 1025 | **Theme SDK**: theme file, theme check, skins, sounds and motion packed for sharing | Winamp skins (1997), Mac OS 8 Appearance (1997) | 6 pm | planned |
+| 1026 | **Full native office over LibreOfficeKit** (Quill DOCX and ODT stays step 766) | LibreOffice (2011), LibreOfficeKit (2015) | 92 pm | planned |
+| 1027 | **Pro editions on ArtCraft** (NeoFilm Pro and NeoPhoto Pro, the name still open) | ArtCraft | 9 pm | planned |
+| 1028 | **Bridge to a school server** (Moodle, Nextcloud): homework from home in SchoolDesk ([LEARNING.md](LEARNING.md)) | Moodle (2002), Nextcloud (2016) | 2 pm (estimate) | planned |
+
+**1.2** (if 1.2 passes about 250 pm, 1030, 1033 and 1034 move to 1.3 with their numbers, [ROADMAP-1.3.md](ROADMAP-1.3.md))
+
+| Step | What | Inspired by | About | State |
+| --- | --- | --- | --- | --- |
+| 1029 | **Live language switching** of every open window | AmigaOS 3.x locale prefs (1992) | 4 pm | planned |
+| 1030 | **Neo Studio, Cut, Broadcast** (P2) and streaming across several Neo computers at home | OBS (2012), NewTek Video Toaster (Amiga, 1990) | 30 pm | planned |
+| 1031 | **Neo Revive** for old x86 and ARM computers | Amithlon (2002), antiX (2007) | 7.5 pm | planned |
+| 1032 | **ReactOS box** (experimental) | ReactOS (1998) | 7.5 pm | planned |
+| 1033 | **Lite on phones** (experimental) | postmarketOS (2017) | 22.5 pm | planned |
+| 1034 | **Export from Neo Studio to Android and iOS** | Godot export (2014) | 15 pm | planned |
+| 1035 | **Gecko and Chromium next to WebKit** in Voyager, in that order | Lunascape, three engines (Windows, 2008) | 11.5 pm | planned |
+| 1036 | **Steam menu entry**: Neo menu › Games › Get Steam fetches Valve's own installer | Steam (Valve, 2003), Proton (2018) | 0.75 pm | planned |
+| 1037 | **Personal adapter for the Neo Assistant**: a small local adapter trained on your data, off by default, with *Export* and *Delete* ([BRAIN.md](BRAIN.md)) | LoRA (2021) | 2 pm (estimate) | planned |
+
+**1.3 and later**
+
+| Step | What | Inspired by | About | State |
+| --- | --- | --- | --- | --- |
+| 1038 | **Warblade Neo**, only once the licence exists ([GAMES.md](GAMES.md)) | Warblade (Edgar M. Vigdal, Amiga, 1990s) | 3 pm (estimate) | waits for the licence, 1.3 |
+| 1039 | **Neo Retro i686** for 32-bit PCs | | not estimated | idea, version undecided |
+
+**Four clashes resolved.** Two plans had used the same step numbers. The side already coded or referenced in the code keeps its number; the other side moves (the owner, 23 December 2026). School Bell was also named in 168 to 189 and as 960; it is 960 only.
+
+| Was | Now | What moved | Kept the old number |
+| --- | --- | --- | --- |
+| 382 to 389 | **1040 to 1047** | Retrofuture: Brass Works, Anarcho, skins and one visualisation, Pass it on, the Library in Reader, Strongroom, Beehive and Station, zine mode ([RETROFUTURE.md](RETROFUTURE.md)) | Roots 382 to 388 (coded in part) |
+| 420 to 422 | **1048 to 1050** | Neo ASIO, ASIO settings, WineASIO and VST 3 ([REQUIREMENTS.md](REQUIREMENTS.md)) | SysInfo `BENCH` 420 to 422 (coded) |
+| 425 to 427 | **1051 to 1053** | Theme kit T1 to T12, skins for every theme, the boot line ([THEME-KIT.md](THEME-KIT.md)) | Eye candy 425 to 427 (coded) |
+| 510 to 514 | **1054 to 1058** | Intelligent Crunch: user Crunch, going out uncompressed, EXE policy, `CRUNCH` and `UNCRUNCH`, JPEG XL and FLAC ([CRUNCH.md](CRUNCH.md)); 508 and 509 stay | Neo BASIC 510 to 518 |
+
+**Next free step number: 1059.**
+
 ## Graphical output for every option (check of 18 December 2026)
 
 The owner asked on 18 December 2026 to check that every option of 1.0, 1.1 and 1.2 gives a graphical output with a note on Neo DOS and Neo BASIC, and not Neo DOS alone. This is the result of going through this page and [FEATURES.md](FEATURES.md). No step was renumbered and no step was added; the graphical part listed here is done **inside** the step it belongs to.
@@ -781,6 +855,8 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **New sums (estimate):** 1.0 = about 5 542 + 21.5 = **about 5 563.5 pm**. 1.1 loses **4 pm** (865, 866): the table above (about 157.5 pm) does not change because 865 and 866 were not in it; all numbered 1.1 steps, with the additions under the table, drop from about 259 to **about 255 pm** (without 728). 1.2 loses **1.5 pm** (815): about 77.5 pm of numbered steps, **about 141.5 to 206.5 pm** in all. The percentages barely move. Other steps that only add Neo BASIC statements for their own feature (665 `XR`, 667, 791 `TASK`, 825 NeoGenie, 829 `GRAVITY`, 812 the compiler in the SDK, 747 the course) stay in their versions, under the rule *everything from DOS, GUI and BASIC*.
 
+**Added on 23 December 2026 (steps 1001 to 1039, features that had no step, and the clashes moved to 1040 to 1058):** most of these were already counted as rows with no number or in the column *Agreed items without a step*; now they have numbers. **1.0**: 1001 to 1014 replace the three "no number yet" rows of group 5 (monitors 18, AmigaOS set 106 net, Classic Mac 13; the AmigaOS steps add up to 126 pm, of which 20 pm overlap with Neo DOS, Cabinet Pro and Arcade); new to the 1.0 sum are 1015 (2), 1016 (1.5), 1018 (3), 1019 (2) and 1020 (0.1), together **8.6 pm**, so 1.0 is now about 5 563.5 + 8.6 = **about 5 572 pm** (1017 Chronos is in the base estimate). **1.1**: 1021 and 1023 to 1027 (about 129 pm) were in the column without a step and are now numbered; new are 1022 (2) and 1028 (2), **4 pm**; all numbered 1.1 steps with the additions under the table are now about 255 + 129 + 4 = **about 388 pm** (without 728). **1.2**: 1029 to 1036 (about 98.75 pm) were in the column without a step; new is 1037 (2 pm); with the parts counted in [ROADMAP-1.3.md](ROADMAP-1.3.md) (111.5 pm) 1.2 is now **about 212 pm**, under the 250 pm line of [ROADMAP-1.3.md](ROADMAP-1.3.md). **1.3**: 1038 Warblade Neo, 3 pm, only with the licence; 1039 Neo Retro i686 is not counted. The renumbered steps 1040 to 1058 change no sum. All numbers are estimates.
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.
@@ -828,7 +904,7 @@ Every inspiration that is in the plan, with the steps that use it. Years and aut
 | YAM, WookieChat | Amiga | 1995, 2000s | 198 to 202 | 5 |
 | MovieShop, VLab Motion | Amiga | 1995 | 286 to 291 | 5 |
 | CDTV, CD32 | Amiga | 1991, 1993 | 292 to 297, 310 to 315 | 4, 5 |
-| AmigaOS feature set (Zune, Wanderer, DOpus 5, FS-UAE) | Amiga | 1985 to 1994 | no number yet | 5 |
+| AmigaOS feature set (Zune, Wanderer, DOpus 5, FS-UAE) | Amiga | 1985 to 1994 | 1003 to 1011 | 5 |
 | Ambient, Grunch, Iris, ISO mount, Clips | MorphOS | 2000s, about 2012 | 215 to 221, 279 to 280, 304 | 3, 4, 5 |
 | p.OS, Amithlon, Amiga Anywhere | Amiga | 1990s, 2002, 2000s | 351 to 354 | 5 |
 | SuperBASIC, QDOS keys | Sinclair QL | 1984 | 258 to 266 | 5 |

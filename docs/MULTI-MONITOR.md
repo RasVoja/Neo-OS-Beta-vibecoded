@@ -111,3 +111,5 @@ Yardsticks: a Raspberry Pi 5 has two micro HDMI outputs (two 4K monitors at 60 H
 | Show one window elsewhere | presenter view inside PowerPoint or Impress, window sharing in call programs |
 
 See also [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md).
+
+Steps (23 December 2026): **1001** one desk across monitors (sections 1 to 5 and 7, about 10.5 pm) and **1002** video walls and the API hints (sections 6 and 8, about 7.5 pm), 1.0, [ROADMAP-1.0.md](ROADMAP-1.0.md).

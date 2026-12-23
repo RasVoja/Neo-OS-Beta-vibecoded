@@ -8,7 +8,7 @@
 
 | Šta | Prvo treba | Danas |
 | --- | --- | --- |
-| **Animacije** (koraci 600 do 608) | Neo Kit i datoteka teme (222 do 224), komplet tema (425 do 427), profili efekata ([EYE-CANDY.sr.md](EYE-CANDY.sr.md)) | Mogu da rade na framebufferu, GPU klasa 0, bez drajvera |
+| **Animacije** (koraci 600 do 608) | Neo Kit i datoteka teme (222 do 224), komplet tema (1051 do 1053), profili efekata ([EYE-CANDY.sr.md](EYE-CANDY.sr.md)) | Mogu da rade na framebufferu, GPU klasa 0, bez drajvera |
 | **Zvuci** (korak 609) | **Korak 146: audio drajver** (Intel HDA → ALSA → PipeWire, prvi deo Sonic Weapon-a) | **Lite nema audio drajver, i on sada nije u planu.** Korak 609 ostaje blokiran dok se ne uradi korak 146 |
 | **Animacije koje prate muziku** (korak 610) | Korak 146, jezgro Sonic Weapon-a (331), skinovi tema i vizualizacije (384, 441) | Blokirano, kao korak 609 |
 

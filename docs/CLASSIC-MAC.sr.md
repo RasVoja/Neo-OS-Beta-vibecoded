@@ -31,3 +31,5 @@ Iz toga slede dva pravila. **Ideje i ponašanje** iz njega uzimamo slobodno. **K
 
 - [Hackaday, 29. septembar 2025: Macintosh System 7 prenet na x86 uz pomoć jezičkog modela](https://hackaday.com/2025/09/29/macintosh-system-7-ported-to-x86-with-llm-help)
 - [OSS Insight: Kelsidavis/System7](https://ossinsight.io/analyze/Kelsidavis/System7)
+
+Koraci (23. decembar 2026): C1 **1012**, C2 **1013**, C3 **1014**, sve u 1.0, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).

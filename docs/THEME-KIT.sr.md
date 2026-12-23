@@ -2,7 +2,7 @@
 
 *U planu od 2. decembra 2026. Sve ovde je **[lite]**. English: [THEME-KIT.md](THEME-KIT.md).*
 
-**Zašto** (Vojin, 2. decembar 2026): „Skinovi su odlična ideja. Primeni na sve teme, kao i sve date ideje za prilagođavanje OS-a temi (vizuelizacije i sl.)” Zato skinovi programa i jedna vizuelizacija iz [RETROFUTURE.sr.md](RETROFUTURE.sr.md) (odeljak 5, korak 384) postaju deo **svake** teme, zajedno sa svim ostalim načinima na koje tema može da obuče sistem.
+**Zašto** (Vojin, 2. decembar 2026): „Skinovi su odlična ideja. Primeni na sve teme, kao i sve date ideje za prilagođavanje OS-a temi (vizuelizacije i sl.)” Zato skinovi programa i jedna vizuelizacija iz [RETROFUTURE.sr.md](RETROFUTURE.sr.md) (odeljak 5, korak 1042) postaju deo **svake** teme, zajedno sa svim ostalim načinima na koje tema može da obuče sistem.
 
 ## 1. Šta jedan fajl teme može da nosi (komplet)
 
@@ -75,10 +75,10 @@ Predlog vlasnika (2. decembar 2026): slogani se ispisuju dok se sistem diže.
 
 | Korak | Posao |
 | --- | --- |
-| 425 | Delovi kompleta T1 do T12 u fajlu teme, rezerve iz Neo Srebra, provera tema u alatima, *kombinuj po želji* u biraču tema |
-| 426 | Skinovi i jedna vizuelizacija za svaku temu iz tabele gore (na formatu skina iz koraka 384 i zajedničkim crtačima: stubići, čestice, linije, polja šejdera) |
-| 427 | Red pri paljenju na ekranu i u `BOOTLOG`-u, lista na oba jezika, podešavanje; uz posao na brzini pokretanja. **Prvi deo urađen kao koraci 445 i 446 (3. decembar 2026):** red na ekranu pri paljenju i u `BOOTLOG`-u, oba jezika, bira ga sat; podešavanje u Podešavanjima i sopstveni red teme (T11) dolaze sa Neo Kitom |
+| 1051 | Delovi kompleta T1 do T12 u fajlu teme, rezerve iz Neo Srebra, provera tema u alatima, *kombinuj po želji* u biraču tema |
+| 1052 | Skinovi i jedna vizuelizacija za svaku temu iz tabele gore (na formatu skina iz koraka 1042 i zajedničkim crtačima: stubići, čestice, linije, polja šejdera) |
+| 1053 | Red pri paljenju na ekranu i u `BOOTLOG`-u, lista na oba jezika, podešavanje; uz posao na brzini pokretanja. **Prvi deo urađen kao koraci 445 i 446 (3. decembar 2026):** red na ekranu pri paljenju i u `BOOTLOG`-u, oba jezika, bira ga sat; podešavanje u Podešavanjima i sopstveni red teme (T11) dolaze sa Neo Kitom |
 
-Oko **5,5 čovek-meseci**: format kompleta i birač 1, skinovi i vizuelizacije za još 24 teme 4 (zajednički crtači drže svaki mali), red pri paljenju 0,5. Potrebni su koraci 222 do 224 (Neo Kit i fajl teme) i 384. Bez novih programa.
+Oko **5,5 čovek-meseci**: format kompleta i birač 1, skinovi i vizuelizacije za još 24 teme 4 (zajednički crtači drže svaki mali), red pri paljenju 0,5. Potrebni su koraci 222 do 224 (Neo Kit i fajl teme) i 1042. Bez novih programa.
 
 Vidi i: [THEMES.sr.md](THEMES.sr.md), [RETROFUTURE.sr.md](RETROFUTURE.sr.md), [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), [MUSIC.sr.md](MUSIC.sr.md), [EASTER-EGGS.sr.md](EASTER-EGGS.sr.md).

@@ -259,7 +259,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska
 - **Biblioteka [lite]:** polica u Listaju sa OPDS katalozima otvorenih biblioteka na engleskom i srpskom (The Anarchist Library, Project Gutenberg, Standard Ebooks, Wikizvornik, Internet Archive, Projekat Rastko); samo veze, van mreže samo kad licenca dozvoljava. Inspirisano: OPDS (2010), Calibre (2006).
 - **Trezor, Košnica, Stanica, režim zina [lite]:** šifrovani folder sa *Zaključaj i zatamni* (VeraCrypt, 2013; Cryptomator, 2016); razmena preko Bluetooth-a i Wi-Fi Direct-a bez interneta (Briar, 2018; FireChat, 2014); lokalni strim za zajednicu sa tablom (PirateBox, 2011; Icecast, 1999); zin od osam strana u Peru.
 - **Skinovi i jedna vizuelizacija po temi [lite]:** fajl teme može da da skin Gramofonu, Satu, Kalkulatoru, Meraču, Neo DOS-u i traci alata Ormara, i jednu vizuelizaciju (Parne orgulje, Piratski signal, Platinasta loptica…). Inspirisano: Winamp skinovi (1997), Sonique (1998), MilkDrop (2001).
-- **Komplet teme za svaku temu [lite]** (dodato 2. decembra 2026): svaka tema može da nosi skinove programa, jednu vizuelizaciju Gramofona, traku napretka, pokazivače, zvuke, efekte, pozadine, čuvar ekrana, Dijanin kostim i red pri paljenju; kombinuj po želji u biraču; tabela za svih 27 tema. Slogani se ispisuju dok se sistem diže, bez troška vremena. Klasične anarhističke šale (`BAKUNIN`, `MAKHNO`, `KROPOTKIN`, `PROUDHON`, `MALATESTA`, `GOLDMAN`, `ANARCHY`). Koraci 425 do 427, [THEME-KIT.sr.md](THEME-KIT.sr.md).
+- **Komplet teme za svaku temu [lite]** (dodato 2. decembra 2026): svaka tema može da nosi skinove programa, jednu vizuelizaciju Gramofona, traku napretka, pokazivače, zvuke, efekte, pozadine, čuvar ekrana, Dijanin kostim i red pri paljenju; kombinuj po želji u biraču; tabela za svih 27 tema. Slogani se ispisuju dok se sistem diže, bez troška vremena. Klasične anarhističke šale (`BAKUNIN`, `MAKHNO`, `KROPOTKIN`, `PROUDHON`, `MALATESTA`, `GOLDMAN`, `ANARCHY`). Koraci 1051 do 1053, [THEME-KIT.sr.md](THEME-KIT.sr.md).
 - **Granice:** bez Anarchist Cookbook-a i uputstava za oružje, bez Tor-a ili dark weba kao mogućnosti, ništa što pomaže kršenju zakona; oba izgleda opciona, nikad podrazumevana. Koraci kodiranja 382 do 389, oko 12 čovek-meseci.
 
 **Osternostalgie, istočnoevropski izgled svemirskog doba** (dodato 30. novembra 2026, nizak prioritet; detalji, ton i zasluge u [OSTERNOSTALGIE.sr.md](OSTERNOSTALGIE.sr.md))
@@ -360,7 +360,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska
 - **Vraćanje bez velike pompe:** otvori fajl, vidi datum i **pregled** kako bi stanje trebalo da izgleda (slika Stola iz kopije pored današnje i spisak promena), potvrdi **dva puta** (druga potvrda imenuje datum), a **povratna karta** jednim klikom poništava vraćanje. I pojedinačni fajlovi i podešavanja jednog programa; Instaler posle nove instalacije nudi Vremeplov fajl, a stara podešavanja se pri nadogradnji prevode po svojim `ENV:` verzijama.
 - **Vremeplov Spas**, odvojen i samo za hitne slučajeve: slika particije i kopija GPT-a iz menija za pokretanje ili sa USB ključa kad sistem ne može da se pokrene, u crvenom okviru sa dvostrukom potvrdom.
 - **Prva pomoć [lite]** (koraci 504 do 507): potpisan slot od 256 MB sa Neo DOS-om i automatskom lestvicom obnove posle tri neuspela starta (podešavanja iz poslednjeg uspešnog starta, bezbedan start, prethodni A/B sistem, obnova iz ISO-a, mreža), svaki korak i ručno; slika particije iznad i lokalna kopija ISO-a samo uz objašnjenje i pristanak na zauzeće prostora ([RECOVERY.sr.md](RECOVERY.sr.md)).
-- **Intelligent Crunch [lite]** (koraci 508 do 514): `crunch.library` sa potpisanim podbibliotekama (zstd, LZ4, LZMA2 + BCJ za programe, FLAC, JPEG XL bez gubitka, Brotli, Shrinkler), transparentno u Neo FS-u i korisničko Crunchuj samo gde se isplati; čita stare Amiga crunchovane fajlove ([CRUNCH.sr.md](CRUNCH.sr.md)). Inspired by: XPK (Amiga, rane 90-e), Turbo Imploder i PowerPacker (Amiga, kraj 80-ih), Stacker i DoubleSpace (MS-DOS, 1990. i 1993.), zstd u Btrfs-u (Linux, 2017).
+- **Intelligent Crunch [lite]** (koraci 508, 509 i 1054 do 1058): `crunch.library` sa potpisanim podbibliotekama (zstd, LZ4, LZMA2 + BCJ za programe, FLAC, JPEG XL bez gubitka, Brotli, Shrinkler), transparentno u Neo FS-u i korisničko Crunchuj samo gde se isplati; čita stare Amiga crunchovane fajlove ([CRUNCH.sr.md](CRUNCH.sr.md)). Inspired by: XPK (Amiga, rane 90-e), Turbo Imploder i PowerPacker (Amiga, kraj 80-ih), Stacker i DoubleSpace (MS-DOS, 1990. i 1993.), zstd u Btrfs-u (Linux, 2017).
 - Inspirisano sa: Amiga Backup Version 3 (AmigaOS 3.2, 2020-e), BackUp (Onyxsoft, AmigaOS 2.04, 1990-e), AMI-Back i Diavolo Backup (Amiga, 1990-e), DiskPart i Amiga Guardian (Amiga, 2020-e), Video Backup System (Amiga, 1990-e), Time Machine (macOS 10.5, 2007); tačne godine za proveru ([BACKUP.sr.md](BACKUP.sr.md)).
 - Koraci kodiranja 361 do 365, oko 10 čovek-meseci. Bez novih programa: Čuvar raste u Vremeplov.
 
@@ -420,6 +420,26 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska
 - **Podešeno za najnovije čipove [lite]:** profili po čipu za najnovije Intel i AMD procesore (x86-64 v2/v3/v4, AVX-512, AVX10, AMX tek posle CPUID provere) i Neo RTG profili za najnovije grafičke kartice (prvo Arc B580). *Inspirisano: x86-64 nivoi mikroarhitekture (2020), CachyOS (2021), Picasso96 (Amiga, 1996).*
 - Koraci kodiranja 626 do 634, oko 17 čovek-meseci ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)).
 
+
+### Dodaci vlasnika od 3. decembra 2026 i funkcije koje nisu imale korak (dodato 23. decembra 2026)
+
+Iz [ADDITIONS-REVIEW.sr.md](ADDITIONS-REVIEW.sr.md) i [ADDITIONS-MAPPING.sr.md](ADDITIONS-MAPPING.sr.md). Detalji i procene: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 572 do 581, 439 i 1001 do 1058.
+
+- **Centrala tema [lite]** (korak 439): detaljna podešavanja svakog izgleda, sa malim uređivačem tema, uređivačem ikona i pikselskim uređivačem.
+- **Izgled po programu [lite]** (573): gedžeti, fontovi, boje i okviri svakog programa po tvom izboru u Centrali tema, čuvaju se u `ENVARC:`. Inspirisano MUI podešavanjima po programu (Stefan Stuntz, Amiga, 1993).
+- **Tačkasti izgled i svetlosna traka [lite]** (574): tačkasti font, jednobojni vidžeti, jedan crveni akcenat, tanka traka na Traci za obaveštenja i napredak (LED tastature po želji). Inspirisano Nothing Phone (1) Glyph Interface (Nothing, 2022).
+- **Uskršnje jaje `VOODOO` [lite]** (575): nacrtan *Neo 3D* uvodni ekran u Neo DOS-u, *SLI: dve Dijane crtaju svaki drugi red*; bez 3dfx grafike. Inspirisano 3dfx Voodoo uvodnim ekranom (PC, 1996).
+- **Slogan dana [lite]** (576): jedna Neova rečenica u O sistemu, pri paljenju i u čuvaru ekrana. Inspirisano reklamama za računare iz 1980-ih.
+- **Dan bez mreže i Papir izgled [lite]** (577): jedan prekidač ili raspored gasi mrežu, obaveštenja i vesti; alarmi i pozivi omiljenih ostaju; miran izgled pogodan za E Ink. Inspirisano Mudita Pure (2021).
+- **Kalendar sa zumom vremena [lite]** (578): jedna vremenska linija od sata do godine. Inspirisano BALMUDA Phone Scheduler (2021).
+- **Strana Energija u Meraču [lite]** (579): potrošnja struje, baterija ili UPS, profil *Eko*. Inspirisano Puma Phone (2010).
+- **Warp3D i MiniGL u Amiga sloju [lite]** (580): Amiga 3D pozivi prevedeni na OpenGL i Vulkan. Inspirisano Warp3D (Haage & Partner, 1998).
+- **Neo svuda (Neo Everywhere) [lite, ARM netestiran]** (581): profil za jeftine ARM ploče sa paketom znanja van mreže, nadogradnjama sa USB stika, štednjom podataka i jezičkim paketima. Inspirisano OLPC XO (2007), Kiwix (2007).
+- **Više monitora i video zidovi [lite]** (1001, 1002); **AmigaOS skup funkcija** (1003 do 1011: AROS API sloj, Shell, Zune, Wanderer, Directory Opus 5, Galileo, Scalos, FS-UAE, Janus-UAE); **Klasični Mac** (1012 do 1014); **`.info` ikone** (1015) i **animacije diskova** (1016) na kraju 1.0; **Chronos** snimci (1017); **Otvoreni prevodilac desnim klikom** (1018); **paket klasičnih igara i Kristal** (1019); jaje „milioneri” (1020, tekst čeka vlasnika).
+- **1.1:** profili korisnika dečji, običan i pro (1021), profil Dečja soba (1022), Language, Application i Theme SDK (1023 do 1025), pun nativni office nad LibreOfficeKit-om (1026), Pro izdanja na ArtCraft-u (1027), most ka školskom serveru (1028).
+- **1.2:** promena jezika uživo (1029), Neo Studio, Cut i Broadcast (1030), Neo Oživi (1031), ReactOS kutija (1032), Lite na telefonima (1033), izvoz za Android i iOS (1034), Gecko i Chromium u Putniku (1035), stavka za Steam (1036), lični adapter za Neo asistenta (1037).
+- **1.3 i kasnije:** Warblade Neo kad bude licence (1038); Neo Retro i686 ostaje ideja (1039).
+- **Novi brojevi, ništa drugo se ne menja:** Retrofutura je sada 1040 do 1047, Neo ASIO 1048 do 1050, komplet teme 1051 do 1053, Intelligent Crunch 508, 509 i 1054 do 1058. Sledeći slobodan korak: 1059.
 
 ## 3b. Prebačeno iz Pro u Lite (27. novembar 2026)
 

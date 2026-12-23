@@ -13,9 +13,9 @@ Humor je samoironičan i prijateljski, o svakodnevici, računarima i nama samima
 | Srpski ćirilični raspored tastature i provera fonta | 374 | **urađeno** (3. dec. 2026): raspored u Alt+Shift i na Traci, Neo DOS prikazuje UTF-8 tekst; bitmap font ima svih 30 slova (samo uspravno); OFL font sa `locl SRB` dolazi uz komplet teme |
 | Brza promena jezika kod sata, ćirilica kao izbor | 372 | na čekanju |
 | Dvojezični Neo DOS | 373 | na čekanju |
-| Komplet teme T1 do T12 (delovi svakog izgleda) | 425 do 427 | na čekanju |
+| Komplet teme T1 do T12 (delovi svakog izgleda) | 1051 do 1053 | na čekanju |
 
-Isto kao tekst: ovaj izgled čeka korak 374 (ćirilični raspored i font sa pravim srpskim oblicima slova), korake 372 i 373 (ćirilica kao izbor jezika i Neo DOS na dva jezika) i komplet teme iz koraka 425 do 427. Pre toga mogu da se pripreme samo crteži i tekst rečnika.
+Isto kao tekst: ovaj izgled čeka korak 374 (ćirilični raspored i font sa pravim srpskim oblicima slova), korake 372 i 373 (ćirilica kao izbor jezika i Neo DOS na dva jezika) i komplet teme iz koraka 1051 do 1053. Pre toga mogu da se pripreme samo crteži i tekst rečnika.
 
 **Font mora da bude srpski, ne samo ćirilični.** Srpski i makedonski pišu kurzivna *б, г, д, п, т* drugačije od ruskog, a i uspravno *б* se razlikuje. Izabrani OFL font mora da ima OpenType `locl` oblike za `SRB` i interfejs mora da ih traži, inače će svaki kurzivni naslov u ovom izgledu izgledati ruski. Korak 374 to proverava; ovaj izgled je prvi koji od toga zavisi.
 

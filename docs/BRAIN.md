@@ -272,3 +272,5 @@ Lesson taken: the personalised menus of Office 2000 (Microsoft, 1999) moved item
 Together **5.5 pm**, all 1.1. Serbian angle: the consent dialog and the per-program page in plain Serbian, Latin and Cyrillic; a family on one computer (parents and children) is the first example in Help.
 
 Phone sources: [Redmi Turbo 5 Max (GSMArena)](https://www.gsmarena.com/redmi_turbo_5_max-14453.php), [Syncthing-Fork (F-Droid)](https://f-droid.org/en/packages/com.github.catfriend1.syncthingfork), [KDE Connect for iPhone (App Store)](https://apps.apple.com/us/app/kde-connect/id1580245991).
+
+Steps (23 December 2026): the personal adapter for the Neo Assistant (the 1.2 idea in section 16) is step **1037** in 1.2, [ROADMAP-1.0.md](ROADMAP-1.0.md).

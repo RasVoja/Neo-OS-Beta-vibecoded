@@ -47,3 +47,5 @@ Oko 6 čovek-meseci povrh planiranog rada: Neo Razvodnik 2, unija montiranja i p
 4. Omaž uz desktop (čuvar ekrana, `PLAN9`).
 
 Vidi i [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md).
+
+Koraci (23. decembar 2026): Chronos, *Nazad na juče* kao `CHRONOS:` fascikle, je korak **1017** u 1.0, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).

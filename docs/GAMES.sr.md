@@ -236,3 +236,5 @@ Igre koriste ista pravila pomoći kao ostali programi ([HELP.sr.md](HELP.sr.md))
 ## Konceptni hardver (odvojeno)
 
 > Na konceptnim računarima (Neo 500, 2000, 4000 i ručni NeoPocket; konceptni hardver, nije potreban) svaka igra bi pokazivala i neki Neo čip ili FPGA jezgro, a Arkada bi dobila FPGA jezgra. Ništa od toga nije potrebno za Lite ([CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)).
+
+Koraci (23. decembar 2026): paket klasika (Pasijans, FreeCell, Srca, Minolovac) i osnovna igra Kristal su korak **1019** u 1.0; Warblade Neo je korak **1038**, 1.3, tek kad licenca postoji, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).

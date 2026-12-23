@@ -24,7 +24,7 @@ Ista pravila kao u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md): slike i zvuk samo iz 
 | Arena 22 | [TASK-3D.sr.md](TASK-3D.sr.md) | 803 | 1.2 | 3 č-m |
 | Orbita (svemirski demo na našem motoru) | [TASK-3D.sr.md](TASK-3D.sr.md) | 804 | 1.2 | 4 č-m |
 | Alati za igre i prva tura: Dijanin trag, Šumski Bane, Sputnik 89 | [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md) | 924 do 940 | 1.3 | 23,25 č-m |
-| Pasijans i Minolovac, Kristal (osnovna igra) | [GAMES.sr.md](GAMES.sr.md) | bez koraka | plan za Lite, pre 801 | ostaje kako je planirano |
+| Pasijans i Minolovac, Kristal (osnovna igra) | [GAMES.sr.md](GAMES.sr.md) | 1019 | 1.0, pre 801 | ostaje kako je planirano |
 
 ## 2. Igre već imenovane u GAMES.sr.md koje nemaju korak ni verziju
 
