@@ -716,6 +716,24 @@ The owner decided (17 December 2026): *"We need the first browser, now Voyager, 
 
 **Engines by version.** 1.0: WebKit first (894), a second engine per tab when a page fails (251, as already planned); 1.1 adds the NetSurf core only for Retro view (877), never as a fallback. 1.2: **WebKit, then Gecko, then Chromium**, unchanged. Step 894 uses the engine that was already first, so the 1.2 order does not change; any change of that order stays the owner's decision.
 
+### Versions 1.0, 1.1 and 1.3: NeoFilm Simple and NeoFilm Pro (steps 1092 to 1101)
+
+The owner decided (23 December 2026): *"One video program with levels, and in Settings the dark Elements-style editor on or off. Instead of Elements call it Simple. The pro mode NeoFilm Pro. Reserve steps."* Documentation only, nothing is coded ([VIDEO-SIMPLE-PROPOSAL.md](VIDEO-SIMPLE-PROPOSAL.md)). NeoFilm stays the one video program. In 1.0 it runs on **Shotcut** with the **Simple look** (dark, Premiere Elements 2023 as the reference) and the levels **Quick, Guided, Expert**; **Kdenlive** comes back in 1.3 as **NeoFilm Pro**, on the same MLT engine. VideoCraft stays the converter. What this changes in earlier steps: the Kdenlive part of 727 (about 0.3 pm) and the Kdenlive parts of 847 and 848 move to 1100; 286 to 291 stay (same FFmpeg and MLT, now under Shotcut); Easy mode 1081 and NeoFilm with DreamCatcher 1084 (PR #287) apply to Shotcut in 1.1.
+
+| Step | What | Menus and commands | Inspired by | About | Version |
+| --- | --- | --- | --- | --- | --- |
+| 1092 | **NeoFilm on Shotcut**: Flatpak in the Linux box, the dark *Editing Room* theme (Fusion Dark with the Neo palette and style sheet), Neo fonts and language, Win key shortcuts (none on Z or Y) | Start › Video › NeoFilm; pull-down NeoFilm › View; `FILM` | Premiere Elements (Adobe, Windows and macOS, 2004; 2023 as the reference); Shotcut (Meltytech, 2011) | 1.5 pm | 1.0 |
+| 1093 | **Simple look and the Quick level**: one switch *Settings › Video › Simple look*, on by default (dark theme, big buttons strip, large player; off = plain Shotcut look following the desk); level Quick with one video and one music track shown; the layout patch offered upstream | NeoFilm › View › Simple look, NeoFilm › View › Level; `FILM LOOK SIMPLE ON/OFF`, `FILM LEVEL QUICK`; `ENVARC:film/simple`, `ENVARC:film/level` per profile | Premiere Elements Quick view (Adobe, 2010s) | 2 pm | 1.0 |
+| 1094 | **Guided level** through the Neo Guide (neo-guide.library): the first 3 guides in 1.0 (cut the boring part, add a title, music under speech), 10 more in 1.1 (for the phone, Yugo VHS look and others) | NeoFilm › View › Level › Guided; `FILM LEVEL GUIDED` | Premiere Elements Guided Edits (Adobe, 2010s) | 1 pm in 1.0 + 1.5 pm in 1.1 | 1.0 and 1.1 |
+| 1095 | **Quick film** from an Album selection or a DreamCatcher board: writes an MLT project, music from Gramophone; joins 1084 | Album › Make a film; `FILM NEW FROM ALBUM` | Premiere Elements Instant Movie (Adobe, 2000s) | 1.5 pm | 1.1 |
+| 1096 | **Serbian title and slideshow pack**: Slava, Wedding, Graduation, School show, News in the style of the 1980s evening news, Latin and Cyrillic, *Yugo VHS* look | NeoFilm › Titles › Serbian | Premiere Elements Motion Titles (Adobe, 2020s); TV Belgrade news titles (1980s) | 1 pm | 1.0 |
+| 1097 | **Video engine per layer**: decoding and encoding (FFmpeg, VA-API, oneVPL, NVENC, V4L2), CPU or GPU 10-bit processing, OpenGL or Vulkan display; *Automatic* by default; one line on export (*Exporting on Intel Arc, AV1*) | Settings › Video › Engine; `FILM ENGINE` | Sonic Weapon (Neo, step 331); HandBrake encoder choice (2003) | 1 pm | 1.0 |
+| 1098 | **Smart helpers**, local and offline, off until turned on: Smart Trim, Smart Fix colour, Auto Reframe for phones, freeze frame with a title, collage, style filter | NeoFilm › Tools › Smart | Premiere Elements 2023 Artistic Effects, Smart Trim, Auto Reframe (Adobe) | 4 pm | 1.1 |
+| 1099 | **Open in NeoFilm Pro**: an OpenTimelineIO bridge Shotcut → Kdenlive, and back where it can | NeoFilm › File › Open in NeoFilm Pro; `FILM LEVEL PRO` | OpenTimelineIO (Pixar, 2017) | 2 pm | 1.3 |
+| 1100 | **NeoFilm Pro = Kdenlive**: the Kdenlive parts of 727, 847 and 848 move here; Neo dark theme for Kdenlive; multicam, masking, scene detection | Start › Video › NeoFilm (level Pro) | Kdenlive (KDE, 2002) | 3 pm (plus the moved Kdenlive work) | 1.3 |
+| 1101 | **Check in 1.3**, with 1091: keep Shotcut and Kdenlive, or one Neo Kit front end on MLT | — | — | 0.25 pm | 1.3 |
+| | **In all** | | | **1.0: 6.5 pm; 1.1: 7 pm; 1.3: 5.25 pm** | |
+
 ## Graphical output for every option (check of 18 December 2026)
 
 The owner asked on 18 December 2026 to check that every option of 1.0, 1.1 and 1.2 gives a graphical output with a note on Neo DOS and Neo BASIC, and not Neo DOS alone. This is the result of going through this page and [FEATURES.md](FEATURES.md). No step was renumbered and no step was added; the graphical part listed here is done **inside** the step it belongs to.
@@ -803,6 +821,8 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 | | **Moved into 1.0** | | | **21.5 pm** |
 
 **New sums (estimate):** 1.0 = about 5 542 + 21.5 = **about 5 563.5 pm**. 1.1 loses **4 pm** (865, 866): the table above (about 157.5 pm) does not change because 865 and 866 were not in it; all numbered 1.1 steps, with the additions under the table, drop from about 259 to **about 255 pm** (without 728). 1.2 loses **1.5 pm** (815): about 77.5 pm of numbered steps, **about 141.5 to 206.5 pm** in all. The percentages barely move. Other steps that only add Neo BASIC statements for their own feature (665 `XR`, 667, 791 `TASK`, 825 NeoGenie, 829 `GRAVITY`, 812 the compiler in the SDK, 747 the course) stay in their versions, under the rule *everything from DOS, GUI and BASIC*.
+
+**Added on 23 December 2026 (steps 1092 to 1101, NeoFilm Simple and NeoFilm Pro, [VIDEO-SIMPLE-PROPOSAL.md](VIDEO-SIMPLE-PROPOSAL.md)):** 1.0 grows by **about 6.2 pm** (1092, 1093, the 1.0 part of 1094, 1096, 1097: 6.5, minus about 0.3 pm of Kdenlive work in 727 that moves to 1.3), 1.1 by **7 pm** (the rest of 1094, 1095, 1098) and 1.3 by **about 5.25 pm** (1099 to 1101) plus the moved Kdenlive work. The table above does not include them yet.
 
 ## Inspirations → steps
 

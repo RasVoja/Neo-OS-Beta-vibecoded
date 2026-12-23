@@ -716,6 +716,24 @@ Vlasnik je odlučio (17. decembar 2026): *„Prvi pregledač, sada Voyager, nam 
 
 **Engine po verzijama.** 1.0: prvo WebKit (894), drugi engine po kartici kad strana ne radi (251, kako je već planirano); 1.1 dodaje jezgro NetSurf-a samo za Retro prikaz (877), nikad kao rezervu. 1.2: **WebKit, pa Gecko, pa Chromium**, bez promene. Korak 894 koristi engine koji je već bio prvi, pa se redosled za 1.2 ne menja; svaka promena tog redosleda ostaje vlasnikova odluka.
 
+### Verzije 1.0, 1.1 i 1.3: NeoFilm Jednostavno i NeoFilm Pro (koraci 1092 do 1101)
+
+Vlasnik je odlučio (23. decembra 2026): *„Jedan video program sa nivoima, a u Podešavanjima tamni editor u stilu Elements-a uključen ili isključen. Umesto Elements neka se zove Simple. Pro mod NeoFilm Pro. Rezerviši korake."* Samo dokumentacija, ništa nije kodirano ([VIDEO-SIMPLE-PROPOSAL.sr.md](VIDEO-SIMPLE-PROPOSAL.sr.md)). NeoFilm ostaje jedini video program. U 1.0 radi na **Shotcut-u** sa **Jednostavnim izgledom** (taman, Premiere Elements 2023 kao uzor) i nivoima **Brzo, Vođeno, Stručno**; **Kdenlive** se vraća u 1.3 kao **NeoFilm Pro**, na istom MLT motoru. VideoCraft ostaje konvertor. Šta se menja u ranijim koracima: Kdenlive deo koraka 727 (oko 0,3 č-m) i Kdenlive delovi koraka 847 i 848 prelaze u 1100; 286 do 291 ostaju (isti FFmpeg i MLT, sada ispod Shotcut-a); Lak režim 1081 i NeoFilm sa DreamCatcher-om 1084 (PR #287) u 1.1 važe za Shotcut.
+
+| Korak | Šta | Meniji i komande | Inspirisano | Oko | Verzija |
+| --- | --- | --- | --- | --- | --- |
+| 1092 | **NeoFilm na Shotcut-u**: Flatpak u Linux kutiji, tamna tema *Montažna sala* (Fusion Dark sa Neo paletom i stilskim listom), Neo fontovi i jezik, prečice sa Win tasterom (nijedna na Z ili Y) | Start › Video › NeoFilm; padajući NeoFilm › Prikaz; `FILM` | Premiere Elements (Adobe, Windows i macOS, 2004; 2023 kao uzor); Shotcut (Meltytech, 2011) | 1,5 č-m | 1.0 |
+| 1093 | **Jednostavan izgled i nivo Brzo**: jedan prekidač *Podešavanja › Video › Jednostavan izgled*, podrazumevano uključen (tamna tema, traka velikih dugmadi, veliki plejer; isključen = običan Shotcut izgled koji prati sto); nivo Brzo sa jednom video i jednom muzičkom linijom; zakrpa rasporeda ponuđena autorima | NeoFilm › Prikaz › Jednostavan izgled, NeoFilm › Prikaz › Nivo; `FILM LOOK SIMPLE ON/OFF`, `FILM LEVEL QUICK`; `ENVARC:film/simple`, `ENVARC:film/level` po profilu | Premiere Elements Quick view (Adobe, 2010-te) | 2 č-m | 1.0 |
+| 1094 | **Nivo Vođeno** kroz Neo Vodič (neo-guide.library): prva 3 vodiča u 1.0 (iseci dosadan deo, dodaj naslov, muzika ispod govora), još 10 u 1.1 (za telefon, Yugo VHS izgled i drugi) | NeoFilm › Prikaz › Nivo › Vođeno; `FILM LEVEL GUIDED` | Premiere Elements Guided Edits (Adobe, 2010-te) | 1 č-m u 1.0 + 1,5 č-m u 1.1 | 1.0 i 1.1 |
+| 1095 | **Brzi film** iz izbora u Albumu ili DreamCatcher table: piše MLT projekat, muzika iz Gramofona; spaja se sa 1084 | Album › Napravi film; `FILM NEW FROM ALBUM` | Premiere Elements Instant Movie (Adobe, 2000-te) | 1,5 č-m | 1.1 |
+| 1096 | **Srpski paket naslova i prezentacija**: Slava, Svadba, Matura, Školska priredba, Vesti u stilu večernjeg dnevnika iz 80-ih, latinica i ćirilica, izgled *Yugo VHS* | NeoFilm › Naslovi › Srpski | Premiere Elements Motion Titles (Adobe, 2020-te); naslovi Dnevnika TV Beograd (80-te) | 1 č-m | 1.0 |
+| 1097 | **Video motor po sloju**: dekodiranje i kodiranje (FFmpeg, VA-API, oneVPL, NVENC, V4L2), obrada CPU ili GPU 10-bit, prikaz OpenGL ili Vulkan; podrazumevano *Automatski*; jedan red pri izvozu (*Izvozim na Intel Arc, AV1*) | Podešavanja › Video › Motor; `FILM ENGINE` | Sonic Weapon (Neo, korak 331); izbor kodera u HandBrake-u (2003) | 1 č-m | 1.0 |
+| 1098 | **Pametni pomoćnici**, lokalni i offline, isključeni dok se ne uključe: Smart Trim, Smart Fix boje, Auto Reframe za telefone, zamrznut kadar sa naslovom, kolaž, filter stila | NeoFilm › Alati › Pametno | Premiere Elements 2023 Artistic Effects, Smart Trim, Auto Reframe (Adobe) | 4 č-m | 1.1 |
+| 1099 | **Otvori u NeoFilm Pro**: OpenTimelineIO most Shotcut → Kdenlive, i nazad gde može | NeoFilm › Fajl › Otvori u NeoFilm Pro; `FILM LEVEL PRO` | OpenTimelineIO (Pixar, 2017) | 2 č-m | 1.3 |
+| 1100 | **NeoFilm Pro = Kdenlive**: Kdenlive delovi koraka 727, 847 i 848 prelaze ovde; Neo tamna tema za Kdenlive; više kamera, maske, prepoznavanje scena | Start › Video › NeoFilm (nivo Pro) | Kdenlive (KDE, 2002) | 3 č-m (plus premešteni Kdenlive posao) | 1.3 |
+| 1101 | **Provera u 1.3**, uz 1091: zadržati Shotcut i Kdenlive, ili jedan Neo Kit prozor nad MLT-om | — | — | 0,25 č-m | 1.3 |
+| | **Ukupno** | | | **1.0: 6,5 č-m; 1.1: 7 č-m; 1.3: 5,25 č-m** | |
+
 ## Grafički izlaz za svaku opciju (provera od 18. decembra 2026)
 
 Vlasnik je 18. decembra 2026. tražio da se proveri da li svaka opcija iz 1.0, 1.1 i 1.2 daje grafički izlaz uz napomenu o Neo DOS-u i Neo BASIC-u, a ne samo Neo DOS. Ovo je rezultat prolaska kroz ovu stranu i [FEATURES.sr.md](FEATURES.sr.md). Nijedan korak nije prenumerisan i nijedan nije dodat; grafički deo naveden ovde radi se **unutar** koraka kome pripada.
@@ -803,6 +821,8 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 | | **Pomereno u 1.0** | | | **21,5 č-m** |
 
 **Novi zbirovi (procena):** 1.0 = oko 5 542 + 21,5 = **oko 5 563,5 č-m**. 1.1 gubi **4 č-m** (865, 866): tabela iznad (oko 157,5 č-m) se ne menja jer 865 i 866 nisu bili u njoj; svi koraci 1.1 sa brojem, sa dodacima ispod tabele, padaju sa oko 259 na **oko 255 č-m** (bez 728). 1.2 gubi **1,5 č-m** (815): oko 77,5 č-m koraka sa brojem, **oko 141,5 do 206,5 č-m** ukupno. Procenti se jedva pomeraju. Ostali koraci koji samo dodaju Neo BASIC naredbe uz svoju funkciju (665 `XR`, 667, 791 `TASK`, 825 NeoGenie, 829 `GRAVITY`, 812 kompajler u SDK-u, 747 kurs) ostaju u svojim verzijama, po pravilu *sve iz DOS-a, GUI-ja i BASIC-a*.
+
+**Dodato 23. decembra 2026. (koraci 1092 do 1101, NeoFilm Jednostavno i NeoFilm Pro, [VIDEO-SIMPLE-PROPOSAL.sr.md](VIDEO-SIMPLE-PROPOSAL.sr.md)):** 1.0 raste za **oko 6,2 č-m** (1092, 1093, deo koraka 1094 za 1.0, 1096, 1097: 6,5, minus oko 0,3 č-m Kdenlive posla u 727 koji prelazi u 1.3), 1.1 za **7 č-m** (ostatak 1094, 1095, 1098), a 1.3 za **oko 5,25 č-m** (1099 do 1101) plus premešteni Kdenlive posao. Tabela iznad ih još ne uključuje.
 
 ## Inspiracije → koraci
 

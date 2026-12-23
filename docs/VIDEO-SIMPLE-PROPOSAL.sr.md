@@ -1,6 +1,6 @@
 # NeoFilm Jednostavno (Simple): jednostavan, taman video editor koji raste u profesionalni
 
-[English](VIDEO-SIMPLE-PROPOSAL.md) · **Srpski** · Predlog od 23. decembra 2026 (radno ime *Video Elements*, vlasnik ga je istog dana preimenovao u **Simple / Jednostavno**). Samo dokumentacija, ništa nije kodirano. **Još nije usvojeno**; brojevi koraka ispod su privremeni (vidi odeljak 9)
+[English](VIDEO-SIMPLE-PROPOSAL.md) · **Srpski** · Predlog od 23. decembra 2026 (radno ime *Video Elements*, vlasnik ga je istog dana preimenovao u **Simple / Jednostavno**). Samo dokumentacija, ništa nije kodirano. **Usvojeno istog dana** (*„Rezerviši korake"*): koraci **1092 do 1101** u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)
 
 Vlasnik je pitao (23. decembra 2026): *„Više mi se sviđa izgled Adobe Premiere Elements-a, pa i jednostavniji izgled Shotcut-a, nego Kdenlive 2026 (ili profesionalni izgled DaVinci Resolve-a). I voleo bih tamnu temu za montažu. Da li je to moguće? Koliko posla, i da li je lakše preobući Shotcut nego Kdenlive u taj izgled i lakoću rada? Kako to utiče na mogućnosti korisnika i snagu editora koji nudimo? Uzmi Premiere Elements 2023 kao uzor za izgled i mogućnosti. Ili da to bude budući Video Elements editor u 1.3? Pošto Kdenlive još nije kodiran, a moćniji je i složeniji, možda da ga pomerimo u 1.3, a sada uradimo Shotcut sa Elements izgledom? Idealno jedan video program koji raste od Elements / Normalno do pro moda. Da li se video motor može menjati kao web motor ili audio sloj?"*
 
@@ -150,9 +150,9 @@ Dakle Neo može da ponudi **Podešavanja › Video › Motor** sa *Automatski* (
 
 **Predlog: da.** Shotcut sa Jednostavnim izgledom kao NeoFilm u 1.0, Kdenlive kao Pro mod NeoFilm-a u 1.3.
 
-## 9. Predloženi koraci (privremeni brojevi)
+## 9. Koraci (rezervisani 23. decembra 2026)
 
-Main se danas završava na koraku **1000**; otvoreni PR-ovi #284, #286 i #287 drže 1001 do 1091. Zato ovi brojevi počinju od **1092** i **konačni su tek kad se ti PR-ovi spoje** i kad vlasnik usvoji ovu stranu.
+Main se danas završava na koraku **1000**; otvoreni PR-ovi #284, #286 i #287 drže 1001 do 1091. Vlasnik je usvojio ovu stranu i rezervisao **1092 do 1101** 23. decembra 2026.
 
 | Korak (privremeno) | Šta | Verzija | Rad | Inspirisano |
 |---|---|---|---|---|

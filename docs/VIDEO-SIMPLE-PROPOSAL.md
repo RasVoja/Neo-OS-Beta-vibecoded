@@ -1,6 +1,6 @@
 # NeoFilm Simple: a simple, dark video editor that grows into a pro one
 
-**English** · [Srpski](VIDEO-SIMPLE-PROPOSAL.sr.md) · Proposal of 23 December 2026 (working name *Video Elements*, renamed **Simple** by the owner the same day). Docs only, nothing coded. **Not adopted yet**; the step numbers below are provisional (see section 9)
+**English** · [Srpski](VIDEO-SIMPLE-PROPOSAL.sr.md) · Proposal of 23 December 2026 (working name *Video Elements*, renamed **Simple** by the owner the same day). Docs only, nothing coded. **Adopted the same day** (*"Reserve steps"*): steps **1092 to 1101** in [ROADMAP-1.0.md](ROADMAP-1.0.md)
 
 The owner asked (23 December 2026): *"I prefer the Adobe Premiere Elements interface, and even the simpler Shotcut NLE look, much more than Kdenlive 2026 (or the DaVinci Resolve pro look). And I would love a dark-themed NLE. Is this possible? How much work, and is it easier to reskin Shotcut than Kdenlive to this look and ease of use? How does that affect the options for users and the power of the NLE we offer? Take Premiere Elements 2023 as the reference for look and abilities. Or make it a future Video Elements editor in 1.3? Since Kdenlive is not coded yet and is more powerful and more complex, maybe move it to 1.3 and do Shotcut with an Elements interface now? Ideally one video manager that grows from Elements / Normal into a pro mode. Can the video engine be switched like the web engine or the audio layer?"*
 
@@ -150,9 +150,9 @@ So Neo can offer **Settings › Video › Engine** with *Automatic* (default) an
 
 **Recommendation: yes.** Shotcut with the Simple look as NeoFilm in 1.0, Kdenlive as NeoFilm's Pro mode in 1.3.
 
-## 9. Proposed steps (provisional numbers)
+## 9. Steps (reserved on 23 December 2026)
 
-Main ends at step **1000** today; open PRs #284, #286 and #287 hold 1001 to 1091. So these numbers start at **1092** and are **final only after those PRs are merged** and the owner adopts this page.
+Main ends at step **1000** today; open PRs #284, #286 and #287 hold 1001 to 1091. The owner adopted this page and reserved **1092 to 1101** on 23 December 2026.
 
 | Step (provisional) | What | Version | Work | Inspired by |
 |---|---|---|---|---|
