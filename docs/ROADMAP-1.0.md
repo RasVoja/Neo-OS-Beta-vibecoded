@@ -778,25 +778,25 @@ The owner asked (23 December 2026): *"user additions to the menus are not a bad 
 | 959 | Focus mode in programs (Win+Shift+F) | 1.3 | 1 pm |
 | | **New on 23 December 2026** | | **1.0: 0.75 pm, 1.2: 3.25 pm, 1.3: 8 pm** |
 
-### Versions 1.0 to 1.3: lessons from Amiga Enforcer and Mungwall for the developer tools (steps 1102 to 1113)
+### Versions 1.0 to 1.3: lessons from Amiga Enforcer and Mungwall for the developer tools (steps 1173 to 1184)
 
 The owner asked (23 December 2026): *"Developer Tools: What can we learn from Amiga Enforcer?"* and adopted the proposal the same day (*"Ugradi i zatvori"*). Docs only, nothing coded. Details, licences and sources: [ENFORCER.md](ENFORCER.md). Everything goes into programs Neo already has (Grim Reaper, Tester's desk, Neo DOS, Help, SDK, test box, Domar); Serbian names are the default on a Serbian desk, the English ones stay as aliases.
 
 | Step | What | Inspired by (source, platform, year) | About | Version |
 | --- | --- | --- | --- | --- |
-| 1102 | **Enforcer mode** (`ENFORCER`, SR `ČUVAR`): a bad access becomes a *hit* with a full report; for testers and developers the program can go on so all hits are collected; options `QUIET`, `TINY`, `SMALL`, `STACKLINES`, `DATESTAMP`, `DEADLY`. Grim Reaper › Details; Settings › For developers | Enforcer V37 (Michael Sinz, Amiga, 1992 to 2001) | 1.5 pm | 1.0 |
-| 1103 | **Mungwall for the kernel heap** (`MUNGWALL`, SR `BEDEM`): walls around every block, fill patterns (`$ABADCAFE`, `$DEADF00D`, `$DEADBEEF`, plus `$BEDABEDA`), wrong-size and double frees reported; GRUB *Neo (debug)* entry | Mungwall (Ewout Walraven, Amiga, 1993); AROS `mungwall` (to be checked) | 1.5 pm | 1.0 |
-| 1104 | **Prekršilac / LawBreaker**: `crash` grows into a test with four known hits and one Guru; a standard REAL-PC-TEST item. Tester's desk › Test the guard | LawBreaker (Michael Sinz, Amiga, 1992 to 2001) | 0.5 pm | 1.0 |
-| 1105 | **SegTracker and FindHit for Neo** (`FINDHIT`, SR `NAĐI`): any address becomes program or library + function + file and line; one resolver `neo-debug.library` for Grim Reaper (491), `BUGREPORT` (813) and the SDK | SegTracker, FindHit (Michael Sinz, Amiga, 1992 to 2001) | 2 pm | 1.0 |
-| 1106 | **Where hits go**: serial, `RAM:hits.log`, `DH0:`, one note on the Bar, a Caps Lock blink; the same hit counts once | Enforcer output options (Amiga, 1992 to 2001) | 0.5 pm | 1.0 |
-| 1107 | **Hits on the Tester's desk**: *Hits this session* and *Heap walls* lines, hit log in `TESTER REPORT` and `BUGREPORT`; zero hits is a pass rule | Enforcer reports from beta testers (Amiga, 1990s, to be checked) | 0.5 pm | 1.0 |
-| 1108 | **Mungwall for programs**: per program in `neo_rt` and `LIBS:`, `TASK`, `WAIT`, `NAMETAG`; Domar › Programs › Watch memory | Mungwall options (Amiga, 1993); Wipeout (Olaf Barthel, Amiga, to be checked) | 2 pm | 1.1 |
-| 1109 | **MungList and LeakWatch**: who owns which memory, before and after a program; Control panel › Memory; feeds 781 | MungList (Amiga, 1993); AROS LeakWatch (to be checked) | 1.5 pm | 1.1 |
-| 1110 | **MMU map** (`MMU`, SR `MAPA`): one line per range of a program's address space, in the System map (779) | MMU tool (Michael Sinz, Amiga, V37.62) | 1 pm | 1.1 |
-| 1111 | **SDK and test box with the guards on**: `neo-sdk run --guard`, `neo-sdk test` with Miri and AddressSanitizer, a CI job that boots QEMU, runs Prekršilac and fails on unexpected hits | Amiga Mail I-47 (Carolyn Scheppner, to be checked); Miri, AddressSanitizer (to be checked) | 2 pm | 1.2 |
-| 1112 | **Bug report with the hit inside**: 813 adds the last hits with file and line, deduped and filtered for privacy, label *memory* | Enforcer logs to developers (Amiga, 1990s, to be checked); Ubuntu Apport (Linux, 2007) | 1 pm | 1.2 |
-| 1113 | **Watchpoints and replay** in the Neo debugger (x86 debug registers, ARM untested), record and replay of one program, KASAN for the Linux driver domain | Intel 80386 debug registers (1985), rr (Mozilla, 2014), KASAN (Linux, 2015), all to be checked | 3 pm | 1.3 |
-| | **Steps 1102 to 1113** | | **17 pm**: 1.0 6.5, 1.1 4.5, 1.2 3, 1.3 3 | |
+| 1173 | **Enforcer mode** (`ČUVAR`, English alias `ENFORCER`): a bad access becomes a *hit* with a full report; for testers and developers the program can go on so all hits are collected; options `QUIET`, `TINY`, `SMALL`, `STACKLINES`, `DATESTAMP`, `DEADLY`. Grim Reaper › Details; Settings › For developers | Enforcer V37 (Michael Sinz, Amiga, 1992 to 2001) | 1.5 pm | 1.0 |
+| 1174 | **Mungwall for the kernel heap** (`BEDEM`, English alias `MUNGWALL`): walls around every block, fill patterns (`$ABADCAFE`, `$DEADF00D`, `$DEADBEEF`, plus `$BEDABEDA`), wrong-size and double frees reported; GRUB *Neo (debug)* entry | Mungwall (Ewout Walraven, Amiga, 1993); AROS `mungwall` (to be checked) | 1.5 pm | 1.0 |
+| 1175 | **Prekršilac** (English alias LawBreaker): `crash` grows into a test with four known hits and one Guru; a standard REAL-PC-TEST item. Tester's desk › Test the guard | LawBreaker (Michael Sinz, Amiga, 1992 to 2001) | 0.5 pm | 1.0 |
+| 1176 | **SegTracker and FindHit for Neo** (`NAĐI`, English alias `FINDHIT`): any address becomes program or library + function + file and line; one resolver `neo-debug.library` for Grim Reaper (491), `BUGREPORT` (813) and the SDK | SegTracker, FindHit (Michael Sinz, Amiga, 1992 to 2001) | 2 pm | 1.0 |
+| 1177 | **Where hits go**: serial, `RAM:hits.log`, `DH0:`, one note on the Bar, a Caps Lock blink; the same hit counts once | Enforcer output options (Amiga, 1992 to 2001) | 0.5 pm | 1.0 |
+| 1178 | **Hits on the Tester's desk**: *Hits this session* and *Heap walls* lines, hit log in `TESTER REPORT` and `BUGREPORT`; zero hits is a pass rule | Enforcer reports from beta testers (Amiga, 1990s, to be checked) | 0.5 pm | 1.0 |
+| 1179 | **Mungwall for programs**: per program in `neo_rt` and `LIBS:`, `TASK`, `WAIT`, `NAMETAG`; Domar › Programs › Watch memory | Mungwall options (Amiga, 1993); Wipeout (Olaf Barthel, Amiga, to be checked) | 2 pm | 1.1 |
+| 1180 | **MungList and LeakWatch**: who owns which memory, before and after a program; Control panel › Memory; feeds 781 | MungList (Amiga, 1993); AROS LeakWatch (to be checked) | 1.5 pm | 1.1 |
+| 1181 | **MMU map** (`MAPA`, English alias `MMU`): one line per range of a program's address space, in the System map (779) | MMU tool (Michael Sinz, Amiga, V37.62) | 1 pm | 1.1 |
+| 1182 | **SDK and test box with the guards on**: `neo-sdk run --guard`, `neo-sdk test` with Miri and AddressSanitizer, a CI job that boots QEMU, runs Prekršilac and fails on unexpected hits | Amiga Mail I-47 (Carolyn Scheppner, to be checked); Miri, AddressSanitizer (to be checked) | 2 pm | 1.2 |
+| 1183 | **Bug report with the hit inside**: 813 adds the last hits with file and line, deduped and filtered for privacy, label *memory* | Enforcer logs to developers (Amiga, 1990s, to be checked); Ubuntu Apport (Linux, 2007) | 1 pm | 1.2 |
+| 1184 | **Watchpoints and replay** in the Neo debugger (x86 debug registers, ARM untested), record and replay of one program, KASAN for the Linux driver domain | Intel 80386 debug registers (1985), rr (Mozilla, 2014), KASAN (Linux, 2015), all to be checked | 3 pm | 1.3 |
+| | **Steps 1173 to 1184** | | **17 pm**: 1.0 6.5, 1.1 4.5, 1.2 3, 1.3 3 | |
 
 ## Round 6 additions: screen pictures by key, Dijana's welcome, log off (steps 898 to 900)
 
@@ -905,7 +905,7 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 23 December 2026 (steps 972 to 975, internet from the phone):** 1.2 grows by **1.75 pm** (972: 0.75, 973: 0.5, 974: 0.25, 975: 0.25). On main today 1.2 is about 168.5 to 233.5 pm (the table plus the 1.2 additions listed under it), so **about 170.25 to 235.25 pm** with these steps; counted with the open pull requests of the same week (#275 more Brain uses: +7, #280 menus 950 and 951: +3.25), **about 180 to 250 pm**, right at the 250 pm line of the 1.3 plan (PR #279). 1.0 and 1.1 do not change; the phone hotspot needs no step (625, 626). Next free step: 976.
 
-**Added on 23 December 2026 (steps 1102 to 1113, Enforcer and Mungwall lessons, [ENFORCER.md](ENFORCER.md)):** 1.0 grows by **6.5 pm** (1102 to 1107), 1.1 by **4.5 pm** (1108 to 1110), 1.2 by **3 pm** (1111, 1112) and 1.3 by **3 pm** (1113). The table above does not include them yet; the percentages barely move.
+**Added on 23 December 2026 (steps 1173 to 1184, Enforcer and Mungwall lessons, [ENFORCER.md](ENFORCER.md)):** 1.0 grows by **6.5 pm** (1173 to 1178), 1.1 by **4.5 pm** (1179 to 1181), 1.2 by **3 pm** (1182, 1183) and 1.3 by **3 pm** (1184). The table above does not include them yet; the percentages barely move.
 
 ## Inspirations → steps
 
