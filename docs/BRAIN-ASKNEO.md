@@ -1,6 +1,6 @@
 # The Brain and Ask Neo together: answers from your own knowledge
 
-**English** · [Srpski](BRAIN-ASKNEO.sr.md) · **Proposal, 23 December 2026.** Docs only, nothing is coded, nothing is in [ROADMAP-1.0.md](ROADMAP-1.0.md) yet. The step numbers 1159 to 1172 are **proposed** and become real only when the owner adopts them.
+**English** · [Srpski](BRAIN-ASKNEO.sr.md) · **Adopted 23 December 2026** (owner: *"Ugradi i zatvori"*, build it in and close). Docs only, nothing is coded. Steps 1159 to 1172 are in [ROADMAP-1.0.md](ROADMAP-1.0.md) (1171 and 1172 also in [ROADMAP-1.3.md](ROADMAP-1.3.md)); the open questions in section 8 are settled as proposed.
 
 The owner asked (23 December 2026): the Brain should work with Ask Neo, so that together they search the knowledge libraries and give relevant answers; the Brain follows the user's interests; when the offline library has no answer, online sources are offered; when an answer is incomplete or Ask Neo or the Brain has a limit, they say so plainly; and the Brain "learns" from working with the user and with Ask Neo, where that helps.
 
@@ -68,7 +68,7 @@ New rules for answers:
 
 Kids' Room (895): only packs chosen for children, online search off unless an adult allows it for that question, honest answer *"I don't know this. Ask a parent or teacher, or let's look together."*
 
-## 5. Proposals and proposed steps
+## 5. Proposals and steps (adopted)
 
 Checked against `main` and every open pull request on 23 December 2026: the highest step in main is 1091; open pull requests hold up to 1142 (#289, #290, #294, #295 Blueprints 1131 to 1142), and the games proposal #293 moves to 1143 to 1158. So this proposal takes **1159 to 1172**.
 
@@ -112,7 +112,7 @@ Neo DOS (proposed): `ASK "question"` (offline first), `ASK "question" WEB` (open
 
 1.2 is close to its 250 pm line ([ROADMAP-1.3.md](ROADMAP-1.3.md)). Every 1.2 step here is small (at most 1.5 pm), which the rule allows while 1.2 stays under the line. If it does not fit, 1165, 1167 and 1170 (2.5 pm) move to 1.3 first.
 
-## 8. Open questions for the owner
+## 8. Questions settled on adoption (as proposed)
 
 | # | Question | Proposal |
 |---|---|---|

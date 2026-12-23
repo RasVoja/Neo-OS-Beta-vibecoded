@@ -1,6 +1,6 @@
 # Mozak i Pitaj Neo zajedno: odgovori iz tvog sopstvenog znanja
 
-[English](BRAIN-ASKNEO.md) · **Srpski** · **Predlog, 23. decembar 2026.** Samo dokumentacija, ništa nije kodirano, ništa još nije u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Brojevi koraka 1159 do 1172 su **predloženi** i postaju pravi tek kad ih vlasnik usvoji.
+[English](BRAIN-ASKNEO.md) · **Srpski** · **Usvojeno 23. decembra 2026** (vlasnik: *„Ugradi i zatvori”*). Samo dokumentacija, ništa nije kodirano. Koraci 1159 do 1172 su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (1171 i 1172 i u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)); otvorena pitanja iz odeljka 8 rešena su kako je predloženo.
 
 Vlasnik je tražio (23. decembar 2026): Mozak da sarađuje sa Pitaj Neo, da zajedno pretražuju baze znanja i daju relevantne odgovore; Mozak prati interesovanja korisnika; kad odgovora nema u offline bazi, nude se online rešenja; kad odgovor nije potpun ili Pitaj Neo ili Mozak imaju ograničenje, to pošteno kažu; a Mozak "uči" u saradnji sa korisnikom i sa Pitaj Neo, ako ga to unapređuje.
 
@@ -68,7 +68,7 @@ Nova pravila za odgovore:
 
 Dečja soba (895): samo paketi izabrani za decu, pretraga na internetu isključena osim ako je odrasli dozvoli za to pitanje, pošten odgovor *"Ovo ne znam. Pitaj roditelja ili učitelja, ili da potražimo zajedno."*
 
-## 5. Predlozi i predloženi koraci
+## 5. Predlozi i koraci (usvojeno)
 
 Provereno prema `main` i svim otvorenim pull requestovima 23. decembra 2026: najviši korak u main-u je 1091; otvoreni pull requestovi drže do 1142 (#289, #290, #294, #295 Blueprints 1131 do 1142), a predlog igara #293 prelazi na 1143 do 1158. Zato ovaj predlog uzima **1159 do 1172**.
 
@@ -112,7 +112,7 @@ Neo DOS (predlog): `ASK "pitanje"` (prvo offline), `ASK "pitanje" WEB` (otvara d
 
 1.2 je blizu svoje granice od 250 č-m ([ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)). Svaki 1.2 korak ovde je mali (najviše 1,5 č-m), što pravilo dozvoljava dok je 1.2 ispod granice. Ako ne stane, u 1.3 prvo prelaze 1165, 1167 i 1170 (2,5 č-m).
 
-## 8. Otvorena pitanja za vlasnika
+## 8. Pitanja rešena pri usvajanju (kako je predloženo)
 
 | # | Pitanje | Predlog |
 |---|---|---|
