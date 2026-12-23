@@ -835,8 +835,10 @@ Resize, Sleep and Esc gadgets, the Neo QL font. <strong>SymbOS Look
 icons, after SymbOS (Prodatron, Amstrad CPC, 2006). From SymbOS also:
 <strong>tiles as tasks of their own</strong> that talk to the desk by
 messages, and windows described as data.</li>
-<li>Coding steps 258 to 269, about 20 person-months. No new
-programs.</li>
+<li>Coding steps 258 to 269, about 20 person-months. No new programs.
+<strong>All of Neo BASIC is in 1.0</strong> (the owner, 18 December
+2026), with 815, 865 and 866; in 1.1 and 1.2 the rule <em>everything
+from DOS, GUI and BASIC</em> applies.</li>
 </ul>
 <p><strong>Neo BASIC in the Hollywood style, visual coding, a mind map
 becomes a program</strong> (added 30 November 2026; details and credits
@@ -864,8 +866,8 @@ live values while it runs.</li>
 <em>When</em>/<em>Ask</em>/<em>Show</em> nodes become events and
 commands, a workflow becomes a state machine; any program can be shown
 as a map; in the Kids' room a picture map becomes blocks.</li>
-<li>Coding steps 510 to 518, about 16 person-months. No new
-programs.</li>
+<li>Coding steps 510 to 518, about 16 person-months, version 1.0 (since
+18 December 2026). No new programs.</li>
 </ul>
 <p><strong>Ideas from OS-9</strong> (added 29 November 2026; details in
 <a href="ADVANCED.html">ADVANCED.md</a>)</p>
@@ -1413,9 +1415,34 @@ Inspired by: Amithlon (Harald Frank and Bernie Meyer, x86 PC,
 WebAssembly, one file for x86_64 and ARM, translated once into native
 code on install, each in its own sandbox. Inspired by: Tao Group VP and
 intent (1998), Amiga Anywhere (Amiga Inc., 2001; to be checked).</li>
-<li>Coding steps 351 to 354, about 12 person-months. <strong>Strategy
-shelf and games that need your own files</strong> (added 30 November
-2026; details in <a href="GAMES.html">GAMES.md</a>)</li>
+<li>Coding steps 351 to 354, about 12 person-months. <strong>Neo games
+use the whole system</strong> (added 23 December 2026, version 1.3;
+details in <a href="GAMES-OS.html">GAMES-OS.md</a>)</li>
+<li><strong>A game is a citizen of the system [lite]:</strong> the hooks
+are built once in <code>neo-game.library</code>, so every Neo game gets
+them: a game profile of the system (refresh, CPU profile, game sound,
+<em>Do not disturb</em>), its own screen pulled down the Amiga way,
+freeze, save anywhere and rewind with saves kept by DeLorean, a Lux port
+per game for scripts and mods, game content as datatypes with Smart
+Drop, Dijana's hints and the Brain that never plays for you, widgets
+(daily puzzle, <em>Your turn</em>), your own music through Gramophone,
+map on the second monitor, LAN and remote play without accounts,
+per-game permission cards and kids' time limits, the system look and
+language inside the game, <em>How is this made?</em>, offline medals, a
+<em>Neo native</em> badge.</li>
+<li><strong>Fair games rule:</strong> no ads, no loot boxes, no paid
+extras, no tracking in any game on the Neo shelf.</li>
+<li>Inspired by: Amiga screens (AmigaOS 1.0, 1985), ARexx (Amiga, 1987),
+AmigaOS datatypes (AmigaOS 3.0, 1992), Feral GameMode (Linux, 2018),
+Action Replay (Datel, Amiga, 1989, to be checked), Nintendo DS (2004),
+Steam Remote Play Together (Valve, 2019), QBasic Gorillas (MS-DOS 5,
+1991).</li>
+<li>Coding steps 1143 to 1158, about 16 person-months (1.3, theme
+4).</li>
+</ul>
+<p><strong>Strategy shelf and games that need your own files</strong>
+(added 30 November 2026; details in <a href="GAMES.html">GAMES.md</a>)</p>
+<ul>
 <li><strong>Free strategy games [lite]:</strong> Freeciv, OpenTTD (with
 its free OpenGFX/OpenSFX/OpenMSX sets), UFO: Alien Invasion (the fully
 free X-COM-style game), FreeOrion, Widelands, Warzone 2100 and Hedgewars
@@ -2060,6 +2087,28 @@ ladder (820), encrypted Brain state (822), sync with Android, iPhone,
 Windows, Linux and macOS over open protocols (823), Move to a new phone
 (824), NeoGenie (825), IFF and Neo objects with links (826, 827),
 <code>neo-newton.library</code> (829), motto and SDK (830, 831).</li>
+<li><strong>1.1, added 18 December 2026</strong>: every profile has its
+own Brain, a child's profile a separate one, shared only with explicit
+consent through BBBS, chat or Hive (895); Brain backup and transfer
+under the same rule, carrying the progress with you and the Brain's own
+growth (Apprentice → Journeyman → Master) so it continues where it
+stopped, always with a password you choose a warning at every backup to
+keep the password in 3 places, as an optional protected part of a full
+backup or on its own, with protected import (896, unique feature 35); a
+<em>Brain…</em> item in every program opens its options with what was
+learned and <em>Undo</em>; the Brain never changes program code,
+self-modification is not planned (897). Promo line: <em>"Your Brain,
+your profile. Shared only when you say so."</em></li>
+<li><strong>Added 18 December 2026 (the owner's "Sve", all)</strong>:
+Brain privacy rules (local only, permission per thing, summary answers,
+access log, forget, encrypted with your password, never marketing; <a
+href="BRAIN.html">BRAIN.md</a> section 17) and 18 more uses, steps 901 to
+918: in 1.1 resume my project, music studio memory, skill map,
+accessibility memory, my words, household bills with IPS QR, family
+calendar with slava, what is normal for my PC, privacy guard, Neo BASIC
+coach, exam planner, find it the way I remember it, knowledge links,
+simple mode for older users, places in photos; in 1.2 games at your
+level, voice notes, faces in photos, digital legacy.</li>
 <li><strong>1.2</strong>: NeoGenie with free description (825) and a
 datatype that draws itself in 2.5D and 3D (828), in synergy with the
 Room and Space (789 to 805).</li>
@@ -2284,6 +2333,24 @@ there is no company cloud AI in the product. Analysis and steps 832 to
 840 (in the roadmap since 17 December 2026): <a
 href="FUTURE-READY.html">FUTURE-READY.md</a>. Inspired by: the Amiga
 custom chips (Commodore, 1985), Core ML (Apple, 2017).</li>
+<li><strong>Three lines for promotion</strong> (adopted by the owner, 17
+December 2026), used together in this order: 1. the look, <em>Retro
+look, local brain.</em>; 2. the assistant, <em>Your assistant runs on
+your PC. Offline.</em> (the Neo Assistant, version 1.2, so "coming in
+1.2" until then); 3. the whole picture, the motto <em>Retro but future
+ready.</em> Serbian: <em>Retro izgled, lokalni mozak.</em> ·
+<em>Asistent radi na tvom računaru. Offline.</em> · <em>Retro, ali
+spreman za budućnost.</em> Table and notes: <a
+href="../../README.md#three-lines-for-promotion">README.md</a>. Inspired
+by: local-first software (Ink &amp; Switch essay, 2019).</li>
+<li><strong>3 ways to do things</strong> (adopted by the owner, 18
+December 2026; Serbian <em>3 načina za svaki posao.</em>): with graphics
+(the desktop), with DOS commands (Neo DOS) and in the BASIC programming
+language (Neo BASIC), with everything reachable from all three. Joke for
+the promo plan: <em>More ways to compute a cat, instead of skinning
+it.</em> (Serbian <em>Više je puteva do cilja.</em>). Table: <a
+href="../../README.md#three-ways-to-do-things">README.md</a>. Inspired by:
+AmigaOS (Workbench, AmigaShell and ARexx, 1987).</li>
 <li>With the Grim Reaper (added 2 December 2026): <em>Fast. Safe. Works.
 (Unless you catch a Grim Reaper, and even then only that one program
 goes.)</em></li>

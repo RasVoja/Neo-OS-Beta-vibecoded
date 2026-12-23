@@ -1278,6 +1278,20 @@ tune, drawn in the <strong>ICE Look</strong> theme, and a one-minute
 video from it (SR and EN). They will be made when step 258 is coded, so
 they show the real thing.</p>
 <h2 id="coding-steps-and-estimate">Coding steps and estimate</h2>
+<p><strong>All of Neo BASIC is in version 1.0</strong> (the owner, 18
+December 2026: <em>"Move the full BASIC into 1.0"</em>): steps 258 to
+266, 268, 269, 510 to 518 below, and also 815 (bilingual keywords), 865
+(<code>neo-basic.library</code>) and 866 (catalogs and the window editor
+in the Neo BASIC IDE). Step numbers stay; 510 to 518 overlap Intelligent
+Crunch steps (<a href="CRUNCH.html">CRUNCH.md</a>), so the roadmap marks
+them <em>(Neo BASIC)</em>. Sums: <a
+href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>, <em>How big are 1.1 and
+1.2</em>.</p>
+<p><strong>Rule for 1.1 and 1.2: everything is reachable from Neo DOS,
+the GUI and Neo BASIC</strong> (the owner, 18 December 2026). Neo BASIC
+and Neo DOS grow with new OS capabilities: every new capability gets a
+GUI entry, a Neo DOS command and a Neo BASIC statement or function,
+within the step that brings it, with no separate steps.</p>
 <p>After step 257 (<a href="MORE-IN-EACH.html">MORE-IN-EACH.md</a>):</p>
 <table>
 <thead>
@@ -1294,8 +1308,11 @@ they show the real thing.</p>
 functions, named loops with <code>EXIT</code>/<code>NEXT</code>,
 <code>FOR</code> ranges, <code>SELect ON</code>, slicing with
 <code>TO</code>, short keywords in capitals, integers and
-<code>%</code>, labels; synonyms from NextBASIC and BASIC 65 (B1 to
-B13)</td>
+<code>%</code>, labels; synonyms from NextBASIC and BASIC 65 (B1 to B13)
+<strong>First part coded (18 December 2026):
+<code>DEFine PROCedure</code>/<code>END DEFine</code> called by name,
+<code>REPeat</code>/<code>END REPeat</code>/<code>EXIT</code> with
+names, short keywords; REAL-PC-TEST 4bz.</strong></td>
 </tr>
 <tr class="even">
 <td>259</td>
@@ -1303,14 +1320,19 @@ B13)</td>
 <code>ERNUM</code>/<code>ERLIN</code>/<code>REPORT</code>/<code>RETRY</code>/<code>CONTINUE</code>,
 <code>ERR_xx</code>,
 <code>TRAP</code>/<code>RESUME</code>/<code>ON ERROR</code>,
-<code>HELP</code> with Dijana's tip (B14 to B18)</td>
+<code>HELP</code> with Dijana's tip (B14 to B18) <strong>First part
+coded (17 December 2026), REAL-PC-TEST 4by.</strong></td>
 </tr>
 <tr class="odd">
 <td>260</td>
 <td>Files and channels: <code>OPEN_*</code>, <code>FOP_*</code>, file
 facts, direct access, default folders, wildcard care, copy family,
 <code>CHANNELS</code>, <code>FSERVE</code> through the Neo network disk
-(B19 to B27)</td>
+(B19 to B27) <strong>First part coded (18 December 2026):
+<code>OPEN_IN</code>, <code>OPEN_NEW</code>,
+<code>OPEN #n, f$ FOR INPUT|OUTPUT|APPEND</code>, <code>PRINT #</code>,
+<code>INPUT #</code>, <code>EOF(n)</code>, <code>CLOSE</code>;
+REAL-PC-TEST 4bz.</strong></td>
 </tr>
 <tr class="even">
 <td>261</td>
@@ -1319,7 +1341,8 @@ family, <code>HEX$</code>/<code>BIN$</code>, <code>INSTR</code>,
 <code>FILL$</code>,
 <code>UPPER$</code>/<code>LOWER$</code>/<code>TRIM$</code>/<code>PAD$</code>
 with Serbian rules, date words, <code>CLOCK</code>, <code>ALARM</code>
-(B28 to B34)</td>
+(B28 to B34) <strong>First part coded (17 December 2026), REAL-PC-TEST
+4by.</strong></td>
 </tr>
 <tr class="odd">
 <td>262</td>
@@ -1330,13 +1353,17 @@ Caretaker's rules, <code>EXTRAS</code>, extension packs from Treasury,
 </tr>
 <tr class="even">
 <td>263</td>
-<td>Matrices (B41)</td>
+<td>Matrices (B41) <strong>First part coded (18 December 2026):
+<code>DIM A(n)</code>, <code>A(i)</code>, <code>MAT A = x</code>,
+<code>MAT PRINT A</code>; REAL-PC-TEST 4bz.</strong></td>
 </tr>
 <tr class="odd">
 <td>264</td>
 <td>Pictures and sound: sprites with <code>SPRITE EDIT</code> in
 NeoPhoto, layers and tiles, QL screen words, drawing and turtle,
-<code>PLAY</code> through Gramophone (B42 to B46)</td>
+<code>PLAY</code> through Gramophone (B42 to B46) <strong>First part
+coded (18 December 2026): <code>BEEP ms, hz</code> (HD Audio or USB
+sound); REAL-PC-TEST 4bz.</strong></td>
 </tr>
 <tr class="even">
 <td>265</td>
@@ -1344,7 +1371,9 @@ NeoPhoto, layers and tiles, QL screen words, drawing and turtle,
 <code>RENUM</code> with references,
 <code>AUTO</code>/<code>FIND</code>/<code>CHANGE</code>, mode cursor,
 <code>ALTKEY</code>, load family, old listings, dot commands (B47 to
-B53, B55, B56)</td>
+B53, B55, B56) <strong>First part coded (18 December 2026):
+<code>BASIC RENUM &lt;file&gt; [start] [step]</code> with GOTO, GOSUB,
+THEN, RESUME changed; REAL-PC-TEST 4bz.</strong></td>
 </tr>
 <tr class="odd">
 <td>266</td>

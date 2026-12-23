@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo Boing Platinum OS 1.3: plan and reserved steps</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="neo-boing-platinum-os-13-plan-and-reserved-steps">Neo Boing
+Platinum OS 1.3: plan and reserved steps</h1>
+<p><strong>English</strong> · <a href="../../docs/ROADMAP-1.3.sr.md">Srpski</a> ·
+Plan, 23 December 2026</p>
+<p>The owner asked (23 December 2026): <em>"Prepare plan for 1.3
+(reserve steps)."</em> This page holds the plan for version 1.3 and the
+step numbers kept for it. Every number of work is an
+<strong>estimate</strong> (1 pm = 160 hours). Nothing on this page is
+coded yet.</p>
+<h2 id="the-rules-for-13">The rules for 1.3</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Rule</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.2 first, then 1.3</td>
+<td>A new feature goes to 1.2 while 1.2 still has room. 1.3 holds what
+1.2 cannot.</td>
+</tr>
+<tr class="even">
+<td>When is 1.2 full</td>
+<td>When 1.2 passes <strong>about 250 pm</strong> in all (numbered steps
+plus agreed items without a step), the size of 1.1's numbered steps.
+Today 1.2 is about 175 to 245 pm (see below), so it still has room.</td>
+</tr>
+<tr class="odd">
+<td>Games after the programs</td>
+<td>Neo's own games are the theme of 1.3, because they need the programs
+of 1.0 to 1.2 to have grown first: Neo BASIC, NeoPhoto, Gramophone's
+Production, the Neo Guide, Treasury and the Brain profiles.</td>
+</tr>
+<tr class="even">
+<td>Grow programs, not new apps</td>
+<td>The game tools live in programs that exist: the editor in the Neo
+BASIC IDE, the restyle filter in NeoPhoto, the shelf in Arcade.</td>
+</tr>
+<tr class="odd">
+<td>DOS, GUI and BASIC</td>
+<td>Every game feature is reachable from Neo DOS, from a window and from
+Neo BASIC.</td>
+</tr>
+<tr class="even">
+<td>Menus</td>
+<td>Every game gets an icon in Arcade and an item in Neo menu › Games ›
+Neo games and in the pull-down Arcade › Neo games.</td>
+</tr>
+<tr class="odd">
+<td>Keys</td>
+<td>Win is written as <em>Win</em> in text. <strong>No shortcut and no
+default game key on Z or Y</strong> (they swap places between the
+Serbian and English layouts). Default game keys: arrows or W A S D to
+move, Space for the main action, Ctrl for the second, Esc or P for
+pause.</td>
+</tr>
+<tr class="even">
+<td>SR and EN</td>
+<td>Every game, menu and help page in Serbian (Cyrillic and Latin) and
+English from the first build.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-full-is-12-today">How full is 1.2 today</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Part of 1.2</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Numbered steps in the size table of <a
+href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a></td>
+<td>77.5 pm</td>
+</tr>
+<tr class="even">
+<td>Added under that table: 794, 799, 800, 803, 804 (15.5), 838, 839 and
+846 (6), 873 (1.5), 892 and 893 (4)</td>
+<td>27 pm</td>
+</tr>
+<tr class="odd">
+<td>Brain uses of steps 901 to 918 for 1.2 (open PR #275)</td>
+<td>7 pm</td>
+</tr>
+<tr class="even">
+<td>Agreed items without a step (live language switching, Neo Studio,
+Neo Revive, ReactOS box, Lite on phones, export to Android and iOS,
+Gecko and Chromium, Steam entry)</td>
+<td>64 to 131 pm</td>
+</tr>
+<tr class="odd">
+<td>Menus from the Amiga world, steps 950 and 951 (23 December 2026, <a
+href="MENU-AMIGA-RESEARCH.html">MENU-AMIGA-RESEARCH.md</a>)</td>
+<td>3.25 pm</td>
+</tr>
+<tr class="even">
+<td><strong>1.2 in all</strong></td>
+<td><strong>about 178.25 to 248.25 pm</strong>, just under the 250 pm
+line</td>
+</tr>
+</tbody>
+</table>
+<p>So 1.2 is close to full. From now on a large new feature (more than
+about 5 pm) goes to 1.3; small ones may still go to 1.2 while it stays
+under the line.</p>
+<h2 id="theme-1-neos-own-games-steps-924-to-940">Theme 1: Neo's own
+games (steps 924 to 940)</h2>
+<p>Indie-level games made in Neo itself, in <strong>Neo BASIC</strong>
+(small games and the learning examples) and in <strong>Rust</strong>
+(the bigger ones), with art and sound only from <strong>CC0 and free
+licences</strong>, restyled to the Neo look. The <strong>Open Games
+Pack</strong> of 1.0 (steps 560 to 565) and its native ports in 1.1
+(steps 566 to 571, <a href="GAMES.html">GAMES.md</a>) are the reference:
+1.3 reuses their SDL back end, freeze key, saves and <em>How to
+play</em> pages instead of building them again.</p>
+<h3 id="the-first-batch-a-puzzle-a-platformer-and-a-shooter">The first
+batch: a puzzle, a platformer and a shooter</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Game (working name)</th>
+<th>Genre</th>
+<th>Made in</th>
+<th>Serbian angle</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Dijana's Trail</strong> (SR <em>Dijanin trag</em>)</td>
+<td>Puzzle: turn tiles so the scent trail leads Dijana the basset to her
+bone; more dogs, bridges and one-way tiles in later levels</td>
+<td>Neo BASIC (also the learning example)</td>
+<td>Levels named after Belgrade streets and parks; Cyrillic and Latin
+hints</td>
+<td>Pipe Mania (The Assembly Line, Amiga, 1989), Lemmings (DMA Design,
+Amiga, 1991)</td>
+</tr>
+<tr class="even">
+<td><strong>Forest Bane</strong> (SR <em>Šumski Bane</em>)</td>
+<td>2D platformer, the game already named in <a
+href="GAMES.html">GAMES.md</a> without a step; it gets its steps here</td>
+<td>Rust on <code>neo-game.library</code></td>
+<td>Worlds in Fruška Gora, Tara, the Đerdap gorge and Stara planina,
+with local animals as friends and foes</td>
+<td>Giana Sisters (Time Warp, Amiga and C64, 1987), SuperTux (free,
+Linux, 2003)</td>
+</tr>
+<tr class="odd">
+<td><strong>Sputnik 89</strong> (working name)</td>
+<td>Side-scrolling shoot 'em up in the Osternostalgie look</td>
+<td>Rust on <code>neo-game.library</code></td>
+<td>East European space-age style, a Galaksija-style boot screen, the
+SPUTNIK egg of step 417 grows into the game</td>
+<td>Project-X (Team17, Amiga, 1992), Chromium B.S.U. (free, Linux,
+2000)</td>
+</tr>
+</tbody>
+</table>
+<p>Warblade Neo stays out until its licence exists (<a
+href="GAMES.html">GAMES.md</a>). Crystal and its Jewels mode (step 801)
+keep their own plan.</p>
+<h3 id="steps">Steps</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>924</td>
+<td><strong><code>neo-game.library</code></strong>: a fixed 60 Hz game
+loop, sprites, tile maps, scrolling, collisions, particles, sound
+through <code>neo-ahi.library</code>, gamepad, pause, saves in
+<code>DOCS:Games/</code>; in <code>LIBS:</code> like every shared
+part</td>
+<td>AMOS (Europress, Amiga, 1990), Blitz Basic 2 (Acid Software, Amiga,
+1993), SDL (1998)</td>
+<td>2.5 pm</td>
+</tr>
+<tr class="even">
+<td>925</td>
+<td><strong>Game statements in Neo BASIC</strong> (<code>SPRITE</code>,
+<code>TILES</code>, <code>HIT</code>, <code>PAD</code>,
+<code>SCORE</code>, bilingual like step 815) and <strong>Neo
+DOS</strong> <code>GAME LIST</code>, <code>GAME RUN &lt;name&gt;</code>,
+<code>GAME SCORES</code> (SR <code>IGRA</code>)</td>
+<td>AMOS (1990), PICO-8 (Lexaloffle, 2015)</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>926</td>
+<td><strong>Restyle to the Neo look</strong>: NeoPhoto › Filters ›
+<em>Neo game look</em> and <code>ASSETS RESTYLE</code>: the Neo palette,
+a dark outline, pixel scale 1x, 2x, 4x, Dijana's colours, the theme's
+own palette as an option</td>
+<td>Grafx2 (free, 1996), Deluxe Paint palettes (Electronic Arts, Amiga,
+1985)</td>
+<td>2 pm</td>
+</tr>
+<tr class="even">
+<td>927</td>
+<td><strong>Licence check and credits</strong>:
+<code>ASSETS IMPORT</code> and <code>ASSETS CHECK</code> accept only
+CC0, CC-BY, CC-BY-SA, OFL and GPL-compatible files, keep the source
+address, author and licence of every file, write the game's
+<em>Credits</em> page by itself; the check runs in CI. Sources: Kenney
+(CC0), OpenGameArt (CC0 and CC-BY filters), Quaternius (CC0), Freesound
+(CC0), Liberated Pixel Cup (CC-BY-SA, GPL)</td>
+<td>the Debian free software guidelines (1997), REUSE (FSFE, 2017)</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="odd">
+<td>928</td>
+<td><strong>Tile and level editor</strong> in the Neo BASIC IDE (next to
+the window editor of step 866): paint tiles, place objects, test the
+level with one key (F5)</td>
+<td>Tiled (2008), AMOS TOME (1990)</td>
+<td>2 pm</td>
+</tr>
+<tr class="even">
+<td>929</td>
+<td><strong>Dijana's Trail</strong>, the puzzle (see the table above):
+60 levels, a hint button, a kids' mode with no timer</td>
+<td>Pipe Mania (1989)</td>
+<td>2 pm</td>
+</tr>
+<tr class="odd">
+<td>930</td>
+<td><strong>Forest Bane</strong>, the platformer: four worlds, a boss
+per world, checkpoints, a gentle mode</td>
+<td>Giana Sisters (1987)</td>
+<td>3 pm</td>
+</tr>
+<tr class="even">
+<td>931</td>
+<td><strong>Sputnik 89</strong>, the shooter: five stages, weapons to
+collect, a two-player mode on one keyboard, a CRT look as an option</td>
+<td>Project-X (1992)</td>
+<td>2.5 pm</td>
+</tr>
+<tr class="odd">
+<td>932</td>
+<td><strong>Neo games shelf</strong> in Arcade and <strong>high
+scores</strong> per profile (<code>ENVARC:</code> of each profile; the
+kids' profile has its own list and no online scores)</td>
+<td>Hall of Fame screens (1980s arcades)</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="even">
+<td>933</td>
+<td><strong>Controls for everyone</strong>: any key or gamepad button
+can be moved (never to Z or Y by default), slow mode, colour-blind
+palettes, one-button mode, no flashing light mode</td>
+<td>Xbox Adaptive Controller (Microsoft, 2018), Celeste assist mode
+(2018)</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>934</td>
+<td><strong>Sound and music</strong>: CC0 effects; music made in
+Gramophone's Production with the CC0 samples of step 872; the owner's
+LTDFM music only with a written agreement</td>
+<td>Protracker (Amiga, 1990), SFXR (2007)</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>935</td>
+<td><strong>Make your own game</strong>: a Neo Guide wizard (step 852)
+with three templates (puzzle, platformer, shooter) that opens a working
+game in the Neo BASIC IDE, plus a lesson series in <em>Learning with
+Neo</em> (<a href="LEARNING.html">LEARNING.md</a>)</td>
+<td>Game Maker (1999), Scratch (MIT, 2007)</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>936</td>
+<td><strong>Pack and share</strong>: a game becomes a
+<code>.neogame</code> package on the Treasury shelf (step 879); shared
+only through BBBS, chat or Hive and only with the maker's clear
+consent</td>
+<td>itch.io (2013), Aminet (1992)</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>937</td>
+<td><strong>Game tests in CI</strong>: a recorded run is replayed frame
+by frame (<code>GAME TEST</code>), the result must match; the speed
+budget of step 919 covers the games</td>
+<td>deterministic replays (Doom demos, id Software, 1993)</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="odd">
+<td>938</td>
+<td><strong>ARM and touch</strong>: on-screen controls for the touch
+desk of step 693, builds for the Raspberry Pi 5; untested until an ARM
+tester reports</td>
+<td>Android touch controls (2010s)</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>939</td>
+<td><strong>Shared with the Open Games Pack</strong>: one SDL back end
+(566), the freeze key, <code>DOCS:Games/</code> saves for DeLorean and
+<em>How to play</em> pages (571) serve both the ports and Neo's own
+games, so nothing is built twice</td>
+<td>HaikuPorts (2010s)</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="odd">
+<td>940</td>
+<td><strong>Plan the next batch</strong>: the second batch is now steps
+948 to 971 (theme 2); this step keeps the list of what players and
+testers ask for next and gives it steps after 971</td>
+<td></td>
+<td>0.25 pm</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Games in all</strong></td>
+<td></td>
+<td><strong>about 23.25 pm</strong></td>
+</tr>
+</tbody>
+</table>
+<h2
+id="theme-2-engine-demos-that-grow-into-full-games-more-games-orbit-and-arena-22-in-full-steps-941-to-949-and-960-to-971">Theme
+2: engine demos that grow into full games, more games, Orbit and Arena
+22 in full (steps 941 to 949 and 960 to 971)</h2>
+<p>The owner, 23 December 2026, on the proposal <a
+href="../../docs/GAMES-1.3-PROPOSAL.md">GAMES-1.3-PROPOSAL.md</a>: <em>"Yes all
+with engine demos growth to games in 1.3 (inspired by FFE, 21st century
+gladiator etc.)"</em>. So every item of the proposal is in 1.3, and
+every 2.5D or 3D demo comes first and grows into its full game. The kept
+steps 941 to 949 were used for this; steps 950 to 959 belong to the
+Amiga menus (PR #280), so the rest continues at 960.</p>
+<p><strong>Demos first</strong> (each a few minutes of play, in Arcade ›
+Neo games › Demos, with its source as a learning example):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Demo</th>
+<th>Engine</th>
+<th>Grows into</th>
+<th>Licence</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>941</td>
+<td><strong>A. Harbour</strong> (2.5D): an isometric Adriatic harbour,
+ships, trade by click, day and night</td>
+<td><code>neo-25dgui.library</code> (796)</td>
+<td>Uskoks (963)</td>
+<td>GPL-3.0, CC0 art</td>
+<td>0.75 pm</td>
+</tr>
+<tr class="even">
+<td>942</td>
+<td><strong>B. Over the mountains</strong> (2.5D): free flight over Tara
+and Durmitor height maps</td>
+<td>Voxel Space in <code>neo-25dgui.library</code></td>
+<td>landing on planets in Orbit (970)</td>
+<td>GPL-3.0; Copernicus DEM or SRTM height data with credit</td>
+<td>0.75 pm</td>
+</tr>
+<tr class="odd">
+<td>943</td>
+<td><strong>C. Corridor</strong> (2.5D): a raycaster maze with doors and
+sprites in about 500 lines of Neo BASIC</td>
+<td><code>neo-game.library</code> (924)</td>
+<td>the lite mode of Block 70 (962), a lesson</td>
+<td>GPL-3.0</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="even">
+<td>944</td>
+<td><strong>D. Night road</strong> (3D): hills at night, headlights, one
+chase car, the frame budget on screen</td>
+<td><code>neo-3dgui.library</code> (799)</td>
+<td>Potjera (964)</td>
+<td>GPL-3.0, CC0 models</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>945</td>
+<td><strong>E. Block 70 room</strong> (3D): one level of a Belgrade
+block of flats</td>
+<td>ioquake3 (GPL-2.0) on the SDL back end (566)</td>
+<td>Block 70 (962)</td>
+<td>GPL-2.0, free textures (LibreQuake, licence to re-check, and
+CC0)</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>946</td>
+<td><strong>F. Pinball table</strong> (2.5D): one tilted table, real
+ball physics, the platinum Boing ball</td>
+<td><code>neo-game.library</code> + Box2D (MIT)</td>
+<td>Cosmos Pinball (949)</td>
+<td>GPL-3.0 + MIT</td>
+<td>0.75 pm</td>
+</tr>
+<tr class="odd">
+<td>947</td>
+<td><strong>G. Godot check</strong> (3D): demo D's scene made in Godot
+to compare speed and work; decides Godot or
+<code>neo-3dgui.library</code> for the big 3D games</td>
+<td>Godot 4 (MIT) in the Linux box</td>
+<td>a decision for 964, 970, 971</td>
+<td>MIT</td>
+<td>0.5 pm</td>
+</tr>
+</tbody>
+</table>
+<p>The demos of Orbit and Arena 22 already exist as steps 804 and 803
+(1.2, our own engine); 970 and 971 grow them into full games.</p>
+<p><strong>Full games:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Game</th>
+<th>Genre</th>
+<th>From demo</th>
+<th>Inspired by</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>948</td>
+<td><strong>Grandmaster</strong> (SR <em>Velemajstor</em>)</td>
+<td>Chess, Stockfish (GPL), 3D board when the desk has 3D</td>
+<td></td>
+<td>Battle Chess (Interplay, Amiga, 1988), Chessmaster (1986)</td>
+<td>2 pm</td>
+</tr>
+<tr class="even">
+<td>949</td>
+<td><strong>Cosmos Pinball</strong> (SR <em>Fliper Kosmos</em>)</td>
+<td>Pinball, several tables</td>
+<td>946</td>
+<td>Pinball Dreams (Digital Illusions, Amiga, 1992)</td>
+<td>3 pm</td>
+</tr>
+<tr class="odd">
+<td>960</td>
+<td><strong>School Bell</strong> (SR <em>Školsko zvono</em>)</td>
+<td>School adventure, ZX Spectrum style, questions from Neo School</td>
+<td></td>
+<td>Skool Daze (Microsphere, ZX Spectrum, 1984)</td>
+<td>3 pm</td>
+</tr>
+<tr class="even">
+<td>961</td>
+<td><strong>Midnight Poker</strong> (SR <em>Ponoćni poker</em>)</td>
+<td>Cards, 18+, adult profile only</td>
+<td></td>
+<td>Video poker machines (1970s)</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>962</td>
+<td><strong>Block 70</strong> (SR <em>Blok 70</em>)</td>
+<td>First-person shooter in a Belgrade block, lite raycaster mode for
+old PCs</td>
+<td>943, 945</td>
+<td>Quake (id Software, 1996), Wolfenstein 3D (1992)</td>
+<td>6 pm</td>
+</tr>
+<tr class="even">
+<td>963</td>
+<td><strong>Uskoks</strong> (SR <em>Uskoci</em>)</td>
+<td>Naval adventure, Adriatic, 16th century: trade and sailing
+first</td>
+<td>941</td>
+<td>Pirates! (MicroProse, 1987)</td>
+<td>8 pm</td>
+</tr>
+<tr class="odd">
+<td>964</td>
+<td><strong>Potjera</strong> (Pursuit)</td>
+<td>Combat racer</td>
+<td>944</td>
+<td>Chase H.Q. (Taito, 1988), Road Blasters (Atari Games, 1987)</td>
+<td>14 pm</td>
+</tr>
+<tr class="even">
+<td>965</td>
+<td><strong>Kolo</strong></td>
+<td>Rhythm game on Gramophone's beat</td>
+<td></td>
+<td>Frequency (Harmonix, 2001), StepMania (2001)</td>
+<td>2 pm</td>
+</tr>
+<tr class="odd">
+<td>966</td>
+<td><strong>Preferans and Remi</strong></td>
+<td>Traditional card games, LAN</td>
+<td></td>
+<td>KDE card games (Linux, 1990s)</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>967</td>
+<td><strong>Kalemegdan</strong></td>
+<td>Tower defence through the fortress's history</td>
+<td></td>
+<td>Mindustry (2017), Kingdom Rush (2011)</td>
+<td>2.5 pm</td>
+</tr>
+<tr class="odd">
+<td>968</td>
+<td><strong>Dijana and the Lost Gramophone</strong> (SR <em>Dijana i
+izgubljeni gramofon</em>)</td>
+<td>Point-and-click adventure, Neo BASIC adventure kit</td>
+<td></td>
+<td>Lucasfilm SCUMM games (1987 onward), ScummVM (2001)</td>
+<td>3 pm</td>
+</tr>
+<tr class="even">
+<td>969</td>
+<td><strong>Trolleybus 28</strong> (SR <em>Trolejbus 28</em>)</td>
+<td>2.5D driving puzzle on a Belgrade line</td>
+<td></td>
+<td>Mini Metro (2015), OpenTTD (2004)</td>
+<td>2.5 pm</td>
+</tr>
+<tr class="odd">
+<td>970</td>
+<td><strong>Orbit, the full game</strong> (SR <em>Orbita</em>): many
+star systems from the <em>Milanković</em> system on, landing on planets
+without a loading screen (demo 942), Newtonian flight and combat,
+missions, factions, trade, the ship <em>Galeb</em>; users add systems
+and ships</td>
+<td>Space trading and combat</td>
+<td>804, 942</td>
+<td>Frontier: First Encounters (Frontier Developments, 1995) and its fan
+engine FFE/JJFFE (not used, it needs the original data), Frontier: Elite
+II (1993), Elite (1984), Oolite (2004)</td>
+<td>8 pm</td>
+</tr>
+<tr class="even">
+<td>971</td>
+<td><strong>Arena 22, the full game</strong>: a campaign of days at Ušće
+in Belgrade in 2126, build and upgrade your fighting robot between days,
+a story, LAN co-op and duels, mod files</td>
+<td>Arena combat</td>
+<td>803</td>
+<td>Trex Warrior: 22nd Century Gladiator (Thalion, Amiga and Atari ST,
+1991)</td>
+<td>5 pm</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Theme 2 in all</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>67.25 pm</strong> (demos 5.25, games 62)</td>
+</tr>
+</tbody>
+</table>
+<p>Items moved from 1.2 if 1.2 overflows (Neo Studio, Lite on phones,
+export to Android and iOS) no longer have kept numbers; they get the
+next free numbers when the owner says so.</p>
+<h2 id="theme-3-menus-from-the-amiga-world-steps-953-to-959">Theme 3:
+menus from the Amiga world (steps 953 to 959)</h2>
+<p>The owner accepted steps 950 to 959 on 23 December 2026 (<em>"Yes, I
+accept, but 952 goes to 1.0"</em>): 952 is in 1.0, 950 and 951 in 1.2,
+and these seven in 1.3. Full rows, <em>Inspired by</em> and the Serbian
+angle are in <a
+href="MENU-AMIGA-RESEARCH.html">MENU-AMIGA-RESEARCH.md</a>, section 5.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>953</td>
+<td>Menus by keyboard (Win+Right Alt), plain-menu bypass key</td>
+<td>0.75 pm</td>
+</tr>
+<tr class="even">
+<td>954</td>
+<td>Richer items: submenus that fill when opened, programs add entries,
+icons, multi-select, exclusive groups, hints</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>955</td>
+<td>Shadowed menus, 1 to 10 px and 1 to 100 %, by Effects profile</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>956</td>
+<td>Custom menus, the look: style per look, separators, delay,
+background, animation, Prefs in two columns</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>957</td>
+<td>Bar and menu bar hide after a time without use, back on mouse-over
+or Win</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>958</td>
+<td>See-through bars instead of hiding</td>
+<td>0.75 pm</td>
+</tr>
+<tr class="odd">
+<td>959</td>
+<td>Focus mode in programs (Win+Shift+F)</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Theme 3 in all</strong></td>
+<td><strong>8 pm</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="theme-4-the-games-use-the-whole-system-steps-1143-to-1158">Theme
+4: the games use the whole system (steps 1143 to 1158)</h2>
+<p>The owner, 23 December 2026: <em>"Add a plan for our native games,
+and work out how our games can use the abilities of the OS as much as
+possible."</em> Every Neo game is a citizen of the system: the hooks are
+built once in <code>neo-game.library</code> and every game gets them.
+Full rows, <em>Inspired by</em> and the game-by-game table are in <a
+href="GAMES-OS.html">GAMES-OS.md</a>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1143</td>
+<td>Game profile of the system (refresh, CPU profile, game sound, <em>Do
+not disturb</em>, Bar hides)</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>1144</td>
+<td>The game on its own screen, pulled down the Amiga way</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>1145</td>
+<td>Freeze, save anywhere, rewind; saves in <code>DOCS:Games/</code> for
+DeLorean and Chronos</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>1146</td>
+<td>Every game has a Lux port (ARexx way), mods as scripts, <em>Watch
+me</em> macros</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>1147</td>
+<td>Game content as datatypes, Smart Drop into the level editor</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>1148</td>
+<td>Dijana's hints and the Brain as companions, never playing for
+you</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>1149</td>
+<td>Widgets: daily puzzle, <em>Your turn</em>, paused game on the
+Bar</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>1150</td>
+<td>Music through Gramophone, media keys, your own music drives the
+game</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>1151</td>
+<td>Second monitor for map and inventory, couch mode, video wall</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>1152</td>
+<td>Together without accounts: LAN through the neighbourhood, Talk
+party, sharing with consent, <em>Play together remotely</em></td>
+<td>2 pm</td>
+</tr>
+<tr class="odd">
+<td>1153</td>
+<td>Neo DOS and BASIC events (<code>ON RECORD</code>),
+<code>BLANKER GAME</code></td>
+<td>0.5 pm</td>
+</tr>
+<tr class="even">
+<td>1154</td>
+<td>Permission card per game, kids' play-time limits, the <em>Fair
+games</em> rule</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>1155</td>
+<td>The game follows the system look, pointer, contrast, captions and
+language</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>1156</td>
+<td><em>How is this made?</em>: the source of BASIC games in the IDE, a
+lesson</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>1157</td>
+<td>Medals, offline, per profile</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="even">
+<td>1158</td>
+<td><em>Neo native</em> badge and the game developer's checklist,
+checked in CI</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Theme 4 in all</strong></td>
+<td><strong>about 16 pm</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Steps 1143 to 1150 come with the first batch (theme 1), the rest with
+the full games (theme 2).</p>
+<h2 id="size-of-13">Size of 1.3</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Theme 1: game tools and the first batch, steps 924 to 940</td>
+<td>23.25 pm</td>
+</tr>
+<tr class="even">
+<td>Theme 2: demos and full games, steps 941 to 949 and 960 to 971</td>
+<td>67.25 pm</td>
+</tr>
+<tr class="odd">
+<td>Theme 3: menus from the Amiga world, steps 953 to 959</td>
+<td>8 pm</td>
+</tr>
+<tr class="even">
+<td>Check "keep or replace" for the free photo and video programs, step
+1091 (<a href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>, steps 1080 to 1091;
+added 23 December 2026)</td>
+<td>0.25 pm</td>
+</tr>
+<tr class="odd">
+<td>Theme 4: the games use the whole system, steps 1143 to 1158</td>
+<td>16 pm</td>
+</tr>
+<tr class="even">
+<td><strong>1.3 in all</strong></td>
+<td><strong>about 114.75 pm</strong> (about 2.1 % of 1.0); 159.75 to
+204.75 pm if the three items move from 1.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Next free step number after this page: 972</strong> (950 to
+959 are the menus, theme 3 and <a
+href="MENU-AMIGA-RESEARCH.html">MENU-AMIGA-RESEARCH.md</a>). Theme 4 takes
+1143 to 1158, because 972 to 1142 were already taken by other pages and
+open pull requests on 23 December 2026, and 1159 to 1172 by another open
+pull request; after it the next free number is
+<strong>1173</strong>.</p>
+<p>See also: <a href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a> (the size table
+of all versions), <a href="GAMES.html">GAMES.md</a>, <a
+href="NEO-BASIC.html">NEO-BASIC.md</a>, <a
+href="LEARNING.html">LEARNING.md</a>.</p>
+</body>
+</html>
