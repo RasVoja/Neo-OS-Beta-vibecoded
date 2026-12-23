@@ -716,6 +716,25 @@ The owner decided (17 December 2026): *"We need the first browser, now Voyager, 
 
 **Engines by version.** 1.0: WebKit first (894), a second engine per tab when a page fails (251, as already planned); 1.1 adds the NetSurf core only for Retro view (877), never as a fallback. 1.2: **WebKit, then Gecko, then Chromium**, unchanged. Step 894 uses the engine that was already first, so the 1.2 order does not change; any change of that order stays the owner's decision.
 
+### Versions 1.0, 1.2 and 1.3: menus from the Amiga world (steps 950 to 959)
+
+The owner asked (23 December 2026): *"user additions to the menus are not a bad idea; look at MagicMenu 2.x and 3.x, shadowed, custom and pop-up menus"*, and added: the bars hide after a while and come back on mouse-over, a right click up top opens the menus, see-through bars as an alternative, and a focus mode in programs. Documentation only, nothing is coded. The research, licences and the Serbian angle of each step are in [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md). By the rule of the 1.3 plan (PR #279: 1.2 takes new work while it stays under about 250 pm), the smallest steps go to 1.2 and the rest to 1.3; the owner accepted them and moved 952 into 1.0 (23 December 2026). They build on steps 613 and 614 (1.0).
+
+| Step | What | Version | About |
+| --- | --- | --- | --- |
+| 950 | Your own menus: **Tools** menu and your own top menus, `ENVARC:menus`, editor in Prefs, Win+Alt+T list, Neo DOS and BASIC `MENU` | 1.2 | 2.5 pm |
+| 951 | Menus that stay open: sticky and smart select | 1.2 | 0.75 pm |
+| 952 | Pull-down or pop-up by pointer place; a right click in the upper part of the screen opens the menus | **1.0** (the owner, 23 December 2026) | 0.75 pm |
+| 953 | Menus by keyboard (Win+Right Alt), plain-menu bypass key | 1.3 | 0.75 pm |
+| 954 | Richer items: submenus that fill when opened, programs add entries, icons, multi-select, exclusive groups, hints | 1.3 | 1.5 pm |
+| 955 | Shadowed menus, 1 to 10 px and 1 to 100 %, by Effects profile | 1.3 | 1 pm |
+| 956 | Custom menus, the look: style per look, separators, delay, background, animation, Prefs in two columns | 1.3 | 1.5 pm |
+| 957 | Bar and menu bar hide after a time without use, back on mouse-over or Win | 1.3 | 1.5 pm |
+| 958 | See-through bars instead of hiding | 1.3 | 0.75 pm |
+| 959 | Focus mode in programs (Win+Shift+F) | 1.3 | 1 pm |
+| | **New on 23 December 2026** | | **1.0: 0.75 pm, 1.2: 3.25 pm, 1.3: 8 pm** |
+
+
 ## Round 6 additions: screen pictures by key, Dijana's welcome, log off (steps 898 to 900)
 
 The owner asked on 18 December 2026 while round 6 was coded: a keyboard shortcut for screen pictures that can save to USB or where the user chooses, *"Zameni ekranom sa Dijanom"* for the first window that spoke of the kernel, and *"Lepo je da imamo log off ekran"*. All three are coded (REAL-PC-TEST 4bz).
@@ -816,6 +835,8 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **New sums (estimate):** 1.0 = about 5 542 + 21.5 = **about 5 563.5 pm**. 1.1 loses **4 pm** (865, 866): the table above (about 157.5 pm) does not change because 865 and 866 were not in it; all numbered 1.1 steps, with the additions under the table, drop from about 259 to **about 255 pm** (without 728). 1.2 loses **1.5 pm** (815): about 77.5 pm of numbered steps, **about 141.5 to 206.5 pm** in all. The percentages barely move. Other steps that only add Neo BASIC statements for their own feature (665 `XR`, 667, 791 `TASK`, 825 NeoGenie, 829 `GRAVITY`, 812 the compiler in the SDK, 747 the course) stay in their versions, under the rule *everything from DOS, GUI and BASIC*.
 **Added on 18 December 2026 (steps 898 to 900, screen pictures by key, Dijana's welcome, log off):** 1.0 grows by **1 pm** to **about 5 564.5 pm**; 1.1 and 1.2 do not change.
+
+**Added on 23 December 2026 (steps 950 to 959, menus from the Amiga world, [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)):** 1.0 grows by **0.75 pm** (952, moved into 1.0 by the owner) to **about 5 564.25 pm**; 1.2 grows by **3.25 pm** (950, 951) and stays under the 250 pm line of the 1.3 plan (about 178.25 to 248.25 pm); 1.3 grows by **8 pm** (953 to 959), written into [ROADMAP-1.3.md](ROADMAP-1.3.md) as theme 3. 1.1 does not change. Next free step: 972 (960 to 971 are taken by the games plan).
 
 ## Inspirations → steps
 
