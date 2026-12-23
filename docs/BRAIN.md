@@ -348,3 +348,7 @@ Coding order: 909 (P9) and 901 (P1) first, then 902, 904, 905, 908 (P2, P4, P5, 
 | 918 | P18 | 1.2 | 1.5 pm |
 
 Together **26.5 pm**: 1.1 = **19.5**, 1.2 = **7**. Every step has a pull-down menu item and a Neo DOS command (the DOS / GUI / BASIC rule) and follows the rules of section 17. Descriptions and "Inspired by" are in the table above and in ROADMAP.
+
+## 19. Working with Ask Neo and the Knowledge Library (proposal, 23 December 2026)
+
+How the Brain and Ask Neo search the offline Knowledge Library first, offer the web only with permission and say plainly when an answer is partial or unsure: [BRAIN-ASKNEO.md](BRAIN-ASKNEO.md). Proposed steps 1140 to 1153, not yet adopted.

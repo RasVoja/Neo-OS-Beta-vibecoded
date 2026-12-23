@@ -348,3 +348,7 @@ Redosled kodiranja: prvo 909 (P9) i 901 (P1), pa 902, 904, 905, 908 (P2, P4, P5,
 | 918 | P18 | 1.2 | 1,5 č-m |
 
 Ukupno **26,5 č-m**: 1.1 = **19,5**, 1.2 = **7**. Svaki korak ima stavku u padajućem meniju i Neo DOS komandu (pravilo DOS / GUI / BASIC) i prati pravila iz odeljka 17. Opisi i „Inspirisano” su u tabeli iznad i u ROADMAP-u.
+
+## 19. Rad sa Pitaj Neo i Bibliotekom znanja (predlog, 23. decembar 2026)
+
+Kako Mozak i Pitaj Neo prvo pretražuju offline Biblioteku znanja, internet nude samo uz dozvolu i pošteno kažu kad je odgovor delimičan ili nesiguran: [BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md). Predloženi koraci 1140 do 1153, još nisu usvojeni.
