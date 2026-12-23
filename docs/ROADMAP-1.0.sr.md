@@ -647,7 +647,7 @@ Vlasnik je usvojio predlog 23. decembra 2026 (*„Ugradi i zatvori”*). Pun opi
 | 1172 | **Zajednička polica razreda ili porodice**: nastavnik ili roditelj deli pakete i odgovorena pitanja; vide se izvor i datum; svako zadržava svoj Mozak | Kiwix-serve (2010-te); „sneakernet” biblioteke | 1 č-m | planirano za 1.3, posle profila i Hive-a |
 | | **Koraci 1159 do 1172** | | **13 č-m**: 1.1 = 4; 1.2 = 6,5; 1.3 = 2,5 | |
 
-Srpski ugao: srpski prvi na polici i u pismu koje koristiš; narodni moto *„Ko pita, ne skita”*; prvo demo pitanje „Ko je napravio Galaksiju?” (Voja Antonić, 1983); privatnost po srpskom Zakonu o zaštiti podataka o ličnosti (2018). Sledeći slobodan korak posle ovog odeljka: **1173**.
+Srpski ugao: srpski prvi na polici i u pismu koje koristiš; narodni moto *„Ko pita, ne skita”*; prvo demo pitanje „Ko je napravio Galaksiju?” (Voja Antonić, 1983); privatnost po srpskom Zakonu o zaštiti podataka o ličnosti (2018). Sledeći slobodan korak posle ovog odeljka: **1207** (1173 do 1184 Enforcer, PR #290; 1185 do 1199 WildOS; 1200 do 1206 ideje za krajnjeg korisnika, PR #301).
 
 ### Verzije 1.1 i 1.2: Retro, ali spreman za budućnost, napredni hardver kao deo većih funkcija (koraci 832 do 840)
 
@@ -982,7 +982,7 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 23. decembra 2026 (koraci 1080 do 1091, [FLOSS-APPS-PROPOSAL.sr.md](FLOSS-APPS-PROPOSAL.sr.md), vlasnik: *„Prihvatam sve navedeno, ubaci u korake”*):** 1.0 raste za **oko 4 č-m** (polovina 766 za Pero, DOCX, ODT i RTF, prešla iz 1.1), 1.1 raste za **22 č-m** (1080 do 1090) i gubi 4 č-m te polovine 766, dakle oko **18 č-m** neto; 1.3 raste za **0,25 č-m** (1091). Neo GUI za LibreOffice (nativni office preko LibreOfficeKit-a, 1.1) se i dalje broji pod *Dogovoreno bez koraka* dok se ne spoji PR #284 (korak 1026); bez Pera dobiće procenu manju od 92 č-m. Tabela iznad ih još ne uključuje; procenti se jedva pomeraju.
 
-**Dodato 23. decembra 2026 (koraci 1159 do 1172, Mozak i Pitaj Neo zajedno, [BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md), vlasnik: *„Ugradi i zatvori”*):** 1.1 raste za **4 č-m** (1159, 1162, 1163, 1166, 1169), 1.2 za **6,5 č-m** (1160, 1161, 1164, 1165, 1167, 1168, 1170) i 1.3 za **2,5 č-m** (1171, 1172, upisano u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)). 1.0 se ne menja. 1.2 je na granici od 250 č-m: ako ne stane, u 1.3 prvo prelaze 1165, 1167 i 1170 (2,5 č-m). Tabela iznad ih još ne uključuje; procenti se jedva pomeraju. Sledeći slobodan korak: 1173.
+**Dodato 23. decembra 2026 (koraci 1159 do 1172, Mozak i Pitaj Neo zajedno, [BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md), vlasnik: *„Ugradi i zatvori”*):** 1.1 raste za **4 č-m** (1159, 1162, 1163, 1166, 1169), 1.2 za **6,5 č-m** (1160, 1161, 1164, 1165, 1167, 1168, 1170) i 1.3 za **2,5 č-m** (1171, 1172, upisano u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)). 1.0 se ne menja. 1.2 je na granici od 250 č-m: ako ne stane, u 1.3 prvo prelaze 1165, 1167 i 1170 (2,5 č-m). Tabela iznad ih još ne uključuje; procenti se jedva pomeraju. Sledeći slobodan korak: 1207 (1173 do 1206 drže otvoreni predlozi).
 
 ## Inspiracije → koraci
 

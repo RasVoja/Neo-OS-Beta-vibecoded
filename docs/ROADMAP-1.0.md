@@ -647,7 +647,7 @@ The owner adopted the proposal on 23 December 2026 (*"Ugradi i zatvori"*, build 
 | 1172 | **Shared class or family shelf**: a teacher or parent shares packs and answered questions; source and date shown; each person keeps their own Brain | Kiwix-serve (2010s); sneakernet libraries | 1 pm | planned for 1.3, after profiles and Hive |
 | | **Steps 1159 to 1172** | | **13 pm**: 1.1 = 4; 1.2 = 6.5; 1.3 = 2.5 | |
 
-Serbian angle: Serbian first on the shelf and in the script you use; the folk motto *"Ko pita, ne skita"*; the first demo question "Who built Galaksija?" (Voja Antonić, 1983); privacy under the Serbian Personal Data Protection Act (2018). Next free step after this section: **1173**.
+Serbian angle: Serbian first on the shelf and in the script you use; the folk motto *"Ko pita, ne skita"*; the first demo question "Who built Galaksija?" (Voja Antonić, 1983); privacy under the Serbian Personal Data Protection Act (2018). Next free step after this section: **1207** (1173 to 1184 Enforcer, PR #290; 1185 to 1199 WildOS; 1200 to 1206 end-user ideas, PR #301).
 
 ### Versions 1.1 and 1.2: Retro but future ready, advanced hardware as part of bigger features (steps 832 to 840)
 
@@ -982,7 +982,7 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 23 December 2026 (steps 1080 to 1091, [FLOSS-APPS-PROPOSAL.md](FLOSS-APPS-PROPOSAL.md), the owner: *"I accept everything listed, put it into steps"*):** 1.0 grows by **about 4 pm** (the Quill half of 766, DOCX, ODT and RTF, moved from 1.1), 1.1 grows by **22 pm** (1080 to 1090) and loses the 4 pm of that half of 766, so about **18 pm** net; 1.3 grows by **0.25 pm** (1091). The Neo GUI for LibreOffice (native office over LibreOfficeKit, 1.1) is still counted under *Agreed items without a step* until PR #284 (step 1026) is merged; without Quill it will be re-estimated below the 92 pm. The table above does not include these yet; the percentages barely move.
 
-**Added on 23 December 2026 (steps 1159 to 1172, the Brain and Ask Neo together, [BRAIN-ASKNEO.md](BRAIN-ASKNEO.md), the owner's *"Ugradi i zatvori"*):** 1.1 grows by **4 pm** (1159, 1162, 1163, 1166, 1169), 1.2 by **6.5 pm** (1160, 1161, 1164, 1165, 1167, 1168, 1170) and 1.3 by **2.5 pm** (1171, 1172, written into [ROADMAP-1.3.md](ROADMAP-1.3.md)). 1.0 does not change. 1.2 is at its 250 pm line: if it does not fit, 1165, 1167 and 1170 (2.5 pm) move to 1.3 first. The table above does not include these yet; the percentages barely move. Next free step: 1173.
+**Added on 23 December 2026 (steps 1159 to 1172, the Brain and Ask Neo together, [BRAIN-ASKNEO.md](BRAIN-ASKNEO.md), the owner's *"Ugradi i zatvori"*):** 1.1 grows by **4 pm** (1159, 1162, 1163, 1166, 1169), 1.2 by **6.5 pm** (1160, 1161, 1164, 1165, 1167, 1168, 1170) and 1.3 by **2.5 pm** (1171, 1172, written into [ROADMAP-1.3.md](ROADMAP-1.3.md)). 1.0 does not change. 1.2 is at its 250 pm line: if it does not fit, 1165, 1167 and 1170 (2.5 pm) move to 1.3 first. The table above does not include these yet; the percentages barely move. Next free step: 1207 (1173 to 1206 are held by open proposals).
 
 ## Inspirations → steps
 
