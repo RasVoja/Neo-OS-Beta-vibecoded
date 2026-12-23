@@ -1,6 +1,6 @@
 # Menus from the Amiga world: research for the Neo menus
 
-**English** · [Srpski](MENU-AMIGA-RESEARCH.sr.md) · Research, 23 December 2026. **Nothing here is adopted yet**: this page lists what the Amiga menu tools do, so the owner can pick. Research only, no code changed.
+**English** · [Srpski](MENU-AMIGA-RESEARCH.sr.md) · Research, 23 December 2026; steps 950 to 959 added the same day after the owner's answer (section 5). Docs only, no code changed.
 
 The owner (23 December 2026): *"user additions to the menus are not a bad idea; look at Amiga MagicMenu 2.x and 3.x on GitHub and Aminet, take shadow, custom and pop-up menus and everything that makes sense, read the readmes and the GitHub code. Look at VisualPrefs and NewIcons."*
 
@@ -20,7 +20,7 @@ NBPOS already has the right-click menu (step 613, first part done) and the menu 
 | **NewIcons** | 4.6 (23 June 1999) | Nicola Salmoria (first), Eric Sauvageau, Phil Vedovatti | "totally free", no formal licence | only DefIcons prefs and ShowNI source | [Aminet util/wb/NewIcons46](https://aminet.net/package/util/wb/NewIcons46) |
 | **VisualPrefs** | 1.5k (20 October 2001) | Massimo Tantignone | **shareware** | no source | [Aminet readme](https://generic.aminet.net/util/wb/VisualPrefs.readme) |
 
-**"Shadow" and "Custom" menus:** no Amiga tool named *ShadowMenu* turned up on Aminet or GitHub, and `CUSTOMMENU` on Aminet is a CNet BBS add-on, not a desktop menu tool. So this page reads them as the *features*: drop shadows (MagicMenu, popupmenu.library) and custom, user-made menus (ToolsMenu, MyMenu, MenuTools, UserMenus). If the owner meant a specific program, a name or link will let us add it.
+**"Shadow" and "Custom" menus:** no Amiga tool named *ShadowMenu* turned up on Aminet or GitHub, and `CUSTOMMENU` on Aminet is a CNet BBS add-on, not a desktop menu tool. So this page reads them as the *features*: drop shadows (MagicMenu, popupmenu.library) and custom, user-made menus (ToolsMenu, MyMenu, MenuTools, UserMenus). The owner confirmed this the same day (section 5).
 
 ## 2. Features, one table per source
 
@@ -128,11 +128,34 @@ NBPOS is GPLv3-or-later, written in Rust, so "reuse" means porting logic, keepin
 
 Close runners-up: MM6 adjustable shadows, PM2 icons in menus, VP4 cycle buttons as pop-ups.
 
-## 5. If the owner adopts some
+## 5. Steps 950 to 959
 
-- Step numbers would start at **950** (924-949 are reserved by the 1.3 plan).
-- Rough guess, not yet measured: the top five ~3 č-m; the other "yes" lines ~2.5 č-m; the "later" lines ~2 č-m.
-- Each adopted feature, by the project rules: a menu entry and a Prefs item, SR + EN docs, *Inspired by* line (below), a roadmap step, and a demo/video at the next milestone.
+The owner's answer (23 December 2026): "shadow" and "custom" meant **shadowed menus and custom menus as features**, not programs. Make steps for the five fits above, plus shadows and the customization options, and add his new ideas: the **Bar and the menu bar hide after a while without use and come back when the mouse touches them**, **a right click in the upper part of the screen opens the menus**, **see-through bars as an alternative to hiding**, and **a focus mode in programs where the bars go away**.
+
+**Which version:** by the rule of [ROADMAP-1.3.md](ROADMAP-1.3.md) (PR #279), a feature goes to 1.2 while 1.2 stays under about 250 pm; larger work goes to 1.3. 1.2 is about 175 to 245 pm today, so only the three smallest steps that the owner wants most (4 pm) go to 1.2 and stay under the line (about 179 to 249 pm). The other seven (8 pm) go to 1.3. Step 613 (right-click menu) and 614 (menu bar) stay in 1.0 as they are; these steps build on them.
+
+Every step follows the project rules: a menu entry and a Prefs item, Neo DOS and Neo BASIC as well as the GUI, SR + EN docs, *Inspired by*, and a demo/video at the milestone. The keys are proposals, checked against the Win key table when coded.
+
+| Step | Version | What | Inspired by (source, platform, year) | About | Serbian angle |
+| --- | --- | --- | --- | --- | --- |
+| **950** | **1.2** | **Your own menus**: a **Tools** menu (SR *Alati*) in the menu bar where you add programs, scripts, documents and Neo DOS commands; your own top menus with submenus (e.g. *School*, *Work*, *Music*); files selected in Cabinet go along as arguments; an entry named `-` is a separator line. Kept as plain text in `ENVARC:menus` (Cyrillic allowed), edited in Prefs › Menus with drag to reorder and A-Z sort, a `.bak` before every save; **Win+Alt+T** opens a small list of all entries; Neo DOS `MENU ADD/REMOVE/LIST`, Neo BASIC `MENU ADD` (UM1-UM8) | ToolsMenu (Kim Fastrup Larsen, AmigaOS, 1990s-2024), MyMenu (Ralf Stecher, AmigaOS, 1998), MenuTools (AmigaOS 3.2, 2021) | 2.5 pm | A-Z follows Serbian order (Č after C; Dž, Lj, Nj as letters); first sample entries *Kalkulator*, *Pero*, one Neo DOS script |
+| **951** | **1.2** | **Menus that stay open**: *sticky* (opens on the right button, stays after release, a second press closes it) and *smart select* (stays open, pick with the left button); set apart for pull-down and pop-up menus; smart select is the default in the Kids' profile and with ACCESS (MM1, MM2) | MagicMenu (Martin Korndörfer, AmigaOS, 1993), popupmenu.library sticky mode (Henrik Isaksson, 1997) | 0.75 pm | Setting reads *"Meni ostaje otvoren"*; helps older users who cannot hold a button |
+| **952** | **1.2** | **Pull-down or pop-up by where the pointer is, and a right click up top**: on the menu bar the menus drop down; anywhere else the same front-program menus pop up under the pointer (a setting, off by default, since a plain right click on the desk keeps the menu of step 613); a **right click in the upper part of the screen** (the top band, also when the menu bar is hidden by 957) opens the menu bar's menus, Amiga style (MM3 + the owner's idea) | MagicMenu "mouse pointer position dependent" (AmigaOS, 1993); the Amiga right mouse button and screen title bar menus (Commodore, 1985) | 0.75 pm | The demo shows *Datoteka, Uredi, Prikaz* in both scripts |
+| **953** | **1.3** | **Menus by keyboard**: **Win+Right Alt** opens the menu bar (like Right Amiga + Right Alt), arrows move, Enter opens or picks, Esc goes back; the underlined letter picks, Č Ć Š Ž Đ too; holding Alt or Ctrl while opening shows the plain system menu, a safe way out when a look breaks (MM4, MM12) | MagicMenu keyboard control (AmigaOS, 1993); Windows Alt menus (1985) | 0.75 pm | Works with the Serbian layouts (Latin and Cyrillic) |
+| **954** | **1.3** | **Richer menu items**: submenus that fill when opened (recent documents, Wi-Fi networks, disks), programs add and remove their entries while running, small icons beside items, several ticks without the menu closing, groups where one choice clears the others (Cyrillic / Latin), hint boxes; text from catalogues by ID; part of `neo-ui.library` in `LIBS:` with `popupmenu.library` as an Amiga alias (PM1-PM6, PM8, PM9) | popupmenu.library (Henrik Isaksson, AmigaOS, 1996-2002; BSD-2, amigazen 2026) | 1.5 pm | *Skorašnji dokumenti*, *Wi-Fi mreže*, *Diskovi*; one ID gives SR Latin, SR Cyrillic and EN |
+| **955** | **1.3** | **Shadowed menus**: a drop shadow under every menu and pop-up, distance 1 to 10 px and strength 1 to 100 %, darkening the real pixels; follows the Effects profile (*Off*: none, *Calm*: soft, *Full*: deep) and the GPU class (MM6, PM13) | MagicMenu 3 adjustable shadows (AmiKit, AmigaOS, 2026), popupmenu.library shadows (1997) | 1 pm | Profile names *Isključeno / Mirno / Puno* |
+| **956** | **1.3** | **Custom menus, the look**: each look brings its menu style (flat, 3D, multicolour 3D) with its own checkmark; separators short or full width; opening delay 0 to 1000 ms; submenu arrow; highlight greyed items; transparent or picture background; open/close animation (fade, *rez*) only with Effects *Full*; in Prefs › Menus two columns (pull-down, pop-up) that grey out what cannot apply, with an SR/EN bubble on every row (MM5, MM7-MM11, MM14, PM10, PM11) | MagicMenu 2.x and 3.x (AmigaOS, 1993-2026), MagicWB (Martin Huttenloher, 1993), popupmenu.library (1996-2002) | 1.5 pm | A *ćilim* (Pirot rug) background and an embroidery separator in the folk look |
+| **957** | **1.3** | **Bars that hide on their own**: after a time without use (Prefs: 2, 5, 10 s or never) the Bar and the menu bar slide away; touching the screen edge with the mouse, pressing Win, or a notice from Lampica brings them back; off by default, never on in the Kids' profile unless an adult turns it on | Windows 95 auto-hide taskbar (1995), OS X El Capitan auto-hide menu bar (2015), Amiga backdrop windows over the title bar (1985) | 1.5 pm | Setting reads *"Sakrij trake kad miruju"* |
+| **958** | **1.3** | **See-through bars instead of hiding**: the third choice next to *Always shown* and *Hide*: after the same wait the bars fade to a set see-through level (20 to 80 %) and turn solid when the mouse comes near; with Effects *Off* this falls back to plain hiding | Windows Vista Aero glass (2007), KDE Plasma adaptive panel opacity (2014), MagicMenu transparent menus (1997) | 0.75 pm | Three choices *Uvek vidljive / Sakrij / Providne* |
+| **959** | **1.3** | **Focus mode in programs**: View › Focus mode (**Win+Shift+F**) hides the Bar, the menu bar and the program's own toolbars, so only the work is left; the mouse at the top edge or Win shows them for a moment, Win+Shift+F or Esc twice ends it; Quill, Pero, NeoPhoto, NeoFilm and Voyager first; Neo DOS `FOCUS ON/OFF`, Neo BASIC `FOCUS` | WriteRoom (Hog Bay Software, macOS, 2007), Mac OS X Lion full screen (2011), VS Code Zen mode (2016) | 1 pm | Name *Fokus* / *Focus mode*; a small Dijana in the corner says *"Samo ti i tekst"* the first time |
+
+| Version | Steps | About |
+| --- | --- | --- |
+| 1.2 | 950, 951, 952 | 4 pm (1.2 about 179 to 249 pm, under the 250 line) |
+| 1.3 | 953 to 959 | 8 pm |
+| **In all** | **950 to 959** | **12 pm** |
+
+Next free step after these: **960**.
 
 ## Inspired by
 

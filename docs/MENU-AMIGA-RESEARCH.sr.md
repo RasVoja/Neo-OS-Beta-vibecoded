@@ -1,6 +1,6 @@
 # Meniji iz Amiga sveta: istraživanje za Neo menije
 
-[English](MENU-AMIGA-RESEARCH.md) · **Srpski** · Istraživanje, 23. decembar 2026. **Ništa ovde još nije usvojeno**: strana nabraja šta rade Amiga alati za menije, da vlasnik izabere. Samo istraživanje, kod nije menjan.
+[English](MENU-AMIGA-RESEARCH.md) · **Srpski** · Istraživanje, 23. decembar 2026; koraci 950 do 959 dodati istog dana posle vlasnikovog odgovora (odeljak 5). Samo docs, kod nije menjan.
 
 Vlasnik (23. decembar 2026): *"user dopune menija nisu loša ideja, vidi amiga magic menu 2.x i 3.x github aminet, preuzmi shadow, custom i pop up menus i sve što ima smisla, čitaj readme i github kod. Vidi VisualPrefs i NewIcons."*
 
@@ -20,7 +20,7 @@ NBPOS već ima meni na desni klik (korak 613, prvi deo urađen) i traku menija g
 | **NewIcons** | 4.6 (23. jun 1999) | Nicola Salmoria (prvi), Eric Sauvageau, Phil Vedovatti | "potpuno besplatno", bez formalne licence | samo izvor DefIcons podešavanja i ShowNI | [Aminet util/wb/NewIcons46](https://aminet.net/package/util/wb/NewIcons46) |
 | **VisualPrefs** | 1.5k (20. oktobar 2001) | Massimo Tantignone | **shareware** | bez izvora | [Aminet readme](https://generic.aminet.net/util/wb/VisualPrefs.readme) |
 
-**"Shadow" i "Custom" meniji:** na Aminet-u i GitHub-u nije nađen Amiga alat po imenu *ShadowMenu*, a `CUSTOMMENU` na Aminet-u je dodatak za CNet BBS, ne meni za radni sto. Zato ova strana to čita kao *funkcije*: senke ispod menija (MagicMenu, popupmenu.library) i sopstveni meniji korisnika (ToolsMenu, MyMenu, MenuTools, UserMenus). Ako je vlasnik mislio na tačno određen program, dovoljno je ime ili link pa ga dodajemo.
+**"Shadow" i "Custom" meniji:** na Aminet-u i GitHub-u nije nađen Amiga alat po imenu *ShadowMenu*, a `CUSTOMMENU` na Aminet-u je dodatak za CNet BBS, ne meni za radni sto. Zato ova strana to čita kao *funkcije*: senke ispod menija (MagicMenu, popupmenu.library) i sopstveni meniji korisnika (ToolsMenu, MyMenu, MenuTools, UserMenus). Vlasnik je to potvrdio istog dana (odeljak 5).
 
 ## 2. Funkcije, tabela po izvoru
 
@@ -128,11 +128,34 @@ NBPOS je GPLv3-or-later i pisan u Rust-u, pa "preuzeti" znači preneti logiku, z
 
 Blizu vrha: MM6 podesive senke, PM2 ikone u menijima, VP4 dugmad za kruženje kao iskačući meniji.
 
-## 5. Ako vlasnik neke usvoji
+## 5. Koraci 950 do 959
 
-- Brojevi koraka bi počeli od **950** (924-949 su rezervisani za plan 1.3).
-- Gruba procena, još nije merena: prvih pet ~3 č-m; ostali redovi "da" ~2,5 č-m; redovi "kasnije" ~2 č-m.
-- Svaka usvojena funkcija, po pravilima projekta: stavka u meniju i u Prefs-u, docs SR + EN, red *Inspired by* (ispod), korak u roadmapu, i demo/video na sledećem milestone-u.
+Vlasnikov odgovor (23. decembar 2026): "shadow" i "custom" su značili **menije sa senkom i menije po meri kao funkcije**, ne programe. Napraviti korake za pet predloga iznad, plus senke i opcije prilagođavanja, i dodati njegove nove ideje: **Traka i traka menija se sakriju posle nekog vremena bez upotrebe i vrate kad ih miš dotakne**, **desni klik u gornjem delu ekrana otvara menije**, **providne trake kao zamena za sakrivanje** i **režim fokusa u programima, kad trake nestanu**.
+
+**Koja verzija:** po pravilu iz [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md) (PR #279), funkcija ide u 1.2 dok je 1.2 ispod oko 250 č-m; veći posao ide u 1.3. 1.2 je danas oko 175 do 245 č-m, pa u 1.2 idu samo tri najmanja koraka koje vlasnik najviše želi (4 č-m) i 1.2 ostaje ispod granice (oko 179 do 249 č-m). Ostalih sedam (8 č-m) ide u 1.3. Koraci 613 (meni na desni klik) i 614 (traka menija) ostaju u 1.0 kakvi jesu; ovi koraci grade na njima.
+
+Svaki korak prati pravila projekta: stavka u meniju i u Prefs-u, Neo DOS i Neo BASIC pored GUI-ja, docs SR + EN, *Inspired by* i demo/video na milestone-u. Tasteri su predlozi, proveravaju se prema tabeli Win tastera pri kodiranju.
+
+| Korak | Verzija | Šta | Inspired by (izvor, platforma, godina) | Oko | Srpski aspekt |
+| --- | --- | --- | --- | --- | --- |
+| **950** | **1.2** | **Tvoji sopstveni meniji**: meni **Alati** (EN *Tools*) na traci menija u koji dodaješ programe, skripte, dokumente i Neo DOS komande; sopstveni meniji gore sa podmenijima (npr. *Škola*, *Posao*, *Muzika*); fajlovi izabrani u Kabinetu idu kao argumenti; stavka koja se zove `-` je linija razdelnika. Čuva se kao običan tekst u `ENVARC:menus` (ćirilica dozvoljena), uređuje u Prefs › Meniji sa prevlačenjem i sortiranjem A-Š, `.bak` pre svakog snimanja; **Win+Alt+T** otvara mali spisak svih stavki; Neo DOS `MENU ADD/REMOVE/LIST`, Neo BASIC `MENU ADD` (UM1-UM8) | ToolsMenu (Kim Fastrup Larsen, AmigaOS, 1990-te do 2024), MyMenu (Ralf Stecher, AmigaOS, 1998), MenuTools (AmigaOS 3.2, 2021) | 2,5 č-m | Sortiranje po srpskom redu (Č posle C; Dž, Lj, Nj kao slova); prve primer stavke *Kalkulator*, *Pero*, jedna Neo DOS skripta |
+| **951** | **1.2** | **Meniji koji ostaju otvoreni**: *lepljivi* (otvara se desnim tasterom, ostaje kad pustiš, drugi pritisak zatvara) i *pametan izbor* (ostaje otvoren, biraš levim tasterom); posebno za spuštene i iskačuće menije; pametan izbor je podrazumevan u dečjem profilu i uz ACCESS (MM1, MM2) | MagicMenu (Martin Korndörfer, AmigaOS, 1993), lepljivi režim popupmenu.library (Henrik Isaksson, 1997) | 0,75 č-m | Podešavanje glasi *"Meni ostaje otvoren"*; pomaže starijima koji ne mogu da drže taster |
+| **952** | **1.2** | **Spušteni ili iskačući po mestu pokazivača, i desni klik gore**: na traci menija meniji se spuštaju; bilo gde drugde isti meniji prednjeg programa iskaču pod pokazivačem (podešavanje, isključeno po podrazumevanom, jer običan desni klik na stolu zadržava meni iz koraka 613); **desni klik u gornjem delu ekrana** (gornji pojas, i kad je traka menija sakrivena korakom 957) otvara menije trake menija, kao na Amigi (MM3 + vlasnikova ideja) | MagicMenu "zavisno od položaja pokazivača" (AmigaOS, 1993); desni taster miša i meniji naslovne trake ekrana na Amigi (Commodore, 1985) | 0,75 č-m | Demo pokazuje *Datoteka, Uredi, Prikaz* na oba pisma |
+| **953** | **1.3** | **Meniji sa tastature**: **Win+desni Alt** otvara traku menija (kao desni Amiga + desni Alt), strelice se kreću, Enter otvara ili bira, Esc vraća nazad; podvučeno slovo bira, i Č Ć Š Ž Đ; držanje Alt ili Ctrl pri otvaranju daje običan sistemski meni, siguran izlaz kad se izgled pokvari (MM4, MM12) | Upravljanje tastaturom u MagicMenu (AmigaOS, 1993); Alt meniji u Windows-u (1985) | 0,75 č-m | Radi sa srpskim rasporedima (latinica i ćirilica) |
+| **954** | **1.3** | **Bogatije stavke menija**: podmeniji koji se pune pri otvaranju (skorašnji dokumenti, Wi-Fi mreže, diskovi), programi dodaju i sklanjaju svoje stavke dok rade, male ikone pored stavki, više kvačica bez zatvaranja menija, grupe u kojima jedan izbor briše ostale (ćirilica / latinica), kutije sa savetom; tekst iz kataloga po ID-u; deo `neo-ui.library` u `LIBS:` sa `popupmenu.library` kao Amiga aliasom (PM1-PM6, PM8, PM9) | popupmenu.library (Henrik Isaksson, AmigaOS, 1996-2002; BSD-2, amigazen 2026) | 1,5 č-m | *Skorašnji dokumenti*, *Wi-Fi mreže*, *Diskovi*; jedan ID daje SR latinicu, SR ćirilicu i EN |
+| **955** | **1.3** | **Meniji sa senkom**: senka ispod svakog menija i iskačućeg prozorčića, udaljenost 1 do 10 px i jačina 1 do 100 %, tamni stvarne piksele; prati profil Efekata (*Isključeno*: bez, *Mirno*: blaga, *Puno*: duboka) i GPU klasu (MM6, PM13) | Podesive senke u MagicMenu 3 (AmiKit, AmigaOS, 2026), senke u popupmenu.library (1997) | 1 č-m | Imena profila *Isključeno / Mirno / Puno* |
+| **956** | **1.3** | **Meniji po meri, izgled**: svaki izgled donosi svoj stil menija (ravan, 3D, višebojni 3D) sa svojom kvačicom; razdelnici kratki ili preko cele širine; kašnjenje otvaranja 0 do 1000 ms; strelica podmenija; isticanje sivih stavki; providna pozadina ili slika; animacija otvaranja/zatvaranja (rastapanje, *rez*) samo uz Efekte *Puno*; u Prefs › Meniji dve kolone (spušteni, iskačući) koje posive ono što ne važi, sa SR/EN oblačićem u svakom redu (MM5, MM7-MM11, MM14, PM10, PM11) | MagicMenu 2.x i 3.x (AmigaOS, 1993-2026), MagicWB (Martin Huttenloher, 1993), popupmenu.library (1996-2002) | 1,5 č-m | Pozadina *ćilim* (pirotski ćilim) i razdelnik kao vez u narodnom izgledu |
+| **957** | **1.3** | **Trake koje se same sakriju**: posle vremena bez upotrebe (Prefs: 2, 5, 10 s ili nikad) Traka i traka menija kliznu van ekrana; dodir ivice ekrana mišem, pritisak na Win ili obaveštenje Lampice ih vraća; isključeno po podrazumevanom, u dečjem profilu nikad uključeno osim ako ga odrasli uključi | Automatsko sakrivanje trake zadataka u Windows 95 (1995), automatsko sakrivanje trake menija u OS X El Capitan (2015), Amiga backdrop prozori preko naslovne trake (1985) | 1,5 č-m | Podešavanje glasi *"Sakrij trake kad miruju"* |
+| **958** | **1.3** | **Providne trake umesto sakrivanja**: treći izbor pored *Uvek vidljive* i *Sakrij*: posle istog čekanja trake izblede do zadate providnosti (20 do 80 %) i postanu pune kad se miš približi; uz Efekte *Isključeno* prelazi na obično sakrivanje | Aero staklo u Windows Vista (2007), prilagodljiva providnost panela u KDE Plasma (2014), providni meniji u MagicMenu (1997) | 0,75 č-m | Tri izbora *Uvek vidljive / Sakrij / Providne* |
+| **959** | **1.3** | **Režim fokusa u programima**: Prikaz › Fokus (**Win+Shift+F**) sakriva Traku, traku menija i trake alata samog programa, pa ostaje samo posao; miš na gornjoj ivici ili Win ih pokaže na tren, Win+Shift+F ili dva puta Esc završava; prvo Quill, Pero, NeoPhoto, NeoFilm i Putnik; Neo DOS `FOCUS ON/OFF`, Neo BASIC `FOCUS` | WriteRoom (Hog Bay Software, macOS, 2007), ceo ekran u Mac OS X Lion (2011), Zen režim u VS Code (2016) | 1 č-m | Ime *Fokus* / *Focus mode*; mala Dijana u uglu prvi put kaže *"Samo ti i tekst"* |
+
+| Verzija | Koraci | Oko |
+| --- | --- | --- |
+| 1.2 | 950, 951, 952 | 4 č-m (1.2 oko 179 do 249 č-m, ispod granice od 250) |
+| 1.3 | 953 do 959 | 8 č-m |
+| **Ukupno** | **950 do 959** | **12 č-m** |
+
+Sledeći slobodan korak posle ovih: **960**.
 
 ## Inspired by
 

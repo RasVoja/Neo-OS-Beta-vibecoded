@@ -690,6 +690,24 @@ Vlasnik je odlučio (17. decembar 2026): *„Prvi pregledač, sada Voyager, nam 
 
 **Engine po verzijama.** 1.0: prvo WebKit (894), drugi engine po kartici kad strana ne radi (251, kako je već planirano); 1.1 dodaje jezgro NetSurf-a samo za Retro prikaz (877), nikad kao rezervu. 1.2: **WebKit, pa Gecko, pa Chromium**, bez promene. Korak 894 koristi engine koji je već bio prvi, pa se redosled za 1.2 ne menja; svaka promena tog redosleda ostaje vlasnikova odluka.
 
+### Verzije 1.2 i 1.3: meniji iz Amiga sveta (koraci 950 do 959)
+
+Vlasnik je tražio (23. decembar 2026): *„user dopune menija nisu loša ideja, vidi MagicMenu 2.x i 3.x, menije sa senkom, po meri i iskačuće”*, i dodao: trake se sakriju posle nekog vremena i vrate kad miš pređe preko njih, desni klik gore otvara menije, providne trake kao zamena, i režim fokusa u programima. Samo dokumentacija, ništa nije kodirano. Istraživanje, licence i srpski aspekt svakog koraka su u [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md). Po pravilu plana za 1.3 (PR #279: 1.2 prima novi posao dok je ispod oko 250 č-m), tri najmanja koraka idu u 1.2, a ostali u 1.3. Grade na koracima 613 i 614 (1.0).
+
+| Korak | Šta | Verzija | Oko |
+| --- | --- | --- | --- |
+| 950 | Tvoji sopstveni meniji: meni **Alati** i sopstveni meniji gore, `ENVARC:menus`, uređivač u Prefs-u, spisak na Win+Alt+T, Neo DOS i BASIC `MENU` | 1.2 | 2,5 č-m |
+| 951 | Meniji koji ostaju otvoreni: lepljivi i pametan izbor | 1.2 | 0,75 č-m |
+| 952 | Spušteni ili iskačući po mestu pokazivača; desni klik u gornjem delu ekrana otvara menije | 1.2 | 0,75 č-m |
+| 953 | Meniji sa tastature (Win+desni Alt), taster za običan meni | 1.3 | 0,75 č-m |
+| 954 | Bogatije stavke: podmeniji koji se pune pri otvaranju, programi dodaju stavke, ikone, višestruki izbor, grupe, saveti | 1.3 | 1,5 č-m |
+| 955 | Meniji sa senkom, 1 do 10 px i 1 do 100 %, po profilu Efekata | 1.3 | 1 č-m |
+| 956 | Meniji po meri, izgled: stil po izgledu, razdelnici, kašnjenje, pozadina, animacija, Prefs u dve kolone | 1.3 | 1,5 č-m |
+| 957 | Traka i traka menija se sakriju posle vremena bez upotrebe, vraćaju se na miš ili Win | 1.3 | 1,5 č-m |
+| 958 | Providne trake umesto sakrivanja | 1.3 | 0,75 č-m |
+| 959 | Režim fokusa u programima (Win+Shift+F) | 1.3 | 1 č-m |
+| | **Novo 23. decembra 2026** | | **1.2: 4 č-m, 1.3: 8 č-m** |
+
 ## Koliko su veliki 1.1 i 1.2 u odnosu na 1.0
 
 Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1.1 i 1.2 u odnosu na 1.0? Čini mi se da sam ih baš napucao.”* Zbirovi ispod su sa ove stranice i iz otvorenih PR-ova od 12. decembra 2026 (#223 LaserJet i uređaji, #224 Linux programi u Neo izgledu, #226 uputstva, #228 kamera i škola, #230 LaserJet M139-M142). **Svaki broj je procena**, ne izmeren rad; 1 č-m = 160 sati.
@@ -734,6 +752,8 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 | | **Pomereno u 1.0** | | | **21,5 č-m** |
 
 **Novi zbirovi (procena):** 1.0 = oko 5 542 + 21,5 = **oko 5 563,5 č-m**. 1.1 gubi **4 č-m** (865, 866): tabela iznad (oko 157,5 č-m) se ne menja jer 865 i 866 nisu bili u njoj; svi koraci 1.1 sa brojem, sa dodacima ispod tabele, padaju sa oko 259 na **oko 255 č-m** (bez 728). 1.2 gubi **1,5 č-m** (815): oko 77,5 č-m koraka sa brojem, **oko 141,5 do 206,5 č-m** ukupno. Procenti se jedva pomeraju. Ostali koraci koji samo dodaju Neo BASIC naredbe uz svoju funkciju (665 `XR`, 667, 791 `TASK`, 825 NeoGenie, 829 `GRAVITY`, 812 kompajler u SDK-u, 747 kurs) ostaju u svojim verzijama, po pravilu *sve iz DOS-a, GUI-ja i BASIC-a*.
+
+**Dodato 23. decembra 2026 (koraci 950 do 959, meniji iz Amiga sveta, [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)):** 1.2 raste za **4 č-m** (950 do 952) i ostaje ispod granice od 250 č-m iz plana za 1.3 (oko 179 do 249 č-m); 1.3 raste za **8 č-m** (953 do 959), što se upisuje u ROADMAP-1.3 kad se PR #279 spoji. 1.0 i 1.1 se ne menjaju. Sledeći slobodan korak: 960.
 
 ## Inspiracije → koraci
 
