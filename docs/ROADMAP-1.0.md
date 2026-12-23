@@ -934,7 +934,7 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 23 December 2026 (steps 1080 to 1091, [FLOSS-APPS-PROPOSAL.md](FLOSS-APPS-PROPOSAL.md), the owner: *"I accept everything listed, put it into steps"*):** 1.0 grows by **about 4 pm** (the Quill half of 766, DOCX, ODT and RTF, moved from 1.1), 1.1 grows by **22 pm** (1080 to 1090) and loses the 4 pm of that half of 766, so about **18 pm** net; 1.3 grows by **0.25 pm** (1091). The Neo GUI for LibreOffice (native office over LibreOfficeKit, 1.1) is still counted under *Agreed items without a step* until PR #284 (step 1026) is merged; without Quill it will be re-estimated below the 92 pm. The table above does not include these yet; the percentages barely move.
 
-**Added on 23 December 2026 (steps 1114 to 1117, import from other browsers, the owner: *"Yes"*):** 1.0 grows by **3 pm** (1114: 1, 1115: 2) and 1.1 by **1.75 pm** (1116: 0.75, 1117: 1); 1.2 does not change. Next free step 1118.
+**Added on 23 December 2026 (steps 1114 to 1117, import from other browsers, the owner: *"Yes"*):** 1.0 grows by **3 pm** (1114: 1, 1115: 2) and 1.1 by **1.75 pm** (1116: 0.75, 1117: 1); 1.2 does not change. Next free step 1119 (1118 is held by PR 289).
 
 ## Inspirations → steps
 

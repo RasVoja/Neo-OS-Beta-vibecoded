@@ -934,7 +934,7 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 23. decembra 2026 (koraci 1080 do 1091, [FLOSS-APPS-PROPOSAL.sr.md](FLOSS-APPS-PROPOSAL.sr.md), vlasnik: *„Prihvatam sve navedeno, ubaci u korake”*):** 1.0 raste za **oko 4 č-m** (polovina 766 za Pero, DOCX, ODT i RTF, prešla iz 1.1), 1.1 raste za **22 č-m** (1080 do 1090) i gubi 4 č-m te polovine 766, dakle oko **18 č-m** neto; 1.3 raste za **0,25 č-m** (1091). Neo GUI za LibreOffice (nativni office preko LibreOfficeKit-a, 1.1) se i dalje broji pod *Dogovoreno bez koraka* dok se ne spoji PR #284 (korak 1026); bez Pera dobiće procenu manju od 92 č-m. Tabela iznad ih još ne uključuje; procenti se jedva pomeraju.
 
-**Dodato 23. decembra 2026 (koraci 1114 do 1117, uvoz iz drugih pregledača, vlasnik: *„Da”*):** 1.0 raste za **3 č-m** (1114: 1, 1115: 2), a 1.1 za **1,75 č-m** (1116: 0,75, 1117: 1); 1.2 se ne menja. Sledeći slobodan korak 1118.
+**Dodato 23. decembra 2026 (koraci 1114 do 1117, uvoz iz drugih pregledača, vlasnik: *„Da”*):** 1.0 raste za **3 č-m** (1114: 1, 1115: 2), a 1.1 za **1,75 č-m** (1116: 0,75, 1117: 1); 1.2 se ne menja. Sledeći slobodan korak 1119 (1118 drži PR 289).
 
 ## Inspiracije → koraci
 
