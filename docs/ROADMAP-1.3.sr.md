@@ -168,9 +168,10 @@ Usvojeno 23. decembra 2026 (vlasnik: *„Prihvatamo sve”*), samo dokumentacija
 | Tema 2: demoi i pune igre, koraci 941 do 949 i 960 do 971 | 67,25 č-m |
 | Tema 3: meniji iz Amiga sveta, koraci 953 do 959 | 8 č-m |
 | Provera „zadrži ili zameni” za slobodne programe za foto i video, korak 1091 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1080 do 1091; dodato 23. decembra 2026) | 0,25 č-m |
+| Akteri sa komponentama za alate za igre, korak 1142 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), pouke iz Blueprints-a; dodato 23. decembra 2026) | 2 č-m |
 | Tema 4: igre koriste ceo sistem, koraci 1143 do 1158 | 16 č-m |
 | Tema 5: GEOS ideje za vlasnike Commodore-a, koraci 1074 do 1077 | 6,5 č-m |
-| **1.3 ukupno** | **oko 121,25 č-m** (oko 2,2 % od 1.0); 166,25 do 211,25 č-m ako tri stavke pređu iz 1.2 |
+| **1.3 ukupno** | **oko 123,25 č-m** (oko 2,2 % od 1.0); 168,25 do 213,25 č-m ako tri stavke pređu iz 1.2 |
 
 **Sledeći slobodan korak posle ove strane: 972** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 još jedan otvoren pull request; posle nje sledeći slobodan broj je **1173**.
 
