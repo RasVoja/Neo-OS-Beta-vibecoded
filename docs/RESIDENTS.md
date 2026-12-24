@@ -37,6 +37,20 @@ The owner chose **all three** proposals, with a choice in the menu. Steps 620 to
 
 Inspired by: Clippy (Office 97, 1997), Neko (Mac, 1989), Tamagotchi (1996); BonziBuddy (Windows, 1999) is what we avoid: no ads, no data.
 
+## Residents coded (24 December 2026, round 10, steps 620 to 624)
+
+| Resident | End user | Power user |
+| --- | --- | --- |
+| Dijana (the default) | View › *Resident (next)*, or the Neo menu | `RESIDENT dijana` (SR `STANAR`) |
+| Mangalica piglet | the same menu item, one click a resident | `RESIDENT piglet` |
+| Cat | | `RESIDENT cat` |
+| Chimpanzee | | `RESIDENT chimp` |
+| None (the NB monogram on the Bar) | | `RESIDENT none`, `RESIDENT NEXT` |
+
+- Every resident has twelve pictures (64 x 48) and its own head for the Bar logo (624); they are made by `scripts/make-residents.py` into `user/neo-gfx/src/residents.rs`, and a sheet of all pictures is in `assets/residents/residents-sheet.png`.
+- The choice is kept in `ENVARC:resident` and comes back after a start; desk tag 47.
+- The Roots and Srbija decorations (the cap, the spit) stay with Dijana only.
+
 ## The guest slot in the Roots look
 
 Step 384 made an empty guest place beside the Gramophone turntable, where a guest resident can dance while a record plays. Since 10 December 2026 it is named `resident.guest = "roots-guest"` and stays empty until our own second resident is drawn.

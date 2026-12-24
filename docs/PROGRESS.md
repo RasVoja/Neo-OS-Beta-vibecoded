@@ -4129,6 +4129,36 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: screenshots of Theme Central over Glass, the time machine over GEM (dotted titles, green desk), Lilac Pad's floor with the CDTV Gramophone playing a compact disc; host tests of neo-look (every word finds its look, eras by year).
 - About 1 150 h (317 70, 318 60, 319 30, 320 30, 321 40, 322 80, 323 30, 324 50, 376 60, 377 60, 378 40, 381 30, 312 70, 328 30, 441 70, 439 120, 440 70, 159 20, 754 20, 755 10, menus and docs 60).
 
+## Round 10 of 24 December 2026: the animated corner, residents, sound sets, the Paper look (20 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 600 | The animation layer: a 128 x 72 corner under the Meter (or under the Calculator on a large desk), ten pictures a second with Full effects, two with Calm, still with Off or reduced motion | on by itself | `ANIM ON\|OFF` (SR `ANIMACIJA`), `ENVARC:anim` |
+| 601 | Yugonostalgia: the pushed car, the council's hands, Galaksija's READY | `ANIM yugo` | scene 1 |
+| 602 | The Cyrillic look: the piglet on the spit turns golden, then the Kolo | Ја волим Србију look | scene 2 |
+| 603 | Roots: the record at 33 and 45 and the speaker | Roots look | scene 3 |
+| 604 | Brass Works: cogs and steam | `ANIM brass` | scene 4 |
+| 605 | Retro and zine: scanlines and turning pages | `ANIM retro` | scene 5 |
+| 606 | The Platinum Ball for Neo Silver | Neo Silver | scene 6 |
+| 607 | ICE: QL colours and the Microdrive tape | ICE looks | scene 7 |
+| 608 | One scene for every other look in its colours | any other look | scene 8 |
+| 609 | Sound sets for the looks: six sets, six moments, an error in Neo DOS plays its sound | `SOUNDSET AUTO` | `SOUNDSET <set>`, `SOUNDSET PLAY <moment> [<set>]` (SR `ZVUCI`); quiet by default |
+| 610 | Animations follow the music: Wave, Ritam and Kiselina send the beat, the Gramophone counts as 120 a minute; the frame lights on the beat and three bars jump | play a clip | desk tag 48, a0 3, a1 the beat and the length |
+| 611 | Help: the *looks* topic tells of the corner and the residents; docs THEMES and RESIDENTS | Help › *looks* | `HELP looks` |
+| 620 | The resident picker | View › *Resident (next)* | `RESIDENT <name>\|NEXT` (SR `STANAR`), desk tag 47 |
+| 621 | The Mangalica piglet, twelve pictures | `RESIDENT piglet` | `user/neo-gfx/src/residents.rs` |
+| 622 | The cat | `RESIDENT cat` | made by `scripts/make-residents.py` |
+| 623 | The chimpanzee | `RESIDENT chimp` | `assets/residents/residents-sheet.png` |
+| 624 | The Bar logo follows the resident (NB monogram for none) | nothing to do | `RESIDENT none` |
+| 577b | The Paper look of the Offline day over any look | `OFFLINE ON` | `PAPER ON\|OFF` (SR `PAPIR`), desk tag 41 a0 11 |
+| 578b | The calendar's time zoom one level at a time, kept between starts | `CALENDAR IN`, `CALENDAR OUT` | SR `KALENDAR UVECAJ\|UMANJI`, `ENVARC:calzoom` |
+| 579b | The processor's draw in watts in the Meter, next to the processes (where the energy counter answers) | look at the Meter | the same sum as `ENERGY`, kernel call 46 |
+
+- Where: `user/display/src/anim.rs` (new), `user/display/src/main.rs` (residents, the Bar head, Paper, watts, menus), `user/neo-gfx/src/residents.rs` (new, generated), `user/neodos/src/soundset.rs` (new), `looks.rs` (RESIDENT, ANIM, PAPER), `talas.rs` (the beat), `calendar.rs` (IN and OUT).
+- Not done: animated backdrops (612, last by the owner's rule); sound sets made from recorded samples and for every look on its own (now six sets shared by look families); the residents' walk and their sounds; the watts on ARM; the desk's own calendar window with pinch zoom.
+- Tested in QEMU: screenshots of the cat and the chimpanzee on the Bar, the Platinum Ball corner under the Meter, the Paper look over the desk; Ritam sends the beat; the watts stay hidden in QEMU (no energy counter).
+- About 1 080 h (600 80, 601 to 608 8 x 45, 609 90, 610 60, 611 20, 620 50, 621 to 623 3 x 60, 624 40, 577b 60, 578b 30, 579b 40, menus and docs 70; about 6.75 person-months).
+
 ## Plan for version 1.3 and reserved steps (23 December 2026, steps 924 to 949 and 960 to 971, docs only)
 
 The owner asked: *"Prepare plan for 1.3 (reserve steps)."* The highest step used on main or in an open pull request was 923 (PR #276), so 1.3 starts at 924.

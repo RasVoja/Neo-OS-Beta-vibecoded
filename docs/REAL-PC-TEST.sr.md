@@ -605,6 +605,29 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ce. Animirani ugao, stanari, zvučni setovi, izgled Papir, vati u Meraču (24. decembar 2026, runda 10, koraci 600 do 611, 620 do 624, 577b, 578b, 579b)
+
+Sa ISO-om posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 20 minuta. Prvo zatvori prozor Prvi koraci da se vidi ugao ispod Merača.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pogledaj ispod Merača (desno) uz Neo srebro | mali prozor u kome se kreće platinasta kugla; slika |
+| 2 | `EFFECTS FULL`, pa `EFFECTS CALM`, pa `EFFECTS OFF` | kugla se kreće brzo, pa sporo, pa stoji |
+| 3 | `ANIMACIJA yugo`, `ANIMACIJA spit`, `ANIMACIJA roots`, `ANIMACIJA brass`, `ANIMACIJA ql`, pa `ANIMACIJA look` | scena za scenom (gurani Fića, ražanj, ploča, zupčanici, QL boje), pa opet scena izgleda |
+| 4 | Prikaz › *Stanar (sledeći)* četiri puta | Dijana na Traci postaje prase, mačka, šimpanza, pa monogram NB; logo levo na Traci prati; slika |
+| 5 | Restartuj Neo | izabrani stanar je i dalje tu |
+| 6 | `STANAR dijana`, pa izgled Korenje | Dijana sa kapom se vratila |
+| 7 | `ZVUCI`, pa `ZVUCI AUTO` | spisak šest setova; AUTO pušta zvuk početka za uključeni izgled (preko USB ili HD Audio zvuka) |
+| 8 | `ZVUCI PLAY error ql`, `ZVUCI PLAY mail roots`, `ZVUCI PLAY done brass` | tri različita zvuka: dubok QL bip, marimba, rog |
+| 9 | Uz `ZVUCI AUTO` otkucaj `xyzzy` | zvuk greške iz seta izgleda; `ZVUCI OFF` ga opet utiša |
+| 10 | `RITAM kick=X...X...X...X... TEMPO=120` | dok svira, ugao se kreće u taktu, okvir zasvetli na taktu i skaču tri male trake |
+| 11 | `BEZMREZE ON`, pa `BEZMREZE OFF` | ceo sto postaje crno na beličastom papiru, Dijana to kaže; OFF vraća izgled |
+| 12 | `PAPIR ON`, pa `PAPIR OFF` | isti izgled Papir ručno |
+| 13 | `KALENDAR UMANJI`, `KALENDAR UMANJI`, `KALENDAR UVECAJ`, pa samo `KALENDAR` | mesec, pa godina, pa opet mesec; samo KALENDAR otvara poslednji nivo |
+| 14 | Pogledaj red *Procesi* u Meraču na Threadripper-u | broj vati (na primer *45 W*) ispred broja procesa; uporedi sa `ENERGIJA` |
+
+Isto kao spisak: 1) ugao ispod Merača; 2) efekti menjaju brzinu; 3) scene; 4) stanari; 5) stanar posle restarta; 6) Dijana u Korenju; 7) ZVUCI AUTO; 8) tri seta; 9) zvuk greške; 10) ugao igra uz Ritam; 11) BEZMREZE sa Papirom; 12) PAPIR ručno; 13) zum kalendara; 14) vati u Meraču.
+
 ## 4cd. Još deset izgleda, Centrala tema, vremeplov izgleda, kože Gramofona (24. decembar 2026, koraci 317 do 324, 376 do 378, 381, 312, 328, 441, 439, 440, 159)
 
 Uz ISO posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta.

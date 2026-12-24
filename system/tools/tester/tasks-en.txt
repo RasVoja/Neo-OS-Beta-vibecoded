@@ -1,4 +1,4 @@
-# NBPOS S-173: nine new looks, your own pointer, larger screen and text, reader line, Time Traveller's car, Help feedback, Quill export + round 9 looks
+# NBPOS S-173: nine new looks, your own pointer, larger screen and text, reader line, Time Traveller's car, Help feedback, Quill export + round 9 looks + round 10 corner, residents, sounds
 1 | View › Choose a look… | two columns of looks (17), each with a small live picture of a desk and a window in its colours; photo
 2 | Pick Spectrum (or SETENV SAVE look spectrum) | a cyan border round the desk, window titles with four coloured stripes; Dijana says Try CLASH
 3 | CLASH | for a few seconds the border shows the tape loading stripes and the colours of the desk clash in squares, then it calms down
@@ -30,3 +30,17 @@
 29 | GRAMOPHONE SKIN cdtv, click the disc | the Gramophone shows a black player with a compact disc; it turns, and a small visualisation plays beside Plays
 30 | ICE Look and Workbench with the Gramophone playing (GRAMOPHONE SKIN look) | ICE: green and red bars on black; Workbench: copper colour bands
 31 | ACCESS CAPTIONS ON, then CLASH and BASIC BEEP 200, 440 | a notification with the sound in words for each
+32 | Look under the Meter (right side) with Neo Silver | a small window with the Platinum Ball moving; photo
+33 | EFFECTS FULL, then EFFECTS CALM, then EFFECTS OFF | the ball moves quickly, then slowly, then stands still
+34 | ANIM yugo, ANIM spit, ANIM roots, ANIM brass, ANIM ql, then ANIM look | each scene in turn (the pushed car, the spit, the record, cogs, QL colours), then the look's own again
+35 | View › Resident (next) four times | Dijana on the Bar becomes a piglet, a cat, a chimpanzee, then the NB monogram; the logo at the left of the Bar follows; photo
+36 | Restart Neo | the resident you picked is still there
+37 | RESIDENT dijana, then the Roots look | Dijana with her cap is back
+38 | SOUNDSET, then SOUNDSET AUTO | the six sets are listed; AUTO plays the start sound of the look on now (through USB or HD Audio sound)
+39 | SOUNDSET PLAY error ql, SOUNDSET PLAY mail roots, SOUNDSET PLAY done brass | three different sounds: a low QL beep, a marimba, a horn
+40 | With SOUNDSET AUTO on, type xyzzy | the error sound of the look's set; SOUNDSET OFF makes it quiet again
+41 | RITAM kick=X...X...X...X... TEMPO=120 | while it plays the corner moves in time, its frame lights on the beat and three small bars jump
+42 | OFFLINE ON, then OFFLINE OFF | the whole desk turns into black on off-white paper, Dijana says so; OFF brings the look back
+43 | PAPER ON, then PAPER OFF | the same Paper look by hand
+44 | CALENDAR OUT, CALENDAR OUT, CALENDAR IN, then just CALENDAR | month, then year, then month again; plain CALENDAR opens at the last level
+45 | Look at the Meter's Processes row on the Threadripper | a number of watts (for example 45 W) before the count of processes; compare with ENERGY

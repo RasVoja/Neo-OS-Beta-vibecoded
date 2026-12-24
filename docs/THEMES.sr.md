@@ -428,6 +428,20 @@ Kodirano 3. decembra 2026 (koraci 382 do 384): tri pozadine, Roots ikone u Neo m
 - Prikaz › *Centrala tema* (korak 439): sve boje izgleda koji je uključen; klik na boju menja odmah; *Sačuvaj* piše `DH0:central.theme`.
 - Prikaz › *Vremeplov izgleda* (korak 440): 24 sistema od 1982 (Spectrum) do 2026 (Neo Srebro); `DOBA 1985` daje godinu GEM-a.
 - Gramofon (koraci 312, 328, 441): `GRAMOFON SKIN look|wood|platinum|cdtv|cd32|3do`; pušta vizualizaciju svog izgleda.
+## Animirani ugao, zvučni setovi i izgled Papir (24. decembar 2026, runda 10)
+
+Svaki izgled sada ima mali živi ugao ispod Merača, svoje sistemske zvuke, a Dan bez mreže dobija svoj mirni izgled.
+
+| Korak | Šta | Krajnji korisnik | Napredni korisnik |
+| --- | --- | --- | --- |
+| 600 | Animirani ugao: scena 128 x 72 koja se kreće po efektima (deset slika u sekundi sa Puno, dve sa Mirno, mirna sa Isključeno) | sam se uključi; Prikaz › *Animacija izgleda* pokazuje scene | `ANIMACIJA ON\|OFF\|<scena>` (EN `ANIM`), `ENVARC:anim` |
+| 601 do 608 | Scene: Jugonostalgija (gurani Fića, glasanje zbora, Galaksija), prase na ražnju i kolo, ploča na 33 i 45, zupčanici i para, skenlinije i strane zina, platinasta kugla, QL boje i Microdrive, jedna za ostale izglede | izaberi izgled, scena ga prati | `ANIMACIJA yugo`, `spit`, `roots`, `brass`, `retro`, `ball`, `ql`, `other` |
+| 609 | Zvučni setovi: zvonce Neo srebra, bipovi QL-a za ICE, marimba za Roots, frula, čip melodije, rog za Brass Works; šest trenutaka (početak, otvaranje, zatvaranje, greška, pošta, gotovo) | `ZVUCI AUTO`: zvuci prate izgled | `ZVUCI <set>`, `ZVUCI PLAY <trenutak> [<set>]` (EN `SOUNDSET`), `ENVARC:soundset`; podrazumevano tiho |
+| 610 | Ugao igra uz muziku: dve slike po taktu, okvir zasvetli na taktu, skaču tri male trake | pusti nešto u Talasu, Ritmu, Kiselini ili Gramofonu | takt stiže oznakom stola 48 (a0 3) |
+| 577b | Izgled Papir za Dan bez mreže: beličasti papir, crno mastilo, bez boje, preko izgleda koji je uključen | `BEZMREZE ON` ga uključi | `PAPIR ON\|OFF` (EN `PAPER`), `ENVARC:paper` |
+
+Inspirisano: pozadinama Amiga Workbench-a (1985), zvučnim šemama Windows-a (Windows 3.1, 1992), AHI-jem (Amiga, 1996), telefonom Mudita Pure (2021), e-ink ekranom Kindle-a (2007).
+
 ## Demo i video
 
 **Demo sada:** [neo-teme.html](html/sr/demo/neo-teme.html) pokazuje oba izgleda jedan pored drugog: ICE sto sa prozorom Neo BASIC-a (prekidač ICE 4, ICE 8 i ICE visoke boje; Uspavaj i Esc rade) i SymbOS sto sa menijem Start, trakom zadataka i pločicom koja sa stolom razgovara porukama. Nacrtan je u pregledaču kao Neo-ov sopstveni crtež, ne QL ili SymbOS crtež. Video se pravi kad se kodira korak 267.

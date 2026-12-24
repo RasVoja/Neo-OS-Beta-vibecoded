@@ -37,6 +37,20 @@ Vlasnik je izabrao **sva tri** predloga, uz izbor u meniju. Koraci 620 do 624 u 
 
 Inspirisano sa: Clippy (Office 97, 1997), Neko (Mac, 1989), Tamagotchi (1996); BonziBuddy (Windows, 1999) je ono što izbegavamo: bez reklama, bez podataka.
 
+## Stanari kodirani (24. decembar 2026, runda 10, koraci 620 do 624)
+
+| Stanar | Krajnji korisnik | Napredni korisnik |
+| --- | --- | --- |
+| Dijana (podrazumevano) | Prikaz › *Stanar (sledeći)*, ili Neo meni | `STANAR dijana` (EN `RESIDENT`) |
+| Prase mangulica | ista stavka menija, jedan klik jedan stanar | `STANAR piglet` |
+| Mačka | | `STANAR cat` |
+| Šimpanza | | `STANAR chimp` |
+| Niko (monogram NB na Traci) | | `STANAR none`, `STANAR NEXT` |
+
+- Svaki stanar ima dvanaest slika (64 x 48) i svoju glavu za logo na Traci (624); pravi ih `scripts/make-residents.py` u `user/neo-gfx/src/residents.rs`, a list sa svim slikama je `assets/residents/residents-sheet.png`.
+- Izbor se čuva u `ENVARC:resident` i vraća se posle starta; oznaka stola 47.
+- Ukrasi izgleda Korenje i Srbija (kapa, ražanj) ostaju samo uz Dijanu.
+
 ## Mesto za gosta u izgledu Korenje
 
 Korak 384 je napravio prazno mesto za gosta pored gramofona na pločici Gramofon, gde gost stanar može da pleše dok ploča svira. Od 10. decembra 2026. zove se `resident.guest = "roots-guest"` i ostaje prazno dok ne nacrtamo našeg drugog stanara.

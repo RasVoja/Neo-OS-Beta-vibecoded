@@ -605,6 +605,29 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ce. The animated corner, residents, sound sets, the Paper look, watts in the Meter (24 December 2026, round 10, steps 600 to 611, 620 to 624, 577b, 578b, 579b)
+
+With the ISO after S-173. **Write down your BitLocker key before the test.** About 20 minutes. Close the First steps window first so the corner under the Meter shows.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Look under the Meter (right side) with Neo Silver | a small window with the Platinum Ball moving; photo |
+| 2 | `EFFECTS FULL`, then `EFFECTS CALM`, then `EFFECTS OFF` | the ball moves quickly, then slowly, then stands still |
+| 3 | `ANIM yugo`, `ANIM spit`, `ANIM roots`, `ANIM brass`, `ANIM ql`, then `ANIM look` | each scene in turn (the pushed car, the spit, the record, cogs, QL colours), then the look's own again |
+| 4 | View › *Resident (next)* four times | Dijana on the Bar becomes a piglet, a cat, a chimpanzee, then the NB monogram; the logo at the left of the Bar follows; photo |
+| 5 | Restart Neo | the resident you picked is still there |
+| 6 | `RESIDENT dijana`, then the Roots look | Dijana with her cap is back |
+| 7 | `SOUNDSET`, then `SOUNDSET AUTO` | the six sets are listed; AUTO plays the start sound of the look on now (through USB or HD Audio sound) |
+| 8 | `SOUNDSET PLAY error ql`, `SOUNDSET PLAY mail roots`, `SOUNDSET PLAY done brass` | three different sounds: a low QL beep, a marimba, a horn |
+| 9 | With `SOUNDSET AUTO` on, type `xyzzy` | the error sound of the look's set; `SOUNDSET OFF` makes it quiet again |
+| 10 | `RITAM kick=X...X...X...X... TEMPO=120` | while it plays the corner moves in time, its frame lights on the beat and three small bars jump |
+| 11 | `OFFLINE ON`, then `OFFLINE OFF` | the whole desk turns into black on off-white paper, Dijana says so; OFF brings the look back |
+| 12 | `PAPER ON`, then `PAPER OFF` | the same Paper look by hand |
+| 13 | `CALENDAR OUT`, `CALENDAR OUT`, `CALENDAR IN`, then just `CALENDAR` | month, then year, then month again; plain CALENDAR opens at the last level |
+| 14 | Look at the Meter's *Processes* row on the Threadripper | a number of watts (for example *45 W*) before the count of processes; compare with `ENERGY` |
+
+Same as a list: 1) the corner under the Meter; 2) effects change its speed; 3) the scenes; 4) residents; 5) the resident after a restart; 6) Dijana in Roots; 7) SOUNDSET AUTO; 8) three sets; 9) the error sound; 10) the corner dances to Ritam; 11) OFFLINE with Paper; 12) PAPER by hand; 13) calendar zoom; 14) watts in the Meter.
+
 ## 4cd. Ten more looks, Theme Central, the time machine of looks, Gramophone skins (24 December 2026, steps 317 to 324, 376 to 378, 381, 312, 328, 441, 439, 440, 159)
 
 With the ISO after S-173. **Write down your BitLocker key before the test.** About 25 minutes.

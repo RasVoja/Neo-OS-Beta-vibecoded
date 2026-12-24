@@ -3659,6 +3659,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             // Round 10: the resident (620) and the look's animation (600).
             MAct::Dos("resident next", ("Stanar (sledeći)", "Resident (next)")),
             MAct::Dos("anim", ("Animacija izgleda", "The look's animation")),
+            MAct::Dos("soundset auto", ("Zvuci izgleda", "The look's sounds")),
             MAct::Dos("clash", ("Spectrum › CLASH", "Spectrum › CLASH")),
             MAct::Dos("ice stipple on", ("ICE › Šara na stolu", "ICE › Desk stipple")),
             MAct::Dos("quill", ("Pero (tekst, Markdown, izvoz)", "Quill (text, Markdown, export)")),
