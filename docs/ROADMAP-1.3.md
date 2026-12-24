@@ -161,6 +161,18 @@ The owner accepted steps 1185 to 1199 on 23 December 2026 (*"All, as proposed"*)
 | 1199 | One program across a wall of screens, phones and tablets as pointers | 4 pm |
 | | **In all** | **9 pm** |
 
+## Theme 5: GEOS ideas for Commodore owners (steps 1074 to 1077)
+
+Adopted on 23 December 2026 (the owner: *"We accept all"*), docs only. Ideas G9 to G12 of [GEOS-PROPOSAL.md](GEOS-PROPOSAL.md); G1 to G8 and the promotion steps are 1.1 and 1.2 steps 1066 to 1073, 1078 and 1079 in [ROADMAP-1.0.md](ROADMAP-1.0.md). They are here because 1.2 is close to full.
+
+| Step | What | Inspired by (source, platform, year) | About |
+| --- | --- | --- | --- |
+| 1074 | **Page mode** in Quill (G9): master pages, text frames linked across columns and pages, text around pictures; templates for a school paper, a leaflet and a club bulletin in Cyrillic and Latin; Quill › View › Page, Neo DOS `QUILL PAGE` | geoPublish (Berkeley Softworks, Commodore 64, 1987); GeoWrite (GeoWorks Ensemble, PC, 1990) | 3 pm |
+| 1075 | **Draw your own form** in Collection (G10): draw a card, fill in records, search by filling in the same card; ready forms for a school library, a pantry, a club; Serbian alphabet sorting; Collection › New › Own form, Neo DOS `FORM` | geoFile (Berkeley Softworks, Commodore 64, 1987, to be checked) | 1.5 pm |
+| 1076 | **Any device as the pointer** in Prefs (G11): mouse, game pad or joystick, graphics tablet, touch, changed without a restart, one driver per device in `DEVS:`; Prefs › Pointer, Neo DOS `POINTER <device>` | GEOS input drivers for the 1351 mouse, joystick, light pen and KoalaPad (Berkeley Softworks, Commodore 64, 1986) | 1 pm |
+| 1077 | **FreeGEOS in Arcade** (G12): an optional package, the PC GEOS office in DOSBox, started from Arcade › Office classics; Neo's Serbian translation sent upstream (787); Neo DOS `ARCADE FREEGEOS` | FreeGEOS (bluewaysw, Apache-2.0, 2016 onward); Breadbox Ensemble (2001 to 2009); GeoWorks Ensemble (GeoWorks, PC, 1990) | 1 pm |
+| | **Theme 5 in all** | | **6.5 pm** |
+
 ## Size of 1.3
 
 | Part | About |
@@ -170,8 +182,9 @@ The owner accepted steps 1185 to 1199 on 23 December 2026 (*"All, as proposed"*)
 | Theme 3: menus from the Amiga world, steps 953 to 959 | 8 pm |
 | Check "keep or replace" for the free photo and video programs, step 1091 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1080 to 1091; added 23 December 2026) | 0.25 pm |
 | Theme 4: the games use the whole system, steps 1143 to 1158 | 16 pm |
+| Theme 5: GEOS ideas for Commodore owners, steps 1074 to 1077 | 6.5 pm |
 | Ideas from WildOS and HarmonyOS, steps 1191, 1198, 1199 (added 23 December 2026) | 9 pm |
-| **1.3 in all** | **about 123.75 pm** (about 2.2 % of 1.0); 168.75 to 213.75 pm if the three items move from 1.2 |
+| **1.3 in all** | **about 130.25 pm** (about 2.3 % of 1.0); 175.25 to 220.25 pm if the three items move from 1.2 |
 
 **Next free step number after this page: 1200** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)). Theme 4 takes 1143 to 1158, because 972 to 1142 were already taken by other pages and open pull requests on 23 December 2026, and 1159 to 1172 by another open pull request; 1173 to 1184 are taken by the Enforcer steps and 1185 to 1199 by the WildOS and HarmonyOS steps, so the next free number is **1200**.
 
