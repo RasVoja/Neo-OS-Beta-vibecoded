@@ -1,4 +1,4 @@
-# NBPOS Lite ARM (aarch64) – test on a phone or in QEMU
+# NBPOS ARM (aarch64) – test on a phone or in QEMU
 
 Package: the zip made by `scripts/make-arm-package.sh` (its name carries the step, the commit and the date, the same code as the ISO of that step). Phones the owner listed: for example Nothing Phone 2a, Redmi Turbo 5 Max; any 64-bit Android phone with 4 GB RAM should do.
 
@@ -22,7 +22,7 @@ Package: the zip made by `scripts/make-arm-package.sh` (its name carries the ste
 ## Tasks
 | No. | Try | Expect |
 |---|---|---|
-| 1 | `sh start-neo-arm.sh` | After a few seconds: `Neo Boing Platinum OS Lite: Fortress 0.1.0 (aarch64)`, then `BOOT:>` |
+| 1 | `sh start-neo-arm.sh` | After a few seconds: `Neo Boing Platinum OS: Fortress 0.1.0 (aarch64)`, then `BOOT:>` |
 | 2 | `VER` | `test build <date>, <commit>, aarch64` |
 | 3 | `HELP` | the list of commands |
 | 4 | `DIR` and `DIR DH0:` | files on BOOT: and DH0: |

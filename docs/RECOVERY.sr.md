@@ -1,6 +1,6 @@
 # Prva pomoć: recovery mod bez backupa particije
 
-[English](RECOVERY.md) · **Srpski** · Analiza, 3. decembar 2026. Sve na ovoj strani je **[lite]**. Vlasnik je odobrio korake 504 do 507 3. decembra 2026; kod još nije pisan.
+[English](RECOVERY.md) · **Srpski** · Analiza, 3. decembar 2026. Sve na ovoj strani je **[1.0]**. Vlasnik je odobrio korake 504 do 507 3. decembra 2026; kod još nije pisan.
 
 **Pitanje:** da li za krajnji recovery mod postoji bolje, lakše i manje rešenje od backupa cele particije, i da li backup particije treba da ostane kao izbor korisnika?
 

@@ -1,6 +1,6 @@
 # DreamCatcher: svaka ideja ima svoje mesto
 
-[English](DREAMCATCHER.md) · **Srpski** · Plan, 28. novembar 2026. · **[lite]**
+[English](DREAMCATCHER.md) · **Srpski** · Plan, 28. novembar 2026. · **[1.0]**
 
 DreamCatcher (Hvatač snova) je novi NBPOS program: **mapa uma**, **organizator dokumenata** i **pratilac toka rada** u jednom prozoru. Hvata ideje pre nego što odlete, pokazuje kako su dokumenti, ljudi i zadaci povezani i ide sa vama od prve skice do gotovog rada. Slogan: **„Svaka ideja ima svoje mesto.”**
 
@@ -30,6 +30,8 @@ Ime je radno; provera žiga dolazi pre izdanja (nekoliko proizvoda već koristi 
 ## Od mape do programa (dodato 30. novembra 2026)
 
 **Napravi program od ove mape** pretvara tablu u kostur Neo BASIC programa: središnji čvor je program, čvorovi deca postaju procedure sa beleškama kao komentarima, čvorovi označeni sa *Kad*, *Pitaj*, *Prikaži*, *Ponavljaj* ili *Biraj* postaju događaji i komande, slike i zvuci na čvorovima postaju redovi `USE`, a tabla toka rada postaje mala mašina stanja. Radi i obrnuto: Neo BASIC pokazuje svaki program kao mapu, a redovi napisani rukom se nikad ne prepisuju. U Dečjoj sobi mapa od slika postaje blokovi. Pravila i zasluge (FreeMind 2000, ThinkTank 1984, Leo, DRAKON 1986, Statecharts 1987): [NEO-BASIC.sr.md](NEO-BASIC.sr.md), odeljak 11 (M1 do M6); korak kodiranja 517.
+
+Pouke iz Epic-ovog Blueprints-a za put od mape do programa (priključci sa tipom, živi debager, snimač koji piše graf, automatizacija kao tok): predlog [BLUEPRINTS-LESSONS.sr.md](BLUEPRINTS-LESSONS.sr.md), koraci 1131 do 1142.
 
 ## Mozak, Beleške i Radni listovi (dodato 16. decembra 2026)
 

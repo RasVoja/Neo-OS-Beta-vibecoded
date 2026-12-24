@@ -68,7 +68,7 @@ extra="-smp 4"
 boot "neo.test"
 extra=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
-expect "Neo Boing Platinum OS Lite: Fortress"
+expect "Neo Boing Platinum OS: Fortress"
 expect "Release 0.1-dev, test build "
 # Four processors and the power registers, from the ACPI tables; all four
 # are started and share the jobs of the self-test (step 124).
@@ -114,7 +114,7 @@ expect "bin/hello-rust ("
 expect "Self-test: boot image ok (23 files"
 # Step 342: the system volume checked against its SHA-256 list.
 expect "^System volume: 22 files whole (SHA-256), read only."
-expect "runner: README says: Neo Boing Platinum OS Lite boot image"
+expect "runner: README says: Neo Boing Platinum OS boot image"
 expect "runner: bin/crash was stopped, as it should be"
 expect "Disk: virtio, [0-9]* sectors"
 expect "Self-test: disk ok (11 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, disk is read-only, writes refused, 0 frames leaked)"
@@ -173,8 +173,8 @@ expect "  BOOT:  *23 files"
 expect "  DH0:  *11 files"
 expect "  bin/neodos "
 expect "23 files on BOOT:"
-expect "Neo Boing Platinum OS Lite boot image"
-expect "Neo Boing Platinum OS Lite disk DH0:"
+expect "Neo Boing Platinum OS boot image"
+expect "Neo Boing Platinum OS disk DH0:"
 expect "DH0:> crash"
 expect "crash was stopped by the system; Neo DOS carries on"
 expect "nope: unknown command or program"
@@ -425,7 +425,7 @@ expect "^    In the LaserJet table: LaserJet 1020; duplex: by hand"
 expect "^    Takes: host-based (GDI): needs HP's firmware file"
 expect "^PRINT: 1 pages of the test page (A4, one side, 300 dpi, toner normal, 1 cop.) written to ram:t.pcl ([0-9]* bytes of PCL)."
 # Step 814: Serbian command names in both scripts, Serbian argument words.
-expect "^Neo Boing Platinum OS Lite boot image (x86_64)"
+expect "^Neo Boing Platinum OS boot image (x86_64)"
 expect "^  KOPIRAJ  *КОПИРАЈ  *COPY"
 expect "^  OBRIŠI  *ОБРИШИ  *DELETE"
 # Step 813: the bug report, written to RAM:, never sent.
@@ -506,7 +506,7 @@ expect "(BOOT: is read only, so this goes to DH0:t1.txt)"
 expect "^hi"
 expect "^Neo DOS 0.7 on Fortress"
 # VER (step 137): the release, build and kernel; $VER strings in programs.
-expect "^Neo Boing Platinum OS Lite 0.1-dev (test build [0-9-]*, [0-9a-f]*, x86_64)"
+expect "^Neo Boing Platinum OS 0.1-dev (test build [0-9-]*, [0-9a-f]*, x86_64)"
 expect "^Kernel: Fortress "
 # The fifth report (30.11.2026): the processor and the memory in VER and About.
 expect "^Machine: [0-9]* cores*, [0-9]* threads*, [0-9]*\.[0-9] GB RAM"
@@ -704,7 +704,7 @@ expect "^notes/hello.txt:1: Zdravo disk"
 expect "^r/b.txt:1: Zdravo svete"
 expect "^s/startup-sequence:1: echo Zdravo iz skripte"
 expect "^3 lines in 3 files on DH0:"
-expect "^README:1: Neo Boing Platinum OS Lite boot image"
+expect "^README:1: Neo Boing Platinum OS boot image"
 tar -tf "$rwdisk" >/dev/null 2>&1 || fail "tar cannot read the disk after RENAME"
 # HEAD and TAIL, on a file of four lines.
 input='echo uno > dh0:l.txt\recho dva >> dh0:l.txt\recho tri >> dh0:l.txt\recho cet >> dh0:l.txt\rhead dh0:l.txt 1\rtail dh0:l.txt 2\rdelete dh0:l.txt\rendcli\r'
@@ -1862,7 +1862,7 @@ expect "^LUX desk look: needs (LOOK/A)"
 input='basic for i=1 to 3: print i*i;" ";: next: print
 basic print len("Dijana"); " "; 7 mod 4: dos "echo iz basica"
 basic
-install groups lite
+install groups small
 install groups music,games
 endcli
 '
@@ -1875,7 +1875,7 @@ expect "^iz basica$"
 expect "^Neo BASIC (neo-basic.library): BASIC <file> runs a program"
 expect "^  \\[x\\] basics     Basics  *40 MB  Neo DOS, the desk"
 expect "^  \\[x\\] retro      Retro and Arcade  *350 MB"
-expect "^Choice: Lite, ~390 MB."
+expect "^Choice: Small, ~390 MB."
 expect "^  \\[x\\] music      Music  *700 MB  Gramophone, Wave, Production"
 expect "^Choice: My choice, ~1340 MB."
 # Step 866: WIZARD CATALOG writes a guide's texts as three catalogs,

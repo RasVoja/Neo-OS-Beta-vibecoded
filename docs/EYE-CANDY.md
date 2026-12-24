@@ -1,6 +1,6 @@
 # Eye candy: effects by GPU class, with Neo Zen kept
 
-*Added 2 December 2026. **Steps 425 to 428 coded on 4 December 2026** (class 0: profiles, `EFFECTS`, Win+E, snap, pointer finder, ripple, copper, Boing idle, Dijana reacts; see PROGRESS.md). **The rest of class 0 coded on 9 December 2026** (the owner's choice: rounded corners E14, MUI backgrounds E18 with the Pirot kilim as a Custom extra, button press E19, smooth scrolling E20, the screen sliding to the desk E23). Steps 429 to 434 wait for a graphics driver. Steps 425 to 435 ([lite]). Priority: MID. Years and versions we could not confirm are marked **to be checked**.*
+*Added 2 December 2026. **Steps 425 to 428 coded on 4 December 2026** (class 0: profiles, `EFFECTS`, Win+E, snap, pointer finder, ripple, copper, Boing idle, Dijana reacts; see PROGRESS.md). **The rest of class 0 coded on 9 December 2026** (the owner's choice: rounded corners E14, MUI backgrounds E18 with the Pirot kilim as a Custom extra, button press E19, smooth scrolling E20, the screen sliding to the desk E23). Steps 429 to 434 wait for a graphics driver. Steps 425 to 435 ([1.0]). Priority: MID. Years and versions we could not confirm are marked **to be checked**.*
 
 **English** · [Srpski](EYE-CANDY.sr.md)
 
@@ -9,7 +9,7 @@ The owner asked for a measured set of visual effects ("eye candy") for NBPOS, in
 1. keep **Neo Zen**, *the calm OS* ([NEO-ZEN.md](NEO-ZEN.md)), and
 2. use what the graphics card can really do.
 
-The answer on this page: **profiles** (Off, Calm, Full) that every computer understands, **GPU classes** that decide what is possible, and a **Custom** list where the user adds any extra effect their class supports. Everything here is **[lite]**: ordinary x86_64 and ARM computers, no Neo hardware.
+The answer on this page: **profiles** (Off, Calm, Full) that every computer understands, **GPU classes** that decide what is possible, and a **Custom** list where the user adds any extra effect their class supports. Everything here is **[1.0]**: ordinary x86_64 and ARM computers, no Neo hardware.
 
 ## In short
 

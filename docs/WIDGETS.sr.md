@@ -4,7 +4,7 @@
 
 **Odluka vlasnika projekta, 29. novembar 2026:** ne samo ikonifikacija. Svaki izvorni Neo program, i svaki podržani program u Linux kutiji koji to može, ima **vidžet oblik**. Kad ga umanjiš, ne nestaje kao ikonica: postaje mali živi vidžet na stolu na koji možeš da klikneš i da ga koristiš. Muzički plejer je prvi i uzorni primer: umanjen, to je mali plejer na stolu, kao muzički vidžet na početnom ekranu telefona.
 
-**Obim: [lite].** Vidžet režimu treba samo Neo sto i Neo Kit; radi na običnim x86_64 i ARM računarima (Raspberry Pi 5, Zen 2 ili Intel 10. generacije). Bez Neo hardvera.
+**Obim: [1.0].** Vidžet režimu treba samo Neo sto i Neo Kit; radi na običnim x86_64 i ARM računarima (Raspberry Pi 5, Zen 2 ili Intel 10. generacije). Bez Neo hardvera.
 
 ## Kako se uklapa u ono što je već planirano
 
@@ -61,8 +61,8 @@ Moto: **Muzika svuda i uvek.**
 
 **Odluka vlasnika projekta, 29. novembar 2026:** tema ne menja samo prozore i Traku. Fajl teme može da nosi i **skinove za sistemske programe**, pre svega za muzički plejer, i **jednu muzičku vizuelizaciju u svom stilu**, drugačiju za svaku temu.
 
-- **Skinovi u fajlu teme [lite]:** tema može da da sopstveni skin Gramofonu (prozor i vidžet), Satu, Kalendaru, Kalkulatoru, Meraču i malom plejeru Bioskopa: boje, pozadinu, oblik dugmića, font, crtež diska ili kasete. Program bez skina u temi prosto prati uobičajen izgled teme, pa tema nikad ne pokvari program. Jedan prekidač u Podešavanja › Izgled: *Koristi skinove programa iz teme* (podrazumevano uključeno) i, po programu, *zadrži moj skin*.
-- **Jedna vizuelizacija po temi [lite]:** svaka tema donosi jednu muzičku vizuelizaciju nacrtanu u svom stilu; vidi se u Gramofonu, u Koncertnom režimu i iza velikog muzičkog vidžeta. projectM ostaje za sve ostalo. Vizuelizacije su male skripte u temi (pozivi za crtanje iz Neo Kita, isti kao kod pločica), dovoljno lake za Raspberry Pi 5; smanjeno kretanje pokazuje mirnu sliku.
+- **Skinovi u fajlu teme [1.0]:** tema može da da sopstveni skin Gramofonu (prozor i vidžet), Satu, Kalendaru, Kalkulatoru, Meraču i malom plejeru Bioskopa: boje, pozadinu, oblik dugmića, font, crtež diska ili kasete. Program bez skina u temi prosto prati uobičajen izgled teme, pa tema nikad ne pokvari program. Jedan prekidač u Podešavanja › Izgled: *Koristi skinove programa iz teme* (podrazumevano uključeno) i, po programu, *zadrži moj skin*.
+- **Jedna vizuelizacija po temi [1.0]:** svaka tema donosi jednu muzičku vizuelizaciju nacrtanu u svom stilu; vidi se u Gramofonu, u Koncertnom režimu i iza velikog muzičkog vidžeta. projectM ostaje za sve ostalo. Vizuelizacije su male skripte u temi (pozivi za crtanje iz Neo Kita, isti kao kod pločica), dovoljno lake za Raspberry Pi 5; smanjeno kretanje pokazuje mirnu sliku.
 - **Skinove i vizuelizacije može da pravi svako:** nalaze se u folderu teme, pa autor teme ili korisnik može da ih doda ili promeni bez diranja programa; Obnova donosi nove kao i svaku temu.
 
 | Tema | Skin muzičkog plejera | Njena vizuelizacija |

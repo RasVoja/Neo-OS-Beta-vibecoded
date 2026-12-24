@@ -2,7 +2,7 @@
 
 [English](NEO-BASIC.md) · **Srpski** · Plan, 29. novembar 2026; ideje iz Hollywooda, vizuelno kodiranje i mapa uma u program dodati 30. novembra 2026. (odeljci 9 do 11).
 
-Neo BASIC je prvi jezik NBPOS-a: pokreće se u prozoru, dete može da otkuca `PRINT "Zdravo"` i pritisne Enter, a odrastao može u istom prozoru da napiše pravi program. Jezgro mu je SmallBASIC ([APP-NAMES.sr.md](APP-NAMES.sr.md)). Ova strana planira šta uzima iz BASIC-a koje su korisnici decenijama poboljšavali: **SuperBASIC** sa Sinclair QL-a sa **Toolkit II** i Toolkit-ovima zajednice, **SMSQ/E SBASIC**, **NextBASIC** sa ZX Spectrum Next-a i **BASIC 65** sa MEGA65. Sve je **[lite]**: samo softver, na običnim x86_64 i ARM računarima.
+Neo BASIC je prvi jezik NBPOS-a: pokreće se u prozoru, dete može da otkuca `PRINT "Zdravo"` i pritisne Enter, a odrastao može u istom prozoru da napiše pravi program. Jezgro mu je SmallBASIC ([APP-NAMES.sr.md](APP-NAMES.sr.md)). Ova strana planira šta uzima iz BASIC-a koje su korisnici decenijama poboljšavali: **SuperBASIC** sa Sinclair QL-a sa **Toolkit II** i Toolkit-ovima zajednice, **SMSQ/E SBASIC**, **NextBASIC** sa ZX Spectrum Next-a i **BASIC 65** sa MEGA65. Sve je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima.
 
 **Pravilo** (Vojin, 28. novembar 2026): bez novih programa. Svaka ideja na ovoj strani daje Neo BASIC-u (ili programu sa kojim već razgovara) više posla. Uređivač sprajtova nije nova aplikacija: `SPRITE EDIT` otvara režim pikselske umetnosti u NeoPhoto-u. „Zamrzivač” nije nova aplikacija: to je taster u Neo BASIC-u i u Arkadi.
 
@@ -183,6 +183,8 @@ Da, Neo BASIC može da se kodira vizuelno. Pravilo je **jedan program, više lic
 | V5 | **Putanje za ono što se kreće: `PATH 1 DRAW`, `SPRITE 2 FOLLOW PATH 1`** | Nacrtaj putanju mišem na pozornici; sprajt ili sloj je prati, sa brzinom i ponavljanjem, bez koda za svaki korak | AMAL, jezik animacije u AMOS-u (Europress, Amiga, 1990) | |
 | V6 | **Žive vrednosti na slici** | Dok program radi, svaki blok ili ikona toka pokazuje koliko puta se izvršila i koje vrednosti koristi; taster za zamrzavanje (B54) staje na bloku | Scratchovo živo izvršavanje (2007); ideja MEGA65 Freezera (B54) | |
 
+**Pouke iz Blueprints-a (predlog, 23. decembar 2026):** priključci i žice sa tipom, živi debager na grafu, pretraga čvorova po kontekstu, skupljanje u proceduru ili makro, događaji i interfejsi, i čista podela između Rust biblioteka i Neo BASIC-a, predloženi kao koraci 1131 do 1142 u [BLUEPRINTS-LESSONS.sr.md](BLUEPRINTS-LESSONS.sr.md).
+
 ## 11. Od DreamCatcher mape uma do programa, i nazad
 
 Da, i lako, jer je DreamCatcher tabla već običan tekstualni fajl čvorova i veza ([DREAMCATCHER.sr.md](DREAMCATCHER.sr.md)). **Napravi program od ove mape** u meniju DreamCatchera (i `FROM MAP "Ideje/Igra"` u Neo BASIC-u) pretvara tablu u kostur Neo BASIC programa po jednostavnim, vidljivim pravilima:
@@ -198,7 +200,7 @@ Da, i lako, jer je DreamCatcher tabla već običan tekstualni fajl čvorova i ve
 
 U **Dečjoj sobi** isto pravilo radi sa čvorovima-slikama i pogledom blokova (V1): dete nacrta mapu priče („mačka › skače › nađe ribu”) i dobije blokove koji je odigraju.
 
-Ništa ovde ne traži Neo hardver: sve u odeljcima 9 do 11 je **[lite]**.
+Ništa ovde ne traži Neo hardver: sve u odeljcima 9 do 11 je **[1.0]**.
 
 ## Šta dobijaju drugi programi (ne novi programi)
 
