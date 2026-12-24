@@ -2151,6 +2151,7 @@ const COMMANDS: &[&str] = &[
     "bookmarks",
     "comeover",
     "keymap",
+    "bright",
     "vault",
     "video",
     "convert",
@@ -6445,6 +6446,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("turbo") {
         // TURBO 8|16 (step 377).
         looks::turbo(arg);
+    } else if is("bright") || is("svetlo") {
+        // BRIGHT DARK ON|OFF (step 1358).
+        looks::bright(arg);
     } else if is("nightcat") || is("nocnamacka") {
         // NIGHTCAT PURPLE|ORANGE (step 378).
         looks::nightcat(arg);

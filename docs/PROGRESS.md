@@ -4416,6 +4416,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 23 of 24 December 2026: the rest of coming over from Windows (3 steps, second parts)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1353 | Program tips from Windows | `COMEOVER WINDOWS` (with `PRETEND` too) lists the programs it finds in Program Files and Program Files (x86), with the Neo program and the command to try | 16 programs in a table in `comeover.rs` (Office, LibreOffice, Firefox, Chrome, Brave, VLC, 7-Zip, WinRAR, Notepad++, Audacity, Winamp, GIMP, Inkscape, Adobe, Steam, OBS); each shown once |
+| 1354 | A bilingual first page | `STARTER` (SR `POCETAK`) opens in Serbian Latin, Serbian Cyrillic and English at once | question 1 takes sr, cyr, en or both |
+| 1358 | Bright Pane dark | `BRIGHT DARK ON|OFF` (SR `SVETLO TAMNO UKLJ|ISKLJ`) | ENVARC:brightdark, the desk's LOOK_FX 12; dark panels, a dark glass title, a light blue accent |
+
+- Where: `user/neodos/src/comeover.rs`, `bridges.rs`, `looks.rs`, `main.rs`; `user/display/src/main.rs`; `user/neo-rt/src/lib.rs`.
+- Not done: the Neo program names in the tips in Serbian; the centred start button of Bright Pane; the switch keys Windows used (Neo keeps Alt+Shift).
+- Tested in QEMU: COMEOVER WINDOWS PRETEND with Firefox and 7-Zip folders on a FAT32 stick, STARTER's first lines, BRIGHT DARK ON (picture).
+- About 95 h (1353 30, 1354 15, 1358 35, tests and docs 15; 0.6 person-months). Running total about 230.9 person-months, 4.32 % of 5 350.
+
 ## Round 22 of 24 December 2026: the keyboards from Windows, a smaller BOOT: (2 steps)
 
 | Step | What | End user | Power user |

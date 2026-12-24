@@ -1007,7 +1007,8 @@ pub const DESK_PAGES: u64 = 39;
 pub const CLOCK_FACE: u64 = 40;
 /// Effects of the looks (round 8, 23 December 2026): a0 1 the Spectrum's
 /// loading stripes and attribute clash for three seconds (`CLASH`, step
-/// 308), 2 the ICE stipple on the desk, a1 1 on or 0 off (step 267).
+/// 308), 2 the ICE stipple on the desk, a1 1 on or 0 off (step 267); 12
+/// Bright Pane's dark panels, a1 1 on or 0 off (step 1358).
 pub const LOOK_FX: u64 = 41;
 /// One row of your own pointer (step 371): a0 the row (0 to 18), a1 two
 /// bits a cell for its 12 cells (0 clear, 1 the edge, 2 the body); a0 99

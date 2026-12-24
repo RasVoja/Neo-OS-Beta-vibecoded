@@ -605,6 +605,18 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cr. Program tips from Windows, a bilingual first page, Bright Pane dark (24 December 2026, round 23)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `COMEOVER WINDOWS PRETEND` | after the plan: *Programs on this Windows and the Neo program for each*, one row for each program Neo knows in Program Files (Office, Firefox, VLC, 7-Zip, GIMP...) with the command to try (photo) |
+| 2 | `STARTER` (SR `POCETAK`) | the first lines are in Serbian Latin, Serbian Cyrillic and English at once; question 1 offers sr, cyr, en or both |
+| 3 | `SETENV SAVE look bright`, then `BRIGHT DARK ON` (SR `SVETLO TAMNO UKLJ`) | the same look with dark panels and a light blue accent (photo); `BRIGHT DARK OFF` brings the light panels back |
+
+Same as a list: 1) program tips in COMEOVER; 2) STARTER in three scripts; 3) BRIGHT DARK ON and OFF.
+
 ## 4cq. The keyboards from Windows, a smaller boot image (24 December 2026, round 22)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes.

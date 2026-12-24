@@ -733,17 +733,15 @@ pub fn picto(arg: &str) {
 
 /// STARTER: the three first-start questions, each answer kept.
 pub fn starter() {
-    println!(
-        "{}",
-        tr(
-            "Dobro došao u Neo! Tri kratka pitanja (Enter preskače).",
-            "Welcome to Neo! Three short questions (Enter skips)."
-        )
-    );
+    // Step 1354: the first page is readable before any choice, in Serbian
+    // Latin, Serbian Cyrillic and English at once.
+    println!("Srpski · Српски · English");
+    println!("Dobro došao u Neo! · Добро дошао у Нео! · Welcome to Neo!");
+    println!("Tri kratka pitanja · Три кратка питања · Three short questions (Enter)");
     // Step 1200: the first start is meant to take under two minutes.
     let began = neo_rt::clock();
     let mut line = [0u8; crate::LINE_MAX];
-    println!("1. {}", tr("Jezik: sr, en ili oba?", "Language: sr, en or both?"));
+    println!("1. Jezik · Језик · Language: sr, cyr, en, oba/both?");
     let lang = crate::morphos::ask_line(&mut line).map(|s| s.trim()).unwrap_or("");
     if word_is(lang, &["sr", "en", "cyr", "both", "oba"]) {
         let v = if word_is(lang, &["oba"]) { "both" } else { lang };
