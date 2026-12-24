@@ -288,13 +288,15 @@ only threads that used it), programs built with SSE2</td>
 <tr class="odd">
 <td>497</td>
 <td>NX on (EFER.NXE, also on every other processor): program data,
-stacks, heaps and device pages get the no-execute bit</td>
+stacks, heaps and device pages get the no-execute bit <strong>First part
+coded (17 December 2026), REAL-PC-TEST 4by.</strong></td>
 <td>CPUID 8000_0001</td>
 <td>0.2 pm</td>
 </tr>
 <tr class="even">
 <td>498</td>
-<td>Global kernel pages (CR4.PGE, G bit on kernel entries)</td>
+<td>Global kernel pages (CR4.PGE, G bit on kernel entries) <strong>First
+part coded (17 December 2026), REAL-PC-TEST 4by.</strong></td>
 <td>CPUID 1</td>
 <td>0.1 pm</td>
 </tr>
@@ -308,13 +310,15 @@ flush), INVPCID where present</td>
 <tr class="even">
 <td>500</td>
 <td>SMEP, SMAP (STAC/CLAC around every copy from or to a program) and
-UMIP</td>
+UMIP <strong>First part coded (17 December 2026), REAL-PC-TEST
+4by.</strong></td>
 <td>CPUID 7</td>
 <td>0.4 pm</td>
 </tr>
 <tr class="odd">
 <td>501</td>
-<td>1 GB pages for the kernel's identity map</td>
+<td>1 GB pages for the kernel's identity map <strong>First part coded
+(17 December 2026), REAL-PC-TEST 4by.</strong></td>
 <td>CPUID 8000_0001</td>
 <td>0.1 pm</td>
 </tr>
@@ -331,7 +335,8 @@ versions chosen at start</td>
 <td>The profile in About and Settings › This computer, and in the level
 detection of <a href="REQUIREMENTS.html">REQUIREMENTS</a> (steps 400 to
 411); <code>SETENV SAVE cpu-profile base</code> forces a lower profile
-for tests</td>
+for tests <strong>First part coded (17 December 2026), REAL-PC-TEST
+4by.</strong></td>
 <td>495</td>
 <td>0.2 pm</td>
 </tr>

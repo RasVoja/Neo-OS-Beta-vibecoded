@@ -272,6 +272,14 @@ pub fn free_bytes() -> Result<u64, &'static str> {
     Ok(total.saturating_sub(end + 3) * SECTOR as u64)
 }
 
+/// Bytes of the disk its files take now (with their headers and the end
+/// marker): `free_bytes` and this add up to the whole disk or partition.
+pub fn used_bytes() -> Result<u64, &'static str> {
+    let total = virtio_blk::sectors().ok_or("no disk")?;
+    let end = with_index(|ix| ix.end)?;
+    Ok((end + 3).min(total) * SECTOR as u64)
+}
+
 /// A ustar header for a regular file.
 pub(crate) fn header(name: &str, size: u64, mode: u64, crc: Option<u32>) -> [u8; SECTOR] {
     let mut h = [0u8; SECTOR];

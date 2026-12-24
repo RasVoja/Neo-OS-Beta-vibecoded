@@ -6,5 +6,5 @@ license = "GPL-3.0-or-later"
 description = "Key numbers to characters for Neo keyboard drivers: US and Serbian Latin layouts"
 
 [lib]
-test = false
+test = true
 bench = false
