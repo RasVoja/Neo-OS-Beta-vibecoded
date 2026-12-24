@@ -86,6 +86,7 @@ The kernel's `build.rs` builds the `user/` workspace and embeds the programs the
 7. **One step per pull request,** with a short entry in `docs/PROGRESS.md`: what changed and how it is tested.
 8. **Clippy has no errors.** CI runs `cargo clippy` on the kernel (x86_64 and AArch64), `user/` and `loader/`; fix new warnings in the code you touch.
 9. **AI coding agents follow [AI_ENGINEERING_RULES.md](AI_ENGINEERING_RULES.md)** (CI green on the final commit, no boot claim without an observed boot, a regression test with every bug fix).
+10. **Every new feature brings one end-user improvement and one customisation improvement** (the owner, 23 December 2026). Its step says in one line what gets easier for someone who never opens Prefs and in one line what a person can change, script or switch off, and it passes the ten-point list in [docs/EASY-EVERY-DAY.md](docs/EASY-EVERY-DAY.md).
 
 ## Adding a user program
 

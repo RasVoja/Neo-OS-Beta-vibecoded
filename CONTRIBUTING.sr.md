@@ -86,6 +86,7 @@ Reči na komandnoj liniji jezgra:
 7. **Jedan korak po pull request-u,** uz kratak unos u `docs/PROGRESS.md`: šta se promenilo i kako je testirano.
 8. **Clippy bez grešaka.** CI pokreće `cargo clippy` na jezgru (x86_64 i AArch64), `user/` i `loader/`; nova upozorenja popravi u kodu koji diraš.
 9. **AI agenti koji pišu kod poštuju [AI_ENGINEERING_RULES.sr.md](AI_ENGINEERING_RULES.sr.md)** (CI zelen na poslednjem commitu, nema tvrdnje o podizanju bez viđenog podizanja, regresioni test uz svaku popravku).
+10. **Svaka nova funkcija donosi jedno poboljšanje za krajnjeg korisnika i jedno za prilagođavanje** (vlasnik, 23. decembar 2026). Njen korak u jednom redu kaže šta postaje lakše nekome ko nikad ne otvara Prefs, a u jednom redu šta čovek može da promeni, skriptuje ili isključi, i prolazi listu od deset tačaka u [docs/EASY-EVERY-DAY.sr.md](docs/EASY-EVERY-DAY.sr.md).
 
 ## Dodavanje korisničkog programa
 
