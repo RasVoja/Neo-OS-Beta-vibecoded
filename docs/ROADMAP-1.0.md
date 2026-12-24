@@ -907,7 +907,7 @@ The owner asked on 23 December 2026, after the check in [ADDITIONS-MAPPING.md](A
 | 1017 | **Chronos**: snapshots, *Back to yesterday* opens a past day read-only as `CHRONOS:2026-11-27/` ([PLAN9.md](PLAN9.md)) | Plan 9 Venti and Fossil (Bell Labs, 2002) | in the base estimate | planned |
 | 1018 | **Open Translation by right-click**: *Translate to…* in Cabinet, Quill, Voyager, Reader and Letter, offline (LibreTranslate or Argos), never Google | LibreTranslate (2020), Argos Translate (2020) | 3 pm (estimate) | planned |
 | 1019 | **Classic games pack** (Solitaire, FreeCell, Hearts, Minesweeper) and the **Crystal** base game ([GAMES.md](GAMES.md)) | Windows classics (1990 to 1992), Columns (Sega, 1990) | 2 pm (estimate) | planned, first game to ship |
-| 1020 | **"Millionaires" easter egg** for the milestone, low priority, after the ISO; the text waits for the owner | Only Fools and Horses (BBC, 1981) | 0.1 pm | waits for the owner's text |
+| 1020 | **"Millionaires" easter egg** (decided by the owner, 24 December 2026): Dijana says in her bubble *"This time next year, we'll be millionaires!"* (SR *„Dogodine u ovo vreme, bićemo milioneri!”*) when the progress passes a round milestone (5 %, 10 %, …) and when you type `MILLIONAIRES` (SR `MILIONERI`) in Neo DOS; credit *Only Fools and Horses (BBC, 1981)* in About as a short attributed quote, no music or characters from the series; under the one *Jokes* switch, never on battery or with *reduced motion* ([EASTER-EGGS.md](EASTER-EGGS.md)) | Only Fools and Horses (BBC, 1981) | 0.1 pm | planned, low priority, after the ISO |
 
 **1.1**
 

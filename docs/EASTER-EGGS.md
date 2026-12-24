@@ -201,6 +201,10 @@ In the **Osternostalgie** look ([OSTERNOSTALGIE.md](OSTERNOSTALGIE.md)): `ROBI` 
 
 In the **Yugonostalgia** look ([YUGONOSTALGIA.md](YUGONOSTALGIA.md)): `GALAKSIJA` turns the screen into a Galaksija for ten seconds; `GURAJ` (push) sends a small car across the desk that stalls and is pushed to start; `STAFETA` runs the relay baton around the open windows; `PLAVIVOZ` sends a blue train along the bottom of the desk; `SAMOUPRAVA` lets a workers' council of tiny figures vote on your next command (always approved); a shutdown after midnight says *"End of programme. Good night."* No flags, red star, portraits or 1990s wars. **Inspired by:** Galaksija (Voja Antonić, 1983), the Relay of Youth (1945 to 1987), the Blue Train (from 1959), JRT test cards. Part of step 585.
 
+## "Millionaires" for the milestones (added 24 December 2026, step 1020)
+
+Dijana says in her bubble *"This time next year, we'll be millionaires!"* when the progress passes a round milestone (5 %, 10 %, …) and when you type `MILLIONAIRES` in Neo DOS. Credit in About: *Only Fools and Horses* (BBC, 1981), a short attributed quote; no music, pictures or characters from the series. The owner chose the text, Dijana, both triggers, the credit and the one *Jokes* switch (24 December 2026).
+
 ## Rules for every joke
 
 1. It never hides the real message: an error first says what happened and what to do.
