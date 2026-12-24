@@ -1384,3 +1384,6 @@ pub const HW_CLIP: u64 = 44;
 pub const HW_PRINTERS: u64 = 45;
 /// ENERGY (step 579): `rapl <source> <microjoules> <ticks>` or `none <why>`.
 pub const HW_ENERGY: u64 = 46;
+/// HW 47 (step 1353): "<USB0|USB1|DH1> <dir/>", the names in one
+/// directory of a mounted volume, one a line.
+pub const HW_LIST_UNDER: u64 = 47;

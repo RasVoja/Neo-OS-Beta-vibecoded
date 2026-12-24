@@ -49,7 +49,7 @@ pub struct Look {
 }
 
 /// Every look, in the chooser's order.
-pub const LOOKS: [Look; 28] = [
+pub const LOOKS: [Look; 29] = [
     Look {
         number: 0,
         name: "Neo Silver",
@@ -584,6 +584,29 @@ pub const LOOKS: [Look; 28] = [
         },
         resident: "Dijana",
         progress: ("Puna crvena traka", "A solid red bar"),
+        sounds: "chip",
+    },
+    // Step 1358 (first part): flat light panels, rounded corners, a light
+    // glass title, the familiar blue of Windows 10 and 11, drawn for Neo.
+    // Inspired by: AnduinOS 2.0 (Anduin Xue, Ubuntu based, 2026), Windows
+    // 11 Fluent (Microsoft, 2021); no Microsoft names, logos or icons.
+    Look {
+        number: 28,
+        name: "Bright Pane",
+        word: "bright",
+        aliases: "bright,brightpane,pane,vedro,vedrookno,okno",
+        colours: Colours {
+            wall_top: 0xDCE8F5,
+            wall_bottom: 0x9EBEDF,
+            window: 0xF3F3F3,
+            page: 0xFFFFFF,
+            ink: 0x1B1B1B,
+            muted: 0x5F5F5F,
+            line: 0xD0D0D0,
+            accent: 0x0067C0,
+        },
+        resident: "Dijana",
+        progress: ("Tanka plava traka", "A thin blue bar"),
         sounds: "chip",
     },
 ];

@@ -182,6 +182,41 @@ fn listing_of(mt: &mut Mount) -> Result<&Vec<(String, u64, u64)>, &'static str> 
     mt.list.as_ref().ok_or("no listing")
 }
 
+/// HW 47 (step 1353): "<USB0|USB1|DH1> <dir/>": the names in one
+/// directory, one a line, directories ending in "/". NTFS walks to the
+/// directory itself; FAT and exFAT take the names from their listing.
+pub fn list_under(args: &str) -> String {
+    let (vol, dir) = args.trim().split_once(' ').unwrap_or((args.trim(), ""));
+    let Some(i) = NAMES.iter().position(|n| n.eq_ignore_ascii_case(vol.trim_end_matches(':'))) else {
+        return String::from("error no such volume\n");
+    };
+    let dir = dir.trim().trim_start_matches('/');
+    let r = with_mount(i, |mt| {
+        if let Handler::Ntfs(n) = &mt.fs {
+            return n.list_dir(dir);
+        }
+        Ok(listing_of(mt)?
+            .iter()
+            .filter_map(|e| {
+                let rest = e.0.strip_prefix(dir)?;
+                let inner = rest.trim_end_matches('/');
+                (!inner.is_empty() && !inner.contains('/')).then(|| String::from(rest))
+            })
+            .collect())
+    });
+    match r {
+        Ok(names) => {
+            let mut t = String::new();
+            for n in names {
+                t.push_str(&n);
+                t.push('\n');
+            }
+            t
+        }
+        Err(e) => alloc::format!("error {}\n", e),
+    }
+}
+
 /// Whether volume `i` has something mounted.
 pub fn present(i: usize) -> bool {
     with_mount(i, |_| Ok(())).is_ok()
