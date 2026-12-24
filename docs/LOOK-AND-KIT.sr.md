@@ -2,7 +2,7 @@
 
 [English](LOOK-AND-KIT.md) · **Srpski** · Plan, 28. novembar 2026.
 
-Na Amigi su tri stvari činile da programi različitih autora izgledaju kao jedan sistem: **MUI** (jedan skup kontrola koji koristi svaki program, a korisnik ga podesi jednom), **MagicWB** (jedna mala paleta zbog koje se sve ikone slažu) i, na AmigaOS 4, paket **Enhancer Software** (moderne klase, handleri i alati povrh sistema). NBPOS istu ideju unosi u **Neo Kit**, da svaki Neo program izgleda i ponaša se isto. Sve ovde je **[lite]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
+Na Amigi su tri stvari činile da programi različitih autora izgledaju kao jedan sistem: **MUI** (jedan skup kontrola koji koristi svaki program, a korisnik ga podesi jednom), **MagicWB** (jedna mala paleta zbog koje se sve ikone slažu) i, na AmigaOS 4, paket **Enhancer Software** (moderne klase, handleri i alati povrh sistema). NBPOS istu ideju unosi u **Neo Kit**, da svaki Neo program izgleda i ponaša se isto. Sve ovde je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
 
 Zasluge navodimo što poštenije možemo; gde detalj originala još treba proveriti, red to i kaže.
 
@@ -51,7 +51,7 @@ Sve vrednosti prolaze proveru kontrasta u fajlu teme (K7); čitač ekrana i rad 
 
 ## Još šest izgleda u porodici tema (dodato 29. novembra 2026)
 
-Šest novih tema koristi isti fajl teme (K7), iste Neo Kit klase (K1) i iste Neo ikone (K5); svi detalji i zasluge u [THEMES.sr.md](THEMES.sr.md). Svaka je **[lite]**.
+Šest novih tema koristi isti fajl teme (K7), iste Neo Kit klase (K1) i iste Neo ikone (K5); svi detalji i zasluge u [THEMES.sr.md](THEMES.sr.md). Svaka je **[1.0]**.
 
 | # | Tema | Šta donosi Neo Kit-u | Inspirisano sa (platforma, godina) |
 | --- | --- | --- | --- |
@@ -59,14 +59,14 @@ Sve vrednosti prolaze proveru kontrasta u fajlu teme (K7); čitač ekrana i rad 
 | K13 | **Workbench Look** (AROS varijanta) | Sivo i plavo, ravne zakošene ivice, četvrtasti uglovi, font Neo Topaz, pozadine sa šarom, izborni meniji na desno dugme | AmigaOS Workbench 3.1 (Commodore, 1994); AROS (otvoren kod, od 1995) |
 | K14 | **AmigaOS 4 Look** | 24-bitne ikone, providni prozori, gedžeti u Reaction stilu, dok | AmigaOS 4.1 sa ReAction-om i AmiDock-om (Hyperion, 2008) |
 | K15 | **Zlatni ormarić** | Crno i zlatno, ikone savršene do piksela, navigacija fokusa gejmpedom u svakom Neo Kit programu | Neo Geo MVS i AES (SNK, 1990) |
-| K16 | **GEOS Look** | Crno-belo ili četiri boje, šare za popunu, mali prozori, najlakši put crtanja („retro lite”) | GEOS (Berkeley Softworks, Commodore 64, 1986) |
+| K16 | **GEOS Look** | Crno-belo ili četiri boje, šare za popunu, mali prozori, najlakši put crtanja („retro lako”) | GEOS (Berkeley Softworks, Commodore 64, 1986) |
 | K17 | **Spectrum Look** | 15 boja, atributske ćelije 8 x 8, ram ekrana, BRIGHT za fokus, meni 128, Next režim | ZX Spectrum 128 (Sinclair Research, 1985/1986); ZX Spectrum Next (2017 do 2020) |
 
 Šta Neo Kit dobija za njih: crtanje gradijenata i providnosti u kompozitoru (K12, K14), navigaciju fokusa gejmpedom (K15), lak put bez efekata (K16) i crtač atributskih ćelija (K17). **Koraci 304 do 309**, oko **5 čovek-meseci** ([THEMES.sr.md](THEMES.sr.md)).
 
 ## Još devet izgleda: Windows, Linux i Atari TOS (dodato 29. novembra 2026)
 
-Devet novih tema nad istim fajlom teme (K7), Neo Kit klasama (K1) i Neo ikonama (K5); svi detalji i zasluge u [THEMES.sr.md](THEMES.sr.md). Svaka je **[lite]**. Windows izgledi imaju Neo imena, jer su Windows, Luna i Aero Microsoft-ova imena.
+Devet novih tema nad istim fajlom teme (K7), Neo Kit klasama (K1) i Neo ikonama (K5); svi detalji i zasluge u [THEMES.sr.md](THEMES.sr.md). Svaka je **[1.0]**. Windows izgledi imaju Neo imena, jer su Windows, Luna i Aero Microsoft-ova imena.
 
 | # | Tema | Šta donosi Neo Kit-u | Inspirisano sa (platforma, godina) |
 | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ Devet novih tema nad istim fajlom teme (K7), Neo Kit klasama (K1) i Neo ikonama 
 
 ## Tri konzolna izgleda (dodato 29. novembra 2026)
 
-Još tri teme nad istim fajlom teme (K7); detalji i zasluge u [THEMES.sr.md](THEMES.sr.md). Svaka je **[lite]** i prati *Poštovanje konzolnih brendova* ispod.
+Još tri teme nad istim fajlom teme (K7); detalji i zasluge u [THEMES.sr.md](THEMES.sr.md). Svaka je **[1.0]** i prati *Poštovanje konzolnih brendova* ispod.
 
 | # | Tema | Šta donosi Neo Kit-u | Inspirisano (platforma, godina) |
 | --- | --- | --- | --- |
@@ -96,7 +96,7 @@ Još tri teme nad istim fajlom teme (K7); detalji i zasluge u [THEMES.sr.md](THE
 
 ## Traka napretka prati temu (dodato 2. decembra 2026)
 
-**Danas, u kodu:** jedina traka napretka u NBPOS Lite je ona u prozoru *Zdravo* (`user/hello-window`): stalna narandžasta traka (`#C86F00`) koja se puni u deset koraka. Ona **još ne prati** temu, a samoprovera pri pokretanju proverava baš tu boju. **Traka napretka** u Neo Kit-u (K1) planirana je za korak 223, a fajl teme (K7) za korak 224; ovaj odeljak kaže kako traka uzima izgled iz teme i kako je sami menjate.
+**Danas, u kodu:** jedina traka napretka u NBPOS je ona u prozoru *Zdravo* (`user/hello-window`): stalna narandžasta traka (`#C86F00`) koja se puni u deset koraka. Ona **još ne prati** temu, a samoprovera pri pokretanju proverava baš tu boju. **Traka napretka** u Neo Kit-u (K1) planirana je za korak 223, a fajl teme (K7) za korak 224; ovaj odeljak kaže kako traka uzima izgled iz teme i kako je sami menjate.
 
 | # | Šta | Kako radi | Inspirisano sa (platforma, godina) |
 | --- | --- | --- | --- |

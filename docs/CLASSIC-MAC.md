@@ -2,7 +2,7 @@
 
 **English** · [Srpski](CLASSIC-MAC.sr.md) · Plan, 18 November 2026
 
-Neo's look takes as many ideas as it can from the classic Mac OS (see the specification, chapter 8b, and the retro theme "First Desk"). This page plans two features around the open project [Kelsidavis/System7](https://github.com/Kelsidavis/System7), a reimplementation of Macintosh System 7 for x86 that boots through GRUB and Multiboot2, as Neo Lite now does.
+Neo's look takes as many ideas as it can from the classic Mac OS (see the specification, chapter 8b, and the retro theme "First Desk"). This page plans two features around the open project [Kelsidavis/System7](https://github.com/Kelsidavis/System7), a reimplementation of Macintosh System 7 for x86 that boots through GRUB and Multiboot2, as Neo Boing Platinum OS now does.
 
 ## What the project is (checked 18 November 2026)
 

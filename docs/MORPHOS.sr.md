@@ -2,7 +2,7 @@
 
 [English](MORPHOS.md) · **Srpski** · Plan, 28. novembar 2026; deo MorphOS 3.x i BasicWorks dodat 16. decembra 2026.
 
-**MorphOS** (prva javna izdanja od 2000, redovna izdanja od 2002. na PowerPC Mac-ovima i Pegasos pločama) je sistem u Amiga duhu koji je sačuvao Amiga osećaj i učinio ga brzim i modernim: radna površina *Ambient*, MUI programi, brzo pokretanje i miran, dosledan izgled. NBPOS već mnogo uzima od Amige ([AMIGA.sr.md](AMIGA.sr.md)); ova strana navodi sedam svakodnevnih pogodnosti koje korisnici MorphOS-a vole. Sve ovde je **[lite]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
+**MorphOS** (prva javna izdanja od 2000, redovna izdanja od 2002. na PowerPC Mac-ovima i Pegasos pločama) je sistem u Amiga duhu koji je sačuvao Amiga osećaj i učinio ga brzim i modernim: radna površina *Ambient*, MUI programi, brzo pokretanje i miran, dosledan izgled. NBPOS već mnogo uzima od Amige ([AMIGA.sr.md](AMIGA.sr.md)); ova strana navodi sedam svakodnevnih pogodnosti koje korisnici MorphOS-a vole. Sve ovde je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
 
 Zasluge navodimo što poštenije možemo. Gde detalj iz MorphOS originala još treba proveriti na pravoj MorphOS mašini, red to i kaže; ispravke su dobrodošle kao issue.
 
@@ -40,7 +40,7 @@ Oko **9 čovek-meseci**: montiranje slika 1,5, traka putanje 0,5, meniji na dugm
 
 ## Drugi Amiga putevi: p.OS, Amithlon i Amiga Anywhere (dodato 29. novembra 2026)
 
-MorphOS je bio jedan od nekoliko pokušaja oko 2000. da se Amiga ponese dalje. Tri druga nisu uspela kao proizvodi, ali su ostavila dobre ideje. NBPOS od svakog uzima po jednu konkretnu stvar. Sve tri su **[lite]**.
+MorphOS je bio jedan od nekoliko pokušaja oko 2000. da se Amiga ponese dalje. Tri druga nisu uspela kao proizvodi, ali su ostavila dobre ideje. NBPOS od svakog uzima po jednu konkretnu stvar. Sve tri su **[1.0]**.
 
 ### p.OS (proDAD, 1996 do 1998)
 

@@ -4,7 +4,7 @@
 
 **Decision of the project owner, 29 November 2026:** not only iconify. Every native Neo program, and every supported program in the Linux box that can, has a **widget form**. Minimise it and it does not go away as an icon: it becomes a small live widget on the desk that you can click and use. The music player is the first and the model example: minimised, it is a small player on the desk, like the music widget on a phone's home screen.
 
-**Scope: [lite].** Widget mode needs only the Neo desk and Neo Kit; it runs on ordinary x86_64 and ARM PCs (a Raspberry Pi 5, a Zen 2 or 10th-generation Intel PC). No Neo hardware.
+**Scope: [1.0].** Widget mode needs only the Neo desk and Neo Kit; it runs on ordinary x86_64 and ARM PCs (a Raspberry Pi 5, a Zen 2 or 10th-generation Intel PC). No Neo hardware.
 
 ## How it fits what is already planned
 
@@ -61,8 +61,8 @@ Motto: **Music everywhere, always.**
 
 **Decision of the project owner, 29 November 2026:** a theme does not only change windows and the Bar. A theme file may also carry **skins for the system programs**, the music player first, and **one music visualisation of its own style**, different for every theme.
 
-- **Skins in the theme file [lite]:** a theme may give Gramophone (window and widget), Clock, Calendar, Calculator, Meter and Cinema's small player a skin of their own: colours, a backdrop, button shapes, the font, the disc or cassette drawing. A program with no skin in the theme simply follows the theme's normal look, so a theme never breaks a program. One switch in Settings › Look: *Use the theme's program skins* (on by default) and, per program, *keep my own skin*.
-- **One visualisation per theme [lite]:** every theme brings one music visualisation drawn in its style; it shows in Gramophone, in Concert mode and behind the large music widget. projectM stays for everything else. Visualisations are small scripts in the theme (Neo Kit drawing calls, the same as tiles), light enough for a Raspberry Pi 5; reduced motion shows a still frame.
+- **Skins in the theme file [1.0]:** a theme may give Gramophone (window and widget), Clock, Calendar, Calculator, Meter and Cinema's small player a skin of their own: colours, a backdrop, button shapes, the font, the disc or cassette drawing. A program with no skin in the theme simply follows the theme's normal look, so a theme never breaks a program. One switch in Settings › Look: *Use the theme's program skins* (on by default) and, per program, *keep my own skin*.
+- **One visualisation per theme [1.0]:** every theme brings one music visualisation drawn in its style; it shows in Gramophone, in Concert mode and behind the large music widget. projectM stays for everything else. Visualisations are small scripts in the theme (Neo Kit drawing calls, the same as tiles), light enough for a Raspberry Pi 5; reduced motion shows a still frame.
 - **Skins and visualisations are made by anyone:** they live in the theme folder, so a theme author or a user can add or change them without touching the program; Renewal brings new ones like any theme.
 
 | Theme | Music player skin | Its visualisation |

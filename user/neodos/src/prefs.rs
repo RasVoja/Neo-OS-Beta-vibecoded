@@ -221,8 +221,8 @@ const PREFS: [Pref; 52] = [
         SYSTEM,
         ("Šta da instaliram (grupe programa)", "What to install (groups of programs)"),
         "installgroups",
-        "INSTALL GROUPS LITE|ALL|<grupe|groups>",
-        "instalacija install grupe groups paketi packages lite",
+        "INSTALL GROUPS SMALL|ALL|<grupe|groups>",
+        "instalacija install grupe groups paketi packages small malo",
         false,
     ),
     // Step 860: Settings › Devices, the one list of neo-hw.library.

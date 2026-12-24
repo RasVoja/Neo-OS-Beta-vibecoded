@@ -1,4 +1,4 @@
-# Bluetooth u NBPOS Lite
+# Bluetooth u NBPOS
 
 [English](BLUETOOTH.md) · **Srpski** · Ažurirano 28. novembra 2026
 
@@ -14,6 +14,6 @@
 3. Bluetooth panel na desktopu (lista, uparivanje, zaboravljanje), uz Dijaninu pomoć.
 4. Kasnije: zvuk (A2DP) i prenos fajlova.
 
-Oznaka: **[next]** za korak 1, **[lite]** za ostalo.
+Oznaka: **[next]** za korak 1, **[1.0]** za ostalo.
 
 Na putu do 1.0 (10. decembar 2026) stavke 1 i 2 su **korak 627**, stavke 3 i 4 (sa slušalicama, medijskim tasterima i slanjem fajlova) **korak 628**; vidi [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).

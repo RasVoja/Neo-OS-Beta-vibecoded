@@ -29,13 +29,13 @@
 <h1 id="cpu-profili-fpu-i-mmu">CPU profili: FPU i MMU</h1>
 <p><a href="../html-en/CPU-PROFILES.html">English</a> · <strong>Srpski</strong> ·
 Plan i prvi korak, 3. decembar 2026. (MID prioritet)</p>
-<p>Neo Boing Platinum OS Lite radi na običnim x86_64 PC računarima.
-Treba da koristi ono što noviji procesor ume (AVX2 vektorsku jedinicu
-Zen 2, PCID Intel 10. generacije), a da i dalje radi na minimumu, Athlon
-64 X2 ili Core 2. Ova stranica to deli na tri <strong>profila</strong>.
-Za svaku mogućnost piše da li je Lite koristi, kako se prepoznaje preko
-CPUID i šta se dešava kad je procesor nema. <strong>Mogućnost koje nema
-nikad ne obara sistem: Lite se vraća na stariji način.</strong></p>
+<p>Neo Boing Platinum OS radi na običnim x86_64 PC računarima. Treba da
+koristi ono što noviji procesor ume (AVX2 vektorsku jedinicu Zen 2, PCID
+Intel 10. generacije), a da i dalje radi na minimumu, Athlon 64 X2 ili
+Core 2. Ova stranica to deli na tri <strong>profila</strong>. Za svaku
+mogućnost piše da li je NBPOS koristi, kako se prepoznaje preko CPUID i
+šta se dešava kad je procesor nema. <strong>Mogućnost koje nema nikad ne
+obara sistem: NBPOS se vraća na stariji način.</strong></p>
 <h2 id="šta-je-urađeno-korak-495">Šta je urađeno (korak 495)</h2>
 <p>Pri svakom startu Fortress čita CPUID i upisuje tri reda u boot
 log:</p>
@@ -96,8 +96,8 @@ Intelu</td>
 <p>Isto kao običan tekst:</p>
 <ul>
 <li>Bazni AMD64 je minimum: x87, MMX, SSE i SSE2 za brojeve; NX,
-globalne stranice, PAT i stranice od 2 MB za memoriju. Sve u Lite-u mora
-da radi samo sa ovim.</li>
+globalne stranice, PAT i stranice od 2 MB za memoriju. Sve u NBPOS-u
+mora da radi samo sa ovim.</li>
 <li>Srednji dodaje SSE3 do SSE4.2, POPCNT i CMPXCHG16B; često stranice
 od 1 GB, a na Intelu PCID.</li>
 <li>Zen 2 / Intel 10. gen. dodaje AVX, AVX2, FMA3, F16C, BMI i MOVBE, i
@@ -105,8 +105,8 @@ SMEP i SMAP. PCID postoji samo na Intelu: Zen 2 ga nema.</li>
 <li>AVX-512 (Ice Lake, mobilna 10. generacija, i Zen 4) se beleži kao
 dodatak, nikad nije potreban.</li>
 </ul>
-<h2 id="svaka-mogućnost-cpuid-upotreba-u-lite-u-rezerva">Svaka
-mogućnost: CPUID, upotreba u Lite-u, rezerva</h2>
+<h2 id="svaka-mogućnost-cpuid-upotreba-u-nbpos-u-rezerva">Svaka
+mogućnost: CPUID, upotreba u NBPOS-u, rezerva</h2>
 <table>
 <thead>
 <tr class="header">
@@ -115,7 +115,7 @@ mogućnost: CPUID, upotreba u Lite-u, rezerva</h2>
 <th>Bazni</th>
 <th>Zen 2</th>
 <th>Intel 10.</th>
-<th>Upotreba u Lite-u</th>
+<th>Upotreba u NBPOS-u</th>
 <th>Rezerva</th>
 </tr>
 </thead>
@@ -456,7 +456,7 @@ spor</td>
 <tr class="even">
 <td>Windows x64 prenosi decimalne brojeve u XMM; MSVC
 <code>long double</code> je 64-bitni</td>
-<td>potvrđeno, ali o Windows-u, ne o Lite-u</td>
+<td>potvrđeno, ali o Windows-u, ne o NBPOS-u</td>
 <td>Microsoft x64 calling convention</td>
 </tr>
 <tr class="odd">
@@ -513,7 +513,7 @@ SSE3 na Athlon 64 X2 i napomene o NX, CR3, PGE i INVLPG. Netačno je "Zen
 2 ima PCID". Sumnjivo ili netačno: brz gather na Zen 2, "LOCK + INVLPG",
 CLFLUSH za DMA i "bez Spectre usporenja". Nije potvrđeno: AMD-V u QNX
 Hypervisoru. Napomene o Windows kompajlerima su tačne, ali nisu važne za
-Lite. Zadržano je samo ono što običan PC može da koristi; QNX kontekst
+NBPOS. Zadržano je samo ono što običan PC može da koristi; QNX kontekst
 je izostavljen.</p>
 <h2 id="srpski-ugao">Srpski ugao</h2>
 <p><code>PROFILE</code> i boot redovi dobijaju srpski tekst sa koracima

@@ -41,7 +41,7 @@ Rečima: GEOS je ponovo živ jer novi Commodore hardver (C64 Ultimate, Ultimate 
 | Više zadataka (MegaPatch menadžer zadataka) | Neo je višezadaćni od početka; Domar | urađeno |
 | Klipbord | Isečci (istorija klipborda) | 218 |
 | Jedna kancelarija: pisanje, tabele, crtanje | Pero, Abakus, Platno | plan |
-| GEOS na telefonu (Nokia 9000) | Lite na telefonima | 1.2 |
+| GEOS na telefonu (Nokia 9000) | NBPOS na telefonima | 1.2 |
 
 ## 3. Predlog: dvanaest ideja
 
