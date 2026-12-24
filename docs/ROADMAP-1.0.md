@@ -58,7 +58,15 @@ These are estimates, not measured work. They are the planned steps only; the 5 3
 
 ### The order after the 2.5D Room: Quill and NeoFilm to the maximum, Voyager, DreamCatcher (owner, 25 December 2026)
 
-The owner said (25 December 2026, 00:10): *"Quill and Shotcut, to the maximum, come in right after 2.5D is done, then the basic browser, then the rest."* This is the order of work; step numbers do not change. **Absolute priority before everything, the 2.5D Room included** (owner, 25 December 2026, 00:16): **HDMI sound** from the Intel Arc card as the default output (1274) and the output switch HDMI / Speakers / Headphones (1389), tested on the owner's WRX80. Then the 2.5D Room session (796, 798 and what they need), then:
+The owner said (25 December 2026, 00:10): *"Quill and Shotcut, to the maximum, come in right after 2.5D is done, then the basic browser, then the rest."* This is the order of work; step numbers do not change. **Absolute priority before everything, the 2.5D Room included** (owner, 25 December 2026, 00:16): **HDMI sound** from the Intel Arc card as the default output (1274) and the output switch HDMI / Speakers / Headphones (1389), tested on the owner's WRX80. Then the 2.5D Room session (796, 798 and what they need), and **right after it acceleration on the Intel Arc card** (owner, 25 December 2026, 00:27: *"Arc support where it would speed up the 2.5D library so we can measure performance against the software renderer, then later when our own subsystem works, and at the end when we use the Threadripper Zen 2 and Battlemage to the maximum"*), in three phases, with no new step numbers:
+
+| Phase | What | Steps | When |
+| --- | --- | --- | --- |
+| Arc 1 | `neo-25dgui.library` draws on the Arc B580 through Mesa (OpenGL ES 3, Vulkan through Zink) in the Linux driver domain, and `BENCH ROOM` measures the same room state with software drawing (SIMD 1255) and with the Arc, the result in the Meter and in the test list | 1256, the Arc part of 1259 (about 6 pm), 1255 | right after the 2.5D Room, before Quill |
+| Arc 2 | the same measurement through our native Neo RTG path, once our own graphics subsystem (Xe2 driver) works | the second part of 336, 634 | when the native driver runs on the WRX80 |
+| Arc 3 | the maximum for the Threadripper PRO 3945WX (Zen 2, CCD and CCX, AVX2) and Battlemage (Vulkan 1.4, async compute, video engine) | 658, 659, 661, 662 | at the end, in 1.1 |
+
+Then:
 
 | Order | What | Steps | Comes from version | About |
 | --- | --- | --- | --- | --- |

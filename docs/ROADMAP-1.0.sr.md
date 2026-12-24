@@ -58,7 +58,15 @@ Ovo su procene, ne izmeren rad. To su samo planirani koraci; procena od 5 350 č
 
 ### Red posle Sobe 2.5D: Quill i NeoFilm do maksimuma, Putnik, DreamCatcher (vlasnik, 25. decembar 2026)
 
-Vlasnik je rekao (25. decembar 2026, 00:10): *„Quill i Shotcut, do maksimuma da uđu odmah pošto prođe 2.5, pa osnovni browser, pa ostalo.”* Ovo je red rada, brojevi koraka se ne menjaju. **Apsolutni prioritet ispred svega, i ispred Sobe 2.5D** (vlasnik, 25. decembar 2026, 00:16): **HDMI zvuk** sa Intel Arc kartice kao podrazumevan izlaz (1274) i prekidač izlaza HDMI / Zvučnici / Slušalice (1389), test na vlasnikovom WRX80. Posle toga sesija za Sobu 2.5D (796, 798 i zavisnosti), pa:
+Vlasnik je rekao (25. decembar 2026, 00:10): *„Quill i Shotcut, do maksimuma da uđu odmah pošto prođe 2.5, pa osnovni browser, pa ostalo.”* Ovo je red rada, brojevi koraka se ne menjaju. **Apsolutni prioritet ispred svega, i ispred Sobe 2.5D** (vlasnik, 25. decembar 2026, 00:16): **HDMI zvuk** sa Intel Arc kartice kao podrazumevan izlaz (1274) i prekidač izlaza HDMI / Zvučnici / Slušalice (1389), test na vlasnikovom WRX80. Posle toga sesija za Sobu 2.5D (796, 798 i zavisnosti), a **odmah posle nje ubrzanje na Intel Arc kartici** (vlasnik, 25. decembar 2026, 00:27: *„ARC podrška gde bi ubrzala 2.5D library tako da možemo da merimo performanse sa SW rendererom, pa kasnije kada proradi naš subsys, i na kraju kada budemo koristili maksimum Threadripper Zen 2 i Battlemage”*), u tri faze, bez novih brojeva koraka:
+
+| Faza | Šta | Koraci | Kada |
+| --- | --- | --- | --- |
+| Arc 1 | `neo-25dgui.library` crta na Arc B580 kroz Mesa (OpenGL ES 3, Vulkan kroz Zink) u Linux domenu drajvera, a `BENCH ROOM` meri isto stanje sobe sa softverskim crtanjem (SIMD 1255) i sa Arc-om, rezultat u Meraču i u test listi | 1256, Arc deo 1259 (oko 6 č-m), 1255 | odmah posle Sobe 2.5D, pre Pera |
+| Arc 2 | isto merenje kroz naš nativni put Neo RTG, kad proradi naš grafički podsistem (Xe2 drajver) | drugi deo 336, 634 | kad nativni drajver radi na WRX80 |
+| Arc 3 | maksimum za Threadripper PRO 3945WX (Zen 2, CCD i CCX, AVX2) i Battlemage (Vulkan 1.4, asinhroni compute, video motor) | 658, 659, 661, 662 | na kraju, u 1.1 |
+
+Pa onda:
 
 | Red | Šta | Koraci | Verzija iz koje dolazi | Oko |
 | --- | --- | --- | --- | --- |
