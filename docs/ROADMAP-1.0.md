@@ -82,6 +82,29 @@ The owner tests every ISO on the Threadripper with the Arc B580. Anything that m
 | 298 to 303 | NVMe with a queue per core, DMA through the IOMMU, Resizable BAR to the Arc | Plan 9 (1992), BeOS (1995), io_uring (Linux, 2019) | 14 pm | 298 first slice done (11 December 2026): a queue per processor, PRP lists; also 11 December 2026: 299 `io_batch` (call 48, many requests in one call) and `IOSTAT BATCH`, 300 NUMA nodes from the SRAT (`MEM NUMA`), 301 the other NVMe namespaces as read-only disks (`MOUNT USB0 NVME2 0`), 303 `IOSTAT`; huge pages, memory near the core, zstd and the Arc's Resizable BAR next; 302 first slice (11 December 2026): thumbnails made while a QOI picture is read (box filter, no full picture in memory) and kept in a cache in shared memory, `THUMB` |
 | **625** | **LAN and Wi-Fi** for the board (the owner, 4 December 2026: a must, x86_64 first, then ARM): every network chip found and named; Intel e1000 family driven (DHCP, ARP, ping); Intel 2.5/10 GbE, Marvell AQtion, Realtek and Wi-Fi (firmware, WPA3) in part 2 | SANA-II (Amiga, 1992), Roadshow (Amiga, 2005), lwIP (2001) | 6 pm | first part done (10 December 2026): `NET`, `NET PING`, Neo › Network; part 2 (11 December 2026): Intel igb and igc (I210, I211, I225, I226, I350, 82576) |
 
+**Priority added on 24 December 2026 (the owner: Neo RTG and the Arc driver first, because testing effects and the GUI depends on them):** step **1260**, the native Intel Xe display engine for the Arc B580 (mode set, tear-free flip, cursor, second output), goes to the top of this group and into the next coding round, with **1261** (testing effects and the GUI without 3D). The other holes found the same night (the Genode move 1262, the Linux driver domain 1263, Mesa for integrated graphics 1264, AHCI 1265, the driver map 1266) and the estimate *Linux drivers or native*: [DRIVER-PLAN.md](DRIVER-PLAN.md).
+
+| Step | What | Version | About |
+| --- | --- | --- | --- |
+| **1260** | **Neo RTG: native Intel Xe display engine (Arc B580 first)**, priority | 1.0, group 1 | 8 pm (out of the 20 pm of 333 to 336) |
+| 1261 | Test effects and the GUI now, without 3D (`FX TEST`, tearing meter, CI screenshots) | 1.0 | 1 pm |
+| 1262 | The move to Genode on seL4 as a step with milestones G1 to G4 | 1.0 | in the base |
+| 1263 | The Linux driver domain (Wi-Fi, Bluetooth, laptop sound, printers, VR, GPU kernel driver) | 1.0 | in the base |
+| 1264 | Mesa for the integrated graphics of the 1.0 targets (UHD 630, Gen9 to Gen12, then Vega APU) | 1.0 end | 3 pm |
+| 1265 | AHCI and SATA get their number (native driver exists), NCQ and hot plug | 1.0 | 1 pm left |
+| 1266 | Driver map: native, Linux domain or none yet, per device | 1.0 | 0.5 pm |
+| 1267 | Native GPU kernel driver for Intel Arc (Xe2), Mesa ANV on top, as soon as 1260 is done | 1.0 | 60 to 100 pm |
+| 1268 | Native GPU kernel driver for current NVIDIA (Turing+, GSP firmware), Mesa NVK on top | 1.0 end, ideally; else 1.1 | 40 to 80 pm |
+| 1269 | Native GPU kernel driver for current AMD (RDNA 2 to 4), Mesa RADV on top | 1.0 end, ideally; else 1.1 | 80 to 120 pm |
+| 1270 | Native by self-optimisation: the map offers native drivers with a test and *Go back*, optional anonymous report | 1.0 + 1.1 | 2 pm |
+| 1271 | Wi-Fi through the Linux domain as its own step (was in 625 part 2) | 1.0 | 3 pm |
+| 1272 | Native Wi-Fi, first family (Intel AX200 to BE200) | 1.1 | 15 to 25 pm |
+| 1273 | Bluetooth: native HCI over USB inside 627, Linux only for vendor setup | 1.0 | in 627 |
+| 1274 | HDMI and DisplayPort sound, native | 1.0 | 1 pm |
+| 1275 | 2.5 GbE native (Intel I225/I226, Realtek RTL8125) | 1.0 | 2 pm |
+
+**Rule (the owner, 24 December 2026):** native for everything the desk needs to start and to be smooth, and native 3D as soon as it is possible (our GPU kernel side in Rust, Mesa's ANV, NVK and RADV unchanged on top); the Linux driver domain for Wi-Fi, Bluetooth and rare devices and as the 3D bridge (1259) meanwhile; later native through self-optimisation (1270). Arc as soon as native is possible, NVIDIA and AMD ideally by the end of 1.0.
+
 ### Group 2: the ISO milestone
 
 The milestone ISO has a desk (GUI), Dijana living on it, and some basic programs, and it greets a new user with a tutorial. The desk with windows, screens, the Bar, Dijana's tips and her Bin are done (steps 1 to 137).
@@ -561,6 +584,28 @@ The owner asked (16 December 2026) for a more task-oriented OS, modern GUI parad
 All games: player against the computer, co-op against the computer, player against player over LAN, a school mode (Neo School, 743 to 747) and a level editor inside the game; on the existing Arcade shelves. Every feature gets an icon or a place in the start menu and an item in a pull-down menu (View › Room, File › New task). Until real shared libraries exist (BOOPSI/LIBS decision: B after Genode), the three libraries are Neo Kit modules with the same API.
 
 Serbian angle: the Room from '85 (a Yugoslav flat with the Galaksija), the *Kafana and kolo* sound set, task templates *Slava* and *For paperwork*, chemistry levels with *Pavle Savić's lab*, Arena 22 at Ušće in Belgrade in 2126, Orbit's *Milanković* system with *Tesla* and *Pupin* stations and the ship *Galeb*.
+
+### Versions 1.0 and 1.1: the desk that is not flat, the 2.5D Room in promotion and how it is drawn (steps 1248 to 1259)
+
+The owner approved (24 December 2026, *"Sve navedeno"*) using the 2.5D Room (796, 798, in 1.0 since 24 December 2026 as the first round after 5 %) to promote a different desk and way of working, and adopted the answers on drawing it (SIMD, OpenGL, Vulkan), the 2D/2.5D switch and the objects rule as steps 1255 to 1258 (*"Yes, as adopted steps"*). Full tables with the DOS / GUI / BASIC column, Inspired by, the end-user and power-user lines and the four promo messages: [DESK-25D.md](DESK-25D.md). Documentation only, nothing is coded. The window you work in always stays flat. Tagline *"A desk that helps you see your work, not chase it."* is a **proposal** until the owner approves it.
+
+| Step | What | End user / power user | Inspired by (source, platform, year) | Version | About |
+| --- | --- | --- | --- | --- | --- |
+| 1248 | Tasks (791) and the Brain shelf (816) in the same room, DreamCatcher board as a corkboard; `ROOM TASK` | walks into a task / shelf rules editable in the Brain | Rooms (Xerox PARC, 1986); KDE Plasma Activities (2008) | 1.1 | 1.5 pm |
+| 1249 | Calm room: quiet spatial sound, sound profiles *Work*, *Focus*, *Review*, *Play*, nothing blinks, CI check *No flicker*; `ROOM SOUND` | quiet room / profiles and events in `ENVARC:room/` | Calm Technology (Xerox PARC, 1995); SonicFinder (Macintosh, 1989); WCAG 2.0 (W3C, 2008) | 1.0 end (with 797) | 1 pm |
+| 1250 | Same keys in 2D and 2.5D, Win+Space turns the room to the object, quick actions and *Send to…* on objects, CI check *Same keys*; `ROOM FIND` | same keys everywhere / key table as a file | Quicksilver (Mac OS X, 2003); Workbench keyboard control (AmigaOS 2.0, 1990) | 1.0 (with 798) | 1 pm |
+| 1251 | One desk, two views over the same Cabinet data, *Review today*; `LOOK DESK FLAT/ROOM`, `ROOM REVIEW TODAY` | one key / positions and review rules as files | Model-View-Controller (Smalltalk-80, 1979); Finder views (Macintosh, 1984) | 1.0 (with 798) | 1 pm |
+| 1252 | Promo video *A desk that is not flat* (SR, EN), the 2.5D desk as the main visual, at the Room's GUI milestone | | Boing Ball demo (Amiga, 1984) | 1.0 | 0.5 pm |
+| 1253 | HTML demo *The Room* (SR, EN) | | SGI fsn demo (IRIX, 1992) | 1.0 | 0.5 pm |
+| 1254 | Promo kit: brochure page, poster, four social images, README section after the tagline is approved | | | 1.0 | 0.25 pm |
+| 1255 | SIMD path of `neo-25dgui.library`: SSE2 floor, AVX2, NEON (ARM stub), dirty rectangles; `BENCH ROOM` | smooth on old PCs / SIMD level in SysInfo | Amiga Blitter (1985); MMX (Intel, 1997); Pixman (2007) | 1.0 (with 796) | 1.5 pm |
+| 1256 | GPU back ends: OpenGL ES 3 through Mesa (classes 1, 2), Vulkan through Zink (class 3), step-down by 838's watchdog; `ROOM DRAW` | nothing to set / back end choice under *Expert* | Warp3D (Amiga, 1998); Zink (Mesa, 2018) | 1.0 end | 1.5 pm |
+| 1257 | 2D and 2.5D in containers only (desk, Cabinet, Task, Treasury, Arcade, Gramophone library, Album, Help, Library of knowledge), never in editing windows, 250 ms, off under *Quiet*; `VIEW ROOM/FLAT` | one *Room view* switch / per program in `ENVARC:` | Cover Flow (iTunes 7, 2006); File System Navigator (IRIX, 1992) | 1.0 end + 1.1 | 2 pm |
+| 1258 | Objects rule: an object for what you own and collect, flat for what you edit; groups above about 200 objects, CI check *Objects or flat*; `ROOM GROUP BY` | tidy room / group rules as a file | Datatypes (AmigaOS 3.0, 1992); Data Mountain (1998) | 1.0 (with 798) | 0.75 pm |
+| 1259 | **3D on the GPU, card by card** (the owner, 24 December 2026): Vulkan and OpenGL through Mesa in the Linux driver domain (part 2 of 336), in this order: **Intel Arc first** (ANV with the Xe kernel driver, the Arc B580 of the test PC), then **current AMD** (RADV, RDNA 2 to 4) and **current NVIDIA** (NVK with Nova or nouveau, Turing and newer), then **older cards** (the 2010 to 2020 path of 649); each card turns on 1256 by itself; this is the **bridge** until the native GPU kernel drivers 1267 to 1269 replace it card by card (the owner, 24 December 2026) | `GFX 3D` (which card, which driver, Vulkan version) / SysInfo › *Graphics* › *3D* / `GFX3D$` | Picasso96 card drivers one by one (Amiga, 1996); Mesa (Brian Paul, 1993) | 1.0 (Arc), 1.0 end or 1.1 (AMD, NVIDIA, older; with 634, 649, 661) | about 6 pm for Arc; AMD and NVIDIA counted in 634, 649, 661 |
+| | **Steps 1248 to 1259** | | | | **17.5 pm**: 1.0 = 15; 1.1 = 2.5 |
+
+**Order (the owner, 24 December 2026):** 1255 (SIMD) is a priority in 1.0 and comes with the first Room round; 1256 (GL, Vulkan) turns on only when the 3D driver of 1259 exists. 
 
 ### Version 1.2 (three steps in 1.0): the AROS pack, AROS Legacy, tools for testers and developers, bilingual commands (steps 807 to 815)
 
@@ -1155,6 +1200,12 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 **Added on 18 December 2026 (steps 919 to 923, usability and speed, the owner's *"Yes, but give me the steps too"*):** 1.0 grows by **7.5 pm** (919, 921 to 923 and the 1.0 part of 920) and 1.1 by **1 pm** (the rest of 920). New sum for 1.0 (estimate): the 1.0 sum in force on this page plus 7.5 pm (with all of Neo BASIC in 1.0, from about 5 563.5 pm to about **5 571 pm**). 1.2 does not change. The percentages barely move.
 
 **Added on 23 December 2026 (steps 1080 to 1091, [FLOSS-APPS-PROPOSAL.md](FLOSS-APPS-PROPOSAL.md), the owner: *"I accept everything listed, put it into steps"*):** 1.0 grows by **about 4 pm** (the Quill half of 766, DOCX, ODT and RTF, moved from 1.1), 1.1 grows by **22 pm** (1080 to 1090) and loses the 4 pm of that half of 766, so about **18 pm** net; 1.3 grows by **0.25 pm** (1091). The Neo GUI for LibreOffice (native office over LibreOfficeKit, 1.1) is still counted under *Agreed items without a step* until PR #284 (step 1026) is merged; without Quill it will be re-estimated below the 92 pm. The table above does not include these yet; the percentages barely move.
+
+**Added on 24 December 2026 (steps 1248 to 1259, the desk that is not flat, [DESK-25D.md](DESK-25D.md)):** 1.0 grows by **15 pm** (1249 to 1256, 1258, the 1.0 part of 1257, and about 6 pm for the Intel Arc 3D driver of 1259, which was in no step before), 1.1 by **2.5 pm** (1248 and the 1.1 part of 1257). The table above does not include them yet; the percentages barely move. Next free step: 1260.
+
+**Added on 24 December 2026 (steps 1260 to 1266, drivers, [DRIVER-PLAN.md](DRIVER-PLAN.md)):** 1.0 grows by **5.5 pm** (1261, 1264, the rest of 1265, 1266); 1260 moves 8 pm out of 333 to 336 and 1262, 1263 are inside the 5 350 pm base, so they add nothing. Next free step: 1267.
+
+**Added on 24 December 2026 (steps 1267 to 1275, native GPU and devices, the owner's rule, [DRIVER-PLAN.md](DRIVER-PLAN.md) section 6):** 1.0 grows by **about 185 to 310 pm** (1267 to 1271, 1274, 1275; most of it the three native GPU kernel drivers, about 3.5 to 5.5 % of 1.0); if 1268 and 1269 slip, about 120 to 220 pm of that moves to 1.1. 1.1 grows by **15 to 25 pm** (1272). The table above does not include them yet. Next free step: 1276.
 
 **Added on 23 December 2026 (steps 1131 to 1142, [BLUEPRINTS-LESSONS.md](BLUEPRINTS-LESSONS.md), the owner: *"Build it in"*):** 1.0 grows by **4 pm** (1131, 1132, 1137), 1.1 by **7.5 pm** (1133 to 1136, 1138 to 1140), 1.2 by **1.5 pm** (1141, still under the 250 pm line) and 1.3 by **2 pm** (1142, written into [ROADMAP-1.3.md](ROADMAP-1.3.md)). The table above does not include them yet; the percentages barely move.
 
