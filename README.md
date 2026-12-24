@@ -10,6 +10,8 @@
 
 **English** · [Srpski](README.sr.md)
 
+**Community:** [Telegram](https://t.me/neoboing) · [Reddit r/neoboing](https://www.reddit.com/r/neoboing/) · [Odysee](https://odysee.com/@RasVoja:f) · [GitHub](https://github.com/RasVoja/Neo-OS-Beta-vibecoded)
+
 Neo Boing Platinum OS (NBPOS) is an operating system with a human face: one system that is the same for a child, an adult and a professional. It is meant to be the only computer in the house, covering mail, web, office, photos, music, learning, games and retro, with no account and no telemetry.
 
 **Dijana**, the resident who lives on the desktop, is the system's logo for now. She appears on the demo pages and in the videos. Her art is in [assets/dijana/](assets/dijana/).
@@ -316,6 +318,17 @@ The **Brain** remembers and connects your projects, people, files and what you a
 Anything that already exists as a mature open project is used as the foundation; only what is new is written from scratch, and changes go back upstream. Candidates include Genode on seL4, Linux driver code in isolated components, Btrfs and EROFS, Mesa, Smithay, the Haiku Interface Kit, PipeWire, Flatpak, QEMU, LLVM and Rust.
 
 **Giving back is a standard feature of the OS** (16 December 2026): whenever Neo extends a free program it ships, the work goes in one order: **Neo add-ons and services first** (GIMP and Inkscape in NeoPhoto, Kdenlive in NeoFilm: plug-ins, extensions, presets, palettes), **a patch upstream after**, **a fork only if upstream refuses**. Every change is on a public upstream list, and you see it in the system: Help › *Neo add-ons and upstream*, a tab in the Treasury, Neo DOS `UPSTREAM`. Serbian translations go back to the GNOME and KDE teams too. **Since 17 December 2026 Audacity is on the list as well** (Wave, Gramophone's Edit mode, step 867), and since then the upstream way is **general and automatic** for every Neo contribution. Where Neo has its own modified program, Neo offers only its own version, not the plain one (NeoPhoto, not plain GIMP; Wave, not plain Audacity), and says what is new and why it is easier. The docs keep one list of all Neo's FLOSS contributions: GIMP, Inkscape, Kdenlive, Audacity, AROS, disc tools, NetSurf and the Serbian translations ([docs/UPSTREAM.md](docs/UPSTREAM.md#our-floss-contributions-in-one-list-for-docs-and-promo)). *Built on free software, giving back.* Steps 787 (1.0) and 788 (1.1), [docs/UPSTREAM.md](docs/UPSTREAM.md).
+
+## Community
+
+| Where | What for | Link |
+|---|---|---|
+| Telegram group | news, devlog with every ISO, questions from testers (Serbian, with an English topic) | [t.me/neoboing](https://t.me/neoboing) |
+| Reddit | r/neoboing, posts, screenshots, discussion | [r/neoboing](https://www.reddit.com/r/neoboing/) |
+| Odysee | system videos and the NeoBoing playlist | [@RasVoja](https://odysee.com/@RasVoja:f) |
+| GitHub | code, issues, pull requests | [RasVoja/Neo-OS-Beta-vibecoded](https://github.com/RasVoja/Neo-OS-Beta-vibecoded) |
+
+These links and the channel logo go on every promo material (brochures, posters, demo pages, PDFs) and at the end of every system video. Avatar and banner pictures for these channels are in [assets/logo/social/](assets/logo/social/) (see [docs/LOGO.md](docs/LOGO.md#pictures-for-channels)).
 
 ## How to help
 

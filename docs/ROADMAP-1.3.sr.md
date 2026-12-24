@@ -148,6 +148,18 @@ Vlasnik, 23. decembar 2026: *„Dodaj plan za naše native igre, i osmisli kako 
 
 Koraci 1143 do 1150 dolaze sa prvom turom (tema 1), ostali sa punim igrama (tema 2).
 
+## Tema 5: GEOS ideje za vlasnike Commodore-a (koraci 1074 do 1077)
+
+Usvojeno 23. decembra 2026 (vlasnik: *„Prihvatamo sve”*), samo dokumentacija. Ideje G9 do G12 iz [GEOS-PROPOSAL.sr.md](GEOS-PROPOSAL.sr.md); G1 do G8 i koraci promocije su koraci 1066 do 1073, 1078 i 1079 za 1.1 i 1.2 u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Ovde su jer je 1.2 skoro puna.
+
+| Korak | Šta | Inspirisano (izvor, platforma, godina) | Oko |
+| --- | --- | --- | --- |
+| 1074 | **Režim Strana** u Peru (G9): glavne strane, okviri teksta povezani kroz kolone i strane, tekst oko slika; šabloni za školske novine, letak i bilten kluba na ćirilici i latinici; Pero › Prikaz › Strana, Neo DOS `QUILL PAGE` | geoPublish (Berkeley Softworks, Commodore 64, 1987); GeoWrite (GeoWorks Ensemble, PC, 1990) | 3 č-m |
+| 1075 | **Nacrtaj svoju formu** u Kolekciji (G10): nacrtaš karticu, popunjavaš zapise, tražiš popunjavanjem iste kartice; gotove forme za školsku biblioteku, zimnicu, klub; ređanje po srpskoj azbuci i abecedi; Kolekcija › Novo › Sopstvena forma, Neo DOS `FORM` | geoFile (Berkeley Softworks, Commodore 64, 1987, za proveru) | 1,5 č-m |
+| 1076 | **Bilo koji uređaj kao pokazivač** u Prefs (G11): miš, gejmped ili džojstik, grafička tabla, dodir, menja se bez restarta, jedan drajver po uređaju u `DEVS:`; Prefs › Pokazivač, Neo DOS `POINTER <uređaj>` | GEOS ulazni drajveri za miš 1351, džojstik, svetlosnu olovku i KoalaPad (Berkeley Softworks, Commodore 64, 1986) | 1 č-m |
+| 1077 | **FreeGEOS u Arkadi** (G12): opcioni paket, PC GEOS kancelarija u DOSBox-u, pokreće se iz Arkada › Klasici kancelarije; Neo srpski prevod ide upstream (787); Neo DOS `ARCADE FREEGEOS` | FreeGEOS (bluewaysw, Apache-2.0, od 2016); Breadbox Ensemble (2001. do 2009); GeoWorks Ensemble (GeoWorks, PC, 1990) | 1 č-m |
+| | **Tema 5 ukupno** | | **6,5 č-m** |
+
 ## Veličina verzije 1.3
 
 | Deo | Oko |
@@ -157,7 +169,8 @@ Koraci 1143 do 1150 dolaze sa prvom turom (tema 1), ostali sa punim igrama (tema
 | Tema 3: meniji iz Amiga sveta, koraci 953 do 959 | 8 č-m |
 | Provera „zadrži ili zameni” za slobodne programe za foto i video, korak 1091 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1080 do 1091; dodato 23. decembra 2026) | 0,25 č-m |
 | Tema 4: igre koriste ceo sistem, koraci 1143 do 1158 | 16 č-m |
-| **1.3 ukupno** | **oko 114,75 č-m** (oko 2,1 % od 1.0); 159,75 do 204,75 č-m ako tri stavke pređu iz 1.2 |
+| Tema 5: GEOS ideje za vlasnike Commodore-a, koraci 1074 do 1077 | 6,5 č-m |
+| **1.3 ukupno** | **oko 121,25 č-m** (oko 2,2 % od 1.0); 166,25 do 211,25 č-m ako tri stavke pređu iz 1.2 |
 
 **Sledeći slobodan korak posle ove strane: 972** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 još jedan otvoren pull request; posle nje sledeći slobodan broj je **1173**.
 
