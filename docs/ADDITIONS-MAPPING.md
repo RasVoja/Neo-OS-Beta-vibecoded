@@ -56,7 +56,7 @@ Two old references in ADDITIONS-REVIEW are out of date: "Theme Central 382 to 38
 | User profiles kid, normal, pro | ROADMAP-1.0 size table | 1.1 | NONE (4 to 6 pm) |
 | Language, Application and Theme SDK | ROADMAP-1.0 size table, WIZARDS.md | 1.1 | NONE (16 to 30 pm) |
 | Full native office over LibreOfficeKit | ROADMAP-1.0 size table, neo-1.1 list | 1.1 | NONE (about 92 pm; Quill DOCX and ODT are the Quill half of 766, in 1.0) |
-| Pro editions on ArtCraft (NeoFilm Pro, NeoPhoto Pro) | ROADMAP-1.0 size table | 1.1 | NONE (name still open) |
+| Pro editions on ArtCraft (FilmCraft and PhotoCraft by ArtCraft) | ROADMAP-1.0, ROADMAP-1.3 | 1.1, Neo GUI in 1.3 | 1027, 1324 to 1326 (names decided 24 December 2026) |
 | Open Translation by right-click | FEATURES.md 3 | 1.0 | NONE (only the NPU part in 642) |
 | Solitaire and Minesweeper, Crystal base game | GAMES.md | 1.0 (Lite) | NONE |
 | Warblade Neo | GAMES.md | when licensed | NONE |

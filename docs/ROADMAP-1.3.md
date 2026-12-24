@@ -176,7 +176,7 @@ Adopted on 23 December 2026 (the owner: *"We accept all"*), docs only. Ideas G9 
 
 ## Theme 6: the real FilmCraft and PhotoCraft with the Neo GUI (steps 1324 to 1326)
 
-The owner asked (24 December 2026): *"In 1.3 we should also offer the real FilmCraft and PhotoCraft with the Neo GUI."* Documentation only, nothing is coded. **FilmCraft** (video) and **PhotoCraft** (images) are ArtCraft's own programs (storytold/artcraft, written in Rust, MIT or Apache-2.0; in October 2026 FilmCraft was at 0.6 and PhotoCraft at 0.7, both alpha; checked again before work starts). Neo's own programs were renamed NeoFilm and NeoPhoto on 4 December 2026 so the names do not clash.
+The owner asked (24 December 2026): *"In 1.3 we should also offer the real FilmCraft and PhotoCraft with the Neo GUI."* Documentation only, nothing is coded. **FilmCraft** (video) and **PhotoCraft** (images) are ArtCraft's own programs (storytold/artcraft, written in Rust, MIT or Apache-2.0; in October 2026 FilmCraft was at 0.6 and PhotoCraft at 0.7, both alpha; checked again before work starts). Neo's own programs were renamed NeoFilm and NeoPhoto on 4 December 2026 so the names do not clash. **Names decided** (the owner, 24 December 2026): the rooms are shown as **FilmCraft** and **PhotoCraft** with *by ArtCraft*, in menus, About and Help.
 
 **No new Neo program.** FilmCraft comes in as a **room inside NeoFilm** and PhotoCraft as a **room inside NeoPhoto**, the same way Krita is NeoPhoto's painting room (1207). Step **1027** in 1.1 stays: it brings the ArtCraft programs in their own look; these 1.3 steps give them the **Neo GUI**. NeoFilm Pro (Kdenlive, 1100) stays too; check 1101 now also asks whether FilmCraft can take over the Pro level.
 

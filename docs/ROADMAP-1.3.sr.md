@@ -176,7 +176,7 @@ Usvojeno 23. decembra 2026 (vlasnik: *„Prihvatamo sve”*), samo dokumentacija
 
 ## Tema 6: pravi FilmCraft i PhotoCraft sa Neo GUI-jem (koraci 1324 do 1326)
 
-Vlasnik je tražio (24. decembar 2026): *„U 1.3 treba da ponudimo i pravi FilmCraft i PhotoCraft sa Neo GUI-jem.”* Samo dokumentacija, ništa nije kodirano. **FilmCraft** (video) i **PhotoCraft** (slike) su ArtCraft-ovi programi (storytold/artcraft, pisani u Rust-u, MIT ili Apache-2.0; u oktobru 2026. FilmCraft je bio na 0.6, a PhotoCraft na 0.7, oba alfa; proverava se ponovo pre početka rada). Neo programi su 4. decembra 2026. preimenovani u NeoFilm i NeoPhoto da se imena ne sudaraju.
+Vlasnik je tražio (24. decembar 2026): *„U 1.3 treba da ponudimo i pravi FilmCraft i PhotoCraft sa Neo GUI-jem.”* Samo dokumentacija, ništa nije kodirano. **FilmCraft** (video) i **PhotoCraft** (slike) su ArtCraft-ovi programi (storytold/artcraft, pisani u Rust-u, MIT ili Apache-2.0; u oktobru 2026. FilmCraft je bio na 0.6, a PhotoCraft na 0.7, oba alfa; proverava se ponovo pre početka rada). Neo programi su 4. decembra 2026. preimenovani u NeoFilm i NeoPhoto da se imena ne sudaraju. **Imena odlučena** (vlasnik, 24. decembar 2026): sobe se prikazuju kao **FilmCraft** i **PhotoCraft** uz *by ArtCraft*, u menijima, O programu i Pomoći.
 
 **Nema novog Neo programa.** FilmCraft ulazi kao **soba u NeoFilm-u**, a PhotoCraft kao **soba u NeoPhoto-u**, isto kao što je Krita soba za slikanje u NeoPhoto-u (1207). Korak **1027** u 1.1 ostaje: on donosi ArtCraft programe u njihovom izgledu; ovi koraci 1.3 im daju **Neo GUI**. NeoFilm Pro (Kdenlive, 1100) takođe ostaje; provera 1101 sada pita i da li FilmCraft može da preuzme nivo Pro.
 

@@ -19,7 +19,7 @@ Sva tri su **[1.0]**: rade na običnom x86_64 i ARM hardveru i ne čekaju Neo ha
 | FilmCraft | **NeoFilm** | ArtCraft (storytold/artcraft, MIT ili Apache-2.0) je u oktobru 2026. izdao svoj video editor koji se zove FilmCraft |
 | PhotoCraft | **NeoPhoto** | Ista ArtCraft porodica ima editor slika koji se zove PhotoCraft |
 
-Video i foto programi NBPOS-a preimenovani su 4. decembra 2026. (odluka Vojina), da se ne mešaju sa ArtCraft-ovim FilmCraft-om i PhotoCraft-om, koji su drugi programi drugog projekta. Imena FilmCraft i PhotoCraft na ovim stranama sada znače samo ArtCraft programe. Brza pretraga na vebu nije našla poznat program koji se zove NeoFilm ili NeoPhoto; ovo nije pravna provera žiga. Imena kasnijih profesionalnih izdanja planiranih za Neo 1.1 (ranije zapisana kao „FilmCraft Pro” i „PhotoCraft Pro”, na osnovu ArtCraft-a) još su otvorena i traže novu odluku.
+Video i foto programi NBPOS-a preimenovani su 4. decembra 2026. (odluka Vojina), da se ne mešaju sa ArtCraft-ovim FilmCraft-om i PhotoCraft-om, koji su drugi programi drugog projekta. Imena FilmCraft i PhotoCraft na ovim stranama sada znače samo ArtCraft programe. Brza pretraga na vebu nije našla poznat program koji se zove NeoFilm ili NeoPhoto; ovo nije pravna provera žiga. Imena kasnijih profesionalnih izdanja planiranih za Neo 1.1 (ranije zapisana kao „FilmCraft Pro” i „PhotoCraft Pro”, na osnovu ArtCraft-a) odlučena su 24. decembra 2026: zadržavaju svoja imena, FilmCraft i PhotoCraft, uz *by ArtCraft*.
 
 ## NeoFilm: video editor (Kdenlive)
 

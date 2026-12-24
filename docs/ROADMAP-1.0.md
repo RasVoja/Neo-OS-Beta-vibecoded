@@ -918,7 +918,7 @@ The owner asked on 23 December 2026, after the check in [ADDITIONS-MAPPING.md](A
 | 1024 | **Application SDK**: Neo Kit, `LIBS:` libraries, templates, docs from code | Amiga NDK (1985 onward), BeOS Be Book (1996) | 11 pm | planned |
 | 1025 | **Theme SDK**: theme file, theme check, skins, sounds and motion packed for sharing | Winamp skins (1997), Mac OS 8 Appearance (1997) | 6 pm | planned |
 | 1026 | **Full native office over LibreOfficeKit** (Quill's own DOCX, ODT and RTF are the Quill half of step 766, in **1.0** since 23 December 2026: Quill is a native program; this step is only the full office for the rest) | LibreOffice (2011), LibreOfficeKit (2015) | 92 pm | planned |
-| 1027 | **Pro editions on ArtCraft** (FilmCraft and PhotoCraft in their own look, the name still open; in 1.3 they get the Neo GUI as rooms in NeoFilm and NeoPhoto, steps 1324 to 1326, [ROADMAP-1.3.md](ROADMAP-1.3.md)) | FilmCraft and PhotoCraft (ArtCraft, Rust, 2026) | 9 pm | planned |
+| 1027 | **Pro editions on ArtCraft** (FilmCraft and PhotoCraft in their own look, shown under their own names with "by ArtCraft", decided 24 December 2026; in 1.3 they get the Neo GUI as rooms in NeoFilm and NeoPhoto, steps 1324 to 1326, [ROADMAP-1.3.md](ROADMAP-1.3.md)) | FilmCraft and PhotoCraft (ArtCraft, Rust, 2026) | 9 pm | planned |
 | 1028 | **Bridge to a school server** (Moodle, Nextcloud): homework from home in SchoolDesk ([LEARNING.md](LEARNING.md)) | Moodle (2002), Nextcloud (2016) | 2 pm (estimate) | planned |
 
 **1.2** (if 1.2 passes about 250 pm, 1030, 1033 and 1034 move to 1.3 with their numbers, [ROADMAP-1.3.md](ROADMAP-1.3.md))

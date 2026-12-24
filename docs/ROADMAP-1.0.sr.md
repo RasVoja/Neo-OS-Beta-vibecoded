@@ -918,7 +918,7 @@ Vlasnik je 23. decembra 2026, posle provere u [ADDITIONS-MAPPING.sr.md](ADDITION
 | 1024 | **Application SDK**: Neo Kit, `LIBS:` biblioteke, šabloni, dokumentacija iz koda | Amiga NDK (od 1985), BeOS Be Book (1996) | 11 č-m | planirano |
 | 1025 | **Theme SDK**: fajl teme, provera teme, skinovi, zvuci i pokret spakovani za deljenje | Winamp skinovi (1997), Mac OS 8 Appearance (1997) | 6 č-m | planirano |
 | 1026 | **Pun nativni office nad LibreOfficeKit-om** (sopstveni DOCX, ODT i RTF u Peru (Quill) su Perova polovina koraka 766, u **1.0** od 23. decembra 2026: Pero je nativni program; ovaj korak je samo pun office za ostalo) | LibreOffice (2011), LibreOfficeKit (2015) | 92 č-m | planirano |
-| 1027 | **Pro izdanja na ArtCraft-u** (FilmCraft i PhotoCraft u svom izgledu, ime još otvoreno; u 1.3 dobijaju Neo GUI kao sobe u NeoFilm-u i NeoPhoto-u, koraci 1324 do 1326, [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)) | FilmCraft i PhotoCraft (ArtCraft, Rust, 2026) | 9 č-m | planirano |
+| 1027 | **Pro izdanja na ArtCraft-u** (FilmCraft i PhotoCraft u svom izgledu, pod svojim imenima uz „by ArtCraft”, odlučeno 24. decembra 2026; u 1.3 dobijaju Neo GUI kao sobe u NeoFilm-u i NeoPhoto-u, koraci 1324 do 1326, [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)) | FilmCraft i PhotoCraft (ArtCraft, Rust, 2026) | 9 č-m | planirano |
 | 1028 | **Most ka školskom serveru** (Moodle, Nextcloud): domaći od kuće u Školskoj klupi ([LEARNING.sr.md](LEARNING.sr.md)) | Moodle (2002), Nextcloud (2016) | 2 č-m (procena) | planirano |
 
 **1.2** (ako 1.2 pređe oko 250 č-m, 1030, 1033 i 1034 prelaze u 1.3 sa svojim brojevima, [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md))

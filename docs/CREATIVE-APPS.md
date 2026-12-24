@@ -19,7 +19,7 @@ All three are **[1.0]**: they run on generic x86_64 and ARM hardware and do not 
 | FilmCraft | **NeoFilm** | ArtCraft (storytold/artcraft, MIT or Apache-2.0) released its own video editor called FilmCraft in October 2026 |
 | PhotoCraft | **NeoPhoto** | The same ArtCraft family has an image editor called PhotoCraft |
 
-The video and image programs of NBPOS were renamed on 4 December 2026 (Vojin's decision), so they are not confused with ArtCraft's FilmCraft and PhotoCraft, which are different programs from a different project. The names FilmCraft and PhotoCraft are now used in these pages only for the ArtCraft programs. A quick web search found no well-known program called NeoFilm or NeoPhoto; this is not a legal trademark check. The names of the later pro editions planned for Neo 1.1 (once written as "FilmCraft Pro" and "PhotoCraft Pro", based on ArtCraft) are still open and need a new decision.
+The video and image programs of NBPOS were renamed on 4 December 2026 (Vojin's decision), so they are not confused with ArtCraft's FilmCraft and PhotoCraft, which are different programs from a different project. The names FilmCraft and PhotoCraft are now used in these pages only for the ArtCraft programs. A quick web search found no well-known program called NeoFilm or NeoPhoto; this is not a legal trademark check. The names of the later pro editions planned for Neo 1.1 (once written as "FilmCraft Pro" and "PhotoCraft Pro", based on ArtCraft) were decided on 24 December 2026: they keep their own names, FilmCraft and PhotoCraft, with *by ArtCraft*.
 
 ## NeoFilm: video editor (Kdenlive)
 
