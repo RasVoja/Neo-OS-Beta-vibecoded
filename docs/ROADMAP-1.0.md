@@ -1252,7 +1252,7 @@ New totals (estimate): 1.0 grows by **10 pm** on top of the total that holds on 
 
 **Added on 23 December 2026 (steps 1173 to 1184, Enforcer and Mungwall lessons, [ENFORCER.md](ENFORCER.md)):** 1.0 grows by **6.5 pm** (1173 to 1178), 1.1 by **4.5 pm** (1179 to 1181), 1.2 by **3 pm** (1182, 1183) and 1.3 by **3 pm** (1184). The table above does not include them yet; the percentages barely move.
 
-**Added on 23 December 2026 (steps 1185 to 1199, [WILDOS-HARMONYOS.md](WILDOS-HARMONYOS.md), the owner: *"All, as proposed"*):** 1.0 grows by **4.5 pm** (1185, 1187, 1193 to 1195), 1.1 by **5 pm** (1186, 1188, 1192, 1196), 1.2 by **8 pm** (1189, 1190, 1197; if 1.2 passes the 250 pm line, 1190 and 1197 move to 1.3) and 1.3 by **9 pm** (1191, 1198, 1199). The table above does not include them yet; the percentages barely move. Next free step: 1200.
+**Added on 23 December 2026 (steps 1185 to 1199, [WILDOS-HARMONYOS.md](WILDOS-HARMONYOS.md), the owner: *"All, as proposed"*):** 1.0 grows by **4.5 pm** (1185, 1187, 1193 to 1195), 1.1 by **5 pm** (1186, 1188, 1192, 1196), 1.2 by **8 pm** (1189, 1190, 1197; if 1.2 passes the 250 pm line, 1190 and 1197 move to 1.3) and 1.3 by **9 pm** (1191, 1198, 1199). The table above does not include them yet; the percentages barely move. Steps from 1200 on are given by the later notes on this page.
 
 ## Inspirations → steps
 

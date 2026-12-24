@@ -1252,7 +1252,7 @@ Novi zbirovi (procena): 1.0 raste za **10 č-m** povrh zbira koji važi na ovoj 
 
 **Dodato 23. decembra 2026. (koraci 1173 do 1184, pouke Enforcer-a i Mungwall-a, [ENFORCER.sr.md](ENFORCER.sr.md)):** 1.0 raste za **6,5 č-m** (1173 do 1178), 1.1 za **4,5 č-m** (1179 do 1181), 1.2 za **3 č-m** (1182, 1183), a 1.3 za **3 č-m** (1184). Tabela iznad ih još ne uključuje; procenti se jedva pomeraju.
 
-**Dodato 23. decembra 2026 (koraci 1185 do 1199, [WILDOS-HARMONYOS.sr.md](WILDOS-HARMONYOS.sr.md), vlasnik: *„Sve, kako je predloženo”*):** 1.0 raste za **4,5 č-m** (1185, 1187, 1193 do 1195), 1.1 za **5 č-m** (1186, 1188, 1192, 1196), 1.2 za **8 č-m** (1189, 1190, 1197; ako 1.2 pređe granicu od 250 č-m, 1190 i 1197 prelaze u 1.3) i 1.3 za **9 č-m** (1191, 1198, 1199). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju. Sledeći slobodan korak: 1200.
+**Dodato 23. decembra 2026 (koraci 1185 do 1199, [WILDOS-HARMONYOS.sr.md](WILDOS-HARMONYOS.sr.md), vlasnik: *„Sve, kako je predloženo”*):** 1.0 raste za **4,5 č-m** (1185, 1187, 1193 do 1195), 1.1 za **5 č-m** (1186, 1188, 1192, 1196), 1.2 za **8 č-m** (1189, 1190, 1197; ako 1.2 pređe granicu od 250 č-m, 1190 i 1197 prelaze u 1.3) i 1.3 za **9 č-m** (1191, 1198, 1199). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju. Korake od 1200 dalje daju kasnije beleške na ovoj strani.
 
 ## Inspiracije → koraci
 
