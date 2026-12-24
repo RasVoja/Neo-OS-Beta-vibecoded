@@ -49,6 +49,20 @@ Svaka strana pomoći piše se jednom, u Markdown-u, na engleskom i srpskom (`hel
 - **Korisničko uputstvo** (nekoliko strana po programu): zadaci, sa slikama.
 - **Priručnik** (tehnički): prečice, formati, Neo DOS komande. Ovo je deo za iskusne.
 
+## Lako na vrhu, snaga ispod
+
+Pravilo vlasnika od 23. decembra 2026 (*„Ease of use, power is beneath”*, koraci 1211 do 1217 u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md#verzije-10-i-11-lako-na-vrhu-snaga-ispod-koraci-1211-do-1217)) oblikuje svaku stranu pomoći i svaki tutorijal:
+
+| Gde | Na vrhu (krajnji korisnik) | Ispod (napredni korisnik) |
+| --- | --- | --- |
+| Strana pomoći programa | *Lakši put*: jedan jednostavan ulaz, u tri koraka sa slikama | Okvir *Dublje* na kraju: prozor *Stručno…*, Neo DOS komanda, Neo BASIC naredba, fajl u `ENVARC:` |
+| Brzi početak i korisničko uputstvo | Samo jednostavan put | Jedan red *Više u Priručniku* sa linkom |
+| Priručnik | | Svaka opcija, filter, komanda i fajl, sa primerima |
+| Tutorijali (prvi start, 758, 737) | Svaka lekcija prvo uradi zadatak na jednostavan način | Poslednja kartica svake lekcije, *Ispod haube*, pokazuje isti zadatak iz Neo DOS-a ili Neo BASIC-a; može da se preskoči |
+| Prefs | Tri do pet izbora po strani | *Prikaži stručne opcije* dodaje stručne redove na mestu (korak 1217), *Prikaži kao tekst* otvara fajl |
+
+Reči u pomoći: *Više…* i *Stručno…* (EN *More…* i *Expert…*), nikad „napredni režim” ili „pro režim”. Strana pomoći koja pokaže stručnu opciju pre jednostavnog puta je greška, isto kao program koji to uradi.
+
 ## Svaki program ima istu prvu stranu pomoći
 
 „Na čemu je ovaj program zasnovan”, sa istim podacima kao „O programu” ([APP-NAMES.sr.md](APP-NAMES.sr.md)), pa „Kako početi”. Igre počinju sa „Kako se igra” ([GAMES.sr.md](GAMES.sr.md)).

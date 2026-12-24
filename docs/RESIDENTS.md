@@ -51,6 +51,19 @@ Inspired by: Clippy (Office 97, 1997), Neko (Mac, 1989), Tamagotchi (1996); Bonz
 - The choice is kept in `ENVARC:resident` and comes back after a start; desk tag 47.
 - The Roots and Srbija decorations (the cap, the spit) stay with Dijana only.
 
+## Your own resident: your dog from photos or the webcam (23 December 2026)
+
+The owner asked for more customisation: put your own dog (or cat, or toy) in as the resident, from photos or one webcam shot, with a name of your choice. Steps **1218 to 1221** in [ROADMAP-1.0.md](ROADMAP-1.0.md), version 1.1, about 6.25 pm, not coded yet.
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1218 | From 1 to 7 photos: offline cut-out, pose set for the seven states, name, sounds | Drops a few photos, gets the dog | Edits the cut-out, poses and rules file in `ENVARC:residents/<name>/` |
+| 1219 | From one webcam shot: consent screen, light check, short burst, camera turns off | Points the camera, says yes | Burst size, timer, frames picked by hand |
+| 1220 | Name with Serbian forms, voice, how often it talks, editable messages (SR and EN) | Names it, picks how often it talks | Every message line, pitch, own bark, `RESIDENT SAY` |
+| 1221 | A resident per profile; share only with the other profile's yes; parent lock in Kids' Room | Each family member has their own | Share, lock, set by command |
+
+**Rules.** The custom resident replaces only the desk helper; **Dijana stays the logo** (the Bar head, About, boot screen, README, promos), and step 624 does not apply to custom residents. Photos and webcam frames never leave the computer, the cut-out runs offline, and the source pictures are deleted when the step is done unless the person ticks *Keep the photos*. A custom resident leaves the computer only when the person exports it. A person found in a webcam frame is cut out after a question; the Brain does not learn from these pictures.
+
 ## The guest slot in the Roots look
 
 Step 384 made an empty guest place beside the Gramophone turntable, where a guest resident can dance while a record plays. Since 10 December 2026 it is named `resident.guest = "roots-guest"` and stays empty until our own second resident is drawn.
