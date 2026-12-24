@@ -3267,7 +3267,7 @@ fn help() {
         "Fajlovi: DIR [vol:] [uzorak], TYPE <fajl>, MORE <fajl>, CD <vol:>, INFO, WRITE <fajl> <tekst>, ECHO <tekst> [> ili >> <fajl>], COPY <odakle> <kuda> (ili <uzorak> <mesto>), MOVE, RENAME <staro> <novo>, DELETE <fajl ili uzorak>, TOUCH <fajl>, TREE [vol:], EDIT <fajl> (uređivač redova), HISTORY. Uzorci primaju * i ?.",
         "Tekst: HEAD, TAIL <fajl> [n], WC, SORT, UNIQ, TAC, NUMBER <fajl>, CMP <a> <b>, HEXDUMP <fajl> [n], SEARCH <reč> [vol:] (u fajlovima), FIND <deo> [vol:] (u imenima), REPLACE <fajl> <staro> <novo>.",
         "Skripte: EXECUTE <skripta>, SET <ime> <tekst> i $ime, IF [NOT] EXISTS <fajl> <naredba>, IF [NOT] <a> = <b> <naredba>, IF WARN|ERROR|FAIL <naredba>; u skripti blokovi IF ... ELSE ... ENDIF, ASK \"<pitanje>\" (da = WARN), SKIP <oznaka> [BACK] i LAB <oznaka>, FAILAT <n>, QUIT [<rc>]; RC poslednji povratni kod; <NAREDBA> ? njen šablon (kao u AmigaDOS-u); obrasci #?, ~(...), [a-z], [~a-z], % i 'x; FOR <ime> IN <reči> DO <naredba>, REPEAT <n> <naredba>, WAIT <sekunde>, ALIAS <ime> <tekst>, CALC <račun>.",
-        "Podešavanja: SETENV [SAVE] <ime> <tekst> (SAVE ga čuva u ENVARC: na DH0:; samo SETENV SAVE čuva ceo ENV:), GETENV <ime>, UNSETENV [SAVE] <ime>, ENV (šta je postavljeno), ENVARC (šta je sačuvano). ENVARC: se učitava na startu i zaštićen je: DELETE <fajl> FORCE ako baš želiš. Jezik: SETENV SAVE LANG EN|SR|CYR|BOTH, ili dugme jezika u Traci. Tastatura: SETENV SAVE KBD US|SR|CYR (Alt+Shift i Traka to rade same).",
+        "Podešavanja: SETENV [SAVE] <ime> <tekst> (SAVE ga čuva u ENVARC: na DH0:; samo SETENV SAVE čuva ceo ENV:), GETENV <ime>, UNSETENV [SAVE] <ime>, ENV (šta je postavljeno), ENVARC (šta je sačuvano). ENVARC: se učitava na startu i zaštićen je: DELETE <fajl> FORCE ako baš želiš. Jezik: SETENV SAVE LANG EN|SR|CYR|BOTH, ili dugme jezika gore desno. Tastatura: SETENV SAVE KBD US|SR|CYR (Alt+Shift i Traka to rade same).",
         "Izgledi: LOOKMENU (ili LOOKS, IZGLED) bira NEO SILVER, ICE LOOK, ICE 8 ili ROOTS i čuva ga u ENVARC:look; A tamo pita na svakom startu, N nikad. SETENV LOOK ICE8 to radi ručno; Win+L menja odmah. SETENV LOOK SRBIJA je izgled Ja volim Srbiju: sve na ćirilici, odziv Бре>, RECNIK (šaljivi rečnik; RECNIK DODAJ reč = značenje dodaje tvoju, RECNIK LISTA, RECNIK DANA), BRE i ćirilične naredbe kao ДИР i ПОМОЋ. KIT [slova] proverava Neo Kit listu (100000 redova: slaganje, traženje, crtanje).",
         "Kanta: DELETE čuva kopiju u Kanti (Dijana); BIN je izlistava, RESTORE <ime>, EMPTYBIN.",
         "TEMP: (ili T:) je RAM:t/, za stvari napravljene na trenutak: prazan posle svakog restarta, fajlovi stariji od TEMPHOURS (24) sati se čiste. Samo TEMP: ide tamo, TEMP kaže šta je u njemu, TEMP CLEAN ga odmah prazni (i DH0:t/), TEMPHOURS <n> menja sate. ASSIGN izlistava sva imena, kao na Amigi: SYS:, C: (programi), S: (skripte: DH0:s/ pa BOOT:s/), L:, LIBS:, DEVS:, PREFS:, TOOLS:, EXPANSION:. ASSIGN <ime:> <mesto> [ADD|PREPEND|DEFER|PATH] pravi tvoje ime (više mesta pod jednim), ASSIGN <ime:> REMOVE, ASSIGN SAVE i LOAD (ENVARC:assigns, učitava se pri startu). STARTUP pokazuje šta je radilo pri startu (prvo BOOT:s/startup-sequence), STARTUP SKIP jednom preskače tvoje skripte.",
@@ -4472,7 +4472,7 @@ fn set_var(arg: &str) {
             "{}: {} {}",
             tr("Jezik", "Language"),
             tr(sr, en),
-            tr("(dugme jezika u Traci ga menja)", "(the language button on the Bar switches it)")
+            tr("(dugme jezika gore desno ga menja)", "(the language button at the top right switches it)")
         );
     }
 }

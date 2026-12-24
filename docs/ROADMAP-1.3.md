@@ -122,6 +122,44 @@ The owner accepted steps 950 to 959 on 23 December 2026 (*"Yes, I accept, but 95
 | 959 | Focus mode in programs (Win+Shift+F) | 1 pm |
 | | **Theme 3 in all** | **8 pm** |
 
+## Theme 4: the games use the whole system (steps 1143 to 1158)
+
+The owner, 23 December 2026: *"Add a plan for our native games, and work out how our games can use the abilities of the OS as much as possible."* Every Neo game is a citizen of the system: the hooks are built once in `neo-game.library` and every game gets them. Full rows, *Inspired by* and the game-by-game table are in [GAMES-OS.md](GAMES-OS.md).
+
+| Step | What | About |
+| --- | --- | --- |
+| 1143 | Game profile of the system (refresh, CPU profile, game sound, *Do not disturb*, Bar hides) | 1 pm |
+| 1144 | The game on its own screen, pulled down the Amiga way | 1 pm |
+| 1145 | Freeze, save anywhere, rewind; saves in `DOCS:Games/` for DeLorean and Chronos | 1.5 pm |
+| 1146 | Every game has a Lux port (ARexx way), mods as scripts, *Watch me* macros | 1.5 pm |
+| 1147 | Game content as datatypes, Smart Drop into the level editor | 1.5 pm |
+| 1148 | Dijana's hints and the Brain as companions, never playing for you | 1.5 pm |
+| 1149 | Widgets: daily puzzle, *Your turn*, paused game on the Bar | 1 pm |
+| 1150 | Music through Gramophone, media keys, your own music drives the game | 1 pm |
+| 1151 | Second monitor for map and inventory, couch mode, video wall | 1 pm |
+| 1152 | Together without accounts: LAN through the neighbourhood, Talk party, sharing with consent, *Play together remotely* | 2 pm |
+| 1153 | Neo DOS and BASIC events (`ON RECORD`), `BLANKER GAME` | 0.5 pm |
+| 1154 | Permission card per game, kids' play-time limits, the *Fair games* rule | 1 pm |
+| 1155 | The game follows the system look, pointer, contrast, captions and language | 1 pm |
+| 1156 | *How is this made?*: the source of BASIC games in the IDE, a lesson | 1 pm |
+| 1157 | Medals, offline, per profile | 0.5 pm |
+| 1158 | *Neo native* badge and the game developer's checklist, checked in CI | 0.5 pm |
+| | **Theme 4 in all** | **about 16 pm** |
+
+Steps 1143 to 1150 come with the first batch (theme 1), the rest with the full games (theme 2).
+
+## Theme 5: GEOS ideas for Commodore owners (steps 1074 to 1077)
+
+Adopted on 23 December 2026 (the owner: *"We accept all"*), docs only. Ideas G9 to G12 of [GEOS-PROPOSAL.md](GEOS-PROPOSAL.md); G1 to G8 and the promotion steps are 1.1 and 1.2 steps 1066 to 1073, 1078 and 1079 in [ROADMAP-1.0.md](ROADMAP-1.0.md). They are here because 1.2 is close to full.
+
+| Step | What | Inspired by (source, platform, year) | About |
+| --- | --- | --- | --- |
+| 1074 | **Page mode** in Quill (G9): master pages, text frames linked across columns and pages, text around pictures; templates for a school paper, a leaflet and a club bulletin in Cyrillic and Latin; Quill › View › Page, Neo DOS `QUILL PAGE` | geoPublish (Berkeley Softworks, Commodore 64, 1987); GeoWrite (GeoWorks Ensemble, PC, 1990) | 3 pm |
+| 1075 | **Draw your own form** in Collection (G10): draw a card, fill in records, search by filling in the same card; ready forms for a school library, a pantry, a club; Serbian alphabet sorting; Collection › New › Own form, Neo DOS `FORM` | geoFile (Berkeley Softworks, Commodore 64, 1987, to be checked) | 1.5 pm |
+| 1076 | **Any device as the pointer** in Prefs (G11): mouse, game pad or joystick, graphics tablet, touch, changed without a restart, one driver per device in `DEVS:`; Prefs › Pointer, Neo DOS `POINTER <device>` | GEOS input drivers for the 1351 mouse, joystick, light pen and KoalaPad (Berkeley Softworks, Commodore 64, 1986) | 1 pm |
+| 1077 | **FreeGEOS in Arcade** (G12): an optional package, the PC GEOS office in DOSBox, started from Arcade › Office classics; Neo's Serbian translation sent upstream (787); Neo DOS `ARCADE FREEGEOS` | FreeGEOS (bluewaysw, Apache-2.0, 2016 onward); Breadbox Ensemble (2001 to 2009); GeoWorks Ensemble (GeoWorks, PC, 1990) | 1 pm |
+| | **Theme 5 in all** | | **6.5 pm** |
+
 ## Size of 1.3
 
 | Part | About |
@@ -130,9 +168,11 @@ The owner accepted steps 950 to 959 on 23 December 2026 (*"Yes, I accept, but 95
 | Theme 2: demos and full games, steps 941 to 949 and 960 to 971 | 67.25 pm |
 | Theme 3: menus from the Amiga world, steps 953 to 959 | 8 pm |
 | Check "keep or replace" for the free photo and video programs, step 1091 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1080 to 1091; added 23 December 2026) | 0.25 pm |
+| Theme 4: the games use the whole system, steps 1143 to 1158 | 16 pm |
+| Theme 5: GEOS ideas for Commodore owners, steps 1074 to 1077 | 6.5 pm |
 | Sculptor: Blender as an optional 3D package, step 1209 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1207 to 1210, the former Pro pack; added 23 December 2026) | 2.5 pm |
-| **1.3 in all** | **about 101.25 pm** (about 1.8 % of 1.0); 146.25 to 191.25 pm if the three items move from 1.2 |
+| **1.3 in all** | **about 123.75 pm** (about 2.2 % of 1.0); 168.75 to 213.75 pm if the three items move from 1.2 |
 
-**Next free step number after this page: 972** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)).
+**Next free step number after this page: 972** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)). Theme 4 takes 1143 to 1158, because 972 to 1142 were already taken by other pages and open pull requests on 23 December 2026, and 1159 to 1172 by another open pull request; after it the next free number is **1173**.
 
 See also: [ROADMAP-1.0.md](ROADMAP-1.0.md) (the size table of all versions), [GAMES.md](GAMES.md), [NEO-BASIC.md](NEO-BASIC.md), [LEARNING.md](LEARNING.md).

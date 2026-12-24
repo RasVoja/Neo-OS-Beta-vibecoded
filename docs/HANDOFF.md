@@ -25,6 +25,7 @@ For a developer, or an AI assistant with a small context window (for example a f
 - Label concept art as concept everywhere (docs, videos, examples).
 - System pages speak only of x86_64 and ARM (reference machines: Raspberry Pi 5, AMD Zen 2, Intel Core 10th gen). Neo hardware (Neo 500, 2000, 4000, NeoPocket, chips, FPGA) goes only in a short "Concept hardware" section at the end of a page.
 - No company's cloud AI is named or built into the product (the owner, 11 December 2026). The only assistant is the Neo Assistant in Ask Neo: an open model on the user's own computer, off by default, version 1.2 (steps 668 to 672).
+- At the end of every version (1.0, 1.1, 1.2 and 1.3), a closing help round: complete in-program help, documentation, user manuals and tutorials for all the software that version ships, in Serbian and English together; the version is not done without it (the owner, 23 December 2026). Estimate per version: [ROADMAP-1.0.md](ROADMAP-1.0.md), section *Help and manuals at the end of a version*.
 - Do not claim a feature works until a test shows it.
 - Every text the user sees comes from a language catalog, never a hard-coded string, so the language can be switched while the system runs ([FEATURES.md](FEATURES.md)).
 

@@ -122,6 +122,44 @@ Vlasnik je 23. decembra 2026. prihvatio korake 950 do 959 (*„Da prihvatam ali 
 | 959 | Režim fokusa u programima (Win+Shift+F) | 1 č-m |
 | | **Tema 3 ukupno** | **8 č-m** |
 
+## Tema 4: igre koriste ceo sistem (koraci 1143 do 1158)
+
+Vlasnik, 23. decembar 2026: *„Dodaj plan za naše native igre, i osmisli kako da naše igre što više koriste mogućnosti OS-a.”* Svaka Neo igra je građanin sistema: veze se prave jednom u `neo-game.library` i svaka igra ih dobija. Pune vrste, *Inspirisano* i tabela po igrama su u [GAMES-OS.sr.md](GAMES-OS.sr.md).
+
+| Korak | Šta | Oko |
+| --- | --- | --- |
+| 1143 | Profil sistema za igru (osvežavanje, profil procesora, zvuk za igre, *Ne uznemiravaj*, Traka se sklanja) | 1 č-m |
+| 1144 | Igra na svom ekranu, povlači se dole na Amiga način | 1 č-m |
+| 1145 | Zamrzni, sačuvaj bilo gde, vrati unazad; sejvovi u `DOCS:Games/` za DeLorean i Chronos | 1,5 č-m |
+| 1146 | Svaka igra ima Lux port (na ARexx način), modovi kao skripte, *Pokaži mi* makroi | 1,5 č-m |
+| 1147 | Sadržaj igre kao datatype-ovi, Smart Drop u uređivač nivoa | 1,5 č-m |
+| 1148 | Dijanini saveti i Mozak kao drugari, nikad ne igraju umesto tebe | 1,5 č-m |
+| 1149 | Vidžeti: dnevna zagonetka, *Ti si na potezu*, pauzirana igra na Traci | 1 č-m |
+| 1150 | Muzika kroz Gramofon, medijski tasteri, tvoja muzika vodi igru | 1 č-m |
+| 1151 | Drugi monitor za mapu i inventar, režim za kauč, video zid | 1 č-m |
+| 1152 | Zajedno bez naloga: LAN kroz komšiluk, društvo u Razgovoru, deljenje uz pristanak, *Igraj zajedno na daljinu* | 2 č-m |
+| 1153 | Događaji u Neo DOS-u i BASIC-u (`ON RECORD`), `BLANKER GAME` | 0,5 č-m |
+| 1154 | Kartica dozvole po igri, ograničenje vremena za decu, pravilo *Poštene igre* | 1 č-m |
+| 1155 | Igra prati izgled sistema, pokazivač, kontrast, titlove i jezik | 1 č-m |
+| 1156 | *Kako je ovo napravljeno?*: izvorni kod BASIC igara u IDE-u, lekcija | 1 č-m |
+| 1157 | Medalje, bez mreže, po profilu | 0,5 č-m |
+| 1158 | Oznaka *Neo native* i spisak za autore igara, provera u CI-ju | 0,5 č-m |
+| | **Tema 4 ukupno** | **oko 16 č-m** |
+
+Koraci 1143 do 1150 dolaze sa prvom turom (tema 1), ostali sa punim igrama (tema 2).
+
+## Tema 5: GEOS ideje za vlasnike Commodore-a (koraci 1074 do 1077)
+
+Usvojeno 23. decembra 2026 (vlasnik: *„Prihvatamo sve”*), samo dokumentacija. Ideje G9 do G12 iz [GEOS-PROPOSAL.sr.md](GEOS-PROPOSAL.sr.md); G1 do G8 i koraci promocije su koraci 1066 do 1073, 1078 i 1079 za 1.1 i 1.2 u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Ovde su jer je 1.2 skoro puna.
+
+| Korak | Šta | Inspirisano (izvor, platforma, godina) | Oko |
+| --- | --- | --- | --- |
+| 1074 | **Režim Strana** u Peru (G9): glavne strane, okviri teksta povezani kroz kolone i strane, tekst oko slika; šabloni za školske novine, letak i bilten kluba na ćirilici i latinici; Pero › Prikaz › Strana, Neo DOS `QUILL PAGE` | geoPublish (Berkeley Softworks, Commodore 64, 1987); GeoWrite (GeoWorks Ensemble, PC, 1990) | 3 č-m |
+| 1075 | **Nacrtaj svoju formu** u Kolekciji (G10): nacrtaš karticu, popunjavaš zapise, tražiš popunjavanjem iste kartice; gotove forme za školsku biblioteku, zimnicu, klub; ređanje po srpskoj azbuci i abecedi; Kolekcija › Novo › Sopstvena forma, Neo DOS `FORM` | geoFile (Berkeley Softworks, Commodore 64, 1987, za proveru) | 1,5 č-m |
+| 1076 | **Bilo koji uređaj kao pokazivač** u Prefs (G11): miš, gejmped ili džojstik, grafička tabla, dodir, menja se bez restarta, jedan drajver po uređaju u `DEVS:`; Prefs › Pokazivač, Neo DOS `POINTER <uređaj>` | GEOS ulazni drajveri za miš 1351, džojstik, svetlosnu olovku i KoalaPad (Berkeley Softworks, Commodore 64, 1986) | 1 č-m |
+| 1077 | **FreeGEOS u Arkadi** (G12): opcioni paket, PC GEOS kancelarija u DOSBox-u, pokreće se iz Arkada › Klasici kancelarije; Neo srpski prevod ide upstream (787); Neo DOS `ARCADE FREEGEOS` | FreeGEOS (bluewaysw, Apache-2.0, od 2016); Breadbox Ensemble (2001. do 2009); GeoWorks Ensemble (GeoWorks, PC, 1990) | 1 č-m |
+| | **Tema 5 ukupno** | | **6,5 č-m** |
+
 ## Veličina verzije 1.3
 
 | Deo | Oko |
@@ -130,9 +168,11 @@ Vlasnik je 23. decembra 2026. prihvatio korake 950 do 959 (*„Da prihvatam ali 
 | Tema 2: demoi i pune igre, koraci 941 do 949 i 960 do 971 | 67,25 č-m |
 | Tema 3: meniji iz Amiga sveta, koraci 953 do 959 | 8 č-m |
 | Provera „zadrži ili zameni” za slobodne programe za foto i video, korak 1091 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1080 do 1091; dodato 23. decembra 2026) | 0,25 č-m |
+| Tema 4: igre koriste ceo sistem, koraci 1143 do 1158 | 16 č-m |
+| Tema 5: GEOS ideje za vlasnike Commodore-a, koraci 1074 do 1077 | 6,5 č-m |
 | Vajar: Blender kao opcioni 3D paket, korak 1209 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1207 do 1210, nekadašnji Pro paket; dodato 23. decembra 2026) | 2,5 č-m |
-| **1.3 ukupno** | **oko 101,25 č-m** (oko 1,8 % od 1.0); 146,25 do 191,25 č-m ako tri stavke pređu iz 1.2 |
+| **1.3 ukupno** | **oko 123,75 č-m** (oko 2,2 % od 1.0); 168,75 do 213,75 č-m ako tri stavke pređu iz 1.2 |
 
-**Sledeći slobodan korak posle ove strane: 972** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)).
+**Sledeći slobodan korak posle ove strane: 972** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 još jedan otvoren pull request; posle nje sledeći slobodan broj je **1173**.
 
 Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).
