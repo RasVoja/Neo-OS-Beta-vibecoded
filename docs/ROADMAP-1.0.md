@@ -56,6 +56,21 @@ Steps added after 30 November 2026 (for example Roots 382 to 388, Osternostalgie
 
 These are estimates, not measured work. They are the planned steps only; the 5 350 pm estimate for 1.0 also holds the base system (the move to Genode on seL4, drivers, the Linux box, translations, tests). Steps 355 to 443 are not yet added to the 5 350 pm.
 
+### The order after the 2.5D Room: Quill and NeoFilm to the maximum, then Voyager (owner, 25 December 2026)
+
+The owner said (25 December 2026, 00:10): *"Quill and Shotcut, to the maximum, come in right after 2.5D is done, then the basic browser, then the rest."* This is the order of work; step numbers do not change. Right after the 2.5D Room session (796, 798 and what they need) comes:
+
+| Order | What | Steps | Comes from version | About |
+| --- | --- | --- | --- | --- |
+| 1 | The base for both programs' windows | Neo Kit 617 to 619 (and the rest of 222 to 224 where needed), Wayland in the Linux box 632, Neo look for Linux programs 723 to 725, Neo file chooser 726, the part of 168 to 173 for the Shotcut Flatpak | 1.0 | 12 pm |
+| 2 | **Quill to the maximum** | 194 to 197 (window, WebKit view 196 once it exists), Quill's half of 766 (DOCX, ODT, RTF), 1232, the rest of 200 and 760, plus parts from 1.1: 1208 *Layout* room, Quill's part of 793, 905 *My words* | 1.0 and 1.1 | 15 pm |
+| 3 | **NeoFilm (Shotcut) to the maximum** | 1092 to 1097, plus parts from 1.1: the rest of 1094, 1095 *Quick film*, 1098 smart helpers, 1084 NeoFilm with DreamCatcher and Gramophone | 1.0 and 1.1 | 15 pm |
+| 4 | Help and manual for both, in the same round | 733 (F1) and 734 (chapter in the written manual), plus 735 (full manual) and 736 (NeoFilm part) for these two programs | 1.0 and 1.1 | 3 pm |
+| 5 | **Basic browser Voyager** | 894 | 1.0 | 5 pm |
+| 6 | The rest, in the order it had | the other rounds up to 5 %, HDMI sound 1274 and 1389 (small, goes with a test when needed), Cinema (its mpv player window has no step of its own yet, TV 1345 is in 1.1) and the other steps | as planned | — |
+
+What moves: the 1.1 parts of Quill and NeoFilm (about 11 pm) and the part of 735 and 736 for those two programs (about 2 pm) move into 1.0, so 1.0 grows by about 13 pm and 1.1 shrinks by the same. NeoFilm Pro (1099 to 1101, Kdenlive) stays in 1.3. The other rounds wait until rows 1 to 5 are done. NeoFilm on the owner's WRX80 depends on the Linux box with Wayland working on the Intel Arc B580, so the first ISO with it is a test above all.
+
 ### Group 1: what stops testing on the owner's PC
 
 The owner tests every ISO on the Threadripper with the Arc B580. Anything that makes a test session hard (no restart without the power button, windows that cannot be resized, no way to save what the screen shows, no sound, the wrong screen size, a disk that cannot be written) comes first.

@@ -56,6 +56,21 @@ Koraci dodati posle 30. novembra 2026 (na primer Roots 382 do 388, Osternostalgi
 
 Ovo su procene, ne izmeren rad. To su samo planirani koraci; procena od 5 350 č-m za 1.0 sadrži i osnovni sistem (prelazak na Genode na seL4, drajvere, Linux kutiju, prevode, testove). Koraci 355 do 443 još nisu dodati u 5 350 č-m.
 
+### Red posle Sobe 2.5D: Quill i NeoFilm do maksimuma, pa Putnik (vlasnik, 25. decembar 2026)
+
+Vlasnik je rekao (25. decembar 2026, 00:10): *„Quill i Shotcut, do maksimuma da uđu odmah pošto prođe 2.5, pa osnovni browser, pa ostalo.”* Ovo je red rada, brojevi koraka se ne menjaju. Odmah posle sesije za Sobu 2.5D (796, 798 i zavisnosti) ide:
+
+| Red | Šta | Koraci | Verzija iz koje dolazi | Oko |
+| --- | --- | --- | --- | --- |
+| 1 | Temelj za prozore oba programa | Neo Kit 617 do 619 (i ostatak 222 do 224 ako treba), Wayland u Linux kutiji 632, Neo izgled za Linux programe 723 do 725, Neo birač fajlova 726, deo 168 do 173 za Flatpak Shotcut-a | 1.0 | 12 č-m |
+| 2 | **Pero (Quill) do maksimuma** | 194 do 197 (prozor, WebKit prikaz 196 kad ga bude), Perova polovina 766 (DOCX, ODT, RTF), 1232, ostatak 200 i 760, plus delovi iz 1.1: 1208 soba *Prelom*, Perov deo 793, 905 *Moje reči* | 1.0 i 1.1 | 15 č-m |
+| 3 | **NeoFilm (Shotcut) do maksimuma** | 1092 do 1097, plus delovi iz 1.1: ostatak 1094, 1095 *Brzi film*, 1098 pametni pomoćnici, 1084 NeoFilm sa DreamCatcher-om i Gramofonom | 1.0 i 1.1 | 15 č-m |
+| 4 | Pomoć i uputstvo za oba, u istoj rundi | 733 (F1) i 734 (poglavlje u pisanom uputstvu), plus 735 (puno uputstvo) i 736 (NeoFilm deo) za ova dva programa | 1.0 i 1.1 | 3 č-m |
+| 5 | **Osnovni pregledač Putnik / Voyager** | 894 | 1.0 | 5 č-m |
+| 6 | Ostalo, po dosadašnjem redu | ostale runde do 5 %, HDMI zvuk 1274 i 1389 (mali, ide uz test kad zatreba), Bioskop (prozor na mpv-u još nema svoj korak, TV 1345 u 1.1) i ostali koraci | po planu | — |
+
+Šta se pomera: delovi Pera i NeoFilm-a iz 1.1 (oko 11 č-m) i deo 735 i 736 za ta dva programa (oko 2 č-m) prelaze u 1.0, pa je 1.0 veći za oko 13 č-m, a 1.1 manji za isto toliko. NeoFilm Pro (1099 do 1101, Kdenlive) ostaje u 1.3. Ostale runde čekaju dok se redovi 1 do 5 ne završe. NeoFilm na vlasnikovom WRX80 zavisi od toga da Linux kutija sa Waylandom radi na Intel Arc B580, pa je prvi ISO sa njim pre svega test.
+
 ### Grupa 1: šta smeta testiranju na vlasnikovom računaru
 
 Vlasnik svaki ISO testira na Threadripper-u sa Arc B580. Sve što otežava testiranje (nema restarta bez dugmeta za struju, prozori ne mogu da se razvuku, ne može da se sačuva ono što je na ekranu, nema zvuka, pogrešna veličina ekrana, disk na koji ne može da se piše) ide prvo.
