@@ -202,6 +202,7 @@ fn desk_key(b: u8, modifiers: u64) -> bool {
                 | b' '
                 | b','
                 | 0x1C
+                | 0x1D
                 | 0x1E
                 | 0x1F
         )

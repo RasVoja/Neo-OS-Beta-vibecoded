@@ -272,3 +272,157 @@ pub fn titles(shell: &mut Shell, arg: &str) {
         println!("{} {}", tr("Ne mogu da zapišem", "Cannot write"), path.as_str());
     }
 }
+
+// ------------------------------------------------- TIMER and STOPWATCH
+
+/// Seconds from "5", "5m", "90s", "1:30" or "1h".
+fn seconds_of(w: &str) -> Option<u64> {
+    let w = w.trim();
+    if let Some((m, s)) = w.split_once(':') {
+        return Some(m.parse::<u64>().ok()? * 60 + s.parse::<u64>().ok()?);
+    }
+    let (num, unit) = w.split_at(w.find(|c: char| !c.is_ascii_digit()).unwrap_or(w.len()));
+    let n = num.parse::<u64>().ok()?;
+    match unit {
+        "" | "m" | "min" => Some(n * 60),
+        "s" | "sek" | "sec" => Some(n),
+        "h" | "č" | "c" => Some(n * 3600),
+        _ => None,
+    }
+}
+
+/// TIMER <minutes|m:ss|90s|1h> | OFF (SR `TAJMER`, step 996, first part):
+/// the desk keeps the time, so Neo DOS can be closed or busy; when it is
+/// up a notification comes and Dijana says so.
+/// Inspired by: the Puma Phone's stopwatch and timer (2010), the kitchen
+/// timer gadget of Windows Vista's sidebar (2007).
+pub fn timer(arg: &str) {
+    let w = arg.trim();
+    if word_is(w, &["off", "stop", "stani", "isklj"]) {
+        neo_rt::tell_desk(neo_rt::DESK_MORE, 9, 0);
+        keep("timerend", "none");
+        println!("{}", tr("Tajmer je zaustavljen.", "The timer is stopped."));
+        return;
+    }
+    let Some(secs) = seconds_of(w).filter(|&s| (1..=86_400).contains(&s)) else {
+        let end = now_text(b"timerend").parse::<u64>().unwrap_or(0);
+        let now = neo_rt::clock();
+        if end > now {
+            println!("{} {}:{:02}", tr("Tajmer: ostalo", "Timer: left"), (end - now) / 60, (end - now) % 60);
+        }
+        println!(
+            "{}",
+            tr(
+                "TIMER <minuta|m:ss|90s|1h> ili TIMER OFF; STOPWATCH START|LAP|STOP štoperica.",
+                "TIMER <minutes|m:ss|90s|1h> or TIMER OFF; STOPWATCH START|LAP|STOP a stopwatch."
+            )
+        );
+        return;
+    };
+    neo_rt::tell_desk(neo_rt::DESK_MORE, 9, secs);
+    let mut d = [0u8; 20];
+    keep("timerend", crate::bridges::num(neo_rt::clock() + secs, &mut d));
+    println!(
+        "{} {}:{:02}. {}",
+        tr("Tajmer:", "Timer:"),
+        secs / 60,
+        secs % 60,
+        tr("Obaveštenje stiže i kad je Neo DOS zatvoren.", "The notification comes even with Neo DOS closed.")
+    );
+}
+
+/// STOPWATCH START|LAP|STOP (SR `STOPERICA`, step 996, first part), in
+/// tenths of a second from the processor's clock.
+pub fn stopwatch(arg: &str) {
+    use core::sync::atomic::{AtomicU64, Ordering::Relaxed};
+    static START: AtomicU64 = AtomicU64::new(0);
+    static LAST: AtomicU64 = AtomicU64::new(0);
+    static LAP: AtomicU64 = AtomicU64::new(0);
+    let (t, hz) = crate::ticks();
+    let tenths = |a: u64| t.saturating_sub(a) * 10 / hz.max(1);
+    let show = |x: u64| {
+        let mut out = Txt::new();
+        let _ = core::fmt::Write::write_fmt(&mut out, format_args!("{}:{:02}.{}", x / 600, x / 10 % 60, x % 10));
+        out
+    };
+    let w = arg.trim();
+    let start = START.load(Relaxed);
+    if word_is(w, &["start", "kreni"]) || (w.is_empty() && start == 0) {
+        START.store(t.max(1), Relaxed);
+        LAST.store(t.max(1), Relaxed);
+        LAP.store(0, Relaxed);
+        println!(
+            "{}",
+            tr(
+                "Štoperica radi. STOPWATCH LAP krug, STOPWATCH STOP kraj.",
+                "The stopwatch runs. STOPWATCH LAP a lap, STOPWATCH STOP the end."
+            )
+        );
+    } else if start == 0 {
+        println!("STOPWATCH START|LAP|STOP");
+    } else if word_is(w, &["lap", "krug"]) {
+        let n = LAP.fetch_add(1, Relaxed) + 1;
+        let lap = tenths(LAST.swap(t, Relaxed));
+        println!(
+            "{} {}: {} ({} {})",
+            tr("Krug", "Lap"),
+            n,
+            show(lap).as_str(),
+            tr("ukupno", "total"),
+            show(tenths(start)).as_str()
+        );
+    } else if word_is(w, &["stop", "stani"]) {
+        println!("{} {}", tr("Štoperica:", "Stopwatch:"), show(tenths(start)).as_str());
+        START.store(0, Relaxed);
+    } else {
+        println!("{} {}", tr("Štoperica radi:", "The stopwatch runs:"), show(tenths(start)).as_str());
+    }
+}
+
+// -------------------------------------------------------------- LAYOUT
+
+/// LAYOUT CLASSIC|WINDOWS (SR `RASPORED KLASICNI|WINDOWS`, step 1357,
+/// first part): where things are, apart from the look (how they are
+/// drawn). *Classic Neo*: the menu bar on top, the Neo menu, the Bar.
+/// *Windows layout*: no menu bar on top, the Bar at the bottom with the
+/// Neo button on its left as the start button, the Win key opens the Neo
+/// menu and Alt+F4 closes the window in front (Alt+F4 works in both).
+/// No restart. Inspired by: Zorin OS layouts (Zorin Group, 2009 on),
+/// AnduinOS 2.0 (2026), the classic Mac OS menu bar (Apple, 1984).
+pub fn layout(arg: &str) {
+    let w = arg.trim();
+    let windows = word_is(w, &["windows", "win"]);
+    let classic = word_is(w, &["classic", "klasicni", "klasični", "neo"]);
+    if windows || classic {
+        keep("layout", if windows { "windows" } else { "classic" });
+        crate::setenv(if windows { "save menubar off" } else { "save menubar on" });
+    }
+    let now = now_text(b"layout");
+    let is_windows = now.eq_ignore_ascii_case("windows");
+    println!(
+        "{} {}",
+        tr("Raspored:", "Layout:"),
+        if is_windows { tr("Windows", "Windows") } else { tr("klasični Neo", "Classic Neo") }
+    );
+    println!(
+        "{}",
+        if is_windows {
+            tr(
+                "Bez trake menija gore; Neo dugme levo na Traci je start, Win taster otvara Neo meni, Alt+F4 zatvara prozor.",
+                "No menu bar on top; the Neo button on the left of the Bar is the start, the Win key opens the Neo menu, Alt+F4 closes a window.",
+            )
+        } else {
+            tr(
+                "Traka menija gore, Neo meni i Traka dole; Alt+F4 i ovde zatvara prozor.",
+                "The menu bar on top, the Neo menu and the Bar below; Alt+F4 closes a window here too.",
+            )
+        }
+    );
+    println!(
+        "{}",
+        tr(
+            "LAYOUT CLASSIC|WINDOWS; izgled (LOOK) ide uz oba rasporeda.",
+            "LAYOUT CLASSIC|WINDOWS; any look (LOOK) goes with either layout."
+        )
+    );
+}

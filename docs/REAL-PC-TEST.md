@@ -605,6 +605,22 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4co. A small month from the clock, a timer and a stopwatch, the Windows layout and Alt+F4 (24 December 2026, round 20)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Click the time on the Bar | Dijana says the date and Neo DOS shows this month with week numbers, today marked `<` |
+| 2 | `CAL SLAVA 19.12 Sveti Nikola`, then `CAL 2026-12` and `CAL 2027` | `19S` in December; the whole of 2027 three months to a row, holidays marked `*` (photo) |
+| 3 | `TIMER 1`, then close or minimise Neo DOS and wait a minute | a notification *TIMER 1 min* and Dijana says *Time is up!* |
+| 4 | `STOPWATCH`, wait, `STOPWATCH LAP`, `STOPWATCH STOP` | the lap and the total in minutes, seconds and tenths |
+| 5 | `LAYOUT WINDOWS` | the menu bar on top goes away at once; the Neo button on the Bar opens the Neo menu |
+| 6 | Open the Calculator or the welcome window and press Alt+F4 | the window closes; on Neo DOS it goes to the Bar and Dijana says why |
+| 7 | `LAYOUT CLASSIC` | the menu bar is back |
+
+Same as a list: 1) a click on the clock; 2) CAL with the slava and a year; 3) TIMER; 4) STOPWATCH; 5) LAYOUT WINDOWS; 6) Alt+F4; 7) LAYOUT CLASSIC.
+
 ## 4cn. One switch for a simple Neo, Serbian video titles, trying a driver, SATA again (24 December 2026, round 19)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes.
