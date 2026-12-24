@@ -19,6 +19,8 @@ Većina sistema daje dva izbora: **kloniraj** (svi monitori prikazuju isto) ili 
 
 Svi monitori čine jedan sto. Prevučeš prozor sa jednog monitora na drugi i on prirodno nastavi preko ivice, u pravoj veličini i kad monitori imaju različitu rezoluciju ili uvećanje (4K monitor pored 1080p: prozor zadržava veličinu u centimetrima, ne u pikselima). Pokazivač ne zapinje na uglovima gde se ekrani ne poklapaju; klizi duž ivice.
 
+**Okretanje i uvećanje po monitoru.** Svaki monitor može da se okrene za 0°, 90°, 180° ili 270°. Uspravan (portret) monitor dobija obrnutu rezoluciju (Full HD monitor postaje 1080 x 1920), a kompozitor okreće i uvećava njegovu sliku tako da čuvar ekrana, film ili prozor popune ekran oštro i bez razvlačenja, dok ostali monitori ostaju kakvi su. HDR se čita po monitoru iz njegovog EDID-a, pa HDR drugi monitor pored SDR glavnog zadržava svoje boje.
+
 ### 2. Svaki prozor pamti svoj monitor
 
 Svaki prozor pamti monitor na kom je bio, po identitetu tog monitora (proizvođač, model i serijski broj iz podataka samog monitora, EDID), a ne po „monitor 1” ili „monitor 2”. Izvučeš laptop iz stonog monitora i prozori pređu na ekran laptopa; vratiš ga i oni se vrate gde su bili. Zatvoriš program i ponovo ga otvoriš, i on se otvori na istom monitoru, na istom mestu.
@@ -83,7 +85,7 @@ Sa povlačenjem ekrana ([AMIGA.sr.md](AMIGA.sr.md), A10) svaki monitor ima svoju
 | Deo | Zavisi od | Procena |
 | --- | --- | --- |
 | Pronalaženje monitora, čitanje EDID-a, režimi i utikanje u radu | izvorni drajveri ekrana ili Linux domen drajvera (DRM/KMS) | deo posla na grafičkim drajverima |
-| Jedan sto preko monitora, različite rezolucije i uvećanja, pokazivač preko ivica | kompozitor (bafer po prozoru) | oko 6 čovek-meseci |
+| Jedan sto preko monitora, različite rezolucije i uvećanja, pokazivač preko ivica; okretanje po monitoru (0°, 90°, 180°, 270°, portret sa obrnutom rezolucijom) uz sliku okrenutu i uvećanu da ga popuni, npr. Full HD drugi monitor uspravno kao čuvar ekrana ili ekran za video | kompozitor (bafer po prozoru) | oko 6 čovek-meseci |
 | Prozori pamte monitor, „Pomeri na”, tasteri, pravila | gornje | oko 1,5 čovek-mesec |
 | Traka na jednom ili svakom monitoru | Traka | oko 1 čovek-mesec |
 | Profili monitora | gornje | oko 1 čovek-mesec |
@@ -99,6 +101,18 @@ Ukupno oko **18 čovek-meseci**, povrh grafičkih drajvera. Ovo su procene, ne i
 Tvrđava koristi samo jedan ekran, onaj koji podesi pokretač sistema (UEFI GOP ili VBE); izvornog grafičkog drajvera još nema, pa se koristi samo jedan monitor i kad ih je povezano više. Rad na više monitora počinje kad kompozitor dobije bafer po prozoru i kad prvi izvorni drajver ekrana ili drajver iz Linux domena može da nabroji monitore.
 
 Merila: Raspberry Pi 5 ima dva mikro HDMI izlaza (dva 4K monitora na 60 Hz). Kartica Intel Arc B580, kao na referentnoj test mašini ([TEST-MACHINES.sr.md](TEST-MACHINES.sr.md)), ima četiri izlaza, dovoljno za mali video zid sa jednog računara.
+
+### Test postavka: drugi monitor uspravno
+
+Prvi test više monitora na referentnoj mašini, upisan u [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md#dva-monitora-koja-prvo-testiramo):
+
+| Šta | Vrednost |
+| --- | --- |
+| Glavni monitor | 1920 x 1080, položen |
+| Drugi monitor | Full HD, Realtek RTK, javlja HDR, na DisplayPort izlazu Intel Arc kartice |
+| Položaj | uspravno (portret), radi kao 1080 x 1920 |
+| Upotreba | čuvar ekrana i ekran za video |
+| Mora da radi | slika okrenuta za 90° (i 270°) i uvećana da ga popuni, oštra, nerazvučena; HDR po monitoru; glavni sto nepromenjen |
 
 ## Pošteno poređenje
 
