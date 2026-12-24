@@ -605,6 +605,36 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ch. Fokus i Igra, zvučni profili, zaključan folder, obeleživači, podaci o videu, treker, jedna pretraga (24. decembar 2026, runda 13)
+
+Uz ISO na 4 %. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Ubaci FAT32 ili exFAT stik. Stari redovi o Traka menija › Pomoć › *Neo Kit* (4ak red 11, 4am red 4) više ne važe: taj izlog je prešao u SDK.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `FOKUS RAD`, pa dvaput `NOTIFY Test`, pa `FOKUS ISKLJUCI` | prvo obaveštenje čeka, drugo zvoni (ista poruka za 15 minuta); FOKUS ISKLJUCI pokaže šta je čekalo |
+| 2 | `FOKUS DOZVOLI Mama`, `FOKUS UCENJE`, `NOTIFY Mama zove`, `FOKUS ISKLJUCI` | poruka sa *Mama* prođe odmah |
+| 3 | `IGRA ON`, pogledaj prozore, pa `IGRA OFF` | efekti isključeni (bez senki i pokreta), pa vraćeni kako su bili |
+| 4 | `ZVUKPROFIL TIHO DO <vreme za 2 minuta>`, otkucaj `xyzzy`, sačekaj, otkucaj `ver` | nema zvuka greške; posle tog vremena *vreme je isteklo, opet Obično* |
+| 5 | `UMESTO word`, `UMESTO photoshop`, `UMESTO` | Neo program za svaki; ceo spisak od 22 |
+| 6 | `RIZNICA DOSEG games`, pa `RIZNICA DOSEG` | fajlovi, mreža, kamera i mikrofon običnim rečima, uz boju poverenja |
+| 7 | `CPU FIT` | *x86-64-v3* i *glavno Neo izdanje* na Threadripper-u |
+| 8 | Firefox, Chrome ili Edge: izvezi obeleživače u HTML na stik; `OBELEZIVACI UVEZI USB0:<fajl>.html`, pa `OBELEZIVACI` i `OBELEZIVACI NADJI <reč>` | obeleživači sa adresama; drugi uvoz ne dodaje ništa |
+| 9 | `MOUNT` Windows particiju, `OBELEZIVACI GDE`, pa `OBELEZIVACI UVEZI <disk>:Users/<ti>/AppData/Local/Google/Chrome/User Data/Default/Bookmarks` | Chrome obeleživači pravo sa Windows-a |
+| 10 | `WRITE DH0:privatno/a.txt tajna`, `TREZOR ZAKLJUCAJ DH0:privatno/ <lozinka od 8+>`, `DIR DH0:privatno/`, `TREZOR OTVORI DH0:privatno/ <lozinka>`, `TYPE DH0:privatno/a.txt` | samo *a.txt.locked*, prikazan ključ za oporavak; posle OTVORI tekst je opet tu |
+| 11 | Zaključaj opet, pa `TREZOR OTVORI DH0:privatno/ <ključ za oporavak>` | otvara se i ključem za oporavak |
+| 12 | `TREKER PUSTI` | kratka melodija: vodeći glas, bas i bubnjevi |
+| 13 | Kopiraj MP4 ili MKV sa Windows-a na stik, `VIDEO INFO USB0:<fajl>` | trajanje, veličina slike i kodeci (na primer avc1, mp4a ili V_VP9) |
+| 14 | `VIDEO MOTOR`, `VIDEO IZVOZ` | Intel Arc: *oneVPL / VA-API*; tri izvoza |
+| 15 | `WRITE DH0:t.txt Zdravo, ljubav i džem`, `PRETVORI DH0:t.txt U CIR`, `TYPE DH0:t.cir.txt` | *Здраво, љубав и џем*; obaveštenje *Pretvoreno* |
+| 16 | Stavi Kickstart ROM (iz Amiga Forever ili sa tvoje Amige) na stik, `AMIGA ROMS` | fajl, veličina i verzija Kickstart-a |
+| 17 | `PUTANJA DH0:s/startup` | *DH0: › s › startup* i šta je pored svakog dela |
+| 18 | `JEDANPOSAO ON`, `WIZARD language`, Q za kraj, `JEDANPOSAO OFF` | ime vodiča krupno u okviru |
+| 19 | Na radnom stolu desni klik u gornjem pojasu ekrana gde nema prozora | spusti se meni iznad pokazivača (prvi, ako iznad nema naslova) |
+| 20 | `SVUDA bench` | naredba, tema pomoći i podešavanja sa tom reči |
+| 21 | `INSTALL UPDATE` sa novog stika (kao ranije), restart, pogledaj prve redove, pa `TACKAPOVRATKA` | *Tačka povratka: N podešavanja sačuvano* pre osvežavanja; posle restarta jednom *Neo je osvežen…*; TACKAPOVRATKA pokaže datum. **O sistemu** mora da pokaže novi build |
+
+Isto kao lista: 1) FOKUS RAD, dvaput NOTIFY, FOKUS ISKLJUCI; 2) FOKUS DOZVOLI; 3) IGRA ON/OFF; 4) ZVUKPROFIL TIHO DO; 5) UMESTO; 6) RIZNICA DOSEG; 7) CPU FIT; 8) OBELEZIVACI UVEZI html; 9) OBELEZIVACI iz Chrome-a na Windows-u; 10) TREZOR ZAKLJUCAJ/OTVORI; 11) TREZOR ključ za oporavak; 12) TREKER PUSTI; 13) VIDEO INFO; 14) VIDEO MOTOR/IZVOZ; 15) PRETVORI U CIR; 16) AMIGA ROMS; 17) PUTANJA; 18) JEDANPOSAO; 19) desni klik gore; 20) SVUDA; 21) INSTALL UPDATE i TACKAPOVRATKA.
+
 ## 4cg. Neo BASIC na srpskom, Tab, skripte koje vode programe, makroi, Plumber, omiljeni, piktogrami, tabele, odlazna pošta (24. decembar 2026, runda 12)
 
 Uz ISO posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Uključi FAT32 ili exFAT stik.

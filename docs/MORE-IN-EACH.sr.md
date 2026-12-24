@@ -34,10 +34,10 @@ Posle koraka 250 ([NEO-DOS.sr.md](NEO-DOS.sr.md)):
 | 251 | Pregledač: drugi motor po kartici i po sajtu, zajednički obeleživači, Ključar i pravila Brave |
 | 252 | Arkada: motor FinalBurn Neo iz Riznice, izbor motora po vrsti igre |
 | 253 | NeoPhoto: režim pikselske umetnosti (paleta, mreža, četke, kruženje boja, traka za animaciju) i RAW uvoz preko LibRaw |
-| 254 | Gramofon: režim Produkcija sa sintisajzerom, step sekvencerom i trekerom (zamenjuje zasebne programe M4 i M5) |
+| 254 | Gramofon: režim Produkcija sa sintisajzerom, step sekvencerom i trekerom (zamenjuje zasebne programe M4 i M5); **prvi deo kodiran** (runda 13, 24. decembar 2026: `TREKER`, REAL-PC-TEST 4ch) |
 | 255 | Domar: kartica Metlar, sa spiskom pre nego što se išta obriše **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** |
 | 256 | DreamCatcher: kartica Tabela, veze između tabela, obrasci, pogledi, CSV i ODS |
-| 257 | Brava: zaključavanje foldera (fscrypt), ključ u Ključaru, ključ za oporavak |
+| 257 | Brava: zaključavanje foldera (fscrypt), ključ u Ključaru, ključ za oporavak; **prvi deo kodiran** (runda 13, 24. decembar 2026: `TREZOR`, REAL-PC-TEST 4ch) |
 
 Oko **16 čovek-meseci**: motor pregledača 4, Arkada 0,5, NeoPhoto 3, Gramofon 3 (deo ranije procene za M4 i M5 prelazi ovde), Metlar 1, tabele 3, zaključavanje foldera 1,5.
 

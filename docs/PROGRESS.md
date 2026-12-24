@@ -4416,6 +4416,38 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 13 of 24 December 2026: Focus and Game modes, sound profiles, a locked folder, bookmarks, video facts, a tracker, one search (20 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1185 | Focus modes: notifications wait, an allow list lets names through, the same note twice in 15 minutes rings | `FOCUS WORK`, `FOCUS OFF` shows what waited | `FOCUS ALLOW <names>`, ENVARC:focus and focusallow (SR `FOKUS`) |
+| 1187 | Game mode: effects off, Focus *Game*, everything put back after | `GAMEMODE ON`, `GAMEMODE OFF` | `GAMEMODE AUTO` for Arkada, Games and Steam by themselves (SR `IGRA`) |
+| 1301 | Sound profiles with a time limit | `SOUNDPROFILE SILENT UNTIL 14:00` | MEETING, OUTDOOR, OFFLINE, `1H`, `30M`, `TOMORROW`; back to Normal by itself (SR `ZVUKPROFIL`) |
+| 1195 | *Instead of this Windows program* | `INSTEAD word` | `INSTEAD` alone lists 22 (SR `UMESTO`) |
+| 1193 | What a Treasury group can reach, in plain words, with its trust colour | `TREASURY REACH games` | `TREASURY REACH` lists all eight (SR `RIZNICA DOSEG`) |
+| 1194 | A restore point before every update | automatic in `INSTALL UPDATE` | `RESTOREPOINT`, `RESTOREPOINT BACK`; DH0:restore/ (SR `TACKAPOVRATKA`) |
+| 1114 | Bookmarks from any browser's HTML export | `BOOKMARKS IMPORT <bookmarks.html>` | `BOOKMARKS FIND <word>`, DH0:bookmarks.list (SR `OBELEZIVACI`) |
+| 1115 | Bookmarks straight from the Chromium family's `Bookmarks` file | `BOOKMARKS IMPORT <Bookmarks>` | `BOOKMARKS WHERE` shows the Windows paths for Chrome, Edge, Vivaldi, Brave |
+| 337 | Which Neo build fits this processor | `CPU FIT` | from the x86-64 level of `PROFILE` |
+| 257 | A folder locked with a passphrase and a recovery key (ChaCha20) | `VAULT LOCK DH0:private/ <passphrase>` | `VAULT OPEN` with the passphrase or the recovery key, `VAULT STATUS` (SR `TREZOR`) |
+| 254 | Gramophone's Production mode as a tracker: lead, bass and drums row by row | `TRACKER PLAY` | `TRACKER <file.trk> TEMPO=<n>`, rows `C-4 C-2 ks` (SR `TREKER`) |
+| 286 | What is in a video file: length, picture size, codecs (MP4, MOV, MKV, WebM, AVI) | `VIDEO INFO <file>` | reads the boxes and elements itself, no FFmpeg |
+| 287 | Which engine would play and make video on this card | `VIDEO ENGINE` | Intel oneVPL and VA-API, AMD VA-API, NVIDIA NVENC, else FFmpeg on the processor |
+| 289 | NeoFilm's three export presets | `VIDEO PRESETS` | Master FFV1, Proxy ProRes or DNxHR, Deliver AV1 |
+| 290 | *Convert to…*: text to Cyrillic or Latin, tables, Markdown to plain text | `CONVERT <file> TO CYR` | LAT, TSV, CSV, TXT; a notification when done (SR `PRETVORI`) |
+| 220 | The Amiga wizard's ROM finder | `AMIGA ROMS` | `AMIGA ROMS <volume:>`; Kickstart versions from the ROM header, encrypted Amiga Forever ROMs named |
+| 216 | The breadcrumb with the neighbours of each part | `PATHBAR DH0:s/startup` | folders shown with a slash (SR `PUTANJA`) |
+| 995 | *One job*: one large heading for the wizards | `ONEJOB ON` | the WIZARD heading framed and alone (SR `JEDANPOSAO`) |
+| 952 | A right click in the desk's top band, not on a window, pulls down the menu above the pointer | right click near the top | the first menu when no title is above |
+| 921 | One search: commands, help topics, settings words and file names | `ANYWHERE bench` | SEARCH still looks inside files (SR `SVUDA`) |
+
+- Where: `user/neodos/src/modes.rs` (new), `user/neo-disc/src/chacha20.rs` (new, with the RFC 8439 test), `user/neo-wave/src/lib.rs` (tracker rows and the lead voice, with a host test), `user/neodos/src/talas.rs` (TRACKER), `user/display/src/main.rs` (952), `install.rs` (restore point), `treasury.rs` (REACH), `guide.rs` (One job heading).
+- Owner's notes on the same day: the Neo Kit list said *Inspired by: MUI Listview, BeOS*, which read as MUI from BeOS; it now says *MUI Listview (AmigaOS)*. Showing MUI-style gadgets on a list of made-up people and charts belongs in the SDK and its documents, not in the OS: Help › *Neo Kit* is gone from the menu bar and `KIT` from HELP (it stays a self-test for the boot test). Older test rows about Help › Neo Kit are void.
+- Fixed on the way: the Neo Zen check failed in CI (BOOT: 2580 KiB over 2560 KiB); the user programs are now built without symbol tables (`strip = true`), BOOT: is about 2290 KiB with this round.
+- Not done: Focus by itself (1186, 1.1), the Quick panel switch for Focus and the game bar; Game mode's CPU Performance, GPU class, paused background jobs and locked Win key wait for the drivers; louder ring for Outdoor waits for a mixer; Firefox `places.sqlite` (needs an SQLite reader); files over 64 KB in a vault, the key in the Keyring; VIDEO for MPEG-TS and the proxies (288); CONVERT of pictures, sound and video; the whole Amiga wizard (Workbench set-up, WHDLoad import); the breadcrumb bar in Cabinet Pro (drop to move); One job in Neo Kit windows; ANYWHERE in the Neo menu's field.
+- Tested in QEMU: FOCUS WORK with a held and a repeated note, FOCUS ALLOW, FOCUS OFF listing what waited, INSTEAD, TREASURY REACH, CPU FIT, SOUNDPROFILE SILENT UNTIL, GAMEMODE ON and OFF, BOOKMARKS IMPORT of a Chromium file twice and FIND, CONVERT to Cyrillic and to Latin, PATHBAR, ONEJOB, ANYWHERE, VIDEO ENGINE and PRESETS, AMIGA ROMS with none, RESTOREPOINT with none, VAULT LOCK, a wrong passphrase and OPEN, TRACKER. Not tested: VIDEO INFO on a real file, AMIGA ROMS with a real ROM, the restore point inside INSTALL UPDATE, GAMEMODE AUTO, the right click in the top band (952), the vault's recovery key.
+- About 1 055 h (1185 70, 1187 50, 1301 50, 1195 25, 1193 30, 1194 50, 1114 50, 1115 40, 337 30, 257 110, 254 80, 286 70, 287 30, 289 10, 290 50, 220 40, 216 40, 995 40, 952 30, 921 50, the Neo Kit notes and the Zen fix 20, help and docs 60; about 6.6 person-months).
+
 ## Plan for version 1.3 and reserved steps (23 December 2026, steps 924 to 949 and 960 to 971, docs only)
 
 The owner asked: *"Prepare plan for 1.3 (reserve steps)."* The highest step used on main or in an open pull request was 923 (PR #276), so 1.3 starts at 924.

@@ -91,11 +91,11 @@ Cinelerra (Heroine Virtual, Linux, 2002) and its Cinelerra-GG line (Linux, 2010s
 
 | Step | What |
 | --- | --- |
-| 286 | FFmpeg and MLT codec set in the Linux box; the video datatype (Properties from `ffprobe`); codec licence check |
-| 287 | Hardware engine detection (VA-API, oneVPL, NVENC, V4L2) and the engine line; processor fallback |
+| 286 | FFmpeg and MLT codec set in the Linux box; the video datatype (Properties from `ffprobe`); codec licence check; **first part coded** (round 13, 24 December 2026: `VIDEO INFO`, REAL-PC-TEST 4ch) |
+| 287 | Hardware engine detection (VA-API, oneVPL, NVENC, V4L2) and the engine line; processor fallback; **first part coded** (round 13, 24 December 2026: `VIDEO ENGINE`, REAL-PC-TEST 4ch) |
 | 288 | Automatic proxies in the background, the *Proxy / Original* switch, export from originals; cache in Caretaker |
-| 289 | The three jobs as NeoFilm export presets: Master (FFV1), Proxy (ProRes or DNxHR), Deliver (AV1) |
-| 290 | *Convert to…* in Cabinet, Album, Letter and Channel, Smart Drop *Small for mail*, `CONVERT` in Neo DOS, background task and Dijana's note |
+| 289 | The three jobs as NeoFilm export presets: Master (FFV1), Proxy (ProRes or DNxHR), Deliver (AV1); **first part coded** (round 13, 24 December 2026: `VIDEO PRESETS`, REAL-PC-TEST 4ch) |
+| 290 | *Convert to…* in Cabinet, Album, Letter and Channel, Smart Drop *Small for mail*, `CONVERT` in Neo DOS, background task and Dijana's note; **first part coded** (round 13, 24 December 2026: `CONVERT`, REAL-PC-TEST 4ch) |
 | 291 | Help pages, an HTML demo and a short video (SR and EN) |
 
 ## NeoPhoto: image editor (GIMP and Inkscape)

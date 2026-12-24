@@ -120,7 +120,7 @@ pub(crate) fn to_latin(text: &str, out: &mut [u8]) -> usize {
 
 /// Latin to Cyrillic, word by word; lj, nj and dž are one letter, words
 /// with q, w, x, y or digits and addresses stay Latin.
-fn to_cyrillic(text: &str, out: &mut [u8]) -> usize {
+pub(crate) fn to_cyrillic(text: &str, out: &mut [u8]) -> usize {
     let mut n = 0;
     for word in text.split_inclusive(|c: char| c.is_whitespace()) {
         let keep = word.chars().any(|c| matches!(c.to_ascii_lowercase(), 'q' | 'w' | 'x' | 'y') || c.is_ascii_digit())

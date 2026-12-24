@@ -350,7 +350,12 @@ pub fn wizard(shell: &mut Shell, hist: &History, keys: Option<&mut Keyboard>, ar
     }
     let (sr, en) = neo_guide::title(text);
     let (lsr, len) = opts.level.names();
-    println!("{} {} ({})", tr("Vodič:", "Guide:"), tr(sr, en), tr(lsr, len));
+    if crate::modes::onejob_on() {
+        // Step 995: One job, one large heading.
+        crate::modes::heading(tr(sr, en).as_str());
+    } else {
+        println!("{} {} ({})", tr("Vodič:", "Guide:"), tr(sr, en), tr(lsr, len));
+    }
     let keys = if opts.answers.is_some() { None } else { keys };
     let asked = keys.is_some();
     if !ask_all(text, arg, &opts, keys, &given, &mut answers) {

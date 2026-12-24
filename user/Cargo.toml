@@ -11,3 +11,6 @@ panic = "abort"
 [profile.release]
 panic = "abort"
 opt-level = "s"
+# Neo Zen (step 391): no symbol tables in BOOT:, nothing reads them; the
+# boot image stays under scripts/zen-limits.txt.
+strip = true

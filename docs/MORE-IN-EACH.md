@@ -34,10 +34,10 @@ After step 250 ([NEO-DOS.md](NEO-DOS.md)):
 | 251 | Browser: the second engine per tab and per site, shared bookmarks, Keyring and Lock rules |
 | 252 | Arcade: FinalBurn Neo engine from Treasury, the engine chooser by game type |
 | 253 | NeoPhoto: pixel art mode (palette, grid, brushes, colour cycling, animation strip) and RAW import through LibRaw |
-| 254 | Gramophone: Production mode with synthesizer, step sequencer and the tracker (replaces the separate M4 and M5 programs) |
+| 254 | Gramophone: Production mode with synthesizer, step sequencer and the tracker (replaces the separate M4 and M5 programs); **first part coded** (round 13, 24 December 2026: `TRACKER`, REAL-PC-TEST 4ch) |
 | 255 | Caretaker: the Cleaning tab, with a list before anything is removed **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
 | 256 | DreamCatcher: Table tab, links between tables, forms, views, CSV and ODS |
-| 257 | Lock: lock a folder (fscrypt), Keyring key, recovery key |
+| 257 | Lock: lock a folder (fscrypt), Keyring key, recovery key; **first part coded** (round 13, 24 December 2026: `VAULT`, REAL-PC-TEST 4ch) |
 
 About **16 person-months**: browser engine 4, Arcade 0.5, NeoPhoto 3, Gramophone 3 (part of the earlier M4 and M5 estimate moves here), Cleaning 1, tables 3, folder lock 1.5.
 

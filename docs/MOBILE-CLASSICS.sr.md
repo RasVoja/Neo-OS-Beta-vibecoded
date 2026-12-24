@@ -36,7 +36,7 @@ Svaki korak ulazi u program koji već postoji (bez nove aplikacije), ima stavku 
 
 | Korak | Šta | Odakle | Verzija | Oko |
 | --- | --- | --- | --- | --- |
-| 1301 | Zvučni profili sa vremenskim rokom (Opšti, Bez zvuka, Sastanak, Napolju, Van mreže) | Nokia profili, Belle | 1.0 | 0,75 č-m |
+| 1301 | Zvučni profili sa vremenskim rokom (Opšti, Bez zvuka, Sastanak, Napolju, Van mreže) | Nokia profili, Belle | 1.0; **prvi deo kodiran** (runda 13, 24. decembar 2026: `ZVUKPROFIL`, REAL-PC-TEST 4ch) |
 | 1302 | Čuvar memorije | Symbian OOM monitor | 1.0 | 1 č-m |
 | 1303 | Svaki program čuva podatke u svojoj fioci | Symbian data caging, Aegis | 1.1 | 1,5 č-m |
 | 1304 | Nastavi gde si stao, Sačuvaj nije potrebno | Palm OS | 1.0 | 1,5 č-m |

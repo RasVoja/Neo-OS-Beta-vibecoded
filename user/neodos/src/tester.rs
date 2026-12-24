@@ -32,7 +32,8 @@ const MARKS: &str = "tester/marks";
 const NOTES: &str = "tester/notes";
 const NOTES_LEN: usize = 8 * 1024;
 static mut NOTE_BUF: [u8; NOTES_LEN] = [0; NOTES_LEN];
-const MOST: usize = 64;
+/// Marks kept for this many tasks (64 was too few once the list passed 64).
+const MOST: usize = 128;
 const TEXT_LEN: usize = 32 * 1024;
 static mut TASKS: [u8; TEXT_LEN] = [0; TEXT_LEN];
 static mut OUT: [u8; TEXT_LEN + 4096] = [0; TEXT_LEN + 4096];

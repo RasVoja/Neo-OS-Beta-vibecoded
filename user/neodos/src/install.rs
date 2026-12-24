@@ -723,6 +723,8 @@ pub fn install(shell: &Shell, arg: &str) {
             );
             return;
         };
+        // Step 1194: a restore point of the settings first.
+        crate::modes::restore_point(shell);
         println!(
             "{}",
             tr(

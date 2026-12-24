@@ -75,3 +75,15 @@
 74 | TABLICA na .csv iz Windows-a sa WHERE i SORT | poravnata tabela, samo traženi redovi, sortirani
 75 | SABLON USE hvala DH0:h.txt TO Jovane, TYPE DH0:h.txt | pismo zahvalnosti sa današnjim datumom i Jovanom
 76 | DIR DH0:x.iso/ posle DISC IMAGE DH0:iso/ TO DH0:x.iso | slika se montira kao CD0: i fajlovi se izlistaju
+77 | FOKUS RAD, dvaput NOTIFY Test, FOKUS ISKLJUCI | prvo obaveštenje čeka, drugo zvoni, FOKUS ISKLJUCI pokaže šta je čekalo
+78 | IGRA ON, pa IGRA OFF | efekti isključeni, pa vraćeni kako su bili
+79 | ZVUKPROFIL TIHO DO <za 2 minuta>, pa xyzzy | nema zvuka greške; posle tog vremena samo opet Obično
+80 | UMESTO word, RIZNICA DOSEG games | Neo program za Word; šta grupa igara može da dohvati, običnim rečima
+81 | CPU FIT | x86-64-v3 i glavno Neo izdanje na Zen 2 ili novijem
+82 | OBELEZIVACI UVEZI USB0:<izvezeni>.html, OBELEZIVACI | obeleživači tvog pregledača sa adresama
+83 | TREZOR ZAKLJUCAJ DH0:privatno/ <lozinka>, TREZOR OTVORI DH0:privatno/ <lozinka> | samo .locked fajlovi i ključ za oporavak, pa fajlovi nazad
+84 | TREKER PUSTI | kratka melodija: vodeći glas, bas i bubnjevi
+85 | VIDEO INFO USB0:<fajl.mp4> | trajanje, veličina slike i kodeci
+86 | PRETVORI DH0:t.txt U CIR, TYPE DH0:t.cir.txt | tekst na ćirilici
+87 | Desni klik u gornjem pojasu stola, dalje od prozora | spusti se meni iznad pokazivača
+88 | SVUDA bench | naredba, njena tema pomoći i podešavanja sa tom reči

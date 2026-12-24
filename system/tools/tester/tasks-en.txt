@@ -75,3 +75,15 @@
 74 | TABLE on a .csv from Windows with WHERE and SORT | an aligned table, only the rows asked for, sorted
 75 | TEMPLATE USE hvala DH0:h.txt TO Jovane, TYPE DH0:h.txt | a thank-you letter with today's date and Jovane
 76 | DIR DH0:x.iso/ after DISC IMAGE DH0:iso/ TO DH0:x.iso | the image mounts as CD0: and its files are listed
+77 | FOCUS WORK, NOTIFY Test twice, FOCUS OFF | the first note waits, the second rings, FOCUS OFF lists what waited
+78 | GAMEMODE ON, then GAMEMODE OFF | effects off, then back as they were
+79 | SOUNDPROFILE SILENT UNTIL <in 2 minutes>, then xyzzy | no error sound; after the time Normal again by itself
+80 | INSTEAD word, TREASURY REACH games | the Neo program for Word; what the games group can reach in plain words
+81 | CPU FIT | x86-64-v3 and the main Neo build on a Zen 2 or newer
+82 | BOOKMARKS IMPORT USB0:<exported>.html, BOOKMARKS | your browser's bookmarks with their addresses
+83 | VAULT LOCK DH0:private/ <passphrase>, VAULT OPEN DH0:private/ <passphrase> | only .locked files and a recovery key, then the files back
+84 | TRACKER PLAY | a short tune: lead, bass and drums
+85 | VIDEO INFO USB0:<file.mp4> | length, picture size and codecs
+86 | CONVERT DH0:t.txt TO CYR, TYPE DH0:t.cir.txt | the text in Cyrillic
+87 | Right click in the top band of the desk, away from windows | the menu above the pointer pulls down
+88 | ANYWHERE bench | the command, its help topic and the settings with that word

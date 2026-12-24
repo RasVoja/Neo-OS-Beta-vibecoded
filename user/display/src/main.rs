@@ -8218,7 +8218,16 @@ fn neo_main() -> i64 {
                             desk.buttons = buttons;
                             continue;
                         }
-                        if (clicked || right) && p.1 < MBAR_H {
+                        // Step 952 (the owner, 23 December 2026): a right
+                        // click in the top band of the desk, not on a
+                        // window, pulls down the menu above the pointer.
+                        let band = right
+                            && p.1 >= MBAR_H
+                            && p.1 < MBAR_H + desk_h() / 8
+                            && desk.hit(p).is_none()
+                            && !CTX_OPEN.load(Ordering::Relaxed);
+                        let title = if band { mbar_title_at((p.0, 2)).or(Some(0)) } else { title };
+                        if (clicked || right) && p.1 < MBAR_H || band {
                             add(mbar_area());
                             let to = match title {
                                 Some(t) if pulled != t + 1 || right => t + 1,

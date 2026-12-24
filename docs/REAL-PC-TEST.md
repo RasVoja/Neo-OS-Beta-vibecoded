@@ -605,6 +605,36 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ch. Focus and Game modes, sound profiles, a locked folder, bookmarks, video facts, a tracker, one search (24 December 2026, round 13)
+
+With the ISO at 4 %. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick. Older rows about Menu bar › Help › *Neo Kit* (4ak row 11, 4am row 4) are void: that showcase moved to the SDK.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `FOCUS WORK`, then `NOTIFY Test` twice, then `FOCUS OFF` | the first note waits, the second rings (same note within 15 minutes); FOCUS OFF lists what waited |
+| 2 | `FOCUS ALLOW Mama`, `FOCUS STUDY`, `NOTIFY Mama zove`, `FOCUS OFF` | the note with *Mama* comes through at once |
+| 3 | `GAMEMODE ON`, look at the windows, then `GAMEMODE OFF` | effects off (no shadows or motion), then back as they were |
+| 4 | `SOUNDPROFILE SILENT UNTIL <a time 2 minutes from now>`, type `xyzzy`, wait, type `ver` | no error sound; after the time *the time is over, Normal again* |
+| 5 | `INSTEAD word`, `INSTEAD photoshop`, `INSTEAD` | the Neo program for each; the whole list of 22 |
+| 6 | `TREASURY REACH games`, then `TREASURY REACH` | files, network, camera and microphone in plain words, with the trust colour |
+| 7 | `CPU FIT` | *x86-64-v3* and *the main Neo build* on the Threadripper |
+| 8 | Firefox, Chrome or Edge: export the bookmarks to HTML onto the stick; `BOOKMARKS IMPORT USB0:<file>.html`, then `BOOKMARKS` and `BOOKMARKS FIND <word>` | the bookmarks listed with their addresses; a second import adds none |
+| 9 | `MOUNT` the Windows partition, `BOOKMARKS WHERE`, then `BOOKMARKS IMPORT <volume>:Users/<you>/AppData/Local/Google/Chrome/User Data/Default/Bookmarks` | Chrome's bookmarks straight from Windows |
+| 10 | `WRITE DH0:private/a.txt secret`, `VAULT LOCK DH0:private/ <a passphrase of 8+>`, `DIR DH0:private/`, `VAULT OPEN DH0:private/ <the passphrase>`, `TYPE DH0:private/a.txt` | *a.txt.locked* only, a recovery key shown; after OPEN the text is back |
+| 11 | Lock again, then `VAULT OPEN DH0:private/ <the recovery key>` | it opens with the recovery key too |
+| 12 | `TRACKER PLAY` | a short tune: lead, bass and drums |
+| 13 | Copy an MP4 or MKV from Windows to the stick, `VIDEO INFO USB0:<file>` | length, picture size and codecs (for example avc1, mp4a or V_VP9) |
+| 14 | `VIDEO ENGINE`, `VIDEO PRESETS` | Intel Arc: *oneVPL / VA-API*; the three exports |
+| 15 | `WRITE DH0:t.txt Zdravo, ljubav i džem`, `CONVERT DH0:t.txt TO CYR`, `TYPE DH0:t.cir.txt` | *Здраво, љубав и џем*; a notification *Converted* |
+| 16 | Put a Kickstart ROM (from Amiga Forever or your Amiga) on the stick, `AMIGA ROMS` | the file, its size and the Kickstart version |
+| 17 | `PATHBAR DH0:s/startup` | *DH0: › s › startup* and what is beside each part |
+| 18 | `ONEJOB ON`, `WIZARD language`, Q to stop, `ONEJOB OFF` | the guide's name large in a frame |
+| 19 | On the desk, right click in the top band of the screen where no window is | the menu above the pointer pulls down (the first one when no title is above) |
+| 20 | `ANYWHERE bench` | the command, the help topic and the settings with that word |
+| 21 | `INSTALL UPDATE` from the new stick (as before), restart, look at the first lines, then `RESTOREPOINT` | *Restore point: N settings kept* before the update; after the restart *Neo was updated…* once; RESTOREPOINT shows the date. **About** must show the new build |
+
+Same as a list: 1) FOCUS WORK, NOTIFY twice, FOCUS OFF; 2) FOCUS ALLOW; 3) GAMEMODE ON/OFF; 4) SOUNDPROFILE SILENT UNTIL; 5) INSTEAD; 6) TREASURY REACH; 7) CPU FIT; 8) BOOKMARKS IMPORT html; 9) BOOKMARKS from Chrome on Windows; 10) VAULT LOCK/OPEN; 11) VAULT recovery key; 12) TRACKER PLAY; 13) VIDEO INFO; 14) VIDEO ENGINE/PRESETS; 15) CONVERT TO CYR; 16) AMIGA ROMS; 17) PATHBAR; 18) ONEJOB; 19) right click at the top; 20) ANYWHERE; 21) INSTALL UPDATE and RESTOREPOINT.
+
 ## 4cg. Neo BASIC in Serbian, Tab, scripts that drive programs, macros, the Plumber, favourites, pictograms, tables, the outbox (24 December 2026, round 12)
 
 With the ISO after S-173. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick.

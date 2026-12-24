@@ -201,7 +201,7 @@ Posle koraka 336 ([GRAPHICS.sr.md](GRAPHICS.sr.md)):
 
 | Korak | Posao |
 | --- | --- |
-| 337 | Profili procesora: osnovni build x86-64 nivo 1, build podešen za Core 2 i AArch64 build za starije ploče; prepoznavanje kroz `cpuid` i ID registre u AutoTune-u; poštena poruka na 32-bitnom procesoru („ovaj računar je 32-bitni; NBPOS traži x86_64“), i za 32-bitne dvojnike (Pentium M, Core Duo, Atom N270) |
+| 337 | Profili procesora: osnovni build x86-64 nivo 1, build podešen za Core 2 i AArch64 build za starije ploče; prepoznavanje kroz `cpuid` i ID registre u AutoTune-u; poštena poruka na 32-bitnom procesoru („ovaj računar je 32-bitni; NBPOS traži x86_64“), i za 32-bitne dvojnike (Pentium M, Core Duo, Atom N270); **prvi deo kodiran** (runda 13, 24. decembar 2026: `CPU FIT`, REAL-PC-TEST 4ch) |
 | 338 | Stara grafika i stare ploče: put OpenGL 2.1 testiran u QEMU-u i na GeForce 6/7 ili Radeon X1000 kartici kad je tester ima; BIOS pokretanje zadržano; device tree za Pi 3/4, H5, H6 i RK3399 označen kao netestiran; lista proverenih računara u [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md); tabela minimum, preporučeno i cilj gore ažurirana posle svakog izveštaja sa pravog računara. Prava upotreba računara iz 2005. do 2008. traži i AHCI drajver i USB 2 (EHCI) i USB 1 (UHCI, OHCI) tastature, koji dolaze sa drajverima za svakodnevnu upotrebu ([HANDOFF.sr.md](HANDOFF.sr.md), stavka 5) |
 
 Oko **4 čovek-meseca**: buildovi i prepoznavanje 2, stara grafika i ploče 2. Izdanje *Neo Retro i686* nije u proceni.
