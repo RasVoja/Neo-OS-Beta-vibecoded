@@ -192,11 +192,7 @@ pub fn comeover(shell: &Shell, arg: &str) {
                 t.add(people.as_str());
             }
             None => {
-                println!(
-                    "{} {}:Users/:",
-                    tr("Ima više korisnika na", "There is more than one person on"),
-                    vol
-                );
+                println!("{} {}:Users/:", tr("Ima više korisnika na", "There is more than one person on"), vol);
                 for p in people.as_str().lines() {
                     println!("  {}", p);
                 }

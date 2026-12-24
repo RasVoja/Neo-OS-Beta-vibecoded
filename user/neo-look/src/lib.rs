@@ -594,7 +594,7 @@ pub const LOOKS: [Look; 29] = [
         number: 28,
         name: "Bright Pane",
         word: "bright",
-        aliases: "bright,brightpane,pane,vedro,vedrookno,okno",
+        aliases: "bright,brightpane,pane,svetlo,svetlookno,okno",
         colours: Colours {
             wall_top: 0xDCE8F5,
             wall_bottom: 0x9EBEDF,

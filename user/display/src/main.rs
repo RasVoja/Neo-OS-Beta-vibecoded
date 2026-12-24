@@ -2884,7 +2884,7 @@ const LOOK_NAMES: [(&str, &str); LOOKS as usize] = [
     ("Turbo crno", "Turbo Black"),
     ("Noćna mačka", "Night Cat"),
     ("Starke (jaka boja)", "Starke (one strong colour)"),
-    ("Vedro okno", "Bright Pane"),
+    ("Svetlo okno", "Bright Pane"),
 ];
 /// Three colours that stand for a look, on the Bar's look button.
 fn look_swatch(look: u64) -> [u32; 3] {
@@ -3248,7 +3248,9 @@ fn say_look(dog: &mut Dijana) {
         25 => dog.say("Turbo crno. Probaj TURBO 16.", "Turbo Black. Try TURBO 16."),
         26 => dog.say("Noćna mačka. Probaj NIGHTCAT PURPLE.", "Night Cat. Try NIGHTCAT PURPLE."),
         STARKE_LOOK => dog.say("Starke: jedna jaka boja, ravno i jasno.", "Starke: one strong colour, flat and clear."),
-        BRIGHT_LOOK => dog.say("Vedro okno: svetlo i mirno, kao kod kuće.", "Bright Pane: light and calm, like home."),
+        BRIGHT_LOOK => {
+            dog.say("Svetlo okno: mirno i pregledno, kao kod kuće.", "Bright Pane: light and calm, like home.")
+        }
         _ => dog.say("Opet Neo Srebro.", "Neo Silver again."),
     }
 }
@@ -3798,7 +3800,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("effects more", ("Animacije: više", "Animations: more")),
             MAct::Dos("effects fewer", ("Animacije: manje", "Animations: fewer")),
             MAct::Dos("setenv save look starke", ("Izgled › Starke", "Look › Starke")),
-            MAct::Dos("setenv save look bright", ("Izgled › Vedro okno", "Look › Bright Pane")),
+            MAct::Dos("setenv save look bright", ("Izgled › Svetlo okno", "Look › Bright Pane")),
             // Round 8: the pointer editor (371), the Spectrum's CLASH (308),
             // the ICE stipple (267), Quill (194 to 197).
             MAct::Dos("pointer edit", ("Uređivač pokazivača", "Pointer editor")),
