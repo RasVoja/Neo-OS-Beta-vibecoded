@@ -34,6 +34,12 @@ impl neo_basic::Host for DosHost<'_> {
         0
     }
 
+    /// Step 1327: NEWOBJECT and the rest on neo-ui.library's objects, the
+    /// same ones `UI` shows.
+    fn ui(&mut self, op: u8, n: [i64; 4], words: &str) -> i64 {
+        crate::ui::call(op, n, words)
+    }
+
     /// Step 260: files through the shell's volumes (BOOT:, DH0:, RAM:...).
     fn file_read(&mut self, path: &str, offset: u64, buf: &mut [u8]) -> i64 {
         let Some((v, rel)) = self.shell.resolve(path) else { return neo_basic::FILE_NOT_FOUND };

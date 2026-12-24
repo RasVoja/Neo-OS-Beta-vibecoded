@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 25 of 24 December 2026: Neo BASIC objects, the keyboard in Neo BOOPSI, Alt+Tab
+
+Coded while CI checked round 24 (the owner: *"Ako to ne primejujemo, primeni - verovatno ubrzava"*).
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1327 (second part) | Neo BASIC `NEWOBJECT`, `SETATTR`, `GETATTR`, `NOTIFY` through `Host::ui` and `Ui::call` | — | a program builds a window's objects and their notes; the same objects as `UI` |
+| 1327 (third part) | the keyboard's focus | Tab and Shift+Tab between buttons, sliders, checks, lists and tabs; arrows and Space work on the one in focus | `Ui::key`, `UI KEY` (SR `UI TASTER`); disabled objects and texts are passed over |
+| 1357 (more) | Alt+Tab | the next window, as Win+Tab | neo-keys types Tab with the Win bit; Alt+Shift still switches the layout |
+
+- Where: `user/neo-ui/src/lib.rs` (Key, focus, call), `user/neo-basic/src/lib.rs` (words, `Host::ui`, `UI_*`), `user/neodos/src/ui.rs` and `basic.rs`, `user/neo-keys/src/lib.rs`; docs NEO-BOOPSI, COMING-FROM, FEATURES, REAL-PC-TEST 4ct.
+- Not done: Alt+Tab in the order of last use and a list with pictures (eye candy E25), the desk's own Neo BOOPSI windows.
+- Tested: host tests (neo-ui 13, neo-basic with a window, neo-keys Alt+Tab); in QEMU `UI KEY` and a Neo BASIC line drawing a slider. Alt+Tab on the desk is checked by the host test of neo-keys and by the kernel's Win+Tab path, not yet on a real PC.
+- About 180 h (BASIC words 60, focus and keys 60, the call 20, Alt+Tab 15, tests and docs 25; 1.1 person-months). Running total about 234.2 person-months, 4.38 % of 5 350.
+
 ## Round 24 of 24 December 2026: Neo BOOPSI and OPENLIBRARY (2 steps, first parts)
 
 The owner chose the large Neo Kit steps over small rounds (card, 24 December 2026), since the 2.5D desk stands on them.

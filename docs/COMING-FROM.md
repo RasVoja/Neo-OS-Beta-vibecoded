@@ -10,7 +10,7 @@ Neo Boing Platinum OS borrows from many systems. If you know one of them, this p
 | --- | --- |
 | Win (Start) | Win: the Neo menu |
 | Ctrl+Alt+Del | restart (Ctrl+Alt+Del) |
-| Alt+Tab | click a button on the Bar |
+| Alt+Tab | Alt+Tab or Win+Tab: the next window (in the order they opened); or click a button on the Bar |
 | Win+D | Window › To the Bar |
 | Task Manager | the Caretaker: Neo › Caretaker, `TASKS` |
 | `C:\` | `DH0:` (`ASSIGN` lists every name) |

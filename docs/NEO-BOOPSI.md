@@ -107,6 +107,28 @@ UI SHOW
 
 The hour slider writes its value into the text with one note; the button sets the hour to 12; with a longer Cyrillic label the window grows by itself.
 
+### Round 25: Neo BASIC and the keyboard
+
+| Part | End user | Power user |
+|---|---|---|
+| Neo BASIC words `NEWOBJECT(class$[, parent])`, `SETATTR id, attr$, value`, `GETATTR(id, attr$)`, `NOTIFY src, attr$, [when,] dst, attr$[, value]` | — | a program makes the same objects as `UI` (and `DOS "UI SHOW"` draws them); a text goes in with `SETATTR id, "text", t$` |
+| The keyboard: Tab, Shift+Tab, arrows, Space | Tab moves between buttons and sliders, Space presses | `UI KEY TAB|BACKTAB|LEFT|RIGHT|UP|DOWN|SPACE` (SR `UI TASTER ... NAZAD|LEVO|DESNO|GORE|DOLE|RAZMAK`); a slider moves by one, Up and Down by a tenth; the object with the focus is drawn `<--->` |
+| One call for scripts | — | `Ui::call(op, numbers, words)`, the numbers `CALL_NEW` to `CALL_TEXT`, which Neo BASIC's `Host::ui` passes on |
+
+The bus timetable in Neo BASIC:
+
+```
+g = NEWOBJECT("group")
+s = NEWOBJECT("slider", g)
+t = NEWOBJECT("text", g)
+b = NEWOBJECT("button", g)
+SETATTR s, "max", 23
+SETATTR b, "text", "Sada"
+NOTIFY s, "value", t, "value"
+NOTIFY b, "pressed", 1, s, "value", 12
+DOS "UI SHOW"
+```
+
 ## Inspired by
 
 | Source | Platform | Year |
