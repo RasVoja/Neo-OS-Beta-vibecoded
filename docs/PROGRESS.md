@@ -1,6 +1,6 @@
 # Progress log
 
-Neo Boing Platinum OS Lite is coded in small steps. Each step must build and pass its boot
+Neo Boing Platinum OS is coded in small steps. Each step must build and pass its boot
 test before the next one starts. This file says where the work stopped, so the
 next session can pick it up without asking.
 
@@ -388,7 +388,7 @@ x86_64)" -append neo.shell`.
 - A directory handle now names its volume: the boot image (`BOOT:`) or the
   disk (`DH0:`). `open`, `read`, `list` and `spawn` work the same on both;
   a file read from the disk is held in memory while a handle refers to it.
-- The disk now has its own contents (README "Neo Boing Platinum OS Lite disk DH0:", old name at the time and the
+- The disk now has its own contents (README "Neo Boing Platinum OS disk DH0:", old name at the time and the
   programs), built by `make-bootfs.sh ARCH disk`.
 - Neo DOS 0.2 gets the disk as handle 2 when there is one. New commands:
   `CD vol:` (or just `vol:`), `INFO` (volumes and sizes), and `DIR vol:`.
@@ -756,7 +756,7 @@ x86_64)" -append neo.shell`.
   loader's magic to `kmain`, which turns the Multiboot2 information
   (command line, first module, memory map) into the PVH start info the
   rest of the kernel already reads (`pvh::BootInfo::from_multiboot2`).
-- `scripts/make-usb-image.sh` builds `target/neo-lite-x86_64.iso`, a hybrid
+- `scripts/make-usb-image.sh` builds `target/neo-x86_64.iso`, a hybrid
   ISO from grub-mkrescue for CD or USB stick. Its menu starts the desk and
   Neo DOS, or the self-test.
 - `scripts/test-usb-x86_64.sh` boots it with SeaBIOS and with OVMF (UEFI);
@@ -900,8 +900,8 @@ are covered; next is trying the image on real machines.
   hint (HELP in Neo DOS). That is the behaviour of specification chapter
   8c that needs nothing more than the desk.
 - Her head is the logo at the left end of the Bar; the first window shows
-  her beside the name "Neo Boing Platinum OS Lite". The name also replaces
-  the old name "Neo OS Lite" in the GRUB menu, Neo DOS VERSION and the README files of
+  her beside the name "Neo Boing Platinum OS". The name also replaces
+  the old name "Neo OS" in the GRUB menu, Neo DOS VERSION and the README files of
   the boot image and the disk.
 - The display self-test checks her colours in her place, that her frame
   changes, and the greeting bubble, on both architectures.
@@ -948,7 +948,7 @@ are covered; next is trying the image on real machines.
   (27, for the holder of the console) reads them, and Neo DOS shows them
   with `BOOTLOG` (pages of 20 lines, or `BOOTLOG USB` for the lines with
   a word): on a real PC the screen is the only place to read them. The
-  kernel's banner now says "Neo Boing Platinum OS Lite".
+  kernel's banner now says "Neo Boing Platinum OS".
 - [REAL-PC-TEST.md](REAL-PC-TEST.md) (SR and EN) walks a tester through
   writing the stick, booting, what to look at and how to report it; a
   "Real PC report" issue template asks for the same.
@@ -2123,7 +2123,7 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    theme; 609 sound sets for every theme; 610 animations that follow the
    music; 611 help, demo tab and video at a milestone. **Dependency:**
    sounds (609, 610) need the audio driver, step 146 (Intel HDA → ALSA
-   → PipeWire); Lite has none today and it is not planned for now, so
+   → PipeWire); NBPOS has none today and it is not planned for now, so
    they stay blocked; the animations do not wait for it. About 7.6
    person-months. See [THEME-SOUND-MOTION.md](THEME-SOUND-MOTION.md)
    (SR: [THEME-SOUND-MOTION.sr.md](THEME-SOUND-MOTION.sr.md)).
@@ -2367,7 +2367,7 @@ version, as on the Amiga.
 
 - The kernel's build script takes the date and short commit from git
   (the same commit always gives the same kernel); `hardware` call kind 4
-  (`HW_VERSION`) returns "Neo Boing Platinum OS Lite 0.1-dev (test build
+  (`HW_VERSION`) returns "Neo Boing Platinum OS 0.1-dev (test build
   DATE, COMMIT, ARCH)" and "Kernel: Fortress 0.0.1"; the boot log has a
   `Release` line.
 - `neo_rt::version!("display 0.6 (29.11.2026)")` puts an AmigaOS-style
@@ -2626,7 +2626,7 @@ The rest of the Roots look for the next test build (spec: RASTA-THEME.md); the o
 | Step | What | How to try |
 | --- | --- | --- |
 | 382 | Three backdrops drawn in code for any desk size: *Roots* (a palm against a setting sun, its roots going down as sound waves, three of them red, gold and green), *Vinyl* (a large record and a 7-inch single), *Sound system* (a wall of speaker boxes at dusk, silhouettes); the wallpaper is now one picture made when the look or backdrop changes and then only copied. Roots icons in the Neo menu: a crate of records (Neo DOS), a mixing desk knob (Look), a palm (Backdrop), a 7-inch single (Gramophone) | `SETENV look roots`, then Neo menu › *Pozadina · Backdrop* |
-| 383 | The **Gramophone** tile (top left): a palm-wood plinth, a record whose label (sand, three thin rings, two printed lines) turns at 33 or 45, a tonearm that swings onto the grooves and lifts on pause. On with the Roots look; in any look from Neo menu › *Gramofon · Gramophone* (it then stays when the look changes). No sound yet: Lite has no audio driver | click the record; click 33 or 45 |
+| 383 | The **Gramophone** tile (top left): a palm-wood plinth, a record whose label (sand, three thin rings, two printed lines) turns at 33 or 45, a tonearm that swings onto the grooves and lifts on pause. On with the Roots look; in any look from Neo menu › *Gramofon · Gramophone* (it then stays when the look changes). No sound yet: NBPOS has no audio driver | click the record; click 33 or 45 |
 | 384 | **Dijana Roots**: a knitted red, gold and green cap, round sunglasses and headphones, one overlay moved with her head over all 12 frames (scripts/make-dijana-roots.py, assets/dijana/pixel/dijana-roots-sheet*.png, assets/dijana/svg/dijana-roots.svg), also on the Bar's head. She nods one pixel on the beat (75 a minute) while a record plays, not while she sleeps. The guest slot beside the turntable stays empty (named `roots-guest` since 10 December 2026; the Snake was dropped on 5 December) | Win+L to Roots; play the record |
 
 - The Neo menu has eight items now; the kernel's self-test and boot test 12 click lower for About. Boot test: in the Roots look GRAB shows the Gramophone's plinth and no Neo Silver at the top of the desk.
@@ -3371,7 +3371,7 @@ Queue item 9 ([EYE-CANDY.md](EYE-CANDY.md)), the part the processor draws on tod
 | FilmCraft (Kdenlive) | NeoFilm |
 | PhotoCraft (GIMP and Inkscape) | NeoPhoto |
 
-- Vojin's decision: the Lite video and image programs take Neo names, so they are not confused with ArtCraft's own FilmCraft and PhotoCraft (October 2026).
+- Vojin's decision: the NBPOS video and image programs take Neo names, so they are not confused with ArtCraft's own FilmCraft and PhotoCraft (October 2026).
 - Renamed in docs SR and EN, README, the guide, the demo pages and the beta manual. No code named them yet (they are Linux box programs, not on the desk).
 - Kept on purpose: "FilmCraft" where it means ArtCraft's Rust editor ([CREATIVE-APPS.md](CREATIVE-APPS.md)); the names of the later 1.1 pro editions are still open.
 
@@ -3817,13 +3817,13 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 | --- | --- | --- |
 | 865 | **`neo-basic.library`** (alias `neobasic.library`): a small Neo BASIC any program can carry for macros. PRINT (and `?`), LET, IF THEN, GOTO, GOSUB/RETURN, FOR/NEXT/STEP, END, REM, `:` between statements, LEN, ABS, STR$, CHR$, MOD, AND, OR, NOT; `DOS "…"` runs a Neo DOS command, `LUX "…"` a program's action. A step limit stops a program that never ends. `BASIC <file>` runs a program, `BASIC <statements>` one line. Neo menu › *Tools › Neo BASIC* | `user/neo-basic/`, `user/neodos/src/basic.rs` |
 | 866 | **Catalogs from a guide**: `WIZARD CATALOG <guide>` writes `DH0:catalogs/<guide>.sr-Latn.catalog`, `.sr-Cyrl.catalog` (made from the Latin one) and `.en.catalog` with the title, every question and every plan line as `key = text`; a translator changes the text after `=`. `LOCALE CATALOG <guide>.en title` reads one. The window editor of step 866 waits for the Neo BASIC IDE | `user/neo-guide/`, `user/neodos/src/guide.rs`, `user/neodos/src/libapis.rs` |
-| 878 | **What to install**: `INSTALL GROUPS` shows eight groups (Basics, Office, Classroom, Creative, Games, Retro and Arcade, Music, Develop) with planned sizes; `INSTALL GROUPS LITE`, `ALL` or `office,music`. The choice is kept in ENVARC:installgroups, `INSTALL PLAN` shows it and the install guide asks it. Neo menu › *What to install (groups)* | `user/neodos/src/groups.rs`, `install.rs` |
+| 878 | **What to install**: `INSTALL GROUPS` shows eight groups (Basics, Office, Classroom, Creative, Games, Retro and Arcade, Music, Develop) with planned sizes; `INSTALL GROUPS SMALL`, `ALL` or `office,music`. The choice is kept in ENVARC:installgroups, `INSTALL PLAN` shows it and the install guide asks it. Neo menu › *What to install (groups)* | `user/neodos/src/groups.rs`, `install.rs` |
 
 - Moved forward from 1.1 (865, 866): the owner asked for 20 steps that can be coded now.
 - Inspired by: ARexx in every Amiga program (1987), VBA (Microsoft, 1993), SuperBASIC (Sinclair QL, 1984); locale.library catalogs and CatComp (AmigaOS 2.1, 1992), wizard.library (HAAGE & PARTNER, Amiga, 1996); the NixOS installer's package sets (2003/2006), MorphOS Chrysalis.
 - Not done: the window editor (866) needs the Neo BASIC IDE; the groups other than Basics have no packages yet (Treasury, 879).
 - `LIBSTAT` shows eleven libraries.
-- Tested in QEMU (boot test: a FOR loop, functions and DOS inside BASIC, INSTALL GROUPS LITE and a choice of groups, WIZARD CATALOG sound with LOCALE CATALOG reading English, Cyrillic and Latin). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bb.
+- Tested in QEMU (boot test: a FOR loop, functions and DOS inside BASIC, INSTALL GROUPS SMALL and a choice of groups, WIZARD CATALOG sound with LOCALE CATALOG reading English, Cyrillic and Latin). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bb.
 - About 300 h (865 150, 866 70, 878 80).
 
 ## Wave, Ritam 8, Kiselina 3 and SAMPLES: (17 December 2026, steps 867, 871 and 872)
@@ -4117,7 +4117,7 @@ The owner asked: *"Code the next ten steps. Remove the Lite label everywhere, th
 | 998 | The *Starke* look (white with strong red) | `SETENV look starke` | Win+L, View › Look |
 
 - Also fixed: the Bar's clock follows `TZ` (it showed UTC; the test from the S-172 round). New desk messages 37 to 40 (clock offset, quick panel, pages, clock face).
-- *Lite* is gone from the code: GRUB and loader entries, the SBAT line, the Secure Boot certificate name, ISO and image file names (`target/neo-x86_64.iso`, `neo-x86_64-secureboot.img`), the install group *Standard* (the old word `lite` still works), test scripts and profiles. Docs are cleaned in their own pull request.
+- *Lite* is gone from the code: GRUB and loader entries, the SBAT line, the Secure Boot certificate name, ISO and image file names (`target/neo-x86_64.iso`, `neo-x86_64-secureboot.img`), the install group *Small*, test scripts and profiles. Docs are cleaned in their own pull request.
 - Not yet: gear tab in Neo Kit windows, 994, 995, 997, undo in Cabinet and for closed windows, search inside file contents, the *What now?* window, CI timing of keys and windows.
 ## Neo games use the whole system (23 December 2026, steps 1143 to 1158, docs only)
 

@@ -1688,19 +1688,19 @@ tbody + thead th{border-top:2px solid var(--line)}
 <section id="svima">
   <div class="sec-head"><span class="eyebrow">Neo svima</span><h2>Neo 100 i Neo Oživi: isti duh za mnogo manje novca</h2>
   <p class="note">Neo 500 i jeftin OLED ekran su i dalje previše za veći deo sveta. Zato porodica dobija dve stepenice ispod: Neo 100, jednu ARM ploču u tastaturi, i Neo Oživi, isti sistem na starim računarima. Oba razmenjuju fajlove i rade u istoj zajednici kao i veliki Neo.</p></div>
-  <div class="figure wide"><h3>Neo porodica od €0 do €4.500</h3><svg id="lite-porodica" viewBox="0 0 1200 430" role="img" aria-label="Pet stepenica: Neo Oživi od 0 do 50 evra, Neo 100 od 60 do 90 evra, Neo 500, 2000 i 4000. Svima zajednički formati fajlova, Tabla, Zadruga, Pošta po komšiluku, Znanje van mreže i Riznica sa ključa"></svg></div>
+  <div class="figure wide"><h3>Neo porodica od €0 do €4.500</h3><svg id="neo-porodica-svg" viewBox="0 0 1200 430" role="img" aria-label="Pet stepenica: Neo Oživi od 0 do 50 evra, Neo 100 od 60 do 90 evra, Neo 500, 2000 i 4000. Svima zajednički formati fajlova, Tabla, Zadruga, Pošta po komšiluku, Znanje van mreže i Riznica sa ključa"></svg></div>
   <div class="principles">
     <div class="pr"><span class="name">Neo 100</span><h3>Računar u tastaturi za €60 do 90</h3><dl>
       <dt>Šta</dt><dd>Jedan ARM čip klase malih pločastih računara (4 jezgra, 4 do 8 GB), eMMC, WiFi, dva USB-a, HDMI i kompozitni izlaz. Bez FPGA, VSA-6000 i Satelita.</dd>
       <dt>Ekran</dt><dd>Bilo koji TV, polovan monitor ili jeftin 10" IPS panel (oko €30). Ništa se ne kupuje uz njega obavezno.</dd>
       <dt>Struja</dt><dd>Oko 5 W preko USB-C. Radi sa punjive baterije ili malog solarnog panela od 20 W.</dd></dl></div>
     <div class="pr"><span class="name">Neo Oživi</span><h3>Stari računar, novi život</h3><dl>
-      <dt>Šta</dt><dd>Neo Boing Platinum OS Lite se pokreće sa USB ključa na starim laptopovima, PC-jevima i ARM tabletima. Tvrđava (seL4) radi i na x86 i na ARM-u.</dd>
+      <dt>Šta</dt><dd>Neo Boing Platinum OS se pokreće sa USB ključa na starim laptopovima, PC-jevima i ARM tabletima. Tvrđava (seL4) radi i na x86 i na ARM-u.</dd>
       <dt>Zašto</dt><dd>Polovni laptopovi koštaju €0 do 50, a inače postaju elektronski otpad.</dd>
       <dt>Gde</dt><dd>Škole, biblioteke i klubovi sa ključem za instalaciju i spiskom računara koji su provereni.</dd>
       <dt>Ne radi svuda</dt><dd>Samo na proverenim računarima: 64-bitni Intel ili AMD sa UEFI-jem, otprilike od 2012, najmanje 2 GB, grafika Intel ili AMD (Nvidia samo osnovno), i nekoliko ARM ploča klase malih pločastih računara. Stari 32-bitni PC ne može. Ključ pre instalacije proveri računar i kaže da li će raditi.</dd>
       <dt>Drajveri</dt><dd>Jedini izuzetak od pravila o domaćim drajverima: za stare PC-jeve koristi se Linux kod drajvera, zatvoren u izolovane delove Tvrđave.</dd></dl></div>
-    <div class="pr"><span class="name">Neo Boing Platinum OS Lite</span><h3>Isto jezgro, manje sjaja</h3><dl>
+    <div class="pr"><span class="name">Neo Boing Platinum OS</span><h3>Isto jezgro, manje sjaja</h3><dl>
       <dt>Isto</dt><dd>Tvrđava, Neo Kit, formati fajlova, Četvorka, Listaj, Tabla, Lux i Neo BASIC.</dd>
       <dt>Manje</dt><dd>Samo stil Retro i nivo Mirno, bez 3D efekata. Stare igre idu kroz emulator (8 i 16 bita bez problema), a ne kroz FPGA.</dd>
       <dt>Lako</dt><dd>Lako režim je podrazumevan, a aplikacije se biraju za 1 do 2 GB RAM-a.</dd></dl></div>
@@ -1716,7 +1716,7 @@ tbody + thead th{border-top:2px solid var(--line)}
       <dt>Solidarnost</dt><dd>Predlog: 2% od svakog Neo 2000 i 4000 ide u fond za Neo 100 u školama.</dd>
       <dt>Dugovečnost</dt><dd>Ista ploča najmanje 7 godina, delovi i popravka kod kuće.</dd></dl></div>
   </div>
-  <p class="note">Sve cene su procena za seriju od 100.000 komada godišnje i nisu proverene ponudama. Neo 100 i Neo Boing Platinum OS Lite su planirani za verziju 1.1, a Oživi za 1.5. Neo 100 i Oživi su deo Neo zajednice ravnopravno sa ostalim modelima.</p>
+  <p class="note">Sve cene su procena za seriju od 100.000 komada godišnje i nisu proverene ponudama. Neo 100 i Neo Boing Platinum OS su planirani za verziju 1.1, a Oživi za 1.5. Neo 100 i Oživi su deo Neo zajednice ravnopravno sa ostalim modelima.</p>
 </section>
 
 <section id="znanje">
@@ -2596,11 +2596,11 @@ const F='IBM Plex Sans',M='IBM Plex Mono';
 const t=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-family="${o.m?M:F}" font-size="${o.s||13}" ${o.b?'font-weight="600"':''} ${o.a?`text-anchor="${o.a}"`:''} fill="${o.c||'var(--fg)'}">${s}</text>`;
 let o=`<rect width="1200" height="430" fill="var(--panel)"/>`;
 o+=t(24,30,'Jedna porodica, od starog laptopa do tornja: isti formati, ista zajednica',{b:1,s:14});
-const L=[['Neo Oživi','€0 do 50','stari laptop, PC ili tablet','Neo Boing Platinum OS Lite sa ključa','#8a6a2a'],
+const L=[['Neo Oživi','€0 do 50','stari laptop, PC ili tablet','Neo Boing Platinum OS sa ključa','#8a6a2a'],
 ['Neo 100','€60 do 90','ARM ploča u tastaturi','TV ili polovan monitor, 5 W','#2d6a4f'],
-['Neo 500','€700 do 900','Neo paket, FPGA','pun Neo Boing Platinum OS','#56616a'],
-['Neo 2000','€1.600 do 2.000','VSA-6000, Satelit opcija','pun Neo Boing Platinum OS','#0d6f78'],
-['Neo 4000','€3.500 do 4.500','sve, do 8 čipleta','pun Neo Boing Platinum OS','#7a1f3d']];
+['Neo 500','€700 do 900','Neo paket, FPGA','Neo Boing Platinum OS (podverzija za Neo hardver)','#56616a'],
+['Neo 2000','€1.600 do 2.000','VSA-6000, Satelit opcija','Neo Boing Platinum OS (podverzija za Neo hardver)','#0d6f78'],
+['Neo 4000','€3.500 do 4.500','sve, do 8 čipleta','Neo Boing Platinum OS (podverzija za Neo hardver)','#7a1f3d']];
 L.forEach((l,i)=>{const x=24+i*234,h=70+i*28,y=250-h;
 o+=`<rect x="${x}" y="${y}" width="214" height="${h}" rx="8" fill="${l[4]}"/>`+t(x+12,y+24,l[0],{c:'#fff',b:1,s:15})+t(x+12,y+44,l[1],{c:'#fff',s:12,m:1});
 o+=t(x,276,l[2],{s:12})+t(x,294,l[3],{s:11.5,c:'var(--muted)'});});
@@ -2608,7 +2608,7 @@ o+=`<rect x="24" y="318" width="1150" height="44" rx="8" fill="none" stroke="var
 o+=t(40,345,'Zajedničko svima:  isti formati fajlova  ·  Tabla  ·  Zadruga i pozajmica snage  ·  Pošta po komšiluku  ·  Znanje van mreže  ·  Riznica sa ključa',{s:12.5,b:1});
 o+=t(24,392,'Neo 100 i Oživi pozajmljuju snagu od većih Neo računara u klubu ili školi preko Zadruge, za render, prevod i velike poslove.',{s:11.5,m:1,c:'var(--muted)'});
 o+=t(24,412,'Cene su procena. Neo 100 i Oživi rade samo u stilu Retro i bez FPGA, a stare igre idu kroz emulator.',{s:11.5,m:1,c:'var(--muted)'});
-$("lite-porodica").innerHTML=o;
+$("neo-porodica-svg").innerHTML=o;
 })();
 // Lepota bez tereta + zvuk
 (function(){

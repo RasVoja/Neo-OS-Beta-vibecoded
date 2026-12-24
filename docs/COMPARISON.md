@@ -4,16 +4,16 @@
 
 [Srpski](COMPARISON.sr.md)
 
-The owner asked how the whole Neo idea stands today against **Windows 11** (24H2/25H2) and a **modern Linux desktop** (Ubuntu 24.04 LTS or Fedora Workstation 41 and later, GNOME). These are the categories NBPOS wants to compete in. Two NBPOS columns keep us honest: **Lite today** (the code in this repo, about 0.84% of the 1.0 estimate, tested in QEMU and on one real PC) and **Lite 1.0 target** (the plan in [FEATURES.md](FEATURES.md), not yet real).
+The owner asked how the whole Neo idea stands today against **Windows 11** (24H2/25H2) and a **modern Linux desktop** (Ubuntu 24.04 LTS or Fedora Workstation 41 and later, GNOME). These are the categories NBPOS wants to compete in. Two NBPOS columns keep us honest: **NBPOS today** (the code in this repo, about 0.84% of the 1.0 estimate, tested in QEMU and on one real PC) and **1.0 target** (the plan in [FEATURES.md](FEATURES.md), not yet real).
 
-Scores: ●●●●● best of the three · ●○○○○ weakest. A score for *Lite 1.0 target* is what we aim for, so it is in *italics*.
+Scores: ●●●●● best of the three · ●○○○○ weakest. A score for *1.0 target* is what we aim for, so it is in *italics*.
 
 ## Summary table
 
-![Bar chart: Windows 11, modern Linux, NBPOS Lite today and the Lite 1.0 target in eight categories, scores 1 to 5 (estimate)](img/comparison-en.svg)
+![Bar chart: Windows 11, modern Linux, NBPOS today and the 1.0 target in eight categories, scores 1 to 5 (estimate)](img/comparison-en.svg)
 
 
-| Category | Windows 11 | Modern Linux (Ubuntu / Fedora) | NBPOS Lite today | NBPOS Lite 1.0 target |
+| Category | Windows 11 | Modern Linux (Ubuntu / Fedora) | NBPOS today | NBPOS 1.0 target |
 | --- | --- | --- | --- | --- |
 | 1. Size and install speed | ●●○○○ | ●●●○○ | ●●●●● (tiny, but little inside) | *●●●●○* |
 | 2. Intel/AMD and ARM | ●●●●○ | ●●●●● | ●●○○○ (ARM untested) | *●●●●○* |
@@ -28,7 +28,7 @@ Scores: ●●●●● best of the three · ●○○○○ weakest. A score fo
 
 ## 1. Size and install speed (estimate)
 
-| | Windows 11 | Modern Linux | NBPOS Lite today | NBPOS Lite 1.0 target |
+| | Windows 11 | Modern Linux | NBPOS today | NBPOS 1.0 target |
 | --- | --- | --- | --- | --- |
 | Download | ISO about 5.5 to 7 GB | ISO about 2.5 to 6 GB | **ISO about 17 MB** (29 November 2026 build) | about 1.5 to 2.5 GB with the Linux box base |
 | On disk after install | about 25 to 40 GB; minimum disk 64 GB | about 8 to 15 GB; recommended 25 GB | runs from the ISO; a few MB on disk | base about 2 to 3 GB; Linux box programs extra (Flatpak) |
@@ -38,7 +38,7 @@ Scores: ●●●●● best of the three · ●○○○○ weakest. A score fo
 
 ## 2. Compatibility: Intel/AMD branch and ARM branch
 
-| | Windows 11 | Modern Linux | NBPOS Lite today | NBPOS Lite 1.0 target |
+| | Windows 11 | Modern Linux | NBPOS today | NBPOS 1.0 target |
 | --- | --- | --- | --- | --- |
 | x86_64 | very wide, but strict CPU list (Intel 8th gen, AMD Zen+ and later officially) and TPM 2.0 | very wide, old PCs too | QEMU, one real Threadripper PRO 3945WX with Arc B580 (several fixes from its reports) | Zen 2 and Intel 10th gen reference, older PCs with effects off (Neo Revive) |
 | ARM | Snapdragon laptops, x64 emulation (Prism); no Raspberry Pi | excellent: Raspberry Pi, servers, many boards | **QEMU `virt` only; untested on real boards; an intermittent kernel panic is open** | Raspberry Pi 5 as the minimum machine |
@@ -101,7 +101,7 @@ Said plainly, so the table above is not read as a promise:
 - Tested only in QEMU and on **one real PC** (Threadripper PRO 3945WX, Arc B580).
 - **ARM is untested** on real hardware and has an open intermittent kernel panic.
 - No installer, no Linux box, no browser and no office programs yet.
-- All Lite 1.0 figures are engineering estimates from comparable systems (Haiku, light Linux desktops, Raspberry Pi OS), not measurements.
+- All 1.0 figures are engineering estimates from comparable systems (Haiku, light Linux desktops, Raspberry Pi OS), not measurements.
 
 Sources for Windows and Linux figures (to be checked again before printing): Microsoft, *Windows 11 specifications and system requirements*; Ubuntu, *Ubuntu Desktop system requirements*; Fedora, *Fedora Workstation hardware overview*.
 

@@ -353,7 +353,7 @@ pub fn chip(vendor: &[u8; 12], family: u32, model: u32) -> (&'static str, &'stat
         return match model {
             0x4E | 0x5E => ("Intel Core 6th gen (Skylake)", "v3 build"),
             0x8E | 0x9E => ("Intel Core 7th-9th gen (Kaby/Coffee Lake)", "v3 build"),
-            0xA5 | 0xA6 => ("Intel Core 10th gen (Comet Lake)", "v3 build (the 1.0 Intel target)"),
+            0xA5 | 0xA6 => ("Intel Core 10th gen (Comet Lake)", "v3 build (the Intel target of NBPOS)"),
             0x7D | 0x7E | 0x6A | 0x6C => ("Intel Ice Lake (Core 10th mobile, Xeon 3rd gen)", "v4 build: AVX-512"),
             0xA7 => ("Intel Core 11th gen (Rocket Lake)", "v4 build: AVX-512"),
             0x8C | 0x8D => ("Intel Core 11th gen mobile (Tiger Lake)", "v4 build: AVX-512"),

@@ -1862,7 +1862,7 @@ expect "^LUX desk look: needs (LOOK/A)"
 input='basic for i=1 to 3: print i*i;" ";: next: print
 basic print len("Dijana"); " "; 7 mod 4: dos "echo iz basica"
 basic
-install groups standard
+install groups small
 install groups music,games
 endcli
 '
@@ -1875,7 +1875,7 @@ expect "^iz basica$"
 expect "^Neo BASIC (neo-basic.library): BASIC <file> runs a program"
 expect "^  \\[x\\] basics     Basics  *40 MB  Neo DOS, the desk"
 expect "^  \\[x\\] retro      Retro and Arcade  *350 MB"
-expect "^Choice: Standard, ~390 MB."
+expect "^Choice: Small, ~390 MB."
 expect "^  \\[x\\] music      Music  *700 MB  Gramophone, Wave, Production"
 expect "^Choice: My choice, ~1340 MB."
 # Step 866: WIZARD CATALOG writes a guide's texts as three catalogs,
