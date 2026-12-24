@@ -605,6 +605,36 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cg. Neo BASIC in Serbian, Tab, scripts that drive programs, macros, the Plumber, favourites, pictograms, tables, the outbox (24 December 2026, round 12)
+
+With the ISO after S-173. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `BASIC 10 ZA I = 1 DO 3: STAMPAJ I: SLEDECI I` | 1, 2 and 3 on three lines: a program in Serbian keywords runs |
+| 2 | `WRITE DH0:p.bas 10 ZA I = 1 DO 2: STAMPAJ I: SLEDECI I`, then `BASIC SHOW DH0:p.bas EN` and `BASIC SHOW DH0:p.bas CIR` | the same program with FOR, PRINT, NEXT, then with ЗА, ШТАМПАЈ, СЛЕДЕЋИ; `LANG KEYWORDS CIR` makes Cyrillic the default |
+| 3 | Type `plu` and press Tab; type `sa` and press Tab twice | the first becomes `plumb `; the second lists SAVER, SAMPLES and the other commands that start so |
+| 4 | `ADDRESS QUILL NEW DH0:a.md` | Quill makes the file, as `QUILL NEW DH0:a.md` would |
+| 5 | Put `ADDRESS QUILL` in a script (`ECHO ADDRESS QUILL > DH0:s1`) and run `EXECUTE DH0:s1` | *Lock: a script wants to drive the port QUILL*; after `ADDRESS ALLOW QUILL` the script may |
+| 6 | `MACRO RECORD m1`, `VER`, `DATE`, `MACRO STOP`, then `MACRO PLAY m1` | VER and DATE run again by themselves |
+| 7 | `MACRO BASIC m1`, then `TYPE DH0:macros/m1.bas` and `BASIC DH0:macros/m1.bas` | a Neo BASIC program with `DOS "ver"` lines that does the same |
+| 8 | `TTP dir`, type `DH0:`, Enter; then `TTP dir` again and only Enter | DIR DH0: runs; the second time the last parameters are offered and used |
+| 9 | `PLUMB https://neo.rs`, `PLUMB "Knez Mihailova ulica 12"`, `PLUMB DH0:t.csv` | Voyager's page, the address with a map link, the table |
+| 10 | `PLUMB ADD .txt type {}`, `PLUMB RULES` | your rule is listed first |
+| 11 | `FAVS ADD Gramofon`, `FAVS ADD Sat`, `FAVS`, `FAVS RUN 1` | two big tiles; RUN 1 starts the first (8 at most) |
+| 12 | `PICTO kafa`, `PICTO kuća`, `PICTO LIST` | a coffee cup and a house in big dots; 24 names in Serbian and English |
+| 13 | `STARTER` | three questions (language, look, motto of the day); each answer is kept |
+| 14 | Copy a .csv from Windows (Excel: Save as CSV) to the stick, then `TABLE USB0:<file>.csv`, then with `WHERE <column>=<value> SORT <column>` | an aligned table; only the rows asked for, sorted (numbers as numbers) |
+| 15 | `QUILL LETTER DH0:l.md`, `QUILL MAIL DH0:l.md TO you@example.com`, then `OUTBOX ADD DH0:l.eml 2`, `OUTBOX`, `OUTBOX UNDO 1` | the letter waits two minutes and can be taken back |
+| 16 | `SETENV SAVE myname Vojin`, `SETENV SAVE myplace Beograd`, then `TEMPLATE USE hvala DH0:h.txt TO Jovane` and `TYPE DH0:h.txt` | *Beograd, <today>*, *Poštovani Jovane*, and your name at the end |
+| 17 | `MEETPOINT SET Izlet "Trg Republike 1, Beograd"`, `MEETPOINT` | the meeting point with an OpenStreetMap link |
+| 18 | `ASSIGN W: DH0:`, `ASSIGN W: USB0: ADD`, `ASSIGN LAYERS W: README` | two layers; the README comes from DH0: |
+| 19 | Type `foo`, then `WHATNOW` | what to do next: HELP, Tab, or a program from BIN: |
+| 20 | `QUILL MAP DH0:l.md "Kalemegdan, Beograd"`, `TYPE DH0:l.md` | a map link at the end of the letter |
+| 21 | `DISC IMAGE DH0:iso/ TO DH0:x.iso` (after `ECHO hello > DH0:iso/a.txt`), then `DIR DH0:x.iso/` and `TYPE DH0:x.iso/a.txt` | the image mounts as CD0: by itself; *hello* |
+
+Same as a list: 1) BASIC 10 ZA I = 1 DO 3: STAMPAJ I: SLEDECI I; 2) WRITE DH0:p.bas 10 ZA I = 1 DO 2: STAMPAJ I: SLEDECI I; 3) plu; 4) ADDRESS QUILL NEW DH0:a.md; 5) ADDRESS QUILL; 6) MACRO RECORD m1; 7) MACRO BASIC m1; 8) TTP dir; 9) PLUMB https://neo.rs; 10) PLUMB ADD .txt type {}; 11) FAVS ADD Gramofon; 12) PICTO kafa; 13) STARTER; 14) TABLE USB0:<file>.csv; 15) QUILL LETTER DH0:l.md; 16) SETENV SAVE myname Vojin; 17) MEETPOINT SET Izlet "Trg Republike 1, Beograd"; 18) ASSIGN W: DH0:; 19) foo; 20) QUILL MAP DH0:l.md "Kalemegdan, Beograd"; 21) DISC IMAGE DH0:iso/ TO DH0:x.iso.
+
 ## 4cf. Settings in one file, the Shelf, tracks, news, a robot voice, Quill letters and mail, .xlsx, screen savers, trust colours, Concert (24 December 2026, round 11)
 
 With the ISO after S-173. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick.
@@ -634,6 +664,7 @@ With the ISO after S-173. **Write down your BitLocker key before the test.** Abo
 | 21 | `VOODOO` and `SLOGAN` | a spinning wire cube and a line about the first 3D cards; a slogan of the day |
 
 Same as a list: 1) RECIPE; 2) the recipe on Windows; 3) SHELF; 4) GPX; 5) STREETS; 6) NEWS; 7) SPEAK; 8) MODCHECK; 9) QUILL LETTER; 10) QUILL MAIL; 11) SHEET reads .xlsx; 12) SHEET writes .xlsx; 13) SPELL IJEKAVSKI; 14) archive as a folder; 15) SAVER; 16) the saver by itself; 17) TRUST; 18) GLYPH; 19) CONCERT; 20) LOOK FOR; 21) VOODOO and SLOGAN.
+
 
 ## 4ce. The animated corner, residents, sound sets, the Paper look, watts in the Meter (24 December 2026, round 10, steps 600 to 611, 620 to 624, 577b, 578b, 579b)
 

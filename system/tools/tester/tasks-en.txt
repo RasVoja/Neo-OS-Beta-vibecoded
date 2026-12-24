@@ -48,7 +48,7 @@
 47 | COPY DH0:neo.recipe TO USB0:, then on Windows open neo.recipe in Notepad | one setting per line, name value
 48 | SHELF ADD DH0:neo.recipe, SHELF, SHELF COPY TO USB0:, SHELF CLEAR | the shelf lists the file, COPY puts it on the stick, CLEAR empties the shelf
 49 | Put a .gpx file from a phone or a watch on the stick, then GPX USB0:<file>.gpx | points, distance in km, climb in m, time and pace; compare with the app it came from
-50 | ADDRESS "Knez Mihailova ulica 12 i Main Street 5" | two addresses, each with an OpenStreetMap link
+50 | STREETS "Knez Mihailova ulica 12 i Main Street 5" | two addresses, each with an OpenStreetMap link
 51 | Save an RSS feed as a file on the stick (in the browser: Save page as… on a feed address), then NEWS USB0:<file>.xml | the feed's name and up to 12 titles
 52 | SPEAK Zdravo Neo | a small robot voice through the speakers (USB or HD Audio); with ACCESS CAPTIONS ON the words also show
 53 | MODCHECK BOOT:bin/neodos | ELF 64-bit, x86_64, program, a SHA-256, In the system's list: yes
@@ -65,3 +65,13 @@
 64 | CONCERT ON, then RITAM kick=X...X...X...X... TEMPO=120 | while it plays the whole screen is a light show; a mouse move ends it
 65 | LOOK FOR hello-window ice, then hello-window and close its window | the desk turns ICE while the program runs, then back; LOOK FOR hello-window OFF
 66 | VOODOO and SLOGAN | a spinning wire cube and a line about the first 3D cards; a slogan of the day
+67 | PICTO kafa, then PICTO LIST | a coffee cup drawn in big dots; the list shows 24 pictograms with Serbian and English names
+68 | FAVS ADD Gramofon, FAVS ADD Sat, FAVS | two big tiles; FAVS RUN 2 starts the second
+69 | BASIC 10 ZA I = 1 DO 3: STAMPAJ I: SLEDECI I | 1, 2 and 3: Serbian keywords run
+70 | Type plu and press Tab | the line becomes plumb; Tab twice on sa lists the commands that start so
+71 | PLUMB https://neo.rs and PLUMB "Knez Mihailova ulica 12" | the first goes to Voyager, the second to STREETS with a map link
+72 | MACRO RECORD m1, VER, MACRO STOP, MACRO PLAY m1, MACRO BASIC m1 | VER runs again; DH0:macros/m1.bas has 20 DOS "ver"
+73 | ADDRESS QUILL, then put ADDRESS QUILL in a script and EXECUTE it | typed, Quill's commands show; from a script the Lock asks for ADDRESS ALLOW QUILL
+74 | TABLE on a .csv from Windows with WHERE and SORT | an aligned table, only the rows asked for, sorted
+75 | TEMPLATE USE hvala DH0:h.txt TO Jovane, TYPE DH0:h.txt | a thank-you letter with today's date and Jovane
+76 | DIR DH0:x.iso/ after DISC IMAGE DH0:iso/ TO DH0:x.iso | the image mounts as CD0: and its files are listed

@@ -84,7 +84,7 @@ pub fn zen(arg: &str) {
 
 /// The NBPOS plan as a poster (step 417's `PLAN`): the real progress of
 /// the 1.0 estimate, in tenths of a percent (updated every round).
-const PLAN_PERMILLE: u32 = 37;
+const PLAN_PERMILLE: u32 = 38;
 
 /// The kernel's clock ticks 100 times a second.
 fn pause(ms: u64) {

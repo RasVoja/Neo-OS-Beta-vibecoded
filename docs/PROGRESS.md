@@ -4189,6 +4189,37 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: RECIPE SAVE and SHOW, SLOGAN, MODCHECK on Neo DOS itself (known to BOOT:'s list), STREETS with two addresses, VOODOO, the Boing saver (screenshot), trust colours on a title bar.
 - About 1 130 h (358 60, 192 50, 211 70, 212 50, 284 50, 275 70, 270 50, 760 40, 200 60, 761b 80, 761c 60, 759b 40, 772c 60, 283 90, 574 40, 359 50, 313 60, 573 50, 575 20, 576 20, menus and docs 60; about 7.1 person-months).
 
+## Round 12 of 24 December 2026: Neo BASIC in Serbian, Tab, scripts that drive programs, macros, the Plumber, favourites, pictograms, tables, the outbox (20 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 815 | Neo BASIC keywords in Serbian and English, Latin and Cyrillic: a program written in Serbian runs, and any program is shown in the language picked | `BASIC 10 ZA I = 1 DO 3: STAMPAJ I: SLEDECI I` | `BASIC SHOW <file> EN|SR|CIR`, `LANG KEYWORDS SR` (ENVARC:basickw); neo-basic `keywords()`, 25 pairs |
+| 980 | Tab completes a command's name, Serbian and English names alike | type `plu`, press Tab | Tab twice lists what fits |
+| 239 | The scripting bridge: drive a program's commands by its port name; a script needs your yes once per port (the Lock prompt in words) | `ADDRESS QUILL NEW <file>` | `ADDRESS ALLOW <port>|ALL`, `ADDRESS FORGET`, 14 ports in two languages (SR `ADRESA`) |
+| 240 | *Watch me*: what you type kept as a macro and played back | `MACRO RECORD m1` … `MACRO STOP`, `MACRO PLAY m1` | `MACRO LIST`, DH0:macros/ (SR `MAKRO`) |
+| 983 | The macro recorder writes Neo BASIC | `MACRO BASIC m1` | a .bas of `DOS` lines to change by hand |
+| 345 | GEM's TTP: a command asks for its parameters and offers the last ones | `TTP dir` | ENVARC:ttp_<command> |
+| 165 | Plumber rules: a kind of text and the command for it | `PLUMB RULES` | `PLUMB ADD <url|mail|address|.ext|word> <command with {}>`, DH0:plumbing first, 13 rules of Neo's |
+| 166 | Plumbing a text: a link to Voyager, an address to the map, a file to its program | `PLUMB https://neo.rs` | SR `POSALJI`; the kind decides (url, mail, address, file ending, word) |
+| 994 | Eight favourite programs as big tiles | `FAVS ADD Gramofon`, `FAVS` | `FAVS RUN <n>`, `FAVS REMOVE`, ENVARC:favs (SR `OMILJENI`) |
+| 997 | Neo's own pictograms with Serbian and English names | `PICTO kafa` | `PICTO LIST`, 24 drawn in 8 by 8 dots (SR `PIKTOGRAM`) |
+| 244 | The first-start questions: language, look, motto of the day | `STARTER` | answers kept in ENVARC: (SR `POCETAK`) |
+| 256 | Tables from a .csv: filtered, sorted, chosen columns | `TABLE <file.csv>` | `WHERE c=v`, `SORT c` (numbers as numbers), `COLS a,b` (SR `TABLICA`) |
+| 198 | The outbox: letters wait before they go and can be taken back | `OUTBOX ADD <file.eml> 2` | `OUTBOX`, `OUTBOX UNDO <n>`, `OUTBOX SEND` (SMTP later; SR `ODLAZNA`) |
+| 199 | Letter and mail templates with fields | `TEMPLATE USE hvala <file> TO Jovane` | {date} {name} {to} {place}, your own in DH0:templates/ (SR `SABLON`) |
+| 214 | Meeting and assembly points with map links | `MEETPOINT SET Izlet "Trg Republike 1, Beograd"` | `MEETPOINT`, `MEETPOINT <name>` (SR `ZBORNO`) |
+| 242 | The layers of a union name and which one holds a file | `ASSIGN LAYERS W:` | `ASSIGN LAYERS W: <file>` |
+| 923b | *What now?* after the last error, in words | `WHATNOW` | SR `STASAD`; unknown command, missing file, others |
+| 351 | Tidy-up after a program: its ENV: temporaries go when it ends | automatic | `ENV:<program>.tmp…` |
+| 213 | A map link in a Quill or Letter file | `QUILL MAP <file> "Kalemegdan, Beograd"` | OpenStreetMap search link |
+| 215b | Disc images as folders | `DIR <image.iso>/` | `TYPE <image.iso>/<file>`: mounted as CD0: by itself |
+
+- Where: `user/neodos/src/bridges.rs` (new: ADDRESS, MACRO, TTP, PLUMB, FAVS, PICTO, STARTER, TABLE, OUTBOX, TEMPLATE, MEETPOINT, WHATNOW, tidy-up, QUILL MAP, images as folders), `user/neo-basic/src/lib.rs` (keywords in two languages, with a host test), `basic.rs` (BASIC SHOW, LANG KEYWORDS), `main.rs` (Tab completion, the queue of commands, the dispatcher), `scripts.rs` (ASSIGN LAYERS).
+- Fixed on the way: round 11's street finder is `STREETS` (SR `ULICE`), so `ADDRESS` is the scripting bridge as step 239 says; the disk self-test counted a page-table frame for heap growth as a leak.
+- Not done: ports of running programs over Exec-N and Lua (239 rest), the macro recorder for mouse actions (240 rest), the Plumber in Cabinet Pro and Quill clicks (166 rest), the Favourites page on the desk (994 rest), the pictogram font in FONTS: and the Talk button (997 rest), SMTP sending (198 rest), the What now? window (923 rest).
+- Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
+- About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
+
 ## Plan for version 1.3 and reserved steps (23 December 2026, steps 924 to 949 and 960 to 971, docs only)
 
 The owner asked: *"Prepare plan for 1.3 (reserve steps)."* The highest step used on main or in an open pull request was 923 (PR #276), so 1.3 starts at 924.

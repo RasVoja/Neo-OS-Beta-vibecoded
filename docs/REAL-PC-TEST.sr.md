@@ -605,6 +605,36 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cg. Neo BASIC na srpskom, Tab, skripte koje vode programe, makroi, Plumber, omiljeni, piktogrami, tabele, odlazna pošta (24. decembar 2026, runda 12)
+
+Uz ISO posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Uključi FAT32 ili exFAT stik.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `BASIC 10 ZA I = 1 DO 3: STAMPAJ I: SLEDECI I` | 1, 2 i 3 u tri reda: program sa srpskim rečima radi |
+| 2 | `WRITE DH0:p.bas 10 ZA I = 1 DO 2: STAMPAJ I: SLEDECI I`, pa `BASIC SHOW DH0:p.bas EN` i `BASIC SHOW DH0:p.bas CIR` | isti program sa FOR, PRINT, NEXT, pa sa ЗА, ШТАМПАЈ, СЛЕДЕЋИ; `JEZIK KEYWORDS CIR` čini ćirilicu podrazumevanom |
+| 3 | Otkucaj `plu` i pritisni Tab; otkucaj `sa` i pritisni Tab dva puta | prvo postane `plumb `; drugo izlista SAVER, SAMPLES i ostale naredbe koje tako počinju |
+| 4 | `ADRESA PERO NEW DH0:a.md` | Pero napravi fajl, kao `QUILL NEW DH0:a.md` |
+| 5 | Stavi `ADDRESS QUILL` u skriptu (`ECHO ADDRESS QUILL > DH0:s1`) i pokreni `EXECUTE DH0:s1` | *Brava: skripta hoće da upravlja portom QUILL*; posle `ADDRESS ALLOW QUILL` skripta sme |
+| 6 | `MAKRO RECORD m1`, `VER`, `DATE`, `MAKRO STOP`, pa `MAKRO PLAY m1` | VER i DATE se izvrše sami |
+| 7 | `MAKRO BASIC m1`, pa `TYPE DH0:macros/m1.bas` i `BASIC DH0:macros/m1.bas` | Neo BASIC program sa redovima `DOS "ver"` koji radi isto |
+| 8 | `TTP dir`, otkucaj `DH0:`, Enter; pa opet `TTP dir` i samo Enter | izvrši se DIR DH0:; drugi put ponude se i upotrebe prošli parametri |
+| 9 | `POSALJI https://neo.rs`, `POSALJI "Knez Mihailova ulica 12"`, `POSALJI DH0:t.csv` | strana Putnika, adresa sa linkom za mapu, tabela |
+| 10 | `PLUMB ADD .txt type {}`, `PLUMB RULES` | tvoje pravilo je prvo na spisku |
+| 11 | `OMILJENI ADD Gramofon`, `OMILJENI ADD Sat`, `OMILJENI`, `OMILJENI RUN 1` | dve velike pločice; RUN 1 pokreće prvu (najviše 8) |
+| 12 | `PIKTOGRAM kafa`, `PIKTOGRAM kuća`, `PICTO LIST` | šolja kafe i kuća od velikih tačaka; 24 imena na srpskom i engleskom |
+| 13 | `POCETAK` | tri pitanja (jezik, izgled, moto dana); svaki odgovor se pamti |
+| 14 | Kopiraj .csv iz Windows-a (Excel: Sačuvaj kao CSV) na stik, pa `TABLICA USB0:<fajl>.csv`, pa sa `WHERE <kolona>=<vrednost> SORT <kolona>` | poravnata tabela; samo traženi redovi, sortirani (brojevi kao brojevi) |
+| 15 | `QUILL LETTER DH0:l.md`, `QUILL MAIL DH0:l.md TO ti@primer.rs`, pa `ODLAZNA ADD DH0:l.eml 2`, `ODLAZNA`, `ODLAZNA UNDO 1` | pismo čeka dva minuta i može da se vrati |
+| 16 | `SETENV SAVE myname Vojin`, `SETENV SAVE myplace Beograd`, pa `SABLON USE hvala DH0:h.txt TO Jovane` i `TYPE DH0:h.txt` | *Beograd, <danas>*, *Poštovani Jovane*, i tvoje ime na kraju |
+| 17 | `ZBORNO SET Izlet "Trg Republike 1, Beograd"`, `ZBORNO` | zborno mesto sa linkom za OpenStreetMap |
+| 18 | `ASSIGN W: DH0:`, `ASSIGN W: USB0: ADD`, `ASSIGN LAYERS W: README` | dva sloja; README dolazi sa DH0: |
+| 19 | Otkucaj `foo`, pa `STASAD` | šta dalje: HELP, Tab ili program iz BIN: |
+| 20 | `PERO MAP DH0:l.md "Kalemegdan, Beograd"`, `TYPE DH0:l.md` | link za mapu na kraju pisma |
+| 21 | `DISC IMAGE DH0:iso/ TO DH0:x.iso` (posle `ECHO hello > DH0:iso/a.txt`), pa `DIR DH0:x.iso/` i `TYPE DH0:x.iso/a.txt` | slika se sama montira kao CD0:; *hello* |
+
+Isto kao spisak: 1) BASIC 10 ZA I = 1 DO 3: STAMPAJ I: SLEDECI I; 2) WRITE DH0:p.bas 10 ZA I = 1 DO 2: STAMPAJ I: SLEDECI I; 3) plu; 4) ADRESA PERO NEW DH0:a.md; 5) ADDRESS QUILL; 6) MAKRO RECORD m1; 7) MAKRO BASIC m1; 8) TTP dir; 9) POSALJI https://neo.rs; 10) PLUMB ADD .txt type {}; 11) OMILJENI ADD Gramofon; 12) PIKTOGRAM kafa; 13) POCETAK; 14) TABLICA USB0:<fajl>.csv; 15) QUILL LETTER DH0:l.md; 16) SETENV SAVE myname Vojin; 17) ZBORNO SET Izlet "Trg Republike 1, Beograd"; 18) ASSIGN W: DH0:; 19) foo; 20) PERO MAP DH0:l.md "Kalemegdan, Beograd"; 21) DISC IMAGE DH0:iso/ TO DH0:x.iso.
+
 ## 4cf. Podešavanja u jednom fajlu, Polica, staze, vesti, robotski glas, dopis i pošta iz Pera, .xlsx, čuvari ekrana, boje poverenja, Koncert (24. decembar 2026, runda 11)
 
 Sa ISO-om posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Uključi FAT32 ili exFAT stik.
@@ -634,6 +664,7 @@ Sa ISO-om posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Uk
 | 21 | `VOODOO` i `SLOGAN` | kocka od žica koja se vrti i red o prvim 3D karticama; slogan dana |
 
 Isto kao spisak: 1) RECEPT; 2) recept na Windows-u; 3) POLICA; 4) GPX; 5) ULICE; 6) VESTI; 7) GOVORI; 8) PROVERIMODUL; 9) QUILL LETTER; 10) QUILL MAIL; 11) TABLICA čita .xlsx; 12) TABLICA piše .xlsx; 13) PRAVOPIS IJEKAVSKI; 14) arhiva kao fascikla; 15) CUVAR; 16) čuvar sam; 17) POVERENJE; 18) GLYPH; 19) KONCERT; 20) LOOK FOR; 21) VOODOO i SLOGAN.
+
 
 ## 4ce. Animirani ugao, stanari, zvučni setovi, izgled Papir, vati u Meraču (24. decembar 2026, runda 10, koraci 600 do 611, 620 do 624, 577b, 578b, 579b)
 
