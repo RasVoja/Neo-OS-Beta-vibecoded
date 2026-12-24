@@ -3481,8 +3481,6 @@ enum MAct {
     Recnik,
     /// The look chooser (step 438).
     Looks,
-    /// The Neo Kit's list of 100 000 rows and its tabs (step 222).
-    Kit,
     /// A command typed into Neo DOS, in front: NET (step 625), GFX (step
     /// 333).
     Dos(&'static str, (&'static str, &'static str)),
@@ -3681,7 +3679,6 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Neo(TOUR_ITEM),
             MAct::Recnik,
             MAct::Dos("help topics", ("Pomoć za ceo sistem", "Help for the system")),
-            MAct::Kit,
             MAct::Dos("thumb", ("Sličice", "Thumbnails")),
             MAct::Dos("guru", ("Poslednji pad (GURU)", "Last crash (GURU)")),
             // Step 876: About Voyager, the homage.
@@ -3829,11 +3826,6 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
             let mut t = lang::Txt::new();
             t.push("Neo SysInfo");
             (t, "Neo SysInfo")
-        }
-        MAct::Kit => {
-            let mut t = lang::Txt::new();
-            t.push("Neo Kit (lista, gadžeti, ikone)");
-            (t, "Neo Kit (list, gadgets, icons)")
         }
         MAct::Caretaker => {
             let mut t = lang::Txt::new();
@@ -8326,14 +8318,6 @@ fn neo_main() -> i64 {
                                         add(r);
                                     }
                                     dog.say("Domar: ko radi i koliko.", "The Caretaker: who works, and how much.");
-                                    add(union(dog_at(), bubble_at()));
-                                }
-                                Some(MAct::Kit) => {
-                                    // The Neo Kit (step 222): 100 000 rows.
-                                    if let Some(r) = show_page(&mut desk, 3) {
-                                        add(r);
-                                    }
-                                    dog.say("Klikni naslov kolone da složiš.", "Click a column title to sort.");
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(MAct::Dos(cmd, _)) => {
