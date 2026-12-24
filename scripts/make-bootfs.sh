@@ -58,10 +58,10 @@ if [ "$kind" = boot ]; then
     } >"$stage/libs/LIBSTAT.list"
 fi
 if [ "$kind" = disk ]; then
-    echo "Neo Boing Platinum OS Lite disk DH0: ($arch)" > "$stage/README"
+    echo "Neo Boing Platinum OS disk DH0: ($arch)" > "$stage/README"
     image="$root/target/disk-$arch.img"
 else
-    echo "Neo Boing Platinum OS Lite boot image ($arch)" > "$stage/README"
+    echo "Neo Boing Platinum OS boot image ($arch)" > "$stage/README"
     image="$root/target/bootfs-$arch.tar"
 fi
 # The system volume's list of SHA-256 sums (step 342): Fortress checks

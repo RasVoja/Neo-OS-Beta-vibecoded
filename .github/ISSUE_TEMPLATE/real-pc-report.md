@@ -1,6 +1,6 @@
 ---
 name: Real PC report
-about: Tell us how Neo Boing Platinum OS Lite ran on your computer (see docs/REAL-PC-TEST.md)
+about: Tell us how Neo Boing Platinum OS ran on your computer (see docs/REAL-PC-TEST.md)
 title: "Real PC: <motherboard or PC model>"
 labels: real-hardware
 ---

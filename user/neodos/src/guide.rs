@@ -85,7 +85,7 @@ UNDO SOUND EVERYDAY
         "GUIDE install
 TITLE Instalacija Nea (prvi ekrani) | Installing Neo (the first screens)
 ASK how | Kako? | How? | beside,whole | beside | matters
-ASK groups | Šta da instaliram? (lite, all, ili grupe: office,music...) | What to install? (lite, all, or groups: office,music...) | | lite | matters known=installgroups
+ASK groups | Šta da instaliram? (malo, sve, ili grupe: office,music...) | What to install? (small, all, or groups: office,music...) | | small | matters known=installgroups
 ASK disk | Na koji disk? (PART ih pokazuje, prazno = Neo bira) | Which disk? (PART shows them, empty = Neo picks) | |
 PLAN Pokazaću plan instalacije ({how}) i ništa neću pisati na disk. | I will show the plan of the installation ({how}) and write nothing to the disk.
 PLAN Prava instalacija posle toga: INSTALL DO {disk} (ili INSTALL DO WHOLE {disk}). | The real installation after that: INSTALL DO {disk} (or INSTALL DO WHOLE {disk}).

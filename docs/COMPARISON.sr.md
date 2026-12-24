@@ -4,16 +4,16 @@
 
 [English](COMPARISON.md)
 
-Vlasnik je pitao kako cela Neo ideja danas stoji prema **Windows 11** (24H2/25H2) i **modernom Linux desktopu** (Ubuntu 24.04 LTS ili Fedora Workstation 41 i novija, GNOME). Ovo su kategorije u kojima NBPOS želi da se takmiči. Dve NBPOS kolone nas drže poštenim: **Lite danas** (kod u ovom repou, oko 0,84% procene za 1.0, testiran u QEMU-u i na jednom pravom PC-ju) i **Lite 1.0 cilj** (plan u [FEATURES.sr.md](FEATURES.sr.md), još nije stvaran).
+Vlasnik je pitao kako cela Neo ideja danas stoji prema **Windows 11** (24H2/25H2) i **modernom Linux desktopu** (Ubuntu 24.04 LTS ili Fedora Workstation 41 i novija, GNOME). Ovo su kategorije u kojima NBPOS želi da se takmiči. Dve NBPOS kolone nas drže poštenim: **NBPOS danas** (kod u ovom repou, oko 0,84% procene za 1.0, testiran u QEMU-u i na jednom pravom PC-ju) i **1.0 cilj** (plan u [FEATURES.sr.md](FEATURES.sr.md), još nije stvaran).
 
-Ocene: ●●●●● najbolji od tri · ●○○○○ najslabiji. Ocena za *Lite 1.0 cilj* je ono čemu težimo, pa je u *kurzivu*.
+Ocene: ●●●●● najbolji od tri · ●○○○○ najslabiji. Ocena za *1.0 cilj* je ono čemu težimo, pa je u *kurzivu*.
 
 ## Zbirna tabela
 
-![Grafikon: Windows 11, moderni Linux, NBPOS Lite danas i cilj Lite 1.0 u osam kategorija, ocene 1 do 5 (procena)](img/comparison-sr.svg)
+![Grafikon: Windows 11, moderni Linux, NBPOS danas i cilj 1.0 u osam kategorija, ocene 1 do 5 (procena)](img/comparison-sr.svg)
 
 
-| Kategorija | Windows 11 | Moderni Linux (Ubuntu / Fedora) | NBPOS Lite danas | NBPOS Lite 1.0 cilj |
+| Kategorija | Windows 11 | Moderni Linux (Ubuntu / Fedora) | NBPOS danas | NBPOS 1.0 cilj |
 | --- | --- | --- | --- | --- |
 | 1. Veličina i brzina instalacije | ●●○○○ | ●●●○○ | ●●●●● (sićušan, ali malo unutra) | *●●●●○* |
 | 2. Intel/AMD i ARM | ●●●●○ | ●●●●● | ●●○○○ (ARM nije testiran) | *●●●●○* |
@@ -28,7 +28,7 @@ Ocene: ●●●●● najbolji od tri · ●○○○○ najslabiji. Ocena za *
 
 ## 1. Veličina i brzina instalacije (procena)
 
-| | Windows 11 | Moderni Linux | NBPOS Lite danas | NBPOS Lite 1.0 cilj |
+| | Windows 11 | Moderni Linux | NBPOS danas | NBPOS 1.0 cilj |
 | --- | --- | --- | --- | --- |
 | Preuzimanje | ISO oko 5,5 do 7 GB | ISO oko 2,5 do 6 GB | **ISO oko 17 MB** (gradnja od 29. novembra 2026) | oko 1,5 do 2,5 GB sa osnovom Linux kutije |
 | Na disku posle instalacije | oko 25 do 40 GB; najmanji disk 64 GB | oko 8 do 15 GB; preporučeno 25 GB | radi sa ISO-a; par MB na disku | osnova oko 2 do 3 GB; programi Linux kutije posebno (Flatpak) |
@@ -38,7 +38,7 @@ Ocene: ●●●●● najbolji od tri · ●○○○○ najslabiji. Ocena za *
 
 ## 2. Kompatibilnost: Intel/AMD grana i ARM grana
 
-| | Windows 11 | Moderni Linux | NBPOS Lite danas | NBPOS Lite 1.0 cilj |
+| | Windows 11 | Moderni Linux | NBPOS danas | NBPOS 1.0 cilj |
 | --- | --- | --- | --- | --- |
 | x86_64 | vrlo široko, ali strog spisak procesora (zvanično Intel 8. gen, AMD Zen+ i noviji) i TPM 2.0 | vrlo široko, i stari PC-ji | QEMU, jedan pravi Threadripper PRO 3945WX sa Arc B580 (više ispravki iz njegovih izveštaja) | referenca Zen 2 i Intel 10. gen, stariji PC-ji sa isključenim efektima (Neo Revive) |
 | ARM | Snapdragon laptopovi, emulacija x64 (Prism); bez Raspberry Pi-ja | odlično: Raspberry Pi, serveri, mnogo ploča | **samo QEMU `virt`; nije testirano na pravim pločama; otvoren je povremeni pad kernela** | Raspberry Pi 5 kao najmanja mašina |
@@ -101,7 +101,7 @@ Rečeno jasno, da se gornja tabela ne čita kao obećanje:
 - Testiran samo u QEMU-u i na **jednom pravom PC-ju** (Threadripper PRO 3945WX, Arc B580).
 - **ARM nije testiran** na pravom hardveru i ima otvoren povremeni pad kernela.
 - Još nema instalera, Linux kutije, pregledača ni kancelarijskih programa.
-- Sve brojke za Lite 1.0 su inženjerske procene prema sličnim sistemima (Haiku, lagani Linux desktopi, Raspberry Pi OS), ne merenja.
+- Sve brojke za 1.0 su inženjerske procene prema sličnim sistemima (Haiku, lagani Linux desktopi, Raspberry Pi OS), ne merenja.
 
 Izvori za brojke za Windows i Linux (treba ponovo proveriti pre štampe): Microsoft, *Windows 11 specifications and system requirements*; Ubuntu, *Ubuntu Desktop system requirements*; Fedora, *Fedora Workstation hardware overview*.
 

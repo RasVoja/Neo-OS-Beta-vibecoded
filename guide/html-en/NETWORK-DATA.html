@@ -44,17 +44,19 @@ the system knows them, so every program gets them for free. This page
 lists the built-in network services, the way drivers are loaded, and
 what NBPOS offers for home networks and databases, with an honest note
 on how much each helps the user.</p>
-<p>Everything here is <strong>[lite]</strong> (or
-<strong>[done]</strong> where marked) and runs on ordinary x86_64 and
-ARM computers. Nothing needs Neo hardware. The first versions of the
-network services run in the <strong>Linux box</strong> (the applications
-domain) and move to native Neo components later; licences are re-checked
-before any code is merged, and programs under GPL-2.0-only, AGPL or
-other licences ship as separate programs, never merged into NBPOS code
-(which is GPLv3-or-later).</p>
+<p>Everything here is <strong>[1.0]</strong> (or <strong>[done]</strong>
+where marked) and runs on ordinary x86_64 and ARM computers. Nothing
+needs Neo hardware. The first versions of the network services run in
+the <strong>Linux box</strong> (the applications domain) and move to
+native Neo components later; licences are re-checked before any code is
+merged, and programs under GPL-2.0-only, AGPL or other licences ship as
+separate programs, never merged into NBPOS code (which is
+GPLv3-or-later).</p>
 <p>Tags: <strong>[done]</strong> works and is tested in CI ·
-<strong>[next]</strong> being built · <strong>[lite]</strong> planned
-for Lite.</p>
+<strong>[next]</strong> being built · <strong>[1.0]</strong>,
+<strong>[1.1]</strong>, <strong>[1.2]</strong>, <strong>[1.3]</strong>
+planned for that version of Neo Boing Platinum OS ·
+<strong>[later]</strong> after 1.3, no version yet.</p>
 <h2 id="1-the-idea-datatypes-for-the-network-too">1. The idea:
 datatypes, for the network too</h2>
 <p>On the Amiga (AmigaOS 3.0, 1992) a <em>datatype</em> taught the whole
@@ -67,8 +69,8 @@ engine, its own FTP code or its own translator; it asks the system.</p>
 <p><strong>What the user gets:</strong> one place to update and one set
 of privacy rules (Lock shows which service touches the network); smaller
 programs; the same right-click menu everywhere.</p>
-<h2 id="2-built-in-network-services-lite">2. Built-in network services
-[lite]</h2>
+<h2 id="2-built-in-network-services-10">2. Built-in network services
+[1.0]</h2>
 <table>
 <thead>
 <tr class="header">
@@ -147,14 +149,14 @@ controller is on the PCI bus, virtio input only for virtio input
 devices, the disk only when a disk answers. The boot log
 (<code>BOOTLOG</code> in Neo DOS) shows what was found and what was
 started.</li>
-<li><strong>[lite]:</strong> drivers live as separate files in
+<li><strong>[1.0]:</strong> drivers live as separate files in
 <code>DEVS:</code> (one small description per driver: PCI or USB class,
 vendor and device numbers). At start the system reads the PCI, USB and
 ACPI lists and starts only the matching drivers, each as its own
 isolated program. A device plugged in later (USB, Thunderbolt, a network
 share) is started at that moment and stopped when it is removed.</li>
-<li><strong>[lite]:</strong> every volume is mounted on purpose and has
-a name: <code>DH0:</code>, <code>USB0:</code>, <code>NAS:</code>,
+<li><strong>[1.0]:</strong> every volume is mounted on purpose and has a
+name: <code>DH0:</code>, <code>USB0:</code>, <code>NAS:</code>,
 <code>RAD:</code>. The user sees and can change the mount entry in plain
 text (Neo DOS <code>MOUNT</code>, <code>ASSIGN</code>, and the
 <em>Devices</em> page in Settings), as on the Amiga.</li>
@@ -164,8 +166,8 @@ under 5 seconds to the desk on an SSD, see the list in <a
 href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>), less memory used, a
 smaller attack surface, and a clear answer to "what is running on my
 computer?". A broken driver for one device cannot stop the rest.</p>
-<h2 id="4-home-networks-and-phones-lite">4. Home networks and phones
-[lite]</h2>
+<h2 id="4-home-networks-and-phones-10">4. Home networks and phones
+[1.0]</h2>
 <table>
 <thead>
 <tr class="header">
@@ -202,7 +204,7 @@ borrowing power (Co-op)</td>
 </tr>
 </tbody>
 </table>
-<h2 id="5-databases-lite">5. Databases [lite]</h2>
+<h2 id="5-databases-10">5. Databases [1.0]</h2>
 <table>
 <thead>
 <tr class="header">

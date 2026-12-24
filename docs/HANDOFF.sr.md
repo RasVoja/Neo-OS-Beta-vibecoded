@@ -6,16 +6,16 @@ Za programera, ili AI asistenta sa malim kontekstom (na primer besplatan nalog),
 
 ## Čitati ovim redom
 
-1. [README.sr.md](../README.sr.md): šta je NBPOS i šta znači Lite.
+1. [README.sr.md](../README.sr.md): šta je NBPOS i kako su funkcije podeljene po verzijama (1.0, 1.1, 1.2, 1.3, kasnije).
 2. [STATUS.sr.md](STATUS.sr.md): etape i šta je gotovo.
 3. [CONTRIBUTING.sr.md](../CONTRIBUTING.sr.md): građenje, probe, pravila koda, kako se dodaje program ili servis.
 4. [decisions/0001-fortress-and-genode.sr.md](decisions/0001-fortress-and-genode.sr.md): zašto će jezgro ustupiti mesto Genode-u na seL4.
-5. [FEATURES.sr.md](FEATURES.sr.md): obim, **prvo Lite**, concept art odvojen.
+5. [FEATURES.sr.md](FEATURES.sr.md): obim, **prvo 1.0**, concept art odvojen.
 6. Ova strana. [PROGRESS.md](PROGRESS.md) ima oko 50 KB: čitati samo poslednji odeljak.
 
 ## Pravila za svaki korak
 
-- Jedan korak, jedna grana, nazvana `claude/neo-lite-stepNN-kratak-naziv`, jedan pull request.
+- Jedan korak, jedna grana, nazvana `claude/neo-stepNN-kratak-naziv`, jedan pull request.
 - Probe paljenja moraju da prolaze: `./scripts/test-boot-x86_64.sh`, `./scripts/test-boot-aarch64.sh`, `./scripts/test-usb-x86_64.sh`. Kad se doda program, ažurirati brojeve fajlova u skriptama.
 - Formatirati sa `cargo fmt` u korenu i u `user/`.
 - Na kraju koraka dodati zapis u PROGRESS.md i štiklirati liniju u STATUS.md.
@@ -50,4 +50,4 @@ Stavke u `RISC-OS.sr.md` označene kao **nove** (BeOS i Haiku stavke H9 do H11 s
 
 ## Nalepiti na početku sesije
 
-> Nastavljaš NBPOS (Neo Boing Platinum OS), prvo Lite. Pročitaj README.sr.md, docs/STATUS.sr.md, CONTRIBUTING.sr.md i docs/HANDOFF.sr.md. Radi na prvoj neoznačenoj stavci reda čekanja iz HANDOFF.sr.md, jedna grana i jedan korak. Drži probe paljenja zelenim, ažuriraj PROGRESS.md i STATUS.md, piši dokumente na engleskom i srpskom i jasno reci šta nisi probao.
+> Nastavljaš NBPOS (Neo Boing Platinum OS), prvo 1.0. Pročitaj README.sr.md, docs/STATUS.sr.md, CONTRIBUTING.sr.md i docs/HANDOFF.sr.md. Radi na prvoj neoznačenoj stavci reda čekanja iz HANDOFF.sr.md, jedna grana i jedan korak. Drži probe paljenja zelenim, ažuriraj PROGRESS.md i STATUS.md, piši dokumente na engleskom i srpskom i jasno reci šta nisi probao.

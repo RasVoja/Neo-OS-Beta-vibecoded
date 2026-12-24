@@ -1,6 +1,6 @@
 # First Aid: a recovery mode without a partition backup
 
-**English** · [Srpski](RECOVERY.sr.md) · Analysis, 3 December 2026. Everything on this page is **[lite]**. The owner approved steps 504 to 507 on 3 December 2026; no code yet.
+**English** · [Srpski](RECOVERY.sr.md) · Analysis, 3 December 2026. Everything on this page is **[1.0]**. The owner approved steps 504 to 507 on 3 December 2026; no code yet.
 
 **Question:** for the last-resort recovery mode, is there a better, simpler and smaller solution than backing up the whole partition, and should the partition backup stay as a user choice?
 
