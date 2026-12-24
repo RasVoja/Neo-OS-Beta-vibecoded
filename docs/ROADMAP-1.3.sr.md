@@ -185,8 +185,9 @@ Usvojeno 23. decembra 2026 (vlasnik: *„Prihvatamo sve”*), samo dokumentacija
 | Tema 4: igre koriste ceo sistem, koraci 1143 do 1158 | 16 č-m |
 | Tema 5: GEOS ideje za vlasnike Commodore-a, koraci 1074 do 1077 | 6,5 č-m |
 | Ideje iz WildOS-a i HarmonyOS-a, koraci 1191, 1198, 1199 (dodato 23. decembra 2026) | 9 č-m |
-| **1.3 ukupno** | **oko 132,25 č-m** (oko 2,4 % od 1.0); 177,25 do 222,25 č-m ako tri stavke pređu iz 1.2 |
+| Mozak i Pitaj Neo zajedno: tvoji paketi znanja i zajednička polica, koraci 1171 i 1172 ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md), 23. decembar 2026) | 2,5 č-m |
+| **1.3 ukupno** | **oko 134,75 č-m** (oko 2,4 % od 1.0); 179,75 do 224,75 č-m ako tri stavke pređu iz 1.2 |
 
-**Sledeći slobodan korak posle ove strane: 1200** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 još jedan otvoren pull request; 1173 do 1184 drže koraci Enforcer-a, a 1185 do 1199 koraci iz WildOS-a i HarmonyOS-a, pa je sledeći slobodan broj **1200**.
+**Sledeći slobodan korak posle ove strane: 1200** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 koraci Mozga i Pitaj Neo ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md)); 1173 do 1184 drže koraci Enforcer-a, a 1185 do 1199 koraci iz WildOS-a i HarmonyOS-a, pa je sledeći slobodan broj **1200**.
 
 Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).

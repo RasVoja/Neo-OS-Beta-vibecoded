@@ -185,8 +185,9 @@ Adopted on 23 December 2026 (the owner: *"We accept all"*), docs only. Ideas G9 
 | Theme 4: the games use the whole system, steps 1143 to 1158 | 16 pm |
 | Theme 5: GEOS ideas for Commodore owners, steps 1074 to 1077 | 6.5 pm |
 | Ideas from WildOS and HarmonyOS, steps 1191, 1198, 1199 (added 23 December 2026) | 9 pm |
-| **1.3 in all** | **about 132.25 pm** (about 2.4 % of 1.0); 177.25 to 222.25 pm if the three items move from 1.2 |
+| Brain and Ask Neo together: your own knowledge packs and a shared shelf, steps 1171 and 1172 ([BRAIN-ASKNEO.md](BRAIN-ASKNEO.md), 23 December 2026) | 2.5 pm |
+| **1.3 in all** | **about 134.75 pm** (about 2.4 % of 1.0); 179.75 to 224.75 pm if the three items move from 1.2 |
 
-**Next free step number after this page: 1200** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)). Theme 4 takes 1143 to 1158, because 972 to 1142 were already taken by other pages and open pull requests on 23 December 2026, and 1159 to 1172 by another open pull request; 1173 to 1184 are taken by the Enforcer steps and 1185 to 1199 by the WildOS and HarmonyOS steps, so the next free number is **1200**.
+**Next free step number after this page: 1200** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)). Theme 4 takes 1143 to 1158, because 972 to 1142 were already taken by other pages and open pull requests on 23 December 2026, and 1159 to 1172 by the Brain and Ask Neo steps ([BRAIN-ASKNEO.md](BRAIN-ASKNEO.md)); 1173 to 1184 are taken by the Enforcer steps and 1185 to 1199 by the WildOS and HarmonyOS steps, so the next free number is **1200**.
 
 See also: [ROADMAP-1.0.md](ROADMAP-1.0.md) (the size table of all versions), [GAMES.md](GAMES.md), [NEO-BASIC.md](NEO-BASIC.md), [LEARNING.md](LEARNING.md).
