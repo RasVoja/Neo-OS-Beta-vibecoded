@@ -605,6 +605,23 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cp. Coming over from Windows, two new guides, the Bright Pane look (24 December 2026, round 21)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** A Windows partition locked by BitLocker cannot be read by Neo; then use a USB stick with a copy of your `Users\<name>` folder. About 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `COMEOVER WINDOWS PRETEND` (SR `PRELAZAK WINDOWS PROBA`) | the Windows disk (DH1: or USB0:) and your folder under `Users/`; how many files in Documents, Pictures, Music, Videos and Desktop; *Bookmarks from Chrome* or *Edge* if you have them; nothing is copied (photo) |
+| 2 | If it lists more than one person: `COMEOVER WINDOWS PRETEND USER <name>` | the plan for that folder |
+| 3 | `COMEOVER WINDOWS` (add `USER <name>` if needed) | the counts per folder, *Bookmarks imported*, *Done: ... Report: DH0:work/windows/comeover.txt*; with many files it takes a while (photo) |
+| 4 | `DIR DH0:work/windows/Documents/` and `TYPE` an old .txt in Serbian | the files are there; old texts with č, ć, š, ž show right (they were turned into UTF-8) |
+| 5 | Start Windows afterwards | everything is still there: Neo only copied |
+| 6 | `COMEOVER WINDOWS` once more | *0 copied, N already there*: a second run brings only what is new |
+| 7 | `WIZARD` (SR `VODIC`), then `WIZARD WINDOWS` and `WIZARD TITLE` | the list has *Coming over from Windows* and *A title for a film*; each guide asks, shows the plan, then does it |
+| 8 | Neo menu › Look › *Bright Pane*, or `SETENV SAVE look bright` | a light, calm desk with a blue accent and rounded corners; Win+L goes on to Neo Silver (photo) |
+
+Same as a list: 1) COMEOVER WINDOWS PRETEND; 2) USER <name>; 3) COMEOVER WINDOWS; 4) DIR and TYPE in DH0:work/windows/; 5) Windows untouched; 6) a second run; 7) the guides windows and title; 8) the Bright Pane look.
+
 ## 4co. A small month from the clock, a timer and a stopwatch, the Windows layout and Alt+F4 (24 December 2026, round 20)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes.

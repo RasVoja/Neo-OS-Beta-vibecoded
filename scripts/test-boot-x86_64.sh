@@ -3346,6 +3346,53 @@ expect "^Stopwatch: 0:0"
 expect "^Layout: Windows"
 expect "^Layout: Classic Neo"
 expect "TIMER 2 s: Tajmer / Timer"
+# Round 21: coming over from Windows (1353) from a stick with a Windows
+# Users/ folder (FAT32 here, NTFS on a real PC), the guides "windows" and
+# "title" (1353, 1094), the Bright Pane look (1358).
+if command -v mkfs.fat >/dev/null && command -v mmd >/dev/null && command -v mcopy >/dev/null; then
+    win=$(mktemp -d)
+    truncate -s 64M "$win/w.img"
+    mkfs.fat -F 32 -n WINFAT "$win/w.img" >/dev/null
+    printf 'Pera \350ita\n' >"$win/old.txt"
+    printf 'zdravo\n' >"$win/note.txt"
+    printf '{"roots":{"bookmark_bar":{"children":[{"name":"RTS","type":"url","url":"https://www.rts.rs/"}]}}}' >"$win/bm.json"
+    c="::/Users/Vojin/AppData/Local/Google/Chrome/User Data/Default"
+    mmd -i "$win/w.img" ::/Users ::/Users/Vojin ::/Users/Public ::/Users/Vojin/Documents ::/Users/Vojin/Documents/Posao \
+        ::/Users/Vojin/Pictures ::/Users/Vojin/AppData ::/Users/Vojin/AppData/Local ::/Users/Vojin/AppData/Local/Google \
+        ::/Users/Vojin/AppData/Local/Google/Chrome "::/Users/Vojin/AppData/Local/Google/Chrome/User Data" "$c"
+    mcopy -i "$win/w.img" "$win/note.txt" ::/Users/Vojin/Documents/beleska.txt
+    mcopy -i "$win/w.img" "$win/old.txt" ::/Users/Vojin/Documents/Posao/stari.txt
+    mcopy -i "$win/w.img" "$win/note.txt" ::/Users/Vojin/Pictures/slika.jpg
+    mcopy -i "$win/w.img" "$win/bm.json" "$c/Bookmarks"
+    fresh_disk
+    extra="-drive file=$win/w.img,format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0"
+    input='mount
+comeover windows pretend
+comeover windows
+type DH0:work/windows/Documents/Posao/stari.txt
+comeover windows
+wizard
+write dh0:t.answers kind=slava
+wizard title answers=dh0:t.answers
+setenv save look bright
+endcli
+'
+    boot "neo.shell"
+    input=""
+    extra=""
+    rm -rf "$win"
+    [ "$status" -eq 33 ] || fail "round 21 (COMEOVER WINDOWS, guides, Bright Pane): exit status $status, expected 33"
+    expect "^Coming over from Windows: USB0:Users/Vojin/ -> DH0:work/windows/ (PRETEND, nothing changes)"
+    expect "^In all 3 files. To bring them: COMEOVER WINDOWS"
+    expect "^  Documents        2 copied, 0 already there, 0 failed"
+    expect "^Bookmarks imported: 1 (0 already there)."
+    expect "^Done: 3 copied, 0 already there, 1 turned into UTF-8. Report: DH0:work/windows/comeover.txt"
+    expect "^Pera čita"
+    expect "^Done: 0 copied, 3 already there, 0 turned into UTF-8."
+    expect "^  windows    prelazak     Coming over from Windows"
+    expect "^Doing: VIDEO TITLE slava"
+    expect "^Look: Bright Pane"
+fi
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

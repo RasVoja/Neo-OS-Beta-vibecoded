@@ -988,6 +988,35 @@ const STARKE: Palette = Palette {
     rulers: false,
 };
 const STARKE_LOOK: u64 = 27;
+/// Bright Pane (step 1358, first part): flat light panels with rounded
+/// corners, a light glass title and one calm blue, for people who come
+/// from Windows 10 and 11. Inspired by: AnduinOS 2.0 (2026), Windows 11
+/// Fluent (2021).
+const BRIGHT: Palette = Palette {
+    wall_top: neo_look::LOOKS[28].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[28].colours.wall_bottom,
+    window: neo_look::LOOKS[28].colours.window,
+    page: neo_look::LOOKS[28].colours.page,
+    ink: neo_look::LOOKS[28].colours.ink,
+    muted: neo_look::LOOKS[28].colours.muted,
+    line: neo_look::LOOKS[28].colours.line,
+    accent: neo_look::LOOKS[28].colours.accent,
+    amber: 0x0067C0,
+    tile: 0xFBFBFB,
+    bar: 0xF3F3F3,
+    border: 1,
+    title: 0xF3F3F3,
+    title_ink: 0x1B1B1B,
+    bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 1,
+    title_pattern: false,
+    rulers: false,
+};
+const BRIGHT_LOOK: u64 = 28;
 /// The Roots stripes, top to bottom.
 const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
 /// 0 Neo Silver, 1 ICE Look (ICE 4), 2 Roots, 3 ICE 8, 4 Grey Office,
@@ -998,7 +1027,7 @@ const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
 /// Pad, 25 Turbo Black, 26 Night Cat (round 9, 24 December 2026), 27 Starke (step 998).
 static LOOK: AtomicU64 = AtomicU64::new(0);
 /// How many looks Win+L goes through.
-const LOOKS: u64 = 28;
+const LOOKS: u64 = 29;
 /// Retro Window's variant (step 318): 0 Windows 3.1, 1 95, 2 ME.
 static RETRO_MODE: AtomicU64 = AtomicU64::new(1);
 /// Turbo Black's 16-bit mode (step 377); 8-bit when off.
@@ -1118,6 +1147,7 @@ fn palette_of(look: u64) -> &'static Palette {
         SRBIJA_LOOK => &SRBIJA,
         CONTRAST_LOOK => &CONTRAST,
         STARKE_LOOK => &STARKE,
+        BRIGHT_LOOK => &BRIGHT,
         _ => &SILVER,
     }
 }
@@ -2854,6 +2884,7 @@ const LOOK_NAMES: [(&str, &str); LOOKS as usize] = [
     ("Turbo crno", "Turbo Black"),
     ("Noćna mačka", "Night Cat"),
     ("Starke (jaka boja)", "Starke (one strong colour)"),
+    ("Svetlo okno", "Bright Pane"),
 ];
 /// Three colours that stand for a look, on the Bar's look button.
 fn look_swatch(look: u64) -> [u32; 3] {
@@ -2885,6 +2916,7 @@ fn look_swatch(look: u64) -> [u32; 3] {
         25 => [0x000000, 0xE00000, 0x2050E0],
         26 => [0x0A0A0A, 0xFF5A1E, 0xC8321E],
         STARKE_LOOK => [0xD0021B, 0xFFFFFF, 0x111111],
+        BRIGHT_LOOK => [0x0067C0, 0xF3F3F3, 0x9EBEDF],
         _ => [0x5A8086, 0x0D6F78, 0xE4E8E5],
     }
 }
@@ -2904,6 +2936,7 @@ fn next_look() -> u64 {
         CONTRAST_LOOK => 8,
         n @ 8..=25 => n + 1,
         26 => STARKE_LOOK,
+        STARKE_LOOK => BRIGHT_LOOK,
         _ => 0,
     }
 }
@@ -3215,6 +3248,9 @@ fn say_look(dog: &mut Dijana) {
         25 => dog.say("Turbo crno. Probaj TURBO 16.", "Turbo Black. Try TURBO 16."),
         26 => dog.say("Noćna mačka. Probaj NIGHTCAT PURPLE.", "Night Cat. Try NIGHTCAT PURPLE."),
         STARKE_LOOK => dog.say("Starke: jedna jaka boja, ravno i jasno.", "Starke: one strong colour, flat and clear."),
+        BRIGHT_LOOK => {
+            dog.say("Svetlo okno: mirno i pregledno, kao kod kuće.", "Bright Pane: light and calm, like home.")
+        }
         _ => dog.say("Opet Neo Srebro.", "Neo Silver again."),
     }
 }
@@ -3764,6 +3800,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("effects more", ("Animacije: više", "Animations: more")),
             MAct::Dos("effects fewer", ("Animacije: manje", "Animations: fewer")),
             MAct::Dos("setenv save look starke", ("Izgled › Starke", "Look › Starke")),
+            MAct::Dos("setenv save look bright", ("Izgled › Svetlo okno", "Look › Bright Pane")),
             // Round 8: the pointer editor (371), the Spectrum's CLASH (308),
             // the ICE stipple (267), Quill (194 to 197).
             MAct::Dos("pointer edit", ("Uređivač pokazivača", "Pointer editor")),
@@ -5092,6 +5129,7 @@ const LOOK_WORDS: [&str; LOOKS as usize] = [
     "turbo",
     "nightcat",
     "starke",
+    "bright",
 ];
 /// The order the chooser lists the looks in (as Win+L goes round).
 const LOOK_ORDER: [u64; LOOKS as usize] = [
@@ -5123,6 +5161,7 @@ const LOOK_ORDER: [u64; LOOKS as usize] = [
     25,
     26,
     STARKE_LOOK,
+    BRIGHT_LOOK,
 ];
 
 /// The Welcome window shows the Neo Kit (step 222): a list of 100 000

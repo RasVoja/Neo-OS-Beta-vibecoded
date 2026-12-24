@@ -35,7 +35,7 @@ use neo_guide::{Answers, Ask, Decision, Level, Line, Tongue};
 use neo_rt::{print, println};
 
 /// The guides Neo brings: (name, Serbian alias, text).
-const BUILT_IN: [(&str, &str, &str); 4] = [
+const BUILT_IN: [(&str, &str, &str); 6] = [
     (
         "language",
         "jezik",
@@ -92,6 +92,31 @@ PLAN Prava instalacija posle toga: INSTALL DO {disk} (ili INSTALL DO WHOLE {disk
 DO INSTALL GROUPS {groups}
 DO INSTALL PLAN
 UNDO INSTALL GROUPS {was:installgroups}
+",
+    ),
+    (
+        "windows",
+        "prelazak",
+        "GUIDE windows
+TITLE Prelazak sa Windowsa | Coming over from Windows
+ASK user | Čiji folder sa Windowsa? (prazno = jedini koji postoji) | Whose folder from Windows? (empty = the only one there) | |
+ASK first | Prvo samo pokaži šta bi preneo? | First only show what it would bring? | yes,no | yes | matters
+PLAN Dokumenti, Slike, Muzika, Video i Radna površina idu u DH0:work/windows/ (kopija; Windows ostaje kakav je). | Documents, Pictures, Music, Videos and Desktop go into DH0:work/windows/ (a copy; Windows stays as it is).
+PLAN Obeleživači iz Chrome-a i Edge-a idu u OBELEZIVACI, stari tekstovi postaju UTF-8. | Bookmarks from Chrome and Edge go into BOOKMARKS, old texts become UTF-8.
+DO [first=yes] COMEOVER WINDOWS PRETEND USER {user}
+DO [first=no] COMEOVER WINDOWS USER {user}
+DO [first=no] INSTEAD
+",
+    ),
+    (
+        "title",
+        "naslov",
+        "GUIDE title
+TITLE Naslov za film (NeoFilm) | A title for a film (NeoFilm)
+ASK kind | Vrsta naslova | Kind of title | slava,vencanje,matura,priredba,dnevnik | slava | matters
+ASK text | Tekst naslova (prazno = uobičajen) | The title's text (empty = the usual one) | |
+PLAN Naslov {kind} ide u DH0:Videos/titles/ kao .ass fajl za NeoFilm. | The {kind} title goes into DH0:Videos/titles/ as an .ass file for NeoFilm.
+DO VIDEO TITLE {kind} {text}
 ",
     ),
 ];

@@ -605,6 +605,23 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cp. Prelazak sa Windowsa, dva nova vodiča, izgled Svetlo okno (24. decembar 2026, runda 21)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Windows particiju zaključanu BitLocker-om Neo ne može da pročita; tada uzmi USB stik sa kopijom svoje fascikle `Users\<ime>`. Oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PRELAZAK WINDOWS PROBA` (EN `COMEOVER WINDOWS PRETEND`) | Windows disk (DH1: ili USB0:) i tvoja fascikla pod `Users/`; koliko fajlova ima u Dokumentima, Slikama, Muzici, Videu i na Radnoj površini; *Obeleživači iz Chrome-a* ili *Edge-a* ako ih imaš; ništa se ne kopira (fotografija) |
+| 2 | Ako pokaže više ljudi: `PRELAZAK WINDOWS PROBA KORISNIK <ime>` | plan za tu fasciklu |
+| 3 | `PRELAZAK WINDOWS` (dodaj `KORISNIK <ime>` ako treba) | brojevi po fasciklama, *Obeleživači uvezeni*, *Gotovo: ... Izveštaj: DH0:work/windows/comeover.txt*; sa mnogo fajlova potraje (fotografija) |
+| 4 | `DIR DH0:work/windows/Documents/` i `TYPE` stari .txt na srpskom | fajlovi su tu; stari tekstovi sa č, ć, š, ž se vide kako treba (pretvoreni su u UTF-8) |
+| 5 | Posle toga pokreni Windows | sve je i dalje tamo: Neo je samo kopirao |
+| 6 | `PRELAZAK WINDOWS` još jednom | *0 kopirano, N već tu*: drugi put donosi samo novo |
+| 7 | `VODIC`, pa `VODIC PRELAZAK` i `VODIC NASLOV` | spisak ima *Prelazak sa Windowsa* i *Naslov za film*; svaki vodič pita, pokaže plan, pa uradi |
+| 8 | Neo meni › Izgled › *Svetlo okno*, ili `SETENV SAVE look bright` | svetao, miran sto sa plavim akcentom i zaobljenim uglovima; Win+L ide dalje na Neo Srebro (fotografija) |
+
+Isto kao spisak: 1) PRELAZAK WINDOWS PROBA; 2) KORISNIK <ime>; 3) PRELAZAK WINDOWS; 4) DIR i TYPE u DH0:work/windows/; 5) Windows netaknut; 6) drugi put; 7) vodiči prelazak i naslov; 8) izgled Svetlo okno.
+
 ## 4co. Mali mesec sa sata, tajmer i štoperica, Windows raspored i Alt+F4 (24. decembar 2026, runda 20)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta.

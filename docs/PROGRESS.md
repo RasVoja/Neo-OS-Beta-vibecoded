@@ -4416,6 +4416,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 21 of 24 December 2026: coming over from Windows (3 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1353 | Coming over from Windows (first part) | `COMEOVER WINDOWS` (SR `PRELAZAK WINDOWS`), or the guide `WIZARD WINDOWS` (SR `VODIC PRELAZAK`) | `PRETEND` (SR `PROBA`) the plan only, `USER <name>`, `FROM DH1|USB0|USB1`; Documents, Pictures, Music, Videos and Desktop copied into DH0:work/windows/ (never moved, a file already there is left alone), old .txt and .srt in CP1250, CP1251 or YUSCII turned into UTF-8, Chrome, Edge and Brave bookmarks into BOOKMARKS, a report in comeover.txt; the kernel lists one directory of a mounted volume (HW 47), so the NTFS walk reaches `Users/<name>/Documents/` on a full Windows disk |
+| 1094 | Guides for NeoFilm (first one) | `WIZARD TITLE` (SR `VODIC NASLOV`) | five kinds of Serbian title, the text, the plan, then `VIDEO TITLE`; `ANSWERS=` and `SAVE=` as every guide |
+| 1358 | Bright Pane look (first part) | Neo menu › Look › *Bright Pane* (SR *Svetlo okno*) | `SETENV SAVE look bright`; flat light panels, rounded corners, a light glass title, the blue accent; look 28 in neo-look.library, after Starke in Win+L |
+
+- Where: `user/neodos/src/comeover.rs` (new), `guide.rs`, `main.rs`; `fortress/src/ntfs.rs` (`list_dir`), `mounts.rs` (`list_under`), `syscall.rs`; `user/neo-rt/src/lib.rs` (`HW_LIST_UNDER`); `user/neo-look/src/lib.rs`, `user/display/src/main.rs`.
+- Fixed on the way: `SETENV SAVE look <word>` named every look after Starke as *Neo Silver*, because Neo DOS's list of look names stopped at 28.
+- Not done: the keyboards Windows had (1354, needs reading the registry); program tips per installed Windows program (now the INSTEAD line); a window with a progress bar (with the Neo Kit window); the other two NeoFilm guides (cut the boring part, music under speech) wait for NeoFilm itself; a dark Bright Pane and the centred start button.
+- Tested in QEMU: COMEOVER WINDOWS on an NTFS disk on SATA (made with mkntfs and ntfs-3g, with a CP1250 file in a sub folder and Chrome bookmarks) and on a FAT32 USB stick: PRETEND, the copy, the CP1250 text read back as UTF-8, the bookmarks, a second run with *already there*; both guides with expert answers and `ANSWERS=`; the Bright Pane look (picture). Not tested: a real Windows 10 or 11 disk, junctions such as *My Music*, a disk with thousands of files.
+- About 215 h (1353 120, 1094 25, 1358 45, tests and docs 25; 1.34 person-months). Running total about 229.5 person-months, 4.29 % of 5 350.
+
 ## Round 20 of 24 December 2026: the clock, the timer and a familiar layout (3 steps)
 
 | Step | What | End user | Power user |
