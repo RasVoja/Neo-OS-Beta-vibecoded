@@ -290,6 +290,8 @@ The **Brain** remembers and connects your projects, people, files and what you a
 | --- | --- |
 | [docs/FEATURES.md](docs/FEATURES.md) | Everything the system does or plans, tagged [done], [next], [1.0], [1.1], [1.2], [1.3], [later] or [concept] |
 | [docs/STATUS.md](docs/STATUS.md) | Milestones and progress |
+| [docs/ROADMAP-1.0.md](docs/ROADMAP-1.0.md), [docs/ROADMAP-1.3.md](docs/ROADMAP-1.3.md) | Every step in order of priority for 1.0, 1.1 and 1.2, and the 1.3 plan; next free step number **1324** (23 December 2026) |
+| [docs/ADDITIONS-MAPPING.md](docs/ADDITIONS-MAPPING.md) | New on 23 December 2026: which documented features had a step and which did not; they now have steps **1001 to 1039** and **1059 to 1065** (BeOS and RISC OS ideas), and four number clashes moved to **1040 to 1058** (Retrofuture, Neo ASIO, the theme kit, Intelligent Crunch) |
 | [docs/BROWSER.md](docs/BROWSER.md) | The Browser in 1.0, 1.1 and 1.2 on one page: engines, search without AI, privacy, slogans, video script; added 12 December 2026 |
 | [docs/FUTURE-READY.md](docs/FUTURE-READY.md) | *Retro but future ready*: the motto, and advanced hardware (3D GUI, local Neural API, the Brain on a quiet chip, system offload, instructions per job) with the rule that everything works without it; steps 832 to 840 (in the roadmap); added 16 December 2026 |
 | [docs/GAMES.md](docs/GAMES.md) | Games in 1.0 and later: own games, Arcade (MAME, DOSBox, ScummVM, RetroArch) and open-source games through Flatpak |

@@ -199,14 +199,14 @@ Svaka animacija poštuje *Manje pokreta* i *Manje treptanja*, a svaka šala prav
 
 | Korak | Posao |
 | --- | --- |
-| 382 | Mesingana radionica: paleta i *Noćna smena*, okviri ploča i dugmad-ventili, traka napretka kao manometar, pokazivač-zupčanik, Merač sa manometrima i Sat kao džepni sat, efekti pare i opruge, zvuci podrazumevano isključeni, slobodni fontovi, Dijanin kostim |
-| 383 | Anarho: paleta i *Neon*, naslovi u šablon-pismu, traka napretka kao signalna linija, blok-pokazivač, efekti „glitch” i linija skeniranja sa *Manje treptanja*, pozadine-zinovi, Dijanin kostim |
-| 384 | Skinovi sistemskih programa u fajlu teme (Gramofon, Sat, Kalkulator, Merač, Neo DOS, traka alata Ormara) i jedna vizuelizacija po temi u Gramofonu; prvo Parne orgulje, Piratski signal i Platinasta loptica |
-| 385 | Dodaj dalje: kartice na lokalnoj mreži (LocalSend protokol), *Dodaj dalje šifrom* (protokol Magic Wormhole), deljeni folderi (Syncthing), opciono peer-to-peer deljenje među prijateljima, uklanjanje metapodataka, kartica za deljenje |
-| 386 | Biblioteka u Listaju: OPDS katalozi, lista biblioteka koju menjaš, čuvanje van mreže po licenci, pretraga na srpskoj ćirilici i latinici |
-| 387 | Trezor i *Zaključaj i zatamni*; panel privatnosti na Stolu |
-| 388 | Košnica (razmena preko Bluetooth-a i Wi-Fi Direct-a) i Stanica (lokalni strim sa zajedničkom tablom) |
-| 389 | Režim zina u Peru, slogani na ekranu pri paljenju i u O sistemu, šale, oba izgleda u biraču tema, strane pomoći, kartice u demou i video na sledećoj prekretnici |
+| 1040 | Mesingana radionica: paleta i *Noćna smena*, okviri ploča i dugmad-ventili, traka napretka kao manometar, pokazivač-zupčanik, Merač sa manometrima i Sat kao džepni sat, efekti pare i opruge, zvuci podrazumevano isključeni, slobodni fontovi, Dijanin kostim |
+| 1041 | Anarho: paleta i *Neon*, naslovi u šablon-pismu, traka napretka kao signalna linija, blok-pokazivač, efekti „glitch” i linija skeniranja sa *Manje treptanja*, pozadine-zinovi, Dijanin kostim |
+| 1042 | Skinovi sistemskih programa u fajlu teme (Gramofon, Sat, Kalkulator, Merač, Neo DOS, traka alata Ormara) i jedna vizuelizacija po temi u Gramofonu; prvo Parne orgulje, Piratski signal i Platinasta loptica |
+| 1043 | Dodaj dalje: kartice na lokalnoj mreži (LocalSend protokol), *Dodaj dalje šifrom* (protokol Magic Wormhole), deljeni folderi (Syncthing), opciono peer-to-peer deljenje među prijateljima, uklanjanje metapodataka, kartica za deljenje |
+| 1044 | Biblioteka u Listaju: OPDS katalozi, lista biblioteka koju menjaš, čuvanje van mreže po licenci, pretraga na srpskoj ćirilici i latinici |
+| 1045 | Trezor i *Zaključaj i zatamni*; panel privatnosti na Stolu |
+| 1046 | Košnica (razmena preko Bluetooth-a i Wi-Fi Direct-a) i Stanica (lokalni strim sa zajedničkom tablom) |
+| 1047 | Režim zina u Peru, slogani na ekranu pri paljenju i u O sistemu, šale, oba izgleda u biraču tema, strane pomoći, kartice u demou i video na sledećoj prekretnici |
 
 Oko **12 čovek-meseci**: Mesingana radionica 1, Anarho 0,75, skinovi i vizuelizacije 1,5, Dodaj dalje 2, Biblioteka 1,5, Trezor i panel privatnosti 1,5, Košnica i Stanica 2,5, režim zina, šale, birač, pomoć i demo 1,25. Potrebni su koraci 222 do 224 (Neo Kit i fajl teme), Razgovor i Listaj. Bez novih programa.
 

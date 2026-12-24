@@ -187,7 +187,7 @@ Uz uključen **Spectrum Look** ([THEMES.sr.md](THEMES.sr.md), Z9), `CLASH` u Neo
 - `HACKTHEPLANET` u Neo DOS-u: crveni „glitch” na sekund, pa *…odgovorno. Bolje pročitaj nešto iz Biblioteke.* (omaž filmu *Hakeri*, 1995).
 - Mesingana radionica: Shift-klik na zupčanik u O sistemu i svi zupčanici na ekranu se okrenu jednom, uz jedno zvonce. Anarho: ukucaj `ZINE` u O sistemu i postane zin na jednoj strani za štampu.
 - Klasične anarhističke šale (dodato 2. decembra 2026): `BAKUNIN` (velika brada i red o slobodi, 1871), `MAKHNO` (kola sa konjem i Gramofonom pod crnom zastavom, Slobodna teritorija 1918), `KROPOTKIN` (uzajamna pomoć u Meraču, i hleba za sve), `PROUDHON` (*Svojina je krađa!* … *ali tvoji fajlovi su tvoji*), `MALATESTA` (električar proverava instalaciju), `GOLDMAN` (valcer), `ANARCHY` (*Anarhija je red*, prozori se sami slože). Kratki citati koji su javno dobro, sa izvorom, bez nasilja.
-- U planu sa korakom 389; detalji u [RETROFUTURE.sr.md](RETROFUTURE.sr.md).
+- U planu sa korakom 1047; detalji u [RETROFUTURE.sr.md](RETROFUTURE.sr.md).
 
 ## Korenje egg-ovi: ONELOVE, ROOTS, DUB, SKANK, IRIE (dodato 30. novembra 2026)
 

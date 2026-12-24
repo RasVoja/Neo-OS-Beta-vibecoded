@@ -104,7 +104,7 @@ This is step 1 of the order below, the audio driver and audio server everything 
 
 ## M9: skins and one visualisation per theme (added 30 November 2026)
 
-Every theme can now skin Gramophone (and the Clock, Calculator, Meter, Neo DOS and Cabinet's toolbar) and bring **one visualisation of its own** for the player view and Concert mode, next to the projectM presets: Steam Organ (Brass Works), Pirate Signal (Anarcho), Platinum Ball (Neo Silver), Copper Bars (Workbench), Border Stripes (Spectrum) and more. Gramophone also gets **Station**, a local stream for the home, school or club network. Step 384 and 388; see [RETROFUTURE.md](RETROFUTURE.md), sections 4.5 and 5.
+Every theme can now skin Gramophone (and the Clock, Calculator, Meter, Neo DOS and Cabinet's toolbar) and bring **one visualisation of its own** for the player view and Concert mode, next to the projectM presets: Steam Organ (Brass Works), Pirate Signal (Anarcho), Platinum Ball (Neo Silver), Copper Bars (Workbench), Border Stripes (Spectrum) and more. Gramophone also gets **Station**, a local stream for the home, school or club network. Step 1042 and 1046; see [RETROFUTURE.md](RETROFUTURE.md), sections 4.5 and 5.
 
 ## M10: Wave (Talas), Gramophone's Edit mode (added 17 December 2026, step 867)
 
@@ -188,7 +188,7 @@ Next to FL Studio, Production was strong in retro and smart parts (tracker, Amig
 
 ## Sound by level: SB16, AWE32, AWE64 / EAX / 5.1
 
-The sound requirements use the Sound Blaster names as a measure of what you hear: **Minimum** = SB16 level (16-bit stereo, 44.1 kHz, software MIDI), **Optimal** = AWE32 level (EMU8000-style wavetable, 32 voices, SoundFonts, reverb and chorus; the AWE32 had no EAX), **Maximum** = AWE64 / EAX / 5.1 level (64+ voices, EAX-style rooms through OpenAL Soft, 5.1/7.1, low latency). All of it goes through Sonic Weapon on any modern chip; ISA cards are only emulated in the Arcade (DOSBox, 86Box). What each card really had, and **native ASIO** (the ASIO 2 interface built into Sonic Weapon, steps 420–422), are in [REQUIREMENTS.md](REQUIREMENTS.md#3-sound-what-the-sound-blaster-names-mean-here).
+The sound requirements use the Sound Blaster names as a measure of what you hear: **Minimum** = SB16 level (16-bit stereo, 44.1 kHz, software MIDI), **Optimal** = AWE32 level (EMU8000-style wavetable, 32 voices, SoundFonts, reverb and chorus; the AWE32 had no EAX), **Maximum** = AWE64 / EAX / 5.1 level (64+ voices, EAX-style rooms through OpenAL Soft, 5.1/7.1, low latency). All of it goes through Sonic Weapon on any modern chip; ISA cards are only emulated in the Arcade (DOSBox, 86Box). What each card really had, and **native ASIO** (the ASIO 2 interface built into Sonic Weapon, steps 1048–1050), are in [REQUIREMENTS.md](REQUIREMENTS.md#3-sound-what-the-sound-blaster-names-mean-here).
 
 ## Open questions
 

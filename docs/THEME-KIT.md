@@ -2,7 +2,7 @@
 
 *Planned 2 December 2026. Everything here is **[1.0]**. Srpski: [THEME-KIT.sr.md](THEME-KIT.sr.md).*
 
-**Why** (Vojin, 2 December 2026): "Skins are a great idea. Apply them to all themes, and all the given ideas for adapting the OS to a theme (visualisations and so on)." So the program skins and the one visualisation from [RETROFUTURE.md](RETROFUTURE.md) (section 5, step 384) become part of **every** theme, together with every other way a theme can dress the system.
+**Why** (Vojin, 2 December 2026): "Skins are a great idea. Apply them to all themes, and all the given ideas for adapting the OS to a theme (visualisations and so on)." So the program skins and the one visualisation from [RETROFUTURE.md](RETROFUTURE.md) (section 5, step 1042) become part of **every** theme, together with every other way a theme can dress the system.
 
 ## 1. What one theme file can carry (the kit)
 
@@ -75,10 +75,10 @@ Proposed by the owner (2 December 2026): the slogans are shown while the system 
 
 | Step | Work |
 | --- | --- |
-| 425 | The theme kit parts T1 to T12 in the theme file, fallbacks to Neo Silver, the theme check in the tools, *mix and match* in the theme picker |
-| 426 | Skins and the one visualisation for every theme in the table above (built on step 384's skin format and shared renderers: bars, particles, lines, shader fields) |
-| 427 | The boot line on the splash and in `BOOTLOG`, the list in both languages, the setting; with the boot speed work. **First part done as steps 445 and 446 (3 December 2026):** the line on the boot screen and in `BOOTLOG`, both languages, picked by the clock; the setting in Settings and the theme file's own line (T11) come with Neo Kit |
+| 1051 | The theme kit parts T1 to T12 in the theme file, fallbacks to Neo Silver, the theme check in the tools, *mix and match* in the theme picker |
+| 1052 | Skins and the one visualisation for every theme in the table above (built on step 1042's skin format and shared renderers: bars, particles, lines, shader fields) |
+| 1053 | The boot line on the splash and in `BOOTLOG`, the list in both languages, the setting; with the boot speed work. **First part done as steps 445 and 446 (3 December 2026):** the line on the boot screen and in `BOOTLOG`, both languages, picked by the clock; the setting in Settings and the theme file's own line (T11) come with Neo Kit |
 
-About **5.5 person-months**: kit format and picker 1, skins and visualisations for 24 more themes 4 (shared renderers keep each one small), boot line 0.5. Needs steps 222 to 224 (Neo Kit and the theme file) and 384. No new programs.
+About **5.5 person-months**: kit format and picker 1, skins and visualisations for 24 more themes 4 (shared renderers keep each one small), boot line 0.5. Needs steps 222 to 224 (Neo Kit and the theme file) and 1042. No new programs.
 
 See also: [THEMES.md](THEMES.md), [RETROFUTURE.md](RETROFUTURE.md), [LOOK-AND-KIT.md](LOOK-AND-KIT.md), [MUSIC.md](MUSIC.md), [EASTER-EGGS.md](EASTER-EGGS.md).

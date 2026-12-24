@@ -18,3 +18,5 @@ RISC OS je oblikovao Traku i „prevuci da sačuvaš” u Neo-u. Ova strana navo
 ## Redosled
 
 R3 i R4 su jeftini i stižu uz radnu površinu. R6 i R7 su procene, o kojima se odlučuje posle M2.
+
+Koraci (23. decembar 2026, vlasnik: *„Add all”*): R4 **1064** u 1.1, R7 **1065** u 1.2, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).

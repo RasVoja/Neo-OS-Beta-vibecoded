@@ -23,6 +23,8 @@ The owner approved the proposal. Steps 419 to 430 were taken meanwhile by other 
 
 Together about **14 person-months**, not yet in the 5 350 pm estimate. Next free step: 582.
 
+**Update, 23 December 2026** ([ADDITIONS-MAPPING.md](ADDITIONS-MAPPING.md)): 572 to 581 are in [FEATURES.md](FEATURES.md) now. Two older numbers below are out of date: Theme Central is step **439** (382 to 388 are the Roots look), and the Meter as gauges is part of Brass Works, now step **1040** (387 is Root Sounds). Next free step today: **1324**.
+
 ## Short summary
 
 - **Already covered, no new step:** themes in general, KDE, Intel Arc, OpenGL as such, MUI as a toolkit idea. They are in the roadmap; this page only points to the steps.

@@ -31,3 +31,5 @@ Two rules follow. We take **ideas and behaviour** from it freely. We take **code
 
 - [Hackaday, 29 September 2025: Macintosh System 7 ported to x86 with LLM help](https://hackaday.com/2025/09/29/macintosh-system-7-ported-to-x86-with-llm-help)
 - [OSS Insight: Kelsidavis/System7](https://ossinsight.io/analyze/Kelsidavis/System7)
+
+Steps (23 December 2026): C1 **1012**, C2 **1013**, C3 **1014**, all in 1.0, [ROADMAP-1.0.md](ROADMAP-1.0.md).

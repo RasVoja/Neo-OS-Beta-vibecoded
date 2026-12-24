@@ -111,3 +111,5 @@ Merila: Raspberry Pi 5 ima dva mikro HDMI izlaza (dva 4K monitora na 60 Hz). Kar
 | Prikaz jednog prozora drugde | prikaz za predavača unutar PowerPoint-a ili Impress-a, deljenje prozora u programima za pozive |
 
 Vidi i [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md).
+
+Koraci (23. decembar 2026): **1001** jedan sto preko monitora (odeljci 1 do 5 i 7, oko 10,5 č-m) i **1002** video zidovi i nagoveštaji za programe (odeljci 6 i 8, oko 7,5 č-m), 1.0, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).

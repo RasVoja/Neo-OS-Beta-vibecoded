@@ -83,9 +83,9 @@ NBPOS speaks **ASIO natively**: the ASIO 2 driver interface is part of the syste
 
 | Step | Work |
 | --- | --- |
-| 420 | Neo ASIO service: the ASIO 2 interface from the GPLv3 SDK over Sonic Weapon's low-latency path; exclusive mode; one test program that records and plays back |
-| 421 | Settings › Sound › ASIO: card, buffer, rate, measured round-trip latency, direct monitoring; the Maximum profile finds the smallest stable buffer |
-| 422 | WineASIO bridge for Windows music programs in the Linux box; native VST 3 hosting for NBPOS music programs |
+| 1048 | Neo ASIO service: the ASIO 2 interface from the GPLv3 SDK over Sonic Weapon's low-latency path; exclusive mode; one test program that records and plays back |
+| 1049 | Settings › Sound › ASIO: card, buffer, rate, measured round-trip latency, direct monitoring; the Maximum profile finds the smallest stable buffer |
+| 1050 | WineASIO bridge for Windows music programs in the Linux box; native VST 3 hosting for NBPOS music programs |
 
 About **5 person-months**: the service 2.5, settings and buffer search 1, WineASIO and VST 3 1.5.
 

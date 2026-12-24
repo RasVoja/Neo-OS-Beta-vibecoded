@@ -1,6 +1,6 @@
 # Intelligent Crunch: system and user compression
 
-**English** · [Srpski](CRUNCH.sr.md) · Plan, 3 December 2026. Everything on this page is **[1.0]**. The owner approved steps 508 to 514 on 3 December 2026; no code yet.
+**English** · [Srpski](CRUNCH.sr.md) · Plan, 3 December 2026. Everything on this page is **[1.0]**. The owner approved steps 508, 509 and 1054 to 1058 on 3 December 2026; no code yet.
 
 Inspired by: V.42bis (ITU-T, modems, 1989); Stacker (Stac Electronics, MS-DOS, 1990) and DoubleSpace (Microsoft, MS-DOS 6.0, 1993); zstd in Btrfs (Linux 4.14, 2017); CompactOS and `compact /exe:lzx` (Windows 10, 2015); the 7-Zip BCJ2 filter (Igor Pavlov, 2001+); JPEG XL lossless JPEG transcoding (2021); Turbo Imploder and PowerPacker (Amiga, late 1980s, decrunch with flashing colours); XPK libraries (Amiga, early 1990s, system-wide modular compressors); Shrinkler (Amiga demoscene, 2014). Existing Neo rule (2026-11-04): **no crunching of individual EXE files** in the system, because it breaks shared memory and signing.
 
@@ -46,18 +46,18 @@ Programs do not need to know compression themselves: they call `crunch.library` 
 
 The left column compresses well (text, raw images and sound, executables and disk images). The right column is already compressed, including Office and ODF documents that are ZIP inside; "Crunch" is not offered for them.
 
-## Steps 508 to 514 (approved 3 December 2026)
+## Steps 508, 509 and 1054 to 1058 (approved 3 December 2026)
 
 | Step | What | Estimate |
 |---|---|---|
 | 508 | `crunch.library` + ZSTD/LZ4F/LZMX sublibraries, mode 0-100, and a Neo FS layer (like XFH): transparent per-block compression, trial compression and an "incompressible" flag | ~2.5 pm |
 | 509 | Data classes: system (LZMA2+BCJ or zstd), Vremeplov (zstd --long + dedup), neopak (xz+BCJ), program data (zstd 1-3) | ~1.5 pm |
-| 510 | User "Crunch / Uncrunch": right click, icon on the Bar, pull-down menu item (File > Crunch), Info window shows savings, extension list in ENV: | ~1.5 pm |
-| 511 | Uncompressed going out: copying to USB, network and mail decompresses; option "Send crunched (.zst / .7z)" | ~1 pm |
-| 512 | EXE/ELF policy: BCJ filter in the file-system layer for system and neopak; for moving a single program, manual `SHRK` (Shrinkler) or UPX, off by default, with a warning | ~1 pm |
-| 513 | Neo DOS: `CRUNCH` (METHOD=ZSTD MODE=80), `UNCRUNCH` (XFD-style), `CRUNCH INFO`; Dijana monthly report; docs SR+EN, tests, demo HTML and video plan | ~1 pm |
-| 513a | Retro "Imploder" touch (optional): while Crunch runs, the screen border flashes colours like an Amiga decrunch; off by default | within 513 |
-| 514 | Smart for already-compressed (optional, user only): JPG through JPEG XL lossless (~20% smaller, bit-exact restore), WAV to FLAC; export restores the original | ~1.5 pm |
+| 1054 | User "Crunch / Uncrunch": right click, icon on the Bar, pull-down menu item (File > Crunch), Info window shows savings, extension list in ENV: | ~1.5 pm |
+| 1055 | Uncompressed going out: copying to USB, network and mail decompresses; option "Send crunched (.zst / .7z)" | ~1 pm |
+| 1056 | EXE/ELF policy: BCJ filter in the file-system layer for system and neopak; for moving a single program, manual `SHRK` (Shrinkler) or UPX, off by default, with a warning | ~1 pm |
+| 1057 | Neo DOS: `CRUNCH` (METHOD=ZSTD MODE=80), `UNCRUNCH` (XFD-style), `CRUNCH INFO`; Dijana monthly report; docs SR+EN, tests, demo HTML and video plan | ~1 pm |
+| 1057a | Retro "Imploder" touch (optional): while Crunch runs, the screen border flashes colours like an Amiga decrunch; off by default | within 1057 |
+| 1058 | Smart for already-compressed (optional, user only): JPG through JPEG XL lossless (~20% smaller, bit-exact restore), WAV to FLAC; export restores the original | ~1.5 pm |
 
 About 10 person-months in total (estimate). Every step follows the new-feature rule: icon or Start menu entry plus a pull-down menu item, docs SR+EN, "Inspired by", demo plan.
 
@@ -77,4 +77,4 @@ Measured in the cloud container on 2026-12-03 on five Linux x86-64 programs (git
 | kkrunchy / Crinkler (demoscene) | best for 4-64 KB | not measured | slow packing | no, Windows only, antivirus false alarms |
 | PAQ8 / ZPAQ / cmix | ~-40-50% | not measured | ~1 MB/s or slower | no, too slow |
 
-Yes, there is one. For executables the real gain comes from **LZMA2 with a BCJ filter** (7-Zip, xz `--x86`, `--arm64`): the filter turns relative jump addresses into absolute ones so they repeat, and here it was 26% smaller than ZIP maximum. It works in a file system, but only for a read-only layer (SquashFS, EROFS), which is exactly our system layer. For files that change, the best choice is **zstd** (16% better than ZIP and 3-8 times faster to decompress), since Btrfs and ZFS already use it. **UPX** gives similar savings (on the same file xz+BCJ was even slightly better), but I do not recommend it for the system: the EXE is unpacked into RAM on every launch, shared memory between processes is lost, signing breaks and antivirus tools often flag it. So it stays only as a manual "for transfer" option (step 512). PAQ/cmix compress the most, but are far too slow for anything except archives.
+Yes, there is one. For executables the real gain comes from **LZMA2 with a BCJ filter** (7-Zip, xz `--x86`, `--arm64`): the filter turns relative jump addresses into absolute ones so they repeat, and here it was 26% smaller than ZIP maximum. It works in a file system, but only for a read-only layer (SquashFS, EROFS), which is exactly our system layer. For files that change, the best choice is **zstd** (16% better than ZIP and 3-8 times faster to decompress), since Btrfs and ZFS already use it. **UPX** gives similar savings (on the same file xz+BCJ was even slightly better), but I do not recommend it for the system: the EXE is unpacked into RAM on every launch, shared memory between processes is lost, signing breaks and antivirus tools often flag it. So it stays only as a manual "for transfer" option (step 1056). PAQ/cmix compress the most, but are far too slow for anything except archives.

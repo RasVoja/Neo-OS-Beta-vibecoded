@@ -9,7 +9,7 @@ The owner asked (23 December 2026): *"Prepare plan for 1.3 (reserve steps)."* Th
 | Rule | What it means |
 | --- | --- |
 | 1.2 first, then 1.3 | A new feature goes to 1.2 while 1.2 still has room. 1.3 holds what 1.2 cannot. |
-| When is 1.2 full | When 1.2 passes **about 250 pm** in all (numbered steps plus agreed items without a step), the size of 1.1's numbered steps. Today 1.2 is about 175 to 245 pm (see below), so it still has room. |
+| When is 1.2 full | When 1.2 passes **about 250 pm** in all (numbered steps plus agreed items without a step), the size of 1.1's numbered steps. Today 1.2 is about 216.75 pm (see below), so it still has room. |
 | Games after the programs | Neo's own games are the theme of 1.3, because they need the programs of 1.0 to 1.2 to have grown first: Neo BASIC, NeoPhoto, Gramophone's Production, the Neo Guide, Treasury and the Brain profiles. |
 | Grow programs, not new apps | The game tools live in programs that exist: the editor in the Neo BASIC IDE, the restyle filter in NeoPhoto, the shelf in Arcade. |
 | DOS, GUI and BASIC | Every game feature is reachable from Neo DOS, from a window and from Neo BASIC. |
@@ -24,9 +24,10 @@ The owner asked (23 December 2026): *"Prepare plan for 1.3 (reserve steps)."* Th
 | Numbered steps in the size table of [ROADMAP-1.0.md](ROADMAP-1.0.md) | 77.5 pm |
 | Added under that table: 794, 799, 800, 803, 804 (15.5), 838, 839 and 846 (6), 873 (1.5), 892 and 893 (4) | 27 pm |
 | Brain uses of steps 901 to 918 for 1.2 (open PR #275) | 7 pm |
-| Agreed items without a step (live language switching, Neo Studio, Neo Revive, ReactOS box, NBPOS on phones, export to Android and iOS, Gecko and Chromium, Steam entry) | 64 to 131 pm |
+| Items that had no step, numbered on 23 December 2026: 1029 live language switching, 1030 Neo Studio, 1031 Neo Revive, 1032 ReactOS box, 1033 NBPOS on phones, 1034 export to Android and iOS, 1035 Gecko and Chromium, 1036 Steam entry, plus 1037 the assistant's personal adapter | 100.75 pm |
+| BeOS and RISC OS ideas for 1.2: 1065 RISC OS in Arcade | 1.5 pm |
 | Menus from the Amiga world, steps 950 and 951 (23 December 2026, [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)) | 3.25 pm |
-| **1.2 in all** | **about 178.25 to 248.25 pm**, just under the 250 pm line |
+| **1.2 in all** | **about 216.75 pm**, under the 250 pm line |
 
 So 1.2 is close to full. From now on a large new feature (more than about 5 pm) goes to 1.3; small ones may still go to 1.2 while it stays under the line.
 
@@ -105,7 +106,7 @@ The demos of Orbit and Arena 22 already exist as steps 804 and 803 (1.2, our own
 | 971 | **Arena 22, the full game**: a campaign of days at Ušće in Belgrade in 2126, build and upgrade your fighting robot between days, a story, LAN co-op and duels, mod files | Arena combat | 803 | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga and Atari ST, 1991) | 5 pm |
 | | **Theme 2 in all** | | | | **67.25 pm** (demos 5.25, games 62) |
 
-Items moved from 1.2 if 1.2 overflows (Neo Studio, NBPOS on phones, export to Android and iOS) no longer have kept numbers; they get the next free numbers when the owner says so.
+Items moved from 1.2 if 1.2 overflows (Neo Studio 1030, NBPOS on phones 1033, export to Android and iOS 1034) keep their numbers when they move. Warblade Neo (1038) belongs here once its licence exists ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1001 to 1058).
 
 ## Theme 3: menus from the Amiga world (steps 953 to 959)
 

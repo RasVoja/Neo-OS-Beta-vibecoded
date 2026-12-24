@@ -92,3 +92,5 @@ The owner asked (13 December 2026) for the plan by phases and by months from now
 The tone of *Računari u vašoj kući* (1984), whose step-by-step texts taught a generation to build the Galaksija at home, is the model for the manual and the video (the Galaksija only as history, never as a predecessor of Neo). Lessons follow the primary-school informatics curriculum; everything in Latin and Cyrillic. Channels for teachers (Serbian informatics teachers' groups and forums) are listed in the promotion plan and used only with the owner's go.
 
 Inspired by: the BBC Computer Literacy Project and the BBC Micro in schools (BBC, United Kingdom, 1981), Apple II in classrooms and MECC (United States, 1978 and later), Scratch and its online-free desktop editor (MIT, 2007 and later), Veyon (2017, earlier iTALC 2004).
+
+Steps (23 December 2026): the bridge to a school server (Moodle, Nextcloud) is step **1028** in 1.1, [ROADMAP-1.0.md](ROADMAP-1.0.md).

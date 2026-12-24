@@ -24,7 +24,7 @@ Same rules as in [ROADMAP-1.3.md](ROADMAP-1.3.md): art and sound only from CC0 a
 | Arena 22 | [TASK-3D.md](TASK-3D.md) | 803 | 1.2 | 3 pm |
 | Orbit (space demo on our own engine) | [TASK-3D.md](TASK-3D.md) | 804 | 1.2 | 4 pm |
 | Game tools and the first batch: Dijana's Trail, Forest Bane, Sputnik 89 | [ROADMAP-1.3.md](ROADMAP-1.3.md) | 924 to 940 | 1.3 | 23.25 pm |
-| Solitaire and Minesweeper, Crystal (base game) | [GAMES.md](GAMES.md) | no step | 1.0 plan, before 801 | stays as planned |
+| Solitaire and Minesweeper, Crystal (base game) | [GAMES.md](GAMES.md) | 1019 | 1.0 plan, before 801 | stays as planned |
 
 ## 2. Games already named in GAMES.md that have no step or version
 

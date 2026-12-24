@@ -8,7 +8,7 @@
 
 | What | Needs first | Today |
 | --- | --- | --- |
-| **Animations** (steps 600 to 608) | Neo Kit and the theme file (222 to 224), the theme kit (425 to 427), the effect profiles ([EYE-CANDY.md](EYE-CANDY.md)) | Can run on the framebuffer, GPU class 0, without a driver |
+| **Animations** (steps 600 to 608) | Neo Kit and the theme file (222 to 224), the theme kit (1051 to 1053), the effect profiles ([EYE-CANDY.md](EYE-CANDY.md)) | Can run on the framebuffer, GPU class 0, without a driver |
 | **Sounds** (step 609) | **Step 146: the audio driver** (Intel HDA → ALSA → PipeWire, the first slice of Sonic Weapon) | **NBPOS has no audio driver, and it is not in the plan for now.** Step 609 stays blocked until step 146 is done |
 | **Animations that follow the music** (step 610) | Step 146, Sonic Weapon core (331), theme skins and visualisations (384, 441) | Blocked, like step 609 |
 

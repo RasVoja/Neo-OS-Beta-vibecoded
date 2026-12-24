@@ -187,7 +187,7 @@ With the **Spectrum Look** on ([THEMES.md](THEMES.md), Z9), `CLASH` in Neo DOS t
 - `HACKTHEPLANET` in Neo DOS: a red glitch for a second, then *…responsibly. Read the Library instead.* (a nod to *Hackers*, 1995).
 - Brass Works: Shift-click the gear in About and every gear on screen turns once, with one bell. Anarcho: type `ZINE` in About and it becomes a printable one-page zine.
 - Classic anarchist eggs (added 2 December 2026): `BAKUNIN` (a big beard and a line on freedom, 1871), `MAKHNO` (a horse cart with Gramophone under a black flag, Free Territory 1918), `KROPOTKIN` (mutual aid in the Meter, and bread for all), `PROUDHON` (*Property is theft!* … *but your files are yours*), `MALATESTA` (the electrician checks the wiring), `GOLDMAN` (a waltz), `ANARCHY` (*Anarchy is order*, windows tidy themselves). Short public-domain quotes with their source, no violence.
-- Planned with step 389; details in [RETROFUTURE.md](RETROFUTURE.md).
+- Planned with step 1047; details in [RETROFUTURE.md](RETROFUTURE.md).
 
 ## Roots eggs: ONELOVE, ROOTS, DUB, SKANK, IRIE (added 30 November 2026)
 

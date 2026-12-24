@@ -1675,8 +1675,8 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    VideoCraft (HandBrake) and Foliate with Lock rules and Kids' room
    limits; then DreamCatcher (board, notes, graph mode, tasks), Quill
    Together, SchoolDesk, Weather, Collection, Reader PDF tools, the
-   Gramophone library and visualisations, School Bell and the Spectrum
-   box. See [TOGETHER.md](TOGETHER.md),
+   Gramophone library and visualisations and the Spectrum box (School Bell
+   is step 960 in 1.3 since 23 December 2026). See [TOGETHER.md](TOGETHER.md),
    [DREAMCATCHER.md](DREAMCATCHER.md),
    [EVERYDAY-APPS.md](EVERYDAY-APPS.md), [GAMES.md](GAMES.md).
 9. Smart Drop, steps 190 to 193: 190 typed drag in Neo Kit with the
@@ -1924,17 +1924,17 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    **ISO milestone (30 November 2026):** steps 325 to 332 are the next
    test ISO, right after the QL fix ISO.
 32. Retrofuture: Brass Works and Anarcho, sharing and the Library
-   (planned 30 November 2026), steps 382 to 389, no new programs: 382
+   (planned 30 November 2026), steps 1040 to 1047, no new programs: 1040
    Brass Works (steampunk: brass plates, valve gadgets, pressure-gauge
-   progress bar, gear pointer, brass DeLorean, steam effects); 383
+   progress bar, gear pointer, brass DeLorean, steam effects); 1041
    Anarcho (red and black cyberpunk: stencil titles, glitch with
-   *Reduced flashing*, zine backdrops); 384 skins for system programs
-   and one visualisation per theme in Gramophone; 385 Pass it on
+   *Reduced flashing*, zine backdrops); 1042 skins for system programs
+   and one visualisation per theme in Gramophone; 1043 Pass it on
    (LocalSend, three-word codes after Magic Wormhole, Syncthing,
-   metadata removal); 386 the Library in Reader (OPDS catalogues of
-   open libraries EN and SR, links only); 387 Strongroom and the
-   privacy panel; 388 Beehive (Bluetooth, Wi-Fi Direct) and Station
-   (local stream); 389 Zine mode in Quill, slogans *Retrograde to the
+   metadata removal); 1044 the Library in Reader (OPDS catalogues of
+   open libraries EN and SR, links only); 1045 Strongroom and the
+   privacy panel; 1046 Beehive (Bluetooth, Wi-Fi Direct) and Station
+   (local stream); 1047 Zine mode in Quill, slogans *Retrograde to the
    Future* and *Upgraded Nostalgia*, eggs, picker, help, demo and video
    at a milestone. Limits: no Anarchist Cookbook, no Tor or dark web
    feature, both looks optional. Inspired by: steampunk (K. W. Jeter,
@@ -1942,12 +1942,12 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    Wormhole (2016), Syncthing (2013), Briar (2018), PirateBox (2011),
    OPDS (2010), Winamp skins (1997). About 12 person-months. See
    [RETROFUTURE.md](RETROFUTURE.md).
-34. The theme kit for every theme (planned 2 December 2026), steps 425
-   to 427, no new programs: 425 the kit parts T1 to T12 in the theme
+34. The theme kit for every theme (planned 2 December 2026), steps 1051
+   to 1053, no new programs: 1051 the kit parts T1 to T12 in the theme
    file (skins, one visualisation, progress, pointers, sounds, effects,
    backdrops, screen saver, Dijana's costume, boot line, Neo DOS
-   colours), fallbacks to Neo Silver, mix and match in the picker; 426
-   skins and a visualisation for all 27 themes; 427 the slogan line on
+   colours), fallbacks to Neo Silver, mix and match in the picker; 1052
+   skins and a visualisation for all 27 themes; 1053 the slogan line on
    the splash and in `BOOTLOG`, at no boot cost (with the boot speed
    work). Also classic anarchist eggs in Neo DOS (`BAKUNIN`, `MAKHNO`,
    `KROPOTKIN`, `PROUDHON`, `MALATESTA`, `GOLDMAN`, `ANARCHY`), made
@@ -2087,7 +2087,7 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    items, help SR and EN, tone check, demo and video plan. **Stays a
    proposal until step 374** (Serbian Cyrillic layout and a font with the
    Serbian `locl` letter forms) is coded; it also needs 372, 373 and the
-   theme kit 425 to 427. Inspired by: Srbovanje (2010s) and Vukajlija
+   theme kit 1051 to 1053. Inspired by: Srbovanje (2010s) and Vukajlija
    (2007), ideas only, nothing copied; Urban Dictionary (1999); Vuk
    Karadžić's *Srpski rječnik* (1818); Microsoft Plus! themes (1995).
    About 4 person-months. See [SRBIJA-THEME.md](SRBIJA-THEME.md).
@@ -2767,7 +2767,7 @@ The owner asked whether the last-resort recovery mode needs a whole-partition ba
 
 About 4 person-months. The partition image of Time Traveller Rescue (step 364) stays as an advanced choice, off by default. Next free step number: 508.
 
-## Steps 508 to 514 planned: Intelligent Crunch, crunch.library after Amiga XPK (3 December 2026)
+## Steps 508, 509 and 1054 to 1058 planned: Intelligent Crunch, crunch.library after Amiga XPK (3 December 2026)
 
 The owner asked for system compression where it pays plus a Crunch for the user, and named Amiga XPK as the ideal OS model. The system compresses what it writes itself (system image, Vremeplov backups, neopak installs, program data); the user crunches own files only by extension where it pays; copies to USB and network leave uncompressed unless the user chooses otherwise. Measured on 3 December 2026 on Linux x86-64 programs: LZMA2 with the x86 BCJ filter is 26% smaller than ZIP maximum, zstd -19 16%. UPX stays out of the system (no shared memory, breaks signing, antivirus alarms). Details: [CRUNCH.md](CRUNCH.md) ([CRUNCH.sr.md](CRUNCH.sr.md)).
 
@@ -2775,11 +2775,11 @@ The owner asked for system compression where it pays plus a Crunch for the user,
 | --- | --- |
 | 508 | `crunch.library` + ZSTD/LZ4F/LZMX sublibraries, mode 0-100, Neo FS layer (like XFH): transparent per-block compression, 64 KB trial, "incompressible" flag |
 | 509 | Data classes: system (LZMA2+BCJ or zstd), Vremeplov (zstd --long + dedup), neopak (xz+BCJ), program data (zstd 1-3) |
-| 510 | User Crunch / Uncrunch: right click, Bar icon, File > Crunch pull-down item, savings in the Info window, extension list in `ENV:crunch` |
-| 511 | Going out uncompressed (USB, network, mail), option "Send crunched (.zst / .7z)" |
-| 512 | EXE/ELF policy: BCJ in the FS layer; `SHRK` (Shrinkler) or UPX only by hand for moving one program, off by default |
-| 513 | Neo DOS `CRUNCH` (METHOD=ZSTD MODE=80), `UNCRUNCH` (XFD style: Imploder, PowerPacker, XPK, Shrinkler, ZIP, 7Z, ZST), `CRUNCH INFO`, Dijana monthly report; optional Imploder colour flash (off); docs, tests, demo plan |
-| 514 | Optional, user only: JPG through JPEG XL lossless (~20% smaller, bit-exact back), WAV to FLAC |
+| 1054 | User Crunch / Uncrunch: right click, Bar icon, File > Crunch pull-down item, savings in the Info window, extension list in `ENV:crunch` |
+| 1055 | Going out uncompressed (USB, network, mail), option "Send crunched (.zst / .7z)" |
+| 1056 | EXE/ELF policy: BCJ in the FS layer; `SHRK` (Shrinkler) or UPX only by hand for moving one program, off by default |
+| 1057 | Neo DOS `CRUNCH` (METHOD=ZSTD MODE=80), `UNCRUNCH` (XFD style: Imploder, PowerPacker, XPK, Shrinkler, ZIP, 7Z, ZST), `CRUNCH INFO`, Dijana monthly report; optional Imploder colour flash (off); docs, tests, demo plan |
+| 1058 | Optional, user only: JPG through JPEG XL lossless (~20% smaller, bit-exact back), WAV to FLAC |
 
 About 10 person-months. Inspired by: XPK (Amiga, early 1990s), Turbo Imploder and PowerPacker (Amiga, late 1980s), V.42bis (1989), Stacker (MS-DOS, 1990), DoubleSpace (MS-DOS 6.0, 1993), CompactOS (Windows 10, 2015), zstd in Btrfs (Linux, 2017), Shrinkler (Amiga, 2014). Serbian angle: "Sabij" in the Serbian UI, `CRUNCH /GALAKSIJA` easter egg. Next free step number: 515.
 
@@ -2984,7 +2984,7 @@ Queue item 6, first part ([SRBIJA-THEME.md](SRBIJA-THEME.md)).
 - Font check: the Neo bitmap font has all 30 Serbian Cyrillic letters (and
   ѕ), upright; a screenshot of `Ја волим Србију` in the terminal looks right.
   Italic Serbian forms (б, г, д, п, т) need the OFL font with `locl SRB`,
-  which comes with the theme kit (425-427) and *Ја волим Србију* (590-597).
+  which comes with the theme kit (1051-1043) and *Ја волим Србију* (590-597).
 - Tests: the Bar self-test clicks through Cyrillic and back; a boot types
   `ECHO Здраво, Србијо!`, writes `ram:ћирилица.txt` and reads it with `TYPE`
   and `HEAD`.

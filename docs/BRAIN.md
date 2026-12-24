@@ -349,6 +349,8 @@ Coding order: 909 (P9) and 901 (P1) first, then 902, 904, 905, 908 (P2, P4, P5, 
 
 Together **26.5 pm**: 1.1 = **19.5**, 1.2 = **7**. Every step has a pull-down menu item and a Neo DOS command (the DOS / GUI / BASIC rule) and follows the rules of section 17. Descriptions and "Inspired by" are in the table above and in ROADMAP.
 
+Steps (23 December 2026): the personal adapter for the Neo Assistant (the 1.2 idea in section 16) is step **1037** in 1.2, [ROADMAP-1.0.md](ROADMAP-1.0.md).
+
 ## 19. Working with Ask Neo and the Knowledge Library (adopted 23 December 2026)
 
 How the Brain and Ask Neo search the offline Knowledge Library first, offer the web only with permission and say plainly when an answer is partial or unsure: [BRAIN-ASKNEO.md](BRAIN-ASKNEO.md). Steps 1159 to 1172, adopted 23 December 2026, in ROADMAP-1.0.

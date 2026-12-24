@@ -1,6 +1,6 @@
 # Intelligent Crunch: sistemska i korisnička kompresija
 
-[English](CRUNCH.md) · **Srpski** · Plan, 3. decembar 2026. Sve na ovoj strani je **[1.0]**. Vlasnik je odobrio korake 508 do 514 3. decembra 2026; kod još nije pisan.
+[English](CRUNCH.md) · **Srpski** · Plan, 3. decembar 2026. Sve na ovoj strani je **[1.0]**. Vlasnik je odobrio korake 508, 509 i 1054 do 1058 3. decembra 2026; kod još nije pisan.
 
 Inspired by: V.42bis (ITU-T, modemi, 1989); Stacker (Stac Electronics, MS-DOS, 1990) i DoubleSpace (Microsoft, MS-DOS 6.0, 1993); zstd u Btrfs-u (Linux 4.14, 2017); CompactOS i `compact /exe:lzx` (Windows 10, 2015); 7-Zip BCJ2 filter (Igor Pavlov, 2001+); JPEG XL lossless JPEG transcoding (2021); Turbo Imploder i PowerPacker (Amiga, kraj 80-ih, dekranč sa trepćućim bojama); XPK biblioteke (Amiga, rane 90-e, sistemski modularni kompresori); Shrinkler (Amiga demoscena, 2014). Postojeće Neo pravilo (2026-11-04): **bez crunchovanja pojedinačnih EXE fajlova** u sistemu, jer to kvari deljenu memoriju i potpis.
 
@@ -46,18 +46,18 @@ Programi ne moraju sami da znaju kompresiju: pozovu `crunch.library` i dobiju sv
 
 Levo su tipovi koji se dobro sabijaju (tekst, sirove slike i zvuk, izvršni fajlovi i slike diskova). Desno su tipovi koji su već kompresovani, uključujući Office i ODF dokumente koji su ZIP iznutra; za njih "Crunchuj" nije ponuđen.
 
-## Koraci 508 do 514 (odobreno 3. decembra 2026)
+## Koraci 508, 509 i 1054 do 1058 (odobreno 3. decembra 2026)
 
 | Korak | Šta | Procena |
 |---|---|---|
 | 508 | `crunch.library` + podbiblioteke ZSTD/LZ4F/LZMX, režim 0-100, i sloj u Neo FS (kao XFH): transparentna kompresija po bloku, probna kompresija i oznaka "nekompresibilno" | ~2,5 č-m |
 | 509 | Klase podataka: sistem (LZMA2+BCJ ili zstd), Vremeplov (zstd --long + dedup), neopak (xz+BCJ), podaci programa (zstd 1-3) | ~1,5 č-m |
-| 510 | Korisnički "Crunchuj / Odcrunchuj": desni klik, ikona u traci, stavka u pull-down meniju (Fajl > Crunchuj), Info prozor pokazuje uštedu, lista ekstenzija u ENV: | ~1,5 č-m |
-| 511 | Izlaz napolje raspakovano: kopiranje na USB, mrežu i mejl raspakuje; opcija "Pošalji crunchovano (.zst / .7z)" | ~1 č-m |
-| 512 | EXE/ELF politika: BCJ filter u FS sloju za sistem i neopak; za prenos jednog programa ručno `SHRK` (Shrinkler) ili UPX, isključeno, uz upozorenje | ~1 č-m |
-| 513 | Neo DOS: `CRUNCH` (METHOD=ZSTD MODE=80), `UNCRUNCH` (XFD-style), `CRUNCH INFO`; Dijana mesečni izveštaj; docs SR+EN, testovi, plan demo HTML i videa | ~1 č-m |
-| 513a | Retro "Imploder" dodir (opciono): dok Crunch radi, ivica ekrana treperi bojama kao Amiga dekranč; isključeno podrazumevano | u 513 |
-| 514 | Pametno za već kompresovano (opciono, samo korisnik): JPG kroz JPEG XL lossless (~20% manje, bit-tačan povratak), WAV u FLAC; izvoz vraća original | ~1,5 č-m |
+| 1054 | Korisnički "Crunchuj / Odcrunchuj": desni klik, ikona u traci, stavka u pull-down meniju (Fajl > Crunchuj), Info prozor pokazuje uštedu, lista ekstenzija u ENV: | ~1,5 č-m |
+| 1055 | Izlaz napolje raspakovano: kopiranje na USB, mrežu i mejl raspakuje; opcija "Pošalji crunchovano (.zst / .7z)" | ~1 č-m |
+| 1056 | EXE/ELF politika: BCJ filter u FS sloju za sistem i neopak; za prenos jednog programa ručno `SHRK` (Shrinkler) ili UPX, isključeno, uz upozorenje | ~1 č-m |
+| 1057 | Neo DOS: `CRUNCH` (METHOD=ZSTD MODE=80), `UNCRUNCH` (XFD-style), `CRUNCH INFO`; Dijana mesečni izveštaj; docs SR+EN, testovi, plan demo HTML i videa | ~1 č-m |
+| 1057a | Retro "Imploder" dodir (opciono): dok Crunch radi, ivica ekrana treperi bojama kao Amiga dekranč; isključeno podrazumevano | u 1057 |
+| 1058 | Pametno za već kompresovano (opciono, samo korisnik): JPG kroz JPEG XL lossless (~20% manje, bit-tačan povratak), WAV u FLAC; izvoz vraća original | ~1,5 č-m |
 
 Ukupno oko 10 čovek-meseci (procena). Svaki korak poštuje pravilo nove funkcije: ikona ili start meni plus stavka u pull-down meniju, docs SR+EN, "Inspired by", plan demoa.
 
@@ -77,4 +77,4 @@ Izmereno u cloud kontejneru 2026-12-03 na pet Linux x86-64 programa (git, python
 | kkrunchy / Crinkler (demoscena) | najbolje za 4-64 KB | nemereno | sporo pakovanje | ne, samo Windows, antivirus lažne uzbune |
 | PAQ8 / ZPAQ / cmix | ~-40-50% | nemereno | ~1 MB/s ili sporije | ne, prespor |
 
-Da, postoji. Za izvršne fajlove stvarni dobitak daje **LZMA2 sa BCJ filterom** (7-Zip, xz `--x86`, `--arm64`): filter pretvara relativne adrese skokova u apsolutne pa se ponavljaju, i ovde je bio 26% manji od ZIP maksimuma. To ide u fajl sistem, ali samo za read-only sloj (SquashFS, EROFS), što je tačno naš sistemski sloj. Za fajlove koji se menjaju najbolji izbor je **zstd** (16% bolje od ZIP-a, a raspakuje 3-8 puta brže), jer ga Btrfs i ZFS već koriste. **UPX** daje sličnu uštedu (na istom fajlu xz+BCJ je čak bio malo bolji), ali ga ne preporučujem za sistem: EXE se raspakuje u RAM pri svakom pokretanju, gubi se deljena memorija između procesa, kvari potpis i antivirusi ga često prijavljuju. Zato ostaje samo kao ručna opcija "za prenos" (korak 512). PAQ/cmix sabijaju najviše, ali su prespori za bilo šta osim arhiva.
+Da, postoji. Za izvršne fajlove stvarni dobitak daje **LZMA2 sa BCJ filterom** (7-Zip, xz `--x86`, `--arm64`): filter pretvara relativne adrese skokova u apsolutne pa se ponavljaju, i ovde je bio 26% manji od ZIP maksimuma. To ide u fajl sistem, ali samo za read-only sloj (SquashFS, EROFS), što je tačno naš sistemski sloj. Za fajlove koji se menjaju najbolji izbor je **zstd** (16% bolje od ZIP-a, a raspakuje 3-8 puta brže), jer ga Btrfs i ZFS već koriste. **UPX** daje sličnu uštedu (na istom fajlu xz+BCJ je čak bio malo bolji), ali ga ne preporučujem za sistem: EXE se raspakuje u RAM pri svakom pokretanju, gubi se deljena memorija između procesa, kvari potpis i antivirusi ga često prijavljuju. Zato ostaje samo kao ručna opcija "za prenos" (korak 1056). PAQ/cmix sabijaju najviše, ali su prespori za bilo šta osim arhiva.

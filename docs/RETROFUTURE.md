@@ -199,14 +199,14 @@ Every animation follows *Reduced motion* and *Reduced flashing*, and every joke 
 
 | Step | Work |
 | --- | --- |
-| 382 | Brass Works: palette and *Night shift*, plate frames and valve gadgets, pressure-gauge progress bar, gear pointer, gauge Meter and pocket-watch Clock, steam and spring effects, sounds off by default, free fonts, Dijana's costume |
-| 383 | Anarcho: palette and *Neon*, stencil titles, signal-line progress bar, block pointer, glitch and scanline effects with *Reduced flashing*, zine backdrops, Dijana's costume |
-| 384 | Skins for system programs in the theme file (Gramophone, Clock, Calculator, Meter, Neo DOS, Cabinet toolbar) and one visualisation per theme in Gramophone; Steam Organ, Pirate Signal and Platinum Ball first |
-| 385 | Pass it on: cards on the local network (LocalSend protocol), *Pass it on by code* (Magic Wormhole protocol), shared folders (Syncthing), optional peer-to-peer share among friends, metadata removal, the sharing card |
-| 386 | The Library in Reader: OPDS catalogues, the editable list of libraries, offline keeping by licence, Serbian Cyrillic and Latin search |
-| 387 | Strongroom and *Lock and blank*; the privacy panel on the Desk |
-| 388 | Beehive (Bluetooth and Wi-Fi Direct exchange) and Station (local stream with a shared board) |
-| 389 | Zine mode in Quill, the slogans on splash and About, the easter eggs, both looks in the theme picker, help pages, the demo tabs and the video at the next milestone |
+| 1040 | Brass Works: palette and *Night shift*, plate frames and valve gadgets, pressure-gauge progress bar, gear pointer, gauge Meter and pocket-watch Clock, steam and spring effects, sounds off by default, free fonts, Dijana's costume |
+| 1041 | Anarcho: palette and *Neon*, stencil titles, signal-line progress bar, block pointer, glitch and scanline effects with *Reduced flashing*, zine backdrops, Dijana's costume |
+| 1042 | Skins for system programs in the theme file (Gramophone, Clock, Calculator, Meter, Neo DOS, Cabinet toolbar) and one visualisation per theme in Gramophone; Steam Organ, Pirate Signal and Platinum Ball first |
+| 1043 | Pass it on: cards on the local network (LocalSend protocol), *Pass it on by code* (Magic Wormhole protocol), shared folders (Syncthing), optional peer-to-peer share among friends, metadata removal, the sharing card |
+| 1044 | The Library in Reader: OPDS catalogues, the editable list of libraries, offline keeping by licence, Serbian Cyrillic and Latin search |
+| 1045 | Strongroom and *Lock and blank*; the privacy panel on the Desk |
+| 1046 | Beehive (Bluetooth and Wi-Fi Direct exchange) and Station (local stream with a shared board) |
+| 1047 | Zine mode in Quill, the slogans on splash and About, the easter eggs, both looks in the theme picker, help pages, the demo tabs and the video at the next milestone |
 
 About **12 person-months**: Brass Works 1, Anarcho 0.75, skins and visualisations 1.5, Pass it on 2, Library 1.5, Strongroom and privacy panel 1.5, Beehive and Station 2.5, zine mode, eggs, picker, help and demo 1.25. They need steps 222 to 224 (Neo Kit and the theme file), Talk and Reader. No new programs.
 

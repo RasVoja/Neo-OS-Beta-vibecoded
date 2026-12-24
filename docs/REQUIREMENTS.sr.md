@@ -83,9 +83,9 @@ NBPOS **izvorno govori ASIO**: ASIO 2 interfejs za drajvere je deo sistema, ne s
 
 | Korak | Posao |
 | --- | --- |
-| 420 | Servis Neo ASIO: ASIO 2 interfejs iz GPLv3 SDK-a preko puta Sonic Weapona sa malim kašnjenjem; isključivi režim; jedan test program koji snima i pušta |
-| 421 | Podešavanja › Zvuk › ASIO: kartica, bafer, frekvencija, izmereno kašnjenje u oba smera, direktno praćenje; profil Maksimum nalazi najmanji stabilan bafer |
-| 422 | WineASIO most za Windows muzičke programe u Linux kutiji; izvorno učitavanje VST 3 dodataka za NBPOS muzičke programe |
+| 1048 | Servis Neo ASIO: ASIO 2 interfejs iz GPLv3 SDK-a preko puta Sonic Weapona sa malim kašnjenjem; isključivi režim; jedan test program koji snima i pušta |
+| 1049 | Podešavanja › Zvuk › ASIO: kartica, bafer, frekvencija, izmereno kašnjenje u oba smera, direktno praćenje; profil Maksimum nalazi najmanji stabilan bafer |
+| 1050 | WineASIO most za Windows muzičke programe u Linux kutiji; izvorno učitavanje VST 3 dodataka za NBPOS muzičke programe |
 
 Oko **5 čovek-meseci**: servis 2,5, podešavanja i traženje bafera 1, WineASIO i VST 3 1,5.
 
