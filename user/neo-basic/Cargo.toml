@@ -8,3 +8,6 @@ description = "neo-basic.library (alias neobasic.library): embedded Neo BASIC, s
 [lib]
 test = true
 bench = false
+
+[dependencies]
+neo-locale = { path = "../neo-locale" }

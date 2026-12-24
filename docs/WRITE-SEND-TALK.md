@@ -79,6 +79,15 @@ Switching keeps the content. Going from HTML to Markdown warns before anything M
 
 Yes, for **quick notes and code**: it opens anywhere, it is tiny, and nothing can break it. For almost everything else **Markdown is the better middle**: it is still plain text underneath, so it lasts and every program reads it, but it has headings, lists, links and pictures. AI models write Markdown naturally, and Git can compare two versions line by line, which a DOCX file cannot. So Quill opens in Markdown WYSIWYG by default, keeps plain text one click away, and uses HTML only when a document needs real layout or goes out as mail or an e-book.
 
+## Quill, first part (23 December 2026, steps 194, 195, 197)
+
+| Who | What |
+| --- | --- |
+| End user | View › *Quill*; `QUILL NEW note.md`, `QUILL VIEW note.md`, `QUILL EXPORT note.md PDF` |
+| Power user | `QUILL MODE <file> TEXT|MARKDOWN|HTML`, `QUILL EXPORT <file> HTML|EPUB|PDF TO <out>` |
+
+PDF is A4 with Helvetica and page numbers, EPUB 3 opens in any e-book reader, HTML is one UTF-8 page. Nothing leaves the computer. The window comes with Neo Kit (617 to 619); the WebKit view (196) waits for the browser engine. Inspired by: Markdown (2004), Pandoc (2006), EPUB 3 (2011).
+
 ## Demo and video
 
 - **HTML demo** `docs/html/en/demo/neo-write-send-talk.html` (SR: `docs/html/sr/demo/neo-pisi-posalji-pricaj.html`): Quill's three modes on one document, Send as mail into Letter, Talk with an inline picture and a dragged file, and the SchoolDesk class view. It is a mock-up in the browser; nothing is sent.

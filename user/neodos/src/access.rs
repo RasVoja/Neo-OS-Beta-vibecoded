@@ -5,6 +5,16 @@
 //! every start (154). Step 159, first slice: `ACCESS CAPTIONS` shows every
 //! sound Neo plays as words on the desk.
 //!
+//! Round 8 (23 December 2026): step 155 `ACCESS SCALE 100..300`, the whole
+//! interface larger (the desk drawn bigger, pixel for pixel, as far as the
+//! screen allows); step 156 `ACCESS READER ON`, the reader line: what is
+//! under the pointer, named large at the top of the desk (the first piece
+//! of the screen reader); step 157 `ACCESS TEXT 1|2|3`, the text of Neo
+//! DOS and of the reader line larger, apart from the scale; step 158
+//! `ACCESS LARGE ON`, the large profile: all of it in one switch (scale
+//! as big as the screen allows up to 200 %, pointer 2x, text 2x, the focus
+//! ring), and OFF puts back what was before.
+//!
 //! Inspired by: Easy Access (Mac System 6, 1988), Windows 95 Accessibility
 //! Options (StickyKeys, High Contrast, 1995), WCAG 2.0 (W3C, 2008; contrast
 //! of at least 7 to 1 for AAA), GNOME's Universal Access (2000s), the
@@ -20,10 +30,27 @@ struct Access {
     focus: bool,
     /// Step 159: every sound also shown on the desk as words.
     captions: bool,
+    /// Step 155: the interface scale in percent.
+    scale: u64,
+    /// Step 156: the reader line.
+    reader: bool,
+    /// Step 157: the text size (1 to 3).
+    text: u64,
+    /// Step 158: the large profile is on.
+    large: bool,
 }
 
 fn parse(text: &str) -> Access {
-    let mut a = Access { pointer: 1, sticky: false, focus: false, captions: false };
+    let mut a = Access {
+        pointer: 1,
+        sticky: false,
+        focus: false,
+        captions: false,
+        scale: 100,
+        reader: false,
+        text: 1,
+        large: false,
+    };
     for w in text.split_whitespace() {
         if let Some(n) = w.strip_prefix("pointer=") {
             a.pointer = n.parse::<u64>().unwrap_or(1).clamp(1, 3);
@@ -33,6 +60,14 @@ fn parse(text: &str) -> Access {
             a.focus = true;
         } else if w.eq_ignore_ascii_case("captions") {
             a.captions = true;
+        } else if let Some(n) = w.strip_prefix("scale=") {
+            a.scale = n.parse::<u64>().unwrap_or(100).clamp(100, 300);
+        } else if w.eq_ignore_ascii_case("reader") {
+            a.reader = true;
+        } else if let Some(n) = w.strip_prefix("text=") {
+            a.text = n.parse::<u64>().unwrap_or(1).clamp(1, 3);
+        } else if w.eq_ignore_ascii_case("large") {
+            a.large = true;
         }
     }
     a
@@ -49,7 +84,23 @@ pub fn apply(text: &str) {
     let a = parse(text);
     let _ = neo_rt::keyboard_layout(crate::KEYBOARD, if a.sticky { neo_rt::STICKY_ON } else { neo_rt::STICKY_OFF });
     neo_rt::tell_desk(neo_rt::ACCESS, a.pointer, a.focus as u64);
+    // Round 8: scale, reader line, text size (steps 155 to 157).
+    if SCALE_NOW.swap(a.scale, core::sync::atomic::Ordering::Relaxed) != a.scale {
+        neo_rt::tell_desk(neo_rt::ACCESS_MORE, 1, a.scale);
+    }
+    neo_rt::tell_desk(neo_rt::ACCESS_MORE, 2, a.reader as u64);
+    neo_rt::tell_desk(neo_rt::ACCESS_MORE, 3, a.text);
+    // The text of Neo DOS's window (the terminal reads ESC # n), only when
+    // it changes, so the serial console sees nothing new otherwise.
+    if TEXT_NOW.swap(a.text, core::sync::atomic::Ordering::Relaxed) != a.text {
+        neo_rt::print!("\x1b#{}", a.text);
+    }
 }
+
+/// The scale the desk was last told (100 at start).
+static SCALE_NOW: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(100);
+/// The text size the terminal was last told (1 at start).
+static TEXT_NOW: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(1);
 
 fn save(a: &Access) {
     let mut line = neo_rt::lang::Txt::new();
@@ -62,6 +113,18 @@ fn save(a: &Access) {
     }
     if a.captions {
         line.push(" captions");
+    }
+    if a.scale != 100 {
+        let _ = core::fmt::Write::write_fmt(&mut line, format_args!(" scale={}", a.scale));
+    }
+    if a.reader {
+        line.push(" reader");
+    }
+    if a.text != 1 {
+        let _ = core::fmt::Write::write_fmt(&mut line, format_args!(" text={}", a.text));
+    }
+    if a.large {
+        line.push(" large");
     }
     setenv(line.as_str());
 }
@@ -118,6 +181,10 @@ pub fn access(arg: &str) {
             tr("Zvuci i na ekranu", "Sounds shown on screen").as_str(),
             on_off(a.captions)
         );
+        println!("  {:<24} {} %   ACCESS SCALE 100..300", tr("Uvećanje", "Scale").as_str(), a.scale);
+        println!("  {:<24} {}   ACCESS READER ON|OFF", tr("Linija čitača", "Reader line").as_str(), on_off(a.reader));
+        println!("  {:<24} {}x   ACCESS TEXT 1|2|3", tr("Veličina teksta", "Text size").as_str(), a.text);
+        println!("  {:<24} {}   ACCESS LARGE ON|OFF", tr("Krupan profil", "Large profile").as_str(), on_off(a.large));
         println!(
             "{}",
             tr(
@@ -220,8 +287,79 @@ pub fn access(arg: &str) {
             tr("Zvuci i na ekranu (obaveštenje na radnom stolu):", "Sounds shown on screen (a note on the desk):"),
             on_off(on)
         );
+    } else if is("scale", "uvecanje") {
+        match value.trim_end_matches('%').parse::<u64>() {
+            Ok(n @ 100..=300) => a.scale = n,
+            _ => {
+                println!("ACCESS SCALE 100..300 ({})", tr("procenat, npr. 150", "percent, for example 150").as_str());
+                return;
+            }
+        }
+        println!(
+            "{} {} % {}",
+            tr("Uvećanje:", "Scale:"),
+            a.scale,
+            tr(
+                "(koliko ekran dozvoljava: sto ostaje bar 800 x 600)",
+                "(as far as the screen allows: the desk stays at least 800 x 600)"
+            )
+        );
+    } else if is("reader", "citac") {
+        let Some(on) = yes(value) else {
+            println!("ACCESS READER ON|OFF");
+            return;
+        };
+        a.reader = on;
+        println!(
+            "{} {}",
+            tr(
+                "Linija čitača (šta je pod pokazivačem, krupno gore):",
+                "Reader line (what is under the pointer, large at the top):"
+            ),
+            on_off(on)
+        );
+    } else if is("text", "tekst") {
+        match value.parse::<u64>() {
+            Ok(n @ 1..=3) => a.text = n,
+            _ => {
+                println!("ACCESS TEXT 1|2|3");
+                return;
+            }
+        }
+        println!("{} {}x", tr("Veličina teksta:", "Text size:"), a.text);
+    } else if is("large", "krupno") {
+        let Some(on) = yes(value) else {
+            println!("ACCESS LARGE ON|OFF");
+            return;
+        };
+        if on && !a.large {
+            // What was before is kept, so OFF can put it back.
+            let mut l = neo_rt::lang::Txt::new();
+            let _ = core::fmt::Write::write_fmt(
+                &mut l,
+                format_args!("save accessbefore {} {} {} {}", a.scale, a.pointer, a.text, a.focus as u8),
+            );
+            setenv(l.as_str());
+            (a.scale, a.pointer, a.text, a.focus, a.large) = (200, 2, 2, true, true);
+        } else if !on && a.large {
+            let before = var_value(b"accessbefore").and_then(|t| core::str::from_utf8(t).ok()).unwrap_or("100 1 1 0");
+            let mut n = before.split_whitespace().map(|v| v.parse::<u64>().unwrap_or(0));
+            a.scale = n.next().unwrap_or(100).clamp(100, 300);
+            a.pointer = n.next().unwrap_or(1).clamp(1, 3);
+            a.text = n.next().unwrap_or(1).clamp(1, 3);
+            a.focus = n.next().unwrap_or(0) == 1;
+            a.large = false;
+        }
+        println!(
+            "{} {}",
+            tr(
+                "Krupan profil (uvećanje, pokazivač 2x, tekst 2x, okvir fokusa):",
+                "Large profile (scale, pointer 2x, text 2x, focus ring):"
+            ),
+            on_off(on)
+        );
     } else {
-        println!("ACCESS [CONTRAST|MOTION|POINTER|STICKY|FOCUS|CAPTIONS <value>|KEYS]");
+        println!("ACCESS [CONTRAST|MOTION|POINTER|STICKY|FOCUS|CAPTIONS|SCALE|READER|TEXT|LARGE <value>|KEYS]");
         return;
     }
     save(&a);

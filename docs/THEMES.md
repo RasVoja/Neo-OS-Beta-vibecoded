@@ -391,6 +391,24 @@ Coded 3 December 2026 (steps 382 to 384): the three backdrops, Roots icons in th
 
 A joking folk look in which everything is in Serbian Cyrillic: Čika Bre in a gunj and šajkača on the Bar, a piglet turning on the spit as the progress bar (or lamb, or gibanica and proja), Dijana in jelek and opanci, three backdrops (Šumadija, Lunch in the yard, Village fair) and the joke dictionary `РЕЧНИК`. Never the default; one click goes back to your language. Waits for step 374 (Serbian Cyrillic font). Full plan: [SRBIJA-THEME.md](SRBIJA-THEME.md). Inspired by: Srbovanje and Vukajlija (ideas only), Vuk's *Srpski rječnik* (1818). Coding steps 590 to 597, about 4 person-months.
 
+## Nine new looks and your own pointer (23 December 2026, steps 304 to 309, 285, 316, 267, 370, 371)
+
+| Look | Word for SETENV | What you see | Inspired by |
+| --- | --- | --- | --- |
+| Ambient | ambient | MorphOS grey-blue, soft titles | MorphOS Ambient (2004) |
+| AmigaOS 4 | os4 | blue titles with a gradient | AmigaOS 4.1 (2008) |
+| Workbench | workbench | grey-blue and orange, woven desk, square windows | AmigaOS 3.1 (1994) |
+| AROS | aros | AROS grey and blue | AROS Wanderer (2000s) |
+| Gold Cabinet | gold | black and gold | Neo Geo MVS cabinets (1990) |
+| GEOS | geos | dotted desk, lined titles, black and white | GEOS (Berkeley Softworks, 1986) |
+| Spectrum | spectrum | cyan border, four stripes on titles, `CLASH` | ZX Spectrum and Spectrum 128 (1982, 1986) |
+| SymbOS | symbos | Windows-like blue titles on a CPC | SymbOS (Amstrad CPC, 2006) |
+| Grey Office 2000 | office2000 | grey with blue gradient titles | Windows 2000 (2000) |
+
+- Easy on top: View › *Choose a look…* shows all 17 looks in two columns, each with a small live picture; Win+L steps through them.
+- Power underneath: `SETENV SAVE look <word>`, `LOOKMENU <n>`, `CLASH`, `ICE STIPPLE ON|OFF`, `POINTER THEME ON|OFF`, `POINTER SHOW|SET|SAVE|RESET`.
+- The pointer wears each look's colours (step 370) and can be drawn by you in View › *Pointer editor* (step 371, Inspired by: the Workbench pointer editor, Amiga, 1985).
+
 ## Demo and video
 
 **Demo now:** [neo-themes.html](html/en/demo/neo-themes.html) shows both looks side by side: the ICE desk with a Neo BASIC window (switch ICE 4, ICE 8 and ICE High Colour; Sleep and Esc work) and the SymbOS desk with Start menu, taskbar and a tile that talks to the desk by messages. It is drawn in the browser as Neo's own artwork, not QL or SymbOS artwork. The video is made when step 267 is coded.

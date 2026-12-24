@@ -103,6 +103,10 @@ Kad sistem **ne može da se pokrene**, obična kopija ne može da radi. Za taj s
 
 Vraćanje sa **pregledom prošlosti** (slika Stola iz kopije pored današnje i običan spisak onoga što će se promeniti), **dve potvrde, od kojih druga imenuje datum**, i automatska **povratna karta**, u fajlu koji svaki sistem može da otvori. Vidi [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md), stavka 24.
 
+## Predstava Vremeplovca, prvi deo (23. decembar 2026, korak 365)
+
+Dok `BACKUP` piše, mali auto prolazi dnom ekrana; pre nego što `RESTORE` počne da piše, mesingana vremenska mašina okreće točak. Uz smanjeno kretanje slika miruje. Obični korisnik: ništa ne radi. Napredni korisnik: oznaka stola 45 (1 auto, 2 mašina) za skripte i druge programe.
+
 ## Koraci kodiranja 361 do 365 (oko 10 čovek-meseci)
 
 | Korak | Šta |

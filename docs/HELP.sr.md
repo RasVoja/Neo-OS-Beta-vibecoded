@@ -130,6 +130,15 @@ Strelicu, okvir ili broj dodaje povrh slike mala skripta iz tekstualnog fajla (`
 
 Repozitorijum već ima beta priručnik (HTML) i demoe u `docs/html/`, i šest PDF dokumenata. Prvi korak je da se oni prebace u gradnju iz jednog izvora, pa da se doda program Pomoć u sistemu kad radna površina postoji.
 
+## Pomoć uči gde ne pomaže (23. decembar 2026, korak 369)
+
+| Ko | Šta |
+| --- | --- |
+| Obični korisnik | Svaka otvorena tema ima dugme *Nije pomoglo · Did not help*; Dijana se zahvaljuje |
+| Napredni korisnik | `HELP NOTHELPED <tema>`, `HELP FEEDBACK` (koje strane nisu pomogle i koliko puta), `HELP REVIEW` (spisak kroz koji prolazi svako izdanje) |
+
+Beleške ostaju u `DH0:helpnotes` na ovom računaru; ništa se ne šalje. Inspirisano: "Was this page helpful?" na sajtovima dokumentacije (Microsoft Docs 2016, MDN 2017).
+
 ## Alat za gradnju
 
 `scripts/build-docs.sh` koristi `pandoc` za HTML i `wkhtmltopdf` za PDF, oba slobodan softver. To je prva verzija i probana je samo na dokumentima iz ovog foldera. `scripts/build-guide.py` gradi objavljeni vodič u `guide/` (HTML za oba jezika sa sadržajem i po jedan PDF za svaki jezik); treba mu samo pandoc, a za PDF wkhtmltopdf ili Chrome bez prozora. Pokreni ga posle svake izmene strane u `docs/`.

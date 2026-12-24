@@ -4037,6 +4037,202 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Tested in QEMU: boot test (page protection self-test, the protection line, LEVEL, LEVEL SET, ZEN TIP, TASKS GROUPS, STARTUP ADD/OFF/LIST, the Minimum profile, CLEAN, GALAKSIJA, PLAN, SAMOUPRAVA, BASIC INSTR and VAL, the motto in VER); with `-cpu max` and 6 GiB: NX, global pages, SMEP, UMIP and four 1 GiB pages. Host tests: neo-basic (text functions with Serbian letters, ON ERROR). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4by.
 - About 1 300 h (497 40, 498 20, 500 50, 501 20, 503 20, 401 90, 402 20, 403 50, 404 30, 408 50, 390 40, 391 50, 840 20, 417 60, 585 80, 273 50, 235 70, 255 70, 259 100, 261 90) plus fixes.
 
+## Neo BASIC numbers and text, second part (18 December 2026, step 261)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 261 | `PRINT_USING "Total: #,###.## din", sum` (also `PRINT USING`): `#` digits, `.` and `,` between `#`s for decimals and thousands, `&` for a whole text, `\` for a plain character; a number too wide fills its field with `*`; more values start the template again, fewer end the line at the first empty field | `user/neo-basic/src/lib.rs` |
+| 261 | `FDEC$(v, field, places)`, `IDEC$` (v in 1/10^places, so cents print as `123.45`), `CDEC$` (IDEC$ with thousands marks), `FEXP$` (`1.23E+04`, rounded half up) | `user/neo-basic/src/lib.rs` |
+| 261 | `TRIM$`, `PAD$(t$, width)` (negative width aligns right, longer text is cut), `HEX("ff")`, `BIN("101")`, `INSTR_CASE` (capitals ignored, Serbian Latin and Cyrillic too) | `user/neo-basic/src/lib.rs` |
+| 261 | `"ana" INSTR ime$` as an operator (SuperBASIC), before comparisons; `DATE` (local seconds since 1970), `DATE$`, `DAY$` in the user's words (`18. decembar 2026.`, `petak`; neo-locale.library) and `TIME$`, each with an optional time; `Host::now` gives the clock (Neo DOS: the wall clock in the TZ zone) | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs` |
+| 261 | Marks by language: `Basic::serbian_numbers` gives `1.234,50`; Neo DOS `BASIC` sets it from the shell's language. The template is written the same in every language | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs` |
+
+- Decided (unattended): templates keep the English marks (`#,###.##`) in every language, so one program prints right everywhere; only the output follows the language. Overflow shows `*` in the whole field (Toolkit II style), not Microsoft's `%` prefix.
+- Not done: `CLOCK`, `ALARM` (need the desk and timers); `DATE$` and `DAY$` are in Latin letters even when Neo DOS speaks Cyrillic; Neo BASIC still has whole numbers only, so `FDEC$` of a number always shows zero decimals (use `IDEC$` for money in cents).
+- Tested: host tests in `user/neo-basic` (`cargo test --target x86_64-unknown-linux-gnu`, 6 tests: PRINT_USING, the FDEC$ family in English and Serbian, TRIM$/PAD$/HEX/BIN/INSTR_CASE, dates and the INSTR operator); `neodos` builds without warnings for x86_64 and AArch64. Boot tests: with the next section.
+- About 90 h.
+
+## Neo BASIC files and channels, first part (18 December 2026, step 260)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 260 | Channels #1 to #7: `OPEN_IN #n, path$` reads, `OPEN_NEW` makes a new file (error if it exists), `OPEN_OVER` makes or empties it, `OPEN` adds to the end; `CLOSE #n` or `CLOSE` for all | `user/neo-basic/src/lib.rs` |
+| 260 | `PRINT #n, ...` (everything PRINT can, into the file), `INPUT #n, A$, B` (one line per variable, numbers through VAL), `EOF(#n)`, `FLEN(#n)`, `DELETE path$` | `user/neo-basic/src/lib.rs` |
+| 260 | Seven new errors that ON ERROR and ERR see: not found (10), already exists, channel not open, bad channel, end of file, not allowed, disk full (16), in English and Serbian | `user/neo-basic/src/lib.rs` |
+| 260 | The carrier gives the files: `Host::file_read`, `file_size`, `file_write`, `file_delete`; Neo DOS answers through its volumes (BOOT:, DH0:, RAM:, USB0: ...) | `user/neodos/src/basic.rs` |
+
+- Fixed on the way: Neo DOS filled in `$name`s on a `BASIC` line too, so `BASIC PRINT A$` and `LEFT$(` lost their `$`; a BASIC line is now left as typed, like FOR's.
+- Decided (unattended): the disk call writes whole files, so Neo DOS adds to a file by reading it first; a channel's file can grow to about 8 KiB for now. `PRINT #` gathers up to 256 bytes before each write.
+- Not done: typed `INPUT` from the keyboard, `FOP_*`, `FTEST`, file facts, direct access (`BGET`, `GET`, `FPOS`), default folders, wildcard care, the copy family, `CHANNELS`, `FSERVE` (B20 to B27).
+- Tested: host tests in `user/neo-basic` (a disk in memory: write, read back line by line until EOF, numbers, OPEN adding, every error, ON ERROR, DELETE); `neodos` builds without warnings for x86_64 and AArch64. Boot tests passed in QEMU without KVM (with steps 261 and 260 together): `test-boot-x86_64.sh` (a new block types PRINT_USING, CDEC$, FEXP$, DAY$, the INSTR operator and a file written to RAM: and read back), `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- `scripts/setup-wsl.sh` now installs `dosfstools` and `gdisk`: `test-usb-x86_64.sh` needs `mkfs.fat` and `sgdisk`.
+- About 70 h.
+
+## Neo BASIC files and channels, second part; typed INPUT (18 December 2026, step 260)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 260 | `FOP_IN`, `FOP_NEW`, `FOP_OVER`, `FOPEN` (adds to the end): open on the first free channel and give its number, or a negative error number (-10 not found, -11 already exists, -13 no free channel...) without stopping the program; `FTEST(path$)` 0 when the file is there | `user/neo-basic/src/lib.rs` |
+| 260 | `FPOS(#n)` (where the next read starts; a written file's end) and `CHANNELS` (number, way, file, position, length; Serbian words too) | `user/neo-basic/src/lib.rs` |
+| 260 | Typed `INPUT ["question";] A$, B`: one line per variable, `?` as in Microsoft BASIC; `Host::read_line`, which Neo DOS answers from the keyboard as ASK does; error 17 *no keyboard* | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs` |
+| 260 | Expressions now reach the `Host` (needed for the FOP functions) | `user/neo-basic/src/lib.rs` |
+
+- Decided (unattended): an `INPUT` with several variables reads one typed line for each (not one line split by commas); the negative numbers the FOP functions give are Neo BASIC's own error numbers, as `ERR` shows them.
+- Not done: file facts (`FTYP`, `FDAT`...), direct access (`BGET`, `BPUT`, `GET`, `PUT`, `TRUNCATE`), default folders, wildcard care, the copy family, `FSERVE` (B21 to B27).
+- Tested: host tests in `user/neo-basic` (9: FOP functions with a full channel table, FTEST, FPOS, CHANNELS in English and Serbian, typed INPUT and its error); boot test (x86_64): a new block types an answer to INPUT and runs FOP_IN, FTEST and CHANNELS on a RAM: file. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 40 h.
+
+## Seconds per start-up line (18 December 2026, step 235)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 235 | The start times each line of DH0:s/user-startup (timer ticks, in milliseconds) and keeps the times in DH0:s/user-startup.times; `STARTUP LIST` shows them as `(0.25 s)` after each line | `user/neodos/src/scripts.rs`, `user/neodos/src/sysmore.rs`, `user/neodos/src/main.rs` |
+
+- Decided (unattended): the times live in a file next to user-startup, written at every start that runs it (nothing is written when DH0: is read only); lines that are off or did not run show no time.
+- Not done: start later, history (the rest of 235); times for S:Startup-Sequence.
+- Tested: boot test (x86_64): a new block adds a line with STARTUP ADD, starts again, and STARTUP LIST shows its seconds. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 20 h.
+
+## Neo BASIC blocks and loops, first part (18 December 2026, step 258)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | Block `IF c THEN` (nothing after THEN) ... `ELSE` ... `END IF` (or `ENDIF`), nested; `IF c THEN a ELSE b` on one line (B8) | `user/neo-basic/src/lib.rs` |
+| 258 | `WHILE`/`WEND`, `REPEAT`/`UNTIL`, `DO [WHILE|UNTIL c]` ... `LOOP [WHILE|UNTIL c]`, `EXIT` (B5) | `user/neo-basic/src/lib.rs` |
+| 258 | Named loops as in SuperBASIC: `REPEAT name` ... `END REPEAT name`, `EXIT name` leaves the named loop from deep inside (B4) | `user/neo-basic/src/lib.rs` |
+| 258 | `SELECT ON x` with clauses `= 1`, `= 2, 5`, `= 3 TO 9`, `= "text"`, `= REMAINDER`, `END SELECT`; a clause's statements may follow on its line or below it (B7) | `user/neo-basic/src/lib.rs` |
+| 258 | Three new errors: block without end (18), EXIT outside a loop (19), loop end without start (20) | `user/neo-basic/src/lib.rs` |
+
+- Decided (unattended): keywords are accepted in full only (`REPEAT`, not `REPeat` shortened to `REP`); shortening is B10, later. `END REPEAT` and `END WHILE` both close a loop; `END` alone still ends the program.
+- Not done: procedures and functions (B1 to B3), `NEXT name` for named loops and FOR epilogues, FOR lists (B6), BEGIN/BEND, slicing, `%` integers, long names, labels (B9 to B13). `EXIT` from a WHILE/REPEAT/DO does not close FOR loops opened inside it.
+- Tested: host tests in `user/neo-basic` (10: nested block IFs, every loop form, named EXIT, SELECT on numbers, ranges and text, the errors); boot test (x86_64): a new block runs WHILE, SELECT ON and IF ... ELSE typed in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 80 h.
+
+## Neo BASIC procedures and functions (18 December 2026, step 258 second part)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | `DEFINE PROCEDURE name(a, b$)` ... `END DEFINE` and `DEFINE FUNCTION`, also `DEF PROC`/`DEF FN` ... `END DEF` and `DEFPROC` ... `ENDPROC`; a procedure is called by its name like a command (`kuca 2, "crvena"`) or with `PROC name(...)`, a function inside expressions (`povrsina(3, 4)`, or `FN povrsina(3, 4)`) (B1) | `user/neo-basic/src/lib.rs` |
+| 258 | Parameters are the procedure's own (they hide the caller's variables of the same name until it returns, as in SuperBASIC); `LOCAL a, b$`; `RETURN` leaves early, a function's `RETURN value` gives its value; GOSUB still works inside (B1, B2) | `user/neo-basic/src/lib.rs` |
+| 258 | Recursion up to 8 calls deep; a RETURN from inside FOR, WHILE, REPEAT, DO or SELECT closes them; END inside a procedure ends the program; definitions met while running are skipped | `user/neo-basic/src/lib.rs` |
+| 258 | Neo DOS keeps the Neo BASIC machine in static memory, not on the 64 KiB program stack, which recursion needs; the built-in functions, PRINT_USING, PRINT # and the file statements run in their own small frames. BASIC inside a BASIC program (`DOS "BASIC ..."`) says Neo BASIC is already running | `user/neodos/src/basic.rs`, `user/neo-basic/src/lib.rs` |
+
+- Found by the boot test: `f(8)` recursion first overflowed Neo DOS's stack (a page fault, Neo DOS stopped); measured frames with objdump: the machine (about 13 KiB) and its copy took 26 KiB of `BASIC`'s frame.
+- Decided (unattended): parameters are passed by value only; by reference and the `PAR...` functions (B3) come later. Variables are still one per first letter, so `x` and `xa` are the same (long names are B12).
+- Not done: by-reference parameters, `PARTYP` and friends (B3); FOR lists (B6); BEGIN/BEND; slicing; `%`; long names; labels.
+- Tested: host tests in `user/neo-basic` (11: procedures by name and PROC, functions with FN, recursion 8 deep, LOCAL, early RETURN, RETURN from SELECT and loops, GOSUB inside, END inside, wrong arguments, too deep); boot test (x86_64): a new block runs `f(8)` recursively (40320) and a procedure with LOCAL. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 90 h.
+
+## Neo BASIC long names (18 December 2026, step 258, B12)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | Variables by their whole name: `ALPHA` and `A` are two variables (before, only the first letter counted); names up to 24 bytes with letters, digits and `_`, Serbian Latin and Cyrillic letters too (`brojač`, `površina_kuće`); capitals do not matter, Serbian ones included (`BROJAČ` is `brojač`); `ime` and `ime$` are two; up to 64 names a program | `user/neo-basic/src/lib.rs` |
+| 258 | Two new errors: name too long (21), too many names (22) | `user/neo-basic/src/lib.rs` |
+| 258 | `Basic::empty()` and `Basic::load()`: a carrier keeps one machine and loads programs into it in place; Neo DOS's machine is now a plain static, so no machine is ever built on the stack | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs` |
+
+- Decided (unattended): a program that relied on `ALPHA` being `A` now sees two variables (SuperBASIC and every later BASIC on this page use whole names). The machine as a static costs Neo DOS about 18 KiB of initialised data (the boot image is 1 890 KiB of its 2 560 KiB limit).
+- Tested: host tests in `user/neo-basic` (12: whole names, Serbian capitals, `ime` and `ime$`, long-named parameters, both errors, a machine loaded again); boot test (x86_64): a new block types Serbian names in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 30 h.
+
+## Neo BASIC slicing and FOR lists (18 December 2026, step 258, B9 and B6)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | Slicing text with `TO` (SuperBASIC, after the ZX81 and Spectrum): `ime$(1 TO 3)`, `ime$(5 TO)`, `ime$(TO 2)`, `ime$(4)`, counted in characters, so Serbian letters are one each; out-of-range parts are cut to the text (B9) | `user/neo-basic/src/lib.rs` |
+| 258 | Slicing on the left of `=`: `ime$(1 TO 3) = "Zemun-"` puts the text in place of the part, and the whole grows or shrinks (B9) | `user/neo-basic/src/lib.rs` |
+| 258 | `FOR i = 1 TO 5, 10, 20 TO 30 STEP 2`: one loop over several ranges and single values (B6) | `user/neo-basic/src/lib.rs` |
+
+- Decided (unattended): a slice on the left may change the text's length (SuperBASIC keeps the length); arrays do not exist yet, so slicing is for text only.
+- Not done: arrays and their slices; `NEXT name` epilogues; by-reference parameters (B3); `%` (B11); labels (B13); short keywords (B10).
+- Tested: host tests in `user/neo-basic` (14: slices of Serbian text, out of range, empty, on the left, errors; FOR lists up and down, nested); boot test (x86_64): a new block types slicing and a FOR list in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 30 h.
+
+## Neo BASIC by-reference parameters, labels, DATA, `%`, BEGIN/BEND and NEXT name (18 December 2026, step 258, B3, B4, B8, B11, B13)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | Parameters by reference (SuperBASIC): an argument that is only a variable's name gets the parameter's last value back when the call ends; `(x)` in brackets, numbers and expressions go by value. Procedures and functions alike; `name(a)` with the bracket right after the name is the bracketed call, `name (a)` passes `(a)` (B3) | `user/neo-basic/src/lib.rs` |
+| 258 | Labels: a line may start with `@name`; `GOTO`, `GO TO`, `GOSUB`, `GO SUB`, `THEN`, `ON ERROR GOTO`, `RESUME` and `RESTORE` take `@name` or a number (B13) | `user/neo-basic/src/lib.rs` |
+| 258 | `DATA`, `READ a, b$`, `RESTORE [line or @label]`; quoted items may hold commas; numbers are read as `VAL` reads them; error 23 "out of DATA" (B13) | `user/neo-basic/src/lib.rs` |
+| 258 | `count%` is a variable name of its own; a leading `%` before a number is accepted (B11) | `user/neo-basic/src/lib.rs` |
+| 258 | `IF c THEN BEGIN` ... `BEND` as a second spelling of a block `IF` ... `END IF`, with `ELSE` inside (B8) | `user/neo-basic/src/lib.rs` |
+| 258 | `NEXT name` starts the named `REPEAT` loop's next turn from however deep inside it; a `FOR` met again for the same variable drops the old one, so loops left with `GOTO` do not fill the stack (B4) | `user/neo-basic/src/lib.rs` |
+
+- Decided (unattended): every Neo BASIC number is whole, so `%` only names a variable; a built-in such as `ERL` passed bare is not written back. `PARTYP`, `PARUSE`, `PARNAM$`, `PARSTR$` are not done.
+- Not done: arrays (so no `READ` into arrays), FOR epilogues after `NEXT` (B4), short keywords (B10), `PAR...` functions.
+- Tested: host tests in `user/neo-basic` (20: NEXT name from inside a FOR, FOR left by GOTO 50 times; by reference with numbers, text, functions and a built-in; labels with GOTO, GO SUB, THEN, ON ERROR and a missing label; DATA with quotes, labels and RESTORE; `%`; BEGIN/BEND with ELSE); boot test (x86_64): a new block types a by-reference call and DATA/READ in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 30 h.
+
+## Neo BASIC arrays, PAR functions, FOR epilogues, BGET/BPUT/TRUNCATE (18 December 2026, steps 258 and 260, B3, B4, B9, B22)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | Arrays: `DIM a(10), m(3, 4), g$(5)`, counted from 0 to the size given; one or two sizes; numbers and texts; elements on both sides of `=` and in `READ`; a number array used without `DIM` has 0 to 10 (Microsoft BASIC); errors 24 "out of range" and 25 "out of memory" (room for 2 048 numbers and 128 texts in 16 arrays) (B9) | `user/neo-basic/src/lib.rs` |
+| 258 | `PARTYP`, `PARUSE`, `PARNAM$`, `PARSTR$` (Toolkit II) about a procedure's parameter, by its name or place (B3) | `user/neo-basic/src/lib.rs` |
+| 258 | `END FOR v` closes a FOR like `NEXT`; lines between the last `NEXT v` and `END FOR v` run only when the loop ends normally (SuperBASIC epilogue); `EXIT v` leaves a FOR past its `END FOR` (B4) | `user/neo-basic/src/lib.rs` |
+| 260 | `BGET #n[\pos], a, b$` one byte per variable; `BPUT #n, 72, "ej"` bytes to the file's end; `TRUNCATE #n[\pos]` (B22) | `user/neo-basic/src/lib.rs` |
+
+- Decided (unattended): every size of a text array is a count of texts (Microsoft BASIC); SuperBASIC's last size, the text length, is not used, since every Neo text holds up to 80 bytes. `PARUSE` is 1 for a variable passed by reference and 0 for a value. `BPUT` writes only at the end of a file and `TRUNCATE` copies the kept part out and back, because the disk writes whole files. `GET`/`PUT` (QL internal format), `FTYP`, `FDAT` are not done: Neo files have no type or data space.
+- Fixed on the way: the boot test's recursion `f(8)` overflowed Neo DOS's 64 KiB stack again; arguments and by-reference values now live in the machine (`argv`, `back`), not on the stack (`call` frame 1 352 to 584 bytes).
+- Not done: whole arrays as parameters, `DIMN`, array slices, short keywords (B10).
+- Tested: host tests in `user/neo-basic` (24: arrays of numbers and texts, READ into elements, every error; PAR functions; epilogue found and not found, END FOR, EXIT without END FOR; BGET, BPUT, TRUNCATE over 256 bytes, errors); boot test (x86_64): a new block types an array, END FOR, BPUT and BGET in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 30 h.
+
+## Neo BASIC errors, the rest of step 259 (18 December 2026, B14 to B18)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 259 | `WHEN ERRor` ... `END WHEN` (SuperBASIC): the lines inside run when an error happens below; reaching `END WHEN` stops the program with the error at its own line; `WHEN ERROR GOTO` still works (B14) | `user/neo-basic/src/lib.rs` |
+| 259 | `ERNUM`, `ERLIN`, `REPORT` (the error in words, Serbian when Neo DOS speaks Serbian), `RETRY [line or @label]` (the failing statement again), `CONTINUE [line or @label]` (on after it) (B15) | `user/neo-basic/src/lib.rs` |
+| 259 | `ERR_NF`, `ERR_EX`, `ERR_EF`, `ERR_DF`, `ERR_NO`, `ERR_BP`, `ERR_OR`, `ERR_OM`, `ERR_XP`, `ERR_OV`, `ERR_RO`, `ERR_BL`: -1 when the last error was of that kind (B16) | `user/neo-basic/src/lib.rs` |
+| 259 | `TRAP line or @label`, `TRAP` alone off (Commodore BASIC 7.0); `ON ERROR GO TO` with a space (B17) | `user/neo-basic/src/lib.rs` |
+| 259 | `HELP` right after a BASIC error in Neo DOS: the line with the failing statement marked `^^^`, what went wrong in plain words with what to try, Dijana's tip; the error line says "HELP tells more". Shown once, then HELP lists commands again (B18) | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs`, `user/neodos/src/main.rs` |
+
+- Decided (unattended): `REPORT` writes to the screen only (no `#channel`); only twelve `ERR_xx` have a Neo error to stand for (no `ERR_NC`, `ERR_IU`, `ERR_BN`...).
+- Tested: host tests in `user/neo-basic` (25: WHEN block with CONTINUE, RETRY after a fix, END WHEN stopping at the right line, TRAP and REPORT, ON ERROR GO TO, HELP's marked statement); boot test (x86_64): a new block types an error, HELP and a WHEN ERROR line. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 25 h.
+
+## Neo BASIC file care, the rest of step 260 (18 December 2026, B19 to B27)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 260 | `OPEN_DIR #n, folder$` and `FOP_DIR(folder$)`: `INPUT #n` gives the names in the folder one by one, `EOF(#n)` after the last (B19, B20) | `user/neo-basic/src/files.rs` |
+| 260 | `FNAME$`, `FTYP` (0 a file, 255 a folder), `FUPDT` (when written, from the disk), `FDAT`, `FXTRA`, `FBKDT` (0), of a channel or a name (B21) | `user/neo-basic/src/files.rs` |
+| 260 | `PUT #n, 7, "ime"` and `GET #n[\pos], a, b$`: numbers as 8 bytes, texts as a 2-byte length and the bytes (QL style); `FLUSH` (B22) | `user/neo-basic/src/files.rs` |
+| 260 | `DATA_USE`, `PROG_USE`, `DEST_USE`, `DLIST`, `DDOWN`, `DUP`, `DNEXT`: default folders; names without a volume go to the DATA_USE folder (B23) | `user/neo-basic/src/files.rs` |
+| 260 | `WDIR`, `WSTAT`, `WCOPY`, `WDEL`, `WREN` with `*`, `?` and `#?`; the last three ask for each file "Yes, No, All, Quit" (Serbian "Da, Ne, Sve, Kraj") (B24) | `user/neo-basic/src/files.rs` |
+| 260 | `COPY a TO b` (error if b is there), `COPY_O`, `COPY_N`, `COPY_H`, `RENAME`; `COPY a` alone copies into the DEST_USE folder; `SPL`/`SPLF` print with Neo DOS `PRINT` (B25) | `user/neo-basic/src/files.rs` |
+| 260 | `NFS_USE "pi", "RAM:share/"`: a short name for a place; `FSERVE` says the Neo network disk is not there yet (step 243) (B27) | `user/neo-basic/src/files.rs` |
+| 260 | Neo DOS gives Neo BASIC the volume's file list and file times (`Host::file_list`, `Host::file_time`) | `user/neodos/src/basic.rs` |
+
+- Decided (unattended): Neo files have no QL header, so `COPY_N` and `COPY_H` copy as `COPY`; `GET`/`PUT` use Neo's own byte layout (8-byte whole numbers), not the QL floating point; with no keyboard the asking W... commands stop with "no keyboard" rather than act on every file; a wildcard command takes at most 32 files; the default folders stay between programs, as in Toolkit II; `RENAME` copies and deletes (the disk has no rename call for Neo BASIC); `FSERVE` waits for step 243.
+- Tested: host tests in `user/neo-basic` (26: default folders, the copy family, file facts, a folder's channel, GET/PUT, WDEL/WCOPY/WREN with answers, no keyboard, NFS_USE, SPL, patterns); boot test (x86_64): a new block types DATA_USE, COPY, WDIR, OPEN_DIR, FTYP and WDEL with an answer in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 30 h.
+
+## Neo BASIC short keywords, the last of step 258 (18 December 2026, B10)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | SuperBASIC's short keywords: `def`/`DEFine`, `proc`/`PROCedure`, `func`/`FUNCtion`, `loc`/`LOCal`, `rep`/`REPeat`, `sel`/`SELect`, `ret`/`RETurn`, any length from the capitals up; a name that only starts like one (`rep1`, `loc$`) stays a name (B10) | `user/neo-basic/src/lib.rs` |
+| 258 | `show_keywords` and Neo DOS `BASIC LIST <file>`: the program with keywords written out and the letters you may type in capitals (`def proc` shows as `DEFine PROCedure`), texts and remarks as typed (B10) | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs` |
+
+- Decided (unattended): only seven keywords have short forms (those SuperBASIC shows with lower-case tails); the shortest form is three letters (four for PROCedure and FUNCtion) so that common names stay free. Serbian keywords (`DEFiniši PROCeduru`) wait for the Serbian language pack of Neo BASIC.
+- Tested: host tests in `user/neo-basic` (27: a program in short words, names that only start like keywords, three listings); boot test (x86_64): a new block writes a program in short words, lists it and runs a short-word procedure in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 10 h.
+
+## Neo BASIC steps 258 to 261: what is left (23 December 2026)
+
+Merged in one branch from the twelve patches of 18 December (`git am`, in order, on `bcddefd`): steps 258 (all of B1 to B13), 259 (all of B14 to B18), 260 (except `FSERVE`) and 261 (except `CLOCK` and `ALARM`), plus step 235 for seconds per start-up line.
+
+- Done and removed from the open roadmap: 258 and 259 in full; 260 files, channels, folders, wildcards, copy family, `GET`/`PUT`; 261 text and number functions, `PRINT_USING`, date words; 235 seconds per line.
+- Still open: `FSERVE` (waits for the Neo network disk, step 243); `CLOCK` and `ALARM` (wait for the desk's timers); 262 (programs as tasks), 263 (matrices), 264 (pictures and sound), 265 (editor), 266 (freeze key), 268 (demo), 269 (SymbOS ideas); 235 start later and history.
+- Merged with round 6 (PR #278, 23 December 2026): round 6 had its own smaller Neo BASIC for 258, 260 and 235. This branch's interpreter stays; from round 6 it takes `BEEP ms[, hz]` (264), `MAT PRINT` and `MAT a = x` (263, first part; two sizes too), `BASIC RENUM` (265), and round 6's own tests (procedures, named loops, channels, BEEP, RENUM, MAT), now 31 host tests. Round 6's channel calls in `Host` (`open`, `write`, `read_line(ch)`, `close`) are dropped: channels live in the interpreter over `Host::file_*`. Step 235 keeps both: seconds per line (this branch) and time per start script (round 6). The hours of 258, 260 and 235 are counted in both sections; the owner may take round 6's 258 80, 260 70 and 235 20 h off.
+- Also fixed: the kernel's "Boot time: the desk and Neo DOS start" line is printed just before Neo DOS starts; printed after, it could land inside the `BOOT:>` prompt on another processor and break the boot test's USB typing check.
+- The size estimate for the 258 to 269 group (19 pm) is not yet reduced; it needs a re-estimate by the owner.
+- Tested: 31 host tests in `user/neo-basic` pass (`cargo test --target x86_64-unknown-linux-gnu`). Boot tests were run in the patch session (QEMU without KVM): `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+
+
 ## Round 6 of 18 December 2026: USB sound, testing with notes, screen pictures by key, Dijana's welcome and log off, calendar, energy, Neo BASIC (20 steps)
 
 | Step | What | Where |
@@ -4066,6 +4262,39 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: USB sound recording and the volume mixer, UAC 2 tested only by code; the welcome as a real login with profiles (1.1); `SELect ON`, `LOCal`, functions with parameters, `PRINT_USING`; the Meter's energy page and the Eco profile; Hunspell dictionaries; the Sheet view as a window; the Paper look.
 - Tested in QEMU: boot test (redirection, pipes, CLIPS, CD0:, USB sound into a WAV file, TESTER GO with notes and TXT, Win+Shift+P to a BMP, GRAB TO and BMP, welcome and LOGOFF, CALENDAR, ENERGY without a counter, OFFLINE, SPELL FIX, SHEET, BASIC arrays, channels and RENUM). Host tests: neo-basic (procedures, loops, arrays, channels, BEEP, RENUM). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bz.
 - About 1 280 h (689 260, 691 50, 898 70, 899 40, 900 30, 274 90, 218 50, 215 60, 578 70, 579 60, 577 40, 759 50, 761 90, 258 80, 263 40, 260 70, 264 20, 265 40, 503 10, 235 20, menus and docs 40).
+## Round 8 of 23 December 2026: nine new looks, the look chooser, your own pointer, larger screen and text, the reader line, the Time Traveller's car, Help feedback, Quill export (20 steps)
+
+Each step has an easy entry (end user) and a power layer underneath (power user).
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 304 | Ambient look: MorphOS grey-blue, soft titles | View › Choose a look › Ambient, or Win+L | `SETENV SAVE look ambient`, `LOOKMENU 9` |
+| 305 | AmigaOS 4 and AROS looks: blue gradient titles (AmigaOS 4), AROS grey and blue | pick it in the chooser | `SETENV SAVE look os4` / `aros`; `neo-look.library` LOOKS 9 and 11 |
+| 306 | Workbench look: grey-blue with orange, woven desk, square windows | pick it in the chooser | `look workbench`; the weave is wall pattern 3 of the palette |
+| 307 | Gold Cabinet look: black and gold, arcade cabinet colours | pick it in the chooser | `look gold`; the pointer turns gold (370) |
+| 308 | Spectrum look: cyan border, four stripes on titles, `CLASH` with loading stripes and attribute clash | pick Spectrum, type `CLASH` | border width and the 300-tick clash in the palette; desk tag 41 `LOOK_FX` |
+| 309 | GEOS look (dotted desk, lined titles) and SymbOS; the chooser in two columns with a live small preview of each look | View › Choose a look shows every look as a picture | `LOOKMENU 1..17`, `SETENV SAVE look geos|symbos` |
+| 285 | AmigaOS 4 colours for the ICE family's gradients (title2 in the palette) | nothing to do: it is the look | `Palette.title2` for any look |
+| 316 | Grey Office 2000 look | pick it in the chooser | `look office2000` |
+| 267 | ICE stipple desk (Q3), green ICE pointer (Q9) | `ICE STIPPLE ON` | `ENVARC:icestipple`; desk tag 41 a0 2 |
+| 370 | The pointer in the look's colours, always with a visible edge | nothing to do: on by default | `POINTER THEME OFF` (`ENVARC:pointertheme`), desk tag 43 |
+| 371 | Pointer editor: 12 x 19 grid, previews 1x, 2x, 3x, Save, Arrow | View › Pointer editor, click cells, Save | `POINTER SHOW|SET <row> <cells>|SAVE [code]|RESET`, `DH0:pointer` (base64 rows), desk tag 42 |
+| 155 | The whole desk larger, 100 to 300 %, as far as the screen allows (desk stays at least 800 x 600) | Neo › Accessibility, `ACCESS SCALE 150` | `ENVARC:access` scale=; the compositor draws each desk pixel larger (nearest pixel); desk tag 44 a0 1 |
+| 156 | The reader line: names what is under the pointer (menu, window, button, Bar item, clock, Dijana) | `ACCESS READER ON` | desk tag 44 a0 2; the words come from the desk's own map, ready for Orca later |
+| 157 | Larger text in Neo DOS and the reader line, apart from the scale | `ACCESS TEXT 2` | terminal `ESC # 1|2|3`; desk tag 44 a0 3 |
+| 158 | The large profile: scale, text and pointer large in one switch | `ACCESS LARGE ON` | OFF restores the settings saved in `ENVARC:accessbefore` |
+| 365 | The Time Traveller show: the car drives while BACKUP writes, the brass machine before RESTORE | just run BACKUP | desk tag 45; still (no motion) with reduced motion |
+| 369 | Help learns where it falls short: *Did not help* button, `HELP FEEDBACK`, `HELP REVIEW` | click *Did not help* in an open topic | `HELP NOTHELPED <topic>`, `DH0:helpnotes` (nothing is sent), desk tag 46 |
+| 194 | Quill: three modes (text, Markdown, HTML), `QUILL NEW`, `QUILL MODE` | View › Quill, `QUILL NEW note.md` | `QUILL MODE <file> TEXT|MARKDOWN|HTML` (a new file beside the old one) |
+| 195 | Quill Markdown view: headings, lists, bold, links in words | `QUILL VIEW note.md` | the same parser feeds the exports |
+| 197 | Quill export: HTML, EPUB 3, PDF (A4, Helvetica, page numbers) | `QUILL EXPORT note.md PDF` | `… EPUB|HTML TO <out>`; EPUB through `neo-zip.library` |
+
+- Where: `user/neo-look/src/lib.rs` (17 looks), `user/display/src/main.rs` (palettes, wall patterns, the chooser, pointer colours and editor, scale, reader line, Time Traveller strip, *Did not help*), `user/terminal/src/main.rs` (text size), `user/neodos/src/{looks,pointer,access,timetrip,helpfb,quill}.rs`, `user/neo-rt/src/lib.rs` (desk tags 41 to 46).
+- Fixed on the way: Quill's Markdown inline parser stepped bytes and broke on Serbian letters (now by characters); a help line mixed Serbian and English.
+- Not done: 196 (WebKit view, waits for the browser engine); the Quill window (Neo Kit 617 to 619); Orca and AT-SPI2 speech; 316's access letters and Tab order; Gold Cabinet gamepad moves and coin sounds; the Spectrum font and 128 menu; the GEOS page view; SymbOS's Start button; ICE Q6 to Q8, Q10, Q11; the boot screen for the new looks (it shows Neo Silver); the scale is limited by the screen (1920 x 1080 up to 180 %).
+- Tested in QEMU: boot test; screenshots of Spectrum (border, striped titles), Workbench with text size 2, ICE with stipple and the green pointer; serial: QUILL NEW, VIEW, EXPORT PDF, EPUB, HTML, MODE; HELP NOTHELPED, FEEDBACK, REVIEW; POINTER, POINTER SET; ICE STIPPLE ON; ACCESS. Scale above 100 % needs a screen larger than 800 x 600, so it waits for the real PC. Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4cc.
+- About 1 300 h (304 50, 305 60, 306 50, 307 40, 308 90, 309 110 with the chooser, 285 20, 316 30, 267 50, 370 50, 371 110, 155 120, 156 90, 157 50, 158 30, 365 70, 369 60, 194 60, 195 50, 197 140, menus and docs 40).
+
 ## Plan for version 1.3 and reserved steps (23 December 2026, steps 924 to 949 and 960 to 971, docs only)
 
 The owner asked: *"Prepare plan for 1.3 (reserve steps)."* The highest step used on main or in an open pull request was 923 (PR #276), so 1.3 starts at 924.
