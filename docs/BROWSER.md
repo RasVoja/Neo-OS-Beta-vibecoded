@@ -124,3 +124,17 @@ An optional mode per tab (View › *Retro view*, Neo DOS `VOYAGER RETRO <address
 ### Code (17 December 2026, first part of step 876)
 
 Neo DOS `VOYAGER` (SR `PUTNIK`) and Help › *About Voyager (Putnik)*: the platinum ball (a checked sphere, lit from the upper left, sixteen turns; `VOYAGER BALL` shows four) and *About Voyager* with the name's origin, *In memory of Oliver Wagner. With thanks to David Gerber.* and the two source links, used only for ideas. The ball in the toolbar while a page loads comes with the Browser itself (steps 251 to 257, 700 to 707). `user/neodos/src/voyager.rs`.
+
+## 7. Import from other browsers (steps 1114 to 1117, 23 December 2026)
+
+| From | What comes in | Step | Version |
+| --- | --- | --- | --- |
+| Any browser (export file) | bookmarks from HTML, passwords from CSV into Keyring | 1114 | 1.0 |
+| Firefox | bookmarks, history; passwords with the primary password | 1115 | 1.0 |
+| Chrome, Vivaldi, Edge, Brave | bookmarks, history, Speed Dial; passwords through CSV (Windows locks them) | 1115 | 1.0 |
+| Safari | bookmarks, history, Reading List; passwords through CSV | 1116 | 1.1 |
+| IBrowse, Amiga Voyager, AWeb, MorphOS Wayfarer, Odyssey, OWB | bookmarks (hotlist), history where kept | 1117 | 1.1 |
+
+Where: Voyager › File › *Import…*; Neo DOS `BROWSER IMPORT` (SR `PUTNIK UVEZI`); the same in Neo BASIC. Everything stays on the computer; the import shows what comes in before it starts. Old encodings (Latin-2, Windows-1250 and 1251, ISO 8859-1) become UTF-8, so Serbian Cyrillic and Latin names stay right.
+
+Inspired by: Netscape bookmark file (Netscape, 1995), Firefox Import Data (Mozilla, 2004), Windows Easy Transfer (Microsoft, 2007), Apple Migration Assistant (2003), IBrowse (Amiga, 1997).

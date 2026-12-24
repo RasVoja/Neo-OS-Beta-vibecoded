@@ -96,7 +96,7 @@ Vlasnik je tražio (24. decembra 2026): *„Na kraju 1.0 dodaj punu podršku za 
 
 Zašto italijanski: Italija ima jednu od najjačih Amiga i retro scena u Evropi, a i sam AmigaOS je imao italijanski katalog (*Cassetto* za fioku, *Cestino* za kantu), pa Neo zadržava te reči. Srpski ugao: jugoslovenski *šoping u Trstu* 1970-ih i 1980-ih, kad su farmerke, kafa i kućni računari dolazili preko italijanske granice; italijanska televizija (RAI) koja se gledala duž jadranske obale.
 
-Otvorena pitanja za vlasnika:
+Pitanja, vlasnik odgovorio 24. decembra 2026 (*„Da, sve”*): usvojena sva tri predloga; P2 je postalo koraci 1321 do 1323.
 
 | # | Pitanje | Predlog |
 | --- | --- | --- |

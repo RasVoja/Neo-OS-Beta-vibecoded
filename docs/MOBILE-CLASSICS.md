@@ -96,7 +96,7 @@ The owner asked (24 December 2026): *"At end steps of 1.0 add full Italian suppo
 
 Why Italian fits: Italy has one of the strongest Amiga and retro scenes in Europe, and AmigaOS itself shipped an Italian catalog (*Cassetto* for Drawer, *Cestino* for Trashcan), so Neo keeps those words. Serbian angle: the Yugoslav *shopping in Trieste* (Trst) of the 1970s and 1980s, when jeans, coffee and home computers came over the Italian border; Italian TV (RAI) watched along the Adriatic coast.
 
-Open questions for the owner:
+Questions, answered by the owner on 24 December 2026 (*"Yes all"*): all three proposals adopted; Q2 became steps 1321 to 1323.
 
 | # | Question | Proposal |
 | --- | --- | --- |
