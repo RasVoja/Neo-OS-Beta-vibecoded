@@ -16,6 +16,7 @@ pub mod font;
 pub mod gadgets;
 pub mod icons;
 pub mod kit;
+pub mod residents;
 pub mod theme;
 pub mod thumb;
 

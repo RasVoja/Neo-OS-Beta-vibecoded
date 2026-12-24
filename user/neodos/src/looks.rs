@@ -87,6 +87,18 @@ pub fn apply_env(name: &str, text: &str) {
         n if n.eq_ignore_ascii_case("nightcat") => (6, t.eq_ignore_ascii_case("purple") as u64),
         n if n.eq_ignore_ascii_case("gemdrop") => (7, on as u64),
         n if n.eq_ignore_ascii_case("gramskin") => (8, skin_number(t).unwrap_or(0)),
+        n if n.eq_ignore_ascii_case("resident") => {
+            neo_rt::tell_desk(neo_rt::RESIDENT, resident_number(t).unwrap_or(0), 0);
+            return;
+        }
+        n if n.eq_ignore_ascii_case("anim") => {
+            match t {
+                w if w.eq_ignore_ascii_case("off") => neo_rt::tell_desk(neo_rt::ANIM, 0, 0),
+                w if w.eq_ignore_ascii_case("on") => neo_rt::tell_desk(neo_rt::ANIM, 1, 0),
+                w => neo_rt::tell_desk(neo_rt::ANIM, 2, scene_number(w).unwrap_or(0)),
+            };
+            return;
+        }
         _ => return,
     };
     neo_rt::tell_desk(neo_rt::LOOK_FX, fx, value);
@@ -350,4 +362,88 @@ impl core::fmt::Write for Bytes<'_> {
         self.n += take;
         Ok(())
     }
+}
+
+// ---------------------------------------------------------- round 10
+
+/// The residents (steps 620 to 623): the word, SR and EN names.
+const RESIDENTS: [(&str, &str, &str, &str); 5] = [
+    ("dijana", "dijana", "Dijana", "Dijana"),
+    ("piglet", "mangulica", "Mangulica (prase)", "Mangalica piglet"),
+    ("cat", "macka", "Mačka", "Cat"),
+    ("chimp", "simpanza", "Šimpanza", "Chimpanzee"),
+    ("none", "nijedan", "Bez stanara (logo NB)", "None (the NB logo)"),
+];
+fn resident_number(w: &str) -> Option<u64> {
+    RESIDENTS.iter().position(|r| r.0.eq_ignore_ascii_case(w) || r.1.eq_ignore_ascii_case(w)).map(|i| i as u64)
+}
+
+/// RESIDENT [<name>|NEXT] (SR STANAR, steps 620 to 624): who lives on the
+/// Bar; the logo follows. Kept in ENVARC:resident.
+pub fn resident(arg: &str) {
+    let a = arg.trim();
+    let now = resident_number(now_text(b"resident")).unwrap_or(0);
+    let pick = if a.eq_ignore_ascii_case("next") || a.eq_ignore_ascii_case("sledeci") {
+        Some((now + 1) % RESIDENTS.len() as u64)
+    } else {
+        resident_number(a)
+    };
+    let Some(n) = pick else {
+        println!("{}", tr("Stanari na Traci:", "Residents on the Bar:"));
+        for (k, (w, sr_w, sr, en)) in RESIDENTS.iter().enumerate() {
+            println!("  {} {:<7} {:<10} {}", if k as u64 == now { '*' } else { ' ' }, w, sr_w, tr(sr, en));
+        }
+        println!("RESIDENT <{}>|NEXT", tr("ime", "name"));
+        return;
+    };
+    let r = RESIDENTS[n as usize];
+    keep("resident", r.0);
+    println!("{} {}", tr("Stanar:", "Resident:"), tr(r.2, r.3));
+}
+
+/// The scenes of the animated corner (steps 600 to 608).
+const SCENES: [(&str, &str, &str); 9] = [
+    ("look", "Scena izgleda", "The look's own scene"),
+    ("yugo", "Jugonostalgija: Fića, zbor, Galaksija", "Yugonostalgia: the car, the council, Galaksija"),
+    ("spit", "Prase na ražnju i kolo", "The piglet on the spit and the Kolo"),
+    ("roots", "Ploča na 33 i 45, zvučnik", "The record at 33 and 45, the speaker"),
+    ("brass", "Zupčanici i para", "Cogs and steam"),
+    ("retro", "Skenlinije i strane zina", "Scanlines and zine pages"),
+    ("ball", "Platinasta kugla", "The Platinum Ball"),
+    ("ql", "QL boje i Microdrive", "QL colours and the Microdrive"),
+    ("other", "Scena za ostale izglede", "The scene of the other looks"),
+];
+fn scene_number(w: &str) -> Option<u64> {
+    SCENES.iter().position(|s| s.0.eq_ignore_ascii_case(w)).map(|i| i as u64)
+}
+
+/// ANIM [ON|OFF|<scene>] (SR ANIMACIJA, steps 600 to 608): the look's
+/// animated corner on the desk. It moves with the effects: ten pictures a
+/// second with Full, two with Calm, still with Off or reduced motion.
+pub fn anim(arg: &str) {
+    let a = arg.trim();
+    let ok = a.eq_ignore_ascii_case("on") || a.eq_ignore_ascii_case("off") || scene_number(a).is_some();
+    if !ok {
+        let now = now_text(b"anim");
+        println!("{} {}", tr("Animacija izgleda:", "The look's animation:"), if now.is_empty() { "on" } else { now });
+        for (w, sr, en) in SCENES.iter() {
+            println!("  {:<6} {}", w, tr(sr, en));
+        }
+        println!("ANIM ON|OFF|<{}>", tr("scena", "scene"));
+        return;
+    }
+    let mut word = [0u8; 8];
+    let n = a.len().min(8);
+    word[..n].copy_from_slice(&a.as_bytes()[..n]);
+    word[..n].make_ascii_lowercase();
+    keep("anim", core::str::from_utf8(&word[..n]).unwrap_or("on"));
+    println!(
+        "{}",
+        match a {
+            w if w.eq_ignore_ascii_case("off") => tr("Animacija isključena.", "Animation off."),
+            w if w.eq_ignore_ascii_case("on") =>
+                tr("Animacija uključena: ugao ispod Merača.", "Animation on: the corner under the Meter."),
+            _ => tr("Scena izabrana.", "Scene picked."),
+        }
+    );
 }

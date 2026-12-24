@@ -49,6 +49,7 @@ use neo_gfx::dijana;
 use neo_gfx::kit;
 use neo_rt::{Error, Handle};
 
+mod anim;
 mod caretaker;
 mod effects;
 mod lang;
@@ -2271,6 +2272,8 @@ fn draw(s: &Screen) {
 
     // The Gramophone tile (step 383), when it is shown.
     roots::draw(s);
+    // The look's animated corner (steps 600 to 608).
+    anim::draw(s);
 }
 
 /// The Calculator tile (Kalkulator), on the right under the Meter (bottom
@@ -3564,6 +3567,9 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             // Round 9: Theme Central (439) and the time machine (440).
             MAct::Dos("theme central", ("Centrala tema", "Theme Central")),
             MAct::Dos("era", ("Vremeplov izgleda", "Time machine of looks")),
+            // Round 10: the resident (620) and the look's animation (600).
+            MAct::Dos("resident next", ("Stanar (sledeći)", "Resident (next)")),
+            MAct::Dos("anim", ("Animacija izgleda", "The look's animation")),
             MAct::Dos("clash", ("Spectrum › CLASH", "Spectrum › CLASH")),
             MAct::Dos("ice stipple on", ("ICE › Šara na stolu", "ICE › Desk stipple")),
             MAct::Dos("quill", ("Pero (tekst, Markdown, izvoz)", "Quill (text, Markdown, export)")),
@@ -4024,7 +4030,7 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     if MENU_OPEN.load(Ordering::Relaxed) {
         s.rect(1, desk_h() - 38, 66, 36, pal().window);
     }
-    s.sprite(4, desk_h() - 31, &dijana::HEAD, dijana::HEAD_W, &dijana::PALETTE, 1);
+    resident_head(s, (4, desk_h() - 31));
     roots::head_over(s, (4, desk_h() - 31));
     s.text(36, desk_h() - 28, lang::pick_one("Neo", "Neo").as_str(), 1, pal().ink);
     s.rect(70, desk_h() - 32, 1, 24, pal().line);
@@ -5854,7 +5860,9 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
         // the kernel, as the kernel tells them (the same lines as VER).
         frame(s, (x, y), (w, wh), "O sistemu · About");
         s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
-        s.sprite(x + 20, y + 52, &dijana::FRAMES[0], dijana::W, &dijana::PALETTE, 1);
+        if let Some((f, palette)) = resident_frame(0) {
+            s.sprite(x + 20, y + 52, f, dijana::W, palette, 1);
+        }
         s.text(x + 96, y + 50, "Neo Boing", 2, pal().accent);
         s.text(x + 96, y + 78, "Platinum OS Lite", 2, pal().accent);
         let mut buf = [0u8; 256];
@@ -5904,7 +5912,9 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
     frame(s, (x, y), (w, wh), "Dobrodošli · Welcome");
     s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
     // The logo: Dijana, then the name.
-    s.sprite(x + 20, y + 52, &dijana::FRAMES[0], dijana::W, &dijana::PALETTE, 1);
+    if let Some((f, palette)) = resident_frame(0) {
+        s.sprite(x + 20, y + 52, f, dijana::W, palette, 1);
+    }
     s.text(x + 96, y + 50, "Neo Boing", 2, pal().accent);
     s.text(x + 96, y + 78, "Platinum OS Lite", 2, pal().accent);
     // Step 899 (the owner, 18.12.2026): Dijana says hello and how to
@@ -6001,6 +6011,43 @@ enum Mood {
 }
 
 /// The first resident: which animation, which frame, and what she says.
+/// The resident on the Bar (steps 620 to 623): 0 Dijana, 1 the Mangalica
+/// piglet, 2 the Cat, 3 the Chimpanzee, 4 none. Kept by Neo DOS in
+/// `ENVARC:resident` (`RESIDENT <name>`, View › Resident).
+/// Inspired by: Neko (Mac, 1989), the Office Assistants (1997), without
+/// their ads or data: ours only live on the desk.
+static RESIDENT: AtomicU64 = AtomicU64::new(0);
+/// A frame of the resident now: its pixels and colours; None with no
+/// resident.
+fn resident_frame(frame: usize) -> Option<(&'static [u8], &'static [u32])> {
+    use neo_gfx::residents;
+    let r = match RESIDENT.load(Ordering::Relaxed) {
+        0 => return Some((&dijana::FRAMES[frame][..], &dijana::PALETTE[..])),
+        1 => &residents::PIGLET,
+        2 => &residents::CAT,
+        3 => &residents::CHIMP,
+        _ => return None,
+    };
+    Some((&r.frames[frame % 12][..], r.palette))
+}
+/// The logo follows the resident (step 624): its head on the Bar's Neo
+/// button; with none, the NB monogram.
+fn resident_head(s: &Screen, (x, y): (i32, i32)) {
+    use neo_gfx::residents;
+    let r = match RESIDENT.load(Ordering::Relaxed) {
+        0 => return s.sprite(x, y, &dijana::HEAD, dijana::HEAD_W, &dijana::PALETTE, 1),
+        1 => &residents::PIGLET,
+        2 => &residents::CAT,
+        3 => &residents::CHIMP,
+        _ => {
+            s.rect(x + 2, y + 2, 24, 18, pal().accent);
+            s.text(x + 6, y + 7, "NB", 1, pal().page);
+            return;
+        }
+    };
+    s.sprite(x, y, r.head, dijana::HEAD_W, r.palette, 1);
+}
+
 struct Dijana {
     mood: Mood,
     frame: usize,
@@ -6169,13 +6216,19 @@ impl Dijana {
     }
 
     fn draw(&self, s: &Screen) {
-        let f = &dijana::FRAMES[self.frame];
         // She nods to the beat while the Gramophone plays (step 384).
         let y = dog_y_at() + self.nod();
-        s.sprite(dog_x_at(), y, f, dijana::W, &dijana::PALETTE, DOG_SCALE);
-        roots::dijana_over(s, (dog_x_at(), y), self.frame);
-        let off = neo_gfx::dijana_roots::OFFSET;
-        srbija::dijana_over(s, (dog_x_at(), y), off[self.frame % off.len()]);
+        // The resident picked (steps 620 to 623): Dijana, the piglet, the
+        // Cat or the Chimpanzee, in the same frames; none shows only her
+        // words.
+        if let Some((f, palette)) = resident_frame(self.frame) {
+            s.sprite(dog_x_at(), y, f, dijana::W, palette, DOG_SCALE);
+        }
+        if RESIDENT.load(Ordering::Relaxed) == 0 {
+            roots::dijana_over(s, (dog_x_at(), y), self.frame);
+            let off = neo_gfx::dijana_roots::OFFSET;
+            srbija::dijana_over(s, (dog_x_at(), y), off[self.frame % off.len()]);
+        }
         if let Some((sr, en)) = self.says {
             let (bx, by, bw, bh) = bubble_at();
             let body = bh - 12;
@@ -6455,6 +6508,9 @@ impl Desk {
             pair(&mut t, "Dugme na Traci", "Bar button", name.as_str());
         } else if inside(calc_at()) {
             pair(&mut t, "Kalkulator", "Calculator", "");
+        } else if inside(anim::at()) && anim::ON.load(Ordering::Relaxed) {
+            let (sr, en) = anim::name();
+            pair(&mut t, sr, en, "");
         } else if p.1 >= desk_h() - 40 {
             pair(&mut t, "Traka", "Bar", "");
         } else {
@@ -7706,6 +7762,32 @@ fn neo_main() -> i64 {
                     if let Some(r) = desk.welcome() {
                         add(r);
                     }
+                }
+                neo_rt::RESIDENT => {
+                    RESIDENT.store(m.a0.min(4), Ordering::Relaxed);
+                    match m.a0 {
+                        0 => dog.say("Dijana je opet tu.", "Dijana is back."),
+                        1 => {
+                            dog.say("Mangulica njuši fajlove kao tartufe.", "The Mangalica sniffs files like truffles.")
+                        }
+                        2 => dog.say("Mačka spava na Traci. Mjau.", "The Cat sleeps on the Bar. Miaow."),
+                        3 => dog.say(
+                            "Šimpanza nosi alat i sve popravlja.",
+                            "The Chimpanzee carries tools and fixes it all.",
+                        ),
+                        _ => dog.say("Bez stanara. Logo je NB.", "No resident. The logo is NB."),
+                    }
+                    add(full_at());
+                }
+                neo_rt::ANIM => {
+                    match m.a0 {
+                        0 | 1 => anim::ON.store(m.a0 == 1, Ordering::Relaxed),
+                        _ => {
+                            anim::ON.store(true, Ordering::Relaxed);
+                            anim::SCENE.store(m.a1.min(8), Ordering::Relaxed);
+                        }
+                    }
+                    add(full_at());
                 }
                 neo_rt::LOOK_FX if m.a0 == 2 => {
                     // The ICE stipple (step 267, Q3).
@@ -9097,6 +9179,9 @@ fn neo_main() -> i64 {
         let nod = dog.nod();
         if roots::tick(20) {
             add(roots::area());
+        }
+        if anim::tick(20) {
+            add(anim::at());
         }
         // Čika Bre raises his šajkača at the start (step 593).
         if srbija::tick(20) {
