@@ -1023,6 +1023,20 @@ pub const TIMETRIP_SHOW: u64 = 45;
 /// Help: *This page did not help* was pressed (step 369); the desk only
 /// says thanks, Neo DOS keeps the note. a0 the topic.
 pub const HELP_NOT_HELPED: u64 = 46;
+/// The resident on the Bar (steps 620 to 624): a0 0 Dijana, 1 the
+/// Mangalica piglet, 2 the Cat, 3 the Chimpanzee, 4 none (the logo
+/// follows: the NB monogram).
+pub const RESIDENT: u64 = 47;
+/// The look's animated corner (steps 600 to 608): a0 0 off, 1 on, 2 the
+/// scene a1 (0 the look's own, 1 Yugonostalgia, 2 the spit and the Kolo,
+/// 3 Roots, 4 Brass Works, 5 Retrofuture, 6 the Platinum Ball, 7 QL, 8
+/// the other looks).
+pub const ANIM: u64 = 48;
+/// Round 11 on the desk: a0 1 the screen saver (a1 0 off, 1 Stars, 2
+/// Boing, 3 Clock), 2 its wait in seconds, 3 show it now, 4 the light strip
+/// on the Bar (a1 1 on), 5 trust colours on the title bars (a1 1 on), 6
+/// Concert mode (a1 1 on), 7 a pulse of the light strip.
+pub const DESK_MORE: u64 = 49;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.
@@ -1093,8 +1107,8 @@ pub mod help {
             key: "looks",
             name: ("Izgled i teme", "Looks and themes"),
             learn: (
-                "Sedam izgleda i tvoja tema iz fajla (THEME LOAD). Win+L menja izgled odmah.",
-                "Seven looks and your own theme file (THEME LOAD). Win+L changes the look at once.",
+                "27 izgleda, Centrala tema i Vremeplov u meniju Prikaz; ANIM ugao i RESIDENT stanar. Win+L menja izgled.",
+                "27 looks, Theme Central and the time machine in View; the ANIM corner and RESIDENT. Win+L switches looks.",
             ),
             do_it: "theme",
             watch: 4,

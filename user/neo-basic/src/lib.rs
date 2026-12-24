@@ -3051,6 +3051,283 @@ impl<'p> Basic<'p> {
     }
 }
 
+/// Step 815: the keywords in two languages. Each pair is the English
+/// keyword and its Serbian word (Latin, with the letters it is written
+/// with); Cyrillic and Latin without the marks are found too.
+/// Inspired by: Hedy (Felienne Hermans, 2020), Logo in many languages
+/// (1967 onwards), Scratch localised blocks (MIT, 2007).
+pub const KEYWORDS: [(&str, &str); 25] = [
+    ("PRINT", "ŠTAMPAJ"),
+    ("IF", "AKO"),
+    ("THEN", "ONDA"),
+    ("GOTO", "IDINA"),
+    ("GOSUB", "POZOVI"),
+    ("RETURN", "VRATI"),
+    ("FOR", "ZA"),
+    ("TO", "DO"),
+    ("STEP", "KORAK"),
+    ("NEXT", "SLEDEĆI"),
+    ("INPUT", "UNESI"),
+    ("LET", "NEKA"),
+    ("END", "KRAJ"),
+    ("STOP", "STANI"),
+    ("REM", "NAPOMENA"),
+    ("DIM", "NIZ"),
+    ("BEEP", "ZVUK"),
+    ("OPEN", "OTVORI"),
+    ("CLOSE", "ZATVORI"),
+    ("EXIT", "IZAĐI"),
+    ("RESUME", "NASTAVI"),
+    ("ERROR", "GREŠKA"),
+    ("APPEND", "DODAJ"),
+    ("OUTPUT", "IZLAZ"),
+    ("WHEN", "KADA"),
+];
+
+/// A word folded for comparing: lower case, Cyrillic written in Latin,
+/// the marks dropped (š to s, ć and č to c, đ to dj). `None` if it does
+/// not fit.
+fn fold_word(word: &str, out: &mut [u8; 32]) -> Option<usize> {
+    let mut n = 0;
+    for c in word.chars() {
+        let lower = c.to_lowercase().next().unwrap_or(c);
+        let latin: &str = match lower {
+            'а' => "a",
+            'б' => "b",
+            'в' => "v",
+            'г' => "g",
+            'д' => "d",
+            'ђ' | 'đ' => "dj",
+            'е' => "e",
+            'ж' | 'ž' => "z",
+            'з' => "z",
+            'и' => "i",
+            'ј' => "j",
+            'к' => "k",
+            'л' => "l",
+            'љ' => "lj",
+            'м' => "m",
+            'н' => "n",
+            'њ' => "nj",
+            'о' => "o",
+            'п' => "p",
+            'р' => "r",
+            'с' => "s",
+            'т' => "t",
+            'ћ' | 'ć' | 'ч' | 'č' => "c",
+            'у' => "u",
+            'ф' => "f",
+            'х' => "h",
+            'ц' => "c",
+            'џ' => "dz",
+            'ш' | 'š' => "s",
+            _ if lower.is_ascii_alphanumeric() => {
+                let mut b = [0u8; 4];
+                let t = lower.encode_utf8(&mut b);
+                if n + 1 > out.len() {
+                    return None;
+                }
+                out[n] = t.as_bytes()[0];
+                n += 1;
+                continue;
+            }
+            _ => return None,
+        };
+        if n + latin.len() > out.len() {
+            return None;
+        }
+        out[n..n + latin.len()].copy_from_slice(latin.as_bytes());
+        n += latin.len();
+    }
+    Some(n)
+}
+
+/// The Serbian word in Cyrillic capitals (from the Latin one).
+fn cyrillic(latin: &str, out: &mut [u8; 48]) -> usize {
+    let mut n = 0;
+    let mut chars = latin.chars().peekable();
+    while let Some(c) = chars.next() {
+        let next = chars.peek().copied();
+        let t = match (c, next) {
+            ('L', Some('J')) => "Љ",
+            ('N', Some('J')) => "Њ",
+            ('D', Some('Ž')) => "Џ",
+            _ => match c {
+                'A' => "А",
+                'B' => "Б",
+                'V' => "В",
+                'G' => "Г",
+                'D' => "Д",
+                'Đ' => "Ђ",
+                'E' => "Е",
+                'Ž' => "Ж",
+                'Z' => "З",
+                'I' => "И",
+                'J' => "Ј",
+                'K' => "К",
+                'L' => "Л",
+                'M' => "М",
+                'N' => "Н",
+                'O' => "О",
+                'P' => "П",
+                'R' => "Р",
+                'S' => "С",
+                'T' => "Т",
+                'Ć' => "Ћ",
+                'U' => "У",
+                'F' => "Ф",
+                'H' => "Х",
+                'C' => "Ц",
+                'Č' => "Ч",
+                'Š' => "Ш",
+                _ => "?",
+            },
+        };
+        if matches!((c, next), ('L', Some('J')) | ('N', Some('J')) | ('D', Some('Ž'))) {
+            chars.next();
+        }
+        if n + t.len() > out.len() {
+            break;
+        }
+        out[n..n + t.len()].copy_from_slice(t.as_bytes());
+        n += t.len();
+    }
+    n
+}
+
+/// Whether a program is written with Serbian keywords: one of the longer
+/// Serbian words (four letters or more, or AKO) stands outside quotes.
+/// Short words such as ZA and DO alone could be an English program's
+/// variables, so they do not count.
+pub fn is_serbian(src: &str) -> bool {
+    let mut quote = false;
+    let mut word = 0usize;
+    let mut found = false;
+    let b = src;
+    let mut start = None;
+    for (i, c) in b.char_indices().chain(core::iter::once((b.len(), ' '))) {
+        if found {
+            break;
+        }
+        let wordy = !quote && c.is_alphanumeric();
+        match (start, wordy) {
+            (None, true) => start = Some(i),
+            (Some(s), false) => {
+                let mut f = [0u8; 32];
+                if let Some(k) = fold_word(&b[s..i], &mut f) {
+                    found = KEYWORDS.iter().any(|(_, sr)| {
+                        let mut g = [0u8; 32];
+                        fold_word(sr, &mut g).is_some_and(|m| (m >= 4 || *sr == "AKO") && g[..m] == f[..k])
+                    });
+                }
+                start = None;
+                word += 1;
+            }
+            _ => {}
+        }
+        if c == '"' {
+            quote = !quote;
+        }
+        if c == '\n' {
+            quote = false;
+        }
+    }
+    let _ = word;
+    found
+}
+
+/// Which script the keywords are shown in.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Words {
+    English,
+    Latin,
+    Cyrillic,
+}
+
+/// Step 815: the program with its keywords in one language. Words in
+/// quotes and after `REM` (or its Serbian word) stay as they are. Running
+/// uses `Words::English`, so a child can write `ZA I = 1 DO 3` and a
+/// friend reads the same file as `FOR I = 1 TO 3`.
+pub fn keywords(src: &str, to: Words, out: &mut [u8]) -> Result<usize, &'static str> {
+    let mut n = 0;
+    let mut put = |t: &[u8]| -> Result<(), &'static str> {
+        if n + t.len() > out.len() {
+            return Err("program too long");
+        }
+        out[n..n + t.len()].copy_from_slice(t);
+        n += t.len();
+        Ok(())
+    };
+    for line in src.split_inclusive('\n') {
+        let mut quote = false;
+        let mut rest = false;
+        let mut word_start: Option<usize> = None;
+        let flush = |w: &str, rest: &mut bool, put: &mut dyn FnMut(&[u8]) -> Result<(), &'static str>| {
+            let mut f = [0u8; 32];
+            let found = fold_word(w, &mut f).and_then(|k| {
+                let f = &f[..k];
+                KEYWORDS.iter().find(|(en, sr)| {
+                    let mut g = [0u8; 32];
+                    en.as_bytes().eq_ignore_ascii_case(f) || fold_word(sr, &mut g).is_some_and(|m| &g[..m] == f)
+                })
+            });
+            match found {
+                Some((en, sr)) => {
+                    if *en == "REM" {
+                        *rest = true;
+                    }
+                    match to {
+                        Words::English => put(en.as_bytes()),
+                        Words::Latin => put(sr.as_bytes()),
+                        Words::Cyrillic => {
+                            let mut c = [0u8; 48];
+                            let k = cyrillic(sr, &mut c);
+                            put(&c[..k])
+                        }
+                    }
+                }
+                None => put(w.as_bytes()),
+            }
+        };
+        for (i, c) in line.char_indices() {
+            if rest {
+                break;
+            }
+            let wordy = !quote && c.is_alphanumeric();
+            match (word_start, wordy) {
+                (None, true) => word_start = Some(i),
+                (Some(s), false) => {
+                    flush(&line[s..i], &mut rest, &mut put)?;
+                    word_start = None;
+                }
+                _ => {}
+            }
+            if word_start.is_none() {
+                if rest {
+                    put(&line.as_bytes()[i..])?;
+                    break;
+                }
+                if c == '"' {
+                    quote = !quote;
+                }
+                if c == '\'' && !quote {
+                    put(&line.as_bytes()[i..])?;
+                    rest = true;
+                    break;
+                }
+                let mut b = [0u8; 4];
+                put(c.encode_utf8(&mut b).as_bytes())?;
+            }
+        }
+        if let Some(s) = word_start {
+            if !rest {
+                flush(&line[s..], &mut rest, &mut put)?;
+            }
+        }
+    }
+    Ok(n)
+}
+
 fn num(v: Val) -> R<i64> {
     match v {
         Val::Num(n) => Ok(n),
@@ -3985,6 +4262,24 @@ mod tests {
         let mut o = Out(String::new());
         b.run(&mut o).unwrap();
         o.0
+    }
+
+    #[test]
+    fn serbian_keywords() {
+        let mut out = [0u8; 256];
+        let src = "10 ZA I = 1 DO 3: ŠTAMPAJ \"za\"; I: SLEDECI I\n20 ако I = 4 онда крај ' za kraj\n";
+        let n = keywords(src, Words::English, &mut out).unwrap();
+        let en = String::from(core::str::from_utf8(&out[..n]).unwrap());
+        assert_eq!(en, "10 FOR I = 1 TO 3: PRINT \"za\"; I: NEXT I\n20 IF I = 4 THEN END ' za kraj\n");
+        assert_eq!(run(&en), "za1\nza2\nza3\n");
+        let n = keywords(&en, Words::Cyrillic, &mut out).unwrap();
+        assert_eq!(
+            core::str::from_utf8(&out[..n]).unwrap(),
+            "10 ЗА I = 1 ДО 3: ШТАМПАЈ \"za\"; I: СЛЕДЕЋИ I\n20 АКО I = 4 ОНДА КРАЈ ' za kraj\n"
+        );
+        let n = keywords("PRINT 1 REM print this", Words::Latin, &mut out).unwrap();
+        assert_eq!(core::str::from_utf8(&out[..n]).unwrap(), "ŠTAMPAJ 1 NAPOMENA print this");
+        assert!(is_serbian(src) && !is_serbian("FOR DO = 1 TO 3: PRINT \"ŠTAMPAJ\": NEXT"));
     }
 
     #[test]

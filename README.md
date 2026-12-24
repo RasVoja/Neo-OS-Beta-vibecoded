@@ -276,7 +276,7 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 
 > ***The OS you learn with by making things.***
 
-Help that teaches while you work, a short Help page in every program and a written manual (1.0), full manuals (1.1) and interactive tutorials inside programs (1.2). Learning together needs no account and no cloud: **Talk**, **DreamCatcher** boards, **Quill Together** and **SchoolDesk** work on the home or school network, so children's work stays in the room. The plan, by version, with the video script and how the chat, cooperative work and file sharing fit in: [docs/LEARNING.md](docs/LEARNING.md). Not coded yet where it says *Plan*.
+Help that teaches while you work, a short Help page in every program and a written manual (1.0), full manuals (1.1) and interactive tutorials inside programs (1.2). Learning together needs no account and no cloud: **Talk**, **DreamCatcher** boards, **Quill Together** and **SchoolDesk** work on the home or school network, so children's work stays in the room. Already in the system (December 2026): Help for the whole system with *Did not help*, F1 in programs, the first-start tour, Quill with export to HTML, EPUB and PDF, a larger screen and the reader line. The plan, by version, with the video script and how the chat, cooperative work and file sharing fit in: [docs/LEARNING.md](docs/LEARNING.md). Not coded yet where it says *Plan*.
 
 ## The Brain
 

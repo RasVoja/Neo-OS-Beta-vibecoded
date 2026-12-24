@@ -239,7 +239,8 @@ fn show_question(n: usize, ask: &Ask) {
 
 /// Reads one typed line into `line`; None when the input ended.
 fn typed<'l>(keys: &mut Keyboard, line: &'l mut [u8; LINE_MAX]) -> Option<&'l str> {
-    let mut h = History { lines: [[0; LINE_MAX]; crate::HISTORY], lens: [0; crate::HISTORY], count: 0, next: 0 };
+    let mut h =
+        History { lines: [[0; LINE_MAX]; crate::HISTORY], lens: [0; crate::HISTORY], count: 0, next: 0, loaded: 0 };
     print!("> ");
     read_line(keys, line, &mut h)
 }
@@ -350,7 +351,12 @@ pub fn wizard(shell: &mut Shell, hist: &History, keys: Option<&mut Keyboard>, ar
     }
     let (sr, en) = neo_guide::title(text);
     let (lsr, len) = opts.level.names();
-    println!("{} {} ({})", tr("Vodič:", "Guide:"), tr(sr, en), tr(lsr, len));
+    if crate::modes::onejob_on() {
+        // Step 995: One job, one large heading.
+        crate::modes::heading(tr(sr, en).as_str());
+    } else {
+        println!("{} {} ({})", tr("Vodič:", "Guide:"), tr(sr, en), tr(lsr, len));
+    }
     let keys = if opts.answers.is_some() { None } else { keys };
     let asked = keys.is_some();
     if !ask_all(text, arg, &opts, keys, &given, &mut answers) {
@@ -531,7 +537,7 @@ fn make(hist: &History, rest: &str) {
     let mut src = [0u8; 2048];
     let mut sn = 0;
     if from.eq_ignore_ascii_case("history") || from.eq_ignore_ascii_case("istorija") {
-        for back in (2..=hist.count).rev() {
+        for back in (2..=hist.session()).rev() {
             let l = hist.get(back);
             if sn + l.len() + 1 < src.len() {
                 src[sn..sn + l.len()].copy_from_slice(l);

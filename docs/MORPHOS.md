@@ -29,11 +29,11 @@ After step 214 ([MAP.md](MAP.md)):
 | Step | Work |
 | --- | --- |
 | 215 | Mount an image by right-click: ISO 9660 and UDF reader in the Fortress (read-only), loop mounting in the Linux box, *Mount* and *Eject* in Cabinet Pro and Neo DOS (`MOUNT`, `EJECT`) |
-| 216 | Breadcrumb bar in Cabinet Pro, with drop to move and sibling menus |
+| 216 | Breadcrumb bar in Cabinet Pro, with drop to move and sibling menus; **first part coded** (round 13, 24 December 2026: `PATHBAR`, REAL-PC-TEST 4ch) |
 | 217 | Gadget menus on every Neo Kit window; the same menu on the title bar |
 | 218 | Clips: clipboard history on the Bar, pinning, Keyring exclusion, Kids' room rule |
 | 219 | Emulation in a window: windowed mode and pixel-sharp scaling for every Arcade emulator, Neo + Enter |
-| 220 | Arcade Amiga wizard: ROM finder (Amiga Forever, AROS ROM), Workbench set-up from the user's disks, WHDLoad folder import, one Arcade box |
+| 220 | Arcade Amiga wizard: ROM finder (Amiga Forever, AROS ROM), Workbench set-up from the user's disks, WHDLoad folder import, one Arcade box; **first part coded** (round 13, 24 December 2026: `AMIGA ROMS`, REAL-PC-TEST 4ch) |
 | 221 | A disk as a file: `DEVS:Disks/` raw images behind Lock, backup and restore with a named confirmation |
 
 About **9 person-months**: image mounting 1.5, breadcrumbs 0.5, gadget menus 1, Clips 1, emulation in a window 1, the Amiga wizard 2.5, a disk as a file 1.5. Each step with a boot test or a screenshot test.

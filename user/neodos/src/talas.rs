@@ -451,7 +451,18 @@ fn view(a: usize, b: usize) {
 }
 
 /// Plays `a..b`, one second a call.
+/// The tempo the last RITAM or KISELINA was made at (step 610), else 120.
+static TEMPO: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(120);
+
 fn play(a: usize, b: usize) {
+    // Step 159: the sound in words, when ACCESS CAPTIONS is on.
+    crate::access::caption("Zvuk: Talas svira snimak", "Sound: Wave plays the recording");
+    // Step 610: the animated corner dances to it: a0 3 is "music", a1 the
+    // beat in milliseconds (the tempo RITAM or KISELINA used, else 120 a
+    // minute) in the low 16 bits and how long it plays above them.
+    let beat = 60_000 / TEMPO.load(core::sync::atomic::Ordering::Relaxed).clamp(40, 300) as u64;
+    let ms = (b.saturating_sub(a) as u64) * 1000 / RATE as u64;
+    neo_rt::tell_desk(neo_rt::ANIM, 3, beat | ms << 16);
     let s = &work()[..len()];
     let clip = unsafe { &mut *core::ptr::addr_of_mut!(CLIP) };
     let mut at = a;
@@ -626,6 +637,7 @@ pub fn ritam(arg: &str) {
         return;
     }
     let tempo = key(arg, "tempo").and_then(|t| t.parse().ok()).unwrap_or(120u32).clamp(40, 300);
+    TEMPO.store(tempo, core::sync::atomic::Ordering::Relaxed);
     let bars = key(arg, "bars").or(key(arg, "takta")).and_then(|t| t.parse().ok()).unwrap_or(2usize).clamp(1, 8);
     let mut voices: [(Option<Drum>, &str); 8] = [(None, ""); 8];
     let mut nv = 0;
@@ -681,6 +693,7 @@ pub fn ritam(arg: &str) {
 pub fn kiselina(arg: &str) {
     let arg = arg.trim();
     let tempo = key(arg, "tempo").and_then(|t| t.parse().ok()).unwrap_or(125u32).clamp(40, 300);
+    TEMPO.store(tempo, core::sync::atomic::Ordering::Relaxed);
     let accent = key(arg, "accent").or(key(arg, "akcenat")).unwrap_or("");
     let slide = key(arg, "slide").or(key(arg, "klizanje")).unwrap_or("");
     let mut notes = [0u8; 200];
@@ -1100,4 +1113,85 @@ fn batch(shell: &mut Shell, rest: &str) {
         vol,
         folder,
     );
+}
+
+/// The tracker's own short tune, when no file is given (step 254).
+const TRACKER_DEMO: &str = "C-4 C-2 kh\n--- --- h\nE-4 --- sh\n--- C-2 h\nG-4 --- kh\n--- G-1 h\nE-4 --- sh\n--- --- h\nA-4 A-1 kh\n--- --- h\nG-4 --- sh\n--- A-1 h\nE-4 --- kh\nD-4 G-1 h\nC-4 --- sh\n--- --- o";
+
+/// `TRACKER [<file.trk>|DEMO] [TEMPO=n] [PLAY]` (SR `TREKER`, step 254,
+/// first part): Gramophone's Production mode as a tracker. One row a
+/// step, three columns: lead note, bass note, drums (`C-4 C-2 ks`). The
+/// result is the open sound, as with RITAM and KISELINA.
+/// Inspired by: Ultimate Soundtracker (Karsten Obarski, Amiga, 1987),
+/// ProTracker (Amiga, 1990), OctaMED (Amiga, 1990s).
+pub fn tracker(shell: &Shell, arg: &str) {
+    let arg = arg.trim();
+    let file = arg
+        .split_whitespace()
+        .find(|w| !w.contains('=') && !["play", "pusti", "demo"].iter().any(|k| w.eq_ignore_ascii_case(k)));
+    let mut buf = [0u8; 4096];
+    let text = match file {
+        Some(f) => match shell.read_all(f, &mut buf) {
+            Some(n) => core::str::from_utf8(&buf[..n]).unwrap_or(""),
+            None => {
+                println!("TRACKER: {} {}", f, tr("nije nađen.", "not found."));
+                return;
+            }
+        },
+        None => TRACKER_DEMO,
+    };
+    let tempo = key(arg, "tempo").and_then(|t| t.parse().ok()).unwrap_or(120u32).clamp(40, 300);
+    TEMPO.store(tempo, core::sync::atomic::Ordering::Relaxed);
+    let step = neo_wave::step_len(tempo);
+    let rows = text.lines().filter_map(neo_wave::tracker_row).count();
+    if rows == 0 {
+        println!("{}", tr("TRACKER: nema redova (C-4 C-2 ks).", "TRACKER: no rows (C-4 C-2 ks)."));
+        return;
+    }
+    let total = (rows * step).min(MAX);
+    keep_undo();
+    neo_wave::silence(work(), 0, total);
+    let mut bad = 0;
+    for (k, (lead, bass, drums)) in text.lines().filter_map(neo_wave::tracker_row).enumerate() {
+        let at = k * step;
+        if at + step > MAX {
+            break;
+        }
+        let s = &mut work()[..total];
+        for (n, low) in [(lead, false), (bass, true)] {
+            let name = neo_wave::row_note(&n);
+            if name.is_empty() {
+                continue;
+            }
+            match neo_wave::note_hz(name) {
+                Some(_) if low => {
+                    neo_wave::bassline(s, at, name, "", "", tempo);
+                }
+                Some(hz) => neo_wave::lead_note(s, at, step, hz),
+                None => bad += 1,
+            }
+        }
+        for (i, d) in Drum::ALL.iter().enumerate() {
+            if drums & (1 << i) != 0 {
+                neo_wave::hit(s, at, *d, false);
+            }
+        }
+    }
+    set_len(total);
+    set_name("treker.wav");
+    println!(
+        "{}: {} {}, {} BPM, {} ms.",
+        tr("Treker", "Tracker"),
+        rows,
+        tr("redova", "rows"),
+        tempo,
+        neo_wave::ms(total)
+    );
+    if bad > 0 {
+        println!("{} {}", bad, tr("nota nije pročitano (C-4, D#2).", "notes not read (C-4, D#2)."));
+    }
+    info();
+    if arg.split_whitespace().any(|w| w.eq_ignore_ascii_case("play") || w.eq_ignore_ascii_case("pusti")) {
+        play(0, len());
+    }
 }

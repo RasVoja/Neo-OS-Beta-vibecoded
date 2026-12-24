@@ -78,6 +78,8 @@ else
     tar --format=ustar --owner=0 --group=0 --numeric-owner -cf "$image" -C "$stage" README SYSTEM.sha256 bin $layout
 fi
 # The disk has room for new files: they are appended after the archive.
-[ "$kind" = disk ] && truncate -s 4M "$image"
+# 8 MiB: the programs alone fill half of 4 MiB now, and the test
+# writes sounds and a disc image after them.
+[ "$kind" = disk ] && truncate -s 8M "$image"
 true
 echo "$image"

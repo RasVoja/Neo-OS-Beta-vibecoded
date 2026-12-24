@@ -49,11 +49,13 @@ use neo_gfx::dijana;
 use neo_gfx::kit;
 use neo_rt::{Error, Handle};
 
+mod anim;
 mod caretaker;
 mod effects;
 mod lang;
 mod notes;
 mod roots;
+mod savers;
 mod srbija;
 
 const FRAMEBUFFER: Handle = 0;
@@ -83,6 +85,7 @@ fn desk_h() -> i32 {
 // colours are read through `pal()`, so a look changes while the desk runs
 // ("Facelifting on the fly"): every window is drawn again in the new one.
 /// The first eight colours come from neo-look.library (step 862).
+#[derive(Clone, Copy)]
 struct Palette {
     wall_top: u32,
     wall_bottom: u32,
@@ -114,6 +117,13 @@ struct Palette {
     square: bool,
     /// The GEOS title bar: thin black lines on both sides of the name.
     title_lines: bool,
+    /// Glass title bars (round 9): 0 none, 1 light glass tinted by the
+    /// desk behind (Glass, step 317), 2 dark frost (Frost, step 321).
+    glass: u8,
+    /// A dotted title bar with the name on a white gap (GEM, step 322).
+    title_pattern: bool,
+    /// A ruler in millimetres under the title (Press Desk, step 324).
+    rulers: bool,
 }
 const SILVER: Palette = Palette {
     wall_top: neo_look::LOOKS[0].colours.wall_top,
@@ -135,6 +145,9 @@ const SILVER: Palette = Palette {
     wall_pattern: 0,
     square: false,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// ICE Look, ICE 4 palette: black, red, green and white, as the Sinclair
 /// QL's MODE 4. Paper is black on the desk and white in windows, ink is
@@ -161,6 +174,9 @@ const ICE: Palette = Palette {
     wall_pattern: 0,
     square: false,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// Roots look (step 382, docs/RASTA-THEME.md): sand windows, palm-wood
 /// lines, vinyl-black desk, gold Bar; red, gold and green only as three
@@ -187,6 +203,9 @@ const ROOTS: Palette = Palette {
     wall_pattern: 0,
     square: false,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// Grey Office (step 145, a small preview of step 316, docs/THEMES.md
 /// N1 and N2): a silver-grey face with raised 3D edges, square corners,
@@ -213,6 +232,9 @@ const GREY_OFFICE: Palette = Palette {
     wall_pattern: 0,
     square: false,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// Clear Grey (step 145, a small preview of step 319, docs/THEMES.md E1):
 /// light grey faces, a green-grey selection, a calm green desk, compact.
@@ -237,6 +259,9 @@ const CLEAR_GREY: Palette = Palette {
     wall_pattern: 0,
     square: false,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// ICE 8 (step 149, Q2): the Sinclair QL's MODE 8 colours, black, blue,
 /// red, magenta, green, cyan, yellow and white: a blue desk, cyan strips,
@@ -262,6 +287,9 @@ const ICE8: Palette = Palette {
     wall_pattern: 0,
     square: false,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// *Ја волим Србију* (steps 590 and 591, docs/SRBIJA-THEME.md): cream
 /// linen windows, walnut title bars with cream words, a red and white
@@ -289,6 +317,9 @@ const SRBIJA: Palette = Palette {
     wall_pattern: 0,
     square: false,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// The look's number (step 590).
 const SRBIJA_LOOK: u64 = 6;
@@ -318,6 +349,9 @@ const CONTRAST: Palette = Palette {
     wall_pattern: 0,
     square: false,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// Its number (step 150).
 const CONTRAST_LOOK: u64 = 7;
@@ -345,6 +379,9 @@ const AMBIENT: Palette = Palette {
     wall_pattern: 0,
     square: false,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// AmigaOS 4 (step 304): a dark night-blue desk, silver Reaction windows,
 /// a steel title bar with a gradient. Inspired by: AmigaOS 4.1 (Hyperion
@@ -369,6 +406,9 @@ const OS4: Palette = Palette {
     wall_pattern: 0,
     square: false,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// Workbench (step 305): the four colours of Workbench 3.1, grey, black,
 /// white and blue, raised edges, square windows, the blue title bar of the
@@ -394,6 +434,9 @@ const WORKBENCH: Palette = Palette {
     wall_pattern: 3,
     square: true,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// AROS, the Workbench variant (step 305): Zune's light grey windows on a
 /// blue desk, a soft blue title. Inspired by: AROS Research Operating
@@ -418,6 +461,9 @@ const AROS: Palette = Palette {
     wall_pattern: 0,
     square: true,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// Gold Cabinet (step 306): black and gold, gold words on dark pages, as
 /// the arcade cabinet's marquee. Inspired by: the Neo Geo MVS cabinet and
@@ -442,6 +488,9 @@ const GOLD: Palette = Palette {
     wall_pattern: 0,
     square: false,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// GEOS (step 307): black on white, a stippled blue desk as the C64's,
 /// square windows, the title between thin black lines. Light to draw: no
@@ -467,6 +516,9 @@ const GEOS: Palette = Palette {
     wall_pattern: 1,
     square: true,
     title_lines: true,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// Spectrum (step 308): the ZX Spectrum's grey paper inside a cyan border,
 /// black ink, a black title bar with the 128's four stripes. Inspired by:
@@ -491,6 +543,9 @@ const SPECTRUM: Palette = Palette {
     wall_pattern: 2,
     square: true,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// SymbOS (step 285): an 8-bit take on the Windows 95 desk, grey raised
 /// windows with a bright blue title on the CPC's dark blue. Inspired by:
@@ -515,6 +570,9 @@ const SYMBOS: Palette = Palette {
     wall_pattern: 0,
     square: true,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// Grey Office 2000 (step 316): the 2000 face of Grey Office, a warmer
 /// grey, the title fading from navy to light blue, the blue desk.
@@ -539,11 +597,13 @@ const OFFICE2000: Palette = Palette {
     wall_pattern: 0,
     square: true,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
-/// Starke (step 998): one strong colour (red) on white, black ink, flat
-/// square cards, a red title strip with white words, no glass.
-/// Inspired by: the Puma Phone look (Sagem and Puma, 2010).
-const STARKE: Palette = Palette {
+/// Glass (step 317): title bars of glass tinted by the desk behind them,
+/// soft and rounded. Inspired by: Windows Vista Aero (2007), Windows 7 (2009).
+const GLASS: Palette = Palette {
     wall_top: neo_look::LOOKS[17].colours.wall_top,
     wall_bottom: neo_look::LOOKS[17].colours.wall_bottom,
     window: neo_look::LOOKS[17].colours.window,
@@ -552,6 +612,365 @@ const STARKE: Palette = Palette {
     muted: neo_look::LOOKS[17].colours.muted,
     line: neo_look::LOOKS[17].colours.line,
     accent: neo_look::LOOKS[17].colours.accent,
+    amber: 0xC0392B,
+    tile: 0xF0F4F8,
+    bar: 0xDCE8F2,
+    border: 1,
+    title: 0x9CC4E4,
+    title_ink: 0x101820,
+    bevel: false,
+    title2: Some(0xE8F2FA),
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 1,
+    title_pattern: false,
+    rulers: false,
+};
+/// Retro Window (step 318): teal desk, grey 3D windows, a navy title;
+/// three variants (`RETRO 31|95|ME`). Inspired by: Windows 3.1 (1992),
+/// Windows 95 (1995), Windows ME (2000).
+const RETRO31: Palette = Palette {
+    wall_top: neo_look::LOOKS[18].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[18].colours.wall_bottom,
+    window: neo_look::LOOKS[18].colours.window,
+    page: neo_look::LOOKS[18].colours.page,
+    ink: neo_look::LOOKS[18].colours.ink,
+    muted: neo_look::LOOKS[18].colours.muted,
+    line: neo_look::LOOKS[18].colours.line,
+    accent: neo_look::LOOKS[18].colours.accent,
+    amber: 0x800000,
+    tile: 0xC0C0C0,
+    bar: 0xC0C0C0,
+    border: 1,
+    title: 0x000080,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: None,
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+const RETRO95: Palette = Palette {
+    wall_top: 0x008080,
+    wall_bottom: neo_look::LOOKS[18].colours.wall_bottom,
+    window: neo_look::LOOKS[18].colours.window,
+    page: neo_look::LOOKS[18].colours.page,
+    ink: neo_look::LOOKS[18].colours.ink,
+    muted: neo_look::LOOKS[18].colours.muted,
+    line: neo_look::LOOKS[18].colours.line,
+    accent: neo_look::LOOKS[18].colours.accent,
+    amber: 0x800000,
+    tile: 0xC0C0C0,
+    bar: 0xC0C0C0,
+    border: 1,
+    title: 0x000080,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: None,
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+const RETROME: Palette = Palette {
+    wall_top: neo_look::LOOKS[18].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[18].colours.wall_bottom,
+    window: neo_look::LOOKS[18].colours.window,
+    page: neo_look::LOOKS[18].colours.page,
+    ink: neo_look::LOOKS[18].colours.ink,
+    muted: neo_look::LOOKS[18].colours.muted,
+    line: neo_look::LOOKS[18].colours.line,
+    accent: neo_look::LOOKS[18].colours.accent,
+    amber: 0x800000,
+    tile: 0xC0C0C0,
+    bar: 0xC0C0C0,
+    border: 1,
+    title: 0x0A246A,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: Some(0xA6CAF0),
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Soft Dock (step 320): light, rounded, a blue accent. Inspired by:
+/// Zorin OS (2009 on), Ubuntu with its dock (2017).
+const SOFTDOCK: Palette = Palette {
+    wall_top: neo_look::LOOKS[19].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[19].colours.wall_bottom,
+    window: neo_look::LOOKS[19].colours.window,
+    page: neo_look::LOOKS[19].colours.page,
+    ink: neo_look::LOOKS[19].colours.ink,
+    muted: neo_look::LOOKS[19].colours.muted,
+    line: neo_look::LOOKS[19].colours.line,
+    accent: neo_look::LOOKS[19].colours.accent,
+    amber: 0xE95420,
+    tile: 0xFFFFFF,
+    bar: 0xEDEDED,
+    border: 1,
+    title: 0xF6F6F6,
+    title_ink: 0x2E3436,
+    bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Frost (step 321): dark frosted glass over a dusk desk. Inspired by:
+/// the Deepin desktop (DDE, 2015 look).
+const FROST: Palette = Palette {
+    wall_top: neo_look::LOOKS[20].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[20].colours.wall_bottom,
+    window: neo_look::LOOKS[20].colours.window,
+    page: neo_look::LOOKS[20].colours.page,
+    ink: neo_look::LOOKS[20].colours.ink,
+    muted: neo_look::LOOKS[20].colours.muted,
+    line: neo_look::LOOKS[20].colours.line,
+    accent: neo_look::LOOKS[20].colours.accent,
+    amber: 0xFF5A5A,
+    tile: 0x26303E,
+    bar: 0x1E2632,
+    border: 1,
+    title: 0x2A3446,
+    title_ink: 0xE8EEF5,
+    bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 2,
+    title_pattern: false,
+    rulers: false,
+};
+/// GEM Look (step 322): green desk, black and white windows with a
+/// dotted title bar, square. Inspired by: GEM on Atari TOS (1985).
+const GEM: Palette = Palette {
+    wall_top: neo_look::LOOKS[21].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[21].colours.wall_bottom,
+    window: neo_look::LOOKS[21].colours.window,
+    page: neo_look::LOOKS[21].colours.page,
+    ink: neo_look::LOOKS[21].colours.ink,
+    muted: neo_look::LOOKS[21].colours.muted,
+    line: neo_look::LOOKS[21].colours.line,
+    accent: neo_look::LOOKS[21].colours.accent,
+    amber: 0x000000,
+    tile: 0xFFFFFF,
+    bar: 0xFFFFFF,
+    border: 1,
+    title: 0xFFFFFF,
+    title_ink: 0x000000,
+    bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: true,
+    rulers: false,
+};
+/// MiNT Look (step 323): a newer TOS with 3D objects and colour.
+/// Inspired by: FreeMiNT with XaAES (1998 on), AES 4.1 (Falcon, 1992).
+const MINT: Palette = Palette {
+    wall_top: neo_look::LOOKS[22].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[22].colours.wall_bottom,
+    window: neo_look::LOOKS[22].colours.window,
+    page: neo_look::LOOKS[22].colours.page,
+    ink: neo_look::LOOKS[22].colours.ink,
+    muted: neo_look::LOOKS[22].colours.muted,
+    line: neo_look::LOOKS[22].colours.line,
+    accent: neo_look::LOOKS[22].colours.accent,
+    amber: 0xA00000,
+    tile: 0xC0C0C0,
+    bar: 0xC0C0C0,
+    border: 1,
+    title: 0x0000A0,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: Some(0x5A78C8),
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Press Desk (step 324): a white page on a grey pasteboard, rulers,
+/// thin lines. Inspired by: Calamus (Atari ST, 1987).
+const PRESS: Palette = Palette {
+    wall_top: neo_look::LOOKS[23].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[23].colours.wall_bottom,
+    window: neo_look::LOOKS[23].colours.window,
+    page: neo_look::LOOKS[23].colours.page,
+    ink: neo_look::LOOKS[23].colours.ink,
+    muted: neo_look::LOOKS[23].colours.muted,
+    line: neo_look::LOOKS[23].colours.line,
+    accent: neo_look::LOOKS[23].colours.accent,
+    amber: 0xC00000,
+    tile: 0xFFFFFF,
+    bar: 0xE8E8E8,
+    border: 1,
+    title: 0xFFFFFF,
+    title_ink: 0x000000,
+    bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: true,
+};
+/// Lilac Pad (step 376): lilac and light grey, a tilted floor desk.
+/// Inspired by: Super Famicom and Super Nintendo (1990, 1991).
+const LILAC: Palette = Palette {
+    wall_top: neo_look::LOOKS[24].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[24].colours.wall_bottom,
+    window: neo_look::LOOKS[24].colours.window,
+    page: neo_look::LOOKS[24].colours.page,
+    ink: neo_look::LOOKS[24].colours.ink,
+    muted: neo_look::LOOKS[24].colours.muted,
+    line: neo_look::LOOKS[24].colours.line,
+    accent: neo_look::LOOKS[24].colours.accent,
+    amber: 0xD03030,
+    tile: 0xF2F0F6,
+    bar: 0xE6E4EA,
+    border: 1,
+    title: 0xB8A8D8,
+    title_ink: 0x2A2440,
+    bevel: false,
+    title2: Some(0xE6E0F4),
+    wall_pattern: 4,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Turbo Black (step 377), two modes: 8-bit (red, a grid) and 16-bit
+/// (blue, chrome titles); `TURBO 8|16`. Inspired by: Sega Master System
+/// (1985), Mega Drive (1988).
+const TURBO8: Palette = Palette {
+    wall_top: neo_look::LOOKS[25].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[25].colours.wall_bottom,
+    window: neo_look::LOOKS[25].colours.window,
+    page: neo_look::LOOKS[25].colours.page,
+    ink: neo_look::LOOKS[25].colours.ink,
+    muted: neo_look::LOOKS[25].colours.muted,
+    line: neo_look::LOOKS[25].colours.line,
+    accent: neo_look::LOOKS[25].colours.accent,
+    amber: 0xE00000,
+    tile: 0x202020,
+    bar: 0x101010,
+    border: 1,
+    title: 0x000000,
+    title_ink: 0xFF2020,
+    bevel: false,
+    title2: None,
+    wall_pattern: 5,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+const TURBO16: Palette = Palette {
+    wall_top: 0x0A1030,
+    wall_bottom: 0x000000,
+    window: neo_look::LOOKS[25].colours.window,
+    page: neo_look::LOOKS[25].colours.page,
+    ink: neo_look::LOOKS[25].colours.ink,
+    muted: neo_look::LOOKS[25].colours.muted,
+    line: neo_look::LOOKS[25].colours.line,
+    accent: 0x2050E0,
+    amber: 0x2050E0,
+    tile: 0x202020,
+    bar: 0x101010,
+    border: 1,
+    title: 0xD8D8E0,
+    title_ink: 0x000000,
+    bevel: false,
+    title2: Some(0x6A6A78),
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Night Cat (step 378): black and red-orange with heavy bevels; a
+/// purple variant (`NIGHTCAT PURPLE`). Inspired by: Atari Jaguar (1993).
+const NIGHTCAT: Palette = Palette {
+    wall_top: neo_look::LOOKS[26].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[26].colours.wall_bottom,
+    window: neo_look::LOOKS[26].colours.window,
+    page: neo_look::LOOKS[26].colours.page,
+    ink: neo_look::LOOKS[26].colours.ink,
+    muted: neo_look::LOOKS[26].colours.muted,
+    line: neo_look::LOOKS[26].colours.line,
+    accent: neo_look::LOOKS[26].colours.accent,
+    amber: 0xFF5A1E,
+    tile: 0x2A2A2A,
+    bar: 0x1A1A1A,
+    border: 2,
+    title: 0xC8321E,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: Some(0xFF8A3C),
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+const NIGHTCAT_PURPLE: Palette = Palette {
+    wall_top: 0x0A0A0A,
+    wall_bottom: 0x240A30,
+    window: neo_look::LOOKS[26].colours.window,
+    page: neo_look::LOOKS[26].colours.page,
+    ink: neo_look::LOOKS[26].colours.ink,
+    muted: neo_look::LOOKS[26].colours.muted,
+    line: 0x4A2A5A,
+    accent: 0xB050FF,
+    amber: 0xB050FF,
+    tile: 0x2A2A2A,
+    bar: 0x1A1A1A,
+    border: 2,
+    title: 0x6A2AB0,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: Some(0xB070F0),
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Starke (step 998): one strong colour (red) on white, black ink, flat
+/// square cards, a red title strip with white words, no glass.
+/// Inspired by: the Puma Phone look (Sagem and Puma, 2010).
+const STARKE: Palette = Palette {
+    wall_top: neo_look::LOOKS[27].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[27].colours.wall_bottom,
+    window: neo_look::LOOKS[27].colours.window,
+    page: neo_look::LOOKS[27].colours.page,
+    ink: neo_look::LOOKS[27].colours.ink,
+    muted: neo_look::LOOKS[27].colours.muted,
+    line: neo_look::LOOKS[27].colours.line,
+    accent: neo_look::LOOKS[27].colours.accent,
     amber: 0xD0021B,
     tile: 0xFFFFFF,
     bar: 0xFFFFFF,
@@ -563,17 +982,34 @@ const STARKE: Palette = Palette {
     wall_pattern: 0,
     square: true,
     title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
-const STARKE_LOOK: u64 = 17;
+const STARKE_LOOK: u64 = 27;
 /// The Roots stripes, top to bottom.
 const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
 /// 0 Neo Silver, 1 ICE Look (ICE 4), 2 Roots, 3 ICE 8, 4 Grey Office,
 /// 5 Clear Grey, 6 Ја волим Србију, 7 high contrast; 8 Ambient, 9 AmigaOS
 /// 4, 10 Workbench, 11 AROS, 12 Gold Cabinet, 13 GEOS, 14 Spectrum, 15
-/// SymbOS, 16 Grey Office 2000 (23 December 2026), 17 Starke (step 998).
+/// SymbOS, 16 Grey Office 2000 (23 December 2026); 17 Glass, 18 Retro
+/// Window, 19 Soft Dock, 20 Frost, 21 GEM, 22 MiNT, 23 Press Desk, 24 Lilac
+/// Pad, 25 Turbo Black, 26 Night Cat (round 9, 24 December 2026), 27 Starke (step 998).
 static LOOK: AtomicU64 = AtomicU64::new(0);
 /// How many looks Win+L goes through.
-const LOOKS: u64 = 18;
+const LOOKS: u64 = 28;
+/// Retro Window's variant (step 318): 0 Windows 3.1, 1 95, 2 ME.
+static RETRO_MODE: AtomicU64 = AtomicU64::new(1);
+/// Turbo Black's 16-bit mode (step 377); 8-bit when off.
+static TURBO16_ON: AtomicBool = AtomicBool::new(false);
+/// Night Cat's purple variant (step 378).
+static NIGHT_PURPLE: AtomicBool = AtomicBool::new(false);
+/// Glass without transparency (step 317, *Reduced transparency*): a solid
+/// tint instead of the desk showing through.
+static GLASS_SOLID: AtomicBool = AtomicBool::new(false);
+/// GEM menus that drop when the pointer touches their title (step 322,
+/// A3; off by default).
+static GEM_DROP: AtomicBool = AtomicBool::new(false);
 /// The Spectrum look's number (step 308).
 const SPECTRUM_LOOK: u64 = 14;
 /// The look of a theme file (step 224): its colours come from Neo DOS's
@@ -607,8 +1043,42 @@ fn set_custom_colour(k: u64, v: u32) {
     *field = v & 0xFF_FFFF;
 }
 fn pal() -> &'static Palette {
+    if PAPER_ON.load(Ordering::Relaxed) {
+        return &PAPER;
+    }
     palette_of(LOOK.load(Ordering::Relaxed))
 }
+
+/// The Paper look of the Offline day (step 577b): off-white paper, black
+/// ink, one grey, no colour and square corners, like an e-ink page. It lies
+/// over whichever look is on (`PAPER ON`, and OFFLINE ON puts it on), so
+/// the look comes back as it was. Inspired by: Mudita Pure (2021), the
+/// reMarkable tablet (2017), Kindle's e-ink (2007).
+static PAPER_ON: AtomicBool = AtomicBool::new(false);
+const PAPER: Palette = Palette {
+    wall_top: 0xEEEBE3,
+    wall_bottom: 0xE2DED4,
+    window: 0xF6F4EE,
+    page: 0xFBFAF6,
+    ink: 0x1A1A1A,
+    muted: 0x6A6A66,
+    line: 0x8A8A86,
+    accent: 0x2A2A2A,
+    amber: 0x4A4A4A,
+    tile: 0xF0EDE6,
+    bar: 0xE6E2DA,
+    border: 1,
+    title: 0xE6E2DA,
+    title_ink: 0x1A1A1A,
+    bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
 /// The colours of any look, also one not on now (the chooser's live
 /// preview, step 309).
 fn palette_of(look: u64) -> &'static Palette {
@@ -623,6 +1093,22 @@ fn palette_of(look: u64) -> &'static Palette {
         SPECTRUM_LOOK => &SPECTRUM,
         15 => &SYMBOS,
         16 => &OFFICE2000,
+        17 => &GLASS,
+        18 => match RETRO_MODE.load(Ordering::Relaxed) {
+            0 => &RETRO31,
+            2 => &RETROME,
+            _ => &RETRO95,
+        },
+        19 => &SOFTDOCK,
+        20 => &FROST,
+        21 => &GEM,
+        22 => &MINT,
+        23 => &PRESS,
+        24 => &LILAC,
+        25 if TURBO16_ON.load(Ordering::Relaxed) => &TURBO16,
+        25 => &TURBO8,
+        26 if NIGHT_PURPLE.load(Ordering::Relaxed) => &NIGHTCAT_PURPLE,
+        26 => &NIGHTCAT,
         1 => &ICE,
         2 => &ROOTS,
         3 => &ICE8,
@@ -1309,6 +1795,7 @@ impl Window {
             return welcome(s, (x, y));
         };
         let (w, wh) = self.size();
+        FRAME_TRUST.store(1, Ordering::Relaxed);
         frame(s, (x, y), (w, wh), core::str::from_utf8(&self.title).unwrap_or("?").trim_end_matches('\0'));
         // Only rows and columns inside the clip are copied.
         let (cx0, cy0, cx1, cy1) = s.clip();
@@ -1528,6 +2015,9 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     effects::overlay(s, (desk_w(), desk_h(), desk_top()), pal().accent, pal().ink);
     // Коло, the screen saver of Ја волим Србију (step 595), over all.
     srbija::kolo(s, desk_w(), desk_h());
+    // Step 283: the screen saver of the other looks; step 313: Concert.
+    savers::concert(s, desk_w(), desk_h());
+    savers::draw(s, desk_w(), desk_h(), (now.0, now.1));
     if let Some(sc) = desk.screen {
         if let Some(w) = windows.iter().flatten().find(|w| w.seq == sc.seq) {
             let (x0, y0, x1, y1) = s.clip();
@@ -1726,11 +2216,51 @@ fn wallpaper(s: &Screen) {
                 s.put(x, y, pal().wall_bottom);
             }
         }
+    } else if pal().wall_pattern == 4 {
+        lilac_floor(s);
+    } else if pal().wall_pattern == 5 {
+        // Turbo Black 8-bit (step 377): black with a dark red grid.
+        s.rect(0, 0, desk_w(), desk_h(), pal().wall_top);
+        for y in (0..desk_h()).step_by(16) {
+            s.rect(0, y, desk_w(), 1, 0x400000);
+        }
+        for x in (0..desk_w()).step_by(16) {
+            s.rect(x, 0, 1, desk_h(), 0x400000);
+        }
     } else {
         for y in 0..desk_h() {
             s.rect(0, y, desk_w(), 1, page_tint(mix(pal().wall_top, pal().wall_bottom, y, desk_h())));
         }
     }
+}
+
+/// Lilac Pad's desk (step 376): a lilac sky over a floor of tiles that
+/// runs away to the horizon, as the tilted floors of 16-bit games. It is
+/// a still picture, so *Reduced motion* has nothing to stop.
+/// Inspired by: Mode 7 floors on the Super Famicom (1990).
+fn lilac_floor(s: &Screen) {
+    let (w, h) = (desk_w(), desk_h());
+    let horizon = h * 2 / 5;
+    for y in 0..horizon {
+        s.rect(0, y, w, 1, mix(pal().wall_top, 0xF0E8FF, y, horizon));
+    }
+    for y in horizon..h {
+        // Depth: rows near the horizon are far away and small.
+        let d = (y - horizon + 1).max(1);
+        let z = 4096 / d;
+        for x in 0..w {
+            let u = (x - w / 2) * z / 64;
+            let cell = ((u.div_euclid(64)) + z / 8) % 2 == 0;
+            let c = if cell { pal().wall_bottom } else { mix(pal().wall_bottom, 0xFFFFFF, 1, 3) };
+            s.put(x, y, mix(0xE0D8F0, c, d, d + 6));
+        }
+    }
+}
+
+/// The desk's colour behind a point, for the glass title bars (step
+/// 317): the gradient's row, as the desk is drawn.
+fn wall_at(y: i32) -> u32 {
+    mix(pal().wall_top, pal().wall_bottom, y.clamp(0, desk_h()), desk_h().max(1))
 }
 
 /// The ICE stipple on the desk (step 267, THEMES.md Q3): off by default,
@@ -1812,6 +2342,8 @@ fn draw(s: &Screen) {
 
     // The Gramophone tile (step 383), when it is shown.
     roots::draw(s);
+    // The look's animated corner (steps 600 to 608).
+    anim::draw(s);
 }
 
 /// The Calculator tile (Kalkulator), on the right under the Meter (bottom
@@ -2068,8 +2600,36 @@ fn measure(last: &mut neo_rt::Stats) {
     RAM_ALL.store(mib(now.ram_frames), Ordering::Relaxed);
     RAM_USED.store(mib(now.ram_frames.saturating_sub(now.free_frames)), Ordering::Relaxed);
     THREADS.store(now.threads, Ordering::Relaxed);
+    energy();
     BEATS.fetch_add(1, Ordering::Relaxed);
     *last = now;
+}
+
+/// The processor's draw for the Meter (step 579b): the energy counter
+/// (RAPL, kernel call 46, "rapl <kind> <microjoules> <ticks>") read with
+/// the clock; milliwatts from the difference, 0 where there is none (a
+/// virtual machine, an older processor). Same sum as Neo DOS's ENERGY.
+static ENERGY_LAST: AtomicU64 = AtomicU64::new(0);
+static ENERGY_TICKS: AtomicU64 = AtomicU64::new(0);
+static ENERGY_MW: AtomicU64 = AtomicU64::new(0);
+fn energy() {
+    let mut buf = [0u8; 96];
+    let n = neo_rt::hardware(FOCUS, neo_rt::HW_ENERGY, &mut buf).unwrap_or(0).min(buf.len());
+    let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    let mut w = text.split_whitespace();
+    if w.next() != Some("rapl") {
+        ENERGY_MW.store(0, Ordering::Relaxed);
+        return;
+    }
+    let _kind = w.next();
+    let uj: u64 = w.next().and_then(|v| v.parse().ok()).unwrap_or(0);
+    let ticks: u64 = w.next().and_then(|v| v.parse().ok()).unwrap_or(0);
+    let (e0, t0) = (ENERGY_LAST.swap(uj, Ordering::Relaxed), ENERGY_TICKS.swap(ticks, Ordering::Relaxed));
+    let dt = ticks.saturating_sub(t0);
+    if t0 == 0 || dt == 0 || uj < e0 {
+        return;
+    }
+    ENERGY_MW.store((uj - e0) * 100 / dt / 1000, Ordering::Relaxed);
 }
 
 /// A number into text without a heap.
@@ -2150,6 +2710,22 @@ fn meter(s: &Screen) {
     let t = THREADS.load(Ordering::Relaxed);
     let n = number(t, &mut d);
     s.text(mx_at() + MW - 10 - 8 * n.len() as i32, my_at() + 118, n, 1, pal().ink);
+    // Step 579b: the processor's draw in watts between the label and the
+    // count, where the counter answers ("18 W").
+    let mw = ENERGY_MW.load(Ordering::Relaxed);
+    if mw > 0 {
+        let mut e = [0u8; 20];
+        let mut wt = lang::Txt::new();
+        wt.push(number((mw + 500) / 1000, &mut e));
+        wt.push(" W");
+        s.text(
+            mx_at() + MW - 26 - 8 * (n.len() + wt.as_str().len()) as i32,
+            my_at() + 118,
+            wt.as_str(),
+            1,
+            pal().accent,
+        );
+    }
     lightning(s, cpu);
 }
 
@@ -2241,6 +2817,16 @@ const LOOK_NAMES: [(&str, &str); LOOKS as usize] = [
     ("Spectrum", "Spectrum"),
     ("SymbOS", "SymbOS"),
     ("Siva kancelarija 2000", "Grey Office 2000"),
+    ("Staklo", "Glass"),
+    ("Retro prozor", "Retro Window"),
+    ("Meki dok", "Soft Dock"),
+    ("Inje", "Frost"),
+    ("GEM", "GEM Look"),
+    ("MiNT", "MiNT Look"),
+    ("Štamparski sto", "Press Desk"),
+    ("Lila pad", "Lilac Pad"),
+    ("Turbo crno", "Turbo Black"),
+    ("Noćna mačka", "Night Cat"),
     ("Starke (jaka boja)", "Starke (one strong colour)"),
 ];
 /// Three colours that stand for a look, on the Bar's look button.
@@ -2262,6 +2848,16 @@ fn look_swatch(look: u64) -> [u32; 3] {
         SPECTRUM_LOOK => [0xD70000, 0xD7D700, 0x00D7D7],
         15 => [0x000080, 0xC0C0C0, 0x0000FF],
         16 => [0x3A6EA5, 0xD4D0C8, 0x0A246A],
+        17 => [0x2E6E9E, 0x9CC4E4, 0xF0F4F8],
+        18 => [0x008080, 0xC0C0C0, 0x000080],
+        19 => [0x15A6F0, 0xF6F6F6, 0xE95420],
+        20 => [0x1E2A44, 0x5A3C6E, 0x2CA7F8],
+        21 => [0x00A000, 0xFFFFFF, 0x000000],
+        22 => [0x5A7A8C, 0xC0C0C0, 0x0000A0],
+        23 => [0x8A8A8A, 0xFFFFFF, 0x0060A0],
+        24 => [0xC8B8E8, 0x6A4FB0, 0xE6E4EA],
+        25 => [0x000000, 0xE00000, 0x2050E0],
+        26 => [0x0A0A0A, 0xFF5A1E, 0xC8321E],
         STARKE_LOOK => [0xD0021B, 0xFFFFFF, 0x111111],
         _ => [0x5A8086, 0x0D6F78, 0xE4E8E5],
     }
@@ -2280,8 +2876,8 @@ fn next_look() -> u64 {
         SRBIJA_LOOK => CONTRAST_LOOK,
         // The looks of 23 December 2026 follow, then Neo Silver again.
         CONTRAST_LOOK => 8,
-        n @ 8..=15 => n + 1,
-        16 => STARKE_LOOK,
+        n @ 8..=25 => n + 1,
+        26 => STARKE_LOOK,
         _ => 0,
     }
 }
@@ -2582,6 +3178,16 @@ fn say_look(dog: &mut Dijana) {
         SPECTRUM_LOOK => dog.say("Spectrum! Probaj CLASH u Neo DOS-u.", "Spectrum! Try CLASH in Neo DOS."),
         15 => dog.say("SymbOS: Windows 95 na 8 bita.", "SymbOS: Windows 95 on 8 bits."),
         16 => dog.say("Siva kancelarija 2000.", "Grey Office 2000."),
+        17 => dog.say("Staklo: sto se vidi kroz naslove.", "Glass: the desk shows through the titles."),
+        18 => dog.say("Retro prozor. Probaj RETRO 31 ili ME.", "Retro Window. Try RETRO 31 or ME."),
+        19 => dog.say("Meki dok: blago i zaobljeno.", "Soft Dock: gentle and rounded."),
+        20 => dog.say("Inje: tamno staklo.", "Frost: dark glass."),
+        21 => dog.say("GEM, kao Atari ST. Probaj GEM DROP ON.", "GEM, as the Atari ST. Try GEM DROP ON."),
+        22 => dog.say("MiNT: TOS u boji.", "MiNT: TOS in colour."),
+        23 => dog.say("Štamparski sto: lenjir na svakom prozoru.", "Press Desk: a ruler on every window."),
+        24 => dog.say("Lila pad: pod do horizonta.", "Lilac Pad: a floor to the horizon."),
+        25 => dog.say("Turbo crno. Probaj TURBO 16.", "Turbo Black. Try TURBO 16."),
+        26 => dog.say("Noćna mačka. Probaj NIGHTCAT PURPLE.", "Night Cat. Try NIGHTCAT PURPLE."),
         STARKE_LOOK => dog.say("Starke: jedna jaka boja, ravno i jasno.", "Starke: one strong colour, flat and clear."),
         _ => dog.say("Opet Neo Srebro.", "Neo Silver again."),
     }
@@ -2929,8 +3535,6 @@ enum MAct {
     Recnik,
     /// The look chooser (step 438).
     Looks,
-    /// The Neo Kit's list of 100 000 rows and its tabs (step 222).
-    Kit,
     /// A command typed into Neo DOS, in front: NET (step 625), GFX (step
     /// 333).
     Dos(&'static str, (&'static str, &'static str)),
@@ -3121,6 +3725,17 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             // Round 8: the pointer editor (371), the Spectrum's CLASH (308),
             // the ICE stipple (267), Quill (194 to 197).
             MAct::Dos("pointer edit", ("Uređivač pokazivača", "Pointer editor")),
+            // Round 9: Theme Central (439) and the time machine (440).
+            MAct::Dos("theme central", ("Centrala tema", "Theme Central")),
+            MAct::Dos("era", ("Vremeplov izgleda", "Time machine of looks")),
+            // Round 10: the resident (620) and the look's animation (600).
+            MAct::Dos("resident next", ("Stanar (sledeći)", "Resident (next)")),
+            MAct::Dos("anim", ("Animacija izgleda", "The look's animation")),
+            MAct::Dos("soundset auto", ("Zvuci izgleda", "The look's sounds")),
+            // Round 11: the screen saver (283), Concert (313), trust (359).
+            MAct::Dos("saver test", ("Čuvar ekrana (proba)", "Screen saver (try)")),
+            MAct::Dos("concert on", ("Gramofon › Koncert", "Gramophone › Concert")),
+            MAct::Dos("trust on", ("Boje poverenja", "Trust colours")),
             MAct::Dos("clash", ("Spectrum › CLASH", "Spectrum › CLASH")),
             MAct::Dos("ice stipple on", ("ICE › Šara na stolu", "ICE › Desk stipple")),
             MAct::Dos("quill", ("Pero (tekst, Markdown, izvoz)", "Quill (text, Markdown, export)")),
@@ -3133,7 +3748,6 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Neo(TOUR_ITEM),
             MAct::Recnik,
             MAct::Dos("help topics", ("Pomoć za ceo sistem", "Help for the system")),
-            MAct::Kit,
             MAct::Dos("thumb", ("Sličice", "Thumbnails")),
             MAct::Dos("guru", ("Poslednji pad (GURU)", "Last crash (GURU)")),
             // Step 876: About Voyager, the homage.
@@ -3283,11 +3897,6 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
             let mut t = lang::Txt::new();
             t.push("Neo SysInfo");
             (t, "Neo SysInfo")
-        }
-        MAct::Kit => {
-            let mut t = lang::Txt::new();
-            t.push("Neo Kit (lista, gadžeti, ikone)");
-            (t, "Neo Kit (list, gadgets, icons)")
         }
         MAct::Caretaker => {
             let mut t = lang::Txt::new();
@@ -3759,8 +4368,11 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     if MENU_OPEN.load(Ordering::Relaxed) {
         s.rect(1, desk_h() - 38, 66, 36, pal().window);
     }
-    s.sprite(4, desk_h() - 31, &dijana::HEAD, dijana::HEAD_W, &dijana::PALETTE, 1);
-    roots::head_over(s, (4, desk_h() - 31));
+    savers::strip(s, desk_w(), desk_h() - 39);
+    resident_head(s, (4, desk_h() - 31));
+    if RESIDENT.load(Ordering::Relaxed) == 0 {
+        roots::head_over(s, (4, desk_h() - 31));
+    }
     s.text(36, desk_h() - 28, lang::pick_one("Neo", "Neo").as_str(), 1, pal().ink);
     s.rect(70, desk_h() - 32, 1, 24, pal().line);
     let (order, n) = tasks(windows);
@@ -3949,6 +4561,59 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
             None => s.rect(x + b, y + b, w - 2 * b, TITLE_H - b, pal().title),
         }
     }
+    if LOOK.load(Ordering::Relaxed) == 5 {
+        // Clear Grey (step 319): the Clearlooks title bar, light at the top
+        // and a shade darker below, with the soft green-grey line of its
+        // selection under it. Inspired by: Clearlooks (GNOME 2, 2005).
+        for r in 1..TITLE_H {
+            s.rect(x + 1, y + r, w - 2, 1, mix(0xF4F3F1, 0xCFCCC6, r, TITLE_H));
+        }
+        s.rect(x + 1, y + TITLE_H - 2, w - 2, 2, 0x8FA889);
+    }
+    if pal().glass != 0 {
+        // Glass and Frost (steps 317, 321): the desk shows through the
+        // title bar, tinted light or dark; a light sheen on the top half.
+        // With GLASS SOLID (reduced transparency) one steady tint.
+        let b = pal().border;
+        let solid = GLASS_SOLID.load(Ordering::Relaxed);
+        let (tint, k) = if pal().glass == 1 { (0xFFFFFF, 2) } else { (0x101820, 2) };
+        for r in 0..TITLE_H - b {
+            let behind = if solid { pal().title } else { wall_at(y + b + r) };
+            let mut c = mix(behind, tint, k, 3);
+            if r < (TITLE_H - b) / 2 {
+                c = mix(c, 0xFFFFFF, 1, 5);
+            }
+            s.rect(x + b, y + b + r, w - 2 * b, 1, c);
+        }
+    }
+    if pal().title_pattern {
+        // GEM (step 322, A2): the title bar dotted, the name on white.
+        for r in (3..TITLE_H - 3).step_by(2) {
+            for c in (4 + (r / 2) % 2 * 1..w - 4).step_by(2) {
+                s.put(x + c, y + r, pal().ink);
+            }
+        }
+        let n = title.chars().count() as i32;
+        s.rect(x + 6, y + 4, n * 8 + 8, TITLE_H - 8, pal().page);
+    }
+    if pal().rulers {
+        // Press Desk (step 324): a ruler under the title, one mark a
+        // millimetre (4 pixels at 100 %), longer at 5 and 10.
+        let ry = y + TITLE_H - 7;
+        s.rect(x + 2, ry, w - 4, 6, 0xF4F4F4);
+        let mut k = 0;
+        while 4 * k < w - 8 {
+            let len = if k % 10 == 0 {
+                6
+            } else if k % 5 == 0 {
+                4
+            } else {
+                2
+            };
+            s.rect(x + 4 + 4 * k, ry + 6 - len, 1, len, pal().muted);
+            k += 1;
+        }
+    }
     if pal().title_lines {
         // GEOS: thin black lines across the title bar, the name on a white
         // gap (drawn below).
@@ -3987,7 +4652,18 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
     s.rect(x + mx - 4, y + my + 2, 9, 3, pal().line);
     max_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
     s.text(x + 10, y + 6, title, 1, pal().title_ink);
+    // Trust colours (step 359): whose window it is, as a stripe on the
+    // left of the title bar.
+    if savers::TRUST.load(Ordering::Relaxed) {
+        let b = pal().border;
+        let kind = FRAME_TRUST.swap(0, Ordering::Relaxed);
+        s.rect(x + b, y + b, 4, TITLE_H - b, savers::trust_colour(kind));
+    }
 }
+
+/// Whose the next frame is (step 359): 0 the system's own windows, 1 a
+/// program's, 2 from outside (the Linux box); set just before `frame`.
+static FRAME_TRUST: core::sync::atomic::AtomicU8 = core::sync::atomic::AtomicU8::new(0);
 
 /// Grey Office's raised 3D edge (step 145): white on the top and left,
 /// grey on the bottom and right, two pixels, as NT 4.0's windows.
@@ -4335,11 +5011,49 @@ const LOOK_WORDS: [&str; LOOKS as usize] = [
     "spectrum",
     "symbos",
     "office2000",
+    "glass",
+    "retro",
+    "softdock",
+    "frost",
+    "gem",
+    "mint",
+    "pressdesk",
+    "lilac",
+    "turbo",
+    "nightcat",
     "starke",
 ];
 /// The order the chooser lists the looks in (as Win+L goes round).
-const LOOK_ORDER: [u64; LOOKS as usize] =
-    [0, 1, 3, 2, 4, 5, SRBIJA_LOOK, CONTRAST_LOOK, 8, 9, 10, 11, 12, 13, 14, 15, 16, STARKE_LOOK];
+const LOOK_ORDER: [u64; LOOKS as usize] = [
+    0,
+    1,
+    3,
+    2,
+    4,
+    5,
+    SRBIJA_LOOK,
+    CONTRAST_LOOK,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    STARKE_LOOK,
+];
 
 /// The Welcome window shows the Neo Kit (step 222): a list of 100 000
 /// rows and tabs.
@@ -4475,7 +5189,7 @@ fn kit_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
         ("Klik na naslov slaže, drugi obrće.", "A click on a title sorts, again reverses."),
         ("Točkić i strelice listaju.", "The wheel and the arrows scroll."),
         ("KIT u Neo DOS-u meri brzinu.", "KIT in Neo DOS times it."),
-        ("Inspirisano: MUI Listview, BeOS.", "Inspired by: MUI Listview, BeOS."),
+        ("Inspirisano: MUI Listview (AmigaOS).", "Inspired by: MUI Listview (AmigaOS)."),
     ];
     let mut ty = r.1 + 8;
     for (sr, en) in lines {
@@ -4511,31 +5225,31 @@ fn looks_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
         mini_preview(s, (rx, ry), look);
         let (sr, en) = LOOK_NAMES[look as usize];
         let name = lang::pick_one(sr, en);
-        s.text(rx + 52, ry + 3, cut(name.as_str(), 20), 1, pal().ink);
+        s.text(rx + 34, ry + 3, cut(name.as_str(), 12), 1, pal().ink);
         if look == now {
             s.rect(rx + LOOKS_COL - 22, ry + 5, 6, 6, pal().accent);
         }
     }
 }
 
-/// The chooser's columns: two of nine rows.
-const LOOKS_COL: i32 = 218;
+/// The chooser's columns: three of nine rows (round 9: 27 looks).
+const LOOKS_COL: i32 = 144;
 const LOOKS_PER_COL: usize = 9;
 fn look_row_at((x, y): (i32, i32), k: usize) -> (i32, i32) {
     (x + 16 + LOOKS_COL * (k / LOOKS_PER_COL) as i32, looks_top(y) + LOOKS_ROW * (k % LOOKS_PER_COL) as i32)
 }
 
-/// A look drawn small, 44 x 18 (step 309): the desk, and a window on it.
+/// A look drawn small, 30 x 18 (step 309): the desk, and a window on it.
 fn mini_preview(s: &Screen, (x, y): (i32, i32), look: u64) {
     let p = palette_of(look);
-    let (w, h) = (44, 18);
+    let (w, h) = (30, 18);
     for r in 0..h {
         s.rect(x, y + r, w, 1, mix(p.wall_top, p.wall_bottom, r, h));
     }
     if p.wall_pattern == 2 {
         s.rect(x + 3, y + 3, w - 6, h - 6, 0xD7D7D7);
     }
-    let (wx, wy, ww, wh) = (x + 7, y + 3, 32, 13);
+    let (wx, wy, ww, wh) = (x + 4, y + 3, 23, 13);
     s.rect(wx, wy, ww, wh, p.window);
     s.frame(wx, wy, ww, wh, p.line);
     for k in 0..ww - 2 {
@@ -4546,8 +5260,8 @@ fn mini_preview(s: &Screen, (x, y): (i32, i32), look: u64) {
         s.rect(wx + 1 + k, wy + 1, 1, 4, c);
     }
     s.rect(wx + 2, wy + 6, ww - 4, wh - 8, p.page);
-    s.rect(wx + 4, wy + 8, 16, 1, p.ink);
-    s.rect(wx + 4, wy + 10, 11, 1, p.ink);
+    s.rect(wx + 4, wy + 8, 10, 1, p.ink);
+    s.rect(wx + 4, wy + 10, 7, 1, p.ink);
     s.rect(wx + ww - 7, wy + 8, 3, 3, p.accent);
     s.frame(x, y, w, h, pal().line);
 }
@@ -5296,6 +6010,110 @@ fn caretaker_heat(s: &Screen, (x, y): (i32, i32), (w, _wh): (i32, i32)) {
 /// (step 371).
 static MORE_PAGE: AtomicU64 = AtomicU64::new(0);
 const POINTER_EDITOR: u64 = 1;
+/// Theme Central (step 439) and the time machine of looks (step 440).
+const THEME_CENTRAL: u64 = 2;
+const TIME_MACHINE: u64 = 3;
+/// Theme Central's rows: the colour (its theme-file key number) and its
+/// name. The look before the first change comes back with *Back*.
+const TC_ROWS: [(u64, &str, &str); 10] = [
+    (0, "Sto gore", "Desk, top"),
+    (1, "Sto dole", "Desk, bottom"),
+    (2, "Prozor", "Window"),
+    (3, "Strana", "Page"),
+    (4, "Mastilo", "Ink"),
+    (5, "Tiho", "Muted"),
+    (6, "Linija", "Line"),
+    (7, "Naglasak", "Accent"),
+    (11, "Naslov", "Title"),
+    (12, "Slova naslova", "Title words"),
+];
+/// Sixteen colours to pick from: greys, Neo's teal, navy, lilac, the
+/// Roots red, gold and green, orange and sand.
+const TC_CHIPS: [u32; 16] = [
+    0x000000, 0x404040, 0x808080, 0xC0C0C0, 0xFFFFFF, 0x1C3236, 0x5A8086, 0x0D6F78, 0x0A246A, 0x3A6EA5, 0x6A4FB0,
+    0xC8102E, 0xF2B705, 0x1E8C3A, 0xFF5A1E, 0xF4E9D2,
+];
+const TC_Y: i32 = 44;
+const TC_ROW: i32 = 17;
+const TC_CHIP_X: i32 = 214;
+/// The look on before Theme Central's first change.
+static TC_BEFORE: AtomicU64 = AtomicU64::new(u64::MAX);
+/// What a click on Theme Central hit.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum TcHit {
+    Chip(usize, usize),
+    Save,
+    Back,
+}
+fn tc_field(p: &Palette, key: u64) -> u32 {
+    match key {
+        0 => p.wall_top,
+        1 => p.wall_bottom,
+        2 => p.window,
+        3 => p.page,
+        4 => p.ink,
+        5 => p.muted,
+        6 => p.line,
+        7 => p.accent,
+        11 => p.title,
+        _ => p.title_ink,
+    }
+}
+
+/// Theme Central (step 439): every colour of the look on now, a click on
+/// a chip changes it live (the look becomes your own), *Save* writes it
+/// as a theme file through Neo DOS, *Back* returns to the look before.
+/// Easy on top; the theme file (step 224) is the power underneath.
+/// Inspired by: the Appearance panel of Mac OS 8 (1997), Kaleidoscope
+/// (Mac, 1990s), the Palette editor of Workbench Preferences (1985).
+fn theme_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
+    frame(s, (x, y), (w, wh), "Centrala tema · Theme Central");
+    s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
+    for (r, (key, sr, en)) in TC_ROWS.iter().enumerate() {
+        let ry = y + TC_Y + r as i32 * TC_ROW;
+        let name = lang::pick_one(sr, en);
+        s.text(x + 16, ry + 2, cut(name.as_str(), 14), 1, pal().ink);
+        s.rect(x + 140, ry, 60, TC_ROW - 3, tc_field(pal(), *key));
+        s.frame(x + 140, ry, 60, TC_ROW - 3, pal().line);
+        for (k, c) in TC_CHIPS.iter().enumerate() {
+            s.rect(x + TC_CHIP_X + 14 * k as i32, ry + 1, 12, TC_ROW - 5, *c);
+        }
+    }
+    for (k, (sr, en)) in [("Sačuvaj", "Save"), ("Natrag", "Back")].iter().enumerate() {
+        let (bx, by, bw, bh) = pe_button_at(k);
+        let lit = k == 0;
+        let (fill, ink) = if lit { (pal().accent, pal().page) } else { (pal().page, pal().ink) };
+        s.rect(x + bx, y + by, bw, bh, fill);
+        s.frame(x + bx, y + by, bw, bh, pal().line);
+        lang::draw(s, x + bx + 8, y + by + 5, (*sr, *en), ink, ink);
+    }
+}
+
+/// The time machine of looks (step 440): the systems by year; a click
+/// turns the desk into that era, every function stays.
+fn era_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
+    frame(s, (x, y), (w, wh), "Vremeplov izgleda · Time machine");
+    s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
+    lang::draw(s, x + 16, y + 42, ("Izaberi godinu.", "Pick a year."), pal().muted, pal().muted);
+    let now = LOOK.load(Ordering::Relaxed);
+    for (k, (year, look)) in neo_look::ERAS.iter().enumerate() {
+        let (rx, ry) = era_cell((x, y), k);
+        if *look == now {
+            s.rect(rx - 3, ry - 3, LOOKS_COL - 8, LOOKS_ROW - 2, pal().tile);
+        }
+        let mut t = lang::Txt::new();
+        let _ = core::fmt::Write::write_fmt(&mut t, format_args!("{} ", year));
+        let (sr, en) = LOOK_NAMES[*look as usize];
+        t.push(lang::pick_one(sr, en).as_str());
+        s.rect(rx, ry + 2, 8, 8, look_swatch(*look)[1]);
+        s.frame(rx, ry + 2, 8, 8, pal().line);
+        s.text(rx + 12, ry + 2, cut(t.as_str(), 16), 1, pal().ink);
+    }
+}
+/// Eight rows of three columns, from the top left.
+fn era_cell((x, y): (i32, i32), k: usize) -> (i32, i32) {
+    (x + 16 + LOOKS_COL * (k / 8) as i32, y + 64 + LOOKS_ROW * (k % 8) as i32)
+}
 /// The editor's grid: its top left corner in the window and a cell's size.
 const PE_X: i32 = 20;
 const PE_Y: i32 = 46;
@@ -5376,8 +6194,11 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
     if caretaker::PAGE.load(Ordering::Relaxed) != 0 {
         return caretaker_page(s, (x, y), (w, wh));
     }
-    if MORE_PAGE.load(Ordering::Relaxed) == POINTER_EDITOR {
-        return pointer_page(s, (x, y), (w, wh));
+    match MORE_PAGE.load(Ordering::Relaxed) {
+        POINTER_EDITOR => return pointer_page(s, (x, y), (w, wh)),
+        THEME_CENTRAL => return theme_page(s, (x, y), (w, wh)),
+        TIME_MACHINE => return era_page(s, (x, y), (w, wh)),
+        _ => {}
     }
     match EXTRA_PAGE.load(Ordering::Relaxed) {
         0 => {}
@@ -5410,7 +6231,9 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
         // the kernel, as the kernel tells them (the same lines as VER).
         frame(s, (x, y), (w, wh), "O sistemu · About");
         s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
-        s.sprite(x + 20, y + 52, &dijana::FRAMES[0], dijana::W, &dijana::PALETTE, 1);
+        if let Some((f, palette)) = resident_frame(0) {
+            s.sprite(x + 20, y + 52, f, dijana::W, palette, 1);
+        }
         s.text(x + 96, y + 50, "Neo Boing", 2, pal().accent);
         s.text(x + 96, y + 78, "Platinum OS", 2, pal().accent);
         let mut buf = [0u8; 256];
@@ -5460,7 +6283,9 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
     frame(s, (x, y), (w, wh), "Dobrodošli · Welcome");
     s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
     // The logo: Dijana, then the name.
-    s.sprite(x + 20, y + 52, &dijana::FRAMES[0], dijana::W, &dijana::PALETTE, 1);
+    if let Some((f, palette)) = resident_frame(0) {
+        s.sprite(x + 20, y + 52, f, dijana::W, palette, 1);
+    }
     s.text(x + 96, y + 50, "Neo Boing", 2, pal().accent);
     s.text(x + 96, y + 78, "Platinum OS", 2, pal().accent);
     // Step 899 (the owner, 18.12.2026): Dijana says hello and how to
@@ -5603,6 +6428,43 @@ enum Mood {
 }
 
 /// The first resident: which animation, which frame, and what she says.
+/// The resident on the Bar (steps 620 to 623): 0 Dijana, 1 the Mangalica
+/// piglet, 2 the Cat, 3 the Chimpanzee, 4 none. Kept by Neo DOS in
+/// `ENVARC:resident` (`RESIDENT <name>`, View › Resident).
+/// Inspired by: Neko (Mac, 1989), the Office Assistants (1997), without
+/// their ads or data: ours only live on the desk.
+static RESIDENT: AtomicU64 = AtomicU64::new(0);
+/// A frame of the resident now: its pixels and colours; None with no
+/// resident.
+fn resident_frame(frame: usize) -> Option<(&'static [u8], &'static [u32])> {
+    use neo_gfx::residents;
+    let r = match RESIDENT.load(Ordering::Relaxed) {
+        0 => return Some((&dijana::FRAMES[frame][..], &dijana::PALETTE[..])),
+        1 => &residents::PIGLET,
+        2 => &residents::CAT,
+        3 => &residents::CHIMP,
+        _ => return None,
+    };
+    Some((&r.frames[frame % 12][..], r.palette))
+}
+/// The logo follows the resident (step 624): its head on the Bar's Neo
+/// button; with none, the NB monogram.
+fn resident_head(s: &Screen, (x, y): (i32, i32)) {
+    use neo_gfx::residents;
+    let r = match RESIDENT.load(Ordering::Relaxed) {
+        0 => return s.sprite(x, y, &dijana::HEAD, dijana::HEAD_W, &dijana::PALETTE, 1),
+        1 => &residents::PIGLET,
+        2 => &residents::CAT,
+        3 => &residents::CHIMP,
+        _ => {
+            s.rect(x + 2, y + 2, 24, 18, pal().accent);
+            s.text(x + 6, y + 7, "NB", 1, pal().page);
+            return;
+        }
+    };
+    s.sprite(x, y, r.head, dijana::HEAD_W, r.palette, 1);
+}
+
 struct Dijana {
     mood: Mood,
     frame: usize,
@@ -5771,13 +6633,19 @@ impl Dijana {
     }
 
     fn draw(&self, s: &Screen) {
-        let f = &dijana::FRAMES[self.frame];
         // She nods to the beat while the Gramophone plays (step 384).
         let y = dog_y_at() + self.nod();
-        s.sprite(dog_x_at(), y, f, dijana::W, &dijana::PALETTE, DOG_SCALE);
-        roots::dijana_over(s, (dog_x_at(), y), self.frame);
-        let off = neo_gfx::dijana_roots::OFFSET;
-        srbija::dijana_over(s, (dog_x_at(), y), off[self.frame % off.len()]);
+        // The resident picked (steps 620 to 623): Dijana, the piglet, the
+        // Cat or the Chimpanzee, in the same frames; none shows only her
+        // words.
+        if let Some((f, palette)) = resident_frame(self.frame) {
+            s.sprite(dog_x_at(), y, f, dijana::W, palette, DOG_SCALE);
+        }
+        if RESIDENT.load(Ordering::Relaxed) == 0 {
+            roots::dijana_over(s, (dog_x_at(), y), self.frame);
+            let off = neo_gfx::dijana_roots::OFFSET;
+            srbija::dijana_over(s, (dog_x_at(), y), off[self.frame % off.len()]);
+        }
         if let Some((sr, en)) = self.says {
             let (mx, my, mw, mh) = bubble_at();
             let max = ((mw - 20) / 8) as usize;
@@ -6080,6 +6948,9 @@ impl Desk {
             pair(&mut t, "Dugme na Traci", "Bar button", name.as_str());
         } else if inside(calc_at()) {
             pair(&mut t, "Kalkulator", "Calculator", "");
+        } else if inside(anim::at()) && anim::ON.load(Ordering::Relaxed) {
+            let (sr, en) = anim::name();
+            pair(&mut t, sr, en, "");
         } else if p.1 >= desk_h() - 40 {
             pair(&mut t, "Traka", "Bar", "");
         } else {
@@ -6102,6 +6973,34 @@ impl Desk {
             let (bx, by, bw, bh) = pe_button_at(k);
             ((x + bx..x + bx + bw).contains(&px) && (y + by..y + by + bh).contains(&py)).then_some(hit)
         })
+    }
+
+    /// A click on Theme Central (step 439).
+    fn theme_click(&self, (px, py): (i32, i32)) -> Option<TcHit> {
+        if MORE_PAGE.load(Ordering::Relaxed) != THEME_CENTRAL || TOUR_PAGE.load(Ordering::Relaxed) != 0 {
+            return None;
+        }
+        let (x, y) = self.welcome_at((px, py))?;
+        let (r, k) = ((py - y - TC_Y).div_euclid(TC_ROW), (px - x - TC_CHIP_X).div_euclid(14));
+        if (0..TC_ROWS.len() as i32).contains(&r) && (0..TC_CHIPS.len() as i32).contains(&k) {
+            return Some(TcHit::Chip(r as usize, k as usize));
+        }
+        [TcHit::Save, TcHit::Back].into_iter().enumerate().find_map(|(k, hit)| {
+            let (bx, by, bw, bh) = pe_button_at(k);
+            ((x + bx..x + bx + bw).contains(&px) && (y + by..y + by + bh).contains(&py)).then_some(hit)
+        })
+    }
+
+    /// A click on the time machine (step 440): the era's look.
+    fn era_click(&self, (px, py): (i32, i32)) -> Option<u64> {
+        if MORE_PAGE.load(Ordering::Relaxed) != TIME_MACHINE || TOUR_PAGE.load(Ordering::Relaxed) != 0 {
+            return None;
+        }
+        let (x, y) = self.welcome_at((px, py))?;
+        let (c, r) = ((px - x - 16).div_euclid(LOOKS_COL), (py - y - 64 + 3).div_euclid(LOOKS_ROW));
+        let k = c * 8 + r;
+        ((0..3).contains(&c) && (0..8).contains(&r) && (0..neo_look::ERAS.len() as i32).contains(&k))
+            .then(|| neo_look::ERAS[k as usize].1)
     }
 
     fn kit_window(&self, p: (i32, i32)) -> Option<(i32, i32)> {
@@ -7272,6 +8171,99 @@ fn neo_main() -> i64 {
                         add(full_at());
                     }
                 }
+                neo_rt::LOOK_FX if (3..=7).contains(&m.a0) => {
+                    // Round 9: glass solid (317), Retro Window's variant
+                    // (318), Turbo Black's mode (377), Night Cat purple
+                    // (378), GEM menus on touch (322).
+                    match m.a0 {
+                        3 => GLASS_SOLID.store(m.a1 == 1, Ordering::Relaxed),
+                        4 => RETRO_MODE.store(m.a1.min(2), Ordering::Relaxed),
+                        5 => TURBO16_ON.store(m.a1 == 16, Ordering::Relaxed),
+                        6 => NIGHT_PURPLE.store(m.a1 == 1, Ordering::Relaxed),
+                        _ => GEM_DROP.store(m.a1 == 1, Ordering::Relaxed),
+                    }
+                    paint_wall();
+                    add(full_at());
+                }
+                neo_rt::LOOK_FX if m.a0 == 8 => {
+                    // GRAMOPHONE SKIN (steps 312, 328, 441); it shows the
+                    // Gramophone too.
+                    roots::SKIN.store(m.a1.min(5), Ordering::Relaxed);
+                    roots::SHOWN.store(true, Ordering::Relaxed);
+                    roots::PICKED.store(true, Ordering::Relaxed);
+                    add(full_at());
+                }
+                neo_rt::LOOK_FX if m.a0 == 11 => {
+                    // PAPER ON|OFF and the Offline day (step 577b).
+                    PAPER_ON.store(m.a1 == 1, Ordering::Relaxed);
+                    paint_wall();
+                    if m.a1 == 1 {
+                        dog.say("Papir: dan bez mreže, tiho i mirno.", "Paper: an offline day, quiet and calm.");
+                    }
+                    add(full_at());
+                }
+                neo_rt::LOOK_FX if m.a0 == 9 || m.a0 == 10 => {
+                    // THEME CENTRAL (step 439) and ERA (step 440): the page
+                    // in the Welcome window.
+                    if let Some(r) = show_page(&mut desk, 0) {
+                        add(r);
+                    }
+                    MORE_PAGE.store(if m.a0 == 9 { THEME_CENTRAL } else { TIME_MACHINE }, Ordering::Relaxed);
+                    if let Some(r) = desk.welcome() {
+                        add(r);
+                    }
+                }
+                neo_rt::RESIDENT => {
+                    RESIDENT.store(m.a0.min(4), Ordering::Relaxed);
+                    match m.a0 {
+                        0 => dog.say("Dijana je opet tu.", "Dijana is back."),
+                        1 => {
+                            dog.say("Mangulica njuši fajlove kao tartufe.", "The Mangalica sniffs files like truffles.")
+                        }
+                        2 => dog.say("Mačka spava na Traci. Mjau.", "The Cat sleeps on the Bar. Miaow."),
+                        3 => dog.say(
+                            "Šimpanza nosi alat i sve popravlja.",
+                            "The Chimpanzee carries tools and fixes it all.",
+                        ),
+                        _ => dog.say("Bez stanara. Logo je NB.", "No resident. The logo is NB."),
+                    }
+                    add(full_at());
+                }
+                neo_rt::DESK_MORE => {
+                    // Round 11 (desk tag 49): savers, the light strip, trust
+                    // colours, Concert mode.
+                    match m.a0 {
+                        1 => {
+                            savers::KIND.store(m.a1.min(3), Ordering::Relaxed);
+                        }
+                        2 => savers::AFTER_MS.store((m.a1.clamp(10, 86_400) * 1000) as i32, Ordering::Relaxed),
+                        3 => savers::test(),
+                        4 => savers::STRIP.store(m.a1 == 1, Ordering::Relaxed),
+                        5 => savers::TRUST.store(m.a1 == 1, Ordering::Relaxed),
+                        6 => savers::CONCERT.store(m.a1 == 1, Ordering::Relaxed),
+                        _ => savers::pulse(),
+                    }
+                    if m.a0 == 4 && m.a1 == 1 {
+                        savers::pulse();
+                    }
+                    add(full_at());
+                }
+                neo_rt::ANIM => {
+                    match m.a0 {
+                        0 | 1 => anim::ON.store(m.a0 == 1, Ordering::Relaxed),
+                        // Step 610: music starts; the beat and its length.
+                        3 => {
+                            anim::BEAT.store((m.a1 & 0xFFFF) as u32, Ordering::Relaxed);
+                            anim::LEFT.store((m.a1 >> 16).min(600_000) as u32, Ordering::Relaxed);
+                            savers::pulse();
+                        }
+                        _ => {
+                            anim::ON.store(true, Ordering::Relaxed);
+                            anim::SCENE.store(m.a1.min(8), Ordering::Relaxed);
+                        }
+                    }
+                    add(full_at());
+                }
                 neo_rt::LOOK_FX if m.a0 == 2 => {
                     // The ICE stipple (step 267, Q3).
                     ICE_STIPPLE.store(m.a1 == 1, Ordering::Relaxed);
@@ -7410,7 +8402,7 @@ fn neo_main() -> i64 {
                     }
                 }
                 neo_rt::POINTER_MOVED => {
-                    if srbija::activity() {
+                    if srbija::activity() | savers::activity() | savers::concert_activity() {
                         add(full_at());
                     }
                     let sc = SCALE.load(Ordering::Relaxed).max(100);
@@ -7560,7 +8552,16 @@ fn neo_main() -> i64 {
                             desk.buttons = buttons;
                             continue;
                         }
-                        if (clicked || right) && p.1 < MBAR_H {
+                        // Step 952 (the owner, 23 December 2026): a right
+                        // click in the top band of the desk, not on a
+                        // window, pulls down the menu above the pointer.
+                        let band = right
+                            && p.1 >= MBAR_H
+                            && p.1 < MBAR_H + desk_h() / 8
+                            && desk.hit(p).is_none()
+                            && !CTX_OPEN.load(Ordering::Relaxed);
+                        let title = if band { mbar_title_at((p.0, 2)).or(Some(0)) } else { title };
+                        if (clicked || right) && p.1 < MBAR_H || band {
                             add(mbar_area());
                             let to = match title {
                                 Some(t) if pulled != t + 1 || right => t + 1,
@@ -7575,6 +8576,17 @@ fn neo_main() -> i64 {
                             add(mbar_area());
                             desk.buttons = buttons;
                             continue;
+                        }
+                        if GEM_DROP.load(Ordering::Relaxed) && buttons == 0 && p.1 < MBAR_H {
+                            // GEM (step 322, A3): the menu drops when the
+                            // pointer touches its title, no click needed.
+                            if let Some(t) = title.filter(|&t| t + 1 != pulled) {
+                                add(mbar_area());
+                                MBAR_OPEN.store(t as u64 + 1, Ordering::Relaxed);
+                                add(mbar_area());
+                                desk.buttons = buttons;
+                                continue;
+                            }
                         }
                         if pulled != 0 && buttons & 2 != 0 && !clicked {
                             // The right button held: moving along the bar
@@ -7649,14 +8661,6 @@ fn neo_main() -> i64 {
                                         add(r);
                                     }
                                     dog.say("Domar: ko radi i koliko.", "The Caretaker: who works, and how much.");
-                                    add(union(dog_at(), bubble_at()));
-                                }
-                                Some(MAct::Kit) => {
-                                    // The Neo Kit (step 222): 100 000 rows.
-                                    if let Some(r) = show_page(&mut desk, 3) {
-                                        add(r);
-                                    }
-                                    dog.say("Klikni naslov kolone da složiš.", "Click a column title to sort.");
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(MAct::Dos(cmd, _)) => {
@@ -8173,6 +9177,69 @@ fn neo_main() -> i64 {
                             add(r);
                         }
                     }
+                    // A click on Theme Central (step 439).
+                    if let Some(hit) = desk.theme_click(p).filter(|_| clicked) {
+                        match hit {
+                            TcHit::Chip(r, k) => {
+                                let now = LOOK.load(Ordering::Relaxed);
+                                if now != CUSTOM_LOOK {
+                                    TC_BEFORE.store(now, Ordering::Relaxed);
+                                    *custom() = *pal();
+                                }
+                                set_custom_colour(TC_ROWS[r].0, TC_CHIPS[k]);
+                                LOOK.store(0, Ordering::Relaxed);
+                                desk.set_look(CUSTOM_LOOK);
+                                paint_wall();
+                                add(full_at());
+                            }
+                            TcHit::Save => {
+                                let mut line = lang::Txt::new();
+                                line.push("theme central");
+                                for (key, ..) in TC_ROWS.iter() {
+                                    let _ = core::fmt::Write::write_fmt(
+                                        &mut line,
+                                        format_args!(" {:06X}", tc_field(pal(), *key)),
+                                    );
+                                }
+                                for b in
+                                    core::iter::once(0x18).chain(line.as_str().bytes()).chain(core::iter::once(b'\r'))
+                                {
+                                    let _ = neo_rt::type_to_console(FOCUS, b);
+                                }
+                                dog.say("Tema je sačuvana.", "Your theme is saved.");
+                                add(union(dog_at(), bubble_at()));
+                            }
+                            TcHit::Back => {
+                                let before = TC_BEFORE.swap(u64::MAX, Ordering::Relaxed);
+                                if before != u64::MAX && desk.set_look(before) {
+                                    paint_wall();
+                                    add(full_at());
+                                }
+                            }
+                        }
+                        if let Some(r) = desk.welcome() {
+                            add(r);
+                        }
+                    }
+                    // A click on the time machine (step 440).
+                    if let Some(look) = desk.era_click(p).filter(|_| clicked) {
+                        if desk.set_look(look) {
+                            add(full_at());
+                            let word = LOOK_WORDS[look as usize];
+                            for b in core::iter::once(0x18)
+                                .chain(b"setenv save look ".iter().copied())
+                                .chain(word.bytes())
+                                .chain(core::iter::once(b'\r'))
+                            {
+                                let _ = neo_rt::type_to_console(FOCUS, b);
+                            }
+                        }
+                        say_look(&mut dog);
+                        add(union(dog_at(), bubble_at()));
+                        if let Some(r) = desk.welcome() {
+                            add(r);
+                        }
+                    }
                     // A click on the Neo Kit page (step 222).
                     let kit_moved = clicked && desk.kit_click(p);
                     // A click on the Calculator, where no window covers it.
@@ -8199,6 +9266,34 @@ fn neo_main() -> i64 {
                             desk.buttons = buttons;
                             continue;
                         }
+                    }
+                    // Step 1242: a click on the Meter's body opens the
+                    // Caretaker, with one sentence on how busy it is.
+                    let (mx, my, mw, mh) = meter_at();
+                    if clicked
+                        && desk.hit(p).is_none()
+                        && (mx..mx + mw).contains(&p.0)
+                        && (my + 24..my + mh).contains(&p.1)
+                    {
+                        if let Some(r) = show_caretaker(&mut desk, 1) {
+                            add(r);
+                        }
+                        let busy = CPU.load(Ordering::Relaxed);
+                        if busy >= 50 {
+                            dog.say(
+                                "Procesor je zauzet više od pola: Domar pokazuje ko ga drži.",
+                                "The processor is more than half busy: the Caretaker shows who holds it.",
+                            );
+                        } else {
+                            dog.say(
+                                "Procesor je uglavnom slobodan: Domar pokazuje ko šta radi.",
+                                "The processor is mostly free: the Caretaker shows who does what.",
+                            );
+                        }
+                        dog.wake();
+                        add(union(dog_at(), bubble_at()));
+                        desk.buttons = buttons;
+                        continue;
                     }
                     // A click on the Gramophone, where no window covers it.
                     let record = roots::press_at(p).filter(|_| clicked && desk.hit(p).is_none());
@@ -8463,6 +9558,8 @@ fn neo_main() -> i64 {
                 neo_rt::NOTIFY_SHOW => {
                     notes::show(m.a0);
                     add(note_at());
+                    // The light strip pulses with a note (step 574).
+                    savers::pulse();
                     if EXTRA_PAGE.load(Ordering::Relaxed) == 1 {
                         if let Some(r) = desk.welcome() {
                             add(r);
@@ -8638,7 +9735,7 @@ fn neo_main() -> i64 {
                 }
                 neo_rt::WINDOW_DRAWN => {
                     // Typing shows in a window: the desk is in use.
-                    if srbija::activity() {
+                    if srbija::activity() | savers::activity() | savers::concert_activity() {
                         add(full_at());
                     }
                     if let Some(r) = effects::touched(desk_w(), desk_top()) {
@@ -8715,13 +9812,19 @@ fn neo_main() -> i64 {
         if roots::tick(20) {
             add(roots::area());
         }
+        if anim::tick(20) {
+            add(anim::at());
+        }
         // Čika Bre raises his šajkača at the start (step 593).
         if srbija::tick(20) {
             add(srbija::guest_at(desk_w(), desk_h()));
         }
         // Коло after the desk rests (step 595).
-        if srbija::kolo_tick(20) {
+        if srbija::kolo_tick(20) | savers::tick(20) | savers::concert_tick(20) {
             add(full_at());
+        }
+        if savers::strip_tick(20) {
+            add((0, desk_h() - 41, desk_w(), 4));
         }
         if dog.nod() != nod {
             add(dog_at());

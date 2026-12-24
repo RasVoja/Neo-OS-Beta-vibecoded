@@ -28,7 +28,7 @@ fn days(y: i64, m: i64, d: i64) -> i64 {
 }
 
 /// Back from days to (year, month, day).
-fn civil(z: i64) -> (i64, i64, i64) {
+pub(crate) fn civil(z: i64) -> (i64, i64, i64) {
     let z = z + 719_468;
     let era = z.div_euclid(146_097);
     let doe = z - era * 146_097;
@@ -178,7 +178,53 @@ fn month(y: i64, m: i64, today: i64, hs: &[(i64, &'static str, &'static str, boo
     println!("{}{}", tr("Radnih dana: ", "Working days: "), working_days(y, m, hs));
 }
 
+/// The zoom levels from close to far (step 578b), as CALENDAR's words.
+const LEVELS: [&str; 4] = ["day", "week", "month", "year"];
+
+/// CALENDAR IN|OUT (SR UVECAJ|UMANJI, step 578b): the time zoom one level
+/// closer or farther, from the level kept in ENVARC:calzoom (the month at
+/// first); a plain CALENDAR opens at that level. End user: IN and OUT, like
+/// pinching a picture; power user: `CALENDAR YEAR 1999` and the rest still
+/// go straight to a level and a time.
 pub fn command(arg: &str) {
+    let first = arg.split_whitespace().next().unwrap_or("");
+    let kept =
+        crate::var_text("calzoom").map(str::trim).and_then(|k| LEVELS.iter().position(|l| l.eq_ignore_ascii_case(k)));
+    let step: Option<i32> = match first {
+        w if w.eq_ignore_ascii_case("in") || w.eq_ignore_ascii_case("uvecaj") || w == "+" => Some(-1),
+        w if w.eq_ignore_ascii_case("out") || w.eq_ignore_ascii_case("umanji") || w == "-" => Some(1),
+        _ => None,
+    };
+    if let Some(d) = step {
+        let now = kept.unwrap_or(2) as i32;
+        let to = (now + d).clamp(0, 3) as usize;
+        if to as i32 == now {
+            println!(
+                "{}",
+                if d < 0 {
+                    tr("Bliže od dana ne ide.", "No closer than a day.")
+                } else {
+                    tr("Dalje od godine ne ide.", "No farther than a year.")
+                }
+            );
+        }
+        let mut line = neo_rt::lang::Txt::new();
+        line.push("save calzoom ");
+        line.push(LEVELS[to]);
+        crate::setenv(line.as_str());
+        let mut next = neo_rt::lang::Txt::new();
+        next.push(LEVELS[to]);
+        next.push(" ");
+        next.push(arg.trim_start().get(first.len()..).unwrap_or("").trim());
+        return show(next.as_str());
+    }
+    match (first.is_empty(), kept) {
+        (true, Some(k)) => show(LEVELS[k]),
+        _ => show(arg),
+    }
+}
+
+fn show(arg: &str) {
     let now = neo_rt::clock();
     let (ty, tm, td, h, _, _) = from_unix(now);
     let today = days(ty as i64, tm as i64, td as i64);

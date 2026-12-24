@@ -1,4 +1,4 @@
-# NBPOS S-173: nine new looks, your own pointer, larger screen and text, reader line, Time Traveller's car, Help feedback, Quill export
+# NBPOS S-173: nine new looks, your own pointer, larger screen and text, reader line, Time Traveller's car, Help feedback, Quill export + round 9 looks + round 10 corner, residents, sounds + round 11
 1 | View › Choose a look… | two columns of looks (17), each with a small live picture of a desk and a window in its colours; photo
 2 | Pick Spectrum (or SETENV SAVE look spectrum) | a cyan border round the desk, window titles with four coloured stripes; Dijana says Try CLASH
 3 | CLASH | for a few seconds the border shows the tape loading stripes and the colours of the desk clash in squares, then it calms down
@@ -16,3 +16,86 @@
 15 | QUILL NEW usb0:probni.md, then QUILL VIEW usb0:probni.md | a new Markdown file with a heading, bold text and a list; VIEW shows it formatted, the marks gone
 16 | QUILL EXPORT usb0:probni.md PDF, … EPUB, … HTML | three files on the stick; on Windows the PDF opens in the browser (A4, page number), the HTML in the browser, the EPUB in any e-book app (also on a phone); photo
 17 | QUILL MODE usb0:probni.md HTML | a new probni.html beside it; the .md stays
+18 | View › Choose a look… | three columns, 27 looks, each with a small picture; photo
+19 | Pick Glass, then GLASS SOLID ON, then GLASS SOLID OFF | the title bars take the desk's colour behind them with a light sheen; SOLID: one steady tint
+20 | Pick Retro Window, then RETRO 31, RETRO ME, RETRO 95 | teal desk, grey 3D windows; 3.1 and 95 a navy title, ME a navy to light blue gradient
+21 | Pick GEM Look, then GEM DROP ON and move the pointer over the menu bar titles | green desk, dotted title bars; the menus drop as the pointer touches each title, without a click; GEM DROP OFF back to clicks
+22 | Pick Press Desk | grey desk, white windows with a millimetre ruler under each title
+23 | Pick Lilac Pad | lilac sky and a floor of tiles running to the horizon; photo
+24 | Pick Turbo Black, then TURBO 16, then TURBO 8 | 8-bit: black with a red grid; 16-bit: dark blue desk and chrome titles
+25 | Pick Night Cat, then NIGHTCAT PURPLE | black and red-orange with heavy edges; then purple
+26 | Win+L through Soft Dock, Frost, MiNT and Clear Grey | Soft Dock light and blue, Frost dark glass, MiNT grey 3D with a blue title; Clear Grey's titles are light at the top with a green-grey line
+27 | View › Theme Central, click chips in two rows, then Save | the colours change at once; Neo DOS writes DH0:central.theme; Back returns to the look before; THEME LOAD DH0:central.theme brings yours back
+28 | View › Time machine of looks, click 1985 GEM, then ERA 2007 | the desk turns into GEM, then into Glass; Dijana names each
+29 | GRAMOPHONE SKIN cdtv, click the disc | the Gramophone shows a black player with a compact disc; it turns, and a small visualisation plays beside Plays
+30 | ICE Look and Workbench with the Gramophone playing (GRAMOPHONE SKIN look) | ICE: green and red bars on black; Workbench: copper colour bands
+31 | ACCESS CAPTIONS ON, then CLASH and BASIC BEEP 200, 440 | a notification with the sound in words for each
+32 | Look under the Meter (right side) with Neo Silver | a small window with the Platinum Ball moving; photo
+33 | EFFECTS FULL, then EFFECTS CALM, then EFFECTS OFF | the ball moves quickly, then slowly, then stands still
+34 | ANIM yugo, ANIM spit, ANIM roots, ANIM brass, ANIM ql, then ANIM look | each scene in turn (the pushed car, the spit, the record, cogs, QL colours), then the look's own again
+35 | View › Resident (next) four times | Dijana on the Bar becomes a piglet, a cat, a chimpanzee, then the NB monogram; the logo at the left of the Bar follows; photo
+36 | Restart Neo | the resident you picked is still there
+37 | RESIDENT dijana, then the Roots look | Dijana with her cap is back
+38 | SOUNDSET, then SOUNDSET AUTO | the six sets are listed; AUTO plays the start sound of the look on now (through USB or HD Audio sound)
+39 | SOUNDSET PLAY error ql, SOUNDSET PLAY mail roots, SOUNDSET PLAY done brass | three different sounds: a low QL beep, a marimba, a horn
+40 | With SOUNDSET AUTO on, type xyzzy | the error sound of the look's set; SOUNDSET OFF makes it quiet again
+41 | RITAM kick=X...X...X...X... TEMPO=120 | while it plays the corner moves in time, its frame lights on the beat and three small bars jump
+42 | OFFLINE ON, then OFFLINE OFF | the whole desk turns into black on off-white paper, Dijana says so; OFF brings the look back
+43 | PAPER ON, then PAPER OFF | the same Paper look by hand
+44 | CALENDAR OUT, CALENDAR OUT, CALENDAR IN, then just CALENDAR | month, then year, then month again; plain CALENDAR opens at the last level
+45 | Look at the Meter's Processes row on the Threadripper | a number of watts (for example 45 W) before the count of processes; compare with ENERGY
+46 | RECIPE SAVE, then RECIPE SHOW | Recipe: N settings in DH0:neo.recipe; SHOW lists them (look, language and others)
+47 | COPY DH0:neo.recipe TO USB0:, then on Windows open neo.recipe in Notepad | one setting per line, name value
+48 | SHELF ADD DH0:neo.recipe, SHELF, SHELF COPY TO USB0:, SHELF CLEAR | the shelf lists the file, COPY puts it on the stick, CLEAR empties the shelf
+49 | Put a .gpx file from a phone or a watch on the stick, then GPX USB0:<file>.gpx | points, distance in km, climb in m, time and pace; compare with the app it came from
+50 | STREETS "Knez Mihailova ulica 12 i Main Street 5" | two addresses, each with an OpenStreetMap link
+51 | Save an RSS feed as a file on the stick (in the browser: Save page as… on a feed address), then NEWS USB0:<file>.xml | the feed's name and up to 12 titles
+52 | SPEAK Zdravo Neo | a small robot voice through the speakers (USB or HD Audio); with ACCESS CAPTIONS ON the words also show
+53 | MODCHECK BOOT:bin/neodos | ELF 64-bit, x86_64, program, a SHA-256, In the system's list: yes
+54 | QUILL LETTER USB0:dopis.md, then QUILL EXPORT USB0:dopis.md PDF | an official letter with today's date; on Windows the PDF opens ready to print
+55 | QUILL MAIL USB0:dopis.md TO someone@example.org SUBJECT Proba | USB0:dopis.eml; on Windows it opens in Outlook or Thunderbird with the text
+56 | Make a small table in Excel or LibreOffice (numbers and a SUM), save as .xlsx on the stick, then SHEET USB0:<file>.xlsx | the table with the sum computed
+57 | SHEET USB0:<file>.xlsx SAVE USB0:nova.xlsx, open nova.xlsx on Windows | Excel or LibreOffice opens it with the same numbers and the formula
+58 | SPELL IJEKAVSKI, then SPELL "mleko i reka", then SPELL OBA | it marks mleko → mlijeko and reka → rijeka; OBA accepts both again
+59 | PACK USB0:arhiva.zip DH0:, then DIR USB0:arhiva.zip/ and TYPE USB0:arhiva.zip/neo.recipe | the archive listed like a drawer; the file printed from inside
+60 | SAVER BOING, then SAVER TEST | the checkered ball bounces over a grid floor; a mouse move ends it; SAVER STARS and SAVER CLOCK too; photo
+61 | SAVER 1, then leave the PC for a minute | the saver starts by itself
+62 | TRUST ON | a coloured stripe on the left of each title bar (blue for Neo's own windows, green for programs); TRUST OFF
+63 | GLYPH ON, then NOTIFY Proba | a line of small dots along the top of the Bar lights up and runs for a moment
+64 | CONCERT ON, then RITAM kick=X...X...X...X... TEMPO=120 | while it plays the whole screen is a light show; a mouse move ends it
+65 | LOOK FOR hello-window ice, then hello-window and close its window | the desk turns ICE while the program runs, then back; LOOK FOR hello-window OFF
+66 | VOODOO and SLOGAN | a spinning wire cube and a line about the first 3D cards; a slogan of the day
+67 | PICTO kafa, then PICTO LIST | a coffee cup drawn in big dots; the list shows 24 pictograms with Serbian and English names
+68 | FAVS ADD Gramofon, FAVS ADD Sat, FAVS | two big tiles; FAVS RUN 2 starts the second
+69 | BASIC 10 ZA I = 1 DO 3: STAMPAJ I: SLEDECI I | 1, 2 and 3: Serbian keywords run
+70 | Type plu and press Tab | the line becomes plumb; Tab twice on sa lists the commands that start so
+71 | PLUMB https://neo.rs and PLUMB "Knez Mihailova ulica 12" | the first goes to Voyager, the second to STREETS with a map link
+72 | MACRO RECORD m1, VER, MACRO STOP, MACRO PLAY m1, MACRO BASIC m1 | VER runs again; DH0:macros/m1.bas has 20 DOS "ver"
+73 | ADDRESS QUILL, then put ADDRESS QUILL in a script and EXECUTE it | typed, Quill's commands show; from a script the Lock asks for ADDRESS ALLOW QUILL
+74 | TABLE on a .csv from Windows with WHERE and SORT | an aligned table, only the rows asked for, sorted
+75 | TEMPLATE USE hvala DH0:h.txt TO Jovane, TYPE DH0:h.txt | a thank-you letter with today's date and Jovane
+76 | DIR DH0:x.iso/ after DISC IMAGE DH0:iso/ TO DH0:x.iso | the image mounts as CD0: and its files are listed
+77 | FOCUS WORK, NOTIFY Test twice, FOCUS OFF | the first note waits, the second rings, FOCUS OFF lists what waited
+78 | GAMEMODE ON, then GAMEMODE OFF | effects off, then back as they were
+79 | SOUNDPROFILE SILENT UNTIL <in 2 minutes>, then xyzzy | no error sound; after the time Normal again by itself
+80 | INSTEAD word, TREASURY REACH games | the Neo program for Word; what the games group can reach in plain words
+81 | CPU FIT | x86-64-v3 and the main Neo build on a Zen 2 or newer
+82 | BOOKMARKS IMPORT USB0:<exported>.html, BOOKMARKS | your browser's bookmarks with their addresses
+83 | VAULT LOCK DH0:private/ <passphrase>, VAULT OPEN DH0:private/ <passphrase> | only .locked files and a recovery key, then the files back
+84 | TRACKER PLAY | a short tune: lead, bass and drums
+85 | VIDEO INFO USB0:<file.mp4> | length, picture size and codecs
+86 | CONVERT DH0:t.txt TO CYR, TYPE DH0:t.cir.txt | the text in Cyrillic
+87 | Right click in the top band of the desk, away from windows | the menu above the pointer pulls down
+88 | FIND ALL bench | the command, its help topic and the settings with that word
+89 | EASIER 4, then EASIER 1 | larger text and high contrast, then back to normal
+90 | QUIET ON, NOTIFY Test, QUIET OFF | no sound or motion, the note waits; OFF puts it all back
+91 | LOOK TRY starke, then LOOK BACK | Starke for a moment, then the old look
+92 | TYPE S:startup-sequence, then CONTINUE | the file listed as recent work
+93 | SENDTO S:startup-sequence | the places it can go
+94 | ACTIONS DH0:*.txt | the quick actions for text files
+95 | ATTR DH0:notes.txt author=Vojin, QUERY author=voj | the file found by its attribute
+96 | OPEN DH0:notes.txt | the file opened with its program (TYPE)
+97 | Type dir, press Ctrl+R | the last line with dir comes back
+98 | DRIVERS MAP | each device: Neo, Linux domain or none yet
+99 | SPEED HISTORY | this computer's starts with their times
+100 | FIND ALL bech | Did you mean: bench

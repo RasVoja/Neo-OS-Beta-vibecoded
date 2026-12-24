@@ -86,6 +86,7 @@ The owner asked (13 December 2026) for the plan by phases and by months from now
 | Month | Steps done (education) | Coding overall | Person-months | Note |
 | --- | --- | --- | --- | --- |
 | December 2026 | 366 first slice, 367, 368, 372 to 374 | see [PROGRESS.md](PROGRESS.md) | about 66 of 5 350 pm (about 1.2 %) | plan written; numbers from the last coding report |
+| End of December 2026 | 369 (Help learns where it falls short), 155 to 158 (larger screen and text, the reader line), 194, 195, 197 (Quill with HTML, EPUB, PDF), 733 F1 and 734 manual first parts, 821 Notes | see [PROGRESS.md](PROGRESS.md), rounds 3 to 9 | about 184 of 5 350 pm (about 3.4 %) | ahead of the plan: Quill (planned for April 2027) has its first part; the video *Learn with Neo* still waits for January |
 
 ## Serbian angle
 

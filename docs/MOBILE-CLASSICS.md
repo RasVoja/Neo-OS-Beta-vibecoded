@@ -36,7 +36,7 @@ Every step goes into a program that already exists (no new application), has an 
 
 | Step | What | From | Version | About |
 | --- | --- | --- | --- | --- |
-| 1301 | Sound profiles with a time limit (Normal, Silent, Meeting, Outdoor, Offline) | Nokia profiles, Belle | 1.0 | 0.75 pm |
+| 1301 | Sound profiles with a time limit (Normal, Silent, Meeting, Outdoor, Offline) | Nokia profiles, Belle | 1.0; **first part coded** (round 13, 24 December 2026: `SOUNDPROFILE`, REAL-PC-TEST 4ch) |
 | 1302 | Low memory guard | Symbian OOM monitor | 1.0 | 1 pm |
 | 1303 | Every program keeps its data in its own drawer | Symbian data caging, Aegis | 1.1 | 1.5 pm |
 | 1304 | Pick up where you left off, no Save needed | Palm OS | 1.0 | 1.5 pm |

@@ -664,6 +664,80 @@ pub fn bassline(s: &mut [i16], start: usize, notes: &str, accent: &str, slide: &
     count * step
 }
 
+/// One row of a tracker pattern (step 254, first part): a lead note, a
+/// bass note and the drums, written as `C-4 C-2 ks` or `--- --- h`.
+/// Notes use `-` in place of `#` padding (`C-4` is C4, `C#4` is C sharp);
+/// drums are letters: `k` kick, `s` snare, `c` clap, `h` closed hat, `o`
+/// open hat, `t` tom, `r` rim, `b` cowbell. Returns the lead and bass
+/// note names (without the `-` padding) and the drums as bits of
+/// [`Drum::ALL`]. A line starting with `;` or `#` is a comment: `None`.
+pub fn tracker_row(line: &str) -> Option<([u8; 4], [u8; 4], u8)> {
+    let line = line.trim();
+    if line.is_empty() || line.starts_with(';') || line.starts_with('#') {
+        return None;
+    }
+    let mut w = line.split_whitespace();
+    let note = |t: Option<&str>| {
+        let mut out = [0u8; 4];
+        if let Some(t) = t {
+            if !t.starts_with("--") {
+                let mut k = 0;
+                for &c in t.as_bytes() {
+                    if c != b'-' && k < 4 {
+                        out[k] = c;
+                        k += 1;
+                    }
+                }
+            }
+        }
+        out
+    };
+    let lead = note(w.next());
+    let bass = note(w.next());
+    let mut drums = 0u8;
+    for c in w.next().unwrap_or("").bytes() {
+        let k = match c.to_ascii_lowercase() {
+            b'k' => 0,
+            b's' => 1,
+            b'c' => 2,
+            b'h' => 3,
+            b'o' => 4,
+            b't' => 5,
+            b'r' => 6,
+            b'b' => 7,
+            _ => continue,
+        };
+        drums |= 1 << k;
+    }
+    Some((lead, bass, drums))
+}
+
+/// The text of a note that [`tracker_row`] gave back.
+pub fn row_note(n: &[u8; 4]) -> &str {
+    let k = n.iter().position(|&c| c == 0).unwrap_or(4);
+    core::str::from_utf8(&n[..k]).unwrap_or("")
+}
+
+/// A lead voice for the tracker: a soft square wave that fades over the
+/// step, mixed into `s` at `start` for `len` samples.
+pub fn lead_note(s: &mut [i16], start: usize, len: usize, hz: f32) {
+    let rate = RATE as f32;
+    let mut phase = 0.0f32;
+    let mut amp = 0.35f32;
+    let fall = decay(220.0);
+    for j in 0..len {
+        let i = start + j;
+        if i >= s.len() {
+            return;
+        }
+        phase += hz / rate;
+        let frac = phase - (phase as i32) as f32;
+        let sq = if frac < 0.5 { 1.0 } else { -1.0 };
+        amp *= fall;
+        s[i] = (s[i] as i32 + (sq * amp * 9000.0) as i32).clamp(-32768, 32767) as i16;
+    }
+}
+
 /// The sounds of the SAMPLES: pack (step 872), all made here, so they are
 /// CC0: (file name, Serbian, English).
 pub const PACK: [(&str, &str, &str); 12] = [
@@ -763,6 +837,22 @@ mod generalka {
             let mut m = super::marks::Marks::default();
             m.read(&d[44..cut.max(44)], 1, 1, 1000);
         }
+    }
+
+    /// Step 254: tracker rows read the lead, the bass and the drums.
+    #[test]
+    fn tracker_rows() {
+        let (l, b, d) = super::tracker_row("C-4 D#2 ksh").unwrap();
+        assert_eq!(super::row_note(&l), "C4");
+        assert_eq!(super::row_note(&b), "D#2");
+        assert_eq!(d, 0b1011);
+        let (l, b, d) = super::tracker_row("--- ---").unwrap();
+        assert_eq!((super::row_note(&l), super::row_note(&b), d), ("", "", 0));
+        assert!(super::tracker_row("; a comment").is_none());
+        assert!(super::note_hz(super::row_note(&super::tracker_row("A-4 --- .").unwrap().0)).is_some());
+        let mut s = [0i16; 2400];
+        super::lead_note(&mut s, 0, 2400, 440.0);
+        assert!(super::peak(&s) > 1000);
     }
 
     /// Regression test for the clippy fix (exact LOG10_2 in place of

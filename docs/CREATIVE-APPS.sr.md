@@ -91,11 +91,11 @@ Cinelerra (Heroine Virtual, Linux, 2002) i njena Cinelerra-GG linija (Linux, 201
 
 | Korak | Šta |
 | --- | --- |
-| 286 | Skup kodeka FFmpeg i MLT u Linux kutiji; video tip podataka (Svojstva iz `ffprobe`); provera licenci kodeka |
-| 287 | Prepoznavanje hardverskog motora (VA-API, oneVPL, NVENC, V4L2) i red sa motorom; rezerva na procesoru |
+| 286 | Skup kodeka FFmpeg i MLT u Linux kutiji; video tip podataka (Svojstva iz `ffprobe`); provera licenci kodeka; **prvi deo kodiran** (runda 13, 24. decembar 2026: `VIDEO INFO`, REAL-PC-TEST 4ch) |
+| 287 | Prepoznavanje hardverskog motora (VA-API, oneVPL, NVENC, V4L2) i red sa motorom; rezerva na procesoru; **prvi deo kodiran** (runda 13, 24. decembar 2026: `VIDEO MOTOR`, REAL-PC-TEST 4ch) |
 | 288 | Automatski proksiji u pozadini, prekidač *Proksi / Original*, izvoz iz originala; keš u Domaru |
-| 289 | Tri posla kao preseti izvoza u NeoFilm-u: Original (FFV1), Proksi (ProRes ili DNxHR), Objava (AV1) |
-| 290 | *Konvertuj u…* u Ormaru, Albumu, Pismu i Kanalu, Smart Drop *Malo za poštu*, `CONVERT` u Neo DOS-u, zadatak u pozadini i Dijanina poruka |
+| 289 | Tri posla kao preseti izvoza u NeoFilm-u: Original (FFV1), Proksi (ProRes ili DNxHR), Objava (AV1); **prvi deo kodiran** (runda 13, 24. decembar 2026: `VIDEO IZVOZ`, REAL-PC-TEST 4ch) |
+| 290 | *Konvertuj u…* u Ormaru, Albumu, Pismu i Kanalu, Smart Drop *Malo za poštu*, `CONVERT` u Neo DOS-u, zadatak u pozadini i Dijanina poruka; **prvi deo kodiran** (runda 13, 24. decembar 2026: `PRETVORI`, REAL-PC-TEST 4ch) |
 | 291 | Strane pomoći, HTML demo i kratak video (SR i EN) |
 
 ## NeoPhoto: editor slika (GIMP i Inkscape)

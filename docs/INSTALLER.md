@@ -201,7 +201,7 @@ After step 336 ([GRAPHICS.md](GRAPHICS.md)):
 
 | Step | Work |
 | --- | --- |
-| 337 | Processor profiles: the x86-64 level 1 baseline build, the Core 2 tuned build and the AArch64 older-board build; detection by `cpuid` and ID registers in AutoTune; an honest message on a 32-bit processor ("this PC is 32-bit; NBPOS needs x86_64"), also for the 32-bit look-alikes (Pentium M, Core Duo, Atom N270) |
+| 337 | Processor profiles: the x86-64 level 1 baseline build, the Core 2 tuned build and the AArch64 older-board build; detection by `cpuid` and ID registers in AutoTune; an honest message on a 32-bit processor ("this PC is 32-bit; NBPOS needs x86_64"), also for the 32-bit look-alikes (Pentium M, Core Duo, Atom N270); **first part coded** (round 13, 24 December 2026: `CPU FIT`, REAL-PC-TEST 4ch) |
 | 338 | Old graphics and old boards: the OpenGL 2.1 path tested in QEMU and on a GeForce 6/7 or Radeon X1000 card when a tester has one; BIOS boot kept; device trees for Pi 3/4, H5, H6 and RK3399 marked untested; the checked-computers list in [REAL-PC-TEST.md](REAL-PC-TEST.md); the minimum, recommended and target table above kept up to date with every real-PC report. Real use of a 2005 to 2008 PC also needs the AHCI driver and USB 2 (EHCI) and USB 1 (UHCI, OHCI) keyboards, which come with the everyday drivers ([HANDOFF.md](HANDOFF.md), item 5) |
 
 About **4 person-months**: builds and detection 2, old graphics and boards 2. The *Neo Retro i686* edition is not in the estimate.

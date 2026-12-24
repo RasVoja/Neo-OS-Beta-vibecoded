@@ -605,6 +605,172 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ci. Every day made easier: one slider, one Quiet switch, trying a look, recent work, Send to, quick actions, photos, subtitles, attributes, Open (24 December 2026, round 14)
+
+With the ISO at 4 %. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick; for row 9 a phone or a card with a DCIM folder.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `EASIER 4`, then `EASIER 1` | larger text, larger desk and high contrast; then back to normal |
+| 2 | `QUIET ON`, `NOTIFY Test`, then `QUIET OFF` | no sounds, no motion, the note waits; OFF puts everything back and shows what waited |
+| 3 | `LOOK TRY starke`, then `LOOK BACK` | the Starke look for a moment, then the old look again |
+| 4 | `LOOK TRY glass`, `LOOK KEEP`, restart | Glass stays after the restart |
+| 5 | `TYPE S:startup-sequence`, then `CONTINUE`, then `CONTINUE 1` | the file is listed as recent work, CONTINUE 1 shows it again; the list is still there after a restart |
+| 6 | `SENDTO S:startup-sequence`, then `SENDTO S:startup-sequence USB` | the places it can go; then a copy on the stick |
+| 7 | `ACTIONS DH0:*.txt`, then `ACTIONS DH0:*.txt 1` | the actions for text files; 1 turns each into Cyrillic |
+| 8 | `ATTR DH0:notes.txt author=Vojin rating=5`, `QUERY author=voj` | the file is found by its attribute |
+| 9 | `PHOTOS IMPORT` with a phone or card in, then the same again | new photos copied into DH0:Photos/<year-month>/, the second time all are *already imported* |
+| 10 | `SUBTITLES USB0:film.mkv` with `film.sr.srt` beside it | the subtitle file, marked Serbian; `SUBTITLES USB0:film.sr.srt` shows the first lines |
+| 11 | `OPEN DH0:list.csv`, `OPENWITH .csv sheet`, `OPEN DH0:list.csv`, `OPENWITH .csv DEFAULT` | first as a table, then in Sheet, then back to the table |
+| 12 | type a few commands, restart, press Ctrl+R after typing `dir` | the history survived the restart; Ctrl+R brings the last line with *dir* |
+| 13 | `DRIVERS MAP` | each device: Neo (native), Linux domain, or none yet, with a count |
+| 14 | `SPEED HISTORY` after two or three starts | the starts with their times; a slow one is named |
+| 15 | copy a bold word from a web page or Quill, then `CLIPS PLAIN` | the clip is plain text (no stars, tags or curly quotes) |
+| 16 | `RECIPE SAVE`, change the look, `RECIPE SHOW` | the look's line is marked * with its value now; the rest *the same* |
+| 17 | `FIND ALL bech` | nothing found, then *Did you mean: bench* |
+| 18 | `DIR DH0:` with `TZ Europe/Belgrade` | the file times are local, as on the Bar's clock |
+| 19 | click the Meter's dial (not its title) | the Caretaker opens, Dijana says how busy the processor is |
+| 20 | `STARTER` to its end | three questions, then *Chosen for you*: effects, keyboard, backup, text size |
+
+Same as a list: 1) EASIER 4 and 1; 2) QUIET ON/OFF; 3) LOOK TRY and BACK; 4) LOOK KEEP over a restart; 5) CONTINUE; 6) SENDTO; 7) ACTIONS; 8) ATTR and QUERY; 9) PHOTOS IMPORT twice; 10) SUBTITLES; 11) OPEN and OPENWITH; 12) history over a restart and Ctrl+R; 13) DRIVERS MAP; 14) SPEED HISTORY; 15) CLIPS PLAIN; 16) RECIPE SHOW marks; 17) FIND ALL with a typo; 18) DIR in local time; 19) a click on the Meter; 20) STARTER's chosen defaults.
+
+## 4ch. Focus and Game modes, sound profiles, a locked folder, bookmarks, video facts, a tracker, one search (24 December 2026, round 13)
+
+With the ISO at 4 %. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick. Older rows about Menu bar › Help › *Neo Kit* (4ak row 11, 4am row 4) are void: that showcase moved to the SDK.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `FOCUS WORK`, then `NOTIFY Test` twice, then `FOCUS OFF` | the first note waits, the second rings (same note within 15 minutes); FOCUS OFF lists what waited |
+| 2 | `FOCUS ALLOW Mama`, `FOCUS STUDY`, `NOTIFY Mama zove`, `FOCUS OFF` | the note with *Mama* comes through at once |
+| 3 | `GAMEMODE ON`, look at the windows, then `GAMEMODE OFF` | effects off (no shadows or motion), then back as they were |
+| 4 | `SOUNDPROFILE SILENT UNTIL <a time 2 minutes from now>`, type `xyzzy`, wait, type `ver` | no error sound; after the time *the time is over, Normal again* |
+| 5 | `INSTEAD word`, `INSTEAD photoshop`, `INSTEAD` | the Neo program for each; the whole list of 22 |
+| 6 | `TREASURY REACH games`, then `TREASURY REACH` | files, network, camera and microphone in plain words, with the trust colour |
+| 7 | `CPU FIT` | *x86-64-v3* and *the main Neo build* on the Threadripper |
+| 8 | Firefox, Chrome or Edge: export the bookmarks to HTML onto the stick; `BOOKMARKS IMPORT USB0:<file>.html`, then `BOOKMARKS` and `BOOKMARKS FIND <word>` | the bookmarks listed with their addresses; a second import adds none |
+| 9 | `MOUNT` the Windows partition, `BOOKMARKS WHERE`, then `BOOKMARKS IMPORT <volume>:Users/<you>/AppData/Local/Google/Chrome/User Data/Default/Bookmarks` | Chrome's bookmarks straight from Windows |
+| 10 | `WRITE DH0:private/a.txt secret`, `VAULT LOCK DH0:private/ <a passphrase of 8+>`, `DIR DH0:private/`, `VAULT OPEN DH0:private/ <the passphrase>`, `TYPE DH0:private/a.txt` | *a.txt.locked* only, a recovery key shown; after OPEN the text is back |
+| 11 | Lock again, then `VAULT OPEN DH0:private/ <the recovery key>` | it opens with the recovery key too |
+| 12 | `TRACKER PLAY` | a short tune: lead, bass and drums |
+| 13 | Copy an MP4 or MKV from Windows to the stick, `VIDEO INFO USB0:<file>` | length, picture size and codecs (for example avc1, mp4a or V_VP9) |
+| 14 | `VIDEO ENGINE`, `VIDEO PRESETS` | Intel Arc: *oneVPL / VA-API*; the three exports |
+| 15 | `WRITE DH0:t.txt Zdravo, ljubav i džem`, `CONVERT DH0:t.txt TO CYR`, `TYPE DH0:t.cir.txt` | *Здраво, љубав и џем*; a notification *Converted* |
+| 16 | Put a Kickstart ROM (from Amiga Forever or your Amiga) on the stick, `AMIGA ROMS` | the file, its size and the Kickstart version |
+| 17 | `PATHBAR DH0:s/startup` | *DH0: › s › startup* and what is beside each part |
+| 18 | `ONEJOB ON`, `WIZARD language`, Q to stop, `ONEJOB OFF` | the guide's name large in a frame |
+| 19 | On the desk, right click in the top band of the screen where no window is | the menu above the pointer pulls down (the first one when no title is above) |
+| 20 | `FIND ALL bench` | the command, the help topic and the settings with that word |
+| 21 | `INSTALL UPDATE` from the new stick (as before), restart, look at the first lines, then `RESTOREPOINT` | *Restore point: N settings kept* before the update; after the restart *Neo was updated…* once; RESTOREPOINT shows the date. **About** must show the new build |
+
+Same as a list: 1) FOCUS WORK, NOTIFY twice, FOCUS OFF; 2) FOCUS ALLOW; 3) GAMEMODE ON/OFF; 4) SOUNDPROFILE SILENT UNTIL; 5) INSTEAD; 6) TREASURY REACH; 7) CPU FIT; 8) BOOKMARKS IMPORT html; 9) BOOKMARKS from Chrome on Windows; 10) VAULT LOCK/OPEN; 11) VAULT recovery key; 12) TRACKER PLAY; 13) VIDEO INFO; 14) VIDEO ENGINE/PRESETS; 15) CONVERT TO CYR; 16) AMIGA ROMS; 17) PATHBAR; 18) ONEJOB; 19) right click at the top; 20) FIND ALL; 21) INSTALL UPDATE and RESTOREPOINT.
+
+## 4cg. Neo BASIC in Serbian, Tab, scripts that drive programs, macros, the Plumber, favourites, pictograms, tables, the outbox (24 December 2026, round 12)
+
+With the ISO after S-173. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `BASIC 10 ZA I = 1 DO 3: STAMPAJ I: SLEDECI I` | 1, 2 and 3 on three lines: a program in Serbian keywords runs |
+| 2 | `WRITE DH0:p.bas 10 ZA I = 1 DO 2: STAMPAJ I: SLEDECI I`, then `BASIC SHOW DH0:p.bas EN` and `BASIC SHOW DH0:p.bas CIR` | the same program with FOR, PRINT, NEXT, then with ЗА, ШТАМПАЈ, СЛЕДЕЋИ; `LANG KEYWORDS CIR` makes Cyrillic the default |
+| 3 | Type `plu` and press Tab; type `sa` and press Tab twice | the first becomes `plumb `; the second lists SAVER, SAMPLES and the other commands that start so |
+| 4 | `ADDRESS QUILL NEW DH0:a.md` | Quill makes the file, as `QUILL NEW DH0:a.md` would |
+| 5 | Put `ADDRESS QUILL` in a script (`ECHO ADDRESS QUILL > DH0:s1`) and run `EXECUTE DH0:s1` | *Lock: a script wants to drive the port QUILL*; after `ADDRESS ALLOW QUILL` the script may |
+| 6 | `MACRO RECORD m1`, `VER`, `DATE`, `MACRO STOP`, then `MACRO PLAY m1` | VER and DATE run again by themselves |
+| 7 | `MACRO BASIC m1`, then `TYPE DH0:macros/m1.bas` and `BASIC DH0:macros/m1.bas` | a Neo BASIC program with `DOS "ver"` lines that does the same |
+| 8 | `TTP dir`, type `DH0:`, Enter; then `TTP dir` again and only Enter | DIR DH0: runs; the second time the last parameters are offered and used |
+| 9 | `PLUMB https://neo.rs`, `PLUMB "Knez Mihailova ulica 12"`, `PLUMB DH0:t.csv` | Voyager's page, the address with a map link, the table |
+| 10 | `PLUMB ADD .txt type {}`, `PLUMB RULES` | your rule is listed first |
+| 11 | `FAVS ADD Gramofon`, `FAVS ADD Sat`, `FAVS`, `FAVS RUN 1` | two big tiles; RUN 1 starts the first (8 at most) |
+| 12 | `PICTO kafa`, `PICTO kuća`, `PICTO LIST` | a coffee cup and a house in big dots; 24 names in Serbian and English |
+| 13 | `STARTER` | three questions (language, look, motto of the day); each answer is kept |
+| 14 | Copy a .csv from Windows (Excel: Save as CSV) to the stick, then `TABLE USB0:<file>.csv`, then with `WHERE <column>=<value> SORT <column>` | an aligned table; only the rows asked for, sorted (numbers as numbers) |
+| 15 | `QUILL LETTER DH0:l.md`, `QUILL MAIL DH0:l.md TO you@example.com`, then `OUTBOX ADD DH0:l.eml 2`, `OUTBOX`, `OUTBOX UNDO 1` | the letter waits two minutes and can be taken back |
+| 16 | `SETENV SAVE myname Vojin`, `SETENV SAVE myplace Beograd`, then `TEMPLATE USE hvala DH0:h.txt TO Jovane` and `TYPE DH0:h.txt` | *Beograd, <today>*, *Poštovani Jovane*, and your name at the end |
+| 17 | `MEETPOINT SET Izlet "Trg Republike 1, Beograd"`, `MEETPOINT` | the meeting point with an OpenStreetMap link |
+| 18 | `ASSIGN W: DH0:`, `ASSIGN W: USB0: ADD`, `ASSIGN LAYERS W: README` | two layers; the README comes from DH0: |
+| 19 | Type `foo`, then `WHATNOW` | what to do next: HELP, Tab, or a program from BIN: |
+| 20 | `QUILL MAP DH0:l.md "Kalemegdan, Beograd"`, `TYPE DH0:l.md` | a map link at the end of the letter |
+| 21 | `DISC IMAGE DH0:iso/ TO DH0:x.iso` (after `ECHO hello > DH0:iso/a.txt`), then `DIR DH0:x.iso/` and `TYPE DH0:x.iso/a.txt` | the image mounts as CD0: by itself; *hello* |
+
+Same as a list: 1) BASIC 10 ZA I = 1 DO 3: STAMPAJ I: SLEDECI I; 2) WRITE DH0:p.bas 10 ZA I = 1 DO 2: STAMPAJ I: SLEDECI I; 3) plu; 4) ADDRESS QUILL NEW DH0:a.md; 5) ADDRESS QUILL; 6) MACRO RECORD m1; 7) MACRO BASIC m1; 8) TTP dir; 9) PLUMB https://neo.rs; 10) PLUMB ADD .txt type {}; 11) FAVS ADD Gramofon; 12) PICTO kafa; 13) STARTER; 14) TABLE USB0:<file>.csv; 15) QUILL LETTER DH0:l.md; 16) SETENV SAVE myname Vojin; 17) MEETPOINT SET Izlet "Trg Republike 1, Beograd"; 18) ASSIGN W: DH0:; 19) foo; 20) QUILL MAP DH0:l.md "Kalemegdan, Beograd"; 21) DISC IMAGE DH0:iso/ TO DH0:x.iso.
+
+## 4cf. Settings in one file, the Shelf, tracks, news, a robot voice, Quill letters and mail, .xlsx, screen savers, trust colours, Concert (24 December 2026, round 11)
+
+With the ISO after S-173. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RECIPE SAVE`, then `RECIPE SHOW` | *Recipe: N settings in DH0:neo.recipe*; SHOW lists them (look, language and others) |
+| 2 | `COPY DH0:neo.recipe TO USB0:`, then on Windows open neo.recipe in Notepad | one setting per line, *name value* |
+| 3 | `SHELF ADD DH0:neo.recipe`, `SHELF`, `SHELF COPY TO USB0:`, `SHELF CLEAR` | the shelf lists the file, COPY puts it on the stick, CLEAR empties the shelf |
+| 4 | Put a .gpx file from a phone or a watch on the stick, then `GPX USB0:<file>.gpx` | points, distance in km, climb in m, time and pace; compare with the app it came from |
+| 5 | `STREETS "Knez Mihailova ulica 12 i Main Street 5"` | two addresses, each with an OpenStreetMap link |
+| 6 | Save an RSS feed as a file on the stick (in the browser: Save page as… on a feed address), then `NEWS USB0:<file>.xml` | the feed's name and up to 12 titles |
+| 7 | `SPEAK Zdravo Neo` | a small robot voice through the speakers (USB or HD Audio); with `ACCESS CAPTIONS ON` the words also show |
+| 8 | `MODCHECK BOOT:bin/neodos` | *ELF 64-bit, x86_64, program*, a SHA-256, *In the system's list: yes* |
+| 9 | `QUILL LETTER USB0:dopis.md`, then `QUILL EXPORT USB0:dopis.md PDF` | an official letter with today's date; on Windows the PDF opens ready to print |
+| 10 | `QUILL MAIL USB0:dopis.md TO someone@example.org SUBJECT Proba` | USB0:dopis.eml; on Windows it opens in Outlook or Thunderbird with the text |
+| 11 | Make a small table in Excel or LibreOffice (numbers and a SUM), save as .xlsx on the stick, then `SHEET USB0:<file>.xlsx` | the table with the sum computed |
+| 12 | `SHEET USB0:<file>.xlsx SAVE USB0:nova.xlsx`, open nova.xlsx on Windows | Excel or LibreOffice opens it with the same numbers and the formula |
+| 13 | `SPELL IJEKAVSKI`, then `SPELL "mleko i reka"`, then `SPELL OBA` | it marks *mleko → mlijeko* and *reka → rijeka*; OBA accepts both again |
+| 14 | `PACK USB0:arhiva.zip DH0:`, then `DIR USB0:arhiva.zip/` and `TYPE USB0:arhiva.zip/neo.recipe` | the archive listed like a drawer; the file printed from inside |
+| 15 | `SAVER BOING`, then `SAVER TEST` | the checkered ball bounces over a grid floor; a mouse move ends it; `SAVER STARS` and `SAVER CLOCK` too; photo |
+| 16 | `SAVER 1`, then leave the PC for a minute | the saver starts by itself |
+| 17 | `TRUST ON` | a coloured stripe on the left of each title bar (blue for Neo's own windows, green for programs); `TRUST OFF` |
+| 18 | `GLYPH ON`, then `NOTIFY Proba` | a line of small dots along the top of the Bar lights up and runs for a moment |
+| 19 | `CONCERT ON`, then `RITAM kick=X...X...X...X... TEMPO=120` | while it plays the whole screen is a light show; a mouse move ends it |
+| 20 | `LOOK FOR hello-window ice`, then `hello-window` and close its window | the desk turns ICE while the program runs, then back; `LOOK FOR hello-window OFF` |
+| 21 | `VOODOO` and `SLOGAN` | a spinning wire cube and a line about the first 3D cards; a slogan of the day |
+
+Same as a list: 1) RECIPE; 2) the recipe on Windows; 3) SHELF; 4) GPX; 5) STREETS; 6) NEWS; 7) SPEAK; 8) MODCHECK; 9) QUILL LETTER; 10) QUILL MAIL; 11) SHEET reads .xlsx; 12) SHEET writes .xlsx; 13) SPELL IJEKAVSKI; 14) archive as a folder; 15) SAVER; 16) the saver by itself; 17) TRUST; 18) GLYPH; 19) CONCERT; 20) LOOK FOR; 21) VOODOO and SLOGAN.
+
+
+## 4ce. The animated corner, residents, sound sets, the Paper look, watts in the Meter (24 December 2026, round 10, steps 600 to 611, 620 to 624, 577b, 578b, 579b)
+
+With the ISO after S-173. **Write down your BitLocker key before the test.** About 20 minutes. Close the First steps window first so the corner under the Meter shows.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Look under the Meter (right side) with Neo Silver | a small window with the Platinum Ball moving; photo |
+| 2 | `EFFECTS FULL`, then `EFFECTS CALM`, then `EFFECTS OFF` | the ball moves quickly, then slowly, then stands still |
+| 3 | `ANIM yugo`, `ANIM spit`, `ANIM roots`, `ANIM brass`, `ANIM ql`, then `ANIM look` | each scene in turn (the pushed car, the spit, the record, cogs, QL colours), then the look's own again |
+| 4 | View › *Resident (next)* four times | Dijana on the Bar becomes a piglet, a cat, a chimpanzee, then the NB monogram; the logo at the left of the Bar follows; photo |
+| 5 | Restart Neo | the resident you picked is still there |
+| 6 | `RESIDENT dijana`, then the Roots look | Dijana with her cap is back |
+| 7 | `SOUNDSET`, then `SOUNDSET AUTO` | the six sets are listed; AUTO plays the start sound of the look on now (through USB or HD Audio sound) |
+| 8 | `SOUNDSET PLAY error ql`, `SOUNDSET PLAY mail roots`, `SOUNDSET PLAY done brass` | three different sounds: a low QL beep, a marimba, a horn |
+| 9 | With `SOUNDSET AUTO` on, type `xyzzy` | the error sound of the look's set; `SOUNDSET OFF` makes it quiet again |
+| 10 | `RITAM kick=X...X...X...X... TEMPO=120` | while it plays the corner moves in time, its frame lights on the beat and three small bars jump |
+| 11 | `OFFLINE ON`, then `OFFLINE OFF` | the whole desk turns into black on off-white paper, Dijana says so; OFF brings the look back |
+| 12 | `PAPER ON`, then `PAPER OFF` | the same Paper look by hand |
+| 13 | `CALENDAR OUT`, `CALENDAR OUT`, `CALENDAR IN`, then just `CALENDAR` | month, then year, then month again; plain CALENDAR opens at the last level |
+| 14 | Look at the Meter's *Processes* row on the Threadripper | a number of watts (for example *45 W*) before the count of processes; compare with `ENERGY` |
+
+Same as a list: 1) the corner under the Meter; 2) effects change its speed; 3) the scenes; 4) residents; 5) the resident after a restart; 6) Dijana in Roots; 7) SOUNDSET AUTO; 8) three sets; 9) the error sound; 10) the corner dances to Ritam; 11) OFFLINE with Paper; 12) PAPER by hand; 13) calendar zoom; 14) watts in the Meter.
+
+## 4cd. Ten more looks, Theme Central, the time machine of looks, Gramophone skins (24 December 2026, steps 317 to 324, 376 to 378, 381, 312, 328, 441, 439, 440, 159)
+
+With the ISO after S-173. **Write down your BitLocker key before the test.** About 25 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | View › *Choose a look…* | three columns, 27 looks, each with a small picture; photo |
+| 2 | Pick *Glass*, then `GLASS SOLID ON`, then `GLASS SOLID OFF` | the title bars take the desk's colour behind them with a light sheen; SOLID: one steady tint |
+| 3 | Pick *Retro Window*, then `RETRO 31`, `RETRO ME`, `RETRO 95` | teal desk, grey 3D windows; 3.1 and 95 a navy title, ME a navy to light blue gradient |
+| 4 | Pick *GEM Look*, then `GEM DROP ON` and move the pointer over the menu bar titles | green desk, dotted title bars; the menus drop as the pointer touches each title, without a click; `GEM DROP OFF` back to clicks |
+| 5 | Pick *Press Desk* | grey desk, white windows with a millimetre ruler under each title |
+| 6 | Pick *Lilac Pad* | lilac sky and a floor of tiles running to the horizon; photo |
+| 7 | Pick *Turbo Black*, then `TURBO 16`, then `TURBO 8` | 8-bit: black with a red grid; 16-bit: dark blue desk and chrome titles |
+| 8 | Pick *Night Cat*, then `NIGHTCAT PURPLE` | black and red-orange with heavy edges; then purple |
+| 9 | Win+L through *Soft Dock*, *Frost*, *MiNT* and *Clear Grey* | Soft Dock light and blue, Frost dark glass, MiNT grey 3D with a blue title; Clear Grey's titles are light at the top with a green-grey line |
+| 10 | View › *Theme Central*, click chips in two rows, then *Save* | the colours change at once; Neo DOS writes DH0:central.theme; *Back* returns to the look before; `THEME LOAD DH0:central.theme` brings yours back |
+| 11 | View › *Time machine of looks*, click *1985 GEM*, then `ERA 2007` | the desk turns into GEM, then into Glass; Dijana names each |
+| 12 | `GRAMOPHONE SKIN cdtv`, click the disc | the Gramophone shows a black player with a compact disc; it turns, and a small visualisation plays beside *Plays* |
+| 13 | ICE Look and Workbench with the Gramophone playing (`GRAMOPHONE SKIN look`) | ICE: green and red bars on black; Workbench: copper colour bands |
+| 14 | `ACCESS CAPTIONS ON`, then `CLASH` and `BASIC BEEP 200, 440` | a notification with the sound in words for each |
+
+Same as a list: 1) chooser in three columns; 2) Glass; 3) Retro Window; 4) GEM and menus on touch; 5) Press Desk; 6) Lilac Pad; 7) Turbo Black; 8) Night Cat; 9) Soft Dock, Frost, MiNT, Clear Grey; 10) Theme Central; 11) time machine; 12) CD skin; 13) visualisation; 14) captions
+
 ## 4cc. Nine new looks, the look chooser, your own pointer, larger screen and text, the reader line, the Time Traveller's car, Help feedback, Quill export (23 December 2026, steps 304 to 309, 285, 316, 267, 370, 371, 155 to 158, 365, 369, 194, 195, 197)
 
 Do list 4ca first (About must show this build). Start the installed Neo updated with the new files (INSTALL UPDATE, or Neo menu › Update Neo from a flash stick) and plug in a FAT32 or exFAT stick. **Write down your BitLocker key before the test** (Windows started from the Neo menu can ask for it). Takes about 30 minutes.
@@ -1009,7 +1175,7 @@ Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu ›
 | 3 | `PATHPART BASE DH0:muzika/pesma.wav`, `PATHPART EXT DH0:muzika/pesma.wav` | `pesma`, then `wav` |
 | 4 | `TEE RAM:ver.txt VER`, `TYPE RAM:ver.txt` | VER on the screen, then the same text from the file |
 | 5 | `REQUESTSTRING "Kako se zoveš?" VAR=ime`, type your name, then `ECHO $ime` | `ime = <your name>`, then your name |
-| 6 | `REQUESTCHOICE "Neo" "Kafa?" "da|ne|možda"`, type `2` | `choice = 2 (ne)` |
+| 6 | `REQUESTCHOICE "Neo" "Kafa?" "da\|ne\|možda"`, type `2` | `choice = 2 (ne)` |
 | 7 | `NEWER RAM:ver.txt BOOT:README`, `WAITFOR RAM:ver.txt`, `QUOTE a "b"` | *is newer than*; *is there*; `"a *"b*""` |
 | 8 | `BATTERY`, `NETSTAT` | Honest: no battery read yet; your LAN line, *Connections: none open* |
 | 9 | `RUN hello-window &`, `FREEZE hello-window`, `FREEZE`, `THAW hello-window` | *is paused*; the list shows it *paused*; *runs again* |
@@ -1066,7 +1232,7 @@ Part A on the PC (installed Neo, updated with the new `neo-update.tar`). **Write
 | 3 | Phone: install Termux from F-Droid, `pkg install qemu-system-aarch64-headless unzip` | Installed |
 | 4 | Phone: unzip the NBPOS-ARM zip from Download, `sh start-neo-arm.sh` | Sums checked, `BOOT:>` after a few seconds |
 | 5 | Phone: `VER`, `HELP`, `BENCH`, `ENDCLI` | Answers; Neo ends |
-| 6 | Phone: `cat neo-arm-report.txt | head` | The phone model and Android version at the top, then the session |
+| 6 | Phone: `cat neo-arm-report.txt \| head` | The phone model and Android version at the top, then the session |
 
 Win key: a phone in QEMU has no PC keyboard, so Win key shortcuts are tested on the PC only.
 

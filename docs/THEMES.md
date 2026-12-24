@@ -409,6 +409,39 @@ A joking folk look in which everything is in Serbian Cyrillic: Čika Bre in a gu
 - Power underneath: `SETENV SAVE look <word>`, `LOOKMENU <n>`, `CLASH`, `ICE STIPPLE ON|OFF`, `POINTER THEME ON|OFF`, `POINTER SHOW|SET|SAVE|RESET`.
 - The pointer wears each look's colours (step 370) and can be drawn by you in View › *Pointer editor* (step 371, Inspired by: the Workbench pointer editor, Amiga, 1985).
 
+## Ten more looks, Theme Central and the time machine (24 December 2026, round 9)
+
+| Look | Word | What you see | Power underneath |
+| --- | --- | --- | --- |
+| Glass | glass | the desk shows through the title bars | `GLASS SOLID ON` |
+| Retro Window | retro | teal desk, grey 3D windows | `RETRO 31\|95\|ME` |
+| Soft Dock | softdock | light, rounded, blue accent | |
+| Frost | frost | dark frosted glass | `GLASS SOLID ON` |
+| GEM Look | gem | green desk, dotted titles | `GEM DROP ON` (menus on touch) |
+| MiNT Look | mint | TOS in colour, 3D | |
+| Press Desk | pressdesk | grey pasteboard, rulers | |
+| Lilac Pad | lilac | lilac sky, a tilted floor | |
+| Turbo Black | turbo | 8-bit red grid or 16-bit chrome | `TURBO 8\|16` |
+| Night Cat | nightcat | black and red-orange, heavy bevels | `NIGHTCAT PURPLE` |
+
+- Clear Grey got the Clearlooks title bars (step 319).
+- View › *Theme Central* (step 439): every colour of the look on now; a click on a chip changes it live; *Save* writes `DH0:central.theme`.
+- View › *Time machine of looks* (step 440): 24 systems from 1982 (Spectrum) to 2026 (Neo Silver); `ERA 1985` gives GEM's year.
+- The Gramophone (steps 312, 328, 441): `GRAMOPHONE SKIN look|wood|platinum|cdtv|cd32|3do`; it plays the look's own visualisation.
+## The animated corner, sound sets and the Paper look (24 December 2026, round 10)
+
+Every look now has a small living corner under the Meter, its own system sounds, and the Offline day has a calm look of its own.
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 600 | The animated corner: a 128 x 72 scene that moves with the effects (ten pictures a second with Full, two with Calm, still with Off) | it is on by itself; View › *The look's animation* shows its scenes | `ANIM ON\|OFF\|<scene>` (SR `ANIMACIJA`), `ENVARC:anim` |
+| 601 to 608 | Scenes: Yugonostalgia (the pushed car, the council's vote, Galaksija), the piglet on the spit and the Kolo, the record at 33 and 45, cogs and steam, scanlines and zine pages, the Platinum Ball, QL colours and the Microdrive, one for the other looks | pick a look, the scene follows | `ANIM yugo`, `spit`, `roots`, `brass`, `retro`, `ball`, `ql`, `other` |
+| 609 | Sound sets: Neo Silver's chime, ICE's QL beeps, Roots' marimba, the frula, chip tunes, Brass Works' horn; six moments (start, open, close, error, mail, done) | `SOUNDSET AUTO`: the sounds follow the look | `SOUNDSET <set>`, `SOUNDSET PLAY <moment> [<set>]` (SR `ZVUCI`), `ENVARC:soundset`; quiet by default |
+| 610 | The corner dances to music: two pictures a beat, the frame lights on the beat, three small bars jump | play something in Wave, Ritam, Kiselina or the Gramophone | the beat comes with desk tag 48 (a0 3) |
+| 577b | The Paper look of the Offline day: off-white paper, black ink, no colour, over whichever look is on | `OFFLINE ON` puts it on | `PAPER ON\|OFF` (SR `PAPIR`), `ENVARC:paper` |
+
+Inspired by: Amiga Workbench backdrops (1985), the Windows sound schemes (Windows 3.1, 1992), AHI (Amiga, 1996), Mudita Pure (2021), Kindle's e-ink (2007).
+
 ## Demo and video
 
 **Demo now:** [neo-themes.html](html/en/demo/neo-themes.html) shows both looks side by side: the ICE desk with a Neo BASIC window (switch ICE 4, ICE 8 and ICE High Colour; Sleep and Esc work) and the SymbOS desk with Start menu, taskbar and a tile that talks to the desk by messages. It is drawn in the browser as Neo's own artwork, not QL or SymbOS artwork. The video is made when step 267 is coded.

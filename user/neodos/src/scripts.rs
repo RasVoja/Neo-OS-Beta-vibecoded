@@ -153,9 +153,47 @@ pub fn assign(shell: &Shell, arg: &str) -> bool {
         println!("ASSIGN LOAD: {} {}", n, tr("dodela iz ENVARC:assigns.", "assigns from ENVARC:assigns."));
         return true;
     }
+    // ASSIGN LAYERS <name:> [<file>] (step 242, first part): the places a
+    // union name stacks, top first, and which of them holds the file.
+    if first.eq_ignore_ascii_case("layers") || first.eq_ignore_ascii_case("slojevi") {
+        let name = w.next().unwrap_or("");
+        let file = w.next();
+        let Some(a) = mine().iter().find(|a| a.nlen > 0 && a.name().eq_ignore_ascii_case(name)) else {
+            println!("ASSIGN LAYERS <{}:> [<{}>]", tr("ime", "name"), tr("fajl", "file"));
+            return true;
+        };
+        println!("{} {} ({} {}):", tr("Slojevi imena", "Layers of"), a.name(), a.count, tr("mesta", "places"));
+        let mut found = false;
+        for k in 0..a.count {
+            let place = a.place(k);
+            let has = file.is_some_and(|f| {
+                let mut p = [0u8; 160];
+                let (pl, fl) = (place.len().min(80), f.len().min(79));
+                p[..pl].copy_from_slice(&place.as_bytes()[..pl]);
+                p[pl..pl + fl].copy_from_slice(&f.as_bytes()[..fl]);
+                core::str::from_utf8(&p[..pl + fl])
+                    .ok()
+                    .and_then(|path| shell.resolve(path))
+                    .is_some_and(|(v, path)| neo_rt::open(crate::VOLUMES[v].1, path).map(neo_rt::close).is_ok())
+            });
+            let mark = if has && !found {
+                found = true;
+                tr("  <- odavde je fajl", "  <- the file comes from here")
+            } else if has {
+                tr("  (i ovde, ali je skriven)", "  (here too, but hidden)")
+            } else {
+                tr("", "")
+            };
+            println!("  {}. {}{}", k + 1, place, mark);
+        }
+        if file.is_some() && !found {
+            println!("  {}", tr("Fajl nije ni u jednom sloju.", "The file is in no layer."));
+        }
+        return true;
+    }
     if !first.ends_with(':') || first.len() < 2 || first.len() > 16 {
         println!(
-            "ASSIGN <{}:> <{}> [ADD|PREPEND|DEFER|PATH] | <{}:> REMOVE | SAVE | LOAD",
+            "ASSIGN <{}:> <{}> [ADD|PREPEND|DEFER|PATH] | <{}:> REMOVE | SAVE | LOAD | LAYERS <name:> [file]",
             tr("ime", "name"),
             tr("mesto", "place"),
             tr("ime", "name")
@@ -438,7 +476,8 @@ pub fn ask(arg: &str) {
     let q = arg.trim().trim_matches('"');
     println!("{} ({}/{})", q, tr("d", "y"), tr("n", "n"));
     let mut line = [0u8; LINE_MAX];
-    let mut h = History { lines: [[0; LINE_MAX]; crate::HISTORY], lens: [0; crate::HISTORY], count: 0, next: 0 };
+    let mut h =
+        History { lines: [[0; LINE_MAX]; crate::HISTORY], lens: [0; crate::HISTORY], count: 0, next: 0, loaded: 0 };
     print!("> ");
     let got = read_line(keys(), &mut line, &mut h).unwrap_or("");
     let yes = matches!(got.trim().chars().next(), Some('y' | 'Y' | 'd' | 'D' | 'j' | 'J'));

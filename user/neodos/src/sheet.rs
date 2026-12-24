@@ -322,13 +322,31 @@ pub fn command(shell: &mut Shell, arg: &str) {
     let mut w = arg.split_whitespace();
     let file = w.next().unwrap_or("");
     if file.is_empty() {
-        println!("SHEET <file.csv> [CELL <A1> | SAVE <out.csv>]  (TABLICA)");
+        println!("SHEET <file.csv|file.xlsx> [CELL <A1> | SAVE <out.csv|out.xlsx>]  (TABLICA)");
         return;
     }
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(TEXT) };
-    let Some(n) = shell.read_all(file, buf) else {
-        crate::no_file(file);
-        return;
+    let n = if file.to_ascii_lowercase_ends(".xlsx") {
+        // Step 761b: an Excel or LibreOffice .xlsx file, its first sheet
+        // made into CSV text here, formulas kept.
+        let raw = unsafe { &mut *core::ptr::addr_of_mut!(XLSX) };
+        let Some(k) = shell.read_all(file, raw) else {
+            crate::no_file(file);
+            return;
+        };
+        match xlsx_to_csv(&raw[..k], buf) {
+            Ok(n) => n,
+            Err(why) => {
+                println!("SHEET: {}", why.as_str());
+                return;
+            }
+        }
+    } else {
+        let Some(n) = shell.read_all(file, buf) else {
+            crate::no_file(file);
+            return;
+        };
+        n
     };
     let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
     let s = Sheet::new(text);
@@ -346,6 +364,25 @@ pub fn command(shell: &mut Shell, arg: &str) {
     }
     if what.eq_ignore_ascii_case("save") || what.eq_ignore_ascii_case("sacuvaj") {
         let to = w.next().unwrap_or("");
+        if to.to_ascii_lowercase_ends(".xlsx") {
+            // Step 761c: the table as an .xlsx file, formulas kept.
+            match csv_to_xlsx(&s) {
+                Ok(n) => {
+                    let data = unsafe { &(&*core::ptr::addr_of!(XLSX))[..n] };
+                    if shell.put(to, data) {
+                        println!(
+                            "{} {} ({} {}, .xlsx)",
+                            tr("Tablica zapisana u", "Sheet written to"),
+                            to,
+                            s.rows,
+                            tr("redova", "rows")
+                        );
+                    }
+                }
+                Err(why) => println!("SHEET: {}", why.as_str()),
+            }
+            return;
+        }
         let out = unsafe { &mut *core::ptr::addr_of_mut!(OUT) };
         let mut m = 0;
         let sep = if s.comma_decimal { ";" } else { "," };
@@ -399,5 +436,224 @@ pub fn command(shell: &mut Shell, arg: &str) {
             }
         }
         println!();
+    }
+}
+
+trait EndsLower {
+    fn to_ascii_lowercase_ends(&self, ext: &str) -> bool;
+}
+impl EndsLower for str {
+    fn to_ascii_lowercase_ends(&self, ext: &str) -> bool {
+        self.len() >= ext.len() && self[self.len() - ext.len()..].eq_ignore_ascii_case(ext)
+    }
+}
+
+static mut XLSX: [u8; 65_536] = [0; 65_536];
+static mut STRINGS: [u8; 16_384] = [0; 16_384];
+static mut SHEET1: [u8; 65_536] = [0; 65_536];
+
+/// The text of one shared string `<si>` (all its `<t>` runs together).
+fn shared(xml: &str, index: usize) -> &str {
+    let mut rest = xml;
+    for _ in 0..index {
+        match rest.find("</si>") {
+            Some(i) => rest = &rest[i + 5..],
+            None => return "",
+        }
+    }
+    let Some(start) = rest.find("<si") else { return "" };
+    let si = &rest[start..rest.find("</si>").unwrap_or(rest.len())];
+    // The first <t>'s text is enough for a table cell.
+    let Some(t) = si.find("<t") else { return "" };
+    let body = &si[t..];
+    let Some(gt) = body.find('>') else { return "" };
+    let body = &body[gt + 1..];
+    &body[..body.find("</t>").unwrap_or(body.len())]
+}
+
+/// Column number of a cell name ("C7" is 2).
+fn column(r: &str) -> usize {
+    r.bytes()
+        .take_while(|b| b.is_ascii_alphabetic())
+        .fold(0, |a, b| a * 26 + (b.to_ascii_uppercase() - b'A' + 1) as usize)
+        .saturating_sub(1)
+}
+
+/// The first sheet of an .xlsx as CSV text (`,` between cells) in `out`.
+pub fn xlsx_to_csv(raw: &[u8], out: &mut [u8]) -> Result<usize, neo_rt::lang::Txt> {
+    let say = |sr: &str, en: &str| tr(sr, en);
+    let zip = neo_zip::Archive::open(raw).map_err(|_| {
+        say("nije .xlsx (nije zip ili je veći od 64 KB)", "not an .xlsx (not a zip, or larger than 64 KB)")
+    })?;
+    let ss = unsafe { &mut *core::ptr::addr_of_mut!(STRINGS) };
+    let sn = match zip.find("xl/sharedStrings.xml") {
+        Some(e) => zip.unpack(&e, ss).unwrap_or(0),
+        None => 0,
+    };
+    let strings = core::str::from_utf8(&ss[..sn]).unwrap_or("");
+    let sh = unsafe { &mut *core::ptr::addr_of_mut!(SHEET1) };
+    let e = zip
+        .find("xl/worksheets/sheet1.xml")
+        .ok_or_else(|| say("u fajlu nema prvog lista", "the file has no first sheet"))?;
+    let n = zip.unpack(&e, sh).map_err(|_| say("list je prevelik ili oštećen", "the sheet is too large or broken"))?;
+    let xml = core::str::from_utf8(&sh[..n]).unwrap_or("");
+    let mut m = 0;
+    let mut put = |s: &str, m: &mut usize| {
+        let k = s.len().min(out.len() - *m);
+        out[*m..*m + k].copy_from_slice(&s.as_bytes()[..k]);
+        *m += k;
+    };
+    let mut rest = xml;
+    while let Some(r) = rest.find("<row") {
+        let row_end = rest[r..].find("</row>").map_or(rest.len(), |i| r + i);
+        let mut row = &rest[r..row_end];
+        let mut col = 0;
+        while let Some(c) = row.find("<c ") {
+            let cell = &row[c..];
+            let head_end = cell.find('>').unwrap_or(cell.len());
+            let head = &cell[..head_end];
+            let closed = head.ends_with('/');
+            let end = if closed { head_end + 1 } else { cell.find("</c>").map_or(cell.len(), |i| i + 4) };
+            let body = &cell[..end];
+            let name = head.split("r=\"").nth(1).and_then(|x| x.split('"').next()).unwrap_or("");
+            let want = if name.is_empty() { col } else { column(name) };
+            while col < want {
+                if col > 0 {
+                    put(",", &mut m);
+                }
+                col += 1;
+            }
+            if col > 0 {
+                put(",", &mut m);
+            }
+            let kind = head.split("t=\"").nth(1).and_then(|x| x.split('"').next()).unwrap_or("");
+            let between = |tag: &str| -> Option<&str> {
+                let a = body.find(tag)?;
+                let b = &body[a..];
+                let g = b.find('>')? + 1;
+                Some(&b[g..b.find("</")?])
+            };
+            if let Some(f) = between("<f") {
+                put("=", &mut m);
+                put(f, &mut m);
+            } else if let Some(v) = between("<v") {
+                if kind == "s" {
+                    put(shared(strings, v.trim().parse().unwrap_or(0)), &mut m);
+                } else {
+                    put(v, &mut m);
+                }
+            } else if let Some(t) = between("<t") {
+                put(t, &mut m);
+            }
+            col += 1;
+            row = &cell[end.min(cell.len())..];
+        }
+        put("\n", &mut m);
+        rest = &rest[row_end..];
+        if !rest.starts_with("</row>") {
+            break;
+        }
+        rest = &rest[6..];
+    }
+    Ok(m)
+}
+
+/// The sheet as a small .xlsx in XLSX (step 761c): one sheet, numbers as
+/// numbers, words as inline text, formulas with their values. Returns the
+/// file's length.
+fn csv_to_xlsx(s: &Sheet) -> Result<usize, neo_rt::lang::Txt> {
+    let xml = unsafe { &mut *core::ptr::addr_of_mut!(SHEET1) };
+    let mut m = 0;
+    let mut put = |t: &str, m: &mut usize| {
+        let k = t.len().min(xml.len() - *m);
+        xml[*m..*m + k].copy_from_slice(&t.as_bytes()[..k]);
+        *m += k;
+    };
+    let esc = |t: &str, put: &mut dyn FnMut(&str)| {
+        for c in t.chars() {
+            match c {
+                '&' => put("&amp;"),
+                '<' => put("&lt;"),
+                '>' => put("&gt;"),
+                '"' => put("&quot;"),
+                _ => {
+                    let mut b = [0u8; 4];
+                    put(c.encode_utf8(&mut b));
+                }
+            }
+        }
+    };
+    put("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData>", &mut m);
+    let mut b = [0u8; 32];
+    for r in 0..s.rows {
+        let mut num = [0u8; 20];
+        put("<row r=\"", &mut m);
+        put(crate::number_text(r as u64 + 1, &mut num), &mut m);
+        put("\">", &mut m);
+        for c in 0..s.cols {
+            let raw = s.raw(r, c).trim();
+            if raw.is_empty() {
+                continue;
+            }
+            let mut name = [0u8; 8];
+            name[0] = b'A' + c as u8;
+            let nl = crate::number_text(r as u64 + 1, &mut num).len();
+            name[1..1 + nl].copy_from_slice(crate::number_text(r as u64 + 1, &mut num).as_bytes());
+            let name = core::str::from_utf8(&name[..1 + nl]).unwrap_or("A1");
+            let value = cell_text(s, r, c, &mut b);
+            let numeric = s.value(r, c, 0).is_ok();
+            put("<c r=\"", &mut m);
+            put(name, &mut m);
+            if let Some(f) = raw.strip_prefix('=') {
+                put("\"><f>", &mut m);
+                esc(f, &mut |t| put(t, &mut m));
+                put("</f><v>", &mut m);
+                put(value.replace_comma_dot().as_str(), &mut m);
+                put("</v></c>", &mut m);
+            } else if numeric {
+                put("\"><v>", &mut m);
+                put(value.replace_comma_dot().as_str(), &mut m);
+                put("</v></c>", &mut m);
+            } else {
+                put("\" t=\"inlineStr\"><is><t>", &mut m);
+                esc(raw, &mut |t| put(t, &mut m));
+                put("</t></is></c>", &mut m);
+            }
+        }
+        put("</row>", &mut m);
+    }
+    put("</sheetData></worksheet>\n", &mut m);
+    if m == xml.len() {
+        return Err(tr("tablica je prevelika za .xlsx", "the sheet is too large for .xlsx"));
+    }
+    let sheet = unsafe { &(&*core::ptr::addr_of!(SHEET1))[..m] };
+    let out = unsafe { &mut *core::ptr::addr_of_mut!(XLSX) };
+    let (date, time) = neo_zip::dos_time(neo_rt::clock());
+    let mut z = neo_zip::Writer::new(out);
+    let parts: [(&str, &[u8]); 5] = [
+        ("[Content_Types].xml", b"<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/></Types>"),
+        ("_rels/.rels", b"<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"xl/workbook.xml\"/></Relationships>"),
+        ("xl/workbook.xml", b"<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheets><sheet name=\"Neo\" sheetId=\"1\" r:id=\"rId1\"/></sheets></workbook>"),
+        ("xl/_rels/workbook.xml.rels", b"<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>"),
+        ("xl/worksheets/sheet1.xml", sheet),
+    ];
+    for (name, data) in parts {
+        z.add_packed(name, data, date, time)
+            .map_err(|_| tr("tablica je prevelika za .xlsx", "the sheet is too large for .xlsx"))?;
+    }
+    z.finish().map_err(|_| tr("tablica je prevelika za .xlsx", "the sheet is too large for .xlsx"))
+}
+
+trait CommaDot {
+    fn replace_comma_dot(&self) -> neo_rt::lang::Txt;
+}
+impl CommaDot for str {
+    fn replace_comma_dot(&self) -> neo_rt::lang::Txt {
+        let mut t = neo_rt::lang::Txt::new();
+        for ch in self.chars().filter(|c| *c != ' ' && *c != '\u{a0}') {
+            let mut b = [0u8; 4];
+            t.push(if ch == ',' { "." } else { ch.encode_utf8(&mut b) });
+        }
+        t
     }
 }

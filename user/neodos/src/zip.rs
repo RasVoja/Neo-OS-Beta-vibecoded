@@ -283,3 +283,80 @@ fn pack(shell: &Shell, arg: &str) {
         Err(e) => Shell::say_write_error(zip, e),
     }
 }
+
+/// Where `.zip/` stands in a path, if it does ("DH0:a.zip/docs/").
+fn zip_split(path: &str) -> Option<(&str, &str)> {
+    let low = path.as_bytes();
+    let at = (0..low.len().saturating_sub(4)).find(|&i| low[i..i + 5].eq_ignore_ascii_case(b".zip/"))?;
+    Some((&path[..at + 4], &path[at + 5..]))
+}
+
+/// Archives as folders (step 772c, M21): `DIR <file.zip>/[folder/]`
+/// shows one level of the archive the way DIR shows a drawer, and
+/// `TYPE <file.zip>/<member>` prints a member. True when the path went
+/// into an archive. Inspired by: xadmaster (Amiga, 1998), Windows XP's
+/// compressed folders (2001).
+pub fn as_folder(shell: &Shell, path: &str, type_it: bool) -> bool {
+    let Some((file, inner)) = zip_split(path.trim()) else { return false };
+    if type_it {
+        show(shell, file, inner);
+        return true;
+    }
+    let Some(data) = load(shell, file) else { return true };
+    let a = match Archive::open(data) {
+        Ok(a) => a,
+        Err(e) => {
+            println!("{}: {}", file, why(e));
+            return true;
+        }
+    };
+    let prefix = inner.trim_end_matches('/');
+    let mut shown = [[0u8; 48]; 64];
+    let mut lens = [0usize; 64];
+    let mut count = 0;
+    let (mut files, mut dirs) = (0, 0);
+    for e in a.entries() {
+        let name = core::str::from_utf8(e.name).unwrap_or("?");
+        let rest = if prefix.is_empty() {
+            name
+        } else {
+            match name.strip_prefix(prefix).and_then(|r| r.strip_prefix('/')) {
+                Some(r) => r,
+                None => continue,
+            }
+        };
+        if rest.is_empty() {
+            continue;
+        }
+        let (part, is_dir) = match rest.split_once('/') {
+            Some((d, _)) => (d, true),
+            None => (rest, e.is_dir()),
+        };
+        let k = part.len().min(48);
+        if (0..count).any(|i| lens[i] == k && shown[i][..k] == part.as_bytes()[..k]) {
+            continue;
+        }
+        if count < 64 {
+            shown[count][..k].copy_from_slice(&part.as_bytes()[..k]);
+            lens[count] = k;
+            count += 1;
+        }
+        if is_dir {
+            dirs += 1;
+            println!("  {:<32} {:>9}", part, "<dir>");
+        } else {
+            files += 1;
+            println!("  {:<32} {:>9}", part, e.size);
+        }
+    }
+    println!(
+        "{}: {} {}, {} {} ({})",
+        path.trim(),
+        files,
+        tr("fajlova", "files"),
+        dirs,
+        tr("fascikli", "folders"),
+        tr("u arhivi; UNPACK je raspakuje", "inside the archive; UNPACK unpacks it")
+    );
+    true
+}

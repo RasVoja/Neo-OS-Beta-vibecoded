@@ -164,6 +164,11 @@ pub fn theme(shell: &Shell, arg: &str) {
     let (first, rest) = arg.split_once(' ').map_or((arg, ""), |(a, b)| (a, b.trim()));
     let is = |w: &str| first.eq_ignore_ascii_case(w);
     let mut text = [0u8; 1024];
+    if is("central") || is("centrala") {
+        // Theme Central (step 439).
+        crate::looks::theme_central(shell, rest);
+        return;
+    }
     if arg.is_empty() || is("show") || is("pokazi") {
         let n = theme::write(&silver(), &mut text);
         // The owner's S-162 report: with Roots on, this looked like the

@@ -11,6 +11,7 @@
 //! CDTV and CD32 trackdisk and cd.device (Commodore, Amiga, 1991).
 #![cfg_attr(not(test), no_std)]
 
+pub mod chacha20;
 pub mod image;
 pub mod iso;
 pub mod sha256;

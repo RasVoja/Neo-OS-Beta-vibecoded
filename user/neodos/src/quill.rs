@@ -687,6 +687,24 @@ pub fn command(shell: &mut Shell, arg: &str) {
             tr("fajl", "file").as_str(),
             tr("izlaz", "out").as_str()
         );
+        println!(
+            "  QUILL LETTER <{}>        {}",
+            tr("fajl.md", "file.md").as_str(),
+            tr("službeni dopis sa današnjim datumom", "an official letter with today's date").as_str()
+        );
+        println!(
+            "  QUILL MAIL <{}> TO <{}> [SUBJECT <{}>]   {}",
+            tr("fajl", "file").as_str(),
+            tr("adresa", "address").as_str(),
+            tr("naslov", "subject").as_str(),
+            tr(".eml za poštu", "an .eml for mail").as_str()
+        );
+        println!(
+            "  QUILL MAP <{}> \"<{}>\"   {}",
+            tr("fajl", "file").as_str(),
+            tr("mesto", "place").as_str(),
+            tr("link za mapu na kraju", "a map link at the end").as_str()
+        );
         return;
     }
     if is("new", "nov") {
@@ -701,6 +719,63 @@ pub fn command(shell: &mut Shell, arg: &str) {
         };
         if shell.put(file, text.as_bytes()) {
             println!("{} {} ({})", tr("Nov dokument:", "New document:"), file, mode_word(mode_of(file)).as_str());
+        }
+        return;
+    }
+    if is("letter", "dopis") {
+        // Step 760: the *Official letter* template, Serbian or English by
+        // the language, with today's date filled in.
+        let Some(file) = w.next() else {
+            println!("QUILL LETTER <file.md>");
+            return;
+        };
+        let (y, m, d, _, _, _) = crate::from_unix(neo_rt::clock());
+        let mut date = [0u8; 16];
+        let mut b = Buf::new(&mut date);
+        b.num(d as usize);
+        b.push(".");
+        b.num(m as usize);
+        b.push(".");
+        b.num(y as usize);
+        b.push(".");
+        let dn = b.n;
+        let date = core::str::from_utf8(&date[..dn]).unwrap_or("");
+        let out = unsafe { &mut *core::ptr::addr_of_mut!(OUT) };
+        let mut t = Buf::new(out);
+        if doc_lang() == "sr" {
+            for l in [
+                "**Ime i prezime**  \nUlica i broj  \nPoštanski broj i mesto  \nTelefon, mejl\n\n",
+                "**Primalac**  \nNaziv ustanove  \nUlica i broj  \nMesto\n\n",
+                "U Beogradu, ",
+                date,
+                "\n\n**Predmet:** kratko, o čemu je reč\n\nPoštovani,\n\n",
+                "Prvi pasus: ko ste i zašto pišete.\n\nDrugi pasus: šta tražite ili javljate, sa brojevima i datumima.\n\n",
+                "Treći pasus: šta očekujete i do kada.\n\nS poštovanjem,\n\n\n____________________\nIme i prezime\n\n",
+                "Prilozi: 1. …\n",
+            ] {
+                t.push(l);
+            }
+        } else {
+            for l in [
+                "**Your name**  \nStreet and number  \nPost code and town  \nPhone, mail\n\n",
+                "**To**  \nOrganisation  \nStreet and number  \nTown\n\n",
+                date,
+                "\n\n**Subject:** what it is about, in a few words\n\nDear Sir or Madam,\n\n",
+                "First paragraph: who you are and why you write.\n\nSecond paragraph: what you ask or report, with numbers and dates.\n\n",
+                "Third paragraph: what you expect and by when.\n\nYours faithfully,\n\n\n____________________\nYour name\n\n",
+                "Enclosures: 1. …\n",
+            ] {
+                t.push(l);
+            }
+        }
+        let n = t.n;
+        if shell.put(file, &out[..n]) {
+            println!(
+                "{} {} ({})",
+                tr("Službeni dopis:", "Official letter:"),
+                file,
+                tr("QUILL EXPORT … PDF ga pravi za štampu", "QUILL EXPORT … PDF makes it ready to print").as_str()
+            );
         }
         return;
     }
@@ -795,6 +870,75 @@ pub fn command(shell: &mut Shell, arg: &str) {
         }
         return;
     }
+    if is("mail", "posta") {
+        // Step 200: the document as a mail file (.eml) with a plain text
+        // part and an HTML part, for any mail program or a later Letter.
+        let mut to = "";
+        let mut subject = neo_rt::lang::Txt::new();
+        let mut in_subject = false;
+        for x in w.by_ref() {
+            if x.eq_ignore_ascii_case("to") || x.eq_ignore_ascii_case("za") {
+                in_subject = false;
+            } else if x.eq_ignore_ascii_case("subject") || x.eq_ignore_ascii_case("naslov") {
+                in_subject = true;
+            } else if in_subject {
+                if !subject.as_str().is_empty() {
+                    subject.push(" ");
+                }
+                subject.push(x);
+            } else if to.is_empty() {
+                to = x;
+            }
+        }
+        if subject.as_str().is_empty() {
+            subject.push(file);
+        }
+        // An HTML document is its own HTML part and its words the plain
+        // part; any other is the plain part and its page the HTML part.
+        let zip = unsafe { &mut *core::ptr::addr_of_mut!(ZIP) };
+        let (md, html): (&str, &[u8]) = if mode_of(file) == Mode::Html {
+            (html_to_text(text, zip), text.as_bytes())
+        } else {
+            let mut h = Buf::new(zip);
+            html_page(text, doc_lang(), &mut h);
+            let hn = h.n;
+            (text, &zip[..hn])
+        };
+        let mut b = Buf::new(out);
+        b.push("From: \r\nTo: ");
+        b.push(to);
+        b.push("\r\nSubject: ");
+        b.push(subject.as_str());
+        b.push("\r\nMIME-Version: 1.0\r\nX-Mailer: Neo Quill\r\n");
+        b.push("Content-Type: multipart/alternative; boundary=\"neo-quill\"\r\n\r\n");
+        b.push("--neo-quill\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n");
+        for l in md.lines() {
+            b.push(l);
+            b.push("\r\n");
+        }
+        b.push("\r\n--neo-quill\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n");
+        b.bytes(html);
+        b.push("\r\n--neo-quill--\r\n");
+        if b.full {
+            println!("QUILL: {}", tr("dokument je prevelik za poštu.", "the document is too large for mail.").as_str());
+            return;
+        }
+        let bytes = b.n;
+        let mut name = [0u8; 128];
+        let k = renamed(file, ".eml", &mut name);
+        let name = core::str::from_utf8(&name[..k]).unwrap_or("out.eml");
+        if shell.put(name, &out[..bytes]) {
+            println!(
+                "{} {} → {} ({} {})",
+                tr("Pero, za poštu:", "Quill, for mail:"),
+                file,
+                name,
+                if to.is_empty() { "-" } else { to },
+                tr("otvori ga u programu za poštu i pošalji", "open it in a mail program and send").as_str()
+            );
+        }
+        return;
+    }
     if is("export", "izvoz") || is("izvezi", "save") {
         let kindw = w.next().unwrap_or("");
         let target = match (w.next(), w.next()) {
@@ -858,7 +1002,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
         }
         return;
     }
-    println!("QUILL [NEW|VIEW|MODE|EXPORT] <file> …");
+    println!("QUILL [NEW|LETTER|VIEW|MODE|EXPORT|MAIL] <file> …");
 }
 
 /// The words of an HTML page, without its tags (for VIEW and MODE).

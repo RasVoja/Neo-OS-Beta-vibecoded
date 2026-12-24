@@ -312,6 +312,41 @@ const OFFERS: [Offer; 7] = [
 pub fn drivers(shell: &Shell, arg: &str) {
     let mut devs: [Option<Dev>; MAX_DEVS] = [const { None }; MAX_DEVS];
     let n = pci_devices(&mut devs);
+    if arg.trim().eq_ignore_ascii_case("map") || arg.trim().eq_ignore_ascii_case("mapa") {
+        // DRIVERS MAP (step 1266): who drives each device: Neo's own
+        // driver, the Linux driver domain later, or nobody yet.
+        println!("{}", tr("Mapa drajvera (DRIVERS MAP):", "Driver map (DRIVERS MAP):"));
+        let (mut own, mut linux, mut none) = (0, 0, 0);
+        for d in devs[..n].iter().flatten() {
+            let (mark, sr, en) = verdict(d);
+            let class = d.class >> 8;
+            let (who_sr, who_en) = match mark {
+                Mark::Works => {
+                    own += 1;
+                    ("Neo (svoj)", "Neo (native)")
+                }
+                _ if matches!(class, 0x0280 | 0x0300 | 0x0302 | 0x0380 | 0x0d11 | 0x0403) => {
+                    linux += 1;
+                    ("Linux domen (1263)", "Linux domain (1263)")
+                }
+                _ => {
+                    none += 1;
+                    ("još niko", "none yet")
+                }
+            };
+            println!("  {:04x}:{:04x}  {:<20} {}", d.vendor, d.device, tr(who_sr, who_en).as_str(), tr(sr, en));
+        }
+        println!(
+            "{} {}, {} {}, {} {}.",
+            own,
+            tr("svoj drajver", "native"),
+            linux,
+            tr("čeka Linux domen", "wait for the Linux domain"),
+            none,
+            tr("još bez drajvera", "no driver yet")
+        );
+        return;
+    }
     let save = arg.trim().eq_ignore_ascii_case("save");
     let mut file = [0u8; 4096];
     let mut len = 0;
@@ -723,6 +758,8 @@ pub fn install(shell: &Shell, arg: &str) {
             );
             return;
         };
+        // Step 1194: a restore point of the settings first.
+        crate::modes::restore_point(shell);
         println!(
             "{}",
             tr(

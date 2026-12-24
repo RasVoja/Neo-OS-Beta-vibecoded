@@ -99,8 +99,51 @@ fn low(c: char) -> char {
     }
 }
 
+/// Ekavian and ijekavian pairs (step 759b): with `SPELL IJEKAVSKI` the
+/// ekavian form is marked, with `SPELL EKAVSKI` the ijekavian one; by
+/// default both are right. Kept in ENVARC:izgovor.
+const YAT: [(&str, &str); 30] = [
+    ("mleko", "mlijeko"),
+    ("reka", "rijeka"),
+    ("reč", "riječ"),
+    ("reči", "riječi"),
+    ("vreme", "vrijeme"),
+    ("lepo", "lijepo"),
+    ("lep", "lijep"),
+    ("dete", "dijete"),
+    ("deca", "djeca"),
+    ("devojka", "djevojka"),
+    ("mesto", "mjesto"),
+    ("mesec", "mjesec"),
+    ("svet", "svijet"),
+    ("cvet", "cvijet"),
+    ("belo", "bijelo"),
+    ("beo", "bijel"),
+    ("hleb", "hljeb"),
+    ("sneg", "snijeg"),
+    ("pesma", "pjesma"),
+    ("pevati", "pjevati"),
+    ("gde", "gdje"),
+    ("ovde", "ovdje"),
+    ("negde", "negdje"),
+    ("uvek", "uvijek"),
+    ("pre", "prije"),
+    ("posle", "poslije"),
+    ("telo", "tijelo"),
+    ("leto", "ljeto"),
+    ("vera", "vjera"),
+    ("lečiti", "liječiti"),
+];
+
 fn wrong(word: &str) -> Option<&'static str> {
-    WORDS.iter().find(|(w, _)| same(w, word)).map(|(_, r)| *r)
+    if let Some(r) = WORDS.iter().find(|(w, _)| same(w, word)).map(|(_, r)| *r) {
+        return Some(r);
+    }
+    match crate::var_text("izgovor").map(str::trim) {
+        Some(v) if v.eq_ignore_ascii_case("ijekavski") => YAT.iter().find(|(e, _)| same(e, word)).map(|(_, i)| *i),
+        Some(v) if v.eq_ignore_ascii_case("ekavski") => YAT.iter().find(|(_, i)| same(i, word)).map(|(e, _)| *e),
+        _ => None,
+    }
 }
 
 fn is_letter(c: char) -> bool {
@@ -175,8 +218,33 @@ static mut FIXED: [u8; 8192] = [0; 8192];
 pub fn command(shell: &mut Shell, arg: &str) {
     let arg = arg.trim();
     if arg.is_empty() {
-        println!("SPELL <file> [FIX] | SPELL \"<text>\" | SPELL LIST  (PRAVOPIS)");
+        println!("SPELL <file> [FIX] | SPELL \"<text>\" | SPELL LIST | SPELL EKAVSKI|IJEKAVSKI|OBA  (PRAVOPIS)");
         return;
+    }
+    for (word, keep) in [
+        ("ijekavski", "ijekavski"),
+        ("ijekavian", "ijekavski"),
+        ("ekavski", "ekavski"),
+        ("ekavian", "ekavski"),
+        ("oba", "oba"),
+        ("both", "oba"),
+    ] {
+        if arg.eq_ignore_ascii_case(word) {
+            let mut cmd = neo_rt::lang::Txt::new();
+            cmd.push("save izgovor ");
+            cmd.push(keep);
+            crate::setenv(cmd.as_str());
+            println!(
+                "{}",
+                match keep {
+                    "ijekavski" =>
+                        tr("Pravopis: ijekavski (mleko → mlijeko).", "Spelling: ijekavian (mleko → mlijeko)."),
+                    "ekavski" => tr("Pravopis: ekavski (mlijeko → mleko).", "Spelling: ekavian (mlijeko → mleko)."),
+                    _ => tr("Pravopis: oba izgovora su ispravna.", "Spelling: both pronunciations are right."),
+                }
+            );
+            return;
+        }
     }
     if arg.eq_ignore_ascii_case("list") || arg.eq_ignore_ascii_case("spisak") {
         println!(
