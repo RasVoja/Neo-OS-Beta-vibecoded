@@ -12,6 +12,8 @@ The owner asked (29 November 2026): *"Prioritise and apply all the listed OS ins
 
 **Graphical output for every option** (the owner, 18 December 2026): every option and setting in 1.0, 1.1 and 1.2, and in every later update, has a **graphical output**: a window, Gramophone, the Bar, Dijana or a Settings (Prefs) page. A step that gives only a Neo DOS command or a command-line result is not finished. Every such option carries the note *also from Neo DOS and Neo BASIC*, so the same thing can be done from the desk, from Neo DOS and from Neo BASIC. The steps that so far name only a command are listed in [Graphical output for every option](#graphical-output-for-every-option-check-of-18-december-2026); no step was renumbered or added.
 
+**Rule: complete help, documentation, user manuals and tutorials at the end of every version** (the owner, 23 December 2026: *"Do complete help, docs, user manuals and tutorials at the end of 1.0 for the software that goes into that version, the same for 1.1, 1.2 and 1.3, and write it down as a rule"*). Versions 1.0, 1.1, 1.2 and 1.3 each end with a **closing help round**: for every program and every feature that the version ships, these are finished: (1) help inside the program (F1, Help › This program), (2) documentation in `docs/`, (3) the user manual (*Guide* and *Reference*, HTML and PDF from one source) and (4) tutorials, interactive inside the program where the program supports it, otherwise step by step with pictures of the real program. All in Serbian (Latin and Cyrillic from one source) and English together; neither language lags. A version is not done until its closing round is done. The rule does not remove steps 733 to 737 and 754: they build help along the way, and the closing round checks and completes everything the version carries, including Linux box programs and new modes of existing programs. The estimate per version is in the table [Help and manuals at the end of a version](#help-and-manuals-at-the-end-of-a-version-rule-of-23-december-2026). No step number yet.
+
 **Rule: a Simple look in every Neo program, games too** (the owner, 23 December 2026: *"Build the Simple, dark-theme look, the easy mode, as a principle for all Neo programs, even games."*). Every Neo program and every Neo game has a **Simple look** (SR *Jednostavno*), the same idea as NeoFilm Simple (steps 1092 to 1101): a calm **dark theme**, the few big actions of the program in front, the rest one click away under *More* or the *Expert* level, nothing taken away. One system-wide switch *Settings › Look › Simple look* (on by default for a new user and always in Kids' Room) and the same switch per program in its settings corner and in the pull-down *View › Simple look*; Neo DOS `SIMPLE ON | OFF [program]`, Neo BASIC `SIMPLE`; kept per profile in `ENVARC:simple`. In games, Simple means big menus, the default keys (arrows or W A S D, Space, Ctrl, Esc or P, never Z or Y), an easy difficulty and help on screen. Programs from the Linux box get it where their toolkit allows (Qt and GTK styles, steps 723 to 728 and 750). It is built once in `neo-ui.library` (step 1118); every new program and game step brings its own Simple look with it.
 
 **Rule: Neo programs use as much of the OS as they can** (the owner, 23 December 2026). Every program, Neo's own or taken from free software, and every game uses the OS's own services instead of its own copies: datatypes for files, logical names (`WORK:`, `FONTS:`, `LIBS:`), the Lux port and `neo-bridge.library`, Plumber and Smart Drop, Time Traveller snapshots, the Brain and DreamCatcher, Gramophone for sound and music, Tiles and the widget mode, Help and the Neo Guide, the Grim Reaper report, Neo DOS and Neo BASIC, the graphical output rule above. A step is checked against this list before it counts as done. The rule adds no steps: each step carries its own part (FLOSS programs: steps 1080 to 1091).
@@ -947,6 +949,28 @@ The owner asked on 18 December 2026 to check that every option of 1.0, 1.1 and 1
 
 **31 rows** (about 94 step numbers) need a graphical output added; the rest of the 1.0, 1.1 and 1.2 steps already name one. The estimates in this page stay as they are: the graphical part is counted inside each step's pm.
 
+## Release criteria for 1.0 (checklist)
+
+Added on 23 December 2026 from an engineering note on Rust microkernels (its section 8, *Definition of LTS readiness*), adapted to Neo. The owner's decision: **feature work for 1.0 goes on and the kernel is not rewritten**; this list is what must be shown, with evidence, before 1.0 is called released. It adds **no step numbers and no person-months**: each item is closed inside steps that already exist (Group 2 the ISO milestone, the installer, Renewal and Time Traveller) or at the very end of 1.0. If an item turns out to need its own work, it gets the next free step number then. The rules for every change are in [AI_ENGINEERING_RULES.md](../AI_ENGINEERING_RULES.md).
+
+*Inspired by:* the engineering note (December 2026); Debian's release criteria (Debian, 1990s); the seL4 proofs (NICTA, 2009). Serbian angle: the JUS habit of an inspection report before a product goes on sale.
+
+| # | Criterion | Evidence that closes it | State on 23 December 2026 |
+|---|---|---|---|
+| R1 | **Reproducible build** from a documented, pinned toolchain: the same commit gives the same ISO bytes | `rust-toolchain.toml` pinned to an exact version (today it says `stable`), `SOURCE_DATE_EPOCH` in the ISO scripts, two CI builds compared by SHA256 | not started |
+| R2 | **Boot tests on both architectures**: x86_64 blocks a merge; AArch64 builds and boots in QEMU | the `x86_64`, `pc-image`, `secure-boot` and `aarch64` CI jobs | in place for x86_64; AArch64 boot does not block (AMD64 first) |
+| R3 | **Boot on real hardware observed**, not assumed | the owner's REAL-PC-TEST report on the WRX80 for the release ISO; an ARM tester's report, or ARM is shipped marked *untested* | x86_64 tested every round; ARM untested |
+| R4 | **Regression tests** for memory, the scheduler, IPC and system calls | the kernel self-tests in the boot scripts (frame and thread counts come back), host tests, a regression test with every bug fix | partly: self-tests and host tests exist; allocator stress tests to add |
+| R5 | **A documented, versioned system-call interface (ABI)**: numbers and meanings fixed for 1.0, changes only by adding | the call table in `fortress/src/syscall.rs` copied into a doc with a version number; a CI check that existing numbers do not change | table exists in code; no version, no check |
+| R6 | **Review of `unsafe` Rust and privilege boundaries** | every `unsafe` in Fortress has a `// SAFETY:` comment (about 390 uses, about 10 commented today); a list of what each driver and service may touch (capabilities) | started |
+| R7 | **File system integrity and recovery tests** | tests that cut power in the middle of a write (QEMU) for the Neo disk, FAT and exFAT; First Aid recovery (504-507) | partly |
+| R8 | **Upgrade, rollback and support policy** | update in place (INSTALL UPDATE) and one-click return in Renewal tested; a written page: how long 1.0 gets fixes and how | update in place done; policy page missing |
+| R9 | **Security fix process**: how a reported problem is triaged, fixed and sent to 1.0 users | `SECURITY.md` (SR + EN) with contact, response time and the backport rule | missing |
+| R10 | **Quality gate on every pull request** | `cargo fmt --check`, `cargo clippy` (kernel on both architectures, user programs, loader), host tests, both builds; CI green on the final commit | in place (clippy added 23 December 2026) |
+| R11 | **Docs and help for 1.0 complete in SR and EN** | steps 733 and 734, the rule *help at the end of every version* | planned |
+
+**Not taken from the note, and why:** a new source tree for the kernel (`fortress/kernel/...`, `arch/...`): the code already separates the architectures under `fortress/src/arch/`, and moving files now would only break open pull requests; *kernel first, features later*: the owner keeps building 1.0 features; POSIX later and drivers outside the kernel: already the plan (Fortress, the Linux box, the decision in `docs/decisions/0001`); fuzzing of IPC and Miri: good ideas, taken up when R4 is worked on, not as separate steps now.
+
 ## How big are 1.1 and 1.2 next to 1.0
 
 The owner asked (12 December 2026): *"How monstrously big are the 1.1 and 1.2 updates next to 1.0? It seems I really pumped them up."* The sums below are from this page and from the open pull requests of 12 December 2026 (#223 LaserJet and devices, #224 Linux programs in the Neo look, #226 manuals, #228 camera and school, #230 LaserJet M139-M142). **Every number is an estimate**, not measured work; 1 pm = 160 hours.
@@ -1012,6 +1036,20 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 **Added on 23 December 2026 (steps 1080 to 1091, [FLOSS-APPS-PROPOSAL.md](FLOSS-APPS-PROPOSAL.md), the owner: *"I accept everything listed, put it into steps"*):** 1.0 grows by **about 4 pm** (the Quill half of 766, DOCX, ODT and RTF, moved from 1.1), 1.1 grows by **22 pm** (1080 to 1090) and loses the 4 pm of that half of 766, so about **18 pm** net; 1.3 grows by **0.25 pm** (1091). The Neo GUI for LibreOffice (native office over LibreOfficeKit, 1.1) is still counted under *Agreed items without a step* until PR #284 (step 1026) is merged; without Quill it will be re-estimated below the 92 pm. The table above does not include these yet; the percentages barely move.
 
 **Added on 23 December 2026 (steps 1159 to 1172, the Brain and Ask Neo together, [BRAIN-ASKNEO.md](BRAIN-ASKNEO.md), the owner's *"Ugradi i zatvori"*):** 1.1 grows by **4 pm** (1159, 1162, 1163, 1166, 1169), 1.2 by **6.5 pm** (1160, 1161, 1164, 1165, 1167, 1168, 1170) and 1.3 by **2.5 pm** (1171, 1172, written into [ROADMAP-1.3.md](ROADMAP-1.3.md)). 1.0 does not change. 1.2 is at its 250 pm line: if it does not fit, 1165, 1167 and 1170 (2.5 pm) move to 1.3 first. The table above does not include these yet; the percentages barely move. Next free step: 1207 (1173 to 1206 are held by open proposals).
+
+### Help and manuals at the end of a version (rule of 23 December 2026)
+
+The closing help round for each version (rule at the top of this page). The numbers are **estimates**, added on top of the steps that already build help; no step number yet. 1 pm = 160 hours.
+
+| Version | What the closing round covers | Already planned | Added (about) |
+| --- | --- | --- | --- |
+| **1.0** | help, docs, full manual and tutorials for the desktop, Neo DOS, Neo BASIC and every 1.0 program (part of 735 and 737 comes earlier, for 1.0 programs) | 733, 734: 4 pm; 754 monthly | **10 pm** |
+| **1.1** | the same for 1.1 programs and features (profiles, Brain, Office, games, school, hardware 2000 to 2027), refreshed manuals for 1.0 programs that changed | 735, 736: 7.5 pm | **5 pm** |
+| **1.2** | the same for 1.2 (VR, Neo Assistant, handwriting and touch, Linux programs in the Neo look, AROS and developer tools, internet from the phone) | 737: 4 pm | **5 pm** |
+| **1.3** | the same for 1.3 (Neo games, game tools and engines, the menus planned for 1.3), manuals for players and for game authors | nothing | **3 pm** |
+| | **Total added** | | **23 pm** |
+
+New totals (estimate): 1.0 grows by **10 pm** on top of the total that holds on this page (with all the additions above), 1.1 by **5**, 1.2 by **5**, 1.3 by **3** (to about 93.5 pm). The percentages against 1.0 barely move.
 
 ## Inspirations → steps
 

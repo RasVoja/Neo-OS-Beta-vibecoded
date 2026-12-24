@@ -84,6 +84,8 @@ Reči na komandnoj liniji jezgra:
 5. **Drajveri žive u korisničkom režimu kad god mogu.** Drajver dobija tačno one sposobnosti koje mu trebaju (portove, liniju prekida, memoriju uređaja) i ništa više. Drajveri u jezgru (`virtio_blk`, `virtio_input`) su privremeni, dok DMA baferi ne počnu da se dele kao sposobnosti.
 6. **Komentari kažu zašto.** Svaka datoteka počinje pasusom `//!` o tome čemu služi. Kod i komentari su na engleskom, jednostavnom, da ga početnik prati.
 7. **Jedan korak po pull request-u,** uz kratak unos u `docs/PROGRESS.md`: šta se promenilo i kako je testirano.
+8. **Clippy bez grešaka.** CI pokreće `cargo clippy` na jezgru (x86_64 i AArch64), `user/` i `loader/`; nova upozorenja popravi u kodu koji diraš.
+9. **AI agenti koji pišu kod poštuju [AI_ENGINEERING_RULES.sr.md](AI_ENGINEERING_RULES.sr.md)** (CI zelen na poslednjem commitu, nema tvrdnje o podizanju bez viđenog podizanja, regresioni test uz svaku popravku).
 
 ## Dodavanje korisničkog programa
 
