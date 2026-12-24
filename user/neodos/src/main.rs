@@ -403,6 +403,9 @@ struct History {
     /// How many lines it holds (at most HISTORY) and where the next goes.
     count: usize,
     next: usize,
+    /// Step 1243: how many of the oldest lines came from the last session
+    /// (the arrows and Ctrl+R see them; HISTORY and !n count this one's).
+    loaded: usize,
 }
 
 const HISTORY: usize = 16;
@@ -416,6 +419,9 @@ impl History {
             return;
         }
         state::remember_line(line);
+        if self.count == HISTORY && self.loaded > 0 {
+            self.loaded -= 1; // The oldest, a loaded line, gives way.
+        }
         self.lines[self.next][..line.len()].copy_from_slice(line);
         self.lens[self.next] = line.len();
         self.next = (self.next + 1) % HISTORY;
@@ -435,6 +441,12 @@ impl History {
             self.next = (self.next + 1) % HISTORY;
             self.count = (self.count + 1).min(HISTORY);
         }
+        self.loaded = self.count;
+    }
+
+    /// The lines typed in this session (HISTORY and !n number these).
+    fn session(&self) -> usize {
+        self.count - self.loaded
     }
 
     fn save(&self, shell: &Shell) {
@@ -5849,12 +5861,12 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         // !n runs line n of HISTORY again, !! the one before this line.
         let wanted = &text[1..];
         // `!!`: the latest line that is not itself a recall.
-        let latest =
-            (2..=hist.count).find(|&back| hist.get(back).first() != Some(&b'!')).map(|back| hist.count + 1 - back);
+        let own = hist.session();
+        let latest = (2..=own).find(|&back| hist.get(back).first() != Some(&b'!')).map(|back| own + 1 - back);
         let number = if wanted == "!" { latest } else { wanted.parse::<usize>().ok() };
         match number {
-            Some(n) if n >= 1 && n < hist.count => {
-                let line = hist.get(hist.count - n + 1);
+            Some(n) if n >= 1 && n < own => {
+                let line = hist.get(own - n + 1);
                 if line.first() == Some(&b'!') {
                     println!("{}: that line is a recall itself", wanted);
                 } else {
@@ -6225,8 +6237,19 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
             Err(e) => println!("PROFILE: cannot ask the kernel ({:?})", e),
         }
     } else if is("history") {
-        for back in (1..=hist.count).rev() {
-            println!("{:3}  {}", hist.count - back + 1, core::str::from_utf8(hist.get(back)).unwrap_or("?"));
+        let own = hist.session();
+        for back in (1..=own).rev() {
+            println!("{:3}  {}", own - back + 1, core::str::from_utf8(hist.get(back)).unwrap_or("?"));
+        }
+        if hist.loaded > 0 {
+            println!(
+                "({} {})",
+                hist.loaded,
+                tr(
+                    "starijih redova iz prošlog rada: strelice i Ctrl+R",
+                    "older lines from last time: the arrows and Ctrl+R"
+                )
+            );
         }
     } else if is("date") || is("time") {
         let now = neo_rt::clock();
@@ -7337,7 +7360,7 @@ fn neo_main() -> i64 {
     println!("Neo DOS 0.7. Type HELP for the commands.");
     let mut shell = Shell { current: 0, stopped: [0; 32], stopped_len: 0, reaper_quiet: false };
     let mut line = [0u8; LINE_MAX];
-    let mut hist = History { lines: [[0; LINE_MAX]; HISTORY], lens: [0; HISTORY], count: 0, next: 0 };
+    let mut hist = History { lines: [[0; LINE_MAX]; HISTORY], lens: [0; HISTORY], count: 0, next: 0, loaded: 0 };
     let keys = keys();
     // Like AmigaOS: ENV: starts as a copy of ENVARC:, then the disk may
     // hold a startup sequence.

@@ -98,6 +98,7 @@ impl neo_basic::Host for DosHost<'_> {
             lens: [0; crate::HISTORY],
             count: 0,
             next: 0,
+            loaded: 0,
         };
         let got = crate::read_line(crate::keys(), &mut line, &mut h).unwrap_or("");
         let k = got.len().min(buf.len());

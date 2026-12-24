@@ -476,7 +476,8 @@ pub fn ask(arg: &str) {
     let q = arg.trim().trim_matches('"');
     println!("{} ({}/{})", q, tr("d", "y"), tr("n", "n"));
     let mut line = [0u8; LINE_MAX];
-    let mut h = History { lines: [[0; LINE_MAX]; crate::HISTORY], lens: [0; crate::HISTORY], count: 0, next: 0 };
+    let mut h =
+        History { lines: [[0; LINE_MAX]; crate::HISTORY], lens: [0; crate::HISTORY], count: 0, next: 0, loaded: 0 };
     print!("> ");
     let got = read_line(keys(), &mut line, &mut h).unwrap_or("");
     let yes = matches!(got.trim().chars().next(), Some('y' | 'Y' | 'd' | 'D' | 'j' | 'J'));

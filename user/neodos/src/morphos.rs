@@ -201,7 +201,13 @@ pub fn tee(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
 
 /// Reads one line typed by a person.
 pub(crate) fn ask_line<'a>(line: &'a mut [u8; crate::LINE_MAX]) -> Option<&'a str> {
-    let mut h = History { lines: [[0; crate::LINE_MAX]; crate::HISTORY], lens: [0; crate::HISTORY], count: 0, next: 0 };
+    let mut h = History {
+        lines: [[0; crate::LINE_MAX]; crate::HISTORY],
+        lens: [0; crate::HISTORY],
+        count: 0,
+        next: 0,
+        loaded: 0,
+    };
     print!("> ");
     crate::read_line(crate::keys(), line, &mut h)
 }
