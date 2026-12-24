@@ -451,9 +451,18 @@ fn view(a: usize, b: usize) {
 }
 
 /// Plays `a..b`, one second a call.
+/// The tempo the last RITAM or KISELINA was made at (step 610), else 120.
+static TEMPO: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(120);
+
 fn play(a: usize, b: usize) {
     // Step 159: the sound in words, when ACCESS CAPTIONS is on.
     crate::access::caption("Zvuk: Talas svira snimak", "Sound: Wave plays the recording");
+    // Step 610: the animated corner dances to it: a0 3 is "music", a1 the
+    // beat in milliseconds (the tempo RITAM or KISELINA used, else 120 a
+    // minute) in the low 16 bits and how long it plays above them.
+    let beat = 60_000 / TEMPO.load(core::sync::atomic::Ordering::Relaxed).clamp(40, 300) as u64;
+    let ms = (b.saturating_sub(a) as u64) * 1000 / RATE as u64;
+    neo_rt::tell_desk(neo_rt::ANIM, 3, beat | ms << 16);
     let s = &work()[..len()];
     let clip = unsafe { &mut *core::ptr::addr_of_mut!(CLIP) };
     let mut at = a;
@@ -628,6 +637,7 @@ pub fn ritam(arg: &str) {
         return;
     }
     let tempo = key(arg, "tempo").and_then(|t| t.parse().ok()).unwrap_or(120u32).clamp(40, 300);
+    TEMPO.store(tempo, core::sync::atomic::Ordering::Relaxed);
     let bars = key(arg, "bars").or(key(arg, "takta")).and_then(|t| t.parse().ok()).unwrap_or(2usize).clamp(1, 8);
     let mut voices: [(Option<Drum>, &str); 8] = [(None, ""); 8];
     let mut nv = 0;
@@ -683,6 +693,7 @@ pub fn ritam(arg: &str) {
 pub fn kiselina(arg: &str) {
     let arg = arg.trim();
     let tempo = key(arg, "tempo").and_then(|t| t.parse().ok()).unwrap_or(125u32).clamp(40, 300);
+    TEMPO.store(tempo, core::sync::atomic::Ordering::Relaxed);
     let accent = key(arg, "accent").or(key(arg, "akcenat")).unwrap_or("");
     let slide = key(arg, "slide").or(key(arg, "klizanje")).unwrap_or("");
     let mut notes = [0u8; 200];

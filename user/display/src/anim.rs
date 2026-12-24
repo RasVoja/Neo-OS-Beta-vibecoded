@@ -24,6 +24,16 @@ use core::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
 pub static ON: AtomicBool = AtomicBool::new(true);
 /// A scene picked by hand (`ANIM YUGO`...), else 0: the look's own.
 pub static SCENE: AtomicU64 = AtomicU64::new(0);
+/// Step 610: music plays (Talas, Ritam, Kiselina tell the beat; Gramophone
+/// counts as 120 a minute): the beat in milliseconds and how long is left.
+pub static BEAT: AtomicU32 = AtomicU32::new(0);
+pub static LEFT: AtomicU32 = AtomicU32::new(0);
+
+/// Music is on: a clip still plays, or Gramophone turns.
+pub fn music() -> bool {
+    LEFT.load(Ordering::Relaxed) > 0 || super::roots::PLAYING.load(Ordering::Relaxed)
+}
+
 /// The picture number and the milliseconds since the last one.
 static FRAME: AtomicU32 = AtomicU32::new(0);
 static MS: AtomicU32 = AtomicU32::new(0);
@@ -64,7 +74,19 @@ pub fn tick(ms: u32) -> bool {
     if !shown() || !effects::motion() {
         return false;
     }
-    let every = if effects::profile() == effects::FULL { 100 } else { 500 };
+    let left = LEFT.load(Ordering::Relaxed);
+    LEFT.store(left.saturating_sub(ms), Ordering::Relaxed);
+    // With music two pictures to a beat, so the corner moves in time.
+    let beat = match BEAT.load(Ordering::Relaxed) {
+        b if left > 0 && b > 0 => b,
+        _ => 500,
+    };
+    let every = match (music(), effects::profile() == effects::FULL) {
+        (true, true) => (beat / 2).max(60),
+        (true, false) => beat.max(250),
+        (false, true) => 100,
+        (false, false) => 500,
+    };
     let t = MS.fetch_add(ms, Ordering::Relaxed) + ms;
     if t < every {
         return false;
@@ -107,6 +129,23 @@ pub fn draw(s: &Screen) {
         BALL => ball(s, r, f),
         QL => ql(s, r, f),
         _ => other(s, r, f),
+    }
+    if music() {
+        beat_marks(s, r, f);
+    }
+}
+
+/// Step 610: on the beat the frame lights in the look's accent and three
+/// little bars jump in the corner, like a level meter.
+fn beat_marks(s: &Screen, (x, y, w, h): Rect, f: i32) {
+    let on = f % 2 == 0;
+    if on {
+        s.frame(x - 1, y - 1, w + 2, h + 2, pal().accent);
+    }
+    for k in 0..3 {
+        let v = 3 + ((f * (k + 3) + k * 5) % 9);
+        let bh = if on { v + 3 } else { v };
+        s.rect(x + w - 16 + k * 5, y + h - 3 - bh, 3, bh, pal().accent);
     }
 }
 

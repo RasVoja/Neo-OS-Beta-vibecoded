@@ -1014,8 +1014,42 @@ fn set_custom_colour(k: u64, v: u32) {
     *field = v & 0xFF_FFFF;
 }
 fn pal() -> &'static Palette {
+    if PAPER_ON.load(Ordering::Relaxed) {
+        return &PAPER;
+    }
     palette_of(LOOK.load(Ordering::Relaxed))
 }
+
+/// The Paper look of the Offline day (step 577b): off-white paper, black
+/// ink, one grey, no colour and square corners, like an e-ink page. It lies
+/// over whichever look is on (`PAPER ON`, and OFFLINE ON puts it on), so
+/// the look comes back as it was. Inspired by: Mudita Pure (2021), the
+/// reMarkable tablet (2017), Kindle's e-ink (2007).
+static PAPER_ON: AtomicBool = AtomicBool::new(false);
+const PAPER: Palette = Palette {
+    wall_top: 0xEEEBE3,
+    wall_bottom: 0xE2DED4,
+    window: 0xF6F4EE,
+    page: 0xFBFAF6,
+    ink: 0x1A1A1A,
+    muted: 0x6A6A66,
+    line: 0x8A8A86,
+    accent: 0x2A2A2A,
+    amber: 0x4A4A4A,
+    tile: 0xF0EDE6,
+    bar: 0xE6E2DA,
+    border: 1,
+    title: 0xE6E2DA,
+    title_ink: 0x1A1A1A,
+    bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
 /// The colours of any look, also one not on now (the chooser's live
 /// preview, step 309).
 fn palette_of(look: u64) -> &'static Palette {
@@ -2530,8 +2564,36 @@ fn measure(last: &mut neo_rt::Stats) {
     RAM_ALL.store(mib(now.ram_frames), Ordering::Relaxed);
     RAM_USED.store(mib(now.ram_frames.saturating_sub(now.free_frames)), Ordering::Relaxed);
     THREADS.store(now.threads, Ordering::Relaxed);
+    energy();
     BEATS.fetch_add(1, Ordering::Relaxed);
     *last = now;
+}
+
+/// The processor's draw for the Meter (step 579b): the energy counter
+/// (RAPL, kernel call 46, "rapl <kind> <microjoules> <ticks>") read with
+/// the clock; milliwatts from the difference, 0 where there is none (a
+/// virtual machine, an older processor). Same sum as Neo DOS's ENERGY.
+static ENERGY_LAST: AtomicU64 = AtomicU64::new(0);
+static ENERGY_TICKS: AtomicU64 = AtomicU64::new(0);
+static ENERGY_MW: AtomicU64 = AtomicU64::new(0);
+fn energy() {
+    let mut buf = [0u8; 96];
+    let n = neo_rt::hardware(FOCUS, neo_rt::HW_ENERGY, &mut buf).unwrap_or(0).min(buf.len());
+    let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    let mut w = text.split_whitespace();
+    if w.next() != Some("rapl") {
+        ENERGY_MW.store(0, Ordering::Relaxed);
+        return;
+    }
+    let _kind = w.next();
+    let uj: u64 = w.next().and_then(|v| v.parse().ok()).unwrap_or(0);
+    let ticks: u64 = w.next().and_then(|v| v.parse().ok()).unwrap_or(0);
+    let (e0, t0) = (ENERGY_LAST.swap(uj, Ordering::Relaxed), ENERGY_TICKS.swap(ticks, Ordering::Relaxed));
+    let dt = ticks.saturating_sub(t0);
+    if t0 == 0 || dt == 0 || uj < e0 {
+        return;
+    }
+    ENERGY_MW.store((uj - e0) * 100 / dt / 1000, Ordering::Relaxed);
 }
 
 /// A number into text without a heap.
@@ -2604,6 +2666,22 @@ fn meter(s: &Screen) {
     let t = THREADS.load(Ordering::Relaxed);
     let n = number(t, &mut d);
     s.text(mx_at() + MW - 10 - 8 * n.len() as i32, my_at() + 118, n, 1, pal().ink);
+    // Step 579b: the processor's draw in watts between the label and the
+    // count, where the counter answers ("18 W").
+    let mw = ENERGY_MW.load(Ordering::Relaxed);
+    if mw > 0 {
+        let mut e = [0u8; 20];
+        let mut wt = lang::Txt::new();
+        wt.push(number((mw + 500) / 1000, &mut e));
+        wt.push(" W");
+        s.text(
+            mx_at() + MW - 26 - 8 * (n.len() + wt.as_str().len()) as i32,
+            my_at() + 118,
+            wt.as_str(),
+            1,
+            pal().accent,
+        );
+    }
     lightning(s, cpu);
 }
 
@@ -4031,7 +4109,9 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
         s.rect(1, desk_h() - 38, 66, 36, pal().window);
     }
     resident_head(s, (4, desk_h() - 31));
-    roots::head_over(s, (4, desk_h() - 31));
+    if RESIDENT.load(Ordering::Relaxed) == 0 {
+        roots::head_over(s, (4, desk_h() - 31));
+    }
     s.text(36, desk_h() - 28, lang::pick_one("Neo", "Neo").as_str(), 1, pal().ink);
     s.rect(70, desk_h() - 32, 1, 24, pal().line);
     let (order, n) = tasks(windows);
@@ -7752,6 +7832,15 @@ fn neo_main() -> i64 {
                     roots::PICKED.store(true, Ordering::Relaxed);
                     add(full_at());
                 }
+                neo_rt::LOOK_FX if m.a0 == 11 => {
+                    // PAPER ON|OFF and the Offline day (step 577b).
+                    PAPER_ON.store(m.a1 == 1, Ordering::Relaxed);
+                    paint_wall();
+                    if m.a1 == 1 {
+                        dog.say("Papir: dan bez mreže, tiho i mirno.", "Paper: an offline day, quiet and calm.");
+                    }
+                    add(full_at());
+                }
                 neo_rt::LOOK_FX if m.a0 == 9 || m.a0 == 10 => {
                     // THEME CENTRAL (step 439) and ERA (step 440): the page
                     // in the Welcome window.
@@ -7782,6 +7871,11 @@ fn neo_main() -> i64 {
                 neo_rt::ANIM => {
                     match m.a0 {
                         0 | 1 => anim::ON.store(m.a0 == 1, Ordering::Relaxed),
+                        // Step 610: music starts; the beat and its length.
+                        3 => {
+                            anim::BEAT.store((m.a1 & 0xFFFF) as u32, Ordering::Relaxed);
+                            anim::LEFT.store((m.a1 >> 16).min(600_000) as u32, Ordering::Relaxed);
+                        }
                         _ => {
                             anim::ON.store(true, Ordering::Relaxed);
                             anim::SCENE.store(m.a1.min(8), Ordering::Relaxed);

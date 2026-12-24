@@ -87,6 +87,15 @@ pub fn apply_env(name: &str, text: &str) {
         n if n.eq_ignore_ascii_case("nightcat") => (6, t.eq_ignore_ascii_case("purple") as u64),
         n if n.eq_ignore_ascii_case("gemdrop") => (7, on as u64),
         n if n.eq_ignore_ascii_case("gramskin") => (8, skin_number(t).unwrap_or(0)),
+        // The Paper look (step 577b): PAPER ON|OFF, and the Offline day
+        // puts it on while it lasts unless PAPER is OFF by hand.
+        n if n.eq_ignore_ascii_case("paper") => (11, on as u64),
+        n if n.eq_ignore_ascii_case("offline") => {
+            let by_hand = now_text(b"paper").trim();
+            let paper =
+                crate::offline::active() && !by_hand.eq_ignore_ascii_case("off") || by_hand.eq_ignore_ascii_case("on");
+            (11, paper as u64)
+        }
         n if n.eq_ignore_ascii_case("resident") => {
             neo_rt::tell_desk(neo_rt::RESIDENT, resident_number(t).unwrap_or(0), 0);
             return;
@@ -130,6 +139,28 @@ fn keep(name: &str, value: &str) {
 
 fn now_text(name: &[u8]) -> &'static str {
     var_value(name).and_then(|t| core::str::from_utf8(t).ok()).unwrap_or("")
+}
+
+/// PAPER [ON|OFF] (SR PAPIR, step 577b): the calm Paper look over any
+/// look, black on off-white; OFFLINE ON puts it on by itself.
+pub fn paper(arg: &str) {
+    let a = arg.trim();
+    if a.eq_ignore_ascii_case("on") || a.eq_ignore_ascii_case("off") {
+        keep("paper", if a.eq_ignore_ascii_case("on") { "on" } else { "off" });
+        println!(
+            "{} {}",
+            tr("Papir:", "Paper:"),
+            if a.eq_ignore_ascii_case("on") { tr("uključen", "on") } else { tr("isključen", "off") }
+        );
+        return;
+    }
+    let now = now_text(b"paper");
+    println!(
+        "{} {}",
+        tr("Papir (miran izgled dana bez mreže):", "Paper (the calm look of the offline day):"),
+        if now.is_empty() { tr("prati OFFLINE", "follows OFFLINE") } else { now }
+    );
+    println!("PAPER ON|OFF");
 }
 
 /// RETRO 31|95|ME (step 318): Retro Window's variant.
