@@ -58,12 +58,12 @@ When a disc cannot play, Cinema says so honestly in one sentence (*"This disc is
 
 | | Question | Options | Proposal |
 | --- | --- | --- | --- |
-| **A** | CSS on commercial DVDs | 1) Neo does not ship libdvdcss, honest message; 2) Neo ships it; 3) a separate optional package the user adds | **1** until a legal check of Serbian and EU law (the Serbian copyright law, the EU Copyright Directive 2001/29/EC); this choice is the owner's after that check |
+| **A** | CSS on commercial DVDs | 1) Neo does not ship libdvdcss, honest message; 2) Neo ships it; 3) a separate optional package the user adds | **Answered (24 December 2026, step 1343):** option **1**: Neo does not ship or download libdvdcss; Art. 208 of the Serbian copyright law and Art. 6 of Directive 2001/29/EC protect such measures |
 | **B** | BD-J menus need Java (about 40 to 50 MB) | 1) never; 2) optional package; 3) always | **2**: simple title menu by default |
 | **C** | CD-RW in the `UDF:` handler | CD-RW needs fixed packets and is slow | **Decided: included** (the owner, *"everything that is possible"*, 17 December 2026), see 1b |
 | **D** | Where the RAM cache flushes | on Eject only, or also after 5 s quiet | **Both**, with the lamp; a power cut can lose at most the last 5 s |
-| **E** | The owner's drive | The WRX80 test PC may have no optical drive | **Ask the owner**; a USB DVD or BD writer is enough for the test |
-| **G** | AACS keys you bring yourself | libaacs can read a key file the user puts there; Neo never ships or downloads keys | **Open, legal**: same check as A; until then Neo does not look for such a file |
+| **E** | The owner's drive | The WRX80 test PC may have no optical drive | **Answered:** the owner has a USB DVD-RW drive; the first disc tests run on it (step 1343) |
+| **G** | AACS keys you bring yourself | libaacs can read a key file the user puts there; Neo never ships or downloads keys | **Answered (24 December 2026, step 1343):** Neo never ships or downloads keys and never looks for a key file |
 | **H** | 3D Blu-ray (MVC) | wait for a free decoder, or 2D only | **2D only** until a free decoder is mature |
 | **F** | The Linux packet-writing driver (pktcdvd) | it is deprecated in recent Linux kernels (to be checked) | Our own handler, not pktcdvd; the Linux box only as a fallback |
 
@@ -101,6 +101,6 @@ When a disc cannot play, Cinema says so honestly in one sentence (*"This disc is
 | `DISC CONVERT <image> TO <file.iso>` | BIN (also through its CUE), IMG, MDF and NRG to a plain ISO (same 4 MiB limit) |
 | `DISC BURN`, `DISC ERASE`, `DISC PLAY` | Say what they wait for: the burner driver and `UDF:` (869), libdvdnav and libbluray in Cinema (870) |
 
-- No copy protection is broken or skipped: a CSS disc is named, an AACS Blu-ray gets the honest message, Neo ships no keys (open questions A and G above stay open).
+- No copy protection is broken or skipped: a CSS disc is named, an AACS Blu-ray gets the honest message, Neo ships no keys (questions A and G above are answered, step 1343).
 - Tested: host tests of the library (an image read back through both trees, a raw 2352 image, a CUE sheet, 200 random images without a panic) and the QEMU boot test (IMAGE, INFO, LIST, CHECK); the image opens in xorriso.
 - Not yet: the burner, `UDF:`, images over 4 MiB, playback.
