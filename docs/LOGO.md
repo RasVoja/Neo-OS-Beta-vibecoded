@@ -37,6 +37,17 @@ Suggestion: **A as the main logo, B only for tiny sizes, C for boot.**
 
 Everything is in [assets/logo/](../assets/logo/): marks A, B and C (SVG), the mark with the name in Latin and Cyrillic, 800 px avatars, 1500 x 500 banners (SR and EN), 1920 x 1080 boot pictures, `pregled.png` and `tools/` (scripts; text is outlined, Inter Display font, OFL).
 
+## Pictures for channels
+
+JPEG pictures for the project's channels (23 December 2026), in [assets/logo/social/](../assets/logo/social/), on one plain background colour (#060b17):
+
+| File | Size | Where |
+|---|---|---|
+| `NBPOS-logo-1024x1024.jpg` | 1024 x 1024 | Reddit and Telegram avatar (mark A; fits the round crop) |
+| `NBPOS-banner-2048x1152.jpg` | 2048 x 1152 | Odysee channel banner (mark A with the Latin name) |
+
+Both are made from the SVGs in this folder; no third-party artwork. Channel links are in the README, section *Community*.
+
 ## Quiet boot screen (variant C in the kernel)
 
 From this change the PC boot shows only the logo (variant C, 64 x 64, drawn 3 or 4 times larger), the name, the look's line and a progress bar. The bar moves with every line of the boot log; every eighth segment is in the red of Dijana's scarf.
