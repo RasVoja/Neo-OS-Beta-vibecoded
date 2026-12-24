@@ -33,7 +33,7 @@ Oni su **„zajednička” polovina** učenja: pomoć i tutorijali uče jednu os
 | **Školska klupa** | Nastavnik vidi razred kao pločice, deli ekran, šalje zadatak | Veyon (otvoreni kod) na školskoj mreži; jasan znak oka kad god se ekran gleda |
 | **Profili** (1.1) | Dete, običan, pro, svaki sa svojim podešavanjima i dokumentima | Razmena između profila samo kroz Razgovor, oglasnu tablu ili Hive, uz izričit pristanak |
 
-Šta za školu danas nedostaje: domaći iz kuće bez mosta, i veza sa platformom škole. Most ka postojećem školskom serveru (na primer Moodle ili Nextcloud) je **samo ideja**, bez koraka, dok vlasnik ne odluči.
+Šta za školu danas nedostaje: domaći iz kuće bez mosta, i veza sa platformom škole. Most ka postojećem školskom serveru (na primer Moodle ili Nextcloud) je korak **1028** (1.1, vidi [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)).
 
 ## Plan promocije obrazovnih funkcija
 

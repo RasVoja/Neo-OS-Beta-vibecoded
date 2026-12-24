@@ -108,7 +108,7 @@ Every theme can now skin Gramophone (and the Clock, Calculator, Meter, Neo DOS a
 
 ## M10: Wave (Talas), Gramophone's Edit mode (added 17 December 2026, step 867)
 
-The owner asked (17 December 2026) for a central audio editor **based on Audacity**, with *"something smart that Cool Edit, WaveLab and Sound Forge had"*. By the rule *grow a program before adding one* it is **not a new program**: it is Gramophone's **Edit** mode, beside Library, Production and Disc. The Audacity engine does the work (GPL-2.0 or later, to be checked); Neo adds the Neo Kit window, the menus and the ideas below. Step 867: the core in 1.0 (2 pm), the "smart" tools in 1.1 (1.5 pm).
+The owner asked (17 December 2026) for a central audio editor **based on Audacity**, with *"something smart that Cool Edit, WaveLab and Sound Forge had"*. By the rule *grow a program before adding one* it is **not a new program**: it is Gramophone's **Edit** mode, beside Library, Production and Disc. The Audacity engine does the work (GPL-2.0 or later, to be checked); Neo adds the Neo Kit window, the menus and the ideas below. Step 867: the core in 1.0 (2 pm), the "smart" tools in 1.1 (1.5 pm). Today Wave runs on our own `neo-wave.library`; step **1339** (1.1, 2 pm, adopted 24 December 2026) puts the Audacity engine behind it for multitrack, long files at full rate, more formats, the whole effect library, Nyquist, LV2 and VST3, repair tools, spectral editing and unlimited undo, while `neo-wave` stays the quick native path.
 
 ### What we take from the classics
 

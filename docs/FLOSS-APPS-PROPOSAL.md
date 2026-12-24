@@ -37,9 +37,9 @@ Checked on `main` (84ba1ed, 23 December 2026): `ROADMAP-1.0`, `ROADMAP-1.3`, the
 
 | What | Where | Version | Step | State |
 | --- | --- | --- | --- | --- |
-| **Native Neo office over LibreOfficeKit**: Quill, Abacus, Canvas, Stage, Archive as Neo Kit programs on the LibreOffice core (option B) | 1.1 list, item 1; ROADMAP-1.0 size table, 1.1 row "agreed without a step" | 1.1 | **none** | about **92 pm**, the biggest unnumbered 1.1 item |
-| LibreOffice as an optional package in the Linux box, Neo frame, "based on LibreOffice" (option A) | 1.1 list, item 1 | 1.0 when the Linux box runs | **none** | proposed |
-| *Convert to…* through headless LibreOffice, unoserver and Pandoc (option C) | 1.1 list, item 1 | right after A | **none** | proposed |
+| **Native Neo office over LibreOfficeKit**: Quill, Abacus, Canvas, Stage, Archive as Neo Kit programs on the LibreOffice core (option B) | 1.1 list, item 1; ROADMAP-1.0 size table, 1.1 row "agreed without a step" | 1.1 | **1026** | about **92 pm** |
+| LibreOffice as an optional package in the Linux box, Neo frame, "based on LibreOffice" (option A) | 1.1 list, item 1 | 1.0 when the Linux box runs | **1337** | dropped (the owner, 24 December 2026: Quill has ODT and DOCX; LibreOffice comes with the Neo GUI, 1026 and 1090) |
+| *Convert to…* through headless LibreOffice, unoserver and Pandoc (option C) | 1.1 list, item 1 | 1.0 (Quill engine and Pandoc), 1.1 (LibreOffice formats) | **1338** | adopted 24 December 2026 |
 | Own Quill reads and writes DOCX, ODT, RTF; DreamCatcher *Sheet* reads and writes ODS and XLSX, LibreOffice for the hard cases (option E) | ROADMAP-1.0, MORPHOS M15 | 1.1 | **766** (and 767 for contacts) | planned, about 8 pm |
 | Every Linux program, LibreOffice included, in the full Neo look (Qt and GTK Neo style, menus on top, portals) | ROADMAP-1.0 | 1.2 | **750** | planned, 9.5 pm |
 | Office in 1.3 | ROADMAP-1.3 | — | — | nothing |

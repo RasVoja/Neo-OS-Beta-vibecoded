@@ -12,7 +12,7 @@ Taken from the Neo games page of the overview. "Original" means an original game
 | --- | --- | --- | --- |
 | Grandmaster | Chess | Original, Stockfish engine (GPL) | **1.3.** Engine plus Neo Kit board; 3D board only if the desktop has 3D, otherwise a flat board |
 | Solitaire and Minesweeper | Classic pack (Solitaire, FreeCell, Hearts, Minesweeper) | Original, genre of the Windows classics | **1.0, from first start.** Smallest and cheapest; first game to ship |
-| Crystal | Falling blocks, hexagonal | Original rules (Tetris is licensed) | **Later** (no step yet; its Jewels mode is 1.1, step 801). Sound and particles tied to music, from Gramophone |
+| Crystal | Falling blocks, hexagonal | Original rules (Tetris is licensed) | **1.0, step 1019** (its Jewels mode is 1.1, step 801). Sound and particles tied to music, from Gramophone |
 | Cosmos Pinball | Pinball | Original | **1.3.** Software physics, several tables |
 | Forest Bane | 2D platformer | Original | **1.3** (step 930). Colour 2D graphics |
 | Block 70 | First-person shooter | Original, Quake engine (GPL) | **1.3** (step 962). Needs 3D in the Linux box or a native renderer |
