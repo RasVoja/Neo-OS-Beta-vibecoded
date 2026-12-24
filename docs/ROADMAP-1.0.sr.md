@@ -890,6 +890,27 @@ Vlasnik je tražio (23. decembar 2026): *„user dopune menija nisu loša ideja,
 | 959 | Režim fokusa u programima (Win+Shift+F) | 1.3 | 1 č-m |
 | | **Novo 23. decembra 2026** | | **1.0: 0,75 č-m, 1.2: 3,25 č-m, 1.3: 8 č-m** |
 
+
+### Verzije 1.0 do 1.3: pouke Amiga Enforcer-a i Mungwall-a za alate za programere (koraci 1173 do 1184)
+
+Vlasnik je pitao (23. decembra 2026): *„Developer Tools: What can we learn from Amiga Enforcer?”* i isti dan usvojio predlog (*„Ugradi i zatvori”*). Samo dokumentacija, ništa nije kodirano. Detalji, licence i izvori: [ENFORCER.sr.md](ENFORCER.sr.md). Sve ide u programe koje Neo već ima (Grim Reaper, Testerski sto, Neo DOS, Pomoć, SDK, test kutija, Domar); srpska imena su podrazumevana na srpskom radnom stolu, engleska ostaju kao aliasi.
+
+| Korak | Šta | Inspired by (izvor, platforma, godina) | Oko | Verzija |
+| --- | --- | --- | --- | --- |
+| 1173 | **Enforcer režim** (`ČUVAR`, engleski alias `ENFORCER`): loš pristup postaje *hit* sa punim izveštajem; za testere i programere program može da nastavi pa se skupljaju svi hitovi; opcije `QUIET`, `TINY`, `SMALL`, `STACKLINES`, `DATESTAMP`, `DEADLY`. Grim Reaper › Detalji; Podešavanja › Za programere | Enforcer V37 (Michael Sinz, Amiga, 1992. do 2001) | 1,5 č-m | 1.0 |
+| 1174 | **Mungwall za hip kernela** (`BEDEM`, engleski alias `MUNGWALL`): zidovi oko svakog bloka, šare (`$ABADCAFE`, `$DEADF00D`, `$DEADBEEF`, plus `$BEDABEDA`), prijava oslobađanja pogrešne veličine i dvostrukog oslobađanja; stavka GRUB-a *Neo (debug)* | Mungwall (Ewout Walraven, Amiga, 1993); AROS `mungwall` (za proveru) | 1,5 č-m | 1.0 |
+| 1175 | **Prekršilac** (engleski alias LawBreaker): `crash` raste u test sa četiri poznata hita i jednim Guru; stalna stavka REAL-PC-TEST. Testerski sto › Proveri čuvara | LawBreaker (Michael Sinz, Amiga, 1992. do 2001) | 0,5 č-m | 1.0 |
+| 1176 | **SegTracker i FindHit za Neo** (`NAĐI`, engleski alias `FINDHIT`): svaka adresa postaje program ili biblioteka + funkcija + datoteka i red; jedan razrešivač `neo-debug.library` za Grim Reaper (491), `BUGREPORT` (813) i SDK | SegTracker, FindHit (Michael Sinz, Amiga, 1992. do 2001) | 2 č-m | 1.0 |
+| 1177 | **Kuda idu hitovi**: serijski port, `RAM:hits.log`, `DH0:`, jedna beleška na Traci, trepnuće Caps Lock lampice; isti hit se broji jednom | Izlazne opcije Enforcer-a (Amiga, 1992. do 2001) | 0,5 č-m | 1.0 |
+| 1178 | **Hitovi na Testerskom stolu**: redovi *Hitova u ovoj sesiji* i *Zidovi hipa*, log hitova u `TESTER REPORT` i `BUGREPORT`; nula hitova je pravilo za prolaz | Izveštaji Enforcer-a od beta testera (Amiga, 1990-e, za proveru) | 0,5 č-m | 1.0 |
+| 1179 | **Mungwall za programe**: po programu u `neo_rt` i `LIBS:`, `TASK`, `WAIT`, `NAMETAG`; Domar › Programi › Prati memoriju | Opcije Mungwall-a (Amiga, 1993); Wipeout (Olaf Barthel, Amiga, za proveru) | 2 č-m | 1.1 |
+| 1180 | **MungList i LeakWatch**: ko drži koju memoriju, pre i posle programa; Kontrolna tabla › Memorija; hrani 781 | MungList (Amiga, 1993); AROS LeakWatch (za proveru) | 1,5 č-m | 1.1 |
+| 1181 | **Mapa MMU** (`MAPA`, engleski alias `MMU`): jedan red po opsegu adresnog prostora programa, u Mapi sistema (779) | Alat MMU (Michael Sinz, Amiga, V37.62) | 1 č-m | 1.1 |
+| 1182 | **SDK i test kutija sa uključenim čuvarima**: `neo-sdk run --guard`, `neo-sdk test` sa Miri-jem i AddressSanitizer-om, CI posao koji podigne QEMU, pusti Prekršioca i padne na neočekivani hit | Amiga Mail I-47 (Carolyn Scheppner, za proveru); Miri, AddressSanitizer (za proveru) | 2 č-m | 1.2 |
+| 1183 | **Prijava greške sa hitom unutra**: 813 dodaje poslednje hitove sa datotekom i redom, bez duplikata i posle filtera privatnosti, oznaka *memory* | Logovi Enforcer-a programerima (Amiga, 1990-e, za proveru); Ubuntu Apport (Linux, 2007) | 1 č-m | 1.2 |
+| 1184 | **Tačke praćenja i ponovno puštanje** u Neo debageru (x86 debug registri, ARM netestirano), snimanje i ponovno puštanje jednog programa, KASAN za Linux domen drajvera | Intel 80386 debug registri (1985), rr (Mozilla, 2014), KASAN (Linux, 2015), sve za proveru | 3 č-m | 1.3 |
+| | **Koraci 1173 do 1184** | | **17 č-m**: 1.0 6,5, 1.1 4,5, 1.2 3, 1.3 3 | |
+
 ## Dodaci runde 6: slika ekrana tasterom, Dijanina dobrodošlica, odjava (koraci 898 do 900)
 
 Vlasnik je 18. decembra 2026, dok se runda 6 kodirala, tražio: prečicu na tastaturi za sliku ekrana koja snima na USB ili gde korisnik izabere, *„Zameni ekranom sa Dijanom"* za prvi prozor koji je pričao o jezgru i *„Lepo je da imamo log off ekran"*. Sva tri su kodirana (REAL-PC-TEST 4bz).
@@ -1044,6 +1065,8 @@ Zaključna runda pomoći za svaku verziju (pravilo na vrhu strane). Brojevi su *
 | | **Ukupno dodatak** | | **23 č-m** |
 
 Novi zbirovi (procena): 1.0 raste za **10 č-m** povrh zbira koji važi na ovoj strani (sa svim dodacima iznad), 1.1 za **5**, 1.2 za **5**, 1.3 za **3** (na oko 93,5 č-m). Procenti prema 1.0 se jedva pomeraju.
+
+**Dodato 23. decembra 2026. (koraci 1173 do 1184, pouke Enforcer-a i Mungwall-a, [ENFORCER.sr.md](ENFORCER.sr.md)):** 1.0 raste za **6,5 č-m** (1173 do 1178), 1.1 za **4,5 č-m** (1179 do 1181), 1.2 za **3 č-m** (1182, 1183), a 1.3 za **3 č-m** (1184). Tabela iznad ih još ne uključuje; procenti se jedva pomeraju.
 
 ## Inspiracije → koraci
 
