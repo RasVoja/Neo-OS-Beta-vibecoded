@@ -605,6 +605,32 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cw. Lists, lamps, colours, VERSION of a library (24 December 2026, round 26)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `UI CLEAR`, `UI NEW list`, `UI TEXT 0 Zemun|Čukarica|Banovo brdo|Ćirilica`, `UI SORT 0`, `UI SHOW 20` | rows *Banovo brdo, Čukarica, Ćirilica, Zemun*, a `>` before the first, a `^` in the corner (photo) |
+| 2 | `UI ADD 0 Dorćol`, `UI MOVE 0 5 1`, `UI SORT 0 DOWN` | *Dorćol* first after the move; after SORT DOWN *Zemun* is first |
+| 3 | `UI NEW colorpicker`, `UI COLOUR 1 KILIM 1`, `UI KILIM` | *#A3201C*; eight kilim colours with Serbian names |
+| 4 | `UI NEW lamp`, `UI TEXT 2 Mreža`, `UI SET 2 state 3`, `UI SHOW 20` | `(!) Mreža`, the shape and not only a colour |
+| 5 | `VERSION intuition.library`, then `VER DOS` | *neo-ui.library 0.1.0 (also as: intuition.library)*; VER DOS still shows Neo DOS 0.7 |
+
+Same as a list: 1) sort a list; 2) add, move, sort down; 3) kilim colours; 4) a lamp with a shape; 5) VERSION of a library.
+
+## 4cv. One About window (24 December 2026, round 27)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `ABOUT neodos` (SR `OPROGRAMU neodos`) | a frame: *Neo DOS · About*, the version line, what it is based on, the licence, authors and translators, *Manual*, an OK button (photo) |
+| 2 | `LANG SR`, then `OPROGRAMU talas` | the same window in Serbian for Talas |
+| 3 | `ABOUT nothing` | *ABOUT <program>; HELP PROGRAMS lists them.* |
+
+Same as a list: 1) ABOUT neodos; 2) the same in Serbian; 3) an unknown name.
+
 ## 4cu. Menus in groups, More options and Prefs with icons (24 December 2026, steps 1375 to 1377)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes.
@@ -941,7 +967,6 @@ With the ISO after S-173. **Write down your BitLocker key before the test.** Abo
 | 21 | `VOODOO` and `SLOGAN` | a spinning wire cube and a line about the first 3D cards; a slogan of the day |
 
 Same as a list: 1) RECIPE; 2) the recipe on Windows; 3) SHELF; 4) GPX; 5) STREETS; 6) NEWS; 7) SPEAK; 8) MODCHECK; 9) QUILL LETTER; 10) QUILL MAIL; 11) SHEET reads .xlsx; 12) SHEET writes .xlsx; 13) SPELL IJEKAVSKI; 14) archive as a folder; 15) SAVER; 16) the saver by itself; 17) TRUST; 18) GLYPH; 19) CONCERT; 20) LOOK FOR; 21) VOODOO and SLOGAN.
-
 
 ## 4ce. The animated corner, residents, sound sets, the Paper look, watts in the Meter (24 December 2026, round 10, steps 600 to 611, 620 to 624, 577b, 578b, 579b)
 
