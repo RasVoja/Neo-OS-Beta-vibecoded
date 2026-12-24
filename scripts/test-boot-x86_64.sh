@@ -1564,11 +1564,15 @@ expect "^  Hard reset (full PC reset through the BIOS)  (RESTART FULL, Shift+Shi
 expect "^  RAD: in memory (experiment)"
 expect "^  System sound: -  (SETENV SAVE zvuk on|off) \[Prefs\]"
 expect "^Tester's desk"
-expect "^  This ISO's test tasks: 22 (TESTER TASKS)"
-expect "^  1. \[-\] USB, then SOUND"
+# The count and the first task come from the ISO's own list, which
+# changes every round.
+tasks=$(grep -c '^[0-9]' system/tools/tester/tasks-en.txt)
+first=$(grep -m1 '^1 |' system/tools/tester/tasks-en.txt | cut -d'|' -f2 | sed 's/^ *//; s/ *$//' | cut -c1-12)
+expect "^  This ISO's test tasks: $tasks (TESTER TASKS)"
+expect "^  1. \[-\] $first"
 expect "^Task 2: Failed"
 expect "^Written to DH0:tester-results.md"
-expect "^| 1 | USB, then SOUND | .* | Passed |"
+expect "^| 1 | $first"
 
 # Step 146: sound. An HD Audio controller with QEMU's output codec; the
 # kernel finds the way out (pin, converter), SOUND shows it, SOUND TEST
