@@ -827,7 +827,7 @@ expect "^Processor: 52.5 Â°C (made up for the test (neo.temptest)), limit 95.0 Â
 expect "^The Caretaker is on the desk"
 expect "^BOOT:s/startup-sequence: script (446"
 expect "^DRAWER BOOT: 15 icons (more not shown)"
-expect "^   10 Neo program"
+expect "^   11 Neo program"
 expect "^Ctrl+Amiga+Amiga *Shift+Alt+Alt or Ctrl+Alt+Del"
 expect "^  CALC 2+2 is like PRINT 2+2."
 # UNIQ, repeated lines in a row.
