@@ -78,6 +78,18 @@ The owner tests every ISO on the Threadripper with the Arc B580. Anything that m
 | 298 to 303 | NVMe with a queue per core, DMA through the IOMMU, Resizable BAR to the Arc | Plan 9 (1992), BeOS (1995), io_uring (Linux, 2019) | 14 pm | 298 first slice done (11 December 2026): a queue per processor, PRP lists; also 11 December 2026: 299 `io_batch` (call 48, many requests in one call) and `IOSTAT BATCH`, 300 NUMA nodes from the SRAT (`MEM NUMA`), 301 the other NVMe namespaces as read-only disks (`MOUNT USB0 NVME2 0`), 303 `IOSTAT`; huge pages, memory near the core, zstd and the Arc's Resizable BAR next; 302 first slice (11 December 2026): thumbnails made while a QOI picture is read (box filter, no full picture in memory) and kept in a cache in shared memory, `THUMB` |
 | **625** | **LAN and Wi-Fi** for the board (the owner, 4 December 2026: a must, x86_64 first, then ARM): every network chip found and named; Intel e1000 family driven (DHCP, ARP, ping); Intel 2.5/10 GbE, Marvell AQtion, Realtek and Wi-Fi (firmware, WPA3) in part 2 | SANA-II (Amiga, 1992), Roadshow (Amiga, 2005), lwIP (2001) | 6 pm | first part done (10 December 2026): `NET`, `NET PING`, Neo › Network; part 2 (11 December 2026): Intel igb and igc (I210, I211, I225, I226, I350, 82576) |
 
+**Priority added on 24 December 2026 (the owner: Neo RTG and the Arc driver first, because testing effects and the GUI depends on them):** step **1260**, the native Intel Xe display engine for the Arc B580 (mode set, tear-free flip, cursor, second output), goes to the top of this group and into the next coding round, with **1261** (testing effects and the GUI without 3D). The other holes found the same night (the Genode move 1262, the Linux driver domain 1263, Mesa for integrated graphics 1264, AHCI 1265, the driver map 1266) and the estimate *Linux drivers or native*: [DRIVER-PLAN.md](DRIVER-PLAN.md).
+
+| Step | What | Version | About |
+| --- | --- | --- | --- |
+| **1260** | **Neo RTG: native Intel Xe display engine (Arc B580 first)**, priority | 1.0, group 1 | 8 pm (out of the 20 pm of 333 to 336) |
+| 1261 | Test effects and the GUI now, without 3D (`FX TEST`, tearing meter, CI screenshots) | 1.0 | 1 pm |
+| 1262 | The move to Genode on seL4 as a step with milestones G1 to G4 | 1.0 | in the base |
+| 1263 | The Linux driver domain (Wi-Fi, Bluetooth, laptop sound, printers, VR, GPU kernel driver) | 1.0 | in the base |
+| 1264 | Mesa for the integrated graphics of the 1.0 targets (UHD 630, Gen9 to Gen12, then Vega APU) | 1.0 end | 3 pm |
+| 1265 | AHCI and SATA get their number (native driver exists), NCQ and hot plug | 1.0 | 1 pm left |
+| 1266 | Driver map: native, Linux domain or none yet, per device | 1.0 | 0.5 pm |
+
 ### Group 2: the ISO milestone
 
 The milestone ISO has a desk (GUI), Dijana living on it, and some basic programs, and it greets a new user with a tutorial. The desk with windows, screens, the Bar, Dijana's tips and her Bin are done (steps 1 to 137).
@@ -1032,6 +1044,8 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 **Added on 23 December 2026 (steps 1080 to 1091, [FLOSS-APPS-PROPOSAL.md](FLOSS-APPS-PROPOSAL.md), the owner: *"I accept everything listed, put it into steps"*):** 1.0 grows by **about 4 pm** (the Quill half of 766, DOCX, ODT and RTF, moved from 1.1), 1.1 grows by **22 pm** (1080 to 1090) and loses the 4 pm of that half of 766, so about **18 pm** net; 1.3 grows by **0.25 pm** (1091). The Neo GUI for LibreOffice (native office over LibreOfficeKit, 1.1) is still counted under *Agreed items without a step* until PR #284 (step 1026) is merged; without Quill it will be re-estimated below the 92 pm. The table above does not include these yet; the percentages barely move.
 
 **Added on 24 December 2026 (steps 1248 to 1259, the desk that is not flat, [DESK-25D.md](DESK-25D.md)):** 1.0 grows by **15 pm** (1249 to 1256, 1258, the 1.0 part of 1257, and about 6 pm for the Intel Arc 3D driver of 1259, which was in no step before), 1.1 by **2.5 pm** (1248 and the 1.1 part of 1257). The table above does not include them yet; the percentages barely move. Next free step: 1260.
+
+**Added on 24 December 2026 (steps 1260 to 1266, drivers, [DRIVER-PLAN.md](DRIVER-PLAN.md)):** 1.0 grows by **5.5 pm** (1261, 1264, the rest of 1265, 1266); 1260 moves 8 pm out of 333 to 336 and 1262, 1263 are inside the 5 350 pm base, so they add nothing. Next free step: 1267.
 
 ## Inspirations → steps
 

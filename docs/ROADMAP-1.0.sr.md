@@ -78,6 +78,18 @@ Vlasnik svaki ISO testira na Threadripper-u sa Arc B580. Sve što otežava testi
 | 298 do 303 | NVMe sa redom po jezgru, DMA kroz IOMMU, Resizable BAR do Arc-a | Plan 9 (1992), BeOS (1995), io_uring (Linux, 2019) | 14 č-m | 298 prvi deo urađen (11. decembar 2026): red po procesoru, PRP liste; takođe 11. decembar 2026: 299 `io_batch` (poziv 48, mnogo zahteva u jednom pozivu) i `IOSTAT BATCH`, 300 NUMA čvorovi iz SRAT-a (`MEM NUMA`), 301 ostali NVMe imenski prostori kao diskovi samo za čitanje (`MOUNT USB0 NVME2 0`), 303 `IOSTAT`; velike stranice, memorija blizu jezgra, zstd i Resizable BAR do Arc-a sledeći; 302 prvi deo (11. decembar 2026): sličice se prave dok se QOI slika čita (prosek po kvadratu, cela slika ne staje u memoriju) i čuvaju u kešu u deljenoj memoriji, `THUMB` |
 | **625** | **LAN i Wi-Fi** za ploču (vlasnik, 4. decembar 2026: obavezno, prvo x86_64, pa ARM): svaki mrežni čip pronađen i imenovan; Intel e1000 porodica radi (DHCP, ARP, ping); Intel 2,5/10 GbE, Marvell AQtion, Realtek i Wi-Fi (firmver, WPA3) u drugom delu | SANA-II (Amiga, 1992), Roadshow (Amiga, 2005), lwIP (2001) | 6 č-m | prvi deo urađen (10. decembar 2026): `NET`, `NET PING`, Neo › Mreža; drugi deo (11. decembar 2026): Intel igb i igc (I210, I211, I225, I226, I350, 82576) |
 
+**Prioritet dodat 24. decembra 2026 (vlasnik: Neo RTG i Arc drajver prvo, jer od njih zavisi test efekata i GUI-ja):** korak **1260**, native Intel Xe display engine za Arc B580 (režim, smena slike bez cepanja, kursor, drugi izlaz), ide na vrh ove grupe i u sledeću rundu kodiranja, sa **1261** (test efekata i GUI-ja bez 3D). Ostale rupe nađene iste noći (prelazak na Genode 1262, Linux domen drajvera 1263, Mesa za integrisanu grafiku 1264, AHCI 1265, mapa drajvera 1266) i procena *Linux drajveri ili native*: [DRIVER-PLAN.sr.md](DRIVER-PLAN.sr.md).
+
+| Korak | Šta | Verzija | Oko |
+| --- | --- | --- | --- |
+| **1260** | **Neo RTG: native Intel Xe display engine (prvo Arc B580)**, prioritet | 1.0, grupa 1 | 8 č-m (iz 20 č-m za 333 do 336) |
+| 1261 | Test efekata i GUI-ja odmah, bez 3D (`FX TEST`, merač cepanja, CI snimci) | 1.0 | 1 č-m |
+| 1262 | Prelazak na Genode na seL4 kao korak sa etapama G1 do G4 | 1.0 | u osnovi |
+| 1263 | Linux domen drajvera (Wi-Fi, Bluetooth, zvuk laptopova, štampači, VR, GPU drajver jezgra) | 1.0 | u osnovi |
+| 1264 | Mesa za integrisanu grafiku ciljeva za 1.0 (UHD 630, Gen9 do Gen12, pa Vega APU) | kraj 1.0 | 3 č-m |
+| 1265 | AHCI i SATA dobijaju broj (native drajver postoji), NCQ i hot plug | 1.0 | ostaje 1 č-m |
+| 1266 | Mapa drajvera: native, Linux domen ili još nema, po uređaju | 1.0 | 0,5 č-m |
+
 ### Grupa 2: ISO prekretnica
 
 ISO za prekretnicu ima sto (GUI), Dijanu koja na njemu živi i nekoliko osnovnih programa, i novog korisnika dočekuje tutorijalom. Sto sa prozorima, ekranima, Trakom, Dijaninim savetima i njenom Kantom je gotov (koraci 1 do 137).
@@ -1032,6 +1044,8 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 **Dodato 23. decembra 2026 (koraci 1080 do 1091, [FLOSS-APPS-PROPOSAL.sr.md](FLOSS-APPS-PROPOSAL.sr.md), vlasnik: *„Prihvatam sve navedeno, ubaci u korake”*):** 1.0 raste za **oko 4 č-m** (polovina 766 za Pero, DOCX, ODT i RTF, prešla iz 1.1), 1.1 raste za **22 č-m** (1080 do 1090) i gubi 4 č-m te polovine 766, dakle oko **18 č-m** neto; 1.3 raste za **0,25 č-m** (1091). Neo GUI za LibreOffice (nativni office preko LibreOfficeKit-a, 1.1) se i dalje broji pod *Dogovoreno bez koraka* dok se ne spoji PR #284 (korak 1026); bez Pera dobiće procenu manju od 92 č-m. Tabela iznad ih još ne uključuje; procenti se jedva pomeraju.
 
 **Dodato 24. decembra 2026 (koraci 1248 do 1259, sto koji nije ravan, [DESK-25D.sr.md](DESK-25D.sr.md)):** 1.0 raste za **15 č-m** (1249 do 1256, 1258, deo 1257 za 1.0 i oko 6 č-m za Intel Arc 3D drajver iz 1259, koji ranije nije bio ni u jednom koraku), 1.1 za **2,5 č-m** (1248 i deo 1257 za 1.1). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju. Sledeći slobodan korak: 1260.
+
+**Dodato 24. decembra 2026 (koraci 1260 do 1266, drajveri, [DRIVER-PLAN.sr.md](DRIVER-PLAN.sr.md)):** 1.0 raste za **5,5 č-m** (1261, 1264, ostatak 1265, 1266); 1260 izdvaja 8 č-m iz 333 do 336, a 1262 i 1263 su unutar osnove od 5 350 č-m, pa ništa ne dodaju. Sledeći slobodan korak: 1267.
 
 ## Inspiracije → koraci
 
