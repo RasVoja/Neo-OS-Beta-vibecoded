@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>What Neo can learn from GEOS: proposal</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="what-neo-can-learn-from-geos-proposal">What Neo can learn from
+GEOS: proposal</h1>
+<p><strong>English</strong> · <a href="../html-sr/GEOS-PROPOSAL.sr.html">Srpski</a> ·
+Proposal, 23 December 2026 · <strong>Adopted the same day</strong></p>
+<p>The owner asked (23 December 2026): <em>"What can we learn from GEOS
+and the GEOS office programs for the C64 and the 16/32-bit computers,
+and add to the Inspired by list for Commodore owners? Also research the
+updated GEOS for today's C64 Ultimate, MEGA65 and similar
+computers."</em></p>
+<blockquote>
+<p><strong>Adopted</strong> (the owner, 23 December 2026: <em>"We accept
+all, and write the Inspired by Commodore features and a plan for
+promotion among them"</em>): all twelve ideas, with steps <strong>1066
+to 1077</strong> (section 5), the Commodore owners' <em>Inspired by</em>
+list (section 4, also in <a href="COMING-FROM.html">COMING-FROM.md</a>)
+and the promotion plan (section 7, steps 1078 and 1079). Steps 1066 to
+1073, 1078, 1079 are in <a href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>,
+1074 to 1077 in <a href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a>. The numbers
+1001 to 1012 first suggested here were taken by another proposal the
+same day, so the GEOS steps start at 1066. The numbers from 1080 on went
+to other pages the same day.</p>
+</blockquote>
+<p>The text below is the proposal, with the final step numbers. Every
+amount of work is an <strong>estimate</strong> (1 pm = 160 hours). "GEOS
+Office" is not the name of one product: here it means the GEOS office
+programs on the C64 and C128 (geoWrite, geoPaint, geoCalc, geoFile,
+geoPublish and the rest) and the PC office suite that grew out of GEOS
+(GeoWorks Ensemble, NewDeal Office, Breadbox Ensemble).</p>
+<p>Same rules as for every proposal: new features go into programs that
+already exist, not into new programs; each one gets an icon or a place
+in the Neo menu and an item in a pull-down menu; everything is reachable
+from the GUI, Neo DOS and Neo BASIC; SR and EN together; <em>Win</em> in
+text; no shortcut on Z or Y.</p>
+<h2 id="1-what-geos-was-and-what-it-is-today">1. What GEOS was, and what
+it is today</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Line</th>
+<th>Who, when</th>
+<th>What matters for Neo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>GEOS 64</strong> 1.0 to 2.0</td>
+<td>Berkeley Softworks, Commodore 64, 1986 (2.0 in 1988)</td>
+<td>A whole desk with windows, menus, icons and proportional fonts in 64
+KB; geoWrite and geoPaint in the box; Photo Scrap and Text Scrap carry
+pictures and text between programs; desk accessories open over any
+program; drivers for the 1351 mouse, joystick, light pen and KoalaPad;
+REU memory as a fast RAM disk. Commodore bundled it with the C64C for
+years</td>
+</tr>
+<tr class="even">
+<td><strong>GEOS 128, Apple II, Plus/4</strong></td>
+<td>Berkeley Softworks, 1987 and 1988</td>
+<td>The same desk at 80 columns (640 x 200 on the C128) and on other
+8-bit machines</td>
+</tr>
+<tr class="odd">
+<td><strong>Add-on programs</strong></td>
+<td>Berkeley Softworks, 1986 to 1988</td>
+<td>geoCalc (spreadsheet), geoFile (database with a drawn form),
+geoPublish (page layout), geoMerge (mail merge), geoSpell, geoDex
+(addresses), geoLabel, geoFont (bitmap font editor), geoChart,
+geoProgrammer, geoBASIC</td>
+</tr>
+<tr class="even">
+<td><strong>PC/GEOS: GeoWorks Ensemble</strong></td>
+<td>GeoWorks, PC, November 1990</td>
+<td>An object-oriented system in C with objects (GOC), scalable fonts
+and a full office (GeoWrite, GeoDraw, GeoManager, GeoPlanner, GeoDex,
+GeoComm) on an 8088 with 640 KB</td>
+</tr>
+<tr class="odd">
+<td><strong>PEN/GEOS on hand-held devices</strong></td>
+<td>Tandy Zoomer (1993), HP OmniGo 100 (1995), Nokia 9000 Communicator
+(1996), Brother GeoBook (1997)</td>
+<td>One system from the desk to the pocket</td>
+</tr>
+<tr class="even">
+<td><strong>NewDeal Office, Breadbox Ensemble</strong></td>
+<td>NewDeal (late 1990s), Breadbox 4.0 (2001) to 4.1.3 (2009)</td>
+<td>The PC line kept going for schools and old PCs</td>
+</tr>
+<tr class="odd">
+<td><strong>FreeGEOS</strong></td>
+<td>bluewaysw/pcgeos, Apache-2.0, open since 2016, still active in
+2026</td>
+<td>The source of Breadbox Ensemble 4.13 (some modules taken out for
+licence reasons), built with an SDK on Windows and Linux, run in DOSBox
+or the pcgeos-basebox fork</td>
+</tr>
+<tr class="even">
+<td><strong>GEOS 2.0 source rebuilt</strong></td>
+<td>Maciej Witkowiak, then Michael Steil for cc65 (2015 and 2016),
+mist64/geos</td>
+<td>Readable source of the C64 and C128 KERNAL and drivers; also builds
+the gateWay 2.51 and Wheels variants. Public domain for the rebuilt
+work, the original GEOS keeps its licence</td>
+</tr>
+<tr class="odd">
+<td><strong>MegaPatch 3 and GDOS64</strong></td>
+<td>Markus Kanet: MegaPatch 3.3 (2018, now end of life),
+<strong>GDOS64</strong> 0.99 to 1.03 (February to May 2026)</td>
+<td>GEOS 64 for fast hardware: up to 16 MB RAM disks, CMD and SD2IEC
+drives, Ultimate disk images, a task manager with up to 8 tasks, mouse
+wheel, smoother window dragging, a grid on the GeoDesk desk</td>
+</tr>
+<tr class="even">
+<td><strong>GEOS on the MEGA65</strong></td>
+<td>MEGA65 C64 core with a 512 KB REU (guide updated 23 November 2026);
+<strong>geos65</strong>, a native MEGA65 GEOS "6.0" in early beta (Falk
+Rehwagen, on the rebuilt source)</td>
+<td>GEOS in high resolutions and on every MEGA65 drive (SD, floppy,
+serial) is the goal; full colour is a stretch goal</td>
+</tr>
+<tr class="odd">
+<td><strong>C64 Ultimate</strong></td>
+<td>Commodore (new company), 2025, FPGA based on the Ultimate 64 by
+Gideon Zweijtzer</td>
+<td>16 MB of RAM that can act as an REU, HDMI, Wi-Fi, Ethernet, USB;
+GEOS bundled through a <strong>planned</strong> firmware update (to be
+checked when it ships)</td>
+</tr>
+<tr class="even">
+<td><strong>GeoUltra</strong> 0.1 preview</td>
+<td>Xander Mol, Ultimate 64, planned GPLv3, 2026</td>
+<td>A clean-room GEOS-compatible system: boots from a cartridge into the
+REU, two-pane file manager for USB and SD, converts GEOS files to
+<code>.cvt</code> when copying out and back when copying in, a shell
+with pipes. Not downloadable yet</td>
+</tr>
+<tr class="odd">
+<td><strong>TeensyROM 0.9.1</strong></td>
+<td>10 December 2026</td>
+<td>GEOS 64 and GEOS 128 from a D81 image with no disk drive, USB mouse
+and GeoRAM emulation</td>
+</tr>
+</tbody>
+</table>
+<p>In words: GEOS is alive again because new Commodore hardware (C64
+Ultimate, Ultimate 64, MEGA65, TeensyROM) gives it what it always
+lacked: lots of RAM, fast storage and a real mouse. The PC line lives on
+as FreeGEOS under Apache-2.0, which Neo may ship.</p>
+<h2 id="2-what-neo-already-has-from-geos-not-counted-again">2. What Neo
+already has from GEOS (not counted again)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>From GEOS</th>
+<th>In Neo</th>
+<th>Step</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The GEOS look (1-bit or 4 colours, patterns, pages of files, small
+font)</td>
+<td>GEOS Look in the theme file (<a href="THEMES.html">THEMES.md</a>, O1
+to O6)</td>
+<td>307</td>
+</tr>
+<tr class="even">
+<td>A full desk on very little memory</td>
+<td>GEOS Look "light on purpose" (O5) and the desk memory budget</td>
+<td>307</td>
+</tr>
+<tr class="odd">
+<td>geoSpell</td>
+<td>Spelling in every text field, Serbian in both scripts</td>
+<td>759</td>
+</tr>
+<tr class="even">
+<td>RAM disk in the REU</td>
+<td><code>RAD:</code> and <code>TEMP:</code></td>
+<td>done</td>
+</tr>
+<tr class="odd">
+<td>Many tasks (MegaPatch task manager)</td>
+<td>Neo is multitasking from the start; Caretaker</td>
+<td>done</td>
+</tr>
+<tr class="even">
+<td>Clipboard</td>
+<td>Clips (clipboard history)</td>
+<td>218</td>
+</tr>
+<tr class="odd">
+<td>One office: write, sheets, drawing</td>
+<td>Quill, Abacus, Canvas</td>
+<td>plan</td>
+</tr>
+<tr class="even">
+<td>GEOS on a phone (Nokia 9000)</td>
+<td>NBPOS on phones</td>
+<td>1.2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-the-proposal-twelve-ideas">3. The proposal: twelve ideas</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Idea</th>
+<th>Source</th>
+<th>What it does in Neo</th>
+<th>Platform</th>
+<th>Neo version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G1</td>
+<td><strong>Scrap albums</strong> in Clips</td>
+<td>Photo Manager and Text Manager desk accessories</td>
+<td>Named albums of pictures and text that survive a restart; leaf
+through them page by page and drop any page into any program</td>
+<td>C64, 1986</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>G2</td>
+<td><strong>Desk accessories in every program</strong></td>
+<td>GEOS desk accessories (Calculator, Note Pad, Alarm Clock, Preference
+Manager)</td>
+<td>The leftmost menu of every program (the GEOS menu) opens Calculator,
+Notes, Clock and alarm, Clips and Prefs as small windows over the
+program, without leaving it</td>
+<td>C64, 1986; Macintosh, 1984</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>G3</td>
+<td><strong>Mail merge</strong> in Quill and Letter</td>
+<td>geoMerge, geoLabel, geoDex</td>
+<td>A letter, labels or envelopes filled from an Abacus table,
+Collection or the address book; print or send each one as mail</td>
+<td>C64, 1987 to 1988 (to be checked)</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>G4</td>
+<td><strong>Bitmap font editor</strong> in the Theme SDK</td>
+<td>geoFont</td>
+<td>Draw pixel fonts for themes (GEOS, ICE, Spectrum looks), test them
+in a sample text, save into <code>FONTS:</code></td>
+<td>C64, 1987 (to be checked)</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>G5</td>
+<td><strong>User levels</strong> in every program</td>
+<td>User levels in GeoWorks Ensemble 2.0</td>
+<td>Options › Level: Beginner, Intermediate, Advanced; the menus show
+fewer or more items; tied to the kid, normal and pro profiles</td>
+<td>PC, 1993 (to be checked)</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>G6</td>
+<td><strong>Commodore 64 box</strong> in Arcade, with a GEOS wizard</td>
+<td>GEOS on the C64 and the C64 Ultimate</td>
+<td>VICE in Arcade like the Spectrum box; a wizard sets the 1351 mouse
+on the real mouse, a 16 MB REU and your own GEOS disk images</td>
+<td>C64, 1986; C64 Ultimate, 2025</td>
+<td>1.2</td>
+</tr>
+<tr class="odd">
+<td>G7</td>
+<td><strong>Bridge to a real Commodore</strong> in Cabinet</td>
+<td>GeoUltra, GDOS64, Ultimate and MEGA65 network tools</td>
+<td>D64, D71 and D81 images open as folders; GEOS files keep their info
+by <code>.cvt</code> conversion; send files to a C64 Ultimate, Ultimate
+64 or MEGA65 on the local network</td>
+<td>C64 Ultimate, Ultimate 64, MEGA65, 2025 and 2026</td>
+<td>1.2</td>
+</tr>
+<tr class="even">
+<td>G8</td>
+<td><strong>Open GEOS documents</strong></td>
+<td>geoWrite, geoPaint, Photo Scrap formats (from the rebuilt source and
+its docs)</td>
+<td>Quill opens geoWrite text, Album and NeoPhoto open geoPaint pictures
+and scraps; <em>Convert to…</em> ODT, Markdown, PNG</td>
+<td>C64 and C128, 1986 to 1988</td>
+<td>1.2</td>
+</tr>
+<tr class="odd">
+<td>G9</td>
+<td><strong>Page mode</strong> in Quill</td>
+<td>geoPublish; GeoWrite in Ensemble</td>
+<td>Master pages, text frames linked across columns and pages, text
+flowing around pictures; templates for a school paper, a leaflet and a
+club bulletin</td>
+<td>C64, 1987; PC, 1990</td>
+<td>1.3</td>
+</tr>
+<tr class="even">
+<td>G10</td>
+<td><strong>Draw your own form</strong> in Collection</td>
+<td>geoFile</td>
+<td>Draw a card (fields, labels, boxes), then fill in records; search by
+filling in the same card</td>
+<td>C64, 1987 (to be checked)</td>
+<td>1.3</td>
+</tr>
+<tr class="odd">
+<td>G11</td>
+<td><strong>Any device as the pointer</strong> in Prefs</td>
+<td>GEOS input drivers (1351 mouse, joystick, light pen, KoalaPad)</td>
+<td>Prefs › Pointer: mouse, game pad or joystick, graphics tablet,
+touch; changed without a restart, one driver per device in
+<code>DEVS:</code></td>
+<td>C64, 1986</td>
+<td>1.3</td>
+</tr>
+<tr class="even">
+<td>G12</td>
+<td><strong>FreeGEOS in Arcade</strong></td>
+<td>FreeGEOS (Breadbox Ensemble 4.13 source), Apache-2.0</td>
+<td>An optional package: the PC GEOS office in DOSBox, ready to start
+from Arcade, with Neo's Serbian translation sent upstream</td>
+<td>PC, 1990 to 2026</td>
+<td>1.3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="inspired-by-and-the-serbian-angle-idea-by-idea">Inspired by and
+the Serbian angle, idea by idea</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Neo program, menu, Neo DOS</th>
+<th>Inspired by (source, platform, year)</th>
+<th>Serbian angle</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G1</td>
+<td>Clips › Albums; <code>CLIPS ALBUM</code></td>
+<td>Photo Manager, Text Manager (Berkeley Softworks, Commodore 64,
+1986)</td>
+<td>An album "Moji isečci" ready with Cyrillic and Latin sample text, so
+a user sees both scripts copy cleanly</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="even">
+<td>G2</td>
+<td>The leftmost menu of every program › Desk accessories;
+<code>ACCESSORY &lt;name&gt;</code></td>
+<td>GEOS desk accessories (Berkeley Softworks, Commodore 64, 1986);
+Macintosh desk accessories (Apple, 1984)</td>
+<td>Calculator with Serbian number format (decimal comma, 1.234,56),
+Clock with Serbian holidays in both calendars (Gregorian and Julian
+dates of the Orthodox feasts)</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>G3</td>
+<td>Quill › Tools › Mail merge, Letter › New › Series;
+<code>MERGE</code></td>
+<td>geoMerge and geoLabel (Berkeley Softworks, Commodore 64, 1987 to
+1988, to be checked); geoDex (1987)</td>
+<td>Serbian address order and postal codes of the Post of Serbia,
+envelope sizes C5 and DL, the vocative in greetings (<em>Poštovani
+Marko</em>, <em>Poštovana Jelena</em>)</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>G4</td>
+<td>Theme SDK › Fonts › Bitmap editor; <code>FONTEDIT</code></td>
+<td>geoFont (Berkeley Softworks, Commodore 64, 1987, to be checked)</td>
+<td>Draw the Serbian italic forms of б, г, д, п, т (they differ from
+Russian italics); the Neo bitmap font is upright only today (step
+374)</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>G5</td>
+<td>Options › Level in every program, Prefs › Profiles;
+<code>LEVEL</code></td>
+<td>User levels of GeoWorks Ensemble 2.0 (GeoWorks, PC, 1993, to be
+checked against the manual)</td>
+<td>Beginner level for school pupils in Serbian Cyrillic by default, as
+the first reading script in Serbian schools</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>G6</td>
+<td>Arcade › Commodore 64 box, wizard GEOS; <code>C64BOX</code></td>
+<td>GEOS 64 (Berkeley Softworks, Commodore 64, 1986); C64 Ultimate
+(Commodore, 2025); VICE (VICE team, GPL-2.0, 1993 onward)</td>
+<td>The C64 was one of the most common home computers in 1980s
+Yugoslavia; the box and the wizard speak Serbian, and a "Galaksija next
+door" note points to the Galaksija box if Arcade gets one</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>G7</td>
+<td>Cabinet › Disk images, Cabinet › Send to › Commodore;
+<code>SEND C64:</code></td>
+<td>GeoUltra (Xander Mol, Ultimate 64, 2026); GDOS64 (Markus Kanet,
+Commodore 64, 2026); MEGA65 network tools (MEGA65 team, 2020s, to be
+checked)</td>
+<td>Help pages in Serbian for local Commodore clubs and owners; file
+names with č, ć, š, ž, đ turned into PETSCII-safe names with one clear
+rule (č → c and so on), shown before sending</td>
+<td>2 pm</td>
+</tr>
+<tr class="even">
+<td>G8</td>
+<td>Quill and Album › Open, <em>Convert to…</em>;
+<code>CONVERT &lt;file&gt; TO odt</code></td>
+<td>geoWrite and geoPaint (Berkeley Softworks, Commodore 64, 1986);
+mist64/geos (Michael Steil, 2016)</td>
+<td>Old club letters, school work and magazine-era drawings from
+Yugoslav C64 owners come back as ODT and PNG; text written with local YU
+character sets is mapped to Unicode where the set is known (to be
+checked per set)</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>G9</td>
+<td>Quill › View › Page; <code>QUILL PAGE</code></td>
+<td>geoPublish (Berkeley Softworks, Commodore 64, 1987); GeoWrite
+(GeoWorks Ensemble, PC, 1990)</td>
+<td>A school paper template in Cyrillic and Latin, in the spirit of the
+classroom papers of Serbian schools; a club bulletin in the look of
+<em>Svet kompjutera</em> (since 1984) pages, our own drawing, no copied
+art</td>
+<td>3 pm</td>
+</tr>
+<tr class="even">
+<td>G10</td>
+<td>Collection › New › Own form; <code>FORM</code></td>
+<td>geoFile (Berkeley Softworks, Commodore 64, 1987, to be checked)</td>
+<td>Ready forms: school library card, home pantry list, a club's member
+list; field names in Serbian, sorting by the Serbian alphabet (Cyrillic
+order а б в г д ђ…, Latin order with dž, lj, nj as letters)</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>G11</td>
+<td>Prefs › Pointer; <code>POINTER &lt;device&gt;</code></td>
+<td>GEOS input drivers (Berkeley Softworks, Commodore 64, 1986)</td>
+<td>Classrooms with cheap game pads instead of mice; texts of Prefs in
+both scripts</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>G12</td>
+<td>Arcade › Office classics › FreeGEOS;
+<code>ARCADE FREEGEOS</code></td>
+<td>FreeGEOS (bluewaysw, Apache-2.0, 2016 onward); Breadbox Ensemble
+(Breadbox, PC, 2001 to 2009); GeoWorks Ensemble (GeoWorks, PC,
+1990)</td>
+<td>Neo's Serbian translation of FreeGEOS goes upstream by the upstream
+rule (step 787)</td>
+<td>1 pm</td>
+</tr>
+</tbody>
+</table>
+<p>Together about <strong>17 pm</strong>: 1.1 = 5.5 pm (G1 to G5), 1.2 =
+5 pm (G6 to G8), 1.3 = 6.5 pm (G9 to G12). 1.2 is close to full (about
+250 pm), so only the three Commodore owner ideas go there; page mode,
+own forms, pointer devices and FreeGEOS go to 1.3. Nothing goes into
+1.0: the GEOS Look (307) and spelling (759) are already there.</p>
+<h2 id="4-inspired-by-for-commodore-owners">4. Inspired by: for
+Commodore owners</h2>
+<p>A list to add to the <em>Inspired by</em> pages and to the Commodore
+part of <a href="COMING-FROM.html">COMING-FROM.md</a> once the owner picks
+ideas.</p>
+<ul>
+<li><strong>GEOS 64</strong>: Berkeley Softworks, Commodore 64, 1986
+(2.0 in 1988). Ideas G1, G2, G6, G11, and the GEOS Look (307).</li>
+<li><strong>GEOS 128</strong>: Berkeley Softworks, Commodore 128, 1987.
+The 80-column desk.</li>
+<li><strong>geoWrite and geoPaint</strong>: Berkeley Softworks,
+Commodore 64, 1986. Idea G8.</li>
+<li><strong>geoPublish</strong>: Berkeley Softworks, Commodore 64, 1987.
+Idea G9.</li>
+<li><strong>geoFile</strong>: Berkeley Softworks, Commodore 64, 1987 (to
+be checked). Idea G10.</li>
+<li><strong>geoMerge, geoLabel, geoDex</strong>: Berkeley Softworks,
+Commodore 64, 1987 to 1988 (to be checked). Idea G3.</li>
+<li><strong>geoFont</strong>: Berkeley Softworks, Commodore 64, 1987 (to
+be checked). Idea G4.</li>
+<li><strong>geoSpell</strong>: Berkeley Softworks, Commodore 64. Already
+in Neo as step 759.</li>
+<li><strong>GeoWorks Ensemble</strong>: GeoWorks, PC, 1990; user levels
+in 2.0, 1993 (to be checked). Ideas G5, G9, G12.</li>
+<li><strong>FreeGEOS</strong>: bluewaysw, Apache-2.0, 2016 onward. Idea
+G12.</li>
+<li><strong>GEOS 2.0 rebuilt source</strong>: Maciej Witkowiak and
+Michael Steil, Commodore 64 and 128, 2015 and 2016. Idea G8.</li>
+<li><strong>MegaPatch 3 and GDOS64</strong>: Markus Kanet, Commodore 64,
+2018 and 2026. Idea G7.</li>
+<li><strong>geos65</strong>: Falk Rehwagen, MEGA65, beta. Idea G7.</li>
+<li><strong>GeoUltra</strong>: Xander Mol, Ultimate 64, 2026 (preview).
+Idea G7.</li>
+<li><strong>C64 Ultimate</strong>: Commodore, 2025. Ideas G6 and
+G7.</li>
+<li><strong>TeensyROM 0.9.1</strong>: TeensyROM, Commodore 64 and 128,
+December 2026. GEOS with no disk drive and a USB mouse, the model for
+the G6 wizard.</li>
+</ul>
+<h2 id="5-step-numbers-adopted">5. Step numbers (adopted)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Idea</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1066</td>
+<td>G1 Scrap albums in Clips</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>1067</td>
+<td>G2 Desk accessories in every program</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>1068</td>
+<td>G3 Mail merge in Quill and Letter</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>1069</td>
+<td>G4 Bitmap font editor in the Theme SDK</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>1070</td>
+<td>G5 User levels in every program</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>1071</td>
+<td>G6 Commodore 64 box with the GEOS wizard</td>
+<td>1.2</td>
+</tr>
+<tr class="odd">
+<td>1072</td>
+<td>G7 Bridge to a real Commodore in Cabinet</td>
+<td>1.2</td>
+</tr>
+<tr class="even">
+<td>1073</td>
+<td>G8 Open GEOS documents</td>
+<td>1.2</td>
+</tr>
+<tr class="odd">
+<td>1074</td>
+<td>G9 Page mode in Quill</td>
+<td>1.3</td>
+</tr>
+<tr class="even">
+<td>1075</td>
+<td>G10 Draw your own form in Collection</td>
+<td>1.3</td>
+</tr>
+<tr class="odd">
+<td>1076</td>
+<td>G11 Any device as the pointer</td>
+<td>1.3</td>
+</tr>
+<tr class="even">
+<td>1077</td>
+<td>G12 FreeGEOS in Arcade</td>
+<td>1.3</td>
+</tr>
+<tr class="odd">
+<td>1078</td>
+<td>Promotion for Commodore owners: materials (section 7)</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>1079</td>
+<td>Promotion for Commodore owners: release (section 7)</td>
+<td>1.2</td>
+</tr>
+</tbody>
+</table>
+<p>Sizes: 1.1 = 6 pm, 1.2 = 5.25 pm, 1.3 = 6.5 pm, about <strong>17.75
+pm</strong> in all.</p>
+<h2 id="6-open-points">6. Open points</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Question</th>
+<th>Proposal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1</td>
+<td>GEOS itself is not free software. May Neo ship it?</td>
+<td>No. Only VICE (GPL) and FreeGEOS (Apache-2.0) ship; the user brings
+their own GEOS 64 disks, the TeensyROM and GeoUltra way</td>
+</tr>
+<tr class="even">
+<td>P2</td>
+<td>Is the C64 Ultimate firmware open enough for G7?</td>
+<td>Use only the documented network features of each firmware, check
+them when G7 starts, and keep MEGA65 and Ultimate 64 as the first
+targets if the C64 Ultimate stays closed</td>
+</tr>
+<tr class="odd">
+<td>P3</td>
+<td>Years marked <em>to be checked</em></td>
+<td>Check against the original manuals before any of it goes into
+promotion</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-promotion-plan-for-commodore-owners-steps-1078-and-1079">7.
+Promotion plan for Commodore owners (steps 1078 and 1079)</h2>
+<p>Part of the Neo promotion plan of 10 December 2026: nothing is posted
+to any channel without the owner's go for that channel, and every claim
+says what is in the ISO today and what is coming.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>When</th>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0. Quiet</td>
+<td>now, until 1.1</td>
+<td>Only the GEOS Look (307) and the existing retro looks in
+screenshots; no Commodore claims before something ships</td>
+<td>the devlog channels already in the plan (GitHub, Telegram,
+Odysee)</td>
+</tr>
+<tr class="even">
+<td>1. Materials (1078)</td>
+<td>with the 1.1 release</td>
+<td>Page <em>Neo for Commodore owners</em> (SR and EN), 2-page PDF, a
+video of about one minute, built like <em>What NBPOS owes the
+classics</em>: each feature marked <em>in the ISO today</em> or
+<em>coming in 1.2</em>; real screenshots only, illustrations marked as
+such</td>
+<td>repository <code>docs/html</code>, the Neo folder, project
+files</td>
+</tr>
+<tr class="odd">
+<td>2. Release (1079)</td>
+<td>with the 1.2 release, once 1071 to 1073 work on a real PC</td>
+<td>One post per community, in its language, with the video and a short
+<em>what works today</em> list</td>
+<td>Commodore and GEOS forums (for example Lemon64, Forum64, the
+8bitboyz GEOS board, to be checked), MEGA65 and Ultimate 64 communities,
+the Commodore subreddits, Serbian retro groups and <em>Svet
+kompjutera</em></td>
+</tr>
+<tr class="even">
+<td>3. Thanks</td>
+<td>after phase 2</td>
+<td>Ask the owner first, then offer thanks and links to the people whose
+work inspired the steps (GDOS64, GeoUltra, geos65, FreeGEOS) and offer
+Neo's Serbian translations upstream where they want them</td>
+<td>their own channels, only with the owner's go</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The message.</strong> EN: <em>"Neo for Commodore owners: GEOS
+habits on a modern PC, and a bridge to your C64 Ultimate and
+MEGA65."</em> SR: <em>„Neo za vlasnike Commodore-a: GEOS navike na
+savremenom PC-ju i most do tvog C64 Ultimate-a i MEGA65.”</em> With it,
+the three promo lines in their usual order.</p>
+<p><strong>Rules for this audience.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Rule</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><em>Commodore</em>, <em>C64 Ultimate</em>, <em>MEGA65</em>,
+<em>Ultimate 64</em> and <em>GEOS</em> are names of their owners; no
+logos of theirs, and a short trademark note on every page and in the
+video</td>
+<td>they are not ours</td>
+</tr>
+<tr class="even">
+<td>Never say Neo ships GEOS; say <em>bring your own GEOS
+disks</em></td>
+<td>the real GEOS is not free software</td>
+</tr>
+<tr class="odd">
+<td>No claim about the C64 Ultimate firmware before 1072 is tested on
+it</td>
+<td>its network features are still to be checked</td>
+</tr>
+<tr class="even">
+<td>Jokes only about promises versus product, never about a person (the
+Commodore USA tone rule)</td>
+<td>the Neo Zen tone rule</td>
+</tr>
+<tr class="odd">
+<td>Say up front that Neo's code is written with AI help</td>
+<td>the promotion plan's honesty rule</td>
+</tr>
+<tr class="even">
+<td>Serbian angle: the C64 in 1980s Yugoslavia, Cyrillic and Latin in
+every screenshot set, Galaksija only as history next to the C64, never
+as a successor</td>
+<td>the promotion plan's Galaksija rule</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a
+href="https://en.wikipedia.org/wiki/GEOS_(8-bit_operating_system)">GEOS
+(8-bit operating system), Wikipedia</a></li>
+<li><a
+href="https://en.wikipedia.org/wiki/GEOS_(16-bit_operating_system)">GEOS
+(16-bit operating system), Wikipedia</a></li>
+<li><a href="https://github.com/mist64/geos">mist64/geos, rebuilt GEOS
+2.0 source</a></li>
+<li><a href="https://github.com/bluewaysw/pcgeos">bluewaysw/pcgeos,
+FreeGEOS</a></li>
+<li><a
+href="https://github.com/dfernande132/geos65">dfernande132/geos65, GEOS
+for the MEGA65</a></li>
+<li><a
+href="https://kugelblitz360.github.io/C64MEGA65DOCS/geos-on-the-mega65-c64-core.html">GEOS
+on the MEGA65 C64 core</a></li>
+<li><a
+href="https://forums.atariage.com/topic/284853-kanet-updates-geos-megapatch-geodos-64-geoconvert/">Kanet
+updates GEOS MegaPatch, AtariAge</a></li>
+<li><a
+href="https://8bitboyz.com/messageboards/geos/gdos64-v-99-teaser-first-boot-on-my-ultimate-64-cmd-hdd-setup/">GDOS64
+v.99 teaser, 8bitboyz</a></li>
+<li><a
+href="https://theoasisbbs.com/geoultra-0-1-previews-a-geos-compatible-system-for-the-ultimate-64/">GeoUltra
+0.1 preview, The Oasis BBS</a></li>
+<li><a
+href="https://theoasisbbs.com/teensyrom-0-9-1-adds-geos-and-expands-c128-support/">TeensyROM
+0.9.1 adds GEOS, The Oasis BBS</a></li>
+<li><a
+href="https://www.hackster.io/news/keeping-up-with-the-commodore-a-hands-on-review-of-the-commodore-64-ultimate-235da0c5e23a">Commodore
+64 Ultimate review, Hackster.io</a></li>
+</ul>
+</body>
+</html>

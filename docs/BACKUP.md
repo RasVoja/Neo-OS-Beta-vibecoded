@@ -1,6 +1,6 @@
 # Time Traveller: easy backup, a trip through time
 
-**English** · [Srpski](BACKUP.sr.md) · Plan, 29 November 2026. Everything on this page is **[lite]**: software only, on ordinary x86_64 and ARM computers.
+**English** · [Srpski](BACKUP.sr.md) · Plan, 29 November 2026. Everything on this page is **[1.0]**: software only, on ordinary x86_64 and ARM computers.
 
 ![Time Traveller: on the left a Victorian time machine with a brass wheel and crystal levers (PAST, restore), on the right a rounded silver retro-futuristic car (FUTURE, backup)](assets/time-traveller.svg)
 
@@ -102,6 +102,10 @@ When the system **cannot start**, the normal backup cannot run. For that case th
 ## What only NBPOS does
 
 Restoring with a **preview of the past** (the Desk picture from the backup next to today's, and a plain list of what will change), **two confirmations, the second naming the date**, and an automatic **return ticket**, in a file that any system can open. See [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md), item 24.
+
+## The Time Traveller show, first part (23 December 2026, step 365)
+
+While `BACKUP` writes, a small car drives across the bottom of the screen; before `RESTORE` writes, a brass time machine turns its wheel. With reduced motion the picture stays still. End user: nothing to do. Power user: desk tag 45 (1 car, 2 machine) for scripts and other programs.
 
 ## Coding steps 361 to 365 (about 10 person-months)
 

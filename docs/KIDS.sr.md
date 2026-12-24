@@ -1,8 +1,8 @@
-# Neo Boing Platinum OS Lite za decu
+# Neo Boing Platinum OS za decu
 
 [English](KIDS.md) · **Srpski** · Plan, 27. novembar 2026.
 
-Verzija Lite-a sa pojednostavljenim interfejsom i manje funkcija, za decu. **Nije poseban sistem**: to je isti Lite sa profilom „Dečja soba” kao podrazumevanim, manjim skupom programa i zaključanim funkcijama za odrasle. Specifikacija već ima delove (Lako režim, Lako raspored, Dečja soba, veliki profil, „Briši bez straha”, Dijanina sedam zadataka); ova strana ih sklapa. Ime je otvoreno („Neo Deca” je samo radni naziv).
+Profil Neo Boing Platinum OS-a sa pojednostavljenim interfejsom i manje funkcija, za decu. **Nije poseban sistem**: to je isti sistem sa profilom „Dečja soba” kao podrazumevanim, manjim skupom programa i zaključanim funkcijama za odrasle. Specifikacija već ima delove (Lako režim, Lako raspored, Dečja soba, veliki profil, „Briši bez straha”, Dijanina sedam zadataka); ova strana ih sklapa. Ime je otvoreno („Neo Deca” je samo radni naziv).
 
 ## Kako izgleda
 

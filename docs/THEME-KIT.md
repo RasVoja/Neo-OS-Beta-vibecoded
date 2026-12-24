@@ -1,6 +1,6 @@
 # The theme kit: skins, visualisations and the whole system in every theme
 
-*Planned 2 December 2026. Everything here is **[lite]**. Srpski: [THEME-KIT.sr.md](THEME-KIT.sr.md).*
+*Planned 2 December 2026. Everything here is **[1.0]**. Srpski: [THEME-KIT.sr.md](THEME-KIT.sr.md).*
 
 **Why** (Vojin, 2 December 2026): "Skins are a great idea. Apply them to all themes, and all the given ideas for adapting the OS to a theme (visualisations and so on)." So the program skins and the one visualisation from [RETROFUTURE.md](RETROFUTURE.md) (section 5, step 1042) become part of **every** theme, together with every other way a theme can dress the system.
 

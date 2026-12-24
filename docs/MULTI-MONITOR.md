@@ -2,7 +2,7 @@
 
 **English** · [Srpski](MULTI-MONITOR.sr.md) · Plan, 28 November 2026
 
-How Neo Boing Platinum OS (NBPOS) Lite plans to work with two or more monitors, and with a video wall made of many screens. Everything here is **[lite]**: it runs on ordinary x86_64 and ARM computers and needs no Neo hardware. Nothing on this page works yet; it is the plan the compositor follows.
+How Neo Boing Platinum OS (NBPOS) plans to work with two or more monitors, and with a video wall made of many screens. Everything here is **[1.0]**: it runs on ordinary x86_64 and ARM computers and needs no Neo hardware. Nothing on this page works yet; it is the plan the compositor follows.
 
 ## The problem today
 

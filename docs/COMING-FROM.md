@@ -2,7 +2,7 @@
 
 **English** · [Srpski](COMING-FROM.sr.md) · Step 368, 11 December 2026.
 
-Neo Boing Platinum OS Lite borrows from many systems. If you know one of them, this page says what does the same thing here. The same tables are in Neo DOS: `KEYS FROM <system>` (Windows, Mac, Amiga, Linux, QL, console, rare). The first-start tour's last page has a button for each system, and `TOUR FROM <system>` keeps your choice in `ENVARC:from`.
+Neo Boing Platinum OS borrows from many systems. If you know one of them, this page says what does the same thing here. The same tables are in Neo DOS: `KEYS FROM <system>` (Windows, Mac, Amiga, Linux, QL, console, rare). The first-start tour's last page has a button for each system, and `TOUR FROM <system>` keeps your choice in `ENVARC:from`.
 
 ## Windows
 

@@ -2,7 +2,7 @@
 
 [English](WRITE-SEND-TALK.md) · **Srpski** · Plan, 28. novembar 2026.
 
-Tri programa koji rade kao jedan: **Pero** piše dokument, **Pismo** ga šalje mejlom, **Razgovor** ga šalje drugom Neo korisniku na mreži kao živi fajl. Uz to i školska strana iste ideje u **Školskoj klupi**. Sve ovde je **[lite]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
+Tri programa koji rade kao jedan: **Pero** piše dokument, **Pismo** ga šalje mejlom, **Razgovor** ga šalje drugom Neo korisniku na mreži kao živi fajl. Uz to i školska strana iste ideje u **Školskoj klupi**. Sve ovde je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
 
 ## Zašto HTML i dalje ima smisla
 
@@ -23,7 +23,7 @@ Ručno uređivanje HTML-a zvuči prevaziđeno sada kad AI pravi sajtove, a WordP
 | **Google Classroom** (veb, 2014) i **Notion** (veb, 2016) | Zadaci sa rokom; strane koje mešaju tekst, spiskove i zadatke | Zadaci Školske klupe i DreamCatcher kartice, na lokalnoj mreži, bez naloga |
 | **Markdown** (Džon Gruber, 2004), **Typora** (2015) | Običan tekst koji se čita kao dokument; oznake skrivene dok kucaš | Podrazumevani Markdown WYSIWYG režim Pera |
 
-## Pero: tri režima, jedan dokument [lite]
+## Pero: tri režima, jedan dokument [1.0]
 
 Pero (EN: Quill) dobija tri režima, menjaju se jednim dugmetom na traci alata ili sa Neo + 1/2/3:
 
@@ -39,7 +39,7 @@ Promena režima čuva sadržaj. Pri prelazu iz HTML-a u Markdown Pero upozori pr
 
 **Mašina:** Markdown režimi koriste `pulldown-cmark` (MIT) i CommonMark sa GitHub tabelama; HTML režim koristi isti WPE WebKit sistemski veb prikaz kao Putnik, pa ono što napišeš izgleda isto u Peru, Pismu, Putniku i stranicama pomoći.
 
-## Pismo: pošta sa ljudskim licem [lite]
+## Pismo: pošta sa ljudskim licem [1.0]
 
 **Pismo** (EN: Letter) je sistemski mejl program. Zamenjuje raniji radni naziv *Golub* iz specifikacije.
 
@@ -54,7 +54,7 @@ Promena režima čuva sadržaj. Pri prelazu iz HTML-a u Markdown Pero upozori pr
 
 **Zasnovano na:** jezgro Geary-ja za IMAP i SMTP na početku, `lettre` (MIT/Apache) za sastavljanje pošte sa slikama u tekstu, Sequoia-PGP (LGPL) za OpenPGP; interfejs je Neo Kit.
 
-## Razgovor: čet bez naloga [lite]
+## Razgovor: čet bez naloga [1.0]
 
 **Razgovor** (EN: Talk), sa izgledom **WookieChat-a**: teme (Platinum, Fosfor, Prvi sto, krupan retro prozor), klasičan spisak kanala i korisnika, i Dijana u uglu kad ti neko piše.
 
@@ -65,7 +65,7 @@ Promena režima čuva sadržaj. Pri prelazu iz HTML-a u Markdown Pero upozori pr
 - **Živi fajlovi:** Pero dokument ili DreamCatcher tabla poslata u Razgovoru otvara se kao zajednički dokument koji oboje menjaju.
 - **Bezbednost:** poruke na lokalnoj mreži su šifrovane (Noise protokol), ključ drugog računara se prikaže kao kratak spisak reči da ga jednom uporedite; u Dečjoj sobi samo kontakti koje je odobrila odrasla osoba.
 
-## Školska klupa na školskoj mreži [lite]
+## Školska klupa na školskoj mreži [1.0]
 
 **Školska klupa** (EN: SchoolDesk) raste od zadataka i rokova ([EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md)) u celu učionicu na školskoj mreži:
 
@@ -78,6 +78,15 @@ Promena režima čuva sadržaj. Pri prelazu iz HTML-a u Markdown Pero upozori pr
 ## Da li običan tekst danas ima smisla?
 
 Da, za **brze beleške i kod**: otvara se svuda, mali je i ništa ne može da ga pokvari. Za skoro sve ostalo **Markdown je bolji kompromis**: ispod je i dalje običan tekst, pa traje i svaki program ga čita, ali ima naslove, spiskove, veze i slike. AI modeli prirodno pišu Markdown, a Git može da uporedi dve verzije red po red, što sa DOCX fajlom ne ide. Zato se Pero otvara u Markdown WYSIWYG režimu, običan tekst je jedan klik dalje, a HTML se koristi kad dokumentu treba pravi raspored ili ide kao mejl ili e-knjiga.
+
+## Pero (Quill), prvi deo (23. decembar 2026, koraci 194, 195, 197)
+
+| Ko | Šta |
+| --- | --- |
+| Obični korisnik | Prikaz › *Pero*; `PERO NEW beleska.md`, `PERO VIEW beleska.md`, `PERO EXPORT beleska.md PDF` |
+| Napredni korisnik | `PERO MODE <fajl> TEXT|MARKDOWN|HTML`, `PERO EXPORT <fajl> HTML|EPUB|PDF TO <izlaz>` |
+
+PDF je A4 sa Helvetica slovima i brojevima strana, EPUB 3 se otvara u svakom programu za e-knjige, HTML je jedna UTF-8 strana. Ništa ne napušta računar. Prozor stiže sa Neo Kit-om (617 do 619); WebKit prikaz (196) čeka mašinu pregledača. Inspirisano: Markdown (2004), Pandoc (2006), EPUB 3 (2011).
 
 ## Demo i video
 

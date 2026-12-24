@@ -49,6 +49,20 @@ Every help page is written once, in Markdown, in English and in Serbian (`help/e
 - **User guide** (a few pages per program): the tasks, with pictures.
 - **Reference** (technical): shortcuts, formats, Neo DOS commands. This is the part for experts.
 
+## Easy on top, power underneath
+
+The owner's rule of 23 December 2026 (*"Ease of use, power is beneath."*, steps 1211 to 1217 in [ROADMAP-1.0.md](ROADMAP-1.0.md#versions-10-and-11-easy-on-top-power-underneath-steps-1211-to-1217)) shapes every help page and every tutorial:
+
+| Where | On top (end user) | Underneath (power user) |
+| --- | --- | --- |
+| Help page of a program | *The easy way*: the one simple way in, in three steps with pictures | A box *Going deeper* at the end: the *Expert…* window, the Neo DOS command, the Neo BASIC statement, the `ENVARC:` file |
+| Quick start and user guide | Only the simple way | One line *More in the Reference* with a link |
+| Reference | | Every option, filter, command and file, with examples |
+| Tutorials (first start, 758, 737) | Every lesson does the task the simple way first | The last card of each lesson, *Under the hood*, shows the same task from Neo DOS or Neo BASIC; it can be skipped |
+| Prefs | Three to five choices per page | *Show expert options* adds the expert rows in place (step 1217), *Show as text* opens the file |
+
+Words in help: *More…* and *Expert…* (SR *Više…* and *Stručno…*), never "advanced mode" or "pro mode". A help page that shows an expert option before the simple way is a bug, the same as a program that does it.
+
 ## Every program has the same first help page
 
 "What this program is based on", with the same facts as About ([APP-NAMES.md](APP-NAMES.md)), then "How to start". Games begin with "How to play" ([GAMES.md](GAMES.md)).
@@ -129,6 +143,15 @@ An arrow, frame or number is added on top by a small script from a text file (`h
 ## Beginning today
 
 The repository already has a beta manual (HTML) and demos in `docs/html/`, and six PDF documents. The first step is to move these into the one-source build, then add the in-system Help program once the desktop exists.
+
+## Help learns where it falls short (23 December 2026, step 369)
+
+| Who | What |
+| --- | --- |
+| End user | Every open topic has a *Nije pomoglo · Did not help* button; Dijana thanks you |
+| Power user | `HELP NOTHELPED <topic>`, `HELP FEEDBACK` (which pages did not help, how often), `HELP REVIEW` (the list every release goes through) |
+
+The notes stay in `DH0:helpnotes` on this computer; nothing is sent. Inspired by: "Was this page helpful?" on documentation sites (Microsoft Docs 2016, MDN 2017).
 
 ## Build tool
 

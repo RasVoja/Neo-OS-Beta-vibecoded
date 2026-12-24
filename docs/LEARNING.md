@@ -1,6 +1,6 @@
 # Learning with Neo: the education features, and how we show them
 
-**English** · [Srpski](LEARNING.sr.md) · Plan, 12 December 2026 · **[lite]**
+**English** · [Srpski](LEARNING.sr.md) · Plan, 12 December 2026 · **[1.0]**
 
 The owner asked (12 December 2026) for a plan to promote the education features in the README, the docs, the promotion plan and the videos, and how our chat, cooperative work, file sharing and DreamCatcher fit in. This page gathers what already exists on other pages; its roadmap steps are 754 to 756 (the owner, 13 December 2026: *"the steps must go into the roadmap"*). Features that are not coded yet are always shown as *Plan, not yet coded*.
 
@@ -44,6 +44,7 @@ What is missing for school today: homework from home without the bridge, and a l
 | **Promotion plan** (the project's plan document) | An *education* line in each phase: devlog posts with the first manual and the tour (1.0), teachers and informatics groups at 1.0 launch, schools and the course pack at 1.1, tutorials at 1.2; nothing is posted without the owner's go | with the next update of the plan |
 | **Video** *Learn with Neo* (SR, EN, about 0:50) | See the script below | first version January 2027 (step 756), then refreshed every month (step 754) |
 | **HTML demo** `neo-learn.html` / `neo-ucenje.html` | Help with *Show me*, a manual page, a DreamCatcher board shared by two computers, Talk handing out a task, marked *Plan, not yet coded* where it is | with the video |
+| **Easy on top, power underneath** (the owner's rule, 23 December 2026) | Every lesson and every video shows the simple way first and ends with a short *Under the hood* part (the same task from Neo DOS or Neo BASIC); the slogan *Easy on top, power underneath* goes with the education line in each phase of the plan: easy for pupils and parents, power for teachers and informatics groups. Steps 1211 to 1217 in [ROADMAP-1.0.md](ROADMAP-1.0.md#versions-10-and-11-easy-on-top-power-underneath-steps-1211-to-1217), help in [HELP.md](HELP.md#easy-on-top-power-underneath) | from now on, in every tutorial and video |
 
 ### Video script: *Learn with Neo* (about 0:50)
 

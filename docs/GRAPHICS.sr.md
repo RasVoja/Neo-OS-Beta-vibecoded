@@ -4,7 +4,7 @@
 
 > **Prilagođava se mogućnostima kartice i uvek daje najbolju, najsvetliju i najoštriju sliku.**
 
-**Gde smo danas:** Sto se crta na okvirnom baferu koji postavi pokretač sistema (UEFI GOP ili VBE), sa write-combining upisom, bez ubrzanja i bez nativnog grafičkog drajvera ([TEST-MACHINES.sr.md](TEST-MACHINES.sr.md), [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md)). ISO traži 1920 x 1080 sa 32 bita. Ova strana planira šta sledi. Sve ovde je **[lite]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
+**Gde smo danas:** Sto se crta na okvirnom baferu koji postavi pokretač sistema (UEFI GOP ili VBE), sa write-combining upisom, bez ubrzanja i bez nativnog grafičkog drajvera ([TEST-MACHINES.sr.md](TEST-MACHINES.sr.md), [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md)). ISO traži 1920 x 1080 sa 32 bita. Ova strana planira šta sledi. Sve ovde je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
 
 ## Ideja, po uzoru na Amiga RTG
 

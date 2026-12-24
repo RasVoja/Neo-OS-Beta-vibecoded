@@ -26,7 +26,7 @@ use uefi::{cstr16, println};
 mod look;
 
 /// The SBAT record: the shim refuses a second stage that has none.
-const SBAT_TEXT: &str = "sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md\nneo-loader,1,Neo Boing Platinum OS Lite,neo-loader,0.0.1,https://github.com/RasVoja/Neo-OS-Beta-vibecoded\n";
+const SBAT_TEXT: &str = "sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md\nneo-loader,1,Neo Boing Platinum OS,neo-loader,0.0.1,https://github.com/RasVoja/Neo-OS-Beta-vibecoded\n";
 
 const fn sbat() -> [u8; SBAT_TEXT.len() + 1] {
     let mut out = [0u8; SBAT_TEXT.len() + 1];
@@ -387,11 +387,7 @@ pub struct Entry {
 /// The Neo entries, always there (the words are what `\boot\default.txt`
 /// may name).
 const NEO_ENTRIES: [Entry; 5] = [
-    Entry {
-        label: "Neo Boing Platinum OS Lite",
-        sr: "Neo Boing Platinum OS Lite (radni sto)",
-        choice: Choice::Neo("neo.shell"),
-    },
+    Entry { label: "Neo Boing Platinum OS", sr: "Neo Boing Platinum OS (radni sto)", choice: Choice::Neo("neo.shell") },
     Entry {
         label: "Neo, text only (shows the boot log)",
         sr: "Neo, samo tekst (prikazuje dnevnik pokretanja)",
@@ -585,7 +581,7 @@ fn classic(list: &[Entry], first: usize, sel: usize, stopped: bool) -> look::Out
         let _ = o.clear();
         let _ = o.enable_cursor(false);
     });
-    put(2, 1, Color::Yellow, Color::Black, "Neo Boing Platinum OS Lite  \u{00B7}  start menu (izbor pri startu)");
+    put(2, 1, Color::Yellow, Color::Black, "Neo Boing Platinum OS  \u{00B7}  start menu (izbor pri startu)");
     let mut border = alloc::string::String::from("\u{250C}");
     (0..MENU_W).for_each(|_| border.push('\u{2500}'));
     border.push('\u{2510}');

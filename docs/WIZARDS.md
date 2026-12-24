@@ -39,7 +39,7 @@ Honest answer: **memory is the smallest gain today; maintenance and growth are t
 
 | Question | Amiga 1985 | Today (Neo on x86_64/ARM) |
 |---|---|---|
-| Saves RAM? | Hugely: 512 KB, one copy of `intuition.library` for all | **Yes, moderately.** Only code (read-only pages) is shared. If 20 programs each carry 2-4 MB of the same Neo Kit, sharing saves 40-80 MB. On 8 GB that is 1 %; on a 4 GB Raspberry Pi 5 and Lite targets it still matters |
+| Saves RAM? | Hugely: 512 KB, one copy of `intuition.library` for all | **Yes, moderately.** Only code (read-only pages) is shared. If 20 programs each carry 2-4 MB of the same Neo Kit, sharing saves 40-80 MB. On 8 GB that is 1 %; on a 4 GB Raspberry Pi 5 and other NBPOS targets it still matters |
 | Saves disk and ISO? | Yes | **Yes**, and a smaller `neo-update.tar` |
 | A fix reaches everything? | Yes | **Yes, and this matters most** for the *update in place* rule: a fix in `neo-ui.library` reaches every program without rebuilding them |
 | Easier development? | Yes (ROM Kernel Manuals) | **Yes**, if the API is stable and versioned (`OpenLibrary(name, version)`) with a C ABI layer: Rust, C, Zig and Neo BASIC call the same thing |

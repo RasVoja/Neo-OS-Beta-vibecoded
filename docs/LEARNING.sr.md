@@ -1,6 +1,6 @@
 # Učenje sa Neom: obrazovne funkcije i kako ih prikazujemo
 
-[English](LEARNING.md) · **Srpski** · Plan, 12. decembar 2026 · **[lite]**
+[English](LEARNING.md) · **Srpski** · Plan, 12. decembar 2026 · **[1.0]**
 
 Vlasnik je tražio (12. decembar 2026) plan za promociju obrazovnih funkcija u README-u, dokumentaciji, planu promocije i videima, i kako se u to uklapaju naš chat, zajednički rad, deljenje fajlova i DreamCatcher. Ova strana skuplja ono što već postoji na drugim stranama; njeni koraci u roadmapu su 754 do 756 (vlasnik, 13. decembar 2026: *„obavezno uneti korake u roadmap”*). Funkcije koje još nisu kodirane uvek se prikazuju kao *Plan, još nije kodirano*.
 
@@ -44,6 +44,7 @@ Oni su **„zajednička” polovina** učenja: pomoć i tutorijali uče jednu os
 | **Plan promocije** (dokument plana projekta) | Red za *obrazovanje* u svakoj fazi: devlog objave sa prvim uputstvom i obilaskom (1.0), nastavnici i grupe za informatiku na lansiranju 1.0, škole i paket kurseva u 1.1, tutorijali u 1.2; ništa se ne objavljuje bez vlasnikovog odobrenja | uz sledeće osvežavanje plana |
 | **Video** *Uči sa Neom* (SR, EN, oko 0:50) | Vidi scenario ispod | prva verzija januar 2027 (korak 756), pa osvežavanje svakog meseca (korak 754) |
 | **HTML demo** `neo-learn.html` / `neo-ucenje.html` | Pomoć sa *Pokaži mi*, strana uputstva, DreamCatcher tabla na dva računara, Razgovor deli zadatak, oznaka *Plan, još nije kodirano* gde treba | uz video |
+| **Lako na vrhu, snaga ispod** (pravilo vlasnika, 23. decembar 2026) | Svaka lekcija i svaki video prvo pokazuje jednostavan put i završava se kratkim delom *Ispod haube* (isti zadatak iz Neo DOS-a ili Neo BASIC-a); parola *Lako na vrhu, snaga ispod* ide uz red za obrazovanje u svakoj fazi plana: lako za učenike i roditelje, snaga za nastavnike i grupe za informatiku. Koraci 1211 do 1217 u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md#verzije-10-i-11-lako-na-vrhu-snaga-ispod-koraci-1211-do-1217), pomoć u [HELP.sr.md](HELP.sr.md#lako-na-vrhu-snaga-ispod) | od sada, u svakom tutorijalu i videu |
 
 ### Scenario videa: *Uči sa Neom* (oko 0:50)
 

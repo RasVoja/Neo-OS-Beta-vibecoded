@@ -1,6 +1,6 @@
 # Komplet teme: skinovi, vizuelizacije i ceo sistem u svakoj temi
 
-*U planu od 2. decembra 2026. Sve ovde je **[lite]**. English: [THEME-KIT.md](THEME-KIT.md).*
+*U planu od 2. decembra 2026. Sve ovde je **[1.0]**. English: [THEME-KIT.md](THEME-KIT.md).*
 
 **Zašto** (Vojin, 2. decembar 2026): „Skinovi su odlična ideja. Primeni na sve teme, kao i sve date ideje za prilagođavanje OS-a temi (vizuelizacije i sl.)” Zato skinovi programa i jedna vizuelizacija iz [RETROFUTURE.sr.md](RETROFUTURE.sr.md) (odeljak 5, korak 1042) postaju deo **svake** teme, zajedno sa svim ostalim načinima na koje tema može da obuče sistem.
 

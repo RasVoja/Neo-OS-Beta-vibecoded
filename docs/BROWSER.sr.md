@@ -124,3 +124,17 @@ Opcioni režim po kartici (Prikaz › *Retro prikaz*, Neo DOS `PUTNIK RETRO <adr
 ### Kod (17. decembar 2026, prvi deo koraka 876)
 
 Neo DOS `PUTNIK` (EN `VOYAGER`) i Pomoć › *O Putniku (Voyager)*: platinasta kugla (kugla na kvadrate, osvetljena odozgo levo, šesnaest okreta; `PUTNIK BALL` pokazuje četiri) i *O Putniku* sa poreklom imena, *U spomen na Olivera Wagnera. Hvala Davidu Gerberu.* i dva linka ka izvornom kodu, samo kao izvor ideja. Kugla na traci alata dok se strana učitava stiže sa samim pregledačem (koraci 251 do 257, 700 do 707). `user/neodos/src/voyager.rs`.
+
+## 7. Uvoz iz drugih pregledača (koraci 1114 do 1117, 23. decembar 2026)
+
+| Odakle | Šta ulazi | Korak | Verzija |
+| --- | --- | --- | --- |
+| Bilo koji pregledač (fajl za izvoz) | obeleživači iz HTML-a, lozinke iz CSV-a u Keyring | 1114 | 1.0 |
+| Firefox | obeleživači, istorija; lozinke uz glavnu lozinku | 1115 | 1.0 |
+| Chrome, Vivaldi, Edge, Brave | obeleživači, istorija, Brzo biranje; lozinke kroz CSV (Windows ih zaključava) | 1115 | 1.0 |
+| Safari | obeleživači, istorija, Lista za čitanje; lozinke kroz CSV | 1116 | 1.1 |
+| IBrowse, Amiga Voyager, AWeb, MorphOS Wayfarer, Odyssey, OWB | obeleživači (hotlist), istorija gde postoji | 1117 | 1.1 |
+
+Gde: Putnik › Datoteka › *Uvezi…*; Neo DOS `PUTNIK UVEZI` (EN `BROWSER IMPORT`); isto u Neo BASIC-u. Sve ostaje na računaru; uvoz pokaže šta ulazi pre nego što počne. Stara kodiranja (Latin-2, Windows-1250 i 1251, ISO 8859-1) postaju UTF-8, pa srpska imena na ćirilici i latinici ostaju ispravna.
+
+Inspirisano: Netscape fajl obeleživača (Netscape, 1995), Firefox Import Data (Mozilla, 2004), Windows Easy Transfer (Microsoft, 2007), Apple Migration Assistant (2003), IBrowse (Amiga, 1997).

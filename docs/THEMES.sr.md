@@ -2,7 +2,7 @@
 
 [English](THEMES.md) · **Srpski** · Plan, 29. novembar 2026.
 
-Svaki izgled NBPOS-a je **jedan fajl teme** (JSON) koji odjednom postavlja boje, fontove, oblike gedžeta, razmake i zvukove za svaki Neo program, a koliko dozvole i za programe iz Linux kutije ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), K7, korak 224). Tema je fajl koji možeš da podeliš. Sve je **[lite]**: samo softver, na običnim x86_64 i ARM računarima.
+Svaki izgled NBPOS-a je **jedan fajl teme** (JSON) koji odjednom postavlja boje, fontove, oblike gedžeta, razmake i zvukove za svaki Neo program, a koliko dozvole i za programe iz Linux kutije ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), K7, korak 224). Tema je fajl koji možeš da podeliš. Sve je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima.
 
 ## Teme
 
@@ -18,7 +18,7 @@ Svaki izgled NBPOS-a je **jedan fajl teme** (JSON) koji odjednom postavlja boje,
 | **Workbench Look** (novo, sa AROS varijantom) | Klasičan Amiga sto: sivo i plavo, ravne zakošene ivice, font nalik Topaz-u, pozadina sa šarom | AmigaOS Workbench 3.1 (Commodore, 1994); AROS (otvoren kod, od 1995) | Ova strana |
 | **AmigaOS 4 Look** (novo, Reaction) | Savremeni Workbench: 24-bitne ikone, providni prozori, Reaction gedžeti, dok | AmigaOS 4.1 (Hyperion, 2008) | Ova strana |
 | **Zlatni ormarić** (novo) | Crno-zlatni arkadni ormarić, ikone savršene do piksela, krupniji elementi za gejmped | Neo Geo MVS i AES (SNK, 1990) | Ova strana |
-| **GEOS Look** (novo, „retro lite”) | Mali prozori, crno-belo ili četiri boje, šare za popunu, najlakši izgled | GEOS (Berkeley Softworks, Commodore 64, 1986) | Ova strana |
+| **GEOS Look** (novo, „retro lako”) | Mali prozori, crno-belo ili četiri boje, šare za popunu, najlakši izgled | GEOS (Berkeley Softworks, Commodore 64, 1986) | Ova strana |
 | **Spectrum Look** (novo) | Crni ekran, 15 Spectrum boja, atributske ćelije 8 x 8, okvir ekrana kao ram, BRIGHT za naglasak, Next režim | ZX Spectrum 128 (Sinclair Research, 1985/1986); ZX Spectrum Next (2017 do 2020) | Ova strana |
 | **Siva kancelarija** (novo, po Windows NT 4.0 i 2000) | Sive 3D zakošene ivice, kompaktan prozor, plava naslovna traka, klasičan meni u jednoj koloni u stilu Start menija; bez sjaja | Windows NT 4.0 (Microsoft, 1996); Windows 2000 (Microsoft, 2000) | Ova strana |
 | **Staklo** (novo, po Windows Vista i 7) | Naslovne trake od mat stakla (izborno), zaobljeni uglovi, dubina i meke senke, pregled prozora na Traci | Windows Vista Aero (Microsoft, 2007); Windows 7 (Microsoft, 2009) | Ova strana |
@@ -81,12 +81,12 @@ Ovo ulazi u programe i delove koje NBPOS već ima; bez novog programa.
 | --- | --- | --- | --- |
 | S1 | **Pločice (vidžeti) kao zasebni zadaci** | Svaka pločica na stolu (Sat, Merač, Kalkulator, Vreme) je mali zaseban zadatak, u svom sandboksu, koji sa stolom razgovara samo porukama („nacrtaj ovo”, „korisnik je kliknuo ovde”). Pločica koja se zaglavi ili padne pokreće se ponovo sama; sto je nikad ne čeka. Domar prikazuje pločice kao zadatke | SymbOS: programi i upravnik radne površine su odvojeni procesi koji razgovaraju porukama (Prodatron, 2006, detalje treba proveriti); i Exec poruke u AmigaOS-u (1985) |
 | S2 | **Prozor opisan kao podaci** | Neo Kit program može stolu da preda opis svog prozora (kontrole, njihova mesta, tekstove) umesto da crta svaki piksel; sto ga crta u trenutnoj temi i vraća događaje kao poruke. Mali programi, prozori Neo BASIC-a i pločice ostaju sićušni, a svaka tema (ICE Look, SymbOS Look, Prvi Sto) važi za njih besplatno | SymbOS zapisi prozora i kontrola koje crta upravnik radne površine (2006, detalje treba proveriti); MUI (Amiga, 1993) |
-| S3 | **Jedan interfejs za crtanje na bilo kom ekranu** | neo-gfx zadržava jedan mali interfejs za crtanje (pravougaonici, linije, tekst, slike) koji ne zavisi od grafičkog hardvera: isti sto na VGA, GOP, ramfb na ARM-u i GPU kompozitoru. Lite sto već tako radi na x86_64 i AArch64; sada je pravilo zapisano | SymbOS: isti sto na Amstrad CPC-u, MSX-u, PCW-u i Enterprise-u kroz jedan sloj za ekran (detalje treba proveriti) |
+| S3 | **Jedan interfejs za crtanje na bilo kom ekranu** | neo-gfx zadržava jedan mali interfejs za crtanje (pravougaonici, linije, tekst, slike) koji ne zavisi od grafičkog hardvera: isti sto na VGA, GOP, ramfb na ARM-u i GPU kompozitoru. NBPOS sto već tako radi na x86_64 i AArch64; sada je pravilo zapisano | SymbOS: isti sto na Amstrad CPC-u, MSX-u, PCW-u i Enterprise-u kroz jedan sloj za ekran (detalje treba proveriti) |
 | S4 | **Malo je prednost** | Budžet memorije i brzine za sam sto: osnovni sto sa Dijanom, Trakom i tri pločice mora da se pokrene i ostane gladak na Raspberry Pi 5 sa 2 GB; Domar pokazuje koliko troši sam sto | SymbOS koji pokreće ceo višezadaćni sto u 128 KB (Amstrad CPC 6128, 2006) |
 
 ## Još šest izgleda: Ambient, Workbench, AmigaOS 4, Zlatni ormarić, GEOS i Spectrum (dodato 29. novembra 2026)
 
-**Zašto** (Vojin, 29. novembar 2026): još izgleda iz sistema od kojih NBPOS uči, i „neka advanced Spectrum tema a la ZX128 SpectrumNEXT”. Svaki izgled je **jedan fajl teme** nad istim Neo Kit-om ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), K7): programi se ne menjaju, menja se samo crtež. Sva grafika, ikone, fontovi i zvuci nacrtani su za Neo u duhu originala; nijedna originalna grafika, ROM font ni logo nije kopiran. Sve je **[lite]**.
+**Zašto** (Vojin, 29. novembar 2026): još izgleda iz sistema od kojih NBPOS uči, i „neka advanced Spectrum tema a la ZX128 SpectrumNEXT”. Svaki izgled je **jedan fajl teme** nad istim Neo Kit-om ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), K7): programi se ne menjaju, menja se samo crtež. Sva grafika, ikone, fontovi i zvuci nacrtani su za Neo u duhu originala; nijedna originalna grafika, ROM font ni logo nije kopiran. Sve je **[1.0]**.
 
 Arkadni izgled se zove **Zlatni ormarić**, a ne „Neo Geo Look”: ime pripada SNK-u, a pored sistemskog „Neo” bi zbunjivalo. Zasluga ispod kaže odakle dolazi.
 
@@ -137,7 +137,7 @@ Sto arkadnog ormarića u crnoj i zlatnoj, dovoljno krupan za gejmped.
 | G4 | **Debeo font za naslove i liste za izbor igre** | Krupan debeo piksel font za naslove; liste sa pločicama omota, kao na ekranu za izbor igre | Izbor igre na Neo Geo MVS-u (SNK, 1990) |
 | G5 | **Zvuk novčića** | Kratak zvuk ubačenog novčića kad se program pokrene i klik izbora, Neo-ovi; zadržava ih nivo Mirno | Arkadni ormarići (1980-e i 1990-e) |
 
-### GEOS Look („retro lite”)
+### GEOS Look („retro lako”)
 
 Najlakši izgled: mali prozori, crno-belo ili četiri boje, šare.
 
@@ -174,7 +174,7 @@ Ista pravila kao za ICE Look: programi rade isto, podešavanja pristupačnosti (
 
 ## Još devet izgleda: Windows, Linux i Atari TOS (dodato 29. novembra 2026)
 
-**Zašto** (Vojin, 29. novembar 2026): „tema za hc Windows korisnike: WinNT/2000, Windows Vista ili neki element sedmice; Win 3.x do ME su manje lepi, ali razmotriti. Mislim da je default look lep za Linux korisnike, ali razmisliti o MATE, Zorin i Deepin temama i GUI elementima.” Uz njih idu Atari TOS i FreeMiNT izgledi i DTP izgled u duhu Calamus-a. Svaki izgled je **jedan fajl teme** nad istim Neo Kit-om ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), K7); programi se ne menjaju. Sav crtež, ikone, fontovi i zvuci su nacrtani za Neo u duhu originala; nijedan originalni crtež, font, zvuk ili logo se ne kopira. Sve ovde je **[lite]**.
+**Zašto** (Vojin, 29. novembar 2026): „tema za hc Windows korisnike: WinNT/2000, Windows Vista ili neki element sedmice; Win 3.x do ME su manje lepi, ali razmotriti. Mislim da je default look lep za Linux korisnike, ali razmisliti o MATE, Zorin i Deepin temama i GUI elementima.” Uz njih idu Atari TOS i FreeMiNT izgledi i DTP izgled u duhu Calamus-a. Svaki izgled je **jedan fajl teme** nad istim Neo Kit-om ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), K7); programi se ne menjaju. Sav crtež, ikone, fontovi i zvuci su nacrtani za Neo u duhu originala; nijedan originalni crtež, font, zvuk ili logo se ne kopira. Sve ovde je **[1.0]**.
 
 **Imena:** Windows izgledi dobijaju Neo imena (*Siva kancelarija*, *Staklo*, *Retro prozor*), jer su Windows, Luna i Aero Microsoft-ova imena i nagoveštavala bi Microsoft softver; isto važi za *Čisto sivo*, *Meki dok*, *Inje* i *Štamparski sto*. Zasluge kažu odakle je svaki. **Ispravka:** Luna je bio izgled Windows XP-a (2001); Windows NT 4.0 i 2000 su koristili klasičan sivi izgled, pa ga *Siva kancelarija* prati, ravno i bez sjaja.
 
@@ -292,7 +292,7 @@ Ista pravila kao za ostale teme: programi rade isto, podešavanja pristupačnost
 
 ## Tri konzolna izgleda: Lila kontroler, Turbo crna i Noćna mačka (dodato 29. novembra 2026)
 
-**Zašto** (Vojin, 29. novembar 2026): „Ima li smisla da radimo NeoGeo, Atari Jaguar, SEGA Master System-Genesis, SNES teme. Playstation dirao ne bih jer je živ, kao i veoma zaštitnička kompanija.” Neo Geo već ima svoj izgled, **Zlatni ormarić** (G1 do G5 gore, korak 306). Ovde slede još tri. Svaki je **jedan fajl teme** nad istim Neo Kit-om ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), K7); programi se ne menjaju. Sve ovde je **[lite]**.
+**Zašto** (Vojin, 29. novembar 2026): „Ima li smisla da radimo NeoGeo, Atari Jaguar, SEGA Master System-Genesis, SNES teme. Playstation dirao ne bih jer je živ, kao i veoma zaštitnička kompanija.” Neo Geo već ima svoj izgled, **Zlatni ormarić** (G1 do G5 gore, korak 306). Ovde slede još tri. Svaki je **jedan fajl teme** nad istim Neo Kit-om ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), K7); programi se ne menjaju. Sve ovde je **[1.0]**.
 
 Sva tri prate pravilo **Poštovanje konzolnih brendova** ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md)): uzimamo samo paletu, raspored i osećaj, svakom izgledu dajemo Neo ime i ne koristimo logotipe, fontove, zvuke ni zaštićena imena proizvođača konzola. Imena konzola stoje samo u zaslugama „Inspirisano”. **PlayStation izgled se ne pravi** (Vojin, 29. novembar 2026): brend je živ, a vlasnik ga strogo štiti.
 
@@ -340,7 +340,7 @@ Ista pravila kao za ostale teme: programi rade isto, podešavanja pristupačnost
 
 ## Retrofutura: Mesingana radionica i Anarho (dodato 30. novembra 2026)
 
-Dva opciona izgleda nad istim fajlom teme (K7), oba **[lite]** i nikad podrazumevana; detalji, zasluge i granice u [RETROFUTURE.sr.md](RETROFUTURE.sr.md). Mali pregled: [retrofutura-izgledi.svg](img/retrofutura-izgledi.svg).
+Dva opciona izgleda nad istim fajlom teme (K7), oba **[1.0]** i nikad podrazumevana; detalji, zasluge i granice u [RETROFUTURE.sr.md](RETROFUTURE.sr.md). Mali pregled: [retrofutura-izgledi.svg](img/retrofutura-izgledi.svg).
 
 - **Mesingana radionica** (B1 do B8, steampunk): mesing, bakar, orah i zeleno staklo, dugmad-ventili i zupčanici, traka napretka kao manometar, pokazivač-zupčanik, Merač sa manometrima i Sat kao džepni sat, mesingani Vremeplov, efekti pare i opruge. Inspirisano: steampunk (K. W. Jeter, 1987), ilustracije Žila Verna (od 1860-ih), Bebidževa Mašina razlike (1822).
 - **Anarho** (X1 do X8, crveno-crni sajberpank): crna i signalno crvena, šablon-pismo, traka napretka kao signalna linija, kratak „glitch” i linije skeniranja (uz *Manje treptanja*), pozadine-zinovi. Inspirisano: crveno-crna zastava anarhosindikalizma (Španija, 1930-e), pank zinovi (od 1970-ih), sajberpank (*Neuromanser*, William Gibson, 1984).
@@ -349,7 +349,7 @@ Dva opciona izgleda nad istim fajlom teme (K7), oba **[lite]** i nikad podrazume
 
 ## Osternostalgie: istočnoevropski izgled svemirskog doba (dodato 30. novembra 2026)
 
-Jedan neobavezan izgled, **[lite]**, nikad podrazumevan, nizak prioritet; detalji, pravila tona i zasluge u [OSTERNOSTALGIE.sr.md](OSTERNOSTALGIE.sr.md). Mali pregled: [osternostalgie-sr.svg](img/osternostalgie-sr.svg).
+Jedan neobavezan izgled, **[1.0]**, nikad podrazumevan, nizak prioritet; detalji, pravila tona i zasluge u [OSTERNOSTALGIE.sr.md](OSTERNOSTALGIE.sr.md). Mali pregled: [osternostalgie-sr.svg](img/osternostalgie-sr.svg).
 
 - **Osternostalgie** (K1 do K11): plakatno crvena, krem papir, kosmički teget i bež kućišta; prozori kao plastična kućišta sa gedžetima lampicama i dugmadima kao membranskim tasterima; pozadine bojicama u stilu dečjeg svemirskog plakata sa redovima kao *Ka zvezdama!*; Neo DOS u KC režimu (plavi ekran, odzivnik `%`, 40 kolona); traka napretka *petogodišnjeg plana* (*Plan prebačen!*); Sputnjik na Satu uz bip bip bip; čuvari ekrana Planetarijum i Laserski šou; Gramofon kao kasetofon; **Drug Robi**, limeni robot koji kaže *„Da, druže!”*; Dijana kosmonautkinja; kartica *Vrhunac 1989* u About.
 - **Ton:** retro izgled o inženjerstvu, optici i optimizmu svemirskog doba; ne hvali i ne osuđuje nijednu državu. Bez grbova, zastava, srpa i čekića, partijskih parola ili vođa; Robotron i Carl Zeiss samo u zaslugama. Jugoslavija nije bila u Istočnom bloku, pa Galaksija, Jugo i samoupravljanje idu u kasniju sopstvenu temu, *Jugonostalgija*.
@@ -357,7 +357,7 @@ Jedan neobavezan izgled, **[lite]**, nikad podrazumevan, nizak prioritet; detalj
 
 ## Jugonostalgija: jugoslovenski računari i svakodnevica (dodato 3. decembra 2026)
 
-Jedan neobavezan izgled, **[lite]**, nikad podrazumevan, nizak prioritet; detalji, pravila tona i zasluge u [YUGONOSTALGIA.sr.md](YUGONOSTALGIA.sr.md). Mali pregled: [jugonostalgija.svg](img/jugonostalgija.svg). Odvojeno od Osternostalgie, jer je Jugoslavija bila nesvrstana, a ne u Istočnom bloku.
+Jedan neobavezan izgled, **[1.0]**, nikad podrazumevan, nizak prioritet; detalji, pravila tona i zasluge u [YUGONOSTALGIA.sr.md](YUGONOSTALGIA.sr.md). Mali pregled: [jugonostalgija.svg](img/jugonostalgija.svg). Odvojeno od Osternostalgie, jer je Jugoslavija bila nesvrstana, a ne u Istočnom bloku.
 
 - **Jugonostalgija** (J1 do J11): narandžasta malog auta, senf, maslinasta, krem i furnir oraha; prozori kao radio i TV aparati 1980-ih sa klavirskim prekidačima; Neo DOS u režimu Galaksija (`READY`, uz palete Orao, Pecom i TIM-011); pokazivač zauzetosti *gurni da upali*; samoupravna traka napretka (*Radnički savet: usvojeno*); štafeta pri kopiranju; TV kontrolna slika i *Kraj programa. Laku noć.*; skin Gramofona sa etiketom ploče iz 1980-ih; **nesvrstani prozor** koji se smešta u sredinu; Dijana na Jadranu; svi jezici bivše Jugoslavije napred, latinica i ćirilica.
 - **Ton:** topla uspomena, ne politička poruka; bez zastava, grbova i petokrake, bez portreta, bez ratova 1990-ih, ista toplina za svaku republiku; imena brendova samo u zaslugama.
@@ -390,6 +390,24 @@ Kodirano 3. decembra 2026 (koraci 382 do 384): tri pozadine, Roots ikone u Neo m
 ## Ја волим Србију, ćirilični izgled (dodato 3. decembra 2026)
 
 Šaljiv narodski izgled u kome je sve na srpskoj ćirilici: Čika Bre u gunju i šajkači na Traci, prase koje se okreće na ražnju kao traka napretka (ili jagnje, ili gibanica i proja), Dijana u jeleku i opancima, tri pozadine (Šumadija, Ručak u dvorištu, Vašar) i šaljivi rečnik `РЕЧНИК`. Nikad podrazumevan; jedan klik vraća vaš jezik. Čeka korak 374 (srpski ćirilični font). Ceo plan: [SRBIJA-THEME.sr.md](SRBIJA-THEME.sr.md). Inspired by: Srbovanje i Vukajlija (samo ideje), Vukov *Srpski rječnik* (1818). Koraci kodiranja 590 do 597, oko 4 čovek-meseca.
+
+## Devet novih izgleda i tvoj pokazivač (23. decembar 2026, koraci 304 do 309, 285, 316, 267, 370, 371)
+
+| Izgled | Reč za SETENV | Šta vidiš | Inspirisano |
+| --- | --- | --- | --- |
+| Ambient | ambient | MorphOS sivo-plavo, meki naslovi | MorphOS Ambient (2004) |
+| AmigaOS 4 | os4 | plavi naslovi sa prelivom | AmigaOS 4.1 (2008) |
+| Workbench | workbench | sivo-plavo i narandžasto, tkani sto, četvrtasti prozori | AmigaOS 3.1 (1994) |
+| AROS | aros | AROS sivo i plavo | AROS Wanderer (2000-te) |
+| Zlatni ormar | gold | crno i zlatno | Neo Geo MVS ormari (1990) |
+| GEOS | geos | sto sa tačkicama, naslovi sa linijama, crno-belo | GEOS (Berkeley Softworks, 1986) |
+| Spectrum | spectrum | cijan okvir, četiri pruge na naslovima, `CLASH` | ZX Spectrum i Spectrum 128 (1982, 1986) |
+| SymbOS | symbos | plavi naslovi kao Windows, na CPC-u | SymbOS (Amstrad CPC, 2006) |
+| Sivi Office 2000 | office2000 | sivo sa plavim naslovima u prelivu | Windows 2000 (2000) |
+
+- Lako na vrhu: Prikaz › *Izaberi izgled…* pokazuje svih 17 izgleda u dve kolone, svaki sa malom živom slikom; Win+L ide kroz njih.
+- Snaga ispod: `SETENV SAVE look <reč>`, `LOOKMENU <n>`, `CLASH`, `ICE STIPPLE ON|OFF`, `POINTER THEME ON|OFF`, `POINTER SHOW|SET|SAVE|RESET`.
+- Pokazivač nosi boje svakog izgleda (korak 370), a možeš ga nacrtati sam u Prikaz › *Uređivač pokazivača* (korak 371, Inspirisano: Workbench uređivač pokazivača, Amiga, 1985).
 
 ## Demo i video
 

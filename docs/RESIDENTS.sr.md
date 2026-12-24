@@ -37,6 +37,19 @@ Vlasnik je izabrao **sva tri** predloga, uz izbor u meniju. Koraci 620 do 624 u 
 
 Inspirisano sa: Clippy (Office 97, 1997), Neko (Mac, 1989), Tamagotchi (1996); BonziBuddy (Windows, 1999) je ono što izbegavamo: bez reklama, bez podataka.
 
+## Tvoj sopstveni stanar: tvoj pas sa fotografija ili veb kamere (23. decembar 2026)
+
+Vlasnik je tražio više prilagođavanja: ubaci svog psa (ili mačku, ili igračku) kao stanara, sa fotografija ili iz jednog snimka veb kamere, sa imenom po želji. Koraci **1218 do 1221** u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), verzija 1.1, oko 6,25 č-m, još nije kodirano.
+
+| Korak | Šta | Krajnji korisnik | Napredni korisnik |
+| --- | --- | --- | --- |
+| 1218 | Od 1 do 7 fotografija: oflajn isecanje, set poza za sedam stanja, ime, zvuci | Prevuče nekoliko fotografija i dobije psa | Uređuje isecanje, poze i fajl pravila u `ENVARC:residents/<ime>/` |
+| 1219 | Iz jednog snimka veb kamere: ekran za pristanak, provera svetla, kratak niz kadrova, kamera se sama gasi | Okrene kameru i kaže „da” | Broj kadrova, tajmer, ručni izbor kadrova |
+| 1220 | Ime sa srpskim padežima, glas, koliko često priča, poruke koje se menjaju (SR i EN) | Da ime i izabere koliko često priča | Svaki red poruke, visina glasa, sopstveni lavež, `RESIDENT SAY` |
+| 1221 | Stanar po profilu; deljenje samo uz „da” drugog profila; roditeljsko zaključavanje u Dečjoj sobi | Svaki član porodice ima svog | Deljenje, zaključavanje, podešavanje komandom |
+
+**Pravila.** Stanar po želji menja samo pomoćnika na stolu; **Dijana ostaje logo** (glava na Traci, O programu, ekran za pokretanje, README, promocija), a korak 624 ne važi za stanare po želji. Fotografije i snimci sa veb kamere nikad ne napuštaju računar, isecanje radi oflajn, a izvorne slike se brišu kad se korak završi, osim ako osoba štiklira *Zadrži fotografije*. Stanar po želji napušta računar samo kad ga osoba izveze. Osoba nađena u kadru veb kamere iseca se posle pitanja; Mozak ne uči iz ovih slika.
+
 ## Mesto za gosta u izgledu Korenje
 
 Korak 384 je napravio prazno mesto za gosta pored gramofona na pločici Gramofon, gde gost stanar može da pleše dok ploča svira. Od 10. decembra 2026. zove se `resident.guest = "roots-guest"` i ostaje prazno dok ne nacrtamo našeg drugog stanara.

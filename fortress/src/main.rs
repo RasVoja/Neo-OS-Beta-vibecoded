@@ -1,6 +1,6 @@
 //! Fortress, the Neo Boing Platinum OS microkernel. Bootstrap stage.
 //!
-//! Neo Boing Platinum OS Lite is built in small steps (see docs/PROGRESS.md). On x86_64 the
+//! Neo Boing Platinum OS is built in small steps (see docs/PROGRESS.md). On x86_64 the
 //! kernel runs a scheduler and isolated user programs (start_x86_64.rs); the
 //! AArch64 port is younger and follows step by step (start_aarch64.rs).
 
@@ -107,7 +107,7 @@ pub const COMMIT: &str = env!("NBPOS_COMMIT");
 /// What VER shows about the system: the release and the kernel.
 pub fn version_text() -> alloc::string::String {
     alloc::format!(
-        "Neo Boing Platinum OS Lite {} (test build {}, {}, {})\nKernel: Fortress {}\n",
+        "Neo Boing Platinum OS {} (test build {}, {}, {})\nKernel: Fortress {}\n",
         RELEASE,
         BUILD_DATE,
         COMMIT,
@@ -266,8 +266,8 @@ fn heap_test() -> bool {
     }
 
     let mut s = String::from("Neo");
-    s.push_str(" Lite");
-    ok &= s == "Neo Lite";
+    s.push_str(" Boing");
+    ok &= s == "Neo Boing";
     drop(s);
 
     // Everything the test took was given back, and merged again: the free
@@ -443,10 +443,14 @@ fn run_shell() {
     kprintln!("Restart keys: Shift+Alt+Alt or Ctrl+Alt+Del (soft), left Shift + right Shift + Esc (hard).");
     // Neo DOS may look ports up by name, so the programs it starts can
     // find the display service and open windows.
+    // Said just before Neo DOS starts: once it runs, its banner and prompt
+    // go out on another processor, and a kernel line printed after the
+    // start can land in the middle of the prompt (the USB typing test then
+    // finds the typed text on its own line).
+    #[cfg(target_arch = "x86_64")]
+    start_x86_64::boot_time("the desk and Neo DOS start");
     match process::spawn_elf("neodos", file, caps, true) {
         Ok(id) => {
-            #[cfg(target_arch = "x86_64")]
-            start_x86_64::boot_time("the desk and Neo DOS start");
             let code = process::wait(id);
             kprintln!(
                 "Neo DOS ended (code {}), {} input interrupts.",

@@ -1,6 +1,6 @@
 # Intelligent Crunch: sistemska i korisnička kompresija
 
-[English](CRUNCH.md) · **Srpski** · Plan, 3. decembar 2026. Sve na ovoj strani je **[lite]**. Vlasnik je odobrio korake 508, 509 i 1054 do 1058 3. decembra 2026; kod još nije pisan.
+[English](CRUNCH.md) · **Srpski** · Plan, 3. decembar 2026. Sve na ovoj strani je **[1.0]**. Vlasnik je odobrio korake 508, 509 i 1054 do 1058 3. decembra 2026; kod još nije pisan.
 
 Inspired by: V.42bis (ITU-T, modemi, 1989); Stacker (Stac Electronics, MS-DOS, 1990) i DoubleSpace (Microsoft, MS-DOS 6.0, 1993); zstd u Btrfs-u (Linux 4.14, 2017); CompactOS i `compact /exe:lzx` (Windows 10, 2015); 7-Zip BCJ2 filter (Igor Pavlov, 2001+); JPEG XL lossless JPEG transcoding (2021); Turbo Imploder i PowerPacker (Amiga, kraj 80-ih, dekranč sa trepćućim bojama); XPK biblioteke (Amiga, rane 90-e, sistemski modularni kompresori); Shrinkler (Amiga demoscena, 2014). Postojeće Neo pravilo (2026-11-04): **bez crunchovanja pojedinačnih EXE fajlova** u sistemu, jer to kvari deljenu memoriju i potpis.
 

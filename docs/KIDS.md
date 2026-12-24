@@ -1,8 +1,8 @@
-# Neo Boing Platinum OS Lite for children
+# Neo Boing Platinum OS for children
 
 **English** · [Srpski](KIDS.sr.md) · Plan, 27 November 2026
 
-A version of Lite with a simplified interface and fewer functions, for children. It is **not a separate system**: it is the same Lite with the "Kids' room" profile as the default, a smaller set of programs and the adult features locked. The specification already has the pieces (Easy mode, Easy layout, Kids' room, large profile, "Delete without fear", Dijana's seven tasks); this page puts them together. The name is open ("Neo Kids" is only a working name).
+A profile of Neo Boing Platinum OS with a simplified interface and fewer functions, for children. It is **not a separate system**: it is the same system with the "Kids' room" profile as the default, a smaller set of programs and the adult features locked. The specification already has the pieces (Easy mode, Easy layout, Kids' room, large profile, "Delete without fear", Dijana's seven tasks); this page puts them together. The name is open ("Neo Kids" is only a working name).
 
 ## How it looks
 

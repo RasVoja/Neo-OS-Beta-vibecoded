@@ -68,7 +68,7 @@ extra="-smp 4"
 boot "neo.test"
 extra=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
-expect "Neo Boing Platinum OS Lite: Fortress"
+expect "Neo Boing Platinum OS: Fortress"
 expect "Release 0.1-dev, test build "
 # Four processors and the power registers, from the ACPI tables; all four
 # are started and share the jobs of the self-test (step 124).
@@ -114,7 +114,7 @@ expect "bin/hello-rust ("
 expect "Self-test: boot image ok (23 files"
 # Step 342: the system volume checked against its SHA-256 list.
 expect "^System volume: 22 files whole (SHA-256), read only."
-expect "runner: README says: Neo Boing Platinum OS Lite boot image"
+expect "runner: README says: Neo Boing Platinum OS boot image"
 expect "runner: bin/crash was stopped, as it should be"
 expect "Disk: virtio, [0-9]* sectors"
 expect "Self-test: disk ok (11 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, disk is read-only, writes refused, 0 frames leaked)"
@@ -173,8 +173,8 @@ expect "  BOOT:  *23 files"
 expect "  DH0:  *11 files"
 expect "  bin/neodos "
 expect "23 files on BOOT:"
-expect "Neo Boing Platinum OS Lite boot image"
-expect "Neo Boing Platinum OS Lite disk DH0:"
+expect "Neo Boing Platinum OS boot image"
+expect "Neo Boing Platinum OS disk DH0:"
 expect "DH0:> crash"
 expect "crash was stopped by the system; Neo DOS carries on"
 expect "nope: unknown command or program"
@@ -425,7 +425,7 @@ expect "^    In the LaserJet table: LaserJet 1020; duplex: by hand"
 expect "^    Takes: host-based (GDI): needs HP's firmware file"
 expect "^PRINT: 1 pages of the test page (A4, one side, 300 dpi, toner normal, 1 cop.) written to ram:t.pcl ([0-9]* bytes of PCL)."
 # Step 814: Serbian command names in both scripts, Serbian argument words.
-expect "^Neo Boing Platinum OS Lite boot image (x86_64)"
+expect "^Neo Boing Platinum OS boot image (x86_64)"
 expect "^  KOPIRAJ  *КОПИРАЈ  *COPY"
 expect "^  OBRIŠI  *ОБРИШИ  *DELETE"
 # Step 813: the bug report, written to RAM:, never sent.
@@ -506,7 +506,7 @@ expect "(BOOT: is read only, so this goes to DH0:t1.txt)"
 expect "^hi"
 expect "^Neo DOS 0.7 on Fortress"
 # VER (step 137): the release, build and kernel; $VER strings in programs.
-expect "^Neo Boing Platinum OS Lite 0.1-dev (test build [0-9-]*, [0-9a-f]*, x86_64)"
+expect "^Neo Boing Platinum OS 0.1-dev (test build [0-9-]*, [0-9a-f]*, x86_64)"
 expect "^Kernel: Fortress "
 # The fifth report (30.11.2026): the processor and the memory in VER and About.
 expect "^Machine: [0-9]* cores*, [0-9]* threads*, [0-9]*\.[0-9] GB RAM"
@@ -704,7 +704,7 @@ expect "^notes/hello.txt:1: Zdravo disk"
 expect "^r/b.txt:1: Zdravo svete"
 expect "^s/startup-sequence:1: echo Zdravo iz skripte"
 expect "^3 lines in 3 files on DH0:"
-expect "^README:1: Neo Boing Platinum OS Lite boot image"
+expect "^README:1: Neo Boing Platinum OS boot image"
 tar -tf "$rwdisk" >/dev/null 2>&1 || fail "tar cannot read the disk after RENAME"
 # HEAD and TAIL, on a file of four lines.
 input='echo uno > dh0:l.txt\recho dva >> dh0:l.txt\recho tri >> dh0:l.txt\recho cet >> dh0:l.txt\rhead dh0:l.txt 1\rtail dh0:l.txt 2\rdelete dh0:l.txt\rendcli\r'
@@ -1564,11 +1564,15 @@ expect "^  Hard reset (full PC reset through the BIOS)  (RESTART FULL, Shift+Shi
 expect "^  RAD: in memory (experiment)"
 expect "^  System sound: -  (SETENV SAVE zvuk on|off) \[Prefs\]"
 expect "^Tester's desk"
-expect "^  This ISO's test tasks: 22 (TESTER TASKS)"
-expect "^  1. \[-\] USB, then SOUND"
+# The count and the first task come from the ISO's own list, which
+# changes every round.
+tasks=$(grep -c '^[0-9]' system/tools/tester/tasks-en.txt)
+first=$(grep -m1 '^1 |' system/tools/tester/tasks-en.txt | cut -d'|' -f2 | sed 's/^ *//; s/ *$//' | cut -c1-12)
+expect "^  This ISO's test tasks: $tasks (TESTER TASKS)"
+expect "^  1. \[-\] $first"
 expect "^Task 2: Failed"
 expect "^Written to DH0:tester-results.md"
-expect "^| 1 | USB, then SOUND | .* | Passed |"
+expect "^| 1 | $first"
 
 # Step 146: sound. An HD Audio controller with QEMU's output codec; the
 # kernel finds the way out (pin, converter), SOUND shows it, SOUND TEST
@@ -1862,7 +1866,7 @@ expect "^LUX desk look: needs (LOOK/A)"
 input='basic for i=1 to 3: print i*i;" ";: next: print
 basic print len("Dijana"); " "; 7 mod 4: dos "echo iz basica"
 basic
-install groups lite
+install groups small
 install groups music,games
 endcli
 '
@@ -1875,7 +1879,7 @@ expect "^iz basica$"
 expect "^Neo BASIC (neo-basic.library): BASIC <file> runs a program"
 expect "^  \\[x\\] basics     Basics  *40 MB  Neo DOS, the desk"
 expect "^  \\[x\\] retro      Retro and Arcade  *350 MB"
-expect "^Choice: Lite, ~390 MB."
+expect "^Choice: Small, ~390 MB."
 expect "^  \\[x\\] music      Music  *700 MB  Gramophone, Wave, Production"
 expect "^Choice: My choice, ~1340 MB."
 # Step 866: WIZARD CATALOG writes a guide's texts as three catalogs,
@@ -2429,6 +2433,164 @@ expect "^Motion \"echo odobreno\": for 7, against 0. Approved!"
 expect "^odobreno"
 expect "^54365"
 expect "^Retro but future ready."
+
+# Steps 261 and 260: Neo BASIC's PRINT_USING, number formats, DAY$, the
+# INSTR operator, and a file through channel #1 (written, read back).
+fresh_disk
+input='basic print_using "#,###.##", 1234: print cdec$(123456,0,2); fexp$(12345,0,2)
+basic print "d:"; day$; " x"; "ana" instr "marijana"
+basic open_over #1,"ram:t": print #1,"zdravo": close: open_in #1,"ram:t": input #1,a$: print a$; flen(#1)
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC PRINT_USING, DAY\$, channels: exit status $status, expected 33"
+expect "^1,234.00$"
+expect "^1,234.561.23E+04$"
+expect "^d:[A-Z][a-z]*day x6$"
+expect "^zdravo7$"
+
+# Step 260: typed INPUT, FOP_IN, FTEST and CHANNELS.
+fresh_disk
+input='basic input "ime"; a$: print "zdravo "; a$
+Ana
+basic open_over #1,"ram:u": print #1,"a": close: c=fop_in("ram:u"): print "c"; c; ftest("ram:nema"): channels
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC INPUT, FOP_IN, CHANNELS: exit status $status, expected 33"
+expect "^zdravo Ana$"
+expect "^c1-10$"
+expect "^#1 in   ram:u  at 0 of 2$"
+
+# Step 258: WHILE/WEND, SELECT ON with clauses and IF ... ELSE in Neo BASIC.
+input='basic i=0: while i<3: i=i+1: print i;: wend: print "w": select on 2: = 1: print "s1": = 2: print "s2": end select
+basic if 0 then print 0 else print "inace"
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC WHILE, SELECT, ELSE: exit status $status, expected 33"
+expect "^123w$"
+expect "^s2$"
+expect "^inace$"
+
+# Step 258: procedures and a function 8 calls deep (recursion), in Neo DOS.
+input='basic print f(8): end: def fn f(n): select on n: = 1: return 1: = remainder: return n*f(n-1): end select: end def
+basic x=7: p 2: print "x";x: end: def proc p(x): local y: print "p";x: end def
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC procedures: exit status $status, expected 33"
+expect "^40320$"
+expect "^p2$"
+expect "^x7$"
+
+# Step 258 (B12): long names, Serbian letters too, capitals do not matter.
+input='basic brojač=3: površina_kuće=4: alpha=5: a=1: print "n"; BROJAČ*Površina_kuće; alpha; a
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC long names: exit status $status, expected 33"
+expect "^n1251$"
+
+# Step 258 (B9, B6): slicing with TO, on both sides of =, and FOR lists.
+input='basic g$="Beograd": print g$(1 TO 3); g$(5 TO): g$(1 TO 3)="Zemun-": print g$
+basic for i = 1 to 3, 10, 20 to 30 step 5: print i;: next: print
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC slicing, FOR lists: exit status $status, expected 33"
+expect "^Beorad$"
+expect "^Zemun-grad$"
+expect "^12310202530$"
+
+# Step 258 (B3, B13): a parameter by reference, DATA and READ (no % here:
+# printf would take it).
+input='basic n=4: d n: print "r"; n: end: def proc d(x): x=x*3: end def
+basic read a,b$: print "d"; a; b$: data 5, "ok"
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC by reference, DATA: exit status $status, expected 33"
+expect "^r12$"
+expect "^d5ok$"
+
+# Step 258 (B9, B4) and 260 (B22): arrays, END FOR and EXIT of a FOR, BPUT
+# and BGET.
+input='basic dim a(3): for i=0 to 3: a(i)=i*i: next: print "a"; a(3); a(2)
+basic for k=1 to 3: print k;: end for k: print "f"; k
+basic open_over #1,"ram:b": bput #1,78,"eo": close: open_in #1,"ram:b": bget #1,a,b$: print "b"; a; b$
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC arrays, END FOR, BGET: exit status $status, expected 33"
+expect "^a94$"
+expect "^123f4$"
+expect "^b78e$"
+
+# Step 259: HELP right after a BASIC error marks the statement and says
+# what went wrong; a WHEN ERROR block with ERNUM and CONTINUE.
+input='basic print 1/0
+help
+basic when error: print "w"; ernum: continue: end when: print 1/0: print "dalje"
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC HELP, WHEN ERROR: exit status $status, expected 33"
+expect "HELP tells more"
+expect "^  print 1/0$"
+expect "^  ^^^^^^^^^$"
+expect "^You divide by zero"
+expect "^w3$"
+expect "^dalje$"
+
+# Step 260: DATA_USE, COPY, WDIR, OPEN_DIR, FTYP, WDEL asking (answered y).
+input='basic data_use "ram:d": open_new #1,"a": print #1,"x": close: copy "a" to "b": wdir
+basic open_dir #2,"": input #2,a$: print "n"; a$; ftyp(#2): wdel "b"
+y
+basic print ftest("b"); ftest("a")
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC file care: exit status $status, expected 33"
+expect "^ram:d/a$"
+expect "^ram:d/b$"
+expect "^na255$"
+expect "Delete ram:d/b? (Yes, No, All, Quit)"
+expect "^-100$"
+
+# Step 258 (B10): short keywords work, BASIC LIST writes them out.
+input='basic open_new #1,"ram:p": print #1,"def proc a: loc b: end def": close
+basic list ram:p
+basic x=2: d x: print "x"; x: end: def proc d(v): v=v+1: end def
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC short keywords: exit status $status, expected 33"
+expect "^DEFine PROCedure a: LOCal b: END DEFine$"
+expect "^x3$"
+
+# Step 235: the start times each user-startup line; STARTUP LIST shows it.
+fresh_disk
+input='startup add echo hej\rendcli\r'
+boot "neo.shell"
+input='startup list\rendcli\r'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "STARTUP seconds: exit status $status, expected 33"
+expect "^hej"
+expect "^    1 echo hej (0\.[0-9][0-9] s)"
 
 # Step 845: BENCH APPS gives the speed profile for GIMP, Inkscape and
 # Kdenlive; QEMU's 512 MiB and one core make it Light, with Quick view.

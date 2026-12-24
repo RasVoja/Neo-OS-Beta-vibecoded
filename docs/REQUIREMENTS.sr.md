@@ -4,13 +4,13 @@
 
 > **Leti na svakoj klasi.**
 
-Neo Boing Platinum OS (NBPOS) Lite radi na običnim **x86_64** računarima i **ARM (AArch64)** pločama. Ne treba mu nikakav Neo hardver. Ova strana postavlja tri nivoa, **Minimum**, **Optimalno** i **Maksimum**, kaže šta svaki nivo daje i objašnjava kako sistem sam pronalazi svoj nivo i sam se podešava prema njemu.
+Neo Boing Platinum OS (NBPOS) radi na običnim **x86_64** računarima i **ARM (AArch64)** pločama. Ne treba mu nikakav Neo hardver. Ova strana postavlja tri nivoa, **Minimum**, **Optimalno** i **Maksimum**, kaže šta svaki nivo daje i objašnjava kako sistem sam pronalazi svoj nivo i sam se podešava prema njemu.
 
-**Stanje:** ovo su ciljevi za Lite 1.0, ne merenja. Današnji ISO crta sto na framebufferu boot loadera (UEFI GOP ili VBE), još nema drajver za grafičku karticu ni za zvuk ([STATUS.sr.md](STATUS.sr.md)). Stavke označene *(treba proveriti)* još nisu potvrđene.
+**Stanje:** ovo su ciljevi za 1.0, ne merenja. Današnji ISO crta sto na framebufferu boot loadera (UEFI GOP ili VBE), još nema drajver za grafičku karticu ni za zvuk ([STATUS.sr.md](STATUS.sr.md)). Stavke označene *(treba proveriti)* još nisu potvrđene.
 
 ## 1. Tri nivoa na x86_64
 
-Svi brojevi niže su **procene** za Lite 1.0, ne merenja.
+Svi brojevi niže su **procene** za 1.0, ne merenja.
 
 | | **Minimum** | **Optimalno** | **Maksimum** |
 | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ NBPOS koristi imena Sound Blaster kartica kao laku **meru onoga što čujete**, 
 
 **Prave stare kartice.** Izvorni drajveri za ISA Sound Blaster kartice (SB16, AWE32, AWE64) **nisu u planu** za sam sistem: odgovaraju samo veoma starim pločama. U Arkadi DOSBox i 86Box/PCem **emuliraju** SB16 i AWE32 za stare igre i demoe ([GAMES.sr.md](GAMES.sr.md)). PCI Live!/Audigy kartice možda će kasnije raditi preko drajvera Linux kutije (`snd-emu10k1`, *treba proveriti*).
 
-### Izvorni ASIO [lite] (dodato 2. decembra 2026)
+### Izvorni ASIO [1.0] (dodato 2. decembra 2026)
 
 NBPOS **izvorno govori ASIO**: ASIO 2 interfejs za drajvere je deo sistema, ne samo most iz Windowsa. Muzički program napravljen za NBPOS otvara ASIO uređaj direktno, isto kao na Windowsu, i dobija bafere same kartice bez miksera između.
 
@@ -113,7 +113,7 @@ Nivo **Mira** i *smanjeno kretanje* isključuju animacije na svakom nivou. Po de
 
 Sam plan grafike (Vulkan 1.4 kao osnova, OpenGL preko Zinka, Glide kao retro režim, Neo RTG) je na posebnoj strani, [GRAPHICS.sr.md](GRAPHICS.sr.md).
 
-## 5. Prepoznavanje nivoa i samopodešavajući profili [lite]
+## 5. Prepoznavanje nivoa i samopodešavajući profili [1.0]
 
 Pri svakom paljenju NBPOS **sam pronalazi svoj nivo** i bira odgovarajući profil. Korisnik nikad ne mora da zna reči „SSE2” ili „Vulkan”.
 

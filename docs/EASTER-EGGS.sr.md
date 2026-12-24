@@ -2,7 +2,7 @@
 
 [English](EASTER-EGGS.md) · **Srpski** · 28. novembar 2026.
 
-Sistem ima smisao za humor, ali nikad ne smeta. Svaka šala ovde je mala, gasi se na jednom mestu (*Podešavanja → Lični pečat → Male šale*), nikad se ne animira na bateriji i poštuje „smanji pokrete“. Za svaku stavku piše da li je **u ISO-u danas** (Neo Boing Platinum OS Lite, pravi kod koji CI pokreće) ili **u planu**.
+Sistem ima smisao za humor, ali nikad ne smeta. Svaka šala ovde je mala, gasi se na jednom mestu (*Podešavanja → Lični pečat → Male šale*), nikad se ne animira na bateriji i poštuje „smanji pokrete“. Za svaku stavku piše da li je **u ISO-u danas** (Neo Boing Platinum OS, pravi kod koji CI pokreće) ili **u planu**.
 
 ## Sve skriveno, na jednom mestu
 

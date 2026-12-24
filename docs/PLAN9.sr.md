@@ -4,9 +4,9 @@
 
 **Plan 9 from Bell Labs** je istraživački sistem koji su autori Unix-a (Rob Pajk, Ken Tompson, Dejv Presoto, Fil Vinterbotom i drugi) gradili u Bell Labs-u od kraja osamdesetih. Ime je dobio po filmu Eda Vuda **Plan 9 from Outer Space** (1957, prikazan 1959), koji često zovu najgorim filmom ikad snimljenim, a maskota mu je zeka Glenda. Malo ko ga je koristio, ali mnogo toga u današnjim računarima tiho potiče iz njega: **UTF-8** (Pajk i Tompson, 1992), fajl protokol **9P** koji danas koriste Linux, QEMU i WSL, `/proc` i ideja da mrežni servisi mogu prosto biti fajlovi. Od 2021. kod je pod MIT licencom (Plan 9 Foundation), a fork 9front se i dalje razvija.
 
-NBPOS uzima najbolje iz njega na dva načina: omaž sistemu i filmu, i kratka lista ideja koje Neo čine bezbednijim i jednostavnijim. Sve je **[lite]**: samo softver, Neo hardver nije potreban.
+NBPOS uzima najbolje iz njega na dva načina: omaž sistemu i filmu, i kratka lista ideja koje Neo čine bezbednijim i jednostavnijim. Sve je **[1.0]**: samo softver, Neo hardver nije potreban.
 
-## Omaž [lite]
+## Omaž [1.0]
 
 **Sistemu**
 - U Tvrđava kernelu i Neo sistemu montiranja važi pravilo Plana 9: **sve je fajl**, tačnije, svaki resurs koji program koristi ima ime u njegovom imenskom prostoru, a program do njega stiže samo preko porta koji je dobio (odeljak „Ideje” ispod).
@@ -20,7 +20,7 @@ NBPOS uzima najbolje iz njega na dva načina: omaž sistemu i filmu, i kratka li
 - **Primer u Bioskopu:** sam film se široko navodi kao javno dobro u SAD (autorsko pravo nije obnovljeno). Ako provera licence pre izdanja to potvrdi za zemlje u kojima izlazimo, Bioskop ga može ponuditi kao besplatan klasik za preuzimanje iz Riznice, nikad unapred instaliran.
 - **Dijana** zna jednu šalu o njemu, ispriča je najviše jednom godišnje, 22. jula (premijera filma 1959, plus-minus izvor).
 
-## Ideje vredne ugradnje u NBPOS [lite]
+## Ideje vredne ugradnje u NBPOS [1.0]
 
 | Ideja iz Plana 9 | Šta tamo radi | Neo verzija | Gde pomaže |
 | --- | --- | --- | --- |

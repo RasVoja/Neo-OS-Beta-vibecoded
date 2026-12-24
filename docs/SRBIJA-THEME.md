@@ -1,6 +1,6 @@
 # "Ја волим Србију" (I love Serbia): a Cyrillic look
 
-*Proposal of 3 December 2026, **accepted by the owner the same day** (with the eight dictionary words). Priority LOW. [lite]: needs no Neo hardware. Steps 590 to 597 are item 39 of the roadmap in [PROGRESS.md](PROGRESS.md); the look stays a proposal until step 374 (the Serbian Cyrillic font) is coded. Serbian page: [SRBIJA-THEME.sr.md](SRBIJA-THEME.sr.md).*
+*Proposal of 3 December 2026, **accepted by the owner the same day** (with the eight dictionary words). Priority LOW. [1.0]: needs no Neo hardware. Steps 590 to 597 are item 39 of the roadmap in [PROGRESS.md](PROGRESS.md); the look stays a proposal until step 374 (the Serbian Cyrillic font) is coded. Serbian page: [SRBIJA-THEME.sr.md](SRBIJA-THEME.sr.md).*
 
 A warm, joking folk look in which **everything is in Serbian Cyrillic**: window titles, menus, messages, Neo DOS answers, help and the dictionary definitions. The mood is a Sunday lunch in Šumadija: a peasant in a *gunj* (the woollen *geža* jacket) and a *šajkača* cap, a piglet turning on the spit, and the word **„Бре”** where other systems would say *OK*.
 

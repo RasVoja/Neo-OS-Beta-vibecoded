@@ -2,14 +2,14 @@
 
 [English](THEME-SOUND-MOTION.md) · **Srpski** · Planirano 3. decembra 2026.
 
-*Vlasnik je tražio (3. decembar 2026): „Neka dopune tema zvukom i animacijama (svih) idu na sam kraj roadmapa.” Zato su koraci **600 do 611** **poslednja stavka roadmapa** (stavka 40 u [PROGRESS.md](PROGRESS.md), poslednji red u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)). Dolaze posle svih ostalih planiranih koraka, i posle koraka 590 do 597 ćirilične teme. Sve ovde je **[lite]**, neobavezno, i bez novog programa: popunjava delove T6 (Zvuci) i T7 (Efekti) kompleta tema ([THEME-KIT.sr.md](THEME-KIT.sr.md)) za svaku temu.*
+*Vlasnik je tražio (3. decembar 2026): „Neka dopune tema zvukom i animacijama (svih) idu na sam kraj roadmapa.” Zato su koraci **600 do 611** **poslednja stavka roadmapa** (stavka 40 u [PROGRESS.md](PROGRESS.md), poslednji red u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)). Dolaze posle svih ostalih planiranih koraka, i posle koraka 590 do 597 ćirilične teme. Sve ovde je **[1.0]**, neobavezno, i bez novog programa: popunjava delove T6 (Zvuci) i T7 (Efekti) kompleta tema ([THEME-KIT.sr.md](THEME-KIT.sr.md)) za svaku temu.*
 
 ## Zavisnost: zvuk traži audio drajver
 
 | Šta | Prvo treba | Danas |
 | --- | --- | --- |
 | **Animacije** (koraci 600 do 608) | Neo Kit i datoteka teme (222 do 224), komplet tema (1051 do 1053), profili efekata ([EYE-CANDY.sr.md](EYE-CANDY.sr.md)) | Mogu da rade na framebufferu, GPU klasa 0, bez drajvera |
-| **Zvuci** (korak 609) | **Korak 146: audio drajver** (Intel HDA → ALSA → PipeWire, prvi deo Sonic Weapon-a) | **Lite nema audio drajver, i on sada nije u planu.** Korak 609 ostaje blokiran dok se ne uradi korak 146 |
+| **Zvuci** (korak 609) | **Korak 146: audio drajver** (Intel HDA → ALSA → PipeWire, prvi deo Sonic Weapon-a) | **NBPOS nema audio drajver, i on sada nije u planu.** Korak 609 ostaje blokiran dok se ne uradi korak 146 |
 | **Animacije koje prate muziku** (korak 610) | Korak 146, jezgro Sonic Weapon-a (331), skinovi tema i vizualizacije (384, 441) | Blokirano, kao korak 609 |
 
 Dok audio drajver ne postoji, svaka animacija radi u tišini ili uz stalni ugrađeni ritam, pa na zvuk čekaju samo koraci 609 i 610.

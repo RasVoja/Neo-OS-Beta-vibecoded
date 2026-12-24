@@ -1,23 +1,18 @@
-# NBPOS S-172: USB sound, testing with notes on a stick, screen pictures by key, welcome and log off, calendar, energy, Neo BASIC
-1 | USB, then SOUND | A line "USB sound (USB Audio Class, played by Neo: step 689)" for the sound device; SOUND names the USB card with UAC 1 or 2, channels, bits and rate; photo of both
-2 | SOUND TEST, SOUND TEST LEFT, FRULA | You hear the chime, then only the left side, then the frula, from the USB sound; if not: SOUND WHY and BOOTLOG usb (photo)
-3 | TALAS OPEN samples:rege-ritam-75.wav, then TALAS PLAY | The beat plays through the USB sound
-4 | TESTER KRENI (EN TESTER GO): P, F with a comment, S, then Q | Task by task with your comment kept; at the end "Written to USB0:tester-results.txt" and ".md"; open the TXT on Windows: one line per task with your note and the total
-5 | TESTER PASS 3 radi, TESTER NOTE 4 nisam stigao, TESTER EXPORT | "Note for 4: ..."; the files on the stick are refreshed
-6 | Press Win+Shift+P on the desk | Dijana says where the picture went: "USB0:t/grab-NNN.bmp"; on Windows the BMP opens and shows the desk
-7 | Win+Shift+R, wait 10 s, Win+Shift+R again | A recording starts, then stops; the frames are on the stick
-8 | GRAB TO DH0, Win+Shift+P, GRAB TO AUTO | The picture goes to DH0:t/ while set; AUTO goes back to USB0: first
-9 | Restart Neo | At the start Dijana's welcome for two seconds ("Dobar dan! Dijana te čeka." by the hour); the first window says "Hi! I am Dijana..." with the keys, no more words about the kernel
-10 | Neo menu › "Log off…" (or ODJAVA) | "Logging off. See you soon!" with Dijana, then the lock screen; Enter (or your PIN) opens it and Dijana says hello again
-11 | GOODBYE OFF, restart, then GOODBYE ON | No welcome while off; back when on
-12 | KALENDAR, KALENDAR GODINA, PRAZNICI 2027 | This month with today in brackets and holidays starred, working days; the year with working days per month; Orthodox Easter 2027 on 2 May, Labour Day moved to 4 May
-13 | ENERGIJA, then ENERGIJA CENA 9,5 and ENERGIJA 5 | On the Threadripper: "The processor draws now: NN.N W (AMD RAPL...)" and the cost of a month at your price; photo
-14 | BEZMREZE ON, NTP, NOTIFY zdravo, BEZMREZE OFF | NTP waits ("Offline day: the network rests"), NOTIFY keeps quiet; after OFF both work
-15 | Write a text with "neznam" and "predpostavka" (WRITE or a stick file), PRAVOPIS <file>, then PRAVOPIS <file> ISPRAVI | Both found with the right form; the file corrected, the old one as .old
-16 | A CSV from Excel with ; and a formula cell =SUM(B2:B4) on the stick, TABLICA usb0:<file>.csv | The table with the sum to the para; TABLICA ... SAVE usb0:out.csv opens in Excel with values
-17 | BASIC DIM A(3) : A(2) = 5 : MAT PRINT A, BASIC BEEP 300, 440 | "0 0 5 0"; a short beep from the USB sound
-18 | A Neo BASIC program on the stick with DEFine PROCedure, REPeat ... EXIT, OPEN_NEW #1 and PRINT #1; then BASIC RENUM usb0:<file> 100 10 | It runs and writes its file; RENUM numbers it anew with the GOTOs changed
-19 | DIR DH0: > usb0:dir.txt; DIR DH0: and GREP s joined by the pipe sign; CLIPS | The list in the file, the filtered lines, the last clips
-20 | DISC MOUNT <an .iso on the stick>, DIR CD0:, EJECT | The disc image as CD0:, its files, then ejected
-21 | Start menu of the installed disk | A new row "Neo, Minimum profile (when a start goes wrong)"
-22 | STARTUP | Each start script with "ran, N ms"
+# NBPOS S-173: nine new looks, your own pointer, larger screen and text, reader line, Time Traveller's car, Help feedback, Quill export
+1 | View › Choose a look… | two columns of looks (17), each with a small live picture of a desk and a window in its colours; photo
+2 | Pick Spectrum (or SETENV SAVE look spectrum) | a cyan border round the desk, window titles with four coloured stripes; Dijana says Try CLASH
+3 | CLASH | for a few seconds the border shows the tape loading stripes and the colours of the desk clash in squares, then it calms down
+4 | Win+L several times | after Contrast come Ambient, AmigaOS 4, Workbench (a woven desk), AROS, Gold Cabinet, GEOS (dotted desk, lined titles), Spectrum, SymbOS, Grey Office 2000, then back to Neo Silver; Dijana names each one
+5 | ICE Look, then ICE STIPPLE ON | the desk gets the QL dot pattern; the pointer is green with a dark edge; ICE STIPPLE OFF takes the dots away
+6 | POINTER THEME OFF, then POINTER THEME ON | OFF: the white arrow in every look; ON: the pointer again in the look's colours (gold in Gold Cabinet, orange in Workbench)
+7 | View › Pointer editor | a grid of 12 x 19 cells and the pointer at 1x, 2x, 3x; a click turns a cell clear, edge, body; Save and the new pointer moves on the desk; photo
+8 | Restart Neo, then POINTER SHOW, then POINTER RESET | your pointer is back after the start; SHOW prints its grid and a POINTER SAVE line; RESET brings the drawn arrow back
+9 | ACCESS SCALE 150, then ACCESS SCALE 300, then ACCESS SCALE 100 | at 150 everything (windows, text, Bar, Dijana) is half again as large; 300 is cut to what the screen allows (180 % on 1920 x 1080) and Dijana says so; 100 back to normal
+10 | ACCESS READER ON, move the pointer over the Bar, a window, the clock, Dijana | a line at the bottom names what is under the pointer (Bar: Neo DOS, Clock, ...); ACCESS READER OFF hides it
+11 | ACCESS TEXT 2, then ACCESS TEXT 1 | Neo DOS letters twice as large (fewer columns), then normal again
+12 | ACCESS LARGE ON, then ACCESS LARGE OFF | ON: scale, text and pointer all large in one go; OFF: your earlier settings come back
+13 | BACKUP DH0: (a stick in: BACKUP DH0: TO USB0:) | while it writes a small car drives across the bottom of the screen; with View › Effects › Off it still shows, but calmly
+14 | Help › Help for the system, open a topic, click Nije pomoglo · Did not help | Dijana thanks you; HELP FEEDBACK lists that topic with the date; HELP REVIEW prints the review list
+15 | QUILL NEW usb0:probni.md, then QUILL VIEW usb0:probni.md | a new Markdown file with a heading, bold text and a list; VIEW shows it formatted, the marks gone
+16 | QUILL EXPORT usb0:probni.md PDF, … EPUB, … HTML | three files on the stick; on Windows the PDF opens in the browser (A4, page number), the HTML in the browser, the EPUB in any e-book app (also on a phone); photo
+17 | QUILL MODE usb0:probni.md HTML | a new probni.html beside it; the .md stays

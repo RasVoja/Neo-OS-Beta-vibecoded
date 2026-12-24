@@ -350,3 +350,7 @@ Redosled kodiranja: prvo 909 (P9) i 901 (P1), pa 902, 904, 905, 908 (P2, P4, P5,
 Ukupno **26,5 č-m**: 1.1 = **19,5**, 1.2 = **7**. Svaki korak ima stavku u padajućem meniju i Neo DOS komandu (pravilo DOS / GUI / BASIC) i prati pravila iz odeljka 17. Opisi i „Inspirisano” su u tabeli iznad i u ROADMAP-u.
 
 Koraci (23. decembar 2026): lični adapter za Neo asistenta (ideja za 1.2 u odeljku 16) je korak **1037** u 1.2, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).
+
+## 19. Rad sa Pitaj Neo i Bibliotekom znanja (usvojeno 23. decembra 2026)
+
+Kako Mozak i Pitaj Neo prvo pretražuju offline Biblioteku znanja, internet nude samo uz dozvolu i pošteno kažu kad je odgovor delimičan ili nesiguran: [BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md). Koraci 1159 do 1172, usvojeni 23. decembra 2026, u ROADMAP-1.0.

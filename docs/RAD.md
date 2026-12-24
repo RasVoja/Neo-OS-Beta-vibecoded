@@ -2,7 +2,7 @@
 
 **English** · [Srpski](RAD.sr.md) · Plan, 27 November 2026
 
-`RAD:` is the fast disk in memory that keeps its contents across a restart (the "Worktable" in Easy mode). The owner decided it belongs in the **base Lite version**, not in concept art. This page splits it into levels that software can deliver on an ordinary x86_64 PC or ARM board.
+`RAD:` is the fast disk in memory that keeps its contents across a restart (the "Worktable" in Easy mode). The owner decided it belongs in **version 1.0**, not in concept art. This page splits it into levels that software can deliver on an ordinary x86_64 PC or ARM board.
 
 | Level | What | Needs | State |
 | --- | --- | --- | --- |

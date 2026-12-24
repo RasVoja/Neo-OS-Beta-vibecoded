@@ -1,6 +1,6 @@
 # Intelligent Crunch: system and user compression
 
-**English** · [Srpski](CRUNCH.sr.md) · Plan, 3 December 2026. Everything on this page is **[lite]**. The owner approved steps 508, 509 and 1054 to 1058 on 3 December 2026; no code yet.
+**English** · [Srpski](CRUNCH.sr.md) · Plan, 3 December 2026. Everything on this page is **[1.0]**. The owner approved steps 508, 509 and 1054 to 1058 on 3 December 2026; no code yet.
 
 Inspired by: V.42bis (ITU-T, modems, 1989); Stacker (Stac Electronics, MS-DOS, 1990) and DoubleSpace (Microsoft, MS-DOS 6.0, 1993); zstd in Btrfs (Linux 4.14, 2017); CompactOS and `compact /exe:lzx` (Windows 10, 2015); the 7-Zip BCJ2 filter (Igor Pavlov, 2001+); JPEG XL lossless JPEG transcoding (2021); Turbo Imploder and PowerPacker (Amiga, late 1980s, decrunch with flashing colours); XPK libraries (Amiga, early 1990s, system-wide modular compressors); Shrinkler (Amiga demoscene, 2014). Existing Neo rule (2026-11-04): **no crunching of individual EXE files** in the system, because it breaks shared memory and signing.
 

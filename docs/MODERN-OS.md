@@ -4,7 +4,7 @@
 
 Most of NBPOS learns from the classics (AmigaOS, classic Mac, BeOS, RISC OS, Plan 9). This page looks the other way: at systems and projects that are new or still moving in 2026, and asks one question of each: *what does it do that would make the ideal OS better, and what should we not copy?* The owner asked about FlowOS, HexOS, AnyVM and "Anywhere OS"; we added the research systems that matter most for an "OS with a human face" (Redox, Theseus, Fuchsia, Qubes OS, NixOS, MINIX 3).
 
-Everything taken from here is **[lite]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed. Coding steps **355 to 360** at the end. Every idea carries its *Inspired by* credit.
+Everything taken from here is **[1.0]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed. Coding steps **355 to 360** at the end. Every idea carries its *Inspired by* credit.
 
 ## At a glance
 

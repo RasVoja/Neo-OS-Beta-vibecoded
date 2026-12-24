@@ -1,4 +1,4 @@
-# Proba Neo Boing Platinum OS Lite na pravom računaru
+# Proba Neo Boing Platinum OS na pravom računaru
 
 [English](REAL-PC-TEST.md) · **Srpski** · 28. novembar 2026.
 
@@ -13,9 +13,9 @@ ISO se pali u QEMU-u posle svake izmene. Ono što QEMU ne može da pokaže je ka
 
 ## Šta da očekuješ na svom računaru
 
-Slika je za sada samo za x86_64; ARM slika za Raspberry Pi 5 dolazi kasnije. Najviše želimo izveštaje sa mašina koje su merilo za Lite: bilo koji PC sa **AMD Zen 2** (Ryzen 3000 i Zen 2 APU kao Ryzen 5 4600G ili 4500U) i bilo koji PC sa **Intel Core 10. generacije** (kao i5-10400). Stariji i noviji računari su takođe dobrodošli.
+Slika je za sada samo za x86_64; ARM slika za Raspberry Pi 5 dolazi kasnije. Najviše želimo izveštaje sa mašina koje su merilo za NBPOS: bilo koji PC sa **AMD Zen 2** (Ryzen 3000 i Zen 2 APU kao Ryzen 5 4600G ili 4500U) i bilo koji PC sa **Intel Core 10. generacije** (kao i5-10400). Stariji i noviji računari su takođe dobrodošli.
 
-| | Današnja slika (ova proba) | Planirani Lite 1.0 (procena) |
+| | Današnja slika (ova proba) | Planirani 1.0 (procena) |
 | --- | --- | --- |
 | AMD Zen 2 (npr. Ryzen 5 3600), 16 GB, referenca | od GRUB-a do stola za par sekundi; sto na 800 x 600; Neo DOS, miš, Dijana | oko 5–8 s do stola; 4K na 60 Hz sa svim efektima (sa grafičkom karticom); 50 i više prozora |
 | Intel Core 10. gen. (npr. i5-10400), 16 GB | isto kao Zen 2 | oko 5–8 s; 1440p sa svim efektima na UHD 630, 4K sa manje; oko 40 prozora |
@@ -56,14 +56,14 @@ Dosadašnji test buildovi:
 
 ## 1. Upiši sliku
 
-Preuzmi `neo-boing-platinum-os-lite-x86_64.iso` (ili ga napravi: `./scripts/make-usb-image.sh`) i upiši ga na ključ programom balenaEtcher, Raspberry Pi Imager, Rufus u **DD režimu**, ili sa `dd if=… of=/dev/sdX bs=4M` na Linuksu.
+Preuzmi `neo-boing-platinum-os-x86_64.iso` (ili ga napravi: `./scripts/make-usb-image.sh`) i upiši ga na ključ programom balenaEtcher, Raspberry Pi Imager, Rufus u **DD režimu**, ili sa `dd if=… of=/dev/sdX bs=4M` na Linuksu.
 
 ## 2. Pokreni
 
 1. **Windows sa BitLocker-om:** ako menjaš Secure Boot, Windows posle može da traži ključ za oporavak. Prvo nađi ključ (tvoj Microsoft nalog, „BitLocker recovery key").
 2. Slika nije potpisana: **isključi Secure Boot** za probu, i uključi ga posle.
 3. Izaberi ključ u jednokratnom meniju za pokretanje (često F8, F11, F12 ili Esc dok se računar pali).
-4. GRUB pokazuje tri stavke **jednu sekundu** (pritisni ↓ da zaustaviš odbrojavanje). Prva, **Neo Boing Platinum OS Lite**, pokreće radnu površinu. Druga, **text only**, ne pokreće radnu površinu nego ostavlja dnevnik podizanja na ekranu (beli znaci na crnom), pa je to ono što treba slikati kad prva stavka daje crn ekran; od koraka 445 iznad njega su ime, kratak red i boje izgleda. Treća pokreće samoproveru.
+4. GRUB pokazuje tri stavke **jednu sekundu** (pritisni ↓ da zaustaviš odbrojavanje). Prva, **Neo Boing Platinum OS**, pokreće radnu površinu. Druga, **text only**, ne pokreće radnu površinu nego ostavlja dnevnik podizanja na ekranu (beli znaci na crnom), pa je to ono što treba slikati kad prva stavka daje crn ekran; od koraka 445 iznad njega su ime, kratak red i boje izgleda. Treća pokreće samoproveru.
 
 ## 3. Šta treba da vidiš
 
@@ -538,7 +538,7 @@ Isto kao lista: 1) zaobljeni uglovi prate izgled; 2) tasteri se utiskuju; 3) dod
 | 1 | Levi Alt + Shift dva puta (polje na Traci pokazuje СР) | u Neo DOS-u se pojave redovi `setenv save kbd sr`, pa `setenv save kbd cyr` i *Tastatura: СР* |
 | 2 | Neo meni › Ponovo pokreni | na tvom PC-ju (WRX80, ECC memorija) `BOOTLOG rad` verovatno kaže *RAD: nothing came back*: memorija se briše pri restartu, pa ništa iz ENVARC: ne preživi dok Neo ne piše na USB fleš (koraci 526 do 531); slikaj taj red |
 | 3 | Odmah posle starta: `SETENV kbd cyr` | polje na Traci je СР, kucanje je ćirilica (ovo ručno vraća raspored kad restart ne pamti) |
-| 4 | Pokreni ISO i ne diraj ništa | GRUB posle jedne sekunde diže prvu stavku (Neo Boing Platinum OS Lite), ne treću |
+| 4 | Pokreni ISO i ne diraj ništa | GRUB posle jedne sekunde diže prvu stavku (Neo Boing Platinum OS), ne treću |
 | 5 | Neo meni › Gramofon, pa klik na sat dok ne dođe ćirilica | naslov *Грамофон*, ispod *Стоји*, pa *Свира* kad klikneš ploču |
 
 Isto kao lista: 1) Alt+Shift čuva raspored u ENVARC:kbd; 2) restart na tvom PC-ju još ne pamti (memorija se briše), BOOTLOG rad to kaže; 3) SETENV kbd cyr vraća ćirilicu ručno; 4) GRUB sam diže prvu stavku; 5) Gramofon piše ćirilicom.
@@ -605,6 +605,32 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cc. Devet novih izgleda, birač izgleda, tvoj pokazivač, veći ekran i tekst, red čitača, auto Vremeplovca, utisci o Pomoći, izvoz iz Pera (23. decembar 2026, koraci 304 do 309, 285, 316, 267, 370, 371, 155 do 158, 365, 369, 194, 195, 197)
+
+Prvo lista 4ca (O programu mora da pokaže ovaj build). Pokreni instalirani Neo osvežen novim fajlovima (INSTALL UPDATE, ili Neo meni › Osveži Neo sa fleša) i ubaci FAT32 ili exFAT stik. **Zapiši BitLocker ključ pre testa** (Windows pokrenut preko Neo menija može da ga traži). Traje oko 30 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Prikaz › *Izaberi izgled…* | dve kolone izgleda (17), svaki sa malom živom slikom stola i prozora u svojim bojama; slika |
+| 2 | Izaberi *Spectrum* (ili `SETENV SAVE look spectrum`) | cijan okvir oko stola, naslovi prozora sa četiri obojene pruge; Dijana kaže *Probaj CLASH* |
+| 3 | `CLASH` | nekoliko sekundi okvir pokazuje pruge učitavanja sa kasete i boje stola se sudaraju u kvadratima, pa se smiri |
+| 4 | Win+L više puta | posle Kontrasta idu Ambient, AmigaOS 4, Workbench (tkani sto), AROS, Zlatni ormar, GEOS (sto sa tačkicama, naslovi sa linijama), Spectrum, SymbOS, Sivi Office 2000, pa nazad Neo Silver; Dijana imenuje svaki |
+| 5 | ICE izgled, pa `ICE STIPPLE ON` | sto dobija QL šaru tačkica; pokazivač je zelen sa tamnom ivicom; `ICE STIPPLE OFF` skida tačkice |
+| 6 | `POINTER THEME OFF`, pa `POINTER THEME ON` | OFF: bela strelica u svakom izgledu; ON: pokazivač opet u bojama izgleda (zlatan u Zlatnom ormaru, narandžast u Workbench-u) |
+| 7 | Prikaz › *Uređivač pokazivača* | mreža 12 x 19 polja i pokazivač u 1x, 2x, 3x; klik menja polje: prazno, ivica, telo; *Sačuvaj* i novi pokazivač se kreće po stolu; slika |
+| 8 | Restartuj Neo, pa `POINTER SHOW`, pa `POINTER RESET` | tvoj pokazivač je tu posle starta; SHOW ispisuje mrežu i red POINTER SAVE; RESET vraća nacrtanu strelicu |
+| 9 | `ACCESS SCALE 150`, pa `ACCESS SCALE 300`, pa `ACCESS SCALE 100` | na 150 sve (prozori, tekst, Traka, Dijana) je za pola veće; 300 se svodi na koliko ekran dozvoljava (180 % na 1920 x 1080) i Dijana to kaže; 100 nazad na normalno |
+| 10 | `ACCESS READER ON`, pomeri pokazivač preko Trake, prozora, sata, Dijane | red na dnu kaže šta je ispod pokazivača (*Traka: Neo DOS*, *Sat*, ...); `ACCESS READER OFF` ga sklanja |
+| 11 | `ACCESS TEXT 2`, pa `ACCESS TEXT 1` | slova u Neo DOS-u duplo veća (manje kolona), pa opet normalna |
+| 12 | `ACCESS LARGE ON`, pa `ACCESS LARGE OFF` | ON: razmera, tekst i pokazivač krupni odjednom; OFF: vraćaju se ranija podešavanja |
+| 13 | `BACKUP DH0:` (sa stikom: `BACKUP DH0: TO USB0:`) | dok piše, mali auto prolazi dnom ekrana; sa Prikaz › Efekti › Isključeno i dalje se vidi, ali mirno |
+| 14 | Pomoć › *Pomoć za ceo sistem*, otvori temu, klikni *Nije pomoglo · Did not help* | Dijana se zahvaljuje; `HELP FEEDBACK` pokazuje tu temu sa datumom; `HELP REVIEW` ispisuje spisak pregleda |
+| 15 | `PERO NEW usb0:probni.md`, pa `PERO VIEW usb0:probni.md` | novi Markdown fajl sa naslovom, podebljanim tekstom i listom; VIEW ga pokazuje uređenog, bez oznaka |
+| 16 | `PERO EXPORT usb0:probni.md PDF`, `… EPUB`, `… HTML` | tri fajla na stiku; na Windows-u PDF se otvara u pregledaču (A4, broj strane), HTML u pregledaču, EPUB u bilo kom programu za e-knjige (i na telefonu); slika |
+| 17 | `PERO MODE usb0:probni.md HTML` | novi probni.html pored njega; .md ostaje |
+
+Isto kao spisak: 1) birač u dve kolone; 2) Spectrum; 3) CLASH; 4) Win+L kroz nove izglede; 5) ICE tačkice i zeleni pokazivač; 6) POINTER THEME; 7) uređivač pokazivača; 8) tvoj pokazivač posle restarta; 9) ACCESS SCALE; 10) red čitača; 11) ACCESS TEXT; 12) ACCESS LARGE; 13) auto tokom BACKUP-a; 14) Nije pomoglo; 15) PERO NEW i VIEW; 16) PDF, EPUB, HTML; 17) PERO MODE
+
 ## 4ca. Popravke iz testa S-172 (23. decembar 2026)
 
 **Prvo proveri koji Neo je na disku.** Na slikama iz testa O sistemu kaže *test build 2026-12-17, d182127*: to je build pre S-172, pa USB zvuk (korak 689) i Dijanina dobrodošlica (korak 899) još nisu stigli na tvoj disk, a lista 4bz još nije probana. Osveži Neo novim fajlovima (`INSTALL UPDATE` ili Neo meni › *Osveži Neo sa fleša*), pa ova lista. **Zapiši BitLocker ključ za oporavak pre testa.** Traje oko 10 minuta.
@@ -668,7 +694,7 @@ Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 15 minuta.
 | 3 | `NIVO` (EN `LEVEL`) | Red po delu (Procesor, Memorija, Disk, Grafika, Ekran) sa Minimum, Optimalno ili Maksimum; na Threadripper-u: Procesor Maksimum, Memorija Maksimum, Disk Optimalno, Grafika Minimum (još nema GPU drajvera), Ekran Optimalno; slika |
 | 4 | `LEVEL SET gfx opt`, `LEVEL`, pa `LEVEL SET all auto` | Grafika pokazuje *Optimalno (postavljeno)*, pa se vraća |
 | 5 | `LEVEL CHECK`, restart, pa opet `LEVEL CHECK` | Prvo *Hardver je zapamćen*, pa *Hardver je isti kao prošli put* |
-| 6 | Meni za pokretanje (sa fleša): *Neo Boing Platinum OS Lite: Minimum profile (effects off, this once)* | Neo DOS kaže *Minimalni profil za ovaj start*; nema efekata; sledeći običan start ih vraća |
+| 6 | Meni za pokretanje (sa fleša): *Neo Boing Platinum OS: Minimum profile (effects off, this once)* | Neo DOS kaže *Minimalni profil za ovaj start*; nema efekata; sledeći običan start ih vraća |
 | 7 | Ekran za pokretanje, nekoliko startova | Povremeno red Neo Zen-a (*Neo Zen 3: ti si glavni.*) ili *Retro, ali spreman za budućnost.*; `ZEN` daje svih deset redova |
 | 8 | Neo meni › O sistemu | Ispod verzije: *Retro, ali spreman za budućnost* |
 | 9 | `TASKS GROUPS` (ili `ZADACI GRUPE`) | *Sistem*, *Tvoji programi* i *U pozadini* sa zadacima i vremenom procesora |
@@ -1181,7 +1207,7 @@ Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osve
 
 | # | Probaj | Očekuj |
 | --- | --- | --- |
-| 1 | Uključi računar (Neo prvi) i sačekaj | Meni za start: okvir sa stavkama, prva u obrnutim bojama (svetla traka), *"Neo Boing Platinum OS Lite" starts in 10 s.* odbrojava; posle 10 s Neo se sam pokreće; slika |
+| 1 | Uključi računar (Neo prvi) i sačekaj | Meni za start: okvir sa stavkama, prva u obrnutim bojama (svetla traka), *"Neo Boing Platinum OS" starts in 10 s.* odbrojava; posle 10 s Neo se sam pokreće; slika |
 | 2 | Restartuj, pritisni jednom **strelicu dole** | Traka prelazi na *Neo, text only*; red kaže *Count stopped: choose with ↑ ↓ and press Enter.* i ništa se ne pokreće samo |
 | 3 | Nekoliko puta **gore**, **dole**, **Home**, **End**, pa **Enter** na prvoj stavci | Traka prati tastere (gore sa vrha ide na dno); Enter pokreće stavku pod trakom |
 | 4 | Restartuj, pritisni **2** | Odmah se pokreće Neo samo tekst (tasteri sa brojevima i dalje rade) |
@@ -1326,7 +1352,7 @@ Stik ne treba, osim za stavku 14 (Secure Boot stik, po želji).
 | 11 | `DRAWER BOOT:`, pa `GRAB` i `DRAWER RAM:t/` | prozor *Drawer* sa ikonama: programi, strane teksta sa redovima, skripta; snimak ekrana kao sopstvena mala slika; slika |
 | 12 | `RUN hello-window &`, pa traka menija › Prozor › *Ikona na radnom stolu* (ili `ICONIFY`) | prozor postane svoja mala slika gore levo na radnom stolu; dupli klik ga vraća |
 | 13 | `KEYS FROM AMIGA` (i WINDOWS, MAC, LINUX, QL, CONSOLE, RARE); Pomoć › Prvi koraci, poslednja strana | tabela tastera; sedam dugmadi na poslednjoj strani (QL/8-bit, Konzola, Retko su nova) |
-| 14 | Po želji, sa Secure Boot stikom (`neo-boing-platinum-os-lite-x86_64-secureboot.img`, Secure Boot uključen, ključ upisan): `SECUREBOOT` | *Secure Boot: on; shim, loader, Fortress and BOOT: all checked.*, karike 1 do 5 *yes* |
+| 14 | Po želji, sa Secure Boot stikom (`neo-boing-platinum-os-x86_64-secureboot.img`, Secure Boot uključen, ključ upisan): `SECUREBOOT` | *Secure Boot: on; shim, loader, Fortress and BOOT: all checked.*, karike 1 do 5 *yes* |
 
 Isto kao spisak: 1) ASSIGN; 2) DIR C:, TYPE S:, LIBS:; 3) STARTUP; 4) SECUREBOOT; 5) SENSORS (slika); 6) stepeni na Baru i grafik sata; 7) Neo › Domar; 8) Stani, Dalje, X; 9) dugme ?; 10) TASKS, BREAK 5; 11) DRAWER (slika); 12) ikona na stolu; 13) KEYS FROM i sedam dugmadi; 14) po želji Secure Boot stik.
 

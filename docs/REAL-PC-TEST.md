@@ -1,4 +1,4 @@
-# Trying Neo Boing Platinum OS Lite on a real PC
+# Trying Neo Boing Platinum OS on a real PC
 
 **English** · [Srpski](REAL-PC-TEST.sr.md) · 28 November 2026
 
@@ -13,9 +13,9 @@ The ISO runs in QEMU on every change. What QEMU cannot show is how it behaves on
 
 ## What to expect on your machine
 
-The image is x86_64 only for now; an ARM image for the Raspberry Pi 5 comes later. The machines we most want reports from are the yardsticks of Lite: any **AMD Zen 2** PC (Ryzen 3000, and Zen 2 APUs such as the Ryzen 5 4600G or 4500U) and any **Intel Core 10th generation** PC (such as the i5-10400). Older and newer PCs are welcome too.
+The image is x86_64 only for now; an ARM image for the Raspberry Pi 5 comes later. The machines we most want reports from are the yardsticks of NBPOS: any **AMD Zen 2** PC (Ryzen 3000, and Zen 2 APUs such as the Ryzen 5 4600G or 4500U) and any **Intel Core 10th generation** PC (such as the i5-10400). Older and newer PCs are welcome too.
 
-| | Today's image (this test) | Planned Lite 1.0 (estimate) |
+| | Today's image (this test) | Planned 1.0 (estimate) |
 | --- | --- | --- |
 | AMD Zen 2 (e.g. Ryzen 5 3600), 16 GB, reference | GRUB to desk in a few seconds; desk at 800 x 600; Neo DOS, mouse, Dijana | about 5–8 s to the desk; 4K at 60 Hz with all effects (with a graphics card); 50 or more windows |
 | Intel Core 10th gen (e.g. i5-10400), 16 GB | the same as Zen 2 | about 5–8 s; 1440p with all effects on UHD 630, 4K with fewer; about 40 windows |
@@ -56,14 +56,14 @@ Test builds so far:
 
 ## 1. Write the image
 
-Download `neo-boing-platinum-os-lite-x86_64.iso` (or build it: `./scripts/make-usb-image.sh`) and write it to the stick with balenaEtcher, Raspberry Pi Imager, Rufus in **DD mode**, or `dd if=… of=/dev/sdX bs=4M` on Linux.
+Download `neo-boing-platinum-os-x86_64.iso` (or build it: `./scripts/make-usb-image.sh`) and write it to the stick with balenaEtcher, Raspberry Pi Imager, Rufus in **DD mode**, or `dd if=… of=/dev/sdX bs=4M` on Linux.
 
 ## 2. Boot it
 
 1. **Windows with BitLocker:** if you change Secure Boot, Windows may later ask for its recovery key. Find the key first (your Microsoft account, "BitLocker recovery key").
 2. The image is not signed: switch **Secure Boot off** for the test, and back on afterwards.
 3. Pick the stick in the one-time boot menu (often F8, F11, F12 or Esc while the PC starts).
-4. GRUB shows three entries for **one second** (press ↓ to stop the count). The first, **Neo Boing Platinum OS Lite**, starts the desk. The second, **text only**, does not start the desk: it keeps the boot log on the screen (white letters on black), which is what to photograph when the first entry gives a black screen; since step 445 it has the name, a short line and the colours of the look above it. The third runs the boot self-test.
+4. GRUB shows three entries for **one second** (press ↓ to stop the count). The first, **Neo Boing Platinum OS**, starts the desk. The second, **text only**, does not start the desk: it keeps the boot log on the screen (white letters on black), which is what to photograph when the first entry gives a black screen; since step 445 it has the name, a short line and the colours of the look above it. The third runs the boot self-test.
 
 ## 3. What you should see
 
@@ -538,7 +538,7 @@ The same as a list: 1) rounded corners follow the look; 2) keys press in; 3) the
 | 1 | Left Alt + Shift twice (the Bar's field shows СР) | Neo DOS shows `setenv save kbd sr`, then `setenv save kbd cyr` and *Keyboard: СР* |
 | 2 | Neo menu › Restart | on your PC (WRX80, ECC memory) `BOOTLOG rad` most likely says *RAD: nothing came back*: memory is cleared on a restart, so nothing in ENVARC: survives until Neo writes to a USB stick (steps 526 to 531); take a photo of that line |
 | 3 | Right after the start: `SETENV kbd cyr` | the Bar's field is СР, typing is Cyrillic (this sets the layout by hand while a restart cannot keep it) |
-| 4 | Start the ISO and touch nothing | after one second GRUB starts the first entry (Neo Boing Platinum OS Lite), not the third |
+| 4 | Start the ISO and touch nothing | after one second GRUB starts the first entry (Neo Boing Platinum OS), not the third |
 | 5 | Neo menu › Gramophone, then click the time until Cyrillic | title *Грамофон*, below it *Стоји*, then *Свира* when you click the record |
 
 Same as a list: 1) Alt+Shift keeps the layout in ENVARC:kbd; 2) a restart on your PC does not keep it yet (memory is cleared), BOOTLOG rad says so; 3) SETENV kbd cyr brings Cyrillic back by hand; 4) GRUB starts the first entry by itself; 5) the Gramophone writes in Cyrillic.
@@ -605,6 +605,32 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cc. Nine new looks, the look chooser, your own pointer, larger screen and text, the reader line, the Time Traveller's car, Help feedback, Quill export (23 December 2026, steps 304 to 309, 285, 316, 267, 370, 371, 155 to 158, 365, 369, 194, 195, 197)
+
+Do list 4ca first (About must show this build). Start the installed Neo updated with the new files (INSTALL UPDATE, or Neo menu › Update Neo from a flash stick) and plug in a FAT32 or exFAT stick. **Write down your BitLocker key before the test** (Windows started from the Neo menu can ask for it). Takes about 30 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | View › *Choose a look…* | two columns of looks (17), each with a small live picture of a desk and a window in its colours; photo |
+| 2 | Pick *Spectrum* (or `SETENV SAVE look spectrum`) | a cyan border round the desk, window titles with four coloured stripes; Dijana says *Try CLASH* |
+| 3 | `CLASH` | for a few seconds the border shows the tape loading stripes and the colours of the desk clash in squares, then it calms down |
+| 4 | Win+L several times | after Contrast come Ambient, AmigaOS 4, Workbench (a woven desk), AROS, Gold Cabinet, GEOS (dotted desk, lined titles), Spectrum, SymbOS, Grey Office 2000, then back to Neo Silver; Dijana names each one |
+| 5 | ICE Look, then `ICE STIPPLE ON` | the desk gets the QL dot pattern; the pointer is green with a dark edge; `ICE STIPPLE OFF` takes the dots away |
+| 6 | `POINTER THEME OFF`, then `POINTER THEME ON` | OFF: the white arrow in every look; ON: the pointer again in the look's colours (gold in Gold Cabinet, orange in Workbench) |
+| 7 | View › *Pointer editor* | a grid of 12 x 19 cells and the pointer at 1x, 2x, 3x; a click turns a cell clear, edge, body; *Save* and the new pointer moves on the desk; photo |
+| 8 | Restart Neo, then `POINTER SHOW`, then `POINTER RESET` | your pointer is back after the start; SHOW prints its grid and a POINTER SAVE line; RESET brings the drawn arrow back |
+| 9 | `ACCESS SCALE 150`, then `ACCESS SCALE 300`, then `ACCESS SCALE 100` | at 150 everything (windows, text, Bar, Dijana) is half again as large; 300 is cut to what the screen allows (180 % on 1920 x 1080) and Dijana says so; 100 back to normal |
+| 10 | `ACCESS READER ON`, move the pointer over the Bar, a window, the clock, Dijana | a line at the bottom names what is under the pointer (*Bar: Neo DOS*, *Clock*, ...); `ACCESS READER OFF` hides it |
+| 11 | `ACCESS TEXT 2`, then `ACCESS TEXT 1` | Neo DOS letters twice as large (fewer columns), then normal again |
+| 12 | `ACCESS LARGE ON`, then `ACCESS LARGE OFF` | ON: scale, text and pointer all large in one go; OFF: your earlier settings come back |
+| 13 | `BACKUP DH0:` (a stick in: `BACKUP DH0: TO USB0:`) | while it writes a small car drives across the bottom of the screen; with View › Effects › Off it still shows, but calmly |
+| 14 | Help › *Help for the system*, open a topic, click *Nije pomoglo · Did not help* | Dijana thanks you; `HELP FEEDBACK` lists that topic with the date; `HELP REVIEW` prints the review list |
+| 15 | `QUILL NEW usb0:probni.md`, then `QUILL VIEW usb0:probni.md` | a new Markdown file with a heading, bold text and a list; VIEW shows it formatted, the marks gone |
+| 16 | `QUILL EXPORT usb0:probni.md PDF`, `… EPUB`, `… HTML` | three files on the stick; on Windows the PDF opens in the browser (A4, page number), the HTML in the browser, the EPUB in any e-book app (also on a phone); photo |
+| 17 | `QUILL MODE usb0:probni.md HTML` | a new probni.html beside it; the .md stays |
+
+Same as a list: 1) the chooser in two columns; 2) Spectrum; 3) CLASH; 4) Win+L through the new looks; 5) ICE stipple and green pointer; 6) POINTER THEME; 7) the pointer editor; 8) your pointer after a restart; 9) ACCESS SCALE; 10) the reader line; 11) ACCESS TEXT; 12) ACCESS LARGE; 13) the car during BACKUP; 14) Did not help; 15) QUILL NEW and VIEW; 16) PDF, EPUB, HTML; 17) QUILL MODE
+
 ## 4ca. Fixes from the S-172 test (23 December 2026)
 
 **First check which Neo is on the disk.** In the test photos About says *test build 2026-12-17, d182127*: that is a build from before S-172, so the USB sound (step 689) and Dijana's welcome (step 899) have not reached your disk yet, and list 4bz has not been tried. Update Neo with the new files (`INSTALL UPDATE`, or Neo menu › *Update Neo from a flash stick*), then this list. **Write your BitLocker recovery key down before the test.** Takes about 10 minutes.
@@ -668,7 +694,7 @@ Start the installed Neo updated with the new files. Takes about 15 minutes.
 | 3 | `LEVEL` (SR `NIVO`) | A line per part (Processor, Memory, Storage, Graphics, Screen) with Minimum, Optimal or Maximum; on the Threadripper: Processor Maximum, Memory Maximum, Storage Optimal, Graphics Minimum (no GPU driver yet), Screen Optimal; photo |
 | 4 | `LEVEL SET gfx opt`, `LEVEL`, then `LEVEL SET all auto` | Graphics shows *Optimal (set)*, then goes back |
 | 5 | `LEVEL CHECK`, restart, then `LEVEL CHECK` again | First *The hardware is remembered*, then *The hardware is the same as last time* |
-| 6 | Boot menu (from the stick): *Neo Boing Platinum OS Lite: Minimum profile (effects off, this once)* | Neo DOS says *The Minimum profile for this start*; no effects; the next normal start has them back |
+| 6 | Boot menu (from the stick): *Neo Boing Platinum OS: Minimum profile (effects off, this once)* | Neo DOS says *The Minimum profile for this start*; no effects; the next normal start has them back |
 | 7 | The boot screen, a few starts | Now and then a Neo Zen line (*Neo Zen 3: you are in charge.*) or *Retro but future ready.*; `ZEN` lists the ten lines |
 | 8 | Neo menu › About | Under the version: *Retro but future ready* (SR *Retro, ali spreman za budućnost*) |
 | 9 | `TASKS GROUPS` | *System*, *Yours* and *Background* with tasks and processor time |
@@ -1181,7 +1207,7 @@ Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu ›
 
 | # | Try | Expect |
 | --- | --- | --- |
-| 1 | Switch the PC on (Neo first) and wait | The start menu: a frame with the entries, the first one in reverse colours (light bar), *"Neo Boing Platinum OS Lite" starts in 10 s.* counting down; after 10 s Neo starts by itself; photo |
+| 1 | Switch the PC on (Neo first) and wait | The start menu: a frame with the entries, the first one in reverse colours (light bar), *"Neo Boing Platinum OS" starts in 10 s.* counting down; after 10 s Neo starts by itself; photo |
 | 2 | Restart, press **Down** once | The bar moves to *Neo, text only*; the line says *Count stopped: choose with ↑ ↓ and press Enter.* and nothing starts by itself |
 | 3 | **Up**, **Down**, **Home**, **End** a few times, then **Enter** on the first entry | The bar follows the keys (Up from the top goes to the bottom); Enter starts the entry under the bar |
 | 4 | Restart, press **2** | Neo text only starts at once (the number keys still work) |
@@ -1326,7 +1352,7 @@ No stick needed, except for item 14 (the Secure Boot stick, optional).
 | 11 | `DRAWER BOOT:`, then `GRAB` and `DRAWER RAM:t/` | a *Drawer* window with icons: programs, text pages with their lines, the script; the grab shows as its own small picture; photo |
 | 12 | `RUN hello-window &`, then menu bar › Window › *Iconify to the desk* (or `ICONIFY`) | the window becomes a small picture of itself at the top left of the desk; a double click brings it back |
 | 13 | `KEYS FROM AMIGA` (and WINDOWS, MAC, LINUX, QL, CONSOLE, RARE); Help › First steps, last page | the key table; seven buttons on the tour's last page (QL/8-bit, Console, Rare are new) |
-| 14 | Optional, with the Secure Boot stick (`neo-boing-platinum-os-lite-x86_64-secureboot.img`, Secure Boot on, key enrolled): `SECUREBOOT` | *Secure Boot: on; shim, loader, Fortress and BOOT: all checked.*, links 1 to 5 *yes* |
+| 14 | Optional, with the Secure Boot stick (`neo-boing-platinum-os-x86_64-secureboot.img`, Secure Boot on, key enrolled): `SECUREBOOT` | *Secure Boot: on; shim, loader, Fortress and BOOT: all checked.*, links 1 to 5 *yes* |
 
 Same as a list: 1) ASSIGN; 2) DIR C:, TYPE S:, LIBS:; 3) STARTUP; 4) SECUREBOOT; 5) SENSORS (photo); 6) degrees on the Bar and the hour graph; 7) Neo › Caretaker; 8) Hold, Go, X; 9) the ? button; 10) TASKS, BREAK 5; 11) DRAWER (photo); 12) iconify; 13) KEYS FROM and the tour's seven buttons; 14) optional Secure Boot stick.
 

@@ -2,7 +2,7 @@
 
 [English](CLASSIC-MAC.md) · **Srpski** · Plan, 18. novembar 2026.
 
-Neo-ov izgled uzima što više ideja iz klasičnog Mac OS-a (vidi specifikaciju, poglavlje 8b, i retro temu „Prvi Sto”). Ova strana planira dve mogućnosti oko otvorenog projekta [Kelsidavis/System7](https://github.com/Kelsidavis/System7). To je ponovo napisan Macintosh System 7 za x86 koji se podiže preko GRUB-a i Multiboot2, kao i Neo Lite sada.
+Neo-ov izgled uzima što više ideja iz klasičnog Mac OS-a (vidi specifikaciju, poglavlje 8b, i retro temu „Prvi Sto”). Ova strana planira dve mogućnosti oko otvorenog projekta [Kelsidavis/System7](https://github.com/Kelsidavis/System7). To je ponovo napisan Macintosh System 7 za x86 koji se podiže preko GRUB-a i Multiboot2, kao i Neo Boing Platinum OS sada.
 
 ## Šta je taj projekat (provereno 18. 11. 2026.)
 

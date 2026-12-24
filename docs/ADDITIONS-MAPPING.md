@@ -85,7 +85,7 @@ The coded side keeps its number. The other side needs new numbers from the next 
 
 ## Done on 23 December 2026
 
-The owner said *"Add steps, update readme and other doc files"*. Every feature in section 2 now has a step, **1001 to 1039**, and the BeOS ideas H5 and H8 to H11 and the RISC OS ideas R4 and R7 got **1059 to 1065** (the owner: *"Add all"*); only Amithlon and Umilator (a design note) have no step. The four clashes of section 3 moved to **1040 to 1058**; School Bell is 960 only. 573 to 581 and Theme Central are in FEATURES.md. Full tables: [ROADMAP-1.0.md](ROADMAP-1.0.md), *Versions 1.0 to 1.3: features that had no step*. Next free step: **1159**.
+The owner said *"Add steps, update readme and other doc files"*. Every feature in section 2 now has a step, **1001 to 1039**, and the BeOS ideas H5 and H8 to H11 and the RISC OS ideas R4 and R7 got **1059 to 1065** (the owner: *"Add all"*); only Amithlon and Umilator (a design note) have no step. The four clashes of section 3 moved to **1040 to 1058**; School Bell is 960 only. 573 to 581 and Theme Central are in FEATURES.md. Full tables: [ROADMAP-1.0.md](ROADMAP-1.0.md), *Versions 1.0 to 1.3: features that had no step*. Next free step: **1324**.
 
 ## 4. Suggested next steps (for the owner to decide)
 
