@@ -33,20 +33,19 @@ Plan, 29. novembar 2026.</p>
 <blockquote>
 <p><strong>Leti na svakoj klasi.</strong></p>
 </blockquote>
-<p>Neo Boing Platinum OS (NBPOS) Lite radi na običnim
-<strong>x86_64</strong> računarima i <strong>ARM (AArch64)</strong>
-pločama. Ne treba mu nikakav Neo hardver. Ova strana postavlja tri
-nivoa, <strong>Minimum</strong>, <strong>Optimalno</strong> i
-<strong>Maksimum</strong>, kaže šta svaki nivo daje i objašnjava kako
-sistem sam pronalazi svoj nivo i sam se podešava prema njemu.</p>
-<p><strong>Stanje:</strong> ovo su ciljevi za Lite 1.0, ne merenja.
-Današnji ISO crta sto na framebufferu boot loadera (UEFI GOP ili VBE),
-još nema drajver za grafičku karticu ni za zvuk (<a
+<p>Neo Boing Platinum OS (NBPOS) radi na običnim <strong>x86_64</strong>
+računarima i <strong>ARM (AArch64)</strong> pločama. Ne treba mu nikakav
+Neo hardver. Ova strana postavlja tri nivoa, <strong>Minimum</strong>,
+<strong>Optimalno</strong> i <strong>Maksimum</strong>, kaže šta svaki
+nivo daje i objašnjava kako sistem sam pronalazi svoj nivo i sam se
+podešava prema njemu.</p>
+<p><strong>Stanje:</strong> ovo su ciljevi za 1.0, ne merenja. Današnji
+ISO crta sto na framebufferu boot loadera (UEFI GOP ili VBE), još nema
+drajver za grafičku karticu ni za zvuk (<a
 href="STATUS.sr.html">STATUS.sr.md</a>). Stavke označene <em>(treba
 proveriti)</em> još nisu potvrđene.</p>
 <h2 id="1-tri-nivoa-na-x86_64">1. Tri nivoa na x86_64</h2>
-<p>Svi brojevi niže su <strong>procene</strong> za Lite 1.0, ne
-merenja.</p>
+<p>Svi brojevi niže su <strong>procene</strong> za 1.0, ne merenja.</p>
 <table>
 <thead>
 <tr class="header">
@@ -349,7 +348,7 @@ sam sistem: odgovaraju samo veoma starim pločama. U Arkadi DOSBox i
 (<a href="GAMES.sr.html">GAMES.sr.md</a>). PCI Live!/Audigy kartice možda
 će kasnije raditi preko drajvera Linux kutije (<code>snd-emu10k1</code>,
 <em>treba proveriti</em>).</p>
-<h3 id="izvorni-asio-lite-dodato-2-decembra-2026">Izvorni ASIO [lite]
+<h3 id="izvorni-asio-10-dodato-2-decembra-2026">Izvorni ASIO [1.0]
 (dodato 2. decembra 2026)</h3>
 <p>NBPOS <strong>izvorno govori ASIO</strong>: ASIO 2 interfejs za
 drajvere je deo sistema, ne samo most iz Windowsa. Muzički program
@@ -517,8 +516,8 @@ Maksimum.</p>
 <p>Sam plan grafike (Vulkan 1.4 kao osnova, OpenGL preko Zinka, Glide
 kao retro režim, Neo RTG) je na posebnoj strani, <a
 href="GRAPHICS.sr.html">GRAPHICS.sr.md</a>.</p>
-<h2 id="5-prepoznavanje-nivoa-i-samopodešavajući-profili-lite">5.
-Prepoznavanje nivoa i samopodešavajući profili [lite]</h2>
+<h2 id="5-prepoznavanje-nivoa-i-samopodešavajući-profili-10">5.
+Prepoznavanje nivoa i samopodešavajući profili [1.0]</h2>
 <p>Pri svakom paljenju NBPOS <strong>sam pronalazi svoj nivo</strong> i
 bira odgovarajući profil. Korisnik nikad ne mora da zna reči „SSE2” ili
 „Vulkan”.</p>

@@ -1,6 +1,6 @@
 # Zajedno: video, pozivi, strimovanje i stvaranje sa drugima
 
-[English](TOGETHER.md) · **Srpski** · Plan, 28. novembar 2026. · **[lite]**
+[English](TOGETHER.md) · **Srpski** · Plan, 28. novembar 2026. · **[1.0]**
 
 Vlasnik je pitao šta NBPOS nudi današnjoj deci i odraslima za video, strimovanje i veb sastanke, i šta najviše doprinosi produktivnosti, dobroj zabavi i zdravoj vezi među ljudima uz pomoć računara, uz jaču edukativnu i kreativnu stranu. Ova strana je odgovor i plan.
 
@@ -12,7 +12,7 @@ Vlasnik je pitao šta NBPOS nudi današnjoj deci i odraslima za video, strimovan
 4. **Fid koji sami birate.** Pretplate koje ste izabrali, bez beskrajnih preporuka, bez automatskog puštanja sledećeg videa (pravilo koje već važi za vesti: bez guranja i bez propagande).
 5. **Odmor.** Dijanina pauza 20-20-20 i vreme za „Laku noć” važe i ovde ([KIDS.sr.md](KIDS.sr.md)).
 
-## Novi programi [lite]
+## Novi programi [1.0]
 
 Svi su slobodan softver koji danas radi na x86_64 i ARM-u, prvo kao Flatpak programi u Linux kutiji, svaki sa jednostavnim imenom i redom „zasnovano na” ([APP-NAMES.sr.md](APP-NAMES.sr.md)).
 

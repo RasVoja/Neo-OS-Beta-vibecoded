@@ -1,4 +1,4 @@
-//! The display service: the first pixels of Neo Boing Platinum OS Lite.
+//! The display service: the first pixels of Neo Boing Platinum OS.
 //!
 //! Handle 0 is the framebuffer (memory the service maps into its own
 //! address space), handle 1 is the service's own port (a message with tag
@@ -2622,7 +2622,7 @@ fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
     let name = match &front_w {
         Some(w) if w.content.is_some() => task_name(w),
         Some(_) => "Dobrodošli · Welcome",
-        None => "Neo Boing Platinum OS Lite",
+        None => "Neo Boing Platinum OS",
     };
     let picked = lang::pick_joined(name);
     let n = picked.as_str().chars().count() as i32;
@@ -4330,15 +4330,15 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
         s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
         s.sprite(x + 20, y + 52, &dijana::FRAMES[0], dijana::W, &dijana::PALETTE, 1);
         s.text(x + 96, y + 50, "Neo Boing", 2, pal().accent);
-        s.text(x + 96, y + 78, "Platinum OS Lite", 2, pal().accent);
+        s.text(x + 96, y + 78, "Platinum OS", 2, pal().accent);
         let mut buf = [0u8; 256];
         let n = neo_rt::hardware(FOCUS, neo_rt::HW_VERSION, &mut buf).unwrap_or(0).min(buf.len());
         let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
         let mut row = y + 124;
         for line in text.lines() {
-            // "Neo Boing Platinum OS Lite 0.1-dev (test build D, C, A)": the
+            // "Neo Boing Platinum OS 0.1-dev (test build D, C, A)": the
             // name is above, so from the version on.
-            let line = line.strip_prefix("Neo Boing Platinum OS Lite ").unwrap_or(line);
+            let line = line.strip_prefix("Neo Boing Platinum OS ").unwrap_or(line);
             for part in line.split(" (") {
                 s.text(x + 24, row, part.trim_end_matches(')'), 1, pal().ink);
                 row += 20;
@@ -4380,7 +4380,7 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
     // The logo: Dijana, then the name.
     s.sprite(x + 20, y + 52, &dijana::FRAMES[0], dijana::W, &dijana::PALETTE, 1);
     s.text(x + 96, y + 50, "Neo Boing", 2, pal().accent);
-    s.text(x + 96, y + 78, "Platinum OS Lite", 2, pal().accent);
+    s.text(x + 96, y + 78, "Platinum OS", 2, pal().accent);
     // Step 899 (the owner, 18.12.2026): Dijana says hello and how to
     // start, no more words about who drew the window.
     s.text(x + 24, y + 124, "Zdravo! Ja sam Dijana, tvoja Neo drugarica.", 1, pal().ink);
@@ -6398,7 +6398,7 @@ fn neo_main() -> i64 {
                                     if let Some(r) = desk.welcome() {
                                         add(r);
                                     }
-                                    dog.say("Neo Boing Platinum OS Lite", "0.1-dev · Fortress 0.1 · VER ALL: build");
+                                    dog.say("Neo Boing Platinum OS", "0.1-dev · Fortress 0.1 · VER ALL: build");
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(2) => {

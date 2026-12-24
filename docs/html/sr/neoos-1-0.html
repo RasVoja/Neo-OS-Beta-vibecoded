@@ -76,7 +76,7 @@ td{font-variant-numeric:tabular-nums}
   <div><a href="#s6b"><b>6b</b>Neo Zvuk: Hi-Fi zvučnici, slušalice, Fonoteka, audio knjige</a></div>
   <div><a href="#s7"><b>7</b>Fajlovi, paketi, ažuriranje, bezbednost</a></div>
   <div><a href="#s7b"><b>7b</b>Neo kartica, Autokonfig i prenosivost</a></div>
-  <div><a href="#s7c"><b>7c</b>Neo 100, Neo Oživi i Neo Boing Platinum OS Lite</a></div>
+  <div><a href="#s7c"><b>7c</b>Neo 100, Neo Oživi i Neo Boing Platinum OS</a></div>
   <div><a href="#s7d"><b>7d</b>Zgušnjavanje: programi i podaci u letu</a></div>
   <div><a href="#s8"><b>8</b>Izgled: Neo Srebro</a></div>
   <div><a href="#s8b"><b>8b</b>Rad sa zadacima i dokumentima</a></div>
@@ -116,7 +116,7 @@ td{font-variant-numeric:tabular-nums}
    <h4>Ulazi u 1.0</h4>
    <ul>
     <li>Neo kartica sa Autokonfigom i prenosivošću na RISC-V (deo 7b)</li>
-    <li>Zgušnjavanje: zgusnuti programi bez raspakivača, podaci zgusnuti u letu (zstd, LZ4, xz), pločica Disk sa dugmetom „Zgusni“, i u Lite verziji (deo 7d)</li>
+    <li>Zgušnjavanje: zgusnuti programi bez raspakivača, podaci zgusnuti u letu (zstd, LZ4, xz), pločica Disk sa dugmetom „Zgusni“, i na običnim računarima (deo 7d)</li>
     <li>Tvrđava sa nativnim drajverima za sav Neo hardver, Exec-N, Dispečer, Hronos, Obnova, Brava i Sef</li>
     <li>Pun grafički stek: Vulkan 1.4, OpenGL 4.6 i ES 3.2, Glide, Direct3D preko Mosta</li>
     <li>Neo Srebro izgled sa Mac Classic, BeOS/Haiku i MorphOS elementima (deo 8)</li>
@@ -143,12 +143,12 @@ td{font-variant-numeric:tabular-nums}
    <ul>
     <li>Android soba (Waydroid sa microG) i ReactOS box (eksperimentalno)</li>
     <li>Neo Radionica, Pro paket (deo 10)</li>
-    <li>Profil Džepni za ručne uređaje (sa Neo Boing Platinum OS Lite)</li>
-    <li>Neo 100 i Neo Boing Platinum OS Lite (1.1), Neo Oživi za stare x86 i ARM računare (1.5), deo 7c</li>
+    <li>Profil Džepni za ručne uređaje (sa Neo Boing Platinum OS)</li>
+    <li>Neo 100 i Neo Boing Platinum OS (1.1), Neo Oživi za stare x86 i ARM računare (1.5), deo 7c</li>
     <li>Tok preko više Neo računara u kući</li>
     <li>Neo Studio, Neo Karte, Montaža i Emisija (P2)</li>
     <li>Izvoz iz Neo Studija za Android i iOS</li>
-    <li>Neo Boing Platinum OS Lite za telefone (eksperimentalno, 2.0, deo 7c)</li>
+    <li>Neo Boing Platinum OS za telefone (eksperimentalno, 2.0, deo 7c)</li>
     <li>Sopstvena metroidvanija Ras, ako licenca ne uspe</li>
    </ul>
   </div>
@@ -183,11 +183,11 @@ td{font-variant-numeric:tabular-nums}
  <div class="tw"><table>
   <thead><tr><th>Profil</th><th>Uređaj</th><th>Šta se menja</th></tr></thead>
   <tbody>
-   <tr><td><b>Džepni</b></td><td>ručni uređaj i telefon (eksperimentalno)</td><td>Neo Boing Platinum OS Lite, režim dodira, Retro i Mirno</td></tr>
-   <tr><td><b>Lagani</b></td><td>Neo 100, stari računari (Oživi)</td><td>Neo Boing Platinum OS Lite, emulatori umesto FPGA</td></tr>
-   <tr><td><b>Ručni jaki</b></td><td>snažan ručni uređaj na Neo kartici</td><td>pun Neo Boing Platinum OS, režim dodira, Arkada sa FPGA, štednja baterije</td></tr>
-   <tr><td><b>Kućni</b></td><td>Neo 500 i Neo 2000</td><td>pun Neo Boing Platinum OS</td></tr>
-   <tr><td><b>Radna stanica</b></td><td>Neo 4000</td><td>pun Neo Boing Platinum OS, Radionica, više monitora, Pun gas</td></tr>
+   <tr><td><b>Džepni</b></td><td>ručni uređaj i telefon (eksperimentalno)</td><td>Neo Boing Platinum OS, režim dodira, Retro i Mirno</td></tr>
+   <tr><td><b>Lagani</b></td><td>Neo 100, stari računari (Oživi)</td><td>Neo Boing Platinum OS, emulatori umesto FPGA</td></tr>
+   <tr><td><b>Ručni jaki</b></td><td>snažan ručni uređaj na Neo kartici</td><td>Neo Boing Platinum OS (podverzija za Neo hardver), režim dodira, Arkada sa FPGA, štednja baterije</td></tr>
+   <tr><td><b>Kućni</b></td><td>Neo 500 i Neo 2000</td><td>Neo Boing Platinum OS (podverzija za Neo hardver)</td></tr>
+   <tr><td><b>Radna stanica</b></td><td>Neo 4000</td><td>Neo Boing Platinum OS (podverzija za Neo hardver), Radionica, više monitora, Pun gas</td></tr>
   </tbody>
  </table></div>
  <h3>Profili korisnika</h3>
@@ -578,10 +578,10 @@ ADDRESS Album
 </section>
 
 <section class="part" id="s7c">
- <h2>7c. Neo 100, Neo Oživi i Neo Boing Platinum OS Lite</h2>
- <p><b>Neo 100</b> je mali računar u tastaturi (ARM ploča, 4 do 8 GB, bez FPGA, VSA-6000 i Satelita, oko €60 do 90). <b>Neo Oživi</b> pokreće sistem sa USB ključa na starim x86 i ARM računarima. Oba koriste <b>Neo Boing Platinum OS Lite</b>.</p>
+ <h2>7c. Neo 100, Neo Oživi i Neo Boing Platinum OS</h2>
+ <p><b>Neo 100</b> je mali računar u tastaturi (ARM ploča, 4 do 8 GB, bez FPGA, VSA-6000 i Satelita, oko €60 do 90). <b>Neo Oživi</b> pokreće sistem sa USB ključa na starim x86 i ARM računarima. Oba koriste <b>Neo Boing Platinum OS</b>.</p>
  <div class="tw"><table>
-  <thead><tr><th>Neo Boing Platinum OS Lite ima</th><th>Nema ili menja</th></tr></thead>
+  <thead><tr><th>Neo Boing Platinum OS ima</th><th>Nema ili menja</th></tr></thead>
   <tbody>
    <tr><td>istu Tvrđavu, Neo Kit, Tipove podataka, Četvorku, Listaj, Tablu, Lux i Neo BASIC</td><td>samo stil Retro i nivo Mirno</td></tr>
    <tr><td>Riznicu kao ogledalo na ključu, sa potpisima</td><td>emulatori umesto FPGA jezgara</td></tr>
@@ -596,13 +596,13 @@ ADDRESS Album
   <li><b>ARM:</b> nekoliko popularnih ploča (klase Raspberry Pi 4 i 5), ne svi ARM uređaji.</li>
   <li><b>Baza „Radi li?“</b> beleži modele koje su korisnici proverili; nepoznat računar prvo pokreće test od 2 minuta.</li>
  </ul>
- <h3>Lite na telefonu</h3>
- <p>Moguće, ali kao eksperimentalna opcija za 2.0. Delovi telefona (modem, kamere, upravljanje baterijom) uglavnom imaju zatvorene drajvere, pa Lite radi samo na telefonima sa otvorenom podrškom (klasa PinePhone, Librem 5, Fairphone i nekoliko starijih Android modela sa postmarketOS spiska), istim Oživi metodom drajvera, sa režimom dodira iz dela 8h i pozivima preko ModemManager-a. Očekivano: dobar za čitanje, poruke, poštu i Četvorku, slabija baterija i kamera nego na Androidu. Procena: oko 200 č-m, verzija 2.0.</p>
+ <h3>NBPOS na telefonu</h3>
+ <p>Moguće, ali kao eksperimentalna opcija za 2.0. Delovi telefona (modem, kamere, upravljanje baterijom) uglavnom imaju zatvorene drajvere, pa NBPOS radi samo na telefonima sa otvorenom podrškom (klasa PinePhone, Librem 5, Fairphone i nekoliko starijih Android modela sa postmarketOS spiska), istim Oživi metodom drajvera, sa režimom dodira iz dela 8h i pozivima preko ModemManager-a. Očekivano: dobar za čitanje, poruke, poštu i Četvorku, slabija baterija i kamera nego na Androidu. Procena: oko 200 č-m, verzija 2.0.</p>
  <h3>Kad i koliko</h3>
  <div class="tw"><table>
   <thead><tr><th>Deo</th><th>Č-M</th><th>Verzija</th></tr></thead>
   <tbody>
-   <tr><td>Neo Boing Platinum OS Lite profil (budžeti memorije, Retro i Mirno, emulatori, ogledalo Riznice)</td><td>50</td><td>1.1</td></tr>
+   <tr><td>Neo Boing Platinum OS profil (budžeti memorije, Retro i Mirno, emulatori, ogledalo Riznice)</td><td>50</td><td>1.1</td></tr>
    <tr><td>Neo 100: nativni drajveri za ploču</td><td>60</td><td>1.1</td></tr>
    <tr><td>Oživi za x86: sloj platforme, komponente Linux drajvera, laboratorija sa 60 do 80 starih računara</td><td>150</td><td>1.5</td></tr>
    <tr><td>Oživi za ARM ploče</td><td>40</td><td>1.5</td></tr>
@@ -614,7 +614,7 @@ ADDRESS Album
 
 <section class="part" id="s7d">
  <h2>7d. Zgušnjavanje: programi i podaci u letu</h2>
- <p>Na Amigi su programi kao Turbo Imploder i PowerPacker „zgušnjavali“ izvršne fajlove: program je na disketi bio upola manji, a raspakivao se sam pri učitavanju. Neo Boing Platinum OS vraća ideju, ali kao uslugu sistema, a ne kao trik u samom programu. Važi i za pun Neo Boing Platinum OS i za Neo Boing Platinum OS Lite.</p>
+ <p>Na Amigi su programi kao Turbo Imploder i PowerPacker „zgušnjavali“ izvršne fajlove: program je na disketi bio upola manji, a raspakivao se sam pri učitavanju. Neo Boing Platinum OS vraća ideju, ali kao uslugu sistema, a ne kao trik u samom programu. Važi i na običnim računarima i na Neo hardveru.</p>
 
  <h3>Ima li to smisla danas</h3>
  <div class="tw"><table>
@@ -643,8 +643,8 @@ ADDRESS Album
   <thead><tr><th>Mesto</th><th>Algoritam</th><th>Zašto</th></tr></thead>
   <tbody>
    <tr><td><code>Sistem:</code> (ROM)</td><td>EROFS sa LZ4 i zstd</td><td>već tako u delu 7; Kurir raspakuje</td></tr>
-   <tr><td><code>Dom:</code> i ostali diskovi, pun Neo Boing Platinum OS</td><td><b>zstd</b>, nivo 3 podrazumevano</td><td>dobar odnos uštede i brzine; raspakivanje je brže od NVMe-a uz Kurir</td></tr>
-   <tr><td><code>Dom:</code> na Neo Boing Platinum OS Lite</td><td><b>zstd</b>, nivo 1</td><td>najbrži zstd nivo, blizu LZ4 brzine, štedi bateriju i slab procesor (Btrfs ne nudi LZ4, pa je ovo njegov najbrži jak izbor)</td></tr>
+   <tr><td><code>Dom:</code> i ostali diskovi, Neo Boing Platinum OS (podverzija za Neo hardver)</td><td><b>zstd</b>, nivo 3 podrazumevano</td><td>dobar odnos uštede i brzine; raspakivanje je brže od NVMe-a uz Kurir</td></tr>
+   <tr><td><code>Dom:</code> na Neo Boing Platinum OS</td><td><b>zstd</b>, nivo 1</td><td>najbrži zstd nivo, blizu LZ4 brzine, štedi bateriju i slab procesor (Btrfs ne nudi LZ4, pa je ovo njegov najbrži jak izbor)</td></tr>
    <tr><td><code>RAM:</code>, <code>RAD:</code>, sažeta radna memorija</td><td><b>LZ4</b></td><td>važi samo brzina; isto kao u delu 7</td></tr>
    <tr><td>Arhive i dugo čuvanje (Arhiva, Čuvar, M-DISC)</td><td><b>xz</b> ili <b>zstd</b> nivo 19 i više</td><td>najveća ušteda, pakovanje je sporo ali se radi retko</td></tr>
   </tbody>
@@ -667,9 +667,9 @@ ADDRESS Album
  <ul>
   <li><b>Pločica Disk</b> (deo 8i): malo lice pokazuje slobodan prostor, veliko lice i koliko je zgušnjavanje uštedelo („Ušteđeno 38 GB“).</li>
   <li><b>Dugme „Zgusni“</b>, omaž Imploderu: ponovo zgusne veće fascikle jačim nivoom, u pozadini, dok je računar na struji (Dispečer, klasa 3). Napredak u stilu Retro ima mirne trake u bojama, u duhu Imploderovih pruga, bez treperenja.</li>
-  <li><b>U Lite verziji</b> isto dugme i ista pločica; podrazumevani nivo je niži, a jače zgušnjavanje se pokreće samo na struji.</li>
+  <li><b>Na običnim računarima</b> isto dugme i ista pločica; podrazumevani nivo je niži, a jače zgušnjavanje se pokreće samo na struji.</li>
  </ul>
- <p class="meta">Procena: zgusnuti programi u učitavaču, rečnici, politika kompresije u Skladištu, komande Crunch i Decrunch, PAR2 uz arhive, pločica Disk: 15 č-m. Lite koristi isti kod.</p>
+ <p class="meta">Procena: zgusnuti programi u učitavaču, rečnici, politika kompresije u Skladištu, komande Crunch i Decrunch, PAR2 uz arhive, pločica Disk: 15 č-m. Obični računari koriste isti kod.</p>
 </section>
 
 <section class="part" id="s8">
@@ -797,7 +797,7 @@ ADDRESS Album
   <li><b>Sopstveni bitmap font i ikone</b> u duhu ranih 80-ih, latinica i ćirilica.</li>
   <li><b>„Mehanički“ zvučni set:</b> kvrcanje releja, zujanje diska i kratak pisak, snimljeni za Neo (CC0), kao četvrta zvučna tema uz Kristal, Drvo i Čip.</li>
   <li><b>Pravougaoni pikseli po izboru:</b> Panorama prikazuje Sto u rezoluciji 720 × 364 sa pikselima višim nego širim, kao na originalu, ili u kvadratnim pikselima za oštrinu.</li>
-  <li>Radi i u Neo Boing Platinum OS Lite, jer je najlakša tema od svih.</li>
+  <li>Radi i u Neo Boing Platinum OS, jer je najlakša tema od svih.</li>
  </ul>
  <h3>Kako se to vidi u radu</h3>
  <ol>
@@ -1021,7 +1021,7 @@ ADDRESS Album
    <tr><td><b>Kalendar i kontakti</b></td><td>CalDAV i CardDAV (Rokovnik), DAVx⁵ na Androidu</td><td>da</td><td>da, ugrađeno u iOS</td></tr>
   </tbody>
  </table></div>
- <p class="meta">iPhone ostaje ograničen jer Apple ne otvara poruke (iMessage) ni dublji pristup. Sve gore radi i u Neo Boing Platinum OS Lite.</p>
+ <p class="meta">iPhone ostaje ograničen jer Apple ne otvara poruke (iMessage) ni dublji pristup. Sve gore radi i u Neo Boing Platinum OS.</p>
  <h3>Neo asistent: otvoreni model, po izboru</h3>
  <ul>
   <li><b>Podrazumevano isključeno</b>, sa tri nivoa: isključeno, samo otvoreni lokalni model (Pitaj Neo), i lokalni plus pretraga veba (računar napuštaju samo reči pretrage). Nijedan model iz oblaka neke kompanije nije ugrađen. Jedan prekidač u Podešavanjima i fizički mrežni prekidač to potvrđuju.</li>
@@ -1159,7 +1159,7 @@ ADDRESS Album
  </table></div>
  <ul>
   <li><b>Staklo crta Zrak</b> u sloju kompozitora, pa ne troši procesor. Na bateriji, na nivou Mirno, u temi Kontrast i uz „Smanji providnost“ (Pristupačnost) Traka sama postaje neprovidna.</li>
-  <li><b>Neo Boing Platinum OS Lite, Neo 100 i Oživi</b>: Traka je uvek neprovidna (Srebro ili Klasik), jer bi zamućenje na starim grafičkim čipovima trošilo previše; pločice rade, uz najviše šest živih odjednom.</li>
+  <li><b>Neo Boing Platinum OS, Neo 100 i Oživi</b>: Traka je uvek neprovidna (Srebro ili Klasik), jer bi zamućenje na starim grafičkim čipovima trošilo previše; pločice rade, uz najviše šest živih odjednom.</li>
   <li><b>Režim dodira</b>: Traka se pretvara u pogled Otvoreno (žive karte iz dela 8h), a pločice idu u pogled Događaji i na zaključan ekran.</li>
  </ul>
 
@@ -1184,7 +1184,7 @@ ADDRESS Album
   <li><b>Replikant</b> (BeOS) je pločica koju daje veliki program: Gramofon kontrole ili grafik iz Abakusa prevuku se iz programa na Sto.</li>
  </ul>
  <p>Za programere to je jedan manifest, jedan Neo Kit okvir i jedan Lux port, bez obzira da li je reč o pločici, Pomagaču ili replikantu.</p>
- <p class="meta">Procena: Police i Pomagači rastu sa 30 na 50 č-m (okvir pločica i <code>neo-tile</code>, sedam pločica, Traka sa četiri izgleda, rasporedi). Lite verzija deli isti kod.</p>
+ <p class="meta">Procena: Police i Pomagači rastu sa 30 na 50 č-m (okvir pločica i <code>neo-tile</code>, sedam pločica, Traka sa četiri izgleda, rasporedi). Obični računari dele isti kod.</p>
 </section>
 
 <section class="part" id="s8j">
@@ -1196,7 +1196,7 @@ ADDRESS Album
   <li><b>Školjka</b> je prozor Neo DOS-a. Otvara se tasterom Win+Enter, iz Neo menija („Nova Školjka“), ili kucanjem <code>&gt;</code> u komandnoj paleti, pa se komanda izvrši bez otvaranja prozora.</li>
   <li><b>DOS ekran ispod Stola:</b> kao kod ekrana koji se spuštaju (deo 8), povucite Sto nadole i ispod je ceo DOS ekran. Taster Win+Esc ga spušta i vraća.</li>
   <li><b><code>LoadDesk</code> i <code>EndDesk</code></b> (prihvata se i <code>LoadWB</code>, iz navike) pale i gase Sto. Kad se Sto ugasi, otvoreni programi se uspavaju kroz Hronos i vraćaju se kad se Sto ponovo upali; komandni prozori i servisi rade dalje.</li>
-  <li><b>Pokretanje bez Stola</b> je izbor pri paljenju (taster D) i režim za servere, kućne servere i popravku. <b>Neo Boing Platinum OS Lite se isporučuje sa Neo Stolom</b>, kao i pun Neo Boing Platinum OS; samo DOS je po izboru, ne podrazumevano.</li>
+  <li><b>Pokretanje bez Stola</b> je izbor pri paljenju (taster D) i režim za servere, kućne servere i popravku. <b>Neo Boing Platinum OS se isporučuje sa Neo Stolom</b>, i na običnim računarima i na Neo hardveru; samo DOS je po izboru, ne podrazumevano.</li>
  </ul>
 
  <h3>Zašto AmigaDOS stil</h3>
@@ -1247,7 +1247,7 @@ ADDRESS Album
   <li><b>Tekst kao komanda</b> (deo 8b) važi i za DOS redove: srednji klik na <code>Assign Posao: Dom:Firma</code> u belešci izvrši ga.</li>
   <li>Svaka radnja u Ormaru ima svoju DOS komandu, a „Snimi šta radim“ (deo 8f) može da napravi DOS skriptu umesto Lux skripte.</li>
  </ul>
- <p class="meta">Procena: Neo DOS (ljuska, oko 45 komandi sa šablonima, Assign, skripte, cevi, pomoć, jezici, Prevodilac, pokretanje bez Stola) 35 č-m, uz postojećih 5 za Školjku kao program. Neo Boing Platinum OS Lite koristi isti kod.</p>
+ <p class="meta">Procena: Neo DOS (ljuska, oko 45 komandi sa šablonima, Assign, skripte, cevi, pomoć, jezici, Prevodilac, pokretanje bez Stola) 35 č-m, uz postojećih 5 za Školjku kao program. Neo Boing Platinum OS koristi isti kod.</p>
 </section>
 
 <section class="part" id="s8k">
@@ -1267,7 +1267,7 @@ ADDRESS Album
    <tr><td><b>Spremnik foldera</b></td><td>Opus 4 „buffer list“</td><td>Nedavno otvoreni folderi ostaju učitani, pa je povratak trenutan; spisak se otvara klikom na putanju.</td></tr>
    <tr><td><b>„Stane li?“</b></td><td>Opus 4 „CheckFit“</td><td>Pre kopiranja pokaže da li izabrano staje na odredište (USB, kertridž, M-DISC) i koliko ostaje.</td></tr>
    <tr><td><b>Traži i Veličina</b></td><td>Opus 4 „Hunt“, „GetSizes“</td><td>Traženje fajla po celom disku i stvarna veličina foldera, u pozadini.</td></tr>
-   <tr><td><b>Dvojac bez Stola</b></td><td>Norton Commander u DOS-u</td><td>Isti Dvojac radi i kao tekstualni program na DOS ekranu (deo 8j), za servere, popravku i Lite bez Stola.</td></tr>
+   <tr><td><b>Dvojac bez Stola</b></td><td>Norton Commander u DOS-u</td><td>Isti Dvojac radi i kao tekstualni program na DOS ekranu (deo 8j), za servere, popravku i NBPOS bez Stola.</td></tr>
   </tbody>
  </table></div>
 
@@ -1301,7 +1301,7 @@ ADDRESS Album
   <li><b>Objekat pa radnja</b> (deo 8b): prvo se izabere fajl, pa dugme; isti redosled kao svuda.</li>
   <li><b>Neo DOS</b> je jezik dugmića, a Prevodilac (deo 8j) pokazuje Linux ekvivalent i ovde.</li>
   <li><b>Zgušnjavanje</b> (deo 7d) i arhive su gotova dugmad; pločica Disk vodi pravo u Dvojac.</li>
-  <li><b>Pun Neo Boing Platinum OS i Lite</b> imaju isti Ormar Pro; Lite crta Dvojac u stilu Retro, a tekstualni Dvojac radi i bez Stola.</li>
+  <li><b>Neo Boing Platinum OS na običnim računarima i njegova optimizovana podverzija za Neo hardver</b> imaju isti Ormar Pro; na običnim računarima Dvojac se crta u stilu Retro, a tekstualni Dvojac radi i bez Stola.</li>
  </ul>
  <p class="meta">Procena: Dvojac (prozor i tekstualni), banke dugmića i uređivač, radnje tipova fajlova, okidači, korisnički meniji, deljenje: 30 č-m, uz postojećih 45 za fajlove u Lako režimu i Ormar Pro module.</p>
 </section>
@@ -1568,9 +1568,9 @@ ADDRESS Album
  <div class="tw"><table>
   <thead><tr><th>Verzija</th><th>Okvirno</th><th>Donosi</th></tr></thead>
   <tbody>
-   <tr><td><b>1.1</b></td><td>3 do 4 meseca posle 1.0</td><td>Android soba, Neo Radionica, Neo 100 i Neo Boing Platinum OS Lite, P1 aplikacije koje nisu stigle, Neo Karte, otvoreni lokalni model za Pitaj Neo (pomereno u 1.2, koraci 668 do 672), prve ispravke iz prakse</td></tr>
+   <tr><td><b>1.1</b></td><td>3 do 4 meseca posle 1.0</td><td>Android soba, Neo Radionica, Neo 100 i Neo Boing Platinum OS, P1 aplikacije koje nisu stigle, Neo Karte, otvoreni lokalni model za Pitaj Neo (pomereno u 1.2, koraci 668 do 672), prve ispravke iz prakse</td></tr>
    <tr><td><b>1.5</b></td><td>oko 9 meseci posle 1.0</td><td>Neo Studio, Montaža, Emisija, Tok preko više Neo računara u kući, Neo Oživi za stare x86 i ARM računare</td></tr>
-   <tr><td><b>2.0</b></td><td>oko 18 meseci posle 1.0</td><td>ReactOS box, Neo Boing Platinum OS Lite za telefone, izvoz iz Neo Studija za Android i iOS, nova generacija hardvera, Ras ako je potrebna</td></tr>
+   <tr><td><b>2.0</b></td><td>oko 18 meseci posle 1.0</td><td>ReactOS box, Neo Boing Platinum OS za telefone, izvoz iz Neo Studija za Android i iOS, nova generacija hardvera, Ras ako je potrebna</td></tr>
   </tbody>
  </table></div>
  <p>Posle 1.0 timovi se smanjuju na oko 65 ljudi za održavanje, nove verzije i podršku programerima, uz deset godina ažuriranja za svaki model, kako je obećano u Neo principima.</p>

@@ -115,7 +115,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
       <a class="back" href="neo-demos.html">← All demos</a>
       <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="brand"><img src="dijana.svg" alt="Dijana, the system logo"><h1>Screen drag: a homage to the Amiga</h1></div>
-      <p>Grab the title bar of a full-screen program and pull it down: the desk shows underneath, or the program behind it. Let go and the screen stays where you dropped it, as on the Amiga. The second mode shows windows sliding into the Bar when they minimise, as in Windows. Simulated in the browser. <span class="tag">planned for Lite</span></p>
+      <p>Grab the title bar of a full-screen program and pull it down: the desk shows underneath, or the program behind it. Let go and the screen stays where you dropped it, as on the Amiga. The second mode shows windows sliding into the Bar when they minimise, as in Windows. Simulated in the browser. <span class="tag">planned for 1.0</span></p>
     </div>
     <div class="ctl">
       <label>Mode</label>
@@ -172,7 +172,7 @@ DH0:&gt; _</div></div>
   <section class="how">
     <div class="card"><h2>On the Amiga</h2><p>Every program could open its own screen, with its own resolution and colours. Screens stood one behind another; you pulled a title bar down to see the screen behind, and the depth gadget changed the order. The video chip did it live, switching mode line by line.</p></div>
     <div class="card"><h2>In Neo Boing Platinum OS</h2><ul><li>No layered video modes any more: the graphics card sends one picture. A full-screen program is one surface in the compositor.</li><li>When you drag, the compositor only moves that surface and draws what is underneath: the desk or the next program. The program redraws nothing.</li><li>A program can run at its own resolution (for example 640 × 400 for old software); the compositor scales it, so the screen looks like its own.</li><li>A depth button, Super+M for the next screen, three fingers down on touch.</li><li>Windows slide into the Bar and back, as in Windows, with a choice of No motion / Calm / Brisk; it respects reduced motion.</li><li><b>Pro, advanced setting:</b> widgets (Clock, Meter, Calendar, notes) live on a screen of their own behind the programs. Pull a program down to see them, pull them down too to see the desk. Tick “Widgets as a screen behind” under the monitor.</li></ul></div>
-    <div class="card"><h2>When it comes</h2><p>Planned for Lite, part of the compositor work (a buffer per window), after minimising to the Bar, which already works in the ISO. It needs no Neo hardware: it runs on an ordinary PC and on a Raspberry Pi 5. A video follows once the feature is in the code.</p></div>
+    <div class="card"><h2>When it comes</h2><p>Planned for 1.0, part of the compositor work (a buffer per window), after minimising to the Bar, which already works in the ISO. It needs no Neo hardware: it runs on an ordinary PC and on a Raspberry Pi 5. A video follows once the feature is in the code.</p></div>
   </section>
 
   <footer>Neo Boing Platinum OS · this is a simulation in the browser, not a recording of the system · Dijana is the system logo · AmigaOS and Windows belong to their owners; NBPOS takes the idea, not the code or the look.</footer>

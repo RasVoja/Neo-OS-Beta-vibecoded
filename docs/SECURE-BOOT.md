@@ -1,10 +1,10 @@
 # Secure Boot
 
-The normal stick (GRUB, `neo-boing-platinum-os-lite-x86_64.iso`) does **not**
+The normal stick (GRUB, `neo-boing-platinum-os-x86_64.iso`) does **not**
 start with Secure Boot on: GRUB's shim check cannot verify Fortress, which is an
 ELF file, not a signed PE. For PCs with Secure Boot there is a second image:
 
-    neo-boing-platinum-os-lite-x86_64-secureboot.img
+    neo-boing-platinum-os-x86_64-secureboot.img
 
 Write it to a USB stick as a disk image (Rufus in DD mode, balenaEtcher, or
 `dd`). It starts only on UEFI PCs, with Secure Boot on or off.

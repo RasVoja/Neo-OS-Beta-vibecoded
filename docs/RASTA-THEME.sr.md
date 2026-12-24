@@ -1,6 +1,6 @@
 # Rasta / Reggae izgled i paket Root Sounds
 
-*Dodato 30. novembra 2026. Koraci 382 do 384 i deo 385 kodirani (2. i 3. decembar 2026, vidi *Šta je kodirano*); 386 do 388 još plan. Koraci kodiranja 382 do 388. [lite]: ne treba Neo hardver.*
+*Dodato 30. novembra 2026. Koraci 382 do 384 i deo 385 kodirani (2. i 3. decembar 2026, vidi *Šta je kodirano*); 386 do 388 još plan. Koraci kodiranja 382 do 388. [1.0]: ne treba Neo hardver.*
 
 **Prioritet (vlasnik, 3. decembar 2026): rezervisani koraci na kraju plana distroa.** Sve odluke sa ove strane i predlog za sopstvenu muziku su prihvaćeni; koraci se kodiraju poslednji, a vlasnik se tada podseća. Delovi osnovnog sistema koji tada ulaze u ISO: izgled Korenje kao opciona tema (382), izgled gramofona (383), Dijana Korenje (384), egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (385) i čuvar ekrana *Dub talasi* sa zvukom starta (386). Paket Root Sounds (387) ostaje van ISO-a dok ne stigne pismena dozvola izdavača.
 
@@ -27,7 +27,7 @@ Vlasnik, koji i sam snima rege kao **Ras Voja**, tražio je rastafarijansku temu
 
 Isto kao lista: korak 382 sada ima tri pozadine i Roots ikone u Neo meniju (Pozadina · Backdrop menja pozadinu); korak 383 je pločica Gramofon, čija se ploča vrti na 33 ili 45, sa ručicom koja prelazi i diže se (uključen uz Roots, ili iz Neo meni › Gramofon u svakom izgledu); korak 384 je Dijana Korenje sa kapom, naočarima i slušalicama, koja klima u ritmu, i još prazno mesto za gosta; egg-ovi koraka 385 stigli su 2. decembra.
 
-**Još nije:** zvuk. Lite još nema audio drajver, pa se ploča vrti bez muzike, a skank, dub eho i zvuk starta se ne puštaju; dolaze sa HD audio drajverom i sa vlasnikovim instrumentalima (vidi *Sopstvena muzika Ras Voje*). Takođe još nije: *Manje pokreta* (dolazi sa Podešavanjima), pozadine kao fajlovi u 4K i 1366 x 768 (sada se crtaju za svaku veličinu desktopa), *Dub talasi* (386), paket Root Sounds (387), demo i video (388). Mesto za gosta ostaje prazno dok ne nacrtamo našeg drugog stanara ([RESIDENTS.sr.md](RESIDENTS.sr.md)).
+**Još nije:** zvuk. NBPOS još nema audio drajver, pa se ploča vrti bez muzike, a skank, dub eho i zvuk starta se ne puštaju; dolaze sa HD audio drajverom i sa vlasnikovim instrumentalima (vidi *Sopstvena muzika Ras Voje*). Takođe još nije: *Manje pokreta* (dolazi sa Podešavanjima), pozadine kao fajlovi u 4K i 1366 x 768 (sada se crtaju za svaku veličinu desktopa), *Dub talasi* (386), paket Root Sounds (387), demo i video (388). Mesto za gosta ostaje prazno dok ne nacrtamo našeg drugog stanara ([RESIDENTS.sr.md](RESIDENTS.sr.md)).
 
 ![Roots desktop: pozadine Korenje, Vinil i Sound system sa Gramofonom (QEMU, 800 x 600)](img/roots-desk.png)
 

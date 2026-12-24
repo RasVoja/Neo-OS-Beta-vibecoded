@@ -2,7 +2,7 @@
 
 **English** · [Srpski](MORE-IN-EACH.sr.md) · Plan, 28 November 2026.
 
-**The rule** (Vojin, 28 November 2026): NBPOS grows by giving the programs it already has more to do, not by adding new programs. We do not need two browsers, but one browser can have two web engines. A cleaning tool does not need its own icon when Caretaker can have a tab for it. Every idea below follows that rule. All of it is **[lite]**: software only, on ordinary x86_64 and ARM computers.
+**The rule** (Vojin, 28 November 2026): NBPOS grows by giving the programs it already has more to do, not by adding new programs. We do not need two browsers, but one browser can have two web engines. A cleaning tool does not need its own icon when Caretaker can have a tab for it. Every idea below follows that rule. All of it is **[1.0]**: software only, on ordinary x86_64 and ARM computers.
 
 Credits are given as fairly as we can; where a detail of an original still needs checking, the line says so.
 

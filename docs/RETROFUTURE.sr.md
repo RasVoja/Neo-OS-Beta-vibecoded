@@ -1,6 +1,6 @@
 # Retrofutura: izgledi Mesingana radionica i Anarho, deljenje, Biblioteka i slogani
 
-*U planu od 30. novembra 2026. Sve na ovoj strani je **[lite]**: radi na običnim x86_64 i ARM računarima, ne treba Neo hardver, a oba izgleda su **opciona**. Podrazumevani izgled ostaje Neo Srebro. English: [RETROFUTURE.md](RETROFUTURE.md).*
+*U planu od 30. novembra 2026. Sve na ovoj strani je **[1.0]**: radi na običnim x86_64 i ARM računarima, ne treba Neo hardver, a oba izgleda su **opciona**. Podrazumevani izgled ostaje Neo Srebro. English: [RETROFUTURE.md](RETROFUTURE.md).*
 
 **Zašto** (Vojin, 29. i 30. novembar 2026): „steampunk tema bi dobro išla uz tajno poboljšane peer2peer mogućnosti, lakše deljenje fajlova među ljudima na ovoj temi i pristup anarhističkim otvorenim bibliotekama na ENGL i SRB”, uz crveno-crnu anarhističku temu; teme koje daju skinove sistemskim programima, posebno muzičkom plejeru, i po jednu vizuelizaciju u svom stilu; i najbolji futur-retro slogani i motivi pretočeni u propagandni materijal, skrivene šale (easter eggs), animacije i efekte, i opravdanje postojanja sistema na svim nivoima. Ime sistema ostaje **Neo Boing Platinum OS**; *Retrofutura* je podcelina ispod njega.
 
