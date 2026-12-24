@@ -88,6 +88,16 @@ Još nije urađeno: radni sto koji crta Neo BOOPSI prozore (Neo Kit prozor sa 61
 
 **Moj prvi program, red vožnje (primer za SDK, nije u OS-u):** isti niz naredbi kao u engleskom dokumentu (`UI NEW group` ... `UI SHOW`). Klizač za sat jednom beleškom upisuje vrednost u tekst, dugme *Sada* vraća sat na 12, a sa dužim ćiriličnim natpisom prozor sam raste.
 
+### Runda 25: Neo BASIC i tastatura
+
+| Deo | Običan korisnik | Napredni korisnik |
+|---|---|---|
+| Reči Neo BASIC-a `NEWOBJECT(klasa$[, roditelj])`, `SETATTR id, atribut$, vrednost`, `GETATTR(id, atribut$)`, `NOTIFY izvor, atribut$, [kada,] cilj, atribut$[, vrednost]` | — | program pravi iste objekte kao `UI` (i `DOS "UI SHOW"` ih crta); tekst ide sa `SETATTR id, "text", t$` |
+| Tastatura: Tab, Shift+Tab, strelice, razmak | Tab ide između dugmadi i klizača, razmak pritiska | `UI TASTER TAB|NAZAD|LEVO|DESNO|GORE|DOLE|RAZMAK` (EN `UI KEY ...`); klizač ide za jedan, gore i dole za desetinu; objekat sa fokusom se crta `<--->` |
+| Jedan poziv za skripte | — | `Ui::call(op, brojevi, reči)`, brojevi `CALL_NEW` do `CALL_TEXT`, koje Neo BASIC-ov `Host::ui` prosleđuje |
+
+Red vožnje u Neo BASIC-u je isti program kao u engleskom dokumentu (`g = NEWOBJECT("group")` ... `DOS "UI SHOW"`).
+
 ## Inspired by
 
 | Izvor | Platforma | Godina |

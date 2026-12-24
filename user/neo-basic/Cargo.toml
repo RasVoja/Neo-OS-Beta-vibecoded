@@ -11,3 +11,6 @@ bench = false
 
 [dependencies]
 neo-locale = { path = "../neo-locale" }
+
+[dev-dependencies]
+neo-ui = { path = "../neo-ui" }

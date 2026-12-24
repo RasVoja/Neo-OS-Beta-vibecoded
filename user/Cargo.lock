@@ -60,6 +60,7 @@ name = "neo-basic"
 version = "0.1.0"
 dependencies = [
  "neo-locale",
+ "neo-ui",
 ]
 
 [[package]]

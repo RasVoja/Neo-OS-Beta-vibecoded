@@ -40,6 +40,7 @@ const F1: u16 = 59;
 const F2: u16 = 60;
 const F4: u16 = 62;
 const F10: u16 = 68;
+const TAB: u16 = 15;
 /// The Menu key, right of the right Win key (KEY_COMPOSE in Linux).
 const MENU: u16 = 127;
 const KP_ENTER: u16 = 96;
@@ -356,6 +357,12 @@ impl Keys {
                 self.neo_tap = true;
                 return Some(CLOSE_TAP as char);
             }
+            // Alt+Tab: the next window, as Win+Tab (step 1357, as in
+            // Windows); Alt+Shift+Tab too, so it does not switch the layout.
+            TAB if down && self.alt => {
+                self.neo_tap = true;
+                return Some('\t');
+            }
             // F1: help for the program in front (step 733).
             F1 if down => {
                 self.neo_tap = true;
@@ -476,6 +483,18 @@ mod tests {
         let mut k = Keys::default();
         press(&mut k, &[(LSHIFT, true), (LALT, true), (RALT, true), (RALT, false), (LALT, false), (LSHIFT, false)]);
         assert!(matches!(k.layout, Layout::Us));
+    }
+
+    #[test]
+    fn alt_tab_is_the_desks_next_window() {
+        let mut k = Keys::default();
+        let mut out = [0u8; 4];
+        press(&mut k, &[(LALT, true)]);
+        let n = k.key_bytes(TAB, true, &mut out);
+        assert_eq!(&out[..n], b"\t");
+        assert!(k.modifiers() & NEO != 0);
+        press(&mut k, &[(LALT, false)]);
+        assert!(k.modifiers() & NEO == 0);
     }
 
     #[test]

@@ -605,6 +605,19 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ct. Neo BASIC objects, Tab, Alt+Tab (24 December 2026, round 25)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | On the desk open two windows (Neo DOS and Prefs), then **Alt+Tab** a few times | each press brings the next window to the front, as Win+Tab |
+| 2 | Hold Alt and press Shift, let go | the keyboard layout still switches (Alt+Shift), Alt+Tab did not break it |
+| 3 | `UI CLEAR`, `UI NEW group`, `UI NEW slider IN 0`, `UI NEW button IN 0 Sada`, then `UI KEY TAB`, `UI KEY RIGHT`, `UI SHOW 12` | *Focus: #1 slider value=1*; the slider is drawn `<=--->` style (angle brackets) |
+| 4 | `BASIC g=NEWOBJECT("group"):s=NEWOBJECT("slider",g):SETATTR s,"value",40:DOS "UI SHOW 10"` | a frame with a slider filled to about 40 % |
+
+Same as a list: 1) Alt+Tab; 2) Alt+Shift still switches the layout; 3) Tab and arrows in UI; 4) objects from Neo BASIC.
+
 ## 4cs. Neo BOOPSI and OPENLIBRARY (24 December 2026, round 24)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes. This is a tool for people who write programs; the window on the desk comes later.

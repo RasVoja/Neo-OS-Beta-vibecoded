@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ct. Objekti iz Neo BASIC-a, Tab, Alt+Tab (24. decembar 2026, runda 25)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Na stolu otvori dva prozora (Neo DOS i Podešavanja), pa nekoliko puta **Alt+Tab** | svaki pritisak donosi sledeći prozor napred, kao Win+Tab |
+| 2 | Drži Alt i pritisni Shift, pusti | raspored tastature se i dalje menja (Alt+Shift), Alt+Tab ga nije pokvario |
+| 3 | `UI CLEAR`, `UI NEW group`, `UI NEW slider IN 0`, `UI NEW button IN 0 Sada`, pa `UI TASTER TAB`, `UI TASTER DESNO`, `UI SHOW 12` | *Fokus: #1 slider value=1*; klizač je nacrtan sa uglastim zagradama `< >` |
+| 4 | `BASIC g=NEWOBJECT("group"):s=NEWOBJECT("slider",g):SETATTR s,"value",40:DOS "UI SHOW 10"` | okvir sa klizačem popunjenim oko 40 % |
+
+Isto kao spisak: 1) Alt+Tab; 2) Alt+Shift i dalje menja raspored; 3) Tab i strelice u UI; 4) objekti iz Neo BASIC-a.
+
 ## 4cs. Neo BOOPSI i OTVORIBIBLIOTEKU (24. decembar 2026, runda 24)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta. Ovo je alat za one koji pišu programe; prozor na stolu dolazi kasnije.

@@ -68,7 +68,7 @@ Desk keys (steps 128 and 130), on every keyboard: they belong to the desk and ne
 
 | Keys | What happens | Origin |
 | --- | --- | --- |
-| Neo + Tab | The next window, minimized ones too (they slide out of the Bar) | *Inspired by:* Windows Alt+Tab (PC, 1990) |
+| Win+Tab (also Alt+Tab) | The next window, minimized ones too (they slide out of the Bar) | *Inspired by:* Windows Alt+Tab (PC, 1990) |
 | Neo + H | Minimize the front window: it slides into its Bar button | *Inspired by:* Hide in classic Mac OS (Mac, 1988) |
 | Neo + W | Close the front window (its program is asked first) | *Inspired by:* Cmd+W (Mac, 1984) |
 | Neo + F | The front window becomes a screen of its own, and back | *Inspired by:* AmigaOS custom screens (Amiga, 1985) |
