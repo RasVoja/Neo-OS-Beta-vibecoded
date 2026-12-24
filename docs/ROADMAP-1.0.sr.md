@@ -12,6 +12,8 @@ Vlasnik je tražio (29. novembra 2026): *„Prioritizuj i primeni sve navedene i
 
 **Grafički izlaz za svaku opciju** (vlasnik, 18. decembar 2026): svaka opcija i podešavanje u 1.0, 1.1 i 1.2, i u svakom kasnijem apdejtu, ima **grafički izlaz**: prozor, Gramofon, Traku, Dijanu ili stranu u Podešavanjima (Prefs). Korak koji daje samo Neo DOS komandu ili rezultat u komandnoj liniji nije završen. Svaka takva opcija nosi napomenu *isto i iz Neo DOS-a i Neo BASIC-a*, tako da se ista stvar radi sa Stola, iz Neo DOS-a i iz Neo BASIC-a. Koraci koji zasad navode samo komandu nabrojani su u odeljku [Grafički izlaz za svaku opciju](#grafički-izlaz-za-svaku-opciju-provera-od-18-decembra-2026); nijedan korak nije prenumerisan ni dodat.
 
+**Pravilo: kompletna pomoć, dokumentacija, uputstva i tutorijali na kraju svake verzije** (vlasnik, 23. decembar 2026: *„Uradi kompletan help, docs, user manuals i tutoriale na kraju 1.0 za softver koji ulazi u tu verziju, isto i za 1.1, 1.2 i 1.3 i upiši kao pravilo”*). Verzije 1.0, 1.1, 1.2 i 1.3 završavaju se **zaključnom rundom pomoći**: za svaki program i svaku funkciju koju ta verzija isporučuje gotovi su (1) pomoć u programu (F1, Pomoć › Ovaj program), (2) dokumentacija u `docs/`, (3) korisničko uputstvo (*Uputstvo* i *Priručnik*, HTML i PDF iz jednog izvora) i (4) tutorijali, interaktivni u programu gde program to podržava, inače korak po korak sa slikama pravog programa. Sve na srpskom (latinica i ćirilica iz istog izvora) i engleskom zajedno, nijedan jezik ne kasni. Verzija nije gotova dok zaključna runda nije gotova. Pravilo ne briše korake 733 do 737 i 754: oni grade pomoć usput, a zaključna runda proverava i dopunjuje sve što verzija nosi, uključujući programe iz Linux kutije i nove režime postojećih programa. Procena po verziji je u tabeli [Pomoć i uputstva na kraju verzije](#pomoć-i-uputstva-na-kraju-verzije-pravilo-od-23-decembra-2026). Još bez broja koraka.
+
 **Pravilo: Jednostavan izgled u svakom Neo programu, i u igrama** (vlasnik, 23. decembar 2026: *„Ugradi Jednostavno (simple, tamna tema), tj. jednostavno-lako mod prikaza, kao princip za sve Neo aplikacije, čak i igre.”*). Svaki Neo program i svaka Neo igra ima **Jednostavan izgled** (EN *Simple*), istu ideju kao NeoFilm Jednostavno (koraci 1092 do 1101): mirna **tamna tema**, nekoliko velikih radnji programa napred, ostalo na jedan klik pod *Još* ili na nivou *Stručno*, ništa se ne oduzima. Jedan prekidač za ceo sistem *Podešavanja › Izgled › Jednostavan izgled* (podrazumevano uključen za novog korisnika i uvek u Dečjoj sobi) i isti prekidač po programu u njegovom uglu podešavanja i u padajućem meniju *Prikaz › Jednostavan izgled*; Neo DOS `SIMPLE ON | OFF [program]`, Neo BASIC `SIMPLE`; čuva se po profilu u `ENVARC:simple`. U igrama Jednostavno znači veliki meniji, podrazumevani tasteri (strelice ili W A S D, Space, Ctrl, Esc ili P, nikad Z ili Y), lak nivo težine i pomoć na ekranu. Programi iz Linux kutije ga dobijaju gde njihov toolkit dozvoljava (Qt i GTK stilovi, koraci 723 do 728 i 750). Pravi se jednom u `neo-ui.library` (korak 1118); svaki novi korak programa ili igre donosi svoj Jednostavan izgled.
 
 **Pravilo: Neo programi koriste što više mogućnosti OS-a** (vlasnik, 23. decembar 2026). Svaki program, naš ili preuzet iz slobodnog softvera, i svaka igra koristi usluge OS-a umesto svojih kopija: datatipove za fajlove, logička imena (`WORK:`, `FONTS:`, `LIBS:`), Lux port i `neo-bridge.library`, Plumber i Smart Drop, snimke Vremeplova, Mozak i DreamCatcher, Gramofon za zvuk i muziku, Pločice i režim vidžeta, Pomoć i Neo Vodič, izveštaj Grim Reaper-a, Neo DOS i Neo BASIC, pravilo grafičkog izlaza iznad. Korak se proverava prema ovom spisku pre nego što se računa kao završen. Pravilo ne dodaje korake: svaki korak nosi svoj deo (FLOSS programi: koraci 1080 do 1091).
@@ -1046,6 +1048,20 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 **Dodato 24. decembra 2026 (koraci 1248 do 1259, sto koji nije ravan, [DESK-25D.sr.md](DESK-25D.sr.md)):** 1.0 raste za **15 č-m** (1249 do 1256, 1258, deo 1257 za 1.0 i oko 6 č-m za Intel Arc 3D drajver iz 1259, koji ranije nije bio ni u jednom koraku), 1.1 za **2,5 č-m** (1248 i deo 1257 za 1.1). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju. Sledeći slobodan korak: 1260.
 
 **Dodato 24. decembra 2026 (koraci 1260 do 1266, drajveri, [DRIVER-PLAN.sr.md](DRIVER-PLAN.sr.md)):** 1.0 raste za **5,5 č-m** (1261, 1264, ostatak 1265, 1266); 1260 izdvaja 8 č-m iz 333 do 336, a 1262 i 1263 su unutar osnove od 5 350 č-m, pa ništa ne dodaju. Sledeći slobodan korak: 1267.
+
+### Pomoć i uputstva na kraju verzije (pravilo od 23. decembra 2026)
+
+Zaključna runda pomoći za svaku verziju (pravilo na vrhu strane). Brojevi su **procena**, dodatak na korake koji već grade pomoć; još bez broja koraka. 1 č-m = 160 sati.
+
+| Verzija | Šta zaključna runda pokriva | Već u planu | Dodatak (oko) |
+| --- | --- | --- | --- |
+| **1.0** | pomoć, docs, puno uputstvo i tutorijali za radnu površinu, Neo DOS, Neo BASIC i sve programe 1.0 (deo 735 i 737 dolazi ranije, za programe 1.0) | 733, 734: 4 č-m; 754 mesečno | **10 č-m** |
+| **1.1** | isto za programe i funkcije 1.1 (profili, Mozak, Office, igre, škola, hardver 2000 do 2027), osvežena uputstva programa 1.0 koji su se promenili | 735, 736: 7,5 č-m | **5 č-m** |
+| **1.2** | isto za 1.2 (VR, Neo asistent, rukopis i dodir, Linux programi u Neo izgledu, AROS i alati za developere, internet sa telefona) | 737: 4 č-m | **5 č-m** |
+| **1.3** | isto za 1.3 (Neo igre, alati i motori za igre, meniji iz plana 1.3), uputstva za igrače i za autore igara | ništa | **3 č-m** |
+| | **Ukupno dodatak** | | **23 č-m** |
+
+Novi zbirovi (procena): 1.0 raste za **10 č-m** povrh zbira koji važi na ovoj strani (sa svim dodacima iznad), 1.1 za **5**, 1.2 za **5**, 1.3 za **3** (na oko 93,5 č-m). Procenti prema 1.0 se jedva pomeraju.
 
 ## Inspiracije → koraci
 
