@@ -1816,7 +1816,29 @@ impl Window {
                 s.put(ox + col, oy + row, px & 0xFF_FFFF);
             }
         }
+        if !self.widget {
+            gear_tab(s, (x, y), (w, wh));
+        }
     }
+}
+
+/// Step 992: the Settings corner, a small gear tab at the bottom right,
+/// left of the resize corner; a click opens the program's own settings in
+/// place (PREFS HERE). Inspired by: the Puma Phone's settings corner
+/// (2010), AmigaOS Prefs (1985).
+fn gear_at((x, y): (i32, i32), (w, wh): (i32, i32)) -> Rect {
+    (x + w - 34, y + wh - 17, 18, 14)
+}
+fn gear_tab(s: &Screen, at: (i32, i32), size: (i32, i32)) {
+    let (gx, gy, gw, gh) = gear_at(at, size);
+    s.rect(gx, gy, gw, gh, pal().window);
+    s.frame(gx, gy, gw, gh, pal().line);
+    let (cx, cy) = (gx + gw / 2, gy + gh / 2);
+    for (dx, dy) in [(-4, 0), (4, 0), (0, -4), (0, 4), (-3, -3), (3, 3), (-3, 3), (3, -3)] {
+        s.rect(cx + dx - 1, cy + dy - 1, 2, 2, pal().muted);
+    }
+    s.disc(cx, cy, 3, pal().muted);
+    s.disc(cx, cy, 1, pal().window);
 }
 
 /// The smallest rectangle around both.
@@ -7551,6 +7573,22 @@ impl Desk {
                     return self.close_window(i).or(dirty.map(|d| union(d, bar_area_at())));
                 }
                 let (ww, wh) = w.size();
+                // Step 992: the gear tab, the program's settings in place.
+                let (gx, gy, gw, gh) = gear_at((x, y), (ww, wh));
+                if pressed & 1 != 0
+                    && w.content.is_some()
+                    && !w.widget
+                    && (gx..gx + gw).contains(&px)
+                    && (gy..gy + gh).contains(&py)
+                {
+                    let mut name = lang::Txt::new();
+                    name.push(task_name(&w));
+                    let r = run_dos(self, &["prefs here ", name.as_str()]);
+                    return match (r, dirty) {
+                        (Some(a), Some(b)) => Some(union(a, b)),
+                        (a, b) => a.or(b),
+                    };
+                }
                 let edges = (px >= x + ww - EDGE) as u8 | ((py >= y + wh - EDGE) as u8) << 1;
                 if pressed & 1 != 0 && edges != 0 && py >= y + TITLE_H && w.content.is_some() {
                     // An edge or the corner: resize (step 139).
@@ -8289,6 +8327,8 @@ fn neo_main() -> i64 {
                         4 => savers::STRIP.store(m.a1 == 1, Ordering::Relaxed),
                         5 => savers::TRUST.store(m.a1 == 1, Ordering::Relaxed),
                         6 => savers::CONCERT.store(m.a1 == 1, Ordering::Relaxed),
+                        // Step 1261: FX TEST, measured in the loop below.
+                        8 => FX_TEST.store(true, Ordering::Relaxed),
                         _ => savers::pulse(),
                     }
                     if m.a0 == 4 && m.a1 == 1 {
@@ -10016,7 +10056,40 @@ fn neo_main() -> i64 {
                 }
             }
         }
+        // Step 1261: FX TEST draws the whole desk ten times with every
+        // effects profile and writes the time per frame to the log, where
+        // Neo DOS reads it. The profile is put back.
+        if FX_TEST.swap(false, Ordering::Relaxed) {
+            let (old, extras) = (effects::profile() | effects::reduced_bit() | effects::more_bit(), effects::extras());
+            let mut line = lang::Txt::new();
+            let _ = core::fmt::Write::write_fmt(&mut line, format_args!("FX TEST {}x{}:", desk_w(), desk_h()));
+            for (p, word) in [(effects::OFF, "off"), (effects::CALM, "calm"), (effects::FULL, "full")] {
+                effects::set(p, extras);
+                desk.restyle();
+                let t0 = ticks();
+                for _ in 0..10 {
+                    repaint(&screen, full_at(), &desk, now, &dog, &calc);
+                    out.present(full_at());
+                }
+                // Ten frames, ticks of 10 ms: the ticks are the ms per frame.
+                let ms = ticks().wrapping_sub(t0);
+                let _ = core::fmt::Write::write_fmt(&mut line, format_args!(" {} {} ms", word, ms));
+            }
+            effects::set(old, extras);
+            desk.restyle();
+            repaint(&screen, full_at(), &desk, now, &dog, &calc);
+            out.present(full_at());
+            line.push(" per frame");
+            notes::own(line.as_str(), 1);
+            line.push("\n");
+            let _ = neo_rt::print(line.as_str());
+            repaint(&screen, full_at(), &desk, now, &dog, &calc);
+            out.present(full_at());
+        }
         out.move_arrow(pointer);
         neo_rt::sleep(2);
     }
 }
+
+/// Step 1261: FX TEST asked for (desk tag 49, 8).
+static FX_TEST: AtomicBool = AtomicBool::new(false);

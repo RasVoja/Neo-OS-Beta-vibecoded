@@ -605,6 +605,20 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cm. Writing without saving, the gear tab, the front row, FX TEST (24 December 2026, round 18)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `QUILL WRITE Shopping list`, `QUILL WRITE - bread` | *Kept in DH0:Documents/shopping-list.md*, no Save asked |
+| 2 | `QUILL TITLE Christmas Eve`, then `QUILL LAST` | the file is renamed; its last lines and the place you stopped |
+| 3 | Click the small gear at the bottom right of Neo DOS's window | Neo DOS shows *Settings for Neo DOS* |
+| 4 | `PIN desk keyboard`, then `LUX desk` | *keyboard* under *In front*, the rest under *More*; `UNPIN desk ALL` brings back the first three |
+| 5 | `FX TEST` on the WRX80 | a line and a notification: ms per frame for Off, Calm and Full (photo) |
+
+Same as a list: 1) QUILL WRITE; 2) QUILL TITLE and LAST; 3) the gear tab; 4) PIN and UNPIN; 5) FX TEST.
+
 ## 4cl. The tester's desk with the whole Word list, a screen picture from the menu and in the corner, menus that fit (24 December 2026, round 17)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 20 minutes. A FAT32 or exFAT stick.

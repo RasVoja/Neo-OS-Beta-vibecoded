@@ -3238,13 +3238,15 @@ expect "^  Nothing is missing."
 fresh_disk
 extra="-monitor unix:$sock,server,nowait"
 click='{sleep 0.2}{mouse_button 1}{sleep 0.2}{mouse_button 0}{sleep 0.5}'
-python3 scripts/sendkeys.py "$sock" 7 "{mouse_move -250 -292}$click{sleep 0.5}{mouse_move 300 111}$click{sleep 2}endcli\r" &
+python3 scripts/sendkeys.py "$sock" 7 "{mouse_move -250 -292}$click{sleep 0.5}{mouse_move 300 111}$click{sleep 2}{mouse_move 317 421}$click{sleep 1}endcli\r" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
 extra=""
 [ "$status" -eq 33 ] || fail "round 17 (menu picture): exit status $status, expected 33"
 expect "Screen grab key: picture (DH0:t/, number 1)."
+# Step 992: the gear tab of Neo DOS's window, its settings in place.
+expect "^Settings for Neo DOS:"
 # Steps 1303 and 1310: each program's drawer, the glance screen.
 fresh_disk
 input='echo a > dh0:progdata/quill/recent.txt
@@ -3264,6 +3266,28 @@ expect "^  quill              1 files       1 KB"
 expect "^Exported 1 files to DH0:progdata-quill/"
 expect "^Removed 1 files (1 KB)."
 expect "^Screen saver: glance"
+# Round 18: Quill without saving (1232), the front row (1203), FX TEST
+# (1261).
+fresh_disk
+input='quill write Šoping lista
+quill write - hleb
+quill title Kupovina
+quill last
+pin desk keyboard
+lux desk
+unpin desk all
+fx test
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 18 (QUILL WRITE, PIN, FX TEST): exit status $status, expected 33"
+expect "^Kept in DH0:Documents/soping-lista.md (2 lines)"
+expect "^New title, the file is now DH0:Documents/kupovina.md"
+expect "^  - hleb"
+expect "^keyboard is now in front for desk"
+expect "^The first three actions in front again for desk"
+expect "FX TEST [0-9]*x[0-9]*: off [0-9]* ms calm [0-9]* ms full [0-9]* ms per frame"
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

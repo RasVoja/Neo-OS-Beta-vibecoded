@@ -605,6 +605,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cm. Pisanje bez čuvanja, zupčanik, prvi red, FX TEST (24. decembar 2026, runda 18)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PERO PISI Šoping lista`, `PERO PISI - hleb` | *Kept in DH0:Documents/soping-lista.md*, bez pitanja za čuvanje |
+| 2 | `PERO NASLOV Badnje veče`, pa `PERO POSLEDNJI` | fajl dobija novo ime; poslednji redovi i mesto gde si stao |
+| 3 | Klikni mali zupčanik dole desno na prozoru Neo DOS-a | Neo DOS pokaže *Settings for Neo DOS* |
+| 4 | `ZAKACI desk keyboard`, pa `LUX desk` | *keyboard* pod *Napred*, ostalo pod *Još*; `OTKACI desk ALL` vraća prve tri |
+| 5 | `FX TEST` na WRX80 | red i obaveštenje: ms po slici za Isključeno, Mirno i Puno (fotografija) |
+
+Isto kao spisak: 1) PERO PISI; 2) PERO NASLOV i POSLEDNJI; 3) zupčanik; 4) ZAKACI i OTKACI; 5) FX TEST.
+
 ## 4cl. Testerski sto sa celom Word listom, snimak ekrana iz menija i u uglu, meniji koji staju (24. decembar 2026, runda 17)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 20 minuta. FAT32 ili exFAT stik.

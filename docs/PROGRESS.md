@@ -4416,6 +4416,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 18 of 24 December 2026: fewer steps between you and the work (4 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1232 | Quill writes without saving | `QUILL WRITE <text>` | DH0:Documents/, the name from the first line, `QUILL TITLE`, `QUILL LAST`, ENVARC:quilllast (SR `PERO PISI`) |
+| 992 | The gear tab | a click on the small gear at a window's bottom right | `PREFS HERE <program>`, Win+comma |
+| 1203 | The front row of a program's actions | `LUX <program>` shows *In front* and *More* | `PIN`, `UNPIN <program> <action>|ALL`, ENVARC:pin<program> (SR `ZAKACI`, `OTKACI`) |
+| 1261 | FX TEST | `FX TEST` (or `EFFECTS TEST`) | ten full frames per profile, ms per frame in a notification and in Neo DOS |
+
+- Where: `user/neodos/src/quillnow.rs` (new), `quill.rs`, `libapis.rs`, `main.rs`; `user/display/src/main.rs` (gear tab, FX TEST), `notes.rs`.
+- Not done: Quill's own window (with the Neo Kit window), the tearing meter (needs a graphics driver), the front row in program windows (with the Neo Kit window).
+- Tested in QEMU: QUILL WRITE, TITLE and LAST with Serbian letters in the name, the gear tab on Neo DOS's window by mouse, PIN and UNPIN, FX TEST (800x600: Off 22, Calm 27, Full 27 ms per frame).
+- About 200 h (1232 50, 992 35, 1203 40, 1261 45, tests and docs 30; 1.25 person-months). Running total about 225.5 person-months, 4.22 % of 5 350.
+
 ## Round 17 of 24 December 2026: the tester works inside Neo (7 steps)
 
 | Step | What | End user | Power user |
