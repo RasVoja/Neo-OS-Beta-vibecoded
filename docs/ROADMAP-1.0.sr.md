@@ -1622,6 +1622,8 @@ Italijanski (koraci 1315 do 1320, 7,75 č-m) radi se u završnoj rundi 1.0, kad 
 
 **Dodato 23. decembra 2026 (koraci 1218 do 1221, tvoj sopstveni stanar sa fotografija ili veb kamere, vlasnik: *„ubaci svog psa kao stanara”*):** 1.1 raste za **6,25 č-m** (1218: 3, 1219: 1,5, 1220: 1, 1221: 0,75). 1.0, 1.2 i 1.3 se ne menjaju; procenti se jedva pomeraju. Korake 1211 do 1217 drži PR #303. Sledeći slobodan korak: **1222**.
 
+**Dodato 24. decembra 2026 (koraci 1353 do 1363, Zduhači, naša fantazijska strategija inspirisana igrom Master of Magic, vlasnik: opcija *A*, [STORMWARDENS.sr.md](STORMWARDENS.sr.md)):** 1.3 raste za **26,5 č-m** (1353: 1, 1354: 3, 1355: 2,5, 1356: 1,5, 1357: 3, 1358: 2, 1359: 3,5, 1360: 3, 1361: 3, 1362: 2, 1363: 2) na **oko 180,25 č-m** ([ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)). 1.0, 1.1 i 1.2 se ne menjaju. Sledeći slobodan korak: **1364**.
+
 ## Inspiracije → koraci
 
 Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori označeni sa „treba proveriti” na tematskim stranama ostaju takvi i ovde.

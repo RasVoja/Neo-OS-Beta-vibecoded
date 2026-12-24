@@ -1622,6 +1622,8 @@ Italian (steps 1315 to 1320, 7.75 pm) is done in the 1.0 closing round, after th
 
 **Added on 23 December 2026 (steps 1218 to 1221, your own resident from photos or the webcam, the owner: *"put your own dog in as the resident"*):** 1.1 grows by **6.25 pm** (1218: 3, 1219: 1.5, 1220: 1, 1221: 0.75). 1.0, 1.2 and 1.3 do not change; the percentages barely move. Steps 1211 to 1217 are held by PR #303. Next free step: **1222**.
 
+**Added on 24 December 2026 (steps 1353 to 1363, Stormwardens, our own fantasy strategy game inspired by Master of Magic, the owner: option *A*, [STORMWARDENS.md](STORMWARDENS.md)):** 1.3 grows by **26.5 pm** (1353: 1, 1354: 3, 1355: 2.5, 1356: 1.5, 1357: 3, 1358: 2, 1359: 3.5, 1360: 3, 1361: 3, 1362: 2, 1363: 2) to **about 180.25 pm** ([ROADMAP-1.3.md](ROADMAP-1.3.md)). 1.0, 1.1 and 1.2 do not change. Next free step: **1364**.
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.
