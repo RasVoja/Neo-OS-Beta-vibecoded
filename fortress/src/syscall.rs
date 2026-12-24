@@ -449,6 +449,11 @@ fn volume_status(handle: u64, op: u64) -> Result<u64, u64> {
             Ok((false, _)) => Ok(0),
             Err(_) => Err(ERR_BAD_HANDLE),
         },
+        // DH0: had no answer of its own here and gave its free space
+        // coded as the status (2 x free + 1): the Meter showed 458.8 of
+        // 685.1 GB on a partition with about 228 GB free (the S-172 test,
+        // 23 December 2026).
+        Volume::Disk if op == 2 => Ok(diskfs::used_bytes().unwrap_or(0)),
         Volume::Disk => {
             if crate::virtio_blk::writable() {
                 Ok(diskfs::free_bytes().unwrap_or(0) << 1 | 1)
