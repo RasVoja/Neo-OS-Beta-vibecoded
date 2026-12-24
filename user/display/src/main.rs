@@ -3545,6 +3545,9 @@ enum MAct {
     /// Help › This program (step 733): the short help of the window in
     /// front, as F1.
     HelpThis,
+    /// Screen picture › Take a picture now (false) / Record video (true):
+    /// as Win+Shift+P and Win+Shift+R (the owner, 24 December 2026).
+    Grab(bool),
 }
 const MBAR: [((&str, &str), &[MAct]); 4] = [
     (
@@ -3707,6 +3710,8 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("disc mount", ("Slika diska kao CD0:", "Disc image as CD0:")),
             MAct::Dos("tester go", ("Testerski sto › Kreni", "Tester's desk › Go")),
             MAct::Dos("tester export", ("Testerski sto › Izvoz na USB (TXT)", "Tester's desk › Export to USB (TXT)")),
+            MAct::Grab(false),
+            MAct::Grab(true),
             MAct::Dos("grab to", ("Snimak ekrana › Gde (Win+Shift+P)", "Screen picture › Where (Win+Shift+P)")),
             MAct::Dos("calendar", ("Kalendar i praznici", "Calendar and holidays")),
             MAct::Dos("energy", ("Meter › Energija (W)", "Meter › Energy (W)")),
@@ -3910,6 +3915,16 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
             t.push("Ovaj program (F1)");
             (t, "This program (F1)")
         }
+        MAct::Grab(video) => {
+            let mut t = lang::Txt::new();
+            if video {
+                t.push("Snimak ekrana › Snimaj video / stani (Win+Shift+R)");
+                (t, "Screen picture › Record video / stop (Win+Shift+R)")
+            } else {
+                t.push("Snimak ekrana › Slikaj sada (Win+Shift+P)");
+                (t, "Screen picture › Take a picture now (Win+Shift+P)")
+            }
+        }
     }
 }
 
@@ -3994,8 +4009,22 @@ fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
         }
         let (sr, en) = mbar_words(*a);
         let room = ((cw - 16) / 8).max(4) as usize;
-        let (sr, en) = (cut(sr.as_str(), room), cut(en, room));
-        lang::draw(s, ix + 12, iy + 5, (sr, en), pal().ink, pal().muted);
+        let sr = cut(sr.as_str(), room);
+        if lang::get() == lang::BOTH && sr.chars().count() + 3 + en.chars().count() > room {
+            // Both languages in a narrow column ran into the next column
+            // (Prikaz on 800x600, 24 December 2026): the English part
+            // gets what is left, or the line stays Serbian.
+            let left = room.saturating_sub(sr.chars().count() + 3);
+            if left >= 6 {
+                let after = s.text(ix + 12, iy + 5, sr, 1, pal().ink);
+                let after = s.text(after, iy + 5, " · ", 1, pal().muted);
+                s.text(after, iy + 5, cut(en, left), 1, pal().muted);
+            } else {
+                s.text(ix + 12, iy + 5, sr, 1, pal().ink);
+            }
+        } else {
+            lang::draw(s, ix + 12, iy + 5, (sr, cut(en, room)), pal().ink, pal().muted);
+        }
     }
 }
 
@@ -8682,6 +8711,11 @@ fn neo_main() -> i64 {
                                     }
                                     dog.say("Neo DOS radi to za tebe.", "Neo DOS runs it for you.");
                                     add(union(dog_at(), bubble_at()));
+                                }
+                                Some(MAct::Grab(video)) => {
+                                    // The kernel waits for the menu to close;
+                                    // Dijana then says where it went (0x1B).
+                                    let _ = neo_rt::grab(FOCUS, neo_rt::GRAB_FROM_MENU, video as u64);
                                 }
                                 Some(MAct::HelpThis) => {
                                     if let Some(r) = help_this(&mut desk) {

@@ -528,7 +528,7 @@ pub fn tour_cards() {
 // --------------------------------------------------------- LOCALECHECK
 
 /// The numbers at the start of the lines (`101 | ...`).
-fn numbers(text: &str, into: &mut [bool; 256]) -> usize {
+fn numbers(text: &str, into: &mut [bool; 1024]) -> usize {
     let mut n = 0;
     for l in text.lines() {
         if let Some(k) = l.split('|').next().and_then(|x| x.trim().parse::<usize>().ok()) {
@@ -547,13 +547,13 @@ pub fn localecheck(shell: &Shell, arg: &str) {
     let (a, b) = crate::disc::big().split_at_mut(1 << 20);
     let na = shell.read_all("BOOT:tools/tester/tasks-en.txt", a).unwrap_or(0);
     let nb = shell.read_all("BOOT:tools/tester/tasks-sr.txt", b).unwrap_or(0);
-    let (mut en, mut sr) = ([false; 256], [false; 256]);
+    let (mut en, mut sr) = ([false; 1024], [false; 1024]);
     let ce = numbers(core::str::from_utf8(&a[..na]).unwrap_or(""), &mut en);
     let cs = numbers(core::str::from_utf8(&b[..nb]).unwrap_or(""), &mut sr);
     println!("LOCALECHECK {}:", lang);
     println!("  {} EN {}, SR {}", tr("Zadaci testera:", "Tester's tasks:"), ce, cs);
     let mut missing = 0;
-    for k in 0..256 {
+    for k in 0..1024 {
         let (has, other) = if word_is(lang, &["en"]) { (en[k], sr[k]) } else { (sr[k], en[k]) };
         if other && !has {
             println!("    {} {}", tr("nema zadatka", "missing task"), k);

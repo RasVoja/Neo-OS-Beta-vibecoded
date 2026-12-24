@@ -645,6 +645,12 @@ fn stats(buf: u64) -> Result<u64, u64> {
 fn grab(handle: u64, op: u64, plan: u64) -> Result<u64, u64> {
     match sched::with_current_process(|p| p.kind(handle)).flatten() {
         Some(Kind::Console) => {}
+        // The desk's menu (op 7): as Win+Shift+P (plan 0) or Win+Shift+R
+        // (plan 1), to GRAB TO's place; the desk is told where it went.
+        Some(Kind::KeyFocus) if op == 7 => {
+            crate::grab::from_menu(plan == 1);
+            return Ok(0);
+        }
         Some(_) => return Err(ERR_DENIED),
         None => return Err(ERR_BAD_HANDLE),
     }

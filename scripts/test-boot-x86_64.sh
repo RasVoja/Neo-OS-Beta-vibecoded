@@ -1559,7 +1559,7 @@ expect "^kept = power"
 expect "^If the power goes out, you are 5 minutes back where you left off."
 # Step 699: Prefs and Advanced Prefs with one search; step 691: the
 # tester's desk.
-input='prefs\rprefs advanced\rprefs find zvuk\rtester\rtester tasks\rtester pass 1\rtester fail 2\rtester export\rtype dh0:tester-results.md\rendcli\r'
+input='prefs\rprefs advanced\rprefs find zvuk\rtester\rtester tasks\rtester pass 1\rtester fail 2\rtester export\rendcli\r'
 boot "neo.shell"
 [ "$status" -eq 33 ] || fail "PREFS and TESTER: exit status $status, expected 33"
 expect "^Prefs (the everyday ones; PREFS ADVANCED for the rest, PREFS FIND <word> searches both):"
@@ -1572,12 +1572,15 @@ expect "^Tester's desk"
 # The count and the first task come from the ISO's own list, which
 # changes every round.
 tasks=$(grep -c '^[0-9]' system/tools/tester/tasks-en.txt)
-first=$(grep -m1 '^1 |' system/tools/tester/tasks-en.txt | cut -d'|' -f2 | sed 's/^ *//; s/ *$//' | cut -c1-12)
+first=$(grep -m1 '^1 |' system/tools/tester/tasks-en.txt | cut -d'|' -f2 | sed 's/^ *//; s/ *$//' | sed 's/^\[[^]]*\] //' | cut -c1-12)
 expect "^  This ISO's test tasks: $tasks (TESTER TASKS)"
 expect "^  1. \[-\] $first"
 expect "^Task 2: Failed"
 expect "^Written to DH0:tester-results.md"
-expect "^| 1 | $first"
+# The whole Word list (600 tasks and more) pages by 20; the results file
+# is read from the disk (typing it takes longer than the boot's time).
+expect "^More: TESTER TASKS 21 (or TESTER TASKS ALL)"
+tar -xOf "$diskfile" tester-results.md | grep -q "^| 1 | \[S-[0-9]* [0-9a-z]*/[0-9]*\] $first" || fail "TESTER EXPORT: task 1 is not in tester-results.md"
 
 # Step 146: sound. An HD Audio controller with QEMU's output codec; the
 # kernel finds the way out (pin, converter), SOUND shows it, SOUND TEST
@@ -2965,11 +2968,14 @@ n
 
 k
 tester note 3 nisam stigao
-type dh0:tester-results.txt
 endcli
 '
 boot "neo.shell"
 input=""
+# The results file is read from the disk: the whole Word list makes it
+# 100 KB, longer to type than the boot's time.
+tar -xOf "$diskfile" tester-results.txt > "$log.txt" 2>/dev/null
+cat "$log.txt" >> "$log"
 read_only_disk
 [ "$status" -eq 33 ] || fail "TESTER GO: exit status $status, expected 33"
 expect "^Task 1/[0-9]*  \[-\]"
@@ -3226,6 +3232,19 @@ expect "^  where 0x[0-9a-f]*: code +0x"
 expect "^5/5  Your look"
 expect "^<p>Tekst sa <em>kurzivom</em></p>"
 expect "^  Nothing is missing."
+
+# Round 17: View › Screen picture › Take a picture now (the owner, 24
+# December 2026): one click as Win+Shift+P, taken after the menu closes.
+fresh_disk
+extra="-monitor unix:$sock,server,nowait"
+click='{sleep 0.2}{mouse_button 1}{sleep 0.2}{mouse_button 0}{sleep 0.5}'
+python3 scripts/sendkeys.py "$sock" 7 "{mouse_move -250 -292}$click{sleep 0.5}{mouse_move 300 111}$click{sleep 2}endcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "round 17 (menu picture): exit status $status, expected 33"
+expect "Screen grab key: picture (DH0:t/, number 1)."
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

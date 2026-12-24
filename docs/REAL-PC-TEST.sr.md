@@ -632,6 +632,8 @@ Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Stik sa dv
 | 19 | Neka poslednja kopija bude starija od nedelju dana, restart | jedan red *Poslednja rezervna kopija je od pre N dana* |
 | 20 | `MEMGUARD 50` na zauzetom računaru | mirna kartica u Neo DOS-u i obaveštenje na Traci |
 | 21 | `SOUND`, `SOUND TEST`, `BOOTLOG sound` na WRX80 | veb kamera kao *a microphone only*; USB karta ploče nađena, ili red koji kaže zašto (fotografija) |
+| 22 | **Prikaz › Snimak ekrana › Slikaj sada**, pa **› Snimaj video / stani** dvaput, sa utaknutim stikom | Dijana kaže da je slika na stiku; meni nije na slici; snimanje počne i stane |
+| 23 | Otvori **Prikaz** na 1024x768 ili manje, sa dugmetom jezika na S·E | nijedna stavka ne ulazi u susednu kolonu; znaci › i … se vide |
 
 Isto kao spisak: 1) BEDEM sa stavkom debug; 2) BEDEM na običnom startu; 3) CUVAR FULL sa PREKRSILAC; 4) NADJI; 5) pogoci na disku posle restarta; 6) pravila pogodaka u izveštaju; 7) PUSTI fasciklu i nastavi; 8) AUTOSAVE; 9) TOUR KARTICE; 10) LOCALECHECK; 11) PREUZIMANJA; 12) NADJI SVE novo:; 13) CONVERT TO HTML; 14) Tišina u Brzom panelu; 15) Privatnost u Brzom panelu; 16) Neo › Popravi računar; 17) STRUCNO po programu; 18) kontrast u LOOK FOTO; 19) podsetnik za kopiju; 20) MEMGUARD na Traci.
 
