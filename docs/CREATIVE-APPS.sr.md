@@ -19,13 +19,13 @@ Sva tri su **[1.0]**: rade na običnom x86_64 i ARM hardveru i ne čekaju Neo ha
 | FilmCraft | **NeoFilm** | ArtCraft (storytold/artcraft, MIT ili Apache-2.0) je u oktobru 2026. izdao svoj video editor koji se zove FilmCraft |
 | PhotoCraft | **NeoPhoto** | Ista ArtCraft porodica ima editor slika koji se zove PhotoCraft |
 
-Video i foto programi NBPOS-a preimenovani su 4. decembra 2026. (odluka Vojina), da se ne mešaju sa ArtCraft-ovim FilmCraft-om i PhotoCraft-om, koji su drugi programi drugog projekta. Imena FilmCraft i PhotoCraft na ovim stranama sada znače samo ArtCraft programe. Brza pretraga na vebu nije našla poznat program koji se zove NeoFilm ili NeoPhoto; ovo nije pravna provera žiga. Imena kasnijih profesionalnih izdanja planiranih za Neo 1.1 (ranije zapisana kao „FilmCraft Pro” i „PhotoCraft Pro”, na osnovu ArtCraft-a) još su otvorena i traže novu odluku.
+Video i foto programi NBPOS-a preimenovani su 4. decembra 2026. (odluka Vojina), da se ne mešaju sa ArtCraft-ovim FilmCraft-om i PhotoCraft-om, koji su drugi programi drugog projekta. Imena FilmCraft i PhotoCraft na ovim stranama sada znače samo ArtCraft programe. Brza pretraga na vebu nije našla poznat program koji se zove NeoFilm ili NeoPhoto; ovo nije pravna provera žiga. Imena kasnijih profesionalnih izdanja planiranih za Neo 1.1 (ranije zapisana kao „FilmCraft Pro” i „PhotoCraft Pro”, na osnovu ArtCraft-a) odlučena su 24. decembra 2026: zadržavaju svoja imena, FilmCraft i PhotoCraft, uz *by ArtCraft*.
 
 ## NeoFilm: video editor (Kdenlive)
 
 - **Plan.** NeoFilm je Kdenlive pod Neo imenom. Zreo je, radi na x86_64 i ARM-u i ima ga na Flathubu, pa može da stigne sa prvim ISO-om koji ima Linux kutiju. Ovo zamenjuje raniju stavku „Montaža (Kdenlive)” iz specifikacije; program je isti, ime koje se vidi je NeoFilm.
 - **Neo dodaci.** Otvara fajlove iz Ormara i Albuma, čuva gotove snimke u korisnikov folder Filmovi, koristi Tipove podataka za formate kad budu postojali i prikazuje Neo strane pomoći.
-- **Kasnije.** Neo Kit interfejs („NeoGUI”) preko istog motora (MLT). Rust video editor projekta ArtCraft (njegovo ime je FilmCraft, vidi Imena ispod) prati se kao mogući kasniji motor; još je u ranoj fazi (verzije 0.2 do 0.5 u izveštajima).
+- **Kasnije.** Neo Kit interfejs („NeoGUI”) preko istog motora (MLT). Rust video editor projekta ArtCraft (njegovo ime je FilmCraft, vidi Imena ispod) prati se kao mogući kasniji motor; još je u ranoj fazi (verzije 0.2 do 0.5 u izveštajima). **Odlučeno 24. decembra 2026:** pravi FilmCraft i PhotoCraft dolaze sa Neo GUI-jem u 1.3, kao sobe u NeoFilm-u i NeoPhoto-u (koraci 1324 do 1326, [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)).
 - **Prvo treba.** Linux kutija, zvučni server, GPU ili softversko iscrtavanje preko Mese.
 
 ## NeoFilm za današnji video rad (dodato 29. novembra 2026)

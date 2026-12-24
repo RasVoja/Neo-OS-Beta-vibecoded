@@ -174,6 +174,23 @@ Adopted on 23 December 2026 (the owner: *"We accept all"*), docs only. Ideas G9 
 | 1077 | **FreeGEOS in Arcade** (G12): an optional package, the PC GEOS office in DOSBox, started from Arcade › Office classics; Neo's Serbian translation sent upstream (787); Neo DOS `ARCADE FREEGEOS` | FreeGEOS (bluewaysw, Apache-2.0, 2016 onward); Breadbox Ensemble (2001 to 2009); GeoWorks Ensemble (GeoWorks, PC, 1990) | 1 pm |
 | | **Theme 5 in all** | | **6.5 pm** |
 
+## Theme 6: the real FilmCraft and PhotoCraft with the Neo GUI (steps 1324 to 1326)
+
+The owner asked (24 December 2026): *"In 1.3 we should also offer the real FilmCraft and PhotoCraft with the Neo GUI."* Documentation only, nothing is coded. **FilmCraft** (video) and **PhotoCraft** (images) are ArtCraft's own programs (storytold/artcraft, written in Rust, MIT or Apache-2.0; in October 2026 FilmCraft was at 0.6 and PhotoCraft at 0.7, both alpha; checked again before work starts). Neo's own programs were renamed NeoFilm and NeoPhoto on 4 December 2026 so the names do not clash. **Names decided** (the owner, 24 December 2026): the rooms are shown as **FilmCraft** and **PhotoCraft** with *by ArtCraft*, in menus, About and Help.
+
+**No new Neo program.** FilmCraft comes in as a **room inside NeoFilm** and PhotoCraft as a **room inside NeoPhoto**, the same way Krita is NeoPhoto's painting room (1207). Step **1027** in 1.1 stays: it brings the ArtCraft programs in their own look; these 1.3 steps give them the **Neo GUI**. NeoFilm Pro (Kdenlive, 1100) stays too; check 1101 now also asks whether FilmCraft can take over the Pro level.
+
+**No cloud AI.** Only local editing ships. The generative features of ArtCraft Studio that need an account or a cloud model are not shipped and not linked; the only helper is the offline Neo Assistant (668 to 672), where it fits.
+
+| Step | What | DOS / GUI / BASIC | Inspired by (source, platform, year) | About |
+| --- | --- | --- | --- | --- |
+| 1324 | **FilmCraft with the Neo GUI, NeoFilm's FilmCraft room**: a Neo Kit front end (`neo-ui.library`) over FilmCraft's Rust engine, the Neo menu bar at the top, the Simple look and the levels Quick, Guided and Expert (1093, 1094, 1118), the dark *Editing Room* theme, Serbian Cyrillic and Latin, Win key shortcuts (none on Z or Y), files through datatypes and Cabinet, export through the video engine of 1097; projects go to and from Shotcut and Kdenlive through OpenTimelineIO (1099); the Serbian title pack (1096) works here too | NeoFilm › Room › *FilmCraft*; `FILM ROOM FILMCRAFT file`; `FILM "filmcraft", file$` | FilmCraft (ArtCraft, Rust, 2026); Kdenlive (KDE, Linux, 2002); MovieShop (Amiga, 1990s, to be checked) | 4 pm |
+| 1325 | **PhotoCraft with the Neo GUI, NeoPhoto's PhotoCraft room**: layers, masks and adjustments in Neo Kit panels, the Simple look with the main actions in front and Expert one click away, Neo file dialogs and help, pens and tablets (1001, 635 to 654), Serbian menus, pictures straight from Album | NeoPhoto › Room › *PhotoCraft*; `NEOPHOTO PHOTOCRAFT file`; `PHOTO "photocraft", file$` | PhotoCraft (ArtCraft, Rust, 2026); GIMP (GNOME, Linux, 1996); ImageFX (Amiga, 1990s, to be checked) | 3.5 pm |
+| 1326 | **Build, upstream and the check**: a native Rust build for x86_64 first (ARM builds, untested), drawing through Neo RTG and Vulkan where it can, otherwise in the Linux box; a no-cloud check (no account, no network call without asking); the Serbian translation and the Neo GUI patches offered upstream (787, 788); the newest release taken each round with 732; Treasury entry and *Inspired by* in About | Treasury › *FilmCraft and PhotoCraft*; `INSTALL ARTCRAFT`; `INSTALL "artcraft"` | Upstream as a standard way (Neo, 787 and 788) | 1.5 pm |
+| | **Theme 6 in all** | | | **9 pm** |
+
+**For the end user:** one click, *Room › FilmCraft* or *Room › PhotoCraft*, opens the same file in the Simple look. **For the power user:** the Expert level shows the full FilmCraft or PhotoCraft panel set and its own shortcuts. **Customization:** each room keeps its own look, panel layout and key set per profile (`ENVARC:film/filmcraft`, `ENVARC:photo/photocraft`). **Serbian angle:** the Serbian translation goes upstream to ArtCraft, and the *Yugo VHS* look and the Serbian titles of 1096 are in the FilmCraft room from day one.
+
 ## Size of 1.3
 
 | Part | About |
@@ -188,8 +205,9 @@ Adopted on 23 December 2026 (the owner: *"We accept all"*), docs only. Ideas G9 
 | Ideas from WildOS and HarmonyOS, steps 1191, 1198, 1199 (added 23 December 2026) | 9 pm |
 | Brain and Ask Neo together: your own knowledge packs and a shared shelf, steps 1171 and 1172 ([BRAIN-ASKNEO.md](BRAIN-ASKNEO.md), 23 December 2026) | 2.5 pm |
 | Sculptor: Blender as an optional 3D package, step 1209 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1207 to 1210, the former Pro pack; added 23 December 2026) | 2.5 pm |
-| **1.3 in all** | **about 137.25 pm** (about 2.4 % of 1.0); 182.25 to 227.25 pm if the three items move from 1.2 |
+| Theme 6: the real FilmCraft and PhotoCraft with the Neo GUI, steps 1324 to 1326 (added 24 December 2026) | 9 pm |
+| **1.3 in all** | **about 146.25 pm** (about 2.6 % of 1.0); 191.25 to 236.25 pm if the three items move from 1.2 |
 
-**Next free step number after this page: 1200** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)). Theme 4 takes 1143 to 1158, because 972 to 1142 were already taken by other pages and open pull requests on 23 December 2026, and 1159 to 1172 by the Brain and Ask Neo steps ([BRAIN-ASKNEO.md](BRAIN-ASKNEO.md)); 1173 to 1184 are taken by the Enforcer steps and 1185 to 1199 by the WildOS and HarmonyOS steps, so the next free number is **1200**.
+**Next free step number today: 1327** (theme 6 takes 1324 to 1326, 24 December 2026; main used numbers up to 1323). The older note: **next free step number after this page: 1200** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)). Theme 4 takes 1143 to 1158, because 972 to 1142 were already taken by other pages and open pull requests on 23 December 2026, and 1159 to 1172 by the Brain and Ask Neo steps ([BRAIN-ASKNEO.md](BRAIN-ASKNEO.md)); 1173 to 1184 are taken by the Enforcer steps and 1185 to 1199 by the WildOS and HarmonyOS steps, so the next free number is **1200**.
 
 See also: [ROADMAP-1.0.md](ROADMAP-1.0.md) (the size table of all versions), [GAMES.md](GAMES.md), [NEO-BASIC.md](NEO-BASIC.md), [LEARNING.md](LEARNING.md).
