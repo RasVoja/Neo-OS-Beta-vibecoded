@@ -5539,7 +5539,7 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("rc") {
         println!("RC {}", scripts::rc());
     } else if is("dir") || is("ls") {
-        // Step 773: DIR <file.zip>/ goes into the archive like a drawer.
+        // Step 772c: DIR <file.zip>/ goes into the archive like a drawer.
         if !zip::as_folder(shell, arg, false) {
             shell.dir(arg);
         }

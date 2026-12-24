@@ -4175,7 +4175,7 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 | 761b | Sheet reads .xlsx files (the first sheet, formulas kept) | `SHEET <file.xlsx>` | up to 64 KB; neo-zip |
 | 761c | Sheet writes .xlsx files | `SHEET <file.csv> SAVE <out.xlsx>` | numbers, words and formulas with values |
 | 759b | Spelling with ekavian or ijekavian | `SPELL IJEKAVSKI` | `SPELL EKAVSKI\|OBA` (ENVARC:izgovor), 30 yat pairs |
-| 773 | Archives as folders | `DIR <file.zip>/` | `DIR <file.zip>/docs/`, `TYPE <file.zip>/<member>` |
+| 772c | Archives as folders (M21) | `DIR <file.zip>/` | `DIR <file.zip>/docs/`, `TYPE <file.zip>/<member>` |
 | 283 | Screen savers for every look: Stars, Boing, Clock | `SAVER BOING`, View › *Screen saver (try)* | `SAVER <minutes>`, `SAVER TEST`, `SAVER OFF` (SR `CUVAR`); desk tag 49 |
 | 574 | The Dot look's light strip on the Bar that pulses with notes and music | `GLYPH ON` | desk tag 49 a0 4 and 7 |
 | 359 | Trust colours: a stripe on each title bar, blue system, green your programs, orange from outside | `TRUST ON`, View › *Trust colours* | SR `POVERENJE`; desk tag 49 a0 5 |
@@ -4187,7 +4187,7 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Where: `user/neodos/src/moderns.rs` (new: RECIPE, SHELF, GPX, NEWS, SPEAK, ADDRESS, MODCHECK), `quill.rs` (LETTER, MAIL), `sheet.rs` (.xlsx in and out), `spell.rs` (yat pairs), `zip.rs` (archives as folders), `looks.rs` (SAVER, GLYPH, TRUST, CONCERT, LOOK FOR), `eggs.rs` (VOODOO, SLOGAN, the plan at 3.7 %), `user/display/src/savers.rs` (new: savers, light strip, trust colours, Concert).
 - Not done: the Shelf and News on the desk as widgets; real speech (formants per consonant, Serbian rules); the map for GPX and ADDRESS; module signatures; Concert's projectM and lyrics; trust colours for Linux box windows (no box yet); the light strip's patterns per event.
 - Tested in QEMU: RECIPE SAVE and SHOW, SLOGAN, MODCHECK on Neo DOS itself (known to BOOT:'s list), ADDRESS with two addresses, VOODOO, the Boing saver (screenshot), trust colours on a title bar.
-- About 1 130 h (358 60, 192 50, 211 70, 212 50, 284 50, 275 70, 270 50, 760 40, 200 60, 761b 80, 761c 60, 759b 40, 773 60, 283 90, 574 40, 359 50, 313 60, 573 50, 575 20, 576 20, menus and docs 60; about 7.1 person-months).
+- About 1 130 h (358 60, 192 50, 211 70, 212 50, 284 50, 275 70, 270 50, 760 40, 200 60, 761b 80, 761c 60, 759b 40, 772c 60, 283 90, 574 40, 359 50, 313 60, 573 50, 575 20, 576 20, menus and docs 60; about 7.1 person-months).
 
 ## Plan for version 1.3 and reserved steps (23 December 2026, steps 924 to 949 and 960 to 971, docs only)
 

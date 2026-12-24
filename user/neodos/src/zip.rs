@@ -291,7 +291,7 @@ fn zip_split(path: &str) -> Option<(&str, &str)> {
     Some((&path[..at + 4], &path[at + 5..]))
 }
 
-/// Archives as folders (step 773, first part): `DIR <file.zip>/[folder/]`
+/// Archives as folders (step 772c, M21): `DIR <file.zip>/[folder/]`
 /// shows one level of the archive the way DIR shows a drawer, and
 /// `TYPE <file.zip>/<member>` prints a member. True when the path went
 /// into an archive. Inspired by: xadmaster (Amiga, 1998), Windows XP's
