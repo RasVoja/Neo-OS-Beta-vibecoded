@@ -202,6 +202,11 @@ pub struct Keys {
     /// The Win key was just tapped alone: this event reports NEO_TAP.
     neo_tap: bool,
     alt: bool,
+    /// Alt+Shift went down with nothing else since: the layout switches
+    /// when one of the two is let go. On the release, not the press, so
+    /// Shift + left Alt + right Alt (the soft reset) does not switch the
+    /// layout on its way (S-172 test, 23 December 2026).
+    switch_pending: bool,
     /// Right Alt (AltGr) types like no Alt at all.
     altgr: bool,
     caps: bool,
@@ -295,9 +300,16 @@ impl Keys {
                 *held &= !b
             }
         };
+        if down && !matches!(code, LSHIFT | RSHIFT | LALT) {
+            // Any other key (right Alt too) makes it a chord, not a switch.
+            self.switch_pending = false;
+        }
         match code {
             LSHIFT | RSHIFT => {
                 if down && !self.shift && self.alt {
+                    self.switch_pending = true;
+                }
+                if !down && core::mem::take(&mut self.switch_pending) {
                     self.switch();
                 }
                 bit(&mut self.shifts, if code == LSHIFT { 1 } else { 2 });
@@ -305,6 +317,9 @@ impl Keys {
             }
             LALT => {
                 if down && !self.alt && self.shift {
+                    self.switch_pending = true;
+                }
+                if !down && core::mem::take(&mut self.switch_pending) {
                     self.switch();
                 }
                 self.alt = down;
@@ -423,5 +438,33 @@ impl Keys {
             Layout::SerbianLatin if CYRILLIC_SHOWN => Layout::SerbianCyrillic,
             Layout::SerbianLatin | Layout::SerbianCyrillic => Layout::Us,
         };
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn press(k: &mut Keys, codes: &[(u16, bool)]) {
+        for &(c, d) in codes {
+            k.key(c, d);
+        }
+    }
+
+    #[test]
+    fn alt_shift_switches_on_release() {
+        let mut k = Keys::default();
+        press(&mut k, &[(LALT, true), (LSHIFT, true)]);
+        assert!(matches!(k.layout, Layout::Us));
+        press(&mut k, &[(LSHIFT, false), (LALT, false)]);
+        assert!(matches!(k.layout, Layout::SerbianLatin));
+    }
+
+    #[test]
+    fn shift_alt_alt_keeps_the_layout() {
+        // The soft reset (Shift + left Alt + right Alt) is not a switch.
+        let mut k = Keys::default();
+        press(&mut k, &[(LSHIFT, true), (LALT, true), (RALT, true), (RALT, false), (LALT, false), (LSHIFT, false)]);
+        assert!(matches!(k.layout, Layout::Us));
     }
 }
