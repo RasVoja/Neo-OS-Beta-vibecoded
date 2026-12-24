@@ -367,7 +367,7 @@ fresh_disk
 diskdev="-device nvme,drive=d0,serial=neo0001"
 boot "neo.test"
 [ "$status" -eq 33 ] || fail "NVMe disk: exit status $status, expected 33"
-expect "^Disk: NVMe, [0-9]* sectors (4 MiB)"
+expect "^Disk: NVMe, [0-9]* sectors (8 MiB)"
 expect "Self-test: disk ok (11 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, written, rewritten and deleted files, 0 frames leaked)"
 tar -tf "$rwdisk" >/dev/null 2>&1 || fail "tar cannot read the NVMe disk after writing"
 head -c 4194304 /dev/zero > "$rwdisk"
