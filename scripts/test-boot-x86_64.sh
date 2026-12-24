@@ -109,11 +109,11 @@ expect "fib(50) = 12586269025"
 expect "Self-test: Rust programs ok"
 expect "Program crash stopped: general protection fault\|Program crash stopped: page fault"
 expect "Grim Reaper: Guru Meditation #0000000[DE]\.[0-9A-F]\{8\}; the system carries on."
-expect "Boot image at 0x[0-9a-f]*: 23 files"
+expect "Boot image at 0x[0-9a-f]*: 24 files"
 expect "bin/hello-rust ("
-expect "Self-test: boot image ok (23 files"
+expect "Self-test: boot image ok (24 files"
 # Step 342: the system volume checked against its SHA-256 list.
-expect "^System volume: 22 files whole (SHA-256), read only."
+expect "^System volume: 23 files whole (SHA-256), read only."
 expect "runner: README says: Neo Boing Platinum OS boot image"
 expect "runner: bin/crash was stopped, as it should be"
 expect "Disk: virtio, [0-9]* sectors"
@@ -169,10 +169,10 @@ input=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo DOS 0.7. Type HELP for the commands."
 expect "Files: DIR .vol:. .pattern., TYPE <file>, MORE <file>"
-expect "  BOOT:  *23 files"
+expect "  BOOT:  *24 files"
 expect "  DH0:  *11 files"
 expect "  bin/neodos "
-expect "23 files on BOOT:"
+expect "24 files on BOOT:"
 expect "Neo Boing Platinum OS boot image"
 expect "Neo Boing Platinum OS disk DH0:"
 expect "DH0:> crash"
@@ -1227,7 +1227,7 @@ input=""
 expect "^Изглед: Ja volim Srbiju (I love Serbia) (Win+L"
 expect "^BOOT: Бре> recnik komsibut"
 expect "^комшибут: Покретање толико гласно да комшија зна да си будан."
-expect "^Фајлова на BOOT: 23"
+expect "^Фајлова на BOOT: 24"
 expect "^Look: Neo Silver"
 expect "^Bye."
 # Steps 592 and 593: the feast, the backdrop and Čika Bre, set from Neo DOS
@@ -2279,10 +2279,10 @@ boot "neo.shell"
 input=""
 read_only_disk
 [ "$status" -eq 33 ] || fail "ZIP: exit status $status, expected 33"
-expect "^PACK: dh0:t.zip 1 files"
+expect "^PACK: dh0:t.zip 2 files"
 expect "^  startup-sequence  *[0-9]* *[0-9]* deflate"
 expect "^  startup-sequence  *[0-9]* CRC ok"
-expect "^UNPACK: 1 unpacked, 0 not"
+expect "^UNPACK: 2 unpacked, 0 not"
 expect "^; S:Startup-Sequence"
 expect "^Release: new features (every fourth one is a Generalka, fixes only)"
 
@@ -2756,7 +2756,7 @@ PY
     expect "^NVMe namespace 2: 128 MiB, 512-byte sectors, a disk of its own, read only."
     expect "^IOSTAT BATCH: [0-9]* files of BOOT: ([0-9]* KiB), sizes in 1 call, first 512 bytes of each ([0-9]* bytes) in 1 call: 2 calls instead of [0-9]*."
     expect "^I/O batches (step 299): 2 calls carried [0-9]* requests"
-    expect "^SYSCHECK: the system is whole: 22 files on BOOT: match their SHA-256 sums."
+    expect "^SYSCHECK: the system is whole: 23 files on BOOT: match their SHA-256 sums."
     expect "^2 NUMA nodes (ACPI SRAT):"
     expect "^  Node 0: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 0 1)"
     expect "^  Node 1: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 2 3)"
@@ -3097,6 +3097,85 @@ expect "^Saved offline=on to ENVARC:"
 expect "^Offline day: the network rests"
 expect "^Saved offline=off to ENVARC:"
 expect "^Offline day: off now"
+
+# Steps 919 to 923 and 991 to 998, the TZ clock fix: the speed budget,
+# undo and redo, one search, what now, the Quick panel, settings in
+# place, three pages, the Clock and Meter faces, fewer animations, Starke.
+fresh_disk
+input='speed budget
+write dh0:u1.txt hello
+rename dh0:u1.txt dh0:u2.txt
+undo
+type dh0:u1.txt
+redo
+delete dh0:u2.txt
+undo
+type dh0:u2.txt
+undo list
+endcli
+'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "SPEED/UNDO: exit status $status, expected 33"
+expect "^Start speed (step 919):"
+expect "^  the desk and Neo DOS *[0-9]* ms  within 5000 ms"
+expect "^Speed budget: all within the limits."
+expect "^UNDO renaming back: dh0:u1.txt dh0:u2.txt"
+expect "^Renamed dh0:u2.txt to dh0:u1.txt"
+expect "^REDO renaming again: dh0:u1.txt dh0:u2.txt"
+expect "^UNDO back from the Bin: u2.txt"
+expect "^Restored DH0:u2.txt"
+expect "^   1. renamed dh0:u1.txt dh0:u2.txt"
+input='setenv save fx one
+setenv save fx two
+undo
+getenv fx
+find all sound
+find all pristupacnost
+type dh0:nema.txt
+whatnow
+whatnow list
+endcli
+'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "UNDO SETENV/FIND ALL/WHATNOW: exit status $status, expected 33"
+expect "^UNDO the setting as it was: fx one"
+expect "^one$"
+expect "^Do it:"
+expect "^  sound"
+expect "found for \"sound\" (on this computer only"
+expect "found for \"pristupacnost\""
+expect "^What now? That file is not there."
+expect "^  \[ Look for it \]  WHATNOW DO"
+expect "^  full      The disk is full."
+input='quick
+quick dnd on
+notify hello
+quick dnd off
+prefs here Gramophone
+desk pages 3
+deskpage 3
+clock digital
+meter gauges on
+effects
+effects more
+tz Europe/Belgrade
+setenv save look starke
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "QUICK/PAGES/FACES/STARKE: exit status $status, expected 33"
+expect "^Quick panel (Win+A):"
+expect "^  Do not disturb    off"
+expect "^Do not disturb: the notification keeps quiet."
+expect "^Settings for Gramophone:"
+expect "^The desk, page: Play (3/3)."
+expect "^The Clock tile: a flip counter"
+expect "^Meter, the processor as a dial: on"
+expect "^Effects: Calm, animations: fewer (up to 150 ms)"
+expect "^Effects: Calm, animations: more"
+expect "^Look: Starke"
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

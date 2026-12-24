@@ -344,6 +344,9 @@ Vlasnik je odlučio (23. decembar 2026): *„Ugradi u 1.0."* Samo dokumentacija,
 
 **Tabela veličina:** 1.0 raste za **8,25 č-m** (991 do 998 i dodatak u 579), 1.1 za **1 č-m** (999), 1.2 za **0,5 č-m** (1000). Tabela veličina pod *Koliko su veliki 1.1 i 1.2 u odnosu na 1.0* ih još ne uključuje; procenti se skoro ne pomeraju.
 
+**Stanje (23. decembar 2026):** prvi delovi kodirani za **991** (Brzi panel: dugme pored sata na Traci, Win+A, `QUICK`, `QUICK wifi off`; Ne uznemiravaj zadržava obaveštenja), **992** (Prikaz › *Podešavanja ovog programa*, desni klik na prozor, Win+, (zarez), `PREFS HERE <program>`), **993** (`DESK PAGES 3`, `DESKPAGE 2`, traka strana na stolu), **996** (`CLOCK ANALOG|DIGITAL` sa satom na listiće, `METER GAUGES ON` sa brojčanikom) i **998** (izgled *Starke*, belo sa crvenim, `SETENV look starke`, Win+L prolazi kroz njega), provereno u QEMU-u; pravi PC [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md) 4cb. Još nije: zupčanik u Neo Kit prozorima, pločice Omiljeno (994), Jedan posao (995), piktogrami (997), reči raspoloženja u 579, Win+Levo/Desno između strana.
+
+
 Sledeći slobodan korak: **1001**.
 
 ### Grupa 6: odvojeno, ne ulazi u račun za 1.0
@@ -968,6 +971,8 @@ Vlasnik je odobrio pet predloga za upotrebljivost i brzinu i tražio korake (18.
 
 Redosled: 919 ide prvi, da se svaki kasniji korak meri; 922 je mali i može da ide uz mek izgled (696); 920, 921 i 923 spadaju u grupu 2 (ISO prekretnica). Srpski ugao: pretraga i *Šta sad?* razumeju latinicu i ćirilicu, padeže i reči kucane bez kvačica; budžet brzine se proverava i na vlasnikovom WRX80, ne samo u QEMU-u.
 
+**Stanje (23. decembar 2026):** prvi delovi kodirani za **919** (`SPEED`, `SPEED BUDGET`, granice u `scripts/speed-budget.txt`, kopiraju se u `BOOT:s/speed-budget`; test pri startu ih proverava), **920** (`UNDO`, `UNDO LIST`, `REDO`, Win+U i Win+R na stolu: preimenovani, premešteni i obrisani fajlovi i promenjena podešavanja), **921** (`FIND ALL <reč>`, Win+Space: komande, podešavanja, strane pomoći i fajlovi, latinica i ćirilica, sa kvačicama ili bez), **922** (`EFFECTS FEWER` podrazumevano, `EFFECTS MORE`, Mirno ograničava pokret na 7 slika) i **923** (`WHATNOW`, `WHATNOW DO`: jedna rečenica i jedna predložena radnja posle greške u Neo DOS-u, punog diska, diska samo za čitanje ili fajla koji ne postoji), provereno u QEMU-u; pravi PC [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md) 4cb. Još nije: poništi u Ormanu i za zatvorene prozore, pretraga sadržaja fajlova i stavki menija, prozor *Šta sad?* na stolu (sada obaveštenje), merenje tastera do ekrana i otvaranja prozora u CI-ju.
+
 ### Verzije 1.0 i 1.1: lako na vrhu, snaga ispod (koraci 1211 do 1217)
 
 Vlasnik je pitao (23. decembar 2026): *„Analiza: imamo puno naprednih funkcija, kako da upotrebimo sinergiju za još lakše korisničko iskustvo a da naprednijim korisnicima ostavimo i pristup jačim i custom funkcijama. Ease of use, power is beneath”*, a zatim *„Prihvaćeno, ugradi. Koristi kao pravilo ubuduće. Opiši u pomoći, docs, tutorijalima i promociji.”* Samo dokumentacija, ništa nije kodirano. Nema novog programa: svaki korak spaja ono što Neo već planira (birač izgleda 148 i Theme Central 439, Prva pomoć 504 do 507, jedna pretraga 921, Vremeplov 361 do 365, Mozak i DreamCatcher 816 do 831, NeoFilm Jednostavno 1092 do 1101 i Jednostavan izgled 1118, Prefs i Advanced Prefs 699 i čvorišta Prefs-a 789). Svaki korak je dostupan iz **Neo DOS-a, GUI-ja i Neo BASIC-a** i ima grafički izlaz.
@@ -1241,6 +1246,20 @@ Vlasnik je pitao (23. decembar 2026): *„Šta možemo da naučimo od WildOS i H
 
 Ako 1.2 pređe granicu od 250 č-m iz plana za 1.3, prvo 1190 i 1197 prelaze u 1.3. Sledeći slobodan korak posle ovog odeljka: **1200**.
 
+### Verzije 1.1 i 1.3: nekadašnji programi Pro paketa koji nisu imali korak (koraci 1207 do 1210)
+
+Vlasnik je tražio (23. decembar 2026): *„Proveri da li su sve nekadašnje pro funkcije i programi u 1.1-1.3."* Nema više ni Lite ni Pro izdanja: jedan OS, funkcije podeljene po verzijama. Stari Neo Workshop pro paket (Vajar, Četkica, Vektor, Slog, Mračna komora, Cut Pro, Studio, Režiser) i režim *Pun gas* radne stanice provereni su jedan po jedan; Vektor (Inkscape, 723 do 727 i 728), Mračna komora (842), Cut Pro (NeoFilm Pro, 1100), Studio (889 do 893) i Režiser (ArtCraft pro programi, 732) već imaju korake. Četiri nisu imala:
+
+| Korak | Šta | DOS / GUI / BASIC | Inspirisano (izvor, platforma, godina) | Verzija | Oko |
+| --- | --- | --- | --- | --- | --- |
+| 1207 | **Četkica: Krita kao soba za slikanje u NeoPhoto-u**: slikanje i crtanje sa pritiskom (olovke iz 1001 i table iz 635 do 654), Neo izgled, srpski meniji, fajlovi kroz datatipove | NeoPhoto › Soba › *Četkica*; `NEOPHOTO BRUSH fajl`; `PHOTO "brush", fajl$` | Deluxe Paint (Electronic Arts, Amiga, 1985); Krita (KDE, 2005) | 1.1 | 2 č-m |
+| 1208 | **Slog: Scribus kao soba za prelom u Peru**: knjige, plakati, školske novine, rastavljanje reči na latinici i ćirilici, izvoz za štampu kroz 843 | Pero › Soba › *Prelom*; `QUILL LAYOUT fajl`; `QUILL "layout", fajl$` | PageStream (Soft-Logik, Amiga, 1986); Scribus (2003) | 1.1 | 2 č-m |
+| 1209 | **Vajar: Blender kao opcioni 3D paket** u Riznici, u Neo izgledu, sa Neo dijalozima za fajlove i pomoći; modeli idu u Neo BASIC i alate za igre iz 1.3 | Riznica › *Vajar (3D)*; `INSTALL SCULPTOR`; `MODEL "open", fajl$` | Imagine i LightWave 3D (Impulse i NewTek, Amiga, 1990); Blender (1994) | 1.3 | 2,5 č-m |
+| 1210 | **Pun gas za bilo koji program**: jedan program dobija velika jezgra, najvišu klasu grafike i keš, rad u pozadini staje, sve se vraća posle; za radne programe (renderovanje, izvoz, prevođenje) kao što je Režim za igru (1187) za igre | Domar › desni klik › *Pun gas*, Brzi panel; `TURBO program`, `TURBO OFF`; `TURBO "on"` | dugme Turbo (PC klonovi, 1980-e); Windows Game Mode (Microsoft, 2017) | 1.1 | 1 č-m |
+| | **Koraci 1207 do 1210** | | | | **7,5 č-m**: 1.1 = 5; 1.3 = 2,5 |
+
+Nisu dodati ponovo, jer imaju svoje mesto: nativni pro izgled (728) i najnoviji upstream (732) u 1.1, uputstva za pro paket (736), Natron (848), profili korisnika Dečji, Lako i Pro (1.1), Arkada i MAME (1.0, bez oznake *[lite]*), više monitora (1001), Potjera u punom obimu (964, 1.3), Neo Revive i Android soba (874). Stavke koncept hardvera (FPGA jezgra, Neo 100) nisu koraci OS-a. NeoPhoto Pro zadržava otvoreno ime i ide uz 732.
+
 ### Verzija 1.1: tvoj sopstveni stanar, tvoj pas sa fotografija ili veb kamere (koraci 1218 do 1221)
 
 Vlasnik je tražio (23. decembar 2026): *„Dodatna customizacija: ubaci svog psa kao stanara. Uz fotke ili web CAM shota Neo prilagođava, tj. zamenjuje Dijanu izgledom i imenom po želji.”* Samo dokumentacija, ništa nije kodirano. Nema novog programa: koraci proširuju izbor stanara (620), kameru iz 1.0 (738 do 742), isecanje u NeoPhoto-u, zvučne setove Gramofona i korisničke profile iz 1.1. Stanar po želji ima istih sedam stanja kao Dijana (mirovanje, njuškanje i spavanje su danas nacrtani u `assets/dijana/`; ostala dolaze sa okvirom za stanare), svoj detalj trake napretka (PB7) i odeću svakog izgleda koliko fotografija dozvoljava (kapa ili marama nacrtana preko), i gasi se uz *Mir* i *Manje pokreta* kao svaki stanar.
@@ -1408,6 +1427,8 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 23. decembra 2026 (koraci 1066 do 1079, GEOS ideje i promocija za vlasnike Commodore-a, vlasnik: *„Prihvatamo sve”*, [GEOS-PROPOSAL.sr.md](GEOS-PROPOSAL.sr.md)):** 1.0 se ne menja; 1.1 raste za **6 č-m** (1066 do 1070, 1078), 1.2 za **5,25 č-m** (1071 do 1073, 1079), a 1.3 za **6,5 č-m** (1074 do 1077). Tabela gore ih još ne uključuje. Brojevi od 1080 naviše otišli su drugim stranama istog dana.
 **Dodato 23. decembra 2026. (koraci 1092 do 1101, NeoFilm Jednostavno i NeoFilm Pro, [VIDEO-SIMPLE-PROPOSAL.sr.md](VIDEO-SIMPLE-PROPOSAL.sr.md)):** 1.0 raste za **oko 8,2 č-m** (1118 Jednostavan izgled za svaki program: 2; 1092, 1093, deo koraka 1094 za 1.0, 1096, 1097: 6,5, minus oko 0,3 č-m Kdenlive posla u 727 koji prelazi u 1.3), 1.1 za **7 č-m** (ostatak 1094, 1095, 1098), a 1.3 za **oko 5,25 č-m** (1099 do 1101) plus premešteni Kdenlive posao. Tabela iznad ih još ne uključuje.
+
+**Dodato 23. decembra 2026 (koraci 1207 do 1210, nekadašnji programi Pro paketa bez koraka):** 1.1 raste za **5 č-m** (1207: 2, 1208: 2, 1210: 1), a 1.3 za **2,5 č-m** (1209). 1.0 i 1.2 se ne menjaju. Procenti se jedva pomeraju. (1211 do 1221 zauzele su druge strane istog dana.)
 
 **Dodato 18. decembra 2026 (koraci 919 do 923, upotrebljivost i brzina, vlasnikovo *„Da, ali daj i korake”*):** 1.0 raste za **7,5 č-m** (919, 921 do 923 i deo 920 za 1.0), a 1.1 za **1 č-m** (ostatak 920). Novi zbir za 1.0 (procena): zbir za 1.0 koji važi na ovoj strani plus 7,5 č-m (sa celim Neo BASIC-om u 1.0, sa oko 5 563,5 č-m na oko **5 571 č-m**). 1.2 se ne menja. Procenti se jedva pomeraju.
 

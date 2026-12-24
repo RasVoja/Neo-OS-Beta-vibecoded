@@ -344,6 +344,9 @@ The owner decided (23 December 2026): *"Build it into 1.0."* Documentation only,
 
 **Size table:** 1.0 grows by **8.25 pm** (991 to 998 and the addition to 579), 1.1 by **1 pm** (999), 1.2 by **0.5 pm** (1000). The size table under *How big are 1.1 and 1.2 next to 1.0* does not include them yet; the percentages barely move.
 
+**State (23 December 2026):** first parts coded for **991** (Quick panel: button next to the Bar's clock, Win+A, `QUICK`, `QUICK wifi off`; Do not disturb holds notifications), **992** (View › *Settings of this program*, right-click on a window, Win+, (comma), `PREFS HERE <program>`), **993** (`DESK PAGES 3`, `DESKPAGE 2`, page strip on the desk), **996** (`CLOCK ANALOG|DIGITAL` with a flip clock, `METER GAUGES ON` with a dial) and **998** (the *Starke* look, white with red, `SETENV look starke`, Win+L goes through it), tested in QEMU; real PC [REAL-PC-TEST.md](REAL-PC-TEST.md) 4cb. Not yet: the gear tab in Neo Kit windows, Favourites tiles (994), One job (995), pictograms (997), mood words in 579, Win+Left/Right between pages.
+
+
 Next free step: **1001**.
 
 ### Group 6: kept apart, not in the 1.0 count
@@ -968,6 +971,8 @@ The owner approved five usability and speed proposals and asked for steps (18 De
 
 Order: 919 goes first, so every later step is measured; 922 is small and can ride with the soft look (696); 920, 921 and 923 belong to group 2 (the ISO milestone). Serbian angle: search and *What now?* understand Latin and Cyrillic, Serbian cases and words typed without diacritics; the window is called *Šta sad?* in Serbian; the speed budget is checked on the owner's WRX80 as well as in QEMU.
 
+**State (23 December 2026):** first parts coded for **919** (`SPEED`, `SPEED BUDGET`, limits in `scripts/speed-budget.txt`, copied to `BOOT:s/speed-budget`; the boot test checks them), **920** (`UNDO`, `UNDO LIST`, `REDO`, Win+U and Win+R on the desk: renamed, moved and deleted files and changed settings), **921** (`FIND ALL <word>`, Win+Space: commands, settings, help pages and files, Latin and Cyrillic, with or without diacritics), **922** (`EFFECTS FEWER` default, `EFFECTS MORE`, Calm caps motion at 7 frames) and **923** (`WHATNOW`, `WHATNOW DO`: one sentence and one suggested action after a Neo DOS error, a full disk, a read-only disk or a missing file), tested in QEMU; real PC [REAL-PC-TEST.md](REAL-PC-TEST.md) 4cb. Not yet: undo in Cabinet and for closed windows, search inside file contents and menu items, the *What now?* window on the desk (now a notification), CI timing of key-to-screen and window open.
+
 ### Versions 1.0 and 1.1: easy on top, power underneath (steps 1211 to 1217)
 
 The owner asked (23 December 2026): *"We have many advanced features. How do we use their synergy for an even easier user experience, and still leave advanced users access to stronger and custom functions? Ease of use, power is beneath."* and then *"Accepted, integrate. Use as future rule. Describe in help, docs, tutorials and promo."* Documentation only, nothing is coded. No new program: each step joins features Neo already plans (the look chooser 148 and Theme Central 439, First Aid 504 to 507, one search 921, Time Traveller 361 to 365, the Brain and DreamCatcher 816 to 831, NeoFilm Simple 1092 to 1101 and the Simple look 1118, Prefs and Advanced Prefs 699 and the Prefs hubs 789). Every step is reachable from **Neo DOS, the GUI and Neo BASIC** and has a graphical output.
@@ -1241,6 +1246,20 @@ The owner asked (23 December 2026): *"What can we learn from WildOS and HarmonyO
 
 If 1.2 passes the 250 pm line of the 1.3 plan, 1190 and 1197 move to 1.3 first. Next free step after this section: **1200**.
 
+### Versions 1.1 and 1.3: the former Pro pack programs that had no step (steps 1207 to 1210)
+
+The owner asked (23 December 2026): *"Check that all the former pro features and programs are in 1.1 to 1.3."* There is no Lite and no Pro edition any more: one OS, features split by version. The old Neo Workshop pro pack (Sculptor, Brush, Vector, Type, Darkroom, Cut Pro, Studio, Director) and the Workstation's *Full throttle* mode were checked one by one; Vector (Inkscape, 723 to 727 and 728), Darkroom (842), Cut Pro (NeoFilm Pro, 1100), Studio (889 to 893) and Director (the ArtCraft pro programs, 732) already have steps. Four had none:
+
+| Step | What | DOS / GUI / BASIC | Inspired by (source, platform, year) | Version | About |
+| --- | --- | --- | --- | --- | --- |
+| 1207 | **Brush: Krita as NeoPhoto's painting room**: painting and drawing with pressure (pens of 1001 and the tablets of 635 to 654), the Neo look, Serbian menus, files through datatypes | NeoPhoto › Room › *Brush*; `NEOPHOTO BRUSH file`; `PHOTO "brush", file$` | Deluxe Paint (Electronic Arts, Amiga, 1985); Krita (KDE, 2005) | 1.1 | 2 pm |
+| 1208 | **Type: Scribus as Quill's layout room**: books, posters, the school paper, Latin and Cyrillic hyphenation, print export through 843 | Quill › Room › *Layout*; `QUILL LAYOUT file`; `QUILL "layout", file$` | PageStream (Soft-Logik, Amiga, 1986); Scribus (2003) | 1.1 | 2 pm |
+| 1209 | **Sculptor: Blender as an optional 3D package** in the Treasury, in the Neo look, with Neo's file dialogs and help; models go to Neo BASIC and the game tools of 1.3 | Treasury › *Sculptor (3D)*; `INSTALL SCULPTOR`; `MODEL "open", file$` | Imagine and LightWave 3D (Impulse and NewTek, Amiga, 1990); Blender (1994) | 1.3 | 2.5 pm |
+| 1210 | **Full throttle for any program**: one program gets the big cores, the top graphics class and the cache, background work pauses, everything comes back after; for work programs (rendering, exports, builds) as Game mode (1187) is for games | Caretaker › right-click › *Full throttle*, Quick panel; `TURBO program`, `TURBO OFF`; `TURBO "on"` | the Turbo button (PC clones, 1980s); Windows Game Mode (Microsoft, 2017) | 1.1 | 1 pm |
+| | **Steps 1207 to 1210** | | | | **7.5 pm**: 1.1 = 5; 1.3 = 2.5 |
+
+Not added again, because they have a home: the native pro look (728) and the newest upstream (732) in 1.1, manuals for the pro package (736), Natron (848), user profiles Kids, Easy and Pro (1.1), Arcade and MAME (1.0, no more *[lite]*), several monitors (1001), Potjera in full (964, 1.3), Neo Revive and Android room (874). Concept-hardware items (FPGA cores, the Neo 100) are not OS steps. NeoPhoto Pro keeps its open name and lives with 732.
+
 ### Version 1.1: your own resident, your dog from photos or the webcam (steps 1218 to 1221)
 
 The owner asked (23 December 2026): *"More customisation: put your own dog in as the resident. From photos or a webcam shot, Neo adapts, that is, it replaces Dijana's look and name with the ones you choose."* Documentation only, nothing is coded. No new program: the steps grow the resident picker (620), the camera in 1.0 (738 to 742), NeoPhoto's cut-out, Gramophone's sound sets and the user profiles of 1.1. A custom resident has the same seven states as Dijana (idle, sniff and sleep are drawn today in `assets/dijana/`; the rest come with the resident framework), its own progress-bar touch (PB7) and the outfit of every look as far as a photo allows (a cap or scarf drawn on top), and it is off with *Calm* and *Reduced motion* like every resident.
@@ -1408,6 +1427,8 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 23 December 2026 (steps 1066 to 1079, GEOS ideas and the Commodore owners' promotion, the owner's *"We accept all"*, [GEOS-PROPOSAL.md](GEOS-PROPOSAL.md)):** 1.0 does not change; 1.1 grows by **6 pm** (1066 to 1070, 1078), 1.2 by **5.25 pm** (1071 to 1073, 1079) and 1.3 by **6.5 pm** (1074 to 1077). The table above does not include them yet. The numbers from 1080 on went to other pages the same day.
 **Added on 23 December 2026 (steps 1092 to 1101, NeoFilm Simple and NeoFilm Pro, [VIDEO-SIMPLE-PROPOSAL.md](VIDEO-SIMPLE-PROPOSAL.md)):** 1.0 grows by **about 8.2 pm** (1118 Simple look for every program: 2; 1092, 1093, the 1.0 part of 1094, 1096, 1097: 6.5, minus about 0.3 pm of Kdenlive work in 727 that moves to 1.3), 1.1 by **7 pm** (the rest of 1094, 1095, 1098) and 1.3 by **about 5.25 pm** (1099 to 1101) plus the moved Kdenlive work. The table above does not include them yet.
+
+**Added on 23 December 2026 (steps 1207 to 1210, the former Pro pack programs that had no step):** 1.1 grows by **5 pm** (1207: 2, 1208: 2, 1210: 1) and 1.3 by **2.5 pm** (1209). 1.0 and 1.2 do not change. The percentages barely move. (1211 to 1221 were taken by other pages the same day.)
 
 **Added on 18 December 2026 (steps 919 to 923, usability and speed, the owner's *"Yes, but give me the steps too"*):** 1.0 grows by **7.5 pm** (919, 921 to 923 and the 1.0 part of 920) and 1.1 by **1 pm** (the rest of 920). New sum for 1.0 (estimate): the 1.0 sum in force on this page plus 7.5 pm (with all of Neo BASIC in 1.0, from about 5 563.5 pm to about **5 571 pm**). 1.2 does not change. The percentages barely move.
 
