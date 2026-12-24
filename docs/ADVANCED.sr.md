@@ -2,13 +2,13 @@
 
 [English](ADVANCED.md) · **Srpski** · Plan, 28. novembar 2026.
 
-Ovih jedanaest ideja došlo je iz diskusije i teže su od većine plana: neke zalaze duboko u pokretanje sistema, neke traže mnogo posla oko kompatibilnosti. Sve su **[lite]** (samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban). X1 je u osnovnom Lite-u od 10. decembra 2026 (ranije materijal za 2.0; prvo traži Linux kutiju); ostale mogu stići i pre 1.0 ako bude vremena. Gde deo već postoji u planu, red to kaže i računa se samo novi deo.
+Ovih jedanaest ideja došlo je iz diskusije i teže su od većine plana: neke zalaze duboko u pokretanje sistema, neke traže mnogo posla oko kompatibilnosti. Sve su **[1.0]** (samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban). X1 je u 1.0 od 10. decembra 2026 (ranije materijal za 2.0; prvo traži Linux kutiju); ostale mogu stići i pre 1.0 ako bude vremena. Gde deo već postoji u planu, red to kaže i računa se samo novi deo.
 
 Zasluge navodimo što poštenije možemo; gde detalj originala još treba proveriti, red to i kaže.
 
 | # | Funkcija u NBPOS-u | Šta radi | Inspirisano sa (platforma, godina) | Viđeno i u |
 | --- | --- | --- | --- | --- |
-| X1 | **AxRT: AROS programi kao Neo programi** (osnovni Lite) | AROS i AmigaOS programi **prevedeni iz izvornog koda** uz AxRT runtime rade na Neo-u kao obični programi, bez emulatora: otvaraju Neo prozore i vide Neo volumene. To je brži put do sloja AmigaOS API-ja (A1 u [AMIGA.sr.md](AMIGA.sr.md)); stari 68k programi bez izvornog koda i dalje rade u FS-UAE (A8). AxRT je pod AROS Public License, pa ide kao zaseban program | AxRT, AROS runtime za Linux (oko 2019-2020; autora i godinu treba proveriti); AROS koji radi na Linux-u (od 1990-ih) | Wine pokreće Windows programe bez emulatora; Darling za macOS programe |
+| X1 | **AxRT: AROS programi kao Neo programi** (1.0) | AROS i AmigaOS programi **prevedeni iz izvornog koda** uz AxRT runtime rade na Neo-u kao obični programi, bez emulatora: otvaraju Neo prozore i vide Neo volumene. To je brži put do sloja AmigaOS API-ja (A1 u [AMIGA.sr.md](AMIGA.sr.md)); stari 68k programi bez izvornog koda i dalje rade u FS-UAE (A8). AxRT je pod AROS Public License, pa ide kao zaseban program | AxRT, AROS runtime za Linux (oko 2019-2020; autora i godinu treba proveriti); AROS koji radi na Linux-u (od 1990-ih) | Wine pokreće Windows programe bez emulatora; Darling za macOS programe |
 | X2 | **Meni pri pokretanju držanjem tastera** | Drži **Esc** (ili oba dugmeta miša, kao na Amigi, ili dug pritisak na ekranu osetljivom na dodir) dok se vidi Neo uvodna slika: meni sa uređajem za pokretanje, prethodnim sistemom (A ili B), **Bezbednim pokretanjem** (bez stavki za pokretanje, podrazumevana tema, 1920x1080), **Prikaži svaki red** (opširno pokretanje), **Pokreni kao poslednji put kad je radilo** i Uređivačem pokretanja (X3) | Amiga Early Startup Control, oba dugmeta miša pri uključivanju (Kickstart 2.0, 1990); Mac Startup Manager, drži Option (doba Mac OS X-a) | Windows F8 bezbedni režim (Windows 95, 1995), GRUB meni uz Shift |
 | X3 | **Neo uređivač pokretanja** | Pokretanje sistema ostaje jedan čitljiv tekstualni fajl, `S:Startup-Sequence`, plus `S:User-Startup` za korisnikove redove. Uređivač prikazuje svaki red kao stavku: šta montira, koji servis ili program pokreće, **koliko sekundi košta**, prekidač za isključivanje, *Pokreni kasnije* (kad se sto već pojavi) i prevlačenje za redosled. Svaka promena se čuva, pa meni pri pokretanju može da se vrati na poslednje pokretanje koje je radilo | AmigaOS `S:Startup-Sequence` (1985), `User-Startup` i `WBStartup` (AmigaOS 2.0, 1990) | Windows msconfig (1998) i kartica *Pokretanje* u Task Manager-u (2012), `systemd-analyze` (2010), macOS Login Items |
 | X4 | **Stack & Tile** | Prevuci jezičak prozora na drugi prozor i postaju jedan prozor sa dve kartice (**Stack**); drži Super i prisloni dva prozora ivicom i pomeraju se i menjaju veličinu kao jedan (**Tile**); grupa se može sačuvati sa Projektom. Ne treba poseban menadžer prozora za slaganje, a za one koji ovo ne koriste ništa se ne menja. Opisano kao H3 u [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md); ovaj korak to kodira | Haiku Stack & Tile (Haiku, 2010-te; počelo kao studentski projekat, detalj treba proveriti); BeOS jezičci prozora koji klize (1990-te) | Windows Snap (2009) i Snap Layouts (2021), kartice prozora u macOS-u (2016), kartice u Fluxbox-u |
@@ -30,11 +30,11 @@ Posle koraka 232 ([INSTALLER.sr.md](INSTALLER.sr.md)):
 
 | Korak | Posao |
 | --- | --- |
-| 233 | AxRT kao zaseban program; tri AROS programa prevedena i pokrenuta u Neo prozorima (osnovni Lite, posle Linux kutije) |
+| 233 | AxRT kao zaseban program; tri AROS programa prevedena i pokrenuta u Neo prozorima (1.0, posle Linux kutije) |
 | 234 | Meni pri pokretanju: provera držanog tastera na uvodnoj slici, bezbedno pokretanje, opširno pokretanje, prethodni sistem, *poslednji put kad je radilo* |
 | 757 | Meni za start Neo loader-a kao GRUB: spisak sa trakom, strelice, Enter, odbrojavanje, podrazumevana stavka, Windows i UEFI podešavanja kao stavke (urađeno 16. decembra 2026, vidi dole) |
 | 806 | Meni za start u Neo izgledu: Dijanin logo, Neo boje, stavke na engleskom i srpskom, odbrojavanje kao traka; K prebacuje na klasičan meni (urađeno 16. decembra 2026, vidi dole) |
-| 235 | Neo uređivač pokretanja: `S:Startup-Sequence` i `S:User-Startup`, sekunde po redu, uključi i isključi, pokreni kasnije, istorija **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** |
+| 235 | Neo uređivač pokretanja: `S:Startup-Sequence` i `S:User-Startup`, sekunde po redu, uključi i isključi, pokreni kasnije, istorija **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by. Sekunde po redu kodirane (18. decembar 2026).** |
 | 236 | Stack & Tile u kompozitoru i Neo Kit-u, grupe sačuvane sa Projektima |
 | 237 | Servis za fontove: FreeType i HarfBuzz podešavanja za Neo Kit i Linux kutiju, srpski `locl` oblici |
 | 238 | Poseban ekran: zahtev za ekran u Neo Kit-u, koriste ga Arkada i NeoFilm, uz povlačenje ekrana |
@@ -165,7 +165,7 @@ Oko **8 čovek-meseci**: `ENV:` sa izolacijom 1,5, verzije, istorija i bekap 2, 
 
 ## U/I za moderni hardver (dodato 29. novembra 2026)
 
-Današnji računar nije spor u računanju; spor je u **čekanju**: na disk, na daleku memoriju, na kopije iz jednog bafera u drugi. NVMe disk odgovara za oko 10 mikrosekundi i prima milion zahteva u sekundi, grafička kartica ima gigabajte svoje memorije, Threadripper ima mnogo jezgara i memoriju na više mesta. NBPOS je mikrojezgro, pa je svaki zahtev poruka između servisa; na stari način (jedan zahtev, jedna kopija, jedno čekanje) to bi bacilo veći deo hardvera. Pravilo ovde: **nijedna kopija koja ne treba, nijedno čekanje koje ne treba, nijedna brava između procesora gde je dovoljan prsten**. Sve je **[lite]**: samo softver, na današnjim x86_64 i ARM računarima.
+Današnji računar nije spor u računanju; spor je u **čekanju**: na disk, na daleku memoriju, na kopije iz jednog bafera u drugi. NVMe disk odgovara za oko 10 mikrosekundi i prima milion zahteva u sekundi, grafička kartica ima gigabajte svoje memorije, Threadripper ima mnogo jezgara i memoriju na više mesta. NBPOS je mikrojezgro, pa je svaki zahtev poruka između servisa; na stari način (jedan zahtev, jedna kopija, jedno čekanje) to bi bacilo veći deo hardvera. Pravilo ovde: **nijedna kopija koja ne treba, nijedno čekanje koje ne treba, nijedna brava između procesora gde je dovoljan prsten**. Sve je **[1.0]**: samo softver, na današnjim x86_64 i ARM računarima.
 
 | # | Mogućnost u NBPOS-u | Šta radi | Inspirisano sa (platforma, godina) | Viđeno i u |
 | --- | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Learning with Neo: the education features, and how we show them
 
-**English** · [Srpski](LEARNING.sr.md) · Plan, 12 December 2026 · **[lite]**
+**English** · [Srpski](LEARNING.sr.md) · Plan, 12 December 2026 · **[1.0]**
 
 The owner asked (12 December 2026) for a plan to promote the education features in the README, the docs, the promotion plan and the videos, and how our chat, cooperative work, file sharing and DreamCatcher fit in. This page gathers what already exists on other pages; its roadmap steps are 754 to 756 (the owner, 13 December 2026: *"the steps must go into the roadmap"*). Features that are not coded yet are always shown as *Plan, not yet coded*.
 

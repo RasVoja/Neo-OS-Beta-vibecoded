@@ -1,6 +1,6 @@
 # Ukrasi za oko: efekti po klasi grafičke karte, uz Neo Zen
 
-*Dodato 2. decembra 2026. **Koraci 425 do 428 kodirani 4. decembra 2026** (klasa 0: profili, `EFFECTS`, Win+E, snap, prstenovi pokazivača, talas na klik, copper, Boing u miru, Dijana reaguje; vidi PROGRESS.md). **Ostatak klase 0 kodiran 9. decembra 2026** (izbor vlasnika: zaobljeni uglovi E14, MUI pozadine E18 sa pirotskim ćilimom kao dodatkom Po meri, pritisak dugmeta E19, glatko pomeranje E20, klizanje ekrana do radne površine E23). Koraci 429 do 434 čekaju drajver grafičke karte. Koraci 425 do 435 ([lite]). Prioritet: MID. Godine i verzije koje nismo mogli da potvrdimo označene su sa **treba proveriti**.*
+*Dodato 2. decembra 2026. **Koraci 425 do 428 kodirani 4. decembra 2026** (klasa 0: profili, `EFFECTS`, Win+E, snap, prstenovi pokazivača, talas na klik, copper, Boing u miru, Dijana reaguje; vidi PROGRESS.md). **Ostatak klase 0 kodiran 9. decembra 2026** (izbor vlasnika: zaobljeni uglovi E14, MUI pozadine E18 sa pirotskim ćilimom kao dodatkom Po meri, pritisak dugmeta E19, glatko pomeranje E20, klizanje ekrana do radne površine E23). Koraci 429 do 434 čekaju drajver grafičke karte. Koraci 425 do 435 ([1.0]). Prioritet: MID. Godine i verzije koje nismo mogli da potvrdimo označene su sa **treba proveriti**.*
 
 [English](EYE-CANDY.md) · **Srpski**
 
@@ -9,7 +9,7 @@ Vlasnik je tražio odmeren skup vizuelnih efekata („eye candy”) za NBPOS, po
 1. sačuvati **Neo Zen**, *mirni OS* ([NEO-ZEN.sr.md](NEO-ZEN.sr.md)), i
 2. iskoristiti ono što grafička karta stvarno ume.
 
-Odgovor na ovoj strani: **profili** (Isključeno, Mirno, Puno) koje razume svaki računar, **klase grafičke karte** koje određuju šta je moguće, i lista **Po meri** gde korisnik dodaje još neki efekat koji njegova klasa podržava. Sve ovde je **[lite]**: obični x86_64 i ARM računari, bez Neo hardvera.
+Odgovor na ovoj strani: **profili** (Isključeno, Mirno, Puno) koje razume svaki računar, **klase grafičke karte** koje određuju šta je moguće, i lista **Po meri** gde korisnik dodaje još neki efekat koji njegova klasa podržava. Sve ovde je **[1.0]**: obični x86_64 i ARM računari, bez Neo hardvera.
 
 ## Ukratko
 

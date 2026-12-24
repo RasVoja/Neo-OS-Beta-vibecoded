@@ -2,7 +2,7 @@
 
 [English](MULTI-MONITOR.md) · **Srpski** · Plan, 28. novembar 2026.
 
-Kako Neo Boing Platinum OS (NBPOS) Lite planira da radi sa dva ili više monitora, i sa video zidom od mnogo ekrana. Sve ovde je **[lite]**: radi na običnim x86_64 i ARM računarima i ne traži Neo hardver. Ništa sa ove stranice još ne radi; ovo je plan koji kompozitor prati.
+Kako Neo Boing Platinum OS (NBPOS) planira da radi sa dva ili više monitora, i sa video zidom od mnogo ekrana. Sve ovde je **[1.0]**: radi na običnim x86_64 i ARM računarima i ne traži Neo hardver. Ništa sa ove stranice još ne radi; ovo je plan koji kompozitor prati.
 
 ## Problem danas
 

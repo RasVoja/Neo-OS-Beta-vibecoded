@@ -157,7 +157,7 @@ Bitno: Neo danas **nema GPU drajver** (klasa 0, crta procesor preko UEFI framebu
 | Raspberry Pi 5 (V3D 7) | Da | Jednostavan, 720p (netestirano, nema ARM testera) |
 | Stari PC bez drajvera | Da, CPU | Ne |
 
-**Zaključak:** 2.5D Soba je pravi eksperiment za sada: radi na tvom PC-u već na framebufferu, radi na svim Lite ciljevima, i ne čeka GPU drajver.
+**Zaključak:** 2.5D Soba je pravi eksperiment za sada: radi na tvom PC-u već na framebufferu, radi na svim NBPOS ciljevima, i ne čeka GPU drajver.
 
 ### 5.3 Texeli i vokseli: da li ubrzavaju 2.5D?
 

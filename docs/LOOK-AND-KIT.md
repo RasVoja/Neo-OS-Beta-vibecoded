@@ -2,7 +2,7 @@
 
 **English** · [Srpski](LOOK-AND-KIT.sr.md) · Plan, 28 November 2026.
 
-On the Amiga three things made programs from different authors feel like one system: **MUI** (one set of gadgets every program used, set up once by the user), **MagicWB** (one small palette that made every icon fit together) and, on AmigaOS 4, the **Enhancer Software** pack (modern classes, handlers and tools on top of the system). NBPOS takes the same idea into **Neo Kit**, so that every Neo program looks and behaves the same. Everything here is **[lite]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed.
+On the Amiga three things made programs from different authors feel like one system: **MUI** (one set of gadgets every program used, set up once by the user), **MagicWB** (one small palette that made every icon fit together) and, on AmigaOS 4, the **Enhancer Software** pack (modern classes, handlers and tools on top of the system). NBPOS takes the same idea into **Neo Kit**, so that every Neo program looks and behaves the same. Everything here is **[1.0]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed.
 
 Credits are given as fairly as we can; where a detail of an original still needs checking, the line says so.
 
@@ -51,7 +51,7 @@ All values pass the contrast check in the theme file (K7); the screen reader and
 
 ## Six more looks in the theme family (added 29 November 2026)
 
-Six new themes use the same theme file (K7), the same Neo Kit classes (K1) and the same Neo icons (K5); full details and credits in [THEMES.md](THEMES.md). Every one is **[lite]**.
+Six new themes use the same theme file (K7), the same Neo Kit classes (K1) and the same Neo icons (K5); full details and credits in [THEMES.md](THEMES.md). Every one is **[1.0]**.
 
 | # | Theme | What it brings to Neo Kit | Inspired by (platform, year) |
 | --- | --- | --- | --- |
@@ -59,14 +59,14 @@ Six new themes use the same theme file (K7), the same Neo Kit classes (K1) and t
 | K13 | **Workbench Look** (AROS variant) | Grey and blue, flat bevels, square corners, the Neo Topaz font, pattern backdrops, optional right-button menus | AmigaOS Workbench 3.1 (Commodore, 1994); AROS (open source, from 1995) |
 | K14 | **AmigaOS 4 Look** | 24-bit icons, translucent windows, Reaction-style gadgets, a dock | AmigaOS 4.1 with ReAction and AmiDock (Hyperion, 2008) |
 | K15 | **Gold Cabinet** | Black and gold, pixel-perfect icons, gamepad focus navigation in every Neo Kit program | Neo Geo MVS and AES (SNK, 1990) |
-| K16 | **GEOS Look** | Black and white or four colours, fill patterns, small windows, the lightest drawing path ("retro lite") | GEOS (Berkeley Softworks, Commodore 64, 1986) |
+| K16 | **GEOS Look** | Black and white or four colours, fill patterns, small windows, the lightest drawing path ("retro light") | GEOS (Berkeley Softworks, Commodore 64, 1986) |
 | K17 | **Spectrum Look** | 15 colours, 8 x 8 attribute cells, border frame, BRIGHT for focus, the 128 menu, a Next mode | ZX Spectrum 128 (Sinclair Research, 1985/1986); ZX Spectrum Next (2017 to 2020) |
 
 What Neo Kit gains for them: gradient and translucency drawing in the compositor (K12, K14), gamepad focus navigation (K15), a light path with no effects (K16) and an attribute-cell renderer (K17). **Steps 304 to 309**, about **5 person-months** ([THEMES.md](THEMES.md)).
 
 ## Nine more looks: Windows, Linux and Atari TOS (added 29 November 2026)
 
-Nine more themes over the same theme file (K7), Neo Kit classes (K1) and Neo icons (K5); full details and credits in [THEMES.md](THEMES.md). Every one is **[lite]**. The Windows looks have Neo's own names, because Windows, Luna and Aero are Microsoft's names.
+Nine more themes over the same theme file (K7), Neo Kit classes (K1) and Neo icons (K5); full details and credits in [THEMES.md](THEMES.md). Every one is **[1.0]**. The Windows looks have Neo's own names, because Windows, Luna and Aero are Microsoft's names.
 
 | # | Theme | What it brings to Neo Kit | Inspired by (platform, year) |
 | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ What Neo Kit gains for them: blur behind panels and live window previews in the 
 
 ## Three console looks (added 29 November 2026)
 
-Three more themes over the same theme file (K7); details and credits in [THEMES.md](THEMES.md). Every one is **[lite]** and follows *Respecting console brands* below.
+Three more themes over the same theme file (K7); details and credits in [THEMES.md](THEMES.md). Every one is **[1.0]** and follows *Respecting console brands* below.
 
 | # | Theme | What it brings to Neo Kit | Inspired by (platform, year) |
 | --- | --- | --- | --- |
@@ -96,7 +96,7 @@ What Neo Kit gains for them: tab switching by shoulder keys in every program (K2
 
 ## The progress bar follows the theme (added 2 December 2026)
 
-**Today, in the code:** the only progress bar in NBPOS Lite is the one in the *Hello* window (`user/hello-window`): a fixed amber bar (`#C86F00`) that fills in ten steps. It does **not** follow the theme yet, and the boot self-test checks that exact colour. The Neo Kit **ProgressBar** (K1) is planned for step 223 and the theme file (K7) for step 224; this section says how the bar takes its look from the theme and how you change it yourself.
+**Today, in the code:** the only progress bar in NBPOS is the one in the *Hello* window (`user/hello-window`): a fixed amber bar (`#C86F00`) that fills in ten steps. It does **not** follow the theme yet, and the boot self-test checks that exact colour. The Neo Kit **ProgressBar** (K1) is planned for step 223 and the theme file (K7) for step 224; this section says how the bar takes its look from the theme and how you change it yourself.
 
 | # | What | How it works | Inspired by (platform, year) |
 | --- | --- | --- | --- |

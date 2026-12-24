@@ -2,7 +2,7 @@
 
 **English** · [Srpski](WRITE-SEND-TALK.sr.md) · Plan, 28 November 2026.
 
-Three programs that work as one: **Quill** writes a document, **Letter** sends it by mail, **Talk** sends it to another Neo user on the network as a live file. Plus the classroom side of the same idea in **SchoolDesk**. Everything here is **[lite]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed.
+Three programs that work as one: **Quill** writes a document, **Letter** sends it by mail, **Talk** sends it to another Neo user on the network as a live file. Plus the classroom side of the same idea in **SchoolDesk**. Everything here is **[1.0]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed.
 
 ## Why HTML still matters
 
@@ -23,7 +23,7 @@ Hand-editing HTML sounds dated now that AI writes web sites and WordPress runs o
 | **Google Classroom** (web, 2014) and **Notion** (web, 2016) | Tasks with due dates; pages that mix text, lists and tasks | SchoolDesk tasks and DreamCatcher cards, on the local network, no account |
 | **Markdown** (John Gruber, 2004), **Typora** (2015) | Plain text that reads like a document; marks hidden while you type | Quill's default Markdown WYSIWYG mode |
 
-## Quill: three modes, one document [lite]
+## Quill: three modes, one document [1.0]
 
 Quill (SR: Pero) gets three modes, switched by one button in the toolbar or Neo + 1/2/3:
 
@@ -39,7 +39,7 @@ Switching keeps the content. Going from HTML to Markdown warns before anything M
 
 **Engine:** the Markdown modes use `pulldown-cmark` (MIT) and CommonMark with GitHub tables; the HTML mode uses the same WPE WebKit system web view as Browser, so what you write looks the same in Quill, Letter, Browser and the help pages.
 
-## Letter: mail with a human face [lite]
+## Letter: mail with a human face [1.0]
 
 **Letter** (SR: Pismo) is the system mail program. It replaces the earlier working name *Pigeon* (SR: Golub) from the specification.
 
@@ -54,7 +54,7 @@ Switching keeps the content. Going from HTML to Markdown warns before anything M
 
 **Based on:** the Geary core for IMAP and SMTP at first, `lettre` (MIT/Apache) for building mail with inline pictures, Sequoia-PGP (LGPL) for OpenPGP; the interface is Neo Kit.
 
-## Talk: chat with no account [lite]
+## Talk: chat with no account [1.0]
 
 **Talk** (SR: Razgovor), with the look of **WookieChat**: themes (Platinum, Phosphor, First Desk, a chunky retro window), a classic channel and user list, and Dijana in the corner when someone writes to you.
 
@@ -65,7 +65,7 @@ Switching keeps the content. Going from HTML to Markdown warns before anything M
 - **Live files:** a Quill document or a DreamCatcher board sent in Talk opens as a shared document both people edit.
 - **Safety:** messages on the local network are encrypted (Noise protocol), the other computer's key is shown as a short word list to compare once; in the Kids' room only contacts an adult approved.
 
-## SchoolDesk on the school network [lite]
+## SchoolDesk on the school network [1.0]
 
 **SchoolDesk** (SR: Školska klupa) grows from tasks and due dates ([EVERYDAY-APPS.md](EVERYDAY-APPS.md)) into a whole classroom on the school's own network:
 

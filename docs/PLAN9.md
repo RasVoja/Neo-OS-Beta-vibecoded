@@ -4,9 +4,9 @@
 
 **Plan 9 from Bell Labs** was the research system that the authors of Unix (Rob Pike, Ken Thompson, Dave Presotto, Phil Winterbottom and others) built at Bell Labs from the late 1980s. They named it after Ed Wood's film **Plan 9 from Outer Space** (1957, released 1959), often called the worst film ever made, and gave it a bunny mascot, Glenda. Few people ever used it, yet much of today's computing quietly comes from it: **UTF-8** (Pike and Thompson, 1992), the **9P** file protocol that Linux, QEMU and WSL use today, `/proc`, and the idea that network services can simply be files. Since 2021 the code is under the MIT licence (Plan 9 Foundation), and the 9front fork is still developed.
 
-NBPOS takes the best of it in two ways: a homage to the system and to the film, and a short list of ideas that make Neo safer and simpler. All of it is **[lite]**: software only, no Neo hardware needed.
+NBPOS takes the best of it in two ways: a homage to the system and to the film, and a short list of ideas that make Neo safer and simpler. All of it is **[1.0]**: software only, no Neo hardware needed.
 
-## The homage [lite]
+## The homage [1.0]
 
 **To the system**
 - In the Fortress kernel and the Neo mount system the rule is Plan 9's: **everything is a file**, or more exactly, every resource a program uses has a name in its namespace, and the program reaches it only through a port it was given (section "Ideas" below).
@@ -20,7 +20,7 @@ NBPOS takes the best of it in two ways: a homage to the system and to the film, 
 - **Cinema sample:** the film itself is widely listed as in the public domain in the US (its copyright was not renewed). If a licence check before release confirms it for the countries we ship to, Cinema can offer it as a free classic to download from the Treasury, never preinstalled.
 - **Dijana** knows one joke about it, told at most once a year, on 22 July (the film's premiere in 1959, give or take the source).
 
-## Ideas worth building into NBPOS [lite]
+## Ideas worth building into NBPOS [1.0]
 
 | Plan 9 idea | What it does there | Neo version | Where it helps |
 | --- | --- | --- | --- |

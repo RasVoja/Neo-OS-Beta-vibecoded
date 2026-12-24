@@ -1,6 +1,6 @@
 # Time Traveller: easy backup, a trip through time
 
-**English** · [Srpski](BACKUP.sr.md) · Plan, 29 November 2026. Everything on this page is **[lite]**: software only, on ordinary x86_64 and ARM computers.
+**English** · [Srpski](BACKUP.sr.md) · Plan, 29 November 2026. Everything on this page is **[1.0]**: software only, on ordinary x86_64 and ARM computers.
 
 ![Time Traveller: on the left a Victorian time machine with a brass wheel and crystal levers (PAST, restore), on the right a rounded silver retro-futuristic car (FUTURE, backup)](assets/time-traveller.svg)
 
