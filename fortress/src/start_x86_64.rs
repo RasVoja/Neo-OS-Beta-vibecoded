@@ -498,6 +498,10 @@ fn self_test() {
         }
     );
     let hd = hd.is_ok();
+    // Step 1389: which jack each USB sound setting reaches.
+    let ua = usbaudio::self_test();
+    kprintln!("Self-test: USB sound outputs {}", if ua { "ok" } else { "FAILED" });
+    let hd = hd && ua;
 
     arch::exit_qemu(
         bp && fr

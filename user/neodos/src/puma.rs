@@ -119,6 +119,17 @@ pub fn quick(arg: &str) {
         if on(b"mute") { tr("utišan", "muted") } else { tr("pušten", "on") }
     );
     println!("  {:<17} {}", tr("Ne uznemiravaj", "Do not disturb").as_str(), yes(quiet()));
+    // Step 1389: where the sound goes (SOUND OUT).
+    println!(
+        "  {:<17} {}",
+        tr("Izlaz zvuka", "Sound output").as_str(),
+        match var("soundout") {
+            w if w.eq_ignore_ascii_case("hdmi") => tr("HDMI (monitor)", "HDMI (the monitor)"),
+            w if w.eq_ignore_ascii_case("line") => tr("zvučnici (pozadi)", "speakers (back)"),
+            w if w.eq_ignore_ascii_case("front") => tr("slušalice (napred)", "headphones (front)"),
+            _ => tr("sam bira", "by itself"),
+        }
+    );
     println!(
         "  {:<17} {}",
         tr("Izgled", "Look").as_str(),
