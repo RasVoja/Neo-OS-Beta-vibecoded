@@ -33,7 +33,7 @@ They are the **"together" half** of learning: help and tutorials teach one perso
 | **SchoolDesk** (Školska klupa) | The teacher sees the class as tiles, broadcasts a screen, sends a task | Veyon (open source) on the school's own network; a clear eye sign whenever a screen is watched |
 | **Profiles** (1.1) | Kid, normal and pro, each with its own settings and documents | Sharing between profiles only through Talk, the bulletin board or the Hive, with explicit consent |
 
-What is missing for school today: homework from home without the bridge, and a link to the school's own platform. A bridge to an existing school server (for example Moodle or Nextcloud) is an **idea only**, with no step, until the owner decides.
+What is missing for school today: homework from home without the bridge, and a link to the school's own platform. A bridge to an existing school server (for example Moodle or Nextcloud) is step **1028** (1.1, see [ROADMAP-1.0.md](ROADMAP-1.0.md)).
 
 ## Promotion plan for the education features
 

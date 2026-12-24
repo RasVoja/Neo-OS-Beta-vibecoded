@@ -12,7 +12,7 @@ Preuzeto sa strane Neo igre iz pregleda. „Originalno” znači originalna igra
 | --- | --- | --- | --- |
 | Velemajstor | Šah | Originalno, motor Stockfish (GPL) | **1.3.** Motor i tabla u Neo Kitu; 3D tabla samo ako radna površina ima 3D, inače ravna tabla |
 | Pasijans i Minolovac | Paket klasika (Pasijans, Ćelije, Srca, Minolovac) | Originalno, žanr Windows klasika | **1.0, od prvog paljenja.** Najmanja i najjeftinija; prva igra koja se isporučuje |
-| Kristal | Padajući blokovi, šestougaoni | Originalna pravila (Tetris je licenciran) | **Kasnije** (još bez koraka; režim Dragulji je 1.1, korak 801). Zvuk i čestice vezani za muziku iz Gramofona |
+| Kristal | Padajući blokovi, šestougaoni | Originalna pravila (Tetris je licenciran) | **1.0, korak 1019** (režim Dragulji je 1.1, korak 801). Zvuk i čestice vezani za muziku iz Gramofona |
 | Fliper Kosmos | Fliper | Originalno | **1.3.** Softverska fizika, više stolova |
 | Šumski Bane | 2D platformer | Originalno | **1.3** (korak 930). Šarena 2D grafika |
 | Blok 70 | Pucačina iz prvog lica | Originalno, Quake motor (GPL) | **1.3** (korak 962). Traži 3D u Linux boxu ili nativni renderer |

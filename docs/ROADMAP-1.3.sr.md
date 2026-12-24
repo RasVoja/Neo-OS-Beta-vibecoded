@@ -206,7 +206,8 @@ Vlasnik je tražio (24. decembar 2026): *„U 1.3 treba da ponudimo i pravi Film
 | Mozak i Pitaj Neo zajedno: tvoji paketi znanja i zajednička polica, koraci 1171 i 1172 ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md), 23. decembar 2026) | 2,5 č-m |
 | Vajar: Blender kao opcioni 3D paket, korak 1209 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1207 do 1210, nekadašnji Pro paket; dodato 23. decembra 2026) | 2,5 č-m |
 | Tema 6: pravi FilmCraft i PhotoCraft sa Neo GUI-jem, koraci 1324 do 1326 (dodato 24. decembra 2026) | 9 č-m |
-| **1.3 ukupno** | **oko 146,25 č-m** (oko 2,6 % od 1.0); 191,25 do 236,25 č-m ako tri stavke pređu iz 1.2 |
+| Zaključna runda pomoći za 1.3, korak 1333 (to je red pomoći od 3 č-m, sada sa brojem; 24. decembar 2026). Usvojeno 24. decembra 2026: još ideja za menije sa Amige 1341 (1,5 č-m). NBPOS u kartici pregledača 1342 (3 č-m), samo veb demo u promociji 1.3, uz napomenu da je emulacija; Neo na pravom računaru radi znatno brže, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) koraci 1327 do 1342 | 7,5 č-m |
+| **1.3 ukupno** | **oko 153,75 č-m** (oko 2,7 % od 1.0, sa FilmCraft-om i PhotoCraft-om 1324 do 1326, zaključnom rundom pomoći 1333, 1341 i 1342); 198,75 do 243,75 č-m ako tri stavke pređu iz 1.2 |
 
 **Sledeći slobodan korak danas: 1327** (tema 6 uzima 1324 do 1326, 24. decembar 2026; main je koristio brojeve do 1323). Starija napomena: **sledeći slobodan korak posle ove strane: 1200** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 koraci Mozga i Pitaj Neo ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md)); 1173 do 1184 drže koraci Enforcer-a, a 1185 do 1199 koraci iz WildOS-a i HarmonyOS-a, pa je sledeći slobodan broj **1200**.
 

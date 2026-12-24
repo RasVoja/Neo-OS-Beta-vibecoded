@@ -37,9 +37,9 @@ Provereno u `main` (84ba1ed, 23. decembar 2026): `ROADMAP-1.0`, `ROADMAP-1.3`, l
 
 | Šta | Gde | Verzija | Korak | Stanje |
 | --- | --- | --- | --- | --- |
-| **Nativni Neo office preko LibreOfficeKit-a**: Pero, Abakus, Platno, Pozornica, Arhiva kao Neo Kit programi na LibreOffice jezgru (opcija B) | lista za 1.1, stavka 1; tabela veličina u ROADMAP-1.0, red 1.1 "dogovoreno bez koraka" | 1.1 | **nema** | oko **92 č-m**, najveća nenumerisana stavka 1.1 |
-| LibreOffice kao opcioni paket u Linux kutiji, Neo okvir, "zasnovano na LibreOffice-u" (opcija A) | lista za 1.1, stavka 1 | 1.0 kad Linux kutija radi | **nema** | predloženo |
-| *Pretvori u…* preko LibreOffice-a bez prozora, unoservera i Pandoca (opcija C) | lista za 1.1, stavka 1 | odmah posle A | **nema** | predloženo |
+| **Nativni Neo office preko LibreOfficeKit-a**: Pero, Abakus, Platno, Pozornica, Arhiva kao Neo Kit programi na LibreOffice jezgru (opcija B) | lista za 1.1, stavka 1; tabela veličina u ROADMAP-1.0, red 1.1 "dogovoreno bez koraka" | 1.1 | **1026** | oko **92 č-m** |
+| LibreOffice kao opcioni paket u Linux kutiji, Neo okvir, "zasnovano na LibreOffice-u" (opcija A) | lista za 1.1, stavka 1 | 1.0 kad Linux kutija radi | **1337** | otpada (vlasnik, 24. decembar 2026: Pero ima ODT i DOCX; LibreOffice dolazi sa NeoGUI-jem, 1026 i 1090) |
+| *Pretvori u…* preko LibreOffice-a bez prozora, unoservera i Pandoca (opcija C) | lista za 1.1, stavka 1 | 1.0 (Pero motor i Pandoc), 1.1 (LibreOffice formati) | **1338** | usvojeno 24. decembra 2026 |
 | Naš Pero čita i piše DOCX, ODT, RTF; DreamCatcher *Tabela* čita i piše ODS i XLSX, LibreOffice za teške slučajeve (opcija E) | ROADMAP-1.0, MORPHOS M15 | 1.1 | **766** (i 767 za kontakte) | planirano, oko 8 č-m |
 | Svaki Linux program, i LibreOffice, u punom Neo izgledu (Qt i GTK Neo stil, meniji gore, portali) | ROADMAP-1.0 | 1.2 | **750** | planirano, 9,5 č-m |
 | Office u 1.3 | ROADMAP-1.3 | — | — | ništa |

@@ -91,6 +91,6 @@ Deo istog bloka o p.OS-u, Amithlonu i Amiga Anywhere-u je u [MORPHOS.sr.md](MORP
 | 349 | Štamparska soba (T10): pregled separacija i rastera, PDF/X-4 sa ICC-om, rasterizovanje za jeftine štampače kroz Ghostscript i Gutenprint, zajedničko za Pero, NeoPhoto i Album |
 | 350 | MIDI od prvog minuta (T11): USB MIDI uključivanje u radu, FluidSynth General MIDI kao rezerva, MIDI clock između programa, MIDI pločica |
 
-Oko **17 čovek-meseci**: GEM pogodnosti 2, drag and drop protokol 2, Atari kutija 2,5, režim Strana 5,5, Štamparska soba 2,5, MIDI 2,5. Svaki korak uz test pokretanja ili test snimka ekrana. T1 do T3 računaju se uz izglede (koraci 322 do 324). T12 (`U:`) čeka rad na Plan 9 prostoru imena i još nema svoj korak.
+Oko **17 čovek-meseci**: GEM pogodnosti 2, drag and drop protokol 2, Atari kutija 2,5, režim Strana 5,5, Štamparska soba 2,5, MIDI 2,5. Svaki korak uz test pokretanja ili test snimka ekrana. T1 do T3 računaju se uz izglede (koraci 322 do 324). T12 (`U:`) je korak 1334 (1.1), posle rada na Plan 9 prostoru imena.
 
 Vidi i [FEATURES.sr.md](FEATURES.sr.md), [THEMES.sr.md](THEMES.sr.md), [GAMES.sr.md](GAMES.sr.md), [MUSIC.sr.md](MUSIC.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [MORPHOS.sr.md](MORPHOS.sr.md).

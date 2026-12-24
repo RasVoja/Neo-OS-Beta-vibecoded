@@ -108,7 +108,7 @@ Svaka tema sada može da da skin Gramofonu (i Satu, Kalkulatoru, Meraču, Neo DO
 
 ## M10: Talas (Wave), režim Uredi u Gramofonu (dodato 17. decembra 2026, korak 867)
 
-Vlasnik je tražio (17. decembar 2026) centralni audio urednik **zasnovan na Audacity-ju**, uz *„nešto pametno što su imali Cool Edit, WaveLab i Sound Forge”*. Po pravilu *prvo proširi program, pa dodaj novi* to **nije nov program**: to je režim **Uredi** u Gramofonu, pored Biblioteke, Produkcije i Diska. Posao radi Audacity jezgro (GPL-2.0 ili novija, proveriti); Neo dodaje Neo Kit prozor, menije i ideje ispod. Korak 867: jezgro u 1.0 (2 č-m), „pametni” alati u 1.1 (1,5 č-m).
+Vlasnik je tražio (17. decembar 2026) centralni audio urednik **zasnovan na Audacity-ju**, uz *„nešto pametno što su imali Cool Edit, WaveLab i Sound Forge”*. Po pravilu *prvo proširi program, pa dodaj novi* to **nije nov program**: to je režim **Uredi** u Gramofonu, pored Biblioteke, Produkcije i Diska. Posao radi Audacity jezgro (GPL-2.0 ili novija, proveriti); Neo dodaje Neo Kit prozor, menije i ideje ispod. Korak 867: jezgro u 1.0 (2 č-m), „pametni” alati u 1.1 (1,5 č-m). Danas Talas radi na našoj `neo-wave.library`; korak **1339** (1.1, 2 č-m, usvojeno 24. decembra 2026) stavlja Audacity motor iza njega za više traka, dugačke fajlove u punom kvalitetu, više formata, celu biblioteku efekata, Nyquist, LV2 i VST3, alate za popravku, spektralno uređivanje i neograničeno poništavanje, a `neo-wave` ostaje brzi nativni put.
 
 ### Šta uzimamo od klasika
 
