@@ -54,15 +54,17 @@ impl Paint for Letters {
             }
         }
     }
-    fn frame(&mut self, r: (i32, i32, i32, i32), _: Role) {
+    fn frame(&mut self, r: (i32, i32, i32, i32), role: Role) {
         let (x1, y1) = (r.0 + r.2 - 1, r.1 + r.3 - 1);
         if r.3 <= 1 {
-            // A one-line frame (a slider, a button): brackets.
+            // A one-line frame (a slider, a button): brackets; the object
+            // with the keyboard's focus gets angle brackets.
             for x in r.0..=x1 {
                 put(x, r.1, '-');
             }
-            put(r.0, r.1, '[');
-            put(x1, r.1, ']');
+            let (a, b) = if role == Role::Accent { ('<', '>') } else { ('[', ']') };
+            put(r.0, r.1, a);
+            put(x1, r.1, b);
             return;
         }
         for x in r.0..=x1 {
@@ -139,7 +141,7 @@ pub fn classes(arg: &str) {
     for (_, name, alias, sr, en) in neo_ui::CLASSES {
         println!("  {:<12} {:<16} {}", name, alias, tr(sr, en));
     }
-    println!("UI NEW|TEXT|SET|GET|NOTIFY|CLICK|SHOW|LIST|CLEAR; CLASSES <class>");
+    println!("UI NEW|TEXT|SET|GET|NOTIFY|CLICK|KEY|SHOW|LIST|CLEAR; CLASSES <class>");
 }
 
 /// UI ...
@@ -247,6 +249,34 @@ pub fn command(arg: &str) {
             ),
             None => println!("{}", tr("Tu nema objekta.", "No object there.")),
         }
+    } else if is(&["key", "taster"]) {
+        // Step 1327: the keyboard, as on the desk: Tab moves the focus.
+        let w = rest.trim();
+        let any = |names: &[&str]| names.iter().any(|n| n.eq_ignore_ascii_case(w));
+        let k = match () {
+            _ if any(&["tab"]) => neo_ui::Key::Tab,
+            _ if any(&["backtab", "shift+tab", "nazad"]) => neo_ui::Key::BackTab,
+            _ if any(&["left", "levo"]) => neo_ui::Key::Left,
+            _ if any(&["right", "desno"]) => neo_ui::Key::Right,
+            _ if any(&["up", "gore"]) => neo_ui::Key::Up,
+            _ if any(&["down", "dole"]) => neo_ui::Key::Down,
+            _ if any(&["space", "enter", "press", "razmak", "pritisni"]) => neo_ui::Key::Press,
+            _ => {
+                println!("UI KEY TAB|BACKTAB|LEFT|RIGHT|UP|DOWN|SPACE");
+                return;
+            }
+        };
+        match u.key(k) {
+            Some(id) => {
+                let class = u.class(id).unwrap_or(Class::Text);
+                print!("{} #{} {}", tr("Fokus:", "Focus:"), id, neo_ui::class_name(class));
+                if matches!(class, Class::Slider | Class::Check | Class::List | Class::Tabs) {
+                    print!(" value={}", u.get(id, neo_ui::A_VALUE).unwrap_or(0));
+                }
+                println!();
+            }
+            None => println!("{}", tr("Taster nije uzeo nijedan objekat.", "No object took the key.")),
+        }
     } else if is(&["list", "spisak"]) {
         for id in u.ids() {
             let mut depth = 0;
@@ -275,6 +305,12 @@ pub fn command(arg: &str) {
     } else {
         classes("");
     }
+}
+
+/// Step 1327: Neo BASIC's NEWOBJECT, SETATTR, GETATTR and NOTIFY work on
+/// the same objects as UI (so `DOS "UI SHOW"` draws them).
+pub fn call(op: u8, n: [i64; 4], words: &str) -> i64 {
+    ui().call(op, n, words)
 }
 
 /// Lays out every root object one under the other, `width` letters wide,

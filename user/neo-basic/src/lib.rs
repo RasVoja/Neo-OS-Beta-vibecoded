@@ -40,6 +40,14 @@ pub trait Host {
     fn now(&mut self) -> u64 {
         0
     }
+    /// Step 1327: an object of neo-ui.library (Neo BOOPSI) for
+    /// `NEWOBJECT`, `SETATTR`, `GETATTR` and `NOTIFY`. `op` is one of the
+    /// `UI_*` numbers, `n` its numbers and `words` its names (a class, an
+    /// attribute, or a text to set); [`UI_NONE`] where the program carrying
+    /// Neo BASIC has no window objects.
+    fn ui(&mut self, _op: u8, _n: [i64; 4], _words: &str) -> i64 {
+        UI_NONE
+    }
     /// `BEEP ms[, hz]` (step 264): a tone; nothing where there is no sound.
     fn beep(&mut self, _ms: i64, _hz: i64) {}
     /// Step 260: reads `path` (a Neo DOS path) from byte `offset` into
@@ -79,6 +87,22 @@ pub trait Host {
 }
 
 /// Step 260: what a `Host` file call answers when it fails.
+/// Step 1327, [`Host::ui`]: `NEWOBJECT(class$[, parent])`: n[0] the parent
+/// or -1; the new object's number.
+pub const UI_NEW: u8 = 0;
+/// `SETATTR id, attr$, value`: n[0] id, n[1] value; the value kept.
+pub const UI_SET: u8 = 1;
+/// `GETATTR(id, attr$)`: n[0] id; the value.
+pub const UI_GET: u8 = 2;
+/// `NOTIFY src, attr$, [when,] dst, attr$[, value]`: n = src, when (or
+/// i64::MIN for any change), dst, value (or i64::MIN for the triggering
+/// value); `words` the two attributes, a space between. 0 when done.
+pub const UI_NOTIFY: u8 = 3;
+/// `SETATTR id, "text", text$`: n[0] id, `words` the text. 0 when done.
+pub const UI_TEXT: u8 = 4;
+/// What [`Host::ui`] gives where there is no such object or no window.
+pub const UI_NONE: i64 = i64::MIN;
+
 pub const FILE_NOT_FOUND: i64 = -1;
 pub const FILE_DENIED: i64 = -2;
 pub const FILE_FULL: i64 = -3;
@@ -822,6 +846,12 @@ impl<'p> Basic<'p> {
             let Val::Str(t) = v else { return Err("type mismatch") };
             host.dos(t.as_str());
             return Ok(Flow::Next(p));
+        }
+        if let Some(q) = self.kw(p, end, "SETATTR") {
+            return self.setattr(host, q, end).map(Flow::Next);
+        }
+        if let Some(q) = self.kw(p, end, "NOTIFY") {
+            return self.notify(host, q, end).map(Flow::Next);
         }
         if let Some(p) = self.kw(p, end, "LUX") {
             let (v, p) = self.expr(host, p, end)?;
@@ -1661,6 +1691,85 @@ impl<'p> Basic<'p> {
     /// variable was passed (by reference), 0 a value; PARNAM$ that
     /// variable's name; PARSTR$ the name, or the value as text.
     #[inline(never)]
+    /// Step 1327: values with commas between them, into `out`; with
+    /// `paren`, up to and past the `)` that ends them. How many, and where
+    /// the reading stopped.
+    fn vals(
+        &mut self,
+        host: &mut dyn Host,
+        mut p: usize,
+        end: usize,
+        out: &mut [Val; 6],
+        paren: bool,
+    ) -> R<(usize, usize)> {
+        let mut n = 0;
+        loop {
+            if n == out.len() {
+                return Err("syntax error");
+            }
+            let (v, q) = self.expr(host, p, end)?;
+            out[n] = v;
+            n += 1;
+            let q = self.ws(q, end);
+            if q < end && self.src[q] == b',' {
+                p = q + 1;
+                continue;
+            }
+            if paren {
+                if q >= end || self.src[q] != b')' {
+                    return Err("syntax error");
+                }
+                return Ok((n, q + 1));
+            }
+            return Ok((n, q));
+        }
+    }
+
+    /// Step 1327: `SETATTR id, attr$, value` (a number, or a text for
+    /// "text"), as BOOPSI's SetAttrs.
+    fn setattr(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<usize> {
+        let mut v = [Val::Num(0); 6];
+        let (n, q) = self.vals(host, p, end, &mut v, false)?;
+        if n != 3 {
+            return Err("syntax error");
+        }
+        let Val::Str(attr) = v[1] else { return Err("type mismatch") };
+        let id = num(v[0])?;
+        let r = match v[2] {
+            Val::Str(t) => host.ui(UI_TEXT, [id, 0, 0, 0], t.as_str()),
+            Val::Num(x) => host.ui(UI_SET, [id, x, 0, 0], attr.as_str()),
+        };
+        if r == UI_NONE {
+            return Err("not found");
+        }
+        Ok(q)
+    }
+
+    /// Step 1327: `NOTIFY src, attr$, dst, attr$` passes every change on;
+    /// `NOTIFY src, attr$, when, dst, attr$, value` puts `value` when the
+    /// source reaches `when` (MUI's MUIM_Notify in one line).
+    fn notify(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<usize> {
+        let mut v = [Val::Num(0); 6];
+        let (n, q) = self.vals(host, p, end, &mut v, false)?;
+        let (src, a, when, dst, b, value) = match n {
+            4 => (v[0], v[1], None, v[2], v[3], None),
+            6 => (v[0], v[1], Some(v[2]), v[3], v[4], Some(v[5])),
+            _ => return Err("syntax error"),
+        };
+        let (Val::Str(a), Val::Str(b)) = (a, b) else { return Err("type mismatch") };
+        let mut words = Text::new();
+        words.push(a.as_str().as_bytes());
+        words.push(b" ");
+        words.push(b.as_str().as_bytes());
+        let when = when.map_or(Ok(i64::MIN), num)?;
+        let value = value.map_or(Ok(i64::MIN), num)?;
+        let r = host.ui(UI_NOTIFY, [num(src)?, when, num(dst)?, value], words.as_str());
+        if r == UI_NONE {
+            return Err("not found");
+        }
+        Ok(q)
+    }
+
     fn par_fn(&mut self, host: &mut dyn Host, p: usize, end: usize) -> Option<R<(Val, usize)>> {
         let (f, q) = ["PARTYP(", "PARUSE(", "PARNAM$(", "PARSTR$("]
             .iter()
@@ -2791,6 +2900,27 @@ impl<'p> Basic<'p> {
         if let Some(r) = self.par_fn(host, p, end) {
             return r.map(Some);
         }
+        if let Some(q) = self.kw(p, end, "NEWOBJECT(") {
+            let mut v = [Val::Num(0); 6];
+            let (n, q) = self.vals(host, q, end, &mut v, true)?;
+            let Val::Str(class) = v[0] else { return Err("type mismatch") };
+            let parent = if n > 1 { num(v[1])? } else { -1 };
+            let r = host.ui(UI_NEW, [parent, 0, 0, 0], class.as_str());
+            return Ok(Some((Val::Num(if r == UI_NONE { -1 } else { r }), q)));
+        }
+        if let Some(q) = self.kw(p, end, "GETATTR(") {
+            let mut v = [Val::Num(0); 6];
+            let (n, q) = self.vals(host, q, end, &mut v, true)?;
+            let Val::Str(attr) = v[1] else { return Err("type mismatch") };
+            if n != 2 {
+                return Err("syntax error");
+            }
+            let r = host.ui(UI_GET, [num(v[0])?, 0, 0, 0], attr.as_str());
+            if r == UI_NONE {
+                return Err("not found");
+            }
+            return Ok(Some((Val::Num(r), q)));
+        }
         // Step 260: FOP_IN, FOP_NEW, FOP_OVER and FOPEN open like the
         // statements on the first free channel and give its number, or
         // give a negative error number (-10 not found ...) instead of
@@ -3444,7 +3574,11 @@ const SHORT: [(&str, usize); 7] =
 
 /// Step 258 (B10): the other words Neo BASIC knows, shown in capitals by
 /// `show_keywords`.
-const WORDS: [&str; 64] = [
+const WORDS: [&str; 68] = [
+    "NEWOBJECT",
+    "SETATTR",
+    "GETATTR",
+    "NOTIFY",
     "PRINT",
     "LET",
     "IF",
@@ -4496,6 +4630,38 @@ mod tests {
         assert_eq!(run(p), "25\n7 7 7\n0 1 4 9 16\n");
         assert!(Basic::new("DIM A(2)\nPRINT A(3)").unwrap().run(&mut Out(String::new())).is_err());
         assert_eq!(run("DIM M(1, 2)\nMAT M = 3\nM(1, 2) = 5\nMAT PRINT M"), "3 3 3\n3 3 5\n");
+    }
+
+    /// Neo BOOPSI from Neo BASIC (step 1327): the same numbers as neo-ui.
+    struct Window(String, neo_ui::Ui<16, 8>);
+    impl Host for Window {
+        fn print(&mut self, text: &str) {
+            self.0.push_str(text)
+        }
+        fn dos(&mut self, _: &str) -> i64 {
+            0
+        }
+        fn lux(&mut self, _: &str) -> i64 {
+            0
+        }
+        fn ui(&mut self, op: u8, n: [i64; 4], words: &str) -> i64 {
+            self.1.call(op, n, words)
+        }
+    }
+
+    #[test]
+    fn neo_boopsi_from_basic() {
+        assert_eq!(
+            (UI_NEW, UI_SET, UI_GET, UI_NOTIFY, UI_TEXT),
+            (neo_ui::CALL_NEW, neo_ui::CALL_SET, neo_ui::CALL_GET, neo_ui::CALL_NOTIFY, neo_ui::CALL_TEXT)
+        );
+        assert_eq!(UI_NONE, neo_ui::CALL_NONE);
+        let p = "g = NEWOBJECT(\"group\")\ns = NEWOBJECT(\"slider\", g)\nt = NEWOBJECT(\"text\", g)\nb = NEWOBJECT(\"button\", g)\nSETATTR s, \"max\", 23\nSETATTR b, \"text\", \"Sada\"\nNOTIFY s, \"value\", t, \"value\"\nNOTIFY b, \"pressed\", 1, s, \"value\", 12\nSETATTR s, \"value\", 99\nPRINT GETATTR(t, \"value\")\nSETATTR b, \"pressed\", 1\nPRINT GETATTR(t, \"value\"); NEWOBJECT(\"nothing\")";
+        let mut w = Window(String::new(), neo_ui::Ui::new());
+        Basic::new(p).unwrap().run(&mut w).unwrap();
+        assert_eq!(w.0, "23\n12-1\n");
+        // A program without window objects gets "not found".
+        assert!(Basic::new("SETATTR 0, \"value\", 1").unwrap().run(&mut Out(String::new())).is_err());
     }
 
     /// The disk, and answers typed at the questions.

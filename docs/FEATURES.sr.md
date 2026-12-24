@@ -68,7 +68,7 @@ Tasteri Stola (koraci 128 i 130), na svakoj tastaturi: pripadaju Stolu i nikad n
 
 | Tasteri | Šta se desi | Poreklo |
 | --- | --- | --- |
-| Neo + Tab | Sledeći prozor, i umanjeni (isklize iz Trake) | *Inspirisano:* Windows Alt+Tab (PC, 1990) |
+| Win+Tab (i Alt+Tab) | Sledeći prozor, i umanjeni (isklize iz Trake) | *Inspirisano:* Windows Alt+Tab (PC, 1990) |
 | Neo + H | Umanji prednji prozor: sklizne u svoje dugme na Traci | *Inspirisano:* Hide u klasičnom Mac OS-u (Mac, 1988) |
 | Neo + W | Zatvori prednji prozor (program se prvo pita) | *Inspirisano:* Cmd+W (Mac, 1984) |
 | Neo + F | Prednji prozor postaje sopstveni ekran, i nazad | *Inspirisano:* sopstveni ekrani AmigaOS-a (Amiga, 1985) |

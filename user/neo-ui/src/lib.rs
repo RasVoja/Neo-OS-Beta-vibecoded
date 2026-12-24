@@ -231,7 +231,34 @@ pub struct Ui<const N: usize, const M: usize> {
     notes: [Option<Note>; M],
     /// How deep notes are firing now (a guard against long chains).
     depth: u8,
+    /// The object the keyboard works on (Tab moves it), or NONE.
+    focus: Id,
 }
+
+/// The keys an object answers when it has the focus (step 1327).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Key {
+    /// The next object that takes keys.
+    Tab,
+    /// Shift+Tab: the one before.
+    BackTab,
+    Left,
+    Right,
+    Up,
+    Down,
+    /// Space or Enter: a button is pressed, a check turns over.
+    Press,
+}
+
+/// The numbers of [`Ui::call`], the one call script languages use (Neo
+/// BASIC's NEWOBJECT, SETATTR, GETATTR, NOTIFY).
+pub const CALL_NEW: u8 = 0;
+pub const CALL_SET: u8 = 1;
+pub const CALL_GET: u8 = 2;
+pub const CALL_NOTIFY: u8 = 3;
+pub const CALL_TEXT: u8 = 4;
+/// What [`Ui::call`] gives when it cannot do it.
+pub const CALL_NONE: i64 = i64::MIN;
 
 impl<const N: usize, const M: usize> Default for Ui<N, M> {
     fn default() -> Self {
@@ -245,13 +272,136 @@ fn chars(s: &str) -> i32 {
 
 impl<const N: usize, const M: usize> Ui<N, M> {
     pub const fn new() -> Self {
-        Ui { objs: [EMPTY; N], notes: [None; M], depth: 0 }
+        Ui { objs: [EMPTY; N], notes: [None; M], depth: 0, focus: NONE }
     }
 
     /// Takes every object and note away.
     pub fn clear(&mut self) {
         self.objs = [EMPTY; N];
         self.notes = [None; M];
+        self.focus = NONE;
+    }
+
+    /// Does this object take keys (and so the focus)?
+    pub fn takes_keys(&self, id: Id) -> bool {
+        matches!(
+            self.class(id),
+            Some(
+                Class::Button
+                    | Class::Slider
+                    | Class::Check
+                    | Class::List
+                    | Class::Tabs
+                    | Class::Link
+                    | Class::ColorPicker
+            )
+        ) && self.get(id, A_DISABLED) != Some(1)
+    }
+
+    /// The object with the focus, if any.
+    pub fn focus(&self) -> Option<Id> {
+        (self.focus != NONE && self.class(self.focus).is_some()).then_some(self.focus)
+    }
+
+    /// Gives `id` the focus (one that takes keys), or takes it away (NONE).
+    pub fn set_focus(&mut self, id: Id) -> bool {
+        if id == NONE || self.takes_keys(id) {
+            self.focus = id;
+            return true;
+        }
+        false
+    }
+
+    /// A key: Tab and Shift+Tab move the focus in the order the objects
+    /// were made (wrapping around); arrows move a slider by one (Up and
+    /// Down by a tenth), a list's row, the tabs' card; Press presses.
+    /// Returns the object that took it.
+    pub fn key(&mut self, k: Key) -> Option<Id> {
+        if matches!(k, Key::Tab | Key::BackTab) {
+            let ids: [Id; N] = core::array::from_fn(|i| i as Id);
+            let order = ids.iter().copied().filter(|&i| self.takes_keys(i));
+            let cur = self.focus();
+            let next = if k == Key::Tab {
+                let mut after = order.clone().skip_while(|&i| Some(i) != cur).skip(1);
+                after.next().or_else(|| order.clone().next())
+            } else {
+                let before = order.clone().take_while(|&i| Some(i) != cur).last();
+                if cur.is_some() && before.is_some() {
+                    before
+                } else {
+                    order.last()
+                }
+            };
+            self.focus = next.unwrap_or(NONE);
+            return next;
+        }
+        let id = self.focus()?;
+        if !self.takes_keys(id) {
+            return None;
+        }
+        let v = self.get(id, A_VALUE).unwrap_or(0);
+        let class = self.class(id)?;
+        match (class, k) {
+            (Class::Button, Key::Press) => {
+                let _ = self.set(id, A_PRESSED, 1);
+            }
+            (Class::Check, Key::Press) => {
+                let _ = self.set(id, A_VALUE, (v == 0) as i64);
+            }
+            (Class::Slider, _) => {
+                let (lo, hi) = (self.get(id, A_MIN).unwrap_or(0), self.get(id, A_MAX).unwrap_or(100));
+                let big = ((hi - lo) / 10).max(1);
+                let d = match k {
+                    Key::Left => -1,
+                    Key::Right => 1,
+                    Key::Down => -big,
+                    Key::Up => big,
+                    _ => 0,
+                };
+                let _ = self.set(id, A_VALUE, v + d);
+            }
+            (Class::List | Class::Tabs, Key::Left | Key::Up | Key::Right | Key::Down) => {
+                let rows = match class {
+                    Class::Tabs => self.text(id).split('|').count() as i64,
+                    _ => self.get(id, A_ENTRIES).unwrap_or(0),
+                };
+                let d = if matches!(k, Key::Left | Key::Up) { -1 } else { 1 };
+                let _ = self.set(id, A_VALUE, (v + d).clamp(0, (rows - 1).max(0)));
+            }
+            _ => return None,
+        }
+        Some(id)
+    }
+
+    /// One call by numbers for script languages: `op` is one of `CALL_*`.
+    /// NEW: `words` the class, n[0] the parent (-1 none); the new id.
+    /// SET: n[0] id, n[1] value, `words` the attribute; the value kept.
+    /// GET: n[0] id, `words` the attribute. TEXT: n[0] id, `words` the
+    /// text; 0. NOTIFY: n = src, when (i64::MIN any change), dst, value
+    /// (i64::MIN the triggering value), `words` "attr attr"; 0.
+    /// [`CALL_NONE`] when it cannot be done.
+    pub fn call(&mut self, op: u8, n: [i64; 4], words: &str) -> i64 {
+        let id = |x: i64| Id::try_from(x).unwrap_or(NONE);
+        let r = match op {
+            CALL_NEW => {
+                let parent = if n[0] < 0 { NONE } else { id(n[0]) };
+                class_by_name(words.trim()).and_then(|c| self.new_object(c, parent).ok()).map(|i| i as i64)
+            }
+            CALL_SET => attr_by_name(words.trim()).and_then(|t| self.set(id(n[0]), t, n[1]).ok()),
+            CALL_GET => attr_by_name(words.trim()).and_then(|t| self.get(id(n[0]), t)),
+            CALL_TEXT => self.set_text(id(n[0]), words).ok().map(|_| 0),
+            CALL_NOTIFY => {
+                let mut w = words.split_whitespace();
+                let (Some(a), Some(b)) = (w.next().and_then(attr_by_name), w.next().and_then(attr_by_name)) else {
+                    return CALL_NONE;
+                };
+                let when = (n[1] != i64::MIN).then_some(n[1]);
+                let put = if n[3] == i64::MIN { Put::Triggered } else { Put::Fixed(n[3]) };
+                self.notify(id(n[0]), a, when, id(n[2]), b, put).ok().map(|_| 0)
+            }
+            _ => None,
+        };
+        r.unwrap_or(CALL_NONE)
     }
 
     /// NEWOBJECT: a new object of `class`, inside group `parent` (or NONE
@@ -591,6 +741,8 @@ impl<const N: usize, const M: usize> Ui<N, M> {
         let Some(o) = self.obj(id) else { return };
         let r = o.rect;
         let ink = if self.get(id, A_DISABLED) == Some(1) { Role::Muted } else { Role::Ink };
+        // The object with the focus has its frame in the accent colour.
+        let line = if self.focus() == Some(id) { Role::Accent } else { Role::Line };
         let mut buf = [0u8; 24];
         match o.class {
             Class::Group => {
@@ -602,7 +754,7 @@ impl<const N: usize, const M: usize> Ui<N, M> {
             Class::Text | Class::About => p.text(r.0, r.1, self.shown(id, &mut buf), ink),
             Class::Link => p.text(r.0, r.1, self.text(id), Role::Accent),
             Class::Button => {
-                p.frame(r, Role::Line);
+                p.frame(r, line);
                 p.text(
                     r.0 + (r.2 - chars(self.text(id)) * cw(r, self.min_size(id, &LETTERS))) / 2,
                     r.1,
@@ -621,7 +773,7 @@ impl<const N: usize, const M: usize> Ui<N, M> {
                 // The bar fills the inside of the frame.
                 let inner = (r.0 + 1, r.1, (r.2 - 2).max(0), r.3);
                 let fill = if hi > lo { ((v - lo) * inner.2 as i64 / (hi - lo)) as i32 } else { 0 };
-                p.frame(r, Role::Line);
+                p.frame(r, line);
                 p.fill((inner.0, inner.1, fill, inner.3), Role::Accent);
             }
             Class::Lamp => {
@@ -633,7 +785,7 @@ impl<const N: usize, const M: usize> Ui<N, M> {
                 p.text(r.0 + 2 * cw(r, self.min_size(id, &LETTERS)), r.1, self.text(id), ink);
             }
             Class::List => {
-                p.frame(r, Role::Line);
+                p.frame(r, line);
                 p.text(r.0 + 1, r.1 + 1, self.text(id), ink);
             }
             Class::Tabs => {
@@ -646,7 +798,7 @@ impl<const N: usize, const M: usize> Ui<N, M> {
                 }
             }
             Class::ColorPicker => {
-                p.frame(r, Role::Line);
+                p.frame(r, line);
                 p.fill((r.0 + 1, r.1 + 1, (r.2 - 2).max(0), (r.3 - 2).max(0)), Role::Accent);
             }
         }
@@ -774,6 +926,47 @@ pub mod abi {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tab_and_keys() {
+        let mut u: Ui<8, 4> = Ui::new();
+        let g = u.new_object(Class::Group, NONE).unwrap();
+        let t = u.new_object(Class::Text, g).unwrap();
+        let s = u.new_object(Class::Slider, g).unwrap();
+        let b = u.new_object(Class::Button, g).unwrap();
+        let c = u.new_object(Class::Check, g).unwrap();
+        u.set(c, A_DISABLED, 1).unwrap();
+        assert_eq!(u.key(Key::Left), None);
+        // Text and the disabled check are passed over; Tab wraps.
+        assert_eq!(u.key(Key::Tab), Some(s));
+        assert_eq!(u.key(Key::Tab), Some(b));
+        assert_eq!(u.key(Key::Tab), Some(s));
+        assert_eq!(u.key(Key::BackTab), Some(b));
+        assert_eq!(u.key(Key::BackTab), Some(s));
+        u.key(Key::Right);
+        u.key(Key::Up);
+        assert_eq!(u.get(s, A_VALUE), Some(11));
+        u.key(Key::Tab);
+        u.notify(b, A_PRESSED, Some(1), s, A_VALUE, Put::Fixed(50)).unwrap();
+        assert_eq!(u.key(Key::Press), Some(b));
+        assert_eq!(u.get(s, A_VALUE), Some(50));
+        assert!(!u.set_focus(t));
+        assert_eq!(u.focus(), Some(b));
+    }
+
+    #[test]
+    fn one_call_for_scripts() {
+        let mut u: Ui<8, 4> = Ui::new();
+        let g = u.call(CALL_NEW, [-1, 0, 0, 0], "group");
+        let s = u.call(CALL_NEW, [g, 0, 0, 0], "propgclass");
+        let t = u.call(CALL_NEW, [g, 0, 0, 0], "text");
+        assert_eq!(u.call(CALL_NEW, [g, 0, 0, 0], "nothing"), CALL_NONE);
+        assert_eq!(u.call(CALL_NOTIFY, [s, i64::MIN, t, i64::MIN], "value value"), 0);
+        assert_eq!(u.call(CALL_SET, [s, 140, 0, 0], "value"), 100);
+        assert_eq!(u.call(CALL_GET, [t, 0, 0, 0], "MUIA_Numeric_Value"), 100);
+        assert_eq!(u.call(CALL_TEXT, [t, 0, 0, 0], "Сат"), 0);
+        assert_eq!(u.call(CALL_GET, [77, 0, 0, 0], "value"), CALL_NONE);
+    }
 
     #[test]
     fn the_c_layer_does_the_same() {
