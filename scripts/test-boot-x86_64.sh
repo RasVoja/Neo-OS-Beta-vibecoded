@@ -3453,6 +3453,20 @@ boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "round 25 (UI KEY, Neo BASIC GETATTR): exit status $status, expected 33"
 expect "^Focus: #1 slider value=1"
+input='ui new list
+ui text 0 Zemun|Čukarica|Banovo brdo|Ćirilica
+ui sort 0
+ui new colorpicker
+ui colour 1 kilim 1
+version intuition.library
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 26 (UI SORT, UI COLOUR, VERSION of a library): exit status $status, expected 33"
+expect "^#0 (4 rows): Banovo brdo|Čukarica|Ćirilica|Zemun"
+expect "^#1 colour #A3201C (H 2 S 82 V 63)"
+expect "^neo-ui.library 0.1.0 (also as: intuition.library)"
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

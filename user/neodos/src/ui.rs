@@ -141,7 +141,9 @@ pub fn classes(arg: &str) {
     for (_, name, alias, sr, en) in neo_ui::CLASSES {
         println!("  {:<12} {:<16} {}", name, alias, tr(sr, en));
     }
-    println!("UI NEW|TEXT|SET|GET|NOTIFY|CLICK|KEY|SHOW|LIST|CLEAR; CLASSES <class>");
+    println!(
+        "UI NEW|TEXT|SET|GET|NOTIFY|CLICK|KEY|ROW|ADD|REMOVE|MOVE|SORT|COLOUR|KILIM|SHOW|LIST|CLEAR; CLASSES <class>"
+    );
 }
 
 /// UI ...
@@ -232,6 +234,22 @@ pub fn command(arg: &str) {
             ),
             Err(e) => said(e),
         }
+    } else if is(&["row", "red", "add", "dodaj", "remove", "ukloni", "move", "pomeri", "sort", "slozi", "složi"]) {
+        rows(w, rest);
+    } else if is(&["colour", "color", "boja"]) {
+        colour(rest);
+    } else if is(&["kilim"]) {
+        println!(
+            "{}",
+            tr(
+                "Pirotski ćilim, gotova paleta (UI BOJA <id> KILIM <n>):",
+                "The Pirot kilim, a ready palette (UI COLOUR <id> KILIM <n>):"
+            )
+        );
+        for (i, (rgb, sr, en)) in neo_ui::KILIM.iter().enumerate() {
+            let mut b = [0u8; 7];
+            println!("  {} {} {}", i + 1, neo_ui::hex(*rgb, &mut b), tr(sr, en));
+        }
     } else if is(&["show", "pokazi", "pokaži"]) {
         show(rest.trim().parse::<i32>().unwrap_or(0));
     } else if is(&["click", "klik"]) {
@@ -241,6 +259,7 @@ pub fn command(arg: &str) {
             return;
         };
         match u.click(x, y) {
+            Some(id) if u.class(id) == Some(Class::Link) => link(id),
             Some(id) => println!(
                 "{} #{} {}",
                 tr("Klik na", "Click on"),
@@ -267,6 +286,7 @@ pub fn command(arg: &str) {
             }
         };
         match u.key(k) {
+            Some(id) if k == neo_ui::Key::Press && u.class(id) == Some(Class::Link) => link(id),
             Some(id) => {
                 let class = u.class(id).unwrap_or(Class::Text);
                 print!("{} #{} {}", tr("Fokus:", "Focus:"), id, neo_ui::class_name(class));
@@ -304,6 +324,85 @@ pub fn command(arg: &str) {
         println!("{}", tr("UI: prazno.", "UI: empty."));
     } else {
         classes("");
+    }
+}
+
+/// K33, K34, K40: rows of a list or tabs. UI ROW <id> <n> <text> edits
+/// row n (from 1), UI ADD <id> <text> adds one at the end, UI REMOVE <id>
+/// <n>, UI MOVE <id> <from> <to>, UI SORT <id> [DOWN].
+fn rows(w: &str, rest: &str) {
+    let u = ui();
+    let (id, rest) = first(rest);
+    let Some(id) = id_of(id).filter(|&i| matches!(u.class(i), Some(Class::List | Class::Tabs))) else {
+        println!("{}", tr("UI: to nije spisak ni kartice (UI LIST).", "UI: that is not a list or tabs (UI LIST)."));
+        return;
+    };
+    let is = |n: &[&str]| n.iter().any(|x| w.eq_ignore_ascii_case(x));
+    let num = |x: &str| x.parse::<usize>().ok().filter(|&n| n >= 1).map(|n| n - 1);
+    let r = if is(&["row", "red"]) {
+        let (n, text) = first(rest);
+        num(n).map(|n| u.set_row(id, n, text))
+    } else if is(&["add", "dodaj"]) {
+        Some(u.add_row(id, usize::MAX, rest))
+    } else if is(&["remove", "ukloni"]) {
+        num(rest).map(|n| u.remove_row(id, n))
+    } else if is(&["move", "pomeri"]) {
+        let (a, b) = first(rest);
+        num(a).zip(num(b)).map(|(a, b)| u.move_row(id, a, b))
+    } else {
+        let down = ["down", "dole", "nadole"].iter().any(|x| rest.eq_ignore_ascii_case(x));
+        Some(u.sort_rows(id, down))
+    };
+    match r {
+        None => println!(
+            "UI ROW <id> <n> <text> | ADD <id> <text> | REMOVE <id> <n> | MOVE <id> <from> <to> | SORT <id> [DOWN]"
+        ),
+        Some(Err(_)) => println!("{}", tr("UI: nema tog reda, ili nema mesta.", "UI: no such row, or no room.")),
+        Some(Ok(())) => {
+            let n = u.get(id, neo_ui::A_ENTRIES).unwrap_or(0);
+            println!("#{} ({} {}): {}", id, n, tr("redova", "rows"), u.text(id));
+        }
+    }
+}
+
+/// K36: a link shows its address before it opens.
+fn link(id: Id) {
+    let a = ui().link_address(id);
+    println!(
+        "{} #{}: {} ({}: VOYAGER {})",
+        tr("Veza", "Link"),
+        id,
+        a,
+        tr("otvara se u Putniku", "opens in Voyager"),
+        a
+    );
+}
+
+/// K39: UI COLOUR <id> #rrggbb | KILIM <n>.
+fn colour(rest: &str) {
+    let u = ui();
+    let (id, rest) = first(rest);
+    let Some(id) = id_of(id) else {
+        println!("UI COLOUR <id> #rrggbb | KILIM <n>   (UI KILIM)");
+        return;
+    };
+    let (k, n) = first(rest);
+    let rgb = if k.eq_ignore_ascii_case("kilim") {
+        n.parse::<usize>().ok().and_then(|n| neo_ui::KILIM.get(n.wrapping_sub(1))).map(|c| c.0)
+    } else {
+        neo_ui::parse_hex(rest)
+    };
+    let Some(rgb) = rgb else {
+        println!("UI COLOUR <id> #rrggbb | KILIM <n>   (UI KILIM)");
+        return;
+    };
+    match u.set(id, neo_ui::A_COLOUR, rgb as i64) {
+        Ok(_) => {
+            let mut b = [0u8; 7];
+            let (h, sa, v) = neo_ui::to_hsv(rgb);
+            println!("#{} {} {} (H {} S {} V {})", id, tr("boja", "colour"), neo_ui::hex(rgb, &mut b), h, sa, v);
+        }
+        Err(e) => said(e),
     }
 }
 

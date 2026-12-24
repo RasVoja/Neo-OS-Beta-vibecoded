@@ -6928,6 +6928,8 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         sysmore::tasks_groups();
     } else if is("tasks") || is("procs") || is("processes") || is("status") || is("ps") {
         hardware(neo_rt::HW_TASKS, "TASKS");
+    } else if (is("version") || is("ver")) && libstat::version(arg) {
+        // VERSION <library> (step 1328).
     } else if is("version") || is("ver") {
         ver(arg);
     } else if is("guru") || is("reaper") {

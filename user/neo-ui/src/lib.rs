@@ -113,11 +113,13 @@ pub const A_PRESSED: u32 = 7;
 /// A list's number of rows, or the tabs' number of cards.
 pub const A_ENTRIES: u32 = 8;
 pub const A_COLOUR: u32 = 9;
-/// A lamp's state: 0 off, 1 green, 2 amber, 3 red.
+/// A lamp's state: 0 off, 1 on, 2 waiting, 3 error (K35).
 pub const A_STATE: u32 = 10;
+/// A list's sort arrow (K40): 0 none, 1 up (A to Ž), 2 down.
+pub const A_SORT: u32 = 11;
 
 /// Every attribute: number, name, Amiga alias, kind.
-pub const ATTRS: [(u32, &str, &str, Kind); 10] = [
+pub const ATTRS: [(u32, &str, &str, Kind); 11] = [
     (A_VALUE, "value", "MUIA_Numeric_Value", Kind::Number),
     (A_MIN, "min", "MUIA_Numeric_Min", Kind::Number),
     (A_MAX, "max", "MUIA_Numeric_Max", Kind::Number),
@@ -128,6 +130,7 @@ pub const ATTRS: [(u32, &str, &str, Kind); 10] = [
     (A_ENTRIES, "entries", "MUIA_List_Entries", Kind::Number),
     (A_COLOUR, "colour", "MUIA_Coloradjust_RGB", Kind::Colour),
     (A_STATE, "state", "MUIA_Lamp_Color", Kind::Number),
+    (A_SORT, "sort", "MUIA_List_SortColumn", Kind::Number),
 ];
 
 pub fn attr_by_name(name: &str) -> Option<u32> {
@@ -169,7 +172,11 @@ struct Note {
 }
 
 const ATTR_SLOTS: usize = 10;
-const TEXT_MAX: usize = 64;
+/// Room for an object's text; a list's or the tabs' rows share it,
+/// with `|` between them.
+const TEXT_MAX: usize = 192;
+/// The most rows a list or tabs keep.
+pub const ROWS_MAX: usize = 32;
 
 #[derive(Clone, Copy)]
 struct Obj {
@@ -221,6 +228,11 @@ pub enum Role {
 /// What draws the objects: Neo Kit's canvas on the desk, letters in Neo DOS.
 pub trait Paint {
     fn fill(&mut self, r: (i32, i32, i32, i32), role: Role);
+    /// A colour of its own (the colour picker, K39); where the painter
+    /// has no colours, the accent.
+    fn colour(&mut self, r: (i32, i32, i32, i32), _rgb: u32) {
+        self.fill(r, Role::Accent);
+    }
     fn frame(&mut self, r: (i32, i32, i32, i32), role: Role);
     fn text(&mut self, x: i32, y: i32, s: &str, role: Role);
 }
@@ -359,6 +371,23 @@ impl<const N: usize, const M: usize> Ui<N, M> {
                     _ => 0,
                 };
                 let _ = self.set(id, A_VALUE, v + d);
+            }
+            (Class::Link, Key::Press) => {
+                let _ = self.set(id, A_PRESSED, 1);
+            }
+            (Class::ColorPicker, Key::Left | Key::Right | Key::Up | Key::Down) => {
+                // K39: arrows walk the hue by 15 degrees, Up and Down the
+                // brightness by a tenth.
+                let rgb = self.get(id, A_COLOUR).unwrap_or(0) as u32;
+                let (h, sa, va) = to_hsv(rgb);
+                let (h, sa, va) = if sa == 0 && va == 0 { (h, 100, 100) } else { (h, sa, va) };
+                let c = match k {
+                    Key::Left => from_hsv(h - 15, sa, va),
+                    Key::Right => from_hsv(h + 15, sa, va),
+                    Key::Up => from_hsv(h, sa, va + 10),
+                    _ => from_hsv(h, sa, va - 10),
+                };
+                let _ = self.set(id, A_COLOUR, c as i64);
             }
             (Class::List | Class::Tabs, Key::Left | Key::Up | Key::Right | Key::Down) => {
                 let rows = match class {
@@ -548,11 +577,194 @@ impl<const N: usize, const M: usize> Ui<N, M> {
         }
         o.text[..n].copy_from_slice(&s.as_bytes()[..n]);
         o.tlen = n;
-        if o.class == Class::Tabs {
-            let cards = s.split('|').count() as i64;
-            self.put(id, A_ENTRIES, cards);
+        if matches!(o.class, Class::Tabs | Class::List) {
+            let rows =
+                if n == 0 { 0 } else { core::str::from_utf8(&o.text[..n]).unwrap_or("").split('|').count() as i64 };
+            self.put(id, A_ENTRIES, rows);
+            let v = self.get(id, A_VALUE).unwrap_or(0);
+            self.put(id, A_VALUE, v.clamp(0, (rows - 1).max(0)));
         }
         Ok(())
+    }
+
+    /// Row `n` of a list or a card's name of tabs (from 0), or "".
+    pub fn row(&self, id: Id, n: usize) -> &str {
+        let t = self.text(id);
+        if t.is_empty() {
+            return "";
+        }
+        t.split('|').nth(n).unwrap_or("")
+    }
+
+    /// The rows of a list or tabs, as `ROWS_MAX` slices of its text.
+    fn rows(&self, id: Id) -> ([(usize, usize); ROWS_MAX], usize) {
+        let mut out = [(0, 0); ROWS_MAX];
+        let t = self.text(id);
+        let mut k = 0;
+        if !t.is_empty() {
+            let mut at = 0;
+            for r in t.split('|') {
+                if k == ROWS_MAX {
+                    break;
+                }
+                out[k] = (at, at + r.len());
+                k += 1;
+                at += r.len() + 1;
+            }
+        }
+        (out, k)
+    }
+
+    /// Writes the rows back in `order` (indexes into `rows`), with
+    /// `extra` put in at place `at` (K33 and K34: edit, add, close, move).
+    fn rebuild(
+        &mut self,
+        id: Id,
+        order: &[usize],
+        swap: Option<(usize, &str)>,
+        extra: Option<(usize, &str)>,
+    ) -> Result<(), Error> {
+        let (rows, _) = self.rows(id);
+        let mut buf = [0u8; TEXT_MAX];
+        let mut n = 0;
+        let mut first = true;
+        let old = self.objs[id as usize].text;
+        let mut push = |b: &[u8], n: &mut usize, first: &mut bool| -> bool {
+            let need = b.len() + (!*first) as usize;
+            if *n + need > TEXT_MAX {
+                return false;
+            }
+            if !*first {
+                buf[*n] = b'|';
+                *n += 1;
+            }
+            buf[*n..*n + b.len()].copy_from_slice(b);
+            *n += b.len();
+            *first = false;
+            true
+        };
+        let total = order.len() + extra.is_some() as usize;
+        let mut src = order.iter();
+        for place in 0..total {
+            let ok = match extra {
+                Some((at, t)) if at == place => push(t.as_bytes(), &mut n, &mut first),
+                _ => {
+                    let Some(&i) = src.next() else { break };
+                    match swap {
+                        Some((k, t)) if k == i => push(t.as_bytes(), &mut n, &mut first),
+                        _ => push(&old[rows[i].0..rows[i].1], &mut n, &mut first),
+                    }
+                }
+            };
+            if !ok {
+                return Err(Error::Full);
+            }
+        }
+        let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
+        // Safe copy: set_text copies out of `buf`.
+        let mut copy = [0u8; TEXT_MAX];
+        copy[..text.len()].copy_from_slice(text.as_bytes());
+        self.set_text(id, core::str::from_utf8(&copy[..text.len()]).unwrap_or(""))
+    }
+
+    fn row_order(&self, id: Id) -> ([usize; ROWS_MAX], usize) {
+        let (_, k) = self.rows(id);
+        (core::array::from_fn(|i| i), k)
+    }
+
+    /// K33: edits row `n` in place (F2 in a list).
+    pub fn set_row(&mut self, id: Id, n: usize, text: &str) -> Result<(), Error> {
+        let (order, k) = self.row_order(id);
+        if n >= k || text.contains('|') {
+            return Err(Error::NoSuchObject);
+        }
+        self.rebuild(id, &order[..k], Some((n, text)), None)
+    }
+
+    /// K33 and K34: a new row (a new tab) at place `at` (or the end).
+    pub fn add_row(&mut self, id: Id, at: usize, text: &str) -> Result<(), Error> {
+        let (order, k) = self.row_order(id);
+        if k == ROWS_MAX || text.contains('|') {
+            return Err(Error::Full);
+        }
+        self.rebuild(id, &order[..k], None, Some((at.min(k), text)))
+    }
+
+    /// K34: takes row (tab) `n` away; the choice stays on a row there.
+    pub fn remove_row(&mut self, id: Id, n: usize) -> Result<(), Error> {
+        let (order, k) = self.row_order(id);
+        if n >= k {
+            return Err(Error::NoSuchObject);
+        }
+        let mut keep = [0usize; ROWS_MAX];
+        let mut m = 0;
+        for &i in order[..k].iter().filter(|&&i| i != n) {
+            keep[m] = i;
+            m += 1;
+        }
+        self.rebuild(id, &keep[..m], None, None)
+    }
+
+    /// K34: moves row (tab) `from` to place `to`, as a drag does; the
+    /// choice moves with it when it was the one chosen.
+    pub fn move_row(&mut self, id: Id, from: usize, to: usize) -> Result<(), Error> {
+        let (order, k) = self.row_order(id);
+        if from >= k || to >= k {
+            return Err(Error::NoSuchObject);
+        }
+        let mut o = [0usize; ROWS_MAX];
+        let mut m = 0;
+        for &i in order[..k].iter().filter(|&&i| i != from) {
+            o[m] = i;
+            m += 1;
+        }
+        o.copy_within(to..m, to + 1);
+        o[to] = from;
+        let picked = self.get(id, A_VALUE) == Some(from as i64);
+        self.rebuild(id, &o[..k], None, None)?;
+        if picked {
+            self.put(id, A_VALUE, to as i64);
+        }
+        Ok(())
+    }
+
+    /// K33 with K40's arrows: sorts the rows in Serbian order (č after c,
+    /// đ after d, lj after l; Cyrillic in azbuka order), up or down, and
+    /// shows the arrow.
+    pub fn sort_rows(&mut self, id: Id, down: bool) -> Result<(), Error> {
+        let (rows, k) = self.rows(id);
+        let (mut order, _) = self.row_order(id);
+        let t = self.objs[id as usize].text;
+        let text = |i: usize| core::str::from_utf8(&t[rows[i].0..rows[i].1]).unwrap_or("");
+        // Insertion sort: lists are short and there is no allocation.
+        for i in 1..k {
+            let mut j = i;
+            while j > 0 && {
+                let c = serbian_cmp(text(order[j - 1]), text(order[j]));
+                if down {
+                    c == core::cmp::Ordering::Less
+                } else {
+                    c == core::cmp::Ordering::Greater
+                }
+            } {
+                order.swap(j - 1, j);
+                j -= 1;
+            }
+        }
+        self.rebuild(id, &order[..k], None, None)?;
+        self.put(id, A_SORT, if down { 2 } else { 1 });
+        Ok(())
+    }
+
+    /// K36: a link's address, the part of its text after `|` (the label
+    /// is before it).
+    pub fn link_address(&self, id: Id) -> &str {
+        self.text(id).split_once('|').map_or("", |x| x.1)
+    }
+
+    fn label(&self, id: Id) -> &str {
+        let t = self.text(id);
+        t.split_once('|').map_or(t, |x| x.0)
     }
 
     pub fn text(&self, id: Id) -> &str {
@@ -601,22 +813,24 @@ impl<const N: usize, const M: usize> Ui<N, M> {
                 (w + 2 * m.pad, h + 2 * m.pad)
             }
             Class::Text | Class::About => (chars(self.shown(id, &mut buf)) * m.char_w, line),
-            Class::Link => (chars(self.text(id)) * m.char_w, line),
+            Class::Link => (chars(self.label(id)) * m.char_w, line),
             Class::Button => ((chars(self.text(id)) + 2) * m.char_w + 2 * m.pad, line + vp),
             Class::Check => ((chars(self.text(id)) + 4) * m.char_w, line),
             Class::Slider | Class::Process => (16 * m.char_w, line),
-            Class::Lamp => ((chars(self.text(id)) + 2) * m.char_w, line),
+            Class::Lamp => ((chars(self.text(id)) + 4) * m.char_w, line),
             Class::List => {
-                let widest = chars(self.text(id)).max(12);
-                let rows = self.get(id, A_ENTRIES).unwrap_or(0).clamp(3, 6) as i32;
-                (widest * m.char_w + 2 * m.pad, rows * line + 2 * m.pad)
+                let (rows, k) = self.rows(id);
+                let t = self.text(id);
+                let widest = rows[..k].iter().map(|r| chars(&t[r.0..r.1]) + 2).max().unwrap_or(0).max(12);
+                let shown = (k as i32).clamp(3, 8);
+                (widest * m.char_w + 2 * m.pad, shown * line + 2 * m.pad)
             }
             Class::Tabs => {
                 let t = self.text(id);
                 let w: i32 = t.split('|').map(|s| chars(s) + 2).sum();
                 (w * m.char_w, line + vp)
             }
-            Class::ColorPicker => (12 * m.char_w, 3 * line),
+            Class::ColorPicker => (12 * m.char_w, 2 * line + 2 * m.pad.max(1)),
         }
     }
 
@@ -710,6 +924,23 @@ impl<const N: usize, const M: usize> Ui<N, M> {
                 let v = self.get(id, A_VALUE).unwrap_or(0);
                 let _ = self.set(id, A_VALUE, (v == 0) as i64);
             }
+            Class::Link => {
+                let _ = self.set(id, A_PRESSED, 1);
+            }
+            Class::List => {
+                // The row under the point (one line per row, inside the
+                // frame), as painted.
+                let unit = cw(r, self.min_size(id, &LETTERS));
+                let lh = if unit > 1 { 16 } else { 1 };
+                let rows = self.get(id, A_ENTRIES).unwrap_or(0);
+                let pick = self.get(id, A_VALUE).unwrap_or(0) as usize;
+                let room = ((r.3 - 2) / lh).max(1) as usize;
+                let top = pick.saturating_sub(room - 1) as i64;
+                let n = top + ((y - r.1 - 1) / lh) as i64;
+                if (0..rows).contains(&n) && y > r.1 {
+                    let _ = self.set(id, A_VALUE, n);
+                }
+            }
             Class::Slider => {
                 let (lo, hi) = (self.get(id, A_MIN).unwrap_or(0), self.get(id, A_MAX).unwrap_or(100));
                 let span = (r.2 - 1).max(1) as i64;
@@ -752,7 +983,7 @@ impl<const N: usize, const M: usize> Ui<N, M> {
                 }
             }
             Class::Text | Class::About => p.text(r.0, r.1, self.shown(id, &mut buf), ink),
-            Class::Link => p.text(r.0, r.1, self.text(id), Role::Accent),
+            Class::Link => p.text(r.0, r.1, self.label(id), Role::Accent),
             Class::Button => {
                 p.frame(r, line);
                 p.text(
@@ -775,18 +1006,51 @@ impl<const N: usize, const M: usize> Ui<N, M> {
                 let fill = if hi > lo { ((v - lo) * inner.2 as i64 / (hi - lo)) as i32 } else { 0 };
                 p.frame(r, line);
                 p.fill((inner.0, inner.1, fill, inner.3), Role::Accent);
+                // K38: background work shows how far it is.
+                if o.class == Class::Process && hi > lo {
+                    let mut b = [0u8; 24];
+                    let pc = number((v - lo) * 100 / (hi - lo), &mut b);
+                    let unit = cw(r, self.min_size(id, &LETTERS));
+                    let x = r.0 + (r.2 - (chars(pc) + 2) * unit) / 2;
+                    p.text(x, r.1, pc, Role::Ink);
+                    p.text(x + chars(pc) * unit, r.1, " %", Role::Ink);
+                }
             }
             Class::Lamp => {
-                let role = match self.get(id, A_STATE).unwrap_or(0) {
-                    0 => Role::Muted,
-                    _ => Role::Accent,
+                // K35: always a shape too, never the colour alone.
+                let (shape, role) = match self.get(id, A_STATE).unwrap_or(0) {
+                    1 => ("(*)", Role::Accent),
+                    2 => ("(~)", Role::Accent),
+                    3 => ("(!)", Role::Accent),
+                    _ => ("( )", Role::Muted),
                 };
-                p.text(r.0, r.1, "*", role);
-                p.text(r.0 + 2 * cw(r, self.min_size(id, &LETTERS)), r.1, self.text(id), ink);
+                let unit = cw(r, self.min_size(id, &LETTERS));
+                p.text(r.0, r.1, shape, role);
+                p.text(r.0 + 4 * unit, r.1, self.text(id), ink);
             }
             Class::List => {
                 p.frame(r, line);
-                p.text(r.0 + 1, r.1 + 1, self.text(id), ink);
+                let unit = cw(r, self.min_size(id, &LETTERS));
+                let lh = if unit > 1 { 16 } else { 1 };
+                let pick = self.get(id, A_VALUE).unwrap_or(0) as usize;
+                let room = ((r.3 - 2) / lh).max(1) as usize;
+                // The chosen row stays in sight.
+                let top = pick.saturating_sub(room - 1);
+                let (rows, k) = self.rows(id);
+                let t = self.text(id);
+                for (n, row) in rows[..k].iter().enumerate().skip(top).take(room) {
+                    let y = r.1 + 1 + (n - top) as i32 * lh;
+                    let chosen = n == pick;
+                    if chosen {
+                        p.text(r.0 + unit, y, ">", Role::Accent);
+                    }
+                    p.text(r.0 + 2 * unit, y, &t[row.0..row.1], if chosen { Role::Accent } else { ink });
+                }
+                match self.get(id, A_SORT).unwrap_or(0) {
+                    1 => p.text(r.0 + r.2 - 2 * unit, r.1, "^", Role::Muted),
+                    2 => p.text(r.0 + r.2 - 2 * unit, r.1, "v", Role::Muted),
+                    _ => {}
+                }
             }
             Class::Tabs => {
                 let pick = self.get(id, A_VALUE).unwrap_or(0) as usize;
@@ -798,11 +1062,114 @@ impl<const N: usize, const M: usize> Ui<N, M> {
                 }
             }
             Class::ColorPicker => {
+                // K39: the colour itself and its hex code under it.
+                let rgb = self.get(id, A_COLOUR).unwrap_or(0) as u32;
+                let unit = cw(r, self.min_size(id, &LETTERS));
+                let lh = if unit > 1 { 16 } else { 1 };
                 p.frame(r, line);
-                p.fill((r.0 + 1, r.1 + 1, (r.2 - 2).max(0), (r.3 - 2).max(0)), Role::Accent);
+                p.colour((r.0 + 1, r.1 + 1, (r.2 - 2).max(0), (r.3 - 2 - lh).max(1)), rgb);
+                let mut b = [0u8; 7];
+                p.text(r.0 + (r.2 - 7 * unit) / 2, r.1 + r.3 - 1 - lh, hex(rgb, &mut b), ink);
             }
         }
     }
+}
+
+/// `#rrggbb` for a colour.
+pub fn hex(rgb: u32, out: &mut [u8; 7]) -> &str {
+    const D: &[u8; 16] = b"0123456789ABCDEF";
+    out[0] = b'#';
+    for i in 0..6 {
+        out[1 + i] = D[((rgb >> (20 - 4 * i)) & 15) as usize];
+    }
+    core::str::from_utf8(out).unwrap_or("#000000")
+}
+
+/// A colour from `#rrggbb` or `rrggbb`.
+pub fn parse_hex(s: &str) -> Option<u32> {
+    let h = s.trim().trim_start_matches('#');
+    (h.len() == 6).then(|| u32::from_str_radix(h, 16).ok()).flatten()
+}
+
+/// K39's ready palette with a Serbian angle: the colours of a Pirot
+/// kilim (madder red, indigo, black, wool white, ochre, green, rose,
+/// walnut brown).
+pub const KILIM: [(u32, &str, &str); 8] = [
+    (0xA3201C, "crvena (broć)", "madder red"),
+    (0x1F2F6B, "indigo", "indigo"),
+    (0x1A1A1A, "crna", "black"),
+    (0xEFE6D2, "bela vuna", "wool white"),
+    (0xC8962E, "oker", "ochre"),
+    (0x3E6B3A, "zelena", "green"),
+    (0xC9677A, "ruža", "rose"),
+    (0x5A3A22, "orah", "walnut brown"),
+];
+
+/// Hue (0 to 359), saturation and value (0 to 100) of a colour.
+pub fn to_hsv(rgb: u32) -> (i32, i32, i32) {
+    let (r, g, b) = (((rgb >> 16) & 255) as i32, ((rgb >> 8) & 255) as i32, (rgb & 255) as i32);
+    let max = r.max(g).max(b);
+    let min = r.min(g).min(b);
+    let d = max - min;
+    let v = max * 100 / 255;
+    let s = if max == 0 { 0 } else { d * 100 / max };
+    // Rounded to the nearest degree, so a walk by 15 degrees comes back.
+    let near = |a: i32| (2 * 60 * a + d).div_euclid(2 * d);
+    let h = if d == 0 {
+        0
+    } else if max == r {
+        (near(g - b) + 360) % 360
+    } else if max == g {
+        near(b - r) + 120
+    } else {
+        near(r - g) + 240
+    };
+    (h, s, v)
+}
+
+/// A colour from hue, saturation and value.
+pub fn from_hsv(h: i32, s: i32, v: i32) -> u32 {
+    let h = h.rem_euclid(360);
+    let (s, v) = (s.clamp(0, 100), v.clamp(0, 100));
+    let c = v * s * 255 / 10000;
+    let x = c * (60 - ((h % 120) - 60).abs()) / 60;
+    let m = v * 255 / 100 - c;
+    let (r, g, b) = match h / 60 {
+        0 => (c, x, 0),
+        1 => (x, c, 0),
+        2 => (0, c, x),
+        3 => (0, x, c),
+        4 => (x, 0, c),
+        _ => (c, 0, x),
+    };
+    (((r + m).clamp(0, 255) as u32) << 16) | (((g + m).clamp(0, 255) as u32) << 8) | (b + m).clamp(0, 255) as u32
+}
+
+/// Where a letter stands in Serbian order: Latin gajica (c, č, ć, d, dž,
+/// đ ... s, š ... z, ž) and Cyrillic azbuka (ђ after д, ј after и, љ after
+/// л, њ after н, ћ after т, џ after ч); case does not count.
+fn rank(c: char) -> u32 {
+    let lower = c.to_lowercase().next().unwrap_or(c);
+    match lower {
+        'č' => 'c' as u32 * 4 + 1,
+        'ć' => 'c' as u32 * 4 + 2,
+        'đ' => 'd' as u32 * 4 + 2,
+        'š' => 's' as u32 * 4 + 1,
+        'ž' => 'z' as u32 * 4 + 1,
+        'ђ' => 'д' as u32 * 4 + 2,
+        'ј' => 'и' as u32 * 4 + 2,
+        'љ' => 'л' as u32 * 4 + 2,
+        'њ' => 'н' as u32 * 4 + 2,
+        'ћ' => 'т' as u32 * 4 + 2,
+        'џ' => 'ч' as u32 * 4 + 2,
+        c => c as u32 * 4,
+    }
+}
+
+/// Two texts in Serbian order (lj, nj and dž count as the letter they
+/// are written with first, as dictionaries in gajica do).
+pub fn serbian_cmp(a: &str, b: &str) -> core::cmp::Ordering {
+    a.chars().map(rank).cmp(b.chars().map(rank))
 }
 
 /// The width of a letter in this rectangle (1 in Neo DOS, 8 on the desk):
@@ -926,6 +1293,69 @@ pub mod abi {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn rows_edit_add_move_sort() {
+        let mut u: Ui<4, 2> = Ui::new();
+        let l = u.new_object(Class::List, NONE).unwrap();
+        u.set_text(l, "Zemun|Čukarica|Banovo brdo|Ćirilica|Dorćol").unwrap();
+        assert_eq!(u.get(l, A_ENTRIES), Some(5));
+        u.set_row(l, 2, "Banjica").unwrap();
+        u.add_row(l, 0, "Vračar").unwrap();
+        assert_eq!(u.text(l), "Vračar|Zemun|Čukarica|Banjica|Ćirilica|Dorćol");
+        u.set(l, A_VALUE, 1).unwrap();
+        u.move_row(l, 1, 4).unwrap();
+        assert_eq!(u.row(l, 4), "Zemun");
+        assert_eq!(u.get(l, A_VALUE), Some(4));
+        u.sort_rows(l, false).unwrap();
+        assert_eq!(u.text(l), "Banjica|Čukarica|Ćirilica|Dorćol|Vračar|Zemun");
+        assert_eq!(u.get(l, A_SORT), Some(1));
+        u.remove_row(l, 0).unwrap();
+        assert_eq!(u.get(l, A_ENTRIES), Some(5));
+        let t = u.new_object(Class::List, NONE).unwrap();
+        u.set_text(t, "Шабац|Ђаково|Јагодина|Ниш|Љиг|Džep|Чачак|Ћуприја").unwrap();
+        u.sort_rows(t, false).unwrap();
+        assert_eq!(u.text(t), "Džep|Ђаково|Јагодина|Љиг|Ниш|Ћуприја|Чачак|Шабац");
+        assert!(u.set_row(t, 0, "a|b").is_err());
+    }
+
+    #[test]
+    fn colours_lamps_links_process() {
+        assert_eq!(parse_hex("#a3201c"), Some(0xA3201C));
+        let mut b = [0u8; 7];
+        assert_eq!(hex(0x1F2F6B, &mut b), "#1F2F6B");
+        assert_eq!(from_hsv(0, 100, 100), 0xFF0000);
+        assert_eq!(from_hsv(120, 100, 100), 0x00FF00);
+        assert_eq!(to_hsv(0x0000FF), (240, 100, 100));
+        let mut u: Ui<8, 4> = Ui::new();
+        let c = u.new_object(Class::ColorPicker, NONE).unwrap();
+        u.set(c, A_COLOUR, 0xFF0000).unwrap();
+        u.set_focus(c);
+        u.key(Key::Right);
+        assert_eq!(to_hsv(u.get(c, A_COLOUR).unwrap() as u32).0, 15);
+        let k = u.new_object(Class::Link, NONE).unwrap();
+        u.set_text(k, "Neo na webu|https://example.org/neo").unwrap();
+        assert_eq!(u.link_address(k), "https://example.org/neo");
+        assert_eq!(u.min_size(k, &LETTERS).0, 11);
+        u.set_focus(k);
+        assert_eq!(u.key(Key::Press), Some(k));
+        assert_eq!(u.get(k, A_PRESSED), Some(1));
+        let p = u.new_object(Class::Process, NONE).unwrap();
+        u.set(p, A_VALUE, 40).unwrap();
+        u.layout(p, (0, 0, 16, 1), &LETTERS);
+        let mut g = Grid([[' '; 40]; 6]);
+        u.paint(p, &mut g);
+        assert!(g.line(0).contains("40 %"));
+        let lamp = u.new_object(Class::Lamp, NONE).unwrap();
+        u.set_text(lamp, "Mreža").unwrap();
+        u.set(lamp, A_STATE, 3).unwrap();
+        u.layout(lamp, (0, 1, 10, 1), &LETTERS);
+        u.paint(lamp, &mut g);
+        assert_eq!(g.line(1).trim_end(), "(!) Mreža");
+        u.layout(c, (0, 2, 12, 4), &LETTERS);
+        u.paint(c, &mut g);
+        assert!(g.line(4).contains("#FF3F00"));
+    }
 
     #[test]
     fn tab_and_keys() {
@@ -1098,6 +1528,36 @@ mod tests {
 
     struct Letters {
         grid: [[u8; 40]; 8],
+    }
+
+    /// Letters as chars, for Cyrillic and marks.
+    struct Grid([[char; 40]; 6]);
+
+    impl Grid {
+        fn line(&self, y: usize) -> String {
+            self.0[y].iter().collect()
+        }
+    }
+
+    impl Paint for Grid {
+        fn fill(&mut self, r: (i32, i32, i32, i32), _: Role) {
+            for y in r.1..r.1 + r.3.max(1) {
+                for x in r.0..r.0 + r.2 {
+                    if (0..40).contains(&x) && (0..6).contains(&y) {
+                        self.0[y as usize][x as usize] = '=';
+                    }
+                }
+            }
+        }
+        fn frame(&mut self, _: (i32, i32, i32, i32), _: Role) {}
+        fn text(&mut self, x: i32, y: i32, s: &str, _: Role) {
+            for (i, c) in s.chars().enumerate() {
+                let x = x + i as i32;
+                if (0..40).contains(&x) && (0..6).contains(&y) {
+                    self.0[y as usize][x as usize] = c;
+                }
+            }
+        }
     }
 
     impl Paint for Letters {

@@ -605,6 +605,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cu. Spiskovi, lampice, boje, VERSION biblioteke (24. decembar 2026, runda 26)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `UI CLEAR`, `UI NEW list`, `UI TEXT 0 Zemun|Čukarica|Banovo brdo|Ćirilica`, `UI SLOŽI 0`, `UI SHOW 20` | redovi *Banovo brdo, Čukarica, Ćirilica, Zemun*, `>` pred prvim, `^` u uglu (fotografija) |
+| 2 | `UI DODAJ 0 Dorćol`, `UI POMERI 0 5 1`, `UI SLOŽI 0 DOLE` | posle pomeranja *Dorćol* je prvi; posle SLOŽI DOLE prvi je *Zemun* |
+| 3 | `UI NEW colorpicker`, `UI BOJA 1 KILIM 1`, `UI KILIM` | *#A3201C*; osam boja ćilima sa srpskim imenima |
+| 4 | `UI NEW lamp`, `UI TEXT 2 Mreža`, `UI SET 2 state 3`, `UI SHOW 20` | `(!) Mreža`, oblik a ne samo boja |
+| 5 | `VERSION intuition.library`, pa `VER DOS` | *neo-ui.library 0.1.0 (i kao: intuition.library)*; VER DOS i dalje pokazuje Neo DOS 0.7 |
+
+Isto kao spisak: 1) složi spisak; 2) dodaj, pomeri, složi nadole; 3) boje ćilima; 4) lampica sa oblikom; 5) VERSION biblioteke.
+
 ## 4ct. Objekti iz Neo BASIC-a, Tab, Alt+Tab (24. decembar 2026, runda 25)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta.

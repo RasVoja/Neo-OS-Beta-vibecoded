@@ -4416,6 +4416,22 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 26 of 24 December 2026: more from MUI 4 and MUI 5 in Neo BOOPSI (617 to 619)
+
+Coded while CI checked round 25.
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 617 (first part) | K33, K34, K40: rows of lists and tabs | edit, add, remove, move and sort rows in Serbian order with a sort arrow | `Ui::set_row` and the rest; `UI ROW|ADD|REMOVE|MOVE|SORT` |
+| 618 (first part) | K35 lamp, K36 link | a lamp has a shape for each state; a link shows its address first | `state`, `label|address`, `Ui::link_address` |
+| 619 (first part) | K38 background work, K39 colour picker | `40 %` on the bar; a colour with its hex code, the Pirot kilim palette | `to_hsv`, `from_hsv`, `hex`, `KILIM`; `UI COLOUR`, `UI KILIM` |
+| 1328 (more) | `VERSION <library>` | `VERSION intuition.library` | its version, Amiga name, the programs carrying it; VER DOS and VER of a program as before |
+
+- Where: `user/neo-ui/src/lib.rs`, `user/neodos/src/ui.rs`, `libstat.rs`, `main.rs`; docs NEO-BOOPSI, REAL-PC-TEST 4cu.
+- Not done: dragging on the desk, column widths, K37 About window, K40 button sets, eyedropper and recent colours.
+- Tested: neo-ui host tests (15: rows and Serbian sort in both scripts, colours, lamp, link, process); in QEMU the list, colour picker, process and VERSION.
+- About 310 h (rows and sort 100, tabs 40, lamp and link 40, process 20, colours 60, VERSION 20, tests and docs 30; 1.9 person-months). Running total about 236.1 person-months, 4.41 % of 5 350.
+
 ## Round 25 of 24 December 2026: Neo BASIC objects, the keyboard in Neo BOOPSI, Alt+Tab
 
 Coded while CI checked round 24 (the owner: *"Ako to ne primejujemo, primeni - verovatno ubrzava"*).

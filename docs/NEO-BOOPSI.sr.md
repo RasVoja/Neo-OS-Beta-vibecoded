@@ -98,6 +98,20 @@ Još nije urađeno: radni sto koji crta Neo BOOPSI prozore (Neo Kit prozor sa 61
 
 Red vožnje u Neo BASIC-u je isti program kao u engleskom dokumentu (`g = NEWOBJECT("group")` ... `DOS "UI SHOW"`).
 
+### Runda 26: još iz MUI 4 i MUI 5 (617 do 619, K33 do K39)
+
+| K | Šta | Običan korisnik | Napredni korisnik |
+|---|---|---|---|
+| K33, K40 | Redovi spiska: uredi na mestu, dodaj, ukloni, pomeri, složi | spisak se slaže srpskim redom (č posle c, đ posle d; ćirilica po azbuci) i pokazuje strelicu | `Ui::set_row`, `add_row`, `remove_row`, `move_row`, `sort_rows`; `UI RED|DODAJ|UKLONI|POMERI|SLOŽI` (EN `UI ROW|ADD|REMOVE|MOVE|SORT`) |
+| K34 | Kartice: dodaj, zatvori, pomeri | izabrana kartica ide sa svojim jezičkom | isti pozivi za redove, nad karticama |
+| K35 | Lampica | oblik za svako stanje, nikad samo boja: `( )` isključeno, `(*)` uključeno, `(~)` čeka, `(!)` greška | `state` od 0 do 3 |
+| K36 | Veza | pokaže adresu pre nego što se otvori u Putniku | tekst `natpis|adresa`, `Ui::link_address`, razmak ili klik je pritiska |
+| K38 | Rad u pozadini | traka pokazuje dokle je stigao, `40 %` | klasa `process`, `value` od `min` do `max` |
+| K39 | Birač boja | boja i njen hex kod; strelice menjaju nijansu, gore i dole svetlinu | `colour`, `to_hsv`, `from_hsv`, `hex`; `UI BOJA <id> #rrggbb|KILIM <n>`, `UI KILIM` (paleta Pirotskog ćilima) |
+| 1328 | `VERSION <biblioteka>` | `VERSION intuition.library` kao na Amigi | verzija, Amiga ime i programi koji je nose |
+
+Još nije urađeno: prevlačenje za novi redosled na stolu (traži Neo BOOPSI prozore na stolu), zapamćene širine kolona, K37 jedan prozor O programu, K40 setovi dugmadi iz fajla teme, pipeta i skorašnje boje.
+
 ## Inspired by
 
 | Izvor | Platforma | Godina |
