@@ -890,6 +890,27 @@ The owner asked (23 December 2026) how the FLOSS photo and video programs we shi
 
 Long-term cost of following upstream (estimate): about 2.5 to 3.5 pm a year for the six programs with add-ons only, 1.5 to 2 pm with the train (1089). Next free step after this section: **1092**.
 
+### Versions 1.0 to 1.3: lessons from Blueprints for DreamCatcher and Neo BASIC (steps 1131 to 1142)
+
+The owner asked (23 December 2026) what DreamCatcher and Neo BASIC can learn from Epic's Blueprints Visual Scripting, and said *"Build it in"* the same day. Full rows, *Inspired by* and the Serbian angle: [BLUEPRINTS-LESSONS.md](BLUEPRINTS-LESSONS.md). The graph stays a face of the same Neo BASIC text, saved as text; ideas only, no Epic code or art. Serbian words: *čvor*, *priključak*, *žica*. Numbers 1114 to 1130 are held by other open proposals.
+
+| Step | What | Where | Inspired by | About | Version |
+| --- | --- | --- | --- | --- | --- |
+| 1131 | **Typed pins and wires** in the flow view: type by colour and shape, wrong wires do not snap, converter nodes, pure nodes, formula node | Neo BASIC › View › Flow; `FLOW TYPES ON` | Blueprints (Epic, 2014); LabVIEW (National Instruments, 1986) | 1.5 pm | 1.0 |
+| 1132 | **Live debugger on the graph**: F9 breakpoints, pin values while paused, Watch, glowing exec wires, one call stack with library calls | Neo BASIC › Debug; `BREAK AT`, `WATCH`, `TRON`/`TROFF`; Neo DOS `BASIC DEBUG` | Blueprint Debugger (Epic); Scratch (MIT, 2007) | 2 pm | 1.0 |
+| 1133 | **Collapse to procedure or macro**, procedure and macro libraries as `MODULE`s | Flow view › Edit › Collapse to…; `MODULE`, `USE` | Blueprint functions and macros (Epic, 2014); AmigaBASIC `SUB` (1985) | 1 pm | 1.1 |
+| 1134 | **Event nodes and announcements** other programs and Tiles subscribe to, over the Lux port | Flow view › Add › Event, Announce; `ANNOUNCE`, `ON ANNOUNCE`; Neo DOS `PORT LISTEN` | Event Dispatchers (Epic, 2014); ARexx (Amiga, 1987) | 1 pm | 1.1 |
+| 1135 | **Interfaces** (*this object can print, play, show in the Room*) | Neo BASIC › Insert › Interface; `CAN`; Settings › Libraries | Blueprint Interfaces (Epic, 2014); Amiga datatypes (1992) | 1 pm | 1.1 |
+| 1136 | **Setup script** on stage and board objects, runs while you edit | Stage view › object › Setup; `ON SETUP` | Construction Script (Epic, 2014); HyperCard (1987) | 1 pm | 1.1 |
+| 1137 | **Context search for nodes** by the pin's type, SR (Latin and Cyrillic) and EN | Flow view › right click › Add node | Blueprint action menu (Epic, 2014); IntelliSense (1997) | 0.5 pm | 1.0 |
+| 1138 | **Rust libraries and Neo BASIC cleanly split**: an `.fd`-like description makes the BASIC word, the DOS command, the node and Help; profiler suggests *move into a library*; no nativization | Settings › Libraries › What it offers; `LIBSTAT`; Neo BASIC › Debug › Profile | `UFUNCTION` specifiers (Epic); Nativization removed (UE 5.0, 2022); Amiga `.fd` files (1985) | 2 pm | 1.1 |
+| 1139 | **Recorder that writes a graph**: *Watch me* (983) opens as an editable flow | Tools › Watch me › Open as graph; `RECORD MACRO`, `FLOW` | Excel VBA recorder (1993); Blueprint macros (Epic, 2014) | 0.5 pm | 1.1 |
+| 1140 | **Tidy graphs saved as text**: comment boxes, reroute dots, mini-map, diff and merge in Time Traveller | Flow view › Arrange; Time Traveller › Compare; `FLOW DIFF` | Blueprint Diff tool (Epic); Godot VisualScript removed (Godot 4, 2023) | 1 pm | 1.1 |
+| 1141 | **Flow face for automation in every program** through `neo-blocks.library` (984) | Tools › Automation › Show as flow; `FLOW "S:startup-sequence"` | Node-RED (IBM, 2013); Quartz Composer (Apple, 2005) | 1.5 pm | 1.2 |
+| 1142 | **Actors with components** for the 1.3 game tools, data-only children | Game tools › Actor; `ACTOR`, `COMPONENT` | Blueprint Class and components (Epic, 2014); Kismet (UE3, about 2006) | 2 pm | 1.3 |
+
+Sum **15 pm**: 1.0 4 pm (1131, 1132, 1137), 1.1 7.5 pm, 1.2 1.5 pm (1141), 1.3 2 pm (1142). Next free step after this section: see the newest additions below (1143 to 1158 are the games theme 4, 1173 to 1184 the Enforcer lessons).
+
 ### Versions 1.0, 1.2 and 1.3: menus from the Amiga world (steps 950 to 959)
 
 The owner asked (23 December 2026): *"user additions to the menus are not a bad idea; look at MagicMenu 2.x and 3.x, shadowed, custom and pop-up menus"*, and added: the bars hide after a while and come back on mouse-over, a right click up top opens the menus, see-through bars as an alternative, and a focus mode in programs. Documentation only, nothing is coded. The research, licences and the Serbian angle of each step are in [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md). By the rule of the 1.3 plan (PR #279: 1.2 takes new work while it stays under about 250 pm), the smallest steps go to 1.2 and the rest to 1.3; the owner accepted them and moved 952 into 1.0 (23 December 2026). They build on steps 613 and 614 (1.0).
@@ -1069,6 +1090,8 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 **Added on 18 December 2026 (steps 919 to 923, usability and speed, the owner's *"Yes, but give me the steps too"*):** 1.0 grows by **7.5 pm** (919, 921 to 923 and the 1.0 part of 920) and 1.1 by **1 pm** (the rest of 920). New sum for 1.0 (estimate): the 1.0 sum in force on this page plus 7.5 pm (with all of Neo BASIC in 1.0, from about 5 563.5 pm to about **5 571 pm**). 1.2 does not change. The percentages barely move.
 
 **Added on 23 December 2026 (steps 1080 to 1091, [FLOSS-APPS-PROPOSAL.md](FLOSS-APPS-PROPOSAL.md), the owner: *"I accept everything listed, put it into steps"*):** 1.0 grows by **about 4 pm** (the Quill half of 766, DOCX, ODT and RTF, moved from 1.1), 1.1 grows by **22 pm** (1080 to 1090) and loses the 4 pm of that half of 766, so about **18 pm** net; 1.3 grows by **0.25 pm** (1091). The Neo GUI for LibreOffice (native office over LibreOfficeKit, 1.1) is still counted under *Agreed items without a step* until PR #284 (step 1026) is merged; without Quill it will be re-estimated below the 92 pm. The table above does not include these yet; the percentages barely move.
+
+**Added on 23 December 2026 (steps 1131 to 1142, [BLUEPRINTS-LESSONS.md](BLUEPRINTS-LESSONS.md), the owner: *"Build it in"*):** 1.0 grows by **4 pm** (1131, 1132, 1137), 1.1 by **7.5 pm** (1133 to 1136, 1138 to 1140), 1.2 by **1.5 pm** (1141, still under the 250 pm line) and 1.3 by **2 pm** (1142, written into [ROADMAP-1.3.md](ROADMAP-1.3.md)). The table above does not include them yet; the percentages barely move.
 
 **Added on 23 December 2026 (steps 1114 to 1117, import from other browsers, the owner: *"Yes"*):** 1.0 grows by **3 pm** (1114: 1, 1115: 2) and 1.1 by **1.75 pm** (1116: 0.75, 1117: 1); 1.2 does not change.
 
