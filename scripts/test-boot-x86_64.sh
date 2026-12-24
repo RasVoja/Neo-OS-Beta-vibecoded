@@ -1574,7 +1574,7 @@ expect "^Tester's desk"
 tasks=$(grep -c '^[0-9]' system/tools/tester/tasks-en.txt)
 first=$(grep -m1 '^1 |' system/tools/tester/tasks-en.txt | cut -d'|' -f2 | sed 's/^ *//; s/ *$//' | sed 's/^\[[^]]*\] //' | cut -c1-12)
 expect "^  This ISO's test tasks: $tasks (TESTER TASKS)"
-expect "^  1. \[-\] $first"
+expect "^  1. \[-\] \[S-[0-9]* [0-9a-z]*/[0-9]*\] $first"
 expect "^Task 2: Failed"
 expect "^Written to DH0:tester-results.md"
 # The whole Word list (600 tasks and more) pages by 20; the results file
