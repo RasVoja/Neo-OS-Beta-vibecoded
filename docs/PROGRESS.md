@@ -4416,6 +4416,24 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 17 of 24 December 2026: the tester works inside Neo (7 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 689b | USB sound: the webcam's microphone is not the sound card | (by itself) | a microphone-only device is passed by; Address Device waits three seconds behind a hub |
+| 898b | A screen picture from the menu | View › Screen picture › *Take a picture now*, *Record video / stop* | call 47 op 7 for the desk; taken after the menu closes |
+| 1236 | The picture in the corner | six seconds, *To stick* and *Send to…* | `GRAB TO`, `SENDTO` |
+| 691c | The whole Word list on the tester's desk | `TESTER TASKS` by 20 | 1024 tasks, the Word numbers and `[S-174 4cd/1]` tags; `tasks.py` beside the Word generator |
+| 790b | Menus in columns fit | (by itself) | both languages cut to the column; the font gains › … – |
+| 1303 | Each program's drawer (1.1, coded early) | `PROGDATA` | `PROGDATA:`, `PROGDATA <program>`, `EXPORT`, `REMOVE` (SR `FIOKE`) |
+| 1310 | The glance screen (1.1, coded early) | `SAVER GLANCE` | dark, the time, the date and new notifications in dim grey, moved every minute |
+
+- Where: `fortress/src/usb.rs`, `usbaudio.rs`, `xhci.rs` (USB sound), `fortress/src/grab.rs` and `syscall.rs` (the menu's picture), `user/display/src/thumb.rs` (new), `savers.rs`, `notes.rs`, `main.rs`, `user/neo-gfx/src/font.rs` with `scripts/make-font.py`, `user/neodos/src/tester.rs`, `progdata.rs` (new), `looks.rs`, `keeper.rs`, `main.rs`.
+- Fixed on the way: since round 16 `CUVAR` went to the Enforcer only, so the Serbian `CUVAR STARS` (the screen saver) no longer worked; a saver's word, a number or TEST now means the saver. The View menu at 800x600 with both languages ran into its neighbour column.
+- Not done: *Mark* in the corner (crop, arrow, box, blur, text: with the Neo Kit window); the programs do not use their PROGDATA: drawers yet; the glance screen's icons for mail and chat.
+- Tested in QEMU: the View menu (picture and recording by mouse, the picture has no menu in it), the corner and *Send to…*, TESTER with 633 tasks (TASKS by 20, GO, EXPORT 100 KB), PROGDATA with EXPORT and REMOVE, SAVER GLANCE with two notifications, CUVAR both ways, USB sound behind a hub. Not tested: a real stick, the WRX80's sound.
+- About 200 h for 1.0 (689b 40, 898b 20, 1236 45, 691c 45, 790b 20, CUVAR 5, tests and docs 25; 1.25 person-months), plus 85 h of 1.1 coded early (1303 50, 1310 35), not counted. Running total about 224.3 person-months, 4.19 % of 5 350.
+
 ## Round 16 of 24 December 2026: guards for testers, keepers for every day (20 steps)
 
 | Step | What | End user | Power user |

@@ -16,7 +16,7 @@
 use super::{pal, sin1000, Screen};
 use core::sync::atomic::{AtomicBool, AtomicI32, AtomicU64, Ordering};
 
-/// Which saver: 0 none, 1 Stars, 2 Boing, 3 Clock.
+/// Which saver: 0 none, 1 Stars, 2 Boing, 3 Clock, 4 Glance (step 1310).
 pub static KIND: AtomicU64 = AtomicU64::new(0);
 /// Rest before it starts, in milliseconds (10 minutes until set).
 pub static AFTER_MS: AtomicI32 = AtomicI32::new(10 * 60 * 1000);
@@ -24,10 +24,14 @@ static IDLE_MS: AtomicI32 = AtomicI32::new(0);
 static RUN_MS: AtomicI32 = AtomicI32::new(0);
 /// `SAVER TEST`: show it now, until the next move.
 static TEST: AtomicBool = AtomicBool::new(false);
+/// The notifications seen by the last move or key (the glance screen
+/// shows how many came after).
+static SEEN: AtomicU64 = AtomicU64::new(0);
 
 pub const STARS: u64 = 1;
 pub const BOING: u64 = 2;
 pub const CLOCK: u64 = 3;
+pub const GLANCE: u64 = 4;
 
 pub fn showing() -> bool {
     let kind = KIND.load(Ordering::Relaxed);
@@ -50,6 +54,7 @@ pub fn activity() -> bool {
         return false;
     }
     let was = showing();
+    SEEN.store(super::notes::count(), Ordering::Relaxed);
     IDLE_MS.store(0, Ordering::Relaxed);
     RUN_MS.store(0, Ordering::Relaxed);
     TEST.store(false, Ordering::Relaxed);
@@ -76,6 +81,8 @@ pub fn draw(s: &Screen, w: i32, h: i32, (hh, mm): (i32, i32)) {
         STARS => stars(s, w, h, t),
         BOING => boing(s, w, h, t),
         CLOCK => clock(s, w, h, t, hh, mm),
+        // The glance screen keeps quiet: no line at the bottom.
+        GLANCE => return glance(s, w, h, t, hh, mm),
         _ => {}
     }
     let note = "Pomeri miš ili kucni taster · Move the mouse or press a key";
@@ -155,6 +162,33 @@ fn clock(s: &Screen, w: i32, h: i32, t: i32, hh: i32, mm: i32) {
     let x = if x > w - tw { 2 * (w - tw) - x } else { x };
     let y = if y > h - th - 40 { 2 * (h - th - 40) - y } else { y };
     s.text(x, y, text, scale, pal().accent);
+}
+
+/// Step 1310, the glance screen: dark, with the time, the date and the
+/// waiting notes in dim grey, moved a few pixels every minute so an OLED
+/// screen keeps no picture.
+/// Inspired by: Glance screen (Nokia Lumia, 2013), Always On Display
+/// (Samsung, 2016).
+fn glance(s: &Screen, w: i32, h: i32, t: i32, hh: i32, mm: i32) {
+    s.rect(0, 0, w, h, 0x000000);
+    let text = [b'0' + (hh / 10) as u8, b'0' + (hh % 10) as u8, b':', b'0' + (mm / 10) as u8, b'0' + (mm % 10) as u8];
+    let text = core::str::from_utf8(&text).unwrap_or("--:--");
+    let scale = (w / 200).max(3);
+    let step = t / 60_000;
+    let (dx, dy) = ((step % 7 - 3) * 6, (step / 7 % 5 - 2) * 6);
+    let (cx, cy) = (w / 2 + dx, h / 3 + dy);
+    s.text(cx - 5 * 4 * scale, cy, text, scale, 0x5A5A5A);
+    let (sr, en) = super::glance_date();
+    let day = super::lang::pick_one(sr, en);
+    let day = day.as_str();
+    s.text(cx - day.chars().count() as i32 * 4, cy + 16 * scale + 12, day, 1, 0x464646);
+    let waiting = super::notes::count().saturating_sub(SEEN.load(Ordering::Relaxed));
+    if waiting > 0 {
+        let mut b = super::lang::Txt::new();
+        let word = super::lang::pick_one("Novih obaveštenja:", "New notifications:");
+        let _ = core::fmt::Write::write_fmt(&mut b, format_args!("{} {}", word.as_str(), waiting));
+        s.text(cx - b.as_str().chars().count() as i32 * 4, cy + 16 * scale + 34, b.as_str(), 1, 0x3C3C3C);
+    }
 }
 
 // ------------------------------------------------- the Dot light strip

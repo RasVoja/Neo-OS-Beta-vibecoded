@@ -57,6 +57,7 @@ mod notes;
 mod roots;
 mod savers;
 mod srbija;
+mod thumb;
 
 const FRAMEBUFFER: Handle = 0;
 const CONTROL: Handle = 1;
@@ -2004,8 +2005,11 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     ctx_menu(s);
     quick_menu(s);
     pages_strip(s);
+    // Step 1236: the picture just taken, small, before anything covers it.
+    thumb::capture(s, desk_w(), desk_h());
     if !LOCK_ON.load(Ordering::Relaxed) {
         note_toast(s);
+        thumb::draw(s, desk_w(), desk_h());
     }
     reset_ask(s);
     reader_line(s);
@@ -3238,6 +3242,15 @@ static CLOCK_CLICKED: AtomicBool = AtomicBool::new(false);
 /// TZ, sent as CLOCK_OFFSET). The owner's S-172 test: the Bar showed UTC
 /// while DATE knew Europe/Belgrade.
 static CLOCK_OFF: core::sync::atomic::AtomicI64 = core::sync::atomic::AtomicI64::new(0);
+
+/// The glance screen's date (step 1310): "Petak, 4. decembar 2026" without
+/// the time.
+fn glance_date() -> (&'static str, &'static str) {
+    let off = CLOCK_OFF.load(Ordering::Relaxed);
+    let (sr, en) = date_words((neo_rt::clock() as i64 + off).max(0) as u64, off != 0);
+    let cut = |t: &'static str| t.rsplit_once(',').map_or(t, |(a, _)| a);
+    (cut(sr), cut(en))
+}
 
 /// The clock chip's time moved into the time zone Neo DOS set.
 fn local((h, m, s): (i32, i32, i32)) -> (i32, i32, i32) {
@@ -8269,7 +8282,7 @@ fn neo_main() -> i64 {
                     // colours, Concert mode.
                     match m.a0 {
                         1 => {
-                            savers::KIND.store(m.a1.min(3), Ordering::Relaxed);
+                            savers::KIND.store(m.a1.min(4), Ordering::Relaxed);
                         }
                         2 => savers::AFTER_MS.store((m.a1.clamp(10, 86_400) * 1000) as i32, Ordering::Relaxed),
                         3 => savers::test(),
@@ -8396,6 +8409,11 @@ fn neo_main() -> i64 {
                     };
                     dog.say(sr, en);
                     add(union(dog_at(), bubble_at()));
+                    // Step 1236: the small picture in the corner.
+                    if what == 0 {
+                        thumb::start(to, m.a1 >> 8);
+                        add(thumb::at(desk_w(), desk_h()));
+                    }
                 }
                 // The lock screen (step 768): the kernel's messages.
                 neo_rt::DESK_KEY if m.a0 == 0x1D => {
@@ -8975,6 +8993,24 @@ fn neo_main() -> i64 {
                         }
                         desk.buttons = buttons;
                         continue;
+                    }
+                    // Step 1236: the screen picture's corner.
+                    if clicked {
+                        if let Some(k) = thumb::click(desk_w(), desk_h(), p) {
+                            let path = thumb::path();
+                            let r = match k {
+                                0 => run_dos(&mut desk, &["copy ", path, " usb0:"]),
+                                1 => run_dos(&mut desk, &["sendto ", path]),
+                                _ => None,
+                            };
+                            if let Some(r) = r {
+                                add(r);
+                            }
+                            thumb::hide();
+                            add(thumb::at(desk_w(), desk_h()));
+                            desk.buttons = buttons;
+                            continue;
+                        }
                     }
                     // A click on the notification puts it away (step 227).
                     let (nx, ny, nw, nh) = note_at();
@@ -9811,6 +9847,9 @@ fn neo_main() -> i64 {
         }
         if notes::tick(20) {
             add(full_at());
+        }
+        if thumb::tick(20) {
+            add(thumb::at(desk_w(), desk_h()));
         }
         // The temperature by the clock (step 209), every five seconds; the
         // Caretaker's page every two. Dijana fans herself once when it is hot.

@@ -3245,6 +3245,25 @@ wait $keys || true
 extra=""
 [ "$status" -eq 33 ] || fail "round 17 (menu picture): exit status $status, expected 33"
 expect "Screen grab key: picture (DH0:t/, number 1)."
+# Steps 1303 and 1310: each program's drawer, the glance screen.
+fresh_disk
+input='echo a > dh0:progdata/quill/recent.txt
+echo bb > dh0:progdata/talas/marks
+progdata
+progdata export quill
+progdata remove quill
+d
+progdata
+saver glance
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 17 (PROGDATA, SAVER GLANCE): exit status $status, expected 33"
+expect "^  quill              1 files       1 KB"
+expect "^Exported 1 files to DH0:progdata-quill/"
+expect "^Removed 1 files (1 KB)."
+expect "^Screen saver: glance"
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

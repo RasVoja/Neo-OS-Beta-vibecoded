@@ -605,6 +605,27 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cl. The tester's desk with the whole Word list, a screen picture from the menu and in the corner, menus that fit (24 December 2026, round 17)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 20 minutes. A FAT32 or exFAT stick.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `TESTER` | *This ISO's test tasks:* the number of tasks in the Word file |
+| 2 | `TESTER TASKS`, then `TESTER TASKS 21` | 20 tasks with the same numbers as in Word, each with its list and row in brackets, *[S-174 4cd/1]*; *More: TESTER TASKS 21* |
+| 3 | `TESTER GO 5`, mark three tasks, then Q | task 5 first; at the end *Written to USB0:tester-results.txt* |
+| 4 | Open `tester-results.txt` from the stick on Windows | one line per task with your mark and comment, the total at the end |
+| 5 | **View › Screen picture › Take a picture now** with a stick in | Dijana says the picture is on the stick; the menu is not in the picture |
+| 6 | Look at the corner after 5 | a small picture of the screen with *To stick* and *Send to…* for six seconds |
+| 7 | Win+Shift+P, then *Send to…* in the corner | Neo DOS shows the SENDTO places for that picture |
+| 8 | **View › Screen picture › Record video / stop** twice | the take starts, then stops; frames on the stick |
+| 9 | Open **View** with the language button on S·E | no item runs into the next column; the › and … signs show |
+| 10 | `SAVER GLANCE`, then `SAVER TEST` | a dark screen, the time and date in dim grey; a move brings the desk back |
+| 11 | `PROGDATA` | the program drawers in PROGDATA: (maybe none yet) |
+| 12 | `SOUND` on the WRX80 (as 4ck row 21) | the webcam is *a microphone only*; photo of `BOOTLOG sound` |
+
+Same as a list: 1) TESTER counts the Word list; 2) TESTER TASKS by 20; 3) TESTER GO from 5; 4) the TXT on Windows; 5) a picture from the menu; 6) the picture in the corner; 7) Send to… from the corner; 8) a recording from the menu; 9) the View menu fits; 10) SAVER GLANCE; 11) PROGDATA; 12) USB sound.
+
 ## 4ck. Guards for testers and keepers for every day: Bedem, the Enforcer, FINDHIT, a folder played, Downloads, the Quick panel's Quiet and Privacy (24 December 2026, round 16)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 25 minutes. A stick with two or three WAV files and one PDF.
@@ -632,10 +653,8 @@ For the ISO at 5 %. **Write down your BitLocker key before the test.** About 25 
 | 19 | Leave the last backup older than a week (or set the clock), restart | one line *The last backup is N days old* |
 | 20 | `MEMGUARD 50` on a busy PC | the calm card in Neo DOS and a note on the Bar |
 | 21 | `SOUND`, `SOUND TEST`, `BOOTLOG sound` on the WRX80 | the webcam named *a microphone only*; the board's USB card found, or a line saying why (photo) |
-| 22 | **View › Screen picture › Take a picture now**, then **› Record video / stop** twice, with a stick in | Dijana says the picture is on the stick; the menu is not in the picture; the take starts and stops |
-| 23 | Open **View** at 1024x768 or less with the language button on S·E | no item runs into the next column; the › and … signs show |
 
-Same as a list: 1) BEDEM with the debug entry; 2) BEDEM on a normal start; 3) ENFORCER FULL with LAWBREAKER; 4) FINDHIT; 5) hits on the disk after a restart; 6) the report's hit rules; 7) PLAY a folder and go on; 8) AUTOSAVE; 9) TOUR CARDS; 10) LOCALECHECK; 11) DOWNLOADS; 12) FIND ALL new:; 13) CONVERT TO HTML; 14) Quiet in the Quick panel; 15) Privacy in the Quick panel; 16) Neo › Fix my computer; 17) EXPERT per program; 18) LOOK PHOTO's contrast; 19) the backup reminder; 20) MEMGUARD on the Bar.
+Same as a list: 1) BEDEM with the debug entry; 2) BEDEM on a normal start; 3) ENFORCER FULL with LAWBREAKER; 4) FINDHIT; 5) hits on the disk after a restart; 6) the report's hit rules; 7) PLAY a folder and go on; 8) AUTOSAVE; 9) TOUR CARDS; 10) LOCALECHECK; 11) DOWNLOADS; 12) FIND ALL new:; 13) CONVERT TO HTML; 14) Quiet in the Quick panel; 15) Privacy in the Quick panel; 16) Neo › Fix my computer; 17) EXPERT per program; 18) LOOK PHOTO's contrast; 19) the backup reminder; 20) MEMGUARD on the Bar; 21) USB sound on the WRX80.
 
 ## 4cj. Steady and simple: a short help, Expert, Fix my computer, the memory guard, hits, privacy, three looks, a look from a photo, packages (24 December 2026, round 15)
 

@@ -48,6 +48,11 @@ fn state() -> &'static mut State {
 }
 
 /// A piece of the coming text: 16 bytes, 0 after the end.
+/// How many notifications came since the start.
+pub fn count() -> u64 {
+    COUNT.load(Ordering::Relaxed)
+}
+
 pub fn piece(a0: u64, a1: u64) {
     let st = state();
     let mut b = [0u8; 16];
