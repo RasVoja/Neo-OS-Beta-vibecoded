@@ -597,6 +597,10 @@ fn big_enough(dir: neo_rt::Handle, name: &str, min_kib: u64) -> bool {
         .is_some_and(|b| b / 1024 >= min_kib)
 }
 
+fn new_enough(dir: neo_rt::Handle, name: &str, days: u64) -> bool {
+    days == 0 || neo_rt::file_time(dir, name).is_ok_and(|t| neo_rt::clock().saturating_sub(t) <= days * 86400)
+}
+
 /// FIND ALL with filters only (`type:picture in:DH0:`).
 fn files_by_filter(f: &Filters) {
     let mut hits = 0;
@@ -612,7 +616,8 @@ fn files_by_filter(f: &Filters) {
             if name.starts_with("system/") || name.starts_with("trash/") || name.starts_with("envver/") {
                 continue;
             }
-            if kind_fits(f.kind, name) && big_enough(dir, name, f.min_kib) && hits < 20 {
+            if kind_fits(f.kind, name) && big_enough(dir, name, f.min_kib) && new_enough(dir, name, f.days) && hits < 20
+            {
                 println!("  {}:{}", vol, name);
                 hits += 1;
             }
@@ -652,10 +657,12 @@ struct Filters<'a> {
     kind: &'a str,
     min_kib: u64,
     vol: Option<usize>,
+    /// Step 1213: changed in the last so many days (`new:7`).
+    days: u64,
 }
 
 fn filters(arg: &str, rest: &mut crate::Txt) -> Filters<'static> {
-    let mut f = Filters { kind: "", min_kib: 0, vol: None };
+    let mut f = Filters { kind: "", min_kib: 0, vol: None, days: 0 };
     for w in arg.split_whitespace() {
         if let Some(k) = w.strip_prefix("type:").or_else(|| w.strip_prefix("vrsta:")) {
             f.kind =
@@ -664,6 +671,8 @@ fn filters(arg: &str, rest: &mut crate::Txt) -> Filters<'static> {
             let (num, unit) = n.split_at(n.find(|c: char| !c.is_ascii_digit()).unwrap_or(n.len()));
             let v = num.parse::<u64>().unwrap_or(0);
             f.min_kib = if unit.eq_ignore_ascii_case("mb") { v * 1024 } else { v };
+        } else if let Some(d) = w.strip_prefix("new:").or_else(|| w.strip_prefix("novo:")) {
+            f.days = d.parse::<u64>().unwrap_or(1).max(1);
         } else if let Some(v) = w.strip_prefix("in:").or_else(|| w.strip_prefix("u:")) {
             f.vol = VOLUMES.iter().position(|(n, _)| n.eq_ignore_ascii_case(v.trim_end_matches(':')));
         } else {
@@ -696,7 +705,7 @@ fn kind_fits(kind: &str, name: &str) -> bool {
 pub fn find_all(shell: &Shell, arg: &str) {
     let mut plain = crate::Txt::new();
     let filt = filters(arg, &mut plain);
-    let filtered = !filt.kind.is_empty() || filt.min_kib > 0 || filt.vol.is_some();
+    let filtered = !filt.kind.is_empty() || filt.min_kib > 0 || filt.vol.is_some() || filt.days > 0;
     let word = plain.as_str().trim();
     if word.is_empty() && filtered {
         // Only filters: every file that fits them.
@@ -746,7 +755,12 @@ pub fn find_all(shell: &Shell, arg: &str) {
             if name.starts_with("trash/") || name.starts_with("envver/") || name.starts_with("system/") {
                 continue;
             }
-            if finds(name, needle) && kind_fits(filt.kind, name) && big_enough(dir, name, filt.min_kib) && hits < 10 {
+            if finds(name, needle)
+                && kind_fits(filt.kind, name)
+                && big_enough(dir, name, filt.min_kib)
+                && new_enough(dir, name, filt.days)
+                && hits < 10
+            {
                 println!("  {}:{}", vol, name);
                 hits += 1;
             }

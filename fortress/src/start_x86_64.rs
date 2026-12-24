@@ -44,6 +44,14 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
 
     let noprotect = info.cmdline().split(' ').any(|w| w == "neo.noprotect");
     cpufeat::set_boot_minimum(info.cmdline().split(' ').any(|w| w == "neo.level=min"));
+    // Step 1174: Bedem (Mungwall), walls around every kernel heap block.
+    if info.cmdline().split(' ').any(|w| w == "neo.mungwall") {
+        if mem::heap::walls_on() {
+            kprintln!("Bedem (Mungwall): walls around every kernel heap block (neo.mungwall).");
+        } else {
+            kprintln!("Bedem (Mungwall): not on, the heap was already in use.");
+        }
+    }
     let mapped = arch::init_memory(ram_end(&info), kernel_image().1, noprotect);
     mem::frame::FRAMES_ALLOC.lock().set_limit(mapped);
     kprintln!(
@@ -372,6 +380,26 @@ fn self_test() {
         st.free / 1024,
         st.blocks
     );
+    // Step 1174: with the walls on, one byte written past a block on
+    // purpose must be caught when the block is freed.
+    let (walls, _, broken) = mem::heap::walls();
+    if walls {
+        let caught = unsafe {
+            let layout = core::alloc::Layout::from_size_align(24, 8).unwrap();
+            let p = core::hint::black_box(alloc::alloc::alloc(layout));
+            // SAFETY: inside the back wall of this block, which Bedem owns;
+            // volatile so the compiler keeps the block and the write.
+            p.add(32).write_volatile(0x55);
+            alloc::alloc::dealloc(core::hint::black_box(p), layout);
+            mem::heap::walls().2 == broken + 1
+        };
+        let (_, walled, _) = mem::heap::walls();
+        kprintln!(
+            "Self-test: Bedem {} ({} blocks walled, a write past a block caught)",
+            if caught { "ok" } else { "FAILED" },
+            walled
+        );
+    }
     // Step 495: the FPU/vector and MMU features and the profile they fit
     // (here, as the lines need the heap).
     for line in cpufeat::boot_lines(&cpufeat::Features::read()) {

@@ -4416,6 +4416,37 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 16 of 24 December 2026: guards for testers, keepers for every day (20 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1174 | Bedem (Mungwall) for the kernel heap | start menu › *debug*, then `BEDEM` | walls of `$BEDABEDA` in front and behind every block, `$ABADCAFE` new, `$DEADBEEF` freed; `neo.mungwall`; the self-test boot runs with it |
+| 1173 | Enforcer mode | `ENFORCER ON` | `TINY`, `SMALL`, `FULL`, `DATESTAMP`, `QUIET`; the hit line in RAM:hits.log and on the screen (SR `CUVAR`) |
+| 1176 | FINDHIT | `FINDHIT` after a stop | `FINDHIT <address> [<program>]`: the ELF segment and offset, the function when the program has symbols (SR `NADJI`) |
+| 1239 | Play a folder, the place kept | `PLAY <folder>` | `PLAY <folder> FROM <n>`; ENVARC:playplace; stops and keeps the place when there is no sound (SR `PUSTI`) |
+| 1304 | Keep my work by itself | `AUTOSAVE` | `AUTOSAVE ON|OFF <program>`, `AUTOSAVE EVERY <seconds>` (Neo DOS through STATE AUTO) |
+| 1204 | The five-card first tour, Serbian first | `TOUR CARDS` | `TOUR` on the desk (SR `TOUR KARTICE`) |
+| 1319 | Missing strings | `LOCALECHECK` | `LOCALECHECK sr|en`: the tester's tasks and the guide catalogs in both languages |
+| 1238 | Downloads go where they belong | `DOWNLOADS` | `DOWNLOADS DO` moves them to Documents, Pictures, Music, Videos, Archives (SR `PREUZIMANJA`) |
+| 1212 | Fix my computer in the Neo menu | Neo › *Fix my computer* | runs FIXIT |
+| 1314 | Privacy in the Quick panel | Win+A › *Privacy* | `QUICK PRIVACY ON|OFF` |
+| 1225 | Quiet in the Quick panel | Win+A › *Quiet* | `QUIET TOGGLE` |
+| 1223 | Expert per program | `EXPERT ON quill` | ENVARC:expert<program>, the profile switch stays |
+| 1311 | The contrast check in LOOK PHOTO | (by itself) | the accent darkened until 3:1 against the page (WCAG 2) |
+| 1338 | Markdown to a web page | `CONVERT <file.md> TO HTML` | headings, lists, quotes, bold, italic, code, links |
+| 1226 | The text bar in DOWNLOADS DO | (by itself) | the same bar as ANYWHERE PACK |
+| 1214 | A backup reminder at the start | one line when the last backup is a week old | `SETENV SAVE backupremind off` |
+| 1302 | The memory guard on the Bar | a calm note on the Bar too | `MEMGUARD <1..50>` |
+| 1178 | The hit rules in the report | `TESTER REPORT` | *Zero hits rule* and *Heap walls (Bedem)* lines |
+| 1177 | Hits on the disk | `TYPE DH0:system/hits.log` | the last 7000 bytes kept across restarts |
+| 1213 | Search by date | `FIND ALL new:7` | with `type:`, `size>`, `in:` (SR `novo:`) |
+
+- Where: `fortress/src/mem/heap.rs` (Bedem), `fortress/src/start_x86_64.rs` (neo.mungwall and its self-test), `scripts/make-usb-image.sh` (the debug entry), `user/neodos/src/keeper.rs` (new), `steady.rs`, `usable.rs`, `modes.rs`, `jpeg.rs`, `tester.rs`, `talas.rs`, `puma.rs`, `user/display/src/main.rs` (Neo menu, Quick panel).
+- Fixed on the way: Neo DOS itself stopped on `LAWBREAKER` while this round was being written: PLAY's list of files had made the command function's stack frame larger than the stack allows on a nested command; the list now lives in its own function (`#[inline(never)]`). DOWNLOADS found only `Downloads/` with a capital D. From the owner's WRX80 photos (build 91a569e): USB sound took the webcam 1d6c:a586 (its microphone is USB Audio Class too, with no output) for the board's sound and gave up with *no stereo PCM output setting*; a microphone-only device is now passed by and the search goes on, and Address Device may take three seconds (one device behind a hub gave no answer in one second).
+- Not done: Bedem on ARM; double frees and wrong sizes named by Bedem (the walls catch writes past a block only); the Enforcer's QUIET for the Bar and the Caps Lock blink; file and line in FINDHIT (needs symbol files, neo-debug.library); PLAY for MP3, OGG and FLAC and the place inside a file; autosave in Quill, Notes and the rest (they need their windows); the five cards on the desk; LOCALECHECK for Italian and the CI gate; Voyager's downloads (no browser yet); the per-program Expert in menus; the Quick panel's switches showing their state.
+- Tested in QEMU: the self-test boot with `neo.mungwall` (all kernel self-tests pass with the walls, the deliberate write caught), BEDEM without it, ENFORCER ON FULL DATESTAMP with LAWBREAKER and HITS, FINDHIT on the hit and on an address, TOUR CARDS, LOCALECHECK sr and en, AUTOSAVE and EVERY 120, EXPERT ON quill, QUIET TOGGLE twice, CONVERT .md TO HTML (a heading, a list, bold, italic, a link), PLAY on SAMPLES: (no sound card in QEMU: it stops and keeps the place), FIND ALL new:1 with in: and type:, DOWNLOADS and DO. Not tested: the Quick panel's two new switches and the Neo menu entry by mouse, the backup reminder, the memory note on the Bar, LOOK PHOTO's contrast on a real photo, PLAY with a sound card.
+- About 535 h (1174 90, 1173 40, 1176 60, 1239 35, 1304 25, 1204 20, 1319 25, 1238 30, 1212 5, 1314 10, 1225 10, 1223 15, 1311 15, 1338 35, 1226 5, 1214 15, 1302 10, 1178 10, 1177 15, 1213 15, help, tests and docs 50; about 3.3 person-months). Running total about 223.0 person-months, 4.2 % of 5 350.
+
 ## Round 15 of 24 December 2026: steady and simple (20 steps)
 
 | Step | What | End user | Power user |

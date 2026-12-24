@@ -254,7 +254,20 @@ pub fn expert_on() -> bool {
 }
 
 pub fn expert(arg: &str) {
-    let (w, _) = first(arg);
+    let (w, rest) = first(arg);
+    if word_is(w, &["on", "off"]) && !rest.is_empty() {
+        // Step 1223: per program, remembered; the profile switch stays.
+        let on = w.eq_ignore_ascii_case("on");
+        let key = line_of(&["expert", rest.split_whitespace().next().unwrap_or("")]);
+        keep(key.as_str(), if on { "on" } else { "off" });
+        println!(
+            "{} {}: {}",
+            tr("Stručno za", "Expert for"),
+            rest,
+            if on { tr("uključeno", "on") } else { tr("isključeno", "off") }
+        );
+        return;
+    }
     if word_is(w, &["on", "off"]) {
         keep("expert", if w.eq_ignore_ascii_case("on") { "on" } else { "off" });
     }
@@ -375,7 +388,13 @@ pub fn memguard_tick() {
             "ostalo. Zatvori program koji ti ne treba (TASKS); tvoj rad se čuva, ništa se ne gasi samo.",
             "free. Close a program you do not need (TASKS); your work is kept, nothing is closed by itself."
         )
-    );
+    ); // Step 1302: the same calm note on the Bar, for when Neo DOS is behind.
+    let note = crate::keeper::fmt_pub(format_args!(
+        "{} {} %",
+        tr("Memorija je pri kraju: slobodno", "Memory is low: free"),
+        free
+    ));
+    let _ = neo_rt::notify(note.as_str(), 1);
 }
 
 pub fn memguard(arg: &str) {
@@ -425,21 +444,34 @@ pub fn hit(shell: &Shell) {
     let (inbuf, out) = bufs();
     let old = shell.read_all(HITS_FILE, &mut inbuf[..4096]).unwrap_or(0);
     let text = core::str::from_utf8(&inbuf[..old]).unwrap_or("");
-    let mut line = Txt::new();
-    let (_, _, _, h, mi, s) = crate::from_unix(neo_rt::clock());
-    let _ = core::fmt::Write::write_fmt(&mut line, format_args!("{:02}:{:02}:{:02} {} #{}\n", h, mi, s, name, guru));
-    let same = text
-        .lines()
-        .last()
-        .is_some_and(|l| l.get(9..).is_some_and(|t| line.as_str().get(9..).is_some_and(|u| u.trim_end() == t)));
+    // Step 1173: the line follows ENFORCER's options.
+    let mut line = crate::keeper::hit_line(report);
+    // The same hit counts once: the same program and Guru number as the
+    // last line (the time in front left out).
+    let tail = |l: &str| -> bool {
+        let key = line_of(&[name, " #", guru]);
+        l.contains(key.as_str())
+    };
+    let same = text.lines().last().is_some_and(tail);
     if same {
         return;
     }
+    crate::keeper::say_hit(line.as_str());
+    line.push("\n");
     HITS.fetch_add(1, core::sync::atomic::Ordering::Relaxed);
     out[..old].copy_from_slice(&inbuf[..old]);
     let l = line.as_str().as_bytes();
     out[old..old + l.len()].copy_from_slice(l);
     shell.put_quiet(HITS_FILE, &out[..old + l.len()]);
+    // Step 1177: also on the disk, so the hits outlive a restart.
+    let k = shell.read_all("DH0:system/hits.log", &mut inbuf[..8192]).unwrap_or(0).min(7000);
+    let keep_from = if k + l.len() > 7000 { k + l.len() - 7000 } else { 0 };
+    let mut n = 0;
+    for b in inbuf[keep_from..k].iter().chain(l.iter()) {
+        out[n] = *b;
+        n += 1;
+    }
+    shell.put_quiet("DH0:system/hits.log", &out[..n]);
 }
 
 pub fn hits(shell: &Shell, arg: &str) {
@@ -552,6 +584,52 @@ pub fn look_pick(arg: &str) {
 }
 
 // ------------------------------------------------------- BACKUP STATUS
+
+/// Step 1214: at the start, one line when the newest backup is a week
+/// old or more (none at all says nothing: STARTER and PREFS offer it).
+pub fn backup_remind() {
+    if now_text(b"backupremind").eq_ignore_ascii_case("off") {
+        return;
+    }
+    let (t, name) = newest_backup();
+    let now = neo_rt::clock();
+    if t == 0 || now < t + 7 * 86400 {
+        return;
+    }
+    println!(
+        "{} {} {} ({}). BACKUP DH0: {}",
+        tr("Poslednja rezervna kopija je od pre", "The last backup is"),
+        (now - t) / 86400,
+        tr("dana", "days old"),
+        name.as_str(),
+        tr(
+            "pravi novu; SETENV SAVE backupremind off utišava ovo.",
+            "makes a new one; SETENV SAVE backupremind off quiets this."
+        )
+    );
+}
+
+fn newest_backup() -> (u64, Txt) {
+    let mut best: (u64, Txt) = (0, Txt::new());
+    for v in 0..VOLUMES.len() {
+        let (vol, dir) = VOLUMES[v];
+        let (mut name, mut index) = ([0u8; 100], 0);
+        while let Ok(n) = neo_rt::list(dir, index, &mut name) {
+            index += 1;
+            let Ok(f) = core::str::from_utf8(&name[..n.min(100)]) else { continue };
+            if f.ends_with(".timetrip") {
+                let t = neo_rt::file_time(dir, f).unwrap_or(0);
+                if t >= best.0 {
+                    best = (t, line_of(&[vol, ":", f]));
+                }
+            }
+            if index > 4000 {
+                break;
+            }
+        }
+    }
+    best
+}
 
 pub fn backup_status(shell: &Shell) {
     let mut best: (u64, Txt) = (0, Txt::new());
