@@ -191,23 +191,23 @@ Vlasnik je tražio (24. decembar 2026): *„U 1.3 treba da ponudimo i pravi Film
 
 **Za krajnjeg korisnika:** jedan klik, *Soba › FilmCraft* ili *Soba › PhotoCraft*, otvara isti fajl u Jednostavnom izgledu. **Za stručnog korisnika:** nivo Stručno pokazuje ceo skup panela FilmCraft-a ili PhotoCraft-a i njihove prečice. **Prilagođavanje:** svaka soba čuva svoj izgled, raspored panela i set tastera po profilu (`ENVARC:film/filmcraft`, `ENVARC:photo/photocraft`). **Srpski ugao:** srpski prevod ide upstream-u ArtCraft-u, a izgled *Yugo VHS* i srpski natpisi iz 1096 su u sobi FilmCraft od prvog dana.
 
-## Tema 7: Zduhači, naša fantazijska strategija (koraci 1353 do 1363)
+## Tema 7: Zduhači, naša fantazijska strategija (koraci 1359 do 1369)
 
 Vlasnik je izabrao (24. decembar 2026, opcija A): *našu igru inspirisanu igrom Master of Magic, za 1.3, sa novim pravilima, Neo izgledom i zvukom*. Ceo plan, pravila i otvorena pitanja u [STORMWARDENS.sr.md](STORMWARDENS.sr.md). Samo dokumentacija, ništa nije kodirano. **Zduhači** (EN *Stormwardens*, radni naziv): ti si zduhač, čuvar od oluje iz srpskog folklora; vremenski frontovi idu preko mape, a zduhači ih skreću, pa je grad na tuđim poljima prva svađa. Nikakav kod, podaci, tekst, slika ni zvuk originalne igre i nijedan deo bilo koje dekompilacije: ljudi koji pišu igru je ne čitaju (čista soba). Neo nikad ne isporučuje original ni njegove podatke.
 
 | Korak | Faza | Šta | Oko |
 | --- | --- | --- | --- |
-| 1353 | 1 Temelj | Naša knjiga pravila SR i EN, naše `.neotbl` tabele, pravilo čiste sobe, *Inspirisano* i zasluge | 1 č-m |
-| 1354 | 2 Mapa sveta | Mapa Jave (površina) i Nava (donji svet) od šestouglova, generator sa semenom, kladenci, propasti, magla, izometrijski prikaz na `neo-25dgui.library` (796) | 3 č-m |
-| 1355 | 2 Mapa sveta | Gradovi, četiri resursa (hrana, dukati, snaga, ugled), zgrade, pet naroda, nemir i zavetine | 2,5 č-m |
-| 1356 | 2 Mapa sveta | Vremenski frontovi, skretanje, grad na poljima, borba u oblacima | 1,5 č-m |
-| 1357 | 3 Zduhači | Tvoj zduhač: rod, jedanaest poena na pet škola (Nebo, Voda, Gora, Ognjište, Nav), osobine, istraživanje i bacanje basmi | 3 č-m |
-| 1358 | 3 Zduhači | Junaci, jedinice, bestijarij srpskog folklora (vila, zmaj, ala, aždaja, vukodlak i drugi), predmeti iz kovačnice, Dijana izvidnica | 2 č-m |
-| 1359 | 4 Bitke | Taktičke bitke na polju od šestouglova sa terenom i vremenom sa mape, sama bitka, povlačenje | 3,5 č-m |
-| 1360 | 5 Protivnici | Računarski protivnici sa karakterom, diplomatija, Sabor, Velika oluja i tri načina pobede; samo lokalno, bez AI iz oblaka | 3 č-m |
-| 1361 | 6 Izgled i zvuk | Slike u Neo stilu (naše i CC0 prerađene kroz 926), slike događaja u stilu naivne umetnosti, Gramofonova muzika sa frulom, guslama i tamburicom, oluja u prostornom zvuku (797) | 3 č-m |
-| 1362 | 7 Neo BASIC | Scenariji, događaji i modovi u Neo BASIC-u, uređivač mapa i scenarija u IDE-u (928), čarobnjak *Napravi svoj scenario*, `.neogame` za Riznicu | 2 č-m |
-| 1363 | 8 Završnica | Meniji, ikone, Pomoć SR i EN, tutorijal sa Dijanom, dečji blagi način, kontrole za svakoga, hot seat, testovi sa snimcima, prvo x86_64 (ARM netestiran) | 2 č-m |
+| 1359 | 1 Temelj | Naša knjiga pravila SR i EN, naše `.neotbl` tabele, pravilo čiste sobe, *Inspirisano* i zasluge | 1 č-m |
+| 1360 | 2 Mapa sveta | Mapa Jave (površina) i Nava (donji svet) od šestouglova, generator sa semenom, kladenci, propasti, magla, izometrijski prikaz na `neo-25dgui.library` (796) | 3 č-m |
+| 1361 | 2 Mapa sveta | Gradovi, četiri resursa (hrana, dukati, snaga, ugled), zgrade, pet naroda, nemir i zavetine | 2,5 č-m |
+| 1362 | 2 Mapa sveta | Vremenski frontovi, skretanje, grad na poljima, borba u oblacima | 1,5 č-m |
+| 1363 | 3 Zduhači | Tvoj zduhač: rod, jedanaest poena na pet škola (Nebo, Voda, Gora, Ognjište, Nav), osobine, istraživanje i bacanje basmi | 3 č-m |
+| 1364 | 3 Zduhači | Junaci, jedinice, bestijarij srpskog folklora (vila, zmaj, ala, aždaja, vukodlak i drugi), predmeti iz kovačnice, Dijana izvidnica | 2 č-m |
+| 1365 | 4 Bitke | Taktičke bitke na polju od šestouglova sa terenom i vremenom sa mape, sama bitka, povlačenje | 3,5 č-m |
+| 1366 | 5 Protivnici | Računarski protivnici sa karakterom, diplomatija, Sabor, Velika oluja i tri načina pobede; samo lokalno, bez AI iz oblaka | 3 č-m |
+| 1367 | 6 Izgled i zvuk | Slike u Neo stilu (naše i CC0 prerađene kroz 926), slike događaja u stilu naivne umetnosti, Gramofonova muzika sa frulom, guslama i tamburicom, oluja u prostornom zvuku (797) | 3 č-m |
+| 1368 | 7 Neo BASIC | Scenariji, događaji i modovi u Neo BASIC-u, uređivač mapa i scenarija u IDE-u (928), čarobnjak *Napravi svoj scenario*, `.neogame` za Riznicu | 2 č-m |
+| 1369 | 8 Završnica | Meniji, ikone, Pomoć SR i EN, tutorijal sa Dijanom, dečji blagi način, kontrole za svakoga, hot seat, testovi sa snimcima, prvo x86_64 (ARM netestiran) | 2 č-m |
 | | | **Tema 7 ukupno** | **26,5 č-m** |
 
 Inspirisano: Master of Magic (SimTex, izdavač MicroProse, MS-DOS, 1994); Master of Orion (SimTex, MS-DOS, 1993); Civilization (MicroProse, 1991); Heroes of Might and Magic (New World Computing, 1995); Populous (Bullfrog, Amiga, 1989); The Battle for Wesnoth (slobodna, 2005); srpsko narodno verovanje o zduhaču (folklor). **Otvoreno pitanje:** licenca dekompilacije `ankrh/mom-matching-decomp` (pitanje 1 u [STORMWARDENS.sr.md](STORMWARDENS.sr.md)); igra je ne koristi ni u jednom slučaju.
@@ -228,9 +228,9 @@ Inspirisano: Master of Magic (SimTex, izdavač MicroProse, MS-DOS, 1994); Master
 | Vajar: Blender kao opcioni 3D paket, korak 1209 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1207 do 1210, nekadašnji Pro paket; dodato 23. decembra 2026) | 2,5 č-m |
 | Tema 6: pravi FilmCraft i PhotoCraft sa Neo GUI-jem, koraci 1324 do 1326 (dodato 24. decembra 2026) | 9 č-m |
 | Zaključna runda pomoći za 1.3, korak 1333 (to je red pomoći od 3 č-m, sada sa brojem; 24. decembar 2026). Usvojeno 24. decembra 2026: još ideja za menije sa Amige 1341 (1,5 č-m). NBPOS u kartici pregledača 1342 (3 č-m), samo veb demo u promociji 1.3, uz napomenu da je emulacija; Neo na pravom računaru radi znatno brže, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) koraci 1327 do 1342 | 7,5 č-m |
-| Tema 7: Zduhači, naša fantazijska strategija, koraci 1353 do 1363 (dodato 24. decembra 2026, [STORMWARDENS.sr.md](STORMWARDENS.sr.md)) | 26,5 č-m |
-| **1.3 ukupno** | **oko 180,25 č-m** (oko 3,2 % od 1.0, sa FilmCraft-om i PhotoCraft-om 1324 do 1326, zaključnom rundom pomoći 1333, 1341, 1342 i Zduhačima 1353 do 1363); 225,25 do 270,25 č-m ako tri stavke pređu iz 1.2 |
+| Tema 7: Zduhači, naša fantazijska strategija, koraci 1359 do 1369 (dodato 24. decembra 2026, [STORMWARDENS.sr.md](STORMWARDENS.sr.md)) | 26,5 č-m |
+| **1.3 ukupno** | **oko 180,25 č-m** (oko 3,2 % od 1.0, sa FilmCraft-om i PhotoCraft-om 1324 do 1326, zaključnom rundom pomoći 1333, 1341, 1342 i Zduhačima 1359 do 1369); 225,25 do 270,25 č-m ako tri stavke pređu iz 1.2 |
 
-**Sledeći slobodan korak danas: 1364** (tema 7, Zduhači, uzima 1353 do 1363, 24. decembar 2026; 1327 do 1343 su na main-u, a 1344 do 1352 drže pouke iz Sente-a, PR #316). Pre toga: 1327 (tema 6 je uzela 1324 do 1326). Starija napomena: **sledeći slobodan korak posle ove strane: 1200** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 koraci Mozga i Pitaj Neo ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md)); 1173 do 1184 drže koraci Enforcer-a, a 1185 do 1199 koraci iz WildOS-a i HarmonyOS-a, pa je sledeći slobodan broj **1200**.
+**Sledeći slobodan korak danas: 1370** (tema 7, Zduhači, uzima 1359 do 1369, 24. decembar 2026; 1327 do 1343 su na main-u, 1344 do 1352 drže pouke iz Sente-a, PR #316, a 1353 do 1358 ideje iz AnduinOS-a, PR #319). Pre toga: 1327 (tema 6 je uzela 1324 do 1326). Starija napomena: **sledeći slobodan korak posle ove strane: 1200** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 koraci Mozga i Pitaj Neo ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md)); 1173 do 1184 drže koraci Enforcer-a, a 1185 do 1199 koraci iz WildOS-a i HarmonyOS-a, pa je sledeći slobodan broj **1200**.
 
 Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).

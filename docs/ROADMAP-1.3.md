@@ -191,23 +191,23 @@ The owner asked (24 December 2026): *"In 1.3 we should also offer the real FilmC
 
 **For the end user:** one click, *Room › FilmCraft* or *Room › PhotoCraft*, opens the same file in the Simple look. **For the power user:** the Expert level shows the full FilmCraft or PhotoCraft panel set and its own shortcuts. **Customization:** each room keeps its own look, panel layout and key set per profile (`ENVARC:film/filmcraft`, `ENVARC:photo/photocraft`). **Serbian angle:** the Serbian translation goes upstream to ArtCraft, and the *Yugo VHS* look and the Serbian titles of 1096 are in the FilmCraft room from day one.
 
-## Theme 7: Stormwardens, our own fantasy strategy game (steps 1353 to 1363)
+## Theme 7: Stormwardens, our own fantasy strategy game (steps 1359 to 1369)
 
 The owner chose (24 December 2026, option A): *our own game inspired by Master of Magic, for 1.3, with new rules and the Neo look and sound*. Full plan, rules and open questions in [STORMWARDENS.md](STORMWARDENS.md). Documentation only, nothing is coded. **Stormwardens** (SR *Zduhači*, working name): you are a *zduhač*, the storm keeper of Serbian folklore; weather fronts move over the map and storm keepers steer them, so hail on a rival's fields is the first quarrel. No code, data, text, picture or sound of the original game and no part of any decompilation: the people who write the game do not read it (clean room). Neo never ships the original or its data.
 
 | Step | Phase | What | About |
 | --- | --- | --- | --- |
-| 1353 | 1 Base | Our own rule book SR and EN, our own `.neotbl` tables, the clean-room rule, *Inspired by* and credits | 1 pm |
-| 1354 | 2 World map | Hex map of Java (surface) and Nav (the world below), generator with a seed, springs, pits, fog, isometric view on `neo-25dgui.library` (796) | 3 pm |
-| 1355 | 2 World map | Towns, four resources (food, ducats, power, renown), buildings, five peoples, unrest and feasts | 2.5 pm |
-| 1356 | 2 World map | Weather fronts, steering, hail on fields, the fight in the clouds | 1.5 pm |
-| 1357 | 3 Storm keepers | Your storm keeper: lineage, eleven points among five schools (Sky, Water, Woods, Hearth, Night), traits, research and casting of charms | 3 pm |
-| 1358 | 3 Storm keepers | Heroes, units, the bestiary of Serbian folklore (vila, zmaj, ala, aždaja, vukodlak and more), items from the smithy, Dijana the scout | 2 pm |
-| 1359 | 4 Battles | Tactical battles on a hex field with the map's terrain and weather, auto battle, retreat | 3.5 pm |
-| 1360 | 5 Rivals | Computer rivals with characters, diplomacy, the Council (*Sabor*), the Great Storm and three ways to win; local only, no cloud AI | 3 pm |
-| 1361 | 6 Look and sound | Neo style art (ours and CC0 restyled with 926), naïve art event pictures, Gramophone music with frula, gusle and tamburica, the storm in spatial sound (797) | 3 pm |
-| 1362 | 7 Neo BASIC | Scenarios, events and mods in Neo BASIC, the map and scenario editor in the IDE (928), *Make your own scenario* wizard, `.neogame` for Treasury | 2 pm |
-| 1363 | 8 Finish | Menus, icons, Help SR and EN, tutorial with Dijana, Kids' gentle mode, controls for everyone, hot seat, replay tests, x86_64 first (ARM untested) | 2 pm |
+| 1359 | 1 Base | Our own rule book SR and EN, our own `.neotbl` tables, the clean-room rule, *Inspired by* and credits | 1 pm |
+| 1360 | 2 World map | Hex map of Java (surface) and Nav (the world below), generator with a seed, springs, pits, fog, isometric view on `neo-25dgui.library` (796) | 3 pm |
+| 1361 | 2 World map | Towns, four resources (food, ducats, power, renown), buildings, five peoples, unrest and feasts | 2.5 pm |
+| 1362 | 2 World map | Weather fronts, steering, hail on fields, the fight in the clouds | 1.5 pm |
+| 1363 | 3 Storm keepers | Your storm keeper: lineage, eleven points among five schools (Sky, Water, Woods, Hearth, Night), traits, research and casting of charms | 3 pm |
+| 1364 | 3 Storm keepers | Heroes, units, the bestiary of Serbian folklore (vila, zmaj, ala, aždaja, vukodlak and more), items from the smithy, Dijana the scout | 2 pm |
+| 1365 | 4 Battles | Tactical battles on a hex field with the map's terrain and weather, auto battle, retreat | 3.5 pm |
+| 1366 | 5 Rivals | Computer rivals with characters, diplomacy, the Council (*Sabor*), the Great Storm and three ways to win; local only, no cloud AI | 3 pm |
+| 1367 | 6 Look and sound | Neo style art (ours and CC0 restyled with 926), naïve art event pictures, Gramophone music with frula, gusle and tamburica, the storm in spatial sound (797) | 3 pm |
+| 1368 | 7 Neo BASIC | Scenarios, events and mods in Neo BASIC, the map and scenario editor in the IDE (928), *Make your own scenario* wizard, `.neogame` for Treasury | 2 pm |
+| 1369 | 8 Finish | Menus, icons, Help SR and EN, tutorial with Dijana, Kids' gentle mode, controls for everyone, hot seat, replay tests, x86_64 first (ARM untested) | 2 pm |
 | | | **Theme 7 in all** | **26.5 pm** |
 
 Inspired by: Master of Magic (SimTex, published by MicroProse, MS-DOS, 1994); Master of Orion (SimTex, MS-DOS, 1993); Civilization (MicroProse, 1991); Heroes of Might and Magic (New World Computing, 1995); Populous (Bullfrog, Amiga, 1989); The Battle for Wesnoth (free, 2005); the Serbian folk belief about the *zduhač* (folklore). **Open question:** the licence of the decompilation `ankrh/mom-matching-decomp` (see question 1 in [STORMWARDENS.md](STORMWARDENS.md)); the game does not use it either way.
@@ -228,9 +228,9 @@ Inspired by: Master of Magic (SimTex, published by MicroProse, MS-DOS, 1994); Ma
 | Sculptor: Blender as an optional 3D package, step 1209 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1207 to 1210, the former Pro pack; added 23 December 2026) | 2.5 pm |
 | Theme 6: the real FilmCraft and PhotoCraft with the Neo GUI, steps 1324 to 1326 (added 24 December 2026) | 9 pm |
 | Closing help round of 1.3, step 1333 (it was the 3 pm help line, now numbered; 24 December 2026). Adopted 24 December 2026: more Amiga menu ideas 1341 (1.5 pm). NBPOS in a browser tab 1342 (3 pm), only a web demo in the 1.3 promotion, noted as an emulation; Neo on a real PC runs much faster, [ROADMAP-1.0.md](ROADMAP-1.0.md) steps 1327 to 1342 | 7.5 pm |
-| Theme 7: Stormwardens, our own fantasy strategy game, steps 1353 to 1363 (added 24 December 2026, [STORMWARDENS.md](STORMWARDENS.md)) | 26.5 pm |
-| **1.3 in all** | **about 180.25 pm** (about 3.2 % of 1.0, with FilmCraft and PhotoCraft 1324 to 1326, the closing help round 1333, 1341, 1342 and Stormwardens 1353 to 1363); 225.25 to 270.25 pm if the three items move from 1.2 |
+| Theme 7: Stormwardens, our own fantasy strategy game, steps 1359 to 1369 (added 24 December 2026, [STORMWARDENS.md](STORMWARDENS.md)) | 26.5 pm |
+| **1.3 in all** | **about 180.25 pm** (about 3.2 % of 1.0, with FilmCraft and PhotoCraft 1324 to 1326, the closing help round 1333, 1341, 1342 and Stormwardens 1359 to 1369); 225.25 to 270.25 pm if the three items move from 1.2 |
 
-**Next free step number today: 1364** (theme 7, Stormwardens, takes 1353 to 1363, 24 December 2026; 1327 to 1343 are on main and 1344 to 1352 are held by the Sente lessons, PR #316). Before that: 1327 (theme 6 took 1324 to 1326). The older note: **next free step number after this page: 1200** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)). Theme 4 takes 1143 to 1158, because 972 to 1142 were already taken by other pages and open pull requests on 23 December 2026, and 1159 to 1172 by the Brain and Ask Neo steps ([BRAIN-ASKNEO.md](BRAIN-ASKNEO.md)); 1173 to 1184 are taken by the Enforcer steps and 1185 to 1199 by the WildOS and HarmonyOS steps, so the next free number is **1200**.
+**Next free step number today: 1370** (theme 7, Stormwardens, takes 1359 to 1369, 24 December 2026; 1327 to 1343 are on main 1344 to 1352 are held by the Sente lessons, PR #316, and 1353 to 1358 by the AnduinOS ideas, PR #319). Before that: 1327 (theme 6 took 1324 to 1326). The older note: **next free step number after this page: 1200** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)). Theme 4 takes 1143 to 1158, because 972 to 1142 were already taken by other pages and open pull requests on 23 December 2026, and 1159 to 1172 by the Brain and Ask Neo steps ([BRAIN-ASKNEO.md](BRAIN-ASKNEO.md)); 1173 to 1184 are taken by the Enforcer steps and 1185 to 1199 by the WildOS and HarmonyOS steps, so the next free number is **1200**.
 
 See also: [ROADMAP-1.0.md](ROADMAP-1.0.md) (the size table of all versions), [GAMES.md](GAMES.md), [NEO-BASIC.md](NEO-BASIC.md), [LEARNING.md](LEARNING.md).
