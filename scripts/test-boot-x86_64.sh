@@ -3438,6 +3438,9 @@ boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "round 24 (CLASSES, OPENLIBRARY): exit status $status, expected 33"
 expect "^  slider       propgclass"
+expect "^neo-ui.library 0.1.0 opened (also as: intuition.library)"
+expect "^OPENLIBRARY: neo-zip.library 0.1.0 is older than the asked 2.0"
+expect "^  Opened: neo-ui.library 0.1.0"
 input='ui new group
 ui new slider in 0
 ui new button in 0 Sada
@@ -3450,9 +3453,6 @@ boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "round 25 (UI KEY, Neo BASIC GETATTR): exit status $status, expected 33"
 expect "^Focus: #1 slider value=1"
-expect "^neo-ui.library 0.1.0 opened (also as: intuition.library)"
-expect "^OPENLIBRARY: neo-zip.library 0.1.0 is older than the asked 2.0"
-expect "^  Opened: neo-ui.library 0.1.0"
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as
