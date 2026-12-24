@@ -374,7 +374,7 @@ pub fn db_tenths(level: f32) -> i32 {
     if level <= 0.0 {
         return -999;
     }
-    let db = 20.0 * 0.301_03 * log2(level / 32768.0);
+    let db = 20.0 * core::f32::consts::LOG10_2 * log2(level / 32768.0);
     (db * 10.0) as i32
 }
 
@@ -651,7 +651,7 @@ pub fn bassline(s: &mut [i16], start: usize, notes: &str, accent: &str, slide: &
             phase += f / rate;
             let saw = 2.0 * (phase - (phase as i32) as f32) - 1.0;
             // Cut-off from 200 Hz up to ~2.6 kHz with the envelope.
-            let cut = (200.0 + 2400.0 * env) / rate * 6.28;
+            let cut = (200.0 + 2400.0 * env) / rate * core::f32::consts::TAU;
             let cut = cut.min(0.9);
             let q = if acc { 0.18 } else { 0.3 };
             low += cut * band;
@@ -763,5 +763,15 @@ mod generalka {
             let mut m = super::marks::Marks::default();
             m.read(&d[44..cut.max(44)], 1, 1, 1000);
         }
+    }
+
+    /// Regression test for the clippy fix (exact LOG10_2 in place of
+    /// 0.301_03): full scale is 0 dB, half scale about -6.0 dB.
+    #[test]
+    fn db_tenths_scale() {
+        assert_eq!(super::db_tenths(32768.0), 0);
+        let half = super::db_tenths(16384.0);
+        assert!((-61..=-59).contains(&half), "half scale gave {half}");
+        assert_eq!(super::db_tenths(0.0), -999);
     }
 }
