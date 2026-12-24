@@ -87,6 +87,7 @@ The kernel's `build.rs` builds the `user/` workspace and embeds the programs the
 8. **Clippy has no errors.** CI runs `cargo clippy` on the kernel (x86_64 and AArch64), `user/` and `loader/`; fix new warnings in the code you touch.
 9. **AI coding agents follow [AI_ENGINEERING_RULES.md](AI_ENGINEERING_RULES.md)** (CI green on the final commit, no boot claim without an observed boot, a regression test with every bug fix).
 10. **Every new feature brings one end-user improvement and one customisation improvement** (the owner, 23 December 2026). Its step says in one line what gets easier for someone who never opens Prefs and in one line what a person can change, script or switch off, and it passes the ten-point list in [docs/EASY-EVERY-DAY.md](docs/EASY-EVERY-DAY.md).
+11. **The General GUI principle** (the owner, 24 December 2026). Every new option gets the control that fits the kind of choice (a switch for on and off, buttons for two or three choices, a drop-down list for more, a slider or a field for a number or a time), goes into the right group of its menu (a rare option is an expert item), gets a place in Prefs with icons and in its menu's *More options…*, and works from Neo DOS and Neo BASIC. See [docs/ROADMAP-1.0.md](docs/ROADMAP-1.0.md) (introduction) and [docs/MENU-GROUPING.md](docs/MENU-GROUPING.md).
 
 ## Adding a user program
 

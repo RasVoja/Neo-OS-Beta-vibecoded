@@ -120,6 +120,7 @@ mod libapis;
 mod libstat;
 mod lockscreen;
 mod looks;
+mod menus;
 mod moderns;
 mod modes;
 mod morphos;
@@ -2270,6 +2271,7 @@ const COMMANDS: &[&str] = &[
     "restart",
     "state",
     "prefs",
+    "menu",
     "tester",
     "reboot",
     "alias",
@@ -4708,6 +4710,8 @@ fn set_var(arg: &str) {
     // The look switches of round 9 (steps 317, 318, 322, 377, 378) and the
     // Gramophone's skin (312, 328, 441).
     looks::apply_env(name, text);
+    // Steps 1375 to 1377: the menus' settings, for the desk.
+    menus::apply_env(name, text);
     // The ICE stipple on the desk (step 267): ICE STIPPLE ON or OFF.
     if name.eq_ignore_ascii_case("icestipple") {
         neo_rt::tell_desk(neo_rt::LOOK_FX, 2, text.trim().eq_ignore_ascii_case("on") as u64);
@@ -7003,6 +7007,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         effects(arg);
     } else if is("state") || is("stanje") {
         state::command(arg);
+    } else if is("menu") || is("meni") {
+        // Steps 1375 to 1377: the menus' groups and settings.
+        menus::command(arg);
     } else if is("prefs") || is("podesavanja") || is("podešavanja") {
         // Step 1217: with EXPERT ON, PREFS shows the advanced rows too.
         if arg.trim().is_empty() && steady::expert_on() {

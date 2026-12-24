@@ -605,19 +605,7 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
-## 4cv. Jedan prozor O programu (24. decembar 2026, runda 27)
-
-Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 2 minuta.
-
-| # | Probaj | Očekuj |
-| --- | --- | --- |
-| 1 | `OPROGRAMU neodos` (EN `ABOUT neodos`) | okvir: *Neo DOS · O programu*, red sa verzijom, na čemu je, licenca, autori i prevodioci, *Uputstvo*, dugme U redu (fotografija) |
-| 2 | `LANG SR`, pa `OPROGRAMU talas` | isti prozor na srpskom za Talas |
-| 3 | `OPROGRAMU nista` | *OPROGRAMU <program>; HELP PROGRAMS pokazuje koji postoje.* |
-
-Isto kao spisak: 1) OPROGRAMU neodos; 2) isto za Talas; 3) nepoznato ime.
-
-## 4cu. Spiskovi, lampice, boje, VERSION biblioteke (24. decembar 2026, runda 26)
+## 4cw. Spiskovi, lampice, boje, VERSION biblioteke (24. decembar 2026, runda 26)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
 
@@ -630,6 +618,41 @@ Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
 | 5 | `VERSION intuition.library`, pa `VER DOS` | *neo-ui.library 0.1.0 (i kao: intuition.library)*; VER DOS i dalje pokazuje Neo DOS 0.7 |
 
 Isto kao spisak: 1) složi spisak; 2) dodaj, pomeri, složi nadole; 3) boje ćilima; 4) lampica sa oblikom; 5) VERSION biblioteke.
+
+## 4cv. Jedan prozor O programu (24. decembar 2026, runda 27)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `OPROGRAMU neodos` (EN `ABOUT neodos`) | okvir: *Neo DOS · O programu*, red sa verzijom, na čemu je, licenca, autori i prevodioci, *Uputstvo*, dugme U redu (fotografija) |
+| 2 | `LANG SR`, pa `OPROGRAMU talas` | isti prozor na srpskom za Talas |
+| 3 | `OPROGRAMU nista` | *OPROGRAMU <program>; HELP PROGRAMS pokazuje koji postoje.* |
+
+Isto kao spisak: 1) OPROGRAMU neodos; 2) isto za Talas; 3) nepoznato ime.
+
+## 4cu. Meniji po grupama, Više opcija i Podešavanja sa ikonicama (24. decembar 2026, koraci 1375 do 1377)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Traka menija › **Neo** | gore O sistemu, Neo DOS, Podešavanja…; pa sedam grupa sa „›” (Računar do Alati); dole Ponovo pokreni Neo, Odjavi se…, Laku noć, Više opcija…; fotografija |
+| 2 | Neo › klik na **Diskovi** | podmeni se otvara u stranu (Diskovi i stikovi, Particije, …); klik na *Particije* pokreće `PART` u Neo DOS-u |
+| 3 | Traka menija › **Prikaz**, pa **Programi**, pa **Pomoć** | Prikaz: Izgled, Izaberi izgled…, Jezik i šest grupa; Programi: Gramofon, Pisanje i brojevi, Slike i znanje, Uređaji; Pomoć: četiri naslova sa stavkama ispod, bez podmenija |
+| 4 | Drži **desno dugme** na naslovu Neo, pređi preko *Mreža*, pa pusti na *Wi-Fi* | Amiga način: podmeni se otvori dok držiš, Wi-Fi se pokrene |
+| 5 | Neo › **Podešavanja…** (ili Neo start meni › Podešavanja) | prozor sa devet ikonica: Izgled, Zvuk, Mreža, Jezik i tastatura, Ekran i napajanje, Uređaji, Korisnik i profili, Privatnost, Meniji; fotografija |
+| 6 | Klik na **Izgled**, pa na *Efekti › Puno*, pa *Sat › Brojevi* | dugme postaje zeleno, efekti i sat se promene odmah; prozor ostaje napred |
+| 7 | **< Sve**, pa **Jezik i tastatura**, pa *Tastatura* (padajuća lista) › Srpska ćirilica | lista se otvori ispod, izbor se primeni; `GETENV kbd` u Neo DOS-u kaže srcyr |
+| 8 | Bilo koji meni › **Više opcija…** | Podešavanja › Meniji: Raspored, Stručne stavke, Imena komandi, Prečice, Podmeni se otvara, Omiljeno na vrhu (klizač), Grupe menija; desno kvačice za grupe |
+| 9 | Uključi **Stručne stavke**, pa otvori Neo › Diskovi | na dnu podmenija *Spas tabele particija* |
+| 10 | Klikni **Ravna lista**, pa otvori Neo | sve grupe sa naslovima u kolonama, bez podmenija; vrati na *Grupe* |
+| 11 | Skini kvačicu sa **Alati**, otvori Neo | grupa Alati je nestala; vrati kvačicu |
+| 12 | Tri puta Neo › Diskovi › Brzina diskova, pa otvori Neo | na vrhu naslov *Omiljeno* i *Brzina diskova* |
+| 13 | U Neo DOS-u `MENU`, pa `MENU SET NAMES ON`, pa otvori Neo › Diskovi | spisak podešavanja i 21 grupa; posle toga *Particije (PART)* sa imenom komande |
+| 14 | Restartuj Neo (Neo › Ponovo pokreni Neo) | podešavanja menija ostaju (čuva ih ENVARC:); brojač omiljenih kreće od nule |
+
+Isto kao lista: 1) meni Neo po grupama; 2) podmeni Diskovi; 3) Prikaz, Programi, Pomoć; 4) desno dugme po Amiga načinu; 5) Podešavanja sa ikonicama; 6) Efekti i Sat iz prozora; 7) padajuća lista Tastatura; 8) Više opcija…; 9) stručne stavke; 10) ravna lista; 11) sakrivena grupa; 12) Omiljeno na vrhu; 13) MENU i imena komandi; 14) posle restarta.
 
 ## 4ct. Objekti iz Neo BASIC-a, Tab, Alt+Tab (24. decembar 2026, runda 25)
 
@@ -944,7 +967,6 @@ Sa ISO-om posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Uk
 | 21 | `VOODOO` i `SLOGAN` | kocka od žica koja se vrti i red o prvim 3D karticama; slogan dana |
 
 Isto kao spisak: 1) RECEPT; 2) recept na Windows-u; 3) POLICA; 4) GPX; 5) ULICE; 6) VESTI; 7) GOVORI; 8) PROVERIMODUL; 9) QUILL LETTER; 10) QUILL MAIL; 11) TABLICA čita .xlsx; 12) TABLICA piše .xlsx; 13) PRAVOPIS IJEKAVSKI; 14) arhiva kao fascikla; 15) CUVAR; 16) čuvar sam; 17) POVERENJE; 18) GLYPH; 19) KONCERT; 20) LOOK FOR; 21) VOODOO i SLOGAN.
-
 
 ## 4ce. Animirani ugao, stanari, zvučni setovi, izgled Papir, vati u Meraču (24. decembar 2026, runda 10, koraci 600 do 611, 620 do 624, 577b, 578b, 579b)
 

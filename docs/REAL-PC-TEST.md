@@ -605,19 +605,7 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
-## 4cv. One About window (24 December 2026, round 27)
-
-For the ISO at 5 %. **Write down your BitLocker key before the test.** About 2 minutes.
-
-| # | Try | Expect |
-| --- | --- | --- |
-| 1 | `ABOUT neodos` (SR `OPROGRAMU neodos`) | a frame: *Neo DOS · About*, the version line, what it is based on, the licence, authors and translators, *Manual*, an OK button (photo) |
-| 2 | `LANG SR`, then `OPROGRAMU talas` | the same window in Serbian for Talas |
-| 3 | `ABOUT nothing` | *ABOUT <program>; HELP PROGRAMS lists them.* |
-
-Same as a list: 1) ABOUT neodos; 2) the same in Serbian; 3) an unknown name.
-
-## 4cu. Lists, lamps, colours, VERSION of a library (24 December 2026, round 26)
+## 4cw. Lists, lamps, colours, VERSION of a library (24 December 2026, round 26)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes.
 
@@ -630,6 +618,41 @@ For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 m
 | 5 | `VERSION intuition.library`, then `VER DOS` | *neo-ui.library 0.1.0 (also as: intuition.library)*; VER DOS still shows Neo DOS 0.7 |
 
 Same as a list: 1) sort a list; 2) add, move, sort down; 3) kilim colours; 4) a lamp with a shape; 5) VERSION of a library.
+
+## 4cv. One About window (24 December 2026, round 27)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `ABOUT neodos` (SR `OPROGRAMU neodos`) | a frame: *Neo DOS · About*, the version line, what it is based on, the licence, authors and translators, *Manual*, an OK button (photo) |
+| 2 | `LANG SR`, then `OPROGRAMU talas` | the same window in Serbian for Talas |
+| 3 | `ABOUT nothing` | *ABOUT <program>; HELP PROGRAMS lists them.* |
+
+Same as a list: 1) ABOUT neodos; 2) the same in Serbian; 3) an unknown name.
+
+## 4cu. Menus in groups, More options and Prefs with icons (24 December 2026, steps 1375 to 1377)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Menu bar › **Neo** | on top About, Neo DOS, Prefs…; then seven groups with "›" (Computer to Tools); at the bottom Restart Neo, Log off…, Shut down, More options…; photo |
+| 2 | Neo › click **Disks** | a submenu opens to the side (Disks and sticks, Partitions, …); a click on *Partitions* runs `PART` in Neo DOS |
+| 3 | Menu bar › **View**, then **Programs**, then **Help** | View: Look, Choose a look…, Language and six groups; Programs: Gramophone, Writing and numbers, Pictures and knowledge, Devices; Help: four headings with their items, no submenus |
+| 4 | Hold the **right button** on the Neo title, move over *Network*, let go on *Wi-Fi* | the Amiga way: the submenu opens while you hold, Wi-Fi runs |
+| 5 | Neo › **Prefs…** (or the Neo start menu › Prefs) | a window with nine icons: Look, Sound, Network, Language and keyboard, Screen and power, Devices, User and profiles, Privacy, Menus; photo |
+| 6 | Click **Look**, then *Effects › Full*, then *Clock › Flip* | the button turns green, the effects and the clock change at once; the window stays in front |
+| 7 | **< All**, then **Language and keyboard**, then *Keyboard* (drop-down list) › Serbian Cyrillic | the list opens below, the choice takes effect; `GETENV kbd` in Neo DOS says srcyr |
+| 8 | Any menu › **More options…** | Prefs › Menus: Layout, Expert items, Command names, Shortcuts, A submenu opens, Favourites on top (slider), Groups of the menu; ticks for the groups on the right |
+| 9 | Switch on **Expert items**, then open Neo › Disks | *Partition table rescue* at the bottom of the submenu |
+| 10 | Click **Flat list**, then open Neo | every group with its heading, in columns, no submenus; set *Groups* again |
+| 11 | Untick **Tools**, open Neo | the Tools group is gone; tick it again |
+| 12 | Three times Neo › Disks › Disk speed, then open Neo | the heading *Favourites* and *Disk speed* on top |
+| 13 | In Neo DOS `MENU`, then `MENU SET NAMES ON`, then open Neo › Disks | the settings and the 21 groups; after that *Partitions (PART)* with the command name |
+| 14 | Restart Neo (Neo › Restart Neo) | the menu settings stay (ENVARC: keeps them); the favourites count starts from zero |
+
+Same as a list: 1) the Neo menu in groups; 2) the Disks submenu; 3) View, Programs, Help; 4) the right button the Amiga way; 5) Prefs with icons; 6) Effects and Clock from the window; 7) the Keyboard drop-down list; 8) More options…; 9) expert items; 10) a flat list; 11) a hidden group; 12) Favourites on top; 13) MENU and command names; 14) after a restart.
 
 ## 4ct. Neo BASIC objects, Tab, Alt+Tab (24 December 2026, round 25)
 
@@ -944,7 +967,6 @@ With the ISO after S-173. **Write down your BitLocker key before the test.** Abo
 | 21 | `VOODOO` and `SLOGAN` | a spinning wire cube and a line about the first 3D cards; a slogan of the day |
 
 Same as a list: 1) RECIPE; 2) the recipe on Windows; 3) SHELF; 4) GPX; 5) STREETS; 6) NEWS; 7) SPEAK; 8) MODCHECK; 9) QUILL LETTER; 10) QUILL MAIL; 11) SHEET reads .xlsx; 12) SHEET writes .xlsx; 13) SPELL IJEKAVSKI; 14) archive as a folder; 15) SAVER; 16) the saver by itself; 17) TRUST; 18) GLYPH; 19) CONCERT; 20) LOOK FOR; 21) VOODOO and SLOGAN.
-
 
 ## 4ce. The animated corner, residents, sound sets, the Paper look, watts in the Meter (24 December 2026, round 10, steps 600 to 611, 620 to 624, 577b, 578b, 579b)
 
