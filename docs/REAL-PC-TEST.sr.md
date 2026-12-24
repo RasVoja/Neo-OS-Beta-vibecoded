@@ -605,6 +605,32 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cc. Devet novih izgleda, birač izgleda, tvoj pokazivač, veći ekran i tekst, red čitača, auto Vremeplovca, utisci o Pomoći, izvoz iz Pera (23. decembar 2026, koraci 304 do 309, 285, 316, 267, 370, 371, 155 do 158, 365, 369, 194, 195, 197)
+
+Prvo lista 4ca (O programu mora da pokaže ovaj build). Pokreni instalirani Neo osvežen novim fajlovima (INSTALL UPDATE, ili Neo meni › Osveži Neo sa fleša) i ubaci FAT32 ili exFAT stik. **Zapiši BitLocker ključ pre testa** (Windows pokrenut preko Neo menija može da ga traži). Traje oko 30 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Prikaz › *Izaberi izgled…* | dve kolone izgleda (17), svaki sa malom živom slikom stola i prozora u svojim bojama; slika |
+| 2 | Izaberi *Spectrum* (ili `SETENV SAVE look spectrum`) | cijan okvir oko stola, naslovi prozora sa četiri obojene pruge; Dijana kaže *Probaj CLASH* |
+| 3 | `CLASH` | nekoliko sekundi okvir pokazuje pruge učitavanja sa kasete i boje stola se sudaraju u kvadratima, pa se smiri |
+| 4 | Win+L više puta | posle Kontrasta idu Ambient, AmigaOS 4, Workbench (tkani sto), AROS, Zlatni ormar, GEOS (sto sa tačkicama, naslovi sa linijama), Spectrum, SymbOS, Sivi Office 2000, pa nazad Neo Silver; Dijana imenuje svaki |
+| 5 | ICE izgled, pa `ICE STIPPLE ON` | sto dobija QL šaru tačkica; pokazivač je zelen sa tamnom ivicom; `ICE STIPPLE OFF` skida tačkice |
+| 6 | `POINTER THEME OFF`, pa `POINTER THEME ON` | OFF: bela strelica u svakom izgledu; ON: pokazivač opet u bojama izgleda (zlatan u Zlatnom ormaru, narandžast u Workbench-u) |
+| 7 | Prikaz › *Uređivač pokazivača* | mreža 12 x 19 polja i pokazivač u 1x, 2x, 3x; klik menja polje: prazno, ivica, telo; *Sačuvaj* i novi pokazivač se kreće po stolu; slika |
+| 8 | Restartuj Neo, pa `POINTER SHOW`, pa `POINTER RESET` | tvoj pokazivač je tu posle starta; SHOW ispisuje mrežu i red POINTER SAVE; RESET vraća nacrtanu strelicu |
+| 9 | `ACCESS SCALE 150`, pa `ACCESS SCALE 300`, pa `ACCESS SCALE 100` | na 150 sve (prozori, tekst, Traka, Dijana) je za pola veće; 300 se svodi na koliko ekran dozvoljava (180 % na 1920 x 1080) i Dijana to kaže; 100 nazad na normalno |
+| 10 | `ACCESS READER ON`, pomeri pokazivač preko Trake, prozora, sata, Dijane | red na dnu kaže šta je ispod pokazivača (*Traka: Neo DOS*, *Sat*, ...); `ACCESS READER OFF` ga sklanja |
+| 11 | `ACCESS TEXT 2`, pa `ACCESS TEXT 1` | slova u Neo DOS-u duplo veća (manje kolona), pa opet normalna |
+| 12 | `ACCESS LARGE ON`, pa `ACCESS LARGE OFF` | ON: razmera, tekst i pokazivač krupni odjednom; OFF: vraćaju se ranija podešavanja |
+| 13 | `BACKUP DH0:` (sa stikom: `BACKUP DH0: TO USB0:`) | dok piše, mali auto prolazi dnom ekrana; sa Prikaz › Efekti › Isključeno i dalje se vidi, ali mirno |
+| 14 | Pomoć › *Pomoć za ceo sistem*, otvori temu, klikni *Nije pomoglo · Did not help* | Dijana se zahvaljuje; `HELP FEEDBACK` pokazuje tu temu sa datumom; `HELP REVIEW` ispisuje spisak pregleda |
+| 15 | `PERO NEW usb0:probni.md`, pa `PERO VIEW usb0:probni.md` | novi Markdown fajl sa naslovom, podebljanim tekstom i listom; VIEW ga pokazuje uređenog, bez oznaka |
+| 16 | `PERO EXPORT usb0:probni.md PDF`, `… EPUB`, `… HTML` | tri fajla na stiku; na Windows-u PDF se otvara u pregledaču (A4, broj strane), HTML u pregledaču, EPUB u bilo kom programu za e-knjige (i na telefonu); slika |
+| 17 | `PERO MODE usb0:probni.md HTML` | novi probni.html pored njega; .md ostaje |
+
+Isto kao spisak: 1) birač u dve kolone; 2) Spectrum; 3) CLASH; 4) Win+L kroz nove izglede; 5) ICE tačkice i zeleni pokazivač; 6) POINTER THEME; 7) uređivač pokazivača; 8) tvoj pokazivač posle restarta; 9) ACCESS SCALE; 10) red čitača; 11) ACCESS TEXT; 12) ACCESS LARGE; 13) auto tokom BACKUP-a; 14) Nije pomoglo; 15) PERO NEW i VIEW; 16) PDF, EPUB, HTML; 17) PERO MODE
+
 ## 4ca. Popravke iz testa S-172 (23. decembar 2026)
 
 **Prvo proveri koji Neo je na disku.** Na slikama iz testa O sistemu kaže *test build 2026-12-17, d182127*: to je build pre S-172, pa USB zvuk (korak 689) i Dijanina dobrodošlica (korak 899) još nisu stigli na tvoj disk, a lista 4bz još nije probana. Osveži Neo novim fajlovima (`INSTALL UPDATE` ili Neo meni › *Osveži Neo sa fleša*), pa ova lista. **Zapiši BitLocker ključ za oporavak pre testa.** Traje oko 10 minuta.

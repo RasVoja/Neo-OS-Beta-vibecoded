@@ -391,6 +391,24 @@ Kodirano 3. decembra 2026 (koraci 382 do 384): tri pozadine, Roots ikone u Neo m
 
 Šaljiv narodski izgled u kome je sve na srpskoj ćirilici: Čika Bre u gunju i šajkači na Traci, prase koje se okreće na ražnju kao traka napretka (ili jagnje, ili gibanica i proja), Dijana u jeleku i opancima, tri pozadine (Šumadija, Ručak u dvorištu, Vašar) i šaljivi rečnik `РЕЧНИК`. Nikad podrazumevan; jedan klik vraća vaš jezik. Čeka korak 374 (srpski ćirilični font). Ceo plan: [SRBIJA-THEME.sr.md](SRBIJA-THEME.sr.md). Inspired by: Srbovanje i Vukajlija (samo ideje), Vukov *Srpski rječnik* (1818). Koraci kodiranja 590 do 597, oko 4 čovek-meseca.
 
+## Devet novih izgleda i tvoj pokazivač (23. decembar 2026, koraci 304 do 309, 285, 316, 267, 370, 371)
+
+| Izgled | Reč za SETENV | Šta vidiš | Inspirisano |
+| --- | --- | --- | --- |
+| Ambient | ambient | MorphOS sivo-plavo, meki naslovi | MorphOS Ambient (2004) |
+| AmigaOS 4 | os4 | plavi naslovi sa prelivom | AmigaOS 4.1 (2008) |
+| Workbench | workbench | sivo-plavo i narandžasto, tkani sto, četvrtasti prozori | AmigaOS 3.1 (1994) |
+| AROS | aros | AROS sivo i plavo | AROS Wanderer (2000-te) |
+| Zlatni ormar | gold | crno i zlatno | Neo Geo MVS ormari (1990) |
+| GEOS | geos | sto sa tačkicama, naslovi sa linijama, crno-belo | GEOS (Berkeley Softworks, 1986) |
+| Spectrum | spectrum | cijan okvir, četiri pruge na naslovima, `CLASH` | ZX Spectrum i Spectrum 128 (1982, 1986) |
+| SymbOS | symbos | plavi naslovi kao Windows, na CPC-u | SymbOS (Amstrad CPC, 2006) |
+| Sivi Office 2000 | office2000 | sivo sa plavim naslovima u prelivu | Windows 2000 (2000) |
+
+- Lako na vrhu: Prikaz › *Izaberi izgled…* pokazuje svih 17 izgleda u dve kolone, svaki sa malom živom slikom; Win+L ide kroz njih.
+- Snaga ispod: `SETENV SAVE look <reč>`, `LOOKMENU <n>`, `CLASH`, `ICE STIPPLE ON|OFF`, `POINTER THEME ON|OFF`, `POINTER SHOW|SET|SAVE|RESET`.
+- Pokazivač nosi boje svakog izgleda (korak 370), a možeš ga nacrtati sam u Prikaz › *Uređivač pokazivača* (korak 371, Inspirisano: Workbench uređivač pokazivača, Amiga, 1985).
+
 ## Demo i video
 
 **Demo sada:** [neo-teme.html](html/sr/demo/neo-teme.html) pokazuje oba izgleda jedan pored drugog: ICE sto sa prozorom Neo BASIC-a (prekidač ICE 4, ICE 8 i ICE visoke boje; Uspavaj i Esc rade) i SymbOS sto sa menijem Start, trakom zadataka i pločicom koja sa stolom razgovara porukama. Nacrtan je u pregledaču kao Neo-ov sopstveni crtež, ne QL ili SymbOS crtež. Video se pravi kad se kodira korak 267.

@@ -103,6 +103,17 @@ struct Palette {
     title_ink: u32,
     /// Raised 3D edges inside the border (Grey Office).
     bevel: bool,
+    /// The title bar runs from `title` to this colour, left to right
+    /// (Ambient, AmigaOS 4, Grey Office 2000; step 304, 316).
+    title2: Option<u32>,
+    /// The desk: 0 a gradient, 1 a one-pixel stipple of the two wall
+    /// colours (GEOS, step 307), 2 the Spectrum's paper with its border
+    /// (step 308), 3 a quiet Workbench pattern (step 305).
+    wall_pattern: u8,
+    /// Square corners even without a bevel (GEOS, Spectrum).
+    square: bool,
+    /// The GEOS title bar: thin black lines on both sides of the name.
+    title_lines: bool,
 }
 const SILVER: Palette = Palette {
     wall_top: neo_look::LOOKS[0].colours.wall_top,
@@ -120,6 +131,10 @@ const SILVER: Palette = Palette {
     title: 0xECECEA,
     title_ink: 0x1B2125,
     bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
 };
 /// ICE Look, ICE 4 palette: black, red, green and white, as the Sinclair
 /// QL's MODE 4. Paper is black on the desk and white in windows, ink is
@@ -142,6 +157,10 @@ const ICE: Palette = Palette {
     title: 0x00B000,
     title_ink: 0x000000,
     bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
 };
 /// Roots look (step 382, docs/RASTA-THEME.md): sand windows, palm-wood
 /// lines, vinyl-black desk, gold Bar; red, gold and green only as three
@@ -164,6 +183,10 @@ const ROOTS: Palette = Palette {
     title: 0xF4E9D2,
     title_ink: 0x141414,
     bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
 };
 /// Grey Office (step 145, a small preview of step 316, docs/THEMES.md
 /// N1 and N2): a silver-grey face with raised 3D edges, square corners,
@@ -186,6 +209,10 @@ const GREY_OFFICE: Palette = Palette {
     title: 0x000080,
     title_ink: 0xFFFFFF,
     bevel: true,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
 };
 /// Clear Grey (step 145, a small preview of step 319, docs/THEMES.md E1):
 /// light grey faces, a green-grey selection, a calm green desk, compact.
@@ -206,6 +233,10 @@ const CLEAR_GREY: Palette = Palette {
     title: 0xD6D4D0,
     title_ink: 0x2E3436,
     bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
 };
 /// ICE 8 (step 149, Q2): the Sinclair QL's MODE 8 colours, black, blue,
 /// red, magenta, green, cyan, yellow and white: a blue desk, cyan strips,
@@ -227,6 +258,10 @@ const ICE8: Palette = Palette {
     title: 0x00C8C8,
     title_ink: 0x000000,
     bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
 };
 /// *Ја волим Србију* (steps 590 and 591, docs/SRBIJA-THEME.md): cream
 /// linen windows, walnut title bars with cream words, a red and white
@@ -250,6 +285,10 @@ const SRBIJA: Palette = Palette {
     title: 0x6B4226,
     title_ink: 0xFFF8E8,
     bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
 };
 /// The look's number (step 590).
 const SRBIJA_LOOK: u64 = 6;
@@ -275,16 +314,243 @@ const CONTRAST: Palette = Palette {
     title: 0x000000,
     title_ink: 0xFFFFFF,
     bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
 };
 /// Its number (step 150).
 const CONTRAST_LOOK: u64 = 7;
+
+/// Ambient (step 304, docs/THEMES.md): MorphOS's blue desk, light
+/// windows with soft corners and a blue title bar that fades from left to
+/// right. Inspired by: Ambient (MorphOS desktop, from 2004).
+const AMBIENT: Palette = Palette {
+    wall_top: neo_look::LOOKS[8].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[8].colours.wall_bottom,
+    window: neo_look::LOOKS[8].colours.window,
+    page: neo_look::LOOKS[8].colours.page,
+    ink: neo_look::LOOKS[8].colours.ink,
+    muted: neo_look::LOOKS[8].colours.muted,
+    line: neo_look::LOOKS[8].colours.line,
+    accent: neo_look::LOOKS[8].colours.accent,
+    amber: 0xC0392B,
+    tile: 0xF4F6FA,
+    bar: 0xD8DFEA,
+    border: 1,
+    title: 0x6E95D0,
+    title_ink: 0xFFFFFF,
+    bevel: false,
+    title2: Some(0x3A5F9E),
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+};
+/// AmigaOS 4 (step 304): a dark night-blue desk, silver Reaction windows,
+/// a steel title bar with a gradient. Inspired by: AmigaOS 4.1 (Hyperion
+/// Entertainment, 2008) and its Reaction gadgets.
+const OS4: Palette = Palette {
+    wall_top: neo_look::LOOKS[9].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[9].colours.wall_bottom,
+    window: neo_look::LOOKS[9].colours.window,
+    page: neo_look::LOOKS[9].colours.page,
+    ink: neo_look::LOOKS[9].colours.ink,
+    muted: neo_look::LOOKS[9].colours.muted,
+    line: neo_look::LOOKS[9].colours.line,
+    accent: neo_look::LOOKS[9].colours.accent,
+    amber: 0xE08A1E,
+    tile: 0xE8EAEE,
+    bar: 0xC5CAD2,
+    border: 1,
+    title: 0x5C7BA6,
+    title_ink: 0xFFFFFF,
+    bevel: false,
+    title2: Some(0x2C4466),
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+};
+/// Workbench (step 305): the four colours of Workbench 3.1, grey, black,
+/// white and blue, raised edges, square windows, the blue title bar of the
+/// window in front, a quiet pattern on the desk. Inspired by: AmigaOS 3.1
+/// Workbench (Commodore, 1994).
+const WORKBENCH: Palette = Palette {
+    wall_top: neo_look::LOOKS[10].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[10].colours.wall_bottom,
+    window: neo_look::LOOKS[10].colours.window,
+    page: neo_look::LOOKS[10].colours.page,
+    ink: neo_look::LOOKS[10].colours.ink,
+    muted: neo_look::LOOKS[10].colours.muted,
+    line: neo_look::LOOKS[10].colours.line,
+    accent: neo_look::LOOKS[10].colours.accent,
+    amber: 0xFF8800,
+    tile: 0xBBBBBB,
+    bar: 0xAAAAAA,
+    border: 1,
+    title: 0x6688BB,
+    title_ink: 0x000000,
+    bevel: true,
+    title2: None,
+    wall_pattern: 3,
+    square: true,
+    title_lines: false,
+};
+/// AROS, the Workbench variant (step 305): Zune's light grey windows on a
+/// blue desk, a soft blue title. Inspired by: AROS Research Operating
+/// System and its Zune toolkit (from 1995; Icaros Desktop, 2007).
+const AROS: Palette = Palette {
+    wall_top: neo_look::LOOKS[11].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[11].colours.wall_bottom,
+    window: neo_look::LOOKS[11].colours.window,
+    page: neo_look::LOOKS[11].colours.page,
+    ink: neo_look::LOOKS[11].colours.ink,
+    muted: neo_look::LOOKS[11].colours.muted,
+    line: neo_look::LOOKS[11].colours.line,
+    accent: neo_look::LOOKS[11].colours.accent,
+    amber: 0xD06000,
+    tile: 0xE4E4E4,
+    bar: 0xC8C8C8,
+    border: 1,
+    title: 0x5A7AB0,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: Some(0x3A5588),
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+};
+/// Gold Cabinet (step 306): black and gold, gold words on dark pages, as
+/// the arcade cabinet's marquee. Inspired by: the Neo Geo MVS cabinet and
+/// AES console (SNK, 1990).
+const GOLD: Palette = Palette {
+    wall_top: neo_look::LOOKS[12].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[12].colours.wall_bottom,
+    window: neo_look::LOOKS[12].colours.window,
+    page: neo_look::LOOKS[12].colours.page,
+    ink: neo_look::LOOKS[12].colours.ink,
+    muted: neo_look::LOOKS[12].colours.muted,
+    line: neo_look::LOOKS[12].colours.line,
+    accent: neo_look::LOOKS[12].colours.accent,
+    amber: 0xFF9F1C,
+    tile: 0x26221A,
+    bar: 0x14110A,
+    border: 2,
+    title: 0x000000,
+    title_ink: 0xFFD34D,
+    bevel: false,
+    title2: Some(0x3A2C08),
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+};
+/// GEOS (step 307): black on white, a stippled blue desk as the C64's,
+/// square windows, the title between thin black lines. Light to draw: no
+/// gradients, no shadows. Inspired by: GEOS (Berkeley Softworks,
+/// Commodore 64, 1986).
+const GEOS: Palette = Palette {
+    wall_top: neo_look::LOOKS[13].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[13].colours.wall_bottom,
+    window: neo_look::LOOKS[13].colours.window,
+    page: neo_look::LOOKS[13].colours.page,
+    ink: neo_look::LOOKS[13].colours.ink,
+    muted: neo_look::LOOKS[13].colours.muted,
+    line: neo_look::LOOKS[13].colours.line,
+    accent: neo_look::LOOKS[13].colours.accent,
+    amber: 0x000000,
+    tile: 0xFFFFFF,
+    bar: 0xFFFFFF,
+    border: 1,
+    title: 0xFFFFFF,
+    title_ink: 0x000000,
+    bevel: false,
+    title2: None,
+    wall_pattern: 1,
+    square: true,
+    title_lines: true,
+};
+/// Spectrum (step 308): the ZX Spectrum's grey paper inside a cyan border,
+/// black ink, a black title bar with the 128's four stripes. Inspired by:
+/// ZX Spectrum 128 (Sinclair Research, 1986).
+const SPECTRUM: Palette = Palette {
+    wall_top: neo_look::LOOKS[14].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[14].colours.wall_bottom,
+    window: neo_look::LOOKS[14].colours.window,
+    page: neo_look::LOOKS[14].colours.page,
+    ink: neo_look::LOOKS[14].colours.ink,
+    muted: neo_look::LOOKS[14].colours.muted,
+    line: neo_look::LOOKS[14].colours.line,
+    accent: neo_look::LOOKS[14].colours.accent,
+    amber: 0xD70000,
+    tile: 0xFFFFFF,
+    bar: 0xD7D7D7,
+    border: 1,
+    title: 0x000000,
+    title_ink: 0xFFFFFF,
+    bevel: false,
+    title2: None,
+    wall_pattern: 2,
+    square: true,
+    title_lines: false,
+};
+/// SymbOS (step 285): an 8-bit take on the Windows 95 desk, grey raised
+/// windows with a bright blue title on the CPC's dark blue. Inspired by:
+/// SymbOS (Jörn Mika "Prodatron", Amstrad CPC, 2006).
+const SYMBOS: Palette = Palette {
+    wall_top: neo_look::LOOKS[15].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[15].colours.wall_bottom,
+    window: neo_look::LOOKS[15].colours.window,
+    page: neo_look::LOOKS[15].colours.page,
+    ink: neo_look::LOOKS[15].colours.ink,
+    muted: neo_look::LOOKS[15].colours.muted,
+    line: neo_look::LOOKS[15].colours.line,
+    accent: neo_look::LOOKS[15].colours.accent,
+    amber: 0xFF8000,
+    tile: 0xC0C0C0,
+    bar: 0xC0C0C0,
+    border: 1,
+    title: 0x0000FF,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: None,
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+};
+/// Grey Office 2000 (step 316): the 2000 face of Grey Office, a warmer
+/// grey, the title fading from navy to light blue, the blue desk.
+/// Inspired by: Windows 2000 (Microsoft, 2000).
+const OFFICE2000: Palette = Palette {
+    wall_top: neo_look::LOOKS[16].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[16].colours.wall_bottom,
+    window: neo_look::LOOKS[16].colours.window,
+    page: neo_look::LOOKS[16].colours.page,
+    ink: neo_look::LOOKS[16].colours.ink,
+    muted: neo_look::LOOKS[16].colours.muted,
+    line: neo_look::LOOKS[16].colours.line,
+    accent: neo_look::LOOKS[16].colours.accent,
+    amber: 0x000000,
+    tile: 0xD4D0C8,
+    bar: 0xD4D0C8,
+    border: 1,
+    title: 0x0A246A,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: Some(0xA6CAF0),
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+};
 /// The Roots stripes, top to bottom.
 const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
 /// 0 Neo Silver, 1 ICE Look (ICE 4), 2 Roots, 3 ICE 8, 4 Grey Office,
-/// 5 Clear Grey, 6 Ја волим Србију, 7 high contrast.
+/// 5 Clear Grey, 6 Ја волим Србију, 7 high contrast; 8 Ambient, 9 AmigaOS
+/// 4, 10 Workbench, 11 AROS, 12 Gold Cabinet, 13 GEOS, 14 Spectrum, 15
+/// SymbOS, 16 Grey Office 2000 (23 December 2026).
 static LOOK: AtomicU64 = AtomicU64::new(0);
 /// How many looks Win+L goes through.
-const LOOKS: u64 = 8;
+const LOOKS: u64 = 17;
+/// The Spectrum look's number (step 308).
+const SPECTRUM_LOOK: u64 = 14;
 /// The look of a theme file (step 224): its colours come from Neo DOS's
 /// `THEME LOAD` in THEME_COLOUR messages, and THEME_APPLY puts it in use.
 /// (It was 7 until high contrast took that number, step 150.)
@@ -316,8 +582,22 @@ fn set_custom_colour(k: u64, v: u32) {
     *field = v & 0xFF_FFFF;
 }
 fn pal() -> &'static Palette {
-    match LOOK.load(Ordering::Relaxed) {
+    palette_of(LOOK.load(Ordering::Relaxed))
+}
+/// The colours of any look, also one not on now (the chooser's live
+/// preview, step 309).
+fn palette_of(look: u64) -> &'static Palette {
+    match look {
         CUSTOM_LOOK => custom(),
+        8 => &AMBIENT,
+        9 => &OS4,
+        10 => &WORKBENCH,
+        11 => &AROS,
+        12 => &GOLD,
+        13 => &GEOS,
+        SPECTRUM_LOOK => &SPECTRUM,
+        15 => &SYMBOS,
+        16 => &OFFICE2000,
         1 => &ICE,
         2 => &ROOTS,
         3 => &ICE8,
@@ -337,7 +617,7 @@ fn ice() -> bool {
 /// The looks whose windows stay square (E14): ICE, as the QL, and Grey
 /// Office, as NT 4.0.
 fn square_look() -> bool {
-    ice() || pal().bevel
+    ice() || pal().bevel || pal().square
 }
 
 /// Roots: three thin stripes (red, gold, green) `w` wide from `(x, y)`.
@@ -371,6 +651,65 @@ type Screen = neo_gfx::Canvas;
 /// Inspired by: the Amiga Workbench pointer and its editor (1985).
 const POINTER_BODY: u32 = 0xFFFFFF;
 const POINTER_EDGE: u32 = 0x000000;
+/// The pointer wears the look's colours (step 370), unless `POINTER THEME
+/// OFF` keeps the white arrow everywhere.
+static POINTER_THEMED: AtomicBool = AtomicBool::new(true);
+/// The pointer's (body, edge) in the look now on. Each pair keeps a light
+/// and a dark side, so the arrow shows on any desk and any page.
+fn pointer_colours() -> (u32, u32) {
+    if !POINTER_THEMED.load(Ordering::Relaxed) {
+        return (POINTER_BODY, POINTER_EDGE);
+    }
+    match LOOK.load(Ordering::Relaxed) {
+        // ICE: the strip's green, as the QL pointer's ink and paper (Q9).
+        1 => (0x00D000, 0x000000),
+        3 => (0x00E0E0, 0x000000),
+        2 | 12 => (0xF2D24A, 0x000000),
+        SRBIJA_LOOK => (0xFFFFFF, 0xB22222),
+        // Workbench and AROS: the orange arrow of the Amiga.
+        10 | 11 => (0xFF8800, 0x000000),
+        // GEOS: black with a white edge, as on the C64.
+        13 => (0x000000, 0xFFFFFF),
+        8 | 9 => (0xFFFFFF, 0x1E3459),
+        _ => (POINTER_BODY, POINTER_EDGE),
+    }
+}
+/// Your own pointer (step 371): 19 rows of 12 cells (`.` clear, `#` edge,
+/// `o` body), drawn instead of the arrow when CUSTOM_ARROW_ON.
+static mut CUSTOM_ARROW: [[u8; 12]; 19] = [[b' '; 12]; 19];
+static CUSTOM_ARROW_ON: AtomicBool = AtomicBool::new(false);
+fn custom_arrow() -> &'static mut [[u8; 12]; 19] {
+    // Only the display service's one thread uses it.
+    unsafe { &mut *core::ptr::addr_of_mut!(CUSTOM_ARROW) }
+}
+/// The pointer now as the editor's Save types it for Neo DOS: four
+/// letters a row, two bits a cell (POINTER SAVE, step 371).
+fn pointer_code(out: &mut [u8; 76]) {
+    const B64: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    for r in 0..19 {
+        let v = (0..12).fold(0u64, |a, c| {
+            a | match arrow_cell(false, r, c) {
+                b'#' => 1,
+                b'o' => 2,
+                _ => 0,
+            } << (2 * c)
+        });
+        for k in 0..4 {
+            out[4 * r + k] = B64[((v >> (6 * k)) & 63) as usize];
+        }
+    }
+}
+/// The arrow's cell (`#`, `o` or blank) at `row`, `col`: the size arrow,
+/// your own pointer, or the drawn arrow.
+fn arrow_cell(size_shape: bool, row: usize, col: usize) -> u8 {
+    if size_shape {
+        SIZE_ARROW[row][col]
+    } else if CUSTOM_ARROW_ON.load(Ordering::Relaxed) {
+        custom_arrow()[row][col]
+    } else {
+        ARROW[row][col]
+    }
+}
 /// The arrow: `#` the black edge, `o` white, blank shows what is under it.
 const ARROW: [&[u8; 12]; 19] = [
     b"#           ",
@@ -422,6 +761,10 @@ const ARROW_W: i32 = 12;
 const ARROW_H: i32 = 19;
 /// The pointer 1, 2 or 3 times its size (step 153, `ACCESS POINTER`).
 static POINTER_SCALE: core::sync::atomic::AtomicI32 = core::sync::atomic::AtomicI32::new(1);
+/// The interface scale in percent (step 155, `ACCESS SCALE`), as the
+/// compositor uses it; pointer positions from the kernel are in screen
+/// pixels and are turned into desk pixels with it.
+static SCALE: core::sync::atomic::AtomicI32 = core::sync::atomic::AtomicI32::new(100);
 /// A thick frame around the window in focus (step 151, `ACCESS FOCUS`).
 static FOCUS_RING: AtomicBool = AtomicBool::new(false);
 fn arrow_scale() -> i32 {
@@ -448,6 +791,13 @@ struct Compositor {
     size_shape: bool,
     /// Pixels copied to the screen, for the log and tests.
     copied: u64,
+    /// The whole framebuffer and the screen mode (width, height), for the
+    /// scale of step 155.
+    fb: *mut u32,
+    mode: (i32, i32),
+    /// The interface scale in percent (step 155): 100 copies pixel for
+    /// pixel; more draws each desk pixel larger.
+    scale: i32,
 }
 
 /// Rows are copied whole where the framebuffer takes wide writes
@@ -462,6 +812,9 @@ impl Compositor {
         let (x0, y0, x1, y1) = (x.max(0), y.max(0), (x + w).min(desk_w()), (y + h).min(desk_h()));
         if x1 <= x0 || y1 <= y0 {
             return;
+        }
+        if self.scale != 100 {
+            return self.present_scaled((x0, y0, x1, y1));
         }
         let k = arrow_scale();
         let arrow_rows = self.arrow.map_or(0..0, |(_, ay)| ay..ay + ARROW_H * k);
@@ -488,10 +841,10 @@ impl Compositor {
                 if let Some((ax, ay)) = self.arrow {
                     let (dx, dy) = (xx - ax, yy - ay);
                     if (0..ARROW_W * k).contains(&dx) && (0..ARROW_H * k).contains(&dy) {
-                        let shape = if self.size_shape { &SIZE_ARROW } else { &ARROW };
-                        match shape[(dy / k) as usize][(dx / k) as usize] {
-                            b'#' => c = POINTER_EDGE,
-                            b'o' => c = POINTER_BODY,
+                        let (body, edge) = pointer_colours();
+                        match arrow_cell(self.size_shape, (dy / k) as usize, (dx / k) as usize) {
+                            b'#' => c = edge,
+                            b'o' => c = body,
                             _ => {}
                         }
                     }
@@ -507,6 +860,77 @@ impl Compositor {
             core::arch::asm!("sfence", options(nostack, preserves_flags))
         };
         self.copied += ((x1 - x0) * (y1 - y0)) as u64;
+    }
+
+    /// `present` at a scale other than 100 % (step 155): every screen
+    /// pixel takes the desk pixel under it (nearest, no blur, so text and
+    /// the pixel looks stay sharp), the arrow drawn the same way.
+    fn present_scaled(&mut self, (x0, y0, x1, y1): (i32, i32, i32, i32)) {
+        let k = arrow_scale();
+        let sc = self.scale;
+        let (sw, sh) = (desk_w() * sc / 100, desk_h() * sc / 100);
+        let (sx0, sy0) = (x0 * sc / 100, y0 * sc / 100);
+        let (sx1, sy1) = (((x1 * sc + 99) / 100).min(sw), ((y1 * sc + 99) / 100).min(sh));
+        let (body, edge) = pointer_colours();
+        for oy in sy0..sy1 {
+            let yy = (oy * 100 / sc).min(desk_h() - 1);
+            let row = (yy * desk_w()) as usize;
+            let out = (oy * self.pitch) as isize;
+            for ox in sx0..sx1 {
+                let xx = (ox * 100 / sc).min(desk_w() - 1);
+                // The back buffer holds desk_w() x desk_h() pixels; xx, yy are inside.
+                let mut c = unsafe { self.back.add(row + xx as usize).read() };
+                if let Some((ax, ay)) = self.arrow {
+                    let (dx, dy) = (xx - ax, yy - ay);
+                    if (0..ARROW_W * k).contains(&dx) && (0..ARROW_H * k).contains(&dy) {
+                        match arrow_cell(self.size_shape, (dy / k) as usize, (dx / k) as usize) {
+                            b'#' => c = edge,
+                            b'o' => c = body,
+                            _ => {}
+                        }
+                    }
+                }
+                // The scaled desk fits the screen (set_scale); one aligned write.
+                unsafe { self.front.offset(out + ox as isize).write_volatile(c) };
+            }
+        }
+        #[cfg(target_arch = "x86_64")]
+        unsafe {
+            core::arch::asm!("sfence", options(nostack, preserves_flags))
+        };
+        self.copied += ((sx1 - sx0) * (sy1 - sy0)).max(0) as u64;
+    }
+
+    /// The biggest scale this screen allows: the desk never gets smaller
+    /// than its own 800 x 600.
+    fn max_scale(&self) -> i32 {
+        (self.mode.0 * 100 / 800).min(self.mode.1 * 100 / 600).clamp(100, 300)
+    }
+
+    /// Puts the interface at `pct` percent (step 155): the desk gets
+    /// smaller by as much, and each of its pixels is drawn larger, so
+    /// everything (windows, text, the Bar, Dijana) grows together. The
+    /// largest the screen allows is used when `pct` is too big. Returns
+    /// the scale now.
+    fn set_scale(&mut self, pct: i32) -> i32 {
+        let pct = pct.clamp(100, self.max_scale());
+        let (mw, mh) = self.mode;
+        let (dw, dh) = ((mw * 100 / pct).clamp(800, MAX_DESK_W), (mh * 100 / pct).clamp(600, MAX_DESK_H));
+        DESK_W.store(dw, Ordering::Relaxed);
+        DESK_H.store(dh, Ordering::Relaxed);
+        // The rest of the screen black, the desk in the middle.
+        for y in 0..mh {
+            for x in 0..mw {
+                // Inside the mapped framebuffer (mode width and height).
+                unsafe { self.fb.offset((y * self.pitch + x) as isize).write_volatile(0) };
+            }
+        }
+        let (ox, oy) = (((mw - dw * pct / 100) / 2).max(0), ((mh - dh * pct / 100) / 2).max(0));
+        // Inside the framebuffer: the scaled desk fits from (ox, oy).
+        self.front = unsafe { self.fb.offset((oy * self.pitch + ox) as isize) };
+        self.scale = pct;
+        SCALE.store(pct, Ordering::Relaxed);
+        pct
     }
 
     /// Moves the arrow: the old place gets the desk back, the new one the
@@ -892,6 +1316,140 @@ fn union(a: Rect, b: Rect) -> Rect {
 /// tile, the windows (first to last), a window sliding to or from the Bar,
 /// then the Bar and Dijana, which stay on top; over all of it a program's
 /// screen, from where it has been pulled down to (step 128).
+/// The Time Traveller's picture (step 365): set by TIMETRIP_SHOW, drawn
+/// by `timetrip_show` while its time runs.
+static TIMETRIP_KIND: AtomicU64 = AtomicU64::new(0);
+static TIMETRIP_FROM: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(0);
+/// How long the picture runs: two and a half seconds.
+const TIMETRIP_TICKS: u32 = 250;
+fn timetrip_at() -> Rect {
+    (0, desk_top() + 70, desk_w(), 64)
+}
+/// Where in its run the picture is, 0 to 1000, while it runs.
+fn timetrip_phase() -> Option<i32> {
+    if TIMETRIP_KIND.load(Ordering::Relaxed) == 0 {
+        return None;
+    }
+    let t = ticks().wrapping_sub(TIMETRIP_FROM.load(Ordering::Relaxed));
+    (t < TIMETRIP_TICKS).then(|| (t * 1000 / TIMETRIP_TICKS) as i32)
+}
+/// The Time Traveller's picture (step 365, docs/BACKUP.md): on a backup
+/// the drawn car drives forward from left to right; on a restore the
+/// Victorian machine travels back from right to left, its brass wheel
+/// turning. A strip across the desk, two and a half seconds, then gone;
+/// with *Reduced motion* the picture stands still in the middle.
+/// Inspired by: the time machine of H. G. Wells (1895) and its film
+/// (George Pal, 1960), and the car-shaped time machine of the cinema
+/// (1985); drawn our own way.
+fn timetrip_show(s: &Screen) {
+    let Some(phase) = timetrip_phase() else { return };
+    let kind = TIMETRIP_KIND.load(Ordering::Relaxed);
+    let (x0, y0, w, h) = timetrip_at();
+    s.rect(x0, y0, w, h, mix(pal().page, pal().wall_bottom, 1, 6));
+    s.rect(x0, y0, w, 1, pal().line);
+    s.rect(x0, y0 + h - 1, w, 1, pal().line);
+    let still = effects::reduced_bit() != 0;
+    let travel = if still { 500 } else { phase };
+    let (sr, en) = if kind == 1 {
+        ("Vremeplov: kopija ide napred", "Time Traveller: the backup drives forward")
+    } else {
+        ("Vremeplov: vraćanje putuje nazad", "Time Traveller: the restore travels back")
+    };
+    lang::draw(s, x0 + 12, y0 + 6, (sr, en), pal().ink, pal().muted);
+    let road = y0 + h - 10;
+    s.rect(x0, road, w, 2, pal().muted);
+    if kind == 1 {
+        // The car: a low body, a cabin, two wheels, a headlight, speed lines.
+        let cx = x0 - 90 + (w + 180) * travel / 1000;
+        let body = 0xB22222;
+        s.rect(cx, road - 22, 80, 14, body);
+        s.rect(cx + 18, road - 34, 38, 13, body);
+        s.rect(cx + 24, road - 31, 12, 8, 0xCFE8EA);
+        s.rect(cx + 40, road - 31, 12, 8, 0xCFE8EA);
+        s.rect(cx + 76, road - 19, 4, 4, 0xFFE066);
+        for wx in [cx + 16, cx + 62] {
+            s.disc(wx, road - 7, 7, 0x202020);
+            s.disc(wx, road - 7, 3, 0xB0B0B0);
+        }
+        if !still {
+            for k in 0..3 {
+                s.rect(cx - 30 - 10 * k, road - 26 + 8 * k, 22, 2, pal().muted);
+            }
+        }
+    } else {
+        // The machine: a brass wheel with turning spokes, a red seat, rods.
+        let cx = x0 + w + 60 - (w + 120) * travel / 1000;
+        let brass = 0xC9A227;
+        s.ring(cx, road - 22, 20, brass);
+        s.ring(cx, road - 22, 19, brass);
+        let turn = phase * 2;
+        for k in 0..6 {
+            let deg = turn + 60 * k;
+            let (dx, dy) = (sin1000(deg + 90) * 18 / 1000, sin1000(deg) * 18 / 1000);
+            s.line(cx, road - 22, cx + dx, road - 22 + dy, 1, brass);
+        }
+        s.rect(cx + 18, road - 30, 28, 8, 0x8B1A1A);
+        s.rect(cx + 22, road - 44, 4, 14, brass);
+        s.rect(cx + 40, road - 22, 4, 20, brass);
+        s.rect(cx + 6, road - 3, 40, 3, brass);
+        if !still {
+            for k in 0..3 {
+                s.rect(cx + 56 + 10 * k, road - 30 + 8 * k, 22, 2, pal().muted);
+            }
+        }
+    }
+}
+
+/// The reader line (step 156, `ACCESS READER ON`): the name and kind of
+/// what is under the pointer, large, at the top of the desk: *Button:
+/// Close*, *Window: Neo DOS*, *Bar: the clock, 12:30*. The first piece of
+/// the screen reader: the same names go to speech (`SPEAK`, step 276) and
+/// to AT-SPI2 for Orca when those come.
+/// Inspired by: Orca (GNOME, 2006), Narrator (Windows 2000), VoiceOver
+/// (Mac OS X 10.4, 2005), and the Amiga's `SAY` (1985).
+static READER_ON: AtomicBool = AtomicBool::new(false);
+static mut READER_TEXT: ([u8; 120], usize) = ([0; 120], 0);
+/// The size of window titles and the reader line (step 157, `ACCESS TEXT
+/// 1|2|3`), apart from the scale of the whole interface (step 155).
+static TEXT_SIZE: core::sync::atomic::AtomicI32 = core::sync::atomic::AtomicI32::new(1);
+fn text_size() -> i32 {
+    TEXT_SIZE.load(Ordering::Relaxed).clamp(1, 3)
+}
+fn reader_text() -> &'static str {
+    // Only the display service's one thread uses it.
+    let t = unsafe { &*core::ptr::addr_of!(READER_TEXT) };
+    core::str::from_utf8(&t.0[..t.1]).unwrap_or("")
+}
+/// Puts a new text on the reader line; true when it changed.
+fn set_reader(text: &str) -> bool {
+    let t = unsafe { &mut *core::ptr::addr_of_mut!(READER_TEXT) };
+    let mut n = text.len().min(t.0.len());
+    while !text.is_char_boundary(n) {
+        n -= 1;
+    }
+    if &t.0[..t.1] == &text.as_bytes()[..n] {
+        return false;
+    }
+    t.0[..n].copy_from_slice(&text.as_bytes()[..n]);
+    t.1 = n;
+    true
+}
+fn reader_at() -> Rect {
+    let k = text_size().max(2);
+    (16, desk_top() + 6, desk_w() - 32, 16 * k + 12)
+}
+fn reader_line(s: &Screen) {
+    if !READER_ON.load(Ordering::Relaxed) || reader_text().is_empty() {
+        return;
+    }
+    let (x, y, w, h) = reader_at();
+    let k = text_size().max(2);
+    let room = ((w - 24) / (8 * k)).max(1) as usize;
+    s.rect(x, y, w, h, pal().ink);
+    s.frame(x, y, w, h, pal().accent);
+    s.text(x + 12, y + 6, cut(reader_text(), room), k, pal().page);
+}
+
 fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dijana, calc: &Calc) {
     let windows = &desk.windows;
     s.set_clip(area);
@@ -935,6 +1493,8 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
         note_toast(s);
     }
     reset_ask(s);
+    reader_line(s);
+    timetrip_show(s);
     // Eye candy over the desk (step 428): snap preview, ripple, finder
     // rings, the Boing ball.
     effects::overlay(s, (desk_w(), desk_h(), desk_top()), pal().accent, pal().ink);
@@ -1115,9 +1675,78 @@ fn wallpaper(s: &Screen) {
         roots::backdrop(s);
     } else if srbija::on() {
         srbija::backdrop(s);
+    } else if pal().wall_pattern == 1 || (ice() && ICE_STIPPLE.load(Ordering::Relaxed)) {
+        // A one-pixel stipple of two colours (GEOS, step 307; the ICE
+        // stipple Q3, step 267): the eye mixes them, as on the C64 and QL.
+        let (a, b) = if ice() {
+            (pal().wall_top, mix(pal().wall_top, pal().line, 1, 3))
+        } else {
+            (pal().wall_top, pal().wall_bottom)
+        };
+        for y in 0..desk_h() {
+            for x in 0..desk_w() {
+                s.put(x, y, if (x + y) % 2 == 0 { a } else { b });
+            }
+        }
+    } else if pal().wall_pattern == 2 {
+        spectrum_wall(s, SPECTRUM_LOADING.load(Ordering::Relaxed));
+    } else if pal().wall_pattern == 3 {
+        // Workbench (step 305): grey with a quiet two-pixel weave.
+        s.rect(0, 0, desk_w(), desk_h(), pal().wall_top);
+        for y in (0..desk_h()).step_by(4) {
+            for x in (((y / 4) % 2) * 2..desk_w()).step_by(4) {
+                s.put(x, y, pal().wall_bottom);
+            }
+        }
     } else {
         for y in 0..desk_h() {
             s.rect(0, y, desk_w(), 1, mix(pal().wall_top, pal().wall_bottom, y, desk_h()));
+        }
+    }
+}
+
+/// The ICE stipple on the desk (step 267, THEMES.md Q3): off by default,
+/// Neo DOS `ICE STIPPLE ON|OFF` (ENVARC:icestipple).
+static ICE_STIPPLE: AtomicBool = AtomicBool::new(false);
+/// The Spectrum's loading stripes run on its border (`CLASH`, step 308).
+static SPECTRUM_LOADING: AtomicBool = AtomicBool::new(false);
+/// When the loading stripes stop (ticks()).
+static SPECTRUM_LOADING_TILL: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(0);
+/// The Spectrum's border, around the grey paper.
+const SPECTRUM_BORDER: i32 = 24;
+
+/// The Spectrum look's desk (step 308): grey paper inside a cyan border;
+/// while loading (`CLASH`), the border runs red and cyan stripes, as a
+/// tape loading, and the paper shows a few cells of attribute clash: two
+/// colours to each 8 x 8 cell, as the Spectrum's own screen.
+fn spectrum_wall(s: &Screen, loading: bool) {
+    let (w, h) = (desk_w(), desk_h());
+    if loading {
+        let mut y = 0;
+        let mut k = 0u32;
+        while y < h {
+            // Uneven stripes, as the pilot tone and the data look.
+            let band = 3 + ((k * 7 + 3) % 9) as i32;
+            s.rect(0, y, w, band, if k % 2 == 0 { 0xD70000 } else { 0x00D7D7 });
+            y += band;
+            k += 1;
+        }
+    } else {
+        s.rect(0, 0, w, h, 0x00D7D7);
+    }
+    let b = SPECTRUM_BORDER;
+    s.rect(b, b, w - 2 * b, h - 2 * b, 0xD7D7D7);
+    if loading {
+        // Attribute clash: a yellow ink and a magenta paper fight over the
+        // same cells, in blocks of 8 x 8.
+        let (cx, cy) = (w / 2 - 64, h / 3);
+        for j in 0..6 {
+            for i in 0..16 {
+                let (ink, paper) = if (i + j) % 3 == 0 { (0xD7D700, 0xD700D7) } else { (0x0000D7, 0xD7D7D7) };
+                let (x, y) = (cx + i * 8, cy + j * 8);
+                s.rect(x, y, 8, 8, paper);
+                s.rect(x + 2, y + 2, 4, 4, ink);
+            }
         }
     }
 }
@@ -1567,6 +2196,15 @@ const LOOK_NAMES: [(&str, &str); LOOKS as usize] = [
     ("Čisto sivo", "Clear Grey"),
     ("Ja volim Srbiju", "I love Serbia"),
     ("Visok kontrast", "High contrast"),
+    ("Ambient", "Ambient"),
+    ("AmigaOS 4", "AmigaOS 4"),
+    ("Workbench", "Workbench"),
+    ("AROS", "AROS"),
+    ("Zlatni ormarić", "Gold Cabinet"),
+    ("GEOS", "GEOS"),
+    ("Spectrum", "Spectrum"),
+    ("SymbOS", "SymbOS"),
+    ("Siva kancelarija 2000", "Grey Office 2000"),
 ];
 /// Three colours that stand for a look, on the Bar's look button.
 fn look_swatch(look: u64) -> [u32; 3] {
@@ -1578,6 +2216,15 @@ fn look_swatch(look: u64) -> [u32; 3] {
         5 => [0x5E7A5A, 0xEDECEB, 0x6A8F5C],
         SRBIJA_LOOK => [0x7FA34A, 0xB22222, 0xF3EBD8],
         CONTRAST_LOOK => [0x000000, 0xFFFFFF, 0x0000B4],
+        8 => [0x5A7FB5, 0xE6EAF0, 0x3A5F9E],
+        9 => [0x2F3D52, 0xD9DCE1, 0x5C7BA6],
+        10 => [0xAAAAAA, 0x6688BB, 0x000000],
+        11 => [0x4A6A9A, 0xD2D2D2, 0x5A7AB0],
+        12 => [0x000000, 0xC9A227, 0xFFD34D],
+        13 => [0x6C5EB5, 0xFFFFFF, 0x000000],
+        SPECTRUM_LOOK => [0xD70000, 0xD7D700, 0x00D7D7],
+        15 => [0x000080, 0xC0C0C0, 0x0000FF],
+        16 => [0x3A6EA5, 0xD4D0C8, 0x0A246A],
         _ => [0x5A8086, 0x0D6F78, 0xE4E8E5],
     }
 }
@@ -1593,6 +2240,9 @@ fn next_look() -> u64 {
         4 => 5,
         5 => SRBIJA_LOOK,
         SRBIJA_LOOK => CONTRAST_LOOK,
+        // The looks of 23 December 2026 follow, then Neo Silver again.
+        CONTRAST_LOOK => 8,
+        n @ 8..=15 => n + 1,
         _ => 0,
     }
 }
@@ -1883,6 +2533,16 @@ fn say_look(dog: &mut Dijana) {
         4 => dog.say("Siva kancelarija, kao NT 4.0.", "Grey Office, as NT 4.0 and 2000."),
         5 => dog.say("Čisto sivo, kao MATE.", "Clear Grey, as MATE."),
         SRBIJA_LOOK => dog.say("Ja volim Srbiju. Sve je na ćirilici, bre.", "I love Serbia: all in Cyrillic."),
+        CONTRAST_LOOK => dog.say("Visok kontrast: crno na belom.", "High contrast: black on white."),
+        8 => dog.say("Ambient, kao MorphOS.", "Ambient, as on MorphOS."),
+        9 => dog.say("AmigaOS 4, srebro i čelik.", "AmigaOS 4: silver and steel."),
+        10 => dog.say("Workbench 3.1: četiri boje.", "Workbench 3.1: four colours."),
+        11 => dog.say("AROS, otvoreni Workbench.", "AROS, the open Workbench."),
+        12 => dog.say("Zlatni ormarić: ubaci žeton.", "Gold Cabinet: insert coin."),
+        13 => dog.say("GEOS: crno na belom, kao C64.", "GEOS: black on white, as the C64."),
+        SPECTRUM_LOOK => dog.say("Spectrum! Probaj CLASH u Neo DOS-u.", "Spectrum! Try CLASH in Neo DOS."),
+        15 => dog.say("SymbOS: Windows 95 na 8 bita.", "SymbOS: Windows 95 on 8 bits."),
+        16 => dog.say("Siva kancelarija 2000.", "Grey Office 2000."),
         _ => dog.say("Opet Neo Srebro.", "Neo Silver again."),
     }
 }
@@ -2392,6 +3052,12 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("offline", ("Dan bez mreže", "Offline day")),
             MAct::Dos("spell list", ("Pravopis (česte greške)", "Spelling (common mistakes)")),
             MAct::Dos("sheet", ("Tablica (CSV sa formulama)", "Sheet (CSV with formulas)")),
+            // Round 8: the pointer editor (371), the Spectrum's CLASH (308),
+            // the ICE stipple (267), Quill (194 to 197).
+            MAct::Dos("pointer edit", ("Uređivač pokazivača", "Pointer editor")),
+            MAct::Dos("clash", ("Spectrum › CLASH", "Spectrum › CLASH")),
+            MAct::Dos("ice stipple on", ("ICE › Šara na stolu", "ICE › Desk stipple")),
+            MAct::Dos("quill", ("Pero (tekst, Markdown, izvoz)", "Quill (text, Markdown, export)")),
         ],
     ),
     (
@@ -3024,10 +3690,37 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
         s.frame(x + k, y + k, w - 2 * k, wh - 2 * k, pal().line);
     }
     bevel(s, (x + pal().border, y + pal().border), (w - 2 * pal().border, wh - 2 * pal().border));
-    if pal().title != pal().window {
-        // Grey Office: the navy title bar, inside the edges.
+    if pal().title != pal().window || pal().title2.is_some() {
+        // Grey Office: the navy title bar, inside the edges; Ambient,
+        // AmigaOS 4 and Grey Office 2000 fade it from left to right.
         let b = pal().border + if pal().bevel { 2 } else { 0 };
-        s.rect(x + b, y + b, w - 2 * b, TITLE_H - b, pal().title);
+        match pal().title2 {
+            Some(to) => {
+                let tw = (w - 2 * b).max(1);
+                for k in 0..tw {
+                    s.rect(x + b + k, y + b, 1, TITLE_H - b, mix(pal().title, to, k, tw));
+                }
+            }
+            None => s.rect(x + b, y + b, w - 2 * b, TITLE_H - b, pal().title),
+        }
+    }
+    if pal().title_lines {
+        // GEOS: thin black lines across the title bar, the name on a white
+        // gap (drawn below).
+        for k in 0..4 {
+            s.rect(x + 4, y + 5 + 3 * k, w - 8, 1, pal().ink);
+        }
+        let n = title.chars().count() as i32;
+        s.rect(x + 6, y + 3, n * 8 + 8, TITLE_H - 6, pal().page);
+    }
+    if LOOK.load(Ordering::Relaxed) == SPECTRUM_LOOK {
+        // The ZX Spectrum 128's four stripes at the right of the title.
+        for (k, c) in [0xD70000, 0xD7D700, 0x00D700, 0x00D7D7].iter().enumerate() {
+            let sx = x + w - 120 + 9 * k as i32;
+            for r in 0..TITLE_H - 4 {
+                s.rect(sx + (TITLE_H - 4 - r) / 2, y + 2 + r, 8, 1, *c);
+            }
+        }
     }
     // Copper title bars (E34, Custom).
     effects::copper(s, (x + 1, y + 1, w - 2, TITLE_H - 1));
@@ -3163,7 +3856,7 @@ fn show_page(desk: &mut Desk, page: u8) -> Option<Rect> {
     KIT_PAGE.store(page == 3, Ordering::Relaxed);
     REAPER_PAGE.store(page == 4, Ordering::Relaxed);
     EXTRA_PAGE.store(0, Ordering::Relaxed);
-    caretaker::PAGE.store(0, Ordering::Relaxed);
+    MORE_PAGE.store(0, Ordering::Relaxed);
     caretaker::PAGE.store(0, Ordering::Relaxed);
     desk.welcome()
 }
@@ -3374,14 +4067,33 @@ fn one_side(sr: &str, en: &str) -> lang::Txt {
 }
 
 /// The look chooser's rows (step 438).
-const LOOKS_ROW: i32 = 26;
+const LOOKS_ROW: i32 = 22;
 fn looks_top(y: i32) -> i32 {
     y + 64
 }
 /// Neo DOS's word for each look, for `SETENV SAVE look`.
-const LOOK_WORDS: [&str; LOOKS as usize] = ["silver", "ice", "roots", "ice8", "office", "mate", "srbija", "contrast"];
+const LOOK_WORDS: [&str; LOOKS as usize] = [
+    "silver",
+    "ice",
+    "roots",
+    "ice8",
+    "office",
+    "mate",
+    "srbija",
+    "contrast",
+    "ambient",
+    "os4",
+    "workbench",
+    "aros",
+    "gold",
+    "geos",
+    "spectrum",
+    "symbos",
+    "office2000",
+];
 /// The order the chooser lists the looks in (as Win+L goes round).
-const LOOK_ORDER: [u64; LOOKS as usize] = [0, 1, 3, 2, 4, 5, SRBIJA_LOOK, CONTRAST_LOOK];
+const LOOK_ORDER: [u64; LOOKS as usize] =
+    [0, 1, 3, 2, 4, 5, SRBIJA_LOOK, CONTRAST_LOOK, 8, 9, 10, 11, 12, 13, 14, 15, 16];
 
 /// The Welcome window shows the Neo Kit (step 222): a list of 100 000
 /// rows and tabs.
@@ -3544,20 +4256,54 @@ fn looks_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
     lang::draw(s, x + 16, y + 42, ("Klikni, menja se odmah.", "Click, it changes at once."), pal().muted, pal().muted);
     let now = LOOK.load(Ordering::Relaxed);
     for (k, &look) in LOOK_ORDER.iter().enumerate() {
-        let ry = looks_top(y) + LOOKS_ROW * k as i32;
+        let (rx, ry) = look_row_at((x, y), k);
         if look == now {
-            s.rect(x + 12, ry - 3, w - 24, LOOKS_ROW - 2, pal().tile);
+            s.rect(rx - 4, ry - 3, LOOKS_COL - 8, LOOKS_ROW - 2, pal().tile);
         }
-        for (c, colour) in look_swatch(look).iter().enumerate() {
-            s.rect(x + 18 + 14 * c as i32, ry + 1, 12, 14, *colour);
-        }
-        s.frame(x + 17, ry, 43, 16, pal().line);
+        // A live preview of the look (step 309): its desk, a window with
+        // its title bar, border, page and ink.
+        mini_preview(s, (rx, ry), look);
         let (sr, en) = LOOK_NAMES[look as usize];
-        lang::draw(s, x + 72, ry + 2, (sr, en), pal().ink, pal().muted);
+        let name = lang::pick_one(sr, en);
+        s.text(rx + 52, ry + 3, cut(name.as_str(), 20), 1, pal().ink);
         if look == now {
-            s.rect(x + w - 36, ry + 4, 8, 8, pal().accent);
+            s.rect(rx + LOOKS_COL - 22, ry + 5, 6, 6, pal().accent);
         }
     }
+}
+
+/// The chooser's columns: two of nine rows.
+const LOOKS_COL: i32 = 218;
+const LOOKS_PER_COL: usize = 9;
+fn look_row_at((x, y): (i32, i32), k: usize) -> (i32, i32) {
+    (x + 16 + LOOKS_COL * (k / LOOKS_PER_COL) as i32, looks_top(y) + LOOKS_ROW * (k % LOOKS_PER_COL) as i32)
+}
+
+/// A look drawn small, 44 x 18 (step 309): the desk, and a window on it.
+fn mini_preview(s: &Screen, (x, y): (i32, i32), look: u64) {
+    let p = palette_of(look);
+    let (w, h) = (44, 18);
+    for r in 0..h {
+        s.rect(x, y + r, w, 1, mix(p.wall_top, p.wall_bottom, r, h));
+    }
+    if p.wall_pattern == 2 {
+        s.rect(x + 3, y + 3, w - 6, h - 6, 0xD7D7D7);
+    }
+    let (wx, wy, ww, wh) = (x + 7, y + 3, 32, 13);
+    s.rect(wx, wy, ww, wh, p.window);
+    s.frame(wx, wy, ww, wh, p.line);
+    for k in 0..ww - 2 {
+        let c = match p.title2 {
+            Some(to) => mix(p.title, to, k, ww - 2),
+            None => p.title,
+        };
+        s.rect(wx + 1 + k, wy + 1, 1, 4, c);
+    }
+    s.rect(wx + 2, wy + 6, ww - 4, wh - 8, p.page);
+    s.rect(wx + 4, wy + 8, 16, 1, p.ink);
+    s.rect(wx + 4, wy + 10, 11, 1, p.ink);
+    s.rect(wx + ww - 7, wy + 8, 3, 3, p.accent);
+    s.frame(x, y, w, h, pal().line);
 }
 
 fn sysinfo_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
@@ -3827,6 +4573,7 @@ fn start_tour(desk: &mut Desk, dog: &mut Dijana) -> Option<Rect> {
     caretaker::PAGE.store(0, Ordering::Relaxed);
     LOOKS_PAGE.store(false, Ordering::Relaxed);
     REAPER_PAGE.store(false, Ordering::Relaxed);
+    MORE_PAGE.store(0, Ordering::Relaxed);
     TOUR_PAGE.store(1, Ordering::Relaxed);
     dog.say("Zdravo! Ja sam Dijana. Kreni sa Dalje.", "Hi! I am Dijana. Start with Next.");
     dog.wake();
@@ -4061,6 +4808,11 @@ const TOPIC_ROW: i32 = 18;
 fn topics_top(y: i32) -> i32 {
     y + 44
 }
+/// The *This page did not help* button of an open topic (step 369),
+/// relative to the window; `below` is where the topic's text starts.
+fn not_helped_at(below: i32) -> Rect {
+    (WIN_W - 132, below + 14, 116, 17)
+}
 const TOPIC_BUTTONS: [(&str, &str); 3] = [("Uradi", "Do it"), ("Gledaj", "Watch"), ("Otvori", "Open")];
 fn topic_button_x(k: usize) -> i32 {
     WIN_W - 16 - (3 - k as i32) * 72
@@ -4095,9 +4847,15 @@ fn topics_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), open: Option
             s.text(x + 16, below, &words[..cut], 1, pal().ink);
             if cut < words.len() {
                 let rest = words[cut..].trim_start();
-                let end = rest.char_indices().nth(53).map_or(rest.len(), |(k, _)| k);
+                // Room for the *This page did not help* button at the right.
+                let end = rest.char_indices().nth(38).map_or(rest.len(), |(k, _)| k);
                 s.text(x + 16, below + 16, &rest[..end], 1, pal().ink);
             }
+            // Step 369: *This page did not help*, one click, kept by Neo DOS.
+            let (bx, by, bw, bh) = not_helped_at(below - y);
+            s.rect(x + bx, y + by, bw, bh, pal().tile);
+            s.frame(x + bx, y + by, bw, bh, pal().line);
+            s.text(x + bx + 6, y + by + 1, lang::pick_one("Nije pomoglo", "Did not help").as_str(), 1, pal().ink);
         }
         None => {
             s.text(
@@ -4288,6 +5046,81 @@ fn caretaker_heat(s: &Screen, (x, y): (i32, i32), (w, _wh): (i32, i32)) {
     );
 }
 
+/// More pages of the Welcome window (round 8): 1 the pointer editor
+/// (step 371).
+static MORE_PAGE: AtomicU64 = AtomicU64::new(0);
+const POINTER_EDITOR: u64 = 1;
+/// The editor's grid: its top left corner in the window and a cell's size.
+const PE_X: i32 = 20;
+const PE_Y: i32 = 46;
+const PE_CELL: i32 = 10;
+/// Its two buttons: Save and the drawn arrow back.
+fn pe_button_at(k: usize) -> Rect {
+    (WIN_W - 16 - 132 * (2 - k as i32), WIN_H - 42, 124, 26)
+}
+/// What a click on the editor hit.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum PeHit {
+    Cell(usize, usize),
+    Save,
+    Reset,
+}
+
+/// The pointer editor (step 371): the grid, the pointer at 1x, 2x and 3x
+/// on the page and on the desk's colour, Save and Reset.
+/// Inspired by: the pointer editor of Workbench Preferences (Amiga, 1985).
+fn pointer_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
+    frame(s, (x, y), (w, wh), "Uređivač pokazivača · Pointer editor");
+    s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
+    let (body, edge) = pointer_colours();
+    for r in 0..19 {
+        for c in 0..12 {
+            let (cx, cy) = (x + PE_X + c as i32 * PE_CELL, y + PE_Y + r as i32 * PE_CELL);
+            let fill = match arrow_cell(false, r, c) {
+                b'#' => edge,
+                b'o' => body,
+                _ => mix(pal().page, pal().line, 1, 4),
+            };
+            s.rect(cx, cy, PE_CELL - 1, PE_CELL - 1, fill);
+        }
+    }
+    s.frame(x + PE_X - 1, y + PE_Y - 1, 12 * PE_CELL + 1, 19 * PE_CELL + 1, pal().line);
+    // The previews: 1x and 2x on the page, 3x on the desk's colour.
+    let draw_at = |ox: i32, oy: i32, k: i32| {
+        for r in 0..19 {
+            for c in 0..12 {
+                match arrow_cell(false, r, c) {
+                    b'#' => s.rect(ox + c as i32 * k, oy + r as i32 * k, k, k, edge),
+                    b'o' => s.rect(ox + c as i32 * k, oy + r as i32 * k, k, k, body),
+                    _ => {}
+                }
+            }
+        }
+    };
+    let px = x + 170;
+    lang::draw(s, px, y + 44, ("Klik: prazno, ivica, telo.", "Click: clear, edge, body."), pal().muted, pal().muted);
+    draw_at(px, y + 66, 1);
+    draw_at(px + 24, y + 66, 2);
+    s.rect(px + 64, y + 62, 48, 66, pal().wall_top);
+    draw_at(px + 70, y + 66, 3);
+    lang::draw(
+        s,
+        px,
+        y + 140,
+        ("Boje prate izgled (POINTER THEME).", "Colours follow the look (POINTER THEME)."),
+        pal().muted,
+        pal().muted,
+    );
+    for (k, (sr, en)) in [("Sačuvaj", "Save"), ("Strelica", "Arrow")].iter().enumerate() {
+        let (bx, by, bw, bh) = pe_button_at(k);
+        let lit = k == 0;
+        let (fill, ink) = if lit { (pal().accent, pal().page) } else { (pal().page, pal().ink) };
+        s.rect(x + bx, y + by, bw, bh, fill);
+        s.frame(x + bx, y + by, bw, bh, pal().line);
+        lang::draw(s, x + bx + 8, y + by + 5, (*sr, *en), ink, ink);
+    }
+}
+
 fn welcome(s: &Screen, (x, y): (i32, i32)) {
     let (w, wh) = (WIN_W, WIN_H);
     let page = TOUR_PAGE.load(Ordering::Relaxed);
@@ -4296,6 +5129,9 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
     }
     if caretaker::PAGE.load(Ordering::Relaxed) != 0 {
         return caretaker_page(s, (x, y), (w, wh));
+    }
+    if MORE_PAGE.load(Ordering::Relaxed) == POINTER_EDITOR {
+        return pointer_page(s, (x, y), (w, wh));
     }
     match EXTRA_PAGE.load(Ordering::Relaxed) {
         0 => {}
@@ -4848,6 +5684,18 @@ impl Desk {
         })
     }
 
+    /// A click on *This page did not help* (step 369): the open topic.
+    fn not_helped_click(&self, (px, py): (i32, i32)) -> Option<usize> {
+        let open = EXTRA_PAGE.load(Ordering::Relaxed);
+        if open < 3 || TOUR_PAGE.load(Ordering::Relaxed) != 0 {
+            return None;
+        }
+        let (x, y) = self.welcome_at((px, py))?;
+        let below = topics_top(0) + TOPIC_ROW * neo_rt::help::TOPICS.len() as i32 + 4;
+        let (bx, by, bw, bh) = not_helped_at(below);
+        ((x + bx..x + bx + bw).contains(&px) && (y + by..y + by + bh).contains(&py)).then_some(open as usize - 3)
+    }
+
     /// A click on Help for the whole system (step 366): the topic and the
     /// button (None for its name: Learn it).
     fn topic_click(&self, (px, py): (i32, i32)) -> Option<(usize, Option<usize>)> {
@@ -4920,6 +5768,91 @@ impl Desk {
 
     /// The Welcome window at `p`, when it shows the Neo Kit (step 222):
     /// its top left corner.
+    /// What is under the pointer, for the reader line (step 156): its
+    /// kind and its name, in the desk's language.
+    fn describe(&self, p: (i32, i32), dog_area: Rect) -> lang::Txt {
+        let inside = |(x, y, w, h): Rect| (x..x + w).contains(&p.0) && (y..y + h).contains(&p.1);
+        let mut t = lang::Txt::new();
+        let pair = |t: &mut lang::Txt, sr: &str, en: &str, name: &str| {
+            t.push(lang::pick(sr, en).as_str());
+            if !name.is_empty() {
+                t.push(": ");
+                t.push(name);
+            }
+        };
+        if mbar_on() && p.1 < desk_top() {
+            if let Some(i) = mbar_title_at(p) {
+                let (sr, en) = MBAR[i].0;
+                pair(&mut t, "Meni", "Menu", lang::pick(sr, en).as_str());
+            } else {
+                pair(&mut t, "Traka menija", "Menu bar", "");
+            }
+            return t;
+        }
+        if let Some(i) = self.hit(p) {
+            let w = self.windows[i].unwrap_or_else(|| unreachable!());
+            let name = lang::pick_joined(task_name(&w));
+            let (x, y) = w.at;
+            let ww = w.shown().0;
+            let near = |(cx, cy): (i32, i32)| (p.0 - x - cx).abs() <= 7 && (p.1 - y - cy).abs() <= 7;
+            if near(close_dot(ww)) {
+                pair(&mut t, "Dugme", "Button", lang::pick("Zatvori", "Close").as_str());
+            } else if near(min_dot(ww)) {
+                pair(&mut t, "Dugme", "Button", lang::pick("U Traku", "To the Bar").as_str());
+            } else if near(zoom_dot(ww)) {
+                pair(&mut t, "Dugme", "Button", lang::pick("Najveći", "Full size").as_str());
+            } else if p.1 < y + TITLE_H {
+                pair(&mut t, "Naslov prozora", "Window title", name.as_str());
+            } else {
+                pair(&mut t, "Prozor", "Window", name.as_str());
+            }
+            return t;
+        }
+        if inside(dog_area) {
+            pair(&mut t, "Dijana, stanar", "Dijana, the resident", "");
+        } else if inside(neo_box_at()) {
+            pair(&mut t, "Dugme", "Button", lang::pick("Neo meni", "Neo menu").as_str());
+        } else if inside(time_box_at()) {
+            let (h, m, _) = time().unwrap_or((0, 0, 0));
+            let mut hm = lang::Txt::new();
+            let _ = core::fmt::Write::write_fmt(&mut hm, format_args!("{:02}:{:02}", h, m));
+            pair(&mut t, "Sat", "Clock", hm.as_str());
+        } else if inside(look_box_at()) {
+            let (sr, en) = LOOK_NAMES[next_look() as usize];
+            pair(&mut t, "Sledeći izgled", "Next look", lang::pick(sr, en).as_str());
+        } else if inside(layout_box_at()) {
+            pair(&mut t, "Raspored tastature", "Keyboard layout", "");
+        } else if inside(lang_box_at()) {
+            pair(&mut t, "Jezik", "Language", "");
+        } else if let Some(i) = task_at(&self.windows, p) {
+            let name = self.windows[i].map_or_else(lang::Txt::new, |w| lang::pick_joined(task_name(&w)));
+            pair(&mut t, "Dugme na Traci", "Bar button", name.as_str());
+        } else if inside(calc_at()) {
+            pair(&mut t, "Kalkulator", "Calculator", "");
+        } else if p.1 >= desk_h() - 40 {
+            pair(&mut t, "Traka", "Bar", "");
+        } else {
+            pair(&mut t, "Radni sto", "Desk", "");
+        }
+        t
+    }
+
+    /// A click in the pointer editor (step 371).
+    fn pointer_click(&self, (px, py): (i32, i32)) -> Option<PeHit> {
+        if MORE_PAGE.load(Ordering::Relaxed) != POINTER_EDITOR || TOUR_PAGE.load(Ordering::Relaxed) != 0 {
+            return None;
+        }
+        let (x, y) = self.welcome_at((px, py))?;
+        let (c, r) = ((px - x - PE_X).div_euclid(PE_CELL), (py - y - PE_Y).div_euclid(PE_CELL));
+        if (0..12).contains(&c) && (0..19).contains(&r) {
+            return Some(PeHit::Cell(r as usize, c as usize));
+        }
+        [PeHit::Save, PeHit::Reset].into_iter().enumerate().find_map(|(k, hit)| {
+            let (bx, by, bw, bh) = pe_button_at(k);
+            ((x + bx..x + bx + bw).contains(&px) && (y + by..y + by + bh).contains(&py)).then_some(hit)
+        })
+    }
+
     fn kit_window(&self, p: (i32, i32)) -> Option<(i32, i32)> {
         if !KIT_PAGE.load(Ordering::Relaxed) {
             return None;
@@ -4963,8 +5896,13 @@ impl Desk {
         }
         let w = self.windows[self.hit((px, py))?].filter(|w| w.content.is_none())?;
         let (x, y) = w.at;
-        let k = (py - looks_top(y) + 3).div_euclid(LOOKS_ROW);
-        ((x + 12..x + WIN_W - 12).contains(&px) && (0..LOOKS as i32).contains(&k)).then(|| LOOK_ORDER[k as usize])
+        let row = (py - looks_top(y) + 3).div_euclid(LOOKS_ROW);
+        let col = (px - x - 12).div_euclid(LOOKS_COL);
+        let k = col * LOOKS_PER_COL as i32 + row;
+        ((x + 12..x + WIN_W - 12).contains(&px)
+            && (0..LOOKS_PER_COL as i32).contains(&row)
+            && (0..LOOKS as i32).contains(&k))
+        .then(|| LOOK_ORDER[k as usize])
     }
 
     /// Whether window `w` is a screen just now.
@@ -5932,12 +6870,22 @@ fn neo_main() -> i64 {
     let Ok(back) = neo_rt::share(pages).and_then(neo_rt::map_device) else { return 3 };
     // The mode is desk_w() x desk_h() at 32 bits, the whole framebuffer is mapped, and
     // the back buffer is as large.
-    let screen = unsafe { Screen::new(back as *mut u32, desk_w(), desk_h()) };
+    let mut screen = unsafe { Screen::new(back as *mut u32, desk_w(), desk_h()) };
     // The wallpaper's picture, as large (without it the wallpaper is drawn
     // every time).
     WALL.store(picture_memory(desk_w(), desk_h()), Ordering::Relaxed);
     paint_wall();
-    let mut out = Compositor { front, pitch, back: back as *const u32, arrow: None, size_shape: false, copied: 0 };
+    let mut out = Compositor {
+        front,
+        pitch,
+        back: back as *const u32,
+        arrow: None,
+        size_shape: false,
+        copied: 0,
+        fb: fb as *mut u32,
+        mode: (mw as i32, mh as i32),
+        scale: 100,
+    };
     let welcome_pic = picture_memory(WIN_W, WIN_H);
     let welcome = Window {
         at: (90, 100),
@@ -6014,6 +6962,72 @@ fn neo_main() -> i64 {
                 // keys here while it is up).
                 neo_rt::EVENT_KEY if closing.is_some() && GOODBYE.load(Ordering::Relaxed) != 0 => {
                     closing = Some(0);
+                }
+                neo_rt::POINTER_ROW => match m.a0 {
+                    // Your own pointer, row by row (step 371).
+                    r @ 0..=18 => {
+                        for (c, cell) in custom_arrow()[r as usize].iter_mut().enumerate() {
+                            *cell = match (m.a1 >> (2 * c)) & 3 {
+                                1 => b'#',
+                                2 => b'o',
+                                _ => b' ',
+                            };
+                        }
+                    }
+                    97 => {
+                        // POINTER EDIT: the editor in the Welcome window.
+                        if let Some(r) = show_page(&mut desk, 0) {
+                            add(r);
+                        }
+                        MORE_PAGE.store(POINTER_EDITOR, Ordering::Relaxed);
+                        if let Some(r) = desk.welcome() {
+                            add(r);
+                        }
+                    }
+                    98 | 99 => {
+                        CUSTOM_ARROW_ON.store(m.a0 == 98, Ordering::Relaxed);
+                        add(full_at());
+                        if MORE_PAGE.load(Ordering::Relaxed) == POINTER_EDITOR {
+                            if let Some(r) = desk.welcome() {
+                                add(r);
+                            }
+                        }
+                    }
+                    _ => {}
+                },
+                neo_rt::TIMETRIP_SHOW => {
+                    TIMETRIP_KIND.store(m.a0.clamp(1, 2), Ordering::Relaxed);
+                    TIMETRIP_FROM.store(ticks(), Ordering::Relaxed);
+                    add(timetrip_at());
+                }
+                neo_rt::HELP_NOT_HELPED => {
+                    dog.say(
+                        "Hvala, zapisano. Ova strana će biti bolja.",
+                        "Thank you, noted. This page will get better.",
+                    );
+                    dog.wake();
+                    add(union(dog_at(), bubble_at()));
+                }
+                neo_rt::POINTER_THEME => {
+                    POINTER_THEMED.store(m.a0 == 1, Ordering::Relaxed);
+                    add(full_at());
+                }
+                neo_rt::LOOK_FX if m.a0 == 1 => {
+                    // CLASH (step 308): three seconds of loading stripes.
+                    SPECTRUM_LOADING.store(true, Ordering::Relaxed);
+                    SPECTRUM_LOADING_TILL.store(ticks().wrapping_add(300), Ordering::Relaxed);
+                    if LOOK.load(Ordering::Relaxed) == SPECTRUM_LOOK {
+                        paint_wall();
+                        add(full_at());
+                    }
+                }
+                neo_rt::LOOK_FX if m.a0 == 2 => {
+                    // The ICE stipple (step 267, Q3).
+                    ICE_STIPPLE.store(m.a1 == 1, Ordering::Relaxed);
+                    if ice() {
+                        paint_wall();
+                        add(full_at());
+                    }
                 }
                 neo_rt::GOODBYE => match m.a0 {
                     0 | 1 => GOODBYE_ON.store(m.a0 == 1, Ordering::Relaxed),
@@ -6113,8 +7127,18 @@ fn neo_main() -> i64 {
                     if srbija::activity() {
                         add(full_at());
                     }
-                    let p = (m.a0 as i32, (m.a1 & 0xFFFF) as i32);
+                    let sc = SCALE.load(Ordering::Relaxed).max(100);
+                    let p = (
+                        (m.a0 as i32 * 100 / sc).min(desk_w() - 1),
+                        ((m.a1 & 0xFFFF) as i32 * 100 / sc).min(desk_h() - 1),
+                    );
                     pointer = Some(p);
+                    if READER_ON.load(Ordering::Relaxed) {
+                        let said = desk.describe(p, dog_at());
+                        if set_reader(said.as_str()) {
+                            add(reader_at());
+                        }
+                    }
                     let buttons = m.a1 >> 16;
                     // A program's screen in front takes the pointer first.
                     if let Some(r) = desk.screen_pointer(p, buttons) {
@@ -6639,6 +7663,19 @@ fn neo_main() -> i64 {
                         continue;
                     }
                     // Help for the whole system (step 366).
+                    if let Some(i) = desk.not_helped_click(p).filter(|_| clicked) {
+                        // Neo DOS keeps the note (HELP NOTHELPED <topic>).
+                        let key = neo_rt::help::TOPICS[i].key;
+                        for c in core::iter::once(0x18)
+                            .chain(b"help nothelped ".iter().copied())
+                            .chain(key.bytes())
+                            .chain(core::iter::once(b'\r'))
+                        {
+                            let _ = neo_rt::type_to_console(FOCUS, c);
+                        }
+                        desk.buttons = buttons;
+                        continue;
+                    }
                     if let Some((i, b)) = desk.topic_click(p).filter(|_| clicked) {
                         let t = &neo_rt::help::TOPICS[i];
                         match b {
@@ -6763,6 +7800,46 @@ fn neo_main() -> i64 {
                     let help = desk.help_line(p).filter(|_| clicked);
                     // A click on a look in the chooser (step 438).
                     let look_pick = desk.look_line(p).filter(|_| clicked);
+                    // A click in the pointer editor (step 371).
+                    if let Some(hit) = desk.pointer_click(p).filter(|_| clicked) {
+                        match hit {
+                            PeHit::Cell(r, c) => {
+                                if !CUSTOM_ARROW_ON.swap(true, Ordering::Relaxed) {
+                                    for (row, from) in custom_arrow().iter_mut().zip(ARROW.iter()) {
+                                        *row = **from;
+                                    }
+                                }
+                                let cell = &mut custom_arrow()[r][c];
+                                *cell = match *cell {
+                                    b'#' => b'o',
+                                    b'o' => b' ',
+                                    _ => b'#',
+                                };
+                                add(full_at());
+                            }
+                            PeHit::Save => {
+                                let mut code = [0u8; 76];
+                                pointer_code(&mut code);
+                                for b in core::iter::once(0x18)
+                                    .chain(b"pointer save ".iter().copied())
+                                    .chain(code.iter().copied())
+                                    .chain(core::iter::once(b'\r'))
+                                {
+                                    let _ = neo_rt::type_to_console(FOCUS, b);
+                                }
+                                dog.say("Sačuvan tvoj pokazivač.", "Your pointer is saved.");
+                                add(union(dog_at(), bubble_at()));
+                            }
+                            PeHit::Reset => {
+                                for b in core::iter::once(0x18).chain(b"pointer reset\r".iter().copied()) {
+                                    let _ = neo_rt::type_to_console(FOCUS, b);
+                                }
+                            }
+                        }
+                        if let Some(r) = desk.welcome() {
+                            add(r);
+                        }
+                    }
                     // A click on the Neo Kit page (step 222).
                     let kit_moved = clicked && desk.kit_click(p);
                     // A click on the Calculator, where no window covers it.
@@ -7059,6 +8136,44 @@ fn neo_main() -> i64 {
                         }
                     }
                 }
+                neo_rt::ACCESS_MORE => {
+                    match m.a0 {
+                        1 => {
+                            // The interface scale (step 155): a smaller desk,
+                            // drawn larger; windows kept inside it.
+                            let now = out.set_scale(m.a1 as i32);
+                            screen = unsafe { Screen::new(back as *mut u32, desk_w(), desk_h()) };
+                            for w in desk.windows.iter_mut().flatten() {
+                                let (ww, wh) = w.shown();
+                                w.at.0 = w.at.0.clamp(0, (desk_w() - ww).max(0));
+                                w.at.1 = w.at.1.clamp(desk_top(), (desk_h() - 40 - wh).max(desk_top()));
+                                w.stale = true;
+                            }
+                            paint_wall();
+                            let said = match now {
+                                _ if (now as u64) < m.a1 && now == 100 => (
+                                    "Ekran je mali za uvećanje: sto mora ostati bar 800 x 600.",
+                                    "The screen is too small to scale: the desk keeps at least 800 x 600.",
+                                ),
+                                _ if (now as u64) < m.a1 => {
+                                    ("Koliko ekran dozvoljava.", "As far as the screen allows.")
+                                }
+                                100 => ("Uvećanje 100 %.", "Scale 100 %."),
+                                101..=149 => ("Malo veće.", "A little larger."),
+                                150..=199 => ("Uvećanje oko 150 %.", "Scale about 150 %."),
+                                _ => ("Krupno: 200 % i više.", "Large: 200 % and more."),
+                            };
+                            dog.say(said.0, said.1);
+                        }
+                        2 => {
+                            READER_ON.store(m.a1 == 1, Ordering::Relaxed);
+                            set_reader("");
+                        }
+                        3 => TEXT_SIZE.store((m.a1 as i32).clamp(1, 3), Ordering::Relaxed),
+                        _ => {}
+                    }
+                    add(full_at());
+                }
                 neo_rt::ACCESS => {
                     // Neo DOS's ACCESS and ENVARC:access (steps 151 and 153).
                     POINTER_SCALE.store(m.a0.clamp(1, 3) as i32, Ordering::Relaxed);
@@ -7273,6 +8388,23 @@ fn neo_main() -> i64 {
             GOODBYE.store(3, Ordering::Relaxed);
             goodbye_preview = Some(GOODBYE_MS);
             add(full_at());
+        }
+        if TIMETRIP_KIND.load(Ordering::Relaxed) != 0 {
+            // The Time Traveller's picture moves on, and goes when done.
+            if timetrip_phase().is_none() {
+                TIMETRIP_KIND.store(0, Ordering::Relaxed);
+            }
+            add(timetrip_at());
+        }
+        if SPECTRUM_LOADING.load(Ordering::Relaxed)
+            && (ticks().wrapping_sub(SPECTRUM_LOADING_TILL.load(Ordering::Relaxed)) as i32) >= 0
+        {
+            // The tape has loaded: the border is cyan again.
+            SPECTRUM_LOADING.store(false, Ordering::Relaxed);
+            if LOOK.load(Ordering::Relaxed) == SPECTRUM_LOOK {
+                paint_wall();
+                add(full_at());
+            }
         }
         if let Some(left) = goodbye_preview {
             if left <= 0 {

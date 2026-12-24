@@ -1,0 +1,957 @@
+//! `QUILL` (SR `PERO`), steps 194, 195 and 197, first part: Quill, the
+//! writing program, in three modes, with export.
+//!
+//! - Step 194, plain text and the mode switch: a document's mode comes from
+//!   its name (`.txt` text, `.md` Markdown, `.html` HTML); `QUILL NEW
+//!   <file>` starts one, `QUILL MODE <file> TEXT|MARKDOWN|HTML` turns it
+//!   into another mode (a new file beside it; the old one stays).
+//! - Step 195, Markdown: `QUILL VIEW <file.md>` shows it formatted, the
+//!   marks gone (headings large and underlined, lists with bullets, bold
+//!   and links in words); the window with marks only on the cursor's line
+//!   comes with the Neo Kit window (617 to 619).
+//! - Step 197, one document, three exports: `QUILL EXPORT <file.md>
+//!   HTML|EPUB|PDF [TO <out>]`. HTML is one page in UTF-8; EPUB 3 is a
+//!   real e-book (a ZIP with its `mimetype`, container, package and
+//!   navigation) for any reader; PDF is A4 with Helvetica, headings bold,
+//!   code in Courier, pages numbered.
+//!
+//! Easy on top: View › *Quill* and `QUILL <file>` show it; power
+//! underneath: the modes, `EXPORT … TO`, and the same converter for Neo
+//! BASIC later. Nothing leaves the computer.
+//!
+//! Inspired by: Markdown (John Gruber, 2004), Dreamweaver's split view
+//! (1997), YAM's editor (Amiga, 1995), Pandoc (John MacFarlane, 2006),
+//! EPUB 3 (IDPF, 2011).
+
+use crate::{tr, Shell};
+use neo_rt::println;
+
+const IN_MAX: usize = 64 * 1024;
+const OUT_MAX: usize = 256 * 1024;
+static mut IN: [u8; IN_MAX] = [0; IN_MAX];
+static mut OUT: [u8; OUT_MAX] = [0; OUT_MAX];
+static mut ZIP: [u8; OUT_MAX] = [0; OUT_MAX];
+
+/// A growing piece of output in a fixed buffer.
+struct Buf<'a> {
+    b: &'a mut [u8],
+    n: usize,
+    full: bool,
+}
+impl<'a> Buf<'a> {
+    fn new(b: &'a mut [u8]) -> Self {
+        Buf { b, n: 0, full: false }
+    }
+    fn push(&mut self, s: &str) {
+        self.bytes(s.as_bytes());
+    }
+    fn bytes(&mut self, s: &[u8]) {
+        if self.n + s.len() > self.b.len() {
+            self.full = true;
+            return;
+        }
+        self.b[self.n..self.n + s.len()].copy_from_slice(s);
+        self.n += s.len();
+    }
+    fn num(&mut self, v: usize) {
+        let mut d = [0u8; 20];
+        let mut k = d.len();
+        let mut v = v;
+        loop {
+            k -= 1;
+            d[k] = b'0' + (v % 10) as u8;
+            v /= 10;
+            if v == 0 {
+                break;
+            }
+        }
+        self.bytes(&d[k..]);
+    }
+    fn done(&self) -> &[u8] {
+        &self.b[..self.n]
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Mode {
+    Text,
+    Markdown,
+    Html,
+}
+
+fn mode_of(name: &str) -> Mode {
+    let lower = |e: &str| name.len() > e.len() && name[name.len() - e.len()..].eq_ignore_ascii_case(e);
+    if lower(".md") || lower(".markdown") {
+        Mode::Markdown
+    } else if lower(".html") || lower(".htm") || lower(".xhtml") {
+        Mode::Html
+    } else {
+        Mode::Text
+    }
+}
+
+fn mode_word(m: Mode) -> neo_rt::lang::Txt {
+    match m {
+        Mode::Text => tr("običan tekst", "plain text"),
+        Mode::Markdown => tr("Markdown", "Markdown"),
+        Mode::Html => tr("HTML", "HTML"),
+    }
+}
+
+fn escape(out: &mut Buf, t: &str) {
+    for c in t.chars() {
+        match c {
+            '&' => out.push("&amp;"),
+            '<' => out.push("&lt;"),
+            '>' => out.push("&gt;"),
+            '"' => out.push("&quot;"),
+            c => {
+                let mut e = [0u8; 4];
+                out.push(c.encode_utf8(&mut e));
+            }
+        }
+    }
+}
+
+/// Bold, italic, code and links inside one line, as XHTML.
+fn inline(out: &mut Buf, t: &str) {
+    let b = t.as_bytes();
+    let mut i = 0;
+    let mut start = 0;
+    let mut bold = false;
+    let mut ital = false;
+    while i < b.len() {
+        let rest = &t[i..];
+        let flush = |out: &mut Buf, from: usize, to: usize| escape(out, &t[from..to]);
+        if rest.starts_with("**") {
+            flush(out, start, i);
+            out.push(if bold { "</strong>" } else { "<strong>" });
+            bold = !bold;
+            i += 2;
+            start = i;
+        } else if b[i] == b'*' || b[i] == b'_' && (i == 0 || b[i - 1] == b' ' || ital) {
+            flush(out, start, i);
+            out.push(if ital { "</em>" } else { "<em>" });
+            ital = !ital;
+            i += 1;
+            start = i;
+        } else if b[i] == b'`' {
+            if let Some(end) = rest[1..].find('`') {
+                flush(out, start, i);
+                out.push("<code>");
+                escape(out, &rest[1..1 + end]);
+                out.push("</code>");
+                i += end + 2;
+                start = i;
+            } else {
+                i += 1;
+            }
+        } else if b[i] == b'[' {
+            let link = rest.find("](").and_then(|m| rest[m..].find(')').map(|e| (m, m + e)));
+            if let Some((m, e)) = link {
+                flush(out, start, i);
+                out.push("<a href=\"");
+                escape(out, &rest[m + 2..e]);
+                out.push("\">");
+                escape(out, &rest[1..m]);
+                out.push("</a>");
+                i += e + 1;
+                start = i;
+            } else {
+                i += 1;
+            }
+        } else {
+            // Whole letters: Serbian and Cyrillic take two bytes.
+            i += rest.chars().next().map_or(1, char::len_utf8);
+        }
+    }
+    escape(out, &t[start..]);
+    if ital {
+        out.push("</em>");
+    }
+    if bold {
+        out.push("</strong>");
+    }
+}
+
+/// The marks gone from one line (for text, VIEW and PDF): `**b**` → b,
+/// `[t](u)` → t (u).
+fn plain(t: &str, out: &mut Buf) {
+    let mut rest = t;
+    while !rest.is_empty() {
+        if let Some(r) = rest.strip_prefix("**") {
+            rest = r;
+        } else if rest.starts_with('`') || rest.starts_with('*') {
+            rest = &rest[1..];
+        } else if rest.starts_with('[') && rest.contains("](") {
+            let m = rest.find("](").unwrap_or(0);
+            match rest[m..].find(')') {
+                Some(e) => {
+                    out.push(&rest[1..m]);
+                    out.push(" (");
+                    out.push(&rest[m + 2..m + e]);
+                    out.push(")");
+                    rest = &rest[m + e + 1..];
+                }
+                None => {
+                    out.push("[");
+                    rest = &rest[1..];
+                }
+            }
+        } else {
+            let c = rest.chars().next().unwrap_or(' ');
+            let mut e = [0u8; 4];
+            out.push(c.encode_utf8(&mut e));
+            rest = &rest[c.len_utf8()..];
+        }
+    }
+}
+
+/// One block of a Markdown document.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Kind {
+    Heading(u8),
+    Para,
+    Bullet,
+    Number,
+    Quote,
+    Code,
+    Rule,
+    Blank,
+}
+
+fn kind(line: &str, in_code: bool) -> (Kind, &str) {
+    let t = line.trim_end();
+    if in_code {
+        return (Kind::Code, t);
+    }
+    let s = t.trim_start();
+    if s.is_empty() {
+        return (Kind::Blank, s);
+    }
+    for (p, k) in [("### ", 3), ("## ", 2), ("# ", 1)] {
+        if let Some(r) = s.strip_prefix(p) {
+            return (Kind::Heading(k), r.trim());
+        }
+    }
+    if s == "---" || s == "***" {
+        return (Kind::Rule, s);
+    }
+    if let Some(r) = s.strip_prefix("- ").or_else(|| s.strip_prefix("* ")) {
+        return (Kind::Bullet, r);
+    }
+    if let Some(dot) = s.find(". ") {
+        if dot > 0 && dot < 4 && s[..dot].bytes().all(|b| b.is_ascii_digit()) {
+            return (Kind::Number, &s[dot + 2..]);
+        }
+    }
+    if let Some(r) = s.strip_prefix("> ") {
+        return (Kind::Quote, r);
+    }
+    (Kind::Para, s)
+}
+
+/// The first heading, for the title.
+fn title(md: &str) -> &str {
+    md.lines().find_map(|l| l.trim_start().strip_prefix("# ")).map_or("Quill", str::trim)
+}
+
+/// Markdown to the body of an XHTML page.
+fn md_to_html(md: &str, out: &mut Buf) {
+    let mut open: Option<Kind> = None;
+    let mut code = false;
+    let close = |out: &mut Buf, open: &mut Option<Kind>| match open.take() {
+        Some(Kind::Para) => out.push("</p>\n"),
+        Some(Kind::Bullet) => out.push("</ul>\n"),
+        Some(Kind::Number) => out.push("</ol>\n"),
+        Some(Kind::Quote) => out.push("</blockquote>\n"),
+        _ => {}
+    };
+    for line in md.lines() {
+        if line.trim_start().starts_with("```") {
+            close(out, &mut open);
+            out.push(if code { "</pre>\n" } else { "<pre>" });
+            code = !code;
+            continue;
+        }
+        let (k, text) = kind(line, code);
+        match k {
+            Kind::Code => {
+                escape(out, text);
+                out.push("\n");
+            }
+            Kind::Blank => close(out, &mut open),
+            Kind::Rule => {
+                close(out, &mut open);
+                out.push("<hr />\n");
+            }
+            Kind::Heading(n) => {
+                close(out, &mut open);
+                let tag = [b'h', b'0' + n];
+                out.push("<");
+                out.bytes(&tag);
+                out.push(">");
+                inline(out, text);
+                out.push("</");
+                out.bytes(&tag);
+                out.push(">\n");
+            }
+            Kind::Para | Kind::Quote => {
+                if open != Some(k) {
+                    close(out, &mut open);
+                    out.push(if k == Kind::Para { "<p>" } else { "<blockquote>" });
+                    open = Some(k);
+                } else {
+                    out.push(if k == Kind::Para { "\n" } else { "<br />" });
+                }
+                inline(out, text);
+            }
+            Kind::Bullet | Kind::Number => {
+                if open != Some(k) {
+                    close(out, &mut open);
+                    out.push(if k == Kind::Bullet { "<ul>\n" } else { "<ol>\n" });
+                    open = Some(k);
+                }
+                out.push("<li>");
+                inline(out, text);
+                out.push("</li>\n");
+            }
+        }
+    }
+    close(out, &mut open);
+    if code {
+        out.push("</pre>\n");
+    }
+}
+
+const STYLE: &str = "body{font-family:sans-serif;max-width:42em;margin:2em auto;line-height:1.5;padding:0 1em}\
+code,pre{font-family:monospace;background:#f2f2f2}pre{padding:.6em}blockquote{border-left:3px solid #0d6f78;margin-left:0;padding-left:1em;color:#444}";
+
+fn html_page(md: &str, lang: &str, out: &mut Buf) {
+    out.push("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"");
+    out.push(lang);
+    out.push("\" xml:lang=\"");
+    out.push(lang);
+    out.push("\">\n<head>\n<meta charset=\"utf-8\" />\n<title>");
+    escape(out, title(md));
+    out.push("</title>\n<style>");
+    out.push(STYLE);
+    out.push("</style>\n</head>\n<body>\n");
+    md_to_html(md, out);
+    out.push("</body>\n</html>\n");
+}
+
+/// The lines of the document as text, each with its style (0 body, 1 big
+/// heading, 2 heading, 3 code), wrapped at `width` letters.
+fn text_lines(md: &str, width: usize, mut f: impl FnMut(u8, &str)) {
+    let mut code = false;
+    let mut n = 0;
+    for line in md.lines() {
+        if line.trim_start().starts_with("```") {
+            code = !code;
+            continue;
+        }
+        let (k, text) = kind(line, code);
+        let mut tmp = [0u8; 1024];
+        let mut b = Buf::new(&mut tmp);
+        let (style, lead) = match k {
+            Kind::Heading(1) => (1, ""),
+            Kind::Heading(_) => (2, ""),
+            Kind::Bullet => (0, "  • "),
+            Kind::Number => {
+                n += 1;
+                (0, "  ")
+            }
+            Kind::Quote => (0, "  | "),
+            Kind::Code => (3, "    "),
+            Kind::Rule => (0, ""),
+            _ => (0, ""),
+        };
+        if k != Kind::Number {
+            if k != Kind::Blank {
+                n = if matches!(k, Kind::Para | Kind::Heading(_)) { 0 } else { n };
+            }
+        }
+        b.push(lead);
+        if k == Kind::Number {
+            b.num(n);
+            b.push(". ");
+        }
+        if k == Kind::Rule {
+            b.push("————————————————————");
+        } else if k == Kind::Code {
+            b.push(text);
+        } else {
+            plain(text, &mut b);
+        }
+        let all = core::str::from_utf8(b.done()).unwrap_or("");
+        // Wrap on spaces.
+        let mut rest = all;
+        loop {
+            if rest.chars().count() <= width {
+                f(style, rest);
+                break;
+            }
+            let cut = rest
+                .char_indices()
+                .take(width)
+                .filter(|(_, c)| *c == ' ')
+                .last()
+                .map_or_else(|| rest.char_indices().nth(width).map_or(rest.len(), |(i, _)| i), |(i, _)| i);
+            f(style, &rest[..cut]);
+            rest = rest[cut..].trim_start();
+            if rest.is_empty() {
+                break;
+            }
+        }
+    }
+}
+
+/// A letter in the PDF's WinAnsi: Serbian Latin š and ž are there; č, ć
+/// and đ become c, c and dj; Cyrillic is written in Latin.
+fn win_ansi(c: char, out: &mut Buf) {
+    let s: &str = match c {
+        'š' => return out.bytes(&[0x9A]),
+        'Š' => return out.bytes(&[0x8A]),
+        'ž' => return out.bytes(&[0x9E]),
+        'Ž' => return out.bytes(&[0x8E]),
+        '•' => return out.bytes(&[0x95]),
+        '—' => return out.bytes(&[0x97]),
+        'č' | 'ć' => "c",
+        'Č' | 'Ć' => "C",
+        'đ' => "dj",
+        'Đ' => "Dj",
+        '(' => "\\(",
+        ')' => "\\)",
+        '\\' => "\\\\",
+        c if (c as u32) < 0x7F && (c as u32) >= 0x20 => {
+            let mut e = [0u8; 4];
+            return out.push(c.encode_utf8(&mut e));
+        }
+        c => {
+            // Cyrillic, letter for letter (а..ш and the Serbian ones).
+            const CYR: [(char, &str); 30] = [
+                ('а', "a"),
+                ('б', "b"),
+                ('в', "v"),
+                ('г', "g"),
+                ('д', "d"),
+                ('ђ', "dj"),
+                ('е', "e"),
+                ('ж', "\u{17e}"),
+                ('з', "z"),
+                ('и', "i"),
+                ('ј', "j"),
+                ('к', "k"),
+                ('л', "l"),
+                ('љ', "lj"),
+                ('м', "m"),
+                ('н', "n"),
+                ('њ', "nj"),
+                ('о', "o"),
+                ('п', "p"),
+                ('р', "r"),
+                ('с', "s"),
+                ('т', "t"),
+                ('ћ', "c"),
+                ('у', "u"),
+                ('ф', "f"),
+                ('х', "h"),
+                ('ц', "c"),
+                ('ч', "c"),
+                ('џ', "dz"),
+                ('ш', "\u{161}"),
+            ];
+            let low = c.to_lowercase().next().unwrap_or(c);
+            match CYR.iter().find(|(k, _)| *k == low) {
+                Some((_, l)) => {
+                    for (i, ch) in l.chars().enumerate() {
+                        let ch = if i == 0 && low != c { ch.to_uppercase().next().unwrap_or(ch) } else { ch };
+                        win_ansi(ch, out);
+                    }
+                    return;
+                }
+                None => "?",
+            }
+        }
+    };
+    out.push(s);
+}
+
+/// The document as an A4 PDF: Helvetica, headings in Helvetica-Bold, code
+/// in Courier, page numbers at the bottom.
+fn pdf(md: &str, out: &mut Buf) -> usize {
+    // Objects 1 catalog, 2 pages, 3 to 5 fonts, then per page a page and
+    // its contents. Offsets for the cross-reference table.
+    let mut offs = [0usize; 512];
+    let mut pages = 0usize;
+    out.push("%PDF-1.4\n%\u{e2}\u{e3}\n");
+    let mut page = [0u8; 24 * 1024];
+    let mut pb = Buf::new(&mut page);
+    let mut y = 0i32;
+    let mut started = false;
+    let mut obj = 6usize;
+    let mut kids = [0usize; 200];
+    let finish_page = |out: &mut Buf,
+                       pb: &mut Buf,
+                       pages: &mut usize,
+                       obj: &mut usize,
+                       offs: &mut [usize; 512],
+                       kids: &mut [usize; 200]| {
+        if *pages >= kids.len() || *obj + 2 >= offs.len() {
+            return;
+        }
+        // Page number.
+        pb.push("BT /F1 9 Tf 290 30 Td (");
+        pb.num(*pages + 1);
+        pb.push(") Tj ET\n");
+        let (pobj, cobj) = (*obj, *obj + 1);
+        offs[pobj] = out.n;
+        out.num(pobj);
+        out.push(" 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents ");
+        out.num(cobj);
+        out.push(" 0 R >>\nendobj\n");
+        offs[cobj] = out.n;
+        out.num(cobj);
+        out.push(" 0 obj\n<< /Length ");
+        out.num(pb.n);
+        out.push(" >>\nstream\n");
+        out.bytes(pb.done());
+        out.push("\nendstream\nendobj\n");
+        kids[*pages] = pobj;
+        *pages += 1;
+        *obj += 2;
+        pb.n = 0;
+    };
+    text_lines(md, 86, |style, line| {
+        let (font, size, lead) = match style {
+            1 => ("/F2", 18, 28),
+            2 => ("/F2", 14, 22),
+            3 => ("/F3", 10, 14),
+            _ => ("/F1", 11, 15),
+        };
+        if !started || y - lead < 56 {
+            if started {
+                finish_page(out, &mut pb, &mut pages, &mut obj, &mut offs, &mut kids);
+            }
+            started = true;
+            y = 842 - 56;
+        }
+        y -= lead;
+        pb.push("BT ");
+        pb.push(font);
+        pb.push(" ");
+        pb.num(size);
+        pb.push(" Tf 56 ");
+        pb.num(y as usize);
+        pb.push(" Td (");
+        for c in line.chars() {
+            win_ansi(c, &mut pb);
+        }
+        pb.push(") Tj ET\n");
+    });
+    if !started || pb.n > 0 {
+        finish_page(out, &mut pb, &mut pages, &mut obj, &mut offs, &mut kids);
+    }
+    offs[1] = out.n;
+    out.push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    offs[2] = out.n;
+    out.push("2 0 obj\n<< /Type /Pages /Count ");
+    out.num(pages);
+    out.push(" /Kids [");
+    for k in &kids[..pages] {
+        out.num(*k);
+        out.push(" 0 R ");
+    }
+    out.push("] >>\nendobj\n");
+    for (i, f) in ["Helvetica", "Helvetica-Bold", "Courier"].iter().enumerate() {
+        offs[3 + i] = out.n;
+        out.num(3 + i);
+        out.push(" 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /");
+        out.push(f);
+        out.push(" /Encoding /WinAnsiEncoding >>\nendobj\n");
+    }
+    let xref = out.n;
+    out.push("xref\n0 ");
+    out.num(obj);
+    out.push("\n0000000000 65535 f \n");
+    for o in &offs[1..obj] {
+        let mut d = [b'0'; 10];
+        let mut v = *o;
+        for k in (0..10).rev() {
+            d[k] = b'0' + (v % 10) as u8;
+            v /= 10;
+        }
+        out.bytes(&d);
+        out.push(" 00000 n \n");
+    }
+    out.push("trailer\n<< /Size ");
+    out.num(obj);
+    out.push(" /Root 1 0 R >>\nstartxref\n");
+    out.num(xref);
+    out.push("\n%%EOF\n");
+    pages
+}
+
+/// The document as an EPUB 3 book.
+fn epub(md: &str, lang: &str, zip: &mut [u8], scratch: &mut [u8]) -> Option<usize> {
+    let (date, time) = neo_zip::dos_time(neo_rt::clock());
+    let mut w = neo_zip::Writer::new(zip);
+    // The mimetype first and stored, as EPUB asks.
+    w.add("mimetype", b"application/epub+zip", date, time).ok()?;
+    w.add(
+        "META-INF/container.xml",
+        b"<?xml version=\"1.0\"?>\n<container version=\"1.0\" xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\">\n<rootfiles><rootfile full-path=\"OEBPS/content.opf\" media-type=\"application/oebps-package+xml\"/></rootfiles>\n</container>\n",
+        date,
+        time,
+    )
+    .ok()?;
+    let mut b = Buf::new(scratch);
+    b.push("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\" unique-identifier=\"id\">\n<metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<dc:identifier id=\"id\">urn:neo:quill:");
+    b.num(neo_rt::clock() as usize);
+    b.push("</dc:identifier>\n<dc:title>");
+    escape(&mut b, title(md));
+    b.push("</dc:title>\n<dc:language>");
+    b.push(lang);
+    b.push("</dc:language>\n<meta property=\"dcterms:modified\">2026-01-01T00:00:00Z</meta>\n</metadata>\n<manifest>\n<item id=\"nav\" href=\"nav.xhtml\" media-type=\"application/xhtml+xml\" properties=\"nav\"/>\n<item id=\"text\" href=\"text.xhtml\" media-type=\"application/xhtml+xml\"/>\n</manifest>\n<spine><itemref idref=\"text\"/></spine>\n</package>\n");
+    if b.full {
+        return None;
+    }
+    let n = b.n;
+    w.add_packed("OEBPS/content.opf", &scratch[..n], date, time).ok()?;
+    let mut b = Buf::new(scratch);
+    b.push("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:epub=\"http://www.idpf.org/2007/ops\">\n<head><title>");
+    escape(&mut b, title(md));
+    b.push("</title></head>\n<body><nav epub:type=\"toc\"><ol><li><a href=\"text.xhtml\">");
+    escape(&mut b, title(md));
+    b.push("</a></li></ol></nav></body>\n</html>\n");
+    let n = b.n;
+    w.add_packed("OEBPS/nav.xhtml", &scratch[..n], date, time).ok()?;
+    let mut b = Buf::new(scratch);
+    html_page(md, lang, &mut b);
+    if b.full {
+        return None;
+    }
+    let n = b.n;
+    w.add_packed("OEBPS/text.xhtml", &scratch[..n], date, time).ok()?;
+    w.finish().ok()
+}
+
+/// `name` with its extension changed to `ext` (".html").
+fn renamed(name: &str, ext: &str, out: &mut [u8; 128]) -> usize {
+    let base =
+        name.rfind('.').filter(|&d| !name[d..].contains('/') && !name[d..].contains(':')).map_or(name, |d| &name[..d]);
+    let mut b = Buf::new(out);
+    b.push(base);
+    b.push(ext);
+    b.n
+}
+
+fn doc_lang() -> &'static str {
+    if crate::dos_lang() >= 2 {
+        "sr"
+    } else {
+        "en"
+    }
+}
+
+pub fn command(shell: &mut Shell, arg: &str) {
+    let mut w = arg.split_whitespace();
+    let first = w.next().unwrap_or("");
+    let is = |a: &str, b: &str| first.eq_ignore_ascii_case(a) || first.eq_ignore_ascii_case(b);
+    if first.is_empty() {
+        println!(
+            "{}",
+            tr(
+                "Pero (QUILL): piši u tri režima, izvezi u HTML, EPUB i PDF.",
+                "Quill (QUILL): write in three modes, export to HTML, EPUB and PDF."
+            )
+        );
+        println!(
+            "  QUILL NEW <{}>           {}",
+            tr("fajl", "file").as_str(),
+            tr("nov dokument (.txt, .md, .html)", "a new document (.txt, .md, .html)").as_str()
+        );
+        println!(
+            "  QUILL VIEW <{}>          {}",
+            tr("fajl", "file").as_str(),
+            tr("Markdown prikazan, bez oznaka", "Markdown shown, without the marks").as_str()
+        );
+        println!(
+            "  QUILL MODE <{}> TEXT|MARKDOWN|HTML   {}",
+            tr("fajl", "file").as_str(),
+            tr("u drugi režim", "into another mode").as_str()
+        );
+        println!(
+            "  QUILL EXPORT <{}> HTML|EPUB|PDF [TO <{}>]",
+            tr("fajl", "file").as_str(),
+            tr("izlaz", "out").as_str()
+        );
+        return;
+    }
+    if is("new", "nov") {
+        let Some(file) = w.next() else {
+            println!("QUILL NEW <file.txt|file.md|file.html>");
+            return;
+        };
+        let text: &str = match mode_of(file) {
+            Mode::Markdown => "# Naslov · Title\n\nPrvi pasus. **Podebljano**, *iskošeno*, [link](https://example.org).\n\n- jedan · one\n- dva · two\n",
+            Mode::Html => "<!DOCTYPE html>\n<html lang=\"sr\"><head><meta charset=\"utf-8\"><title>Naslov</title></head>\n<body><h1>Naslov · Title</h1><p>Prvi pasus.</p></body></html>\n",
+            Mode::Text => "Naslov · Title\n\nPrvi pasus.\n",
+        };
+        if shell.put(file, text.as_bytes()) {
+            println!("{} {} ({})", tr("Nov dokument:", "New document:"), file, mode_word(mode_of(file)).as_str());
+        }
+        return;
+    }
+    let Some(file) = w.next() else {
+        println!("QUILL {} <file>", first);
+        return;
+    };
+    let inbuf = unsafe { &mut *core::ptr::addr_of_mut!(IN) };
+    let Some(n) = shell.read_all(file, inbuf) else {
+        crate::no_file(file);
+        return;
+    };
+    let text = core::str::from_utf8(&inbuf[..n]).unwrap_or("");
+    let out = unsafe { &mut *core::ptr::addr_of_mut!(OUT) };
+    if is("view", "prikazi") || is("show", "pokazi") {
+        println!("{} {} ({})", tr("Pero:", "Quill:"), file, mode_word(mode_of(file)).as_str());
+        let md;
+        let shown = if mode_of(file) == Mode::Html {
+            md = html_to_text(text, out);
+            md
+        } else {
+            text
+        };
+        text_lines(shown, 76, |style, line| {
+            println!("{}", line);
+            if style == 1 || style == 2 {
+                let n = line.chars().count();
+                let mark = if style == 1 { "=" } else { "-" };
+                let mut u = neo_rt::lang::Txt::new();
+                for _ in 0..n.min(76) {
+                    u.push(mark);
+                }
+                println!("{}", u.as_str());
+            }
+        });
+        return;
+    }
+    if is("mode", "rezim") {
+        let to = w.next().unwrap_or("");
+        let (mode, ext) = match to.to_ascii_lowercase_first() {
+            b't' => (Mode::Text, ".txt"),
+            b'm' => (Mode::Markdown, ".md"),
+            b'h' => (Mode::Html, ".html"),
+            _ => {
+                println!("QUILL MODE <file> TEXT|MARKDOWN|HTML");
+                return;
+            }
+        };
+        let from = mode_of(file);
+        let mut b = Buf::new(out);
+        match (from, mode) {
+            (Mode::Markdown, Mode::Html) => html_page(text, doc_lang(), &mut b),
+            (Mode::Markdown, Mode::Text) => text_lines(text, 76, |_, l| {
+                b.push(l);
+                b.push("\n");
+            }),
+            (Mode::Html, _) => {
+                let mut tmp = [0u8; 8];
+                let _ = &mut tmp;
+                let inbuf2 = unsafe { &mut *core::ptr::addr_of_mut!(ZIP) };
+                let t = html_to_text(text, inbuf2);
+                if mode == Mode::Markdown {
+                    b.push("# ");
+                }
+                b.push(t);
+            }
+            (Mode::Text, Mode::Html) => {
+                // Plain text: each paragraph a <p>, nothing else.
+                let mut md = Buf::new(unsafe { &mut *core::ptr::addr_of_mut!(ZIP) });
+                for l in text.lines() {
+                    escape(&mut md, l);
+                    md.push("\n");
+                }
+                let m = md.n;
+                let esc = core::str::from_utf8(&unsafe { &*core::ptr::addr_of!(ZIP) }[..m]).unwrap_or("");
+                html_page(esc, doc_lang(), &mut b);
+            }
+            _ => b.push(text),
+        }
+        let m = b.n;
+        let mut name = [0u8; 128];
+        let k = renamed(file, ext, &mut name);
+        let name = core::str::from_utf8(&name[..k]).unwrap_or("out.txt");
+        if shell.put(name, &out[..m]) {
+            println!(
+                "{} {} → {} ({})",
+                tr("Pero, nov režim:", "Quill, new mode:"),
+                file,
+                name,
+                mode_word(mode).as_str()
+            );
+        }
+        return;
+    }
+    if is("export", "izvoz") || is("izvezi", "save") {
+        let kindw = w.next().unwrap_or("");
+        let target = match (w.next(), w.next()) {
+            (Some(t), Some(o)) if t.eq_ignore_ascii_case("to") || t.eq_ignore_ascii_case("u") => Some(o),
+            _ => None,
+        };
+        let md = if mode_of(file) == Mode::Html {
+            html_to_text(text, unsafe { &mut *core::ptr::addr_of_mut!(ZIP) })
+        } else {
+            text
+        };
+        let (ext, bytes, what): (&str, usize, &str) = match kindw.to_ascii_lowercase_first() {
+            b'h' => {
+                let mut b = Buf::new(out);
+                html_page(md, doc_lang(), &mut b);
+                (".html", b.n, "HTML")
+            }
+            b'p' => {
+                let mut b = Buf::new(out);
+                let pages = pdf(md, &mut b);
+                let _ = pages;
+                (".pdf", b.n, "PDF")
+            }
+            b'e' => {
+                let zip = unsafe { &mut *core::ptr::addr_of_mut!(ZIP) };
+                // The pages are made in OUT, the book in ZIP; copy back.
+                let Some(z) = epub(md, doc_lang(), zip, out) else {
+                    println!("QUILL: {}", tr("knjiga je prevelika.", "the book is too large."));
+                    return;
+                };
+                out[..z].copy_from_slice(&zip[..z]);
+                (".epub", z, "EPUB")
+            }
+            _ => {
+                println!("QUILL EXPORT <file> HTML|EPUB|PDF [TO <out>]");
+                return;
+            }
+        };
+        let mut name = [0u8; 128];
+        let name = match target {
+            Some(t) => t,
+            None => {
+                let k = renamed(file, ext, &mut name);
+                core::str::from_utf8(&name[..k]).unwrap_or("out")
+            }
+        };
+        if shell.put(name, &out[..bytes]) {
+            println!(
+                "{} {} → {} ({}, {} {})",
+                tr("Pero, izvoz:", "Quill, export:"),
+                file,
+                name,
+                what,
+                bytes,
+                tr("bajtova", "bytes").as_str()
+            );
+            let mut note = neo_rt::lang::Txt::new();
+            note.push(tr("Pero: izvezeno ", "Quill: exported ").as_str());
+            note.push(name);
+            let _ = neo_rt::notify(note.as_str(), 0);
+        }
+        return;
+    }
+    println!("QUILL [NEW|VIEW|MODE|EXPORT] <file> …");
+}
+
+/// The words of an HTML page, without its tags (for VIEW and MODE).
+fn html_to_text<'a>(html: &str, buf: &'a mut [u8]) -> &'a str {
+    let mut b = Buf::new(buf);
+    let mut in_tag = false;
+    let mut skip = false;
+    let mut tag = [0u8; 8];
+    let mut tn = 0;
+    let mut chars = html.chars().peekable();
+    while let Some(c) = chars.next() {
+        if in_tag {
+            if c == '>' {
+                in_tag = false;
+                let t = &tag[..tn];
+                if t.eq_ignore_ascii_case(b"style")
+                    || t.eq_ignore_ascii_case(b"script")
+                    || t.eq_ignore_ascii_case(b"title")
+                {
+                    skip = true;
+                } else if t.eq_ignore_ascii_case(b"/style")
+                    || t.eq_ignore_ascii_case(b"/script")
+                    || t.eq_ignore_ascii_case(b"/title")
+                {
+                    skip = false;
+                } else if matches!(
+                    t,
+                    b"p" | b"/p" | b"br" | b"br/" | b"/h1" | b"/h2" | b"/h3" | b"/li" | b"li" | b"h1" | b"h2" | b"h3"
+                ) {
+                    b.push("\n");
+                    if t == b"h1" {
+                        b.push("# ");
+                    } else if t == b"h2" || t == b"h3" {
+                        b.push("## ");
+                    } else if t == b"li" {
+                        b.push("- ");
+                    }
+                }
+            } else if tn < tag.len() && c != ' ' && !(tn > 0 && tag[0] != b'/' && c == '/') {
+                if c.is_ascii() && !(tn > 0 && tag[..tn].contains(&b' ')) {
+                    tag[tn] = c.to_ascii_lowercase() as u8;
+                    tn += 1;
+                }
+            } else if c == ' ' {
+                tn = tn.min(tag.len());
+                // Attributes follow: the tag's name is whole.
+                while chars.peek().is_some_and(|&n| n != '>') {
+                    chars.next();
+                }
+            }
+            continue;
+        }
+        if c == '<' {
+            in_tag = true;
+            tn = 0;
+            continue;
+        }
+        if skip {
+            continue;
+        }
+        if c == '&' {
+            let mut ent = [0u8; 8];
+            let mut k = 0;
+            while let Some(&n) = chars.peek() {
+                chars.next();
+                if n == ';' || k == ent.len() {
+                    break;
+                }
+                ent[k] = n as u8;
+                k += 1;
+            }
+            b.push(match &ent[..k] {
+                b"amp" => "&",
+                b"lt" => "<",
+                b"gt" => ">",
+                b"quot" => "\"",
+                b"nbsp" => " ",
+                _ => "?",
+            });
+            continue;
+        }
+        let mut e = [0u8; 4];
+        b.push(c.encode_utf8(&mut e));
+    }
+    let n = b.n;
+    core::str::from_utf8(&buf[..n]).unwrap_or("")
+}
+
+trait FirstLower {
+    fn to_ascii_lowercase_first(&self) -> u8;
+}
+impl FirstLower for str {
+    fn to_ascii_lowercase_first(&self) -> u8 {
+        self.bytes().next().unwrap_or(b' ').to_ascii_lowercase()
+    }
+}

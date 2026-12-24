@@ -130,6 +130,15 @@ An arrow, frame or number is added on top by a small script from a text file (`h
 
 The repository already has a beta manual (HTML) and demos in `docs/html/`, and six PDF documents. The first step is to move these into the one-source build, then add the in-system Help program once the desktop exists.
 
+## Help learns where it falls short (23 December 2026, step 369)
+
+| Who | What |
+| --- | --- |
+| End user | Every open topic has a *Nije pomoglo · Did not help* button; Dijana thanks you |
+| Power user | `HELP NOTHELPED <topic>`, `HELP FEEDBACK` (which pages did not help, how often), `HELP REVIEW` (the list every release goes through) |
+
+The notes stay in `DH0:helpnotes` on this computer; nothing is sent. Inspired by: "Was this page helpful?" on documentation sites (Microsoft Docs 2016, MDN 2017).
+
 ## Build tool
 
 `scripts/build-docs.sh` uses `pandoc` for HTML and `wkhtmltopdf` for PDF, both free software. It is a first version and has been tested only on the documents in this folder. `scripts/build-guide.py` builds the published guide in `guide/` (HTML for both languages with an index, and one PDF per language); it needs only pandoc and, for the PDF, wkhtmltopdf or a headless Chrome. Run it after changing any page in `docs/`.

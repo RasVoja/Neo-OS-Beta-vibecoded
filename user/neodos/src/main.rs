@@ -105,6 +105,7 @@ mod fonts;
 mod groups;
 mod guide;
 mod health;
+mod helpfb;
 mod hw;
 mod install;
 mod jpeg;
@@ -114,13 +115,16 @@ mod level;
 mod libapis;
 mod libstat;
 mod lockscreen;
+mod looks;
 mod morphos;
 mod nettools;
 mod notes;
 mod offline;
+mod pointer;
 mod prefs;
 mod printing;
 mod progdocs;
+mod quill;
 mod redirect;
 mod rescue;
 mod scripts;
@@ -1825,6 +1829,11 @@ fn lower<'a>(word: &str, buf: &'a mut [u8; 16]) -> &'a str {
 
 /// The commands, for "did you mean" (step 131).
 const COMMANDS: &[&str] = &[
+    "clash",
+    "pointer",
+    "pokazivac",
+    "quill",
+    "pero",
     "talas",
     "ritam",
     "kiselina",
@@ -4325,6 +4334,14 @@ fn set_var(arg: &str) {
         };
         let _ = neo_rt::grab(KEYBOARD, 5, place);
     }
+    // The ICE stipple on the desk (step 267): ICE STIPPLE ON or OFF.
+    if name.eq_ignore_ascii_case("icestipple") {
+        neo_rt::tell_desk(neo_rt::LOOK_FX, 2, text.trim().eq_ignore_ascii_case("on") as u64);
+    }
+    // The pointer follows the look (step 370) and your own pointer (371).
+    if name.eq_ignore_ascii_case("pointertheme") {
+        neo_rt::tell_desk(neo_rt::POINTER_THEME, !text.trim().eq_ignore_ascii_case("off") as u64, 0);
+    }
     // The goodbye screens (step 875): GOODBYE ON or OFF.
     if name.eq_ignore_ascii_case("goodbye") {
         neo_rt::tell_desk(neo_rt::GOODBYE, !text.trim().eq_ignore_ascii_case("off") as u64, 0);
@@ -4820,7 +4837,7 @@ fn lang_number(text: &str) -> u64 {
 /// The high-contrast look's number (step 150).
 const CONTRAST_LOOK: u64 = 7;
 
-const LOOK_CHOICES: [(u64, &str, &str); 8] = [
+const LOOK_CHOICES: [(u64, &str, &str); 17] = [
     neo_look::choice(0),
     neo_look::choice(1),
     neo_look::choice(2),
@@ -4829,6 +4846,15 @@ const LOOK_CHOICES: [(u64, &str, &str); 8] = [
     neo_look::choice(5),
     neo_look::choice(6),
     neo_look::choice(7),
+    neo_look::choice(8),
+    neo_look::choice(9),
+    neo_look::choice(10),
+    neo_look::choice(11),
+    neo_look::choice(12),
+    neo_look::choice(13),
+    neo_look::choice(14),
+    neo_look::choice(15),
+    neo_look::choice(16),
 ];
 
 /// The desk's number for a look's word: 1 ICE Look (ICE 4), 3 ICE 8 (the
@@ -4874,7 +4900,12 @@ fn look_menu(keys: &mut Keyboard, hist: &mut History, at_start: bool) {
             println!("Look: {} stays.", look_name(now));
             return;
         }
-        [d @ b'1'..=b'7'] => LOOK_CHOICES[(d - b'1') as usize].2,
+        // 1 to 17 (since 23 December 2026 there are more than nine).
+        t if t.iter().all(u8::is_ascii_digit)
+            && (1..=LOOK_CHOICES.len()).contains(&(text.parse::<usize>().unwrap_or(0))) =>
+        {
+            LOOK_CHOICES[text.parse::<usize>().unwrap_or(1) - 1].2
+        }
         [b'a' | b'A'] => {
             setenv("save lookmenu on");
             println!("The chooser comes at every start now (N, or UNSETENV SAVE lookmenu, turns it off).");
@@ -4889,7 +4920,7 @@ fn look_menu(keys: &mut Keyboard, hist: &mut History, at_start: bool) {
             LOOK_CHOICES.iter().find(|c| c.0 == look_number(text)).map_or("silver", |c| c.2)
         }
         _ => {
-            println!("LOOKMENU: 1 to 7, A, N or Enter. Look: {} stays.", look_name(now));
+            println!("LOOKMENU: 1 to {}, A, N or Enter. Look: {} stays.", LOOK_CHOICES.len(), look_name(now));
             return;
         }
     };
@@ -5912,6 +5943,18 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("clip") || is("ostava") {
         // CLIP [LAST|LATIN|CYRILLIC|<text>] (step 771): the clipboard.
         clip::command(shell, arg);
+    } else if is("clash") {
+        // CLASH (step 308): the Spectrum's loading stripes and colour clash.
+        looks::clash();
+    } else if is("ice") {
+        // ICE STIPPLE ON|OFF (step 267, Q3).
+        looks::ice(arg);
+    } else if is("pointer") || is("pokazivac") || is("pokazivač") {
+        // POINTER [THEME ON|OFF|SHOW|EDIT|SET|SAVE|RESET] (steps 370, 371).
+        pointer::command(arg);
+    } else if is("quill") || is("pero") {
+        // QUILL (SR PERO, steps 194, 195, 197): modes, Markdown, export.
+        quill::command(shell, arg);
     } else if is("calendar") || is("kalendar") || is("cal") {
         calendar::command(arg);
     } else if is("offline") || is("bezmreze") || is("bezmreže") {
@@ -6668,6 +6711,8 @@ fn neo_main() -> i64 {
         }
         scripts::load();
         let n = load_envarc(true);
+        // Your own pointer (step 371), if you made one.
+        pointer::load_at_start();
         if n > 0 {
             if dos_lang() >= 2 {
                 println!("ENV: {} {}", tr("podešavanja iz ENVARC:", ""), n);

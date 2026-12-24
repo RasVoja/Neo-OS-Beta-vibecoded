@@ -4066,6 +4066,39 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: USB sound recording and the volume mixer, UAC 2 tested only by code; the welcome as a real login with profiles (1.1); `SELect ON`, `LOCal`, functions with parameters, `PRINT_USING`; the Meter's energy page and the Eco profile; Hunspell dictionaries; the Sheet view as a window; the Paper look.
 - Tested in QEMU: boot test (redirection, pipes, CLIPS, CD0:, USB sound into a WAV file, TESTER GO with notes and TXT, Win+Shift+P to a BMP, GRAB TO and BMP, welcome and LOGOFF, CALENDAR, ENERGY without a counter, OFFLINE, SPELL FIX, SHEET, BASIC arrays, channels and RENUM). Host tests: neo-basic (procedures, loops, arrays, channels, BEEP, RENUM). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bz.
 - About 1 280 h (689 260, 691 50, 898 70, 899 40, 900 30, 274 90, 218 50, 215 60, 578 70, 579 60, 577 40, 759 50, 761 90, 258 80, 263 40, 260 70, 264 20, 265 40, 503 10, 235 20, menus and docs 40).
+## Round 8 of 23 December 2026: nine new looks, the look chooser, your own pointer, larger screen and text, the reader line, the Time Traveller's car, Help feedback, Quill export (20 steps)
+
+Each step has an easy entry (end user) and a power layer underneath (power user).
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 304 | Ambient look: MorphOS grey-blue, soft titles | View › Choose a look › Ambient, or Win+L | `SETENV SAVE look ambient`, `LOOKMENU 9` |
+| 305 | AmigaOS 4 and AROS looks: blue gradient titles (AmigaOS 4), AROS grey and blue | pick it in the chooser | `SETENV SAVE look os4` / `aros`; `neo-look.library` LOOKS 9 and 11 |
+| 306 | Workbench look: grey-blue with orange, woven desk, square windows | pick it in the chooser | `look workbench`; the weave is wall pattern 3 of the palette |
+| 307 | Gold Cabinet look: black and gold, arcade cabinet colours | pick it in the chooser | `look gold`; the pointer turns gold (370) |
+| 308 | Spectrum look: cyan border, four stripes on titles, `CLASH` with loading stripes and attribute clash | pick Spectrum, type `CLASH` | border width and the 300-tick clash in the palette; desk tag 41 `LOOK_FX` |
+| 309 | GEOS look (dotted desk, lined titles) and SymbOS; the chooser in two columns with a live small preview of each look | View › Choose a look shows every look as a picture | `LOOKMENU 1..17`, `SETENV SAVE look geos|symbos` |
+| 285 | AmigaOS 4 colours for the ICE family's gradients (title2 in the palette) | nothing to do: it is the look | `Palette.title2` for any look |
+| 316 | Grey Office 2000 look | pick it in the chooser | `look office2000` |
+| 267 | ICE stipple desk (Q3), green ICE pointer (Q9) | `ICE STIPPLE ON` | `ENVARC:icestipple`; desk tag 41 a0 2 |
+| 370 | The pointer in the look's colours, always with a visible edge | nothing to do: on by default | `POINTER THEME OFF` (`ENVARC:pointertheme`), desk tag 43 |
+| 371 | Pointer editor: 12 x 19 grid, previews 1x, 2x, 3x, Save, Arrow | View › Pointer editor, click cells, Save | `POINTER SHOW|SET <row> <cells>|SAVE [code]|RESET`, `DH0:pointer` (base64 rows), desk tag 42 |
+| 155 | The whole desk larger, 100 to 300 %, as far as the screen allows (desk stays at least 800 x 600) | Neo › Accessibility, `ACCESS SCALE 150` | `ENVARC:access` scale=; the compositor draws each desk pixel larger (nearest pixel); desk tag 44 a0 1 |
+| 156 | The reader line: names what is under the pointer (menu, window, button, Bar item, clock, Dijana) | `ACCESS READER ON` | desk tag 44 a0 2; the words come from the desk's own map, ready for Orca later |
+| 157 | Larger text in Neo DOS and the reader line, apart from the scale | `ACCESS TEXT 2` | terminal `ESC # 1|2|3`; desk tag 44 a0 3 |
+| 158 | The large profile: scale, text and pointer large in one switch | `ACCESS LARGE ON` | OFF restores the settings saved in `ENVARC:accessbefore` |
+| 365 | The Time Traveller show: the car drives while BACKUP writes, the brass machine before RESTORE | just run BACKUP | desk tag 45; still (no motion) with reduced motion |
+| 369 | Help learns where it falls short: *Did not help* button, `HELP FEEDBACK`, `HELP REVIEW` | click *Did not help* in an open topic | `HELP NOTHELPED <topic>`, `DH0:helpnotes` (nothing is sent), desk tag 46 |
+| 194 | Quill: three modes (text, Markdown, HTML), `QUILL NEW`, `QUILL MODE` | View › Quill, `QUILL NEW note.md` | `QUILL MODE <file> TEXT|MARKDOWN|HTML` (a new file beside the old one) |
+| 195 | Quill Markdown view: headings, lists, bold, links in words | `QUILL VIEW note.md` | the same parser feeds the exports |
+| 197 | Quill export: HTML, EPUB 3, PDF (A4, Helvetica, page numbers) | `QUILL EXPORT note.md PDF` | `… EPUB|HTML TO <out>`; EPUB through `neo-zip.library` |
+
+- Where: `user/neo-look/src/lib.rs` (17 looks), `user/display/src/main.rs` (palettes, wall patterns, the chooser, pointer colours and editor, scale, reader line, Time Traveller strip, *Did not help*), `user/terminal/src/main.rs` (text size), `user/neodos/src/{looks,pointer,access,timetrip,helpfb,quill}.rs`, `user/neo-rt/src/lib.rs` (desk tags 41 to 46).
+- Fixed on the way: Quill's Markdown inline parser stepped bytes and broke on Serbian letters (now by characters); a help line mixed Serbian and English.
+- Not done: 196 (WebKit view, waits for the browser engine); the Quill window (Neo Kit 617 to 619); Orca and AT-SPI2 speech; 316's access letters and Tab order; Gold Cabinet gamepad moves and coin sounds; the Spectrum font and 128 menu; the GEOS page view; SymbOS's Start button; ICE Q6 to Q8, Q10, Q11; the boot screen for the new looks (it shows Neo Silver); the scale is limited by the screen (1920 x 1080 up to 180 %).
+- Tested in QEMU: boot test; screenshots of Spectrum (border, striped titles), Workbench with text size 2, ICE with stipple and the green pointer; serial: QUILL NEW, VIEW, EXPORT PDF, EPUB, HTML, MODE; HELP NOTHELPED, FEEDBACK, REVIEW; POINTER, POINTER SET; ICE STIPPLE ON; ACCESS. Scale above 100 % needs a screen larger than 800 x 600, so it waits for the real PC. Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4cc.
+- About 1 300 h (304 50, 305 60, 306 50, 307 40, 308 90, 309 110 with the chooser, 285 20, 316 30, 267 50, 370 50, 371 110, 155 120, 156 90, 157 50, 158 30, 365 70, 369 60, 194 60, 195 50, 197 140, menus and docs 40).
+
 ## Plan for version 1.3 and reserved steps (23 December 2026, steps 924 to 949 and 960 to 971, docs only)
 
 The owner asked: *"Prepare plan for 1.3 (reserve steps)."* The highest step used on main or in an open pull request was 923 (PR #276), so 1.3 starts at 924.

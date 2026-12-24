@@ -544,6 +544,10 @@ pub fn help_topic(arg: &str) -> Option<&'static str> {
     let (word, how) = arg.rsplit_once(' ').map_or((arg, ""), |(a, b)| (a.trim(), b.trim()));
     let (word, how) = if neo_rt::help::find(word).is_some() && !how.is_empty() { (word, how) } else { (arg, "") };
     let sr = crate::dos_lang() >= 2;
+    // Step 369: HELP NOTHELPED <topic>, HELP FEEDBACK, HELP REVIEW.
+    if let Some(done) = crate::helpfb::command(arg) {
+        return done.then_some("");
+    }
     if word.eq_ignore_ascii_case("topics") || word.eq_ignore_ascii_case("teme") {
         println!(
             "{}",
