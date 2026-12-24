@@ -15,6 +15,7 @@ Vlasnik je tražio (23. decembar 2026): *„Pripremi plan za 1.3 (rezerviši kor
 | DOS, GUI i BASIC | Svaka mogućnost igara dostupna je iz Neo DOS-a, iz prozora i iz Neo BASIC-a. |
 | Meniji | Svaka igra dobija ikonu u Arkadi i stavku u Neo meni › Igre › Neo igre i u padajućem meniju Arkada › Neo igre. |
 | Tasteri | Win se u tekstu piše *Win*. **Nijedna prečica i nijedan podrazumevani taster u igri na Z ili Y** (menjaju mesta između srpskog i engleskog rasporeda). Podrazumevani tasteri: strelice ili W A S D za kretanje, Space za glavnu radnju, Ctrl za drugu, Esc ili P za pauzu. |
+| Igra u mreži | Svaka Neo igra dobija **igru preko LAN-a i interneta** gde odgovara, bez servera kompanije i bez naloga (vlasnik, 24. decembar 2026; koraci 1370, 1371, 1373) |
 | SR i EN | Svaka igra, meni i strana pomoći na srpskom (ćirilica i latinica) i engleskom od prvog builda. |
 
 ## Koliko je 1.2 puna danas
@@ -191,6 +192,32 @@ Vlasnik je tražio (24. decembar 2026): *„U 1.3 treba da ponudimo i pravi Film
 
 **Za krajnjeg korisnika:** jedan klik, *Soba › FilmCraft* ili *Soba › PhotoCraft*, otvara isti fajl u Jednostavnom izgledu. **Za stručnog korisnika:** nivo Stručno pokazuje ceo skup panela FilmCraft-a ili PhotoCraft-a i njihove prečice. **Prilagođavanje:** svaka soba čuva svoj izgled, raspored panela i set tastera po profilu (`ENVARC:film/filmcraft`, `ENVARC:photo/photocraft`). **Srpski ugao:** srpski prevod ide upstream-u ArtCraft-u, a izgled *Yugo VHS* i srpski natpisi iz 1096 su u sobi FilmCraft od prvog dana.
 
+## Tema 7: Epski junaci, naša fantazijska strategija, i igra u mreži za sve naše igre (koraci 1359 do 1373)
+
+Vlasnik je izabrao (24. decembar 2026, opcija A): *našu igru inspirisanu igrom Master of Magic, za 1.3, sa novim pravilima, Neo izgledom i zvukom*; istog dana: ime **Epski junaci** (EN *Epic Heroes*) sa **pravim imenima junaka srpskih epskih pesama**, i **igra preko LAN-a i interneta u 1.3 za sve naše igre**. Ceo plan, pravila i otvorena pitanja u [EPIC-HEROES.sr.md](EPIC-HEROES.sr.md). Samo dokumentacija, ništa nije kodirano. Ti si zduhač, čuvar od oluje iz srpskog folklora, koji okuplja epske junake; vremenski frontovi idu preko mape, a zduhači ih skreću, pa je grad na tuđim poljima prva svađa. Nikakav kod, podaci, tekst, slika ni zvuk originalne igre i nijedan deo bilo koje dekompilacije: ljudi koji pišu igru je ne čitaju (čista soba). Neo nikad ne isporučuje original ni njegove podatke. Epske pesme su javno dobro; naši tekstovi su naši.
+
+| Korak | Faza | Šta | Oko |
+| --- | --- | --- | --- |
+| 1359 | 1 Temelj | Naša knjiga pravila SR i EN, naše `.neotbl` tabele, pravilo čiste sobe, *Inspirisano* i zasluge | 1 č-m |
+| 1360 | 2 Mapa sveta | Mapa Jave (površina) i Nava (donji svet) od šestouglova, generator sa semenom, kladenci, propasti, magla, izometrijski prikaz na `neo-25dgui.library` (796) | 3 č-m |
+| 1361 | 2 Mapa sveta | Gradovi, četiri resursa (hrana, dukati, snaga, ugled), zgrade, pet naroda, nemir i zavetine | 2,5 č-m |
+| 1362 | 2 Mapa sveta | Vremenski frontovi, skretanje, grad na poljima, borba u oblacima | 1,5 č-m |
+| 1363 | 3 Zduhač i junaci | Tvoj zduhač: rod, jedanaest poena na pet škola (Nebo, Voda, Gora, Ognjište, Nav), osobine, istraživanje i bacanje basmi | 3 č-m |
+| 1364 | 3 Zduhač i junaci | **Epski junaci sa pravim imenima** (Kraljević Marko i Šarac, Miloš Obilić, Banović Strahinja, Starina Novak, Relja Krilatica, Zmaj Ognjeni Vuk, Jugovići, Kosovka devojka), jedinice, bestijarij srpskog folklora, predmeti iz kovačnice, Dijana izvidnica | 2 č-m |
+| 1365 | 4 Bitke | Taktičke bitke na polju od šestouglova sa terenom i vremenom sa mape, sama bitka, povlačenje | 3,5 č-m |
+| 1366 | 5 Protivnici | Računarski protivnici sa karakterom, diplomatija, Sabor, Velika oluja i tri načina pobede; samo lokalno, bez AI iz oblaka | 3 č-m |
+| 1367 | 6 Izgled i zvuk | Slike u Neo stilu (naše i CC0 prerađene kroz 926), slike događaja u stilu naivne umetnosti, Gramofonova muzika sa frulom, guslama i tamburicom, oluja u prostornom zvuku (797) | 3 č-m |
+| 1368 | 7 Neo BASIC | Scenariji, događaji i modovi u Neo BASIC-u, uređivač mapa i scenarija u IDE-u (928), čarobnjak *Napravi svoj scenario*, `.neogame` za Riznicu | 2 č-m |
+| 1369 | 8 Završnica | Meniji, ikone, Pomoć SR i EN, tutorijal sa Dijanom, dečji blagi način, kontrole za svakoga, hot seat, testovi sa snimcima, prvo x86_64 (ARM netestiran) | 2 č-m |
+| 1370 | 9 Igra u mreži, sve igre | `neo-netgame.library` na LAN-u za svaku Neo igru: sama nalazi igre, predvorje, čet, lockstep usklađivanje, povratak posle pada veze, posmatrači | 2,5 č-m |
+| 1371 | 9 Igra u mreži, sve igre | Igra preko interneta bez servera kompanije: ti si domaćin ili pokreneš Neo server za igre iz Riznice, kodovi za poziv, probijanje NAT-a i sopstveni relej, šifrovane veze, bez naloga i bez oblaka; dečji profil samo uz „da” roditelja i sa prijateljima | 3 č-m |
+| 1372 | 9 Igra u mreži | Igra u mreži u Epskim junacima: 2 do 6 ljudi, računarski protivnici popunjavaju mesta, potezi redom ili istovremeno, Sabor među ljudima, play by mail | 1,5 č-m |
+| 1373 | 9 Igra u mreži, sve igre | Način koji odgovara svakoj Neo igri iz 924 do 971 (zajednička igra, dvoboji, stolovi za karte, kviz veče), *Igrajmo zajedno* na polici igara; svaka nova Neo igra se planira sa igrom u mreži | 3,5 č-m |
+| | | **Epski junaci** 1359 do 1369 i 1372: 28 č-m; **igra u mreži za sve igre** 1370, 1371, 1373: 9 č-m | |
+| | | **Tema 7 ukupno** | **37 č-m** |
+
+Inspirisano: Master of Magic (SimTex, izdavač MicroProse, MS-DOS, 1994); Master of Orion (SimTex, MS-DOS, 1993); Civilization (MicroProse, 1991); Heroes of Might and Magic (New World Computing, 1995); Populous (Bullfrog, Amiga, 1989); The Battle for Wesnoth (slobodna, 2005); Kali (DOS, 1995); srpsko narodno verovanje o zduhaču (folklor); srpske epske pesme (sakupio Vuk Karadžić, 1814 do 1862). **Otvoreno pitanje:** licenca dekompilacije `ankrh/mom-matching-decomp` (pitanje 1 u [EPIC-HEROES.sr.md](EPIC-HEROES.sr.md)); igra je ne koristi ni u jednom slučaju.
+
 ## Veličina verzije 1.3
 
 | Deo | Oko |
@@ -207,8 +234,9 @@ Vlasnik je tražio (24. decembar 2026): *„U 1.3 treba da ponudimo i pravi Film
 | Vajar: Blender kao opcioni 3D paket, korak 1209 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1207 do 1210, nekadašnji Pro paket; dodato 23. decembra 2026) | 2,5 č-m |
 | Tema 6: pravi FilmCraft i PhotoCraft sa Neo GUI-jem, koraci 1324 do 1326 (dodato 24. decembra 2026) | 9 č-m |
 | Zaključna runda pomoći za 1.3, korak 1333 (to je red pomoći od 3 č-m, sada sa brojem; 24. decembar 2026). Usvojeno 24. decembra 2026: još ideja za menije sa Amige 1341 (1,5 č-m). NBPOS u kartici pregledača 1342 (3 č-m), samo veb demo u promociji 1.3, uz napomenu da je emulacija; Neo na pravom računaru radi znatno brže, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) koraci 1327 do 1342 | 7,5 č-m |
-| **1.3 ukupno** | **oko 153,75 č-m** (oko 2,7 % od 1.0, sa FilmCraft-om i PhotoCraft-om 1324 do 1326, zaključnom rundom pomoći 1333, 1341 i 1342); 198,75 do 243,75 č-m ako tri stavke pređu iz 1.2 |
+| Tema 7: Epski junaci, naša fantazijska strategija, 1359 do 1369 i 1372 (28 č-m), i igra u mreži za sve naše igre, 1370, 1371, 1373 (9 č-m) (dodato 24. decembra 2026, [EPIC-HEROES.sr.md](EPIC-HEROES.sr.md)) | 37 č-m |
+| **1.3 ukupno** | **oko 191,25 č-m** (oko 3,4 % od 1.0, sa FilmCraft-om i PhotoCraft-om 1324 do 1326, zaključnom rundom pomoći 1333, 1341, 1342 i temom 7, 1359 do 1373); 236,25 do 281,25 č-m ako tri stavke pređu iz 1.2 |
 
-**Sledeći slobodan korak danas: 1327** (tema 6 uzima 1324 do 1326, 24. decembar 2026; main je koristio brojeve do 1323). Starija napomena: **sledeći slobodan korak posle ove strane: 1200** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 koraci Mozga i Pitaj Neo ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md)); 1173 do 1184 drže koraci Enforcer-a, a 1185 do 1199 koraci iz WildOS-a i HarmonyOS-a, pa je sledeći slobodan broj **1200**.
+**Sledeći slobodan korak danas: 1374** (tema 7, Epski junaci i igra u mreži, uzima 1359 do 1373, 24. decembar 2026; 1327 do 1343 su na main-u, 1344 do 1352 drže pouke iz Sente-a, PR #316, a 1353 do 1358 ideje iz AnduinOS-a, PR #319). Pre toga: 1327 (tema 6 je uzela 1324 do 1326). Starija napomena: **sledeći slobodan korak posle ove strane: 1200** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 koraci Mozga i Pitaj Neo ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md)); 1173 do 1184 drže koraci Enforcer-a, a 1185 do 1199 koraci iz WildOS-a i HarmonyOS-a, pa je sledeći slobodan broj **1200**.
 
 Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).

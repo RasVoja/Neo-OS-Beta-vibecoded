@@ -1691,6 +1691,8 @@ Italijanski (koraci 1315 do 1320, 7,75 č-m) radi se u završnoj rundi 1.0, kad 
 
 **Dodato 23. decembra 2026 (koraci 1218 do 1221, tvoj sopstveni stanar sa fotografija ili veb kamere, vlasnik: *„ubaci svog psa kao stanara”*):** 1.1 raste za **6,25 č-m** (1218: 3, 1219: 1,5, 1220: 1, 1221: 0,75). 1.0, 1.2 i 1.3 se ne menjaju; procenti se jedva pomeraju. Korake 1211 do 1217 drži PR #303. Sledeći slobodan korak: **1222**.
 
+**Dodato 24. decembra 2026 (koraci 1359 do 1373, Epski junaci, naša fantazijska strategija inspirisana igrom Master of Magic sa pravim imenima srpskih epskih junaka, i igra preko LAN-a i interneta za sve naše igre, vlasnik: opcija *A*, pa *„Epski junaci, LAN i internet MP za 1.3, pa i za sve naše igre”*, [EPIC-HEROES.sr.md](EPIC-HEROES.sr.md)):** 1.3 raste za **37 č-m** (igra 1359 do 1369 i 1372: 28 č-m; igra u mreži za sve igre 1370, 1371, 1373: 9 č-m) na **oko 191,25 č-m** ([ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)). 1.0, 1.1 i 1.2 se ne menjaju. Sledeći slobodan korak: **1374**.
+
 ## Inspiracije → koraci
 
 Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori označeni sa „treba proveriti” na tematskim stranama ostaju takvi i ovde.

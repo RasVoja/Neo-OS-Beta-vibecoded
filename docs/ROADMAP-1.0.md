@@ -1691,6 +1691,8 @@ Italian (steps 1315 to 1320, 7.75 pm) is done in the 1.0 closing round, after th
 
 **Added on 23 December 2026 (steps 1218 to 1221, your own resident from photos or the webcam, the owner: *"put your own dog in as the resident"*):** 1.1 grows by **6.25 pm** (1218: 3, 1219: 1.5, 1220: 1, 1221: 0.75). 1.0, 1.2 and 1.3 do not change; the percentages barely move. Steps 1211 to 1217 are held by PR #303. Next free step: **1222**.
 
+**Added on 24 December 2026 (steps 1359 to 1373, Epic Heroes, our own fantasy strategy game inspired by Master of Magic with the real names of the Serbian epic heroes, and LAN and internet multiplayer for all of Neo's own games, the owner: option *A*, then *"Epic Heroes, LAN and internet multiplayer for 1.3, and for all our games"*, [EPIC-HEROES.md](EPIC-HEROES.md)):** 1.3 grows by **37 pm** (the game 1359 to 1369 and 1372: 28 pm; multiplayer for all games 1370, 1371, 1373: 9 pm) to **about 191.25 pm** ([ROADMAP-1.3.md](ROADMAP-1.3.md)). 1.0, 1.1 and 1.2 do not change. Next free step: **1374**.
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.
