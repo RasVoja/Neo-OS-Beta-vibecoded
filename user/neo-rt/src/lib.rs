@@ -501,6 +501,9 @@ pub fn grab(console: Handle, op: u64, plan: u64) -> Result<u64, Error> {
     check(unsafe { syscall(47, console, op, plan, 0) })
 }
 pub const GRAB_PICTURE: u64 = 0;
+/// The desk's menu (its key focus handle): as Win+Shift+P (`plan` 0) or
+/// Win+Shift+R (`plan` 1), after the menu has closed.
+pub const GRAB_FROM_MENU: u64 = 7;
 pub const GRAB_RECORD: u64 = 1;
 pub const GRAB_STOP: u64 = 2;
 pub const GRAB_STATUS: u64 = 3;

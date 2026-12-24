@@ -700,11 +700,34 @@ pub fn command(shell: &mut Shell, arg: &str) {
             tr(".eml za poštu", "an .eml for mail").as_str()
         );
         println!(
+            "  QUILL WRITE [NEW] <{}>   {}",
+            tr("tekst", "text").as_str(),
+            tr(
+                "piši bez čuvanja: DH0:Documents/, ime iz prvog reda (TITLE, LAST)",
+                "write without saving: DH0:Documents/, named from the first line (TITLE, LAST)"
+            )
+            .as_str()
+        );
+        println!(
             "  QUILL MAP <{}> \"<{}>\"   {}",
             tr("fajl", "file").as_str(),
             tr("mesto", "place").as_str(),
             tr("link za mapu na kraju", "a map link at the end").as_str()
         );
+        return;
+    }
+    // Step 1232: write without saving.
+    let rest = arg.trim_start().split_once(char::is_whitespace).map_or("", |x| x.1);
+    if is("write", "pisi") || first.eq_ignore_ascii_case("piši") {
+        crate::quillnow::write(shell, rest);
+        return;
+    }
+    if is("title", "naslov") {
+        crate::quillnow::title(shell, rest);
+        return;
+    }
+    if is("last", "poslednji") {
+        crate::quillnow::show_last(shell);
         return;
     }
     if is("new", "nov") {

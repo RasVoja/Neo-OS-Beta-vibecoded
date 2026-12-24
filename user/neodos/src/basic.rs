@@ -210,7 +210,7 @@ pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
     // Both buffers are static, so the program text lives as long as needed.
     let text: &'static str = unsafe { &*(text as *const str) };
     // Safe: BUSY keeps anyone else out of the one machine.
-    let b = unsafe { &mut *core::ptr::addr_of_mut!(MACHINE) };
+    let b = machine();
     if let Err(e) = b.load(text) {
         println!("Neo BASIC: {} ({} {})", tr(e.serbian(), e.what), tr("red", "line"), e.line);
         return;
@@ -304,7 +304,23 @@ pub fn help_after_error() -> bool {
 
 /// Step 258: the Neo BASIC machine lives here, not on the stack, which
 /// is left for procedures calling procedures (programs have 64 KiB).
-static mut MACHINE: neo_basic::Basic<'static> = neo_basic::Basic::empty();
+/// The interpreter, made on first use: as an uninitialised static it lies
+/// in .bss, not 57 KB of .data in BOOT: (Zen check, round 19).
+static mut MACHINE: core::mem::MaybeUninit<neo_basic::Basic<'static>> = core::mem::MaybeUninit::uninit();
+static mut MACHINE_MADE: bool = false;
+
+fn machine() -> &'static mut neo_basic::Basic<'static> {
+    // Safe: Neo DOS runs one command at a time; the value is written once
+    // before the first reference to it is made.
+    unsafe {
+        let m = &mut *core::ptr::addr_of_mut!(MACHINE);
+        if !MACHINE_MADE {
+            m.write(neo_basic::Basic::empty());
+            MACHINE_MADE = true;
+        }
+        m.assume_init_mut()
+    }
+}
 static mut BUSY: bool = false;
 /// A one-line program, apart from the shell's own line.
 static mut LINE: [u8; 160] = [0; 160];

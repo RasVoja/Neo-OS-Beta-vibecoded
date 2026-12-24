@@ -47,6 +47,24 @@ fn state() -> &'static mut State {
     unsafe { &mut *core::ptr::addr_of_mut!(STATE) }
 }
 
+/// How many notifications came since the start.
+pub fn count() -> u64 {
+    COUNT.load(Ordering::Relaxed)
+}
+
+/// A notification from the desk itself (FX TEST's result).
+pub fn own(text: &str, kind: u64) {
+    for chunk in text.as_bytes().chunks(16) {
+        let mut b = [0u8; 16];
+        b[..chunk.len()].copy_from_slice(chunk);
+        piece(
+            u64::from_le_bytes(b[..8].try_into().unwrap_or([0; 8])),
+            u64::from_le_bytes(b[8..].try_into().unwrap_or([0; 8])),
+        );
+    }
+    show(kind);
+}
+
 /// A piece of the coming text: 16 bytes, 0 after the end.
 pub fn piece(a0: u64, a1: u64) {
     let st = state();

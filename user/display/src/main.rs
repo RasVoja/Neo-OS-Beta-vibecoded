@@ -57,6 +57,7 @@ mod notes;
 mod roots;
 mod savers;
 mod srbija;
+mod thumb;
 
 const FRAMEBUFFER: Handle = 0;
 const CONTROL: Handle = 1;
@@ -1815,7 +1816,29 @@ impl Window {
                 s.put(ox + col, oy + row, px & 0xFF_FFFF);
             }
         }
+        if !self.widget {
+            gear_tab(s, (x, y), (w, wh));
+        }
     }
+}
+
+/// Step 992: the Settings corner, a small gear tab at the bottom right,
+/// left of the resize corner; a click opens the program's own settings in
+/// place (PREFS HERE). Inspired by: the Puma Phone's settings corner
+/// (2010), AmigaOS Prefs (1985).
+fn gear_at((x, y): (i32, i32), (w, wh): (i32, i32)) -> Rect {
+    (x + w - 34, y + wh - 17, 18, 14)
+}
+fn gear_tab(s: &Screen, at: (i32, i32), size: (i32, i32)) {
+    let (gx, gy, gw, gh) = gear_at(at, size);
+    s.rect(gx, gy, gw, gh, pal().window);
+    s.frame(gx, gy, gw, gh, pal().line);
+    let (cx, cy) = (gx + gw / 2, gy + gh / 2);
+    for (dx, dy) in [(-4, 0), (4, 0), (0, -4), (0, 4), (-3, -3), (3, 3), (-3, 3), (3, -3)] {
+        s.rect(cx + dx - 1, cy + dy - 1, 2, 2, pal().muted);
+    }
+    s.disc(cx, cy, 3, pal().muted);
+    s.disc(cx, cy, 1, pal().window);
 }
 
 /// The smallest rectangle around both.
@@ -2004,8 +2027,11 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     ctx_menu(s);
     quick_menu(s);
     pages_strip(s);
+    // Step 1236: the picture just taken, small, before anything covers it.
+    thumb::capture(s, desk_w(), desk_h());
     if !LOCK_ON.load(Ordering::Relaxed) {
         note_toast(s);
+        thumb::draw(s, desk_w(), desk_h());
     }
     reset_ask(s);
     reader_line(s);
@@ -3239,6 +3265,15 @@ static CLOCK_CLICKED: AtomicBool = AtomicBool::new(false);
 /// while DATE knew Europe/Belgrade.
 static CLOCK_OFF: core::sync::atomic::AtomicI64 = core::sync::atomic::AtomicI64::new(0);
 
+/// The glance screen's date (step 1310): "Petak, 4. decembar 2026" without
+/// the time.
+fn glance_date() -> (&'static str, &'static str) {
+    let off = CLOCK_OFF.load(Ordering::Relaxed);
+    let (sr, en) = date_words((neo_rt::clock() as i64 + off).max(0) as u64, off != 0);
+    let cut = |t: &'static str| t.rsplit_once(',').map_or(t, |(a, _)| a);
+    (cut(sr), cut(en))
+}
+
 /// The clock chip's time moved into the time zone Neo DOS set.
 fn local((h, m, s): (i32, i32, i32)) -> (i32, i32, i32) {
     let secs = (h as i64 * 3600 + m as i64 * 60 + s as i64 + CLOCK_OFF.load(Ordering::Relaxed)).rem_euclid(86_400);
@@ -3545,6 +3580,9 @@ enum MAct {
     /// Help › This program (step 733): the short help of the window in
     /// front, as F1.
     HelpThis,
+    /// Screen picture › Take a picture now (false) / Record video (true):
+    /// as Win+Shift+P and Win+Shift+R (the owner, 24 December 2026).
+    Grab(bool),
 }
 const MBAR: [((&str, &str), &[MAct]); 4] = [
     (
@@ -3707,6 +3745,8 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("disc mount", ("Slika diska kao CD0:", "Disc image as CD0:")),
             MAct::Dos("tester go", ("Testerski sto › Kreni", "Tester's desk › Go")),
             MAct::Dos("tester export", ("Testerski sto › Izvoz na USB (TXT)", "Tester's desk › Export to USB (TXT)")),
+            MAct::Grab(false),
+            MAct::Grab(true),
             MAct::Dos("grab to", ("Snimak ekrana › Gde (Win+Shift+P)", "Screen picture › Where (Win+Shift+P)")),
             MAct::Dos("calendar", ("Kalendar i praznici", "Calendar and holidays")),
             MAct::Dos("energy", ("Meter › Energija (W)", "Meter › Energy (W)")),
@@ -3910,6 +3950,16 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
             t.push("Ovaj program (F1)");
             (t, "This program (F1)")
         }
+        MAct::Grab(video) => {
+            let mut t = lang::Txt::new();
+            if video {
+                t.push("Snimak ekrana › Snimaj video / stani (Win+Shift+R)");
+                (t, "Screen picture › Record video / stop (Win+Shift+R)")
+            } else {
+                t.push("Snimak ekrana › Slikaj sada (Win+Shift+P)");
+                (t, "Screen picture › Take a picture now (Win+Shift+P)")
+            }
+        }
     }
 }
 
@@ -3994,8 +4044,22 @@ fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
         }
         let (sr, en) = mbar_words(*a);
         let room = ((cw - 16) / 8).max(4) as usize;
-        let (sr, en) = (cut(sr.as_str(), room), cut(en, room));
-        lang::draw(s, ix + 12, iy + 5, (sr, en), pal().ink, pal().muted);
+        let sr = cut(sr.as_str(), room);
+        if lang::get() == lang::BOTH && sr.chars().count() + 3 + en.chars().count() > room {
+            // Both languages in a narrow column ran into the next column
+            // (Prikaz on 800x600, 24 December 2026): the English part
+            // gets what is left, or the line stays Serbian.
+            let left = room.saturating_sub(sr.chars().count() + 3);
+            if left >= 6 {
+                let after = s.text(ix + 12, iy + 5, sr, 1, pal().ink);
+                let after = s.text(after, iy + 5, " · ", 1, pal().muted);
+                s.text(after, iy + 5, cut(en, left), 1, pal().muted);
+            } else {
+                s.text(ix + 12, iy + 5, sr, 1, pal().ink);
+            }
+        } else {
+            lang::draw(s, ix + 12, iy + 5, (sr, cut(en, room)), pal().ink, pal().muted);
+        }
     }
 }
 
@@ -7509,6 +7573,22 @@ impl Desk {
                     return self.close_window(i).or(dirty.map(|d| union(d, bar_area_at())));
                 }
                 let (ww, wh) = w.size();
+                // Step 992: the gear tab, the program's settings in place.
+                let (gx, gy, gw, gh) = gear_at((x, y), (ww, wh));
+                if pressed & 1 != 0
+                    && w.content.is_some()
+                    && !w.widget
+                    && (gx..gx + gw).contains(&px)
+                    && (gy..gy + gh).contains(&py)
+                {
+                    let mut name = lang::Txt::new();
+                    name.push(task_name(&w));
+                    let r = run_dos(self, &["prefs here ", name.as_str()]);
+                    return match (r, dirty) {
+                        (Some(a), Some(b)) => Some(union(a, b)),
+                        (a, b) => a.or(b),
+                    };
+                }
                 let edges = (px >= x + ww - EDGE) as u8 | ((py >= y + wh - EDGE) as u8) << 1;
                 if pressed & 1 != 0 && edges != 0 && py >= y + TITLE_H && w.content.is_some() {
                     // An edge or the corner: resize (step 139).
@@ -8240,13 +8320,15 @@ fn neo_main() -> i64 {
                     // colours, Concert mode.
                     match m.a0 {
                         1 => {
-                            savers::KIND.store(m.a1.min(3), Ordering::Relaxed);
+                            savers::KIND.store(m.a1.min(4), Ordering::Relaxed);
                         }
                         2 => savers::AFTER_MS.store((m.a1.clamp(10, 86_400) * 1000) as i32, Ordering::Relaxed),
                         3 => savers::test(),
                         4 => savers::STRIP.store(m.a1 == 1, Ordering::Relaxed),
                         5 => savers::TRUST.store(m.a1 == 1, Ordering::Relaxed),
                         6 => savers::CONCERT.store(m.a1 == 1, Ordering::Relaxed),
+                        // Step 1261: FX TEST, measured in the loop below.
+                        8 => FX_TEST.store(true, Ordering::Relaxed),
                         _ => savers::pulse(),
                     }
                     if m.a0 == 4 && m.a1 == 1 {
@@ -8367,6 +8449,11 @@ fn neo_main() -> i64 {
                     };
                     dog.say(sr, en);
                     add(union(dog_at(), bubble_at()));
+                    // Step 1236: the small picture in the corner.
+                    if what == 0 {
+                        thumb::start(to, m.a1 >> 8);
+                        add(thumb::at(desk_w(), desk_h()));
+                    }
                 }
                 // The lock screen (step 768): the kernel's messages.
                 neo_rt::DESK_KEY if m.a0 == 0x1D => {
@@ -8683,6 +8770,11 @@ fn neo_main() -> i64 {
                                     dog.say("Neo DOS radi to za tebe.", "Neo DOS runs it for you.");
                                     add(union(dog_at(), bubble_at()));
                                 }
+                                Some(MAct::Grab(video)) => {
+                                    // The kernel waits for the menu to close;
+                                    // Dijana then says where it went (0x1B).
+                                    let _ = neo_rt::grab(FOCUS, neo_rt::GRAB_FROM_MENU, video as u64);
+                                }
                                 Some(MAct::HelpThis) => {
                                     if let Some(r) = help_this(&mut desk) {
                                         add(r);
@@ -8941,6 +9033,24 @@ fn neo_main() -> i64 {
                         }
                         desk.buttons = buttons;
                         continue;
+                    }
+                    // Step 1236: the screen picture's corner.
+                    if clicked {
+                        if let Some(k) = thumb::click(desk_w(), desk_h(), p) {
+                            let path = thumb::path();
+                            let r = match k {
+                                0 => run_dos(&mut desk, &["copy ", path, " usb0:"]),
+                                1 => run_dos(&mut desk, &["sendto ", path]),
+                                _ => None,
+                            };
+                            if let Some(r) = r {
+                                add(r);
+                            }
+                            thumb::hide();
+                            add(thumb::at(desk_w(), desk_h()));
+                            desk.buttons = buttons;
+                            continue;
+                        }
                     }
                     // A click on the notification puts it away (step 227).
                     let (nx, ny, nw, nh) = note_at();
@@ -9778,6 +9888,9 @@ fn neo_main() -> i64 {
         if notes::tick(20) {
             add(full_at());
         }
+        if thumb::tick(20) {
+            add(thumb::at(desk_w(), desk_h()));
+        }
         // The temperature by the clock (step 209), every five seconds; the
         // Caretaker's page every two. Dijana fans herself once when it is hot.
         if desk.turns % 250 == 1 {
@@ -9943,7 +10056,40 @@ fn neo_main() -> i64 {
                 }
             }
         }
+        // Step 1261: FX TEST draws the whole desk ten times with every
+        // effects profile and writes the time per frame to the log, where
+        // Neo DOS reads it. The profile is put back.
+        if FX_TEST.swap(false, Ordering::Relaxed) {
+            let (old, extras) = (effects::profile() | effects::reduced_bit() | effects::more_bit(), effects::extras());
+            let mut line = lang::Txt::new();
+            let _ = core::fmt::Write::write_fmt(&mut line, format_args!("FX TEST {}x{}:", desk_w(), desk_h()));
+            for (p, word) in [(effects::OFF, "off"), (effects::CALM, "calm"), (effects::FULL, "full")] {
+                effects::set(p, extras);
+                desk.restyle();
+                let t0 = ticks();
+                for _ in 0..10 {
+                    repaint(&screen, full_at(), &desk, now, &dog, &calc);
+                    out.present(full_at());
+                }
+                // Ten frames, ticks of 10 ms: the ticks are the ms per frame.
+                let ms = ticks().wrapping_sub(t0);
+                let _ = core::fmt::Write::write_fmt(&mut line, format_args!(" {} {} ms", word, ms));
+            }
+            effects::set(old, extras);
+            desk.restyle();
+            repaint(&screen, full_at(), &desk, now, &dog, &calc);
+            out.present(full_at());
+            line.push(" per frame");
+            notes::own(line.as_str(), 1);
+            line.push("\n");
+            let _ = neo_rt::print(line.as_str());
+            repaint(&screen, full_at(), &desk, now, &dog, &calc);
+            out.present(full_at());
+        }
         out.move_arrow(pointer);
         neo_rt::sleep(2);
     }
 }
+
+/// Step 1261: FX TEST asked for (desk tag 49, 8).
+static FX_TEST: AtomicBool = AtomicBool::new(false);

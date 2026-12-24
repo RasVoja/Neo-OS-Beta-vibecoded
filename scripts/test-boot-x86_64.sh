@@ -1559,7 +1559,7 @@ expect "^kept = power"
 expect "^If the power goes out, you are 5 minutes back where you left off."
 # Step 699: Prefs and Advanced Prefs with one search; step 691: the
 # tester's desk.
-input='prefs\rprefs advanced\rprefs find zvuk\rtester\rtester tasks\rtester pass 1\rtester fail 2\rtester export\rtype dh0:tester-results.md\rendcli\r'
+input='prefs\rprefs advanced\rprefs find zvuk\rtester\rtester tasks\rtester pass 1\rtester fail 2\rtester export\rendcli\r'
 boot "neo.shell"
 [ "$status" -eq 33 ] || fail "PREFS and TESTER: exit status $status, expected 33"
 expect "^Prefs (the everyday ones; PREFS ADVANCED for the rest, PREFS FIND <word> searches both):"
@@ -1572,12 +1572,15 @@ expect "^Tester's desk"
 # The count and the first task come from the ISO's own list, which
 # changes every round.
 tasks=$(grep -c '^[0-9]' system/tools/tester/tasks-en.txt)
-first=$(grep -m1 '^1 |' system/tools/tester/tasks-en.txt | cut -d'|' -f2 | sed 's/^ *//; s/ *$//' | cut -c1-12)
+first=$(grep -m1 '^1 |' system/tools/tester/tasks-en.txt | cut -d'|' -f2 | sed 's/^ *//; s/ *$//' | sed 's/^\[[^]]*\] //' | cut -c1-12)
 expect "^  This ISO's test tasks: $tasks (TESTER TASKS)"
-expect "^  1. \[-\] $first"
+expect "^  1. \[-\] \[S-[0-9]* [0-9a-z]*/[0-9]*\] $first"
 expect "^Task 2: Failed"
 expect "^Written to DH0:tester-results.md"
-expect "^| 1 | $first"
+# The whole Word list (600 tasks and more) pages by 20; the results file
+# is read from the disk (typing it takes longer than the boot's time).
+expect "^More: TESTER TASKS 21 (or TESTER TASKS ALL)"
+tar -xOf "$diskfile" tester-results.md | grep -q "^| 1 | \[S-[0-9]* [0-9a-z]*/[0-9]*\] $first" || fail "TESTER EXPORT: task 1 is not in tester-results.md"
 
 # Step 146: sound. An HD Audio controller with QEMU's output codec; the
 # kernel finds the way out (pin, converter), SOUND shows it, SOUND TEST
@@ -2965,11 +2968,14 @@ n
 
 k
 tester note 3 nisam stigao
-type dh0:tester-results.txt
 endcli
 '
 boot "neo.shell"
 input=""
+# The results file is read from the disk: the whole Word list makes it
+# 100 KB, longer to type than the boot's time.
+tar -xOf "$diskfile" tester-results.txt > "$log.txt" 2>/dev/null
+cat "$log.txt" >> "$log"
 read_only_disk
 [ "$status" -eq 33 ] || fail "TESTER GO: exit status $status, expected 33"
 expect "^Task 1/[0-9]*  \[-\]"
@@ -3226,6 +3232,94 @@ expect "^  where 0x[0-9a-f]*: code +0x"
 expect "^5/5  Your look"
 expect "^<p>Tekst sa <em>kurzivom</em></p>"
 expect "^  Nothing is missing."
+
+# Round 17: View › Screen picture › Take a picture now (the owner, 24
+# December 2026): one click as Win+Shift+P, taken after the menu closes.
+fresh_disk
+extra="-monitor unix:$sock,server,nowait"
+click='{sleep 0.2}{mouse_button 1}{sleep 0.2}{mouse_button 0}{sleep 0.5}'
+python3 scripts/sendkeys.py "$sock" 7 "{mouse_move -250 -292}$click{sleep 0.5}{mouse_move 300 111}$click{sleep 2}{mouse_move 317 421}$click{sleep 1}endcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "round 17 (menu picture): exit status $status, expected 33"
+expect "Screen grab key: picture (DH0:t/, number 1)."
+# Step 992: the gear tab of Neo DOS's window, its settings in place.
+expect "^Settings for Neo DOS:"
+# Steps 1303 and 1310: each program's drawer, the glance screen.
+fresh_disk
+input='echo a > dh0:progdata/quill/recent.txt
+echo bb > dh0:progdata/talas/marks
+progdata
+progdata export quill
+progdata remove quill
+d
+progdata
+saver glance
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 17 (PROGDATA, SAVER GLANCE): exit status $status, expected 33"
+expect "^  quill              1 files       1 KB"
+expect "^Exported 1 files to DH0:progdata-quill/"
+expect "^Removed 1 files (1 KB)."
+expect "^Screen saver: glance"
+# Round 18: Quill without saving (1232), the front row (1203), FX TEST
+# (1261).
+fresh_disk
+input='quill write Šoping lista
+quill write - hleb
+quill title Kupovina
+quill last
+pin desk keyboard
+lux desk
+unpin desk all
+fx test
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 18 (QUILL WRITE, PIN, FX TEST): exit status $status, expected 33"
+expect "^Kept in DH0:Documents/soping-lista.md (2 lines)"
+expect "^New title, the file is now DH0:Documents/kupovina.md"
+expect "^  - hleb"
+expect "^keyboard is now in front for desk"
+expect "^The first three actions in front again for desk"
+expect "FX TEST [0-9]*x[0-9]*: off [0-9]* ms calm [0-9]* ms full [0-9]* ms per frame"
+# Round 19: one switch for simple (1118), Serbian titles (1096), trying a
+# driver (1270), SATA NCQ and MOUNT RESCAN (1265), with a SATA disk.
+fresh_disk
+satafile=$(mktemp)
+truncate -s 64M "$satafile"
+extra="-drive file=$satafile,if=none,id=s0,format=raw -device ide-hd,drive=s0,bus=ide.0"
+input='simple on
+help
+simple off
+simple quill on
+video title slava Srećna slava
+type DH0:Videos/titles/slava-srecna-slava.ass
+drivers try 8086:2922 native
+drivers back 8086:2922
+mount rescan
+endcli
+'
+boot "neo.shell"
+input=""
+extra=""
+rm -f "$satafile"
+[ "$status" -eq 33 ] || fail "round 19 (SIMPLE, VIDEO TITLE, DRIVERS TRY, MOUNT RESCAN): exit status $status, expected 33"
+expect "^Simple: on"
+expect "^  FIXIT            fix my computer"
+expect "^Simple: off"
+expect "^Simple for quill: on"
+expect "^Title: DH0:Videos/titles/slava-srecna-slava.ass"
+expect "^Dialogue: 0,0:00:00.00,0:00:05.00,Neo,{.fad(400,400)}Srećna slava"
+expect "^8086:2922: chosen: native"
+expect "^SATA0 \"QEMU HARDDISK\" on port 0, 64 MiB, NCQ, 32 deep, read only"
+expect "^8086:2922: back to native"
+expect "^SATA ports looked at again: 0 new disk(s), 0 pulled out."
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

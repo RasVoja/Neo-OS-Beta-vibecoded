@@ -632,9 +632,21 @@ fn dhcp_answer(frame: &[u8], xid: u32) -> Option<(u8, Lease)> {
 
 /// Waits up to `ms` for a frame `pick` accepts; answers ARP questions for
 /// our address on the way.
+///
+/// The time is the processor's clock (boot_ms), not a count of port
+/// writes: under QEMU a port write takes far less than a microsecond, so
+/// the five DHCP tries were over in about a second, before QEMU's e1000
+/// had finished bringing its link up, and NET got no lease (CI and the
+/// local boot test, 24 December 2026).
 fn wait_for<T>(e: &mut E1000, me: Option<[u8; 4]>, ms: u64, mut pick: impl FnMut(&[u8]) -> Option<T>) -> Option<T> {
     let mut buf = [0u8; BUF];
-    for _ in 0..ms * 10 {
+    let until = crate::arch::boot_ms().map(|now| now + ms);
+    for k in 0.. {
+        match until {
+            Some(t) if crate::arch::boot_ms().is_some_and(|now| now >= t) => break,
+            None if k >= ms * 10 => break,
+            _ => {}
+        }
         while let Some(n) = e.recv(&mut buf) {
             let f = &buf[..n];
             if let Some(ip) = me {

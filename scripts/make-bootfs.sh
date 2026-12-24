@@ -30,6 +30,14 @@ if [ "$kind" = boot ]; then
     cp -r "$root"/system/* "$stage/"
     # The speed budget (step 919), read by SPEED BUDGET as BOOT:s/speed-budget.
     cp "$root/scripts/speed-budget.txt" "$stage/s/speed-budget"
+    # The tester's task lists (step 691c) packed as raw deflate (.z): the
+    # whole Word list is 190 KiB as text, about a fifth of it packed, and
+    # BOOT: stays under the Zen limit (round 19). TESTER unpacks them.
+    for t in "$stage"/tools/tester/tasks-*.txt; do
+        [ -f "$t" ] || continue
+        python3 -I -c 'import sys,zlib; c=zlib.compressobj(9,zlib.DEFLATED,-15); d=open(sys.argv[1],"rb").read(); open(sys.argv[1][:-4]+".z","wb").write(c.compress(d)+c.flush())' "$t"
+        rm "$t"
+    done
     # Neo's own small Knowledge Library (step 748): the program manual as
     # a ZIM file, read with KNOW BOOT:tools/neo-znanje.zim.
     python3 -I "$root/scripts/make-zim.py" "$stage/tools/neo-znanje.zim" "$root/docs/PROGRAMS.md" "$root/docs/PROGRAMS.sr.md"

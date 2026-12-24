@@ -4416,6 +4416,53 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 19 of 24 December 2026: one switch for simple, titles in Serbian (4 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1118 | One switch for a simple Neo | `SIMPLE ON` (SR `JEDNOSTAVNO`) | Expert off, effects Calm, plain HELP the short list; `SIMPLE OFF` puts back what was there; `SIMPLE <program> ON|OFF`, ENVARC:simple_<program> |
+| 1096 | Serbian title pack | `VIDEO TITLES`, `VIDEO TITLE slava <text>` (SR `VIDEO NASLOV`) | Slava, Wedding, Graduation, School show, 1980s news; an `.ass` file in DH0:Videos/titles/ for FFmpeg, mpv and NeoFilm |
+| 1270 | Try a driver, go back | `DRIVERS TRY <id> NATIVE|LINUX`, `DRIVERS BACK <id>` | ENVARC:drv_<id> and drvold_<id>, the device's test runs at once (MOUNT, NET, SOUND, USB, GFX), the choice shown in DRIVERS MAP |
+| 1265 | SATA: NCQ and disks plugged in later | `MOUNT` says *NCQ, 32 deep*; `MOUNT RESCAN` (SR `MOUNT PONOVO`) | IDENTIFY words 75 and 76 with the controller's SNCQ bit; a pulled-out disk is marked and its reads say so; a new disk on the same port gets its old SATAn name |
+
+- Where: `user/neodos/src/simpler.rs` (new), `install.rs`, `main.rs`; `fortress/src/ahci.rs`, `mounts.rs`.
+- Fixed on the way: NET's DHCP waited by counting port writes, which QEMU does far faster than a microsecond, so the five tries ended in about a second and the e1000 test failed now and then (CI and the local boot test); it now waits by the clock. The heap self-test runs a second time before it reports a failure: on the USB boot a small block taken during the test left the free space in one more piece (about one boot in ten). BOOT: had grown to 2660 KiB, over the Zen limit of 2560 (CI on PR #317): the tester's task lists go into BOOT: packed (raw deflate, 75 KB instead of 190) and TESTER unpacks them, and Neo BASIC's machine is made on first use instead of lying in the file as 57 KB of data (it is made on the stack, so a program's stack grows from 64 to 128 KiB); BOOT: is 2510 KiB. Building each program as one code unit was tried first: it saved 100 KB but inlined so much into Neo DOS that its stack ran out on `JPEG … TO`, so it was dropped.
+- Not done: the Simple look of `neo-ui.library` that programs draw (with the Neo Kit window); queued SATA reads (NCQ is only reported); the kernel does not switch drivers yet (no Linux domain, 1263); the titles' moving styles.
+- Tested in QEMU: SIMPLE ON, HELP, SIMPLE OFF and per program; VIDEO TITLES and two titles, the file read back; DRIVERS TRY, MAP and BACK on the AHCI controller, MOUNT run as the test; MOUNT with a SATA disk (*NCQ, 32 deep*) and MOUNT RESCAN. Not tested: a disk plugged in while Neo runs (QEMU cannot do it on AHCI), the title in a real player.
+- About 225 h (1118 50, 1096 45, 1270 45, 1265 60, tests and docs 25; 1.4 person-months). Running total about 226.9 person-months, 4.24 % of 5 350.
+
+## Round 18 of 24 December 2026: fewer steps between you and the work (4 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1232 | Quill writes without saving | `QUILL WRITE <text>` | DH0:Documents/, the name from the first line, `QUILL TITLE`, `QUILL LAST`, ENVARC:quilllast (SR `PERO PISI`) |
+| 992 | The gear tab | a click on the small gear at a window's bottom right | `PREFS HERE <program>`, Win+comma |
+| 1203 | The front row of a program's actions | `LUX <program>` shows *In front* and *More* | `PIN`, `UNPIN <program> <action>|ALL`, ENVARC:pin<program> (SR `ZAKACI`, `OTKACI`) |
+| 1261 | FX TEST | `FX TEST` (or `EFFECTS TEST`) | ten full frames per profile, ms per frame in a notification and in Neo DOS |
+
+- Where: `user/neodos/src/quillnow.rs` (new), `quill.rs`, `libapis.rs`, `main.rs`; `user/display/src/main.rs` (gear tab, FX TEST), `notes.rs`.
+- Not done: Quill's own window (with the Neo Kit window), the tearing meter (needs a graphics driver), the front row in program windows (with the Neo Kit window).
+- Tested in QEMU: QUILL WRITE, TITLE and LAST with Serbian letters in the name, the gear tab on Neo DOS's window by mouse, PIN and UNPIN, FX TEST (800x600: Off 22, Calm 27, Full 27 ms per frame).
+- About 200 h (1232 50, 992 35, 1203 40, 1261 45, tests and docs 30; 1.25 person-months). Running total about 225.5 person-months, 4.22 % of 5 350.
+
+## Round 17 of 24 December 2026: the tester works inside Neo (7 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 689b | USB sound: the webcam's microphone is not the sound card | (by itself) | a microphone-only device is passed by; Address Device waits three seconds behind a hub |
+| 898b | A screen picture from the menu | View › Screen picture › *Take a picture now*, *Record video / stop* | call 47 op 7 for the desk; taken after the menu closes |
+| 1236 | The picture in the corner | six seconds, *To stick* and *Send to…* | `GRAB TO`, `SENDTO` |
+| 691c | The whole Word list on the tester's desk | `TESTER TASKS` by 20 | 1024 tasks, the Word numbers and `[S-174 4cd/1]` tags; `tasks.py` beside the Word generator |
+| 790b | Menus in columns fit | (by itself) | both languages cut to the column; the font gains › … – |
+| 1303 | Each program's drawer (1.1, coded early) | `PROGDATA` | `PROGDATA:`, `PROGDATA <program>`, `EXPORT`, `REMOVE` (SR `FIOKE`) |
+| 1310 | The glance screen (1.1, coded early) | `SAVER GLANCE` | dark, the time, the date and new notifications in dim grey, moved every minute |
+
+- Where: `fortress/src/usb.rs`, `usbaudio.rs`, `xhci.rs` (USB sound), `fortress/src/grab.rs` and `syscall.rs` (the menu's picture), `user/display/src/thumb.rs` (new), `savers.rs`, `notes.rs`, `main.rs`, `user/neo-gfx/src/font.rs` with `scripts/make-font.py`, `user/neodos/src/tester.rs`, `progdata.rs` (new), `looks.rs`, `keeper.rs`, `main.rs`.
+- Fixed on the way: since round 16 `CUVAR` went to the Enforcer only, so the Serbian `CUVAR STARS` (the screen saver) no longer worked; a saver's word, a number or TEST now means the saver. The View menu at 800x600 with both languages ran into its neighbour column.
+- Not done: *Mark* in the corner (crop, arrow, box, blur, text: with the Neo Kit window); the programs do not use their PROGDATA: drawers yet; the glance screen's icons for mail and chat.
+- Tested in QEMU: the View menu (picture and recording by mouse, the picture has no menu in it), the corner and *Send to…*, TESTER with 633 tasks (TASKS by 20, GO, EXPORT 100 KB), PROGDATA with EXPORT and REMOVE, SAVER GLANCE with two notifications, CUVAR both ways, USB sound behind a hub. Not tested: a real stick, the WRX80's sound.
+- About 200 h for 1.0 (689b 40, 898b 20, 1236 45, 691c 45, 790b 20, CUVAR 5, tests and docs 25; 1.25 person-months), plus 85 h of 1.1 coded early (1303 50, 1310 35), not counted. Running total about 224.3 person-months, 4.19 % of 5 350.
+
 ## Round 16 of 24 December 2026: guards for testers, keepers for every day (20 steps)
 
 | Step | What | End user | Power user |

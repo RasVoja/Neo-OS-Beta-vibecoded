@@ -96,6 +96,8 @@ pub fn apply_env(name: &str, text: &str) {
                 w if w.eq_ignore_ascii_case("stars") => 1,
                 w if w.eq_ignore_ascii_case("boing") => 2,
                 w if w.eq_ignore_ascii_case("clock") => 3,
+                // Step 1310: dark, time, date and waiting notes, dim.
+                w if w.eq_ignore_ascii_case("glance") || w.eq_ignore_ascii_case("pogled") => 4,
                 _ => 0,
             };
             neo_rt::tell_desk(neo_rt::DESK_MORE, 1, k);
@@ -575,6 +577,7 @@ pub fn saver(arg: &str) {
         "stars" | "zvezde" => Some("stars"),
         "boing" => Some("boing"),
         "clock" | "sat" => Some("clock"),
+        "glance" | "pogled" => Some("glance"),
         "off" => Some("off"),
         _ => None,
     };
@@ -598,7 +601,7 @@ pub fn saver(arg: &str) {
     }
     let now = now_text(b"saver");
     println!("{} {}", tr("Čuvar ekrana:", "Screen saver:"), if now.is_empty() { "off" } else { now });
-    println!("SAVER STARS|BOING|CLOCK|OFF|TEST|<{}>", tr("minuta", "minutes"));
+    println!("SAVER STARS|BOING|CLOCK|GLANCE|OFF|TEST|<{}>", tr("minuta", "minutes"));
 }
 
 /// GLYPH ON|OFF (step 574): the light strip on the Bar.

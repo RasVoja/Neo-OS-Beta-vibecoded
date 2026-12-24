@@ -605,6 +605,57 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cn. Jedan prekidač za jednostavan Neo, srpski naslovi za video, proba drajvera, SATA ponovo (24. decembar 2026, runda 19)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `JEDNOSTAVNO ON`, pa `HELP` | *Jednostavno: uključeno*; HELP pokazuje dvanaest naredbi za početak; `JEDNOSTAVNO OFF` vraća Stručno i efekte |
+| 2 | `JEDNOSTAVNO QUILL ON`, pa `JEDNOSTAVNO QUILL` | *Jednostavno za quill: uključeno* |
+| 3 | `VIDEO NASLOVI`, pa `VIDEO NASLOV slava Srećna slava!` | pet vrsta naslova; *Naslov: DH0:Videos/titles/slava-srecna-slava.ass*; pogledaj ga sa `TYPE` |
+| 4 | Kopiraj taj `.ass` fajl na stik i otvori neki video sa njim u VLC-u ili mpv-u na Windows-u | naslov u sredini pet sekundi, polako se pojavi i nestane (fotografija) |
+| 5 | `DRIVERS MAP`, pa `DRIVERS TRY <broj tvog SATA-a> NATIVE`, pa `DRIVERS BACK <broj>` | *izabrano: native*, odmah se pokrene MOUNT kao proba; *nazad na native* |
+| 6 | `MOUNT` na WRX80 sa SATA diskom | svaki SATA disk kaže *NCQ, 32 deep* (ili *no NCQ*) (fotografija) |
+| 7 | `MOUNT PONOVO` | *SATA ports looked at again: 0 new disk(s), 0 pulled out* |
+
+Isto kao spisak: 1) JEDNOSTAVNO ON i HELP; 2) JEDNOSTAVNO za jedan program; 3) VIDEO NASLOV; 4) naslov u plejeru; 5) DRIVERS TRY i BACK; 6) NCQ u MOUNT-u; 7) MOUNT PONOVO.
+
+## 4cm. Pisanje bez čuvanja, zupčanik, prvi red, FX TEST (24. decembar 2026, runda 18)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PERO PISI Šoping lista`, `PERO PISI - hleb` | *Kept in DH0:Documents/soping-lista.md*, bez pitanja za čuvanje |
+| 2 | `PERO NASLOV Badnje veče`, pa `PERO POSLEDNJI` | fajl dobija novo ime; poslednji redovi i mesto gde si stao |
+| 3 | Klikni mali zupčanik dole desno na prozoru Neo DOS-a | Neo DOS pokaže *Settings for Neo DOS* |
+| 4 | `ZAKACI desk keyboard`, pa `LUX desk` | *keyboard* pod *Napred*, ostalo pod *Još*; `OTKACI desk ALL` vraća prve tri |
+| 5 | `FX TEST` na WRX80 | red i obaveštenje: ms po slici za Isključeno, Mirno i Puno (fotografija) |
+
+Isto kao spisak: 1) PERO PISI; 2) PERO NASLOV i POSLEDNJI; 3) zupčanik; 4) ZAKACI i OTKACI; 5) FX TEST.
+
+## 4cl. Testerski sto sa celom Word listom, snimak ekrana iz menija i u uglu, meniji koji staju (24. decembar 2026, runda 17)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 20 minuta. FAT32 ili exFAT stik.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `TESTER` | *Test zadaci ovog ISO-a:* broj zadataka iz Word fajla |
+| 2 | `TESTER TASKS`, pa `TESTER TASKS 21` | 20 zadataka sa istim brojevima kao u Wordu, svaki sa listom i redom u zagradi, *[S-174 4cd/1]*; *Dalje: TESTER TASKS 21* |
+| 3 | `TESTER KRENI 5`, označi tri zadatka, pa K | prvo zadatak 5; na kraju *Upisano USB0:tester-results.txt* |
+| 4 | Otvori `tester-results.txt` sa stika na Windows-u | jedan red po zadatku sa tvojom oznakom i komentarom, zbir na kraju |
+| 5 | **Prikaz › Snimak ekrana › Slikaj sada** sa utaknutim stikom | Dijana kaže da je slika na stiku; meni nije na slici |
+| 6 | Pogledaj ugao posle 5 | mala slika ekrana sa *Na stik* i *Pošalji…*, šest sekundi |
+| 7 | Win+Shift+P, pa *Pošalji…* u uglu | Neo DOS pokaže mesta za SENDTO za tu sliku |
+| 8 | **Prikaz › Snimak ekrana › Snimaj video / stani** dvaput | snimanje počne, pa stane; kadrovi na stiku |
+| 9 | Otvori **Prikaz** sa dugmetom jezika na S·E | nijedna stavka ne ulazi u susednu kolonu; znaci › i … se vide |
+| 10 | `CUVAR GLANCE`, pa `CUVAR TEST` | taman ekran, vreme i datum u tamnosivoj; pomeranje vraća sto |
+| 11 | `FIOKE` (ili `PROGDATA`) | fioke programa u PROGDATA: (možda još nijedna) |
+| 12 | `SOUND` na WRX80 (kao 4ck red 21) | veb kamera je *a microphone only*; fotografija `BOOTLOG sound` |
+
+Isto kao spisak: 1) TESTER broji Word listu; 2) TESTER TASKS po 20; 3) TESTER KRENI od 5; 4) TXT na Windows-u; 5) slika iz menija; 6) slika u uglu; 7) Pošalji… iz ugla; 8) snimak iz menija; 9) meni Prikaz staje; 10) CUVAR GLANCE; 11) FIOKE; 12) USB zvuk.
+
 ## 4ck. Čuvari za testere i čuvari za svaki dan: Bedem, Čuvar, NADJI, fascikla koja svira, Preuzimanja, Tišina i Privatnost u Brzom panelu (24. decembar 2026, runda 16)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Stik sa dva ili tri WAV fajla i jednim PDF-om.
@@ -633,7 +684,7 @@ Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Stik sa dv
 | 20 | `MEMGUARD 50` na zauzetom računaru | mirna kartica u Neo DOS-u i obaveštenje na Traci |
 | 21 | `SOUND`, `SOUND TEST`, `BOOTLOG sound` na WRX80 | veb kamera kao *a microphone only*; USB karta ploče nađena, ili red koji kaže zašto (fotografija) |
 
-Isto kao spisak: 1) BEDEM sa stavkom debug; 2) BEDEM na običnom startu; 3) CUVAR FULL sa PREKRSILAC; 4) NADJI; 5) pogoci na disku posle restarta; 6) pravila pogodaka u izveštaju; 7) PUSTI fasciklu i nastavi; 8) AUTOSAVE; 9) TOUR KARTICE; 10) LOCALECHECK; 11) PREUZIMANJA; 12) NADJI SVE novo:; 13) CONVERT TO HTML; 14) Tišina u Brzom panelu; 15) Privatnost u Brzom panelu; 16) Neo › Popravi računar; 17) STRUCNO po programu; 18) kontrast u LOOK FOTO; 19) podsetnik za kopiju; 20) MEMGUARD na Traci.
+Isto kao spisak: 1) BEDEM sa stavkom debug; 2) BEDEM na običnom startu; 3) CUVAR FULL sa PREKRSILAC; 4) NADJI; 5) pogoci na disku posle restarta; 6) pravila pogodaka u izveštaju; 7) PUSTI fasciklu i nastavi; 8) AUTOSAVE; 9) TOUR KARTICE; 10) LOCALECHECK; 11) PREUZIMANJA; 12) NADJI SVE novo:; 13) CONVERT TO HTML; 14) Tišina u Brzom panelu; 15) Privatnost u Brzom panelu; 16) Neo › Popravi računar; 17) STRUCNO po programu; 18) kontrast u LOOK FOTO; 19) podsetnik za kopiju; 20) MEMGUARD na Traci; 21) USB zvuk na WRX80.
 
 ## 4cj. Mirno i jednostavno: kratka pomoć, Stručno, Popravi računar, čuvar memorije, pogoci, privatnost, tri izgleda, izgled iz slike, paketi (24. decembar 2026, runda 15)
 
