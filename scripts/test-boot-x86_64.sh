@@ -2275,10 +2275,10 @@ boot "neo.shell"
 input=""
 read_only_disk
 [ "$status" -eq 33 ] || fail "ZIP: exit status $status, expected 33"
-expect "^PACK: dh0:t.zip 1 files"
+expect "^PACK: dh0:t.zip 2 files"
 expect "^  startup-sequence  *[0-9]* *[0-9]* deflate"
 expect "^  startup-sequence  *[0-9]* CRC ok"
-expect "^UNPACK: 1 unpacked, 0 not"
+expect "^UNPACK: 2 unpacked, 0 not"
 expect "^; S:Startup-Sequence"
 expect "^Release: new features (every fourth one is a Generalka, fixes only)"
 
