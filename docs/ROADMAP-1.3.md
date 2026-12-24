@@ -168,10 +168,11 @@ Adopted on 23 December 2026 (the owner: *"We accept all"*), docs only. Ideas G9 
 | Theme 2: demos and full games, steps 941 to 949 and 960 to 971 | 67.25 pm |
 | Theme 3: menus from the Amiga world, steps 953 to 959 | 8 pm |
 | Check "keep or replace" for the free photo and video programs, step 1091 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1080 to 1091; added 23 December 2026) | 0.25 pm |
+| Actors with components for the game tools, step 1142 ([ROADMAP-1.0.md](ROADMAP-1.0.md), lessons from Blueprints; added 23 December 2026) | 2 pm |
 | Theme 4: the games use the whole system, steps 1143 to 1158 | 16 pm |
 | Theme 5: GEOS ideas for Commodore owners, steps 1074 to 1077 | 6.5 pm |
 | Sculptor: Blender as an optional 3D package, step 1209 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1207 to 1210, the former Pro pack; added 23 December 2026) | 2.5 pm |
-| **1.3 in all** | **about 123.75 pm** (about 2.2 % of 1.0); 168.75 to 213.75 pm if the three items move from 1.2 |
+| **1.3 in all** | **about 125.75 pm** (about 2.2 % of 1.0); 170.75 to 215.75 pm if the three items move from 1.2 |
 
 **Next free step number after this page: 972** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)). Theme 4 takes 1143 to 1158, because 972 to 1142 were already taken by other pages and open pull requests on 23 December 2026, and 1159 to 1172 by another open pull request; after it the next free number is **1173**.
 
