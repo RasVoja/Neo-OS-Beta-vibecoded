@@ -52,7 +52,7 @@ pub fn bootfs_test() -> (bool, alloc::string::String) {
     let heap = mem::heap::stats().mapped;
     let mut files = 0;
     for f in fs.files() {
-        kprintln!("  {} ({} bytes)", f.name(), f.data.len());
+        kprintln!("  {} ({} bytes)", f.name(), f.bytes().len());
         files += 1;
     }
     let mut ok = match fs.find("bin/hello-rust") {

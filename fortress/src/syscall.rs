@@ -344,7 +344,7 @@ fn open(handle: u64, ptr: u64, len: u64) -> Result<u64, u64> {
         Volume::Boot => {
             let fs = bootfs::image().ok_or(ERR_NOT_FOUND)?;
             let f = fs.files().find(|f| f.name() == name).ok_or(ERR_NOT_FOUND)?;
-            Cap::File { name: f.base_name(), data: FileData::Static(f.data) }
+            Cap::File { name: f.base_name(), data: FileData::Static(f.bytes()) }
         }
         Volume::Disk => {
             let data = diskfs::read_file(name).map_err(|_| ERR_NOT_FOUND)?;

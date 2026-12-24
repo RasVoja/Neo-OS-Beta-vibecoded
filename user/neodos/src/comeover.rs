@@ -146,66 +146,7 @@ pub fn comeover(shell: &Shell, arg: &str) {
             from = words.next().map(|v| v.trim_end_matches(':'));
         }
     }
-    // The disk: the one named, else the first with a Users/ folder.
-    let vols: &[&str] = &["DH1", "USB0", "USB1"];
-    let vol = match from {
-        Some(v) => list_under(v, "Users/").map(|_| v),
-        None => vols.iter().copied().find(|v| list_under(v, "Users/").is_some()),
-    };
-    let Some(vol) = vol else {
-        println!(
-            "{}",
-            tr(
-                "Nema Windows diska sa fasciklom Users/. Probaj MOUNT, pa COMEOVER WINDOWS FROM <disk>.",
-                "No Windows disk with a Users/ folder. Try MOUNT, then COMEOVER WINDOWS FROM <disk>."
-            )
-        );
-        return;
-    };
-    // The people: every folder under Users/ but Windows' own.
-    let mut people: Text<1024> = Text::new();
-    let mut many = 0;
-    for line in list_under(vol, "Users/").unwrap_or("").lines() {
-        let Some(name) = line.strip_suffix('/') else { continue };
-        if NOT_PEOPLE.iter().any(|n| n.eq_ignore_ascii_case(name)) {
-            continue;
-        }
-        if many > 0 {
-            people.add("\n");
-        }
-        people.add(name);
-        many += 1;
-    }
-    let chosen: Text<128> = {
-        let mut t = Text::new();
-        match user {
-            Some(u) => match people.as_str().lines().find(|p| p.eq_ignore_ascii_case(u)) {
-                Some(p) => {
-                    t.add(p);
-                }
-                None => {
-                    println!("{}: {} {}:Users/", u, tr("nema te fascikle na", "no such folder on"), vol);
-                    return;
-                }
-            },
-            None if many == 1 => {
-                t.add(people.as_str());
-            }
-            None => {
-                println!("{} {}:Users/:", tr("Ima više korisnika na", "There is more than one person on"), vol);
-                for p in people.as_str().lines() {
-                    println!("  {}", p);
-                }
-                if many > 0 {
-                    println!("COMEOVER WINDOWS USER <{}>", tr("ime", "name"));
-                } else {
-                    println!("{}", tr("Nema nijednog korisnika.", "Nobody there."));
-                }
-                return;
-            }
-        }
-        t
-    };
+    let Some((vol, chosen)) = find_user(from, user) else { return };
     let who = chosen.as_str();
     println!(
         "{} {}:Users/{}/ -> {}/{}",
@@ -294,6 +235,72 @@ pub fn comeover(shell: &Shell, arg: &str) {
     );
 }
 
+/// The Windows disk (the one named, else the first with a Users/ folder)
+/// and the person's folder name; says why when there is none.
+fn find_user<'a>(from: Option<&'a str>, user: Option<&str>) -> Option<(&'a str, Text<128>)> {
+    // The disk: the one named, else the first with a Users/ folder.
+    let vols: &[&str] = &["DH1", "USB0", "USB1"];
+    let vol = match from {
+        Some(v) => list_under(v, "Users/").map(|_| v),
+        None => vols.iter().copied().find(|v| list_under(v, "Users/").is_some()),
+    };
+    let Some(vol) = vol else {
+        println!(
+            "{}",
+            tr(
+                "Nema Windows diska sa fasciklom Users/. Probaj MOUNT, pa COMEOVER WINDOWS FROM <disk>.",
+                "No Windows disk with a Users/ folder. Try MOUNT, then COMEOVER WINDOWS FROM <disk>."
+            )
+        );
+        return None;
+    };
+    // The people: every folder under Users/ but Windows' own.
+    let mut people: Text<1024> = Text::new();
+    let mut many = 0;
+    for line in list_under(vol, "Users/").unwrap_or("").lines() {
+        let Some(name) = line.strip_suffix('/') else { continue };
+        if NOT_PEOPLE.iter().any(|n| n.eq_ignore_ascii_case(name)) {
+            continue;
+        }
+        if many > 0 {
+            people.add("\n");
+        }
+        people.add(name);
+        many += 1;
+    }
+    let chosen: Text<128> = {
+        let mut t = Text::new();
+        match user {
+            Some(u) => match people.as_str().lines().find(|p| p.eq_ignore_ascii_case(u)) {
+                Some(p) => {
+                    t.add(p);
+                }
+                None => {
+                    println!("{}: {} {}:Users/", u, tr("nema te fascikle na", "no such folder on"), vol);
+                    return None;
+                }
+            },
+            None if many == 1 => {
+                t.add(people.as_str());
+            }
+            None => {
+                println!("{} {}:Users/:", tr("Ima više korisnika na", "There is more than one person on"), vol);
+                for p in people.as_str().lines() {
+                    println!("  {}", p);
+                }
+                if many > 0 {
+                    println!("COMEOVER WINDOWS USER <{}>", tr("ime", "name"));
+                } else {
+                    println!("{}", tr("Nema nijednog korisnika.", "Nobody there."));
+                }
+                return None;
+            }
+        }
+        t
+    };
+    Some((vol, chosen))
+}
+
 /// One folder, breadth first through a queue of directories (relative to
 /// the folder) kept in QUEUE.
 fn bring(shell: &Shell, vol: &str, who: &str, folder: &str, pretend: bool) -> Count {
@@ -374,4 +381,115 @@ fn to_utf8(shell: &Shell, file: &str) -> bool {
     let Some(from) = charset::guess(&inb[..n]).filter(|c| *c != Charset::Utf8) else { return false };
     let d = charset::convert(from, Charset::Utf8, &inb[..n], out);
     d.written > 0 && !d.cut && shell.put_quiet(file, &out[..d.written])
+}
+
+// ------------------------------------------------ KEYMAP FROM WINDOWS
+
+/// Windows keyboard layout numbers (KLID) as they stand in the person's
+/// registry file (NTUSER.DAT, `Keyboard Layout\Preload`), with the Neo
+/// layout for each (ENVARC:kbd) and the names.
+const LAYOUTS: [(&str, &str, &str, &str); 9] = [
+    ("0000081a", "sr", "srpska latinica", "Serbian Latin"),
+    ("0000241a", "sr", "srpska latinica", "Serbian Latin"),
+    ("00000c1a", "cyr", "srpska ćirilica", "Serbian Cyrillic"),
+    ("0000281a", "cyr", "srpska ćirilica", "Serbian Cyrillic"),
+    ("00000409", "us", "engleska (SAD)", "English (US)"),
+    ("00000809", "us", "engleska (UK), ovde US", "English (UK), here US"),
+    ("0000041a", "sr", "hrvatska, ovde srpska latinica", "Croatian, here Serbian Latin"),
+    ("00000424", "sr", "slovenačka, ovde srpska latinica", "Slovenian, here Serbian Latin"),
+    ("0000042f", "cyr", "makedonska, ovde srpska ćirilica", "Macedonian, here Serbian Cyrillic"),
+];
+
+/// Whether the UTF-16LE form of `word` (ASCII), in either case, is in `hay`.
+fn has_utf16(hay: &[u8], word: &str) -> bool {
+    let w = word.as_bytes();
+    let n = w.len() * 2;
+    hay.len() >= n
+        && hay.windows(n).any(|c| (0..w.len()).all(|i| c[2 * i + 1] == 0 && c[2 * i].eq_ignore_ascii_case(&w[i])))
+}
+
+/// KEYMAP FROM WINDOWS [USER <name>] [FROM <volume>] [PRETEND] (SR
+/// `TASTATURA SA WINDOWSA`, step 1354, first part): the keyboards Windows
+/// had, read from the person's registry file, and the same ones in Neo.
+/// The registry is not parsed: the layout numbers are looked for as text,
+/// which is how Windows keeps them in Preload.
+pub fn keymap(shell: &Shell, arg: &str) {
+    let mut words = arg.split_whitespace();
+    if !words.next().is_some_and(|w| w.eq_ignore_ascii_case("from") || w.eq_ignore_ascii_case("sa")) {
+        println!("KEYMAP FROM WINDOWS [USER <{}>] [FROM DH1|USB0|USB1] [PRETEND]", tr("ime", "name"));
+        return;
+    }
+    let _ = words.next(); // WINDOWS
+    let (mut user, mut from, mut pretend) = (None, None, false);
+    while let Some(w) = words.next() {
+        if w.eq_ignore_ascii_case("user") || w.eq_ignore_ascii_case("korisnik") {
+            user = words.next();
+        } else if w.eq_ignore_ascii_case("from") || w.eq_ignore_ascii_case("sa") {
+            from = words.next().map(|v| v.trim_end_matches(':'));
+        } else if w.eq_ignore_ascii_case("pretend") || w.eq_ignore_ascii_case("proba") {
+            pretend = true;
+        }
+    }
+    let Some((vol, who)) = find_user(from, user) else { return };
+    let mut path: Text<192> = Text::new();
+    path.add(vol).add(":Users/").add(who.as_str()).add("/NTUSER.DAT");
+    let Some(f) = shell.open(path.as_str()) else {
+        crate::no_file(path.as_str());
+        return;
+    };
+    // The file is read in pieces that overlap, so a number on the edge of
+    // a piece is not missed. Safe: TEXT_IN is used only by one command.
+    let buf = unsafe { &mut *core::ptr::addr_of_mut!(TEXT_IN) };
+    let mut found = [false; LAYOUTS.len()];
+    let mut at = 0u64;
+    loop {
+        let n = match neo_rt::read(f, buf, at) {
+            Ok(0) | Err(_) => break,
+            Ok(n) => n,
+        };
+        for (k, l) in LAYOUTS.iter().enumerate() {
+            found[k] |= has_utf16(&buf[..n], l.0);
+        }
+        if n < buf.len() {
+            break;
+        }
+        at += (n - 32) as u64;
+    }
+    crate::close_after(f, ());
+    println!("{} {}:", tr("Tastature na Windowsu za", "Keyboards in Windows for"), who.as_str());
+    let mut first: Option<&str> = None;
+    let mut seen = [""; 3];
+    for (k, l) in LAYOUTS.iter().enumerate() {
+        if !found[k] {
+            continue;
+        }
+        println!("  {} {} -> Neo {}", l.0, tr(l.2, l.3), l.1);
+        if first.is_none() {
+            first = Some(l.1);
+        }
+        if let Some(slot) = seen.iter_mut().find(|s| s.is_empty() || **s == l.1) {
+            *slot = l.1;
+        }
+    }
+    let Some(kbd) = first else {
+        println!("{}", tr("  nijedna poznata (ostaje kako je).", "  none Neo knows (left as it is)."));
+        return;
+    };
+    let many = seen.iter().filter(|s| !s.is_empty()).count();
+    if pretend {
+        println!("{} SETENV SAVE kbd {}", tr("Neo bi uradio:", "Neo would do:"), kbd);
+        return;
+    }
+    let mut cmd: Text<32> = Text::new();
+    cmd.add("save kbd ").add(kbd);
+    crate::setenv(cmd.as_str());
+    if many > 1 {
+        println!(
+            "{}",
+            tr(
+                "Alt+Shift menja raspored kao na Windowsu; Win+Space ostaje pretraga.",
+                "Alt+Shift switches the layout as in Windows; Win+Space stays the search."
+            )
+        );
+    }
 }

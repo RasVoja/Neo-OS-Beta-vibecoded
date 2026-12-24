@@ -605,6 +605,19 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cq. The keyboards from Windows, a smaller boot image (24 December 2026, round 22)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `KEYMAP FROM WINDOWS PRETEND` (SR `TASTATURA SA WINDOWSA PROBA`) | the keyboards your Windows had (for example *Serbian Latin*, *Serbian Cyrillic*, *English (US)*) and the Neo layout for each; nothing changes (photo) |
+| 2 | `KEYMAP FROM WINDOWS` | the same list, then *Keyboard: SR* (or the first one found); with two or more: *Alt+Shift switches the layout as in Windows* |
+| 3 | Press Alt+Shift and type a few letters | the layout on the Bar changes and the letters follow it |
+| 4 | Start Neo from the stick and note how long it takes to the desk | about as fast as before (the two large programs are now packed on the stick and unpacked at start); `SYSCHECK` says the system is whole |
+
+Same as a list: 1) KEYMAP FROM WINDOWS PRETEND; 2) KEYMAP FROM WINDOWS; 3) Alt+Shift; 4) start time and SYSCHECK.
+
 ## 4cp. Coming over from Windows, two new guides, the Bright Pane look (24 December 2026, round 21)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** A Windows partition locked by BitLocker cannot be read by Neo; then use a USB stick with a copy of your `Users\<name>` folder. About 10 minutes.

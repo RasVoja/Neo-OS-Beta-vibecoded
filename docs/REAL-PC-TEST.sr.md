@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cq. Tastature sa Windowsa, manja slika za start (24. decembar 2026, runda 22)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `TASTATURA SA WINDOWSA PROBA` (EN `KEYMAP FROM WINDOWS PRETEND`) | tastature koje je tvoj Windows imao (na primer *srpska latinica*, *srpska ćirilica*, *engleska (SAD)*) i Neo raspored za svaku; ništa se ne menja (fotografija) |
+| 2 | `TASTATURA SA WINDOWSA` | isti spisak, pa *Tastatura: SR* (ili prva nađena); sa dve ili više: *Alt+Shift menja raspored kao na Windowsu* |
+| 3 | Pritisni Alt+Shift i otkucaj nekoliko slova | raspored na Traci se promeni i slova ga prate |
+| 4 | Pokreni Neo sa stika i zapamti koliko traje do stola | otprilike brzo kao ranije (dva velika programa su sada spakovana na stiku i raspakuju se pri startu); `SYSCHECK` kaže da je sistem čitav |
+
+Isto kao spisak: 1) TASTATURA SA WINDOWSA PROBA; 2) TASTATURA SA WINDOWSA; 3) Alt+Shift; 4) vreme starta i SYSCHECK.
+
 ## 4cp. Prelazak sa Windowsa, dva nova vodiča, izgled Svetlo okno (24. decembar 2026, runda 21)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Windows particiju zaključanu BitLocker-om Neo ne može da pročita; tada uzmi USB stik sa kopijom svoje fascikle `Users\<ime>`. Oko 10 minuta.

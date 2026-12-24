@@ -2695,7 +2695,8 @@ PY
     dd if="$sticks/two.img" of="$sticks/p1.img" bs=512 skip=2048 count=131072 status=none
     fsck.fat -n "$sticks/p1.img" >"$sticks/fsck.txt" 2>&1 || { cat "$sticks/fsck.txt"; fail "FAT32 written by Neo does not pass fsck.fat"; }
     mtype -i "$sticks/p1.img" ::/novi-fajl-sa-dugim-imenom.txt | grep -q "zdravo sa Nea" || fail "FAT32: the long name file is not there for Linux"
-    tar xf "$bootfs" -O bin/neodos >"$sticks/ref.elf"
+    # BOOT: keeps Neo DOS packed (bin/neodos.z: a length, then raw deflate).
+    tar xf "$bootfs" -O bin/neodos.z | python3 -c 'import sys, zlib; sys.stdout.buffer.write(zlib.decompress(sys.stdin.buffer.read()[4:], -15))' >"$sticks/ref.elf"
     mtype -i "$sticks/p1.img" ::/programi/neodos.elf >"$sticks/got.elf"
     cmp -s "$sticks/got.elf" "$sticks/ref.elf" || fail "FAT32: neodos.elf differs from the original"
     fsck.exfat -n "$sticks/ex.img" >"$sticks/fsck.txt" 2>&1 || { cat "$sticks/fsck.txt"; fail "exFAT written by Neo does not pass fsck.exfat"; }
@@ -3364,6 +3365,8 @@ if command -v mkfs.fat >/dev/null && command -v mmd >/dev/null && command -v mco
     mcopy -i "$win/w.img" "$win/old.txt" ::/Users/Vojin/Documents/Posao/stari.txt
     mcopy -i "$win/w.img" "$win/note.txt" ::/Users/Vojin/Pictures/slika.jpg
     mcopy -i "$win/w.img" "$win/bm.json" "$c/Bookmarks"
+    python3 -c "import sys; sys.stdout.buffer.write(bytes(40000) + '0000081a'.encode('utf-16-le') + bytes(20000) + '00000C1A'.encode('utf-16-le') + bytes(9000))" >"$win/NTUSER.DAT"
+    mcopy -i "$win/w.img" "$win/NTUSER.DAT" ::/Users/Vojin/NTUSER.DAT
     fresh_disk
     extra="-drive file=$win/w.img,format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0"
     input='mount
@@ -3375,13 +3378,14 @@ wizard
 write dh0:t.answers kind=slava
 wizard title answers=dh0:t.answers
 setenv save look bright
+keymap from windows
 endcli
 '
     boot "neo.shell"
     input=""
     extra=""
     rm -rf "$win"
-    [ "$status" -eq 33 ] || fail "round 21 (COMEOVER WINDOWS, guides, Bright Pane): exit status $status, expected 33"
+    [ "$status" -eq 33 ] || fail "rounds 21 and 22 (COMEOVER WINDOWS, guides, Bright Pane, KEYMAP FROM WINDOWS): exit status $status, expected 33"
     expect "^Coming over from Windows: USB0:Users/Vojin/ -> DH0:work/windows/ (PRETEND, nothing changes)"
     expect "^In all 3 files. To bring them: COMEOVER WINDOWS"
     expect "^  Documents        2 copied, 0 already there, 0 failed"
@@ -3392,6 +3396,9 @@ endcli
     expect "^  windows    prelazak     Coming over from Windows"
     expect "^Doing: VIDEO TITLE slava"
     expect "^Look: Bright Pane"
+    expect "^  0000081a Serbian Latin -> Neo sr"
+    expect "^  00000c1a Serbian Cyrillic -> Neo cyr"
+    expect "^Alt+Shift switches the layout as in Windows; Win+Space stays the search."
 fi
 
 # 9. Switching off through ACPI when Neo DOS ends.
