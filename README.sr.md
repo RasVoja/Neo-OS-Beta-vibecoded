@@ -10,6 +10,8 @@
 
 [English](README.md) · **Srpski**
 
+**Zajednica:** [Telegram](https://t.me/neoboing) · [Reddit r/neoboing](https://www.reddit.com/r/neoboing/) · [Odysee](https://odysee.com/@RasVoja:f) · [GitHub](https://github.com/RasVoja/Neo-OS-Beta-vibecoded)
+
 Neo Boing Platinum OS (NBPOS) je operativni sistem sa ljudskim licem: jedan sistem, isti za dete, odraslog i profesionalca. Treba da bude jedini računar u kući: pošta, veb, kancelarija, fotografije, muzika, učenje, igre i retro, bez naloga i bez telemetrije.
 
 **Dijana**, stanar koji živi na radnoj površini, za sada je logo sistema. Pojavljuje se na stranama demoa i u video snimcima. Njeni crteži su u [assets/dijana/](assets/dijana/).
@@ -275,7 +277,7 @@ Pomoć koja uči dok radiš, kratka pomoć u svakom programu i pisano uputstvo (
 | --- | --- |
 | [docs/FEATURES.sr.md](docs/FEATURES.sr.md) | Sve što sistem radi ili planira, sa oznakama [gotovo], [u izradi], [lite] ili [koncept] |
 | [docs/STATUS.sr.md](docs/STATUS.sr.md) | Etape i napredak |
-| [docs/ROADMAP-1.0.sr.md](docs/ROADMAP-1.0.sr.md), [docs/ROADMAP-1.3.sr.md](docs/ROADMAP-1.3.sr.md) | Svaki korak po prioritetu za 1.0, 1.1 i 1.2, i plan za 1.3; sledeći slobodan broj koraka **1119** (23. decembar 2026) |
+| [docs/ROADMAP-1.0.sr.md](docs/ROADMAP-1.0.sr.md), [docs/ROADMAP-1.3.sr.md](docs/ROADMAP-1.3.sr.md) | Svaki korak po prioritetu za 1.0, 1.1 i 1.2, i plan za 1.3; sledeći slobodan broj koraka **1159** (23. decembar 2026) |
 | [docs/ADDITIONS-MAPPING.sr.md](docs/ADDITIONS-MAPPING.sr.md) | Novo 23. decembra 2026: koje opisane funkcije su imale korak, a koje nisu; sada imaju korake **1001 do 1039** i **1059 do 1065** (BeOS i RISC OS ideje), a četiri sudara brojeva su pomerena na **1040 do 1058** (Retrofutura, Neo ASIO, komplet teme, Intelligent Crunch) |
 | [docs/BROWSER.sr.md](docs/BROWSER.sr.md) | Pregledač u 1.0, 1.1 i 1.2 na jednoj strani: motori, pretraga bez AI, privatnost, parole, scenario videa; dodato 12. decembra 2026 |
 | [docs/FUTURE-READY.sr.md](docs/FUTURE-READY.sr.md) | *Retro, ali spreman za budućnost*: moto i napredni hardver (3D GUI, lokalni Neural API, Mozak na tihom čipu, sistemski offload, instrukcije po poslu) uz pravilo da sve radi i bez njega; koraci 832 do 840 (u roadmapu); dodato 16. decembra 2026 |
@@ -305,6 +307,17 @@ Pomoć koja uči dok radiš, kratka pomoć u svakom programu i pisano uputstvo (
 Sve što već postoji kao zreo otvoren projekat uzima se kao temelj, ispočetka se piše samo ono što je novo, a izmene se vraćaju izvornim projektima. Kandidati su Genode na seL4, kod Linux drajvera u izolovanim komponentama, Btrfs i EROFS, Mesa, Smithay, Haiku Interface Kit, PipeWire, Flatpak, QEMU, LLVM i Rust.
 
 **Vraćanje zajednici je standardna funkcija OS-a** (16. decembar 2026): kad god Neo dopunjuje slobodan program koji isporučuje, rad ide jednim redom: **prvo Neo dodaci i servisi** (GIMP i Inkscape u NeoPhoto-u, Kdenlive u NeoFilm-u: dodaci, ekstenzije, šabloni, palete), **posle zakrpa upstream-u**, **fork samo ako upstream odbije**. Svaka izmena je na javnom spisku za upstream, i vidi se u sistemu: Pomoć › *Neo dodaci i upstream*, kartica u Riznici, Neo DOS `UPSTREAM`. I srpski prevodi se vraćaju GNOME i KDE timovima. **Od 17. decembra 2026 na spisku je i Audacity** (Talas, režim Uredi u Gramofonu, korak 867), a od tada je put ka upstream-u **opšti i automatski** za svaki doprinos Neo-a. Gde Neo ima svoj izmenjeni program, nudi samo svoju verziju, ne čistu (NeoPhoto, ne čist GIMP; Talas, ne čist Audacity), i kaže šta je novo i zašto je lakše. Docs drže jedan spisak svih FLOSS doprinosa Neo-a: GIMP, Inkscape, Kdenlive, Audacity, AROS, alati za diskove, NetSurf i srpski prevodi ([docs/UPSTREAM.sr.md](docs/UPSTREAM.sr.md)). *Gradimo na slobodnom softveru i vraćamo.* Koraci 787 (1.0) i 788 (1.1), [docs/UPSTREAM.sr.md](docs/UPSTREAM.sr.md).
+
+## Zajednica
+
+| Gde | Za šta | Link |
+|---|---|---|
+| Telegram grupa | vesti, devlog uz svaki ISO, pitanja testera (na srpskom, sa temom na engleskom) | [t.me/neoboing](https://t.me/neoboing) |
+| Reddit | r/neoboing, objave, slike ekrana, razgovor | [r/neoboing](https://www.reddit.com/r/neoboing/) |
+| Odysee | video snimci sistema i NeoBoing plejlista | [@RasVoja](https://odysee.com/@RasVoja:f) |
+| GitHub | kod, issues, pull requests | [RasVoja/Neo-OS-Beta-vibecoded](https://github.com/RasVoja/Neo-OS-Beta-vibecoded) |
+
+Ovi linkovi i logo kanala idu na svaki promo materijal (brošure, plakate, demo strane, PDF-ove) i na kraj svakog videa o sistemu. Slike za avatar i baner ovih kanala su u [assets/logo/social/](assets/logo/social/) (vidi [docs/LOGO.sr.md](docs/LOGO.sr.md#slike-za-kanale)).
 
 ## Kako pomoći
 

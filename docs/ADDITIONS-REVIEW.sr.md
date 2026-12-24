@@ -23,7 +23,7 @@ Vlasnik je odobrio predlog. Koraci 419 do 430 su u međuvremenu zauzeti drugim p
 
 Ukupno oko **14 čovek-meseci**, još nije u proceni od 5 350 č-m. Sledeći slobodan korak: 582.
 
-**Dopuna, 23. decembar 2026** ([ADDITIONS-MAPPING.sr.md](ADDITIONS-MAPPING.sr.md)): 572 do 581 su sada u [FEATURES.sr.md](FEATURES.sr.md). Dva starija broja ispod su zastarela: Centrala tema je korak **439** (382 do 388 su Roots izgled), a Merač kao manometri je deo Mesingane radionice, sada korak **1040** (387 je Root Sounds). Sledeći slobodan korak danas: **1119**.
+**Dopuna, 23. decembar 2026** ([ADDITIONS-MAPPING.sr.md](ADDITIONS-MAPPING.sr.md)): 572 do 581 su sada u [FEATURES.sr.md](FEATURES.sr.md). Dva starija broja ispod su zastarela: Centrala tema je korak **439** (382 do 388 su Roots izgled), a Merač kao manometri je deo Mesingane radionice, sada korak **1040** (387 je Root Sounds). Sledeći slobodan korak danas: **1159**.
 
 ## Kratak rezime
 
