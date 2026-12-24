@@ -3467,6 +3467,14 @@ input=""
 expect "^#0 (4 rows): Banovo brdo|Čukarica|Ćirilica|Zemun"
 expect "^#1 colour #A3201C (H 2 S 82 V 63)"
 expect "^neo-ui.library 0.1.0 (also as: intuition.library)"
+input='about neodos
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 27 (ABOUT): exit status $status, expected 33"
+expect "^|Neo DOS · About"
+expect "^|Licence: GNU GPL v3 or later."
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

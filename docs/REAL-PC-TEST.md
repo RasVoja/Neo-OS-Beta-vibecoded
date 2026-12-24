@@ -605,6 +605,18 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cv. One About window (24 December 2026, round 27)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `ABOUT neodos` (SR `OPROGRAMU neodos`) | a frame: *Neo DOS · About*, the version line, what it is based on, the licence, authors and translators, *Manual*, an OK button (photo) |
+| 2 | `LANG SR`, then `OPROGRAMU talas` | the same window in Serbian for Talas |
+| 3 | `ABOUT nothing` | *ABOUT <program>; HELP PROGRAMS lists them.* |
+
+Same as a list: 1) ABOUT neodos; 2) the same in Serbian; 3) an unknown name.
+
 ## 4cu. Lists, lamps, colours, VERSION of a library (24 December 2026, round 26)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes.

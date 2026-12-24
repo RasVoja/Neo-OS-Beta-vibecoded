@@ -4416,6 +4416,17 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 27 of 24 December 2026: one About window (K37) and the sound output switch in the plan (1389)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 618 (more) | K37: one About window for every program | `ABOUT <program>` (SR `OPROGRAMU`): name, version, what it is based on, licence, authors, manual, OK | built from neo-ui.library objects; the program's page in `progdocs.rs` feeds it |
+| 1389 (planned) | the sound output switch: HDMI, Speakers (line out), Headphones (front jack) | three buttons on the Bar's sound icon and in the Quick panel | Settings › Sound › Output, `SOUND OUT`; coded with 1274 next |
+
+- Where: `user/neodos/src/ui.rs`, `progdocs.rs`, `main.rs`; docs NEO-BOOPSI, ROADMAP (1389, SR+EN), REAL-PC-TEST 4cv, the planned updates lists.
+- Tested: in QEMU `ABOUT neodos`.
+- About 80 h (About window 60, step 1389 in the plan and docs 20; 0.5 person-months). Running total about 236.6 person-months, 4.42 % of 5 350.
+
 ## Round 26 of 24 December 2026: more from MUI 4 and MUI 5 in Neo BOOPSI (617 to 619)
 
 Coded while CI checked round 25.

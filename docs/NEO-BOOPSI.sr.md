@@ -112,6 +112,10 @@ Red vožnje u Neo BASIC-u je isti program kao u engleskom dokumentu (`g = NEWOBJ
 
 Još nije urađeno: prevlačenje za novi redosled na stolu (traži Neo BOOPSI prozore na stolu), zapamćene širine kolona, K37 jedan prozor O programu, K40 setovi dugmadi iz fajla teme, pipeta i skorašnje boje.
 
+### Runda 27: jedan prozor O programu (K37)
+
+`OPROGRAMU <program>` (EN `ABOUT`) pravi isti prozor O programu za svaki program od objekata neo-ui.library: ime i verzija (njen `$VER:`), na čemu je, licenca, gde su autori i prevodioci, veza do uputstva i dugme U redu. Prozor raste sa dužim srpskim ili ćiriličnim redom. Napredni korisnik: stranica programa u `progdocs.rs` je jedino mesto koje se popunjava.
+
 ## Inspired by
 
 | Izvor | Platforma | Godina |

@@ -143,6 +143,10 @@ DOS "UI SHOW"
 
 Not done yet: drag to reorder on the desk (needs the desk's Neo BOOPSI windows), remembered column widths, K37's one About window, K40's button sets from a theme file, the eyedropper and recent colours.
 
+### Round 27: one About window (K37)
+
+`ABOUT <program>` (SR `OPROGRAMU`) builds the same About window for every program from neo-ui.library's objects: name and version (its `$VER:`), what it is based on, the licence, where authors and translators are listed, a link to its manual and an OK button. The window grows with a longer Serbian or Cyrillic line. Power user: the program's page in `progdocs.rs` is the only place to fill in.
+
 ## Inspired by
 
 | Source | Platform | Year |

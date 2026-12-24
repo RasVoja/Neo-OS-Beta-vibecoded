@@ -104,6 +104,7 @@ Vlasnik svaki ISO testira na Threadripper-u sa Arc B580. Sve što otežava testi
 | 1272 | Native Wi-Fi, prva porodica (Intel AX200 do BE200) | 1.1 | 15 do 25 č-m |
 | 1273 | Bluetooth: native HCI preko USB-a u okviru 627, Linux samo za podešavanje proizvođača | 1.0 | u 627 |
 | 1274 | Zvuk preko HDMI i DisplayPort-a, native | 1.0 | 1 č-m |
+| 1389 | **Prekidač za izlaz zvuka**: jedan prekidač sa tri položaja, *HDMI* (zvučnici monitora preko HDMI kabla, sa grafičke karte; 1274), *Zvučnici* (line out pozadi) i *Slušalice* (prednji jack na kućištu), na ikoni zvuka na Baru i u Brzom panelu (Win+A); kad se utaknu slušalice, Neo može sam da pređe na njih. Običan korisnik: tri dugmeta jedno do drugog. Napredni korisnik: Podešavanja › Zvuk › Izlaz, `ZVUK IZLAZ HDMI|ZVUČNICI|SLUŠALICE` (EN `SOUND OUT HDMI|LINE|FRONT`), čuva se u ENVARC:, po kartici u prikazu zvučnih karata (868); kad je zvuk ploče iza USB mosta (689), prekidač bira USB izlaz | 1.0, uz 1274 i 689 | 1 č-m |
 | 1275 | 2,5 GbE native (Intel I225/I226, Realtek RTL8125) | 1.0 | 2 č-m |
 
 **Pravilo (vlasnik, 24. decembar 2026):** native za sve što stolu treba da se pokrene i bude gladak, i native 3D čim bude moguće (naš GPU deo jezgra u Rust-u, Mesa ANV, NVK i RADV nepromenjeni iznad); Linux domen drajvera za Wi-Fi, Bluetooth i retke uređaje i u međuvremenu kao most za 3D (1259); kasnije native kroz samooptimizaciju (1270). Arc čim native bude moguć, NVIDIA i AMD idealno do kraja 1.0.
@@ -1686,6 +1687,8 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 **Dodato 24. decembra 2026 (koraci 1267 do 1275, native GPU i uređaji, pravilo vlasnika, [DRIVER-PLAN.sr.md](DRIVER-PLAN.sr.md) odeljak 6):** 1.0 raste za **oko 185 do 310 č-m** (1267 do 1271, 1274, 1275; najveći deo su tri native GPU drajvera jezgra, oko 3,5 do 5,5 % od 1.0); ako 1268 i 1269 zakasne, oko 120 do 220 č-m od toga prelazi u 1.1. 1.1 raste za **15 do 25 č-m** (1272). Tabela iznad ih još ne sadrži. Sledeći slobodan korak: 1276.
 
 **Dodato 24. decembra 2026 (koraci 1353 do 1358, ideje iz AnduinOS 2.0, vlasnik: *„Prihvatam“*):** 1.0 raste za **5,5 č-m** (1353: 2, 1354: 0,5, 1357: 2, 1358: 1), a 1.1 za **2,5 č-m** (1355: 1,5, 1356: 1); 1.2 i 1.3 se ne menjaju. Tabela iznad ih još ne uključuje; procenti se jedva pomeraju. Sledeći slobodan korak: **1370** (1359 do 1369 su Zduhači, PR #318).
+
+**Dodato 24. decembra 2026 (korak 1389, prekidač za izlaz zvuka, vlasnik: *„Ako je moguc lak izbor izmedju ova tri podsevanja, kao switch”*):** 1.0 raste za **1 č-m**; 1.1, 1.2 i 1.3 se ne menjaju. Kodira se uz 1274 (HDMI zvuk) posle runde 27; proverava se samo na vlasnikovom PC-ju, jer QEMU nema HDMI zvuk ni USB most ploče. Sledeći slobodan korak: **1390**.
 
 **Dodato 24. decembra 2026 (koraci 1378 do 1388, Neo odličja, Arena 22: Prvi dan i prelaz mišem kao radnja, [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md), vlasnik: *„Usvoji sve kako je predloženo”*):** 1.0 raste za **7 č-m** (1378: 1,75, 1379: 1,5, 1380: 1,25, 1381: 0,75, 1382: 0,5, 1388: 1,25), 1.1 za **2 č-m** (1383, 1384), 1.2 za **1 č-m** (1387) i 1.3 za **1 č-m** (1385, 1386; korak 1157 prelazi u 1385 i zadržava svojih 0,5 č-m, pa 1.3 neto raste za 0,5 č-m; 971 raste za 1 č-m zbog gradskih arena pune Arene 22). Procenti se jedva pomeraju.
 

@@ -415,7 +415,72 @@ pub fn call(op: u8, n: [i64; 4], words: &str) -> i64 {
 /// Lays out every root object one under the other, `width` letters wide,
 /// and draws them with letters.
 fn show(width: i32) {
-    let u = ui();
+    show_on(ui(), width);
+}
+
+static mut ABOUT: Ui<64, 32> = Ui::new();
+
+/// ABOUT <program> (SR `OPROGRAMU`), K37: one About window for every Neo
+/// program, built from neo-ui.library's objects: name and version, what it
+/// is based on (with its *Inspired by*), the licence, where the authors
+/// and translators are listed, and the way to its manual. False when the words name no program.
+pub fn about(arg: &str) -> bool {
+    let Some(p) = crate::progdocs::find(arg) else { return false };
+    // Safe: Neo DOS runs one command at a time; only ABOUT uses it.
+    let u = unsafe { &mut *core::ptr::addr_of_mut!(ABOUT) };
+    u.clear();
+    let mut line = |u: &mut Ui<64, 32>, parent: Id, class: Class, text: &str| {
+        if let Ok(id) = u.new_object(class, parent) {
+            let _ = u.set_text(id, text);
+        }
+    };
+    let Ok(g) = u.new_object(Class::Group, NONE) else { return true };
+    let mut title = [0u8; 120];
+    let mut n = 0;
+    let (name, word) = (tr(p.name.0, p.name.1), tr("O programu", "About"));
+    for part in [name.as_str(), " · ", word.as_str()] {
+        let b = part.as_bytes();
+        let k = b.len().min(title.len() - n);
+        title[n..n + k].copy_from_slice(&b[..k]);
+        n += k;
+    }
+    line(u, g, Class::About, core::str::from_utf8(&title[..n]).unwrap_or(""));
+    let mut v = [0u8; 80];
+    if let Some(k) = crate::version_of(p.keys[0], &mut v) {
+        line(u, g, Class::Text, core::str::from_utf8(&v[..k]).unwrap_or(""));
+    }
+    let based = tr(p.based.0, p.based.1);
+    // A long line is cut where a word ends, so the window stays on screen.
+    let mut rest = based.as_str();
+    while !rest.is_empty() {
+        let cut = if rest.chars().count() <= 60 {
+            rest.len()
+        } else {
+            let at = rest.char_indices().nth(60).map_or(rest.len(), |c| c.0);
+            rest[..at].rfind(' ').unwrap_or(at)
+        };
+        line(u, g, Class::Text, rest[..cut].trim());
+        rest = rest[cut..].trim_start();
+    }
+    line(u, g, Class::Text, tr("Licenca: GNU GPL v3 ili novija.", "Licence: GNU GPL v3 or later.").as_str());
+    line(
+        u,
+        g,
+        Class::Text,
+        tr(
+            "Autori: projekat Neo (README.sr.md); prevodioci: docs/TRANSLATION-REVIEW.",
+            "Authors: the Neo project (README.md); translators: docs/TRANSLATION-REVIEW.",
+        )
+        .as_str(),
+    );
+    line(u, g, Class::Link, tr("Uputstvo|HELP ", "Manual|HELP ").as_str());
+    let _ = u.new_object(Class::Button, g).map(|b| u.set_text(b, tr("U redu", "OK").as_str()));
+    show_on(u, 0);
+    println!("{} HELP {}", tr("Kratka pomoć:", "Short help:"), p.keys[0]);
+    true
+}
+
+fn show_on(u: &mut Ui<64, 32>, width: i32) {
     let width = width.clamp(0, COLS as i32);
     for row in grid().iter_mut() {
         *row = [' '; COLS];
