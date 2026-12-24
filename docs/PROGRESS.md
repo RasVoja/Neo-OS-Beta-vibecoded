@@ -4416,6 +4416,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 20 of 24 December 2026: the clock, the timer and a familiar layout (3 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1348 | A small month from the clock | a click on the Bar's time | `CAL`, `CAL 2027`, `CAL 2027-05`, week numbers, holidays `*`, `CAL SLAVA <dd.mm> <name>` (ENVARC:slava) |
+| 996 | Timer and stopwatch (the Clock part) | `TIMER 5` (SR `TAJMER`), `STOPWATCH` (SR `STOPERICA`) | `TIMER 1:30`, `90s`, `1h`, `OFF`; the desk keeps the time (desk tag 49, op 9), a notification and Dijana when it is up; `STOPWATCH LAP` |
+| 1357 | Two layouts | `LAYOUT WINDOWS`, `LAYOUT CLASSIC` (SR `RASPORED`) | ENVARC:layout; the menu bar on or off at once, the Neo button as the start; Alt+F4 closes the window in front in both (neo-keys `CLOSE_TAP`, a host test) |
+
+- Where: `user/neodos/src/calendar.rs`, `simpler.rs`, `main.rs`; `user/display/src/main.rs` (clock click, timer, Alt+F4); `user/neo-keys/src/lib.rs`; `fortress/src/input.rs`.
+- Not done: the small month as its own window over the Bar (with the Neo Kit window); name days (907); the analogue dial, gauge and VU meter; a chime when the timer is up; menus inside each window and a centred start button for the Windows layout.
+- Tested in QEMU: CAL for a month and a year with the slava, TIMER 0:05 (the notification and Dijana), STOPWATCH, LAYOUT WINDOWS with Alt+F4 closing the welcome window (picture), the clock click. Host test for Alt+F4 in neo-keys.
+- About 210 h (1348 55, 996 60, 1357 70, tests and docs 25; 1.3 person-months). Running total about 228.2 person-months, 4.27 % of 5 350.
+
 ## Round 19 of 24 December 2026: one switch for simple, titles in Serbian (4 steps)
 
 | Step | What | End user | Power user |

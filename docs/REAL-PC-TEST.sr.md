@@ -605,6 +605,22 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4co. Mali mesec sa sata, tajmer i štoperica, Windows raspored i Alt+F4 (24. decembar 2026, runda 20)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Klikni vreme na Traci | Dijana kaže datum, a Neo DOS pokaže ovaj mesec sa brojevima nedelja, danas označen sa `<` |
+| 2 | `CAL SLAVA 19.12 Sveti Nikola`, pa `CAL 2026-12` i `CAL 2027` | `19S` u decembru; cela 2027. po tri meseca u redu, praznici označeni sa `*` (fotografija) |
+| 3 | `TAJMER 1`, pa zatvori ili spusti Neo DOS i sačekaj minut | obaveštenje *TIMER 1 min* i Dijana kaže *Vreme je isteklo!* |
+| 4 | `STOPERICA`, sačekaj, `STOPERICA KRUG`, `STOPERICA STANI` | krug i ukupno u minutima, sekundama i desetinkama |
+| 5 | `RASPORED WINDOWS` | traka menija gore odmah nestane; Neo dugme na Traci otvara Neo meni |
+| 6 | Otvori Kalkulator ili prozor dobrodošlice i pritisni Alt+F4 | prozor se zatvori; Neo DOS ode na Traku i Dijana kaže zašto |
+| 7 | `RASPORED KLASICNI` | traka menija se vrati |
+
+Isto kao spisak: 1) klik na sat; 2) CAL sa slavom i godinom; 3) TAJMER; 4) STOPERICA; 5) RASPORED WINDOWS; 6) Alt+F4; 7) RASPORED KLASICNI.
+
 ## 4cn. Jedan prekidač za jednostavan Neo, srpski naslovi za video, proba drajvera, SATA ponovo (24. decembar 2026, runda 19)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta.

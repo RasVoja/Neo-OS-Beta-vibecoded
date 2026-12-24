@@ -345,3 +345,138 @@ mod tests {
         assert_eq!(weekday(days(2026, 12, 18)), 4);
     }
 }
+
+// ----------------------------------------------------------------- CAL
+
+/// ISO 8601 week number of day `z` (the week with the year's first
+/// Thursday is week 1).
+fn iso_week(z: i64) -> i64 {
+    let thursday = z - weekday(z) + 3;
+    let (y, _, _) = civil(thursday);
+    (thursday - days(y, 1, 1)) / 7 + 1
+}
+
+/// The slava kept with `CAL SLAVA <dd.mm> <name>`: (month, day, name).
+fn slava() -> Option<(i64, i64, &'static str)> {
+    let v = crate::var_text("slava")?.trim();
+    let (date, name) = v.split_once(' ').unwrap_or((v, ""));
+    let (d, m) = date.split_once('.')?;
+    let (d, m) = (d.parse::<i64>().ok()?, m.trim_end_matches('.').parse::<i64>().ok()?);
+    ((1..=12).contains(&m) && (1..=31).contains(&d)).then_some((m, d, name.trim()))
+}
+
+/// One month, small: a week number column, `dd<` today, `dd*` a holiday,
+/// `ddS` the slava. Lines go into `out` (seven at most, 31 characters).
+fn small_month(y: i64, m: i64, today: i64, hs: &[(i64, &'static str, &'static str, bool)], out: &mut [crate::Txt; 8]) {
+    let (sr, en) = MONTHS[m as usize - 1];
+    let mut head = tr(sr, en);
+    head.push(" ");
+    let mut d = [0u8; 20];
+    head.push(crate::bridges::num(y as u64, &mut d));
+    out[0] = head;
+    out[1] = tr("Ned  Po Ut Sr Če Pe Su Ne", "Wk   Mo Tu We Th Fr Sa Su");
+    let first = days(y, m, 1);
+    let sl = slava();
+    let mut row = 2;
+    let mut line = crate::Txt::new();
+    let mut z = first - weekday(first);
+    while z < first + month_len(y, m) && row < 8 {
+        let _ = core::fmt::Write::write_fmt(&mut line, format_args!("{:2}  ", iso_week(z)));
+        for k in 0..7 {
+            let day = z + k;
+            let (_, dm, dd) = civil(day);
+            if day < first || day >= first + month_len(y, m) {
+                line.push("   ");
+            } else if day == today {
+                let _ = core::fmt::Write::write_fmt(&mut line, format_args!("{:2}<", dd));
+            } else if sl.is_some_and(|(sm, sd, _)| sm == dm && sd == dd) {
+                let _ = core::fmt::Write::write_fmt(&mut line, format_args!("{:2}S", dd));
+            } else if holiday_on(day, hs).is_some() {
+                let _ = core::fmt::Write::write_fmt(&mut line, format_args!("{:2}*", dd));
+            } else {
+                let _ = core::fmt::Write::write_fmt(&mut line, format_args!("{:2} ", dd));
+            }
+        }
+        out[row] = core::mem::replace(&mut line, crate::Txt::new());
+        row += 1;
+        z += 7;
+    }
+}
+
+/// CAL [yyyy|yyyy-mm] | CAL SLAVA <dd.mm> <name> (step 1348, first part):
+/// a small month with week numbers, the holidays and the slava, or a
+/// whole year three months to a row; a click on the Bar's clock opens it.
+/// Inspired by: Cally (Sente, Haiku, 2026), the Windows 95 taskbar
+/// calendar (1995), `cal` (Unix V1, 1971).
+pub fn cal(arg: &str) {
+    let a = arg.trim();
+    let (w, rest) = a.split_once(' ').map_or((a, ""), |(x, y)| (x, y.trim()));
+    if w.eq_ignore_ascii_case("slava") {
+        if !rest.is_empty() {
+            let mut line = crate::Txt::new();
+            line.push("save slava ");
+            line.push(rest);
+            crate::setenv(line.as_str());
+        }
+        match slava() {
+            Some((m, d, name)) => println!("{} {}.{}. {}", tr("Slava:", "Slava:"), d, m, name),
+            None => println!(
+                "CAL SLAVA <dd.mm> <{}> ({})",
+                tr("ime", "name"),
+                tr("npr. 19.12 Sveti Nikola", "e.g. 19.12 Sveti Nikola")
+            ),
+        }
+        return;
+    }
+    let (ty, tm, td, _, _, _) = from_unix(neo_rt::clock());
+    let today = days(ty as i64, tm as i64, td as i64);
+    let (mut y, mut m, mut year) = (ty as i64, tm as i64, false);
+    if let Some((yy, mm)) = a.split_once('-') {
+        if let (Ok(yy), Ok(mm)) = (yy.parse::<i64>(), mm.parse::<i64>()) {
+            (y, m) = (yy, mm);
+        }
+    } else if let Ok(yy) = a.parse::<i64>() {
+        (y, year) = (yy, true);
+    }
+    if !(1900..=2099).contains(&y) || !(1..=12).contains(&m) {
+        println!("CAL [{}|{}-{}]", tr("gggg", "yyyy"), tr("gggg", "yyyy"), "mm");
+        return;
+    }
+    let mut hs = [(0, "", "", false); 16];
+    let n = holidays(y, &mut hs);
+    let hs = &hs[..n];
+    let months: &[i64] = if year { &[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] } else { core::slice::from_ref(&m) };
+    for row in months.chunks(3) {
+        let mut cols: [[crate::Txt; 8]; 3] = core::array::from_fn(|_| core::array::from_fn(|_| crate::Txt::new()));
+        for (i, &mm) in row.iter().enumerate() {
+            small_month(y, mm, today, hs, &mut cols[i]);
+        }
+        for r in 0..8 {
+            if row.iter().enumerate().all(|(i, _)| cols[i][r].as_str().is_empty()) {
+                continue;
+            }
+            let mut line = crate::Txt::new();
+            for (i, _) in row.iter().enumerate() {
+                let _ = core::fmt::Write::write_fmt(&mut line, format_args!("{:<29}", cols[i][r].as_str()));
+            }
+            println!("{}", line.as_str().trim_end());
+        }
+        println!();
+    }
+    if !year {
+        for h in hs.iter().filter(|h| civil(h.0).1 == m) {
+            println!("  * {}. {}", civil(h.0).2, name((h.1, h.2, h.3)).as_str());
+        }
+        if let Some((_, sd, sname)) = slava().filter(|s| s.0 == m) {
+            println!("  S {}. {} {}", sd, tr("slava", "slava"), sname);
+        }
+    }
+    println!("{}", tr("< danas, * praznik, S slava", "< today, * holiday, S slava"));
+    println!(
+        "{}",
+        tr(
+            "CAL gggg cela godina, CAL SLAVA <dd.mm> <ime> tvoja slava; KALENDAR za dan, nedelju i zum.",
+            "CAL yyyy the whole year, CAL SLAVA <dd.mm> <name> your slava; CALENDAR for a day, a week and the zoom."
+        )
+    );
+}

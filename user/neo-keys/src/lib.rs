@@ -61,6 +61,9 @@ pub const MENU_TAP: u8 = 0x1F;
 /// The byte F1 types, with NEO held: the kernel hands it to the desk,
 /// which opens the short help of the window in front (step 733).
 pub const HELP_TAP: u8 = 0x1C;
+/// The byte Alt+F4 types, with NEO held: the kernel hands it to the desk,
+/// which closes the window in front as its close box does (step 1357).
+pub const CLOSE_TAP: u8 = 0x1D;
 
 /// PS/2 sends these keys as 0xE0 followed by a scan code that, alone,
 /// would be a key on the number pad. Turns that second code (without the
@@ -348,6 +351,11 @@ impl Keys {
                 self.neo_tap = true;
                 return Some(MENU_TAP as char);
             }
+            // Alt+F4: close the window in front (step 1357, as in Windows).
+            F4 if down && self.alt => {
+                self.neo_tap = true;
+                return Some(CLOSE_TAP as char);
+            }
             // F1: help for the program in front (step 733).
             F1 if down => {
                 self.neo_tap = true;
@@ -415,7 +423,9 @@ impl Keys {
             INSERT => b"\x1b[2~",
             PAGE_UP => b"\x1b[5~",
             PAGE_DOWN => b"\x1b[6~",
-            // F1 is the desk's (help, step 733); F2 to F4 as a VT100 sends them.
+            // F1 is the desk's (help, step 733); F2 to F4 as a VT100 sends
+            // them, except Alt+F4, the desk's close (step 1357).
+            F4 if self.alt => b"",
             F2..=F4 => &[b"\x1bOQ", b"\x1bOR", b"\x1bOS"][(code - F1 - 1) as usize][..],
             _ => b"",
         };
@@ -466,5 +476,19 @@ mod tests {
         let mut k = Keys::default();
         press(&mut k, &[(LSHIFT, true), (LALT, true), (RALT, true), (RALT, false), (LALT, false), (LSHIFT, false)]);
         assert!(matches!(k.layout, Layout::Us));
+    }
+
+    #[test]
+    fn alt_f4_is_the_desks_close() {
+        // Step 1357: Alt+F4 types CLOSE_TAP with NEO held; F4 alone stays
+        // the VT100 sequence.
+        let mut k = Keys::default();
+        let mut out = [0u8; 4];
+        let n = k.key_bytes(F4, true, &mut out);
+        assert_eq!(&out[..n], b"\x1bOS");
+        press(&mut k, &[(LALT, true)]);
+        let n = k.key_bytes(F4, true, &mut out);
+        assert_eq!(&out[..n], &[CLOSE_TAP]);
+        assert!(k.modifiers() & NEO != 0);
     }
 }

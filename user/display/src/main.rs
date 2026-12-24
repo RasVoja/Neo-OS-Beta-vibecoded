@@ -8329,6 +8329,12 @@ fn neo_main() -> i64 {
                         6 => savers::CONCERT.store(m.a1 == 1, Ordering::Relaxed),
                         // Step 1261: FX TEST, measured in the loop below.
                         8 => FX_TEST.store(true, Ordering::Relaxed),
+                        // Step 996: TIMER <minutes> from Neo DOS, a1 seconds (0 stops it).
+                        9 => {
+                            let at = if m.a1 == 0 { 0 } else { neo_rt::clock() + m.a1.min(86_400) };
+                            TIMER_AT.store(at, Ordering::Relaxed);
+                            TIMER_SECS.store(m.a1, Ordering::Relaxed);
+                        }
                         _ => savers::pulse(),
                     }
                     if m.a0 == 4 && m.a1 == 1 {
@@ -8384,6 +8390,17 @@ fn neo_main() -> i64 {
                     }
                 }
                 // F1 (step 733): the short help of the window in front.
+                // Step 1357: Alt+F4 closes the window in front, as its X does.
+                neo_rt::DESK_KEY if m.a0 == 0x1D => {
+                    if let Some(i) = crate::front(&desk.windows) {
+                        if let Some(r) = desk.close_window(i) {
+                            add(r);
+                        }
+                    }
+                    if DOS_X_CLICKED.load(Ordering::Relaxed) {
+                        add(union(dog_at(), bubble_at()));
+                    }
+                }
                 neo_rt::DESK_KEY if m.a0 == 0x1C => {
                     if let Some(r) = help_this(&mut desk) {
                         add(r);
@@ -9443,6 +9460,10 @@ fn neo_main() -> i64 {
                         dog.say(sr, en);
                         dog.wake();
                         add(union(dog_at(), bubble_at()));
+                        // Step 1348: and the small month in Neo DOS.
+                        if let Some(r) = run_dos(&mut desk, &["cal"]) {
+                            add(r);
+                        }
                     }
                     if kit_moved {
                         if let Some(r) = desk.welcome() {
@@ -10056,6 +10077,25 @@ fn neo_main() -> i64 {
                 }
             }
         }
+        // Step 996: the timer is up: a notification and Dijana says so.
+        let at = TIMER_AT.load(Ordering::Relaxed);
+        if at != 0 && neo_rt::clock() >= at {
+            TIMER_AT.store(0, Ordering::Relaxed);
+            let secs = TIMER_SECS.load(Ordering::Relaxed);
+            let mut line = lang::Txt::new();
+            if secs >= 60 && secs % 60 == 0 {
+                let _ = core::fmt::Write::write_fmt(&mut line, format_args!("TIMER {} min: Tajmer / Timer", secs / 60));
+            } else {
+                let _ = core::fmt::Write::write_fmt(&mut line, format_args!("TIMER {} s: Tajmer / Timer", secs));
+            }
+            notes::own(line.as_str(), 1);
+            line.push("\n");
+            let _ = neo_rt::print(line.as_str());
+            dog.say("Vreme je isteklo!", "Time is up!");
+            dog.wake();
+            repaint(&screen, full_at(), &desk, now, &dog, &calc);
+            out.present(full_at());
+        }
         // Step 1261: FX TEST draws the whole desk ten times with every
         // effects profile and writes the time per frame to the log, where
         // Neo DOS reads it. The profile is put back.
@@ -10090,6 +10130,11 @@ fn neo_main() -> i64 {
         neo_rt::sleep(2);
     }
 }
+
+/// Step 996: when the timer is up (the clock's seconds, 0 none) and how
+/// long it was (desk tag 49, 9).
+static TIMER_AT: AtomicU64 = AtomicU64::new(0);
+static TIMER_SECS: AtomicU64 = AtomicU64::new(0);
 
 /// Step 1261: FX TEST asked for (desk tag 49, 8).
 static FX_TEST: AtomicBool = AtomicBool::new(false);

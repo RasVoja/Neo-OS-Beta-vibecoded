@@ -3320,6 +3320,32 @@ expect "^8086:2922: chosen: native"
 expect "^SATA0 \"QEMU HARDDISK\" on port 0, 64 MiB, NCQ, 32 deep, read only"
 expect "^8086:2922: back to native"
 expect "^SATA ports looked at again: 0 new disk(s), 0 pulled out."
+# Round 20: the small month (1348), timer and stopwatch (996), the
+# Windows layout (1357).
+fresh_disk
+input='cal slava 19.12 Sveti Nikola
+cal 2026-12
+cal 2027
+timer 0:02
+stopwatch
+stopwatch stop
+layout windows
+layout classic
+waitfor RAM:nothing TIMEOUT=4
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 20 (CAL, TIMER, STOPWATCH, LAYOUT): exit status $status, expected 33"
+expect "^Slava: 19.12. Sveti Nikola"
+expect "^51  14 15 16 17 18 19S20"
+expect "^January 2027                 February 2027                March 2027"
+expect "^Timer: 0:02."
+expect "^The stopwatch runs."
+expect "^Stopwatch: 0:0"
+expect "^Layout: Windows"
+expect "^Layout: Classic Neo"
+expect "TIMER 2 s: Tajmer / Timer"
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as
