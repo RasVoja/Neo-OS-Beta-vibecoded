@@ -1058,6 +1058,31 @@ The owner asked (23 December 2026): *"Developer Tools: What can we learn from Am
 | 1184 | **Watchpoints and replay** in the Neo debugger (x86 debug registers, ARM untested), record and replay of one program, KASAN for the Linux driver domain | Intel 80386 debug registers (1985), rr (Mozilla, 2014), KASAN (Linux, 2015), all to be checked | 3 pm | 1.3 |
 | | **Steps 1173 to 1184** | | **17 pm**: 1.0 6.5, 1.1 4.5, 1.2 3, 1.3 3 | |
 
+### Versions 1.0 to 1.3: ideas from WildOS and HarmonyOS, Focus and Game modes (steps 1185 to 1199)
+
+The owner asked (23 December 2026): *"What can we learn from WildOS and HarmonyOS?"* and *"Focus and Gaming auto modes"*, and accepted every proposed step (*"All, as proposed"*). Documentation only, nothing is coded. Research, sources, licences, what to avoid and the Serbian angle of each step: [WILDOS-HARMONYOS.md](WILDOS-HARMONYOS.md). No new program: Focus and Game modes switch together parts Neo already has (the notification server K4, the Quick panel 991, effect profiles, CPU profiles 495 to 503, GPU classes, GRAB and RECORD 898). Every item has a Quick panel or menu place, a pull-down item, and works from Neo DOS, a window and Neo BASIC. No account and no cloud: linking devices is by a code on the screen, LAN or Bluetooth.
+
+| Step | What | Inspired by (source, platform, year) | Version | About |
+| --- | --- | --- | --- | --- |
+| 1185 | **Focus modes** Work, Study, Sleep, Reading, Custom: one switch in the Quick panel and Neo menu › *Focus*, allow list, a repeated call within 15 minutes rings; `FOCUS` (SR `FOKUS`) | OpenHarmony intelligentScene (API 23, 2026); HarmonyOS Do Not Disturb (2021); macOS Focus (2021) | 1.0 | 1.5 pm |
+| 1186 | **Focus that turns on by itself**: by time, program, full screen, screen sharing; a card says why, one click undoes | OpenHarmony scenes (2026); HarmonyOS schedules (2021) | 1.1 | 1 pm |
+| 1187 | **Game mode, automatic**: starts with the Games shelf, Arkada, Steam in the Linux box or exclusive full screen; DND, effects Off, CPU Performance, top GPU class, background jobs paused, Win key locked; all restored after; `GAMEMODE` (SR `IGRA`) | HarmonyOS NEXT game mode (2025); Feral GameMode (Linux, 2018); Windows Game Mode (2017) | 1.0 | 1.5 pm |
+| 1188 | **Game bar** Win+G: screenshot, recording, frame counter, temperatures, DND, leave game mode | HarmonyOS game bar (2025); Xbox Game Bar (Windows 10, 2016) | 1.1 | 1 pm |
+| 1189 | **Phone as a game pad** for Arkada, paired by a code, no account | HarmonyOS NEXT native connectivity (2024) | 1.2 | 2 pm |
+| 1190 | **My devices panel**: drag a phone or second PC onto *This PC* to share clipboard, files or mirror the phone; builds on 729 to 731 | HarmonyOS Super Device (2022); Wild OS linked devices (2026) | 1.2 | 3 pm |
+| 1191 | **Continue on the other device**: Quill, Voyager, Gramophone at the same place on your second Neo PC | HarmonyOS app continuation (2021); Apple Handoff (2014) | 1.3 | 3 pm |
+| 1192 | **Pick, do not grant**: the system picker gives only the chosen file; one-tap Paste, Save and Location buttons in `neo-ui.library`; extends 359 and 780 | HarmonyOS NEXT System Picker and Security Controls (2024) | 1.1 | 2 pm |
+| 1193 | **"What it can reach"** card in the Treasury before install, in plain words, with the trust colour of 359 | Wild OS store (2026); Flathub permissions (2018) | 1.0 | 0.5 pm |
+| 1194 | **Restore point before every update**: INSTALL UPDATE takes a Time Traveller snapshot first and offers *go back* at the next start; restart after an update asks first (merge with the INSTALL UPDATE steps if they already do it) | Wild OS updates (2026); System Restore (Windows ME, 2000) | 1.0 | 0.5 pm |
+| 1195 | **"Instead of this Windows program"** page in the Treasury | Wild OS *Swap from Windows* (2026); AlternativeTo (2009) | 1.0 | 0.5 pm |
+| 1196 | **New USB device asks first** (BadUSB protection); on by default in Fortress, optional in Lite | Wild OS and Kicksecure (2026); USBGuard (Linux, 2015) | 1.1 | 1 pm |
+| 1197 | **One window, many screen sizes**: breakpoints in `neo-ui.library` for phone, tablet, laptop and 4K, tested in Serbian first | OpenHarmony ArkUI (2021 to 2026); responsive web design (2010) | 1.2 | 3 pm |
+| 1198 | **Tile programs without install**, local only | HarmonyOS atomic services and service widgets (2021) | 1.3 | 2 pm |
+| 1199 | **One program across a wall of screens**, phones and tablets in the room as pointers | WildOS middleware (ex)situ, LRI and Inria, MIT, 2010s, to be checked) | 1.3 | 4 pm |
+| | **Steps 1185 to 1199** | | | **26.5 pm**: 1.0 = 4.5, 1.1 = 5, 1.2 = 8, 1.3 = 9 |
+
+If 1.2 passes the 250 pm line of the 1.3 plan, 1190 and 1197 move to 1.3 first. Next free step after this section: **1200**.
+
 ## Round 6 additions: screen pictures by key, Dijana's welcome, log off (steps 898 to 900)
 
 The owner asked on 18 December 2026 while round 6 was coded: a keyboard shortcut for screen pictures that can save to USB or where the user chooses, *"Zameni ekranom sa Dijanom"* for the first window that spoke of the kernel, and *"Lepo je da imamo log off ekran"*. All three are coded (REAL-PC-TEST 4bz).
@@ -1226,6 +1251,8 @@ The closing help round for each version (rule at the top of this page). The numb
 New totals (estimate): 1.0 grows by **10 pm** on top of the total that holds on this page (with all the additions above), 1.1 by **5**, 1.2 by **5**, 1.3 by **3** (to about 93.5 pm). The percentages against 1.0 barely move.
 
 **Added on 23 December 2026 (steps 1173 to 1184, Enforcer and Mungwall lessons, [ENFORCER.md](ENFORCER.md)):** 1.0 grows by **6.5 pm** (1173 to 1178), 1.1 by **4.5 pm** (1179 to 1181), 1.2 by **3 pm** (1182, 1183) and 1.3 by **3 pm** (1184). The table above does not include them yet; the percentages barely move.
+
+**Added on 23 December 2026 (steps 1185 to 1199, [WILDOS-HARMONYOS.md](WILDOS-HARMONYOS.md), the owner: *"All, as proposed"*):** 1.0 grows by **4.5 pm** (1185, 1187, 1193 to 1195), 1.1 by **5 pm** (1186, 1188, 1192, 1196), 1.2 by **8 pm** (1189, 1190, 1197; if 1.2 passes the 250 pm line, 1190 and 1197 move to 1.3) and 1.3 by **9 pm** (1191, 1198, 1199). The table above does not include them yet; the percentages barely move. Steps from 1200 on are given by the later notes on this page.
 
 ## Inspirations → steps
 
