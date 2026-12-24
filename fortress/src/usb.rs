@@ -419,6 +419,7 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
     w(2, 2, ring.base as u32 | 1); // dequeue pointer, cycle 1
     w(2, 3, (ring.base >> 32) as u32);
     w(2, 4, 8); // average TRB length
+
     // A device behind a hub's transaction translator can take longer than
     // the usual second to answer SET_ADDRESS (the WRX80 test, 24 December
     // 2026): wait up to three seconds for this command.
