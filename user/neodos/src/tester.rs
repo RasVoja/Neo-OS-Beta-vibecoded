@@ -47,9 +47,19 @@ static mut GO_COPY: [u8; TEXT_LEN] = [0; TEXT_LEN];
 
 /// The task list of this ISO, in the user's language.
 fn tasks() -> &'static str {
-    let path = if crate::dos_lang() >= 2 { "tools/tester/tasks-sr.txt" } else { "tools/tester/tasks-en.txt" };
-    // Safe: only the one thread of Neo DOS uses the buffer.
+    let sr = crate::dos_lang() >= 2;
+    // Safe: only the one thread of Neo DOS uses the buffers.
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(TASKS) };
+    // BOOT: holds them packed (raw deflate, round 19); GO_COPY is free here.
+    let packed = if sr { "tools/tester/tasks-sr.z" } else { "tools/tester/tasks-en.z" };
+    let tmp = unsafe { &mut *core::ptr::addr_of_mut!(GO_COPY) };
+    let k = crate::envver::read_small(VOLUMES[0].1, packed, tmp);
+    if k > 0 && k < tmp.len() {
+        if let Ok(n) = neo_zip::inflate::inflate(&tmp[..k], buf) {
+            return core::str::from_utf8(&buf[..n]).unwrap_or("");
+        }
+    }
+    let path = if sr { "tools/tester/tasks-sr.txt" } else { "tools/tester/tasks-en.txt" };
     let n = crate::envver::read_small(VOLUMES[0].1, path, buf);
     core::str::from_utf8(&buf[..n]).unwrap_or("")
 }

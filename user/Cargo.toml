@@ -14,7 +14,3 @@ opt-level = "s"
 # Neo Zen (step 391): no symbol tables in BOOT:, nothing reads them; the
 # boot image stays under scripts/zen-limits.txt.
 strip = true
-# One code unit per program: Neo DOS alone was 1.9 MB in round 19 and
-# BOOT: went over its 2560 KiB (scripts/zen-limits.txt). Link-time
-# optimisation cannot be used: the prebuilt core has another code model.
-codegen-units = 1
