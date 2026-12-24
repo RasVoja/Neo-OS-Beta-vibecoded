@@ -346,7 +346,7 @@ typed 15 'part\rinstall do whole sata0\r' -cdrom "$image"
 echo "--- SATA: INSTALL DO WHOLE (exit $status)"
 grep -a "^SATA\|^\[#\|^New GPT" "$log" || true
 [ "$status" -eq 33 ] || fail "INSTALL DO WHOLE: exit status $status, expected 33"
-expect "^SATA0: port 3, \"QEMU HARDDISK\", 20480 MiB, read only (step 684)"
+expect "^SATA0: port 3, \"QEMU HARDDISK\", 20480 MiB, NCQ, 32 deep, read only (step 684)"
 expect "^New GPT on SATA0: EFI system partition 512 MiB (FAT32), [0-9]* MiB for Neo."
 expect "^Neo is installed."
 typed 15 'echo sata > dh0:sata-test.txt\rdualboot first windows\rdualboot keep on\rmount\r'
