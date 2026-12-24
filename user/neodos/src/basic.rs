@@ -34,6 +34,84 @@ impl neo_basic::Host for DosHost<'_> {
         0
     }
 
+    /// Step 260: files through the shell's volumes (BOOT:, DH0:, RAM:...).
+    fn file_read(&mut self, path: &str, offset: u64, buf: &mut [u8]) -> i64 {
+        let Some((v, rel)) = self.shell.resolve(path) else { return neo_basic::FILE_NOT_FOUND };
+        let Ok(f) = neo_rt::open(crate::VOLUMES[v].1, rel) else { return neo_basic::FILE_NOT_FOUND };
+        let r = neo_rt::read(f, buf, offset).map_or(neo_basic::FILE_DENIED, |k| k as i64);
+        crate::close_after(f, r)
+    }
+
+    fn file_size(&mut self, path: &str) -> i64 {
+        let Some((v, rel)) = self.shell.resolve(path) else { return neo_basic::FILE_NOT_FOUND };
+        let Ok(f) = neo_rt::open(crate::VOLUMES[v].1, rel) else { return neo_basic::FILE_NOT_FOUND };
+        let r = neo_rt::file_size(f).map_or(neo_basic::FILE_DENIED, |k| k as i64);
+        crate::close_after(f, r)
+    }
+
+    /// The disk writes whole files, so adding reads the file first: a
+    /// channel's file can grow to about 8 KiB.
+    fn file_write(&mut self, path: &str, data: &[u8], append: bool) -> i64 {
+        let Some((v, rel)) = self.shell.resolve(path) else { return neo_basic::FILE_NOT_FOUND };
+        let dir = crate::VOLUMES[v].1;
+        let buf = unsafe { &mut *core::ptr::addr_of_mut!(FILE) };
+        let name = rel.len();
+        if name + data.len() > buf.len() {
+            return neo_basic::FILE_FULL;
+        }
+        buf[..name].copy_from_slice(rel.as_bytes());
+        let mut n = name;
+        if append {
+            n += crate::envver::read_small(dir, rel, &mut buf[name..]);
+        }
+        if n + data.len() > buf.len() {
+            return neo_basic::FILE_FULL;
+        }
+        buf[n..n + data.len()].copy_from_slice(data);
+        n += data.len();
+        neo_rt::put(dir, &buf[..n], name).map_or(neo_basic::FILE_DENIED, |_| 0)
+    }
+
+    fn file_delete(&mut self, path: &str) -> i64 {
+        let Some((v, rel)) = self.shell.resolve(path) else { return neo_basic::FILE_NOT_FOUND };
+        neo_rt::remove(crate::VOLUMES[v].1, rel).map_or(neo_basic::FILE_NOT_FOUND, |_| 0)
+    }
+
+    /// Step 260 (B19, B24): the volume's file list, for OPEN_DIR and the
+    /// W... commands.
+    fn file_list(&mut self, volume: &str, index: u64, buf: &mut [u8]) -> i64 {
+        let Some((v, _)) = self.shell.resolve(volume) else { return -1 };
+        neo_rt::list(crate::VOLUMES[v].1, index, buf).map_or(-1, |n| n.min(buf.len()) as i64)
+    }
+
+    /// Step 260 (B21): FUPDT, when the file was written.
+    fn file_time(&mut self, path: &str) -> i64 {
+        let Some((v, rel)) = self.shell.resolve(path) else { return -1 };
+        neo_rt::file_time(crate::VOLUMES[v].1, rel).map_or(-1, |t| t as i64)
+    }
+
+    /// Step 260: INPUT reads a line from the keyboard, as ASK does.
+    fn read_line(&mut self, buf: &mut [u8]) -> i64 {
+        let mut line = [0u8; crate::LINE_MAX];
+        let mut h = crate::History {
+            lines: [[0; crate::LINE_MAX]; crate::HISTORY],
+            lens: [0; crate::HISTORY],
+            count: 0,
+            next: 0,
+        };
+        let got = crate::read_line(crate::keys(), &mut line, &mut h).unwrap_or("");
+        let k = got.len().min(buf.len());
+        buf[..k].copy_from_slice(&got.as_bytes()[..k]);
+        k as i64
+    }
+
+    /// Step 261: the wall clock in the zone set with TZ (UTC without one).
+    fn now(&mut self) -> u64 {
+        let utc = neo_rt::clock();
+        let off = crate::nettools::offset(utc).map_or(0, |o| o.0);
+        utc.saturating_add_signed(off)
+    }
+
     /// BEEP (step 264): a soft square tone through kernel call 40 (24 kHz
     /// mono, HD Audio or USB sound).
     fn beep(&mut self, ms: i64, hz: i64) {
@@ -48,86 +126,14 @@ impl neo_basic::Host for DosHost<'_> {
         }
         let _ = neo_rt::hardware(crate::KEYBOARD, 40, &mut clip[..2 * n]);
     }
-
-    /// OPEN #n (step 260): a channel is a 4 KB buffer; a read loads the
-    /// file, a write keeps it until CLOSE.
-    fn open(&mut self, ch: usize, path: &str, mode: u8) -> bool {
-        let c = unsafe { &mut (*core::ptr::addr_of_mut!(CHAN))[ch % CH] };
-        c.len = 0;
-        c.at = 0;
-        c.mode = mode;
-        let k = path.len().min(c.path.len());
-        c.path[..k].copy_from_slice(&path.as_bytes()[..k]);
-        c.plen = k;
-        if mode != 1 {
-            match self.shell.read_all(path, &mut c.buf) {
-                Some(n) => c.len = n,
-                None if mode == 2 => {}
-                None => return false,
-            }
-        } else if self.shell.resolve(path).is_none() {
-            return false;
-        }
-        c.open = true;
-        true
-    }
-
-    fn write(&mut self, ch: usize, text: &str) -> bool {
-        let c = unsafe { &mut (*core::ptr::addr_of_mut!(CHAN))[ch % CH] };
-        if !c.open || c.mode == 0 {
-            return false;
-        }
-        let k = text.len().min(c.buf.len() - c.len);
-        c.buf[c.len..c.len + k].copy_from_slice(&text.as_bytes()[..k]);
-        c.len += k;
-        k == text.len()
-    }
-
-    fn read_line(&mut self, ch: usize, buf: &mut [u8]) -> Option<usize> {
-        let c = unsafe { &mut (*core::ptr::addr_of_mut!(CHAN))[ch % CH] };
-        if !c.open || c.at >= c.len {
-            return None;
-        }
-        let rest = &c.buf[c.at..c.len];
-        let line = rest.iter().position(|&b| b == b'\n').unwrap_or(rest.len());
-        c.at += line + 1;
-        let mut n = line.min(buf.len());
-        if n > 0 && rest[n - 1] == b'\r' {
-            n -= 1;
-        }
-        buf[..n].copy_from_slice(&rest[..n]);
-        Some(n)
-    }
-
-    fn close(&mut self, ch: usize) {
-        let c = unsafe { &mut (*core::ptr::addr_of_mut!(CHAN))[ch % CH] };
-        if c.open && c.mode != 0 {
-            let path = core::str::from_utf8(&c.path[..c.plen]).unwrap_or("");
-            self.shell.put(path, &c.buf[..c.len]);
-        }
-        c.open = false;
-    }
 }
 
 /// BEEP's tone: one second at 24 kHz.
 static mut TONE: [u8; 48_000] = [0; 48_000];
 
-/// Channels #1 to #8 share four buffers (#n and #n+4 are one: a program
-/// keeps at most four open at once).
-const CH: usize = 4;
-struct Chan {
-    open: bool,
-    mode: u8,
-    path: [u8; 80],
-    plen: usize,
-    buf: [u8; 4096],
-    len: usize,
-    at: usize,
-}
-const NO_CHAN: Chan = Chan { open: false, mode: 0, path: [0; 80], plen: 0, buf: [0; 4096], len: 0, at: 0 };
-static mut CHAN: [Chan; CH] = [NO_CHAN; CH];
-
 static mut PROGRAM: [u8; 8192] = [0; 8192];
+/// Step 260: a channel's file while PRINT # adds to it (name, then contents).
+static mut FILE: [u8; 8192] = [0; 8192];
 
 pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
     let arg = arg.trim();
@@ -135,8 +141,8 @@ pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
         println!(
             "{}",
             tr(
-                "Neo BASIC (neo-basic.library): BASIC <fajl> pušta program, BASIC <naredbe> jedan red. Primer: BASIC FOR I=1 TO 3: PRINT I: NEXT",
-                "Neo BASIC (neo-basic.library): BASIC <file> runs a program, BASIC <statements> one line. Example: BASIC FOR I=1 TO 3: PRINT I: NEXT"
+                "Neo BASIC (neo-basic.library): BASIC <fajl> pušta program, BASIC <naredbe> jedan red, BASIC LIST <fajl> ga pokazuje. Primer: BASIC FOR I=1 TO 3: PRINT I: NEXT",
+                "Neo BASIC (neo-basic.library): BASIC <file> runs a program, BASIC <statements> one line, BASIC LIST <file> shows it. Example: BASIC FOR I=1 TO 3: PRINT I: NEXT"
             )
         );
         return;
@@ -149,6 +155,20 @@ pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
     }
     // A file when the word names one, otherwise the line itself.
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(PROGRAM) };
+    // Step 258 (B10): BASIC LIST <file> shows the program with its
+    // keywords written out, the letters you may type in capitals.
+    if let Some(file) = arg.get(..5).filter(|w| w.eq_ignore_ascii_case("list ")).map(|_| arg[5..].trim()) {
+        let n = shell.resolve(file).map_or(0, |(v, path)| crate::envver::read_small(crate::VOLUMES[v].1, path, buf));
+        if n == 0 {
+            println!("{}: {}", file, tr("nema tog fajla", "no such file"));
+            return;
+        }
+        let mut out = [0u8; 256];
+        for line in core::str::from_utf8(&buf[..n]).unwrap_or("").lines() {
+            println!("{}", neo_basic::show_keywords(line, &mut out));
+        }
+        return;
+    }
     let first = arg.split(' ').next().unwrap_or("");
     let mut text = arg;
     if !first.contains('"') {
@@ -159,26 +179,120 @@ pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
             }
         }
     }
-    let mut copy = [0u8; 160];
+    // Step 258: one Neo BASIC at a time (its machine and buffers are
+    // static); BASIC from inside a BASIC program's DOS "…" is refused.
+    if unsafe { BUSY } {
+        println!("{}", tr("Neo BASIC već radi.", "Neo BASIC is already running."));
+        return;
+    }
+    let copy = unsafe { &mut *core::ptr::addr_of_mut!(LINE) };
     if core::ptr::eq(text, arg) {
         // Keep the line apart from the shell's own buffer.
         let k = arg.len().min(copy.len());
         copy[..k].copy_from_slice(&arg.as_bytes()[..k]);
         text = core::str::from_utf8(&copy[..k]).unwrap_or("");
     }
-    let mut b = match neo_basic::Basic::new(text) {
-        Ok(b) => b,
-        Err(e) => {
-            println!("Neo BASIC: {} ({} {})", tr(e.serbian(), e.what), tr("red", "line"), e.line);
-            return;
-        }
-    };
-    let mut host = DosHost { shell, hist, depth };
-    if let Err(e) = b.run(&mut host) {
-        println!();
+    // Both buffers are static, so the program text lives as long as needed.
+    let text: &'static str = unsafe { &*(text as *const str) };
+    // Safe: BUSY keeps anyone else out of the one machine.
+    let b = unsafe { &mut *core::ptr::addr_of_mut!(MACHINE) };
+    if let Err(e) = b.load(text) {
         println!("Neo BASIC: {} ({} {})", tr(e.serbian(), e.what), tr("red", "line"), e.line);
+        return;
+    }
+    unsafe { BUSY = true };
+    // Step 261: PRINT_USING and FDEC$ write 1.234,50 in Serbian, DATE$
+    // and DAY$ give Serbian words.
+    b.serbian(crate::dos_lang() >= 2);
+    let mut host = DosHost { shell, hist, depth };
+    let r = b.run(&mut host);
+    unsafe { BUSY = false };
+    let last = unsafe { &mut *core::ptr::addr_of_mut!(LAST) };
+    last.what = None;
+    if let Err(e) = r {
+        println!();
+        println!(
+            "Neo BASIC: {} ({} {}). {}",
+            tr(e.serbian(), e.what),
+            tr("red", "line"),
+            e.line,
+            tr("HELP kaže više.", "HELP tells more.")
+        );
+        // Step 259 (B18): kept for HELP.
+        last.what = Some(e);
+        last.at = (0, 0);
+        last.n = 0;
+        if let Some((number, text, from, len)) = b.failed_at() {
+            let k = text.len().min(last.text.len());
+            let k = (0..=k).rev().find(|&i| text.is_char_boundary(i)).unwrap_or(0);
+            last.text[..k].copy_from_slice(&text.as_bytes()[..k]);
+            last.n = k;
+            last.number = number;
+            last.at = (from, len);
+        }
     }
 }
+
+/// Step 259 (B18): the last BASIC error, for HELP.
+struct Last {
+    what: Option<neo_basic::Error>,
+    number: u32,
+    text: [u8; 160],
+    n: usize,
+    at: (usize, usize),
+}
+static mut LAST: Last = Last { what: None, number: 0, text: [0; 160], n: 0, at: (0, 0) };
+
+/// Step 259 (B18): HELP right after a BASIC program stopped with an
+/// error: the line with the failing part marked, what went wrong in plain
+/// words, and Dijana's tip. False when there is no such error (HELP then
+/// lists the commands as always). Shown once.
+pub fn help_after_error() -> bool {
+    let last = unsafe { &mut *core::ptr::addr_of_mut!(LAST) };
+    let Some(e) = last.what.take() else { return false };
+    let sr = crate::dos_lang() >= 2;
+    println!("Neo BASIC: {} ({} {})", if sr { e.serbian() } else { e.what }, tr("red", "line"), e.line);
+    let text = core::str::from_utf8(&last.text[..last.n]).unwrap_or("");
+    if !text.is_empty() {
+        let mut lead = [0u8; 12];
+        let mut k = 0;
+        if last.number > 0 {
+            let mut n = last.number;
+            let mut d = [0u8; 10];
+            let mut m = 0;
+            while n > 0 || m == 0 {
+                d[m] = b'0' + (n % 10) as u8;
+                n /= 10;
+                m += 1;
+            }
+            while m > 0 && k < lead.len() - 1 {
+                m -= 1;
+                lead[k] = d[m];
+                k += 1;
+            }
+            lead[k] = b' ';
+            k += 1;
+        }
+        let lead = core::str::from_utf8(&lead[..k]).unwrap_or("");
+        println!("  {}{}", lead, text);
+        let (from, len) = last.at;
+        let mut mark = [b' '; 200];
+        let start = 2 + lead.len() + from;
+        let stop = (start + len).min(mark.len());
+        mark[start.min(stop)..stop].fill(b'^');
+        println!("{}", core::str::from_utf8(&mark[..stop]).unwrap_or(""));
+    }
+    println!("{}", e.explain(sr));
+    neo_rt::dijana_tip(neo_rt::TIP_PROGRAM_FAILED);
+    true
+}
+
+/// Step 258: the Neo BASIC machine lives here, not on the stack, which
+/// is left for procedures calling procedures (programs have 64 KiB).
+static mut MACHINE: neo_basic::Basic<'static> = neo_basic::Basic::empty();
+static mut BUSY: bool = false;
+/// A one-line program, apart from the shell's own line.
+static mut LINE: [u8; 160] = [0; 160];
 
 /// BASIC RENUM <file> [start] [step] (step 265): line numbers anew, the
 /// jumps changed with them; the old program stays as <file>.old.

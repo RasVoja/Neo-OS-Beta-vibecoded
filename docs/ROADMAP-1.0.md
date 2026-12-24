@@ -185,7 +185,7 @@ In order inside the group: what other parts need comes first (Plan 9 `p9fs` befo
 | 233 to 244 | AxRT (233, AROS programs as Neo programs, after the Linux box), boot menu, Startup Editor, Stack & Tile, scripting bridge, network printing, union folders | Haiku Stack & Tile (2010), ARexx (1987), Plan 9 union mounts (1992) | 22 pm | planned |
 | 245 to 250 | Neo DOS: `#?`, `ASSIGN`, `ASK`, `MOUNT SSH:`, `PING` | AmigaDOS (1985), MorphOS (2000s) | 5 pm | planned |
 | 251 to 257 | Two web engines, FinalBurn Neo, pixel art mode, Gramophone Production, Lock a folder | FinalBurn Neo (2019), Deluxe Paint (1985) | 16 pm | planned |
-| 258 to 266, 268 to 269 | Neo BASIC, the language core ([NEO-BASIC.md](NEO-BASIC.md)). **All of Neo BASIC is in 1.0** (the owner, 18 December 2026: *"Move the full BASIC into 1.0"*): 510 to 518 are here too, and 815, 865 and 866 moved to 1.0 in their own tables | SuperBASIC (QL, 1984), Toolkit II (1986), NextBASIC (2017), BASIC 65 (2020), SymbOS (2006) | 19 pm | planned (259 and 261 first part coded) |
+| 258 to 266, 268 to 269 | Neo BASIC, the language core ([NEO-BASIC.md](NEO-BASIC.md)). **All of Neo BASIC is in 1.0** (the owner, 18 December 2026: *"Move the full BASIC into 1.0"*): 510 to 518 are here too, and 815, 865 and 866 moved to 1.0 in their own tables | SuperBASIC (QL, 1984), Toolkit II (1986), NextBASIC (2017), BASIC 65 (2020), SymbOS (2006) | 19 pm | planned. Coded: 258 and 259 in full; 260 except `FSERVE` (waits for step 243); 261 except `CLOCK` and `ALARM` (wait for the desk's timers). Open: 262, 263, 264 to 266, 268, 269, those three parts |
 | 510 to 518 (Neo BASIC) | Neo BASIC in the Hollywood style: objects, layers, transitions, events, modules, `MAKE APP` and the Neo BASIC Player, forms from a file, visual coding (blocks, flow, stage), DreamCatcher map to program and back, demo and the shooter test ([NEO-BASIC.md](NEO-BASIC.md) sections 9 to 11). The numbers overlap Intelligent Crunch steps 510 to 514 ([CRUNCH.md](CRUNCH.md)); they stay, marked *(Neo BASIC)*. Until now they were in no version; in 1.0 since 18 December 2026 | Hollywood (Airsoft Softwair, Amiga, 2002), Hollywood Designer (2004), AMOS and AMAL (Amiga, 1990), AmigaVision (1990), Scratch (2007), Blockly (2012), DRAKON (1986), FreeMind (2000) | 16 pm | planned for 1.0 |
 | 270 to 273 | Modules checked before use, task groups | OS-9 (Microware, 1979) | 6 pm | planned |
 | 274 to 276, 281 to 284 | `NIL:`, `PIPE:`, `TCP:`, `SPEAK`, AutoTune, screen savers, news widget | AmigaDOS handlers (1985), AmRSS (Amiga), Amiga `SPEAK:` (1985) | 10 pm | planned |
@@ -1323,7 +1323,7 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 | Steps | What | Was | Now | About |
 | --- | --- | --- | --- | --- |
-| 258 to 266, 268, 269 | language core, errors, files, text, tasks, matrices, pictures and sound, editor, freeze key, demo, SymbOS ideas | 1.0 (group 5) | 1.0 (no change) | 19 pm |
+| 258 to 266, 268, 269 | what is left: tasks, matrices, pictures and sound, editor, freeze key, demo, SymbOS ideas; `CLOCK`, `ALARM` and `FSERVE` (language core, errors, files and text are coded) | 1.0 (group 5) | 1.0 (no change) | 19 pm |
 | 510 to 518 (Neo BASIC) | Hollywood style, visual coding, map to program | no version | 1.0 | 16 pm |
 | 815 | bilingual keywords (`ŠTAMPAJ`/`PRINT`) | 1.2 | 1.0 | 1.5 pm |
 | 865 | `neo-basic.library`, macros in every program | 1.1 | 1.0 | 2 pm |

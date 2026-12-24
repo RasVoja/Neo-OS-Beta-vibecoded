@@ -4951,7 +4951,9 @@ fn expand_and_run(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> O
     };
     // FOR fills in its own $name for each word, so its line is left as typed.
     let is_for = text.trim_start().get(..4).is_some_and(|w| w.eq_ignore_ascii_case("for "));
-    if !text.contains('$') || is_for {
+    // BASIC's A$ and LEFT$( are its own (step 261), never Neo DOS $names.
+    let is_basic = text.trim_start().get(..6).is_some_and(|w| w.eq_ignore_ascii_case("basic "));
+    if !text.contains('$') || is_for || is_basic {
         return alias_and_run(shell, hist, text, depth);
     }
     let mut line = [0u8; 256];
@@ -6117,7 +6119,10 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
             None => help(),
         }
     } else if is("help") {
-        help();
+        // Step 259 (B18): right after a BASIC error, HELP explains it.
+        if !basic::help_after_error() {
+            help();
+        }
     } else if is("endcli") || is("exit") {
         // Step 770: DH0:s/on-shutdown, if there is one.
         events::fire(shell, hist, "shutdown");
@@ -6759,7 +6764,11 @@ fn neo_main() -> i64 {
                 let _ = neo_rt::close(f);
                 println!("Running {}:{}", VOLUMES[1].0, USER_STARTUP);
                 mark_start();
+                // Step 235: STARTUP LIST shows how long each line took.
+                scripts::time_lines(true);
                 shell.execute("dh0:s/user-startup", &hist, 0);
+                scripts::time_lines(false);
+                sysmore::save_startup_times();
                 set_start(START_USER);
             }
         }
