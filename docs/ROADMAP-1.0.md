@@ -82,6 +82,29 @@ The owner tests every ISO on the Threadripper with the Arc B580. Anything that m
 | 298 to 303 | NVMe with a queue per core, DMA through the IOMMU, Resizable BAR to the Arc | Plan 9 (1992), BeOS (1995), io_uring (Linux, 2019) | 14 pm | 298 first slice done (11 December 2026): a queue per processor, PRP lists; also 11 December 2026: 299 `io_batch` (call 48, many requests in one call) and `IOSTAT BATCH`, 300 NUMA nodes from the SRAT (`MEM NUMA`), 301 the other NVMe namespaces as read-only disks (`MOUNT USB0 NVME2 0`), 303 `IOSTAT`; huge pages, memory near the core, zstd and the Arc's Resizable BAR next; 302 first slice (11 December 2026): thumbnails made while a QOI picture is read (box filter, no full picture in memory) and kept in a cache in shared memory, `THUMB` |
 | **625** | **LAN and Wi-Fi** for the board (the owner, 4 December 2026: a must, x86_64 first, then ARM): every network chip found and named; Intel e1000 family driven (DHCP, ARP, ping); Intel 2.5/10 GbE, Marvell AQtion, Realtek and Wi-Fi (firmware, WPA3) in part 2 | SANA-II (Amiga, 1992), Roadshow (Amiga, 2005), lwIP (2001) | 6 pm | first part done (10 December 2026): `NET`, `NET PING`, Neo › Network; part 2 (11 December 2026): Intel igb and igc (I210, I211, I225, I226, I350, 82576) |
 
+**Priority added on 24 December 2026 (the owner: Neo RTG and the Arc driver first, because testing effects and the GUI depends on them):** step **1260**, the native Intel Xe display engine for the Arc B580 (mode set, tear-free flip, cursor, second output), goes to the top of this group and into the next coding round, with **1261** (testing effects and the GUI without 3D). The other holes found the same night (the Genode move 1262, the Linux driver domain 1263, Mesa for integrated graphics 1264, AHCI 1265, the driver map 1266) and the estimate *Linux drivers or native*: [DRIVER-PLAN.md](DRIVER-PLAN.md).
+
+| Step | What | Version | About |
+| --- | --- | --- | --- |
+| **1260** | **Neo RTG: native Intel Xe display engine (Arc B580 first)**, priority | 1.0, group 1 | 8 pm (out of the 20 pm of 333 to 336) |
+| 1261 | Test effects and the GUI now, without 3D (`FX TEST`, tearing meter, CI screenshots) | 1.0 | 1 pm |
+| 1262 | The move to Genode on seL4 as a step with milestones G1 to G4 | 1.0 | in the base |
+| 1263 | The Linux driver domain (Wi-Fi, Bluetooth, laptop sound, printers, VR, GPU kernel driver) | 1.0 | in the base |
+| 1264 | Mesa for the integrated graphics of the 1.0 targets (UHD 630, Gen9 to Gen12, then Vega APU) | 1.0 end | 3 pm |
+| 1265 | AHCI and SATA get their number (native driver exists), NCQ and hot plug | 1.0 | 1 pm left |
+| 1266 | Driver map: native, Linux domain or none yet, per device | 1.0 | 0.5 pm |
+| 1267 | Native GPU kernel driver for Intel Arc (Xe2), Mesa ANV on top, as soon as 1260 is done | 1.0 | 60 to 100 pm |
+| 1268 | Native GPU kernel driver for current NVIDIA (Turing+, GSP firmware), Mesa NVK on top | 1.0 end, ideally; else 1.1 | 40 to 80 pm |
+| 1269 | Native GPU kernel driver for current AMD (RDNA 2 to 4), Mesa RADV on top | 1.0 end, ideally; else 1.1 | 80 to 120 pm |
+| 1270 | Native by self-optimisation: the map offers native drivers with a test and *Go back*, optional anonymous report | 1.0 + 1.1 | 2 pm |
+| 1271 | Wi-Fi through the Linux domain as its own step (was in 625 part 2) | 1.0 | 3 pm |
+| 1272 | Native Wi-Fi, first family (Intel AX200 to BE200) | 1.1 | 15 to 25 pm |
+| 1273 | Bluetooth: native HCI over USB inside 627, Linux only for vendor setup | 1.0 | in 627 |
+| 1274 | HDMI and DisplayPort sound, native | 1.0 | 1 pm |
+| 1275 | 2.5 GbE native (Intel I225/I226, Realtek RTL8125) | 1.0 | 2 pm |
+
+**Rule (the owner, 24 December 2026):** native for everything the desk needs to start and to be smooth, and native 3D as soon as it is possible (our GPU kernel side in Rust, Mesa's ANV, NVK and RADV unchanged on top); the Linux driver domain for Wi-Fi, Bluetooth and rare devices and as the 3D bridge (1259) meanwhile; later native through self-optimisation (1270). Arc as soon as native is possible, NVIDIA and AMD ideally by the end of 1.0.
+
 ### Group 2: the ISO milestone
 
 The milestone ISO has a desk (GUI), Dijana living on it, and some basic programs, and it greets a new user with a tutorial. The desk with windows, screens, the Bar, Dijana's tips and her Bin are done (steps 1 to 137).
@@ -594,6 +617,28 @@ All games: player against the computer, co-op against the computer, player again
 
 Serbian angle: the Room from '85 (a Yugoslav flat with the Galaksija), the *Kafana and kolo* sound set, task templates *Slava* and *For paperwork*, chemistry levels with *Pavle Savić's lab*, Arena 22 at Ušće in Belgrade in 2126, Orbit's *Milanković* system with *Tesla* and *Pupin* stations and the ship *Galeb*.
 
+### Versions 1.0 and 1.1: the desk that is not flat, the 2.5D Room in promotion and how it is drawn (steps 1248 to 1259)
+
+The owner approved (24 December 2026, *"Sve navedeno"*) using the 2.5D Room (796, 798, in 1.0 since 24 December 2026 as the first round after 5 %) to promote a different desk and way of working, and adopted the answers on drawing it (SIMD, OpenGL, Vulkan), the 2D/2.5D switch and the objects rule as steps 1255 to 1258 (*"Yes, as adopted steps"*). Full tables with the DOS / GUI / BASIC column, Inspired by, the end-user and power-user lines and the four promo messages: [DESK-25D.md](DESK-25D.md). Documentation only, nothing is coded. The window you work in always stays flat. Tagline *"A desk that helps you see your work, not chase it."* is a **proposal** until the owner approves it.
+
+| Step | What | End user / power user | Inspired by (source, platform, year) | Version | About |
+| --- | --- | --- | --- | --- | --- |
+| 1248 | Tasks (791) and the Brain shelf (816) in the same room, DreamCatcher board as a corkboard; `ROOM TASK` | walks into a task / shelf rules editable in the Brain | Rooms (Xerox PARC, 1986); KDE Plasma Activities (2008) | 1.1 | 1.5 pm |
+| 1249 | Calm room: quiet spatial sound, sound profiles *Work*, *Focus*, *Review*, *Play*, nothing blinks, CI check *No flicker*; `ROOM SOUND` | quiet room / profiles and events in `ENVARC:room/` | Calm Technology (Xerox PARC, 1995); SonicFinder (Macintosh, 1989); WCAG 2.0 (W3C, 2008) | 1.0 end (with 797) | 1 pm |
+| 1250 | Same keys in 2D and 2.5D, Win+Space turns the room to the object, quick actions and *Send to…* on objects, CI check *Same keys*; `ROOM FIND` | same keys everywhere / key table as a file | Quicksilver (Mac OS X, 2003); Workbench keyboard control (AmigaOS 2.0, 1990) | 1.0 (with 798) | 1 pm |
+| 1251 | One desk, two views over the same Cabinet data, *Review today*; `LOOK DESK FLAT/ROOM`, `ROOM REVIEW TODAY` | one key / positions and review rules as files | Model-View-Controller (Smalltalk-80, 1979); Finder views (Macintosh, 1984) | 1.0 (with 798) | 1 pm |
+| 1252 | Promo video *A desk that is not flat* (SR, EN), the 2.5D desk as the main visual, at the Room's GUI milestone | | Boing Ball demo (Amiga, 1984) | 1.0 | 0.5 pm |
+| 1253 | HTML demo *The Room* (SR, EN) | | SGI fsn demo (IRIX, 1992) | 1.0 | 0.5 pm |
+| 1254 | Promo kit: brochure page, poster, four social images, README section after the tagline is approved | | | 1.0 | 0.25 pm |
+| 1255 | SIMD path of `neo-25dgui.library`: SSE2 floor, AVX2, NEON (ARM stub), dirty rectangles; `BENCH ROOM` | smooth on old PCs / SIMD level in SysInfo | Amiga Blitter (1985); MMX (Intel, 1997); Pixman (2007) | 1.0 (with 796) | 1.5 pm |
+| 1256 | GPU back ends: OpenGL ES 3 through Mesa (classes 1, 2), Vulkan through Zink (class 3), step-down by 838's watchdog; `ROOM DRAW` | nothing to set / back end choice under *Expert* | Warp3D (Amiga, 1998); Zink (Mesa, 2018) | 1.0 end | 1.5 pm |
+| 1257 | 2D and 2.5D in containers only (desk, Cabinet, Task, Treasury, Arcade, Gramophone library, Album, Help, Library of knowledge), never in editing windows, 250 ms, off under *Quiet*; `VIEW ROOM/FLAT` | one *Room view* switch / per program in `ENVARC:` | Cover Flow (iTunes 7, 2006); File System Navigator (IRIX, 1992) | 1.0 end + 1.1 | 2 pm |
+| 1258 | Objects rule: an object for what you own and collect, flat for what you edit; groups above about 200 objects, CI check *Objects or flat*; `ROOM GROUP BY` | tidy room / group rules as a file | Datatypes (AmigaOS 3.0, 1992); Data Mountain (1998) | 1.0 (with 798) | 0.75 pm |
+| 1259 | **3D on the GPU, card by card** (the owner, 24 December 2026): Vulkan and OpenGL through Mesa in the Linux driver domain (part 2 of 336), in this order: **Intel Arc first** (ANV with the Xe kernel driver, the Arc B580 of the test PC), then **current AMD** (RADV, RDNA 2 to 4) and **current NVIDIA** (NVK with Nova or nouveau, Turing and newer), then **older cards** (the 2010 to 2020 path of 649); each card turns on 1256 by itself; this is the **bridge** until the native GPU kernel drivers 1267 to 1269 replace it card by card (the owner, 24 December 2026) | `GFX 3D` (which card, which driver, Vulkan version) / SysInfo › *Graphics* › *3D* / `GFX3D$` | Picasso96 card drivers one by one (Amiga, 1996); Mesa (Brian Paul, 1993) | 1.0 (Arc), 1.0 end or 1.1 (AMD, NVIDIA, older; with 634, 649, 661) | about 6 pm for Arc; AMD and NVIDIA counted in 634, 649, 661 |
+| | **Steps 1248 to 1259** | | | | **17.5 pm**: 1.0 = 15; 1.1 = 2.5 |
+
+**Order (the owner, 24 December 2026):** 1255 (SIMD) is a priority in 1.0 and comes with the first Room round; 1256 (GL, Vulkan) turns on only when the 3D driver of 1259 exists. 
+
 ### Version 1.2 (three steps in 1.0): the AROS pack, AROS Legacy, tools for testers and developers, bilingual commands (steps 807 to 815)
 
 The owner asked (16 December 2026): *"If possible, put it in the plan. I think I had more suggestions (AROS Legacy, help for developers), bilingual BASIC/DOS commands."* Docs only, nothing coded. Everything goes into programs Neo already has (Treasury, Guests, AxRT, Help, the Grim Reaper window, the Tester's desk, Neo DOS, Neo BASIC); no new program. Each step gets a Start menu entry and a pull-down menu item, as the rule for new features says.
@@ -662,6 +707,30 @@ The owner said *"Excellent, build it into the OS"* (16 December 2026). Full desc
 | | **Steps 816 to 831 and 895 to 918** (821 is in group 2) | | **65 pm**: 1.0 = 1.5; 1.1 = 53.5; 1.2 = 10 | |
 
 Serbian angle: the Brain speaks and remembers Latin and Cyrillic; a calendar of Serbian Orthodox and state holidays as ICS also goes to the phone; NeoGenie has examples from the Serbian school curriculum; *Tesla mode* in 3D: "see the machine before you build it".
+
+### Versions 1.1, 1.2 and 1.3: the Brain and Ask Neo together, offline knowledge first and honest answers (steps 1159 to 1172)
+
+The owner adopted the proposal on 23 December 2026 (*"Ugradi i zatvori"*, build it in and close). Full description, honesty rules and privacy rules: [BRAIN-ASKNEO.md](BRAIN-ASKNEO.md). Docs only, nothing is coded. The Brain knows the user (interests, level, script, trusted sources), Ask Neo reads and writes, the Knowledge Library holds the facts. Search order: your notes › Neo Help › Knowledge Library; the web only per question, after a click, with the words shown. Every answer is labelled *Complete*, *Partial*, *Not sure* or *Not found*. All rules of [BRAIN.md](BRAIN.md) section 17 apply; learning interests is off until the user turns it on. Open questions settled as proposed: if 1.2 is full, 1165, 1167 and 1170 move to 1.3 first; an answer from the model without a source only on request, marked *From the model, unchecked*. Motto: **"Who asks, won't get lost. And when Neo doesn't know, it says so."**
+
+| Step | What | Inspired by (source, platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 1159 | **Knowledge first**: one search over your notes, Neo Help and the Knowledge Library, ranked by the Brain, with snippets and links, no model needed; extends `KNOW` and Win+Space (921); Help › Ask Neo, Neo DOS `ASK "…"` | Spotlight (Apple, Mac OS X 10.4, 2005); Kiwix (2007); Encarta (Microsoft, 1993) | 1 pm | planned for 1.1, after 749 and 816 |
+| 1160 | **Answer from sources**: Ask Neo writes only from the passages found, a link behind every claim | Retrieval-augmented generation (Lewis et al., Facebook AI, 2020); Perplexica (2024) | 1.5 pm | planned for 1.2, after 668 to 670 |
+| 1161 | **Honest labels and *Why this answer?***: Complete / Partial / Not sure / Not found, what is missing, the limit (pack date, model size), highlighted passages; label by coverage and agreement of sources, not by the model; Neo DOS `ASK WHY` | IPCC AR5 uncertainty guidance (2010); Wikipedia *citation needed* (2000s) | 1 pm | planned for 1.2, after 1160 |
+| 1162 | **Interests from the Brain**: interest and level nodes per subject, off until turned on (first-run tour asks once); Ask Neo gets a summary only; *Because you are interested in…* shown and switchable; Settings › Brain › Interests, Neo DOS `BRAIN INTERESTS`, `BRAIN INTERESTS OFF` | TheBrain (1998); Khan Academy mastery (2010s) | 1 pm | planned for 1.1, after 816 |
+| 1163 | **Pack suggestions**: offers a matching ZIM pack with its size when you often ask about a topic; never downloads by itself; USB too; Help › Knowledge Library › Add packs, Neo DOS `KNOW SHELF` | Kiwix library catalogue (OPDS, 2010s) | 0.5 pm | planned for 1.1, after 749 |
+| 1164 | **Online only with permission**: per-question dialog with the engine and the exact, editable search words (*Search once / Don't search*), no "always"; web sources marked apart; Brain answers never go online; Neo DOS `ASK "…" WEB` | Little Snitch (macOS, 2003); SearXNG (2021) | 1 pm | planned for 1.2, with 671 |
+| 1165 | **Questions I couldn't answer**: list of Partial and Not found questions, retry when a pack is added or the web allowed; a Brain node with *Forget this*; Neo DOS `ASK GAPS` | Wikipedia *Requested articles* (2000s) | 0.5 pm | planned for 1.2 (first to move to 1.3 if 1.2 is full) |
+| 1166 | **Save to DreamCatcher**: an answer or search result becomes a node with links to the articles (with 913); DreamCatcher › Save answer | Memex (Vannevar Bush, 1945); Obsidian graph (2020) | 0.5 pm | planned for 1.1 |
+| 1167 | **The Brain learns from cooperation**: *Helped / Didn't help*, favourite length, trusted and distrusted sources per topic, all in *What I know about you*; never changes the model or the code | Pandora thumbs (2005); Anki (2006) | 1 pm | planned for 1.2 (moves to 1.3 if 1.2 is full) |
+| 1168 | **Kids' and school mode**: children's packs only, web off unless an adult allows it for that question, honest "ask a parent or teacher", test switch turns Ask Neo off (670) | Kolibri (Learning Equality, 2017); Kiwix for schools (2010s) | 0.5 pm | planned for 1.2, with 895 |
+| 1169 | **Serbian knowledge shelf**: Serbian Wikipedia, Wiktionary, Wikisource and Wikibooks in the chosen script, Vuk's *Srpski rječnik* (1818, public domain), Neo Help in Serbian; other Serbian libraries only after a licence check | Wikipedia in Serbian (2003); Vuk Karadžić, *Srpski rječnik* (1818) | 1 pm | planned for 1.1, after 749 |
+| 1170 | **Ask in Serbian, search every language**: a Serbian question also searches English packs, the answer in Serbian through the local translator, marked *translated*, original one click away | Argos Translate (2020s); LibreTranslate (2021) | 1 pm | planned for 1.2 (moves to 1.3 if 1.2 is full) |
+| 1171 | **Your own knowledge packs**: turn notes or a folder into a ZIM pack for family or a class; shared only with consent through BBBS, chat or Hive | openZIM zim-tools (2010s); Kiwix Hotspot (2010s) | 1.5 pm | planned for 1.3 |
+| 1172 | **Shared class or family shelf**: a teacher or parent shares packs and answered questions; source and date shown; each person keeps their own Brain | Kiwix-serve (2010s); sneakernet libraries | 1 pm | planned for 1.3, after profiles and Hive |
+| | **Steps 1159 to 1172** | | **13 pm**: 1.1 = 4; 1.2 = 6.5; 1.3 = 2.5 | |
+
+Serbian angle: Serbian first on the shelf and in the script you use; the folk motto *"Ko pita, ne skita"*; the first demo question "Who built Galaksija?" (Voja Antonić, 1983); privacy under the Serbian Personal Data Protection Act (2018). Steps after 1172 are held by other sections of this page.
 
 ### Versions 1.1 and 1.2: Retro but future ready, advanced hardware as part of bigger features (steps 832 to 840)
 
@@ -1087,6 +1156,31 @@ The owner asked (23 December 2026): *"Developer Tools: What can we learn from Am
 | 1184 | **Watchpoints and replay** in the Neo debugger (x86 debug registers, ARM untested), record and replay of one program, KASAN for the Linux driver domain | Intel 80386 debug registers (1985), rr (Mozilla, 2014), KASAN (Linux, 2015), all to be checked | 3 pm | 1.3 |
 | | **Steps 1173 to 1184** | | **17 pm**: 1.0 6.5, 1.1 4.5, 1.2 3, 1.3 3 | |
 
+### Versions 1.0 to 1.3: ideas from WildOS and HarmonyOS, Focus and Game modes (steps 1185 to 1199)
+
+The owner asked (23 December 2026): *"What can we learn from WildOS and HarmonyOS?"* and *"Focus and Gaming auto modes"*, and accepted every proposed step (*"All, as proposed"*). Documentation only, nothing is coded. Research, sources, licences, what to avoid and the Serbian angle of each step: [WILDOS-HARMONYOS.md](WILDOS-HARMONYOS.md). No new program: Focus and Game modes switch together parts Neo already has (the notification server K4, the Quick panel 991, effect profiles, CPU profiles 495 to 503, GPU classes, GRAB and RECORD 898). Every item has a Quick panel or menu place, a pull-down item, and works from Neo DOS, a window and Neo BASIC. No account and no cloud: linking devices is by a code on the screen, LAN or Bluetooth.
+
+| Step | What | Inspired by (source, platform, year) | Version | About |
+| --- | --- | --- | --- | --- |
+| 1185 | **Focus modes** Work, Study, Sleep, Reading, Custom: one switch in the Quick panel and Neo menu › *Focus*, allow list, a repeated call within 15 minutes rings; `FOCUS` (SR `FOKUS`) | OpenHarmony intelligentScene (API 23, 2026); HarmonyOS Do Not Disturb (2021); macOS Focus (2021) | 1.0 | 1.5 pm |
+| 1186 | **Focus that turns on by itself**: by time, program, full screen, screen sharing; a card says why, one click undoes | OpenHarmony scenes (2026); HarmonyOS schedules (2021) | 1.1 | 1 pm |
+| 1187 | **Game mode, automatic**: starts with the Games shelf, Arkada, Steam in the Linux box or exclusive full screen; DND, effects Off, CPU Performance, top GPU class, background jobs paused, Win key locked; all restored after; `GAMEMODE` (SR `IGRA`) | HarmonyOS NEXT game mode (2025); Feral GameMode (Linux, 2018); Windows Game Mode (2017) | 1.0 | 1.5 pm |
+| 1188 | **Game bar** Win+G: screenshot, recording, frame counter, temperatures, DND, leave game mode | HarmonyOS game bar (2025); Xbox Game Bar (Windows 10, 2016) | 1.1 | 1 pm |
+| 1189 | **Phone as a game pad** for Arkada, paired by a code, no account | HarmonyOS NEXT native connectivity (2024) | 1.2 | 2 pm |
+| 1190 | **My devices panel**: drag a phone or second PC onto *This PC* to share clipboard, files or mirror the phone; builds on 729 to 731 | HarmonyOS Super Device (2022); Wild OS linked devices (2026) | 1.2 | 3 pm |
+| 1191 | **Continue on the other device**: Quill, Voyager, Gramophone at the same place on your second Neo PC | HarmonyOS app continuation (2021); Apple Handoff (2014) | 1.3 | 3 pm |
+| 1192 | **Pick, do not grant**: the system picker gives only the chosen file; one-tap Paste, Save and Location buttons in `neo-ui.library`; extends 359 and 780 | HarmonyOS NEXT System Picker and Security Controls (2024) | 1.1 | 2 pm |
+| 1193 | **"What it can reach"** card in the Treasury before install, in plain words, with the trust colour of 359 | Wild OS store (2026); Flathub permissions (2018) | 1.0 | 0.5 pm |
+| 1194 | **Restore point before every update**: INSTALL UPDATE takes a Time Traveller snapshot first and offers *go back* at the next start; restart after an update asks first (merge with the INSTALL UPDATE steps if they already do it) | Wild OS updates (2026); System Restore (Windows ME, 2000) | 1.0 | 0.5 pm |
+| 1195 | **"Instead of this Windows program"** page in the Treasury | Wild OS *Swap from Windows* (2026); AlternativeTo (2009) | 1.0 | 0.5 pm |
+| 1196 | **New USB device asks first** (BadUSB protection); on by default in Fortress, optional in Lite | Wild OS and Kicksecure (2026); USBGuard (Linux, 2015) | 1.1 | 1 pm |
+| 1197 | **One window, many screen sizes**: breakpoints in `neo-ui.library` for phone, tablet, laptop and 4K, tested in Serbian first | OpenHarmony ArkUI (2021 to 2026); responsive web design (2010) | 1.2 | 3 pm |
+| 1198 | **Tile programs without install**, local only | HarmonyOS atomic services and service widgets (2021) | 1.3 | 2 pm |
+| 1199 | **One program across a wall of screens**, phones and tablets in the room as pointers | WildOS middleware (ex)situ, LRI and Inria, MIT, 2010s, to be checked) | 1.3 | 4 pm |
+| | **Steps 1185 to 1199** | | | **26.5 pm**: 1.0 = 4.5, 1.1 = 5, 1.2 = 8, 1.3 = 9 |
+
+If 1.2 passes the 250 pm line of the 1.3 plan, 1190 and 1197 move to 1.3 first. Next free step after this section: **1200**.
+
 ## Round 6 additions: screen pictures by key, Dijana's welcome, log off (steps 898 to 900)
 
 The owner asked on 18 December 2026 while round 6 was coded: a keyboard shortcut for screen pictures that can save to USB or where the user chooses, *"Zameni ekranom sa Dijanom"* for the first window that spoke of the kernel, and *"Lepo je da imamo log off ekran"*. All three are coded (REAL-PC-TEST 4bz).
@@ -1231,6 +1325,14 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 **Added on 23 December 2026 (steps 1080 to 1091, [FLOSS-APPS-PROPOSAL.md](FLOSS-APPS-PROPOSAL.md), the owner: *"I accept everything listed, put it into steps"*):** 1.0 grows by **about 4 pm** (the Quill half of 766, DOCX, ODT and RTF, moved from 1.1), 1.1 grows by **22 pm** (1080 to 1090) and loses the 4 pm of that half of 766, so about **18 pm** net; 1.3 grows by **0.25 pm** (1091). The Neo GUI for LibreOffice (native office over LibreOfficeKit, 1.1) is still counted under *Agreed items without a step* until PR #284 (step 1026) is merged; without Quill it will be re-estimated below the 92 pm. The table above does not include these yet; the percentages barely move.
 
 **Added on 24 December 2026 (steps 1301 to 1314, lessons from Symbian Belle, Palm OS, MeeGo Harmattan and Sailfish OS, [MOBILE-CLASSICS.md](MOBILE-CLASSICS.md); steps 1315 to 1320, full Italian support at the end of 1.0):** 1.0 grows by **13.5 pm** (1301, 1302, 1304, 1307, 1311, 1314: 5.75; Italian 1315 to 1320: 7.75), 1.1 by **9.25 pm** (1303, 1305, 1306, 1309, 1310, 1312) and 1.2 by **2.25 pm** (1308, 1313). 1.1 and 1.2 grow by **1.5 pm** each more and 1.3 by **1 pm** for Italian in their closing rounds (1321, 1322, 1323). The table above does not include them yet; the percentages barely move. Steps 1276 to 1300 are left free as a buffer (PR #308 holds 1248 to 1275 on 24 December 2026). Adopted by the owner on 24 December 2026. Next free step: **1324**.
+**Added on 23 December 2026 (steps 1159 to 1172, the Brain and Ask Neo together, [BRAIN-ASKNEO.md](BRAIN-ASKNEO.md), the owner's *"Ugradi i zatvori"*):** 1.1 grows by **4 pm** (1159, 1162, 1163, 1166, 1169), 1.2 by **6.5 pm** (1160, 1161, 1164, 1165, 1167, 1168, 1170) and 1.3 by **2.5 pm** (1171, 1172, written into [ROADMAP-1.3.md](ROADMAP-1.3.md)). 1.0 does not change. 1.2 is at its 250 pm line: if it does not fit, 1165, 1167 and 1170 (2.5 pm) move to 1.3 first. The table above does not include these yet; the percentages barely move.
+
+**Added on 24 December 2026 (steps 1248 to 1259, the desk that is not flat, [DESK-25D.md](DESK-25D.md)):** 1.0 grows by **15 pm** (1249 to 1256, 1258, the 1.0 part of 1257, and about 6 pm for the Intel Arc 3D driver of 1259, which was in no step before), 1.1 by **2.5 pm** (1248 and the 1.1 part of 1257). The table above does not include them yet; the percentages barely move. Next free step: 1260.
+
+**Added on 24 December 2026 (steps 1260 to 1266, drivers, [DRIVER-PLAN.md](DRIVER-PLAN.md)):** 1.0 grows by **5.5 pm** (1261, 1264, the rest of 1265, 1266); 1260 moves 8 pm out of 333 to 336 and 1262, 1263 are inside the 5 350 pm base, so they add nothing. Next free step: 1267.
+
+**Added on 24 December 2026 (steps 1267 to 1275, native GPU and devices, the owner's rule, [DRIVER-PLAN.md](DRIVER-PLAN.md) section 6):** 1.0 grows by **about 185 to 310 pm** (1267 to 1271, 1274, 1275; most of it the three native GPU kernel drivers, about 3.5 to 5.5 % of 1.0); if 1268 and 1269 slip, about 120 to 220 pm of that moves to 1.1. 1.1 grows by **15 to 25 pm** (1272). The table above does not include them yet. Next free step: 1276.
+
 **Added on 23 December 2026 (steps 1131 to 1142, [BLUEPRINTS-LESSONS.md](BLUEPRINTS-LESSONS.md), the owner: *"Build it in"*):** 1.0 grows by **4 pm** (1131, 1132, 1137), 1.1 by **7.5 pm** (1133 to 1136, 1138 to 1140), 1.2 by **1.5 pm** (1141, still under the 250 pm line) and 1.3 by **2 pm** (1142, written into [ROADMAP-1.3.md](ROADMAP-1.3.md)). The table above does not include them yet; the percentages barely move.
 
 **Added on 23 December 2026 (steps 1114 to 1117, import from other browsers, the owner: *"Yes"*):** 1.0 grows by **3 pm** (1114: 1, 1115: 2) and 1.1 by **1.75 pm** (1116: 0.75, 1117: 1); 1.2 does not change.
@@ -1251,6 +1353,8 @@ New totals (estimate): 1.0 grows by **10 pm** on top of the total that holds on 
 
 Italian (steps 1315 to 1320, 7.75 pm) is done in the 1.0 closing round, after the Serbian and English texts are final. 1.1, 1.2 and 1.3 also get Italian in their closing rounds: steps 1321 (1.1, 1.5 pm), 1322 (1.2, 1.5 pm) and 1323 (1.3, 1 pm), adopted by the owner on 24 December 2026.
 **Added on 23 December 2026 (steps 1173 to 1184, Enforcer and Mungwall lessons, [ENFORCER.md](ENFORCER.md)):** 1.0 grows by **6.5 pm** (1173 to 1178), 1.1 by **4.5 pm** (1179 to 1181), 1.2 by **3 pm** (1182, 1183) and 1.3 by **3 pm** (1184). The table above does not include them yet; the percentages barely move.
+
+**Added on 23 December 2026 (steps 1185 to 1199, [WILDOS-HARMONYOS.md](WILDOS-HARMONYOS.md), the owner: *"All, as proposed"*):** 1.0 grows by **4.5 pm** (1185, 1187, 1193 to 1195), 1.1 by **5 pm** (1186, 1188, 1192, 1196), 1.2 by **8 pm** (1189, 1190, 1197; if 1.2 passes the 250 pm line, 1190 and 1197 move to 1.3) and 1.3 by **9 pm** (1191, 1198, 1199). The table above does not include them yet; the percentages barely move. Steps from 1200 on are given by the later notes on this page.
 
 ## Inspirations → steps
 

@@ -82,6 +82,29 @@ Vlasnik svaki ISO testira na Threadripper-u sa Arc B580. Sve što otežava testi
 | 298 do 303 | NVMe sa redom po jezgru, DMA kroz IOMMU, Resizable BAR do Arc-a | Plan 9 (1992), BeOS (1995), io_uring (Linux, 2019) | 14 č-m | 298 prvi deo urađen (11. decembar 2026): red po procesoru, PRP liste; takođe 11. decembar 2026: 299 `io_batch` (poziv 48, mnogo zahteva u jednom pozivu) i `IOSTAT BATCH`, 300 NUMA čvorovi iz SRAT-a (`MEM NUMA`), 301 ostali NVMe imenski prostori kao diskovi samo za čitanje (`MOUNT USB0 NVME2 0`), 303 `IOSTAT`; velike stranice, memorija blizu jezgra, zstd i Resizable BAR do Arc-a sledeći; 302 prvi deo (11. decembar 2026): sličice se prave dok se QOI slika čita (prosek po kvadratu, cela slika ne staje u memoriju) i čuvaju u kešu u deljenoj memoriji, `THUMB` |
 | **625** | **LAN i Wi-Fi** za ploču (vlasnik, 4. decembar 2026: obavezno, prvo x86_64, pa ARM): svaki mrežni čip pronađen i imenovan; Intel e1000 porodica radi (DHCP, ARP, ping); Intel 2,5/10 GbE, Marvell AQtion, Realtek i Wi-Fi (firmver, WPA3) u drugom delu | SANA-II (Amiga, 1992), Roadshow (Amiga, 2005), lwIP (2001) | 6 č-m | prvi deo urađen (10. decembar 2026): `NET`, `NET PING`, Neo › Mreža; drugi deo (11. decembar 2026): Intel igb i igc (I210, I211, I225, I226, I350, 82576) |
 
+**Prioritet dodat 24. decembra 2026 (vlasnik: Neo RTG i Arc drajver prvo, jer od njih zavisi test efekata i GUI-ja):** korak **1260**, native Intel Xe display engine za Arc B580 (režim, smena slike bez cepanja, kursor, drugi izlaz), ide na vrh ove grupe i u sledeću rundu kodiranja, sa **1261** (test efekata i GUI-ja bez 3D). Ostale rupe nađene iste noći (prelazak na Genode 1262, Linux domen drajvera 1263, Mesa za integrisanu grafiku 1264, AHCI 1265, mapa drajvera 1266) i procena *Linux drajveri ili native*: [DRIVER-PLAN.sr.md](DRIVER-PLAN.sr.md).
+
+| Korak | Šta | Verzija | Oko |
+| --- | --- | --- | --- |
+| **1260** | **Neo RTG: native Intel Xe display engine (prvo Arc B580)**, prioritet | 1.0, grupa 1 | 8 č-m (iz 20 č-m za 333 do 336) |
+| 1261 | Test efekata i GUI-ja odmah, bez 3D (`FX TEST`, merač cepanja, CI snimci) | 1.0 | 1 č-m |
+| 1262 | Prelazak na Genode na seL4 kao korak sa etapama G1 do G4 | 1.0 | u osnovi |
+| 1263 | Linux domen drajvera (Wi-Fi, Bluetooth, zvuk laptopova, štampači, VR, GPU drajver jezgra) | 1.0 | u osnovi |
+| 1264 | Mesa za integrisanu grafiku ciljeva za 1.0 (UHD 630, Gen9 do Gen12, pa Vega APU) | kraj 1.0 | 3 č-m |
+| 1265 | AHCI i SATA dobijaju broj (native drajver postoji), NCQ i hot plug | 1.0 | ostaje 1 č-m |
+| 1266 | Mapa drajvera: native, Linux domen ili još nema, po uređaju | 1.0 | 0,5 č-m |
+| 1267 | Native GPU drajver jezgra za Intel Arc (Xe2), Mesa ANV iznad, čim 1260 bude gotov | 1.0 | 60 do 100 č-m |
+| 1268 | Native GPU drajver jezgra za savremene NVIDIA (Turing+, GSP firmver), Mesa NVK iznad | kraj 1.0, idealno; inače 1.1 | 40 do 80 č-m |
+| 1269 | Native GPU drajver jezgra za savremene AMD (RDNA 2 do 4), Mesa RADV iznad | kraj 1.0, idealno; inače 1.1 | 80 do 120 č-m |
+| 1270 | Native kroz samooptimizaciju: mapa nudi native drajvere uz test i *Vrati nazad*, anonimni izveštaj po želji | 1.0 + 1.1 | 2 č-m |
+| 1271 | Wi-Fi kroz Linux domen kao svoj korak (bio u 625 drugom delu) | 1.0 | 3 č-m |
+| 1272 | Native Wi-Fi, prva porodica (Intel AX200 do BE200) | 1.1 | 15 do 25 č-m |
+| 1273 | Bluetooth: native HCI preko USB-a u okviru 627, Linux samo za podešavanje proizvođača | 1.0 | u 627 |
+| 1274 | Zvuk preko HDMI i DisplayPort-a, native | 1.0 | 1 č-m |
+| 1275 | 2,5 GbE native (Intel I225/I226, Realtek RTL8125) | 1.0 | 2 č-m |
+
+**Pravilo (vlasnik, 24. decembar 2026):** native za sve što stolu treba da se pokrene i bude gladak, i native 3D čim bude moguće (naš GPU deo jezgra u Rust-u, Mesa ANV, NVK i RADV nepromenjeni iznad); Linux domen drajvera za Wi-Fi, Bluetooth i retke uređaje i u međuvremenu kao most za 3D (1259); kasnije native kroz samooptimizaciju (1270). Arc čim native bude moguć, NVIDIA i AMD idealno do kraja 1.0.
+
 ### Grupa 2: ISO prekretnica
 
 ISO za prekretnicu ima sto (GUI), Dijanu koja na njemu živi i nekoliko osnovnih programa, i novog korisnika dočekuje tutorijalom. Sto sa prozorima, ekranima, Trakom, Dijaninim savetima i njenom Kantom je gotov (koraci 1 do 137).
@@ -594,6 +617,28 @@ Sve igre: igrač protiv računara, kooperacija protiv računara, igrač protiv i
 
 Srpski ugao: Soba iz '85 (jugoslovenski stan sa Galaksijom), set zvukova *Kafana i kolo*, šabloni zadataka *Slava* i *Za papirologiju*, nivoi iz hemije *Laboratorija Pavla Savića*, Arena 22 na Ušću 2126, Orbita sa sistemom *Milanković*, stanicama *Tesla* i *Pupin* i brodom *Galeb*.
 
+### Verzije 1.0 i 1.1: sto koji nije ravan, Soba 2.5D u promociji i kako se crta (koraci 1248 do 1259)
+
+Vlasnik je odobrio (24. decembar 2026, *„Sve navedeno”*) da Sobu 2.5D (796, 798, u 1.0 od 24. decembra 2026 kao prva runda posle 5 %) koristimo za promociju drugačijeg stola i načina rada, i usvojio odgovore o crtanju (SIMD, OpenGL, Vulkan), prelazu 2D/2.5D i pravilu objekata kao korake 1255 do 1258 (*„Da, kao usvojene korake”*). Pune tabele sa kolonom DOS / GUI / BASIC, Inspired by, redovima za krajnjeg i naprednog korisnika i četiri promo poruke: [DESK-25D.sr.md](DESK-25D.sr.md). Samo dokumentacija, ništa nije kodirano. Prozor u kom radiš uvek ostaje ravan. Slogan *„Sto koji ti pomaže da vidiš svoj posao, a ne da juriš za njim.”* je **predlog** dok ga vlasnik ne odobri.
+
+| Korak | Šta | Krajnji / napredni korisnik | Inspired by (izvor, platforma, godina) | Verzija | Oko |
+| --- | --- | --- | --- | --- | --- |
+| 1248 | Zadaci (791) i polica Mozga (816) u istoj sobi, tabla DreamCatcher-a kao pluta; `ROOM TASK` | uđe u zadatak / pravila police se menjaju u Mozgu | Rooms (Xerox PARC, 1986); KDE Plasma Activities (2008) | 1.1 | 1,5 č-m |
+| 1249 | Mirna soba: tih prostorni zvuk, profili *Rad*, *Fokus*, *Pregled*, *Igra*, ništa ne trepće, CI provera *Bez treperenja*; `ROOM SOUND` | tiha soba / profili i događaji u `ENVARC:room/` | Calm Technology (Xerox PARC, 1995); SonicFinder (Macintosh, 1989); WCAG 2.0 (W3C, 2008) | kraj 1.0 (uz 797) | 1 č-m |
+| 1250 | Isti tasteri u 2D i 2.5D, Win+Space okreće sobu ka predmetu, brze radnje i *Pošalji u…* na predmetima, CI provera *Isti tasteri*; `ROOM FIND` | isti tasteri svuda / tabela tastera kao fajl | Quicksilver (Mac OS X, 2003); Workbench tastaturom (AmigaOS 2.0, 1990) | 1.0 (uz 798) | 1 č-m |
+| 1251 | Jedan sto, dva pogleda nad istim podacima Ormara, *Pregled dana*; `LOOK DESK FLAT/ROOM`, `ROOM REVIEW TODAY` | jedan taster / položaji i pravila pregleda kao fajlovi | Model-View-Controller (Smalltalk-80, 1979); Finder prikazi (Macintosh, 1984) | 1.0 (uz 798) | 1 č-m |
+| 1252 | Promo video *Sto koji nije ravan* (SR, EN), sto 2.5D kao glavna slika, na GUI prekretnici Sobe | | Boing Ball demo (Amiga, 1984) | 1.0 | 0,5 č-m |
+| 1253 | HTML demo *Soba* (SR, EN) | | SGI fsn demo (IRIX, 1992) | 1.0 | 0,5 č-m |
+| 1254 | Promo paket: strana brošure, plakat, četiri slike za mreže, odeljak u README-u kad slogan bude odobren | | | 1.0 | 0,25 č-m |
+| 1255 | SIMD putanja `neo-25dgui.library`: SSE2 osnova, AVX2, NEON (ARM stub), samo promenjeni delovi; `BENCH ROOM` | glatko na starim PC-jevima / SIMD nivo u SysInfo | Amiga Blitter (1985); MMX (Intel, 1997); Pixman (2007) | 1.0 (uz 796) | 1,5 č-m |
+| 1256 | GPU pozadine: OpenGL ES 3 kroz Mesa (klase 1, 2), Vulkan kroz Zink (klasa 3), spuštanje nadzornikom iz 838; `ROOM DRAW` | ništa se ne podešava / izbor pozadine pod *Stručno* | Warp3D (Amiga, 1998); Zink (Mesa, 2018) | kraj 1.0 | 1,5 č-m |
+| 1257 | 2D i 2.5D samo u kontejnerima (sto, Ormar, Zadatak, Riznica, Arkada, biblioteka Gramofona, Album, Pomoć, Biblioteka znanja), nikad u prozorima za uređivanje, 250 ms, isključeno uz *Mirno*; `VIEW ROOM/FLAT` | jedan prekidač *Prikaz Sobe* / po programu u `ENVARC:` | Cover Flow (iTunes 7, 2006); File System Navigator (IRIX, 1992) | kraj 1.0 + 1.1 | 2 č-m |
+| 1258 | Pravilo objekata: objekat za ono što poseduješ i skupljaš, ravno za ono što uređuješ; grupe iznad oko 200 predmeta, CI provera *Objekat ili ravno*; `ROOM GROUP BY` | uredna soba / pravila grupa kao fajl | Datatypes (AmigaOS 3.0, 1992); Data Mountain (1998) | 1.0 (uz 798) | 0,75 č-m |
+| 1259 | **3D na GPU-u, kartica po kartica** (vlasnik, 24. decembar 2026): Vulkan i OpenGL kroz Mesa u Linux domenu drajvera (drugi deo 336), ovim redom: **prvo Intel Arc** (ANV sa Xe drajverom jezgra, Arc B580 test računara), pa **savremeni AMD** (RADV, RDNA 2 do 4) i **savremeni NVIDIA** (NVK sa Nova ili nouveau, Turing i noviji), pa **starije kartice** (putanja 2010 do 2020 iz 649); svaka kartica sama uključuje 1256; ovo je **most** dok ga native GPU drajveri jezgra 1267 do 1269 ne zamene kartica po kartica (vlasnik, 24. decembar 2026) | `GFX 3D` (koja kartica, koji drajver, verzija Vulkana) / SysInfo › *Grafika* › *3D* / `GFX3D$` | Picasso96 drajveri kartica jedan po jedan (Amiga, 1996); Mesa (Brian Paul, 1993) | 1.0 (Arc), kraj 1.0 ili 1.1 (AMD, NVIDIA, starije; uz 634, 649, 661) | oko 6 č-m za Arc; AMD i NVIDIA se broje u 634, 649, 661 |
+| | **Koraci 1248 do 1259** | | | | **17,5 č-m**: 1.0 = 15; 1.1 = 2,5 |
+
+**Redosled (vlasnik, 24. decembar 2026):** 1255 (SIMD) je prioritet u 1.0 i dolazi sa prvom rundom Sobe; 1256 (GL, Vulkan) se uključuje tek kad postoji 3D drajver iz 1259. 
+
 ### Verzija 1.2 (tri koraka u 1.0): AROS paket, AROS Legacy, alati za testere i developere, dvojezične komande (koraci 807 do 815)
 
 Vlasnik je tražio (16. decembar 2026): *„Ako je moguće, uvedi u plan. Mislim da sam imao još sugestija (AROS Legacy, pomoć developerima), dvojezične komande basic/dos.”* Samo dokumentacija, ništa nije kodirano. Sve ide u programe koje Neo već ima (Riznica, Gosti, AxRT, Pomoć, prozor Grim Reaper, Testerski sto, Neo DOS, Neo BASIC); nema novog programa. Svaki korak dobija stavku u Start meniju i u pull-down meniju, po pravilu za nove funkcije.
@@ -662,6 +707,30 @@ Vlasnik je rekao *„Odlično, ugradi u OS”* (16. decembar 2026). Pun opis, si
 | | **Koraci 816 do 831 i 895 do 918** (821 je u grupi 2) | | **65 č-m**: 1.0 = 1,5; 1.1 = 53,5; 1.2 = 10 | |
 
 Srpski ugao: Mozak govori i pamti latinicu i ćirilicu; kalendar pravoslavnih i državnih praznika Srbije kao ICS ide i na telefon; NeoGenie ima primere iz srpskog školskog programa; *Teslin režim* u 3D: „vidi mašinu pre nego što je napraviš”.
+
+### Verzije 1.1, 1.2 i 1.3: Mozak i Pitaj Neo zajedno, prvo offline znanje i pošteni odgovori (koraci 1159 do 1172)
+
+Vlasnik je usvojio predlog 23. decembra 2026 (*„Ugradi i zatvori”*). Pun opis, pravila poštenja i privatnosti: [BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md). Samo dokumentacija, ništa nije kodirano. Mozak zna korisnika (interesovanja, nivo, pismo, izvore kojima veruje), Pitaj Neo čita i piše, Biblioteka znanja drži činjenice. Redosled pretrage: tvoje beleške › Neo Pomoć › Biblioteka znanja; internet samo po pitanju, posle klika, sa prikazanim rečima. Svaki odgovor nosi oznaku *Potpun*, *Delimičan*, *Nisam siguran* ili *Nije nađeno*. Važe sva pravila iz [BRAIN.sr.md](BRAIN.sr.md) odeljka 17; učenje interesovanja je isključeno dok ga korisnik ne uključi. Otvorena pitanja rešena kako je predloženo: ako je 1.2 puna, u 1.3 prvo prelaze 1165, 1167 i 1170; odgovor iz modela bez izvora samo na zahtev, označen *Iz modela, neprovereno*. Moto: **„Ko pita, ne skita. A kad Neo ne zna, kaže da ne zna.”**
+
+| Korak | Šta | Inspirisano (izvor, platforma, godina) | Oko | Stanje |
+| --- | --- | --- | --- | --- |
+| 1159 | **Prvo znanje**: jedna pretraga kroz beleške, Neo Pomoć i Biblioteku znanja, rangirana Mozgom, sa isečcima i linkovima, bez modela; proširuje `KNOW` i Win+Space (921); Pomoć › Pitaj Neo, Neo DOS `ASK "…"` | Spotlight (Apple, Mac OS X 10.4, 2005); Kiwix (2007); Encarta (Microsoft, 1993) | 1 č-m | planirano za 1.1, posle 749 i 816 |
+| 1160 | **Odgovor iz izvora**: Pitaj Neo piše samo iz nađenih odlomaka, link iza svake tvrdnje | Retrieval-augmented generation (Lewis i saradnici, Facebook AI, 2020); Perplexica (2024) | 1,5 č-m | planirano za 1.2, posle 668 do 670 |
+| 1161 | **Poštene oznake i *Zašto ovaj odgovor?***: Potpun / Delimičan / Nisam siguran / Nije nađeno, šta fali, ograničenje (datum paketa, veličina modela), istaknuti odlomci; oznaka po pokrivenosti i slaganju izvora, ne po modelu; Neo DOS `ASK WHY` | IPCC AR5 uputstvo o nesigurnosti (2010); Vikipedijin *potreban izvor* (2000-te) | 1 č-m | planirano za 1.2, posle 1160 |
+| 1162 | **Interesovanja iz Mozga**: čvorovi interesovanja i nivoa po oblasti, isključeno dok se ne uključi (obilazak pita jednom); Pitaj Neo dobija samo sažetak; *Zato što te zanima…* se vidi i isključuje; Podešavanja › Mozak › Interesovanja, Neo DOS `BRAIN INTERESTS`, `BRAIN INTERESTS OFF` | TheBrain (1998); Khan Academy savladavanje (2010-te) | 1 č-m | planirano za 1.1, posle 816 |
+| 1163 | **Predlozi paketa**: kad često pitaš o nekoj temi, nudi odgovarajući ZIM paket sa veličinom; nikad ne preuzima sam; i sa USB-a; Pomoć › Biblioteka znanja › Dodaj pakete, Neo DOS `KNOW SHELF` | Kiwix katalog biblioteke (OPDS, 2010-te) | 0,5 č-m | planirano za 1.1, posle 749 |
+| 1164 | **Internet samo uz dozvolu**: dijalog po pitanju sa pretraživačem i tačnim rečima koje možeš da izmeniš (*Potraži jednom / Ne traži*), bez „uvek”; izvori sa interneta odvojeno označeni; odgovori Mozga nikad ne idu na internet; Neo DOS `ASK "…" WEB` | Little Snitch (macOS, 2003); SearXNG (2021) | 1 č-m | planirano za 1.2, sa 671 |
+| 1165 | **Pitanja na koja nisam odgovorio**: spisak Delimičnih i Nenađenih pitanja, ponovni pokušaj kad se doda paket ili dozvoli internet; čvor Mozga sa *Zaboravi ovo*; Neo DOS `ASK GAPS` | Vikipedija *Tražene stranice* (2000-te) | 0,5 č-m | planirano za 1.2 (prvi prelazi u 1.3 ako je 1.2 puna) |
+| 1166 | **Sačuvaj u DreamCatcher**: odgovor ili rezultat pretrage postaje čvor sa linkovima na članke (uz 913); DreamCatcher › Sačuvaj odgovor | Memex (Vannevar Bush, 1945); Obsidian graf (2020) | 0,5 č-m | planirano za 1.1 |
+| 1167 | **Mozak uči iz saradnje**: *Pomoglo / Nije pomoglo*, omiljena dužina, izvori kojima veruješ i ne veruješ po temi, sve u *Šta znam o tebi*; nikad ne menja model ni kod | Pandora palac gore/dole (2005); Anki (2006) | 1 č-m | planirano za 1.2 (prelazi u 1.3 ako je 1.2 puna) |
+| 1168 | **Dečji i školski režim**: samo dečji paketi, internet isključen osim ako odrasli dozvoli za to pitanje, pošteno „pitaj roditelja ili učitelja”, prekidač za kontrolni isključuje Pitaj Neo (670) | Kolibri (Learning Equality, 2017); Kiwix za škole (2010-te) | 0,5 č-m | planirano za 1.2, sa 895 |
+| 1169 | **Srpska polica znanja**: srpska Vikipedija, Vikirečnik, Vikizvornik i Vikiknjige u izabranom pismu, Vukov *Srpski rječnik* (1818, javno dobro), Neo Pomoć na srpskom; druge srpske biblioteke tek posle provere licence | Vikipedija na srpskom (2003); Vuk Karadžić, *Srpski rječnik* (1818) | 1 č-m | planirano za 1.1, posle 749 |
+| 1170 | **Pitaj na srpskom, traži na svim jezicima**: pitanje na srpskom pretražuje i engleske pakete, odgovor na srpskom preko lokalnog prevodioca, označen *prevedeno*, original na jedan klik | Argos Translate (2020-te); LibreTranslate (2021) | 1 č-m | planirano za 1.2 (prelazi u 1.3 ako je 1.2 puna) |
+| 1171 | **Tvoji paketi znanja**: beleške ili folder pretvaraš u ZIM paket za porodicu ili razred; deli se samo uz pristanak kroz BBBS, chat ili Hive | openZIM zim-tools (2010-te); Kiwix Hotspot (2010-te) | 1,5 č-m | planirano za 1.3 |
+| 1172 | **Zajednička polica razreda ili porodice**: nastavnik ili roditelj deli pakete i odgovorena pitanja; vide se izvor i datum; svako zadržava svoj Mozak | Kiwix-serve (2010-te); „sneakernet” biblioteke | 1 č-m | planirano za 1.3, posle profila i Hive-a |
+| | **Koraci 1159 do 1172** | | **13 č-m**: 1.1 = 4; 1.2 = 6,5; 1.3 = 2,5 | |
+
+Srpski ugao: srpski prvi na polici i u pismu koje koristiš; narodni moto *„Ko pita, ne skita”*; prvo demo pitanje „Ko je napravio Galaksiju?” (Voja Antonić, 1983); privatnost po srpskom Zakonu o zaštiti podataka o ličnosti (2018). Koraci posle 1172 pripadaju drugim odeljcima ove strane.
 
 ### Verzije 1.1 i 1.2: Retro, ali spreman za budućnost, napredni hardver kao deo većih funkcija (koraci 832 do 840)
 
@@ -1087,6 +1156,31 @@ Vlasnik je pitao (23. decembra 2026): *„Developer Tools: What can we learn fro
 | 1184 | **Tačke praćenja i ponovno puštanje** u Neo debageru (x86 debug registri, ARM netestirano), snimanje i ponovno puštanje jednog programa, KASAN za Linux domen drajvera | Intel 80386 debug registri (1985), rr (Mozilla, 2014), KASAN (Linux, 2015), sve za proveru | 3 č-m | 1.3 |
 | | **Koraci 1173 do 1184** | | **17 č-m**: 1.0 6,5, 1.1 4,5, 1.2 3, 1.3 3 | |
 
+### Verzije 1.0 do 1.3: ideje iz WildOS-a i HarmonyOS-a, režimi Fokus i Igra (koraci 1185 do 1199)
+
+Vlasnik je pitao (23. decembar 2026): *„Šta možemo da naučimo od WildOS i HarmonyOS?”* i *„Focus i Gaming auto modovi”*, i prihvatio sve predložene korake (*„Sve, kako je predloženo”*). Samo dokumentacija, ništa nije kodirano. Istraživanje, izvori, licence, šta izbeći i srpski ugao svakog koraka: [WILDOS-HARMONYOS.sr.md](WILDOS-HARMONYOS.sr.md). Nema novog programa: režimi Fokus i Igra zajedno prebacuju delove koje Neo već ima (server obaveštenja K4, Brzi panel 991, profili efekata, CPU profili 495 do 503, GPU klase, GRAB i RECORD 898). Svaka stavka ima mesto u Brzom panelu ili meniju, stavku u pull-down meniju, i radi iz Neo DOS-a, prozora i Neo BASIC-a. Bez naloga i bez oblaka: uređaji se povezuju kodom sa ekrana, preko LAN-a ili Bluetooth-a.
+
+| Korak | Šta | Inspired by (izvor, platforma, godina) | Verzija | Oko |
+| --- | --- | --- | --- | --- |
+| 1185 | **Režimi fokusa** Rad, Učenje, Spavanje, Čitanje, Po meri: jedan prekidač u Brzom panelu i Neo meni › *Fokus*, lista dozvoljenih, ponovljen poziv u roku od 15 minuta zvoni; `FOKUS` (EN `FOCUS`) | OpenHarmony intelligentScene (API 23, 2026); HarmonyOS Ne uznemiravaj (2021); macOS Focus (2021) | 1.0 | 1,5 č-m |
+| 1186 | **Fokus koji se sam uključuje**: po vremenu, programu, celom ekranu, deljenju ekrana; kartica kaže zašto, jedan klik poništava | OpenHarmony scene (2026); HarmonyOS rasporedi (2021) | 1.1 | 1 č-m |
+| 1187 | **Režim igre, automatski**: kreće sa policom Igre, Arkadom, Steam-om u Linux kutiji ili isključivim celim ekranom; Ne uznemiravaj, efekti Isključeno, CPU Performanse, najviša GPU klasa, pauza poslova u pozadini, zaključan Win taster; posle se sve vraća; `IGRA` (EN `GAMEMODE`) | HarmonyOS NEXT režim igre (2025); Feral GameMode (Linux, 2018); Windows Game Mode (2017) | 1.0 | 1,5 č-m |
+| 1188 | **Traka za igru** Win+G: snimak ekrana, snimanje, brojač sličica, temperature, Ne uznemiravaj, izlaz iz režima igre | HarmonyOS traka za igru (2025); Xbox Game Bar (Windows 10, 2016) | 1.1 | 1 č-m |
+| 1189 | **Telefon kao džojped** za Arkadu, uparen kodom, bez naloga | HarmonyOS NEXT nativno povezivanje (2024) | 1.2 | 2 č-m |
+| 1190 | **Panel Moji uređaji**: prevuci telefon ili drugi PC na *Ovaj PC* da deliš clipboard, fajlove ili prikažeš ekran telefona; gradi se na 729 do 731 | HarmonyOS Super Device (2022); Wild OS povezani uređaji (2026) | 1.2 | 3 č-m |
+| 1191 | **Nastavi na drugom uređaju**: Quill, Putnik, Gramofon na istom mestu na tvom drugom Neo PC-ju | HarmonyOS nastavak aplikacije (2021); Apple Handoff (2014) | 1.3 | 3 č-m |
+| 1192 | **Biraš, ne daješ**: sistemski birač daje samo izabrani fajl; dugmad Nalepi, Sačuvaj i Lokacija jednim dodirom u `neo-ui.library`; proširuje 359 i 780 | HarmonyOS NEXT System Picker i Security Controls (2024) | 1.1 | 2 č-m |
+| 1193 | Kartica **„Šta može da dohvati”** u Riznici pre instalacije, običnim rečima, sa bojom poverenja iz 359 | Wild OS prodavnica (2026); Flathub dozvole (2018) | 1.0 | 0,5 č-m |
+| 1194 | **Tačka vraćanja pre svakog ažuriranja**: INSTALL UPDATE prvo napravi snimak Vremeplova i pri sledećem startu ponudi *vrati nazad*; restart posle ažuriranja prvo pita (spojiti sa INSTALL UPDATE koracima ako to već rade) | Wild OS ažuriranja (2026); System Restore (Windows ME, 2000) | 1.0 | 0,5 č-m |
+| 1195 | Strana **„Umesto ovog Windows programa”** u Riznici | Wild OS *Swap from Windows* (2026); AlternativeTo (2009) | 1.0 | 0,5 č-m |
+| 1196 | **Nov USB uređaj prvo pita** (zaštita od BadUSB-a); podrazumevano u Fortress-u, opciono u Lite-u | Wild OS i Kicksecure (2026); USBGuard (Linux, 2015) | 1.1 | 1 č-m |
+| 1197 | **Jedan prozor, mnogo veličina ekrana**: tačke prelaza u `neo-ui.library` za telefon, tablet, laptop i 4K, prvo testirano na srpskom | OpenHarmony ArkUI (2021 do 2026); responzivni veb dizajn (2010) | 1.2 | 3 č-m |
+| 1198 | **Programi na pločici bez instalacije**, samo lokalno | HarmonyOS atomic services i service widgets (2021) | 1.3 | 2 č-m |
+| 1199 | **Jedan program preko zida ekrana**, telefoni i tableti u sobi kao pokazivači | WildOS softver (ex)situ, LRI i Inria, MIT, 2010-e, treba proveriti) | 1.3 | 4 č-m |
+| | **Koraci 1185 do 1199** | | | **26,5 č-m**: 1.0 = 4,5, 1.1 = 5, 1.2 = 8, 1.3 = 9 |
+
+Ako 1.2 pređe granicu od 250 č-m iz plana za 1.3, prvo 1190 i 1197 prelaze u 1.3. Sledeći slobodan korak posle ovog odeljka: **1200**.
+
 ## Dodaci runde 6: slika ekrana tasterom, Dijanina dobrodošlica, odjava (koraci 898 do 900)
 
 Vlasnik je 18. decembra 2026, dok se runda 6 kodirala, tražio: prečicu na tastaturi za sliku ekrana koja snima na USB ili gde korisnik izabere, *„Zameni ekranom sa Dijanom"* za prvi prozor koji je pričao o jezgru i *„Lepo je da imamo log off ekran"*. Sva tri su kodirana (REAL-PC-TEST 4bz).
@@ -1231,6 +1325,14 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 **Dodato 23. decembra 2026 (koraci 1080 do 1091, [FLOSS-APPS-PROPOSAL.sr.md](FLOSS-APPS-PROPOSAL.sr.md), vlasnik: *„Prihvatam sve navedeno, ubaci u korake”*):** 1.0 raste za **oko 4 č-m** (polovina 766 za Pero, DOCX, ODT i RTF, prešla iz 1.1), 1.1 raste za **22 č-m** (1080 do 1090) i gubi 4 č-m te polovine 766, dakle oko **18 č-m** neto; 1.3 raste za **0,25 č-m** (1091). Neo GUI za LibreOffice (nativni office preko LibreOfficeKit-a, 1.1) se i dalje broji pod *Dogovoreno bez koraka* dok se ne spoji PR #284 (korak 1026); bez Pera dobiće procenu manju od 92 č-m. Tabela iznad ih još ne uključuje; procenti se jedva pomeraju.
 
 **Dodato 24. decembra 2026 (koraci 1301 do 1314, pouke iz Symbian Belle, Palm OS-a, MeeGo Harmattana i Sailfish OS-a, [MOBILE-CLASSICS.sr.md](MOBILE-CLASSICS.sr.md); koraci 1315 do 1320, puna podrška za italijanski na kraju 1.0):** 1.0 raste za **13,5 č-m** (1301, 1302, 1304, 1307, 1311, 1314: 5,75; italijanski 1315 do 1320: 7,75), 1.1 za **9,25 č-m** (1303, 1305, 1306, 1309, 1310, 1312), a 1.2 za **2,25 č-m** (1308, 1313). 1.1 i 1.2 rastu još po **1,5 č-m**, a 1.3 za **1 č-m** za italijanski u završnim rundama (1321, 1322, 1323). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju. Koraci 1276 do 1300 ostaju slobodni kao rezerva (PR #308 drži 1248 do 1275 na dan 24. decembra 2026). Vlasnik usvojio 24. decembra 2026. Sledeći slobodan korak: **1324**.
+**Dodato 23. decembra 2026 (koraci 1159 do 1172, Mozak i Pitaj Neo zajedno, [BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md), vlasnik: *„Ugradi i zatvori”*):** 1.1 raste za **4 č-m** (1159, 1162, 1163, 1166, 1169), 1.2 za **6,5 č-m** (1160, 1161, 1164, 1165, 1167, 1168, 1170) i 1.3 za **2,5 č-m** (1171, 1172, upisano u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)). 1.0 se ne menja. 1.2 je na granici od 250 č-m: ako ne stane, u 1.3 prvo prelaze 1165, 1167 i 1170 (2,5 č-m). Tabela iznad ih još ne uključuje; procenti se jedva pomeraju.
+
+**Dodato 24. decembra 2026 (koraci 1248 do 1259, sto koji nije ravan, [DESK-25D.sr.md](DESK-25D.sr.md)):** 1.0 raste za **15 č-m** (1249 do 1256, 1258, deo 1257 za 1.0 i oko 6 č-m za Intel Arc 3D drajver iz 1259, koji ranije nije bio ni u jednom koraku), 1.1 za **2,5 č-m** (1248 i deo 1257 za 1.1). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju. Sledeći slobodan korak: 1260.
+
+**Dodato 24. decembra 2026 (koraci 1260 do 1266, drajveri, [DRIVER-PLAN.sr.md](DRIVER-PLAN.sr.md)):** 1.0 raste za **5,5 č-m** (1261, 1264, ostatak 1265, 1266); 1260 izdvaja 8 č-m iz 333 do 336, a 1262 i 1263 su unutar osnove od 5 350 č-m, pa ništa ne dodaju. Sledeći slobodan korak: 1267.
+
+**Dodato 24. decembra 2026 (koraci 1267 do 1275, native GPU i uređaji, pravilo vlasnika, [DRIVER-PLAN.sr.md](DRIVER-PLAN.sr.md) odeljak 6):** 1.0 raste za **oko 185 do 310 č-m** (1267 do 1271, 1274, 1275; najveći deo su tri native GPU drajvera jezgra, oko 3,5 do 5,5 % od 1.0); ako 1268 i 1269 zakasne, oko 120 do 220 č-m od toga prelazi u 1.1. 1.1 raste za **15 do 25 č-m** (1272). Tabela iznad ih još ne sadrži. Sledeći slobodan korak: 1276.
+
 **Dodato 23. decembra 2026 (koraci 1131 do 1142, [BLUEPRINTS-LESSONS.sr.md](BLUEPRINTS-LESSONS.sr.md), vlasnik: *„Ugradi”*):** 1.0 raste za **4 č-m** (1131, 1132, 1137), 1.1 za **7,5 č-m** (1133 do 1136, 1138 do 1140), 1.2 za **1,5 č-m** (1141, i dalje ispod granice od 250 č-m), a 1.3 za **2 č-m** (1142, upisano u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju.
 
 **Dodato 23. decembra 2026 (koraci 1114 do 1117, uvoz iz drugih pregledača, vlasnik: *„Da”*):** 1.0 raste za **3 č-m** (1114: 1, 1115: 2), a 1.1 za **1,75 č-m** (1116: 0,75, 1117: 1); 1.2 se ne menja.
@@ -1251,6 +1353,8 @@ Novi zbirovi (procena): 1.0 raste za **10 č-m** povrh zbira koji važi na ovoj 
 
 Italijanski (koraci 1315 do 1320, 7,75 č-m) radi se u završnoj rundi 1.0, kad su srpski i engleski tekstovi konačni. I 1.1, 1.2 i 1.3 dobijaju italijanski u svojim završnim rundama: koraci 1321 (1.1, 1,5 č-m), 1322 (1.2, 1,5 č-m) i 1323 (1.3, 1 č-m), vlasnik usvojio 24. decembra 2026.
 **Dodato 23. decembra 2026. (koraci 1173 do 1184, pouke Enforcer-a i Mungwall-a, [ENFORCER.sr.md](ENFORCER.sr.md)):** 1.0 raste za **6,5 č-m** (1173 do 1178), 1.1 za **4,5 č-m** (1179 do 1181), 1.2 za **3 č-m** (1182, 1183), a 1.3 za **3 č-m** (1184). Tabela iznad ih još ne uključuje; procenti se jedva pomeraju.
+
+**Dodato 23. decembra 2026 (koraci 1185 do 1199, [WILDOS-HARMONYOS.sr.md](WILDOS-HARMONYOS.sr.md), vlasnik: *„Sve, kako je predloženo”*):** 1.0 raste za **4,5 č-m** (1185, 1187, 1193 do 1195), 1.1 za **5 č-m** (1186, 1188, 1192, 1196), 1.2 za **8 č-m** (1189, 1190, 1197; ako 1.2 pređe granicu od 250 č-m, 1190 i 1197 prelaze u 1.3) i 1.3 za **9 č-m** (1191, 1198, 1199). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju. Korake od 1200 dalje daju kasnije beleške na ovoj strani.
 
 ## Inspiracije → koraci
 
