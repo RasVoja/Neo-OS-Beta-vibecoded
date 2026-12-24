@@ -249,6 +249,14 @@ impl Controller {
         self.wait_event(|ev| ev.kind() == TRB_COMMAND_DONE && ev.param == at)
     }
 
+    /// A command whose answer may take up to `seconds` (Address Device
+    /// behind a hub).
+    pub fn command_patient(&mut self, trb: Trb, seconds: u32) -> Option<Trb> {
+        let at = self.commands.push(trb);
+        self.doorbell(0, 0);
+        (0..seconds.max(1)).find_map(|_| self.wait_event(|ev| ev.kind() == TRB_COMMAND_DONE && ev.param == at))
+    }
+
     /// Waits (about a second at most) for an event that `wanted` accepts;
     /// other events on the way are kept for the USB thread.
     pub fn wait_event(&mut self, wanted: impl Fn(&Trb) -> bool) -> Option<Trb> {

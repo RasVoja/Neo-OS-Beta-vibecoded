@@ -88,6 +88,9 @@ pub struct Device {
     pub storage: Option<StorageEps>,
     /// Step 689: its sound is played by usbaudio.
     pub audio: bool,
+    /// It has a USB Audio setting that plays out (not only a microphone,
+    /// as a webcam has).
+    sound_out: bool,
 }
 
 /// What a USB stick needs (step 526): its interface, bulk IN and OUT
@@ -150,7 +153,7 @@ pub static AUDIO_SEEN: core::sync::atomic::AtomicU32 = core::sync::atomic::Atomi
 
 impl Device {
     fn is_audio(&self) -> bool {
-        self.interfaces.split(' ').any(|i| i.starts_with("01."))
+        self.sound_out
     }
 
     /// One line for the boot log: what it is and how it is read.
@@ -366,6 +369,7 @@ impl Device {
             interfaces: alloc::string::String::new(),
             storage: None,
             audio: false,
+            sound_out: false,
         }
     }
 }
@@ -415,9 +419,12 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
     w(2, 2, ring.base as u32 | 1); // dequeue pointer, cycle 1
     w(2, 3, (ring.base >> 32) as u32);
     w(2, 4, 8); // average TRB length
+    // A device behind a hub's transaction translator can take longer than
+    // the usual second to answer SET_ADDRESS (the WRX80 test, 24 December
+    // 2026): wait up to three seconds for this command.
     let ev = c
-        .command(Trb { param: input, status: 0, control: TRB_ADDRESS_DEVICE << 10 | slot << 24 })
-        .ok_or("no answer to Address Device")?;
+        .command_patient(Trb { param: input, status: 0, control: TRB_ADDRESS_DEVICE << 10 | slot << 24 }, 3)
+        .ok_or("no answer to Address Device (3 s)")?;
     if ev.code() != COMPLETION_SUCCESS {
         return Err("the device took no address");
     }
@@ -580,7 +587,18 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
         printer_found(&d, proto, &id);
         return Ok(());
     }
+    if interface.is_none() && !audio.alts.is_empty() && !audio.plays() {
+        // A webcam's or a headset's microphone only (the WRX80 test on
+        // 24 December 2026: the webcam 1d6c:a586 was taken for the board's
+        // sound and hid it). Recording comes later; the search goes on.
+        crate::kprintln!(
+            "  USB port {}: a microphone only (USB Audio Class, recording comes later), not a sound card",
+            d.path
+        );
+        return Ok(());
+    }
     if interface.is_none() && !audio.alts.is_empty() {
+        d.sound_out = true;
         // Step 689: USB sound. The board's sound on ASRock TRX40/WRX80.
         let vendor = (d.vendor as u32) << 16 | d.product as u32;
         let (slot_ctx, speed, path) = (d.slot_ctx, d.speed, d.path.clone());

@@ -631,6 +631,7 @@ For the ISO at 5 %. **Write down your BitLocker key before the test.** About 25 
 | 18 | `LOOK PHOTO` with a pale photo (snow, sky) | *The accent made darker so it reads* |
 | 19 | Leave the last backup older than a week (or set the clock), restart | one line *The last backup is N days old* |
 | 20 | `MEMGUARD 50` on a busy PC | the calm card in Neo DOS and a note on the Bar |
+| 21 | `SOUND`, `SOUND TEST`, `BOOTLOG sound` on the WRX80 | the webcam named *a microphone only*; the board's USB card found, or a line saying why (photo) |
 
 Same as a list: 1) BEDEM with the debug entry; 2) BEDEM on a normal start; 3) ENFORCER FULL with LAWBREAKER; 4) FINDHIT; 5) hits on the disk after a restart; 6) the report's hit rules; 7) PLAY a folder and go on; 8) AUTOSAVE; 9) TOUR CARDS; 10) LOCALECHECK; 11) DOWNLOADS; 12) FIND ALL new:; 13) CONVERT TO HTML; 14) Quiet in the Quick panel; 15) Privacy in the Quick panel; 16) Neo › Fix my computer; 17) EXPERT per program; 18) LOOK PHOTO's contrast; 19) the backup reminder; 20) MEMGUARD on the Bar.
 

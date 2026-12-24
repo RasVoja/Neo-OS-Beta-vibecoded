@@ -153,6 +153,12 @@ impl Found {
         }
     }
 
+    /// Whether any setting plays out (an isochronous OUT endpoint); a
+    /// webcam's microphone has IN endpoints only.
+    pub fn plays(&self) -> bool {
+        self.alts.iter().any(|a| a.ep != 0)
+    }
+
     /// The setting to play on: PCM with an OUT endpoint, stereo first,
     /// then 16, 24, 32 bits, at 48 kHz (44.1 kHz if that is all).
     pub fn best(&self) -> Option<Alt> {
