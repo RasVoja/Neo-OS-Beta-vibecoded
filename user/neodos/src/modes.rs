@@ -1309,7 +1309,39 @@ fn with_ext(out: &mut crate::Txt, file: &str, ext: &str) {
 
 pub fn convert(shell: &Shell, arg: &str) {
     let mut w = arg.split_whitespace().filter(|x| !word_is(x, &["to", "u"]));
-    let (Some(file), Some(kind)) = (w.next(), w.next()) else {
+    let (file, kind) = (w.next(), w.next());
+    if let (Some(file), None) = (file, kind) {
+        // Step 1338, first part: *Convert to…*, the targets for this file.
+        let ext = file.rsplit_once('.').map_or("", |(_, e)| e);
+        let list: &[(&str, &str, &str)] = if word_is(ext, &["txt", "md"]) {
+            &[
+                ("CYR", "ćirilica", "Cyrillic"),
+                ("LAT", "latinica", "Latin"),
+                ("TXT", "bez Markdown-a", "without Markdown"),
+            ]
+        } else if word_is(ext, &["csv"]) {
+            &[("TSV", "tabovi", "tabs"), ("CYR", "ćirilica", "Cyrillic"), ("LAT", "latinica", "Latin")]
+        } else if word_is(ext, &["tsv"]) {
+            &[("CSV", "zarezi", "commas")]
+        } else {
+            &[]
+        };
+        if list.is_empty() {
+            println!(
+                "{} .{}; {}",
+                tr("Još nema pretvaranja za", "No conversion yet for"),
+                ext,
+                tr("DOCX, ODT i PDF dolaze sa Perom (1338).", "DOCX, ODT and PDF come with Quill (1338).")
+            );
+        } else {
+            println!("{} {}:", tr("Pretvori", "Convert"), file);
+            for (k, sr, en) in list.iter() {
+                println!("  CONVERT {} TO {:<4} {}", file, k, tr(sr, en));
+            }
+        }
+        return;
+    }
+    let (Some(file), Some(kind)) = (file, kind) else {
         println!("CONVERT <{}> TO CYR|LAT|TSV|CSV|TXT", tr("fajl", "file"));
         println!(
             "{}",

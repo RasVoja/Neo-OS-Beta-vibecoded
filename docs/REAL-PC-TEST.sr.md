@@ -605,6 +605,35 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cj. Mirno i jednostavno: kratka pomoć, Stručno, Popravi računar, čuvar memorije, pogoci, privatnost, tri izgleda, izgled iz slike, paketi (24. decembar 2026, runda 15)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Priključi FAT32 ili exFAT stik sa jednom JPEG fotografijom.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `HELP KRATKO`, pa `HELP SVE` | dvanaest naredbi za početak; pa ceo spisak |
+| 2 | `STRUCNO ON`, `PREFS`, `STRUCNO OFF`, `PREFS` | prvo napredni redovi, pa svakodnevni |
+| 3 | `POPRAVI` | provera sistema i diska; imenovani poslednji zaustavljeni program i tačka povratka |
+| 4 | `MEMGUARD` | slobodna memorija u %, i kad čuvar progovara (10 %) |
+| 5 | `PREKRSILAC`, pa `POGOCI` | poznati pogodak zaustavljen, Neo DOS radi dalje; POGOCI pokazuje jedan red |
+| 6 | `TESTER REPORT` | izveštaj na stiku ima red *Hits this session* |
+| 7 | `PRIVATNOST ON`, `GRAB`, `KAMERA`, `PRIVATNOST OFF`, `GRAB` | GRAB i KAMERA odbijeni dok je uključeno; posle OFF slikanje ekrana opet radi |
+| 8 | `LOOK BIRAJ`, pa `LOOK BIRAJ 2`, pa `LOOK BIRAJ 1` | tri izgleda; Klasičan (Workbench), pa opet Neo Silver |
+| 9 | `LOOK FOTO USB0:<slika>.jpg` | deset boja iz fotografije, izgled se menja prema njoj |
+| 10 | `BACKUP STANJE`, `BACKUP DH0:`, `BACKUP STANJE` | *još nijedna*, pa najnovija kopija sa datumom |
+| 11 | `TASTERI` | četrnaest tastera radnog stola i Neo DOS-a; `KEYS FROM amiga` i dalje stara tabela |
+| 12 | `CONVERT notes.txt`, `CONVERT list.csv` | u šta svaki fajl može da se pretvori |
+| 13 | `NADJI SVE vrsta:slika u:USB0:`, `NADJI SVE velicina>1mb` | samo fotografije sa stika; samo veliki fajlovi |
+| 14 | `MAKEDIR DH0:app`, `ECHO hi > DH0:app/a.txt`, `SVUDA PACK DH0:app DH0:app.neoapp` | tekstualna traka do 100 %, pa *Napravljen paket* |
+| 15 | `LOOK UNUTRA DH0:app.neoapp` | manifest i a.txt, označeni *izvor, čitljiv* |
+| 16 | `RENAME DH0:app/a.txt DH0:app/b.txt` | ispod: *UNDO ili Win+U vraća staro ime* |
+| 17 | `TYPE nema.txt` | greška, pa *Šta sad? STASAD kaže sledeći korak* |
+| 18 | `STARTER` do kraja | *Prvi start je trajao N s (cilj je ispod dva minuta)* |
+| 19 | `HELP KRATKO` na srpskom (`LANG sr`) | *Za početak*, naredbe sa *<fajl>* |
+| 20 | Izbroj klikove za 20 poslova iz docs/CLICKS.sr.md na radnom stolu | upiši broj u kolonu *Sto danas*; preko tri je greška |
+
+Isto kao spisak: 1) HELP KRATKO i SVE; 2) STRUCNO i PREFS; 3) POPRAVI; 4) MEMGUARD; 5) PREKRSILAC i POGOCI; 6) pogoci u TESTER REPORT; 7) PRIVATNOST ON/OFF; 8) LOOK BIRAJ; 9) LOOK FOTO; 10) BACKUP STANJE; 11) TASTERI; 12) CONVERT ciljevi; 13) NADJI SVE filteri; 14) SVUDA PACK; 15) LOOK UNUTRA; 16) napomena o poništavanju posle RENAME; 17) sledeći korak posle greške; 18) vreme STARTER-a; 19) kratka pomoć na srpskom; 20) klikovi za 20 poslova.
+
 ## 4ci. Svaki dan lakše: jedan klizač, jedan prekidač za tišinu, probanje izgleda, skorašnji rad, Pošalji u, brze radnje, slike, titlovi, osobine, Otvori (24. decembar 2026, runda 14)
 
 Uz ISO na 4 %. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Priključi FAT32 ili exFAT stik; za red 9 telefon ili karticu sa fasciklom DCIM.
