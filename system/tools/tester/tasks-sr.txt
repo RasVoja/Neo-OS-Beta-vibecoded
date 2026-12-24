@@ -1,634 +1,721 @@
 # NBPOS S-175: cela lista neprobanih zadataka, kao u Wordu
-1 | [S-174 4cd/1] Prikaz › Izaberi izgled… | tri kolone, 27 izgleda, svaki sa malom slikom; slika
-2 | [S-174 4cd/2] Izaberi Staklo, pa `GLASS SOLID ON`, pa `GLASS SOLID OFF` | naslovi uzimaju boju stola iza sebe sa svetlim sjajem; SOLID: jedna mirna boja
-3 | [S-174 4cd/3] Izaberi Retro prozor, pa `RETRO 31`, `RETRO ME`, `RETRO 95` | tirkizni sto, sivi 3D prozori; 3.1 i 95 tamnoplav naslov, ME prelaz iz tamnoplave u svetloplavu
-4 | [S-174 4cd/4] Izaberi GEM, pa `GEM DROP ON` i pređi pokazivačem preko naslova menija | zeleni sto, naslovi sa tačkicama; meniji padaju čim pokazivač dodirne naslov, bez klika; `GEM DROP OFF` vraća klik
-5 | [S-174 4cd/5] Izaberi Štamparski sto | sivi sto, beli prozori sa lenjirom u milimetrima ispod svakog naslova
-6 | [S-174 4cd/6] Izaberi Lila pad | lila nebo i pod od pločica do horizonta; slika
-7 | [S-174 4cd/7] Izaberi Turbo crno, pa `TURBO 16`, pa `TURBO 8` | 8-bit: crno sa crvenom mrežom; 16-bit: tamnoplav sto i hromirani naslovi
-8 | [S-174 4cd/8] Izaberi Noćnu mačku, pa `NIGHTCAT PURPLE` | crno i crveno-narandžasto sa teškim ivicama; pa ljubičasto
-9 | [S-174 4cd/9] Win+L kroz Meki dok, Inje, MiNT i Čisto sivo | Meki dok svetao i plav, Inje tamno staklo, MiNT sivi 3D sa plavim naslovom; naslovi Čisto sivo svetli gore sa zeleno-sivom linijom
-10 | [S-174 4cd/10] Prikaz › Centrala tema, klikni boje u dva reda, pa Sačuvaj | boje se menjaju odmah; Neo DOS piše DH0:central.theme; Natrag vraća raniji izgled; `THEME LOAD DH0:central.theme` vraća tvoj
-11 | [S-174 4cd/11] Prikaz › Vremeplov izgleda, klikni 1985 GEM, pa `DOBA 2007` | sto postaje GEM, pa Staklo; Dijana imenuje svaki
-12 | [S-174 4cd/12] `GRAMOFON SKIN cdtv`, klikni disk | Gramofon pokazuje crni plejer sa kompakt diskom; okreće se, a mala vizualizacija svira pored Svira
-13 | [S-174 4cd/13] ICE izgled i Workbench dok Gramofon svira (`GRAMOFON SKIN look`) | ICE: zelene i crvene trake na crnom; Workbench: copper trake boja
-14 | [S-174 4cd/14] `ACCESS CAPTIONS ON`, pa `CLASH` i `BASIC BEEP 200, 440` | obaveštenje sa zvukom opisanim rečima za svaki
-15 | [S-174 4ce/1] Pogledaj ispod Merača (desno) uz Neo srebro | mali prozor u kome se kreće platinasta kugla; slika
-16 | [S-174 4ce/2] `EFFECTS FULL`, pa `EFFECTS CALM`, pa `EFFECTS OFF` | kugla se kreće brzo, pa sporo, pa stoji
-17 | [S-174 4ce/3] `ANIMACIJA yugo`, `ANIMACIJA spit`, `ANIMACIJA roots`, `ANIMACIJA brass`, `ANIMACIJA ql`, pa `ANIMACIJA look` | scena za scenom (gurani Fića, ražanj, ploča, zupčanici, QL boje), pa opet scena izgleda
-18 | [S-174 4ce/4] Prikaz › Stanar (sledeći) četiri puta | Dijana na Traci postaje prase, mačka, šimpanza, pa monogram NB; logo levo na Traci prati; slika
-19 | [S-174 4ce/5] Restartuj Neo | izabrani stanar je i dalje tu
-20 | [S-174 4ce/6] `STANAR dijana`, pa izgled Korenje | Dijana sa kapom se vratila
-21 | [S-174 4ce/7] `ZVUCI`, pa `ZVUCI AUTO` | spisak šest setova; AUTO pušta zvuk početka za uključeni izgled (preko USB ili HD Audio zvuka)
-22 | [S-174 4ce/8] `ZVUCI PLAY error ql`, `ZVUCI PLAY mail roots`, `ZVUCI PLAY done brass` | tri različita zvuka: dubok QL bip, marimba, rog
-23 | [S-174 4ce/9] Uz `ZVUCI AUTO` otkucaj `xyzzy` | zvuk greške iz seta izgleda; `ZVUCI OFF` ga opet utiša
-24 | [S-174 4ce/10] `RITAM kick=X...X...X...X... TEMPO=120` | dok svira, ugao se kreće u taktu, okvir zasvetli na taktu i skaču tri male trake
-25 | [S-174 4ce/11] `BEZMREZE ON`, pa `BEZMREZE OFF` | ceo sto postaje crno na beličastom papiru, Dijana to kaže; OFF vraća izgled
-26 | [S-174 4ce/12] `PAPIR ON`, pa `PAPIR OFF` | isti izgled Papir ručno
-27 | [S-174 4ce/13] `KALENDAR UMANJI`, `KALENDAR UMANJI`, `KALENDAR UVECAJ`, pa samo `KALENDAR` | mesec, pa godina, pa opet mesec; samo KALENDAR otvara poslednji nivo
-28 | [S-174 4ce/14] Pogledaj red Procesi u Meraču na Threadripper-u | broj vati (na primer 45 W) ispred broja procesa; uporedi sa `ENERGIJA`
-29 | [S-174 4cf/1] `RECEPT SAVE`, pa `RECEPT SHOW` | Recipe: N settings in DH0:neo.recipe; SHOW ih nabraja (izgled, jezik i ostalo)
-30 | [S-174 4cf/2] `COPY DH0:neo.recipe TO USB0:`, pa na Windows-u otvori neo.recipe u Notepad-u | jedno podešavanje po redu, ime vrednost
-31 | [S-174 4cf/3] `POLICA ADD DH0:neo.recipe`, `POLICA`, `POLICA COPY TO USB0:`, `POLICA CLEAR` | polica pokazuje fajl, COPY ga stavlja na stik, CLEAR prazni policu
-32 | [S-174 4cf/4] Stavi .gpx fajl sa telefona ili sata na stik, pa `GPX USB0:<fajl>.gpx` | tačke, dužina u km, uspon u m, vreme i tempo; uporedi sa aplikacijom iz koje je
-33 | [S-174 4cf/5] `ULICE "Knez Mihailova ulica 12 i Main Street 5"` | dve adrese, svaka sa linkom za OpenStreetMap
-34 | [S-174 4cf/6] Sačuvaj RSS izvor kao fajl na stik (u pregledaču: Sačuvaj stranicu kao… na adresi izvora), pa `VESTI USB0:<fajl>.xml` | ime izvora i do 12 naslova
-35 | [S-174 4cf/7] `GOVORI Zdravo Neo` | mali robotski glas kroz zvučnike (USB ili HD Audio); uz `ACCESS CAPTIONS ON` reči se i vide
-36 | [S-174 4cf/8] `PROVERIMODUL BOOT:bin/neodos` | ELF 64-bit, x86_64, program, SHA-256, In the system's list: yes
-37 | [S-174 4cf/9] `QUILL LETTER USB0:dopis.md`, pa `QUILL EXPORT USB0:dopis.md PDF` | službeni dopis sa današnjim datumom; na Windows-u se PDF otvara spreman za štampu
-38 | [S-174 4cf/10] `QUILL MAIL USB0:dopis.md TO neko@example.org SUBJECT Proba` | USB0:dopis.eml; na Windows-u se otvara u Outlook-u ili Thunderbird-u sa tekstom
-39 | [S-174 4cf/11] Napravi malu tabelu u Excel-u ili LibreOffice-u (brojevi i SUM), sačuvaj kao .xlsx na stik, pa `TABLICA USB0:<fajl>.xlsx` | tabela sa izračunatim zbirom
-40 | [S-174 4cf/12] `TABLICA USB0:<fajl>.xlsx SAVE USB0:nova.xlsx`, otvori nova.xlsx na Windows-u | Excel ili LibreOffice je otvara sa istim brojevima i formulom
-41 | [S-174 4cf/13] `PRAVOPIS IJEKAVSKI`, pa `PRAVOPIS "mleko i reka"`, pa `PRAVOPIS OBA` | označi mleko → mlijeko i reka → rijeka; OBA opet prihvata oba
-42 | [S-174 4cf/14] `PACK USB0:arhiva.zip DH0:`, pa `DIR USB0:arhiva.zip/` i `TYPE USB0:arhiva.zip/neo.recipe` | arhiva prikazana kao fioka; fajl ispisan iz nje
-43 | [S-174 4cf/15] `CUVAR BOING`, pa `CUVAR TEST` | kockasta lopta skače preko poda sa mrežom; pomeranje miša je prekida; i `CUVAR STARS` i `CUVAR CLOCK`; slika
-44 | [S-174 4cf/16] `CUVAR 1`, pa ostavi računar minut | čuvar se sam uključi
-45 | [S-174 4cf/17] `POVERENJE ON` | obojena traka levo na svakoj naslovnoj traci (plava za Neo prozore, zelena za programe); `POVERENJE OFF`
-46 | [S-174 4cf/18] `GLYPH ON`, pa `NOTIFY Proba` | red malih tačaka uz gornju ivicu Trake zasvetli i kratko trči
-47 | [S-174 4cf/19] `KONCERT ON`, pa `RITAM kick=X...X...X...X... TEMPO=120` | dok svira, ceo ekran je svetlosna predstava; pomeranje miša je prekida
-48 | [S-174 4cf/20] `LOOK FOR hello-window ice`, pa `hello-window` i zatvori njegov prozor | sto postane ICE dok program radi, pa se vrati; `LOOK FOR hello-window OFF`
-49 | [S-174 4cf/21] `VOODOO` i `SLOGAN` | kocka od žica koja se vrti i red o prvim 3D karticama; slogan dana
-50 | [S-174 4cg/1] `BASIC 10 ZA I = 1 DO 3: STAMPAJ I: SLEDECI I` | 1, 2 i 3 u tri reda: program sa srpskim rečima radi
-51 | [S-174 4cg/2] `WRITE DH0:p.bas 10 ZA I = 1 DO 2: STAMPAJ I: SLEDECI I`, pa `BASIC SHOW DH0:p.bas EN` i `BASIC SHOW DH0:p.bas CIR` | isti program sa FOR, PRINT, NEXT, pa sa ЗА, ШТАМПАЈ, СЛЕДЕЋИ; `JEZIK KEYWORDS CIR` čini ćirilicu podrazumevanom
-52 | [S-174 4cg/3] Otkucaj `plu` i pritisni Tab; otkucaj `sa` i pritisni Tab dva puta | prvo postane `plumb `; drugo izlista SAVER, SAMPLES i ostale naredbe koje tako počinju
-53 | [S-174 4cg/4] `ADRESA PERO NEW DH0:a.md` | Pero napravi fajl, kao `QUILL NEW DH0:a.md`
-54 | [S-174 4cg/5] Stavi `ADDRESS QUILL` u skriptu (`ECHO ADDRESS QUILL > DH0:s1`) i pokreni `EXECUTE DH0:s1` | Brava: skripta hoće da upravlja portom QUILL; posle `ADDRESS ALLOW QUILL` skripta sme
-55 | [S-174 4cg/6] `MAKRO RECORD m1`, `VER`, `DATE`, `MAKRO STOP`, pa `MAKRO PLAY m1` | VER i DATE se izvrše sami
-56 | [S-174 4cg/7] `MAKRO BASIC m1`, pa `TYPE DH0:macros/m1.bas` i `BASIC DH0:macros/m1.bas` | Neo BASIC program sa redovima `DOS "ver"` koji radi isto
-57 | [S-174 4cg/8] `TTP dir`, otkucaj `DH0:`, Enter; pa opet `TTP dir` i samo Enter | izvrši se DIR DH0:; drugi put ponude se i upotrebe prošli parametri
-58 | [S-174 4cg/9] `POSALJI https://neo.rs`, `POSALJI "Knez Mihailova ulica 12"`, `POSALJI DH0:t.csv` | strana Putnika, adresa sa linkom za mapu, tabela
-59 | [S-174 4cg/10] `PLUMB ADD .txt type {}`, `PLUMB RULES` | tvoje pravilo je prvo na spisku
-60 | [S-174 4cg/11] `OMILJENI ADD Gramofon`, `OMILJENI ADD Sat`, `OMILJENI`, `OMILJENI RUN 1` | dve velike pločice; RUN 1 pokreće prvu (najviše 8)
-61 | [S-174 4cg/12] `PIKTOGRAM kafa`, `PIKTOGRAM kuća`, `PICTO LIST` | šolja kafe i kuća od velikih tačaka; 24 imena na srpskom i engleskom
-62 | [S-174 4cg/13] `POCETAK` | tri pitanja (jezik, izgled, moto dana); svaki odgovor se pamti
-63 | [S-174 4cg/14] Kopiraj .csv iz Windows-a (Excel: Sačuvaj kao CSV) na stik, pa `TABLICA USB0:<fajl>.csv`, pa sa `WHERE <kolona>=<vrednost> SORT <kolona>` | poravnata tabela; samo traženi redovi, sortirani (brojevi kao brojevi)
-64 | [S-174 4cg/15] `QUILL LETTER DH0:l.md`, `QUILL MAIL DH0:l.md TO ti@primer.rs`, pa `ODLAZNA ADD DH0:l.eml 2`, `ODLAZNA`, `ODLAZNA UNDO 1` | pismo čeka dva minuta i može da se vrati
-65 | [S-174 4cg/16] `SETENV SAVE myname Vojin`, `SETENV SAVE myplace Beograd`, pa `SABLON USE hvala DH0:h.txt TO Jovane` i `TYPE DH0:h.txt` | Beograd, <danas>, Poštovani Jovane, i tvoje ime na kraju
-66 | [S-174 4cg/17] `ZBORNO SET Izlet "Trg Republike 1, Beograd"`, `ZBORNO` | zborno mesto sa linkom za OpenStreetMap
-67 | [S-174 4cg/18] `ASSIGN W: DH0:`, `ASSIGN W: USB0: ADD`, `ASSIGN LAYERS W: README` | dva sloja; README dolazi sa DH0:
-68 | [S-174 4cg/19] Otkucaj `foo`, pa `STASAD` | šta dalje: HELP, Tab ili program iz BIN:
-69 | [S-174 4cg/20] `PERO MAP DH0:l.md "Kalemegdan, Beograd"`, `TYPE DH0:l.md` | link za mapu na kraju pisma
-70 | [S-174 4cg/21] `DISC IMAGE DH0:iso/ TO DH0:x.iso` (posle `ECHO hello > DH0:iso/a.txt`), pa `DIR DH0:x.iso/` i `TYPE DH0:x.iso/a.txt` | slika se sama montira kao CD0:; hello
-71 | [S-174 4ch/1] `FOKUS RAD`, pa dvaput `NOTIFY Test`, pa `FOKUS ISKLJUCI` | prvo obaveštenje čeka, drugo zvoni (ista poruka za 15 minuta); FOKUS ISKLJUCI pokaže šta je čekalo
-72 | [S-174 4ch/2] `FOKUS DOZVOLI Mama`, `FOKUS UCENJE`, `NOTIFY Mama zove`, `FOKUS ISKLJUCI` | poruka sa Mama prođe odmah
-73 | [S-174 4ch/3] `IGRA ON`, pogledaj prozore, pa `IGRA OFF` | efekti isključeni (bez senki i pokreta), pa vraćeni kako su bili
-74 | [S-174 4ch/4] `ZVUKPROFIL TIHO DO <vreme za 2 minuta>`, otkucaj `xyzzy`, sačekaj, otkucaj `ver` | nema zvuka greške; posle tog vremena vreme je isteklo, opet Obično
-75 | [S-174 4ch/5] `UMESTO word`, `UMESTO photoshop`, `UMESTO` | Neo program za svaki; ceo spisak od 22
-76 | [S-174 4ch/6] `RIZNICA DOSEG games`, pa `RIZNICA DOSEG` | fajlovi, mreža, kamera i mikrofon običnim rečima, uz boju poverenja
-77 | [S-174 4ch/7] `CPU FIT` | x86-64-v3 i glavno Neo izdanje na Threadripper-u
-78 | [S-174 4ch/8] Firefox, Chrome ili Edge: izvezi obeleživače u HTML na stik; `OBELEZIVACI UVEZI USB0:<fajl>.html`, pa `OBELEZIVACI` i `OBELEZIVACI NADJI <reč>` | obeleživači sa adresama; drugi uvoz ne dodaje ništa
-79 | [S-174 4ch/9] `MOUNT` Windows particiju, `OBELEZIVACI GDE`, pa `OBELEZIVACI UVEZI <disk>:Users/<ti>/AppData/Local/Google/Chrome/User Data/Default/Bookmarks` | Chrome obeleživači pravo sa Windows-a
-80 | [S-174 4ch/10] `WRITE DH0:privatno/a.txt tajna`, `TREZOR ZAKLJUCAJ DH0:privatno/ <lozinka od 8+>`, `DIR DH0:privatno/`, `TREZOR OTVORI DH0:privatno/ <lozinka>`, `TYPE DH0:privatno/a.txt` | samo a.txt.locked, prikazan ključ za oporavak; posle OTVORI tekst je opet tu
-81 | [S-174 4ch/11] Zaključaj opet, pa `TREZOR OTVORI DH0:privatno/ <ključ za oporavak>` | otvara se i ključem za oporavak
-82 | [S-174 4ch/12] `TREKER PUSTI` | kratka melodija: vodeći glas, bas i bubnjevi
-83 | [S-174 4ch/13] Kopiraj MP4 ili MKV sa Windows-a na stik, `VIDEO INFO USB0:<fajl>` | trajanje, veličina slike i kodeci (na primer avc1, mp4a ili V_VP9)
-84 | [S-174 4ch/14] `VIDEO MOTOR`, `VIDEO IZVOZ` | Intel Arc: oneVPL / VA-API; tri izvoza
-85 | [S-174 4ch/15] `WRITE DH0:t.txt Zdravo, ljubav i džem`, `PRETVORI DH0:t.txt U CIR`, `TYPE DH0:t.cir.txt` | Здраво, љубав и џем; obaveštenje Pretvoreno
-86 | [S-174 4ch/16] Stavi Kickstart ROM (iz Amiga Forever ili sa tvoje Amige) na stik, `AMIGA ROMS` | fajl, veličina i verzija Kickstart-a
-87 | [S-174 4ch/17] `PUTANJA DH0:s/startup` | DH0: › s › startup i šta je pored svakog dela
-88 | [S-174 4ch/18] `JEDANPOSAO ON`, `WIZARD language`, Q za kraj, `JEDANPOSAO OFF` | ime vodiča krupno u okviru
-89 | [S-174 4ch/19] Na radnom stolu desni klik u gornjem pojasu ekrana gde nema prozora | spusti se meni iznad pokazivača (prvi, ako iznad nema naslova)
-90 | [S-174 4ch/20] `NADJI SVE bench` | naredba, tema pomoći i podešavanja sa tom reči
-91 | [S-174 4ch/21] `INSTALL UPDATE` sa novog stika (kao ranije), restart, pogledaj prve redove, pa `TACKAPOVRATKA` | Tačka povratka: N podešavanja sačuvano pre osvežavanja; posle restarta jednom Neo je osvežen…; TACKAPOVRATKA pokaže datum. O sistemu mora da pokaže novi build
-92 | [S-174 4ci/1] `LAKSE 4`, pa `LAKSE 1` | krupniji tekst, veća površina i visok kontrast; pa opet obično
-93 | [S-174 4ci/2] `TISINA ON`, `NOTIFY Test`, pa `TISINA OFF` | bez zvukova, bez kretanja, obaveštenje čeka; OFF vraća sve i pokazuje šta je čekalo
-94 | [S-174 4ci/3] `LOOK TRY starke`, pa `LOOK BACK` | izgled Starke na trenutak, pa opet stari
-95 | [S-174 4ci/4] `LOOK TRY glass`, `LOOK KEEP`, restart | Staklo ostaje i posle restarta
-96 | [S-174 4ci/5] `TYPE S:startup-sequence`, pa `NASTAVI`, pa `NASTAVI 1` | fajl je na spisku skorašnjeg rada, NASTAVI 1 ga opet pokazuje; spisak ostaje i posle restarta
-97 | [S-174 4ci/6] `POSALJIU S:startup-sequence`, pa `POSALJIU S:startup-sequence USB` | mesta gde može; pa kopija na stiku
-98 | [S-174 4ci/7] `RADNJE DH0:.txt`, pa `RADNJE DH0:.txt 1` | radnje za tekstualne fajlove; 1 svaki pretvara u ćirilicu
-99 | [S-174 4ci/8] `OSOBINE DH0:notes.txt author=Vojin rating=5`, `UPIT author=voj` | fajl je nađen po osobini
-100 | [S-174 4ci/9] `SLIKE UVEZI` sa telefonom ili karticom, pa isto još jednom | nove slike u DH0:Photos/<godina-mesec>/, drugi put sve već uvezenih
-101 | [S-174 4ci/10] `TITLOVI USB0:film.mkv` sa `film.sr.srt` pored | fajl titlova, označen kao srpski; `TITLOVI USB0:film.sr.srt` pokazuje prve redove
-102 | [S-174 4ci/11] `OTVORI DH0:list.csv`, `OTVORISA .csv sheet`, `OTVORI DH0:list.csv`, `OTVORISA .csv DEFAULT` | prvo kao tabela, pa u Tablici, pa opet tabela
-103 | [S-174 4ci/12] otkucaj nekoliko naredbi, restart, Ctrl+R posle `dir` | istorija je preživela restart; Ctrl+R vraća poslednji red sa dir
-104 | [S-174 4ci/13] `DRIVERS MAP` | svaki uređaj: Neo (svoj), Linux domen ili još niko, sa zbirom
-105 | [S-174 4ci/14] `BRZINA ISTORIJA` posle dva-tri starta | startovi sa vremenima; spor start je imenovan
-106 | [S-174 4ci/15] kopiraj podebljanu reč sa veb strane ili iz Pera, pa `ISECCI OBICNO` | isečak je običan tekst (bez zvezdica, oznaka i zakrivljenih navodnika)
-107 | [S-174 4ci/16] `RECIPE SAVE`, promeni izgled, `RECIPE SHOW` | red izgleda je označen sa sadašnjom vrednošću; ostali isto*
-108 | [S-174 4ci/17] `NADJI SVE bech` | ništa, pa Možda si mislio: bench
-109 | [S-174 4ci/18] `DIR DH0:` uz `TZ Europe/Belgrade` | vremena fajlova su lokalna, kao na satu Trake
-110 | [S-174 4ci/19] klik na brojčanik Metra (ne na naslov) | otvara se Domar, Dijana kaže koliko je procesor zauzet
-111 | [S-174 4ci/20] `STARTER` do kraja | tri pitanja, pa Izabrano za tebe: efekti, tastatura, rezervna kopija, veličina teksta
-112 | [S-173 4ca/1] Neo meni › O sistemu | test build sa datumom i kodom ovog ISO-a, ne 2026-12-17, d182127; slika
-113 | [S-173 4ca/2] Levi Alt + Shift, pa pusti oba | raspored na Traci se menja kad pustiš tastere (ne više čim ih pritisneš)
-114 | [S-173 4ca/3] Shift + levi Alt + desni Alt, drži 2 sekunde, pa pusti | topli restart; raspored tastature ostaje isti (ranije je Shift+Alt+Alt menjao raspored)
-115 | [S-173 4ca/4] Ctrl+Alt+Del (Del iznad strelica), drži 2 sekunde, pa pusti | Neo snima stanje i restartuje se; kratak pritisak namerno ne radi ništa (korak 697); ako ne: `BOOTLOG keys`, slika
-116 | [S-173 4ca/5] Pogledaj Merač, red DISK | zauzeto / ukupno za Neo particiju: ukupno je veličina particije (oko 230 GB na tvom disku), ne više 458.8/685.1
-117 | [S-173 4ca/6] Klik na X na Neo DOS-u | Neo DOS ide na Traku i Dijana kaže zašto ostaje uključen (on je ljuska sistema); klik na njegovo dugme na Traci ga vraća
-118 | [S-173 4ca/7] Izgled Ја волим Србију, pa Neo Silver; i jezik ENG | Dijanina rečenica …на ћирилици, бре. je cela u balončiću; balončić je širok koliko tekst, a duže rečenice idu u dva reda
-119 | [S-173 4ca/8] Dva brza klika na dugme Neo DOS-a na Traci dole (ne u prozor) | prozor dođe napred i raširi se preko radne površine; opet dva klika ga vraćaju
-120 | [S-173 4ca/9] Gore Prikaz › Jezik | jezik se menja (stavka je u meniju Prikaz, ranije zvanom Izgled)
-121 | [S-173 4ca/10] Povuci Neo DOS za naslovnu traku do leve ivice ekrana i pusti | prozor zauzme levu polovinu; ako opet pokrije ceo ekran i ode izvan njega, Win+Shift+P (slika na stik) i `BOOTLOG`
-122 | [S-173 4ca/11] Pogledaj traku menija gore desno | dugme za jezik (S·E, ENG, SRP, СРП) je sada tamo, odvojeno od rasporeda tastature (US/SR/СР) dole na Traci; klik menja jezik kao ranije
-123 | [S-173 4ca/12] Neo meni › Domar | nema više reda idle; dole piše Procesor zauzet: N % (u mirovanju blizu 0 %)
-124 | [S-173 4cc/1] Prikaz › Izaberi izgled… | dve kolone izgleda (17), svaki sa malom živom slikom stola i prozora u svojim bojama; slika
-125 | [S-173 4cc/2] Izaberi Spectrum (ili `SETENV SAVE look spectrum`) | cijan okvir oko stola, naslovi prozora sa četiri obojene pruge; Dijana kaže Probaj CLASH
-126 | [S-173 4cc/3] `CLASH` | nekoliko sekundi okvir pokazuje pruge učitavanja sa kasete i boje stola se sudaraju u kvadratima, pa se smiri
-127 | [S-173 4cc/4] Win+L više puta | posle Kontrasta idu Ambient, AmigaOS 4, Workbench (tkani sto), AROS, Zlatni ormar, GEOS (sto sa tačkicama, naslovi sa linijama), Spectrum, SymbOS, Sivi Office 2000, pa nazad Neo Silver; Dijana imenuje svaki
-128 | [S-173 4cc/5] ICE izgled, pa `ICE STIPPLE ON` | sto dobija QL šaru tačkica; pokazivač je zelen sa tamnom ivicom; `ICE STIPPLE OFF` skida tačkice
-129 | [S-173 4cc/6] `POINTER THEME OFF`, pa `POINTER THEME ON` | OFF: bela strelica u svakom izgledu; ON: pokazivač opet u bojama izgleda (zlatan u Zlatnom ormaru, narandžast u Workbench-u)
-130 | [S-173 4cc/7] Prikaz › Uređivač pokazivača | mreža 12 x 19 polja i pokazivač u 1x, 2x, 3x; klik menja polje: prazno, ivica, telo; Sačuvaj i novi pokazivač se kreće po stolu; slika
-131 | [S-173 4cc/8] Restartuj Neo, pa `POINTER SHOW`, pa `POINTER RESET` | tvoj pokazivač je tu posle starta; SHOW ispisuje mrežu i red POINTER SAVE; RESET vraća nacrtanu strelicu
-132 | [S-173 4cc/9] `ACCESS SCALE 150`, pa `ACCESS SCALE 300`, pa `ACCESS SCALE 100` | na 150 sve (prozori, tekst, Traka, Dijana) je za pola veće; 300 se svodi na koliko ekran dozvoljava (180 % na 1920 x 1080) i Dijana to kaže; 100 nazad na normalno
-133 | [S-173 4cc/10] `ACCESS READER ON`, pomeri pokazivač preko Trake, prozora, sata, Dijane | red na dnu kaže šta je ispod pokazivača (Traka: Neo DOS, Sat, ...); `ACCESS READER OFF` ga sklanja
-134 | [S-173 4cc/11] `ACCESS TEXT 2`, pa `ACCESS TEXT 1` | slova u Neo DOS-u duplo veća (manje kolona), pa opet normalna
-135 | [S-173 4cc/12] `ACCESS LARGE ON`, pa `ACCESS LARGE OFF` | ON: razmera, tekst i pokazivač krupni odjednom; OFF: vraćaju se ranija podešavanja
-136 | [S-173 4cc/13] `BACKUP DH0:` (sa stikom: `BACKUP DH0: TO USB0:`) | dok piše, mali auto prolazi dnom ekrana; sa Prikaz › Efekti › Isključeno i dalje se vidi, ali mirno
-137 | [S-173 4cc/14] Pomoć › Pomoć za ceo sistem, otvori temu, klikni Nije pomoglo · Did not help | Dijana se zahvaljuje; `HELP FEEDBACK` pokazuje tu temu sa datumom; `HELP REVIEW` ispisuje spisak pregleda
-138 | [S-173 4cc/15] `PERO NEW usb0:probni.md`, pa `PERO VIEW usb0:probni.md` | novi Markdown fajl sa naslovom, podebljanim tekstom i listom; VIEW ga pokazuje uređenog, bez oznaka
-139 | [S-173 4cc/16] `PERO EXPORT usb0:probni.md PDF`, `… EPUB`, `… HTML` | tri fajla na stiku; na Windows-u PDF se otvara u pregledaču (A4, broj strane), HTML u pregledaču, EPUB u bilo kom programu za e-knjige (i na telefonu); slika
-140 | [S-173 4cc/17] `PERO MODE usb0:probni.md HTML` | novi probni.html pored njega; .md ostaje
-141 | [S-172 4bz/1] `USB`, pa `SOUND` | Red USB sound (USB Audio Class, played by Neo: step 689) za zvučni uređaj; `SOUND` imenuje USB kartu sa UAC 1 ili 2, kanalima, bitovima i frekvencijom; slika oba
-142 | [S-172 4bz/2] `SOUND TEST`, `SOUND TEST LEFT`, `FRULA` | Čuješ zvonce, pa samo levu stranu, pa frulu, sa USB zvuka; ako ne: `SOUND WHY` i `BOOTLOG usb` (slika)
-143 | [S-172 4bz/3] `TALAS OPEN samples:rege-ritam-75.wav`, pa `TALAS PLAY` | Ritam svira preko USB zvuka
-144 | [S-172 4bz/4] `TESTER KRENI`: P, F sa komentarom, S, pa Q | Zadatak po zadatak, komentar ostaje; na kraju Written to USB0:tester-results.txt i .md; otvori TXT na Windows-u: red po zadatku sa tvojom beleškom i zbirom
-145 | [S-172 4bz/5] `TESTER PASS 3 radi`, `TESTER NOTE 4 nisam stigao`, `TESTER EXPORT` | Note for 4: ...; fajlovi na stiku osveženi
-146 | [S-172 4bz/6] Pritisni Win+Shift+P na stolu | Dijana kaže gde je slika: USB0:t/grab-NNN.bmp; na Windows-u se BMP otvara i pokazuje sto
-147 | [S-172 4bz/7] Win+Shift+R, sačekaj 10 s, pa opet Win+Shift+R | Snimanje počinje, pa staje; kadrovi su na stiku
-148 | [S-172 4bz/8] `GRAB TO DH0`, Win+Shift+P, `GRAB TO AUTO` | Dok je podešeno, slika ide u DH0:t/; AUTO opet prvo bira USB0:
-149 | [S-172 4bz/9] Restartuj Neo | Na startu Dijanina dobrodošlica dve sekunde (Dobar dan! Dijana te čeka. po satu); prvi prozor kaže Zdravo! Ja sam Dijana... sa tasterima, nema više reči o jezgru
-150 | [S-172 4bz/10] Neo meni › Odjavi se… (ili `ODJAVA`) | Odjavljuješ se. Vidimo se! sa Dijanom, pa ekran za zaključavanje; Enter (ili tvoj PIN) otvara i Dijana opet pozdravlja
-151 | [S-172 4bz/11] `GOODBYE OFF`, restart, pa `GOODBYE ON` | Dok je isključeno nema dobrodošlice; vraća se kad je uključeno
-152 | [S-172 4bz/12] `KALENDAR`, `KALENDAR GODINA`, `PRAZNICI 2027` | Ovaj mesec, danas u zagradama, praznici sa zvezdicom, radni dani; godina sa radnim danima po mesecu; pravoslavni Vaskrs 2027. 2. maja, Praznik rada pomeren na 4. maj
-153 | [S-172 4bz/13] `ENERGIJA`, pa `ENERGIJA CENA 9,5` i `ENERGIJA 5` | Na Threadripper-u: The processor draws now: NN.N W (AMD RAPL...) (SR: Procesor sada troši) i cena meseca po tvojoj ceni; slika
-154 | [S-172 4bz/14] `BEZMREZE ON`, `NTP`, `NOTIFY zdravo`, `BEZMREZE OFF` | NTP čeka (Dan bez mreže: mreža odmara), NOTIFY ćuti; posle OFF oba rade
-155 | [S-172 4bz/15] Napiši tekst sa neznam i predpostavka (WRITE ili fajl na stiku), `PRAVOPIS <fajl>`, pa `PRAVOPIS <fajl> ISPRAVI` | Obe greške nađene sa ispravnim oblikom; fajl ispravljen, stari kao .old
-156 | [S-172 4bz/16] CSV iz Excel-a sa `;` i ćelijom `=SUM(B2:B4)` na stiku, `TABLICA usb0:<fajl>.csv` | Tabela sa zbirom do pare; `TABLICA ... SAVE usb0:out.csv` se otvara u Excel-u sa vrednostima
-157 | [S-172 4bz/17] `BASIC DIM A(3) : A(2) = 5 : MAT PRINT A`, `BASIC BEEP 300, 440` | 0 0 5 0; kratak pisak sa USB zvuka
-158 | [S-172 4bz/18] Neo BASIC program na stiku sa `DEFine PROCedure`, `REPeat ... EXIT`, `OPEN_NEW #1` i `PRINT #1`; pa `BASIC RENUM usb0:<fajl> 100 10` | Radi i piše svoj fajl; RENUM ga prenumeriše i menja GOTO brojeve
-159 | [S-172 4bz/19] `DIR DH0: > usb0:dir.txt`, `DIR DH0: \ | GREP s`, `ISECCI` / Spisak u fajlu, filtrirani redovi, poslednji isečci
-160 | [S-172 4bz/20] `DISC MOUNT <.iso na stiku>`, `DIR CD0:`, `EJECT` | Slika diska kao CD0:, njeni fajlovi, pa izbačena
-161 | [S-172 4bz/21] Meni za start instaliranog diska | Novi red Neo, profil Minimum (kad start ne uspe)
-162 | [S-172 4bz/22] `STARTUP` | Svaka start skripta sa ran, N ms (SR pokrenuta, N ms)
-163 | [S-171 4by/1] `PROFILE` | Red Page protection: NX on, global kernel pages on, SMEP on, UMIP on, SMAP not yet; 1 GiB pages: N in use; na Threadripper-u sve četiri on i oko 60 stranica od 1 GiB; slika
-164 | [S-171 4by/2] Koristi sto nekoliko minuta (prozori, Neo DOS, Gramofon) | Ništa što je radilo ne staje i ne zamrzava se; ako se desi, pokreni jednom sa `neo.noprotect` (meni za pokretanje, `e`) i javi šta se promenilo
-165 | [S-171 4by/3] `NIVO` (EN `LEVEL`) | Red po delu (Procesor, Memorija, Disk, Grafika, Ekran) sa Minimum, Optimalno ili Maksimum; na Threadripper-u: Procesor Maksimum, Memorija Maksimum, Disk Optimalno, Grafika Minimum (još nema GPU drajvera), Ekran Optimalno; slika
-166 | [S-171 4by/4] `LEVEL SET gfx opt`, `LEVEL`, pa `LEVEL SET all auto` | Grafika pokazuje Optimalno (postavljeno), pa se vraća
-167 | [S-171 4by/5] `LEVEL CHECK`, restart, pa opet `LEVEL CHECK` | Prvo Hardver je zapamćen, pa Hardver je isti kao prošli put
-168 | [S-171 4by/6] Meni za pokretanje (sa fleša): Neo Boing Platinum OS Lite: Minimum profile (effects off, this once) | Neo DOS kaže Minimalni profil za ovaj start; nema efekata; sledeći običan start ih vraća
-169 | [S-171 4by/7] Ekran za pokretanje, nekoliko startova | Povremeno red Neo Zen-a (Neo Zen 3: ti si glavni.) ili Retro, ali spreman za budućnost.; `ZEN` daje svih deset redova
-170 | [S-171 4by/8] Neo meni › O sistemu | Ispod verzije: Retro, ali spreman za budućnost
-171 | [S-171 4by/9] `TASKS GROUPS` (ili `ZADACI GRUPE`) | Sistem, Tvoji programi i U pozadini sa zadacima i vremenom procesora
-172 | [S-171 4by/10] `STARTUP ADD echo zdravo`, `STARTUP LIST`, `STARTUP OFF 1`, restart, `STARTUP ON 1` | Red je na spisku; isključen se ne pokreće na startu; uključen opet radi
-173 | [S-171 4by/11] `CLEAN` (ili `CISTI`), pa `CLEAN DO` | Prvo spisak sa veličinama, ništa obrisano; pa Obrisano: N fajlova
-174 | [S-171 4by/12] `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA ver`, `ROBI`, `PLAN`, `MEGABIT`, `SPUTNIK` | Svako se odigra u Neo DOS-u; SAMOUPRAVA usvaja i pokreće `VER`
-175 | [S-171 4by/13] `BASIC PRINT INSTR("Đurđevdan","đ"); VAL("41")+1` i program sa `ON ERROR GOTO` (docs/NEO-BASIC) | 442; greška je uhvaćena, `ERR`, `ERL`, `ERR$` i `RESUME NEXT` rade
-176 | [S-171 4by/14] Traka menija: Nivo računara, Šta se pokreće na startu, Domar › Čišćenje, Grupe zadataka, Neo Zen; `PREFS FIND nivo` | Svaka radi; Podešavanja imaju red za nivo
-177 | [S-170 4bs/1] `RUN crash` | Prozor Kosača sa pet dugmadi; Prijavi kuca `BUGREPORT Guru Meditation #... crash` i prijava je u RAM:bug-report.txt
-178 | [S-170 4bs/2] Otvori prvi meni trake menija (onaj dugački) | Prikazan je u kolonama i svaka stavka može da se klikne, i poslednje (ranije su izlazile ispod ekrana)
-179 | [S-170 4bs/3] `PACK RAM:t.zip BOOT:s/`, `ZIP LIST RAM:t.zip` | Fajl spakovan sa deflate (manji nego ranije); na Windows-u se ZIP otvara
-180 | [S-170 4bt/1] Priključi USB veb kameru, pa `KAMERA` (EN `CAMERA`) | Njen red webcam (USB Video Class ...), Slika stiže sa UVC drajverom, Kamera je isključena za sve programe.
-181 | [S-170 4bt/2] `KAMERA DOZVOLI snaps`, `KAMERA`, `KAMERA ZABRANI snaps` | Kameru smeju da koriste: snaps, pa snaps više ne sme da koristi kameru.; spisak ostaje i posle restarta
-182 | [S-170 4bt/3] `ZNANJE BOOT:tools/neo-znanje.zim` (EN `KNOW`) | ZIM 6.1, N unosa, Glavna strana: Neo: programi i priručnik
-183 | [S-170 4bt/4] `ZNANJE BOOT:tools/neo-znanje.zim FIND kalk`, pa `... READ Renewal` | Nađen Kalkulator; strana Renewal kao tekst
-184 | [S-170 4bt/5] (po želji) Kiwix ZIM sa download.kiwix.org na stiku: `ZNANJE USB0:<ime>.zim` i `FIND` | Njegova veličina i nađeni naslovi; `READ` kaže compressed with zstd (the decoder comes next)
-185 | [S-170 4bt/6] `RIZNICA` (EN `TREASURY`), `RIZNICA DODAJ office`, `RIZNICA`, `RIZNICA UKLONI office` | Polica sa [Instalirano] i [Dodaj]; Kancelarija prelazi između njih; Osnovno ne može da se ukloni
-186 | [S-170 4bt/7] Traka menija › Prikaz › Kamera i dozvole, Biblioteka znanja; `PREFS privatnost`, `PREFS uredjaji` | Svaka se pokreće; Podešavanja pokazuju Kamera: ko sme da je koristi i Stanje štampača
-187 | [S-170 4bu/1] `PROFILE` (ili Traka menija › Prikaz › Profil procesora) | CPU family 0x17, model 0x31 ...: AMD Zen 2 (Ryzen 3000/4000, Threadripper 3000, EPYC Rome) i x86-64 level: v3; tuned: v3 build; 4-core CCX ...; slika
-188 | [S-170 4bu/2] `GFX CARD` (ili Prikaz › Profil grafičke kartice) | Kartica: 8086:e20b Intel Arc B580, Porodica: Intel Xe2 (Battlemage), najbolji mod, 10 bita, HDR, AV1, Resizable BAR: koristi se kad je uključen u BIOS-u; slika
-189 | [S-170 4bu/3] `GFX EDID`, pa `GFX` | Sa HDR monitorom red HDR: PQ (HDR10) ..., up to N nits, BT.2020 colours; bez njega nema HDR reda
-190 | [S-170 4bu/4] `BOOTLOG HDR` | Self-test: HDR from the EDID ok (PQ true, HLG true, 603 nits, BT.2020 true)
-191 | [S-170 4bv/1] `STAMPAJ TEST U RAM:t.pxl XL` | PRINT: 1 strana probne strane ... upisano u RAM:t.pxl (N bajtova PCL XL)
-192 | [S-170 4bv/2] `STAMPAJ TEST U RAM:t.pwg IPP` | ... (N bajtova IPP i PWG rastera); to je format za HP LaserJet MFP M139-M142
-193 | [S-170 4bv/3] Priključi M139-M142 (ili drugi štampač) preko USB-a, pa `PRINTERS` i `USB` | Štampač sa svojim Device ID-jem; `USB` kaže printer, IPP over USB (driverless) za M139-M142; slika
-194 | [S-170 4bv/4] `WRITE RAM:s.txt CODE=41000`, pa `PRINTSTATUS RAM:s.txt` | Štampač (PJL): stao, treba ti pažnja i Nema papira: dodaj papir u ladicu.
-195 | [S-170 4bv/5] `SKENIRAJ POSAO U RAM:j.xml BOJA PDF`, pa `TYPE RAM:j.xml` | posao za eSCL skener (300 dpi, u boji, PDF) upisan u RAM:j.xml; XML koji Neo šalje skeneru
-196 | [S-170 4bv/6] Traka menija › Prikaz › Štampači › Probna strana (PCL XL), (IPP), Stanje | Neo DOS pokreće svaku
-197 | [S-170 4bv/7] (po želji, na Windows-u) kopiraj `t.pxl` na stik i pošalji ga PCL 6 LaserJet-u (`copy /b t.pxl \\localhost\<deljeni štampač>`) | Srpska probna strana sa č, ć, đ i ćirilicom; slika
-198 | [S-170 4bw/1] `PART`, pa `SPAS GPT PROVERI nvme` (EN `RESCUE GPT CHECK nvme`) | GPT on NVME: ... sectors, First copy (start of the disk): good, Backup copy (end of the disk): good, Both copies are good and the same.; slika
-199 | [S-170 4bw/2] `MOUNT`, pa `SPAS GPT SACUVAJ nvme USB0:gpt-nvme.neogpt` | The partition table of NVME (N partitions, disk ...) is saved in USB0:gpt-nvme.neogpt; na Windows-u fajl ima oko 17 KB
-200 | [S-170 4bw/3] `SPAS GPT POPRAVI nvme` (bez potvrde) | Dva reda !! Ovo piše tabelu particija diska... i ništa se ne piše
-201 | [S-170 4bw/4] Traka menija › Alati › Spas tabele particija (SPAS) | Neo DOS pokreće `RESCUE GPT CHECK nvme`
-202 | [S-170 4bw/5] (samo rezervni disk) `SPAS GPT VRATI <disk> USB0:gpt-<disk>.neogpt DA <disk>` | The partition table of ... is back as saved; sa fajlom drugog diska: ... wrong disk
-203 | [S-170 4bx/1] `MOUNT`, pa `FONTOVI USB0:arial.ttf` (EN `FONTS`) | Arial Regular, ..., N znakova, ... KB i Ima sva srpska slova, latinicu i ćirilicu. (ili slova koja nedostaju)
-204 | [S-170 4bx/2] `SOUND MAP` | Mapa zvuka (Podešavanja › Zvuk › Mapa):, red po programu sa žicom do karte 1 i njenim imenom
-205 | [S-170 4bx/3] `SOUND MAP ritam 2`, `SOUND MAP SAVE pesma`, `SOUND MAP ritam 1`, `SOUND MAP LOAD pesma` | Ritam 8 prelazi na kartu 2 i vraća se sa sačuvanim projektom (treba dve karte, na primer na ploči i USB)
-206 | [S-170 4bx/4] `WIFI` | Wi-Fi adapteri: sa imenom kartice ako ploča ima Wi-Fi (... nađen; drajver dolazi u koraku 625), inače Nema Wi-Fi adaptera; Režim aviona: isključen; slika
-207 | [S-170 4bx/5] `WIFI AVION ON`, restart, `WIFI`, pa `WIFI AVION OFF` | Režim aviona: uključen ostaje posle restarta
-208 | [S-170 4bx/6] Kopiraj JPEG sliku dokumenta (na primer slika lične karte sa telefona, lice i poleđina) na fleš, pa `COPY PRT: USB0:lice.jpg USB0:poledjina.jpg IDCARD` | COPY: lična karta, lice i poleđina na jednoj strani (A4, 1 kop.) upisano u RAM:copy.pcl (N bajtova PCL).
-209 | [S-170 4bx/7] `COPY PRT: USB0:lice.jpg TWOUP` i `COPY PRT: USB0:lice.jpg DARKER COPIES 2 TO RAM:c.pcl` | IDCARD i TWOUP traže dva skena; drugi se upisuje sa tamnije, ... 2 kop.
-210 | [S-170 4bx/8] Prikaz › Efekti › Puno, otvori dva prozora | Zaobljeni prozori sada imaju meku svetlu ivicu unutra gore i levo i tamnu desno i dole; slika
-211 | [S-170 4bx/9] Meni na traci sa Fontovi (FONTS), Mreža › Wi-Fi (WIFI), Gramofon › Mapa zvuka; `PREFS` | Neo DOS pokreće svaku; Podešavanja imaju Fontovi, Wi-Fi i režim aviona, Mapa zvuka
-212 | [S-169 4bl/1] Raspakuj `neo-testbox.zip`, dupli klik na `neo-testbox.bat` | QEMU prozor, Neo meni za start, pa radni sto
-213 | [S-169 4bl/2] U prozoru: `SETENV SAVE look srbija`, zatvori QEMU, pokreni ponovo | Izgled Srbija ostaje (fajl-disk od 2 GB čuva DH0:)
-214 | [S-169 4bl/3] Otvori `guide/html-sr/PROGRAMS.sr.html` (ili `PROGRAMS.html`) | Uputstvo za radni sto i osnovne programe, iste strane kao F1
-215 | [S-169 4bm/1] `PREFS CVORISTA` (EN `PREFS HUBS`) | Osam čvorišta: Izgled, Zvuk, Mreža, Jezik i tastatura, Ekran i napajanje, Uređaji, Korisnik i profili, Privatnost i bezbednost
-216 | [S-169 4bm/2] `PREFS izgled`, `PREFS look` | Laki izbori čvorišta Izgled, i Još… PREFS look JOS
-217 | [S-169 4bm/3] `PREFS izgled JOS` | Napredni se otvore u istom spisku
-218 | [S-169 4bm/4] `PREFS look/goodbye`, `PREFS privacy/pin` | Samo to podešavanje (direktan link)
-219 | [S-169 4bm/5] Pogledaj prozor u izgledu Silver, pa `SETENV look ice` | Silver: meka senka koja bledi; ICE: tvrda, četvrtasta senka; fotografija oba
-220 | [S-169 4bn/1] `BACKUP USB0:` (fleš), pa promeni jedan svoj fajl na DH0: | Fajl rezervne kopije
-221 | [S-169 4bn/2] `RESTORE USB0: SAMO <taj fajl>` | Samo: ..., jedan red menja se, i komanda sa `ONLY` i datumom za kucanje
-222 | [S-169 4bn/3] Otkucaj tu komandu sa datumom | Vraća se samo taj fajl; povratna karta je zapisana
-223 | [S-169 4bn/4] `RESTORE USB0: PROGRAM talas` | Samo podešavanja Talasa (`envarc/talas...`)
-224 | [S-169 4bn/5] `KOMANDE` | Tabela: latinica, ćirilica, engleski (KOPIRAJ КОПИРАЈ COPY)
-225 | [S-169 4bn/6] `KOPIRAJ BOOT:README U RAM:r.txt`, `ПРИКАЖИ RAM:r.txt`, `OBRIŠI RAM:r.txt SILOM` | Kopirano, prikazano, obrisano, kao COPY, TYPE, DELETE
-226 | [S-169 4bn/7] `PRIJAVI Meni se zamrzne posle F1` (EN `BUGREPORT`), `TYPE RAM:bug-report.txt` | Izveštaj o grešci je u RAM:bug-report.txt i DH0:bug-report.txt; u fajlu su verzija, procesor, poslednji zaustavljeni program i kraj BOOTLOG-a, nijedan tvoj fajl
-227 | [S-169 4bn/8] Pomoć › Prijavi grešku… | Neo DOS pokreće `BUGREPORT`
-228 | [S-169 4bo/1] Štampač uključen, USB uključen, pa pokreni Neo; `BOOTLOG printer` | USB port N: printer, Device ID: MFG:HP;MDL:...;CMD:...; fotografija reda
-229 | [S-169 4bo/2] `STAMPACI` (EN `PRINTERS`) | Tvoj štampač, dvosmerni ili IPP preko USB-a, jezici, U tabeli LaserJet-a: MFP M14x, Prima: bez drajvera ...; fotografija
-230 | [S-169 4bo/3] `PRINTERS ID MFG:HP;MDL:LaserJet Pro M404dn;CMD:PCL,PJL,PCLXL;` | Prima: PCL 5e i PCL 6 sa PJL: Neo štampa sam
-231 | [S-169 4bo/4] `STAMPAJ PROBA U DH0:probna.pcl` (EN `PRINT TEST TO`), `PRINT TEST TO DH0:test.pcl EN` | 1 strana probne strane ... upisano
-232 | [S-169 4bo/5] Kopiraj `probna.pcl` na Windows; ako imaš bilo koji PCL LaserJet (škola, kancelarija), pošalji ga direktno (`copy /b probna.pcl \\racunar\stampac`) | Jedna strana: oba pisma, Ђурђевдан, Šećer, Džep, skala sive, okvir na ivici strane
-233 | [S-169 4bo/6] Neo meni › Štampači, Štampači › Probna strana (PCL) | Neo DOS ih pokreće
-234 | [S-169 4bp/1] Otvori Kalkulator, pritisni F1 | Neo DOS dolazi napred sa kratkom pomoći za Kalkulator
-235 | [S-169 4bp/2] `HELP PROGRAMS`, pa Pomoć › Ovaj program (F1) | Spisak strana pomoći po programu; pomoć prozora u prvom planu
-236 | [S-169 4bp/3] `JPEG TEST` | prosečna razlika od libjpeg-a ... (OK), Sličica: 64 x 48 (OK), Pola fajla: odbijeno (OK)
-237 | [S-169 4bp/4] `MOUNT`, `JPEG USB0:<foto>.jpg` | Veličina, 4:2:0, osnovni, Cela slika se čita, dekodirana za N ms; progresivna fotografija kaže progresivni JPEG (dolazi kasnije)
-238 | [S-169 4bp/5] `JPEG USB0:<foto>.jpg U DH0:foto.qoi`, pa `THUMB DH0:foto.qoi` i `THUMB USB0:<foto>.jpg` | Upisano kao QOI, pa dve sličice
-239 | [S-169 4bp/6] `DRAWER USB0:` | Fotografije manje od 2 MB se vide kao male slike (veće za sada kao ikone)
-240 | [S-169 4bp/7] Pritisni Win+D bilo gde, otkucaj Kupi hleb, Enter | Neo DOS sa otkucanim `note `; Beleška 1 je u Prijemnom
-241 | [S-169 4bp/8] `ZABELEZI Позови Ђорђа`, `NOTE TASK 1`, `NOTE DONE 1`, `NOTE FIND djordja`, `NOTE LIST` | Ćirilična beleška nađena sa djordja; [x] Kupi hleb
-242 | [S-169 4bp/9] Neo meni › DreamCatcher › Beleške (Win+D) | Neo DOS pokreće `NOTE LIST`
-243 | [S-169 4bq/1] Pritisni Win+Shift+L | Zaključan ekran: sat, Dijana spava, Pritisni Enter; Enter ga otvara (PIN još nije zadat)
-244 | [S-169 4bq/2] `ZAKLJUCAJ PIN 2468` (EN `LOCK`), pa Win+Shift+L | Tačka za svaku otkucanu cifru; pogrešan PIN kaže koliko pokušaja; 2468 i Enter otvara
-245 | [S-169 4bq/3] Pet pogrešnih PIN-ova | Sačekaj 30 s; tasteri do tada ništa ne rade
-246 | [S-169 4bq/4] `LOCK STATE`, `LOCK PIN OFF` | Ekran: otvoren; PIN: zadat, pa PIN-a više nema
-247 | [S-169 4bq/5] U prozoru Neo DOS-a klikni red, pa drugi red | Redovi su označeni; Ctrl+V ih kuca u komandnu liniju
-248 | [S-169 4bq/6] `OSTAVA Zdravo, ljubav i Džem`, `OSTAVA CYRILLIC`, `OSTAVA LATIN` (EN `CLIP`) | Здраво, љубав и Џем, pa opet latinica
-249 | [S-169 4bq/7] `DIR BOOT:`, pa `CLIP LAST`, `CLIP SAVE RAM:dir.txt`, `TYPE RAM:dir.txt` | Ceo spisak u fajlu
-250 | [S-169 4bq/8] `BOOTLOG TLSF` | Self-test: TLSF real-time allocator ok (512 blocks x 8 rounds ...) sa najgorim vremenima; fotografija
-251 | [S-169 4br/1] `MOUNT`, pa `OBNOVA` (EN `RENEWAL`) | Obnova, Instalirano na nvme: ..., Sada radi: ..., Fajl: USB0:neo-update..., Nova verzija, Šta je novo (nekoliko redova), pa red po fajlu: isto ili menja se sa veličinom
-252 | [S-169 4br/2] Neo meni › Obnova (šta donosi osvežavanje) | Neo DOS pokreće `RENEWAL`
-253 | [S-169 4br/3] `OBNOVA DO` (ili Neo meni › Obnova › Osveži) | Fajlovi osveženi; sa delta fajlom ... napravljen od instaliranog: preneto N KiB umesto M KiB; Ranija verzija je sačuvana pored (prev-)*
-254 | [S-169 4br/4] Restart sa diska | Novi build u `VER`; tvoji fajlovi i podešavanja su tu
-255 | [S-169 4br/5] Ponovo `OBNOVA` | Ranija verzija za povratak, i Instalirani Neo je već ova verzija
-256 | [S-169 4br/6] `OBNOVA BACK` (ili `INSTALL BACK nvme`, Neo meni › Obnova › Vrati raniju verziju) | Vraćam na: ..., Pročitano nazad: SHA-256 svakog fajla se slaže, Neo na nvme je vraćen na raniju verziju
-257 | [S-169 4br/7] Restart sa diska | Raniji build u `VER`; ponovo `OBNOVA BACK` ide napred
-258 | [S-168 4be/1] `RITAM TEMPO=90 BARS=4`, `TALAS REGION strofa 0 3s`, `TALAS REGION refren 3s 6s`, `TALAS MARK drop 4500`, `TALAS MARKS` | Tri reda: strofa, drop, refren sa vremenima
-259 | [S-168 4be/2] `TALAS PLAY refren` | Svira samo refren
-260 | [S-168 4be/3] `TALAS TRY ECHO 300 60 AT strofa` | Pregled, ništa nije promenjeno, strofa sa ehom, vrh posle efekta
-261 | [S-168 4be/4] `TALAS BYPASS`, pa `TALAS APPLY` | Isti deo bez eha; pa Primenjujem na ceo zvuk
-262 | [S-168 4be/5] `TALAS SAVE DH0:pesma.wav`, `TALAS OPEN DH0:pesma.wav`, `TALAS MARKS` | 3 markera i regiona, isti spisak
-263 | [S-168 4be/6] `TALAS SPLIT DH0:delovi/`, `DIR DH0:delovi/` | strofa.wav i refren.wav
-264 | [S-168 4be/7] `SAMPLES MAKE`, `TALAS BATCH DH0:samples/*.wav NORMALIZE` | Traka `[####....] n/12` za svaki fajl, pa 12 gotovo
-265 | [S-168 4be/8] Kopiraj `DH0:pesma.wav` na stik i otvori ga u Audacity-ju na Windows-u | Markeri i regioni su tu kao oznake
-266 | [S-168 4be/9] Prikaz › Gramofon › Markeri i regioni (Talas) | Neo DOS pokreće `TALAS MARKS`
-267 | [S-168 4bf/1] `SAMPLES MAKE`, `DISC IMAGE DH0:samples/ TO DH0:semplovi.iso LABEL=Semplovi` | Image made ... 13 files (na srpskom Napravljena slika), red sa SHA-256
-268 | [S-168 4bf/2] `DISC INFO DH0:semplovi.iso`, `DISC LIST DH0:semplovi.iso` | ISO 9660 (2048), ime SEMPLOVI, Joliet, Disk sa podacima; 13 fajlova sa pravim imenima
-269 | [S-168 4bf/3] `COPY DH0:semplovi.iso USB0:`, otvori ga na Windows-u (dupli klik) | Windows ga montira i pokaže 13 WAV fajlova
-270 | [S-168 4bf/4] Stavi na stik bilo koji ISO sa Windows-a (Linux ISO, sam Neo ISO), `DISC INFO USB0:<fajl>.iso` | Njegov oblik, ime i veličina
-271 | [S-168 4bf/5] `DISC CHECK USB0:<fajl>.iso <njegov SHA-256 sa sajta>` | Zbir se SLAŽE (velike slike pokazuju korake od 10 %)
-272 | [S-168 4bf/6] Ako imaš svoj DVD-Video ISO (kamera, kućni video): `DISC INFO USB0:<dvd>.iso` | DVD-Video: N naslova, najviše poglavlja: M
-273 | [S-168 4bf/7] Mali BIN/CUE (ispod 4 MB): `DISC CONVERT USB0:<x>.cue TO DH0:x.iso` | Pretvoreno ... sektora od 2048 bajtova
-274 | [S-168 4bf/8] `DISC BURN`, `DISC PLAY` | Pošteni odgovori: šta narezivanje i puštanje čekaju, bez ključeva
-275 | [S-168 4bf/9] `PUTNIK` i `PUTNIK BALL`; Pomoć › O Putniku (Voyager) | Platinasta kugla od slova, U spomen na Olivera Wagnera. Hvala Davidu Gerberu.
-276 | [S-168 4bf/10] Neo › Slike diskova (DISC) | Neo DOS pokreće `DISC`
-277 | [S-168 4bg/1] `HASH BOOT:README`, `HASH BOOT:README CRC32` | Red SHA256 i red CRC32
-278 | [S-168 4bg/2] `TIMEIT SYSCHECK` | SYSCHECK, pa TIMEIT: n.nn s
-279 | [S-168 4bg/3] `PATHPART BASE DH0:muzika/pesma.wav`, `PATHPART EXT DH0:muzika/pesma.wav` | `pesma`, pa `wav`
-280 | [S-168 4bg/4] `TEE RAM:ver.txt VER`, `TYPE RAM:ver.txt` | VER na ekranu, pa isti tekst iz fajla
-281 | [S-168 4bg/5] `REQUESTSTRING "Kako se zoveš?" VAR=ime`, otkucaj ime, pa `ECHO $ime` | `ime = <tvoje ime>`, pa tvoje ime
-282 | [S-168 4bg/6] `REQUESTCHOICE "Neo" "Kafa?" "da | ne / možda"`, otkucaj `2` / `choice = 2 (ne)`
-283 | [S-168 4bg/7] `NEWER RAM:ver.txt BOOT:README`, `WAITFOR RAM:ver.txt`, `QUOTE a "b"` | je noviji od; je tu; `"a "b""`
-284 | [S-168 4bg/8] `BATTERY`, `NETSTAT` | Pošteno: baterija se još ne čita; tvoj LAN red, Veze: nijedna otvorena
-285 | [S-168 4bg/9] `RUN hello-window &`, `FREEZE hello-window`, `FREEZE`, `THAW hello-window` | is paused; spisak ga pokazuje kao paused; runs again
-286 | [S-168 4bg/10] `LINK PREFS zvuk`, pa otkucaj `neo:prefs/zvuk`; `neo:dos/ver` | `neo:prefs/zvuk`; podešavanja zvuka; VER
-287 | [S-168 4bg/11] Neo › Zamrzni program (FREEZE) i Alati › Napravi link (LINK) | Neo DOS pokreće `FREEZE` i `LINK`
-288 | [S-168 4bh/1] `COPY ?`, `ASSIGN ?`, `DISC ?` | Po jedan red šablona, `COPY FROM/A,TO/A`
-289 | [S-168 4bh/2] `DIR BOOT:[a-m]#?`, `DIR BOOT:[~a-m]#?` | Samo imena od a do m; pa sva ostala
-290 | [S-168 4bh/3] `MAKEDIR DH0:posao` (ili `ECHO x >DH0:posao/x`), `ASSIGN POSAO: DH0:posao/`, `ASSIGN POSAO: RAM: ADD`, `ASSIGN` | Na kraju spiska Tvoje dodele: `POSAO: DH0:posao/ + RAM:`
-291 | [S-168 4bh/4] `ECHO zdravo >RAM:r.txt`, `TYPE POSAO:r.txt` | `zdravo` (nađeno na drugom mestu)
-292 | [S-168 4bh/5] `ASSIGN SAVE`, restartuj Neo, `TYPE POSAO:x` | 1 dodela u ENVARC:assigns; posle restarta POSAO: i dalje radi
-293 | [S-168 4bh/6] `ASSIGN C: DH0:` | pripada sistemu i ne menja se
-294 | [S-168 4bh/7] Sa `ECHO ... >>DH0:sk` napravi skriptu: `ask Dalje?`, `if warn`, `echo DA`, `else`, `echo NE`, `endif`; pa `EXECUTE DH0:sk`, odgovori `d` | `DA`; pokreni opet i odgovori `n`: `NE`
-295 | [S-168 4bh/8] Dodaj `skip kraj`, `echo preskočeno`, `lab kraj`, `failat 10`, `type nema`, `echo posle`; pokreni | Nema preskočeno; nema: nema takvog fajla, pa skripta staje posle reda ..., nema posle
-296 | [S-168 4bh/9] `TYPE nema`, `IF FAIL ECHO palo`, `RC` | `palo`, pa `RC 0` (ECHO je uspeo)
-297 | [S-168 4bh/10] Neo › Alati › Moje dodele (ASSIGN) | Neo DOS pokreće `ASSIGN`
-298 | [S-168 4bi/1] `CHARSETCONVERT LIST` | Osam skupova: UTF-8, CP1250, CP1251, ISO-8859-2, ISO-8859-5, CP852, CP855, YUSCII
-299 | [S-168 4bi/2] `ECHO Čačak Šabac >DH0:u.txt`, `CHARSETCONVERT UTF8 CP1250 DH0:u.txt DH0:w.txt`, `CHARSETCONVERT AUTO UTF8 DH0:w.txt` | Pretvoreno ... 0 znakova bez mesta; izgleda kao CP1250, pa `Čačak Šabac`
-300 | [S-168 4bi/3] Tvoj stari Windows tekst: `CHARSETCONVERT GUESS USB0:<fajl>.txt`, pa `CHARSETCONVERT AUTO UTF8 USB0:<fajl>.txt DH0:novo.txt`, `TYPE DH0:novo.txt` | Pravi skup (CP1250 za latinicu, CP1251 za ćirilicu); slova č ć š ž đ ili ćirilica ispravna
-301 | [S-168 4bi/4] `PREFS wallpaper`, `PREFS control panel sound`, `PREFS ease of access`, `PREFS bežična` | Svaka kaže koju Neo reč znači i pokazuje podešavanja koja odgovaraju
-302 | [S-168 4bi/5] `PREFS nešto što ne postoji` | U Podešavanjima i Naprednim podešavanjima nema ...
-303 | [S-168 4bi/6] `FILENOTE DH0:u.txt "moj prvi tekst"`, `DIR DH0:u#?` | Ispod u.txt: `: moj prvi tekst`
-304 | [S-168 4bi/7] `FILENOTE FIND prvi`, `FILENOTE LIST`, `FILENOTE DH0:u.txt ""` | Beleška nađena; na spisku; beleška uklonjena
-305 | [S-168 4bi/8] Neo › Alati › Beleške fajlova (FILENOTE) i Alati › Kodne strane (CHARSETCONVERT) | Neo DOS pokreće `FILENOTE LIST` i `CHARSETCONVERT LIST`
-306 | [S-168 4bj/1] `DISKHEALTH` | Model tvog NVMe diska (na WRX80 disk sa kog Neo radi), temperatura, potrošeno od veka, sati, presuda; slika molim
-307 | [S-168 4bj/2] `PACK DH0:s.zip DH0:s/`, `ZIP LIST DH0:s.zip` | PACK: ... files; spisak sa veličinama i stored
-308 | [S-168 4bj/3] Kopiraj `DH0:s.zip` na stik, otvori ga na Windows-u | Windows ga otvara i pokazuje fajlove
-309 | [S-168 4bj/4] Tvoj Windows ZIP: `ZIP LIST USB0:<fajl>.zip`, `UNPACK USB0:<fajl>.zip TO DH0:raspakovano/`, `DIR DH0:raspakovano/` | Članovi sa deflate; svaki CRC u redu; fajlovi su tu
-310 | [S-168 4bj/5] `ZIP TYPE USB0:<fajl>.zip <neki .txt unutra>` | Tekst na ekranu
-311 | [S-168 4bj/6] `VER` | Poslednji red: Izdanje: nove funkcije (svako četvrto je Generalka, samo popravke)
-312 | [S-168 4bj/7] Neo › Alati › ZIP arhive (ZIP) i Alati › Zdravlje diska (DISKHEALTH) | Neo DOS pokreće `ZIP` i `DISKHEALTH`
-313 | [S-168 4bk/1] `ROUTE` | Tvoja mreža (na primer 192.168.1.0/24), default tvoj ruter, DNS
-314 | [S-168 4bk/2] `NSLOOKUP pool.ntp.org` | Adresa
-315 | [S-168 4bk/3] `NTP` | NTP: pool.ntp.org ... UTC i koliko je sat odstupao (ispravljeno)
-316 | [S-168 4bk/4] `TZ Europe/Belgrade`, `DATE` | Red UTC, pa lokalno vreme sa CET (zimi)
-317 | [S-168 4bk/5] `TRACE 1.1.1.1` | Tvoj ruter kao skok 1, pa još skokova (neki mogu biti `*`)
-318 | [S-168 4bk/6] `ECHO echo Zdravo od starta >DH0:s/on-start`, `ECHO echo Laku noc >DH0:s/on-shutdown`, `EVENTS` | Oba ima skriptu
-319 | [S-168 4bk/7] Restartuj Neo | Događaj start (DH0:s/on-start), pa Zdravo od starta; pri gašenju Laku noc pre pozdrava
-320 | [S-168 4bk/8] `ECHO echo Stik je tu >DH0:s/on-stick`, uključi stik, `MOUNT USB0 USB0 1` (ili kako `MOUNT` pokaže) | Posle montiranja Stik je tu
-321 | [S-168 4bk/9] `EVENTS OFF`, restart | Nema redova događaja; `EVENTS ON` ih vraća
-322 | [S-168 4bk/10] Neo › Alati › Sat sa mreže (NTP) i Alati › Skripte događaja (EVENTS) | Neo DOS pokreće `NTP` i `EVENTS`
-323 | [S-167 4ax/1] Traka menija › Neo › Alati › Vodiči… | Neo DOS pušta `WIZARD`: jezik, izgled, zvuk, instalacija i nivo
-324 | [S-167 4ax/2] `VODIC zvuk PRETEND`; Enter, `9`, `2`, `<`, `1`, `no` | `9` se odbija, `<` vraća jedno pitanje, pa Plan: i Proba (PRETEND): ništa nije promenjeno.
-325 | [S-167 4ax/3] `WIZARD look LEVEL=ESSENTIAL`, odgovor `roots` | Pita samo izgled; radni sto postaje Roots, efekti mirno, ekrani za rastanak uključeni
-326 | [S-167 4ax/4] `WIZARD language LEVEL=EXPERT`, odgovor `lang=sr kbd=sr` | Jedna strana sa dva pitanja; Neo DOS na srpskom, srpska tastatura
-327 | [S-167 4ax/5] `WIZARD LEVEL EXPERT`, restart, `WIZARD LEVEL` | Ekspert ostaje
-328 | [S-167 4ax/6] `PREFS FIND vodic` | Vodiči (Vodi me) i njihov nivo
-329 | [S-167 4ay/1] `VODIC ?` | Šablon `NAME,LEVEL/K,PRETEND=PROBA=TRY/S,...`
-330 | [S-167 4ay/2] `VODIC izgled SCRIPT SAVE=DH0:izgled.answers`, odgovori na pitanja | Plan, Kao Neo DOS skripta sa SETENV, EFFECTS i GOODBYE, Odgovori sačuvani; izgled se menja
-331 | [S-167 4ay/3] `VODIC izgled ANSWERS=DH0:izgled.answers` | Bez pitanja; isti izgled ponovo
-332 | [S-167 4ay/4] `DIR DH0: #?.answers` | `izgled.answers`
-333 | [S-167 4ay/5] `HW` | Na WRX80: Arc B580 pod Grafika, LAN pod Mreža, NVMe i SATA pod Diskovi, USB uređaji; fotografija
-334 | [S-167 4ay/6] `HW WATCH 20`, uključi USB stik, izvuci ga | `+ USB port …` pa `- USB port …`, 2 promene
-335 | [S-167 4ay/7] `HW SENSORS` | Temperatura Threadrippera
-336 | [S-167 4ay/8] `HW foo`, `VODIC izgled LEVEL` | Ista vrsta greške, sa brojem
-337 | [S-167 4ay/9] Traka menija › Neo › Uređaji (HW) | Neo DOS pušta `HW`
-338 | [S-167 4az/1] `VODIC jezik` | Oba pitanja (već poznato) (jezik i tastatura su sačuvani); samo plan
-339 | [S-167 4az/2] `VODIC jezik ALL` | Oba pitanja ponovo
-340 | [S-167 4az/3] `VODIC izgled`, odgovor `roots`, ostalo Enter; pa `VODIC UNDO` | Radni sto postaje Roots, pa se vraća izgled koji je bio
-341 | [S-167 4az/4] `VODIC zvuk`, odgovori na profil, pa `x`; restartuj PC; `VODIC` pa `VODIC RESUME` | Prekinut vodič čeka; RESUME počinje od sledećeg pitanja
-342 | [S-167 4az/5] `SETENV SAVE effects full`, `GOODBYE OFF`, pa `VODIC MAKE FROM=HISTORY AS=moj`, `VODIC moj PRETEND` | Vodič napravljen: DH0:guides/moj.guide; plan ima oba reda
-343 | [S-167 4az/6] `VODIC zvuk` na WRX80 | Zvučna karta je (već poznato) samo gde HD Audio ima kodek; na WRX80 se pita (zvuk je na USB-u, korak 689)
-344 | [S-167 4ba/1] `LOOK`, pa `LOOK srbija` | Osam izgleda, <- sada pored tvog; Ja volim Srbiju sa bojama, Dijana (opanci), pljuckavica, zvuci drveta
-345 | [S-167 4ba/2] Win+L kroz sve izglede | Svaki izgled izgleda isto kao pre (boje su prešle u neo-look.library); fotografija dva izgleda
-346 | [S-167 4ba/3] `LOCALE` | Današnji datum latinicom, ćirilicom i engleski, sa danom u nedelji
-347 | [S-167 4ba/4] `LOCALE PLURAL 21`, `LOCALE PLURAL 14`, `LOCALE CASES Traka` | 21 fajl, 14 fajlova; Traka, Trake, Traci, Traku...
-348 | [S-167 4ba/5] `LUX`, pa `LUX desk effects calm` | 14 radnji; LUX desk effects: EFFECTS calm i efekti se menjaju
-349 | [S-167 4ba/6] Prikaz › Jezik i datumi; Neo › Alati › Radnje programa | Neo DOS pušta `LOCALE`, pa `LUX`
-350 | [S-167 4bb/1] `BASIC FOR I=1 TO 5: PRINT I;" ";: NEXT: PRINT` | 1 2 3 4 5
-351 | [S-167 4bb/2] `BASIC DOS "VER"` | Red sa verzijom Neo DOS-a
-352 | [S-167 4bb/3] Neo › Alati › Neo BASIC | Neo DOS pokazuje kako se koristi BASIC
-353 | [S-167 4bb/4] `VODIC CATALOG zvuk` | Tri fajla u DH0:catalogs/
-354 | [S-167 4bb/5] `LOCALE CATALOG sound.sr-Cyrl title`, pa `TYPE DH0:catalogs/sound.sr-Latn.catalog` | title: Звук; srpski tekstovi vodiča za zvuk
-355 | [S-167 4bb/6] `INSTALL GROUPS`, `INSTALL GROUPS music,games`, pa `INSTALL PLAN` | Osam grupa; tvoj izbor sa veličinom; plan pokazuje Grupe programa
-356 | [S-167 4bb/7] Neo › Šta da instaliram (grupe) | Neo DOS pušta `INSTALL GROUPS`
-357 | [S-167 4bc/1] `RITAM PLAY` | Osnovni ritam, dva takta na 120 BPM: bas bubanj, doboš, hi-hat
-358 | [S-167 4bc/2] `RITAM TEMPO=90 kick=X.....x...x..... snare=....X.......X... hat=x.x.x.x.x.x.x.xx PLAY` | Rap ritam
-359 | [S-167 4bc/3] `KISELINA PLAY` | Kiseli bas (akcenti i klizanja)
-360 | [S-167 4bc/4] `TALAS VIEW`, `TALAS FADE OUT 500 S`, `TALAS PLAY` | Talas u tekstu; kraj se meko utišava
-361 | [S-167 4bc/5] `TALAS UNDO`, `TALAS SAVE DH0:bas.wav` | Jedan korak nazad; fajl snimljen
-362 | [S-167 4bc/6] `SAMPLES MAKE`, `DIR SAMPLES:` | 12 WAV fajlova i CREDITS.txt
-363 | [S-167 4bc/7] `SAMPLES dub-sirena`, `TALAS ECHO 300 50`, `TALAS PLAY` | Sirena sa ehom
-364 | [S-167 4bc/8] Kopiraj WAV iz Windowsa na stik, `TALAS OPEN USB0:<fajl>.wav`, `TALAS PLAY 0 5s` | Pet sekundi tvog fajla (stereo postaje mono)
-365 | [S-167 4bc/9] Prikaz › Gramofon › Uredi zvuk (Talas) i Ritam 8 | Neo DOS pušta `TALAS`, pa `RITAM PLAY`
-366 | [S-167 4bd/1] PC: `BENCH APPS` | Ovaj računar: ... MiB RAM, 24 jezgara, GPU klasa ...: profil Snažan (Threadripper sa 64 GB), podešavanja za NeoPhoto, Inkscape i NeoFilm
-367 | [S-167 4bd/2] PC: `BENCH APPS SAVE`, pa `GETENV appspeed` | strong
-368 | [S-167 4bd/3] Telefon: instaliraj Termux sa F-Droid-a, `pkg install qemu-system-aarch64-headless unzip` | Instalirano
-369 | [S-167 4bd/4] Telefon: raspakuj NBPOS-ARM zip iz Download-a, `sh start-neo-arm.sh` | Zbirovi provereni, `BOOT:>` posle par sekundi
-370 | [S-167 4bd/5] Telefon: `VER`, `HELP`, `BENCH`, `ENDCLI` | Odgovori; Neo se završava
-371 | [S-167 4bd/6] Telefon: `cat neo-arm-report.txt | head` / Model telefona i verzija Androida na vrhu, pa sesija
-372 | [S-166 4at/1] Uključi računar (Neo prvi) i sačekaj | Meni za start: okvir sa stavkama, prva u obrnutim bojama (svetla traka), "Neo Boing Platinum OS Lite" starts in 10 s. odbrojava; posle 10 s Neo se sam pokreće; slika
-373 | [S-166 4at/2] Restartuj, pritisni jednom strelicu dole | Traka prelazi na Neo, text only; red kaže Count stopped: choose with ↑ ↓ and press Enter. i ništa se ne pokreće samo
-374 | [S-166 4at/3] Nekoliko puta gore, dole, Home, End, pa Enter na prvoj stavci | Traka prati tastere (gore sa vrha ide na dno); Enter pokreće stavku pod trakom
-375 | [S-166 4at/4] Restartuj, pritisni 2 | Odmah se pokreće Neo samo tekst (tasteri sa brojevima i dalje rade)
-376 | [S-166 4at/6] Restartuj, izaberi UEFI firmware settings (BIOS) | Računar se restartuje pravo u ASRock UEFI podešavanja; izađi sa Exit without saving
-377 | [S-166 4at/7] U Neu: traka menija › Neo | Nema više Restartuj u Windows; na njenom mestu Restartuj računar (kroz BIOS)
-378 | [S-166 4at/8] Klikni Restartuj računar (kroz BIOS) | Neo DOS pokreće `RESTART FULL`: računar ide kroz BIOS (bez toplog skoka u Neo) i staje u meniju za start iz zadatka 1
-379 | [S-166 4av/1] Uključi računar (Neo prvi) i sačekaj | Meni za start u Neo izgledu: noćnoplav ekran, Dijanin logo, Neo Boing Platinum OS, zaobljen panel sa stavkama na engleskom i srpskom, plava traka na prvoj sa crvenom tačkom, ispod panela traka koja se prazni, Starts in N s · Kreće za N s; posle 10 s kreće Neo; slika
-380 | [S-166 4av/2] Restartuj, pritisni dva puta strelicu dole, pa jednom gore | Plava traka prati; Count stopped · Odbrojavanje stalo
-381 | [S-166 4av/3] Pritisni K | Klasičan tekstualni meni iz 4at, na istoj stavci; slika
-382 | [S-166 4av/4] Restartuj i sačekaj | Opet klasičan meni (izbor je zapamćen)
-383 | [S-166 4av/5] Pritisni C | Opet Neo izgled; Enter na prvoj stavci, kreće Neo
-384 | [S-166 4av/6] U Neu: traka menija › Neo › Izgled menija za start (Neo / klasičan) | Neo DOS: Meni za start: klasičan ... i Vidi se pri sledećem startu.
-385 | [S-166 4av/7] Traka menija › Neo › Restartuj računar (kroz BIOS) | Pojavi se klasičan meni; C vraća Neo izgled
-386 | [S-166 4av/8] U Neo DOS-u: `DUALBOOT MENU` | Meni za start: Neo izgled ...
-387 | [S-166 4av/9] Da li je u Neo izgledu nešto odsečeno ili mutno na 1920 x 1080? | Zapiši uz sliku
-388 | [S-166 4aw/1] `SOUND CARDS` u Neo DOS-u | Sve karte sa brojem: na WRX80 HD Audio ploče sa no codec, HDMI i DisplayPort zvuk Arc B580, i USB zvuk (USB Audio Class) (ALC1220-VB) sa korak 689; slika
-389 | [S-166 4aw/2] `SOUND WHY` | Provere redom; na WRX80: nema kodek iza sebe i Zvuk ove ploče je na USB-u ... korak 689; slika
-390 | [S-166 4aw/3] Na računaru gde zvuk radi (ili kasnije na WRX80): `SOUND TEST LEFT`, pa `SOUND TEST RIGHT` | Zvonce samo iz levog zvučnika, pa samo iz desnog
-391 | [S-166 4aw/4] Traka menija › Neo › Zvučne karte | Neo DOS dolazi napred i pokreće `SOUND CARDS`
-392 | [S-166 4aw/5] `GOODBYE TEST` | Dve sekunde: Dijana sklupčana i Dijani je žao što odlaziš · Dijana is sad to see you go; pa opet radni sto; slika
-393 | [S-166 4aw/6] `GOODBYE TEST NIGHT` | Isto sa Laku noć · Good night
-394 | [S-166 4aw/7] Neo meni › Laku noć (gašenje) | Ekran za rastanak dve sekunde, pa se računar gasi; sledeći put pritisni taster dok se vidi: odmah nestaje
-395 | [S-166 4aw/8] `GOODBYE OFF`, ugasi, pokreni ponovo, `GOODBYE ON` | Dok je isključeno, nema ekrana za rastanak
-396 | [S-166 4aw/9] `LIBSTAT`, pa `LIBSTAT neo-gfx` | Tabela biblioteka (neo-rt, neo-gfx, neo-keys, neo-ring), Deljeno 0 KB, koliko bi deljenje uštedelo, i one u planu; pa programi koji nose neo-gfx
-397 | [S-166 4aw/10] `PREFS FIND karte`, `PREFS FIND rastanak`, `PREFS FIND biblioteke` | Zvučne karte, Ekrani za rastanak, Biblioteke
-398 | [S-165 4as/1] Ctrl+Alt+Del pritisni kratko i pusti | Ništa se ne dešava; BOOTLOG salute kaže "let go too soon"
-399 | [S-165 4as/2] Ctrl+Alt+Del drži 2 do 3 sekunde, pa pusti | "State saved to DH0:state/...", pa topli restart; posle starta "Nastavljaš gde si stao (restart...)"
-400 | [S-165 4as/3] Shift + levi Alt + desni Alt drži 2 sekunde | Isto kao zadatak 2
-401 | [S-165 4as/4] SET probni da, CD RAM:, pa Neo meni › Ponovo pokreni Neo | Posle restarta SET pokazuje probni = da, a prompt je na RAM:
-402 | [S-165 4as/5] STATE | Automatski snimak na svakih 5 minuta, spisak snimaka u DH0:state/
-403 | [S-165 4as/6] STATE AUTO 1, sačekaj 2 minuta, ugasi struju dugmetom, pa upali | "Nastavljaš gde si stao (automatski snimak...)" i "Posle nestanka struje"
-404 | [S-165 4as/7] Neo meni › Laku noć, pa upali | Čist start: nema reda "Nastavljaš gde si stao"
-405 | [S-165 4as/8] Levi Shift + desni Shift + Esc | Tvrdi reset odmah, ništa se ne snima (izlaz u nuždi)
-406 | [S-165 4as/9] Neo meni › Podešavanja | Neo DOS pokazuje PREFS: izgled, zvuk, mreža, jezik, efekti, pristupačnost, start
-407 | [S-165 4as/10] PREFS ADVANCED, pa PREFS FIND zvuk | Napredna podešavanja sa tvrdim resetom (RESTART FULL) i RAD: kao eksperiment; pretraga nalazi Zvuk
-408 | [S-165 4as/11] TESTER, TESTER TASKS, TESTER PASS 1, TESTER EXPORT | Lista ovih zadataka; fajl tester-results.md na stiku (USB0:) ili DH0:
-409 | [S-165 4as/12] TESTER REPORT probna prijava | Fajl neo-bug-report.md sa krajem boot loga
-410 | [S-165 4as/13] INSTALL UPDATE FLASH (Neo meni › Osveži Neo sa fleša) | Instalirani Neo dobija S-165 bez brisanja tvojih fajlova
-411 | [S-165 4au/1] `RESET` u Neo DOS-u (pitanje sa dugmadima) | Dugme za gašenje kaže Laku noć. Odluči: ostaje šaljivo Laku noć, ili Isključi kao svuda?
-412 | [S-165 4au/2] Prvi koraci, strana o restartu, pa `ACCESS KEYS` | Shift+Alt+Alt se u obilasku zove meki reset, a u ACCESS KEYS topli restart. Odluči jedno ime (predlog: topli restart)
-413 | [S-165 4au/3] Neo meni › Prvi koraci, `TOUR` u Neo DOS-u, `PREFS FIND tura` | Isti obilazak se zove Prvi koraci, Obilazak i tura. Odluči jednu reč (predlog: Prvi koraci svuda, tutorijal samo za pretragu)
-414 | [S-165 4au/4] `CRASH`, pa pogledaj dugmad prozora Kosača | Dugme kaže Sačuvaj (EN Save report); Sačuvaj izveštaj ne staje u dugme. Odluči: ostaje Sačuvaj?
-415 | [S-165 4au/5] `GFX PROFILE` | Izbor koji nije dostupan piše sivo. Odluči: nedostupno, ili ostaje sivo?
-416 | [S-165 4au/6] `TOUCH RAM:proba` | Red kaže Datum osvežen: RAM:proba. Odluči: u redu, ili Dodirnuto?
-417 | [S-165 4au/7] Klikni Dijanu na stolu | Oblačić kaže Vau!. Odluči: ostaje Vau!, ili srpski Av!?
-418 | [S-165 4au/8] `INSTALL CHECK` (najlakše sa stika, bez Neo stavke u firmveru) | Red Neo nije bio u spisku firmvera. Odluči: ostaje, ili Neo nije u spisku firmvera.?
-419 | [S-165 4au/9] `RESTORE USB0: DO <datum>` (Vremeplov, kao 4aq tačka 12) | Red Povratna karta: .... Odluči: šala ostaje, ili zapis za vraćanje?
-420 | [S-164 4ar/1] Kopiraj `neo-update.tar` (S-164) na FAT32 fleš. Pokreni instalirani Neo (bez stika za pokretanje), utakni fleš, pa Neo meni › Osveži Neo sa fleša | Update file USB0:neo-update.tar: ... every file matches its SHA-256, promenjeni fajlovi updated, Neo on nvme is updated; restart: O sistemu pokazuje novi build; slika
-421 | [S-164 4ar/2] `SETENV look ice`, pa `HELP` (red o izgledima) | Win+L, nigde Neo+L; nigde Neo taster / Neo key
-422 | [S-164 4ar/3] `ACCESS CAPTIONS ON` | `Saved access="... captions" to ENVARC:` (vrednost pod navodnicima)
-423 | [S-164 4ar/4] Izgled Ja volim Srbiju | dugmad na Traci ćirilicom: Нео, Нео ДОС; slika
-424 | [S-164 4ar/5] Instalirani Neo pokrenut sa diska: `SETENV SAVE boja plava` | nema napomene da je DH0: u memoriji
-425 | [S-163 4aq/4] Od sada, za svaki novi ISO: ponovo koraci 1 do 3, bez nove instalacije | isto
-426 | [S-163 4aq/5] `HWCHECK` | dva SATA kontrolera (cf:00.0, d0:00.0) su [OK] SATA (AHCI): Fortress drajver
-427 | [S-163 4aq/6] `BOOTLOG sata`, pa `MOUNT` | SATA0: port N, "<model>", ... read only za svaki SATA disk; njihove particije; slika
-428 | [S-163 4aq/7] `MOUNT USB0 SATA0 1` (particija sa FAT, exFAT ili NTFS), `DIR USB0:` | njeni fajlovi; ništa se ne piše
-429 | [S-163 4aq/8] `DUALBOOT KEEP ON`, restartuj dva puta | Neo je prvi u spisku firmvera; Neo se pokreće sam oba puta
-430 | [S-163 4aq/14] Bilo koji prozor: tri kvadratića gore desno | sleva smanji, uvećaj, zatvori; uvećaj širi prozor preko radnog stola (nema crnog ekrana), drugi klik ga vraća; Win+F i dalje pravi poseban ekran
-431 | [S-163 4aq/15] `THEME SHOW` dok je uključen Roots | uzorak Neo Srebro kao JSON (sada uključen izgled: roots)
-432 | [S-163 4aq/16] Neo meni, na oba jezika (SR · EN) | svaka stavka cela, nijedna odsečena; Ponovo pokreni Neo (brzo, toplo) i Restart računara (kroz BIOS)
-433 | [S-163 4aq/18] Pokreni Neo sa F11 › Neo Boing Platinum OS | čist ekran (bez logoa ploče ispod), meni 1 do 4, odbrojavanje od 10 s koje se vidi; bilo koji taster ga zaustavlja; Enter pokreće radni sto; 4 pokreće Windows
-434 | [S-163 4aq/19] `SOUND` | ako je zvuk ploče na USB-u (ASRock WRX80 Creator: Realtek ALC1220-VB): this PC's sound chip is on USB (....:...., USB Audio Class); slika. `BOOTLOG usb`: red USB sound (USB Audio Class, not driven yet: step 689)
-435 | [S-163 4aq/20] Kopiraj `neo-update.tar` (pored ISO-a) na FAT32 fleš. Pokreni instalirani Neo (bez ISO-a), utakni fleš, `MOUNT`, pa `INSTALL UPDATE NVME FROM USB0:neo-update.tar` | Update file USB0:neo-update.tar: ... every file matches its SHA-256, pa already this version (posle stavke 2) ili fajlovi updated; slika. Od sada je ovo dovoljno za svaku novu verziju
-436 | [S-162 4ap/1] Pokreni sa stika: ISO sa isključenim Secure Boot-om, ili Secure Boot sliku (`...-secureboot.img`) sa uključenim Secure Boot-om i upisanim ključem | radni sto kao i uvek
-437 | [S-162 4ap/2] `PART` | traka diska sa slobodnim mestom koje si napravio (free, from ...); slikaj
-438 | [S-162 4ap/3] `INSTALL PLAN` | Napravi "Neo" ... u slobodnom prostoru diska NVMe, Kopiraj Neo boot fajlove ... \EFI\neo\, Dodaj stavku za pokretanje u UEFI, Dodaj Neo u Windows boot meni; slikaj
-439 | [S-162 4ap/4] `INSTALL DO` (bez imena diska) | Ništa nije zapisano. Da bi Instalacija ovo uradila, otkucaj ime diska: INSTALL DO NVMe
-440 | [S-162 4ap/5] `INSTALL CHECK` | Neo nije instaliran na diskovima ovog računara, i red za UEFI
-441 | [S-162 4ap/6] `INSTALL DO NVMe` | šest redova sa trakom, 1/6 do 6/6: stare tabele sačuvane, boot fajlovi u \EFI\neo\, Neo particija, Partition N "Neo" in both copies of the GPT, Read back: ... match, UEFI entry Boot#### ... first in the order; pa Neo je instaliran; slikaj molim te. Bilo koji red Instalacija nije uradila ništa: ...: slikaj, ništa nije zapisano
-442 | [S-162 4ap/7] `INSTALL CHECK`, pa `DUALBOOT LIST` (ili Neo › Instalirani Neo (provera), UEFI spisak za pokretanje) | Neo particija a Neo disk, fajlovi same as this system, neo.cfg: neo.root=...; spisak firmvera sa Neo Boing Platinum OS na mestu 1 i Windows Boot Manager ispod; slikaj
-443 | [S-162 4ap/8] Izvadi stik, restartuj | firmver pokreće Neo sa diska: Neo loader: starting the installed Neo, meni 1 do 4 (4 = Windows) 3 sekunde, pa radni sto; javi ako firmver ode pravo u Windows
-444 | [S-162 4ap/9] `BOOTLOG partition`, `INSTALL CHECK` | DH0: is the Neo partition (partition N of the NVMe disk, ... MiB); DH0: is on it now
-445 | [S-162 4ap/10] `ECHO zdravo > DH0:proba.txt`, restart, `TYPE DH0:proba.txt` | zdravo: Neo sad čuva tvoje fajlove na svojoj particiji
-446 | [S-162 4ap/12] U Windowsu kao administrator: `mountvol S: /S`, pa `S:\EFI\neo\neo-dual-boot.cmd` | Secure Boot isključen: Neo is in the Windows boot menu; uključen: Neo is in the firmware boot list. Još nije provereno na Windowsu 10 ni 11: slikaj svaki red molim te. `neo-dual-boot.cmd remove` vraća
-447 | [S-162 4ap/14] `DUALBOOT FIRST WINDOWS`, restart; pa sa stika ili F11 `DUALBOOT FIRST NEO` | Windows se pokreće sam; pa opet Neo (Windows prvi ako BitLocker stalno traži ključ)
-448 | [S-162 4ap/15] `INSTALL UNDO NVMe` iz instaliranog Nea | Instalacija nije uradila ništa: Neo is running from this partition now ... (Neo ne briše sebe dok radi sa te particije; pokreni sa stika)
-449 | [S-162 4ap/16] Samo ako želiš da Neo ode: pokreni sa stika, `INSTALL UNDO NVMe`, pa `PART` | \EFI\neo\ removed, Partition N "Neo" ... removed from both tables, UEFI entry ... removed; PART opet pokazuje slobodno mesto; Windows se pokreće kao ranije
-450 | [S-161 4ao/1] `HWCHECK` (ili traka menija › Neo › Ovaj računar) | svaki PCI uređaj sa [OK], [??] ili [NE]: Arc B580 [??] (ekran od boot loadera), NVMe [OK], USB [OK], Intel LAN [OK], SATA [??]; poslednji red ih broji; slikaj molim te
-451 | [S-161 4ao/2] `DRIVERS`, pa `DRIVERS SAVE` | za svaki [??]: šta mu treba, osnova, licenca, izvor, veličina; ništa se ne preuzima; Spisak je u dh0:neo-hardware.txt
-452 | [S-161 4ao/3] `PART` (ili Neo › Particije) | tvoj NVMe disk kao traka (E EFI, M MSR, W Windows, R oporavak, . slobodno) i red za svaku particiju sa veličinom; slobodan prostor, ako ga ima; slikaj molim te
-453 | [S-161 4ao/4] `INSTALL PLAN` | ili plan sa brojevima (Napravi "Neo" ... u slobodnom prostoru, Kopiraj Neo boot fajlove ... \EFI\neo\, Dodaj stavku za pokretanje u UEFI, Dodaj Neo u Windows boot meni, Windows ostaje kakav jeste) ili, bez slobodnog mesta, Neo nikad ne smanjuje Windows particiju sam i kako se C: smanjuje u Windowsu; slikaj
-454 | [S-161 4ao/5] `INSTALL PLAN WHOLE`, pa `INSTALL DO` | traži ime diska; INSTALL DO kaže da Instaler još ne piše (`INSTALL PLAN WHOLE NVMe` samo ispiše plan, ništa se ne dešava, ali ga čitaj mirno)
-455 | [S-161 4ao/6] `DUALBOOT` (ili Neo › Windows i Linux pored Nea) | NVMe partition EFI 1: Windows Boot Manager, Linux ako ga nađe, pa tri načina da se Neo pokrene bez F11; slikaj
-456 | [S-161 4ao/7] Restart; u GRUB meniju (1 sekunda, strelica ga zaustavlja) | nove stavke dole: Windows (on this PC's disk) i UEFI firmware settings (BIOS); izaberi Windows: Windows 11 se pokreće, bez F11; javi ako ne
-457 | [S-161 4ao/8] Nazad u Neu: `DUALBOOT SCRIPT` | Windows skripta je u dh0:neo-dual-boot.cmd (ili USB0: sa stikom); `TYPE` da je pročitaš. Ne pokreći je još u Windowsu: treba joj Neo instaliran na disk (deo koraka 231 koji piše)
-458 | [S-161 4ao/9] Po želji: sa FAT32 stikom, `DUALBOOT SCRIPT` | skripta ide na `USB0:neo-dual-boot.cmd`, da je kasnije poneseš u Windows
-459 | [S-161 4ao/10] Po želji, Secure Boot stik (`...-secureboot.img`, Secure Boot uključen, ključ upisan): stavke 1, 3 i 6 | isti odgovori; `SECUREBOOT` sve yes
-460 | [S-161 4ao/11] `ACCESS CONTRAST ON` | ceo radni sto crno-belo sa tamnoplavom, debele ivice; slikaj; `ACCESS CONTRAST OFF` vraća tvoj izgled
-461 | [S-161 4ao/12] `ACCESS POINTER 3`, pa `ACCESS POINTER 2` | strelica tri, pa dva puta veća; i dalje pokazuje gde je pokazivala
-462 | [S-161 4ao/13] `ACCESS FOCUS ON`, pa nekoliko puta Win+Tab | debeo okvir oko prozora napred, ide sa Win+Tab
-463 | [S-161 4ao/14] `ACCESS STICKY ON`; pritisni i pusti Shift, pa a; pa Win (pusti), pa L | veliko A; dolazi sledeći izgled (Win+L jednim prstom); `ACCESS STICKY OFF` gasi
-464 | [S-161 4ao/15] `ACCESS`, `ACCESS KEYS`, `ACCESS MOTION OFF` | pet podešavanja i stanje; spisak za samo tastaturu; efekti stoje (smanjeno kretanje)
-465 | [S-161 4ao/16] Restart (topli), pa `ACCESS` | sve kako si ostavio (čuva se u `ENVARC:access`)
-466 | [S-160 4an/1] `ASSIGN` | diskovi, pa SYS:, C:, S:, L:, LIBS:, DEVS:, PREFS:, TOOLS:, EXPANSION:, TEMP:, T: svaki sa svojim mestom, kao na Amigi; slika
-467 | [S-160 4an/2] `DIR C:`, pa `TYPE S:startup-sequence`, pa `TYPE LIBS:README` | programi; sistemska start skripta (komentari); šta će biti u LIBS:
-468 | [S-160 4an/3] `STARTUP` | 1 BOOT:s/startup-sequence ran, pa tvoje DH0: skripte (not there ako ih nisi pravio)
-469 | [S-160 4an/4] `SECUREBOOT` | Secure Boot: not used (started by GRUB, the normal stick) i pet karika, samo karika 5 yes
-470 | [S-160 4an/5] `SENSORS` | temperatura Threadrippera (AMD Zen Tctl (SMN)) i po red za svaki CCD; slika molim: ako piše No temperature sensor, javi
-471 | [S-160 4an/6] Pogledaj Bar, levo od dugmeta za jezik | stepeni (npr. 45°C), crno dok je hladno, narandžasto kad je vruće; klikni / Domar se otvara na Temperatura: veliki broj, granica, stubići poslednjeg sata (jedan u minutu: ostavi 10 minuta pa pogledaj opet)
-472 | [S-160 4an/8] `RUN hello-window &`, pa u Domaru klik na Stani kod hello-window, pa Dalje, pa X | Neo DOS dobija `PAUSE n`, `RESUME n`, `BREAK n`; prozor prestane da odgovara, opet odgovara, pa se zatvori (ended by BREAK u `BOOTLOG`)
-473 | [S-160 4an/9] Klik na ? pored display | Dijana kaže zašto radi (Crta radni sto, prozore, Bar i mene)
-474 | [S-160 4an/10] `TASKS`, pa `BREAK 5` | tabela sa CPU s i Share; BREAK na neodos kaže keeps the system going; it is left alone
-475 | [S-160 4an/11] `DRAWER BOOT:`, pa `GRAB` i `DRAWER RAM:t/` | prozor Drawer sa ikonama: programi, strane teksta sa redovima, skripta; snimak ekrana kao sopstvena mala slika; slika
-476 | [S-160 4an/12] `RUN hello-window &`, pa traka menija › Prozor › Ikona na radnom stolu (ili `ICONIFY`) | prozor postane svoja mala slika gore levo na radnom stolu; dupli klik ga vraća
-477 | [S-160 4an/13] `KEYS FROM AMIGA` (i WINDOWS, MAC, LINUX, QL, CONSOLE, RARE); Pomoć › Prvi koraci, poslednja strana | tabela tastera; sedam dugmadi na poslednjoj strani (QL/8-bit, Konzola, Retko su nova)
-478 | [S-160 4an/14] Po želji, sa Secure Boot stikom (`neo-boing-platinum-os-lite-x86_64-secureboot.img`, Secure Boot uključen, ključ upisan): `SECUREBOOT` | Secure Boot: on; shim, loader, Fortress and BOOT: all checked., karike 1 do 5 yes
-479 | [S-159 4am/1] `GFX MODE` | Xe pipe A: 1920 x 1080, total ..., measured 59.9x Hz (ili osvežavanje tvog monitora), pa Target: 1920 x 1080 at N Hz; fotografija molim: izmereno osvežavanje i ukupne vrednosti su ono što sledeći deo programira
-480 | [S-159 4am/2] `GFX EDID`, pa ponovo `GFX MODE` | cilj sada navodi monitorov sopstveni tajming (EDID) i najbrže osvežavanje na 1920 x 1080; fotografija
-481 | [S-159 4am/3] `KIT GADGETS` | četiri reda i GADGETS: all good.
-482 | [S-159 4am/5] Kartica Ikone | osam ikona u četiri veličine, prva sa mekim sjajem, i crni red u visokom kontrastu; fotografija
-483 | [S-159 4am/6] `GRAB`, pa `THUMB TEMP:` + ime fajla koje je `GRAB` dao, dva puta | 3840 x 2160 ili 1920 x 1080 -> 96 x 54 in N ms, drugi put from the cache; fotografija (vreme pokazuje brzinu Threadripper-a)
-484 | [S-159 4am/7] `THEME TEST`, pa `THEME SAVE RAM:t.json`, pa `TYPE RAM:t.json` | THEME: all good. i tema Neo Srebro kao JSON
-485 | [S-159 4am/8] `EDIT RAM:t.json`: promeni `"accent"` u `"#C8A020"`, sačuvaj; `THEME LOAD RAM:t.json` | ceo radni sto odmah dobija novi akcenat (dugmad naslova, Traka, Kit), ništa se ne restartuje; fotografija
-486 | [S-159 4am/9] `NOTIFY DONE Proba` i `NOTIFY WARN Pazi` | okvir gore desno ispod trake menija 5 sekundi (zelena linija, pa narandžasta); klik ga sklanja
-487 | [S-159 4am/10] Traka menija › Neo › Obaveštenja | spisak poslednjih, najnovije prvo
-488 | [S-159 4am/11] Pomoć › Pomoć za ceo sistem | deset tema, svaka sa Uradi, Gledaj, Otvori; klik na ime teme: dva reda za čitanje; klik na Uradi kod Diskovi i stikovi: Neo DOS pušta `MOUNT`; fotografija
-489 | [S-159 4am/12] `HELP DISKS`, `HELP LOOKS WATCH` | tekst teme i njena tri puta; obilazak se otvara na strani Izgled
-490 | [S-159 4am/13] `TOUR`, pa Dalje do poslednje strane | Dolaziš sa... sa Windows, Mac, Amiga, Linux; klik na jedan: tri saveta; Neo DOS ga pamti (`GETENV from`); fotografija
-491 | [S-159 4am/14] `TOUR FROM WINDOWS` u Neo DOS-u | četiri reda za korisnike Windows-a
-492 | [S-158 4al/1] `BOOTLOG` (pri vrhu) | System volume: 11 files whole (SHA-256), read only. i NUMA: one memory node. (ili N memory nodes sa NPS2/NPS4)
-493 | [S-158 4al/2] `SYSCHECK` | SYSCHECK: the system is whole: 11 files on BOOT: match their SHA-256 sums.
-494 | [S-158 4al/3] `IOSTAT` | red NVMe (i memory disk) sa čitanjima, bajtovima i MB/s, red putanje, NVMe queues: N (one per processor), po jedan red za svaki NVMe imenski prostor; slika molim (brzina tvog NVMe-a)
-495 | [S-158 4al/4] `COPY DH1:<neki tvoj veliki fajl, 10 do 60 MB> RAM:`, pa ponovo `IOSTAT` | red NVMe raste; MB/s je prava brzina čitanja tvog diska kroz Neo; slika
-496 | [S-158 4al/5] `IOSTAT BATCH` | IOSTAT BATCH: N files of BOOT: ... 2 calls instead of ..., a u `IOSTAT`-u red I/O batches (step 299)
-497 | [S-158 4al/6] `MEM NUMA` | One memory node ... ili čvorovi sa MiB i procesorima; slika
-498 | [S-158 4al/7] `MOUNT` | ako tvoj NVMe disk ima više imenskih prostora (retko kod kuće), svaki se vidi kao `NVME2` ... samo za čitanje; inače ništa novo
-499 | [S-158 4al/8] `CRASH` (program koji namerno greši) | Neo DOS pokaže okvir Kosača, a na radnom stolu se otvori prozor Kosača: program, page fault, Guru Meditation broj, dugmad Nastavi, Ponovo, Detalji, Sačuvaj; mirne boje, bez crvenog; slika
-500 | [S-158 4al/9] Klikni Detalji | registri (rax ... rflags) i trace
-501 | [S-158 4al/10] Klikni Sačuvaj | Neo DOS kuca `GURU SAVE`: Saved to RAM:guru-report.txt; sa stikom, `COPY RAM:guru-report.txt USB0:`
-502 | [S-158 4al/11] Klikni Ponovo, pa Nastavi | program se pokreće ponovo (i opet se zaustavi); Nastavi zatvara prozor
-503 | [S-158 4al/12] `GURU STYLE CLASSIC`, pa `CRASH` | okvir u Neo DOS-u je od zvezdica, prozor na stolu ima crveni okvir (ne sa Efekti › Isključeno); `GURU STYLE CALM` vraća mirno
-504 | [S-158 4al/13] Traka menija › Neo › Brzina diskova i › Provera sistema; Pomoć › Poslednji pad (GURU) | Neo DOS dolazi napred i pokreće `IOSTAT`, `SYSCHECK`, `GURU`
-505 | [S-158 4al/14] Samo sa Neo diskom u koji se piše (ne samo sa ISO-a): `CRASH`, pa `RESTART` | posle restarta Neo DOS jednom kaže Last time the system stopped a program: crash, Guru Meditation #0000000E.... (na srpskom Prošli put je sistem zaustavio program ...)
-506 | [S-157 4aj/1] Traka menija › Pomoć › Rečnik | prozor Rečnik · Dictionary: reč dana krupno, njeno značenje, ostalih sedam reči; i Neo DOS kaže reč dana
-507 | [S-157 4aj/2] `SETENV look srbija`, pa `SETENV kraj dobar` | red je na ćirilici: kraj = dobar у ENV: до рестарта (SETENV SAVE ... га чува); `ПОМОЋ` i `pomoć` oba daju pomoć
-508 | [S-157 4aj/3] Prozor Neo DOS-a napred, pa traka menija › Prozor › Pločica ili prozor | prozor postaje mala pločica (pola veličine) sa imenom na tankoj traci; vuci je bilo gde; dupli klik je vraća u prozor
-509 | [S-157 4aj/4] Traka menija › Izgled › Izaberi izgled..., pa klik na ICE | izgled se menja odmah, svaki prozor ostaje gde je bio; Neo DOS pokazuje `setenv save look ice`; posle restarta radni sto je u ICE (ako ENVARC: preživi na tvom PC-ju)
-510 | [S-157 4aj/5] `SOUND` | novi red Sound mode: Everyday ...; the best the converters share: ... kHz, ... bits; za zadnji zeleni priključak i plugged in ili nothing plugged in
-511 | [S-157 4aj/6] `SOUND STUDIO`, pa `SOUND TEST`, pa `SOUND EVERYDAY` | Sound profile: Studio, 96 kHz, 24 bits (ili šta tvoj Realtek prima), zvonce svira čisto u oba; slika redova
-512 | [S-157 4aj/7] `GFX` | Card: 8086:e20b Intel Arc B580 ..., Screen: 1920 x 1080 ..., Monitor: EDID not read yet ... i Xe display: pipe A runs 1920 x 1080 ... (pročitano iz registara karte, ništa se ne upisuje); slika
-513 | [S-157 4aj/8] `GFX MODES`, `GFX PROFILE`, `GFX PROFILE EFFICIENT` | modovi sa 1920 x 1080 označenim `` i rezervni; opcije profila sa greyed* i razlogom; Efficient smiruje efekte
-514 | [S-157 4aj/9] `FSCHECK` | na tvom PC-ju (još nema Neo diska) FSCHECK: no Neo disk; to je zasad ispravno
-515 | [S-157 4aj/10] `NET` | po jedan red za svaki mrežni čip ploče, sa PCI id-om; slika molim: trebaju nam id-ovi tvog LAN i Wi-Fi čipa (ASRock WRX80 Creator R2.0 koliko znamo ima Marvell AQtion 10 GbE i Intel Wi-Fi). Čip koji Neo još ne vozi kaže found; its driver comes next
-516 | [S-157 4aj/11] Traka menija › Neo › Mreža i Izgled › Ekran i karta | Neo DOS dolazi napred i pokreće `NET` ili `GFX`
-517 | [S-157 4ak/1] Uključi stik dok sto radi | Neo DOS kaže Plugged in: USB port ... USB stick or disk (mass storage, Bulk-Only); `MOUNT` ga izlistava i `USB0:` je montiran (FAT32 ili exFAT)
-518 | [S-157 4ak/2] `DIR USB0:` i `TYPE USB0:<neki tekst fajl>` | fajlovi sa stika sa dugim imenima; tekst
-519 | [S-157 4ak/3] `COPY BOOT:README USB0:neo/readme.txt`, pa `DIR USB0:neo` | fascikla je napravljena, fajl je tu; posle na Windows-u fajl se otvara i Scan and fix ne nalazi ništa
-520 | [S-157 4ak/4] `GRAB USB0` | slika ekrana ide pravo na stik (`USB0:grab-001.qoi`, QOI format; na Windows-u je otvori QOI pregledačem ili IrfanView-om)
-521 | [S-157 4ak/5] `RECORD 5 USB0` | snimak od 5 sekundi na stiku
-522 | [S-157 4ak/6] `DISMOUNT USB0:`, pa izvuci stik | You can pull the stick out now., pa USB stick pulled out.
-523 | [S-157 4ak/7] `MOUNT` | tvoji NVMe diskovi sa imenovanim particijama (NTFS za Windows, FAT za EFI ...), `DH1:` = Windows particija, samo za čitanje, red NVMe: N I/O queues (one for each processor ...) u `BOOTLOG`-u i red keša; slika molim
-524 | [S-157 4ak/8] `DIR DH1:` i `COPY DH1:Windows/win.ini RAM:` (ili bilo koji tvoj mali fajl), pa `TYPE RAM:win.ini` | ovo je obećanje iz koraka 344: fajl kopiran sa tvoje Windows particije. Pisanje na `DH1:` se odbija (samo za čitanje, namerno)
-525 | [S-157 4ak/9] `NET` | ako je LAN na ploči Intel I210/I211/I225/I226, sada radi: link up, 1000 (ili 2500) Mb/s, address ...; Marvell AQtion i dalje kaže da drajver sledi. Slika
-526 | [S-157 4ak/10] `GFX EDID`, pa `GFX` | Monitor: <ime tvog monitora> pročitano preko kabla (HDMI ili DisplayPort), ili red koji kaže zašto ne; slika
-527 | [S-157 4ak/12] `KIT` u Neo DOS-u | Sorted by name in N ms ..., KIT: all good. (na srpskom Složeno po imenu za N ms, KIT: sve u redu.); slika (vremena pokazuju brzinu Threadripper-a)
-528 | [S-157 4ak/13] Pogledaj pločicu Merač (desno, ispod Sata) | novi redovi VRAM i DISK, i mala munja pored Merač koja raste kad je procesor zauzet (probaj `BENCH`); sa Izgled › Efekti › Isključeno stoji mirno
-529 | [S-157 4ak/14] Traka menija › Neo › Diskovi i stikovi | Neo DOS dolazi napred i pokreće `MOUNT`
-530 | [S-156 4ag/1] Pogledaj uglove prozora u Neo Silver, pa u ICE (Izgled › izgled) | mali zaobljeni uglovi u Neo Silver; kvadratni u ICE i Grey Office
-531 | [S-156 4ag/2] Klikni taster Kalkulatora | taster se na trenutak utisne
-532 | [S-156 4ag/3] `EFFECTS ADD kilim` | iza tastera Kalkulatora crveno-krem šara u duhu pirotskog ćilima; `EFFECTS REMOVE kilim` je skida
-533 | [S-156 4ag/4] Ukucaj `HELP` u Neo DOS-u, pa okreni točkić miša nagore iznad njegovog prozora | tekst klizi nagore red po red, ne skače
-534 | [S-156 4ag/5] Win+F na Neo DOS-u (sopstveni ekran), pa Win+M, pa opet Win+M | ekran klizi dole iza radne površine i vraća se gore, mekano na kraju
-535 | [S-156 4ag/6] `EFFECTS OFF`, pa opet probaj 1 do 5 | kvadratni uglovi, nema utiskivanja, točkić skače po tri reda, ekran je odmah tu
-536 | [S-156 4ah/1] Levi Alt + Shift dva puta (polje na Traci pokazuje СР) | u Neo DOS-u se pojave redovi `setenv save kbd sr`, pa `setenv save kbd cyr` i Tastatura: СР
-537 | [S-156 4ah/2] Neo meni › Ponovo pokreni | na tvom PC-ju (WRX80, ECC memorija) `BOOTLOG rad` verovatno kaže RAD: nothing came back: memorija se briše pri restartu, pa ništa iz ENVARC: ne preživi dok Neo ne piše na USB fleš (koraci 526 do 531); slikaj taj red
-538 | [S-156 4ah/3] Odmah posle starta: `SETENV kbd cyr` | polje na Traci je СР, kucanje je ćirilica (ovo ručno vraća raspored kad restart ne pamti)
-539 | [S-156 4ah/5] Neo meni › Gramofon, pa klik na sat dok ne dođe ćirilica | naslov Грамофон, ispod Стоји, pa Свира kad klikneš ploču
-540 | [S-156 4ai/1] U Neo DOS-u: `write rad:proba.txt zdravo`, pa Neo meni › Ponovo pokreni | nema ASUS logoa ni GRUB menija: ekran ide pravo na Neo boot log i radni sto, mnogo brže nego pre
-541 | [S-156 4ai/2] `type rad:proba.txt` | `zdravo` (RAD: se vratio)
-542 | [S-156 4ai/3] `BOOTLOG warm` i `BOOTLOG rad` | Warm start: Neo jumped back into itself without the BIOS (kexec) i RAD: came back after the restart: 1 file, 6 bytes; slikaj
-543 | [S-156 4ai/4] Miš, tastatura, `USB`, `SOUND TEST` posle toplog restarta | sve radi kao posle hladnog starta
-544 | [S-156 4ai/5] Shift + levi Alt + desni Alt (meki reset) | isti topli restart; `type rad:proba.txt` i dalje kaže `zdravo`
-545 | [S-156 4ai/7] Neo DOS `RESTART FULL` | isto kao 6
-546 | [S-156 4ai/8] Samo ako 1 da crn ekran ili stoji duže od 30 sekundi: drži dugme za struju, pokreni ponovo i izaberi GRUB stavku restart through the BIOS (if the warm restart freezes) | sve kao pre ove promene; pošalji sliku zamrznutog ekrana
-547 | [S-155 4m/1] `SETENV look roots` (ili Win+L do Roots) | pozadina Korenje: palma ispred sunca na zalasku, koren ide nadole kao talasi; pločica Gramofon gore levo
-548 | [S-155 4m/2] Neo meni › Pozadina · Backdrop, tri puta | Vinil, Sound system, pa opet Korenje; Dijana kaže ime svake; stavka imenuje sledeću
-549 | [S-155 4m/3] Klik na ploču na Gramofonu | ručica prelazi na ploču, etiketa se vrti; Svira · Plays; Dijana klima u ritmu
-550 | [S-155 4m/4] Klik na 45, pa na 33 | etiketa se vrti brže, pa sporije
-551 | [S-155 4m/5] Ponovo klik na ploču | ručica se diže nazad; Stoji · Stopped
-552 | [S-155 4m/6] Pogledaj Dijanu i njenu glavu na Traci | crvena, zlatna i zelena kapa, okrugle naočare, slušalice
-553 | [S-155 4m/7] Win+L do Neo Srebro | Gramofon odlazi sa izgledom
-554 | [S-155 4m/8] Neo meni › Gramofon · Gramophone u Neo Srebru | Gramofon dolazi u bojama Neo Srebra i ostaje kad se izgled menja; ista stavka ga opet sklanja
-555 | [S-155 4m/9] Prevuci prozor preko pozadine na 1920 x 1080 | glatko kao preko prelaza boja (pozadina se crta jednom, pa samo kopira)
-556 | [S-155 4af/3] Brzo protresi miš levo-desno | prstenovi se skupljaju oko pokazivača
-557 | [S-155 4af/4] Spusti prozor na Traku (njegovo dugme), pa ga vrati | klizi u Traku i nazad, mekano na kraju
-558 | [S-155 4af/5] `EFFECTS CUSTOM`, `EFFECTS ADD copper`, `EFFECTS ADD ripple`, `EFFECTS ADD boing` | naslovne trake dobiju tanke trake boja; svaki klik ostavi krugove; posle minuta mira crveno-bela lopta skakuće gore desno i stane kad pomeriš miš
-559 | [S-155 4af/6] Win+E, pa opet Win+E | Dijana kaže Isključeno: ništa se ne pomera, nema okvira za snap; pa se profil vrati
-560 | [S-155 4af/7] Neo meni, prvi red Efekti, i Izgled › Efekti | svaki klik ide na sledeći profil: Isključeno, Mirno, Puno, Po meri
-561 | [S-155 4af/8] `EFFECTS LIST` | efekti sa profilom, klasom i cenom
-562 | [S-154 4s/1] Desni klik na prazan deo radne površine | mali meni kod pokazivača: Neo DOS, Izgled, Jezik, Pomoć, O sistemu
-563 | [S-154 4s/2] Izaberi Jezik · Language | jezik radne površine ide na sledeći, kao dugme S·E na Traci
-564 | [S-154 4s/3] Desni klik na naslovnu traku Neo DOS-a, izaberi Na Traku | Neo DOS ode na svoje dugme na Traci
-565 | [S-154 4s/4] Desni klik na dugme Neo DOS na Traci, izaberi Napred | vraća se
-566 | [S-154 4s/5] Pritisni taster Menu (desno od desnog Win tastera), pa Shift+F10 | meni se otvara kod pokazivača; drugi pritisak ga zatvara
-567 | [S-154 4s/6] Desni klik unutar prozora Neo DOS-a | ništa se ne otvara (unutrašnjost pripada programu)
-568 | [S-154 4t/1] Pogledaj vrh ekrana | traka sa Neo, Prozor, Izgled, Pomoć; desno ime prednjeg prozora
-569 | [S-154 4t/2] Klikni Izgled, pa Jezik | meni se spusti; jezik ide na sledeći
-570 | [S-154 4t/3] Drži desni taster na Neo, pređi desno do Pomoć i dole do Prvi koraci, pusti | meniji prate pokazivač; otvara se obilazak
-571 | [S-154 4t/4] Povuci prozor do vrha | naslovna traka staje ispod trake menija
-572 | [S-154 4t/5] Izgled › Bez trake menija, pa desni klik na radnu površinu › Traka menija gore | traka nestane, pa se vrati; oba se pamte posle restarta
-573 | [S-154 4u/1] `LOOKMENU`, pa `7` | krem prozori sa naslovnim trakama boje oraha i crveno-belim tkanim rubom, zelena površina; svaka reč na ćirilici
-574 | [S-154 4u/2] Pogledaj Neo DOS | odziv je `BOOT: Бре>`; odgovori na ćirilici
-575 | [S-154 4u/3] `RECNIK`, pa `RECNIK komsibut` | šaljiva reč sa značenjem, pa комшибут
-576 | [S-154 4u/4] `BRE` | kratak red kao Ајде, бре!
-577 | [S-154 4u/5] Otkucaj `ДИР` na СР rasporedu | isti spisak kao `DIR`
-578 | [S-154 4u/6] Win+L | opet Neo Srebro, radna površina na jeziku koji je imala
-579 | [S-154 4v/1] `SETENV look srbija` | Čika Bre na Traci levo od Dijane skida šajkaču tri sekunde; Dijana nosi crvenu maramu
-580 | [S-154 4v/2] Neo meni, stavka pozadine, koja nosi ime sledeće (tri puta) | Šumadija, Ručak u dvorištu, Vašar, pa opet Šumadija
-581 | [S-154 4v/3] `SETENV pozadina dvoriste`, pa `SETENV gozba jagnje` | dvorište sa stolom; jagnje na ražnju (prozore spusti na Traku da se vidi)
-582 | [S-154 4v/4] `SETENV gozba gibanica` | gibanica i proja umesto mesa
-583 | [S-154 4v/5] `SETENV cikabre ne`, pa `SETENV cikabre da` | Čika Bre ode, pa se vrati
-584 | [S-154 4w/1] `SETENV SAVE look srbija`, pa `RESTART` | ekran pri pokretanju u boji oraha i zelenoj sa crveno-belim linijama; ispod imena jedno od „Полако, бре.”, „Само да проври кафа.”, „Стиже, стиже.”; Dijanine reči pored nje
-585 | [S-154 4w/2] `BOOTLOG` | `Boot screen: Ja volim Srbiju.` sa istim redom latinicom
-586 | [S-154 4w/3] Pogledaj Merač (prozore spusti na Traku) | trake CPU i RAM su ražanj sa žarom i malim prasetom
-587 | [S-154 4w/4] `SETENV SAVE look silver`, `RESTART` | uobičajeni Neo Silver ekran
-588 | [S-154 4x/1] `RECNIK DODAJ zmajkafa = Kafa posle ponoći.` | `Dodato u rečnik: zmajkafa` (u ovom izgledu na ćirilici)
-589 | [S-154 4x/2] `RECNIK LISTA` | osam reči, pa zmajkafa, i 9 reči
-590 | [S-154 4x/3] `RECNIK DANA` | jedna reč sa značenjem; danas uvek ista
-591 | [S-154 4x/4] `SETENV SAVE look srbija`, `RESTART` | Neo DOS počinje sa Реч дана: ...
-592 | [S-154 4x/5] `RECNIK zmajkafa` | tvoja reč, na ćirilici, i posle restarta
-593 | [S-154 4y/1] Klikni Pomoć u traci menija gore | tri stavke: Pomoć, Prvi koraci, Rečnik (u ovom izgledu na ćirilici)
-594 | [S-154 4y/2] Klikni Rečnik | Neo DOS dolazi napred sa `RECNIK DANA` i rečju dana; Dijana kaže da reč čeka u Neo DOS-u
-595 | [S-154 4z/1] `SOUND FRULA`, `SOUND KUCANJE`, `SOUND TRUBA` (PC sa HD Audio, zvučnici uključeni) | brza fraza frule, dva kucanja, kratak udarac trube
-596 | [S-154 4z/2] `SETENV SAVE look srbija`, `RESTART` | posle reči dana frula zasvira jednom
-597 | [S-154 4z/3] `SETENV kolo 30s`, pa ne diraj miš i tastaturu | posle 30 s igrači u kolu pod noćnim nebom; kolo se okreće
-598 | [S-154 4z/4] Pomeri miš | radna površina se odmah vraća
-599 | [S-154 4z/5] `SETENV SAVE zvuk off`, `SETENV SAVE kolo off` | nema frule na startu, nema Kola
-600 | [S-154 4aa/1] `BENCH` | deset memorijskih redova, pa tri reda procesora; svaki ima broj, brzinu kao `1.5x` (prema Pi 5) i reč
-601 | [S-154 4aa/2] Pogledaj kraj | Neo mark prema QEMU, Pi 5, Zen 2 i Intel, i red Verdict
-602 | [S-154 4aa/3] `BENCH SAVE` | `Saved DH0:bench-result.txt (... bytes, anonymous)`
-603 | [S-154 4aa/4] `TYPE DH0:bench-result.txt` | procesor, jezgra, memorija i 13 rezultata; bez imena i serijskih brojeva
-604 | [S-154 4ab/1] `BENCH`, sačekaj presudu | prozor Neo SysInfo se otvori sam, sa tvojim procesorom gore
-605 | [S-154 4ab/2] Pogledaj trake | Ovaj PC u boji, pa QEMU, Pi 5, Zen 2, Intel, svaka sa brojem kao `3.1x`
-606 | [S-154 4ab/3] Zatvori ga, pa Neo › Neo SysInfo u traci menija | isti prozor se vraća bez novog BENCH-a
-607 | [S-154 4ab/4] Pomoć › Pomoć, klik na red BENCH (korak 424) | BENCH radi u Neo DOS-u, pa se otvori prozor
-608 | [S-154 4ac/1] `BENCH STANDARD` | šest ili sedam redova: cpu (1 nit i sve), pisanje i čitanje memorije, threads, fileio pisanje i čitanje, svaki sa brojem i Linux komandom
-609 | [S-154 4ac/2] Ako na računaru ima i Linux: tamo `sysbench cpu run` | broj događaja u sekundi blizu Neo cpu reda (nekoliko procenata razlike)
-610 | [S-153 4m/1?] `RECORD 10 10`, sačekaj 12 s, pa `RECORD` | `Take NN has` oko 100 slika i `They took 9.9 s: 10.0 pictures a second (asked for 10)`
-611 | [S-153 4m/2?] `RECORD 20`, pa odmah `RECORD`, pa opet posle 20 s | prvo `Recording take NN: N pictures so far`, pa `Take NN has` oko 100 i red `They took ...`
-612 | [S-153 4m/3?] `GRAB`, `DIR TEMP:` | oko 50 do 150 KB; strelica miša je na slici
-613 | [S-153 4m/4?] `TYPE T:nista` | `RAM:t/nista: no such file` i `(TEMP: and T: are both RAM:t/; TEMP lists what is there)`
-614 | [S-153 4q/7] Isključi PC iz struje, uključi, `DIR RAD:` | `RAD:` je prazan
-615 | [S-153 4r/1?] Levi Alt + Shift tri puta, gledaj polje na Traci | US, SR, СР, US
-616 | [S-153 4r/2?] Na СР otkucaj `ECHO ` (komandu na US) pa `Здраво` | slova se vide kako kucaš, i na ekranu i posle Enter
-617 | [S-153 4r/3?] `WRITE ram:a.txt Ја волим Србију`, pa `TYPE ram:a.txt` | ćirilični red, ne tačke
-618 | [S-153 4r/4?] Klikni polje na Traci tri puta | US, SR, СР, US
-619 | [S-153 4r/5?] Klikni dugme S·E na Traci (levo od Dijane) četiri puta | reči na radnoj površini idu engleski, srpski (latinica), srpski (ćirilica), pa opet oba; Dijana kaže svaki
-620 | [S-153 4r/6?] Ostavi ćirilicu, Neo meni › Ponovo pokreni | posle restarta radna površina je opet na ćirilici (na tvom PC-ju verovatno ne, vidi napomenu gore) (`Језик: српски, ћирилица` u Neo DOS-u)
-621 | [S-153 4r/7?] Pritisni i pusti sam Win taster, dva puta | Neo meni se otvori, pa zatvori; Win+L i dalje menja izgled
-622 | [S-153 4r/8?] I dalje na ćirilici, u Neo DOS-u: `HELP`, pa `TYPE nema.txt`, pa `SETENV lang sr` i opet `TYPE nema.txt` (korak 373) | pomoć na ćirilici, naredbe latinicom; `nema.txt: нема таквог фајла`, pa `nema.txt: nema takvog fajla`
-623 | [S-151 4k/1?] `GRAB` | `The screen is in TEMP:grab-001.qoi`, odmah (ispod sekunde)
-624 | [S-151 4k/2?] `DIR TEMP:` | `t/grab-001.qoi`, oko 100 do 300 KB na 1920 x 1080
-625 | [S-151 4k/3?] `RECORD 20`, pa pomeraj prozor, otvori Neo meni, kucaj u Neo DOS-u | sve ostaje glatko dok snima
-626 | [S-151 4k/4?] `RECORD` dok snima, pa ponovo posle 20 s | `Recording take 01: N pictures so far`, pa `Take 01 has N pictures` (oko 100; manje znači da je PC sporiji od 5 u sekundi na toj veličini, javi nam N)
-627 | [S-151 4k/5?] `RECORD 10 10` | oko 100 slika za 10 s; `RECORD STOP` u sredini ga zaustavlja
-628 | [S-151 4k/6?] `TEMP` | fajlovi, koliko KiB zauzimaju i `RAM: has ... MiB free`
-629 | [S-151 4k/7?] `TEMP CLEAN`, pa `TEMP` | `TEMP: is empty now (N files deleted)`, pa 0 fajlova
-630 | [S-151 4k/8?] `SETENV SAVE TEMPHOURS 1`, restart, `TEMP` | `files older than 1 hours`; `TEMP:` je prazan posle restarta
-631 | [S-151 4k/9?] `TYPE T:nista` | `T:` je isto mesto kao `TEMP:` (obično „no such file")
-632 | [S-151 4k/10?] Klikni malo dugme sa tri boje levo od `US` na Traci, tri puta | ICE, pa Roots, pa opet Neo Srebro; Dijana kaže svako ime
-633 | [S-151 4k/11?] Neo meni › Izgled, tri puta | ista tri izgleda; stavka kaže ime sledećeg
+1 | [S-175 4cj/1] `HELP KRATKO`, pa `HELP SVE` | dvanaest naredbi za početak; pa ceo spisak
+2 | [S-175 4cj/2] `STRUCNO ON`, `PREFS`, `STRUCNO OFF`, `PREFS` | prvo napredni redovi, pa svakodnevni
+3 | [S-175 4cj/3] `POPRAVI` | provera sistema i diska; imenovani poslednji zaustavljeni program i tačka povratka
+4 | [S-175 4cj/4] `MEMGUARD` | slobodna memorija u %, i kad čuvar progovara (10 %)
+5 | [S-175 4cj/5] `PREKRSILAC`, pa `POGOCI` | poznati pogodak zaustavljen, Neo DOS radi dalje; POGOCI pokazuje jedan red
+6 | [S-175 4cj/6] `TESTER REPORT` | izveštaj na stiku ima red Hits this session
+7 | [S-175 4cj/7] `PRIVATNOST ON`, `GRAB`, `KAMERA`, `PRIVATNOST OFF`, `GRAB` | GRAB i KAMERA odbijeni dok je uključeno; posle OFF slikanje ekrana opet radi
+8 | [S-175 4cj/8] `LOOK BIRAJ`, pa `LOOK BIRAJ 2`, pa `LOOK BIRAJ 1` | tri izgleda; Klasičan (Workbench), pa opet Neo Silver
+9 | [S-175 4cj/9] `LOOK FOTO USB0:<slika>.jpg` | deset boja iz fotografije, izgled se menja prema njoj
+10 | [S-175 4cj/10] `BACKUP STANJE`, `BACKUP DH0:`, `BACKUP STANJE` | još nijedna, pa najnovija kopija sa datumom
+11 | [S-175 4cj/11] `TASTERI` | četrnaest tastera radnog stola i Neo DOS-a; `KEYS FROM amiga` i dalje stara tabela
+12 | [S-175 4cj/12] `CONVERT notes.txt`, `CONVERT list.csv` | u šta svaki fajl može da se pretvori
+13 | [S-175 4cj/13] `NADJI SVE vrsta:slika u:USB0:`, `NADJI SVE velicina>1mb` | samo fotografije sa stika; samo veliki fajlovi
+14 | [S-175 4cj/14] `MAKEDIR DH0:app`, `ECHO hi > DH0:app/a.txt`, `SVUDA PACK DH0:app DH0:app.neoapp` | tekstualna traka do 100 %, pa Napravljen paket
+15 | [S-175 4cj/15] `LOOK UNUTRA DH0:app.neoapp` | manifest i a.txt, označeni izvor, čitljiv
+16 | [S-175 4cj/16] `RENAME DH0:app/a.txt DH0:app/b.txt` | ispod: UNDO ili Win+U vraća staro ime
+17 | [S-175 4cj/17] `TYPE nema.txt` | greška, pa Šta sad? STASAD kaže sledeći korak
+18 | [S-175 4cj/18] `STARTER` do kraja | Prvi start je trajao N s (cilj je ispod dva minuta)
+19 | [S-175 4cj/19] `HELP KRATKO` na srpskom (`LANG sr`) | Za početak, naredbe sa <fajl>
+20 | [S-175 4cj/20] Izbroj klikove za 20 poslova iz docs/CLICKS.sr.md na radnom stolu | upiši broj u kolonu Sto danas; preko tri je greška
+21 | [S-175 4ck/1] Meni za start › debug (Bedem walls in the kernel heap), pa `BEDEM` | zidovi uključeni; red samotesta Bedem ok; jedan prepisan zid (od samog testa)
+22 | [S-175 4ck/2] Običan start, `BEDEM` | nije uključen u ovom startu, i kako se uključuje
+23 | [S-175 4ck/3] `CUVAR ON FULL DATESTAMP`, `PREKRSILAC` | ispod Kosača: Enforcer hit: sa datumom, razlogom i adresom
+24 | [S-175 4ck/4] `NADJI` | Program: crash, code +0x.., adresa kao memorija kernela
+25 | [S-175 4ck/5] `POGOCI`, restart, `TYPE DH0:system/hits.log` | pogodak je i posle restarta na disku
+26 | [S-175 4ck/6] `TESTER REPORT` | izveštaj ima Zero hits rule i Heap walls (Bedem)
+27 | [S-175 4ck/7] Kopiraj WAV-ove u `DH0:book/`, `PUSTI DH0:book/`, restart dok svira drugi, opet `PUSTI DH0:book/` | fajlovi jedan za drugim; drugi put Nastavljam od 2
+28 | [S-175 4ck/8] `AUTOSAVE`, `AUTOSAVE EVERY 120` | spisak programa; snimak na svaka 2 minuta
+29 | [S-175 4ck/9] `TOUR KARTICE` | pet kartica
+30 | [S-175 4ck/10] `LOCALECHECK`, `LOCALECHECK en` | Ništa ne nedostaje
+31 | [S-175 4ck/11] Kopiraj PDF i WAV u `DH0:Downloads/`, `PREUZIMANJA`, `PREUZIMANJA DO` | gde koji ide; pa traka do 100 % i 2 fajlova premešteno
+32 | [S-175 4ck/12] `NADJI SVE novo:1 u:DH0:` | samo današnji fajlovi
+33 | [S-175 4ck/13] `ECHO # Naslov > DH0:a.md`, `CONVERT DH0:a.md TO HTML`, otvori a.html u Windows-u | veb strana sa naslovom
+34 | [S-175 4ck/14] Win+A › Tišina, pa opet Tišina | bez zvukova i kretanja; pa nazad
+35 | [S-175 4ck/15] Win+A › Privatnost, pa `GRAB`, pa opet Privatnost | slika ekrana odbijena, pa dozvoljena
+36 | [S-175 4ck/16] Traka menija › Neo › Popravi računar | POPRAVI radi u Neo DOS-u
+37 | [S-175 4ck/17] `STRUCNO ON quill`, `STRUCNO` | Stručno za quill: uključeno; prekidač profila kakav je bio
+38 | [S-175 4ck/18] `LOOK FOTO` sa bledom fotografijom (sneg, nebo) | Naglasak potamnjen da se čita
+39 | [S-175 4ck/19] Neka poslednja kopija bude starija od nedelju dana, restart | jedan red Poslednja rezervna kopija je od pre N dana
+40 | [S-175 4ck/20] `MEMGUARD 50` na zauzetom računaru | mirna kartica u Neo DOS-u i obaveštenje na Traci
+41 | [S-175 4ck/21] `SOUND`, `SOUND TEST`, `BOOTLOG sound` na WRX80 | veb kamera kao a microphone only; USB karta ploče nađena, ili red koji kaže zašto (fotografija)
+42 | [S-175 4cl/1] `TESTER` | Test zadaci ovog ISO-a: broj zadataka iz Word fajla
+43 | [S-175 4cl/2] `TESTER TASKS`, pa `TESTER TASKS 21` | 20 zadataka sa istim brojevima kao u Wordu, svaki sa listom i redom u zagradi, [S-174 4cd/1]; Dalje: TESTER TASKS 21
+44 | [S-175 4cl/3] `TESTER KRENI 5`, označi tri zadatka, pa K | prvo zadatak 5; na kraju Upisano USB0:tester-results.txt
+45 | [S-175 4cl/4] Otvori `tester-results.txt` sa stika na Windows-u | jedan red po zadatku sa tvojom oznakom i komentarom, zbir na kraju
+46 | [S-175 4cl/5] Prikaz › Snimak ekrana › Slikaj sada sa utaknutim stikom | Dijana kaže da je slika na stiku; meni nije na slici
+47 | [S-175 4cl/6] Pogledaj ugao posle 5 | mala slika ekrana sa Na stik i Pošalji…, šest sekundi
+48 | [S-175 4cl/7] Win+Shift+P, pa Pošalji… u uglu | Neo DOS pokaže mesta za SENDTO za tu sliku
+49 | [S-175 4cl/8] Prikaz › Snimak ekrana › Snimaj video / stani dvaput | snimanje počne, pa stane; kadrovi na stiku
+50 | [S-175 4cl/9] Otvori Prikaz sa dugmetom jezika na S·E | nijedna stavka ne ulazi u susednu kolonu; znaci › i … se vide
+51 | [S-175 4cl/10] `CUVAR GLANCE`, pa `CUVAR TEST` | taman ekran, vreme i datum u tamnosivoj; pomeranje vraća sto
+52 | [S-175 4cl/11] `FIOKE` (ili `PROGDATA`) | fioke programa u PROGDATA: (možda još nijedna)
+53 | [S-175 4cl/12] `SOUND` na WRX80 (kao 4ck red 21) | veb kamera je a microphone only; fotografija `BOOTLOG sound`
+54 | [S-175 4cm/1] `PERO PISI Šoping lista`, `PERO PISI - hleb` | Kept in DH0:Documents/soping-lista.md, bez pitanja za čuvanje
+55 | [S-175 4cm/2] `PERO NASLOV Badnje veče`, pa `PERO POSLEDNJI` | fajl dobija novo ime; poslednji redovi i mesto gde si stao
+56 | [S-175 4cm/3] Klikni mali zupčanik dole desno na prozoru Neo DOS-a | Neo DOS pokaže Settings for Neo DOS
+57 | [S-175 4cm/4] `ZAKACI desk keyboard`, pa `LUX desk` | keyboard pod Napred, ostalo pod Još; `OTKACI desk ALL` vraća prve tri
+58 | [S-175 4cm/5] `FX TEST` na WRX80 | red i obaveštenje: ms po slici za Isključeno, Mirno i Puno (fotografija)
+59 | [S-175 4cn/1] `JEDNOSTAVNO ON`, pa `HELP` | Jednostavno: uključeno; HELP pokazuje dvanaest naredbi za početak; `JEDNOSTAVNO OFF` vraća Stručno i efekte
+60 | [S-175 4cn/2] `JEDNOSTAVNO QUILL ON`, pa `JEDNOSTAVNO QUILL` | Jednostavno za quill: uključeno
+61 | [S-175 4cn/3] `VIDEO NASLOVI`, pa `VIDEO NASLOV slava Srećna slava!` | pet vrsta naslova; Naslov: DH0:Videos/titles/slava-srecna-slava.ass; pogledaj ga sa `TYPE`
+62 | [S-175 4cn/4] Kopiraj taj `.ass` fajl na stik i otvori neki video sa njim u VLC-u ili mpv-u na Windows-u | naslov u sredini pet sekundi, polako se pojavi i nestane (fotografija)
+63 | [S-175 4cn/5] `DRIVERS MAP`, pa `DRIVERS TRY <broj tvog SATA-a> NATIVE`, pa `DRIVERS BACK <broj>` | izabrano: native, odmah se pokrene MOUNT kao proba; nazad na native
+64 | [S-175 4cn/6] `MOUNT` na WRX80 sa SATA diskom | svaki SATA disk kaže NCQ, 32 deep (ili no NCQ) (fotografija)
+65 | [S-175 4cn/7] `MOUNT PONOVO` | SATA ports looked at again: 0 new disk(s), 0 pulled out
+66 | [S-175 4co/1] Klikni vreme na Traci | Dijana kaže datum, a Neo DOS pokaže ovaj mesec sa brojevima nedelja, danas označen sa `<`
+67 | [S-175 4co/2] `CAL SLAVA 19.12 Sveti Nikola`, pa `CAL 2026-12` i `CAL 2027` | `19S` u decembru; cela 2027. po tri meseca u redu, praznici označeni sa `*` (fotografija)
+68 | [S-175 4co/3] `TAJMER 1`, pa zatvori ili spusti Neo DOS i sačekaj minut | obaveštenje TIMER 1 min i Dijana kaže Vreme je isteklo!
+69 | [S-175 4co/4] `STOPERICA`, sačekaj, `STOPERICA KRUG`, `STOPERICA STANI` | krug i ukupno u minutima, sekundama i desetinkama
+70 | [S-175 4co/5] `RASPORED WINDOWS` | traka menija gore odmah nestane; Neo dugme na Traci otvara Neo meni
+71 | [S-175 4co/6] Otvori Kalkulator ili prozor dobrodošlice i pritisni Alt+F4 | prozor se zatvori; Neo DOS ode na Traku i Dijana kaže zašto
+72 | [S-175 4co/7] `RASPORED KLASICNI` | traka menija se vrati
+73 | [S-175 4cp/1] `PRELAZAK WINDOWS PROBA` (EN `COMEOVER WINDOWS PRETEND`) | Windows disk (DH1: ili USB0:) i tvoja fascikla pod `Users/`; koliko fajlova ima u Dokumentima, Slikama, Muzici, Videu i na Radnoj površini; Obeleživači iz Chrome-a ili Edge-a ako ih imaš; ništa se ne kopira (fotografija)
+74 | [S-175 4cp/2] Ako pokaže više ljudi: `PRELAZAK WINDOWS PROBA KORISNIK <ime>` | plan za tu fasciklu
+75 | [S-175 4cp/3] `PRELAZAK WINDOWS` (dodaj `KORISNIK <ime>` ako treba) | brojevi po fasciklama, Obeleživači uvezeni, Gotovo: ... Izveštaj: DH0:work/windows/comeover.txt; sa mnogo fajlova potraje (fotografija)
+76 | [S-175 4cp/4] `DIR DH0:work/windows/Documents/` i `TYPE` stari .txt na srpskom | fajlovi su tu; stari tekstovi sa č, ć, š, ž se vide kako treba (pretvoreni su u UTF-8)
+77 | [S-175 4cp/5] Posle toga pokreni Windows | sve je i dalje tamo: Neo je samo kopirao
+78 | [S-175 4cp/6] `PRELAZAK WINDOWS` još jednom | 0 kopirano, N već tu: drugi put donosi samo novo
+79 | [S-175 4cp/7] `VODIC`, pa `VODIC PRELAZAK` i `VODIC NASLOV` | spisak ima Prelazak sa Windowsa i Naslov za film; svaki vodič pita, pokaže plan, pa uradi
+80 | [S-175 4cp/8] Neo meni › Izgled › Svetlo okno, ili `SETENV SAVE look bright` | svetao, miran sto sa plavim akcentom i zaobljenim uglovima; Win+L ide dalje na Neo Srebro (fotografija)
+81 | [S-175 4cq/1] `TASTATURA SA WINDOWSA PROBA` (EN `KEYMAP FROM WINDOWS PRETEND`) | tastature koje je tvoj Windows imao (na primer srpska latinica, srpska ćirilica, engleska (SAD)) i Neo raspored za svaku; ništa se ne menja (fotografija)
+82 | [S-175 4cq/2] `TASTATURA SA WINDOWSA` | isti spisak, pa Tastatura: SR (ili prva nađena); sa dve ili više: Alt+Shift menja raspored kao na Windowsu
+83 | [S-175 4cq/3] Pritisni Alt+Shift i otkucaj nekoliko slova | raspored na Traci se promeni i slova ga prate
+84 | [S-175 4cq/4] Pokreni Neo sa stika i zapamti koliko traje do stola | otprilike brzo kao ranije (dva velika programa su sada spakovana na stiku i raspakuju se pri startu); `SYSCHECK` kaže da je sistem čitav
+85 | [S-175 4cr/1] `PRELAZAK WINDOWS PROBA` | posle plana: Programi sa ovog Windowsa i Neo program za svaki, po jedan red za svaki program koji Neo zna u Program Files (Office, Firefox, VLC, 7-Zip, GIMP...) sa naredbom za probu (fotografija)
+86 | [S-175 4cr/2] `POCETAK` (EN `STARTER`) | prvi redovi su odjednom na srpskoj latinici, srpskoj ćirilici i engleskom; pitanje 1 nudi sr, cyr, en ili oba
+87 | [S-175 4cr/3] `SETENV SAVE look bright`, pa `SVETLO TAMNO UKLJ` (EN `BRIGHT DARK ON`) | isti izgled sa tamnim panelima i svetloplavim akcentom (fotografija); `SVETLO TAMNO ISKLJ` vraća svetle panele
+88 | [S-174 4cd/1] Prikaz › Izaberi izgled… | tri kolone, 27 izgleda, svaki sa malom slikom; slika
+89 | [S-174 4cd/2] Izaberi Staklo, pa `GLASS SOLID ON`, pa `GLASS SOLID OFF` | naslovi uzimaju boju stola iza sebe sa svetlim sjajem; SOLID: jedna mirna boja
+90 | [S-174 4cd/3] Izaberi Retro prozor, pa `RETRO 31`, `RETRO ME`, `RETRO 95` | tirkizni sto, sivi 3D prozori; 3.1 i 95 tamnoplav naslov, ME prelaz iz tamnoplave u svetloplavu
+91 | [S-174 4cd/4] Izaberi GEM, pa `GEM DROP ON` i pređi pokazivačem preko naslova menija | zeleni sto, naslovi sa tačkicama; meniji padaju čim pokazivač dodirne naslov, bez klika; `GEM DROP OFF` vraća klik
+92 | [S-174 4cd/5] Izaberi Štamparski sto | sivi sto, beli prozori sa lenjirom u milimetrima ispod svakog naslova
+93 | [S-174 4cd/6] Izaberi Lila pad | lila nebo i pod od pločica do horizonta; slika
+94 | [S-174 4cd/7] Izaberi Turbo crno, pa `TURBO 16`, pa `TURBO 8` | 8-bit: crno sa crvenom mrežom; 16-bit: tamnoplav sto i hromirani naslovi
+95 | [S-174 4cd/8] Izaberi Noćnu mačku, pa `NIGHTCAT PURPLE` | crno i crveno-narandžasto sa teškim ivicama; pa ljubičasto
+96 | [S-174 4cd/9] Win+L kroz Meki dok, Inje, MiNT i Čisto sivo | Meki dok svetao i plav, Inje tamno staklo, MiNT sivi 3D sa plavim naslovom; naslovi Čisto sivo svetli gore sa zeleno-sivom linijom
+97 | [S-174 4cd/10] Prikaz › Centrala tema, klikni boje u dva reda, pa Sačuvaj | boje se menjaju odmah; Neo DOS piše DH0:central.theme; Natrag vraća raniji izgled; `THEME LOAD DH0:central.theme` vraća tvoj
+98 | [S-174 4cd/11] Prikaz › Vremeplov izgleda, klikni 1985 GEM, pa `DOBA 2007` | sto postaje GEM, pa Staklo; Dijana imenuje svaki
+99 | [S-174 4cd/12] `GRAMOFON SKIN cdtv`, klikni disk | Gramofon pokazuje crni plejer sa kompakt diskom; okreće se, a mala vizualizacija svira pored Svira
+100 | [S-174 4cd/13] ICE izgled i Workbench dok Gramofon svira (`GRAMOFON SKIN look`) | ICE: zelene i crvene trake na crnom; Workbench: copper trake boja
+101 | [S-174 4cd/14] `ACCESS CAPTIONS ON`, pa `CLASH` i `BASIC BEEP 200, 440` | obaveštenje sa zvukom opisanim rečima za svaki
+102 | [S-174 4ce/1] Pogledaj ispod Merača (desno) uz Neo srebro | mali prozor u kome se kreće platinasta kugla; slika
+103 | [S-174 4ce/2] `EFFECTS FULL`, pa `EFFECTS CALM`, pa `EFFECTS OFF` | kugla se kreće brzo, pa sporo, pa stoji
+104 | [S-174 4ce/3] `ANIMACIJA yugo`, `ANIMACIJA spit`, `ANIMACIJA roots`, `ANIMACIJA brass`, `ANIMACIJA ql`, pa `ANIMACIJA look` | scena za scenom (gurani Fića, ražanj, ploča, zupčanici, QL boje), pa opet scena izgleda
+105 | [S-174 4ce/4] Prikaz › Stanar (sledeći) četiri puta | Dijana na Traci postaje prase, mačka, šimpanza, pa monogram NB; logo levo na Traci prati; slika
+106 | [S-174 4ce/5] Restartuj Neo | izabrani stanar je i dalje tu
+107 | [S-174 4ce/6] `STANAR dijana`, pa izgled Korenje | Dijana sa kapom se vratila
+108 | [S-174 4ce/7] `ZVUCI`, pa `ZVUCI AUTO` | spisak šest setova; AUTO pušta zvuk početka za uključeni izgled (preko USB ili HD Audio zvuka)
+109 | [S-174 4ce/8] `ZVUCI PLAY error ql`, `ZVUCI PLAY mail roots`, `ZVUCI PLAY done brass` | tri različita zvuka: dubok QL bip, marimba, rog
+110 | [S-174 4ce/9] Uz `ZVUCI AUTO` otkucaj `xyzzy` | zvuk greške iz seta izgleda; `ZVUCI OFF` ga opet utiša
+111 | [S-174 4ce/10] `RITAM kick=X...X...X...X... TEMPO=120` | dok svira, ugao se kreće u taktu, okvir zasvetli na taktu i skaču tri male trake
+112 | [S-174 4ce/11] `BEZMREZE ON`, pa `BEZMREZE OFF` | ceo sto postaje crno na beličastom papiru, Dijana to kaže; OFF vraća izgled
+113 | [S-174 4ce/12] `PAPIR ON`, pa `PAPIR OFF` | isti izgled Papir ručno
+114 | [S-174 4ce/13] `KALENDAR UMANJI`, `KALENDAR UMANJI`, `KALENDAR UVECAJ`, pa samo `KALENDAR` | mesec, pa godina, pa opet mesec; samo KALENDAR otvara poslednji nivo
+115 | [S-174 4ce/14] Pogledaj red Procesi u Meraču na Threadripper-u | broj vati (na primer 45 W) ispred broja procesa; uporedi sa `ENERGIJA`
+116 | [S-174 4cf/1] `RECEPT SAVE`, pa `RECEPT SHOW` | Recipe: N settings in DH0:neo.recipe; SHOW ih nabraja (izgled, jezik i ostalo)
+117 | [S-174 4cf/2] `COPY DH0:neo.recipe TO USB0:`, pa na Windows-u otvori neo.recipe u Notepad-u | jedno podešavanje po redu, ime vrednost
+118 | [S-174 4cf/3] `POLICA ADD DH0:neo.recipe`, `POLICA`, `POLICA COPY TO USB0:`, `POLICA CLEAR` | polica pokazuje fajl, COPY ga stavlja na stik, CLEAR prazni policu
+119 | [S-174 4cf/4] Stavi .gpx fajl sa telefona ili sata na stik, pa `GPX USB0:<fajl>.gpx` | tačke, dužina u km, uspon u m, vreme i tempo; uporedi sa aplikacijom iz koje je
+120 | [S-174 4cf/5] `ULICE "Knez Mihailova ulica 12 i Main Street 5"` | dve adrese, svaka sa linkom za OpenStreetMap
+121 | [S-174 4cf/6] Sačuvaj RSS izvor kao fajl na stik (u pregledaču: Sačuvaj stranicu kao… na adresi izvora), pa `VESTI USB0:<fajl>.xml` | ime izvora i do 12 naslova
+122 | [S-174 4cf/7] `GOVORI Zdravo Neo` | mali robotski glas kroz zvučnike (USB ili HD Audio); uz `ACCESS CAPTIONS ON` reči se i vide
+123 | [S-174 4cf/8] `PROVERIMODUL BOOT:bin/neodos` | ELF 64-bit, x86_64, program, SHA-256, In the system's list: yes
+124 | [S-174 4cf/9] `QUILL LETTER USB0:dopis.md`, pa `QUILL EXPORT USB0:dopis.md PDF` | službeni dopis sa današnjim datumom; na Windows-u se PDF otvara spreman za štampu
+125 | [S-174 4cf/10] `QUILL MAIL USB0:dopis.md TO neko@example.org SUBJECT Proba` | USB0:dopis.eml; na Windows-u se otvara u Outlook-u ili Thunderbird-u sa tekstom
+126 | [S-174 4cf/11] Napravi malu tabelu u Excel-u ili LibreOffice-u (brojevi i SUM), sačuvaj kao .xlsx na stik, pa `TABLICA USB0:<fajl>.xlsx` | tabela sa izračunatim zbirom
+127 | [S-174 4cf/12] `TABLICA USB0:<fajl>.xlsx SAVE USB0:nova.xlsx`, otvori nova.xlsx na Windows-u | Excel ili LibreOffice je otvara sa istim brojevima i formulom
+128 | [S-174 4cf/13] `PRAVOPIS IJEKAVSKI`, pa `PRAVOPIS "mleko i reka"`, pa `PRAVOPIS OBA` | označi mleko → mlijeko i reka → rijeka; OBA opet prihvata oba
+129 | [S-174 4cf/14] `PACK USB0:arhiva.zip DH0:`, pa `DIR USB0:arhiva.zip/` i `TYPE USB0:arhiva.zip/neo.recipe` | arhiva prikazana kao fioka; fajl ispisan iz nje
+130 | [S-174 4cf/15] `CUVAR BOING`, pa `CUVAR TEST` | kockasta lopta skače preko poda sa mrežom; pomeranje miša je prekida; i `CUVAR STARS` i `CUVAR CLOCK`; slika
+131 | [S-174 4cf/16] `CUVAR 1`, pa ostavi računar minut | čuvar se sam uključi
+132 | [S-174 4cf/17] `POVERENJE ON` | obojena traka levo na svakoj naslovnoj traci (plava za Neo prozore, zelena za programe); `POVERENJE OFF`
+133 | [S-174 4cf/18] `GLYPH ON`, pa `NOTIFY Proba` | red malih tačaka uz gornju ivicu Trake zasvetli i kratko trči
+134 | [S-174 4cf/19] `KONCERT ON`, pa `RITAM kick=X...X...X...X... TEMPO=120` | dok svira, ceo ekran je svetlosna predstava; pomeranje miša je prekida
+135 | [S-174 4cf/20] `LOOK FOR hello-window ice`, pa `hello-window` i zatvori njegov prozor | sto postane ICE dok program radi, pa se vrati; `LOOK FOR hello-window OFF`
+136 | [S-174 4cf/21] `VOODOO` i `SLOGAN` | kocka od žica koja se vrti i red o prvim 3D karticama; slogan dana
+137 | [S-174 4cg/1] `BASIC 10 ZA I = 1 DO 3: STAMPAJ I: SLEDECI I` | 1, 2 i 3 u tri reda: program sa srpskim rečima radi
+138 | [S-174 4cg/2] `WRITE DH0:p.bas 10 ZA I = 1 DO 2: STAMPAJ I: SLEDECI I`, pa `BASIC SHOW DH0:p.bas EN` i `BASIC SHOW DH0:p.bas CIR` | isti program sa FOR, PRINT, NEXT, pa sa ЗА, ШТАМПАЈ, СЛЕДЕЋИ; `JEZIK KEYWORDS CIR` čini ćirilicu podrazumevanom
+139 | [S-174 4cg/3] Otkucaj `plu` i pritisni Tab; otkucaj `sa` i pritisni Tab dva puta | prvo postane `plumb `; drugo izlista SAVER, SAMPLES i ostale naredbe koje tako počinju
+140 | [S-174 4cg/4] `ADRESA PERO NEW DH0:a.md` | Pero napravi fajl, kao `QUILL NEW DH0:a.md`
+141 | [S-174 4cg/5] Stavi `ADDRESS QUILL` u skriptu (`ECHO ADDRESS QUILL > DH0:s1`) i pokreni `EXECUTE DH0:s1` | Brava: skripta hoće da upravlja portom QUILL; posle `ADDRESS ALLOW QUILL` skripta sme
+142 | [S-174 4cg/6] `MAKRO RECORD m1`, `VER`, `DATE`, `MAKRO STOP`, pa `MAKRO PLAY m1` | VER i DATE se izvrše sami
+143 | [S-174 4cg/7] `MAKRO BASIC m1`, pa `TYPE DH0:macros/m1.bas` i `BASIC DH0:macros/m1.bas` | Neo BASIC program sa redovima `DOS "ver"` koji radi isto
+144 | [S-174 4cg/8] `TTP dir`, otkucaj `DH0:`, Enter; pa opet `TTP dir` i samo Enter | izvrši se DIR DH0:; drugi put ponude se i upotrebe prošli parametri
+145 | [S-174 4cg/9] `POSALJI https://neo.rs`, `POSALJI "Knez Mihailova ulica 12"`, `POSALJI DH0:t.csv` | strana Putnika, adresa sa linkom za mapu, tabela
+146 | [S-174 4cg/10] `PLUMB ADD .txt type {}`, `PLUMB RULES` | tvoje pravilo je prvo na spisku
+147 | [S-174 4cg/11] `OMILJENI ADD Gramofon`, `OMILJENI ADD Sat`, `OMILJENI`, `OMILJENI RUN 1` | dve velike pločice; RUN 1 pokreće prvu (najviše 8)
+148 | [S-174 4cg/12] `PIKTOGRAM kafa`, `PIKTOGRAM kuća`, `PICTO LIST` | šolja kafe i kuća od velikih tačaka; 24 imena na srpskom i engleskom
+149 | [S-174 4cg/13] `POCETAK` | tri pitanja (jezik, izgled, moto dana); svaki odgovor se pamti
+150 | [S-174 4cg/14] Kopiraj .csv iz Windows-a (Excel: Sačuvaj kao CSV) na stik, pa `TABLICA USB0:<fajl>.csv`, pa sa `WHERE <kolona>=<vrednost> SORT <kolona>` | poravnata tabela; samo traženi redovi, sortirani (brojevi kao brojevi)
+151 | [S-174 4cg/15] `QUILL LETTER DH0:l.md`, `QUILL MAIL DH0:l.md TO ti@primer.rs`, pa `ODLAZNA ADD DH0:l.eml 2`, `ODLAZNA`, `ODLAZNA UNDO 1` | pismo čeka dva minuta i može da se vrati
+152 | [S-174 4cg/16] `SETENV SAVE myname Vojin`, `SETENV SAVE myplace Beograd`, pa `SABLON USE hvala DH0:h.txt TO Jovane` i `TYPE DH0:h.txt` | Beograd, <danas>, Poštovani Jovane, i tvoje ime na kraju
+153 | [S-174 4cg/17] `ZBORNO SET Izlet "Trg Republike 1, Beograd"`, `ZBORNO` | zborno mesto sa linkom za OpenStreetMap
+154 | [S-174 4cg/18] `ASSIGN W: DH0:`, `ASSIGN W: USB0: ADD`, `ASSIGN LAYERS W: README` | dva sloja; README dolazi sa DH0:
+155 | [S-174 4cg/19] Otkucaj `foo`, pa `STASAD` | šta dalje: HELP, Tab ili program iz BIN:
+156 | [S-174 4cg/20] `PERO MAP DH0:l.md "Kalemegdan, Beograd"`, `TYPE DH0:l.md` | link za mapu na kraju pisma
+157 | [S-174 4cg/21] `DISC IMAGE DH0:iso/ TO DH0:x.iso` (posle `ECHO hello > DH0:iso/a.txt`), pa `DIR DH0:x.iso/` i `TYPE DH0:x.iso/a.txt` | slika se sama montira kao CD0:; hello
+158 | [S-174 4ch/1] `FOKUS RAD`, pa dvaput `NOTIFY Test`, pa `FOKUS ISKLJUCI` | prvo obaveštenje čeka, drugo zvoni (ista poruka za 15 minuta); FOKUS ISKLJUCI pokaže šta je čekalo
+159 | [S-174 4ch/2] `FOKUS DOZVOLI Mama`, `FOKUS UCENJE`, `NOTIFY Mama zove`, `FOKUS ISKLJUCI` | poruka sa Mama prođe odmah
+160 | [S-174 4ch/3] `IGRA ON`, pogledaj prozore, pa `IGRA OFF` | efekti isključeni (bez senki i pokreta), pa vraćeni kako su bili
+161 | [S-174 4ch/4] `ZVUKPROFIL TIHO DO <vreme za 2 minuta>`, otkucaj `xyzzy`, sačekaj, otkucaj `ver` | nema zvuka greške; posle tog vremena vreme je isteklo, opet Obično
+162 | [S-174 4ch/5] `UMESTO word`, `UMESTO photoshop`, `UMESTO` | Neo program za svaki; ceo spisak od 22
+163 | [S-174 4ch/6] `RIZNICA DOSEG games`, pa `RIZNICA DOSEG` | fajlovi, mreža, kamera i mikrofon običnim rečima, uz boju poverenja
+164 | [S-174 4ch/7] `CPU FIT` | x86-64-v3 i glavno Neo izdanje na Threadripper-u
+165 | [S-174 4ch/8] Firefox, Chrome ili Edge: izvezi obeleživače u HTML na stik; `OBELEZIVACI UVEZI USB0:<fajl>.html`, pa `OBELEZIVACI` i `OBELEZIVACI NADJI <reč>` | obeleživači sa adresama; drugi uvoz ne dodaje ništa
+166 | [S-174 4ch/9] `MOUNT` Windows particiju, `OBELEZIVACI GDE`, pa `OBELEZIVACI UVEZI <disk>:Users/<ti>/AppData/Local/Google/Chrome/User Data/Default/Bookmarks` | Chrome obeleživači pravo sa Windows-a
+167 | [S-174 4ch/10] `WRITE DH0:privatno/a.txt tajna`, `TREZOR ZAKLJUCAJ DH0:privatno/ <lozinka od 8+>`, `DIR DH0:privatno/`, `TREZOR OTVORI DH0:privatno/ <lozinka>`, `TYPE DH0:privatno/a.txt` | samo a.txt.locked, prikazan ključ za oporavak; posle OTVORI tekst je opet tu
+168 | [S-174 4ch/11] Zaključaj opet, pa `TREZOR OTVORI DH0:privatno/ <ključ za oporavak>` | otvara se i ključem za oporavak
+169 | [S-174 4ch/12] `TREKER PUSTI` | kratka melodija: vodeći glas, bas i bubnjevi
+170 | [S-174 4ch/13] Kopiraj MP4 ili MKV sa Windows-a na stik, `VIDEO INFO USB0:<fajl>` | trajanje, veličina slike i kodeci (na primer avc1, mp4a ili V_VP9)
+171 | [S-174 4ch/14] `VIDEO MOTOR`, `VIDEO IZVOZ` | Intel Arc: oneVPL / VA-API; tri izvoza
+172 | [S-174 4ch/15] `WRITE DH0:t.txt Zdravo, ljubav i džem`, `PRETVORI DH0:t.txt U CIR`, `TYPE DH0:t.cir.txt` | Здраво, љубав и џем; obaveštenje Pretvoreno
+173 | [S-174 4ch/16] Stavi Kickstart ROM (iz Amiga Forever ili sa tvoje Amige) na stik, `AMIGA ROMS` | fajl, veličina i verzija Kickstart-a
+174 | [S-174 4ch/17] `PUTANJA DH0:s/startup` | DH0: › s › startup i šta je pored svakog dela
+175 | [S-174 4ch/18] `JEDANPOSAO ON`, `WIZARD language`, Q za kraj, `JEDANPOSAO OFF` | ime vodiča krupno u okviru
+176 | [S-174 4ch/19] Na radnom stolu desni klik u gornjem pojasu ekrana gde nema prozora | spusti se meni iznad pokazivača (prvi, ako iznad nema naslova)
+177 | [S-174 4ch/20] `NADJI SVE bench` | naredba, tema pomoći i podešavanja sa tom reči
+178 | [S-174 4ch/21] `INSTALL UPDATE` sa novog stika (kao ranije), restart, pogledaj prve redove, pa `TACKAPOVRATKA` | Tačka povratka: N podešavanja sačuvano pre osvežavanja; posle restarta jednom Neo je osvežen…; TACKAPOVRATKA pokaže datum. O sistemu mora da pokaže novi build
+179 | [S-174 4ci/1] `LAKSE 4`, pa `LAKSE 1` | krupniji tekst, veća površina i visok kontrast; pa opet obično
+180 | [S-174 4ci/2] `TISINA ON`, `NOTIFY Test`, pa `TISINA OFF` | bez zvukova, bez kretanja, obaveštenje čeka; OFF vraća sve i pokazuje šta je čekalo
+181 | [S-174 4ci/3] `LOOK TRY starke`, pa `LOOK BACK` | izgled Starke na trenutak, pa opet stari
+182 | [S-174 4ci/4] `LOOK TRY glass`, `LOOK KEEP`, restart | Staklo ostaje i posle restarta
+183 | [S-174 4ci/5] `TYPE S:startup-sequence`, pa `NASTAVI`, pa `NASTAVI 1` | fajl je na spisku skorašnjeg rada, NASTAVI 1 ga opet pokazuje; spisak ostaje i posle restarta
+184 | [S-174 4ci/6] `POSALJIU S:startup-sequence`, pa `POSALJIU S:startup-sequence USB` | mesta gde može; pa kopija na stiku
+185 | [S-174 4ci/7] `RADNJE DH0:.txt`, pa `RADNJE DH0:.txt 1` | radnje za tekstualne fajlove; 1 svaki pretvara u ćirilicu
+186 | [S-174 4ci/8] `OSOBINE DH0:notes.txt author=Vojin rating=5`, `UPIT author=voj` | fajl je nađen po osobini
+187 | [S-174 4ci/9] `SLIKE UVEZI` sa telefonom ili karticom, pa isto još jednom | nove slike u DH0:Photos/<godina-mesec>/, drugi put sve već uvezenih
+188 | [S-174 4ci/10] `TITLOVI USB0:film.mkv` sa `film.sr.srt` pored | fajl titlova, označen kao srpski; `TITLOVI USB0:film.sr.srt` pokazuje prve redove
+189 | [S-174 4ci/11] `OTVORI DH0:list.csv`, `OTVORISA .csv sheet`, `OTVORI DH0:list.csv`, `OTVORISA .csv DEFAULT` | prvo kao tabela, pa u Tablici, pa opet tabela
+190 | [S-174 4ci/12] otkucaj nekoliko naredbi, restart, Ctrl+R posle `dir` | istorija je preživela restart; Ctrl+R vraća poslednji red sa dir
+191 | [S-174 4ci/13] `DRIVERS MAP` | svaki uređaj: Neo (svoj), Linux domen ili još niko, sa zbirom
+192 | [S-174 4ci/14] `BRZINA ISTORIJA` posle dva-tri starta | startovi sa vremenima; spor start je imenovan
+193 | [S-174 4ci/15] kopiraj podebljanu reč sa veb strane ili iz Pera, pa `ISECCI OBICNO` | isečak je običan tekst (bez zvezdica, oznaka i zakrivljenih navodnika)
+194 | [S-174 4ci/16] `RECIPE SAVE`, promeni izgled, `RECIPE SHOW` | red izgleda je označen sa sadašnjom vrednošću; ostali isto*
+195 | [S-174 4ci/17] `NADJI SVE bech` | ništa, pa Možda si mislio: bench
+196 | [S-174 4ci/18] `DIR DH0:` uz `TZ Europe/Belgrade` | vremena fajlova su lokalna, kao na satu Trake
+197 | [S-174 4ci/19] klik na brojčanik Metra (ne na naslov) | otvara se Domar, Dijana kaže koliko je procesor zauzet
+198 | [S-174 4ci/20] `STARTER` do kraja | tri pitanja, pa Izabrano za tebe: efekti, tastatura, rezervna kopija, veličina teksta
+199 | [S-173 4ca/1] Neo meni › O sistemu | test build sa datumom i kodom ovog ISO-a, ne 2026-12-17, d182127; slika
+200 | [S-173 4ca/2] Levi Alt + Shift, pa pusti oba | raspored na Traci se menja kad pustiš tastere (ne više čim ih pritisneš)
+201 | [S-173 4ca/3] Shift + levi Alt + desni Alt, drži 2 sekunde, pa pusti | topli restart; raspored tastature ostaje isti (ranije je Shift+Alt+Alt menjao raspored)
+202 | [S-173 4ca/4] Ctrl+Alt+Del (Del iznad strelica), drži 2 sekunde, pa pusti | Neo snima stanje i restartuje se; kratak pritisak namerno ne radi ništa (korak 697); ako ne: `BOOTLOG keys`, slika
+203 | [S-173 4ca/5] Pogledaj Merač, red DISK | zauzeto / ukupno za Neo particiju: ukupno je veličina particije (oko 230 GB na tvom disku), ne više 458.8/685.1
+204 | [S-173 4ca/6] Klik na X na Neo DOS-u | Neo DOS ide na Traku i Dijana kaže zašto ostaje uključen (on je ljuska sistema); klik na njegovo dugme na Traci ga vraća
+205 | [S-173 4ca/7] Izgled Ја волим Србију, pa Neo Silver; i jezik ENG | Dijanina rečenica …на ћирилици, бре. je cela u balončiću; balončić je širok koliko tekst, a duže rečenice idu u dva reda
+206 | [S-173 4ca/8] Dva brza klika na dugme Neo DOS-a na Traci dole (ne u prozor) | prozor dođe napred i raširi se preko radne površine; opet dva klika ga vraćaju
+207 | [S-173 4ca/9] Gore Prikaz › Jezik | jezik se menja (stavka je u meniju Prikaz, ranije zvanom Izgled)
+208 | [S-173 4ca/10] Povuci Neo DOS za naslovnu traku do leve ivice ekrana i pusti | prozor zauzme levu polovinu; ako opet pokrije ceo ekran i ode izvan njega, Win+Shift+P (slika na stik) i `BOOTLOG`
+209 | [S-173 4ca/11] Pogledaj traku menija gore desno | dugme za jezik (S·E, ENG, SRP, СРП) je sada tamo, odvojeno od rasporeda tastature (US/SR/СР) dole na Traci; klik menja jezik kao ranije
+210 | [S-173 4ca/12] Neo meni › Domar | nema više reda idle; dole piše Procesor zauzet: N % (u mirovanju blizu 0 %)
+211 | [S-173 4cc/1] Prikaz › Izaberi izgled… | dve kolone izgleda (17), svaki sa malom živom slikom stola i prozora u svojim bojama; slika
+212 | [S-173 4cc/2] Izaberi Spectrum (ili `SETENV SAVE look spectrum`) | cijan okvir oko stola, naslovi prozora sa četiri obojene pruge; Dijana kaže Probaj CLASH
+213 | [S-173 4cc/3] `CLASH` | nekoliko sekundi okvir pokazuje pruge učitavanja sa kasete i boje stola se sudaraju u kvadratima, pa se smiri
+214 | [S-173 4cc/4] Win+L više puta | posle Kontrasta idu Ambient, AmigaOS 4, Workbench (tkani sto), AROS, Zlatni ormar, GEOS (sto sa tačkicama, naslovi sa linijama), Spectrum, SymbOS, Sivi Office 2000, pa nazad Neo Silver; Dijana imenuje svaki
+215 | [S-173 4cc/5] ICE izgled, pa `ICE STIPPLE ON` | sto dobija QL šaru tačkica; pokazivač je zelen sa tamnom ivicom; `ICE STIPPLE OFF` skida tačkice
+216 | [S-173 4cc/6] `POINTER THEME OFF`, pa `POINTER THEME ON` | OFF: bela strelica u svakom izgledu; ON: pokazivač opet u bojama izgleda (zlatan u Zlatnom ormaru, narandžast u Workbench-u)
+217 | [S-173 4cc/7] Prikaz › Uređivač pokazivača | mreža 12 x 19 polja i pokazivač u 1x, 2x, 3x; klik menja polje: prazno, ivica, telo; Sačuvaj i novi pokazivač se kreće po stolu; slika
+218 | [S-173 4cc/8] Restartuj Neo, pa `POINTER SHOW`, pa `POINTER RESET` | tvoj pokazivač je tu posle starta; SHOW ispisuje mrežu i red POINTER SAVE; RESET vraća nacrtanu strelicu
+219 | [S-173 4cc/9] `ACCESS SCALE 150`, pa `ACCESS SCALE 300`, pa `ACCESS SCALE 100` | na 150 sve (prozori, tekst, Traka, Dijana) je za pola veće; 300 se svodi na koliko ekran dozvoljava (180 % na 1920 x 1080) i Dijana to kaže; 100 nazad na normalno
+220 | [S-173 4cc/10] `ACCESS READER ON`, pomeri pokazivač preko Trake, prozora, sata, Dijane | red na dnu kaže šta je ispod pokazivača (Traka: Neo DOS, Sat, ...); `ACCESS READER OFF` ga sklanja
+221 | [S-173 4cc/11] `ACCESS TEXT 2`, pa `ACCESS TEXT 1` | slova u Neo DOS-u duplo veća (manje kolona), pa opet normalna
+222 | [S-173 4cc/12] `ACCESS LARGE ON`, pa `ACCESS LARGE OFF` | ON: razmera, tekst i pokazivač krupni odjednom; OFF: vraćaju se ranija podešavanja
+223 | [S-173 4cc/13] `BACKUP DH0:` (sa stikom: `BACKUP DH0: TO USB0:`) | dok piše, mali auto prolazi dnom ekrana; sa Prikaz › Efekti › Isključeno i dalje se vidi, ali mirno
+224 | [S-173 4cc/14] Pomoć › Pomoć za ceo sistem, otvori temu, klikni Nije pomoglo · Did not help | Dijana se zahvaljuje; `HELP FEEDBACK` pokazuje tu temu sa datumom; `HELP REVIEW` ispisuje spisak pregleda
+225 | [S-173 4cc/15] `PERO NEW usb0:probni.md`, pa `PERO VIEW usb0:probni.md` | novi Markdown fajl sa naslovom, podebljanim tekstom i listom; VIEW ga pokazuje uređenog, bez oznaka
+226 | [S-173 4cc/16] `PERO EXPORT usb0:probni.md PDF`, `… EPUB`, `… HTML` | tri fajla na stiku; na Windows-u PDF se otvara u pregledaču (A4, broj strane), HTML u pregledaču, EPUB u bilo kom programu za e-knjige (i na telefonu); slika
+227 | [S-173 4cc/17] `PERO MODE usb0:probni.md HTML` | novi probni.html pored njega; .md ostaje
+228 | [S-172 4bz/1] `USB`, pa `SOUND` | Red USB sound (USB Audio Class, played by Neo: step 689) za zvučni uređaj; `SOUND` imenuje USB kartu sa UAC 1 ili 2, kanalima, bitovima i frekvencijom; slika oba
+229 | [S-172 4bz/2] `SOUND TEST`, `SOUND TEST LEFT`, `FRULA` | Čuješ zvonce, pa samo levu stranu, pa frulu, sa USB zvuka; ako ne: `SOUND WHY` i `BOOTLOG usb` (slika)
+230 | [S-172 4bz/3] `TALAS OPEN samples:rege-ritam-75.wav`, pa `TALAS PLAY` | Ritam svira preko USB zvuka
+231 | [S-172 4bz/4] `TESTER KRENI`: P, F sa komentarom, S, pa Q | Zadatak po zadatak, komentar ostaje; na kraju Written to USB0:tester-results.txt i .md; otvori TXT na Windows-u: red po zadatku sa tvojom beleškom i zbirom
+232 | [S-172 4bz/5] `TESTER PASS 3 radi`, `TESTER NOTE 4 nisam stigao`, `TESTER EXPORT` | Note for 4: ...; fajlovi na stiku osveženi
+233 | [S-172 4bz/6] Pritisni Win+Shift+P na stolu | Dijana kaže gde je slika: USB0:t/grab-NNN.bmp; na Windows-u se BMP otvara i pokazuje sto
+234 | [S-172 4bz/7] Win+Shift+R, sačekaj 10 s, pa opet Win+Shift+R | Snimanje počinje, pa staje; kadrovi su na stiku
+235 | [S-172 4bz/8] `GRAB TO DH0`, Win+Shift+P, `GRAB TO AUTO` | Dok je podešeno, slika ide u DH0:t/; AUTO opet prvo bira USB0:
+236 | [S-172 4bz/9] Restartuj Neo | Na startu Dijanina dobrodošlica dve sekunde (Dobar dan! Dijana te čeka. po satu); prvi prozor kaže Zdravo! Ja sam Dijana... sa tasterima, nema više reči o jezgru
+237 | [S-172 4bz/10] Neo meni › Odjavi se… (ili `ODJAVA`) | Odjavljuješ se. Vidimo se! sa Dijanom, pa ekran za zaključavanje; Enter (ili tvoj PIN) otvara i Dijana opet pozdravlja
+238 | [S-172 4bz/11] `GOODBYE OFF`, restart, pa `GOODBYE ON` | Dok je isključeno nema dobrodošlice; vraća se kad je uključeno
+239 | [S-172 4bz/12] `KALENDAR`, `KALENDAR GODINA`, `PRAZNICI 2027` | Ovaj mesec, danas u zagradama, praznici sa zvezdicom, radni dani; godina sa radnim danima po mesecu; pravoslavni Vaskrs 2027. 2. maja, Praznik rada pomeren na 4. maj
+240 | [S-172 4bz/13] `ENERGIJA`, pa `ENERGIJA CENA 9,5` i `ENERGIJA 5` | Na Threadripper-u: The processor draws now: NN.N W (AMD RAPL...) (SR: Procesor sada troši) i cena meseca po tvojoj ceni; slika
+241 | [S-172 4bz/14] `BEZMREZE ON`, `NTP`, `NOTIFY zdravo`, `BEZMREZE OFF` | NTP čeka (Dan bez mreže: mreža odmara), NOTIFY ćuti; posle OFF oba rade
+242 | [S-172 4bz/15] Napiši tekst sa neznam i predpostavka (WRITE ili fajl na stiku), `PRAVOPIS <fajl>`, pa `PRAVOPIS <fajl> ISPRAVI` | Obe greške nađene sa ispravnim oblikom; fajl ispravljen, stari kao .old
+243 | [S-172 4bz/16] CSV iz Excel-a sa `;` i ćelijom `=SUM(B2:B4)` na stiku, `TABLICA usb0:<fajl>.csv` | Tabela sa zbirom do pare; `TABLICA ... SAVE usb0:out.csv` se otvara u Excel-u sa vrednostima
+244 | [S-172 4bz/17] `BASIC DIM A(3) : A(2) = 5 : MAT PRINT A`, `BASIC BEEP 300, 440` | 0 0 5 0; kratak pisak sa USB zvuka
+245 | [S-172 4bz/18] Neo BASIC program na stiku sa `DEFine PROCedure`, `REPeat ... EXIT`, `OPEN_NEW #1` i `PRINT #1`; pa `BASIC RENUM usb0:<fajl> 100 10` | Radi i piše svoj fajl; RENUM ga prenumeriše i menja GOTO brojeve
+246 | [S-172 4bz/19] `DIR DH0: > usb0:dir.txt`, `DIR DH0: \ | GREP s`, `ISECCI` / Spisak u fajlu, filtrirani redovi, poslednji isečci
+247 | [S-172 4bz/20] `DISC MOUNT <.iso na stiku>`, `DIR CD0:`, `EJECT` | Slika diska kao CD0:, njeni fajlovi, pa izbačena
+248 | [S-172 4bz/21] Meni za start instaliranog diska | Novi red Neo, profil Minimum (kad start ne uspe)
+249 | [S-172 4bz/22] `STARTUP` | Svaka start skripta sa ran, N ms (SR pokrenuta, N ms)
+250 | [S-171 4by/1] `PROFILE` | Red Page protection: NX on, global kernel pages on, SMEP on, UMIP on, SMAP not yet; 1 GiB pages: N in use; na Threadripper-u sve četiri on i oko 60 stranica od 1 GiB; slika
+251 | [S-171 4by/2] Koristi sto nekoliko minuta (prozori, Neo DOS, Gramofon) | Ništa što je radilo ne staje i ne zamrzava se; ako se desi, pokreni jednom sa `neo.noprotect` (meni za pokretanje, `e`) i javi šta se promenilo
+252 | [S-171 4by/3] `NIVO` (EN `LEVEL`) | Red po delu (Procesor, Memorija, Disk, Grafika, Ekran) sa Minimum, Optimalno ili Maksimum; na Threadripper-u: Procesor Maksimum, Memorija Maksimum, Disk Optimalno, Grafika Minimum (još nema GPU drajvera), Ekran Optimalno; slika
+253 | [S-171 4by/4] `LEVEL SET gfx opt`, `LEVEL`, pa `LEVEL SET all auto` | Grafika pokazuje Optimalno (postavljeno), pa se vraća
+254 | [S-171 4by/5] `LEVEL CHECK`, restart, pa opet `LEVEL CHECK` | Prvo Hardver je zapamćen, pa Hardver je isti kao prošli put
+255 | [S-171 4by/6] Meni za pokretanje (sa fleša): Neo Boing Platinum OS Lite: Minimum profile (effects off, this once) | Neo DOS kaže Minimalni profil za ovaj start; nema efekata; sledeći običan start ih vraća
+256 | [S-171 4by/7] Ekran za pokretanje, nekoliko startova | Povremeno red Neo Zen-a (Neo Zen 3: ti si glavni.) ili Retro, ali spreman za budućnost.; `ZEN` daje svih deset redova
+257 | [S-171 4by/8] Neo meni › O sistemu | Ispod verzije: Retro, ali spreman za budućnost
+258 | [S-171 4by/9] `TASKS GROUPS` (ili `ZADACI GRUPE`) | Sistem, Tvoji programi i U pozadini sa zadacima i vremenom procesora
+259 | [S-171 4by/10] `STARTUP ADD echo zdravo`, `STARTUP LIST`, `STARTUP OFF 1`, restart, `STARTUP ON 1` | Red je na spisku; isključen se ne pokreće na startu; uključen opet radi
+260 | [S-171 4by/11] `CLEAN` (ili `CISTI`), pa `CLEAN DO` | Prvo spisak sa veličinama, ništa obrisano; pa Obrisano: N fajlova
+261 | [S-171 4by/12] `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA ver`, `ROBI`, `PLAN`, `MEGABIT`, `SPUTNIK` | Svako se odigra u Neo DOS-u; SAMOUPRAVA usvaja i pokreće `VER`
+262 | [S-171 4by/13] `BASIC PRINT INSTR("Đurđevdan","đ"); VAL("41")+1` i program sa `ON ERROR GOTO` (docs/NEO-BASIC) | 442; greška je uhvaćena, `ERR`, `ERL`, `ERR$` i `RESUME NEXT` rade
+263 | [S-171 4by/14] Traka menija: Nivo računara, Šta se pokreće na startu, Domar › Čišćenje, Grupe zadataka, Neo Zen; `PREFS FIND nivo` | Svaka radi; Podešavanja imaju red za nivo
+264 | [S-170 4bs/1] `RUN crash` | Prozor Kosača sa pet dugmadi; Prijavi kuca `BUGREPORT Guru Meditation #... crash` i prijava je u RAM:bug-report.txt
+265 | [S-170 4bs/2] Otvori prvi meni trake menija (onaj dugački) | Prikazan je u kolonama i svaka stavka može da se klikne, i poslednje (ranije su izlazile ispod ekrana)
+266 | [S-170 4bs/3] `PACK RAM:t.zip BOOT:s/`, `ZIP LIST RAM:t.zip` | Fajl spakovan sa deflate (manji nego ranije); na Windows-u se ZIP otvara
+267 | [S-170 4bt/1] Priključi USB veb kameru, pa `KAMERA` (EN `CAMERA`) | Njen red webcam (USB Video Class ...), Slika stiže sa UVC drajverom, Kamera je isključena za sve programe.
+268 | [S-170 4bt/2] `KAMERA DOZVOLI snaps`, `KAMERA`, `KAMERA ZABRANI snaps` | Kameru smeju da koriste: snaps, pa snaps više ne sme da koristi kameru.; spisak ostaje i posle restarta
+269 | [S-170 4bt/3] `ZNANJE BOOT:tools/neo-znanje.zim` (EN `KNOW`) | ZIM 6.1, N unosa, Glavna strana: Neo: programi i priručnik
+270 | [S-170 4bt/4] `ZNANJE BOOT:tools/neo-znanje.zim FIND kalk`, pa `... READ Renewal` | Nađen Kalkulator; strana Renewal kao tekst
+271 | [S-170 4bt/5] (po želji) Kiwix ZIM sa download.kiwix.org na stiku: `ZNANJE USB0:<ime>.zim` i `FIND` | Njegova veličina i nađeni naslovi; `READ` kaže compressed with zstd (the decoder comes next)
+272 | [S-170 4bt/6] `RIZNICA` (EN `TREASURY`), `RIZNICA DODAJ office`, `RIZNICA`, `RIZNICA UKLONI office` | Polica sa [Instalirano] i [Dodaj]; Kancelarija prelazi između njih; Osnovno ne može da se ukloni
+273 | [S-170 4bt/7] Traka menija › Prikaz › Kamera i dozvole, Biblioteka znanja; `PREFS privatnost`, `PREFS uredjaji` | Svaka se pokreće; Podešavanja pokazuju Kamera: ko sme da je koristi i Stanje štampača
+274 | [S-170 4bu/1] `PROFILE` (ili Traka menija › Prikaz › Profil procesora) | CPU family 0x17, model 0x31 ...: AMD Zen 2 (Ryzen 3000/4000, Threadripper 3000, EPYC Rome) i x86-64 level: v3; tuned: v3 build; 4-core CCX ...; slika
+275 | [S-170 4bu/2] `GFX CARD` (ili Prikaz › Profil grafičke kartice) | Kartica: 8086:e20b Intel Arc B580, Porodica: Intel Xe2 (Battlemage), najbolji mod, 10 bita, HDR, AV1, Resizable BAR: koristi se kad je uključen u BIOS-u; slika
+276 | [S-170 4bu/3] `GFX EDID`, pa `GFX` | Sa HDR monitorom red HDR: PQ (HDR10) ..., up to N nits, BT.2020 colours; bez njega nema HDR reda
+277 | [S-170 4bu/4] `BOOTLOG HDR` | Self-test: HDR from the EDID ok (PQ true, HLG true, 603 nits, BT.2020 true)
+278 | [S-170 4bv/1] `STAMPAJ TEST U RAM:t.pxl XL` | PRINT: 1 strana probne strane ... upisano u RAM:t.pxl (N bajtova PCL XL)
+279 | [S-170 4bv/2] `STAMPAJ TEST U RAM:t.pwg IPP` | ... (N bajtova IPP i PWG rastera); to je format za HP LaserJet MFP M139-M142
+280 | [S-170 4bv/3] Priključi M139-M142 (ili drugi štampač) preko USB-a, pa `PRINTERS` i `USB` | Štampač sa svojim Device ID-jem; `USB` kaže printer, IPP over USB (driverless) za M139-M142; slika
+281 | [S-170 4bv/4] `WRITE RAM:s.txt CODE=41000`, pa `PRINTSTATUS RAM:s.txt` | Štampač (PJL): stao, treba ti pažnja i Nema papira: dodaj papir u ladicu.
+282 | [S-170 4bv/5] `SKENIRAJ POSAO U RAM:j.xml BOJA PDF`, pa `TYPE RAM:j.xml` | posao za eSCL skener (300 dpi, u boji, PDF) upisan u RAM:j.xml; XML koji Neo šalje skeneru
+283 | [S-170 4bv/6] Traka menija › Prikaz › Štampači › Probna strana (PCL XL), (IPP), Stanje | Neo DOS pokreće svaku
+284 | [S-170 4bv/7] (po želji, na Windows-u) kopiraj `t.pxl` na stik i pošalji ga PCL 6 LaserJet-u (`copy /b t.pxl \\localhost\<deljeni štampač>`) | Srpska probna strana sa č, ć, đ i ćirilicom; slika
+285 | [S-170 4bw/1] `PART`, pa `SPAS GPT PROVERI nvme` (EN `RESCUE GPT CHECK nvme`) | GPT on NVME: ... sectors, First copy (start of the disk): good, Backup copy (end of the disk): good, Both copies are good and the same.; slika
+286 | [S-170 4bw/2] `MOUNT`, pa `SPAS GPT SACUVAJ nvme USB0:gpt-nvme.neogpt` | The partition table of NVME (N partitions, disk ...) is saved in USB0:gpt-nvme.neogpt; na Windows-u fajl ima oko 17 KB
+287 | [S-170 4bw/3] `SPAS GPT POPRAVI nvme` (bez potvrde) | Dva reda !! Ovo piše tabelu particija diska... i ništa se ne piše
+288 | [S-170 4bw/4] Traka menija › Alati › Spas tabele particija (SPAS) | Neo DOS pokreće `RESCUE GPT CHECK nvme`
+289 | [S-170 4bw/5] (samo rezervni disk) `SPAS GPT VRATI <disk> USB0:gpt-<disk>.neogpt DA <disk>` | The partition table of ... is back as saved; sa fajlom drugog diska: ... wrong disk
+290 | [S-170 4bx/1] `MOUNT`, pa `FONTOVI USB0:arial.ttf` (EN `FONTS`) | Arial Regular, ..., N znakova, ... KB i Ima sva srpska slova, latinicu i ćirilicu. (ili slova koja nedostaju)
+291 | [S-170 4bx/2] `SOUND MAP` | Mapa zvuka (Podešavanja › Zvuk › Mapa):, red po programu sa žicom do karte 1 i njenim imenom
+292 | [S-170 4bx/3] `SOUND MAP ritam 2`, `SOUND MAP SAVE pesma`, `SOUND MAP ritam 1`, `SOUND MAP LOAD pesma` | Ritam 8 prelazi na kartu 2 i vraća se sa sačuvanim projektom (treba dve karte, na primer na ploči i USB)
+293 | [S-170 4bx/4] `WIFI` | Wi-Fi adapteri: sa imenom kartice ako ploča ima Wi-Fi (... nađen; drajver dolazi u koraku 625), inače Nema Wi-Fi adaptera; Režim aviona: isključen; slika
+294 | [S-170 4bx/5] `WIFI AVION ON`, restart, `WIFI`, pa `WIFI AVION OFF` | Režim aviona: uključen ostaje posle restarta
+295 | [S-170 4bx/6] Kopiraj JPEG sliku dokumenta (na primer slika lične karte sa telefona, lice i poleđina) na fleš, pa `COPY PRT: USB0:lice.jpg USB0:poledjina.jpg IDCARD` | COPY: lična karta, lice i poleđina na jednoj strani (A4, 1 kop.) upisano u RAM:copy.pcl (N bajtova PCL).
+296 | [S-170 4bx/7] `COPY PRT: USB0:lice.jpg TWOUP` i `COPY PRT: USB0:lice.jpg DARKER COPIES 2 TO RAM:c.pcl` | IDCARD i TWOUP traže dva skena; drugi se upisuje sa tamnije, ... 2 kop.
+297 | [S-170 4bx/8] Prikaz › Efekti › Puno, otvori dva prozora | Zaobljeni prozori sada imaju meku svetlu ivicu unutra gore i levo i tamnu desno i dole; slika
+298 | [S-170 4bx/9] Meni na traci sa Fontovi (FONTS), Mreža › Wi-Fi (WIFI), Gramofon › Mapa zvuka; `PREFS` | Neo DOS pokreće svaku; Podešavanja imaju Fontovi, Wi-Fi i režim aviona, Mapa zvuka
+299 | [S-169 4bl/1] Raspakuj `neo-testbox.zip`, dupli klik na `neo-testbox.bat` | QEMU prozor, Neo meni za start, pa radni sto
+300 | [S-169 4bl/2] U prozoru: `SETENV SAVE look srbija`, zatvori QEMU, pokreni ponovo | Izgled Srbija ostaje (fajl-disk od 2 GB čuva DH0:)
+301 | [S-169 4bl/3] Otvori `guide/html-sr/PROGRAMS.sr.html` (ili `PROGRAMS.html`) | Uputstvo za radni sto i osnovne programe, iste strane kao F1
+302 | [S-169 4bm/1] `PREFS CVORISTA` (EN `PREFS HUBS`) | Osam čvorišta: Izgled, Zvuk, Mreža, Jezik i tastatura, Ekran i napajanje, Uređaji, Korisnik i profili, Privatnost i bezbednost
+303 | [S-169 4bm/2] `PREFS izgled`, `PREFS look` | Laki izbori čvorišta Izgled, i Još… PREFS look JOS
+304 | [S-169 4bm/3] `PREFS izgled JOS` | Napredni se otvore u istom spisku
+305 | [S-169 4bm/4] `PREFS look/goodbye`, `PREFS privacy/pin` | Samo to podešavanje (direktan link)
+306 | [S-169 4bm/5] Pogledaj prozor u izgledu Silver, pa `SETENV look ice` | Silver: meka senka koja bledi; ICE: tvrda, četvrtasta senka; fotografija oba
+307 | [S-169 4bn/1] `BACKUP USB0:` (fleš), pa promeni jedan svoj fajl na DH0: | Fajl rezervne kopije
+308 | [S-169 4bn/2] `RESTORE USB0: SAMO <taj fajl>` | Samo: ..., jedan red menja se, i komanda sa `ONLY` i datumom za kucanje
+309 | [S-169 4bn/3] Otkucaj tu komandu sa datumom | Vraća se samo taj fajl; povratna karta je zapisana
+310 | [S-169 4bn/4] `RESTORE USB0: PROGRAM talas` | Samo podešavanja Talasa (`envarc/talas...`)
+311 | [S-169 4bn/5] `KOMANDE` | Tabela: latinica, ćirilica, engleski (KOPIRAJ КОПИРАЈ COPY)
+312 | [S-169 4bn/6] `KOPIRAJ BOOT:README U RAM:r.txt`, `ПРИКАЖИ RAM:r.txt`, `OBRIŠI RAM:r.txt SILOM` | Kopirano, prikazano, obrisano, kao COPY, TYPE, DELETE
+313 | [S-169 4bn/7] `PRIJAVI Meni se zamrzne posle F1` (EN `BUGREPORT`), `TYPE RAM:bug-report.txt` | Izveštaj o grešci je u RAM:bug-report.txt i DH0:bug-report.txt; u fajlu su verzija, procesor, poslednji zaustavljeni program i kraj BOOTLOG-a, nijedan tvoj fajl
+314 | [S-169 4bn/8] Pomoć › Prijavi grešku… | Neo DOS pokreće `BUGREPORT`
+315 | [S-169 4bo/1] Štampač uključen, USB uključen, pa pokreni Neo; `BOOTLOG printer` | USB port N: printer, Device ID: MFG:HP;MDL:...;CMD:...; fotografija reda
+316 | [S-169 4bo/2] `STAMPACI` (EN `PRINTERS`) | Tvoj štampač, dvosmerni ili IPP preko USB-a, jezici, U tabeli LaserJet-a: MFP M14x, Prima: bez drajvera ...; fotografija
+317 | [S-169 4bo/3] `PRINTERS ID MFG:HP;MDL:LaserJet Pro M404dn;CMD:PCL,PJL,PCLXL;` | Prima: PCL 5e i PCL 6 sa PJL: Neo štampa sam
+318 | [S-169 4bo/4] `STAMPAJ PROBA U DH0:probna.pcl` (EN `PRINT TEST TO`), `PRINT TEST TO DH0:test.pcl EN` | 1 strana probne strane ... upisano
+319 | [S-169 4bo/5] Kopiraj `probna.pcl` na Windows; ako imaš bilo koji PCL LaserJet (škola, kancelarija), pošalji ga direktno (`copy /b probna.pcl \\racunar\stampac`) | Jedna strana: oba pisma, Ђурђевдан, Šećer, Džep, skala sive, okvir na ivici strane
+320 | [S-169 4bo/6] Neo meni › Štampači, Štampači › Probna strana (PCL) | Neo DOS ih pokreće
+321 | [S-169 4bp/1] Otvori Kalkulator, pritisni F1 | Neo DOS dolazi napred sa kratkom pomoći za Kalkulator
+322 | [S-169 4bp/2] `HELP PROGRAMS`, pa Pomoć › Ovaj program (F1) | Spisak strana pomoći po programu; pomoć prozora u prvom planu
+323 | [S-169 4bp/3] `JPEG TEST` | prosečna razlika od libjpeg-a ... (OK), Sličica: 64 x 48 (OK), Pola fajla: odbijeno (OK)
+324 | [S-169 4bp/4] `MOUNT`, `JPEG USB0:<foto>.jpg` | Veličina, 4:2:0, osnovni, Cela slika se čita, dekodirana za N ms; progresivna fotografija kaže progresivni JPEG (dolazi kasnije)
+325 | [S-169 4bp/5] `JPEG USB0:<foto>.jpg U DH0:foto.qoi`, pa `THUMB DH0:foto.qoi` i `THUMB USB0:<foto>.jpg` | Upisano kao QOI, pa dve sličice
+326 | [S-169 4bp/6] `DRAWER USB0:` | Fotografije manje od 2 MB se vide kao male slike (veće za sada kao ikone)
+327 | [S-169 4bp/7] Pritisni Win+D bilo gde, otkucaj Kupi hleb, Enter | Neo DOS sa otkucanim `note `; Beleška 1 je u Prijemnom
+328 | [S-169 4bp/8] `ZABELEZI Позови Ђорђа`, `NOTE TASK 1`, `NOTE DONE 1`, `NOTE FIND djordja`, `NOTE LIST` | Ćirilična beleška nađena sa djordja; [x] Kupi hleb
+329 | [S-169 4bp/9] Neo meni › DreamCatcher › Beleške (Win+D) | Neo DOS pokreće `NOTE LIST`
+330 | [S-169 4bq/1] Pritisni Win+Shift+L | Zaključan ekran: sat, Dijana spava, Pritisni Enter; Enter ga otvara (PIN još nije zadat)
+331 | [S-169 4bq/2] `ZAKLJUCAJ PIN 2468` (EN `LOCK`), pa Win+Shift+L | Tačka za svaku otkucanu cifru; pogrešan PIN kaže koliko pokušaja; 2468 i Enter otvara
+332 | [S-169 4bq/3] Pet pogrešnih PIN-ova | Sačekaj 30 s; tasteri do tada ništa ne rade
+333 | [S-169 4bq/4] `LOCK STATE`, `LOCK PIN OFF` | Ekran: otvoren; PIN: zadat, pa PIN-a više nema
+334 | [S-169 4bq/5] U prozoru Neo DOS-a klikni red, pa drugi red | Redovi su označeni; Ctrl+V ih kuca u komandnu liniju
+335 | [S-169 4bq/6] `OSTAVA Zdravo, ljubav i Džem`, `OSTAVA CYRILLIC`, `OSTAVA LATIN` (EN `CLIP`) | Здраво, љубав и Џем, pa opet latinica
+336 | [S-169 4bq/7] `DIR BOOT:`, pa `CLIP LAST`, `CLIP SAVE RAM:dir.txt`, `TYPE RAM:dir.txt` | Ceo spisak u fajlu
+337 | [S-169 4bq/8] `BOOTLOG TLSF` | Self-test: TLSF real-time allocator ok (512 blocks x 8 rounds ...) sa najgorim vremenima; fotografija
+338 | [S-169 4br/1] `MOUNT`, pa `OBNOVA` (EN `RENEWAL`) | Obnova, Instalirano na nvme: ..., Sada radi: ..., Fajl: USB0:neo-update..., Nova verzija, Šta je novo (nekoliko redova), pa red po fajlu: isto ili menja se sa veličinom
+339 | [S-169 4br/2] Neo meni › Obnova (šta donosi osvežavanje) | Neo DOS pokreće `RENEWAL`
+340 | [S-169 4br/3] `OBNOVA DO` (ili Neo meni › Obnova › Osveži) | Fajlovi osveženi; sa delta fajlom ... napravljen od instaliranog: preneto N KiB umesto M KiB; Ranija verzija je sačuvana pored (prev-)*
+341 | [S-169 4br/4] Restart sa diska | Novi build u `VER`; tvoji fajlovi i podešavanja su tu
+342 | [S-169 4br/5] Ponovo `OBNOVA` | Ranija verzija za povratak, i Instalirani Neo je već ova verzija
+343 | [S-169 4br/6] `OBNOVA BACK` (ili `INSTALL BACK nvme`, Neo meni › Obnova › Vrati raniju verziju) | Vraćam na: ..., Pročitano nazad: SHA-256 svakog fajla se slaže, Neo na nvme je vraćen na raniju verziju
+344 | [S-169 4br/7] Restart sa diska | Raniji build u `VER`; ponovo `OBNOVA BACK` ide napred
+345 | [S-168 4be/1] `RITAM TEMPO=90 BARS=4`, `TALAS REGION strofa 0 3s`, `TALAS REGION refren 3s 6s`, `TALAS MARK drop 4500`, `TALAS MARKS` | Tri reda: strofa, drop, refren sa vremenima
+346 | [S-168 4be/2] `TALAS PLAY refren` | Svira samo refren
+347 | [S-168 4be/3] `TALAS TRY ECHO 300 60 AT strofa` | Pregled, ništa nije promenjeno, strofa sa ehom, vrh posle efekta
+348 | [S-168 4be/4] `TALAS BYPASS`, pa `TALAS APPLY` | Isti deo bez eha; pa Primenjujem na ceo zvuk
+349 | [S-168 4be/5] `TALAS SAVE DH0:pesma.wav`, `TALAS OPEN DH0:pesma.wav`, `TALAS MARKS` | 3 markera i regiona, isti spisak
+350 | [S-168 4be/6] `TALAS SPLIT DH0:delovi/`, `DIR DH0:delovi/` | strofa.wav i refren.wav
+351 | [S-168 4be/7] `SAMPLES MAKE`, `TALAS BATCH DH0:samples/*.wav NORMALIZE` | Traka `[####....] n/12` za svaki fajl, pa 12 gotovo
+352 | [S-168 4be/8] Kopiraj `DH0:pesma.wav` na stik i otvori ga u Audacity-ju na Windows-u | Markeri i regioni su tu kao oznake
+353 | [S-168 4be/9] Prikaz › Gramofon › Markeri i regioni (Talas) | Neo DOS pokreće `TALAS MARKS`
+354 | [S-168 4bf/1] `SAMPLES MAKE`, `DISC IMAGE DH0:samples/ TO DH0:semplovi.iso LABEL=Semplovi` | Image made ... 13 files (na srpskom Napravljena slika), red sa SHA-256
+355 | [S-168 4bf/2] `DISC INFO DH0:semplovi.iso`, `DISC LIST DH0:semplovi.iso` | ISO 9660 (2048), ime SEMPLOVI, Joliet, Disk sa podacima; 13 fajlova sa pravim imenima
+356 | [S-168 4bf/3] `COPY DH0:semplovi.iso USB0:`, otvori ga na Windows-u (dupli klik) | Windows ga montira i pokaže 13 WAV fajlova
+357 | [S-168 4bf/4] Stavi na stik bilo koji ISO sa Windows-a (Linux ISO, sam Neo ISO), `DISC INFO USB0:<fajl>.iso` | Njegov oblik, ime i veličina
+358 | [S-168 4bf/5] `DISC CHECK USB0:<fajl>.iso <njegov SHA-256 sa sajta>` | Zbir se SLAŽE (velike slike pokazuju korake od 10 %)
+359 | [S-168 4bf/6] Ako imaš svoj DVD-Video ISO (kamera, kućni video): `DISC INFO USB0:<dvd>.iso` | DVD-Video: N naslova, najviše poglavlja: M
+360 | [S-168 4bf/7] Mali BIN/CUE (ispod 4 MB): `DISC CONVERT USB0:<x>.cue TO DH0:x.iso` | Pretvoreno ... sektora od 2048 bajtova
+361 | [S-168 4bf/8] `DISC BURN`, `DISC PLAY` | Pošteni odgovori: šta narezivanje i puštanje čekaju, bez ključeva
+362 | [S-168 4bf/9] `PUTNIK` i `PUTNIK BALL`; Pomoć › O Putniku (Voyager) | Platinasta kugla od slova, U spomen na Olivera Wagnera. Hvala Davidu Gerberu.
+363 | [S-168 4bf/10] Neo › Slike diskova (DISC) | Neo DOS pokreće `DISC`
+364 | [S-168 4bg/1] `HASH BOOT:README`, `HASH BOOT:README CRC32` | Red SHA256 i red CRC32
+365 | [S-168 4bg/2] `TIMEIT SYSCHECK` | SYSCHECK, pa TIMEIT: n.nn s
+366 | [S-168 4bg/3] `PATHPART BASE DH0:muzika/pesma.wav`, `PATHPART EXT DH0:muzika/pesma.wav` | `pesma`, pa `wav`
+367 | [S-168 4bg/4] `TEE RAM:ver.txt VER`, `TYPE RAM:ver.txt` | VER na ekranu, pa isti tekst iz fajla
+368 | [S-168 4bg/5] `REQUESTSTRING "Kako se zoveš?" VAR=ime`, otkucaj ime, pa `ECHO $ime` | `ime = <tvoje ime>`, pa tvoje ime
+369 | [S-168 4bg/6] `REQUESTCHOICE "Neo" "Kafa?" "da | ne / možda"`, otkucaj `2` / `choice = 2 (ne)`
+370 | [S-168 4bg/7] `NEWER RAM:ver.txt BOOT:README`, `WAITFOR RAM:ver.txt`, `QUOTE a "b"` | je noviji od; je tu; `"a "b""`
+371 | [S-168 4bg/8] `BATTERY`, `NETSTAT` | Pošteno: baterija se još ne čita; tvoj LAN red, Veze: nijedna otvorena
+372 | [S-168 4bg/9] `RUN hello-window &`, `FREEZE hello-window`, `FREEZE`, `THAW hello-window` | is paused; spisak ga pokazuje kao paused; runs again
+373 | [S-168 4bg/10] `LINK PREFS zvuk`, pa otkucaj `neo:prefs/zvuk`; `neo:dos/ver` | `neo:prefs/zvuk`; podešavanja zvuka; VER
+374 | [S-168 4bg/11] Neo › Zamrzni program (FREEZE) i Alati › Napravi link (LINK) | Neo DOS pokreće `FREEZE` i `LINK`
+375 | [S-168 4bh/1] `COPY ?`, `ASSIGN ?`, `DISC ?` | Po jedan red šablona, `COPY FROM/A,TO/A`
+376 | [S-168 4bh/2] `DIR BOOT:[a-m]#?`, `DIR BOOT:[~a-m]#?` | Samo imena od a do m; pa sva ostala
+377 | [S-168 4bh/3] `MAKEDIR DH0:posao` (ili `ECHO x >DH0:posao/x`), `ASSIGN POSAO: DH0:posao/`, `ASSIGN POSAO: RAM: ADD`, `ASSIGN` | Na kraju spiska Tvoje dodele: `POSAO: DH0:posao/ + RAM:`
+378 | [S-168 4bh/4] `ECHO zdravo >RAM:r.txt`, `TYPE POSAO:r.txt` | `zdravo` (nađeno na drugom mestu)
+379 | [S-168 4bh/5] `ASSIGN SAVE`, restartuj Neo, `TYPE POSAO:x` | 1 dodela u ENVARC:assigns; posle restarta POSAO: i dalje radi
+380 | [S-168 4bh/6] `ASSIGN C: DH0:` | pripada sistemu i ne menja se
+381 | [S-168 4bh/7] Sa `ECHO ... >>DH0:sk` napravi skriptu: `ask Dalje?`, `if warn`, `echo DA`, `else`, `echo NE`, `endif`; pa `EXECUTE DH0:sk`, odgovori `d` | `DA`; pokreni opet i odgovori `n`: `NE`
+382 | [S-168 4bh/8] Dodaj `skip kraj`, `echo preskočeno`, `lab kraj`, `failat 10`, `type nema`, `echo posle`; pokreni | Nema preskočeno; nema: nema takvog fajla, pa skripta staje posle reda ..., nema posle
+383 | [S-168 4bh/9] `TYPE nema`, `IF FAIL ECHO palo`, `RC` | `palo`, pa `RC 0` (ECHO je uspeo)
+384 | [S-168 4bh/10] Neo › Alati › Moje dodele (ASSIGN) | Neo DOS pokreće `ASSIGN`
+385 | [S-168 4bi/1] `CHARSETCONVERT LIST` | Osam skupova: UTF-8, CP1250, CP1251, ISO-8859-2, ISO-8859-5, CP852, CP855, YUSCII
+386 | [S-168 4bi/2] `ECHO Čačak Šabac >DH0:u.txt`, `CHARSETCONVERT UTF8 CP1250 DH0:u.txt DH0:w.txt`, `CHARSETCONVERT AUTO UTF8 DH0:w.txt` | Pretvoreno ... 0 znakova bez mesta; izgleda kao CP1250, pa `Čačak Šabac`
+387 | [S-168 4bi/3] Tvoj stari Windows tekst: `CHARSETCONVERT GUESS USB0:<fajl>.txt`, pa `CHARSETCONVERT AUTO UTF8 USB0:<fajl>.txt DH0:novo.txt`, `TYPE DH0:novo.txt` | Pravi skup (CP1250 za latinicu, CP1251 za ćirilicu); slova č ć š ž đ ili ćirilica ispravna
+388 | [S-168 4bi/4] `PREFS wallpaper`, `PREFS control panel sound`, `PREFS ease of access`, `PREFS bežična` | Svaka kaže koju Neo reč znači i pokazuje podešavanja koja odgovaraju
+389 | [S-168 4bi/5] `PREFS nešto što ne postoji` | U Podešavanjima i Naprednim podešavanjima nema ...
+390 | [S-168 4bi/6] `FILENOTE DH0:u.txt "moj prvi tekst"`, `DIR DH0:u#?` | Ispod u.txt: `: moj prvi tekst`
+391 | [S-168 4bi/7] `FILENOTE FIND prvi`, `FILENOTE LIST`, `FILENOTE DH0:u.txt ""` | Beleška nađena; na spisku; beleška uklonjena
+392 | [S-168 4bi/8] Neo › Alati › Beleške fajlova (FILENOTE) i Alati › Kodne strane (CHARSETCONVERT) | Neo DOS pokreće `FILENOTE LIST` i `CHARSETCONVERT LIST`
+393 | [S-168 4bj/1] `DISKHEALTH` | Model tvog NVMe diska (na WRX80 disk sa kog Neo radi), temperatura, potrošeno od veka, sati, presuda; slika molim
+394 | [S-168 4bj/2] `PACK DH0:s.zip DH0:s/`, `ZIP LIST DH0:s.zip` | PACK: ... files; spisak sa veličinama i stored
+395 | [S-168 4bj/3] Kopiraj `DH0:s.zip` na stik, otvori ga na Windows-u | Windows ga otvara i pokazuje fajlove
+396 | [S-168 4bj/4] Tvoj Windows ZIP: `ZIP LIST USB0:<fajl>.zip`, `UNPACK USB0:<fajl>.zip TO DH0:raspakovano/`, `DIR DH0:raspakovano/` | Članovi sa deflate; svaki CRC u redu; fajlovi su tu
+397 | [S-168 4bj/5] `ZIP TYPE USB0:<fajl>.zip <neki .txt unutra>` | Tekst na ekranu
+398 | [S-168 4bj/6] `VER` | Poslednji red: Izdanje: nove funkcije (svako četvrto je Generalka, samo popravke)
+399 | [S-168 4bj/7] Neo › Alati › ZIP arhive (ZIP) i Alati › Zdravlje diska (DISKHEALTH) | Neo DOS pokreće `ZIP` i `DISKHEALTH`
+400 | [S-168 4bk/1] `ROUTE` | Tvoja mreža (na primer 192.168.1.0/24), default tvoj ruter, DNS
+401 | [S-168 4bk/2] `NSLOOKUP pool.ntp.org` | Adresa
+402 | [S-168 4bk/3] `NTP` | NTP: pool.ntp.org ... UTC i koliko je sat odstupao (ispravljeno)
+403 | [S-168 4bk/4] `TZ Europe/Belgrade`, `DATE` | Red UTC, pa lokalno vreme sa CET (zimi)
+404 | [S-168 4bk/5] `TRACE 1.1.1.1` | Tvoj ruter kao skok 1, pa još skokova (neki mogu biti `*`)
+405 | [S-168 4bk/6] `ECHO echo Zdravo od starta >DH0:s/on-start`, `ECHO echo Laku noc >DH0:s/on-shutdown`, `EVENTS` | Oba ima skriptu
+406 | [S-168 4bk/7] Restartuj Neo | Događaj start (DH0:s/on-start), pa Zdravo od starta; pri gašenju Laku noc pre pozdrava
+407 | [S-168 4bk/8] `ECHO echo Stik je tu >DH0:s/on-stick`, uključi stik, `MOUNT USB0 USB0 1` (ili kako `MOUNT` pokaže) | Posle montiranja Stik je tu
+408 | [S-168 4bk/9] `EVENTS OFF`, restart | Nema redova događaja; `EVENTS ON` ih vraća
+409 | [S-168 4bk/10] Neo › Alati › Sat sa mreže (NTP) i Alati › Skripte događaja (EVENTS) | Neo DOS pokreće `NTP` i `EVENTS`
+410 | [S-167 4ax/1] Traka menija › Neo › Alati › Vodiči… | Neo DOS pušta `WIZARD`: jezik, izgled, zvuk, instalacija i nivo
+411 | [S-167 4ax/2] `VODIC zvuk PRETEND`; Enter, `9`, `2`, `<`, `1`, `no` | `9` se odbija, `<` vraća jedno pitanje, pa Plan: i Proba (PRETEND): ništa nije promenjeno.
+412 | [S-167 4ax/3] `WIZARD look LEVEL=ESSENTIAL`, odgovor `roots` | Pita samo izgled; radni sto postaje Roots, efekti mirno, ekrani za rastanak uključeni
+413 | [S-167 4ax/4] `WIZARD language LEVEL=EXPERT`, odgovor `lang=sr kbd=sr` | Jedna strana sa dva pitanja; Neo DOS na srpskom, srpska tastatura
+414 | [S-167 4ax/5] `WIZARD LEVEL EXPERT`, restart, `WIZARD LEVEL` | Ekspert ostaje
+415 | [S-167 4ax/6] `PREFS FIND vodic` | Vodiči (Vodi me) i njihov nivo
+416 | [S-167 4ay/1] `VODIC ?` | Šablon `NAME,LEVEL/K,PRETEND=PROBA=TRY/S,...`
+417 | [S-167 4ay/2] `VODIC izgled SCRIPT SAVE=DH0:izgled.answers`, odgovori na pitanja | Plan, Kao Neo DOS skripta sa SETENV, EFFECTS i GOODBYE, Odgovori sačuvani; izgled se menja
+418 | [S-167 4ay/3] `VODIC izgled ANSWERS=DH0:izgled.answers` | Bez pitanja; isti izgled ponovo
+419 | [S-167 4ay/4] `DIR DH0: #?.answers` | `izgled.answers`
+420 | [S-167 4ay/5] `HW` | Na WRX80: Arc B580 pod Grafika, LAN pod Mreža, NVMe i SATA pod Diskovi, USB uređaji; fotografija
+421 | [S-167 4ay/6] `HW WATCH 20`, uključi USB stik, izvuci ga | `+ USB port …` pa `- USB port …`, 2 promene
+422 | [S-167 4ay/7] `HW SENSORS` | Temperatura Threadrippera
+423 | [S-167 4ay/8] `HW foo`, `VODIC izgled LEVEL` | Ista vrsta greške, sa brojem
+424 | [S-167 4ay/9] Traka menija › Neo › Uređaji (HW) | Neo DOS pušta `HW`
+425 | [S-167 4az/1] `VODIC jezik` | Oba pitanja (već poznato) (jezik i tastatura su sačuvani); samo plan
+426 | [S-167 4az/2] `VODIC jezik ALL` | Oba pitanja ponovo
+427 | [S-167 4az/3] `VODIC izgled`, odgovor `roots`, ostalo Enter; pa `VODIC UNDO` | Radni sto postaje Roots, pa se vraća izgled koji je bio
+428 | [S-167 4az/4] `VODIC zvuk`, odgovori na profil, pa `x`; restartuj PC; `VODIC` pa `VODIC RESUME` | Prekinut vodič čeka; RESUME počinje od sledećeg pitanja
+429 | [S-167 4az/5] `SETENV SAVE effects full`, `GOODBYE OFF`, pa `VODIC MAKE FROM=HISTORY AS=moj`, `VODIC moj PRETEND` | Vodič napravljen: DH0:guides/moj.guide; plan ima oba reda
+430 | [S-167 4az/6] `VODIC zvuk` na WRX80 | Zvučna karta je (već poznato) samo gde HD Audio ima kodek; na WRX80 se pita (zvuk je na USB-u, korak 689)
+431 | [S-167 4ba/1] `LOOK`, pa `LOOK srbija` | Osam izgleda, <- sada pored tvog; Ja volim Srbiju sa bojama, Dijana (opanci), pljuckavica, zvuci drveta
+432 | [S-167 4ba/2] Win+L kroz sve izglede | Svaki izgled izgleda isto kao pre (boje su prešle u neo-look.library); fotografija dva izgleda
+433 | [S-167 4ba/3] `LOCALE` | Današnji datum latinicom, ćirilicom i engleski, sa danom u nedelji
+434 | [S-167 4ba/4] `LOCALE PLURAL 21`, `LOCALE PLURAL 14`, `LOCALE CASES Traka` | 21 fajl, 14 fajlova; Traka, Trake, Traci, Traku...
+435 | [S-167 4ba/5] `LUX`, pa `LUX desk effects calm` | 14 radnji; LUX desk effects: EFFECTS calm i efekti se menjaju
+436 | [S-167 4ba/6] Prikaz › Jezik i datumi; Neo › Alati › Radnje programa | Neo DOS pušta `LOCALE`, pa `LUX`
+437 | [S-167 4bb/1] `BASIC FOR I=1 TO 5: PRINT I;" ";: NEXT: PRINT` | 1 2 3 4 5
+438 | [S-167 4bb/2] `BASIC DOS "VER"` | Red sa verzijom Neo DOS-a
+439 | [S-167 4bb/3] Neo › Alati › Neo BASIC | Neo DOS pokazuje kako se koristi BASIC
+440 | [S-167 4bb/4] `VODIC CATALOG zvuk` | Tri fajla u DH0:catalogs/
+441 | [S-167 4bb/5] `LOCALE CATALOG sound.sr-Cyrl title`, pa `TYPE DH0:catalogs/sound.sr-Latn.catalog` | title: Звук; srpski tekstovi vodiča za zvuk
+442 | [S-167 4bb/6] `INSTALL GROUPS`, `INSTALL GROUPS music,games`, pa `INSTALL PLAN` | Osam grupa; tvoj izbor sa veličinom; plan pokazuje Grupe programa
+443 | [S-167 4bb/7] Neo › Šta da instaliram (grupe) | Neo DOS pušta `INSTALL GROUPS`
+444 | [S-167 4bc/1] `RITAM PLAY` | Osnovni ritam, dva takta na 120 BPM: bas bubanj, doboš, hi-hat
+445 | [S-167 4bc/2] `RITAM TEMPO=90 kick=X.....x...x..... snare=....X.......X... hat=x.x.x.x.x.x.x.xx PLAY` | Rap ritam
+446 | [S-167 4bc/3] `KISELINA PLAY` | Kiseli bas (akcenti i klizanja)
+447 | [S-167 4bc/4] `TALAS VIEW`, `TALAS FADE OUT 500 S`, `TALAS PLAY` | Talas u tekstu; kraj se meko utišava
+448 | [S-167 4bc/5] `TALAS UNDO`, `TALAS SAVE DH0:bas.wav` | Jedan korak nazad; fajl snimljen
+449 | [S-167 4bc/6] `SAMPLES MAKE`, `DIR SAMPLES:` | 12 WAV fajlova i CREDITS.txt
+450 | [S-167 4bc/7] `SAMPLES dub-sirena`, `TALAS ECHO 300 50`, `TALAS PLAY` | Sirena sa ehom
+451 | [S-167 4bc/8] Kopiraj WAV iz Windowsa na stik, `TALAS OPEN USB0:<fajl>.wav`, `TALAS PLAY 0 5s` | Pet sekundi tvog fajla (stereo postaje mono)
+452 | [S-167 4bc/9] Prikaz › Gramofon › Uredi zvuk (Talas) i Ritam 8 | Neo DOS pušta `TALAS`, pa `RITAM PLAY`
+453 | [S-167 4bd/1] PC: `BENCH APPS` | Ovaj računar: ... MiB RAM, 24 jezgara, GPU klasa ...: profil Snažan (Threadripper sa 64 GB), podešavanja za NeoPhoto, Inkscape i NeoFilm
+454 | [S-167 4bd/2] PC: `BENCH APPS SAVE`, pa `GETENV appspeed` | strong
+455 | [S-167 4bd/3] Telefon: instaliraj Termux sa F-Droid-a, `pkg install qemu-system-aarch64-headless unzip` | Instalirano
+456 | [S-167 4bd/4] Telefon: raspakuj NBPOS-ARM zip iz Download-a, `sh start-neo-arm.sh` | Zbirovi provereni, `BOOT:>` posle par sekundi
+457 | [S-167 4bd/5] Telefon: `VER`, `HELP`, `BENCH`, `ENDCLI` | Odgovori; Neo se završava
+458 | [S-167 4bd/6] Telefon: `cat neo-arm-report.txt | head` / Model telefona i verzija Androida na vrhu, pa sesija
+459 | [S-166 4at/1] Uključi računar (Neo prvi) i sačekaj | Meni za start: okvir sa stavkama, prva u obrnutim bojama (svetla traka), "Neo Boing Platinum OS Lite" starts in 10 s. odbrojava; posle 10 s Neo se sam pokreće; slika
+460 | [S-166 4at/2] Restartuj, pritisni jednom strelicu dole | Traka prelazi na Neo, text only; red kaže Count stopped: choose with ↑ ↓ and press Enter. i ništa se ne pokreće samo
+461 | [S-166 4at/3] Nekoliko puta gore, dole, Home, End, pa Enter na prvoj stavci | Traka prati tastere (gore sa vrha ide na dno); Enter pokreće stavku pod trakom
+462 | [S-166 4at/4] Restartuj, pritisni 2 | Odmah se pokreće Neo samo tekst (tasteri sa brojevima i dalje rade)
+463 | [S-166 4at/6] Restartuj, izaberi UEFI firmware settings (BIOS) | Računar se restartuje pravo u ASRock UEFI podešavanja; izađi sa Exit without saving
+464 | [S-166 4at/7] U Neu: traka menija › Neo | Nema više Restartuj u Windows; na njenom mestu Restartuj računar (kroz BIOS)
+465 | [S-166 4at/8] Klikni Restartuj računar (kroz BIOS) | Neo DOS pokreće `RESTART FULL`: računar ide kroz BIOS (bez toplog skoka u Neo) i staje u meniju za start iz zadatka 1
+466 | [S-166 4av/1] Uključi računar (Neo prvi) i sačekaj | Meni za start u Neo izgledu: noćnoplav ekran, Dijanin logo, Neo Boing Platinum OS, zaobljen panel sa stavkama na engleskom i srpskom, plava traka na prvoj sa crvenom tačkom, ispod panela traka koja se prazni, Starts in N s · Kreće za N s; posle 10 s kreće Neo; slika
+467 | [S-166 4av/2] Restartuj, pritisni dva puta strelicu dole, pa jednom gore | Plava traka prati; Count stopped · Odbrojavanje stalo
+468 | [S-166 4av/3] Pritisni K | Klasičan tekstualni meni iz 4at, na istoj stavci; slika
+469 | [S-166 4av/4] Restartuj i sačekaj | Opet klasičan meni (izbor je zapamćen)
+470 | [S-166 4av/5] Pritisni C | Opet Neo izgled; Enter na prvoj stavci, kreće Neo
+471 | [S-166 4av/6] U Neu: traka menija › Neo › Izgled menija za start (Neo / klasičan) | Neo DOS: Meni za start: klasičan ... i Vidi se pri sledećem startu.
+472 | [S-166 4av/7] Traka menija › Neo › Restartuj računar (kroz BIOS) | Pojavi se klasičan meni; C vraća Neo izgled
+473 | [S-166 4av/8] U Neo DOS-u: `DUALBOOT MENU` | Meni za start: Neo izgled ...
+474 | [S-166 4av/9] Da li je u Neo izgledu nešto odsečeno ili mutno na 1920 x 1080? | Zapiši uz sliku
+475 | [S-166 4aw/1] `SOUND CARDS` u Neo DOS-u | Sve karte sa brojem: na WRX80 HD Audio ploče sa no codec, HDMI i DisplayPort zvuk Arc B580, i USB zvuk (USB Audio Class) (ALC1220-VB) sa korak 689; slika
+476 | [S-166 4aw/2] `SOUND WHY` | Provere redom; na WRX80: nema kodek iza sebe i Zvuk ove ploče je na USB-u ... korak 689; slika
+477 | [S-166 4aw/3] Na računaru gde zvuk radi (ili kasnije na WRX80): `SOUND TEST LEFT`, pa `SOUND TEST RIGHT` | Zvonce samo iz levog zvučnika, pa samo iz desnog
+478 | [S-166 4aw/4] Traka menija › Neo › Zvučne karte | Neo DOS dolazi napred i pokreće `SOUND CARDS`
+479 | [S-166 4aw/5] `GOODBYE TEST` | Dve sekunde: Dijana sklupčana i Dijani je žao što odlaziš · Dijana is sad to see you go; pa opet radni sto; slika
+480 | [S-166 4aw/6] `GOODBYE TEST NIGHT` | Isto sa Laku noć · Good night
+481 | [S-166 4aw/7] Neo meni › Laku noć (gašenje) | Ekran za rastanak dve sekunde, pa se računar gasi; sledeći put pritisni taster dok se vidi: odmah nestaje
+482 | [S-166 4aw/8] `GOODBYE OFF`, ugasi, pokreni ponovo, `GOODBYE ON` | Dok je isključeno, nema ekrana za rastanak
+483 | [S-166 4aw/9] `LIBSTAT`, pa `LIBSTAT neo-gfx` | Tabela biblioteka (neo-rt, neo-gfx, neo-keys, neo-ring), Deljeno 0 KB, koliko bi deljenje uštedelo, i one u planu; pa programi koji nose neo-gfx
+484 | [S-166 4aw/10] `PREFS FIND karte`, `PREFS FIND rastanak`, `PREFS FIND biblioteke` | Zvučne karte, Ekrani za rastanak, Biblioteke
+485 | [S-165 4as/1] Ctrl+Alt+Del pritisni kratko i pusti | Ništa se ne dešava; BOOTLOG salute kaže "let go too soon"
+486 | [S-165 4as/2] Ctrl+Alt+Del drži 2 do 3 sekunde, pa pusti | "State saved to DH0:state/...", pa topli restart; posle starta "Nastavljaš gde si stao (restart...)"
+487 | [S-165 4as/3] Shift + levi Alt + desni Alt drži 2 sekunde | Isto kao zadatak 2
+488 | [S-165 4as/4] SET probni da, CD RAM:, pa Neo meni › Ponovo pokreni Neo | Posle restarta SET pokazuje probni = da, a prompt je na RAM:
+489 | [S-165 4as/5] STATE | Automatski snimak na svakih 5 minuta, spisak snimaka u DH0:state/
+490 | [S-165 4as/6] STATE AUTO 1, sačekaj 2 minuta, ugasi struju dugmetom, pa upali | "Nastavljaš gde si stao (automatski snimak...)" i "Posle nestanka struje"
+491 | [S-165 4as/7] Neo meni › Laku noć, pa upali | Čist start: nema reda "Nastavljaš gde si stao"
+492 | [S-165 4as/8] Levi Shift + desni Shift + Esc | Tvrdi reset odmah, ništa se ne snima (izlaz u nuždi)
+493 | [S-165 4as/9] Neo meni › Podešavanja | Neo DOS pokazuje PREFS: izgled, zvuk, mreža, jezik, efekti, pristupačnost, start
+494 | [S-165 4as/10] PREFS ADVANCED, pa PREFS FIND zvuk | Napredna podešavanja sa tvrdim resetom (RESTART FULL) i RAD: kao eksperiment; pretraga nalazi Zvuk
+495 | [S-165 4as/11] TESTER, TESTER TASKS, TESTER PASS 1, TESTER EXPORT | Lista ovih zadataka; fajl tester-results.md na stiku (USB0:) ili DH0:
+496 | [S-165 4as/12] TESTER REPORT probna prijava | Fajl neo-bug-report.md sa krajem boot loga
+497 | [S-165 4as/13] INSTALL UPDATE FLASH (Neo meni › Osveži Neo sa fleša) | Instalirani Neo dobija S-165 bez brisanja tvojih fajlova
+498 | [S-165 4au/1] `RESET` u Neo DOS-u (pitanje sa dugmadima) | Dugme za gašenje kaže Laku noć. Odluči: ostaje šaljivo Laku noć, ili Isključi kao svuda?
+499 | [S-165 4au/2] Prvi koraci, strana o restartu, pa `ACCESS KEYS` | Shift+Alt+Alt se u obilasku zove meki reset, a u ACCESS KEYS topli restart. Odluči jedno ime (predlog: topli restart)
+500 | [S-165 4au/3] Neo meni › Prvi koraci, `TOUR` u Neo DOS-u, `PREFS FIND tura` | Isti obilazak se zove Prvi koraci, Obilazak i tura. Odluči jednu reč (predlog: Prvi koraci svuda, tutorijal samo za pretragu)
+501 | [S-165 4au/4] `CRASH`, pa pogledaj dugmad prozora Kosača | Dugme kaže Sačuvaj (EN Save report); Sačuvaj izveštaj ne staje u dugme. Odluči: ostaje Sačuvaj?
+502 | [S-165 4au/5] `GFX PROFILE` | Izbor koji nije dostupan piše sivo. Odluči: nedostupno, ili ostaje sivo?
+503 | [S-165 4au/6] `TOUCH RAM:proba` | Red kaže Datum osvežen: RAM:proba. Odluči: u redu, ili Dodirnuto?
+504 | [S-165 4au/7] Klikni Dijanu na stolu | Oblačić kaže Vau!. Odluči: ostaje Vau!, ili srpski Av!?
+505 | [S-165 4au/8] `INSTALL CHECK` (najlakše sa stika, bez Neo stavke u firmveru) | Red Neo nije bio u spisku firmvera. Odluči: ostaje, ili Neo nije u spisku firmvera.?
+506 | [S-165 4au/9] `RESTORE USB0: DO <datum>` (Vremeplov, kao 4aq tačka 12) | Red Povratna karta: .... Odluči: šala ostaje, ili zapis za vraćanje?
+507 | [S-164 4ar/1] Kopiraj `neo-update.tar` (S-164) na FAT32 fleš. Pokreni instalirani Neo (bez stika za pokretanje), utakni fleš, pa Neo meni › Osveži Neo sa fleša | Update file USB0:neo-update.tar: ... every file matches its SHA-256, promenjeni fajlovi updated, Neo on nvme is updated; restart: O sistemu pokazuje novi build; slika
+508 | [S-164 4ar/2] `SETENV look ice`, pa `HELP` (red o izgledima) | Win+L, nigde Neo+L; nigde Neo taster / Neo key
+509 | [S-164 4ar/3] `ACCESS CAPTIONS ON` | `Saved access="... captions" to ENVARC:` (vrednost pod navodnicima)
+510 | [S-164 4ar/4] Izgled Ja volim Srbiju | dugmad na Traci ćirilicom: Нео, Нео ДОС; slika
+511 | [S-164 4ar/5] Instalirani Neo pokrenut sa diska: `SETENV SAVE boja plava` | nema napomene da je DH0: u memoriji
+512 | [S-163 4aq/4] Od sada, za svaki novi ISO: ponovo koraci 1 do 3, bez nove instalacije | isto
+513 | [S-163 4aq/5] `HWCHECK` | dva SATA kontrolera (cf:00.0, d0:00.0) su [OK] SATA (AHCI): Fortress drajver
+514 | [S-163 4aq/6] `BOOTLOG sata`, pa `MOUNT` | SATA0: port N, "<model>", ... read only za svaki SATA disk; njihove particije; slika
+515 | [S-163 4aq/7] `MOUNT USB0 SATA0 1` (particija sa FAT, exFAT ili NTFS), `DIR USB0:` | njeni fajlovi; ništa se ne piše
+516 | [S-163 4aq/8] `DUALBOOT KEEP ON`, restartuj dva puta | Neo je prvi u spisku firmvera; Neo se pokreće sam oba puta
+517 | [S-163 4aq/14] Bilo koji prozor: tri kvadratića gore desno | sleva smanji, uvećaj, zatvori; uvećaj širi prozor preko radnog stola (nema crnog ekrana), drugi klik ga vraća; Win+F i dalje pravi poseban ekran
+518 | [S-163 4aq/15] `THEME SHOW` dok je uključen Roots | uzorak Neo Srebro kao JSON (sada uključen izgled: roots)
+519 | [S-163 4aq/16] Neo meni, na oba jezika (SR · EN) | svaka stavka cela, nijedna odsečena; Ponovo pokreni Neo (brzo, toplo) i Restart računara (kroz BIOS)
+520 | [S-163 4aq/18] Pokreni Neo sa F11 › Neo Boing Platinum OS | čist ekran (bez logoa ploče ispod), meni 1 do 4, odbrojavanje od 10 s koje se vidi; bilo koji taster ga zaustavlja; Enter pokreće radni sto; 4 pokreće Windows
+521 | [S-163 4aq/19] `SOUND` | ako je zvuk ploče na USB-u (ASRock WRX80 Creator: Realtek ALC1220-VB): this PC's sound chip is on USB (....:...., USB Audio Class); slika. `BOOTLOG usb`: red USB sound (USB Audio Class, not driven yet: step 689)
+522 | [S-163 4aq/20] Kopiraj `neo-update.tar` (pored ISO-a) na FAT32 fleš. Pokreni instalirani Neo (bez ISO-a), utakni fleš, `MOUNT`, pa `INSTALL UPDATE NVME FROM USB0:neo-update.tar` | Update file USB0:neo-update.tar: ... every file matches its SHA-256, pa already this version (posle stavke 2) ili fajlovi updated; slika. Od sada je ovo dovoljno za svaku novu verziju
+523 | [S-162 4ap/1] Pokreni sa stika: ISO sa isključenim Secure Boot-om, ili Secure Boot sliku (`...-secureboot.img`) sa uključenim Secure Boot-om i upisanim ključem | radni sto kao i uvek
+524 | [S-162 4ap/2] `PART` | traka diska sa slobodnim mestom koje si napravio (free, from ...); slikaj
+525 | [S-162 4ap/3] `INSTALL PLAN` | Napravi "Neo" ... u slobodnom prostoru diska NVMe, Kopiraj Neo boot fajlove ... \EFI\neo\, Dodaj stavku za pokretanje u UEFI, Dodaj Neo u Windows boot meni; slikaj
+526 | [S-162 4ap/4] `INSTALL DO` (bez imena diska) | Ništa nije zapisano. Da bi Instalacija ovo uradila, otkucaj ime diska: INSTALL DO NVMe
+527 | [S-162 4ap/5] `INSTALL CHECK` | Neo nije instaliran na diskovima ovog računara, i red za UEFI
+528 | [S-162 4ap/6] `INSTALL DO NVMe` | šest redova sa trakom, 1/6 do 6/6: stare tabele sačuvane, boot fajlovi u \EFI\neo\, Neo particija, Partition N "Neo" in both copies of the GPT, Read back: ... match, UEFI entry Boot#### ... first in the order; pa Neo je instaliran; slikaj molim te. Bilo koji red Instalacija nije uradila ništa: ...: slikaj, ništa nije zapisano
+529 | [S-162 4ap/7] `INSTALL CHECK`, pa `DUALBOOT LIST` (ili Neo › Instalirani Neo (provera), UEFI spisak za pokretanje) | Neo particija a Neo disk, fajlovi same as this system, neo.cfg: neo.root=...; spisak firmvera sa Neo Boing Platinum OS na mestu 1 i Windows Boot Manager ispod; slikaj
+530 | [S-162 4ap/8] Izvadi stik, restartuj | firmver pokreće Neo sa diska: Neo loader: starting the installed Neo, meni 1 do 4 (4 = Windows) 3 sekunde, pa radni sto; javi ako firmver ode pravo u Windows
+531 | [S-162 4ap/9] `BOOTLOG partition`, `INSTALL CHECK` | DH0: is the Neo partition (partition N of the NVMe disk, ... MiB); DH0: is on it now
+532 | [S-162 4ap/10] `ECHO zdravo > DH0:proba.txt`, restart, `TYPE DH0:proba.txt` | zdravo: Neo sad čuva tvoje fajlove na svojoj particiji
+533 | [S-162 4ap/12] U Windowsu kao administrator: `mountvol S: /S`, pa `S:\EFI\neo\neo-dual-boot.cmd` | Secure Boot isključen: Neo is in the Windows boot menu; uključen: Neo is in the firmware boot list. Još nije provereno na Windowsu 10 ni 11: slikaj svaki red molim te. `neo-dual-boot.cmd remove` vraća
+534 | [S-162 4ap/14] `DUALBOOT FIRST WINDOWS`, restart; pa sa stika ili F11 `DUALBOOT FIRST NEO` | Windows se pokreće sam; pa opet Neo (Windows prvi ako BitLocker stalno traži ključ)
+535 | [S-162 4ap/15] `INSTALL UNDO NVMe` iz instaliranog Nea | Instalacija nije uradila ništa: Neo is running from this partition now ... (Neo ne briše sebe dok radi sa te particije; pokreni sa stika)
+536 | [S-162 4ap/16] Samo ako želiš da Neo ode: pokreni sa stika, `INSTALL UNDO NVMe`, pa `PART` | \EFI\neo\ removed, Partition N "Neo" ... removed from both tables, UEFI entry ... removed; PART opet pokazuje slobodno mesto; Windows se pokreće kao ranije
+537 | [S-161 4ao/1] `HWCHECK` (ili traka menija › Neo › Ovaj računar) | svaki PCI uređaj sa [OK], [??] ili [NE]: Arc B580 [??] (ekran od boot loadera), NVMe [OK], USB [OK], Intel LAN [OK], SATA [??]; poslednji red ih broji; slikaj molim te
+538 | [S-161 4ao/2] `DRIVERS`, pa `DRIVERS SAVE` | za svaki [??]: šta mu treba, osnova, licenca, izvor, veličina; ništa se ne preuzima; Spisak je u dh0:neo-hardware.txt
+539 | [S-161 4ao/3] `PART` (ili Neo › Particije) | tvoj NVMe disk kao traka (E EFI, M MSR, W Windows, R oporavak, . slobodno) i red za svaku particiju sa veličinom; slobodan prostor, ako ga ima; slikaj molim te
+540 | [S-161 4ao/4] `INSTALL PLAN` | ili plan sa brojevima (Napravi "Neo" ... u slobodnom prostoru, Kopiraj Neo boot fajlove ... \EFI\neo\, Dodaj stavku za pokretanje u UEFI, Dodaj Neo u Windows boot meni, Windows ostaje kakav jeste) ili, bez slobodnog mesta, Neo nikad ne smanjuje Windows particiju sam i kako se C: smanjuje u Windowsu; slikaj
+541 | [S-161 4ao/5] `INSTALL PLAN WHOLE`, pa `INSTALL DO` | traži ime diska; INSTALL DO kaže da Instaler još ne piše (`INSTALL PLAN WHOLE NVMe` samo ispiše plan, ništa se ne dešava, ali ga čitaj mirno)
+542 | [S-161 4ao/6] `DUALBOOT` (ili Neo › Windows i Linux pored Nea) | NVMe partition EFI 1: Windows Boot Manager, Linux ako ga nađe, pa tri načina da se Neo pokrene bez F11; slikaj
+543 | [S-161 4ao/7] Restart; u GRUB meniju (1 sekunda, strelica ga zaustavlja) | nove stavke dole: Windows (on this PC's disk) i UEFI firmware settings (BIOS); izaberi Windows: Windows 11 se pokreće, bez F11; javi ako ne
+544 | [S-161 4ao/8] Nazad u Neu: `DUALBOOT SCRIPT` | Windows skripta je u dh0:neo-dual-boot.cmd (ili USB0: sa stikom); `TYPE` da je pročitaš. Ne pokreći je još u Windowsu: treba joj Neo instaliran na disk (deo koraka 231 koji piše)
+545 | [S-161 4ao/9] Po želji: sa FAT32 stikom, `DUALBOOT SCRIPT` | skripta ide na `USB0:neo-dual-boot.cmd`, da je kasnije poneseš u Windows
+546 | [S-161 4ao/10] Po želji, Secure Boot stik (`...-secureboot.img`, Secure Boot uključen, ključ upisan): stavke 1, 3 i 6 | isti odgovori; `SECUREBOOT` sve yes
+547 | [S-161 4ao/11] `ACCESS CONTRAST ON` | ceo radni sto crno-belo sa tamnoplavom, debele ivice; slikaj; `ACCESS CONTRAST OFF` vraća tvoj izgled
+548 | [S-161 4ao/12] `ACCESS POINTER 3`, pa `ACCESS POINTER 2` | strelica tri, pa dva puta veća; i dalje pokazuje gde je pokazivala
+549 | [S-161 4ao/13] `ACCESS FOCUS ON`, pa nekoliko puta Win+Tab | debeo okvir oko prozora napred, ide sa Win+Tab
+550 | [S-161 4ao/14] `ACCESS STICKY ON`; pritisni i pusti Shift, pa a; pa Win (pusti), pa L | veliko A; dolazi sledeći izgled (Win+L jednim prstom); `ACCESS STICKY OFF` gasi
+551 | [S-161 4ao/15] `ACCESS`, `ACCESS KEYS`, `ACCESS MOTION OFF` | pet podešavanja i stanje; spisak za samo tastaturu; efekti stoje (smanjeno kretanje)
+552 | [S-161 4ao/16] Restart (topli), pa `ACCESS` | sve kako si ostavio (čuva se u `ENVARC:access`)
+553 | [S-160 4an/1] `ASSIGN` | diskovi, pa SYS:, C:, S:, L:, LIBS:, DEVS:, PREFS:, TOOLS:, EXPANSION:, TEMP:, T: svaki sa svojim mestom, kao na Amigi; slika
+554 | [S-160 4an/2] `DIR C:`, pa `TYPE S:startup-sequence`, pa `TYPE LIBS:README` | programi; sistemska start skripta (komentari); šta će biti u LIBS:
+555 | [S-160 4an/3] `STARTUP` | 1 BOOT:s/startup-sequence ran, pa tvoje DH0: skripte (not there ako ih nisi pravio)
+556 | [S-160 4an/4] `SECUREBOOT` | Secure Boot: not used (started by GRUB, the normal stick) i pet karika, samo karika 5 yes
+557 | [S-160 4an/5] `SENSORS` | temperatura Threadrippera (AMD Zen Tctl (SMN)) i po red za svaki CCD; slika molim: ako piše No temperature sensor, javi
+558 | [S-160 4an/6] Pogledaj Bar, levo od dugmeta za jezik | stepeni (npr. 45°C), crno dok je hladno, narandžasto kad je vruće; klikni / Domar se otvara na Temperatura: veliki broj, granica, stubići poslednjeg sata (jedan u minutu: ostavi 10 minuta pa pogledaj opet)
+559 | [S-160 4an/8] `RUN hello-window &`, pa u Domaru klik na Stani kod hello-window, pa Dalje, pa X | Neo DOS dobija `PAUSE n`, `RESUME n`, `BREAK n`; prozor prestane da odgovara, opet odgovara, pa se zatvori (ended by BREAK u `BOOTLOG`)
+560 | [S-160 4an/9] Klik na ? pored display | Dijana kaže zašto radi (Crta radni sto, prozore, Bar i mene)
+561 | [S-160 4an/10] `TASKS`, pa `BREAK 5` | tabela sa CPU s i Share; BREAK na neodos kaže keeps the system going; it is left alone
+562 | [S-160 4an/11] `DRAWER BOOT:`, pa `GRAB` i `DRAWER RAM:t/` | prozor Drawer sa ikonama: programi, strane teksta sa redovima, skripta; snimak ekrana kao sopstvena mala slika; slika
+563 | [S-160 4an/12] `RUN hello-window &`, pa traka menija › Prozor › Ikona na radnom stolu (ili `ICONIFY`) | prozor postane svoja mala slika gore levo na radnom stolu; dupli klik ga vraća
+564 | [S-160 4an/13] `KEYS FROM AMIGA` (i WINDOWS, MAC, LINUX, QL, CONSOLE, RARE); Pomoć › Prvi koraci, poslednja strana | tabela tastera; sedam dugmadi na poslednjoj strani (QL/8-bit, Konzola, Retko su nova)
+565 | [S-160 4an/14] Po želji, sa Secure Boot stikom (`neo-boing-platinum-os-lite-x86_64-secureboot.img`, Secure Boot uključen, ključ upisan): `SECUREBOOT` | Secure Boot: on; shim, loader, Fortress and BOOT: all checked., karike 1 do 5 yes
+566 | [S-159 4am/1] `GFX MODE` | Xe pipe A: 1920 x 1080, total ..., measured 59.9x Hz (ili osvežavanje tvog monitora), pa Target: 1920 x 1080 at N Hz; fotografija molim: izmereno osvežavanje i ukupne vrednosti su ono što sledeći deo programira
+567 | [S-159 4am/2] `GFX EDID`, pa ponovo `GFX MODE` | cilj sada navodi monitorov sopstveni tajming (EDID) i najbrže osvežavanje na 1920 x 1080; fotografija
+568 | [S-159 4am/3] `KIT GADGETS` | četiri reda i GADGETS: all good.
+569 | [S-159 4am/5] Kartica Ikone | osam ikona u četiri veličine, prva sa mekim sjajem, i crni red u visokom kontrastu; fotografija
+570 | [S-159 4am/6] `GRAB`, pa `THUMB TEMP:` + ime fajla koje je `GRAB` dao, dva puta | 3840 x 2160 ili 1920 x 1080 -> 96 x 54 in N ms, drugi put from the cache; fotografija (vreme pokazuje brzinu Threadripper-a)
+571 | [S-159 4am/7] `THEME TEST`, pa `THEME SAVE RAM:t.json`, pa `TYPE RAM:t.json` | THEME: all good. i tema Neo Srebro kao JSON
+572 | [S-159 4am/8] `EDIT RAM:t.json`: promeni `"accent"` u `"#C8A020"`, sačuvaj; `THEME LOAD RAM:t.json` | ceo radni sto odmah dobija novi akcenat (dugmad naslova, Traka, Kit), ništa se ne restartuje; fotografija
+573 | [S-159 4am/9] `NOTIFY DONE Proba` i `NOTIFY WARN Pazi` | okvir gore desno ispod trake menija 5 sekundi (zelena linija, pa narandžasta); klik ga sklanja
+574 | [S-159 4am/10] Traka menija › Neo › Obaveštenja | spisak poslednjih, najnovije prvo
+575 | [S-159 4am/11] Pomoć › Pomoć za ceo sistem | deset tema, svaka sa Uradi, Gledaj, Otvori; klik na ime teme: dva reda za čitanje; klik na Uradi kod Diskovi i stikovi: Neo DOS pušta `MOUNT`; fotografija
+576 | [S-159 4am/12] `HELP DISKS`, `HELP LOOKS WATCH` | tekst teme i njena tri puta; obilazak se otvara na strani Izgled
+577 | [S-159 4am/13] `TOUR`, pa Dalje do poslednje strane | Dolaziš sa... sa Windows, Mac, Amiga, Linux; klik na jedan: tri saveta; Neo DOS ga pamti (`GETENV from`); fotografija
+578 | [S-159 4am/14] `TOUR FROM WINDOWS` u Neo DOS-u | četiri reda za korisnike Windows-a
+579 | [S-158 4al/1] `BOOTLOG` (pri vrhu) | System volume: 11 files whole (SHA-256), read only. i NUMA: one memory node. (ili N memory nodes sa NPS2/NPS4)
+580 | [S-158 4al/2] `SYSCHECK` | SYSCHECK: the system is whole: 11 files on BOOT: match their SHA-256 sums.
+581 | [S-158 4al/3] `IOSTAT` | red NVMe (i memory disk) sa čitanjima, bajtovima i MB/s, red putanje, NVMe queues: N (one per processor), po jedan red za svaki NVMe imenski prostor; slika molim (brzina tvog NVMe-a)
+582 | [S-158 4al/4] `COPY DH1:<neki tvoj veliki fajl, 10 do 60 MB> RAM:`, pa ponovo `IOSTAT` | red NVMe raste; MB/s je prava brzina čitanja tvog diska kroz Neo; slika
+583 | [S-158 4al/5] `IOSTAT BATCH` | IOSTAT BATCH: N files of BOOT: ... 2 calls instead of ..., a u `IOSTAT`-u red I/O batches (step 299)
+584 | [S-158 4al/6] `MEM NUMA` | One memory node ... ili čvorovi sa MiB i procesorima; slika
+585 | [S-158 4al/7] `MOUNT` | ako tvoj NVMe disk ima više imenskih prostora (retko kod kuće), svaki se vidi kao `NVME2` ... samo za čitanje; inače ništa novo
+586 | [S-158 4al/8] `CRASH` (program koji namerno greši) | Neo DOS pokaže okvir Kosača, a na radnom stolu se otvori prozor Kosača: program, page fault, Guru Meditation broj, dugmad Nastavi, Ponovo, Detalji, Sačuvaj; mirne boje, bez crvenog; slika
+587 | [S-158 4al/9] Klikni Detalji | registri (rax ... rflags) i trace
+588 | [S-158 4al/10] Klikni Sačuvaj | Neo DOS kuca `GURU SAVE`: Saved to RAM:guru-report.txt; sa stikom, `COPY RAM:guru-report.txt USB0:`
+589 | [S-158 4al/11] Klikni Ponovo, pa Nastavi | program se pokreće ponovo (i opet se zaustavi); Nastavi zatvara prozor
+590 | [S-158 4al/12] `GURU STYLE CLASSIC`, pa `CRASH` | okvir u Neo DOS-u je od zvezdica, prozor na stolu ima crveni okvir (ne sa Efekti › Isključeno); `GURU STYLE CALM` vraća mirno
+591 | [S-158 4al/13] Traka menija › Neo › Brzina diskova i › Provera sistema; Pomoć › Poslednji pad (GURU) | Neo DOS dolazi napred i pokreće `IOSTAT`, `SYSCHECK`, `GURU`
+592 | [S-158 4al/14] Samo sa Neo diskom u koji se piše (ne samo sa ISO-a): `CRASH`, pa `RESTART` | posle restarta Neo DOS jednom kaže Last time the system stopped a program: crash, Guru Meditation #0000000E.... (na srpskom Prošli put je sistem zaustavio program ...)
+593 | [S-157 4aj/1] Traka menija › Pomoć › Rečnik | prozor Rečnik · Dictionary: reč dana krupno, njeno značenje, ostalih sedam reči; i Neo DOS kaže reč dana
+594 | [S-157 4aj/2] `SETENV look srbija`, pa `SETENV kraj dobar` | red je na ćirilici: kraj = dobar у ENV: до рестарта (SETENV SAVE ... га чува); `ПОМОЋ` i `pomoć` oba daju pomoć
+595 | [S-157 4aj/3] Prozor Neo DOS-a napred, pa traka menija › Prozor › Pločica ili prozor | prozor postaje mala pločica (pola veličine) sa imenom na tankoj traci; vuci je bilo gde; dupli klik je vraća u prozor
+596 | [S-157 4aj/4] Traka menija › Izgled › Izaberi izgled..., pa klik na ICE | izgled se menja odmah, svaki prozor ostaje gde je bio; Neo DOS pokazuje `setenv save look ice`; posle restarta radni sto je u ICE (ako ENVARC: preživi na tvom PC-ju)
+597 | [S-157 4aj/5] `SOUND` | novi red Sound mode: Everyday ...; the best the converters share: ... kHz, ... bits; za zadnji zeleni priključak i plugged in ili nothing plugged in
+598 | [S-157 4aj/6] `SOUND STUDIO`, pa `SOUND TEST`, pa `SOUND EVERYDAY` | Sound profile: Studio, 96 kHz, 24 bits (ili šta tvoj Realtek prima), zvonce svira čisto u oba; slika redova
+599 | [S-157 4aj/7] `GFX` | Card: 8086:e20b Intel Arc B580 ..., Screen: 1920 x 1080 ..., Monitor: EDID not read yet ... i Xe display: pipe A runs 1920 x 1080 ... (pročitano iz registara karte, ništa se ne upisuje); slika
+600 | [S-157 4aj/8] `GFX MODES`, `GFX PROFILE`, `GFX PROFILE EFFICIENT` | modovi sa 1920 x 1080 označenim `` i rezervni; opcije profila sa greyed* i razlogom; Efficient smiruje efekte
+601 | [S-157 4aj/9] `FSCHECK` | na tvom PC-ju (još nema Neo diska) FSCHECK: no Neo disk; to je zasad ispravno
+602 | [S-157 4aj/10] `NET` | po jedan red za svaki mrežni čip ploče, sa PCI id-om; slika molim: trebaju nam id-ovi tvog LAN i Wi-Fi čipa (ASRock WRX80 Creator R2.0 koliko znamo ima Marvell AQtion 10 GbE i Intel Wi-Fi). Čip koji Neo još ne vozi kaže found; its driver comes next
+603 | [S-157 4aj/11] Traka menija › Neo › Mreža i Izgled › Ekran i karta | Neo DOS dolazi napred i pokreće `NET` ili `GFX`
+604 | [S-157 4ak/1] Uključi stik dok sto radi | Neo DOS kaže Plugged in: USB port ... USB stick or disk (mass storage, Bulk-Only); `MOUNT` ga izlistava i `USB0:` je montiran (FAT32 ili exFAT)
+605 | [S-157 4ak/2] `DIR USB0:` i `TYPE USB0:<neki tekst fajl>` | fajlovi sa stika sa dugim imenima; tekst
+606 | [S-157 4ak/3] `COPY BOOT:README USB0:neo/readme.txt`, pa `DIR USB0:neo` | fascikla je napravljena, fajl je tu; posle na Windows-u fajl se otvara i Scan and fix ne nalazi ništa
+607 | [S-157 4ak/4] `GRAB USB0` | slika ekrana ide pravo na stik (`USB0:grab-001.qoi`, QOI format; na Windows-u je otvori QOI pregledačem ili IrfanView-om)
+608 | [S-157 4ak/5] `RECORD 5 USB0` | snimak od 5 sekundi na stiku
+609 | [S-157 4ak/6] `DISMOUNT USB0:`, pa izvuci stik | You can pull the stick out now., pa USB stick pulled out.
+610 | [S-157 4ak/7] `MOUNT` | tvoji NVMe diskovi sa imenovanim particijama (NTFS za Windows, FAT za EFI ...), `DH1:` = Windows particija, samo za čitanje, red NVMe: N I/O queues (one for each processor ...) u `BOOTLOG`-u i red keša; slika molim
+611 | [S-157 4ak/8] `DIR DH1:` i `COPY DH1:Windows/win.ini RAM:` (ili bilo koji tvoj mali fajl), pa `TYPE RAM:win.ini` | ovo je obećanje iz koraka 344: fajl kopiran sa tvoje Windows particije. Pisanje na `DH1:` se odbija (samo za čitanje, namerno)
+612 | [S-157 4ak/9] `NET` | ako je LAN na ploči Intel I210/I211/I225/I226, sada radi: link up, 1000 (ili 2500) Mb/s, address ...; Marvell AQtion i dalje kaže da drajver sledi. Slika
+613 | [S-157 4ak/10] `GFX EDID`, pa `GFX` | Monitor: <ime tvog monitora> pročitano preko kabla (HDMI ili DisplayPort), ili red koji kaže zašto ne; slika
+614 | [S-157 4ak/12] `KIT` u Neo DOS-u | Sorted by name in N ms ..., KIT: all good. (na srpskom Složeno po imenu za N ms, KIT: sve u redu.); slika (vremena pokazuju brzinu Threadripper-a)
+615 | [S-157 4ak/13] Pogledaj pločicu Merač (desno, ispod Sata) | novi redovi VRAM i DISK, i mala munja pored Merač koja raste kad je procesor zauzet (probaj `BENCH`); sa Izgled › Efekti › Isključeno stoji mirno
+616 | [S-157 4ak/14] Traka menija › Neo › Diskovi i stikovi | Neo DOS dolazi napred i pokreće `MOUNT`
+617 | [S-156 4ag/1] Pogledaj uglove prozora u Neo Silver, pa u ICE (Izgled › izgled) | mali zaobljeni uglovi u Neo Silver; kvadratni u ICE i Grey Office
+618 | [S-156 4ag/2] Klikni taster Kalkulatora | taster se na trenutak utisne
+619 | [S-156 4ag/3] `EFFECTS ADD kilim` | iza tastera Kalkulatora crveno-krem šara u duhu pirotskog ćilima; `EFFECTS REMOVE kilim` je skida
+620 | [S-156 4ag/4] Ukucaj `HELP` u Neo DOS-u, pa okreni točkić miša nagore iznad njegovog prozora | tekst klizi nagore red po red, ne skače
+621 | [S-156 4ag/5] Win+F na Neo DOS-u (sopstveni ekran), pa Win+M, pa opet Win+M | ekran klizi dole iza radne površine i vraća se gore, mekano na kraju
+622 | [S-156 4ag/6] `EFFECTS OFF`, pa opet probaj 1 do 5 | kvadratni uglovi, nema utiskivanja, točkić skače po tri reda, ekran je odmah tu
+623 | [S-156 4ah/1] Levi Alt + Shift dva puta (polje na Traci pokazuje СР) | u Neo DOS-u se pojave redovi `setenv save kbd sr`, pa `setenv save kbd cyr` i Tastatura: СР
+624 | [S-156 4ah/2] Neo meni › Ponovo pokreni | na tvom PC-ju (WRX80, ECC memorija) `BOOTLOG rad` verovatno kaže RAD: nothing came back: memorija se briše pri restartu, pa ništa iz ENVARC: ne preživi dok Neo ne piše na USB fleš (koraci 526 do 531); slikaj taj red
+625 | [S-156 4ah/3] Odmah posle starta: `SETENV kbd cyr` | polje na Traci je СР, kucanje je ćirilica (ovo ručno vraća raspored kad restart ne pamti)
+626 | [S-156 4ah/5] Neo meni › Gramofon, pa klik na sat dok ne dođe ćirilica | naslov Грамофон, ispod Стоји, pa Свира kad klikneš ploču
+627 | [S-156 4ai/1] U Neo DOS-u: `write rad:proba.txt zdravo`, pa Neo meni › Ponovo pokreni | nema ASUS logoa ni GRUB menija: ekran ide pravo na Neo boot log i radni sto, mnogo brže nego pre
+628 | [S-156 4ai/2] `type rad:proba.txt` | `zdravo` (RAD: se vratio)
+629 | [S-156 4ai/3] `BOOTLOG warm` i `BOOTLOG rad` | Warm start: Neo jumped back into itself without the BIOS (kexec) i RAD: came back after the restart: 1 file, 6 bytes; slikaj
+630 | [S-156 4ai/4] Miš, tastatura, `USB`, `SOUND TEST` posle toplog restarta | sve radi kao posle hladnog starta
+631 | [S-156 4ai/5] Shift + levi Alt + desni Alt (meki reset) | isti topli restart; `type rad:proba.txt` i dalje kaže `zdravo`
+632 | [S-156 4ai/7] Neo DOS `RESTART FULL` | isto kao 6
+633 | [S-156 4ai/8] Samo ako 1 da crn ekran ili stoji duže od 30 sekundi: drži dugme za struju, pokreni ponovo i izaberi GRUB stavku restart through the BIOS (if the warm restart freezes) | sve kao pre ove promene; pošalji sliku zamrznutog ekrana
+634 | [S-155 4m/1] `SETENV look roots` (ili Win+L do Roots) | pozadina Korenje: palma ispred sunca na zalasku, koren ide nadole kao talasi; pločica Gramofon gore levo
+635 | [S-155 4m/2] Neo meni › Pozadina · Backdrop, tri puta | Vinil, Sound system, pa opet Korenje; Dijana kaže ime svake; stavka imenuje sledeću
+636 | [S-155 4m/3] Klik na ploču na Gramofonu | ručica prelazi na ploču, etiketa se vrti; Svira · Plays; Dijana klima u ritmu
+637 | [S-155 4m/4] Klik na 45, pa na 33 | etiketa se vrti brže, pa sporije
+638 | [S-155 4m/5] Ponovo klik na ploču | ručica se diže nazad; Stoji · Stopped
+639 | [S-155 4m/6] Pogledaj Dijanu i njenu glavu na Traci | crvena, zlatna i zelena kapa, okrugle naočare, slušalice
+640 | [S-155 4m/7] Win+L do Neo Srebro | Gramofon odlazi sa izgledom
+641 | [S-155 4m/8] Neo meni › Gramofon · Gramophone u Neo Srebru | Gramofon dolazi u bojama Neo Srebra i ostaje kad se izgled menja; ista stavka ga opet sklanja
+642 | [S-155 4m/9] Prevuci prozor preko pozadine na 1920 x 1080 | glatko kao preko prelaza boja (pozadina se crta jednom, pa samo kopira)
+643 | [S-155 4af/3] Brzo protresi miš levo-desno | prstenovi se skupljaju oko pokazivača
+644 | [S-155 4af/4] Spusti prozor na Traku (njegovo dugme), pa ga vrati | klizi u Traku i nazad, mekano na kraju
+645 | [S-155 4af/5] `EFFECTS CUSTOM`, `EFFECTS ADD copper`, `EFFECTS ADD ripple`, `EFFECTS ADD boing` | naslovne trake dobiju tanke trake boja; svaki klik ostavi krugove; posle minuta mira crveno-bela lopta skakuće gore desno i stane kad pomeriš miš
+646 | [S-155 4af/6] Win+E, pa opet Win+E | Dijana kaže Isključeno: ništa se ne pomera, nema okvira za snap; pa se profil vrati
+647 | [S-155 4af/7] Neo meni, prvi red Efekti, i Izgled › Efekti | svaki klik ide na sledeći profil: Isključeno, Mirno, Puno, Po meri
+648 | [S-155 4af/8] `EFFECTS LIST` | efekti sa profilom, klasom i cenom
+649 | [S-154 4s/1] Desni klik na prazan deo radne površine | mali meni kod pokazivača: Neo DOS, Izgled, Jezik, Pomoć, O sistemu
+650 | [S-154 4s/2] Izaberi Jezik · Language | jezik radne površine ide na sledeći, kao dugme S·E na Traci
+651 | [S-154 4s/3] Desni klik na naslovnu traku Neo DOS-a, izaberi Na Traku | Neo DOS ode na svoje dugme na Traci
+652 | [S-154 4s/4] Desni klik na dugme Neo DOS na Traci, izaberi Napred | vraća se
+653 | [S-154 4s/5] Pritisni taster Menu (desno od desnog Win tastera), pa Shift+F10 | meni se otvara kod pokazivača; drugi pritisak ga zatvara
+654 | [S-154 4s/6] Desni klik unutar prozora Neo DOS-a | ništa se ne otvara (unutrašnjost pripada programu)
+655 | [S-154 4t/1] Pogledaj vrh ekrana | traka sa Neo, Prozor, Izgled, Pomoć; desno ime prednjeg prozora
+656 | [S-154 4t/2] Klikni Izgled, pa Jezik | meni se spusti; jezik ide na sledeći
+657 | [S-154 4t/3] Drži desni taster na Neo, pređi desno do Pomoć i dole do Prvi koraci, pusti | meniji prate pokazivač; otvara se obilazak
+658 | [S-154 4t/4] Povuci prozor do vrha | naslovna traka staje ispod trake menija
+659 | [S-154 4t/5] Izgled › Bez trake menija, pa desni klik na radnu površinu › Traka menija gore | traka nestane, pa se vrati; oba se pamte posle restarta
+660 | [S-154 4u/1] `LOOKMENU`, pa `7` | krem prozori sa naslovnim trakama boje oraha i crveno-belim tkanim rubom, zelena površina; svaka reč na ćirilici
+661 | [S-154 4u/2] Pogledaj Neo DOS | odziv je `BOOT: Бре>`; odgovori na ćirilici
+662 | [S-154 4u/3] `RECNIK`, pa `RECNIK komsibut` | šaljiva reč sa značenjem, pa комшибут
+663 | [S-154 4u/4] `BRE` | kratak red kao Ајде, бре!
+664 | [S-154 4u/5] Otkucaj `ДИР` na СР rasporedu | isti spisak kao `DIR`
+665 | [S-154 4u/6] Win+L | opet Neo Srebro, radna površina na jeziku koji je imala
+666 | [S-154 4v/1] `SETENV look srbija` | Čika Bre na Traci levo od Dijane skida šajkaču tri sekunde; Dijana nosi crvenu maramu
+667 | [S-154 4v/2] Neo meni, stavka pozadine, koja nosi ime sledeće (tri puta) | Šumadija, Ručak u dvorištu, Vašar, pa opet Šumadija
+668 | [S-154 4v/3] `SETENV pozadina dvoriste`, pa `SETENV gozba jagnje` | dvorište sa stolom; jagnje na ražnju (prozore spusti na Traku da se vidi)
+669 | [S-154 4v/4] `SETENV gozba gibanica` | gibanica i proja umesto mesa
+670 | [S-154 4v/5] `SETENV cikabre ne`, pa `SETENV cikabre da` | Čika Bre ode, pa se vrati
+671 | [S-154 4w/1] `SETENV SAVE look srbija`, pa `RESTART` | ekran pri pokretanju u boji oraha i zelenoj sa crveno-belim linijama; ispod imena jedno od „Полако, бре.”, „Само да проври кафа.”, „Стиже, стиже.”; Dijanine reči pored nje
+672 | [S-154 4w/2] `BOOTLOG` | `Boot screen: Ja volim Srbiju.` sa istim redom latinicom
+673 | [S-154 4w/3] Pogledaj Merač (prozore spusti na Traku) | trake CPU i RAM su ražanj sa žarom i malim prasetom
+674 | [S-154 4w/4] `SETENV SAVE look silver`, `RESTART` | uobičajeni Neo Silver ekran
+675 | [S-154 4x/1] `RECNIK DODAJ zmajkafa = Kafa posle ponoći.` | `Dodato u rečnik: zmajkafa` (u ovom izgledu na ćirilici)
+676 | [S-154 4x/2] `RECNIK LISTA` | osam reči, pa zmajkafa, i 9 reči
+677 | [S-154 4x/3] `RECNIK DANA` | jedna reč sa značenjem; danas uvek ista
+678 | [S-154 4x/4] `SETENV SAVE look srbija`, `RESTART` | Neo DOS počinje sa Реч дана: ...
+679 | [S-154 4x/5] `RECNIK zmajkafa` | tvoja reč, na ćirilici, i posle restarta
+680 | [S-154 4y/1] Klikni Pomoć u traci menija gore | tri stavke: Pomoć, Prvi koraci, Rečnik (u ovom izgledu na ćirilici)
+681 | [S-154 4y/2] Klikni Rečnik | Neo DOS dolazi napred sa `RECNIK DANA` i rečju dana; Dijana kaže da reč čeka u Neo DOS-u
+682 | [S-154 4z/1] `SOUND FRULA`, `SOUND KUCANJE`, `SOUND TRUBA` (PC sa HD Audio, zvučnici uključeni) | brza fraza frule, dva kucanja, kratak udarac trube
+683 | [S-154 4z/2] `SETENV SAVE look srbija`, `RESTART` | posle reči dana frula zasvira jednom
+684 | [S-154 4z/3] `SETENV kolo 30s`, pa ne diraj miš i tastaturu | posle 30 s igrači u kolu pod noćnim nebom; kolo se okreće
+685 | [S-154 4z/4] Pomeri miš | radna površina se odmah vraća
+686 | [S-154 4z/5] `SETENV SAVE zvuk off`, `SETENV SAVE kolo off` | nema frule na startu, nema Kola
+687 | [S-154 4aa/1] `BENCH` | deset memorijskih redova, pa tri reda procesora; svaki ima broj, brzinu kao `1.5x` (prema Pi 5) i reč
+688 | [S-154 4aa/2] Pogledaj kraj | Neo mark prema QEMU, Pi 5, Zen 2 i Intel, i red Verdict
+689 | [S-154 4aa/3] `BENCH SAVE` | `Saved DH0:bench-result.txt (... bytes, anonymous)`
+690 | [S-154 4aa/4] `TYPE DH0:bench-result.txt` | procesor, jezgra, memorija i 13 rezultata; bez imena i serijskih brojeva
+691 | [S-154 4ab/1] `BENCH`, sačekaj presudu | prozor Neo SysInfo se otvori sam, sa tvojim procesorom gore
+692 | [S-154 4ab/2] Pogledaj trake | Ovaj PC u boji, pa QEMU, Pi 5, Zen 2, Intel, svaka sa brojem kao `3.1x`
+693 | [S-154 4ab/3] Zatvori ga, pa Neo › Neo SysInfo u traci menija | isti prozor se vraća bez novog BENCH-a
+694 | [S-154 4ab/4] Pomoć › Pomoć, klik na red BENCH (korak 424) | BENCH radi u Neo DOS-u, pa se otvori prozor
+695 | [S-154 4ac/1] `BENCH STANDARD` | šest ili sedam redova: cpu (1 nit i sve), pisanje i čitanje memorije, threads, fileio pisanje i čitanje, svaki sa brojem i Linux komandom
+696 | [S-154 4ac/2] Ako na računaru ima i Linux: tamo `sysbench cpu run` | broj događaja u sekundi blizu Neo cpu reda (nekoliko procenata razlike)
+697 | [S-153 4m/1?] `RECORD 10 10`, sačekaj 12 s, pa `RECORD` | `Take NN has` oko 100 slika i `They took 9.9 s: 10.0 pictures a second (asked for 10)`
+698 | [S-153 4m/2?] `RECORD 20`, pa odmah `RECORD`, pa opet posle 20 s | prvo `Recording take NN: N pictures so far`, pa `Take NN has` oko 100 i red `They took ...`
+699 | [S-153 4m/3?] `GRAB`, `DIR TEMP:` | oko 50 do 150 KB; strelica miša je na slici
+700 | [S-153 4m/4?] `TYPE T:nista` | `RAM:t/nista: no such file` i `(TEMP: and T: are both RAM:t/; TEMP lists what is there)`
+701 | [S-153 4q/7] Isključi PC iz struje, uključi, `DIR RAD:` | `RAD:` je prazan
+702 | [S-153 4r/1?] Levi Alt + Shift tri puta, gledaj polje na Traci | US, SR, СР, US
+703 | [S-153 4r/2?] Na СР otkucaj `ECHO ` (komandu na US) pa `Здраво` | slova se vide kako kucaš, i na ekranu i posle Enter
+704 | [S-153 4r/3?] `WRITE ram:a.txt Ја волим Србију`, pa `TYPE ram:a.txt` | ćirilični red, ne tačke
+705 | [S-153 4r/4?] Klikni polje na Traci tri puta | US, SR, СР, US
+706 | [S-153 4r/5?] Klikni dugme S·E na Traci (levo od Dijane) četiri puta | reči na radnoj površini idu engleski, srpski (latinica), srpski (ćirilica), pa opet oba; Dijana kaže svaki
+707 | [S-153 4r/6?] Ostavi ćirilicu, Neo meni › Ponovo pokreni | posle restarta radna površina je opet na ćirilici (na tvom PC-ju verovatno ne, vidi napomenu gore) (`Језик: српски, ћирилица` u Neo DOS-u)
+708 | [S-153 4r/7?] Pritisni i pusti sam Win taster, dva puta | Neo meni se otvori, pa zatvori; Win+L i dalje menja izgled
+709 | [S-153 4r/8?] I dalje na ćirilici, u Neo DOS-u: `HELP`, pa `TYPE nema.txt`, pa `SETENV lang sr` i opet `TYPE nema.txt` (korak 373) | pomoć na ćirilici, naredbe latinicom; `nema.txt: нема таквог фајла`, pa `nema.txt: nema takvog fajla`
+710 | [S-151 4k/1?] `GRAB` | `The screen is in TEMP:grab-001.qoi`, odmah (ispod sekunde)
+711 | [S-151 4k/2?] `DIR TEMP:` | `t/grab-001.qoi`, oko 100 do 300 KB na 1920 x 1080
+712 | [S-151 4k/3?] `RECORD 20`, pa pomeraj prozor, otvori Neo meni, kucaj u Neo DOS-u | sve ostaje glatko dok snima
+713 | [S-151 4k/4?] `RECORD` dok snima, pa ponovo posle 20 s | `Recording take 01: N pictures so far`, pa `Take 01 has N pictures` (oko 100; manje znači da je PC sporiji od 5 u sekundi na toj veličini, javi nam N)
+714 | [S-151 4k/5?] `RECORD 10 10` | oko 100 slika za 10 s; `RECORD STOP` u sredini ga zaustavlja
+715 | [S-151 4k/6?] `TEMP` | fajlovi, koliko KiB zauzimaju i `RAM: has ... MiB free`
+716 | [S-151 4k/7?] `TEMP CLEAN`, pa `TEMP` | `TEMP: is empty now (N files deleted)`, pa 0 fajlova
+717 | [S-151 4k/8?] `SETENV SAVE TEMPHOURS 1`, restart, `TEMP` | `files older than 1 hours`; `TEMP:` je prazan posle restarta
+718 | [S-151 4k/9?] `TYPE T:nista` | `T:` je isto mesto kao `TEMP:` (obično „no such file")
+719 | [S-151 4k/10?] Klikni malo dugme sa tri boje levo od `US` na Traci, tri puta | ICE, pa Roots, pa opet Neo Srebro; Dijana kaže svako ime
+720 | [S-151 4k/11?] Neo meni › Izgled, tri puta | ista tri izgleda; stavka kaže ime sledećeg
