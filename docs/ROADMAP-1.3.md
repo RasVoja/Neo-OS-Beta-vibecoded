@@ -144,7 +144,7 @@ The owner, 23 December 2026: *"Add a plan for our native games, and work out how
 | 1154 | Permission card per game, kids' play-time limits, the *Fair games* rule | 1 pm |
 | 1155 | The game follows the system look, pointer, contrast, captions and language | 1 pm |
 | 1156 | *How is this made?*: the source of BASIC games in the IDE, a lesson | 1 pm |
-| 1157 | Medals, offline, per profile | 0.5 pm |
+| 1157 | Medals, offline, per profile (since 24 December 2026 done by step 1385, [ACHIEVEMENTS.md](ACHIEVEMENTS.md)) | 0.5 pm |
 | 1158 | *Neo native* badge and the game developer's checklist, checked in CI | 0.5 pm |
 | | **Theme 4 in all** | **about 16 pm** |
 
@@ -219,6 +219,15 @@ The owner chose (24 December 2026, option A): *our own game inspired by Master o
 
 Inspired by: Master of Magic (SimTex, published by MicroProse, MS-DOS, 1994); Master of Orion (SimTex, MS-DOS, 1993); Civilization (MicroProse, 1991); Heroes of Might and Magic (New World Computing, 1995); Populous (Bullfrog, Amiga, 1989); The Battle for Wesnoth (free, 2005); Kali (DOS, 1995); the Serbian folk belief about the *zduhač* (folklore); the Serbian epic poems (collected by Vuk Karadžić, 1814 to 1862). **Answered** (the owner, 24 December 2026, *"All three yes"*): the decompilation `ankrh/mom-matching-decomp` stays fully out; the original in Arcade with the user's own files is step 1374; the Kids' profile has only the gentle mode ([EPIC-HEROES.md](EPIC-HEROES.md), section 8).
 
+## Theme 8: Neo awards in every game (steps 1385 and 1386)
+
+The awards system of [ACHIEVEMENTS.md](ACHIEVEMENTS.md) (adopted 24 December 2026) starts in 1.0 with `neo-trophy.library`, the Trophy cabinet and Arena 22: Day One (1378 to 1382, 1388). In 1.3:
+
+| Step | What | About |
+| --- | --- | --- |
+| 1385 | Every Neo game of 924 to 971 and later connects to `neo-trophy.library` through `neo-game.library`, 10 to 25 awards per game, each an icon with a name and a short line; **step 1157 (medals, offline) becomes this step** | 0.5 pm (the 0.5 pm of 1157 move here) |
+| 1386 | Show your cabinet to a friend over LAN or the internet (1370, 1371) or as a picture, only if you choose; never a public list | 0.5 pm |
+
 ## Size of 1.3
 
 | Part | About |
@@ -236,8 +245,9 @@ Inspired by: Master of Magic (SimTex, published by MicroProse, MS-DOS, 1994); Ma
 | Theme 6: the real FilmCraft and PhotoCraft with the Neo GUI, steps 1324 to 1326 (added 24 December 2026) | 9 pm |
 | Closing help round of 1.3, step 1333 (it was the 3 pm help line, now numbered; 24 December 2026). Adopted 24 December 2026: more Amiga menu ideas 1341 (1.5 pm). NBPOS in a browser tab 1342 (3 pm), only a web demo in the 1.3 promotion, noted as an emulation; Neo on a real PC runs much faster, [ROADMAP-1.0.md](ROADMAP-1.0.md) steps 1327 to 1342 | 7.5 pm |
 | Theme 7: Epic Heroes, our own fantasy strategy game, 1359 to 1369 and 1372 (28 pm), and multiplayer for all our games, 1370, 1371, 1373 (9 pm), your own original in Arcade, 1374 (0.5 pm) (added 24 December 2026, [EPIC-HEROES.md](EPIC-HEROES.md)) | 37.5 pm |
-| **1.3 in all** | **about 191.75 pm** (about 3.4 % of 1.0, with FilmCraft and PhotoCraft 1324 to 1326, the closing help round 1333, 1341, 1342 and theme 7, 1359 to 1374); 236.75 to 281.75 pm if the three items move from 1.2 |
+| Theme 8: Neo awards in every game, 1385, 1386 (1157 folds into 1385; net +0.5 pm, added 24 December 2026, [ACHIEVEMENTS.md](ACHIEVEMENTS.md)) | 0.5 pm |
+| **1.3 in all** | **about 192.25 pm** (about 3.4 % of 1.0, with FilmCraft and PhotoCraft 1324 to 1326, the closing help round 1333, 1341, 1342 and theme 7, 1359 to 1374); 236.75 to 281.75 pm if the three items move from 1.2 |
 
-**Next free step number today: 1389** (1375 to 1377 are the menu groups, and 1378 to 1388 are held by the awards and Arena 22: Day One **proposal**, [ACHIEVEMENTS.md](ACHIEVEMENTS.md), waiting for the owner; before that: **1375**) (theme 7, Epic Heroes, multiplayer and your own original in Arcade, takes 1359 to 1374, 24 December 2026; 1327 to 1343 are on main 1344 to 1352 are held by the Sente lessons, PR #316, and 1353 to 1358 by the AnduinOS ideas, PR #319). Before that: 1327 (theme 6 took 1324 to 1326). The older note: **next free step number after this page: 1200** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)). Theme 4 takes 1143 to 1158, because 972 to 1142 were already taken by other pages and open pull requests on 23 December 2026, and 1159 to 1172 by the Brain and Ask Neo steps ([BRAIN-ASKNEO.md](BRAIN-ASKNEO.md)); 1173 to 1184 are taken by the Enforcer steps and 1185 to 1199 by the WildOS and HarmonyOS steps, so the next free number is **1200**.
+**Next free step number today: 1389** (1375 to 1377 are the menu groups, and 1378 to 1388 are the adopted awards, Arena 22: Day One and hover steps, [ACHIEVEMENTS.md](ACHIEVEMENTS.md); before that: **1375**) (theme 7, Epic Heroes, multiplayer and your own original in Arcade, takes 1359 to 1374, 24 December 2026; 1327 to 1343 are on main 1344 to 1352 are held by the Sente lessons, PR #316, and 1353 to 1358 by the AnduinOS ideas, PR #319). Before that: 1327 (theme 6 took 1324 to 1326). The older note: **next free step number after this page: 1200** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)). Theme 4 takes 1143 to 1158, because 972 to 1142 were already taken by other pages and open pull requests on 23 December 2026, and 1159 to 1172 by the Brain and Ask Neo steps ([BRAIN-ASKNEO.md](BRAIN-ASKNEO.md)); 1173 to 1184 are taken by the Enforcer steps and 1185 to 1199 by the WildOS and HarmonyOS steps, so the next free number is **1200**.
 
 See also: [ROADMAP-1.0.md](ROADMAP-1.0.md) (the size table of all versions), [GAMES.md](GAMES.md), [NEO-BASIC.md](NEO-BASIC.md), [LEARNING.md](LEARNING.md).

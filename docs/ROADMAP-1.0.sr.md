@@ -1499,6 +1499,29 @@ Već je u planu, pa nema novog koraka: Spotty = jedna pretraga Win+Space (921, 1
 
 Sledeći slobodan korak: **1353**.
 
+### Verzije 1.0 do 1.3: Neo odličja, Arena 22: Prvi dan i prelaz mišem kao radnja (koraci 1378 do 1388)
+
+Vlasnik je usvojio (24. decembar 2026, *„Usvoji sve kako je predloženo”*): sistem odličja za naše igre i programe, retko, tiho i duhovito, svako odličje je **ikona sa imenom i kratkom rečenicom** koju Dijana izgovori i na klik ili prelaz mišem, sve na jednom mestu (**Vitrina** na stranici profila), čuva se u rezervnoj kopiji i seli na nov računar, sa nagradama koje personalizuju izgled OS-a (nikad funkciju); **Arena 22: Prvi dan**, kratka igra kodirana odmah posle Sobe (796, 798) kao test sistema i prvi korisnik odličja; i **prelaz mišem kao radnja** sa Dijaninim vezama L1 do L8. Pune tabele sa kolonom DOS / GUI / BASIC, Inspirisano i redovima za krajnjeg i naprednog korisnika: [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md). Samo dokumentacija, ništa nije kodirano; kodiranje posle tekuće runde i zelenog svetla vlasnika.
+
+| Korak | Šta | Verzija | Oko |
+| --- | --- | --- | --- |
+| 1378 | Arena 22: Prvi dan, test sistema posle 796 i 798; 803 i 971 rastu iz njega | 1.0 | 1,5 č-m |
+| 1379 | `neo-trophy.library`: odličja kao fajlovi u `TROPHIES:` (ikona, ime, kratka rečenica SR i EN, stepen), tiha kartica najviše jednom na sat, čeka u Fokusu | 1.0 | 1,5 č-m |
+| 1380 | Vitrina na stranici profila, izlog od tri, police, prvi skup ikona, polica u Sobi | 1.0 | 1,25 č-m |
+| 1381 | Nagrade koje personalizuju izgled (pozadine, Dijanina odeća, zvukovi, boja lopte, titula) | 1.0 | 0,75 č-m |
+| 1382 | Čuva se u svakoj rezervnoj kopiji, izvoz i uvoz, *osvojeno ovde / doneto sa drugog računara* | 1.0 | 0,5 č-m |
+| 1383 | Oko 40 odličja u sistemu i programima, bez vremena, bez nizova | 1.1 | 1,5 č-m |
+| 1384 | Odličja za druge programe kroz Application SDK | 1.1 | 0,5 č-m |
+| 1385 | Svaka Neo igra koristi biblioteku (u to prelazi 1157) | 1.3 | 0,5 č-m |
+| 1386 | Poređenje sa prijateljima samo po izboru, kroz `neo-netgame.library` | 1.3 | 0,5 č-m |
+| 1387 | RetroAchievements u Arkadi, po izboru, isključeno podrazumevano, tvoj nalog | 1.2 | 1 č-m |
+| 1388 | Prelaz mišem kao radnja (pregledi, rečenica pomoći, imena u Sobi i igrama), Dijanine veze L1 do L8, klik zadržavanjem za ACCESS; prelaz samo pokazuje, uvek i klikom, tasterom i dodirom | 1.0 | 1,25 č-m |
+| | **Koraci 1378 do 1388** | **1.0: 6,75, 1.1: 2, 1.2: 1, 1.3: 1** | **10,75 č-m** |
+
+**Za krajnjeg i naprednog korisnika:** jedan prekidač *Isključeno / Tiho / Puno* i Vitrina; ispod, svako odličje je tekstualni fajl, `TROPHY` u Neo DOS-u i Neo BASIC-u, sopstvena odličja za sopstvene BASIC igre. Redosled: 1378 odmah posle 796 i 798, zajedno sa 1379 do 1382 da ih Prvi dan testira; 1388 sa 1378.
+
+Sledeći slobodan korak: **1389**.
+
 ## Dodaci runde 6: slika ekrana tasterom, Dijanina dobrodošlica, odjava (koraci 898 do 900)
 
 Vlasnik je 18. decembra 2026, dok se runda 6 kodirala, tražio: prečicu na tastaturi za sliku ekrana koja snima na USB ili gde korisnik izabere, *„Zameni ekranom sa Dijanom"* za prvi prozor koji je pričao o jezgru i *„Lepo je da imamo log off ekran"*. Sva tri su kodirana (REAL-PC-TEST 4bz).
@@ -1663,6 +1686,8 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 **Dodato 24. decembra 2026 (koraci 1267 do 1275, native GPU i uređaji, pravilo vlasnika, [DRIVER-PLAN.sr.md](DRIVER-PLAN.sr.md) odeljak 6):** 1.0 raste za **oko 185 do 310 č-m** (1267 do 1271, 1274, 1275; najveći deo su tri native GPU drajvera jezgra, oko 3,5 do 5,5 % od 1.0); ako 1268 i 1269 zakasne, oko 120 do 220 č-m od toga prelazi u 1.1. 1.1 raste za **15 do 25 č-m** (1272). Tabela iznad ih još ne sadrži. Sledeći slobodan korak: 1276.
 
 **Dodato 24. decembra 2026 (koraci 1353 do 1358, ideje iz AnduinOS 2.0, vlasnik: *„Prihvatam“*):** 1.0 raste za **5,5 č-m** (1353: 2, 1354: 0,5, 1357: 2, 1358: 1), a 1.1 za **2,5 č-m** (1355: 1,5, 1356: 1); 1.2 i 1.3 se ne menjaju. Tabela iznad ih još ne uključuje; procenti se jedva pomeraju. Sledeći slobodan korak: **1370** (1359 do 1369 su Zduhači, PR #318).
+
+**Dodato 24. decembra 2026 (koraci 1378 do 1388, Neo odličja, Arena 22: Prvi dan i prelaz mišem kao radnja, [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md), vlasnik: *„Usvoji sve kako je predloženo”*):** 1.0 raste za **6,75 č-m** (1378: 1,5, 1379: 1,5, 1380: 1,25, 1381: 0,75, 1382: 0,5, 1388: 1,25), 1.1 za **2 č-m** (1383, 1384), 1.2 za **1 č-m** (1387) i 1.3 za **1 č-m** (1385, 1386; korak 1157 prelazi u 1385 i zadržava svojih 0,5 č-m, pa 1.3 neto raste za 0,5 č-m). Procenti se jedva pomeraju.
 
 **Dodato 23. decembra 2026 (koraci 1131 do 1142, [BLUEPRINTS-LESSONS.sr.md](BLUEPRINTS-LESSONS.sr.md), vlasnik: *„Ugradi”*):** 1.0 raste za **4 č-m** (1131, 1132, 1137), 1.1 za **7,5 č-m** (1133 do 1136, 1138 do 1140), 1.2 za **1,5 č-m** (1141, i dalje ispod granice od 250 č-m), a 1.3 za **2 č-m** (1142, upisano u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju.
 

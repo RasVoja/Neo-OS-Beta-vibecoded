@@ -1,10 +1,10 @@
 # Awards and the first test game: Neo gives you trophies, Arena 22 tests them (steps 1378 to 1388)
 
-**English** · [Srpski](ACHIEVEMENTS.sr.md) · **PROPOSAL**, 24 December 2026, waiting for the owner's decision
+**English** · [Srpski](ACHIEVEMENTS.sr.md) · **ADOPTED** (the owner, 24 December 2026: *"Adopt everything as proposed"*), plan of 24 December 2026
 
 The owner asked (24 December 2026): *"After the 2.5 desk put one example of game (inspired by 22nd century gladiator) for coding. It will be nice system test. Also for this game, and overall for our games and even productivity app usage, we could create some achievement system. Should not be distracting, too often and too easy to get, but visible at one place (as Steam trophies and achievements at profile page). Should be funny and motivational. Our first game should also test it."* And a minute later: *"Also savable, transferable and shown in user's profile. Kind of personalization of OS by user and OS awards to the user."* Then: *"Usage of various icons and symbols and linked short messages (as in achievements in games on Steam) should be a baseline idea."* And: *"Also mascot could just say the text part (or repeat it), when clicked or mouse hovered over. Can we use mouse hovering as usable action in some apps and games?"*
 
-This page proposes both parts. **Documentation only, nothing is coded.** Coding starts only after the current coding round ends and the owner confirms. Every number of work is an **estimate** (1 pm = 160 hours).
+The owner adopted the whole plan the same evening; the open questions of section 10 are answered as proposed. **Documentation only, nothing is coded.** Coding starts only after the current coding round ends and the owner confirms. Every number of work is an **estimate** (1 pm = 160 hours).
 
 ## 1. In short
 

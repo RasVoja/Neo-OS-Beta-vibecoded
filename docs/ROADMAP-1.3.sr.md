@@ -144,7 +144,7 @@ Vlasnik, 23. decembar 2026: *„Dodaj plan za naše native igre, i osmisli kako 
 | 1154 | Kartica dozvole po igri, ograničenje vremena za decu, pravilo *Poštene igre* | 1 č-m |
 | 1155 | Igra prati izgled sistema, pokazivač, kontrast, titlove i jezik | 1 č-m |
 | 1156 | *Kako je ovo napravljeno?*: izvorni kod BASIC igara u IDE-u, lekcija | 1 č-m |
-| 1157 | Medalje, bez mreže, po profilu | 0,5 č-m |
+| 1157 | Medalje, bez mreže, po profilu (od 24. decembra 2026 to radi korak 1385, [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md)) | 0,5 č-m |
 | 1158 | Oznaka *Neo native* i spisak za autore igara, provera u CI-ju | 0,5 č-m |
 | | **Tema 4 ukupno** | **oko 16 č-m** |
 
@@ -219,6 +219,15 @@ Vlasnik je izabrao (24. decembar 2026, opcija A): *našu igru inspirisanu igrom 
 
 Inspirisano: Master of Magic (SimTex, izdavač MicroProse, MS-DOS, 1994); Master of Orion (SimTex, MS-DOS, 1993); Civilization (MicroProse, 1991); Heroes of Might and Magic (New World Computing, 1995); Populous (Bullfrog, Amiga, 1989); The Battle for Wesnoth (slobodna, 2005); Kali (DOS, 1995); srpsko narodno verovanje o zduhaču (folklor); srpske epske pesme (sakupio Vuk Karadžić, 1814 do 1862). **Odgovoreno** (vlasnik, 24. decembar 2026, *„Sva tri da”*): dekompilacija `ankrh/mom-matching-decomp` ostaje potpuno podalje; original u Arkadi sa korisnikovim fajlovima je korak 1374; dečji profil ima samo blagi način ([EPIC-HEROES.sr.md](EPIC-HEROES.sr.md), odeljak 8).
 
+## Tema 8: Neo odličja u svakoj igri (koraci 1385 i 1386)
+
+Sistem odličja iz [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md) (usvojen 24. decembra 2026) počinje u 1.0 sa `neo-trophy.library`, Vitrinom i Arenom 22: Prvi dan (1378 do 1382, 1388). U 1.3:
+
+| Korak | Šta | Oko |
+| --- | --- | --- |
+| 1385 | Svaka Neo igra iz 924 do 971 i kasnije se povezuje sa `neo-trophy.library` kroz `neo-game.library`, 10 do 25 odličja po igri, svako je ikona sa imenom i kratkom rečenicom; **korak 1157 (medalje, offline) postaje ovaj korak** | 0,5 č-m (0,5 č-m iz 1157 prelaze ovde) |
+| 1386 | Pokaži Vitrinu prijatelju preko LAN-a ili interneta (1370, 1371) ili kao sliku, samo ako izabereš; nikad javna lista | 0,5 č-m |
+
 ## Veličina verzije 1.3
 
 | Deo | Oko |
@@ -236,8 +245,9 @@ Inspirisano: Master of Magic (SimTex, izdavač MicroProse, MS-DOS, 1994); Master
 | Tema 6: pravi FilmCraft i PhotoCraft sa Neo GUI-jem, koraci 1324 do 1326 (dodato 24. decembra 2026) | 9 č-m |
 | Zaključna runda pomoći za 1.3, korak 1333 (to je red pomoći od 3 č-m, sada sa brojem; 24. decembar 2026). Usvojeno 24. decembra 2026: još ideja za menije sa Amige 1341 (1,5 č-m). NBPOS u kartici pregledača 1342 (3 č-m), samo veb demo u promociji 1.3, uz napomenu da je emulacija; Neo na pravom računaru radi znatno brže, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) koraci 1327 do 1342 | 7,5 č-m |
 | Tema 7: Epski junaci, naša fantazijska strategija, 1359 do 1369 i 1372 (28 č-m), i igra u mreži za sve naše igre, 1370, 1371, 1373 (9 č-m), tvoj original u Arkadi, 1374 (0,5 č-m) (dodato 24. decembra 2026, [EPIC-HEROES.sr.md](EPIC-HEROES.sr.md)) | 37,5 č-m |
-| **1.3 ukupno** | **oko 191,75 č-m** (oko 3,4 % od 1.0, sa FilmCraft-om i PhotoCraft-om 1324 do 1326, zaključnom rundom pomoći 1333, 1341, 1342 i temom 7, 1359 do 1374); 236,75 do 281,75 č-m ako tri stavke pređu iz 1.2 |
+| Tema 8: Neo odličja u svakoj igri, 1385, 1386 (1157 prelazi u 1385; neto +0,5 č-m, dodato 24. decembra 2026, [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md)) | 0,5 č-m |
+| **1.3 ukupno** | **oko 192,25 č-m** (oko 3,4 % od 1.0, sa FilmCraft-om i PhotoCraft-om 1324 do 1326, zaključnom rundom pomoći 1333, 1341, 1342 i temom 7, 1359 do 1374); 236,75 do 281,75 č-m ako tri stavke pređu iz 1.2 |
 
-**Sledeći slobodan korak danas: 1389** (1375 do 1377 su grupe menija, a 1378 do 1388 drži **predlog** odličja i Arene 22: Prvi dan, [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md), čeka vlasnika; pre toga: **1375**) (tema 7, Epski junaci, igra u mreži i tvoj original u Arkadi, uzima 1359 do 1374, 24. decembar 2026; 1327 do 1343 su na main-u, 1344 do 1352 drže pouke iz Sente-a, PR #316, a 1353 do 1358 ideje iz AnduinOS-a, PR #319). Pre toga: 1327 (tema 6 je uzela 1324 do 1326). Starija napomena: **sledeći slobodan korak posle ove strane: 1200** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 koraci Mozga i Pitaj Neo ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md)); 1173 do 1184 drže koraci Enforcer-a, a 1185 do 1199 koraci iz WildOS-a i HarmonyOS-a, pa je sledeći slobodan broj **1200**.
+**Sledeći slobodan korak danas: 1389** (1375 do 1377 su grupe menija, a 1378 do 1388 su usvojeni koraci odličja, Arene 22: Prvi dan i prelaza mišem, [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md); pre toga: **1375**) (tema 7, Epski junaci, igra u mreži i tvoj original u Arkadi, uzima 1359 do 1374, 24. decembar 2026; 1327 do 1343 su na main-u, 1344 do 1352 drže pouke iz Sente-a, PR #316, a 1353 do 1358 ideje iz AnduinOS-a, PR #319). Pre toga: 1327 (tema 6 je uzela 1324 do 1326). Starija napomena: **sledeći slobodan korak posle ove strane: 1200** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 koraci Mozga i Pitaj Neo ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md)); 1173 do 1184 drže koraci Enforcer-a, a 1185 do 1199 koraci iz WildOS-a i HarmonyOS-a, pa je sledeći slobodan broj **1200**.
 
 Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).

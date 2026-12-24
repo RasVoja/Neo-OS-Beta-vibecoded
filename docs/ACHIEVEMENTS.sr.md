@@ -1,10 +1,10 @@
 # Odličja i prva test igra: Neo ti daje trofeje, Arena 22 ih proverava (koraci 1378 do 1388)
 
-[English](ACHIEVEMENTS.md) · **Srpski** · **PREDLOG**, 24. decembar 2026, čeka odluku vlasnika
+[English](ACHIEVEMENTS.md) · **Srpski** · **USVOJENO** (vlasnik, 24. decembar 2026: *„Usvoji sve kako je predloženo”*), plan od 24. decembra 2026
 
 Vlasnik je tražio (24. decembar 2026): *„Posle 2.5D stola stavi jedan primer igre (inspirisan 22nd Century Gladiator-om) za kodiranje. Biće to lep test sistema. Takođe, za ovu igru, i uopšte za naše igre, pa i za korišćenje programa za rad, mogli bismo da napravimo neki sistem dostignuća. Ne sme da ometa, da se dobija prečesto ni prelako, ali da se vidi na jednom mestu (kao Steam trofeji i dostignuća na stranici profila). Treba da bude duhovit i da motiviše. Naša prva igra treba i to da testira.”* Minut kasnije: *„Takođe da se čuvaju, prenose i prikazuju u profilu korisnika. Neka vrsta personalizacije OS-a od strane korisnika, a OS nagrađuje korisnika.”* I još: *„Korišćenje raznih ikona i simbola i uz njih kratkih poruka (kao kod dostignuća u igrama na Steam-u) treba da bude osnovna ideja.”* I: *„Maskota bi mogla i da izgovori tekst (ili da ga ponovi) kad se klikne ili pređe mišem. Možemo li da koristimo prelaz mišem kao korisnu radnju u nekim programima i igrama?”*
 
-Ova strana predlaže oba dela. **Samo dokumentacija, ništa nije kodirano.** Kodiranje počinje tek kad se završi tekuća runda kodiranja i vlasnik potvrdi. Svaki broj rada je **procena** (1 č-m = 160 sati).
+Vlasnik je usvojio ceo plan iste večeri; otvorena pitanja iz odeljka 10 su odgovorena kako je predloženo. **Samo dokumentacija, ništa nije kodirano.** Kodiranje počinje tek kad se završi tekuća runda kodiranja i vlasnik potvrdi. Svaki broj rada je **procena** (1 č-m = 160 sati).
 
 ## 1. Ukratko
 
