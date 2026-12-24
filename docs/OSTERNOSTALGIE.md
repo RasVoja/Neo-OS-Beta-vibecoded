@@ -1,6 +1,6 @@
 # Osternostalgie: the East European space-age look
 
-*Planned 30 November 2026. Everything on this page is **[lite]**: it runs on ordinary x86_64 and ARM computers, needs no Neo hardware, and the look is **optional**. The default look stays Neo Silver. Priority: **low** (owner's decision, 30 November 2026). Srpski: [OSTERNOSTALGIE.sr.md](OSTERNOSTALGIE.sr.md).*
+*Planned 30 November 2026. Everything on this page is **[1.0]**: it runs on ordinary x86_64 and ARM computers, needs no Neo hardware, and the look is **optional**. The default look stays Neo Silver. Priority: **low** (owner's decision, 30 November 2026). Srpski: [OSTERNOSTALGIE.sr.md](OSTERNOSTALGIE.sr.md).*
 
 **Why** (Vojin, 30 November 2026): a theme after the computers of Eastern Europe, above all the Z80 clones of the GDR (East Germany, the state) and the electronics combine **Robotron**, with the look of the space-age posters where a child drew the mascot, **Sputnik**, advanced Z80 computers, **Carl Zeiss** optics and lasers, and the year **1989** as the peak of that era's computers. A comrade robot who answers *"Yes, comrade!"* goes with it.
 

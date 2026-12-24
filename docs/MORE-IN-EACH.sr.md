@@ -2,7 +2,7 @@
 
 [English](MORE-IN-EACH.md) · **Srpski** · Plan, 28. novembar 2026.
 
-**Pravilo** (Vojin, 28. novembar 2026): NBPOS raste tako što programi koje već ima dobijaju više posla, a ne tako što se dodaju novi programi. Ne trebaju nam dva pregledača, ali jedan pregledač može da ima dva web motora. Alatu za čišćenje ne treba posebna ikona kad Domar može da dobije karticu za to. Svaka ideja ispod prati to pravilo. Sve je **[lite]**: samo softver, na običnim x86_64 i ARM računarima.
+**Pravilo** (Vojin, 28. novembar 2026): NBPOS raste tako što programi koje već ima dobijaju više posla, a ne tako što se dodaju novi programi. Ne trebaju nam dva pregledača, ali jedan pregledač može da ima dva web motora. Alatu za čišćenje ne treba posebna ikona kad Domar može da dobije karticu za to. Svaka ideja ispod prati to pravilo. Sve je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima.
 
 Zasluge navodimo što poštenije možemo; gde detalj originala još treba proveriti, red to i kaže.
 

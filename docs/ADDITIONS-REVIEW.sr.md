@@ -1,4 +1,4 @@
-# Pregled vlasnikovih dodataka: da li svaki ima smisla za NBPOS Lite, i kada?
+# Pregled vlasnikovih dodataka: da li svaki ima smisla za NBPOS, i kada?
 
 *Neo Boing Platinum OS (NBPOS). Samo analiza, 2. decembar 2026: kod i ISO nisu menjani. English: [ADDITIONS-REVIEW.md](ADDITIONS-REVIEW.md).*
 
@@ -26,12 +26,12 @@ Ukupno oko **14 čovek-meseci**, još nije u proceni od 5 350 č-m. Sledeći slo
 ## Kratak rezime
 
 - **Već pokriveno, bez novog koraka:** teme uopšte, KDE, Intel Arc, OpenGL kao takav, MUI kao ideja alata. Sve je već u roadmapu; ova strana samo pokazuje korake.
-- **Vredi dodati u Lite (12 novih koraka, 419 do 430, oko 19 čovek-meseci):** stil efekata Šok budućnosti, Kristal izgled DJ Nicka (treba njegova dozvola), izgled po programu na MUI način, Dan bez mreže (Mudita), Tačkasti izgled sa svetlima stanja (Nothing), kalendar sa zumom vremena (Balmuda), strana Energija (Puma Phone), Warp3D u Amiga sloju, Šou režim za Neo BASIC (Hollywood), ARM profil Neo Svuda, uskršnje jaje `VOODOO` i retro slogan dana.
+- **Vredi dodati u 1.0 (12 novih koraka, 419 do 430, oko 19 čovek-meseci):** stil efekata Šok budućnosti, Kristal izgled DJ Nicka (treba njegova dozvola), izgled po programu na MUI način, Dan bez mreže (Mudita), Tačkasti izgled sa svetlima stanja (Nothing), kalendar sa zumom vremena (Balmuda), strana Energija (Puma Phone), Warp3D u Amiga sloju, Šou režim za Neo BASIC (Hollywood), ARM profil Neo Svuda, uskršnje jaje `VOODOO` i retro slogan dana.
 - **Samo konceptni hardver (grupa 6):** fizička svetla nalik Glyph, solarno punjenje, NeoPocket sa E Ink ekranom i malo kućište nalik Balmudi. Ostaju u [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md).
 
 ## Stavka po stavka
 
-| # | Dodatak | Za Lite? | Šta Neo uzima | Faza | Inspirisano (naziv, platforma, godina) |
+| # | Dodatak | Za 1.0? | Šta Neo uzima | Faza | Inspirisano (naziv, platforma, godina) |
 | --- | --- | --- | --- | --- | --- |
 | 1 | **Teme** | Da, već planirano | Ništa novo: 148 do 149, 267, 285, 304 do 324, 376 do 385, 412 do 418 | Grupa 4 | Vidi [THEMES.sr.md](THEMES.sr.md) |
 | 2 | **Efekti** (Šok budućnosti) | Da, kao opcija | **Korak 419**: jedan prekidač *Retro* ↔ *Šok budućnosti*; zum pri otvaranju i zatvaranju, umanjivanje u stilu lampe, pretapanje, žive senke, po želji „gumeni” prozori i klizanje između radnih stolova. *Manje pokreta* uvek pobeđuje; na Raspberry Pi 5 isključeno po podrazumevanju | Grupa 4, posle kompozitora | Compiz Fusion (Linux, 2006 do 2007); Genie umanjivanje (Mac OS X 10.0, Apple, 2001); KWin efekti (KDE 4.0, 2008); kompozicija u AmigaOS 4.1 (Hyperion, 2008) |

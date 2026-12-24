@@ -1,6 +1,6 @@
 # Rasta / Reggae look and the Root Sounds pack
 
-*Added 30 November 2026. Steps 382 to 384 and part of 385 coded (2 and 3 December 2026, see *What is coded*); 386 to 388 still a plan. Coding steps 382 to 388. [lite]: needs no Neo hardware.*
+*Added 30 November 2026. Steps 382 to 384 and part of 385 coded (2 and 3 December 2026, see *What is coded*); 386 to 388 still a plan. Coding steps 382 to 388. [1.0]: needs no Neo hardware.*
 
 **Priority (owner, 3 December 2026): reserved steps at the end of the distro roadmap.** All decisions on this page and the own-music proposal are accepted; the steps are coded last, and the owner is reminded when they come up. The base-system parts that then go into the ISO: the Roots look as an optional theme (382), the turntable skin (383), Dijana Roots (384), the eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (385) and the *Dub waves* screen saver with its start sound (386). The Root Sounds pack (387) stays out of the ISO until the label's written permission arrives.
 
@@ -27,7 +27,7 @@ The owner, who also records reggae as **Ras Voja**, asked for a Rastafarian them
 
 The same as a list: step 382 now has its three backdrops and the Roots icons in the Neo menu (Pozadina · Backdrop switches the backdrop); step 383 is the Gramophone tile, whose record turns at 33 or 45 with a tonearm that moves and lifts (on with Roots, or from Neo menu › Gramofon in any look); step 384 is Dijana Roots with cap, sunglasses and headphones, nodding on the beat, and the still empty guest slot; the eggs of step 385 came on 2 December.
 
-**Not yet:** sound. Lite has no audio driver yet, so the record turns without music and the skank, dub echo and start sounds are not played; they come with the HD audio driver and with the owner's own instrumentals (see *Own music by Ras Voja*). Also not yet: *Reduced motion* (comes with Settings), the backdrops in 4K and 1366 x 768 as files (the backdrops are drawn for any desk size now), *Dub waves* (386), the Root Sounds pack (387), demo and video (388). The guest slot stays empty until our own second resident is drawn ([RESIDENTS.md](RESIDENTS.md)).
+**Not yet:** sound. NBPOS has no audio driver yet, so the record turns without music and the skank, dub echo and start sounds are not played; they come with the HD audio driver and with the owner's own instrumentals (see *Own music by Ras Voja*). Also not yet: *Reduced motion* (comes with Settings), the backdrops in 4K and 1366 x 768 as files (the backdrops are drawn for any desk size now), *Dub waves* (386), the Root Sounds pack (387), demo and video (388). The guest slot stays empty until our own second resident is drawn ([RESIDENTS.md](RESIDENTS.md)).
 
 ![Roots desk: the Roots, Vinyl and Sound system backdrops with the Gramophone (QEMU, 800 x 600)](img/roots-desk.png)
 

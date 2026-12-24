@@ -4,14 +4,14 @@
 
 Odluke vlasnika projekta, uz ono što svaka traži da bi mogla da počne. Licence su kako su nađene 27. novembra 2026. i pre ubacivanja bilo kog koda moraju ponovo da se pročitaju u fajlovima samog projekta. NBPOS je GPLv3 ili novija; program pod drugom licencom ide kao **poseban program** (pravilo je u [AMIGA.sr.md](AMIGA.sr.md)).
 
-**Obim: svih osam stavki je [lite].** Nijedna ne traži Neo hardver; rade na običnim x86_64 i ARM računarima, prvo preko Flatpaka u Linux boxu, kasnije izvorno gde se isplati. qBittorrent je i način na koji Gramofon i treker preuzimaju velike slobodne muzičke zbirke, kao što su albumi pod Creative Commons licencom i arhive modula, a Brava ga ograničava na folder za preuzimanje.
+**Obim: svih osam stavki je [1.0].** Nijedna ne traži Neo hardver; rade na običnim x86_64 i ARM računarima, prvo preko Flatpaka u Linux boxu, kasnije izvorno gde se isplati. qBittorrent je i način na koji Gramofon i treker preuzimaju velike slobodne muzičke zbirke, kao što su albumi pod Creative Commons licencom i arhive modula, a Brava ga ograničava na folder za preuzimanje.
 
 | # | Stavka | Licenca (proveriti ponovo) | Plan | Prvo treba |
 | --- | --- | --- | --- | --- |
 | M1 | **HippoPlayer** kao audio engine za Gramofon | MIT i Apache prema Arch paketu; dodaci poput UADE imaju svoje licence | Uzima se jezgro plejera i njegovi dodaci za Amiga, C64 i čip formate. Neo-ov Gramofon zamenjuje njegov Qt prozor. Uklapa se u „Paula režim” za MOD muziku iz specifikacije | Zvučni drajver i softverski mikser; Linux box dok jezgro ne bude građeno nativno |
 | M2 | **qBittorrent** kao torrent aplikacija | GPL, verziju proveriti | Qt program, pa radi u Linux boxu. Brava mu daje mrežu i jedan folder za preuzimanje (Sanduče), ništa drugo | Mrežni stek, Linux box, Brava |
 | M3 | **Hydrogen** bubnjarska mašina | GPL-2.0 ili novija | Poseban program u Linux boxu, zvuk preko Neo zvučnog servera | Zvučni server, Linux box |
-| M4 | **Beatmaker sa jezičkim modelom** | biće izabrano | Lokalni model (bez oblaka) piše bubnjarske obrasce iz tekstualnog opisa i predaje ih Hydrogenu kao fajl pesme ili MIDI. Uvek prvo pregled, uvek može da se poništi. Na Lite-u radi na procesoru sa malim modelom | M3, okruženje za lokalne modele (treba i za Pitaj Neo) |
+| M4 | **Beatmaker sa jezičkim modelom** | biće izabrano | Lokalni model (bez oblaka) piše bubnjarske obrasce iz tekstualnog opisa i predaje ih Hydrogenu kao fajl pesme ili MIDI. Uvek prvo pregled, uvek može da se poništi. Na običnom računaru radi na procesoru sa malim modelom | M3, okruženje za lokalne modele (treba i za Pitaj Neo) |
 | M5 | **Treker** (OpenMPT sa mogućnostima Schism Trackera i MilkyTrackera) | OpenMPT BSD-3-Clause; Schism i MilkyTracker GPL (proveriti) | **Odlučeno 27. novembra 2026: Neo treker**, građen na libopenmpt, koji dodaje Schism-ov i MilkyTracker-ov rad sa tastature i mogućnosti. OpenMPT radi samo na Windowsu; pokretanje u Windows boxu ostaje opciona rezerva | Zvučni server, MIDI portovi |
 | M6 | **Uzajamna razmena** trekera, Hydrogena i beatmakera | n/a | Živi MIDI između programa preko imenovanih Exec-N portova (`midi.*`, plus USB MIDI uređaji). Stemovi kao WAV fajlovi: svaki program izvozi u jedan zajednički folder Stemovi, ostali odmah vide novi fajl (okidač u Ormaru) i mogu da ga uvezu | M3 i M5, portovi za poruke (gotovo) |
 | M7 | **Disk režim, Neo CD plejer** (režim Gramofona, ne nov program) | libcdio GPL-3.0 ili novija, GStreamer LGPL (proveriti) | Audio CD, fajlovi, internet radio i podkasti sa izgledom plejera na 3DO-u i CDTV/CD32: disk koji se vrti, omot koji se sam nađe, Koncertni režim, snimanje u biblioteku; vidi ispod | Zvučni server, USB mass storage, Neo Kit |
@@ -21,7 +21,7 @@ Odluke vlasnika projekta, uz ono što svaka traži da bi mogla da počne. Licenc
 
 ## M7: Disk režim, Neo CD plejer (dodato 29. novembra 2026)
 
-**Odluka vlasnika projekta, 29. novembar 2026:** CD plejer koji izgleda kao plejeri na 3DO-u i na Amigi CDTV i CD32, a ume sve ono što te mašine nikad nisu umele. Po pravilu *prvo proširi program, pa dodaj novi* to **nije nov program**: to je režim **Disk** u Gramofonu, pored Biblioteke i Produkcije. Ubaciš CD i Gramofon se otvori na njemu. **[lite]**: treba mu običan USB ili SATA optički uređaj, ili nikakav (slike diska i fajlovi sviraju isto); ništa ne traži Neo hardver.
+**Odluka vlasnika projekta, 29. novembar 2026:** CD plejer koji izgleda kao plejeri na 3DO-u i na Amigi CDTV i CD32, a ume sve ono što te mašine nikad nisu umele. Po pravilu *prvo proširi program, pa dodaj novi* to **nije nov program**: to je režim **Disk** u Gramofonu, pored Biblioteke i Produkcije. Ubaciš CD i Gramofon se otvori na njemu. **[1.0]**: treba mu običan USB ili SATA optički uređaj, ili nikakav (slike diska i fajlovi sviraju isto); ništa ne traži Neo hardver.
 
 **Zašto.** Plejeri na 3DO-u, CDTV-u i CD32 su bili lepi za gledanje, preko celog ekrana i za fotelju, ali su umeli samo da sviraju disk iz uređaja. CD plejeri na Amiga desktop sistemima su otišli na drugu stranu: mali pomoćni prozor sa play, stop i brojem pesme, bez omota, često i bez imena pesama. Disk režim čuva izgled i dodaje sve što muzički plejer danas ume.
 
@@ -73,7 +73,7 @@ Prvo treba: zvučni drajver i zvučni server (korak 1 redosleda ispod), USB mass
 
 ## M8: Sonic Weapon, zvučni sistem (dodato 29. novembra 2026)
 
-**Odluka vlasnika projekta, 29. novembar 2026.** Moto: **„Low end sound chip required, best sound given always.”** (Dovoljan je i najslabiji zvučni čip, a zvuk je uvek najbolji mogući.) Radi svaki zvučni čip, od Sound Blastera 16 do moderne profesionalne zvučne kartice, i NBPOS uvek daje najbolji zvuk koji taj čip ume, a da korisnik ne bira drajvere, frekvencije ni bafere. **[lite]**: radi na običnim računarima i na Raspberry Pi 5; bez Neo hardvera.
+**Odluka vlasnika projekta, 29. novembar 2026.** Moto: **„Low end sound chip required, best sound given always.”** (Dovoljan je i najslabiji zvučni čip, a zvuk je uvek najbolji mogući.) Radi svaki zvučni čip, od Sound Blastera 16 do moderne profesionalne zvučne kartice, i NBPOS uvek daje najbolji zvuk koji taj čip ume, a da korisnik ne bira drajvere, frekvencije ni bafere. **[1.0]**: radi na običnim računarima i na Raspberry Pi 5; bez Neo hardvera.
 
 **Kako je napravljen (lanac):** zvučni čip → drajver (Intel HDA, AC'97, USB Audio Class 1, 2 i 3, Sound Blaster 16 i kompatibilni, HDMI i DisplayPort zvuk sa grafičke kartice, Bluetooth A2DP i LE Audio, profesionalne kartice) → ALSA sloj u Linux domenu drajvera → **PipeWire** kao jedan zvučni server i za Neo programe i za programe iz Linux kutije (PulseAudio i JACK programi rade preko njega) → svaki program. Neo programi vide jedan mali zvučni API iznad toga, na način na koji je Amigin AHI svakom programu dao jedan put do svake zvučne kartice.
 

@@ -2,7 +2,7 @@
 
 **English** · [Srpski](NEO-DOS.sr.md) · Plan, 28 November 2026.
 
-Neo DOS is NBPOS's command line, in the spirit of AmigaDOS: whole words, named arguments, errors in plain language. Everything here is **[lite]**: software only, on ordinary x86_64 and ARM computers.
+Neo DOS is NBPOS's command line, in the spirit of AmigaDOS: whole words, named arguments, errors in plain language. Everything here is **[1.0]**: software only, on ordinary x86_64 and ARM computers.
 
 ## In the ISO today
 
@@ -14,7 +14,7 @@ Since steps 148 and 442 (3 December 2026): `LOOKMENU` (also `LOOKS`, `IZGLED`) i
 
 Since steps 134 to 136 (29 November 2026): **`ENV:` and `ENVARC:`**. `ENV:` is the settings in memory (the same table as `SET` and `$name`); `ENVARC:` is the kept copy on the disk (`DH0:envarc/`), and at every start Neo DOS loads it into `ENV:` ("ENV: has 2 settings from ENVARC:"). `SETENV boja plava` changes `ENV:` only, gone at restart (the Amiga *Use*); `SETENV SAVE boja plava` writes both (the Amiga *Save*); `SETENV SAVE` alone keeps everything in `ENV:`; `GETENV boja` shows one, `ENV` lists `ENV:`, `ENVARC` lists the kept copy, `UNSETENV [SAVE] boja` takes one out. `ENVARC:` is **protected**: `DELETE`, `RENAME` and `MOVE` refuse it ("ENVARC: keeps your saved settings and is protected"), a pattern such as `DELETE DH0:envarc/*` leaves it alone, and only `DELETE <file> FORCE` or `UNSETENV SAVE <name>` take a setting away. This is the first piece of X17 ([ADVANCED.md](ADVANCED.md)); versions, per-program folders and Time Traveller come later. *Inspired by: `ENV:` and `ENVARC:` with Use and Save in AmigaOS (Amiga, 1990).*
 
-Since step 137 (29 November 2026): **`VER` tells the system's version**, for testers and for everyone: `VER` shows `Neo Boing Platinum OS Lite 0.1-dev (test build 2026-11-29, 4bd0ed0, x86_64)` (the release, the date and commit it was built from, the processor), `Kernel: Fortress 0.1.0` and Neo DOS; `VER display` shows one program's own version (`display 0.6 (29.11.2026)`), read from the `$VER:` string inside its file, as on the Amiga; `VER ALL` lists every program on `BOOT:`. A bug report with the `VER` lines says exactly which build it was. *Inspired by: `VERSION` and the `$VER:` string in AmigaOS (Amiga, 1985 and 1990).*
+Since step 137 (29 November 2026): **`VER` tells the system's version**, for testers and for everyone: `VER` shows `Neo Boing Platinum OS 0.1-dev (test build 2026-11-29, 4bd0ed0, x86_64)` (the release, the date and commit it was built from, the processor), `Kernel: Fortress 0.1.0` and Neo DOS; `VER display` shows one program's own version (`display 0.6 (29.11.2026)`), read from the `$VER:` string inside its file, as on the Amiga; `VER ALL` lists every program on `BOOT:`. A bug report with the `VER` lines says exactly which build it was. *Inspired by: `VERSION` and the `$VER:` string in AmigaOS (Amiga, 1985 and 1990).*
 
 Since steps 520 to 525 (2 December 2026): **`TEMP:` and the screen recorder**. `TEMP:` (or `T:`) is `RAM:t/`: empty after every restart, files older than `TEMPHOURS` (24) hours cleaned away by themselves, `TEMP` tells what is in it, `TEMP CLEAN` empties it. `GRAB [DH0]` takes a picture of the screen, `RECORD <seconds> [fps] [DH0]` records it while you work, `RECORD STOP` ends it. Details: [SCREEN-RECORDER.md](SCREEN-RECORDER.md). *Inspired by: `T:` in AmigaOS (Amiga, 1985) and Grabbit (Amiga, 1987).*
 

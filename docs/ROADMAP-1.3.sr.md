@@ -24,7 +24,7 @@ Vlasnik je tražio (23. decembar 2026): *„Pripremi plan za 1.3 (rezerviši kor
 | Koraci sa brojem u tabeli veličina u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) | 77,5 č-m |
 | Dodato ispod te tabele: 794, 799, 800, 803, 804 (15,5), 838, 839 i 846 (6), 873 (1,5), 892 i 893 (4) | 27 č-m |
 | Primene Mozga iz koraka 901 do 918 za 1.2 (otvoren PR #275) | 7 č-m |
-| Dogovorene stavke bez koraka (promena jezika uživo, Neo Studio, Neo Oživi, ReactOS kutija, Lite na telefonima, izvoz za Android i iOS, Gecko i Chromium, stavka za Steam) | 64 do 131 č-m |
+| Dogovorene stavke bez koraka (promena jezika uživo, Neo Studio, Neo Oživi, ReactOS kutija, NBPOS na telefonima, izvoz za Android i iOS, Gecko i Chromium, stavka za Steam) | 64 do 131 č-m |
 | Meniji iz Amiga sveta, koraci 950 i 951 (23. decembar 2026, [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)) | 3,25 č-m |
 | **1.2 ukupno** | **oko 178,25 do 248,25 č-m**, tik ispod granice od 250 č-m |
 
@@ -105,7 +105,7 @@ Demoi Orbite i Arene 22 već postoje kao koraci 804 i 803 (1.2, naš motor); 970
 | 971 | **Arena 22, puna igra**: kampanja kroz dane na Ušću u Beogradu 2126, pravljenje i nadogradnja borbenog robota između dana, priča, LAN saradnja i dueli, mod fajlovi | Borba u areni | 803 | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga i Atari ST, 1991) | 5 č-m |
 | | **Tema 2 ukupno** | | | | **67,25 č-m** (demoi 5,25, igre 62) |
 
-Stavke koje prelaze iz 1.2 ako se prepuni (Neo Studio, Lite na telefonima, izvoz za Android i iOS) više nemaju sačuvane brojeve; dobijaju sledeće slobodne brojeve kad vlasnik kaže.
+Stavke koje prelaze iz 1.2 ako se prepuni (Neo Studio, NBPOS na telefonima, izvoz za Android i iOS) više nemaju sačuvane brojeve; dobijaju sledeće slobodne brojeve kad vlasnik kaže.
 
 ## Tema 3: meniji iz Amiga sveta (koraci 953 do 959)
 
@@ -148,6 +148,19 @@ Vlasnik, 23. decembar 2026: *„Dodaj plan za naše native igre, i osmisli kako 
 
 Koraci 1143 do 1150 dolaze sa prvom turom (tema 1), ostali sa punim igrama (tema 2).
 
+Korak 1143 (profil igre za Neo igre) koristi sistemski režim igre iz koraka 1187 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)): 1187 prebacuje sistem za svaku igru, Neo, Arkadu ili Linux kutiju; 1143 dodaje ono što samo Neo igre mogu da kažu sistemu.
+
+## Ideje iz WildOS-a i HarmonyOS-a (koraci 1191, 1198, 1199)
+
+Vlasnik je 23. decembra 2026 prihvatio korake 1185 do 1199 (*„Sve, kako je predloženo”*); ova tri su u 1.3. Puni redovi: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), istraživanje i srpski ugao: [WILDOS-HARMONYOS.sr.md](WILDOS-HARMONYOS.sr.md).
+
+| Korak | Šta | Oko |
+| --- | --- | --- |
+| 1191 | Nastavi na drugom uređaju (Quill, Putnik, Gramofon), samo između tvojih uparenih PC-jeva | 3 č-m |
+| 1198 | Programi na pločici bez instalacije, samo lokalno | 2 č-m |
+| 1199 | Jedan program preko zida ekrana, telefoni i tableti kao pokazivači | 4 č-m |
+| | **Ukupno** | **9 č-m** |
+
 ## Tema 5: GEOS ideje za vlasnike Commodore-a (koraci 1074 do 1077)
 
 Usvojeno 23. decembra 2026 (vlasnik: *„Prihvatamo sve”*), samo dokumentacija. Ideje G9 do G12 iz [GEOS-PROPOSAL.sr.md](GEOS-PROPOSAL.sr.md); G1 do G8 i koraci promocije su koraci 1066 do 1073, 1078 i 1079 za 1.1 i 1.2 u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Ovde su jer je 1.2 skoro puna.
@@ -168,11 +181,13 @@ Usvojeno 23. decembra 2026 (vlasnik: *„Prihvatamo sve”*), samo dokumentacija
 | Tema 2: demoi i pune igre, koraci 941 do 949 i 960 do 971 | 67,25 č-m |
 | Tema 3: meniji iz Amiga sveta, koraci 953 do 959 | 8 č-m |
 | Provera „zadrži ili zameni” za slobodne programe za foto i video, korak 1091 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1080 do 1091; dodato 23. decembra 2026) | 0,25 č-m |
+| Akteri sa komponentama za alate za igre, korak 1142 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), pouke iz Blueprints-a; dodato 23. decembra 2026) | 2 č-m |
 | Tema 4: igre koriste ceo sistem, koraci 1143 do 1158 | 16 č-m |
 | Tema 5: GEOS ideje za vlasnike Commodore-a, koraci 1074 do 1077 | 6,5 č-m |
+| Ideje iz WildOS-a i HarmonyOS-a, koraci 1191, 1198, 1199 (dodato 23. decembra 2026) | 9 č-m |
 | Mozak i Pitaj Neo zajedno: tvoji paketi znanja i zajednička polica, koraci 1171 i 1172 ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md), 23. decembar 2026) | 2,5 č-m |
-| **1.3 ukupno** | **oko 123,75 č-m** (oko 2,2 % od 1.0); 168,75 do 213,75 č-m ako tri stavke pređu iz 1.2 |
+| **1.3 ukupno** | **oko 134,75 č-m** (oko 2,4 % od 1.0); 179,75 do 224,75 č-m ako tri stavke pređu iz 1.2 |
 
-**Sledeći slobodan korak posle ove strane: 972** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 koraci Mozga i Pitaj Neo ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md)); sledeći slobodan broj je **1207** (1173 do 1206 drže otvoreni predlozi).
+**Sledeći slobodan korak posle ove strane: 1200** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 koraci Mozga i Pitaj Neo ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md)); 1173 do 1184 drže koraci Enforcer-a, a 1185 do 1199 koraci iz WildOS-a i HarmonyOS-a, pa je sledeći slobodan broj **1200**.
 
 Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).

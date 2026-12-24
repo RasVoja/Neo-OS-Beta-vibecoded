@@ -1,6 +1,6 @@
 # Neo BASIC, visual coding and export: a proposal
 
-**English** · [Srpski](BASIC-EXPORT-PROPOSAL.sr.md) · Proposal, 23 December 2026 · **[lite]** · In the roadmap since 23 December 2026 (steps 976 to 990)
+**English** · [Srpski](BASIC-EXPORT-PROPOSAL.sr.md) · Proposal, 23 December 2026 · **[1.0, 1.1, 1.2]** · In the roadmap since 23 December 2026 (steps 976 to 990)
 
 The owner asked (23 December 2026): *"We took a web app export idea from Hollywood and Amiga Anywhere. Does it apply to BASIC or to the whole OS, is it a unique feature, and how do we promote it? Is there anything more we can take from Visual Basic, CanDo, AMOS and HyperCard for DreamCatcher and our BASIC? The idea is to have an easy and powerful BASIC, its visual form (visual coding) and its use in mind maps and across the OS; ideally BASIC and visual coding become Neo programs, but can also be exported to every other platform (an almost platform-independent encoding)."*
 

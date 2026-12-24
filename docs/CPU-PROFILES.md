@@ -2,7 +2,7 @@
 
 **English** · [Srpski](CPU-PROFILES.sr.md) · Plan and first step, 3 December 2026 (MID priority)
 
-Neo Boing Platinum OS Lite runs on ordinary x86_64 PCs. It should use what a newer processor can do (the AVX2 vector unit of a Zen 2, the PCID of an Intel 10th generation) and still run on the minimum, an Athlon 64 X2 or Core 2. This page splits that into three **profiles**. Each feature says whether Lite uses it, how it is detected with CPUID, and what happens when the processor does not have it. **A missing feature is never a crash: Lite falls back to the older way.**
+Neo Boing Platinum OS runs on ordinary x86_64 PCs. It should use what a newer processor can do (the AVX2 vector unit of a Zen 2, the PCID of an Intel 10th generation) and still run on the minimum, an Athlon 64 X2 or Core 2. This page splits that into three **profiles**. Each feature says whether NBPOS uses it, how it is detected with CPUID, and what happens when the processor does not have it. **A missing feature is never a crash: NBPOS falls back to the older way.**
 
 ## What is done (step 495)
 
@@ -29,14 +29,14 @@ The profiles follow the x86-64 micro-architecture levels that GCC, LLVM and glib
 | **Zen 2 / Intel 10th gen class** (optimal) | x86-64-v3 | Ryzen 3000, Threadripper 3000 / PRO 3000WX, Core i3/i5/i7/i9 10th gen | + AVX, AVX2, FMA3, F16C, BMI1, BMI2, LZCNT, MOVBE, XSAVE | + SMEP, SMAP (UMIP on Zen 2 and Ice Lake); PCID and INVPCID only on Intel |
 
 The same as plain text:
-- Base AMD64 is the minimum: x87, MMX, SSE and SSE2 for numbers; NX, global pages, PAT and 2 MB pages for memory. Everything in Lite must work with only this.
+- Base AMD64 is the minimum: x87, MMX, SSE and SSE2 for numbers; NX, global pages, PAT and 2 MB pages for memory. Everything in NBPOS must work with only this.
 - Middle adds SSE3 to SSE4.2, POPCNT and CMPXCHG16B; often 1 GB pages, and PCID on Intel.
 - Zen 2 / Intel 10th gen class adds AVX, AVX2, FMA3, F16C, BMI and MOVBE, and SMEP, SMAP and UMIP. PCID is there only on the Intel side: Zen 2 has none.
 - AVX-512 (Ice Lake, the mobile 10th generation, and Zen 4) is noted as an extra on top, never needed.
 
-## Each feature: CPUID, use in Lite, fallback
+## Each feature: CPUID, use in NBPOS, fallback
 
-| Feature | CPUID bit | Base | Zen 2 | Intel 10th | Use in Lite | Fallback |
+| Feature | CPUID bit | Base | Zen 2 | Intel 10th | Use in NBPOS | Fallback |
 | --- | --- | --- | --- | --- | --- | --- |
 | SSE2 + FXSAVE | 1:EDX 26, 24 | yes | yes | yes | step 496: hardware floating point for every program | none needed (every AMD64 has it) |
 | NX (no-execute) | 8000_0001:EDX 20 | almost all | yes | yes | step 497: data and stacks of programs cannot run as code | pages stay executable, as today |
@@ -111,7 +111,7 @@ The owner sent four screenshots of another AI's answers as examples. They are no
 | Gather on Intel 10th gen | slowed by the Downfall (GDS) microcode fix, Intel 6th to 11th gen | Downfall, CVE-2022-40982 |
 | x87, 3DNow! and MMX share registers; FEMMS; AMD dropped 3DNow! | confirmed (Zen has no 3DNow!) | AMD manuals, Wikipedia |
 | Athlon 64 X2 has SSE3; base AMD64 needs only SSE2 | confirmed | AMD64 Architecture Programmer's Manual |
-| Windows x64 passes floats in XMM; MSVC `long double` is 64-bit | confirmed, but about Windows, not Lite | Microsoft x64 calling convention |
+| Windows x64 passes floats in XMM; MSVC `long double` is 64-bit | confirmed, but about Windows, not NBPOS | Microsoft x64 calling convention |
 | MSVC emits FMA only with extra flags | partly: about Windows only; in Rust a multiply-add must be written as `mul_add` | Rust and MSVC docs |
 | NX bit in EFER; CR3 switch, PGE, INVLPG | confirmed | AMD64 manual vol. 2, Intel SDM vol. 3 |
 | TLB shootdown with "LOCK + INVLPG" | **inaccurate**: an IPI and INVLPG on each processor; LOCK plays no part | Intel SDM vol. 3 |
@@ -121,7 +121,7 @@ The owner sent four screenshots of another AI's answers as examples. They are no
 | SME/SEV on Zen 2 | SME (Memory Guard) listed for Ryzen PRO and Threadripper PRO; SEV only on EPYC; not yet checked on the owner's PC (`PROFILE` will show it) | AMD product pages |
 | QNX Hypervisor uses AMD-V | **not confirmed**: QNX docs say only "x86-64 on x86 hardware" | QNX Hypervisor 8.0 docs |
 
-The same as plain text: confirmed are the Zen 2 vector unit, AVX2, FMA3, F16C, SMEP, SMAP, 1 GB pages, the x87/MMX/3DNow! notes, SSE3 on Athlon 64 X2 and the NX, CR3, PGE and INVLPG notes. Wrong is "Zen 2 has PCID". Doubtful or inaccurate: fast gather on Zen 2, "LOCK + INVLPG", CLFLUSH for DMA, and "no Spectre slowdown". Not confirmed: AMD-V in the QNX Hypervisor. The Windows compiler notes are true but do not matter for Lite. Only the parts an ordinary PC can use are kept; the QNX context is left out.
+The same as plain text: confirmed are the Zen 2 vector unit, AVX2, FMA3, F16C, SMEP, SMAP, 1 GB pages, the x87/MMX/3DNow! notes, SSE3 on Athlon 64 X2 and the NX, CR3, PGE and INVLPG notes. Wrong is "Zen 2 has PCID". Doubtful or inaccurate: fast gather on Zen 2, "LOCK + INVLPG", CLFLUSH for DMA, and "no Spectre slowdown". Not confirmed: AMD-V in the QNX Hypervisor. The Windows compiler notes are true but do not matter for NBPOS. Only the parts an ordinary PC can use are kept; the QNX context is left out.
 
 ## Serbian angle
 

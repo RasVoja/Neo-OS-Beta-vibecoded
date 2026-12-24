@@ -34,8 +34,8 @@ novembar 2026.</p>
 besplatan nalog), koji nastavlja bez ranijih razgovora.</p>
 <h2 id="čitati-ovim-redom">Čitati ovim redom</h2>
 <ol type="1">
-<li><a href="../../README.sr.md">README.sr.md</a>: šta je NBPOS i šta znači
-Lite.</li>
+<li><a href="../../README.sr.md">README.sr.md</a>: šta je NBPOS i kako su
+funkcije podeljene po verzijama (1.0, 1.1, 1.2, 1.3, kasnije).</li>
 <li><a href="STATUS.sr.html">STATUS.sr.md</a>: etape i šta je gotovo.</li>
 <li><a href="../../CONTRIBUTING.sr.md">CONTRIBUTING.sr.md</a>: građenje,
 probe, pravila koda, kako se dodaje program ili servis.</li>
@@ -43,15 +43,14 @@ probe, pravila koda, kako se dodaje program ili servis.</li>
 href="../../docs/decisions/0001-fortress-and-genode.sr.md">decisions/0001-fortress-and-genode.sr.md</a>:
 zašto će jezgro ustupiti mesto Genode-u na seL4.</li>
 <li><a href="FEATURES.sr.html">FEATURES.sr.md</a>: obim, <strong>prvo
-Lite</strong>, concept art odvojen.</li>
+1.0</strong>, concept art odvojen.</li>
 <li>Ova strana. <a href="../../docs/PROGRESS.md">PROGRESS.md</a> ima oko 50 KB:
 čitati samo poslednji odeljak.</li>
 </ol>
 <h2 id="pravila-za-svaki-korak">Pravila za svaki korak</h2>
 <ul>
 <li>Jedan korak, jedna grana, nazvana
-<code>claude/neo-lite-stepNN-kratak-naziv</code>, jedan pull
-request.</li>
+<code>claude/neo-stepNN-kratak-naziv</code>, jedan pull request.</li>
 <li>Probe paljenja moraju da prolaze:
 <code>./scripts/test-boot-x86_64.sh</code>,
 <code>./scripts/test-boot-aarch64.sh</code>,
@@ -77,6 +76,13 @@ Raspberry Pi 5, AMD Zen 2, Intel Core 10. gen.). Neo hardver (Neo 500,
 proizvod (vlasnik, 11. decembar 2026). Jedini asistent je Neo asistent u
 Pitaj Neo: otvoreni model na korisnikovom računaru, podrazumevano
 isključen, verzija 1.2 (koraci 668 do 672).</li>
+<li>Na kraju svake verzije (1.0, 1.1, 1.2 i 1.3) zaključna runda pomoći:
+kompletna pomoć u programu, dokumentacija, korisnička uputstva i
+tutorijali za sav softver koji ta verzija isporučuje, na srpskom i
+engleskom zajedno; verzija nije gotova bez toga (vlasnik, 23. decembar
+2026). Procena po verziji: <a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>, odeljak <em>Pomoć i
+uputstva na kraju verzije</em>.</li>
 <li>Ne tvrditi da mogućnost radi dok je proba ne pokaže.</li>
 <li>Svaki tekst koji korisnik vidi dolazi iz jezičkog kataloga, nikad iz
 ugrađenog niza, da bi jezik mogao da se menja dok sistem radi (<a
@@ -135,7 +141,7 @@ beatmaker, kanonski izgled Dijane (<a
 href="MASCOT.sr.html">MASCOT.sr.md</a>) i profil za brz build.</p>
 <h2 id="nalepiti-na-početku-sesije">Nalepiti na početku sesije</h2>
 <blockquote>
-<p>Nastavljaš NBPOS (Neo Boing Platinum OS), prvo Lite. Pročitaj
+<p>Nastavljaš NBPOS (Neo Boing Platinum OS), prvo 1.0. Pročitaj
 README.sr.md, docs/STATUS.sr.md, CONTRIBUTING.sr.md i
 docs/HANDOFF.sr.md. Radi na prvoj neoznačenoj stavci reda čekanja iz
 HANDOFF.sr.md, jedna grana i jedan korak. Drži probe paljenja zelenim,

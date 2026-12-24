@@ -2,7 +2,7 @@
 
 **English** · [Srpski](NEO-BASIC.sr.md) · Plan, 29 November 2026; Hollywood ideas, visual coding and mind map to program added 30 November 2026 (sections 9 to 11).
 
-Neo BASIC is NBPOS's first language: it starts in a window, a child can type `PRINT "Hello"` and press Enter, and a grown-up can write a real program in the same window. Its core is SmallBASIC ([APP-NAMES.md](APP-NAMES.md)). This page plans what it takes from the BASICs that users kept improving for decades: Sinclair QL **SuperBASIC** with **Toolkit II** and the community toolkits, **SMSQ/E SBASIC**, the ZX Spectrum Next's **NextBASIC** and the MEGA65's **BASIC 65**. Everything here is **[lite]**: software only, on ordinary x86_64 and ARM computers.
+Neo BASIC is NBPOS's first language: it starts in a window, a child can type `PRINT "Hello"` and press Enter, and a grown-up can write a real program in the same window. Its core is SmallBASIC ([APP-NAMES.md](APP-NAMES.md)). This page plans what it takes from the BASICs that users kept improving for decades: Sinclair QL **SuperBASIC** with **Toolkit II** and the community toolkits, **SMSQ/E SBASIC**, the ZX Spectrum Next's **NextBASIC** and the MEGA65's **BASIC 65**. Everything here is **[1.0]**: software only, on ordinary x86_64 and ARM computers.
 
 **The rule** (Vojin, 28 November 2026): no new programs. Every idea on this page makes Neo BASIC (or a program it already talks to) do more. A sprite editor is not a new app: `SPRITE EDIT` opens NeoPhoto's pixel art mode. A freezer is not a new app: it is a key in Neo BASIC and in Arcade.
 
@@ -183,6 +183,8 @@ Yes, Neo BASIC can be coded visually. The rule is **one program, several faces**
 | V5 | **Paths for moving things: `PATH 1 DRAW`, `SPRITE 2 FOLLOW PATH 1`** | Draw a path with the mouse on the stage; a sprite or layer follows it, with speed and loops, without code for each step | AMAL, the animation language of AMOS (Europress, Amiga, 1990) | |
 | V6 | **Live values on the picture** | While the program runs, each block or flow icon shows how many times it ran and the values it is using; the freeze key (B54) stops on a block | Scratch's live run (2007); MEGA65 Freezer idea (B54) | |
 
+**Lessons from Blueprints (proposal, 23 December 2026):** typed pins and wires, a live debugger on the graph, context search for nodes, collapse to procedure or macro, events and interfaces, and a clean split between Rust libraries and Neo BASIC, proposed as steps 1131 to 1142 in [BLUEPRINTS-LESSONS.md](BLUEPRINTS-LESSONS.md).
+
 ## 11. From a DreamCatcher mind map to a program, and back
 
 Yes, and easily, because a DreamCatcher board is already a plain text file of nodes and links ([DREAMCATCHER.md](DREAMCATCHER.md)). **Make a program from this map** in DreamCatcher's menu (and `FROM MAP "Ideas/Game"` in Neo BASIC) turns the board into a Neo BASIC skeleton by simple, visible rules:
@@ -198,7 +200,7 @@ Yes, and easily, because a DreamCatcher board is already a plain text file of no
 
 In the **Kids' room** the same rule works with picture nodes and the blocks view (V1): a child draws a map of a story ("cat › jumps › finds fish") and gets blocks that play it.
 
-Nothing here needs Neo hardware: all of sections 9 to 11 is **[lite]**.
+Nothing here needs Neo hardware: all of sections 9 to 11 is **[1.0]**.
 
 ## What other programs gain (not new programs)
 
