@@ -2,7 +2,7 @@
 
 [English](NEO-BASIC.md) · **Srpski** · Plan, 29. novembar 2026; ideje iz Hollywooda, vizuelno kodiranje i mapa uma u program dodati 30. novembra 2026. (odeljci 9 do 11).
 
-Neo BASIC je prvi jezik NBPOS-a: pokreće se u prozoru, dete može da otkuca `PRINT "Zdravo"` i pritisne Enter, a odrastao može u istom prozoru da napiše pravi program. Jezgro mu je SmallBASIC ([APP-NAMES.sr.md](APP-NAMES.sr.md)). Ova strana planira šta uzima iz BASIC-a koje su korisnici decenijama poboljšavali: **SuperBASIC** sa Sinclair QL-a sa **Toolkit II** i Toolkit-ovima zajednice, **SMSQ/E SBASIC**, **NextBASIC** sa ZX Spectrum Next-a i **BASIC 65** sa MEGA65. Sve je **[lite]**: samo softver, na običnim x86_64 i ARM računarima.
+Neo BASIC je prvi jezik NBPOS-a: pokreće se u prozoru, dete može da otkuca `PRINT "Zdravo"` i pritisne Enter, a odrastao može u istom prozoru da napiše pravi program. Jezgro mu je SmallBASIC ([APP-NAMES.sr.md](APP-NAMES.sr.md)). Ova strana planira šta uzima iz BASIC-a koje su korisnici decenijama poboljšavali: **SuperBASIC** sa Sinclair QL-a sa **Toolkit II** i Toolkit-ovima zajednice, **SMSQ/E SBASIC**, **NextBASIC** sa ZX Spectrum Next-a i **BASIC 65** sa MEGA65. Sve je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima.
 
 **Pravilo** (Vojin, 28. novembar 2026): bez novih programa. Svaka ideja na ovoj strani daje Neo BASIC-u (ili programu sa kojim već razgovara) više posla. Uređivač sprajtova nije nova aplikacija: `SPRITE EDIT` otvara režim pikselske umetnosti u NeoPhoto-u. „Zamrzivač” nije nova aplikacija: to je taster u Neo BASIC-u i u Arkadi.
 
@@ -200,7 +200,7 @@ Da, i lako, jer je DreamCatcher tabla već običan tekstualni fajl čvorova i ve
 
 U **Dečjoj sobi** isto pravilo radi sa čvorovima-slikama i pogledom blokova (V1): dete nacrta mapu priče („mačka › skače › nađe ribu”) i dobije blokove koji je odigraju.
 
-Ništa ovde ne traži Neo hardver: sve u odeljcima 9 do 11 je **[lite]**.
+Ništa ovde ne traži Neo hardver: sve u odeljcima 9 do 11 je **[1.0]**.
 
 ## Šta dobijaju drugi programi (ne novi programi)
 

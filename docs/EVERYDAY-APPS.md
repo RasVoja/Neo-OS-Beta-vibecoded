@@ -1,6 +1,6 @@
 # Everyday apps: the good ideas of programs people love
 
-**English** · [Srpski](EVERYDAY-APPS.sr.md) · Plan, 28 November 2026 · **[lite]**
+**English** · [Srpski](EVERYDAY-APPS.sr.md) · Plan, 28 November 2026 · **[1.0]**
 
 The owner listed programs people like and asked for their best ideas in NBPOS. Rule: we take the **idea**, not the look or the name, build it with Neo Kit on free software, and keep it **offline-first, no account, no cloud required**. Every program keeps the simple name and the "based on" line ([APP-NAMES.md](APP-NAMES.md)).
 

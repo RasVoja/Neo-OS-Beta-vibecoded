@@ -2,9 +2,9 @@
 
 [English](INSTALLER.md) · **Srpski** · Plan, 28. novembar 2026.
 
-**Gde smo danas:** instalera još nema. ISO je živi sistem i sam ništa ne upisuje na disk ([BUILD-ISO.sr.md](BUILD-ISO.sr.md), odeljak 6). Tvrđava već pokreće drajver tek kad nađe njegov uređaj (USB, NVMe, virtio, ulaz), ali ništa se ne preuzima niti ažurira. Ova strana planira oboje. Sve ovde je **[lite]**: samo softver, na običnim x86_64 i ARM računarima.
+**Gde smo danas:** instalera još nema. ISO je živi sistem i sam ništa ne upisuje na disk ([BUILD-ISO.sr.md](BUILD-ISO.sr.md), odeljak 6). Tvrđava već pokreće drajver tek kad nađe njegov uređaj (USB, NVMe, virtio, ulaz), ali ništa se ne preuzima niti ažurira. Ova strana planira oboje. Sve ovde je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima.
 
-## NBPOS Instaler [lite]
+## NBPOS Instaler [1.0]
 
 Grafički instaler, pokreće se sa živog stola (*Instaliraj na ovaj računar*) ili iz menija pri pokretanju. Pet ekrana:
 
@@ -21,7 +21,7 @@ Grafički instaler, pokreće se sa živog stola (*Instaliraj na ovaj računar*) 
 
 **Inspirisano sa (platforma, godina):** Enhancer PartitionWizard (AmigaOS 4, 2010-te) i MorphOS instaler (od 2002) za jednostavan vođen stil (detalje treba proveriti); HDToolBox (AmigaOS, 1990) za prikaz diska kao particija sa imenima; GParted (2004) za uređivač; Ubuntu Ubiquity instaler (2006) i macOS Boot Camp Assistant (2006) za *pored drugog sistema* sa klizačem.
 
-## Pregled hardvera i ponuda drajvera [lite]
+## Pregled hardvera i ponuda drajvera [1.0]
 
 Pri prvom pokretanju (i iz Podešavanja › Ovaj računar u svako doba) NBPOS navodi svaki **PCI i USB uređaj** i svaki ACPI uređaj koji može da pročita, i poredi ih sa lokalnom tabelom poznatih uređaja:
 
@@ -149,7 +149,7 @@ Oko **4 čovek-meseca**: prozor Obnove i tok izvornih izdanja 2, diferencijalna 
 
 ## Neo for Retro PC: stariji procesori i grafika (dodato 29. novembra 2026)
 
-Neo Revive već pokreće NBPOS sa štapića na starim 64-bitnim računarima (otprilike od 2012). **Neo for Retro PC** ide dalje unazad, uz poštenu granicu tamo gde mora da stane. Sve je **[lite]**.
+Neo Revive već pokreće NBPOS sa štapića na starim 64-bitnim računarima (otprilike od 2012). **Neo for Retro PC** ide dalje unazad, uz poštenu granicu tamo gde mora da stane. Sve je **[1.0]**.
 
 **Minimum (apsolutni, odlučeno 29. novembra 2026):** **AMD Athlon 64 X2 ili Intel Core 2** (2005–2006, dva jezgra), ili **ARMv8-A** (AArch64) ploča od Pi 3 naviše; grafika sa **OpenGL 2.1**, ili bez nje (softversko crtanje); 4 GB memorije (sa 2 GB se samo pokreće Sto sa štapića). Cela tabela Minimum / Optimalno / Maksimum, tri generacije klasa i najbrže skladište svake generacije su u [REQUIREMENTS.sr.md](REQUIREMENTS.sr.md).
 

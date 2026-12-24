@@ -1,4 +1,4 @@
-# Review of the owner's additions: does each one fit NBPOS Lite, and when?
+# Review of the owner's additions: does each one fit NBPOS, and when?
 
 *Neo Boing Platinum OS (NBPOS). Analysis only, 2 December 2026: no code and no ISO changed. Srpski: [ADDITIONS-REVIEW.sr.md](ADDITIONS-REVIEW.sr.md).*
 
@@ -26,12 +26,12 @@ Together about **14 person-months**, not yet in the 5 350 pm estimate. Next free
 ## Short summary
 
 - **Already covered, no new step:** themes in general, KDE, Intel Arc, OpenGL as such, MUI as a toolkit idea. They are in the roadmap; this page only points to the steps.
-- **Worth adding to Lite (12 new steps, 419 to 430, about 19 person-months):** the Future Shock effects style, the Crystal look by DJ Nick (needs his permission), per-program looks in the MUI way, an Offline day (Mudita), a Dot look with status lights (Nothing), a time-zoom calendar (Balmuda), an energy page (Puma Phone), Warp3D in the Amiga layer, a Show mode for Neo BASIC (Hollywood), the Neo Everywhere ARM profile, the `VOODOO` egg and a retro slogan line.
+- **Worth adding to 1.0 (12 new steps, 419 to 430, about 19 person-months):** the Future Shock effects style, the Crystal look by DJ Nick (needs his permission), per-program looks in the MUI way, an Offline day (Mudita), a Dot look with status lights (Nothing), a time-zoom calendar (Balmuda), an energy page (Puma Phone), Warp3D in the Amiga layer, a Show mode for Neo BASIC (Hollywood), the Neo Everywhere ARM profile, the `VOODOO` egg and a retro slogan line.
 - **Concept hardware only (Group 6):** physical Glyph-style lights, solar charging, the E Ink NeoPocket and the small Balmuda-like case. They stay in [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md).
 
 ## Item by item
 
-| # | Addition | Fits Lite? | What Neo takes | Phase | Inspired by (name, platform, year) |
+| # | Addition | Fits 1.0? | What Neo takes | Phase | Inspired by (name, platform, year) |
 | --- | --- | --- | --- | --- | --- |
 | 1 | **Themes** | Yes, already planned | Nothing new: 148 to 149, 267, 285, 304 to 324, 376 to 385, 412 to 418 | Group 4 | See [THEMES.md](THEMES.md) |
 | 2 | **Effects** (Future Shock) | Yes, as an option | **Step 419**: one switch *Retro* ↔ *Future Shock*; zoom open and close, lamp-style minimise, fade, live shadows, optional wobbly windows and a sliding desk switch. *Reduced motion* always wins, off by default on a Raspberry Pi 5 | Group 4, after the compositor | Compiz Fusion (Linux, 2006 to 2007); Genie minimise (Mac OS X 10.0, Apple, 2001); KWin desktop effects (KDE 4.0, 2008); AmigaOS 4.1 compositing (Hyperion, 2008) |

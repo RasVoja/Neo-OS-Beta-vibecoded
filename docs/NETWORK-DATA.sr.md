@@ -6,9 +6,9 @@
 
 NBPOS se prema mreži, tipovima fajlova i uređajima ponaša kao AmigaOS: sistem ih poznaje, pa ih svaki program dobija besplatno. Ova strana navodi ugrađene mrežne servise, način na koji se drajveri podižu i šta NBPOS nudi za kućne mreže i baze podataka, uz pošten komentar koliko koja stvar koristi korisniku.
 
-Sve ovde je **[lite]** (ili **[gotovo]** gde tako piše) i radi na običnim x86_64 i ARM računarima. Ništa ne traži Neo hardver. Prve verzije mrežnih servisa rade u **Linux boxu** (domen Aplikacije), a kasnije prelaze u izvorne Neo komponente; licence se ponovo proveravaju pre spajanja koda, a programi pod GPL-2.0-only, AGPL ili drugim licencama isporučuju se kao zasebni programi, nikad spojeni sa kodom NBPOS-a (koji je GPLv3 ili novija).
+Sve ovde je **[1.0]** (ili **[gotovo]** gde tako piše) i radi na običnim x86_64 i ARM računarima. Ništa ne traži Neo hardver. Prve verzije mrežnih servisa rade u **Linux boxu** (domen Aplikacije), a kasnije prelaze u izvorne Neo komponente; licence se ponovo proveravaju pre spajanja koda, a programi pod GPL-2.0-only, AGPL ili drugim licencama isporučuju se kao zasebni programi, nikad spojeni sa kodom NBPOS-a (koji je GPLv3 ili novija).
 
-Oznake: **[gotovo]** radi i testirano je u CI-ju · **[u izradi]** pravi se · **[lite]** planirano za Lite.
+Oznake: **[gotovo]** radi i testirano je u CI-ju · **[u izradi]** pravi se · **[1.0]**, **[1.1]**, **[1.2]**, **[1.3]** planirano za tu verziju Neo Boing Platinum OS-a · **[kasnije]** posle 1.3, verzija još nije određena.
 
 ## 1. Ideja: tipovi podataka, i za mrežu
 
@@ -16,7 +16,7 @@ Na Amigi (AmigaOS 3.0, 1992) je *datatype* (tip podataka) jednom naučio ceo sis
 
 **Šta korisnik dobija:** jedno mesto za ažuriranje i jedan skup pravila privatnosti (Brava pokazuje koji servis dira mrežu); manje programe; isti meni na desni klik svuda.
 
-## 2. Ugrađeni mrežni servisi [lite]
+## 2. Ugrađeni mrežni servisi [1.0]
 
 | Servis | Šta korisnik radi | Na osnovu (licenca) | Koliko koristi |
 | --- | --- | --- | --- |
@@ -34,12 +34,12 @@ Svaki servis je van mreže dok ga program ne zatraži, a Brava navodi svaki sa n
 AmigaOS je držao drajvere uređaja u `DEVS:` i pokretao uređaj tek kad se *montira*, iz njegovog unosa za montiranje. Za hardver kojeg nema ništa se nije učitavalo. NBPOS prati isto pravilo:
 
 - **[gotovo] delimično:** jezgro Tvrđava već pokreće drajver tek kad nađe njegov uređaj: USB (xHCI) samo ako na PCI magistrali postoji USB kontroler, virtio ulaz samo za virtio ulazne uređaje, disk tek kad se disk javi. Dnevnik pokretanja (`BOOTLOG` u Neo DOS-u) pokazuje šta je nađeno i šta je pokrenuto.
-- **[lite]:** drajveri žive kao zasebni fajlovi u `DEVS:` (po jedan mali opis za svaki drajver: PCI ili USB klasa, brojevi proizvođača i uređaja). Pri pokretanju sistem pročita PCI, USB i ACPI spiskove i pokrene samo drajvere koji se poklapaju, svaki kao zaseban izolovan program. Uređaj utaknut kasnije (USB, Thunderbolt, mrežni folder) pokreće se u tom trenutku i zaustavlja kad se izvadi.
-- **[lite]:** svaki disk se montira namerno i ima ime: `DH0:`, `USB0:`, `NAS:`, `RAD:`. Korisnik vidi i može da promeni unos za montiranje kao običan tekst (Neo DOS `MOUNT`, `ASSIGN` i strana *Uređaji* u Podešavanjima), kao na Amigi.
+- **[1.0]:** drajveri žive kao zasebni fajlovi u `DEVS:` (po jedan mali opis za svaki drajver: PCI ili USB klasa, brojevi proizvođača i uređaja). Pri pokretanju sistem pročita PCI, USB i ACPI spiskove i pokrene samo drajvere koji se poklapaju, svaki kao zaseban izolovan program. Uređaj utaknut kasnije (USB, Thunderbolt, mrežni folder) pokreće se u tom trenutku i zaustavlja kad se izvadi.
+- **[1.0]:** svaki disk se montira namerno i ima ime: `DH0:`, `USB0:`, `NAS:`, `RAD:`. Korisnik vidi i može da promeni unos za montiranje kao običan tekst (Neo DOS `MOUNT`, `ASSIGN` i strana *Uređaji* u Podešavanjima), kao na Amigi.
 
 **Šta korisnik dobija:** brže pokretanje (cilj je manje od 5 sekundi do stola sa SSD-a, vidi listu u [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md)), manje zauzete memorije, manju površinu za napad i jasan odgovor na pitanje „šta radi na mom računaru?”. Pokvaren drajver za jedan uređaj ne može da zaustavi ostale.
 
-## 4. Kućne mreže i telefoni [lite]
+## 4. Kućne mreže i telefoni [1.0]
 
 | Šta | Upotreba | Na osnovu (licenca) |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ AmigaOS je držao drajvere uređaja u `DEVS:` i pokretao uređaj tek kad se *mon
 | **Veza sa telefonom** | Fajlovi, ostava, obaveštenja i kamera telefona na računaru; slanje fajla telefonu u blizini | KDE Connect (GPL-2.0 ili novija), LocalSend (Apache-2.0); vidi [demo veze sa telefonom](html/sr/demo/neo-veza.html) |
 | **Komšiluk** | Slanje fajlova i pošta između NBPOS računara u kući, pozajmica snage (Zadruga) | vidi [FEATURES.sr.md](FEATURES.sr.md) |
 
-## 5. Baze podataka [lite]
+## 5. Baze podataka [1.0]
 
 | Šta | Za koga | Na osnovu (licenca) |
 | --- | --- | --- |

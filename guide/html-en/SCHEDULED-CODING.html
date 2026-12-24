@@ -116,10 +116,9 @@ else that would need approval is denied</td>
 </table>
 <p>The rules for the step itself are in <a
 href="../../scripts/nightly-prompt.md">scripts/nightly-prompt.md</a>: one
-branch <code>claude/neo-lite-stepNN-…</code>, boot tests before and
-after, no force-push, never <code>main</code>, PROGRESS and STATUS
-updated, a PR. If a test fails, the step is reverted and nothing is
-pushed.</p>
+branch <code>claude/neo-stepNN-…</code>, boot tests before and after, no
+force-push, never <code>main</code>, PROGRESS and STATUS updated, a PR.
+If a test fails, the step is reverted and nothing is pushed.</p>
 <p><strong>What the script does not guarantee by itself:</strong> the
 pattern <code>git push origin claude/*</code> does not explicitly forbid
 <code>--force</code>. Turn on branch protection for <code>main</code> on

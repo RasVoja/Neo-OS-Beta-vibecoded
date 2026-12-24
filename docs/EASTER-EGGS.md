@@ -2,7 +2,7 @@
 
 **English** · [Srpski](EASTER-EGGS.sr.md) · 28 November 2026
 
-The system has a sense of humour, but it never gets in the way. Every joke here is small, can be switched off in one place (*Settings → Personalization → Little jokes*), never animates on battery and respects "reduce motion". Each item says whether it is **in the ISO today** (Neo Boing Platinum OS Lite, real code that CI boots) or **planned**.
+The system has a sense of humour, but it never gets in the way. Every joke here is small, can be switched off in one place (*Settings → Personalization → Little jokes*), never animates on battery and respects "reduce motion". Each item says whether it is **in the ISO today** (Neo Boing Platinum OS, real code that CI boots) or **planned**.
 
 ## Everything hidden, at a glance
 
