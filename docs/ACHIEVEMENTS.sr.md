@@ -10,10 +10,10 @@ Vlasnik je usvojio ceo plan iste večeri; otvorena pitanja iz odeljka 10 su odgo
 
 | Deo | Šta | Verzija | Oko |
 | --- | --- | --- | --- |
-| **Arena 22: Prvi dan** | Mali, završen deo Arene 22 kodiran odmah posle Sobe 2.5D (796, 798), kao **test sistema** za 2.5D biblioteku, zvuk, ulaz, režim igre i brzinu, i kao prvi korisnik odličja | 1.0 | 1,5 č-m |
+| **Arena 22: Prvi dan** | Mali, završen deo Arene 22 kodiran odmah posle Sobe 2.5D (796, 798), kao **test sistema** za 2.5D biblioteku, zvuk, ulaz, režim igre i brzinu, i kao prvi korisnik odličja | 1.0 | 1,75 č-m |
 | **Neo odličja** (EN *Awards*) | Jedna mala biblioteka, jedno mesto za sve (**Vitrina** na stranici profila), nagrade koje personalizuju OS, čuvaju se u rezervnoj kopiji i sele se sa tobom | 1.0 do 1.3 | 8 č-m |
 | **Prelaz mišem kao radnja** | Kad pokažeš mišem na nešto, desi se nešto korisno: Dijana izgovori rečenicu odličja, programi pokažu pregled, igre pokažu na šta ciljaš; nikad jedini način; Dijanine veze sa radnjama | 1.0 | 1,25 č-m |
-| **Sve zajedno** | koraci 1378 do 1388 | | **oko 10,75 č-m** (1.0: 6,75, 1.1: 2, 1.2: 1, 1.3: 1) |
+| **Sve zajedno** | koraci 1378 do 1388 | | **oko 11 č-m** (1.0: 7, 1.1: 2, 1.2: 1, 1.3: 1) |
 
 Veći koraci Arene 22 ostaju gde su: demo (803, 1.2) i puna igra (971, 1.3) **rastu iz Prvog dana** umesto da kreću od nule. Korak 1157 (*Medalje, offline*, 1.3) ulazi u ovaj plan: medalje postaju Neo odličja, a 1157 sada samo povezuje svaku Neo igru sa bibliotekom (korak 1385).
 
@@ -74,13 +74,17 @@ Gde: Neo meni › *Moji trofeji*, Podešavanja › Korisnik i profili › *Vitri
 
 ## 6. Arena 22: Prvi dan, prva igra i test sistema
 
-Kratak, ceo dan u areni na **Ušću u Beogradu, 2126.**: voziš malog borbenog robota kroz **tri runde protiv dronova**, biraš **jedno poboljšanje između rundi** (oklop, drugo oružje ili brzina), a dan se završava kratkom karticom priče. Oko 15 minuta igre, može ponovo. Naša igra, naši crteži i tekst: **inspirisano** igrom Trex Warrior: 22nd Century Gladiator, ništa nije uzeto iz nje.
+Kratak, ceo dan u areni u **Beogradu na vodi, 2126.**, domu Arene 22 od Prvog dana do pune igre (vlasnik, 24. decembar 2026): voziš malog borbenog robota kroz **tri runde protiv dronova**, biraš **jedno poboljšanje između rundi** (oklop, drugo oružje ili brzina), a dan se završava kratkom karticom priče. Oko 15 minuta igre, može ponovo. Naša igra, naši crteži i tekst: **inspirisano** igrom Trex Warrior: 22nd Century Gladiator, ništa nije uzeto iz nje.
+
+**Uništiva arena** (vlasnik, 24. decembar 2026): predmeti arene i pozadine (ograde, lampe, kiosci, kontejneri, staklo šetališta, čamci na pristaništu) **mogu da se unište tokom borbe**, svaki sa tri izgleda (ceo, oštećen, slomljen) i krhotinama; arena je ponovo cela na početku svakog dana. U Prvom danu ovo proverava i biblioteku: mnogo sprajtova koji se menjaju i prljavih pravougaonika odjednom.
+
+**Mesta pune igre (971):** Beograd na vodi ostaje domaća arena; kampanja dodaje **Ušće**, **Terazije** i druga beogradska mesta, i prave **arene u gradovima koji ih imaju**: rimski amfiteatar u **Puli**, **Koloseum** u Rimu i druge (na primer Verona, Nim), sa **Viminacijumom** kod Kostolca kao srpskim rimskim. Sve crtamo mi u Neo izgledu, bez logotipa i zaštitnih znakova stvarnih firmi ili projekata.
 
 Šta proverava u sistemu:
 
 | Proverava | Kako |
 | --- | --- |
-| `neo-25dgui.library` (796) | izometrijska arena iz atlasa sprajtova, sortiranje po dubini, prljavi pravougaonici, do 60 objekata u pokretu |
+| `neo-25dgui.library` (796) | izometrijska arena iz atlasa sprajtova, sortiranje po dubini, prljavi pravougaonici, do 60 objekata u pokretu, uništivi predmeti sa tri izgleda i krhotinama |
 | Brzi put Sobe (1255 do 1257) | ista scena crtana procesorom (SIMD), OpenGL-om i Vulkan-om, vreme kadra se beleži po putu |
 | Ulaz | tastatura (strelice ili W A S D, Space, Ctrl, Esc ili P; **ništa na Z ni Y**), miš, USB džojped ako drajver postoji |
 | Zvuk | zvuk igre u Sonic Weapon-u, tihi prostorni zvuk ako je 797 urađen, muzika kroz Gramofon |
@@ -146,7 +150,7 @@ Ideje koje **ne** uzimamo, jer krše principe: Dijana koja sama iskače sa savet
 - Biblioteka i Vitrina na srpskom koriste reč **Odličja** (ćirilica i latinica), a na engleskom **Awards**; Neo DOS zna i `TROPHY` i `ODLICJA`.
 - Imena sistemskih odličja sa domaćim duhom, na primer: *Piši kao što govoriš* (prvi dokument napisan ćirilicom, po Vuku Karadžiću), *Domaćin* (prva rezervna kopija vraćena kao proba), *Galaksija se budi* (prvi Galaksija program pokrenut u Arkadi), *Bre, radi!* (prvi Neo BASIC program), *Kafanski DJ* (cela Gramofon lista izmiksovana u Produkciji), *Majstor sa Ušća* (titula iz Arene 22).
 - Skup nagrada od kuće: pirotski ćilim kao pozadina, Dijana u šajkači, set zvukova *Kafana i kolo*, Boing lopta u zelenoj boji Galaksije.
-- Arena 22 Prvi dan je u Beogradu na Ušću, sa mostovima u pozadini.
+- Arena 22 je u Beogradu na vodi od Prvog dana do pune igre, sa Savom, mostovima i starim gradom preko reke u pozadini; puna igra dodaje Ušće, Terazije, Pulu, Rim i Viminacijum.
 
 ## 8. Koraci 1378 do 1387
 
@@ -154,7 +158,7 @@ Svaki korak ima ulaz u GUI-ju sa grafičkim izlazom, Neo DOS komandu i Neo BASIC
 
 | Korak | Šta | DOS / GUI / BASIC | Krajnji / napredni korisnik | Inspirisano (izvor, platforma, godina) | Verzija | Oko |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1378 | **Arena 22: Prvi dan**, kratak završen deo Arene 22 i test sistema za 2.5D biblioteku, zvuk, ulaz, režim igre, budžet brzine i odličja (odeljak 6); kodira se odmah posle 796 i 798; 803 i 971 rastu iz njega | Arkada › Neo igre › *Arena 22: Prvi dan*; Neo meni › Igre; `ARENA22`; BASIC `RUN "ARENA22"` | igra se za 15 minuta / izveštaj o brzini po putu crtanja, `ARENA22 BENCH` | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga i Atari ST, 1991) | 1.0 (posle 798) | 1,5 č-m |
+| 1378 | **Arena 22: Prvi dan** u Beogradu na vodi, sa uništivom arenom, kratak završen deo Arene 22 i test sistema za 2.5D biblioteku, zvuk, ulaz, režim igre, budžet brzine i odličja (odeljak 6); kodira se odmah posle 796 i 798; 803 i 971 rastu iz njega | Arkada › Neo igre › *Arena 22: Prvi dan*; Neo meni › Igre; `ARENA22`; BASIC `RUN "ARENA22"` | igra se za 15 minuta / izveštaj o brzini po putu crtanja, `ARENA22 BENCH` | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga i Atari ST, 1991); uništiva scena iz Rampage-a (Bally Midway, automat, 1986) | 1.0 (posle 798) | 1,75 č-m |
 | 1379 | **`neo-trophy.library`** (alias `trophy.library`): opisi odličja kao tekstualni fajlovi u `TROPHIES:` (ikona, ime, kratka rečenica na SR i EN, stepen, pravilo; princip P0), događaji otključavanja iz programa i igara, stepeni, skrivena odličja, tiha kartica sa pravilom jedna na sat i čekanjem u Fokusu i *Ne uznemiravaj*, prekidač *Isključeno / Tiho / Puno* | Podešavanja › Korisnik i profili › *Odličja*; `TROPHY LIST`, `TROPHY MODE QUIET`; BASIC `TROPHY UNLOCK "id"` | jedan prekidač / opisi i pravila kao fajlovi, ENVARC:trophy | Xbox 360 dostignuća (Microsoft, 2005); PlayStation trofeji (Sony, PS3, 2008); Amiga deljene biblioteke (AmigaOS 1.0, 1985) | 1.0 | 1,5 č-m |
 | 1380 | **Vitrina** na stranici profila: zaglavlje, izlog od tri, police ikona sa imenima i kratkim rečenicama, nagrade; prvi skup ikona (sistem i Prvi dan, oko 50 ikona, crtamo ih mi); polica na zidu u Sobi (798) | Neo meni › *Moji trofeji*; Traka › slika profila; `TROPHY SHOW`; BASIC `TROPHY SHOW` | jedna stranica / filter, sortiranje, `TROPHY LIST SHELF games` | Steam izlog na profilu i ikone dostignuća (Valve, 2007 i kasnije); Xbox 360 gamercard (Microsoft, 2005) | 1.0 | 1,25 č-m |
 | 1381 | **Nagrade koje personalizuju OS**: pozadine, Dijanina odeća, setovi zvukova, boje lopte, titula ispod imena; samo izgled, nikad funkcija | Vitrina › *Nagrade* › *Koristi*; `TROPHY REWARD USE <id>` | jedno dugme / nagrade su paketi izgleda u `LOOKS:` koje možeš da menjaš | Activision zakrpe slane poštom za rekorde (Atari 2600, rane 1980-e, *treba proveriti*); Steam pozadine profila (Valve, 2014) | 1.0 | 0,75 č-m |
@@ -165,7 +169,7 @@ Svaki korak ima ulaz u GUI-ju sa grafičkim izlazom, Neo DOS komandu i Neo BASIC
 | 1386 | **Poređenje sa prijateljima, samo ako izabereš**: pokaži Vitrinu prijatelju preko LAN-a ili interneta kroz `neo-netgame.library` (1370, 1371), ili kao sliku ili HTML stranicu; nikad javna lista; dečji profil samo uz „da” roditelja | Vitrina › *Pokaži prijatelju*; `TROPHY SHARE` | jedno dugme / izvoz kao HTML | Xbox Live poređenje sa prijateljima (Microsoft, 2005); LAN žurke (1990-e) | 1.3 (sa 1370) | 0,5 č-m |
 | 1387 | **RetroAchievements u Arkadi, po izboru**: za tvoje retro igre u emulatorima, kroz slobodnu biblioteku `rcheevos` (licenca *treba proveriti*, očekuje se MIT), sa **tvojim** RetroAchievements nalogom; isključeno podrazumevano, jedini deo koji priča sa spoljnim serverom, i to samo kad ga uključiš | Arkada › Podešavanja › *RetroAchievements*; `ARCADE RA ON` | isključeno / hardcore režim | RetroAchievements (zajednica, 2012); rcheevos (RetroAchievements, 2018, *treba proveriti*) | 1.2 | 1 č-m |
 | 1388 | **Prelaz mišem kao radnja**: servis za prelaz u Neo Kit-u (`neo-ui.library`) za preglede, rečenice pomoći, imena u Sobi i u igrama, Dijanu koja izgovori rečenicu odličja na klik ili prelaz i veze L1 do L8 iz odeljka 6c (klik na Dijanu ponavlja, dupli klik otvara Vitrinu, fajl prevučen na nju se opiše), klik zadržavanjem za ACCESS; prelaz samo pokazuje, nikad ne menja; isto dostupno klikom, tasterom i dodirom | Podešavanja › Miš › *Pomoć na prelaz*, *Klik zadržavanjem*; `PREFS MOUSE HOVER SHORT`, `PREFS MOUSE DWELL ON`; BASIC `ON HOVER GOSUB` | pola sekunde, i pokaže / kašnjenje, šta se pokazuje, po programu, CI provera *Prelaz ima taster* | Balloon Help (Apple, System 7, 1991); linija sa imenom predmeta ispod kursora u SCUMM igrama (LucasArts, Maniac Mansion, 1987); sličice na traci zadataka (Windows 7, 2009); klik zadržavanjem (GNOME Mousetweaks, oko 2008, *treba proveriti*); spuštanje na AppIcon u Workbench-u (AmigaOS 2.0, 1990); upozorenje: Clippy (Microsoft Office 97, 1997) | 1.0 | 1,25 č-m |
-| | | | | | | **oko 10,75 č-m** |
+| | | | | | | **oko 11 č-m** |
 
 ## 9. Poboljšanja za krajnjeg korisnika i za prilagođavanje (stalno pravilo)
 

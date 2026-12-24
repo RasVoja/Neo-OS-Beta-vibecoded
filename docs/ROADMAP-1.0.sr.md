@@ -622,7 +622,7 @@ Vlasnik je tražio (16. decembra 2026) OS više okrenut zadatku, moderne GUI par
 
 Sve igre: igrač protiv računara, kooperacija protiv računara, igrač protiv igrača preko LAN-a, školski mod (Neo škola, 743 do 747) i editor nivoa u samoj igri; na postojećim policama Arkade. Svaka funkcija dobija ikonu ili mesto u start meniju i stavku u pull-down meniju (Prikaz › Soba, Datoteka › Novi zadatak). Dok ne postoje prave deljene biblioteke (odluka BOOPSI/LIBS: B posle Genode-a), tri biblioteke su moduli Neo Kit-a sa istim API-jem.
 
-Srpski ugao: Soba iz '85 (jugoslovenski stan sa Galaksijom), set zvukova *Kafana i kolo*, šabloni zadataka *Slava* i *Za papirologiju*, nivoi iz hemije *Laboratorija Pavla Savića*, Arena 22 na Ušću 2126, Orbita sa sistemom *Milanković*, stanicama *Tesla* i *Pupin* i brodom *Galeb*.
+Srpski ugao: Soba iz '85 (jugoslovenski stan sa Galaksijom), set zvukova *Kafana i kolo*, šabloni zadataka *Slava* i *Za papirologiju*, nivoi iz hemije *Laboratorija Pavla Savića*, Arena 22 u Beogradu na vodi 2126 (puna igra i Ušće, Terazije, Pula, Rim, Viminacijum), Orbita sa sistemom *Milanković*, stanicama *Tesla* i *Pupin* i brodom *Galeb*.
 
 ### Verzije 1.0 i 1.1: sto koji nije ravan, Soba 2.5D u promociji i kako se crta (koraci 1248 do 1259)
 
@@ -1505,7 +1505,7 @@ Vlasnik je usvojio (24. decembar 2026, *„Usvoji sve kako je predloženo”*): 
 
 | Korak | Šta | Verzija | Oko |
 | --- | --- | --- | --- |
-| 1378 | Arena 22: Prvi dan, test sistema posle 796 i 798; 803 i 971 rastu iz njega | 1.0 | 1,5 č-m |
+| 1378 | Arena 22: Prvi dan u Beogradu na vodi, uništiva arena, test sistema posle 796 i 798; 803 i 971 rastu iz njega | 1.0 | 1,75 č-m |
 | 1379 | `neo-trophy.library`: odličja kao fajlovi u `TROPHIES:` (ikona, ime, kratka rečenica SR i EN, stepen), tiha kartica najviše jednom na sat, čeka u Fokusu | 1.0 | 1,5 č-m |
 | 1380 | Vitrina na stranici profila, izlog od tri, police, prvi skup ikona, polica u Sobi | 1.0 | 1,25 č-m |
 | 1381 | Nagrade koje personalizuju izgled (pozadine, Dijanina odeća, zvukovi, boja lopte, titula) | 1.0 | 0,75 č-m |
@@ -1516,7 +1516,7 @@ Vlasnik je usvojio (24. decembar 2026, *„Usvoji sve kako je predloženo”*): 
 | 1386 | Poređenje sa prijateljima samo po izboru, kroz `neo-netgame.library` | 1.3 | 0,5 č-m |
 | 1387 | RetroAchievements u Arkadi, po izboru, isključeno podrazumevano, tvoj nalog | 1.2 | 1 č-m |
 | 1388 | Prelaz mišem kao radnja (pregledi, rečenica pomoći, imena u Sobi i igrama), Dijanine veze L1 do L8, klik zadržavanjem za ACCESS; prelaz samo pokazuje, uvek i klikom, tasterom i dodirom | 1.0 | 1,25 č-m |
-| | **Koraci 1378 do 1388** | **1.0: 6,75, 1.1: 2, 1.2: 1, 1.3: 1** | **10,75 č-m** |
+| | **Koraci 1378 do 1388** | **1.0: 7, 1.1: 2, 1.2: 1, 1.3: 1** | **11 č-m** |
 
 **Za krajnjeg i naprednog korisnika:** jedan prekidač *Isključeno / Tiho / Puno* i Vitrina; ispod, svako odličje je tekstualni fajl, `TROPHY` u Neo DOS-u i Neo BASIC-u, sopstvena odličja za sopstvene BASIC igre. Redosled: 1378 odmah posle 796 i 798, zajedno sa 1379 do 1382 da ih Prvi dan testira; 1388 sa 1378.
 
@@ -1687,7 +1687,7 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 24. decembra 2026 (koraci 1353 do 1358, ideje iz AnduinOS 2.0, vlasnik: *„Prihvatam“*):** 1.0 raste za **5,5 č-m** (1353: 2, 1354: 0,5, 1357: 2, 1358: 1), a 1.1 za **2,5 č-m** (1355: 1,5, 1356: 1); 1.2 i 1.3 se ne menjaju. Tabela iznad ih još ne uključuje; procenti se jedva pomeraju. Sledeći slobodan korak: **1370** (1359 do 1369 su Zduhači, PR #318).
 
-**Dodato 24. decembra 2026 (koraci 1378 do 1388, Neo odličja, Arena 22: Prvi dan i prelaz mišem kao radnja, [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md), vlasnik: *„Usvoji sve kako je predloženo”*):** 1.0 raste za **6,75 č-m** (1378: 1,5, 1379: 1,5, 1380: 1,25, 1381: 0,75, 1382: 0,5, 1388: 1,25), 1.1 za **2 č-m** (1383, 1384), 1.2 za **1 č-m** (1387) i 1.3 za **1 č-m** (1385, 1386; korak 1157 prelazi u 1385 i zadržava svojih 0,5 č-m, pa 1.3 neto raste za 0,5 č-m). Procenti se jedva pomeraju.
+**Dodato 24. decembra 2026 (koraci 1378 do 1388, Neo odličja, Arena 22: Prvi dan i prelaz mišem kao radnja, [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md), vlasnik: *„Usvoji sve kako je predloženo”*):** 1.0 raste za **7 č-m** (1378: 1,75, 1379: 1,5, 1380: 1,25, 1381: 0,75, 1382: 0,5, 1388: 1,25), 1.1 za **2 č-m** (1383, 1384), 1.2 za **1 č-m** (1387) i 1.3 za **1 č-m** (1385, 1386; korak 1157 prelazi u 1385 i zadržava svojih 0,5 č-m, pa 1.3 neto raste za 0,5 č-m; 971 raste za 1 č-m zbog gradskih arena pune Arene 22). Procenti se jedva pomeraju.
 
 **Dodato 23. decembra 2026 (koraci 1131 do 1142, [BLUEPRINTS-LESSONS.sr.md](BLUEPRINTS-LESSONS.sr.md), vlasnik: *„Ugradi”*):** 1.0 raste za **4 č-m** (1131, 1132, 1137), 1.1 za **7,5 č-m** (1133 do 1136, 1138 do 1140), 1.2 za **1,5 č-m** (1141, i dalje ispod granice od 250 č-m), a 1.3 za **2 č-m** (1142, upisano u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju.
 

@@ -622,7 +622,7 @@ The owner asked (16 December 2026) for a more task-oriented OS, modern GUI parad
 
 All games: player against the computer, co-op against the computer, player against player over LAN, a school mode (Neo School, 743 to 747) and a level editor inside the game; on the existing Arcade shelves. Every feature gets an icon or a place in the start menu and an item in a pull-down menu (View › Room, File › New task). Until real shared libraries exist (BOOPSI/LIBS decision: B after Genode), the three libraries are Neo Kit modules with the same API.
 
-Serbian angle: the Room from '85 (a Yugoslav flat with the Galaksija), the *Kafana and kolo* sound set, task templates *Slava* and *For paperwork*, chemistry levels with *Pavle Savić's lab*, Arena 22 at Ušće in Belgrade in 2126, Orbit's *Milanković* system with *Tesla* and *Pupin* stations and the ship *Galeb*.
+Serbian angle: the Room from '85 (a Yugoslav flat with the Galaksija), the *Kafana and kolo* sound set, task templates *Slava* and *For paperwork*, chemistry levels with *Pavle Savić's lab*, Arena 22 at Belgrade Waterfront in 2126 (full game also Ušće, Terazije, Pula, Rome, Viminacium), Orbit's *Milanković* system with *Tesla* and *Pupin* stations and the ship *Galeb*.
 
 ### Versions 1.0 and 1.1: the desk that is not flat, the 2.5D Room in promotion and how it is drawn (steps 1248 to 1259)
 
@@ -1505,7 +1505,7 @@ The owner adopted (24 December 2026, *"Adopt everything as proposed"*): an award
 
 | Step | What | Version | About |
 | --- | --- | --- | --- |
-| 1378 | Arena 22: Day One, the system test after 796 and 798; 803 and 971 grow from it | 1.0 | 1.5 pm |
+| 1378 | Arena 22: Day One at Belgrade Waterfront, a destructible arena, the system test after 796 and 798; 803 and 971 grow from it | 1.0 | 1.75 pm |
 | 1379 | `neo-trophy.library`: awards as files in `TROPHIES:` (icon, name, short line SR and EN, tier), quiet card at most once an hour, waits in Focus | 1.0 | 1.5 pm |
 | 1380 | Trophy cabinet on the profile page, showcase of three, shelves, the first icon set, a shelf in the Room | 1.0 | 1.25 pm |
 | 1381 | Rewards that personalise the look (wallpapers, Dijana outfits, sounds, ball colour, title) | 1.0 | 0.75 pm |
@@ -1516,7 +1516,7 @@ The owner adopted (24 December 2026, *"Adopt everything as proposed"*): an award
 | 1386 | Compare with friends only by choice, over `neo-netgame.library` | 1.3 | 0.5 pm |
 | 1387 | RetroAchievements in Arcade, optional, off by default, your own account | 1.2 | 1 pm |
 | 1388 | Hover as an action (previews, help line, names in the Room and games), Dijana's links L1 to L8, dwell click for ACCESS; hover only shows, always also by click, key and touch | 1.0 | 1.25 pm |
-| | **Steps 1378 to 1388** | **1.0: 6.75, 1.1: 2, 1.2: 1, 1.3: 1** | **10.75 pm** |
+| | **Steps 1378 to 1388** | **1.0: 7, 1.1: 2, 1.2: 1, 1.3: 1** | **11 pm** |
 
 **For the end user and for the advanced user:** one switch *Off / Quiet / Full* and the cabinet; underneath, every award is a text file, `TROPHY` in Neo DOS and Neo BASIC, your own awards for your own BASIC games. Order: 1378 right after 796 and 798, together with 1379 to 1382 so Day One tests them; 1388 with 1378.
 
@@ -1687,7 +1687,7 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 24 December 2026 (steps 1353 to 1358, ideas from AnduinOS 2.0, the owner: *"Prihvatam"*, I accept):** 1.0 grows by **5.5 pm** (1353: 2, 1354: 0.5, 1357: 2, 1358: 1) and 1.1 by **2.5 pm** (1355: 1.5, 1356: 1); 1.2 and 1.3 do not change. The table above does not include them yet; the percentages barely move. Next free step: **1370** (1359 to 1369 are Stormwardens, PR #318).
 
-**Added on 24 December 2026 (steps 1378 to 1388, Neo awards, Arena 22: Day One and hover as an action, [ACHIEVEMENTS.md](ACHIEVEMENTS.md), the owner: *"Adopt everything as proposed"*):** 1.0 grows by **6.75 pm** (1378: 1.5, 1379: 1.5, 1380: 1.25, 1381: 0.75, 1382: 0.5, 1388: 1.25), 1.1 by **2 pm** (1383, 1384), 1.2 by **1 pm** (1387) and 1.3 by **1 pm** (1385, 1386; step 1157 folds into 1385 and keeps its 0.5 pm, so 1.3 grows by 0.5 pm net). The percentages barely move.
+**Added on 24 December 2026 (steps 1378 to 1388, Neo awards, Arena 22: Day One and hover as an action, [ACHIEVEMENTS.md](ACHIEVEMENTS.md), the owner: *"Adopt everything as proposed"*):** 1.0 grows by **7 pm** (1378: 1.75, 1379: 1.5, 1380: 1.25, 1381: 0.75, 1382: 0.5, 1388: 1.25), 1.1 by **2 pm** (1383, 1384), 1.2 by **1 pm** (1387) and 1.3 by **1 pm** (1385, 1386; step 1157 folds into 1385 and keeps its 0.5 pm, so 1.3 grows by 0.5 pm net; 971 grows by 1 pm for the city arenas of the full Arena 22). The percentages barely move.
 
 **Added on 23 December 2026 (steps 1131 to 1142, [BLUEPRINTS-LESSONS.md](BLUEPRINTS-LESSONS.md), the owner: *"Build it in"*):** 1.0 grows by **4 pm** (1131, 1132, 1137), 1.1 by **7.5 pm** (1133 to 1136, 1138 to 1140), 1.2 by **1.5 pm** (1141, still under the 250 pm line) and 1.3 by **2 pm** (1142, written into [ROADMAP-1.3.md](ROADMAP-1.3.md)). The table above does not include them yet; the percentages barely move.
 

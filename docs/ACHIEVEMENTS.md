@@ -10,10 +10,10 @@ The owner adopted the whole plan the same evening; the open questions of section
 
 | Part | What | Version | About |
 | --- | --- | --- | --- |
-| **Arena 22: Day One** | A small, finished slice of Arena 22 coded right after the 2.5D Room (796, 798), as a **system test** of the 2.5D library, sound, input, game mode and speed, and as the first user of the awards | 1.0 | 1.5 pm |
+| **Arena 22: Day One** | A small, finished slice of Arena 22 coded right after the 2.5D Room (796, 798), as a **system test** of the 2.5D library, sound, input, game mode and speed, and as the first user of the awards | 1.0 | 1.75 pm |
 | **Neo awards** (SR *Odličja*) | One small library, one place to see everything (the **Trophy cabinet** on your profile page), rewards that personalise the OS, saved in the backup and moved with you | 1.0 to 1.3 | 8 pm |
 | **Hover as an action** | Pointing at something with the mouse does something useful: Dijana says an award's line, programs show a preview, games show what you aim at; never the only way; Dijana's links to actions | 1.0 | 1.25 pm |
-| **All together** | steps 1378 to 1388 | | **about 10.75 pm** (1.0: 6.75, 1.1: 2, 1.2: 1, 1.3: 1) |
+| **All together** | steps 1378 to 1388 | | **about 11 pm** (1.0: 7, 1.1: 2, 1.2: 1, 1.3: 1) |
 
 The bigger Arena 22 steps stay where they are: the demo (803, 1.2) and the full game (971, 1.3) **grow from Day One** instead of starting from nothing. Step 1157 (*Medals, offline*, 1.3) is folded into this plan: the medals become Neo awards, and 1157 now only connects every Neo game to the library (step 1385).
 
@@ -74,13 +74,17 @@ Where: Neo menu › *My trophies*, Prefs › User and profiles › *Trophy cabin
 
 ## 6. Arena 22: Day One, the first game and the system test
 
-A short, complete day in the arena at **Ušće in Belgrade, 2126**: you drive a small fighting robot through **three rounds against drones**, pick **one upgrade between rounds** (armour, a second weapon or speed), and the day ends with a short story card. About 15 minutes to play, replayable. Our own game, our own art and text: **inspired by** Trex Warrior: 22nd Century Gladiator, nothing taken from it.
+A short, complete day in the arena at **Belgrade Waterfront (Beograd na vodi), 2126**, the home of Arena 22 from Day One to the full game (the owner, 24 December 2026): you drive a small fighting robot through **three rounds against drones**, pick **one upgrade between rounds** (armour, a second weapon or speed), and the day ends with a short story card. About 15 minutes to play, replayable. Our own game, our own art and text: **inspired by** Trex Warrior: 22nd Century Gladiator, nothing taken from it.
+
+**Destructible arena** (the owner, 24 December 2026): the objects of the arena and of the background (barriers, lamps, kiosks, containers, the glass of the promenade, boats at the pier) **can be destroyed during the fight**, each with three looks (whole, damaged, broken) and debris; the arena is whole again at the start of each day. In Day One this also tests the library: many changing sprites and dirty rectangles at once.
+
+**Places of the full game (971):** Belgrade Waterfront stays the home arena; the campaign adds **Ušće**, **Terazije** and other Belgrade places, and real **arenas in cities that have one**: the Roman amphitheatre of **Pula**, the **Colosseum** in Rome and others (for example Verona, Nîmes), with **Viminacium** near Kostolac as the Serbian Roman one. All drawn by us in the Neo look, no logos or brand marks of real companies or projects.
 
 What it tests in the system:
 
 | It tests | How |
 | --- | --- |
-| `neo-25dgui.library` (796) | isometric arena from the sprite atlas, depth sort, dirty rectangles, up to 60 moving objects |
+| `neo-25dgui.library` (796) | isometric arena from the sprite atlas, depth sort, dirty rectangles, up to 60 moving objects, destructible objects with three looks and debris |
 | The Room's speed path (1255 to 1257) | the same scene drawn by the CPU (SIMD), OpenGL and Vulkan, frame time logged per path |
 | Input | keyboard (arrows or W A S D, Space, Ctrl, Esc or P; **nothing on Z or Y**), mouse, a USB gamepad if the driver exists |
 | Sound | Sonic Weapon game sound, quiet spatial sound if 797 is in, music through Gramophone |
@@ -146,7 +150,7 @@ Ideas we **do not** take, because they break the principles: Dijana popping up b
 - The library and the cabinet use the Serbian word **Odličja** in Serbian (Cyrillic and Latin) and **Awards** in English; Neo DOS knows both `TROPHY` and `ODLICJA`.
 - System award names with a local touch, for example: *Piši kao što govoriš* (first document written in Cyrillic, after Vuk Karadžić), *Domaćin* (first backup restored as a test), *Galaksija se budi* (first Galaksija program run in Arcade), *Bre, radi!* (first Neo BASIC program), *Kafanski DJ* (a full Gramophone playlist mixed in Production), *Majstor sa Ušća* (a title from Arena 22).
 - A reward set from home: the Pirot rug as a wallpaper, Dijana in a šajkača, the *Kafana and kolo* sound set, a Galaksija-green Boing ball.
-- Arena 22 Day One is in Belgrade at Ušće, with the bridges in the background.
+- Arena 22 is at Belgrade Waterfront from Day One to the full game, with the Sava, the bridges and the old town across the river in the background; the full game adds Ušće, Terazije, Pula, Rome and Viminacium.
 
 ## 8. Steps 1378 to 1387
 
@@ -154,7 +158,7 @@ Every step has a GUI entry with graphical output, a Neo DOS command and a Neo BA
 
 | Step | What | DOS / GUI / BASIC | End user / power user | Inspired by (source, platform, year) | Version | About |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1378 | **Arena 22: Day One**, a short finished slice of Arena 22 and the system test of the 2.5D library, sound, input, game mode, speed budget and awards (section 6); coded right after 796 and 798; 803 and 971 grow from it | Arcade › Neo games › *Arena 22: Day One*; Neo menu › Games; `ARENA22`; BASIC `RUN "ARENA22"` | plays in 15 minutes / speed report per drawing path, `ARENA22 BENCH` | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga and Atari ST, 1991) | 1.0 (after 798) | 1.5 pm |
+| 1378 | **Arena 22: Day One** at Belgrade Waterfront, with a destructible arena, a short finished slice of Arena 22 and the system test of the 2.5D library, sound, input, game mode, speed budget and awards (section 6); coded right after 796 and 798; 803 and 971 grow from it | Arcade › Neo games › *Arena 22: Day One*; Neo menu › Games; `ARENA22`; BASIC `RUN "ARENA22"` | plays in 15 minutes / speed report per drawing path, `ARENA22 BENCH` | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga and Atari ST, 1991); destructible scenery of Rampage (Bally Midway, arcade, 1986) | 1.0 (after 798) | 1.75 pm |
 | 1379 | **`neo-trophy.library`** (alias `trophy.library`): award definitions as text files in `TROPHIES:` (icon, name, short line in SR and EN, tier, rule; principle P0), unlock events from programs and games, tiers, hidden awards, the quiet card with the one-per-hour rule and waiting in Focus and *Do not disturb*, switch *Off / Quiet / Full* | Prefs › User and profiles › *Awards*; `TROPHY LIST`, `TROPHY MODE QUIET`; BASIC `TROPHY UNLOCK "id"` | one switch / definitions and rules as files, ENVARC:trophy | Xbox 360 achievements (Microsoft, 2005); PlayStation trophies (Sony, PS3, 2008); Amiga shared libraries (AmigaOS 1.0, 1985) | 1.0 | 1.5 pm |
 | 1380 | **The Trophy cabinet** on the profile page: header, showcase of three, shelves of icons with their names and short lines, rewards; the first icon set (system and Day One, about 50 icons, drawn by us); a shelf on the wall in the Room (798) | Neo menu › *My trophies*; Bar › profile picture; `TROPHY SHOW`; BASIC `TROPHY SHOW` | one page / filter, sort, `TROPHY LIST SHELF games` | Steam profile showcase and achievement icons (Valve, 2007 and later); Xbox 360 gamercard (Microsoft, 2005) | 1.0 | 1.25 pm |
 | 1381 | **Rewards that personalise the OS**: wallpapers, Dijana outfits, sound sets, ball colours, a title under your name; looks only, never a function | cabinet › *Rewards* › *Use it*; `TROPHY REWARD USE <id>` | one button / rewards are look packs in `LOOKS:` you can edit | Activision patches mailed for high scores (Atari 2600, early 1980s, *to be checked*); Steam profile backgrounds (Valve, 2014) | 1.0 | 0.75 pm |
@@ -165,7 +169,7 @@ Every step has a GUI entry with graphical output, a Neo DOS command and a Neo BA
 | 1386 | **Compare with friends, only if you choose**: show your cabinet to a friend over LAN or the internet through `neo-netgame.library` (1370, 1371), or as a picture or HTML page; never a public list; Kids' profile only with a parent's yes | cabinet › *Show a friend*; `TROPHY SHARE` | one button / export as HTML | Xbox Live friends compare (Microsoft, 2005); LAN parties (1990s) | 1.3 (with 1370) | 0.5 pm |
 | 1387 | **RetroAchievements in Arcade, optional**: for your own retro games in the emulators, through the free `rcheevos` library (licence *to be checked*, MIT expected), with **your own** RetroAchievements account; off by default, the only part that talks to an outside server, and only when you switch it on | Arcade › Prefs › *RetroAchievements*; `ARCADE RA ON` | off / hardcore mode | RetroAchievements (community, 2012); rcheevos (RetroAchievements, 2018, *to be checked*) | 1.2 | 1 pm |
 | 1388 | **Hover as an action**: a hover service in Neo Kit (`neo-ui.library`) for previews, help lines, names in the Room and in games, Dijana saying an award's line on click or hover and the links L1 to L8 of section 6c (click on Dijana repeats, double-click opens the cabinet, a file dropped on her is described), dwell click for ACCESS; hover only shows, never changes; the same reachable by click, key and touch | Prefs › Mouse › *Hover help*, *Dwell click*; `PREFS MOUSE HOVER SHORT`, `PREFS MOUSE DWELL ON`; BASIC `ON HOVER GOSUB` | half a second, it shows / delay, what shows, per program, CI check *Hover has a key* | Balloon Help (Apple, System 7, 1991); the object name line under the cursor in SCUMM games (LucasArts, Maniac Mansion, 1987); taskbar thumbnails (Windows 7, 2009); dwell click (GNOME Mousetweaks, about 2008, *to be checked*); Workbench drop on an AppIcon (AmigaOS 2.0, 1990); warning: Clippy (Microsoft Office 97, 1997) | 1.0 | 1.25 pm |
-| | | | | | | **about 10.75 pm** |
+| | | | | | | **about 11 pm** |
 
 ## 9. End-user and customization improvements (the standing rule)
 

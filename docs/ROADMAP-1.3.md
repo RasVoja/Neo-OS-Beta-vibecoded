@@ -104,7 +104,7 @@ The demos of Orbit and Arena 22 already exist as steps 804 and 803 (1.2, our own
 | 968 | **Dijana and the Lost Gramophone** (SR *Dijana i izgubljeni gramofon*) | Point-and-click adventure, Neo BASIC adventure kit | | Lucasfilm SCUMM games (1987 onward), ScummVM (2001) | 3 pm |
 | 969 | **Trolleybus 28** (SR *Trolejbus 28*) | 2.5D driving puzzle on a Belgrade line | | Mini Metro (2015), OpenTTD (2004) | 2.5 pm |
 | 970 | **Orbit, the full game** (SR *Orbita*): many star systems from the *Milanković* system on, landing on planets without a loading screen (demo 942), Newtonian flight and combat, missions, factions, trade, the ship *Galeb*; users add systems and ships | Space trading and combat | 804, 942 | Frontier: First Encounters (Frontier Developments, 1995) and its fan engine FFE/JJFFE (not used, it needs the original data), Frontier: Elite II (1993), Elite (1984), Oolite (2004) | 8 pm |
-| 971 | **Arena 22, the full game**: a campaign of days at Ušće in Belgrade in 2126, build and upgrade your fighting robot between days, a story, LAN co-op and duels, mod files | Arena combat | 803 | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga and Atari ST, 1991) | 5 pm |
+| 971 | **Arena 22, the full game**: a campaign of days in Belgrade in 2126 from the home arena at Belgrade Waterfront (as in Day One, 1378) to Ušće, Terazije and other Belgrade places, then real arenas in cities that have one (Pula, the Colosseum in Rome, Verona, Nîmes, Viminacium near Kostolac), all drawn by us; arena and background destructible in the fight (the owner, 24 December 2026); build and upgrade your fighting robot between days, a story, LAN co-op and duels, mod files | Arena combat | 803 | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga and Atari ST, 1991) | 6 pm |
 | | **Theme 2 in all** | | | | **67.25 pm** (demos 5.25, games 62) |
 
 Items moved from 1.2 if 1.2 overflows (Neo Studio 1030, NBPOS on phones 1033, export to Android and iOS 1034) keep their numbers when they move. Warblade Neo (1038) belongs here once its licence exists ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1001 to 1058).
@@ -233,7 +233,7 @@ The awards system of [ACHIEVEMENTS.md](ACHIEVEMENTS.md) (adopted 24 December 202
 | Part | About |
 | --- | --- |
 | Theme 1: game tools and the first batch, steps 924 to 940 | 23.25 pm |
-| Theme 2: demos and full games, steps 941 to 949 and 960 to 971 | 67.25 pm |
+| Theme 2: demos and full games, steps 941 to 949 and 960 to 971 (971 +1 pm for the city arenas, 24 December 2026) | 68.25 pm |
 | Theme 3: menus from the Amiga world, steps 953 to 959 | 8 pm |
 | Check "keep or replace" for the free photo and video programs, step 1091 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1080 to 1091; added 23 December 2026) | 0.25 pm |
 | Actors with components for the game tools, step 1142 ([ROADMAP-1.0.md](ROADMAP-1.0.md), lessons from Blueprints; added 23 December 2026) | 2 pm |
@@ -246,7 +246,7 @@ The awards system of [ACHIEVEMENTS.md](ACHIEVEMENTS.md) (adopted 24 December 202
 | Closing help round of 1.3, step 1333 (it was the 3 pm help line, now numbered; 24 December 2026). Adopted 24 December 2026: more Amiga menu ideas 1341 (1.5 pm). NBPOS in a browser tab 1342 (3 pm), only a web demo in the 1.3 promotion, noted as an emulation; Neo on a real PC runs much faster, [ROADMAP-1.0.md](ROADMAP-1.0.md) steps 1327 to 1342 | 7.5 pm |
 | Theme 7: Epic Heroes, our own fantasy strategy game, 1359 to 1369 and 1372 (28 pm), and multiplayer for all our games, 1370, 1371, 1373 (9 pm), your own original in Arcade, 1374 (0.5 pm) (added 24 December 2026, [EPIC-HEROES.md](EPIC-HEROES.md)) | 37.5 pm |
 | Theme 8: Neo awards in every game, 1385, 1386 (1157 folds into 1385; net +0.5 pm, added 24 December 2026, [ACHIEVEMENTS.md](ACHIEVEMENTS.md)) | 0.5 pm |
-| **1.3 in all** | **about 192.25 pm** (about 3.4 % of 1.0, with FilmCraft and PhotoCraft 1324 to 1326, the closing help round 1333, 1341, 1342 and theme 7, 1359 to 1374); 236.75 to 281.75 pm if the three items move from 1.2 |
+| **1.3 in all** | **about 193.25 pm** (about 3.4 % of 1.0, with FilmCraft and PhotoCraft 1324 to 1326, the closing help round 1333, 1341, 1342 and theme 7, 1359 to 1374); 236.75 to 281.75 pm if the three items move from 1.2 |
 
 **Next free step number today: 1389** (1375 to 1377 are the menu groups, and 1378 to 1388 are the adopted awards, Arena 22: Day One and hover steps, [ACHIEVEMENTS.md](ACHIEVEMENTS.md); before that: **1375**) (theme 7, Epic Heroes, multiplayer and your own original in Arcade, takes 1359 to 1374, 24 December 2026; 1327 to 1343 are on main 1344 to 1352 are held by the Sente lessons, PR #316, and 1353 to 1358 by the AnduinOS ideas, PR #319). Before that: 1327 (theme 6 took 1324 to 1326). The older note: **next free step number after this page: 1200** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)). Theme 4 takes 1143 to 1158, because 972 to 1142 were already taken by other pages and open pull requests on 23 December 2026, and 1159 to 1172 by the Brain and Ask Neo steps ([BRAIN-ASKNEO.md](BRAIN-ASKNEO.md)); 1173 to 1184 are taken by the Enforcer steps and 1185 to 1199 by the WildOS and HarmonyOS steps, so the next free number is **1200**.
 

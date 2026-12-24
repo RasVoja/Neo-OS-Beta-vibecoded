@@ -104,7 +104,7 @@ Demoi Orbite i Arene 22 već postoje kao koraci 804 i 803 (1.2, naš motor); 970
 | 968 | **Dijana i izgubljeni gramofon** (EN *Dijana and the Lost Gramophone*) | Avantura klikni-i-istraži, Neo BASIC komplet za avanture | | Lucasfilm SCUMM igre (od 1987), ScummVM (2001) | 3 č-m |
 | 969 | **Trolejbus 28** (EN *Trolleybus 28*) | 2.5D vozačka zagonetka na beogradskoj liniji | | Mini Metro (2015), OpenTTD (2004) | 2,5 č-m |
 | 970 | **Orbita, puna igra** (EN *Orbit*): mnogo zvezdanih sistema od sistema *Milanković*, sletanje na planete bez ekrana za učitavanje (demo 942), Njutnov let i borba, misije, frakcije, trgovina, brod *Galeb*; korisnici dodaju sisteme i brodove | Svemirska trgovina i borba | 804, 942 | Frontier: First Encounters (Frontier Developments, 1995) i njegov motor koji su napravili fanovi, FFE/JJFFE (ne koristi se, traži originalne podatke), Frontier: Elite II (1993), Elite (1984), Oolite (2004) | 8 č-m |
-| 971 | **Arena 22, puna igra**: kampanja kroz dane na Ušću u Beogradu 2126, pravljenje i nadogradnja borbenog robota između dana, priča, LAN saradnja i dueli, mod fajlovi | Borba u areni | 803 | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga i Atari ST, 1991) | 5 č-m |
+| 971 | **Arena 22, puna igra**: kampanja kroz dane u Beogradu 2126. od domaće arene u Beogradu na vodi (kao u Prvom danu, 1378) do Ušća, Terazija i drugih beogradskih mesta, pa prave arene u gradovima koji ih imaju (Pula, Koloseum u Rimu, Verona, Nim, Viminacijum kod Kostolca), sve crtamo mi; arena i pozadina uništive u borbi (vlasnik, 24. decembar 2026); pravljenje i nadogradnja borbenog robota između dana, priča, LAN saradnja i dueli, mod fajlovi | Borba u areni | 803 | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga i Atari ST, 1991) | 6 č-m |
 | | **Tema 2 ukupno** | | | | **67,25 č-m** (demoi 5,25, igre 62) |
 
 Stavke koje prelaze iz 1.2 ako se prepuni (Neo Studio 1030, NBPOS na telefonima 1033, izvoz za Android i iOS 1034) zadržavaju svoje brojeve kad pređu. Warblade Neo (1038) ide ovde kad licenca postoji ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1001 do 1058).
@@ -233,7 +233,7 @@ Sistem odličja iz [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md) (usvojen 24. decembr
 | Deo | Oko |
 | --- | --- |
 | Tema 1: alati za igre i prva tura, koraci 924 do 940 | 23,25 č-m |
-| Tema 2: demoi i pune igre, koraci 941 do 949 i 960 do 971 | 67,25 č-m |
+| Tema 2: demoi i pune igre, koraci 941 do 949 i 960 do 971 (971 +1 č-m za gradske arene, 24. decembar 2026) | 68,25 č-m |
 | Tema 3: meniji iz Amiga sveta, koraci 953 do 959 | 8 č-m |
 | Provera „zadrži ili zameni” za slobodne programe za foto i video, korak 1091 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1080 do 1091; dodato 23. decembra 2026) | 0,25 č-m |
 | Akteri sa komponentama za alate za igre, korak 1142 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), pouke iz Blueprints-a; dodato 23. decembra 2026) | 2 č-m |
@@ -246,7 +246,7 @@ Sistem odličja iz [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md) (usvojen 24. decembr
 | Zaključna runda pomoći za 1.3, korak 1333 (to je red pomoći od 3 č-m, sada sa brojem; 24. decembar 2026). Usvojeno 24. decembra 2026: još ideja za menije sa Amige 1341 (1,5 č-m). NBPOS u kartici pregledača 1342 (3 č-m), samo veb demo u promociji 1.3, uz napomenu da je emulacija; Neo na pravom računaru radi znatno brže, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) koraci 1327 do 1342 | 7,5 č-m |
 | Tema 7: Epski junaci, naša fantazijska strategija, 1359 do 1369 i 1372 (28 č-m), i igra u mreži za sve naše igre, 1370, 1371, 1373 (9 č-m), tvoj original u Arkadi, 1374 (0,5 č-m) (dodato 24. decembra 2026, [EPIC-HEROES.sr.md](EPIC-HEROES.sr.md)) | 37,5 č-m |
 | Tema 8: Neo odličja u svakoj igri, 1385, 1386 (1157 prelazi u 1385; neto +0,5 č-m, dodato 24. decembra 2026, [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md)) | 0,5 č-m |
-| **1.3 ukupno** | **oko 192,25 č-m** (oko 3,4 % od 1.0, sa FilmCraft-om i PhotoCraft-om 1324 do 1326, zaključnom rundom pomoći 1333, 1341, 1342 i temom 7, 1359 do 1374); 236,75 do 281,75 č-m ako tri stavke pređu iz 1.2 |
+| **1.3 ukupno** | **oko 193,25 č-m** (oko 3,4 % od 1.0, sa FilmCraft-om i PhotoCraft-om 1324 do 1326, zaključnom rundom pomoći 1333, 1341, 1342 i temom 7, 1359 do 1374); 236,75 do 281,75 č-m ako tri stavke pređu iz 1.2 |
 
 **Sledeći slobodan korak danas: 1389** (1375 do 1377 su grupe menija, a 1378 do 1388 su usvojeni koraci odličja, Arene 22: Prvi dan i prelaza mišem, [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md); pre toga: **1375**) (tema 7, Epski junaci, igra u mreži i tvoj original u Arkadi, uzima 1359 do 1374, 24. decembar 2026; 1327 do 1343 su na main-u, 1344 do 1352 drže pouke iz Sente-a, PR #316, a 1353 do 1358 ideje iz AnduinOS-a, PR #319). Pre toga: 1327 (tema 6 je uzela 1324 do 1326). Starija napomena: **sledeći slobodan korak posle ove strane: 1200** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 koraci Mozga i Pitaj Neo ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md)); 1173 do 1184 drže koraci Enforcer-a, a 1185 do 1199 koraci iz WildOS-a i HarmonyOS-a, pa je sledeći slobodan broj **1200**.
 
