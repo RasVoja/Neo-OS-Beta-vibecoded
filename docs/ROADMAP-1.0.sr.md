@@ -91,6 +91,17 @@ Vlasnik svaki ISO testira na Threadripper-u sa Arc B580. Sve što otežava testi
 | 1264 | Mesa za integrisanu grafiku ciljeva za 1.0 (UHD 630, Gen9 do Gen12, pa Vega APU) | kraj 1.0 | 3 č-m |
 | 1265 | AHCI i SATA dobijaju broj (native drajver postoji), NCQ i hot plug | 1.0 | ostaje 1 č-m |
 | 1266 | Mapa drajvera: native, Linux domen ili još nema, po uređaju | 1.0 | 0,5 č-m |
+| 1267 | Native GPU drajver jezgra za Intel Arc (Xe2), Mesa ANV iznad, čim 1260 bude gotov | 1.0 | 60 do 100 č-m |
+| 1268 | Native GPU drajver jezgra za savremene NVIDIA (Turing+, GSP firmver), Mesa NVK iznad | kraj 1.0, idealno; inače 1.1 | 40 do 80 č-m |
+| 1269 | Native GPU drajver jezgra za savremene AMD (RDNA 2 do 4), Mesa RADV iznad | kraj 1.0, idealno; inače 1.1 | 80 do 120 č-m |
+| 1270 | Native kroz samooptimizaciju: mapa nudi native drajvere uz test i *Vrati nazad*, anonimni izveštaj po želji | 1.0 + 1.1 | 2 č-m |
+| 1271 | Wi-Fi kroz Linux domen kao svoj korak (bio u 625 drugom delu) | 1.0 | 3 č-m |
+| 1272 | Native Wi-Fi, prva porodica (Intel AX200 do BE200) | 1.1 | 15 do 25 č-m |
+| 1273 | Bluetooth: native HCI preko USB-a u okviru 627, Linux samo za podešavanje proizvođača | 1.0 | u 627 |
+| 1274 | Zvuk preko HDMI i DisplayPort-a, native | 1.0 | 1 č-m |
+| 1275 | 2,5 GbE native (Intel I225/I226, Realtek RTL8125) | 1.0 | 2 č-m |
+
+**Pravilo (vlasnik, 24. decembar 2026):** native za sve što stolu treba da se pokrene i bude gladak, i native 3D čim bude moguće (naš GPU deo jezgra u Rust-u, Mesa ANV, NVK i RADV nepromenjeni iznad); Linux domen drajvera za Wi-Fi, Bluetooth i retke uređaje i u međuvremenu kao most za 3D (1259); kasnije native kroz samooptimizaciju (1270). Arc čim native bude moguć, NVIDIA i AMD idealno do kraja 1.0.
 
 ### Grupa 2: ISO prekretnica
 
@@ -587,7 +598,7 @@ Vlasnik je odobrio (24. decembar 2026, *„Sve navedeno”*) da Sobu 2.5D (796, 
 | 1256 | GPU pozadine: OpenGL ES 3 kroz Mesa (klase 1, 2), Vulkan kroz Zink (klasa 3), spuštanje nadzornikom iz 838; `ROOM DRAW` | ništa se ne podešava / izbor pozadine pod *Stručno* | Warp3D (Amiga, 1998); Zink (Mesa, 2018) | kraj 1.0 | 1,5 č-m |
 | 1257 | 2D i 2.5D samo u kontejnerima (sto, Ormar, Zadatak, Riznica, Arkada, biblioteka Gramofona, Album, Pomoć, Biblioteka znanja), nikad u prozorima za uređivanje, 250 ms, isključeno uz *Mirno*; `VIEW ROOM/FLAT` | jedan prekidač *Prikaz Sobe* / po programu u `ENVARC:` | Cover Flow (iTunes 7, 2006); File System Navigator (IRIX, 1992) | kraj 1.0 + 1.1 | 2 č-m |
 | 1258 | Pravilo objekata: objekat za ono što poseduješ i skupljaš, ravno za ono što uređuješ; grupe iznad oko 200 predmeta, CI provera *Objekat ili ravno*; `ROOM GROUP BY` | uredna soba / pravila grupa kao fajl | Datatypes (AmigaOS 3.0, 1992); Data Mountain (1998) | 1.0 (uz 798) | 0,75 č-m |
-| 1259 | **3D na GPU-u, kartica po kartica** (vlasnik, 24. decembar 2026): Vulkan i OpenGL kroz Mesa u Linux domenu drajvera (drugi deo 336), ovim redom: **prvo Intel Arc** (ANV sa Xe drajverom jezgra, Arc B580 test računara), pa **savremeni AMD** (RADV, RDNA 2 do 4) i **savremeni NVIDIA** (NVK sa Nova ili nouveau, Turing i noviji), pa **starije kartice** (putanja 2010 do 2020 iz 649); svaka kartica sama uključuje 1256; bez sopstvenog 3D drajvera | `GFX 3D` (koja kartica, koji drajver, verzija Vulkana) / SysInfo › *Grafika* › *3D* / `GFX3D$` | Picasso96 drajveri kartica jedan po jedan (Amiga, 1996); Mesa (Brian Paul, 1993) | 1.0 (Arc), kraj 1.0 ili 1.1 (AMD, NVIDIA, starije; uz 634, 649, 661) | oko 6 č-m za Arc; AMD i NVIDIA se broje u 634, 649, 661 |
+| 1259 | **3D na GPU-u, kartica po kartica** (vlasnik, 24. decembar 2026): Vulkan i OpenGL kroz Mesa u Linux domenu drajvera (drugi deo 336), ovim redom: **prvo Intel Arc** (ANV sa Xe drajverom jezgra, Arc B580 test računara), pa **savremeni AMD** (RADV, RDNA 2 do 4) i **savremeni NVIDIA** (NVK sa Nova ili nouveau, Turing i noviji), pa **starije kartice** (putanja 2010 do 2020 iz 649); svaka kartica sama uključuje 1256; ovo je **most** dok ga native GPU drajveri jezgra 1267 do 1269 ne zamene kartica po kartica (vlasnik, 24. decembar 2026) | `GFX 3D` (koja kartica, koji drajver, verzija Vulkana) / SysInfo › *Grafika* › *3D* / `GFX3D$` | Picasso96 drajveri kartica jedan po jedan (Amiga, 1996); Mesa (Brian Paul, 1993) | 1.0 (Arc), kraj 1.0 ili 1.1 (AMD, NVIDIA, starije; uz 634, 649, 661) | oko 6 č-m za Arc; AMD i NVIDIA se broje u 634, 649, 661 |
 | | **Koraci 1248 do 1259** | | | | **17,5 č-m**: 1.0 = 15; 1.1 = 2,5 |
 
 **Redosled (vlasnik, 24. decembar 2026):** 1255 (SIMD) je prioritet u 1.0 i dolazi sa prvom rundom Sobe; 1256 (GL, Vulkan) se uključuje tek kad postoji 3D drajver iz 1259. 
@@ -1068,6 +1079,8 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 **Dodato 24. decembra 2026 (koraci 1248 do 1259, sto koji nije ravan, [DESK-25D.sr.md](DESK-25D.sr.md)):** 1.0 raste za **15 č-m** (1249 do 1256, 1258, deo 1257 za 1.0 i oko 6 č-m za Intel Arc 3D drajver iz 1259, koji ranije nije bio ni u jednom koraku), 1.1 za **2,5 č-m** (1248 i deo 1257 za 1.1). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju. Sledeći slobodan korak: 1260.
 
 **Dodato 24. decembra 2026 (koraci 1260 do 1266, drajveri, [DRIVER-PLAN.sr.md](DRIVER-PLAN.sr.md)):** 1.0 raste za **5,5 č-m** (1261, 1264, ostatak 1265, 1266); 1260 izdvaja 8 č-m iz 333 do 336, a 1262 i 1263 su unutar osnove od 5 350 č-m, pa ništa ne dodaju. Sledeći slobodan korak: 1267.
+
+**Dodato 24. decembra 2026 (koraci 1267 do 1275, native GPU i uređaji, pravilo vlasnika, [DRIVER-PLAN.sr.md](DRIVER-PLAN.sr.md) odeljak 6):** 1.0 raste za **oko 185 do 310 č-m** (1267 do 1271, 1274, 1275; najveći deo su tri native GPU drajvera jezgra, oko 3,5 do 5,5 % od 1.0); ako 1268 i 1269 zakasne, oko 120 do 220 č-m od toga prelazi u 1.1. 1.1 raste za **15 do 25 č-m** (1272). Tabela iznad ih još ne sadrži. Sledeći slobodan korak: 1276.
 
 ### Pomoć i uputstva na kraju verzije (pravilo od 23. decembra 2026)
 

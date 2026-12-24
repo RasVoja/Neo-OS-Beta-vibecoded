@@ -91,6 +91,17 @@ The owner tests every ISO on the Threadripper with the Arc B580. Anything that m
 | 1264 | Mesa for the integrated graphics of the 1.0 targets (UHD 630, Gen9 to Gen12, then Vega APU) | 1.0 end | 3 pm |
 | 1265 | AHCI and SATA get their number (native driver exists), NCQ and hot plug | 1.0 | 1 pm left |
 | 1266 | Driver map: native, Linux domain or none yet, per device | 1.0 | 0.5 pm |
+| 1267 | Native GPU kernel driver for Intel Arc (Xe2), Mesa ANV on top, as soon as 1260 is done | 1.0 | 60 to 100 pm |
+| 1268 | Native GPU kernel driver for current NVIDIA (Turing+, GSP firmware), Mesa NVK on top | 1.0 end, ideally; else 1.1 | 40 to 80 pm |
+| 1269 | Native GPU kernel driver for current AMD (RDNA 2 to 4), Mesa RADV on top | 1.0 end, ideally; else 1.1 | 80 to 120 pm |
+| 1270 | Native by self-optimisation: the map offers native drivers with a test and *Go back*, optional anonymous report | 1.0 + 1.1 | 2 pm |
+| 1271 | Wi-Fi through the Linux domain as its own step (was in 625 part 2) | 1.0 | 3 pm |
+| 1272 | Native Wi-Fi, first family (Intel AX200 to BE200) | 1.1 | 15 to 25 pm |
+| 1273 | Bluetooth: native HCI over USB inside 627, Linux only for vendor setup | 1.0 | in 627 |
+| 1274 | HDMI and DisplayPort sound, native | 1.0 | 1 pm |
+| 1275 | 2.5 GbE native (Intel I225/I226, Realtek RTL8125) | 1.0 | 2 pm |
+
+**Rule (the owner, 24 December 2026):** native for everything the desk needs to start and to be smooth, and native 3D as soon as it is possible (our GPU kernel side in Rust, Mesa's ANV, NVK and RADV unchanged on top); the Linux driver domain for Wi-Fi, Bluetooth and rare devices and as the 3D bridge (1259) meanwhile; later native through self-optimisation (1270). Arc as soon as native is possible, NVIDIA and AMD ideally by the end of 1.0.
 
 ### Group 2: the ISO milestone
 
@@ -587,7 +598,7 @@ The owner approved (24 December 2026, *"Sve navedeno"*) using the 2.5D Room (796
 | 1256 | GPU back ends: OpenGL ES 3 through Mesa (classes 1, 2), Vulkan through Zink (class 3), step-down by 838's watchdog; `ROOM DRAW` | nothing to set / back end choice under *Expert* | Warp3D (Amiga, 1998); Zink (Mesa, 2018) | 1.0 end | 1.5 pm |
 | 1257 | 2D and 2.5D in containers only (desk, Cabinet, Task, Treasury, Arcade, Gramophone library, Album, Help, Library of knowledge), never in editing windows, 250 ms, off under *Quiet*; `VIEW ROOM/FLAT` | one *Room view* switch / per program in `ENVARC:` | Cover Flow (iTunes 7, 2006); File System Navigator (IRIX, 1992) | 1.0 end + 1.1 | 2 pm |
 | 1258 | Objects rule: an object for what you own and collect, flat for what you edit; groups above about 200 objects, CI check *Objects or flat*; `ROOM GROUP BY` | tidy room / group rules as a file | Datatypes (AmigaOS 3.0, 1992); Data Mountain (1998) | 1.0 (with 798) | 0.75 pm |
-| 1259 | **3D on the GPU, card by card** (the owner, 24 December 2026): Vulkan and OpenGL through Mesa in the Linux driver domain (part 2 of 336), in this order: **Intel Arc first** (ANV with the Xe kernel driver, the Arc B580 of the test PC), then **current AMD** (RADV, RDNA 2 to 4) and **current NVIDIA** (NVK with Nova or nouveau, Turing and newer), then **older cards** (the 2010 to 2020 path of 649); each card turns on 1256 by itself; no own 3D driver | `GFX 3D` (which card, which driver, Vulkan version) / SysInfo › *Graphics* › *3D* / `GFX3D$` | Picasso96 card drivers one by one (Amiga, 1996); Mesa (Brian Paul, 1993) | 1.0 (Arc), 1.0 end or 1.1 (AMD, NVIDIA, older; with 634, 649, 661) | about 6 pm for Arc; AMD and NVIDIA counted in 634, 649, 661 |
+| 1259 | **3D on the GPU, card by card** (the owner, 24 December 2026): Vulkan and OpenGL through Mesa in the Linux driver domain (part 2 of 336), in this order: **Intel Arc first** (ANV with the Xe kernel driver, the Arc B580 of the test PC), then **current AMD** (RADV, RDNA 2 to 4) and **current NVIDIA** (NVK with Nova or nouveau, Turing and newer), then **older cards** (the 2010 to 2020 path of 649); each card turns on 1256 by itself; this is the **bridge** until the native GPU kernel drivers 1267 to 1269 replace it card by card (the owner, 24 December 2026) | `GFX 3D` (which card, which driver, Vulkan version) / SysInfo › *Graphics* › *3D* / `GFX3D$` | Picasso96 card drivers one by one (Amiga, 1996); Mesa (Brian Paul, 1993) | 1.0 (Arc), 1.0 end or 1.1 (AMD, NVIDIA, older; with 634, 649, 661) | about 6 pm for Arc; AMD and NVIDIA counted in 634, 649, 661 |
 | | **Steps 1248 to 1259** | | | | **17.5 pm**: 1.0 = 15; 1.1 = 2.5 |
 
 **Order (the owner, 24 December 2026):** 1255 (SIMD) is a priority in 1.0 and comes with the first Room round; 1256 (GL, Vulkan) turns on only when the 3D driver of 1259 exists. 
@@ -1068,6 +1079,8 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 **Added on 24 December 2026 (steps 1248 to 1259, the desk that is not flat, [DESK-25D.md](DESK-25D.md)):** 1.0 grows by **15 pm** (1249 to 1256, 1258, the 1.0 part of 1257, and about 6 pm for the Intel Arc 3D driver of 1259, which was in no step before), 1.1 by **2.5 pm** (1248 and the 1.1 part of 1257). The table above does not include them yet; the percentages barely move. Next free step: 1260.
 
 **Added on 24 December 2026 (steps 1260 to 1266, drivers, [DRIVER-PLAN.md](DRIVER-PLAN.md)):** 1.0 grows by **5.5 pm** (1261, 1264, the rest of 1265, 1266); 1260 moves 8 pm out of 333 to 336 and 1262, 1263 are inside the 5 350 pm base, so they add nothing. Next free step: 1267.
+
+**Added on 24 December 2026 (steps 1267 to 1275, native GPU and devices, the owner's rule, [DRIVER-PLAN.md](DRIVER-PLAN.md) section 6):** 1.0 grows by **about 185 to 310 pm** (1267 to 1271, 1274, 1275; most of it the three native GPU kernel drivers, about 3.5 to 5.5 % of 1.0); if 1268 and 1269 slip, about 120 to 220 pm of that moves to 1.1. 1.1 grows by **15 to 25 pm** (1272). The table above does not include them yet. Next free step: 1276.
 
 ### Help and manuals at the end of a version (rule of 23 December 2026)
 
