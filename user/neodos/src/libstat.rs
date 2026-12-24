@@ -45,8 +45,81 @@ fn alias(name: &str) -> &'static str {
         "neo-print" => "printer.device",
         "neo-zim" => "zim.datatype",
         "neo-font" => "diskfont.library",
+        "neo-ui" => "intuition.library",
         _ => "-",
     }
+}
+
+/// The libraries opened in this run of Neo DOS (OPENLIBRARY): name and
+/// version, as LIBSTAT shows them.
+static mut OPENED: [([u8; 24], [u8; 12]); 12] = [([0; 24], [0; 12]); 12];
+
+fn cut(b: &[u8]) -> &str {
+    let n = b.iter().position(|&c| c == 0).unwrap_or(b.len());
+    core::str::from_utf8(&b[..n]).unwrap_or("")
+}
+
+/// "1.2.3" as numbers, for comparing versions.
+fn parts(v: &str) -> [u32; 3] {
+    let mut p = [0u32; 3];
+    for (i, x) in v.split('.').take(3).enumerate() {
+        p[i] = x.trim().parse().unwrap_or(0);
+    }
+    p
+}
+
+/// OPENLIBRARY <name|alias> [<version>] (SR `OTVORIBIBLIOTEKU`, step
+/// 1328, first part): the Amiga way to ask for a library with a lowest
+/// version. Today the libraries are inside each program, so this checks
+/// the name and version against LIBS:LIBSTAT.list and notes the library
+/// as opened; after the Genode move the same call loads the shared
+/// `.library` file (decision of 11 December 2026: B after Genode, no
+/// loader on Fortress that would be thrown away).
+pub fn openlibrary(arg: &str) {
+    let mut w = arg.split_whitespace();
+    let Some(want) = w.next() else {
+        println!("OPENLIBRARY <{}> [<{}>]", tr("ime", "name"), tr("verzija", "version"));
+        return;
+    };
+    let min = w.next().unwrap_or("0");
+    let want = want.trim_end_matches(".library").trim_end_matches(".device").trim_end_matches(".datatype");
+    let text = list();
+    let found = libs(text).find(|l| {
+        l.name.eq_ignore_ascii_case(want)
+            || alias(l.name).split('.').next().is_some_and(|a| a.eq_ignore_ascii_case(want))
+    });
+    let Some(l) = found else {
+        println!("OPENLIBRARY: {} {}", want, tr("nije u LIBS: (LIBSTAT)", "is not in LIBS: (LIBSTAT)"));
+        return;
+    };
+    if parts(l.version) < parts(min) {
+        println!(
+            "OPENLIBRARY: {}.library {} {} {} {}",
+            l.name,
+            l.version,
+            tr("je starija od tražene", "is older than the asked"),
+            min,
+            tr("(osveži Neo: INSTALL UPDATE)", "(refresh Neo: INSTALL UPDATE)")
+        );
+        return;
+    }
+    // Safe: only the one thread of Neo DOS uses the table.
+    let opened = unsafe { &mut *core::ptr::addr_of_mut!(OPENED) };
+    if !opened.iter().any(|o| cut(&o.0).eq_ignore_ascii_case(l.name)) {
+        if let Some(slot) = opened.iter_mut().find(|o| o.0[0] == 0) {
+            let (n, v) = (l.name.len().min(24), l.version.len().min(12));
+            slot.0[..n].copy_from_slice(&l.name.as_bytes()[..n]);
+            slot.1[..v].copy_from_slice(&l.version.as_bytes()[..v]);
+        }
+    }
+    println!(
+        "{}.library {} {} ({}: {})",
+        l.name,
+        l.version,
+        tr("otvorena", "opened"),
+        tr("i kao", "also as"),
+        alias(l.name)
+    );
 }
 
 /// Libraries of the 1.0 plan, not written yet: name, alias, step.
@@ -132,6 +205,11 @@ pub fn libstat(arg: &str) {
         name.push(".library");
         let code = if l.code == 0 { 0 } else { kb(l.code) };
         println!("  {:<19} {:<8} {:<9} {:>4} KB  0 KB     {}", name.as_str(), l.version, n, code, n);
+    }
+    // Safe: only the one thread of Neo DOS uses the table.
+    let opened = unsafe { &*core::ptr::addr_of!(OPENED) };
+    for o in opened.iter().filter(|o| o.0[0] != 0) {
+        println!("  {} {}.library {}", tr("Otvorena:", "Opened:"), cut(&o.0), cut(&o.1));
     }
     for (name, al, step) in PLANNED {
         println!("  {}.library ({}): {} {}", name, al, tr("u planu, korak", "planned, step"), step);

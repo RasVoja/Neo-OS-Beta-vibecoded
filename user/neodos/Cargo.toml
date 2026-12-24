@@ -18,6 +18,7 @@ neo-wave = { path = "../neo-wave" }
 neo-basic = { path = "../neo-basic" }
 neo-disc = { path = "../neo-disc" }
 neo-zip = { path = "../neo-zip" }
+neo-ui = { path = "../neo-ui" }
 neo-jpeg = { path = "../neo-jpeg" }
 neo-print = { path = "../neo-print" }
 neo-zim = { path = "../neo-zim" }

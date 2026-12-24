@@ -3407,6 +3407,41 @@ endcli
     expect "^Bright Pane, dark panels."
 fi
 
+# Round 24: Neo BOOPSI (1327) and OPENLIBRARY (1328), first parts: the
+# bus timetable from docs/NEO-BOOPSI.md section 6.
+input='ui new group
+ui new group in 0
+ui set 1 horiz 1
+ui new text in 1 Sat
+ui new slider in 1
+ui set 3 max 23
+ui new text in 0
+ui notify 3 value 4 value
+ui new button in 0 Sada
+ui notify 5 pressed =1 3 value 12
+ui set 3 value 99
+ui get 4 value
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 24 (UI): exit status $status, expected 33"
+expect "^Object 5: button"
+expect "^#4 value = 23"
+input='classes
+openlibrary intuition.library 0.1
+openlibrary neo-zip 2.0
+libstat
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 24 (CLASSES, OPENLIBRARY): exit status $status, expected 33"
+expect "^  slider       propgclass"
+expect "^neo-ui.library 0.1.0 opened (also as: intuition.library)"
+expect "^OPENLIBRARY: neo-zip.library 0.1.0 is older than the asked 2.0"
+expect "^  Opened: neo-ui.library 0.1.0"
+
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as
 # pages), as a tester would read them on a real PC's screen.

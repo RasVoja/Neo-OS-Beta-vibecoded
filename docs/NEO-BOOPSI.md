@@ -76,6 +76,37 @@ Estimates are rough, in person-months (pm) on the roadmap's scale.
 
 **Serbian angle:** the first example in the "My first program" track is a bus timetable: an hour slider linked to the list of departures with one line of notification, and the window grows by itself when switched to Cyrillic.
 
+## 6. What is coded (round 24, 24 December 2026)
+
+| Part | Where | End user | Power user |
+|---|---|---|---|
+| Neo BOOPSI (1327, first part) | `user/neo-ui` (neo-ui.library, alias intuition.library) | nothing to learn: programs use it | 12 public classes with Amiga aliases, 10 typed attributes, notes, layout in groups by weight, hit and click, drawing through `Paint`; 11 host tests |
+| From Neo DOS | `CLASSES` (SR `KLASE`), `UI NEW|TEXT|SET|GET|NOTIFY|CLICK|SHOW|LIST|CLEAR` | — | the object model from the command line and from Neo BASIC through `DOS`; `UI SHOW` draws the window with letters |
+| Real libraries (1328, first part) | `OPENLIBRARY <name> [<version>]` (SR `OTVORIBIBLIOTEKU`), `neo_ui::abi` | `LIBSTAT` shows what is opened | Amiga names accepted (`intuition`, `graphics`), the lowest version checked; the `extern "C"` calls `neoui_new`, `neoui_set`, `neoui_get`, `neoui_notify`, `neoui_set_text`, `neoui_version` stay the same when the shared `.library` comes with Genode |
+
+Not done yet: the desk drawing Neo BOOPSI windows (the Neo Kit window with 617 to 619), keyboard focus and Tab between objects, `NEWOBJECT` as Neo BASIC keywords (today through `DOS "UI NEW ..."`), the shared `.library` files themselves (after Genode).
+
+**My first program, the bus timetable (SDK example, not in the OS):**
+
+```
+UI NEW group
+UI NEW group IN 0
+UI SET 1 horiz 1
+UI NEW text IN 1 Sat
+UI NEW slider IN 1
+UI SET 3 max 23
+UI NEW text IN 0
+UI NOTIFY 3 value 4 value
+UI NEW button IN 0 Sada
+UI NOTIFY 5 pressed =1 3 value 12
+UI SET 3 value 14
+UI SHOW
+UI TEXT 2 Час
+UI SHOW
+```
+
+The hour slider writes its value into the text with one note; the button sets the hour to 12; with a longer Cyrillic label the window grows by itself.
+
 ## Inspired by
 
 | Source | Platform | Year |

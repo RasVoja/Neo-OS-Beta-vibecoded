@@ -4416,6 +4416,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 24 of 24 December 2026: Neo BOOPSI and OPENLIBRARY (2 steps, first parts)
+
+The owner chose the large Neo Kit steps over small rounds (card, 24 December 2026), since the 2.5D desk stands on them.
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1327 | Neo BOOPSI (first part) | — (programs use it) | new `neo-ui.library` (alias intuition.library): 12 public classes with Amiga aliases (K33 to K40 as `list`, `tabs`, `lamp`, `link`, `about`, `process`, `colorpicker`), typed attributes, notes in one line (a change that changes nothing does not notify again, so two-way ties do not loop), layout in groups by weight from each object's smallest size (letters, not bytes, so Cyrillic counts right), hit and click, drawing through `Paint`; no allocation; `CLASSES` (SR `KLASE`) and `UI NEW|TEXT|SET|GET|NOTIFY|CLICK|SHOW|LIST|CLEAR` in Neo DOS |
+| 1328 | Real libraries (first part, without a Fortress loader) | `LIBSTAT` shows the opened libraries | `OPENLIBRARY <name> [<version>]` (SR `OTVORIBIBLIOTEKU`) with Amiga names and a lowest version; the `extern "C"` layer `neo_ui::abi` (`neoui_new`, `neoui_set`, `neoui_get`, `neoui_notify`, `neoui_set_text`, `neoui_version`) that the shared `.library` keeps after Genode |
+
+- Where: `user/neo-ui/` (new), `user/neodos/src/ui.rs` (new), `libstat.rs`, `main.rs`; `scripts/make-bootfs.sh` (LIBSTAT lists neo-ui); `.github/workflows/boot.yml` (host tests); `docs/NEO-BOOPSI(.sr).md` section 6 with the bus timetable as the SDK example.
+- Not done: Neo BOOPSI windows drawn by the desk, keyboard focus and Tab, Neo BASIC keywords `NEWOBJECT` and the rest (today through `DOS`), the shared `.library` files (after Genode, as decided on 11 December 2026).
+- Tested: 11 host tests in neo-ui (classes, range, notes, two-way, fixed and opposite values, Cyrillic width, weights, click, pool, letters, the C layer); in QEMU the bus timetable with `UI SHOW`, the Cyrillic label, OPENLIBRARY with an alias, a too new version and LIBSTAT.
+- About 350 h (1327 260, 1328 60, tests and docs 30; 2.2 person-months). Running total about 233.1 person-months, 4.36 % of 5 350.
+
 ## Round 23 of 24 December 2026: the rest of coming over from Windows (3 steps, second parts)
 
 | Step | What | End user | Power user |

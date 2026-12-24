@@ -1,0 +1,317 @@
+//! `UI` and `CLASSES` (SR `KLASE`, step 1327, first part): Neo BOOPSI
+//! from Neo DOS, for scripts, Neo BASIC (through `DOS`) and people who
+//! write programs. A window's objects are made, tied with notes and drawn
+//! with letters, so a layout can be tried without the desk.
+//!
+//! - `CLASSES [<class>]`: the public classes of neo-ui.library with their
+//!   Amiga names; one class adds its attributes.
+//! - `UI NEW <class> [IN <group>] [<text>]` (NEWOBJECT), `UI TEXT <id>
+//!   <text>`, `UI SET <id> <attr> <value>` (SETATTR), `UI GET <id> <attr>`
+//!   (GETATTR), `UI NOTIFY <id> <attr> [=<when>] <id> <attr>
+//!   [TRIGGER|NOT|<n>]` (NOTIFY), `UI CLICK <x> <y>`, `UI SHOW [<width>]`,
+//!   `UI LIST`, `UI CLEAR`.
+//!
+//! End user: nothing to learn (programs use it). Power user: the whole
+//! object model from the command line.
+//!
+//! Inspired by: BOOPSI (AmigaOS 2.0, 1990), MUI's notification (1993),
+//! ARexx ports driving MUI programs (1990s).
+
+use crate::tr;
+use neo_rt::{print, println};
+use neo_ui::{Class, Id, Paint, Put, Role, Ui, LETTERS, NONE};
+
+static mut UI: Ui<64, 32> = Ui::new();
+
+fn ui() -> &'static mut Ui<64, 32> {
+    // Safe: Neo DOS runs one command at a time; only this module uses UI.
+    unsafe { &mut *core::ptr::addr_of_mut!(UI) }
+}
+
+const COLS: usize = 100;
+const ROWS: usize = 30;
+static mut GRID: [[char; COLS]; ROWS] = [[' '; COLS]; ROWS];
+
+struct Letters;
+
+fn grid() -> &'static mut [[char; COLS]; ROWS] {
+    // Safe: used only while one UI SHOW draws.
+    unsafe { &mut *core::ptr::addr_of_mut!(GRID) }
+}
+
+fn put(x: i32, y: i32, c: char) {
+    if (0..COLS as i32).contains(&x) && (0..ROWS as i32).contains(&y) {
+        grid()[y as usize][x as usize] = c;
+    }
+}
+
+impl Paint for Letters {
+    fn fill(&mut self, r: (i32, i32, i32, i32), role: Role) {
+        let c = if role == Role::Accent { '=' } else { ' ' };
+        for y in r.1..r.1 + r.3.max(1) {
+            for x in r.0..r.0 + r.2 {
+                put(x, y, c);
+            }
+        }
+    }
+    fn frame(&mut self, r: (i32, i32, i32, i32), _: Role) {
+        let (x1, y1) = (r.0 + r.2 - 1, r.1 + r.3 - 1);
+        if r.3 <= 1 {
+            // A one-line frame (a slider, a button): brackets.
+            for x in r.0..=x1 {
+                put(x, r.1, '-');
+            }
+            put(r.0, r.1, '[');
+            put(x1, r.1, ']');
+            return;
+        }
+        for x in r.0..=x1 {
+            put(x, r.1, '-');
+            put(x, y1, '-');
+        }
+        for y in r.1..=y1 {
+            put(r.0, y, '|');
+            put(x1, y, '|');
+        }
+        for (x, y) in [(r.0, r.1), (x1, r.1), (r.0, y1), (x1, y1)] {
+            put(x, y, '+');
+        }
+    }
+    fn text(&mut self, x: i32, y: i32, s: &str, _: Role) {
+        for (i, c) in s.chars().enumerate() {
+            put(x + i as i32, y, c);
+        }
+    }
+}
+
+fn first(arg: &str) -> (&str, &str) {
+    let a = arg.trim();
+    a.split_once(' ').map(|(x, y)| (x, y.trim())).unwrap_or((a, ""))
+}
+
+fn id_of(w: &str) -> Option<Id> {
+    w.trim_start_matches('#').parse::<Id>().ok()
+}
+
+fn attr_of(w: &str) -> Option<u32> {
+    let a = neo_ui::attr_by_name(w);
+    if a.is_none() {
+        println!("{}: {} (CLASSES <class>)", w, tr("nema tog atributa", "no such attribute"));
+    }
+    a
+}
+
+fn said(e: neo_ui::Error) {
+    match e {
+        neo_ui::Error::Full => {
+            println!("{}", tr("UI: nema mesta za još objekata (64).", "UI: no room for more objects (64)."))
+        }
+        neo_ui::Error::NoSuchObject => {
+            println!("{}", tr("UI: nema tog objekta (UI LIST).", "UI: no such object (UI LIST)."))
+        }
+        neo_ui::Error::NotAGroup => {
+            println!("{}", tr("UI: samo grupa drži objekte.", "UI: only a group holds objects."))
+        }
+    }
+}
+
+/// CLASSES [<class>].
+pub fn classes(arg: &str) {
+    let a = arg.trim();
+    if let Some(c) = (!a.is_empty()).then(|| neo_ui::class_by_name(a)).flatten() {
+        let row = neo_ui::CLASSES.iter().find(|x| x.0 == c).copied();
+        if let Some((_, name, alias, sr, en)) = row {
+            println!("{} ({}): {}", name, alias, tr(sr, en));
+        }
+        println!("{}", tr("Atributi:", "Attributes:"));
+        for (_, name, alias, kind) in neo_ui::ATTRS {
+            let k = match kind {
+                neo_ui::Kind::Number => tr("broj", "number"),
+                neo_ui::Kind::YesNo => tr("da/ne", "yes/no"),
+                neo_ui::Kind::Colour => tr("boja", "colour"),
+            };
+            println!("  {:<10} {:<24} {}", name, alias, k.as_str());
+        }
+        return;
+    }
+    println!("{} {} {}", neo_ui::NAME, tr("verzija", "version"), neo_ui::VERSION);
+    println!("{}", tr("Javne klase (Amiga ime):", "Public classes (Amiga name):"));
+    for (_, name, alias, sr, en) in neo_ui::CLASSES {
+        println!("  {:<12} {:<16} {}", name, alias, tr(sr, en));
+    }
+    println!("UI NEW|TEXT|SET|GET|NOTIFY|CLICK|SHOW|LIST|CLEAR; CLASSES <class>");
+}
+
+/// UI ...
+pub fn command(arg: &str) {
+    let (w, rest) = first(arg);
+    let u = ui();
+    let is = |n: &[&str]| n.iter().any(|x| w.eq_ignore_ascii_case(x));
+    if is(&["new", "novi"]) {
+        let (cname, mut rest) = first(rest);
+        let Some(class) = neo_ui::class_by_name(cname) else {
+            println!("{}: {} (CLASSES)", cname, tr("nema te klase", "no such class"));
+            return;
+        };
+        let mut parent = NONE;
+        let (kw, after) = first(rest);
+        if kw.eq_ignore_ascii_case("in") || kw.eq_ignore_ascii_case("u") {
+            let (p, after2) = first(after);
+            parent = id_of(p).unwrap_or(NONE);
+            rest = after2;
+        }
+        match u.new_object(class, parent) {
+            Ok(id) => {
+                let text = rest.trim_matches('"');
+                if !text.is_empty() {
+                    let _ = u.set_text(id, text);
+                }
+                println!("{} {}: {}", tr("Objekat", "Object"), id, neo_ui::class_name(class));
+            }
+            Err(e) => said(e),
+        }
+    } else if is(&["text", "tekst"]) {
+        let (i, text) = first(rest);
+        match id_of(i).map(|id| u.set_text(id, text.trim_matches('"'))) {
+            Some(Ok(())) => {}
+            Some(Err(e)) => said(e),
+            None => println!("UI TEXT <id> <text>"),
+        }
+    } else if is(&["set", "postavi"]) {
+        let mut p = rest.split_whitespace();
+        let (Some(id), Some(a), Some(v)) =
+            (p.next().and_then(id_of), p.next(), p.next().and_then(|v| v.parse::<i64>().ok()))
+        else {
+            println!("UI SET <id> <attr> <value>");
+            return;
+        };
+        let Some(tag) = attr_of(a) else { return };
+        match u.set(id, tag, v) {
+            Ok(kept) => println!("#{} {} = {}", id, neo_ui::attr_name(tag), kept),
+            Err(e) => said(e),
+        }
+    } else if is(&["get", "uzmi"]) {
+        let mut p = rest.split_whitespace();
+        let (Some(id), Some(a)) = (p.next().and_then(id_of), p.next()) else {
+            println!("UI GET <id> <attr>");
+            return;
+        };
+        let Some(tag) = attr_of(a) else { return };
+        match u.get(id, tag) {
+            Some(v) => println!("#{} {} = {}", id, neo_ui::attr_name(tag), v),
+            None => said(neo_ui::Error::NoSuchObject),
+        }
+    } else if is(&["notify", "javi"]) {
+        let mut p = rest.split_whitespace().peekable();
+        let src = p.next().and_then(id_of);
+        let tag = p.next();
+        let when = p.next_if(|w| w.starts_with('=')).and_then(|w| w[1..].parse::<i64>().ok());
+        let dst = p.next().and_then(id_of);
+        let dtag = p.next();
+        let put = match p.next() {
+            None => Put::Triggered,
+            Some(w) if w.eq_ignore_ascii_case("trigger") => Put::Triggered,
+            Some(w) if w.eq_ignore_ascii_case("not") => Put::Not,
+            Some(w) => Put::Fixed(w.parse().unwrap_or(0)),
+        };
+        let (Some(src), Some(tag), Some(dst), Some(dtag)) = (src, tag, dst, dtag) else {
+            println!("UI NOTIFY <id> <attr> [=<when>] <id> <attr> [TRIGGER|NOT|<n>]");
+            return;
+        };
+        let (Some(t1), Some(t2)) = (attr_of(tag), attr_of(dtag)) else { return };
+        match u.notify(src, t1, when, dst, t2, put) {
+            Ok(()) => println!(
+                "{} #{} {} -> #{} {}",
+                tr("Beleška:", "Note:"),
+                src,
+                neo_ui::attr_name(t1),
+                dst,
+                neo_ui::attr_name(t2)
+            ),
+            Err(e) => said(e),
+        }
+    } else if is(&["show", "pokazi", "pokaži"]) {
+        show(rest.trim().parse::<i32>().unwrap_or(0));
+    } else if is(&["click", "klik"]) {
+        let mut p = rest.split_whitespace().filter_map(|v| v.parse::<i32>().ok());
+        let (Some(x), Some(y)) = (p.next(), p.next()) else {
+            println!("UI CLICK <x> <y>   (UI SHOW first)");
+            return;
+        };
+        match u.click(x, y) {
+            Some(id) => println!(
+                "{} #{} {}",
+                tr("Klik na", "Click on"),
+                id,
+                neo_ui::class_name(u.class(id).unwrap_or(Class::Text))
+            ),
+            None => println!("{}", tr("Tu nema objekta.", "No object there.")),
+        }
+    } else if is(&["list", "spisak"]) {
+        for id in u.ids() {
+            let mut depth = 0;
+            let mut p = u.parent(id).unwrap_or(NONE);
+            while p != NONE && depth < 8 {
+                depth += 1;
+                p = u.parent(p).unwrap_or(NONE);
+            }
+            for _ in 0..depth {
+                print!("  ");
+            }
+            let class = u.class(id).unwrap_or(Class::Text);
+            print!("#{} {}", id, neo_ui::class_name(class));
+            if !u.text(id).is_empty() {
+                print!(" \"{}\"", u.text(id));
+            }
+            if matches!(class, Class::Slider | Class::Text | Class::Check | Class::Process) {
+                print!(" value={}", u.get(id, neo_ui::A_VALUE).unwrap_or(0));
+            }
+            println!();
+        }
+        println!("{} {}", u.notes(), tr("beleški", "notes"));
+    } else if is(&["clear", "obrisi", "obriši"]) {
+        u.clear();
+        println!("{}", tr("UI: prazno.", "UI: empty."));
+    } else {
+        classes("");
+    }
+}
+
+/// Lays out every root object one under the other, `width` letters wide,
+/// and draws them with letters.
+fn show(width: i32) {
+    let u = ui();
+    let width = width.clamp(0, COLS as i32);
+    for row in grid().iter_mut() {
+        *row = [' '; COLS];
+    }
+    let mut roots = [NONE; 16];
+    let mut k = 0;
+    for id in u.ids() {
+        if u.parent(id) == Some(NONE) && k < roots.len() {
+            roots[k] = id;
+            k += 1;
+        }
+    }
+    let mut y = 0;
+    for &id in &roots[..k] {
+        // The window is at least as wide as its objects need: a longer
+        // Serbian or Cyrillic label makes it grow by itself.
+        let (w, h) = u.min_size(id, &LETTERS);
+        u.layout(id, (0, y, width.max(w).min(COLS as i32), h), &LETTERS);
+        y += h;
+    }
+    for &id in &roots[..k] {
+        u.paint(id, &mut Letters);
+    }
+    let last = (y as usize).min(ROWS);
+    for row in &grid()[..last] {
+        let n = row.iter().rposition(|&c| c != ' ').map_or(0, |i| i + 1);
+        let mut line = [0u8; COLS * 4];
+        let mut at = 0;
+        for c in &row[..n] {
+            at += c.encode_utf8(&mut line[at..]).len();
+        }
+        println!("{}", core::str::from_utf8(&line[..at]).unwrap_or(""));
+    }
+}

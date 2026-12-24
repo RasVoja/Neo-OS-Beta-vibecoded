@@ -1,0 +1,944 @@
+//! neo-ui.library (alias intuition.library): Neo BOOPSI (step 1327, first
+//! part, docs/NEO-BOOPSI.md option C).
+//!
+//! - **Classes** with public names (`group`, `text`, `button`, `slider`,
+//!   ...), the Amiga names as aliases (`groupgclass`, `propgclass`), and
+//!   the Neo Kit gadgets K33 to K40 of steps 617 to 619 as the first
+//!   classes of their own (`list`, `tabs`, `lamp`, `link`, `about`,
+//!   `process`, `colorpicker`).
+//! - **Typed attributes**: every attribute has a number, a name and a kind
+//!   (number, yes/no, colour); a slider keeps its value between its
+//!   minimum and maximum by itself.
+//! - **Notification**: "when the slider's value changes, set the text's
+//!   value to it" is one line, `notify`. A change that changes nothing
+//!   does not notify again, so two objects tied both ways do not loop.
+//! - **Automatic layout in groups**: every object says how small it can
+//!   be (from its text, so a Serbian or Cyrillic label that is longer
+//!   makes the window grow by itself); a group puts its children in a row
+//!   or a column and shares the extra room by weight.
+//!
+//! No allocation: a `Ui` holds a fixed number of objects and notes, so it
+//! works in every Neo program, Neo DOS included. Drawing goes through the
+//! `Paint` trait: the desk paints with Neo Kit's canvas, Neo DOS paints
+//! with letters (`UI SHOW`). Statically linked until the Genode move
+//! (decision of 11 December 2026: option C now, real shared libraries
+//! after Genode).
+//!
+//! Inspired by: BOOPSI (AmigaOS 2.0, Commodore, 1990), MUI groups and
+//! notification (Stefan Stuntz, Amiga, 1993), ReAction `layout.gadget`
+//! (AmigaOS 3.5, 1999).
+
+#![cfg_attr(not(test), no_std)]
+
+pub const NAME: &str = "neo-ui.library";
+pub const ALIAS: &str = "intuition.library";
+pub const VERSION: &str = "0.1";
+
+/// An object's number inside its `Ui`.
+pub type Id = u16;
+/// No object (a root has no parent).
+pub const NONE: Id = u16::MAX;
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Class {
+    Group,
+    Text,
+    Button,
+    Slider,
+    Check,
+    List,
+    Tabs,
+    Lamp,
+    Link,
+    About,
+    Process,
+    ColorPicker,
+}
+
+/// The public classes: class, name, Amiga alias, what it is (SR, EN).
+pub const CLASSES: [(Class, &str, &str, &str, &str); 12] = [
+    (Class::Group, "group", "groupgclass", "red ili kolona drugih objekata", "a row or a column of other objects"),
+    (Class::Text, "text", "textclass", "tekst ili broj", "a text or a number"),
+    (Class::Button, "button", "buttongclass", "dugme", "a button"),
+    (
+        Class::Slider,
+        "slider",
+        "propgclass",
+        "klizač između najmanje i najveće vrednosti",
+        "a slider between a minimum and a maximum",
+    ),
+    (Class::Check, "check", "checkboxclass", "kvačica da ili ne", "a yes or no tick"),
+    (Class::List, "list", "listviewclass", "spisak redova (K33)", "a list of rows (K33)"),
+    (Class::Tabs, "tabs", "registerclass", "kartice nad stranom (K34)", "tabs over a page (K34)"),
+    (Class::Lamp, "lamp", "lampclass", "lampica stanja (K35)", "a state lamp (K35)"),
+    (Class::Link, "link", "urltextclass", "link koji se otvara klikom (K36)", "a link opened by a click (K36)"),
+    (Class::About, "about", "aboutclass", "jedan prozor O programu (K37)", "one About window (K37)"),
+    (
+        Class::Process,
+        "process",
+        "processclass",
+        "rad u pozadini sa trakom (K38)",
+        "work in the background with a bar (K38)",
+    ),
+    (Class::ColorPicker, "colorpicker", "colorwheelclass", "birač boja (K39)", "a colour picker (K39)"),
+];
+
+pub fn class_by_name(name: &str) -> Option<Class> {
+    CLASSES.iter().find(|c| c.1.eq_ignore_ascii_case(name) || c.2.eq_ignore_ascii_case(name)).map(|c| c.0)
+}
+
+pub fn class_name(c: Class) -> &'static str {
+    CLASSES.iter().find(|x| x.0 == c).map_or("?", |x| x.1)
+}
+
+/// The kind of an attribute's value.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Kind {
+    Number,
+    YesNo,
+    Colour,
+}
+
+pub const A_VALUE: u32 = 1;
+pub const A_MIN: u32 = 2;
+pub const A_MAX: u32 = 3;
+/// A group's direction: 1 a row, 0 a column.
+pub const A_HORIZ: u32 = 4;
+pub const A_DISABLED: u32 = 5;
+/// How much of the extra room an object takes (0 none, default 1 for
+/// sliders, lists and processes, 0 for the rest).
+pub const A_WEIGHT: u32 = 6;
+/// A button's press: set to 1 when it is clicked.
+pub const A_PRESSED: u32 = 7;
+/// A list's number of rows, or the tabs' number of cards.
+pub const A_ENTRIES: u32 = 8;
+pub const A_COLOUR: u32 = 9;
+/// A lamp's state: 0 off, 1 green, 2 amber, 3 red.
+pub const A_STATE: u32 = 10;
+
+/// Every attribute: number, name, Amiga alias, kind.
+pub const ATTRS: [(u32, &str, &str, Kind); 10] = [
+    (A_VALUE, "value", "MUIA_Numeric_Value", Kind::Number),
+    (A_MIN, "min", "MUIA_Numeric_Min", Kind::Number),
+    (A_MAX, "max", "MUIA_Numeric_Max", Kind::Number),
+    (A_HORIZ, "horiz", "MUIA_Group_Horiz", Kind::YesNo),
+    (A_DISABLED, "disabled", "MUIA_Disabled", Kind::YesNo),
+    (A_WEIGHT, "weight", "MUIA_Weight", Kind::Number),
+    (A_PRESSED, "pressed", "MUIA_Pressed", Kind::YesNo),
+    (A_ENTRIES, "entries", "MUIA_List_Entries", Kind::Number),
+    (A_COLOUR, "colour", "MUIA_Coloradjust_RGB", Kind::Colour),
+    (A_STATE, "state", "MUIA_Lamp_Color", Kind::Number),
+];
+
+pub fn attr_by_name(name: &str) -> Option<u32> {
+    let n = if name.eq_ignore_ascii_case("color") { "colour" } else { name };
+    ATTRS.iter().find(|a| a.1.eq_ignore_ascii_case(n) || a.2.eq_ignore_ascii_case(n)).map(|a| a.0)
+}
+
+pub fn attr_name(tag: u32) -> &'static str {
+    ATTRS.iter().find(|a| a.0 == tag).map_or("?", |a| a.1)
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Error {
+    Full,
+    NoSuchObject,
+    NotAGroup,
+}
+
+/// What a note puts into the target attribute.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Put {
+    /// The value that triggered the note (MUIV_TriggerValue).
+    Triggered,
+    /// The opposite yes/no (MUIV_NotTriggerValue).
+    Not,
+    /// A fixed number.
+    Fixed(i64),
+}
+
+#[derive(Clone, Copy)]
+struct Note {
+    src: Id,
+    tag: u32,
+    /// Only when the new value is this one (None: every time).
+    when: Option<i64>,
+    dst: Id,
+    dst_tag: u32,
+    put: Put,
+}
+
+const ATTR_SLOTS: usize = 10;
+const TEXT_MAX: usize = 64;
+
+#[derive(Clone, Copy)]
+struct Obj {
+    used: bool,
+    class: Class,
+    parent: Id,
+    attrs: [(u32, i64); ATTR_SLOTS],
+    n: usize,
+    text: [u8; TEXT_MAX],
+    tlen: usize,
+    rect: (i32, i32, i32, i32),
+}
+
+const EMPTY: Obj = Obj {
+    used: false,
+    class: Class::Text,
+    parent: NONE,
+    attrs: [(0, 0); ATTR_SLOTS],
+    n: 0,
+    text: [0; TEXT_MAX],
+    tlen: 0,
+    rect: (0, 0, 0, 0),
+};
+
+/// Sizes the layout works in: a letter's width, a line's height, the
+/// room inside a frame and between objects. The desk uses pixels, Neo
+/// DOS letters.
+#[derive(Clone, Copy, Debug)]
+pub struct Metrics {
+    pub char_w: i32,
+    pub line_h: i32,
+    pub pad: i32,
+    pub spacing: i32,
+}
+
+pub const PIXELS: Metrics = Metrics { char_w: 8, line_h: 16, pad: 4, spacing: 4 };
+pub const LETTERS: Metrics = Metrics { char_w: 1, line_h: 1, pad: 1, spacing: 0 };
+
+/// The colours an object asks for; the painter picks them from the look.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Role {
+    Page,
+    Ink,
+    Muted,
+    Line,
+    Accent,
+}
+
+/// What draws the objects: Neo Kit's canvas on the desk, letters in Neo DOS.
+pub trait Paint {
+    fn fill(&mut self, r: (i32, i32, i32, i32), role: Role);
+    fn frame(&mut self, r: (i32, i32, i32, i32), role: Role);
+    fn text(&mut self, x: i32, y: i32, s: &str, role: Role);
+}
+
+/// A window's objects and notes. `N` objects, `M` notes.
+pub struct Ui<const N: usize, const M: usize> {
+    objs: [Obj; N],
+    notes: [Option<Note>; M],
+    /// How deep notes are firing now (a guard against long chains).
+    depth: u8,
+}
+
+impl<const N: usize, const M: usize> Default for Ui<N, M> {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+fn chars(s: &str) -> i32 {
+    s.chars().count() as i32
+}
+
+impl<const N: usize, const M: usize> Ui<N, M> {
+    pub const fn new() -> Self {
+        Ui { objs: [EMPTY; N], notes: [None; M], depth: 0 }
+    }
+
+    /// Takes every object and note away.
+    pub fn clear(&mut self) {
+        self.objs = [EMPTY; N];
+        self.notes = [None; M];
+    }
+
+    /// NEWOBJECT: a new object of `class`, inside group `parent` (or NONE
+    /// for a window's root). A slider starts at 0 of 0..100.
+    pub fn new_object(&mut self, class: Class, parent: Id) -> Result<Id, Error> {
+        if parent != NONE {
+            match self.obj(parent) {
+                Some(p) if p.class == Class::Group => {}
+                Some(_) => return Err(Error::NotAGroup),
+                None => return Err(Error::NoSuchObject),
+            }
+        }
+        let i = self.objs.iter().position(|o| !o.used).ok_or(Error::Full)?;
+        self.objs[i] = Obj { used: true, class, parent, ..EMPTY };
+        let id = i as Id;
+        match class {
+            Class::Slider | Class::Process => {
+                self.put(id, A_MAX, 100);
+                self.put(id, A_WEIGHT, 1);
+            }
+            Class::List => self.put(id, A_WEIGHT, 1),
+            _ => {}
+        }
+        Ok(id)
+    }
+
+    fn obj(&self, id: Id) -> Option<&Obj> {
+        self.objs.get(id as usize).filter(|o| o.used)
+    }
+
+    pub fn class(&self, id: Id) -> Option<Class> {
+        self.obj(id).map(|o| o.class)
+    }
+
+    pub fn parent(&self, id: Id) -> Option<Id> {
+        self.obj(id).map(|o| o.parent)
+    }
+
+    /// The objects in use, in the order they were made.
+    pub fn ids(&self) -> impl Iterator<Item = Id> + '_ {
+        self.objs.iter().enumerate().filter(|(_, o)| o.used).map(|(i, _)| i as Id)
+    }
+
+    pub fn children(&self, id: Id) -> impl Iterator<Item = Id> + '_ {
+        self.ids().filter(move |&c| self.objs[c as usize].parent == id)
+    }
+
+    /// Writes an attribute without notes or checks.
+    fn put(&mut self, id: Id, tag: u32, v: i64) {
+        let o = &mut self.objs[id as usize];
+        if let Some(a) = o.attrs[..o.n].iter_mut().find(|a| a.0 == tag) {
+            a.1 = v;
+        } else if o.n < ATTR_SLOTS {
+            o.attrs[o.n] = (tag, v);
+            o.n += 1;
+        }
+    }
+
+    /// GETATTR.
+    pub fn get(&self, id: Id, tag: u32) -> Option<i64> {
+        let o = self.obj(id)?;
+        o.attrs[..o.n].iter().find(|a| a.0 == tag).map(|a| a.1).or(match tag {
+            A_VALUE | A_MIN | A_HORIZ | A_DISABLED | A_PRESSED | A_ENTRIES | A_STATE | A_COLOUR => Some(0),
+            A_WEIGHT => Some(0),
+            _ => None,
+        })
+    }
+
+    /// SETATTR: sets an attribute; a slider's value stays between its
+    /// minimum and maximum. When the value really changes, the notes on
+    /// it fire. Returns the value that was kept.
+    pub fn set(&mut self, id: Id, tag: u32, v: i64) -> Result<i64, Error> {
+        let o = self.obj(id).ok_or(Error::NoSuchObject)?;
+        let class = o.class;
+        let mut v = v;
+        if tag == A_VALUE && matches!(class, Class::Slider | Class::Process) {
+            let (lo, hi) = (self.get(id, A_MIN).unwrap_or(0), self.get(id, A_MAX).unwrap_or(100));
+            v = v.clamp(lo.min(hi), hi.max(lo));
+        }
+        if matches!(tag, A_HORIZ | A_DISABLED | A_PRESSED) {
+            v = (v != 0) as i64;
+        }
+        let before = self.get(id, tag);
+        self.put(id, tag, v);
+        if before != Some(v) || tag == A_PRESSED {
+            self.fire(id, tag, v);
+        }
+        Ok(v)
+    }
+
+    fn fire(&mut self, src: Id, tag: u32, v: i64) {
+        // Eight steps of notes in a row is more than any window needs; a
+        // longer chain is a loop through different values.
+        if self.depth >= 8 {
+            return;
+        }
+        self.depth += 1;
+        for k in 0..M {
+            let Some(n) = self.notes[k] else { continue };
+            if n.src != src || n.tag != tag || n.when.is_some_and(|w| w != v) {
+                continue;
+            }
+            let put = match n.put {
+                Put::Triggered => v,
+                Put::Not => (v == 0) as i64,
+                Put::Fixed(x) => x,
+            };
+            let _ = self.set(n.dst, n.dst_tag, put);
+        }
+        self.depth -= 1;
+    }
+
+    /// NOTIFY: when `src`'s attribute `tag` changes (to `when`, or to
+    /// anything), `dst`'s attribute `dst_tag` gets `put`.
+    pub fn notify(
+        &mut self,
+        src: Id,
+        tag: u32,
+        when: Option<i64>,
+        dst: Id,
+        dst_tag: u32,
+        put: Put,
+    ) -> Result<(), Error> {
+        if self.obj(src).is_none() || self.obj(dst).is_none() {
+            return Err(Error::NoSuchObject);
+        }
+        let slot = self.notes.iter().position(|n| n.is_none()).ok_or(Error::Full)?;
+        self.notes[slot] = Some(Note { src, tag, when, dst, dst_tag, put });
+        Ok(())
+    }
+
+    pub fn notes(&self) -> usize {
+        self.notes.iter().filter(|n| n.is_some()).count()
+    }
+
+    /// An object's text: a label, a button's word, a link's address, the
+    /// tabs' names split by `|`.
+    pub fn set_text(&mut self, id: Id, s: &str) -> Result<(), Error> {
+        self.obj(id).ok_or(Error::NoSuchObject)?;
+        let o = &mut self.objs[id as usize];
+        let mut n = s.len().min(TEXT_MAX);
+        while n > 0 && !s.is_char_boundary(n) {
+            n -= 1;
+        }
+        o.text[..n].copy_from_slice(&s.as_bytes()[..n]);
+        o.tlen = n;
+        if o.class == Class::Tabs {
+            let cards = s.split('|').count() as i64;
+            self.put(id, A_ENTRIES, cards);
+        }
+        Ok(())
+    }
+
+    pub fn text(&self, id: Id) -> &str {
+        self.obj(id).map_or("", |o| core::str::from_utf8(&o.text[..o.tlen]).unwrap_or(""))
+    }
+
+    /// What a text object shows: its text, or its value when it has none.
+    fn shown<'a>(&'a self, id: Id, buf: &'a mut [u8; 24]) -> &'a str {
+        let t = self.text(id);
+        if !t.is_empty() {
+            return t;
+        }
+        let v = self.get(id, A_VALUE).unwrap_or(0);
+        number(v, buf)
+    }
+
+    /// How small an object can be, in the metrics' units.
+    pub fn min_size(&self, id: Id, m: &Metrics) -> (i32, i32) {
+        let Some(o) = self.obj(id) else { return (0, 0) };
+        let mut buf = [0u8; 24];
+        let line = m.line_h;
+        // Buttons and tabs are a little taller than a line on the desk; in
+        // letters a line is all there is.
+        let vp = if m.line_h > 1 { m.pad } else { 0 };
+        match o.class {
+            Class::Group => {
+                let horiz = self.get(id, A_HORIZ) == Some(1);
+                let (mut w, mut h, mut k) = (0, 0, 0);
+                for c in self.children(id) {
+                    let (cw, ch) = self.min_size(c, m);
+                    if horiz {
+                        w += cw;
+                        h = h.max(ch);
+                    } else {
+                        h += ch;
+                        w = w.max(cw);
+                    }
+                    k += 1;
+                }
+                let gaps = (k - 1).max(0) * m.spacing;
+                if horiz {
+                    w += gaps;
+                } else {
+                    h += gaps;
+                }
+                (w + 2 * m.pad, h + 2 * m.pad)
+            }
+            Class::Text | Class::About => (chars(self.shown(id, &mut buf)) * m.char_w, line),
+            Class::Link => (chars(self.text(id)) * m.char_w, line),
+            Class::Button => ((chars(self.text(id)) + 2) * m.char_w + 2 * m.pad, line + vp),
+            Class::Check => ((chars(self.text(id)) + 4) * m.char_w, line),
+            Class::Slider | Class::Process => (16 * m.char_w, line),
+            Class::Lamp => ((chars(self.text(id)) + 2) * m.char_w, line),
+            Class::List => {
+                let widest = chars(self.text(id)).max(12);
+                let rows = self.get(id, A_ENTRIES).unwrap_or(0).clamp(3, 6) as i32;
+                (widest * m.char_w + 2 * m.pad, rows * line + 2 * m.pad)
+            }
+            Class::Tabs => {
+                let t = self.text(id);
+                let w: i32 = t.split('|').map(|s| chars(s) + 2).sum();
+                (w * m.char_w, line + vp)
+            }
+            Class::ColorPicker => (12 * m.char_w, 3 * line),
+        }
+    }
+
+    /// Places `id` and everything inside it in the rectangle; a group gives
+    /// its children their smallest size along its direction plus a share
+    /// of the extra room by weight, and its full width (or height) across.
+    pub fn layout(&mut self, id: Id, r: (i32, i32, i32, i32), m: &Metrics) {
+        if self.obj(id).is_none() {
+            return;
+        }
+        self.objs[id as usize].rect = r;
+        if self.objs[id as usize].class != Class::Group {
+            return;
+        }
+        let horiz = self.get(id, A_HORIZ) == Some(1);
+        let (x0, y0, w, h) = (r.0 + m.pad, r.1 + m.pad, r.2 - 2 * m.pad, r.3 - 2 * m.pad);
+        let mut kids = [NONE; 64];
+        let mut k = 0;
+        for c in self.children(id) {
+            if k < kids.len() {
+                kids[k] = c;
+                k += 1;
+            }
+        }
+        let kids = &kids[..k];
+        let along = |s: (i32, i32)| if horiz { s.0 } else { s.1 };
+        let need: i32 =
+            kids.iter().map(|&c| along(self.min_size(c, m))).sum::<i32>() + (k as i32 - 1).max(0) * m.spacing;
+        let extra = ((if horiz { w } else { h }) - need).max(0);
+        let weights: i64 = kids.iter().map(|&c| self.get(c, A_WEIGHT).unwrap_or(0).max(0)).sum();
+        let mut at = if horiz { x0 } else { y0 };
+        let mut given = 0;
+        let mut weight_seen = 0i64;
+        for &c in kids {
+            let mut size = along(self.min_size(c, m));
+            let wgt = self.get(c, A_WEIGHT).unwrap_or(0).max(0);
+            if weights > 0 && wgt > 0 {
+                weight_seen += wgt;
+                // The last share takes what rounding left.
+                let upto = (extra as i64 * weight_seen / weights) as i32;
+                size += upto - given;
+                given = upto;
+            }
+            let rect = if horiz { (at, y0, size, h) } else { (x0, at, w, size) };
+            self.layout(c, rect, m);
+            at += size + m.spacing;
+        }
+    }
+
+    pub fn rect(&self, id: Id) -> (i32, i32, i32, i32) {
+        self.obj(id).map_or((0, 0, 0, 0), |o| o.rect)
+    }
+
+    /// The deepest object at a point (after `layout`).
+    pub fn hit(&self, x: i32, y: i32) -> Option<Id> {
+        let inside = |r: (i32, i32, i32, i32)| x >= r.0 && y >= r.1 && x < r.0 + r.2 && y < r.1 + r.3;
+        let mut best: Option<Id> = None;
+        for id in self.ids() {
+            if inside(self.rect(id)) && (best.is_none() || self.is_inside(id, best.unwrap_or(NONE))) {
+                best = Some(id);
+            }
+        }
+        best
+    }
+
+    /// Whether `inner` lies somewhere inside group `outer`.
+    fn is_inside(&self, inner: Id, outer: Id) -> bool {
+        let mut p = self.parent(inner).unwrap_or(NONE);
+        while p != NONE {
+            if p == outer {
+                return true;
+            }
+            p = self.parent(p).unwrap_or(NONE);
+        }
+        false
+    }
+
+    /// A click at a point: a button is pressed, a check turns over, a
+    /// slider jumps to the place, tabs pick the card. Returns the object.
+    pub fn click(&mut self, x: i32, y: i32) -> Option<Id> {
+        let id = self.hit(x, y)?;
+        if self.get(id, A_DISABLED) == Some(1) {
+            return Some(id);
+        }
+        let r = self.rect(id);
+        match self.class(id)? {
+            Class::Button => {
+                let _ = self.set(id, A_PRESSED, 1);
+            }
+            Class::Check => {
+                let v = self.get(id, A_VALUE).unwrap_or(0);
+                let _ = self.set(id, A_VALUE, (v == 0) as i64);
+            }
+            Class::Slider => {
+                let (lo, hi) = (self.get(id, A_MIN).unwrap_or(0), self.get(id, A_MAX).unwrap_or(100));
+                let span = (r.2 - 1).max(1) as i64;
+                let v = lo + (hi - lo) * (x - r.0).clamp(0, r.2 - 1) as i64 / span;
+                let _ = self.set(id, A_VALUE, v);
+            }
+            Class::Tabs => {
+                let t = self.text(id);
+                let mut at = r.0;
+                let mut pick = None;
+                for (i, s) in t.split('|').enumerate() {
+                    let w = (chars(s) + 2) * (r.2 / self.min_size(id, &LETTERS).0.max(1)).max(1);
+                    if x >= at && x < at + w {
+                        pick = Some(i as i64);
+                    }
+                    at += w;
+                }
+                if let Some(p) = pick {
+                    let _ = self.set(id, A_VALUE, p);
+                }
+            }
+            _ => {}
+        }
+        Some(id)
+    }
+
+    /// Draws `id` and everything inside it.
+    pub fn paint(&self, id: Id, p: &mut dyn Paint) {
+        let Some(o) = self.obj(id) else { return };
+        let r = o.rect;
+        let ink = if self.get(id, A_DISABLED) == Some(1) { Role::Muted } else { Role::Ink };
+        let mut buf = [0u8; 24];
+        match o.class {
+            Class::Group => {
+                p.frame(r, Role::Line);
+                for c in self.children(id) {
+                    self.paint(c, p);
+                }
+            }
+            Class::Text | Class::About => p.text(r.0, r.1, self.shown(id, &mut buf), ink),
+            Class::Link => p.text(r.0, r.1, self.text(id), Role::Accent),
+            Class::Button => {
+                p.frame(r, Role::Line);
+                p.text(
+                    r.0 + (r.2 - chars(self.text(id)) * cw(r, self.min_size(id, &LETTERS))) / 2,
+                    r.1,
+                    self.text(id),
+                    ink,
+                );
+            }
+            Class::Check => {
+                let on = self.get(id, A_VALUE) == Some(1);
+                p.text(r.0, r.1, if on { "[x]" } else { "[ ]" }, ink);
+                p.text(r.0 + 4 * cw(r, self.min_size(id, &LETTERS)), r.1, self.text(id), ink);
+            }
+            Class::Slider | Class::Process => {
+                let (lo, hi) = (self.get(id, A_MIN).unwrap_or(0), self.get(id, A_MAX).unwrap_or(100));
+                let v = self.get(id, A_VALUE).unwrap_or(0);
+                // The bar fills the inside of the frame.
+                let inner = (r.0 + 1, r.1, (r.2 - 2).max(0), r.3);
+                let fill = if hi > lo { ((v - lo) * inner.2 as i64 / (hi - lo)) as i32 } else { 0 };
+                p.frame(r, Role::Line);
+                p.fill((inner.0, inner.1, fill, inner.3), Role::Accent);
+            }
+            Class::Lamp => {
+                let role = match self.get(id, A_STATE).unwrap_or(0) {
+                    0 => Role::Muted,
+                    _ => Role::Accent,
+                };
+                p.text(r.0, r.1, "*", role);
+                p.text(r.0 + 2 * cw(r, self.min_size(id, &LETTERS)), r.1, self.text(id), ink);
+            }
+            Class::List => {
+                p.frame(r, Role::Line);
+                p.text(r.0 + 1, r.1 + 1, self.text(id), ink);
+            }
+            Class::Tabs => {
+                let pick = self.get(id, A_VALUE).unwrap_or(0) as usize;
+                let unit = cw(r, self.min_size(id, &LETTERS));
+                let mut at = r.0;
+                for (i, s) in self.text(id).split('|').enumerate() {
+                    p.text(at + unit, r.1, s, if i == pick { Role::Accent } else { Role::Muted });
+                    at += (chars(s) + 2) * unit;
+                }
+            }
+            Class::ColorPicker => {
+                p.frame(r, Role::Line);
+                p.fill((r.0 + 1, r.1 + 1, (r.2 - 2).max(0), (r.3 - 2).max(0)), Role::Accent);
+            }
+        }
+    }
+}
+
+/// The width of a letter in this rectangle (1 in Neo DOS, 8 on the desk):
+/// the rectangle's width over the object's width in letters, at least 1.
+fn cw(r: (i32, i32, i32, i32), letters: (i32, i32)) -> i32 {
+    if letters.0 <= 0 {
+        return 1;
+    }
+    if r.2 >= letters.0 * 8 {
+        8
+    } else {
+        1
+    }
+}
+
+/// A number as text, in `buf`.
+pub fn number(v: i64, buf: &mut [u8; 24]) -> &str {
+    let mut i = buf.len();
+    let neg = v < 0;
+    let mut u = v.unsigned_abs();
+    loop {
+        i -= 1;
+        buf[i] = b'0' + (u % 10) as u8;
+        u /= 10;
+        if u == 0 {
+            break;
+        }
+    }
+    if neg {
+        i -= 1;
+        buf[i] = b'-';
+    }
+    core::str::from_utf8(&buf[i..]).unwrap_or("0")
+}
+
+/// The `extern "C"` layer (step 1328, first part): the calls a program
+/// in any language makes on neo-ui.library, with plain numbers only. Today
+/// it is linked into the program; after the Genode move the same calls
+/// are the shared `.library` file's entry points, so programs written
+/// against them do not change. One window per program here.
+pub mod abi {
+    use super::*;
+
+    static mut WINDOW: Ui<128, 64> = Ui::new();
+
+    fn window() -> &'static mut Ui<128, 64> {
+        // Safe: a Neo program calls its library from one thread; the
+        // shared library will keep one window per caller.
+        unsafe { &mut *core::ptr::addr_of_mut!(WINDOW) }
+    }
+
+    /// The library's version as major * 100 + minor (0.1 is 1).
+    #[no_mangle]
+    pub extern "C" fn neoui_version() -> u32 {
+        let p: [u32; 2] = {
+            let mut it = VERSION.split('.').map(|x| x.parse::<u32>().unwrap_or(0));
+            [it.next().unwrap_or(0), it.next().unwrap_or(0)]
+        };
+        p[0] * 100 + p[1]
+    }
+
+    /// NEWOBJECT: `class` is the place in CLASSES (0 group, 1 text, ...);
+    /// `parent` 65535 for none. The object's number, or -1.
+    #[no_mangle]
+    pub extern "C" fn neoui_new(class: u32, parent: u16) -> i32 {
+        let Some(c) = CLASSES.get(class as usize) else { return -1 };
+        window().new_object(c.0, parent).map_or(-1, |id| id as i32)
+    }
+
+    /// SETATTR: the value kept, or i64::MIN when there is no such object.
+    #[no_mangle]
+    pub extern "C" fn neoui_set(id: u16, tag: u32, value: i64) -> i64 {
+        window().set(id, tag, value).unwrap_or(i64::MIN)
+    }
+
+    /// GETATTR: the value, or i64::MIN.
+    #[no_mangle]
+    pub extern "C" fn neoui_get(id: u16, tag: u32) -> i64 {
+        window().get(id, tag).unwrap_or(i64::MIN)
+    }
+
+    /// NOTIFY: `when_any` 1 for every change, else only for `when`;
+    /// `put` 0 the triggering value, 1 its opposite, 2 the fixed `value`.
+    /// 0 when done, -1 when not.
+    #[no_mangle]
+    pub extern "C" fn neoui_notify(
+        src: u16,
+        tag: u32,
+        when_any: u8,
+        when: i64,
+        dst: u16,
+        dst_tag: u32,
+        put: u8,
+        value: i64,
+    ) -> i32 {
+        let put = match put {
+            0 => Put::Triggered,
+            1 => Put::Not,
+            _ => Put::Fixed(value),
+        };
+        let when = (when_any == 0).then_some(when);
+        window().notify(src, tag, when, dst, dst_tag, put).map_or(-1, |_| 0)
+    }
+
+    /// An object's text, `len` bytes of UTF-8 at `text`. 0 or -1.
+    ///
+    /// # Safety
+    /// `text` must point to `len` readable bytes.
+    #[no_mangle]
+    pub unsafe extern "C" fn neoui_set_text(id: u16, text: *const u8, len: usize) -> i32 {
+        if text.is_null() {
+            return -1;
+        }
+        // Safe: the caller promises `len` readable bytes at `text`.
+        let b = unsafe { core::slice::from_raw_parts(text, len) };
+        let Ok(s) = core::str::from_utf8(b) else { return -1 };
+        window().set_text(id, s).map_or(-1, |_| 0)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_c_layer_does_the_same() {
+        use abi::*;
+        assert_eq!(neoui_version(), 1);
+        let g = neoui_new(0, NONE);
+        let s = neoui_new(3, g as u16);
+        let t = neoui_new(1, g as u16);
+        assert!(g >= 0 && s > g && t > s);
+        assert_eq!(neoui_notify(s as u16, A_VALUE, 1, 0, t as u16, A_VALUE, 0, 0), 0);
+        assert_eq!(neoui_set(s as u16, A_VALUE, 250), 100);
+        assert_eq!(neoui_get(t as u16, A_VALUE), 100);
+        let name = "Час";
+        assert_eq!(unsafe { neoui_set_text(t as u16, name.as_ptr(), name.len()) }, 0);
+        assert_eq!(neoui_new(99, NONE), -1);
+    }
+
+    #[test]
+    fn classes_by_name_and_alias() {
+        assert_eq!(class_by_name("slider"), Some(Class::Slider));
+        assert_eq!(class_by_name("PROPGCLASS"), Some(Class::Slider));
+        assert_eq!(class_by_name("lamp"), Some(Class::Lamp));
+        assert_eq!(class_by_name("nothing"), None);
+        assert_eq!(attr_by_name("MUIA_Numeric_Value"), Some(A_VALUE));
+        assert_eq!(attr_by_name("color"), Some(A_COLOUR));
+    }
+
+    #[test]
+    fn slider_keeps_its_range() {
+        let mut ui: Ui<8, 4> = Ui::new();
+        let s = ui.new_object(Class::Slider, NONE).unwrap();
+        ui.set(s, A_MIN, 5).unwrap();
+        ui.set(s, A_MAX, 23).unwrap();
+        assert_eq!(ui.set(s, A_VALUE, 99).unwrap(), 23);
+        assert_eq!(ui.set(s, A_VALUE, -3).unwrap(), 5);
+    }
+
+    #[test]
+    fn notification_in_one_line() {
+        // The bus timetable: the hour slider sets the departures' hour.
+        let mut ui: Ui<8, 4> = Ui::new();
+        let g = ui.new_object(Class::Group, NONE).unwrap();
+        let hour = ui.new_object(Class::Slider, g).unwrap();
+        let shown = ui.new_object(Class::Text, g).unwrap();
+        ui.notify(hour, A_VALUE, None, shown, A_VALUE, Put::Triggered).unwrap();
+        ui.set(hour, A_VALUE, 14).unwrap();
+        assert_eq!(ui.get(shown, A_VALUE), Some(14));
+    }
+
+    #[test]
+    fn two_way_notes_do_not_loop() {
+        let mut ui: Ui<8, 4> = Ui::new();
+        let a = ui.new_object(Class::Slider, NONE).unwrap();
+        let b = ui.new_object(Class::Slider, NONE).unwrap();
+        ui.notify(a, A_VALUE, None, b, A_VALUE, Put::Triggered).unwrap();
+        ui.notify(b, A_VALUE, None, a, A_VALUE, Put::Triggered).unwrap();
+        ui.set(a, A_VALUE, 40).unwrap();
+        assert_eq!((ui.get(a, A_VALUE), ui.get(b, A_VALUE)), (Some(40), Some(40)));
+    }
+
+    #[test]
+    fn button_with_a_fixed_value_and_a_check_turned_over() {
+        let mut ui: Ui<8, 4> = Ui::new();
+        let reset = ui.new_object(Class::Button, NONE).unwrap();
+        let s = ui.new_object(Class::Slider, NONE).unwrap();
+        let c = ui.new_object(Class::Check, NONE).unwrap();
+        let l = ui.new_object(Class::Lamp, NONE).unwrap();
+        ui.set(s, A_VALUE, 70).unwrap();
+        ui.notify(reset, A_PRESSED, Some(1), s, A_VALUE, Put::Fixed(0)).unwrap();
+        ui.notify(c, A_VALUE, None, l, A_DISABLED, Put::Not).unwrap();
+        ui.set(reset, A_PRESSED, 1).unwrap();
+        assert_eq!(ui.get(s, A_VALUE), Some(0));
+        ui.set(c, A_VALUE, 1).unwrap();
+        assert_eq!(ui.get(l, A_DISABLED), Some(0));
+    }
+
+    #[test]
+    fn longer_cyrillic_label_makes_the_window_grow() {
+        let mut ui: Ui<8, 4> = Ui::new();
+        let g = ui.new_object(Class::Group, NONE).unwrap();
+        let t = ui.new_object(Class::Text, g).unwrap();
+        ui.set_text(t, "Polasci").unwrap();
+        let lat = ui.min_size(g, &PIXELS).0;
+        ui.set_text(t, "Полазак аутобуса").unwrap();
+        let cyr = ui.min_size(g, &PIXELS).0;
+        assert!(cyr > lat, "{cyr} > {lat}");
+        // Letters, not bytes: Cyrillic is two bytes a letter in UTF-8.
+        assert_eq!(cyr, 16 * 8 + 2 * PIXELS.pad);
+    }
+
+    #[test]
+    fn group_shares_extra_room_by_weight() {
+        let mut ui: Ui<8, 4> = Ui::new();
+        let g = ui.new_object(Class::Group, NONE).unwrap();
+        ui.set(g, A_HORIZ, 1).unwrap();
+        let label = ui.new_object(Class::Text, g).unwrap();
+        ui.set_text(label, "Sat").unwrap();
+        let s = ui.new_object(Class::Slider, g).unwrap();
+        ui.layout(g, (0, 0, 400, 24), &PIXELS);
+        let (lr, sr) = (ui.rect(label), ui.rect(s));
+        assert_eq!(lr.2, 24, "the text keeps its size");
+        assert_eq!(sr.0, lr.0 + lr.2 + PIXELS.spacing);
+        assert_eq!(sr.0 + sr.2, 400 - PIXELS.pad, "the slider takes the rest");
+    }
+
+    #[test]
+    fn a_click_moves_the_slider_and_notifies() {
+        let mut ui: Ui<8, 4> = Ui::new();
+        let g = ui.new_object(Class::Group, NONE).unwrap();
+        let s = ui.new_object(Class::Slider, g).unwrap();
+        let t = ui.new_object(Class::Text, g).unwrap();
+        ui.set(s, A_MAX, 23).unwrap();
+        ui.notify(s, A_VALUE, None, t, A_VALUE, Put::Triggered).unwrap();
+        ui.layout(g, (0, 0, 236, 60), &PIXELS);
+        let r = ui.rect(s);
+        assert_eq!(ui.click(r.0 + r.2 - 1, r.1 + 2), Some(s));
+        assert_eq!(ui.get(t, A_VALUE), Some(23));
+        assert_eq!(ui.hit(1, 1), Some(g));
+    }
+
+    #[test]
+    fn only_groups_hold_objects_and_the_pool_has_an_end() {
+        let mut ui: Ui<2, 1> = Ui::new();
+        let t = ui.new_object(Class::Text, NONE).unwrap();
+        assert_eq!(ui.new_object(Class::Text, t), Err(Error::NotAGroup));
+        ui.new_object(Class::Text, NONE).unwrap();
+        assert_eq!(ui.new_object(Class::Text, NONE), Err(Error::Full));
+    }
+
+    struct Letters {
+        grid: [[u8; 40]; 8],
+    }
+
+    impl Paint for Letters {
+        fn fill(&mut self, r: (i32, i32, i32, i32), _: Role) {
+            for x in r.0..r.0 + r.2 {
+                if (0..40).contains(&x) && (0..8).contains(&r.1) {
+                    self.grid[r.1 as usize][x as usize] = b'=';
+                }
+            }
+        }
+        fn frame(&mut self, _: (i32, i32, i32, i32), _: Role) {}
+        fn text(&mut self, x: i32, y: i32, s: &str, _: Role) {
+            for (i, b) in s.bytes().enumerate() {
+                let x = x + i as i32;
+                if (0..40).contains(&x) && (0..8).contains(&y) {
+                    self.grid[y as usize][x as usize] = b;
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn painted_with_letters() {
+        let mut ui: Ui<8, 4> = Ui::new();
+        let g = ui.new_object(Class::Group, NONE).unwrap();
+        ui.set(g, A_HORIZ, 1).unwrap();
+        let t = ui.new_object(Class::Text, g).unwrap();
+        ui.set_text(t, "Sat").unwrap();
+        let s = ui.new_object(Class::Slider, g).unwrap();
+        ui.set(s, A_VALUE, 50).unwrap();
+        ui.layout(g, (0, 0, 30, 3), &LETTERS);
+        let mut p = Letters { grid: [[b' '; 40]; 8] };
+        ui.paint(g, &mut p);
+        let row = core::str::from_utf8(&p.grid[1]).unwrap();
+        assert!(row.starts_with(" Sat =========== "), "{row}");
+    }
+}
