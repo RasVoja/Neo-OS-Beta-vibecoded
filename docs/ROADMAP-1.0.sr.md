@@ -58,7 +58,7 @@ Ovo su procene, ne izmeren rad. To su samo planirani koraci; procena od 5 350 č
 
 ### Red posle Sobe 2.5D: Quill i NeoFilm do maksimuma, Putnik, DreamCatcher (vlasnik, 25. decembar 2026)
 
-Vlasnik je rekao (25. decembar 2026, 00:10): *„Quill i Shotcut, do maksimuma da uđu odmah pošto prođe 2.5, pa osnovni browser, pa ostalo.”* Ovo je red rada, brojevi koraka se ne menjaju. Odmah posle sesije za Sobu 2.5D (796, 798 i zavisnosti) ide:
+Vlasnik je rekao (25. decembar 2026, 00:10): *„Quill i Shotcut, do maksimuma da uđu odmah pošto prođe 2.5, pa osnovni browser, pa ostalo.”* Ovo je red rada, brojevi koraka se ne menjaju. **Apsolutni prioritet ispred svega, i ispred Sobe 2.5D** (vlasnik, 25. decembar 2026, 00:16): **HDMI zvuk** sa Intel Arc kartice kao podrazumevan izlaz (1274) i prekidač izlaza HDMI / Zvučnici / Slušalice (1389), test na vlasnikovom WRX80. Posle toga sesija za Sobu 2.5D (796, 798 i zavisnosti), pa:
 
 | Red | Šta | Koraci | Verzija iz koje dolazi | Oko |
 | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ Vlasnik je rekao (25. decembar 2026, 00:10): *„Quill i Shotcut, do maksimuma d
 | 5 | **Osnovni pregledač Putnik / Voyager** | 894 | 1.0 | 5 č-m |
 | 6 | **Funkcionalan DreamCatcher** (vlasnik, 25. decembar 2026, 00:11: *„Posle browsera funkcionalni DreamCatcher, pa ostalo, Photos, Bioskop i sl.”*) | DreamCatcher deo koraka 174 do 189 (tabla, mape, veze, prozor u Neo Kit-u), ostatak 821 Beleške, *Tablica* iz 761 | 1.0 | oko 8 č-m (procena, deo od 34 č-m grupe 174 do 189) |
 | 7 | **Bioskop, NeoPhoto, Album i ostali programi, samo ono što mora u 1.0** (vlasnik, 25. decembar 2026, 00:15: *„samo ne do maksimuma, samo ono što mora u 1.0”*) | Bioskop: novi korak **1390** (ispod) i ostatak 1241; NeoPhoto i Album: GIMP i gThumb deo 723 do 727, 841, 845, 740 *Snimke*, ostatak 1240; Gramofon: 1239, 1346 radio sa srpskim stanicama, 1347 mini plejer; Pismo: 1.0 delovi 198 do 205; za svaki program 733 (F1 strana) i njegovo poglavlje u 734. Njihovi 1.1 delovi (TV 1345, DVD i Blu-ray 869 i 870, 1082, 1083 i ostalo) ostaju u 1.1, a puno uputstvo (735) za njih ostaje u 1.1 | 1.0 | oko 14 č-m (procena) |
-| 8 | Ostalo, po dosadašnjem redu | ostale runde do 5 %, HDMI zvuk 1274 i 1389 (mali, ide uz test kad zatreba) i ostali koraci | po planu | — |
+| 8 | Ostalo, po dosadašnjem redu | ostale runde do 5 % i ostali koraci | po planu | — |
 
 Šta se pomera: delovi Pera i NeoFilm-a iz 1.1 (oko 11 č-m) i deo 735 i 736 za ta dva programa (oko 2 č-m) prelaze u 1.0, pa je 1.0 veći za oko 13 č-m (plus 2 č-m za novi korak 1390), a 1.1 manji za isto toliko. NeoFilm Pro (1099 do 1101, Kdenlive) ostaje u 1.3. Ostale runde čekaju dok se redovi 1 do 7 ne završe. NeoFilm na vlasnikovom WRX80 zavisi od toga da Linux kutija sa Waylandom radi na Intel Arc B580, pa je prvi ISO sa njim pre svega test.
 

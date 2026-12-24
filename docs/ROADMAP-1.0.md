@@ -58,7 +58,7 @@ These are estimates, not measured work. They are the planned steps only; the 5 3
 
 ### The order after the 2.5D Room: Quill and NeoFilm to the maximum, Voyager, DreamCatcher (owner, 25 December 2026)
 
-The owner said (25 December 2026, 00:10): *"Quill and Shotcut, to the maximum, come in right after 2.5D is done, then the basic browser, then the rest."* This is the order of work; step numbers do not change. Right after the 2.5D Room session (796, 798 and what they need) comes:
+The owner said (25 December 2026, 00:10): *"Quill and Shotcut, to the maximum, come in right after 2.5D is done, then the basic browser, then the rest."* This is the order of work; step numbers do not change. **Absolute priority before everything, the 2.5D Room included** (owner, 25 December 2026, 00:16): **HDMI sound** from the Intel Arc card as the default output (1274) and the output switch HDMI / Speakers / Headphones (1389), tested on the owner's WRX80. Then the 2.5D Room session (796, 798 and what they need), then:
 
 | Order | What | Steps | Comes from version | About |
 | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ The owner said (25 December 2026, 00:10): *"Quill and Shotcut, to the maximum, c
 | 5 | **Basic browser Voyager** | 894 | 1.0 | 5 pm |
 | 6 | **A working DreamCatcher** (owner, 25 December 2026, 00:11: *"After the browser a working DreamCatcher, then the rest, Photos, Cinema and so on."*) | DreamCatcher's part of steps 174 to 189 (board, maps, links, a Neo Kit window), the rest of 821 Notes, *Sheet* from 761 | 1.0 | about 8 pm (estimate, part of the 34 pm of group 174 to 189) |
 | 7 | **Cinema, NeoPhoto, Album and the other programs, only what must be in 1.0** (owner, 25 December 2026, 00:15: *"just not to the maximum, only what must be in 1.0"*) | Cinema: new step **1390** (below) and the rest of 1241; NeoPhoto and Album: the GIMP and gThumb part of 723 to 727, 841, 845, 740 *Snaps*, the rest of 1240; Gramophone: 1239, 1346 radio with Serbian stations, 1347 mini player; Letter: the 1.0 parts of 198 to 205; for each program 733 (F1 page) and its chapter in 734. Their 1.1 parts (TV 1345, DVD and Blu-ray 869 and 870, 1082, 1083 and the rest) stay in 1.1, and the full manual (735) for them stays in 1.1 | 1.0 | about 14 pm (estimate) |
-| 8 | The rest, in the order it had | the other rounds up to 5 %, HDMI sound 1274 and 1389 (small, goes with a test when needed) and the other steps | as planned | — |
+| 8 | The rest, in the order it had | the other rounds up to 5 % and the other steps | as planned | — |
 
 What moves: the 1.1 parts of Quill and NeoFilm (about 11 pm) and the part of 735 and 736 for those two programs (about 2 pm) move into 1.0, so 1.0 grows by about 13 pm (plus 2 pm for the new step 1390) and 1.1 shrinks by the same. NeoFilm Pro (1099 to 1101, Kdenlive) stays in 1.3. The other rounds wait until rows 1 to 7 are done. NeoFilm on the owner's WRX80 depends on the Linux box with Wayland working on the Intel Arc B580, so the first ISO with it is a test above all.
 
