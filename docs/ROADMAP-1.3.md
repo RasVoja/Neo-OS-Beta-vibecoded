@@ -122,6 +122,32 @@ The owner accepted steps 950 to 959 on 23 December 2026 (*"Yes, I accept, but 95
 | 959 | Focus mode in programs (Win+Shift+F) | 1 pm |
 | | **Theme 3 in all** | **8 pm** |
 
+## Theme 4: the games use the whole system (steps 1143 to 1158)
+
+The owner, 23 December 2026: *"Add a plan for our native games, and work out how our games can use the abilities of the OS as much as possible."* Every Neo game is a citizen of the system: the hooks are built once in `neo-game.library` and every game gets them. Full rows, *Inspired by* and the game-by-game table are in [GAMES-OS.md](GAMES-OS.md).
+
+| Step | What | About |
+| --- | --- | --- |
+| 1143 | Game profile of the system (refresh, CPU profile, game sound, *Do not disturb*, Bar hides) | 1 pm |
+| 1144 | The game on its own screen, pulled down the Amiga way | 1 pm |
+| 1145 | Freeze, save anywhere, rewind; saves in `DOCS:Games/` for DeLorean and Chronos | 1.5 pm |
+| 1146 | Every game has a Lux port (ARexx way), mods as scripts, *Watch me* macros | 1.5 pm |
+| 1147 | Game content as datatypes, Smart Drop into the level editor | 1.5 pm |
+| 1148 | Dijana's hints and the Brain as companions, never playing for you | 1.5 pm |
+| 1149 | Widgets: daily puzzle, *Your turn*, paused game on the Bar | 1 pm |
+| 1150 | Music through Gramophone, media keys, your own music drives the game | 1 pm |
+| 1151 | Second monitor for map and inventory, couch mode, video wall | 1 pm |
+| 1152 | Together without accounts: LAN through the neighbourhood, Talk party, sharing with consent, *Play together remotely* | 2 pm |
+| 1153 | Neo DOS and BASIC events (`ON RECORD`), `BLANKER GAME` | 0.5 pm |
+| 1154 | Permission card per game, kids' play-time limits, the *Fair games* rule | 1 pm |
+| 1155 | The game follows the system look, pointer, contrast, captions and language | 1 pm |
+| 1156 | *How is this made?*: the source of BASIC games in the IDE, a lesson | 1 pm |
+| 1157 | Medals, offline, per profile | 0.5 pm |
+| 1158 | *Neo native* badge and the game developer's checklist, checked in CI | 0.5 pm |
+| | **Theme 4 in all** | **about 16 pm** |
+
+Steps 1143 to 1150 come with the first batch (theme 1), the rest with the full games (theme 2).
+
 ## Size of 1.3
 
 | Part | About |
@@ -130,9 +156,10 @@ The owner accepted steps 950 to 959 on 23 December 2026 (*"Yes, I accept, but 95
 | Theme 2: demos and full games, steps 941 to 949 and 960 to 971 | 67.25 pm |
 | Theme 3: menus from the Amiga world, steps 953 to 959 | 8 pm |
 | Check "keep or replace" for the free photo and video programs, step 1091 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1080 to 1091; added 23 December 2026) | 0.25 pm |
+| Theme 4: the games use the whole system, steps 1143 to 1158 | 16 pm |
 | Brain and Ask Neo together: your own knowledge packs and a shared shelf, steps 1171 and 1172 ([BRAIN-ASKNEO.md](BRAIN-ASKNEO.md), 23 December 2026) | 2.5 pm |
-| **1.3 in all** | **about 101.25 pm** (about 1.8 % of 1.0); 146.25 to 191.25 pm if the three items move from 1.2 |
+| **1.3 in all** | **about 117.25 pm** (about 2.1 % of 1.0); 162.25 to 207.25 pm if the three items move from 1.2 |
 
-**Next free step number after this page: 972** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)).
+**Next free step number after this page: 972** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)). Theme 4 takes 1143 to 1158, because 972 to 1142 were already taken by other pages and open pull requests on 23 December 2026, and 1159 to 1172 by the Brain and Ask Neo steps ([BRAIN-ASKNEO.md](BRAIN-ASKNEO.md)); the next free number is **1207** (1173 to 1206 are held by open proposals).
 
 See also: [ROADMAP-1.0.md](ROADMAP-1.0.md) (the size table of all versions), [GAMES.md](GAMES.md), [NEO-BASIC.md](NEO-BASIC.md), [LEARNING.md](LEARNING.md).

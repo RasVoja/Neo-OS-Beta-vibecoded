@@ -788,6 +788,31 @@ Vlasnik je odlučio (17. decembar 2026): *„Prvi pregledač, sada Voyager, nam 
 
 **Engine po verzijama.** 1.0: prvo WebKit (894), drugi engine po kartici kad strana ne radi (251, kako je već planirano); 1.1 dodaje jezgro NetSurf-a samo za Retro prikaz (877), nikad kao rezervu. 1.2: **WebKit, pa Gecko, pa Chromium**, bez promene. Korak 894 koristi engine koji je već bio prvi, pa se redosled za 1.2 ne menja; svaka promena tog redosleda ostaje vlasnikova odluka.
 
+### Verzije 1.0, 1.1 i 1.2: Neo Anywhere, izvoz Neo BASIC-a i vizuelnog kodiranja, ideje iz Visual Basic-a, CanDo-a, AMOS-a i HyperCard-a (koraci 976 do 990)
+
+Vlasnik je odlučio (23. decembar 2026): *„Write to roadmap, enable any licensing, we cannot restrict to GPL unless user choice is to be FLOSS.”* Samo dokumentacija, ništa nije kodirano. Detalji, izvori i srpski aspekt svake ideje: [BASIC-EXPORT-PROPOSAL.sr.md](BASIC-EXPORT-PROPOSAL.sr.md). **Neo Anywhere** postaje usluga OS-a za male programe (Neo BASIC, njegovi vizuelni pogledi, DreamCatcher mape, pločice, igre iz Dečje sobe): jedan `.neoapp` fajl sa izvornim kodom, WebAssembly-jem, resursima i manifestom, nativan na NBPOS-u i izvezen za veb, Windows, macOS, Linux i telefone. **Licenca:** autor izvezenog programa bira bilo koju licencu; runtime u izvezenom fajlu nosi izuzetak za runtime, pa GPLv3 nikad nije nametnut programu, već se koristi samo kad autor izabere FLOSS licencu. Svaki korak ima stavku u grafici sa grafičkim izlazom, Neo DOS komandu i Neo BASIC naredbu.
+
+| Korak | Posao | Gde (grafika, Neo DOS, Neo BASIC) | Inspirisano (platforma, godina) | Oko | Verzija |
+| --- | --- | --- | --- | --- | --- |
+| 976 | **Paket `.neoapp` i Neo Anywhere kao usluga OS-a**: manifest, izvorni kod uvek unutra, *Pogledaj unutra* (Win+I) | Ormar desni klik › *Napravi Neo Anywhere paket*, Pogledaj unutra; `ANYWHERE PACK`, `ANYWHERE RUN`, `ANYWHERE INFO`, `LOOK INSIDE`; `MAKE APP` piše `.neoapp` | Tao VP (1998); RISC OS `!Run` (1988); HyperCard (Apple, 1987) | 2 č-m | 1.0 |
+| 977 | **Čarobnjak za izvoz „Podeli van Nea”**: veb kao jedan HTML fajl, Player izdanja za Windows i Linux, spisak običnim rečima šta neće raditi van Nea, izbor licence sa izuzetkom za runtime | Neo BASIC › Fajl › *Podeli van Nea*; start meni › Neo BASIC › Podeli; `MAKE APP FOR "web"` | Hollywood (Amiga, 2002); Decker (2022); AOZ Studio (2019) | 2,5 č-m | 1.0 |
+| 978 | **Lak Neo Kit za izvoz**: forme, dugmad i tema nacrtani na platnu | Automatski u izvozu; Podešavanja › Izvoz › Izgled | RapaGUI (Hollywood); MUI (Amiga, 1993) | 2 č-m | 1.1 |
+| 979 | **Panel svojstava, dupli klik do koda, izmena u pauzi** | Neo BASIC IDE › Prikaz › Svojstva; `PROPS`, `CONTINUE` | Visual Basic (Microsoft, 1991); HyperCard kutija za poruke (1987) | 2 č-m | 1.0 |
+| 980 | **Izaberi komandu i dopunjavanje reči na dva jezika** | Neo BASIC › Umetni › Komanda; Podešavanja › Neo BASIC › Dopunjavanje | CanDo (Inovatronics, Amiga, 1989); IntelliSense (Visual Basic 5, 1997) | 1 č-m | 1.0 |
+| 981 | **Nivoi upotrebe i Lak režim**, vezani za profile iz 1.1 | Neo BASIC › Prikaz › Nivo; `LEVEL n` | HyperCard nivoi korisnika (1987); Easy AMOS (Europress, 1992) | 1 č-m | 1.1 |
+| 982 | **Kartice, pozadine, poruke koje idu naviše, sinonimi običnim rečima** (SR i EN) | Pogled pozornice › Kartice, Pozadina; jezik | HyperCard i HyperTalk (1987); CanDo (1989) | 2 č-m | 1.1 |
+| 983 | **Port za skripte za svaki Neo BASIC program; snimač makroa piše Neo BASIC** | Automatski; Alatke › Gledaj me; `PORT`, `RECORD MACRO` | CanDo sa ARexx-om (1989); Excel VBA snimač (1993) | 1 č-m | 1.0 |
+| 984 | **`neo-blocks.library`**: blokovi i tabela događaja za makroe i pravila u svakom programu | Pero, Ormar, Magelan, Startup Editor, DreamCatcher › *Prikaži kao blokove*; `BLOCKS "makro"` | Scratch (2007); Blockly (Google, 2012); Apple Shortcuts (2018) | 3 č-m | 1.1 |
+| 985 | **Pusti ovu mapu i skripte na čvorovima** u DreamCatcher-u | DreamCatcher › Mapa › *Pusti ovu mapu*, čvor › Skripta; `PLAY MAP "Ideje/Kviz"` | HyperCard (1987); AmigaVision (Commodore, 1990) | 2 č-m | 1.1 |
+| 986 | **Mape od pločica u NeoPhoto-u i pregled objekata** | NeoPhoto › Režim › Mapa od pločica; panel zamrzavanja › Objekti; `MAP EDIT`, `OBJECTS` | AMOS TOME i AMOS Professional monitor (Amiga, 1990-e) | 1,5 č-m | 1.1 |
+| 987 | **Uvoz starih listinga**: AMOS i STOS tekst, QBasic, 8-bitni BASIC-i za učenje | Neo BASIC › Fajl › Uvezi listing; `IMPORT` | AOZ Studio AMOS režim (2019); izvorni kod AMOS Professional-a (2020) | 2 č-m | 1.2 |
+| 988 | **Odštampan listing sa QR kodom** koji vraća program | Neo BASIC › Fajl › Štampaj listing; `LIST TO PRINTER QR` | listinzi za prekucavanje u časopisima osamdesetih (*Računari u vašoj kući*, *Svet kompjutera*) | 0,5 č-m | 1.1 |
+| 989 | **Neo Player za Android i iOS** (na iOS-u prvo veb aplikacija) | Podeli van Nea › Telefon | Hollywood Player za Android (2010-e, za proveru) | 3 č-m | 1.2 |
+| 990 | **Demo i video** *„Napravi u Neu, igraj bilo gde”*, stavka 36 u UNIQUE-FEATURES, demo u pregledaču na GitHub Pages, na sledećem milestone-u | `docs/html/en/demo/neo-anywhere.html`, `docs/html/sr/demo/neo-svuda.html` | | 0,5 č-m | 1.0 |
+| | **Ukupno** | | | **26 č-m** (1.0: 9, 1.1: 12, 1.2: 5) | |
+
+Sledeći slobodan korak: **1001** (991 do 1000 su koraci u stilu Puma Phone-a).
+
 ### Verzije 1.0, 1.1 i 1.3: NeoFilm Jednostavno i NeoFilm Pro, i Jednostavan izgled svuda (koraci 1092 do 1101 i 1118)
 
 Vlasnik je odlučio (23. decembra 2026): *„Jedan video program sa nivoima, a u Podešavanjima tamni editor u stilu Elements-a uključen ili isključen. Umesto Elements neka se zove Simple. Pro mod NeoFilm Pro. Rezerviši korake."* Samo dokumentacija, ništa nije kodirano ([VIDEO-SIMPLE-PROPOSAL.sr.md](VIDEO-SIMPLE-PROPOSAL.sr.md)). NeoFilm ostaje jedini video program. U 1.0 radi na **Shotcut-u** sa **Jednostavnim izgledom** (taman, Premiere Elements 2023 kao uzor) i nivoima **Brzo, Vođeno, Stručno**; **Kdenlive** se vraća u 1.3 kao **NeoFilm Pro**, na istom MLT motoru. VideoCraft ostaje konvertor. Šta se menja u ranijim koracima: Kdenlive deo koraka 727 (oko 0,3 č-m) i Kdenlive delovi koraka 847 i 848 prelaze u 1100; 286 do 291 ostaju (isti FFmpeg i MLT, sada ispod Shotcut-a); Lak režim 1081 i NeoFilm sa DreamCatcher-om 1084 (PR #287) u 1.1 važe za Shotcut.
@@ -970,7 +995,11 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 18. decembra 2026. (koraci 898 do 900, slika ekrana tasterom, Dijanina dobrodošlica, odjava):** 1.0 raste za **1 č-m**, na **oko 5 564,5 č-m**; 1.1 i 1.2 se ne menjaju.
 
+**Dodato 23. decembra 2026 (koraci 976 do 990, Neo Anywhere i izvoz Neo BASIC-a, [BASIC-EXPORT-PROPOSAL.sr.md](BASIC-EXPORT-PROPOSAL.sr.md)):** 1.0 raste za **9 č-m** (976, 977, 979, 980, 983, 990), 1.1 za **12 č-m** (978, 981, 982, 984 do 986, 988), a 1.2 za **5 č-m** (987, 989). Tabela iznad ih još ne uključuje.
+
 **Dodato 23. decembra 2026 (koraci 950 do 959, meniji iz Amiga sveta, [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)):** 1.0 raste za **0,75 č-m** (952, vlasnik ga je prebacio u 1.0) na **oko 5 564,25 č-m**; 1.2 raste za **3,25 č-m** (950, 951) i ostaje ispod granice od 250 č-m iz plana za 1.3 (oko 178,25 do 248,25 č-m); 1.3 raste za **8 č-m** (953 do 959), upisano u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md) kao tema 3. 1.1 se ne menja. Sledeći slobodan korak: 972 (960 do 971 zauzima plan igara).
+
+**Dodato 23. decembra 2026 (koraci 1143 do 1158, Neo igre koriste ceo sistem, [GAMES-OS.sr.md](GAMES-OS.sr.md)):** 1.3 raste za **16 č-m** na **oko 114,75 č-m** (tema 4 u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)); 1.0, 1.1 i 1.2 se ne menjaju. Sledeći slobodan korak: 1173 (1114 do 1142 i 1159 do 1172 zauzimaju otvoreni pull requestovi).
 
 **Dodato 18. decembra 2026 (koraci 901 do 918, još primena Mozga, vlasnik „Sve”, [BRAIN.sr.md](BRAIN.sr.md) odeljak 18):** 1.1 raste za **19,5 č-m** (na oko 178 č-m planiranih koraka), 1.2 za **7 č-m** (na oko 84,5 č-m); oba su upisana u tabelu iznad (posle prelaska Neo BASIC-a u 1.0, ispod). 1.0 se ne menja. 1.1 je sada oko 3,5 do 6 % od 1.0, 1.2 ostaje oko 2,5 do 4 %.
 
@@ -990,6 +1019,7 @@ Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori 
 
 | Izvor | Platforma | Godina | Koraci | Grupa |
 | --- | --- | --- | --- | --- |
+| Visual Basic, CanDo, AMOS, Easy AMOS, HyperCard, HyperTalk, Decker, AOZ Studio, Tao VP | Windows, Amiga, Mac, veb | 1987 do 2022 | 976 do 990 | 6 (1.0, 1.1, 1.2) |
 | Resume, Ableton Live, Khan Academy, Accessibility Wizard, OmegaT, Microsoft Money, IPS QR, Cozi, Reliability Monitor, Little Snitch, Scratch, Anki, Lifestreams, Spotlight, Memex, Assistive Access, Resident Evil 4, whisper.cpp, Apple Photos, Legacy Contact | Mac OS X, iOS, Windows, macOS, NBS, više | 1945 do 2023 | 901 do 918 | 6 (1.1, 1.2) |
 | Multiple Users, Screen Time, Time Machine, GDPR prenosivost podataka, Workbench ToolTypes, Siri predlozi po aplikaciji | Mac OS 9, iOS, Mac OS X, EU, Amiga | 1985 do 2018 | 895 do 897 | 6 (1.1) |
 | Ardour, Surge, ZynAddSubFX, Guitarix, Ableton Link, Demucs, MuseScore, Mixxx | Linux, više platformi | 2001 do 2019 | 889 do 893 | 6 (1.1, 1.2) |

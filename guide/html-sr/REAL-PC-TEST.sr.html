@@ -2274,6 +2274,663 @@ i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET
 na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM,
 DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.</p>
 <h2
+id="4bz-usb-zvuk-testiranje-sa-beleškama-na-stiku-slika-ekrana-tasterom-dijanina-dobrodošlica-i-odjava-kalendar-energija-dan-bez-mreže-pravopis-tablica-neo-basic-18-decembar-2026-koraci-689-691-898-899-900-274-218-215-578-579-577-759-761-258-260-263-264-265-503-235">4bz.
+USB zvuk, testiranje sa beleškama na stiku, slika ekrana tasterom,
+Dijanina dobrodošlica i odjava, kalendar, energija, Dan bez mreže,
+pravopis, tablica, Neo BASIC (18. decembar 2026, koraci 689, 691, 898,
+899, 900, 274, 218, 215, 578, 579, 577, 759, 761, 258, 260, 263, 264,
+265, 503, 235)</h2>
+<p>Pokreni instalirani Neo osvežen novim fajlovima (INSTALL UPDATE ili
+Neo meni › Osveži Neo sa fleša). Prvo uključi USB stik FAT32 ili exFAT:
+tamo idu rezultati i slike. USB zvuk ploče (Realtek ALC1220-VB na WRX80)
+ili bilo koje USB slušalice neka budu uključeni kao inače. Traje oko 25
+minuta. <strong>Zapiši BitLocker ključ za oporavak pre
+testa.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>USB</code>, pa <code>SOUND</code></td>
+<td>Red <em>USB sound (USB Audio Class, played by Neo: step 689)</em> za
+zvučni uređaj; <code>SOUND</code> imenuje USB kartu sa UAC 1 ili 2,
+kanalima, bitovima i frekvencijom; slika oba</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>SOUND TEST</code>, <code>SOUND TEST LEFT</code>,
+<code>FRULA</code></td>
+<td>Čuješ zvonce, pa samo levu stranu, pa frulu, sa USB zvuka; ako ne:
+<code>SOUND WHY</code> i <code>BOOTLOG usb</code> (slika)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>TALAS OPEN samples:rege-ritam-75.wav</code>, pa
+<code>TALAS PLAY</code></td>
+<td>Ritam svira preko USB zvuka</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>TESTER KRENI</code>: P, F sa komentarom, S, pa Q</td>
+<td>Zadatak po zadatak, komentar ostaje; na kraju <em>Written to
+USB0:tester-results.txt</em> i <em>.md</em>; otvori TXT na Windows-u:
+red po zadatku sa tvojom beleškom i zbirom</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>TESTER PASS 3 radi</code>,
+<code>TESTER NOTE 4 nisam stigao</code>, <code>TESTER EXPORT</code></td>
+<td><em>Note for 4: ...</em>; fajlovi na stiku osveženi</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Pritisni <strong>Win+Shift+P</strong> na stolu</td>
+<td>Dijana kaže gde je slika: <em>USB0:t/grab-NNN.bmp</em>; na Windows-u
+se BMP otvara i pokazuje sto</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><strong>Win+Shift+R</strong>, sačekaj 10 s, pa opet
+<strong>Win+Shift+R</strong></td>
+<td>Snimanje počinje, pa staje; kadrovi su na stiku</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>GRAB TO DH0</code>, Win+Shift+P,
+<code>GRAB TO AUTO</code></td>
+<td>Dok je podešeno, slika ide u DH0:t/; AUTO opet prvo bira USB0:</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Restartuj Neo</td>
+<td>Na startu Dijanina dobrodošlica dve sekunde (<em>Dobar dan! Dijana
+te čeka.</em> po satu); prvi prozor kaže <em>Zdravo! Ja sam
+Dijana...</em> sa tasterima, nema više reči o jezgru</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Neo meni › <em>Odjavi se…</em> (ili <code>ODJAVA</code>)</td>
+<td><em>Odjavljuješ se. Vidimo se!</em> sa Dijanom, pa ekran za
+zaključavanje; Enter (ili tvoj PIN) otvara i Dijana opet pozdravlja</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>GOODBYE OFF</code>, restart, pa <code>GOODBYE ON</code></td>
+<td>Dok je isključeno nema dobrodošlice; vraća se kad je uključeno</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>KALENDAR</code>, <code>KALENDAR GODINA</code>,
+<code>PRAZNICI 2027</code></td>
+<td>Ovaj mesec, danas u zagradama, praznici sa zvezdicom, radni dani;
+godina sa radnim danima po mesecu; pravoslavni Vaskrs 2027. 2. maja,
+Praznik rada pomeren na 4. maj</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code>ENERGIJA</code>, pa <code>ENERGIJA CENA 9,5</code> i
+<code>ENERGIJA 5</code></td>
+<td>Na Threadripper-u: <em>The processor draws now: NN.N W (AMD
+RAPL...)</em> (SR: <em>Procesor sada troši</em>) i cena meseca po tvojoj
+ceni; slika</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><code>BEZMREZE ON</code>, <code>NTP</code>,
+<code>NOTIFY zdravo</code>, <code>BEZMREZE OFF</code></td>
+<td>NTP čeka (<em>Dan bez mreže: mreža odmara</em>), NOTIFY ćuti; posle
+OFF oba rade</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Napiši tekst sa <em>neznam</em> i <em>predpostavka</em> (WRITE ili
+fajl na stiku), <code>PRAVOPIS &lt;fajl&gt;</code>, pa
+<code>PRAVOPIS &lt;fajl&gt; ISPRAVI</code></td>
+<td>Obe greške nađene sa ispravnim oblikom; fajl ispravljen, stari kao
+.old</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>CSV iz Excel-a sa <code>;</code> i ćelijom <code>=SUM(B2:B4)</code>
+na stiku, <code>TABLICA usb0:&lt;fajl&gt;.csv</code></td>
+<td>Tabela sa zbirom do pare; <code>TABLICA ... SAVE usb0:out.csv</code>
+se otvara u Excel-u sa vrednostima</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td><code>BASIC DIM A(3) : A(2) = 5 : MAT PRINT A</code>,
+<code>BASIC BEEP 300, 440</code></td>
+<td><em>0 0 5 0</em>; kratak pisak sa USB zvuka</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Neo BASIC program na stiku sa <code>DEFine PROCedure</code>,
+<code>REPeat ... EXIT</code>, <code>OPEN_NEW #1</code> i
+<code>PRINT #1</code>; pa
+<code>BASIC RENUM usb0:&lt;fajl&gt; 100 10</code></td>
+<td>Radi i piše svoj fajl; RENUM ga prenumeriše i menja GOTO
+brojeve</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td><code>DIR DH0: &gt; usb0:dir.txt</code>,
+<code>DIR DH0: | GREP s</code>, <code>ISECCI</code></td>
+<td>Spisak u fajlu, filtrirani redovi, poslednji isečci</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td><code>DISC MOUNT &lt;.iso na stiku&gt;</code>,
+<code>DIR CD0:</code>, <code>EJECT</code></td>
+<td>Slika diska kao CD0:, njeni fajlovi, pa izbačena</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Meni za start instaliranog diska</td>
+<td>Novi red <em>Neo, profil Minimum (kad start ne uspe)</em></td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td><code>STARTUP</code></td>
+<td>Svaka start skripta sa <em>ran, N ms</em> (SR <em>pokrenuta, N
+ms</em>)</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao spisak: 1) USB zvuk nađen; 2) zvonce, levo, frula; 3) Talas
+na USB-u; 4) TESTER KRENI na stik; 5) PASS, NOTE, EXPORT; 6)
+Win+Shift+P; 7) Win+Shift+R; 8) GRAB TO; 9) dobrodošlica na startu; 10)
+Odjava; 11) GOODBYE OFF; 12) kalendar; 13) energija; 14) Dan bez mreže;
+15) pravopis; 16) tablica; 17) nizovi i BEEP; 18) procedure, fajlovi,
+RENUM; 19) &gt; i |, ISECCI; 20) CD0:; 21) Minimum u meniju za start;
+22) vreme start skripti.</p>
+<h2
+id="4by-zaštita-stranica-nivo-računara-neo-zen-redovi-na-startu-čišćenje-uskršnja-jaja-neo-basic-17-decembar-2026-koraci-497-498-500-501-503-401-do-404-408-390-391-840-417-585-273-235-255-259-261">4by.
+Zaštita stranica, nivo računara, Neo Zen, redovi na startu, čišćenje,
+uskršnja jaja, Neo BASIC (17. decembar 2026, koraci 497, 498, 500, 501,
+503, 401 do 404, 408, 390, 391, 840, 417, 585, 273, 235, 255, 259,
+261)</h2>
+<p>Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 15
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>PROFILE</code></td>
+<td>Red <em>Page protection: NX on, global kernel pages on, SMEP on,
+UMIP on, SMAP not yet; 1 GiB pages: N in use</em>; na Threadripper-u sve
+četiri <em>on</em> i oko 60 stranica od 1 GiB; slika</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Koristi sto nekoliko minuta (prozori, Neo DOS, Gramofon)</td>
+<td>Ništa što je radilo ne staje i ne zamrzava se; ako se desi, pokreni
+jednom sa <code>neo.noprotect</code> (meni za pokretanje,
+<code>e</code>) i javi šta se promenilo</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>NIVO</code> (EN <code>LEVEL</code>)</td>
+<td>Red po delu (Procesor, Memorija, Disk, Grafika, Ekran) sa Minimum,
+Optimalno ili Maksimum; na Threadripper-u: Procesor Maksimum, Memorija
+Maksimum, Disk Optimalno, Grafika Minimum (još nema GPU drajvera), Ekran
+Optimalno; slika</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>LEVEL SET gfx opt</code>, <code>LEVEL</code>, pa
+<code>LEVEL SET all auto</code></td>
+<td>Grafika pokazuje <em>Optimalno (postavljeno)</em>, pa se vraća</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>LEVEL CHECK</code>, restart, pa opet
+<code>LEVEL CHECK</code></td>
+<td>Prvo <em>Hardver je zapamćen</em>, pa <em>Hardver je isti kao prošli
+put</em></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Meni za pokretanje (sa fleša): <em>Neo Boing Platinum OS Lite:
+Minimum profile (effects off, this once)</em></td>
+<td>Neo DOS kaže <em>Minimalni profil za ovaj start</em>; nema efekata;
+sledeći običan start ih vraća</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Ekran za pokretanje, nekoliko startova</td>
+<td>Povremeno red Neo Zen-a (<em>Neo Zen 3: ti si glavni.</em>) ili
+<em>Retro, ali spreman za budućnost.</em>; <code>ZEN</code> daje svih
+deset redova</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Neo meni › O sistemu</td>
+<td>Ispod verzije: <em>Retro, ali spreman za budućnost</em></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>TASKS GROUPS</code> (ili <code>ZADACI GRUPE</code>)</td>
+<td><em>Sistem</em>, <em>Tvoji programi</em> i <em>U pozadini</em> sa
+zadacima i vremenom procesora</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>STARTUP ADD echo zdravo</code>, <code>STARTUP LIST</code>,
+<code>STARTUP OFF 1</code>, restart, <code>STARTUP ON 1</code></td>
+<td>Red je na spisku; isključen se ne pokreće na startu; uključen opet
+radi</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>CLEAN</code> (ili <code>CISTI</code>), pa
+<code>CLEAN DO</code></td>
+<td>Prvo spisak sa veličinama, ništa obrisano; pa <em>Obrisano: N
+fajlova</em></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>GALAKSIJA</code>, <code>GURAJ</code>, <code>STAFETA</code>,
+<code>PLAVIVOZ</code>, <code>SAMOUPRAVA ver</code>, <code>ROBI</code>,
+<code>PLAN</code>, <code>MEGABIT</code>, <code>SPUTNIK</code></td>
+<td>Svako se odigra u Neo DOS-u; SAMOUPRAVA usvaja i pokreće
+<code>VER</code></td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code>BASIC PRINT INSTR("Đurđevdan","đ"); VAL("41")+1</code> i
+program sa <code>ON ERROR GOTO</code> (docs/NEO-BASIC)</td>
+<td><em>442</em>; greška je uhvaćena, <code>ERR</code>,
+<code>ERL</code>, <code>ERR$</code> i <code>RESUME NEXT</code> rade</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Traka menija: <em>Nivo računara</em>, <em>Šta se pokreće na
+startu</em>, <em>Domar › Čišćenje</em>, <em>Grupe zadataka</em>, <em>Neo
+Zen</em>; <code>PREFS FIND nivo</code></td>
+<td>Svaka radi; Podešavanja imaju red za nivo</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) PROFILE zaštita stranica; 2) svakodnevni rad; 3)
+NIVO; 4) LEVEL SET; 5) LEVEL CHECK; 6) Minimalni profil u meniju za
+pokretanje; 7) Zen redovi na startu; 8) moto u O sistemu; 9) TASKS
+GROUPS; 10) STARTUP uređivač; 11) CLEAN; 12) uskršnja jaja; 13) Neo
+BASIC; 14) meniji i Podešavanja.</p>
+<h2
+id="4bx-fontovi-mapa-zvuka-wi-fi-i-režim-aviona-fotokopija-od-skenova-meke-ivice-prozora-17-decembar-2026-koraci-631-887-626-753-696">4bx.
+Fontovi, mapa zvuka, Wi-Fi i režim aviona, fotokopija od skenova, meke
+ivice prozora (17. decembar 2026, koraci 631, 887, 626, 753, 696)</h2>
+<p>Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 10 minuta.
+Za red 1 stavi TrueType font sa Windowsa (na primer
+<code>C:\Windows\Fonts\arial.ttf</code>) na FAT32 fleš.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>MOUNT</code>, pa <code>FONTOVI USB0:arial.ttf</code> (EN
+<code>FONTS</code>)</td>
+<td><em>Arial Regular, ..., N znakova, ... KB</em> i <em>Ima sva srpska
+slova, latinicu i ćirilicu.</em> (ili slova koja nedostaju)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>SOUND MAP</code></td>
+<td><em>Mapa zvuka (Podešavanja › Zvuk › Mapa):</em>, red po programu sa
+žicom do karte 1 i njenim imenom</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>SOUND MAP ritam 2</code>, <code>SOUND MAP SAVE pesma</code>,
+<code>SOUND MAP ritam 1</code>, <code>SOUND MAP LOAD pesma</code></td>
+<td>Ritam 8 prelazi na kartu 2 i vraća se sa sačuvanim projektom (treba
+dve karte, na primer na ploči i USB)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>WIFI</code></td>
+<td><em>Wi-Fi adapteri:</em> sa imenom kartice ako ploča ima Wi-Fi
+(<em>... nađen; drajver dolazi u koraku 625</em>), inače <em>Nema Wi-Fi
+adaptera</em>; <em>Režim aviona: isključen</em>; slika</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>WIFI AVION ON</code>, restart, <code>WIFI</code>, pa
+<code>WIFI AVION OFF</code></td>
+<td><em>Režim aviona: uključen</em> ostaje posle restarta</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Kopiraj JPEG sliku dokumenta (na primer slika lične karte sa
+telefona, lice i poleđina) na fleš, pa
+<code>COPY PRT: USB0:lice.jpg USB0:poledjina.jpg IDCARD</code></td>
+<td><em>COPY: lična karta, lice i poleđina na jednoj strani (A4, 1 kop.)
+upisano u RAM:copy.pcl (N bajtova PCL).</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>COPY PRT: USB0:lice.jpg TWOUP</code> i
+<code>COPY PRT: USB0:lice.jpg DARKER COPIES 2 TO RAM:c.pcl</code></td>
+<td><em>IDCARD i TWOUP traže dva skena</em>; drugi se upisuje sa
+<em>tamnije, ... 2 kop.</em></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Prikaz › Efekti › Puno, otvori dva prozora</td>
+<td>Zaobljeni prozori sada imaju meku svetlu ivicu unutra gore i levo i
+tamnu desno i dole; slika</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Meni na traci sa <em>Fontovi (FONTS)</em>, <em>Mreža › Wi-Fi
+(WIFI)</em>, <em>Gramofon › Mapa zvuka</em>; <code>PREFS</code></td>
+<td>Neo DOS pokreće svaku; Podešavanja imaju <em>Fontovi</em>, <em>Wi-Fi
+i režim aviona</em>, <em>Mapa zvuka</em></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) FONTOVI na Windows fontu; 2) SOUND MAP; 3) pomeri
+žicu, SAVE i LOAD; 4) WIFI; 5) režim aviona posle restarta; 6) kopija
+lične karte; 7) TWOUP i DARKER; 8) meke ivice prozora; 9) meniji i
+Podešavanja.</p>
+<h2 id="4bw-spas-tabele-particija-17-decembar-2026-korak-364">4bw. Spas
+tabele particija (17. decembar 2026, korak 364)</h2>
+<p>Pokreni Neo <strong>sa stika</strong> (ISO). <strong>Prvo zapiši
+BitLocker ključ za oporavak</strong> (Windows pokrenut preko Neo menija
+za start može da ga traži). Za sačuvanu tabelu treba FAT32 fleš. Traje
+oko 10 minuta. Na tvom računaru su dovoljni <code>PROVERI</code> i
+<code>SACUVAJ</code>; <code>POPRAVI</code> i <code>VRATI</code> pišu
+tabelu, pa ih probaj samo na rezervnom disku.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>PART</code>, pa <code>SPAS GPT PROVERI nvme</code> (EN
+<code>RESCUE GPT CHECK nvme</code>)</td>
+<td><em>GPT on NVME: ... sectors</em>, <em>First copy (start of the
+disk): good</em>, <em>Backup copy (end of the disk): good</em>, <em>Both
+copies are good and the same.</em>; slika</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>MOUNT</code>, pa
+<code>SPAS GPT SACUVAJ nvme USB0:gpt-nvme.neogpt</code></td>
+<td><em>The partition table of NVME (N partitions, disk ...) is saved in
+USB0:gpt-nvme.neogpt</em>; na Windows-u fajl ima oko 17 KB</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>SPAS GPT POPRAVI nvme</code> (bez potvrde)</td>
+<td>Dva reda <em>!! Ovo piše tabelu particija diska...</em> i ništa se
+ne piše</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Traka menija › Alati › <em>Spas tabele particija (SPAS)</em></td>
+<td>Neo DOS pokreće <code>RESCUE GPT CHECK nvme</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>(samo rezervni disk)
+<code>SPAS GPT VRATI &lt;disk&gt; USB0:gpt-&lt;disk&gt;.neogpt DA &lt;disk&gt;</code></td>
+<td><em>The partition table of ... is back as saved</em>; sa fajlom
+drugog diska: <em>... wrong disk</em></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) SPAS GPT PROVERI; 2) SACUVAJ na stik; 3) POPRAVI
+bez potvrde ne piše ništa; 4) stavka menija; 5) VRATI samo na rezervnom
+disku.</p>
+<h2
+id="4bv-štampanje-bez-drajvera-pcl-xl-ipp-stanje-štampača-skeniranje-17-decembar-2026-koraci-630-711-721-751-752">4bv.
+Štampanje bez drajvera: PCL XL, IPP, stanje štampača, skeniranje (17.
+decembar 2026, koraci 630, 711, 721, 751, 752)</h2>
+<p>Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 15 minuta.
+Slanje samom štampaču dolazi u sledećem delu, pa se poslovi pišu u
+fajlove; na Windows-u možeš da pošalješ fajl štampaču da proveriš.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>STAMPAJ TEST U RAM:t.pxl XL</code></td>
+<td><em>PRINT: 1 strana probne strane ... upisano u RAM:t.pxl (N bajtova
+PCL XL)</em></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>STAMPAJ TEST U RAM:t.pwg IPP</code></td>
+<td><em>... (N bajtova IPP i PWG rastera)</em>; to je format za HP
+LaserJet MFP M139-M142</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Priključi M139-M142 (ili drugi štampač) preko USB-a, pa
+<code>PRINTERS</code> i <code>USB</code></td>
+<td>Štampač sa svojim Device ID-jem; <code>USB</code> kaže <em>printer,
+IPP over USB (driverless)</em> za M139-M142; slika</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>WRITE RAM:s.txt CODE=41000</code>, pa
+<code>PRINTSTATUS RAM:s.txt</code></td>
+<td><em>Štampač (PJL): stao, treba ti pažnja</em> i <em>Nema papira:
+dodaj papir u ladicu.</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SKENIRAJ POSAO U RAM:j.xml BOJA PDF</code>, pa
+<code>TYPE RAM:j.xml</code></td>
+<td><em>posao za eSCL skener (300 dpi, u boji, PDF) upisan u
+RAM:j.xml</em>; XML koji Neo šalje skeneru</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Traka menija › Prikaz › <em>Štampači › Probna strana (PCL XL)</em>,
+<em>(IPP)</em>, <em>Stanje</em></td>
+<td>Neo DOS pokreće svaku</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>(po želji, na Windows-u) kopiraj <code>t.pxl</code> na stik i
+pošalji ga PCL 6 LaserJet-u
+(<code>copy /b t.pxl \\localhost\&lt;deljeni štampač&gt;</code>)</td>
+<td>Srpska probna strana sa č, ć, đ i ćirilicom; slika</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) PCL XL fajl; 2) IPP fajl; 3) USB štampač
+prepoznat; 4) PRINTSTATUS; 5) SKENIRAJ POSAO; 6) stavke menija; 7) po
+želji štampa sa Windows-a.</p>
+<h2
+id="4bu-podešeno-za-ovaj-pc-procesor-grafička-kartica-hdr-17-decembar-2026-koraci-629-633-634">4bu.
+Podešeno za ovaj PC: procesor, grafička kartica, HDR (17. decembar 2026,
+koraci 629, 633, 634)</h2>
+<p>Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 5
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>PROFILE</code> (ili Traka menija › Prikaz › <em>Profil
+procesora</em>)</td>
+<td><em>CPU family 0x17, model 0x31 ...: AMD Zen 2 (Ryzen 3000/4000,
+Threadripper 3000, EPYC Rome)</em> i <em>x86-64 level: v3; tuned: v3
+build; 4-core CCX ...</em>; slika</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>GFX CARD</code> (ili Prikaz › <em>Profil grafičke
+kartice</em>)</td>
+<td><em>Kartica: 8086:e20b Intel Arc B580</em>, <em>Porodica: Intel Xe2
+(Battlemage)</em>, najbolji mod, 10 bita, HDR, AV1, <em>Resizable BAR:
+koristi se kad je uključen u BIOS-u</em>; slika</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>GFX EDID</code>, pa <code>GFX</code></td>
+<td>Sa HDR monitorom red <em>HDR: PQ (HDR10) ..., up to N nits, BT.2020
+colours</em>; bez njega nema HDR reda</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>BOOTLOG HDR</code></td>
+<td><em>Self-test: HDR from the EDID ok (PQ true, HLG true, 603 nits,
+BT.2020 true)</em></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) PROFILE sa Zen 2 i v3; 2) GFX CARD sa Arc B580; 3)
+HDR red od monitora; 4) HDR samoprovera.</p>
+<h2
+id="4bt-kamera-biblioteka-znanja-polica-riznice-17-decembar-2026-koraci-738-741-748-879">4bt.
+Kamera, Biblioteka znanja, polica Riznice (17. decembar 2026, koraci
+738, 741, 748, 879)</h2>
+<p>Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 10
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Priključi USB veb kameru, pa <code>KAMERA</code> (EN
+<code>CAMERA</code>)</td>
+<td>Njen red <em>webcam (USB Video Class ...)</em>, <em>Slika stiže sa
+UVC drajverom</em>, <em>Kamera je isključena za sve programe.</em></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>KAMERA DOZVOLI snaps</code>, <code>KAMERA</code>,
+<code>KAMERA ZABRANI snaps</code></td>
+<td><em>Kameru smeju da koriste: snaps</em>, pa <em>snaps više ne sme da
+koristi kameru.</em>; spisak ostaje i posle restarta</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>ZNANJE BOOT:tools/neo-znanje.zim</code> (EN
+<code>KNOW</code>)</td>
+<td><em>ZIM 6.1, N unosa</em>, <em>Glavna strana: Neo: programi i
+priručnik</em></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>ZNANJE BOOT:tools/neo-znanje.zim FIND kalk</code>, pa
+<code>... READ Renewal</code></td>
+<td>Nađen <em>Kalkulator</em>; strana Renewal kao tekst</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>(po želji) Kiwix ZIM sa download.kiwix.org na stiku:
+<code>ZNANJE USB0:&lt;ime&gt;.zim</code> i <code>FIND</code></td>
+<td>Njegova veličina i nađeni naslovi; <code>READ</code> kaže
+<em>compressed with zstd (the decoder comes next)</em></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>RIZNICA</code> (EN <code>TREASURY</code>),
+<code>RIZNICA DODAJ office</code>, <code>RIZNICA</code>,
+<code>RIZNICA UKLONI office</code></td>
+<td>Polica sa <em>[Instalirano]</em> i <em>[Dodaj]</em>; Kancelarija
+prelazi između njih; Osnovno ne može da se ukloni</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Traka menija › Prikaz › <em>Kamera i dozvole</em>, <em>Biblioteka
+znanja</em>; <code>PREFS privatnost</code>,
+<code>PREFS uredjaji</code></td>
+<td>Svaka se pokreće; Podešavanja pokazuju <em>Kamera: ko sme da je
+koristi</em> i <em>Stanje štampača</em></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) veb kamera prepoznata; 2) KAMERA DOZVOLI i
+ZABRANI; 3) ZNANJE; 4) FIND i READ; 5) pravi Kiwix fajl; 6) polica
+Riznice; 7) meniji i Podešavanja.</p>
+<h2
+id="4bs-prijava-greške-iz-kosača-meniji-u-kolonama-zip-sa-sažimanjem-17-decembar-2026-koraci-772-813">4bs.
+Prijava greške iz Kosača, meniji u kolonama, ZIP sa sažimanjem (17.
+decembar 2026, koraci 772, 813)</h2>
+<p>Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 5
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>RUN crash</code></td>
+<td>Prozor Kosača sa pet dugmadi; <em>Prijavi</em> kuca
+<code>BUGREPORT Guru Meditation #... crash</code> i prijava je u
+RAM:bug-report.txt</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Otvori prvi meni trake menija (onaj dugački)</td>
+<td>Prikazan je u kolonama i svaka stavka može da se klikne, i poslednje
+(ranije su izlazile ispod ekrana)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>PACK RAM:t.zip BOOT:s/</code>,
+<code>ZIP LIST RAM:t.zip</code></td>
+<td>Fajl spakovan sa <em>deflate</em> (manji nego ranije); na Windows-u
+se ZIP otvara</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) dugme Prijavi; 2) dugački meniji u kolonama; 3)
+ZIP sa deflate.</p>
+<h2
 id="4br-obnova-šta-donosi-osvežavanje-diferencijalno-osvežavanje-povratak-17-decembar-2026-koraci-279-280-342">4br.
 Obnova: šta donosi osvežavanje, diferencijalno osvežavanje, povratak
 (17. decembar 2026, koraci 279, 280, 342)</h2>
