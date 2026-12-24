@@ -4416,6 +4416,18 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 22 of 24 December 2026: the keyboards from Windows, a smaller BOOT: (2 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1354 | The keyboards Windows had (first part) | `KEYMAP FROM WINDOWS` (SR `TASTATURA SA WINDOWSA`), also at the end of `WIZARD WINDOWS` | `PRETEND`, `USER <name>`, `FROM <volume>`; the layout numbers of the person's registry file (NTUSER.DAT, *Preload*) found as text, Serbian Latin and Cyrillic, English, Croatian, Slovenian and Macedonian mapped to the Neo layouts; Alt+Shift switches as in Windows |
+| 401 to 404 | Neo Zen: BOOT: packed | — (BOOT: on the stick is half the size) | Neo DOS and the desk lie in BOOT: as `bin/<name>.z` (a length, then raw deflate, neo-zip.library's inflate now also in Fortress); they show under their own names, are unpacked once on first use, and SYSCHECK checks the unpacked files; BOOT: 2540 → 1300 KiB, so the Zen limit of 2560 KiB has room for the rounds to come |
+
+- Where: `user/neodos/src/comeover.rs`, `guide.rs`, `main.rs`; `fortress/src/bootfs.rs`, `syscall.rs`, `program_tests.rs`, `fortress/Cargo.toml`; `scripts/make-bootfs.sh`, `scripts/test-boot-x86_64.sh`.
+- Not done: the bilingual first page of first start (*Srpski · Српски · English*); the switch keys Windows used (Alt+Shift or Ctrl+Shift, the registry's *Toggle*), Neo keeps Alt+Shift; reading the registry as a tree (here the numbers are looked for as text).
+- Tested in QEMU: KEYMAP FROM WINDOWS and PRETEND on a stick with a registry file holding Serbian Latin and Cyrillic; SYSCHECK whole with the packed files, DIR BOOT:bin/ shows the full sizes. Start in QEMU about 0.4 s slower (unpacking 2.3 MB without a real processor's speed; well inside the speed budget). Not tested: a real NTUSER.DAT.
+- About 125 h (1354 45, Zen packing 60, tests and docs 20; 0.8 person-months). Running total about 230.3 person-months, 4.30 % of 5 350.
+
 ## Round 21 of 24 December 2026: coming over from Windows (3 steps)
 
 | Step | What | End user | Power user |

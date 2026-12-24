@@ -105,6 +105,7 @@ PLAN Dokumenti, Slike, Muzika, Video i Radna površina idu u DH0:work/windows/ (
 PLAN Obeleživači iz Chrome-a i Edge-a idu u OBELEZIVACI, stari tekstovi postaju UTF-8. | Bookmarks from Chrome and Edge go into BOOKMARKS, old texts become UTF-8.
 DO [first=yes] COMEOVER WINDOWS PRETEND USER {user}
 DO [first=no] COMEOVER WINDOWS USER {user}
+DO [first=no] KEYMAP FROM WINDOWS USER {user}
 DO [first=no] INSTEAD
 ",
     ),

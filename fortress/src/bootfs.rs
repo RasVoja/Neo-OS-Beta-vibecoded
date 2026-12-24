@@ -41,12 +41,26 @@ pub struct File<'a> {
     name_len: usize,
     /// The last part of the path, as stored in the image.
     base: &'a [u8],
-    pub data: &'a [u8],
+    /// The bytes as stored: packed for `bin/<name>.z` (see `bytes`).
+    data: &'a [u8],
+    packed: bool,
 }
 
 impl<'a> File<'a> {
     pub fn name(&self) -> &str {
         core::str::from_utf8(&self.name[..self.name_len]).unwrap_or("?")
+    }
+
+    /// The file's contents. The large programs are kept packed in the
+    /// image as `bin/<name>.z` (Neo Zen, step 401: BOOT: stays small): a
+    /// 4-byte little-endian length, then raw deflate. They show under
+    /// their own names and are unpacked once, on first use, into memory
+    /// kept for as long as the system runs.
+    pub fn bytes(&self) -> &'a [u8] {
+        if !self.packed {
+            return self.data;
+        }
+        unpacked(self.name(), self.data).unwrap_or(&[])
     }
 
     /// The file's own name without its directory ("hello-rust").
@@ -57,6 +71,28 @@ impl<'a> File<'a> {
 }
 
 /// Reads an octal number field, as tar stores sizes.
+/// The programs unpacked so far: name and bytes.
+static UNPACKED: SpinLock<alloc::vec::Vec<(alloc::string::String, &'static [u8])>> =
+    SpinLock::new(alloc::vec::Vec::new());
+
+fn unpacked(name: &str, packed: &[u8]) -> Option<&'static [u8]> {
+    if let Some(&(_, d)) = UNPACKED.lock().iter().find(|(n, _)| n == name) {
+        return Some(d);
+    }
+    let len = u32::from_le_bytes(packed.get(..4)?.try_into().ok()?) as usize;
+    let mut out = alloc::vec![0u8; len];
+    match neo_zip::inflate::inflate(&packed[4..], &mut out) {
+        Ok(n) if n == len => {}
+        _ => {
+            crate::kprintln!("BOOT: {} is damaged (it does not unpack)", name);
+            return None;
+        }
+    }
+    let d: &'static [u8] = alloc::vec::Vec::leak(out);
+    UNPACKED.lock().push((alloc::string::String::from(name), d));
+    Some(d)
+}
+
 pub(crate) fn octal(field: &[u8]) -> Option<u64> {
     let mut v: u64 = 0;
     let mut seen = false;
@@ -117,7 +153,7 @@ impl<'a> BootFs<'a> {
     }
 
     pub fn find(&self, name: &str) -> Option<&'a [u8]> {
-        self.files().find(|f| f.name() == name).map(|f| f.data)
+        self.files().find(|f| f.name() == name).map(|f| f.bytes())
     }
 
     pub fn size(&self) -> usize {
@@ -172,8 +208,14 @@ impl<'a> Iterator for Entries<'a> {
             }
             let (skip, name_len) = if name.starts_with(b"./") { (2, n - 2) } else { (0, n) };
             name.copy_within(skip..n, 0);
-            let base = c_field(&h[0..100]);
-            return Some(Ok(File { name, name_len, base, data: &self.data[body..end] }));
+            let mut base = c_field(&h[0..100]);
+            let mut name_len = name_len;
+            let packed = name[..name_len].starts_with(b"bin/") && name[..name_len].ends_with(b".z");
+            if packed {
+                name_len -= 2;
+                base = &base[..base.len().saturating_sub(2)];
+            }
+            return Some(Ok(File { name, name_len, base, data: &self.data[body..end], packed }));
         }
     }
 }

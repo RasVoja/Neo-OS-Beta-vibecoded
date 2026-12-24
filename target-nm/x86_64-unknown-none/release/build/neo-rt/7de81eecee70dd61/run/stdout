@@ -1,0 +1,2 @@
+cargo:rustc-link-search=native=/home/user/neo-r11/user/neo-rt
+cargo:rerun-if-changed=user.ld
