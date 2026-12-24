@@ -1510,7 +1510,9 @@ impl Shell {
         let mut name = [0u8; 100];
         while let Ok(n) = neo_rt::list(dir, index, &mut name) {
             let shown = core::str::from_utf8(&name[..n.min(name.len())]).unwrap_or("?");
-            if let Ok(t) = neo_rt::file_time(dir, shown) {
+            // Neo's own notes in system/ are not what the person wrote last.
+            let own = shown.starts_with("system/");
+            if let Ok(t) = neo_rt::file_time(dir, shown).map(|t| if own { 0 } else { t }) {
                 if t > 0 && t >= best {
                     best = t;
                     best_at = Some(index);
