@@ -907,7 +907,7 @@ Vlasnik je 23. decembra 2026, posle provere u [ADDITIONS-MAPPING.sr.md](ADDITION
 | 1017 | **Chronos**: snimci, *Nazad na juče* otvara prošli dan samo za čitanje kao `CHRONOS:2026-11-27/` ([PLAN9.sr.md](PLAN9.sr.md)) | Plan 9 Venti i Fossil (Bell Labs, 2002) | u osnovnoj proceni | planirano |
 | 1018 | **Otvoreni prevodilac desnim klikom**: *Prevedi na…* u Ormaru, Peru (Quill), Putniku, Listaju i Pismu, van mreže (LibreTranslate ili Argos), nikad Google | LibreTranslate (2020), Argos Translate (2020) | 3 č-m (procena) | planirano |
 | 1019 | **Paket klasičnih igara** (Pasijans, FreeCell, Srca, Minolovac) i osnovna igra **Kristal** ([GAMES.sr.md](GAMES.sr.md)) | Windows klasici (1990 do 1992), Columns (Sega, 1990) | 2 č-m (procena) | planirano, prva igra koja izlazi |
-| 1020 | **Uskršnje jaje „milioneri”** za prekretnicu, nizak prioritet, posle ISO-a; tekst čeka vlasnika | Mućke (BBC, 1981) | 0,1 č-m | čeka vlasnikov tekst |
+| 1020 | **Uskršnje jaje „milioneri”** (odlučio vlasnik, 24. decembar 2026): Dijana u oblačiću kaže *„Dogodine u ovo vreme, bićemo milioneri!”* (EN *"This time next year, we'll be millionaires!"*) kad napredak pređe okrugao broj (5 %, 10 %…) i kad se u Neo DOS-u otkuca `MILIONERI` (EN `MILLIONAIRES`); zasluga *Mućke (Only Fools and Horses, BBC, 1981)* u O programu, kao kratak citat sa izvorom, bez muzike i likova iz serije; pod jednim prekidačem *Šale*, nikad na bateriji ni uz *smanjen pokret* ([EASTER-EGGS.sr.md](EASTER-EGGS.sr.md)) | Mućke (BBC, 1981) | 0,1 č-m | planirano, nizak prioritet, posle ISO-a |
 
 **1.1**
 

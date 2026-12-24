@@ -67,7 +67,7 @@ Two old references in ADDITIONS-REVIEW are out of date: "Theme Central 382 to 38
 | Amithlon and Umilator | ADVANCED.md | design note | NONE |
 | Bridge to a school server (Moodle, Nextcloud) | LEARNING.md | idea | NONE |
 | Brain in the Neo menu, 1.2 idea | BRAIN.md | 1.2 idea | NONE |
-| "Millionaires" easter egg | ROADMAP-1.0 (867 to 877 note) | waits for the owner's text | NONE |
+| "Millionaires" easter egg | ROADMAP-1.0 (867 to 877 note) | text decided 24 December 2026 | **1020** |
 
 Mapped but worth knowing: VideoCraft (HandBrake), Reader PDF tools, Weather and Collection are in **168 to 189**; Theme kit, Sound and motion, Srbija, Yugonostalgia, Neo Zen, Widgets and the Screen recorder have steps on their own pages, not in the ROADMAP-1.0 tables (by the rule on its line 42).
 

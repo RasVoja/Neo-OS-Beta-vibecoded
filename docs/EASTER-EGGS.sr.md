@@ -201,6 +201,10 @@ U izgledu **Osternostalgie** ([OSTERNOSTALGIE.sr.md](OSTERNOSTALGIE.sr.md)): `RO
 
 U izgledu **Jugonostalgija** ([YUGONOSTALGIA.sr.md](YUGONOSTALGIA.sr.md)): `GALAKSIJA` na deset sekundi pretvori ekran u Galaksiju; `GURAJ` pošalje mali auto preko stola, koji se ugasi, pa ga neko gurne i upali; `STAFETA` provede štafetu oko otvorenih prozora; `PLAVIVOZ` pošalje plavi voz dnom stola; `SAMOUPRAVA` pusti radnički savet sićušnih figura da glasa o tvojoj sledećoj komandi (uvek usvojeno); gašenje posle ponoći kaže *„Kraj programa. Laku noć.”* Bez zastava, petokrake, portreta i ratova 1990-ih. **Inspirisano:** Galaksija (Voja Antonić, 1983), Štafeta mladosti (1945 do 1987), Plavi voz (od 1959), TV kontrolne slike JRT. Deo koraka 585.
 
+## „Milioneri” za prekretnice (dodato 24. decembra 2026, korak 1020)
+
+Dijana u oblačiću kaže *„Dogodine u ovo vreme, bićemo milioneri!”* kad napredak pređe okrugao broj (5 %, 10 %…) i kad se u Neo DOS-u otkuca `MILIONERI`. Zasluga u O programu: *Mućke* (Only Fools and Horses, BBC, 1981), kratak citat sa izvorom; bez muzike, slika i likova iz serije. Vlasnik je izabrao tekst, Dijanu, oba okidača, zaslugu i jedan prekidač *Šale* (24. decembar 2026).
+
 ## Pravila za svaku šalu
 
 1. Nikad ne krije pravu poruku: greška prvo kaže šta se desilo i šta da se uradi.

@@ -67,7 +67,7 @@ Dve stare reference u ADDITIONS-REVIEW su zastarele: "Centrala tema 382 do 385" 
 | Amithlon i Umilator | ADVANCED | beleška o dizajnu | NEMA |
 | Most ka školskom serveru (Moodle, Nextcloud) | LEARNING | ideja | NEMA |
 | Mozak u Neo meniju, ideja za 1.2 | BRAIN | ideja 1.2 | NEMA |
-| Uskršnje jaje "milioneri" | ROADMAP-1.0 (napomena uz 867 do 877) | čeka vlasnikov tekst | NEMA |
+| Uskršnje jaje "milioneri" | ROADMAP-1.0 (napomena uz 867 do 877) | tekst odlučen 24. decembra 2026 | **1020** |
 
 Mapirano, ali vredi znati: VideoCraft (HandBrake), PDF alati u Listaj, Vreme i Kolekcija su u **168 do 189**; Theme kit, zvuk i pokret, Srbija, Jugonostalgija, Neo Zen, vidžeti i snimač ekrana imaju korake na svojim stranicama, ne u tabelama ROADMAP-1.0 (po pravilu iz njegovog reda 42).
 
