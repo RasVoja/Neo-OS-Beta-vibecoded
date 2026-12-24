@@ -12,8 +12,8 @@ This page proposes both parts. **Documentation only, nothing is coded.** Coding 
 | --- | --- | --- | --- |
 | **Arena 22: Day One** | A small, finished slice of Arena 22 coded right after the 2.5D Room (796, 798), as a **system test** of the 2.5D library, sound, input, game mode and speed, and as the first user of the awards | 1.0 | 1.5 pm |
 | **Neo awards** (SR *Odličja*) | One small library, one place to see everything (the **Trophy cabinet** on your profile page), rewards that personalise the OS, saved in the backup and moved with you | 1.0 to 1.3 | 8 pm |
-| **Hover as an action** | Pointing at something with the mouse does something useful: Dijana says an award's line, programs show a preview, games show what you aim at; never the only way | 1.0 | 1 pm |
-| **All together** | steps 1378 to 1388 | | **about 10.5 pm** (1.0: 6.5, 1.1: 2, 1.2: 1, 1.3: 1) |
+| **Hover as an action** | Pointing at something with the mouse does something useful: Dijana says an award's line, programs show a preview, games show what you aim at; never the only way; Dijana's links to actions | 1.0 | 1.25 pm |
+| **All together** | steps 1378 to 1388 | | **about 10.75 pm** (1.0: 6.75, 1.1: 2, 1.2: 1, 1.3: 1) |
 
 The bigger Arena 22 steps stay where they are: the demo (803, 1.2) and the full game (971, 1.3) **grow from Day One** instead of starting from nothing. Step 1157 (*Medals, offline*, 1.3) is folded into this plan: the medals become Neo awards, and 1157 now only connects every Neo game to the library (step 1385).
 
@@ -122,6 +122,25 @@ Yes, mouse hover can be a real action, with one rule: **hover only shows and tel
 
 Settings: Prefs › Mouse › *Hover help* Off / Short (default, about 0.5 s) / Long (about 1.5 s); *Dwell click* off by default.
 
+## 6c. Dijana and actions: more links of the same kind (part of step 1388)
+
+The owner (24 December 2026): *"Dijana reads the award's line on click or hover over the icon of an award (the icon has its text next to it or under it, but Dijana also says it). If you have a tasteful proposal for more such links between an action and the mascot that stays true to the principles, apply it."* So: **every award icon always has its name and short line printed next to it or under it**, and Dijana also says it. More links, all under the same rules:
+
+**Rules for Dijana:** she speaks **only when you ask** (a click, a hover, a drag onto her), **one short line**, in a bubble that fades in 4 seconds; she never interrupts work, never speaks aloud in Focus, a call, a recording or a full-screen game; she only tells, she never asks you to do anything and never does anything by herself. One setting: Prefs › Dijana › *Dijana speaks*: Never / On click / On click and hover (default *On click*; hover is offered with awards and the Room).
+
+| # | Action | What Dijana says (example) | Why it is useful |
+| --- | --- | --- | --- |
+| L1 | Click or hover on an award icon | its short line; on a grey award its hint | the owner's idea, the base of all others |
+| L2 | **Click on Dijana herself** | repeats the last line she said (award, notice) | nothing missed, *"say it again"* |
+| L3 | **Double-click on Dijana** | opens the Trophy cabinet | one way to the one place |
+| L4 | **Drag a file onto Dijana** | *"A photo, 3 MB, from summer 2019."* / *"A song, 4 minutes, Gramophone knows it."* | a friendly *What is this?*, read only |
+| L5 | Hover on the backup icon in the Bar | *"Last copy: yesterday at 21:40. All good."* | a calm check without opening a program |
+| L6 | Hover on the **?** of an error message (Grim Reaper / Guru) | the error in one plain sentence | less fear of errors |
+| L7 | Hover on a choice between rounds in Arena 22 | one tip: *"Armour helps when the drones are fast."* | the game teaches itself, no manual |
+| L8 | In the Room, hover on an object | she turns her head to it and says its name | the Room feels alive, quietly |
+
+Ideas we **do not** take, because they break the principles: Dijana popping up by herself with advice (the Clippy mistake, Microsoft Office 97), Dijana commenting on how long you worked, sounds on every hover.
+
 ## 7. Serbian angle
 
 - The library and the cabinet use the Serbian word **Odličja** in Serbian (Cyrillic and Latin) and **Awards** in English; Neo DOS knows both `TROPHY` and `ODLICJA`.
@@ -145,8 +164,8 @@ Every step has a GUI entry with graphical output, a Neo DOS command and a Neo BA
 | 1385 | **Every Neo game uses the library**: `neo-game.library` connects each game of 924 to 971 and later to `neo-trophy.library`; this is what step 1157 becomes; 10 to 25 awards per game, tiles in Arcade show counts | Arcade › game tile; `GAME MEDALS` | automatic / per-game files | RetroAchievements sets (community, 2012) | 1.3 | 0.5 pm |
 | 1386 | **Compare with friends, only if you choose**: show your cabinet to a friend over LAN or the internet through `neo-netgame.library` (1370, 1371), or as a picture or HTML page; never a public list; Kids' profile only with a parent's yes | cabinet › *Show a friend*; `TROPHY SHARE` | one button / export as HTML | Xbox Live friends compare (Microsoft, 2005); LAN parties (1990s) | 1.3 (with 1370) | 0.5 pm |
 | 1387 | **RetroAchievements in Arcade, optional**: for your own retro games in the emulators, through the free `rcheevos` library (licence *to be checked*, MIT expected), with **your own** RetroAchievements account; off by default, the only part that talks to an outside server, and only when you switch it on | Arcade › Prefs › *RetroAchievements*; `ARCADE RA ON` | off / hardcore mode | RetroAchievements (community, 2012); rcheevos (RetroAchievements, 2018, *to be checked*) | 1.2 | 1 pm |
-| 1388 | **Hover as an action**: a hover service in Neo Kit (`neo-ui.library`) for previews, help lines, names in the Room and in games, Dijana saying an award's line on click or hover, dwell click for ACCESS; hover only shows, never changes; the same reachable by click, key and touch | Prefs › Mouse › *Hover help*, *Dwell click*; `PREFS MOUSE HOVER SHORT`, `PREFS MOUSE DWELL ON`; BASIC `ON HOVER GOSUB` | half a second, it shows / delay, what shows, per program, CI check *Hover has a key* | Balloon Help (Apple, System 7, 1991); the object name line under the cursor in SCUMM games (LucasArts, Maniac Mansion, 1987); taskbar thumbnails (Windows 7, 2009); dwell click (GNOME Mousetweaks, about 2008, *to be checked*) | 1.0 | 1 pm |
-| | | | | | | **about 10.5 pm** |
+| 1388 | **Hover as an action**: a hover service in Neo Kit (`neo-ui.library`) for previews, help lines, names in the Room and in games, Dijana saying an award's line on click or hover and the links L1 to L8 of section 6c (click on Dijana repeats, double-click opens the cabinet, a file dropped on her is described), dwell click for ACCESS; hover only shows, never changes; the same reachable by click, key and touch | Prefs › Mouse › *Hover help*, *Dwell click*; `PREFS MOUSE HOVER SHORT`, `PREFS MOUSE DWELL ON`; BASIC `ON HOVER GOSUB` | half a second, it shows / delay, what shows, per program, CI check *Hover has a key* | Balloon Help (Apple, System 7, 1991); the object name line under the cursor in SCUMM games (LucasArts, Maniac Mansion, 1987); taskbar thumbnails (Windows 7, 2009); dwell click (GNOME Mousetweaks, about 2008, *to be checked*); Workbench drop on an AppIcon (AmigaOS 2.0, 1990); warning: Clippy (Microsoft Office 97, 1997) | 1.0 | 1.25 pm |
+| | | | | | | **about 10.75 pm** |
 
 ## 9. End-user and customization improvements (the standing rule)
 

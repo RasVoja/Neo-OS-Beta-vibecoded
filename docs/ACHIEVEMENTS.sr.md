@@ -12,8 +12,8 @@ Ova strana predlaže oba dela. **Samo dokumentacija, ništa nije kodirano.** Kod
 | --- | --- | --- | --- |
 | **Arena 22: Prvi dan** | Mali, završen deo Arene 22 kodiran odmah posle Sobe 2.5D (796, 798), kao **test sistema** za 2.5D biblioteku, zvuk, ulaz, režim igre i brzinu, i kao prvi korisnik odličja | 1.0 | 1,5 č-m |
 | **Neo odličja** (EN *Awards*) | Jedna mala biblioteka, jedno mesto za sve (**Vitrina** na stranici profila), nagrade koje personalizuju OS, čuvaju se u rezervnoj kopiji i sele se sa tobom | 1.0 do 1.3 | 8 č-m |
-| **Prelaz mišem kao radnja** | Kad pokažeš mišem na nešto, desi se nešto korisno: Dijana izgovori rečenicu odličja, programi pokažu pregled, igre pokažu na šta ciljaš; nikad jedini način | 1.0 | 1 č-m |
-| **Sve zajedno** | koraci 1378 do 1388 | | **oko 10,5 č-m** (1.0: 6,5, 1.1: 2, 1.2: 1, 1.3: 1) |
+| **Prelaz mišem kao radnja** | Kad pokažeš mišem na nešto, desi se nešto korisno: Dijana izgovori rečenicu odličja, programi pokažu pregled, igre pokažu na šta ciljaš; nikad jedini način; Dijanine veze sa radnjama | 1.0 | 1,25 č-m |
+| **Sve zajedno** | koraci 1378 do 1388 | | **oko 10,75 č-m** (1.0: 6,75, 1.1: 2, 1.2: 1, 1.3: 1) |
 
 Veći koraci Arene 22 ostaju gde su: demo (803, 1.2) i puna igra (971, 1.3) **rastu iz Prvog dana** umesto da kreću od nule. Korak 1157 (*Medalje, offline*, 1.3) ulazi u ovaj plan: medalje postaju Neo odličja, a 1157 sada samo povezuje svaku Neo igru sa bibliotekom (korak 1385).
 
@@ -122,6 +122,25 @@ Da, prelaz mišem može da bude prava radnja, uz jedno pravilo: **prelaz samo po
 
 Podešavanja: Podešavanja › Miš › *Pomoć na prelaz* Isključeno / Kratko (podrazumevano, oko 0,5 s) / Dugo (oko 1,5 s); *Klik zadržavanjem* isključen podrazumevano.
 
+## 6c. Dijana i radnje: još veza iste vrste (deo koraka 1388)
+
+Vlasnik (24. decembar 2026): *„Dijana čita rečenicu odličja na klik ili prelaz miša preko ikonice nekog dostignuća (ikona ima i tekst ili pored ispod sebe, ali je i Dijana saopštava). Ako imaš ukusan predlog za još takvih veza akcije i maskote a da ostaje verna principima, primeni.”* Dakle: **svaka ikona odličja uvek ima ime i kratku rečenicu ispisane pored ili ispod sebe**, a Dijana je i izgovori. Još veza, sve po istim pravilima:
+
+**Pravila za Dijanu:** govori **samo kad je pitaš** (klik, prelaz mišem, prevlačenje na nju), **jedna kratka rečenica**, u oblačiću koji nestane za 4 sekunde; nikad ne prekida rad, nikad ne govori naglas u Fokusu, pozivu, snimanju ni igri preko celog ekrana; samo kaže, nikad ne traži da nešto uradiš i nikad ništa ne radi sama. Jedno podešavanje: Podešavanja › Dijana › *Dijana govori*: Nikad / Na klik / Na klik i prelaz (podrazumevano *Na klik*; prelaz se nudi uz odličja i Sobu).
+
+| # | Radnja | Šta Dijana kaže (primer) | Zašto je korisno |
+| --- | --- | --- | --- |
+| L1 | Klik ili prelaz preko ikone odličja | njegovu kratku rečenicu; na sivom odličju nagoveštaj | ideja vlasnika, osnova svih ostalih |
+| L2 | **Klik na samu Dijanu** | ponovi poslednju rečenicu koju je rekla (odličje, obaveštenje) | ništa ne propuštaš, *„reci još jednom”* |
+| L3 | **Dupli klik na Dijanu** | otvori Vitrinu | jedan put do jednog mesta |
+| L4 | **Prevuci fajl na Dijanu** | *„Fotka, 3 MB, sa leta 2019.”* / *„Pesma, 4 minuta, Gramofon je zna.”* | prijateljsko *Šta je ovo?*, samo čita |
+| L5 | Prelaz preko ikone rezervne kopije na Traci | *„Poslednja kopija: juče u 21:40. Sve je u redu.”* | mirna provera bez otvaranja programa |
+| L6 | Prelaz preko **?** u poruci o grešci (Grim Reaper / Guru) | greška u jednoj jednostavnoj rečenici | manje straha od grešaka |
+| L7 | Prelaz preko izbora između rundi u Areni 22 | jedan savet: *„Oklop pomaže kad su dronovi brzi.”* | igra sama uči, bez uputstva |
+| L8 | U Sobi, prelaz preko predmeta | okrene glavu ka njemu i kaže njegovo ime | Soba deluje živo, tiho |
+
+Ideje koje **ne** uzimamo, jer krše principe: Dijana koja sama iskače sa savetima (greška Clippy-ja, Microsoft Office 97), Dijana koja komentariše koliko dugo radiš, zvuk na svaki prelaz.
+
 ## 7. Srpski ugao
 
 - Biblioteka i Vitrina na srpskom koriste reč **Odličja** (ćirilica i latinica), a na engleskom **Awards**; Neo DOS zna i `TROPHY` i `ODLICJA`.
@@ -145,8 +164,8 @@ Svaki korak ima ulaz u GUI-ju sa grafičkim izlazom, Neo DOS komandu i Neo BASIC
 | 1385 | **Svaka Neo igra koristi biblioteku**: `neo-game.library` povezuje svaku igru iz 924 do 971 i kasnije sa `neo-trophy.library`; ovo postaje korak 1157; 10 do 25 odličja po igri, pločice u Arkadi pokazuju broj | Arkada › pločica igre; `GAME MEDALS` | samo od sebe / fajlovi po igri | RetroAchievements skupovi (zajednica, 2012) | 1.3 | 0,5 č-m |
 | 1386 | **Poređenje sa prijateljima, samo ako izabereš**: pokaži Vitrinu prijatelju preko LAN-a ili interneta kroz `neo-netgame.library` (1370, 1371), ili kao sliku ili HTML stranicu; nikad javna lista; dečji profil samo uz „da” roditelja | Vitrina › *Pokaži prijatelju*; `TROPHY SHARE` | jedno dugme / izvoz kao HTML | Xbox Live poređenje sa prijateljima (Microsoft, 2005); LAN žurke (1990-e) | 1.3 (sa 1370) | 0,5 č-m |
 | 1387 | **RetroAchievements u Arkadi, po izboru**: za tvoje retro igre u emulatorima, kroz slobodnu biblioteku `rcheevos` (licenca *treba proveriti*, očekuje se MIT), sa **tvojim** RetroAchievements nalogom; isključeno podrazumevano, jedini deo koji priča sa spoljnim serverom, i to samo kad ga uključiš | Arkada › Podešavanja › *RetroAchievements*; `ARCADE RA ON` | isključeno / hardcore režim | RetroAchievements (zajednica, 2012); rcheevos (RetroAchievements, 2018, *treba proveriti*) | 1.2 | 1 č-m |
-| 1388 | **Prelaz mišem kao radnja**: servis za prelaz u Neo Kit-u (`neo-ui.library`) za preglede, rečenice pomoći, imena u Sobi i u igrama, Dijanu koja izgovori rečenicu odličja na klik ili prelaz, klik zadržavanjem za ACCESS; prelaz samo pokazuje, nikad ne menja; isto dostupno klikom, tasterom i dodirom | Podešavanja › Miš › *Pomoć na prelaz*, *Klik zadržavanjem*; `PREFS MOUSE HOVER SHORT`, `PREFS MOUSE DWELL ON`; BASIC `ON HOVER GOSUB` | pola sekunde, i pokaže / kašnjenje, šta se pokazuje, po programu, CI provera *Prelaz ima taster* | Balloon Help (Apple, System 7, 1991); linija sa imenom predmeta ispod kursora u SCUMM igrama (LucasArts, Maniac Mansion, 1987); sličice na traci zadataka (Windows 7, 2009); klik zadržavanjem (GNOME Mousetweaks, oko 2008, *treba proveriti*) | 1.0 | 1 č-m |
-| | | | | | | **oko 10,5 č-m** |
+| 1388 | **Prelaz mišem kao radnja**: servis za prelaz u Neo Kit-u (`neo-ui.library`) za preglede, rečenice pomoći, imena u Sobi i u igrama, Dijanu koja izgovori rečenicu odličja na klik ili prelaz i veze L1 do L8 iz odeljka 6c (klik na Dijanu ponavlja, dupli klik otvara Vitrinu, fajl prevučen na nju se opiše), klik zadržavanjem za ACCESS; prelaz samo pokazuje, nikad ne menja; isto dostupno klikom, tasterom i dodirom | Podešavanja › Miš › *Pomoć na prelaz*, *Klik zadržavanjem*; `PREFS MOUSE HOVER SHORT`, `PREFS MOUSE DWELL ON`; BASIC `ON HOVER GOSUB` | pola sekunde, i pokaže / kašnjenje, šta se pokazuje, po programu, CI provera *Prelaz ima taster* | Balloon Help (Apple, System 7, 1991); linija sa imenom predmeta ispod kursora u SCUMM igrama (LucasArts, Maniac Mansion, 1987); sličice na traci zadataka (Windows 7, 2009); klik zadržavanjem (GNOME Mousetweaks, oko 2008, *treba proveriti*); spuštanje na AppIcon u Workbench-u (AmigaOS 2.0, 1990); upozorenje: Clippy (Microsoft Office 97, 1997) | 1.0 | 1,25 č-m |
+| | | | | | | **oko 10,75 č-m** |
 
 ## 9. Poboljšanja za krajnjeg korisnika i za prilagođavanje (stalno pravilo)
 
