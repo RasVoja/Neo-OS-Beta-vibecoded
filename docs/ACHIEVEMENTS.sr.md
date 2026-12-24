@@ -4,7 +4,7 @@
 
 Vlasnik je tražio (24. decembar 2026): *„Posle 2.5D stola stavi jedan primer igre (inspirisan 22nd Century Gladiator-om) za kodiranje. Biće to lep test sistema. Takođe, za ovu igru, i uopšte za naše igre, pa i za korišćenje programa za rad, mogli bismo da napravimo neki sistem dostignuća. Ne sme da ometa, da se dobija prečesto ni prelako, ali da se vidi na jednom mestu (kao Steam trofeji i dostignuća na stranici profila). Treba da bude duhovit i da motiviše. Naša prva igra treba i to da testira.”* Minut kasnije: *„Takođe da se čuvaju, prenose i prikazuju u profilu korisnika. Neka vrsta personalizacije OS-a od strane korisnika, a OS nagrađuje korisnika.”* I još: *„Korišćenje raznih ikona i simbola i uz njih kratkih poruka (kao kod dostignuća u igrama na Steam-u) treba da bude osnovna ideja.”* I: *„Maskota bi mogla i da izgovori tekst (ili da ga ponovi) kad se klikne ili pređe mišem. Možemo li da koristimo prelaz mišem kao korisnu radnju u nekim programima i igrama?”*
 
-Vlasnik je usvojio ceo plan iste večeri; otvorena pitanja iz odeljka 10 su odgovorena kako je predloženo. **Samo dokumentacija, ništa nije kodirano.** Kodiranje počinje tek kad se završi tekuća runda kodiranja i vlasnik potvrdi. Svaki broj rada je **procena** (1 č-m = 160 sati).
+Vlasnik je usvojio ceo plan iste večeri; otvorena pitanja iz odeljka 10 su odgovorena kako je predloženo. **Koraci 1378 i 1379 su kodirani** (24. decembar 2026, prvi deo, odeljak 11); ostali koraci su samo dokumentacija. Svaki broj rada je **procena** (1 č-m = 160 sati).
 
 ## 1. Ukratko
 
@@ -188,6 +188,29 @@ Svaki korak ima ulaz u GUI-ju sa grafičkim izlazom, Neo DOS komandu i Neo BASIC
 | Q2 | Da li su biblioteka i Vitrina u 1.0, ili tek sa igrama u 1.3? | 1.0 za 1379 do 1382, da Prvi dan može da ih testira; programi u 1.1 |
 | Q3 | RetroAchievements (spoljni server, po izboru) ili ne? | Da, u 1.2, isključeno podrazumevano, sa korisnikovim nalogom |
 | Q4 | Srpsko ime: *Odličja*, *Trofeji* ili *Priznanja*? | *Odličja* na srpskom, *Awards* na engleskom |
+
+## 11. Šta je kodirano (24. decembar 2026, koraci 1378 i 1379)
+
+Vlasnik je pristao da se koraci 1378 i 1379 kodiraju 24. decembra 2026 (*„Slažem se”*). Ovo je prvi deo: igra se igra od početka do kraja, a svako odličje je svoja ikona, ime i kratka rečenica, čuva se na disku i seli na drugi računar.
+
+| Deo | Gde | Šta radi |
+| --- | --- | --- |
+| `neo-trophy.library` (alias `trophy.library`) | `user/neo-trophy` | Deset odličja Prvog dana sa sopstvenim ikonama nacrtanim od linija i krugova (okviri bronza, srebro, zlato, platina; sive dok nisu osvojene; znak pitanja za tajno), imena i kratke rečenice SR i EN; prekidač *Isključeno / Tiho / Puno*; pravilo kartice (najviše jedna na sat u Tiho, nijedna u Fokusu ili *Ne uznemiravaj*, odličje tada čeka označeno kao novo); knjiga odličja kao običan tekstualni fajl (`NEO-TROPHIES 1`, jedan red po odličju: id, vreme, *here* ili *brought*); izvoz i uvoz koji čuvaju ono što već postoji; sopstvena odličja, jedan red svako (`award <id> <stepen> [ikona] \| ime sr \| ime en \| rečenica sr \| rečenica en [\| savet sr \| savet en]`); Šampion Prvog dana stiže sam kad su tu sva zlatna i srebrna koja mogu da se osvoje. 7 testova |
+| Pravila i crtanje igre | `user/neo-arena22` | Beograd na vodi 2126: Sava, pristan sa čamcima, staklo šetališta, lampe, kiosci, kontejneri i barijere (24 predmeta, svaki sa tri izgleda i krhotinama, opet celi svakog dana); tri robota (Vrabac brz, Lala srednji, Puž spor i jak), običan i težak nivo, tri runde dronova (narandžasti pucaju), nadogradnja između rundi sa Dijaninim savetom za izbor ispred (veza L7), saveti (H), pauza, kartica sa pričom, odličja dana sa ikonama; demo igra sam posle 6 sekundi na naslovu; izometrijsko crtanje sa redom po dubini za do 117 objekata. 7 testova |
+| Program | `C:arena22` | Prozor 640 x 400; strelice ili W A S D, Space, Ctrl+Space ili X, H, Esc ili P, J za jezik, L za nivo, 1 do 3; **ništa na Z ili Y**; klik bira na naslovu i kod nadogradnji; 50 otkucaja igre u sekundi; sam se zatvara posle dva minuta bez dodira na naslovu ili odličjima |
+| Neo DOS | `TROPHY`, SR `ODLICJA`; `ARENA22` | `TROPHY [LIST]`, `TROPHY SAY <id>`, `TROPHY MODE OFF\|QUIET\|FULL` (SR `ISKLJUCENO\|TIHO\|PUNO`), `TROPHY UNLOCK <id>` (samo sopstvena; ugrađeno se zaslužuje u igri), `TROPHY EXPORT [TO] <fajl>`, `TROPHY IMPORT <fajl>`, `TROPHY CHECK <fajl>`, `TROPHY OPTIONS`; `ARENA22` (igra, režim igre uz GAMEMODE AUTO, odličja dana na kraju), `ARENA22 BENCH` (300 slika dema u prozoru: slika u sekundi, prva slika, najviše objekata), `ARENA22 SIM [s]` (demo bez ekrana), `ARENA22 AWARDS`; PREFS navodi *Odličja* pod Profil korisnika |
+| Neo BASIC | `TROPHY`, `ODLICJA`, `ARENA22` | `TROPHY UNLOCK "moja.prva"`, `TROPHY LIST`, `ARENA22 BENCH`: reči idu u Neo DOS kako su otkucane |
+| Radni sto | kartica, Podešavanja, meni | Kartica odličja ispod obaveštenja (ikona u okviru, stepen, ime, rečenica, 4 sekunde); klik na nju i Dijana izgovori rečenicu, ponovo sa svakim klikom (veza L1); Podešavanja › Korisnik i profili: *Odličja Isključeno / Tiho / Puno* i *Moja odličja*; Programi › **Igre i odličja**: Arena 22: Prvi dan, Moja odličja (TROPHY) i proba brzine kao stručna stavka; Više opcija… vodi u prozor Podešavanja kao za svaki meni (Opšti GUI princip) |
+| Testovi | CI | 14 testova biblioteka i jedan test Neo BASIC-a; četiri boota u QEMU-u: spisak, prekidač, SIM, BENCH u prozoru (oko 300 slika u sekundi u QEMU-u), ugrađeno odličje koje ne može da se otkuca, sopstveno odličje koje je upisao Neo BASIC, osvojeno jednom a ne dvaput, sačuvano na disku i izvezeno, srpski, Dijana i meni; i igra otvorena, pokrenuta, pauzirana i napuštena tastaturom |
+
+**Još nije, rečeno otvoreno:**
+
+- Biblioteka 2.5D (796) i Soba (798) još nisu kodirane, pa Prvi dan nosi svoje malo izometrijsko crtanje, napisano tako da pređe u `neo-25dgui.library` kad stigne 796. Crta celu sliku svakog otkucaja preko procesora; prljavi pravougaonici i putevi OpenGL i Vulkan (1255 do 1257) dolaze kasnije.
+- Još nema zvuka igre (Sonic Weapon nije povezan sa programima) ni drajvera za džojped, pa *Na daljinski* još ne može da se osvoji; Šampion Prvog dana ga ne čeka.
+- Prozor programa dobija klikove i tastere, ali ne i pomeranje miša, pa Dijanin savet između rundi prati izbor napravljen tasterima ili klikom; pravi prelaz mišem je korak 1388.
+- Sopstvena odličja se za sada pokazuju kao obično obaveštenje; njihova ikona na kartici, Vitrina (1380), nagrade (1381) i provera rezervne kopije (1382) dolaze sa svojim koracima. Izvoz i uvoz, i oznaka *ovde / doneto*, već postoje.
+- `TROPHIES:` još nije assign; fajlovi su u `DH0:trophies/`.
+- Dan napušten sa Esc se ne čuva za sledeći start.
 
 ## Inspirisano
 

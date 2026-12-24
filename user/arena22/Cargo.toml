@@ -1,0 +1,16 @@
+[package]
+name = "arena22"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Arena 22: Day One (step 1378), the first Neo game in its own window: Belgrade Waterfront in 2126, a destructible arena, the system test of the 2.5D drawing, and the first user of Neo awards"
+
+[dependencies]
+neo-rt = { path = "../neo-rt" }
+neo-gfx = { path = "../neo-gfx" }
+neo-arena22 = { path = "../neo-arena22" }
+
+[[bin]]
+name = "arena22"
+test = false
+bench = false

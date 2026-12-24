@@ -841,6 +841,29 @@ impl<'p> Basic<'p> {
             let (want, p) = self.for_var(p, end)?;
             return self.next_for(host, want, p);
         }
+        // Steps 1378 and 1379: `TROPHY UNLOCK "id"`, `TROPHY LIST`,
+        // `ARENA22`, `ARENA22 BENCH`: the words go to Neo DOS as typed.
+        for word in ["TROPHY", "ODLICJA", "ARENA22"] {
+            if let Some(q) = self.kw(p, end, word) {
+                let q = self.ws(q, end);
+                let mut stop = q;
+                let mut quote = false;
+                while stop < end && (quote || self.src[stop] != b':') {
+                    quote ^= self.src[stop] == b'"';
+                    stop += 1;
+                }
+                let mut line = [0u8; 120];
+                let mut n = 0;
+                for &b in word.as_bytes().iter().chain(b" ").chain(self.src[q..stop].iter()) {
+                    if b != b'"' && n < line.len() {
+                        line[n] = b;
+                        n += 1;
+                    }
+                }
+                host.dos(core::str::from_utf8(&line[..n]).unwrap_or(word).trim_end());
+                return Ok(Flow::Next(stop));
+            }
+        }
         if let Some(p) = self.kw(p, end, "DOS") {
             let (v, p) = self.expr(host, p, end)?;
             let Val::Str(t) = v else { return Err("type mismatch") };
@@ -3574,7 +3597,7 @@ const SHORT: [(&str, usize); 7] =
 
 /// Step 258 (B10): the other words Neo BASIC knows, shown in capitals by
 /// `show_keywords`.
-const WORDS: [&str; 68] = [
+const WORDS: [&str; 71] = [
     "NEWOBJECT",
     "SETATTR",
     "GETATTR",
@@ -3639,6 +3662,9 @@ const WORDS: [&str; 68] = [
     "ENDIF",
     "DOS",
     "LUX",
+    "TROPHY",
+    "ODLICJA",
+    "ARENA22",
     "CHANNELS",
     "BGET",
     "BPUT",
@@ -4714,6 +4740,15 @@ mod tests {
         let mut b = Basic::new(p)?;
         b.run(disk)?;
         Ok(disk.1.clone())
+    }
+
+    #[test]
+    fn trophy_and_arena22_go_to_neo_dos() {
+        // Steps 1378 and 1379: the words as typed, the quotes left out.
+        let mut d = Disk(Default::default(), String::new());
+        let p = "TROPHY UNLOCK \"moja.prva\": arena22 bench\nODLICJA LIST";
+        Basic::new(p).unwrap().run(&mut Asked(&mut d, std::vec::Vec::new())).unwrap();
+        assert_eq!(d.1, "[dos TROPHY UNLOCK moja.prva][dos ARENA22 bench][dos ODLICJA LIST]");
     }
 
     #[test]

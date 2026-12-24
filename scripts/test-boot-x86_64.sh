@@ -3458,6 +3458,58 @@ input=""
 [ "$status" -eq 33 ] || fail "round 25 (UI KEY, Neo BASIC GETATTR): exit status $status, expected 33"
 expect "^Focus: #1 slider value=1"
 
+# Steps 1378 and 1379: Neo awards (TROPHY) and Arena 22: Day One. The
+# list before anything is earned, the switch, the game without a screen
+# (SIM) and its speed test in a window (BENCH), a built-in award cannot be
+# typed.
+fresh_disk
+input='trophy\rtrophy mode tiho\rarena22 sim 30\rarena22 bench\rtrophy unlock a22.usce\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "awards and Arena 22: exit status $status, expected 33"
+expect "^Neo awards (TROPHY MODE): 0 bronze, 0 silver, 0 gold, 0 platinum  (switch: Quiet)"
+expect "^  \[ . \] Welcome to Ušće (Bronze)  Finish round 1."
+expect "^  \[ ? \] A secret, keep exploring."
+expect "^Awards: quiet, a card at most once an hour, no sound."
+expect "^Arena 22 SIM: 30 s of game without a screen in [0-9]* ms. drones down [1-9][0-9]*, objects broken [0-9]*"
+expect "^Arena 22 BENCH: 300 frames in [0-9]* ms ([0-9]* frames a second), first frame [0-9]* ms, most objects [0-9]*."
+expect "^This award is earned in its game, not typed."
+# Your own award, written by Neo BASIC, earned once and not twice, kept on
+# the disk, and the move (EXPORT); then in Serbian, Dijana and the menu.
+fresh_disk
+input='basic OPEN_NEW #1,"DH0:trophies/own.txt":PRINT #1,"award moja.prva gold robot|Prva|First|Bravo!|Well done!":CLOSE #1\rtrophy check dh0:trophies/own.txt\rbasic TROPHY UNLOCK "moja.prva"\rtrophy unlock moja.prva\rtrophy export to dh0:odlicja.txt\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "own awards: exit status $status, expected 33"
+expect "^Good: 1, bad: 0"
+expect "^Award: First (Gold): Well done!"
+expect "^You already have it: nothing is earned twice."
+expect "^Awards 1 written to dh0:odlicja.txt"
+input='setenv lang sr\rtrophy list\rtype dh0:odlicja.txt\rtrophy say a22.bre\rtrophy mode full\rmenu\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "awards kept: exit status $status, expected 33"
+expect "^  \[Z\] Prva ([0-9.]*, moja.prva)  Bravo!"
+expect "^NEO-TROPHIES 1"
+expect "^moja.prva [0-9]* here"
+expect "^Dijana: Bre! Prvi dan je iza tebe."
+expect "^Odličja: puno, kartica za svako odličje, sa zvukom."
+expect "^  22. Programi › Igre i odličja"
+
+# The game itself in its window, played with the keyboard: Enter starts
+# round 1, Space fires, Esc pauses, Esc again leaves the day; Neo DOS
+# carries on.
+extra="-monitor unix:$sock,server,nowait"
+input=''
+python3 scripts/sendkeys.py "$sock" 5 "arena22\r{sleep 3}{sendkey ret}{sleep 2}{sendkey spc}{sendkey spc}{sleep 1}{sendkey esc}{sleep 1}{sendkey esc}{sleep 2}ver arena22\rendcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "Arena 22 in its window: exit status $status, expected 33"
+expect "^Arena 22: Day One. Arrows or W A S D, Space fires"
+expect "arena22 0.1 (24.12.2026)"
+
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as
 # pages), as a tester would read them on a real PC's screen.

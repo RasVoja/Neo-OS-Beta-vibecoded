@@ -1,0 +1,12 @@
+[package]
+name = "neo-arena22"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Arena 22: Day One, the game's rules and its isometric drawing (step 1378): a robot, three rounds of drones at Belgrade Waterfront in 2126, a destructible arena, and the system test of the 2.5D drawing path"
+
+[lib]
+bench = false
+
+[dependencies]
+neo-trophy = { path = "../neo-trophy" }

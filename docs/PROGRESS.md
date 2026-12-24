@@ -4740,3 +4740,16 @@ The owner: *"The options are good, but hard to find and without clear grouping"*
 - Desk message 50 `MENU_PREFS`; settings in `ENVARC:` (menuflat, menuexpert, menunames, menukeys, menuhover, menufavs, menuhide). Choices in the Prefs window are typed into Neo DOS behind it, so the window stays in front.
 - The boot test's clicks on Help › Rečnik, View › Choose a look, Neo › Neo SysInfo and View › Screen picture follow the new places. Checked in QEMU (800x600): the Disks and Look submenus, the Prefs icons, the Menus tile, Expert items and Flat list.
 - REAL-PC-TEST 4cu (14 rows). Not yet: the favourites' counts over a restart, the menus' own language, keyboard navigation in submenus.
+
+## Arena 22: Day One and Neo awards (24 December 2026, steps 1378 and 1379)
+
+The owner agreed to code the first game and the awards' core (*"Slažem se"*). Details and what is not yet: [ACHIEVEMENTS.md](ACHIEVEMENTS.md), section 11.
+
+| Step | What | Neo DOS | GUI |
+| --- | --- | --- | --- |
+| 1378 | Arena 22: Day One at Belgrade Waterfront in 2126: three robots, three rounds of drones, upgrades with Dijana's tip, hints, pause, a destructible arena (24 objects, three looks each, debris), the story card, the day's awards; demo after 6 s; the speed test | `ARENA22`, `ARENA22 BENCH`, `ARENA22 SIM [s]`, `ARENA22 AWARDS` | Programs › Games and awards › Arena 22: Day One (window `C:arena22`) |
+| 1379 | `neo-trophy.library`: ten Day One awards, each an icon drawn in its tier's frame, a name and a short line SR and EN; the switch *Off / Quiet / Full*; at most one card an hour in Quiet, none in Focus or *Do not disturb*; the ledger `DH0:trophies/earned.txt`; export and import (*brought* mark); own awards in `DH0:trophies/own.txt` | `TROPHY` / `ODLICJA` `LIST`, `SAY`, `MODE`, `UNLOCK`, `EXPORT`, `IMPORT`, `CHECK`, `OPTIONS` | the award's card (a click and Dijana says the line); Prefs › User and profiles › Awards and My awards; Programs › Games and awards › My awards |
+
+- New crates `neo-trophy` and `neo-arena22` (library-shaped, 14 tests), the program `arena22` in `C:`; desk message 51 `TROPHY`; Neo BASIC passes `TROPHY`, `ODLICJA` and `ARENA22` to Neo DOS; the menu group 22 *Games and awards*; GAMEMODE AUTO knows `arena22`.
+- Boot test: four boots (list and switch, SIM and BENCH, own awards from Neo BASIC kept and exported, the game opened, started, paused and left with the keyboard). Checked in QEMU with screen pictures: the title with the three robots and round 1 at the waterfront. BENCH in QEMU: 300 frames in about one second.
+- REAL-PC-TEST 4cv (12 rows). Not yet: the 2.5D library (796) underneath, game sound, the game pad, hover (1388), the cabinet (1380).

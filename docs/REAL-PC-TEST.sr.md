@@ -605,6 +605,27 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cv. Arena 22: Prvi dan i Neo odličja (24. decembar 2026, koraci 1378 i 1379)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 20 minuta (jedan ceo dan igre). Na WRX80 sa Arc B580 na 1920 x 1080.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Neo DOS-u `ODLICJA` (ili `TROPHY`) | deset odličja Prvog dana, sva sa tačkom i savetom, jedno kao znak pitanja (tajno); brojevi 0 bronza, 0 srebro, 0 zlato, 0 platina; prekidač Tiho |
+| 2 | Traka menija › **Programi** › **Igre i odličja** › *Arena 22: Prvi dan* | prozor *Arena 22*: naslov, Beograd na vodi 2126, tri robota (Vrabac, Lala, Puž); fotografija |
+| 3 | Sačekaj 6 sekundi bez tastera | demo igra sam (*DEMO* gore); bilo koji taster vraća naslov |
+| 4 | Izaberi **3** (Puž), Enter | runda 1: šetalište pored Save, čamci, staklo, lampe, kiosci, kontejneri; robot i četiri drona; fotografija |
+| 5 | Strelice (ili W A S D) i **Space**; pogodi kontejner nekoliko puta | robot se kreće i puca; kontejner dobije pukotine, pa padne u ruševinu sa krhotinama; staklo pada od jednog pogotka |
+| 6 | Pritisni **H** jednom | Dijanin savet dole (ovaj dan neće dati *Dijana je ponosna*) |
+| 7 | Pritisni **Esc**, pa **Enter** | Pauza, pa igra ide dalje |
+| 8 | Završi rundu 1, izaberi **2**, pa u rundi 2 probaj **Ctrl+Space** (ili X) | nadogradnje: Oklop, Drugo oružje, Brzina; Dijanin savet se menja sa strelicama; drugo oružje je talas koji ruši sve oko robota |
+| 9 | Završi dan (runda 3) | kartica sa pričom, pa *Odličja Prvog dana* sa ikonom, imenom i rečenicom svakog; Esc zatvara prozor |
+| 10 | Nazad u Neo DOS-u, pa klikni na **karticu** gore desno | redovi *Odličje: …* za ono što si osvojio; jedna kartica sa ikonom (Tiho: samo jedna u ovom satu); na klik Dijana izgovori rečenicu odličja; fotografija |
+| 11 | `ARENA22 BENCH` | oko 300 slika, slika u sekundi i vreme prve slike; upiši brojeve ovde |
+| 12 | `ODLICJA EXPORT TO USB0:odlicja.txt` (stik u računaru), pa Podešavanja › **Korisnik i profili** › Odličja **Isključeno** i nazad **Tiho** | fajl na stiku (otvori ga na Windows-u: običan tekst); prekidač se menja; `ODLICJA` posle restarta Nea i dalje nabraja odličja |
+
+Isto kao spisak: 1) ODLICJA pre; 2) igra iz menija Programi; 3) demo; 4) runda 1 sa Pužem; 5) kretanje, pucanje, kontejner pada; 6) savet; 7) pauza; 8) nadogradnja i drugo oružje; 9) kraj dana i odličja; 10) kartica i Dijana; 11) brojevi BENCH-a; 12) izvoz, prekidač u Podešavanjima, posle restarta.
+
 ## 4cu. Meniji po grupama, Više opcija i Podešavanja sa ikonicama (24. decembar 2026, koraci 1375 do 1377)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta.

@@ -15,7 +15,7 @@ root=$(pwd)
 stage="$root/target/$kind-$arch"
 rm -rf "$stage"
 mkdir -p "$stage/bin"
-for prog in hello-rust crash runner neodos display hello-window terminal; do
+for prog in hello-rust crash runner neodos display hello-window terminal arena22; do
     cp "$root/target/user/$triple/release/$prog" "$stage/bin/"
 done
 if [ "$arch" = x86_64 ]; then
@@ -48,7 +48,7 @@ fi
 if [ "$kind" = boot ]; then
     {
         echo "# name|version|programs|code bytes (scripts/make-bootfs.sh, step 861)"
-        for lib in neo-rt neo-gfx neo-keys neo-ring neo-guide neo-dos neo-hw neo-look neo-locale neo-lux neo-basic neo-wave neo-disc neo-zip neo-jpeg neo-print neo-zim neo-font neo-ui; do
+        for lib in neo-rt neo-gfx neo-keys neo-ring neo-guide neo-dos neo-hw neo-look neo-locale neo-lux neo-basic neo-wave neo-disc neo-zip neo-jpeg neo-print neo-zim neo-font neo-ui neo-trophy neo-arena22; do
             ver=$(sed -n 's/^version = "\(.*\)"/\1/p' "user/$lib/Cargo.toml" | head -n 1)
             users=""
             for prog in $(ls "$stage/bin"); do

@@ -39,7 +39,7 @@ const KEYS: [(&str, &str, &str, u64, bool, u64); 7] = [
 ];
 
 /// The groups, in the desk's order (`MGROUPS`), with their menu.
-const GROUPS: [(&str, &str, &str); 21] = [
+const GROUPS: [(&str, &str, &str); 22] = [
     ("Neo", "Računar", "Computer"),
     ("Neo", "Diskovi", "Disks"),
     ("Neo", "Mreža", "Network"),
@@ -61,6 +61,8 @@ const GROUPS: [(&str, &str, &str); 21] = [
     ("Pomoć|Help", "Učenje", "Learning"),
     ("Pomoć|Help", "Kad nešto ne radi", "When something goes wrong"),
     ("Pomoć|Help", "O…", "About…"),
+    // Step 1378 and 1379, in Programs.
+    ("Programi|Programs", "Igre i odličja", "Games and awards"),
 ];
 
 fn text_of(env: &str) -> &'static str {

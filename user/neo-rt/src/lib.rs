@@ -1047,6 +1047,10 @@ pub const DESK_MORE: u64 = 49;
 /// on hover, 6 favourites on top (a1 0 to 5), 7 the hidden groups (a1 a
 /// mask, bit k = group k).
 pub const MENU_PREFS: u64 = 50;
+/// Neo awards (step 1379): a0 0 the switch (a1 0 off, 1 quiet, 2 full);
+/// 1 the card of built-in award a1 (`neo_trophy::DAY_ONE[a1]`); 2 Dijana
+/// says that award's line.
+pub const TROPHY: u64 = 51;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.
