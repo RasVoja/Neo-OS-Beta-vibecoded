@@ -6,7 +6,7 @@
 
 Vlasnik je usvojio ovaj moto 16. decembra 2026. U četiri reči kaže šta je ceo sistem: izgled, navike i zabava klasika, na osnovi koja koristi najnoviji hardver kad ga ima. Stoji uz lajtmotiv (*Lako za oko, lako za ruku, lako za rad, i prava zabava*) i podcelinu Retrofutura (*Napred u prošlost*, [RETROFUTURE.sr.md](RETROFUTURE.sr.md)); ne menja ih.
 
-Moto je usvojen, a vlasnik je 17. decembra 2026. rekao **„Da“** koracima iz odeljka 6 (**832 do 840**): upisani su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Samo docs, još ništa nije kodirano. Sve ovde je **[lite]**, za obične x86_64 i ARM računare. Konceptni računar (Neo 500, 2000, 4000) je odvojen i nije potreban (*konceptni hardver*, [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)).
+Moto je usvojen, a vlasnik je 17. decembra 2026. rekao **„Da“** koracima iz odeljka 6 (**832 do 840**): upisani su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Samo docs, još ništa nije kodirano. Sve ovde je **[1.0]**, za obične x86_64 i ARM računare. Konceptni računar (Neo 500, 2000, 4000) je odvojen i nije potreban (*konceptni hardver*, [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)).
 
 ## 1. Četiri pravila koja se ne savijaju
 

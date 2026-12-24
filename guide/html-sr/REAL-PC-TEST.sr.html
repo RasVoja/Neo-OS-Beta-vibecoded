@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Proba Neo Boing Platinum OS Lite na pravom računaru</title>
+  <title>Proba Neo Boing Platinum OS na pravom računaru</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -26,8 +26,8 @@
 </head>
 <body>
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
-<h1 id="proba-neo-boing-platinum-os-lite-na-pravom-računaru">Proba Neo
-Boing Platinum OS Lite na pravom računaru</h1>
+<h1 id="proba-neo-boing-platinum-os-na-pravom-računaru">Proba Neo Boing
+Platinum OS na pravom računaru</h1>
 <p><a href="../html-en/REAL-PC-TEST.html">English</a> · <strong>Srpski</strong> · 28.
 novembar 2026.</p>
 <p>ISO se pali u QEMU-u posle svake izmene. Ono što QEMU ne može da
@@ -45,9 +45,9 @@ tvoje diskove.</p>
 <h2 id="šta-da-očekuješ-na-svom-računaru">Šta da očekuješ na svom
 računaru</h2>
 <p>Slika je za sada samo za x86_64; ARM slika za Raspberry Pi 5 dolazi
-kasnije. Najviše želimo izveštaje sa mašina koje su merilo za Lite: bilo
-koji PC sa <strong>AMD Zen 2</strong> (Ryzen 3000 i Zen 2 APU kao Ryzen
-5 4600G ili 4500U) i bilo koji PC sa <strong>Intel Core 10.
+kasnije. Najviše želimo izveštaje sa mašina koje su merilo za NBPOS:
+bilo koji PC sa <strong>AMD Zen 2</strong> (Ryzen 3000 i Zen 2 APU kao
+Ryzen 5 4600G ili 4500U) i bilo koji PC sa <strong>Intel Core 10.
 generacije</strong> (kao i5-10400). Stariji i noviji računari su takođe
 dobrodošli.</p>
 <table>
@@ -55,7 +55,7 @@ dobrodošli.</p>
 <tr class="header">
 <th></th>
 <th>Današnja slika (ova proba)</th>
-<th>Planirani Lite 1.0 (procena)</th>
+<th>Planirani 1.0 (procena)</th>
 </tr>
 </thead>
 <tbody>
@@ -184,7 +184,7 @@ GB, Neo DOS u Neo meniju, Pomoć pokreće komande</td>
 </tbody>
 </table>
 <h2 id="1-upiši-sliku">1. Upiši sliku</h2>
-<p>Preuzmi <code>neo-boing-platinum-os-lite-x86_64.iso</code> (ili ga
+<p>Preuzmi <code>neo-boing-platinum-os-x86_64.iso</code> (ili ga
 napravi: <code>./scripts/make-usb-image.sh</code>) i upiši ga na ključ
 programom balenaEtcher, Raspberry Pi Imager, Rufus u <strong>DD
 režimu</strong>, ili sa <code>dd if=… of=/dev/sdX bs=4M</code> na
@@ -199,12 +199,12 @@ probu, i uključi ga posle.</li>
 <li>Izaberi ključ u jednokratnom meniju za pokretanje (često F8, F11,
 F12 ili Esc dok se računar pali).</li>
 <li>GRUB pokazuje tri stavke <strong>jednu sekundu</strong> (pritisni ↓
-da zaustaviš odbrojavanje). Prva, <strong>Neo Boing Platinum OS
-Lite</strong>, pokreće radnu površinu. Druga, <strong>text
-only</strong>, ne pokreće radnu površinu nego ostavlja dnevnik podizanja
-na ekranu (beli znaci na crnom), pa je to ono što treba slikati kad prva
-stavka daje crn ekran; od koraka 445 iznad njega su ime, kratak red i
-boje izgleda. Treća pokreće samoproveru.</li>
+da zaustaviš odbrojavanje). Prva, <strong>Neo Boing Platinum
+OS</strong>, pokreće radnu površinu. Druga, <strong>text only</strong>,
+ne pokreće radnu površinu nego ostavlja dnevnik podizanja na ekranu
+(beli znaci na crnom), pa je to ono što treba slikati kad prva stavka
+daje crn ekran; od koraka 445 iznad njega su ime, kratak red i boje
+izgleda. Treća pokreće samoproveru.</li>
 </ol>
 <h2 id="3-šta-treba-da-vidiš">3. Šta treba da vidiš</h2>
 <ul>
@@ -1963,8 +1963,8 @@ kad restart ne pamti)</td>
 <tr class="even">
 <td>4</td>
 <td>Pokreni ISO i ne diraj ništa</td>
-<td>GRUB posle jedne sekunde diže prvu stavku (Neo Boing Platinum OS
-Lite), ne treću</td>
+<td>GRUB posle jedne sekunde diže prvu stavku (Neo Boing Platinum OS),
+ne treću</td>
 </tr>
 <tr class="odd">
 <td>5</td>
@@ -2273,6 +2273,107 @@ RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1:
 i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET
 na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM,
 DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.</p>
+<h2 id="4ca-popravke-iz-testa-s-172-23-decembar-2026">4ca. Popravke iz
+testa S-172 (23. decembar 2026)</h2>
+<p><strong>Prvo proveri koji Neo je na disku.</strong> Na slikama iz
+testa O sistemu kaže <em>test build 2026-12-17, d182127</em>: to je
+build pre S-172, pa USB zvuk (korak 689) i Dijanina dobrodošlica (korak
+899) još nisu stigli na tvoj disk, a lista 4bz još nije probana. Osveži
+Neo novim fajlovima (<code>INSTALL UPDATE</code> ili Neo meni ›
+<em>Osveži Neo sa fleša</em>), pa ova lista. <strong>Zapiši BitLocker
+ključ za oporavak pre testa.</strong> Traje oko 10 minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Neo meni › <em>O sistemu</em></td>
+<td><em>test build</em> sa datumom i kodom ovog ISO-a, ne
+<em>2026-12-17, d182127</em>; slika</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Levi Alt + Shift, pa pusti oba</td>
+<td>raspored na Traci se menja kad pustiš tastere (ne više čim ih
+pritisneš)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Shift + levi Alt + desni Alt, drži 2 sekunde, pa pusti</td>
+<td>topli restart; raspored tastature ostaje isti (ranije je
+Shift+Alt+Alt menjao raspored)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Ctrl+Alt+Del (Del iznad strelica), drži 2 sekunde, pa pusti</td>
+<td>Neo snima stanje i restartuje se; kratak pritisak namerno ne radi
+ništa (korak 697); ako ne: <code>BOOTLOG keys</code>, slika</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Pogledaj Merač, red DISK</td>
+<td>zauzeto / ukupno za Neo particiju: ukupno je veličina particije (oko
+230 GB na tvom disku), ne više 458.8/685.1</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Klik na X na Neo DOS-u</td>
+<td>Neo DOS ide na Traku i Dijana kaže zašto ostaje uključen (on je
+ljuska sistema); klik na njegovo dugme na Traci ga vraća</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Izgled <em>Ја волим Србију</em>, pa Neo Silver; i jezik ENG</td>
+<td>Dijanina rečenica <em>…на ћирилици, бре.</em> je cela u balončiću;
+balončić je širok koliko tekst, a duže rečenice idu u dva reda</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Dva brza klika na <strong>dugme Neo DOS-a na Traci dole</strong> (ne
+u prozor)</td>
+<td>prozor dođe napred i raširi se preko radne površine; opet dva klika
+ga vraćaju</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Gore <em>Prikaz › Jezik</em></td>
+<td>jezik se menja (stavka je u meniju <em>Prikaz</em>, ranije zvanom
+Izgled)</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Povuci Neo DOS za naslovnu traku do leve ivice ekrana i pusti</td>
+<td>prozor zauzme levu polovinu; ako opet pokrije ceo ekran i ode izvan
+njega, Win+Shift+P (slika na stik) i <code>BOOTLOG</code></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Pogledaj traku menija gore desno</td>
+<td>dugme za jezik (<strong>S·E</strong>, ENG, SRP, СРП) je sada tamo,
+odvojeno od rasporeda tastature (US/SR/СР) dole na Traci; klik menja
+jezik kao ranije</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Neo meni › <em>Domar</em></td>
+<td>nema više reda <em>idle</em>; dole piše <em>Procesor zauzet: N
+%</em> (u mirovanju blizu 0 %)</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) O sistemu pokazuje novi build; 2) Alt+Shift menja
+raspored kad pustiš; 3) Shift+Alt+Alt držan 2 s restartuje bez promene
+rasporeda; 4) Ctrl+Alt+Del držan 2 s; 5) DISK pokazuje Neo particiju; 6)
+X na Neo DOS-u i Dijanino objašnjenje; 7) ceo tekst u balončiću; 8)
+dupli klik na dugme na Traci; 9) Prikaz › Jezik; 10) prozor na levoj
+ivici zauzme polovinu; 11) jezik gore desno; 12) Domar pokazuje zauzeće
+procesora.</p>
 <h2
 id="4bz-usb-zvuk-testiranje-sa-beleškama-na-stiku-slika-ekrana-tasterom-dijanina-dobrodošlica-i-odjava-kalendar-energija-dan-bez-mreže-pravopis-tablica-neo-basic-18-decembar-2026-koraci-689-691-898-899-900-274-218-215-578-579-577-759-761-258-260-263-264-265-503-235">4bz.
 USB zvuk, testiranje sa beleškama na stiku, slika ekrana tasterom,
@@ -2503,8 +2604,8 @@ put</em></td>
 </tr>
 <tr class="even">
 <td>6</td>
-<td>Meni za pokretanje (sa fleša): <em>Neo Boing Platinum OS Lite:
-Minimum profile (effects off, this once)</em></td>
+<td>Meni za pokretanje (sa fleša): <em>Neo Boing Platinum OS: Minimum
+profile (effects off, this once)</em></td>
 <td>Neo DOS kaže <em>Minimalni profil za ovaj start</em>; nema efekata;
 sledeći običan start ih vraća</td>
 </tr>
@@ -4641,7 +4742,7 @@ minuta.</p>
 <td>1</td>
 <td>Uključi računar (Neo prvi) i sačekaj</td>
 <td>Meni za start: okvir sa stavkama, prva u obrnutim bojama (svetla
-traka), <em>"Neo Boing Platinum OS Lite" starts in 10 s.</em> odbrojava;
+traka), <em>"Neo Boing Platinum OS" starts in 10 s.</em> odbrojava;
 posle 10 s Neo se sam pokreće; slika</td>
 </tr>
 <tr class="even">
@@ -5407,8 +5508,8 @@ Konzola, Retko su nova)</td>
 <tr class="even">
 <td>14</td>
 <td>Po želji, sa Secure Boot stikom
-(<code>neo-boing-platinum-os-lite-x86_64-secureboot.img</code>, Secure
-Boot uključen, ključ upisan): <code>SECUREBOOT</code></td>
+(<code>neo-boing-platinum-os-x86_64-secureboot.img</code>, Secure Boot
+uključen, ključ upisan): <code>SECUREBOOT</code></td>
 <td><em>Secure Boot: on; shim, loader, Fortress and BOOT: all
 checked.</em>, karike 1 do 5 <em>yes</em></td>
 </tr>

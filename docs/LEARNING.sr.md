@@ -1,6 +1,6 @@
 # Učenje sa Neom: obrazovne funkcije i kako ih prikazujemo
 
-[English](LEARNING.md) · **Srpski** · Plan, 12. decembar 2026 · **[lite]**
+[English](LEARNING.md) · **Srpski** · Plan, 12. decembar 2026 · **[1.0]**
 
 Vlasnik je tražio (12. decembar 2026) plan za promociju obrazovnih funkcija u README-u, dokumentaciji, planu promocije i videima, i kako se u to uklapaju naš chat, zajednički rad, deljenje fajlova i DreamCatcher. Ova strana skuplja ono što već postoji na drugim stranama; njeni koraci u roadmapu su 754 do 756 (vlasnik, 13. decembar 2026: *„obavezno uneti korake u roadmap”*). Funkcije koje još nisu kodirane uvek se prikazuju kao *Plan, još nije kodirano*.
 

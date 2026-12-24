@@ -104,13 +104,13 @@ const LANG = "sr";
 const T = {
   sr: {
     back:"← Svi demoi", h1:"Neo DOS",
-    lead:"Komandna linija Neo Boing Platinum OS Lite-a, po uzoru na AmigaDOS. Režim Danas radi tačno kao Neo DOS 0.2 koji se već podiže na Tvrđavi (na engleskom, kao i pravi). Režim Plan dodaje ono što specifikacija 8j obećava: srpske sinonime, ASSIGN, Prevodilac za Linux komande i LoadDesk.",
+    lead:"Komandna linija Neo Boing Platinum OS-a, po uzoru na AmigaDOS. Režim Danas radi tačno kao Neo DOS 0.2 koji se već podiže na Tvrđavi (na engleskom, kao i pravi). Režim Plan dodaje ono što specifikacija 8j obećava: srpske sinonime, ASSIGN, Prevodilac za Linux komande i LoadDesk.",
     modes:{now:"Danas (0.2)", plan:"Plan (spec 8j)"},
     sbar:{now:"0.2 · isti izlaz kao pravi kod", plan:"plan · sinonimi, ASSIGN, Prevodilac, LoadDesk"},
     sideH:"Komande", sideP:"Klik upiše komandu umesto tebe. Možeš i sam da kucaš; strelica gore vraća prethodne komande, Tab dopunjava ime.",
     lgNow:"radi danas", lgPlan:"plan",
     trans:(a,b)=>`Prevodilac: „${a}” je u Neo DOS-u „${b}”.`,
-    deskT:"Neo Sto", deskB:"Ovo je mesto gde se radna površina učitava iz komandne linije, kao LoadWB na Amigi. Lite se isporučuje sa ovim stolom, a samo-DOS je izbor.", deskMenu:"Fajl  Uredi  Prikaz",
+    deskT:"Neo Sto", deskB:"Ovo je mesto gde se radna površina učitava iz komandne linije, kao LoadWB na Amigi. NBPOS se isporučuje sa ovim stolom, a samo-DOS je izbor.", deskMenu:"Fajl  Uredi  Prikaz",
     planOnly:"(ova komanda je deo plana; prebaci na Plan gore desno)",
     syn:{spisak:"dir", prikazi:"type", "prikaži":"type", pokreni:"run", idi:"cd", pomoc:"help", "pomoć":"help", kraj:"endcli", verzija:"version", dodeli:"assign"},
     helpPlan:"Plan: ASSIGN ime: mesto, LOADDESK (LOADWB), ENDDESK, PREVODILAC, srpski sinonimi:\nSPISAK=DIR, PRIKAŽI=TYPE, POKRENI=RUN, IDI=CD, POMOĆ=HELP, KRAJ=ENDCLI, DODELI=ASSIGN.\nLinux komande (ls, cat, cd, cp, rm) Prevodilac pretvara u Neo DOS.",
@@ -118,13 +118,13 @@ const T = {
   },
   en: {
     back:"← All demos", h1:"Neo DOS",
-    lead:"The Neo Boing Platinum OS Lite command line, after AmigaDOS. Today mode behaves exactly like Neo DOS 0.2, which already boots on Fortress. Plan mode adds what specification 8j promises: localised synonyms, ASSIGN, the Translator for Linux commands, and LoadDesk.",
+    lead:"The Neo Boing Platinum OS command line, after AmigaDOS. Today mode behaves exactly like Neo DOS 0.2, which already boots on Fortress. Plan mode adds what specification 8j promises: localised synonyms, ASSIGN, the Translator for Linux commands, and LoadDesk.",
     modes:{now:"Today (0.2)", plan:"Plan (spec 8j)"},
     sbar:{now:"0.2 · same output as the real code", plan:"plan · synonyms, ASSIGN, Translator, LoadDesk"},
     sideH:"Commands", sideP:"Click a command and it is typed for you. You can also type; the up arrow brings back earlier commands and Tab completes a name.",
     lgNow:"works today", lgPlan:"planned",
     trans:(a,b)=>`Translator: "${a}" is "${b}" in Neo DOS.`,
-    deskT:"Neo Desk", deskB:"This is where the desktop loads from the command line, like LoadWB on the Amiga. Lite ships with this desk; DOS only is an option.", deskMenu:"File  Edit  View",
+    deskT:"Neo Desk", deskB:"This is where the desktop loads from the command line, like LoadWB on the Amiga. NBPOS ships with this desk; DOS only is an option.", deskMenu:"File  Edit  View",
     planOnly:"(this command is part of the plan; switch to Plan at the top right)",
     syn:{list:"dir", show:"type", start:"run", go:"cd", quit:"endcli"},
     helpPlan:"Plan: ASSIGN name: place, LOADDESK (LOADWB), ENDDESK, TRANSLATOR, synonyms:\nLIST=DIR, SHOW=TYPE, START=RUN, GO=CD, QUIT=ENDCLI (each language brings its own).\nThe Translator turns Linux commands (ls, cat, cd, cp, rm) into Neo DOS.",
@@ -134,9 +134,9 @@ const T = {
 
 const VOL = {
   BOOT: {kind:"boot image, read only", files:[
-    ["README", "Neo Boing Platinum OS Lite boot image (x86_64)\n"], ["bin/hello-rust", 9120], ["bin/crash", 6024], ["bin/runner", 11872], ["bin/neodos", 23544], ["bin/console", 7840], ["bin/hello-console", 6912]]},
+    ["README", "Neo Boing Platinum OS boot image (x86_64)\n"], ["bin/hello-rust", 9120], ["bin/crash", 6024], ["bin/runner", 11872], ["bin/neodos", 23544], ["bin/console", 7840], ["bin/hello-console", 6912]]},
   DH0: {kind:"disk, read only", files:[
-    ["README", "Neo Boing Platinum OS Lite disk DH0: (x86_64)\n"], ["bin/hello-rust", 9120], ["bin/crash", 6024], ["bin/runner", 11872], ["bin/neodos", 23544], ["bin/console", 7840], ["bin/hello-console", 6912]]},
+    ["README", "Neo Boing Platinum OS disk DH0: (x86_64)\n"], ["bin/hello-rust", 9120], ["bin/crash", 6024], ["bin/runner", 11872], ["bin/neodos", 23544], ["bin/console", 7840], ["bin/hello-console", 6912]]},
 };
 const size = f => typeof f[1] === "string" ? f[1].length : f[1];
 let cur = "BOOT", mode = "now", assigns = {}, hist = [], hpos = 0, ended = false;
@@ -216,7 +216,7 @@ function exec(line){
     case "knight": return println("Ni! Ni! Ni! Bring us a shrubbery. (Monty Python)","hi");
     case "koan": case "fortune": { const K=["Svaka ideja ima svoje mesto. / Every idea has its place.","OS od ljudi, za ljude. / An OS by people, for people.","We all float down here. (Stephen King, It)","Fear is the mind-killer. (Frank Herbert, Dune)","Any sufficiently advanced technology is indistinguishable from magic. (Arthur C. Clarke)","My God, it's full of stars! (Arthur C. Clarke, 2001: A Space Odyssey)","It's a dangerous business, going out your door. (J. R. R. Tolkien)","The truth is a matter of the imagination. (Ursula K. Le Guin)","AmigaOS: the computer is your girlfriend.","RISC OS: first to rule ARM.","ZX Spectrum: oh my God... it's full of... 8 colours, twice as bright!","Commodore: captain of the starship.","Don't panic. (Douglas Adams)"]; return println(K[Math.floor(Math.random()*K.length)],"hi"); }
     case "haiku": { const H=LANG==="sr"?[["Kod se budi tih,","pikseli traže svetlost,","ekran zine dan."],["Nešto nije tu,","bajtovi lutaju tmom,","Dijana čuva."],["Miš čeka miran,","misli se skupljaju tu,","pritisni Enter."]]:[["Quiet code awakes,","pixels reaching for the light,","the screen yawns at dawn."],["Something is not here,","bytes wander in the darkness,","Dijana keeps watch."],["The mouse waits in peace,","thoughts are gathering somewhere,","press Enter, my friend."]]; return H[Math.floor(Math.random()*H.length)].forEach(l=>println(l,"hi")); }
-    case "version": return println("Neo DOS 0.2 on Fortress (Neo Boing Platinum OS Lite)" + (mode==="plan" ? "  [plan 8j preview]" : ""));
+    case "version": return println("Neo DOS 0.2 on Fortress (Neo Boing Platinum OS)" + (mode==="plan" ? "  [plan 8j preview]" : ""));
     case "help": return help();
     case "endcli": case "exit": println("Bye."); println("Neo DOS ended (code 0), " + (hist.length*7+3) + " input interrupts.", "dim"); ended = true; inputLine.hidden = true; setTimeout(boot, 1600); return;
     case "assign": {
@@ -251,7 +251,7 @@ document.getElementById("dk-end").onclick = () => { document.getElementById("des
 function boot(){
   [...out.childNodes].forEach(n=>{ if (n !== inputLine) n.remove(); });
   ended = false; inputLine.hidden = false; cur = "BOOT";
-  println("Neo Boing Platinum OS Lite: Fortress 0.1.0 (x86_64)", "dim");
+  println("Neo Boing Platinum OS: Fortress 0.1.0 (x86_64)", "dim");
   println("Boot image: 7 files. Disk DH0: 7 files.", "dim");
   println("Fortress is up.", "dim");
   println("Neo DOS 0.2. Type HELP for the commands.");

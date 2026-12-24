@@ -1,6 +1,6 @@
 # Retrofuture: the Brass Works and Anarcho looks, sharing, the Library and the slogans
 
-*Planned 30 November 2026. Everything on this page is **[lite]**: it runs on ordinary x86_64 and ARM computers, needs no Neo hardware, and both looks are **optional**. The default look stays Neo Silver. Srpski: [RETROFUTURE.sr.md](RETROFUTURE.sr.md).*
+*Planned 30 November 2026. Everything on this page is **[1.0]**: it runs on ordinary x86_64 and ARM computers, needs no Neo hardware, and both looks are **optional**. The default look stays Neo Silver. Srpski: [RETROFUTURE.sr.md](RETROFUTURE.sr.md).*
 
 **Why** (Vojin, 29 and 30 November 2026): a steampunk theme that goes well with quietly improved peer-to-peer features, easier file sharing between people and access to open anarchist libraries in English and Serbian, plus a red and black anarchist look; themes that can give skins to the system programs, above all the music player, with one visualisation of their own; and the best "future retro" slogans and motifs turned into promotional material, easter eggs, animations and effects, and a reason for the system to exist at every level. The name of the system stays **Neo Boing Platinum OS**; *Retrofuture* is a sub-line under it.
 

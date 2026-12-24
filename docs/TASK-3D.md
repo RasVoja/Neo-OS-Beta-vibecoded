@@ -157,7 +157,7 @@ Important: today Neo has **no GPU driver** (class 0, the CPU draws through the U
 | Raspberry Pi 5 (V3D 7) | Yes | Simple, 720p (untested, no ARM tester) |
 | Old PC with no driver | Yes, CPU | No |
 
-**Conclusion:** the 2.5D Room is the right experiment for now: it runs on your PC already on the framebuffer, runs on every Lite target, and does not wait for a GPU driver.
+**Conclusion:** the 2.5D Room is the right experiment for now: it runs on your PC already on the framebuffer, runs on every NBPOS target, and does not wait for a GPU driver.
 
 ### 5.3 Texels and voxels: do they speed up 2.5D?
 

@@ -249,7 +249,7 @@ pub fn chain_text() -> String {
     if !via_loader {
         let _ = writeln!(
             s,
-            "Started by GRUB: links 1 to 4 need the Secure Boot stick (neo-boing-platinum-os-lite-x86_64-secureboot.img)."
+            "Started by GRUB: links 1 to 4 need the Secure Boot stick (neo-boing-platinum-os-x86_64-secureboot.img)."
         );
     }
     let _ = writeln!(s, "Not yet: measured start into the TPM (step 641), A and B copies of BOOT: (step 342).");
