@@ -15,6 +15,7 @@ The owner asked (23 December 2026): *"Prepare plan for 1.3 (reserve steps)."* Th
 | DOS, GUI and BASIC | Every game feature is reachable from Neo DOS, from a window and from Neo BASIC. |
 | Menus | Every game gets an icon in Arcade and an item in Neo menu › Games › Neo games and in the pull-down Arcade › Neo games. |
 | Keys | Win is written as *Win* in text. **No shortcut and no default game key on Z or Y** (they swap places between the Serbian and English layouts). Default game keys: arrows or W A S D to move, Space for the main action, Ctrl for the second, Esc or P for pause. |
+| Multiplayer | Every Neo game gets **LAN and internet play** where it fits, with no company server and no account (the owner, 24 December 2026; steps 1370, 1371, 1373) |
 | SR and EN | Every game, menu and help page in Serbian (Cyrillic and Latin) and English from the first build. |
 
 ## How full is 1.2 today
@@ -191,9 +192,9 @@ The owner asked (24 December 2026): *"In 1.3 we should also offer the real FilmC
 
 **For the end user:** one click, *Room › FilmCraft* or *Room › PhotoCraft*, opens the same file in the Simple look. **For the power user:** the Expert level shows the full FilmCraft or PhotoCraft panel set and its own shortcuts. **Customization:** each room keeps its own look, panel layout and key set per profile (`ENVARC:film/filmcraft`, `ENVARC:photo/photocraft`). **Serbian angle:** the Serbian translation goes upstream to ArtCraft, and the *Yugo VHS* look and the Serbian titles of 1096 are in the FilmCraft room from day one.
 
-## Theme 7: Stormwardens, our own fantasy strategy game (steps 1359 to 1369)
+## Theme 7: Epic Heroes, our own fantasy strategy game, and multiplayer for all our games (steps 1359 to 1373)
 
-The owner chose (24 December 2026, option A): *our own game inspired by Master of Magic, for 1.3, with new rules and the Neo look and sound*. Full plan, rules and open questions in [STORMWARDENS.md](STORMWARDENS.md). Documentation only, nothing is coded. **Stormwardens** (SR *Zduhači*, working name): you are a *zduhač*, the storm keeper of Serbian folklore; weather fronts move over the map and storm keepers steer them, so hail on a rival's fields is the first quarrel. No code, data, text, picture or sound of the original game and no part of any decompilation: the people who write the game do not read it (clean room). Neo never ships the original or its data.
+The owner chose (24 December 2026, option A): *our own game inspired by Master of Magic, for 1.3, with new rules and the Neo look and sound*; the same day: the name **Epic Heroes** (SR *Epski junaci*) with the **real names of the heroes of the Serbian epic poems**, and **LAN and internet multiplayer in 1.3 for all of Neo's own games**. Full plan, rules and open questions in [EPIC-HEROES.md](EPIC-HEROES.md). Documentation only, nothing is coded. You are a *zduhač*, the storm keeper of Serbian folklore, who gathers the epic heroes; weather fronts move over the map and storm keepers steer them, so hail on a rival's fields is the first quarrel. No code, data, text, picture or sound of the original game and no part of any decompilation: the people who write the game do not read it (clean room). Neo never ships the original or its data. The epic poems are public domain; our texts are our own.
 
 | Step | Phase | What | About |
 | --- | --- | --- | --- |
@@ -201,16 +202,21 @@ The owner chose (24 December 2026, option A): *our own game inspired by Master o
 | 1360 | 2 World map | Hex map of Java (surface) and Nav (the world below), generator with a seed, springs, pits, fog, isometric view on `neo-25dgui.library` (796) | 3 pm |
 | 1361 | 2 World map | Towns, four resources (food, ducats, power, renown), buildings, five peoples, unrest and feasts | 2.5 pm |
 | 1362 | 2 World map | Weather fronts, steering, hail on fields, the fight in the clouds | 1.5 pm |
-| 1363 | 3 Storm keepers | Your storm keeper: lineage, eleven points among five schools (Sky, Water, Woods, Hearth, Night), traits, research and casting of charms | 3 pm |
-| 1364 | 3 Storm keepers | Heroes, units, the bestiary of Serbian folklore (vila, zmaj, ala, aždaja, vukodlak and more), items from the smithy, Dijana the scout | 2 pm |
+| 1363 | 3 Storm keeper and heroes | Your storm keeper: lineage, eleven points among five schools (Sky, Water, Woods, Hearth, Night), traits, research and casting of charms | 3 pm |
+| 1364 | 3 Storm keeper and heroes | The **epic heroes with their real names** (Kraljević Marko and Šarac, Miloš Obilić, Banović Strahinja, Starina Novak, Relja Krilatica, Zmaj Ognjeni Vuk, the Jugovići, Kosovka devojka), units, the bestiary of Serbian folklore, items from the smithy, Dijana the scout | 2 pm |
 | 1365 | 4 Battles | Tactical battles on a hex field with the map's terrain and weather, auto battle, retreat | 3.5 pm |
 | 1366 | 5 Rivals | Computer rivals with characters, diplomacy, the Council (*Sabor*), the Great Storm and three ways to win; local only, no cloud AI | 3 pm |
 | 1367 | 6 Look and sound | Neo style art (ours and CC0 restyled with 926), naïve art event pictures, Gramophone music with frula, gusle and tamburica, the storm in spatial sound (797) | 3 pm |
 | 1368 | 7 Neo BASIC | Scenarios, events and mods in Neo BASIC, the map and scenario editor in the IDE (928), *Make your own scenario* wizard, `.neogame` for Treasury | 2 pm |
 | 1369 | 8 Finish | Menus, icons, Help SR and EN, tutorial with Dijana, Kids' gentle mode, controls for everyone, hot seat, replay tests, x86_64 first (ARM untested) | 2 pm |
-| | | **Theme 7 in all** | **26.5 pm** |
+| 1370 | 9 Multiplayer, all games | `neo-netgame.library` on the LAN for every Neo game: finds games by itself, lobby, chat, lockstep sync, rejoin, spectators | 2.5 pm |
+| 1371 | 9 Multiplayer, all games | Internet play without a company server: you host or run the Neo game server from Treasury, invite codes, NAT traversal and your own relay, encrypted links, no account and no cloud; Kids' profile only with a parent's yes and friends | 3 pm |
+| 1372 | 9 Multiplayer | Multiplayer in Epic Heroes: 2 to 6 people, computer rivals fill seats, turns in order or at the same time, the Council between people, play by mail | 1.5 pm |
+| 1373 | 9 Multiplayer, all games | The mode that fits each Neo game of 924 to 971 (co-op, duels, card tables, quiz night), *Play together* on the games shelf; every new Neo game is planned with multiplayer | 3.5 pm |
+| | | **Epic Heroes** 1359 to 1369 and 1372: 28 pm; **multiplayer for all games** 1370, 1371, 1373: 9 pm | |
+| | | **Theme 7 in all** | **37 pm** |
 
-Inspired by: Master of Magic (SimTex, published by MicroProse, MS-DOS, 1994); Master of Orion (SimTex, MS-DOS, 1993); Civilization (MicroProse, 1991); Heroes of Might and Magic (New World Computing, 1995); Populous (Bullfrog, Amiga, 1989); The Battle for Wesnoth (free, 2005); the Serbian folk belief about the *zduhač* (folklore). **Open question:** the licence of the decompilation `ankrh/mom-matching-decomp` (see question 1 in [STORMWARDENS.md](STORMWARDENS.md)); the game does not use it either way.
+Inspired by: Master of Magic (SimTex, published by MicroProse, MS-DOS, 1994); Master of Orion (SimTex, MS-DOS, 1993); Civilization (MicroProse, 1991); Heroes of Might and Magic (New World Computing, 1995); Populous (Bullfrog, Amiga, 1989); The Battle for Wesnoth (free, 2005); Kali (DOS, 1995); the Serbian folk belief about the *zduhač* (folklore); the Serbian epic poems (collected by Vuk Karadžić, 1814 to 1862). **Open question:** the licence of the decompilation `ankrh/mom-matching-decomp` (question 1 in [EPIC-HEROES.md](EPIC-HEROES.md)); the game does not use it either way.
 
 ## Size of 1.3
 
@@ -228,9 +234,9 @@ Inspired by: Master of Magic (SimTex, published by MicroProse, MS-DOS, 1994); Ma
 | Sculptor: Blender as an optional 3D package, step 1209 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1207 to 1210, the former Pro pack; added 23 December 2026) | 2.5 pm |
 | Theme 6: the real FilmCraft and PhotoCraft with the Neo GUI, steps 1324 to 1326 (added 24 December 2026) | 9 pm |
 | Closing help round of 1.3, step 1333 (it was the 3 pm help line, now numbered; 24 December 2026). Adopted 24 December 2026: more Amiga menu ideas 1341 (1.5 pm). NBPOS in a browser tab 1342 (3 pm), only a web demo in the 1.3 promotion, noted as an emulation; Neo on a real PC runs much faster, [ROADMAP-1.0.md](ROADMAP-1.0.md) steps 1327 to 1342 | 7.5 pm |
-| Theme 7: Stormwardens, our own fantasy strategy game, steps 1359 to 1369 (added 24 December 2026, [STORMWARDENS.md](STORMWARDENS.md)) | 26.5 pm |
-| **1.3 in all** | **about 180.25 pm** (about 3.2 % of 1.0, with FilmCraft and PhotoCraft 1324 to 1326, the closing help round 1333, 1341, 1342 and Stormwardens 1359 to 1369); 225.25 to 270.25 pm if the three items move from 1.2 |
+| Theme 7: Epic Heroes, our own fantasy strategy game, 1359 to 1369 and 1372 (28 pm), and multiplayer for all our games, 1370, 1371, 1373 (9 pm) (added 24 December 2026, [EPIC-HEROES.md](EPIC-HEROES.md)) | 37 pm |
+| **1.3 in all** | **about 191.25 pm** (about 3.4 % of 1.0, with FilmCraft and PhotoCraft 1324 to 1326, the closing help round 1333, 1341, 1342 and theme 7, 1359 to 1373); 236.25 to 281.25 pm if the three items move from 1.2 |
 
-**Next free step number today: 1370** (theme 7, Stormwardens, takes 1359 to 1369, 24 December 2026; 1327 to 1343 are on main 1344 to 1352 are held by the Sente lessons, PR #316, and 1353 to 1358 by the AnduinOS ideas, PR #319). Before that: 1327 (theme 6 took 1324 to 1326). The older note: **next free step number after this page: 1200** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)). Theme 4 takes 1143 to 1158, because 972 to 1142 were already taken by other pages and open pull requests on 23 December 2026, and 1159 to 1172 by the Brain and Ask Neo steps ([BRAIN-ASKNEO.md](BRAIN-ASKNEO.md)); 1173 to 1184 are taken by the Enforcer steps and 1185 to 1199 by the WildOS and HarmonyOS steps, so the next free number is **1200**.
+**Next free step number today: 1374** (theme 7, Epic Heroes and multiplayer, takes 1359 to 1373, 24 December 2026; 1327 to 1343 are on main 1344 to 1352 are held by the Sente lessons, PR #316, and 1353 to 1358 by the AnduinOS ideas, PR #319). Before that: 1327 (theme 6 took 1324 to 1326). The older note: **next free step number after this page: 1200** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)). Theme 4 takes 1143 to 1158, because 972 to 1142 were already taken by other pages and open pull requests on 23 December 2026, and 1159 to 1172 by the Brain and Ask Neo steps ([BRAIN-ASKNEO.md](BRAIN-ASKNEO.md)); 1173 to 1184 are taken by the Enforcer steps and 1185 to 1199 by the WildOS and HarmonyOS steps, so the next free number is **1200**.
 
 See also: [ROADMAP-1.0.md](ROADMAP-1.0.md) (the size table of all versions), [GAMES.md](GAMES.md), [NEO-BASIC.md](NEO-BASIC.md), [LEARNING.md](LEARNING.md).
