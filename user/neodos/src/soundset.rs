@@ -298,7 +298,7 @@ pub fn command(arg: &str) {
 
 fn print_moments() {
     let mut line = neo_rt::lang::Txt::new();
-    line.push(tr("  Trenuci: ", "  Moments: "));
+    line.push(tr("  Trenuci: ", "  Moments: ").as_str());
     for (k, m) in MOMENTS.iter().enumerate() {
         if k > 0 {
             line.push(", ");

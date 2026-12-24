@@ -158,7 +158,7 @@ pub fn paper(arg: &str) {
     println!(
         "{} {}",
         tr("Papir (miran izgled dana bez mreže):", "Paper (the calm look of the offline day):"),
-        if now.is_empty() { tr("prati OFFLINE", "follows OFFLINE") } else { now }
+        if now.is_empty() { tr("prati OFFLINE", "follows OFFLINE") } else { tr(now, now) }
     );
     println!("PAPER ON|OFF");
 }
