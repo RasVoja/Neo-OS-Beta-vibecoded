@@ -1,0 +1,205 @@
+//! The menus' own settings (steps 1375 to 1377, the owner, 24 December
+//! 2026: the menus were "nepregledne i bez jasnog grupisanja"; the
+//! grouping he confirmed is docs/MENU-GROUPING.md).
+//!
+//! On the desk the menus Neo, View, Programs and Help keep a few items on
+//! top and the rest in groups that open to the side; rare items are
+//! expert items. Each menu ends with *More options…*, the Prefs window on
+//! its Menus icon. Here the same settings, kept in ENVARC::
+//!
+//! - `MENU` (SR `MENI`): the settings now and the groups by number.
+//! - `MENU SET FLAT ON|OFF`: groups in place, as headings, not submenus.
+//! - `MENU SET EXPERT ON|OFF`: the expert items shown.
+//! - `MENU SET NAMES ON|OFF`: command names in brackets, "(PART)".
+//! - `MENU SET KEYS ON|OFF`: shortcuts in brackets, "(Win+U)".
+//! - `MENU SET HOVER ON|OFF`: a submenu opens when the pointer comes over.
+//! - `MENU SET FAVS 0..5`: favourites at the top of a menu.
+//! - `MENU HIDE <n>` / `MENU SHOW <n>`: a group out of its menu, or back
+//!   (`MENU SET HIDE <mask>` sets them all).
+//! - `MENU OPTIONS`: the Prefs window on the Menus icon.
+//!
+//! Neo BASIC: `DOS "MENU SET FLAT ON"`.
+//!
+//! Inspired by: MagicMenu's preferences (Amiga, 1993), the Workbench
+//! submenus (Amiga, 1985), KDE's "Configure…" in every menu (1998).
+
+use crate::{setenv, tr, var_value, Txt};
+use neo_rt::println;
+
+/// The settings: the words (English, Serbian), the ENV: name, the desk's
+/// key (MENU_PREFS a0), whether it is a number, its default.
+const KEYS: [(&str, &str, &str, u64, bool, u64); 7] = [
+    ("flat", "ravno", "menuflat", 1, false, 0),
+    ("expert", "strucno", "menuexpert", 2, false, 0),
+    ("names", "imena", "menunames", 3, false, 0),
+    ("keys", "precice", "menukeys", 4, false, 1),
+    ("hover", "prelet", "menuhover", 5, false, 0),
+    ("favs", "omiljeno", "menufavs", 6, true, 3),
+    ("hide", "sakrij", "menuhide", 7, true, 0),
+];
+
+/// The groups, in the desk's order (`MGROUPS`), with their menu.
+const GROUPS: [(&str, &str, &str); 21] = [
+    ("Neo", "Računar", "Computer"),
+    ("Neo", "Diskovi", "Disks"),
+    ("Neo", "Mreža", "Network"),
+    ("Neo", "Popravi i proveri", "Fix and check"),
+    ("Neo", "Instalacija i osvežavanje", "Install and update"),
+    ("Neo", "Pokretanje računara", "Starting the PC"),
+    ("Neo", "Alati", "Tools"),
+    ("Prikaz|View", "Izgled", "Look"),
+    ("Prikaz|View", "Radna površina", "Desk"),
+    ("Prikaz|View", "Pokret i zvuk", "Motion and sound"),
+    ("Prikaz|View", "Ekran", "Screen"),
+    ("Prikaz|View", "Jezik i pismo", "Language and script"),
+    ("Prikaz|View", "Za stare izglede", "Retro touches"),
+    ("Programi|Programs", "Gramofon", "Gramophone"),
+    ("Programi|Programs", "Pisanje i brojevi", "Writing and numbers"),
+    ("Programi|Programs", "Slike i znanje", "Pictures and knowledge"),
+    ("Programi|Programs", "Uređaji", "Devices"),
+    ("Pomoć|Help", "Pomoć", "Help"),
+    ("Pomoć|Help", "Učenje", "Learning"),
+    ("Pomoć|Help", "Kad nešto ne radi", "When something goes wrong"),
+    ("Pomoć|Help", "O…", "About…"),
+];
+
+fn text_of(env: &str) -> &'static str {
+    var_value(env.as_bytes()).and_then(|v| core::str::from_utf8(v).ok()).unwrap_or("")
+}
+
+/// A setting's value now: 1 or 0 for a switch, the number otherwise.
+fn value(k: usize) -> u64 {
+    let (_, _, env, _, number, default) = KEYS[k];
+    let t = text_of(env).trim();
+    if t.is_empty() {
+        return default;
+    }
+    if number {
+        t.parse().unwrap_or(default)
+    } else {
+        ["on", "da", "yes", "1", "uklj"].iter().any(|w| t.eq_ignore_ascii_case(w)) as u64
+    }
+}
+
+/// Tells the desk one setting (from SETENV, so at start too).
+pub fn apply_env(name: &str, text: &str) {
+    if let Some(k) = KEYS.iter().position(|key| name.eq_ignore_ascii_case(key.2)) {
+        let _ = text;
+        neo_rt::tell_desk(neo_rt::MENU_PREFS, KEYS[k].3, value(k));
+    }
+}
+
+fn save(env: &str, v: &str) {
+    let mut line = Txt::new();
+    line.push("save ");
+    line.push(env);
+    line.push(" ");
+    line.push(v);
+    setenv(line.as_str());
+}
+
+fn key(word: &str) -> Option<usize> {
+    KEYS.iter().position(|k| word.eq_ignore_ascii_case(k.0) || word.eq_ignore_ascii_case(k.1))
+}
+
+/// MENU [SET <key> <value> | HIDE <n> | SHOW <n> | OPTIONS].
+pub fn command(arg: &str) {
+    let mut w = arg.split_whitespace();
+    let first = w.next().unwrap_or("");
+    let is = |a: &str, b: &str| first.eq_ignore_ascii_case(a) || first.eq_ignore_ascii_case(b);
+    if is("options", "opcije") {
+        neo_rt::tell_desk(neo_rt::MENU_PREFS, 0, 9);
+        println!("{}", tr("Podešavanja › Meniji su na stolu.", "Prefs › Menus is on the desk."));
+        return;
+    }
+    if is("set", "postavi") {
+        let (Some(k), Some(v)) = (w.next().and_then(key), w.next()) else {
+            println!("MENU SET FLAT|EXPERT|NAMES|KEYS|HOVER ON|OFF, MENU SET FAVS 0..5, MENU SET HIDE <mask>");
+            return;
+        };
+        let (_, _, env, _, number, _) = KEYS[k];
+        if number {
+            let Ok(n) = v.parse::<u64>() else {
+                println!("MENU SET FAVS 0..5 | MENU SET HIDE <{}>", tr("maska", "mask"));
+                return;
+            };
+            let n = if k == 5 { n.min(5) } else { n };
+            let mut b = [0u8; 20];
+            save(env, fmt(n, &mut b));
+        } else {
+            let on = ["on", "da", "yes", "1", "uklj"].iter().any(|x| v.eq_ignore_ascii_case(x));
+            save(env, if on { "on" } else { "off" });
+        }
+        show();
+        return;
+    }
+    if is("hide", "sakrij") || is("show", "prikazi") {
+        let hide = is("hide", "sakrij");
+        let Some(n) = w.next().and_then(|n| n.parse::<usize>().ok()).filter(|n| (1..=GROUPS.len()).contains(n)) else {
+            println!("MENU HIDE|SHOW <1..{}>  (MENU {})", GROUPS.len(), tr("ih nabraja", "lists them"));
+            return;
+        };
+        let mask = value(6);
+        let mask = if hide { mask | 1 << (n - 1) } else { mask & !(1 << (n - 1)) };
+        let mut b = [0u8; 20];
+        save("menuhide", fmt(mask, &mut b));
+        show();
+        return;
+    }
+    if !first.is_empty() {
+        println!("MENU [SET <...> | HIDE <n> | SHOW <n> | OPTIONS]");
+        return;
+    }
+    show();
+}
+
+fn show() {
+    let on = |k: usize| if value(k) != 0 { tr("uključeno", "on") } else { tr("isključeno", "off") };
+    println!("{}", tr("Meniji (Više opcija… u svakom meniju):", "Menus (More options… in every menu):"));
+    println!(
+        "  {} {}",
+        tr("Raspored:", "Layout:"),
+        if value(0) != 0 {
+            tr("ravna lista (FLAT ON)", "flat list (FLAT ON)")
+        } else {
+            tr("grupe (FLAT OFF)", "groups (FLAT OFF)")
+        }
+    );
+    println!("  {} {}", tr("Stručne stavke (EXPERT):", "Expert items (EXPERT):"), on(1));
+    println!("  {} {}", tr("Imena komandi (NAMES):", "Command names (NAMES):"), on(2));
+    println!("  {} {}", tr("Prečice (KEYS):", "Shortcuts (KEYS):"), on(3));
+    println!(
+        "  {} {}",
+        tr("Podmeni se otvara (HOVER):", "A submenu opens (HOVER):"),
+        if value(4) != 0 { tr("preletom", "on hover") } else { tr("klikom", "on click") }
+    );
+    println!("  {} {}", tr("Omiljeno na vrhu (FAVS):", "Favourites on top (FAVS):"), value(5));
+    let mask = value(6);
+    println!("{}", tr("Grupe (MENU HIDE|SHOW <broj>):", "Groups (MENU HIDE|SHOW <number>):"));
+    for (i, (menu, sr, en)) in GROUPS.iter().enumerate() {
+        println!(
+            "  {:>2}. {} › {}{}",
+            i + 1,
+            {
+                let (sr, en) = menu.split_once('|').unwrap_or((menu, menu));
+                tr(sr, en)
+            },
+            tr(sr, en),
+            if mask >> i & 1 != 0 { tr("  (sakrivena)", "  (hidden)") } else { tr("", "") }
+        );
+    }
+}
+
+fn fmt(v: u64, buf: &mut [u8; 20]) -> &str {
+    let mut n = v;
+    let mut i = buf.len();
+    loop {
+        i -= 1;
+        buf[i] = b'0' + (n % 10) as u8;
+        n /= 10;
+        if n == 0 || i == 0 {
+            break;
+        }
+    }
+    core::str::from_utf8(&buf[i..]).unwrap_or("0")
+}

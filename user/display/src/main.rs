@@ -2080,6 +2080,7 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     bar(s, now, windows);
     srbija::guest(s, desk_w(), desk_h());
     dog.draw(s);
+    prefs_window(s);
     menu_bar(s, windows);
     menu(s);
     ctx_menu(s);
@@ -3647,248 +3648,511 @@ enum MAct {
     /// Screen picture › Take a picture now (false) / Record video (true):
     /// as Win+Shift+P and Win+Shift+R (the owner, 24 December 2026).
     Grab(bool),
+    /// A group (step 1375): its submenu, `MGROUPS[k]`.
+    Sub(usize),
+    /// An expert item (step 1375): shown only with *Expert items* on
+    /// (More options…, `MENU SET EXPERT ON`), as step 1217's switch.
+    X(&'static MAct),
+    /// The Prefs window with its icons (step 789's window, the owner, 24
+    /// December 2026: "kao kontrol panel ili Amiga preferences").
+    Prefs,
+    /// More options… (step 1376): the Prefs window on its Menus icon.
+    More,
 }
-const MBAR: [((&str, &str), &[MAct]); 4] = [
+
+// The menus in groups (step 1375, the owner, 24 December 2026: "Opcije su
+// dobre, ali nepregledne i bez jasnog grupisanja"; the grouping he
+// confirmed is docs/MENU-GROUPING.md). Each menu keeps a few items on top,
+// the rest in groups that open to the side; rare items are expert items.
+// Inspired by: Workbench submenus (Amiga, 1985), MagicMenu (Amiga, 1993),
+// the Macintosh hierarchical menus (System 7, 1991).
+const MGROUPS: [((&str, &str), &[MAct]); 21] = [
+    // 0-6: Neo.
     (
-        ("Neo", "Neo"),
+        ("Računar", "Computer"),
         &[
-            MAct::Neo(0),
-            MAct::Neo(1),
             MAct::SysInfo,
             MAct::Caretaker,
-            MAct::Dos("net", ("Mreža", "Network")),
-            MAct::Dos("mount", ("Diskovi i stikovi", "Disks and sticks")),
-            MAct::Dos("part", ("Particije (PART)", "Partitions (PART)")),
-            MAct::Dos("iostat", ("Brzina diskova", "Disk speed")),
-            // Step 1212: one entry to fix the computer, the checks under it.
-            MAct::Dos("fixit", ("Popravi računar", "Fix my computer")),
-            MAct::Dos("syscheck", ("Provera sistema", "Check the system")),
-            MAct::Dos("assign", ("Sistemske fascikle (ASSIGN)", "System folders (ASSIGN)")),
-            MAct::Dos("startup", ("Start skripte (STARTUP)", "Start scripts (STARTUP)")),
-            MAct::Dos("secureboot", ("Lanac poverenja (Secure Boot)", "Chain of trust (Secure Boot)")),
+            MAct::Dos("clean", ("Domar › Čišćenje (CLEAN)", "Caretaker › Cleaning (CLEAN)")),
+            MAct::Dos("tasks groups", ("Domar › Grupe zadataka", "Caretaker › Task groups")),
             MAct::Dos("hwcheck", ("Ovaj računar", "This computer")),
             // Step 860: every device by class, live (neo-hw.library).
             MAct::Dos("hw", ("Uređaji (HW)", "Devices (HW)")),
             MAct::Dos("drivers", ("Drajveri i firmver", "Drivers and firmware")),
-            MAct::Dos("install plan", ("Instaliraj (plan)", "Install (plan)")),
-            MAct::Dos("install check", ("Instalirani Neo (provera)", "Installed Neo (check)")),
-            MAct::Dos("install update flash", ("Osveži Neo sa fleša", "Update Neo from a flash stick")),
+            // Step 868: the sound cards view and test.
+            MAct::Dos("sound cards", ("Zvučne karte", "Sound cards")),
+            MAct::X(&MAct::Dos("libstat", ("Biblioteke (LIBS:)", "Libraries (LIBS:)"))),
+            MAct::X(&MAct::Dos("profile", ("Profil procesora", "Processor profile"))),
+            MAct::X(&MAct::Dos("level", ("Nivo računara (LEVEL)", "This PC's level (LEVEL)"))),
+        ],
+    ),
+    (
+        ("Diskovi", "Disks"),
+        &[
+            MAct::Dos("mount", ("Diskovi i stikovi", "Disks and sticks")),
+            MAct::Dos("part", ("Particije (PART)", "Partitions (PART)")),
+            MAct::Dos("iostat", ("Brzina diskova", "Disk speed")),
+            MAct::Dos("diskhealth", ("Zdravlje diska (DISKHEALTH)", "Disk health (DISKHEALTH)")),
+            // Steps 869 and 870: disc images (neo-disc.library).
+            MAct::Dos("disc", ("Slike diskova (DISC)", "Disc images (DISC)")),
+            MAct::Dos("disc mount", ("Slika diska kao CD0:", "Disc image as CD0:")),
+            MAct::Dos("zip", ("ZIP arhive (ZIP)", "ZIP archives (ZIP)")),
+            MAct::X(&MAct::Dos(
+                "rescue gpt check nvme",
+                ("Spas tabele particija (SPAS)", "Partition table rescue (RESCUE)"),
+            )),
+        ],
+    ),
+    (
+        ("Mreža", "Network"),
+        &[
+            MAct::Dos("net", ("Mreža", "Network")),
+            MAct::Dos("wifi", ("Wi-Fi (WIFI)", "Wi-Fi (WIFI)")),
+            MAct::Dos("offline", ("Dan bez mreže", "Offline day")),
+            MAct::X(&MAct::Dos("ntp", ("Sat sa mreže (NTP)", "Clock from the network (NTP)"))),
+        ],
+    ),
+    (
+        ("Popravi i proveri", "Fix and check"),
+        &[
+            // Step 1212: one entry to fix the computer, the checks under it.
+            MAct::Dos("fixit", ("Popravi računar", "Fix my computer")),
+            MAct::Dos("syscheck", ("Provera sistema", "Check the system")),
+            MAct::Dos("whatnow", ("Šta sad? (posle greške)", "What now? (after an error)")),
+            MAct::Dos("undo list", ("Poništi… (Win+U)", "Undo… (Win+U)")),
+            MAct::X(&MAct::Dos("freeze", ("Zamrzni program (FREEZE)", "Freeze a program (FREEZE)"))),
+            MAct::X(&MAct::Dos("secureboot", ("Lanac poverenja (Secure Boot)", "Chain of trust (Secure Boot)"))),
+        ],
+    ),
+    (
+        ("Instalacija i osvežavanje", "Install and update"),
+        &[
+            // Steps 279, 280 and 342: Renewal and going back.
+            MAct::Dos("renewal", ("Obnova (šta donosi osvežavanje)", "Renewal (what an update brings)")),
+            MAct::Dos("renewal do", ("Obnova › Osveži", "Renewal › Update")),
+            MAct::Dos("renewal back", ("Obnova › Vrati raniju verziju", "Renewal › Go back")),
             MAct::Dos("install update", ("Osveži instalirani Neo", "Update the installed Neo")),
+            MAct::Dos("install update flash", ("Osveži Neo sa fleša", "Update Neo from a flash stick")),
+            MAct::Dos("install groups", ("Šta da instaliram (grupe)", "What to install (groups)")),
+            MAct::X(&MAct::Dos("install plan", ("Instaliraj (plan)", "Install (plan)"))),
+            MAct::X(&MAct::Dos("install check", ("Instalirani Neo (provera)", "Installed Neo (check)"))),
+        ],
+    ),
+    (
+        ("Pokretanje računara", "Starting the PC"),
+        &[
+            MAct::Dos("startup list", ("Šta se pokreće na startu", "What runs at start")),
+            MAct::Dos("speed budget", ("Brzina starta (SPEED)", "Start speed (SPEED)")),
             MAct::Dos("dualboot", ("Windows i Linux pored Nea", "Windows and Linux beside Neo")),
-            MAct::Dos("dualboot list", ("UEFI spisak za pokretanje", "UEFI boot list")),
-            // Step 757: no "Restart into Windows" here any more (the owner,
-            // 12 December 2026: it only invites mistakes, BitLocker asking
-            // for its key). A full restart through the BIOS instead, so the
-            // PC comes to the start menu, where Windows is one entry.
-            MAct::Dos("restart full", ("Restartuj računar (kroz BIOS)", "Restart the PC (through the BIOS)")),
             // Step 806: the start menu in the Neo look or the classic one.
             MAct::Dos(
                 "dualboot menu switch",
                 ("Izgled menija za start (Neo / klasičan)", "Start menu look (Neo / classic)"),
             ),
-            MAct::Dos("access", ("Pristupačnost", "Accessibility")),
-            MAct::Dos("notify", ("Obaveštenja", "Notifications")),
-            MAct::Dos("tester", ("Testerski sto", "Tester's desk")),
-            // Step 868: the sound cards view and test; step 861: LIBSTAT.
-            MAct::Dos("sound cards", ("Zvučne karte", "Sound cards")),
-            MAct::Dos("libstat", ("Biblioteke (LIBS:)", "Libraries (LIBS:)")),
-            // Step 852: Tools › Guides… (neo-guide.library).
-            MAct::Dos("wizard", ("Alati › Vodiči…", "Tools › Guides…")),
-            // Step 864: what programs can do (neo-lux.library).
-            MAct::Dos("lux", ("Alati › Radnje programa (LUX)", "Tools › Program actions (LUX)")),
-            // Step 865: Neo BASIC (neo-basic.library); step 878: what to install.
-            MAct::Dos("basic", ("Alati › Neo BASIC", "Tools › Neo BASIC")),
-            MAct::Dos("install groups", ("Šta da instaliram (grupe)", "What to install (groups)")),
-            // Steps 869 and 870: disc images (neo-disc.library).
-            MAct::Dos("disc", ("Slike diskova (DISC)", "Disc images (DISC)")),
-            // Steps 769 and 773: freeze a program by name, neo: links.
-            MAct::Dos("freeze", ("Zamrzni program (FREEZE)", "Freeze a program (FREEZE)")),
-            MAct::Dos("link", ("Alati › Napravi link (LINK)", "Tools › Make a link (LINK)")),
-            // Steps 245 to 247: your own assigns, templates, script blocks.
-            MAct::Dos("assign", ("Alati › Moje dodele (ASSIGN)", "Tools › My assigns (ASSIGN)")),
-            // Steps 764 and 248: file notes, old code pages to UTF-8.
-            MAct::Dos("filenote list", ("Alati › Beleške fajlova (FILENOTE)", "Tools › File notes (FILENOTE)")),
-            MAct::Dos(
-                "charsetconvert list",
-                ("Alati › Kodne strane (CHARSETCONVERT)", "Tools › Code pages (CHARSETCONVERT)"),
-            ),
-            // Steps 772 and 763: ZIP archives, the disk's health.
-            MAct::Dos("zip", ("Alati › ZIP arhive (ZIP)", "Tools › ZIP archives (ZIP)")),
-            MAct::Dos("diskhealth", ("Alati › Zdravlje diska (DISKHEALTH)", "Tools › Disk health (DISKHEALTH)")),
-            MAct::Dos(
-                "rescue gpt check nvme",
-                ("Alati › Spas tabele particija (SPAS)", "Tools › Partition table rescue (RESCUE)"),
-            ),
-            // Steps 250 and 770: the clock from the network, event scripts.
-            MAct::Dos("ntp", ("Alati › Sat sa mreže (NTP)", "Tools › Clock from the network (NTP)")),
-            MAct::Dos("events", ("Alati › Skripte događaja (EVENTS)", "Tools › Event scripts (EVENTS)")),
-            // Steps 279, 280 and 342: Renewal (what an update brings, one
-            // button, a differential file) and going back.
-            MAct::Dos("renewal", ("Obnova (šta donosi osvežavanje)", "Renewal (what an update brings)")),
-            MAct::Dos("renewal do", ("Obnova › Osveži", "Renewal › Update")),
-            MAct::Dos("renewal back", ("Obnova › Vrati raniju verziju", "Renewal › Go back")),
-            // Step 821: DreamCatcher Notes (Win+D adds one anywhere).
-            MAct::Dos("note list", ("DreamCatcher › Beleške (Win+D)", "DreamCatcher › Notes (Win+D)")),
-            MAct::Neo(PREFS_ITEM),
-            MAct::Dos("prefs advanced", ("Napredna podešavanja", "Advanced Prefs")),
-            MAct::Neo(RESTART_ITEM),
-            MAct::Neo(RESTART_ITEM + 1),
-            // Step 900: log off (the log off screen, then the lock).
-            MAct::Dos("logoff", ("Odjavi se…", "Log off…")),
-            // Steps 919 to 923: speed, undo, one search, what now.
-            MAct::Dos("speed budget", ("Brzina starta (SPEED)", "Start speed (SPEED)")),
-            MAct::Dos("undo list", ("Poništi… (Win+U)", "Undo… (Win+U)")),
-            MAct::Dos("whatnow", ("Šta sad? (posle greške)", "What now? (after an error)")),
+            // Step 757: a full restart through the BIOS, so the PC comes
+            // to the start menu, where Windows is one entry.
+            MAct::Dos("restart full", ("Restartuj računar (kroz BIOS)", "Restart the PC (through the BIOS)")),
+            MAct::X(&MAct::Dos("startup", ("Start skripte (STARTUP)", "Start scripts (STARTUP)"))),
+            MAct::X(&MAct::Dos("dualboot list", ("UEFI spisak za pokretanje", "UEFI boot list"))),
         ],
     ),
-    (("Prozor", "Window"), &[MAct::Win(0), MAct::Win(1), MAct::Win(2), MAct::Win(4), MAct::Win(3)]),
     (
-        ("Prikaz", "View"),
+        ("Alati", "Tools"),
         &[
-            MAct::Neo(LOOK_ITEM),
-            MAct::Neo(LOOK_START_ITEM),
-            MAct::Neo(LANG_ITEM),
-            MAct::Neo(EFFECTS_ITEM),
-            MAct::Neo(BACKDROP_ITEM),
-            MAct::Neo(GRAMOPHONE_ITEM),
-            MAct::Looks,
-            MAct::Dos("gfx", ("Ekran i grafička kartica", "Screen and card")),
-            MAct::Dos("gfx mode", ("Mod ekrana", "Screen mode")),
-            MAct::Dos("gfx card", ("Profil grafičke kartice", "Graphics card profile")),
-            MAct::Dos("profile", ("Profil procesora", "Processor profile")),
-            MAct::Dos("theme show", ("Tema iz fajla", "Theme file")),
-            // Step 875: the goodbye screens on shutting down.
-            MAct::Dos("goodbye", ("Ekrani za rastanak", "Goodbye screens")),
-            // Steps 862 and 863: neo-look and neo-locale.
-            MAct::Dos("look", ("Izgledi i njihove boje (LOOK)", "Looks and their colours (LOOK)")),
-            MAct::Dos("locale", ("Jezik i datumi (LOCALE)", "Language and dates (LOCALE)")),
-            MAct::BarOff,
-            // Steps 867, 871, 872: Gramophone's Edit mode, the synths and the
-            // pack (last, so the items above keep their places).
-            MAct::Dos("talas", ("Gramofon › Uredi zvuk (Talas)", "Gramophone › Edit sound (Wave)")),
-            MAct::Dos("ritam play", ("Gramofon › Ritam 8", "Gramophone › Ritam 8")),
-            // Step 867, second part: markers and regions.
-            MAct::Dos(
-                "talas marks",
-                ("Gramofon › Markeri i regioni (Talas)", "Gramophone › Markers and regions (Wave)"),
-            ),
-            // Step 739: JPEG photos (neo-jpeg.library, jpeg.datatype).
-            MAct::Dos("jpeg test", ("Fotografije › Proba JPEG-a", "Photos › JPEG test")),
-            // Steps 708 to 710: printers and the Serbian test page.
-            MAct::Dos("printers", ("Štampači", "Printers")),
-            MAct::Dos("print test to ram:probna.pcl", ("Štampači › Probna strana (PCL)", "Printers › Test page (PCL)")),
-            // Round 4: PCL XL (630), IPP and PWG raster (721, 751), status (711).
-            MAct::Dos(
-                "print test to ram:probna.pxl xl",
-                ("Štampači › Probna strana (PCL XL)", "Printers › Test page (PCL XL)"),
-            ),
-            MAct::Dos(
-                "print test to ram:probna.pwg ipp",
-                ("Štampači › Probna strana (IPP)", "Printers › Test page (IPP)"),
-            ),
-            MAct::Dos("printstatus", ("Štampači › Stanje (PRINTSTATUS)", "Printers › Status (PRINTSTATUS)")),
-            // Steps 738 and 741: webcams and who may use them.
-            MAct::Dos("camera", ("Kamera i dozvole (CAMERA)", "Camera and permissions (CAMERA)")),
-            // Step 748: the Knowledge Library, Neo's own ZIM first.
-            MAct::Dos("know boot:tools/neo-znanje.zim", ("Biblioteka znanja (KNOW)", "Knowledge Library (KNOW)")),
-            // Steps 752, 879, 631: scanning, the Treasury shelf, fonts.
-            MAct::Dos("scan", ("Skener (SCAN, eSCL)", "Scanner (SCAN, eSCL)")),
-            MAct::Dos("treasury", ("Riznica › Polica", "Treasury › Shelf")),
-            MAct::Dos("fonts", ("Fontovi (FONTS)", "Fonts (FONTS)")),
-            MAct::Dos("wifi", ("Mreža › Wi-Fi (WIFI)", "Network › Wi-Fi (WIFI)")),
-            MAct::Dos("sound map", ("Gramofon › Mapa zvuka", "Gramophone › Sound map")),
-            // Round 5: the level, start, cleaning, task groups, Neo Zen.
-            MAct::Dos("level", ("Nivo računara (LEVEL)", "This PC's level (LEVEL)")),
-            MAct::Dos("startup list", ("Šta se pokreće na startu", "What runs at start")),
-            MAct::Dos("clean", ("Domar › Čišćenje (CLEAN)", "Caretaker › Cleaning (CLEAN)")),
-            MAct::Dos("tasks groups", ("Domar › Grupe zadataka", "Caretaker › Task groups")),
-            MAct::Dos("zen", ("Neo Zen", "Neo Zen")),
-            // Round 6: clips, disc images as CD0:, testing with notes,
-            // where screen pictures go.
-            MAct::Dos("clips", ("Isečci (CLIPS)", "Clips (CLIPS)")),
-            MAct::Dos("disc mount", ("Slika diska kao CD0:", "Disc image as CD0:")),
+            // Step 852: Guides (neo-guide.library); step 821: Notes.
+            MAct::Dos("wizard", ("Vodiči…", "Guides…")),
+            MAct::Dos("note list", ("DreamCatcher › Beleške (Win+D)", "DreamCatcher › Notes (Win+D)")),
+            MAct::Dos("basic", ("Neo BASIC", "Neo BASIC")),
+            MAct::Dos("tester", ("Testerski sto", "Tester's desk")),
             MAct::Dos("tester go", ("Testerski sto › Kreni", "Tester's desk › Go")),
             MAct::Dos("tester export", ("Testerski sto › Izvoz na USB (TXT)", "Tester's desk › Export to USB (TXT)")),
-            MAct::Grab(false),
-            MAct::Grab(true),
-            MAct::Dos("grab to", ("Snimak ekrana › Gde (Win+Shift+P)", "Screen picture › Where (Win+Shift+P)")),
-            MAct::Dos("calendar", ("Kalendar i praznici", "Calendar and holidays")),
-            MAct::Dos("energy", ("Meter › Energija (W)", "Meter › Energy (W)")),
-            MAct::Dos("offline", ("Dan bez mreže", "Offline day")),
-            MAct::Dos("spell list", ("Pravopis (česte greške)", "Spelling (common mistakes)")),
-            MAct::Dos("sheet", ("Tablica (CSV sa formulama)", "Sheet (CSV with formulas)")),
-            // Steps 991 to 998: Quick panel, settings in place, pages, faces.
-            MAct::Dos("quick", ("Brzi panel (Win+A)", "Quick panel (Win+A)")),
-            MAct::Dos("prefs here", ("Podešavanja ovog programa (Win+,)", "Settings of this program (Win+,)")),
+            MAct::X(&MAct::Dos("lux", ("Radnje programa (LUX)", "Program actions (LUX)"))),
+            MAct::X(&MAct::Dos("link", ("Napravi link (LINK)", "Make a link (LINK)"))),
+            // Steps 245 to 247: assigns (the menu had ASSIGN twice).
+            MAct::X(&MAct::Dos("assign", ("Dodele i fascikle (ASSIGN)", "Assigns and folders (ASSIGN)"))),
+            MAct::X(&MAct::Dos("filenote list", ("Beleške fajlova (FILENOTE)", "File notes (FILENOTE)"))),
+            MAct::X(&MAct::Dos(
+                "charsetconvert list",
+                ("Kodne strane (CHARSETCONVERT)", "Code pages (CHARSETCONVERT)"),
+            )),
+            MAct::X(&MAct::Dos("events", ("Skripte događaja (EVENTS)", "Event scripts (EVENTS)"))),
+        ],
+    ),
+    // 7-12: View.
+    (
+        ("Izgled", "Look"),
+        &[
+            MAct::Neo(LOOK_START_ITEM),
+            MAct::Dos("theme central", ("Centrala tema", "Theme Central")),
+            MAct::Dos("era", ("Vremeplov izgleda", "Time machine of looks")),
+            MAct::Dos("setenv save look starke", ("Izgled › Starke", "Look › Starke")),
+            MAct::Dos("setenv save look bright", ("Izgled › Svetlo okno", "Look › Bright Pane")),
+            MAct::X(&MAct::Dos("look", ("Izgledi i njihove boje (LOOK)", "Looks and their colours (LOOK)"))),
+            MAct::X(&MAct::Dos("theme show", ("Tema iz fajla", "Theme file"))),
+            MAct::X(&MAct::Dos("pointer edit", ("Uređivač pokazivača", "Pointer editor"))),
+        ],
+    ),
+    (
+        ("Radna površina", "Desk"),
+        &[
+            MAct::Neo(BACKDROP_ITEM),
+            MAct::Dos("resident next", ("Stanar (sledeći)", "Resident (next)")),
             MAct::Dos("desk pages 3", ("Tri strane: Rad · Omiljeno · Igra", "Three pages: Work · Favourites · Play")),
             MAct::Dos("desk pages 1", ("Jedna strana radne površine", "One desk page")),
             MAct::Dos("clock digital", ("Sat › Brojevi na preklop", "Clock › Flip counter")),
             MAct::Dos("clock analog", ("Sat › Kazaljke", "Clock › Dial")),
             MAct::Dos("meter gauges", ("Merač › Kazaljka (uklj/isklj)", "Meter › Dial (on/off)")),
-            MAct::Dos("effects more", ("Animacije: više", "Animations: more")),
-            MAct::Dos("effects fewer", ("Animacije: manje", "Animations: fewer")),
-            MAct::Dos("setenv save look starke", ("Izgled › Starke", "Look › Starke")),
-            MAct::Dos("setenv save look bright", ("Izgled › Svetlo okno", "Look › Bright Pane")),
-            // Round 8: the pointer editor (371), the Spectrum's CLASH (308),
-            // the ICE stipple (267), Quill (194 to 197).
-            MAct::Dos("pointer edit", ("Uređivač pokazivača", "Pointer editor")),
-            // Round 9: Theme Central (439) and the time machine (440).
-            MAct::Dos("theme central", ("Centrala tema", "Theme Central")),
-            MAct::Dos("era", ("Vremeplov izgleda", "Time machine of looks")),
-            // Round 10: the resident (620) and the look's animation (600).
-            MAct::Dos("resident next", ("Stanar (sledeći)", "Resident (next)")),
-            MAct::Dos("anim", ("Animacija izgleda", "The look's animation")),
-            MAct::Dos("soundset auto", ("Zvuci izgleda", "The look's sounds")),
-            // Round 11: the screen saver (283), Concert (313), trust (359).
-            MAct::Dos("saver test", ("Čuvar ekrana (proba)", "Screen saver (try)")),
-            MAct::Dos("concert on", ("Gramofon › Koncert", "Gramophone › Concert")),
-            MAct::Dos("trust on", ("Boje poverenja", "Trust colours")),
-            MAct::Dos("clash", ("Spectrum › CLASH", "Spectrum › CLASH")),
-            MAct::Dos("ice stipple on", ("ICE › Šara na stolu", "ICE › Desk stipple")),
-            MAct::Dos("quill", ("Pero (tekst, Markdown, izvoz)", "Quill (text, Markdown, export)")),
+            MAct::Dos("quick", ("Brzi panel (Win+A)", "Quick panel (Win+A)")),
+            MAct::Dos("zen", ("Neo Zen", "Neo Zen")),
+            MAct::BarOff,
         ],
     ),
     (
+        ("Pokret i zvuk", "Motion and sound"),
+        &[
+            MAct::Neo(EFFECTS_ITEM),
+            MAct::Dos("effects fewer", ("Animacije: manje", "Animations: fewer")),
+            MAct::Dos("effects more", ("Animacije: više", "Animations: more")),
+            MAct::Dos("anim", ("Animacija izgleda", "The look's animation")),
+            MAct::Dos("soundset auto", ("Zvuci izgleda", "The look's sounds")),
+            MAct::Dos("saver test", ("Čuvar ekrana (proba)", "Screen saver (try)")),
+            // Step 875: the goodbye screens on shutting down.
+            MAct::Dos("goodbye", ("Ekrani za rastanak", "Goodbye screens")),
+        ],
+    ),
+    (
+        ("Ekran", "Screen"),
+        &[
+            MAct::Grab(false),
+            MAct::Grab(true),
+            MAct::Dos("grab to", ("Snimak ekrana › Gde (Win+Shift+P)", "Screen picture › Where (Win+Shift+P)")),
+            MAct::Dos("gfx", ("Ekran i grafička kartica", "Screen and card")),
+            MAct::Dos("gfx mode", ("Mod ekrana", "Screen mode")),
+            MAct::X(&MAct::Dos("gfx card", ("Profil grafičke kartice", "Graphics card profile"))),
+        ],
+    ),
+    (
+        ("Jezik i pismo", "Language and script"),
+        &[
+            MAct::Dos("locale", ("Jezik i datumi (LOCALE)", "Language and dates (LOCALE)")),
+            MAct::Dos("fonts", ("Fontovi (FONTS)", "Fonts (FONTS)")),
+            MAct::Dos("spell list", ("Pravopis (česte greške)", "Spelling (common mistakes)")),
+        ],
+    ),
+    (
+        ("Za stare izglede", "Retro touches"),
+        &[
+            MAct::Dos("trust on", ("Boje poverenja", "Trust colours")),
+            MAct::Dos("ice stipple on", ("ICE › Šara na stolu", "ICE › Desk stipple")),
+            MAct::Dos("clash", ("Spectrum › CLASH", "Spectrum › CLASH")),
+        ],
+    ),
+    // 13-16: Programs.
+    (
+        ("Gramofon", "Gramophone"),
+        &[
+            MAct::Neo(GRAMOPHONE_ITEM),
+            // Steps 867, 871, 872: Gramophone's Edit mode and the synths.
+            MAct::Dos("talas", ("Uredi zvuk (Talas)", "Edit sound (Wave)")),
+            MAct::Dos("ritam play", ("Ritam 8", "Ritam 8")),
+            MAct::Dos("sound map", ("Mapa zvuka", "Sound map")),
+            MAct::Dos("concert on", ("Koncert", "Concert")),
+            MAct::X(&MAct::Dos("talas marks", ("Markeri i regioni (Talas)", "Markers and regions (Wave)"))),
+        ],
+    ),
+    (
+        ("Pisanje i brojevi", "Writing and numbers"),
+        &[
+            MAct::Dos("quill", ("Pero (tekst, Markdown, izvoz)", "Quill (text, Markdown, export)")),
+            MAct::Dos("sheet", ("Tablica (CSV sa formulama)", "Sheet (CSV with formulas)")),
+            MAct::Dos("calendar", ("Kalendar i praznici", "Calendar and holidays")),
+            MAct::Dos("clips", ("Isečci (CLIPS)", "Clips (CLIPS)")),
+        ],
+    ),
+    (
+        ("Slike i znanje", "Pictures and knowledge"),
+        &[
+            // Step 739: JPEG photos (neo-jpeg.library, jpeg.datatype).
+            MAct::Dos("jpeg test", ("Fotografije › Proba JPEG-a", "Photos › JPEG test")),
+            // Step 748: the Knowledge Library, Neo's own ZIM first.
+            MAct::Dos("know boot:tools/neo-znanje.zim", ("Biblioteka znanja (KNOW)", "Knowledge Library (KNOW)")),
+            MAct::Dos("treasury", ("Riznica › Polica", "Treasury › Shelf")),
+        ],
+    ),
+    (
+        ("Uređaji", "Devices"),
+        &[
+            // Steps 708 to 711, 630, 721, 751: printers.
+            MAct::Dos("printers", ("Štampači", "Printers")),
+            MAct::Dos("print test to ram:probna.pcl", ("Štampači › Probna strana (PCL)", "Printers › Test page (PCL)")),
+            MAct::Dos("printstatus", ("Štampači › Stanje (PRINTSTATUS)", "Printers › Status (PRINTSTATUS)")),
+            MAct::Dos("scan", ("Skener (SCAN, eSCL)", "Scanner (SCAN, eSCL)")),
+            // Steps 738 and 741: webcams and who may use them.
+            MAct::Dos("camera", ("Kamera i dozvole (CAMERA)", "Camera and permissions (CAMERA)")),
+            MAct::Dos("energy", ("Merač › Energija (W)", "Meter › Energy (W)")),
+            MAct::X(&MAct::Dos(
+                "print test to ram:probna.pxl xl",
+                ("Štampači › Probna strana (PCL XL)", "Printers › Test page (PCL XL)"),
+            )),
+            MAct::X(&MAct::Dos(
+                "print test to ram:probna.pwg ipp",
+                ("Štampači › Probna strana (IPP)", "Printers › Test page (IPP)"),
+            )),
+        ],
+    ),
+    // 17-20: Help (headings in the menu, no submenus).
+    (
         ("Pomoć", "Help"),
         &[
-            MAct::Neo(2),
-            MAct::Neo(TOUR_ITEM),
-            MAct::Recnik,
-            MAct::Dos("help topics", ("Pomoć za ceo sistem", "Help for the system")),
-            MAct::Dos("thumb", ("Sličice", "Thumbnails")),
-            MAct::Dos("guru", ("Poslednji pad (GURU)", "Last crash (GURU)")),
-            // Step 876: About Voyager, the homage.
-            MAct::Dos("voyager", ("O Putniku (Voyager)", "About Voyager (Putnik)")),
             // Step 733: the short help of the program in front (F1).
             MAct::HelpThis,
-            // Step 813: a bug report, written, never sent.
-            MAct::Dos("bugreport", ("Prijavi grešku…", "Report a bug…")),
+            MAct::Neo(2),
             // Step 921: one search across the system.
             MAct::Dos("find all", ("Traži svuda… (Win+Space)", "Search everywhere… (Win+Space)")),
         ],
     ),
+    (("Učenje", "Learning"), &[MAct::Neo(TOUR_ITEM), MAct::Recnik, MAct::Dos("thumb", ("Sličice", "Thumbnails"))]),
+    (
+        ("Kad nešto ne radi", "When something goes wrong"),
+        &[
+            MAct::Dos("guru", ("Poslednji pad (GURU)", "Last crash (GURU)")),
+            // Step 813: a bug report, written, never sent.
+            MAct::Dos("bugreport", ("Prijavi grešku…", "Report a bug…")),
+        ],
+    ),
+    // Step 876: About Voyager, the homage.
+    (("O…", "About…"), &[MAct::Dos("voyager", ("O Putniku (Voyager)", "About Voyager (Putnik)"))]),
+];
+
+/// The menus on the bar: the title, the items on top (groups as
+/// `MAct::Sub`), and whether its groups are always shown in place, as
+/// headings (Help: ten items need no submenus).
+const MBAR: [((&str, &str), &[MAct], bool); 5] = [
+    (
+        ("Neo", "Neo"),
+        &[
+            MAct::Neo(1),
+            MAct::Neo(0),
+            MAct::Prefs,
+            MAct::Sub(0),
+            MAct::Sub(1),
+            MAct::Sub(2),
+            MAct::Sub(3),
+            MAct::Sub(4),
+            MAct::Sub(5),
+            MAct::Sub(6),
+            MAct::Neo(RESTART_ITEM),
+            // Step 900: log off (the log off screen, then the lock).
+            MAct::Dos("logoff", ("Odjavi se…", "Log off…")),
+            MAct::Neo(RESTART_ITEM + 1),
+            MAct::More,
+        ],
+        false,
+    ),
+    (("Prozor", "Window"), &[MAct::Win(0), MAct::Win(1), MAct::Win(2), MAct::Win(4), MAct::Win(3)], false),
+    (
+        ("Prikaz", "View"),
+        &[
+            MAct::Neo(LOOK_ITEM),
+            MAct::Looks,
+            MAct::Neo(LANG_ITEM),
+            MAct::Sub(7),
+            MAct::Sub(8),
+            MAct::Sub(9),
+            MAct::Sub(10),
+            MAct::Sub(11),
+            MAct::X(&MAct::Sub(12)),
+            MAct::More,
+        ],
+        false,
+    ),
+    (
+        ("Programi", "Programs"),
+        &[
+            MAct::Sub(13),
+            MAct::Sub(14),
+            MAct::Sub(15),
+            MAct::Sub(16),
+            // Step 992: the settings of the program in front, in place.
+            MAct::Dos("prefs here", ("Podešavanja ovog programa (Win+,)", "Settings of this program (Win+,)")),
+            MAct::More,
+        ],
+        false,
+    ),
+    (("Pomoć", "Help"), &[MAct::Sub(17), MAct::Sub(18), MAct::Sub(19), MAct::Sub(20), MAct::More], true),
 ];
 /// The narrowest a pulled-down menu is.
 const MBAR_MENU_W: i32 = 200;
+
+// The menus' own settings (steps 1375 to 1377): More options… (the Prefs
+// window on its Menus icon) or `MENU SET` in Neo DOS, kept in ENVARC:.
+/// Groups in place, as headings, instead of submenus.
+static MENU_FLAT: AtomicBool = AtomicBool::new(false);
+/// Expert items shown (step 1217's switch, for the menus).
+static MENU_EXPERT: AtomicBool = AtomicBool::new(false);
+/// Command names in brackets shown: "Particije (PART)".
+static MENU_NAMES: AtomicBool = AtomicBool::new(false);
+/// Shortcuts in brackets shown: "Poništi… (Win+U)".
+static MENU_KEYS: AtomicBool = AtomicBool::new(true);
+/// A submenu opens when the pointer comes over its group, not only on a
+/// click.
+static MENU_HOVER: AtomicBool = AtomicBool::new(false);
+/// How many favourites at the top of a menu (step 1377), 0 to 5.
+static MENU_FAVS: AtomicU64 = AtomicU64::new(3);
+/// Groups taken out of their menus: bit k is `MGROUPS[k]`.
+static MENU_HIDE: AtomicU64 = AtomicU64::new(0);
+/// The submenu open: its group + 1, or 0.
+static MBAR_SUB: AtomicU64 = AtomicU64::new(0);
+/// How often each group item was chosen since the start (k * 16 + i), for
+/// the favourites.
+static FAV_USE: [core::sync::atomic::AtomicU8; 21 * 16] = [const { core::sync::atomic::AtomicU8::new(0) }; 21 * 16];
+const NO_FAV: u16 = u16::MAX;
+
+/// One row of a pulled-down menu: an item (with its place among the group
+/// items, for the favourites) or a heading.
+#[derive(Clone, Copy, PartialEq)]
+enum MRow {
+    Act(MAct, u16),
+    Head((&'static str, &'static str)),
+}
+const MROWS: usize = 96;
+
+/// An expert item's own action, and whether it may show now.
+fn unwrap_x(a: MAct) -> Option<MAct> {
+    match a {
+        MAct::X(inner) => MENU_EXPERT.load(Ordering::Relaxed).then_some(*inner),
+        a => Some(a),
+    }
+}
+
+/// A group's items that show now: (place in the group, item).
+fn group_items(k: usize) -> impl Iterator<Item = (usize, MAct)> {
+    MGROUPS[k].1.iter().enumerate().filter_map(|(i, a)| unwrap_x(*a).map(|a| (i, a)))
+}
+
+/// Opens menu `t` + 1 (0 closes), its submenu closed.
+fn mbar_pull(t: u64) {
+    MBAR_OPEN.store(t, Ordering::Relaxed);
+    MBAR_SUB.store(0, Ordering::Relaxed);
+}
+
+/// The rows of menu `t` as they show now: the favourites (step 1377), the
+/// items on top, the groups as submenus or, flat (and always in Help), as
+/// headings with their items.
+fn mbar_rows(t: usize) -> ([MRow; MROWS], usize) {
+    let mut rows = [MRow::Head(("", "")); MROWS];
+    let mut n = 0;
+    let mut push = |r: MRow, n: &mut usize| {
+        if *n < MROWS {
+            rows[*n] = r;
+            *n += 1;
+        }
+    };
+    let (_, items, headings) = MBAR[t];
+    let flat = headings || MENU_FLAT.load(Ordering::Relaxed);
+    let hide = MENU_HIDE.load(Ordering::Relaxed);
+    // Favourites: the group items of this menu chosen most since the start.
+    let want = MENU_FAVS.load(Ordering::Relaxed).min(5) as usize;
+    let mut favs: [(u8, u16, MAct); 5] = [(0, NO_FAV, MAct::More); 5];
+    for a in items.iter().filter_map(|a| unwrap_x(*a)) {
+        if let MAct::Sub(k) = a {
+            if hide >> k & 1 != 0 {
+                continue;
+            }
+            for (i, item) in group_items(k) {
+                let id = (k * 16 + i) as u16;
+                let used = FAV_USE[id as usize].load(Ordering::Relaxed);
+                if used == 0 || want == 0 {
+                    continue;
+                }
+                if let Some(slot) = (0..want).min_by_key(|&s| favs[s].0).filter(|&s| favs[s].0 < used) {
+                    favs[slot] = (used, id, item);
+                }
+            }
+        }
+    }
+    favs[..want].sort_unstable_by(|a, b| b.0.cmp(&a.0));
+    if favs[..want].iter().any(|f| f.0 > 0) {
+        push(MRow::Head(("Omiljeno", "Favourites")), &mut n);
+        for f in favs[..want].iter().filter(|f| f.0 > 0) {
+            push(MRow::Act(f.2, f.1), &mut n);
+        }
+    }
+    for a in items.iter().filter_map(|a| unwrap_x(*a)) {
+        match a {
+            MAct::Sub(k) if hide >> k & 1 != 0 => {}
+            MAct::Sub(k) if flat => {
+                push(MRow::Head(MGROUPS[k].0), &mut n);
+                for (i, item) in group_items(k) {
+                    push(MRow::Act(item, (k * 16 + i) as u16), &mut n);
+                }
+            }
+            a => push(MRow::Act(a, NO_FAV), &mut n),
+        }
+    }
+    (rows, n)
+}
+
+/// Takes the brackets a person did not ask for out of an item's words:
+/// command names ("(PART)", one word in capitals) unless *Command names*
+/// is on, shortcuts ("(Win+U)", "(F1)") unless *Shortcuts* is on.
+fn menu_clean(text: &str) -> lang::Txt {
+    let names = MENU_NAMES.load(Ordering::Relaxed);
+    let keys = MENU_KEYS.load(Ordering::Relaxed);
+    let mut t = lang::Txt::new();
+    let mut rest = text;
+    while let Some(open) = rest.find(" (") {
+        let Some(close) = rest[open..].find(')').map(|c| open + c) else { break };
+        let inner = &rest[open + 2..close];
+        let key = inner.starts_with("Win") || inner.starts_with("Ctrl") || (inner.len() <= 3 && inner.starts_with('F'));
+        let name = !key
+            && !inner.contains(' ')
+            && inner.chars().count() >= 3
+            && !inner.chars().any(|c| c.is_lowercase())
+            && !["PCL", "IPP", "TXT", "CSV", "USB"].contains(&inner);
+        t.push(&rest[..open]);
+        if !(key && !keys || name && !names) {
+            t.push(&rest[open..=close]);
+        }
+        rest = &rest[close + 1..];
+    }
+    t.push(rest);
+    t
+}
+
+/// A row's words, cleaned (a group's "›" is drawn at the row's end).
+fn mrow_words(r: MRow) -> (lang::Txt, lang::Txt) {
+    match r {
+        MRow::Head((sr, en)) => (menu_clean(sr), menu_clean(en)),
+        MRow::Act(a, _) => {
+            let (sr, en) = mbar_words(a);
+            (menu_clean(sr.as_str()), menu_clean(en))
+        }
+    }
+}
+
+/// How many characters a pair takes in the language shown.
+fn pair_len(sr: &str, en: &str) -> usize {
+    let (a, b) = (sr.chars().count(), en.chars().count());
+    if lang::get() == lang::BOTH {
+        a + 3 + b
+    } else if lang::one(sr, en).is_some_and(|t| t.as_str() == en) {
+        b
+    } else {
+        a
+    }
+}
 
 /// A pulled-down menu as wide as its longest item, in the language shown
 /// (both languages make it wider; the owner's S-162 report: items were cut
 /// off at 320 pixels), never past the right edge of the desk.
 fn mbar_menu_w(t: usize) -> i32 {
-    let both = lang::get() == lang::BOTH;
-    let longest = MBAR[t]
-        .1
+    let (rows, n) = mbar_rows(t);
+    let longest = rows[..n]
         .iter()
-        .map(|a| {
-            let (sr, en) = mbar_words(*a);
-            let (a, b) = (sr.as_str().chars().count(), en.chars().count());
-            if both {
-                a + 3 + b
-            } else if lang::one(sr.as_str(), en).is_some_and(|t| t.as_str() == en) {
-                b
-            } else {
-                a
-            }
+        .map(|r| {
+            let (sr, en) = mrow_words(*r);
+            pair_len(sr.as_str(), en.as_str()) + if matches!(r, MRow::Act(MAct::Sub(_), _)) { 3 } else { 0 }
         })
         .max()
         .unwrap_or(0) as i32;
@@ -3899,7 +4163,7 @@ fn mbar_menu_w(t: usize) -> i32 {
 /// 800x600 and its last items could not be reached): (left, column width,
 /// rows per column, columns), kept inside the desk.
 fn mbar_layout(t: usize) -> (i32, i32, usize, usize) {
-    let n = MBAR[t].1.len().max(1);
+    let n = mbar_rows(t).1.max(1);
     let rows = (((desk_h() - MBAR_H - 8 - 5 - 44) / ITEM_H).max(1) as usize).min(n);
     let cols = n.div_ceil(rows);
     let cw = mbar_menu_w(t);
@@ -3926,7 +4190,7 @@ fn desk_top() -> i32 {
 /// A title's place on the bar: x and width.
 fn mbar_title_x(t: usize) -> (i32, i32) {
     let mut x = 8;
-    for (k, ((sr, en), _)) in MBAR.iter().enumerate() {
+    for (k, ((sr, en), _, _)) in MBAR.iter().enumerate() {
         let w = lang::pick_one(sr, en).as_str().chars().count() as i32 * 8 + 20;
         if k == t {
             return (x, w);
@@ -3952,16 +4216,56 @@ fn mbar_menu_at(t: usize) -> Rect {
     (x, MBAR_H, cw * cols as i32 + 4, ITEM_H * rows as i32 + 8 + 5)
 }
 
-/// The bar and, if one is open, its menu: what to draw again.
+/// The row of group `k` in menu `t`: its column's left and its top.
+fn mbar_group_row(t: usize, k: usize) -> Option<(i32, i32)> {
+    let (x, cw, rows, _) = mbar_layout(t);
+    let (r, n) = mbar_rows(t);
+    let i = r[..n].iter().position(|r| *r == MRow::Act(MAct::Sub(k), NO_FAV))?;
+    Some((x + (i / rows) as i32 * cw, MBAR_H + 4 + (i % rows) as i32 * ITEM_H))
+}
+
+/// The open submenu's place (with its shadow): to the right of its group,
+/// or to the left when the desk ends.
+fn mbar_sub_at(t: usize, k: usize) -> Rect {
+    let n = group_items(k).count().max(1) as i32;
+    let longest = group_items(k)
+        .map(|(_, a)| {
+            let (sr, en) = mrow_words(MRow::Act(a, 0));
+            pair_len(sr.as_str(), en.as_str())
+        })
+        .max()
+        .unwrap_or(0) as i32;
+    let w = (longest * 8 + 24).max(MBAR_MENU_W).min(desk_w() / 2);
+    let h = ITEM_H * n + 8;
+    let (_, cw, _, _) = mbar_layout(t);
+    let (cx, cy) = mbar_group_row(t, k).unwrap_or((0, MBAR_H));
+    // No room on the right: against the desk's right edge, over the
+    // menu's right part, its group names still showing.
+    let x = if cx + cw + w + 4 <= desk_w() {
+        cx + cw - 2
+    } else {
+        (desk_w() - w - 6).max(cx + 140).min(desk_w() - w - 4).max(0)
+    };
+    let y = (cy - 4).min(desk_h() - 41 - h - 5).max(MBAR_H);
+    (x, y, w + 4, h + 5)
+}
+
+/// The bar and, if one is open, its menu and submenu: what to draw again.
 fn mbar_area() -> Rect {
     let bar = (0, 0, desk_w(), MBAR_H + 1);
     match MBAR_OPEN.load(Ordering::Relaxed) {
         0 => bar,
-        t => union(bar, mbar_menu_at(t as usize - 1)),
+        t => {
+            let r = union(bar, mbar_menu_at(t as usize - 1));
+            match MBAR_SUB.load(Ordering::Relaxed) {
+                0 => r,
+                k => union(r, mbar_sub_at(t as usize - 1, k as usize - 1)),
+            }
+        }
     }
 }
 
-fn mbar_item(t: usize, (px, py): (i32, i32)) -> Option<MAct> {
+fn mbar_item(t: usize, (px, py): (i32, i32)) -> Option<MRow> {
     let (x, cw, rows, cols) = mbar_layout(t);
     let y = MBAR_H;
     let row = (py - y - 4).div_euclid(ITEM_H);
@@ -3969,7 +4273,78 @@ fn mbar_item(t: usize, (px, py): (i32, i32)) -> Option<MAct> {
     if px < x || col >= cols as i32 || py < y + 4 || row >= rows as i32 {
         return None;
     }
-    MBAR[t].1.get(col as usize * rows + row as usize).copied()
+    let (r, n) = mbar_rows(t);
+    let i = col as usize * rows + row as usize;
+    (i < n).then(|| r[i])
+}
+
+/// The item of the open submenu under the pointer, with its favourite id.
+fn mbar_sub_item(t: usize, k: usize, (px, py): (i32, i32)) -> Option<(MAct, u16)> {
+    let (x, y, w, _) = mbar_sub_at(t, k);
+    if px < x || px >= x + w - 4 || py < y + 4 {
+        return None;
+    }
+    let row = ((py - y - 4) / ITEM_H) as usize;
+    group_items(k).nth(row).map(|(i, a)| (a, (k * 16 + i) as u16))
+}
+
+/// Whether a point is on the open submenu.
+fn on_sub(t: usize, p: (i32, i32)) -> bool {
+    match MBAR_SUB.load(Ordering::Relaxed) {
+        0 => false,
+        k => {
+            let (x, y, w, h) = mbar_sub_at(t, k as usize - 1);
+            (x..x + w).contains(&p.0) && (y..y + h).contains(&p.1)
+        }
+    }
+}
+
+/// Draws one menu row at (ix, iy) in a column `cw` wide.
+fn draw_mrow(s: &Screen, r: MRow, (ix, iy): (i32, i32), cw: i32, lit: bool) {
+    if lit {
+        s.rect(ix + 2, iy, cw - 4, ITEM_H - 1, pal().accent);
+    }
+    let (ink, muted) = if lit { (pal().page, pal().page) } else { (pal().ink, pal().muted) };
+    let (sr, en) = mrow_words(r);
+    let heading = matches!(r, MRow::Head(_));
+    let (ink, x0) = if heading { (pal().accent, ix + 8) } else { (ink, ix + 12) };
+    let group = matches!(r, MRow::Act(MAct::Sub(_), _));
+    if group {
+        s.text(ix + cw - 18, iy + 5, "›", 1, ink);
+    }
+    let room = ((cw - if group { 40 } else { 16 }) / 8).max(4) as usize;
+    let sr = cut(sr.as_str(), room);
+    let en = en.as_str();
+    if lang::get() == lang::BOTH && sr.chars().count() + 3 + en.chars().count() > room {
+        // Both languages in a narrow column ran into the next column
+        // (Prikaz on 800x600, 24 December 2026): the English part
+        // gets what is left, or the line stays Serbian.
+        let left = room.saturating_sub(sr.chars().count() + 3);
+        if left >= 6 {
+            let after = s.text(x0, iy + 5, sr, 1, ink);
+            let after = s.text(after, iy + 5, " · ", 1, muted);
+            s.text(after, iy + 5, cut(en, left), 1, muted);
+        } else {
+            s.text(x0, iy + 5, sr, 1, ink);
+        }
+    } else {
+        lang::draw(s, x0, iy + 5, (sr, cut(en, room)), ink, muted);
+    }
+}
+
+/// Whether a line goes above row `i`: before the groups, after them,
+/// before Restart, More options… and the headings.
+fn mrow_line(rows: &[MRow], i: usize) -> bool {
+    if i == 0 {
+        return false;
+    }
+    let sub = |r: &MRow| matches!(r, MRow::Act(MAct::Sub(_), _));
+    match rows[i] {
+        MRow::Head(_) => true,
+        MRow::Act(MAct::More | MAct::Win(2) | MAct::Neo(RESTART_ITEM), _) => true,
+        MRow::Act(MAct::Dos("prefs here", _), _) => true,
+        r => sub(&r) != sub(&rows[i - 1]) && !matches!(rows[i - 1], MRow::Head(_)),
+    }
 }
 
 fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
@@ -4014,6 +4389,22 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
             let mut t = lang::Txt::new();
             t.push("Ovaj program (F1)");
             (t, "This program (F1)")
+        }
+        MAct::Sub(k) => {
+            let mut t = lang::Txt::new();
+            t.push(MGROUPS[k].0 .0);
+            (t, MGROUPS[k].0 .1)
+        }
+        MAct::X(a) => mbar_words(*a),
+        MAct::Prefs => {
+            let mut t = lang::Txt::new();
+            t.push("Podešavanja…");
+            (t, "Prefs…")
+        }
+        MAct::More => {
+            let mut t = lang::Txt::new();
+            t.push("Više opcija…");
+            (t, "More options…")
         }
         MAct::Grab(video) => {
             let mut t = lang::Txt::new();
@@ -4068,7 +4459,7 @@ fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
     let open = MBAR_OPEN.load(Ordering::Relaxed) as usize;
     s.rect(0, 0, desk_w(), MBAR_H, pal().page);
     s.rect(0, MBAR_H, desk_w(), 1, pal().line);
-    for (t, ((sr, en), _)) in MBAR.iter().enumerate() {
+    for (t, ((sr, en), _, _)) in MBAR.iter().enumerate() {
         let (x, w) = mbar_title_x(t);
         let lit = open == t + 1;
         if lit {
@@ -4098,33 +4489,752 @@ fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
     s.rect(x, y, w, h, pal().page);
     s.frame(x, y, w, h, pal().line);
     let (_, cw, rows, _) = mbar_layout(t);
-    for (k, a) in MBAR[t].1.iter().enumerate() {
+    let (list, n) = mbar_rows(t);
+    let sub = MBAR_SUB.load(Ordering::Relaxed) as usize;
+    for (k, r) in list[..n].iter().enumerate() {
         let (col, row) = ((k / rows) as i32, (k % rows) as i32);
         let (ix, iy) = (x + col * cw, y + 4 + row * ITEM_H);
         if col > 0 && row == 0 {
             s.rect(ix, y + 4, 1, h - 8, pal().line);
         }
-        if matches!(a, MAct::BarOff | MAct::Win(2)) || *a == MAct::Neo(RESTART_ITEM) {
+        if row > 0 && mrow_line(&list[..n], k) {
             s.rect(ix + 6, iy - 1, cw - 12, 1, pal().line);
         }
-        let (sr, en) = mbar_words(*a);
-        let room = ((cw - 16) / 8).max(4) as usize;
-        let sr = cut(sr.as_str(), room);
-        if lang::get() == lang::BOTH && sr.chars().count() + 3 + en.chars().count() > room {
-            // Both languages in a narrow column ran into the next column
-            // (Prikaz on 800x600, 24 December 2026): the English part
-            // gets what is left, or the line stays Serbian.
-            let left = room.saturating_sub(sr.chars().count() + 3);
-            if left >= 6 {
-                let after = s.text(ix + 12, iy + 5, sr, 1, pal().ink);
-                let after = s.text(after, iy + 5, " · ", 1, pal().muted);
-                s.text(after, iy + 5, cut(en, left), 1, pal().muted);
-            } else {
-                s.text(ix + 12, iy + 5, sr, 1, pal().ink);
-            }
-        } else {
-            lang::draw(s, ix + 12, iy + 5, (sr, cut(en, room)), pal().ink, pal().muted);
+        let lit = sub > 0 && *r == MRow::Act(MAct::Sub(sub - 1), NO_FAV);
+        draw_mrow(s, *r, (ix, iy), cw, lit);
+    }
+    if sub > 0 {
+        // The group's submenu, to the side (step 1375).
+        let (x, y, w, h) = mbar_sub_at(t, sub - 1);
+        let (w, h) = (w - 4, h - 5);
+        s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
+        s.rect(x, y, w, h, pal().page);
+        s.frame(x, y, w, h, pal().line);
+        for (row, (_, a)) in group_items(sub - 1).enumerate() {
+            draw_mrow(s, MRow::Act(a, 0), (x, y + 4 + row as i32 * ITEM_H), w, false);
         }
+    }
+}
+
+// The Prefs window (the window of step 789; the owner, 24 December 2026:
+// "jedan centralizovani Prefs sa ikonicama za grupe opcija ... kao kontrol
+// panel ili Amiga preferences, može u osnovni Neo start meni"). Nine icons,
+// the eight Prefs hubs and Menus; a click on one shows its few easy
+// choices, *Advanced* below unfolds the rest (in Neo DOS). Every choice is
+// a command typed into Neo DOS behind the window, so ENVARC: keeps it and
+// the same works from Neo DOS and Neo BASIC. The controls follow the
+// owner's rule of the same evening (the General GUI principle): a switch
+// for on and off, buttons for two or three choices, a list for more, a
+// slider for a number or a time.
+// Inspired by: the Amiga Prefs drawer (Workbench 2.0, 1990), the Control
+// Panel (Windows 95), System Preferences (Mac OS X, 2001), KDE System
+// Settings (2008).
+/// 0 closed, 1 the icons, 2 + k hub k.
+static PREFS_OPEN: AtomicU64 = AtomicU64::new(0);
+/// *Advanced* unfolded in the hub shown.
+static PREFS_MORE: AtomicBool = AtomicBool::new(false);
+/// The drop-down list open: its row + 1, or 0.
+static PREFS_DROP: AtomicU64 = AtomicU64::new(0);
+/// The menu whose groups the Menus hub shows (0 Neo .. 4 Help).
+static PREFS_MENU: AtomicU64 = AtomicU64::new(0);
+const MENUS_HUB: usize = 8;
+/// The hubs: their names and the word PREFS knows them by.
+const PREFS_HUBS: [((&str, &str), &str); 9] = [
+    (("Izgled", "Look"), "look"),
+    (("Zvuk", "Sound"), "sound"),
+    (("Mreža", "Network"), "network"),
+    (("Jezik i tastatura", "Language and keyboard"), "language"),
+    (("Ekran i napajanje", "Screen and power"), "screen"),
+    (("Uređaji", "Devices"), "devices"),
+    (("Korisnik i profili", "User and profiles"), "user"),
+    (("Privatnost", "Privacy"), "privacy"),
+    (("Meniji", "Menus"), "menus"),
+];
+type Pair = (&'static str, &'static str);
+/// One control: what it shows, which state it reads (`prefs_now`), and the
+/// commands it types.
+#[derive(Clone, Copy)]
+enum Ctl {
+    /// On and off.
+    Switch(Pair, u8, &'static str, &'static str),
+    /// Two or three choices, side by side.
+    Choice(Pair, &'static [Pair], u8, &'static [&'static str]),
+    /// More choices, in a drop-down list.
+    Drop(Pair, &'static [Pair], u8, &'static [&'static str]),
+    /// A number: min, max, the command before the number, the unit.
+    Slider(Pair, u8, u64, u64, &'static str, Pair),
+    /// Opens a tool (Neo DOS in front).
+    Open(Pair, &'static str),
+}
+const ON_OFF: &[Pair] = &[("Uključeno", "On"), ("Isključeno", "Off")];
+const HUB_CTLS: [&[Ctl]; 9] = [
+    &[
+        Ctl::Open(("Izaberi izgled…", "Choose a look…"), "#looks"),
+        Ctl::Choice(
+            ("Efekti", "Effects"),
+            &[("Isključeno", "Off"), ("Mirno", "Calm"), ("Puno", "Full")],
+            1,
+            &["setenv save effects off", "setenv save effects calm", "setenv save effects full"],
+        ),
+        Ctl::Switch(
+            ("Traka menija gore", "Menu bar at the top"),
+            2,
+            "setenv save menubar on",
+            "setenv save menubar off",
+        ),
+        Ctl::Choice(
+            ("Sat", "Clock"),
+            &[("Kazaljke", "Dial"), ("Brojevi", "Flip")],
+            3,
+            &["clock analog", "clock digital"],
+        ),
+        Ctl::Choice(
+            ("Strane stola", "Desk pages"),
+            &[("Jedna", "One"), ("Tri", "Three")],
+            4,
+            &["desk pages 1", "desk pages 3"],
+        ),
+        Ctl::Open(("Centrala tema", "Theme Central"), "theme central"),
+    ],
+    &[
+        Ctl::Choice(("Zvuk sistema", "System sound"), ON_OFF, 0, &["setenv save zvuk on", "setenv save zvuk off"]),
+        Ctl::Choice(
+            ("Profil zvuka", "Sound profile"),
+            &[("Svaki dan", "Everyday"), ("Studio", "Studio")],
+            0,
+            &["sound everyday", "sound studio"],
+        ),
+        Ctl::Choice(("Tišina", "Quiet"), ON_OFF, 0, &["quiet on", "quiet off"]),
+        Ctl::Open(("Zvučne karte", "Sound cards"), "sound cards"),
+        Ctl::Open(("Proba zvuka", "Sound test"), "sound test"),
+    ],
+    &[
+        Ctl::Open(("Mreža (LAN, Wi-Fi)", "Network (LAN, Wi-Fi)"), "net"),
+        Ctl::Open(("Wi-Fi mreže", "Wi-Fi networks"), "wifi"),
+        Ctl::Open(("Proba veze", "Connection test"), "net ping"),
+        Ctl::Open(("Dan bez mreže", "Offline day"), "offline"),
+    ],
+    &[
+        Ctl::Choice(
+            ("Jezik", "Language"),
+            &[("Srpski", "Serbian"), ("English", "English"), ("Oba", "Both")],
+            5,
+            &["setenv save lang sr", "setenv save lang en", "setenv save lang both"],
+        ),
+        Ctl::Drop(
+            ("Tastatura", "Keyboard"),
+            &[("US", "US"), ("Srpska latinica", "Serbian Latin"), ("Srpska ćirilica", "Serbian Cyrillic")],
+            0,
+            &["setenv save kbd us", "setenv save kbd sr", "setenv save kbd srcyr"],
+        ),
+        Ctl::Open(("Jezik i datumi", "Language and dates"), "locale"),
+        Ctl::Open(("Fontovi", "Fonts"), "fonts"),
+    ],
+    &[
+        Ctl::Open(("Ekran i grafička kartica", "Screen and card"), "gfx"),
+        Ctl::Open(("Mod ekrana", "Screen mode"), "gfx mode"),
+        Ctl::Slider(("Čuvar ekrana posle", "Screen saver after"), 6, 1, 30, "setenv save saverwait ", ("min", "min")),
+        Ctl::Open(("Energija", "Energy"), "energy"),
+        Ctl::Open(("Brzina starta", "Start speed"), "speed budget"),
+    ],
+    &[
+        Ctl::Open(("Uređaji", "Devices"), "hw"),
+        Ctl::Open(("Diskovi i stikovi", "Disks and sticks"), "mount"),
+        Ctl::Open(("Štampači", "Printers"), "printers"),
+        Ctl::Open(("Skener", "Scanner"), "scan"),
+        Ctl::Open(("Kamera", "Camera"), "camera"),
+    ],
+    &[
+        Ctl::Open(("Pristupačnost", "Accessibility"), "access"),
+        Ctl::Open(("Obaveštenja", "Notifications"), "notify"),
+        Ctl::Choice(("Ne uznemiravaj", "Do not disturb"), ON_OFF, 0, &["quick dnd on", "quick dnd off"]),
+        Ctl::Open(("Rezervna kopija", "Backup"), "backup status"),
+    ],
+    &[
+        Ctl::Choice(
+            ("Bez kamere i snimaka", "No camera or recordings"),
+            ON_OFF,
+            0,
+            &["quick privacy on", "quick privacy off"],
+        ),
+        Ctl::Open(("Kamera i dozvole", "Camera and permissions"), "camera"),
+        Ctl::Open(("Lanac poverenja", "Chain of trust"), "secureboot"),
+        Ctl::Open(("Šta je privatno", "What stays private"), "privacy"),
+    ],
+    &[
+        Ctl::Choice(
+            ("Raspored", "Layout"),
+            &[("Grupe", "Groups"), ("Ravna lista", "Flat list")],
+            10,
+            &["menu set flat off", "menu set flat on"],
+        ),
+        Ctl::Switch(("Stručne stavke", "Expert items"), 11, "menu set expert on", "menu set expert off"),
+        Ctl::Switch(("Imena komandi", "Command names"), 12, "menu set names on", "menu set names off"),
+        Ctl::Switch(("Prečice", "Shortcuts"), 13, "menu set keys on", "menu set keys off"),
+        Ctl::Choice(
+            ("Podmeni se otvara", "A submenu opens"),
+            &[("Klikom", "On click"), ("Preletom", "On hover")],
+            14,
+            &["menu set hover off", "menu set hover on"],
+        ),
+        Ctl::Slider(("Omiljeno na vrhu", "Favourites on top"), 15, 0, 5, "menu set favs ", ("", "")),
+        Ctl::Drop(
+            ("Grupe menija", "Groups of the menu"),
+            &[("Neo", "Neo"), ("Prikaz", "View"), ("Programi", "Programs"), ("Pomoć", "Help")],
+            16,
+            &["", "", "", ""],
+        ),
+    ],
+];
+/// The menus whose groups the Menus hub lists (Window has none).
+const PREFS_MENUS: [usize; 4] = [0, 2, 3, 4];
+
+/// What a control's state is now, as the desk knows it: the choice, the
+/// switch (1 on) or the number; None where only Neo DOS knows.
+fn prefs_now(id: u8) -> Option<u64> {
+    let b = |a: &AtomicBool| Some(a.load(Ordering::Relaxed) as u64);
+    match id {
+        1 => Some(effects::profile()).filter(|&p| p <= 2),
+        2 => Some(mbar_on() as u64),
+        3 => Some(FACES.load(Ordering::Relaxed) & 1),
+        4 => Some((PAGES.load(Ordering::Relaxed) == 3) as u64),
+        5 => Some(match lang::get() {
+            lang::EN => 1,
+            lang::BOTH => 2,
+            _ => 0,
+        }),
+        6 => Some((savers::AFTER_MS.load(Ordering::Relaxed).max(0) as u64 / 60_000).clamp(1, 30)),
+        10 => b(&MENU_FLAT),
+        11 => b(&MENU_EXPERT),
+        12 => b(&MENU_NAMES),
+        13 => b(&MENU_KEYS),
+        14 => b(&MENU_HOVER),
+        15 => Some(MENU_FAVS.load(Ordering::Relaxed)),
+        16 => Some(PREFS_MENU.load(Ordering::Relaxed)),
+        _ => None,
+    }
+}
+
+/// The menus' settings from More options… or `MENU SET` (desk tag
+/// MENU_PREFS): 1 flat, 2 expert, 3 command names, 4 shortcuts, 5 hover,
+/// 6 favourites, 7 the hidden groups.
+fn menu_setting(key: u64, v: u64) {
+    match key {
+        1 => MENU_FLAT.store(v != 0, Ordering::Relaxed),
+        2 => MENU_EXPERT.store(v != 0, Ordering::Relaxed),
+        3 => MENU_NAMES.store(v != 0, Ordering::Relaxed),
+        4 => MENU_KEYS.store(v != 0, Ordering::Relaxed),
+        5 => MENU_HOVER.store(v != 0, Ordering::Relaxed),
+        6 => MENU_FAVS.store(v.min(5), Ordering::Relaxed),
+        7 => MENU_HIDE.store(v, Ordering::Relaxed),
+        _ => {}
+    }
+    MBAR_SUB.store(0, Ordering::Relaxed);
+}
+
+fn prefs_at() -> Rect {
+    let w = 680.min(desk_w() - 24);
+    let h = 440.min(desk_h() - desk_top() - 60);
+    ((desk_w() - w) / 2, desk_top() + (desk_h() - desk_top() - 41 - h) / 2, w, h)
+}
+
+/// Opens the Prefs window on its icons (1) or a hub (2 + k); what to draw.
+fn prefs_open(to: u64) -> Option<Rect> {
+    PREFS_OPEN.store(to, Ordering::Relaxed);
+    PREFS_MORE.store(false, Ordering::Relaxed);
+    PREFS_DROP.store(0, Ordering::Relaxed);
+    if to == 2 + MENUS_HUB as u64 {
+        // More options… of the menu just used shows that menu's groups.
+        let last = PREFS_MENU_FROM.load(Ordering::Relaxed);
+        PREFS_MENU.store(PREFS_MENUS.iter().position(|&m| m == last as usize).unwrap_or(0) as u64, Ordering::Relaxed);
+    }
+    Some(prefs_at())
+}
+/// The menu whose More options… was chosen last.
+static PREFS_MENU_FROM: AtomicU64 = AtomicU64::new(0);
+
+const PREFS_ROW: i32 = 32;
+/// The close box in the title bar.
+fn prefs_close_at() -> Rect {
+    let (x, y, w, _) = prefs_at();
+    let (cx, cy) = close_dot(w);
+    (x + cx - 9, y + cy - 9, 19, 19)
+}
+/// The icon tile `k`: 3 by 3.
+fn prefs_tile_at(k: usize) -> Rect {
+    let (x, y, w, h) = prefs_at();
+    let (tw, th) = ((w - 40) / 3, (h - TITLE_H - 24) / 3);
+    (x + 20 + (k % 3) as i32 * tw, y + TITLE_H + 12 + (k / 3) as i32 * th, tw, th)
+}
+/// The control rows' left column: its right edge (the Menus hub keeps its
+/// groups on the right).
+fn prefs_col_r(hub: usize) -> i32 {
+    let (x, _, w, _) = prefs_at();
+    if hub == MENUS_HUB {
+        x + w * 64 / 100
+    } else {
+        x + w - 16
+    }
+}
+fn prefs_row_y(i: usize) -> i32 {
+    prefs_at().1 + TITLE_H + 40 + i as i32 * PREFS_ROW
+}
+/// A control's own part of its row (the switch, the buttons, the list,
+/// the track, the button): x, width.
+fn prefs_ctl_x(c: &Ctl, right: i32) -> (i32, i32) {
+    let w = match c {
+        Ctl::Switch(..) => 44,
+        Ctl::Choice(_, opts, ..) => opts.iter().map(|o| choice_w(*o)).sum(),
+        Ctl::Drop(..) => 190,
+        Ctl::Slider(..) => 200,
+        Ctl::Open(..) => 90,
+    };
+    (right - w, w)
+}
+fn choice_w((sr, en): Pair) -> i32 {
+    lang::pick_one(sr, en).as_str().chars().count() as i32 * 8 + 16
+}
+/// The Back button of a hub.
+fn prefs_back_at() -> Rect {
+    let (x, y, _, _) = prefs_at();
+    (x + 12, y + TITLE_H + 6, 84, 24)
+}
+/// The Advanced switch's row, after the controls.
+fn prefs_more_row(hub: usize) -> usize {
+    HUB_CTLS[hub].len()
+}
+
+fn prefs_window(s: &Screen) {
+    let open = PREFS_OPEN.load(Ordering::Relaxed);
+    if open == 0 {
+        return;
+    }
+    let (x, y, w, h) = prefs_at();
+    s.rect(x + 5, y + 6, w, h, mix(pal().wall_bottom, 0, 1, 2));
+    let title = if open == 1 {
+        let mut t = lang::Txt::new();
+        t.push("Podešavanja · Prefs");
+        t
+    } else {
+        let ((sr, en), _) = PREFS_HUBS[open as usize - 2];
+        let mut t = lang::Txt::new();
+        t.push("Podešavanja › ");
+        t.push(sr);
+        t.push(" · Prefs › ");
+        t.push(en);
+        t
+    };
+    // A window frame of the look; its close box closes it.
+    frame(s, (x, y), (w, h), title.as_str());
+    if open == 1 {
+        for (k, ((sr, en), _)) in PREFS_HUBS.iter().enumerate() {
+            let (tx, ty, tw, th) = prefs_tile_at(k);
+            s.rect(tx + 6, ty + 4, tw - 12, th - 8, pal().page);
+            s.frame(tx + 6, ty + 4, tw - 12, th - 8, pal().line);
+            hub_icon(s, k, (tx + tw / 2, ty + th / 2 - 12));
+            let name = lang::pick_one(sr, en);
+            let n = name.as_str().chars().count() as i32;
+            s.text(tx + (tw - n * 8) / 2, ty + th - 30, name.as_str(), 1, pal().ink);
+            if lang::get() == lang::BOTH {
+                let m = en.chars().count() as i32;
+                s.text(tx + (tw - m * 8) / 2, ty + th - 18, en, 1, pal().muted);
+            }
+        }
+        return;
+    }
+    let hub = open as usize - 2;
+    let (bx, by, bw, bh) = prefs_back_at();
+    button(s, (bx, by, bw, bh), ("< Sve", "< All"), false);
+    hub_icon(s, hub, (bx + bw + 34, by + 16));
+    let right = prefs_col_r(hub);
+    for (i, c) in HUB_CTLS[hub].iter().enumerate() {
+        draw_ctl(s, c, prefs_row_y(i), right);
+    }
+    // Advanced (step 789: Advanced Prefs as a switch in the same window).
+    let mr = prefs_more_row(hub);
+    let my = prefs_row_y(mr) + 6;
+    s.rect(x + 16, my - 4, right - x - 16, 1, pal().line);
+    let more = PREFS_MORE.load(Ordering::Relaxed);
+    draw_ctl(s, &Ctl::Switch(("Napredno", "Advanced"), 0, "", ""), my, right);
+    draw_switch(s, (right - 44, my + 4), more);
+    if more {
+        let open_all = Ctl::Open(("Sve opcije (u Neo DOS-u)", "Every option (in Neo DOS)"), "");
+        draw_ctl(s, &open_all, my + PREFS_ROW, right);
+    }
+    if hub == MENUS_HUB {
+        // The groups of the chosen menu: a tick shows it in its menu.
+        let gx = right + 24;
+        let m = PREFS_MENUS[PREFS_MENU.load(Ordering::Relaxed) as usize % PREFS_MENUS.len()];
+        let hide = MENU_HIDE.load(Ordering::Relaxed);
+        let room = ((x + w - gx - 12) / 8).max(4) as usize;
+        let head = lang::pick_one("Grupe u meniju", "Groups in the menu");
+        s.text(gx, prefs_row_y(0) + 8, cut(head.as_str(), room), 1, pal().accent);
+        for (i, k) in menu_groups(m).enumerate() {
+            let gy = prefs_row_y(i + 1);
+            s.rect(gx, gy + 6, 14, 14, pal().page);
+            s.frame(gx, gy + 6, 14, 14, pal().ink);
+            if hide >> k & 1 == 0 {
+                s.line(gx + 3, gy + 13, gx + 6, gy + 17, 2, pal().accent);
+                s.line(gx + 6, gy + 17, gx + 12, gy + 8, 2, pal().accent);
+            }
+            let (sr, en) = MGROUPS[k].0;
+            let room = room.saturating_sub(3).max(4);
+            s.text(gx + 22, gy + 8, cut(lang::pick_one(sr, en).as_str(), room), 1, pal().ink);
+        }
+    }
+    // The open drop-down list, over everything below it.
+    if let Some(Ctl::Drop(_, opts, id, _)) = open_drop(hub) {
+        let (lx, ly, lw, _) = drop_list_at(hub);
+        let now = prefs_now(id);
+        s.rect(lx, ly, lw, opts.len() as i32 * 24 + 4, pal().page);
+        s.frame(lx, ly, lw, opts.len() as i32 * 24 + 4, pal().ink);
+        for (j, (sr, en)) in opts.iter().enumerate() {
+            let iy = ly + 2 + j as i32 * 24;
+            if now == Some(j as u64) {
+                s.rect(lx + 2, iy, lw - 4, 23, pal().accent);
+            }
+            let ink = if now == Some(j as u64) { pal().page } else { pal().ink };
+            s.text(lx + 10, iy + 4, cut(lang::pick_one(sr, en).as_str(), ((lw - 20) / 8) as usize), 1, ink);
+        }
+    }
+}
+
+/// The groups of menu `m`, as `MGROUPS` numbers.
+fn menu_groups(m: usize) -> impl Iterator<Item = usize> {
+    MBAR[m].1.iter().filter_map(|a| match a {
+        MAct::Sub(k) => Some(*k),
+        MAct::X(MAct::Sub(k)) => Some(*k),
+        _ => None,
+    })
+}
+
+fn open_drop(hub: usize) -> Option<Ctl> {
+    match PREFS_DROP.load(Ordering::Relaxed) {
+        0 => None,
+        r => HUB_CTLS[hub].get(r as usize - 1).copied(),
+    }
+}
+fn drop_list_at(hub: usize) -> Rect {
+    let r = PREFS_DROP.load(Ordering::Relaxed).max(1) as usize - 1;
+    let c = HUB_CTLS[hub][r.min(HUB_CTLS[hub].len() - 1)];
+    let n = if let Ctl::Drop(_, opts, ..) = c { opts.len() } else { 1 };
+    let (cx, cw) = prefs_ctl_x(&c, prefs_col_r(hub));
+    (cx, prefs_row_y(r) + 28, cw, n as i32 * 24 + 4)
+}
+
+fn button(s: &Screen, (x, y, w, h): Rect, (sr, en): Pair, lit: bool) {
+    s.rect(x, y, w, h, if lit { pal().accent } else { pal().window });
+    s.frame(x, y, w, h, pal().line);
+    let t = lang::pick_one(sr, en);
+    let n = t.as_str().chars().count() as i32;
+    s.text(x + (w - n * 8) / 2, y + (h - 12) / 2, t.as_str(), 1, if lit { pal().page } else { pal().ink });
+}
+
+fn draw_switch(s: &Screen, (x, y): (i32, i32), on: bool) {
+    s.rect(x, y, 44, 20, if on { pal().accent } else { pal().line });
+    s.rect(x + 1, y + 1, 42, 18, if on { pal().accent } else { pal().muted });
+    let kx = if on { x + 26 } else { x + 3 };
+    s.rect(kx, y + 3, 15, 14, pal().page);
+}
+
+fn draw_ctl(s: &Screen, c: &Ctl, y: i32, right: i32) {
+    let x = prefs_at().0 + 16;
+    let label = match c {
+        Ctl::Switch(l, ..) | Ctl::Choice(l, ..) | Ctl::Drop(l, ..) | Ctl::Slider(l, ..) | Ctl::Open(l, _) => *l,
+    };
+    let (cx, cw) = prefs_ctl_x(c, right);
+    draw_pair_cut(s, (x, y + 8), label, ((cx - x - 12) / 8).max(4) as usize);
+    match *c {
+        Ctl::Switch(_, id, ..) => {
+            if id != 0 {
+                draw_switch(s, (cx, y + 4), prefs_now(id) == Some(1));
+            }
+        }
+        Ctl::Choice(_, opts, id, _) => {
+            let now = prefs_now(id);
+            let mut bx = cx;
+            for (j, o) in opts.iter().enumerate() {
+                let bw = choice_w(*o);
+                button(s, (bx, y + 2, bw, 24), *o, now == Some(j as u64));
+                bx += bw - 1;
+            }
+        }
+        Ctl::Drop(_, opts, id, _) => {
+            let now = prefs_now(id).map_or(("…", "…"), |j| opts[j as usize % opts.len()]);
+            s.rect(cx, y + 2, cw, 24, pal().page);
+            s.frame(cx, y + 2, cw, 24, pal().ink);
+            s.text(cx + 8, y + 8, cut(lang::pick_one(now.0, now.1).as_str(), ((cw - 30) / 8) as usize), 1, pal().ink);
+            s.text(cx + cw - 16, y + 8, "v", 1, pal().ink);
+        }
+        Ctl::Slider(_, id, min, max, _, (usr, uen)) => {
+            let v = prefs_now(id).unwrap_or(min).clamp(min, max);
+            let tw = cw - 50;
+            let fill = ((v - min) * tw as u64 / (max - min).max(1)) as i32;
+            s.rect(cx, y + 13, tw, 4, pal().line);
+            s.rect(cx, y + 13, fill, 4, pal().accent);
+            s.disc(cx + fill, y + 15, 7, pal().accent);
+            s.disc(cx + fill, y + 15, 4, pal().page);
+            let mut t = lang::Txt::new();
+            let mut num = [0u8; 20];
+            t.push(fmt_u(v, &mut num));
+            let unit = lang::pick_one(usr, uen);
+            if !unit.as_str().is_empty() {
+                t.push(" ");
+                t.push(unit.as_str());
+            }
+            s.text(cx + tw + 10, y + 8, t.as_str(), 1, pal().ink);
+        }
+        Ctl::Open(..) => button(s, (cx, y + 2, cw, 24), ("Otvori", "Open"), false),
+    }
+}
+
+/// A pair in at most `room` characters: in both languages the English
+/// part gets what is left, or the label stays Serbian.
+fn draw_pair_cut(s: &Screen, (x, y): (i32, i32), (sr, en): Pair, room: usize) {
+    if lang::get() == lang::BOTH {
+        let sr = cut(sr, room);
+        let left = room.saturating_sub(sr.chars().count() + 3);
+        let after = s.text(x, y, sr, 1, pal().ink);
+        if left >= 5 {
+            let after = s.text(after, y, " · ", 1, pal().muted);
+            s.text(after, y, cut(en, left), 1, pal().muted);
+        }
+    } else {
+        let t = lang::pick_one(sr, en);
+        s.text(x, y, cut(t.as_str(), room), 1, pal().ink);
+    }
+}
+
+/// A small number as text.
+fn fmt_u(v: u64, buf: &mut [u8; 20]) -> &str {
+    let mut n = v;
+    let mut i = buf.len();
+    loop {
+        i -= 1;
+        buf[i] = b'0' + (n % 10) as u8;
+        n /= 10;
+        if n == 0 || i == 0 {
+            break;
+        }
+    }
+    core::str::from_utf8(&buf[i..]).unwrap_or("?")
+}
+
+/// The hubs' icons, drawn with lines and discs in the look's colours,
+/// about 48 by 40 around (cx, cy).
+fn hub_icon(s: &Screen, k: usize, (cx, cy): (i32, i32)) {
+    let (ink, acc, page) = (pal().ink, pal().accent, pal().page);
+    match k {
+        0 => {
+            // Look: a palette with three dabs.
+            s.disc(cx, cy, 18, ink);
+            s.disc(cx, cy, 16, page);
+            s.disc(cx - 7, cy - 6, 4, acc);
+            s.disc(cx + 6, cy - 7, 4, pal().line);
+            s.disc(cx + 8, cy + 5, 4, ink);
+            s.disc(cx - 4, cy + 8, 3, pal().window);
+        }
+        1 => {
+            // Sound: a speaker and two waves.
+            s.rect(cx - 16, cy - 6, 8, 12, ink);
+            s.line(cx - 8, cy - 6, cx, cy - 14, 2, ink);
+            s.line(cx - 8, cy + 6, cx, cy + 14, 2, ink);
+            s.line(cx, cy - 14, cx, cy + 14, 2, ink);
+            s.line(cx + 6, cy - 6, cx + 6, cy + 6, 2, acc);
+            s.line(cx + 12, cy - 11, cx + 12, cy + 11, 2, acc);
+        }
+        2 => {
+            // Network: four bars, growing.
+            for b in 0..4 {
+                let bh = 8 + b * 7;
+                s.rect(cx - 16 + b * 9, cy + 14 - bh, 6, bh, if b < 3 { acc } else { pal().line });
+            }
+        }
+        3 => {
+            // Language: "Aa" and "Ћ".
+            s.text(cx - 18, cy - 8, "Aa", 2, ink);
+            s.text(cx + 6, cy - 8, "Ћ", 2, acc);
+        }
+        4 => {
+            // Screen: a monitor on its foot.
+            s.rect(cx - 18, cy - 14, 36, 22, ink);
+            s.rect(cx - 15, cy - 11, 30, 16, acc);
+            s.rect(cx - 3, cy + 8, 6, 5, ink);
+            s.rect(cx - 10, cy + 13, 20, 3, ink);
+        }
+        5 => {
+            // Devices: a plug.
+            s.rect(cx - 10, cy - 6, 20, 16, ink);
+            s.rect(cx - 6, cy - 14, 3, 8, ink);
+            s.rect(cx + 3, cy - 14, 3, 8, ink);
+            s.rect(cx - 2, cy + 10, 4, 8, acc);
+        }
+        6 => {
+            // User: a head and shoulders.
+            s.disc(cx, cy - 7, 8, ink);
+            s.disc(cx, cy + 16, 15, ink);
+            s.rect(cx - 16, cy + 16, 32, 16, pal().page);
+            s.disc(cx, cy - 7, 5, acc);
+        }
+        7 => {
+            // Privacy: a padlock.
+            s.disc(cx, cy - 6, 9, ink);
+            s.disc(cx, cy - 6, 6, page);
+            s.rect(cx - 6, cy - 6, 12, 6, page);
+            s.rect(cx - 12, cy - 2, 24, 18, ink);
+            s.disc(cx, cy + 6, 3, acc);
+        }
+        _ => {
+            // Menus: a bar and a pulled-down list.
+            s.rect(cx - 18, cy - 14, 36, 6, ink);
+            s.rect(cx - 14, cy - 8, 22, 22, page);
+            s.frame(cx - 14, cy - 8, 22, 22, ink);
+            for r in 0..3 {
+                s.rect(cx - 10, cy - 4 + r * 6, 14, 2, if r == 1 { acc } else { ink });
+            }
+        }
+    }
+}
+
+/// What the Prefs window does with a click at `p` (it is open): the
+/// command to type into Neo DOS (`quiet` behind the window, or Neo DOS
+/// in front for a tool), and whether the click was the window's.
+enum PrefsDo {
+    Nothing,
+    Quiet(&'static str),
+    QuietNum(&'static str, u64),
+    Front(&'static str),
+    PrefsMore(&'static str),
+    Looks,
+}
+
+fn prefs_click(p: (i32, i32)) -> (bool, PrefsDo, Option<Rect>) {
+    let open = PREFS_OPEN.load(Ordering::Relaxed);
+    let (x, y, w, h) = prefs_at();
+    let inside = |(rx, ry, rw, rh): Rect| (rx..rx + rw).contains(&p.0) && (ry..ry + rh).contains(&p.1);
+    let all = Some(prefs_at());
+    if inside(prefs_close_at()) {
+        PREFS_OPEN.store(0, Ordering::Relaxed);
+        return (true, PrefsDo::Nothing, all);
+    }
+    if open >= 2 {
+        let hub = open as usize - 2;
+        if let Some(Ctl::Drop(_, opts, id, cmds)) = open_drop(hub) {
+            let (lx, ly, lw, lh) = drop_list_at(hub);
+            PREFS_DROP.store(0, Ordering::Relaxed);
+            if inside((lx, ly, lw, lh)) {
+                let j = (((p.1 - ly - 2) / 24).max(0) as usize).min(opts.len() - 1);
+                if id == 16 {
+                    PREFS_MENU.store(j as u64, Ordering::Relaxed);
+                    return (true, PrefsDo::Nothing, all);
+                }
+                return (true, PrefsDo::Quiet(cmds[j]), all);
+            }
+            if inside((x, y, w, h)) {
+                return (true, PrefsDo::Nothing, all);
+            }
+        }
+    }
+    if !inside((x, y, w, h)) {
+        return (false, PrefsDo::Nothing, None);
+    }
+    if open == 1 {
+        for k in 0..PREFS_HUBS.len() {
+            if inside(prefs_tile_at(k)) {
+                PREFS_OPEN.store(2 + k as u64, Ordering::Relaxed);
+                PREFS_MORE.store(false, Ordering::Relaxed);
+                return (true, PrefsDo::Nothing, all);
+            }
+        }
+        return (true, PrefsDo::Nothing, None);
+    }
+    let hub = open as usize - 2;
+    if inside(prefs_back_at()) {
+        PREFS_OPEN.store(1, Ordering::Relaxed);
+        PREFS_DROP.store(0, Ordering::Relaxed);
+        return (true, PrefsDo::Nothing, all);
+    }
+    let right = prefs_col_r(hub);
+    let row_hit = |ry: i32, (cx, cw): (i32, i32)| (cx..cx + cw).contains(&p.0) && (ry..ry + PREFS_ROW).contains(&p.1);
+    for (i, c) in HUB_CTLS[hub].iter().enumerate() {
+        let ry = prefs_row_y(i);
+        let (cx, cw) = prefs_ctl_x(c, right);
+        if !row_hit(ry, (cx, cw)) {
+            continue;
+        }
+        let what = match *c {
+            Ctl::Switch(_, id, on, off) => PrefsDo::Quiet(if prefs_now(id) == Some(1) { off } else { on }),
+            Ctl::Choice(_, opts, id, cmds) => {
+                let mut bx = cx;
+                let mut pick = None;
+                for (j, o) in opts.iter().enumerate() {
+                    let bw = choice_w(*o);
+                    if (bx..bx + bw).contains(&p.0) {
+                        pick = Some(j);
+                    }
+                    bx += bw - 1;
+                }
+                match pick {
+                    Some(j) => {
+                        prefs_local(id, j as u64);
+                        PrefsDo::Quiet(cmds[j])
+                    }
+                    None => PrefsDo::Nothing,
+                }
+            }
+            Ctl::Drop(..) => {
+                PREFS_DROP.store(i as u64 + 1, Ordering::Relaxed);
+                PrefsDo::Nothing
+            }
+            Ctl::Slider(_, id, min, max, cmd, _) => {
+                let tw = cw - 50;
+                let v = min + (((p.0 - cx).clamp(0, tw) as u64 * (max - min) + tw as u64 / 2) / tw.max(1) as u64);
+                prefs_local(id, v);
+                PrefsDo::QuietNum(cmd, v)
+            }
+            Ctl::Open(_, "#looks") => PrefsDo::Looks,
+            Ctl::Open(_, cmd) => PrefsDo::Front(cmd),
+        };
+        return (true, what, all);
+    }
+    // Advanced, and Every option under it.
+    let my = prefs_row_y(prefs_more_row(hub)) + 6;
+    if row_hit(my, (right - 44, 44)) {
+        PREFS_MORE.store(!PREFS_MORE.load(Ordering::Relaxed), Ordering::Relaxed);
+        return (true, PrefsDo::Nothing, all);
+    }
+    if PREFS_MORE.load(Ordering::Relaxed) && row_hit(my + PREFS_ROW, (right - 90, 90)) {
+        return (true, PrefsDo::PrefsMore(PREFS_HUBS[hub].1), all);
+    }
+    if hub == MENUS_HUB {
+        let gx = right + 24;
+        let m = PREFS_MENUS[PREFS_MENU.load(Ordering::Relaxed) as usize % PREFS_MENUS.len()];
+        for (i, k) in menu_groups(m).enumerate() {
+            if row_hit(prefs_row_y(i + 1), (gx, x + w - gx)) {
+                let hide = MENU_HIDE.load(Ordering::Relaxed) ^ (1 << k);
+                menu_setting(7, hide);
+                return (true, PrefsDo::QuietNum("menu set hide ", hide), all);
+            }
+        }
+    }
+    (true, PrefsDo::Nothing, None)
+}
+
+/// A menu choice takes effect on the desk at once; Neo DOS then keeps it.
+fn prefs_local(id: u8, v: u64) {
+    match id {
+        10 => menu_setting(1, v),
+        14 => menu_setting(5, v),
+        15 => menu_setting(6, v),
+        _ => {}
+    }
+}
+
+/// Types a command into Neo DOS without bringing it forward: the Prefs
+/// window stays in front, Neo DOS keeps the setting in ENVARC:.
+fn dos_quiet(parts: &[&str]) {
+    for b in core::iter::once(0x18u8).chain(parts.iter().flat_map(|p| p.bytes())).chain(core::iter::once(b'\r')) {
+        let _ = neo_rt::type_to_console(FOCUS, b);
     }
 }
 
@@ -4133,7 +5243,7 @@ fn set_menubar(desk: &mut Desk, on: bool) -> bool {
     if MBAR_ON.swap(on, Ordering::Relaxed) == on {
         return false;
     }
-    MBAR_OPEN.store(0, Ordering::Relaxed);
+    mbar_pull(0);
     if on {
         // Windows under the bar come down below it.
         for w in desk.windows.iter_mut().flatten() {
@@ -8750,7 +9860,7 @@ fn neo_main() -> i64 {
                                 Some(t) if pulled != t + 1 || right => t + 1,
                                 _ => 0,
                             };
-                            MBAR_OPEN.store(to as u64, Ordering::Relaxed);
+                            mbar_pull(to as u64);
                             for flag in [&MENU_OPEN, &CTX_OPEN] {
                                 if flag.swap(false, Ordering::Relaxed) {
                                     add(full_at());
@@ -8765,7 +9875,25 @@ fn neo_main() -> i64 {
                             // pointer touches its title, no click needed.
                             if let Some(t) = title.filter(|&t| t + 1 != pulled) {
                                 add(mbar_area());
-                                MBAR_OPEN.store(t as u64 + 1, Ordering::Relaxed);
+                                mbar_pull(t as u64 + 1);
+                                add(mbar_area());
+                                desk.buttons = buttons;
+                                continue;
+                            }
+                        }
+                        // A group under the pointer (step 1375): its submenu
+                        // opens to the side; the menu stays.
+                        let group_at = |p| match mbar_item(pulled - 1, p) {
+                            Some(MRow::Act(MAct::Sub(k), _)) => Some(k),
+                            _ => None,
+                        };
+                        if pulled != 0
+                            && (buttons & 2 != 0 && !clicked || buttons == 0 && MENU_HOVER.load(Ordering::Relaxed))
+                            && !on_sub(pulled - 1, p)
+                        {
+                            if let Some(k) = group_at(p).filter(|&k| MBAR_SUB.load(Ordering::Relaxed) != k as u64 + 1) {
+                                add(mbar_area());
+                                MBAR_SUB.store(k as u64 + 1, Ordering::Relaxed);
                                 add(mbar_area());
                                 desk.buttons = buttons;
                                 continue;
@@ -8776,16 +9904,56 @@ fn neo_main() -> i64 {
                             // pulls the next menu down.
                             if let Some(t) = title.filter(|&t| t + 1 != pulled) {
                                 add(mbar_area());
-                                MBAR_OPEN.store(t as u64 + 1, Ordering::Relaxed);
+                                mbar_pull(t as u64 + 1);
                                 add(mbar_area());
                             }
                             desk.buttons = buttons;
                             continue;
                         }
                         if pulled != 0 && (clicked || let_go) {
+                            let t = pulled - 1;
+                            let picked = if on_sub(t, p) {
+                                let k = MBAR_SUB.load(Ordering::Relaxed) as usize - 1;
+                                mbar_sub_item(t, k, p).map(|(a, id)| (Some(a), id))
+                            } else {
+                                match mbar_item(t, p) {
+                                    Some(MRow::Act(MAct::Sub(k), _)) => {
+                                        // A click on a group opens its
+                                        // submenu (again: closes it).
+                                        add(mbar_area());
+                                        let open = MBAR_SUB.load(Ordering::Relaxed) == k as u64 + 1;
+                                        MBAR_SUB.store(if open { 0 } else { k as u64 + 1 }, Ordering::Relaxed);
+                                        add(mbar_area());
+                                        desk.buttons = buttons;
+                                        continue;
+                                    }
+                                    Some(MRow::Head(_)) => {
+                                        desk.buttons = buttons;
+                                        continue;
+                                    }
+                                    Some(MRow::Act(a, id)) => Some((Some(a), id)),
+                                    None => None,
+                                }
+                            };
+                            if let Some((_, id)) = picked.filter(|(_, id)| *id != NO_FAV) {
+                                let used = &FAV_USE[id as usize % FAV_USE.len()];
+                                used.store(used.load(Ordering::Relaxed).saturating_add(1), Ordering::Relaxed);
+                            }
                             add(mbar_area());
-                            MBAR_OPEN.store(0, Ordering::Relaxed);
-                            match mbar_item(pulled - 1, p) {
+                            mbar_pull(0);
+                            match picked.and_then(|(a, _)| a) {
+                                Some(MAct::Prefs) => {
+                                    if let Some(r) = prefs_open(1) {
+                                        add(r);
+                                    }
+                                }
+                                Some(MAct::More) => {
+                                    PREFS_MENU_FROM.store(t as u64, Ordering::Relaxed);
+                                    if let Some(r) = prefs_open(2 + MENUS_HUB as u64) {
+                                        add(r);
+                                    }
+                                }
+                                Some(MAct::Sub(_) | MAct::X(_)) => {}
                                 Some(MAct::Neo(i)) => chosen = Some(i),
                                 Some(MAct::Win(k)) => {
                                     let seq = crate::front(&desk.windows).and_then(|i| desk.windows[i]).map(|w| w.seq);
@@ -8886,6 +10054,55 @@ fn neo_main() -> i64 {
                                 desk.buttons = buttons;
                                 continue;
                             }
+                        }
+                    }
+                    // The Prefs window (step 789's window) takes the
+                    // clicks inside it.
+                    if (clicked || right) && PREFS_OPEN.load(Ordering::Relaxed) != 0 {
+                        let (mine, what, r) = if clicked {
+                            prefs_click(p)
+                        } else {
+                            let (x, y, w, h) = prefs_at();
+                            ((x..x + w).contains(&p.0) && (y..y + h).contains(&p.1), PrefsDo::Nothing, None)
+                        };
+                        if let Some(r) = r {
+                            add(r);
+                        }
+                        match what {
+                            PrefsDo::Nothing => {}
+                            PrefsDo::Quiet(cmd) => {
+                                if !cmd.is_empty() {
+                                    dos_quiet(&[cmd]);
+                                }
+                            }
+                            PrefsDo::QuietNum(cmd, v) => {
+                                let mut num = [0u8; 20];
+                                dos_quiet(&[cmd, fmt_u(v, &mut num)]);
+                            }
+                            PrefsDo::Front(cmd) => {
+                                if let Some(r) = run_dos(&mut desk, &[cmd]) {
+                                    add(r);
+                                }
+                            }
+                            PrefsDo::PrefsMore(word) => {
+                                let r = if word == "menus" {
+                                    run_dos(&mut desk, &["menu"])
+                                } else {
+                                    run_dos(&mut desk, &["prefs ", word, " more"])
+                                };
+                                if let Some(r) = r {
+                                    add(r);
+                                }
+                            }
+                            PrefsDo::Looks => {
+                                if let Some(r) = show_page(&mut desk, 2) {
+                                    add(r);
+                                }
+                            }
+                        }
+                        if mine {
+                            desk.buttons = buttons;
+                            continue;
                         }
                     }
                     if right && !RESET_ASK.load(Ordering::Relaxed) {
@@ -9065,11 +10282,11 @@ fn neo_main() -> i64 {
                                     let _ = neo_rt::restart(FOCUS);
                                 }
                                 Some(PREFS_ITEM) => {
-                                    // Prefs (step 699): Neo DOS shows them.
-                                    dog.say("Podešavanja su u Neo DOS-u.", "Prefs are in Neo DOS.");
-                                    add(union(dog_at(), bubble_at()));
-                                    for &b in b"\x18prefs\r" {
-                                        let _ = neo_rt::type_to_console(FOCUS, b);
+                                    // Prefs (steps 699 and 789): the window
+                                    // with the icons; PREFS in Neo DOS lists
+                                    // the same.
+                                    if let Some(r) = prefs_open(1) {
+                                        add(r);
                                     }
                                 }
                                 Some(_) => {
@@ -9628,6 +10845,24 @@ fn neo_main() -> i64 {
                     if srbija::on() {
                         paint_wall();
                         add(full_at());
+                    }
+                }
+                neo_rt::MENU_PREFS => {
+                    // MENU in Neo DOS (steps 1375 to 1377): a0 0 opens the
+                    // Prefs window (a1 0 its icons, 1 + k a hub), else one
+                    // of the menus' settings.
+                    if m.a0 == 0 {
+                        let to = if m.a1 == 0 { 1 } else { 1 + m.a1.min(PREFS_HUBS.len() as u64) };
+                        if let Some(r) = prefs_open(to) {
+                            add(r);
+                        }
+                    } else {
+                        add(mbar_area());
+                        menu_setting(m.a0, m.a1);
+                        add(mbar_area());
+                        if PREFS_OPEN.load(Ordering::Relaxed) != 0 {
+                            add(prefs_at());
+                        }
                     }
                 }
                 neo_rt::QUICK_PANEL => {

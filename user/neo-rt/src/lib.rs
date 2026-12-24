@@ -1041,6 +1041,12 @@ pub const ANIM: u64 = 48;
 /// on the Bar (a1 1 on), 5 trust colours on the title bars (a1 1 on), 6
 /// Concert mode (a1 1 on), 7 a pulse of the light strip.
 pub const DESK_MORE: u64 = 49;
+/// The menus and the Prefs window (steps 1375 to 1377, 789): a0 0 opens
+/// the Prefs window (a1 0 its icons, 1 + k hub k, 9 Menus); a0 1 groups
+/// flat (a1 1), 2 expert items, 3 command names, 4 shortcuts, 5 submenus
+/// on hover, 6 favourites on top (a1 0 to 5), 7 the hidden groups (a1 a
+/// mask, bit k = group k).
+pub const MENU_PREFS: u64 = 50;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.

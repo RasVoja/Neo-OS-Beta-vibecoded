@@ -755,6 +755,17 @@ pub fn command(arg: &str) {
         here(rest);
         return;
     }
+    if first.eq_ignore_ascii_case("window") || first.eq_ignore_ascii_case("prozor") {
+        // The Prefs window with its icons (step 789's window): PREFS
+        // WINDOW, or PREFS WINDOW <hub> straight on one.
+        let to = hub(rest.trim()).map_or(0, |i| i as u64 + 1);
+        neo_rt::tell_desk(neo_rt::MENU_PREFS, 0, to);
+        println!(
+            "{}",
+            tr("Podešavanja su na stolu (prozor sa ikonicama).", "Prefs are on the desk (the window with the icons).")
+        );
+        return;
+    }
     if first.eq_ignore_ascii_case("hubs")
         || first.eq_ignore_ascii_case("cvorista")
         || first.eq_ignore_ascii_case("čvorišta")

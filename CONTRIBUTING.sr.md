@@ -87,6 +87,7 @@ Reči na komandnoj liniji jezgra:
 8. **Clippy bez grešaka.** CI pokreće `cargo clippy` na jezgru (x86_64 i AArch64), `user/` i `loader/`; nova upozorenja popravi u kodu koji diraš.
 9. **AI agenti koji pišu kod poštuju [AI_ENGINEERING_RULES.sr.md](AI_ENGINEERING_RULES.sr.md)** (CI zelen na poslednjem commitu, nema tvrdnje o podizanju bez viđenog podizanja, regresioni test uz svaku popravku).
 10. **Svaka nova funkcija donosi jedno poboljšanje za krajnjeg korisnika i jedno za prilagođavanje** (vlasnik, 23. decembar 2026). Njen korak u jednom redu kaže šta postaje lakše nekome ko nikad ne otvara Prefs, a u jednom redu šta čovek može da promeni, skriptuje ili isključi, i prolazi listu od deset tačaka u [docs/EASY-EVERY-DAY.sr.md](docs/EASY-EVERY-DAY.sr.md).
+11. **Opšti GUI princip** (vlasnik, 24. decembar 2026). Svaka nova opcija dobija kontrolu po vrsti izbora (prekidač za uključeno i isključeno, dugmad za dva ili tri izbora, padajuću listu za više, klizač ili polje za broj ili vreme), ide u pravu grupu svog menija (retka opcija je stručna stavka), dobija mesto u Podešavanjima sa ikonicama i u *Više opcija…* svog menija, i radi iz Neo DOS-a i Neo BASIC-a. Vidi [docs/ROADMAP-1.0.sr.md](docs/ROADMAP-1.0.sr.md) (uvod) i [docs/MENU-GROUPING.sr.md](docs/MENU-GROUPING.sr.md).
 
 ## Dodavanje korisničkog programa
 

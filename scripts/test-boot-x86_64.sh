@@ -1338,10 +1338,11 @@ read_only_disk
 [ "$status" -eq 33 ] || fail "Menu bar: exit status $status, expected 33"
 expect "^Language: English (the language button at the top right switches it)"
 expect "^Menu bar at the top: off (a right click on the desk brings it back)"
-# Step 597: Help › Rečnik in the menu bar types RECNIK DANA into Neo DOS.
+# Step 597: Help › Rečnik in the menu bar types RECNIK DANA into Neo DOS
+# (step 1375: Help in headings, Rečnik the 7th row, under Learning).
 extra="-monitor unix:$sock,server,nowait"
 input=''
-python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -183 -296}$click{sleep 0.5}{mouse_move 0 81}$click{sleep 1}endcli\r" &
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -100 -296}$click{sleep 0.5}{mouse_move 0 193}$click{sleep 1}endcli\r" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -1354,7 +1355,8 @@ expect "^Word of the day: "
 fresh_disk
 extra="-monitor unix:$sock,server,nowait"
 input=''
-python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -260 -288}$click{sleep 0.5}{mouse_move 20 185}$click{sleep 1}$click{sleep 1}endcli\r" &
+# (Step 1375: Choose a look... is View's second row.)
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -260 -288}$click{sleep 0.5}{mouse_move 20 55}$click{sleep 1}{mouse_move 0 130}$click{sleep 1}endcli\r" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -1379,7 +1381,8 @@ expect "^widget ok"
 # DOS; when BENCH ends, the Neo SysInfo window opens with the bars.
 extra="-monitor unix:$sock,server,nowait"
 input=''
-python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -370 -296}$click{sleep 0.5}{mouse_move 0 81}$click{sleep 14}endcli\r" &
+# (Step 1375: in the group Computer, which opens to the side.)
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -370 -296}$click{sleep 0.5}{mouse_move 0 115}$click{sleep 0.5}{mouse_move 470 0}$click{sleep 14}endcli\r" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -3239,7 +3242,8 @@ expect "^  Nothing is missing."
 fresh_disk
 extra="-monitor unix:$sock,server,nowait"
 click='{sleep 0.2}{mouse_button 1}{sleep 0.2}{mouse_button 0}{sleep 0.5}'
-python3 scripts/sendkeys.py "$sock" 7 "{mouse_move -250 -292}$click{sleep 0.5}{mouse_move 300 111}$click{sleep 2}{mouse_move 317 421}$click{sleep 1}endcli\r" &
+# (Step 1375: View › Screen opens to the side, the picture its first row.)
+python3 scripts/sendkeys.py "$sock" 7 "{mouse_move -250 -292}$click{sleep 0.5}{mouse_move 0 189}$click{sleep 0.5}{mouse_move 450 0}$click{sleep 2}{mouse_move 167 343}$click{sleep 1}endcli\r" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
