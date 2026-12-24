@@ -605,6 +605,20 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cs. Neo BOOPSI and OPENLIBRARY (24 December 2026, round 24)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes. This is a tool for people who write programs; the window on the desk comes later.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `CLASSES` (SR `KLASE`), then `CLASSES slider` | 12 classes with their Amiga names; the slider's attributes with their kinds |
+| 2 | The bus timetable from docs/NEO-BOOPSI.md section 6, line by line | after `UI SHOW` a frame with *Sat*, a bar and *14* under it; `UI SET 3 value 99` keeps 23 (photo) |
+| 3 | `UI TEXT 2 Час поласка`, then `UI SHOW` | the window is wider by itself, the Cyrillic label fits |
+| 4 | `OPENLIBRARY intuition.library 0.1`, then `LIBSTAT` | *neo-ui.library 0.1.0 opened (also as: intuition.library)*; LIBSTAT shows *Opened: neo-ui.library 0.1.0* |
+| 5 | `OPENLIBRARY neo-zip 2.0` | *is older than the asked 2.0* |
+
+Same as a list: 1) CLASSES; 2) the bus timetable; 3) the Cyrillic label; 4) OPENLIBRARY and LIBSTAT; 5) a version too new.
+
 ## 4cr. Program tips from Windows, a bilingual first page, Bright Pane dark (24 December 2026, round 23)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes.

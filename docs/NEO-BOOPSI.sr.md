@@ -76,6 +76,18 @@ Procene su grube, u čovek-mesecima (č-m) iste skale kao roadmap.
 
 **Srpski aspekt:** prvi primer u stazi "Moj prvi program" je red vožnje: klizač za sat povezan sa listom polazaka jednim redom notifikacije, prozor sam raste kad se prebaci na ćirilicu.
 
+## 6. Šta je kodirano (runda 24, 24. decembar 2026)
+
+| Deo | Gde | Običan korisnik | Napredni korisnik |
+|---|---|---|---|
+| Neo BOOPSI (1327, prvi deo) | `user/neo-ui` (neo-ui.library, i kao intuition.library) | nema šta da uči: programi je koriste | 12 javnih klasa sa Amiga imenima, 10 atributa sa tipom, beleške, raspored u grupama po težini, pogodak i klik, crtanje kroz `Paint`; 11 testova na hostu |
+| Iz Neo DOS-a | `KLASE` (EN `CLASSES`), `UI NEW|TEXT|SET|GET|NOTIFY|CLICK|SHOW|LIST|CLEAR` | — | model objekata iz komandne linije i iz Neo BASIC-a kroz `DOS`; `UI SHOW` crta prozor slovima |
+| Prave biblioteke (1328, prvi deo) | `OTVORIBIBLIOTEKU <ime> [<verzija>]` (EN `OPENLIBRARY`), `neo_ui::abi` | `LIBSTAT` pokazuje šta je otvoreno | prima Amiga imena (`intuition`, `graphics`), proverava najmanju verziju; `extern "C"` pozivi `neoui_new`, `neoui_set`, `neoui_get`, `neoui_notify`, `neoui_set_text`, `neoui_version` ostaju isti kad deljeni `.library` stigne sa Genode-om |
+
+Još nije urađeno: radni sto koji crta Neo BOOPSI prozore (Neo Kit prozor sa 617 do 619), fokus tastature i Tab između objekata, `NEWOBJECT` kao reči Neo BASIC-a (danas kroz `DOS "UI NEW ..."`), sami deljeni `.library` fajlovi (posle Genode-a).
+
+**Moj prvi program, red vožnje (primer za SDK, nije u OS-u):** isti niz naredbi kao u engleskom dokumentu (`UI NEW group` ... `UI SHOW`). Klizač za sat jednom beleškom upisuje vrednost u tekst, dugme *Sada* vraća sat na 12, a sa dužim ćiriličnim natpisom prozor sam raste.
+
 ## Inspired by
 
 | Izvor | Platforma | Godina |

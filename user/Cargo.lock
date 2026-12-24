@@ -125,6 +125,10 @@ name = "neo-rt"
 version = "0.0.1"
 
 [[package]]
+name = "neo-ui"
+version = "0.1.0"
+
+[[package]]
 name = "neo-wave"
 version = "0.1.0"
 
@@ -153,6 +157,7 @@ dependencies = [
  "neo-lux",
  "neo-print",
  "neo-rt",
+ "neo-ui",
  "neo-wave",
  "neo-zim",
  "neo-zip",

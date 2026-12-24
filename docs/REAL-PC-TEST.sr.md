@@ -605,6 +605,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cs. Neo BOOPSI i OTVORIBIBLIOTEKU (24. decembar 2026, runda 24)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta. Ovo je alat za one koji pišu programe; prozor na stolu dolazi kasnije.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `KLASE` (EN `CLASSES`), pa `KLASE slider` | 12 klasa sa Amiga imenima; atributi klizača sa vrstom |
+| 2 | Red vožnje iz docs/NEO-BOOPSI.md, odeljak 6, red po red | posle `UI SHOW` okvir sa *Sat*, trakom i *14* ispod; `UI SET 3 value 99` zadrži 23 (fotografija) |
+| 3 | `UI TEXT 2 Час поласка`, pa `UI SHOW` | prozor je sam širi, ćirilični natpis staje |
+| 4 | `OTVORIBIBLIOTEKU intuition.library 0.1`, pa `LIBSTAT` | *neo-ui.library 0.1.0 otvorena (i kao: intuition.library)*; LIBSTAT pokazuje *Otvorena: neo-ui.library 0.1.0* |
+| 5 | `OTVORIBIBLIOTEKU neo-zip 2.0` | *je starija od tražene 2.0* |
+
+Isto kao spisak: 1) KLASE; 2) red vožnje; 3) ćirilični natpis; 4) OTVORIBIBLIOTEKU i LIBSTAT; 5) prenova verzija.
+
 ## 4cr. Saveti za programe sa Windowsa, dvojezična prva strana, tamno Svetlo okno (24. decembar 2026, runda 23)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
