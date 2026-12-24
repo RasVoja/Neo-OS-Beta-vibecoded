@@ -68,10 +68,14 @@ Vlasnik je rekao (25. decembar 2026, 00:10): *„Quill i Shotcut, do maksimuma d
 | 4 | Pomoć i uputstvo za oba, u istoj rundi | 733 (F1) i 734 (poglavlje u pisanom uputstvu), plus 735 (puno uputstvo) i 736 (NeoFilm deo) za ova dva programa | 1.0 i 1.1 | 3 č-m |
 | 5 | **Osnovni pregledač Putnik / Voyager** | 894 | 1.0 | 5 č-m |
 | 6 | **Funkcionalan DreamCatcher** (vlasnik, 25. decembar 2026, 00:11: *„Posle browsera funkcionalni DreamCatcher, pa ostalo, Photos, Bioskop i sl.”*) | DreamCatcher deo koraka 174 do 189 (tabla, mape, veze, prozor u Neo Kit-u), ostatak 821 Beleške, *Tablica* iz 761 | 1.0 | oko 8 č-m (procena, deo od 34 č-m grupe 174 do 189) |
-| 7 | Fotografije i Bioskop | NeoPhoto i Album (GIMP i gThumb delovi 723 do 727, 841, 845), Bioskop (prozor na mpv-u još nema svoj korak, 1241, TV 1345 u 1.1) | po planu | — |
+| 7 | **Bioskop, NeoPhoto, Album i ostali programi, samo ono što mora u 1.0** (vlasnik, 25. decembar 2026, 00:15: *„samo ne do maksimuma, samo ono što mora u 1.0”*) | Bioskop: novi korak **1390** (ispod) i ostatak 1241; NeoPhoto i Album: GIMP i gThumb deo 723 do 727, 841, 845, 740 *Snimke*, ostatak 1240; Gramofon: 1239, 1346 radio sa srpskim stanicama, 1347 mini plejer; Pismo: 1.0 delovi 198 do 205; za svaki program 733 (F1 strana) i njegovo poglavlje u 734. Njihovi 1.1 delovi (TV 1345, DVD i Blu-ray 869 i 870, 1082, 1083 i ostalo) ostaju u 1.1, a puno uputstvo (735) za njih ostaje u 1.1 | 1.0 | oko 14 č-m (procena) |
 | 8 | Ostalo, po dosadašnjem redu | ostale runde do 5 %, HDMI zvuk 1274 i 1389 (mali, ide uz test kad zatreba) i ostali koraci | po planu | — |
 
-Šta se pomera: delovi Pera i NeoFilm-a iz 1.1 (oko 11 č-m) i deo 735 i 736 za ta dva programa (oko 2 č-m) prelaze u 1.0, pa je 1.0 veći za oko 13 č-m, a 1.1 manji za isto toliko. NeoFilm Pro (1099 do 1101, Kdenlive) ostaje u 1.3. Ostale runde čekaju dok se redovi 1 do 7 ne završe. NeoFilm na vlasnikovom WRX80 zavisi od toga da Linux kutija sa Waylandom radi na Intel Arc B580, pa je prvi ISO sa njim pre svega test.
+Šta se pomera: delovi Pera i NeoFilm-a iz 1.1 (oko 11 č-m) i deo 735 i 736 za ta dva programa (oko 2 č-m) prelaze u 1.0, pa je 1.0 veći za oko 13 č-m (plus 2 č-m za novi korak 1390), a 1.1 manji za isto toliko. NeoFilm Pro (1099 do 1101, Kdenlive) ostaje u 1.3. Ostale runde čekaju dok se redovi 1 do 7 ne završe. NeoFilm na vlasnikovom WRX80 zavisi od toga da Linux kutija sa Waylandom radi na Intel Arc B580, pa je prvi ISO sa njim pre svega test.
+
+| Korak | Šta | Gde i kako | Inspirisano | Oko | Verzija |
+| --- | --- | --- | --- | --- | --- |
+| 1390 | **Prozor Bioskopa na mpv-u** (Bioskop do sada nije imao svoj korak za prozor plejera): Neo Kit prozor oko mpv-a sa Neo menijima (Bioskop, Fajl, Prikaz, Zvuk, Titlovi, Pomoć), otvori, pusti, pauza, premotavanje, jačina, ceo ekran, spisak za puštanje, audio trake i titlovi (latinica ili ćirilica, 1241), nastavak gde si stao, video koji se otvara iz Ormara i Albuma kroz Vodoinstalatera; ikona u start meniju i F1 pomoć (733) | Start › Video › Bioskop; `CINEMA <fajl>` (SR `BIOSKOP`) | mpv (2013); MPC-HC (2006); CDTV plejer (Commodore, Amiga, 1991) | 2 č-m | 1.0 |
 
 ### Grupa 1: šta smeta testiranju na vlasnikovom računaru
 
