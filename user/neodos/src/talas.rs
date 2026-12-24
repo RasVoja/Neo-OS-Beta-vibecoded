@@ -452,6 +452,8 @@ fn view(a: usize, b: usize) {
 
 /// Plays `a..b`, one second a call.
 fn play(a: usize, b: usize) {
+    // Step 159: the sound in words, when ACCESS CAPTIONS is on.
+    crate::access::caption("Zvuk: Talas svira snimak", "Sound: Wave plays the recording");
     let s = &work()[..len()];
     let clip = unsafe { &mut *core::ptr::addr_of_mut!(CLIP) };
     let mut at = a;

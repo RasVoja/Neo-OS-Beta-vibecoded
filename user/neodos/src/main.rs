@@ -1830,6 +1830,15 @@ fn lower<'a>(word: &str, buf: &'a mut [u8; 16]) -> &'a str {
 /// The commands, for "did you mean" (step 131).
 const COMMANDS: &[&str] = &[
     "clash",
+    "retro",
+    "turbo",
+    "nightcat",
+    "gem",
+    "glass",
+    "gramophone",
+    "gramofon",
+    "era",
+    "doba",
     "pointer",
     "pokazivac",
     "quill",
@@ -4334,6 +4343,9 @@ fn set_var(arg: &str) {
         };
         let _ = neo_rt::grab(KEYBOARD, 5, place);
     }
+    // The look switches of round 9 (steps 317, 318, 322, 377, 378) and the
+    // Gramophone's skin (312, 328, 441).
+    looks::apply_env(name, text);
     // The ICE stipple on the desk (step 267): ICE STIPPLE ON or OFF.
     if name.eq_ignore_ascii_case("icestipple") {
         neo_rt::tell_desk(neo_rt::LOOK_FX, 2, text.trim().eq_ignore_ascii_case("on") as u64);
@@ -4837,7 +4849,7 @@ fn lang_number(text: &str) -> u64 {
 /// The high-contrast look's number (step 150).
 const CONTRAST_LOOK: u64 = 7;
 
-const LOOK_CHOICES: [(u64, &str, &str); 17] = [
+const LOOK_CHOICES: [(u64, &str, &str); 27] = [
     neo_look::choice(0),
     neo_look::choice(1),
     neo_look::choice(2),
@@ -4855,6 +4867,16 @@ const LOOK_CHOICES: [(u64, &str, &str); 17] = [
     neo_look::choice(14),
     neo_look::choice(15),
     neo_look::choice(16),
+    neo_look::choice(17),
+    neo_look::choice(18),
+    neo_look::choice(19),
+    neo_look::choice(20),
+    neo_look::choice(21),
+    neo_look::choice(22),
+    neo_look::choice(23),
+    neo_look::choice(24),
+    neo_look::choice(25),
+    neo_look::choice(26),
 ];
 
 /// The desk's number for a look's word: 1 ICE Look (ICE 4), 3 ICE 8 (the
@@ -4900,7 +4922,7 @@ fn look_menu(keys: &mut Keyboard, hist: &mut History, at_start: bool) {
             println!("Look: {} stays.", look_name(now));
             return;
         }
-        // 1 to 17 (since 23 December 2026 there are more than nine).
+        // 1 to 27 (since 23 December 2026 there are more than nine).
         t if t.iter().all(u8::is_ascii_digit)
             && (1..=LOOK_CHOICES.len()).contains(&(text.parse::<usize>().unwrap_or(0))) =>
         {
@@ -5946,6 +5968,28 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("clash") {
         // CLASH (step 308): the Spectrum's loading stripes and colour clash.
         looks::clash();
+        access::caption("Zvuk: učitavanje sa kasete", "Sound: a tape loading");
+    } else if is("retro") {
+        // RETRO 31|95|ME (step 318).
+        looks::retro(arg);
+    } else if is("turbo") {
+        // TURBO 8|16 (step 377).
+        looks::turbo(arg);
+    } else if is("nightcat") || is("nocnamacka") {
+        // NIGHTCAT PURPLE|ORANGE (step 378).
+        looks::nightcat(arg);
+    } else if is("gem") {
+        // GEM DROP ON|OFF (step 322).
+        looks::gem(arg);
+    } else if is("glass") || is("staklo") {
+        // GLASS SOLID ON|OFF (step 317).
+        looks::glass(arg);
+    } else if is("gramophone") || is("gramofon") {
+        // GRAMOPHONE SKIN <name> (steps 312, 328, 441).
+        looks::gramophone(arg);
+    } else if is("era") || is("doba") {
+        // ERA [year] (step 440): the time machine of looks.
+        looks::era(arg);
     } else if is("ice") {
         // ICE STIPPLE ON|OFF (step 267, Q3).
         looks::ice(arg);

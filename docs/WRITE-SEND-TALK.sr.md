@@ -84,7 +84,7 @@ Da, za **brze beleške i kod**: otvara se svuda, mali je i ništa ne može da ga
 | Ko | Šta |
 | --- | --- |
 | Obični korisnik | Prikaz › *Pero*; `PERO NEW beleska.md`, `PERO VIEW beleska.md`, `PERO EXPORT beleska.md PDF` |
-| Napredni korisnik | `PERO MODE <fajl> TEXT|MARKDOWN|HTML`, `PERO EXPORT <fajl> HTML|EPUB|PDF TO <izlaz>` |
+| Napredni korisnik | `PERO MODE <fajl> TEXT\|MARKDOWN\|HTML`, `PERO EXPORT <fajl> HTML\|EPUB\|PDF TO <izlaz>` |
 
 PDF je A4 sa Helvetica slovima i brojevima strana, EPUB 3 se otvara u svakom programu za e-knjige, HTML je jedna UTF-8 strana. Ništa ne napušta računar. Prozor stiže sa Neo Kit-om (617 do 619); WebKit prikaz (196) čeka mašinu pregledača. Inspirisano: Markdown (2004), Pandoc (2006), EPUB 3 (2011).
 

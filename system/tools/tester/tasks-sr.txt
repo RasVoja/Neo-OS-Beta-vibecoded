@@ -1,4 +1,4 @@
-# NBPOS S-173: devet novih izgleda, tvoj pokazivač, veći ekran i tekst, red čitača, auto Vremeplovca, utisci o Pomoći, izvoz iz Pera
+# NBPOS S-173: devet novih izgleda, tvoj pokazivač, veći ekran i tekst, red čitača, auto Vremeplovca, utisci o Pomoći, izvoz iz Pera + izgledi runde 9
 1 | Prikaz › Izaberi izgled… | dve kolone izgleda (17), svaki sa malom živom slikom stola i prozora u svojim bojama; slika
 2 | Izaberi Spectrum (ili SETENV SAVE look spectrum) | cijan okvir oko stola, naslovi prozora sa četiri obojene pruge; Dijana kaže Probaj CLASH
 3 | CLASH | nekoliko sekundi okvir pokazuje pruge učitavanja sa kasete i boje stola se sudaraju u kvadratima, pa se smiri
@@ -16,3 +16,17 @@
 15 | PERO NEW usb0:probni.md, pa PERO VIEW usb0:probni.md | novi Markdown fajl sa naslovom, podebljanim tekstom i listom; VIEW ga pokazuje uređenog, bez oznaka
 16 | PERO EXPORT usb0:probni.md PDF, … EPUB, … HTML | tri fajla na stiku; na Windows-u PDF se otvara u pregledaču (A4, broj strane), HTML u pregledaču, EPUB u bilo kom programu za e-knjige (i na telefonu); slika
 17 | PERO MODE usb0:probni.md HTML | novi probni.html pored njega; .md ostaje
+18 | Prikaz › Izaberi izgled… | tri kolone, 27 izgleda, svaki sa malom slikom; slika
+19 | Izaberi Staklo, pa GLASS SOLID ON, pa GLASS SOLID OFF | naslovi uzimaju boju stola iza sebe sa svetlim sjajem; SOLID: jedna mirna boja
+20 | Izaberi Retro prozor, pa RETRO 31, RETRO ME, RETRO 95 | tirkizni sto, sivi 3D prozori; 3.1 i 95 tamnoplav naslov, ME prelaz iz tamnoplave u svetloplavu
+21 | Izaberi GEM, pa GEM DROP ON i pređi pokazivačem preko naslova menija | zeleni sto, naslovi sa tačkicama; meniji padaju čim pokazivač dodirne naslov, bez klika; GEM DROP OFF vraća klik
+22 | Izaberi Štamparski sto | sivi sto, beli prozori sa lenjirom u milimetrima ispod svakog naslova
+23 | Izaberi Lila pad | lila nebo i pod od pločica do horizonta; slika
+24 | Izaberi Turbo crno, pa TURBO 16, pa TURBO 8 | 8-bit: crno sa crvenom mrežom; 16-bit: tamnoplav sto i hromirani naslovi
+25 | Izaberi Noćnu mačku, pa NIGHTCAT PURPLE | crno i crveno-narandžasto sa teškim ivicama; pa ljubičasto
+26 | Win+L kroz Meki dok, Inje, MiNT i Čisto sivo | Meki dok svetao i plav, Inje tamno staklo, MiNT sivi 3D sa plavim naslovom; naslovi Čisto sivo svetli gore sa zeleno-sivom linijom
+27 | Prikaz › Centrala tema, klikni boje u dva reda, pa Sačuvaj | boje se menjaju odmah; Neo DOS piše DH0:central.theme; Natrag vraća raniji izgled; THEME LOAD DH0:central.theme vraća tvoj
+28 | Prikaz › Vremeplov izgleda, klikni 1985 GEM, pa DOBA 2007 | sto postaje GEM, pa Staklo; Dijana imenuje svaki
+29 | GRAMOFON SKIN cdtv, klikni disk | Gramofon pokazuje crni plejer sa kompakt diskom; okreće se, a mala vizualizacija svira pored Svira
+30 | ICE izgled i Workbench dok Gramofon svira (GRAMOFON SKIN look) | ICE: zelene i crvene trake na crnom; Workbench: copper trake boja
+31 | ACCESS CAPTIONS ON, pa CLASH i BASIC BEEP 200, 440 | obaveštenje sa zvukom opisanim rečima za svaki

@@ -605,6 +605,29 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cd. Ten more looks, Theme Central, the time machine of looks, Gramophone skins (24 December 2026, steps 317 to 324, 376 to 378, 381, 312, 328, 441, 439, 440, 159)
+
+With the ISO after S-173. **Write down your BitLocker key before the test.** About 25 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | View › *Choose a look…* | three columns, 27 looks, each with a small picture; photo |
+| 2 | Pick *Glass*, then `GLASS SOLID ON`, then `GLASS SOLID OFF` | the title bars take the desk's colour behind them with a light sheen; SOLID: one steady tint |
+| 3 | Pick *Retro Window*, then `RETRO 31`, `RETRO ME`, `RETRO 95` | teal desk, grey 3D windows; 3.1 and 95 a navy title, ME a navy to light blue gradient |
+| 4 | Pick *GEM Look*, then `GEM DROP ON` and move the pointer over the menu bar titles | green desk, dotted title bars; the menus drop as the pointer touches each title, without a click; `GEM DROP OFF` back to clicks |
+| 5 | Pick *Press Desk* | grey desk, white windows with a millimetre ruler under each title |
+| 6 | Pick *Lilac Pad* | lilac sky and a floor of tiles running to the horizon; photo |
+| 7 | Pick *Turbo Black*, then `TURBO 16`, then `TURBO 8` | 8-bit: black with a red grid; 16-bit: dark blue desk and chrome titles |
+| 8 | Pick *Night Cat*, then `NIGHTCAT PURPLE` | black and red-orange with heavy edges; then purple |
+| 9 | Win+L through *Soft Dock*, *Frost*, *MiNT* and *Clear Grey* | Soft Dock light and blue, Frost dark glass, MiNT grey 3D with a blue title; Clear Grey's titles are light at the top with a green-grey line |
+| 10 | View › *Theme Central*, click chips in two rows, then *Save* | the colours change at once; Neo DOS writes DH0:central.theme; *Back* returns to the look before; `THEME LOAD DH0:central.theme` brings yours back |
+| 11 | View › *Time machine of looks*, click *1985 GEM*, then `ERA 2007` | the desk turns into GEM, then into Glass; Dijana names each |
+| 12 | `GRAMOPHONE SKIN cdtv`, click the disc | the Gramophone shows a black player with a compact disc; it turns, and a small visualisation plays beside *Plays* |
+| 13 | ICE Look and Workbench with the Gramophone playing (`GRAMOPHONE SKIN look`) | ICE: green and red bars on black; Workbench: copper colour bands |
+| 14 | `ACCESS CAPTIONS ON`, then `CLASH` and `BASIC BEEP 200, 440` | a notification with the sound in words for each |
+
+Same as a list: 1) chooser in three columns; 2) Glass; 3) Retro Window; 4) GEM and menus on touch; 5) Press Desk; 6) Lilac Pad; 7) Turbo Black; 8) Night Cat; 9) Soft Dock, Frost, MiNT, Clear Grey; 10) Theme Central; 11) time machine; 12) CD skin; 13) visualisation; 14) captions
+
 ## 4cc. Nine new looks, the look chooser, your own pointer, larger screen and text, the reader line, the Time Traveller's car, Help feedback, Quill export (23 December 2026, steps 304 to 309, 285, 316, 267, 370, 371, 155 to 158, 365, 369, 194, 195, 197)
 
 Do list 4ca first (About must show this build). Start the installed Neo updated with the new files (INSTALL UPDATE, or Neo menu › Update Neo from a flash stick) and plug in a FAT32 or exFAT stick. **Write down your BitLocker key before the test** (Windows started from the Neo menu can ask for it). Takes about 30 minutes.
@@ -965,7 +988,7 @@ Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu ›
 | 3 | `PATHPART BASE DH0:muzika/pesma.wav`, `PATHPART EXT DH0:muzika/pesma.wav` | `pesma`, then `wav` |
 | 4 | `TEE RAM:ver.txt VER`, `TYPE RAM:ver.txt` | VER on the screen, then the same text from the file |
 | 5 | `REQUESTSTRING "Kako se zoveš?" VAR=ime`, type your name, then `ECHO $ime` | `ime = <your name>`, then your name |
-| 6 | `REQUESTCHOICE "Neo" "Kafa?" "da|ne|možda"`, type `2` | `choice = 2 (ne)` |
+| 6 | `REQUESTCHOICE "Neo" "Kafa?" "da\|ne\|možda"`, type `2` | `choice = 2 (ne)` |
 | 7 | `NEWER RAM:ver.txt BOOT:README`, `WAITFOR RAM:ver.txt`, `QUOTE a "b"` | *is newer than*; *is there*; `"a *"b*""` |
 | 8 | `BATTERY`, `NETSTAT` | Honest: no battery read yet; your LAN line, *Connections: none open* |
 | 9 | `RUN hello-window &`, `FREEZE hello-window`, `FREEZE`, `THAW hello-window` | *is paused*; the list shows it *paused*; *runs again* |
@@ -1022,7 +1045,7 @@ Part A on the PC (installed Neo, updated with the new `neo-update.tar`). **Write
 | 3 | Phone: install Termux from F-Droid, `pkg install qemu-system-aarch64-headless unzip` | Installed |
 | 4 | Phone: unzip the NBPOS-ARM zip from Download, `sh start-neo-arm.sh` | Sums checked, `BOOT:>` after a few seconds |
 | 5 | Phone: `VER`, `HELP`, `BENCH`, `ENDCLI` | Answers; Neo ends |
-| 6 | Phone: `cat neo-arm-report.txt | head` | The phone model and Android version at the top, then the session |
+| 6 | Phone: `cat neo-arm-report.txt \| head` | The phone model and Android version at the top, then the session |
 
 Win key: a phone in QEMU has no PC keyboard, so Win key shortcuts are tested on the PC only.
 

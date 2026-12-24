@@ -85,6 +85,7 @@ Vlasnik je tražio (13. decembar 2026) plan po fazama i po mesecima od sada, sa 
 | Mesec | Urađeni koraci (obrazovanje) | Kodiranje ukupno | Čovek-meseci | Napomena |
 | --- | --- | --- | --- | --- |
 | decembar 2026 | 366 prvi deo, 367, 368, 372 do 374 | vidi [PROGRESS.md](PROGRESS.md) | oko 66 od 5 350 č-m (oko 1,2 %) | plan upisan; brojevi iz poslednjeg izveštaja o kodiranju |
+| kraj decembra 2026 | 369 (Pomoć uči gde ne pomaže), 155 do 158 (veći ekran i tekst, red čitača), 194, 195, 197 (Pero sa HTML, EPUB, PDF), 733 F1 i 734 priručnik prvi delovi, 821 Beleške | vidi [PROGRESS.md](PROGRESS.md), runde 3 do 9 | oko 184 od 5 350 č-m (oko 3,4 %) | ispred plana: Pero (planirano za april 2027) ima prvi deo; video *Uči sa Neom* i dalje čeka januar |
 
 ## Srpski aspekt
 

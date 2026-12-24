@@ -3515,8 +3515,8 @@ The owner's order of 11 December 2026 (*"Izabrao genode. Kodiraj narednih 10 kor
 | 223 | **ToolBar, ProgressBar, PieChart, bar chart** in Neo Kit (`neo_gfx::gadgets`): pressed and disabled buttons, separators; the bar with its percentage, *unknown time* that walks (still with reduced motion); the pie by angle with whole numbers only. Help › Neo Kit › *Gadgets*; **`KIT GADGETS`** | the boot test: every gadget drawn and checked | 70 h |
 | 224, first slice | **The theme file** (`neo_gfx::theme`): one small JSON file with 13 colours, border and bevel; keys left out keep Neo Silver's, unknown keys are skipped, a mistake is found with its byte. **`THEME LOAD <file>`** puts it on the desk **live**; `THEME SAVE`, `SHOW`, `TEST`; View › *Theme file* | the boot test: written, read back, a short theme, a bad colour | 60 h |
 | 225, first slice | **Neo icons** (`neo_gfx::icons`): the 16-colour core palette (MagicWB's greys and blue, and Neo's), a vector source for each icon, the four sizes with 4 x 4 samples a pixel, a hover glow, a high-contrast set; eight icons. Help › Neo Kit › *Icons*; **`ICONS`** | the boot test: 32 pictures, the high-contrast colours, the glow | 60 h |
-| 227, first slice | **The notification server**: `neo_rt::notify` from any program, **`NOTIFY [DONE|WARN] <text>`**; a box top right under the menu bar for five seconds (a click puts it away), the last eight in Neo › *Notifications* | the boot test sends one; screenshots | 40 h |
-| 366, first slice | **Help for the whole system**: ten topics (windows, looks, Neo DOS, disks, network, screen, pictures, notifications, speed, crashes), each with **Do it, Learn it, Watch it, Open it**, the same in Neo DOS (`HELP TOPICS`, **`HELP <topic> [DO|OPEN|WATCH]`**) and on the desk (Help › *Help for the system*), from one table in `neo-rt` | the boot test: the list, a topic, its Do it | 50 h |
+| 227, first slice | **The notification server**: `neo_rt::notify` from any program, **`NOTIFY [DONE\|WARN] <text>`**; a box top right under the menu bar for five seconds (a click puts it away), the last eight in Neo › *Notifications* | the boot test sends one; screenshots | 40 h |
+| 366, first slice | **Help for the whole system**: ten topics (windows, looks, Neo DOS, disks, network, screen, pictures, notifications, speed, crashes), each with **Do it, Learn it, Watch it, Open it**, the same in Neo DOS (`HELP TOPICS`, **`HELP <topic> [DO\|OPEN\|WATCH]`**) and on the desk (Help › *Help for the system*), from one table in `neo-rt` | the boot test: the list, a topic, its Do it | 50 h |
 | 367, first slice | **The first-start tutorial's *If you are coming from…***: the tour's sixth page with Windows, Mac, Amiga and Linux, each with its tips; **`TOUR FROM <system>`** keeps it in `ENVARC:from` | the boot test: TOUR FROM AMIGA | 30 h |
 
 - ARM: the gadgets, the theme file, the icons, thumbnails, notifications and Help are shared code; `GFX MODE` says Neo RTG's modes on ARM come after the PC (AMD64 first). The AArch64 build passes.
@@ -3859,7 +3859,7 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 | Part | What | Where |
 | --- | --- | --- |
 | Markers and regions | `TALAS MARK <name> <place>`, `TALAS REGION <name> <from> <to>`, `TALAS MARKS`, `TALAS UNMARK`; kept in the WAV's `cue ` and `LIST`/`adtl` (`labl`, `ltxt`) chunks, read back on OPEN (after the data or before it, from any editor; nameless ones become m1, m2...); they follow CUT, KEEP, TRIM, REVERSE and UNDO; any place may be a marker's name, a region's name alone is its stretch. `TALAS SPLIT <folder/>` saves each region as a file | `user/neo-wave/src/marks.rs`, `user/neodos/src/talas.rs` |
-| Live preview | `TALAS TRY <effect> [AT from to | AT region]`: the effect on a copy of at most 5 seconds, played, the peak after it shown, nothing changed; `TALAS BYPASS` the same part without it; `TALAS APPLY` on the whole sound | `user/neodos/src/talas.rs` |
+| Live preview | `TALAS TRY <effect> [AT from to \| AT region]`: the effect on a copy of at most 5 seconds, played, the peak after it shown, nothing changed; `TALAS BYPASS` the same part without it; `TALAS APPLY` on the whole sound | `user/neodos/src/talas.rs` |
 | Many files | `TALAS BATCH <pattern> <effect>`: every WAV the pattern finds, a progress bar per file, the results in a `talas/` folder beside them; the open sound is set aside for UNDO | `user/neodos/src/talas.rs` |
 
 - Inspired by: the Sound Forge regions list and Batch Converter (Sonic Foundry, Windows, 1990s), WaveLab markers and *Save each region* (Steinberg, Windows, 1995), Sound Forge's effect preview (1993), the RIFF WAVE cue chunk (Microsoft and IBM, 1991).
@@ -3962,7 +3962,7 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 | 708 | USB printer class found (07.01), IEEE 1284 Device ID read (GET_DEVICE_ID), HW call 45; `PRINTERS` (SR `STAMPACI`), the LaserJet model table (PCL, PCL XL, host-based, driverless) | `fortress/src/usb.rs`, `user/neo-print/src/models.rs`, `user/neodos/src/printing.rs` |
 | 709 | neo-print.library (alias printer.device): PJL job header (name, copies, duplex, EconoMode, resolution, paper) and PCL 5e raster pages (PackBits); `PRINT <file> TO <file.pcl>` with DUPLEX, SHORT, COPIES, ECONO, 600, LETTER, A5 | `user/neo-print/` |
 | 710 | Serbian text printed in Neo's own font (Latin and Cyrillic), the Serbian test page (`PRINT TEST TO`, `EN` for English) | `user/neo-print/src/lib.rs` |
-| 363 | `RESTORE <backup> ONLY <file|prefix*>` and `RESTORE <backup> PROGRAM <name>`: one file or one program's settings and files | `user/neodos/src/timetrip.rs` |
+| 363 | `RESTORE <backup> ONLY <file\|prefix*>` and `RESTORE <backup> PROGRAM <name>`: one file or one program's settings and files | `user/neodos/src/timetrip.rs` |
 | 814 | Serbian command names in Latin (marks optional) and Cyrillic: `KOPIRAJ`, `SPISAK`, `OBRIŠI`, `PRIKAŽI` and 36 more; argument words `SVE`, `SILOM`, `U`, `OD`; `KOMANDE`; CLIP's Serbian name is now `OSTAVA` | `user/neodos/src/srdos.rs` |
 | 813 | `BUGREPORT` (SR `PRIJAVI`), Help › *Report a bug…*: version, date, language, CPU, last stopped program, end of BOOTLOG into `RAM:bug-report.txt` (and DH0:); nothing is sent | `user/neodos/src/bugreport.rs` |
 | 811 | The Neo test box: `scripts/testbox/neo-testbox.bat` (Windows, WHPX or TCG), `neo-testbox.sh` (Linux KVM, macOS HVF), README SR and EN, `scripts/make-testbox.sh` | `scripts/testbox/` |
@@ -3981,23 +3981,23 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 | Step | What | Where |
 | --- | --- | --- |
 | 772 | Second part: `PACK` compresses with deflate (fixed Huffman codes, LZ77 with a hash chain); ZIP files from Neo now open smaller on Windows | `user/neo-zip/src/deflate.rs` |
-| 364 | Partition table rescue: `RESCUE GPT CHECK|SAVE|REPAIR|RESTORE` (SR `SPAS GPT`); CHECK compares both GPT copies and their CRCs, SAVE writes a `.neogpt` file (header, entries, SHA-256), REPAIR writes the good copy over the bad one, RESTORE puts a saved table back after checking the sum, sector size, disk size and disk GUID; REPAIR and RESTORE need YES and the disk name again. Tools › *Partition table rescue*. Inspired by gdisk recovery menu (Rod Smith, Linux, 2009) and TestDisk (Christophe Grenier, 1998) | `fortress/src/install.rs` (`gpt_rescue`), `user/neodos/src/rescue.rs` |
+| 364 | Partition table rescue: `RESCUE GPT CHECK\|SAVE\|REPAIR\|RESTORE` (SR `SPAS GPT`); CHECK compares both GPT copies and their CRCs, SAVE writes a `.neogpt` file (header, entries, SHA-256), REPAIR writes the good copy over the bad one, RESTORE puts a saved table back after checking the sum, sector size, disk size and disk GUID; REPAIR and RESTORE need YES and the disk name again. Tools › *Partition table rescue*. Inspired by gdisk recovery menu (Rod Smith, Linux, 2009) and TestDisk (Christophe Grenier, 1998) | `fortress/src/install.rs` (`gpt_rescue`), `user/neodos/src/rescue.rs` |
 | 630 | PCL XL (PCL 6) output: `PRINT ... XL` writes the page in 64-row bands of 1-bit gray. Inspired by HP PCL XL (HP, 1996) | `user/neo-print/src/pclxl.rs` |
 | 711 | Printer status: IPP Get-Printer-Attributes and PJL INFO STATUS read into one status (ready, printing, toner low, out of paper, jam, door open); `PRINTSTATUS`. Inspired by CUPS (Apple, 1999), HP Toolbox | `user/neo-print/src/ipp.rs`, `user/neodos/src/printing.rs` |
 | 721 | IPP over USB: `USB` and `PRINTERS` name printers with interface 07.01.04 as driverless | `fortress/src/usb.rs` |
 | 751 | PWG raster (8-bit gray, PackBits-like runs) and IPP Print-Job for driverless printers such as the HP LaserJet MFP M139-M142; `PRINT ... IPP`. Inspired by IPP Everywhere (PWG, 2013) | `user/neo-print/src/pwg.rs`, `user/neo-print/src/ipp.rs` |
 | 752 | Scanning: eSCL capabilities, status and scan job XML; `SCAN` (SR `SKENIRAJ`) `JOB`, `CAPS`. Inspired by eSCL/AirScan (Apple, 2014), SANE (1996) | `user/neo-print/src/escl.rs`, `user/neodos/src/printing.rs` |
-| 753 | Copies from scans: `COPY PRT: <scan.jpg> [<back.jpg>] [IDCARD|TWOUP] [LIGHTER|DARKER] [COPIES n] [TO file]`, a page dithered (Bayer 8 x 8) into PCL | `user/neodos/src/printing.rs` |
+| 753 | Copies from scans: `COPY PRT: <scan.jpg> [<back.jpg>] [IDCARD\|TWOUP] [LIGHTER\|DARKER] [COPIES n] [TO file]`, a page dithered (Bayer 8 x 8) into PCL | `user/neodos/src/printing.rs` |
 | 633 | CPU profiles: family, model, stepping and the x86-64 level (v1 to v4); a table from AMD K10 to Zen 5 and Intel Skylake to Panther Lake with tuning hints; `PROFILE` | `fortress/src/cpufeat.rs` |
 | 634 | Graphics card profiles: `GFX CARD` names the card's family (Intel Arc Alchemist and Battlemage, AMD RDNA 1-4, NVIDIA Turing to Blackwell), best mode, colour depth, HDR, video codecs, Resizable BAR | `user/neodos/src/main.rs` (`gfx_card`) |
 | 629 | HDR from the EDID: the CTA-861.3 HDR static metadata block (PQ, HLG, max luminance) and BT.2020 colorimetry; a line in `GFX`, a boot self-test | `fortress/src/gfx.rs` |
-| 738 | Camera permissions: `CAMERA` (SR `KAMERA`) `LIST|ALLOW|DENY|OFF`, list in ENVARC:camera; off for every program by default. Inspired by macOS camera privacy (Apple, 2018) | `user/neodos/src/camera.rs` |
+| 738 | Camera permissions: `CAMERA` (SR `KAMERA`) `LIST\|ALLOW\|DENY\|OFF`, list in ENVARC:camera; off for every program by default. Inspired by macOS camera privacy (Apple, 2018) | `user/neodos/src/camera.rs` |
 | 741 | USB Video Class webcams named in `USB` and `CAMERA` (picture with the UVC driver later) | `fortress/src/usb.rs` |
 | 748 | Knowledge Library first part: `neo-zim.library` (alias `zim.datatype`) reads ZIM files (header, URL and title lists, binary search, uncompressed clusters); `KNOW` (SR `ZNANJE`) `FIND`, `READ`; `BOOT:tools/neo-znanje.zim` built from the program manual by `scripts/make-zim.py`. Inspired by Kiwix (2007) | `user/neo-zim`, `user/neodos/src/know.rs`, `scripts/make-zim.py` |
 | 879 | Treasury shelf: `TREASURY` (SR `RIZNICA`) shows the package groups as *Installed* and *Add*, `ADD`, `REMOVE`, `PACK` (tar with SHA256SUMS); ENVARC:shelf. Inspired by the Steam library (Valve, 2003), NixOS (2003) | `user/neodos/src/treasury.rs` |
 | 631 | Fonts first part: `neo-font.library` (alias `diskfont.library`) reads TrueType and OpenType (cmap 4 and 12, name table) and checks every Serbian letter, Latin and Cyrillic; `FONTS` (SR `FONTOVI`) | `user/neo-font`, `user/neodos/src/fonts.rs` |
-| 887 | Sound map first part: `SOUND MAP` shows the wire from each program (System and Dijana, Gramophone, Wave, Ritam 8, Kiselina 3, Neo BASIC) to a card, moves it, `SAVE|LOAD <project>`. Inspired by qpwgraph (Linux, 2021), AHI (Amiga, 1996) | `user/neodos/src/soundcards.rs` |
-| 626 | Wi-Fi first part: `WIFI` lists wireless cards (PCI class 0280, Intel and others named), airplane mode `WIFI AIRPLANE ON|OFF` kept in ENVARC:airplane | `user/neodos/src/wifi.rs` |
+| 887 | Sound map first part: `SOUND MAP` shows the wire from each program (System and Dijana, Gramophone, Wave, Ritam 8, Kiselina 3, Neo BASIC) to a card, moves it, `SAVE\|LOAD <project>`. Inspired by qpwgraph (Linux, 2021), AHI (Amiga, 1996) | `user/neodos/src/soundcards.rs` |
+| 626 | Wi-Fi first part: `WIFI` lists wireless cards (PCI class 0280, Intel and others named), airplane mode `WIFI AIRPLANE ON\|OFF` kept in ENVARC:airplane | `user/neodos/src/wifi.rs` |
 | 813 | Second part: the Grim Reaper window has a *Report* button that runs `BUGREPORT` with the Guru number | `user/display/src/main.rs` |
 | 696 | Third part: a thin light inner edge inside the top and left of rounded windows and a dark one inside the right and bottom | `user/display/src/effects.rs` |
 
@@ -4016,7 +4016,7 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 | 500 | SMEP and UMIP when the processor has them; SMAP not yet (needs STAC/CLAC around every copy) | `fortress/src/arch/x86_64/paging.rs` |
 | 501 | 1 GiB pages for RAM above 4 GiB (below it RAM and device registers share a GiB) | `fortress/src/arch/x86_64/paging.rs` |
 | 503 | First part: the *Page protection* line in PROFILE and BOOTLOG; `neo.noprotect` turns all of it off | `fortress/src/cpufeat.rs`, `fortress/src/start_x86_64.rs` |
-| 401 | `LEVEL` (SR `NIVO`): Minimum, Optimal or Maximum per part, `LEVEL SET <part> min|opt|max|auto` in ENVARC:level. Inspired by the Windows Experience Index (Vista, 2007) | `user/neodos/src/level.rs` |
+| 401 | `LEVEL` (SR `NIVO`): Minimum, Optimal or Maximum per part, `LEVEL SET <part> min\|opt\|max\|auto` in ENVARC:level. Inspired by the Windows Experience Index (Vista, 2007) | `user/neodos/src/level.rs` |
 | 402 | First part: the level row in Prefs (System) | `user/neodos/src/prefs.rs` |
 | 403 | Boot menu entry *Minimum profile (effects off, this once)*: `neo.level=min` | `scripts/make-usb-image.sh`, `fortress/src/cpufeat.rs`, `user/neodos/src/level.rs` |
 | 404 | First part: `LEVEL APPLY` sets the effects from the level (Off, Calm, Full) | `user/neodos/src/level.rs` |
@@ -4027,9 +4027,9 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 | 417 | Osternostalgie eggs in Neo DOS: `ROBI`, `PLAN` (the real progress), `MEGABIT`, `SPUTNIK` | `user/neodos/src/eggs.rs` |
 | 585 | Yugonostalgia eggs in Neo DOS: `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA <command>` | `user/neodos/src/eggs.rs` |
 | 273 | `TASKS GROUPS`: System, Yours, Background with processor time | `user/neodos/src/sysmore.rs` |
-| 235 | Startup Editor: `STARTUP LIST|OFF|ON|ADD|REMOVE` on DH0:s/user-startup | `user/neodos/src/sysmore.rs` |
+| 235 | Startup Editor: `STARTUP LIST\|OFF\|ON\|ADD\|REMOVE` on DH0:s/user-startup | `user/neodos/src/sysmore.rs` |
 | 255 | `CLEAN` (SR `CISTI`): a list with sizes (TEMP:, DH0:t/, print jobs, screen grabs), `CLEAN DO` removes | `user/neodos/src/sysmore.rs` |
-| 259 | Neo BASIC errors: `ON ERROR GOTO` (and `WHEN ERROR GOTO`), `RESUME [NEXT|line]`, `ERR`, `ERL`, `ERR$` | `user/neo-basic/src/lib.rs` |
+| 259 | Neo BASIC errors: `ON ERROR GOTO` (and `WHEN ERROR GOTO`), `RESUME [NEXT\|line]`, `ERR`, `ERL`, `ERR$` | `user/neo-basic/src/lib.rs` |
 | 261 | Neo BASIC text and numbers: `LEFT$`, `RIGHT$`, `MID$`, `INSTR`, `HEX$`, `BIN$`, `VAL`, `ASC`, `UPPER$`, `LOWER$` (Serbian letters too), `FILL$` | `user/neo-basic/src/lib.rs` |
 
 - Fixed on the way: Neo DOS had room for 24 variables only (ENV: and ENVARC: together); now 48. ROADMAP statuses of 868, 875 and 876 said *planned* though coded.
@@ -4043,10 +4043,10 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 | --- | --- | --- |
 | 689 | USB sound: USB Audio Class 1 and 2 descriptors, `SET_INTERFACE`, the sample rate, unmute; an isochronous OUT endpoint on xHCI (Configure Endpoint, Isoch TRBs, a ring of 256 slots); SOUND, SOUND TEST, FRULA, BEEP and Talas fall back to it when there is no HD Audio output. Tested on QEMU's usb-audio (UAC 1); UAC 2 and high speed wait for the WRX80 | `fortress/src/usbaudio.rs`, `fortress/src/usb.rs`, `fortress/src/hda.rs` |
 | 691 | Second part: `TESTER GO` (SR `KRENI`) task by task with a comment, `NOTE`, notes in the Markdown and in a TXT for Windows, `EXPORT` to USB0: (DH0: without a stick) | `user/neodos/src/tester.rs` |
-| 898 | Win+Shift+P a picture (24-bit BMP), Win+Shift+R a recording; `GRAB TO TEMP|DH0|USB0|AUTO` (ENVARC:grabto), `GRAB BMP`; Dijana tells where | `fortress/src/grab.rs`, `fortress/src/input.rs`, `user/display/src/main.rs` |
+| 898 | Win+Shift+P a picture (24-bit BMP), Win+Shift+R a recording; `GRAB TO TEMP\|DH0\|USB0\|AUTO` (ENVARC:grabto), `GRAB BMP`; Dijana tells where | `fortress/src/grab.rs`, `fortress/src/input.rs`, `user/display/src/main.rs` |
 | 899 | Dijana's welcome at the desk's start and after the lock, by the hour; the first window's new text | `user/display/src/main.rs`, `user/neodos/src/main.rs` |
 | 900 | `LOGOFF` (SR `ODJAVA`), Neo menu › Log off: the log off screen, then the lock | same |
-| 274 | `>`, `>>`, `> NIL:`, pipes `a | b | c` through `PIPE:` (RAM:t/pipe), `GREP` after a pipe | `user/neodos/src/redirect.rs` |
+| 274 | `>`, `>>`, `> NIL:`, pipes `a \| b \| c` through `PIPE:` (RAM:t/pipe), `GREP` after a pipe | `user/neodos/src/redirect.rs` |
 | 218 | `CLIPS` (SR `ISECCI`): the last twelve clips, `PIN`, `UNPIN`, `CLEAR`, a clip back by number | `fortress/src/clip.rs`, `user/neodos/src/clip.rs` |
 | 215 | `DISC MOUNT <image>` as `CD0:` (DIR, TYPE, COPY inside), `EJECT` | `user/neodos/src/disc.rs` |
 | 578 | `CALENDAR` (SR `KALENDAR`): day, week, month, year; Serbia's holidays with the Sunday rule and the Orthodox Easter (1900 to 2099), working days | `user/neodos/src/calendar.rs` |
@@ -4056,7 +4056,7 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 | 761 | `SHEET` (SR `TABLICA`): CSV with `;` or `,`, decimal comma, formulas with cells, `SUM`/`ZBIR`, `AVG`, `MIN`, `MAX`, `COUNT`, amounts to the para, `SAVE` | `user/neodos/src/sheet.rs` |
 | 258 | Neo BASIC: `DEFine PROCedure`/`END DEFine`, called by name; `REPeat name`/`END REPeat`/`EXIT name`; QL short keywords | `user/neo-basic/src/lib.rs` |
 | 263 | Neo BASIC: `DIM`, array elements, `MAT A = x`, `MAT PRINT` | same |
-| 260 | Neo BASIC: `OPEN_IN`, `OPEN_NEW`, `OPEN … FOR INPUT|OUTPUT|APPEND`, `PRINT #`, `INPUT #`, `EOF`, `CLOSE` | same, `user/neodos/src/basic.rs` |
+| 260 | Neo BASIC: `OPEN_IN`, `OPEN_NEW`, `OPEN … FOR INPUT\|OUTPUT\|APPEND`, `PRINT #`, `INPUT #`, `EOF`, `CLOSE` | same, `user/neodos/src/basic.rs` |
 | 264 | Neo BASIC: `BEEP ms, hz` | same |
 | 265 | `BASIC RENUM <file> [start] [step]` | same |
 | 503 | The rest: *Neo, Minimum profile* in the installed disk's start menu | `loader/src/main.rs` |
@@ -4077,27 +4077,57 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 | 306 | Workbench look: grey-blue with orange, woven desk, square windows | pick it in the chooser | `look workbench`; the weave is wall pattern 3 of the palette |
 | 307 | Gold Cabinet look: black and gold, arcade cabinet colours | pick it in the chooser | `look gold`; the pointer turns gold (370) |
 | 308 | Spectrum look: cyan border, four stripes on titles, `CLASH` with loading stripes and attribute clash | pick Spectrum, type `CLASH` | border width and the 300-tick clash in the palette; desk tag 41 `LOOK_FX` |
-| 309 | GEOS look (dotted desk, lined titles) and SymbOS; the chooser in two columns with a live small preview of each look | View › Choose a look shows every look as a picture | `LOOKMENU 1..17`, `SETENV SAVE look geos|symbos` |
+| 309 | GEOS look (dotted desk, lined titles) and SymbOS; the chooser in two columns with a live small preview of each look | View › Choose a look shows every look as a picture | `LOOKMENU 1..17`, `SETENV SAVE look geos\|symbos` |
 | 285 | AmigaOS 4 colours for the ICE family's gradients (title2 in the palette) | nothing to do: it is the look | `Palette.title2` for any look |
 | 316 | Grey Office 2000 look | pick it in the chooser | `look office2000` |
 | 267 | ICE stipple desk (Q3), green ICE pointer (Q9) | `ICE STIPPLE ON` | `ENVARC:icestipple`; desk tag 41 a0 2 |
 | 370 | The pointer in the look's colours, always with a visible edge | nothing to do: on by default | `POINTER THEME OFF` (`ENVARC:pointertheme`), desk tag 43 |
-| 371 | Pointer editor: 12 x 19 grid, previews 1x, 2x, 3x, Save, Arrow | View › Pointer editor, click cells, Save | `POINTER SHOW|SET <row> <cells>|SAVE [code]|RESET`, `DH0:pointer` (base64 rows), desk tag 42 |
+| 371 | Pointer editor: 12 x 19 grid, previews 1x, 2x, 3x, Save, Arrow | View › Pointer editor, click cells, Save | `POINTER SHOW\|SET <row> <cells>\|SAVE [code]\|RESET`, `DH0:pointer` (base64 rows), desk tag 42 |
 | 155 | The whole desk larger, 100 to 300 %, as far as the screen allows (desk stays at least 800 x 600) | Neo › Accessibility, `ACCESS SCALE 150` | `ENVARC:access` scale=; the compositor draws each desk pixel larger (nearest pixel); desk tag 44 a0 1 |
 | 156 | The reader line: names what is under the pointer (menu, window, button, Bar item, clock, Dijana) | `ACCESS READER ON` | desk tag 44 a0 2; the words come from the desk's own map, ready for Orca later |
-| 157 | Larger text in Neo DOS and the reader line, apart from the scale | `ACCESS TEXT 2` | terminal `ESC # 1|2|3`; desk tag 44 a0 3 |
+| 157 | Larger text in Neo DOS and the reader line, apart from the scale | `ACCESS TEXT 2` | terminal `ESC # 1\|2\|3`; desk tag 44 a0 3 |
 | 158 | The large profile: scale, text and pointer large in one switch | `ACCESS LARGE ON` | OFF restores the settings saved in `ENVARC:accessbefore` |
 | 365 | The Time Traveller show: the car drives while BACKUP writes, the brass machine before RESTORE | just run BACKUP | desk tag 45; still (no motion) with reduced motion |
 | 369 | Help learns where it falls short: *Did not help* button, `HELP FEEDBACK`, `HELP REVIEW` | click *Did not help* in an open topic | `HELP NOTHELPED <topic>`, `DH0:helpnotes` (nothing is sent), desk tag 46 |
-| 194 | Quill: three modes (text, Markdown, HTML), `QUILL NEW`, `QUILL MODE` | View › Quill, `QUILL NEW note.md` | `QUILL MODE <file> TEXT|MARKDOWN|HTML` (a new file beside the old one) |
+| 194 | Quill: three modes (text, Markdown, HTML), `QUILL NEW`, `QUILL MODE` | View › Quill, `QUILL NEW note.md` | `QUILL MODE <file> TEXT\|MARKDOWN\|HTML` (a new file beside the old one) |
 | 195 | Quill Markdown view: headings, lists, bold, links in words | `QUILL VIEW note.md` | the same parser feeds the exports |
-| 197 | Quill export: HTML, EPUB 3, PDF (A4, Helvetica, page numbers) | `QUILL EXPORT note.md PDF` | `… EPUB|HTML TO <out>`; EPUB through `neo-zip.library` |
+| 197 | Quill export: HTML, EPUB 3, PDF (A4, Helvetica, page numbers) | `QUILL EXPORT note.md PDF` | `… EPUB\|HTML TO <out>`; EPUB through `neo-zip.library` |
 
 - Where: `user/neo-look/src/lib.rs` (17 looks), `user/display/src/main.rs` (palettes, wall patterns, the chooser, pointer colours and editor, scale, reader line, Time Traveller strip, *Did not help*), `user/terminal/src/main.rs` (text size), `user/neodos/src/{looks,pointer,access,timetrip,helpfb,quill}.rs`, `user/neo-rt/src/lib.rs` (desk tags 41 to 46).
 - Fixed on the way: Quill's Markdown inline parser stepped bytes and broke on Serbian letters (now by characters); a help line mixed Serbian and English.
 - Not done: 196 (WebKit view, waits for the browser engine); the Quill window (Neo Kit 617 to 619); Orca and AT-SPI2 speech; 316's access letters and Tab order; Gold Cabinet gamepad moves and coin sounds; the Spectrum font and 128 menu; the GEOS page view; SymbOS's Start button; ICE Q6 to Q8, Q10, Q11; the boot screen for the new looks (it shows Neo Silver); the scale is limited by the screen (1920 x 1080 up to 180 %).
 - Tested in QEMU: boot test; screenshots of Spectrum (border, striped titles), Workbench with text size 2, ICE with stipple and the green pointer; serial: QUILL NEW, VIEW, EXPORT PDF, EPUB, HTML, MODE; HELP NOTHELPED, FEEDBACK, REVIEW; POINTER, POINTER SET; ICE STIPPLE ON; ACCESS. Scale above 100 % needs a screen larger than 800 x 600, so it waits for the real PC. Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4cc.
 - About 1 300 h (304 50, 305 60, 306 50, 307 40, 308 90, 309 110 with the chooser, 285 20, 316 30, 267 50, 370 50, 371 110, 155 120, 156 90, 157 50, 158 30, 365 70, 369 60, 194 60, 195 50, 197 140, menus and docs 40).
+
+## Round 9 of 24 December 2026: ten new looks, the time machine of looks, Theme Central, Gramophone skins and visualisation (20 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 317 | Glass: title bars of glass, the desk shows through, a light sheen | View › Choose a look › Glass | `GLASS SOLID ON` (reduced transparency), `ENVARC:glasssolid` |
+| 318 | Retro Window: teal desk, grey 3D windows, three variants | pick it in the chooser | `RETRO 31\|95\|ME` (`ENVARC:retromode`) |
+| 319 | Clear Grey: Clearlooks title bars with the green-grey line | pick Clear Grey | `SETENV SAVE look mate` |
+| 320 | Soft Dock: light, rounded, blue accent | pick it in the chooser | `look softdock` |
+| 321 | Frost: dark frosted glass over a dusk desk | pick it in the chooser | `look frost`, `GLASS SOLID` |
+| 322 | GEM Look: green desk, dotted title bars, square black and white windows; menus that drop on touch | pick GEM | `GEM DROP ON` (`ENVARC:gemdrop`) |
+| 323 | MiNT Look: TOS in colour, 3D bevels, a blue gradient title | pick it in the chooser | `look mint` |
+| 324 | Press Desk: grey pasteboard, white pages, a millimetre ruler under every title | pick it in the chooser | `look pressdesk` |
+| 376 | Lilac Pad: lilac sky and a tilted tiled floor to the horizon | pick it in the chooser | `look lilac`; the floor is wall pattern 4 |
+| 377 | Turbo Black: 8-bit (black, red grid) and 16-bit (blue, chrome titles) in one look | pick it, then `TURBO 16` | `TURBO 8\|16` (`ENVARC:turbomode`) |
+| 378 | Night Cat: black and red-orange, heavy bevels, purple variant | pick it in the chooser | `NIGHTCAT PURPLE\|ORANGE` (`ENVARC:nightcat`) |
+| 381 | The console looks in the chooser (three columns, 27 looks) and the time machine | View › Choose a look | `LOOKMENU 1..27` |
+| 312 | Gramophone CD player skins: Platinum, Silver Remote (CDTV), Blue Disc (CD32), Gold Lines (3DO), with a compact disc | `GRAMOPHONE SKIN cdtv` | `ENVARC:gramskin`, desk tag 41 a0 8 |
+| 328 | The music tile's own skins (palm wood, follow the look) | `GRAMOPHONE SKIN wood` | the skin list in `GRAMOPHONE` |
+| 441 | The Gramophone follows the look and plays its visualisation: QL bars (ICE), copper (Amiga looks), gold sparks (Gold Cabinet), accent bars | nothing to do: it follows the look | `GRAMOPHONE SKIN look` |
+| 439 | Theme Central: ten colours of the look on now, a click on a chip changes it live, Save, Back | View › Theme Central | `THEME CENTRAL <10 colours>` writes `DH0:central.theme`, `THEME LOAD` brings it back |
+| 440 | Time machine of looks: 24 systems by year, one click | View › Time machine of looks | `ERA <year>` (SR `DOBA`), `neo_look::ERAS` |
+| 159 | Captions also for Wave, BASIC BEEP, CLASH and the Time Traveller | `ACCESS CAPTIONS ON` | `access::caption` in each sound |
+| 754 | December refresh of the learning docs: LEARNING, the README section | read docs/LEARNING.md | the monthly checklist in LEARNING.md |
+| 755 | *Where we are* row for the end of December 2026 | docs/LEARNING.md › Month by month | numbers from this report |
+
+- Where: `user/neo-look/src/lib.rs` (27 looks, `ERAS`, host tests), `user/display/src/main.rs` (palettes, glass, GEM dots, rulers, Lilac floor, Turbo grid, Clearlooks titles, three-column chooser, Theme Central, the time machine, GEM menus on touch), `user/display/src/roots.rs` (skins, the compact disc, the visualisation), `user/neodos/src/looks.rs` (RETRO, TURBO, NIGHTCAT, GEM, GLASS, GRAMOPHONE, ERA, THEME CENTRAL), captions in `talas.rs`, `basic.rs`, `timetrip.rs`.
+- Not done: a true blur of the windows behind Glass and Frost (needs the GPU); Soft Dock's dock layouts and Frost's launcher; the Neo GEM font and TOS 2 touches; MiNT's colour icons; Press Desk's guides in Quill and NeoPhoto; Lilac Pad's round buttons and shoulder keys, Turbo Black's pad maps, Night Cat's keypad overlay; Arcade Hall skins (379) and consoles (380); the icon and pixel editors of Theme Central; skins for Disc mode, Meter and Calculator.
+- Tested in QEMU: screenshots of Theme Central over Glass, the time machine over GEM (dotted titles, green desk), Lilac Pad's floor with the CDTV Gramophone playing a compact disc; host tests of neo-look (every word finds its look, eras by year).
+- About 1 150 h (317 70, 318 60, 319 30, 320 30, 321 40, 322 80, 323 30, 324 50, 376 60, 377 60, 378 40, 381 30, 312 70, 328 30, 441 70, 439 120, 440 70, 159 20, 754 20, 755 10, menus and docs 60).
 
 ## Plan for version 1.3 and reserved steps (23 December 2026, steps 924 to 949 and 960 to 971, docs only)
 

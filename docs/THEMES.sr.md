@@ -409,6 +409,25 @@ Kodirano 3. decembra 2026 (koraci 382 do 384): tri pozadine, Roots ikone u Neo m
 - Snaga ispod: `SETENV SAVE look <reč>`, `LOOKMENU <n>`, `CLASH`, `ICE STIPPLE ON|OFF`, `POINTER THEME ON|OFF`, `POINTER SHOW|SET|SAVE|RESET`.
 - Pokazivač nosi boje svakog izgleda (korak 370), a možeš ga nacrtati sam u Prikaz › *Uređivač pokazivača* (korak 371, Inspirisano: Workbench uređivač pokazivača, Amiga, 1985).
 
+## Još deset izgleda, Centrala tema i vremeplov (24. decembar 2026, runda 9)
+
+| Izgled | Reč | Šta vidiš | Snaga ispod |
+| --- | --- | --- | --- |
+| Staklo | glass | sto se vidi kroz naslove | `GLASS SOLID ON` |
+| Retro prozor | retro | tirkizni sto, sivi 3D prozori | `RETRO 31\|95\|ME` |
+| Meki dok | softdock | svetlo, zaobljeno, plavi naglasak | |
+| Inje | frost | tamno zamagljeno staklo | `GLASS SOLID ON` |
+| GEM | gem | zeleni sto, naslovi sa tačkicama | `GEM DROP ON` (meniji na dodir) |
+| MiNT | mint | TOS u boji, 3D | |
+| Štamparski sto | pressdesk | siva podloga, lenjiri | |
+| Lila pad | lilac | lila nebo, nagnut pod | |
+| Turbo crno | turbo | 8-bit crvena mreža ili 16-bit hrom | `TURBO 8\|16` |
+| Noćna mačka | nightcat | crno i crveno-narandžasto, teške ivice | `NIGHTCAT PURPLE` |
+
+- Čisto sivo dobilo je Clearlooks naslove (korak 319).
+- Prikaz › *Centrala tema* (korak 439): sve boje izgleda koji je uključen; klik na boju menja odmah; *Sačuvaj* piše `DH0:central.theme`.
+- Prikaz › *Vremeplov izgleda* (korak 440): 24 sistema od 1982 (Spectrum) do 2026 (Neo Srebro); `DOBA 1985` daje godinu GEM-a.
+- Gramofon (koraci 312, 328, 441): `GRAMOFON SKIN look|wood|platinum|cdtv|cd32|3do`; pušta vizualizaciju svog izgleda.
 ## Demo i video
 
 **Demo sada:** [neo-teme.html](html/sr/demo/neo-teme.html) pokazuje oba izgleda jedan pored drugog: ICE sto sa prozorom Neo BASIC-a (prekidač ICE 4, ICE 8 i ICE visoke boje; Uspavaj i Esc rade) i SymbOS sto sa menijem Start, trakom zadataka i pločicom koja sa stolom razgovara porukama. Nacrtan je u pregledaču kao Neo-ov sopstveni crtež, ne QL ili SymbOS crtež. Video se pravi kad se kodira korak 267.

@@ -84,7 +84,7 @@ Yes, for **quick notes and code**: it opens anywhere, it is tiny, and nothing ca
 | Who | What |
 | --- | --- |
 | End user | View › *Quill*; `QUILL NEW note.md`, `QUILL VIEW note.md`, `QUILL EXPORT note.md PDF` |
-| Power user | `QUILL MODE <file> TEXT|MARKDOWN|HTML`, `QUILL EXPORT <file> HTML|EPUB|PDF TO <out>` |
+| Power user | `QUILL MODE <file> TEXT\|MARKDOWN\|HTML`, `QUILL EXPORT <file> HTML\|EPUB\|PDF TO <out>` |
 
 PDF is A4 with Helvetica and page numbers, EPUB 3 opens in any e-book reader, HTML is one UTF-8 page. Nothing leaves the computer. The window comes with Neo Kit (617 to 619); the WebKit view (196) waits for the browser engine. Inspired by: Markdown (2004), Pandoc (2006), EPUB 3 (2011).
 

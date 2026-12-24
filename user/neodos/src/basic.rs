@@ -37,6 +37,7 @@ impl neo_basic::Host for DosHost<'_> {
     /// BEEP (step 264): a soft square tone through kernel call 40 (24 kHz
     /// mono, HD Audio or USB sound).
     fn beep(&mut self, ms: i64, hz: i64) {
+        crate::access::caption("Zvuk: BASIC BEEP", "Sound: BASIC BEEP");
         let clip = unsafe { &mut *core::ptr::addr_of_mut!(TONE) };
         let n = (24 * ms as usize).min(clip.len() / 2);
         let half = (12_000 / hz.max(1)) as usize;

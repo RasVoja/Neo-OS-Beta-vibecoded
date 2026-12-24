@@ -1,4 +1,4 @@
-# NBPOS S-173: nine new looks, your own pointer, larger screen and text, reader line, Time Traveller's car, Help feedback, Quill export
+# NBPOS S-173: nine new looks, your own pointer, larger screen and text, reader line, Time Traveller's car, Help feedback, Quill export + round 9 looks
 1 | View › Choose a look… | two columns of looks (17), each with a small live picture of a desk and a window in its colours; photo
 2 | Pick Spectrum (or SETENV SAVE look spectrum) | a cyan border round the desk, window titles with four coloured stripes; Dijana says Try CLASH
 3 | CLASH | for a few seconds the border shows the tape loading stripes and the colours of the desk clash in squares, then it calms down
@@ -16,3 +16,17 @@
 15 | QUILL NEW usb0:probni.md, then QUILL VIEW usb0:probni.md | a new Markdown file with a heading, bold text and a list; VIEW shows it formatted, the marks gone
 16 | QUILL EXPORT usb0:probni.md PDF, … EPUB, … HTML | three files on the stick; on Windows the PDF opens in the browser (A4, page number), the HTML in the browser, the EPUB in any e-book app (also on a phone); photo
 17 | QUILL MODE usb0:probni.md HTML | a new probni.html beside it; the .md stays
+18 | View › Choose a look… | three columns, 27 looks, each with a small picture; photo
+19 | Pick Glass, then GLASS SOLID ON, then GLASS SOLID OFF | the title bars take the desk's colour behind them with a light sheen; SOLID: one steady tint
+20 | Pick Retro Window, then RETRO 31, RETRO ME, RETRO 95 | teal desk, grey 3D windows; 3.1 and 95 a navy title, ME a navy to light blue gradient
+21 | Pick GEM Look, then GEM DROP ON and move the pointer over the menu bar titles | green desk, dotted title bars; the menus drop as the pointer touches each title, without a click; GEM DROP OFF back to clicks
+22 | Pick Press Desk | grey desk, white windows with a millimetre ruler under each title
+23 | Pick Lilac Pad | lilac sky and a floor of tiles running to the horizon; photo
+24 | Pick Turbo Black, then TURBO 16, then TURBO 8 | 8-bit: black with a red grid; 16-bit: dark blue desk and chrome titles
+25 | Pick Night Cat, then NIGHTCAT PURPLE | black and red-orange with heavy edges; then purple
+26 | Win+L through Soft Dock, Frost, MiNT and Clear Grey | Soft Dock light and blue, Frost dark glass, MiNT grey 3D with a blue title; Clear Grey's titles are light at the top with a green-grey line
+27 | View › Theme Central, click chips in two rows, then Save | the colours change at once; Neo DOS writes DH0:central.theme; Back returns to the look before; THEME LOAD DH0:central.theme brings yours back
+28 | View › Time machine of looks, click 1985 GEM, then ERA 2007 | the desk turns into GEM, then into Glass; Dijana names each
+29 | GRAMOPHONE SKIN cdtv, click the disc | the Gramophone shows a black player with a compact disc; it turns, and a small visualisation plays beside Plays
+30 | ICE Look and Workbench with the Gramophone playing (GRAMOPHONE SKIN look) | ICE: green and red bars on black; Workbench: copper colour bands
+31 | ACCESS CAPTIONS ON, then CLASH and BASIC BEEP 200, 440 | a notification with the sound in words for each

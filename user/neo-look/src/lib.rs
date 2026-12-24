@@ -49,7 +49,7 @@ pub struct Look {
 }
 
 /// Every look, in the chooser's order.
-pub const LOOKS: [Look; 17] = [
+pub const LOOKS: [Look; 27] = [
     Look {
         number: 0,
         name: "Neo Silver",
@@ -374,6 +374,196 @@ pub const LOOKS: [Look; 17] = [
         progress: ("Plavi prelaz", "Blue gradient"),
         sounds: "crystal",
     },
+    Look {
+        number: 17,
+        name: "Glass",
+        word: "glass",
+        aliases: "glass,aero,vista,win7",
+        colours: Colours {
+            wall_top: 0x2E6E9E,
+            wall_bottom: 0x0B2A4A,
+            window: 0xF0F4F8,
+            page: 0xFFFFFF,
+            ink: 0x101820,
+            muted: 0x50607A,
+            line: 0x7A9AB8,
+            accent: 0x2A7FD0,
+        },
+        resident: "Dijana",
+        progress: ("Zelena traka koja teče", "Flowing green bar"),
+        sounds: "crystal",
+    },
+    Look {
+        number: 18,
+        name: "Retro Window",
+        word: "retro",
+        aliases: "retro,retrowindow,win31,win95,winme",
+        colours: Colours {
+            wall_top: 0x008080,
+            wall_bottom: 0x008080,
+            window: 0xC0C0C0,
+            page: 0xFFFFFF,
+            ink: 0x000000,
+            muted: 0x808080,
+            line: 0x000000,
+            accent: 0x000080,
+        },
+        resident: "Dijana",
+        progress: ("Plavi blokovi", "Blue blocks"),
+        sounds: "chip",
+    },
+    Look {
+        number: 19,
+        name: "Soft Dock",
+        word: "softdock",
+        aliases: "softdock,dock,zorin,ubuntu",
+        colours: Colours {
+            wall_top: 0x15A6F0,
+            wall_bottom: 0x0B3F6B,
+            window: 0xF6F6F6,
+            page: 0xFFFFFF,
+            ink: 0x2E3436,
+            muted: 0x6E7579,
+            line: 0xC8CDD2,
+            accent: 0x15A6F0,
+        },
+        resident: "Dijana",
+        progress: ("Meka traka sa zaobljenim krajevima", "Soft bar with round ends"),
+        sounds: "crystal",
+    },
+    Look {
+        number: 20,
+        name: "Frost",
+        word: "frost",
+        aliases: "frost,deepin,dde",
+        colours: Colours {
+            wall_top: 0x1E2A44,
+            wall_bottom: 0x5A3C6E,
+            window: 0x26303E,
+            page: 0x1A2130,
+            ink: 0xE8EEF5,
+            muted: 0x9AA8BA,
+            line: 0x3A4658,
+            accent: 0x2CA7F8,
+        },
+        resident: "Dijana",
+        progress: ("Plava traka koja svetli", "Glowing blue bar"),
+        sounds: "crystal",
+    },
+    Look {
+        number: 21,
+        name: "GEM Look",
+        word: "gem",
+        aliases: "gem,tos,atari,atarist",
+        colours: Colours {
+            wall_top: 0x00A000,
+            wall_bottom: 0x00A000,
+            window: 0xFFFFFF,
+            page: 0xFFFFFF,
+            ink: 0x000000,
+            muted: 0x555555,
+            line: 0x000000,
+            accent: 0x000000,
+        },
+        resident: "Dijana",
+        progress: ("Crni blokovi na belom", "Black blocks on white"),
+        sounds: "chip",
+    },
+    Look {
+        number: 22,
+        name: "MiNT Look",
+        word: "mint",
+        aliases: "mint,freemint,xaaes,naes,falcon",
+        colours: Colours {
+            wall_top: 0x5A7A8C,
+            wall_bottom: 0x2C4656,
+            window: 0xC0C0C0,
+            page: 0xFFFFFF,
+            ink: 0x000000,
+            muted: 0x606060,
+            line: 0x404040,
+            accent: 0x0000A0,
+        },
+        resident: "Dijana",
+        progress: ("Plava traka sa 3D ivicom", "Blue bar with a 3D edge"),
+        sounds: "chip",
+    },
+    Look {
+        number: 23,
+        name: "Press Desk",
+        word: "pressdesk",
+        aliases: "pressdesk,press,calamus,dtp",
+        colours: Colours {
+            wall_top: 0x8A8A8A,
+            wall_bottom: 0x7A7A7A,
+            window: 0xFFFFFF,
+            page: 0xFFFFFF,
+            ink: 0x000000,
+            muted: 0x707070,
+            line: 0x202020,
+            accent: 0x0060A0,
+        },
+        resident: "Dijana",
+        progress: ("Tanka linija sa milimetrima", "Thin line with millimetres"),
+        sounds: "wood",
+    },
+    Look {
+        number: 24,
+        name: "Lilac Pad",
+        word: "lilac",
+        aliases: "lilac,lilacpad,snes,superfamicom",
+        colours: Colours {
+            wall_top: 0xC8B8E8,
+            wall_bottom: 0x7A6AA8,
+            window: 0xE6E4EA,
+            page: 0xFFFFFF,
+            ink: 0x2A2440,
+            muted: 0x6A6480,
+            line: 0xA49CC0,
+            accent: 0x6A4FB0,
+        },
+        resident: "Dijana",
+        progress: ("Četiri obojena dugmeta", "Four coloured buttons"),
+        sounds: "chip",
+    },
+    Look {
+        number: 25,
+        name: "Turbo Black",
+        word: "turbo",
+        aliases: "turbo,turboblack,sega,megadrive,genesis,sms",
+        colours: Colours {
+            wall_top: 0x000000,
+            wall_bottom: 0x000000,
+            window: 0x202020,
+            page: 0x101010,
+            ink: 0xF0F0F0,
+            muted: 0x909090,
+            line: 0x606060,
+            accent: 0xE00000,
+        },
+        resident: "Dijana",
+        progress: ("Crvena mreža (8-bit), hrom (16-bit)", "Red grid (8-bit), chrome (16-bit)"),
+        sounds: "chip",
+    },
+    Look {
+        number: 26,
+        name: "Night Cat",
+        word: "nightcat",
+        aliases: "nightcat,jaguar",
+        colours: Colours {
+            wall_top: 0x0A0A0A,
+            wall_bottom: 0x301010,
+            window: 0x2A2A2A,
+            page: 0x121212,
+            ink: 0xF0E6E0,
+            muted: 0xA09088,
+            line: 0x5A3A30,
+            accent: 0xFF5A1E,
+        },
+        resident: "Dijana",
+        progress: ("Narandžasta traka sa svetlom", "Orange bar with a glow"),
+        sounds: "chip",
+    },
 ];
 
 /// The look by number (Neo Silver when unknown).
@@ -415,4 +605,67 @@ pub fn hex(c: u32, out: &mut [u8; 7]) -> &str {
         out[1 + k] = D[((c >> (20 - 4 * k)) & 0xF) as usize];
     }
     core::str::from_utf8(out).unwrap_or("#000000")
+}
+
+/// The OS and console time machine (step 440): each look with the year of
+/// the system it remembers, oldest first. `ERA <year>` and View › *Time
+/// machine* pick the look of that year; every function stays, only the
+/// look changes. Inspired by: Kaleidoscope schemes (Mac OS, 1990s) and
+/// the era picker of retro game collections.
+pub const ERAS: [(u16, u64); 24] = [
+    (1982, 14),
+    (1984, 1),
+    (1984, 3),
+    (1985, 21),
+    (1985, 25),
+    (1986, 13),
+    (1987, 23),
+    (1990, 12),
+    (1990, 24),
+    (1992, 18),
+    (1993, 26),
+    (1994, 10),
+    (1996, 4),
+    (1998, 22),
+    (2000, 16),
+    (2002, 11),
+    (2004, 8),
+    (2006, 15),
+    (2007, 17),
+    (2008, 9),
+    (2011, 5),
+    (2015, 20),
+    (2017, 19),
+    (2026, 0),
+];
+
+/// The look of a year: the newest era not after it (the oldest before
+/// 1982).
+pub fn era(year: u16) -> u64 {
+    ERAS.iter().rev().find(|e| e.0 <= year).map_or(ERAS[0].1, |e| e.1)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_word_finds_its_look() {
+        for n in 0..LOOKS.len() as u64 {
+            assert_eq!(LOOKS.iter().filter(|l| l.number == n).count(), 1, "look {}", n);
+        }
+        for l in LOOKS.iter() {
+            assert_eq!(number(l.word), l.number, "{}", l.word);
+        }
+    }
+
+    #[test]
+    fn eras_pick_the_year() {
+        assert_eq!(era(1970), 14);
+        assert_eq!(era(1985), 25);
+        assert_eq!(era(1991), 24);
+        assert_eq!(era(2009), 9);
+        assert_eq!(era(2030), 0);
+        assert!(ERAS.windows(2).all(|w| w[0].0 <= w[1].0));
+    }
 }

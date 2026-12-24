@@ -605,6 +605,29 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cd. Još deset izgleda, Centrala tema, vremeplov izgleda, kože Gramofona (24. decembar 2026, koraci 317 do 324, 376 do 378, 381, 312, 328, 441, 439, 440, 159)
+
+Uz ISO posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Prikaz › *Izaberi izgled…* | tri kolone, 27 izgleda, svaki sa malom slikom; slika |
+| 2 | Izaberi *Staklo*, pa `GLASS SOLID ON`, pa `GLASS SOLID OFF` | naslovi uzimaju boju stola iza sebe sa svetlim sjajem; SOLID: jedna mirna boja |
+| 3 | Izaberi *Retro prozor*, pa `RETRO 31`, `RETRO ME`, `RETRO 95` | tirkizni sto, sivi 3D prozori; 3.1 i 95 tamnoplav naslov, ME prelaz iz tamnoplave u svetloplavu |
+| 4 | Izaberi *GEM*, pa `GEM DROP ON` i pređi pokazivačem preko naslova menija | zeleni sto, naslovi sa tačkicama; meniji padaju čim pokazivač dodirne naslov, bez klika; `GEM DROP OFF` vraća klik |
+| 5 | Izaberi *Štamparski sto* | sivi sto, beli prozori sa lenjirom u milimetrima ispod svakog naslova |
+| 6 | Izaberi *Lila pad* | lila nebo i pod od pločica do horizonta; slika |
+| 7 | Izaberi *Turbo crno*, pa `TURBO 16`, pa `TURBO 8` | 8-bit: crno sa crvenom mrežom; 16-bit: tamnoplav sto i hromirani naslovi |
+| 8 | Izaberi *Noćnu mačku*, pa `NIGHTCAT PURPLE` | crno i crveno-narandžasto sa teškim ivicama; pa ljubičasto |
+| 9 | Win+L kroz *Meki dok*, *Inje*, *MiNT* i *Čisto sivo* | Meki dok svetao i plav, Inje tamno staklo, MiNT sivi 3D sa plavim naslovom; naslovi Čisto sivo svetli gore sa zeleno-sivom linijom |
+| 10 | Prikaz › *Centrala tema*, klikni boje u dva reda, pa *Sačuvaj* | boje se menjaju odmah; Neo DOS piše DH0:central.theme; *Natrag* vraća raniji izgled; `THEME LOAD DH0:central.theme` vraća tvoj |
+| 11 | Prikaz › *Vremeplov izgleda*, klikni *1985 GEM*, pa `DOBA 2007` | sto postaje GEM, pa Staklo; Dijana imenuje svaki |
+| 12 | `GRAMOFON SKIN cdtv`, klikni disk | Gramofon pokazuje crni plejer sa kompakt diskom; okreće se, a mala vizualizacija svira pored *Svira* |
+| 13 | ICE izgled i Workbench dok Gramofon svira (`GRAMOFON SKIN look`) | ICE: zelene i crvene trake na crnom; Workbench: copper trake boja |
+| 14 | `ACCESS CAPTIONS ON`, pa `CLASH` i `BASIC BEEP 200, 440` | obaveštenje sa zvukom opisanim rečima za svaki |
+
+Isto kao spisak: 1) birač u tri kolone; 2) Staklo; 3) Retro prozor; 4) GEM i meniji na dodir; 5) Štamparski sto; 6) Lila pad; 7) Turbo crno; 8) Noćna mačka; 9) Meki dok, Inje, MiNT, Čisto sivo; 10) Centrala tema; 11) vremeplov; 12) CD koža; 13) vizualizacija; 14) titlovi
+
 ## 4cc. Devet novih izgleda, birač izgleda, tvoj pokazivač, veći ekran i tekst, red čitača, auto Vremeplovca, utisci o Pomoći, izvoz iz Pera (23. decembar 2026, koraci 304 do 309, 285, 316, 267, 370, 371, 155 do 158, 365, 369, 194, 195, 197)
 
 Prvo lista 4ca (O programu mora da pokaže ovaj build). Pokreni instalirani Neo osvežen novim fajlovima (INSTALL UPDATE, ili Neo meni › Osveži Neo sa fleša) i ubaci FAT32 ili exFAT stik. **Zapiši BitLocker ključ pre testa** (Windows pokrenut preko Neo menija može da ga traži). Traje oko 30 minuta.
@@ -965,7 +988,7 @@ Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osve
 | 3 | `PATHPART BASE DH0:muzika/pesma.wav`, `PATHPART EXT DH0:muzika/pesma.wav` | `pesma`, pa `wav` |
 | 4 | `TEE RAM:ver.txt VER`, `TYPE RAM:ver.txt` | VER na ekranu, pa isti tekst iz fajla |
 | 5 | `REQUESTSTRING "Kako se zoveš?" VAR=ime`, otkucaj ime, pa `ECHO $ime` | `ime = <tvoje ime>`, pa tvoje ime |
-| 6 | `REQUESTCHOICE "Neo" "Kafa?" "da|ne|možda"`, otkucaj `2` | `choice = 2 (ne)` |
+| 6 | `REQUESTCHOICE "Neo" "Kafa?" "da\|ne\|možda"`, otkucaj `2` | `choice = 2 (ne)` |
 | 7 | `NEWER RAM:ver.txt BOOT:README`, `WAITFOR RAM:ver.txt`, `QUOTE a "b"` | *je noviji od*; *je tu*; `"a *"b*""` |
 | 8 | `BATTERY`, `NETSTAT` | Pošteno: baterija se još ne čita; tvoj LAN red, *Veze: nijedna otvorena* |
 | 9 | `RUN hello-window &`, `FREEZE hello-window`, `FREEZE`, `THAW hello-window` | *is paused*; spisak ga pokazuje kao *paused*; *runs again* |
@@ -1022,7 +1045,7 @@ Deo A na PC-ju (instalirani Neo, osvežen novim `neo-update.tar`). **Prvo zapiš
 | 3 | Telefon: instaliraj Termux sa F-Droid-a, `pkg install qemu-system-aarch64-headless unzip` | Instalirano |
 | 4 | Telefon: raspakuj NBPOS-ARM zip iz Download-a, `sh start-neo-arm.sh` | Zbirovi provereni, `BOOT:>` posle par sekundi |
 | 5 | Telefon: `VER`, `HELP`, `BENCH`, `ENDCLI` | Odgovori; Neo se završava |
-| 6 | Telefon: `cat neo-arm-report.txt | head` | Model telefona i verzija Androida na vrhu, pa sesija |
+| 6 | Telefon: `cat neo-arm-report.txt \| head` | Model telefona i verzija Androida na vrhu, pa sesija |
 
 Win taster: telefon u QEMU-u nema PC tastaturu, pa se prečice sa Win tasterom proveravaju samo na PC-ju.
 
