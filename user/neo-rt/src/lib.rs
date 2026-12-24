@@ -1022,6 +1022,11 @@ pub const RESIDENT: u64 = 47;
 /// 3 Roots, 4 Brass Works, 5 Retrofuture, 6 the Platinum Ball, 7 QL, 8
 /// the other looks).
 pub const ANIM: u64 = 48;
+/// Round 11 on the desk: a0 1 the screen saver (a1 0 off, 1 Stars, 2
+/// Boing, 3 Clock), 2 its wait in seconds, 3 show it now, 4 the light strip
+/// on the Bar (a1 1 on), 5 trust colours on the title bars (a1 1 on), 6
+/// Concert mode (a1 1 on), 7 a pulse of the light strip.
+pub const DESK_MORE: u64 = 49;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.

@@ -55,6 +55,7 @@ mod effects;
 mod lang;
 mod notes;
 mod roots;
+mod savers;
 mod srbija;
 
 const FRAMEBUFFER: Handle = 0;
@@ -1765,6 +1766,7 @@ impl Window {
             return welcome(s, (x, y));
         };
         let (w, wh) = self.size();
+        FRAME_TRUST.store(1, Ordering::Relaxed);
         frame(s, (x, y), (w, wh), core::str::from_utf8(&self.title).unwrap_or("?").trim_end_matches('\0'));
         // Only rows and columns inside the clip are copied.
         let (cx0, cy0, cx1, cy1) = s.clip();
@@ -1982,6 +1984,9 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     effects::overlay(s, (desk_w(), desk_h(), desk_top()), pal().accent, pal().ink);
     // Коло, the screen saver of Ја волим Србију (step 595), over all.
     srbija::kolo(s, desk_w(), desk_h());
+    // Step 283: the screen saver of the other looks; step 313: Concert.
+    savers::concert(s, desk_w(), desk_h());
+    savers::draw(s, desk_w(), desk_h(), (now.0, now.1));
     if let Some(sc) = desk.screen {
         if let Some(w) = windows.iter().flatten().find(|w| w.seq == sc.seq) {
             let (x0, y0, x1, y1) = s.clip();
@@ -3660,6 +3665,10 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("resident next", ("Stanar (sledeći)", "Resident (next)")),
             MAct::Dos("anim", ("Animacija izgleda", "The look's animation")),
             MAct::Dos("soundset auto", ("Zvuci izgleda", "The look's sounds")),
+            // Round 11: the screen saver (283), Concert (313), trust (359).
+            MAct::Dos("saver test", ("Čuvar ekrana (proba)", "Screen saver (try)")),
+            MAct::Dos("concert on", ("Gramofon › Koncert", "Gramophone › Concert")),
+            MAct::Dos("trust on", ("Boje poverenja", "Trust colours")),
             MAct::Dos("clash", ("Spectrum › CLASH", "Spectrum › CLASH")),
             MAct::Dos("ice stipple on", ("ICE › Šara na stolu", "ICE › Desk stipple")),
             MAct::Dos("quill", ("Pero (tekst, Markdown, izvoz)", "Quill (text, Markdown, export)")),
@@ -4121,6 +4130,7 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     if MENU_OPEN.load(Ordering::Relaxed) {
         s.rect(1, desk_h() - 38, 66, 36, pal().window);
     }
+    savers::strip(s, desk_w(), desk_h() - 39);
     resident_head(s, (4, desk_h() - 31));
     if RESIDENT.load(Ordering::Relaxed) == 0 {
         roots::head_over(s, (4, desk_h() - 31));
@@ -4402,7 +4412,18 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
     s.rect(x + mx - 4, y + my + 2, 9, 3, pal().line);
     max_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
     s.text(x + 10, y + 6, title, 1, pal().title_ink);
+    // Trust colours (step 359): whose window it is, as a stripe on the
+    // left of the title bar.
+    if savers::TRUST.load(Ordering::Relaxed) {
+        let b = pal().border;
+        let kind = FRAME_TRUST.swap(0, Ordering::Relaxed);
+        s.rect(x + b, y + b, 4, TITLE_H - b, savers::trust_colour(kind));
+    }
 }
+
+/// Whose the next frame is (step 359): 0 the system's own windows, 1 a
+/// program's, 2 from outside (the Linux box); set just before `frame`.
+static FRAME_TRUST: core::sync::atomic::AtomicU8 = core::sync::atomic::AtomicU8::new(0);
 
 /// Grey Office's raised 3D edge (step 145): white on the top and left,
 /// grey on the bottom and right, two pixels, as NT 4.0's windows.
@@ -7961,6 +7982,25 @@ fn neo_main() -> i64 {
                     }
                     add(full_at());
                 }
+                neo_rt::DESK_MORE => {
+                    // Round 11 (desk tag 49): savers, the light strip, trust
+                    // colours, Concert mode.
+                    match m.a0 {
+                        1 => {
+                            savers::KIND.store(m.a1.min(3), Ordering::Relaxed);
+                        }
+                        2 => savers::AFTER_MS.store((m.a1.clamp(10, 86_400) * 1000) as i32, Ordering::Relaxed),
+                        3 => savers::test(),
+                        4 => savers::STRIP.store(m.a1 == 1, Ordering::Relaxed),
+                        5 => savers::TRUST.store(m.a1 == 1, Ordering::Relaxed),
+                        6 => savers::CONCERT.store(m.a1 == 1, Ordering::Relaxed),
+                        _ => savers::pulse(),
+                    }
+                    if m.a0 == 4 && m.a1 == 1 {
+                        savers::pulse();
+                    }
+                    add(full_at());
+                }
                 neo_rt::ANIM => {
                     match m.a0 {
                         0 | 1 => anim::ON.store(m.a0 == 1, Ordering::Relaxed),
@@ -7968,6 +8008,7 @@ fn neo_main() -> i64 {
                         3 => {
                             anim::BEAT.store((m.a1 & 0xFFFF) as u32, Ordering::Relaxed);
                             anim::LEFT.store((m.a1 >> 16).min(600_000) as u32, Ordering::Relaxed);
+                            savers::pulse();
                         }
                         _ => {
                             anim::ON.store(true, Ordering::Relaxed);
@@ -8079,7 +8120,7 @@ fn neo_main() -> i64 {
                     }
                 }
                 neo_rt::POINTER_MOVED => {
-                    if srbija::activity() {
+                    if srbija::activity() | savers::activity() | savers::concert_activity() {
                         add(full_at());
                     }
                     let sc = SCALE.load(Ordering::Relaxed).max(100);
@@ -9131,6 +9172,8 @@ fn neo_main() -> i64 {
                 neo_rt::NOTIFY_SHOW => {
                     notes::show(m.a0);
                     add(note_at());
+                    // The light strip pulses with a note (step 574).
+                    savers::pulse();
                     if EXTRA_PAGE.load(Ordering::Relaxed) == 1 {
                         if let Some(r) = desk.welcome() {
                             add(r);
@@ -9306,7 +9349,7 @@ fn neo_main() -> i64 {
                 }
                 neo_rt::WINDOW_DRAWN => {
                     // Typing shows in a window: the desk is in use.
-                    if srbija::activity() {
+                    if srbija::activity() | savers::activity() | savers::concert_activity() {
                         add(full_at());
                     }
                     if let Some(r) = effects::touched(desk_w(), desk_top()) {
@@ -9391,8 +9434,11 @@ fn neo_main() -> i64 {
             add(srbija::guest_at(desk_w(), desk_h()));
         }
         // Коло after the desk rests (step 595).
-        if srbija::kolo_tick(20) {
+        if srbija::kolo_tick(20) | savers::tick(20) | savers::concert_tick(20) {
             add(full_at());
+        }
+        if savers::strip_tick(20) {
+            add((0, desk_h() - 41, desk_w(), 4));
         }
         if dog.nod() != nod {
             add(dog_at());

@@ -84,7 +84,7 @@ pub fn zen(arg: &str) {
 
 /// The NBPOS plan as a poster (step 417's `PLAN`): the real progress of
 /// the 1.0 estimate, in tenths of a percent (updated every round).
-const PLAN_PERMILLE: u32 = 31;
+const PLAN_PERMILLE: u32 = 37;
 
 /// The kernel's clock ticks 100 times a second.
 fn pause(ms: u64) {
@@ -231,10 +231,73 @@ pub fn egg<'a>(name: &str, arg: &'a str) -> Option<Option<&'a str>> {
                 "Sputnik 1 (1957) flew once over the desk. To the stars!"
             )
         );
+    } else if n("voodoo") {
+        // Step 575: a nod to the first 3D cards, no 3dfx art: a spinning
+        // wireframe cube drawn in letters, then the boot line of the time.
+        let cube = [
+            ["   +------+", "  /|     /|", " +------+ |", " | +----|-+", " |/     |/", " +------+"],
+            ["    +----+", "   /    /|", "  +----+ |", "  |    | +", "  |    |/", "  +----+"],
+        ];
+        for k in 0..4 {
+            for l in cube[k % 2] {
+                println!("{}", l);
+            }
+            pause(180);
+        }
+        println!(
+            "{}",
+            tr(
+                "Glide 2.1... 16 MB teksture, 640 x 480, 50 slika u sekundi.",
+                "Glide 2.1... 16 MB of textures, 640 x 480, 50 frames a second."
+            )
+        );
+        println!(
+            "{}",
+            tr(
+                "Godine 1996. jedna kartica je naučila PC da crta 3D. Neo pamti. (Neo RTG radi to danas, bez kabla za prolaz.)",
+                "In 1996 one card taught the PC to draw in 3D. Neo remembers. (Neo RTG does it today, no pass-through cable.)"
+            )
+        );
     } else {
         return None;
     }
     Some(None)
+}
+
+/// Slogans in the style of the 1980s computer ads (step 576), one a day,
+/// picked by the date so the whole day keeps the same one.
+const SLOGANS: [(&str, &str); 12] = [
+    ("Neo: računar za celu porodicu, i za baku.", "Neo: the computer for the whole family, grandma too."),
+    ("Zašto da čekaš? Neo se pali brže od kafe.", "Why wait? Neo starts faster than the coffee."),
+    ("Snaga ispod, lakoća na vrhu.", "Power underneath, ease on top."),
+    ("Retro, ali spreman za budućnost.", "Retro but future ready."),
+    ("Tvoji fajlovi. Tvoj računar. Bez oblaka koji gleda.", "Your files. Your computer. No cloud watching."),
+    ("Jedan Neo, dve azbuke, nijedna reklama.", "One Neo, two alphabets, no adverts."),
+    (
+        "Od Galaksije do Threadrippera: računar sa ljudskim licem.",
+        "From Galaksija to Threadripper: the computer with a human face.",
+    ),
+    ("Ugasi ga mirne duše: sve je snimljeno.", "Switch off with an easy mind: everything is saved."),
+    ("Igraj, piši, sviraj. Neo ne pita zašto.", "Play, write, make music. Neo does not ask why."),
+    ("Mali je lep. Svaki megabajt zaslužuje svoje mesto.", "Small is beautiful. Every megabyte earns its place."),
+    (
+        "Ne treba ti priručnik. Ali ima ga, i to na srpskom.",
+        "You do not need a manual. But there is one, in Serbian too.",
+    ),
+    ("Neo: kad računar opet postane tvoj.", "Neo: when the computer is yours again."),
+];
+
+/// SLOGAN (step 576): the slogan of the day; `SLOGAN ALL` every one.
+pub fn slogan(arg: &str) {
+    if arg.trim().eq_ignore_ascii_case("all") || arg.trim().eq_ignore_ascii_case("sve") {
+        for (sr, en) in SLOGANS.iter() {
+            println!("  {}", tr(sr, en));
+        }
+        return;
+    }
+    let day = (neo_rt::clock() / 86_400) as usize;
+    let (sr, en) = SLOGANS[day % SLOGANS.len()];
+    println!("{}", tr(sr, en));
 }
 
 fn print_baton() {

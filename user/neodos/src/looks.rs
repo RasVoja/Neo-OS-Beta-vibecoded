@@ -90,6 +90,33 @@ pub fn apply_env(name: &str, text: &str) {
         // The Paper look (step 577b): PAPER ON|OFF, and the Offline day
         // puts it on while it lasts unless PAPER is OFF by hand.
         n if n.eq_ignore_ascii_case("paper") => (11, on as u64),
+        // Round 11 (desk tag 49): savers, light strip, trust, Concert.
+        n if n.eq_ignore_ascii_case("saver") => {
+            let k = match t {
+                w if w.eq_ignore_ascii_case("stars") => 1,
+                w if w.eq_ignore_ascii_case("boing") => 2,
+                w if w.eq_ignore_ascii_case("clock") => 3,
+                _ => 0,
+            };
+            neo_rt::tell_desk(neo_rt::DESK_MORE, 1, k);
+            return;
+        }
+        n if n.eq_ignore_ascii_case("saverwait") => {
+            neo_rt::tell_desk(neo_rt::DESK_MORE, 2, t.parse::<u64>().unwrap_or(10) * 60);
+            return;
+        }
+        n if n.eq_ignore_ascii_case("glyph") => {
+            neo_rt::tell_desk(neo_rt::DESK_MORE, 4, on as u64);
+            return;
+        }
+        n if n.eq_ignore_ascii_case("trust") => {
+            neo_rt::tell_desk(neo_rt::DESK_MORE, 5, on as u64);
+            return;
+        }
+        n if n.eq_ignore_ascii_case("concert") => {
+            neo_rt::tell_desk(neo_rt::DESK_MORE, 6, on as u64);
+            return;
+        }
         n if n.eq_ignore_ascii_case("offline") => {
             let by_hand = now_text(b"paper").trim();
             let paper =
@@ -477,4 +504,145 @@ pub fn anim(arg: &str) {
             _ => tr("Scena izabrana.", "Scene picked."),
         }
     );
+}
+
+// ---------------------------------------------------------- round 11
+
+/// The ENVARC: name of a program's own look (step 573): "look_" and the
+/// program's name in small letters, cut to 16 letters.
+fn look_var(program: &str, out: &mut [u8; 16]) -> usize {
+    out[..5].copy_from_slice(b"look_");
+    let mut n = 5;
+    let base = program.rsplit(['/', ':']).next().unwrap_or(program);
+    for b in base.bytes().filter(|b| b.is_ascii_alphanumeric()) {
+        if n == 16 {
+            break;
+        }
+        out[n] = b.to_ascii_lowercase();
+        n += 1;
+    }
+    n
+}
+
+/// Before a program runs in front: its own look, when it has one. True
+/// when the look changed (so it goes back after).
+pub fn program_look(program: &str) -> bool {
+    let mut name = [0u8; 16];
+    let n = look_var(program, &mut name);
+    let Some(word) = var_value(&name[..n]).and_then(|t| core::str::from_utf8(t).ok()) else { return false };
+    neo_rt::set_look(crate::look_number(word.trim()));
+    true
+}
+
+/// After the program: the desk's own look again.
+pub fn program_look_back() {
+    let word = now_text(b"look");
+    neo_rt::set_look(crate::look_number(if word.is_empty() { "silver" } else { word.trim() }));
+}
+
+/// LOOK FOR <program> <look>|OFF (step 573): a program gets its own look
+/// while it runs in front, like MUI's per-program settings.
+pub fn look_for(arg: &str) {
+    let mut w = arg.split_whitespace();
+    let (Some(program), Some(look)) = (w.next(), w.next()) else {
+        println!("LOOK FOR <{}> <{}>|OFF", tr("program", "program"), tr("izgled", "look"));
+        return;
+    };
+    let mut name = [0u8; 16];
+    let n = look_var(program, &mut name);
+    let var = core::str::from_utf8(&name[..n]).unwrap_or("look_x");
+    let mut line = neo_rt::lang::Txt::new();
+    if look.eq_ignore_ascii_case("off") {
+        line.push("save ");
+        line.push(var);
+        crate::unsetenv(line.as_str());
+        println!("{} {}", program, tr("opet ima izgled stola.", "has the desk's look again."));
+        return;
+    }
+    line.push("save ");
+    line.push(var);
+    line.push(" ");
+    line.push(look);
+    setenv(line.as_str());
+    println!("{} {} {}", program, tr("radi u izgledu", "runs in the look"), look);
+}
+
+/// SAVER [STARS|BOING|CLOCK|OFF|TEST|<minutes>] (SR CUVAR, step 283).
+pub fn saver(arg: &str) {
+    let a = arg.trim();
+    let low = a.to_ascii_lowercase_word();
+    let kind = match low.as_ref().map_or("", |t| t.as_str()) {
+        "stars" | "zvezde" => Some("stars"),
+        "boing" => Some("boing"),
+        "clock" | "sat" => Some("clock"),
+        "off" => Some("off"),
+        _ => None,
+    };
+    if let Some(word) = kind {
+        keep("saver", word);
+        println!("{} {}", tr("Čuvar ekrana:", "Screen saver:"), word);
+        return;
+    }
+    if a.eq_ignore_ascii_case("test") {
+        neo_rt::tell_desk(neo_rt::DESK_MORE, 3, 0);
+        println!("{}", tr("Čuvar ekrana je na stolu; pomeri miš.", "The screen saver is on the desk; move the mouse."));
+        return;
+    }
+    if let Ok(min) = a.parse::<u64>() {
+        let mut t = neo_rt::lang::Txt::new();
+        let mut b = [0u8; 20];
+        t.push(crate::number_text(min.clamp(1, 1440), &mut b));
+        keep("saverwait", t.as_str());
+        println!("{} {} min", tr("Čuvar ekrana posle", "Screen saver after"), min.clamp(1, 1440));
+        return;
+    }
+    let now = now_text(b"saver");
+    println!("{} {}", tr("Čuvar ekrana:", "Screen saver:"), if now.is_empty() { "off" } else { now });
+    println!("SAVER STARS|BOING|CLOCK|OFF|TEST|<{}>", tr("minuta", "minutes"));
+}
+
+/// GLYPH ON|OFF (step 574): the light strip on the Bar.
+pub fn glyph(arg: &str) {
+    switch("glyph", arg, ("Svetleća traka:", "Light strip:"), "GLYPH ON|OFF");
+}
+
+/// TRUST ON|OFF (step 359): trust colours on the title bars.
+pub fn trust(arg: &str) {
+    switch("trust", arg, ("Boje poverenja:", "Trust colours:"), "TRUST ON|OFF");
+}
+
+/// CONCERT ON|OFF (step 313): the light show while music plays.
+pub fn concert(arg: &str) {
+    switch("concert", arg, ("Koncert:", "Concert:"), "CONCERT ON|OFF");
+}
+
+fn switch(var: &str, arg: &str, (sr, en): (&str, &str), usage: &str) {
+    let a = arg.trim();
+    if a.eq_ignore_ascii_case("on") || a.eq_ignore_ascii_case("off") {
+        let on = a.eq_ignore_ascii_case("on");
+        keep(var, if on { "on" } else { "off" });
+        println!("{} {}", tr(sr, en), if on { "on" } else { "off" });
+        return;
+    }
+    let mut name = [0u8; 16];
+    let n = var.len().min(16);
+    name[..n].copy_from_slice(&var.as_bytes()[..n]);
+    let now = now_text(&name[..n]);
+    println!("{} {}", tr(sr, en), if now.is_empty() { "off" } else { now });
+    println!("{}", usage);
+}
+
+trait LowerWord {
+    fn to_ascii_lowercase_word(&self) -> Option<neo_rt::lang::Txt>;
+}
+impl LowerWord for str {
+    fn to_ascii_lowercase_word(&self) -> Option<neo_rt::lang::Txt> {
+        let w = self.split_whitespace().next()?;
+        let mut t = neo_rt::lang::Txt::new();
+        for c in w.chars() {
+            let mut b = [0u8; 4];
+            t.push(c.to_ascii_lowercase().encode_utf8(&mut b));
+        }
+        Some(t)
+    }
 }
