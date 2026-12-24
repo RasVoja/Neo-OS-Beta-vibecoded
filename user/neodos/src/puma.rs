@@ -87,6 +87,9 @@ pub fn quick(arg: &str) {
         flip("mute", how);
         // The sounds Neo DOS plays itself (the frula, the chime) keep quiet.
         save("zvuk", if on(b"mute") { "off" } else { "on" });
+    } else if is(&["privacy", "privatnost"]) {
+        // Step 1314: the privacy switch (PRIVACY ON|OFF).
+        flip("privacy", how);
     } else if is(&["dnd", "neuznemiravaj", "quiet"]) {
         flip("dnd", how);
     } else if is(&["look", "izgled"]) {

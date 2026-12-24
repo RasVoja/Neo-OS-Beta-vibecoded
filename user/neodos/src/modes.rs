@@ -1318,6 +1318,7 @@ pub fn convert(shell: &Shell, arg: &str) {
                 ("CYR", "ćirilica", "Cyrillic"),
                 ("LAT", "latinica", "Latin"),
                 ("TXT", "bez Markdown-a", "without Markdown"),
+                ("HTML", "veb strana", "a web page"),
             ]
         } else if word_is(ext, &["csv"]) {
             &[("TSV", "tabovi", "tabs"), ("CYR", "ćirilica", "Cyrillic"), ("LAT", "latinica", "Latin")]
@@ -1342,7 +1343,7 @@ pub fn convert(shell: &Shell, arg: &str) {
         return;
     }
     let (Some(file), Some(kind)) = (file, kind) else {
-        println!("CONVERT <{}> TO CYR|LAT|TSV|CSV|TXT", tr("fajl", "file"));
+        println!("CONVERT <{}> TO CYR|LAT|TSV|CSV|TXT|HTML", tr("fajl", "file"));
         println!(
             "{}",
             tr(
@@ -1378,6 +1379,11 @@ pub fn convert(shell: &Shell, arg: &str) {
             }
         }
         k
+    } else if word_is(kind, &["html", "web"]) {
+        // Step 1338: Markdown to one HTML page (headings, lists, quotes,
+        // paragraphs, bold, italic, code and links), UTF-8 kept.
+        with_ext(&mut name, file, "html");
+        md_to_html(src, out)
     } else if word_is(kind, &["txt", "tekst"]) {
         // Markdown to plain text: marks off, words stay.
         with_ext(&mut name, file, "txt");
@@ -1400,7 +1406,10 @@ pub fn convert(shell: &Shell, arg: &str) {
         println!(
             "CONVERT: {} {}",
             kind,
-            tr("nije vrsta koju znam (CYR, LAT, TSV, CSV, TXT).", "is not a kind I know (CYR, LAT, TSV, CSV, TXT).")
+            tr(
+                "nije vrsta koju znam (CYR, LAT, TSV, CSV, TXT, HTML).",
+                "is not a kind I know (CYR, LAT, TSV, CSV, TXT, HTML)."
+            )
         );
         return;
     };
@@ -1411,6 +1420,142 @@ pub fn convert(shell: &Shell, arg: &str) {
         note.push(name.as_str());
         let _ = neo_rt::notify(note.as_str(), 1);
     }
+}
+
+/// Markdown to HTML for CONVERT TO HTML; returns the bytes written.
+fn md_to_html(src: &str, out: &mut [u8]) -> usize {
+    struct W<'a> {
+        b: &'a mut [u8],
+        n: usize,
+    }
+    impl W<'_> {
+        fn s(&mut self, t: &str) {
+            for &c in t.as_bytes() {
+                if self.n < self.b.len() {
+                    self.b[self.n] = c;
+                    self.n += 1;
+                }
+            }
+        }
+        /// Inline marks: **bold**, *italic*, `code`, [text](link).
+        fn inline(&mut self, t: &str) {
+            let (mut bold, mut em, mut code) = (false, false, false);
+            let mut rest = t;
+            while let Some(c) = rest.chars().next() {
+                if code && c != '`' {
+                    self.esc(c);
+                    rest = &rest[c.len_utf8()..];
+                    continue;
+                }
+                if let Some(r) = rest.strip_prefix("**") {
+                    self.s(if bold { "</strong>" } else { "<strong>" });
+                    bold = !bold;
+                    rest = r;
+                } else if c == '*' || c == '_' {
+                    self.s(if em { "</em>" } else { "<em>" });
+                    em = !em;
+                    rest = &rest[1..];
+                } else if c == '`' {
+                    self.s(if code { "</code>" } else { "<code>" });
+                    code = !code;
+                    rest = &rest[1..];
+                } else if let Some((text, after)) =
+                    rest.strip_prefix('[').and_then(|r| r.split_once("](")).filter(|(t, _)| !t.contains(']'))
+                {
+                    let (link, tail) = after.split_once(')').unwrap_or((after, ""));
+                    self.s("<a href=\"");
+                    link.chars().for_each(|c| self.esc(c));
+                    self.s("\">");
+                    text.chars().for_each(|c| self.esc(c));
+                    self.s("</a>");
+                    rest = tail;
+                } else {
+                    self.esc(c);
+                    rest = &rest[c.len_utf8()..];
+                }
+            }
+            for (on, close) in [(code, "</code>"), (em, "</em>"), (bold, "</strong>")] {
+                if on {
+                    self.s(close);
+                }
+            }
+        }
+        fn esc(&mut self, c: char) {
+            match c {
+                '<' => self.s("&lt;"),
+                '>' => self.s("&gt;"),
+                '&' => self.s("&amp;"),
+                '"' => self.s("&quot;"),
+                _ => {
+                    let mut b = [0u8; 4];
+                    self.s(c.encode_utf8(&mut b));
+                }
+            }
+        }
+    }
+    let mut w = W { b: out, n: 0 };
+    let title = src.lines().find_map(|l| l.strip_prefix("# ")).unwrap_or("Neo");
+    w.s("<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>");
+    title.chars().for_each(|c| w.esc(c));
+    w.s("</title></head>\n<body>\n");
+    let (mut list, mut para) = (false, false);
+    for line in src.lines() {
+        let t = line.trim_end();
+        let item = t.strip_prefix("- ").or_else(|| t.strip_prefix("* "));
+        if list && item.is_none() {
+            w.s("</ul>\n");
+            list = false;
+        }
+        let level = t.bytes().take_while(|&b| b == b'#').count();
+        if t.is_empty() || (1..=6).contains(&level) || item.is_some() || t.starts_with('>') {
+            if para {
+                w.s("</p>\n");
+                para = false;
+            }
+        }
+        if t.is_empty() {
+            continue;
+        }
+        if (1..=6).contains(&level) && t.as_bytes().get(level) == Some(&b' ') {
+            let h = [b'0' + level as u8];
+            let h = core::str::from_utf8(&h).unwrap_or("1");
+            w.s("<h");
+            w.s(h);
+            w.s(">");
+            w.inline(t[level + 1..].trim());
+            w.s("</h");
+            w.s(h);
+            w.s(">\n");
+        } else if let Some(i) = item {
+            if !list {
+                w.s("<ul>\n");
+                list = true;
+            }
+            w.s("<li>");
+            w.inline(i);
+            w.s("</li>\n");
+        } else if let Some(q) = t.strip_prefix('>') {
+            w.s("<blockquote>");
+            w.inline(q.trim());
+            w.s("</blockquote>\n");
+        } else {
+            if !para {
+                w.s("<p>");
+                para = true;
+            } else {
+                w.s("\n");
+            }
+            w.inline(t);
+        }
+    }
+    if para {
+        w.s("</p>\n");
+    }
+    if list {
+        w.s("</ul>\n");
+    }
+    w.s("</body></html>\n");
+    w.n
 }
 
 // ---------------------------------------------------------- AMIGA ROMS

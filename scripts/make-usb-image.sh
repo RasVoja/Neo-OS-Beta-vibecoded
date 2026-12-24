@@ -102,6 +102,16 @@ menuentry "Neo Boing Platinum OS: Minimum profile (effects off, this once)" {
     boot
 }
 
+# Step 1174: Neo (debug), Bedem's walls around every kernel heap block;
+# a block written past is said in BOOTLOG (BEDEM in Neo DOS).
+menuentry "Neo Boing Platinum OS: debug (Bedem walls in the kernel heap)" {
+    multiboot2 /boot/fortress neo.shell neo.mungwall
+    module2 /boot/bootfs.tar bootfs
+    module2 /boot/fortress install:fortress
+    module2 /boot/install/grubx64.efi install:grubx64.efi
+    boot
+}
+
 # Dual boot (step 673): the other systems on this PC's disks, found by
 # their UEFI loaders, so the firmware's boot key (F11, F8, F12) is not
 # needed. UEFI only; nothing on any disk is changed. Windows' own loader

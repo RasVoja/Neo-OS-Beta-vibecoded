@@ -605,6 +605,35 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ck. Guards for testers and keepers for every day: Bedem, the Enforcer, FINDHIT, a folder played, Downloads, the Quick panel's Quiet and Privacy (24 December 2026, round 16)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 25 minutes. A stick with two or three WAV files and one PDF.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Start menu › *debug (Bedem walls in the kernel heap)*, then `BEDEM` | the walls on; the self-test line *Bedem ok*; one wall written over (the test's own) |
+| 2 | Normal start, `BEDEM` | *not on for this start*, and how to turn it on |
+| 3 | `ENFORCER ON FULL DATESTAMP`, `LAWBREAKER` | under the Grim Reaper: *Enforcer hit:* with the date, reason and address |
+| 4 | `FINDHIT` | *Program: crash*, *code +0x..*, the address as *kernel memory* |
+| 5 | `HITS`, restart, `TYPE DH0:system/hits.log` | the hit is still on the disk after the restart |
+| 6 | `TESTER REPORT` | the report has *Zero hits rule* and *Heap walls (Bedem)* |
+| 7 | Copy the WAVs to `DH0:book/`, `PLAY DH0:book/`, restart while the second one plays, `PLAY DH0:book/` again | the files one after another; the second time *Going on from 2* |
+| 8 | `AUTOSAVE`, `AUTOSAVE EVERY 120` | the list of programs; *Automatic snapshot every 2 minutes* |
+| 9 | `TOUR CARDS` (then `LANG sr`, `TOUR KARTICE`) | five cards; in Serbian too |
+| 10 | `LOCALECHECK`, `LOCALECHECK en` | *Nothing is missing* |
+| 11 | Copy the PDF and a WAV into `DH0:Downloads/`, `DOWNLOADS`, `DOWNLOADS DO` | where each goes; then a bar to 100 % and *2 files moved* |
+| 12 | `FIND ALL new:1 in:DH0:` | only today's files |
+| 13 | `ECHO # Naslov > DH0:a.md`, `CONVERT DH0:a.md TO HTML`, open a.html in Windows | a web page with the heading |
+| 14 | Win+A › *Quiet*, then *Quiet* again | no sounds and no motion; then back |
+| 15 | Win+A › *Privacy*, then `GRAB`, then *Privacy* again | the screen picture refused, then allowed |
+| 16 | Menu bar › Neo › *Fix my computer* | FIXIT runs in Neo DOS |
+| 17 | `EXPERT ON quill`, `EXPERT` | *Expert for quill: on*; the profile switch as it was |
+| 18 | `LOOK PHOTO` with a pale photo (snow, sky) | *The accent made darker so it reads* |
+| 19 | Leave the last backup older than a week (or set the clock), restart | one line *The last backup is N days old* |
+| 20 | `MEMGUARD 50` on a busy PC | the calm card in Neo DOS and a note on the Bar |
+
+Same as a list: 1) BEDEM with the debug entry; 2) BEDEM on a normal start; 3) ENFORCER FULL with LAWBREAKER; 4) FINDHIT; 5) hits on the disk after a restart; 6) the report's hit rules; 7) PLAY a folder and go on; 8) AUTOSAVE; 9) TOUR CARDS; 10) LOCALECHECK; 11) DOWNLOADS; 12) FIND ALL new:; 13) CONVERT TO HTML; 14) Quiet in the Quick panel; 15) Privacy in the Quick panel; 16) Neo › Fix my computer; 17) EXPERT per program; 18) LOOK PHOTO's contrast; 19) the backup reminder; 20) MEMGUARD on the Bar.
+
 ## 4cj. Steady and simple: a short help, Expert, Fix my computer, the memory guard, hits, privacy, three looks, a look from a photo, packages (24 December 2026, round 15)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick with one JPEG photo on it.

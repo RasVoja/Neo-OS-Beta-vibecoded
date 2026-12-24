@@ -328,6 +328,34 @@ pub fn look_from_photo(shell: &Shell, file: &str) {
         ch(16) << 16 | ch(8) << 8 | ch(0)
     };
     let luma = |p: u32| ((p >> 16 & 0xFF) * 299 + (p >> 8 & 0xFF) * 587 + (p & 0xFF) * 114) / 1000;
+    // Step 1311: the contrast check (WCAG 2): the accent must stand out
+    // from the page at least 3:1, so it is darkened step by step if not.
+    let lin = |c: u32| -> f32 {
+        let v = c as f32 / 255.0;
+        if v <= 0.04045 {
+            v / 12.92
+        } else {
+            // (v + 0.055) / 1.055 to the power 2.4, close enough by v^2.2.
+            let x = (v + 0.055) / 1.055;
+            x * x * (0.8 + 0.2 * x)
+        }
+    };
+    let lum = |p: u32| 0.2126 * lin(p >> 16 & 0xFF) + 0.7152 * lin(p >> 8 & 0xFF) + 0.0722 * lin(p & 0xFF);
+    let ratio = |a: u32, b: u32| {
+        let (x, y) = (lum(a), lum(b));
+        (x.max(y) + 0.05) / (x.min(y) + 0.05)
+    };
+    let mut darker = 0;
+    while ratio(accent, 0xF8F8F4) < 3.0 && darker < 12 {
+        accent = mix(accent, 0x000000, 3);
+        darker += 1;
+    }
+    if darker > 0 {
+        println!(
+            "{}",
+            tr("Naglasak potamnjen da se čita (kontrast 3:1).", "The accent made darker so it reads (contrast 3:1).")
+        );
+    }
     let title_ink = if luma(accent) < 140 { 0xFFFFFF } else { 0x111111 };
     let colours = [
         top,

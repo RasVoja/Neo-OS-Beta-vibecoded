@@ -65,7 +65,9 @@ fail() { echo "BOOT TEST FAILED: $1"; exit 1; }
 expect() { grep -q "$1" "$log" || fail "missing \"$1\""; }
 
 extra="-smp 4"
-boot "neo.test"
+# Step 1174: the self-test boot runs with Bedem's walls (neo.mungwall),
+# so every kernel test also checks that no heap block is written past.
+boot "neo.test neo.mungwall"
 extra=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo Boing Platinum OS: Fortress"
@@ -95,6 +97,9 @@ expect "Self-test: frame allocator ok"
 expect "Kernel page tables active: 4 GiB identity mapped"
 expect "Self-test: page tables ok"
 expect "Self-test: heap ok"
+expect "^Bedem (Mungwall): walls around every kernel heap block (neo.mungwall)."
+expect "^Self-test: Bedem ok ([0-9]* blocks walled, a write past a block caught)"
+[ "$(grep -c '^Bedem: the wall' "$log")" -eq 1 ] || fail "Bedem: a heap wall was written over outside its own test"
 expect "Timer running at 100 Hz"
 expect "Self-test: scheduler ok"
 expect "Self-test: sleep and park ok"
@@ -2428,7 +2433,7 @@ input=""
 expect "^The Minimum profile for this start (boot menu): effects off, every part at Minimum."
 expect "^Cleaning (nothing is removed before CLEAN DO):"
 expect "^READY"
-expect "^Plan: 4.1% fulfilled"
+expect "^Plan: 4.2% fulfilled"
 expect "^Motion \"echo odobreno\": for 7, against 0. Approved!"
 expect "^odobreno"
 expect "^54365"
@@ -3197,6 +3202,30 @@ expect "^  CONVERT notes.txt TO CYR  Cyrillic"
 expect "^grab is off by the privacy switch: PRIVACY OFF brings it back."
 expect "^  2. Classic      Workbench"
 expect "^What now? WHATNOW says the next step."
+
+# Round 16: steps 1173, 1176, 1204, 1338, 1319 (the Enforcer's line,
+# FINDHIT on the known hit, the five cards, Markdown to HTML, the
+# strings in both languages).
+fresh_disk
+input='enforcer on small
+lawbreaker
+findhit
+tour cards
+cd dh0:
+echo Tekst sa *kurzivom* > u.md
+convert u.md to html
+type u.html
+localecheck
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 16 (ENFORCER, FINDHIT, TOUR CARDS, CONVERT HTML, LOCALECHECK): exit status $status, expected 33"
+expect "^Enforcer hit: [0-9:]* crash #0000000E"
+expect "^  where 0x[0-9a-f]*: code +0x"
+expect "^5/5  Your look"
+expect "^<p>Tekst sa <em>kurzivom</em></p>"
+expect "^  Nothing is missing."
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

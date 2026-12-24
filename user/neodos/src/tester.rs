@@ -476,6 +476,17 @@ pub fn command(arg: &str) {
                     &mut hits,
                     format_args!("\n## Hits this session: {} (HITS, RAM:hits.log)\n", crate::steady::hit_count()),
                 );
+                // Step 1178: zero hits is a pass rule, and the heap walls.
+                let (walls, broken) = crate::keeper::bedem_state();
+                let _ = core::fmt::Write::write_fmt(
+                    &mut hits,
+                    format_args!(
+                        "Zero hits rule: {}\nHeap walls (Bedem): {}, {} written over\n",
+                        if crate::steady::hit_count() == 0 { "pass" } else { "fail (or LAWBREAKER on purpose)" },
+                        if walls { "on" } else { "off" },
+                        broken
+                    ),
+                );
                 let take = hits.as_str().len().min(tmp.len() - n);
                 tmp[n..n + take].copy_from_slice(&hits.as_str().as_bytes()[..take]);
                 n += take;

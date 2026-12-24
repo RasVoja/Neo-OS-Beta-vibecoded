@@ -605,6 +605,35 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ck. Čuvari za testere i čuvari za svaki dan: Bedem, Čuvar, NADJI, fascikla koja svira, Preuzimanja, Tišina i Privatnost u Brzom panelu (24. decembar 2026, runda 16)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Stik sa dva ili tri WAV fajla i jednim PDF-om.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Meni za start › *debug (Bedem walls in the kernel heap)*, pa `BEDEM` | zidovi uključeni; red samotesta *Bedem ok*; jedan prepisan zid (od samog testa) |
+| 2 | Običan start, `BEDEM` | *nije uključen u ovom startu*, i kako se uključuje |
+| 3 | `CUVAR ON FULL DATESTAMP`, `PREKRSILAC` | ispod Kosača: *Enforcer hit:* sa datumom, razlogom i adresom |
+| 4 | `NADJI` | *Program: crash*, *code +0x..*, adresa kao *memorija kernela* |
+| 5 | `POGOCI`, restart, `TYPE DH0:system/hits.log` | pogodak je i posle restarta na disku |
+| 6 | `TESTER REPORT` | izveštaj ima *Zero hits rule* i *Heap walls (Bedem)* |
+| 7 | Kopiraj WAV-ove u `DH0:book/`, `PUSTI DH0:book/`, restart dok svira drugi, opet `PUSTI DH0:book/` | fajlovi jedan za drugim; drugi put *Nastavljam od 2* |
+| 8 | `AUTOSAVE`, `AUTOSAVE EVERY 120` | spisak programa; *snimak na svaka 2 minuta* |
+| 9 | `TOUR KARTICE` | pet kartica |
+| 10 | `LOCALECHECK`, `LOCALECHECK en` | *Ništa ne nedostaje* |
+| 11 | Kopiraj PDF i WAV u `DH0:Downloads/`, `PREUZIMANJA`, `PREUZIMANJA DO` | gde koji ide; pa traka do 100 % i *2 fajlova premešteno* |
+| 12 | `NADJI SVE novo:1 u:DH0:` | samo današnji fajlovi |
+| 13 | `ECHO # Naslov > DH0:a.md`, `CONVERT DH0:a.md TO HTML`, otvori a.html u Windows-u | veb strana sa naslovom |
+| 14 | Win+A › *Tišina*, pa opet *Tišina* | bez zvukova i kretanja; pa nazad |
+| 15 | Win+A › *Privatnost*, pa `GRAB`, pa opet *Privatnost* | slika ekrana odbijena, pa dozvoljena |
+| 16 | Traka menija › Neo › *Popravi računar* | POPRAVI radi u Neo DOS-u |
+| 17 | `STRUCNO ON quill`, `STRUCNO` | *Stručno za quill: uključeno*; prekidač profila kakav je bio |
+| 18 | `LOOK FOTO` sa bledom fotografijom (sneg, nebo) | *Naglasak potamnjen da se čita* |
+| 19 | Neka poslednja kopija bude starija od nedelju dana, restart | jedan red *Poslednja rezervna kopija je od pre N dana* |
+| 20 | `MEMGUARD 50` na zauzetom računaru | mirna kartica u Neo DOS-u i obaveštenje na Traci |
+
+Isto kao spisak: 1) BEDEM sa stavkom debug; 2) BEDEM na običnom startu; 3) CUVAR FULL sa PREKRSILAC; 4) NADJI; 5) pogoci na disku posle restarta; 6) pravila pogodaka u izveštaju; 7) PUSTI fasciklu i nastavi; 8) AUTOSAVE; 9) TOUR KARTICE; 10) LOCALECHECK; 11) PREUZIMANJA; 12) NADJI SVE novo:; 13) CONVERT TO HTML; 14) Tišina u Brzom panelu; 15) Privatnost u Brzom panelu; 16) Neo › Popravi računar; 17) STRUCNO po programu; 18) kontrast u LOOK FOTO; 19) podsetnik za kopiju; 20) MEMGUARD na Traci.
+
 ## 4cj. Mirno i jednostavno: kratka pomoć, Stručno, Popravi računar, čuvar memorije, pogoci, privatnost, tri izgleda, izgled iz slike, paketi (24. decembar 2026, runda 15)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Priključi FAT32 ili exFAT stik sa jednom JPEG fotografijom.

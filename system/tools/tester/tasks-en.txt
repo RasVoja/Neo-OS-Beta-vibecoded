@@ -111,3 +111,15 @@
 110 | FIND ALL type:text | only text files
 111 | ANYWHERE PACK <folder> app.neoapp, LOOK INSIDE app.neoapp | a package with a manifest, its files listed
 112 | LOOK PHOTO <picture.jpg> | a look with colours from the photo
+113 | ENFORCER ON FULL, LAWBREAKER | an Enforcer hit line with the reason and address
+114 | FINDHIT after LAWBREAKER | the program, code +0x.., and the address as kernel memory
+115 | BEDEM after the start menu's debug entry | the walls on, the self-test caught one write
+116 | PLAY SAMPLES: (after SAMPLES MAKE) | the sounds one after another; PLAY again goes on
+117 | AUTOSAVE EVERY 120 | the snapshot every 2 minutes
+118 | TOUR CARDS | five short cards
+119 | LOCALECHECK | nothing is missing
+120 | DOWNLOADS, then DOWNLOADS DO | the files go to Documents, Pictures, Music, Videos
+121 | CONVERT notes.md TO HTML | notes.html, a web page
+122 | Win+A, Quiet, then Quiet again | everything quiet, then back
+123 | Win+A, Privacy, then GRAB | the picture is refused
+124 | Neo menu › Fix my computer | FIXIT runs in Neo DOS

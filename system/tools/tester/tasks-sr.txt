@@ -111,3 +111,15 @@
 110 | NADJI SVE vrsta:tekst | samo tekstualni fajlovi
 111 | SVUDA PACK <fascikla> app.neoapp, LOOK UNUTRA app.neoapp | paket sa manifestom, spisak fajlova
 112 | LOOK FOTO <slika.jpg> | izgled sa bojama iz fotografije
+113 | CUVAR ON FULL, PREKRSILAC | red pogotka sa razlogom i adresom
+114 | NADJI posle PREKRSILAC | program, kod +0x.., i adresa kao memorija kernela
+115 | BEDEM posle stavke debug u meniju za start | zidovi uključeni, samotest uhvatio jedan upis
+116 | PUSTI SAMPLES: (posle SAMPLES MAKE) | zvuci jedan za drugim; PUSTI opet nastavlja
+117 | AUTOSAVE EVERY 120 | snimak na svaka 2 minuta
+118 | TOUR KARTICE | pet kratkih kartica
+119 | LOCALECHECK | ništa ne nedostaje
+120 | PREUZIMANJA, pa PREUZIMANJA DO | fajlovi idu u Documents, Pictures, Music, Videos
+121 | CONVERT notes.md TO HTML | notes.html, veb strana
+122 | Win+A, Tišina, pa opet Tišina | sve tiho, pa nazad
+123 | Win+A, Privatnost, pa GRAB | slika odbijena
+124 | Neo meni › Popravi računar | POPRAVI radi u Neo DOS-u

@@ -454,6 +454,14 @@ fn view(a: usize, b: usize) {
 /// The tempo the last RITAM or KISELINA was made at (step 610), else 120.
 static TEMPO: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(120);
 
+/// Whether the last PLAY reached the sound card (PLAY <folder> stops
+/// and keeps its place when not).
+static PLAYED: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+pub fn played() -> bool {
+    PLAYED.load(core::sync::atomic::Ordering::Relaxed)
+}
+
 fn play(a: usize, b: usize) {
     // Step 159: the sound in words, when ACCESS CAPTIONS is on.
     crate::access::caption("Zvuk: Talas svira snimak", "Sound: Wave plays the recording");
@@ -489,6 +497,7 @@ fn play(a: usize, b: usize) {
         at += n;
     }
     let said = core::str::from_utf8(&last[..last_n]).unwrap_or("").trim_end();
+    PLAYED.store(said.starts_with("Played") || at >= b, core::sync::atomic::Ordering::Relaxed);
     if said.starts_with("Played") || at >= b {
         println!("{} {} ms.", tr("Talas pustio:", "Wave played:"), neo_wave::ms(at - a));
     } else if said.starts_with("Sound: nothing") {

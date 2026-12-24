@@ -3558,6 +3558,8 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("mount", ("Diskovi i stikovi", "Disks and sticks")),
             MAct::Dos("part", ("Particije (PART)", "Partitions (PART)")),
             MAct::Dos("iostat", ("Brzina diskova", "Disk speed")),
+            // Step 1212: one entry to fix the computer, the checks under it.
+            MAct::Dos("fixit", ("Popravi računar", "Fix my computer")),
             MAct::Dos("syscheck", ("Provera sistema", "Check the system")),
             MAct::Dos("assign", ("Sistemske fascikle (ASSIGN)", "System folders (ASSIGN)")),
             MAct::Dos("startup", ("Start skripte (STARTUP)", "Start scripts (STARTUP)")),
@@ -4137,7 +4139,7 @@ fn ctx_menu(s: &Screen) {
 // says the date. Inspired by: the Puma Phone status tab (Sagem and Puma,
 // 2010) and Android quick settings (Google, 2012).
 static QUICK_OPEN: AtomicBool = AtomicBool::new(false);
-const QUICK_ITEMS: [((&str, &str), &str); 9] = [
+const QUICK_ITEMS: [((&str, &str), &str); 11] = [
     (("Wi-Fi", "Wi-Fi"), "quick wifi"),
     (("Bluetooth", "Bluetooth"), "quick bluetooth"),
     (("Zvuk ili tišina", "Sound or mute"), "quick mute"),
@@ -4147,6 +4149,10 @@ const QUICK_ITEMS: [((&str, &str), &str); 9] = [
     (("Ćirilica ili latinica", "Cyrillic or Latin"), "quick script"),
     (("Efekti", "Effects"), "quick effects"),
     (("Energija", "Energy"), "energy"),
+    // Step 1225: sounds, motion and notifications in one switch.
+    (("Tišina", "Quiet"), "quiet toggle"),
+    // Step 1314: no camera, screen pictures or recordings.
+    (("Privatnost", "Privacy"), "quick privacy"),
 ];
 fn quick_box_at() -> Rect {
     (desk_w() - 362, desk_h() - 32, 30, 24)
