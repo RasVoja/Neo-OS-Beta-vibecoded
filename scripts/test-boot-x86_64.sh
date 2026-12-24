@@ -3288,6 +3288,38 @@ expect "^  - hleb"
 expect "^keyboard is now in front for desk"
 expect "^The first three actions in front again for desk"
 expect "FX TEST [0-9]*x[0-9]*: off [0-9]* ms calm [0-9]* ms full [0-9]* ms per frame"
+# Round 19: one switch for simple (1118), Serbian titles (1096), trying a
+# driver (1270), SATA NCQ and MOUNT RESCAN (1265), with a SATA disk.
+fresh_disk
+satafile=$(mktemp)
+truncate -s 64M "$satafile"
+extra="-drive file=$satafile,if=none,id=s0,format=raw -device ide-hd,drive=s0,bus=ide.0"
+input='simple on
+help
+simple off
+simple quill on
+video title slava Srećna slava
+type DH0:Videos/titles/slava-srecna-slava.ass
+drivers try 8086:2922 native
+drivers back 8086:2922
+mount rescan
+endcli
+'
+boot "neo.shell"
+input=""
+extra=""
+rm -f "$satafile"
+[ "$status" -eq 33 ] || fail "round 19 (SIMPLE, VIDEO TITLE, DRIVERS TRY, MOUNT RESCAN): exit status $status, expected 33"
+expect "^Simple: on"
+expect "^  FIXIT            fix my computer"
+expect "^Simple: off"
+expect "^Simple for quill: on"
+expect "^Title: DH0:Videos/titles/slava-srecna-slava.ass"
+expect "^Dialogue: 0,0:00:00.00,0:00:05.00,Neo,{.fad(400,400)}Srećna slava"
+expect "^8086:2922: chosen: native"
+expect "^SATA0 \"QEMU HARDDISK\" on port 0, 64 MiB, NCQ, 32 deep, read only"
+expect "^8086:2922: back to native"
+expect "^SATA ports looked at again: 0 new disk(s), 0 pulled out."
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

@@ -605,6 +605,22 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cn. One switch for a simple Neo, Serbian video titles, trying a driver, SATA again (24 December 2026, round 19)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SIMPLE ON`, then `HELP` | *Simple: on*; HELP shows the twelve commands to start with; `SIMPLE OFF` puts Expert and the effects back |
+| 2 | `SIMPLE QUILL ON`, then `SIMPLE QUILL` | *Simple for quill: on* |
+| 3 | `VIDEO TITLES`, then `VIDEO TITLE slava Srećna slava!` | five kinds of title; *Title: DH0:Videos/titles/slava-srecna-slava.ass*; `TYPE` it |
+| 4 | Copy that `.ass` file to a stick and open a video with it in VLC or mpv on Windows | the title in the middle for five seconds, fading in and out (photo) |
+| 5 | `DRIVERS MAP`, then `DRIVERS TRY <your SATA id> NATIVE`, then `DRIVERS BACK <id>` | *chosen: native*, MOUNT runs at once as the test; *back to native* |
+| 6 | `MOUNT` on the WRX80 with a SATA disk | each SATA disk says *NCQ, 32 deep* (or *no NCQ*) (photo) |
+| 7 | `MOUNT RESCAN` | *SATA ports looked at again: 0 new disk(s), 0 pulled out* |
+
+Same as a list: 1) SIMPLE ON and HELP; 2) SIMPLE for one program; 3) VIDEO TITLE; 4) the title in a player; 5) DRIVERS TRY and BACK; 6) NCQ in MOUNT; 7) MOUNT RESCAN.
+
 ## 4cm. Writing without saving, the gear tab, the front row, FX TEST (24 December 2026, round 18)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes.

@@ -315,7 +315,15 @@ pub fn listing() -> String {
             let size = size_text(d.sectors * 512);
             disks.push((
                 Dev::Sata(i as u8),
-                alloc::format!("SATA{} \"{}\" on port {}, {}, read only", i, d.model, d.port, size),
+                alloc::format!(
+                    "SATA{} \"{}\" on port {}, {}, {}, read only{}",
+                    i,
+                    d.model,
+                    d.port,
+                    size,
+                    crate::ahci::ncq_text(d.ncq),
+                    if d.gone { ", pulled out" } else { "" }
+                ),
             ));
         }
     }
@@ -405,6 +413,20 @@ fn size_text(bytes: u64) -> String {
 
 /// MOUNT <vol> <disk> <partition>: "DH1 DH0 3" or "USB0 USB1 1".
 pub fn mount(args: &str) -> String {
+    // Step 1265: MOUNT RESCAN looks at every SATA port again.
+    if args.trim().eq_ignore_ascii_case("rescan") {
+        #[cfg(target_arch = "x86_64")]
+        {
+            let (new, gone) = crate::ahci::rescan();
+            return alloc::format!(
+                "SATA ports looked at again: {} new disk(s), {} pulled out. MOUNT lists them.\n",
+                new,
+                gone
+            );
+        }
+        #[cfg(not(target_arch = "x86_64"))]
+        return String::from("No SATA disks on this computer.\n");
+    }
     refresh();
     let w: Vec<&str> = args.split_whitespace().map(|w| w.trim_end_matches(':')).collect();
     let (Some(vol), Some(disk), Some(num)) = (w.first(), w.get(1), w.get(2).and_then(|n| n.parse::<u32>().ok())) else {

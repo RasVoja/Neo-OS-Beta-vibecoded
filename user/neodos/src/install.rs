@@ -312,6 +312,11 @@ const OFFERS: [Offer; 7] = [
 pub fn drivers(shell: &Shell, arg: &str) {
     let mut devs: [Option<Dev>; MAX_DEVS] = [const { None }; MAX_DEVS];
     let n = pci_devices(&mut devs);
+    let (w, rest) = arg.trim().split_once(' ').map_or((arg.trim(), ""), |(a, b)| (a, b.trim()));
+    if ["try", "probaj", "back", "nazad"].iter().any(|x| w.eq_ignore_ascii_case(x)) {
+        driver_try(&devs[..n], w, rest);
+        return;
+    }
     if arg.trim().eq_ignore_ascii_case("map") || arg.trim().eq_ignore_ascii_case("mapa") {
         // DRIVERS MAP (step 1266): who drives each device: Neo's own
         // driver, the Linux driver domain later, or nobody yet.
@@ -335,7 +340,14 @@ pub fn drivers(shell: &Shell, arg: &str) {
                 }
             };
             println!("  {:04x}:{:04x}  {:<20} {}", d.vendor, d.device, tr(who_sr, who_en).as_str(), tr(sr, en));
+            let mut key = neo_rt::lang::Txt::new();
+            let _ = core::fmt::Write::write_fmt(&mut key, format_args!("drv_{:04x}{:04x}", d.vendor, d.device));
+            let chosen = crate::looks::now_text(key.as_str().as_bytes());
+            if !chosen.is_empty() {
+                println!("              {} {}", tr("izabrano:", "chosen:"), chosen);
+            }
         }
+
         println!(
             "{} {}, {} {}, {} {}.",
             own,
@@ -345,6 +357,7 @@ pub fn drivers(shell: &Shell, arg: &str) {
             none,
             tr("još bez drajvera", "no driver yet")
         );
+
         return;
     }
     let save = arg.trim().eq_ignore_ascii_case("save");
@@ -1737,4 +1750,88 @@ pub fn renewal(arg: &str) {
             "[ Update ]  RENEWAL DO (Neo › Renewal › Update). Your files on DH0: and your settings in ENVARC: stay; the earlier version is kept for RENEWAL BACK."
         )
     );
+}
+
+/// DRIVERS TRY <vvvv:dddd> NATIVE|LINUX and DRIVERS BACK <vvvv:dddd> (step
+/// 1270, first part): the choice per device is kept in ENVARC:
+/// (`drv_<id>`, the one before in `drvold_<id>`), a test for the
+/// device's kind runs at once, and *Go back* is one command. Until the
+/// Linux driver domain (1263) is there the native driver keeps running;
+/// the kernel reads the choice when there are two to pick from.
+/// Inspired by: Ubuntu's *Additional Drivers* (2008), Windows *Roll Back
+/// Driver* (Windows XP, 2001).
+fn driver_try(devs: &[Option<Dev>], w: &str, rest: &str) {
+    let back = w.eq_ignore_ascii_case("back") || w.eq_ignore_ascii_case("nazad");
+    let (id, kind) = rest.split_once(' ').map_or((rest, ""), |(a, b)| (a, b.trim()));
+    let parse = |t: &str| u32::from_str_radix(t, 16).ok();
+    let found = id
+        .split_once(':')
+        .and_then(|(v, d)| Some((parse(v)?, parse(d)?)))
+        .and_then(|(v, dv)| devs.iter().flatten().find(|d| d.vendor == v && d.device == dv));
+    let Some(d) = found else {
+        println!(
+            "{}",
+            tr(
+                "DRIVERS TRY <vvvv:dddd> NATIVE|LINUX ili DRIVERS BACK <vvvv:dddd>; brojeve daje DRIVERS MAP.",
+                "DRIVERS TRY <vvvv:dddd> NATIVE|LINUX or DRIVERS BACK <vvvv:dddd>; DRIVERS MAP gives the numbers."
+            )
+        );
+        return;
+    };
+    let mut key = neo_rt::lang::Txt::new();
+    let mut before = neo_rt::lang::Txt::new();
+    let _ = core::fmt::Write::write_fmt(&mut key, format_args!("drv_{:04x}{:04x}", d.vendor, d.device));
+    let _ = core::fmt::Write::write_fmt(&mut before, format_args!("drvold_{:04x}{:04x}", d.vendor, d.device));
+    let now = crate::looks::now_text(key.as_str().as_bytes());
+    if back {
+        let old = crate::looks::now_text(before.as_str().as_bytes());
+        let old = if old.is_empty() || old.eq_ignore_ascii_case("none") { "native" } else { old };
+        crate::looks::keep(key.as_str(), old);
+        println!("{:04x}:{:04x}: {} {}", d.vendor, d.device, tr("nazad na", "back to"), old);
+        return;
+    }
+    let pick = if kind.eq_ignore_ascii_case("linux") {
+        "linux"
+    } else if kind.eq_ignore_ascii_case("native") || kind.eq_ignore_ascii_case("svoj") {
+        "native"
+    } else {
+        println!("DRIVERS TRY {} NATIVE|LINUX", id);
+        return;
+    };
+    let (mark, _, _) = verdict(d);
+    if pick == "native" && !matches!(mark, Mark::Works) {
+        println!(
+            "{:04x}:{:04x}: {}",
+            d.vendor,
+            d.device,
+            tr("Neo još nema svoj drajver za ovaj uređaj.", "Neo has no native driver for this device yet.")
+        );
+        return;
+    }
+    crate::looks::keep(before.as_str(), if now.is_empty() { "none" } else { now });
+    crate::looks::keep(key.as_str(), pick);
+    println!("{:04x}:{:04x}: {} {}", d.vendor, d.device, tr("izabrano:", "chosen:"), pick);
+    if pick == "linux" {
+        println!(
+            "{}",
+            tr(
+                "Linux domen (1263) još nije tu: do tada radi Neo-ov drajver, izbor je zapamćen.",
+                "The Linux domain (1263) is not there yet: until then Neo's driver runs, the choice is kept."
+            )
+        );
+    }
+    // A test for the device's kind, at once.
+    let test = match d.class >> 16 {
+        0x01 => ("mount", "MOUNT"),
+        0x02 => ("net", "NET"),
+        0x04 => ("sound", "SOUND"),
+        0x0C => ("usb", "USB"),
+        0x03 => ("gfx", "GFX"),
+        _ => ("", ""),
+    };
+    if !test.0.is_empty() {
+        crate::bridges::queue(test.0);
+        println!("{} {}", tr("Proba odmah:", "Test now:"), test.1);
+    }
+    println!("{} DRIVERS BACK {}", tr("Ne valja? Nazad:", "Not right? Back:"), id);
 }

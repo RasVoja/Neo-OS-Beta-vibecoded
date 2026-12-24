@@ -605,6 +605,22 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cn. Jedan prekidač za jednostavan Neo, srpski naslovi za video, proba drajvera, SATA ponovo (24. decembar 2026, runda 19)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `JEDNOSTAVNO ON`, pa `HELP` | *Jednostavno: uključeno*; HELP pokazuje dvanaest naredbi za početak; `JEDNOSTAVNO OFF` vraća Stručno i efekte |
+| 2 | `JEDNOSTAVNO QUILL ON`, pa `JEDNOSTAVNO QUILL` | *Jednostavno za quill: uključeno* |
+| 3 | `VIDEO NASLOVI`, pa `VIDEO NASLOV slava Srećna slava!` | pet vrsta naslova; *Naslov: DH0:Videos/titles/slava-srecna-slava.ass*; pogledaj ga sa `TYPE` |
+| 4 | Kopiraj taj `.ass` fajl na stik i otvori neki video sa njim u VLC-u ili mpv-u na Windows-u | naslov u sredini pet sekundi, polako se pojavi i nestane (fotografija) |
+| 5 | `DRIVERS MAP`, pa `DRIVERS TRY <broj tvog SATA-a> NATIVE`, pa `DRIVERS BACK <broj>` | *izabrano: native*, odmah se pokrene MOUNT kao proba; *nazad na native* |
+| 6 | `MOUNT` na WRX80 sa SATA diskom | svaki SATA disk kaže *NCQ, 32 deep* (ili *no NCQ*) (fotografija) |
+| 7 | `MOUNT PONOVO` | *SATA ports looked at again: 0 new disk(s), 0 pulled out* |
+
+Isto kao spisak: 1) JEDNOSTAVNO ON i HELP; 2) JEDNOSTAVNO za jedan program; 3) VIDEO NASLOV; 4) naslov u plejeru; 5) DRIVERS TRY i BACK; 6) NCQ u MOUNT-u; 7) MOUNT PONOVO.
+
 ## 4cm. Pisanje bez čuvanja, zupčanik, prvi red, FX TEST (24. decembar 2026, runda 18)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta.

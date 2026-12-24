@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 19 of 24 December 2026: one switch for simple, titles in Serbian (4 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1118 | One switch for a simple Neo | `SIMPLE ON` (SR `JEDNOSTAVNO`) | Expert off, effects Calm, plain HELP the short list; `SIMPLE OFF` puts back what was there; `SIMPLE <program> ON|OFF`, ENVARC:simple_<program> |
+| 1096 | Serbian title pack | `VIDEO TITLES`, `VIDEO TITLE slava <text>` (SR `VIDEO NASLOV`) | Slava, Wedding, Graduation, School show, 1980s news; an `.ass` file in DH0:Videos/titles/ for FFmpeg, mpv and NeoFilm |
+| 1270 | Try a driver, go back | `DRIVERS TRY <id> NATIVE|LINUX`, `DRIVERS BACK <id>` | ENVARC:drv_<id> and drvold_<id>, the device's test runs at once (MOUNT, NET, SOUND, USB, GFX), the choice shown in DRIVERS MAP |
+| 1265 | SATA: NCQ and disks plugged in later | `MOUNT` says *NCQ, 32 deep*; `MOUNT RESCAN` (SR `MOUNT PONOVO`) | IDENTIFY words 75 and 76 with the controller's SNCQ bit; a pulled-out disk is marked and its reads say so; a new disk on the same port gets its old SATAn name |
+
+- Where: `user/neodos/src/simpler.rs` (new), `install.rs`, `main.rs`; `fortress/src/ahci.rs`, `mounts.rs`.
+- Fixed on the way: NET's DHCP waited by counting port writes, which QEMU does far faster than a microsecond, so the five tries ended in about a second and the e1000 test failed now and then (CI and the local boot test); it now waits by the clock. The heap self-test runs a second time before it reports a failure: on the USB boot a small block taken during the test left the free space in one more piece (about one boot in ten).
+- Not done: the Simple look of `neo-ui.library` that programs draw (with the Neo Kit window); queued SATA reads (NCQ is only reported); the kernel does not switch drivers yet (no Linux domain, 1263); the titles' moving styles.
+- Tested in QEMU: SIMPLE ON, HELP, SIMPLE OFF and per program; VIDEO TITLES and two titles, the file read back; DRIVERS TRY, MAP and BACK on the AHCI controller, MOUNT run as the test; MOUNT with a SATA disk (*NCQ, 32 deep*) and MOUNT RESCAN. Not tested: a disk plugged in while Neo runs (QEMU cannot do it on AHCI), the title in a real player.
+- About 225 h (1118 50, 1096 45, 1270 45, 1265 60, tests and docs 25; 1.4 person-months). Running total about 226.9 person-months, 4.24 % of 5 350.
+
 ## Round 18 of 24 December 2026: fewer steps between you and the work (4 steps)
 
 | Step | What | End user | Power user |
