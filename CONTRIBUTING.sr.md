@@ -120,6 +120,10 @@ Plan je u `docs/PROGRESS.md`, pod "Next steps". Dvanaest prvih zadataka, svaki s
 - Više znakova u fontu (`scripts/make-font.py`), na primer srpska ćirilica.
 - Još jedan test za putanju greške koja još nije pokrivena.
 
+## Pišite nam
+
+Pitanja pre prve izmene su dobrodošla u [Telegram grupi](https://t.me/neoboing) ili na [Reddit-u r/neoboing](https://www.reddit.com/r/neoboing/); greške i predlozi idu u GitHub issues. Video snimci su na [Odysee-ju](https://odysee.com/@RasVoja:f).
+
 ## Licenca
 
 Ovaj i javni repozitorijum su pod GNU GPL verzijom 3 ili kasnijom (vidi `LICENSE`). Doprinosom pristaješ da tvoj doprinos bude objavljen pod tom licencom.

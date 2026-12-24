@@ -120,6 +120,10 @@ The roadmap is in `docs/PROGRESS.md` under "Next steps". Twelve first tasks, eac
 - More characters in the font (`scripts/make-font.py`), for example Serbian Cyrillic.
 - A second test for an error path that is not covered yet.
 
+## Talk to us
+
+Questions before a first change are welcome in the [Telegram group](https://t.me/neoboing) or on [Reddit r/neoboing](https://www.reddit.com/r/neoboing/); bugs and proposals go in GitHub issues. Videos are on [Odysee](https://odysee.com/@RasVoja:f).
+
 ## Licence
 
 This repository and the public one are both under the GNU GPL version 3 or later (see `LICENSE`). By contributing you agree that your contribution is published under that licence.
