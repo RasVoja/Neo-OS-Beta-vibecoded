@@ -67,6 +67,26 @@ and from Neo BASIC. The steps that so far name only a command are listed
 in <a
 href="#graphical-output-for-every-option-check-of-18-december-2026">Graphical
 output for every option</a>; no step was renumbered or added.</p>
+<p><strong>Rule: complete help, documentation, user manuals and
+tutorials at the end of every version</strong> (the owner, 23 December
+2026: <em>"Do complete help, docs, user manuals and tutorials at the end
+of 1.0 for the software that goes into that version, the same for 1.1,
+1.2 and 1.3, and write it down as a rule"</em>). Versions 1.0, 1.1, 1.2
+and 1.3 each end with a <strong>closing help round</strong>: for every
+program and every feature that the version ships, these are finished:
+(1) help inside the program (F1, Help › This program), (2) documentation
+in <code>docs/</code>, (3) the user manual (<em>Guide</em> and
+<em>Reference</em>, HTML and PDF from one source) and (4) tutorials,
+interactive inside the program where the program supports it, otherwise
+step by step with pictures of the real program. All in Serbian (Latin
+and Cyrillic from one source) and English together; neither language
+lags. A version is not done until its closing round is done. The rule
+does not remove steps 733 to 737 and 754: they build help along the way,
+and the closing round checks and completes everything the version
+carries, including Linux box programs and new modes of existing
+programs. The estimate per version is in the table <a
+href="#help-and-manuals-at-the-end-of-a-version-rule-of-23-december-2026">Help
+and manuals at the end of a version</a>. No step number yet.</p>
 <p><strong>Rule: a Simple look in every Neo program, games too</strong>
 (the owner, 23 December 2026: <em>"Build the Simple, dark-theme look,
 the easy mode, as a principle for all Neo programs, even games."</em>).
@@ -6671,6 +6691,156 @@ pm</strong></td>
 </tbody>
 </table>
 <h3
+id="versions-11-and-12-what-neo-learns-from-geos-for-commodore-owners-steps-1066-to-1073-1078-1079">Versions
+1.1 and 1.2: what Neo learns from GEOS, for Commodore owners (steps 1066
+to 1073, 1078, 1079)</h3>
+<p>The owner asked what Neo can learn from GEOS and the GEOS office
+programs, and adopted every idea on 23 December 2026: <em>"We accept
+all, and write the Inspired by Commodore features and a plan for
+promotion among them."</em> Docs only, nothing is coded. Details,
+sources and the Serbian angle of each idea: <a
+href="GEOS-PROPOSAL.html">GEOS-PROPOSAL.md</a>. Ideas G9 to G12 are 1.3
+steps 1074 to 1077 in <a href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a>. The
+real GEOS is not free software and never ships: the user brings their
+own GEOS disks. Every step comes with an icon or a Neo menu place, a
+pull-down item, and the same from Neo DOS and Neo BASIC.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by (source, platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1066</td>
+<td><strong>Scrap albums</strong> in Clips (G1): named albums of
+pictures and text that survive a restart, leafed through page by page;
+Clips › Albums, Neo DOS <code>CLIPS ALBUM</code></td>
+<td>Photo Manager and Text Manager (Berkeley Softworks, Commodore 64,
+1986)</td>
+<td>0.5 pm</td>
+<td>planned for 1.1, after 218</td>
+</tr>
+<tr class="even">
+<td>1067</td>
+<td><strong>Desk accessories in every program</strong> (G2): the
+leftmost menu opens Calculator, Notes, Clock and alarm, Clips and Prefs
+as small windows over the program; Neo DOS
+<code>ACCESSORY &lt;name&gt;</code></td>
+<td>GEOS desk accessories (Berkeley Softworks, Commodore 64, 1986);
+Macintosh desk accessories (Apple, 1984)</td>
+<td>1 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>1068</td>
+<td><strong>Mail merge</strong> in Quill and Letter (G3): letters,
+labels and envelopes from an Abacus table, Collection or the address
+book; Quill › Tools › Mail merge, Letter › New › Series, Neo DOS
+<code>MERGE</code></td>
+<td>geoMerge, geoLabel and geoDex (Berkeley Softworks, Commodore 64,
+1987 to 1988, to be checked)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>1069</td>
+<td><strong>Bitmap font editor</strong> in the Theme SDK (G4): pixel
+fonts for the GEOS, ICE and Spectrum looks, saved into
+<code>FONTS:</code>, with the Serbian italic forms; Neo DOS
+<code>FONTEDIT</code></td>
+<td>geoFont (Berkeley Softworks, Commodore 64, 1987, to be checked)</td>
+<td>1 pm</td>
+<td>planned for 1.1, with the Theme SDK</td>
+</tr>
+<tr class="odd">
+<td>1070</td>
+<td><strong>User levels</strong> in every program (G5): Options › Level:
+Beginner, Intermediate, Advanced, tied to the kid, normal and pro
+profiles; Neo DOS <code>LEVEL</code></td>
+<td>User levels of GeoWorks Ensemble 2.0 (GeoWorks, PC, 1993, to be
+checked)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1, with the profiles</td>
+</tr>
+<tr class="even">
+<td>1071</td>
+<td><strong>Commodore 64 box</strong> in Arcade with a GEOS wizard (G6):
+VICE like the Spectrum box; the wizard puts the 1351 mouse on the real
+mouse, a 16 MB REU and your own GEOS disk images; Arcade › Commodore 64
+box, Neo DOS <code>C64BOX</code></td>
+<td>GEOS 64 (Berkeley Softworks, Commodore 64, 1986); C64 Ultimate
+(Commodore, 2025); TeensyROM 0.9.1 (2026); VICE (GPL-2.0, 1993
+onward)</td>
+<td>1.5 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="odd">
+<td>1072</td>
+<td><strong>Bridge to a real Commodore</strong> in Cabinet (G7): D64,
+D71 and D81 images as folders, GEOS files kept by <code>.cvt</code>
+conversion, send files to a C64 Ultimate, Ultimate 64 or MEGA65 on the
+local network; Cabinet › Send to › Commodore, Neo DOS
+<code>SEND C64:</code></td>
+<td>GeoUltra (Xander Mol, Ultimate 64, 2026); GDOS64 (Markus Kanet,
+Commodore 64, 2026); geos65 (Falk Rehwagen, MEGA65, beta)</td>
+<td>2 pm</td>
+<td>planned for 1.2, after 221 (disk as a file)</td>
+</tr>
+<tr class="even">
+<td>1073</td>
+<td><strong>Open GEOS documents</strong> (G8): Quill opens geoWrite,
+Album and NeoPhoto open geoPaint and scraps; <em>Convert to…</em> ODT,
+Markdown, PNG; Neo DOS <code>CONVERT &lt;file&gt; TO odt</code></td>
+<td>geoWrite and geoPaint (Berkeley Softworks, Commodore 64, 1986); GEOS
+2.0 rebuilt source (Maciej Witkowiak and Michael Steil, 2016)</td>
+<td>1.5 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="odd">
+<td>1078</td>
+<td><strong>Promotion for Commodore owners: materials</strong> (plan in
+<a href="GEOS-PROPOSAL.html">GEOS-PROPOSAL.md</a>, section 7): page
+<em>Neo for Commodore owners</em> in SR and EN, a 2-page PDF and a video
+of about one minute, every feature marked <em>in the ISO today</em> or
+<em>coming in 1.1 / 1.2</em>; rendered at a milestone</td>
+<td><em>What NBPOS owes the classics</em> promo (Neo, 2026); GEOS ads in
+Commodore magazines (Berkeley Softworks, 1986 to 1988, to be
+checked)</td>
+<td>0.5 pm</td>
+<td>planned with the 1.1 release</td>
+</tr>
+<tr class="even">
+<td>1079</td>
+<td><strong>Promotion for Commodore owners: release</strong> when 1071
+to 1073 ship: posts in Commodore and GEOS forums, MEGA65 and Ultimate
+communities, Serbian retro groups, only after the owner's go for each
+channel</td>
+<td>Neo promotion plan, phases (Neo, 10 December 2026)</td>
+<td>0.25 pm</td>
+<td>planned with the 1.2 release</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Steps 1066 to 1073, 1078, 1079</strong></td>
+<td></td>
+<td><strong>11.25 pm</strong>: 1.1 = 6 (1066 to 1070, 1078); 1.2 = 5.25
+(1071 to 1073, 1079)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Serbian angle: Serbian number format and both calendars' holidays in
+the desk accessories, Post of Serbia address order in mail merge,
+Serbian italic б г д п т in the font editor, Cyrillic as the default for
+the Beginner level at school, the C64 as one of the most common home
+computers of 1980s Yugoslavia, PETSCII-safe names for č ć š ž đ shown
+before sending.</p>
+<h3
 id="versions-10-and-11-fast-forgiving-and-quiet-usability-and-speed-steps-919-to-923">Versions
 1.0 and 1.1: fast, forgiving and quiet, usability and speed (steps 919
 to 923)</h3>
@@ -7472,6 +7642,133 @@ search field in the Room's toolbar</td>
 output added; the rest of the 1.0, 1.1 and 1.2 steps already name one.
 The estimates in this page stay as they are: the graphical part is
 counted inside each step's pm.</p>
+<h2 id="release-criteria-for-10-checklist">Release criteria for 1.0
+(checklist)</h2>
+<p>Added on 23 December 2026 from an engineering note on Rust
+microkernels (its section 8, <em>Definition of LTS readiness</em>),
+adapted to Neo. The owner's decision: <strong>feature work for 1.0 goes
+on and the kernel is not rewritten</strong>; this list is what must be
+shown, with evidence, before 1.0 is called released. It adds <strong>no
+step numbers and no person-months</strong>: each item is closed inside
+steps that already exist (Group 2 the ISO milestone, the installer,
+Renewal and Time Traveller) or at the very end of 1.0. If an item turns
+out to need its own work, it gets the next free step number then. The
+rules for every change are in <a
+href="../../AI_ENGINEERING_RULES.md">AI_ENGINEERING_RULES.md</a>.</p>
+<p><em>Inspired by:</em> the engineering note (December 2026); Debian's
+release criteria (Debian, 1990s); the seL4 proofs (NICTA, 2009). Serbian
+angle: the JUS habit of an inspection report before a product goes on
+sale.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Criterion</th>
+<th>Evidence that closes it</th>
+<th>State on 23 December 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td><strong>Reproducible build</strong> from a documented, pinned
+toolchain: the same commit gives the same ISO bytes</td>
+<td><code>rust-toolchain.toml</code> pinned to an exact version (today
+it says <code>stable</code>), <code>SOURCE_DATE_EPOCH</code> in the ISO
+scripts, two CI builds compared by SHA256</td>
+<td>not started</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td><strong>Boot tests on both architectures</strong>: x86_64 blocks a
+merge; AArch64 builds and boots in QEMU</td>
+<td>the <code>x86_64</code>, <code>pc-image</code>,
+<code>secure-boot</code> and <code>aarch64</code> CI jobs</td>
+<td>in place for x86_64; AArch64 boot does not block (AMD64 first)</td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td><strong>Boot on real hardware observed</strong>, not assumed</td>
+<td>the owner's REAL-PC-TEST report on the WRX80 for the release ISO; an
+ARM tester's report, or ARM is shipped marked <em>untested</em></td>
+<td>x86_64 tested every round; ARM untested</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td><strong>Regression tests</strong> for memory, the scheduler, IPC and
+system calls</td>
+<td>the kernel self-tests in the boot scripts (frame and thread counts
+come back), host tests, a regression test with every bug fix</td>
+<td>partly: self-tests and host tests exist; allocator stress tests to
+add</td>
+</tr>
+<tr class="odd">
+<td>R5</td>
+<td><strong>A documented, versioned system-call interface
+(ABI)</strong>: numbers and meanings fixed for 1.0, changes only by
+adding</td>
+<td>the call table in <code>fortress/src/syscall.rs</code> copied into a
+doc with a version number; a CI check that existing numbers do not
+change</td>
+<td>table exists in code; no version, no check</td>
+</tr>
+<tr class="even">
+<td>R6</td>
+<td><strong>Review of <code>unsafe</code> Rust and privilege
+boundaries</strong></td>
+<td>every <code>unsafe</code> in Fortress has a <code>// SAFETY:</code>
+comment (about 390 uses, about 10 commented today); a list of what each
+driver and service may touch (capabilities)</td>
+<td>started</td>
+</tr>
+<tr class="odd">
+<td>R7</td>
+<td><strong>File system integrity and recovery tests</strong></td>
+<td>tests that cut power in the middle of a write (QEMU) for the Neo
+disk, FAT and exFAT; First Aid recovery (504-507)</td>
+<td>partly</td>
+</tr>
+<tr class="even">
+<td>R8</td>
+<td><strong>Upgrade, rollback and support policy</strong></td>
+<td>update in place (INSTALL UPDATE) and one-click return in Renewal
+tested; a written page: how long 1.0 gets fixes and how</td>
+<td>update in place done; policy page missing</td>
+</tr>
+<tr class="odd">
+<td>R9</td>
+<td><strong>Security fix process</strong>: how a reported problem is
+triaged, fixed and sent to 1.0 users</td>
+<td><code>SECURITY.md</code> (SR + EN) with contact, response time and
+the backport rule</td>
+<td>missing</td>
+</tr>
+<tr class="even">
+<td>R10</td>
+<td><strong>Quality gate on every pull request</strong></td>
+<td><code>cargo fmt --check</code>, <code>cargo clippy</code> (kernel on
+both architectures, user programs, loader), host tests, both builds; CI
+green on the final commit</td>
+<td>in place (clippy added 23 December 2026)</td>
+</tr>
+<tr class="odd">
+<td>R11</td>
+<td><strong>Docs and help for 1.0 complete in SR and EN</strong></td>
+<td>steps 733 and 734, the rule <em>help at the end of every
+version</em></td>
+<td>planned</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Not taken from the note, and why:</strong> a new source tree
+for the kernel (<code>fortress/kernel/...</code>,
+<code>arch/...</code>): the code already separates the architectures
+under <code>fortress/src/arch/</code>, and moving files now would only
+break open pull requests; <em>kernel first, features later</em>: the
+owner keeps building 1.0 features; POSIX later and drivers outside the
+kernel: already the plan (Fortress, the Linux box, the decision in
+<code>docs/decisions/0001</code>); fuzzing of IPC and Miri: good ideas,
+taken up when R4 is worked on, not as separate steps now.</p>
 <h2 id="how-big-are-11-and-12-next-to-10">How big are 1.1 and 1.2 next
 to 1.0</h2>
 <p>The owner asked (12 December 2026): <em>"How monstrously big are the
@@ -7745,8 +8042,15 @@ with the open pull requests of the same week (#275 more Brain uses: +7,
 right at the 250 pm line of the 1.3 plan (PR #279). 1.0 and 1.1 do not
 change; the phone hotspot needs no step (625, 626). Next free step:
 976.</p>
-<p><strong>Added on 23 December 2026 (steps 1092 to 1101, NeoFilm Simple
-and NeoFilm Pro, <a
+<p><strong>Added on 23 December 2026 (steps 1066 to 1079, GEOS ideas and
+the Commodore owners' promotion, the owner's <em>"We accept all"</em>,
+<a href="GEOS-PROPOSAL.html">GEOS-PROPOSAL.md</a>):</strong> 1.0 does not
+change; 1.1 grows by <strong>6 pm</strong> (1066 to 1070, 1078), 1.2 by
+<strong>5.25 pm</strong> (1071 to 1073, 1079) and 1.3 by <strong>6.5
+pm</strong> (1074 to 1077). The table above does not include them yet.
+The numbers from 1080 on went to other pages the same day. <strong>Added
+on 23 December 2026 (steps 1092 to 1101, NeoFilm Simple and NeoFilm Pro,
+<a
 href="VIDEO-SIMPLE-PROPOSAL.html">VIDEO-SIMPLE-PROPOSAL.md</a>):</strong>
 1.0 grows by <strong>about 8.2 pm</strong> (1118 Simple look for every
 program: 2; 1092, 1093, the 1.0 part of 1094, 1096, 1097: 6.5, minus
@@ -7773,6 +8077,65 @@ counted under <em>Agreed items without a step</em> until PR #284 (step
 1026) is merged; without Quill it will be re-estimated below the 92 pm.
 The table above does not include these yet; the percentages barely
 move.</p>
+<h3
+id="help-and-manuals-at-the-end-of-a-version-rule-of-23-december-2026">Help
+and manuals at the end of a version (rule of 23 December 2026)</h3>
+<p>The closing help round for each version (rule at the top of this
+page). The numbers are <strong>estimates</strong>, added on top of the
+steps that already build help; no step number yet. 1 pm = 160 hours.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>What the closing round covers</th>
+<th>Already planned</th>
+<th>Added (about)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1.0</strong></td>
+<td>help, docs, full manual and tutorials for the desktop, Neo DOS, Neo
+BASIC and every 1.0 program (part of 735 and 737 comes earlier, for 1.0
+programs)</td>
+<td>733, 734: 4 pm; 754 monthly</td>
+<td><strong>10 pm</strong></td>
+</tr>
+<tr class="even">
+<td><strong>1.1</strong></td>
+<td>the same for 1.1 programs and features (profiles, Brain, Office,
+games, school, hardware 2000 to 2027), refreshed manuals for 1.0
+programs that changed</td>
+<td>735, 736: 7.5 pm</td>
+<td><strong>5 pm</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>1.2</strong></td>
+<td>the same for 1.2 (VR, Neo Assistant, handwriting and touch, Linux
+programs in the Neo look, AROS and developer tools, internet from the
+phone)</td>
+<td>737: 4 pm</td>
+<td><strong>5 pm</strong></td>
+</tr>
+<tr class="even">
+<td><strong>1.3</strong></td>
+<td>the same for 1.3 (Neo games, game tools and engines, the menus
+planned for 1.3), manuals for players and for game authors</td>
+<td>nothing</td>
+<td><strong>3 pm</strong></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Total added</strong></td>
+<td></td>
+<td><strong>23 pm</strong></td>
+</tr>
+</tbody>
+</table>
+<p>New totals (estimate): 1.0 grows by <strong>10 pm</strong> on top of
+the total that holds on this page (with all the additions above), 1.1 by
+<strong>5</strong>, 1.2 by <strong>5</strong>, 1.3 by <strong>3</strong>
+(to about 93.5 pm). The percentages against 1.0 barely move.</p>
 <h2 id="inspirations--steps">Inspirations → steps</h2>
 <p>Every inspiration that is in the plan, with the steps that use it.
 Years and authors marked "to be checked" on the topic pages stay so
@@ -7789,6 +8152,16 @@ here.</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td>GEOS 64 and its office programs (desk accessories, Photo and Text
+Manager, geoMerge, geoFont, geoWrite, geoPaint, geoPublish, geoFile,
+input drivers), GeoWorks Ensemble user levels, FreeGEOS, GDOS64,
+GeoUltra, geos65, C64 Ultimate</td>
+<td>Commodore 64 and 128, PC, MEGA65, Ultimate 64</td>
+<td>1986 to 2026</td>
+<td>1066 to 1079</td>
+<td>6 (1.1, 1.2, 1.3)</td>
+</tr>
+<tr class="even">
 <td>Visual Basic, CanDo, AMOS, Easy AMOS, HyperCard, HyperTalk, Decker,
 AOZ Studio, Tao VP</td>
 <td>Windows, Amiga, Mac, web</td>
@@ -7796,7 +8169,7 @@ AOZ Studio, Tao VP</td>
 <td>976 to 990</td>
 <td>6 (1.0, 1.1, 1.2)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Resume, Ableton Live, Khan Academy, Accessibility Wizard, OmegaT,
 Microsoft Money, IPS QR, Cozi, Reliability Monitor, Little Snitch,
 Scratch, Anki, Lifestreams, Spotlight, Memex, Assistive Access, Resident
@@ -7806,7 +8179,7 @@ Evil 4, whisper.cpp, Apple Photos, Legacy Contact</td>
 <td>901 to 918</td>
 <td>6 (1.1, 1.2)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Multiple Users, Screen Time, Time Machine, GDPR data portability,
 Workbench ToolTypes, Siri Suggestions per app</td>
 <td>Mac OS 9, iOS, Mac OS X, EU, Amiga</td>
@@ -7814,7 +8187,7 @@ Workbench ToolTypes, Siri Suggestions per app</td>
 <td>895 to 897</td>
 <td>6 (1.1)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Ardour, Surge, ZynAddSubFX, Guitarix, Ableton Link, Demucs,
 MuseScore, Mixxx</td>
 <td>Linux, many</td>
@@ -7822,49 +8195,49 @@ MuseScore, Mixxx</td>
 <td>889 to 893</td>
 <td>6 (1.1, 1.2)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>FL Studio, LMMS, OctaMED, Carla, qpwgraph, DAWproject</td>
 <td>Windows, Linux, Amiga</td>
 <td>1990s to 2023</td>
 <td>885 to 888</td>
 <td>5, 6 (1.1)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Steam library</td>
 <td>Valve</td>
 <td>2003</td>
 <td>879</td>
 <td>5</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Amiga Installer, Windows 95 wizards</td>
 <td>Amiga, Windows</td>
 <td>1992, 1995</td>
 <td>852 to 855</td>
 <td>5</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Setup Assistant, Automator, Time Machine</td>
 <td>Mac OS X</td>
 <td>2001, 2005, 2007</td>
 <td>856 to 858</td>
 <td>6 (1.1)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>dos.library, expansion.library, Avail, IOKit, udev</td>
 <td>Amiga, Mac OS X, Linux</td>
 <td>1985, 2001, 2003</td>
 <td>859 to 861</td>
 <td>5</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>locale.library, MUI Prefs, ARexx, App Intents, VBA</td>
 <td>Amiga, iOS, Windows</td>
 <td>1987 to 2022</td>
 <td>862 to 865</td>
 <td>6 (1.1; 865 in 1.0)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>wizard.library, StormWizard</td>
 <td>Amiga (HAAGE &amp; PARTNER)</td>
 <td>1996 to 1998</td>

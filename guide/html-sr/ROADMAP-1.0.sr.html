@@ -65,6 +65,25 @@ tako da se ista stvar radi sa Stola, iz Neo DOS-a i iz Neo BASIC-a.
 Koraci koji zasad navode samo komandu nabrojani su u odeljku <a
 href="#grafički-izlaz-za-svaku-opciju-provera-od-18-decembra-2026">Grafički
 izlaz za svaku opciju</a>; nijedan korak nije prenumerisan ni dodat.</p>
+<p><strong>Pravilo: kompletna pomoć, dokumentacija, uputstva i
+tutorijali na kraju svake verzije</strong> (vlasnik, 23. decembar 2026:
+<em>„Uradi kompletan help, docs, user manuals i tutoriale na kraju 1.0
+za softver koji ulazi u tu verziju, isto i za 1.1, 1.2 i 1.3 i upiši kao
+pravilo”</em>). Verzije 1.0, 1.1, 1.2 i 1.3 završavaju se
+<strong>zaključnom rundom pomoći</strong>: za svaki program i svaku
+funkciju koju ta verzija isporučuje gotovi su (1) pomoć u programu (F1,
+Pomoć › Ovaj program), (2) dokumentacija u <code>docs/</code>, (3)
+korisničko uputstvo (<em>Uputstvo</em> i <em>Priručnik</em>, HTML i PDF
+iz jednog izvora) i (4) tutorijali, interaktivni u programu gde program
+to podržava, inače korak po korak sa slikama pravog programa. Sve na
+srpskom (latinica i ćirilica iz istog izvora) i engleskom zajedno,
+nijedan jezik ne kasni. Verzija nije gotova dok zaključna runda nije
+gotova. Pravilo ne briše korake 733 do 737 i 754: oni grade pomoć usput,
+a zaključna runda proverava i dopunjuje sve što verzija nosi,
+uključujući programe iz Linux kutije i nove režime postojećih programa.
+Procena po verziji je u tabeli <a
+href="#pomoć-i-uputstva-na-kraju-verzije-pravilo-od-23-decembra-2026">Pomoć
+i uputstva na kraju verzije</a>. Još bez broja koraka.</p>
 <p><strong>Pravilo: Jednostavan izgled u svakom Neo programu, i u
 igrama</strong> (vlasnik, 23. decembar 2026: <em>„Ugradi Jednostavno
 (simple, tamna tema), tj. jednostavno-lako mod prikaza, kao princip za
@@ -6661,6 +6680,157 @@ KDE Plasma jednostavna podešavanja (2020-te)</td>
 </tbody>
 </table>
 <h3
+id="verzije-11-i-12-šta-neo-uči-od-geos-a-za-vlasnike-commodore-a-koraci-1066-do-1073-1078-1079">Verzije
+1.1 i 1.2: šta Neo uči od GEOS-a, za vlasnike Commodore-a (koraci 1066
+do 1073, 1078, 1079)</h3>
+<p>Vlasnik je pitao šta Neo može da nauči od GEOS-a i GEOS
+kancelarijskih programa i usvojio je sve ideje 23. decembra 2026:
+<em>„Prihvatamo sve, i upisati inspired by commodore features i plan za
+promo kod njih.”</em> Samo dokumentacija, ništa nije kodirano. Detalji,
+izvori i srpski ugao svake ideje: <a
+href="GEOS-PROPOSAL.sr.html">GEOS-PROPOSAL.sr.md</a>. Ideje G9 do G12 su
+koraci 1074 do 1077 za 1.3 u <a
+href="../../docs/ROADMAP-1.3.sr.md">ROADMAP-1.3.sr.md</a>. Pravi GEOS nije slobodan
+softver i nikad se ne isporučuje: korisnik donosi svoje GEOS diskove.
+Svaki korak dolazi sa ikonom ili mestom u Neo meniju, stavkom u
+padajućem meniju, i isto iz Neo DOS-a i Neo BASIC-a.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Inspirisano (izvor, platforma, godina)</th>
+<th>Oko</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1066</td>
+<td><strong>Albumi isečaka</strong> u Isečcima (G1): imenovani albumi
+slika i teksta koji preživljavaju restart, listaju se stranu po stranu;
+Isečci › Albumi, Neo DOS <code>CLIPS ALBUM</code></td>
+<td>Photo Manager i Text Manager (Berkeley Softworks, Commodore 64,
+1986)</td>
+<td>0,5 č-m</td>
+<td>planirano za 1.1, posle 218</td>
+</tr>
+<tr class="even">
+<td>1067</td>
+<td><strong>Dodaci stola u svakom programu</strong> (G2): krajnji levi
+meni otvara Kalkulator, Beleške, Sat i alarm, Isečke i Prefs kao male
+prozore preko programa; Neo DOS <code>ACCESSORY &lt;ime&gt;</code></td>
+<td>GEOS dodaci stola (Berkeley Softworks, Commodore 64, 1986);
+Macintosh desk accessories (Apple, 1984)</td>
+<td>1 č-m</td>
+<td>planirano za 1.1</td>
+</tr>
+<tr class="odd">
+<td>1068</td>
+<td><strong>Spajanje pošte</strong> u Peru i Pismu (G3): pisma,
+nalepnice i koverte iz Abakus tabele, Kolekcije ili adresara; Pero ›
+Alati › Spajanje pošte, Pismo › Novo › Serija, Neo DOS
+<code>MERGE</code></td>
+<td>geoMerge, geoLabel i geoDex (Berkeley Softworks, Commodore 64, 1987.
+do 1988, za proveru)</td>
+<td>1,5 č-m</td>
+<td>planirano za 1.1</td>
+</tr>
+<tr class="even">
+<td>1069</td>
+<td><strong>Editor bitmap fontova</strong> u Theme SDK-u (G4): piksel
+fontovi za GEOS, ICE i Spectrum izgled, snimaju se u
+<code>FONTS:</code>, sa srpskim kurzivnim oblicima; Neo DOS
+<code>FONTEDIT</code></td>
+<td>geoFont (Berkeley Softworks, Commodore 64, 1987, za proveru)</td>
+<td>1 č-m</td>
+<td>planirano za 1.1, uz Theme SDK</td>
+</tr>
+<tr class="odd">
+<td>1070</td>
+<td><strong>Nivoi korisnika</strong> u svakom programu (G5): Opcije ›
+Nivo: Početni, Srednji, Napredni, vezano za profile dete, obično i pro;
+Neo DOS <code>LEVEL</code></td>
+<td>Nivoi korisnika u GeoWorks Ensemble 2.0 (GeoWorks, PC, 1993, za
+proveru)</td>
+<td>1,5 č-m</td>
+<td>planirano za 1.1, uz profile</td>
+</tr>
+<tr class="even">
+<td>1071</td>
+<td><strong>Commodore 64 kutija</strong> u Arkadi sa GEOS čarobnjakom
+(G6): VICE kao Spectrum kutija; čarobnjak stavlja miš 1351 na pravi miš,
+REU od 16 MB i tvoje GEOS disk slike; Arkada › Commodore 64 kutija, Neo
+DOS <code>C64BOX</code></td>
+<td>GEOS 64 (Berkeley Softworks, Commodore 64, 1986); C64 Ultimate
+(Commodore, 2025); TeensyROM 0.9.1 (2026); VICE (GPL-2.0, od 1993)</td>
+<td>1,5 č-m</td>
+<td>planirano za 1.2</td>
+</tr>
+<tr class="odd">
+<td>1072</td>
+<td><strong>Most do pravog Commodore-a</strong> u Ormaru (G7): D64, D71
+i D81 slike kao fascikle, GEOS fajlovi čuvani kroz <code>.cvt</code>
+pretvaranje, slanje fajlova na C64 Ultimate, Ultimate 64 ili MEGA65 u
+lokalnoj mreži; Ormar › Pošalji na › Commodore, Neo DOS
+<code>SEND C64:</code></td>
+<td>GeoUltra (Xander Mol, Ultimate 64, 2026); GDOS64 (Markus Kanet,
+Commodore 64, 2026); geos65 (Falk Rehwagen, MEGA65, beta)</td>
+<td>2 č-m</td>
+<td>planirano za 1.2, posle 221 (disk kao fajl)</td>
+</tr>
+<tr class="even">
+<td>1073</td>
+<td><strong>Otvaranje GEOS dokumenata</strong> (G8): Pero otvara
+geoWrite, Album i NeoPhoto otvaraju geoPaint i isečke; <em>Pretvori
+u…</em> ODT, Markdown, PNG; Neo DOS
+<code>CONVERT &lt;fajl&gt; TO odt</code></td>
+<td>geoWrite i geoPaint (Berkeley Softworks, Commodore 64, 1986);
+rekonstruisan kod GEOS 2.0 (Maciej Witkowiak i Michael Steil, 2016)</td>
+<td>1,5 č-m</td>
+<td>planirano za 1.2</td>
+</tr>
+<tr class="odd">
+<td>1078</td>
+<td><strong>Promocija za vlasnike Commodore-a: materijal</strong> (plan
+u <a href="GEOS-PROPOSAL.sr.html">GEOS-PROPOSAL.sr.md</a>, odeljak 7):
+strana <em>Neo za vlasnike Commodore-a</em> na SR i EN, PDF od 2 strane
+i video od oko jednog minuta, svaka funkcija označena <em>u ISO-u
+danas</em> ili <em>stiže u 1.1 / 1.2</em>; renderuje se na
+prekretnici</td>
+<td>Promo <em>Šta NBPOS duguje klasicima</em> (Neo, 2026); GEOS reklame
+u Commodore časopisima (Berkeley Softworks, 1986. do 1988, za
+proveru)</td>
+<td>0,5 č-m</td>
+<td>planirano uz izdanje 1.1</td>
+</tr>
+<tr class="even">
+<td>1079</td>
+<td><strong>Promocija za vlasnike Commodore-a: objava</strong> kad 1071
+do 1073 izađu: objave na Commodore i GEOS forumima, u MEGA65 i Ultimate
+zajednicama, srpskim retro grupama, tek posle vlasnikovog odobrenja za
+svaki kanal</td>
+<td>Neo plan promocije, faze (Neo, 10. decembar 2026)</td>
+<td>0,25 č-m</td>
+<td>planirano uz izdanje 1.2</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Koraci 1066 do 1073, 1078, 1079</strong></td>
+<td></td>
+<td><strong>11,25 č-m</strong>: 1.1 = 6 (1066 do 1070, 1078); 1.2 = 5,25
+(1071 do 1073, 1079)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Srpski ugao: srpski format brojeva i praznici oba kalendara u
+dodacima stola, redosled adrese Pošte Srbije u spajanju pošte, srpski
+kurziv б г д п т u editoru fontova, ćirilica kao podrazumevana za
+Početni nivo u školi, C64 kao jedan od najraširenijih kućnih računara u
+Jugoslaviji 1980-ih, imena bezbedna za PETSCII za č ć š ž đ prikazana
+pre slanja.</p>
+<h3
 id="verzije-10-i-11-brz-pomirljiv-i-tih-upotrebljivost-i-brzina-koraci-919-do-923">Verzije
 1.0 i 1.1: brz, pomirljiv i tih, upotrebljivost i brzina (koraci 919 do
 923)</h3>
@@ -7465,6 +7635,132 @@ za pretragu na traci alata Sobe</td>
 grafički izlaz; ostali koraci iz 1.0, 1.1 i 1.2 ga već navode. Procene
 na ovoj strani ostaju iste: grafički deo se računa unutar č-m svakog
 koraka.</p>
+<h2 id="kriterijumi-za-izdanje-10-lista-za-proveru">Kriterijumi za
+izdanje 1.0 (lista za proveru)</h2>
+<p>Dodato 23. decembra 2026. iz inženjerske beleške o Rust mikrojezgrima
+(njen odeljak 8, <em>Definition of LTS readiness</em>), prilagođeno Neu.
+Odluka vlasnika: <strong>rad na funkcijama za 1.0 se nastavlja, jezgro
+se ne piše iznova</strong>; ova lista je ono što mora da se pokaže, sa
+dokazom, pre nego što se 1.0 proglasi izdatim. <strong>Ne dodaje brojeve
+koraka ni č-m</strong>: svaka stavka se zatvara u koracima koji već
+postoje (grupa 2 ISO milestone, instaler, Renewal i Vremeplov) ili na
+samom kraju 1.0. Ako se pokaže da stavka traži poseban rad, tada dobija
+sledeći slobodan broj koraka. Pravila za svaku izmenu su u <a
+href="../../AI_ENGINEERING_RULES.sr.md">AI_ENGINEERING_RULES.sr.md</a>.</p>
+<p><em>Inspirisano:</em> inženjerskom beleškom (decembar 2026); Debian
+kriterijumima za izdanje (Debian, devedesete); seL4 dokazima (NICTA,
+2009). Srpski aspekt: JUS navika izveštaja o ispitivanju pre nego što
+proizvod ide u prodaju.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Kriterijum</th>
+<th>Dokaz koji ga zatvara</th>
+<th>Stanje 23. decembra 2026.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td><strong>Ponovljiv build</strong> sa dokumentovanim, zakucanim
+alatima: isti commit daje iste bajtove ISO-a</td>
+<td><code>rust-toolchain.toml</code> zakucan na tačnu verziju (danas
+piše <code>stable</code>), <code>SOURCE_DATE_EPOCH</code> u ISO
+skriptama, dva CI builda upoređena po SHA256</td>
+<td>nije počelo</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td><strong>Testovi podizanja na obe arhitekture</strong>: x86_64
+blokira spajanje; AArch64 se gradi i podiže u QEMU-u</td>
+<td>CI poslovi <code>x86_64</code>, <code>pc-image</code>,
+<code>secure-boot</code> i <code>aarch64</code></td>
+<td>postoji za x86_64; AArch64 podizanje ne blokira (prvo AMD64)</td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td><strong>Viđeno podizanje na pravom hardveru</strong>, ne
+pretpostavljeno</td>
+<td>vlasnikov REAL-PC-TEST izveštaj na WRX80 za ISO izdanja; izveštaj
+ARM testera, ili ARM ide označen kao <em>netestiran</em></td>
+<td>x86_64 testiran svake runde; ARM netestiran</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td><strong>Regresioni testovi</strong> za memoriju, raspoređivač, IPC i
+sistemske pozive</td>
+<td>samotestovi jezgra u boot skriptama (broj okvira i niti se vraća),
+testovi na build mašini, regresioni test uz svaku popravku</td>
+<td>delimično: samotestovi i host testovi postoje; stres testovi
+alokatora treba da se dodaju</td>
+</tr>
+<tr class="odd">
+<td>R5</td>
+<td><strong>Dokumentovan sistemski interfejs (ABI) sa verzijom</strong>:
+brojevi i značenja zaključani za 1.0, promene samo dodavanjem</td>
+<td>tabela poziva iz <code>fortress/src/syscall.rs</code> prepisana u
+dokument sa brojem verzije; CI provera da se postojeći brojevi ne
+menjaju</td>
+<td>tabela postoji u kodu; nema verzije ni provere</td>
+</tr>
+<tr class="even">
+<td>R6</td>
+<td><strong>Pregled <code>unsafe</code> Rust-a i granica
+privilegija</strong></td>
+<td>svaki <code>unsafe</code> u Tvrđavi ima komentar
+<code>// SAFETY:</code> (oko 390 upotreba, danas oko 10 sa komentarom);
+spisak šta svaki drajver i servis sme da dira (prava)</td>
+<td>počelo</td>
+</tr>
+<tr class="odd">
+<td>R7</td>
+<td><strong>Testovi integriteta i oporavka fajl sistema</strong></td>
+<td>testovi koji prekidaju struju usred pisanja (QEMU) za Neo disk, FAT
+i exFAT; Prva pomoć (504-507)</td>
+<td>delimično</td>
+</tr>
+<tr class="even">
+<td>R8</td>
+<td><strong>Pravila za nadogradnju, vraćanje i podršku</strong></td>
+<td>testirani nadogradnja u mestu (INSTALL UPDATE) i povratak jednim
+klikom u Renewal-u; pisana strana: koliko dugo i kako 1.0 dobija
+popravke</td>
+<td>nadogradnja u mestu urađena; strana sa pravilima nedostaje</td>
+</tr>
+<tr class="odd">
+<td>R9</td>
+<td><strong>Postupak za bezbednosne popravke</strong>: kako se
+prijavljen problem razvrstava, popravlja i šalje korisnicima 1.0</td>
+<td><code>SECURITY.md</code> (SR + EN) sa kontaktom, rokom odgovora i
+pravilom za prenos popravki</td>
+<td>nedostaje</td>
+</tr>
+<tr class="even">
+<td>R10</td>
+<td><strong>Provera kvaliteta na svakom pull request-u</strong></td>
+<td><code>cargo fmt --check</code>, <code>cargo clippy</code> (jezgro na
+obe arhitekture, korisnički programi, loader), host testovi, oba builda;
+CI zelen na poslednjem commitu</td>
+<td>postoji (clippy dodat 23. decembra 2026)</td>
+</tr>
+<tr class="odd">
+<td>R11</td>
+<td><strong>Dokumenti i pomoć za 1.0 kompletni na SR i EN</strong></td>
+<td>koraci 733 i 734, pravilo <em>pomoć na kraju svake verzije</em></td>
+<td>planirano</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Šta nije uzeto iz beleške i zašto:</strong> novo stablo
+izvornog koda jezgra (<code>fortress/kernel/...</code>,
+<code>arch/...</code>): kod već razdvaja arhitekture u
+<code>fortress/src/arch/</code>, a premeštanje fajlova sada bi samo
+pokvarilo otvorene pull request-ove; <em>prvo jezgro, funkcije
+kasnije</em>: vlasnik nastavlja da gradi funkcije za 1.0; POSIX kasnije
+i drajveri van jezgra: to je već plan (Tvrđava, Linux kutija, odluka u
+<code>docs/decisions/0001</code>); fuzzing IPC-a i Miri: dobre ideje,
+uzimaju se kad se radi R4, ne kao posebni koraci sada.</p>
 <h2 id="koliko-su-veliki-11-i-12-u-odnosu-na-10">Koliko su veliki 1.1 i
 1.2 u odnosu na 1.0</h2>
 <p>Vlasnik je pitao (12. decembar 2026): <em>„Koliko su monstruozno
@@ -7735,8 +8031,15 @@ otvorenim pull request-ovima iste nedelje (#275 još primena Mozga: +7,
 tačno na granici od 250 č-m iz plana za 1.3 (PR #279). 1.0 i 1.1 se ne
 menjaju; hotspot telefona ne traži korak (625, 626). Sledeći slobodan
 korak: 976.</p>
-<p><strong>Dodato 23. decembra 2026. (koraci 1092 do 1101, NeoFilm
-Jednostavno i NeoFilm Pro, <a
+<p><strong>Dodato 23. decembra 2026 (koraci 1066 do 1079, GEOS ideje i
+promocija za vlasnike Commodore-a, vlasnik: <em>„Prihvatamo sve”</em>,
+<a href="GEOS-PROPOSAL.sr.html">GEOS-PROPOSAL.sr.md</a>):</strong> 1.0 se
+ne menja; 1.1 raste za <strong>6 č-m</strong> (1066 do 1070, 1078), 1.2
+za <strong>5,25 č-m</strong> (1071 do 1073, 1079), a 1.3 za <strong>6,5
+č-m</strong> (1074 do 1077). Tabela gore ih još ne uključuje. Brojevi od
+1080 naviše otišli su drugim stranama istog dana. <strong>Dodato 23.
+decembra 2026. (koraci 1092 do 1101, NeoFilm Jednostavno i NeoFilm Pro,
+<a
 href="VIDEO-SIMPLE-PROPOSAL.sr.html">VIDEO-SIMPLE-PROPOSAL.sr.md</a>):</strong>
 1.0 raste za <strong>oko 8,2 č-m</strong> (1118 Jednostavan izgled za
 svaki program: 2; 1092, 1093, deo koraka 1094 za 1.0, 1096, 1097: 6,5,
@@ -7762,6 +8065,64 @@ raste za <strong>0,25 č-m</strong> (1091). Neo GUI za LibreOffice
 <em>Dogovoreno bez koraka</em> dok se ne spoji PR #284 (korak 1026); bez
 Pera dobiće procenu manju od 92 č-m. Tabela iznad ih još ne uključuje;
 procenti se jedva pomeraju.</p>
+<h3
+id="pomoć-i-uputstva-na-kraju-verzije-pravilo-od-23-decembra-2026">Pomoć
+i uputstva na kraju verzije (pravilo od 23. decembra 2026)</h3>
+<p>Zaključna runda pomoći za svaku verziju (pravilo na vrhu strane).
+Brojevi su <strong>procena</strong>, dodatak na korake koji već grade
+pomoć; još bez broja koraka. 1 č-m = 160 sati.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Verzija</th>
+<th>Šta zaključna runda pokriva</th>
+<th>Već u planu</th>
+<th>Dodatak (oko)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1.0</strong></td>
+<td>pomoć, docs, puno uputstvo i tutorijali za radnu površinu, Neo DOS,
+Neo BASIC i sve programe 1.0 (deo 735 i 737 dolazi ranije, za programe
+1.0)</td>
+<td>733, 734: 4 č-m; 754 mesečno</td>
+<td><strong>10 č-m</strong></td>
+</tr>
+<tr class="even">
+<td><strong>1.1</strong></td>
+<td>isto za programe i funkcije 1.1 (profili, Mozak, Office, igre,
+škola, hardver 2000 do 2027), osvežena uputstva programa 1.0 koji su se
+promenili</td>
+<td>735, 736: 7,5 č-m</td>
+<td><strong>5 č-m</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>1.2</strong></td>
+<td>isto za 1.2 (VR, Neo asistent, rukopis i dodir, Linux programi u Neo
+izgledu, AROS i alati za developere, internet sa telefona)</td>
+<td>737: 4 č-m</td>
+<td><strong>5 č-m</strong></td>
+</tr>
+<tr class="even">
+<td><strong>1.3</strong></td>
+<td>isto za 1.3 (Neo igre, alati i motori za igre, meniji iz plana 1.3),
+uputstva za igrače i za autore igara</td>
+<td>ništa</td>
+<td><strong>3 č-m</strong></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Ukupno dodatak</strong></td>
+<td></td>
+<td><strong>23 č-m</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Novi zbirovi (procena): 1.0 raste za <strong>10 č-m</strong> povrh
+zbira koji važi na ovoj strani (sa svim dodacima iznad), 1.1 za
+<strong>5</strong>, 1.2 za <strong>5</strong>, 1.3 za <strong>3</strong>
+(na oko 93,5 č-m). Procenti prema 1.0 se jedva pomeraju.</p>
 <h2 id="inspiracije--koraci">Inspiracije → koraci</h2>
 <p>Svaka inspiracija koja je u planu, sa koracima koji je koriste.
 Godine i autori označeni sa „treba proveriti” na tematskim stranama
@@ -7778,6 +8139,16 @@ ostaju takvi i ovde.</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td>GEOS 64 i njegovi kancelarijski programi (dodaci stola, Photo i Text
+Manager, geoMerge, geoFont, geoWrite, geoPaint, geoPublish, geoFile,
+ulazni drajveri), nivoi korisnika u GeoWorks Ensemble, FreeGEOS, GDOS64,
+GeoUltra, geos65, C64 Ultimate</td>
+<td>Commodore 64 i 128, PC, MEGA65, Ultimate 64</td>
+<td>1986. do 2026.</td>
+<td>1066 do 1079</td>
+<td>6 (1.1, 1.2, 1.3)</td>
+</tr>
+<tr class="even">
 <td>Visual Basic, CanDo, AMOS, Easy AMOS, HyperCard, HyperTalk, Decker,
 AOZ Studio, Tao VP</td>
 <td>Windows, Amiga, Mac, veb</td>
@@ -7785,7 +8156,7 @@ AOZ Studio, Tao VP</td>
 <td>976 do 990</td>
 <td>6 (1.0, 1.1, 1.2)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Resume, Ableton Live, Khan Academy, Accessibility Wizard, OmegaT,
 Microsoft Money, IPS QR, Cozi, Reliability Monitor, Little Snitch,
 Scratch, Anki, Lifestreams, Spotlight, Memex, Assistive Access, Resident
@@ -7795,7 +8166,7 @@ Evil 4, whisper.cpp, Apple Photos, Legacy Contact</td>
 <td>901 do 918</td>
 <td>6 (1.1, 1.2)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Multiple Users, Screen Time, Time Machine, GDPR prenosivost
 podataka, Workbench ToolTypes, Siri predlozi po aplikaciji</td>
 <td>Mac OS 9, iOS, Mac OS X, EU, Amiga</td>
@@ -7803,7 +8174,7 @@ podataka, Workbench ToolTypes, Siri predlozi po aplikaciji</td>
 <td>895 do 897</td>
 <td>6 (1.1)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Ardour, Surge, ZynAddSubFX, Guitarix, Ableton Link, Demucs,
 MuseScore, Mixxx</td>
 <td>Linux, više platformi</td>
@@ -7811,49 +8182,49 @@ MuseScore, Mixxx</td>
 <td>889 do 893</td>
 <td>6 (1.1, 1.2)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>FL Studio, LMMS, OctaMED, Carla, qpwgraph, DAWproject</td>
 <td>Windows, Linux, Amiga</td>
 <td>1990-e do 2023</td>
 <td>885 do 888</td>
 <td>5, 6 (1.1)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Steam biblioteka</td>
 <td>Valve</td>
 <td>2003</td>
 <td>879</td>
 <td>5</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Amiga Installer, Windows 95 čarobnjaci</td>
 <td>Amiga, Windows</td>
 <td>1992, 1995</td>
 <td>852 do 855</td>
 <td>5</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Setup Assistant, Automator, Time Machine</td>
 <td>Mac OS X</td>
 <td>2001, 2005, 2007</td>
 <td>856 do 858</td>
 <td>6 (1.1)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>dos.library, expansion.library, Avail, IOKit, udev</td>
 <td>Amiga, Mac OS X, Linux</td>
 <td>1985, 2001, 2003</td>
 <td>859 do 861</td>
 <td>5</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>locale.library, MUI Prefs, ARexx, App Intents, VBA</td>
 <td>Amiga, iOS, Windows</td>
 <td>1987 do 2022</td>
 <td>862 do 865</td>
 <td>6 (1.1; 865 u 1.0)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>wizard.library, StormWizard</td>
 <td>Amiga (HAAGE &amp; PARTNER)</td>
 <td>1996 do 1998</td>

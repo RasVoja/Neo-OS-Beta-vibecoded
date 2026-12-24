@@ -37,6 +37,17 @@ Predlog: **A kao glavni logo, B samo za sitne veličine, C za boot.**
 
 Sve je u [assets/logo/](../assets/logo/): znakovi A, B i C (SVG), znak sa imenom latinicom i ćirilicom, avatari 800 px, baneri 1500 x 500 (SR i EN), boot slike 1920 x 1080, `pregled.png` i `tools/` (skripte; tekst je pretvoren u krive, font Inter Display, OFL).
 
+## Slike za kanale
+
+JPEG slike za kanale projekta (23. decembar 2026), u [assets/logo/social/](../assets/logo/social/), na jednoj ravnoj boji pozadine (#060b17):
+
+| Fajl | Veličina | Gde |
+|---|---|---|
+| `NBPOS-logo-1024x1024.jpg` | 1024 x 1024 | avatar za Reddit i Telegram (znak A; staje u okrugli isečak) |
+| `NBPOS-banner-2048x1152.jpg` | 2048 x 1152 | baner Odysee kanala (znak A sa imenom latinicom) |
+
+Obe su napravljene od SVG fajlova iz ove fascikle; nema tuđih slika. Linkovi kanala su u README-u, odeljak *Zajednica*.
+
 ## Tihi ekran pokretanja (varijanta C u kernelu)
 
 Od ove izmene pokretanje na PC-ju pokazuje samo logo (varijanta C, 64 x 64, nacrtan 3 ili 4 puta veći), ime, red izgleda i traku napretka. Traka se pomera sa svakim redom dnevnika pokretanja; svaki osmi deo je u crvenoj boji Dijanine marame.

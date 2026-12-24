@@ -2296,6 +2296,112 @@ RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and
 the NVMe queues (photo); 8) copy a file from the Windows partition; 9)
 NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the
 Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.</p>
+<h2 id="4ca-fixes-from-the-s-172-test-23-december-2026">4ca. Fixes from
+the S-172 test (23 December 2026)</h2>
+<p><strong>First check which Neo is on the disk.</strong> In the test
+photos About says <em>test build 2026-12-17, d182127</em>: that is a
+build from before S-172, so the USB sound (step 689) and Dijana's
+welcome (step 899) have not reached your disk yet, and list 4bz has not
+been tried. Update Neo with the new files (<code>INSTALL UPDATE</code>,
+or Neo menu › <em>Update Neo from a flash stick</em>), then this list.
+<strong>Write your BitLocker recovery key down before the test.</strong>
+Takes about 10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Neo menu › <em>About</em></td>
+<td><em>test build</em> with this ISO's date and code, not
+<em>2026-12-17, d182127</em>; photo</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Left Alt + Shift, then let go of both</td>
+<td>the layout on the Bar changes when you let go (no longer as soon as
+you press)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Shift + left Alt + right Alt, hold 2 seconds, let go</td>
+<td>a warm restart; the keyboard layout stays the same (before,
+Shift+Alt+Alt changed the layout)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Ctrl+Alt+Del (the Del above the arrows), hold 2 seconds, let go</td>
+<td>Neo saves the state and restarts; a short press does nothing on
+purpose (step 697); if not: <code>BOOTLOG keys</code>, photo</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Look at the Meter, row DISK</td>
+<td>used / total for the Neo partition: the total is the partition's
+size (about 230 GB on your disk), no longer 458.8/685.1</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Click X on Neo DOS</td>
+<td>Neo DOS goes to the Bar and Dijana says why it stays on (it is the
+system's shell); a click on its button on the Bar brings it back</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>The <em>Ја волим Србију</em> look, then Neo Silver; and language
+ENG</td>
+<td>Dijana's sentence <em>…на ћирилици, бре.</em> is whole inside the
+bubble; the bubble is as wide as its text, longer sentences take two
+lines</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Two quick clicks on <strong>Neo DOS's button on the Bar at the
+bottom</strong> (not inside the window)</td>
+<td>the window comes to the front and fills the desk; two clicks again
+put it back</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>At the top <em>View › Language</em></td>
+<td>the language changes (the item is in the <em>View</em> menu, once
+called Look)</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Drag Neo DOS by its title bar to the left edge of the screen and let
+go</td>
+<td>the window takes the left half; if it covers the whole screen again
+and goes past it, Win+Shift+P (picture to the stick) and
+<code>BOOTLOG</code></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Look at the menu bar's right end</td>
+<td>the language button (<strong>S·E</strong>, ENG, SRP, СРП) is there
+now, apart from the keyboard layout (US/SR/СР) on the Bar below; a click
+changes the language as before</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Neo menu › <em>Caretaker</em></td>
+<td>no <em>idle</em> row any more; at the bottom <em>Processor in use: N
+%</em> (near 0 % when quiet)</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) About shows the new build; 2) Alt+Shift changes
+the layout on letting go; 3) Shift+Alt+Alt held 2 s restarts without
+changing the layout; 4) Ctrl+Alt+Del held 2 s; 5) DISK shows the Neo
+partition; 6) X on Neo DOS and Dijana's explanation; 7) the whole text
+in the bubble; 8) double click on the Bar button; 9) View › Language;
+10) a window at the left edge takes half; 11) the language at the top
+right; 12) Caretaker shows the processor's use.</p>
 <h2
 id="4bz-usb-sound-testing-with-notes-on-a-stick-screen-pictures-by-key-dijanas-welcome-and-log-off-calendar-energy-offline-day-spelling-sheet-neo-basic-18-december-2026-steps-689-691-898-899-900-274-218-215-578-579-577-759-761-258-260-263-264-265-503-235">4bz.
 USB sound, testing with notes on a stick, screen pictures by key,

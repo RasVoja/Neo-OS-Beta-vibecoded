@@ -25,6 +25,7 @@ Za programera, ili AI asistenta sa malim kontekstom (na primer besplatan nalog),
 - Concept art svuda označiti kao koncept (dokumenti, video, primeri).
 - Strane o sistemu govore samo o x86_64 i ARM-u (referentne mašine: Raspberry Pi 5, AMD Zen 2, Intel Core 10. gen.). Neo hardver (Neo 500, 2000, 4000, NeoPocket, čipovi, FPGA) ide samo u kratak odeljak „Konceptni hardver” na kraju strane.
 - Nijedan AI iz oblaka neke kompanije se ne pominje niti ugrađuje u proizvod (vlasnik, 11. decembar 2026). Jedini asistent je Neo asistent u Pitaj Neo: otvoreni model na korisnikovom računaru, podrazumevano isključen, verzija 1.2 (koraci 668 do 672).
+- Na kraju svake verzije (1.0, 1.1, 1.2 i 1.3) zaključna runda pomoći: kompletna pomoć u programu, dokumentacija, korisnička uputstva i tutorijali za sav softver koji ta verzija isporučuje, na srpskom i engleskom zajedno; verzija nije gotova bez toga (vlasnik, 23. decembar 2026). Procena po verziji: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), odeljak *Pomoć i uputstva na kraju verzije*.
 - Ne tvrditi da mogućnost radi dok je proba ne pokaže.
 - Svaki tekst koji korisnik vidi dolazi iz jezičkog kataloga, nikad iz ugrađenog niza, da bi jezik mogao da se menja dok sistem radi ([FEATURES.sr.md](FEATURES.sr.md)).
 

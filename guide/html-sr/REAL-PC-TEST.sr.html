@@ -2273,6 +2273,107 @@ RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1:
 i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET
 na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM,
 DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.</p>
+<h2 id="4ca-popravke-iz-testa-s-172-23-decembar-2026">4ca. Popravke iz
+testa S-172 (23. decembar 2026)</h2>
+<p><strong>Prvo proveri koji Neo je na disku.</strong> Na slikama iz
+testa O sistemu kaže <em>test build 2026-12-17, d182127</em>: to je
+build pre S-172, pa USB zvuk (korak 689) i Dijanina dobrodošlica (korak
+899) još nisu stigli na tvoj disk, a lista 4bz još nije probana. Osveži
+Neo novim fajlovima (<code>INSTALL UPDATE</code> ili Neo meni ›
+<em>Osveži Neo sa fleša</em>), pa ova lista. <strong>Zapiši BitLocker
+ključ za oporavak pre testa.</strong> Traje oko 10 minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Neo meni › <em>O sistemu</em></td>
+<td><em>test build</em> sa datumom i kodom ovog ISO-a, ne
+<em>2026-12-17, d182127</em>; slika</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Levi Alt + Shift, pa pusti oba</td>
+<td>raspored na Traci se menja kad pustiš tastere (ne više čim ih
+pritisneš)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Shift + levi Alt + desni Alt, drži 2 sekunde, pa pusti</td>
+<td>topli restart; raspored tastature ostaje isti (ranije je
+Shift+Alt+Alt menjao raspored)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Ctrl+Alt+Del (Del iznad strelica), drži 2 sekunde, pa pusti</td>
+<td>Neo snima stanje i restartuje se; kratak pritisak namerno ne radi
+ništa (korak 697); ako ne: <code>BOOTLOG keys</code>, slika</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Pogledaj Merač, red DISK</td>
+<td>zauzeto / ukupno za Neo particiju: ukupno je veličina particije (oko
+230 GB na tvom disku), ne više 458.8/685.1</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Klik na X na Neo DOS-u</td>
+<td>Neo DOS ide na Traku i Dijana kaže zašto ostaje uključen (on je
+ljuska sistema); klik na njegovo dugme na Traci ga vraća</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Izgled <em>Ја волим Србију</em>, pa Neo Silver; i jezik ENG</td>
+<td>Dijanina rečenica <em>…на ћирилици, бре.</em> je cela u balončiću;
+balončić je širok koliko tekst, a duže rečenice idu u dva reda</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Dva brza klika na <strong>dugme Neo DOS-a na Traci dole</strong> (ne
+u prozor)</td>
+<td>prozor dođe napred i raširi se preko radne površine; opet dva klika
+ga vraćaju</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Gore <em>Prikaz › Jezik</em></td>
+<td>jezik se menja (stavka je u meniju <em>Prikaz</em>, ranije zvanom
+Izgled)</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Povuci Neo DOS za naslovnu traku do leve ivice ekrana i pusti</td>
+<td>prozor zauzme levu polovinu; ako opet pokrije ceo ekran i ode izvan
+njega, Win+Shift+P (slika na stik) i <code>BOOTLOG</code></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Pogledaj traku menija gore desno</td>
+<td>dugme za jezik (<strong>S·E</strong>, ENG, SRP, СРП) je sada tamo,
+odvojeno od rasporeda tastature (US/SR/СР) dole na Traci; klik menja
+jezik kao ranije</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Neo meni › <em>Domar</em></td>
+<td>nema više reda <em>idle</em>; dole piše <em>Procesor zauzet: N
+%</em> (u mirovanju blizu 0 %)</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) O sistemu pokazuje novi build; 2) Alt+Shift menja
+raspored kad pustiš; 3) Shift+Alt+Alt držan 2 s restartuje bez promene
+rasporeda; 4) Ctrl+Alt+Del držan 2 s; 5) DISK pokazuje Neo particiju; 6)
+X na Neo DOS-u i Dijanino objašnjenje; 7) ceo tekst u balončiću; 8)
+dupli klik na dugme na Traci; 9) Prikaz › Jezik; 10) prozor na levoj
+ivici zauzme polovinu; 11) jezik gore desno; 12) Domar pokazuje zauzeće
+procesora.</p>
 <h2
 id="4bz-usb-zvuk-testiranje-sa-beleškama-na-stiku-slika-ekrana-tasterom-dijanina-dobrodošlica-i-odjava-kalendar-energija-dan-bez-mreže-pravopis-tablica-neo-basic-18-decembar-2026-koraci-689-691-898-899-900-274-218-215-578-579-577-759-761-258-260-263-264-265-503-235">4bz.
 USB zvuk, testiranje sa beleškama na stiku, slika ekrana tasterom,

@@ -1209,9 +1209,9 @@ input='setenv lang sr\rtype nema.txt\rsetenv lang cyr\rtype nema.txt\rhelp\rendc
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "Neo DOS in Serbian: exit status $status, expected 33"
-expect "^Jezik: srpski, latinica (dugme jezika u Traci ga menja)"
+expect "^Jezik: srpski, latinica (dugme jezika gore desno ga menja)"
 expect "^nema.txt: nema takvog fajla"
-expect "^Језик: српски, ћирилица (дугме језика у Траци га мења)"
+expect "^Језик: српски, ћирилица (дугме језика горе десно га мења)"
 expect "^nema.txt: нема таквог фајла"
 expect "^Фајлови: DIR \\[вол:\\] \\[узорак\\], TYPE <фајл>"
 expect "^Стрелице, Home, End и Delete уређују ред"
@@ -1286,12 +1286,12 @@ boot "neo.look=srbija neo.test"
 [ "$status" -eq 33 ] || fail "Srbija boot screen: exit status $status, expected 33"
 expect '^Boot screen: Ja volim Srbiju. "\(Polako, bre\.\|Samo da provri kafa\.\|Stize, stize\.\)"'
 expect "^Dijana: \(Cika Bre\|Izuvaj se\|Jos malo, bre\)"
-# Step 372: the desk's language. SETENV lang sr, then a click on the Bar's
+# Step 372: the desk's language. SETENV lang sr, then a click on the menu bar's
 # language button (step 615; the time until then) goes on to Cyrillic, which the desk has Neo DOS keep (SETENV SAVE).
 fresh_disk
 extra="-monitor unix:$sock,server,nowait"
 input='setenv lang sr\r'
-python3 scripts/sendkeys.py "$sock" 5 "{mouse_move 140 280}$click{sleep 1}getenv lang\rendcli\r" &
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move 375 -288}$click{sleep 1}getenv lang\rendcli\r" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -1299,8 +1299,8 @@ extra=""
 input=""
 read_only_disk
 [ "$status" -eq 33 ] || fail "Language: exit status $status, expected 33"
-expect "^Jezik: srpski, latinica (dugme jezika u Traci ga menja)"
-expect "^Језик: српски, ћирилица (дугме језика у Траци га мења)"
+expect "^Jezik: srpski, latinica (dugme jezika gore desno ga menja)"
+expect "^Језик: српски, ћирилица (дугме језика горе десно га мења)"
 expect "^Сачувано lang=cyr у ENVARC:"
 expect "^cyr"
 # Step 613: the right-click menu. A right click on the Bar opens the desk's
@@ -1317,8 +1317,8 @@ wait $keys || true
 extra=""
 read_only_disk
 [ "$status" -eq 33 ] || fail "Right-click menu: exit status $status, expected 33"
-expect "^Language: English (the language button on the Bar switches it)"
-expect "^Jezik: srpski, latinica (dugme jezika u Traci ga menja)"
+expect "^Language: English (the language button at the top right switches it)"
+expect "^Jezik: srpski, latinica (dugme jezika gore desno ga menja)"
 # Step 614: the menu bar at the top. A click on Izgled pulls its menu down,
 # Jezik in it switches the language; SETENV menubar off takes the bar away.
 fresh_disk
@@ -1331,7 +1331,7 @@ wait $keys || true
 extra=""
 read_only_disk
 [ "$status" -eq 33 ] || fail "Menu bar: exit status $status, expected 33"
-expect "^Language: English (the language button on the Bar switches it)"
+expect "^Language: English (the language button at the top right switches it)"
 expect "^Menu bar at the top: off (a right click on the desk brings it back)"
 # Step 597: Help › Rečnik in the menu bar types RECNIK DANA into Neo DOS.
 extra="-monitor unix:$sock,server,nowait"

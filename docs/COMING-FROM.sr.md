@@ -66,6 +66,21 @@ Neo Boing Platinum OS pozajmljuje od mnogo sistema. Ako znaš neki od njih, ova 
 
 Neo BASIC dolazi sa koracima 258 do 269.
 
+### Ako dolaziš iz GEOS-a (Commodore 64 i 128)
+
+| Tamo | Ovde |
+| --- | --- |
+| GEOS izgled | GEOS izgled, korak 307 (planirano, još nije u ISO-u) |
+| GEOS meni sa dodacima stola | krajnji levi meni svakog programa › Dodaci stola (1067, 1.1) |
+| Photo Scrap, Text Scrap, Photo i Text Manager | Isečci i njihovi albumi (218, 1066) |
+| geoWrite, geoPaint | Pero, NeoPhoto; tvoji stari fajlovi se otvaraju i pretvaraju (1073, 1.2) |
+| geoPublish, geoFile, geoMerge | režim Strana u Peru (1074), sopstvene forme u Kolekciji (1075), spajanje pošte (1068) |
+| geoSpell | pravopis u svakom polju za tekst (759) |
+| REU RAM disk | `RAD:`, `TEMP:` |
+| tvoj C64 Ultimate, Ultimate 64 ili MEGA65 | Ormar › Pošalji na › Commodore (1072, 1.2); Commodore 64 kutija u Arkadi (1071, 1.2) |
+
+**Inspired by, za vlasnike Commodore-a:** GEOS 64 (Berkeley Softworks, Commodore 64, 1986); GEOS 128 (Berkeley Softworks, Commodore 128, 1987); geoWrite i geoPaint (1986); geoPublish (1987); geoFile, geoMerge, geoLabel, geoDex, geoFont (1987. do 1988, za proveru); GeoWorks Ensemble (GeoWorks, PC, 1990); FreeGEOS (bluewaysw, Apache-2.0, od 2016); rekonstruisan kod GEOS 2.0 (Maciej Witkowiak i Michael Steil, 2016); MegaPatch 3 i GDOS64 (Markus Kanet, 2018. i 2026); geos65 (Falk Rehwagen, MEGA65, beta); GeoUltra (Xander Mol, Ultimate 64, 2026); C64 Ultimate (Commodore, 2025); TeensyROM 0.9.1 (2026). Ceo spisak: [GEOS-PROPOSAL.sr.md](GEOS-PROPOSAL.sr.md), odeljak 4.
+
 ## Konzole
 
 | Tamo | Ovde |
