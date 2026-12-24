@@ -615,7 +615,7 @@ Sa ISO-om posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Uk
 | 2 | `COPY DH0:neo.recipe TO USB0:`, pa na Windows-u otvori neo.recipe u Notepad-u | jedno podešavanje po redu, *ime vrednost* |
 | 3 | `POLICA ADD DH0:neo.recipe`, `POLICA`, `POLICA COPY TO USB0:`, `POLICA CLEAR` | polica pokazuje fajl, COPY ga stavlja na stik, CLEAR prazni policu |
 | 4 | Stavi .gpx fajl sa telefona ili sata na stik, pa `GPX USB0:<fajl>.gpx` | tačke, dužina u km, uspon u m, vreme i tempo; uporedi sa aplikacijom iz koje je |
-| 5 | `ADRESA "Knez Mihailova ulica 12 i Main Street 5"` | dve adrese, svaka sa linkom za OpenStreetMap |
+| 5 | `ULICE "Knez Mihailova ulica 12 i Main Street 5"` | dve adrese, svaka sa linkom za OpenStreetMap |
 | 6 | Sačuvaj RSS izvor kao fajl na stik (u pregledaču: Sačuvaj stranicu kao… na adresi izvora), pa `VESTI USB0:<fajl>.xml` | ime izvora i do 12 naslova |
 | 7 | `GOVORI Zdravo Neo` | mali robotski glas kroz zvučnike (USB ili HD Audio); uz `ACCESS CAPTIONS ON` reči se i vide |
 | 8 | `PROVERIMODUL BOOT:bin/neodos` | *ELF 64-bit, x86_64, program*, SHA-256, *In the system's list: yes* |
@@ -633,7 +633,7 @@ Sa ISO-om posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Uk
 | 20 | `LOOK FOR hello-window ice`, pa `hello-window` i zatvori njegov prozor | sto postane ICE dok program radi, pa se vrati; `LOOK FOR hello-window OFF` |
 | 21 | `VOODOO` i `SLOGAN` | kocka od žica koja se vrti i red o prvim 3D karticama; slogan dana |
 
-Isto kao spisak: 1) RECEPT; 2) recept na Windows-u; 3) POLICA; 4) GPX; 5) ADRESA; 6) VESTI; 7) GOVORI; 8) PROVERIMODUL; 9) QUILL LETTER; 10) QUILL MAIL; 11) TABLICA čita .xlsx; 12) TABLICA piše .xlsx; 13) PRAVOPIS IJEKAVSKI; 14) arhiva kao fascikla; 15) CUVAR; 16) čuvar sam; 17) POVERENJE; 18) GLYPH; 19) KONCERT; 20) LOOK FOR; 21) VOODOO i SLOGAN.
+Isto kao spisak: 1) RECEPT; 2) recept na Windows-u; 3) POLICA; 4) GPX; 5) ULICE; 6) VESTI; 7) GOVORI; 8) PROVERIMODUL; 9) QUILL LETTER; 10) QUILL MAIL; 11) TABLICA čita .xlsx; 12) TABLICA piše .xlsx; 13) PRAVOPIS IJEKAVSKI; 14) arhiva kao fascikla; 15) CUVAR; 16) čuvar sam; 17) POVERENJE; 18) GLYPH; 19) KONCERT; 20) LOOK FOR; 21) VOODOO i SLOGAN.
 
 ## 4ce. Animirani ugao, stanari, zvučni setovi, izgled Papir, vati u Meraču (24. decembar 2026, runda 10, koraci 600 do 611, 620 do 624, 577b, 578b, 579b)
 

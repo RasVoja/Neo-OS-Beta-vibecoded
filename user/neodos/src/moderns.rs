@@ -14,7 +14,7 @@
 //! - `NEWS [<file.xml>]` (SR `VESTI`, step 284, first part): the titles of a
 //!   saved RSS or Atom feed; `NEWS SET <file>` keeps it in ENVARC:newsfile.
 //!   Inspired by: AmRSS (Amiga, 2000s), Google Reader (2005).
-//! - `ADDRESS <text|file>` (SR `ADRESA`, step 212, first part): finds the
+//! - `STREETS <text|file>` (SR `ULICE`, step 212, first part): finds the
 //!   street addresses in a text (Serbian and English: ulica, bulevar,
 //!   trg, street, road…, with a number) and gives each a map link to
 //!   OpenStreetMap. Inspired by: Apple data detectors (Mac OS 8, 1997).
@@ -515,7 +515,7 @@ pub fn speak(arg: &str) {
     print!("");
 }
 
-// ------------------------------------------------------------ ADDRESS
+// ------------------------------------------------------------ STREETS
 
 const STREET_WORDS: [&str; 18] = [
     "ulica",
@@ -582,7 +582,7 @@ pub fn addresses(text: &str, found: &mut dyn FnMut(&str)) -> usize {
 pub fn address(shell: &Shell, arg: &str) {
     let a = arg.trim();
     if a.is_empty() {
-        println!("ADDRESS <{}>|\"<{}>\"", tr("fajl", "file"), tr("tekst", "text"));
+        println!("STREETS <{}>|\"<{}>\"", tr("fajl", "file"), tr("tekst", "text"));
         return;
     }
     let b = buf();

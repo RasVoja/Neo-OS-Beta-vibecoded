@@ -4166,7 +4166,7 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 | 358 | Neo Recipe: every setting of yours in one text file, applied again on another Neo | `RECIPE SAVE`, then `RECIPE APPLY` on the other PC | `RECIPE SHOW <file>`, `RECIPE APPLY <file> PRETEND` (SR `RECEPT`) |
 | 192 | The Shelf: park files while you work, copy them all at once | `SHELF ADD <file>` | `SHELF COPY TO <folder/>`, `REMOVE <n>`, `CLEAR` (SR `POLICA`), `DH0:shelf.list` |
 | 211 | GPX tracks: points, distance, climb, time, pace | `GPX <file.gpx>` | track and route points, ISO times |
-| 212 | Addresses in a text with an OpenStreetMap link each | `ADDRESS "<text>"` | `ADDRESS <file>` (SR `ADRESA`); Serbian and English street words |
+| 212 | Addresses in a text with an OpenStreetMap link each | `STREETS "<text>"` | `STREETS <file>` (SR `ULICE`; `ADDRESS` is the scripting bridge of step 239); Serbian and English street words |
 | 284 | News from a saved RSS or Atom feed | `NEWS <file.xml>` | `NEWS SET <file>` (ENVARC:newsfile; SR `VESTI`) |
 | 275 | A small robot voice made vowel by vowel, also as captions | `SPEAK Zdravo` | SR `GOVORI`; kernel call 40 |
 | 270 | A module's header (ELF, processor, kind), size and SHA-256, and whether BOOT:'s list knows it | `MODCHECK <file>` | SR `PROVERIMODUL`; BOOT:SYSTEM.sha256 |
@@ -4184,9 +4184,9 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 | 575 | The VOODOO egg: a spinning wire cube and a nod to the first 3D cards (no 3dfx art) | `VOODOO` | eggs.rs |
 | 576 | The slogan of the day in the style of 1980s computer ads | `SLOGAN` | `SLOGAN ALL` |
 
-- Where: `user/neodos/src/moderns.rs` (new: RECIPE, SHELF, GPX, NEWS, SPEAK, ADDRESS, MODCHECK), `quill.rs` (LETTER, MAIL), `sheet.rs` (.xlsx in and out), `spell.rs` (yat pairs), `zip.rs` (archives as folders), `looks.rs` (SAVER, GLYPH, TRUST, CONCERT, LOOK FOR), `eggs.rs` (VOODOO, SLOGAN, the plan at 3.7 %), `user/display/src/savers.rs` (new: savers, light strip, trust colours, Concert).
-- Not done: the Shelf and News on the desk as widgets; real speech (formants per consonant, Serbian rules); the map for GPX and ADDRESS; module signatures; Concert's projectM and lyrics; trust colours for Linux box windows (no box yet); the light strip's patterns per event.
-- Tested in QEMU: RECIPE SAVE and SHOW, SLOGAN, MODCHECK on Neo DOS itself (known to BOOT:'s list), ADDRESS with two addresses, VOODOO, the Boing saver (screenshot), trust colours on a title bar.
+- Where: `user/neodos/src/moderns.rs` (new: RECIPE, SHELF, GPX, NEWS, SPEAK, STREETS, MODCHECK), `quill.rs` (LETTER, MAIL), `sheet.rs` (.xlsx in and out), `spell.rs` (yat pairs), `zip.rs` (archives as folders), `looks.rs` (SAVER, GLYPH, TRUST, CONCERT, LOOK FOR), `eggs.rs` (VOODOO, SLOGAN, the plan at 3.7 %), `user/display/src/savers.rs` (new: savers, light strip, trust colours, Concert).
+- Not done: the Shelf and News on the desk as widgets; real speech (formants per consonant, Serbian rules); the map for GPX and STREETS; module signatures; Concert's projectM and lyrics; trust colours for Linux box windows (no box yet); the light strip's patterns per event.
+- Tested in QEMU: RECIPE SAVE and SHOW, SLOGAN, MODCHECK on Neo DOS itself (known to BOOT:'s list), STREETS with two addresses, VOODOO, the Boing saver (screenshot), trust colours on a title bar.
 - About 1 130 h (358 60, 192 50, 211 70, 212 50, 284 50, 275 70, 270 50, 760 40, 200 60, 761b 80, 761c 60, 759b 40, 772c 60, 283 90, 574 40, 359 50, 313 60, 573 50, 575 20, 576 20, menus and docs 60; about 7.1 person-months).
 
 ## Plan for version 1.3 and reserved steps (23 December 2026, steps 924 to 949 and 960 to 971, docs only)

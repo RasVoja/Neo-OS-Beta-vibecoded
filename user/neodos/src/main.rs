@@ -90,6 +90,7 @@
 mod access;
 mod appspeed;
 mod basic;
+mod bridges;
 mod bugreport;
 mod calendar;
 mod camera;
@@ -275,6 +276,49 @@ fn read_line<'a>(keys: &mut Keyboard, line: &'a mut [u8; LINE_MAX], hist: &mut H
                     ed.delete();
                 }
             }
+            // Tab (step 980): the command's name completed, in Serbian and
+            // English alike; a second Tab lists what fits.
+            (_, 0x09) => {
+                ed.end();
+                let typed = ed.text(0, ed.len);
+                if typed.contains(' ') || typed.is_empty() {
+                    continue;
+                }
+                let mut word = [0u8; 32];
+                let n = typed.len().min(32);
+                word[..n].copy_from_slice(&typed.as_bytes()[..n]);
+                let typed = core::str::from_utf8(&word[..n]).unwrap_or("");
+                let mut list = [""; 24];
+                let fits = complete(typed, &mut list);
+                match fits {
+                    0 => {}
+                    1 => {
+                        let mut done = [0u8; 34];
+                        let c = list[0];
+                        done[..c.len()].copy_from_slice(c.as_bytes());
+                        done[c.len()] = b' ';
+                        ed.replace(&done[..c.len() + 1]);
+                    }
+                    _ => {
+                        let common = common_start(&list[..fits.min(24)]);
+                        if common.len() > typed.len() {
+                            let mut done = [0u8; 32];
+                            done[..common.len()].copy_from_slice(common.as_bytes());
+                            ed.replace(&done[..common.len()]);
+                        } else {
+                            println!();
+                            for c in list.iter().take(fits.min(24)) {
+                                print!("{} ", c);
+                            }
+                            if fits > 24 {
+                                print!("…");
+                            }
+                            println!();
+                            print!("> {}", typed);
+                        }
+                    }
+                }
+            }
             (_, 0x20..=0x7E) => ed.insert(&[b]),
             (_, 0x80..=0xF4) => {
                 if b & 0xC0 != 0x80 {
@@ -292,6 +336,33 @@ fn read_line<'a>(keys: &mut Keyboard, line: &'a mut [u8; LINE_MAX], hist: &mut H
             _ => {}
         }
     }
+}
+
+/// Step 980: the command names starting with `typed` (any case), the
+/// Serbian and the English ones together; how many there are.
+/// Inspired by: Tab completion of tcsh (1981) and the AmigaOS 4 Shell
+/// (2006).
+fn complete(typed: &str, out: &mut [&'static str; 24]) -> usize {
+    let mut n = 0;
+    for c in COMMANDS {
+        if c.len() >= typed.len() && c.as_bytes()[..typed.len()].eq_ignore_ascii_case(typed.as_bytes()) {
+            if n < out.len() {
+                out[n] = c;
+            }
+            n += 1;
+        }
+    }
+    n
+}
+
+/// What the names have in common at their start.
+fn common_start<'a>(names: &[&'a str]) -> &'a str {
+    let Some(first) = names.first() else { return "" };
+    let mut k = first.len();
+    for n in &names[1..] {
+        k = k.min(first.bytes().zip(n.bytes()).take_while(|(a, b)| a.eq_ignore_ascii_case(b)).count());
+    }
+    &first[..k]
 }
 
 /// The line being typed and the cursor in it (byte offsets, always at the
@@ -663,6 +734,11 @@ impl Shell {
         }
         if own_look {
             looks::program_look_back();
+        }
+        // Step 351: the program's ENV: temporaries go when it ends (a
+        // program left in the background keeps them).
+        if !back {
+            bridges::tidy_after(name);
         }
         close_after(f, ());
     }
@@ -1872,6 +1948,32 @@ const COMMANDS: &[&str] = &[
     "voodoo",
     "address",
     "adresa",
+    "macro",
+    "makro",
+    "ttp",
+    "plumb",
+    "posalji",
+    "favs",
+    "fav",
+    "omiljeni",
+    "picto",
+    "piktogram",
+    "starter",
+    "pocetak",
+    "table",
+    "tablica",
+    "outbox",
+    "odlazna",
+    "template",
+    "sablon",
+    "meetpoint",
+    "zborno",
+    "whatnow",
+    "stasad",
+    "lang",
+    "jezik",
+    "streets",
+    "ulice",
     "modcheck",
     "proverimodul",
     "saver",
@@ -3292,7 +3394,7 @@ fn help() {
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32). MOUNT lists every disk and partition (FAT, exFAT, NTFS ...); MOUNT DH1 DH0 3 takes partition 3; DISMOUNT USB0: before you pull a stick out.",
 "First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
         "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju; SOUND CARDS every card, SOUND TEST LEFT|RIGHT one side, SOUND WHY why no sound), GOODBYE the goodbye screens on shutting down (ON, OFF, TEST), LIBSTAT the libraries in LIBS: and what sharing them would save, MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux; BENCH APPS the speed profiles for GIMP, Inkscape and Kdenlive, BENCH APPS SAVE keeps one) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the tasks with their processor time (BREAK <task> stops a program, PAUSE and RESUME hold it), SENSORS the processor's temperature, CARETAKER both on the desk, DRAWER <volume:> the files as icons made from the files (DATATYPE <file> says what one is), ICONIFY the newest window as an icon on the desk (ICONIFY BACK), KEYS FROM <system> the key table for newcomers (Windows, Mac, Amiga, Linux, QL, console, rare), EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), GFX the graphics card and monitor (GFX MODES, GFX EDID over the cable, GFX PROFILE EFFICIENT|PRO|HDR, GFX CARD what Neo aims for on this card), SOUND STUDIO or EVERYDAY the sound profile, NET the network (NET PING), FSCHECK the disk's checksums, IOSTAT what every disk did and how fast (IOSTAT BATCH many reads in one call), MEM NUMA the memory nodes, SYSCHECK checks the system (BOOT:) against its SHA-256 list, SECUREBOOT the chain of trust from the firmware to BOOT:, QUILL LETTER <file.md> an official letter, QUILL MAIL <file> TO <address> an .eml for mail, TALAS (WAVE) the sound editor of Gramophone (TALAS OPEN <file.wav>, VIEW, PLAY, CUT, FADE, NORMALIZE, ECHO, UNDO, SAVE; MARK, REGION, MARKS, SPLIT markers and regions; TRY, BYPASS, APPLY a live preview; BATCH <pattern> <effect> many files; neo-wave.library), DISC disc images (DISC IMAGE <folder/> TO <file.iso>, INFO, LIST, CHECK <image> [sum], CONVERT <bin|cue|img|mdf|nrg> TO <file.iso>; neo-disc.library), VOYAGER About Voyager and its platinum ball, HASH <file> [SHA256|CRC32], TIMEIT <command>, NEWER <a> <b>, PATHPART DIR|FILE|BASE|EXT <path>, TEE <file> <command>, REQUESTSTRING, REQUESTCHOICE, WAITFOR <file>, BATTERY, NETSTAT, QUOTE (from MorphOS), FREEZE and THAW <task|name>, LINK <command> and neo: links (neo:prefs/<word>, neo:dos/<command>, neo:folder/<path>), RITAM a drum machine (Ritam 8: RITAM kick=X...x... snare=....X... TEMPO=90), KISELINA a bass line (Kiselina 3: KISELINA C2 C2 C3 - ACCENT=x... SLIDE=..x.), SAMPLES the CC0 sounds in SAMPLES: (LIST, MAKE, <name>), BASIC Neo BASIC (BASIC <file> a program, BASIC <statements> one line; DOS and LUX inside; neo-basic.library), LOOK the looks with their colours, resident, progress bar and sounds (neo-look.library; ERA <year> the look of a year, RETRO, TURBO, NIGHTCAT, GEM DROP, GLASS SOLID their switches, GRAMOPHONE SKIN, THEME CENTRAL, ANIM the animated corner, RESIDENT who lives on the Bar, SOUNDSET the look's system sounds), LOCALE dates, plurals, cases and catalogs in Serbian and English (LOCALE PLURAL <n>, LOCALE CASES <word>; neo-locale.library), LUX the actions programs declare (LUX <program> <action> does one; neo-lux.library), HW the devices by class from neo-hw.library (HW USB one class, HW WATCH [seconds] what is plugged in or pulled out, HW SENSORS the temperature), HWCHECK this computer's devices (works, needs something, not yet), DRIVERS what they need (DRIVERS SAVE the list), PART the disks and their partitions, INSTALL PLAN the Installer's plan (a dry run; INSTALL DO <disk> carries it out, INSTALL DO WHOLE <disk> takes an empty disk, BACKUP <volume:> everything of yours in one .timetrip file (RESTORE <file>.timetrip shows what would change, RESTORE <file> DO <date> brings it back with a return ticket), ENVARC VERSIONS <name> the last ten values of a setting (ENVARC RESTORE <name> <n>), INSTALL UPDATE <disk> refreshes an installed Neo from a newer stick (your files stay), INSTALL GROUPS what to install (LITE, ALL or groups), INSTALL CHECK shows what is installed, INSTALL UNDO <disk> takes it away), RESCUE GPT the partition table's rescue (CHECK, SAVE, REPAIR, RESTORE), DUALBOOT Windows and Linux beside Neo (DUALBOOT SCRIPT for Windows' boot menu, DUALBOOT LIST the firmware's boot list, DUALBOOT WINDOWS restarts into Windows once, DUALBOOT FIRST NEO|WINDOWS which one the firmware starts by itself, DUALBOOT KEEP ON keeps Neo first after Windows updates, DUALBOOT MENU NEO|CLASSIC the start menu's look), ACCESS accessibility (contrast, motion, pointer, sticky keys, focus, captions for sounds, KEYS), RESTART (saves the state, then warm; RESTART FULL through the BIOS), STATE the state snapshots (SAVE, FORGET, AUTO <minutes>|OFF), PREFS the settings (PREFS ADVANCED, PREFS FIND <word>, PREFS <words> also in the words of Windows, Mac and the Amiga: PREFS wallpaper, PREFS control panel sound), FILENOTE <file> \"<note>\" a note on a file (FILENOTE LIST, FILENOTE FIND <word>; DIR shows it), NTP [server] sets the clock from the network, TZ <zone> the time zone (DATE shows the local time; TZ LIST), ROUTE, TRACE <host>, NSLOOKUP <name>, EVENTS the event scripts in DH0:s/ (on-start, on-network, on-stick, on-shutdown; EVENTS TEST <event>, EVENTS OFF|ON), ZIP LIST|TYPE <file.zip>, UNPACK <file.zip> [TO <folder/>], PACK <file.zip> <folder/|pattern> (neo-zip.library), DISKHEALTH the NVMe disk's health and a verdict, CHARSETCONVERT <from|AUTO> <to> <file> [<new file>] old texts in CP1250, CP1251, ISO-8859-2/5, CP852, CP855, YUSCII to UTF-8 and back (GUESS <file>, LIST), TESTER the tester's desk (TASKS, PASS|FAIL|SKIP <n> [note], NOTE <n> <text>, GO task by task, EXPORT to USB0: as TXT and MD, REPORT), GRAB TO <TEMP|DH0|USB0|AUTO> where screen pictures go (Win+Shift+P a picture, Win+Shift+R a recording), CALENDAR [DAY|WEEK|MONTH|YEAR|HOLIDAYS] [yyyy-mm] with Serbia's holidays (CALENDAR IN|OUT zooms one level), ENERGY what the processor draws (ENERGY PRICE <din/kWh>), OFFLINE [ON|OFF|<from>-<to>] the Offline day (with the Paper look; PAPER ON|OFF by hand), SPELL <file> [FIX] common mistakes (SPELL EKAVSKI|IJEKAVSKI|OBA the pronunciation), SHEET <file.csv|file.xlsx> [CELL A1|SAVE <file.csv|file.xlsx>] a table with formulas, RECIPE SAVE|SHOW|APPLY all your settings in one file, SHELF files parked while you work (ADD, REMOVE, CLEAR, COPY TO), GPX <file> a track's distance, climb and time, NEWS [<file>] a saved feed's titles, SPEAK <text> a small robot voice, ADDRESS <text|file> addresses with map links, MODCHECK <file> a module's header and SHA-256, SAVER STARS|BOING|CLOCK|OFF|TEST|<minutes> the screen saver, GLYPH ON|OFF the light strip on the Bar, TRUST ON|OFF trust colours on the title bars, CONCERT ON|OFF the light show with music, LOOK FOR <program> <look> a program's own look, SLOGAN the slogan of the day, DIR <file.zip>/ inside an archive, LOGOFF the log off screen and the lock, CLIPS the last clips, DISC MOUNT <image> as CD0:, <command> > <file>, >> and | between commands, WIZARD (VODIC) the guides: language, look, sound, install and yours in DH0:guides/ (WIZARD <name> [LEVEL=GUIDE|ESSENTIAL|EXPERT] [PRETEND] [SCRIPT] [ANSWERS=<file>] [SAVE=<file>] [ALL]; WIZARD RESUME goes on with a stopped guide, WIZARD UNDO takes the last one back, WIZARD MAKE FROM=<script|HISTORY> AS=<name> makes one from what you did, WIZARD CATALOG <name> writes its texts as SR Latin, SR Cyrillic and EN catalogs in DH0:catalogs/ (LOCALE CATALOG <name>.en <key> reads one); WIZARD LEVEL keeps the level; WIZARD ? the template; <COMMAND> ? for HW too), VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju; SOUND CARDS every card, SOUND TEST LEFT|RIGHT one side, SOUND WHY why no sound), GOODBYE the goodbye screens on shutting down (ON, OFF, TEST), LIBSTAT the libraries in LIBS: and what sharing them would save, MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux; BENCH APPS the speed profiles for GIMP, Inkscape and Kdenlive, BENCH APPS SAVE keeps one) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the tasks with their processor time (BREAK <task> stops a program, PAUSE and RESUME hold it), SENSORS the processor's temperature, CARETAKER both on the desk, DRAWER <volume:> the files as icons made from the files (DATATYPE <file> says what one is), ICONIFY the newest window as an icon on the desk (ICONIFY BACK), KEYS FROM <system> the key table for newcomers (Windows, Mac, Amiga, Linux, QL, console, rare), EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), GFX the graphics card and monitor (GFX MODES, GFX EDID over the cable, GFX PROFILE EFFICIENT|PRO|HDR, GFX CARD what Neo aims for on this card), SOUND STUDIO or EVERYDAY the sound profile, NET the network (NET PING), FSCHECK the disk's checksums, IOSTAT what every disk did and how fast (IOSTAT BATCH many reads in one call), MEM NUMA the memory nodes, SYSCHECK checks the system (BOOT:) against its SHA-256 list, SECUREBOOT the chain of trust from the firmware to BOOT:, QUILL LETTER <file.md> an official letter, QUILL MAIL <file> TO <address> an .eml for mail, TALAS (WAVE) the sound editor of Gramophone (TALAS OPEN <file.wav>, VIEW, PLAY, CUT, FADE, NORMALIZE, ECHO, UNDO, SAVE; MARK, REGION, MARKS, SPLIT markers and regions; TRY, BYPASS, APPLY a live preview; BATCH <pattern> <effect> many files; neo-wave.library), DISC disc images (DISC IMAGE <folder/> TO <file.iso>, INFO, LIST, CHECK <image> [sum], CONVERT <bin|cue|img|mdf|nrg> TO <file.iso>; neo-disc.library), VOYAGER About Voyager and its platinum ball, HASH <file> [SHA256|CRC32], TIMEIT <command>, NEWER <a> <b>, PATHPART DIR|FILE|BASE|EXT <path>, TEE <file> <command>, REQUESTSTRING, REQUESTCHOICE, WAITFOR <file>, BATTERY, NETSTAT, QUOTE (from MorphOS), FREEZE and THAW <task|name>, LINK <command> and neo: links (neo:prefs/<word>, neo:dos/<command>, neo:folder/<path>), RITAM a drum machine (Ritam 8: RITAM kick=X...x... snare=....X... TEMPO=90), KISELINA a bass line (Kiselina 3: KISELINA C2 C2 C3 - ACCENT=x... SLIDE=..x.), SAMPLES the CC0 sounds in SAMPLES: (LIST, MAKE, <name>), BASIC Neo BASIC (BASIC <file> a program, BASIC <statements> one line; DOS and LUX inside; neo-basic.library), LOOK the looks with their colours, resident, progress bar and sounds (neo-look.library; ERA <year> the look of a year, RETRO, TURBO, NIGHTCAT, GEM DROP, GLASS SOLID their switches, GRAMOPHONE SKIN, THEME CENTRAL, ANIM the animated corner, RESIDENT who lives on the Bar, SOUNDSET the look's system sounds), LOCALE dates, plurals, cases and catalogs in Serbian and English (LOCALE PLURAL <n>, LOCALE CASES <word>; neo-locale.library), LUX the actions programs declare (LUX <program> <action> does one; neo-lux.library), HW the devices by class from neo-hw.library (HW USB one class, HW WATCH [seconds] what is plugged in or pulled out, HW SENSORS the temperature), HWCHECK this computer's devices (works, needs something, not yet), DRIVERS what they need (DRIVERS SAVE the list), PART the disks and their partitions, INSTALL PLAN the Installer's plan (a dry run; INSTALL DO <disk> carries it out, INSTALL DO WHOLE <disk> takes an empty disk, BACKUP <volume:> everything of yours in one .timetrip file (RESTORE <file>.timetrip shows what would change, RESTORE <file> DO <date> brings it back with a return ticket), ENVARC VERSIONS <name> the last ten values of a setting (ENVARC RESTORE <name> <n>), INSTALL UPDATE <disk> refreshes an installed Neo from a newer stick (your files stay), INSTALL GROUPS what to install (LITE, ALL or groups), INSTALL CHECK shows what is installed, INSTALL UNDO <disk> takes it away), RESCUE GPT the partition table's rescue (CHECK, SAVE, REPAIR, RESTORE), DUALBOOT Windows and Linux beside Neo (DUALBOOT SCRIPT for Windows' boot menu, DUALBOOT LIST the firmware's boot list, DUALBOOT WINDOWS restarts into Windows once, DUALBOOT FIRST NEO|WINDOWS which one the firmware starts by itself, DUALBOOT KEEP ON keeps Neo first after Windows updates, DUALBOOT MENU NEO|CLASSIC the start menu's look), ACCESS accessibility (contrast, motion, pointer, sticky keys, focus, captions for sounds, KEYS), RESTART (saves the state, then warm; RESTART FULL through the BIOS), STATE the state snapshots (SAVE, FORGET, AUTO <minutes>|OFF), PREFS the settings (PREFS ADVANCED, PREFS FIND <word>, PREFS <words> also in the words of Windows, Mac and the Amiga: PREFS wallpaper, PREFS control panel sound), FILENOTE <file> \"<note>\" a note on a file (FILENOTE LIST, FILENOTE FIND <word>; DIR shows it), NTP [server] sets the clock from the network, TZ <zone> the time zone (DATE shows the local time; TZ LIST), ROUTE, TRACE <host>, NSLOOKUP <name>, EVENTS the event scripts in DH0:s/ (on-start, on-network, on-stick, on-shutdown; EVENTS TEST <event>, EVENTS OFF|ON), ZIP LIST|TYPE <file.zip>, UNPACK <file.zip> [TO <folder/>], PACK <file.zip> <folder/|pattern> (neo-zip.library), DISKHEALTH the NVMe disk's health and a verdict, CHARSETCONVERT <from|AUTO> <to> <file> [<new file>] old texts in CP1250, CP1251, ISO-8859-2/5, CP852, CP855, YUSCII to UTF-8 and back (GUESS <file>, LIST), TESTER the tester's desk (TASKS, PASS|FAIL|SKIP <n> [note], NOTE <n> <text>, GO task by task, EXPORT to USB0: as TXT and MD, REPORT), GRAB TO <TEMP|DH0|USB0|AUTO> where screen pictures go (Win+Shift+P a picture, Win+Shift+R a recording), CALENDAR [DAY|WEEK|MONTH|YEAR|HOLIDAYS] [yyyy-mm] with Serbia's holidays (CALENDAR IN|OUT zooms one level), ENERGY what the processor draws (ENERGY PRICE <din/kWh>), OFFLINE [ON|OFF|<from>-<to>] the Offline day (with the Paper look; PAPER ON|OFF by hand), SPELL <file> [FIX] common mistakes (SPELL EKAVSKI|IJEKAVSKI|OBA the pronunciation), SHEET <file.csv|file.xlsx> [CELL A1|SAVE <file.csv|file.xlsx>] a table with formulas, RECIPE SAVE|SHOW|APPLY all your settings in one file, SHELF files parked while you work (ADD, REMOVE, CLEAR, COPY TO), GPX <file> a track's distance, climb and time, NEWS [<file>] a saved feed's titles, SPEAK <text> a small robot voice, STREETS <text|file> street addresses with map links, MODCHECK <file> a module's header and SHA-256, SAVER STARS|BOING|CLOCK|OFF|TEST|<minutes> the screen saver, GLYPH ON|OFF the light strip on the Bar, TRUST ON|OFF trust colours on the title bars, CONCERT ON|OFF the light show with music, LOOK FOR <program> <look> a program's own look, SLOGAN the slogan of the day, DIR <file.zip>/ inside an archive, LOGOFF the log off screen and the lock, CLIPS the last clips, DISC MOUNT <image> as CD0:, <command> > <file>, >> and | between commands, WIZARD (VODIC) the guides: language, look, sound, install and yours in DH0:guides/ (WIZARD <name> [LEVEL=GUIDE|ESSENTIAL|EXPERT] [PRETEND] [SCRIPT] [ANSWERS=<file>] [SAVE=<file>] [ALL]; WIZARD RESUME goes on with a stopped guide, WIZARD UNDO takes the last one back, WIZARD MAKE FROM=<script|HISTORY> AS=<name> makes one from what you did, WIZARD CATALOG <name> writes its texts as SR Latin, SR Cyrillic and EN catalogs in DH0:catalogs/ (LOCALE CATALOG <name>.en <key> reads one); WIZARD LEVEL keeps the level; WIZARD ? the template; <COMMAND> ? for HW too), VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU DETAILS the registers and return addresses, GURU SAVE writes RAM:guru-report.txt, GURU OFF (or ON) keeps it to one line, GURU STYLE CALM|CLASSIC|QUIET is kept in ENVARC:. On the desk the Grim Reaper window has Continue, Restart, Details and Save report; the next start says the last Guru number once.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -3316,7 +3418,7 @@ fn help() {
         "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32). MOUNT izlistava diskove i particije (FAT, exFAT, NTFS ...); MOUNT DH1 DH0 3 uzima particiju 3; DISMOUNT USB0: pre nego što izvučeš stik.",
         "Prvi koraci: TOUR pokazuje Dijanin obilazak stola (i Pomoć i Neo meni); TOUR DONE ga ne pušta na startu, TOUR AGAIN ga vraća.",
         "Verzije: VER (sistem, njegovo izdanje i jezgro), VER <program> (njegov $VER), VER ALL (svaki program na BOOT:).",
-        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju; SOUND CARDS sve karte, SOUND TEST LEFT|RIGHT jedna strana, SOUND WHY zašto nema zvuka), GOODBYE ekrani za rastanak pri gašenju (ON, OFF, TEST), LIBSTAT biblioteke u LIBS: i koliko bi deljenje uštedelo, MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom; BENCH APPS profili brzine za GIMP, Inkscape i Kdenlive, BENCH APPS SAVE čuva jedan) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) zadaci sa vremenom procesora (BREAK <zadatak> zaustavlja program, PAUSE i RESUME ga drže), SENSORS temperatura procesora, CARETAKER (DOMAR) oba na radnom stolu, DRAWER <disk:> fajlovi kao ikone napravljene od samih fajlova (DATATYPE <fajl> kaže šta je), ICONIFY najnoviji prozor kao ikona na radnom stolu (ICONIFY BACK), KEYS FROM <sistem> tabela tastera za pridošlice (Windows, Mac, Amiga, Linux, QL, konzola, retko), EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), GFX grafička karta i monitor (GFX MODES, GFX EDID preko kabla, GFX PROFILE EFFICIENT|PRO|HDR, GFX CARD šta Neo cilja na ovoj kartici), SOUND STUDIO ili EVERYDAY profil zvuka, NET mreža (NET PING), FSCHECK kontrolni zbirovi diska, IOSTAT šta je koji disk radio i kojom brzinom (IOSTAT BATCH mnogo čitanja u jednom pozivu), MEM NUMA čvorovi memorije, SYSCHECK proverava sistem (BOOT:) prema spisku SHA-256 zbirova, SECUREBOOT lanac poverenja od firmvera do BOOT:, QUILL LETTER <fajl.md> službeni dopis, QUILL MAIL <fajl> TO <adresa> .eml za poštu, TALAS (WAVE) uređivač zvuka u Gramofonu (TALAS OPEN <fajl.wav>, VIEW, PLAY, CUT, FADE, NORMALIZE, ECHO, UNDO, SAVE; MARK, REGION, MARKS, SPLIT markeri i regioni; TRY, BYPASS, APPLY pregled uživo; BATCH <šablon> <efekat> mnogo fajlova; neo-wave.library), DISC slike diskova (DISC IMAGE <fascikla/> TO <fajl.iso>, INFO, LIST, CHECK <slika> [zbir], CONVERT <bin|cue|img|mdf|nrg> TO <fajl.iso>; neo-disc.library), PUTNIK O Putniku i platinasta kugla, HASH <fajl> [SHA256|CRC32], TIMEIT <naredba>, NEWER <a> <b>, PATHPART DIR|FILE|BASE|EXT <putanja>, TEE <fajl> <naredba>, REQUESTSTRING, REQUESTCHOICE, WAITFOR <fajl>, BATTERY, NETSTAT, QUOTE (iz MorphOS-a), FREEZE i THAW <zadatak|ime>, LINK <naredba> i neo: linkovi (neo:prefs/<reč>, neo:dos/<naredba>, neo:folder/<putanja>), RITAM ritam mašina (Ritam 8: RITAM kick=X...x... snare=....X... TEMPO=90), KISELINA bas linija (Kiselina 3: KISELINA C2 C2 C3 - ACCENT=x... SLIDE=..x.), SAMPLES CC0 zvuci u SAMPLES: (LIST, MAKE, <ime>), BASIC Neo BASIC (BASIC <fajl> program, BASIC <naredbe> jedan red; DOS i LUX unutra; neo-basic.library), LOOK izgledi sa bojama, stanarom, trakom napretka i zvucima (neo-look.library; DOBA <godina> izgled te godine, RETRO, TURBO, NIGHTCAT, GEM DROP, GLASS SOLID njihovi prekidači, GRAMOFON SKIN, THEME CENTRAL, ANIMACIJA animirani ugao, STANAR ko živi na Traci, ZVUCI sistemski zvuci izgleda), LOCALE datumi, množina, padeži i katalozi na srpskom i engleskom (LOCALE PLURAL <n>, LOCALE CASES <reč>; neo-locale.library), LUX radnje koje programi nude (LUX <program> <radnja> izvršava jednu; neo-lux.library), HW uređaji po vrsti iz neo-hw.library (HW USB jedna vrsta, HW WATCH [sekundi] šta je priključeno ili izvučeno, HW SENSORS temperatura), HWCHECK uređaji ovog računara (radi, treba nešto, još ne), DRIVERS šta im treba (DRIVERS SAVE spisak), PART diskovi i particije, INSTALL PLAN plan instalacije (proba bez pisanja; INSTALL DO <disk> ga izvršava, INSTALL DO WHOLE <disk> uzima prazan disk, BACKUP <disk:> sve tvoje u jedan .timetrip fajl (RESTORE <fajl>.timetrip pokazuje šta bi se promenilo, RESTORE <fajl> DO <datum> vraća uz povratnu kartu), ENVARC VERSIONS <ime> poslednjih deset vrednosti podešavanja (ENVARC RESTORE <ime> <n>), INSTALL UPDATE <disk> osvežava instalirani Neo sa novijeg stika (tvoji fajlovi ostaju), INSTALL GROUPS šta da instaliram (LITE, ALL ili grupe), INSTALL CHECK pokazuje šta je instalirano, INSTALL UNDO <disk> ga uklanja), SPAS GPT spas tabele particija (PROVERI, SACUVAJ, POPRAVI, VRATI), DUALBOOT Windows i Linux pored Nea (DUALBOOT SCRIPT za Windows boot meni, DUALBOOT LIST spisak firmvera, DUALBOOT WINDOWS restartuje jednom u Windows, DUALBOOT FIRST NEO|WINDOWS koji firmver sam pokreće, DUALBOOT KEEP ON drži Neo prvim posle Windows update-a, DUALBOOT MENU NEO|CLASSIC izgled menija za start), ACCESS pristupačnost (kontrast, kretanje, pokazivač, lepljivi tasteri, fokus, zvuci i na ekranu, KEYS), RESTART (snimi stanje, pa topli; RESTART FULL kroz BIOS), STATE snimci stanja (SAVE, FORGET, AUTO <minuta>|OFF), PREFS podešavanja (PREFS ADVANCED, PREFS FIND <reč>, PREFS <reči> i rečima Windows-a, Mac-a i Amige: PREFS pozadina, PREFS control panel sound), FILENOTE <fajl> \"<beleška>\" beleška na fajlu (FILENOTE LIST, FILENOTE FIND <reč>; DIR je pokazuje), NTP [server] podešava sat sa mreže, TZ <zona> vremenska zona (DATE pokazuje i lokalno vreme; TZ LIST), ROUTE, TRACE <adresa>, NSLOOKUP <ime>, EVENTS skripte događaja u DH0:s/ (on-start, on-network, on-stick, on-shutdown; EVENTS TEST <događaj>, EVENTS OFF|ON), ZIP LIST|TYPE <fajl.zip>, UNPACK <fajl.zip> [TO <fascikla/>], PACK <fajl.zip> <fascikla/|obrazac> (neo-zip.library), DISKHEALTH zdravlje NVMe diska i presuda, CHARSETCONVERT <iz|AUTO> <u> <fajl> [<novi fajl>] stari tekstovi u CP1250, CP1251, ISO-8859-2/5, CP852, CP855, YUSCII u UTF-8 i nazad (GUESS <fajl>, LIST), TESTER Testerski sto (TASKS, PASS|FAIL|SKIP <n> [beleška], NOTE <n> <tekst>, KRENI zadatak po zadatak, EXPORT na USB0: kao TXT i MD, REPORT), GRAB TO <TEMP|DH0|USB0|AUTO> gde idu slike ekrana (Win+Shift+P slika, Win+Shift+R snimak), KALENDAR [DAN|NEDELJA|MESEC|GODINA|PRAZNICI] [gggg-mm] sa praznicima Srbije (KALENDAR UVECAJ|UMANJI zum za jedan nivo), ENERGIJA koliko procesor troši (ENERGIJA CENA <din/kWh>), BEZMREZE [ON|OFF|<od>-<do>] Dan bez mreže (sa izgledom Papir; PAPIR ON|OFF ručno), PRAVOPIS <fajl> [ISPRAVI] česte greške (PRAVOPIS EKAVSKI|IJEKAVSKI|OBA izgovor), TABLICA <fajl.csv|fajl.xlsx> [CELL A1|SAVE <fajl.csv|fajl.xlsx>] tabela sa formulama, RECEPT SAVE|SHOW|APPLY sva tvoja podešavanja u jednom fajlu, POLICA fajlovi ostavljeni dok radiš (ADD, REMOVE, CLEAR, COPY TO), GPX <fajl> dužina, uspon i vreme staze, VESTI [<fajl>] naslovi sačuvanog izvora, GOVORI <tekst> mali robotski glas, ADRESA <tekst|fajl> adrese sa linkom za mapu, PROVERIMODUL <fajl> zaglavlje i SHA-256 modula, CUVAR STARS|BOING|CLOCK|OFF|TEST|<minuta> čuvar ekrana, GLYPH ON|OFF svetleća traka na Traci, POVERENJE ON|OFF boje poverenja na naslovima, KONCERT ON|OFF svetlosna predstava uz muziku, LOOK FOR <program> <izgled> izgled samo za program, SLOGAN slogan dana, DIR <fajl.zip>/ unutar arhive, ODJAVA ekran za odjavu i zaključavanje, ISECCI poslednji isečci, DISC MOUNT <slika> kao CD0:, <naredba> > <fajl>, >> i | između naredbi, VODIC (WIZARD) vodiči: jezik, izgled, zvuk, instalacija i tvoji u DH0:guides/ (VODIC <ime> [LEVEL=GUIDE|ESSENTIAL|EXPERT] [PRETEND] [SCRIPT] [ANSWERS=<fajl>] [SAVE=<fajl>] [ALL]; VODIC RESUME nastavlja prekinut vodič, VODIC UNDO vraća poslednji, VODIC MAKE FROM=<skripta|HISTORY> AS=<ime> pravi vodič od onoga što si uradio, VODIC CATALOG <ime> piše njegove tekstove kao kataloge SR latinica, SR ćirilica i EN u DH0:catalogs/ (LOCALE CATALOG <ime>.en <ključ> čita jedan); VODIC LEVEL čuva nivo; VODIC ? šablon; isto <KOMANDA> ? za HW), VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju; SOUND CARDS sve karte, SOUND TEST LEFT|RIGHT jedna strana, SOUND WHY zašto nema zvuka), GOODBYE ekrani za rastanak pri gašenju (ON, OFF, TEST), LIBSTAT biblioteke u LIBS: i koliko bi deljenje uštedelo, MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom; BENCH APPS profili brzine za GIMP, Inkscape i Kdenlive, BENCH APPS SAVE čuva jedan) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) zadaci sa vremenom procesora (BREAK <zadatak> zaustavlja program, PAUSE i RESUME ga drže), SENSORS temperatura procesora, CARETAKER (DOMAR) oba na radnom stolu, DRAWER <disk:> fajlovi kao ikone napravljene od samih fajlova (DATATYPE <fajl> kaže šta je), ICONIFY najnoviji prozor kao ikona na radnom stolu (ICONIFY BACK), KEYS FROM <sistem> tabela tastera za pridošlice (Windows, Mac, Amiga, Linux, QL, konzola, retko), EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), GFX grafička karta i monitor (GFX MODES, GFX EDID preko kabla, GFX PROFILE EFFICIENT|PRO|HDR, GFX CARD šta Neo cilja na ovoj kartici), SOUND STUDIO ili EVERYDAY profil zvuka, NET mreža (NET PING), FSCHECK kontrolni zbirovi diska, IOSTAT šta je koji disk radio i kojom brzinom (IOSTAT BATCH mnogo čitanja u jednom pozivu), MEM NUMA čvorovi memorije, SYSCHECK proverava sistem (BOOT:) prema spisku SHA-256 zbirova, SECUREBOOT lanac poverenja od firmvera do BOOT:, QUILL LETTER <fajl.md> službeni dopis, QUILL MAIL <fajl> TO <adresa> .eml za poštu, TALAS (WAVE) uređivač zvuka u Gramofonu (TALAS OPEN <fajl.wav>, VIEW, PLAY, CUT, FADE, NORMALIZE, ECHO, UNDO, SAVE; MARK, REGION, MARKS, SPLIT markeri i regioni; TRY, BYPASS, APPLY pregled uživo; BATCH <šablon> <efekat> mnogo fajlova; neo-wave.library), DISC slike diskova (DISC IMAGE <fascikla/> TO <fajl.iso>, INFO, LIST, CHECK <slika> [zbir], CONVERT <bin|cue|img|mdf|nrg> TO <fajl.iso>; neo-disc.library), PUTNIK O Putniku i platinasta kugla, HASH <fajl> [SHA256|CRC32], TIMEIT <naredba>, NEWER <a> <b>, PATHPART DIR|FILE|BASE|EXT <putanja>, TEE <fajl> <naredba>, REQUESTSTRING, REQUESTCHOICE, WAITFOR <fajl>, BATTERY, NETSTAT, QUOTE (iz MorphOS-a), FREEZE i THAW <zadatak|ime>, LINK <naredba> i neo: linkovi (neo:prefs/<reč>, neo:dos/<naredba>, neo:folder/<putanja>), RITAM ritam mašina (Ritam 8: RITAM kick=X...x... snare=....X... TEMPO=90), KISELINA bas linija (Kiselina 3: KISELINA C2 C2 C3 - ACCENT=x... SLIDE=..x.), SAMPLES CC0 zvuci u SAMPLES: (LIST, MAKE, <ime>), BASIC Neo BASIC (BASIC <fajl> program, BASIC <naredbe> jedan red; DOS i LUX unutra; neo-basic.library), LOOK izgledi sa bojama, stanarom, trakom napretka i zvucima (neo-look.library; DOBA <godina> izgled te godine, RETRO, TURBO, NIGHTCAT, GEM DROP, GLASS SOLID njihovi prekidači, GRAMOFON SKIN, THEME CENTRAL, ANIMACIJA animirani ugao, STANAR ko živi na Traci, ZVUCI sistemski zvuci izgleda), LOCALE datumi, množina, padeži i katalozi na srpskom i engleskom (LOCALE PLURAL <n>, LOCALE CASES <reč>; neo-locale.library), LUX radnje koje programi nude (LUX <program> <radnja> izvršava jednu; neo-lux.library), HW uređaji po vrsti iz neo-hw.library (HW USB jedna vrsta, HW WATCH [sekundi] šta je priključeno ili izvučeno, HW SENSORS temperatura), HWCHECK uređaji ovog računara (radi, treba nešto, još ne), DRIVERS šta im treba (DRIVERS SAVE spisak), PART diskovi i particije, INSTALL PLAN plan instalacije (proba bez pisanja; INSTALL DO <disk> ga izvršava, INSTALL DO WHOLE <disk> uzima prazan disk, BACKUP <disk:> sve tvoje u jedan .timetrip fajl (RESTORE <fajl>.timetrip pokazuje šta bi se promenilo, RESTORE <fajl> DO <datum> vraća uz povratnu kartu), ENVARC VERSIONS <ime> poslednjih deset vrednosti podešavanja (ENVARC RESTORE <ime> <n>), INSTALL UPDATE <disk> osvežava instalirani Neo sa novijeg stika (tvoji fajlovi ostaju), INSTALL GROUPS šta da instaliram (LITE, ALL ili grupe), INSTALL CHECK pokazuje šta je instalirano, INSTALL UNDO <disk> ga uklanja), SPAS GPT spas tabele particija (PROVERI, SACUVAJ, POPRAVI, VRATI), DUALBOOT Windows i Linux pored Nea (DUALBOOT SCRIPT za Windows boot meni, DUALBOOT LIST spisak firmvera, DUALBOOT WINDOWS restartuje jednom u Windows, DUALBOOT FIRST NEO|WINDOWS koji firmver sam pokreće, DUALBOOT KEEP ON drži Neo prvim posle Windows update-a, DUALBOOT MENU NEO|CLASSIC izgled menija za start), ACCESS pristupačnost (kontrast, kretanje, pokazivač, lepljivi tasteri, fokus, zvuci i na ekranu, KEYS), RESTART (snimi stanje, pa topli; RESTART FULL kroz BIOS), STATE snimci stanja (SAVE, FORGET, AUTO <minuta>|OFF), PREFS podešavanja (PREFS ADVANCED, PREFS FIND <reč>, PREFS <reči> i rečima Windows-a, Mac-a i Amige: PREFS pozadina, PREFS control panel sound), FILENOTE <fajl> \"<beleška>\" beleška na fajlu (FILENOTE LIST, FILENOTE FIND <reč>; DIR je pokazuje), NTP [server] podešava sat sa mreže, TZ <zona> vremenska zona (DATE pokazuje i lokalno vreme; TZ LIST), ROUTE, TRACE <adresa>, NSLOOKUP <ime>, EVENTS skripte događaja u DH0:s/ (on-start, on-network, on-stick, on-shutdown; EVENTS TEST <događaj>, EVENTS OFF|ON), ZIP LIST|TYPE <fajl.zip>, UNPACK <fajl.zip> [TO <fascikla/>], PACK <fajl.zip> <fascikla/|obrazac> (neo-zip.library), DISKHEALTH zdravlje NVMe diska i presuda, CHARSETCONVERT <iz|AUTO> <u> <fajl> [<novi fajl>] stari tekstovi u CP1250, CP1251, ISO-8859-2/5, CP852, CP855, YUSCII u UTF-8 i nazad (GUESS <fajl>, LIST), TESTER Testerski sto (TASKS, PASS|FAIL|SKIP <n> [beleška], NOTE <n> <tekst>, KRENI zadatak po zadatak, EXPORT na USB0: kao TXT i MD, REPORT), GRAB TO <TEMP|DH0|USB0|AUTO> gde idu slike ekrana (Win+Shift+P slika, Win+Shift+R snimak), KALENDAR [DAN|NEDELJA|MESEC|GODINA|PRAZNICI] [gggg-mm] sa praznicima Srbije (KALENDAR UVECAJ|UMANJI zum za jedan nivo), ENERGIJA koliko procesor troši (ENERGIJA CENA <din/kWh>), BEZMREZE [ON|OFF|<od>-<do>] Dan bez mreže (sa izgledom Papir; PAPIR ON|OFF ručno), PRAVOPIS <fajl> [ISPRAVI] česte greške (PRAVOPIS EKAVSKI|IJEKAVSKI|OBA izgovor), TABLICA <fajl.csv|fajl.xlsx> [CELL A1|SAVE <fajl.csv|fajl.xlsx>] tabela sa formulama, RECEPT SAVE|SHOW|APPLY sva tvoja podešavanja u jednom fajlu, POLICA fajlovi ostavljeni dok radiš (ADD, REMOVE, CLEAR, COPY TO), GPX <fajl> dužina, uspon i vreme staze, VESTI [<fajl>] naslovi sačuvanog izvora, GOVORI <tekst> mali robotski glas, ULICE <tekst|fajl> adrese sa linkom za mapu, PROVERIMODUL <fajl> zaglavlje i SHA-256 modula, CUVAR STARS|BOING|CLOCK|OFF|TEST|<minuta> čuvar ekrana, GLYPH ON|OFF svetleća traka na Traci, POVERENJE ON|OFF boje poverenja na naslovima, KONCERT ON|OFF svetlosna predstava uz muziku, LOOK FOR <program> <izgled> izgled samo za program, SLOGAN slogan dana, DIR <fajl.zip>/ unutar arhive, ODJAVA ekran za odjavu i zaključavanje, ISECCI poslednji isečci, DISC MOUNT <slika> kao CD0:, <naredba> > <fajl>, >> i | između naredbi, VODIC (WIZARD) vodiči: jezik, izgled, zvuk, instalacija i tvoji u DH0:guides/ (VODIC <ime> [LEVEL=GUIDE|ESSENTIAL|EXPERT] [PRETEND] [SCRIPT] [ANSWERS=<fajl>] [SAVE=<fajl>] [ALL]; VODIC RESUME nastavlja prekinut vodič, VODIC UNDO vraća poslednji, VODIC MAKE FROM=<skripta|HISTORY> AS=<ime> pravi vodič od onoga što si uradio, VODIC CATALOG <ime> piše njegove tekstove kao kataloge SR latinica, SR ćirilica i EN u DH0:catalogs/ (LOCALE CATALOG <ime>.en <ključ> čita jedan); VODIC LEVEL čuva nivo; VODIC ? šablon; isto <KOMANDA> ? za HW), VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
         "Kad se program zaustavi, Kosač (GRIM REAPER) kaže šta i gde, sa brojem GURU MEDITATION; Neo DOS i ostalo rade dalje. GURU ponovo pokazuje poslednji, GURU AGAIN ponovo pokreće taj program, GURU DETAILS registre i povratne adrese, GURU SAVE piše RAM:guru-report.txt, GURU OFF (ili ON) ga svodi na jedan red, GURU STYLE CALM|CLASSIC|QUIET se čuva u ENVARC:. Na radnom stolu prozor Kosača ima Nastavi, Ponovo, Detalji i Sačuvaj izveštaj; sledeći start jednom kaže poslednji Guru broj.",
         "Pogrešno otkucana naredba dobija \"Da li ste mislili\" (BOOT.LOG nalazi BOOTLOG).",
         "Strelice, Home, End i Delete uređuju red; gore i dole vraćaju ranije redove.",
@@ -4286,6 +4388,27 @@ static mut VAR_TABLE: [Var; VARS] = [Var { name: [0; VAR_NAME], text: [0; VAR_TE
 
 /// DUALBOOT KEEP checks once a session, when ENVARC: is loaded.
 static KEEP_CHECKED: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+/// Step 351: drops the variables whose names start with `prefix` (any
+/// case); how many went.
+pub(crate) fn drop_vars_with_prefix(prefix: &str) -> usize {
+    // Safe: only the one thread of Neo DOS uses the table.
+    let table = unsafe { &mut *core::ptr::addr_of_mut!(VAR_TABLE) };
+    let mut n = 0;
+    for v in table.iter_mut().filter(|v| v.name_len > 0) {
+        let name = &v.name[..v.name_len as usize];
+        if name.len() >= prefix.len() && name[..prefix.len()].eq_ignore_ascii_case(prefix.as_bytes()) {
+            v.name_len = 0;
+            n += 1;
+        }
+    }
+    n
+}
+
+/// Whether `cmd` is one of Neo DOS's command names (Serbian or English).
+pub(crate) fn known(cmd: &str) -> bool {
+    COMMANDS.iter().any(|c| c.eq_ignore_ascii_case(cmd))
+}
 
 /// A variable's text, if it is set.
 pub fn var_text(name: &str) -> Option<&'static str> {
@@ -5386,6 +5509,10 @@ fn command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Option<i
     // the one before it.
     let keep =
         depth == 0 && !first.is_empty() && !["tee", "clip", "ostava"].iter().any(|w| first.eq_ignore_ascii_case(w));
+    if depth == 0 {
+        // Step 240: *Watch me* keeps the typed commands.
+        bridges::record(text);
+    }
     if !keep {
         return expand_and_run(shell, hist, text, depth);
     }
@@ -5393,7 +5520,27 @@ fn command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Option<i
     neo_rt::capture_start(&mut buf[..]);
     let r = expand_and_run(shell, hist, text, depth);
     clip::last_done(neo_rt::capture_end());
+    // Step 923: the last failed command, for WHATNOW.
+    if !first.eq_ignore_ascii_case("whatnow") && !first.eq_ignore_ascii_case("stasad") {
+        bridges::note_result(text, scripts::rc());
+    }
     r
+}
+
+/// Runs the commands another command left waiting (ADDRESS, MACRO PLAY,
+/// PLUMB, TTP…), one level deeper.
+fn run_queued(shell: &mut Shell, hist: &History, depth: u8) {
+    let n = bridges::take();
+    for k in 0..n {
+        let mut line = [0u8; 160];
+        let c = bridges::queued(k, &mut line);
+        let mut copy = [0u8; 160];
+        let len = c.len();
+        copy[..len].copy_from_slice(c.as_bytes());
+        let c = core::str::from_utf8(&copy[..len]).unwrap_or("");
+        println!("> {}", c);
+        command(shell, hist, c, depth + 1);
+    }
 }
 
 /// Prints a line of a text file (its first 200 bytes); unprintable bytes
@@ -5540,11 +5687,15 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         println!("RC {}", scripts::rc());
     } else if is("dir") || is("ls") {
         // Step 772c: DIR <file.zip>/ goes into the archive like a drawer.
-        if !zip::as_folder(shell, arg, false) {
+        if bridges::image_as_folder(arg, false) {
+            run_queued(shell, hist, depth);
+        } else if !zip::as_folder(shell, arg, false) {
             shell.dir(arg);
         }
     } else if is("type") || is("cat") {
-        if !zip::as_folder(shell, arg, true) {
+        if bridges::image_as_folder(arg, true) {
+            run_queued(shell, hist, depth);
+        } else if !zip::as_folder(shell, arg, true) {
             shell.type_file(arg);
         }
     } else if cmd.starts_with('!') {
@@ -6064,7 +6215,60 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         // SPEAK <text> (step 275): a small robot voice.
         moderns::speak(arg);
     } else if is("address") || is("adresa") {
-        // ADDRESS <text|file> (step 212): addresses with map links.
+        // ADDRESS <port> <command> (step 239): the scripting bridge.
+        bridges::address(arg, depth);
+        run_queued(shell, hist, depth);
+    } else if is("macro") || is("makro") {
+        // MACRO RECORD|STOP|PLAY|BASIC|LIST (steps 240 and 983).
+        bridges::macros(shell, arg);
+        run_queued(shell, hist, depth);
+    } else if is("ttp") {
+        // TTP <command> (step 345): asks for the parameters.
+        bridges::ttp(arg);
+        run_queued(shell, hist, depth);
+    } else if is("plumb") || is("posalji") {
+        // PLUMB <text> | RULES | ADD (steps 165 and 166).
+        bridges::plumb(shell, arg);
+        run_queued(shell, hist, depth);
+    } else if is("favs") || is("fav") || is("omiljeni") {
+        // FAVS ADD|REMOVE|LIST|RUN (step 994).
+        bridges::favs(arg);
+        run_queued(shell, hist, depth);
+    } else if is("picto") || is("piktogram") {
+        // PICTO LIST|<name> (step 997).
+        bridges::picto(arg);
+    } else if is("starter") || is("pocetak") {
+        // STARTER (step 244): the first-start questions.
+        bridges::starter();
+        run_queued(shell, hist, depth);
+    } else if is("table") || is("tablica") {
+        // TABLE <file.csv> [WHERE] [SORT] [COLS] (step 256).
+        bridges::table(shell, arg);
+    } else if is("outbox") || is("odlazna") {
+        // OUTBOX ADD|LIST|UNDO|SEND (step 198).
+        bridges::outbox(shell, arg);
+    } else if is("template") || is("sablon") {
+        // TEMPLATE LIST|USE (step 199).
+        bridges::template(shell, arg);
+    } else if is("meetpoint") || is("zborno") {
+        // MEETPOINT SET|LIST|<name> (step 214).
+        bridges::meetpoint(shell, arg);
+    } else if is("whatnow") || is("stasad") {
+        // WHATNOW (step 923): what to do after the last error.
+        bridges::whatnow();
+    } else if is("lang") || is("jezik") {
+        // LANG KEYWORDS EN|SR|CIR (step 815).
+        let (w, rest) = arg.split_once(' ').unwrap_or((arg, ""));
+        if w.eq_ignore_ascii_case("keywords") || w.eq_ignore_ascii_case("reci") {
+            basic::lang_keywords(rest);
+        } else {
+            println!("LANG KEYWORDS EN|SR|CIR   (SETENV SAVE lang sr|en|cyr|both)");
+        }
+    } else if (is("quill") || is("pero")) && first_word_is(arg, &["map", "mapa"]) {
+        // QUILL MAP <file> "<place>" (step 213).
+        bridges::quill_map(shell, arg.trim_start().split_once(' ').map_or("", |x| x.1));
+    } else if is("streets") || is("ulice") {
+        // STREETS <text|file> (SR ULICE) (step 212): addresses with map links.
         moderns::address(shell, arg);
     } else if is("modcheck") || is("proverimodul") {
         // MODCHECK <file> (step 270): a module's header and sum.

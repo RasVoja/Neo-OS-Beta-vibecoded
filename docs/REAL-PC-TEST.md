@@ -615,7 +615,7 @@ With the ISO after S-173. **Write down your BitLocker key before the test.** Abo
 | 2 | `COPY DH0:neo.recipe TO USB0:`, then on Windows open neo.recipe in Notepad | one setting per line, *name value* |
 | 3 | `SHELF ADD DH0:neo.recipe`, `SHELF`, `SHELF COPY TO USB0:`, `SHELF CLEAR` | the shelf lists the file, COPY puts it on the stick, CLEAR empties the shelf |
 | 4 | Put a .gpx file from a phone or a watch on the stick, then `GPX USB0:<file>.gpx` | points, distance in km, climb in m, time and pace; compare with the app it came from |
-| 5 | `ADDRESS "Knez Mihailova ulica 12 i Main Street 5"` | two addresses, each with an OpenStreetMap link |
+| 5 | `STREETS "Knez Mihailova ulica 12 i Main Street 5"` | two addresses, each with an OpenStreetMap link |
 | 6 | Save an RSS feed as a file on the stick (in the browser: Save page as… on a feed address), then `NEWS USB0:<file>.xml` | the feed's name and up to 12 titles |
 | 7 | `SPEAK Zdravo Neo` | a small robot voice through the speakers (USB or HD Audio); with `ACCESS CAPTIONS ON` the words also show |
 | 8 | `MODCHECK BOOT:bin/neodos` | *ELF 64-bit, x86_64, program*, a SHA-256, *In the system's list: yes* |
@@ -633,7 +633,7 @@ With the ISO after S-173. **Write down your BitLocker key before the test.** Abo
 | 20 | `LOOK FOR hello-window ice`, then `hello-window` and close its window | the desk turns ICE while the program runs, then back; `LOOK FOR hello-window OFF` |
 | 21 | `VOODOO` and `SLOGAN` | a spinning wire cube and a line about the first 3D cards; a slogan of the day |
 
-Same as a list: 1) RECIPE; 2) the recipe on Windows; 3) SHELF; 4) GPX; 5) ADDRESS; 6) NEWS; 7) SPEAK; 8) MODCHECK; 9) QUILL LETTER; 10) QUILL MAIL; 11) SHEET reads .xlsx; 12) SHEET writes .xlsx; 13) SPELL IJEKAVSKI; 14) archive as a folder; 15) SAVER; 16) the saver by itself; 17) TRUST; 18) GLYPH; 19) CONCERT; 20) LOOK FOR; 21) VOODOO and SLOGAN.
+Same as a list: 1) RECIPE; 2) the recipe on Windows; 3) SHELF; 4) GPX; 5) STREETS; 6) NEWS; 7) SPEAK; 8) MODCHECK; 9) QUILL LETTER; 10) QUILL MAIL; 11) SHEET reads .xlsx; 12) SHEET writes .xlsx; 13) SPELL IJEKAVSKI; 14) archive as a folder; 15) SAVER; 16) the saver by itself; 17) TRUST; 18) GLYPH; 19) CONCERT; 20) LOOK FOR; 21) VOODOO and SLOGAN.
 
 ## 4ce. The animated corner, residents, sound sets, the Paper look, watts in the Meter (24 December 2026, round 10, steps 600 to 611, 620 to 624, 577b, 578b, 579b)
 

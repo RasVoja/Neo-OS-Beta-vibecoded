@@ -699,6 +699,12 @@ pub fn command(shell: &mut Shell, arg: &str) {
             tr("naslov", "subject").as_str(),
             tr(".eml za poštu", "an .eml for mail").as_str()
         );
+        println!(
+            "  QUILL MAP <{}> \"<{}>\"   {}",
+            tr("fajl", "file").as_str(),
+            tr("mesto", "place").as_str(),
+            tr("link za mapu na kraju", "a map link at the end").as_str()
+        );
         return;
     }
     if is("new", "nov") {

@@ -155,7 +155,7 @@ fn skin_number(word: &str) -> Option<u64> {
 
 /// One switch of a look (RETRO, TURBO, NIGHTCAT, GEM DROP, GLASS SOLID):
 /// keeps it in ENVARC: under `name`, which also tells the desk.
-fn keep(name: &str, value: &str) {
+pub(crate) fn keep(name: &str, value: &str) {
     let mut line = neo_rt::lang::Txt::new();
     line.push("save ");
     line.push(name);
@@ -164,7 +164,7 @@ fn keep(name: &str, value: &str) {
     setenv(line.as_str());
 }
 
-fn now_text(name: &[u8]) -> &'static str {
+pub(crate) fn now_text(name: &[u8]) -> &'static str {
     var_value(name).and_then(|t| core::str::from_utf8(t).ok()).unwrap_or("")
 }
 

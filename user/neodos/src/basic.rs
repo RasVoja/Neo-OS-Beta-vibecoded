@@ -144,8 +144,14 @@ pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
     }
     // RENUM <file> [start] [step] (step 265): the program numbered anew.
     let mut words = arg.split_whitespace();
-    if words.next().is_some_and(|w| w.eq_ignore_ascii_case("renum")) {
+    let first_word = words.next().unwrap_or("");
+    if first_word.eq_ignore_ascii_case("renum") {
         renum(shell, words.next().unwrap_or(""), words.next(), words.next());
+        return;
+    }
+    // SHOW <file> [EN|SR|CIR] (step 815): the keywords in one language.
+    if first_word.eq_ignore_ascii_case("show") || first_word.eq_ignore_ascii_case("prikazi") {
+        show(shell, words.next().unwrap_or(""), words.next());
         return;
     }
     // A file when the word names one, otherwise the line itself.
@@ -166,6 +172,13 @@ pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
         let k = arg.len().min(copy.len());
         copy[..k].copy_from_slice(&arg.as_bytes()[..k]);
         text = core::str::from_utf8(&copy[..k]).unwrap_or("");
+    }
+    // Step 815: a program written with Serbian keywords runs as well.
+    let english = unsafe { &mut *core::ptr::addr_of_mut!(ENGLISH) };
+    if neo_basic::is_serbian(text) {
+        if let Ok(n) = neo_basic::keywords(text, neo_basic::Words::English, english) {
+            text = core::str::from_utf8(&english[..n]).unwrap_or(text);
+        }
     }
     let mut b = match neo_basic::Basic::new(text) {
         Ok(b) => b,
@@ -223,3 +236,70 @@ fn renum(shell: &mut Shell, file: &str, start: Option<&str>, step: Option<&str>)
 }
 
 static mut RENUM_OUT: [u8; 8192] = [0; 8192];
+
+/// The program with English keywords, when it was written in Serbian.
+static mut ENGLISH: [u8; 8192] = [0; 8192];
+
+/// Which language BASIC SHOW uses when none is named: ENVARC:basickw
+/// (LANG KEYWORDS SR|EN|CIR).
+fn chosen_words(word: Option<&str>) -> neo_basic::Words {
+    let w = word.unwrap_or_else(|| crate::looks::now_text(b"basickw"));
+    if w.eq_ignore_ascii_case("sr") || w.eq_ignore_ascii_case("lat") {
+        neo_basic::Words::Latin
+    } else if w.eq_ignore_ascii_case("cir") || w.eq_ignore_ascii_case("cyr") || w.eq_ignore_ascii_case("ćir") {
+        neo_basic::Words::Cyrillic
+    } else {
+        neo_basic::Words::English
+    }
+}
+
+/// BASIC SHOW <file> [EN|SR|CIR] (step 815): the program is kept in one
+/// form and shown in the language picked; the file does not change.
+fn show(shell: &mut Shell, file: &str, word: Option<&str>) {
+    if file.is_empty() {
+        println!("BASIC SHOW <{}> [EN|SR|CIR]   LANG KEYWORDS EN|SR|CIR", tr("fajl", "file"));
+        return;
+    }
+    let buf = unsafe { &mut *core::ptr::addr_of_mut!(PROGRAM) };
+    let Some(n) = shell.read_all(file, buf) else {
+        crate::no_file(file);
+        return;
+    };
+    let out = unsafe { &mut *core::ptr::addr_of_mut!(RENUM_OUT) };
+    let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    match neo_basic::keywords(text, chosen_words(word), out) {
+        Ok(k) => println!("{}", core::str::from_utf8(&out[..k]).unwrap_or("").trim_end()),
+        Err(e) => println!("BASIC SHOW: {}", e),
+    }
+}
+
+/// LANG KEYWORDS EN|SR|CIR (step 815): the language BASIC SHOW uses.
+pub fn lang_keywords(arg: &str) {
+    let w = arg.trim();
+    let value = match chosen_words(Some(w)) {
+        neo_basic::Words::Latin => "sr",
+        neo_basic::Words::Cyrillic => "cir",
+        neo_basic::Words::English if w.eq_ignore_ascii_case("en") => "en",
+        _ => {
+            println!(
+                "LANG KEYWORDS EN|SR|CIR  ({} {})",
+                tr("sada", "now"),
+                match crate::looks::now_text(b"basickw") {
+                    "" => "en",
+                    t => t,
+                }
+            );
+            return;
+        }
+    };
+    crate::looks::keep("basickw", value);
+    println!(
+        "{} {}",
+        tr("Reči Neo BASIC-a za prikaz:", "Neo BASIC keywords shown in:"),
+        match value {
+            "sr" => tr("srpski, latinica", "Serbian, Latin"),
+            "cir" => tr("srpski, ćirilica", "Serbian, Cyrillic"),
+            _ => tr("engleski", "English"),
+        }
+    );
+}
