@@ -86,4 +86,4 @@
 85 | VIDEO INFO USB0:<fajl.mp4> | trajanje, veličina slike i kodeci
 86 | PRETVORI DH0:t.txt U CIR, TYPE DH0:t.cir.txt | tekst na ćirilici
 87 | Desni klik u gornjem pojasu stola, dalje od prozora | spusti se meni iznad pokazivača
-88 | SVUDA bench | naredba, njena tema pomoći i podešavanja sa tom reči
+88 | NADJI SVE bench | naredba, njena tema pomoći i podešavanja sa tom reči

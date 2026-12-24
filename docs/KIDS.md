@@ -49,3 +49,5 @@ No filter is complete, and an adult nearby is still needed. Before release, chec
 - It needs the desktop, the Easy layout and Lock's Keys first, so it comes after the desktop work in the [HANDOFF.md](HANDOFF.md) queue.
 
 Learning with Neo, by version, and how it is promoted: [LEARNING.md](LEARNING.md).
+
+Steps (23 December 2026): user profiles are step **1021** and the Kids' room profile is step **1022**, both 1.1; the camera parts are 741 and 743, the child's Brain 895, [ROADMAP-1.0.md](ROADMAP-1.0.md).

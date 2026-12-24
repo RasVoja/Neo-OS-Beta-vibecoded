@@ -630,10 +630,10 @@ Uz ISO na 4 %. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Ubaci FAT3
 | 17 | `PUTANJA DH0:s/startup` | *DH0: › s › startup* i šta je pored svakog dela |
 | 18 | `JEDANPOSAO ON`, `WIZARD language`, Q za kraj, `JEDANPOSAO OFF` | ime vodiča krupno u okviru |
 | 19 | Na radnom stolu desni klik u gornjem pojasu ekrana gde nema prozora | spusti se meni iznad pokazivača (prvi, ako iznad nema naslova) |
-| 20 | `SVUDA bench` | naredba, tema pomoći i podešavanja sa tom reči |
+| 20 | `NADJI SVE bench` | naredba, tema pomoći i podešavanja sa tom reči |
 | 21 | `INSTALL UPDATE` sa novog stika (kao ranije), restart, pogledaj prve redove, pa `TACKAPOVRATKA` | *Tačka povratka: N podešavanja sačuvano* pre osvežavanja; posle restarta jednom *Neo je osvežen…*; TACKAPOVRATKA pokaže datum. **O sistemu** mora da pokaže novi build |
 
-Isto kao lista: 1) FOKUS RAD, dvaput NOTIFY, FOKUS ISKLJUCI; 2) FOKUS DOZVOLI; 3) IGRA ON/OFF; 4) ZVUKPROFIL TIHO DO; 5) UMESTO; 6) RIZNICA DOSEG; 7) CPU FIT; 8) OBELEZIVACI UVEZI html; 9) OBELEZIVACI iz Chrome-a na Windows-u; 10) TREZOR ZAKLJUCAJ/OTVORI; 11) TREZOR ključ za oporavak; 12) TREKER PUSTI; 13) VIDEO INFO; 14) VIDEO MOTOR/IZVOZ; 15) PRETVORI U CIR; 16) AMIGA ROMS; 17) PUTANJA; 18) JEDANPOSAO; 19) desni klik gore; 20) SVUDA; 21) INSTALL UPDATE i TACKAPOVRATKA.
+Isto kao lista: 1) FOKUS RAD, dvaput NOTIFY, FOKUS ISKLJUCI; 2) FOKUS DOZVOLI; 3) IGRA ON/OFF; 4) ZVUKPROFIL TIHO DO; 5) UMESTO; 6) RIZNICA DOSEG; 7) CPU FIT; 8) OBELEZIVACI UVEZI html; 9) OBELEZIVACI iz Chrome-a na Windows-u; 10) TREZOR ZAKLJUCAJ/OTVORI; 11) TREZOR ključ za oporavak; 12) TREKER PUSTI; 13) VIDEO INFO; 14) VIDEO MOTOR/IZVOZ; 15) PRETVORI U CIR; 16) AMIGA ROMS; 17) PUTANJA; 18) JEDANPOSAO; 19) desni klik gore; 20) NADJI SVE; 21) INSTALL UPDATE i TACKAPOVRATKA.
 
 ## 4cg. Neo BASIC na srpskom, Tab, skripte koje vode programe, makroi, Plumber, omiljeni, piktogrami, tabele, odlazna pošta (24. decembar 2026, runda 12)
 
@@ -768,6 +768,29 @@ Prvo lista 4ca (O programu mora da pokaže ovaj build). Pokreni instalirani Neo 
 
 Isto kao spisak: 1) birač u dve kolone; 2) Spectrum; 3) CLASH; 4) Win+L kroz nove izglede; 5) ICE tačkice i zeleni pokazivač; 6) POINTER THEME; 7) uređivač pokazivača; 8) tvoj pokazivač posle restarta; 9) ACCESS SCALE; 10) red čitača; 11) ACCESS TEXT; 12) ACCESS LARGE; 13) auto tokom BACKUP-a; 14) Nije pomoglo; 15) PERO NEW i VIEW; 16) PDF, EPUB, HTML; 17) PERO MODE
 
+## 4cb. Brzi panel, poništi i ponovi, jedna pretraga, Šta sad?, podešavanja ovog programa, tri strane, sat na listiće i brojčanik, manje animacija, izgled Starke, budžet brzine, sat na Traci po tvojoj zoni, nema više „Lite" (23. decembar 2026, koraci 919, 920, 921, 922, 923, 991, 992, 993, 996, 998)
+
+Pokreni instalirani Neo osvežen novim fajlovima (INSTALL UPDATE ili Neo meni › Osveži Neo sa fleša). Prvo pogledaj Neo meni › O sistemu: datum builda mora biti 23. decembar 2026 ili kasniji, inače nadogradnja nije stigla na disk. Traje oko 20 minuta. **Zapiši BitLocker ključ za oporavak pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Restartuj i gledaj meni za start (GRUB i Neo loader) | Nijedna stavka ni naslov ne kaže *Lite*; stavke kažu *Neo Boing Platinum OS* |
+| 2 | Klikni malo dugme pored sata na Traci, pa **Win+A** | Brzi panel se otvara i zatvara: Wi-Fi, Bluetooth, zvuk, tiho, Ne uznemiravaj, izgled, jezik, ćirilica/latinica, efekti; klik na sam sat i dalje pokazuje datum |
+| 3 | `QUICK mute on`, `QUICK dnd on`, pa `NOTIFY test` | *Tiho: uključeno*, *Ne uznemiravaj: uključeno*; obaveštenje ne iskače; `QUICK dnd off` ih vraća |
+| 4 | `RENAME RAM:a RAM:b` (prvo napravi `RAM:a` sa `ECHO >RAM:a zdravo`), pa **Win+U** na stolu, pa **Win+R** | Poništi vraća staro ime, ponovi novo; `UNDO LIST` pokazuje korake |
+| 5 | `SETENV SAVE look ice`, pa `UNDO` | Izgled se vraća na prethodni |
+| 6 | **Win+Space**, ukucaj `pristupacnost` (bez kvačica), Enter | `FIND ALL` pokazuje podešavanja Pristupačnosti, temu pomoći i komande; isto sa `приступачност` |
+| 7 | `TYPE RAM:nema`, pa `WHATNOW` i `WHATNOW DO` | Jedna mirna rečenica (*Fajl ne postoji*) i jedna predložena radnja, koju `WHATNOW DO` izvršava |
+| 8 | Otvori Gramofon, desni klik na naslov prozora › *Podešavanja ovog programa*, pa **Win+,** (zarez) | Oba otvaraju podešavanja Gramofona (`PREFS HERE Gramophone`) |
+| 9 | `DESK PAGES 3`, `DESKPAGE 1`, `DESKPAGE 3`, klikni traku strana | Traka *Rad · Omiljeno · Igra* na stolu; strana se menja klikom i komandom; `DESK PAGES 1` je sklanja |
+| 10 | `CLOCK DIGITAL`, `METER GAUGES ON`, otvori Merač | Pločica sata pokazuje sat na listiće; Merač pokazuje brojčanik za procesor; `CLOCK ANALOG` i `METER GAUGES OFF` vraćaju |
+| 11 | `EFFECTS`, `EFFECTS MORE`, otvori i zatvori prozor, `EFFECTS FEWER` | *Animacije: manje* podrazumevano; sa MORE pokret je duži i živahniji; FEWER je miran i kratak |
+| 12 | **Win+L** dok ne dođe izgled *Starke*, ili `SETENV SAVE look starke` | Belo sa jakom crvenom, debela slova, ravno; restart: izgled ostaje |
+| 13 | `TZ Europe/Belgrade`, pogledaj sat na Traci | Traka pokazuje lokalno vreme (zimi sat ispred UTC-a); red sa datumom kaže *(lokalno)* |
+| 14 | `SPEED`, pa `SPEED BUDGET` | Vremena ovog starta (kernel, sto, prompt) pored granica; *u budžetu* ili koje je preko; slika |
+| 15 | `INSTALL GROUPS` | Izbor kaže *Malo*, nigde *Lite* |
+
+Isto kao spisak: 1) Nijedna stavka ni naslov ne kaže Lite; 2) Brzi panel se otvara i zatvara: Wi-Fi, Bluetooth, zvuk, tiho, Ne uznemiravaj, izgled, jezik, ćirilica/latinica, efekti; 3) Tiho: uključeno, Ne uznemiravaj: uključeno; 4) Poništi vraća staro ime, ponovi novo; 5) Izgled se vraća na prethodni; 6) `FIND ALL` pokazuje podešavanja Pristupačnosti, temu pomoći i komande; 7) Jedna mirna rečenica (Fajl ne postoji) i jedna predložena radnja, koju `WHATNOW DO` izvršava; 8) Oba otvaraju podešavanja Gramofona (`PREFS HERE Gramophone`); 9) Traka Rad · Omiljeno · Igra na stolu; 10) Pločica sata pokazuje sat na listiće; 11) Animacije: manje podrazumevano; 12) Belo sa jakom crvenom, debela slova, ravno; 13) Traka pokazuje lokalno vreme (zimi sat ispred UTC-a); 14) Vremena ovog starta (kernel, sto, prompt) pored granica; 15) Izbor kaže Malo, nigde Lite.
 ## 4ca. Popravke iz testa S-172 (23. decembar 2026)
 
 **Prvo proveri koji Neo je na disku.** Na slikama iz testa O sistemu kaže *test build 2026-12-17, d182127*: to je build pre S-172, pa USB zvuk (korak 689) i Dijanina dobrodošlica (korak 899) još nisu stigli na tvoj disk, a lista 4bz još nije probana. Osveži Neo novim fajlovima (`INSTALL UPDATE` ili Neo meni › *Osveži Neo sa fleša*), pa ova lista. **Zapiši BitLocker ključ za oporavak pre testa.** Traje oko 10 minuta.

@@ -93,3 +93,5 @@ Vlasnik je tražio (13. decembar 2026) plan po fazama i po mesecima od sada, sa 
 Uzor za uputstvo i video je ton *Računara u vašoj kući* (1984), čiji su tekstovi korak po korak naučili jednu generaciju da kod kuće sklopi Galaksiju (Galaksija samo kao istorija, nikad kao prethodnik Nea). Lekcije prate nastavni plan informatike za osnovnu školu; sve latinicom i ćirilicom. Kanali za nastavnike (grupe i forumi nastavnika informatike u Srbiji) su u planu promocije i koriste se samo uz vlasnikovo odobrenje.
 
 Inspirisano: BBC Computer Literacy Project i BBC Micro u školama (BBC, Velika Britanija, 1981), Apple II u učionicama i MECC (SAD, 1978 i kasnije), Scratch i njegov desktop editor bez interneta (MIT, 2007 i kasnije), Veyon (2017, ranije iTALC 2004).
+
+Koraci (23. decembar 2026): most ka školskom serveru (Moodle, Nextcloud) je korak **1028** u 1.1, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).

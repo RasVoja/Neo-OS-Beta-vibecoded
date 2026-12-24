@@ -18,3 +18,5 @@ RISC OS shaped the Bar and drag-to-save in Neo. This page lists what else is wor
 ## Order
 
 R3 and R4 are cheap and come with the desktop. R6 and R7 are evaluations, decided after M2.
+
+Steps (23 December 2026, the owner: *"Add all"*): R4 **1064** in 1.1, R7 **1065** in 1.2, [ROADMAP-1.0.md](ROADMAP-1.0.md).

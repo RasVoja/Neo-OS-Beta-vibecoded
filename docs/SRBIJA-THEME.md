@@ -13,9 +13,9 @@ The humour is self-ironic and friendly, about everyday life, computers and ourse
 | Serbian Cyrillic keyboard layout and font check | 374 | **done** (3 Dec. 2026): layout in Alt+Shift and on the Bar, Neo DOS shows UTF-8 text; the bitmap font has all 30 letters (upright only); the OFL font with `locl SRB` comes with the theme kit |
 | Quick language switch by the clock, Cyrillic as a choice | 372 | queued |
 | Bilingual Neo DOS | 373 | queued |
-| Theme kit T1 to T12 (every look's parts) | 425 to 427 | queued |
+| Theme kit T1 to T12 (every look's parts) | 1051 to 1053 | queued |
 
-The same as text: this look waits for step 374 (the Cyrillic layout and a font with real Serbian letter forms), for steps 372 and 373 (Cyrillic as a language choice and Neo DOS in two languages) and for the theme kit of steps 425 to 427. Before those, only the drawings and the dictionary text can be prepared.
+The same as text: this look waits for step 374 (the Cyrillic layout and a font with real Serbian letter forms), for steps 372 and 373 (Cyrillic as a language choice and Neo DOS in two languages) and for the theme kit of steps 1051 to 1053. Before those, only the drawings and the dictionary text can be prepared.
 
 **The font has to be Serbian, not only Cyrillic.** Serbian and Macedonian write italic *б, г, д, п, т* differently from Russian, and upright *б* differs too. The chosen OFL font must carry the OpenType `locl` forms for `SRB` and the UI must ask for them, or every italic title in this look will look Russian. Step 374 checks this; this look is the first that depends on it.
 

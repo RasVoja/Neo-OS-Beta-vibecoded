@@ -50,3 +50,5 @@ Sloj API-ja čeka da Neo pređe na Genode i seL4 (odluka 0001), da bi se pisao j
 - Scalos: [Wikipedia](https://en.wikipedia.org/wiki/Scalos), [SourceForge](https://sourceforge.net/projects/scalos/)
 - Janus-UAE: [SourceForge](https://sourceforge.net/projects/janus-uae/)
 - FS-UAE: [fs-uae.net](https://next.fs-uae.net/download/source)
+
+Koraci (23. decembar 2026): A1 do A9 su koraci **1003 do 1011** u 1.0 (A1 1003, A2 1004, A3 1005, A4 1006, A5 1007, A6 1008, A7 1009, A8 1010, A9 1011), [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). A10 i A11 zadržavaju svoje korake (128, 129, 490 do 494).

@@ -31,12 +31,13 @@ fn run_hello_rust(file: &[u8]) -> bool {
 
 /// Frames in use beyond what the heap grew by since `free`/`heap`.
 fn leaked_since(free: usize, heap: usize) -> i64 {
-    let now = mem::heap::stats().mapped;
-    let heap_frames = (now - heap) as u64 / mem::PAGE_SIZE;
-    // A heap that grew past a 2 MiB line also took a page-table frame
-    // for the new stretch: that is the heap's, not a leak.
-    const TABLE_SPAN: usize = 2 * 1024 * 1024;
-    let tables = now.div_ceil(TABLE_SPAN) - heap.div_ceil(TABLE_SPAN);
+    let mapped = mem::heap::stats().mapped;
+    let heap_frames = (mapped - heap) as u64 / mem::PAGE_SIZE;
+    // A heap that grows past a 2 MiB line also takes one page-table frame
+    // for the new range; that is the heap's too, not a leak (it showed when
+    // the programs on the disk grew, 24 December 2026).
+    let line = |m: usize| (crate::arch::HEAP_BASE + m as u64).saturating_sub(1) / (2 << 20);
+    let tables = if mapped > heap { line(mapped) - line(heap) } else { 0 };
     free as i64 - mem::frame::free_frames() as i64 - heap_frames as i64 - tables as i64
 }
 

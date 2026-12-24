@@ -630,10 +630,10 @@ With the ISO at 4 %. **Write down your BitLocker key before the test.** About 25
 | 17 | `PATHBAR DH0:s/startup` | *DH0: › s › startup* and what is beside each part |
 | 18 | `ONEJOB ON`, `WIZARD language`, Q to stop, `ONEJOB OFF` | the guide's name large in a frame |
 | 19 | On the desk, right click in the top band of the screen where no window is | the menu above the pointer pulls down (the first one when no title is above) |
-| 20 | `ANYWHERE bench` | the command, the help topic and the settings with that word |
+| 20 | `FIND ALL bench` | the command, the help topic and the settings with that word |
 | 21 | `INSTALL UPDATE` from the new stick (as before), restart, look at the first lines, then `RESTOREPOINT` | *Restore point: N settings kept* before the update; after the restart *Neo was updated…* once; RESTOREPOINT shows the date. **About** must show the new build |
 
-Same as a list: 1) FOCUS WORK, NOTIFY twice, FOCUS OFF; 2) FOCUS ALLOW; 3) GAMEMODE ON/OFF; 4) SOUNDPROFILE SILENT UNTIL; 5) INSTEAD; 6) TREASURY REACH; 7) CPU FIT; 8) BOOKMARKS IMPORT html; 9) BOOKMARKS from Chrome on Windows; 10) VAULT LOCK/OPEN; 11) VAULT recovery key; 12) TRACKER PLAY; 13) VIDEO INFO; 14) VIDEO ENGINE/PRESETS; 15) CONVERT TO CYR; 16) AMIGA ROMS; 17) PATHBAR; 18) ONEJOB; 19) right click at the top; 20) ANYWHERE; 21) INSTALL UPDATE and RESTOREPOINT.
+Same as a list: 1) FOCUS WORK, NOTIFY twice, FOCUS OFF; 2) FOCUS ALLOW; 3) GAMEMODE ON/OFF; 4) SOUNDPROFILE SILENT UNTIL; 5) INSTEAD; 6) TREASURY REACH; 7) CPU FIT; 8) BOOKMARKS IMPORT html; 9) BOOKMARKS from Chrome on Windows; 10) VAULT LOCK/OPEN; 11) VAULT recovery key; 12) TRACKER PLAY; 13) VIDEO INFO; 14) VIDEO ENGINE/PRESETS; 15) CONVERT TO CYR; 16) AMIGA ROMS; 17) PATHBAR; 18) ONEJOB; 19) right click at the top; 20) FIND ALL; 21) INSTALL UPDATE and RESTOREPOINT.
 
 ## 4cg. Neo BASIC in Serbian, Tab, scripts that drive programs, macros, the Plumber, favourites, pictograms, tables, the outbox (24 December 2026, round 12)
 
@@ -768,6 +768,29 @@ Do list 4ca first (About must show this build). Start the installed Neo updated 
 
 Same as a list: 1) the chooser in two columns; 2) Spectrum; 3) CLASH; 4) Win+L through the new looks; 5) ICE stipple and green pointer; 6) POINTER THEME; 7) the pointer editor; 8) your pointer after a restart; 9) ACCESS SCALE; 10) the reader line; 11) ACCESS TEXT; 12) ACCESS LARGE; 13) the car during BACKUP; 14) Did not help; 15) QUILL NEW and VIEW; 16) PDF, EPUB, HTML; 17) QUILL MODE
 
+## 4cb. Quick panel, undo and redo, one search, What now?, settings of this program, three pages, flip clock and dial, fewer animations, the Starke look, speed budget, Bar clock in your time zone, no more "Lite" (23 December 2026, steps 919, 920, 921, 922, 923, 991, 992, 993, 996, 998)
+
+Start the installed Neo updated with the new files (INSTALL UPDATE, or Neo menu › Update Neo from a flash stick). First check Neo menu › About: the build date must be 23 December 2026 or later, otherwise the update did not reach the disk. Takes about 20 minutes. **Write your BitLocker recovery key down before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Restart and watch the start menu (GRUB and the Neo loader) | No entry or title says *Lite*; the entries say *Neo Boing Platinum OS* |
+| 2 | Click the small button next to the Bar's clock, then **Win+A** | The Quick panel opens and closes: Wi-Fi, Bluetooth, sound, mute, Do not disturb, look, language, Cyrillic/Latin, effects; a click on the clock itself still shows the date |
+| 3 | `QUICK mute on`, `QUICK dnd on`, then `NOTIFY test` | *Mute: on*, *Do not disturb: on*; the notification does not pop up; `QUICK dnd off` brings them back |
+| 4 | `RENAME RAM:a RAM:b` (make `RAM:a` first with `ECHO >RAM:a hi`), then **Win+U** on the desk, then **Win+R** | Undo gives the old name back, redo the new one; `UNDO LIST` shows the steps |
+| 5 | `SETENV SAVE look ice`, then `UNDO` | The look goes back to the one before |
+| 6 | **Win+Space**, type `pristupacnost` (no diacritics), Enter | `FIND ALL` shows the Accessibility settings, the help topic and the commands; the same with `приступачност` |
+| 7 | `TYPE RAM:nema`, then `WHATNOW` and `WHATNOW DO` | One calm sentence (*The file is not there*) and one suggested action, which `WHATNOW DO` runs |
+| 8 | Open Gramophone, right-click its title bar › *Settings of this program*, then **Win+,** (comma) | Both open the Gramophone settings (`PREFS HERE Gramophone`) |
+| 9 | `DESK PAGES 3`, `DESKPAGE 1`, `DESKPAGE 3`, click the page strip | A strip *Work · Favourites · Play* on the desk; the page changes with a click and the command; `DESK PAGES 1` takes it away |
+| 10 | `CLOCK DIGITAL`, `METER GAUGES ON`, open Meter | The clock tile shows a flip clock; Meter shows a dial for the processor; `CLOCK ANALOG` and `METER GAUGES OFF` go back |
+| 11 | `EFFECTS`, `EFFECTS MORE`, open and close a window, `EFFECTS FEWER` | *Animations: fewer* by default; with MORE the motion is longer and livelier; FEWER is calm and short |
+| 12 | **Win+L** until the *Starke* look comes, or `SETENV SAVE look starke` | White with strong red, bold type, flat; restart: the look stays |
+| 13 | `TZ Europe/Belgrade`, look at the Bar's clock | The Bar shows local time (an hour ahead of UTC in winter); the date line says *(local)* |
+| 14 | `SPEED`, then `SPEED BUDGET` | The start times from this start (kernel, desk, prompt) next to the limits; *within budget* or which one is over; photo |
+| 15 | `INSTALL GROUPS` | The choice says *Small*, nowhere *Lite* |
+
+Same as a list: 1) No entry or title says Lite; 2) The Quick panel opens and closes: Wi-Fi, Bluetooth, sound, mute, Do not disturb, look, language, Cyrillic/Latin, effects; 3) Mute: on, Do not disturb: on; 4) Undo gives the old name back, redo the new one; 5) The look goes back to the one before; 6) `FIND ALL` shows the Accessibility settings, the help topic and the commands; 7) One calm sentence (The file is not there) and one suggested action, which `WHATNOW DO` runs; 8) Both open the Gramophone settings (`PREFS HERE Gramophone`); 9) A strip Work · Favourites · Play on the desk; 10) The clock tile shows a flip clock; 11) Animations: fewer by default; 12) White with strong red, bold type, flat; 13) The Bar shows local time (an hour ahead of UTC in winter); 14) The start times from this start (kernel, desk, prompt) next to the limits; 15) The choice says Small, nowhere Lite.
 ## 4ca. Fixes from the S-172 test (23 December 2026)
 
 **First check which Neo is on the disk.** In the test photos About says *test build 2026-12-17, d182127*: that is a build from before S-172, so the USB sound (step 689) and Dijana's welcome (step 899) have not reached your disk yet, and list 4bz has not been tried. Update Neo with the new files (`INSTALL UPDATE`, or Neo menu › *Update Neo from a flash stick*), then this list. **Write your BitLocker recovery key down before the test.** Takes about 10 minutes.

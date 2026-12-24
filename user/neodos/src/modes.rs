@@ -44,9 +44,6 @@
 //! - `ONEJOB ON|OFF` (SR `JEDANPOSAO`, step 995, first part): one large
 //!   heading, one main action, for the wizards. Inspired by: the Puma Phone
 //!   (2010), Windows 8 *one thing at a time* screens.
-//! - `ANYWHERE <word>` (SR `SVUDA`, step 921, first part): one search over
-//!   commands, help topics, settings words and file names.
-//!   Inspired by: Spotlight (Mac OS X 10.4, 2005), KRunner (KDE, 2008).
 //!
 //! End user: one word turns a mode on, OFF turns it off. Power user: the
 //! allow list, the *until* times, the files behind each (all in ENVARC:).
@@ -1550,73 +1547,4 @@ pub fn onejob(arg: &str) {
     heading(tr("Jedan posao", "One job").as_str());
     println!("{} {}", tr("Sada:", "Now:"), if onejob_on() { "on" } else { "off" });
     println!("ONEJOB ON|OFF");
-}
-
-// ------------------------------------------------------------ ANYWHERE
-
-pub fn anywhere(shell: &Shell, arg: &str) {
-    let w = arg.trim();
-    if w.len() < 2 {
-        println!("ANYWHERE <{}>", tr("reč", "word"));
-        return;
-    }
-    let mut any = 0;
-    let mut line = crate::Txt::new();
-    for c in crate::COMMANDS.iter().filter(|c| contains_ci(c, w)).take(12) {
-        if any > 0 {
-            line.push(", ");
-        }
-        line.push(c);
-        any += 1;
-    }
-    if any > 0 {
-        println!("{} {}", tr("Naredbe:", "Commands:"), line.as_str());
-    }
-    for t in neo_rt::help::TOPICS.iter() {
-        if contains_ci(t.key, w)
-            || contains_ci(t.name.0, w)
-            || contains_ci(t.name.1, w)
-            || contains_ci(t.learn.1, w)
-            || contains_ci(t.learn.0, w)
-        {
-            println!("{} {} (HELP {})", tr("Pomoć:", "Help:"), tr(t.name.0, t.name.1), t.key);
-            any += 1;
-        }
-    }
-    let mut files = crate::Txt::new();
-    let mut nf = 0;
-    let dir = VOLUMES[crate::DH0].1;
-    let mut name = [0u8; 100];
-    let mut index = 0;
-    while let Ok(n) = neo_rt::list(dir, index, &mut name) {
-        index += 1;
-        let f = core::str::from_utf8(&name[..n.min(name.len())]).unwrap_or("");
-        if contains_ci(f, w) && nf < 10 {
-            if nf > 0 {
-                files.push(", ");
-            }
-            files.push("DH0:");
-            files.push(f);
-            nf += 1;
-        }
-    }
-    if nf > 0 {
-        println!("{} {}", tr("Fajlovi:", "Files:"), files.as_str());
-        any += nf;
-    }
-    let _ = shell;
-    let mut q = crate::Txt::new();
-    q.push("find ");
-    q.push(w);
-    println!("{}", tr("Podešavanja:", "Settings:"));
-    crate::prefs::command(q.as_str());
-    if any == 0 {
-        println!(
-            "{}",
-            tr(
-                "Van podešavanja ništa; SEARCH traži i u sadržaju fajlova.",
-                "Nothing outside settings; SEARCH looks inside files too."
-            )
-        );
-    }
 }

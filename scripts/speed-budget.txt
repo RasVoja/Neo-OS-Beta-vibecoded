@@ -1,0 +1,13 @@
+# The speed budget (step 919): the limits a start must keep, in
+# milliseconds, as SPEED BUDGET in Neo DOS and the CI boot test check them.
+# In QEMU on the CI machines; a real PC is measured the same way and the
+# numbers go into the test lists. Over a limit, the check fails unless the
+# pull request says why and the owner raises the limit here.
+# name        limit (ms)
+kernel_ms     2000
+desk_ms       5000
+prompt_ms     8000
+# Key to screen and window open (50 ms and 150 ms) are measured once the
+# desk's test hooks report them; the limits wait here:
+key_ms        50
+window_ms     150

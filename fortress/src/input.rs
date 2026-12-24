@@ -186,7 +186,24 @@ fn desk_key(b: u8, modifiers: u64) -> bool {
     if modifiers & NEO == 0
         || !matches!(
             b.to_ascii_lowercase(),
-            b'\t' | b'h' | b'w' | b'f' | b'm' | b'n' | b'l' | b'e' | b'd' | b'p' | b'r' | 0x1C | 0x1E | 0x1F
+            b'\t'
+                | b'h'
+                | b'w'
+                | b'f'
+                | b'm'
+                | b'n'
+                | b'l'
+                | b'e'
+                | b'd'
+                | b'p'
+                | b'r'
+                | b'u'
+                | b'a'
+                | b' '
+                | b','
+                | 0x1C
+                | 0x1E
+                | 0x1F
         )
     {
         return false;
@@ -194,9 +211,14 @@ fn desk_key(b: u8, modifiers: u64) -> bool {
     // Win+Shift+P a picture of the screen, Win+Shift+R a take (the owner,
     // 18 December 2026: a key, saved to the stick or where GRAB TO says).
     if matches!(b.to_ascii_lowercase(), b'p' | b'r') {
-        if modifiers & SHIFT == 0 {
+        // Win+P alone stays the window's; Win+R alone is redo (step 920),
+        // the desk's like Win+U undo, Win+A the Quick panel (991), Win+Space
+        // one search (921) and Win+, the program's settings (992).
+        if modifiers & SHIFT == 0 && b.eq_ignore_ascii_case(&b'p') {
             return false;
         }
+    }
+    if matches!(b.to_ascii_lowercase(), b'p' | b'r') && modifiers & SHIFT != 0 {
         crate::grab::key(b.eq_ignore_ascii_case(&b'r'));
         DESK_KEYS.fetch_add(1, Ordering::Relaxed);
         return true;

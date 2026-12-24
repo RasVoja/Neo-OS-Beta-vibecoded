@@ -237,3 +237,5 @@ Games use the same help rules as other programs ([HELP.md](HELP.md)): the simple
 ## Concept hardware (separate)
 
 > On the concept computers (Neo 500, 2000, 4000 and the NeoPocket handheld; concept hardware, not needed) each game would also show off a Neo chip or an FPGA core, and Arcade would get FPGA cores. None of this is needed for NBPOS; a build tuned for that hardware would only be an optimisation sub-version ([CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).
+
+Steps (23 December 2026): the classic pack (Solitaire, FreeCell, Hearts, Minesweeper) and the Crystal base game are step **1019** in 1.0; Warblade Neo is step **1038**, 1.3, only once the licence exists, [ROADMAP-1.0.md](ROADMAP-1.0.md).

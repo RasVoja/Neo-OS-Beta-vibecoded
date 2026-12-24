@@ -49,3 +49,5 @@ Nijedan filter nije potpun, a odrasla osoba u blizini i dalje je potrebna. Pre i
 - Prvo traži radnu površinu, Lako raspored i Ključeve u Bravi, pa dolazi posle rada na radnoj površini u redu čekanja iz [HANDOFF.sr.md](HANDOFF.sr.md).
 
 Učenje sa Neom, po verzijama, i kako se promoviše: [LEARNING.sr.md](LEARNING.sr.md).
+
+Koraci (23. decembar 2026): profili korisnika su korak **1021**, a profil Dečja soba korak **1022**, oba u 1.1; delovi za kameru su 741 i 743, dečji Mozak 895, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).

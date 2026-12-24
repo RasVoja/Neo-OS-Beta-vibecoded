@@ -86,4 +86,4 @@
 85 | VIDEO INFO USB0:<file.mp4> | length, picture size and codecs
 86 | CONVERT DH0:t.txt TO CYR, TYPE DH0:t.cir.txt | the text in Cyrillic
 87 | Right click in the top band of the desk, away from windows | the menu above the pointer pulls down
-88 | ANYWHERE bench | the command, its help topic and the settings with that word
+88 | FIND ALL bench | the command, its help topic and the settings with that word
