@@ -602,12 +602,21 @@ pub fn output(arg: &str) {
     if text.lines().any(|l| l == "moving") {
         println!("{}", tr("Zvuk prelazi na izabrani izlaz.", "The sound moves to the chosen output."));
     }
-    if text.lines().any(|l| l == "hdmi not yet") || (chosen == "hdmi" && !any) {
+    let hdmi = text.lines().any(|l| l == "hdmi ready");
+    if hdmi && matches!(chosen, "hdmi" | "auto") {
         println!(
             "{}",
             tr(
-                "HDMI zvuk sa grafičke karte dolazi sa korakom 1274; do tada zvuk ostaje gde jeste.",
-                "HDMI sound from the graphics card comes with step 1274; until then the sound stays where it is."
+                "Zvuk ide na monitor preko HDMI-ja (grafička karta); ZVUK IZLAZ ZVUČNICI ili SLUŠALICE ga vraća na USB kartu.",
+                "The sound goes to the monitor over HDMI (the graphics card); SOUND OUT LINE or FRONT moves it to the USB card."
+            )
+        );
+    } else if chosen == "hdmi" {
+        println!(
+            "{}",
+            tr(
+                "HDMI zvuk sa grafičke karte nije nađen (SOUND kaže zašto); zvuk ostaje na zvučnicima ili slušalicama.",
+                "No HDMI sound found on the graphics card (SOUND says why); the sound stays on the speakers or headphones."
             )
         );
     }

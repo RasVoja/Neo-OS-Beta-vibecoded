@@ -32,6 +32,8 @@ mod grab;
 #[cfg(target_arch = "x86_64")]
 mod hda;
 #[cfg(target_arch = "x86_64")]
+mod hdmiaudio;
+#[cfg(target_arch = "x86_64")]
 mod hid;
 mod mem;
 mod memvol;

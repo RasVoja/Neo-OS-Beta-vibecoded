@@ -336,6 +336,13 @@ pub fn keep(
     *KEPT.lock() = Some(Kept { ctl, slot, slot_ctx, speed, found, ring0, path: String::from(path), vendor, buf });
 }
 
+/// Whether the chosen output is one of the USB card's (line out, the
+/// front jack, its digital out): sound then goes to USB even when the
+/// graphics card's HDMI could play it (step 1389).
+pub fn wants_usb() -> bool {
+    matches!(PREF.load(Ordering::Relaxed), OUT_LINE | OUT_FRONT | OUT_DIGITAL)
+}
+
 /// The output chosen (step 1389): `auto`, `line`, `front`, `hdmi`; the
 /// card moves to the setting that reaches it, if it has one. Returns
 /// what happened, as text, for SOUND OUT.
@@ -354,6 +361,12 @@ pub fn set_output(word: &str) -> String {
     }
     let pref = PREF.load(Ordering::Relaxed);
     let mut out = String::new();
+    // Step 1274: the HDMI codec of the graphics card, asked before the
+    // USB card's locks are taken.
+    let hdmi = crate::hda::hdmi_ready();
+    if hdmi {
+        out += "hdmi ready\n";
+    }
     let kept = KEPT.lock();
     let now = PLAYER.lock().as_ref().map(|p| (p.alt.iface, p.alt.alt));
     match kept.as_ref() {
@@ -372,7 +385,9 @@ pub fn set_output(word: &str) -> String {
             }
             let want = k.found.best().map(|a| (a.iface, a.alt));
             if pref == PREF_HDMI {
-                out += "hdmi not yet\n";
+                if !hdmi {
+                    out += "hdmi not yet\n";
+                }
             } else if want.is_some() && want != now {
                 SWITCH.store(true, Ordering::Relaxed);
                 out += "moving\n";

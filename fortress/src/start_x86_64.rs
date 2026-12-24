@@ -107,6 +107,11 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     }
 
     init_disk(info.cmdline());
+    // Step 1274: the graphics card's audio part on first (Intel Arc), so
+    // its HDMI codec answers when the HD Audio controllers are set up.
+    for line in crate::hdmiaudio::wake(info.cmdline()).lines() {
+        kprintln!("{}", line);
+    }
     // Sound (step 146): an HD Audio controller, its codecs and the way out.
     match hda::init() {
         Some(text) => {
@@ -116,6 +121,7 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
         }
         None => kprintln!("Sound: no HD Audio controller."),
     }
+    crate::hdmiaudio::settle();
     // The network (step 625): LAN and Wi-Fi controllers, the e1000 family
     // set up; the address comes by DHCP when NET first asks.
     for line in net::init().lines() {
@@ -501,7 +507,11 @@ fn self_test() {
     // Step 1389: which jack each USB sound setting reaches.
     let ua = usbaudio::self_test();
     kprintln!("Self-test: USB sound outputs {}", if ua { "ok" } else { "FAILED" });
-    let hd = hd && ua;
+    // Step 1274: the Arc card ids, HDMI clocks and the audio InfoFrame.
+    let hm =
+        crate::hdmiaudio::self_test() && crate::hda::audio_infoframe().iter().fold(0u8, |a, &b| a.wrapping_add(b)) == 0;
+    kprintln!("Self-test: HDMI sound {}", if hm { "ok" } else { "FAILED" });
+    let hd = hd && ua && hm;
 
     arch::exit_qemu(
         bp && fr
