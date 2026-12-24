@@ -174,6 +174,23 @@ Usvojeno 23. decembra 2026 (vlasnik: *„Prihvatamo sve”*), samo dokumentacija
 | 1077 | **FreeGEOS u Arkadi** (G12): opcioni paket, PC GEOS kancelarija u DOSBox-u, pokreće se iz Arkada › Klasici kancelarije; Neo srpski prevod ide upstream (787); Neo DOS `ARCADE FREEGEOS` | FreeGEOS (bluewaysw, Apache-2.0, od 2016); Breadbox Ensemble (2001. do 2009); GeoWorks Ensemble (GeoWorks, PC, 1990) | 1 č-m |
 | | **Tema 5 ukupno** | | **6,5 č-m** |
 
+## Tema 6: pravi FilmCraft i PhotoCraft sa Neo GUI-jem (koraci 1324 do 1326)
+
+Vlasnik je tražio (24. decembar 2026): *„U 1.3 treba da ponudimo i pravi FilmCraft i PhotoCraft sa Neo GUI-jem.”* Samo dokumentacija, ništa nije kodirano. **FilmCraft** (video) i **PhotoCraft** (slike) su ArtCraft-ovi programi (storytold/artcraft, pisani u Rust-u, MIT ili Apache-2.0; u oktobru 2026. FilmCraft je bio na 0.6, a PhotoCraft na 0.7, oba alfa; proverava se ponovo pre početka rada). Neo programi su 4. decembra 2026. preimenovani u NeoFilm i NeoPhoto da se imena ne sudaraju. **Imena odlučena** (vlasnik, 24. decembar 2026): sobe se prikazuju kao **FilmCraft** i **PhotoCraft** uz *by ArtCraft*, u menijima, O programu i Pomoći.
+
+**Nema novog Neo programa.** FilmCraft ulazi kao **soba u NeoFilm-u**, a PhotoCraft kao **soba u NeoPhoto-u**, isto kao što je Krita soba za slikanje u NeoPhoto-u (1207). Korak **1027** u 1.1 ostaje: on donosi ArtCraft programe u njihovom izgledu; ovi koraci 1.3 im daju **Neo GUI**. NeoFilm Pro (Kdenlive, 1100) takođe ostaje; provera 1101 sada pita i da li FilmCraft može da preuzme nivo Pro.
+
+**Bez AI iz oblaka.** Isporučuje se samo lokalno uređivanje. Generativne funkcije ArtCraft Studija koje traže nalog ili model u oblaku se ne isporučuju i nisu povezane; jedini pomoćnik je offline Neo asistent (668 do 672), gde odgovara.
+
+| Korak | Šta | DOS / GUI / BASIC | Inspirisano (izvor, platforma, godina) | Oko |
+| --- | --- | --- | --- | --- |
+| 1324 | **FilmCraft sa Neo GUI-jem, soba FilmCraft u NeoFilm-u**: Neo Kit prozor (`neo-ui.library`) nad FilmCraft-ovim Rust motorom, Neo traka menija gore, Jednostavan izgled i nivoi Brzo, Vođeno i Stručno (1093, 1094, 1118), tamna tema *Montažna sala*, srpska ćirilica i latinica, prečice sa Win tasterom (nijedna na Z ili Y), fajlovi kroz datatipove i Ormar, izvoz kroz video motor koraka 1097; projekti idu u Shotcut i Kdenlive i nazad kroz OpenTimelineIO (1099); srpski paket natpisa (1096) radi i ovde | NeoFilm › Soba › *FilmCraft*; `FILM ROOM FILMCRAFT fajl`; `FILM "filmcraft", fajl$` | FilmCraft (ArtCraft, Rust, 2026); Kdenlive (KDE, Linux, 2002); MovieShop (Amiga, 1990-e, za proveru) | 4 č-m |
+| 1325 | **PhotoCraft sa Neo GUI-jem, soba PhotoCraft u NeoPhoto-u**: slojevi, maske i podešavanja u Neo Kit panelima, Jednostavan izgled sa glavnim radnjama napred i Stručnim nivoom na jedan klik, Neo prozori za fajlove i pomoć, olovke i table (1001, 635 do 654), srpski meniji, slike pravo iz Albuma | NeoPhoto › Soba › *PhotoCraft*; `NEOPHOTO PHOTOCRAFT fajl`; `PHOTO "photocraft", fajl$` | PhotoCraft (ArtCraft, Rust, 2026); GIMP (GNOME, Linux, 1996); ImageFX (Amiga, 1990-e, za proveru) | 3,5 č-m |
+| 1326 | **Gradnja, upstream i provera**: nativna Rust gradnja prvo za x86_64 (ARM se gradi, netestirano), crtanje kroz Neo RTG i Vulkan gde može, inače u Linux kutiji; provera bez oblaka (bez naloga, bez mrežnog poziva bez pitanja); srpski prevod i Neo GUI zakrpe nude se upstream-u (787, 788); najnovije izdanje se uzima svake runde uz 732; stavka u Riznici i *Inspirisano* u O programu | Riznica › *FilmCraft i PhotoCraft*; `INSTALL ARTCRAFT`; `INSTALL "artcraft"` | Upstream kao standardan put (Neo, 787 i 788) | 1,5 č-m |
+| | **Tema 6 ukupno** | | | **9 č-m** |
+
+**Za krajnjeg korisnika:** jedan klik, *Soba › FilmCraft* ili *Soba › PhotoCraft*, otvara isti fajl u Jednostavnom izgledu. **Za stručnog korisnika:** nivo Stručno pokazuje ceo skup panela FilmCraft-a ili PhotoCraft-a i njihove prečice. **Prilagođavanje:** svaka soba čuva svoj izgled, raspored panela i set tastera po profilu (`ENVARC:film/filmcraft`, `ENVARC:photo/photocraft`). **Srpski ugao:** srpski prevod ide upstream-u ArtCraft-u, a izgled *Yugo VHS* i srpski natpisi iz 1096 su u sobi FilmCraft od prvog dana.
+
 ## Veličina verzije 1.3
 
 | Deo | Oko |
@@ -188,9 +205,10 @@ Usvojeno 23. decembra 2026 (vlasnik: *„Prihvatamo sve”*), samo dokumentacija
 | Ideje iz WildOS-a i HarmonyOS-a, koraci 1191, 1198, 1199 (dodato 23. decembra 2026) | 9 č-m |
 | Mozak i Pitaj Neo zajedno: tvoji paketi znanja i zajednička polica, koraci 1171 i 1172 ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md), 23. decembar 2026) | 2,5 č-m |
 | Vajar: Blender kao opcioni 3D paket, korak 1209 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1207 do 1210, nekadašnji Pro paket; dodato 23. decembra 2026) | 2,5 č-m |
+| Tema 6: pravi FilmCraft i PhotoCraft sa Neo GUI-jem, koraci 1324 do 1326 (dodato 24. decembra 2026) | 9 č-m |
 | Zaključna runda pomoći za 1.3, korak 1333 (to je red pomoći od 3 č-m, sada sa brojem; 24. decembar 2026). Usvojeno 24. decembra 2026: još ideja za menije sa Amige 1341 (1,5 č-m). NBPOS u kartici pregledača 1342 (3 č-m), samo veb demo u promociji 1.3, uz napomenu da je emulacija; Neo na pravom računaru radi znatno brže, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) koraci 1327 do 1342 | 7,5 č-m |
-| **1.3 ukupno** | **oko 144,75 č-m** (oko 2,6 % od 1.0, sa zaključnom rundom pomoći 1333, 1341 i 1342); 189,75 do 234,75 č-m ako tri stavke pređu iz 1.2 |
+| **1.3 ukupno** | **oko 153,75 č-m** (oko 2,7 % od 1.0, sa FilmCraft-om i PhotoCraft-om 1324 do 1326, zaključnom rundom pomoći 1333, 1341 i 1342); 198,75 do 243,75 č-m ako tri stavke pređu iz 1.2 |
 
-**Sledeći slobodan korak posle ove strane: 1200** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 koraci Mozga i Pitaj Neo ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md)); 1173 do 1184 drže koraci Enforcer-a, a 1185 do 1199 koraci iz WildOS-a i HarmonyOS-a, pa je sledeći slobodan broj **1200**.
+**Sledeći slobodan korak danas: 1327** (tema 6 uzima 1324 do 1326, 24. decembar 2026; main je koristio brojeve do 1323). Starija napomena: **sledeći slobodan korak posle ove strane: 1200** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 koraci Mozga i Pitaj Neo ([BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md)); 1173 do 1184 drže koraci Enforcer-a, a 1185 do 1199 koraci iz WildOS-a i HarmonyOS-a, pa je sledeći slobodan broj **1200**.
 
 Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).

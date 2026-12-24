@@ -56,7 +56,7 @@ Dve stare reference u ADDITIONS-REVIEW su zastarele: "Centrala tema 382 do 385" 
 | Profili korisnika: dečji, običan, pro | ROADMAP-1.0 tabela veličina | 1.1 | NEMA (4 do 6 č-m) |
 | Language, Application i Theme SDK | ROADMAP-1.0 tabela veličina, WIZARDS | 1.1 | NEMA (16 do 30 č-m) |
 | Pun nativni office nad LibreOfficeKit-om | ROADMAP-1.0 tabela veličina, neo-1.1 spisak | 1.1 | NEMA (oko 92 č-m; DOCX i ODT u Peru su Perova polovina 766, u 1.0) |
-| Pro izdanja na ArtCraft-u (NeoFilm Pro, NeoPhoto Pro) | ROADMAP-1.0 tabela veličina | 1.1 | NEMA (ime još otvoreno) |
+| Pro izdanja na ArtCraft-u (FilmCraft i PhotoCraft by ArtCraft) | ROADMAP-1.0, ROADMAP-1.3 | 1.1, Neo GUI u 1.3 | 1027, 1324 do 1326 (imena odlučena 24. decembra 2026) |
 | Otvoreni prevodilac desnim klikom | FEATURES 3 | 1.0 | NEMA (samo NPU deo u 642) |
 | Pasijans i Minolovac, osnovna igra Kristal | GAMES | 1.0 (Lite) | NEMA |
 | Warblade Neo | GAMES | kad bude licence | NEMA |
