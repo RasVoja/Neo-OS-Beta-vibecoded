@@ -3079,13 +3079,21 @@ fn layout_box_at() -> Rect {
 fn time_box_at() -> Rect {
     (desk_w() - 62, desk_h() - 34, 56, 28)
 }
-/// The language button on the Bar (step 615), left of Dijana and of the
+/// The language button (step 615), left of Dijana and of the
 /// ICE RESET square: one click, the next language of the desk. Also in the
 /// Neo menu and the View pull-down.
 /// Inspired by: the language bar of Windows XP (2001) and the input menu of
 /// Mac OS X (2001), as a button of its own, not under the clock.
+/// With the menu bar on, it sits at the bar's right end, apart from the
+/// keyboard layout on the Bar (the owner's choice after the S-172 test, 23
+/// December 2026: the two looked alike side by side); without it, on the
+/// Bar as before.
 fn lang_box_at() -> Rect {
-    (desk_w() - 276, desk_h() - 32, 32, 24)
+    if mbar_on() {
+        (desk_w() - 44, 2, 38, MBAR_H - 4)
+    } else {
+        (desk_w() - 276, desk_h() - 32, 32, 24)
+    }
 }
 static LANG_CLICKED: AtomicBool = AtomicBool::new(false);
 /// The processor's temperature on the Bar (step 209), left of the language
@@ -3097,6 +3105,9 @@ fn temp_box_at() -> Rect {
 }
 static TEMP_CLICKED: AtomicBool = AtomicBool::new(false);
 static CLOCK_CLICKED: AtomicBool = AtomicBool::new(false);
+/// Neo DOS's X was clicked: it went to the Bar, and Dijana says why (the
+/// S-172 test, 23 December 2026: "X does not close, it minimises").
+static DOS_X_CLICKED: AtomicBool = AtomicBool::new(false);
 
 /// The language button's word: S·E (both), ENG, SRP, СРП.
 fn lang_short(l: u64) -> &'static str {
@@ -3801,7 +3812,8 @@ fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
     };
     let picked = lang::pick_joined(name);
     let n = picked.as_str().chars().count() as i32;
-    s.text(desk_w() - 12 - n * 8, 4, picked.as_str(), 1, pal().muted);
+    s.text(lang_box_at().0 - 10 - n * 8, 4, picked.as_str(), 1, pal().muted);
+    draw_lang_box(s);
     if open == 0 {
         return;
     }
@@ -4078,11 +4090,11 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
         degree(s, end + 1, y + 4, 1, heat_colour(h));
         s.text(end + 6, y + 4, "C", 1, heat_colour(h));
     }
-    // The language button (step 615): the desk's language in three letters.
-    let (x, y, w, bh) = lang_box_at();
-    s.rect(x, y, w, bh, pal().page);
-    s.frame(x, y, w, bh, pal().line);
-    s.text(x + 4, y + 4, lang_short(lang::get()), 1, pal().ink);
+    // The language button (step 615): the desk's language in three letters
+    // (in the menu bar when it is on).
+    if !mbar_on() {
+        draw_lang_box(s);
+    }
     let (x, y, w, bh) = layout_box_at();
     let layout = LAYOUT.load(Ordering::Relaxed);
     let serbian = layout != 0;
@@ -4091,6 +4103,13 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     // US, SR (Latin), СР (Cyrillic): both scripts alike.
     let name = ["US", "SR", "СР"][layout.min(2) as usize];
     s.text(x + 10, y + 4, name, 1, if serbian { pal().page } else { pal().ink });
+}
+
+fn draw_lang_box(s: &Screen) {
+    let (x, y, w, bh) = lang_box_at();
+    s.rect(x, y, w, bh, pal().page);
+    s.frame(x, y, w, bh, pal().line);
+    s.text(x + (w - 24) / 2, y + (bh - 16) / 2, lang_short(lang::get()), 1, pal().ink);
 }
 
 /// Iconified windows so far (step 228), for the tests.
@@ -5553,6 +5572,14 @@ fn caretaker_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
     if count == 0 {
         s.text(x + 16, y + 90, "TASKS?", 1, pal().muted);
     }
+    let idle = caretaker::IDLE_SHARE.load(Ordering::Relaxed);
+    if idle <= 100 {
+        let (mut sr, mut en) = (lang::Txt::new(), lang::Txt::new());
+        let _ = core::fmt::Write::write_fmt(&mut sr, format_args!("Procesor zauzet: {} %", 100 - idle));
+        let _ = core::fmt::Write::write_fmt(&mut en, format_args!("Processor in use: {} %", 100 - idle));
+        let t = lang::pick(sr.as_str(), en.as_str());
+        s.text(x + 12, y + wh - 26, t.as_str(), 1, pal().ink);
+    }
 }
 
 /// The temperature tab (steps 208 and 209): the number, the limit and the
@@ -5981,8 +6008,49 @@ const HELP_TIPS: [(&str, &str); 5] = [
 ];
 static HELP_SAID: AtomicU64 = AtomicU64::new(0);
 
+/// The most a speech bubble takes (its area to draw again): the bubble
+/// itself is as wide as its text and wraps long lines, so nothing runs past
+/// its edge (the S-172 test, 23 December 2026: "bre" and "Uf, vruće mi je"
+/// went out of it). Its right edge and bottom stay where they were.
+const BUBBLE_MAX_W: i32 = 480;
+const BUBBLE_MAX_H: i32 = 12 + 12 + 4 * BUBBLE_LINE_H;
+const BUBBLE_LINE_H: i32 = 18;
 fn bubble_at() -> Rect {
-    (dog_x_at() - 200, dog_y_at() - 62, 316, 62)
+    (dog_x_at() + 116 - BUBBLE_MAX_W, dog_y_at() - BUBBLE_MAX_H, BUBBLE_MAX_W, BUBBLE_MAX_H)
+}
+
+/// `text` broken at spaces into lines of at most `max` characters (a word
+/// longer than that gets a line of its own); at most `room` lines go into
+/// `out`, the count is returned.
+fn wrap<'a>(text: &'a str, max: usize, out: &mut [&'a str], room: usize) -> usize {
+    let mut n = 0;
+    let mut rest = text.trim();
+    while !rest.is_empty() && n < room.min(out.len()) {
+        if rest.chars().count() <= max {
+            out[n] = rest;
+            return n + 1;
+        }
+        // The last space within `max` characters, or the first after.
+        let mut cut = None;
+        for (count, (i, c)) in rest.char_indices().enumerate() {
+            if c == ' ' {
+                if count <= max || cut.is_none() {
+                    cut = Some(i);
+                }
+                if count > max {
+                    break;
+                }
+            }
+        }
+        let Some(i) = cut else {
+            out[n] = rest;
+            return n + 1;
+        };
+        out[n] = &rest[..i];
+        n += 1;
+        rest = rest[i..].trim_start();
+    }
+    n
 }
 /// How close the pointer comes before she sniffs at it.
 const SNIFF_REACH: i32 = 48;
@@ -6177,8 +6245,36 @@ impl Dijana {
         let off = neo_gfx::dijana_roots::OFFSET;
         srbija::dijana_over(s, (dog_x_at(), y), off[self.frame % off.len()]);
         if let Some((sr, en)) = self.says {
-            let (bx, by, bw, bh) = bubble_at();
-            let body = bh - 12;
+            let (mx, my, mw, mh) = bubble_at();
+            let max = ((mw - 20) / 8) as usize;
+            let one = lang::one(sr, en);
+            // Up to four lines: one language wrapped, or Serbian (ink) over
+            // English (muted), two lines each.
+            let mut lines: [(&str, bool); 4] = [("", false); 4];
+            let mut n = 0;
+            let mut part = [""; 4];
+            match &one {
+                Some(t) => {
+                    let k = wrap(t.as_str(), max, &mut part, 4);
+                    for &l in &part[..k] {
+                        lines[n] = (l, false);
+                        n += 1;
+                    }
+                }
+                None => {
+                    for (text, muted) in [(sr, false), (en, true)] {
+                        let k = wrap(text, max, &mut part, 2);
+                        for &l in &part[..k] {
+                            lines[n] = (l, muted);
+                            n += 1;
+                        }
+                    }
+                }
+            }
+            let widest = lines[..n].iter().map(|(l, _)| l.chars().count() as i32).max().unwrap_or(0);
+            let bw = (widest * 8 + 20).clamp(140, mw);
+            let body = n as i32 * BUBBLE_LINE_H + 12;
+            let (bx, by) = (mx + mw - bw, my + mh - body - 12);
             s.rect(bx, by, bw, body, pal().page);
             s.frame(bx, by, bw, body, pal().ink);
             // The tail points down to her head.
@@ -6187,14 +6283,9 @@ impl Dijana {
                 s.put(bx + bw - 60 + d, by + body - 1 + d, pal().ink);
                 s.put(bx + bw - 48, by + body - 1 + d, pal().ink);
             }
-            match lang::one(sr, en) {
-                Some(one) => {
-                    s.text(bx + 10, by + 16, one.as_str(), 1, pal().ink);
-                }
-                None => {
-                    s.text(bx + 10, by + 6, sr, 1, pal().ink);
-                    s.text(bx + 10, by + 26, en, 1, pal().muted);
-                }
+            for (k, (l, muted)) in lines[..n].iter().enumerate() {
+                let ink = if *muted { pal().muted } else { pal().ink };
+                s.text(bx + 10, by + 6 + k as i32 * BUBBLE_LINE_H, l, 1, ink);
             }
         }
     }
@@ -7178,6 +7269,7 @@ impl Desk {
         // puts it on the Bar, and the Neo menu brings it back (the owner's
         // report, 30.11.2026).
         if Some(i) == self.neodos() {
+            DOS_X_CLICKED.store(true, Ordering::Relaxed);
             return Some(self.minimize(i));
         }
         match w.content {
@@ -7908,6 +8000,14 @@ fn neo_main() -> i64 {
                     if mbar_on() && chosen.is_none() {
                         let title = mbar_title_at(p);
                         let let_go = desk.buttons & 2 != 0 && buttons & 2 == 0;
+                        let (gx, gy, gw, gh) = lang_box_at();
+                        if clicked && (gx..gx + gw).contains(&p.0) && (gy..gy + gh).contains(&p.1) {
+                            // The language button at the bar's right end.
+                            next_language(&mut desk, &mut dog);
+                            add(full_at());
+                            desk.buttons = buttons;
+                            continue;
+                        }
                         if (clicked || right) && p.1 < MBAR_H {
                             add(mbar_area());
                             let to = match title {
@@ -8636,6 +8736,14 @@ fn neo_main() -> i64 {
                         if let Some(r) = show_caretaker(&mut desk, 2) {
                             add(r);
                         }
+                    }
+                    if DOS_X_CLICKED.swap(false, Ordering::Relaxed) {
+                        dog.say(
+                            "Neo DOS ostaje uključen (on je ljuska sistema): sklonjen je na Traku, klik na njegovo dugme ga vraća.",
+                            "Neo DOS stays on (it is the system's shell): it went to the Bar, a click on its button brings it back.",
+                        );
+                        dog.wake();
+                        add(union(dog_at(), bubble_at()));
                     }
                     if CLOCK_CLICKED.swap(false, Ordering::Relaxed) {
                         let (sr, en) = date_words(neo_rt::clock());
