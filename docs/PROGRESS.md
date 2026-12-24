@@ -4423,17 +4423,17 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 | 1224 | One slider for text size and contrast | `EASIER 1..5` | `ACCESS TEXT`, `SCALE`, `CONTRAST` one by one (SR `LAKSE`) |
 | 1225 | One *Quiet* switch: sounds, motion and notifications | `QUIET ON`, `QUIET OFF` puts everything back | `SOUNDSET`, `ACCESS MOTION`, `FOCUS` alone (SR `TISINA`) |
 | 1229 | A look tried before it is kept | `LOOK TRY starke`, `LOOK KEEP` or `LOOK BACK` | a restart without KEEP brings the old look back |
-| 1233 | *Continue*: the recent work | `CONTINUE`, `CONTINUE 2` | DH0:recent.list, the last ten files of TYPE, SHEET, TABLE, TALAS, VIDEO, GPX, BASIC, OPEN (SR `NASTAVI`) |
+| 1233 | *Continue*: the recent work | `CONTINUE`, `CONTINUE 2` | DH0:system/recent.list, the last ten files of TYPE, SHEET, TABLE, TALAS, VIDEO, GPX, BASIC, OPEN (SR `NASTAVI`) |
 | 1234 | One *Send to…* for a file | `SENDTO <file>` lists the places | `SHELF`, `USB`, `DH0`, `LETTER`, `MAIL <address>`, `PRINTER` (SR `POSALJIU`) |
 | 1235 | Quick actions for the chosen files, by their type | `ACTIONS DH0:*.txt` | `ACTIONS <pattern> <n>` does one for each file, or one ZIP for all (SR `RADNJE`) |
 | 1237 | Plain paste | `CLIPS PLAIN` | strips HTML tags and entities, Markdown stars and hashes, curly quotes, hard spaces (SR `ISECCI OBICNO`) |
 | 1240 | New photos in one go | `PHOTOS IMPORT` (from USB0:DCIM/) | `PHOTOS IMPORT <folder>`; DH0:Photos/<year-month>/, the ones there skipped (SR `SLIKE UVEZI`) |
 | 1241 | Subtitles beside a video | `SUBTITLES <video>` | `SUBTITLES <file.srt>` counts the cues and shows the first lines; language from the name (SR `TITLOVI`) |
-| 1059 | Files carry attributes, queries find them | `ATTR <file> author=Vojin` | `QUERY author=voj`, `ATTR <file> DEL <key>`; DH0:attrs.list (SR `OSOBINE`, `UPIT`) |
+| 1059 | Files carry attributes, queries find them | `ATTR <file> author=Vojin` | `QUERY author=voj`, `ATTR <file> DEL <key>`; DH0:system/attrs.list (SR `OSOBINE`, `UPIT`) |
 | 1061 | Each file type names its program | `OPEN <file>` | `OPENWITH .csv sheet`, `OPENWITH LIST`, `OPENWITH .csv DEFAULT` (SR `OTVORI`, `OTVORISA`) |
-| 1243 | Neo DOS for every day: the history kept across restarts, Ctrl+R | arrows and Ctrl+R after a restart | DH0:history.list (16 lines) |
+| 1243 | Neo DOS for every day: the history kept across restarts, Ctrl+R | arrows and Ctrl+R after a restart | DH0:system/history.list (16 lines) |
 | 1266 | The driver map | `DRIVERS MAP` | Neo's own, the Linux domain (1263) or none yet, per device |
-| 1205 | Start speed on your own PC | `SPEED HISTORY` | DH0:speed.log, the last 12 starts; a start 20 % slower than the average is named (SR `BRZINA ISTORIJA`) |
+| 1205 | Start speed on your own PC | `SPEED HISTORY` | DH0:system/speed.log, the last 12 starts; a start 20 % slower than the average is named (SR `BRZINA ISTORIJA`) |
 | 1227 | Plain words in every message | (nothing to type) | docs/PLAIN-WORDS, `scripts/check-plain-words.sh` in CI |
 | 1206 | One time for all: DIR shows file times in the TZ zone | `DIR DH0:` | `TZ <zone>` |
 | 1222 | Smart defaults: three questions, the rest chosen and said | `STARTER` | *Chosen for you*: effects by the graphics class, keyboard by language, backup, text size; all in PREFS |
@@ -4441,6 +4441,7 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 | 1231 | Preview before a bigger change | `RECIPE SHOW` | the lines that would change marked * with the value now |
 | 1242 | The Caretaker from the Meter | a click on the Meter's dial | one sentence on how busy the processor is |
 
+- Neo keeps its own notes (history, recent work, start times, attributes) in `DH0:system/`, which SEARCH and FIND ALL pass by.
 - Where: `user/neodos/src/everyday.rs` (new), `main.rs` (history, Ctrl+R, local time, OPEN), `usable.rs` (SPEED HISTORY, the forgiving search), `clip.rs` (CLIPS PLAIN), `install.rs` (DRIVERS MAP), `moderns.rs` (RECIPE SHOW), `bridges.rs` (STARTER), `user/display/src/main.rs` (1242), `scripts/check-plain-words.sh` and `docs/PLAIN-WORDS(.sr).md` (1227).
 - Merged main in first (round 7: the Starke look is now number 27, the Quick panel, FIND ALL, WHATNOW): round 12's WHATNOW advice became the fallback of round 7's WHATNOW catalogue, and round 13's ANYWHERE was dropped for FIND ALL, so its 50 hours left the count (the name ANYWHERE stays free for step 976).
 - Not done: the Quick panel button for Quiet; the *Easier to read* slider on the desk (only the command); a preview window for looks (the look itself is the preview); *Continue* on the Bar's right click; Send to as a menu in every program; quick actions for photos (shrink, one PDF) wait for the picture code; photo dates from EXIF; resume position in Cinema; QUERY as a live view in Cabinet; a driver map window; the weekly speed run.

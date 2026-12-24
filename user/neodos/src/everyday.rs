@@ -234,7 +234,7 @@ pub fn look_try(arg: &str) {
 
 // ------------------------------------------------------------ CONTINUE
 
-const RECENT_FILE: &str = "DH0:recent.list";
+const RECENT_FILE: &str = "DH0:system/recent.list";
 /// The commands whose file is remembered.
 const REMEMBERED: [&str; 14] = [
     "type", "sheet", "tablica", "table", "talas", "wave", "video", "gpx", "basic", "open", "otvori", "quill", "pero",
@@ -583,7 +583,7 @@ pub fn subtitles(shell: &Shell, arg: &str) {
 
 // ---------------------------------------------------------- ATTR, QUERY
 
-const ATTR_FILE: &str = "DH0:attrs.list";
+const ATTR_FILE: &str = "DH0:system/attrs.list";
 
 /// ATTR <file> [key=value ...] [DEL key]
 pub fn attr(shell: &Shell, arg: &str) {

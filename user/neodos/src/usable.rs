@@ -101,9 +101,9 @@ fn budget(name: &str) -> Option<u64> {
 }
 
 /// Step 1205: where every start's times wait for SPEED HISTORY.
-const SPEED_LOG: &str = "DH0:speed.log";
+const SPEED_LOG: &str = "DH0:system/speed.log";
 
-/// Step 1205: this start's times go to DH0:speed.log (the last 12).
+/// Step 1205: this start's times go to DH0:system/speed.log (the last 12).
 pub fn record_start(shell: &Shell) {
     let (_, desk, _) = boot_times();
     let prompt = PROMPT_TICKS.load(Ordering::Relaxed).checked_sub(1);
@@ -140,7 +140,7 @@ pub fn speed_history(shell: &Shell) {
     let text = core::str::from_utf8(&b[..n]).unwrap_or("");
     println!(
         "{}",
-        tr("Brzina starta na ovom računaru (DH0:speed.log):", "Start speed on this computer (DH0:speed.log):")
+        tr("Brzina starta na ovom računaru (DH0:system/speed.log):", "Start speed on this computer (DH0:system/speed.log):")
     );
     let (mut sum, mut count, mut last) = (0u64, 0u64, 0u64);
     for l in text.lines().filter(|l| !l.is_empty()) {
@@ -642,7 +642,7 @@ pub fn find_all(shell: &Shell, arg: &str) {
         while let Ok(n) = neo_rt::list(dir, index, &mut buf) {
             index += 1;
             let Ok(name) = core::str::from_utf8(&buf[..n.min(100)]) else { continue };
-            if name.starts_with("trash/") || name.starts_with("envver/") {
+            if name.starts_with("trash/") || name.starts_with("envver/") || name.starts_with("system/") {
                 continue;
             }
             if finds(name, needle) && hits < 10 {

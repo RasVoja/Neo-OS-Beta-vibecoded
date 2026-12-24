@@ -407,7 +407,7 @@ struct History {
 
 const HISTORY: usize = 16;
 /// Step 1243: where the history waits between sessions.
-const HISTORY_FILE: &str = "DH0:history.list";
+const HISTORY_FILE: &str = "DH0:system/history.list";
 
 impl History {
     /// Keeps a line, unless it is empty or the same as the last one.
@@ -422,7 +422,7 @@ impl History {
         self.count = (self.count + 1).min(HISTORY);
     }
 
-    /// Step 1243: the lines kept in DH0:history.list, oldest first, so
+    /// Step 1243: the lines kept in DH0:system/history.list, oldest first, so
     /// that the arrows and Ctrl+R find them after a restart.
     fn load(&mut self, shell: &Shell) {
         let mut b = [0u8; HISTORY * (LINE_MAX + 1)];
@@ -1597,6 +1597,11 @@ impl Shell {
         while let Ok(n) = neo_rt::list(dir, index, &mut name) {
             index += 1;
             let shown = core::str::from_utf8(&name[..n.min(name.len())]).unwrap_or("?");
+            // Neo's own notes (the history, recent work, start times) are
+            // not the person's files: SEARCH passes them by.
+            if shown.starts_with("system/") {
+                continue;
+            }
             let Ok(f) = neo_rt::open(dir, shown) else { continue };
             // Safe: the one static buffer of this program.
             let data = unsafe { &mut *core::ptr::addr_of_mut!(COPY_BUF) };
