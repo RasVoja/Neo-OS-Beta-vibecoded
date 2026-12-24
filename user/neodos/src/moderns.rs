@@ -81,10 +81,24 @@ pub fn recipe(shell: &Shell, arg: &str) {
         let text = core::str::from_utf8(&b[..n]).unwrap_or("");
         let show = is("show", "pokazi") || pretend;
         let mut count = 0;
+        let mut changes = 0;
         for line in text.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
             let Some((name, value)) = line.split_once(' ') else { continue };
             if show {
-                println!("  {} = {}", name, value.trim());
+                // Step 1231: what would change is shown before it changes.
+                let now = crate::var_value(name.as_bytes()).and_then(|t| core::str::from_utf8(t).ok()).unwrap_or("");
+                if now == value.trim() {
+                    println!("  {} = {}  ({})", name, value.trim(), tr("isto", "the same"));
+                } else {
+                    changes += 1;
+                    println!(
+                        "* {} = {}  ({} {})",
+                        name,
+                        value.trim(),
+                        tr("sada", "now"),
+                        if now.is_empty() { "-" } else { now }
+                    );
+                }
             } else {
                 let mut cmd = neo_rt::lang::Txt::new();
                 cmd.push("save ");
@@ -105,6 +119,17 @@ pub fn recipe(shell: &Shell, arg: &str) {
             count,
             tr("podešavanja.", "settings.")
         );
+        if show {
+            println!(
+                "{} {} {}",
+                changes,
+                tr(
+                    "bi se promenilo (označeno sa *); ostala su ista.",
+                    "would change (marked *); the rest are the same."
+                ),
+                tr("RECIPE APPLY ih menja.", "RECIPE APPLY changes them.")
+            );
+        }
         return;
     }
     println!("RECIPE SAVE [<file>]  RECIPE SHOW [<file>]  RECIPE APPLY [<file>] [PRETEND]");

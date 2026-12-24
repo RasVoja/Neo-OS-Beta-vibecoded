@@ -283,9 +283,82 @@ pub fn command(shell: &Shell, arg: &str) {
 /// Inspired by: Clips (MorphOS, to be checked), the Windows clipboard
 /// history Win+V (Windows 10 1809, 2018), ClipX (Windows, 2000s),
 /// Klipper (KDE, 1998).
+/// Step 1237: the clipboard's text without its dress: HTML tags and
+/// entities, Markdown stars and hashes, curly quotes, hard spaces.
+pub fn plain(text: &str, out: &mut [u8]) -> usize {
+    const ENTITIES: [(&str, &str); 6] =
+        [("&nbsp;", " "), ("&amp;", "&"), ("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&#39;", "'")];
+    let mut n = 0;
+    let mut tag = false;
+    let mut line_start = true;
+    let mut rest = text;
+    while let Some(c) = rest.chars().next() {
+        rest = &rest[c.len_utf8()..];
+        if tag {
+            tag = c != '>';
+            continue;
+        }
+        if c == '&' {
+            if let Some((e, r)) = ENTITIES.iter().find(|(e, _)| rest.starts_with(&e[1..])) {
+                rest = &rest[e.len() - 1..];
+                push_str(out, &mut n, r);
+                line_start = false;
+                continue;
+            }
+        }
+        let out_c = match c {
+            '<' if rest.starts_with(|x: char| x.is_ascii_alphabetic() || x == '/' || x == '!') => {
+                tag = true;
+                None
+            }
+            '*' => None,
+            '#' if line_start => None,
+            ' ' if line_start => None,
+            '\u{a0}' => Some(' '),
+            '\u{2018}' | '\u{2019}' => Some('\''),
+            '\u{201c}' | '\u{201d}' | '\u{201e}' => Some('"'),
+            '\u{2013}' | '\u{2014}' => Some('-'),
+            _ => Some(c),
+        };
+        if let Some(o) = out_c {
+            push(out, &mut n, o);
+            line_start = o == '\n';
+        }
+    }
+    n
+}
+
+fn push_str(out: &mut [u8], n: &mut usize, s: &str) {
+    for c in s.chars() {
+        push(out, n, c);
+    }
+}
+
 pub fn clips(arg: &str) {
     let mut w = arg.split_whitespace();
     let first = w.next().unwrap_or("");
+    if first.eq_ignore_ascii_case("plain")
+        || first.eq_ignore_ascii_case("obicno")
+        || first.eq_ignore_ascii_case("obično")
+    {
+        // CLIPS PLAIN (step 1237): the clip again, as plain text.
+        let mut text = [0u8; 8192];
+        let got = get();
+        let k = got.len().min(text.len());
+        text[..k].copy_from_slice(&got.as_bytes()[..k]);
+        let src = core::str::from_utf8(&text[..k]).unwrap_or("");
+        let mut out = [0u8; 8192];
+        let n = plain(src, &mut out);
+        set(&out[..n]);
+        println!(
+            "{} {} {} {}",
+            crate::tr("Isečak je sada običan tekst:", "The clip is plain text now:"),
+            n,
+            crate::tr("bajtova od", "bytes of"),
+            k
+        );
+        return;
+    }
     let is = |a: &str, b: &str| first.eq_ignore_ascii_case(a) || first.eq_ignore_ascii_case(b);
     let ask = |words: &str| -> &'static str {
         let buf = unsafe { &mut *core::ptr::addr_of_mut!(BUF) };

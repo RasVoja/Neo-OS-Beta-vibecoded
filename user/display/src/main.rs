@@ -9267,6 +9267,34 @@ fn neo_main() -> i64 {
                             continue;
                         }
                     }
+                    // Step 1242: a click on the Meter's body opens the
+                    // Caretaker, with one sentence on how busy it is.
+                    let (mx, my, mw, mh) = meter_at();
+                    if clicked
+                        && desk.hit(p).is_none()
+                        && (mx..mx + mw).contains(&p.0)
+                        && (my + 24..my + mh).contains(&p.1)
+                    {
+                        if let Some(r) = show_caretaker(&mut desk, 1) {
+                            add(r);
+                        }
+                        let busy = CPU.load(Ordering::Relaxed);
+                        if busy >= 50 {
+                            dog.say(
+                                "Procesor je zauzet više od pola: Domar pokazuje ko ga drži.",
+                                "The processor is more than half busy: the Caretaker shows who holds it.",
+                            );
+                        } else {
+                            dog.say(
+                                "Procesor je uglavnom slobodan: Domar pokazuje ko šta radi.",
+                                "The processor is mostly free: the Caretaker shows who does what.",
+                            );
+                        }
+                        dog.wake();
+                        add(union(dog_at(), bubble_at()));
+                        desk.buttons = buttons;
+                        continue;
+                    }
                     // A click on the Gramophone, where no window covers it.
                     let record = roots::press_at(p).filter(|_| clicked && desk.hit(p).is_none());
                     if let Some(r) = desk.pointer(p, buttons) {

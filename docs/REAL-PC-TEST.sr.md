@@ -605,6 +605,35 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ci. Svaki dan lakše: jedan klizač, jedan prekidač za tišinu, probanje izgleda, skorašnji rad, Pošalji u, brze radnje, slike, titlovi, osobine, Otvori (24. decembar 2026, runda 14)
+
+Uz ISO na 4 %. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Priključi FAT32 ili exFAT stik; za red 9 telefon ili karticu sa fasciklom DCIM.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `LAKSE 4`, pa `LAKSE 1` | krupniji tekst, veća površina i visok kontrast; pa opet obično |
+| 2 | `TISINA ON`, `NOTIFY Test`, pa `TISINA OFF` | bez zvukova, bez kretanja, obaveštenje čeka; OFF vraća sve i pokazuje šta je čekalo |
+| 3 | `LOOK TRY starke`, pa `LOOK BACK` | izgled Starke na trenutak, pa opet stari |
+| 4 | `LOOK TRY glass`, `LOOK KEEP`, restart | Staklo ostaje i posle restarta |
+| 5 | `TYPE S:startup-sequence`, pa `NASTAVI`, pa `NASTAVI 1` | fajl je na spisku skorašnjeg rada, NASTAVI 1 ga opet pokazuje; spisak ostaje i posle restarta |
+| 6 | `POSALJIU S:startup-sequence`, pa `POSALJIU S:startup-sequence USB` | mesta gde može; pa kopija na stiku |
+| 7 | `RADNJE DH0:*.txt`, pa `RADNJE DH0:*.txt 1` | radnje za tekstualne fajlove; 1 svaki pretvara u ćirilicu |
+| 8 | `OSOBINE DH0:notes.txt author=Vojin rating=5`, `UPIT author=voj` | fajl je nađen po osobini |
+| 9 | `SLIKE UVEZI` sa telefonom ili karticom, pa isto još jednom | nove slike u DH0:Photos/<godina-mesec>/, drugi put sve *već uvezenih* |
+| 10 | `TITLOVI USB0:film.mkv` sa `film.sr.srt` pored | fajl titlova, označen kao srpski; `TITLOVI USB0:film.sr.srt` pokazuje prve redove |
+| 11 | `OTVORI DH0:list.csv`, `OTVORISA .csv sheet`, `OTVORI DH0:list.csv`, `OTVORISA .csv DEFAULT` | prvo kao tabela, pa u Tablici, pa opet tabela |
+| 12 | otkucaj nekoliko naredbi, restart, Ctrl+R posle `dir` | istorija je preživela restart; Ctrl+R vraća poslednji red sa *dir* |
+| 13 | `DRIVERS MAP` | svaki uređaj: Neo (svoj), Linux domen ili još niko, sa zbirom |
+| 14 | `BRZINA ISTORIJA` posle dva-tri starta | startovi sa vremenima; spor start je imenovan |
+| 15 | kopiraj podebljanu reč sa veb strane ili iz Pera, pa `ISECCI OBICNO` | isečak je običan tekst (bez zvezdica, oznaka i zakrivljenih navodnika) |
+| 16 | `RECIPE SAVE`, promeni izgled, `RECIPE SHOW` | red izgleda je označen * sa sadašnjom vrednošću; ostali *isto* |
+| 17 | `NADJI SVE bech` | ništa, pa *Možda si mislio: bench* |
+| 18 | `DIR DH0:` uz `TZ Europe/Belgrade` | vremena fajlova su lokalna, kao na satu Trake |
+| 19 | klik na brojčanik Metra (ne na naslov) | otvara se Domar, Dijana kaže koliko je procesor zauzet |
+| 20 | `STARTER` do kraja | tri pitanja, pa *Izabrano za tebe*: efekti, tastatura, rezervna kopija, veličina teksta |
+
+Isto kao lista: 1) LAKSE 4 i 1; 2) TISINA ON/OFF; 3) LOOK TRY i BACK; 4) LOOK KEEP preko restarta; 5) NASTAVI; 6) POSALJIU; 7) RADNJE; 8) OSOBINE i UPIT; 9) SLIKE UVEZI dvaput; 10) TITLOVI; 11) OTVORI i OTVORISA; 12) istorija preko restarta i Ctrl+R; 13) DRIVERS MAP; 14) BRZINA ISTORIJA; 15) ISECCI OBICNO; 16) RECIPE SHOW oznake; 17) NADJI SVE sa greškom u kucanju; 18) DIR u lokalnom vremenu; 19) klik na Metar; 20) podrazumevano iz STARTER-a.
+
 ## 4ch. Fokus i Igra, zvučni profili, zaključan folder, obeleživači, podaci o videu, treker, jedna pretraga (24. decembar 2026, runda 13)
 
 Uz ISO na 4 %. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Ubaci FAT32 ili exFAT stik. Stari redovi o Traka menija › Pomoć › *Neo Kit* (4ak red 11, 4am red 4) više ne važe: taj izlog je prešao u SDK.

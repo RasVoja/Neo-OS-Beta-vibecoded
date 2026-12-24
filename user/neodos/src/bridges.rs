@@ -50,7 +50,7 @@ static mut QUEUE: [[u8; 160]; 16] = [[0; 160]; 16];
 static mut QUEUE_LEN: [usize; 16] = [0; 16];
 static mut QUEUED: usize = 0;
 
-fn queue(line: &str) {
+pub fn queue(line: &str) {
     let k = unsafe { QUEUED };
     if k >= 16 || line.len() > 160 {
         return;
@@ -769,6 +769,37 @@ pub fn starter() {
         crate::looks::keep("startmotto", "off");
     }
     crate::looks::keep("starter", "done");
+    // Step 1222: the rest is chosen for this computer, and said so.
+    let (_, card, class) = crate::effects_card();
+    println!("{}", tr("Izabrano za tebe (sve se menja u PREFS):", "Chosen for you (all can change in PREFS):"));
+    println!(
+        "  {} {} ({}, {} {})",
+        tr("Efekti:", "Effects:"),
+        if class >= 2 {
+            tr("Mirno, Puno kad stigne drajver", "Calm, Full once the driver comes")
+        } else {
+            tr("Mirno", "Calm")
+        },
+        card,
+        tr("klasa", "class"),
+        class
+    );
+    let lang = crate::looks::now_text(b"lang");
+    if lang.eq_ignore_ascii_case("en") {
+        println!("  {} US", tr("Tastatura:", "Keyboard:"));
+    } else {
+        println!(
+            "  {} {}",
+            tr("Tastatura:", "Keyboard:"),
+            tr("srpska latinica (Alt+Shift menja)", "Serbian Latin (Alt+Shift switches)")
+        );
+    }
+    println!(
+        "  {} {}",
+        tr("Rezervna kopija:", "Backup:"),
+        tr("BACKUP kad priključiš disk", "BACKUP when you plug in a disk")
+    );
+    println!("  {} {}", tr("Veličina teksta:", "Text size:"), tr("EASIER 1..5 kad zatreba", "EASIER 1..5 when needed"));
     println!(
         "{}",
         tr(

@@ -605,6 +605,35 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ci. Every day made easier: one slider, one Quiet switch, trying a look, recent work, Send to, quick actions, photos, subtitles, attributes, Open (24 December 2026, round 14)
+
+With the ISO at 4 %. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick; for row 9 a phone or a card with a DCIM folder.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `EASIER 4`, then `EASIER 1` | larger text, larger desk and high contrast; then back to normal |
+| 2 | `QUIET ON`, `NOTIFY Test`, then `QUIET OFF` | no sounds, no motion, the note waits; OFF puts everything back and shows what waited |
+| 3 | `LOOK TRY starke`, then `LOOK BACK` | the Starke look for a moment, then the old look again |
+| 4 | `LOOK TRY glass`, `LOOK KEEP`, restart | Glass stays after the restart |
+| 5 | `TYPE S:startup-sequence`, then `CONTINUE`, then `CONTINUE 1` | the file is listed as recent work, CONTINUE 1 shows it again; the list is still there after a restart |
+| 6 | `SENDTO S:startup-sequence`, then `SENDTO S:startup-sequence USB` | the places it can go; then a copy on the stick |
+| 7 | `ACTIONS DH0:*.txt`, then `ACTIONS DH0:*.txt 1` | the actions for text files; 1 turns each into Cyrillic |
+| 8 | `ATTR DH0:notes.txt author=Vojin rating=5`, `QUERY author=voj` | the file is found by its attribute |
+| 9 | `PHOTOS IMPORT` with a phone or card in, then the same again | new photos copied into DH0:Photos/<year-month>/, the second time all are *already imported* |
+| 10 | `SUBTITLES USB0:film.mkv` with `film.sr.srt` beside it | the subtitle file, marked Serbian; `SUBTITLES USB0:film.sr.srt` shows the first lines |
+| 11 | `OPEN DH0:list.csv`, `OPENWITH .csv sheet`, `OPEN DH0:list.csv`, `OPENWITH .csv DEFAULT` | first as a table, then in Sheet, then back to the table |
+| 12 | type a few commands, restart, press Ctrl+R after typing `dir` | the history survived the restart; Ctrl+R brings the last line with *dir* |
+| 13 | `DRIVERS MAP` | each device: Neo (native), Linux domain, or none yet, with a count |
+| 14 | `SPEED HISTORY` after two or three starts | the starts with their times; a slow one is named |
+| 15 | copy a bold word from a web page or Quill, then `CLIPS PLAIN` | the clip is plain text (no stars, tags or curly quotes) |
+| 16 | `RECIPE SAVE`, change the look, `RECIPE SHOW` | the look's line is marked * with its value now; the rest *the same* |
+| 17 | `FIND ALL bech` | nothing found, then *Did you mean: bench* |
+| 18 | `DIR DH0:` with `TZ Europe/Belgrade` | the file times are local, as on the Bar's clock |
+| 19 | click the Meter's dial (not its title) | the Caretaker opens, Dijana says how busy the processor is |
+| 20 | `STARTER` to its end | three questions, then *Chosen for you*: effects, keyboard, backup, text size |
+
+Same as a list: 1) EASIER 4 and 1; 2) QUIET ON/OFF; 3) LOOK TRY and BACK; 4) LOOK KEEP over a restart; 5) CONTINUE; 6) SENDTO; 7) ACTIONS; 8) ATTR and QUERY; 9) PHOTOS IMPORT twice; 10) SUBTITLES; 11) OPEN and OPENWITH; 12) history over a restart and Ctrl+R; 13) DRIVERS MAP; 14) SPEED HISTORY; 15) CLIPS PLAIN; 16) RECIPE SHOW marks; 17) FIND ALL with a typo; 18) DIR in local time; 19) a click on the Meter; 20) STARTER's chosen defaults.
+
 ## 4ch. Focus and Game modes, sound profiles, a locked folder, bookmarks, video facts, a tracker, one search (24 December 2026, round 13)
 
 With the ISO at 4 %. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick. Older rows about Menu bar › Help › *Neo Kit* (4ak row 11, 4am row 4) are void: that showcase moved to the SDK.

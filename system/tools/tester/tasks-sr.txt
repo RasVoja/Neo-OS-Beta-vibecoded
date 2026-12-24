@@ -87,3 +87,15 @@
 86 | PRETVORI DH0:t.txt U CIR, TYPE DH0:t.cir.txt | tekst na ćirilici
 87 | Desni klik u gornjem pojasu stola, dalje od prozora | spusti se meni iznad pokazivača
 88 | NADJI SVE bench | naredba, njena tema pomoći i podešavanja sa tom reči
+89 | LAKSE 4, pa LAKSE 1 | krupniji tekst i visok kontrast, pa opet obično
+90 | TISINA ON, NOTIFY Test, TISINA OFF | bez zvuka i kretanja, obaveštenje čeka; OFF vraća sve
+91 | LOOK TRY starke, pa LOOK BACK | Starke na trenutak, pa stari izgled
+92 | TYPE S:startup-sequence, pa NASTAVI | fajl na spisku skorašnjeg rada
+93 | POSALJIU S:startup-sequence | mesta gde može da ode
+94 | RADNJE DH0:*.txt | brze radnje za tekstualne fajlove
+95 | OSOBINE DH0:notes.txt author=Vojin, UPIT author=voj | fajl nađen po osobini
+96 | OTVORI DH0:notes.txt | fajl otvoren svojim programom (TYPE)
+97 | Otkucaj dir, pritisni Ctrl+R | vraća se poslednji red sa dir
+98 | DRIVERS MAP | svaki uređaj: Neo, Linux domen ili još niko
+99 | BRZINA ISTORIJA | startovi ovog računara sa vremenima
+100 | NADJI SVE bech | Možda si mislio: bench

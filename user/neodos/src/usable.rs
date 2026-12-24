@@ -100,6 +100,95 @@ fn budget(name: &str) -> Option<u64> {
     })
 }
 
+/// Step 1205: where every start's times wait for SPEED HISTORY.
+const SPEED_LOG: &str = "DH0:speed.log";
+
+/// Step 1205: this start's times go to DH0:speed.log (the last 12).
+pub fn record_start(shell: &Shell) {
+    let (_, desk, _) = boot_times();
+    let prompt = PROMPT_TICKS.load(Ordering::Relaxed).checked_sub(1);
+    let (Some(desk), Some(prompt)) = (desk, prompt) else { return };
+    let mut old = [0u8; 1024];
+    let n = shell.read_all(SPEED_LOG, &mut old).unwrap_or(0);
+    let text = core::str::from_utf8(&old[..n]).unwrap_or("");
+    let mut out = [0u8; 1100];
+    let mut len = 0;
+    let lines = text.lines().filter(|l| !l.is_empty()).count();
+    for l in text.lines().filter(|l| !l.is_empty()).skip(lines.saturating_sub(11)) {
+        out[len..len + l.len()].copy_from_slice(l.as_bytes());
+        len += l.len();
+        out[len] = b'\n';
+        len += 1;
+    }
+    let (y, mo, d, h, mi, _) = crate::from_unix(neo_rt::clock());
+    let mut line = Txt::new();
+    let _ = core::fmt::Write::write_fmt(
+        &mut line,
+        format_args!("{:04}-{:02}-{:02} {:02}:{:02} {} {}\n", y, mo, d, h, mi, desk, prompt),
+    );
+    let l = line.as_str().as_bytes();
+    out[len..len + l.len()].copy_from_slice(l);
+    len += l.len();
+    shell.put_quiet(SPEED_LOG, &out[..len]);
+}
+
+/// SPEED HISTORY (step 1205): the last starts on this computer, and
+/// whether the newest is slower than the ones before.
+pub fn speed_history(shell: &Shell) {
+    let mut b = [0u8; 1100];
+    let n = shell.read_all(SPEED_LOG, &mut b).unwrap_or(0);
+    let text = core::str::from_utf8(&b[..n]).unwrap_or("");
+    println!(
+        "{}",
+        tr("Brzina starta na ovom računaru (DH0:speed.log):", "Start speed on this computer (DH0:speed.log):")
+    );
+    let (mut sum, mut count, mut last) = (0u64, 0u64, 0u64);
+    for l in text.lines().filter(|l| !l.is_empty()) {
+        let w: [&str; 4] = {
+            let mut it = l.split_whitespace();
+            [it.next().unwrap_or(""), it.next().unwrap_or(""), it.next().unwrap_or(""), it.next().unwrap_or("")]
+        };
+        let ms: u64 = w[3].parse().unwrap_or(0);
+        println!("  {} {}  {:>6} ms", w[0], w[1], ms);
+        if last > 0 {
+            sum += last;
+            count += 1;
+        }
+        last = ms;
+    }
+    if last == 0 {
+        println!(
+            "{}",
+            tr(
+                "  još nema zapisanih startova (DH0: treba da postoji).",
+                "  no starts kept yet (DH0: has to be there)."
+            )
+        );
+        return;
+    }
+    if count > 0 {
+        let avg = sum / count;
+        if last > avg + avg / 5 {
+            println!(
+                "{} {} ms {} {} ms: {}",
+                tr("Poslednji start", "The last start"),
+                last,
+                tr("sporiji je od proseka", "is slower than the average"),
+                avg,
+                tr("pogledaj STARTUP i SPEED.", "see STARTUP and SPEED.")
+            );
+        } else {
+            println!(
+                "{} {} ms, {} {} ms.",
+                tr("Poslednji", "Last"),
+                last,
+                tr("prosek ranijih", "the earlier average"),
+                avg
+            );
+        }
+    }
+}
+
 pub fn speed(arg: &str) {
     let a = arg.trim();
     let check =
@@ -491,6 +580,28 @@ pub fn finds(hay: &str, needle: &[u8]) -> bool {
     !needle.is_empty() && h[..n].windows(needle.len()).any(|w| w == needle)
 }
 
+/// The edit distance of two short words (step 1228), at most 32 bytes.
+fn distance(a: &[u8], b: &[u8]) -> usize {
+    if a.len() > 32 || b.len() > 32 {
+        return usize::MAX;
+    }
+    let mut row = [0usize; 33];
+    for (j, r) in row.iter_mut().enumerate().take(b.len() + 1) {
+        *r = j;
+    }
+    for i in 1..=a.len() {
+        let mut prev = row[0];
+        row[0] = i;
+        for j in 1..=b.len() {
+            let here = row[j];
+            let cost = usize::from(a[i - 1] != b[j - 1]);
+            row[j] = (row[j] + 1).min(row[j - 1] + 1).min(prev + cost);
+            prev = here;
+        }
+    }
+    row[b.len()]
+}
+
 /// FIND ALL <word>: commands, help, Settings and files.
 pub fn find_all(shell: &Shell, arg: &str) {
     let word = arg.trim();
@@ -546,6 +657,27 @@ pub fn find_all(shell: &Shell, arg: &str) {
     }
     if total == 0 {
         println!("{} \"{}\".", tr("Ništa za", "Nothing for"), word);
+        // Step 1228: a search that forgives: the commands one or two
+        // letters away (Latin and Cyrillic are the same here).
+        let mut near = 0;
+        for c in crate::COMMANDS.iter() {
+            let mut cb = [0u8; 128];
+            let cn = fold(c, &mut cb);
+            let most = if needle.len() > 5 { 2 } else { 1 };
+            if distance(&cb[..cn], needle) <= most {
+                if near == 0 {
+                    print!("{}", tr("Možda si mislio:", "Did you mean:"));
+                }
+                print!(" {}", c);
+                near += 1;
+                if near == 6 {
+                    break;
+                }
+            }
+        }
+        if near > 0 {
+            println!();
+        }
     } else {
         println!(
             "{} {} \"{}\" {}",

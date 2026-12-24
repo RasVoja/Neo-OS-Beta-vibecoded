@@ -4416,6 +4416,37 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 14 of 24 December 2026: every day made easier (20 steps, 4 % of 1.0)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1224 | One slider for text size and contrast | `EASIER 1..5` | `ACCESS TEXT`, `SCALE`, `CONTRAST` one by one (SR `LAKSE`) |
+| 1225 | One *Quiet* switch: sounds, motion and notifications | `QUIET ON`, `QUIET OFF` puts everything back | `SOUNDSET`, `ACCESS MOTION`, `FOCUS` alone (SR `TISINA`) |
+| 1229 | A look tried before it is kept | `LOOK TRY starke`, `LOOK KEEP` or `LOOK BACK` | a restart without KEEP brings the old look back |
+| 1233 | *Continue*: the recent work | `CONTINUE`, `CONTINUE 2` | DH0:recent.list, the last ten files of TYPE, SHEET, TABLE, TALAS, VIDEO, GPX, BASIC, OPEN (SR `NASTAVI`) |
+| 1234 | One *Send to…* for a file | `SENDTO <file>` lists the places | `SHELF`, `USB`, `DH0`, `LETTER`, `MAIL <address>`, `PRINTER` (SR `POSALJIU`) |
+| 1235 | Quick actions for the chosen files, by their type | `ACTIONS DH0:*.txt` | `ACTIONS <pattern> <n>` does one for each file, or one ZIP for all (SR `RADNJE`) |
+| 1237 | Plain paste | `CLIPS PLAIN` | strips HTML tags and entities, Markdown stars and hashes, curly quotes, hard spaces (SR `ISECCI OBICNO`) |
+| 1240 | New photos in one go | `PHOTOS IMPORT` (from USB0:DCIM/) | `PHOTOS IMPORT <folder>`; DH0:Photos/<year-month>/, the ones there skipped (SR `SLIKE UVEZI`) |
+| 1241 | Subtitles beside a video | `SUBTITLES <video>` | `SUBTITLES <file.srt>` counts the cues and shows the first lines; language from the name (SR `TITLOVI`) |
+| 1059 | Files carry attributes, queries find them | `ATTR <file> author=Vojin` | `QUERY author=voj`, `ATTR <file> DEL <key>`; DH0:attrs.list (SR `OSOBINE`, `UPIT`) |
+| 1061 | Each file type names its program | `OPEN <file>` | `OPENWITH .csv sheet`, `OPENWITH LIST`, `OPENWITH .csv DEFAULT` (SR `OTVORI`, `OTVORISA`) |
+| 1243 | Neo DOS for every day: the history kept across restarts, Ctrl+R | arrows and Ctrl+R after a restart | DH0:history.list (16 lines) |
+| 1266 | The driver map | `DRIVERS MAP` | Neo's own, the Linux domain (1263) or none yet, per device |
+| 1205 | Start speed on your own PC | `SPEED HISTORY` | DH0:speed.log, the last 12 starts; a start 20 % slower than the average is named (SR `BRZINA ISTORIJA`) |
+| 1227 | Plain words in every message | (nothing to type) | docs/PLAIN-WORDS, `scripts/check-plain-words.sh` in CI |
+| 1206 | One time for all: DIR shows file times in the TZ zone | `DIR DH0:` | `TZ <zone>` |
+| 1222 | Smart defaults: three questions, the rest chosen and said | `STARTER` | *Chosen for you*: effects by the graphics class, keyboard by language, backup, text size; all in PREFS |
+| 1228 | A search that forgives | `FIND ALL bech` → *Did you mean: bench* | one or two letters off, Latin and Cyrillic the same |
+| 1231 | Preview before a bigger change | `RECIPE SHOW` | the lines that would change marked * with the value now |
+| 1242 | The Caretaker from the Meter | a click on the Meter's dial | one sentence on how busy the processor is |
+
+- Where: `user/neodos/src/everyday.rs` (new), `main.rs` (history, Ctrl+R, local time, OPEN), `usable.rs` (SPEED HISTORY, the forgiving search), `clip.rs` (CLIPS PLAIN), `install.rs` (DRIVERS MAP), `moderns.rs` (RECIPE SHOW), `bridges.rs` (STARTER), `user/display/src/main.rs` (1242), `scripts/check-plain-words.sh` and `docs/PLAIN-WORDS(.sr).md` (1227).
+- Merged main in first (round 7: the Starke look is now number 27, the Quick panel, FIND ALL, WHATNOW): round 12's WHATNOW advice became the fallback of round 7's WHATNOW catalogue, and round 13's ANYWHERE was dropped for FIND ALL, so its 50 hours left the count (the name ANYWHERE stays free for step 976).
+- Not done: the Quick panel button for Quiet; the *Easier to read* slider on the desk (only the command); a preview window for looks (the look itself is the preview); *Continue* on the Bar's right click; Send to as a menu in every program; quick actions for photos (shrink, one PDF) wait for the picture code; photo dates from EXIF; resume position in Cinema; QUERY as a live view in Cabinet; a driver map window; the weekly speed run.
+- Tested in QEMU: EASIER 4, QUIET ON and OFF, LOOK TRY, BACK and KEEP, FIND ALL with a typo, DRIVERS MAP, SPEED HISTORY, TYPE then CONTINUE, SENDTO, ACTIONS (to Latin), ATTR and QUERY, OPENWITH and OPEN, SUBTITLES, PHOTOS IMPORT twice, RECIPE SHOW with a changed look, STARTER's chosen defaults, Ctrl+R. Not tested: the history after a real restart, CLIPS PLAIN on a real clip, the Meter click, DIR with a TZ set.
+- About 865 h (1224 40, 1225 40, 1229 40, 1233 50, 1234 40, 1235 50, 1237 30, 1240 50, 1241 40, 1059 60, 1061 50, 1243 60, 1266 30, 1205 40, 1227 30, 1206 20, 1222 20, 1228 30, 1231 25, 1242 30, help, tests and docs 60; about 5.4 person-months). Running total about 215.3 person-months, 4.0 % of 5 350.
+
 ## Round 13 of 24 December 2026: Focus and Game modes, sound profiles, a locked folder, bookmarks, video facts, a tracker, one search (20 steps)
 
 | Step | What | End user | Power user |
@@ -4446,7 +4477,7 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Fixed on the way: the Neo Zen check failed in CI (BOOT: 2580 KiB over 2560 KiB); the user programs are now built without symbol tables (`strip = true`), BOOT: is about 2290 KiB with this round.
 - Not done: Focus by itself (1186, 1.1), the Quick panel switch for Focus and the game bar; Game mode's CPU Performance, GPU class, paused background jobs and locked Win key wait for the drivers; louder ring for Outdoor waits for a mixer; Firefox `places.sqlite` (needs an SQLite reader); files over 64 KB in a vault, the key in the Keyring; VIDEO for MPEG-TS and the proxies (288); CONVERT of pictures, sound and video; the whole Amiga wizard (Workbench set-up, WHDLoad import); the breadcrumb bar in Cabinet Pro (drop to move); One job in Neo Kit windows; FIND ALL in the Neo menu's field.
 - Tested in QEMU: FOCUS WORK with a held and a repeated note, FOCUS ALLOW, FOCUS OFF listing what waited, INSTEAD, TREASURY REACH, CPU FIT, SOUNDPROFILE SILENT UNTIL, GAMEMODE ON and OFF, BOOKMARKS IMPORT of a Chromium file twice and FIND, CONVERT to Cyrillic and to Latin, PATHBAR, ONEJOB, FIND ALL, VIDEO ENGINE and PRESETS, AMIGA ROMS with none, RESTOREPOINT with none, VAULT LOCK, a wrong passphrase and OPEN, TRACKER. Not tested: VIDEO INFO on a real file, AMIGA ROMS with a real ROM, the restore point inside INSTALL UPDATE, GAMEMODE AUTO, the right click in the top band (952), the vault's recovery key.
-- About 1 055 h (1185 70, 1187 50, 1301 50, 1195 25, 1193 30, 1194 50, 1114 50, 1115 40, 337 30, 257 110, 254 80, 286 70, 287 30, 289 10, 290 50, 220 40, 216 40, 995 40, 952 30, 921 50, the Neo Kit notes and the Zen fix 20, help and docs 60; about 6.6 person-months).
+- About 1 005 h (1185 70, 1187 50, 1301 50, 1195 25, 1193 30, 1194 50, 1114 50, 1115 40, 337 30, 257 110, 254 80, 286 70, 287 30, 289 10, 290 50, 220 40, 216 40, 995 40, 952 30, 921 0 (its ANYWHERE was folded into round 7's FIND ALL when main was merged in), the Neo Kit notes and the Zen fix 20, help and docs 60; about 6.3 person-months).
 
 ## Plan for version 1.3 and reserved steps (23 December 2026, steps 924 to 949 and 960 to 971, docs only)
 

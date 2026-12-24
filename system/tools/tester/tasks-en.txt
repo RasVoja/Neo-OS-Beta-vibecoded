@@ -87,3 +87,15 @@
 86 | CONVERT DH0:t.txt TO CYR, TYPE DH0:t.cir.txt | the text in Cyrillic
 87 | Right click in the top band of the desk, away from windows | the menu above the pointer pulls down
 88 | FIND ALL bench | the command, its help topic and the settings with that word
+89 | EASIER 4, then EASIER 1 | larger text and high contrast, then back to normal
+90 | QUIET ON, NOTIFY Test, QUIET OFF | no sound or motion, the note waits; OFF puts it all back
+91 | LOOK TRY starke, then LOOK BACK | Starke for a moment, then the old look
+92 | TYPE S:startup-sequence, then CONTINUE | the file listed as recent work
+93 | SENDTO S:startup-sequence | the places it can go
+94 | ACTIONS DH0:*.txt | the quick actions for text files
+95 | ATTR DH0:notes.txt author=Vojin, QUERY author=voj | the file found by its attribute
+96 | OPEN DH0:notes.txt | the file opened with its program (TYPE)
+97 | Type dir, press Ctrl+R | the last line with dir comes back
+98 | DRIVERS MAP | each device: Neo, Linux domain or none yet
+99 | SPEED HISTORY | this computer's starts with their times
+100 | FIND ALL bech | Did you mean: bench

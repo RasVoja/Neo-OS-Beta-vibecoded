@@ -7,6 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: rustup component add rustfmt
       - run: ./scripts/check-name.sh
+      - run: ./scripts/check-plain-words.sh
       - run: cargo fmt --check
       - run: cd user && cargo fmt --check
       - run: cd loader && cargo fmt --check
