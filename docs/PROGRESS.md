@@ -4726,3 +4726,17 @@ The owner asked: *"Code the next ten steps. Remove the Lite label everywhere, th
 ## Neo games use the whole system (23 December 2026, steps 1143 to 1158, docs only)
 
 The owner asked for a plan for our native games and how they can use the OS as much as possible. The games were already planned for 1.3 (steps 924 to 971); [GAMES-OS.md](GAMES-OS.md) adds theme 4 of [ROADMAP-1.3.md](ROADMAP-1.3.md): sixteen hooks built once in `neo-game.library` (game profile, own screen, freeze and rewind, a Lux port per game, datatypes, Dijana and the Brain, widgets, Gramophone music, second monitor, LAN and remote play without accounts, Trust and kids' limits, system look and language, *How is this made?*, offline medals, *Neo native* badge), the *Fair games* rule, and a table of which game shows which ability. About 16 pm; 1.3 now about 114.75 pm. Numbers up to 1142 and 1159 to 1172 were taken on main and by open pull requests, so this is 1143 to 1158; next free 1173.
+
+## Menus in groups, More options and Prefs with icons (24 December 2026, steps 1375 to 1377)
+
+The owner: *"The options are good, but hard to find and without clear grouping"*, then one central Prefs with icons, like a control panel or Amiga Preferences. He confirmed the grouping ([MENU-GROUPING.md](MENU-GROUPING.md)) and adopted the General GUI principle (ROADMAP-1.0 introduction, CONTRIBUTING rule 11).
+
+| Step | What | Neo DOS | GUI |
+| --- | --- | --- | --- |
+| 1375 | Neo, View, Programs (new) and Help in groups; groups open to the side (click, hover, right button held); expert items; command names hidden | `MENU`, `MENU HIDE|SHOW <n>` | the menu bar |
+| 1376 | More options… in every menu; Prefs with nine icons (the eight hubs of 789 and Menus), switches, buttons, a drop-down list, a slider, *Advanced* | `PREFS WINDOW [<hub>]`, `MENU OPTIONS`, `MENU SET ...` | Neo › Prefs…, start menu › Prefs |
+| 1377 | Favourites on top (0 to 5), flat list, command names, shortcuts, hidden groups | `MENU SET FAVS|FLAT|NAMES|KEYS|HOVER` | Prefs › Menus |
+
+- Desk message 50 `MENU_PREFS`; settings in `ENVARC:` (menuflat, menuexpert, menunames, menukeys, menuhover, menufavs, menuhide). Choices in the Prefs window are typed into Neo DOS behind it, so the window stays in front.
+- The boot test's clicks on Help › Rečnik, View › Choose a look, Neo › Neo SysInfo and View › Screen picture follow the new places. Checked in QEMU (800x600): the Disks and Look submenus, the Prefs icons, the Menus tile, Expert items and Flat list.
+- REAL-PC-TEST 4cu (14 rows). Not yet: the favourites' counts over a restart, the menus' own language, keyboard navigation in submenus.
