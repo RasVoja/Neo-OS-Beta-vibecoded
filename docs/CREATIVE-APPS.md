@@ -25,7 +25,7 @@ The video and image programs of NBPOS were renamed on 4 December 2026 (Vojin's d
 
 - **Plan.** NeoFilm is Kdenlive under the Neo name. It is mature, runs on x86_64 and ARM, and is on Flathub, so it can ship with the first ISO that has the Linux box. This replaces the earlier "Montage (Kdenlive)" slot in the specification; the program is the same, the name shown is NeoFilm.
 - **Neo touches.** Opens files from Cabinet and Album, saves renders to the user's Films folder, uses Datatypes for formats when they exist, and shows Neo help pages.
-- **Later.** A Neo Kit interface ("NeoGUI") over the same engine (MLT). The Rust video editor of the ArtCraft project (its own name is FilmCraft, see Names below) is watched as a possible later engine; it is still early (versions 0.2 to 0.5 in reports).
+- **Later.** A Neo Kit interface ("NeoGUI") over the same engine (MLT). The Rust video editor of the ArtCraft project (its own name is FilmCraft, see Names below) is watched as a possible later engine; it is still early (versions 0.2 to 0.5 in reports). **Decided 24 December 2026:** the real FilmCraft and PhotoCraft come with the Neo GUI in 1.3, as rooms inside NeoFilm and NeoPhoto (steps 1324 to 1326, [ROADMAP-1.3.md](ROADMAP-1.3.md)).
 - **Needs first.** Linux box, audio server, GPU or software rendering through Mesa.
 
 ## NeoFilm for today's video work (added 29 November 2026)
