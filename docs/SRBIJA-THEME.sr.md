@@ -1,6 +1,6 @@
 # „Ја волим Србију”: ćirilični izgled
 
-*Predlog od 3. decembra 2026, **vlasnik ga je prihvatio istog dana** (sa osam reči iz rečnika). Prioritet LOW. [lite]: ne treba Neo hardver. Koraci 590 do 597 su stavka 39 roadmapa u [PROGRESS.md](PROGRESS.md); izgled ostaje predlog dok se ne kodira korak 374 (srpski ćirilični font). Engleska stranica: [SRBIJA-THEME.md](SRBIJA-THEME.md).*
+*Predlog od 3. decembra 2026, **vlasnik ga je prihvatio istog dana** (sa osam reči iz rečnika). Prioritet LOW. [1.0]: ne treba Neo hardver. Koraci 590 do 597 su stavka 39 roadmapa u [PROGRESS.md](PROGRESS.md); izgled ostaje predlog dok se ne kodira korak 374 (srpski ćirilični font). Engleska stranica: [SRBIJA-THEME.md](SRBIJA-THEME.md).*
 
 Topao, šaljiv narodski izgled u kome je **sve na srpskoj ćirilici**: naslovi prozora, meniji, poruke, odgovori Neo DOS-a, pomoć i definicije u rečniku. Atmosfera je nedeljni ručak u Šumadiji: seljak u gunju (geži) i šajkači, prase koje se okreće na ražnju i reč **„Бре”** tamo gde drugi sistemi kažu *OK*.
 

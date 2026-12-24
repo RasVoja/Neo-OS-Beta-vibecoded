@@ -7,7 +7,7 @@ setlocal
 cd /d "%~dp0"
 set ISO=
 for %%f in (NBPOS-*.iso) do set ISO=%%f
-if "%ISO%"=="" if exist neo-boing-platinum-os-lite-x86_64.iso set ISO=neo-boing-platinum-os-lite-x86_64.iso
+if "%ISO%"=="" if exist neo-boing-platinum-os-x86_64.iso set ISO=neo-boing-platinum-os-x86_64.iso
 if "%ISO%"=="" (
   echo No Neo ISO next to this file: put NBPOS-...iso here.
   pause

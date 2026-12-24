@@ -2,7 +2,7 @@
 
 [English](SYSINFO-BENCH.md) · **Srpski** · Plan, 30. novembar 2026 · **NIZAK prioritet** (posle ISO testa i QL/ICE Look-a)
 
-*Stranica plana; koraci 419 do 421 su kodirani (4. decembar 2026), 422 do 424 dolaze ([lite]).*
+*Stranica plana; koraci 419 do 421 su kodirani (4. decembar 2026), 422 do 424 dolaze ([1.0]).*
 
 Danas `BENCH` u Neo DOS-u pušta deset mešanih memorijskih testova i daje jedan "Neo memory score" (PR #138). Vlasnik želi da postane ono što je SysInfo bio na Amigi: brojevi koji se **porede**, reči koje **nasmeju** i **lep prozor**.
 

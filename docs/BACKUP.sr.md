@@ -1,6 +1,6 @@
 # Vremeplov: lako čuvanje podataka, put kroz vreme
 
-[English](BACKUP.md) · **Srpski** · Plan, 29. novembar 2026. Sve na ovoj strani je **[lite]**: samo softver, na običnim x86_64 i ARM računarima.
+[English](BACKUP.md) · **Srpski** · Plan, 29. novembar 2026. Sve na ovoj strani je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima.
 
 ![Vremeplov: levo viktorijanska vremenska mašina sa mesinganim točkom i kristalnim polugama (PROŠLOST, vraćanje), desno zaobljen srebrni retro-futuristički auto (BUDUĆNOST, kopija)](assets/time-traveller.sr.svg)
 

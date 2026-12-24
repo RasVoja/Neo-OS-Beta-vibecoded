@@ -41,7 +41,7 @@ In words: GEOS is alive again because new Commodore hardware (C64 Ultimate, Ulti
 | Many tasks (MegaPatch task manager) | Neo is multitasking from the start; Caretaker | done |
 | Clipboard | Clips (clipboard history) | 218 |
 | One office: write, sheets, drawing | Quill, Abacus, Canvas | plan |
-| GEOS on a phone (Nokia 9000) | Lite on phones | 1.2 |
+| GEOS on a phone (Nokia 9000) | NBPOS on phones | 1.2 |
 
 ## 3. The proposal: twelve ideas
 

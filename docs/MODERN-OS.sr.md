@@ -4,7 +4,7 @@
 
 Najveći deo NBPOS-a uči od klasika (AmigaOS, klasični Mac, BeOS, RISC OS, Plan 9). Ova strana gleda na drugu stranu: na sisteme i projekte koji su novi ili se još razvijaju 2026, i svakom postavlja jedno pitanje: *šta radi što bi idealni OS učinilo boljim, a šta ne treba da kopiramo?* Vlasnik je pitao za FlowOS, HexOS, AnyVM i „Anywhere OS”; dodali smo istraživačke sisteme koji su najvažniji za „OS sa ljudskim licem” (Redox, Theseus, Fuchsia, Qubes OS, NixOS, MINIX 3).
 
-Sve što odavde uzimamo je **[lite]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban. Koraci kodiranja **355 do 360** su na kraju. Svaka ideja nosi svoj *Inspirisano* (Inspired by) kredit.
+Sve što odavde uzimamo je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban. Koraci kodiranja **355 do 360** su na kraju. Svaka ideja nosi svoj *Inspirisano* (Inspired by) kredit.
 
 ## Na prvi pogled
 

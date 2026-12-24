@@ -1,6 +1,6 @@
 # Neo BASIC, vizuelno kodiranje i izvoz: predlog
 
-[English](BASIC-EXPORT-PROPOSAL.md) · **Srpski** · Predlog, 23. decembar 2026 · **[lite]** · U roadmapu od 23. decembra 2026 (koraci 976 do 990)
+[English](BASIC-EXPORT-PROPOSAL.md) · **Srpski** · Predlog, 23. decembar 2026 · **[1.0, 1.1, 1.2]** · U roadmapu od 23. decembra 2026 (koraci 976 do 990)
 
 Vlasnik je pitao (23. decembar 2026): *„Uzeli smo neki web app export koncept od Hollywood i Amiga Anywhere. Da li on važi za BASIC ili ceo OS, da li je OS unique feature i kako promovisati? Da li ima nečega što možemo još uzeti od Visual BASIC, CanDo, AMOS, HyperCard za DreamCatcher i naš BASIC? Ideja je da imamo i lak i moćan BASIC, i njegovu vizuelnu reprezentaciju (visual coding) i upotrebu u mind maps i širom OS-a; idealno da BASIC i visual coding mogu da postanu Neo programi ali i da se izvezu za sve druge platforme (maltene platform independent encode).”*
 

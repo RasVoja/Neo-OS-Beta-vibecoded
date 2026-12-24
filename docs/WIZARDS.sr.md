@@ -39,7 +39,7 @@ Pošten odgovor: **memorija je danas najmanja korist, održavanje i rast su najv
 
 | Pitanje | Amiga 1985 | Danas (Neo na x86_64/ARM) |
 |---|---|---|
-| Štedi RAM? | Ogromno: 512 KB, jedna kopija `intuition.library` za sve | **Da, ali umereno.** Deli se samo kod (stranice samo za čitanje). Ako 20 programa nosi po 2-4 MB istog Neo Kit-a, deljenjem se uštedi 40-80 MB. Na 8 GB to je 1 %, na Raspberry Pi 5 sa 4 GB i na Lite ciljevima i dalje vredi |
+| Štedi RAM? | Ogromno: 512 KB, jedna kopija `intuition.library` za sve | **Da, ali umereno.** Deli se samo kod (stranice samo za čitanje). Ako 20 programa nosi po 2-4 MB istog Neo Kit-a, deljenjem se uštedi 40-80 MB. Na 8 GB to je 1 %, na Raspberry Pi 5 sa 4 GB i na ostalim NBPOS ciljevima i dalje vredi |
 | Štedi disk i ISO? | Da | **Da**, i manji je `neo-update.tar` |
 | Ispravka stiže svuda? | Da | **Da, i to je najvažnije** za pravilo *nadogradnja u mestu*: popravka u `neo-ui.library` stiže u sve programe bez ponovnog izgrađivanja |
 | Lakši razvoj? | Da (ROM Kernel Manuals) | **Da**, ako je API stabilan i verzionisan (`OpenLibrary(ime, verzija)`), sa C ABI slojem: Rust, C, Zig i Neo BASIC zovu isto |

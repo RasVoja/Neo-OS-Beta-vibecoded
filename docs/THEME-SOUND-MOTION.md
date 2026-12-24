@@ -2,14 +2,14 @@
 
 **English** · [Srpski](THEME-SOUND-MOTION.sr.md) · Planned 3 December 2026.
 
-*The owner asked (3 December 2026): "Let the theme upgrades with sound and animations (for all of them) go at the very end of the roadmap." So steps **600 to 611** are the **last item of the roadmap** (item 40 in [PROGRESS.md](PROGRESS.md), the last row of [ROADMAP-1.0.md](ROADMAP-1.0.md)). They come after every other planned step, also after steps 590 to 597 of the Cyrillic look. Everything here is **[lite]**, optional, and no new program: it fills parts T6 (Sounds) and T7 (Effects) of the theme kit ([THEME-KIT.md](THEME-KIT.md)) for every theme.*
+*The owner asked (3 December 2026): "Let the theme upgrades with sound and animations (for all of them) go at the very end of the roadmap." So steps **600 to 611** are the **last item of the roadmap** (item 40 in [PROGRESS.md](PROGRESS.md), the last row of [ROADMAP-1.0.md](ROADMAP-1.0.md)). They come after every other planned step, also after steps 590 to 597 of the Cyrillic look. Everything here is **[1.0]**, optional, and no new program: it fills parts T6 (Sounds) and T7 (Effects) of the theme kit ([THEME-KIT.md](THEME-KIT.md)) for every theme.*
 
 ## The dependency: sound needs the audio driver
 
 | What | Needs first | Today |
 | --- | --- | --- |
 | **Animations** (steps 600 to 608) | Neo Kit and the theme file (222 to 224), the theme kit (425 to 427), the effect profiles ([EYE-CANDY.md](EYE-CANDY.md)) | Can run on the framebuffer, GPU class 0, without a driver |
-| **Sounds** (step 609) | **Step 146: the audio driver** (Intel HDA → ALSA → PipeWire, the first slice of Sonic Weapon) | **Lite has no audio driver, and it is not in the plan for now.** Step 609 stays blocked until step 146 is done |
+| **Sounds** (step 609) | **Step 146: the audio driver** (Intel HDA → ALSA → PipeWire, the first slice of Sonic Weapon) | **NBPOS has no audio driver, and it is not in the plan for now.** Step 609 stays blocked until step 146 is done |
 | **Animations that follow the music** (step 610) | Step 146, Sonic Weapon core (331), theme skins and visualisations (384, 441) | Blocked, like step 609 |
 
 Until the audio driver exists, every animation runs in silence or to a steady built-in beat, so nothing waits on sound except steps 609 and 610.
