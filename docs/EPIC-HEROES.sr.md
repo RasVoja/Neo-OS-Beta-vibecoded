@@ -2,7 +2,7 @@
 
 [English](EPIC-HEROES.md) · **Srpski** · Plan, 24. decembar 2026 · Samo dokumentacija, ništa nije kodirano
 
-Vlasnik je izabrao (24. decembar 2026, opcija **A**): *sopstvenu Neo igru inspirisanu igrom Master of Magic, za 1.3, sa novim pravilima, Neo izgledom i zvukom*. Ime je **Epski junaci** (EN *Epic Heroes*), odluka vlasnika od 24. decembra 2026, sa pravim imenima junaka srpskih epskih pesama; istog dana vlasnik je stavio **igru preko LAN-a i interneta** u 1.3, za ovu igru i za sve naše igre (koraci 1370 do 1373). Svaki broj rada je **procena** (1 č-m = 160 sati). Koraci **1359 do 1373** u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md).
+Vlasnik je izabrao (24. decembar 2026, opcija **A**): *sopstvenu Neo igru inspirisanu igrom Master of Magic, za 1.3, sa novim pravilima, Neo izgledom i zvukom*. Ime je **Epski junaci** (EN *Epic Heroes*), odluka vlasnika od 24. decembra 2026, sa pravim imenima junaka srpskih epskih pesama; istog dana vlasnik je stavio **igru preko LAN-a i interneta** u 1.3, za ovu igru i za sve naše igre (koraci 1370 do 1373). Svaki broj rada je **procena** (1 č-m = 160 sati). Koraci **1359 do 1374** u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md).
 
 ## 1. Šta uzimamo, a šta ne
 
@@ -13,7 +13,7 @@ Vlasnik je izabrao (24. decembar 2026, opcija **A**): *sopstvenu Neo igru inspir
 | Mapu sveta i poseban ekran za taktičku bitku | Škole magije, narode, čini, čudovišta, svetove ni način pobede iz originala |
 | | Ime *Master of Magic* u naslovu, menijima ili na kutiji; stoji samo u redu *Inspirisano* i u O programu |
 
-**Neo nikad ne isporučuje originalnu igru ni njene podatke.** Ko poseduje original već može da ga pokrene u Arkadi kroz DOSBox sa svojim fajlovima, kao na strani *Donesi svoje fajlove igre* za OpenXcom ([GAMES.sr.md](GAMES.sr.md)); to nije deo ovih koraka.
+**Neo nikad ne isporučuje originalnu igru ni njene podatke.** Ko poseduje original (na primer kopiju kupljenu na GOG-u ili Steam-u) može da ga pokrene u Arkadi kroz DOSBox sa svojim fajlovima, kao na strani *Donesi svoje fajlove igre* za OpenXcom ([GAMES.sr.md](GAMES.sr.md)); vlasnik je to odobrio 24. decembra 2026, pa je to korak **1374**.
 
 ## 2. Igra ukratko
 
@@ -147,7 +147,7 @@ Odred na mapi ima najviše **osam** jedinica.
 
 ## 6. Dečji profil i pristupačnost
 
-- **Blagi način:** bez krvi; pobeđena jedinica „beži kući”; Ala je veliki namrgođeni oblak; protivnici su prijateljski i spori; Dijana jednom objasni svaku novu stvar.
+- **Blagi način, jedini način u dečjem profilu** (vlasnik, 24. decembar 2026): bez krvi; pobeđena jedinica „beži kući”; Ala je veliki namrgođeni oblak; protivnici su prijateljski i spori; Dijana jednom objasni svaku novu stvar. Roditelj ne može da prebaci dečji profil u normalni način; starije dete prelazi u normalan profil.
 - **Učenje:** kratak tutorijal u prvom scenariju; strana svakog bića priča pravu narodnu priču; može u Neo školi kao čas o folkloru.
 - **Kontrole za svakoga** (933): svaki taster može da se premesti, palete za daltoniste, veća slova, način bez trepćućeg svetla, sporije animacije.
 
@@ -170,23 +170,25 @@ Odred na mapi ima najviše **osam** jedinica.
 | 9 Igra u mreži | 1371 | **Igra preko interneta, bez servera kompanije**: ti si domaćin, ili pokreneš mali **Neo server za igre** iz Riznice na bilo kom PC-ju (`IGRA SERVER`); poziv kratkim kodom ili linkom, UPnP i probijanje NAT-a, relej koji sam pokrećeš kad to ne uspe; svaka veza šifrovana (WireGuard 706 ili Noise); bez Neo naloga, bez oblaka, bez reklama; lista *Igraj samo sa prijateljima*; dečji profil igra preko interneta samo uz „da” roditelja i samo sa listom prijatelja | Arkada › *Igrajmo zajedno* › *Preko interneta*; `IGRA POZOVI`, `IGRA SERVER`; `NETGAME INVITE` | Kali (DOS, 1995); OpenTTD igra u mreži (slobodna, 2005); Wesnoth server (slobodna, 2005); Syncthing uparivanje po ID-u uređaja (2013) | 3 č-m |
 | 9 Igra u mreži | 1372 | **Igra u mreži u Epskim junacima**: 2 do 6 ljudi, računarski protivnici popunjavaju slobodna mesta, potezi jedan za drugim ili **istovremeno** uz sat poteza, diplomatija i Sabor među ljudima, bitke koje gledaju obe strane, duga partija snimljena i nastavljena drugo veče, potezi poslati kroz BBBS ili poštu kao fajlovi (*play by mail*) | Nova partija › *Sa ljudima*; `IGRA DOMACIN epskijunaci` | Play-by-mail u Civilization II (MicroProse, 1996); istovremeni potezi u Master of Orion II (MicroProse, 1996) | 1,5 č-m |
 | 9 Igra u mreži | 1373 | **Igra u mreži za sve naše igre** (pravilo vlasnika, 24. decembar 2026): svaka igra iz koraka 924 do 971 dobija način koji joj odgovara, na primer dva igrača u Sputniku 89 i Šumskom Banetu, dvoboji u Areni 22 i Bloku 70, Velemajstor, Preferans i Remi za jednim stolom, nadigravanje u Kolu, Potjera kao kviz veče, trgovina u Orbiti, flote u Uskocima; Ponoćni poker samo između odraslih profila; dugme *Igrajmo zajedno* na polici Neo igara (932); svaka nova Neo igra od sada se planira sa svojim načinom igre u mreži | Arkada › *Igrajmo zajedno*; `IGRA SPISAK MREZA` | predvorje u stilu Battle.net-a, ali bez naloga (1996); Steam Remote Play Together (Valve, 2019) | 3,5 č-m |
+| 10 Arkada | 1374 | **Donesi svoj original** („da” vlasnika, 24. decembar 2026): Arkada › *Donesi svoje fajlove igre* nalazi fajlove korisnikove kopije igre Master of Magic (GOG, Steam ili stare diskete), proverava ih samo po veličini i kontrolnom zbiru i pokreće u DOSBox-u u Neo okviru sa Neo tasterima, CRT izgled kao opcija, snimci u `DOCS:Games/`, strana pomoći na srpskom i engleskom; Neo ne isporučuje i ne preuzima ništa od igre, a dekompilacija se nikad ne koristi | Arkada › *Donesi svoje fajlove igre* › *Master of Magic*; `ARKADA DODAJ mom fascikla`; `ARCADE "mom", folder$` | uvoz podataka u OpenXcom (slobodan, 2010); GOG DOSBox paketi (2008); DOSBox (slobodan, 2002) | 0,5 č-m |
 | | | **Epski junaci ukupno** (1359 do 1369 i 1372) | | | **28 č-m** |
 | | | **Igra u mreži za sve igre** (1370, 1371, 1373) | | | **9 č-m** |
-| | | **Tema 7 ukupno** | | | **37 č-m** |
+| | | **Tvoj original u Arkadi** (1374) | | | **0,5 č-m** |
+| | | **Tema 7 ukupno** | | | **37,5 č-m** |
 
 Redosled rada: 1359, pa 1360 do 1362 (mapa za igranje sa gradovima i vremenom), 1363 i 1364, 1365 (prva cela partija protiv jednog protivnika), 1366, 1367, 1368, 1369. Faze 6 i 7 mogu da idu uporedo sa fazama 4 i 5. Igra u mreži: prvo 1370 i 1371, jer ih koriste sve igre, pa 1372 i 1373.
 
 **Inspirisano** (izvor, platforma, godina): Master of Magic (SimTex, izdavač MicroProse, MS-DOS, 1994); Master of Orion (SimTex i MicroProse, MS-DOS, 1993); Civilization (MicroProse, MS-DOS i Amiga, 1991); Heroes of Might and Magic (New World Computing, MS-DOS, 1995); Age of Wonders (Triumph Studios, Windows, 1999); Battle Isle (Blue Byte, Amiga, 1991); Populous (Bullfrog, Amiga, 1989); The Battle for Wesnoth (slobodna, GPL, 2005); Kali (DOS, 1995); Freeciv (slobodan, GPL, 1996); srpsko narodno verovanje o zduhaču i bića srpskog folklora (folklor, javno dobro); srpske epske pesme (usmena tradicija, sakupio Vuk Karadžić, 1814 do 1862, javno dobro).
 
-## 8. Otvorena pitanja za vlasnika
+## 8. Pitanja za vlasnika (sva odgovorena 24. decembra 2026)
 
 | # | Pitanje | Danas |
 | --- | --- | --- |
-| 1 | **Licenca za `ankrh/mom-matching-decomp`.** Dekompilacija komercijalne igre obično nije slobodna: originalni kod pripada vlasniku igre bez obzira na licencu koju repozitorijum pokazuje. Da li je potpuno držimo podalje (naš predlog), ili neko kasnije treba da je proveri za drugu upotrebu, na primer samo za vlasnikovu kopiju u Arkadi? | **Otvoreno.** Epski junaci je ne čitaju i ne koriste ni u jednom slučaju |
+| 1 | Licenca za `ankrh/mom-matching-decomp`: potpuno podalje ili provera kasnije? | **Odgovoreno** (vlasnik, 24. decembar 2026): **potpuno podalje**. Dekompilacija komercijalne igre obično nije slobodna, bez obzira na licencu koju repozitorijum pokazuje. Niko u projektu je ne čita, ne linkuje i ne koristi, ni za korak 1374 u Arkadi |
 | 2 | Ime | **Odgovoreno** (vlasnik, 24. decembar 2026): **Epski junaci** (EN *Epic Heroes*) |
-| 3 | Da li originalna igra za vlasnike u Arkadi (DOSBox sa tvojim fajlovima, kao kod OpenXcom-a) treba da bude poseban mali korak? Žig *Master of Magic* danas ima drugog vlasnika (treba proveriti) | Nije korak |
+| 3 | Originalna igra za vlasnike u Arkadi kao poseban mali korak? | **Odgovoreno** (vlasnik, 24. decembar 2026): **da**, korak 1374. Žig *Master of Magic* danas ima drugog vlasnika (treba proveriti); prikazuje se samo kao ime korisnikove sopstvene igre |
 | 4 | Igra preko LAN-a i interneta: u 1.3 ili kasnije? | **Odgovoreno** (vlasnik, 24. decembar 2026): **u 1.3**, i za **sve naše igre**: koraci 1370 do 1373 |
-| 5 | Da li je dečji blagi način jedini u dečjem profilu, ili roditelj može da dozvoli normalni? | Samo blagi |
+| 5 | Dečji blagi način jedini u dečjem profilu? | **Odgovoreno** (vlasnik, 24. decembar 2026): **da**, samo blagi (odeljak 6) |
 | 6 | Prava epska imena ili izmišljena? | **Odgovoreno** (vlasnik, 24. decembar 2026): **prava imena** epskih junaka (odeljak 3.5) |
 
 Vidi i: [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md), [GAMES.sr.md](GAMES.sr.md), [GAMES-1.3-PROPOSAL.sr.md](GAMES-1.3-PROPOSAL.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md).

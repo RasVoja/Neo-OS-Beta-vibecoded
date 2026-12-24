@@ -2,7 +2,7 @@
 
 **English** · [Srpski](EPIC-HEROES.sr.md) · Plan, 24 December 2026 · Documentation only, nothing is coded
 
-The owner chose (24 December 2026, option **A**): *Neo's own game inspired by Master of Magic, for 1.3, with new rules and the Neo look and sound*. The name is **Epic Heroes** (SR *Epski junaci*), decided by the owner on 24 December 2026, with the real names of the heroes of the Serbian epic poems; the same day the owner put **LAN and internet multiplayer** into 1.3, for this game and for all of Neo's own games (steps 1370 to 1373). Every number of work is an **estimate** (1 pm = 160 hours). Steps **1359 to 1373** in [ROADMAP-1.3.md](ROADMAP-1.3.md).
+The owner chose (24 December 2026, option **A**): *Neo's own game inspired by Master of Magic, for 1.3, with new rules and the Neo look and sound*. The name is **Epic Heroes** (SR *Epski junaci*), decided by the owner on 24 December 2026, with the real names of the heroes of the Serbian epic poems; the same day the owner put **LAN and internet multiplayer** into 1.3, for this game and for all of Neo's own games (steps 1370 to 1373). Every number of work is an **estimate** (1 pm = 160 hours). Steps **1359 to 1374** in [ROADMAP-1.3.md](ROADMAP-1.3.md).
 
 ## 1. What we take and what we do not
 
@@ -13,7 +13,7 @@ The owner chose (24 December 2026, option **A**): *Neo's own game inspired by Ma
 | A world map and a tactical battle screen | The original's schools of magic, peoples, spells, monsters, worlds and the way it wins |
 | | The name *Master of Magic* in the title, menus or box; it stands only in the *Inspired by* line and in About |
 
-**Neo never ships the original game or its data.** Whoever owns the original can already run it in Arcade through DOSBox with their own files, like the *Bring your game files* page of OpenXcom ([GAMES.md](GAMES.md)); that is not part of these steps.
+**Neo never ships the original game or its data.** Whoever owns the original (for example a copy bought on GOG or Steam) can run it in Arcade through DOSBox with their own files, like the *Bring your game files* page of OpenXcom ([GAMES.md](GAMES.md)); the owner said yes to this on 24 December 2026, so it is step **1374**.
 
 ## 2. The game in short
 
@@ -147,7 +147,7 @@ A stack holds up to **eight** units on the map.
 
 ## 6. Kids' profile and accessibility
 
-- **Gentle mode:** no blood; a defeated unit "runs home"; the Ala is a big grumpy cloud; rivals are friendly and slow; Dijana explains each new thing once.
+- **Gentle mode, the only mode in the Kids' profile** (the owner, 24 December 2026): no blood; a defeated unit "runs home"; the Ala is a big grumpy cloud; rivals are friendly and slow; Dijana explains each new thing once. A parent cannot switch the Kids' profile to the normal mode; an older child moves to a normal profile instead.
 - **Learning:** a short tutorial in the first scenario; each creature's page tells the real folk story; usable in Neo School as a lesson on folklore.
 - **Controls for everyone** (933): every key can be moved, colour-blind palettes, larger text, no flashing light mode, a slower animation speed.
 
@@ -170,23 +170,25 @@ A stack holds up to **eight** units on the map.
 | 9 Multiplayer | 1371 | **Internet play, without a company server**: you host the game, or run the small **Neo game server** from Treasury on any PC (`GAME SERVE`); invite by a short code or a link, UPnP and hole punching, a relay you run yourself when that fails; every link encrypted (WireGuard 706 or Noise); no Neo account, no cloud, no ads; *Play only with friends* list; the Kids' profile plays on the internet only with a parent's yes and only with the friends list | Arcade › *Play together* › *Over the internet*; `GAME INVITE`, `GAME SERVE`; `NETGAME INVITE` | Kali (DOS, 1995); OpenTTD multiplayer (free, 2005); Wesnoth server (free, 2005); Syncthing pairing by device ID (2013) | 3 pm |
 | 9 Multiplayer | 1372 | **Multiplayer in Epic Heroes**: 2 to 6 people, computer rivals fill the free seats, turns one after another or **at the same time** with a turn timer, diplomacy and the Council between people, battles watched by both sides, a long game saved and continued another evening, turns sent through BBBS or mail as files (*play by mail*) | New game › *With people*; `GAME HOST epicheroes` | Play-by-mail in Civilization II (MicroProse, 1996); Master of Orion II simultaneous turns (MicroProse, 1996) | 1.5 pm |
 | 9 Multiplayer | 1373 | **Multiplayer for all of Neo's games** (the owner's rule, 24 December 2026): each game of steps 924 to 971 gets the mode that fits it, for example two players in Sputnik 89 and Forest Bane, duels in Arena 22 and Block 70, Grandmaster, Preferans and Remi at one table, Kolo dance-offs, Potjera as a quiz night, trading in Orbit, fleets in Uskoks; Midnight Poker only between adult profiles; a *Play together* button on the Neo games shelf (932); every new Neo game from now on is planned with its multiplayer mode | Arcade › *Play together*; `GAME LIST NET` | Battle.net-style lobby, but with no account (1996); Steam Remote Play Together (Valve, 2019) | 3.5 pm |
+| 10 Arcade | 1374 | **Bring your own original** (the owner's yes, 24 December 2026): Arcade › *Bring your game files* finds the files of the user's own copy of Master of Magic (GOG, Steam or the old disks), checks them only by size and checksum, and starts them in DOSBox in a Neo frame with Neo keys, the CRT look as an option, saves in `DOCS:Games/`, a Serbian and English help page; Neo ships and downloads nothing of the game, and the decompilation is never used | Arcade › *Bring your game files* › *Master of Magic*; `ARCADE ADD mom folder`; `ARCADE "mom", folder$` | OpenXcom data import (free, 2010); GOG DOSBox packs (2008); DOSBox (free, 2002) | 0.5 pm |
 | | | **Epic Heroes in all** (1359 to 1369 and 1372) | | | **28 pm** |
 | | | **Multiplayer for all games** (1370, 1371, 1373) | | | **9 pm** |
-| | | **Theme 7 in all** | | | **37 pm** |
+| | | **Your own original in Arcade** (1374) | | | **0.5 pm** |
+| | | **Theme 7 in all** | | | **37.5 pm** |
 
 The order of work: 1359, then 1360 to 1362 (a playable map with towns and weather), 1363 and 1364, 1365 (the first full game against one rival), 1366, 1367, 1368, 1369. Phases 6 and 7 can run next to phases 4 and 5. Multiplayer: 1370 and 1371 come first, because every game uses them, then 1372 and 1373.
 
 **Inspired by** (source, platform, year): Master of Magic (SimTex, published by MicroProse, MS-DOS, 1994); Master of Orion (SimTex and MicroProse, MS-DOS, 1993); Civilization (MicroProse, MS-DOS and Amiga, 1991); Heroes of Might and Magic (New World Computing, MS-DOS, 1995); Age of Wonders (Triumph Studios, Windows, 1999); Battle Isle (Blue Byte, Amiga, 1991); Populous (Bullfrog, Amiga, 1989); The Battle for Wesnoth (free, GPL, 2005); Kali (DOS, 1995); Freeciv (free, GPL, 1996); the Serbian folk belief about the *zduhač* and the creatures of Serbian folklore (folklore, public domain); the Serbian epic poems (oral tradition, collected by Vuk Karadžić, 1814 to 1862, public domain).
 
-## 8. Open questions for the owner
+## 8. Questions for the owner (all answered on 24 December 2026)
 
 | # | Question | Today |
 | --- | --- | --- |
-| 1 | **The licence of `ankrh/mom-matching-decomp`.** A decompilation of a commercial game is usually not free: the original code belongs to its owner whatever licence the repository shows. Do we keep it fully out (our proposal), or should someone check it later for a different use, for example only for the owner's own copy in Arcade? | **Open.** Epic Heroes does not read it or use it either way |
+| 1 | The licence of `ankrh/mom-matching-decomp`: keep it fully out, or check it later? | **Answered** (the owner, 24 December 2026): **fully out**. A decompilation of a commercial game is usually not free, whatever licence the repository shows. Nobody on the project reads it, links it or uses it, also not for the Arcade step 1374 |
 | 2 | The name | **Answered** (the owner, 24 December 2026): **Epic Heroes** (SR *Epski junaci*) |
-| 3 | Is the original game for owners in Arcade (DOSBox with your own files, as with OpenXcom) wanted as a separate small step? The trademark *Master of Magic* has another owner today (to be checked) | Not a step |
+| 3 | The original game for owners in Arcade as a separate small step? | **Answered** (the owner, 24 December 2026): **yes**, step 1374. The trademark *Master of Magic* has another owner today (to be checked); it is shown only as the name of the user's own game |
 | 4 | LAN and internet play: in 1.3 or later? | **Answered** (the owner, 24 December 2026): **in 1.3**, and for **all of Neo's own games**: steps 1370 to 1373 |
-| 5 | Should the Kids' gentle mode be the only mode in the Kids' profile, or can a parent allow the normal mode? | Gentle only |
+| 5 | The Kids' gentle mode the only mode in the Kids' profile? | **Answered** (the owner, 24 December 2026): **yes**, gentle only (section 6) |
 | 6 | Real epic names or made-up ones? | **Answered** (the owner, 24 December 2026): **the real names** of the epic heroes (section 3.5) |
 
 See also: [ROADMAP-1.3.md](ROADMAP-1.3.md), [GAMES.md](GAMES.md), [GAMES-1.3-PROPOSAL.md](GAMES-1.3-PROPOSAL.md), [NEO-BASIC.md](NEO-BASIC.md).
