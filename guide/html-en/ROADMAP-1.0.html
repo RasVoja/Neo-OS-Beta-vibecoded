@@ -67,6 +67,37 @@ and from Neo BASIC. The steps that so far name only a command are listed
 in <a
 href="#graphical-output-for-every-option-check-of-18-december-2026">Graphical
 output for every option</a>; no step was renumbered or added.</p>
+<p><strong>Rule: a Simple look in every Neo program, games too</strong>
+(the owner, 23 December 2026: <em>"Build the Simple, dark-theme look,
+the easy mode, as a principle for all Neo programs, even games."</em>).
+Every Neo program and every Neo game has a <strong>Simple look</strong>
+(SR <em>Jednostavno</em>), the same idea as NeoFilm Simple (steps 1092
+to 1101): a calm <strong>dark theme</strong>, the few big actions of the
+program in front, the rest one click away under <em>More</em> or the
+<em>Expert</em> level, nothing taken away. One system-wide switch
+<em>Settings › Look › Simple look</em> (on by default for a new user and
+always in Kids' Room) and the same switch per program in its settings
+corner and in the pull-down <em>View › Simple look</em>; Neo DOS
+<code>SIMPLE ON | OFF [program]</code>, Neo BASIC <code>SIMPLE</code>;
+kept per profile in <code>ENVARC:simple</code>. In games, Simple means
+big menus, the default keys (arrows or W A S D, Space, Ctrl, Esc or P,
+never Z or Y), an easy difficulty and help on screen. Programs from the
+Linux box get it where their toolkit allows (Qt and GTK styles, steps
+723 to 728 and 750). It is built once in <code>neo-ui.library</code>
+(step 1118); every new program and game step brings its own Simple look
+with it.</p>
+<p><strong>Rule: Neo programs use as much of the OS as they can</strong>
+(the owner, 23 December 2026). Every program, Neo's own or taken from
+free software, and every game uses the OS's own services instead of its
+own copies: datatypes for files, logical names (<code>WORK:</code>,
+<code>FONTS:</code>, <code>LIBS:</code>), the Lux port and
+<code>neo-bridge.library</code>, Plumber and Smart Drop, Time Traveller
+snapshots, the Brain and DreamCatcher, Gramophone for sound and music,
+Tiles and the widget mode, Help and the Neo Guide, the Grim Reaper
+report, Neo DOS and Neo BASIC, the graphical output rule above. A step
+is checked against this list before it counts as done. The rule adds no
+steps: each step carries its own part (FLOSS programs: steps 1080 to
+1091).</p>
 <p>Everything in groups 1 to 5 is <strong>[1.0]</strong>: software for
 ordinary x86_64 and ARM computers, with no Neo hardware. Group 6 is kept
 apart.</p>
@@ -6279,6 +6310,367 @@ adds the NetSurf core only for Retro view (877), never as a fallback.
 894 uses the engine that was already first, so the 1.2 order does not
 change; any change of that order stays the owner's decision.</p>
 <h3
+id="versions-10-11-and-12-neo-anywhere-export-of-neo-basic-and-visual-coding-ideas-from-visual-basic-cando-amos-and-hypercard-steps-976-to-990">Versions
+1.0, 1.1 and 1.2: Neo Anywhere, export of Neo BASIC and visual coding,
+ideas from Visual Basic, CanDo, AMOS and HyperCard (steps 976 to
+990)</h3>
+<p>The owner decided (23 December 2026): <em>"Write to roadmap, enable
+any licensing, we cannot restrict to GPL unless user choice is to be
+FLOSS."</em> Documentation only, nothing is coded. Details, sources and
+the Serbian angle of each idea: <a
+href="BASIC-EXPORT-PROPOSAL.html">BASIC-EXPORT-PROPOSAL.md</a>.
+<strong>Neo Anywhere</strong> becomes an OS service for small programs
+(Neo BASIC, its visual views, DreamCatcher maps, tiles, Kids' room
+games): one <code>.neoapp</code> file with the source, WebAssembly,
+assets and a manifest, native on NBPOS and exported to the web, Windows,
+macOS, Linux and phones. <strong>Licence:</strong> the author of an
+exported program picks any licence; the runtime inside an exported file
+carries a runtime exception, so GPLv3 is never forced on a program, only
+used when the author chooses a FLOSS licence. Every step has a GUI entry
+with graphical output, a Neo DOS command and a Neo BASIC statement.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+<th>Where (GUI, Neo DOS, Neo BASIC)</th>
+<th>Inspired by (platform, year)</th>
+<th>About</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>976</td>
+<td><strong><code>.neoapp</code> package and Neo Anywhere as an OS
+service</strong>: manifest, source always inside, <em>Look inside</em>
+(Win+I)</td>
+<td>Cabinet right-click › <em>Make a Neo Anywhere package</em>, Look
+inside; <code>ANYWHERE PACK</code>, <code>ANYWHERE RUN</code>,
+<code>ANYWHERE INFO</code>, <code>LOOK INSIDE</code>;
+<code>MAKE APP</code> writes <code>.neoapp</code></td>
+<td>Tao VP (1998); RISC OS <code>!Run</code> (1988); HyperCard (Apple,
+1987)</td>
+<td>2 pm</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td>977</td>
+<td><strong>Export wizard "Share outside Neo"</strong>: web as one HTML
+file, Windows and Linux Player builds, a plain-words list of what will
+not work outside, licence choice with the runtime exception</td>
+<td>Neo BASIC › File › <em>Share outside Neo</em>; start menu › Neo
+BASIC › Share; <code>MAKE APP FOR "web"</code></td>
+<td>Hollywood (Amiga, 2002); Decker (2022); AOZ Studio (2019)</td>
+<td>2.5 pm</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>978</td>
+<td><strong>Light Neo Kit for exports</strong>: forms, buttons and the
+theme drawn on a canvas</td>
+<td>Automatic in exports; Settings › Export › Look</td>
+<td>RapaGUI (Hollywood); MUI (Amiga, 1993)</td>
+<td>2 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>979</td>
+<td><strong>Property panel, double-click to code, change while
+paused</strong></td>
+<td>Neo BASIC IDE › View › Properties; <code>PROPS</code>,
+<code>CONTINUE</code></td>
+<td>Visual Basic (Microsoft, 1991); HyperCard message box (1987)</td>
+<td>2 pm</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>980</td>
+<td><strong>Pick a command and word completion in two
+languages</strong></td>
+<td>Neo BASIC › Insert › Command; Settings › Neo BASIC › Completion</td>
+<td>CanDo (Inovatronics, Amiga, 1989); IntelliSense (Visual Basic 5,
+1997)</td>
+<td>1 pm</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td>981</td>
+<td><strong>Levels of use and Easy mode</strong>, tied to the 1.1
+profiles</td>
+<td>Neo BASIC › View › Level; <code>LEVEL n</code></td>
+<td>HyperCard user levels (1987); Easy AMOS (Europress, 1992)</td>
+<td>1 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>982</td>
+<td><strong>Cards, backgrounds, messages that bubble up, plain-word
+synonyms</strong> (SR and EN)</td>
+<td>Stage view › Cards, Background; language</td>
+<td>HyperCard and HyperTalk (1987); CanDo (1989)</td>
+<td>2 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>983</td>
+<td><strong>A script port for every Neo BASIC program; the macro
+recorder writes Neo BASIC</strong></td>
+<td>Automatic; Tools › Watch me; <code>PORT</code>,
+<code>RECORD MACRO</code></td>
+<td>CanDo with ARexx (1989); Excel VBA recorder (1993)</td>
+<td>1 pm</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>984</td>
+<td><strong><code>neo-blocks.library</code></strong>: blocks and event
+sheet for macros and rules in every program</td>
+<td>Quill, Cabinet, Magellan, Startup Editor, DreamCatcher › <em>Show as
+blocks</em>; <code>BLOCKS "macro"</code></td>
+<td>Scratch (2007); Blockly (Google, 2012); Apple Shortcuts (2018)</td>
+<td>3 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>985</td>
+<td><strong>Play this map and node scripts</strong> in DreamCatcher</td>
+<td>DreamCatcher › Map › <em>Play this map</em>, node › Script;
+<code>PLAY MAP "Ideas/Quiz"</code></td>
+<td>HyperCard (1987); AmigaVision (Commodore, 1990)</td>
+<td>2 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>986</td>
+<td><strong>Tile maps in NeoPhoto and the object inspector</strong></td>
+<td>NeoPhoto › Mode › Tile map; freeze panel › Objects;
+<code>MAP EDIT</code>, <code>OBJECTS</code></td>
+<td>AMOS TOME and AMOS Professional monitor (Amiga, 1990s)</td>
+<td>1.5 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>987</td>
+<td><strong>Import of old listings</strong>: AMOS and STOS text, QBasic,
+8-bit BASICs for learning</td>
+<td>Neo BASIC › File › Import listing; <code>IMPORT</code></td>
+<td>AOZ Studio AMOS mode (2019); AMOS Professional source (2020)</td>
+<td>2 pm</td>
+<td>1.2</td>
+</tr>
+<tr class="odd">
+<td>988</td>
+<td><strong>Printed listing with a QR code</strong> that brings the
+program back in</td>
+<td>Neo BASIC › File › Print listing;
+<code>LIST TO PRINTER QR</code></td>
+<td>type-in listings in 1980s magazines (<em>Računari u vašoj kući</em>,
+<em>Svet kompjutera</em>)</td>
+<td>0.5 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>989</td>
+<td><strong>Neo Player for Android and iOS</strong> (web app first on
+iOS)</td>
+<td>Share outside Neo › Phone</td>
+<td>Hollywood Player for Android (2010s, to be checked)</td>
+<td>3 pm</td>
+<td>1.2</td>
+</tr>
+<tr class="odd">
+<td>990</td>
+<td><strong>Demo and video</strong> <em>"Make it in Neo, play it
+anywhere"</em>, UNIQUE-FEATURES item 36, browser demo on GitHub Pages,
+at the next milestone</td>
+<td><code>docs/html/en/demo/neo-anywhere.html</code>,
+<code>docs/html/sr/demo/neo-svuda.html</code></td>
+<td></td>
+<td>0.5 pm</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>In all</strong></td>
+<td></td>
+<td></td>
+<td><strong>26 pm</strong> (1.0: 9, 1.1: 12, 1.2: 5)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Next free step: <strong>1001</strong> (991 to 1000 are the Puma Phone
+style steps).</p>
+<h3
+id="versions-10-11-and-13-neofilm-simple-and-neofilm-pro-and-the-simple-look-everywhere-steps-1092-to-1101-and-1118">Versions
+1.0, 1.1 and 1.3: NeoFilm Simple and NeoFilm Pro, and the Simple look
+everywhere (steps 1092 to 1101 and 1118)</h3>
+<p>The owner decided (23 December 2026): <em>"One video program with
+levels, and in Settings the dark Elements-style editor on or off.
+Instead of Elements call it Simple. The pro mode NeoFilm Pro. Reserve
+steps."</em> Documentation only, nothing is coded (<a
+href="VIDEO-SIMPLE-PROPOSAL.html">VIDEO-SIMPLE-PROPOSAL.md</a>). NeoFilm
+stays the one video program. In 1.0 it runs on <strong>Shotcut</strong>
+with the <strong>Simple look</strong> (dark, Premiere Elements 2023 as
+the reference) and the levels <strong>Quick, Guided, Expert</strong>;
+<strong>Kdenlive</strong> comes back in 1.3 as <strong>NeoFilm
+Pro</strong>, on the same MLT engine. VideoCraft stays the converter.
+What this changes in earlier steps: the Kdenlive part of 727 (about 0.3
+pm) and the Kdenlive parts of 847 and 848 move to 1100; 286 to 291 stay
+(same FFmpeg and MLT, now under Shotcut); Easy mode 1081 and NeoFilm
+with DreamCatcher 1084 (PR #287) apply to Shotcut in 1.1.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Menus and commands</th>
+<th>Inspired by</th>
+<th>About</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1092</td>
+<td><strong>NeoFilm on Shotcut</strong>: Flatpak in the Linux box, the
+dark <em>Editing Room</em> theme (Fusion Dark with the Neo palette and
+style sheet), Neo fonts and language, Win key shortcuts (none on Z or
+Y)</td>
+<td>Start › Video › NeoFilm; pull-down NeoFilm › View;
+<code>FILM</code></td>
+<td>Premiere Elements (Adobe, Windows and macOS, 2004; 2023 as the
+reference); Shotcut (Meltytech, 2011)</td>
+<td>1.5 pm</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td>1093</td>
+<td><strong>Simple look and the Quick level</strong>: one switch
+<em>Settings › Video › Simple look</em>, on by default (dark theme, big
+buttons strip, large player; off = plain Shotcut look following the
+desk); level Quick with one video and one music track shown; the layout
+patch offered upstream</td>
+<td>NeoFilm › View › Simple look, NeoFilm › View › Level;
+<code>FILM LOOK SIMPLE ON/OFF</code>, <code>FILM LEVEL QUICK</code>;
+<code>ENVARC:film/simple</code>, <code>ENVARC:film/level</code> per
+profile</td>
+<td>Premiere Elements Quick view (Adobe, 2010s)</td>
+<td>2 pm</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>1094</td>
+<td><strong>Guided level</strong> through the Neo Guide
+(neo-guide.library): the first 3 guides in 1.0 (cut the boring part, add
+a title, music under speech), 10 more in 1.1 (for the phone, Yugo VHS
+look and others)</td>
+<td>NeoFilm › View › Level › Guided; <code>FILM LEVEL GUIDED</code></td>
+<td>Premiere Elements Guided Edits (Adobe, 2010s)</td>
+<td>1 pm in 1.0 + 1.5 pm in 1.1</td>
+<td>1.0 and 1.1</td>
+</tr>
+<tr class="even">
+<td>1095</td>
+<td><strong>Quick film</strong> from an Album selection or a
+DreamCatcher board: writes an MLT project, music from Gramophone; joins
+1084</td>
+<td>Album › Make a film; <code>FILM NEW FROM ALBUM</code></td>
+<td>Premiere Elements Instant Movie (Adobe, 2000s)</td>
+<td>1.5 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>1096</td>
+<td><strong>Serbian title and slideshow pack</strong>: Slava, Wedding,
+Graduation, School show, News in the style of the 1980s evening news,
+Latin and Cyrillic, <em>Yugo VHS</em> look</td>
+<td>NeoFilm › Titles › Serbian</td>
+<td>Premiere Elements Motion Titles (Adobe, 2020s); TV Belgrade news
+titles (1980s)</td>
+<td>1 pm</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td>1097</td>
+<td><strong>Video engine per layer</strong>: decoding and encoding
+(FFmpeg, VA-API, oneVPL, NVENC, V4L2), CPU or GPU 10-bit processing,
+OpenGL or Vulkan display; <em>Automatic</em> by default; one line on
+export (<em>Exporting on Intel Arc, AV1</em>)</td>
+<td>Settings › Video › Engine; <code>FILM ENGINE</code></td>
+<td>Sonic Weapon (Neo, step 331); HandBrake encoder choice (2003)</td>
+<td>1 pm</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>1098</td>
+<td><strong>Smart helpers</strong>, local and offline, off until turned
+on: Smart Trim, Smart Fix colour, Auto Reframe for phones, freeze frame
+with a title, collage, style filter</td>
+<td>NeoFilm › Tools › Smart</td>
+<td>Premiere Elements 2023 Artistic Effects, Smart Trim, Auto Reframe
+(Adobe)</td>
+<td>4 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>1099</td>
+<td><strong>Open in NeoFilm Pro</strong>: an OpenTimelineIO bridge
+Shotcut → Kdenlive, and back where it can</td>
+<td>NeoFilm › File › Open in NeoFilm Pro;
+<code>FILM LEVEL PRO</code></td>
+<td>OpenTimelineIO (Pixar, 2017)</td>
+<td>2 pm</td>
+<td>1.3</td>
+</tr>
+<tr class="odd">
+<td>1100</td>
+<td><strong>NeoFilm Pro = Kdenlive</strong>: the Kdenlive parts of 727,
+847 and 848 move here; Neo dark theme for Kdenlive; multicam, masking,
+scene detection</td>
+<td>Start › Video › NeoFilm (level Pro)</td>
+<td>Kdenlive (KDE, 2002)</td>
+<td>3 pm (plus the moved Kdenlive work)</td>
+<td>1.3</td>
+</tr>
+<tr class="even">
+<td>1101</td>
+<td><strong>Check in 1.3</strong>, with 1091: keep Shotcut and Kdenlive,
+or one Neo Kit front end on MLT</td>
+<td>—</td>
+<td>—</td>
+<td>0.25 pm</td>
+<td>1.3</td>
+</tr>
+<tr class="odd">
+<td>1118</td>
+<td><strong>Simple look for every Neo program and game</strong> (rule at
+the top of this page): the Simple mode in <code>neo-ui.library</code>
+(dark theme, big main actions, <em>More</em>, Expert level), the system
+switch and the per-program switch, <code>SIMPLE</code>,
+<code>ENVARC:simple</code>; first applied to the desk programs (Cabinet,
+Quill, Gramophone, Album, Prefs) and Arcade; later programs and games
+bring it in their own steps</td>
+<td>Settings › Look › Simple look; View › Simple look in every program;
+<code>SIMPLE ON/OFF</code></td>
+<td>Premiere Elements Quick view (Adobe, 2010s); Puma Phone (2010); KDE
+Plasma simple settings (2020s)</td>
+<td>2 pm</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>In all</strong></td>
+<td></td>
+<td></td>
+<td><strong>1.0: 8.5 pm (with 1118); 1.1: 7 pm; 1.3: 5.25
+pm</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3
 id="versions-10-and-11-fast-forgiving-and-quiet-usability-and-speed-steps-919-to-923">Versions
 1.0 and 1.1: fast, forgiving and quiet, usability and speed (steps 919
 to 923)</h3>
@@ -7308,10 +7700,18 @@ barely move. Other steps that only add Neo BASIC statements for their
 own feature (665 <code>XR</code>, 667, 791 <code>TASK</code>, 825
 NeoGenie, 829 <code>GRAVITY</code>, 812 the compiler in the SDK, 747 the
 course) stay in their versions, under the rule <em>everything from DOS,
-GUI and BASIC</em>. <strong>Added on 18 December 2026 (steps 898 to 900,
-screen pictures by key, Dijana's welcome, log off):</strong> 1.0 grows
-by <strong>1 pm</strong> to <strong>about 5 564.5 pm</strong>; 1.1 and
-1.2 do not change.</p>
+GUI and BASIC</em>.</p>
+<p><strong>Added on 18 December 2026 (steps 898 to 900, screen pictures
+by key, Dijana's welcome, log off):</strong> 1.0 grows by <strong>1
+pm</strong> to <strong>about 5 564.5 pm</strong>; 1.1 and 1.2 do not
+change.</p>
+<p><strong>Added on 23 December 2026 (steps 976 to 990, Neo Anywhere and
+Neo BASIC export, <a
+href="BASIC-EXPORT-PROPOSAL.html">BASIC-EXPORT-PROPOSAL.md</a>):</strong>
+1.0 grows by <strong>9 pm</strong> (976, 977, 979, 980, 983, 990), 1.1
+by <strong>12 pm</strong> (978, 981, 982, 984 to 986, 988) and 1.2 by
+<strong>5 pm</strong> (987, 989). The table above does not include them
+yet.</p>
 <p><strong>Added on 23 December 2026 (steps 950 to 959, menus from the
 Amiga world, <a
 href="MENU-AMIGA-RESEARCH.html">MENU-AMIGA-RESEARCH.md</a>):</strong> 1.0
@@ -7322,6 +7722,12 @@ pm</strong> (950, 951) and stays under the 250 pm line of the 1.3 plan
 959), written into <a href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a> as theme
 3. 1.1 does not change. Next free step: 972 (960 to 971 are taken by the
 games plan).</p>
+<p><strong>Added on 23 December 2026 (steps 1143 to 1158, Neo games use
+the whole system, <a href="GAMES-OS.html">GAMES-OS.md</a>):</strong> 1.3
+grows by <strong>16 pm</strong> to <strong>about 114.75 pm</strong>
+(theme 4 of <a href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a>); 1.0, 1.1 and
+1.2 do not change. Next free step: 1173 (1114 to 1142 and 1159 to 1172
+are taken by open pull requests).</p>
 <p><strong>Added on 18 December 2026 (steps 901 to 918, more uses of the
 Brain, the owner's "Sve" (all), <a href="BRAIN.html">BRAIN.md</a> section
 18):</strong> 1.1 grows by <strong>19.5 pm</strong> (to about 178 pm of
@@ -7339,6 +7745,15 @@ with the open pull requests of the same week (#275 more Brain uses: +7,
 right at the 250 pm line of the 1.3 plan (PR #279). 1.0 and 1.1 do not
 change; the phone hotspot needs no step (625, 626). Next free step:
 976.</p>
+<p><strong>Added on 23 December 2026 (steps 1092 to 1101, NeoFilm Simple
+and NeoFilm Pro, <a
+href="VIDEO-SIMPLE-PROPOSAL.html">VIDEO-SIMPLE-PROPOSAL.md</a>):</strong>
+1.0 grows by <strong>about 8.2 pm</strong> (1118 Simple look for every
+program: 2; 1092, 1093, the 1.0 part of 1094, 1096, 1097: 6.5, minus
+about 0.3 pm of Kdenlive work in 727 that moves to 1.3), 1.1 by
+<strong>7 pm</strong> (the rest of 1094, 1095, 1098) and 1.3 by
+<strong>about 5.25 pm</strong> (1099 to 1101) plus the moved Kdenlive
+work. The table above does not include them yet.</p>
 <p><strong>Added on 18 December 2026 (steps 919 to 923, usability and
 speed, the owner's <em>"Yes, but give me the steps too"</em>):</strong>
 1.0 grows by <strong>7.5 pm</strong> (919, 921 to 923 and the 1.0 part
@@ -7374,6 +7789,14 @@ here.</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td>Visual Basic, CanDo, AMOS, Easy AMOS, HyperCard, HyperTalk, Decker,
+AOZ Studio, Tao VP</td>
+<td>Windows, Amiga, Mac, web</td>
+<td>1987 to 2022</td>
+<td>976 to 990</td>
+<td>6 (1.0, 1.1, 1.2)</td>
+</tr>
+<tr class="even">
 <td>Resume, Ableton Live, Khan Academy, Accessibility Wizard, OmegaT,
 Microsoft Money, IPS QR, Cozi, Reliability Monitor, Little Snitch,
 Scratch, Anki, Lifestreams, Spotlight, Memex, Assistive Access, Resident
@@ -7383,7 +7806,7 @@ Evil 4, whisper.cpp, Apple Photos, Legacy Contact</td>
 <td>901 to 918</td>
 <td>6 (1.1, 1.2)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Multiple Users, Screen Time, Time Machine, GDPR data portability,
 Workbench ToolTypes, Siri Suggestions per app</td>
 <td>Mac OS 9, iOS, Mac OS X, EU, Amiga</td>
@@ -7391,7 +7814,7 @@ Workbench ToolTypes, Siri Suggestions per app</td>
 <td>895 to 897</td>
 <td>6 (1.1)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Ardour, Surge, ZynAddSubFX, Guitarix, Ableton Link, Demucs,
 MuseScore, Mixxx</td>
 <td>Linux, many</td>
@@ -7399,49 +7822,49 @@ MuseScore, Mixxx</td>
 <td>889 to 893</td>
 <td>6 (1.1, 1.2)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>FL Studio, LMMS, OctaMED, Carla, qpwgraph, DAWproject</td>
 <td>Windows, Linux, Amiga</td>
 <td>1990s to 2023</td>
 <td>885 to 888</td>
 <td>5, 6 (1.1)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Steam library</td>
 <td>Valve</td>
 <td>2003</td>
 <td>879</td>
 <td>5</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Amiga Installer, Windows 95 wizards</td>
 <td>Amiga, Windows</td>
 <td>1992, 1995</td>
 <td>852 to 855</td>
 <td>5</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Setup Assistant, Automator, Time Machine</td>
 <td>Mac OS X</td>
 <td>2001, 2005, 2007</td>
 <td>856 to 858</td>
 <td>6 (1.1)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>dos.library, expansion.library, Avail, IOKit, udev</td>
 <td>Amiga, Mac OS X, Linux</td>
 <td>1985, 2001, 2003</td>
 <td>859 to 861</td>
 <td>5</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>locale.library, MUI Prefs, ARexx, App Intents, VBA</td>
 <td>Amiga, iOS, Windows</td>
 <td>1987 to 2022</td>
 <td>862 to 865</td>
 <td>6 (1.1; 865 in 1.0)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>wizard.library, StormWizard</td>
 <td>Amiga (HAAGE &amp; PARTNER)</td>
 <td>1996 to 1998</td>
