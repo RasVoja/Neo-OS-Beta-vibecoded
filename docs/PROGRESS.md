@@ -4159,6 +4159,36 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: screenshots of the cat and the chimpanzee on the Bar, the Platinum Ball corner under the Meter, the Paper look over the desk; Ritam sends the beat; the watts stay hidden in QEMU (no energy counter).
 - About 1 080 h (600 80, 601 to 608 8 x 45, 609 90, 610 60, 611 20, 620 50, 621 to 623 3 x 60, 624 40, 577b 60, 578b 30, 579b 40, menus and docs 70; about 6.75 person-months).
 
+## Round 11 of 24 December 2026: settings in one file, the Shelf, tracks, news, a robot voice, Quill letters and mail, .xlsx, screen savers, trust colours, Concert (20 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 358 | Neo Recipe: every setting of yours in one text file, applied again on another Neo | `RECIPE SAVE`, then `RECIPE APPLY` on the other PC | `RECIPE SHOW <file>`, `RECIPE APPLY <file> PRETEND` (SR `RECEPT`) |
+| 192 | The Shelf: park files while you work, copy them all at once | `SHELF ADD <file>` | `SHELF COPY TO <folder/>`, `REMOVE <n>`, `CLEAR` (SR `POLICA`), `DH0:shelf.list` |
+| 211 | GPX tracks: points, distance, climb, time, pace | `GPX <file.gpx>` | track and route points, ISO times |
+| 212 | Addresses in a text with an OpenStreetMap link each | `ADDRESS "<text>"` | `ADDRESS <file>` (SR `ADRESA`); Serbian and English street words |
+| 284 | News from a saved RSS or Atom feed | `NEWS <file.xml>` | `NEWS SET <file>` (ENVARC:newsfile; SR `VESTI`) |
+| 275 | A small robot voice made vowel by vowel, also as captions | `SPEAK Zdravo` | SR `GOVORI`; kernel call 40 |
+| 270 | A module's header (ELF, processor, kind), size and SHA-256, and whether BOOT:'s list knows it | `MODCHECK <file>` | SR `PROVERIMODUL`; BOOT:SYSTEM.sha256 |
+| 760 | Quill's *Official letter* template with today's date, Serbian or English | `QUILL LETTER <file.md>` | then `QUILL EXPORT … PDF` |
+| 200 | A document as mail: an .eml with a text part and an HTML part | `QUILL MAIL <file> TO <address>` | `SUBJECT <words>` |
+| 761b | Sheet reads .xlsx files (the first sheet, formulas kept) | `SHEET <file.xlsx>` | up to 64 KB; neo-zip |
+| 761c | Sheet writes .xlsx files | `SHEET <file.csv> SAVE <out.xlsx>` | numbers, words and formulas with values |
+| 759b | Spelling with ekavian or ijekavian | `SPELL IJEKAVSKI` | `SPELL EKAVSKI\|OBA` (ENVARC:izgovor), 30 yat pairs |
+| 773 | Archives as folders | `DIR <file.zip>/` | `DIR <file.zip>/docs/`, `TYPE <file.zip>/<member>` |
+| 283 | Screen savers for every look: Stars, Boing, Clock | `SAVER BOING`, View › *Screen saver (try)* | `SAVER <minutes>`, `SAVER TEST`, `SAVER OFF` (SR `CUVAR`); desk tag 49 |
+| 574 | The Dot look's light strip on the Bar that pulses with notes and music | `GLYPH ON` | desk tag 49 a0 4 and 7 |
+| 359 | Trust colours: a stripe on each title bar, blue system, green your programs, orange from outside | `TRUST ON`, View › *Trust colours* | SR `POVERENJE`; desk tag 49 a0 5 |
+| 313 | Concert mode: a full-screen light show while music plays, ends on a move | `CONCERT ON`, View › *Gramophone › Concert* | SR `KONCERT`; desk tag 49 a0 6 |
+| 573 | A program's own look while it runs in front | `LOOK FOR <program> <look>` | ENVARC:look_<program>, `LOOK FOR <program> OFF` |
+| 575 | The VOODOO egg: a spinning wire cube and a nod to the first 3D cards (no 3dfx art) | `VOODOO` | eggs.rs |
+| 576 | The slogan of the day in the style of 1980s computer ads | `SLOGAN` | `SLOGAN ALL` |
+
+- Where: `user/neodos/src/moderns.rs` (new: RECIPE, SHELF, GPX, NEWS, SPEAK, ADDRESS, MODCHECK), `quill.rs` (LETTER, MAIL), `sheet.rs` (.xlsx in and out), `spell.rs` (yat pairs), `zip.rs` (archives as folders), `looks.rs` (SAVER, GLYPH, TRUST, CONCERT, LOOK FOR), `eggs.rs` (VOODOO, SLOGAN, the plan at 3.7 %), `user/display/src/savers.rs` (new: savers, light strip, trust colours, Concert).
+- Not done: the Shelf and News on the desk as widgets; real speech (formants per consonant, Serbian rules); the map for GPX and ADDRESS; module signatures; Concert's projectM and lyrics; trust colours for Linux box windows (no box yet); the light strip's patterns per event.
+- Tested in QEMU: RECIPE SAVE and SHOW, SLOGAN, MODCHECK on Neo DOS itself (known to BOOT:'s list), ADDRESS with two addresses, VOODOO, the Boing saver (screenshot), trust colours on a title bar.
+- About 1 130 h (358 60, 192 50, 211 70, 212 50, 284 50, 275 70, 270 50, 760 40, 200 60, 761b 80, 761c 60, 759b 40, 773 60, 283 90, 574 40, 359 50, 313 60, 573 50, 575 20, 576 20, menus and docs 60; about 7.1 person-months).
+
 ## Plan for version 1.3 and reserved steps (23 December 2026, steps 924 to 949 and 960 to 971, docs only)
 
 The owner asked: *"Prepare plan for 1.3 (reserve steps)."* The highest step used on main or in an open pull request was 923 (PR #276), so 1.3 starts at 924.

@@ -1,4 +1,4 @@
-# NBPOS S-173: nine new looks, your own pointer, larger screen and text, reader line, Time Traveller's car, Help feedback, Quill export + round 9 looks + round 10 corner, residents, sounds
+# NBPOS S-173: nine new looks, your own pointer, larger screen and text, reader line, Time Traveller's car, Help feedback, Quill export + round 9 looks + round 10 corner, residents, sounds + round 11
 1 | View › Choose a look… | two columns of looks (17), each with a small live picture of a desk and a window in its colours; photo
 2 | Pick Spectrum (or SETENV SAVE look spectrum) | a cyan border round the desk, window titles with four coloured stripes; Dijana says Try CLASH
 3 | CLASH | for a few seconds the border shows the tape loading stripes and the colours of the desk clash in squares, then it calms down
@@ -44,3 +44,24 @@
 43 | PAPER ON, then PAPER OFF | the same Paper look by hand
 44 | CALENDAR OUT, CALENDAR OUT, CALENDAR IN, then just CALENDAR | month, then year, then month again; plain CALENDAR opens at the last level
 45 | Look at the Meter's Processes row on the Threadripper | a number of watts (for example 45 W) before the count of processes; compare with ENERGY
+46 | RECIPE SAVE, then RECIPE SHOW | Recipe: N settings in DH0:neo.recipe; SHOW lists them (look, language and others)
+47 | COPY DH0:neo.recipe TO USB0:, then on Windows open neo.recipe in Notepad | one setting per line, name value
+48 | SHELF ADD DH0:neo.recipe, SHELF, SHELF COPY TO USB0:, SHELF CLEAR | the shelf lists the file, COPY puts it on the stick, CLEAR empties the shelf
+49 | Put a .gpx file from a phone or a watch on the stick, then GPX USB0:<file>.gpx | points, distance in km, climb in m, time and pace; compare with the app it came from
+50 | ADDRESS "Knez Mihailova ulica 12 i Main Street 5" | two addresses, each with an OpenStreetMap link
+51 | Save an RSS feed as a file on the stick (in the browser: Save page as… on a feed address), then NEWS USB0:<file>.xml | the feed's name and up to 12 titles
+52 | SPEAK Zdravo Neo | a small robot voice through the speakers (USB or HD Audio); with ACCESS CAPTIONS ON the words also show
+53 | MODCHECK BOOT:bin/neodos | ELF 64-bit, x86_64, program, a SHA-256, In the system's list: yes
+54 | QUILL LETTER USB0:dopis.md, then QUILL EXPORT USB0:dopis.md PDF | an official letter with today's date; on Windows the PDF opens ready to print
+55 | QUILL MAIL USB0:dopis.md TO someone@example.org SUBJECT Proba | USB0:dopis.eml; on Windows it opens in Outlook or Thunderbird with the text
+56 | Make a small table in Excel or LibreOffice (numbers and a SUM), save as .xlsx on the stick, then SHEET USB0:<file>.xlsx | the table with the sum computed
+57 | SHEET USB0:<file>.xlsx SAVE USB0:nova.xlsx, open nova.xlsx on Windows | Excel or LibreOffice opens it with the same numbers and the formula
+58 | SPELL IJEKAVSKI, then SPELL "mleko i reka", then SPELL OBA | it marks mleko → mlijeko and reka → rijeka; OBA accepts both again
+59 | PACK USB0:arhiva.zip DH0:, then DIR USB0:arhiva.zip/ and TYPE USB0:arhiva.zip/neo.recipe | the archive listed like a drawer; the file printed from inside
+60 | SAVER BOING, then SAVER TEST | the checkered ball bounces over a grid floor; a mouse move ends it; SAVER STARS and SAVER CLOCK too; photo
+61 | SAVER 1, then leave the PC for a minute | the saver starts by itself
+62 | TRUST ON | a coloured stripe on the left of each title bar (blue for Neo's own windows, green for programs); TRUST OFF
+63 | GLYPH ON, then NOTIFY Proba | a line of small dots along the top of the Bar lights up and runs for a moment
+64 | CONCERT ON, then RITAM kick=X...X...X...X... TEMPO=120 | while it plays the whole screen is a light show; a mouse move ends it
+65 | LOOK FOR hello-window ice, then hello-window and close its window | the desk turns ICE while the program runs, then back; LOOK FOR hello-window OFF
+66 | VOODOO and SLOGAN | a spinning wire cube and a line about the first 3D cards; a slogan of the day

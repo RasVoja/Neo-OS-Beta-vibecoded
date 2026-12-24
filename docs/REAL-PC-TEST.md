@@ -605,6 +605,36 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cf. Settings in one file, the Shelf, tracks, news, a robot voice, Quill letters and mail, .xlsx, screen savers, trust colours, Concert (24 December 2026, round 11)
+
+With the ISO after S-173. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RECIPE SAVE`, then `RECIPE SHOW` | *Recipe: N settings in DH0:neo.recipe*; SHOW lists them (look, language and others) |
+| 2 | `COPY DH0:neo.recipe TO USB0:`, then on Windows open neo.recipe in Notepad | one setting per line, *name value* |
+| 3 | `SHELF ADD DH0:neo.recipe`, `SHELF`, `SHELF COPY TO USB0:`, `SHELF CLEAR` | the shelf lists the file, COPY puts it on the stick, CLEAR empties the shelf |
+| 4 | Put a .gpx file from a phone or a watch on the stick, then `GPX USB0:<file>.gpx` | points, distance in km, climb in m, time and pace; compare with the app it came from |
+| 5 | `ADDRESS "Knez Mihailova ulica 12 i Main Street 5"` | two addresses, each with an OpenStreetMap link |
+| 6 | Save an RSS feed as a file on the stick (in the browser: Save page as… on a feed address), then `NEWS USB0:<file>.xml` | the feed's name and up to 12 titles |
+| 7 | `SPEAK Zdravo Neo` | a small robot voice through the speakers (USB or HD Audio); with `ACCESS CAPTIONS ON` the words also show |
+| 8 | `MODCHECK BOOT:bin/neodos` | *ELF 64-bit, x86_64, program*, a SHA-256, *In the system's list: yes* |
+| 9 | `QUILL LETTER USB0:dopis.md`, then `QUILL EXPORT USB0:dopis.md PDF` | an official letter with today's date; on Windows the PDF opens ready to print |
+| 10 | `QUILL MAIL USB0:dopis.md TO someone@example.org SUBJECT Proba` | USB0:dopis.eml; on Windows it opens in Outlook or Thunderbird with the text |
+| 11 | Make a small table in Excel or LibreOffice (numbers and a SUM), save as .xlsx on the stick, then `SHEET USB0:<file>.xlsx` | the table with the sum computed |
+| 12 | `SHEET USB0:<file>.xlsx SAVE USB0:nova.xlsx`, open nova.xlsx on Windows | Excel or LibreOffice opens it with the same numbers and the formula |
+| 13 | `SPELL IJEKAVSKI`, then `SPELL "mleko i reka"`, then `SPELL OBA` | it marks *mleko → mlijeko* and *reka → rijeka*; OBA accepts both again |
+| 14 | `PACK USB0:arhiva.zip DH0:`, then `DIR USB0:arhiva.zip/` and `TYPE USB0:arhiva.zip/neo.recipe` | the archive listed like a drawer; the file printed from inside |
+| 15 | `SAVER BOING`, then `SAVER TEST` | the checkered ball bounces over a grid floor; a mouse move ends it; `SAVER STARS` and `SAVER CLOCK` too; photo |
+| 16 | `SAVER 1`, then leave the PC for a minute | the saver starts by itself |
+| 17 | `TRUST ON` | a coloured stripe on the left of each title bar (blue for Neo's own windows, green for programs); `TRUST OFF` |
+| 18 | `GLYPH ON`, then `NOTIFY Proba` | a line of small dots along the top of the Bar lights up and runs for a moment |
+| 19 | `CONCERT ON`, then `RITAM kick=X...X...X...X... TEMPO=120` | while it plays the whole screen is a light show; a mouse move ends it |
+| 20 | `LOOK FOR hello-window ice`, then `hello-window` and close its window | the desk turns ICE while the program runs, then back; `LOOK FOR hello-window OFF` |
+| 21 | `VOODOO` and `SLOGAN` | a spinning wire cube and a line about the first 3D cards; a slogan of the day |
+
+Same as a list: 1) RECIPE; 2) the recipe on Windows; 3) SHELF; 4) GPX; 5) ADDRESS; 6) NEWS; 7) SPEAK; 8) MODCHECK; 9) QUILL LETTER; 10) QUILL MAIL; 11) SHEET reads .xlsx; 12) SHEET writes .xlsx; 13) SPELL IJEKAVSKI; 14) archive as a folder; 15) SAVER; 16) the saver by itself; 17) TRUST; 18) GLYPH; 19) CONCERT; 20) LOOK FOR; 21) VOODOO and SLOGAN.
+
 ## 4ce. The animated corner, residents, sound sets, the Paper look, watts in the Meter (24 December 2026, round 10, steps 600 to 611, 620 to 624, 577b, 578b, 579b)
 
 With the ISO after S-173. **Write down your BitLocker key before the test.** About 20 minutes. Close the First steps window first so the corner under the Meter shows.

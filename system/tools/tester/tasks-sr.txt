@@ -1,4 +1,4 @@
-# NBPOS S-173: devet novih izgleda, tvoj pokazivač, veći ekran i tekst, red čitača, auto Vremeplovca, utisci o Pomoći, izvoz iz Pera + izgledi runde 9 + runda 10 ugao, stanari, zvuci
+# NBPOS S-173: devet novih izgleda, tvoj pokazivač, veći ekran i tekst, red čitača, auto Vremeplovca, utisci o Pomoći, izvoz iz Pera + izgledi runde 9 + runda 10 ugao, stanari, zvuci + runda 11
 1 | Prikaz › Izaberi izgled… | dve kolone izgleda (17), svaki sa malom živom slikom stola i prozora u svojim bojama; slika
 2 | Izaberi Spectrum (ili SETENV SAVE look spectrum) | cijan okvir oko stola, naslovi prozora sa četiri obojene pruge; Dijana kaže Probaj CLASH
 3 | CLASH | nekoliko sekundi okvir pokazuje pruge učitavanja sa kasete i boje stola se sudaraju u kvadratima, pa se smiri
@@ -44,3 +44,24 @@
 43 | PAPIR ON, pa PAPIR OFF | isti izgled Papir ručno
 44 | KALENDAR UMANJI, KALENDAR UMANJI, KALENDAR UVECAJ, pa samo KALENDAR | mesec, pa godina, pa opet mesec; samo KALENDAR otvara poslednji nivo
 45 | Pogledaj red Procesi u Meraču na Threadripper-u | broj vati (na primer 45 W) ispred broja procesa; uporedi sa ENERGIJA
+46 | RECEPT SAVE, pa RECEPT SHOW | Recipe: N settings in DH0:neo.recipe; SHOW ih nabraja (izgled, jezik i ostalo)
+47 | COPY DH0:neo.recipe TO USB0:, pa na Windows-u otvori neo.recipe u Notepad-u | jedno podešavanje po redu, ime vrednost
+48 | POLICA ADD DH0:neo.recipe, POLICA, POLICA COPY TO USB0:, POLICA CLEAR | polica pokazuje fajl, COPY ga stavlja na stik, CLEAR prazni policu
+49 | Stavi .gpx fajl sa telefona ili sata na stik, pa GPX USB0:<fajl>.gpx | tačke, dužina u km, uspon u m, vreme i tempo; uporedi sa aplikacijom iz koje je
+50 | ADRESA "Knez Mihailova ulica 12 i Main Street 5" | dve adrese, svaka sa linkom za OpenStreetMap
+51 | Sačuvaj RSS izvor kao fajl na stik (u pregledaču: Sačuvaj stranicu kao… na adresi izvora), pa VESTI USB0:<fajl>.xml | ime izvora i do 12 naslova
+52 | GOVORI Zdravo Neo | mali robotski glas kroz zvučnike (USB ili HD Audio); uz ACCESS CAPTIONS ON reči se i vide
+53 | PROVERIMODUL BOOT:bin/neodos | ELF 64-bit, x86_64, program, SHA-256, In the system's list: yes
+54 | QUILL LETTER USB0:dopis.md, pa QUILL EXPORT USB0:dopis.md PDF | službeni dopis sa današnjim datumom; na Windows-u se PDF otvara spreman za štampu
+55 | QUILL MAIL USB0:dopis.md TO neko@example.org SUBJECT Proba | USB0:dopis.eml; na Windows-u se otvara u Outlook-u ili Thunderbird-u sa tekstom
+56 | Napravi malu tabelu u Excel-u ili LibreOffice-u (brojevi i SUM), sačuvaj kao .xlsx na stik, pa TABLICA USB0:<fajl>.xlsx | tabela sa izračunatim zbirom
+57 | TABLICA USB0:<fajl>.xlsx SAVE USB0:nova.xlsx, otvori nova.xlsx na Windows-u | Excel ili LibreOffice je otvara sa istim brojevima i formulom
+58 | PRAVOPIS IJEKAVSKI, pa PRAVOPIS "mleko i reka", pa PRAVOPIS OBA | označi mleko → mlijeko i reka → rijeka; OBA opet prihvata oba
+59 | PACK USB0:arhiva.zip DH0:, pa DIR USB0:arhiva.zip/ i TYPE USB0:arhiva.zip/neo.recipe | arhiva prikazana kao fioka; fajl ispisan iz nje
+60 | CUVAR BOING, pa CUVAR TEST | kockasta lopta skače preko poda sa mrežom; pomeranje miša je prekida; i CUVAR STARS i CUVAR CLOCK; slika
+61 | CUVAR 1, pa ostavi računar minut | čuvar se sam uključi
+62 | POVERENJE ON | obojena traka levo na svakoj naslovnoj traci (plava za Neo prozore, zelena za programe); POVERENJE OFF
+63 | GLYPH ON, pa NOTIFY Proba | red malih tačaka uz gornju ivicu Trake zasvetli i kratko trči
+64 | KONCERT ON, pa RITAM kick=X...X...X...X... TEMPO=120 | dok svira, ceo ekran je svetlosna predstava; pomeranje miša je prekida
+65 | LOOK FOR hello-window ice, pa hello-window i zatvori njegov prozor | sto postane ICE dok program radi, pa se vrati; LOOK FOR hello-window OFF
+66 | VOODOO i SLOGAN | kocka od žica koja se vrti i red o prvim 3D karticama; slogan dana

@@ -605,6 +605,36 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cf. Podešavanja u jednom fajlu, Polica, staze, vesti, robotski glas, dopis i pošta iz Pera, .xlsx, čuvari ekrana, boje poverenja, Koncert (24. decembar 2026, runda 11)
+
+Sa ISO-om posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Uključi FAT32 ili exFAT stik.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RECEPT SAVE`, pa `RECEPT SHOW` | *Recipe: N settings in DH0:neo.recipe*; SHOW ih nabraja (izgled, jezik i ostalo) |
+| 2 | `COPY DH0:neo.recipe TO USB0:`, pa na Windows-u otvori neo.recipe u Notepad-u | jedno podešavanje po redu, *ime vrednost* |
+| 3 | `POLICA ADD DH0:neo.recipe`, `POLICA`, `POLICA COPY TO USB0:`, `POLICA CLEAR` | polica pokazuje fajl, COPY ga stavlja na stik, CLEAR prazni policu |
+| 4 | Stavi .gpx fajl sa telefona ili sata na stik, pa `GPX USB0:<fajl>.gpx` | tačke, dužina u km, uspon u m, vreme i tempo; uporedi sa aplikacijom iz koje je |
+| 5 | `ADRESA "Knez Mihailova ulica 12 i Main Street 5"` | dve adrese, svaka sa linkom za OpenStreetMap |
+| 6 | Sačuvaj RSS izvor kao fajl na stik (u pregledaču: Sačuvaj stranicu kao… na adresi izvora), pa `VESTI USB0:<fajl>.xml` | ime izvora i do 12 naslova |
+| 7 | `GOVORI Zdravo Neo` | mali robotski glas kroz zvučnike (USB ili HD Audio); uz `ACCESS CAPTIONS ON` reči se i vide |
+| 8 | `PROVERIMODUL BOOT:bin/neodos` | *ELF 64-bit, x86_64, program*, SHA-256, *In the system's list: yes* |
+| 9 | `QUILL LETTER USB0:dopis.md`, pa `QUILL EXPORT USB0:dopis.md PDF` | službeni dopis sa današnjim datumom; na Windows-u se PDF otvara spreman za štampu |
+| 10 | `QUILL MAIL USB0:dopis.md TO neko@example.org SUBJECT Proba` | USB0:dopis.eml; na Windows-u se otvara u Outlook-u ili Thunderbird-u sa tekstom |
+| 11 | Napravi malu tabelu u Excel-u ili LibreOffice-u (brojevi i SUM), sačuvaj kao .xlsx na stik, pa `TABLICA USB0:<fajl>.xlsx` | tabela sa izračunatim zbirom |
+| 12 | `TABLICA USB0:<fajl>.xlsx SAVE USB0:nova.xlsx`, otvori nova.xlsx na Windows-u | Excel ili LibreOffice je otvara sa istim brojevima i formulom |
+| 13 | `PRAVOPIS IJEKAVSKI`, pa `PRAVOPIS "mleko i reka"`, pa `PRAVOPIS OBA` | označi *mleko → mlijeko* i *reka → rijeka*; OBA opet prihvata oba |
+| 14 | `PACK USB0:arhiva.zip DH0:`, pa `DIR USB0:arhiva.zip/` i `TYPE USB0:arhiva.zip/neo.recipe` | arhiva prikazana kao fioka; fajl ispisan iz nje |
+| 15 | `CUVAR BOING`, pa `CUVAR TEST` | kockasta lopta skače preko poda sa mrežom; pomeranje miša je prekida; i `CUVAR STARS` i `CUVAR CLOCK`; slika |
+| 16 | `CUVAR 1`, pa ostavi računar minut | čuvar se sam uključi |
+| 17 | `POVERENJE ON` | obojena traka levo na svakoj naslovnoj traci (plava za Neo prozore, zelena za programe); `POVERENJE OFF` |
+| 18 | `GLYPH ON`, pa `NOTIFY Proba` | red malih tačaka uz gornju ivicu Trake zasvetli i kratko trči |
+| 19 | `KONCERT ON`, pa `RITAM kick=X...X...X...X... TEMPO=120` | dok svira, ceo ekran je svetlosna predstava; pomeranje miša je prekida |
+| 20 | `LOOK FOR hello-window ice`, pa `hello-window` i zatvori njegov prozor | sto postane ICE dok program radi, pa se vrati; `LOOK FOR hello-window OFF` |
+| 21 | `VOODOO` i `SLOGAN` | kocka od žica koja se vrti i red o prvim 3D karticama; slogan dana |
+
+Isto kao spisak: 1) RECEPT; 2) recept na Windows-u; 3) POLICA; 4) GPX; 5) ADRESA; 6) VESTI; 7) GOVORI; 8) PROVERIMODUL; 9) QUILL LETTER; 10) QUILL MAIL; 11) TABLICA čita .xlsx; 12) TABLICA piše .xlsx; 13) PRAVOPIS IJEKAVSKI; 14) arhiva kao fascikla; 15) CUVAR; 16) čuvar sam; 17) POVERENJE; 18) GLYPH; 19) KONCERT; 20) LOOK FOR; 21) VOODOO i SLOGAN.
+
 ## 4ce. Animirani ugao, stanari, zvučni setovi, izgled Papir, vati u Meraču (24. decembar 2026, runda 10, koraci 600 do 611, 620 do 624, 577b, 578b, 579b)
 
 Sa ISO-om posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 20 minuta. Prvo zatvori prozor Prvi koraci da se vidi ugao ispod Merača.
