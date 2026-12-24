@@ -605,6 +605,18 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cr. Saveti za programe sa Windowsa, dvojezična prva strana, tamno Svetlo okno (24. decembar 2026, runda 23)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PRELAZAK WINDOWS PROBA` | posle plana: *Programi sa ovog Windowsa i Neo program za svaki*, po jedan red za svaki program koji Neo zna u Program Files (Office, Firefox, VLC, 7-Zip, GIMP...) sa naredbom za probu (fotografija) |
+| 2 | `POCETAK` (EN `STARTER`) | prvi redovi su odjednom na srpskoj latinici, srpskoj ćirilici i engleskom; pitanje 1 nudi sr, cyr, en ili oba |
+| 3 | `SETENV SAVE look bright`, pa `SVETLO TAMNO UKLJ` (EN `BRIGHT DARK ON`) | isti izgled sa tamnim panelima i svetloplavim akcentom (fotografija); `SVETLO TAMNO ISKLJ` vraća svetle panele |
+
+Isto kao spisak: 1) saveti za programe u PRELAZAK; 2) POCETAK na tri pisma; 3) SVETLO TAMNO uklj i isklj.
+
 ## 4cq. Tastature sa Windowsa, manja slika za start (24. decembar 2026, runda 22)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta.

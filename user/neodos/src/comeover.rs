@@ -208,6 +208,7 @@ pub fn comeover(shell: &Shell, arg: &str) {
             if user.is_some() { " USER " } else { "" },
             if user.is_some() { who } else { "" }
         );
+        program_tips(vol);
         return;
     }
     report.add("UTF-8 from old code pages: ").num(total.converted).add("\n");
@@ -233,6 +234,56 @@ pub fn comeover(shell: &Shell, arg: &str) {
             "Windows is as it was. The Neo program for a Windows one: INSTEAD <program> (say INSTEAD word)."
         )
     );
+    program_tips(vol);
+}
+
+/// Windows program folders (under Program Files) and the Neo program for
+/// each, with the command to try: the INSTEAD tip for what this PC had.
+const PROGRAMS: [(&str, &str, &str); 16] = [
+    ("Microsoft Office", "Quill (Pero), Sheet (Tablica); LibreOffice", "QUILL"),
+    ("LibreOffice", "LibreOffice in the Linux box; Quill for letters", "TREASURY ADD office"),
+    ("Mozilla Firefox", "Voyager (Putnik)", "VOYAGER"),
+    ("Google", "Voyager (Putnik) for Chrome", "VOYAGER"),
+    ("BraveSoftware", "Voyager (Putnik)", "VOYAGER"),
+    ("VideoLAN", "Gramophone, NeoFilm", "GRAMOPHONE"),
+    ("7-Zip", "Cabinet › Pack into ZIP, ZIP", "ZIP"),
+    ("WinRAR", "Cabinet › Pack into ZIP, ZIP", "ZIP"),
+    ("Notepad++", "Quill, Neo DOS ED", "ED"),
+    ("Audacity", "Gramophone › Wave (Talas)", "WAVE"),
+    ("Winamp", "Gramophone", "GRAMOPHONE"),
+    ("GIMP 2", "GIMP and NeoPhoto", "TREASURY ADD creative"),
+    ("Inkscape", "Inkscape in the Linux box", "TREASURY ADD creative"),
+    ("Adobe", "NeoPhoto, GIMP, Inkscape", "TREASURY ADD creative"),
+    ("Steam", "Arcade Hall; Steam in the Linux box later", "ARCADE"),
+    ("obs-studio", "Win+Shift+R records the screen", "GRAB"),
+];
+
+/// What this PC had in Program Files, and the Neo program for each.
+fn program_tips(vol: &str) {
+    let mut any = false;
+    let mut shown = [false; PROGRAMS.len()];
+    for dir in ["Program Files/", "Program Files (x86)/"] {
+        let Some(names) = list_under(vol, dir) else { continue };
+        for name in names.lines() {
+            let Some(folder) = name.strip_suffix('/') else { continue };
+            let Some(k) = PROGRAMS.iter().position(|p| p.0.eq_ignore_ascii_case(folder)) else { continue };
+            if core::mem::replace(&mut shown[k], true) {
+                continue;
+            }
+            let p = PROGRAMS[k];
+            if !any {
+                println!(
+                    "{}",
+                    tr(
+                        "Programi sa ovog Windowsa i Neo program za svaki:",
+                        "Programs on this Windows and the Neo program for each:"
+                    )
+                );
+                any = true;
+            }
+            println!("  {:<18} -> {} ({} {})", p.0, p.1, tr("probaj:", "try:"), p.2);
+        }
+    }
 }
 
 /// The Windows disk (the one named, else the first with a Users/ folder)

@@ -90,6 +90,8 @@ pub fn apply_env(name: &str, text: &str) {
         // The Paper look (step 577b): PAPER ON|OFF, and the Offline day
         // puts it on while it lasts unless PAPER is OFF by hand.
         n if n.eq_ignore_ascii_case("paper") => (11, on as u64),
+        // Bright Pane's dark panels (step 1358).
+        n if n.eq_ignore_ascii_case("brightdark") => (12, on as u64),
         // Round 11 (desk tag 49): savers, light strip, trust, Concert.
         n if n.eq_ignore_ascii_case("saver") => {
             let k = match t {
@@ -237,6 +239,29 @@ pub fn turbo(arg: &str) {
             tr("Turbo crno, 16 bita: plavo i hromirani naslovi.", "Turbo Black, 16-bit: blue and chrome titles.")
         } else {
             tr("Turbo crno, 8 bita: crvena mreža.", "Turbo Black, 8-bit: a red grid.")
+        }
+    );
+}
+
+/// BRIGHT DARK ON|OFF (SR `SVETLO TAMNO`, step 1358): Bright Pane with
+/// dark panels.
+pub fn bright(arg: &str) {
+    let mut w = arg.split_whitespace();
+    let (a, b) = (w.next().unwrap_or(""), w.next().unwrap_or(""));
+    let dark = a.eq_ignore_ascii_case("dark") || a.eq_ignore_ascii_case("tamno");
+    let on = b.eq_ignore_ascii_case("on") || b.eq_ignore_ascii_case("uklj");
+    let off = b.eq_ignore_ascii_case("off") || b.eq_ignore_ascii_case("isklj");
+    if !dark || !(on || off) {
+        println!("BRIGHT DARK ON|OFF   (SETENV SAVE look bright)");
+        return;
+    }
+    keep("brightdark", if on { "on" } else { "off" });
+    println!(
+        "{}",
+        if on {
+            tr("Svetlo okno, tamni paneli.", "Bright Pane, dark panels.")
+        } else {
+            tr("Svetlo okno, svetli paneli.", "Bright Pane, light panels.")
         }
     );
 }

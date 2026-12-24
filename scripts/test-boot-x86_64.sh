@@ -3360,7 +3360,8 @@ if command -v mkfs.fat >/dev/null && command -v mmd >/dev/null && command -v mco
     c="::/Users/Vojin/AppData/Local/Google/Chrome/User Data/Default"
     mmd -i "$win/w.img" ::/Users ::/Users/Vojin ::/Users/Public ::/Users/Vojin/Documents ::/Users/Vojin/Documents/Posao \
         ::/Users/Vojin/Pictures ::/Users/Vojin/AppData ::/Users/Vojin/AppData/Local ::/Users/Vojin/AppData/Local/Google \
-        ::/Users/Vojin/AppData/Local/Google/Chrome "::/Users/Vojin/AppData/Local/Google/Chrome/User Data" "$c"
+        ::/Users/Vojin/AppData/Local/Google/Chrome "::/Users/Vojin/AppData/Local/Google/Chrome/User Data" "$c" \
+        "::/Program Files" "::/Program Files/Mozilla Firefox" "::/Program Files (x86)" "::/Program Files (x86)/7-Zip"
     mcopy -i "$win/w.img" "$win/note.txt" ::/Users/Vojin/Documents/beleska.txt
     mcopy -i "$win/w.img" "$win/old.txt" ::/Users/Vojin/Documents/Posao/stari.txt
     mcopy -i "$win/w.img" "$win/note.txt" ::/Users/Vojin/Pictures/slika.jpg
@@ -3379,6 +3380,7 @@ write dh0:t.answers kind=slava
 wizard title answers=dh0:t.answers
 setenv save look bright
 keymap from windows
+bright dark on
 endcli
 '
     boot "neo.shell"
@@ -3399,6 +3401,10 @@ endcli
     expect "^  0000081a Serbian Latin -> Neo sr"
     expect "^  00000c1a Serbian Cyrillic -> Neo cyr"
     expect "^Alt+Shift switches the layout as in Windows; Win+Space stays the search."
+    expect "^Programs on this Windows and the Neo program for each:"
+    expect "^  Mozilla Firefox    -> Voyager (Putnik) (try: VOYAGER)"
+    expect "^  7-Zip              -> Cabinet › Pack into ZIP, ZIP (try: ZIP)"
+    expect "^Bright Pane, dark panels."
 fi
 
 # 9. Switching off through ACPI when Neo DOS ends.

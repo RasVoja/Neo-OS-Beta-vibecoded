@@ -1017,6 +1017,33 @@ const BRIGHT: Palette = Palette {
     rulers: false,
 };
 const BRIGHT_LOOK: u64 = 28;
+/// Bright Pane with dark panels (`BRIGHT DARK ON`), for people used to the
+/// dark mode of Windows 10 and 11.
+const BRIGHT_DARK: Palette = Palette {
+    wall_top: 0x1F2A38,
+    wall_bottom: 0x0E1622,
+    window: 0x2B2B2B,
+    page: 0x202020,
+    ink: 0xF3F3F3,
+    muted: 0xA8A8A8,
+    line: 0x3C3C3C,
+    accent: 0x4CC2FF,
+    amber: 0x4CC2FF,
+    tile: 0x2B2B2B,
+    bar: 0x1C1C1C,
+    border: 1,
+    title: 0x2B2B2B,
+    title_ink: 0xF3F3F3,
+    bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 2,
+    title_pattern: false,
+    rulers: false,
+};
+static BRIGHT_DARK_ON: AtomicBool = AtomicBool::new(false);
 /// The Roots stripes, top to bottom.
 const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
 /// 0 Neo Silver, 1 ICE Look (ICE 4), 2 Roots, 3 ICE 8, 4 Grey Office,
@@ -1147,6 +1174,7 @@ fn palette_of(look: u64) -> &'static Palette {
         SRBIJA_LOOK => &SRBIJA,
         CONTRAST_LOOK => &CONTRAST,
         STARKE_LOOK => &STARKE,
+        BRIGHT_LOOK if BRIGHT_DARK_ON.load(Ordering::Relaxed) => &BRIGHT_DARK,
         BRIGHT_LOOK => &BRIGHT,
         _ => &SILVER,
     }
@@ -8307,6 +8335,12 @@ fn neo_main() -> i64 {
                         6 => NIGHT_PURPLE.store(m.a1 == 1, Ordering::Relaxed),
                         _ => GEM_DROP.store(m.a1 == 1, Ordering::Relaxed),
                     }
+                    paint_wall();
+                    add(full_at());
+                }
+                neo_rt::LOOK_FX if m.a0 == 12 => {
+                    // Bright Pane's dark panels (step 1358).
+                    BRIGHT_DARK_ON.store(m.a1 == 1, Ordering::Relaxed);
                     paint_wall();
                     add(full_at());
                 }
