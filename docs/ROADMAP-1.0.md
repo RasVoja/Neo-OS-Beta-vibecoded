@@ -56,7 +56,7 @@ Steps added after 30 November 2026 (for example Roots 382 to 388, Osternostalgie
 
 These are estimates, not measured work. They are the planned steps only; the 5 350 pm estimate for 1.0 also holds the base system (the move to Genode on seL4, drivers, the Linux box, translations, tests). Steps 355 to 443 are not yet added to the 5 350 pm.
 
-### The order after the 2.5D Room: Quill and NeoFilm to the maximum, Voyager, DreamCatcher (owner, 25 December 2026)
+### The order after the 2.5D Room: Quill, NeoFilm, Gramophone, DreamCatcher, then Voyager (owner, 25 December 2026)
 
 The owner said (25 December 2026, 00:10): *"Quill and Shotcut, to the maximum, come in right after 2.5D is done, then the basic browser, then the rest."* This is the order of work; step numbers do not change. **Absolute priority before everything, the 2.5D Room included** (owner, 25 December 2026, 00:16): **HDMI sound** from the Intel Arc card as the default output (1274) and the output switch HDMI / Speakers / Headphones (1389), tested on the owner's WRX80. Then the 2.5D Room session (796, 798 and what they need), and **after Quill acceleration on the Intel Arc card** (owner, 25 December 2026, 00:27: *"Arc support where it would speed up the 2.5D library so we can measure performance against the software renderer, then later when our own subsystem works, and at the end when we use the Threadripper Zen 2 and Battlemage to the maximum"*), in three phases; the phases are step **1394** (2.5D speed in three stages, `BENCH 25D`, written in the round 28 PR), and this table says which existing steps it pulls in:
 

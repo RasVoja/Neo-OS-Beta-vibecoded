@@ -56,7 +56,7 @@ Koraci dodati posle 30. novembra 2026 (na primer Roots 382 do 388, Osternostalgi
 
 Ovo su procene, ne izmeren rad. To su samo planirani koraci; procena od 5 350 č-m za 1.0 sadrži i osnovni sistem (prelazak na Genode na seL4, drajvere, Linux kutiju, prevode, testove). Koraci 355 do 443 još nisu dodati u 5 350 č-m.
 
-### Red posle Sobe 2.5D: Quill i NeoFilm do maksimuma, Putnik, DreamCatcher (vlasnik, 25. decembar 2026)
+### Red posle Sobe 2.5D: Pero, NeoFilm, Gramofon, DreamCatcher, pa Putnik (vlasnik, 25. decembar 2026)
 
 Vlasnik je rekao (25. decembar 2026, 00:10): *„Quill i Shotcut, do maksimuma da uđu odmah pošto prođe 2.5, pa osnovni browser, pa ostalo.”* Ovo je red rada, brojevi koraka se ne menjaju. **Apsolutni prioritet ispred svega, i ispred Sobe 2.5D** (vlasnik, 25. decembar 2026, 00:16): **HDMI zvuk** sa Intel Arc kartice kao podrazumevan izlaz (1274) i prekidač izlaza HDMI / Zvučnici / Slušalice (1389), test na vlasnikovom WRX80. Posle toga sesija za Sobu 2.5D (796, 798 i zavisnosti), a **posle Pera ubrzanje na Intel Arc kartici** (vlasnik, 25. decembar 2026, 00:27: *„ARC podrška gde bi ubrzala 2.5D library tako da možemo da merimo performanse sa SW rendererom, pa kasnije kada proradi naš subsys, i na kraju kada budemo koristili maksimum Threadripper Zen 2 i Battlemage”*), u tri faze; faze su korak **1394** (2.5D brzina u tri stepena, `BENCH 25D`, upisan u PR runde 28), a ova tabela kaže koje postojeće korake vuče:
 
