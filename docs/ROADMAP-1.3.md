@@ -188,8 +188,8 @@ Adopted on 23 December 2026 (the owner: *"We accept all"*), docs only. Ideas G9 
 | Ideas from WildOS and HarmonyOS, steps 1191, 1198, 1199 (added 23 December 2026) | 9 pm |
 | Brain and Ask Neo together: your own knowledge packs and a shared shelf, steps 1171 and 1172 ([BRAIN-ASKNEO.md](BRAIN-ASKNEO.md), 23 December 2026) | 2.5 pm |
 | Sculptor: Blender as an optional 3D package, step 1209 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1207 to 1210, the former Pro pack; added 23 December 2026) | 2.5 pm |
-| Closing help round of 1.3, step 1330 (it was the 3 pm help line, now numbered; 24 December 2026). PROPOSAL, not counted: more Amiga menu ideas 1338 (1.5 pm) and NBPOS in a browser tab 1339 after 1.3 (3 pm), [ROADMAP-1.0.md](ROADMAP-1.0.md) steps 1324 to 1339 | 3 pm |
-| **1.3 in all** | **about 140.25 pm** (about 2.5 % of 1.0, with the closing help round 1330); 185.25 to 230.25 pm if the three items move from 1.2 |
+| Closing help round of 1.3, step 1333 (it was the 3 pm help line, now numbered; 24 December 2026). PROPOSAL, not counted: more Amiga menu ideas 1341 (1.5 pm) and NBPOS in a browser tab 1342 after 1.3 (3 pm), [ROADMAP-1.0.md](ROADMAP-1.0.md) steps 1327 to 1342 | 3 pm |
+| **1.3 in all** | **about 140.25 pm** (about 2.5 % of 1.0, with the closing help round 1333); 185.25 to 230.25 pm if the three items move from 1.2 |
 
 **Next free step number after this page: 1200** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)). Theme 4 takes 1143 to 1158, because 972 to 1142 were already taken by other pages and open pull requests on 23 December 2026, and 1159 to 1172 by the Brain and Ask Neo steps ([BRAIN-ASKNEO.md](BRAIN-ASKNEO.md)); 1173 to 1184 are taken by the Enforcer steps and 1185 to 1199 by the WildOS and HarmonyOS steps, so the next free number is **1200**.
 

@@ -1,6 +1,6 @@
 # BOOPSI i LIBS: u Neo Boing Platinum OS-u: rasprava i predlog
 
-11. decembar 2026. **Odluka vlasnika (11. decembar 2026): C sada, B posle Genode-a, D za 1.1.** Upisano u ROADMAP-1.0 kao koraci **1324** (C), **1325** (B) i **1326** (D) 24. decembra 2026; kod još nije menjan.
+11. decembar 2026. **Odluka vlasnika (11. decembar 2026): C sada, B posle Genode-a, D za 1.1.** Upisano u ROADMAP-1.0 kao koraci **1327** (C), **1328** (B) i **1329** (D) 24. decembra 2026; kod još nije menjan.
 Pročitano: repo `RasVoja/Neo-OS-Beta-vibecoded` na `35b664e` (S-160), `system/libs/README`, `user/neo-gfx` (Neo Kit), `fortress/src/elf.rs`, `user/neo-rt`, [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), spisak kandidata za 1.1, stavka 4 (Application SDK).
 
 ## 1. Šta Neo danas ima
@@ -72,7 +72,7 @@ Procene su grube, u čovek-mesecima (č-m) iste skale kao roadmap.
 3. **Cilj za 1.1 Application SDK: opcija D**, sa pristupačnošću i lokalizacijom od prvog dana.
 4. Amiga imena kao aliasi ostaju (`intuition`, `gadgetclass`, `OpenLibrary` u Neo BASIC-u), kako je već dogovoreno za LIBS.
 
-**U roadmapu (koraci 1324 do 1326 od 24. decembra 2026):** "Neo BOOPSI: klase, atributi, notifikacija i layout u Neo Kit-u", grupa 1.0 uz 617-619, ~4-6 č-m; i za 1.1 "neo-ui.library kao deljena biblioteka + `.neoui` opis prozora", u Application SDK stavci.
+**U roadmapu (koraci 1327 do 1329 od 24. decembra 2026):** "Neo BOOPSI: klase, atributi, notifikacija i layout u Neo Kit-u", grupa 1.0 uz 617-619, ~4-6 č-m; i za 1.1 "neo-ui.library kao deljena biblioteka + `.neoui` opis prozora", u Application SDK stavci.
 
 **Srpski aspekt:** prvi primer u stazi "Moj prvi program" je red vožnje: klizač za sat povezan sa listom polazaka jednim redom notifikacije, prozor sam raste kad se prebaci na ćirilicu.
 

@@ -1,6 +1,6 @@
 # BOOPSI and LIBS: in Neo Boing Platinum OS: discussion and proposal
 
-11 December 2026. **Owner's decision (11 December 2026): C now, B after Genode, D for 1.1.** Written into ROADMAP-1.0 as steps **1324** (C), **1325** (B) and **1326** (D) on 24 December 2026; no code changed yet.
+11 December 2026. **Owner's decision (11 December 2026): C now, B after Genode, D for 1.1.** Written into ROADMAP-1.0 as steps **1327** (C), **1328** (B) and **1329** (D) on 24 December 2026; no code changed yet.
 Read: repo `RasVoja/Neo-OS-Beta-vibecoded` at `35b664e` (S-160), `system/libs/README`, `user/neo-gfx` (Neo Kit), `fortress/src/elf.rs`, `user/neo-rt`, [LOOK-AND-KIT.md](LOOK-AND-KIT.md), the 1.1 candidates list, item 4 (Application SDK).
 
 ## 1. What Neo has today
@@ -72,7 +72,7 @@ Estimates are rough, in person-months (pm) on the roadmap's scale.
 3. **Goal for the 1.1 Application SDK: option D**, with accessibility and localisation from day one.
 4. Amiga names stay as aliases (`intuition`, `gadgetclass`, `OpenLibrary` in Neo BASIC), as already agreed for LIBS.
 
-**In the roadmap (steps 1324 to 1326 since 24 December 2026):** "Neo BOOPSI: classes, attributes, notification and layout in Neo Kit", 1.0 group with 617-619, ~4-6 pm; and for 1.1 "neo-ui.library as a shared library + `.neoui` window description", in the Application SDK item.
+**In the roadmap (steps 1327 to 1329 since 24 December 2026):** "Neo BOOPSI: classes, attributes, notification and layout in Neo Kit", 1.0 group with 617-619, ~4-6 pm; and for 1.1 "neo-ui.library as a shared library + `.neoui` window description", in the Application SDK item.
 
 **Serbian angle:** the first example in the "My first program" track is a bus timetable: an hour slider linked to the list of departures with one line of notification, and the window grows by itself when switched to Cyrillic.
 
