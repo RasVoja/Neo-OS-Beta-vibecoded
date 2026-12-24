@@ -2,7 +2,7 @@
 
 **English** · [Srpski](EASY-EVERY-DAY.sr.md) · Plan, 23 December 2026. Documentation only, nothing is coded.
 
-The owner asked (23 December 2026): *"How do we further improve the ease of use, the look and the usability of the OS on the base we have?"* and, after the eight ideas, *"Implement them all and suggest as a rule. And about productivity of what is bundled in OS?"* This page has three parts: the rule, the checklist every new feature is held to, and a review of the programs Neo ships for the everyday jobs that still take one click too many. The steps themselves are in [ROADMAP-1.0.md](ROADMAP-1.0.md): **1222 to 1231** (ease of use, adopted) and **1232 to 1247** (everyday productivity, proposed).
+The owner asked (23 December 2026): *"How do we further improve the ease of use, the look and the usability of the OS on the base we have?"* and, after the eight ideas, *"Implement them all and suggest as a rule. And about productivity of what is bundled in OS?"* This page has three parts: the rule, the checklist every new feature is held to, and a review of the programs Neo ships for the everyday jobs that still take one click too many. The steps themselves are in [ROADMAP-1.0.md](ROADMAP-1.0.md): **1222 to 1231** (ease of use, adopted) and **1232 to 1247** (everyday productivity, adopted).
 
 ## 1. The rule
 
@@ -38,7 +38,7 @@ Serbian angle: the switch is called *Stručno* in Serbian, every message is writ
 
 What a person does every day with what Neo ships, and where it still takes one click (or one dialog, or one program) too many. *Today* is the plan as it stands on main and in the open pull requests; steps already planned are not repeated (Clips clipboard history, quick capture Win+D of 821, in-place editing in Cabinet 793, Quick panel 991, undo 920, one search 921).
 
-| Program | Everyday job | Today | One click too many | Proposed step | Version |
+| Program | Everyday job | Today | One click too many | Step | Version |
 | --- | --- | --- | --- | --- | --- |
 | Quill (Pero) | Write a note or a letter and find it tomorrow | Open, write, Save as, pick a folder, a name | The first Save dialog; finding yesterday's file | **1232** write without saving, reopen where you stopped | 1.0 |
 | All programs, Neo menu | Go back to what I was doing | Open the program, then File › Open, then the folder | No recent files per program, no *Continue* across programs | **1233** *Continue*: recent files on the Bar and in the Neo menu | 1.0 |
@@ -59,7 +59,7 @@ What a person does every day with what Neo ships, and where it still takes one c
 
 Not found to be a gap, because a step already covers it: clipboard history (Clips), quick notes (Win+D, 821), crop, rotate and trim inside Cabinet (793), Prefs of the open program (992), one search (921), undo (920), NeoFilm Simple's *Make a video from these* (1092), *Full throttle* (1210, PR #302), window placement (Stack and Tile, [ADVANCED.md](ADVANCED.md)).
 
-**Sizes (estimates):** 1232 to 1244 in 1.0 = **8.25 pm**; 1245 to 1247 in 1.1 = **3.25 pm**; together **11.5 pm**. They are written in the roadmap as *proposed* and wait for the owner's yes.
+**Sizes (estimates):** 1232 to 1244 in 1.0 = **8.25 pm**; 1245 to 1247 in 1.1 = **3.25 pm**; together **11.5 pm**. Adopted by the owner on 24 December 2026 (*"Build it in and close."*).
 
 ## 4. What the person notices, and what they can change (1232 to 1247)
 

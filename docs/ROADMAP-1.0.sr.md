@@ -881,9 +881,9 @@ Vlasnik je pitao (23. decembra 2026): *„Kako dodatno unaprediti lakoću koriš
 
 Redosled: 1223 i 1230 idu uz 1217 (jedan prekidač, pravi se jednom); 1226 i 1227 idu rano, jer ih koristi svaki kasniji program; 1222 uz prvo pokretanje iz grupe 2 (ISO prekretnica); 1224 i 1225 uz brzi panel 991; 1228 uz 921; 1229 uz 1211; 1231 uz 920 i INSTALL UPDATE. Srpski ugao: prekidač je *Stručno*, dugme za tišinu *Mirno*, poruke se prvo pišu na srpskom na oba pisma, pretraga prašta srpske reči bez kvačica i na bilo kom pismu.
 
-### Verzije 1.0 i 1.1: svakodnevna produktivnost programa koje isporučujemo (koraci 1232 do 1247, predlog)
+### Verzije 1.0 i 1.1: svakodnevna produktivnost programa koje isporučujemo (koraci 1232 do 1247)
 
-Vlasnik je pitao (23. decembra 2026): *„A šta sa produktivnošću onoga što dolazi u OS-u?”* Pregled onoga što čovek radi svaki dan u Peru, Ormaru, Putniku, Gramofonu, Albumu, Bioskopu, Domaru, Neo DOS-u, Pismu, Ključaru, DreamCatcher-u i Mozgu, i gde to i dalje traži jedan klik previše: [EASY-EVERY-DAY.sr.md](EASY-EVERY-DAY.sr.md), deo 3. **Predlog**: koraci čekaju vlasnikovo „da”. Samo dokumentacija, ništa nije kodirano. Nema novog programa.
+Vlasnik je pitao (23. decembra 2026): *„A šta sa produktivnošću onoga što dolazi u OS-u?”* Pregled onoga što čovek radi svaki dan u Peru, Ormaru, Putniku, Gramofonu, Albumu, Bioskopu, Domaru, Neo DOS-u, Pismu, Ključaru, DreamCatcher-u i Mozgu, i gde to i dalje traži jedan klik previše: [EASY-EVERY-DAY.sr.md](EASY-EVERY-DAY.sr.md), deo 3. Vlasnik usvojio (24. decembar 2026: *„Ugradi i zatvori.”*). Samo dokumentacija, ništa nije kodirano. Nema novog programa.
 
 | Korak | Šta | DOS / GUI / BASIC | Inspirisano (izvor, platforma, godina) | Verzija | Oko |
 | --- | --- | --- | --- | --- | --- |
@@ -905,7 +905,7 @@ Vlasnik je pitao (23. decembra 2026): *„A šta sa produktivnošću onoga što 
 | 1247 | **Tabla *Danas* na pločici**: jedna pločica i jedna tabla u DreamCatcher-u sa današnjim zadacima, događajima i mejlovima označenim za danas; gotovo jednim klikom; uveče Mozak nudi da prenese ono što nije urađeno | `TODAY` / pločica *Danas* / `TODAY$()` | Today view (Apple, iOS 8, 2014); Agenda view (Palm, Palm OS, 1996, treba proveriti) | 1.1 | 1 č-m |
 | | **Koraci 1232 do 1247** | | | | **11,5 č-m**: 1.0 = 8,25; 1.1 = 3,25 |
 
-Redovi za krajnjeg korisnika i za prilagođavanje za 1232 do 1247 su u [EASY-EVERY-DAY.sr.md](EASY-EVERY-DAY.sr.md), deo 4. Redosled (kad se usvoje): prvo 1232, 1233 i 1234, jer diraju svaki program; 1235 do 1244 uz programe kojima pripadaju; 1245 do 1247 uz Pismo i Rokovnik u 1.1.
+Redovi za krajnjeg korisnika i za prilagođavanje za 1232 do 1247 su u [EASY-EVERY-DAY.sr.md](EASY-EVERY-DAY.sr.md), deo 4. Redosled: prvo 1232, 1233 i 1234, jer diraju svaki program; 1235 do 1244 uz programe kojima pripadaju; 1245 do 1247 uz Pismo i Rokovnik u 1.1.
 
 ## Dodaci runde 6: slika ekrana tasterom, Dijanina dobrodošlica, odjava (koraci 898 do 900)
 
@@ -1009,7 +1009,7 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 18. decembra 2026. (koraci 898 do 900, slika ekrana tasterom, Dijanina dobrodošlica, odjava):** 1.0 raste za **1 č-m**, na **oko 5 564,5 č-m**; 1.1 i 1.2 se ne menjaju.
 
-**Dodato 23. decembra 2026 (koraci 1222 do 1247, lako svaki dan, [EASY-EVERY-DAY.sr.md](EASY-EVERY-DAY.sr.md), vlasnik: *„Uradi ih sve i predloži kao pravilo”*):** koraci 1222 do 1231 su usvojeni: 1.0 raste za **7,5 č-m**, a 1.1 za **1 č-m**. Koraci 1232 do 1247 su predlog i još se ne računaju: 1.0 **8,25 č-m**, 1.1 **3,25 č-m** kad se usvoje. 1.2 i 1.3 se ne menjaju; procenti se jedva pomeraju. Korake 1200 do 1221 drže PR-ovi #301, #302, #303 i #304. Sledeći slobodan korak: **1248**.
+**Dodato 23. decembra 2026 (koraci 1222 do 1247, lako svaki dan, [EASY-EVERY-DAY.sr.md](EASY-EVERY-DAY.sr.md), vlasnik: *„Uradi ih sve i predloži kao pravilo”*):** koraci 1222 do 1231 su usvojeni: 1.0 raste za **7,5 č-m**, a 1.1 za **1 č-m**. I koraci 1232 do 1247 su usvojeni (24. decembar 2026, *„Ugradi i zatvori”*): 1.0 raste za još **8,25 č-m**, a 1.1 za **3,25 č-m**, pa ukupno 1.0 **+15,75 č-m** i 1.1 **+4,25 č-m**. 1.2 i 1.3 se ne menjaju; procenti se jedva pomeraju. Korake 1200 do 1221 drže PR-ovi #301, #302, #303 i #304. Sledeći slobodan korak: **1248**.
 
 **Dodato 23. decembra 2026 (koraci 950 do 959, meniji iz Amiga sveta, [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)):** 1.0 raste za **0,75 č-m** (952, vlasnik ga je prebacio u 1.0) na **oko 5 564,25 č-m**; 1.2 raste za **3,25 č-m** (950, 951) i ostaje ispod granice od 250 č-m iz plana za 1.3 (oko 178,25 do 248,25 č-m); 1.3 raste za **8 č-m** (953 do 959), upisano u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md) kao tema 3. 1.1 se ne menja. Sledeći slobodan korak: 972 (960 do 971 zauzima plan igara).
 

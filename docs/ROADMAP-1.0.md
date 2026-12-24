@@ -881,9 +881,9 @@ The owner asked (23 December 2026): *"How do we further improve the ease of use,
 
 Order: 1223 and 1230 go with 1217 (one switch, built once); 1226 and 1227 go early, because every later program uses them; 1222 with the first start of group 2 (the ISO milestone); 1224 and 1225 with the Quick panel 991; 1228 with 921; 1229 with 1211; 1231 with 920 and INSTALL UPDATE. Serbian angle: the switch is *Stručno*, the quiet button *Mirno*, messages are written first in Serbian in both scripts, search forgives Serbian words without diacritics and in either script.
 
-### Versions 1.0 and 1.1: everyday productivity of the programs we ship (steps 1232 to 1247, proposed)
+### Versions 1.0 and 1.1: everyday productivity of the programs we ship (steps 1232 to 1247)
 
-The owner asked (23 December 2026): *"And about productivity of what is bundled in OS?"* The review of what a person does every day with Quill, Cabinet, Voyager, Gramophone, Album, Cinema, Caretaker, Neo DOS, Letter, Keyring, DreamCatcher and the Brain, and where it still takes one click too many: [EASY-EVERY-DAY.md](EASY-EVERY-DAY.md), part 3. **Proposed**: the steps wait for the owner's yes. Documentation only, nothing is coded. No new program.
+The owner asked (23 December 2026): *"And about productivity of what is bundled in OS?"* The review of what a person does every day with Quill, Cabinet, Voyager, Gramophone, Album, Cinema, Caretaker, Neo DOS, Letter, Keyring, DreamCatcher and the Brain, and where it still takes one click too many: [EASY-EVERY-DAY.md](EASY-EVERY-DAY.md), part 3. Adopted by the owner (24 December 2026: *"Build it in and close."*). Documentation only, nothing is coded. No new program.
 
 | Step | What | DOS / GUI / BASIC | Inspired by (source, platform, year) | Version | About |
 | --- | --- | --- | --- | --- | --- |
@@ -905,7 +905,7 @@ The owner asked (23 December 2026): *"And about productivity of what is bundled 
 | 1247 | **The *Today* board on a tile**: one tile and one DreamCatcher board with the day's tasks, events and the mails marked for today; done with one click; in the evening the Brain offers to carry over what is not done | `TODAY` / the *Today* tile / `TODAY$()` | Today view (Apple, iOS 8, 2014); Agenda view (Palm, Palm OS, 1996, to be checked) | 1.1 | 1 pm |
 | | **Steps 1232 to 1247** | | | | **11.5 pm**: 1.0 = 8.25; 1.1 = 3.25 |
 
-The end-user and customisation lines for 1232 to 1247 are in [EASY-EVERY-DAY.md](EASY-EVERY-DAY.md), part 4. Order (when adopted): 1232, 1233 and 1234 first, they touch every program; 1235 to 1244 with the programs they belong to; 1245 to 1247 with Letter and Calendar in 1.1.
+The end-user and customisation lines for 1232 to 1247 are in [EASY-EVERY-DAY.md](EASY-EVERY-DAY.md), part 4. Order: 1232, 1233 and 1234 first, they touch every program; 1235 to 1244 with the programs they belong to; 1245 to 1247 with Letter and Calendar in 1.1.
 
 ## Round 6 additions: screen pictures by key, Dijana's welcome, log off (steps 898 to 900)
 
@@ -1009,7 +1009,7 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 18 December 2026 (steps 898 to 900, screen pictures by key, Dijana's welcome, log off):** 1.0 grows by **1 pm** to **about 5 564.5 pm**; 1.1 and 1.2 do not change.
 
-**Added on 23 December 2026 (steps 1222 to 1247, easy every day, [EASY-EVERY-DAY.md](EASY-EVERY-DAY.md), the owner: *"Implement them all and suggest as a rule"*):** steps 1222 to 1231 are adopted: 1.0 grows by **7.5 pm** and 1.1 by **1 pm**. Steps 1232 to 1247 are proposed and not yet counted: 1.0 **8.25 pm**, 1.1 **3.25 pm** when adopted. 1.2 and 1.3 do not change; the percentages barely move. Steps 1200 to 1221 are held by PRs #301, #302, #303 and #304. Next free step: **1248**.
+**Added on 23 December 2026 (steps 1222 to 1247, easy every day, [EASY-EVERY-DAY.md](EASY-EVERY-DAY.md), the owner: *"Implement them all and suggest as a rule"*):** steps 1222 to 1231 are adopted: 1.0 grows by **7.5 pm** and 1.1 by **1 pm**. Steps 1232 to 1247 are adopted too (24 December 2026, *"Build it in and close"*): 1.0 grows by another **8.25 pm** and 1.1 by **3.25 pm**, so together 1.0 **+15.75 pm** and 1.1 **+4.25 pm**. 1.2 and 1.3 do not change; the percentages barely move. Steps 1200 to 1221 are held by PRs #301, #302, #303 and #304. Next free step: **1248**.
 
 **Added on 23 December 2026 (steps 950 to 959, menus from the Amiga world, [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)):** 1.0 grows by **0.75 pm** (952, moved into 1.0 by the owner) to **about 5 564.25 pm**; 1.2 grows by **3.25 pm** (950, 951) and stays under the 250 pm line of the 1.3 plan (about 178.25 to 248.25 pm); 1.3 grows by **8 pm** (953 to 959), written into [ROADMAP-1.3.md](ROADMAP-1.3.md) as theme 3. 1.1 does not change. Next free step: 972 (960 to 971 are taken by the games plan).
 

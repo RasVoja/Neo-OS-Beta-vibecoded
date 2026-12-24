@@ -2,7 +2,7 @@
 
 [English](EASY-EVERY-DAY.md) · **Srpski** · Plan, 23. decembar 2026. Samo dokumentacija, ništa nije kodirano.
 
-Vlasnik je pitao (23. decembra 2026): *„Kako dodatno unaprediti lakoću korišćenja i izgleda i upotrebljivost OS-a na postojećoj osnovi?”*, a posle osam ideja: *„Uradi ih sve i predloži kao pravilo. A šta sa produktivnošću onoga što dolazi u OS-u?”* Ova strana ima tri dela: pravilo, listu prema kojoj se proverava svaka nova funkcija i pregled programa koje Neo isporučuje za svakodnevne poslove koji i dalje traže jedan klik previše. Sami koraci su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md): **1222 do 1231** (lakoća korišćenja, usvojeno) i **1232 do 1247** (svakodnevna produktivnost, predlog).
+Vlasnik je pitao (23. decembra 2026): *„Kako dodatno unaprediti lakoću korišćenja i izgleda i upotrebljivost OS-a na postojećoj osnovi?”*, a posle osam ideja: *„Uradi ih sve i predloži kao pravilo. A šta sa produktivnošću onoga što dolazi u OS-u?”* Ova strana ima tri dela: pravilo, listu prema kojoj se proverava svaka nova funkcija i pregled programa koje Neo isporučuje za svakodnevne poslove koji i dalje traže jedan klik previše. Sami koraci su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md): **1222 do 1231** (lakoća korišćenja, usvojeno) i **1232 do 1247** (svakodnevna produktivnost, usvojeno).
 
 ## 1. Pravilo
 
@@ -38,7 +38,7 @@ Srpski ugao: prekidač se zove *Stručno*, svaka poruka se prvo piše na srpskom
 
 Šta čovek radi svaki dan sa onim što Neo isporučuje i gde to i dalje traži jedan klik (ili jedan dijalog, ili jedan program) previše. *Danas* je plan kakav je na main-u i u otvorenim pull request-ovima; koraci koji su već planirani se ne ponavljaju (istorija Isečaka, brzo beleženje Win+D iz 821, uređivanje na mestu u Ormaru 793, brzi panel 991, poništavanje 920, jedna pretraga 921).
 
-| Program | Svakodnevni posao | Danas | Klik previše | Predloženi korak | Verzija |
+| Program | Svakodnevni posao | Danas | Klik previše | Korak | Verzija |
 | --- | --- | --- | --- | --- | --- |
 | Pero | Napiši belešku ili pismo i nađi ga sutra | Otvori, piši, Snimi kao, izaberi folder, ime | Prvi dijalog Snimi; traženje jučerašnjeg fajla | **1232** piši bez snimanja, otvori gde si stao | 1.0 |
 | Svi programi, Neo meni | Vrati se na ono što sam radio | Otvori program, pa Fajl › Otvori, pa folder | Nema skorašnjih fajlova po programu, nema *Nastavi* kroz programe | **1233** *Nastavi*: skorašnji fajlovi u Traci i u Neo meniju | 1.0 |
@@ -59,7 +59,7 @@ Srpski ugao: prekidač se zove *Stručno*, svaka poruka se prvo piše na srpskom
 
 Nije nađeno kao rupa, jer to već pokriva neki korak: istorija Isečaka, brze beleške (Win+D, 821), isecanje, okretanje i skraćivanje u Ormaru (793), Prefs otvorenog programa (992), jedna pretraga (921), poništavanje (920), *Napravi video od ovih* u NeoFilm Simple (1092), *Pun gas* (1210, PR #302), raspored prozora (Stack and Tile, [ADVANCED.sr.md](ADVANCED.sr.md)).
 
-**Veličine (procena):** 1232 do 1244 u 1.0 = **8,25 č-m**; 1245 do 1247 u 1.1 = **3,25 č-m**; ukupno **11,5 č-m**. U roadmapu su upisani kao *predlog* i čekaju vlasnikovo „da”.
+**Veličine (procena):** 1232 do 1244 u 1.0 = **8,25 č-m**; 1245 do 1247 u 1.1 = **3,25 č-m**; ukupno **11,5 č-m**. Vlasnik ih je usvojio 24. decembra 2026 (*„Ugradi i zatvori.”*).
 
 ## 4. Šta čovek primeti i šta može da promeni (1232 do 1247)
 
