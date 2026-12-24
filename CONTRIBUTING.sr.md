@@ -84,6 +84,8 @@ Reči na komandnoj liniji jezgra:
 5. **Drajveri žive u korisničkom režimu kad god mogu.** Drajver dobija tačno one sposobnosti koje mu trebaju (portove, liniju prekida, memoriju uređaja) i ništa više. Drajveri u jezgru (`virtio_blk`, `virtio_input`) su privremeni, dok DMA baferi ne počnu da se dele kao sposobnosti.
 6. **Komentari kažu zašto.** Svaka datoteka počinje pasusom `//!` o tome čemu služi. Kod i komentari su na engleskom, jednostavnom, da ga početnik prati.
 7. **Jedan korak po pull request-u,** uz kratak unos u `docs/PROGRESS.md`: šta se promenilo i kako je testirano.
+8. **Clippy bez grešaka.** CI pokreće `cargo clippy` na jezgru (x86_64 i AArch64), `user/` i `loader/`; nova upozorenja popravi u kodu koji diraš.
+9. **AI agenti koji pišu kod poštuju [AI_ENGINEERING_RULES.sr.md](AI_ENGINEERING_RULES.sr.md)** (CI zelen na poslednjem commitu, nema tvrdnje o podizanju bez viđenog podizanja, regresioni test uz svaku popravku).
 
 ## Dodavanje korisničkog programa
 
@@ -117,6 +119,10 @@ Plan je u `docs/PROGRESS.md`, pod "Next steps". Dvanaest prvih zadataka, svaki s
 - Nove Neo DOS komande u `user/neodos`, na primer `TIME` ili `MEM`.
 - Više znakova u fontu (`scripts/make-font.py`), na primer srpska ćirilica.
 - Još jedan test za putanju greške koja još nije pokrivena.
+
+## Pišite nam
+
+Pitanja pre prve izmene su dobrodošla u [Telegram grupi](https://t.me/neoboing) ili na [Reddit-u r/neoboing](https://www.reddit.com/r/neoboing/); greške i predlozi idu u GitHub issues. Video snimci su na [Odysee-ju](https://odysee.com/@RasVoja:f).
 
 ## Licenca
 
