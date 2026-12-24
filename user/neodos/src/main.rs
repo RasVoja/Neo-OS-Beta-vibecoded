@@ -2801,7 +2801,7 @@ fn net(arg: &str) {
 /// window: sorts by every column (and checks the order), finds a name by
 /// its first letters, goes to the end and draws the list off screen, then
 /// the tabs. The same list is on the desk under Help › Neo Kit.
-/// Inspired by: MUI Listview and Register (Amiga, 1993), BeOS
+/// Inspired by: MUI Listview and Register (AmigaOS, 1993), BeOS
 /// BColumnListView (1998), Mac OS List Manager (1984).
 fn kit(arg: &str) {
     use neo_gfx::kit::{self, ListView, Nav, Source};

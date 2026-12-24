@@ -4947,7 +4947,7 @@ fn kit_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
         ("Klik na naslov slaže, drugi obrće.", "A click on a title sorts, again reverses."),
         ("Točkić i strelice listaju.", "The wheel and the arrows scroll."),
         ("KIT u Neo DOS-u meri brzinu.", "KIT in Neo DOS times it."),
-        ("Inspirisano: MUI Listview, BeOS.", "Inspired by: MUI Listview, BeOS."),
+        ("Inspirisano: MUI Listview (AmigaOS).", "Inspired by: MUI Listview (AmigaOS)."),
     ];
     let mut ty = r.1 + 8;
     for (sr, en) in lines {
