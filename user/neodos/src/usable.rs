@@ -140,7 +140,10 @@ pub fn speed_history(shell: &Shell) {
     let text = core::str::from_utf8(&b[..n]).unwrap_or("");
     println!(
         "{}",
-        tr("Brzina starta na ovom računaru (DH0:system/speed.log):", "Start speed on this computer (DH0:system/speed.log):")
+        tr(
+            "Brzina starta na ovom računaru (DH0:system/speed.log):",
+            "Start speed on this computer (DH0:system/speed.log):"
+        )
     );
     let (mut sum, mut count, mut last) = (0u64, 0u64, 0u64);
     for l in text.lines().filter(|l| !l.is_empty()) {

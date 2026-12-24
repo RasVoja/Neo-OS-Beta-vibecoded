@@ -19,13 +19,13 @@ All three are **[1.0]**: they run on generic x86_64 and ARM hardware and do not 
 | FilmCraft | **NeoFilm** | ArtCraft (storytold/artcraft, MIT or Apache-2.0) released its own video editor called FilmCraft in October 2026 |
 | PhotoCraft | **NeoPhoto** | The same ArtCraft family has an image editor called PhotoCraft |
 
-The video and image programs of NBPOS were renamed on 4 December 2026 (Vojin's decision), so they are not confused with ArtCraft's FilmCraft and PhotoCraft, which are different programs from a different project. The names FilmCraft and PhotoCraft are now used in these pages only for the ArtCraft programs. A quick web search found no well-known program called NeoFilm or NeoPhoto; this is not a legal trademark check. The names of the later pro editions planned for Neo 1.1 (once written as "FilmCraft Pro" and "PhotoCraft Pro", based on ArtCraft) are still open and need a new decision.
+The video and image programs of NBPOS were renamed on 4 December 2026 (Vojin's decision), so they are not confused with ArtCraft's FilmCraft and PhotoCraft, which are different programs from a different project. The names FilmCraft and PhotoCraft are now used in these pages only for the ArtCraft programs. A quick web search found no well-known program called NeoFilm or NeoPhoto; this is not a legal trademark check. The names of the later pro editions planned for Neo 1.1 (once written as "FilmCraft Pro" and "PhotoCraft Pro", based on ArtCraft) were decided on 24 December 2026: they keep their own names, FilmCraft and PhotoCraft, with *by ArtCraft*.
 
 ## NeoFilm: video editor (Kdenlive)
 
 - **Plan.** NeoFilm is Kdenlive under the Neo name. It is mature, runs on x86_64 and ARM, and is on Flathub, so it can ship with the first ISO that has the Linux box. This replaces the earlier "Montage (Kdenlive)" slot in the specification; the program is the same, the name shown is NeoFilm.
 - **Neo touches.** Opens files from Cabinet and Album, saves renders to the user's Films folder, uses Datatypes for formats when they exist, and shows Neo help pages.
-- **Later.** A Neo Kit interface ("NeoGUI") over the same engine (MLT). The Rust video editor of the ArtCraft project (its own name is FilmCraft, see Names below) is watched as a possible later engine; it is still early (versions 0.2 to 0.5 in reports).
+- **Later.** A Neo Kit interface ("NeoGUI") over the same engine (MLT). The Rust video editor of the ArtCraft project (its own name is FilmCraft, see Names below) is watched as a possible later engine; it is still early (versions 0.2 to 0.5 in reports). **Decided 24 December 2026:** the real FilmCraft and PhotoCraft come with the Neo GUI in 1.3, as rooms inside NeoFilm and NeoPhoto (steps 1324 to 1326, [ROADMAP-1.3.md](ROADMAP-1.3.md)).
 - **Needs first.** Linux box, audio server, GPU or software rendering through Mesa.
 
 ## NeoFilm for today's video work (added 29 November 2026)

@@ -91,6 +91,6 @@ See [MORPHOS.md](MORPHOS.md) for the p.OS, Amithlon and Amiga Anywhere part of t
 | 349 | Print room (T10): separations and screen preview, PDF/X-4 with ICC, rasterising for cheap printers through Ghostscript and Gutenprint, shared by Quill, NeoPhoto and Album |
 | 350 | MIDI from the first minute (T11): USB MIDI hot plug, FluidSynth General MIDI fallback, MIDI clock between programs, the MIDI tile |
 
-About **17 person-months**: GEM conveniences 2, drag and drop protocol 2, Arcade Atari box 2.5, Page mode 5.5, Print room 2.5, MIDI 2.5. Each step with a boot test or a screenshot test. T1 to T3 are counted with the looks (steps 322 to 324). T12 (`U:`) waits for the Plan 9 namespace work and has no step of its own yet.
+About **17 person-months**: GEM conveniences 2, drag and drop protocol 2, Arcade Atari box 2.5, Page mode 5.5, Print room 2.5, MIDI 2.5. Each step with a boot test or a screenshot test. T1 to T3 are counted with the looks (steps 322 to 324). T12 (`U:`) is step 1334 (1.1), after the Plan 9 namespace work.
 
 See also [FEATURES.md](FEATURES.md), [THEMES.md](THEMES.md), [GAMES.md](GAMES.md), [MUSIC.md](MUSIC.md), [AMIGA.md](AMIGA.md), [MORPHOS.md](MORPHOS.md).
