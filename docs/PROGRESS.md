@@ -4416,6 +4416,37 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 15 of 24 December 2026: steady and simple (20 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 976 | `.neoapp` packages with the source inside | `ANYWHERE PACK <folder> <name>.neoapp`, `LOOK INSIDE <package>` | `ANYWHERE INFO`, `ANYWHERE RUN`; manifest.txt with name, main, made (SR `SVUDA`, `LOOK UNUTRA`) |
+| 1201 | No dead end: an error names the next step | (nothing to type) | *What now? WHATNOW says the next step* after every error |
+| 1202 | Undo you can see | `RENAME a b` says *UNDO or Win+U brings the old name back* | `UNDO`, `REDO` |
+| 1230 | Expert beyond Neo programs: a short help | `HELP SHORT` (twelve commands) | `HELP FULL`, `EXPERT ON` (SR `HELP KRATKO`, `STRUCNO`) |
+| 1217 | One switch for expert options | `EXPERT ON` | `PREFS` then shows the advanced rows; ENVARC:expert |
+| 1212 | *Fix my computer* | `FIXIT` | SYSCHECK, FSCHECK, the last stop, the restore point; `GURU`, `RESTOREPOINT` (SR `POPRAVI`) |
+| 1213 | Search filters | `FIND ALL type:picture` | `size>1mb`, `in:DH0:`, with or without a word (SR `vrsta:`, `velicina>`, `u:`) |
+| 1302 | Low memory guard | a calm card under 10 % free | `MEMGUARD <1..50>`, `MEMGUARD OFF`; at most once in ten minutes |
+| 1307 | Count the clicks | docs/CLICKS (20 tasks, three clicks each) | the Neo DOS line for each task |
+| 1177 | Where hits go | `HITS` | RAM:hits.log, the same hit counts once; `HITS CLEAR` (SR `POGOCI`) |
+| 1178 | Hits on the Tester's desk | `TESTER REPORT` | the *Hits this session* line in neo-bug-report.md |
+| 1175 | LawBreaker | `LAWBREAKER` | the known hit runs, Fortress stops it, HITS shows it (SR `PREKRSILAC`) |
+| 1314 | Privacy switch | `PRIVACY ON` | GRAB, RECORD and CAMERA refused; microphone and location with their drivers (SR `PRIVATNOST`) |
+| 1211 | One click to a look | `LOOK PICK` (Neo, Classic, Simple) | `LOOK TRY`, `THEME CENTRAL`, `LOOK PHOTO` underneath (SR `LOOK BIRAJ`) |
+| 1214 | Backup status | `BACKUP STATUS` | the newest .timetrip on every volume (SR `BACKUP STANJE`) |
+| 1244 | The keys of the desk | `KEYS` | `KEYS FROM <system>` for newcomers (SR `TASTERI`) |
+| 1226 | One way to show waiting | a text bar with the file's name | the same bar for other long jobs, next |
+| 1338 | *Convert to…* for a file | `CONVERT <file>` lists the targets | `CONVERT <file> TO CYR|LAT|TSV|CSV|TXT`; DOCX, ODT and PDF with Quill |
+| 1311 | A look from your own photo | `LOOK PHOTO <picture.jpg>` | ten colours to Theme Central (DH0:central.theme) (SR `LOOK FOTO`) |
+| 1200 | First start in under two minutes | `STARTER` says how long it took | the aim is under two minutes |
+
+- Where: `user/neodos/src/steady.rs` (new), hooks in `main.rs` (hits after a stop, the memory guard, the next-step line, PRIVACY, BACKUP STATUS, KEYS, HELP SHORT and FULL, LOOK INSIDE, PICK and PHOTO, PREFS with EXPERT), `usable.rs` (the undo note, FIND ALL filters), `modes.rs` (CONVERT targets), `jpeg.rs` (LOOK PHOTO), `tester.rs` (hits in the report), `bridges.rs` (STARTER's time), `docs/CLICKS(.sr).md`.
+- Fixed on the way: `KEYS FROM amiga` showed Serbian words in English (*desni taster: meni*, *QL izgled*) and its header lost its column width.
+- Not done: the *Fix my computer* entry in the boot menu and Neo menu; the memory guard's signal to programs and *Close* button on the card; hits on the Bar and a Caps Lock blink; LawBreaker's other three known hits; the privacy switch in the Quick panel and in the drivers; three big previews in Prefs › Look; the hourly backup on by itself; holding the Win key for the keys of the open program; the progress widget in neo-ui.library; *Convert to…* in right-click menus and for DOCX, ODT and PDF; the colour check for contrast in LOOK PHOTO; Dijana's five welcome pages; the CI check for menu depth.
+- Tested in QEMU: HELP SHORT, EXPERT ON and PREFS, MEMGUARD, PRIVACY ON with GRAB and OFF, KEYS, BACKUP STATUS with none, LOOK PICK, HITS, LAWBREAKER then HITS, FIXIT, CONVERT for .txt, .csv and .doc, FIND ALL type:text, size>1mb and in:DH0:, RENAME with the undo note and UNDO, ANYWHERE PACK, INFO and RUN without a main, LOOK INSIDE, TESTER REPORT, the next-step line after an error. Not tested: LOOK PHOTO on a real photo, the memory guard's card at low memory, STARTER's time, CAMERA with privacy on, the clicks on the desk.
+- About 705 h (976 80, 1201 20, 1202 15, 1230 25, 1217 30, 1212 40, 1213 50, 1302 40, 1307 15, 1177 40, 1178 15, 1175 25, 1314 40, 1211 30, 1214 30, 1244 20, 1226 25, 1338 30, 1311 60, 1200 15, help, tests and docs 60; about 4.4 person-months). Running total about 219.7 person-months, 4.1 % of 5 350.
+
 ## Round 14 of 24 December 2026: every day made easier (20 steps, 4 % of 1.0)
 
 | Step | What | End user | Power user |

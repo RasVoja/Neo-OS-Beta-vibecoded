@@ -268,3 +268,83 @@ pub fn command(shell: &Shell, arg: &str) {
         Err(e) => Shell::say_write_error(path, e),
     }
 }
+
+/// LOOK PHOTO <file.jpg> (step 1311, first part): the ten colours of a
+/// look drawn from a photo (the top and bottom of the picture for the
+/// backdrop, its most lively colour for the accent, the title's ink by
+/// contrast), written through Theme Central as DH0:central.theme.
+/// Inspired by: Material You (Android 12, 2021), the Windows 10 accent
+/// colour from the background (2015).
+pub fn look_from_photo(shell: &Shell, file: &str) {
+    let file = file.trim();
+    if file.is_empty() {
+        println!("LOOK PHOTO <{}.jpg>", tr("slika", "picture"));
+        return;
+    }
+    let Some(input) = block(0, MAX_IN) else { return };
+    let Some(n) = shell.read_all(file, input) else {
+        crate::no_file(file);
+        return;
+    };
+    static mut T: Thumb = Thumb { w: 0, h: 0, px: [0; SIDE * SIDE] };
+    let t = unsafe { &mut *core::ptr::addr_of_mut!(T) };
+    if let Err(e) = thumb_from(&input[..n], t) {
+        println!("{}: {}", file, say(e));
+        return;
+    }
+    let (w, h) = (t.w.max(1), t.h.max(1));
+    let avg = |y0: usize, y1: usize| -> u32 {
+        let (mut r, mut g, mut b, mut c) = (0u32, 0u32, 0u32, 0u32);
+        for y in y0..y1 {
+            for x in 0..w {
+                let p = t.px[y * SIDE + x];
+                r += p >> 16 & 0xFF;
+                g += p >> 8 & 0xFF;
+                b += p & 0xFF;
+                c += 1;
+            }
+        }
+        let c = c.max(1);
+        (r / c) << 16 | (g / c) << 8 | b / c
+    };
+    let (top, bottom) = (avg(0, h / 2), avg(h / 2, h));
+    // The most lively colour: the largest spread between channels, not
+    // too dark and not too light.
+    let mut accent = 0x3366AAu32;
+    let mut best = 0;
+    for y in 0..h {
+        for x in 0..w {
+            let p = t.px[y * SIDE + x];
+            let (r, g, b) = (p >> 16 & 0xFF, p >> 8 & 0xFF, p & 0xFF);
+            let (hi, lo) = (r.max(g).max(b), r.min(g).min(b));
+            if hi - lo > best && hi > 60 && lo < 200 {
+                best = hi - lo;
+                accent = p;
+            }
+        }
+    }
+    let mix = |a: u32, b: u32, k: u32| -> u32 {
+        let ch = |s: u32| ((a >> s & 0xFF) * (16 - k) + (b >> s & 0xFF) * k) / 16;
+        ch(16) << 16 | ch(8) << 8 | ch(0)
+    };
+    let luma = |p: u32| ((p >> 16 & 0xFF) * 299 + (p >> 8 & 0xFF) * 587 + (p & 0xFF) * 114) / 1000;
+    let title_ink = if luma(accent) < 140 { 0xFFFFFF } else { 0x111111 };
+    let colours = [
+        top,
+        bottom,
+        mix(accent, 0xFFFFFF, 13),
+        0xF8F8F4,
+        0x111111,
+        0x666666,
+        mix(accent, 0x000000, 6),
+        accent,
+        accent,
+        title_ink,
+    ];
+    let mut line = neo_rt::lang::Txt::new();
+    for c in colours.iter() {
+        let _ = core::fmt::Write::write_fmt(&mut line, format_args!("{:06X} ", c));
+    }
+    println!("{} {}: {}", tr("Boje iz slike", "Colours from the picture"), file, line);
+    crate::looks::theme_central(shell, line.as_str());
+}

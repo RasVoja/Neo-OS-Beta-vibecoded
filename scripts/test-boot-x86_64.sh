@@ -2428,7 +2428,7 @@ input=""
 expect "^The Minimum profile for this start (boot menu): effects off, every part at Minimum."
 expect "^Cleaning (nothing is removed before CLEAN DO):"
 expect "^READY"
-expect "^Plan: 4.0% fulfilled"
+expect "^Plan: 4.1% fulfilled"
 expect "^Motion \"echo odobreno\": for 7, against 0. Approved!"
 expect "^odobreno"
 expect "^54365"
@@ -3176,6 +3176,27 @@ expect "^Meter, the processor as a dial: on"
 expect "^Effects: Calm, animations: fewer (up to 150 ms)"
 expect "^Effects: Calm, animations: more"
 expect "^Look: Starke"
+
+# Round 15: steps 1230, 1338, 1314, 1211, 1201 (the short help, Convert
+# to..., the privacy switch, three looks, the next step after an error).
+fresh_disk
+input='help short
+convert notes.txt
+privacy on
+grab
+privacy off
+look pick
+type nothere.txt
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 15 (HELP SHORT, CONVERT, PRIVACY, LOOK PICK): exit status $status, expected 33"
+expect "^To start with (HELP FULL: all):"
+expect "^  CONVERT notes.txt TO CYR  Cyrillic"
+expect "^grab is off by the privacy switch: PRIVACY OFF brings it back."
+expect "^  2. Classic      Workbench"
+expect "^What now? WHATNOW says the next step."
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

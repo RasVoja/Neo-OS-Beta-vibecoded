@@ -362,6 +362,10 @@ pub fn after_rename(shell: &Shell, arg: &str) {
         };
         if exists(shell, b) && !exists(shell, a) {
             record(Step::new(Kind::Rename, a, b));
+            // Step 1202: undo you can see.
+            if REPLAY.load(Ordering::Relaxed) == 0 {
+                println!("{}", tr("(UNDO ili Win+U vraća staro ime.)", "(UNDO or Win+U brings the old name back.)"));
+            }
         }
     }
 }
@@ -583,6 +587,43 @@ pub fn finds(hay: &str, needle: &[u8]) -> bool {
     !needle.is_empty() && h[..n].windows(needle.len()).any(|w| w == needle)
 }
 
+fn big_enough(dir: neo_rt::Handle, name: &str, min_kib: u64) -> bool {
+    if min_kib == 0 {
+        return true;
+    }
+    neo_rt::open(dir, name)
+        .ok()
+        .and_then(|f| close_after(f, neo_rt::file_size(f)).ok())
+        .is_some_and(|b| b / 1024 >= min_kib)
+}
+
+/// FIND ALL with filters only (`type:picture in:DH0:`).
+fn files_by_filter(f: &Filters) {
+    let mut hits = 0;
+    for v in [0, DH0, 2] {
+        if f.vol.is_some_and(|want| want != v) {
+            continue;
+        }
+        let (vol, dir) = VOLUMES[v];
+        let (mut buf, mut index) = ([0u8; 100], 0);
+        while let Ok(n) = neo_rt::list(dir, index, &mut buf) {
+            index += 1;
+            let Ok(name) = core::str::from_utf8(&buf[..n.min(100)]) else { continue };
+            if name.starts_with("system/") || name.starts_with("trash/") || name.starts_with("envver/") {
+                continue;
+            }
+            if kind_fits(f.kind, name) && big_enough(dir, name, f.min_kib) && hits < 20 {
+                println!("  {}:{}", vol, name);
+                hits += 1;
+            }
+            if index > 4000 {
+                break;
+            }
+        }
+    }
+    println!("{} {}", hits, tr("fajlova odgovara filterima.", "files fit the filters."));
+}
+
 /// The edit distance of two short words (step 1228), at most 32 bytes.
 fn distance(a: &[u8], b: &[u8]) -> usize {
     if a.len() > 32 || b.len() > 32 {
@@ -606,8 +647,62 @@ fn distance(a: &[u8], b: &[u8]) -> usize {
 }
 
 /// FIND ALL <word>: commands, help, Settings and files.
+/// Step 1213: the filters FIND ALL understands, and the word without them.
+struct Filters<'a> {
+    kind: &'a str,
+    min_kib: u64,
+    vol: Option<usize>,
+}
+
+fn filters(arg: &str, rest: &mut crate::Txt) -> Filters<'static> {
+    let mut f = Filters { kind: "", min_kib: 0, vol: None };
+    for w in arg.split_whitespace() {
+        if let Some(k) = w.strip_prefix("type:").or_else(|| w.strip_prefix("vrsta:")) {
+            f.kind =
+                KINDS.iter().find(|x| x.0.eq_ignore_ascii_case(k) || x.1.eq_ignore_ascii_case(k)).map_or("?", |x| x.0);
+        } else if let Some(n) = w.strip_prefix("size>").or_else(|| w.strip_prefix("velicina>")) {
+            let (num, unit) = n.split_at(n.find(|c: char| !c.is_ascii_digit()).unwrap_or(n.len()));
+            let v = num.parse::<u64>().unwrap_or(0);
+            f.min_kib = if unit.eq_ignore_ascii_case("mb") { v * 1024 } else { v };
+        } else if let Some(v) = w.strip_prefix("in:").or_else(|| w.strip_prefix("u:")) {
+            f.vol = VOLUMES.iter().position(|(n, _)| n.eq_ignore_ascii_case(v.trim_end_matches(':')));
+        } else {
+            if !rest.as_str().is_empty() {
+                rest.push(" ");
+            }
+            rest.push(w);
+        }
+    }
+    f
+}
+
+/// The kinds for `type:` (EN, SR) and their extensions.
+const KINDS: [(&str, &str, &[&str]); 5] = [
+    ("picture", "slika", &["jpg", "jpeg", "png", "bmp", "gif", "iff"]),
+    ("text", "tekst", &["txt", "md", "eml", "csv"]),
+    ("sound", "zvuk", &["wav", "mod", "mp3", "ogg", "flac"]),
+    ("video", "video", &["mp4", "mkv", "mov", "webm", "avi"]),
+    ("archive", "arhiva", &["zip", "iso", "neoapp", "timetrip"]),
+];
+
+fn kind_fits(kind: &str, name: &str) -> bool {
+    if kind.is_empty() {
+        return true;
+    }
+    let ext = name.rsplit_once('.').map_or("", |(_, e)| e);
+    KINDS.iter().any(|k| k.0 == kind && k.2.iter().any(|e| e.eq_ignore_ascii_case(ext)))
+}
+
 pub fn find_all(shell: &Shell, arg: &str) {
-    let word = arg.trim();
+    let mut plain = crate::Txt::new();
+    let filt = filters(arg, &mut plain);
+    let filtered = !filt.kind.is_empty() || filt.min_kib > 0 || filt.vol.is_some();
+    let word = plain.as_str().trim();
+    if word.is_empty() && filtered {
+        // Only filters: every file that fits them.
+        files_by_filter(&filt);
+        return;
+    }
     if word.is_empty() {
         println!("FIND ALL <{}>  (Win+Space; NADJI SVE)", tr("reč", "word"));
         return;
@@ -640,6 +735,9 @@ pub fn find_all(shell: &Shell, arg: &str) {
     // Open it: files by name on BOOT:, DH0: and RAM:.
     println!("{}", tr("Otvori:", "Open it:"));
     for v in [0, DH0, 2] {
+        if filt.vol.is_some_and(|want| want != v) {
+            continue;
+        }
         let (vol, dir) = VOLUMES[v];
         let (mut buf, mut index, mut hits) = ([0u8; 100], 0, 0);
         while let Ok(n) = neo_rt::list(dir, index, &mut buf) {
@@ -648,7 +746,7 @@ pub fn find_all(shell: &Shell, arg: &str) {
             if name.starts_with("trash/") || name.starts_with("envver/") || name.starts_with("system/") {
                 continue;
             }
-            if finds(name, needle) && hits < 10 {
+            if finds(name, needle) && kind_fits(filt.kind, name) && big_enough(dir, name, filt.min_kib) && hits < 10 {
                 println!("  {}:{}", vol, name);
                 hits += 1;
             }

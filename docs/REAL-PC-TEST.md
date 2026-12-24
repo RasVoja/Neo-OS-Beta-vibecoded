@@ -605,6 +605,35 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cj. Steady and simple: a short help, Expert, Fix my computer, the memory guard, hits, privacy, three looks, a look from a photo, packages (24 December 2026, round 15)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick with one JPEG photo on it.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `HELP SHORT`, then `HELP FULL` | twelve commands to start with; then the whole list |
+| 2 | `EXPERT ON`, `PREFS`, `EXPERT OFF`, `PREFS` | first the advanced rows, then the everyday ones |
+| 3 | `FIXIT` | the system check and the disk check run; the last stopped program and the restore point named |
+| 4 | `MEMGUARD` | the free memory in %, and when the guard speaks (10 %) |
+| 5 | `LAWBREAKER`, then `HITS` | the known hit is stopped, Neo DOS carries on; HITS lists one line |
+| 6 | `TESTER REPORT` | the report on the stick has a line *Hits this session* |
+| 7 | `PRIVACY ON`, `GRAB`, `CAMERA`, `PRIVACY OFF`, `GRAB` | GRAB and CAMERA refused while on; the screen picture works again after OFF |
+| 8 | `LOOK PICK`, then `LOOK PICK 2`, then `LOOK PICK 1` | three looks; Classic (Workbench), then Neo Silver again |
+| 9 | `LOOK PHOTO USB0:<photo>.jpg` | ten colours from the photo, and the look changes to match it |
+| 10 | `BACKUP STATUS`, `BACKUP DH0:`, `BACKUP STATUS` | *none yet*, then the newest backup with its date |
+| 11 | `KEYS` | fourteen keys of the desk and Neo DOS; `KEYS FROM amiga` still the old table |
+| 12 | `CONVERT notes.txt`, `CONVERT list.csv` | the targets for each kind of file |
+| 13 | `FIND ALL type:picture in:USB0:`, `FIND ALL size>1mb` | only the photos on the stick; only the big files |
+| 14 | `MAKEDIR DH0:app`, `ECHO hi > DH0:app/a.txt`, `ANYWHERE PACK DH0:app DH0:app.neoapp` | a text bar to 100 %, then *Made the package* |
+| 15 | `LOOK INSIDE DH0:app.neoapp` | the manifest and a.txt, marked *source, readable* |
+| 16 | `RENAME DH0:app/a.txt DH0:app/b.txt` | under it: *UNDO or Win+U brings the old name back* |
+| 17 | `TYPE nothere.txt` | the error, then *What now? WHATNOW says the next step* |
+| 18 | `STARTER` to its end | *The first start took N s (the aim is under two minutes)* |
+| 19 | `HELP SHORT` in Serbian (`LANG sr`) | *Za početak*, the commands with *<fajl>* |
+| 20 | Count the clicks of the 20 tasks in docs/CLICKS.md on the desk | write the number in the *Desk today* column; over three is a bug |
+
+Same as a list: 1) HELP SHORT and FULL; 2) EXPERT and PREFS; 3) FIXIT; 4) MEMGUARD; 5) LAWBREAKER and HITS; 6) hits in TESTER REPORT; 7) PRIVACY ON/OFF; 8) LOOK PICK; 9) LOOK PHOTO; 10) BACKUP STATUS; 11) KEYS; 12) CONVERT targets; 13) FIND ALL filters; 14) ANYWHERE PACK; 15) LOOK INSIDE; 16) the undo note after RENAME; 17) the next step after an error; 18) STARTER's time; 19) the short help in Serbian; 20) clicks of the 20 tasks.
+
 ## 4ci. Every day made easier: one slider, one Quiet switch, trying a look, recent work, Send to, quick actions, photos, subtitles, attributes, Open (24 December 2026, round 14)
 
 With the ISO at 4 %. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick; for row 9 a phone or a card with a DCIM folder.

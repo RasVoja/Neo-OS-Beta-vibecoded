@@ -99,3 +99,15 @@
 98 | DRIVERS MAP | each device: Neo, Linux domain or none yet
 99 | SPEED HISTORY | this computer's starts with their times
 100 | FIND ALL bech | Did you mean: bench
+101 | HELP SHORT | twelve commands to start with
+102 | EXPERT ON, then PREFS | the advanced rows too
+103 | FIXIT | the system and disk checked, the last stop named
+104 | PRIVACY ON, then GRAB | the picture is refused; PRIVACY OFF brings it back
+105 | LOOK PICK, then LOOK PICK 2 | three looks; the Classic one chosen
+106 | LAWBREAKER, then HITS | the known hit stopped, one line in HITS
+107 | BACKUP STATUS | when the last backup was, or how to make the first
+108 | KEYS | the keys of the desk and Neo DOS
+109 | CONVERT notes.txt | what the file can be turned into
+110 | FIND ALL type:text | only text files
+111 | ANYWHERE PACK <folder> app.neoapp, LOOK INSIDE app.neoapp | a package with a manifest, its files listed
+112 | LOOK PHOTO <picture.jpg> | a look with colours from the photo

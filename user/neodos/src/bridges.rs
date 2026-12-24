@@ -740,6 +740,8 @@ pub fn starter() {
             "Welcome to Neo! Three short questions (Enter skips)."
         )
     );
+    // Step 1200: the first start is meant to take under two minutes.
+    let began = neo_rt::clock();
     let mut line = [0u8; crate::LINE_MAX];
     println!("1. {}", tr("Jezik: sr, en ili oba?", "Language: sr, en or both?"));
     let lang = crate::morphos::ask_line(&mut line).map(|s| s.trim()).unwrap_or("");
@@ -769,6 +771,13 @@ pub fn starter() {
         crate::looks::keep("startmotto", "off");
     }
     crate::looks::keep("starter", "done");
+    let took = neo_rt::clock().saturating_sub(began);
+    println!(
+        "{} {} s ({})",
+        tr("Prvi start je trajao", "The first start took"),
+        took,
+        tr("cilj je ispod dva minuta", "the aim is under two minutes")
+    );
     // Step 1222: the rest is chosen for this computer, and said so.
     let (_, card, class) = crate::effects_card();
     println!("{}", tr("Izabrano za tebe (sve se menja u PREFS):", "Chosen for you (all can change in PREFS):"));

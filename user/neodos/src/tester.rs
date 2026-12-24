@@ -470,6 +470,15 @@ pub fn command(arg: &str) {
                     lb[kept..kept + k].copy_from_slice(&chunk[..k]);
                     kept += k;
                 }
+                // Step 1178: the hits this session (RAM:hits.log, HITS).
+                let mut hits = neo_rt::lang::Txt::new();
+                let _ = core::fmt::Write::write_fmt(
+                    &mut hits,
+                    format_args!("\n## Hits this session: {} (HITS, RAM:hits.log)\n", crate::steady::hit_count()),
+                );
+                let take = hits.as_str().len().min(tmp.len() - n);
+                tmp[n..n + take].copy_from_slice(&hits.as_str().as_bytes()[..take]);
+                n += take;
                 let head = b"\n## Boot log (end)\n\n```\n";
                 for part in [&head[..], &lb[..kept], b"\n```\n"] {
                     let take = part.len().min(tmp.len() - n);

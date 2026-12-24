@@ -99,3 +99,15 @@
 98 | DRIVERS MAP | svaki uređaj: Neo, Linux domen ili još niko
 99 | BRZINA ISTORIJA | startovi ovog računara sa vremenima
 100 | NADJI SVE bech | Možda si mislio: bench
+101 | HELP KRATKO | dvanaest naredbi za početak
+102 | STRUCNO ON, pa PODESAVANJA | i napredni redovi
+103 | POPRAVI | sistem i disk provereni, poslednji pad imenovan
+104 | PRIVATNOST ON, pa GRAB | slika odbijena; PRIVATNOST OFF vraća
+105 | LOOK BIRAJ, pa LOOK BIRAJ 2 | tri izgleda; izabran Klasičan
+106 | PREKRSILAC, pa POGOCI | poznati pogodak zaustavljen, jedan red u POGOCI
+107 | BACKUP STANJE | kad je bila poslednja kopija, ili kako napraviti prvu
+108 | TASTERI | tasteri radnog stola i Neo DOS-a
+109 | CONVERT notes.txt | u šta fajl može da se pretvori
+110 | NADJI SVE vrsta:tekst | samo tekstualni fajlovi
+111 | SVUDA PACK <fascikla> app.neoapp, LOOK UNUTRA app.neoapp | paket sa manifestom, spisak fajlova
+112 | LOOK FOTO <slika.jpg> | izgled sa bojama iz fotografije
