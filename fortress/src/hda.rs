@@ -1211,8 +1211,25 @@ pub fn chime() -> String {
     play(Tune::Chime)
 }
 
+/// The game has the sound (the owner, 25 December 2026: Arena 22's sound
+/// first): until this timer tick no desk sound, tune or clip plays, so
+/// a game's mix is never refused as busy or cut by a click.
+static GAME_UNTIL: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+/// Ticks (10 ms) the game keeps the sound after its last mix: 1.5 s.
+const GAME_HOLD: u64 = 150;
+
+/// True while a game's mix played in the last 1.5 s.
+pub fn game_has_sound() -> bool {
+    crate::sched::TICKS.load(Ordering::Relaxed) < GAME_UNTIL.load(Ordering::Relaxed)
+}
+
+const GAME_FIRST: &str = "Sound: a game has the sound now; desk sounds wait (step 797).\n";
+
 /// Plays `tune`; returns what happened, as text.
 pub fn play(tune: Tune) -> String {
+    if game_has_sound() {
+        return String::from(GAME_FIRST);
+    }
     if PLAYING.swap(true, Ordering::Acquire) {
         return String::from("Sound: busy playing.\n");
     }
@@ -1294,7 +1311,15 @@ pub fn tick(now: u64) {
 /// secondary buffers (Windows 95, 1995).
 pub fn play_stereo(frames: &[i16]) -> String {
     let frames = &frames[..frames.len().min(2 * CLIP_RATE * 9 / 10) & !1];
+    GAME_UNTIL.store(crate::sched::TICKS.load(Ordering::Relaxed) + GAME_HOLD, Ordering::Relaxed);
     if PLAYING.swap(true, Ordering::Acquire) {
+        // A desk sound still plays: on USB the game's mix replaces what
+        // waits in the queue (the queue has its own lock), so the game
+        // goes first; the sound chip is busy until the sound ends.
+        #[cfg(target_arch = "x86_64")]
+        if crate::usbaudio::ready() && (crate::usbaudio::wants_usb() || SOUND.lock().is_none()) {
+            return crate::usbaudio::play_stereo(frames, CLIP_RATE as u32);
+        }
         return String::from("Sound: busy playing.\n");
     }
     let taken = SOUND.lock().take();
@@ -1341,6 +1366,9 @@ pub const CLIP_RATE: usize = 24_000;
 /// (1989).
 pub fn play_clip(clip: &[i16]) -> String {
     let clip = &clip[..clip.len().min(CLIP_RATE)];
+    if game_has_sound() {
+        return String::from(GAME_FIRST);
+    }
     if PLAYING.swap(true, Ordering::Acquire) {
         return String::from("Sound: busy playing.\n");
     }
