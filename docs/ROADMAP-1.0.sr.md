@@ -1974,6 +1974,8 @@ Italijanski (koraci 1315 do 1320, 7,75 č-m) radi se u završnoj rundi 1.0, kad 
 
 Inspirisano: futuristički HUD kompleti za interfejs (Figma zajednica, 2024) i ekrani sa padajućim kodom iz naučne fantastike 1990-ih. 1.0 raste za **3 č-m**, 1.2 za **3 č-m**. Sledeći slobodan korak 1433.
 
+**Dodato 25. decembra 2026 (vlasnik: *„Jel sme da se zove Blade Runner i da ima malo takve estetike?”*; ime je zaštićeno ime filma, pa ne; zatim *„Može Neon Noar”*):** druga paleta izgleda Kod, **Neon noar** (EN *Neon Noir*), u istim koracima 1430-1432 (2D, 2.5D Soba, 3D): kiša po staklu, magla, cijan, magenta i ćilibar, zlatni zraci svetla; Beograd noću kao pozadina (Genex kula, Ušće, reklame na ćirilici). Bez imena filma, logoa, likova, slova i kadrova. Inspirisano: tech-noir i neon-noar film 1980-ih i 2010-ih i beogradski brutalizam (Genex kula, Mihajlo Mitrović, 1977-1980). 1.0 raste za **0,5 č-m** (1430 sada 2 č-m). Sledeći slobodan korak 1433.
+
 ## Inspiracije → koraci
 
 Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori označeni sa „treba proveriti” na tematskim stranama ostaju takvi i ovde.

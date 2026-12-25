@@ -1974,6 +1974,8 @@ Italian (steps 1315 to 1320, 7.75 pm) is done in the 1.0 closing round, after th
 
 Inspired by: the futuristic HUD interface kits (Figma community, 2024) and the falling-code screens of 1990s science fiction. 1.0 grows by **3 pm**, 1.2 by **3 pm**. Next free step 1433.
 
+**Added on 25 December 2026 (the owner: *"May it be called Blade Runner and have a bit of that aesthetic?"*; the name is a film's protected name, so no; then *"Neon Noir is fine"*):** a second palette of the Code look, **Neon Noir** (SR *Neon noar*), in the same steps 1430-1432 (2D, the 2.5D Room, 3D): rain on glass, fog, cyan, magenta and amber, shafts of golden light; Belgrade at night as the backdrop (the Genex tower, Ušće, signs in Cyrillic). No film's name, logo, characters, lettering or frames. Inspired by: tech-noir and neon-noir cinema of the 1980s and 2010s, and Belgrade's brutalist architecture (Genex tower, Mihajlo Mitrović, 1977-1980). 1.0 grows by **0.5 pm** (1430 becomes 2 pm). Next free step 1433.
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.
