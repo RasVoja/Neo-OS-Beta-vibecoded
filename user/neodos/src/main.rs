@@ -107,6 +107,7 @@ mod events;
 mod everyday;
 mod fonts;
 mod gamesound;
+mod gramwin;
 mod groups;
 mod guide;
 mod health;
@@ -6525,8 +6526,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         // GLASS SOLID ON|OFF (step 317).
         looks::glass(arg);
     } else if is("gramophone") || is("gramofon") {
-        // GRAMOPHONE SKIN <name> (steps 312, 328, 441).
-        looks::gramophone(arg);
+        // GRAMOPHONE [<folder>] (steps 310, 311): the Disc mode window;
+        // GRAMOPHONE SKIN <name> (steps 312, 328, 441) stays with the looks.
+        gramwin::gramophone(shell, arg);
     } else if is("resident") || is("stanar") {
         // RESIDENT [name|NEXT] (steps 620 to 624).
         looks::resident(arg);
@@ -9078,6 +9080,14 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
         }
         return;
     }
+    if prog.eq_ignore_ascii_case("gramophone") || prog.eq_ignore_ascii_case("gramofon") {
+        if learn {
+            gramwin::learn();
+        } else {
+            gramwin::manual();
+        }
+        return;
+    }
     if prog.eq_ignore_ascii_case("room") || prog.eq_ignore_ascii_case("soba") {
         if learn {
             room::learn();
@@ -9091,13 +9101,13 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
             "{}",
             if learn {
                 tr(
-                    "UCI <program>: lekcija. Imaju je: PERO, SOBA, FILM.",
-                    "LEARN <program>: a lesson. Have one: QUILL, ROOM, FILM.",
+                    "UCI <program>: lekcija. Imaju je: PERO, SOBA, FILM, GRAMOFON.",
+                    "LEARN <program>: a lesson. Have one: QUILL, ROOM, FILM, GRAMOPHONE.",
                 )
             } else {
                 tr(
-                    "PRIRUCNIK <program>: poglavlje. Imaju ga: PERO, SOBA, FILM.",
-                    "MANUAL <program>: the chapter. Have one: QUILL, ROOM, FILM.",
+                    "PRIRUCNIK <program>: poglavlje. Imaju ga: PERO, SOBA, FILM, GRAMOFON.",
+                    "MANUAL <program>: the chapter. Have one: QUILL, ROOM, FILM, GRAMOPHONE.",
                 )
             }
         );

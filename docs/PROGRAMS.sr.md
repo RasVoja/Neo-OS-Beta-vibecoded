@@ -19,6 +19,7 @@ Pisano uputstvo za Neo radni sto i osnovne programe (korak 734). Svaka strana ov
 | 11 | Pero | Program za pisanje: tekst, Markdown i HTML, izvoz u PDF, EPUB i HTML. |
 | 12 | Soba 2.5D | Fascikla kao soba: fajlovi su predmeti na podu (sveska, ram, ploča, rolna filma, kutija). |
 | 13 | NeoFilm | Mala montažna soba: klipovi u nizu, rez, naslov i muzika, izvoz za Shotcut. |
+| 14 | Gramofon · Disk | CD plejer na stolu: disk koji se vrti, spisak pesama, velika dugmad; pamti gde si stao. |
 
 ## 1. Neo DOS
 
@@ -109,7 +110,7 @@ Prve tri stvari:
 Uređivač zvuka: seci, utišaj, pojačaj, odjek, markeri i regioni.
 
 - **Zasnovano na:** neo-wave.library; ugledano na Audacity (2000) i Sound Forge (1993).
-- **Tasteri:** Naredbe u Neo DOS-u; prozor Gramofona dolazi kasnije.
+- **Tasteri:** Naredbe u Neo DOS-u; muziku pušta prozor Gramofona (GRAMOFON).
 - **Nalazi se sa:** F1, `HELP TALAS`
 
 Prve tri stvari:
@@ -201,5 +202,19 @@ Prve tri stvari:
 1. FILM otvara prozor; levo su klipovi iz DH0:Videos/ i DH0:Music/.
 2. Enter stavlja klip na traku; Tab vodi na traku, S seče.
 3. Ctrl+E piše .mlt za Shotcut; Esc čuva i zatvara.
+
+## 14. Gramofon · Disk
+
+CD plejer na stolu: disk koji se vrti, spisak pesama, velika dugmad; pamti gde si stao.
+
+- **Zasnovano na:** Neo kod (Rust), neo-wave.library; ugledano na 3DO CD Player (1993), CDTV (1991) i CD32 (1993).
+- **Tasteri:** Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik; GRAMOFON SKIN; PRIRUCNIK GRAMOFON, UCI GRAMOFON.
+- **Nalazi se sa:** F1, `HELP GRAMOPHONE`
+
+Prve tri stvari:
+
+1. GRAMOFON otvara prozor sa WAV fajlovima iz DH0:Music/.
+2. Strelice biraju, Enter pušta, Razmak pauzira.
+3. Esc pamti mesto; sledeći put Enter nastavlja.
 
 Inspirisano: priručnik za Amiga Workbench (Commodore, 1985), Macintosh owner's guide (Apple, 1984); srpski ugao: *Računari u vašoj kući* (Galaksija, 1984).

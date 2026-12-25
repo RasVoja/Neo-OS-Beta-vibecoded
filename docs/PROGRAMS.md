@@ -19,6 +19,7 @@ The written manual of Neo's desk and basic programs (step 734). Every page here 
 | 11 | Quill | The writing program: text, Markdown and HTML, export to PDF, EPUB and HTML. |
 | 12 | The Room (2.5D) | A folder as a room: the files are objects on the floor (notebook, frame, record, film reel, box). |
 | 13 | NeoFilm | A small cutting room: clips in a row, a cut, a title and music, an export for Shotcut. |
+| 14 | Gramophone · Disc | The CD player on the desk: a spinning disc, the list of tracks, big buttons; it keeps where you stopped. |
 
 ## 1. Neo DOS
 
@@ -109,7 +110,7 @@ The first three things:
 The sound editor: cut, fade, normalise, echo, markers and regions.
 
 - **Based on:** neo-wave.library; modelled on Audacity (2000) and Sound Forge (1993).
-- **Keys:** Commands in Neo DOS; the Gramophone window comes later.
+- **Keys:** Commands in Neo DOS; the Gramophone window (GRAMOPHONE) plays music.
 - **Found by:** F1, `HELP TALAS`
 
 The first three things:
@@ -201,5 +202,19 @@ The first three things:
 1. FILM opens the window; the clips of DH0:Videos/ and DH0:Music/ are on the left.
 2. Enter puts a clip on the track; Tab goes to the timeline, S cuts.
 3. Ctrl+E writes an .mlt for Shotcut; Esc keeps and closes.
+
+## 14. Gramophone · Disc
+
+The CD player on the desk: a spinning disc, the list of tracks, big buttons; it keeps where you stopped.
+
+- **Based on:** Neo's own code (Rust), neo-wave.library; modelled on the 3DO CD Player (1993), CDTV (1991) and CD32 (1993).
+- **Keys:** Up, down, Enter, Space, N, P, S, left, right (5 s), the mouse; F1 help, F2 manual; GRAMOPHONE SKIN; MANUAL GRAMOPHONE, LEARN GRAMOPHONE.
+- **Found by:** F1, `HELP GRAMOPHONE`
+
+The first three things:
+
+1. GRAMOPHONE opens the window with the WAV files of DH0:Music/.
+2. The arrows choose, Enter plays, Space pauses.
+3. Esc keeps the place; next time Enter goes on.
 
 Inspired by: the Amiga Workbench manual (Commodore, 1985), the Macintosh owner's guide (Apple, 1984); Serbian angle: *Računari u vašoj kući* (Galaksija, 1984).

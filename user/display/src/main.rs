@@ -3858,6 +3858,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 22] = [
         ("Gramofon", "Gramophone"),
         &[
             MAct::Neo(GRAMOPHONE_ITEM),
+            // Steps 310, 311: Disc mode in its own window.
+            MAct::Dos("gramophone", ("Gramofon · Disk (prozor)", "Gramophone · Disc (window)")),
             // Steps 867, 871, 872: Gramophone's Edit mode and the synths.
             MAct::Dos("talas", ("Uredi zvuk (Talas)", "Edit sound (Wave)")),
             MAct::Dos("ritam play", ("Ritam 8", "Ritam 8")),
@@ -4450,7 +4452,7 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 2] = ["Quill", "NeoFilm"];
+const SELF_HELP: [&str; 3] = ["Quill", "NeoFilm", "Gramofon"];
 
 /// F1 and Help › This program (step 733): Neo DOS shows the short help of
 /// the window in front (`HELP PROGRAM <its title>`); Neo DOS comes to the

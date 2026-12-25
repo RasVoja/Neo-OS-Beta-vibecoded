@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 43 of 25 December 2026: Gramophone in its own window, Disc mode (310, 311)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The window (310) | Programs › Gramophone › *Gramophone · Disc (window)*, or `GRAMOPHONE`: a spinning disc, the tracks, big buttons | `GRAMOPHONE [<folder>]`, any folder of WAV files (`DH0:Music/` by default); up to 40 tracks by name |
+| Playing (311) | Enter, Space, N, P, S, left and right 5 s; the mouse on tracks and buttons | neo-wave.library mixes any WAV to 24 kHz; a quarter second at a time, at most 0.6 s ahead of the clock, so a pause is instant |
+| The place | Esc keeps it; Enter goes on next time | `ENVARC:gramplace` = `folder\|track\|ms` |
+| Skins | `GRAMOPHONE SKIN CD32` and the others colour the window | `ENVARC:gramskin` |
+| Help in the same round | F1 help, F2 manual in the window, `LEARN GRAMOPHONE`, `HELP GRAMOPHONE` | docs/manual/GRAMOPHONE(.sr).md; the chapter is shared with `MANUAL GRAMOPHONE` |
+
+- Where: `user/neodos/src/gramwin.rs` (new), `main.rs` (GRAMOPHONE, MANUAL and LEARN), `progdocs.rs` (its own help page), `user/display/src/main.rs` (menu item, F1 and F2 go to the window); docs ROADMAP 310 to 311, REAL-PC-TEST 4do, manual/GRAMOPHONE.
+- Fixed while testing: the window's name was cut to eight letters (*Gramopho*), so F1 went to the desk instead of the window; it is now *Gramofon*. Esc on the help closed the whole window; now it closes only the help.
+- Tested in QEMU on the desk with `SAMPLES MAKE` sounds: the list of 12 tracks with lengths, Enter playing track 3 with the disc turning and the bar moving, Space pausing, a click on *N next* going on, short tracks moving on to the next by themselves, F1 and F2 over the window, Esc on the help keeping the window, the place kept (*the place is track 3 (kept)*). Not tested: real sound (QEMU here has no sound card; the window said *no sound card: the time runs, no sound*), a stick folder, long files.
+- About 190 h (the player and its clock 90, the drawing and skins 30, help, manual and lesson 30, menu and help page 10, docs 20, tests 10; 1.19 person-months). Running total about 252.8 person-months, 4.73 % of 5 350.
+
 ## Round 42 of 25 December 2026: the manual inside Quill and NeoFilm (734)
 
 | Part | End user | Power user |

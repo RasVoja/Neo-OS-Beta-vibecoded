@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 13] = [
+pub const PAGES: [Page; 14] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -147,7 +147,7 @@ pub const PAGES: [Page; 13] = [
         keys_help: ("Miš.", "The mouse."),
     },
     Page {
-        keys: &["talas", "wave", "gramophone", "gramofon"],
+        keys: &["talas", "wave"],
         name: ("Gramofon › Talas", "Gramophone › Wave"),
         what: (
             "Uređivač zvuka: seci, utišaj, pojačaj, odjek, markeri i regioni.",
@@ -166,8 +166,8 @@ pub const PAGES: [Page; 13] = [
             ("TALAS SAVE <fajl.wav>.", "TALAS SAVE <file.wav>."),
         ],
         keys_help: (
-            "Naredbe u Neo DOS-u; prozor Gramofona dolazi kasnije.",
-            "Commands in Neo DOS; the Gramophone window comes later.",
+            "Naredbe u Neo DOS-u; muziku pušta prozor Gramofona (GRAMOFON).",
+            "Commands in Neo DOS; the Gramophone window (GRAMOPHONE) plays music.",
         ),
     },
     Page {
@@ -285,6 +285,27 @@ pub const PAGES: [Page; 13] = [
         keys_help: (
             "Tab, strelice, Enter, S, Del, Razmak, miš; T naslov, G vodič, M tiša muzika; F1 pomoć; FILM ENGINE; PRIRUCNIK FILM, UCI FILM.",
             "Tab, arrows, Enter, S, Del, Space, the mouse; T title, G guide, M quieter music; F1 help; FILM ENGINE; MANUAL FILM, LEARN FILM.",
+        ),
+    },
+    Page {
+        keys: &["gramophone", "gramofon"],
+        name: ("Gramofon · Disk", "Gramophone · Disc"),
+        what: (
+            "CD plejer na stolu: disk koji se vrti, spisak pesama, velika dugmad; pamti gde si stao.",
+            "The CD player on the desk: a spinning disc, the list of tracks, big buttons; it keeps where you stopped.",
+        ),
+        based: (
+            "Neo kod (Rust), neo-wave.library; ugledano na 3DO CD Player (1993), CDTV (1991) i CD32 (1993).",
+            "Neo's own code (Rust), neo-wave.library; modelled on the 3DO CD Player (1993), CDTV (1991) and CD32 (1993).",
+        ),
+        first: [
+            ("GRAMOFON otvara prozor sa WAV fajlovima iz DH0:Music/.", "GRAMOPHONE opens the window with the WAV files of DH0:Music/."),
+            ("Strelice biraju, Enter pušta, Razmak pauzira.", "The arrows choose, Enter plays, Space pauses."),
+            ("Esc pamti mesto; sledeći put Enter nastavlja.", "Esc keeps the place; next time Enter goes on."),
+        ],
+        keys_help: (
+            "Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik; GRAMOFON SKIN; PRIRUCNIK GRAMOFON, UCI GRAMOFON.",
+            "Up, down, Enter, Space, N, P, S, left, right (5 s), the mouse; F1 help, F2 manual; GRAMOPHONE SKIN; MANUAL GRAMOPHONE, LEARN GRAMOPHONE.",
         ),
     },
 ];

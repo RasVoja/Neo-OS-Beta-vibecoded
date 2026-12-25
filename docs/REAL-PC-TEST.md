@@ -605,6 +605,24 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4do. Gramophone in its own window, Disc mode (25 December 2026, round 43)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk, with sound over HDMI or the speakers.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Copy two or three WAV files (music, any rate) to `DH0:Music/` (from a stick: `COPY USB0:<file>.wav DH0:Music/`) | the files are there (`DIR DH0:Music/`) |
+| 2 | Menu bar › Programs › Gramophone › *Gramophone · Disc (window)* | a window with a disc on the left and the tracks with their lengths on the right (photo) |
+| 3 | Down arrow, Enter | the music plays; the disc's mark turns, the bar and the time move |
+| 4 | Space, wait, Space | the music stops at once, then goes on from the same place |
+| 5 | N, then the right arrow twice | the next track; then 10 seconds forward |
+| 6 | Click *N next >\|* and *[] S stop* | the next track; then it stops |
+| 7 | F1, Esc, then F2, Esc | the short help, then the manual over the window; Esc closes only them |
+| 8 | Play a track, wait 20 s, Esc; open Gramophone again, Enter | it goes on from about the same second |
+| 9 | `GRAMOPHONE SKIN CD32`, open it again | blue and gold colours |
+
+Same as a list: 1) WAV files in DH0:Music/; 2) the window from the menu; 3) Enter plays; 4) Space pauses at once; 5) N and the arrows; 6) the buttons; 7) F1 and F2; 8) the place is kept; 9) a skin.
+
 ## 4dn. The manual inside Quill and NeoFilm (25 December 2026, round 42)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 3 minutes, on the desk.

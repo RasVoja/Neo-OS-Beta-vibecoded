@@ -3539,6 +3539,8 @@ film look simple off
 film look simple on
 manual film
 help film
+manual gramophone
+gramophone help
 endcli
 '
 boot "neo.shell"
@@ -3558,6 +3560,10 @@ expect "^NeoFilm level: Full (video, titles, music)"
 expect "^NeoFilm look: plain, the desk's colours"
 expect "^NeoFilm look: simple, dark (the Editing Room)"
 expect "^NeoFilm · manual"
+# Round 43 (Gramophone Disc mode 310, 311): the window is checked on
+# screenshots; its manual and the command's help here.
+expect "^Gramophone · manual"
+expect "^GRAMOPHONE .<folder>.: Gramophone in a window, Disc mode"
 expect "^NeoFilm · short help (F1)"
 expect "^The Room (2.5D) · manual"
 expect "^The Room (2.5D) · short help (F1)"
