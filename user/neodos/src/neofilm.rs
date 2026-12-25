@@ -19,7 +19,14 @@
 //!   `<name>.ass`. F1 shows the keys. Esc keeps and closes.
 //! - `FILM LOOK SIMPLE ON|OFF` (1093): the dark look or the desk's colours;
 //!   `FILM LEVEL QUICK|FULL`: Quick shows one video and one music track,
-//!   Full the title track too.
+//!   Full the title track too; Guided (1094) opens a guide picker (G):
+//!   cut the boring part, add a title, music under speech, each step
+//!   checked on the timeline. M lowers the music under the speech
+//!   (-12 dB, an MLT volume filter in the export).
+//! - `FILM ENGINE [AUTO|CPU|GPU]` (1097): decoding, processing, display
+//!   and encoding by the graphics card (Intel oneVPL, AMD VA-API, NVIDIA
+//!   NVENC) or the processor; Ctrl+E also writes `<name>.render.sh`, a
+//!   `melt` line with the right AV1 encoder.
 //!
 //! The picture itself comes with the video engine (1097): until then the
 //! viewer shows the clip's card. End user: put clips in a row, cut, add a
@@ -309,13 +316,79 @@ fn fill_bin(shell: &Shell, bin: &mut [Clip; BIN]) -> usize {
     n
 }
 
+/// The video engine for this PC (step 1097): (where, decoding,
+/// encoding, the codec of the export, melt's encoder), from the graphics
+/// card and `FILM ENGINE AUTO|CPU|GPU` (ENVARC:filmengine).
+pub fn engine() -> (&'static str, &'static str, &'static str, &'static str, &'static str) {
+    let pick = crate::var_text("filmengine").unwrap_or("AUTO").trim();
+    let (id, card, _) = crate::effects_card();
+    let cpu = ("CPU", "FFmpeg", "SVT-AV1", "AV1", "libsvtav1");
+    if pick.eq_ignore_ascii_case("cpu") {
+        return cpu;
+    }
+    match id >> 16 {
+        0x8086 => (card, "oneVPL / VA-API", "oneVPL (QSV)", "AV1", "av1_qsv"),
+        0x1002 => ("AMD Radeon", "VA-API", "AMF / VA-API", "AV1", "av1_vaapi"),
+        0x10DE => ("NVIDIA", "NVDEC", "NVENC", "AV1", "av1_nvenc"),
+        _ => cpu,
+    }
+}
+
+/// `FILM ENGINE [AUTO|CPU|GPU]` (step 1097): the engine layer by layer.
+fn film_engine(arg: &str) {
+    let a = arg.trim();
+    if ["auto", "cpu", "gpu"].iter().any(|w| a.eq_ignore_ascii_case(w)) {
+        let mut line = Txt::new();
+        line.push("save filmengine ");
+        line.push(if a.eq_ignore_ascii_case("cpu") { "CPU" } else { "AUTO" });
+        crate::setenv(line.as_str());
+    } else if !a.is_empty() {
+        println!("FILM ENGINE [AUTO | CPU | GPU]");
+        return;
+    }
+    let (place, dec, enc, codec, _) = engine();
+    let rows: [(&str, &str, &str); 4] = [
+        ("Dekodiranje", "Decoding", dec),
+        ("Obrada (10 bita)", "Processing (10-bit)", if place == "CPU" { "CPU" } else { "GPU" }),
+        ("Prikaz", "Display", "OpenGL (Vulkan posle 1256) / OpenGL (Vulkan after 1256)"),
+        ("Kodiranje", "Encoding", enc),
+    ];
+    println!("{} {}", tr("NeoFilm video motor:", "NeoFilm video engine:"), place);
+    for (sr, en, v) in rows.iter() {
+        let v = if v.contains(" / ") {
+            let (a, b) = v.split_once(" / ").unwrap_or((v, v));
+            if crate::dos_lang() >= 2 {
+                a
+            } else {
+                b
+            }
+        } else {
+            v
+        };
+        println!("  {:<22} {}", tr(sr, en).as_str(), v);
+    }
+    println!("{} {} {}, {}", tr("Izvoz:", "Export:"), tr("na", "on").as_str(), place, codec);
+    println!(
+        "{}",
+        tr(
+            "Sliku i izvoz radi Linux kutija (Shotcut, melt); FILM ENGINE CPU bira procesor, AUTO karticu kad je ima.",
+            "The Linux box makes the picture and the export (Shotcut, melt); FILM ENGINE CPU picks the processor, AUTO the card when there is one."
+        )
+    );
+}
+
 /// `FILM LOOK SIMPLE` and `FILM LEVEL` from ENVARC.
 fn simple_look() -> bool {
     !crate::var_text("filmlook").is_some_and(|t| t.trim().eq_ignore_ascii_case("plain"))
 }
 
 fn quick_level() -> bool {
-    !crate::var_text("filmlevel").is_some_and(|t| t.trim().eq_ignore_ascii_case("full"))
+    crate::var_text("filmlevel").is_none_or(|t| t.trim().eq_ignore_ascii_case("quick"))
+}
+
+/// `FILM LEVEL GUIDED` (step 1094): the full tracks and a guide strip.
+fn guided_level() -> bool {
+    crate::var_text("filmlevel").is_some_and(|t| t.trim().eq_ignore_ascii_case("guided"))
 }
 
 struct Look {
@@ -368,6 +441,14 @@ struct View<'a> {
     name: &'a str,
     note: &'a str,
     help: bool,
+    /// The guide's line (step 1094), when a guide runs.
+    guide: &'a str,
+    /// The guide picker is open.
+    picking: bool,
+    /// The music is lowered under the video (ducking).
+    duck: bool,
+    /// The engine's place for the title strip (step 1097).
+    engine: &'a str,
 }
 
 const BIN_W: i32 = 196;
@@ -387,9 +468,19 @@ fn draw(c: &Canvas, v: &View, look: &Look) {
     c.rect(0, 0, W, H, look.back);
     // The title strip.
     let mut top = Txt::new();
-    let level = if v.quick { tr("Brzo", "Quick") } else { tr("Puno", "Full") };
+    let level = if v.quick {
+        tr("Brzo", "Quick")
+    } else if guided_level() {
+        tr("Vođeno", "Guided")
+    } else {
+        tr("Puno", "Full")
+    };
     let _ = core::fmt::Write::write_fmt(&mut top, format_args!("NeoFilm · {} · {}", v.name, level.as_str()));
     c.text(8, 3, top.as_str(), 1, look.accent);
+    let mut eng = Txt::new();
+    eng.push(tr("motor: ", "engine: ").as_str());
+    eng.push(v.engine);
+    c.text(W - 8 - eng.as_str().chars().count() as i32 * 8, 3, eng.as_str(), 1, look.muted);
     // The bin.
     c.rect(4, VIEW_Y, BIN_W, VIEW_H, look.panel);
     c.text(10, VIEW_Y + 4, tr("Klipovi", "Clips").as_str(), 1, if v.in_bin { look.accent } else { look.muted });
@@ -461,7 +552,12 @@ fn draw(c: &Canvas, v: &View, look: &Look) {
             "S cut · Del take out · Space play · Ctrl+E export · F1",
         )
     };
-    c.text(8, VIEW_Y + VIEW_H + 6, keys.as_str(), 1, look.muted);
+    if v.guide.is_empty() {
+        c.text(8, VIEW_Y + VIEW_H + 6, keys.as_str(), 1, look.muted);
+    } else {
+        c.rect(0, VIEW_Y + VIEW_H + 2, W, 20, look.accent);
+        c.text(8, VIEW_Y + VIEW_H + 5, v.guide, 1, look.back);
+    }
     // The timeline: a ruler in seconds, the tracks, the playhead.
     let length = v.cut.length().max(20_000) + 2000;
     let px = |ms: u32| 40 + (ms as u64 * (W as u64 - 48) / length as u64) as i32;
@@ -489,6 +585,7 @@ fn draw(c: &Canvas, v: &View, look: &Look) {
         let label = match t {
             Track::Video => "V",
             Track::Title => "T",
+            Track::Music if v.duck => "A-",
             Track::Music => "A",
         };
         let chosen = !v.in_bin && *t == v.track;
@@ -523,6 +620,101 @@ fn draw(c: &Canvas, v: &View, look: &Look) {
     if v.help {
         draw_help(c, look);
     }
+    if v.picking {
+        draw_guides(c, look);
+    }
+}
+
+// ------------------------------------------------------------ guides (1094)
+
+/// The three guides of 1.0: a name and the steps, each step checked on
+/// the timeline.
+const GUIDES: [(Pair, &[Pair]); 3] = [
+    (
+        ("Iseci dosadni deo", "Cut the boring part"),
+        &[
+            (
+                "1/4 Stavi video na traku: Enter na video u klipovima.",
+                "1/4 Put a video on the track: Enter on a video in the clips.",
+            ),
+            (
+                "2/4 Tab, strelicama na početak dosadnog dela, pa S.",
+                "2/4 Tab, arrows to where the boring part starts, then S.",
+            ),
+            ("3/4 Strelicama na kraj dosadnog dela, pa S.", "3/4 Arrows to where the boring part ends, then S."),
+            ("4/4 Levom strelicom nazad u dosadni deo, pa Del.", "4/4 Left arrow back into the boring part, then Del."),
+        ],
+    ),
+    (
+        ("Dodaj naslov", "Add a title"),
+        &[
+            (
+                "1/3 Tab na traku, strelicama gde naslov počinje, pa Tab.",
+                "1/3 Tab to the timeline, arrows to where the title starts, then Tab.",
+            ),
+            ("2/3 Izaberi naslov u klipovima i pritisni Enter.", "2/3 Choose a title in the clips and press Enter."),
+            ("3/3 Tab, Razmak: pogledaj naslov na slici.", "3/3 Tab, Space: watch the title on the picture."),
+        ],
+    ),
+    (
+        ("Muzika ispod govora", "Music under speech"),
+        &[
+            ("1/3 Stavi video na traku V: Enter na video.", "1/3 Put a video on track V: Enter on a video."),
+            (
+                "2/3 Stavi muziku (WAV) na traku A: Enter na muziku.",
+                "2/3 Put music (WAV) on track A: Enter on the music.",
+            ),
+            ("3/3 Pritisni M: muzika se stišava ispod govora.", "3/3 Press M: the music goes quiet under the speech."),
+        ],
+    ),
+];
+
+/// What the guide watches: pieces on V, T and A, the music lowered,
+/// played. A step is done when its check holds against the counts kept
+/// when the step began.
+#[derive(Clone, Copy, Default)]
+struct Watch {
+    v: usize,
+    t: usize,
+    a: usize,
+    duck: bool,
+    played: bool,
+    head: u32,
+}
+
+impl Watch {
+    fn of(cut: &Cut, duck: bool, played: bool, head: u32) -> Watch {
+        let count = |t| cut.p[..cut.n].iter().filter(|p| p.track == t).count();
+        Watch { v: count(Track::Video), t: count(Track::Title), a: count(Track::Music), duck, played, head }
+    }
+}
+
+fn step_done(guide: usize, step: usize, at: &Watch, now: &Watch) -> bool {
+    match (guide, step) {
+        (0, 0) | (2, 0) => now.v > 0,
+        (0, 1) | (0, 2) => now.v > at.v,
+        (0, 3) => now.v < at.v,
+        (1, 0) => now.head != at.head,
+        (1, 1) => now.t > at.t,
+        (1, 2) => now.played,
+        (2, 1) => now.a > 0,
+        (2, 2) => now.duck,
+        _ => false,
+    }
+}
+
+fn draw_guides(c: &Canvas, look: &Look) {
+    let (x, y, w, h) = (120, 70, W - 240, 24 + 5 * LH);
+    c.rect(x + 4, y + 4, w, h, 0x000000);
+    c.rect(x, y, w, h, look.panel);
+    c.frame(x, y, w, h, look.accent);
+    c.text(x + 12, y + 10, tr("Vodič: izaberi 1, 2 ili 3", "Guide: choose 1, 2 or 3").as_str(), 1, look.accent);
+    for (k, (name, _)) in GUIDES.iter().enumerate() {
+        let mut t = Txt::new();
+        let _ = core::fmt::Write::write_fmt(&mut t, format_args!("{}  {}", k + 1, tr(name.0, name.1).as_str()));
+        c.text(x + 20, y + 14 + (k as i32 + 1) * LH, t.as_str(), 1, look.ink);
+    }
+    c.text(x + 12, y + 14 + 4 * LH, tr("Drugi taster zatvara.", "Any other key closes.").as_str(), 1, look.muted);
 }
 
 /// The first line of a title file's text, without the ASS marks.
@@ -570,7 +762,7 @@ fn title_text(shell: &Shell, file: &str, out: &mut [u8; 48]) -> usize {
 static mut TEXT: [u8; 4096] = [0; 4096];
 
 fn draw_help(c: &Canvas, look: &Look) {
-    let lines: [(&str, &str); 14] = [
+    let lines: [(&str, &str); 16] = [
         ("NeoFilm: pomoć (F1)", "NeoFilm: help (F1)"),
         (
             "Levo klipovi, u sredini prikaz, dole vremenska traka.",
@@ -591,13 +783,18 @@ fn draw_help(c: &Canvas, look: &Look) {
         ("Razmak pušta i zaustavlja glavu.", "Space plays and stops the playhead."),
         ("Ctrl+U poništi, Ctrl+R vrati.", "Ctrl+U undoes, Ctrl+R redoes."),
         (
+            "G vodič korak po korak; M stišava muziku ispod govora.",
+            "G a guide step by step; M lowers the music under speech.",
+        ),
+        (
             "Ctrl+S čuva; Ctrl+E izvoz za Shotcut (.mlt); Esc čuva i zatvara.",
             "Ctrl+S keeps; Ctrl+E export for Shotcut (.mlt); Esc keeps and closes.",
         ),
         (
-            "Ispod: FILM LOOK SIMPLE ON|OFF, FILM LEVEL QUICK|FULL.",
-            "Underneath: FILM LOOK SIMPLE ON|OFF, FILM LEVEL QUICK|FULL.",
+            "Ispod: FILM LOOK SIMPLE ON|OFF, FILM LEVEL QUICK|FULL|GUIDED.",
+            "Underneath: FILM LOOK SIMPLE ON|OFF, FILM LEVEL QUICK|FULL|GUIDED.",
         ),
+        ("FILM ENGINE: ko dekodira i kodira (kartica ili CPU).", "FILM ENGINE: who decodes and encodes (card or CPU)."),
         ("Priručnik: PRIRUCNIK FILM; lekcija: UCI FILM.", "The manual: MANUAL FILM; a lesson: LEARN FILM."),
         ("Bilo koji taster zatvara ovo.", "Any key closes this."),
     ];
@@ -646,9 +843,13 @@ fn project_file(name: &str, ext: &str, out: &mut Txt) {
 }
 
 /// The project as text: `# NeoFilm 1`, then one line a piece.
-fn save(shell: &Shell, name: &str, bin: &[Clip], cut: &Cut) -> bool {
+fn save(shell: &Shell, name: &str, bin: &[Clip], cut: &Cut, duck: bool) -> bool {
     let mut o = Out { n: 0 };
     o.put("# NeoFilm 1\n");
+    if duck {
+        // Step 1094: the music is lowered under the speech.
+        o.put("duck on\n");
+    }
     for p in cut.p[..cut.n].iter() {
         o.put(match p.track {
             Track::Video => "V ",
@@ -674,7 +875,7 @@ fn save(shell: &Shell, name: &str, bin: &[Clip], cut: &Cut) -> bool {
 }
 
 /// Reads a project back; clips that are not in the bin are left out.
-fn load(shell: &Shell, name: &str, bin: &[Clip], cut: &mut Cut) -> usize {
+fn load(shell: &Shell, name: &str, bin: &[Clip], cut: &mut Cut) -> (usize, bool) {
     let mut f = Txt::new();
     project_file(name, ".neofilm", &mut f);
     // Safe: one command at a time; the buffer is NeoFilm's while it runs.
@@ -682,7 +883,12 @@ fn load(shell: &Shell, name: &str, bin: &[Clip], cut: &mut Cut) -> usize {
     let n = shell.read_all(f.as_str(), &mut buf[..]).unwrap_or(0);
     let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
     let mut missing = 0;
+    let mut duck = false;
     for line in text.lines() {
+        if line.trim() == "duck on" {
+            duck = true;
+            continue;
+        }
         let mut w = line.split_whitespace();
         let (Some(t), Some(path), Some(a), Some(b)) = (w.next(), w.next(), w.next(), w.next()) else { continue };
         let Some(track) = t.bytes().next().and_then(Track::of) else { continue };
@@ -698,7 +904,7 @@ fn load(shell: &Shell, name: &str, bin: &[Clip], cut: &mut Cut) -> usize {
         };
         cut.push(piece);
     }
-    missing
+    (missing, duck)
 }
 
 /// A path for MLT: the project is in DH0:Videos/, so a clip there is its
@@ -735,7 +941,7 @@ fn ass_time(o: &mut Out, ms: u32) {
 }
 
 /// Ctrl+E: `<name>.ass` (the titles at their places) and `<name>.mlt`.
-fn export(shell: &Shell, name: &str, bin: &[Clip], cut: &Cut) -> bool {
+fn export(shell: &Shell, name: &str, bin: &[Clip], cut: &Cut, duck: bool) -> bool {
     let titles: usize = cut.p[..cut.n].iter().filter(|p| p.track == Track::Title).count();
     if titles > 0 {
         let mut o = Out { n: 0 };
@@ -805,6 +1011,10 @@ fn export(shell: &Shell, name: &str, bin: &[Clip], cut: &Cut) -> bool {
             mlt_time(&mut o, p.out.saturating_sub(40));
             o.put("\"/>\n");
         }
+        if t == Track::Music && duck {
+            // Step 1094: -12 dB, so the speech stays on top.
+            o.put("  <filter><property name=\"mlt_service\">volume</property><property name=\"gain\">0.25</property></filter>\n");
+        }
         o.put(" </playlist>\n");
     }
     o.put(" <tractor id=\"tractor0\">\n  <track producer=\"video\"/>\n  <track producer=\"music\" hide=\"video\"/>\n");
@@ -817,6 +1027,25 @@ fn export(shell: &Shell, name: &str, bin: &[Clip], cut: &Cut) -> bool {
     o.put(" </tractor>\n</mlt>\n");
     let mut f = Txt::new();
     project_file(name, ".mlt", &mut f);
+    if !shell.put_quiet(f.as_str(), o.bytes()) {
+        return false;
+    }
+    // Step 1097: the render line for the Linux box, on this PC's engine.
+    let (place, _, _, _, vcodec) = engine();
+    let mut o = Out { n: 0 };
+    o.put("#!/bin/sh\n# NeoFilm: renders ");
+    o.put(name);
+    o.put(".mlt on ");
+    o.put(place);
+    o.put(" (FILM ENGINE CPU for the processor).\ncd \"$(dirname \"$0\")\"\nmelt ");
+    o.put(name);
+    o.put(".mlt -consumer avformat:");
+    o.put(name);
+    o.put(".mp4 vcodec=");
+    o.put(vcodec);
+    o.put(" acodec=libopus\n");
+    let mut f = Txt::new();
+    project_file(name, ".render.sh", &mut f);
     shell.put_quiet(f.as_str(), o.bytes())
 }
 
@@ -831,8 +1060,8 @@ pub fn film(shell: &mut Shell, arg: &str) {
         println!(
             "{}",
             tr(
-                "FILM [<ime>]: NeoFilm u prozoru (projekat DH0:Videos/<ime>.neofilm). FILM LOOK SIMPLE ON|OFF, FILM LEVEL QUICK|FULL. F1 u prozoru.",
-                "FILM [<name>]: NeoFilm in a window (project DH0:Videos/<name>.neofilm). FILM LOOK SIMPLE ON|OFF, FILM LEVEL QUICK|FULL. F1 in the window."
+                "FILM [<ime>]: NeoFilm u prozoru (projekat DH0:Videos/<ime>.neofilm). FILM LOOK SIMPLE ON|OFF, FILM LEVEL QUICK|FULL|GUIDED, FILM ENGINE [AUTO|CPU]. F1 u prozoru.",
+                "FILM [<name>]: NeoFilm in a window (project DH0:Videos/<name>.neofilm). FILM LOOK SIMPLE ON|OFF, FILM LEVEL QUICK|FULL|GUIDED, FILM ENGINE [AUTO|CPU]. F1 in the window."
             )
         );
         return;
@@ -864,6 +1093,10 @@ pub fn film(shell: &mut Shell, arg: &str) {
         );
         return;
     }
+    if first.eq_ignore_ascii_case("engine") || first.eq_ignore_ascii_case("motor") {
+        film_engine(w.next().unwrap_or(""));
+        return;
+    }
     if first.eq_ignore_ascii_case("level") || first.eq_ignore_ascii_case("nivo") {
         match w.next() {
             Some(x) if x.eq_ignore_ascii_case("quick") || x.eq_ignore_ascii_case("brzo") => {
@@ -872,12 +1105,17 @@ pub fn film(shell: &mut Shell, arg: &str) {
             Some(x) if x.eq_ignore_ascii_case("full") || x.eq_ignore_ascii_case("puno") => {
                 crate::setenv("save filmlevel full")
             }
+            Some(x) if x.eq_ignore_ascii_case("guided") || x.eq_ignore_ascii_case("vodjeno") => {
+                crate::setenv("save filmlevel guided")
+            }
             _ => {}
         }
         println!(
             "{} {}",
             tr("NeoFilm nivo:", "NeoFilm level:"),
-            if quick_level() {
+            if guided_level() {
+                tr("Vođeno (vodič korak po korak, G bira)", "Guided (a guide step by step, G chooses)")
+            } else if quick_level() {
                 tr("Brzo (video i muzika)", "Quick (video and music)")
             } else {
                 tr("Puno (video, naslovi, muzika)", "Full (video, titles, music)")
@@ -896,7 +1134,7 @@ pub fn film(shell: &mut Shell, arg: &str) {
     let n_bin = fill_bin(shell, bin);
     let bin = &bin[..n_bin];
     let mut cut = Cut::new();
-    let missing = load(shell, name, bin, &mut cut);
+    let (missing, mut duck) = load(shell, name, bin, &mut cut);
     crate::drawer::close_window();
     let Ok(win) = Window::open("NeoFilm", W, H) else {
         println!("{}", tr("FILM treba radni sto.", "FILM needs the desk."));
@@ -920,7 +1158,20 @@ pub fn film(shell: &mut Shell, arg: &str) {
     }
     let look = if simple_look() { &DARK } else { &PLAIN };
     let quick = quick_level();
+    let guided = guided_level();
+    let (place, _, _, codec, _) = engine();
+    let mut place_line = Txt::new();
+    place_line.push(place);
+    place_line.push(", ");
+    place_line.push(codec);
     let mut chosen = 0usize;
+    // Step 1094: the guide that runs, its step, the counts when the step
+    // began; the picker opens by itself on the Guided level.
+    let mut guide: Option<(usize, usize)> = None;
+    let mut at = Watch::default();
+    let mut picking = guided;
+    let mut played = false;
+
     let mut in_bin = cut.n == 0;
     let mut head = 0u32;
     let mut track = Track::Video;
@@ -932,12 +1183,29 @@ pub fn film(shell: &mut Shell, arg: &str) {
     let mut changed = false;
     let mut esc = 0u8;
     let mut swallow = false;
-    let show = |cut: &Cut, chosen, in_bin, head, track, note: &str, help| {
-        let v = View { bin, chosen, in_bin, cut, head, track, quick, name, note, help };
+    let show = |cut: &Cut, chosen, in_bin, head, track, note: &str, help, g: Option<(usize, usize)>, picking, duck| {
+        let line = g.and_then(|(k, st)| GUIDES[k].1.get(st)).map(|p| tr(p.0, p.1));
+        let line_s = line.as_ref().map_or("", |t| t.as_str());
+        let v = View {
+            bin,
+            chosen,
+            in_bin,
+            cut,
+            head,
+            track,
+            quick,
+            name,
+            note,
+            help,
+            guide: line_s,
+            picking,
+            duck,
+            engine: place_line.as_str(),
+        };
         draw(&win.canvas, &v, look);
         let _ = win.drawn();
     };
-    show(&cut, chosen, in_bin, head, track, note.as_str(), help);
+    show(&cut, chosen, in_bin, head, track, note.as_str(), help, guide, picking, duck);
     'run: loop {
         let mut redraw = false;
         while let Ok(Some(e)) = win.poll() {
@@ -954,6 +1222,24 @@ pub fn film(shell: &mut Shell, arg: &str) {
                     continue;
                 }
                 // An Esc that only closes the help, unless F1 follows.
+                swallow = true;
+            }
+            if picking {
+                picking = false;
+                if (b'1'..=b'3').contains(&b) {
+                    guide = Some(((b - b'1') as usize, 0));
+                    played = false;
+                    at = Watch::of(&cut, duck, played, head);
+                    note = Txt::new();
+                    note.push(tr("Vodič:", "Guide:").as_str());
+                    note.push(" ");
+                    let n = GUIDES[(b - b'1') as usize].0;
+                    note.push(tr(n.0, n.1).as_str());
+                    continue;
+                }
+                if b != 0x1B {
+                    continue;
+                }
                 swallow = true;
             }
             let shift = neo_gfx::modifiers() & neo_keys::SHIFT != 0;
@@ -983,7 +1269,8 @@ pub fn film(shell: &mut Shell, arg: &str) {
                         (true, b'B') => chosen = (chosen + 1).min(bin.len().saturating_sub(1)),
                         (false, b'A') => track = ts[ti.saturating_sub(1)],
                         (false, b'B') => track = ts[(ti + 1).min(ts.len() - 1)],
-                        (false, b'C') => head = (head + step).min(cut.length()),
+                        // A title may go past the last video, up to the ruler (20 s).
+                        (false, b'C') => head = (head + step).min(cut.length().max(20_000)),
                         (false, b'D') => head = head.saturating_sub(step),
                         (false, b'H') => head = 0,
                         (false, b'F') => head = cut.length(),
@@ -1032,7 +1319,25 @@ pub fn film(shell: &mut Shell, arg: &str) {
                     }
                     head = head.min(cut.length());
                 }
+                (_, b'g' | b'G') => picking = true,
+                (_, b'm' | b'M') => {
+                    duck = !duck;
+                    changed = true;
+                    note = Txt::new();
+                    note.push(
+                        if duck {
+                            tr(
+                                "Muzika je tiša ispod govora (-12 dB).",
+                                "The music is quieter under the speech (-12 dB).",
+                            )
+                        } else {
+                            tr("Muzika je opet puna.", "The music is full again.")
+                        }
+                        .as_str(),
+                    );
+                }
                 (_, b' ') if !in_bin => {
+                    played = true;
                     playing = !playing;
                     if head >= cut.length() {
                         head = 0;
@@ -1052,7 +1357,7 @@ pub fn film(shell: &mut Shell, arg: &str) {
                 }
                 (_, 0x13) => {
                     note = Txt::new();
-                    if save(shell, name, bin, &cut) {
+                    if save(shell, name, bin, &cut, duck) {
                         changed = false;
                         note.push(tr("Sačuvano: DH0:Videos/", "Kept: DH0:Videos/").as_str());
                         note.push(name);
@@ -1063,7 +1368,7 @@ pub fn film(shell: &mut Shell, arg: &str) {
                 }
                 (_, 0x05) => {
                     note = Txt::new();
-                    if save(shell, name, bin, &cut) && export(shell, name, bin, &cut) {
+                    if save(shell, name, bin, &cut, duck) && export(shell, name, bin, &cut, duck) {
                         changed = false;
                         note.push(tr("Izvezeno: DH0:Videos/", "Exported: DH0:Videos/").as_str());
                         note.push(name);
@@ -1076,6 +1381,23 @@ pub fn film(shell: &mut Shell, arg: &str) {
             }
             esc = 0;
             swallow = false;
+            if let Some((k, st)) = guide {
+                let now = Watch::of(&cut, duck, played, head);
+                if step_done(k, st, &at, &now) {
+                    at = now;
+                    played = false;
+                    if st + 1 < GUIDES[k].1.len() {
+                        guide = Some((k, st + 1));
+                    } else {
+                        guide = None;
+                        note = Txt::new();
+                        note.push(
+                            tr("Vodič je gotov. Bravo! G za sledeći.", "The guide is done. Well done! G for the next.")
+                                .as_str(),
+                        );
+                    }
+                }
+            }
         }
         if esc == 1 && swallow {
             esc = 0;
@@ -1093,12 +1415,12 @@ pub fn film(shell: &mut Shell, arg: &str) {
             redraw = true;
         }
         if redraw {
-            show(&cut, chosen, in_bin, head, track, note.as_str(), help);
+            show(&cut, chosen, in_bin, head, track, note.as_str(), help, guide, picking, duck);
         }
         neo_rt::sleep(if playing { 10 } else { 1 });
     }
     let _ = win.close();
-    if changed && save(shell, name, bin, &cut) {
+    if changed && save(shell, name, bin, &cut, duck) {
         println!("{} DH0:Videos/{}.neofilm", tr("Sačuvano:", "Kept:"), name);
     }
     println!("{} {} {}", tr("NeoFilm je zatvoren;", "NeoFilm is closed;"), cut.n, tr("delova.", "pieces.").as_str());
@@ -1108,7 +1430,7 @@ pub fn film(shell: &mut Shell, arg: &str) {
 
 type Pair = (&'static str, &'static str);
 
-const MANUAL: [Pair; 10] = [
+const MANUAL: [Pair; 13] = [
     ("NeoFilm je mala montažna soba: klipovi u nizu, rez, naslov, muzika, izvoz.", "NeoFilm is a small cutting room: clips in a row, a cut, a title, music, an export."),
     ("Otvaranje: Neo meni › Programi › NeoFilm, ili FILM [<ime>].", "Opening: Neo menu › Programs › NeoFilm, or FILM [<name>]."),
     ("Klipovi dolaze iz DH0:Videos/ (video), DH0:Music/ (WAV) i DH0:Videos/titles/ (naslovi iz VIDEO TITLE).", "Clips come from DH0:Videos/ (video), DH0:Music/ (WAV) and DH0:Videos/titles/ (titles from VIDEO TITLE)."),
@@ -1117,8 +1439,11 @@ const MANUAL: [Pair; 10] = [
     ("S seče klip pod glavom u dva dela; Del izbacuje deo i zatvara prazninu.", "S cuts the clip under the playhead in two; Del takes the piece out and closes the gap."),
     ("Ctrl+U poništava, Ctrl+R vraća; Ctrl+S čuva projekat u DH0:Videos/<ime>.neofilm.", "Ctrl+U undoes, Ctrl+R redoes; Ctrl+S keeps the project in DH0:Videos/<name>.neofilm."),
     ("Ctrl+E piše <ime>.mlt za Shotcut i melt, a naslove spaja u <ime>.ass.", "Ctrl+E writes <name>.mlt for Shotcut and melt, and joins the titles in <name>.ass."),
-    ("Prikaz pokazuje karticu klipa i naslov; slika dolazi sa video motorom (1097).", "The viewer shows the clip's card and the title; the picture comes with the video engine (1097)."),
-    ("Ispod: FILM LOOK SIMPLE ON|OFF (taman ili boje stola), FILM LEVEL QUICK|FULL (bez ili sa trakom naslova).", "Underneath: FILM LOOK SIMPLE ON|OFF (dark or the desk's colours), FILM LEVEL QUICK|FULL (without or with the title track)."),
+    ("Prikaz pokazuje karticu klipa i naslov; sliku pravi Linux kutija (Shotcut, melt).", "The viewer shows the clip's card and the title; the Linux box makes the picture (Shotcut, melt)."),
+    ("Vodič (G, ili FILM LEVEL GUIDED): Iseci dosadni deo, Dodaj naslov, Muzika ispod govora; traka gore kaže sledeći korak i sama proverava.", "The guide (G, or FILM LEVEL GUIDED): Cut the boring part, Add a title, Music under speech; the strip on top says the next step and checks it by itself."),
+    ("M stišava muziku ispod govora (-12 dB); traka A tada piše A-, a izvoz dobija filter jačine.", "M lowers the music under the speech (-12 dB); track A then reads A-, and the export gets a volume filter."),
+    ("FILM ENGINE pokazuje ko dekodira, obrađuje i kodira: Intel (oneVPL), AMD (VA-API), NVIDIA (NVENC) ili CPU; Ctrl+E piše i <ime>.render.sh za melt.", "FILM ENGINE shows who decodes, processes and encodes: Intel (oneVPL), AMD (VA-API), NVIDIA (NVENC) or the CPU; Ctrl+E also writes <name>.render.sh for melt."),
+    ("Ispod: FILM LOOK SIMPLE ON|OFF (taman ili boje stola), FILM LEVEL QUICK|FULL|GUIDED (bez trake naslova, sa njom, sa vodičem), FILM ENGINE CPU|AUTO.", "Underneath: FILM LOOK SIMPLE ON|OFF (dark or the desk's colours), FILM LEVEL QUICK|FULL|GUIDED (without the title track, with it, with a guide), FILM ENGINE CPU|AUTO."),
 ];
 
 pub fn manual() {
@@ -1137,11 +1462,12 @@ pub fn manual() {
 
 pub fn learn() {
     println!("{}", tr("Lekcija: prvi film za tri minuta.", "Lesson: a first film in three minutes."));
-    let steps: [Pair; 4] = [
-        ("1/4: Otkucaj VIDEO TITLE SLAVA Srećna slava, pa FILM prvi. Levo su klipovi.", "1/4: Type VIDEO TITLE SLAVA Happy slava, then FILM first. The clips are on the left."),
-        ("2/4: Izaberi video i pritisni Enter; isto za muziku (WAV). Tab vodi na traku.", "2/4: Choose a video and press Enter; the same for music (WAV). Tab goes to the timeline."),
-        ("3/4: Desnom strelicom idi na peti sekund i pritisni S: klip je isečen. Del izbacuje deo pod glavom.", "3/4: Go to the fifth second with the right arrow and press S: the clip is cut. Del takes out the piece under the playhead."),
-        ("4/4: Ctrl+E: u DH0:Videos/ je prvi.mlt; Shotcut ga otvara i pravi film.", "4/4: Ctrl+E: DH0:Videos/ has first.mlt; Shotcut opens it and makes the film."),
+    let steps: [Pair; 5] = [
+        ("1/5: Otkucaj VIDEO TITLE SLAVA Srećna slava, pa FILM prvi. Levo su klipovi.", "1/5: Type VIDEO TITLE SLAVA Happy slava, then FILM first. The clips are on the left."),
+        ("2/5: Izaberi video i pritisni Enter; isto za muziku (WAV). Tab vodi na traku.", "2/5: Choose a video and press Enter; the same for music (WAV). Tab goes to the timeline."),
+        ("3/5: Desnom strelicom idi na peti sekund i pritisni S: klip je isečen. Del izbacuje deo pod glavom.", "3/5: Go to the fifth second with the right arrow and press S: the clip is cut. Del takes out the piece under the playhead."),
+        ("4/5: Pritisni G i izaberi 3: vodič te vodi do muzike ispod govora (M).", "4/5: Press G and choose 3: the guide leads you to music under speech (M)."),
+        ("5/5: Ctrl+E: u DH0:Videos/ su prvi.mlt i prvi.render.sh; Shotcut ili melt prave film.", "5/5: Ctrl+E: DH0:Videos/ has first.mlt and first.render.sh; Shotcut or melt makes the film."),
     ];
     for s in steps.iter() {
         println!("  {}", tr(s.0, s.1).as_str());
@@ -1149,8 +1475,8 @@ pub fn learn() {
     println!(
         "{}",
         tr(
-            "Ispod haube: projekat je tekst (TYPE DH0:Videos/prvi.neofilm), izvoz je MLT XML; FILM LEVEL FULL pokazuje traku naslova.",
-            "Under the hood: the project is text (TYPE DH0:Videos/first.neofilm), the export is MLT XML; FILM LEVEL FULL shows the title track."
+            "Ispod haube: projekat je tekst (TYPE DH0:Videos/prvi.neofilm), izvoz je MLT XML; FILM ENGINE kaže ko kodira, a FILM ENGINE CPU bira procesor.",
+            "Under the hood: the project is text (TYPE DH0:Videos/first.neofilm), the export is MLT XML; FILM ENGINE says who encodes, and FILM ENGINE CPU picks the processor."
         )
     );
 }

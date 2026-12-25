@@ -283,8 +283,8 @@ pub const PAGES: [Page; 13] = [
             ("Ctrl+E piše .mlt za Shotcut; Esc čuva i zatvara.", "Ctrl+E writes an .mlt for Shotcut; Esc keeps and closes."),
         ],
         keys_help: (
-            "Tab, strelice, Enter, S, Del, Razmak; F1 pomoć; PRIRUCNIK FILM, UCI FILM.",
-            "Tab, arrows, Enter, S, Del, Space; F1 help; MANUAL FILM, LEARN FILM.",
+            "Tab, strelice, Enter, S, Del, Razmak; G vodič, M tiša muzika; F1 pomoć; FILM ENGINE; PRIRUCNIK FILM, UCI FILM.",
+            "Tab, arrows, Enter, S, Del, Space; G guide, M quieter music; F1 help; FILM ENGINE; MANUAL FILM, LEARN FILM.",
         ),
     },
 ];

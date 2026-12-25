@@ -17,7 +17,9 @@ U Neo DOS-u isto poglavlje je `PRIRUCNIK FILM`. Lekcija je `UCI FILM`, a kratka 
 | Seci | S seče klip pod glavom na dva dela; Del izbacuje deo i praznina se zatvara |
 | Poništi | Ctrl+U poništava, Ctrl+R vraća (nema tastera na Z ni Y) |
 | Pusti | Razmak pomera glavu u stvarnom vremenu; prikaz pokazuje klip i naslov |
-| Sačuvaj i izvezi | Ctrl+S čuva projekat. Ctrl+E piše i `<ime>.mlt` za Shotcut i `melt`, a naslove spaja u `<ime>.ass`. Esc čuva i zatvara |
+| Prati vodič | Pritisni G (ili `FILM LEVEL GUIDED`, pa se birač otvara sam) i izaberi 1 *Iseci dosadni deo*, 2 *Dodaj naslov* ili 3 *Muzika ispod govora*. Traka ispod prikaza kaže sledeći korak i sama ide dalje kad vremenska traka pokaže da je gotov |
+| Muzika ispod govora | M stišava muziku za 12 dB dok video govori; traka A tada piše A-. Opet M vraća punu muziku |
+| Sačuvaj i izvezi | Ctrl+S čuva projekat. Ctrl+E piše i `<ime>.mlt` za Shotcut i `melt`, a naslove spaja u `<ime>.ass`, i `<ime>.render.sh`, red za `melt` koji pravi MP4 na motoru ovog PC-ja. Esc čuva i zatvara |
 
 ## Pregled
 
@@ -25,10 +27,12 @@ U Neo DOS-u isto poglavlje je `PRIRUCNIK FILM`. Lekcija je `UCI FILM`, a kratka 
 | --- | --- |
 | `FILM [<ime>]` | prozor sa projektom `DH0:Videos/<ime>.neofilm` |
 | `FILM LOOK SIMPLE ON\|OFF` | taman izgled *Montažna soba* (uključen, podrazumevano) ili boje stola (korak 1093) |
-| `FILM LEVEL QUICK\|FULL` | Brzo: jedna traka videa i jedna muzike; Puno: i traka naslova |
+| `FILM LEVEL QUICK\|FULL\|GUIDED` | Brzo: jedna traka videa i jedna muzike; Puno: i traka naslova; Vođeno: Puno sa biračem vodiča (korak 1094) |
+| `FILM ENGINE [AUTO\|CPU\|GPU]` | video motor sloj po sloj: dekodiranje, obrada, prikaz, kodiranje, na grafičkoj kartici (Intel oneVPL, AMD VA-API, NVIDIA NVENC) ili procesoru (FFmpeg, SVT-AV1); CPU drži sve na procesoru, AUTO i GPU koriste karticu (korak 1097) |
 | `PRIRUCNIK FILM`, `UCI FILM`, `HELP FILM` | ovo poglavlje, lekcija, kratka pomoć |
 | Tab, strelice, Home, End | klipovi ili traka; biranje; glava |
 | Enter, S, Del, Razmak | na traku, seci, izbaci, pusti |
+| G, M | birač vodiča, muzika ispod govora |
 | Ctrl+U, Ctrl+R, Ctrl+S, Ctrl+E, F1, Esc | poništi, vrati, sačuvaj, izvezi, pomoć, sačuvaj i zatvori |
 
 ## Ispod haube
@@ -38,6 +42,9 @@ U Neo DOS-u isto poglavlje je `PRIRUCNIK FILM`. Lekcija je `UCI FILM`, a kratka 
 | Projekat | Tekst, red po delu: `V <fajl> <od ms> <do ms>`, `A <fajl> <od ms> <do ms>`, `T <fajl> <na ms> <dužina ms>` |
 | Izvoz | MLT XML 7: producent po delu, liste *video* i *music*, miks te dve, i naslovi kroz filter `avfilter.subtitles` |
 | Dužine | Iz fajla: MP4 i MOV kutije, MKV i WebM elementi, AVI zaglavlje, WAV delovi `fmt ` i `data` |
-| Slika | Dolazi sa video motorom (korak 1097); do tada prikaz pokazuje karticu klipa, vreme i naslov |
+| Slika | Pravi je Linux kutija (Shotcut, `melt`); prikaz pokazuje karticu klipa, vreme i naslov |
+| Vodič | Svaki korak je provera na traci: više delova na V posle S, manje posle Del, deo na T, deo na A, stišana muzika, pritisnut Razmak |
+| Muzika ispod govora | Red `duck on` u projektu; u izvozu filter `volume` sa `gain` 0.25 na listi *music* |
+| Motor | Bira se po grafičkoj kartici na PCI magistrali; `<ime>.render.sh` pokreće `melt <ime>.mlt -consumer avformat:<ime>.mp4 vcodec=<av1_qsv\|av1_vaapi\|av1_nvenc\|libsvtav1> acodec=libopus` |
 
 Inspirisano: Premiere Elements, prikaz Quick (Adobe, 2004), Shotcut (Meltytech, 2011), MLT (2004), Scala MM (Amiga, 1990-ih).
