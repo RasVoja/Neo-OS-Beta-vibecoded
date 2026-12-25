@@ -2680,6 +2680,23 @@ PY
     extra=""
     [ "$status" -eq 33 ] || fail "USB sticks (NTFS): exit status $status, expected 33"
     cat "$log" >>"$sticks/first.log"
+    # Step 1407: a UAS disk (QEMU usb-uas, USB 3 streams): read, write, USB SPEED.
+    truncate -s 64M "$sticks/uas.img"
+    mkfs.vfat -n UASDISK "$sticks/uas.img" >/dev/null
+    echo "zdravo preko UAS-a" >"$sticks/u.txt"
+    mcopy -i "$sticks/uas.img" "$sticks/u.txt" ::U.TXT
+    extra="-device qemu-xhci,id=ux -device usb-uas,id=uas,bus=ux.0 -device scsi-hd,bus=uas.0,scsi-id=0,lun=0,drive=ua -drive if=none,id=ua,file=$sticks/uas.img,format=raw"
+    input='type usb0:u.txt\rwrite usb0:neo.txt upisano preko UAS-a\rusb\rusb speed\rendcli\r'
+    boot "neo.shell"
+    input=""
+    extra=""
+    [ "$status" -eq 33 ] || fail "UAS disk: exit status $status, expected 33"
+    expect "over UAS (USB 3 streams)"
+    expect "^zdravo preko UAS-a"
+    expect "^Wrote 19 bytes to usb0:neo.txt"
+    expect "^Disks set up over UAS since start: 1"
+    expect "^USB0: QEMU QEMU HARDDISK, [0-9]* MB/s .*UAS with USB 3 streams"
+    mtype -i "$sticks/uas.img" ::/neo.txt | grep -q "upisano preko UAS-a" || fail "UAS: the file Neo wrote is not there for Linux"
     cp "$sticks/first.log" "$log"
     expect "USB stick or disk (mass storage, Bulk-Only)"
     expect "stick \"QEMU QEMU HARDDISK\", 262144 blocks of 512 bytes"

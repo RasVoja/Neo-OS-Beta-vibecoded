@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 50 of 25 December 2026: fast USB disks over UAS (1407, first part)
+
+The test machine block: USB 3 to the end, first part. Every PC gains, not only the WRX80.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| UAS (USB Attached SCSI) | SSDs in USB cases and newer sticks are driven the fast way | the four pipes by their pipe usage descriptors; on USB 3 the status and data pipes run on stream 1 (a stream context array per pipe, MaxPStreams 1, LSA), the doorbell names the stream; on USB 2 the device's READ READY and WRITE READY come first; SENSE and RESPONSE IUs read |
+| Falls back | a disk whose UAS does not work still works | SET_INTERFACE back to 0 and Configure Endpoint again with the UAS pipes dropped; `neo.uas=off` turns UAS off for every disk |
+| `USB SPEED` / `USB BRZINA` | how fast each USB disk reads, and how it is driven | HW 51: up to 16 MiB from the start, 64 KiB a command; `USB` counts disks over UAS and fallbacks |
+| Recovery | a UAS disk that stalls is reset, not left hanging | every pipe stopped and reset, its ring moved on (stream 1 on USB 3), halts cleared on the device |
+
+- Where: `fortress/src/usbstore.rs` (`configure`, `start_uas`, `uas_command`, `wait_tds`, `uas_recover`, `speed_text`), `usb.rs` (UAS descriptors, `UasEps`), `xhci.rs` (MaxPSASize), `syscall.rs` (HW 51), `start_x86_64.rs` (`neo.uas=off`), `user/neodos/src/disks.rs`; the boot test (a QEMU usb-uas disk: read, write, checked by Linux, `USB SPEED`); REAL-PC-TEST 4dx.
+- Tested in QEMU (usb-uas on qemu-xhci, SuperSpeed with streams): read, write, `USB SPEED` 390 MB/s against 524 MB/s for Bulk-Only (QEMU's UAS model is slower; on real disks UAS is the faster one). Not tested: the USB 2 way (QEMU puts usb-uas on USB 3), real UAS bridges (ASMedia, JMicron, Realtek), the WRX80.
+- About 150 h (0.94 person-months), counted toward 1.0. Running total about 259.5 person-months, 4.85 % of 5 350.
+
 ## Round 49 of 25 December 2026: the desk at 125 and 150 % (1396, first part)
 
 The test machine block goes on: the WRX80's 1920 x 1080 screen with everything a quarter or a half larger.

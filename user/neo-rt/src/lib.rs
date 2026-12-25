@@ -1429,3 +1429,7 @@ pub const HW_SOUND_OUT: u64 = 48;
 /// (and `refused=<why>`); "speed" adds `speed_one=<MB/s> us=<..> ok=<..>`
 /// and `speed_many=...`, 32 MiB read one command at a time, then several.
 pub const HW_DISKS: u64 = 50;
+/// HW 51 (step 1407): USB SPEED. One line a stick:
+/// `stick=<n> how=<UAS|UAS3|BOT> mib=<..> ms=<..> mbs=<MB/s> name=<..>`
+/// (UAS3 is UAS with USB 3 streams), up to 16 MiB read from its start.
+pub const HW_USB_SPEED: u64 = 51;

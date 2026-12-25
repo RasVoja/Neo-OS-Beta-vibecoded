@@ -605,6 +605,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dx. Brzi USB diskovi preko UAS-a (25. decembar 2026, runda 50)
+
+**Zapiši BitLocker ključ pre testa.** Oko 5 minuta, sa USB 3 diskom ili brzim stikom (većina SSD-ova u USB kućištu i noviji stikovi govore UAS) u plavom USB 3 priključku.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `USB` | red tvog diska kaže *(mass storage, UAS)* ili *(mass storage, Bulk-Only)*; red *Disks set up over UAS since start: 1* kad je UAS korišćen (slika) |
+| 2 | `BOOTLOG`, potraži *stick* | *stick "…", … blocks …, over UAS (USB 3 streams)*; ili *UAS did not work (…); Bulk-Only instead* sa razlogom (slika u oba slučaja) |
+| 3 | `USB BRZINA` | *USB0: <ime>, NNN MB/s (16 MiB za NN ms), UAS sa USB 3 tokovima* (slika; broj kaže koliko su brzi tvoj priključak i disk) |
+| 4 | `DIR USB0:` i kopiraj fajl na njega, pa ga otvori na Windows-u | fajl je ceo |
+| 5 | Restartuj sa `neo.uas=off` dodatim u start liniju (GRUB: E), pa `USB BRZINA` | isti disk sada kaže *Bulk-Only (stari način)*; uporedi MB/s |
+
+Isto kao spisak: 1) USB; 2) BOOTLOG red stick; 3) USB BRZINA; 4) kopiranje i provera na Windows-u; 5) neo.uas=off i ponovo USB BRZINA.
+
 ## 4dw. Radni sto na 125 i 150 % (25. decembar 2026, runda 49)
 
 **Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
