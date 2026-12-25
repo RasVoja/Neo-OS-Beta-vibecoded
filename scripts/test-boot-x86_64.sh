@@ -264,6 +264,8 @@ expect "USB port [0-9]*: 0627:0001, .*, keyboard (boot protocol), reports on end
 expect "USB port [0-9]*: 0627:0001, .*, mouse (report protocol, 8-bit movement, wheel), reports on endpoint 0x81, 4 bytes"
 expect "USB port [0-9]*: 0627:0001, .*, tablet (report protocol, 16-bit positions, wheel), reports on endpoint 0x81, 8 bytes"
 expect "Self-test: HID report descriptors ok"
+expect "Self-test: USB sound outputs ok"
+expect "Self-test: HDMI sound ok"
 extra=""
 
 # 7. Neo DOS on the USB keyboard and mouse.
@@ -3457,6 +3459,37 @@ boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "round 25 (UI KEY, Neo BASIC GETATTR): exit status $status, expected 33"
 expect "^Focus: #1 slider value=1"
+input='ui new list
+ui text 0 Zemun|Čukarica|Banovo brdo|Ćirilica
+ui sort 0
+ui new colorpicker
+ui colour 1 kilim 1
+version intuition.library
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 26 (UI SORT, UI COLOUR, VERSION of a library): exit status $status, expected 33"
+expect "^#0 (4 rows): Banovo brdo|Čukarica|Ćirilica|Zemun"
+expect "^#1 colour #A3201C (H 2 S 82 V 63)"
+expect "^neo-ui.library 0.1.0 (also as: intuition.library)"
+input='about neodos
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 27 (ABOUT): exit status $status, expected 33"
+expect "^|Neo DOS · About"
+expect "^|Licence: GNU GPL v3 or later."
+input='sound out front
+sound out hdmi
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 28 (SOUND OUT): exit status $status, expected 33"
+expect "^Sound output: Headphones (the front jack)"
+expect "^No HDMI sound found on the graphics card (SOUND says why)"
 
 # Steps 1378 and 1379: Neo awards (TROPHY) and Arena 22: Day One. The
 # list before anything is earned, the switch, the game without a screen

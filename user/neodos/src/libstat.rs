@@ -75,6 +75,37 @@ fn parts(v: &str) -> [u32; 3] {
 /// as opened; after the Genode move the same call loads the shared
 /// `.library` file (decision of 11 December 2026: B after Genode, no
 /// loader on Fortress that would be thrown away).
+/// The library named `want` (its own name or its Amiga alias, with or
+/// without ".library").
+fn find<'a>(text: &'a str, want: &str) -> Option<Lib<'a>> {
+    let want = want.trim().trim_end_matches(".library").trim_end_matches(".device").trim_end_matches(".datatype");
+    libs(text).find(|l| {
+        l.name.eq_ignore_ascii_case(want)
+            || alias(l.name).split('.').next().is_some_and(|a| a.eq_ignore_ascii_case(want))
+    })
+}
+
+/// VERSION <library> (step 1328), as Amiga's `VERSION intuition.library`:
+/// its version, its Amiga name and the programs carrying it. False when
+/// `arg` names no library, so VERSION goes on with programs.
+pub fn version(arg: &str) -> bool {
+    let a = arg.trim();
+    // Only a library's full name, so VER DOS and VER <program> stay as
+    // they were.
+    let named = [".library", ".device", ".datatype"].iter().any(|e| {
+        a.len() > e.len() && a.is_char_boundary(a.len() - e.len()) && a[a.len() - e.len()..].eq_ignore_ascii_case(e)
+    }) || a.get(..4).is_some_and(|p| p.eq_ignore_ascii_case("neo-"));
+    if a.is_empty() || a.contains(' ') || !named {
+        return false;
+    }
+    let text = list();
+    let Some(l) = find(text, a) else { return false };
+    println!("{}.library {} ({}: {})", l.name, l.version, tr("i kao", "also as"), alias(l.name));
+    let n = l.programs.split(',').filter(|p| !p.is_empty()).count();
+    println!("  {} {}: {}", tr("Nosi je programa", "Programs carrying it"), n, l.programs);
+    true
+}
+
 pub fn openlibrary(arg: &str) {
     let mut w = arg.split_whitespace();
     let Some(want) = w.next() else {

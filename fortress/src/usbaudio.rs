@@ -27,9 +27,11 @@ use crate::xhci::{Controller, ProducerRing, Trb};
 use alloc::collections::VecDeque;
 use alloc::string::String;
 use alloc::vec::Vec;
+use core::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 
 const TRB_ISOCH: u32 = 5;
 const TRB_CONFIGURE_ENDPOINT: u32 = 12;
+const TRB_STOP_ENDPOINT: u32 = 15;
 const IOC: u32 = 1 << 5;
 const SIA: u32 = 1 << 31;
 /// Bytes kept for each TRB's samples (8 in a page).
@@ -59,6 +61,37 @@ pub struct Alt {
     pub has_48k: bool,
     pub has_44k: bool,
     pub pcm: bool,
+    /// The input terminal this setting feeds (AS General's bTerminalLink).
+    pub link: u8,
+}
+
+/// Where a setting's sound comes out (step 1389), as bits: the line out
+/// or speakers at the back, the headphones (the front jack), digital
+/// (S/PDIF, HDMI through the bridge).
+pub const OUT_LINE: u8 = 1;
+pub const OUT_FRONT: u8 = 2;
+pub const OUT_DIGITAL: u8 = 4;
+
+/// The owner's choice (step 1389): 0 automatic, then the `OUT_*` bit
+/// asked for; 8 is HDMI, which is the graphics card's (step 1274).
+static PREF: AtomicU8 = AtomicU8::new(0);
+pub const PREF_HDMI: u8 = 8;
+/// Set when the choice changed and the card should move to another
+/// setting; the USB thread does it (it owns endpoint 0).
+static SWITCH: AtomicBool = AtomicBool::new(false);
+
+/// The kind of an output terminal's wTerminalType.
+fn out_kind(t: u16) -> u8 {
+    match t {
+        // Headphones; a head-mounted display's audio.
+        0x0302 | 0x0303 => OUT_FRONT,
+        // Speaker, desktop, room, communication speakers, low frequency;
+        // analog connector, line connector.
+        0x0301 | 0x0304..=0x0307 | 0x0601 | 0x0603 => OUT_LINE,
+        // Digital audio interface, S/PDIF, IEEE 1394, legacy audio.
+        0x0602 | 0x0605..=0x0607 => OUT_DIGITAL,
+        _ => 0,
+    }
 }
 
 /// What `usb::setup` reads from the configuration for this driver.
@@ -68,6 +101,11 @@ pub struct Found {
     pub clocks: Vec<u8>,
     pub features: Vec<u8>,
     pub alts: Vec<Alt>,
+    /// Output terminals: id, wTerminalType, source (step 1389).
+    pub outs: Vec<(u8, u16, u8)>,
+    /// Units between: id and up to four sources (feature, selector, mixer,
+    /// processing), so an output terminal leads back to its input terminal.
+    pub units: Vec<(u8, [u8; 4])>,
     /// Parsing state: the interface being read.
     cur: Option<(u8, u8, u8, u8)>,
 }
@@ -95,14 +133,39 @@ impl Found {
                 // Audio control: clock sources (UAC 2) and feature units.
                 Some((_, _, 1, proto)) if d.len() >= 4 => match d[2] {
                     0x0A if proto == 0x20 => self.clocks.push(d[3]),
-                    0x06 => self.features.push(d[3]),
+                    0x06 => {
+                        self.features.push(d[3]);
+                        if d.len() >= 5 {
+                            self.units.push((d[3], [d[4], 0, 0, 0]));
+                        }
+                    }
+                    // Output terminal: id, type, (assoc,) source in byte 7.
+                    0x03 if d.len() >= 8 => self.outs.push((d[3], u16::from_le_bytes([d[4], d[5]]), d[7])),
+                    // Mixer (4) and selector (5): a count, then the sources.
+                    0x04 | 0x05 if d.len() >= 6 => {
+                        let n = (d[4] as usize).min(4).min(d.len() - 5);
+                        let mut src = [0u8; 4];
+                        src[..n].copy_from_slice(&d[5..5 + n]);
+                        self.units.push((d[3], src));
+                    }
+                    // Processing (UAC 1: 7, UAC 2: 8) and extension units.
+                    0x07 | 0x08 if d.len() >= 8 => {
+                        let n = (d[6] as usize).min(4).min(d.len().saturating_sub(7));
+                        let mut src = [0u8; 4];
+                        src[..n].copy_from_slice(&d[7..7 + n]);
+                        self.units.push((d[3], src));
+                    }
                     _ => {}
                 },
                 Some((_, alt, 2, proto)) if alt > 0 => {
                     let Some(a) = self.alts.last_mut() else { return };
                     match (d[2], proto == 0x20) {
-                        (1, false) if d.len() >= 7 => a.pcm = u16::from_le_bytes([d[5], d[6]]) == 1,
+                        (1, false) if d.len() >= 7 => {
+                            a.link = d[3];
+                            a.pcm = u16::from_le_bytes([d[5], d[6]]) == 1;
+                        }
                         (1, true) if d.len() >= 11 => {
+                            a.link = d[3];
                             a.pcm = d[5] == 1 && d[6] & 1 != 0;
                             a.channels = d[10];
                         }
@@ -159,11 +222,50 @@ impl Found {
         self.alts.iter().any(|a| a.ep != 0)
     }
 
+    /// Where a setting's sound comes out (`OUT_*` bits): every output
+    /// terminal that leads back, through the units, to the input terminal
+    /// the setting feeds. 0 when the descriptors do not say.
+    pub fn outputs(&self, a: &Alt) -> u8 {
+        let mut bits = 0;
+        for &(_, kind, src) in &self.outs {
+            // Back from the terminal, a few units deep at most.
+            let mut todo = [src, 0, 0, 0, 0, 0, 0, 0];
+            let mut n = 1;
+            let mut steps = 0;
+            while n > 0 && steps < 16 {
+                steps += 1;
+                n -= 1;
+                let id = todo[n];
+                if id == a.link && id != 0 {
+                    bits |= out_kind(kind);
+                    break;
+                }
+                if let Some((_, srcs)) = self.units.iter().find(|u| u.0 == id) {
+                    for &s in srcs.iter().filter(|&&s| s != 0) {
+                        if n < todo.len() {
+                            todo[n] = s;
+                            n += 1;
+                        }
+                    }
+                }
+            }
+        }
+        bits
+    }
+
     /// The setting to play on: PCM with an OUT endpoint, stereo first,
-    /// then 16, 24, 32 bits, at 48 kHz (44.1 kHz if that is all).
+    /// then 16, 24, 32 bits, at 48 kHz (44.1 kHz if that is all). With an
+    /// output chosen (step 1389), the settings that reach it come first.
     pub fn best(&self) -> Option<Alt> {
         let ok = |a: &&Alt| a.pcm && a.ep != 0 && matches!(a.subslot, 2..=4) && (a.has_48k || a.has_44k);
-        let score = |a: &Alt| (if a.channels == 2 { 0 } else { 10 }) + a.subslot as u32 + if a.has_48k { 0 } else { 5 };
+        let pref = PREF.load(Ordering::Relaxed) & (OUT_LINE | OUT_FRONT | OUT_DIGITAL);
+        let score = |a: &Alt| {
+            let miss = pref != 0 && self.outputs(a) & pref == 0;
+            (if miss { 100 } else { 0 })
+                + (if a.channels == 2 { 0 } else { 10 })
+                + a.subslot as u32
+                + if a.has_48k { 0 } else { 5 }
+        };
         self.alts.iter().filter(ok).min_by_key(|a| score(a)).copied()
     }
 }
@@ -197,6 +299,156 @@ struct Player {
 unsafe impl Send for Player {}
 
 static PLAYER: SpinLock<Option<Player>> = SpinLock::new(None);
+
+/// What it takes to move the card to another setting later (step 1389):
+/// its endpoint 0 ring and buffer (pages its device owns) and what the
+/// configuration said.
+struct Kept {
+    ctl: usize,
+    slot: u32,
+    slot_ctx: [u32; 3],
+    speed: u32,
+    found: Found,
+    ring0: ProducerRing,
+    path: String,
+    vendor: u32,
+    buf: u64,
+}
+
+// The ring and buffer belong to the device; access goes through the lock.
+unsafe impl Send for Kept {}
+
+static KEPT: SpinLock<Option<Kept>> = SpinLock::new(None);
+
+/// `usb::setup` hands over what `start` used, once the card plays.
+#[allow(clippy::too_many_arguments)]
+pub fn keep(
+    ctl: usize,
+    slot: u32,
+    slot_ctx: [u32; 3],
+    speed: u32,
+    found: Found,
+    ring0: ProducerRing,
+    path: &str,
+    vendor: u32,
+    buf: u64,
+) {
+    *KEPT.lock() = Some(Kept { ctl, slot, slot_ctx, speed, found, ring0, path: String::from(path), vendor, buf });
+}
+
+/// Whether the chosen output is one of the USB card's (line out, the
+/// front jack, its digital out): sound then goes to USB even when the
+/// graphics card's HDMI could play it (step 1389).
+pub fn wants_usb() -> bool {
+    matches!(PREF.load(Ordering::Relaxed), OUT_LINE | OUT_FRONT | OUT_DIGITAL)
+}
+
+/// The output chosen (step 1389): `auto`, `line`, `front`, `hdmi`; the
+/// card moves to the setting that reaches it, if it has one. Returns
+/// what happened, as text, for SOUND OUT.
+pub fn set_output(word: &str) -> String {
+    let w = word.trim();
+    let pref = match w {
+        "line" => OUT_LINE,
+        "front" => OUT_FRONT,
+        "digital" => OUT_DIGITAL,
+        "hdmi" => PREF_HDMI,
+        "auto" | "" => 0,
+        _ => return String::from("error words: auto, line, front, hdmi\n"),
+    };
+    if !w.is_empty() {
+        PREF.store(pref, Ordering::Relaxed);
+    }
+    let pref = PREF.load(Ordering::Relaxed);
+    let mut out = String::new();
+    // Step 1274: the HDMI codec of the graphics card, asked before the
+    // USB card's locks are taken.
+    let hdmi = crate::hda::hdmi_ready();
+    if hdmi {
+        out += "hdmi ready\n";
+    }
+    let kept = KEPT.lock();
+    let now = PLAYER.lock().as_ref().map(|p| (p.alt.iface, p.alt.alt));
+    match kept.as_ref() {
+        Some(k) => {
+            for a in k.found.alts.iter().filter(|a| a.ep != 0 && a.pcm) {
+                let o = k.found.outputs(a);
+                out += &alloc::format!(
+                    "setting {}.{} {}{}{}{}\n",
+                    a.iface,
+                    a.alt,
+                    if o & OUT_LINE != 0 { "line " } else { "" },
+                    if o & OUT_FRONT != 0 { "front " } else { "" },
+                    if o & OUT_DIGITAL != 0 { "digital " } else { "" },
+                    if now == Some((a.iface, a.alt)) { "playing" } else { "" }
+                );
+            }
+            let want = k.found.best().map(|a| (a.iface, a.alt));
+            if pref == PREF_HDMI {
+                if !hdmi {
+                    out += "hdmi not yet\n";
+                }
+            } else if want.is_some() && want != now {
+                SWITCH.store(true, Ordering::Relaxed);
+                out += "moving\n";
+            }
+        }
+        None => out += "no usb card\n",
+    }
+    out += &alloc::format!(
+        "chosen {}\n",
+        match pref {
+            OUT_LINE => "line",
+            OUT_FRONT => "front",
+            OUT_DIGITAL => "digital",
+            PREF_HDMI => "hdmi",
+            _ => "auto",
+        }
+    );
+    out
+}
+
+/// The USB thread's part of SOUND OUT: stops the playing endpoint, sets
+/// the old interface back to its quiet setting, drops the endpoint, and
+/// starts again on the setting that reaches the chosen output.
+pub fn switch_if_asked(c: &mut Controller) {
+    if !SWITCH.load(Ordering::Relaxed) {
+        return;
+    }
+    let mut kept = KEPT.lock();
+    let Some(k) = kept.as_mut().filter(|k| k.ctl == c.id) else { return };
+    SWITCH.store(false, Ordering::Relaxed);
+    let old = PLAYER.lock().take();
+    if let Some(p) = old {
+        // Stop Endpoint, so the controller lets go of the sample pages.
+        let _ = c.command(Trb { param: 0, status: 0, control: TRB_STOP_ENDPOINT << 10 | p.dci << 16 | p.slot << 24 });
+        let _ = crate::usb::control(c, &mut k.ring0, k.slot, (0x01, 11, 0, p.alt.iface as u16, 0), k.buf);
+        // Configure Endpoint with only the drop flag of the old endpoint.
+        if let Some(input) = zeroed_page() {
+            unsafe {
+                let w = |dword: u64, v: u32| ((input + 4 * dword) as *mut u32).write_volatile(v);
+                w(0, 1 << p.dci);
+                w(1, 1);
+                let cs = c.ctx_size;
+                let slot = (input + cs) as *mut u32;
+                slot.write_volatile(k.slot_ctx[0] | 31 << 27);
+                slot.add(1).write_volatile(k.slot_ctx[1]);
+                slot.add(2).write_volatile(k.slot_ctx[2]);
+            }
+            let _ = c.command(Trb { param: input, status: 0, control: TRB_CONFIGURE_ENDPOINT << 10 | k.slot << 24 });
+            frame::free(input);
+        }
+        free(p);
+    }
+    let path = k.path.clone();
+    match start(c, &mut k.ring0, k.slot, k.slot_ctx, k.speed, &k.found, &path, k.vendor, k.buf) {
+        Ok(said) => crate::kprintln!("  USB port {}: output moved: {}", path, said),
+        Err(e) => {
+            crate::kprintln!("  USB port {}: output not moved: {}", path, e);
+            trouble(&path, e);
+        }
+    }
+}
 /// What the last attempt to start a card said, for SOUND.
 static NOTE: SpinLock<Option<String>> = SpinLock::new(None);
 
@@ -351,6 +603,11 @@ pub fn ready() -> bool {
 
 /// The card was pulled out: its memory goes back.
 pub fn forget(ctl: usize, slots: &[u32]) {
+    let mut k = KEPT.lock();
+    if k.as_ref().is_some_and(|k| k.ctl == ctl && slots.contains(&k.slot)) {
+        *k = None;
+    }
+    drop(k);
     let mut p = PLAYER.lock();
     if p.as_ref().is_some_and(|p| p.ctl == ctl && slots.contains(&p.slot)) {
         if let Some(old) = p.take() {
@@ -475,6 +732,9 @@ pub fn play(clip: &[i16], rate: u32, side: u8) -> String {
 
 /// SOUND's lines about the USB card.
 pub fn listing() -> String {
+    // KEPT before PLAYER, as SOUND OUT takes them.
+    let alt = PLAYER.lock().as_ref().map(|p| p.alt);
+    let outs = alt.and_then(|a| KEPT.lock().as_ref().map(|k| k.found.outputs(&a))).unwrap_or(0);
     let g = PLAYER.lock();
     match g.as_ref() {
         Some(p) => alloc::format!(
@@ -487,7 +747,19 @@ pub fn listing() -> String {
             p.alt.bits,
             p.rate,
             p.played_ms / 1000
-        ),
+        ) + &{
+            let o = outs;
+            if o == 0 {
+                String::new()
+            } else {
+                alloc::format!(
+                    "Sound: it plays on{}{}{} (SOUND OUT chooses, step 1389).\n",
+                    if o & OUT_LINE != 0 { " the line out" } else { "" },
+                    if o & OUT_FRONT != 0 { " the headphones" } else { "" },
+                    if o & OUT_DIGITAL != 0 { " digital" } else { "" }
+                )
+            }
+        },
         None => match NOTE.lock().as_ref() {
             Some(n) => alloc::format!("Sound: USB card not started: {}.\n", n),
             None => String::new(),
@@ -498,4 +770,46 @@ pub fn listing() -> String {
 /// Why a USB card could not start, for SOUND.
 pub fn trouble(path: &str, e: &str) {
     *NOTE.lock() = Some(alloc::format!("port {}: {}", path, e));
+}
+
+/// Step 1389: a board's sound the way the Realtek USB bridges describe it
+/// (two streaming interfaces, one to the back's line out through a feature
+/// unit, one to the front's headphones), as descriptors; each setting must
+/// lead to its own jack, and the choice must pick it.
+pub fn self_test() -> bool {
+    let mut f = Found::default();
+    let descs: [&[u8]; 14] = [
+        &[9, 4, 0, 0, 0, 1, 1, 0x20, 0],
+        &[8, 0x24, 0x0A, 9, 3, 7, 0, 0],
+        &[17, 0x24, 2, 1, 1, 1, 0, 9, 2, 3, 0, 0, 0, 0, 0, 0, 0],
+        &[17, 0x24, 2, 2, 1, 1, 0, 9, 2, 3, 0, 0, 0, 0, 0, 0, 0],
+        &[14, 0x24, 6, 3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        &[14, 0x24, 6, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        &[12, 0x24, 3, 5, 3, 6, 0, 3, 9, 0, 0, 0],
+        &[12, 0x24, 3, 6, 2, 3, 0, 4, 9, 0, 0, 0],
+        &[9, 4, 1, 1, 1, 1, 2, 0x20, 0],
+        &[16, 0x24, 1, 1, 0, 1, 1, 0, 0, 0, 2, 3, 0, 0, 0, 0],
+        &[7, 5, 0x01, 5, 0xC8, 0, 1],
+        &[9, 4, 2, 1, 1, 1, 2, 0x20, 0],
+        &[16, 0x24, 1, 2, 0, 1, 1, 0, 0, 0, 2, 3, 0, 0, 0, 0],
+        &[7, 5, 0x02, 5, 0xC8, 0, 1],
+    ];
+    for d in descs {
+        f.descriptor(d);
+    }
+    // The format type descriptors: 3 bytes a sample, 24 bits.
+    for a in f.alts.iter_mut() {
+        a.subslot = 3;
+        a.bits = 24;
+        a.has_48k = true;
+    }
+    let (back, front) = (f.alts.first().copied().unwrap_or_default(), f.alts.get(1).copied().unwrap_or_default());
+    let mut ok = f.outputs(&back) == OUT_LINE && f.outputs(&front) == OUT_FRONT;
+    let before = PREF.load(Ordering::Relaxed);
+    PREF.store(OUT_FRONT, Ordering::Relaxed);
+    ok &= f.best().is_some_and(|a| a.iface == 2);
+    PREF.store(OUT_LINE, Ordering::Relaxed);
+    ok &= f.best().is_some_and(|a| a.iface == 1);
+    PREF.store(before, Ordering::Relaxed);
+    ok
 }

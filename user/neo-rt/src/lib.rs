@@ -1398,3 +1398,7 @@ pub const HW_ENERGY: u64 = 46;
 /// HW 47 (step 1353): "<USB0|USB1|DH1> <dir/>", the names in one
 /// directory of a mounted volume, one a line.
 pub const HW_LIST_UNDER: u64 = 47;
+/// HW 48 (step 1389): SOUND OUT. "auto", "line", "front", "hdmi" or ""
+/// (only asks); lines "setting <iface>.<alt> <outputs> [playing]", then
+/// "moving", "hdmi not yet" or "no usb card", then "chosen <word>".
+pub const HW_SOUND_OUT: u64 = 48;

@@ -605,7 +605,51 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
-## 4cv. Arena 22: Prvi dan i Neo odličja (24. decembar 2026, koraci 1378 i 1379)
+## 4cy. HDMI zvuk i prekidač za izlaz zvuka (25. decembar 2026, runda 28)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta, sa monitorom na HDMI-ju Arc karte (zvučnici monitora uključeni), zvučnicima na zelenom jacku pozadi i slušalicama napred.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ZVUK IZLAZ` (EN `SOUND OUT`) | *Izlaz zvuka: ...* i svako USB podešavanje zvuka ploče sa tim kuda ide (zvučnici, slušalice); fotografija molim, ona kaže koje jackove ima Realtek most |
+| 2 | `ZVUK IZLAZ SLUŠALICE`, pa `SOUND TEST` | *Zvuk prelazi na izabrani izlaz.*, pa zvonce u slušalicama |
+| 3 | `ZVUK IZLAZ ZVUČNICI`, pa `SOUND TEST` | zvonce iz zvučnika |
+| 4 | Win+A, klik na *Zvuk: slušalice*, pa *Zvuk: zvučnici* | isto kao 2 i 3, iz Brzog panela |
+| 5 | `ZVUK IZLAZ HDMI`, pa `SOUND TEST` | *Zvuk ide na monitor preko HDMI-ja*, pa zvonce iz zvučnika monitora; ili *HDMI zvuk sa grafičke karte nije nađen*, i zvuk ostaje na zvučnicima |
+| 6 | Restartuj Neo, pa `ZVUK IZLAZ` | izbor je i dalje tu (ENVARC:soundout) |
+| 7 | `BOOTLOG sound` (ili `SOUND`) | redovi *HDMI sound: output A is HDMI ...*, *card 8086:e20b audio part on* i *codec 8086:281e (Intel HDMI)* na kontroleru 8086:e2f7, *Sound out: HDMI or DisplayPort (the monitor)*; fotografija molim, šta god piše |
+| 8 | Samo ako se slika pokvarila na startu (crno, treperi): restart, u loaderu pritisni E i dodaj `neo.hdmi=off` | Neo se pokreće bez diranja karte; javi mi, sa fotografijom BOOTLOG sound |
+
+Ako 2 ili 3 ne da zvuk ili SOUND kaže *output not moved*, pošalji BOOTLOG usb i fotografiju reda 1. Ako HDMI zakaže, zvučnici i prednji jack i dalje rade: `ZVUK IZLAZ ZVUČNICI` ili `SLUŠALICE`, a zvuk koji HDMI ne odsvira sam prelazi na USB kartu.
+
+Isto kao spisak: 1) ZVUK IZLAZ; 2) slušalice; 3) zvučnici; 4) Brzi panel; 5) HDMI zvuk; 6) ostaje posle restarta; 7) fotografija BOOTLOG sound; 8) neo.hdmi=off samo ako se slika pokvarila.
+
+## 4cw. Spiskovi, lampice, boje, VERSION biblioteke (24. decembar 2026, runda 26)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `UI CLEAR`, `UI NEW list`, `UI TEXT 0 Zemun|Čukarica|Banovo brdo|Ćirilica`, `UI SLOŽI 0`, `UI SHOW 20` | redovi *Banovo brdo, Čukarica, Ćirilica, Zemun*, `>` pred prvim, `^` u uglu (fotografija) |
+| 2 | `UI DODAJ 0 Dorćol`, `UI POMERI 0 5 1`, `UI SLOŽI 0 DOLE` | posle pomeranja *Dorćol* je prvi; posle SLOŽI DOLE prvi je *Zemun* |
+| 3 | `UI NEW colorpicker`, `UI BOJA 1 KILIM 1`, `UI KILIM` | *#A3201C*; osam boja ćilima sa srpskim imenima |
+| 4 | `UI NEW lamp`, `UI TEXT 2 Mreža`, `UI SET 2 state 3`, `UI SHOW 20` | `(!) Mreža`, oblik a ne samo boja |
+| 5 | `VERSION intuition.library`, pa `VER DOS` | *neo-ui.library 0.1.0 (i kao: intuition.library)*; VER DOS i dalje pokazuje Neo DOS 0.7 |
+
+Isto kao spisak: 1) složi spisak; 2) dodaj, pomeri, složi nadole; 3) boje ćilima; 4) lampica sa oblikom; 5) VERSION biblioteke.
+
+## 4cv. Jedan prozor O programu (24. decembar 2026, runda 27)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `OPROGRAMU neodos` (EN `ABOUT neodos`) | okvir: *Neo DOS · O programu*, red sa verzijom, na čemu je, licenca, autori i prevodioci, *Uputstvo*, dugme U redu (fotografija) |
+| 2 | `LANG SR`, pa `OPROGRAMU talas` | isti prozor na srpskom za Talas |
+| 3 | `OPROGRAMU nista` | *OPROGRAMU <program>; HELP PROGRAMS pokazuje koji postoje.* |
+
+Isto kao spisak: 1) OPROGRAMU neodos; 2) isto za Talas; 3) nepoznato ime.
+## 4cz. Arena 22: Prvi dan i Neo odličja (24. decembar 2026, koraci 1378 i 1379)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 20 minuta (jedan ceo dan igre). Na WRX80 sa Arc B580 na 1920 x 1080.
 
@@ -962,7 +1006,6 @@ Sa ISO-om posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Uk
 | 21 | `VOODOO` i `SLOGAN` | kocka od žica koja se vrti i red o prvim 3D karticama; slogan dana |
 
 Isto kao spisak: 1) RECEPT; 2) recept na Windows-u; 3) POLICA; 4) GPX; 5) ULICE; 6) VESTI; 7) GOVORI; 8) PROVERIMODUL; 9) QUILL LETTER; 10) QUILL MAIL; 11) TABLICA čita .xlsx; 12) TABLICA piše .xlsx; 13) PRAVOPIS IJEKAVSKI; 14) arhiva kao fascikla; 15) CUVAR; 16) čuvar sam; 17) POVERENJE; 18) GLYPH; 19) KONCERT; 20) LOOK FOR; 21) VOODOO i SLOGAN.
-
 
 ## 4ce. Animirani ugao, stanari, zvučni setovi, izgled Papir, vati u Meraču (24. decembar 2026, runda 10, koraci 600 do 611, 620 do 624, 577b, 578b, 579b)
 

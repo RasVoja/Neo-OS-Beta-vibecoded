@@ -226,7 +226,7 @@ pub const PAGES: [Page; 10] = [
     },
 ];
 
-fn find(word: &str) -> Option<&'static Page> {
+pub fn find(word: &str) -> Option<&'static Page> {
     let w = word.trim().trim_matches('"');
     PAGES.iter().find(|p| p.keys.iter().any(|k| k.eq_ignore_ascii_case(w)))
 }

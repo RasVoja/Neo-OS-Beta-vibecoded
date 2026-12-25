@@ -4416,6 +4416,50 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 28 of 25 December 2026: HDMI sound (1274, first part) and the sound output switch (1389, first part)
+
+The owner: *"Ako je moguc lak izbor izmedju ova tri podsevanja, kao switch"* (an easy choice between the three, as a switch), then *"HDMI zvuk dobija apsolutni prioritet"* (HDMI sound gets absolute priority) and *"ostavi mi i zvuk preko Line Out i FRONT na kucistu ako HDMI zvuk zakaze"* (keep line out and the front jack in case HDMI fails).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Which jack each USB setting reaches | `SOUND OUT` says speakers or headphones for each | the audio control descriptors: output terminals (speaker, headphones, line, digital) walked back through feature, selector, mixer and processing units to the streaming interface's terminal |
+| Moving without a restart | the sound moves to the chosen jack | Stop Endpoint, the old interface back to its quiet setting, the endpoint dropped, then the setting that reaches the choice started; done by the USB thread, which owns endpoint 0 |
+| HDMI from the Arc card (1274) | the monitor's speakers play by default; `neo.hdmi=off` leaves the card alone | before the HD Audio controllers: display power states off, power well 2 on, the audio pin buffer, the codec wake signal, each lit HDMI output's pixel clock (AUD_CFG) and presence (AUD_PIN_ELD_CP_VLD), as Linux's i915 audio component; then Intel's vendor verb shows every pin, digital pins with a monitor sort first, the converter's digital output, two channels and an audio InfoFrame |
+| HDMI fails | the USB card plays it | a play error on HD Audio is played again on the USB card; `SOUND OUT LINE|FRONT` always sends sound to USB |
+| The switch | Win+A: *Sound: HDMI*, *Sound: speakers*, *Sound: headphones*; kept after a restart | `SOUND OUT HDMI|LINE|FRONT|AUTO` (SR `ZVUK IZLAZ HDMI|ZVUČNICI|SLUŠALICE|SAMO`), HW 48, ENVARC:soundout |
+
+- Where: `fortress/src/hdmiaudio.rs` (new), `hda.rs` (digital pins, InfoFrame, routing), `fortress/src/usbaudio.rs` (outputs, choice, move, self-test), `usb.rs`, `syscall.rs`, `start_x86_64.rs`; `user/neo-rt` (HW_SOUND_OUT); `user/neodos/src/soundcards.rs`, `puma.rs`, `main.rs`; `user/display/src/main.rs` (three Quick panel rows); docs ROADMAP 1389, REAL-PC-TEST 4cy.
+- Not done: the ELD (the monitor's sound abilities, needs the display driver), other cards than Arc B-series (DG2/A-series, AMD, NVIDIA), refresh rates other than 60 Hz for the HDMI clock, switching by itself when headphones are plugged in (the bridge's jack sense), three buttons side by side on the Bar's sound icon (the Quick panel rows for now).
+- Tested: the kernel self-test with a two-jack board's descriptors (each setting to its own jack, the choice picks it); in QEMU with a USB sound device `SOUND OUT` and every word, HDMI's answer with no Intel card, the choice kept in ENVARC:; the kernel self-test of card ids, HDMI clocks and the InfoFrame. **Not tested:** HDMI on a real Arc card (QEMU emulates none) and the move between two real jacks (QEMU's USB sound has one), so 4cy rows 2 to 5 and 7 are the real check.
+- About 360 h (terminals and choice 80, the move 60, Neo DOS and Quick panel 40, Arc display audio 80, HDMI codec path and InfoFrame 50, routing and fallback 20, tests and docs 30; 2.25 person-months). Running total about 238.9 person-months, 4.47 % of 5 350.
+
+## Round 27 of 24 December 2026: one About window (K37) and the sound output switch in the plan (1389)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 618 (more) | K37: one About window for every program | `ABOUT <program>` (SR `OPROGRAMU`): name, version, what it is based on, licence, authors, manual, OK | built from neo-ui.library objects; the program's page in `progdocs.rs` feeds it |
+| 1389 (planned) | the sound output switch: HDMI, Speakers (line out), Headphones (front jack) | three buttons on the Bar's sound icon and in the Quick panel | Settings › Sound › Output, `SOUND OUT`; coded with 1274 next |
+
+- Where: `user/neodos/src/ui.rs`, `progdocs.rs`, `main.rs`; docs NEO-BOOPSI, ROADMAP (1389, SR+EN), REAL-PC-TEST 4cv, the planned updates lists.
+- Tested: in QEMU `ABOUT neodos`.
+- About 80 h (About window 60, step 1389 in the plan and docs 20; 0.5 person-months). Running total about 236.6 person-months, 4.42 % of 5 350.
+
+## Round 26 of 24 December 2026: more from MUI 4 and MUI 5 in Neo BOOPSI (617 to 619)
+
+Coded while CI checked round 25.
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 617 (first part) | K33, K34, K40: rows of lists and tabs | edit, add, remove, move and sort rows in Serbian order with a sort arrow | `Ui::set_row` and the rest; `UI ROW|ADD|REMOVE|MOVE|SORT` |
+| 618 (first part) | K35 lamp, K36 link | a lamp has a shape for each state; a link shows its address first | `state`, `label|address`, `Ui::link_address` |
+| 619 (first part) | K38 background work, K39 colour picker | `40 %` on the bar; a colour with its hex code, the Pirot kilim palette | `to_hsv`, `from_hsv`, `hex`, `KILIM`; `UI COLOUR`, `UI KILIM` |
+| 1328 (more) | `VERSION <library>` | `VERSION intuition.library` | its version, Amiga name, the programs carrying it; VER DOS and VER of a program as before |
+
+- Where: `user/neo-ui/src/lib.rs`, `user/neodos/src/ui.rs`, `libstat.rs`, `main.rs`; docs NEO-BOOPSI, REAL-PC-TEST 4cw.
+- Not done: dragging on the desk, column widths, K37 About window, K40 button sets, eyedropper and recent colours.
+- Tested: neo-ui host tests (15: rows and Serbian sort in both scripts, colours, lamp, link, process); in QEMU the list, colour picker, process and VERSION.
+- About 310 h (rows and sort 100, tabs 40, lamp and link 40, process 20, colours 60, VERSION 20, tests and docs 30; 1.9 person-months). Running total about 236.1 person-months, 4.41 % of 5 350.
+
 ## Round 25 of 24 December 2026: Neo BASIC objects, the keyboard in Neo BOOPSI, Alt+Tab
 
 Coded while CI checked round 24 (the owner: *"Ako to ne primejujemo, primeni - verovatno ubrzava"*).
@@ -4752,4 +4796,4 @@ The owner agreed to code the first game and the awards' core (*"Slažem se"*). D
 
 - New crates `neo-trophy` and `neo-arena22` (library-shaped, 14 tests), the program `arena22` in `C:`; desk message 51 `TROPHY`; Neo BASIC passes `TROPHY`, `ODLICJA` and `ARENA22` to Neo DOS; the menu group 22 *Games and awards*; GAMEMODE AUTO knows `arena22`.
 - Boot test: four boots (list and switch, SIM and BENCH, own awards from Neo BASIC kept and exported, the game opened, started, paused and left with the keyboard). Checked in QEMU with screen pictures: the title with the three robots and round 1 at the waterfront. BENCH in QEMU: 300 frames in about one second.
-- REAL-PC-TEST 4cv (12 rows). Not yet: the 2.5D library (796) underneath, game sound, the game pad, hover (1388), the cabinet (1380).
+- REAL-PC-TEST 4cz (12 rows). Not yet: the 2.5D library (796) underneath, game sound, the game pad, hover (1388), the cabinet (1380).

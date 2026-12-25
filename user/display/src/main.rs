@@ -5400,7 +5400,7 @@ fn ctx_menu(s: &Screen) {
 // says the date. Inspired by: the Puma Phone status tab (Sagem and Puma,
 // 2010) and Android quick settings (Google, 2012).
 static QUICK_OPEN: AtomicBool = AtomicBool::new(false);
-const QUICK_ITEMS: [((&str, &str), &str); 11] = [
+const QUICK_ITEMS: [((&str, &str), &str); 14] = [
     (("Wi-Fi", "Wi-Fi"), "quick wifi"),
     (("Bluetooth", "Bluetooth"), "quick bluetooth"),
     (("Zvuk ili tišina", "Sound or mute"), "quick mute"),
@@ -5414,6 +5414,10 @@ const QUICK_ITEMS: [((&str, &str), &str); 11] = [
     (("Tišina", "Quiet"), "quiet toggle"),
     // Step 1314: no camera, screen pictures or recordings.
     (("Privatnost", "Privacy"), "quick privacy"),
+    // Step 1389: the sound output switch, its three places.
+    (("Zvuk: HDMI", "Sound: HDMI"), "sound out hdmi"),
+    (("Zvuk: zvučnici", "Sound: speakers"), "sound out line"),
+    (("Zvuk: slušalice", "Sound: headphones"), "sound out front"),
 ];
 fn quick_box_at() -> Rect {
     (desk_w() - 362, desk_h() - 32, 30, 24)

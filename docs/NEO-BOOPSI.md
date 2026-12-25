@@ -129,6 +129,24 @@ NOTIFY b, "pressed", 1, s, "value", 12
 DOS "UI SHOW"
 ```
 
+### Round 26: more from MUI 4 and MUI 5 (617 to 619, K33 to K39)
+
+| K | What | End user | Power user |
+|---|---|---|---|
+| K33, K40 | List rows: edit in place, add, remove, move, sort | a list sorts in Serbian order (č after c, đ after d; Cyrillic in azbuka order) and shows the sort arrow | `Ui::set_row`, `add_row`, `remove_row`, `move_row`, `sort_rows`; `UI ROW|ADD|REMOVE|MOVE|SORT` (SR `UI RED|DODAJ|UKLONI|POMERI|SLOŽI`) |
+| K34 | Tabs: add, close, move | the chosen card moves with its tab | the same row calls on tabs |
+| K35 | Lamp | a shape for every state, never colour alone: `( )` off, `(*)` on, `(~)` waiting, `(!)` error | `state` 0 to 3 |
+| K36 | Link | shows its address before it opens in Voyager | text `label|address`, `Ui::link_address`, Space or a click presses it |
+| K38 | Background work | the bar shows how far it is, `40 %` | `process` class, `value` from `min` to `max` |
+| K39 | Colour picker | the colour and its hex code; arrows walk the hue, Up and Down the brightness | `colour`, `to_hsv`, `from_hsv`, `hex`; `UI COLOUR <id> #rrggbb|KILIM <n>`, `UI KILIM` (the Pirot kilim palette) |
+| 1328 | `VERSION <library>` | `VERSION intuition.library` as on the Amiga | version, Amiga name and the programs carrying it |
+
+Not done yet: drag to reorder on the desk (needs the desk's Neo BOOPSI windows), remembered column widths, K37's one About window, K40's button sets from a theme file, the eyedropper and recent colours.
+
+### Round 27: one About window (K37)
+
+`ABOUT <program>` (SR `OPROGRAMU`) builds the same About window for every program from neo-ui.library's objects: name and version (its `$VER:`), what it is based on, the licence, where authors and translators are listed, a link to its manual and an OK button. The window grows with a longer Serbian or Cyrillic line. Power user: the program's page in `progdocs.rs` is the only place to fill in.
+
 ## Inspired by
 
 | Source | Platform | Year |
