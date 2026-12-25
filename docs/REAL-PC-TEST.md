@@ -605,6 +605,21 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4dd. Quill: select, copy, undo, find (25 December 2026, round 32)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `QUILL OPEN DH0:Documents/proba.md`, type `jedan dva tri`, then Shift+Left three times | *tri* is marked in light blue (photo) |
+| 2 | Ctrl+C, Home, Ctrl+V | *tri* is pasted at the start; a small note says *Copied.* |
+| 3 | Ctrl+U, then Ctrl+R | the paste goes away (*Undone.*), then comes back (*Redone.*) |
+| 4 | Ctrl+F, type `dv`, Enter | a yellow find line; *dv* in *dva* is marked; Esc ends the find line and the window stays |
+| 5 | Ctrl+A, then type `x` | the whole text becomes *x*; Ctrl+U brings it back |
+| 6 | Ctrl+C on a line in Quill, then Ctrl+V in Neo DOS | the same text in Neo DOS (one clipboard) |
+
+Same as a list: 1) select; 2) copy and paste; 3) undo and redo; 4) find; 5) select all and type; 6) one clipboard with Neo DOS.
+
 ## 4dc. The Room (2.5D) and BENCH 25D (25 December 2026, round 31)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes, on the desk; put a few files in DH0:Documents/ first (a .md, a .jpg, a .wav, a video, a folder).

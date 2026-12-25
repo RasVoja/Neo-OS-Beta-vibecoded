@@ -33,11 +33,15 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 | Backspace | briše slovo pre kursora |
 | Ctrl+S / Esc | čuva / čuva i zatvara |
 | F1 | tasteri, u okviru u prozoru; bilo koji taster ga zatvara |
+| Shift+strelice, Ctrl+A | označi, označi sve (kucanje zamenjuje označeno) |
+| Ctrl+C, Ctrl+X, Ctrl+V | kopiraj, iseci, nalepi (sistemska ostava, ista kao u Neo DOS-u); bez oznake Ctrl+C kopira red |
+| Ctrl+U, Ctrl+R | poništi, vrati (šest koraka; niz kucanja je jedan korak). Ne Ctrl+Z ni Ctrl+Y: Z i Y menjaju mesto između srpske i engleske tastature |
+| Ctrl+F, Ctrl+G | traži (kucaj, Enter za sledeće, Esc završava), sledeće |
 | `#`, `##`, `###` | naslov, podnaslov |
 | `-` ili `*`, `>` | stavka, citat |
 | `**jako**`, `[tekst](adresa)` | jako, link |
 
-Granice za sada: jedan dokument do 46 KiB u prozoru; u prozoru još nema označavanja i kopiranja; prozor čeka kao dijalog (Neo DOS nastavlja kad se zatvori).
+Granice za sada: jedan dokument do 46 KiB u prozoru; još nema zamene; prozor čeka kao dijalog (Neo DOS nastavlja kad se zatvori).
 
 ## Lekcija
 

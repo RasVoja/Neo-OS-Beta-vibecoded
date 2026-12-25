@@ -39,6 +39,7 @@ const INK: u32 = 0x1E1E1E;
 const MUTED: u32 = 0x7A7A7A;
 const ACCENT: u32 = 0x2F6FD0;
 const BAR: u32 = 0xE4E2DC;
+const SELECT: u32 = 0xBFD4F2;
 
 /// Fits the buffer Neo DOS writes a file from in one go.
 const MAX: usize = 46 * 1024;
@@ -82,6 +83,17 @@ impl Doc<'_> {
             i += 1;
         }
         i
+    }
+    /// Takes out the bytes from `s` to `e`; the cursor goes to `s`.
+    pub fn delete(&mut self, s: usize, e: usize) {
+        let (s, e) = (s.min(self.n), e.min(self.n));
+        if e <= s {
+            return;
+        }
+        self.b.copy_within(e..self.n, s);
+        self.n -= e - s;
+        self.at = s;
+        self.changed = true;
     }
     pub fn backspace(&mut self) {
         if self.at == 0 {
@@ -146,6 +158,125 @@ impl Doc<'_> {
     }
 }
 
+/// The selection from the anchor to the cursor, in order, if not empty.
+fn range(anchor: Option<usize>, at: usize) -> Option<(usize, usize)> {
+    let a = anchor?;
+    (a != at).then(|| (a.min(at), a.max(at)))
+}
+
+/// A short word for the status line, in the system's language.
+fn tr_static(sr: &'static str, en: &'static str) -> &'static str {
+    if crate::dos_lang() >= 2 {
+        sr
+    } else {
+        en
+    }
+}
+
+/// Finds `what` after the cursor (from the top again at the end) and
+/// selects it; says what happened.
+fn find_next(doc: &mut Doc, what: &[u8], anchor: &mut Option<usize>) -> &'static str {
+    if what.is_empty() {
+        return tr_static("Ctrl+F: šta da tražim?", "Ctrl+F: what to find?");
+    }
+    let hay = &doc.b[..doc.n];
+    let from = (doc.at + 1).min(doc.n);
+    let hit = |start: usize, end: usize| {
+        hay[start..end].windows(what.len()).position(|w| w.eq_ignore_ascii_case(what)).map(|k| k + start)
+    };
+    let found = if what.len() <= doc.n {
+        hit(from, doc.n).or_else(|| hit(0, (from + what.len() - 1).min(doc.n)))
+    } else {
+        None
+    };
+    match found {
+        Some(k) => {
+            *anchor = Some(k);
+            doc.at = k + what.len();
+            tr_static("Nađeno (Ctrl+G sledeće).", "Found (Ctrl+G the next).")
+        }
+        None => tr_static("Nema toga u tekstu.", "Not in the text."),
+    }
+}
+
+const STEPS: usize = 6;
+static mut UNDO_BUF: [[u8; MAX]; STEPS] = [[0; MAX]; STEPS];
+
+/// Undo and redo: whole copies of the document in a ring of six, so each
+/// step back is exact (the documents in the window are small).
+struct Undo {
+    len: [usize; STEPS],
+    at: [usize; STEPS],
+    /// Copies kept, and how many of them are ahead of now (for redo).
+    kept: usize,
+    ahead: usize,
+    head: usize,
+}
+
+impl Undo {
+    fn new() -> Self {
+        Undo { len: [0; STEPS], at: [0; STEPS], kept: 0, ahead: 0, head: 0 }
+    }
+    fn slot(i: usize) -> &'static mut [u8; MAX] {
+        // Safe: one Quill window at a time uses the ring.
+        unsafe { &mut (*core::ptr::addr_of_mut!(UNDO_BUF))[i] }
+    }
+    fn store(&mut self, i: usize, doc: &Doc) {
+        Self::slot(i)[..doc.n].copy_from_slice(&doc.b[..doc.n]);
+        self.len[i] = doc.n;
+        self.at[i] = doc.at;
+    }
+    /// Keeps the document as it is before an edit.
+    fn push(&mut self, doc: &Doc) {
+        self.store(self.head, doc);
+        self.head = (self.head + 1) % STEPS;
+        self.kept = (self.kept + 1 - self.ahead).min(STEPS);
+        self.ahead = 0;
+    }
+    fn back(&mut self, doc: &mut Doc) -> bool {
+        if self.kept <= self.ahead {
+            return false;
+        }
+        // The document and the copy before the last edit change places,
+        // so the copy now holds what redo brings back.
+        let prev = (self.head + STEPS - 1) % STEPS;
+        self.swap(prev, doc);
+        self.head = prev;
+        self.ahead += 1;
+        true
+    }
+    fn again(&mut self, doc: &mut Doc) -> bool {
+        if self.ahead == 0 {
+            return false;
+        }
+        self.swap(self.head, doc);
+        self.head = (self.head + 1) % STEPS;
+        self.ahead -= 1;
+        true
+    }
+    /// The document and copy `i` change places.
+    fn swap(&mut self, i: usize, doc: &mut Doc) {
+        let (n, at) = (self.len[i], self.at[i]);
+        let slot = Self::slot(i);
+        let m = n.max(doc.n);
+        for k in 0..m {
+            core::mem::swap(&mut slot[k], &mut doc.b[k]);
+        }
+        self.len[i] = doc.n;
+        self.at[i] = doc.at;
+        doc.n = n;
+        doc.at = at.min(n);
+        doc.changed = true;
+    }
+}
+
+/// What the window shows besides the text.
+struct View<'a> {
+    sel: Option<(usize, usize)>,
+    find: Option<&'a str>,
+    note: &'a str,
+}
+
 /// How a Markdown line is shown when the cursor is not on it (step 195):
 /// its style (0 plain, 1 heading, 2 sub-heading, 3 list item, 4 quote)
 /// and its text without the marks at the start.
@@ -197,8 +328,12 @@ pub fn md_inline(s: &str, mut f: impl FnMut(&str, bool)) {
     }
 }
 
-fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str) {
+fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, view: &View) {
     c.rect(0, 0, W, H, PAGE);
+    // With a selection every line is shown as it is, so the marked letters
+    // stay where they are typed.
+    let md = md && view.sel.is_none();
+    let mut line_off = 0usize;
     let text = doc.text();
     let cursor_line = doc.line_no() - 1;
     let cursor_col = doc.column();
@@ -248,11 +383,20 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str) {
                 // As it is: wrapped at COLS letters.
                 let mut y = y0;
                 let mut rest = line;
+                let mut off = line_off;
                 loop {
                     let cut = rest.char_indices().nth(COLS).map_or(rest.len(), |x| x.0);
                     if y >= 4 && y < 4 + SHOWN as i32 * LH {
+                        if let Some((s0, e0)) = view.sel {
+                            for (k, (bi, _)) in rest[..cut].char_indices().enumerate() {
+                                if off + bi >= s0 && off + bi < e0 {
+                                    c.rect(8 + k as i32 * CW, y, CW, LH, SELECT);
+                                }
+                            }
+                        }
                         c.text(8, y, &rest[..cut], 1, INK);
                     }
+                    off += cut;
                     rest = &rest[cut..];
                     y += LH;
                     if rest.is_empty() {
@@ -262,6 +406,7 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str) {
             }
         }
         row += rows;
+        line_off += line.len() + 1;
     }
     // The cursor: a thin bar before the letter.
     c.rect(cursor_xy.0, cursor_xy.1, 2, LH, ACCENT);
@@ -284,16 +429,33 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str) {
         ),
     );
     c.text(8, y + 3, s.as_str(), 1, MUTED);
+    if let Some(f) = view.find {
+        // The find line over the status line.
+        c.rect(0, y, W, LH + 6, 0xFFF4C8);
+        let mut t = neo_rt::lang::Txt::new();
+        t.push(tr("Traži: ", "Find: ").as_str());
+        t.push(f);
+        let x = c.text(8, y + 3, t.as_str(), 1, INK);
+        c.rect(x, y + 3, 2, LH, ACCENT);
+        c.text(W - 24 - 24 * CW, y + 3, tr("Enter sledeće · Esc kraj", "Enter next · Esc done").as_str(), 1, MUTED);
+    } else if !view.note.is_empty() {
+        let w = view.note.chars().count() as i32 * CW + 12;
+        c.rect(W - w - 8, y - LH - 6, w, LH + 4, 0xFFF4C8);
+        c.text(W - w - 2, y - LH - 4, view.note, 1, INK);
+    }
 }
 
 /// F1 in Quill's window (step 733): the keys, in a box over the text; any
 /// key closes it. The whole chapter is in the manual (step 734).
 fn draw_help(c: &Canvas) {
-    let lines: [(&str, &str); 9] = [
+    let lines: [(&str, &str); 12] = [
         ("Pero: pomoć (F1)", "Quill: help (F1)"),
         ("Piši; Enter je nov red, Tab četiri razmaka.", "Type; Enter starts a line, Tab is four spaces."),
         ("Strelice, Home, End: kursor.", "Arrows, Home, End: the cursor."),
         ("Ctrl+S čuva; Esc čuva i zatvara.", "Ctrl+S saves; Esc saves and closes."),
+        ("Shift+strelice označavaju; Ctrl+A sve; Ctrl+C, X, V.", "Shift+arrows select; Ctrl+A all; Ctrl+C, X, V."),
+        ("Ctrl+U poništi, Ctrl+R vrati.", "Ctrl+U undoes, Ctrl+R redoes."),
+        ("Ctrl+F traži, Ctrl+G sledeće.", "Ctrl+F finds, Ctrl+G the next."),
         (
             "Markdown: # naslov, - stavka, **jako**, [tekst](adresa).",
             "Markdown: # heading, - item, **bold**, [text](address).",
@@ -345,7 +507,7 @@ pub fn open(shell: &mut Shell, file: &str) {
     };
     let name = file.rsplit([':', '/']).next().unwrap_or(file);
     let mut top = 0usize;
-    draw(&win.canvas, &doc, lower_md, top, name, mode);
+    draw(&win.canvas, &doc, lower_md, top, name, mode, &View { sel: None, find: None, note: "" });
     let _ = win.drawn();
     println!(
         "{} {} ({}): {}",
@@ -361,6 +523,16 @@ pub fn open(shell: &mut Shell, file: &str) {
     let mut help = false;
     let mut utf = [0u8; 4];
     let mut have = 0usize;
+    // Round 32: selection (Shift with the arrows, Ctrl+A), the clipboard
+    // (Ctrl+C, Ctrl+X, Ctrl+V), undo and redo (Ctrl+U, Ctrl+R: no keys on
+    // Z or Y, they change place between keyboards), find (Ctrl+F, Ctrl+G).
+    let mut anchor: Option<usize> = None;
+    let mut undo = Undo::new();
+    let mut last_kind = 0u8;
+    let mut find = [0u8; 48];
+    let mut find_n = 0usize;
+    let mut finding = false;
+    let mut note: &str = "";
     'run: loop {
         let mut redraw = false;
         while let Ok(Some(e)) = win.poll() {
@@ -368,6 +540,31 @@ pub fn open(shell: &mut Shell, file: &str) {
                 Event::Quit => break 'run,
                 Event::Key(b) => {
                     redraw = true;
+                    if esc == 0 {
+                        note = "";
+                    }
+                    let shift = neo_gfx::modifiers() & neo_keys::SHIFT != 0;
+                    if finding && esc == 0 && b != 0x1B {
+                        match b {
+                            b'\r' | b'\n' | 0x07 => {
+                                note = find_next(&mut doc, &find[..find_n], &mut anchor);
+                            }
+                            0x08 | 0x7F => {
+                                while find_n > 0 {
+                                    find_n -= 1;
+                                    if find[find_n] & 0xC0 != 0x80 {
+                                        break;
+                                    }
+                                }
+                            }
+                            c if c >= 0x20 && find_n < find.len() => {
+                                find[find_n] = c;
+                                find_n += 1;
+                            }
+                            _ => {}
+                        }
+                        continue;
+                    }
                     match (esc, b) {
                         (1, b'[') => {
                             esc = 2;
@@ -391,12 +588,22 @@ pub fn open(shell: &mut Shell, file: &str) {
                         (5, b'~') => help = !help,
                         (4 | 5, _) => {}
                         _ if help => help = false,
-                        (2, b'A') => doc.vertical(true),
-                        (2, b'B') => doc.vertical(false),
-                        (2, b'C') => doc.right(),
-                        (2, b'D') => doc.left(),
-                        (2, b'H') => doc.home(),
-                        (2, b'F') => doc.end(),
+                        (2, k @ (b'A' | b'B' | b'C' | b'D' | b'H' | b'F')) => {
+                            if shift {
+                                anchor.get_or_insert(doc.at);
+                            } else {
+                                anchor = None;
+                            }
+                            match k {
+                                b'A' => doc.vertical(true),
+                                b'B' => doc.vertical(false),
+                                b'C' => doc.right(),
+                                b'D' => doc.left(),
+                                b'H' => doc.home(),
+                                _ => doc.end(),
+                            }
+                            last_kind = 0;
+                        }
                         (2, _) => {}
                         (_, 0x1B) => {
                             esc = 1;
@@ -406,32 +613,105 @@ pub fn open(shell: &mut Shell, file: &str) {
                         (_, 0x13) => {
                             if save(shell, file, &mut doc) {
                                 println!("{} {}", tr("Sačuvano:", "Saved:"), file);
+                                note = "";
                             }
                         }
-                        (_, 0x08 | 0x7F) => doc.backspace(),
-                        (_, b'\r' | b'\n') => doc.insert(b"\n"),
-                        (_, b'\t') => doc.insert(b"    "),
-                        (_, c) if c >= 0x80 => {
-                            // A Serbian letter comes as two bytes of UTF-8.
-                            if c & 0xC0 != 0x80 {
-                                have = 0;
+                        (_, 0x01) => {
+                            anchor = Some(0);
+                            doc.at = doc.n;
+                        }
+                        (_, 0x03 | 0x18) => {
+                            let (s0, e0) =
+                                range(anchor, doc.at).unwrap_or_else(|| (doc.line_start(doc.at), doc.line_end(doc.at)));
+                            crate::clip::set(&doc.b[s0..e0]);
+                            if b == 0x18 && e0 > s0 {
+                                undo.push(&doc);
+                                doc.delete(s0, e0);
+                                anchor = None;
+                                last_kind = 3;
                             }
-                            if have < 4 {
-                                utf[have] = c;
-                                have += 1;
-                            }
-                            let need = match utf[0] {
-                                0xC0..=0xDF => 2,
-                                0xE0..=0xEF => 3,
-                                0xF0..=0xF7 => 4,
-                                _ => 1,
+                            note = if b == 0x18 {
+                                tr_static("Isečeno.", "Cut.")
+                            } else {
+                                tr_static("Kopirano.", "Copied.")
                             };
-                            if have == need {
-                                doc.insert(&utf[..have]);
-                                have = 0;
+                        }
+                        (_, 0x16) => {
+                            undo.push(&doc);
+                            if let Some((s0, e0)) = range(anchor, doc.at) {
+                                doc.delete(s0, e0);
+                            }
+                            anchor = None;
+                            let text = crate::clip::get();
+                            doc.insert(text.as_bytes());
+                            last_kind = 3;
+                        }
+                        (_, 0x15) => {
+                            note = if undo.back(&mut doc) {
+                                tr_static("Poništeno.", "Undone.")
+                            } else {
+                                tr_static("Nema više za poništavanje.", "Nothing more to undo.")
+                            };
+                            anchor = None;
+                            last_kind = 0;
+                        }
+                        (_, 0x12) => {
+                            note = if undo.again(&mut doc) {
+                                tr_static("Vraćeno.", "Redone.")
+                            } else {
+                                tr_static("Nema za vraćanje.", "Nothing to redo.")
+                            };
+                            anchor = None;
+                            last_kind = 0;
+                        }
+                        (_, 0x06) => {
+                            finding = true;
+                            note = "";
+                        }
+                        (_, 0x07) => note = find_next(&mut doc, &find[..find_n], &mut anchor),
+                        (_, c) if c == 0x08 || c == 0x7F || c >= 0x20 || c == b'\r' || c == b'\n' || c == b'\t' => {
+                            // An edit: one undo step for each run of typing
+                            // or deleting, a new one after a move.
+                            let kind = if c == 0x08 || c == 0x7F { 2 } else { 1 };
+                            if kind != last_kind || anchor.is_some() {
+                                undo.push(&doc);
+                            }
+                            last_kind = kind;
+                            let had_sel = if let Some((s0, e0)) = range(anchor, doc.at) {
+                                doc.delete(s0, e0);
+                                true
+                            } else {
+                                false
+                            };
+                            anchor = None;
+                            match c {
+                                0x08 | 0x7F if !had_sel => doc.backspace(),
+                                0x08 | 0x7F => {}
+                                b'\r' | b'\n' => doc.insert(b"\n"),
+                                b'\t' => doc.insert(b"    "),
+                                c if c >= 0x80 => {
+                                    // A Serbian letter comes as two bytes of UTF-8.
+                                    if c & 0xC0 != 0x80 {
+                                        have = 0;
+                                    }
+                                    if have < 4 {
+                                        utf[have] = c;
+                                        have += 1;
+                                    }
+                                    let need = match utf[0] {
+                                        0xC0..=0xDF => 2,
+                                        0xE0..=0xEF => 3,
+                                        0xF0..=0xF7 => 4,
+                                        _ => 1,
+                                    };
+                                    if have == need {
+                                        doc.insert(&utf[..have]);
+                                        have = 0;
+                                    }
+                                }
+                                c => doc.insert(&[c]),
                             }
                         }
-                        (_, c) if c >= 0x20 => doc.insert(&[c]),
                         _ => {}
                     }
                     esc = 0;
@@ -444,7 +724,14 @@ pub fn open(shell: &mut Shell, file: &str) {
             }
         }
         if esc == 1 {
-            break;
+            if finding {
+                // Esc leaves the find line, not the window.
+                finding = false;
+                esc = 0;
+                redraw = true;
+            } else {
+                break;
+            }
         }
         if redraw {
             let r = cursor_row(&doc);
@@ -453,7 +740,9 @@ pub fn open(shell: &mut Shell, file: &str) {
             } else if r >= top + SHOWN {
                 top = r + 1 - SHOWN;
             }
-            draw(&win.canvas, &doc, lower_md, top, name, mode);
+            let f = core::str::from_utf8(&find[..find_n]).unwrap_or("");
+            let view = View { sel: range(anchor, doc.at), find: if finding { Some(f) } else { None }, note };
+            draw(&win.canvas, &doc, lower_md, top, name, mode, &view);
             if help {
                 draw_help(&win.canvas);
             }

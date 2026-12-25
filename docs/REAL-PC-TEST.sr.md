@@ -605,6 +605,21 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dd. Pero: označi, kopiraj, poništi, traži (25. decembar 2026, runda 32)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na radnom stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PERO OTVORI DH0:Documents/proba.md`, otkucaj `jedan dva tri`, pa tri puta Shift+Levo | *tri* je označeno svetloplavo (slika) |
+| 2 | Ctrl+C, Home, Ctrl+V | *tri* je nalepljeno na početak; mala beleška kaže *Kopirano.* |
+| 3 | Ctrl+U, pa Ctrl+R | nalepljeno nestaje (*Poništeno.*), pa se vraća (*Vraćeno.*) |
+| 4 | Ctrl+F, otkucaj `dv`, Enter | žuti red za traženje; *dv* u *dva* je označeno; Esc završava traženje, prozor ostaje |
+| 5 | Ctrl+A, pa otkucaj `x` | ceo tekst postaje *x*; Ctrl+U ga vraća |
+| 6 | Ctrl+C na redu u Peru, pa Ctrl+V u Neo DOS-u | isti tekst u Neo DOS-u (jedna ostava) |
+
+Isto kao spisak: 1) označi; 2) kopiraj i nalepi; 3) poništi i vrati; 4) traži; 5) označi sve i kucaj; 6) jedna ostava sa Neo DOS-om.
+
 ## 4dc. Soba 2.5D i BENCH 25D (25. decembar 2026, runda 31)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta, na radnom stolu; prvo stavi nekoliko fajlova u DH0:Documents/ (.md, .jpg, .wav, video, fasciklu).

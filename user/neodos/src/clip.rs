@@ -29,7 +29,7 @@ pub fn last_done(n: usize) {
     unsafe { LAST_LEN = n.min(8192) };
 }
 
-fn get() -> &'static str {
+pub(crate) fn get() -> &'static str {
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(BUF) };
     buf[..4].copy_from_slice(b"get\0");
     let n = neo_rt::hardware(crate::KEYBOARD, neo_rt::HW_CLIP, &mut buf[..]).unwrap_or(0).min(buf.len());
@@ -38,7 +38,7 @@ fn get() -> &'static str {
 
 /// Puts `text` in the clipboard; returns its length there. `text` must
 /// not live in BUF.
-fn set(text: &[u8]) -> usize {
+pub(crate) fn set(text: &[u8]) -> usize {
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(BUF) };
     let n = text.len().min(buf.len() - 5);
     buf[..4].copy_from_slice(b"set\n");

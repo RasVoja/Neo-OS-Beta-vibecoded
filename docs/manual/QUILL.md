@@ -33,11 +33,15 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 | Backspace | deletes the letter before the cursor |
 | Ctrl+S / Esc | saves / saves and closes |
 | F1 | the keys, in a box in the window; any key closes it |
+| Shift+arrows, Ctrl+A | select, select all (typing replaces the selection) |
+| Ctrl+C, Ctrl+X, Ctrl+V | copy, cut, paste (the system clipboard, shared with Neo DOS); with nothing selected, Ctrl+C copies the line |
+| Ctrl+U, Ctrl+R | undo, redo (six steps; a run of typing is one step). Not Ctrl+Z or Ctrl+Y: Z and Y change place between Serbian and English keyboards |
+| Ctrl+F, Ctrl+G | find (type, Enter for the next, Esc ends), find the next |
 | `#`, `##`, `###` | heading, sub-heading |
 | `-` or `*`, `>` | list item, quote |
 | `**bold**`, `[text](address)` | bold, link |
 
-Limits now: one document up to 46 KiB in the window; no selection or copy inside the window yet; the window waits like a dialog (Neo DOS goes on after it closes).
+Limits now: one document up to 46 KiB in the window; no replace yet; the window waits like a dialog (Neo DOS goes on after it closes).
 
 ## Lesson
 
