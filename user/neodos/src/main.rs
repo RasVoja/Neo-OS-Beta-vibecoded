@@ -122,6 +122,7 @@ mod libapis;
 mod libstat;
 mod lockscreen;
 mod looks;
+mod manview;
 mod menus;
 mod moderns;
 mod modes;

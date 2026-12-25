@@ -605,6 +605,20 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4dn. The manual inside Quill and NeoFilm (25 December 2026, round 42)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 3 minutes, on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Open NeoFilm, press F2 | the chapter over the window: *User guide*, then the lesson; a line *1-19 / 50* at the bottom (photo) |
+| 2 | Down arrow a few times, then Space | the text moves a line, then a page |
+| 3 | Esc | only the manual closes; NeoFilm stays open |
+| 4 | Open Quill (Programs › Quill), then menu bar › Help › *Manual for this program (F2)* | Quill's chapter: user guide, reference, lesson |
+| 5 | F2 again | the manual closes |
+
+Same as a list: 1) F2 in NeoFilm; 2) scrolling; 3) Esc closes only the manual; 4) the Help menu item in Quill; 5) F2 closes.
+
 ## 4dm. NeoFilm's buttons and the processor (25 December 2026, round 41)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 3 minutes.

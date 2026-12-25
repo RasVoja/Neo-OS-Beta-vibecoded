@@ -6,7 +6,8 @@ set -e
 cd "$(dirname "$0")/.."
 what=${1:-all}; lang=${2:-sr}
 out=build/docs/$lang; mkdir -p "$out"
-if [ "$lang" = sr ]; then files=$(ls docs/*.sr.md); else files=$(ls docs/*.md | grep -v '\.sr\.md$'); fi
+# Program chapters (docs/manual: Quill, NeoFilm; step 734) come with the guide.
+if [ "$lang" = sr ]; then files=$(ls docs/*.sr.md docs/manual/*.sr.md); else files=$(ls docs/*.md docs/manual/*.md | grep -v '\.sr\.md$'); fi
 css=docs/assets/guide.css
 if [ "$what" = html ] || [ "$what" = all ]; then
   for f in $files; do
