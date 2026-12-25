@@ -605,6 +605,22 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4dl. NeoFilm titles and the mouse (25 December 2026, round 40)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `VIDEO TITLE` | six kinds, the last *vhs Yugo VHS* |
+| 2 | `VIDEO TITLE VHS CIR Leto u Beogradu`, then `TYPE DH0:Videos/titles/vhs-cir-leto-u-beogradu.ass` | *Лето у Београду* in Cyrillic and a *PLAY ▶* line (photo) |
+| 3 | `FILM LEVEL FULL`, open NeoFilm, press T | the title maker with 1 to 6 (photo) |
+| 4 | 1, type *Srećna slava*, Enter | the title goes into the clips and onto T at the playhead; the viewer shows it |
+| 5 | T, 6, Tab, type *Ljubav*, Enter | a second title, written in Cyrillic (`vhs-cir-ljubav.ass`) |
+| 6 | Click a clip on the left, then click the V track at about 10 s | the clip is chosen; the playhead jumps to the click and V is chosen |
+| 7 | Optional: on Windows play a video with the .ass in mpv (`mpv video.mp4 --sub-file=…`) | yellow VHS letters bottom left and PLAY top left |
+
+Same as a list: 1) six kinds; 2) VHS in Cyrillic; 3) T opens the maker; 4) a title on T; 5) Cyrillic in the window; 6) the mouse; 7) mpv.
+
 ## 4dk. NeoFilm guides you and knows the engine (25 December 2026, round 39)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 6 minutes, on the desk. Keep the videos and the WAV from 4dj in `DH0:Videos/` and `DH0:Music/`.

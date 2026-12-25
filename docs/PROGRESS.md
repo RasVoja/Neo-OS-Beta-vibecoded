@@ -4416,6 +4416,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 40 of 25 December 2026: NeoFilm titles and the mouse (1096)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Yugo VHS | `VIDEO TITLE VHS <text>`: yellow letters and PLAY ▶ like a home video of the 1980s | DejaVu Sans Mono 54, `&H0000E8FF`, bottom left, a second `{\an7}` line |
+| Cyrillic | `VIDEO TITLE <kind> CIR <text>`, Tab in the window | `clip::to_cyrillic` (lj, nj, dž one letter); the file name from the Latin text with `cir-` |
+| Title maker | T in NeoFilm: kind 1 to 6, the text, Enter puts it on T | `simpler::make_title` shared with VIDEO TITLE; a new title joins the bin at the end, so pieces keep their clips |
+| The mouse | a click on a clip or on a track | bin rows by `LH`; a track's place by the ruler's scale (20 s or the cut's length) |
+
+- Where: `user/neodos/src/simpler.rs` (make_title, the sixth kind), `neofilm.rs` (the maker, clicks, `clip_at`), `progdocs.rs`; docs ROADMAP 1096, REAL-PC-TEST 4dl, manual/NEOFILM.
+- Tested in QEMU on the desk: VIDEO TITLE VHS CIR (TYPE shows Cyrillic and PLAY ▶), T then 1 and a typed text onto T, T then 6, Tab and a text (written as `vhs-cir-ljubav.ass`), a click on the V track moving the playhead to 7.7 s. Not tested: the titles in mpv or Shotcut (no Linux box here), the click on a clip with many clips.
+- About 135 h (VHS and Cyrillic 25, title maker 50, the mouse 30, help, manual and docs 20, tests 10; 0.84 person-months). Running total about 250.4 person-months, 4.68 % of 5 350.
+
 ## Round 39 of 25 December 2026: NeoFilm guides you and knows the engine (1094, 1097)
 
 | Part | End user | Power user |

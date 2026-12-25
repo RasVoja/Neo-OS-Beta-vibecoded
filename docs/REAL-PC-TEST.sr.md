@@ -605,6 +605,22 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dl. Naslovi i miš u NeoFilm-u (25. decembar 2026, runda 40)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na radnom stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `VIDEO TITLE` | šest vrsta, poslednja *vhs Yugo VHS* |
+| 2 | `VIDEO TITLE VHS CIR Leto u Beogradu`, pa `TYPE DH0:Videos/titles/vhs-cir-leto-u-beogradu.ass` | *Лето у Београду* ćirilicom i red *PLAY ▶* (slika) |
+| 3 | `FILM LEVEL FULL`, otvori NeoFilm, pritisni T | pravljenje naslova sa 1 do 6 (slika) |
+| 4 | 1, otkucaj *Srećna slava*, Enter | naslov ide u klipove i na T na mestu glave; prikaz ga pokazuje |
+| 5 | T, 6, Tab, otkucaj *Ljubav*, Enter | drugi naslov, zapisan ćirilicom (`vhs-cir-ljubav.ass`) |
+| 6 | Klikni na klip levo, pa na traku V oko 10 s | klip je izabran; glava skače na klik i izabrana je V |
+| 7 | Po želji: na Windows-u pusti video sa .ass u mpv-u (`mpv video.mp4 --sub-file=…`) | žuta VHS slova dole levo i PLAY gore levo |
+
+Isto kao spisak: 1) šest vrsta; 2) VHS ćirilicom; 3) T otvara pravljenje; 4) naslov na T; 5) ćirilica u prozoru; 6) miš; 7) mpv.
+
 ## 4dk. NeoFilm vodi i zna motor (25. decembar 2026, runda 39)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 6 minuta, na radnom stolu. Zadrži videe i WAV iz 4dj u `DH0:Videos/` i `DH0:Music/`.

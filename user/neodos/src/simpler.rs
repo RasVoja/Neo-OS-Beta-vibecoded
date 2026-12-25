@@ -116,7 +116,7 @@ pub fn simple(arg: &str) {
 
 /// (kind, SR name, EN name, line 2 SR, line 2 EN, style: font, size,
 /// colour as ASS &HBBGGRR, outline, place 2 = bottom, 5 = middle, 8 = top).
-const TITLES: [(&str, &str, &str, &str, &str, &str, u32, &str, u32, u32); 5] = [
+pub(crate) const TITLES: [(&str, &str, &str, &str, &str, &str, u32, &str, u32, u32); 6] = [
     (
         "slava",
         "Slava",
@@ -155,6 +155,9 @@ const TITLES: [(&str, &str, &str, &str, &str, &str, u32, &str, u32, u32); 5] = [
         0,
         2,
     ),
+    // Step 1096: the Yugo VHS look, yellow letters and PLAY in the corner
+    // as on a home video recorder of the 1980s.
+    ("vhs", "Yugo VHS", "Yugo VHS", "Leto 1987.", "Summer 1987", "DejaVu Sans Mono", 54, "&H0000E8FF", 2, 1),
 ];
 
 fn kind_of(w: &str) -> Option<usize> {
@@ -166,6 +169,8 @@ fn kind_of(w: &str) -> Option<usize> {
         "priredba"
     } else if w.eq_ignore_ascii_case("news") {
         "dnevnik"
+    } else if w.eq_ignore_ascii_case("yugo") || w.eq_ignore_ascii_case("video") {
+        "vhs"
     } else {
         w
     };
@@ -207,27 +212,20 @@ fn slug(kind: &str, text: &str) -> Txt {
 
 static mut OUT: [u8; 2048] = [0; 2048];
 
-pub fn titles(shell: &mut Shell, arg: &str) {
-    let (w, rest) = first(arg);
-    let Some(k) = kind_of(w) else {
-        println!(
-            "{}",
-            tr("Srpski naslovi (VIDEO TITLE <vrsta> <tekst>):", "Serbian titles (VIDEO TITLE <kind> <text>):")
-        );
-        for t in TITLES.iter() {
-            println!("  {:<10} {:<28} {}", t.0, tr(t.1, t.2).as_str(), tr(t.3, t.4));
-        }
-        println!(
-            "{}",
-            tr(
-                "Naslov je .ass fajl u DH0:Videos/titles/; NeoFilm, FFmpeg i mpv ga prikazuju ili upisuju u video.",
-                "A title is an .ass file in DH0:Videos/titles/; NeoFilm, FFmpeg and mpv show it or burn it in."
-            )
-        );
-        return;
-    };
+/// Writes a title of kind `k` (TITLES) to DH0:Videos/titles/ and gives
+/// its path; `cyr` writes the text in Cyrillic (step 1096).
+pub(crate) fn make_title(shell: &Shell, k: usize, text: &str, cyr: bool) -> Option<Txt> {
     let t = TITLES[k];
-    let text = if rest.is_empty() { tr(t.3, t.4) } else { line_of(&[rest]) };
+    let mut text = if text.trim().is_empty() { tr(t.3, t.4) } else { line_of(&[text.trim()]) };
+    let latin = line_of(&[text.as_str()]);
+    if cyr {
+        let mut buf = [0u8; 200];
+        let n = crate::clip::to_cyrillic(text.as_str(), &mut buf);
+        if let Ok(c) = core::str::from_utf8(&buf[..n]) {
+            text = line_of(&[c]);
+        }
+    }
+    // Safe: one command at a time; the buffer is the titles' while it runs.
     let out = unsafe { &mut *core::ptr::addr_of_mut!(OUT) };
     let mut n = 0;
     let mut put = |s: &str| {
@@ -254,12 +252,51 @@ pub fn titles(shell: &mut Shell, arg: &str) {
     }
     put(crate::bridges::num(t.9 as u64, &mut d));
     put(",80\n\n[Events]\nFormat: Layer, Start, End, Style, Text\n");
-    // Five seconds, faded in and out, from the start of the clip.
-    put("Dialogue: 0,0:00:00.00,0:00:05.00,Neo,{\\fad(400,400)}");
+    if t.0 == "vhs" {
+        // The recorder's PLAY in the top left corner, no fade.
+        put("Dialogue: 0,0:00:00.00,0:00:05.00,Neo,{\\an7}PLAY \u{25B6}\n");
+        put("Dialogue: 0,0:00:00.00,0:00:05.00,Neo,");
+    } else {
+        // Five seconds, faded in and out, from the start of the clip.
+        put("Dialogue: 0,0:00:00.00,0:00:05.00,Neo,{\\fad(400,400)}");
+    }
     put(text.as_str());
     put("\n");
-    let path = slug(t.0, text.as_str());
-    if shell.put_quiet(path.as_str(), &out[..n]) {
+    // The name comes from the Latin text, cir- first for the Cyrillic one.
+    let base = line_of(&[if cyr { "cir " } else { "" }, latin.as_str()]);
+    let path = slug(t.0, base.as_str());
+    shell.put_quiet(path.as_str(), &out[..n]).then_some(path)
+}
+
+pub fn titles(shell: &mut Shell, arg: &str) {
+    let (w, rest) = first(arg);
+    let Some(k) = kind_of(w) else {
+        println!(
+            "{}",
+            tr(
+                "Srpski naslovi (VIDEO TITLE <vrsta> [CIR] <tekst>):",
+                "Serbian titles (VIDEO TITLE <kind> [CIR] <text>):"
+            )
+        );
+        for t in TITLES.iter() {
+            println!("  {:<10} {:<28} {}", t.0, tr(t.1, t.2).as_str(), tr(t.3, t.4));
+        }
+        println!(
+            "{}",
+            tr(
+                "Naslov je .ass fajl u DH0:Videos/titles/; NeoFilm, FFmpeg i mpv ga prikazuju ili upisuju u video.",
+                "A title is an .ass file in DH0:Videos/titles/; NeoFilm, FFmpeg and mpv show it or burn it in."
+            )
+        );
+        return;
+    };
+    let t = TITLES[k];
+    // VIDEO TITLE <kind> CIR <text>: the text in Cyrillic (step 1096).
+    let (cyr, rest) = match first(rest) {
+        (c, r) if c.eq_ignore_ascii_case("cir") || c.eq_ignore_ascii_case("cyr") => (true, r),
+        _ => (false, rest),
+    };
+    if let Some(path) = make_title(shell, k, rest, cyr) {
         println!("{} {} ({})", tr("Naslov:", "Title:"), path.as_str(), tr(t.1, t.2));
         println!(
             "{}",
@@ -269,7 +306,10 @@ pub fn titles(shell: &mut Shell, arg: &str) {
             )
         );
     } else {
-        println!("{} {}", tr("Ne mogu da zapišem", "Cannot write"), path.as_str());
+        println!(
+            "{}",
+            tr("Ne mogu da zapišem naslov u DH0:Videos/titles/", "Cannot write the title to DH0:Videos/titles/")
+        );
     }
 }
 
