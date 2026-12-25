@@ -3529,6 +3529,7 @@ input='bench 25d save
 bench 25d
 manual room
 help room
+room draw
 endcli
 '
 boot "neo.shell"
@@ -3537,6 +3538,8 @@ input=""
 expect "^BENCH 25D, stage 1 (software): the Room 640x400, 24 objects: "
 expect "^Before: stage1-soft-"
 expect "^SSE registers kept over a task switch: yes"
+expect "^Fast picture same as the full one: yes"
+expect "^The Room draws: "
 expect "^The Room (2.5D) · manual"
 expect "^The Room (2.5D) · short help (F1)"
 
