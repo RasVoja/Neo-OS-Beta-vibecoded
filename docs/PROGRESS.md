@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 51 of 25 December 2026: Realtek LAN (1275)
+
+The test machine block, row 5: 2.5 GbE native. Intel I225/I226 (igc) was already driven; now the Realtek chips that sit on most other boards.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| RTL8111/8168, RTL8125, Killer E3000 | the LAN port of most boards works without the Linux box | registers in BAR 2 (BAR 1 on older boards), reset, address from the board, C+ descriptor rings (32 receive, 8 send) polled; RTL8125: its own interrupt mask and send bell, the 2.5 Gb/s bit; the receive gate in MISC cleared |
+| `NET` | speed 10/100/1000/2500 Mb/s and "not yet tried on a real chip" | the PHY status register |
+| `DRIVERS MAP` | Realtek and Marvell AQC113 now say Fortress driver | the RTL810x 100 Mb/s chips stay for later |
+| LAN wait | DHCP waits up to 12 s for a link | a busy QEMU brought igb's link up after 6 s |
+
+- Where: `fortress/src/net/rtl.rs` (new), `fortress/src/net.rs`, `user/neodos/src/install.rs`; REAL-PC-TEST 4dy.
+- Not tested: no real Realtek chip here, and QEMU has no model of these chips. The RTL8125 PHY firmware patch is not loaded yet (most chips link without it).
+- About 90 h (0.56 person-months), counted toward 1.0. Running total about 260.1 person-months, 4.86 % of 5 350.
+
 ## Round 50 of 25 December 2026: fast USB disks over UAS (1407, first part)
 
 The test machine block: USB 3 to the end, first part. Every PC gains, not only the WRX80.

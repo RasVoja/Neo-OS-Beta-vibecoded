@@ -605,6 +605,19 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4dy. Realtek LAN (25 December 2026, round 51)
+
+**Write down your BitLocker key before the test.** About 3 minutes, on a PC or card with a Realtek RTL8111/8168 (1 GbE) or RTL8125 (2.5 GbE) port and a cable to the router. The WRX80 has no Realtek LAN; any other PC with one will do.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `NET` | *LAN: 10ec:8168 Realtek RTL8111/8168 1 GbE* (or *10ec:8125 … 2.5 GbE*) *, MAC …, link up, 1000 Mb/s* (or 2500) *, address …* (photo) |
+| 2 | `NET PING` | *Reply from <gateway>* |
+| 3 | `DRIVERS MAP` | the Realtek line says *Fortress driver* |
+| 4 | If 1 says *no link* or no address | photo of `NET` and of `BOOTLOG` (look for *LAN*); the chip's model from Windows Device Manager helps |
+
+Same as a list: 1) NET; 2) NET PING; 3) DRIVERS MAP; 4) photos if it does not work.
+
 ## 4dx. Fast USB disks over UAS (25 December 2026, round 50)
 
 **Write down your BitLocker key before the test.** About 5 minutes, with a USB 3 disk or a fast stick (most SSDs in a USB case and newer sticks speak UAS) in a blue USB 3 port.

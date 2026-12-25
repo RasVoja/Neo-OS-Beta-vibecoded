@@ -120,10 +120,20 @@ fn verdict(d: &Dev) -> (Mark, &'static str, &'static str) {
             "Intel LAN: e1000, e1000e, igb, igc (NET says if this one is driven)",
         ),
         0x0200 if v == 0x1AF4 => (Mark::Needs, "virtio mreža: kasnije", "virtio network: later"),
+        0x0200 if v == 0x10EC && matches!(id, 0x8168 | 0x8161 | 0x8125 | 0x3000) => (
+            Mark::Works,
+            "Realtek LAN RTL8111/8168/8125: Fortress drajver (još neproban na pravom čipu; NET kaže da li radi)",
+            "Realtek LAN RTL8111/8168/8125: Fortress driver (not yet tried on a real chip; NET says if it works)",
+        ),
         0x0200 if v == 0x10EC => (
             Mark::Needs,
-            "Realtek LAN (r8169): drajver iz Linux kutije, deo 2 koraka 625",
-            "Realtek LAN (r8169): driver from the Linux box, step 625 part 2",
+            "Realtek LAN (ostali čipovi): kasnije",
+            "Realtek LAN (other chips): later",
+        ),
+        0x0200 if v == 0x1D6A && id & 0xFF == 0xC0 => (
+            Mark::Works,
+            "Marvell AQtion AQC113: Fortress drajver (još neproban na pravoj kartici)",
+            "Marvell AQtion AQC113: Fortress driver (not yet tried on a real card)",
         ),
         0x0200 => (Mark::Needs, "LAN: drajver dolazi u koraku 625", "LAN: driver comes with step 625"),
         0x0280 => (
@@ -275,9 +285,9 @@ const OFFERS: [Offer; 7] = [
     },
     Offer {
         when: |d| d.class >> 8 == 0x0200 && d.vendor == 0x10EC,
-        what: ("Realtek LAN drajver i firmver", "Realtek LAN driver and firmware"),
-        based: "r8169 (Linux)",
-        licence: "GPL-2.0 + redistributable rtl_nic",
+        what: ("Realtek LAN firmver za PHY (RTL8125 do 2,5 Gb/s)", "Realtek LAN PHY firmware (RTL8125 up to 2.5 Gb/s)"),
+        based: "rtl_nic",
+        licence: "redistributable (Realtek)",
         source: "Linux box (kernel.org)",
         size: "~0.3 MB",
     },
