@@ -1964,6 +1964,16 @@ Italijanski (koraci 1315 do 1320, 7,75 č-m) radi se u završnoj rundi 1.0, kad 
 
 1.0 raste za **2 č-m**, 1.1 za **2 č-m** plus premeštene 722 i 1018. Sledeći slobodan korak 1430.
 
+**Dodato 25. decembra 2026 (vlasnik: *„Da li bi za potpuni future look mogli da uradimo 2D/2.5D/3D Matrix temu?”*, pa *„Upiši sva tri sloja”*):** izgled **Kod** (EN *Code*), naše ime i naša kiša srpske ćirilice i latinice. Menja se samo izgled, nikad raspored ni dugmad (GUI pravilo).
+
+| Korak | Šta | Verzija | Veličina |
+| --- | --- | --- | --- |
+| 1430 | **Kod, 2D** (novo): zeleno na crnom, odsečeni uglovi, HUD okviri, tanke neonske linije, mreža u pozadini, monospace brojke, kiša slova kao pozadina i čuvar ekrana; crta procesor, kao Opsidijan 1427 | 1.0 | 1,5 č-m |
+| 1431 | **Kod, 2.5D** (novo): Soba (798) u Kod izgledu, prozori kao paneli u dubini, kiša iza njih; neo-25dgui, softverski | 1.0 | 1,5 č-m |
+| 1432 | **Kod, 3D** (novo): prava dubina, svetleće ivice, prolaz kroz kod pri pokretanju; na Arc GPU-u (posle 1267b) | 1.2 | 3 č-m |
+
+Inspirisano: futuristički HUD kompleti za interfejs (Figma zajednica, 2024) i ekrani sa padajućim kodom iz naučne fantastike 1990-ih. 1.0 raste za **3 č-m**, 1.2 za **3 č-m**. Sledeći slobodan korak 1433.
+
 ## Inspiracije → koraci
 
 Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori označeni sa „treba proveriti” na tematskim stranama ostaju takvi i ovde.

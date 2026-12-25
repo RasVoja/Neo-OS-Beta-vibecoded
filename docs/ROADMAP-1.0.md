@@ -1964,6 +1964,16 @@ Italian (steps 1315 to 1320, 7.75 pm) is done in the 1.0 closing round, after th
 
 1.0 grows by **2 pm**, 1.1 by **2 pm** plus the moved 722 and 1018. Next free step 1430.
 
+**Added on 25 December 2026 (the owner: *"For a fully future look, could we do a 2D/2.5D/3D Matrix-like theme?"*, then *"Write all three layers"*):** the look **Code** (SR *Kod*), our own name and our own rain of Serbian Cyrillic and Latin letters. Only the look changes, never the order or the buttons (the GUI rule).
+
+| Step | What | Version | Size |
+| --- | --- | --- | --- |
+| 1430 | **Code, 2D** (new): green on black, cut corners, HUD frames, thin neon lines, a grid behind, monospace figures, a rain of letters as the backdrop and as a screen saver; drawn by the processor, like Obsidian 1427 | 1.0 | 1.5 pm |
+| 1431 | **Code, 2.5D** (new): the Room (798) in the Code look, windows as panels in depth with the rain behind them; neo-25dgui, software | 1.0 | 1.5 pm |
+| 1432 | **Code, 3D** (new): real depth, glowing edges, a pass through the code at start; on the Arc GPU (after 1267b) | 1.2 | 3 pm |
+
+Inspired by: the futuristic HUD interface kits (Figma community, 2024) and the falling-code screens of 1990s science fiction. 1.0 grows by **3 pm**, 1.2 by **3 pm**. Next free step 1433.
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.
