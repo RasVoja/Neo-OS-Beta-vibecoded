@@ -19,17 +19,13 @@ use neo_rt::println;
 
 fn write_cfg(bench: bool) -> bool {
     let sr = tr("sr", "en").as_str() == "sr";
-    let mut out = [0u8; 64];
-    let mut n = 0;
-    for part in [
-        "arena22.cfg".as_bytes(),
-        if sr { b"lang sr\n" } else { b"lang en\n" },
-        if bench { b"mode bench\n" } else { b"mode play\n" },
-    ] {
-        out[n..n + part.len()].copy_from_slice(part);
-        n += part.len();
-    }
-    neo_rt::put(VOLUMES[RAM].1, &out[..n], "arena22.cfg".len()).is_ok()
+    let mut t = crate::Txt::new();
+    t.push("arena22.cfg");
+    t.push(if sr { "lang sr\n" } else { "lang en\n" });
+    t.push(if bench { "mode bench\n" } else { "mode play\n" });
+    // Step 797: where the game's sound goes and how loud (GAMESOUND).
+    crate::gamesound::cfg_lines(&mut t);
+    neo_rt::put(VOLUMES[RAM].1, t.as_str().as_bytes(), "arena22.cfg".len()).is_ok()
 }
 
 /// Starts the game's program with RAM: as its handle 0; its exit code.
@@ -119,6 +115,13 @@ pub fn command(shell: &mut Shell, arg: &str) {
             value(out, "objects")
         );
         println!(
+            "  {} {} ms ({} {}, neo-3dsound).",
+            tr("Zvuk: 10 miksova svih 8 zvukova za", "Sound: 10 mixes of all 8 sounds in"),
+            value(out, "mix10_ms"),
+            value(out, "mix_frames"),
+            tr("okvira po miksu", "frames a mix")
+        );
+        println!(
             "  {}",
             tr(
                 "Put crtanja: procesor (CPU). OpenGL i Vulkan putevi dolaze sa koracima 1255 do 1257.",
@@ -142,8 +145,8 @@ pub fn command(shell: &mut Shell, arg: &str) {
     println!(
         "{}",
         tr(
-            "Arena 22: Prvi dan. Strelice ili W A S D, Space puca, Ctrl+Space ili X drugo oružje, H savet, Esc pauza.",
-            "Arena 22: Day One. Arrows or W A S D, Space fires, Ctrl+Space or X the second weapon, H a hint, Esc pauses."
+            "Arena 22: Prvi dan. Strelice ili W A S D, Space puca, Ctrl+Space ili X drugo oružje, klik nišani i puca, H savet, M zvuk, Esc pauza.",
+            "Arena 22: Day One. Arrows or W A S D, Space fires, Ctrl+Space or X the second weapon, a click aims and fires, H a hint, M sound, Esc pauses."
         )
     );
     let Some(code) = start(shell) else { return };

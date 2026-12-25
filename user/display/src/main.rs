@@ -3931,6 +3931,11 @@ const MGROUPS: [((&str, &str), &[MAct]); 22] = [
             MAct::Dos("arena22", ("Arena 22: Prvi dan", "Arena 22: Day One")),
             MAct::Dos("trophy list", ("Moja odličja (TROPHY)", "My awards (TROPHY)")),
             MAct::X(&MAct::Dos("arena22 bench", ("Arena 22: proba brzine (BENCH)", "Arena 22: speed test (BENCH)"))),
+            // Step 797: the games' sound.
+            MAct::Dos("gamesound test", ("Proba zvuka igara (GAMESOUND)", "Game sound test (GAMESOUND)")),
+            MAct::Dos("gamesound headphones", ("Zvuk igara: slušalice", "Game sound: headphones")),
+            MAct::Dos("gamesound speakers", ("Zvuk igara: zvučnici", "Game sound: speakers")),
+            MAct::X(&MAct::Dos("gamesound off", ("Zvuk igara: isključen", "Game sound: off"))),
         ],
     ),
 ];
@@ -4669,6 +4674,14 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             &["trophy mode off", "trophy mode quiet", "trophy mode full"],
         ),
         Ctl::Open(("Moja odličja", "My awards"), "trophy list"),
+        // Step 797: where the games' sound goes and how loud (GAMESOUND).
+        Ctl::Choice(
+            ("Zvuk igara", "Game sound"),
+            &[("Isključen", "Off"), ("Zvučnici", "Speakers"), ("Slušalice", "Headphones")],
+            18,
+            &["gamesound off", "gamesound speakers", "gamesound headphones"],
+        ),
+        Ctl::Slider(("Glasnoća igara", "Game volume"), 19, 0, 100, "gamesound volume ", ("%", "%")),
     ],
     &[
         Ctl::Choice(
@@ -4732,6 +4745,8 @@ fn prefs_now(id: u8) -> Option<u64> {
         15 => Some(MENU_FAVS.load(Ordering::Relaxed)),
         16 => Some(PREFS_MENU.load(Ordering::Relaxed)),
         17 => Some(awards::MODE.load(Ordering::Relaxed)),
+        18 => Some(GAME_SOUND.load(Ordering::Relaxed)),
+        19 => Some(GAME_VOLUME.load(Ordering::Relaxed)),
         _ => None,
     }
 }
@@ -5241,6 +5256,11 @@ fn prefs_click(p: (i32, i32)) -> (bool, PrefsDo, Option<Rect>) {
     (true, PrefsDo::Nothing, None)
 }
 
+/// The games' sound as Neo DOS told it (step 797): 0 off, 1 speakers,
+/// 2 headphones; and the volume.
+static GAME_SOUND: AtomicU64 = AtomicU64::new(1);
+static GAME_VOLUME: AtomicU64 = AtomicU64::new(70);
+
 /// A menu choice takes effect on the desk at once; Neo DOS then keeps it.
 fn prefs_local(id: u8, v: u64) {
     match id {
@@ -5248,6 +5268,8 @@ fn prefs_local(id: u8, v: u64) {
         14 => menu_setting(5, v),
         15 => menu_setting(6, v),
         17 => awards::MODE.store(v.min(2), Ordering::Relaxed),
+        18 => GAME_SOUND.store(v.min(2), Ordering::Relaxed),
+        19 => GAME_VOLUME.store(v.min(100), Ordering::Relaxed),
         _ => {}
     }
 }
@@ -10922,6 +10944,13 @@ fn neo_main() -> i64 {
                         if PREFS_OPEN.load(Ordering::Relaxed) != 0 {
                             add(prefs_at());
                         }
+                    }
+                }
+                neo_rt::GAMESOUND => {
+                    GAME_SOUND.store(m.a0.min(2), Ordering::Relaxed);
+                    GAME_VOLUME.store(m.a1.min(100), Ordering::Relaxed);
+                    if PREFS_OPEN.load(Ordering::Relaxed) != 0 {
+                        add(prefs_at());
                     }
                 }
                 neo_rt::TROPHY => {

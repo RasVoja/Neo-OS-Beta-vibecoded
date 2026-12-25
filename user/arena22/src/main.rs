@@ -9,7 +9,12 @@
 //! - `mode play` (the default) or `mode bench`: the speed test draws the
 //!   demo for 300 frames as fast as it can and writes `arena22.out`
 //!   (frames, the first frame's time, the whole time, the most objects
-//!   drawn), which `ARENA22 BENCH` reads.
+//!   drawn, and how long one mix of every sound took), which `ARENA22
+//!   BENCH` reads;
+//! - `sound off`, `sound speakers` or `sound headphones` and `volume 0`
+//!   to `100` (`GAMESOUND`, step 797): the sounds are placed in the arena
+//!   by `neo-3dsound` and played with `neo_rt::play_mix`, which does not
+//!   wait; M changes the sound while playing.
 //!
 //! It returns the awards the day earned (bit k = `neo_trophy::DAY_ONE[k]`)
 //! plus 1 << 16 when the day was finished; Neo DOS gives the awards
@@ -18,6 +23,7 @@
 #![no_std]
 #![no_main]
 
+use neo_3dsound::{Mixer, Out, Place, Sfx, MAX_FRAMES, RATE};
 use neo_arena22::{draw, Game, Input, Key, Paint, H, HZ, W};
 use neo_gfx::{Event, Window};
 use neo_rt::Error;
@@ -44,8 +50,41 @@ impl Paint for Pen<'_> {
     }
 }
 
-/// The settings Neo DOS left in RAM:arena22.cfg: Serbian?, the speed test?
-fn settings() -> (bool, bool) {
+/// What Neo DOS left in RAM:arena22.cfg.
+struct Settings {
+    sr: bool,
+    bench: bool,
+    out: Out,
+    volume: u8,
+}
+
+/// The mix handed to the system (0.9 s, stereo).
+static mut MIX: [i16; 2 * MAX_FRAMES] = [0; 2 * MAX_FRAMES];
+
+fn mix_buf() -> &'static mut [i16; 2 * MAX_FRAMES] {
+    // One thread; the buffer is only used between two calls.
+    unsafe { &mut *core::ptr::addr_of_mut!(MIX) }
+}
+
+/// The sounds of this tick into the mixer; when any started, the mix from
+/// now on goes to the system (it replaces what was playing).
+fn hear(g: &mut Game, m: &mut Mixer) {
+    let mut fresh = false;
+    for &(s, x, y) in g.take_sounds() {
+        fresh |= m.play(s, Place::new(x, y, 0));
+    }
+    m.listener = Place::new(g.px, g.py, 0);
+    if fresh {
+        let buf = mix_buf();
+        let n = m.render(buf);
+        if n > 0 {
+            let _ = neo_rt::play_mix(DIR, &mut buf[..2 * n]);
+        }
+    }
+    m.advance(RATE as usize / HZ as usize);
+}
+
+fn settings() -> Settings {
     let mut buf = [0u8; 128];
     let n = match neo_rt::open(DIR, "arena22.cfg") {
         Ok(f) => {
@@ -56,17 +95,18 @@ fn settings() -> (bool, bool) {
         Err(_) => 0,
     };
     let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
-    let mut sr = true;
-    let mut bench = false;
+    let mut st = Settings { sr: true, bench: false, out: Out::Speakers, volume: 70 };
     for line in text.lines() {
         let mut w = line.split_whitespace();
         match (w.next(), w.next()) {
-            (Some("lang"), Some(l)) => sr = !l.eq_ignore_ascii_case("en"),
-            (Some("mode"), Some(m)) => bench = m.eq_ignore_ascii_case("bench"),
+            (Some("lang"), Some(l)) => st.sr = !l.eq_ignore_ascii_case("en"),
+            (Some("mode"), Some(m)) => st.bench = m.eq_ignore_ascii_case("bench"),
+            (Some("sound"), Some(o)) => st.out = Out::parse(o).unwrap_or(Out::Speakers),
+            (Some("volume"), Some(v)) => st.volume = v.parse::<u8>().unwrap_or(70).min(100),
             _ => {}
         }
     }
-    (sr, bench)
+    st
 }
 
 fn clock() -> (u64, u64) {
@@ -96,6 +136,17 @@ fn bench(win: &Window, sr: bool) -> Result<i64, Error> {
         }
     }
     let total = ms_since(start);
+    // One mix of every sound at once, the way a busy moment sounds.
+    let (t0, _) = clock();
+    let mut m = Mixer::new(Out::Headphones, 70);
+    for (k, s) in Sfx::ALL.into_iter().enumerate() {
+        m.play(s, Place::new(k as i32 * 300 - 1200, -400, 0));
+    }
+    let mut frames = 0;
+    for _ in 0..10 {
+        frames = m.render(mix_buf());
+    }
+    let mix = ms_since(t0);
     let mut out = [0u8; 200];
     let mut n = 0;
     let mut put = |s: &[u8]| {
@@ -104,7 +155,14 @@ fn bench(win: &Window, sr: bool) -> Result<i64, Error> {
         n += k;
     };
     put(b"arena22.out");
-    for (key, v) in [("frames", BENCH_FRAMES), ("first_ms", first), ("total_ms", total), ("objects", most as u64)] {
+    for (key, v) in [
+        ("frames", BENCH_FRAMES),
+        ("first_ms", first),
+        ("total_ms", total),
+        ("objects", most as u64),
+        ("mix10_ms", mix),
+        ("mix_frames", frames as u64),
+    ] {
         put(key.as_bytes());
         put(b" ");
         let mut t = [0u8; 20];
@@ -141,6 +199,8 @@ struct Keys {
     hold: u32,
     fire: u32,
     fire2: u32,
+    /// M was typed: the next sound setting.
+    sound_key: bool,
 }
 
 /// Ticks a typed direction stays held (longer than the key repeat's
@@ -192,6 +252,10 @@ impl Keys {
             b'p' | b'P' => g.key(Key::Esc),
             b'q' | b'Q' if matches!(g.phase, neo_arena22::Phase::Title | neo_arena22::Phase::End) => false,
             b'1'..=b'3' => g.key(Key::Num(b - b'0')),
+            b'm' | b'M' => {
+                self.sound_key = true;
+                true
+            }
             _ => true,
         }
     }
@@ -249,14 +313,17 @@ const fn neo_keys_ctrl() -> u64 {
 }
 
 fn run() -> Result<i64, Error> {
-    let (sr, bench_mode) = settings();
+    let st = settings();
     let win = Window::open("Arena 22", W, H)?;
-    if bench_mode {
-        return bench(&win, sr);
+    if st.bench {
+        return bench(&win, st.sr);
     }
     let (now, hz) = clock();
-    let mut g = Game::new(now as u32 ^ 0x2126, sr);
-    let mut keys = Keys { esc: 0, esc_wait: 0, dx: 0, dy: 0, hold: 0, fire: 0, fire2: 0 };
+    let mut g = Game::new(now as u32 ^ 0x2126, st.sr);
+    let mut mixer = Mixer::new(st.out, st.volume);
+    // Into the screen: the far side of the arena (small x + y).
+    mixer.facing = (-256, -256);
+    let mut keys = Keys { esc: 0, esc_wait: 0, dx: 0, dy: 0, hold: 0, fire: 0, fire2: 0, sound_key: false };
     // One game tick every 1/50 s, in the system's timer ticks.
     let per = (hz / HZ as u64).max(1);
     let mut quiet = 0u32;
@@ -278,7 +345,23 @@ fn run() -> Result<i64, Error> {
         if !go {
             break;
         }
+        if keys.sound_key {
+            keys.sound_key = false;
+            mixer.out = match mixer.out {
+                Out::Off => Out::Speakers,
+                Out::Speakers => Out::Headphones,
+                Out::Headphones => Out::Off,
+            };
+            const SAID: [(&str, &str); 3] = [
+                ("Zvuk: isključen (M)", "Sound: off (M)"),
+                ("Zvuk: zvučnici (M)", "Sound: speakers (M)"),
+                ("Zvuk: slušalice (M)", "Sound: headphones (M)"),
+            ];
+            g.hint = Some(SAID[mixer.out as usize]);
+            g.hint_ticks = 2 * HZ as i32;
+        }
         g.step(input);
+        hear(&mut g, &mut mixer);
         draw(&g, &mut Pen(&win.canvas));
         win.drawn()?;
         quiet = quiet.saturating_add(1);

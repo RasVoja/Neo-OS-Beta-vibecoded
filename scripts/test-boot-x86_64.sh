@@ -3543,6 +3543,41 @@ extra=""
 expect "^Arena 22: Day One. Arrows or W A S D, Space fires"
 expect "arena22 0.1 (24.12.2026)"
 
+# Steps 796 and 797: the 2.5D library under Arena 22 and its sound.
+# GAMESOUND keeps where the games' sound goes and how loud; its TEST
+# plays a zap on the left, in front and on the right through the kernel's
+# stereo call that does not wait (49); the WAV shows the left side first
+# and the right side last. BENCH also times the mixer.
+wav=$(mktemp --suffix=.wav)
+fresh_disk
+extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0"
+input='gamesound headphones\rgamesound volume 90\rgamesound\rgamesound test\rarena22 bench\rbasic GAMESOUND SPEAKERS\rendcli\r'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "GAMESOUND: exit status $status, expected 33"
+expect "^Game sound: headphones, volume 90 %."
+expect "^Game sound test: a zap on the left, in front, then on the right. (Playing a stereo mix: 21600 frames, 900 ms.)"
+expect "^  Sound: 10 mixes of all 8 sounds in [0-9]* ms ([0-9]* frames a mix, neo-3dsound)."
+expect "^Game sound: speakers, volume 90 %."
+python3 - "$wav" <<'PY' || fail "GAMESOUND TEST did not go from left to right"
+import struct, sys, wave
+w = wave.open(sys.argv[1])
+d = w.readframes(w.getnframes())
+n = len(d) // 4
+lr = [struct.unpack_from("<hh", d, 4 * i) for i in range(n)]
+loud = [i for i, (l, r) in enumerate(lr) if max(abs(l), abs(r)) > 800]
+assert loud, "silence"
+rate = w.getframerate()
+a = loud[0]
+def e(ch, s, t):
+    return sum(abs(lr[i][ch]) for i in range(a + int(s * rate), min(n, a + int(t * rate))))
+assert e(0, 0, 0.12) > 2 * e(1, 0, 0.12), ("the first zap is not on the left", e(0, 0, 0.12), e(1, 0, 0.12))
+assert e(1, 0.5, 0.62) > 2 * e(0, 0.5, 0.62), ("the last zap is not on the right", e(0, 0.5, 0.62), e(1, 0.5, 0.62))
+assert loud[-1] - a < 1.0 * rate, ("the test is longer than its 0.9 s", loud[-1] - a)
+PY
+rm -f "$wav"
+
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as
 # pages), as a tester would read them on a real PC's screen.

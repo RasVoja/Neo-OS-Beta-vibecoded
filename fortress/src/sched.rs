@@ -265,6 +265,9 @@ pub fn timer_tick() {
             None => false,
         }
     };
+    // A game's sound that has played stops (step 797).
+    #[cfg(target_arch = "x86_64")]
+    crate::hda::tick(now);
     // The state snapshot's beat (step 698), on the x86_64 timer.
     #[cfg(target_arch = "x86_64")]
     {
