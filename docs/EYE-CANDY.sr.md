@@ -225,6 +225,8 @@ Vlasnik (12:50 po beogradskom vremenu): *„Senke, efekti i eye candy elementi k
 | 434 | ms po slici za svaki efekat, traka budžeta, gašenje onog što košta previše | red *probaj Puno* na klasi 3 | 0,3 / 0,2 |
 | | **Ukupno** | | **2,9 / 1,7** |
 
+**Kodirano u rundi 44 (25. decembar 2026):** E13 senke sa providnošću (Mirno i Puno), E9 zatamni neaktivne (Puno), E30 noćno svetlo (`NOCNO`), E29 lupa (`LUPA`), E33 Galaksija CRT na Neo DOS prozoru (`CRT`); probano u QEMU. Još otvoreno u delu (a): E1, E5, E8, E16, E17, lako zamućenje, E21, E22, E25, E26, traka budžeta.
+
 Kodira se u rundi 44 zajedno sa ostatkom Puma koraka (991 do 998); deo (b) čim 3D proradi na Arc B580.
 
 ## 10. Koje klase prve (odlučeno)

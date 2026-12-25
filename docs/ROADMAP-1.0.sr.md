@@ -99,7 +99,24 @@ Pa onda:
 
 Zbirovi se ne menjaju: 429 do 434 ostaju 4,6 č-m (2,9 sada, 1,7 kasnije), a Puma koraci zadržavaju svojih 6,5 č-m u 1.0. Korak 612 (animirane pozadine) ostaje poslednji.
 
-**Posle runde 44: provera licence System 7, pa AROS API i Scalos** (vlasnik, 25. decembar 2026, 13:01 po beogradskom vremenu: *„Proveri licencu i stavi u naredni korak za kodiranje”*; 13:03: *„Samo ScalOS i AROS API ubaci, Zune, Wanderer, Dopus možeš da ostaviš za kasnije”*). Novih brojeva koraka nema: procena System 7 je korak 1014 (C3), sloj AROS API-ja je A1 (1003), a Scalos je A7 (1009) u docs/AMIGA. Ostale Amiga stavke (A2 Shell, A3 Zune, A4 Wanderer, A5 Directory Opus, A6 Galileo, A8 FS-UAE, A9 Janus-UAE) ostaju u planu za kasnije. Licence ostaju odvojene: projekti pod APL 1.1 i GPL-2.0-only idu kao zasebni programi, nikad spojeni sa Neo GPLv3 kodom.
+**Runda 45: GEOS ideje, odmah posle runde 44** (vlasnik, 25. decembar 2026, 13:06 po beogradskom vremenu: *„1066 do 1070, 1078 ... 1074 do 1077 ... UBACI”*, i 13:07: *„Stavi ih u naredni slobodan red za kodiranje”*). Bez novih brojeva koraka (docs/GEOS-PROPOSAL, odeljak 5). Idu pre provere System 7 i MorphOS runde. Svi su koraci 1.1 ili 1.3 kodirani ranije, pa se njihovi sati **ne računaju** u 1.0 i zbirovi se ne menjaju; menja se samo redosled.
+
+| Red | Korak | Šta (krajnji korisnik) | Napredni korisnik | Verzija | Oko |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1066 | G1 Albumi isečaka u Isečcima: imenovani albumi slika i teksta, listaju se stranu po stranu | `CLIPS ALBUM`, albumi kao fajlovi na `DH0:` | 1.1, ranije | 0,5 č-m |
+| 2 | 1067 | G2 Pomoćni programi u svakom programu: Kalkulator, Beleške, Sat, Isečci, Podešavanja iz krajnjeg levog menija | `ACCESSORY <ime>`, jedan spisak za sve programe | 1.1, ranije | 1 č-m |
+| 3 | 1070 | G5 Korisnički nivoi: Početnik, Srednji, Napredni u svakom programu | `LEVEL`, vezano za dečji, običan i pro profil | 1.1, ranije | 1,5 č-m |
+| 4 | 1068 | G3 Spajanje pošte u Quill-u i Pismu: pisma, nalepnice, koverte iz tabele | `MERGE`, redosled adrese po Pošti Srbije | 1.1, ranije | 1,5 č-m |
+| 5 | 1069 | G4 Editor bitmap fontova: piksel fontovi za GEOS, ICE i Spectrum izglede | `FONTEDIT`, snima u `FONTS:`, srpski kurzivni oblici | 1.1, ranije | 1 č-m |
+| 6 | 1078 | Promotivni materijali za vlasnike Commodore-a: stranica, PDF od 2 strane, kratak video | svaka funkcija označena *u ISO-u danas* ili *stiže* | 1.1, ranije | 0,5 č-m |
+| 7 | 1074 | G9 Režim stranice u Quill-u: glavne strane, povezani okviri teksta, tekst oko slika | `QUILL PAGE`, šablon školskih novina | 1.3, ranije | 2 č-m |
+| 8 | 1075 | G10 Nacrtaj svoj obrazac u Zbirci, pa popunjavaj zapise | `FORM`, pretraga popunjavanjem iste kartice | 1.3, ranije | 1,5 č-m |
+| 9 | 1076 | G11 Bilo koji uređaj kao pokazivač: miš, džojped, tablet, dodir | `POINTER <uređaj>`, jedan drajver po uređaju u `DEVS:` | 1.3, ranije | 1 č-m |
+| 10 | 1077 | G12 FreeGEOS u Arkadi, opcioni paket u DOSBox-u | `ARCADE FREEGEOS`, Apache-2.0, kao poseban program | 1.3, ranije | 2 č-m |
+
+Zajedno 1066 do 1070 i 1078 su 6 č-m (1.1), a 1074 do 1077 su 6,5 č-m (1.3). Odmah može da se kodira: 1066, 1067, 1070, 1068 (tekstualni deo), 1069, materijali 1078; 1074 i 1075 se oslanjaju na Quill i DreamCatcher tabele; 1076 traži korak 1391 za džojpede i drajver za tablet; 1077 traži DOSBox u Arkadi, pa može ostati plan do tada. Koraci 1071 do 1073 i 1079 (1.2) nisu traženi i ostaju na svom mestu.
+
+**Posle rundi 44 i 45: provera licence System 7, pa AROS API i Scalos** (vlasnik, 25. decembar 2026, 13:01 po beogradskom vremenu: *„Proveri licencu i stavi u naredni korak za kodiranje”*; 13:03: *„Samo ScalOS i AROS API ubaci, Zune, Wanderer, Dopus možeš da ostaviš za kasnije”*). Novih brojeva koraka nema: procena System 7 je korak 1014 (C3), sloj AROS API-ja je A1 (1003), a Scalos je A7 (1009) u docs/AMIGA. Ostale Amiga stavke (A2 Shell, A3 Zune, A4 Wanderer, A5 Directory Opus, A6 Galileo, A8 FS-UAE, A9 Janus-UAE) ostaju u planu za kasnije. Licence ostaju odvojene: projekti pod APL 1.1 i GPL-2.0-only idu kao zasebni programi, nikad spojeni sa Neo GPLv3 kodom.
 
 | Red | Šta | Korak | Licenca | Čeka | Oko |
 | --- | --- | --- | --- | --- | --- |
@@ -107,9 +124,9 @@ Zbirovi se ne menjaju: 429 do 434 ostaju 4,6 č-m (2,9 sada, 1,7 kasnije), a Pum
 | 2 | A1 **sloj AmigaOS API-ja** iz AROS-a (exec, dos, intuition, graphics, icon, workbench) na Neo-u: Amiga programi prevedeni iz izvornog koda rade direktno | 1003 | APL 1.1, zaseban program | prelazak na Genode (odluka 0001); deo koji radi na Neo-u može da se prouči i proba ranije | 60 č-m |
 | 3 | A7 **Scalos**: klasičan Amiga sto sa svojim ikonama i dodacima, kao izbor pored Neo stola | 1009 | BSD, GPL-2.0, LGPL-2.0 (po fajlu) | A1 | 8 č-m |
 
-Šta može da se kodira odmah posle runde 44: 1014. A1 se planira i proba sledeći, a pravi posle Genode-a; Scalos dolazi na njega. Ovi koraci su već bili u 1.0, pa se zbir ne menja, samo red. Produkcija u Gramofonu ide posle 1014 i MorphOS runde ispod.
+Šta može da se kodira odmah posle runde 45: 1014. A1 se planira i proba sledeći, a pravi posle Genode-a; Scalos dolazi na njega. Ovi koraci su već bili u 1.0, pa se zbir ne menja, samo red. Produkcija u Gramofonu ide posle 1014 i MorphOS runde ispod.
 
-**Runda 45: sve iz MorphOS-a što još nije kodirano** (vlasnik, 25. decembar 2026, 13:04 po beogradskom vremenu: *„Ubaci sve nekodirano u narednu rundu”*). Shvaćeno kao MorphOS spisak, koraci 759 do 778 i 786 (docs/MORPHOS); ide odmah posle runde 44 i provere System 7 (1014), pre AROS API-ja. Novih brojeva koraka nema. Pretpostavka: koraci iz 1.1 sa spiska (Sheet polovina 766, 767, 774, 775, 778, 786) povlače se ranije kao kod Pera i NeoFilm-a, i kao i oni ne ulaze u procenat za 1.0.
+**Runda 46: sve iz MorphOS-a što još nije kodirano** (vlasnik, 25. decembar 2026, 13:04 po beogradskom vremenu: *„Ubaci sve nekodirano u narednu rundu”*). Shvaćeno kao MorphOS spisak, koraci 759 do 778 i 786 (docs/MORPHOS); ide posle runde 45 (GEOS) i provere System 7 (1014), pre AROS API-ja. Novih brojeva koraka nema. Pretpostavka: koraci iz 1.1 sa spiska (Sheet polovina 766, 767, 774, 775, 778, 786) povlače se ranije kao kod Pera i NeoFilm-a, i kao i oni ne ulaze u procenat za 1.0.
 
 | Korak | Još otvoreno (prvi delovi kodirani u rundama 2 do 13) | Bez Linux kutije | Verzija | Oko (otvoreni deo) |
 | --- | --- | --- | --- | --- |

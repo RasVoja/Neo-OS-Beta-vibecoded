@@ -99,7 +99,24 @@ Then:
 
 The totals do not change: 429 to 434 stay 4.6 pm (2.9 now, 1.7 later), and the Puma steps keep their 6.5 pm in 1.0. Step 612 (animated backdrops) stays last.
 
-**After round 44: System 7 licence check, then the AROS API and Scalos** (owner, 25 December 2026, 13:01 Belgrade: *"Check the licence and put it in the next coding step"*; 13:03: *"Put in only Scalos and the AROS API; Zune, Wanderer and DOpus can wait"*). No new step numbers: the System 7 evaluation is step 1014 (C3), the AROS API layer is A1 (1003) and Scalos is A7 (1009) in docs/AMIGA. The other Amiga items (A2 Shell, A3 Zune, A4 Wanderer, A5 Directory Opus, A6 Galileo, A8 FS-UAE, A9 Janus-UAE) stay in the plan for later. The licences stay apart: APL 1.1 and GPL-2.0-only projects ship as separate programs, never merged into Neo's GPLv3 code.
+**Round 45: the GEOS ideas, right after round 44** (owner, 25 December 2026, 13:06 Belgrade: *"1066 to 1070, 1078 ... 1074 to 1077 ... PUT IN"*, and 13:07: *"Put them in the next free coding slot"*). No new step numbers (docs/GEOS-PROPOSAL, section 5). They come before the System 7 check and the MorphOS round. All of them are 1.1 or 1.3 steps coded early, so their hours are **not counted** toward 1.0 and the totals do not change; only the order does.
+
+| Order | Step | What (end user) | Power user | Version | About |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1066 | G1 Scrap albums in Clips: named albums of pictures and text, leafed page by page | `CLIPS ALBUM`, albums as files in `DH0:` | 1.1, early | 0.5 pm |
+| 2 | 1067 | G2 Desk accessories in every program: Calculator, Notes, Clock, Clips, Prefs from the leftmost menu | `ACCESSORY <name>`, one list for all programs | 1.1, early | 1 pm |
+| 3 | 1070 | G5 User levels: Beginner, Intermediate, Advanced in every program | `LEVEL`, tied to the kid, normal and pro profiles | 1.1, early | 1.5 pm |
+| 4 | 1068 | G3 Mail merge in Quill and Letter: letters, labels, envelopes from a table | `MERGE`, Post of Serbia address order | 1.1, early | 1.5 pm |
+| 5 | 1069 | G4 Bitmap font editor: pixel fonts for the GEOS, ICE and Spectrum looks | `FONTEDIT`, saved into `FONTS:`, Serbian italic forms | 1.1, early | 1 pm |
+| 6 | 1078 | Promotion materials for Commodore owners: page, 2-page PDF, short video | each feature marked *in the ISO today* or *coming* | 1.1, early | 0.5 pm |
+| 7 | 1074 | G9 Page mode in Quill: master pages, linked text frames, text around pictures | `QUILL PAGE`, school paper template | 1.3, early | 2 pm |
+| 8 | 1075 | G10 Draw your own form in Collection, then fill in records | `FORM`, search by filling the same card | 1.3, early | 1.5 pm |
+| 9 | 1076 | G11 Any device as the pointer: mouse, game pad, tablet, touch | `POINTER <device>`, one driver per device in `DEVS:` | 1.3, early | 1 pm |
+| 10 | 1077 | G12 FreeGEOS in Arcade, an optional package in DOSBox | `ARCADE FREEGEOS`, Apache-2.0, kept as a separate program | 1.3, early | 2 pm |
+
+Together 1066 to 1070 and 1078 are 6 pm (1.1) and 1074 to 1077 are 6.5 pm (1.3). What can be coded at once: 1066, 1067, 1070, 1068 (text part), 1069, 1078 materials; 1074 and 1075 build on Quill and the DreamCatcher tables; 1076 needs the game pad step 1391 and a tablet driver; 1077 needs DOSBox in Arcade, so it may stay a plan until then. Steps 1071 to 1073 and 1079 (1.2) were not asked for and keep their place.
+
+**After rounds 44 and 45: System 7 licence check, then the AROS API and Scalos** (owner, 25 December 2026, 13:01 Belgrade: *"Check the licence and put it in the next coding step"*; 13:03: *"Put in only Scalos and the AROS API; Zune, Wanderer and DOpus can wait"*). No new step numbers: the System 7 evaluation is step 1014 (C3), the AROS API layer is A1 (1003) and Scalos is A7 (1009) in docs/AMIGA. The other Amiga items (A2 Shell, A3 Zune, A4 Wanderer, A5 Directory Opus, A6 Galileo, A8 FS-UAE, A9 Janus-UAE) stay in the plan for later. The licences stay apart: APL 1.1 and GPL-2.0-only projects ship as separate programs, never merged into Neo's GPLv3 code.
 
 | Order | What | Step | Licence | Waits for | About |
 | --- | --- | --- | --- | --- | --- |
@@ -107,9 +124,9 @@ The totals do not change: 429 to 434 stay 4.6 pm (2.9 now, 1.7 later), and the P
 | 2 | A1 **AmigaOS API layer** from AROS (exec, dos, intuition, graphics, icon, workbench), hosted on Neo: Amiga programs rebuilt from source run natively | 1003 | APL 1.1, separate program | the move to Genode (decision 0001); the hosted part can be studied and prototyped before | 60 pm |
 | 3 | A7 **Scalos**: a classic Amiga desk with its icon handling and plugins, as an option beside the Neo desk | 1009 | BSD, GPL-2.0, LGPL-2.0 (settled file by file) | A1 | 8 pm |
 
-What can be coded right after round 44: 1014. A1 is planned and prototyped next, and built for real after Genode; Scalos comes on top of it. These steps were already in 1.0, so the total does not change; only the order does. Gramophone's Production follows 1014 and the MorphOS round below.
+What can be coded right after round 45: 1014. A1 is planned and prototyped next, and built for real after Genode; Scalos comes on top of it. These steps were already in 1.0, so the total does not change; only the order does. Gramophone's Production follows 1014 and the MorphOS round below.
 
-**Round 45: everything from MorphOS still not coded** (owner, 25 December 2026, 13:04 Belgrade: *"Put everything not coded into the next round"*). Read as the MorphOS list, steps 759 to 778 and 786 (docs/MORPHOS); it comes right after round 44 and the System 7 check (1014), before the AROS API. No new step numbers. Assumption: the 1.1 steps of the list (766 Sheet half, 767, 774, 775, 778, 786) are pulled forward the way Quill's and NeoFilm's were, and like them are not counted in the 1.0 percent.
+**Round 46: everything from MorphOS still not coded** (owner, 25 December 2026, 13:04 Belgrade: *"Put everything not coded into the next round"*). Read as the MorphOS list, steps 759 to 778 and 786 (docs/MORPHOS); it comes after round 45 (GEOS) and the System 7 check (1014), before the AROS API. No new step numbers. Assumption: the 1.1 steps of the list (766 Sheet half, 767, 774, 775, 778, 786) are pulled forward the way Quill's and NeoFilm's were, and like them are not counted in the 1.0 percent.
 
 | Step | Still open (first parts were coded in rounds 2 to 13) | Without the Linux box | Version | About (open part) |
 | --- | --- | --- | --- | --- |

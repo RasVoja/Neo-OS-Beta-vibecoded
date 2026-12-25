@@ -12,7 +12,7 @@ In Neo DOS the same chapter is `MANUAL GRAMOPHONE`. The lesson is `LEARN GRAMOPH
 | --- | --- |
 | Open Gramophone | Neo menu › Programs › Gramophone › *Gramophone · Disc (window)*, or `GRAMOPHONE [<folder>]` (SR `GRAMOFON`). Without a folder it takes the folder where you stopped, else `DH0:Music/` |
 | Get music | Put WAV files in `DH0:Music/` (or any folder, such as one on a stick: `GRAMOPHONE USB0:Music/`). `SAMPLES MAKE` makes twelve short sounds in `DH0:samples/` to try with |
-| Play | Up and down choose a track, Enter plays it. The disc turns and shows the track's number; the bar below shows the time |
+| Play | Up and down choose a track, Enter plays it. The disc turns and shows the track's number; the bar below shows the time, the flip cards the minutes and seconds, the VU needle how loud it is |
 | Pause and go on | Space; Space again goes on from the same second |
 | Next and previous | N and P; after the last track the disc stops |
 | Move in a track | Left and right: 5 seconds back and forward |

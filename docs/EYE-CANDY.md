@@ -225,6 +225,8 @@ The owner (12:50 Belgrade): *"Shadows, effects and eye candy elements that can w
 | 434 | ms per frame per effect, budget bar, switching off what costs too much | the *try Full* line on class 3 | 0.3 / 0.2 |
 | | **Total** | | **2.9 / 1.7** |
 
+**Coded in round 44 (25 December 2026):** E13 shadows with alpha (Calm and Full), E9 dim inactive (Full), E30 night light (`NIGHT`), E29 zoom lens (`ZOOM`), E33 Galaksija CRT on the Neo DOS window (`CRT`); tested in QEMU. Still open in the (a) part: E1, E5, E8, E16, E17, the light blur, E21, E22, E25, E26, the budget bar.
+
 Coded in round 44 together with the rest of the Puma steps (991 to 998); the (b) part as soon as 3D runs on the Arc B580.
 
 ## 10. Which classes first (decided)
