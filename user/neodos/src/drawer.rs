@@ -34,6 +34,14 @@ fn win() -> &'static mut Option<Window> {
     unsafe { &mut *core::ptr::addr_of_mut!(WIN) }
 }
 
+/// Closes the Drawer's window, so another Neo DOS window (UI WINDOW,
+/// step 617) can open: a program has one window.
+pub fn close_window() {
+    if let Some(w) = win().take() {
+        let _ = w.close();
+    }
+}
+
 /// Takes the Drawer's waiting events: the desk's close box closes it.
 pub fn poll() {
     let Some(w) = win().as_ref() else { return };

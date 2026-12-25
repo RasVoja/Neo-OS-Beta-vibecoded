@@ -605,6 +605,19 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cz. Neo Kit objects in a real window (25 December 2026, round 29)
+
+For the next update. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Neo DOS: `UI CLEAR`, `UI NEW check Zvuk`, `UI NEW slider`, `UI SET 1 value 40`, `UI NEW button U redu`, `UI WINDOW Probni` | a window *Probni* with *[ ] Zvuk*, a blue bar at 40 % and a button *U redu* (photo) |
+| 2 | Click *Zvuk*, then press Tab twice and the right arrow | *[x] Zvuk*; the slider's frame turns blue and the bar grows |
+| 3 | Click *U redu* (or press Esc) | the window closes; Neo DOS says *The window is closed*; `UI LIST` shows the new values |
+| 4 | `ABOUT neodos WINDOW` (SR `OPROGRAMU neodos PROZOR`) | the About window of Neo DOS on the desk: name, version, based on, licence, authors, *Manual*, *OK* (photo) |
+
+While the window is open Neo DOS waits for it (like a dialog). Same as a list: 1) a window from objects; 2) click, Tab, arrows; 3) OK or Esc closes it; 4) About as a window.
+
 ## 4cy. HDMI sound and the sound output switch (25 December 2026, round 28)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes, with the monitor on the Arc card's HDMI (its speakers on), the speakers on the back's green jack and headphones in the front.

@@ -3490,6 +3490,20 @@ input=""
 [ "$status" -eq 33 ] || fail "round 28 (SOUND OUT): exit status $status, expected 33"
 expect "^Sound output: Headphones (the front jack)"
 expect "^No HDMI sound found on the graphics card (SOUND says why)"
+# Round 29 (617 to 619, the base for windows): UI WINDOW with no objects
+# says so (a real window waits for clicks, so the window itself is checked
+# on screenshots); "U redu" stays a button's text.
+input='ui clear
+ui window
+ui new button U redu
+ui list
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 29 (UI WINDOW): exit status $status, expected 33"
+expect "^No objects: UI NEW <class> first."
+expect '^#0 button "U redu"'
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

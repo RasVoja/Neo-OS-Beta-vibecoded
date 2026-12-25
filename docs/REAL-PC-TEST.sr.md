@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cz. Objekti Neo Kit-a u pravom prozoru (25. decembar 2026, runda 29)
+
+Za sledeće osvežavanje. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na radnom stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Neo DOS-u: `UI OBRIŠI` (EN `UI CLEAR`), `UI NOVI check Zvuk`, `UI NOVI slider`, `UI SET 1 value 40`, `UI NOVI button U redu`, `UI PROZOR Probni` | prozor *Probni* sa *[ ] Zvuk*, plavom trakom na 40 % i dugmetom *U redu* (fotografija) |
+| 2 | Klikni *Zvuk*, pa dva puta Tab i strelicu desno | *[x] Zvuk*; okvir klizača postaje plav i traka raste |
+| 3 | Klikni *U redu* (ili Esc) | prozor se zatvara; Neo DOS kaže *Prozor je zatvoren*; `UI SPISAK` pokazuje nove vrednosti |
+| 4 | `OPROGRAMU neodos PROZOR` (EN `ABOUT neodos WINDOW`) | prozor O programu za Neo DOS na stolu: ime, verzija, na čemu je zasnovan, licenca, autori, *Uputstvo*, *U redu* (fotografija) |
+
+Dok je prozor otvoren, Neo DOS čeka na njega (kao dijalog). Isto kao spisak: 1) prozor od objekata; 2) klik, Tab, strelice; 3) U redu ili Esc ga zatvara; 4) O programu kao prozor.
+
 ## 4cy. HDMI zvuk i prekidač za izlaz zvuka (25. decembar 2026, runda 28)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta, sa monitorom na HDMI-ju Arc karte (zvučnici monitora uključeni), zvučnicima na zelenom jacku pozadi i slušalicama napred.
