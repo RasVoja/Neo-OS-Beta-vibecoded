@@ -4416,6 +4416,18 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 46 of 25 December 2026, part two: fixes from the S-178 test, Quill page tools (689, 760)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| USB sound on the WRX80 board (689) | the board's own USB sound chip (ASRock 26ce:0a05) plays, also when it has a button interface | a USB Audio 2.0 device that also has a HID interface (not a boot keyboard or mouse) is now taken as sound first; before, the HID part hid the sound part |
+| X closes Neo DOS | X on Neo DOS closes the window and takes it off the Bar; Neo menu › Neo DOS opens it again with its contents | the shell keeps running (it cannot restart); the window is only parked |
+| Quill page tools (760, first part) | Ctrl+P ten signs („ ” – — … € № ° × ©), Ctrl+T table of contents from the headings, Ctrl+N footnote | the contents and footnotes are plain Markdown (`[^1]`); eight new letters in the system font |
+
+- Where: `fortress/src/usb.rs`, `user/display/src/main.rs`, `user/neodos/src/quillwin.rs`, `user/neo-gfx/src/font.rs`; manual QUILL; REAL-PC-TEST 4ds.
+- Tested in QEMU: X and Neo menu › Neo DOS, three rounds of fast menu clicks with no freeze (the freeze on the WRX80 did not come back here), Quill's contents, picker and footnote (screenshots). Not tested: the USB sound chip (QEMU has none), the WRX80.
+- About 90 h (USB sound 20, X 10, Quill page tools 45, letters 10, docs 5; 0.56 person-months), counted toward 1.0. Running total about 255.7 person-months, 4.78 %.
+
 ## Round 46 of 25 December 2026, part one: from the MorphOS list (772, 773, 759)
 
 | Part | End user | Power user |

@@ -605,6 +605,22 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ds. Popravke sa tvojih S-178 slika i alati za stranu u Quill-u (25. decembar 2026, runda 46, drugi deo)
+
+**Zapiši BitLocker ključ pre testa.** Oko 5 minuta. Zvuk preko USB zvučnog čipa ploče (ASRock 26ce:0a05) ovde je proveren samo čitanjem koda: QEMU nema takav čip.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SOUND CARDS`, pa `SOUND TEST` sa zvučnicima na zadnjem line out-u | USB zvuk ploče (26ce:0a05) je na spisku kao karta koja svira; čuješ probni ton. Ako ne: `HW USB` i `BOOTLOG sound`, slika |
+| 2 | Klik na X na Neo DOS-u | prozor se zatvori i njegovo dugme nestane sa Trake; Dijana kaže da ga Neo meni › Neo DOS opet otvara |
+| 3 | Neo meni › *Neo DOS* | prozor se vrati, sa svim što je bilo u njemu |
+| 4 | Brzo klikći po svim menijima gore pola minuta | ništa se ne zamrzne; ako se zamrzne, reci koji meni je bio otvoren i da li je stao miš ili tastatura |
+| 5 | U Quill-u: Ctrl+P, pa 1 | mali spisak od deset znakova („ ” – — … € № ° × ©); 1 upiše „ |
+| 6 | U Quill-u sa redovima `# Naslov`: Ctrl+T | *Sadržaj* sa svim naslovima stane na mesto kursora |
+| 7 | U Quill-u: Ctrl+N | oznaka fusnote `[^1]` na kursoru i `[^1]: ` na kraju za njen tekst |
+
+Isto kao lista: 1) USB zvuk ploče; 2) X zatvara Neo DOS; 3) Neo meni ga vraća; 4) meniji se ne zamrzavaju; 5) znakovi Ctrl+P; 6) sadržaj Ctrl+T; 7) fusnota Ctrl+N.
+
 ## 4dr. MorphOS runda, prvi deo: TAR i Amiga diskete kao fascikle, Kopiraj link, pravopis u Quill-u (25. decembar 2026, runda 46)
 
 **Zapiši BitLocker ključ pre testa.** Oko 5 minuta. Treba ti stik sa `.tar` fajlom i Amiga slikom diskete `.adf` (Workbench ili bilo koja igra).
@@ -1402,7 +1418,7 @@ Isto kao spisak: 1) Nijedna stavka ni naslov ne kaže Lite; 2) Brzi panel se otv
 | 3 | Shift + levi Alt + desni Alt, drži 2 sekunde, pa pusti | topli restart; raspored tastature ostaje isti (ranije je Shift+Alt+Alt menjao raspored) |
 | 4 | Ctrl+Alt+Del (Del iznad strelica), drži 2 sekunde, pa pusti | Neo snima stanje i restartuje se; kratak pritisak namerno ne radi ništa (korak 697); ako ne: `BOOTLOG keys`, slika |
 | 5 | Pogledaj Merač, red DISK | zauzeto / ukupno za Neo particiju: ukupno je veličina particije (oko 230 GB na tvom disku), ne više 458.8/685.1 |
-| 6 | Klik na X na Neo DOS-u | Neo DOS ide na Traku i Dijana kaže zašto ostaje uključen (on je ljuska sistema); klik na njegovo dugme na Traci ga vraća |
+| 6 | Klik na X na Neo DOS-u | Neo DOS se zatvori (radi dalje kao ljuska sistema); Neo meni › Neo DOS ga opet otvara (promenjeno u 4ds) |
 | 7 | Izgled *Ја волим Србију*, pa Neo Silver; i jezik ENG | Dijanina rečenica *…на ћирилици, бре.* je cela u balončiću; balončić je širok koliko tekst, a duže rečenice idu u dva reda |
 | 8 | Dva brza klika na **dugme Neo DOS-a na Traci dole** (ne u prozor) | prozor dođe napred i raširi se preko radne površine; opet dva klika ga vraćaju |
 | 9 | Gore *Prikaz › Jezik* | jezik se menja (stavka je u meniju *Prikaz*, ranije zvanom Izgled) |

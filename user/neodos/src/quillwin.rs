@@ -408,6 +408,95 @@ fn fix_word_at_cursor(doc: &mut Doc) -> bool {
     true
 }
 
+/// Step 760: the symbols of the picker (Ctrl+P), with their keys 1 to 0.
+const SYMBOLS: [(&str, &str, &str); 10] = [
+    ("„", "otvoreni navodnik", "opening quote"),
+    ("”", "zatvoreni navodnik", "closing quote"),
+    ("–", "crtica", "en dash"),
+    ("—", "duga crta", "em dash"),
+    ("…", "tri tačke", "ellipsis"),
+    ("€", "evro", "euro"),
+    ("№", "broj", "number sign"),
+    ("°", "stepen", "degree"),
+    ("×", "puta", "times"),
+    ("©", "autorsko pravo", "copyright"),
+];
+
+/// Ctrl+T (step 760): a table of contents from the headings, as
+/// Markdown links, into `out`; how many bytes.
+fn contents(doc: &Doc, out: &mut [u8]) -> usize {
+    let mut n = 0;
+    let mut add = |b: &[u8], n: &mut usize| {
+        let k = b.len().min(out.len().saturating_sub(*n));
+        out[*n..*n + k].copy_from_slice(&b[..k]);
+        *n += k;
+    };
+    add(tr_static("## Sadržaj\n\n", "## Contents\n\n").as_bytes(), &mut n);
+    let heads = headings(doc);
+    for i in 0..heads.len() {
+        let (_, line) = heads.list[i];
+        let level = line.bytes().take_while(|&c| c == b'#').count();
+        let title = line.trim_start_matches('#').trim();
+        if title.is_empty() || title == "Sadržaj" || title == "Contents" {
+            continue;
+        }
+        for _ in 1..level {
+            add(b"  ", &mut n);
+        }
+        add(b"- [", &mut n);
+        add(title.as_bytes(), &mut n);
+        add(b"](#", &mut n);
+        for ch in title.chars() {
+            if ch.is_alphanumeric() {
+                let mut b = [0u8; 4];
+                for l in ch.to_lowercase() {
+                    add(l.encode_utf8(&mut b).as_bytes(), &mut n);
+                }
+            } else if ch == ' ' || ch == '-' {
+                add(b"-", &mut n);
+            }
+        }
+        add(b")\n", &mut n);
+    }
+    add(b"\n", &mut n);
+    n
+}
+
+/// Ctrl+N (step 760): the next free footnote number in the text.
+fn next_footnote(doc: &Doc) -> usize {
+    let t = doc.text();
+    let mut most = 0;
+    let mut rest = t;
+    while let Some(i) = rest.find("[^") {
+        rest = &rest[i + 2..];
+        let k = rest.bytes().take_while(u8::is_ascii_digit).count();
+        if let Ok(v) = rest[..k].parse::<usize>() {
+            most = most.max(v);
+        }
+    }
+    most + 1
+}
+
+fn draw_symbols(c: &Canvas) {
+    let (x, y, w) = (60, 60, W - 120);
+    let h = 24 + (SYMBOLS.len() as i32 + 1) * LH;
+    c.rect(x + 4, y + 4, w, h, 0xC8C6C0);
+    c.rect(x, y, w, h, 0xFFFFFF);
+    c.frame(x, y, w, h, ACCENT);
+    c.text(
+        x + 12,
+        y + 10,
+        tr_static("Znakovi: taster 1 do 0, Esc zatvara", "Symbols: key 1 to 0, Esc closes"),
+        1,
+        ACCENT,
+    );
+    for (k, (sym, sr, en)) in SYMBOLS.iter().enumerate() {
+        let mut t = neo_rt::lang::Txt::new();
+        let _ = core::fmt::Write::write_fmt(&mut t, format_args!("{}   {}   {}", (k + 1) % 10, sym, tr_static(sr, en)));
+        c.text(x + 12, y + 10 + (k as i32 + 1) * LH, t.as_str(), 1, INK);
+    }
+}
+
 fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, view: &View) {
     c.rect(0, 0, W, H, PAGE);
     // With a selection every line is shown as it is, so the marked letters
@@ -550,7 +639,7 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, vie
 /// F1 in Quill's window (step 733): the keys, in a box over the text; any
 /// key closes it. The whole chapter is in the manual (step 734).
 fn draw_help(c: &Canvas) {
-    let lines: [(&str, &str); 16] = [
+    let lines: [(&str, &str); 17] = [
         ("Pero: pomoć (F1)", "Quill: help (F1)"),
         ("Piši; Enter je nov red, Tab četiri razmaka.", "Type; Enter starts a line, Tab is four spaces."),
         ("Strelice, Home, End: kursor.", "Arrows, Home, End: the cursor."),
@@ -562,6 +651,10 @@ fn draw_help(c: &Canvas) {
         ("Ctrl+E izvoz (PDF, EPUB, HTML); Ctrl+O naslovi.", "Ctrl+E export (PDF, EPUB, HTML); Ctrl+O headings."),
         ("Ctrl+B **jako**, Ctrl+K [link]().", "Ctrl+B **bold**, Ctrl+K [link]()."),
         ("Crveno tačkasto: greška; F7 je ispravlja.", "Red dots: a mistake; F7 fixes it."),
+        (
+            "Ctrl+T sadržaj, Ctrl+N fusnota, Ctrl+P znakovi („ ” – …).",
+            "Ctrl+T contents, Ctrl+N footnote, Ctrl+P symbols („ ” – …).",
+        ),
         (
             "Markdown: # naslov, - stavka, **jako**, [tekst](adresa).",
             "Markdown: # heading, - item, **bold**, [text](address).",
@@ -775,6 +868,8 @@ pub fn open(shell: &mut Shell, file: &str) {
     // (Ctrl+O), bold and link marks (Ctrl+B, Ctrl+K).
     let mut exporting = false;
     let mut outline: Option<usize> = None;
+    // Round 46 (step 760): the symbol picker (Ctrl+P).
+    let mut picking = false;
     let mut note: &str = "";
     'run: loop {
         let mut redraw = false;
@@ -837,6 +932,21 @@ pub fn open(shell: &mut Shell, file: &str) {
                             _ => esc = 0,
                         }
                         redraw = true;
+                        continue;
+                    }
+                    if picking && esc == 0 {
+                        if b == 0x1B {
+                            // Esc closes the picker only (below, after the keys).
+                            esc = 1;
+                            continue;
+                        }
+                        picking = false;
+                        if let Some(k) = (b as char).to_digit(10) {
+                            let i = (k as usize + 9) % 10;
+                            undo.push(&doc);
+                            doc.insert(SYMBOLS[i].0.as_bytes());
+                            last_kind = 0;
+                        }
                         continue;
                     }
                     if let Some(sel) = outline {
@@ -1052,6 +1162,42 @@ pub fn open(shell: &mut Shell, file: &str) {
                             last_kind = 0;
                         }
                         (_, 0x07) => note = find_next(&mut doc, &find[..find_n], &mut anchor),
+                        (_, 0x10) => picking = true,
+                        (_, 0x14) => {
+                            // Ctrl+T: the table of contents at the cursor.
+                            if headings(&doc).is_empty() {
+                                note = tr_static(
+                                    "Nema naslova (# na početku reda).",
+                                    "No headings (# at the start of a line).",
+                                );
+                            } else {
+                                undo.push(&doc);
+                                let mut toc = [0u8; 2048];
+                                let k = contents(&doc, &mut toc);
+                                doc.insert(&toc[..k]);
+                                note = tr_static("Sadržaj je ubačen (Ctrl+T).", "Contents put in (Ctrl+T).");
+                            }
+                            anchor = None;
+                            last_kind = 0;
+                        }
+                        (_, 0x0E) => {
+                            // Ctrl+N: a footnote mark here, its text at the end.
+                            undo.push(&doc);
+                            let n = next_footnote(&doc);
+                            let mut mark = neo_rt::lang::Txt::new();
+                            let _ = core::fmt::Write::write_fmt(&mut mark, format_args!("[^{}]", n));
+                            doc.insert(mark.as_str().as_bytes());
+                            doc.at = doc.n;
+                            if !doc.text().ends_with('\n') {
+                                doc.insert(b"\n");
+                            }
+                            mark.push(": ");
+                            doc.insert(b"\n");
+                            doc.insert(mark.as_str().as_bytes());
+                            anchor = None;
+                            last_kind = 0;
+                            note = tr_static("Fusnota: piši njen tekst (Ctrl+N).", "Footnote: type its text (Ctrl+N).");
+                        }
                         (_, c) if c == 0x08 || c == 0x7F || c >= 0x20 || c == b'\r' || c == b'\n' || c == b'\t' => {
                             // An edit: one undo step for each run of typing
                             // or deleting, a new one after a move.
@@ -1121,8 +1267,9 @@ pub fn open(shell: &mut Shell, file: &str) {
                 _ => {}
             }
         }
-        if esc == 1 && (exporting || outline.is_some() || manual.is_some()) {
+        if esc == 1 && (exporting || picking || outline.is_some() || manual.is_some()) {
             exporting = false;
+            picking = false;
             outline = None;
             manual = None;
             esc = 0;
@@ -1163,6 +1310,9 @@ pub fn open(shell: &mut Shell, file: &str) {
             }
             if let Some(sel) = outline {
                 draw_outline(&win.canvas, &doc, sel);
+            }
+            if picking {
+                draw_symbols(&win.canvas);
             }
             if let Some(top) = manual {
                 let col = (BAR, PAGE, ACCENT, INK, MUTED);

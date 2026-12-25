@@ -3390,6 +3390,11 @@ fn local((h, m, s): (i32, i32, i32)) -> (i32, i32, i32) {
 /// Neo DOS's X was clicked: it went to the Bar, and Dijana says why (the
 /// S-172 test, 23 December 2026: "X does not close, it minimises").
 static DOS_X_CLICKED: AtomicBool = AtomicBool::new(false);
+/// Neo DOS closed with its X (the owner's S-178 test, 25 December 2026:
+/// "X only puts the window down, like minimize"): it keeps running as the
+/// system's shell, but its window leaves the desk and the Bar; Neo menu ›
+/// Neo DOS opens it again.
+static DOS_PARKED: AtomicBool = AtomicBool::new(false);
 
 /// The language button's word: S·E (both), ENG, SRP, СРП.
 fn lang_short(l: u64) -> &'static str {
@@ -5703,7 +5708,9 @@ fn tasks(windows: &[Option<Window>]) -> ([usize; MAX_WINDOWS], usize) {
     let mut order = [0; MAX_WINDOWS];
     let mut n = 0;
     for (i, w) in windows.iter().enumerate() {
-        if w.is_some() && n < MAX_WINDOWS {
+        let parked = DOS_PARKED.load(Ordering::Relaxed)
+            && w.is_some_and(|w| w.hidden && w.content.is_some() && w.title.starts_with(b"Neo DOS"));
+        if w.is_some() && !parked && n < MAX_WINDOWS {
             order[n] = i;
             n += 1;
         }
@@ -8711,6 +8718,9 @@ impl Desk {
     /// Window `i` to the front with the keys; a minimized one slides out
     /// of its button first (step 129). A screen comes to the front.
     fn bring_back(&mut self, i: usize) -> Option<Rect> {
+        if Some(i) == self.neodos() {
+            DOS_PARKED.store(false, Ordering::Relaxed);
+        }
         if let Some(w) = self.windows[i].as_mut().filter(|w| w.icon) {
             w.icon = false;
             DIRTY_ICONS.store(true, Ordering::Relaxed);
@@ -9092,6 +9102,7 @@ impl Desk {
         // report, 30.11.2026).
         if Some(i) == self.neodos() {
             DOS_X_CLICKED.store(true, Ordering::Relaxed);
+            DOS_PARKED.store(true, Ordering::Relaxed);
             return Some(self.minimize(i));
         }
         match w.content {
@@ -10914,8 +10925,8 @@ fn neo_main() -> i64 {
                     }
                     if DOS_X_CLICKED.swap(false, Ordering::Relaxed) {
                         dog.say(
-                            "Neo DOS ostaje uključen (on je ljuska sistema): sklonjen je na Traku, klik na njegovo dugme ga vraća.",
-                            "Neo DOS stays on (it is the system's shell): it went to the Bar, a click on its button brings it back.",
+                            "Neo DOS je zatvoren. Neo meni › Neo DOS ga opet otvara, sa svim što je bilo u njemu.",
+                            "Neo DOS is closed. Neo menu › Neo DOS opens it again, with everything that was in it.",
                         );
                         dog.wake();
                         add(union(dog_at(), bubble_at()));
