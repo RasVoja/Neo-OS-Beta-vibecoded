@@ -781,6 +781,18 @@ expect "^= 1024 "
 expect "^   1. \[\*\] buy bread"
 expect "^   2. \[ \] call the bank   (with DH0:a.txt)"
 expect "^Done tasks put away: 1"
+# Steps 1424 and 1426: LIGHTS says why, a date moves a task up and says
+# late, a recent file sharing a word stands beside it, the rules switch.
+input='today add pay rent by 20.12.\recho hi > DH0:rent-note.txt\rtype DH0:rent-note.txt\rtoday\rlights\rtoday rules 2 off\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "TODAY 1426: exit status $status, expected 33"
+expect "^   1. \[ \] pay rent by 20.12.  (late)"
+expect "^        maybe with: DH0:rent-note.txt"
+expect "^Changed today (FIND ALL new:1):"
+expect "^Status strip: "
+expect "^  \[~\] Open tasks for today: "
+expect "^  2. \[OFF\] a recent file sharing a word"
 # KIT (step 222): the Neo Kit list over 100 000 rows, sorted, found, drawn.
 input='ver\rkit\rkit mil\rendcli\r'
 boot "neo.shell"
