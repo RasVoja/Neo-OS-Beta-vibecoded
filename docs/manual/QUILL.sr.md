@@ -37,11 +37,15 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 | Ctrl+C, Ctrl+X, Ctrl+V | kopiraj, iseci, nalepi (sistemska ostava, ista kao u Neo DOS-u); bez oznake Ctrl+C kopira red |
 | Ctrl+U, Ctrl+R | poništi, vrati (šest koraka; niz kucanja je jedan korak). Ne Ctrl+Z ni Ctrl+Y: Z i Y menjaju mesto između srpske i engleske tastature |
 | Ctrl+F, Ctrl+G | traži (kucaj, Enter za sledeće, Esc završava), sledeće |
+| U redu za traženje: Tab, Enter, Ctrl+A | Tab ide na *Zameni sa*; Enter zamenjuje nađeno i traži sledeće; Ctrl+A menja sve (jedan korak za poništavanje) |
+| Ctrl+Levo, Ctrl+Desno | reč nazad, reč napred |
+| Klik, Shift+klik | kursor gde klikneš; sa Shift-om označava do tog mesta |
+| Neo meni › Programi › *Pero (piši)* | otvara `DH0:Documents/Beleska.md` u prozoru |
 | `#`, `##`, `###` | naslov, podnaslov |
 | `-` ili `*`, `>` | stavka, citat |
 | `**jako**`, `[tekst](adresa)` | jako, link |
 
-Granice za sada: jedan dokument do 46 KiB u prozoru; još nema zamene; prozor čeka kao dijalog (Neo DOS nastavlja kad se zatvori).
+Granice za sada: jedan dokument do 46 KiB u prozoru; prozor čeka kao dijalog (Neo DOS nastavlja kad se zatvori).
 
 ## Lekcija
 

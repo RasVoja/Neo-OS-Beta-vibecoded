@@ -37,11 +37,15 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 | Ctrl+C, Ctrl+X, Ctrl+V | copy, cut, paste (the system clipboard, shared with Neo DOS); with nothing selected, Ctrl+C copies the line |
 | Ctrl+U, Ctrl+R | undo, redo (six steps; a run of typing is one step). Not Ctrl+Z or Ctrl+Y: Z and Y change place between Serbian and English keyboards |
 | Ctrl+F, Ctrl+G | find (type, Enter for the next, Esc ends), find the next |
+| In the find line: Tab, Enter, Ctrl+A | Tab goes to *Replace with*; Enter replaces the found word and finds the next; Ctrl+A replaces all (one undo step) |
+| Ctrl+Left, Ctrl+Right | a word back, a word on |
+| A click, Shift+click | the cursor where you click; with Shift, marks up to there |
+| Neo menu › Programs › *Quill (write)* | opens `DH0:Documents/Beleska.md` in the window |
 | `#`, `##`, `###` | heading, sub-heading |
 | `-` or `*`, `>` | list item, quote |
 | `**bold**`, `[text](address)` | bold, link |
 
-Limits now: one document up to 46 KiB in the window; no replace yet; the window waits like a dialog (Neo DOS goes on after it closes).
+Limits now: one document up to 46 KiB in the window; the window waits like a dialog (Neo DOS goes on after it closes).
 
 ## Lesson
 

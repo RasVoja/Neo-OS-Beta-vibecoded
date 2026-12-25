@@ -605,6 +605,20 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4de. Quill: replace, words, the mouse, the menu (25 December 2026, round 33)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Menu bar › Programs › *Quill (write)* | Quill's window with `Beleska.md` (empty the first time) |
+| 2 | Type `mama i tata i baba`, then Ctrl+F, type ` i `, Tab, type ` & `, Ctrl+A | the text becomes *mama & tata & baba*; a note *Replaced: 2* (photo) |
+| 3 | Ctrl+U | the replacing goes back in one step |
+| 4 | Ctrl+Left and Ctrl+Right | the cursor jumps word by word |
+| 5 | Click in the middle of a word; Shift+click further on | the cursor goes where you clicked; Shift+click marks up to there |
+
+Same as a list: 1) Quill from the menu; 2) replace all; 3) undo it; 4) word jumps; 5) the mouse.
+
 ## 4dd. Quill: select, copy, undo, find (25 December 2026, round 32)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.
