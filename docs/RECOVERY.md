@@ -99,3 +99,24 @@ Consent screen example: *"The partition image will take about 48 GB on disk USB1
 | 507 | Tests in QEMU (broken `SYS:`, broken settings, three failed starts, each ladder step) and a REAL-PC-TEST list |
 
 Estimate: about **4 person-months**. Time Traveller Rescue (step 364, [BACKUP.md](BACKUP.md)) stays as it is, with the partition image as an advanced choice.
+
+## When the power goes, when a program breaks, when Neo itself stops (25 December 2026)
+
+The owner: *"Write it down and use it for promo, with the fine print: how well Neo does after a hard stop or a power cut, and how well when a program or the OS breaks."* Rule with Neo Zen: **you come back where you left off** (step 1418).
+
+| What happened | What comes back today | What step 1418 adds (1.0) | The fine print |
+|---|---|---|---|
+| **Power cut** or the PC pulled out of the wall | Neo starts at the newest good snapshot (step 698, every 5 minutes by default, two copies in turn with a checksum): settings (`ENV:`), aliases, the prompt, the last lines typed and the list of open programs; *After a power cut: the last automatic snapshot came back* | the open documents, cursor places and windows; text not yet saved kept every few seconds in a `.neo-keep` copy beside the file | up to the last snapshot is lost (about 5 minutes, 1 at the shortest); a file being written at that very moment can be spoiled, its earlier copy is in Time Traveller; `RAD:` in memory is always gone after a cut; tested only in QEMU so far, not on a real PC |
+| **A program breaks** (Quill, NeoFilm, a game) | only that program goes: every program has its own memory, the Grim Reaper box says which one, why and where (`GURU`); the desk and the other programs go on; Quill, Gramophone and the Neo DOS editor keep their place (`AUTOSAVE`, step 1304) | the program can be started again at the same place with the text kept aside | what was typed since the last automatic save of that program can be lost until 1418 is coded |
+| **Neo itself stops** (a kernel stop, *Software Failure*) | a calm *Software Failure* box with its number; after the restart Neo comes back from the newest snapshot, as after a power cut | the same as a power cut, with the documents | drivers still live inside the kernel (USB, sound, disks), so a driver fault can stop the whole system; separating them is planned (spec 12b) |
+| **The PC freezes** | the three-finger salute held 2 s saves first and then restarts (step 697); the bail-out left Shift + right Shift + Esc restarts at once | nothing more | the bail-out saves nothing, it is meant for a frozen PC; what was not in a snapshot is lost |
+| **A normal Restart** | everything that Neo DOS keeps comes back at once (step 697, warm restart 616) | documents and windows too | none |
+
+### Promo lines (always with the fine print under them)
+
+- ***"If the power goes out, you are 5 minutes back where you left off."*** Fine print: *by default; 1 minute if you set it; tested in QEMU, real PCs next.*
+- ***"A program breaks, Neo stays."*** Fine print: *each program has its own memory; a fault in a driver can still stop the system.*
+- ***"Three fingers no longer wipe your work."*** Fine print: *held for 2 seconds; the emergency keys save nothing.*
+- ***"You come back where you left off."*** Fine print: *documents and windows come with step 1418 in 1.0.*
+
+Never promise *nothing is ever lost*: Neo promises that it loses as little as it can and says plainly what came back and from when.
