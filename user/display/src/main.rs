@@ -3948,7 +3948,7 @@ enum MAct {
 // the rest in groups that open to the side; rare items are expert items.
 // Inspired by: Workbench submenus (Amiga, 1985), MagicMenu (Amiga, 1993),
 // the Macintosh hierarchical menus (System 7, 1991).
-const MGROUPS: [((&str, &str), &[MAct]); 22] = [
+const MGROUPS: [((&str, &str), &[MAct]); 23] = [
     // 0-6: Neo.
     (
         ("Računar", "Computer"),
@@ -4053,9 +4053,6 @@ const MGROUPS: [((&str, &str), &[MAct]); 22] = [
             MAct::Dos("wizard", ("Vodiči…", "Guides…")),
             MAct::Dos("note list", ("DreamCatcher › Beleške (Win+D)", "DreamCatcher › Notes (Win+D)")),
             MAct::Dos("basic", ("Neo BASIC", "Neo BASIC")),
-            MAct::Dos("tester", ("Testerski sto", "Tester's desk")),
-            MAct::Dos("tester go", ("Testerski sto › Kreni", "Tester's desk › Go")),
-            MAct::Dos("tester export", ("Testerski sto › Izvoz na USB (TXT)", "Tester's desk › Export to USB (TXT)")),
             MAct::X(&MAct::Dos("lux", ("Radnje programa (LUX)", "Program actions (LUX)"))),
             MAct::X(&MAct::Dos("link", ("Napravi link (LINK)", "Make a link (LINK)"))),
             // Steps 245 to 247: assigns (the menu had ASSIGN twice).
@@ -4240,6 +4237,18 @@ const MGROUPS: [((&str, &str), &[MAct]); 22] = [
             MAct::X(&MAct::Dos("gamesound off", ("Zvuk igara: isključen", "Game sound: off"))),
         ],
     ),
+    // 22: Help › Testing (step 691, round 60; the owner: a debug menu with
+    // the test tasks, the tester's desk and a bug report).
+    (
+        ("Testiranje", "Testing"),
+        &[
+            MAct::Dos("tester window", ("Zadaci za test (lista)", "Test tasks (list)")),
+            MAct::Dos("tester", ("Testerski sto", "Tester's desk")),
+            MAct::Dos("tester window report", ("Prijavi grešku testera", "Tester's bug report")),
+            MAct::Dos("tester export", ("Izvoz rezultata na USB", "Export the results to USB")),
+            MAct::X(&MAct::Dos("tester go", ("Zadatak po zadatak (Neo DOS)", "Task by task (Neo DOS)"))),
+        ],
+    ),
 ];
 
 /// The menus on the bar: the title, the items on top (groups as
@@ -4316,7 +4325,7 @@ const MBAR: [((&str, &str), &[MAct], bool); 5] = [
         ],
         false,
     ),
-    (("Pomoć", "Help"), &[MAct::Sub(17), MAct::Sub(18), MAct::Sub(19), MAct::Sub(20), MAct::More], true),
+    (("Pomoć", "Help"), &[MAct::Sub(17), MAct::Sub(18), MAct::Sub(19), MAct::Sub(22), MAct::Sub(20), MAct::More], true),
 ];
 /// The narrowest a pulled-down menu is.
 const MBAR_MENU_W: i32 = 200;
@@ -4771,7 +4780,7 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 3] = ["Quill", "NeoFilm", "Gramofon"];
+const SELF_HELP: [&str; 4] = ["Quill", "NeoFilm", "Gramofon", "Tester"];
 
 /// F1 and Help › This program (step 733): Neo DOS shows the short help of
 /// the window in front (`HELP PROGRAM <its title>`); Neo DOS comes to the

@@ -4416,6 +4416,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 60 of 25 December 2026: test tasks as a list in a window (691, window part)
+
+The owner: *"the tester as a to-do list like Quill's, with comments, in a debug menu: test tasks, the tester's desk and report a bug"*.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| `TESTER WINDOW` / `TESTER PROZOR` | every test task as a row with a box (green passed, red failed, grey skipped), P F S or a click, C a comment, the task in full below the list, O open only, E export, R report a bug, F1 help | the same DH0:tester/marks and tester/notes as `TESTER PASS|NOTE|GO`; numbers as in the Word file; `testwin.rs` |
+| Help › Testing | Test tasks (list), Tester's desk, Tester's bug report, Export the results to USB; Task by task (Neo DOS) as an expert item | menu group 22; the tester items moved there from Tools (moved, none gone) |
+| F1 | the window's own help | `Tester` added to the desk's windows with their own help |
+
+- Where: `user/neodos/src/testwin.rs` (new), `tester.rs` (REPORT as a function, helpers shared), `main.rs`; `user/display/src/main.rs`; docs/manual/TESTER SR+EN; REAL-PC-TEST 4eh.
+- Tested in QEMU with keys from the monitor: the window with 952 tasks, P and F marked tasks 1 and 2, C kept a comment on task 3 and Neo DOS behind showed the same (screen picture).
+- About 90 h (window 70, menu 10, docs 10; 0.56 person-months), counted toward 1.0. Running total about 268.1 person-months, 5.01 % of 5 350.
+
 ## Round 59 of 25 December 2026: the status strip, Today's rules and files (1424, 1426 first parts, 1425 more); 5 % crossed
 
 From the task-oriented designs, with the GUI rule: nothing hidden, every rule visible and switchable, no AI.
