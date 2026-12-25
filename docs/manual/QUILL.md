@@ -32,6 +32,9 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 | Arrows, Home, End | the cursor |
 | Backspace | deletes the letter before the cursor |
 | Ctrl+S / Esc | saves / saves and closes |
+| The buttons on top | Open, Save (lit while there is something to save), As…, B, Link, Symbol, Find, Export, Undo, Redo, ?: each does what its key does, so Quill works with the mouse alone |
+| F3 or *Open* | the documents of the file's folder (.md, .txt, .html) in a box; a click or Enter opens one in the same window (the one open now is saved first), Esc cancels |
+| F4 or *As…* | a name to type (offered: the name with *-copy*); Enter saves the text there (no dot gets `.md`) and goes on in the new file; the old file stays as it was |
 | F1 | the keys, in a box in the window; any key closes it |
 | Shift+arrows, Ctrl+A | select, select all (typing replaces the selection) |
 | Ctrl+C, Ctrl+X, Ctrl+V | copy, cut, paste (the system clipboard, shared with Neo DOS); with nothing selected, Ctrl+C copies the line |

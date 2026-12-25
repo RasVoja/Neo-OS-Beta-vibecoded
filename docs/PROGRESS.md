@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 56 of 25 December 2026: Quill with the mouse (buttons, Open, Save as)
+
+The owner: *"When will Quill have a GUI and be usable?"*, then *"Put it after Snap"*. Easy on top, power underneath: every button types its key.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Button strip | Open, Save (lit while there is something to save), As…, B, Link, Symbol, Find, Export, Undo, Redo, ? | `BUTTONS` in `quillwin.rs`; a click feeds the keys through `ctxrun::Ctx::feed`, the same path as the right-click menu |
+| Open (F3) | the documents of the file's folder in a box; a click or Enter opens one in the same window, the open one saved first | `bridges::each_file`, .md, .txt, .html, up to 16 |
+| Save as (F4) | a name to type (offered with *-copy*); Enter saves there and goes on in the new file | no dot gets `.md`; `/` and `:` are not taken; the session list follows the new file |
+
+- Where: `user/neodos/src/quillwin.rs`, `ctxrun.rs`, `quillhelp.rs`; docs/manual/QUILL SR+EN; REAL-PC-TEST 4ed.
+- Tested in QEMU with the mouse: the strip, Save lit after typing, Open listed `druga.md` and `spisak.txt`, a click opened `druga.md` and saved `prva.md` first, F4 and the As… box saved `nova.md` and went on in it (screenshots).
+- Still to do: folders in the Open box (going up and into them), a file name in the window title, fonts and sizes, printing (708-711).
+- About 90 h (0.56 person-months), counted toward 1.0 (Quill, 194-195). Running total about 263.9 person-months, 4.93 % of 5 350.
+
 ## Round 55 of 25 December 2026: Snap, halves, quarters and layouts (1420, first part)
 
 To stand beside Windows 11 and macOS (the owner: *"Put in all the steps"*); the GUI rule: the keys move windows, nothing is hidden.
