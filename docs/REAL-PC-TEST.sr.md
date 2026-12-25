@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dh. Soba crta brzim putem, SOBA CRTAJ (25. decembar 2026, runda 36)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 4 minuta, na radnom stolu i u Neo DOS-u.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SOBA CRTAJ` | *Soba crta: SIMD (AUTO)*, pet načina (SOFT, FAST, SIMD, GLES, VULKAN; poslednja dva *još ne*) i *SIMD na ovom procesoru* |
+| 2 | `SOBA`, pa brzo strelice levo i desno | plava pločica odmah prati, bez zaostalih plavih pločica i iscepanih predmeta (slika) |
+| 3 | `SOBA CRTAJ SOFT`, `SOBA`, iste strelice | ista soba; na Threadripper-u razlika u brzini možda se ne vidi |
+| 4 | `SOBA CRTAJ AUTO`, pa `BENCH ROOM` | redovi BENCH 25D i *Brza slika ista kao puna: da* |
+
+Isto kao spisak: 1) SOBA CRTAJ; 2) izbor u Sobi se pomera čisto; 3) SOFT crta isto; 4) BENCH ROOM i provera.
+
 ## 4dg. SIMD put Sobe i SSE u programima (25. decembar 2026, runda 35)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 3 minuta, u Neo DOS-u.

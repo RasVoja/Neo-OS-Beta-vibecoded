@@ -4416,6 +4416,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 36 of 25 December 2026: the Room's window draws the fast way (1255, second part), ROOM DRAW (1256, first part)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Fast window | the Room answers the arrows at once | the still room and one sprite per kind drawn when the window opens; each frame copied from them, with SSE2 where the processor has it |
+| Dirty rectangles | nothing to do | when the choice moves, only the box around the old and the new object goes to the window |
+| ROOM DRAW | `ROOM DRAW` says how the Room draws | `ROOM DRAW SOFT\|FAST\|SIMD\|AUTO` (SR `SOBA CRTAJ`), kept in ENVARC:roomdraw; GLES and Vulkan listed for 1259 |
+| Check | `BENCH ROOM` is `BENCH 25D` | *Fast picture same as the full one*: three choices, with and without SIMD, compared pixel by pixel with drawing everything; in the boot test |
+
+- Where: `user/neodos/src/room.rs` (`prepare`, `compose`, `spot`, `room_draw`, `fast_matches`), `user/neodos/src/main.rs` (`BENCH ROOM`); docs ROADMAP 1255 and 1256, REAL-PC-TEST 4dh.
+- Tested in QEMU: `BENCH ROOM` gives the same speeds as round 35 and *yes* on the check; `ROOM DRAW`, `ROOM DRAW SOFT`, `ROOM DRAW AUTO` saved and read back; the Room's window after Right, Right, Down shows the blue tile moved with nothing left behind (screenshot). Not tested on real hardware.
+- Not done: GLES and Vulkan (need the Arc driver, 1259), AVX2 (502), NEON.
+- About 130 h (fast window 40, dirty rectangles 20, ROOM DRAW 25, the check 20, BENCH ROOM 5, tests and docs 20; 0.81 person-months). Running total about 246.4 person-months, 4.61 % of 5 350.
+
 ## Round 35 of 25 December 2026: the Room's SIMD path, first part (1255), with SSE for programs
 
 Arc 1 in the owner's order starts with the measured software path: the Room must be fast on the processor before the card takes over.

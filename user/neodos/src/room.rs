@@ -323,10 +323,14 @@ pub fn room(shell: &mut Shell, arg: &str) {
         println!(
             "{}",
             tr(
-                "SOBA [<fascikla>]: fajlovi kao predmeti u sobi 2.5D. Strelice biraju, Enter otvara, Backspace gore, F ili Esc nazad na ravan sto.",
-                "ROOM [<folder>]: files as objects in a 2.5D room. Arrows choose, Enter opens, Backspace goes up, F or Esc back to the flat desk."
+                "SOBA [<fascikla>]: fajlovi kao predmeti u sobi 2.5D. Strelice biraju, Enter otvara, Backspace gore, F ili Esc nazad na ravan sto. SOBA CRTAJ: kako crta.",
+                "ROOM [<folder>]: files as objects in a 2.5D room. Arrows choose, Enter opens, Backspace goes up, F or Esc back to the flat desk. ROOM DRAW: how it draws."
             )
         );
+        return;
+    }
+    if crate::first_word_is(arg, &["draw", "crtaj"]) {
+        room_draw(arg.split_once(' ').map_or("", |x| x.1).trim());
         return;
     }
     let mut here = neo_rt::lang::Txt::new();
@@ -363,13 +367,40 @@ pub fn room(shell: &mut Shell, arg: &str) {
             println!("{}", tr("SOBA treba radni sto.", "ROOM needs the desk."));
             return;
         };
-        let draw = |chosen: usize, picks: &mut Picks<MAX>, things: &Things, here: &str| {
-            let mut pen = Pen(&win.canvas);
-            scene(&mut pen, &iso, things, chosen, picks);
+        let (mode, _) = draw_mode();
+        let simd = mode == Draw::Simd;
+        if mode != Draw::Soft {
+            prepare(&iso, simd);
+        }
+        // `was`: the choice on the window now, to copy only what changed.
+        let draw = |chosen: usize, was: Option<usize>, picks: &mut Picks<MAX>, things: &Things, here: &str| {
+            if mode == Draw::Soft {
+                let mut pen = Pen(&win.canvas);
+                scene(&mut pen, &iso, things, chosen, picks);
+            } else {
+                compose(&iso, things, chosen, picks, simd);
+                // Safe: FRAME is W x H pixels and nothing else writes it now.
+                let frame = unsafe { &*core::ptr::addr_of!(FRAME) };
+                let (x, y, w, h) = match was {
+                    Some(old) if old != chosen => {
+                        let (ax, ay, aw, ah) = spot(&iso, old);
+                        let (bx, by, bw, bh) = spot(&iso, chosen);
+                        let (x0, y0) = (ax.min(bx).max(0), ay.min(by).max(0));
+                        let (x1, y1) = ((ax + aw).max(bx + bw).min(W), (ay + ah).max(by + bh).min(H));
+                        (x0, y0, x1 - x0, y1 - y0)
+                    }
+                    _ => (0, 0, W, H),
+                };
+                if w > 0 && h > 0 {
+                    // SAFETY: (x, y, w, h) lies inside FRAME, rows W apart.
+                    unsafe { win.canvas.blit(x, y, frame.as_ptr().add((y * W + x) as usize), w, h, W) };
+                }
+            }
             status(&win.canvas, things, chosen, here);
             let _ = win.drawn();
         };
-        draw(chosen, &mut picks, things, here.as_str());
+        draw(chosen, None, &mut picks, things, here.as_str());
+        let mut shown = chosen;
         // What to do once the window is closed.
         let mut then: Option<usize> = None;
         let mut up = false;
@@ -427,7 +458,8 @@ pub fn room(shell: &mut Shell, arg: &str) {
                 break;
             }
             if redraw {
-                draw(chosen, &mut picks, things, here.as_str());
+                draw(chosen, Some(shown), &mut picks, things, here.as_str());
+                shown = chosen;
             }
             neo_rt::sleep(1);
         }
@@ -474,6 +506,44 @@ pub fn room(shell: &mut Shell, arg: &str) {
         }
     }
     println!("{}", tr("Nazad na ravan sto.", "Back to the flat desk."));
+}
+
+/// `ROOM DRAW [SOFT|FAST|SIMD|AUTO]` (SR `SOBA CRTAJ`, step 1256 first
+/// part): how the Room draws, kept in `ENVARC:roomdraw`.
+fn room_draw(arg: &str) {
+    let pick = ["SOFT", "FAST", "SIMD", "AUTO"].iter().find(|w| arg.eq_ignore_ascii_case(w));
+    if let Some(w) = pick {
+        let mut line = neo_rt::lang::Txt::new();
+        let _ = core::fmt::Write::write_fmt(&mut line, format_args!("save roomdraw {}", w));
+        crate::setenv(line.as_str());
+    } else if !arg.is_empty() {
+        println!("{}", tr("SOBA CRTAJ [SOFT|FAST|SIMD|AUTO]", "ROOM DRAW [SOFT|FAST|SIMD|AUTO]"));
+        return;
+    }
+    let (mode, auto) = draw_mode();
+    println!(
+        "{} {}{}",
+        tr("Soba crta:", "The Room draws:"),
+        mode.word(),
+        if auto { tr(" (AUTO)", " (AUTO)") } else { tr("", "") }.as_str()
+    );
+    let rows: [(&str, Pair); 5] = [
+        ("SOFT", ("sve ispočetka, svaki put", "everything again, every time")),
+        ("FAST", ("mirna soba jednom, predmeti kao sprajtovi", "the still room once, objects as sprites")),
+        ("SIMD", ("isto, kopija sa SSE2 (korak 1255)", "the same, the copy with SSE2 (step 1255)")),
+        (
+            "GLES",
+            (
+                "OpenGL ES 3 kroz Mesa: još ne, dolazi sa drajverom za Arc (1259)",
+                "OpenGL ES 3 through Mesa: not yet, comes with the Arc driver (1259)",
+            ),
+        ),
+        ("VULKAN", ("Vulkan kroz Zink: još ne, posle GLES", "Vulkan through Zink: not yet, after GLES")),
+    ];
+    for (name, p) in rows.iter() {
+        println!("  {:<7} {}", name, tr(p.0, p.1).as_str());
+    }
+    println!("{} {}", tr("SIMD na ovom procesoru:", "SIMD on this processor:"), neo_25dgui::simd().name());
 }
 
 fn status(c: &Canvas, things: &Things, chosen: usize, here: &str) {
@@ -562,13 +632,7 @@ static mut FRAME: [u32; (W * H) as usize] = [0; (W * H) as usize];
 /// Draws the Room of 24 objects for a quarter of a second; gives frames and
 /// microseconds.
 pub fn bench_frames() -> (u64, u64) {
-    let mut things = Things::new();
-    let names = ["a.md", "b.jpg", "c.wav", "d.mkv", "e/", "f.bin"];
-    for k in 0..24 {
-        let mut t = neo_rt::lang::Txt::new();
-        let _ = core::fmt::Write::write_fmt(&mut t, format_args!("{}{}", k, names[k % 6]));
-        things.add(t.as_str());
-    }
+    let things = bench_things();
     let iso = grid();
     let mut picks: Picks<MAX> = Picks::default();
     // Safe: one command at a time; only BENCH 25D uses the frame.
@@ -585,51 +649,171 @@ pub fn bench_frames() -> (u64, u64) {
 
 const SW: i32 = 48;
 const SH: i32 = 44;
+/// Rows of a sprite under the object's floor point.
+const BELOW: i32 = 12;
 static mut BACK: [u32; (W * H) as usize] = [0; (W * H) as usize];
 static mut SPRITES: [[u32; (SW * SH) as usize]; 6] = [[0; (SW * SH) as usize]; 6];
+/// The top row of each sprite's object, from the sprite's floor point.
+static mut TOPS: [i32; 6] = [0; 6];
 
 const KINDS: [Kind; 6] = [Kind::Text, Kind::Picture, Kind::Sound, Kind::Video, Kind::Folder, Kind::Other];
+
+fn kind_index(k: Kind) -> usize {
+    KINDS.iter().position(|x| *x == k).unwrap_or(5)
+}
+
+/// How the Room draws (`ROOM DRAW`, step 1256 first part): every object
+/// drawn in full each time, or the fast way (step 1255).
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Draw {
+    /// Everything drawn again, straight into the window.
+    Soft,
+    /// The still room once, objects as sprites, a pixel-at-a-time copy.
+    Fast,
+    /// The same with the SIMD copy.
+    Simd,
+}
+
+impl Draw {
+    fn word(self) -> &'static str {
+        match self {
+            Draw::Soft => "SOFT",
+            Draw::Fast => "FAST",
+            Draw::Simd => "SIMD",
+        }
+    }
+}
+
+/// The chosen way from `ENVARC:roomdraw`; `AUTO` (or nothing) is SIMD when
+/// the processor has it, else FAST.
+pub fn draw_mode() -> (Draw, bool) {
+    let saved = crate::var_text("roomdraw").unwrap_or("AUTO").trim();
+    let auto = neo_25dgui::simd() == neo_25dgui::Simd::None;
+    let mode = if saved.eq_ignore_ascii_case("soft") {
+        return (Draw::Soft, false);
+    } else if saved.eq_ignore_ascii_case("fast") {
+        return (Draw::Fast, false);
+    } else if saved.eq_ignore_ascii_case("simd") {
+        return (Draw::Simd, false);
+    } else if auto {
+        Draw::Fast
+    } else {
+        Draw::Simd
+    };
+    (mode, true)
+}
+
+/// Draws the still room and one sprite for each kind of object.
+fn prepare(iso: &Iso, simd: bool) {
+    // Safe: one command at a time; only the Room and BENCH 25D use these.
+    let (back_px, sprites, tops) = unsafe {
+        (
+            &mut *core::ptr::addr_of_mut!(BACK),
+            &mut *core::ptr::addr_of_mut!(SPRITES),
+            &mut *core::ptr::addr_of_mut!(TOPS),
+        )
+    };
+    back(&mut Mem { px: &mut back_px[..], w: W, h: H, simd }, iso);
+    let small = Iso { ox: SW / 2, oy: SH - BELOW, ..*iso };
+    for (k, kind) in KINDS.iter().enumerate() {
+        sprites[k].fill(neo_25dgui::CLEAR);
+        let top = object(&mut Mem { px: &mut sprites[k][..], w: SW, h: SH, simd }, &small, 0, 0, *kind);
+        tops[k] = top - (SH - BELOW);
+    }
+}
+
+/// The Room the fast way into `FRAME` (step 1255): the still part copied,
+/// the objects copied from their sprites in depth order, the chosen one on
+/// its blue tile. Fills `picks` like `scene`. `prepare` comes first.
+fn compose(iso: &Iso, things: &Things, chosen: usize, picks: &mut Picks<MAX>, simd: bool) {
+    // Safe: one command at a time; only the Room and BENCH 25D use these.
+    let (back_px, sprites, tops, px) = unsafe {
+        (
+            &*core::ptr::addr_of!(BACK),
+            &*core::ptr::addr_of!(SPRITES),
+            &*core::ptr::addr_of!(TOPS),
+            &mut *core::ptr::addr_of_mut!(FRAME),
+        )
+    };
+    px.copy_from_slice(&back_px[..]);
+    let mut m = Mem { px: &mut px[..], w: W, h: H, simd };
+    let mut order: Depth<usize, MAX> = Depth::new(0);
+    for i in 0..things.n {
+        let (x, y) = place(i);
+        order.add(Iso::depth(x, y, 0), i);
+    }
+    order.sort();
+    picks.clear();
+    for i in order.items() {
+        let (x, y) = place(i);
+        let (cx, cy) = iso.at(x, y);
+        if i == chosen {
+            diamond(&mut m, cx, cy, iso.hw - 2, iso.hh - 1, ACCENT);
+        }
+        let k = kind_index(things.kind(i));
+        m.blit(cx - SW / 2, cy - (SH - BELOW), SW, SH, &sprites[k]);
+        let top = cy + tops[k];
+        picks.add(Rect::new(cx - iso.hw / 2, top, iso.hw, cy - top + iso.hh / 2), i as u32);
+    }
+}
+
+/// The screen box of object `i` with its blue tile: what changes when the
+/// choice moves (the dirty rectangle, step 1255).
+fn spot(iso: &Iso, i: usize) -> (i32, i32, i32, i32) {
+    let (x, y) = place(i);
+    let (cx, cy) = iso.at(x, y);
+    let half = iso.hw.max(SW / 2);
+    (cx - half, cy - (SH - BELOW), 2 * half, SH - BELOW + iso.hh + 1)
+}
+
+fn bench_things() -> Things {
+    let mut things = Things::new();
+    let names = ["a.md", "b.jpg", "c.wav", "d.mkv", "e/", "f.bin"];
+    for k in 0..24 {
+        let mut t = neo_rt::lang::Txt::new();
+        let _ = core::fmt::Write::write_fmt(&mut t, format_args!("{}{}", k, names[k % 6]));
+        things.add(t.as_str());
+    }
+    things
+}
 
 /// The same Room the fast way (step 1255): the still part drawn once and
 /// copied, each kind of object drawn once into a sprite and then only
 /// copied (impostors), the copies with SSE2 when `simd`.
 pub fn bench_fast(simd: bool) -> (u64, u64) {
     let iso = grid();
-    // Safe: one command at a time; only BENCH 25D uses these buffers.
-    let (back_px, sprites, px) = unsafe {
-        (
-            &mut *core::ptr::addr_of_mut!(BACK),
-            &mut *core::ptr::addr_of_mut!(SPRITES),
-            &mut *core::ptr::addr_of_mut!(FRAME),
-        )
-    };
-    back(&mut Mem { px: &mut back_px[..], w: W, h: H, simd }, &iso);
-    let small = Iso { ox: SW / 2, oy: SH - 12, ..iso };
-    for (k, kind) in KINDS.iter().enumerate() {
-        sprites[k].fill(neo_25dgui::CLEAR);
-        object(&mut Mem { px: &mut sprites[k][..], w: SW, h: SH, simd }, &small, 0, 0, *kind);
-    }
-    let mut order: Depth<usize, MAX> = Depth::new(0);
-    for i in 0..24 {
-        let (x, y) = place(i);
-        order.add(Iso::depth(x, y, 0), i);
-    }
-    order.sort();
+    let things = bench_things();
+    prepare(&iso, simd);
+    let mut picks: Picks<MAX> = Picks::default();
     let mut frame = 0usize;
     crate::bench_time_pub(|| {
-        px.copy_from_slice(&back_px[..]);
-        let mut m = Mem { px: &mut px[..], w: W, h: H, simd };
-        for i in order.items() {
-            let (x, y) = place(i);
-            let (cx, cy) = iso.at(x, y);
-            if i == frame % 24 {
-                diamond(&mut m, cx, cy, iso.hw - 2, iso.hh - 1, ACCENT);
-            }
-            m.blit(cx - SW / 2, cy - (SH - 12), SW, SH, &sprites[i % 6]);
-        }
+        compose(&iso, &things, frame % 24, &mut picks, simd);
         frame += 1;
         1
     })
+}
+
+static mut SLOW: [u32; (W * H) as usize] = [0; (W * H) as usize];
+
+/// Draws the Room both ways and compares them pixel by pixel: the fast
+/// way must give the same picture as drawing everything (step 1255).
+pub fn fast_matches() -> bool {
+    let iso = grid();
+    let things = bench_things();
+    let mut picks: Picks<MAX> = Picks::default();
+    // Safe: one command at a time; only BENCH 25D uses these.
+    let (slow, fast) = unsafe { (&mut *core::ptr::addr_of_mut!(SLOW), &*core::ptr::addr_of!(FRAME)) };
+    for chosen in [0usize, 7, 23] {
+        scene(&mut Mem { px: &mut slow[..], w: W, h: H, simd: false }, &iso, &things, chosen, &mut picks);
+        for simd in [false, true] {
+            prepare(&iso, simd);
+            compose(&iso, &things, chosen, &mut picks, simd);
+            if slow[..] != fast[..] {
+                return false;
+            }
+        }
+    }
+    true
 }
 
 /// Puts a value in xmm5, lets other tasks run, and reads it back: Fortress
@@ -685,6 +869,11 @@ pub fn bench(arg: &str) {
         );
     }
     println!("{} {}", tr("SIMD na ovom procesoru:", "SIMD on this processor:"), simd.name());
+    println!(
+        "{} {}",
+        tr("Brza slika ista kao puna:", "Fast picture same as the full one:"),
+        if fast_matches() { tr("da", "yes") } else { tr("NE", "NO") }.as_str()
+    );
     #[cfg(target_arch = "x86_64")]
     println!(
         "{} {}",
@@ -716,7 +905,7 @@ pub fn bench(arg: &str) {
 
 type Pair = (&'static str, &'static str);
 
-const MANUAL: [Pair; 8] = [
+const MANUAL: [Pair; 9] = [
     ("Soba 2.5D pokazuje fasciklu kao sobu: svaki fajl je predmet na podu.", "The Room (2.5D) shows a folder as a room: every file is an object on the floor."),
     ("Sveska je tekst, ram je slika, ploča je zvuk, rolna filma je video, kutija je fascikla.", "A notebook is text, a frame a picture, a record sound, a film reel video, a box a folder."),
     ("Otvaranje: Neo meni › Prikaz › Radna površina › Soba 2.5D, ili SOBA [<fascikla>], ili LOOK DESK ROOM.", "Opening: Neo menu › View › Desk › Room 2.5D, or ROOM [<folder>], or LOOK DESK ROOM."),
@@ -725,6 +914,7 @@ const MANUAL: [Pair; 8] = [
     ("Fascikla postaje nova soba; Backspace ide gore.", "A folder becomes a new room; Backspace goes up."),
     ("F ili Esc: nazad na ravan sto.", "F or Esc: back to the flat desk."),
     ("Ispod: BENCH 25D meri brzinu crtanja (faza 1, softver); BENCH 25D SAVE je čuva u ENVARC:bench25d.", "Underneath: BENCH 25D measures the drawing speed (stage 1, software); BENCH 25D SAVE keeps it in ENVARC:bench25d."),
+    ("SOBA CRTAJ kaže kako Soba crta; SOBA CRTAJ SOFT|FAST|SIMD|AUTO bira (AUTO: SIMD kad ga procesor ima).", "ROOM DRAW says how the Room draws; ROOM DRAW SOFT|FAST|SIMD|AUTO chooses (AUTO: SIMD when the processor has it)."),
 ];
 
 pub fn manual() {

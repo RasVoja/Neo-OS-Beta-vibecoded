@@ -6429,9 +6429,11 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         print_hw(neo_rt::HW_IOSTAT);
     } else if is("avail") {
         avail(arg);
-    } else if is("bench") && first_word_is(arg, &["25d"]) {
-        // BENCH 25D (step 1394, stage 1): the Room drawn in software.
-        room::bench(arg.trim()[3..].trim());
+    } else if is("bench") && first_word_is(arg, &["25d", "room", "soba"]) {
+        // BENCH 25D (step 1394, stage 1), also BENCH ROOM (step 1255): the
+        // Room drawn in software.
+        let rest = arg.trim().split_once(' ').map_or("", |x| x.1);
+        room::bench(rest.trim());
     } else if is("bench") {
         bench(arg);
     } else if is("temp") {
