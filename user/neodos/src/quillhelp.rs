@@ -54,7 +54,7 @@ const GUIDE: [Pair; 7] = [
     ),
 ];
 
-const REFERENCE: [Pair; 19] = [
+const REFERENCE: [Pair; 21] = [
     ("QUILL OPEN <fajl>       prozor za pisanje", "QUILL OPEN <file>       the writing window"),
     ("QUILL NEW <fajl>        nov prazan dokument", "QUILL NEW <file>        a new empty document"),
     ("QUILL VIEW <fajl>       Markdown prikazan u Neo DOS-u", "QUILL VIEW <file>       Markdown shown in Neo DOS"),
@@ -83,6 +83,8 @@ const REFERENCE: [Pair; 19] = [
         "Ctrl+strelice, klik, Shift+klik  po rečima, kursor, oznaka",
         "Ctrl+arrows, click, Shift+click  by words, cursor, mark",
     ),
+    ("Ctrl+E, Ctrl+O          izvoz (P, E, H), naslovi", "Ctrl+E, Ctrl+O          export (P, E, H), headings"),
+    ("Ctrl+B, Ctrl+K          **jako**, [link]()", "Ctrl+B, Ctrl+K          **bold**, [link]()"),
     ("# , ## , ###            naslov, podnaslov", "# , ## , ###            heading, sub-heading"),
     ("- ili *, >              stavka, citat", "- or *, >               item, quote"),
     ("**jako**, [tekst](adr.) jako, link", "**bold**, [text](addr.) bold, link"),

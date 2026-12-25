@@ -41,6 +41,9 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 | Ctrl+Left, Ctrl+Right | a word back, a word on |
 | A click, Shift+click | the cursor where you click; with Shift, marks up to there |
 | Neo menu › Programs › *Quill (write)* | opens `DH0:Documents/Beleska.md` in the window |
+| Ctrl+E, then P, E or H | saves, then exports to PDF, EPUB or HTML beside the file |
+| Ctrl+O | the headings in a box; arrows choose, Enter goes there |
+| Ctrl+B, Ctrl+K | puts `**` around the selection (bold), or `[` `]()` (a link, the cursor in the brackets for the address) |
 | `#`, `##`, `###` | heading, sub-heading |
 | `-` or `*`, `>` | list item, quote |
 | `**bold**`, `[text](address)` | bold, link |

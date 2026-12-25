@@ -605,6 +605,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4df. Pero: izvoz, naslovi, jako i link iz prozora (25. decembar 2026, runda 34)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na radnom stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Peru napiši `# Uvod`, red, `## Drugi deo`, red; pa Ctrl+O | okvir sa *Uvod* i, uvučeno, *Drugi deo*; Dole i Enter vode kursor tamo (slika) |
+| 2 | Označi reč (Shift+strelice), Ctrl+B | `**` sa obe strane; kad kursor napusti red reč je plava |
+| 3 | Označi reč, Ctrl+K, otkucaj adresu | `[reč](adresa)` sa kursorom u zagradi |
+| 4 | Ctrl+E, pa P | okvir sa P, E, H; pa beleška *Izvezeno: PDF*; PDF je pored fajla (otvori ga na Windows-u) |
+| 5 | Ctrl+E, pa E | .epub pored fajla |
+
+Isto kao spisak: 1) naslovi; 2) jako; 3) link; 4) PDF; 5) EPUB.
+
 ## 4de. Pero: zamena, reči, miš, meni (25. decembar 2026, runda 33)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na radnom stolu.

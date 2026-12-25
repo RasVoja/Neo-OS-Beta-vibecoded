@@ -486,7 +486,7 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, vie
 /// F1 in Quill's window (step 733): the keys, in a box over the text; any
 /// key closes it. The whole chapter is in the manual (step 734).
 fn draw_help(c: &Canvas) {
-    let lines: [(&str, &str); 13] = [
+    let lines: [(&str, &str); 15] = [
         ("Pero: pomoć (F1)", "Quill: help (F1)"),
         ("Piši; Enter je nov red, Tab četiri razmaka.", "Type; Enter starts a line, Tab is four spaces."),
         ("Strelice, Home, End: kursor.", "Arrows, Home, End: the cursor."),
@@ -495,6 +495,8 @@ fn draw_help(c: &Canvas) {
         ("Ctrl+U poništi, Ctrl+R vrati.", "Ctrl+U undoes, Ctrl+R redoes."),
         ("Ctrl+F traži, Ctrl+G sledeće; Tab: zameni sa.", "Ctrl+F finds, Ctrl+G the next; Tab: replace with."),
         ("Ctrl+strelice: po rečima; klik: kursor tamo.", "Ctrl+arrows: by words; a click: the cursor there."),
+        ("Ctrl+E izvoz (PDF, EPUB, HTML); Ctrl+O naslovi.", "Ctrl+E export (PDF, EPUB, HTML); Ctrl+O headings."),
+        ("Ctrl+B **jako**, Ctrl+K [link]().", "Ctrl+B **bold**, Ctrl+K [link]()."),
         (
             "Markdown: # naslov, - stavka, **jako**, [tekst](adresa).",
             "Markdown: # heading, - item, **bold**, [text](address).",
@@ -512,6 +514,89 @@ fn draw_help(c: &Canvas) {
         let t = tr(sr, en);
         c.text(x + 12, y + 12 + k as i32 * LH, t.as_str(), 1, if k == 0 { ACCENT } else { INK });
     }
+}
+
+/// The headings of a Markdown document: where each starts and its text.
+fn headings<'a>(doc: &'a Doc) -> HeadList<'a> {
+    let mut h = HeadList { list: [(0, ""); 16], n: 0 };
+    let mut off = 0;
+    for line in doc.text().split('\n') {
+        if line.starts_with('#') && h.n < 16 {
+            h.list[h.n] = (off, line);
+            h.n += 1;
+        }
+        off += line.len() + 1;
+    }
+    h
+}
+
+struct HeadList<'a> {
+    list: [(usize, &'a str); 16],
+    n: usize,
+}
+
+impl<'a> HeadList<'a> {
+    fn len(&self) -> usize {
+        self.n
+    }
+    fn is_empty(&self) -> bool {
+        self.n == 0
+    }
+    fn get(&self, i: usize) -> Option<&(usize, &'a str)> {
+        self.list[..self.n].get(i)
+    }
+}
+
+/// Ctrl+O: the headings in a box; arrows choose, Enter goes there.
+fn draw_outline(c: &Canvas, doc: &Doc, sel: usize) {
+    let heads = headings(doc);
+    let (x, y, w) = (80, 40, W - 160);
+    let h = 32 + heads.len() as i32 * LH;
+    c.rect(x + 4, y + 4, w, h, 0xC8C6C0);
+    c.rect(x, y, w, h, 0xFFFFFF);
+    c.frame(x, y, w, h, ACCENT);
+    c.text(
+        x + 12,
+        y + 8,
+        tr("Naslovi (Enter ide tamo, Esc nazad)", "Headings (Enter goes there, Esc back)").as_str(),
+        1,
+        ACCENT,
+    );
+    for k in 0..heads.len() {
+        let (_, t) = heads.list[k];
+        let level = t.bytes().take_while(|&b| b == b'#').count();
+        let yy = y + 24 + k as i32 * LH;
+        if k == sel {
+            c.rect(x + 4, yy, w - 8, LH, SELECT);
+        }
+        let shown = t.trim_start_matches('#').trim();
+        let cut = shown.char_indices().nth(56).map_or(shown.len(), |x| x.0);
+        c.text(x + 12 + (level as i32 - 1) * 2 * CW, yy, &shown[..cut], 1, INK);
+    }
+}
+
+/// Ctrl+E: which export.
+fn draw_export(c: &Canvas) {
+    let (x, y, w, h) = (120, 120, W - 240, 4 * LH + 24);
+    c.rect(x + 4, y + 4, w, h, 0xC8C6C0);
+    c.rect(x, y, w, h, 0xFFFFFF);
+    c.frame(x, y, w, h, ACCENT);
+    c.text(
+        x + 12,
+        y + 10,
+        tr("Izvezi (čuva pa pravi pored fajla):", "Export (saves, then makes it beside the file):").as_str(),
+        1,
+        ACCENT,
+    );
+    c.text(x + 12, y + 10 + LH, tr("P  PDF za štampu (A4)", "P  PDF to print (A4)").as_str(), 1, INK);
+    c.text(x + 12, y + 10 + 2 * LH, tr("E  EPUB e-knjiga", "E  EPUB e-book").as_str(), 1, INK);
+    c.text(
+        x + 12,
+        y + 10 + 3 * LH,
+        tr("H  HTML veb strana   ·   Esc odustani", "H  HTML web page   ·   Esc cancel").as_str(),
+        1,
+        INK,
+    );
 }
 
 /// The row the cursor is on, counting wrapped rows, so the view can follow.
@@ -616,6 +701,10 @@ pub fn open(shell: &mut Shell, file: &str) {
     let mut repl_n = 0usize;
     let mut in_repl = false;
     let mut count_note = neo_rt::lang::Txt::new();
+    // Round 34: export from the window (Ctrl+E), the outline of headings
+    // (Ctrl+O), bold and link marks (Ctrl+B, Ctrl+K).
+    let mut exporting = false;
+    let mut outline: Option<usize> = None;
     let mut note: &str = "";
     'run: loop {
         let mut redraw = false;
@@ -629,6 +718,55 @@ pub fn open(shell: &mut Shell, file: &str) {
                         count_note = neo_rt::lang::Txt::new();
                     }
                     let shift = neo_gfx::modifiers() & neo_keys::SHIFT != 0;
+                    if exporting && esc == 0 {
+                        exporting = false;
+                        let kind = match b | 0x20 {
+                            b'p' => Some("PDF"),
+                            b'e' => Some("EPUB"),
+                            b'h' => Some("HTML"),
+                            _ => None,
+                        };
+                        if let Some(k) = kind {
+                            if doc.changed {
+                                save(shell, file, &mut doc);
+                            }
+                            let mut cmd = neo_rt::lang::Txt::new();
+                            cmd.push("export ");
+                            cmd.push(file);
+                            cmd.push(" ");
+                            cmd.push(k);
+                            crate::quill::command(shell, cmd.as_str());
+                            count_note = neo_rt::lang::Txt::new();
+                            count_note.push(tr_static("Izvezeno: ", "Exported: "));
+                            count_note.push(k);
+                            count_note.push(tr_static(" (pored fajla)", " (beside the file)"));
+                        }
+                        if b != 0x1B {
+                            continue;
+                        }
+                    }
+                    if let Some(sel) = outline {
+                        if esc == 0 && b != 0x1B {
+                            let heads = headings(&doc);
+                            match b {
+                                b'\r' | b'\n' => {
+                                    if let Some(&(off, _)) = heads.get(sel) {
+                                        doc.at = off;
+                                        anchor = None;
+                                    }
+                                    outline = None;
+                                }
+                                _ => outline = None,
+                            }
+                            continue;
+                        }
+                        if esc == 2 && (b == b'A' || b == b'B') {
+                            let n = headings(&doc).len().max(1);
+                            outline = Some(if b == b'A' { (sel + n - 1) % n } else { (sel + 1) % n });
+                            esc = 0;
+                            continue;
+                        }
+                    }
                     if finding && esc == 0 && b != 0x1B {
                         let (field, len) = if in_repl { (&mut repl, &mut repl_n) } else { (&mut find, &mut find_n) };
                         match b {
@@ -780,6 +918,31 @@ pub fn open(shell: &mut Shell, file: &str) {
                             finding = true;
                             note = "";
                         }
+                        (_, 0x05) => exporting = true,
+                        (_, 0x0F) => {
+                            outline = Some(0);
+                            if headings(&doc).is_empty() {
+                                outline = None;
+                                note = tr_static(
+                                    "Nema naslova (# na početku reda).",
+                                    "No headings (# at the start of a line).",
+                                );
+                            }
+                        }
+                        (_, 0x02 | 0x0B) => {
+                            // Ctrl+B: **bold**; Ctrl+K: [link](address).
+                            undo.push(&doc);
+                            let (open, close): (&[u8], &[u8]) = if b == 0x02 { (b"**", b"**") } else { (b"[", b"]()") };
+                            let (s0, e0) = range(anchor, doc.at).unwrap_or((doc.at, doc.at));
+                            doc.at = e0;
+                            doc.insert(close);
+                            doc.at = s0;
+                            doc.insert(open);
+                            // The cursor inside: after the bold text, or in the ().
+                            doc.at = e0 + open.len() + if b == 0x02 { 0 } else { close.len() - 1 };
+                            anchor = None;
+                            last_kind = 0;
+                        }
                         (_, 0x07) => note = find_next(&mut doc, &find[..find_n], &mut anchor),
                         (_, c) if c == 0x08 || c == 0x7F || c >= 0x20 || c == b'\r' || c == b'\n' || c == b'\t' => {
                             // An edit: one undo step for each run of typing
@@ -850,6 +1013,12 @@ pub fn open(shell: &mut Shell, file: &str) {
                 _ => {}
             }
         }
+        if esc == 1 && (exporting || outline.is_some()) {
+            exporting = false;
+            outline = None;
+            esc = 0;
+            redraw = true;
+        }
         if esc == 1 {
             if finding {
                 // Esc leaves the find line, not the window.
@@ -879,6 +1048,12 @@ pub fn open(shell: &mut Shell, file: &str) {
             draw(&win.canvas, &doc, lower_md, top, name, mode, &view);
             if help {
                 draw_help(&win.canvas);
+            }
+            if exporting {
+                draw_export(&win.canvas);
+            }
+            if let Some(sel) = outline {
+                draw_outline(&win.canvas, &doc, sel);
             }
             let _ = win.drawn();
         }

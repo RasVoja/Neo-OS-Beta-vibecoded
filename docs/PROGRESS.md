@@ -4416,6 +4416,18 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 34 of 25 December 2026: Quill exports from the window, shows the headings, marks bold and links (194, 195, 197)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Export (197) | Ctrl+E, then P, E or H: PDF, EPUB or HTML beside the file | saves first, then the same `QUILL EXPORT` as Neo DOS |
+| Headings | Ctrl+O: a box of headings, arrows and Enter go there | lines starting with `#`, up to 16, indented by level |
+| Bold and link (195) | Ctrl+B, Ctrl+K around the selection | `**…**` and `[…]()` with the cursor where the next thing goes |
+
+- Where: `user/neodos/src/quillwin.rs`, `quillhelp.rs`; docs manual/QUILL, ROADMAP 194 to 197, REAL-PC-TEST 4df.
+- Tested in QEMU on the desk: Ctrl+O with two headings, Down and Enter; Shift+Left twice and Ctrl+B; Ctrl+E and P making `RAM:d.pdf` (1 018 bytes) and the note.
+- About 80 h (export 20, headings 30, bold and link 15, docs and tests 15; 0.5 person-months). Running total about 244.5 person-months, 4.57 % of 5 350.
+
 ## Round 33 of 25 December 2026: Quill replaces, jumps by words, follows the mouse, is in the menu (194, window part)
 
 | Part | End user | Power user |

@@ -605,6 +605,20 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4df. Quill: export, headings, bold and link from the window (25 December 2026, round 34)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Quill write `# Uvod`, a line, `## Drugi deo`, a line; then Ctrl+O | a box with *Uvod* and, indented, *Drugi deo*; Down and Enter take the cursor there (photo) |
+| 2 | Mark a word (Shift+arrows), Ctrl+B | `**` on both sides; when the cursor leaves the line the word is blue |
+| 3 | Mark a word, Ctrl+K, type an address | `[word](address)` with the cursor in the brackets |
+| 4 | Ctrl+E, then P | a box with P, E, H; then a note *Exported: PDF*; the PDF is beside the file (open it on Windows) |
+| 5 | Ctrl+E, then E | an .epub beside the file |
+
+Same as a list: 1) headings; 2) bold; 3) link; 4) PDF; 5) EPUB.
+
 ## 4de. Quill: replace, words, the mouse, the menu (25 December 2026, round 33)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.
