@@ -605,6 +605,21 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ea. Nazad gde si stao posle nestanka struje (25. decembar 2026, runda 53)
+
+**Zapiši BitLocker ključ pre testa.** Oko 4 minuta; Neo instaliran na disk (DH0: mora da se može pisati).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PERO OTVORI DH0:proba.md`, otkucaj par reči, sačekaj 10 sekundi | ništa se ne vidi; tekst se čuva pored fajla |
+| 2 | Izvuci struju (ili drži dugme za napajanje) bez čuvanja | PC se gasi |
+| 3 | Pokreni Neo ponovo | *Left open last time: 1 documents. SESSION BACK …* (slika) |
+| 4 | `SESIJA` | *DH0:proba.md (cursor at byte …)* |
+| 5 | `SESIJA NAZAD` | Pero se otvara sa rečima koje si kucao i kaže *Brought back text that was not saved* (slika) |
+| 6 | Esc, pa `TYPE DH0:proba.md` | reči su u fajlu; `SESIJA` kaže da je prazna |
+
+Isto kao spisak: 1) PERO OTVORI i kucanje; 2) gašenje; 3) red pri startu; 4) SESIJA; 5) SESIJA NAZAD; 6) Esc i TYPE.
+
 ## 4dz. Uradi… i poništavanje umesto pitanja (25. decembar 2026, runda 52)
 
 Oko 3 minuta u Neo DOS-u.

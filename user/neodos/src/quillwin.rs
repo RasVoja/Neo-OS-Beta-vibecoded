@@ -864,7 +864,16 @@ pub fn open(shell: &mut Shell, file: &str) {
     // Safe: Neo DOS runs one command at a time; only Quill's window uses it.
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(TEXT) };
     let n = shell.read_all(file, &mut buf[..]).unwrap_or(0);
-    let mut doc = Doc { b: &mut buf[..], n, at: 0, changed: false };
+    // Step 1418: unsaved text kept beside the file comes back first.
+    let keep = crate::session::keep_name(file);
+    let (n, kept) = match shell.read_all(keep.as_str(), &mut buf[..]) {
+        Some(k) if k > 0 => (k, true),
+        // No kept copy: the buffer still holds the file.
+        _ => (n, false),
+    };
+    let at = crate::session::cursor(shell, file).unwrap_or(0).min(n);
+    let mut doc = Doc { b: &mut buf[..], n, at, changed: kept };
+    crate::session::opened(shell, file, at);
     let lower_md = file.len() > 3 && file[file.len() - 3..].eq_ignore_ascii_case(".md");
     let is_html = file.len() >= 5 && file[file.len() - 5..].eq_ignore_ascii_case(".html");
     let mode = if lower_md {
@@ -895,6 +904,19 @@ pub fn open(shell: &mut Shell, file: &str) {
             "write in the window; Ctrl+S saves, Esc saves and closes."
         )
     );
+    if kept {
+        println!(
+            "{} {}",
+            tr("Vraćen tekst koji nije bio sačuvan (iz", "Brought back text that was not saved (from"),
+            tr(
+                "kopije pored fajla). Ctrl+S ga upisuje u fajl.",
+                "the copy beside the file). Ctrl+S writes it to the file."
+            )
+        );
+    }
+    // Step 1418: the unsaved text is kept beside the file every 5 seconds.
+    let mut kept_at = neo_rt::clock();
+    let mut typed_since = false;
     let mut esc = 0u8;
     let mut help = false;
     // Round 42: the manual over the window (F2), from wrapped line `top`.
@@ -938,6 +960,7 @@ pub fn open(shell: &mut Shell, file: &str) {
                 Event::Quit => break 'run,
                 Event::Key(b) => {
                     redraw = true;
+                    typed_since = true;
                     if esc == 0 {
                         note = "";
                         count_note = neo_rt::lang::Txt::new();
@@ -1406,11 +1429,20 @@ pub fn open(shell: &mut Shell, file: &str) {
             }
             let _ = win.drawn();
         }
+        if typed_since && doc.changed && neo_rt::clock() >= kept_at + 5 {
+            crate::session::keep(shell, file, &doc.b[..doc.n]);
+            crate::session::opened(shell, file, doc.at);
+            kept_at = neo_rt::clock();
+            typed_since = false;
+        }
         neo_rt::sleep(1);
     }
     let _ = win.close();
     if doc.changed && save(shell, file, &mut doc) {
         println!("{} {}", tr("Sačuvano:", "Saved:"), file);
+    }
+    if !doc.changed {
+        crate::session::closed(shell, file);
     }
     println!("{} {} {}", tr("Pero je zatvoren;", "Quill is closed;"), doc.words(), tr("reči.", "words."));
 }
@@ -1419,6 +1451,7 @@ fn save(shell: &Shell, file: &str, doc: &mut Doc) -> bool {
     let ok = shell.put_quiet(file, &doc.b[..doc.n]);
     if ok {
         doc.changed = false;
+        crate::session::kept_done(shell, file);
     } else {
         println!("{} {}", tr("Nije sačuvano:", "Not saved:"), file);
     }

@@ -118,5 +118,6 @@ The owner: *"Write it down and use it for promo, with the fine print: how well N
 - ***"A program breaks, Neo stays."*** Fine print: *each program has its own memory; a fault in a driver can still stop the system.*
 - ***"Three fingers no longer wipe your work."*** Fine print: *held for 2 seconds; the emergency keys save nothing.*
 - ***"You come back where you left off."*** Fine print: *documents and windows come with step 1418 in 1.0.*
+- **Round 53 (first part of 1418):** Quill now keeps unsaved text beside the file every 5 seconds (`<file>.neo-keep`), and after a power cut the next start says what was left open; `SESSION BACK` opens it with the cursor where it was. Tested only in QEMU so far. Other programs and window places come next.
 
 Never promise *nothing is ever lost*: Neo promises that it loses as little as it can and says plainly what came back and from when.

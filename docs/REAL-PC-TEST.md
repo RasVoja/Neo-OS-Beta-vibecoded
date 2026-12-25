@@ -605,6 +605,21 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ea. Back where you were after a power cut (25 December 2026, round 53)
+
+**Write down your BitLocker key before the test.** About 4 minutes; Neo installed on the disk (DH0: must be writable).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `QUILL OPEN DH0:proba.md`, type a few words, wait 10 seconds | nothing to see; the text is kept beside the file |
+| 2 | Pull the power (or hold the power button) without saving | the PC goes off |
+| 3 | Start Neo again | *Left open last time: 1 documents. SESSION BACK …* (photo) |
+| 4 | `SESSION` | *DH0:proba.md (cursor at byte …)* |
+| 5 | `SESSION BACK` | Quill opens with the words you typed and says *Brought back text that was not saved* (photo) |
+| 6 | Esc, then `TYPE DH0:proba.md` | the words are in the file; `SESSION` says it is empty |
+
+Same as a list: 1) QUILL OPEN and type; 2) power off; 3) the start line; 4) SESSION; 5) SESSION BACK; 6) Esc and TYPE.
+
 ## 4dz. Do… and undo instead of questions (25 December 2026, round 52)
 
 About 3 minutes in Neo DOS.

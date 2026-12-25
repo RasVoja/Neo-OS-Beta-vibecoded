@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 53 of 25 December 2026: back where you were (1418, first part)
+
+Block 2 of the plan; Neo Zen 8: your work, your time and your focus.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Kept text | a power cut no longer loses what you typed in Quill | every 5 seconds after typing, `<file>.neo-keep` beside the file, never over it; saving removes it |
+| The session list | at the next start Neo says what was left open | `DH0:system/session.list`, `QUILL <file> <byte>` a line, up to 8; a normal close takes the line off |
+| `SESSION` / `SESIJA` | `SESSION BACK` opens it again where the cursor was, with the kept text | `SESSION FORGET` clears the list |
+
+- Where: `user/neodos/src/session.rs` (new), `quillwin.rs`, `main.rs`; the boot test (the list and SESSION); REAL-PC-TEST 4ea; docs/RECOVERY already promised it.
+- Tested in QEMU: typing in Quill's window, QEMU stopped hard, the next start's line, SESSION BACK with the kept text, Esc saved it and the copy went.
+- Still to do: NeoFilm, Gramophone and Sheet on the list, window places and sizes, Settings › Start › *Bring back what was open*.
+- About 150 h (0.94 person-months), counted toward 1.0. Running total about 262.1 person-months, 4.90 % of 5 350.
+
 ## Round 52 of 25 December 2026: Do… and undo instead of questions (1416, 1417 first parts)
 
 Block 2 of the plan: a more fluid desk.

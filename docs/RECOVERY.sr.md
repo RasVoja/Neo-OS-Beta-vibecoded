@@ -118,5 +118,6 @@ Vlasnik: *„Upisati i iskoristiti za promo, uz ograde koliko je Neo efikasan u 
 - ***„Pukne program, Neo ostaje.”*** Ograda: *svaki program ima svoju memoriju; greška u drajveru još može da zaustavi sistem.*
 - ***„Tri prsta više ne brišu posao.”*** Ograda: *drže se 2 sekunde; tasteri za nuždu ništa ne snimaju.*
 - ***„Vraćaš se tamo gde si stao.”*** Ograda: *dokumenti i prozori dolaze sa korakom 1418 u 1.0.*
+- **Runda 53 (prvi deo koraka 1418):** Pero sada na svakih 5 sekundi čuva nesačuvan tekst pored fajla (`<fajl>.neo-keep`), a posle nestanka struje sledeći start kaže šta je ostalo otvoreno; `SESIJA NAZAD` ga otvara sa kursorom gde je bio. Za sada probano samo u QEMU-u. Ostali programi i mesta prozora dolaze sledeći.
 
 Nikad ne obećavamo *ništa se nikad ne gubi*: Neo obećava da izgubi što manje i jasno kaže šta se vratilo i od kada.
