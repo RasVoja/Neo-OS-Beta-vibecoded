@@ -605,6 +605,21 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4dw. The desk at 125 and 150 % (25 December 2026, round 49)
+
+**Write down your BitLocker key before the test.** About 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SCALE` | *Size of the desk: 100 %* and the choices 100, 125, 150, 175, 200 |
+| 2 | `SCALE 125` | everything grows a quarter; the text of Neo DOS, the Bar and the menus has even strokes (no letter thicker than its neighbour); photo |
+| 3 | `SCALE 150` | the desk is 1280 x 720 drawn on the whole 1920 x 1080 screen; text soft at the edges but even; photo |
+| 4 | Menu bar › Settings › *Screen and power*, the drop-down list *Size*, pick 100 % | back to the full desk |
+| 5 | `SCALE 150`, then restart | Neo starts again at 150 % (kept in ENVARC:access) |
+| 6 | Menu bar › Settings › Screen › *Size (100, 125, 150 %)* | Neo DOS shows `SCALE` |
+
+Same as a list: 1) SCALE; 2) SCALE 125; 3) SCALE 150; 4) Settings › Screen and power › Size; 5) kept after a restart; 6) the menu entry.
+
 ## 4dv. Your board's own LAN: the Marvell AQC113 (25 December 2026, round 48)
 
 **Write down your BitLocker key before the test.** About 5 minutes, with the network cable in the 10 GbE port of the board. **This driver is written from the card's register facts and has never run on a real card** (QEMU has no such card): every line it prints helps, even an error.

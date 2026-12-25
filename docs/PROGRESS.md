@@ -4416,6 +4416,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 49 of 25 December 2026: the desk at 125 and 150 % (1396, first part)
+
+The test machine block goes on: the WRX80's 1920 x 1080 screen with everything a quarter or a half larger.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| `SCALE` / `VELICINA` | one word for the size of the whole desk: 100, 125, 150, 175 or 200 % | the same setting as `ACCESS SCALE`, kept as scale= in ENVARC:access and put back at start |
+| Even text at 125, 150, 175 % | no letter has thicker strokes than its neighbour | the compositor mixes the desk pixels each screen pixel covers, by how much (in 256ths), instead of taking the nearest one; 200 and 300 % stay nearest; the arrow is always nearest |
+| Settings | Settings › Screen and power › *Size* (a drop-down list), Settings › Screen › *Size (100, 125, 150 %)* | the general GUI rule: a list for more than three choices, the same option in Neo DOS |
+
+- Where: `user/display/src/main.rs` (`cover`, `mix256`, `present_scaled`, the menu and the Size list), `user/neodos/src/access.rs` (`scale`), `main.rs` (the command, help SR+EN); REAL-PC-TEST 4dw; ROADMAP row 7.
+- Tested in QEMU from the PC image at 1920 x 1080 (screenshots at 125 and 150 %: even strokes, slightly soft edges). Not yet: fonts drawn at each size (sharp, not mixed), windows that remember a size per scale; the WRX80.
+- About 70 h (0.44 person-months), counted toward 1.0. Running total about 258.6 person-months, 4.83 % of 5 350.
+
 ## Round 48 of 25 December 2026: the test machine, first part (mouse, 1395, 502, 503)
 
 The first block of the plan from 5 % to 10 % (the owner: *"Go"*): Neo made to run fully on the owner's Threadripper.
