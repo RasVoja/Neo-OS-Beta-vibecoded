@@ -605,6 +605,23 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ei. Probaj pre klika, dugo držanje i pravilo od 100 ms (26. decembar 2026, runda 61)
+
+Oko 3 minuta mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Traka menija › Prikaz › Izgled, pokaži na *Izgled › Starke* bez klika | sto odmah postaje Starke (slika); skloni pokazivač (ili zatvori meni) i stari izgled se vraća |
+| 2 | Isto, pa klikni *Izgled › Starke* | Starke ostaje; Neo DOS pokazuje `setenv save look starke` |
+| 3 | `LOOKMENU`, pokaži na nekoliko izgleda u biraču, pa skloni pokazivač sa spiska | svaki izgled se vidi dok pokazuješ na njega; van spiska se vraća stari; klik zadržava jedan |
+| 4 | Drži levo dugme mirno na praznom delu stola oko sekund | otvara se meni stola na desni klik, tamo gde držiš (slika) |
+| 5 | `GESTOVI` | tabela od osam radnji sa mišem, tasterima i dodirom; *Dugo držanje* kaže da radi |
+| 6 | `GESTOVI DRZI OFF`, pa opet red 4; zatim `GESTOVI DRZI ON` | dok je isključeno nema menija; vraća se kad uključiš |
+| 7 | Klikći po stolu minut (meniji, prozori), pa `BRZINA ODZIV` | obaveštenje *ANSWER n clicks: average … ms, slowest … ms, over 100 ms …*; zapiši brojeve |
+| 8 | `MENU SET PREVIEW OFF`, pa opet red 1; zatim `MENU SET PREVIEW ON` | dok je isključeno nema pregleda; Podešavanja › Izgled imaju isti prekidač |
+
+Isto kao spisak: 1) pokaži na izgled u meniju Prikaz; 2) klik ga zadržava; 3) birač; 4) dugo držanje na stolu; 5) GESTOVI; 6) DRZI OFF i ON; 7) brojevi BRZINA ODZIV; 8) prekidač pregleda.
+
 ## 4eh. Zadaci za test kao lista u prozoru (25. decembar 2026, runda 60)
 
 Oko 3 minuta mišem.

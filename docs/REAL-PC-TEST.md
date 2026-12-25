@@ -605,6 +605,23 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ei. Try before you click, the long press and the 100 ms rule (26 December 2026, round 61)
+
+About 3 minutes with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Menu bar › View › Look, point at *Look › Starke* without clicking | the desk turns Starke at once (photo); point away (or close the menu) and the old look is back |
+| 2 | The same, then click *Look › Starke* | Starke stays; Neo DOS shows `setenv save look starke` |
+| 3 | `LOOKMENU`, point at a few looks in the chooser, then move the pointer off the list | each look shows while pointed at; off the list the old one is back; a click keeps one |
+| 4 | Hold the left button still on an empty part of the desk for about a second | the desk's right-click menu opens where you hold (photo) |
+| 5 | `GESTURES` | a table of eight actions with mouse, keys and touch; *Long press* says it works |
+| 6 | `GESTURES HOLD OFF`, then row 4 again; then `GESTURES HOLD ON` | no menu while off; it comes back when on |
+| 7 | Click around the desk for a minute (menus, windows), then `SPEED ANSWER` | a notification *ANSWER n clicks: average … ms, slowest … ms, over 100 ms …*; write the numbers down |
+| 8 | `MENU SET PREVIEW OFF`, then row 1 again; then `MENU SET PREVIEW ON` | no preview while off; Prefs › Look shows the same switch |
+
+Same as a list: 1) point at a look in the View menu; 2) click keeps it; 3) the chooser; 4) long press on the desk; 5) GESTURES; 6) HOLD OFF and ON; 7) SPEED ANSWER numbers; 8) the preview switch.
+
 ## 4eh. Test tasks as a list in a window (25 December 2026, round 60)
 
 About 3 minutes with the mouse.

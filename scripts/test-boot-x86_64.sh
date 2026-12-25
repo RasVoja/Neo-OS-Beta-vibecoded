@@ -793,6 +793,17 @@ expect "^Changed today (FIND ALL new:1):"
 expect "^Status strip: "
 expect "^  \[~\] Open tasks for today: "
 expect "^  2. \[OFF\] a recent file sharing a word"
+# Steps 1413, 1415 and 1419: the gestures table, the long press switch,
+# the desk's answer times and the look preview switch.
+input='gestures\rgestures hold off\rspeed answer\rmenu set preview off\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "GESTURES 1413: exit status $status, expected 33"
+expect "^One layer for all: the mouse, the keys and touch"
+expect "^  Long press "
+expect "^  Long press = right click (HOLD): off"
+expect "^ANSWER "
+expect "^  A look shows when pointed at (PREVIEW): off"
 # KIT (step 222): the Neo Kit list over 100 000 rows, sorted, found, drawn.
 input='ver\rkit\rkit mil\rendcli\r'
 boot "neo.shell"

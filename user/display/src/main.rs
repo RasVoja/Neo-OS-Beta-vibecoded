@@ -1091,6 +1091,20 @@ const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
 /// Pad, 25 Turbo Black, 26 Night Cat (round 9, 24 December 2026), 27 Starke (step 998),
 /// 28 Bright Pane (step 1358), 29 First Desk (step 1012).
 static LOOK: AtomicU64 = AtomicU64::new(0);
+/// Try before you click (step 1419): pointing at a look shows it (on by
+/// default; `MENU SET PREVIEW OFF`, Prefs › Look).
+static LOOK_PREVIEW: AtomicBool = AtomicBool::new(true);
+/// The look that was on before the one pointed at, + 1 (0: no preview).
+static LOOK_FROM: AtomicU64 = AtomicU64::new(0);
+/// Long press (step 1413): holding the left button still on the empty
+/// desk opens its right-click menu, as on a touch screen.
+static LONG_PRESS: AtomicBool = AtomicBool::new(true);
+/// The 100 ms rule (step 1415): clicks measured, their total, the
+/// slowest and how many took over 100 ms (ticks of 10 ms).
+static ANSWER_N: AtomicU64 = AtomicU64::new(0);
+static ANSWER_SUM: AtomicU64 = AtomicU64::new(0);
+static ANSWER_MAX: AtomicU64 = AtomicU64::new(0);
+static ANSWER_SLOW: AtomicU64 = AtomicU64::new(0);
 /// How many looks Win+L goes through.
 const LOOKS: u64 = 30;
 /// Retro Window's variant (step 318): 0 Windows 3.1, 1 95, 2 ME.
@@ -4976,6 +4990,13 @@ const ON_OFF: &[Pair] = &[("Uključeno", "On"), ("Isključeno", "Off")];
 const HUB_CTLS: [&[Ctl]; 9] = [
     &[
         Ctl::Open(("Izaberi izgled…", "Choose a look…"), "#looks"),
+        // Step 1419: try before you click.
+        Ctl::Switch(
+            ("Izgled se vidi kad pokažeš", "A look shows when pointed at"),
+            20,
+            "menu set preview on",
+            "menu set preview off",
+        ),
         Ctl::Choice(
             ("Efekti", "Effects"),
             &[("Isključeno", "Off"), ("Mirno", "Calm"), ("Puno", "Full")],
@@ -5099,6 +5120,13 @@ const HUB_CTLS: [&[Ctl]; 9] = [
         Ctl::Switch(("Stručne stavke", "Expert items"), 11, "menu set expert on", "menu set expert off"),
         Ctl::Switch(("Imena komandi", "Command names"), 12, "menu set names on", "menu set names off"),
         Ctl::Switch(("Prečice", "Shortcuts"), 13, "menu set keys on", "menu set keys off"),
+        // Step 1413: a long press as a right click.
+        Ctl::Switch(
+            ("Dugo držanje = desni klik", "Long press = right click"),
+            21,
+            "menu set hold on",
+            "menu set hold off",
+        ),
         Ctl::Choice(
             ("Podmeni se otvara", "A submenu opens"),
             &[("Klikom", "On click"), ("Preletom", "On hover")],
@@ -5142,6 +5170,8 @@ fn prefs_now(id: u8) -> Option<u64> {
         17 => Some(awards::MODE.load(Ordering::Relaxed)),
         18 => Some(GAME_SOUND.load(Ordering::Relaxed)),
         19 => Some(GAME_VOLUME.load(Ordering::Relaxed)),
+        20 => b(&LOOK_PREVIEW),
+        21 => b(&LONG_PRESS),
         _ => None,
     }
 }
@@ -5160,6 +5190,10 @@ fn menu_setting(key: u64, v: u64) {
         7 => MENU_HIDE.store(v, Ordering::Relaxed),
         // MENUS RESET (step 1414): what was counted is forgotten.
         8 => FAV_USE.iter().for_each(|u| u.store(0, Ordering::Relaxed)),
+        // Step 1419: a look shows when pointed at.
+        9 => LOOK_PREVIEW.store(v != 0, Ordering::Relaxed),
+        // Step 1413: a long press opens the right-click menu.
+        10 => LONG_PRESS.store(v != 0, Ordering::Relaxed),
         _ => {}
     }
     MBAR_SUB.store(0, Ordering::Relaxed);
@@ -9009,6 +9043,63 @@ impl Desk {
     /// Draws everything in `look` from now on (0 Neo Silver, 1 ICE Look,
     /// step 149, 2 Roots, step 382); true if it changed.
     fn set_look(&mut self, look: u64) -> bool {
+        self.set_look_as(look, false)
+    }
+
+    /// Try before you click (step 1419): the look pointed at, or back to
+    /// the one before (None); the area to draw. Nothing is saved.
+    fn preview_look(&mut self, want: Option<u64>) -> Option<Rect> {
+        let from = LOOK_FROM.load(Ordering::Relaxed);
+        match want {
+            Some(l) => {
+                if from == 0 {
+                    let now = LOOK.load(Ordering::Relaxed);
+                    if l == now {
+                        return None;
+                    }
+                    LOOK_FROM.store(now + 1, Ordering::Relaxed);
+                }
+                self.set_look_as(l, true).then(full_at)
+            }
+            None if from != 0 => {
+                LOOK_FROM.store(0, Ordering::Relaxed);
+                self.set_look_as(from - 1, true).then(full_at)
+            }
+            None => None,
+        }
+    }
+
+    /// The look under the pointer (step 1419): a row of the look chooser,
+    /// or a menu item that puts a look on.
+    fn pointed_look(&self, p: (i32, i32)) -> Option<u64> {
+        if let Some(l) = self.look_line(p) {
+            return Some(l);
+        }
+        let pulled = MBAR_OPEN.load(Ordering::Relaxed) as usize;
+        if pulled == 0 {
+            return None;
+        }
+        let t = pulled - 1;
+        let act = if on_sub(t, p) {
+            let k = MBAR_SUB.load(Ordering::Relaxed) as usize;
+            k.checked_sub(1).and_then(|k| mbar_sub_item(t, k, p)).map(|(a, _)| a)
+        } else {
+            match mbar_item(t, p) {
+                Some(MRow::Act(a, _)) => Some(a),
+                _ => None,
+            }
+        };
+        match act? {
+            MAct::Dos(cmd, _) => {
+                let word = cmd.strip_prefix("setenv save look ")?;
+                LOOK_WORDS.iter().position(|w| *w == word).map(|k| k as u64)
+            }
+            _ => None,
+        }
+    }
+
+    /// `set_look`; `quiet` (a preview) leaves out greetings and firsts.
+    fn set_look_as(&mut self, look: u64, quiet: bool) -> bool {
         if LOOK.swap(look, Ordering::Relaxed) == look {
             return false;
         }
@@ -9016,14 +9107,14 @@ impl Desk {
         lang::force_cyrillic(look == SRBIJA_LOOK);
         // First Desk writes in its heavy "Neo System" font (step 1012).
         neo_gfx::set_system_font(look == FIRST_DESK_LOOK);
-        if look == SRBIJA_LOOK {
+        if look == SRBIJA_LOOK && !quiet {
             // Čika Bre raises his šajkača each time the look comes.
             srbija::greet();
         }
         // The Gramophone comes the first time the Roots look does, then
         // stays in every look until it is put away in the Neo menu (the
         // owner's test, 3.12.2026).
-        if look == 2 && !roots::PICKED.swap(true, Ordering::Relaxed) {
+        if look == 2 && !quiet && !roots::PICKED.swap(true, Ordering::Relaxed) {
             roots::SHOWN.store(true, Ordering::Relaxed);
         }
         paint_wall();
@@ -10157,6 +10248,10 @@ fn neo_main() -> i64 {
     let mut goodbye_preview: Option<i32> = None;
     // The wheel's lines still to scroll, and the window's port (E20).
     let mut wheel: Option<(u64, i64)> = None;
+    // Step 1413: a left press held still on the empty desk: when, where.
+    let mut hold: Option<(u32, (i32, i32))> = None;
+    // Step 1415: when the click being answered came (ticks + 1, 0 none).
+    let mut answer_from: u32 = 0;
     // A tile being moved: which, where the pointer took it, its offset then.
     let mut tile_grab: Option<(usize, (i32, i32), (i32, i32))> = None;
     loop {
@@ -10319,6 +10414,8 @@ fn neo_main() -> i64 {
                         6 => savers::CONCERT.store(m.a1 == 1, Ordering::Relaxed),
                         // Step 1261: FX TEST, measured in the loop below.
                         8 => FX_TEST.store(true, Ordering::Relaxed),
+                        // Step 1415: SPEED ANSWER, the clicks' answer times.
+                        10 => answer_report(m.a1 == 1),
                         // Step 996: TIMER <minutes> from Neo DOS, a1 seconds (0 stops it).
                         9 => {
                             let at = if m.a1 == 0 { 0 } else { neo_rt::clock() + m.a1.min(86_400) };
@@ -10529,6 +10626,46 @@ fn neo_main() -> i64 {
                         continue;
                     }
                     let clicked = buttons & !desk.buttons & 1 != 0;
+                    // Step 1415: a press or a let go starts the clock until
+                    // the desk has drawn its answer.
+                    if buttons != desk.buttons && answer_from == 0 {
+                        answer_from = ticks().wrapping_add(1);
+                    }
+                    // Step 1413: a long press on the empty desk, as on a
+                    // touch screen; moving or letting go ends it.
+                    if clicked
+                        && LONG_PRESS.load(Ordering::Relaxed)
+                        && desk.hit(p).is_none()
+                        && p.1 >= desk_top()
+                        && p.1 < desk_h() - 41
+                        && (0..4).all(|i| {
+                            tile_at(i)
+                                .is_none_or(|(x, y, w, h)| !(x..x + w).contains(&p.0) || !(y..y + h).contains(&p.1))
+                        })
+                        && !CTX_OPEN.load(Ordering::Relaxed)
+                        && !MENU_OPEN.load(Ordering::Relaxed)
+                        && MBAR_OPEN.load(Ordering::Relaxed) == 0
+                    {
+                        hold = Some((ticks(), p));
+                    } else if hold
+                        .is_some_and(|(_, q)| buttons & 1 == 0 || (p.0 - q.0).abs() > 6 || (p.1 - q.1).abs() > 6)
+                    {
+                        hold = None;
+                    }
+                    // Step 1419: try before you click. Pointing at a look
+                    // shows it; pointing away puts the old one back; a
+                    // click keeps it.
+                    let mut kept_preview = false;
+                    if LOOK_PREVIEW.load(Ordering::Relaxed) || LOOK_FROM.load(Ordering::Relaxed) != 0 {
+                        let want = if LOOK_PREVIEW.load(Ordering::Relaxed) { desk.pointed_look(p) } else { None };
+                        if clicked && want.is_some() {
+                            kept_preview = LOOK_FROM.swap(0, Ordering::Relaxed) != 0;
+                        } else if buttons & 1 == 0 {
+                            if let Some(r) = desk.preview_look(want) {
+                                add(r);
+                            }
+                        }
+                    }
                     // Eye candy (steps 427, 428): the pointer finder, the
                     // click ripple, the Boing ball stopping.
                     if let Some(r) = effects::pointer(p, ticks(), clicked, (desk_w(), desk_top())) {
@@ -11643,7 +11780,7 @@ fn neo_main() -> i64 {
                         // Facelifting on the fly (step 438): the new look at
                         // once, every window stays where it is; Neo DOS keeps
                         // it in ENVARC:look (Ctrl+X clears a half-typed line).
-                        if desk.set_look(look) {
+                        if desk.set_look(look) || kept_preview {
                             add(full_at());
                             LIFTS.fetch_add(1, Ordering::Relaxed);
                             let word = LOOK_WORDS[look as usize];
@@ -12320,6 +12457,32 @@ fn neo_main() -> i64 {
             repaint(&screen, r, &desk, now, &dog, &calc);
             out.present(r);
         }
+        // Step 1415: the click's answer is on the screen; how long it took.
+        if answer_from != 0 {
+            let t = ticks().wrapping_sub(answer_from.wrapping_sub(1)) as u64;
+            if dirty.is_some() {
+                ANSWER_N.fetch_add(1, Ordering::Relaxed);
+                ANSWER_SUM.fetch_add(t, Ordering::Relaxed);
+                ANSWER_MAX.fetch_max(t, Ordering::Relaxed);
+                if t > 10 {
+                    ANSWER_SLOW.fetch_add(1, Ordering::Relaxed);
+                }
+            }
+            answer_from = 0;
+        }
+        // Step 1413: held still long enough (0.6 s): the right-click menu.
+        if let Some((t0, q)) = hold {
+            if ticks().wrapping_sub(t0) >= 60 {
+                hold = None;
+                if desk.buttons & 1 != 0 && !CTX_OPEN.load(Ordering::Relaxed) {
+                    if let Some(target) = desk.ctx_target(q) {
+                        ctx_open(q, target);
+                        repaint(&screen, ctx_at(), &desk, now, &dog, &calc);
+                        out.present(ctx_at());
+                    }
+                }
+            }
+        }
         if clock_due {
             // The tiles and the Bar's time, under windows that are over them.
             measure(&mut readings);
@@ -12409,6 +12572,33 @@ fn neo_main() -> i64 {
 /// long it was (desk tag 49, 9).
 static TIMER_AT: AtomicU64 = AtomicU64::new(0);
 static TIMER_SECS: AtomicU64 = AtomicU64::new(0);
+
+/// Step 1415 (SPEED ANSWER, desk tag 49, 10): how fast the desk answered
+/// clicks since the start, as a notification and a line in the log (a1 1
+/// starts counting again).
+fn answer_report(clear: bool) {
+    let n = ANSWER_N.load(Ordering::Relaxed);
+    let mut line = lang::Txt::new();
+    if n == 0 {
+        line.push("ANSWER 0: nijedan klik još / no clicks yet");
+    } else {
+        let avg = ANSWER_SUM.load(Ordering::Relaxed) * 10 / n;
+        let max = ANSWER_MAX.load(Ordering::Relaxed) * 10;
+        let slow = ANSWER_SLOW.load(Ordering::Relaxed);
+        let _ = core::fmt::Write::write_fmt(
+            &mut line,
+            format_args!("ANSWER {} clicks: average {} ms, slowest {} ms, over 100 ms {}", n, avg, max, slow),
+        );
+    }
+    notes::own(line.as_str(), 1);
+    line.push("\n");
+    let _ = neo_rt::print(line.as_str());
+    if clear {
+        for a in [&ANSWER_N, &ANSWER_SUM, &ANSWER_MAX, &ANSWER_SLOW] {
+            a.store(0, Ordering::Relaxed);
+        }
+    }
+}
 
 /// Step 1261: FX TEST asked for (desk tag 49, 8).
 static FX_TEST: AtomicBool = AtomicBool::new(false);

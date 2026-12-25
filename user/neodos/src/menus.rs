@@ -28,7 +28,7 @@ use neo_rt::println;
 
 /// The settings: the words (English, Serbian), the ENV: name, the desk's
 /// key (MENU_PREFS a0), whether it is a number, its default.
-const KEYS: [(&str, &str, &str, u64, bool, u64); 7] = [
+const KEYS: [(&str, &str, &str, u64, bool, u64); 9] = [
     ("flat", "ravno", "menuflat", 1, false, 0),
     ("expert", "strucno", "menuexpert", 2, false, 0),
     ("names", "imena", "menunames", 3, false, 0),
@@ -36,10 +36,14 @@ const KEYS: [(&str, &str, &str, u64, bool, u64); 7] = [
     ("hover", "prelet", "menuhover", 5, false, 0),
     ("favs", "omiljeno", "menufavs", 6, true, 3),
     ("hide", "sakrij", "menuhide", 7, true, 0),
+    // Step 1419: a look shows when pointed at.
+    ("preview", "pregled", "lookpreview", 9, false, 1),
+    // Step 1413: a long press on the empty desk opens its menu.
+    ("hold", "drzi", "longpress", 10, false, 1),
 ];
 
 /// The groups, in the desk's order (`MGROUPS`), with their menu.
-const GROUPS: [(&str, &str, &str); 22] = [
+const GROUPS: [(&str, &str, &str); 23] = [
     ("Neo", "Računar", "Computer"),
     ("Neo", "Diskovi", "Disks"),
     ("Neo", "Mreža", "Network"),
@@ -63,6 +67,8 @@ const GROUPS: [(&str, &str, &str); 22] = [
     ("Pomoć|Help", "O…", "About…"),
     // Step 1378 and 1379, in Programs.
     ("Programi|Programs", "Igre i odličja", "Games and awards"),
+    // Round 60 (step 691): Help › Testing.
+    ("Pomoć|Help", "Testiranje", "Testing"),
 ];
 
 fn text_of(env: &str) -> &'static str {
@@ -116,7 +122,9 @@ pub fn command(arg: &str) {
     }
     if is("set", "postavi") {
         let (Some(k), Some(v)) = (w.next().and_then(key), w.next()) else {
-            println!("MENU SET FLAT|EXPERT|NAMES|KEYS|HOVER ON|OFF, MENU SET FAVS 0..5, MENU SET HIDE <mask>");
+            println!(
+                "MENU SET FLAT|EXPERT|NAMES|KEYS|HOVER|PREVIEW|HOLD ON|OFF, MENU SET FAVS 0..5, MENU SET HIDE <mask>"
+            );
             return;
         };
         let (_, _, env, _, number, _) = KEYS[k];
@@ -176,6 +184,8 @@ fn show() {
         if value(4) != 0 { tr("preletom", "on hover") } else { tr("klikom", "on click") }
     );
     println!("  {} {}", tr("Omiljeno na vrhu (FAVS):", "Favourites on top (FAVS):"), value(5));
+    println!("  {} {}", tr("Izgled se vidi kad pokažeš (PREVIEW):", "A look shows when pointed at (PREVIEW):"), on(7));
+    println!("  {} {}", tr("Dugo držanje = desni klik (HOLD):", "Long press = right click (HOLD):"), on(8));
     let mask = value(6);
     println!("{}", tr("Grupe (MENU HIDE|SHOW <broj>):", "Groups (MENU HIDE|SHOW <number>):"));
     for (i, (menu, sr, en)) in GROUPS.iter().enumerate() {
