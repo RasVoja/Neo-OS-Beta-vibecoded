@@ -10,7 +10,7 @@ Neo Boing Platinum OS pozajmljuje od mnogo sistema. Ako znaš neki od njih, ova 
 | --- | --- |
 | Win (Start) | Win: Neo meni |
 | Ctrl+Alt+Del | restart (Ctrl+Alt+Del) |
-| Alt+Tab | Alt+Tab ili Win+Tab: sledeći prozor (redom kojim su otvoreni); ili klik na dugme na Baru |
+| Alt+Tab | Alt+Tab: sledeći prozor (redom kojim su otvoreni); Win+Tab: svi prozori odjednom, klik dovodi jedan napred; ili klik na dugme na Baru |
 | Win+D | Prozor › Na Traku |
 | Task Manager | Domar: Neo › Domar, `TASKS` |
 | `C:\` | `DH0:` (`ASSIGN` izlistava sva imena) |

@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 57 of 25 December 2026: all windows at a glance (1421, first part)
+
+To stand beside Mission Control and Task View; the GUI rule: nothing is hidden, the view only shows what is open.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Win+Tab | every window small in a grid with its name; Win+Tab again and Win+arrows choose, Win+Enter or a click brings one forward, the Win key alone closes | `draw_overview` samples each program's own picture (nearest pixel); `OVERVIEW` holds the lit place in the Bar's order |
+| Alt+Tab | stays the quick switch to the next window | neo-keys sends 0x15 (`QUICK_TAB`); Fortress passes it and Win+Enter to the desk |
+| `WINDOWS ALL` / `PROZORI SVI` | the same from Neo DOS and the Window menu; `WINDOWS ALL OFF` closes | desk tag 54 `SNAP`, a0 20 and 21 |
+
+- Where: `user/display/src/main.rs`, `user/neo-keys/src/lib.rs`, `fortress/src/input.rs`, `user/neo-rt/src/lib.rs`, `user/neodos/src/menus.rs`, `main.rs`, `access.rs`; docs/COMING-FROM SR+EN; the boot test; REAL-PC-TEST 4ee.
+- Tested in QEMU with sendkey: Win+Tab opened the view (three windows), Win+Tab moved the frame, Win+Right moved it again, Win+Enter brought that window forward and closed the view (screenshots).
+- Still to do: the desk pages along the top with dragging a window onto one, the three-finger swipe up (1413), a gentle zoom in and out (E21 on Full).
+- About 120 h (0.75 person-months), counted toward 1.0. Running total about 264.65 person-months, 4.95 % of 5 350.
+
 ## Round 56 of 25 December 2026: Quill with the mouse (buttons, Open, Save as)
 
 The owner: *"When will Quill have a GUI and be usable?"*, then *"Put it after Snap"*. Easy on top, power underneath: every button types its key.

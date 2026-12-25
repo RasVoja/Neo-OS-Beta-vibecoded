@@ -1078,6 +1078,7 @@ pub const EYE_FX: u64 = 53;
 /// quarters (top left, top right, bottom left, bottom right) for the
 /// window in front; 10 two side by side, 11 three columns, 12 one large
 /// and two small, 13 four quarters for the windows in front.
+/// 20 opens the view of all windows (step 1421), 21 closes it.
 pub const SNAP: u64 = 54;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false

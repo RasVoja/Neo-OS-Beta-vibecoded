@@ -605,6 +605,22 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ee. Svi prozori odjednom (25. decembar 2026, runda 57)
+
+Oko 2 minuta na stolu; prvo otvori dva ili tri programa (Pero, Gramofon, Neo DOS).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Win+Tab | sto se zatamni i svaki prozor se pokaže umanjen u mreži, sa imenom ispod; jedan je uokviren (slika) |
+| 2 | Ponovo Win+Tab, pa Win+strelice | okvir pređe na sledeći prozor, pa levo, desno, gore i dole |
+| 3 | Win+Enter | uokvireni prozor dođe napred i pregled se zatvori |
+| 4 | Win+Tab, pa klik na sličicu | taj prozor dođe napred |
+| 5 | Win+Tab, pa sam Win taster | pregled se zatvori, ništa drugo se ne menja |
+| 6 | Alt+Tab | odmah sledeći prozor, bez pregleda (brza promena) |
+| 7 | Traka menija › Prozor › *Svi prozori (Win+Tab)* | Neo DOS pokaže `windows all` i pregled se otvori |
+
+Isto kao spisak: 1) Win+Tab; 2) Win+Tab i Win+strelice; 3) Win+Enter; 4) klik; 5) sam Win taster; 6) Alt+Tab; 7) Prozor › Svi prozori.
+
 ## 4ed. Pero mišem: dugmad, Otvori i Sačuvaj kao (25. decembar 2026, runda 56)
 
 Oko 3 minuta; Neo instaliran na disk (DH0: mora da može da se piše).
