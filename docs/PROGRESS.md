@@ -4416,6 +4416,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 39 of 25 December 2026: NeoFilm guides you and knows the engine (1094, 1097)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Guided level (1094) | `FILM LEVEL GUIDED` or G in the window: *Cut the boring part*, *Add a title*, *Music under speech*; an orange strip says the next step and moves on by itself | each step is a check on the timeline (V pieces up after S, down after Del, a T piece, an A piece, the playhead moved, Space pressed); ENVARC:filmlevel guided |
+| Music under speech | M lowers the music (-12 dB); track A reads A- | the line `duck on` in the `.neofilm`; an MLT `volume` filter, gain 0.25, on the *music* playlist |
+| Video engine (1097) | `FILM ENGINE`: who decodes and encodes; the engine in the window's title strip | by the card on the PCI bus: Intel oneVPL/QSV, AMD VA-API, NVIDIA NVDEC/NVENC, else FFmpeg and SVT-AV1; `FILM ENGINE CPU\|AUTO\|GPU` in ENVARC:filmengine; Ctrl+E also writes `<name>.render.sh` (`melt … vcodec=av1_qsv\|av1_vaapi\|av1_nvenc\|libsvtav1 acodec=libopus`) |
+| Help | F1, `HELP FILM`, `MANUAL FILM` and `LEARN FILM` (5 steps) say G, M and FILM ENGINE | docs/manual/NEOFILM (SR+EN): guide, music under speech and engine rows |
+
+- Where: `user/neodos/src/neofilm.rs`, `main.rs` (`effects_card` shared), `progdocs.rs`; docs ROADMAP 1094 and 1097, REAL-PC-TEST 4dk, manual/NEOFILM.
+- Fixed on the way: the playhead could not pass the end of the video, so a title could not be placed on an empty timeline; it now goes up to the ruler's 20 s.
+- Tested in QEMU on the desk: `FILM ENGINE`, `CPU`, `AUTO` (QEMU's card gives the CPU engine), `FILM LEVEL GUIDED` opening the picker, guide 2 *Add a title* run to *The guide is done*, M showing A- and the note, Ctrl+E writing `.render.sh` (libsvtav1), `.mlt` with the volume filter and `duck on` in the project (read back with TYPE). Not tested: the Arc, AMD and NVIDIA lines (no such card in QEMU), guides 1 and 3 with real videos, the render script in melt, the volume filter in Shotcut.
+- About 180 h (guides and checks 70, music under speech 20, engine and render line 50, help, manual, lesson and docs 25, tests 15; 1.1 person-months). Running total about 249.5 person-months, 4.66 % of 5 350.
+
 ## Round 38 of 25 December 2026: NeoFilm's own window (1092 and 1093, first part; the NeoFilm part of 728)
 
 | Part | End user | Power user |

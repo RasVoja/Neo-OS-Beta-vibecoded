@@ -17,7 +17,9 @@ In Neo DOS the same chapter is `MANUAL FILM`. The lesson is `LEARN FILM`, and th
 | Cut | S cuts the clip under the playhead in two; Del takes the piece out and the gap closes |
 | Undo | Ctrl+U undoes, Ctrl+R redoes (no keys on Z or Y) |
 | Play | Space moves the playhead in real time; the viewer shows the clip and the title |
-| Keep and export | Ctrl+S keeps the project. Ctrl+E also writes `<name>.mlt` for Shotcut and `melt`, with the titles joined in `<name>.ass`. Esc keeps and closes |
+| Follow a guide | Press G (or `FILM LEVEL GUIDED`, then the picker opens by itself) and choose 1 *Cut the boring part*, 2 *Add a title* or 3 *Music under speech*. The strip under the viewer says the next step and moves on by itself when the timeline shows it done |
+| Music under speech | M lowers the music by 12 dB while the video talks; track A then reads A-. M again brings it back |
+| Keep and export | Ctrl+S keeps the project. Ctrl+E also writes `<name>.mlt` for Shotcut and `melt`, with the titles joined in `<name>.ass`, and `<name>.render.sh`, the `melt` line that makes the MP4 on this PC's engine. Esc keeps and closes |
 
 ## Reference
 
@@ -25,10 +27,12 @@ In Neo DOS the same chapter is `MANUAL FILM`. The lesson is `LEARN FILM`, and th
 | --- | --- |
 | `FILM [<name>]` | the window with the project `DH0:Videos/<name>.neofilm` |
 | `FILM LOOK SIMPLE ON\|OFF` | the dark *Editing Room* look (on, the default) or the desk's colours (step 1093) |
-| `FILM LEVEL QUICK\|FULL` | Quick: one video and one music track; Full: the title track too |
+| `FILM LEVEL QUICK\|FULL\|GUIDED` | Quick: one video and one music track; Full: the title track too; Guided: Full with the guide picker (step 1094) |
+| `FILM ENGINE [AUTO\|CPU\|GPU]` | the video engine layer by layer: decoding, processing, display, encoding, on the graphics card (Intel oneVPL, AMD VA-API, NVIDIA NVENC) or the processor (FFmpeg, SVT-AV1); CPU keeps it on the processor, AUTO and GPU use the card (step 1097) |
 | `MANUAL FILM`, `LEARN FILM`, `HELP FILM` | this chapter, the lesson, the short help |
 | Tab, arrows, Home, End | the bin or the timeline; choosing; the playhead |
 | Enter, S, Del, Space | put on the track, cut, take out, play |
+| G, M | the guide picker, music under speech |
 | Ctrl+U, Ctrl+R, Ctrl+S, Ctrl+E, F1, Esc | undo, redo, keep, export, help, keep and close |
 
 ## Under the hood
@@ -38,6 +42,9 @@ In Neo DOS the same chapter is `MANUAL FILM`. The lesson is `LEARN FILM`, and th
 | The project | Text, one line a piece: `V <file> <in ms> <out ms>`, `A <file> <in ms> <out ms>`, `T <file> <at ms> <length ms>` |
 | The export | MLT XML 7: a producer a piece, the playlists *video* and *music*, a mix of the two, and the titles through the `avfilter.subtitles` filter |
 | Lengths | From the file: MP4 and MOV boxes, MKV and WebM elements, the AVI header, the WAV `fmt ` and `data` parts |
-| The picture | Comes with the video engine (step 1097); until then the viewer shows the clip's card, its time and the title |
+| The picture | The Linux box makes it (Shotcut, `melt`); the viewer shows the clip's card, its time and the title |
+| The guide | Each step is a check on the timeline: more V pieces after S, fewer after Del, a T piece, an A piece, the music lowered, Space pressed |
+| Music under speech | The line `duck on` in the project; in the export a `volume` filter with `gain` 0.25 on the *music* playlist |
+| The engine | Chosen from the graphics card on the PCI bus; `<name>.render.sh` runs `melt <name>.mlt -consumer avformat:<name>.mp4 vcodec=<av1_qsv\|av1_vaapi\|av1_nvenc\|libsvtav1> acodec=libopus` |
 
 Inspired by: Premiere Elements' Quick view (Adobe, 2004), Shotcut (Meltytech, 2011), the MLT framework (2004), Scala MM (Amiga, 1990s).

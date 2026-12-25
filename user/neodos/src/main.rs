@@ -7210,7 +7210,7 @@ fn effects_line(profile: u64, extras: u64) {
 
 /// The graphics card from the PCI bus, and the class it gets once its
 /// driver comes (step 427): a guess by vendor and device, measured later.
-fn effects_card() -> (u32, &'static str, u64) {
+pub(crate) fn effects_card() -> (u32, &'static str, u64) {
     let mut buf = [0u8; 256];
     let n = neo_rt::hardware(KEYBOARD, neo_rt::HW_VIDEO, &mut buf).unwrap_or(0);
     let text = core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("");

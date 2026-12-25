@@ -605,6 +605,23 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dk. NeoFilm vodi i zna motor (25. decembar 2026, runda 39)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 6 minuta, na radnom stolu. Zadrži videe i WAV iz 4dj u `DH0:Videos/` i `DH0:Music/`.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `FILM ENGINE` | *NeoFilm video motor: Intel Arc B580*; dekodiranje oneVPL / VA-API, kodiranje oneVPL (QSV); *Izvoz: na Intel Arc B580, AV1* (slika) |
+| 2 | `FILM ENGINE CPU`, pa `FILM ENGINE AUTO` | prvo FFmpeg i SVT-AV1 na procesoru, pa opet kartica |
+| 3 | `FILM LEVEL GUIDED`, otvori NeoFilm | traka naslova piše *Vođeno* i *motor: Intel Arc B580, AV1*; birač vodiča 1, 2, 3 se otvara sam (slika) |
+| 4 | 1 *Iseci dosadni deo*: prati narandžastu traku (Enter na video, Tab, strelice, S, strelice, S, Levo, Del) | traka sama ide dalje na svakom koraku; na kraju *Vodič je gotov. Bravo!* |
+| 5 | G, 3 *Muzika ispod govora*: Enter na video, Enter na muziku, M | traka se završava; traka A piše *A-*; opet M vraća *A* |
+| 6 | G, 2 *Dodaj naslov*: Tab, desna strelica dva puta, Tab, Enter na naslov, Tab, Razmak | naslov na T na 2 s, na prikazu dok glava prolazi; vodič se završava |
+| 7 | Ctrl+E, Esc, pa `TYPE DH0:Videos/film.render.sh` i `TYPE DH0:Videos/film.mlt` | red za `melt` sa `vcodec=av1_qsv`; u .mlt filter `volume` sa gain 0.25 na *music* (kad je M uključen). Po želji: na Windows-u otvori .mlt u Shotcut-u i proveri da je muzika tiša |
+| 8 | F1 | novi red *G vodič korak po korak; M stišava muziku ispod govora* |
+
+Isto kao spisak: 1) FILM ENGINE na Arc-u; 2) CPU i nazad; 3) vođeni nivo otvara birač; 4) vodič 1; 5) vodič 3 i M; 6) vodič 2; 7) red za izvoz i filter jačine; 8) pomoć.
+
 ## 4dj. Sopstveni prozor NeoFilm-a (25. decembar 2026, runda 38)
 
 Za update S-177. **Zapiši BitLocker ključ pre testa.** Oko 8 minuta, na radnom stolu. Prvo stavi jedan ili dva kratka videa u `DH0:Videos/` i WAV u `DH0:Music/` (COMEOVER WINDOWS ili USB fleš).

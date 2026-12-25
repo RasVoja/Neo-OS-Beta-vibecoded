@@ -3530,6 +3530,8 @@ bench 25d
 manual room
 help room
 room draw
+film level guided
+film engine
 film level full
 film look simple off
 film look simple on
@@ -3545,6 +3547,9 @@ expect "^Before: stage1-soft-"
 expect "^SSE registers kept over a task switch: yes"
 expect "^Fast picture same as the full one: yes"
 expect "^The Room draws: "
+expect "^NeoFilm level: Guided (a guide step by step, G chooses)"
+expect "^NeoFilm video engine: CPU"
+expect "^Export: on CPU, AV1"
 expect "^NeoFilm level: Full (video, titles, music)"
 expect "^NeoFilm look: plain, the desk's colours"
 expect "^NeoFilm look: simple, dark (the Editing Room)"

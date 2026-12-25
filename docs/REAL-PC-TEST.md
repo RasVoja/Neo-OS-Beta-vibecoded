@@ -605,6 +605,23 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4dk. NeoFilm guides you and knows the engine (25 December 2026, round 39)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 6 minutes, on the desk. Keep the videos and the WAV from 4dj in `DH0:Videos/` and `DH0:Music/`.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `FILM ENGINE` | *NeoFilm video engine: Intel Arc B580*; decoding oneVPL / VA-API, encoding oneVPL (QSV); *Export: on Intel Arc B580, AV1* (photo) |
+| 2 | `FILM ENGINE CPU`, then `FILM ENGINE AUTO` | first FFmpeg and SVT-AV1 on the CPU, then the card again |
+| 3 | `FILM LEVEL GUIDED`, open NeoFilm | the title strip says *Guided* and *engine: Intel Arc B580, AV1*; the guide picker 1, 2, 3 opens by itself (photo) |
+| 4 | 1 *Cut the boring part*: follow the orange strip (Enter on a video, Tab, arrows, S, arrows, S, Left, Del) | the strip moves on at each step by itself; at the end *The guide is done. Well done!* |
+| 5 | G, 3 *Music under speech*: Enter on a video, Enter on the music, M | the strip ends; track A reads *A-*; M again brings back *A* |
+| 6 | G, 2 *Add a title*: Tab, right arrow twice, Tab, Enter on the title, Tab, Space | the title on T at 2 s, on the viewer while the playhead passes it; the guide ends |
+| 7 | Ctrl+E, Esc, then `TYPE DH0:Videos/film.render.sh` and `TYPE DH0:Videos/film.mlt` | a `melt` line with `vcodec=av1_qsv`; in the .mlt a `volume` filter with gain 0.25 on *music* (when M was on). Optional: on Windows run the .mlt in Shotcut and check that the music is quieter |
+| 8 | F1 | the new line *G a guide step by step; M lowers the music under speech* |
+
+Same as a list: 1) FILM ENGINE on the Arc; 2) CPU and back; 3) guided level opens the picker; 4) guide 1; 5) guide 3 and M; 6) guide 2; 7) render line and volume filter; 8) help.
+
 ## 4dj. NeoFilm's own window (25 December 2026, round 38)
 
 For the update S-177. **Write down your BitLocker key before the test.** About 8 minutes, on the desk. Put one or two short videos in `DH0:Videos/` and a WAV in `DH0:Music/` first (COMEOVER WINDOWS or a USB stick).
