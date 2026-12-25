@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 52 of 25 December 2026: Do… and undo instead of questions (1416, 1417 first parts)
+
+Block 2 of the plan: a more fluid desk.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| `DO <words>` / `URADI <reči>` (1416) | say what you want, *write a letter*, *play music*, *cut a video*, and the right program opens | 22 verbs in a table (Serbian without accents and English); the first word counts twice, a whole phrase six times; a file named goes along, FIND ALL gets the words after the verb; the command is queued and runs as if typed |
+| `QUESTIONS` / `PITANJA` (1417) | which questions Neo still asks and why | 4 kept (partition table, whole disk), 2 replaced by undo |
+| PROGDATA REMOVE (1417) | no *Yes? (Y/N)*: the files go to the Bin at once, UNDO brings them back | uses the Bin and the system undo list of step 920 |
+
+- Where: `user/neodos/src/fluid.rs` (new), `progdata.rs`, `main.rs`; the boot test; REAL-PC-TEST 4dz.
+- Tested in QEMU: DO with Serbian and English words, QUESTIONS, PROGDATA REMOVE and UNDO.
+- Still to do: Win+Space as the Do… box on the desk, verbs that programs declare in neo-lux.library, the desk's own questions.
+- About 170 h (1.06 person-months), counted toward 1.0. Running total about 261.2 person-months, 4.88 % of 5 350.
+
 ## Round 51 of 25 December 2026: Realtek LAN (1275)
 
 The test machine block, row 5: 2.5 GbE native. Intel I225/I226 (igc) was already driven; now the Realtek chips that sit on most other boards.

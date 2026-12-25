@@ -605,6 +605,21 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dz. Uradi… i poništavanje umesto pitanja (25. decembar 2026, runda 52)
+
+Oko 3 minuta u Neo DOS-u.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `URADI napiši pismo` | *Opening Quill, a new letter (QUILL LETTER)*, pa Pero pravi `pismo.md` |
+| 2 | `DO play music` | otvara se Gramofon |
+| 3 | `URADI nađi recept` | pokreće se *FIND ALL recept* |
+| 4 | `URADI` | spisak od 22 stvari koje zna |
+| 5 | `PITANJA` | 6 redova: 4 zadržana (diskovi), 2 zamenjena poništavanjem |
+| 6 | `ECHO a > DH0:progdata/probe/x.txt`, pa `PROGDATA REMOVE probe`, pa `UNDO` | bez pitanja; *Moved 1 files … to the Bin*, pa UNDO vraća |
+
+Isto kao spisak: 1) URADI napiši pismo; 2) DO play music; 3) URADI nađi recept; 4) URADI; 5) PITANJA; 6) PROGDATA REMOVE i UNDO.
+
 ## 4dy. Realtek LAN (25. decembar 2026, runda 51)
 
 **Zapiši BitLocker ključ pre testa.** Oko 3 minuta, na PC-ju ili kartici sa Realtek RTL8111/8168 (1 GbE) ili RTL8125 (2,5 GbE) priključkom i kablom do rutera. WRX80 nema Realtek LAN; može bilo koji drugi PC koji ga ima.

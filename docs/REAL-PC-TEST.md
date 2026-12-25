@@ -605,6 +605,21 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4dz. Do… and undo instead of questions (25 December 2026, round 52)
+
+About 3 minutes in Neo DOS.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `URADI napiši pismo` | *Opening Quill, a new letter (QUILL LETTER)*, then Quill makes `pismo.md` |
+| 2 | `DO play music` | Gramophone opens |
+| 3 | `URADI nađi recept` | *FIND ALL recept* runs |
+| 4 | `DO` | the list of 22 things it knows |
+| 5 | `PITANJA` | 6 rows: 4 kept (disks), 2 replaced by undo |
+| 6 | `ECHO a > DH0:progdata/probe/x.txt`, then `PROGDATA REMOVE probe`, then `UNDO` | no question; *Moved 1 files … to the Bin*, then UNDO brings it back |
+
+Same as a list: 1) URADI napiši pismo; 2) DO play music; 3) URADI nađi recept; 4) DO; 5) PITANJA; 6) PROGDATA REMOVE and UNDO.
+
 ## 4dy. Realtek LAN (25 December 2026, round 51)
 
 **Write down your BitLocker key before the test.** About 3 minutes, on a PC or card with a Realtek RTL8111/8168 (1 GbE) or RTL8125 (2.5 GbE) port and a cable to the router. The WRX80 has no Realtek LAN; any other PC with one will do.

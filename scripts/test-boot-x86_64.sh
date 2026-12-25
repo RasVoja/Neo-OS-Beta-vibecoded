@@ -3289,9 +3289,14 @@ echo bb > dh0:progdata/talas/marks
 progdata
 progdata export quill
 progdata remove quill
-d
+undo
+progdata remove quill
 progdata
 saver glance
+questions
+do check the network
+uradi napisi pismo
+do find nothing-here
 endcli
 '
 boot "neo.shell"
@@ -3299,7 +3304,14 @@ input=""
 [ "$status" -eq 33 ] || fail "round 17 (PROGDATA, SAVER GLANCE): exit status $status, expected 33"
 expect "^  quill              1 files       1 KB"
 expect "^Exported 1 files to DH0:progdata-quill/"
-expect "^Removed 1 files (1 KB)."
+# Step 1417: no question; to the Bin at once, UNDO brings it back.
+expect "^Moved 1 files (1 KB) from PROGDATA:quill/ to the Bin."
+expect "^UNDO back from the Bin: progdata/quill/recent.txt"
+expect "^  PROGDATA REMOVE      replaced"
+# Step 1416: DO opens the program for the words.
+expect "^Opening Network (NET)"
+expect "^> QUILL LETTER letter.md"
+expect "^> FIND ALL nothing-here"
 expect "^Screen saver: glance"
 # Round 18: Quill without saving (1232), the front row (1203), FX TEST
 # (1261).
