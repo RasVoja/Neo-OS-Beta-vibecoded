@@ -41,7 +41,7 @@ Deset kratkih redova. Namenjeni su savetima na početnom ekranu, prozoru O siste
 5. **Miš i tastatura su ravnopravni.** Svaka radnja ima meni, taster i Neo DOS komandu.
 6. **Jedan program po poslu, više u njemu.** Dodaj režime i kartice, ne još jednu aplikaciju.
 7. **Svaki fajl se otvara svuda.** Formati su posao sistema (datatipovi), ne svakog programa.
-8. **Detalji su ljubaznost.** Zvuk, savet, zapamćen položaj prozora; posao sačuvan tamo gde si stao, tvoje vreme sačuvano, fokus vraćen na rad: mala pažnja, svaki dan.
+8. **I đavo i anđeo su u detaljima.** Zvuk, savet, zapamćen položaj prozora; posao sačuvan tamo gde si stao, tvoje vreme sačuvano, fokus vraćen na rad: mala pažnja, svaki dan.
 9. **Tiho po osnovi.** Bez nametanja, bez dosađivanja, bez reklama; Dijana govori kad je pitaš.
 10. **Zabava je dozvoljena.** Uskršnja jaja, retro izgledi i igre su deo sistema i mogu da se isključe.
 

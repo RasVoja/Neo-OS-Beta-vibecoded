@@ -27,7 +27,7 @@ Rečima: tri profila, Isključeno, Mirno i Puno, a Mirno je podrazumevano na sva
 
 ## 1. Neo Zen pravila za efekte
 
-Sedam pravila koja svaki efekat mora da poštuje. Ona pretvaraju red 1 (*Start za par sekundi*), red 8 (*Detalji su ljubaznost*) i red 9 (*Tiho po osnovi*) Neo Zena u brojke.
+Sedam pravila koja svaki efekat mora da poštuje. Ona pretvaraju red 1 (*Start za par sekundi*), red 8 (*I đavo i anđeo su u detaljima*) i red 9 (*Tiho po osnovi*) Neo Zena u brojke.
 
 | # | Pravilo | U praksi |
 | --- | --- | --- |

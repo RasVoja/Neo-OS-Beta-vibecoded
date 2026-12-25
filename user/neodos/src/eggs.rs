@@ -48,7 +48,7 @@ const ZEN: [(&str, &str); 10] = [
         "Every file opens everywhere. Formats are the system's job (datatypes), not each program's.",
     ),
     (
-        "Sitnice su pažnja. Zvuk, savet, zapamćen položaj prozora; posao čuvan gde si stao, tvoje vreme i fokus na radu: mala briga, svaki dan.",
+        "I đavo i anđeo su u detaljima. Zvuk, savet, zapamćen položaj prozora; posao čuvan gde si stao, tvoje vreme i fokus na radu: mala briga, svaki dan.",
         "Details are kindness. A sound, a tip, a remembered window position; your work kept where you left it, your time and your focus on the work: small care, every day.",
     ),
     (
