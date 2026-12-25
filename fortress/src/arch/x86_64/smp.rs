@@ -244,6 +244,8 @@ pub fn ap_init(cpu: usize) {
         asm!("mov {}, cr0", out(reg) cr0, options(nomem, nostack, preserves_flags));
         asm!("mov cr0, {}", in(reg) (cr0 | 0x2) & !0xC, options(nostack, preserves_flags));
     }
+    // The same registers kept per thread as on the boot processor (step 502).
+    super::xsave_setup();
     super::pat_init();
     apic::init_ap();
     ARRIVED.store(true, Ordering::SeqCst);

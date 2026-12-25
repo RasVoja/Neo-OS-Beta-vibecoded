@@ -1103,13 +1103,18 @@ fn hid_to_key(u: u8) -> Option<u16> {
 
 /// Handles finished transfers: hands each report on and queues its buffer
 /// again. Called by the USB thread a hundred times a second.
-pub fn poll() {
-    for id in 0..crate::xhci::count() {
-        poll_one(id);
-    }
+pub fn poll() -> usize {
+    (0..crate::xhci::count()).map(poll_one).sum()
 }
 
-fn poll_one(id: usize) {
+/// Transfers found finished when the USB thread woke by its timer and not
+/// by an interrupt: a controller whose interrupts get lost (seen as a
+/// mouse that freezes until a key is pressed). `USB` shows the count.
+pub static FOUND_WITHOUT_INTERRUPT: AtomicU64 = AtomicU64::new(0);
+
+/// Handles one controller's events; returns how many there were.
+fn poll_one(id: usize) -> usize {
+    let mut seen = 0;
     let mut changed = alloc::vec::Vec::new();
     // Hubs that reported changed ports: (slot, bitmap).
     let mut hubs = alloc::vec::Vec::new();
@@ -1119,6 +1124,7 @@ fn poll_one(id: usize) {
         // Events set aside while a command waited come first.
         let mut stashed = c.take_stash().into_iter();
         while let Some(ev) = stashed.next().or_else(|| c.next_event()) {
+            seen += 1;
             if ev.kind() == TRB_PORT_CHANGE {
                 let port = (ev.param >> 24) as u32 & 0xFF;
                 if !changed.contains(&port) {
@@ -1172,7 +1178,7 @@ fn poll_one(id: usize) {
         c.interrupt_done();
     });
     if changed.is_empty() && hubs.is_empty() {
-        return;
+        return seen;
     }
     // Setting a device up takes a while (port reset, descriptors): the
     // controller is taken out of its lock meanwhile, so interrupts and the
@@ -1186,6 +1192,7 @@ fn poll_one(id: usize) {
         }
         crate::xhci::put(c);
     }
+    seen
 }
 
 // ---- Devices that come and go (hot-plug, on root ports and behind hubs) ----
@@ -1392,8 +1399,11 @@ fn interrupts_arrive() -> bool {
 }
 
 /// The USB thread: hands on reports while there are devices to read. It
-/// sleeps until the controller interrupts, or polls a hundred times a
-/// second when its interrupts do not arrive.
+/// sleeps until a controller interrupts, or polls a hundred times a
+/// second when its interrupts do not arrive. Even with interrupts it
+/// looks every 20 ms: on a PC with several controllers (the WRX80 has
+/// four) only the first is checked for interrupts at start, and one whose
+/// messages get lost would freeze its mouse until another device spoke.
 pub fn thread() {
     let signal = crate::xhci::signal();
     let woken = signal.is_some() && interrupts_arrive();
@@ -1406,11 +1416,21 @@ pub fn thread() {
         (Some(_), false) => crate::kprintln!("USB interrupts did not arrive; polling 100 times a second."),
         (None, _) => crate::kprintln!("USB controller has no MSI or MSI-X; polling 100 times a second."),
     }
+    let mut by_timer = false;
     loop {
-        poll();
+        let seen = poll();
+        if by_timer && seen > 0 && crate::irq::pending(crate::irq::USB) == 0 {
+            if FOUND_WITHOUT_INTERRUPT.fetch_add(seen as u64, Ordering::Relaxed) == 0 {
+                crate::kprintln!("USB: events found without an interrupt; looking every 20 ms as well.");
+            }
+        }
         if woken {
-            match crate::irq::wait(&[crate::irq::USB]) {
-                Some(n) => INTERRUPTS.fetch_add(n, Ordering::Relaxed),
+            match crate::irq::wait_for(&[crate::irq::USB], 2) {
+                Some(0) => by_timer = true,
+                Some(n) => {
+                    by_timer = false;
+                    INTERRUPTS.fetch_add(n, Ordering::Relaxed);
+                }
                 None => return,
             };
         } else {
@@ -1435,6 +1455,15 @@ pub fn listing() -> alloc::string::String {
     for d in lines {
         s.push_str(&d.line);
         s.push('\n');
+    }
+    // Signs of a mouse or keyboard that stalls: shown only when they happened.
+    let (lost, errors) = (FOUND_WITHOUT_INTERRUPT.load(Ordering::Relaxed), REPORT_ERRORS.load(Ordering::Relaxed));
+    if lost > 0 || errors > 0 {
+        s.push_str(&alloc::format!(
+            "Events found without an interrupt: {}; endpoints reset after an error: {}.\n",
+            lost,
+            errors
+        ));
     }
     s
 }

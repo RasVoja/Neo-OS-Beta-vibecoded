@@ -832,6 +832,35 @@ fn sse_kept() -> bool {
     got == want
 }
 
+/// Step 502: puts 32 bytes in ymm5, lets other tasks run, and reads them
+/// back; the upper half only survives if Fortress keeps AVX registers
+/// (XSAVE). `None` when the processor or the system has no AVX.
+#[cfg(target_arch = "x86_64")]
+fn avx_kept() -> Option<bool> {
+    // CPUID 1: AVX (ECX bit 28) and OSXSAVE (bit 27); then XCR0 must hold
+    // SSE and AVX (bits 1 and 2).
+    let ecx = core::arch::x86_64::__cpuid(1).ecx;
+    if ecx & (3 << 27) != 3 << 27 {
+        return None;
+    }
+    let (lo, _hi): (u32, u32);
+    // SAFETY: XGETBV is allowed in user mode once OSXSAVE is on (checked).
+    unsafe { core::arch::asm!("xgetbv", in("ecx") 0u32, out("eax") lo, out("edx") _hi, options(nostack, nomem)) };
+    if lo & 6 != 6 {
+        return None;
+    }
+    let want: [u8; 32] = core::array::from_fn(|k| (k as u8).wrapping_mul(37) ^ 0x50);
+    let mut got = [0u8; 32];
+    // SAFETY: AVX is on (checked above); this program is built without
+    // AVX, so nothing else uses ymm5 between the two blocks.
+    unsafe { core::arch::asm!("vmovdqu ymm5, [{}]", in(reg) want.as_ptr(), options(nostack, readonly)) };
+    for _ in 0..3 {
+        neo_rt::sleep(1);
+    }
+    unsafe { core::arch::asm!("vmovdqu [{}], ymm5", in(reg) got.as_mut_ptr(), options(nostack)) };
+    Some(got == want)
+}
+
 /// `BENCH 25D [SAVE]`.
 pub fn bench(arg: &str) {
     let (frames, micros) = bench_frames();
@@ -879,6 +908,17 @@ pub fn bench(arg: &str) {
         "{} {}",
         tr("SSE registri sačuvani pri smeni zadataka:", "SSE registers kept over a task switch:"),
         if sse_kept() { tr("da", "yes") } else { tr("NE", "NO") }.as_str()
+    );
+    #[cfg(target_arch = "x86_64")]
+    println!(
+        "{} {}",
+        tr("AVX registri sačuvani pri smeni zadataka:", "AVX registers kept over a task switch:"),
+        match avx_kept() {
+            Some(true) => tr("da", "yes"),
+            Some(false) => tr("NE", "NO"),
+            None => tr("ovaj procesor nema AVX", "this processor has no AVX"),
+        }
+        .as_str()
     );
     if let Some(t) = crate::var_text("bench25d") {
         println!("{} {}", tr("Ranije:", "Before:"), t);

@@ -1424,3 +1424,8 @@ pub const HW_LIST_UNDER: u64 = 47;
 /// (only asks); lines "setting <iface>.<alt> <outputs> [playing]", then
 /// "moving", "hdmi not yet" or "no usb card", then "chosen <word>".
 pub const HW_SOUND_OUT: u64 = 48;
+/// HW 50 (step 1395): DISKS. "" lists every NVMe drive, one line
+/// `drive=<n> model=<..> mib=<..> use=<dh0|read|seen> queues=<..> max_kib=<..>`
+/// (and `refused=<why>`); "speed" adds `speed_one=<MB/s> us=<..> ok=<..>`
+/// and `speed_many=...`, 32 MiB read one command at a time, then several.
+pub const HW_DISKS: u64 = 50;

@@ -33,6 +33,8 @@ pub enum State {
     Sleeping(u64),
     /// Parked until `unpark`.
     Blocked,
+    /// Parked until `unpark` or the given tick, whichever comes first.
+    BlockedUntil(u64),
     Dead,
 }
 
@@ -92,7 +94,7 @@ pub fn init() {
         born: 0,
         break_pending: false,
         paused: false,
-        fpu: Box::new(arch::FpuState::fresh()),
+        fpu: arch::FpuState::boxed(),
     });
     *SCHED.lock() = Some(Scheduler {
         threads: alloc::vec![boot],
@@ -151,7 +153,7 @@ fn spawn_inner(name: &'static str, entry: fn(), process: Option<Box<Process>>) -
         born: TICKS.load(Ordering::Relaxed),
         break_pending: false,
         paused: false,
-        fpu: Box::new(arch::FpuState::fresh()),
+        fpu: arch::FpuState::boxed(),
     }));
     id
 }
@@ -198,13 +200,37 @@ pub fn park() {
     end_if_broken();
 }
 
+/// Like `park`, but returns after `ticks` timer ticks at the latest, so a
+/// wake-up that never comes (a lost interrupt) only delays the caller.
+pub fn park_for(ticks: u64) {
+    let irq = arch::irq_save();
+    let block = {
+        let mut guard = SCHED.lock();
+        let s = guard.as_mut().expect("scheduler not started");
+        let cur = s.current;
+        let t = &mut s.threads[cur];
+        if t.unpark_pending {
+            t.unpark_pending = false;
+            false
+        } else {
+            t.state = State::BlockedUntil(TICKS.load(Ordering::Relaxed) + ticks.max(1));
+            true
+        }
+    };
+    if block {
+        schedule();
+    }
+    arch::irq_restore(irq);
+    end_if_broken();
+}
+
 /// Wakes a parked thread, or makes its next `park` return at once.
 pub fn unpark(id: u64) {
     let mut guard = SCHED.lock();
     let Some(s) = guard.as_mut() else { return };
     if let Some(t) = s.threads.iter_mut().find(|t| t.id == id) {
         match t.state {
-            State::Blocked => t.state = State::Ready,
+            State::Blocked | State::BlockedUntil(_) => t.state = State::Ready,
             State::Dead => {}
             _ => t.unpark_pending = true,
         }
@@ -250,7 +276,7 @@ pub fn timer_tick() {
             Some(s) => {
                 let mut woke = false;
                 for t in s.threads.iter_mut() {
-                    if let State::Sleeping(until) = t.state {
+                    if let State::Sleeping(until) | State::BlockedUntil(until) = t.state {
                         if until <= now {
                             t.state = State::Ready;
                             woke = true;
@@ -382,7 +408,7 @@ pub fn listing() -> alloc::string::String {
             State::Ready => "ready",
             State::Running => "running",
             State::Sleeping(_) => "sleeping",
-            State::Blocked => "waiting",
+            State::Blocked | State::BlockedUntil(_) => "waiting",
             State::Dead => "ended",
         };
         let age = now.saturating_sub(t.born).max(1);
@@ -438,7 +464,7 @@ pub fn task_act(id: u64, act: TaskAct) -> alloc::string::String {
             t.break_pending = true;
             t.paused = false;
             // Wake it, so it meets the BREAK at once.
-            if matches!(t.state, State::Blocked | State::Sleeping(_)) {
+            if matches!(t.state, State::Blocked | State::BlockedUntil(_) | State::Sleeping(_)) {
                 t.state = State::Ready;
             }
             t.unpark_pending = true;
