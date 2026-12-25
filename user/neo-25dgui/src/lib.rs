@@ -519,6 +519,129 @@ impl<const S: usize> Terrain<S> {
     }
 }
 
+// ---------------------------------------------------------------------
+// The SIMD path (step 1255, first part).
+
+/// Which SIMD the processor has and the system turned on.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Simd {
+    /// Plain code, a pixel at a time.
+    None,
+    /// SSE2: four pixels at a time (every x86_64 processor has it).
+    Sse2,
+    /// AVX2 is in the processor but the system has not turned it on yet
+    /// (the extended registers need XSAVE, step 502): SSE2 is used.
+    Sse2Avx2Off,
+    /// AVX2 in the processor and turned on.
+    Avx2,
+    /// ARM's NEON (a stub until ARM is tested).
+    Neon,
+}
+
+impl Simd {
+    pub const fn name(self) -> &'static str {
+        match self {
+            Simd::None => "none",
+            Simd::Sse2 => "SSE2",
+            Simd::Sse2Avx2Off => "SSE2 (AVX2 off)",
+            Simd::Avx2 => "AVX2",
+            Simd::Neon => "NEON",
+        }
+    }
+}
+
+/// The SIMD level, from CPUID (and XGETBV for AVX2's registers).
+#[cfg(target_arch = "x86_64")]
+pub fn simd() -> Simd {
+    // CPUID exists on every x86_64 processor and has no effects.
+    let leaf1 = core::arch::x86_64::__cpuid(1);
+    let max = core::arch::x86_64::__cpuid(0).eax;
+    let avx2 = max >= 7 && core::arch::x86_64::__cpuid_count(7, 0).ebx & (1 << 5) != 0;
+    let osxsave = leaf1.ecx & (1 << 27) != 0;
+    if !avx2 {
+        return Simd::Sse2;
+    }
+    if !osxsave {
+        return Simd::Sse2Avx2Off;
+    }
+    // SAFETY: OSXSAVE says XGETBV may be used; XCR0 bits 1 and 2 are the
+    // SSE and AVX register states the system saves.
+    let xcr0 = unsafe { core::arch::x86_64::_xgetbv(0) };
+    if xcr0 & 0b110 == 0b110 {
+        Simd::Avx2
+    } else {
+        Simd::Sse2Avx2Off
+    }
+}
+
+#[cfg(target_arch = "aarch64")]
+pub fn simd() -> Simd {
+    Simd::Neon
+}
+
+#[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+pub fn simd() -> Simd {
+    Simd::None
+}
+
+/// Copies `src` over `dst`, leaving `dst` where `src` is `CLEAR`: the
+/// sprite copy. Four pixels at a time with SSE2.
+pub fn blit_keyed(dst: &mut [u32], src: &[u32]) {
+    let n = dst.len().min(src.len());
+    #[cfg(target_arch = "x86_64")]
+    let mut k = {
+        let chunks = n / 4;
+        if chunks > 0 {
+            // SAFETY: SSE2 is part of every x86_64 processor and Fortress
+            // keeps each program's SSE registers (step 1255). The loop reads
+            // and writes `chunks * 4` pixels, inside both slices. The code is
+            // built without SSE, so nothing else lives in xmm0 to xmm3.
+            unsafe {
+                core::arch::asm!(
+                    "movd xmm3, {key:e}",
+                    "pshufd xmm3, xmm3, 0",
+                    "2:",
+                    "movdqu xmm0, [{s}]",
+                    "movdqu xmm1, [{d}]",
+                    "movdqa xmm2, xmm0",
+                    "pcmpeqd xmm2, xmm3",
+                    "pand xmm1, xmm2",
+                    "pandn xmm2, xmm0",
+                    "por xmm1, xmm2",
+                    "movdqu [{d}], xmm1",
+                    "add {s}, 16",
+                    "add {d}, 16",
+                    "dec {c}",
+                    "jnz 2b",
+                    key = in(reg) CLEAR,
+                    s = inout(reg) src.as_ptr() => _,
+                    d = inout(reg) dst.as_mut_ptr() => _,
+                    c = inout(reg) chunks => _,
+                    options(nostack),
+                );
+            }
+        }
+        chunks * 4
+    };
+    #[cfg(not(target_arch = "x86_64"))]
+    let mut k = 0;
+    while k < n {
+        if src[k] != CLEAR {
+            dst[k] = src[k];
+        }
+        k += 1;
+    }
+}
+
+/// The same copy a pixel at a time (to compare and to test against).
+pub fn blit_keyed_plain(dst: &mut [u32], src: &[u32]) {
+    for (d, &s) in dst.iter_mut().zip(src) {
+        if s != CLEAR {
+            *d = s;
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -633,5 +756,17 @@ mod tests {
         assert!(c.rects > 20);
         assert_eq!(shade(0xFFFFFF, 0), 0xFFFFFF);
         assert!(shade(0xFFFFFF, 2) < 0xFFFFFF);
+    }
+    #[test]
+    fn keyed_copy_with_simd_matches_the_plain_one() {
+        let src: [u32; 11] = [1, CLEAR, 3, 4, CLEAR, CLEAR, 7, 8, 9, CLEAR, 11];
+        let mut a = [0xAAu32; 11];
+        let mut b = [0xAAu32; 11];
+        blit_keyed(&mut a, &src);
+        blit_keyed_plain(&mut b, &src);
+        assert_eq!(a, b);
+        assert_eq!(a[1], 0xAA);
+        assert_eq!(a[10], 11);
+        assert_ne!(simd(), Simd::None);
     }
 }

@@ -257,6 +257,22 @@ pub fn cpu() -> usize {
     0
 }
 
+/// The FP and SIMD registers are not switched yet on ARM (programs do
+/// not use them; step 1255's NEON path is a stub).
+pub struct FpuState;
+
+impl FpuState {
+    pub fn fresh() -> Self {
+        FpuState
+    }
+}
+
+/// Nothing to do on ARM yet.
+///
+/// # Safety
+/// Always safe; kept `unsafe` to match the x86_64 version.
+pub unsafe fn fpu_switch(_save: *mut FpuState, _load: *const FpuState) {}
+
 pub fn prepare_thread(root: Option<u64>, _kstack_top: u64) {
     paging::activate_root(root.unwrap_or_else(|| paging::kernel_space().root()));
 }

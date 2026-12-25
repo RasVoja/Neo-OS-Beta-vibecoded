@@ -243,6 +243,30 @@ thread_trampoline:
 "#
 );
 
+/// One thread's x87 and SSE registers, as FXSAVE writes them.
+#[repr(C, align(16))]
+pub struct FpuState([u8; 512]);
+
+impl FpuState {
+    /// The state after reset: x87 control 0x037F, MXCSR 0x1F80 (all
+    /// exceptions masked), every register zero.
+    pub fn fresh() -> Self {
+        let mut b = [0u8; 512];
+        b[0..2].copy_from_slice(&0x037Fu16.to_le_bytes());
+        b[24..28].copy_from_slice(&0x1F80u32.to_le_bytes());
+        FpuState(b)
+    }
+}
+
+/// Keeps this thread's SSE registers in `save` and loads the next one's.
+///
+/// # Safety
+/// Both must point to live `FpuState`s; CR4.OSFXSR must be on.
+pub unsafe fn fpu_switch(save: *mut FpuState, load: *const FpuState) {
+    asm!("fxsave64 [{}]", in(reg) save, options(nostack, preserves_flags));
+    asm!("fxrstor64 [{}]", in(reg) load, options(nostack, preserves_flags));
+}
+
 extern "C" {
     fn switch_context(save_rsp: *mut u64, new_rsp: u64);
     fn thread_trampoline();

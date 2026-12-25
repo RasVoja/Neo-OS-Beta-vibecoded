@@ -96,6 +96,13 @@ fn protect_finish() {
         if GIB_PAGES > 0 {
             PROTECTION |= P_1G;
         }
+        // Step 1255: programs may use SSE2 (the scheduler keeps each
+        // thread's registers): CR4.OSFXSR and OSXMMEXCPT; CR0.MP on, EM
+        // and TS off.
+        cr4 |= 0x600;
+        let cr0: u64;
+        asm!("mov {}, cr0", out(reg) cr0, options(nomem, nostack, preserves_flags));
+        asm!("mov cr0, {}", in(reg) (cr0 | 0x2) & !0xC, options(nostack, preserves_flags));
         asm!("mov cr4, {}", in(reg) cr4, options(nostack, preserves_flags));
     }
 }

@@ -3536,6 +3536,7 @@ input=""
 [ "$status" -eq 33 ] || fail "round 31 (Room): exit status $status, expected 33"
 expect "^BENCH 25D, stage 1 (software): the Room 640x400, 24 objects: "
 expect "^Before: stage1-soft-"
+expect "^SSE registers kept over a task switch: yes"
 expect "^The Room (2.5D) · manual"
 expect "^The Room (2.5D) · short help (F1)"
 
