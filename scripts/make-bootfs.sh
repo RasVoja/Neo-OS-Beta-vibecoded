@@ -25,7 +25,7 @@ if [ "$arch" = x86_64 ]; then
 fi
 # The AmigaOS-like layout of the system volume (step 655): s/ (S:), l/
 # (L:), libs/ (LIBS:), devs/ (DEVS:), prefs/, tools/, expansion/, fonts/
-# (FONTS:, step 1396); bin/ is C:.
+# (FONTS:, step 1398); bin/ is C:.
 layout="s l libs devs prefs tools expansion fonts"
 if [ "$kind" = boot ]; then
     cp -r "$root"/system/* "$stage/"
@@ -39,7 +39,7 @@ if [ "$kind" = boot ]; then
         python3 -I -c 'import sys,zlib; c=zlib.compressobj(9,zlib.DEFLATED,-15); d=open(sys.argv[1],"rb").read(); open(sys.argv[1][:-4]+".z","wb").write(c.compress(d)+c.flush())' "$t"
         rm "$t"
     done
-    # FONTS: (step 1396): fonts over 64 KiB go in packed as raw deflate
+    # FONTS: (step 1398): fonts over 64 KiB go in packed as raw deflate
     # (.z), about half the size; FONTS unpacks them. The small classic
     # fonts, the README and the licences stay as they are.
     for f in "$stage"/fonts/*.ttf "$stage"/fonts/*.otf; do

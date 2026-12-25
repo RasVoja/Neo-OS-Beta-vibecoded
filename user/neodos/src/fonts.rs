@@ -31,7 +31,7 @@ pub fn command(shell: &Shell, arg: &str) {
         return;
     };
     // FONTS: keeps the bigger fonts packed as raw deflate (`.z`, step
-    // 1396) so BOOT: stays small; they are unpacked here, as TESTER does.
+    // 1398) so BOOT: stays small; they are unpacked here, as TESTER does.
     let mut data: &[u8] = &buf[..n];
     if file.len() > 2 && file[file.len() - 2..].eq_ignore_ascii_case(".z") {
         let Some(out) = crate::printing::block(2, 4 << 20) else {

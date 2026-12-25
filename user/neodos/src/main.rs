@@ -8641,7 +8641,7 @@ const ASSIGNS: [(&[u8], &[u8], &str, &str); 13] = [
     (b"PROGDATA:", b"DH0:progdata/", "each program's own drawer (step 1303)", "fioka svakog programa (korak 1303)"),
     (b"SAMPLES:", b"DH0:samples/", "the CC0 sound pack (step 872)", "CC0 paket zvukova (korak 872)"),
     (b"PREFS:", b"BOOT:prefs/", "the settings programs", "programi za podešavanja"),
-    (b"FONTS:", b"BOOT:fonts/", "fonts that ship with Neo (step 1396)", "fontovi koji idu uz Neo (korak 1396)"),
+    (b"FONTS:", b"BOOT:fonts/", "fonts that ship with Neo (step 1398)", "fontovi koji idu uz Neo (korak 1398)"),
     (b"TOOLS:", b"BOOT:tools/", "small tools", "mali alati"),
     (b"TEMP:", b"RAM:t/", "things made for a moment", "stvari za trenutak"),
     (b"PIPE:", b"RAM:t/pipe", "what one command hands the next (|)", "što jedna naredba daje sledećoj (|)"),
