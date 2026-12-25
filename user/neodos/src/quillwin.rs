@@ -33,7 +33,11 @@ const LH: i32 = 16;
 /// Letters on a line (a longer line wraps).
 const COLS: usize = ((W - 16) / CW) as usize;
 /// Lines of text in the window, above the status line.
-const SHOWN: usize = ((H - 8 - LH - 6) / LH) as usize;
+const SHOWN: usize = ((H - Y0 - 4 - LH - 6) / LH) as usize;
+/// The button strip on top (round 56, the owner: Quill usable without
+/// shortcuts): its height, and where the text starts below it.
+const TB: i32 = 24;
+const Y0: i32 = TB + 4;
 
 const PAGE: u32 = 0xFBFAF6;
 const INK: u32 = 0x1E1E1E;
@@ -555,7 +559,7 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, vie
     let cursor_line = doc.line_no() - 1;
     let cursor_col = doc.column();
     let mut row = 0usize;
-    let mut cursor_xy = (8, 4);
+    let mut cursor_xy = (8, Y0);
     for (k, line) in text.split('\n').enumerate() {
         // Each line takes one row or more (it wraps at COLS letters).
         let letters = line.chars().count();
@@ -563,11 +567,11 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, vie
         if k == cursor_line {
             let r = row + cursor_col / COLS;
             if r >= top && r < top + SHOWN {
-                cursor_xy = (8 + (cursor_col % COLS) as i32 * CW, 4 + (r - top) as i32 * LH);
+                cursor_xy = (8 + (cursor_col % COLS) as i32 * CW, Y0 + (r - top) as i32 * LH);
             }
         }
         if row + rows > top && row < top + SHOWN {
-            let y0 = 4 + row as i32 * LH - top as i32 * LH;
+            let y0 = Y0 + row as i32 * LH - top as i32 * LH;
             if md && k != cursor_line {
                 let (style, body) = md_line(line);
                 let (colour, x0, scale) = match style {
@@ -606,7 +610,7 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, vie
                 let mut off = line_off;
                 loop {
                     let cut = rest.char_indices().nth(COLS).map_or(rest.len(), |x| x.0);
-                    if y >= 4 && y < 4 + SHOWN as i32 * LH {
+                    if y >= Y0 && y < Y0 + SHOWN as i32 * LH {
                         if let Some((s0, e0)) = view.sel {
                             for (k, (bi, _)) in rest[..cut].char_indices().enumerate() {
                                 if off + bi >= s0 && off + bi < e0 {
@@ -631,6 +635,7 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, vie
     }
     // The cursor: a thin bar before the letter.
     c.rect(cursor_xy.0, cursor_xy.1, 2, LH, ACCENT);
+    draw_buttons(c, doc.changed);
     // The status line.
     let y = H - LH - 6;
     c.rect(0, y, W, LH + 6, BAR);
@@ -691,7 +696,10 @@ fn draw_help(c: &Canvas) {
         ("Pero: pomoć (F1)", "Quill: help (F1)"),
         ("Piši; Enter je nov red, Tab četiri razmaka.", "Type; Enter starts a line, Tab is four spaces."),
         ("Strelice, Home, End: kursor.", "Arrows, Home, End: the cursor."),
-        ("Ctrl+S čuva; Esc čuva i zatvara.", "Ctrl+S saves; Esc saves and closes."),
+        (
+            "Ctrl+S čuva; Esc čuva i zatvara; F3 otvori, F4 kao.",
+            "Ctrl+S saves; Esc saves and closes; F3 open, F4 save as.",
+        ),
         ("Shift+strelice označavaju; Ctrl+A sve; Ctrl+C, X, V.", "Shift+arrows select; Ctrl+A all; Ctrl+C, X, V."),
         ("Ctrl+U poništi, Ctrl+R vrati.", "Ctrl+U undoes, Ctrl+R redoes."),
         ("Ctrl+F traži, Ctrl+G sledeće; Tab: zameni sa.", "Ctrl+F finds, Ctrl+G the next; Tab: replace with."),
@@ -787,6 +795,157 @@ fn draw_outline(c: &Canvas, doc: &Doc, sel: usize) {
     }
 }
 
+/// The buttons on top: SR and EN words, and the keys each one types, so a
+/// button does exactly what its key does (as the right-click menu).
+const BUTTONS: [(&str, &str, &[u8]); 11] = [
+    ("Otvori", "Open", b"\x1bOR"),
+    ("Sačuvaj", "Save", b"\x13"),
+    ("Kao…", "As…", b"\x1bOS"),
+    ("B", "B", b"\x02"),
+    ("Link", "Link", b"\x0b"),
+    ("Znak", "Symbol", b"\x10"),
+    ("Nađi", "Find", b"\x06"),
+    ("Izvoz", "Export", b"\x05"),
+    ("Vrati", "Undo", b"\x15"),
+    ("Ponovi", "Redo", b"\x12"),
+    ("?", "?", b"\x1bOP"),
+];
+
+/// Where button `k` is: x and width. A thin gap after Save as, Symbol,
+/// Export and Redo groups them.
+fn button_at(k: usize) -> (i32, i32) {
+    let mut x = 6;
+    for (i, b) in BUTTONS.iter().enumerate() {
+        let word = tr(b.0, b.1);
+        let w = word.as_str().chars().count() as i32 * CW + 12;
+        if i == k {
+            return (x, w);
+        }
+        x += w + if matches!(i, 2 | 5 | 7 | 9) { 12 } else { 4 };
+    }
+    (x, 0)
+}
+
+/// The button under `x` on the strip, if any.
+fn button_hit(x: i32) -> Option<usize> {
+    (0..BUTTONS.len()).find(|&k| {
+        let (bx, bw) = button_at(k);
+        x >= bx && x < bx + bw
+    })
+}
+
+fn draw_buttons(c: &Canvas, changed: bool) {
+    c.rect(0, 0, W, TB, BAR);
+    c.rect(0, TB - 1, W, 1, 0xC8C4BA);
+    for (k, b) in BUTTONS.iter().enumerate() {
+        let (x, w) = button_at(k);
+        // Save is lit while there is something to save.
+        let lit = k == 1 && changed;
+        c.rect(x, 3, w, TB - 7, if lit { ACCENT } else { 0xF4F2EC });
+        c.frame(x, 3, w, TB - 7, 0xB8B4AA);
+        let word = tr(b.0, b.1);
+        c.text(x + 6, 4, word.as_str(), 1, if lit { 0xFFFFFF } else { INK });
+    }
+}
+
+/// Open and Save as (F3 and F4): the files of the document's folder to
+/// pick from, or a name to type.
+struct FilePick {
+    names: [[u8; 48]; 16],
+    lens: [usize; 16],
+    n: usize,
+    sel: usize,
+    /// Save as: the name typed so far.
+    saving: bool,
+    field: [u8; 48],
+    field_n: usize,
+}
+
+/// The folder part of `file`: up to and with its last `/` or `:`.
+fn folder_of(file: &str) -> &str {
+    match file.rfind(['/', ':']) {
+        Some(i) => &file[..=i],
+        None => "",
+    }
+}
+
+impl FilePick {
+    fn new(saving: bool) -> Self {
+        FilePick { names: [[0; 48]; 16], lens: [0; 16], n: 0, sel: 0, saving, field: [0; 48], field_n: 0 }
+    }
+
+    /// The documents Quill writes: .md, .txt and .html, in the folder.
+    fn fill(&mut self, shell: &Shell, folder: &str) {
+        let folder = if folder.is_empty() { "DH0:" } else { folder };
+        let mut found = |name: &str| {
+            let low = |e: &str| name.len() > e.len() && name[name.len() - e.len()..].eq_ignore_ascii_case(e);
+            if self.n < 16 && name.len() <= 48 && (low(".md") || low(".txt") || low(".html")) {
+                self.names[self.n][..name.len()].copy_from_slice(name.as_bytes());
+                self.lens[self.n] = name.len();
+                self.n += 1;
+            }
+        };
+        crate::bridges::each_file(shell, folder, &mut found);
+    }
+
+    fn name(&self, k: usize) -> &str {
+        core::str::from_utf8(&self.names[k][..self.lens[k]]).unwrap_or("?")
+    }
+
+    fn draw(&self, c: &Canvas, folder: &str) {
+        let rows = if self.saving { 2 } else { self.n.max(1) as i32 };
+        let (x, y, w, h) = (100, 50, W - 200, (rows + 2) * LH + 24);
+        c.rect(x + 4, y + 4, w, h, 0xC8C6C0);
+        c.rect(x, y, w, h, 0xFFFFFF);
+        c.frame(x, y, w, h, ACCENT);
+        let mut head = neo_rt::lang::Txt::new();
+        head.push(if self.saving {
+            tr_static("Sačuvaj kao, u ", "Save as, in ")
+        } else {
+            tr_static("Otvori iz ", "Open from ")
+        });
+        head.push(if folder.is_empty() { "DH0:" } else { folder });
+        c.text(x + 12, y + 8, head.as_str(), 1, ACCENT);
+        if self.saving {
+            let typed = core::str::from_utf8(&self.field[..self.field_n]).unwrap_or("");
+            c.rect(x + 12, y + 8 + LH + 4, w - 24, LH + 4, 0xF4F2EC);
+            let end = c.text(x + 16, y + 8 + LH + 6, typed, 1, INK);
+            c.rect(end, y + 8 + LH + 6, 2, LH, ACCENT);
+        } else if self.n == 0 {
+            c.text(
+                x + 12,
+                y + 8 + LH + 4,
+                tr("Ovde nema dokumenata (.md, .txt, .html).", "No documents here (.md, .txt, .html).").as_str(),
+                1,
+                MUTED,
+            );
+        } else {
+            for k in 0..self.n {
+                let ry = y + 8 + LH + 4 + k as i32 * LH;
+                if k == self.sel {
+                    c.rect(x + 8, ry, w - 16, LH, SELECT);
+                }
+                c.text(x + 12, ry, self.name(k), 1, INK);
+            }
+        }
+        let hint = if self.saving {
+            tr("Enter sačuvaj (bez tačke dobija .md) · Esc odustani", "Enter save (no dot gets .md) · Esc cancel")
+        } else {
+            tr(
+                "Klik ili Enter otvara · strelice biraju · Esc odustani",
+                "Click or Enter opens · arrows choose · Esc cancel",
+            )
+        };
+        c.text(x + 12, y + h - LH - 6, hint.as_str(), 1, MUTED);
+    }
+
+    /// The row clicked at `y`, if it is one of the files.
+    fn row_at(&self, y: i32) -> Option<usize> {
+        let k = (y - (50 + 8 + LH + 4)).div_euclid(LH);
+        (!self.saving && k >= 0 && (k as usize) < self.n).then_some(k as usize)
+    }
+}
+
 /// Ctrl+E: which export.
 fn draw_export(c: &Canvas) {
     let (x, y, w, h) = (120, 120, W - 240, 4 * LH + 24);
@@ -861,6 +1020,27 @@ fn replace_all(doc: &mut Doc, what: &[u8], with: &[u8]) -> usize {
 
 /// `QUILL OPEN <file>` (SR `PERO OTVORI`): the document in Quill's window.
 pub fn open(shell: &mut Shell, file: &str) {
+    crate::drawer::close_window();
+    let Ok(win) = Window::open("Quill", W, H) else {
+        println!("{}", tr("PERO OTVORI treba radni sto.", "QUILL OPEN needs the desk."));
+        return;
+    };
+    // Open and Save as (round 56) go on in the same window with another file.
+    let mut now = neo_rt::lang::Txt::new();
+    now.push(file);
+    loop {
+        let this = now;
+        match open_in(shell, &win, this.as_str()) {
+            Some(next) => now = next,
+            None => break,
+        }
+    }
+    let _ = win.close();
+}
+
+/// Quill's window on `file`; Some(other file) when Open or Save as moved
+/// to another one (this one is saved first).
+fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::Txt> {
     // Safe: Neo DOS runs one command at a time; only Quill's window uses it.
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(TEXT) };
     let n = shell.read_all(file, &mut buf[..]).unwrap_or(0);
@@ -884,11 +1064,6 @@ pub fn open(shell: &mut Shell, file: &str) {
         "Tekst"
     } else {
         "Text"
-    };
-    crate::drawer::close_window();
-    let Ok(win) = Window::open("Quill", W, H) else {
-        println!("{}", tr("PERO OTVORI treba radni sto.", "QUILL OPEN needs the desk."));
-        return;
     };
     let name = file.rsplit([':', '/']).next().unwrap_or(file);
     let mut top = 0usize;
@@ -946,9 +1121,93 @@ pub fn open(shell: &mut Shell, file: &str) {
     // Step 1412: the right-click menu, shared with the other windows.
     let mut ctx = crate::ctxrun::Ctx::new();
     let mut note: &str = "";
+    // Round 56: Open (F3) and Save as (F4), with the mouse or the keys.
+    let mut pick: Option<FilePick> = None;
+    let mut next: Option<neo_rt::lang::Txt> = None;
+    let folder = folder_of(file);
     'run: loop {
         let mut redraw = false;
-        while let Some(e) = ctx.next(&win) {
+        while let Some(e) = ctx.next(win) {
+            if let Some(p) = pick.as_mut() {
+                // The file box takes every key and click while it is open.
+                let mut chosen: Option<neo_rt::lang::Txt> = None;
+                match e {
+                    Event::Quit => break 'run,
+                    Event::Key(0x1B) if esc == 0 => esc = 1,
+                    Event::Key(b'[') if esc == 1 => esc = 2,
+                    Event::Key(k @ (b'A' | b'B')) if esc == 2 => {
+                        if p.n > 0 {
+                            p.sel = if k == b'A' { (p.sel + p.n - 1) % p.n } else { (p.sel + 1) % p.n };
+                        }
+                        esc = 0;
+                    }
+                    Event::Key(b'\r' | b'\n') => {
+                        esc = 0;
+                        let mut t = neo_rt::lang::Txt::new();
+                        t.push(if folder.is_empty() { "DH0:" } else { folder });
+                        if p.saving {
+                            let typed = core::str::from_utf8(&p.field[..p.field_n]).unwrap_or("").trim();
+                            if !typed.is_empty() {
+                                t.push(typed);
+                                if !typed.contains('.') {
+                                    t.push(".md");
+                                }
+                                chosen = Some(t);
+                            }
+                        } else if p.n > 0 {
+                            t.push(p.name(p.sel));
+                            chosen = Some(t);
+                        }
+                    }
+                    Event::Key(8 | 0x7F) if p.saving => {
+                        while p.field_n > 0 {
+                            p.field_n -= 1;
+                            // A whole UTF-8 letter goes.
+                            if p.field[p.field_n] & 0xC0 != 0x80 {
+                                break;
+                            }
+                        }
+                    }
+                    Event::Key(b) if p.saving && esc == 0 && b >= 0x20 && b != b'/' && b != b':' => {
+                        if p.field_n < p.field.len() {
+                            p.field[p.field_n] = b;
+                            p.field_n += 1;
+                        }
+                    }
+                    Event::Click { y, .. } => {
+                        if let Some(k) = p.row_at(y) {
+                            let mut t = neo_rt::lang::Txt::new();
+                            t.push(if folder.is_empty() { "DH0:" } else { folder });
+                            t.push(p.name(k));
+                            chosen = Some(t);
+                        }
+                    }
+                    _ => esc = 0,
+                }
+                if let Some(t) = chosen {
+                    let saving = p.saving;
+                    pick = None;
+                    if saving {
+                        // Save as: the text goes to the new name, the old file stays as it was.
+                        if shell.put_quiet(t.as_str(), &doc.b[..doc.n]) {
+                            crate::session::kept_done(shell, file);
+                            doc.changed = false;
+                            println!("{} {}", tr("Sačuvano kao:", "Saved as:"), t.as_str());
+                            next = Some(t);
+                            break 'run;
+                        }
+                        note = tr_static(
+                            "Nije sačuvano (to mesto se ne može pisati).",
+                            "Not saved (that place cannot be written).",
+                        );
+                    } else if t.as_str() != file {
+                        next = Some(t);
+                        break 'run;
+                    }
+                }
+                redraw = true;
+                continue;
+            }
             if ctx.at.is_some() {
                 let (entries, keys) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc));
                 if ctx.take(&e, &entries, &keys) {
@@ -1118,6 +1377,23 @@ pub fn open(shell: &mut Shell, file: &str) {
                         }
                         (3, b'P') => help = !help,
                         (3, b'Q') => manual = Some(0),
+                        (3, b'R') | (3, b'S') => {
+                            // F3 Open, F4 Save as (round 56).
+                            let mut p = FilePick::new(b == b'S');
+                            if b == b'R' {
+                                p.fill(shell, folder);
+                            } else {
+                                let base = name.rsplit_once('.').map_or(name, |x| x.0);
+                                let mut t = neo_rt::lang::Txt::new();
+                                t.push(base);
+                                t.push(tr_static("-kopija", "-copy"));
+                                let n = t.as_str().len().min(48);
+                                p.field[..n].copy_from_slice(&t.as_str().as_bytes()[..n]);
+                                p.field_n = n;
+                            }
+                            pick = Some(p);
+                            help = false;
+                        }
                         (3, _) => {}
                         (2, b'1') => {
                             // ESC [ 1 1 ~ is F1 on some terminals.
@@ -1328,12 +1604,20 @@ pub fn open(shell: &mut Shell, file: &str) {
                     }
                     esc = 0;
                 }
+                Event::Click { x, y, .. } if y < TB => {
+                    // A button on the strip types its keys (round 56).
+                    if let Some(k) = button_hit(x) {
+                        ctx.feed(BUTTONS[k].2);
+                    }
+                    help = false;
+                    redraw = true;
+                }
                 Event::Click { x, y, buttons } if buttons & 2 != 0 => {
                     // Step 1412: a right click opens the menu there; the
                     // cursor goes to the word clicked, unless it is inside
                     // the selection (then Cut and Copy work on it).
                     if y < H - LH - 6 {
-                        let row = top + ((y - 4).max(0) / LH) as usize;
+                        let row = top + ((y - Y0).max(0) / LH) as usize;
                         let col = ((x - 8).max(0) / CW) as usize;
                         let at = offset_at(&doc, row, col);
                         if !range(anchor, doc.at).is_some_and(|(s0, e0)| (s0..e0).contains(&at)) {
@@ -1349,7 +1633,7 @@ pub fn open(shell: &mut Shell, file: &str) {
                 }
                 Event::Click { x, y, .. } if y < H - LH - 6 => {
                     // A click puts the cursor there; with Shift it marks up to it.
-                    let row = top + ((y - 4).max(0) / LH) as usize;
+                    let row = top + ((y - Y0).max(0) / LH) as usize;
                     let col = ((x - 8).max(0) / CW) as usize;
                     let shift = neo_gfx::modifiers() & neo_keys::SHIFT != 0;
                     if shift {
@@ -1370,6 +1654,11 @@ pub fn open(shell: &mut Shell, file: &str) {
             }
         }
         if ctx.settle() {
+            redraw = true;
+        }
+        if esc == 1 && pick.is_some() {
+            pick = None;
+            esc = 0;
             redraw = true;
         }
         if esc == 1 && (exporting || picking || outline.is_some() || manual.is_some()) {
@@ -1419,9 +1708,12 @@ pub fn open(shell: &mut Shell, file: &str) {
             if picking {
                 draw_symbols(&win.canvas);
             }
+            if let Some(p) = pick.as_ref() {
+                p.draw(&win.canvas, folder);
+            }
             if ctx.at.is_some() {
                 let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc));
-                ctx.draw(&win, &entries, &MENU_COLORS);
+                ctx.draw(win, &entries, &MENU_COLORS);
             }
             if let Some(top) = manual {
                 let col = (BAR, PAGE, ACCENT, INK, MUTED);
@@ -1437,14 +1729,17 @@ pub fn open(shell: &mut Shell, file: &str) {
         }
         neo_rt::sleep(1);
     }
-    let _ = win.close();
     if doc.changed && save(shell, file, &mut doc) {
         println!("{} {}", tr("Sačuvano:", "Saved:"), file);
     }
     if !doc.changed {
         crate::session::closed(shell, file);
     }
+    if next.is_some() {
+        return next;
+    }
     println!("{} {} {}", tr("Pero je zatvoren;", "Quill is closed;"), doc.words(), tr("reči.", "words."));
+    None
 }
 
 fn save(shell: &Shell, file: &str, doc: &mut Doc) -> bool {

@@ -34,6 +34,14 @@ impl Ctx {
         win.poll().ok().flatten()
     }
 
+    /// Types `keys` into the window, as a picked entry does: the window's
+    /// button strips use it (Quill, round 56).
+    pub fn feed(&mut self, keys: &[u8]) {
+        let n = keys.len().min(self.typed.len());
+        self.typed[..n].copy_from_slice(&keys[..n]);
+        self.typed_n = n;
+    }
+
     /// Opens the menu for a right click at `p` in a window `size` big.
     pub fn open(&mut self, p: (i32, i32), entries: &[Entry], size: (i32, i32)) {
         self.at = Some(ctxmenu::place(p, entries, size));

@@ -32,6 +32,9 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 | Strelice, Home, End | kursor |
 | Backspace | briše slovo pre kursora |
 | Ctrl+S / Esc | čuva / čuva i zatvara |
+| Dugmad gore | Otvori, Sačuvaj (svetli dok ima šta da se sačuva), Kao…, B, Link, Znak, Nađi, Izvoz, Vrati, Ponovi, ?: svako radi isto što i njegov taster, pa Pero radi i samo mišem |
+| F3 ili *Otvori* | dokumenti iz fascikle fajla (.md, .txt, .html) u okviru; klik ili Enter otvara jedan u istom prozoru (otvoreni se prvo sačuva), Esc odustaje |
+| F4 ili *Kao…* | ime za kucanje (ponuđeno: ime sa *-kopija*); Enter čuva tekst tamo (bez tačke dobija `.md`) i nastavlja u novom fajlu; stari fajl ostaje kakav je bio |
 | F1 | tasteri, u okviru u prozoru; bilo koji taster ga zatvara |
 | Shift+strelice, Ctrl+A | označi, označi sve (kucanje zamenjuje označeno) |
 | Ctrl+C, Ctrl+X, Ctrl+V | kopiraj, iseci, nalepi (sistemska ostava, ista kao u Neo DOS-u); bez oznake Ctrl+C kopira red |

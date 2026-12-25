@@ -605,6 +605,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ed. Pero mišem: dugmad, Otvori i Sačuvaj kao (25. decembar 2026, runda 56)
+
+Oko 3 minuta; Neo instaliran na disk (DH0: mora da može da se piše).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Neo meni › Programi › *Pero (piši)* | prozor ima traku dugmadi gore: Otvori, Sačuvaj, Kao…, B, Link, Znak, Nađi, Izvoz, Vrati, Ponovi, ? (slika) |
+| 2 | Otkucaj par reči | *Sačuvaj* postane plavo; klikni ga i vrati se |
+| 3 | Klikni *Otvori* | okvir sa dokumentima iz fascikle (.md, .txt, .html); strelice biraju, klik otvara u istom prozoru |
+| 4 | Klikni *Kao…*, otkucaj `proba`, Enter | donja linija pokaže `proba.md`; u Neo DOS-u `DIR DH0:Documents/` ga pokaže |
+| 5 | Označi reč pa klikni *B*, zatim *Vrati* | `**` oko reči, pa opet nestane |
+
+Isto kao spisak: 1) traka dugmadi; 2) Sačuvaj svetli; 3) Otvori; 4) Kao… proba; 5) B i Vrati.
+
 ## 4ec. Snap: polovine, četvrtine i rasporedi (25. decembar 2026, runda 55)
 
 Oko 3 minuta na stolu.
