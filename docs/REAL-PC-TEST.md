@@ -1490,7 +1490,7 @@ Start the installed Neo updated with the new files. Takes about 15 minutes.
 | 4 | `LEVEL SET gfx opt`, `LEVEL`, then `LEVEL SET all auto` | Graphics shows *Optimal (set)*, then goes back |
 | 5 | `LEVEL CHECK`, restart, then `LEVEL CHECK` again | First *The hardware is remembered*, then *The hardware is the same as last time* |
 | 6 | Boot menu (from the stick): *Neo Boing Platinum OS: Minimum profile (effects off, this once)* | Neo DOS says *The Minimum profile for this start*; no effects; the next normal start has them back |
-| 7 | The boot screen, a few starts | Now and then a Neo Zen line (*Neo Zen 3: you are in charge.*) or *Retro but future ready.*; `ZEN` lists the ten lines |
+| 7 | The boot screen, a few starts | Now and then a Neo Zen line (*Neo Zen 3: the user is in control.*) or *Retro but future ready.*; `ZEN` lists the ten lines |
 | 8 | Neo menu › About | Under the version: *Retro but future ready* (SR *Retro, ali spreman za budućnost*) |
 | 9 | `TASKS GROUPS` | *System*, *Yours* and *Background* with tasks and processor time |
 | 10 | `STARTUP ADD echo zdravo`, `STARTUP LIST`, `STARTUP OFF 1`, restart, `STARTUP ON 1` | The line is listed; when off it does not run at start; on again it does |

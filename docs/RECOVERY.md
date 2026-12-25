@@ -102,7 +102,7 @@ Estimate: about **4 person-months**. Time Traveller Rescue (step 364, [BACKUP.md
 
 ## When the power goes, when a program breaks, when Neo itself stops (25 December 2026)
 
-The owner: *"Write it down and use it for promo, with the fine print: how well Neo does after a hard stop or a power cut, and how well when a program or the OS breaks."* Rule with Neo Zen: **you come back where you left off** (step 1418).
+The owner: *"Write it down and use it for promo, with the fine print: how well Neo does after a hard stop or a power cut, and how well when a program or the OS breaks."* Rule with Neo Zen 8: **you come back where you left off** (step 1418).
 
 | What happened | What comes back today | What step 1418 adds (1.0) | The fine print |
 |---|---|---|---|

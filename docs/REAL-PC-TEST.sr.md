@@ -1490,7 +1490,7 @@ Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 15 minuta.
 | 4 | `LEVEL SET gfx opt`, `LEVEL`, pa `LEVEL SET all auto` | Grafika pokazuje *Optimalno (postavljeno)*, pa se vraća |
 | 5 | `LEVEL CHECK`, restart, pa opet `LEVEL CHECK` | Prvo *Hardver je zapamćen*, pa *Hardver je isti kao prošli put* |
 | 6 | Meni za pokretanje (sa fleša): *Neo Boing Platinum OS: Minimum profile (effects off, this once)* | Neo DOS kaže *Minimalni profil za ovaj start*; nema efekata; sledeći običan start ih vraća |
-| 7 | Ekran za pokretanje, nekoliko startova | Povremeno red Neo Zen-a (*Neo Zen 3: ti si glavni.*) ili *Retro, ali spreman za budućnost.*; `ZEN` daje svih deset redova |
+| 7 | Ekran za pokretanje, nekoliko startova | Povremeno red Neo Zen-a (*Neo Zen 3: korisnik ima kontrolu.*) ili *Retro, ali spreman za budućnost.*; `ZEN` daje svih deset redova |
 | 8 | Neo meni › O sistemu | Ispod verzije: *Retro, ali spreman za budućnost* |
 | 9 | `TASKS GROUPS` (ili `ZADACI GRUPE`) | *Sistem*, *Tvoji programi* i *U pozadini* sa zadacima i vremenom procesora |
 | 10 | `STARTUP ADD echo zdravo`, `STARTUP LIST`, `STARTUP OFF 1`, restart, `STARTUP ON 1` | Red je na spisku; isključen se ne pokreće na startu; uključen opet radi |

@@ -102,7 +102,7 @@ Procena: oko **4 čoveko-meseca**. Vremeplov Spas (korak 364, [BACKUP.sr.md](BAC
 
 ## Kad nestane struje, kad pukne program, kad stane sam Neo (25. decembar 2026)
 
-Vlasnik: *„Upisati i iskoristiti za promo, uz ograde koliko je Neo efikasan u slučaju nasilnog prekida/pada struje a kako u slučaju pucanja programa ili OS-a.”* Pravilo uz Neo Zen: **vraćaš se tamo gde si stao** (korak 1418).
+Vlasnik: *„Upisati i iskoristiti za promo, uz ograde koliko je Neo efikasan u slučaju nasilnog prekida/pada struje a kako u slučaju pucanja programa ili OS-a.”* Pravilo uz Neo Zen 8: **vraćaš se tamo gde si stao** (korak 1418).
 
 | Šta se desilo | Šta se vraća danas | Šta dodaje korak 1418 (1.0) | Ograda |
 |---|---|---|---|

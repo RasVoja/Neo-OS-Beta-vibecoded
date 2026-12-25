@@ -36,12 +36,12 @@ Deset kratkih redova. Namenjeni su savetima na početnom ekranu, prozoru O siste
 
 1. **Start za par sekundi.** Ako se radna površina pali duže nego što se sipa kafa, to je greška.
 2. **Malo je mogućnost.** Svaki megabajt mora da zasluži mesto; osnovni sistem kaže koliko je velik.
-3. **Korisnik odlučuje.** Ništa se ne pokreće, ne ažurira i ne šalje bez pitanja, i sve može da se vrati.
+3. **Korisnik ima kontrolu.** Ništa se ne pokreće, ne ažurira i ne šalje bez pitanja, i sve može da se vrati.
 4. **Svoj računar možeš da pročitaš.** Start, podešavanja i dnevnici su običan tekst na običnim mestima.
 5. **Miš i tastatura su ravnopravni.** Svaka radnja ima meni, taster i Neo DOS komandu.
 6. **Jedan program po poslu, više u njemu.** Dodaj režime i kartice, ne još jednu aplikaciju.
 7. **Svaki fajl se otvara svuda.** Formati su posao sistema (datatipovi), ne svakog programa.
-8. **Detalji su ljubaznost.** Zvuk, savet, zapamćen položaj prozora: mala pažnja, svaki dan.
+8. **Detalji su ljubaznost.** Zvuk, savet, zapamćen položaj prozora; posao sačuvan tamo gde si stao, tvoje vreme sačuvano, fokus vraćen na rad: mala pažnja, svaki dan.
 9. **Tiho po osnovi.** Bez nametanja, bez dosađivanja, bez reklama; Dijana govori kad je pitaš.
 10. **Zabava je dozvoljena.** Uskršnja jaja, retro izgledi i igre su deo sistema i mogu da se isključe.
 

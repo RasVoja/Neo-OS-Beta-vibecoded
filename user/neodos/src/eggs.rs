@@ -28,8 +28,8 @@ const ZEN: [(&str, &str); 10] = [
         "Small is a feature. Every megabyte has to earn its place.",
     ),
     (
-        "Ti si glavni. Ništa ne kreće, ne osvežava se i ne šalje bez pitanja, i sve se može vratiti.",
-        "The user is in charge. Nothing starts, updates or uploads without asking, and everything can be undone.",
+        "Korisnik ima kontrolu. Ništa ne kreće, ne osvežava se i ne šalje bez pitanja, i sve se može vratiti.",
+        "The user is in control. Nothing starts, updates or uploads without asking, and everything can be undone.",
     ),
     (
         "Svoj računar možeš da pročitaš. Start, podešavanja i zapisi su običan tekst na običnim mestima.",
@@ -48,8 +48,8 @@ const ZEN: [(&str, &str); 10] = [
         "Every file opens everywhere. Formats are the system's job (datatypes), not each program's.",
     ),
     (
-        "Sitnice su pažnja. Zvuk, savet, zapamćen položaj prozora: mala briga, svaki dan.",
-        "Details are kindness. A sound, a tip, a remembered window position: small care, every day.",
+        "Sitnice su pažnja. Zvuk, savet, zapamćen položaj prozora; posao čuvan gde si stao, tvoje vreme i fokus na radu: mala briga, svaki dan.",
+        "Details are kindness. A sound, a tip, a remembered window position; your work kept where you left it, your time and your focus on the work: small care, every day.",
     ),
     (
         "Tiho, dok ne pitaš. Bez guranja, bez zanovetanja, bez reklama; Dijana govori kad je pitaš.",

@@ -59,7 +59,7 @@ const LINES: [(&str, &str); 17] = [
     ("Retro but future ready.", "Retro, ali spreman za budućnost."),
     ("Neo Zen 1: start in seconds.", "Neo Zen 1: pali se za par sekundi."),
     ("Neo Zen 2: small is a feature.", "Neo Zen 2: malo je vrlina."),
-    ("Neo Zen 3: you are in charge.", "Neo Zen 3: ti si glavni."),
+    ("Neo Zen 3: the user is in control.", "Neo Zen 3: korisnik ima kontrolu."),
     ("Neo Zen 4: you can read your own computer.", "Neo Zen 4: svoj računar možeš da pročitaš."),
     ("Neo Zen 5: mouse and keyboard are equals.", "Neo Zen 5: miš i tastatura su ravnopravni."),
     ("Neo Zen 6: one program per job, more inside it.", "Neo Zen 6: jedan program za posao, više u njemu."),
