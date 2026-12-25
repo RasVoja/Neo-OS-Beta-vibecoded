@@ -787,8 +787,8 @@ fn ensure_lease(net: &mut Net) -> Result<(), &'static str> {
     let Some((_, e)) = net.card.as_mut() else { return Err("no card Neo drives") };
     if e.link().is_none() {
         // A link can take a moment after the reset (a 10 GbE one up to
-        // about five seconds).
-        for _ in 0..60 {
+        // about five seconds; QEMU's igb on a busy machine longer).
+        for _ in 0..120 {
             crate::arch::delay_us(100_000);
             if e.link().is_some() {
                 break;
