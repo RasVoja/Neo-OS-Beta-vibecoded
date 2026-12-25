@@ -3504,6 +3504,24 @@ input=""
 [ "$status" -eq 33 ] || fail "round 29 (UI WINDOW): exit status $status, expected 33"
 expect "^No objects: UI NEW <class> first."
 expect '^#0 button "U redu"'
+# Round 30 (Quill's window, help, manual, lesson): the window is checked on
+# screenshots; the lesson checks the practice file, the manual and help pages.
+input='learn quill
+learn quill check
+echo # Moj dan > RAM:vezba.md
+learn quill check
+manual quill
+help quill
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 30 (Quill): exit status $status, expected 33"
+expect "^Lesson: Quill in five minutes"
+expect "^Not yet; here it is again:"
+expect "^Well done, that's it."
+expect "^Quill · manual"
+expect "^Quill · short help (F1)"
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

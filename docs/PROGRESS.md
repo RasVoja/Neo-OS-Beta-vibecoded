@@ -4416,6 +4416,22 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 30 of 25 December 2026: Quill's window, with its help, manual and lesson (194, 195, 733 to 737 Quill parts)
+
+Next in the owner's order is Quill to the max, with help and manual in the same round (the rule at the top of ROADMAP-1.0). The 2.5D Room waits for the Arena 22 work's library (796).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The writing window (194) | `QUILL OPEN <file>` (SR `PERO OTVORI`): type, Enter, arrows, Home, End, Backspace, Serbian letters; Ctrl+S saves, Esc saves and closes | the document in a 46 KiB buffer, UTF-8 cursor on letter starts, long lines wrap, the view follows the cursor, the wheel scrolls |
+| Marks only on the cursor's line (195) | headings blue and underlined, items with a bullet, quotes with a bar, bold and links in blue | the same line parser as the exports, drawn on the window canvas |
+| F1 in the window (733) | a box with the keys | the desk sends F1 as ESC O P to windows that show their own help (Quill first); others keep the Neo DOS page |
+| Help, manual, lesson (733, 734, 735, 737 Quill parts) | `HELP QUILL`, `MANUAL QUILL` (SR `PRIRUCNIK PERO`), `LEARN QUILL` (SR `UCI PERO`) | [manual/QUILL.md](manual/QUILL.md) and [QUILL.sr.md](manual/QUILL.sr.md); the lesson checks the practice file `RAM:vezba.md` |
+
+- Where: `user/neodos/src/quillwin.rs` and `quillhelp.rs` (new), `quill.rs` (OPEN), `progdocs.rs` (the Quill page), `main.rs` (MANUAL, LEARN), `user/display/src/main.rs` (F1 to the window); docs ROADMAP 194 to 197, REAL-PC-TEST 4da.
+- Not done: selection, copy and paste inside the window, undo, find and replace, the window staying open while Neo DOS goes on, tables and pictures in the view, the Markdown preview of HTML documents, 196 (WebKit view), 766, 1208, 793, 905.
+- Tested in QEMU on the desk: a Markdown file with a heading, a bold item and a link shown without marks; arrows, End, typing and Esc saving (*Saved*, words counted); F1 showing the box; `LEARN QUILL` refusing step 1 before the heading and passing it after; `MANUAL QUILL`, `HELP QUILL`.
+- About 210 h (window and editing 80, marks hidden 25, F1 path 20, manual chapter 30, lesson 30, help page 5, tests and docs 20; 1.3 person-months). Running total about 241.0 person-months, 4.50 % of 5 350.
+
 ## Round 29 of 25 December 2026: the base for windows, Neo Kit objects in a real window (617 to 619)
 
 The owner's order after HDMI sound puts the base for windows before Quill. While the 2.5D library (796) comes from the Arena 22 work, this round gives Neo BOOPSI its first real window.

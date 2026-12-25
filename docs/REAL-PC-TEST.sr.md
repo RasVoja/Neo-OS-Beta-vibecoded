@@ -605,6 +605,23 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4da. Prozor Pera, pomoć, priručnik i lekcija (25. decembar 2026, runda 30)
+
+Za sledeći apdejt. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta, na radnom stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Neo DOS-u: `PERO OTVORI DH0:Documents/proba.md` (EN `QUILL OPEN`) | prozor *Quill*, prazan, dole *proba.md  Markdown  red 1  reči 0* |
+| 2 | Otkucaj `# Moj dan`, Enter, `- **jutro** kafa`, Enter, `- veče`, pa nekoliko srpskih slova (č ć š ž đ) | tekst se pojavljuje; kad kursor napusti red oznake nestanu: naslov plav i podvučen, stavke sa tačkom, *jutro* plavo (slika) |
+| 3 | Strelice, Home, End, Backspace | kursor se pomera; Backspace briše jedno slovo, i srpsko |
+| 4 | F1 | okvir sa tasterima u prozoru; bilo koji taster ga zatvara |
+| 5 | Esc | prozor se zatvara; Neo DOS kaže *Sačuvano* i broj reči; `TYPE DH0:Documents/proba.md` pokazuje tekst sa oznakama |
+| 6 | `PERO IZVEZI DH0:Documents/proba.md PDF` | PDF pored njega (otvori ga na Windows-u) |
+| 7 | `HELP PERO`, `PRIRUCNIK PERO` | kratka pomoć; poglavlje sa vodičem i referencom |
+| 8 | `UCI PERO`, pa uradi svaki korak i otkucaj `UCI PERO PROVERI` | četiri koraka, *Odlično* posle svakog, *Ispod haube* na kraju |
+
+Dok je prozor otvoren Neo DOS ga čeka. Isto kao spisak: 1) otvori; 2) piši, oznake skrivene; 3) tasteri za kursor; 4) F1; 5) Esc čuva; 6) PDF; 7) pomoć i priručnik; 8) lekcija.
+
 ## 4cz. Objekti Neo Kit-a u pravom prozoru (25. decembar 2026, runda 29)
 
 Za sledeće osvežavanje. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na radnom stolu.

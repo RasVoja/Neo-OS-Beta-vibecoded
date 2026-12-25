@@ -1,0 +1,46 @@
+# Quill: manual
+
+[Srpski](QUILL.sr.md)
+
+Quill is the writing program: plain text (`.txt`), Markdown (`.md`) and HTML (`.html`). The mode comes from the file's name. Easy on top: a window to write in. Power underneath: the same file from Neo DOS, its mode, its exports.
+
+In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the short help is F1 in the window or `HELP QUILL`.
+
+## User guide
+
+| Task | How |
+| --- | --- |
+| Start a document | `QUILL OPEN DH0:Documents/letter.md`; a file that does not exist is made when it is saved |
+| Write | Type; Enter starts a new line, Tab is four spaces. Serbian letters work with the Serbian keyboard layout |
+| Move | Arrows, Home, End; the mouse wheel scrolls |
+| See Markdown without marks | On every line except the cursor's the marks are hidden: headings in colour and underlined, items with a bullet, quotes with a bar, **bold** and links in the accent colour |
+| Save | Ctrl+S, or Esc, which saves the changes and closes the window |
+| Make a PDF, an e-book or a web page | `QUILL EXPORT letter.md PDF` (or `EPUB`, `HTML`); the PDF is A4, ready to print |
+| Write quickly without a name | `QUILL WRITE <text>`: kept in `DH0:Documents/`, named from the first line |
+| An official letter, a mail, a map link | `QUILL LETTER`, `QUILL MAIL … TO …`, `QUILL MAP <file> "<place>"` |
+
+## Reference
+
+| Command or key | What it does |
+| --- | --- |
+| `QUILL OPEN <file>` (SR `PERO OTVORI`) | the writing window |
+| `QUILL NEW <file>` | a new empty document |
+| `QUILL VIEW <file>` | Markdown shown in Neo DOS |
+| `QUILL MODE <file> TEXT\|MARKDOWN\|HTML` | the document in another mode (a new file beside it) |
+| `QUILL EXPORT <file> HTML\|EPUB\|PDF [TO <out>]` | the three exports |
+| `QUILL LETTER`, `MAIL`, `MAP`, `WRITE` | letter, `.eml`, map link, quick writing |
+| Arrows, Home, End | the cursor |
+| Backspace | deletes the letter before the cursor |
+| Ctrl+S / Esc | saves / saves and closes |
+| F1 | the keys, in a box in the window; any key closes it |
+| `#`, `##`, `###` | heading, sub-heading |
+| `-` or `*`, `>` | list item, quote |
+| `**bold**`, `[text](address)` | bold, link |
+
+Limits now: one document up to 46 KiB in the window; no selection or copy inside the window yet; the window waits like a dialog (Neo DOS goes on after it closes).
+
+## Lesson
+
+`LEARN QUILL` (SR `UCI PERO`) has four steps on a practice copy, `RAM:vezba.md`: a heading, two items, one bold word, a PDF. `LEARN QUILL CHECK` looks at the file and gives the next step; the last card, *Under the hood*, shows the same from Neo DOS. `LEARN QUILL AGAIN` starts over.
+
+Inspired by: Markdown (John Gruber, 2004), Typora's live Markdown (2016), CygnusEd (Amiga, 1987), Apple Guide (1994).
