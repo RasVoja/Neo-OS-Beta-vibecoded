@@ -87,7 +87,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
     if word.is_empty() {
         list();
     } else if word.eq_ignore_ascii_case("remove") || word.eq_ignore_ascii_case("ukloni") {
-        remove(rest);
+        remove(shell, rest);
     } else if word.eq_ignore_ascii_case("export") || word.eq_ignore_ascii_case("izvezi") {
         export(shell, rest);
     } else {
@@ -179,8 +179,10 @@ fn export(shell: &mut Shell, rest: &str) {
     println!("{} {} {} {}", tr("Izvezeno", "Exported"), copied, tr("fajlova u", "files to"), place.as_str());
 }
 
+/// Step 1417: no "Are you sure?". The files go to the Bin at once and
+/// the answer says how to bring them back (RESTORE, or UNDO for the last).
 #[inline(never)]
-fn remove(prog: &str) {
+fn remove(shell: &mut Shell, prog: &str) {
     if prog.is_empty() {
         println!("PROGDATA REMOVE <program>");
         return;
@@ -195,26 +197,7 @@ fn remove(prog: &str) {
         println!("{} PROGDATA:{}/", tr("Nema ničega u", "Nothing in"), prog);
         return;
     }
-    println!(
-        "{} {} {} ({} KB) {} PROGDATA:{}/. {}",
-        tr("Ukloniti", "Remove"),
-        files,
-        tr("fajlova", "files"),
-        kb(bytes),
-        tr("iz", "from"),
-        prog,
-        tr("Da? (D/N)", "Yes? (Y/N)")
-    );
-    let mut line = [0u8; crate::LINE_MAX];
-    let yes = crate::morphos::ask_line(&mut line)
-        .and_then(|l| l.trim().chars().next())
-        .is_some_and(|c| matches!(c.to_ascii_lowercase(), 'y' | 'd'));
-    if !yes {
-        println!("{}", tr("Ništa nije uklonjeno.", "Nothing removed."));
-        return;
-    }
-    // Each remove changes the list: look again until the drawer is empty.
-    let dir = VOLUMES[crate::DH0].1;
+    // Each delete changes the list: look again until the drawer is empty.
     let mut gone = 0;
     for _ in 0..files {
         let mut first = Txt::new();
@@ -223,10 +206,34 @@ fn remove(prog: &str) {
                 first.push(path);
             }
         });
-        if first.as_str().is_empty() || neo_rt::remove(dir, first.as_str()).is_err() {
+        if first.as_str().is_empty() {
             break;
         }
+        let mut full = Txt::new();
+        full.push("DH0:");
+        full.push(first.as_str());
+        shell.delete(full.as_str());
+        crate::usable::after_delete(shell, full.as_str());
         gone += 1;
+        if gone >= files {
+            break;
+        }
     }
-    println!("{} {} {} ({} KB).", tr("Uklonjeno", "Removed"), gone, tr("fajlova", "files"), kb(bytes));
+    println!(
+        "{} {} {} ({} KB) {} PROGDATA:{}/ {}",
+        tr("Premešteno", "Moved"),
+        gone,
+        tr("fajlova", "files"),
+        kb(bytes),
+        tr("iz", "from"),
+        prog,
+        tr("u Kantu.", "to the Bin.")
+    );
+    println!(
+        "{}",
+        tr(
+            "Predomislio si se? UNDO vraća poslednji, BIN pokazuje sve, RESTORE <fajl> vraća jedan.",
+            "Changed your mind? UNDO brings back the last one, BIN shows them all, RESTORE <file> brings one back."
+        )
+    );
 }
