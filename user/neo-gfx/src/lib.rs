@@ -13,6 +13,7 @@ pub mod datatypes;
 pub mod dijana;
 pub mod dijana_roots;
 pub mod font;
+pub mod font_system;
 pub mod gadgets;
 pub mod icons;
 pub mod kit;
@@ -197,10 +198,12 @@ impl Canvas {
 
     /// Text in the 8x16 font, `scale` times as large; returns where the
     /// next character would go. Characters the font lacks leave a gap.
+    /// With `set_system_font(true)` the heavy "Neo System" font is used.
     pub fn text(&self, mut x: i32, y: i32, s: &str, scale: i32, c: u32) -> i32 {
+        let glyphs = if system_font() { &font_system::GLYPHS } else { &font::GLYPHS };
         for ch in s.chars() {
             if let Some(i) = font::CHARS.chars().position(|f| f == ch) {
-                for (row, bits) in font::GLYPHS[i].iter().enumerate() {
+                for (row, bits) in glyphs[i].iter().enumerate() {
                     for col in 0..8 {
                         if bits >> (7 - col) & 1 != 0 {
                             self.rect(x + col * scale, y + row as i32 * scale, scale, scale, c);
@@ -212,6 +215,21 @@ impl Canvas {
         }
         x
     }
+}
+
+/// Whether `Screen::text` draws in "Neo System", the heavy 8x16 font of
+/// the First Desk look (step 1012), instead of the everyday one.
+static SYSTEM_FONT: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+/// Choose "Neo System" (true) or the everyday 8x16 font (false) for this
+/// program's text.
+pub fn set_system_font(on: bool) {
+    SYSTEM_FONT.store(on, core::sync::atomic::Ordering::Relaxed);
+}
+
+/// Whether "Neo System" is the font now.
+pub fn system_font() -> bool {
+    SYSTEM_FONT.load(core::sync::atomic::Ordering::Relaxed)
 }
 
 /// The modifier keys held with the last key the window got

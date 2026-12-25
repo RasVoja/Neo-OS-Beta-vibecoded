@@ -16,8 +16,8 @@ pub fn command(shell: &Shell, arg: &str) {
         println!(
             "{}",
             tr(
-                "FONTOVI <fajl.ttf>: ime, stil, broj znakova i da li font ima sva srpska slova (latinica i ćirilica). Osnovni fontovi DejaVu i Liberation u FONTS: dolaze u sledećem delu koraka 631.",
-                "FONTS <file.ttf>: the name, style, number of glyphs and whether the font has every Serbian letter (Latin and Cyrillic). The base fonts DejaVu and Liberation in FONTS: come in the next part of step 631."
+                "FONTOVI <fajl.ttf>: ime, stil, broj znakova i da li font ima sva srpska slova (latinica i ćirilica). U FONTS: su Sysfont i ChiKareGo2 (FONTOVI FONTS:Sysfont.otf); osnovni fontovi DejaVu i Liberation dolaze u sledećem delu koraka 631.",
+                "FONTS <file.ttf>: the name, style, number of glyphs and whether the font has every Serbian letter (Latin and Cyrillic). FONTS: has Sysfont and ChiKareGo2 (FONTS FONTS:Sysfont.otf); the base fonts DejaVu and Liberation come in the next part of step 631."
             )
         );
         return;
@@ -30,7 +30,24 @@ pub fn command(shell: &Shell, arg: &str) {
         crate::no_file(file);
         return;
     };
-    let f = match neo_font::Font::parse(&buf[..n]) {
+    // FONTS: keeps the bigger fonts packed as raw deflate (`.z`, step
+    // 1396) so BOOT: stays small; they are unpacked here, as TESTER does.
+    let mut data: &[u8] = &buf[..n];
+    if file.len() > 2 && file[file.len() - 2..].eq_ignore_ascii_case(".z") {
+        let Some(out) = crate::printing::block(2, 4 << 20) else {
+            println!("{}", tr("Nema memorije.", "No memory."));
+            return;
+        };
+        match neo_zip::inflate::inflate(&buf[..n], out) {
+            Ok(k) => data = &out[..k],
+            Err(_) => {
+                println!("FONTS: {}: {}", file, tr("ne mogu da ga raspakujem", "cannot unpack it"));
+                return;
+            }
+        }
+    }
+    let n = data.len();
+    let f = match neo_font::Font::parse(data) {
         Ok(f) => f,
         Err(e) => {
             println!("FONTS: {}: {}", file, e.text());

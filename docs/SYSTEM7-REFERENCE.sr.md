@@ -18,7 +18,45 @@ CSS biblioteke za ovaj izgled su zasebni projekti (na primer system7.css). Njiho
 
 ## 2. Stil fonta i ikona za dokumentaciju i demoe
 
-Neo ima sopstveni bitmap font „Neo Sistem”, planiran u latinici i ćirilici, i sopstvene pikselske ikone. Chicago i Geneva pripadaju Apple-u; Neo ih ne koristi niti njihove kopije. Dok Neo Sistem ne postoji, dokumenti i demoi koriste sistemski font sa fiksnom širinom. Osećaj (debeli potezi od jednog piksela, gusto razmaknuto) je vodilja za novi font, ne oblici slova.
+Neo ima sopstveni bitmap font **„Neo System”**, na srpskoj latinici, ćirilici i engleskom, i sopstvene pikselske ikone. **Verzija 0.1 je kodirana (25. decembar 2026, korak 1397):** font 8x16 napravljen iz DejaVu Sans Bold skriptom `scripts/make-neo-system-font.py` (debeli potezi, gusto razmaknuto), koji sto crta u izgledu Prvi sto. DejaVu je pod licencom Bitstream Vera, koja dozvoljava izmenjene verzije ako ne nose imena Bitstream, Vera ili DejaVu, pa se ovaj zove Neo System i ide uz OS. Chicago i Geneva pripadaju Apple-u; Neo ih ne koristi.
+
+### Provera licenci fontova (25. decembar 2026)
+
+Vlasnik je pitao: *„Proveri licencu svakog fonta, ako možemo i da ih damo uz OS.”* Ovo su slobodne rekreacije klasičnih Mac fontova koje koriste projekti poput system.css, i fontovi koje Neo već ima.
+
+| Font | Šta rekreira | Autor | Licenca | Uz Neo? |
+| --- | --- | --- | --- | --- |
+| **DejaVu Sans, Sans Mono** (osnova Neo System-a i svakodnevnog fonta stola) | ništa, Neo sopstvena osnova | Bitstream, DejaVu tim | licenca Bitstream Vera, DejaVu izmene u javnom domenu | **Da**, već je u OS-u; izmenjene verzije pod drugim imenom |
+| **Sysfont** | Chicago (skalabilna obnova) | Arne Ekberg | SIL OFL 1.1 ([README](https://raw.githubusercontent.com/arnesava/sysfont/main/README.md)) | **Da, pravno**: OFL dozvoljava isporuku i izmene; tekst OFL-a ide uz font, izmenjena verzija traži drugo ime. Srpska slova nisu potvrđena (autor kaže da su akcenti nagađani); liči na Chicago, pa samo kao dodatni font u `FONTS:`, ne kao sistemski |
+| **ChiKareGo2** | Chicago 12 | Giles Booth | Creative Commons Attribution ([BitFontMaker2](https://www.pentacom.jp/pentacom/bitfontmaker2/gallery/?id=3780)) | **Da, uz navođenje autora** (ime i licenca u O programu i beleškama `FONTS:`); samo latinica |
+| **FindersKeepers** | Geneva 9 | Giles Booth | nije potvrđena (licenca nije nađena) | **Ne**, dok autor ne potvrdi licencu |
+| **ChicagoFLF** | Chicago | Casady & Greene (Robin Casady) | protivrečno: često se navodi kao javni domen, ali FontSpace ga vodi kao besplatan samo za nekomercijalnu upotrebu | **Ne**, nejasno |
+| **Monaco** (kako ga nosi system.css) | Monaco | Apple | Apple-ov font, nema dozvole za isporuku | **Ne** |
+| **Urban Renewal** (Athene, Liverpool, Los Altos, Sanfrisco, Valencia, Torrance, Parc Place) | Athens, London, Los Angeles, San Francisco, Venice, Toronto | Kreative Software | nije navedena na stranici | **Ne**, dok se licenca ne potvrdi |
+| **system.css** sam (CSS, ne njegovi fontovi) | kontrole System 6 | sakofchit | MIT | **Da** za ideje i kod uz MIT napomenu; svaki njegov font prati svoj red iznad |
+
+**Odluka za 1.0:** sistemski font Prvog stola je naš Neo System (1397). Vlasnik je rekao „da” 25. decembra 2026, pa su Sysfont (OFL) i ChiKareGo2 (CC BY) u `FONTS:` (korak 1398) sa licencom i navođenjem autora; ništa označeno sa *Ne* ne ide uz OS. Nijedan font u Neo-u se ne zove Chicago, Geneva ni Monaco. Obe licence dozvoljavaju naše verzije sa srpskim slovima (OFL pod novim imenom, CC BY uz navođenje autora): korak 1406, *Neo Klasik*.
+
+### Ostali fontovi u `FONTS:` (korak 1398, 25. decembar 2026)
+
+Vlasnik: *„Ubaci odmah još desetak slobodnih a popularnih fontova koji imaju SR podršku, kao i Carlito i Caladea.”* Provereno alatom fontTools za svako srpsko slovo (latinica č ć đ š ž, cela srpska ćirilica); „srpski oblici” znači da font ima svoje oblike za srpski jezik (SRB), na primer srpska kurzivna б, г, д, п, т.
+
+| Font | Licenca | Srpska latinica i ćirilica | Srpski oblici | Spakovano |
+| --- | --- | --- | --- | --- |
+| Noto Sans | SIL OFL 1.1 | da | da | 252 KiB |
+| Noto Serif | SIL OFL 1.1 | da | da | 272 KiB |
+| Open Sans | Apache 2.0 | da | ne | 111 KiB |
+| Roboto | Apache 2.0 | da | ne | 177 KiB |
+| PT Sans | ParaType Free Font License | da | ne | 217 KiB |
+| PT Serif | ParaType Free Font License | da | ne | 162 KiB |
+| IBM Plex Sans | SIL OFL 1.1 | da | ne | 81 KiB |
+| Inter | SIL OFL 1.1 | da | ne | 220 KiB |
+| Fira Code | SIL OFL 1.1 | da | ne | 137 KiB |
+| JetBrains Mono | SIL OFL 1.1 | da | ne | 119 KiB |
+| **Carlito** (metrički jednak Calibri-ju) | SIL OFL 1.1, rezervisano ime „Carlito” | da | da | 261 KiB |
+| **Caladea** (metrički jednak Cambria-i) | Apache 2.0 | samo latinica, **bez ćirilice** | ne | 39 KiB |
+
+Svi idu neizmenjeni (na BOOT: samo spakovani sirovim deflate-om); `BOOT:fonts/LICENCES.txt` ima svaki red o autorskim pravima i pune tekstove OFL i Apache licenci. BOOT: raste za oko 2 MiB, pa njegova Neo Zen granica ide sa 2 560 na 4 608 KiB. Za crtanje ovih fontova na stolu treba crtač kontura iz koraka 631, koji sada ima prioritet.
 
 ## 3. Emulator Classic Mac-a u Arkadi
 

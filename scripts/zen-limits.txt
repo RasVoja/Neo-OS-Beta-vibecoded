@@ -1,2 +1,2 @@
 kernel 14336
-bootfs 2560
+bootfs 4608

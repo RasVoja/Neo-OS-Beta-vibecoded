@@ -1,0 +1,38 @@
+FONTS: (BOOT:fonts/) - fonts that ship with Neo Boing Platinum OS
+
+Step 1396 (docs/SYSTEM7-REFERENCE.md, licence table of 25 December 2026).
+FONTS <file> in Neo DOS says what a font is and whether it has every
+Serbian letter. The desk itself draws with its built-in bitmap fonts
+(the everyday 8x16 font and Neo System, step 1395) until the outline
+renderer of step 631 is done.
+
+Sysfont.otf
+  A scalable revival of the 1984 system font, by Arne Ekberg
+  (https://sysfont.com), version 1.011, unchanged.
+  Licence: SIL Open Font License 1.1, full text in OFL-Sysfont.txt.
+  Latin only: no Cyrillic, and of the Serbian letters only Đ.
+
+ChiKareGo2.ttf
+  A 12-pixel bitmap recreation of the 1984 system font, by Giles Booth.
+  Licence: Creative Commons Attribution
+  (https://creativecommons.org/licenses/by/2.0/), credit to Giles Booth.
+  Changed by Neo: converted from WOFF2 (as shipped in system.css) to
+  TTF; the glyphs are not changed.
+  Latin only: no Cyrillic and no Serbian letters.
+
+Free fonts with Serbian Latin and Cyrillic (step 1396, unchanged; the
+bigger ones are packed as .z on BOOT: and FONTS unpacks them; every
+copyright line and licence text is in LICENCES.txt):
+  NotoSans-Regular, NotoSerif-Regular (SIL OFL 1.1)
+  OpenSans-Regular, Roboto-Regular (Apache 2.0)
+  PTS55F (PT Sans), PTF55F (PT Serif) (ParaType Free Font License)
+  IBMPlexSans-Regular, Inter-Regular, FiraCode-Regular,
+  JetBrainsMono-Regular (SIL OFL 1.1)
+  Carlito-Regular (SIL OFL 1.1, Reserved Font Name "Carlito";
+  metric-compatible with Calibri)
+  Caladea-Regular (Apache 2.0; metric-compatible with Cambria; Latin
+  only, no Cyrillic)
+
+Not shipped (licence missing or unclear): FindersKeepers, ChicagoFLF,
+Monaco, the Urban Renewal fonts. No font in Neo is called Chicago,
+Geneva or Monaco.

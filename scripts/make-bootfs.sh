@@ -24,8 +24,9 @@ if [ "$arch" = x86_64 ]; then
     done
 fi
 # The AmigaOS-like layout of the system volume (step 655): s/ (S:), l/
-# (L:), libs/ (LIBS:), devs/ (DEVS:), prefs/, tools/, expansion/; bin/ is C:.
-layout="s l libs devs prefs tools expansion"
+# (L:), libs/ (LIBS:), devs/ (DEVS:), prefs/, tools/, expansion/, fonts/
+# (FONTS:, step 1396); bin/ is C:.
+layout="s l libs devs prefs tools expansion fonts"
 if [ "$kind" = boot ]; then
     cp -r "$root"/system/* "$stage/"
     # The speed budget (step 919), read by SPEED BUDGET as BOOT:s/speed-budget.
@@ -37,6 +38,15 @@ if [ "$kind" = boot ]; then
         [ -f "$t" ] || continue
         python3 -I -c 'import sys,zlib; c=zlib.compressobj(9,zlib.DEFLATED,-15); d=open(sys.argv[1],"rb").read(); open(sys.argv[1][:-4]+".z","wb").write(c.compress(d)+c.flush())' "$t"
         rm "$t"
+    done
+    # FONTS: (step 1396): fonts over 64 KiB go in packed as raw deflate
+    # (.z), about half the size; FONTS unpacks them. The small classic
+    # fonts, the README and the licences stay as they are.
+    for f in "$stage"/fonts/*.ttf "$stage"/fonts/*.otf; do
+        [ -f "$f" ] || continue
+        [ "$(wc -c <"$f")" -gt 65536 ] || continue
+        python3 -I -c 'import sys,zlib; c=zlib.compressobj(9,zlib.DEFLATED,-15); d=open(sys.argv[1],"rb").read(); open(sys.argv[1]+".z","wb").write(c.compress(d)+c.flush())' "$f"
+        rm "$f"
     done
     # Neo's own small Knowledge Library (step 748): the program manual as
     # a ZIM file, read with KNOW BOOT:tools/neo-znanje.zim.
