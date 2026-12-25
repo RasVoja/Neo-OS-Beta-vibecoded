@@ -605,6 +605,23 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4eh. Zadaci za test kao lista u prozoru (25. decembar 2026, runda 60)
+
+Oko 3 minuta mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Traka menija › Pomoć › Testiranje › *Zadaci za test (lista)* | prozor *Tester*: dugmad gore, redovi sa kućicom, brojem, oznakom i zadatkom; izabran je prvi otvoreni zadatak; ispod ceo *Probaj* i *Očekuj* (slika) |
+| 2 | Pritisni P, pa F | kućica pozeleni, pa sledeća pocrveni; izbor ide dalje |
+| 3 | Pritisni C, ukucaj par reči, Enter | *Komentar sačuvan.*; komentar se vidi ispod zadatka i `*` na kraju reda |
+| 4 | Klikni kućicu nekoliko puta | otvoren › prošao › pao › preskočen › otvoren |
+| 5 | Pritisni O | ostaju samo otvoreni zadaci; O opet pokazuje sve |
+| 6 | Pritisni F1, pa bilo koji taster | pomoć samog prozora, pa nazad na listu |
+| 7 | Pritisni R, ukucaj `proba`, Enter | *Prijava greške je upisana*; `DIR USB0:` (ili DH0:) pokazuje neo-bug-report.md |
+| 8 | Pritisni E, Esc, pa `TESTER TASKS 1` | upisani tester-results.txt i .md; Neo DOS pokazuje iste oznake |
+
+Isto kao spisak: 1) prozor; 2) P i F; 3) komentar; 4) klikovi na kućicu; 5) samo otvoreni; 6) F1; 7) prijava greške; 8) izvoz i iste oznake u Neo DOS-u.
+
 ## 4eg. Traka stanja i pravila za Danas (25. decembar 2026, runda 59)
 
 Oko 3 minuta; Neo instaliran na disk; za redove 3 i 4 stavi Prikaz › Efekti › Puno.

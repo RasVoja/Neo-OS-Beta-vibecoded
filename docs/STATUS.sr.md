@@ -1,10 +1,24 @@
 # Neo Boing Platinum OS: stanje i ciljevi
 
-[English](STATUS.md) · **Srpski** · Ažurirano 30. novembra 2026.
+[English](STATUS.md) · **Srpski** · Ažurirano 25. decembra 2026. (prekretnica od 5 %)
 
 > **Lako za oko, lako za ruku, lako za rad, i prava zabava.** (zvanični lajtmotiv) · *Samo otvori kutiju s alatom i radi.* · *Najbolji fajlovi su tvoji: da ih gledaš, koristiš i praviš.* · *Majstor za sve.*
 
 Ova strana prati šta je urađeno, a šta planirano, oblast po oblast. Takođe određuje **prag za doprinose**: trenutak kada se kod seli iz privatnog radnog repozitorijuma u ovaj, da bi drugi mogli da ga izgrade, pokrenu i dopune. Prag je dostignut 18. novembra 2026. i razvoj se nastavlja ovde.
+
+## Na 5 % (25. decembar 2026)
+
+Urađeno je oko 268 od 5 350 čovek-meseci za 1.0 (5,0 %), u 60 rundi kodiranja; test ISO je S-180 (build 27f08a2). Tabela onoga što sada radi, po oblastima, je u [ROADMAP-1.0.sr.md, *Gde smo*](ROADMAP-1.0.sr.md#gde-smo); dnevnik po rundama je [PROGRESS.md](PROGRESS.md). Tabela prekretnica ispod zadržava oznake; M1 i dobar deo M2 i M3 sada imaju prve delove, a prelazak na Genode, drajver za Arc grafiku, Linux kutija i pregledač su još ispred.
+
+| Sledeći blokovi do 10 % (vlasnikov plan) | Oko |
+| --- | --- |
+| Test mašina (miš, zvuk, LAN, svaki USB port) i popravke | 14 č-m |
+| Meniji, gestovi i fluidan sto; mekši sto | 20 č-m |
+| Ideje iz MorphOS-a, osnova prozora (Neo Kit), Pero i NeoFilm do kraja 1.0 | 46 č-m |
+| Gramofon i muzika, DreamCatcher, Putnik, Bioskop i fotografije | 48 č-m |
+| Pomoć za programe, provera System 7, delovi AROS-a i Scalos-a, prvi deo Linux kutije | 35 č-m |
+| Arc ekran i grafički drajver | 78 č-m |
+| Bluetooth, štampa i skeniranje; promocija na 10 % | 11,5 č-m |
 
 ## Oznake
 

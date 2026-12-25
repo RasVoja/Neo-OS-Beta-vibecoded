@@ -605,6 +605,23 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4eh. Test tasks as a list in a window (25 December 2026, round 60)
+
+About 3 minutes with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Menu bar › Help › Testing › *Test tasks (list)* | a window *Tester*: buttons on top, rows with a box, number, tag and task; the first open task is chosen; below it *Try* and *Expect* in full (photo) |
+| 2 | Press P, then F | the box turns green, then the next one red; the selection moves on |
+| 3 | Press C, type a few words, Enter | *Comment kept.*; the comment shows under the task and a `*` at the end of its row |
+| 4 | Click a box a few times | open › passed › failed › skipped › open |
+| 5 | Press O | only open tasks stay; O again shows all |
+| 6 | Press F1, then any key | the window's own help, then back to the list |
+| 7 | Press R, type `proba`, Enter | *The bug report is written*; `DIR USB0:` (or DH0:) shows neo-bug-report.md |
+| 8 | Press E, Esc, then `TESTER TASKS 1` | tester-results.txt and .md written; Neo DOS shows the same marks |
+
+Same as a list: 1) the window; 2) P and F; 3) a comment; 4) clicks on a box; 5) open only; 6) F1; 7) report a bug; 8) export and the same marks in Neo DOS.
+
 ## 4eg. The status strip and Today's rules (25 December 2026, round 59)
 
 About 3 minutes; Neo installed on the disk; set View › Effects › Full for rows 3 and 4.
