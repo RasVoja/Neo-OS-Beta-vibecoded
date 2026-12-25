@@ -205,6 +205,8 @@ fn desk_key(b: u8, modifiers: u64) -> bool {
                 | 0x1D
                 | 0x1E
                 | 0x1F
+                // Win+arrows: snap (step 1420).
+                | 0x11..=0x14
         )
     {
         return false;

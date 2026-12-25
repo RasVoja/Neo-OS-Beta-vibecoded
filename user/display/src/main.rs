@@ -1814,6 +1814,47 @@ struct Window {
     icon: bool,
 }
 
+/// Snap steps and layouts done (step 1420), for the boot test.
+static SNAPS: AtomicU64 = AtomicU64::new(0);
+
+/// Where Win+arrow `k` takes window `w` (step 1420): from a half, Up and
+/// Down give its quarter; from a quarter, Down or Up gives the half
+/// again; Up on a free window fills the desk, Down puts it back.
+fn snap_side(w: Window, k: u8) -> u64 {
+    let now = if w.restore.is_some() { snapped_side(&w) } else { 0 };
+    match (k, now) {
+        (0x13, 6) => 5,
+        (0x13, 8) => 7,
+        (0x14, 5) => 6,
+        (0x14, 7) => 8,
+        (0x13, _) => 1,
+        (0x14, _) => 2,
+        (0x11, 1) => 5,
+        (0x11, 2) => 6,
+        (0x11, 7) => 1,
+        (0x11, 8) => 2,
+        (0x12, 1) => 7,
+        (0x12, 2) => 8,
+        (0x12, 5) => 1,
+        (0x12, 6) => 2,
+        (0x11, _) => 3,
+        _ => 4,
+    }
+}
+
+/// Which snap place window `w` sits in now (1, 2, 3, 5 to 8), or 0.
+fn snapped_side(w: &Window) -> u64 {
+    let (ww, wh) = w.size();
+    for side in [1, 2, 3, 5, 6, 7, 8] {
+        if let Some((x, y, rw, rh)) = effects::snap_rect(side, (desk_w(), desk_h(), desk_top())) {
+            if w.at == (x, y) && (ww - (rw - 8 + 2)).abs() <= 4 && (wh - (rh - 10)).abs() <= 4 + TITLE_H {
+                return side;
+            }
+        }
+    }
+    0
+}
+
 /// Looks changed in the chooser (step 438), for the test's count.
 static LIFTS: AtomicU64 = AtomicU64::new(0);
 /// The widget face's strip and its smallest width (step 147).
@@ -4121,7 +4162,24 @@ const MBAR: [((&str, &str), &[MAct], bool); 5] = [
         ],
         false,
     ),
-    (("Prozor", "Window"), &[MAct::Win(0), MAct::Win(1), MAct::Win(2), MAct::Win(4), MAct::Win(3)], false),
+    (
+        ("Prozor", "Window"),
+        &[
+            MAct::Win(0),
+            MAct::Win(1),
+            MAct::Win(2),
+            MAct::Win(4),
+            MAct::Win(3),
+            // Snap layouts (step 1420); the halves are Win+arrows.
+            MAct::Dos("window snap left", ("Uz levu ivicu (Win+levo)", "To the left half (Win+Left)")),
+            MAct::Dos("window snap right", ("Uz desnu ivicu (Win+desno)", "To the right half (Win+Right)")),
+            MAct::Dos("window layout two", ("Raspored: dva jedan pored drugog", "Layout: two side by side")),
+            MAct::Dos("window layout three", ("Raspored: tri kolone", "Layout: three columns")),
+            MAct::Dos("window layout big", ("Raspored: jedan veliki, dva mala", "Layout: one large, two small")),
+            MAct::Dos("window layout four", ("Raspored: četiri četvrtine", "Layout: four quarters")),
+        ],
+        false,
+    ),
     (
         ("Prikaz", "View"),
         &[
@@ -8942,8 +9000,107 @@ impl Desk {
             }
             b'm' => self.screen_to(None),
             b'n' => self.screen_to(Some(false)),
+            // Win+arrows (step 1420): halves, the whole desk, back; from a
+            // half, Up and Down make its quarter.
+            0x11..=0x14 => {
+                let f = self.front_program()?;
+                let side = snap_side(self.windows[f]?, k);
+                self.snap_key(f, side)
+            }
             _ => None,
         }
+    }
+
+    /// One Snap step for window `f`: 1 to 3 and 5 to 8 as `snap`, 4 back.
+    fn snap_key(&mut self, f: usize, side: u64) -> Option<Rect> {
+        SNAPS.fetch_add(1, Ordering::Relaxed);
+        match side {
+            4 => {
+                self.windows[f]?.restore?;
+                Some(self.zoom(f))
+            }
+            3 => {
+                if self.windows[f]?.restore.is_some() {
+                    // From a half or a quarter: back first, then the whole.
+                    let a = self.zoom(f);
+                    return Some(union(a, self.zoom(f)));
+                }
+                Some(self.zoom(f))
+            }
+            s => self.snap(f, s),
+        }
+    }
+
+    /// WINDOW SNAP (step 1420): 1 to 8 for the window in front (Neo DOS
+    /// itself when it is in front), 10 to 13 a layout.
+    fn snap_cmd(&mut self, what: u64) -> Option<Rect> {
+        if what >= 10 {
+            return self.layout(what);
+        }
+        let f = self.front_program()?;
+        self.snap_key(f, what)
+    }
+
+    /// The program window nearest the front (not the welcome window, an
+    /// icon or a widget): the one Snap moves (step 1420).
+    fn front_program(&self) -> Option<usize> {
+        (0..MAX_WINDOWS)
+            .rev()
+            .find(|&i| self.windows[i].is_some_and(|w| w.content.is_some() && !w.hidden && !w.icon && !w.widget))
+    }
+
+    /// A layout (step 1420) for the windows in front: 10 two side by side,
+    /// 11 three columns, 12 one large and two small, 13 four quarters.
+    fn layout(&mut self, kind: u64) -> Option<Rect> {
+        let want = match kind {
+            10 => 2,
+            11 | 12 => 3,
+            13 => 4,
+            _ => return None,
+        };
+        // The front windows that are programs' and shown, front first.
+        let mut picked = [0usize; 4];
+        let mut n = 0;
+        for i in (0..MAX_WINDOWS).rev() {
+            if n == want {
+                break;
+            }
+            if let Some(w) = self.windows[i] {
+                if w.content.is_some() && !w.hidden && !w.icon && !w.widget {
+                    picked[n] = i;
+                    n += 1;
+                }
+            }
+        }
+        if n == 0 {
+            return None;
+        }
+        let (dw, top) = (desk_w(), desk_top());
+        let h = desk_h() - 41 - top - 2;
+        let rects: [Rect; 4] = match kind {
+            10 => [(0, top, dw / 2, h), (dw / 2, top, dw - dw / 2, h), (0, 0, 0, 0), (0, 0, 0, 0)],
+            11 => [(0, top, dw / 3, h), (dw / 3, top, dw / 3, h), (2 * dw / 3, top, dw - 2 * dw / 3, h), (0, 0, 0, 0)],
+            12 => [
+                (0, top, dw * 2 / 3, h),
+                (dw * 2 / 3, top, dw - dw * 2 / 3, h / 2),
+                (dw * 2 / 3, top + h / 2, dw - dw * 2 / 3, h - h / 2),
+                (0, 0, 0, 0),
+            ],
+            _ => [
+                (0, top, dw / 2, h / 2),
+                (dw / 2, top, dw - dw / 2, h / 2),
+                (0, top + h / 2, dw / 2, h - h / 2),
+                (dw / 2, top + h / 2, dw - dw / 2, h - h / 2),
+            ],
+        };
+        let mut area: Option<Rect> = None;
+        for k in 0..n {
+            if let Some(r) = self.place(picked[k], rects[k]) {
+                area = Some(area.map_or(r, |a| union(a, r)));
+            }
+        }
+        SNAPS.fetch_add(1, Ordering::Relaxed);
+        area
     }
 
     /// Window `i` to the front with the keys; a minimized one slides out
@@ -9263,15 +9420,29 @@ impl Desk {
             }
             return Some(self.zoom(i));
         }
-        let (x, y, w, h) = effects::snap_rect(side, (desk_w(), desk_h(), desk_top()))?;
+        let r = effects::snap_rect(side, (desk_w(), desk_h(), desk_top()))?;
+        self.place(i, r)
+    }
+
+    /// Window `i` in the rectangle `(x, y, w, h)` (its frame and shadow
+    /// inside), remembering where it was (step 1420, Snap and layouts).
+    fn place(&mut self, i: usize, (x, y, w, h): Rect) -> Option<Rect> {
         let win = self.windows[i].as_mut()?;
-        win.content?;
+        let c = win.content?;
         let old = win.area();
         if win.restore.is_none() {
             win.restore = Some((win.at, win.view));
         }
         win.at = (x, y);
-        win.view = Some(((w - 8).max(MIN_W), (h - TITLE_H - 10).max(MIN_H)));
+        // A program with a fixed block (no room to grow) keeps its size
+        // and only moves; one that follows its window fills the place.
+        let (vw, vh) = ((w - 8).max(MIN_W), (h - TITLE_H - 10).max(MIN_H));
+        let before = win.size();
+        win.view = Some((vw.min(c.stride.max(c.w)), vh.min(c.cap_h.max(c.h))));
+        if win.size() == before {
+            // Only moved: the picture it has is still right.
+            return Some(union(union(old, win.area()), bar_area_at()));
+        }
         Some(union(old, self.sized(i)))
     }
 
@@ -11415,6 +11586,12 @@ fn neo_main() -> i64 {
                         desk.restyle();
                     }
                     add(full_at());
+                }
+                neo_rt::SNAP => {
+                    // WINDOW SNAP from Neo DOS (step 1420).
+                    if let Some(r) = desk.snap_cmd(m.a0) {
+                        add(r);
+                    }
                 }
                 neo_rt::DESK_KEY if (m.a0 as u8).eq_ignore_ascii_case(&b'e') => {
                     // Win+E: every effect off, and back (step 426).

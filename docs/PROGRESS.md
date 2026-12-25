@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 55 of 25 December 2026: Snap, halves, quarters and layouts (1420, first part)
+
+To stand beside Windows 11 and macOS (the owner: *"Put in all the steps"*); the GUI rule: the keys move windows, nothing is hidden.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Win+arrows | Left and Right put the window on a half, Up fills the desk, Down puts it back; on a half, Up and Down give its quarter | neo-keys sends 0x11-0x14 while Win is held; Fortress passes them to the desk (DESK_KEY); the display finds the place from where the window sits now |
+| Layouts | Window menu: two side by side, three columns, one large and two small, four quarters | `WINDOW LAYOUT TWO|THREE|BIG|FOUR` (SR `PROZOR RASPORED`), desk tag 54 `SNAP` |
+| `WINDOW SNAP` / `PROZOR UZ` | LEFT, RIGHT, FULL, BACK and the four quarters | the same tag, a0 1-8; a program with a fixed picture only moves, one that follows its window fills the place |
+
+- Where: `user/neo-keys/src/lib.rs`, `fortress/src/input.rs`, `user/neo-rt/src/lib.rs`, `user/display/src/main.rs` and `effects.rs`, `user/neodos/src/menus.rs`, `main.rs`; the boot test; REAL-PC-TEST 4ec.
+- Tested in QEMU: Win+Left, Up, Right, Down, Up, Up, Down on the Neo DOS window with screen dumps (left half, top left quarter, right half, whole desk, back); `WINDOW SNAP LEFT/BACK`; the layouts with Neo DOS. Not yet seen: a layout with three or four program windows at once (in QEMU every second program window here is part of Neo DOS or closes by itself).
+- Still to do: the layout picker on the title bar's middle button, Win+Down to minimize from a free window, Neo BASIC calls, dragging to an edge with a preview for quarters.
+- About 110 h (0.7 person-months), counted toward 1.0. Running total about 263.3 person-months, 4.92 % of 5 350.
+
 ## Round 54 of 25 December 2026: menus that learn, without hiding (1414, first part)
 
 Block 2 of the plan; the GUI rule: adapt the order and the size, never what is there.
