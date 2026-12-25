@@ -270,3 +270,58 @@ pub fn learn(arg: &str) {
     }
     println!("MENUS LEARN ON|OFF | MENUS RESET");
 }
+
+/// WINDOW SNAP <place> and WINDOW LAYOUT <kind> (step 1420): the same as
+/// Win+arrows, for scripts and for people who would rather type. The
+/// window in front moves; a layout takes the windows in front.
+///
+/// Inspired by: Aero Snap (Windows 7, Microsoft, 2009) and Snap Layouts
+/// (Windows 11, 2021).
+pub fn window(arg: &str) {
+    let mut w = arg.split_whitespace();
+    let first = w.next().unwrap_or("");
+    let second = w.next().unwrap_or("");
+    let is = |x: &str, names: &[&str]| names.iter().any(|n| x.eq_ignore_ascii_case(n));
+    let places: [(&[&str], u64, &str, &str); 8] = [
+        (&["left", "levo", "lijevo"], 1, "leva polovina", "the left half"),
+        (&["right", "desno"], 2, "desna polovina", "the right half"),
+        (&["full", "max", "ceo", "cijeli", "ceo-ekran"], 3, "ceo sto", "the whole desk"),
+        (&["back", "nazad", "vrati"], 4, "nazad gde je bio", "back where it was"),
+        (&["topleft", "gore-levo", "gorelevo"], 5, "gornja leva četvrtina", "the top left quarter"),
+        (&["topright", "gore-desno", "goredesno"], 6, "gornja desna četvrtina", "the top right quarter"),
+        (&["bottomleft", "dole-levo", "dolelevo"], 7, "donja leva četvrtina", "the bottom left quarter"),
+        (&["bottomright", "dole-desno", "doledesno"], 8, "donja desna četvrtina", "the bottom right quarter"),
+    ];
+    let layouts: [(&[&str], u64, &str, &str); 4] = [
+        (&["two", "dva", "2"], 10, "dva prozora jedan pored drugog", "two windows side by side"),
+        (&["three", "tri", "3"], 11, "tri kolone", "three columns"),
+        (&["big", "veliki", "glavni"], 12, "jedan veliki i dva mala", "one large and two small"),
+        (&["four", "cetiri", "četiri", "4"], 13, "četiri četvrtine", "four quarters"),
+    ];
+    let pick: Option<(u64, &str, &str)> = if is(first, &["snap", "pribij", "uz"]) {
+        places.iter().find(|p| is(second, p.0)).map(|p| (p.1, p.2, p.3))
+    } else if is(first, &["layout", "raspored"]) {
+        layouts.iter().find(|p| is(second, p.0)).map(|p| (p.1, p.2, p.3))
+    } else {
+        None
+    };
+    match pick {
+        Some((what, sr, en)) => {
+            neo_rt::tell_desk(neo_rt::SNAP, what, 0);
+            println!("{} {}", tr("Prozor:", "Window:"), tr(sr, en).as_str());
+        }
+        None => {
+            println!(
+                "WINDOW SNAP LEFT|RIGHT|FULL|BACK|TOPLEFT|TOPRIGHT|BOTTOMLEFT|BOTTOMRIGHT\n\
+                 WINDOW LAYOUT TWO|THREE|BIG|FOUR"
+            );
+            println!(
+                "{}",
+                tr(
+                    "Isto sa tastature: Win+strelice (polovine, ceo sto, četvrtine kad pritisneš gore ili dole na polovini).",
+                    "The same from the keyboard: Win+arrows (halves, the whole desk, quarters with up or down on a half)."
+                )
+            );
+        }
+    }
+}

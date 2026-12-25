@@ -64,6 +64,13 @@ pub const MENU_TAP: u8 = 0x1F;
 /// The byte F1 types, with NEO held: the kernel hands it to the desk,
 /// which opens the short help of the window in front (step 733).
 pub const HELP_TAP: u8 = 0x1C;
+/// The bytes Win+Up, Win+Down, Win+Left and Win+Right type, with NEO held:
+/// the kernel hands them to the desk, which snaps the window in front to
+/// the whole screen, back, the left or the right half (step 1420).
+pub const SNAP_UP: u8 = 0x11;
+pub const SNAP_DOWN: u8 = 0x12;
+pub const SNAP_LEFT: u8 = 0x13;
+pub const SNAP_RIGHT: u8 = 0x14;
 /// The byte Alt+F4 types, with NEO held: the kernel hands it to the desk,
 /// which closes the window in front as its close box does (step 1357).
 pub const CLOSE_TAP: u8 = 0x1D;
@@ -420,6 +427,17 @@ impl Keys {
     /// Delete), so programs read them the same way from the serial line.
     /// Returns how many bytes it wrote.
     pub fn key_bytes(&mut self, code: u16, down: bool, out: &mut [u8; 4]) -> usize {
+        // Step 1420: the Win key with an arrow snaps the window in front.
+        if down && self.neos != 0 && matches!(code, UP | DOWN | LEFT | RIGHT) {
+            self.neo_alone = false;
+            out[0] = match code {
+                UP => SNAP_UP,
+                DOWN => SNAP_DOWN,
+                LEFT => SNAP_LEFT,
+                _ => SNAP_RIGHT,
+            };
+            return 1;
+        }
         let seq: &[u8] = match code {
             _ if !down => b"",
             UP => b"\x1b[A",

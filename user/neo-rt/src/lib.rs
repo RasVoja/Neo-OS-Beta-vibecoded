@@ -1073,6 +1073,12 @@ pub const GAMESOUND: u64 = 52;
 /// night light (a1 0 off, 1 to 3 warmer), 2 the zoom lens (a1 0 off, 2 or
 /// 3 times), 3 the Neo DOS window as a Galaksija CRT (a1 1 on, 0 off).
 pub const EYE_FX: u64 = 53;
+/// Snap and layouts (step 1420, `WINDOW SNAP`): a0 1 the left half, 2 the
+/// right half, 3 the whole desk, 4 back to where it was, 5 to 8 the
+/// quarters (top left, top right, bottom left, bottom right) for the
+/// window in front; 10 two side by side, 11 three columns, 12 one large
+/// and two small, 13 four quarters for the windows in front.
+pub const SNAP: u64 = 54;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.

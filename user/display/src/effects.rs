@@ -228,6 +228,12 @@ pub fn snap_rect(side: u64, (dw, dh, top): (i32, i32, i32)) -> Option<Rect> {
         1 => Some((0, top, dw / 2, h)),
         2 => Some((dw / 2, top, dw - dw / 2, h)),
         3 => Some((0, top, dw, h)),
+        // The quarters (step 1420): top left, top right, bottom left,
+        // bottom right.
+        5 => Some((0, top, dw / 2, h / 2)),
+        6 => Some((dw / 2, top, dw - dw / 2, h / 2)),
+        7 => Some((0, top + h / 2, dw / 2, h - h / 2)),
+        8 => Some((dw / 2, top + h / 2, dw - dw / 2, h - h / 2)),
         _ => None,
     }
 }

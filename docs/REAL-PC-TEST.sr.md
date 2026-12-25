@@ -605,6 +605,21 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ec. Snap: polovine, četvrtine i rasporedi (25. decembar 2026, runda 55)
+
+Oko 3 minuta na stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Klikni prozor Neo DOS-a, pa Win+levo | zauzme levu polovinu stola (slika) |
+| 2 | Win+gore, pa Win+desno | gornja leva četvrtina, pa gornja desna |
+| 3 | Win+dole, pa dvaput Win+gore | desna polovina, gornja desna četvrtina, pa ceo sto |
+| 4 | Win+dole | nazad gde je bio i kolik je bio |
+| 5 | Traka menija › Prozor › *Raspored: četiri četvrtine* | Neo DOS pokaže `window layout four`; prozori napred zauzmu četvrtine |
+| 6 | `PROZOR UZ DESNO`, pa `PROZOR UZ NAZAD` | desna polovina, pa nazad |
+
+Isto kao spisak: 1) Win+levo; 2) Win+gore i Win+desno; 3) Win+dole i dvaput Win+gore; 4) Win+dole nazad; 5) Prozor › Raspored: četiri četvrtine; 6) PROZOR UZ DESNO i NAZAD.
+
 ## 4eb. Meniji koji uče, bez skrivanja (25. decembar 2026, runda 54)
 
 Oko 3 minuta na stolu.

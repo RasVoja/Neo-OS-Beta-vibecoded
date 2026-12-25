@@ -605,6 +605,21 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ec. Snap: halves, quarters and layouts (25 December 2026, round 55)
+
+About 3 minutes on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Click the Neo DOS window, then Win+Left | it fills the left half of the desk (photo) |
+| 2 | Win+Up, then Win+Right | the top left quarter, then the top right quarter |
+| 3 | Win+Down, then Win+Up twice | the right half, the top right quarter, then the whole desk |
+| 4 | Win+Down | back where and how large it was |
+| 5 | Menu bar › Window › *Layout: four quarters* | Neo DOS shows `window layout four`; the windows in front take the quarters |
+| 6 | `WINDOW SNAP RIGHT`, then `WINDOW SNAP BACK` | the right half, then back |
+
+Same as a list: 1) Win+Left; 2) Win+Up and Win+Right; 3) Win+Down and Win+Up twice; 4) Win+Down back; 5) Window › Layout: four quarters; 6) WINDOW SNAP RIGHT and BACK.
+
 ## 4eb. Menus that learn, without hiding (25 December 2026, round 54)
 
 About 3 minutes on the desk.
