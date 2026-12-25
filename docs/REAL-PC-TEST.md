@@ -605,6 +605,23 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4db. Quill's window, help, manual and lesson (25 December 2026, round 30)
+
+For the next update. **Write down your BitLocker key before the test.** About 10 minutes, on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Neo DOS: `QUILL OPEN DH0:Documents/proba.md` (SR `PERO OTVORI`) | a window *Quill*, empty, with *proba.md  Markdown  line 1  words 0* at the bottom |
+| 2 | Type `# Moj dan`, Enter, `- **jutro** kafa`, Enter, `- veče`, then a few Serbian letters (č ć š ž đ) | the text appears; when the cursor leaves a line its marks go: the heading blue and underlined, the items with a bullet, *jutro* in blue (photo) |
+| 3 | Arrows, Home, End, Backspace | the cursor moves; Backspace takes one letter, also a Serbian one |
+| 4 | F1 | a box with the keys in the window; any key closes it |
+| 5 | Esc | the window closes; Neo DOS says *Saved* and the words; `TYPE DH0:Documents/proba.md` shows the text with its marks |
+| 6 | `QUILL EXPORT DH0:Documents/proba.md PDF` | a PDF beside it (open it on Windows) |
+| 7 | `HELP QUILL`, `MANUAL QUILL` | the short help; the chapter with the user guide and the reference |
+| 8 | `LEARN QUILL`, then do each step and type `LEARN QUILL CHECK` | four steps, *Well done* after each, *Under the hood* at the end |
+
+While the window is open Neo DOS waits for it. Same as a list: 1) open; 2) write, marks hidden; 3) cursor keys; 4) F1; 5) Esc saves; 6) PDF; 7) help and manual; 8) the lesson.
+
 ## 4cz. Neo Kit objects in a real window (25 December 2026, round 29)
 
 For the next update. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.

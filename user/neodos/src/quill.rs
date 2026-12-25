@@ -673,6 +673,15 @@ pub fn command(shell: &mut Shell, arg: &str) {
             tr("nov dokument (.txt, .md, .html)", "a new document (.txt, .md, .html)").as_str()
         );
         println!(
+            "  QUILL OPEN <{}>          {}",
+            tr("fajl", "file").as_str(),
+            tr(
+                "piši u prozoru; u Markdown-u oznake samo u redu sa kursorom",
+                "write in a window; in Markdown the marks show only on the cursor's line"
+            )
+            .as_str()
+        );
+        println!(
             "  QUILL VIEW <{}>          {}",
             tr("fajl", "file").as_str(),
             tr("Markdown prikazan, bez oznaka", "Markdown shown, without the marks").as_str()
@@ -742,6 +751,13 @@ pub fn command(shell: &mut Shell, arg: &str) {
         };
         if shell.put(file, text.as_bytes()) {
             println!("{} {} ({})", tr("Nov dokument:", "New document:"), file, mode_word(mode_of(file)).as_str());
+        }
+        return;
+    }
+    if is("open", "otvori") || is("edit", "uredi") {
+        match w.next() {
+            Some(f) => crate::quillwin::open(shell, f),
+            None => println!("QUILL OPEN <{}>", tr("fajl", "file").as_str()),
         }
         return;
     }

@@ -4436,6 +4436,9 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
     }
 }
 
+/// Windows that show their own F1 help inside the window.
+const SELF_HELP: [&str; 1] = ["Quill"];
+
 /// F1 and Help › This program (step 733): Neo DOS shows the short help of
 /// the window in front (`HELP PROGRAM <its title>`); Neo DOS comes to the
 /// front to show it. Returns what must be drawn again.
@@ -4448,6 +4451,16 @@ fn help_this(desk: &mut Desk) -> Option<Rect> {
             n += 1;
         }
     }
+    // A window that draws its own help (Quill, round 30) gets F1 as the
+    // keys ESC O P, the way a terminal sends it, and shows it in place.
+    if SELF_HELP.iter().any(|t| name[..n].eq_ignore_ascii_case(t.as_bytes())) {
+        if let Some(port) = desk.focus {
+            for b in [0x1Bu8, b'O', b'P'] {
+                let _ = neo_rt::try_send(port, neo_rt::EVENT_KEY, b as u64, 0);
+            }
+            return None;
+        }
+    }
     let mut r = None;
     if let Some(i) = desk.neodos() {
         r = desk.bring_back(i);
@@ -4457,6 +4470,13 @@ fn help_this(desk: &mut Desk) -> Option<Rect> {
         let _ = neo_rt::type_to_console(FOCUS, b);
     }
     r
+}
+
+/// Is the window in front one that shows its own F1 help?
+fn front_self_help(desk: &Desk) -> bool {
+    front(&desk.windows)
+        .and_then(|i| desk.windows[i])
+        .is_some_and(|w| SELF_HELP.iter().any(|t| task_name(&w).eq_ignore_ascii_case(t)))
 }
 
 /// Win+D (step 821): Neo DOS forward with `NOTE ` typed, the line cleared
@@ -9655,11 +9675,14 @@ fn neo_main() -> i64 {
                     }
                 }
                 neo_rt::DESK_KEY if m.a0 == 0x1C => {
+                    let own = front_self_help(&desk);
                     if let Some(r) = help_this(&mut desk) {
                         add(r);
                     }
-                    dog.say("Kratka pomoć je u Neo DOS-u.", "The short help is in Neo DOS.");
-                    add(union(dog_at(), bubble_at()));
+                    if !own {
+                        dog.say("Kratka pomoć je u Neo DOS-u.", "The short help is in Neo DOS.");
+                        add(union(dog_at(), bubble_at()));
+                    }
                 }
                 // Steps 920, 921, 991 and 992: Win+U undo, Win+R redo,
                 // Win+Space one search, Win+A the Quick panel, Win+,

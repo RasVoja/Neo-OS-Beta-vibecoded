@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 10] = [
+pub const PAGES: [Page; 11] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -223,6 +223,27 @@ pub const PAGES: [Page; 10] = [
             ("PIN pa Enter otključava.", "The PIN, then Enter, opens it."),
         ],
         keys_help: ("Win+Shift+L; Win+L ostaje promena izgleda.", "Win+Shift+L; Win+L stays the look switch."),
+    },
+    Page {
+        keys: &["quill", "pero"],
+        name: ("Pero", "Quill"),
+        what: (
+            "Program za pisanje: tekst, Markdown i HTML, izvoz u PDF, EPUB i HTML.",
+            "The writing program: text, Markdown and HTML, export to PDF, EPUB and HTML.",
+        ),
+        based: (
+            "Neo kod (Rust); Markdown po Džonu Gruberu (2004).",
+            "Neo's own code (Rust); Markdown after John Gruber (2004).",
+        ),
+        first: [
+            ("PERO OTVORI <fajl.md> otvara prozor za pisanje.", "QUILL OPEN <file.md> opens the writing window."),
+            ("Esc čuva i zatvara; Ctrl+S samo čuva.", "Esc saves and closes; Ctrl+S only saves."),
+            ("PERO IZVEZI <fajl> PDF pravi PDF za štampu.", "QUILL EXPORT <file> PDF makes a PDF to print."),
+        ],
+        keys_help: (
+            "Strelice, Home, End; F1 pomoć; PRIRUCNIK PERO, UCI PERO.",
+            "Arrows, Home, End; F1 help; MANUAL QUILL, LEARN QUILL.",
+        ),
     },
 ];
 

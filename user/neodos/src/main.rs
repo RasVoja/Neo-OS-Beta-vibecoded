@@ -136,7 +136,9 @@ mod progdata;
 mod progdocs;
 mod puma;
 mod quill;
+mod quillhelp;
 mod quillnow;
+mod quillwin;
 mod redirect;
 mod rescue;
 mod scripts;
@@ -6786,6 +6788,12 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("pointer") || is("pokazivac") || is("pokazivač") {
         // POINTER [THEME ON|OFF|SHOW|EDIT|SET|SAVE|RESET] (steps 370, 371).
         pointer::command(arg);
+    } else if is("manual") || is("prirucnik") || is("priručnik") {
+        // MANUAL <program> (step 735): the program's chapter; Quill first.
+        manual_or_learn(shell, arg, false);
+    } else if is("learn") || is("uci") || is("uči") {
+        // LEARN <program> (step 737): a lesson in the real program.
+        manual_or_learn(shell, arg, true);
     } else if is("quill") || is("pero") {
         // QUILL (SR PERO, steps 194, 195, 197): modes, Markdown, export.
         quill::command(shell, arg);
@@ -9015,4 +9023,38 @@ fn join_words(word: &str, arg: &str) -> Txt {
 fn first_word_is(arg: &str, words: &[&str]) -> bool {
     let w = arg.split_whitespace().next().unwrap_or("");
     words.iter().any(|x| w.eq_ignore_ascii_case(x))
+}
+
+/// MANUAL and LEARN (steps 735 and 737): the programs that have them so far.
+fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
+    let (prog, rest) = arg.trim().split_once(' ').unwrap_or((arg.trim(), ""));
+    if prog.eq_ignore_ascii_case("quill") || prog.eq_ignore_ascii_case("pero") {
+        if learn {
+            quillhelp::learn(shell, rest);
+        } else {
+            quillhelp::manual();
+        }
+        return;
+    }
+    if prog.is_empty() {
+        println!(
+            "{}",
+            if learn {
+                tr("UCI <program>: lekcija. Ima je: PERO.", "LEARN <program>: a lesson. Has one: QUILL.")
+            } else {
+                tr("PRIRUCNIK <program>: poglavlje. Ima ga: PERO.", "MANUAL <program>: the chapter. Has one: QUILL.")
+            }
+        );
+        return;
+    }
+    println!(
+        "{} {} {}",
+        tr("Za", "No"),
+        prog,
+        if learn {
+            tr("još nema lekcije (stiže u rundi tog programa).", "lesson yet (it comes in that program's round).")
+        } else {
+            tr("još nema poglavlja (stiže u rundi tog programa).", "chapter yet (it comes in that program's round).")
+        }
+    );
 }
