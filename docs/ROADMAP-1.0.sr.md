@@ -116,7 +116,7 @@ Zbirovi se ne menjaju: 429 do 434 ostaju 4,6 č-m (2,9 sada, 1,7 kasnije), a Pum
 
 Zajedno 1066 do 1070 i 1078 su 6 č-m (1.1), a 1074 do 1077 su 6,5 č-m (1.3). Odmah može da se kodira: 1066, 1067, 1070, 1068 (tekstualni deo), 1069, materijali 1078; 1074 i 1075 se oslanjaju na Quill i DreamCatcher tabele; 1076 traži korak 1391 za džojpede i drajver za tablet; 1077 traži DOSBox u Arkadi, pa može ostati plan do tada. Koraci 1071 do 1073 i 1079 (1.2) nisu traženi i ostaju na svom mestu.
 
-**Posle rundi 44 i 45: provera licence System 7, pa AROS API i Scalos** (vlasnik, 25. decembar 2026, 13:01 po beogradskom vremenu: *„Proveri licencu i stavi u naredni korak za kodiranje”*; 13:03: *„Samo ScalOS i AROS API ubaci, Zune, Wanderer, Dopus možeš da ostaviš za kasnije”*). Novih brojeva koraka nema: procena System 7 je korak 1014 (C3), sloj AROS API-ja je A1 (1003), a Scalos je A7 (1009) u docs/AMIGA. Ostale Amiga stavke (A2 Shell, A3 Zune, A4 Wanderer, A5 Directory Opus, A6 Galileo, A8 FS-UAE, A9 Janus-UAE) ostaju u planu za kasnije. Licence ostaju odvojene: projekti pod APL 1.1 i GPL-2.0-only idu kao zasebni programi, nikad spojeni sa Neo GPLv3 kodom.
+**Posle test mašine (ispod, posle runde 46): provera licence System 7, pa AROS API i Scalos** (vlasnik, 25. decembar 2026, 13:01 po beogradskom vremenu: *„Proveri licencu i stavi u naredni korak za kodiranje”*; 13:03: *„Samo ScalOS i AROS API ubaci, Zune, Wanderer, Dopus možeš da ostaviš za kasnije”*). Novih brojeva koraka nema: procena System 7 je korak 1014 (C3), sloj AROS API-ja je A1 (1003), a Scalos je A7 (1009) u docs/AMIGA. Ostale Amiga stavke (A2 Shell, A3 Zune, A4 Wanderer, A5 Directory Opus, A6 Galileo, A8 FS-UAE, A9 Janus-UAE) ostaju u planu za kasnije. Licence ostaju odvojene: projekti pod APL 1.1 i GPL-2.0-only idu kao zasebni programi, nikad spojeni sa Neo GPLv3 kodom.
 
 | Red | Šta | Korak | Licenca | Čeka | Oko |
 | --- | --- | --- | --- | --- | --- |
@@ -124,7 +124,7 @@ Zajedno 1066 do 1070 i 1078 su 6 č-m (1.1), a 1074 do 1077 su 6,5 č-m (1.3). O
 | 2 | A1 **sloj AmigaOS API-ja** iz AROS-a (exec, dos, intuition, graphics, icon, workbench) na Neo-u: Amiga programi prevedeni iz izvornog koda rade direktno | 1003 | APL 1.1, zaseban program | prelazak na Genode (odluka 0001); deo koji radi na Neo-u može da se prouči i proba ranije | 60 č-m |
 | 3 | A7 **Scalos**: klasičan Amiga sto sa svojim ikonama i dodacima, kao izbor pored Neo stola | 1009 | BSD, GPL-2.0, LGPL-2.0 (po fajlu) | A1 | 8 č-m |
 
-Šta može da se kodira odmah posle runde 45: 1014. A1 se planira i proba sledeći, a pravi posle Genode-a; Scalos dolazi na njega. Ovi koraci su već bili u 1.0, pa se zbir ne menja, samo red. Produkcija u Gramofonu ide posle 1014 i MorphOS runde ispod.
+Šta može da se kodira posle bloka za test mašinu: 1014. A1 se planira i proba sledeći, a pravi posle Genode-a; Scalos dolazi na njega. Ovi koraci su već bili u 1.0, pa se zbir ne menja, samo red. Produkcija u Gramofonu ide posle 1014 i MorphOS runde ispod.
 
 **Runda 46: sve iz MorphOS-a što još nije kodirano** (vlasnik, 25. decembar 2026, 13:04 po beogradskom vremenu: *„Ubaci sve nekodirano u narednu rundu”*). Shvaćeno kao MorphOS spisak, koraci 759 do 778 i 786 (docs/MORPHOS); ide posle runde 45 (GEOS) i provere System 7 (1014), pre AROS API-ja. Novih brojeva koraka nema. Pretpostavka: koraci iz 1.1 sa spiska (Sheet polovina 766, 767, 774, 775, 778, 786) povlače se ranije kao kod Pera i NeoFilm-a, i kao i oni ne ulaze u procenat za 1.0.
 
@@ -151,6 +151,23 @@ Zajedno 1066 do 1070 i 1078 su 6 č-m (1.1), a 1074 do 1077 su 6,5 č-m (1.3). O
 | 786 | VNC server i RDP/VNC klijent | klijent traži Linux kutiju (FreeRDP) | 1.1, ranije | 3 č-m |
 
 Deo za 1.0 je oko 9 č-m od postojećih procena koraka (zbir se ne menja); rani deo iz 1.1 oko 17,5 č-m, broji se u 1.1 kao i ranije. Može da zauzme više od jedne runde kodiranja; red je red u tabeli.
+
+**Posle runde 46: prvo test mašina, pa sve što je već u redu** (vlasnik, 25. decembar 2026, 13:10 po beogradskom vremenu: *„Upisi sve kao prioritet posle runde 46”*). Runde 45 (GEOS) i 46 (MorphOS) ostaju kako su. Zatim Neo mora potpuno da radi na vlasnikovoj test mašini (Threadripper PRO 3945WX, ASRock WRX80 Creator R2.0, Intel Arc B580, 1920x1080), a tek posle toga dolaze provera System 7, AROS API, Scalos i ostatak redosleda ispod.
+
+| Red | Korak | Šta (krajnji korisnik) | Napredni korisnik | Verzija | Oko |
+| --- | --- | --- | --- | --- | --- |
+| 1 | popravka | **USB miš se više ne zamrzava** na test mašini | uzrok nađen u USB putu za unos i test protiv vraćanja greške, bez svog koraka | 1.0 | 0,3 č-m |
+| 2 | 689 | USB zvuk do kraja: Realtek zvuk ploče preko USB mosta pušta i snima | ostatak USB audio klase, most iza čvorišta | 1.0 | 1 č-m |
+| 3 | 1274 | HDMI zvuk sa Arc kartice do kraja | ostatak Intel HDMI kodek puta, probano na WRX80 | 1.0 | 0,7 č-m |
+| 4 | 625 | LAN i Wi-Fi na test mašini | mrežni čipovi ploče, DHCP i lampica veze na Traci | 1.0 | 3 č-m |
+| 5 | 1275 | 2,5 GbE nativno (Intel I225/I226, Realtek RTL8125) | `NET` pokazuje brzinu | 1.0 | 2 č-m |
+| 6 | 1395 | **NVMe punom brzinom na test mašini** (novo): vidi se svaki M.2 disk, Neo se pokreće sa svog diska, kopiranje brzo koliko disk dozvoljava | više redova po disku, prekidi po procesoru, `DISKS SPEED` | 1.0 | 2 č-m |
+| 7 | 1396 | **Radna površina skalirana za 1920x1080** (novo): oštar tekst i Traka, meniji i prozori na 100, 125 ili 150 % | `SCALE 125`, Podešavanja › Ekran › Veličina, ENVARC:scale | 1.0 | 1,5 č-m |
+| 8 | 495 do 503 | otvoreni delovi CPU profila na Threadripper-u: PCID (499), XSAVE i AVX za `neo-vec` (502), profil u O sistemu (503) | `PROFILE`, jedan red po procesoru | 1.0 | 1,5 č-m |
+| 9 | 1260 | nativni Arc ekranski motor (postavljanje moda, smena bez cepanja slike, strelica, drugi izlaz) | Neo RTG na Xe ekranskom motoru | 1.0 | 8 č-m |
+| 10 | 1267 | nativni Arc GPU drajver (Xe2), Mesa ANV povrh njega, posle njega 3D deo eye candy-ja | počinje kad 1260 proradi | 1.0 | 60 do 100 č-m |
+
+Novi koraci 1395 i 1396 dodaju **3,5 č-m** u 1.0; ostali redovi zadržavaju svoje procene (otvoreni delovi 689, 1274 i 495 do 503 su već u njima). Redovi 1 do 8 su oko 12 č-m i mogu odmah da se kodiraju; 9 i 10 su dugi i idu kao posebne runde. Svaki red se proba na WRX80 sa svojom REAL-PC-TEST listom, jer QEMU nema Arc karticu, HDMI zvuk ni čipove ploče.
 
 Šta se pomera: delovi Pera i NeoFilm-a iz 1.1 (oko 11 č-m) i deo 735 i 736 za ta dva programa (oko 2 č-m) prelaze u 1.0, pa je 1.0 veći za oko 13 č-m (plus 2 č-m za novi korak 1390), a 1.1 manji za isto toliko. NeoFilm Pro (1099 do 1101, Kdenlive) ostaje u 1.3. Ostale runde čekaju dok se redovi 1 do 9 ne završe. Posle sledeće izmene (00:32) i Gramofon sa Produkcijom prelazi iz 1.1 u 1.0 (oko 12 č-m), kao i NeoFilm deo 728 i delovi 658, 659, 661. NeoFilm na vlasnikovom WRX80 zavisi od toga da Linux kutija sa Waylandom radi na Intel Arc B580, pa je prvi ISO sa njim pre svega test.
 
@@ -1855,6 +1872,8 @@ Italijanski (koraci 1315 do 1320, 7,75 č-m) radi se u završnoj rundi 1.0, kad 
 **Dodato 24. decembra 2026 (koraci 1359 do 1374, Epski junaci, naša fantazijska strategija inspirisana igrom Master of Magic sa pravim imenima srpskih epskih junaka, igra preko LAN-a i interneta za sve naše igre i korisnikov original u Arkadi, vlasnik: opcija *A*, pa *„Epski junaci, LAN i internet MP za 1.3, pa i za sve naše igre”* i *„Sva tri da”*, [EPIC-HEROES.sr.md](EPIC-HEROES.sr.md)):** 1.3 raste za **37,5 č-m** (igra 1359 do 1369 i 1372: 28 č-m; igra u mreži za sve igre 1370, 1371, 1373: 9 č-m; original u Arkadi kroz DOSBox sa korisnikovim fajlovima 1374: 0,5 č-m) na **oko 191,75 č-m** ([ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)). Dekompilacija ostaje potpuno podalje; dečji profil igra samo blagi način. 1.0, 1.1 i 1.2 se ne menjaju. Sledeći slobodan korak: **1375**.
 
 **Dodato 25. decembra 2026 (koraci 1391 do 1393, džojpedi, vlasnik: *„Dodaj podršku za džojped u 1.1, kao i opštu podršku za razne joypade”*):** 1.1 raste za **5 č-m** (1391: 2, 1392: 1, 1393 Bluetooth i ostali bežični džojpedi: 2). Džojpedi na kabl (640, 1.1), osnovni Bluetooth HID (627 u 1.0, 731 u 1.1) i telefon kao džojped (1189, 1.2) su već bili u planu i ne ponavljaju se. Korak 1390 (prozor Bioskopa, 1.0, 2 č-m) dodat je istog dana u odeljku *Red posle Sobe 2.5D*. Sledeći slobodan korak 1395 (1394 je 2.5D brzina iz PR-a runde 28).
+
+**Dodato 25. decembra 2026 (koraci 1395 i 1396, prvo test mašina, vlasnik: *„Upisi sve kao prioritet posle runde 46”*):** 1.0 raste za **3,5 č-m** (1395 NVMe punom brzinom na test mašini: 2; 1396 radna površina skalirana za 1920x1080: 1,5). Oba su u odeljku *Posle runde 46: prvo test mašina*. Sledeći slobodan korak 1397.
 
 ## Inspiracije → koraci
 

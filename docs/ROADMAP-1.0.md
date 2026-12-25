@@ -116,7 +116,7 @@ The totals do not change: 429 to 434 stay 4.6 pm (2.9 now, 1.7 later), and the P
 
 Together 1066 to 1070 and 1078 are 6 pm (1.1) and 1074 to 1077 are 6.5 pm (1.3). What can be coded at once: 1066, 1067, 1070, 1068 (text part), 1069, 1078 materials; 1074 and 1075 build on Quill and the DreamCatcher tables; 1076 needs the game pad step 1391 and a tablet driver; 1077 needs DOSBox in Arcade, so it may stay a plan until then. Steps 1071 to 1073 and 1079 (1.2) were not asked for and keep their place.
 
-**After rounds 44 and 45: System 7 licence check, then the AROS API and Scalos** (owner, 25 December 2026, 13:01 Belgrade: *"Check the licence and put it in the next coding step"*; 13:03: *"Put in only Scalos and the AROS API; Zune, Wanderer and DOpus can wait"*). No new step numbers: the System 7 evaluation is step 1014 (C3), the AROS API layer is A1 (1003) and Scalos is A7 (1009) in docs/AMIGA. The other Amiga items (A2 Shell, A3 Zune, A4 Wanderer, A5 Directory Opus, A6 Galileo, A8 FS-UAE, A9 Janus-UAE) stay in the plan for later. The licences stay apart: APL 1.1 and GPL-2.0-only projects ship as separate programs, never merged into Neo's GPLv3 code.
+**After the test machine (below, after round 46): System 7 licence check, then the AROS API and Scalos** (owner, 25 December 2026, 13:01 Belgrade: *"Check the licence and put it in the next coding step"*; 13:03: *"Put in only Scalos and the AROS API; Zune, Wanderer and DOpus can wait"*). No new step numbers: the System 7 evaluation is step 1014 (C3), the AROS API layer is A1 (1003) and Scalos is A7 (1009) in docs/AMIGA. The other Amiga items (A2 Shell, A3 Zune, A4 Wanderer, A5 Directory Opus, A6 Galileo, A8 FS-UAE, A9 Janus-UAE) stay in the plan for later. The licences stay apart: APL 1.1 and GPL-2.0-only projects ship as separate programs, never merged into Neo's GPLv3 code.
 
 | Order | What | Step | Licence | Waits for | About |
 | --- | --- | --- | --- | --- | --- |
@@ -124,7 +124,7 @@ Together 1066 to 1070 and 1078 are 6 pm (1.1) and 1074 to 1077 are 6.5 pm (1.3).
 | 2 | A1 **AmigaOS API layer** from AROS (exec, dos, intuition, graphics, icon, workbench), hosted on Neo: Amiga programs rebuilt from source run natively | 1003 | APL 1.1, separate program | the move to Genode (decision 0001); the hosted part can be studied and prototyped before | 60 pm |
 | 3 | A7 **Scalos**: a classic Amiga desk with its icon handling and plugins, as an option beside the Neo desk | 1009 | BSD, GPL-2.0, LGPL-2.0 (settled file by file) | A1 | 8 pm |
 
-What can be coded right after round 45: 1014. A1 is planned and prototyped next, and built for real after Genode; Scalos comes on top of it. These steps were already in 1.0, so the total does not change; only the order does. Gramophone's Production follows 1014 and the MorphOS round below.
+What can be coded after the test machine block: 1014. A1 is planned and prototyped next, and built for real after Genode; Scalos comes on top of it. These steps were already in 1.0, so the total does not change; only the order does. Gramophone's Production follows 1014 and the MorphOS round below.
 
 **Round 46: everything from MorphOS still not coded** (owner, 25 December 2026, 13:04 Belgrade: *"Put everything not coded into the next round"*). Read as the MorphOS list, steps 759 to 778 and 786 (docs/MORPHOS); it comes after round 45 (GEOS) and the System 7 check (1014), before the AROS API. No new step numbers. Assumption: the 1.1 steps of the list (766 Sheet half, 767, 774, 775, 778, 786) are pulled forward the way Quill's and NeoFilm's were, and like them are not counted in the 1.0 percent.
 
@@ -151,6 +151,23 @@ What can be coded right after round 45: 1014. A1 is planned and prototyped next,
 | 786 | VNC server and RDP/VNC client | the client needs the Linux box (FreeRDP) | 1.1, early | 3 pm |
 
 The 1.0 part is about 9 pm of the steps' existing estimates (no change to the total); the early 1.1 part about 17.5 pm, counted in 1.1 as before. It may take more than one coding round; the order is the table's.
+
+**After round 46: the test machine first, then everything already in the queue** (owner, 25 December 2026, 13:10 Belgrade: *"Write all of it as the priority after round 46"*). Rounds 45 (GEOS) and 46 (MorphOS) stay as they are. Then Neo is made to run fully on the owner's test machine (Threadripper PRO 3945WX, ASRock WRX80 Creator R2.0, Intel Arc B580, 1920x1080), and only after that come the System 7 check, the AROS API, Scalos and the rest of the order below.
+
+| Order | Step | What (end user) | Power user | Version | About |
+| --- | --- | --- | --- | --- | --- |
+| 1 | fix | **The USB mouse no longer freezes** on the test machine | the cause found in the USB input path and a regression test, no step of its own | 1.0 | 0.3 pm |
+| 2 | 689 | USB sound to the end: the board's Realtek sound through the USB bridge plays and records | the rest of the USB audio class, the bridge behind the hub | 1.0 | 1 pm |
+| 3 | 1274 | HDMI sound from the Arc card to the end | the rest of the Intel HDMI codec path, tested on the WRX80 | 1.0 | 0.7 pm |
+| 4 | 625 | LAN and Wi-Fi on the test machine | the board's network chips, DHCP and a link lamp on the Bar | 1.0 | 3 pm |
+| 5 | 1275 | 2.5 GbE native (Intel I225/I226, Realtek RTL8125) | `NET` shows the speed | 1.0 | 2 pm |
+| 6 | 1395 | **NVMe at full speed on the test machine** (new): every M.2 drive seen, Neo starts from its own drive, copying as fast as the drive allows | several queues per drive, interrupts per processor, `DISKS SPEED` | 1.0 | 2 pm |
+| 7 | 1396 | **The desk scaled for 1920x1080** (new): sharp text and the Bar, menus and windows at 100, 125 or 150 % | `SCALE 125`, Settings › Screen › Size, ENVARC:scale | 1.0 | 1.5 pm |
+| 8 | 495 to 503 | the open parts of the CPU profiles on the Threadripper: PCID (499), XSAVE and AVX for `neo-vec` (502), the profile in About (503) | `PROFILE`, one line per processor | 1.0 | 1.5 pm |
+| 9 | 1260 | the native Arc display engine (mode set, tear-free flip, cursor, second output) | Neo RTG on the Xe display engine | 1.0 | 8 pm |
+| 10 | 1267 | the native Arc GPU driver (Xe2), Mesa ANV on top, the 3D part of eye candy after it | starts once 1260 works | 1.0 | 60 to 100 pm |
+
+New steps 1395 and 1396 add **3.5 pm** to 1.0; the other rows keep their estimates (the open parts of 689, 1274 and 495 to 503 are already inside them). Order 1 to 8 is about 12 pm and can be coded at once; 9 and 10 are long and run as their own rounds. Each row is tested on the WRX80 with its own REAL-PC-TEST list, since QEMU has no Arc card, HDMI sound or the board's chips.
 
 What moves: the 1.1 parts of Quill and NeoFilm (about 11 pm) and the part of 735 and 736 for those two programs (about 2 pm) move into 1.0, so 1.0 grows by about 13 pm (plus 2 pm for the new step 1390) and 1.1 shrinks by the same. NeoFilm Pro (1099 to 1101, Kdenlive) stays in 1.3. The other rounds wait until rows 1 to 9 are done. After the next change (00:32) Gramophone with Production also moves from 1.1 into 1.0 (about 12 pm), as do NeoFilm's part of 728 and the parts of 658, 659, 661. NeoFilm on the owner's WRX80 depends on the Linux box with Wayland working on the Intel Arc B580, so the first ISO with it is a test above all.
 
@@ -1855,6 +1872,8 @@ Italian (steps 1315 to 1320, 7.75 pm) is done in the 1.0 closing round, after th
 **Added on 24 December 2026 (steps 1359 to 1374, Epic Heroes, our own fantasy strategy game inspired by Master of Magic with the real names of the Serbian epic heroes, LAN and internet multiplayer for all of Neo's own games, and the user's own original in Arcade, the owner: option *A*, then *"Epic Heroes, LAN and internet multiplayer for 1.3, and for all our games"* and *"All three yes"*, [EPIC-HEROES.md](EPIC-HEROES.md)):** 1.3 grows by **37.5 pm** (the game 1359 to 1369 and 1372: 28 pm; multiplayer for all games 1370, 1371, 1373: 9 pm; the original in Arcade through DOSBox with the user's own files 1374: 0.5 pm) to **about 191.75 pm** ([ROADMAP-1.3.md](ROADMAP-1.3.md)). The decompilation stays fully out; the Kids' profile plays only the gentle mode. 1.0, 1.1 and 1.2 do not change. Next free step: **1375**.
 
 **Added on 25 December 2026 (steps 1391 to 1393, game pads, the owner: *"Add game pad support in 1.1, and general support for various joypads"*):** 1.1 grows by **5 pm** (1391: 2, 1392: 1, 1393 Bluetooth and other wireless pads: 2). Game pads on a cable (640, 1.1), basic Bluetooth HID (627 in 1.0, 731 in 1.1) and the phone as a game pad (1189, 1.2) were already in the plan and are not repeated. Step 1390 (Cinema's window, 1.0, 2 pm) was added the same day in the section *The order after the 2.5D Room*. Next free step 1395 (1394 is 2.5D speed from the round 28 PR).
+
+**Added on 25 December 2026 (steps 1395 and 1396, the test machine first, the owner: *"Write all of it as the priority after round 46"*):** 1.0 grows by **3.5 pm** (1395 NVMe at full speed on the test machine: 2; 1396 the desk scaled for 1920x1080: 1.5). Both are in the section *After round 46: the test machine first*. Next free step 1397.
 
 ## Inspirations → steps
 
