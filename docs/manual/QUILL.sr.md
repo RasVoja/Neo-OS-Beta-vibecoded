@@ -41,6 +41,9 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 | Ctrl+Levo, Ctrl+Desno | reč nazad, reč napred |
 | Klik, Shift+klik | kursor gde klikneš; sa Shift-om označava do tog mesta |
 | Neo meni › Programi › *Pero (piši)* | otvara `DH0:Documents/Beleska.md` u prozoru |
+| Ctrl+E, pa P, E ili H | čuva, pa izvozi u PDF, EPUB ili HTML pored fajla |
+| Ctrl+O | naslovi u okviru; strelice biraju, Enter ide tamo |
+| Ctrl+B, Ctrl+K | stavlja `**` oko označenog (jako), ili `[` `]()` (link, kursor u zagradi za adresu) |
 | `#`, `##`, `###` | naslov, podnaslov |
 | `-` ili `*`, `>` | stavka, citat |
 | `**jako**`, `[tekst](adresa)` | jako, link |
