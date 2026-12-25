@@ -83,6 +83,92 @@ Pa onda:
 | 9 | **Bioskop, NeoPhoto, Album i ostali programi, samo ono što mora u 1.0, bliže kraju** (vlasnik, 00:15 i 00:32: *„gledanje filmova, fotografija i sl. može kasnije, ka kraju”*) | Bioskop: novi korak **1390** (ispod) i ostatak 1241; NeoPhoto i Album: GIMP i gThumb deo 723 do 727, 841, 845, 740 *Snimke*, ostatak 1240; Pismo: 1.0 delovi 198 do 205; za svaki program 733 (F1 strana) i njegovo poglavlje u 734. Njihovi 1.1 delovi (TV 1345, DVD i Blu-ray 869 i 870, 1082, 1083 i ostalo) ostaju u 1.1, a puno uputstvo (735) za njih ostaje u 1.1 | 1.0 | oko 12 č-m (procena) |
 | 10 | Ostalo, po dosadašnjem redu | ostale runde do 5 % i ostali koraci | po planu | — |
 
+**Runda 44 ide prva: Puma UI i eye candy bez Arc 3D drajvera** (vlasnik, 25. decembar 2026, 12:46 po beogradskom vremenu: *„Ubaci tzv Puma UI elemente u narednu rundu kodiranja”*, i 12:50: *„Senke, efekti i eye candy elementi koji mogu da rade bez ARC 3D drajvera odmah, ostalo čim bude moguće”*). Produkcija u Gramofonu (red 6) ide odmah posle. Novih brojeva koraka nema: Puma koraci su 991 do 1000 (odeljak *Verzija 1.0: jednostavni, brzi programi na Puma Phone način*), a koraci efekata 429 do 434 (EYE-CANDY odeljak 9) dele se na deo koji crta procesor odmah (**a**) i deo koji čeka 3D na grafičkoj karti (**b**).
+
+| Deo | Šta | Bez Arc 3D drajvera | Oko |
+| --- | --- | --- | --- |
+| Puma 992, 994 do 997 (ostatak) | zupčanik otvara podešavanja u prozoru; strana Omiljeno sa do 8 velikih pločica koje se pomeraju prevlačenjem; *Jedan posao* kao Neo Kit raspored za vodiče, prvi start i Decu; analogni dodaci (brojčanik, merač, VU metar, preklopni brojač) u Neo Kit-u, koriste ih Sat, Merač, Gramofon; nacrtani piktogrami u FONTS: sa dugmetom *Piktogram* | da, sve | oko 3 č-m (otvoreni delovi od 4,5 č-m ovih koraka) |
+| Puma 991, 993, 998 | Brzi panel, tri strane, izgled Starke: prvi delovi kodirani (runde 7, 8 i 28); runda 44 proverava šta još fali | da | u okviru 3 č-m |
+| 429a prozori | E1 pojavljivanje, E5 klizanje i skaliranje, E8 providno dok se pomera, E9 zatamni neaktivne | da, procesor meša na frejmbaferu, prvo mali prozori | 0,5 č-m |
+| 430a svetlo i staklo | E13 meke senke sa providnošću, E16 kontrast, E17 providna Traka i meniji, lako zamućenje samo iza malih menija | da | 0,6 č-m |
+| 431a pregled | E21 pregled kao mirna mreža, E22 mreža stolova mirna, E25 sličice za Alt+Tab, E26 pregled na Traci | da, umanjene slike | 0,7 č-m |
+| 432 pokazivač i pristupačnost | E28 krugovi na klik, E29 uveličavanje, E30 noćno svetlo | da, ceo korak | 0,3 č-m |
+| 433a retro i zabava | E33 Galaksija CRT u Neo DOS prozoru, E34 bakarne naslovne trake, E35 Boing u miru, E36 Dijana reaguje, pirotski ćilim | da | 0,5 č-m |
+| 434a čuvar | ms po slici za svaki efekat, traka budžeta, efekat se sam gasi kad košta previše | da | 0,3 č-m |
+| 429b do 434b, kasnije | E4 Čarobna lampa, E6 drhtavi prozori, E11 živa promena veličine, E12 gorenje, E15 puno zamućenje, E24 kocka stolova, E25 listanje, E31 pokretna pozadina, red *probaj Puno* na klasi 3 | ne: čekaju 3D na Arc-u (Neo RTG ili Mesa u Linux kutiji), kodiraju se čim to proradi | 1,7 č-m |
+
+Zbirovi se ne menjaju: 429 do 434 ostaju 4,6 č-m (2,9 sada, 1,7 kasnije), a Puma koraci zadržavaju svojih 6,5 č-m u 1.0. Korak 612 (animirane pozadine) ostaje poslednji.
+
+**Runda 45: GEOS ideje, odmah posle runde 44** (vlasnik, 25. decembar 2026, 13:06 po beogradskom vremenu: *„1066 do 1070, 1078 ... 1074 do 1077 ... UBACI”*, i 13:07: *„Stavi ih u naredni slobodan red za kodiranje”*). Bez novih brojeva koraka (docs/GEOS-PROPOSAL, odeljak 5). Idu pre provere System 7 i MorphOS runde. Svi su koraci 1.1 ili 1.3 kodirani ranije, pa se njihovi sati **ne računaju** u 1.0 i zbirovi se ne menjaju; menja se samo redosled.
+
+| Red | Korak | Šta (krajnji korisnik) | Napredni korisnik | Verzija | Oko |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1066 | G1 Albumi isečaka u Isečcima: imenovani albumi slika i teksta, listaju se stranu po stranu | `CLIPS ALBUM`, albumi kao fajlovi na `DH0:` | 1.1, ranije | 0,5 č-m |
+| 2 | 1067 | G2 Pomoćni programi u svakom programu: Kalkulator, Beleške, Sat, Isečci, Podešavanja iz krajnjeg levog menija | `ACCESSORY <ime>`, jedan spisak za sve programe | 1.1, ranije | 1 č-m |
+| 3 | 1070 | G5 Korisnički nivoi: Početnik, Srednji, Napredni u svakom programu | `LEVEL`, vezano za dečji, običan i pro profil | 1.1, ranije | 1,5 č-m |
+| 4 | 1068 | G3 Spajanje pošte u Quill-u i Pismu: pisma, nalepnice, koverte iz tabele | `MERGE`, redosled adrese po Pošti Srbije | 1.1, ranije | 1,5 č-m |
+| 5 | 1069 | G4 Editor bitmap fontova: piksel fontovi za GEOS, ICE i Spectrum izglede | `FONTEDIT`, snima u `FONTS:`, srpski kurzivni oblici | 1.1, ranije | 1 č-m |
+| 6 | 1078 | Promotivni materijali za vlasnike Commodore-a: stranica, PDF od 2 strane, kratak video | svaka funkcija označena *u ISO-u danas* ili *stiže* | 1.1, ranije | 0,5 č-m |
+| 7 | 1074 | G9 Režim stranice u Quill-u: glavne strane, povezani okviri teksta, tekst oko slika | `QUILL PAGE`, šablon školskih novina | 1.3, ranije | 2 č-m |
+| 8 | 1075 | G10 Nacrtaj svoj obrazac u Zbirci, pa popunjavaj zapise | `FORM`, pretraga popunjavanjem iste kartice | 1.3, ranije | 1,5 č-m |
+| 9 | 1076 | G11 Bilo koji uređaj kao pokazivač: miš, džojped, tablet, dodir | `POINTER <uređaj>`, jedan drajver po uređaju u `DEVS:` | 1.3, ranije | 1 č-m |
+| 10 | 1077 | G12 FreeGEOS u Arkadi, opcioni paket u DOSBox-u | `ARCADE FREEGEOS`, Apache-2.0, kao poseban program | 1.3, ranije | 2 č-m |
+
+Zajedno 1066 do 1070 i 1078 su 6 č-m (1.1), a 1074 do 1077 su 6,5 č-m (1.3). Odmah može da se kodira: 1066, 1067, 1070, 1068 (tekstualni deo), 1069, materijali 1078; 1074 i 1075 se oslanjaju na Quill i DreamCatcher tabele; 1076 traži korak 1391 za džojpede i drajver za tablet; 1077 traži DOSBox u Arkadi, pa može ostati plan do tada. Koraci 1071 do 1073 i 1079 (1.2) nisu traženi i ostaju na svom mestu.
+
+**Posle test mašine (ispod, posle runde 46): provera licence System 7, pa AROS API i Scalos** (vlasnik, 25. decembar 2026, 13:01 po beogradskom vremenu: *„Proveri licencu i stavi u naredni korak za kodiranje”*; 13:03: *„Samo ScalOS i AROS API ubaci, Zune, Wanderer, Dopus možeš da ostaviš za kasnije”*). Novih brojeva koraka nema: procena System 7 je korak 1014 (C3), sloj AROS API-ja je A1 (1003), a Scalos je A7 (1009) u docs/AMIGA. Ostale Amiga stavke (A2 Shell, A3 Zune, A4 Wanderer, A5 Directory Opus, A6 Galileo, A8 FS-UAE, A9 Janus-UAE) ostaju u planu za kasnije. Licence ostaju odvojene: projekti pod APL 1.1 i GPL-2.0-only idu kao zasebni programi, nikad spojeni sa Neo GPLv3 kodom.
+
+| Red | Šta | Korak | Licenca | Čeka | Oko |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Kelsidavis/System7: provera licence i porekla** (C3). Fajl LICENSE kaže **MIT** (Copyright 2025 Kelsi Rae Davis), provereno 25. decembra 2026; MIT sme u GPLv3 kod uz sačuvanu napomenu. Projekat sebe opisuje kao reverzni inženjering Apple sistema uz pomoć veštačke inteligencije i prikazuje Apple font Chicago i logo, pa se svaki fajl koji bismo uzeli prvo proverava da nema koda, fontova, ikona i resursa izvedenih iz Apple-a; do tada se ništa ne kopira, samo se proučava ponašanje (docs/SYSTEM7-REFERENCE) | 1014 | MIT | ništa | 1 č-m |
+| 2 | A1 **sloj AmigaOS API-ja** iz AROS-a (exec, dos, intuition, graphics, icon, workbench) na Neo-u: Amiga programi prevedeni iz izvornog koda rade direktno | 1003 | APL 1.1, zaseban program | prelazak na Genode (odluka 0001); deo koji radi na Neo-u može da se prouči i proba ranije | 60 č-m |
+| 3 | A7 **Scalos**: klasičan Amiga sto sa svojim ikonama i dodacima, kao izbor pored Neo stola | 1009 | BSD, GPL-2.0, LGPL-2.0 (po fajlu) | A1 | 8 č-m |
+
+Šta može da se kodira posle bloka za test mašinu: 1014. A1 se planira i proba sledeći, a pravi posle Genode-a; Scalos dolazi na njega. Ovi koraci su već bili u 1.0, pa se zbir ne menja, samo red. Produkcija u Gramofonu ide posle 1014 i MorphOS runde ispod.
+
+**Runda 46: sve iz MorphOS-a što još nije kodirano** (vlasnik, 25. decembar 2026, 13:04 po beogradskom vremenu: *„Ubaci sve nekodirano u narednu rundu”*). Shvaćeno kao MorphOS spisak, koraci 759 do 778 i 786 (docs/MORPHOS); ide posle runde 45 (GEOS) i provere System 7 (1014), pre AROS API-ja. Novih brojeva koraka nema. Pretpostavka: koraci iz 1.1 sa spiska (Sheet polovina 766, 767, 774, 775, 778, 786) povlače se ranije kao kod Pera i NeoFilm-a, i kao i oni ne ulaze u procenat za 1.0.
+
+| Korak | Još otvoreno (prvi delovi kodirani u rundama 2 do 13) | Bez Linux kutije | Verzija | Oko (otvoreni deo) |
+| --- | --- | --- | --- | --- |
+| 759 | pravopis kao crvena linija u svakom Neo Kit polju za tekst, predlozi na desni klik, fajlovi rečnika | da | 1.0 | 1 č-m |
+| 760 | alati za stranu u Peru: sadržaj, obeleživači, unakrsne veze, komentari, fusnote, birač simbola i emodžija | da | 1.0 | 1,5 č-m |
+| 761 | prikaz *Tablica* u DreamCatcher tabelama (formule, vrste ćelija, sortiranje), prozor za `SHEET` | da (IronCalc kasnije) | 1.0 | 1,5 č-m |
+| 762 | direktne veze *Podešavanja za ovo…* iz svakog programa | da | 1.0 | 0,3 č-m |
+| 763 | `IMAGE WRITE` na stik sa SHA-256 proverom, strana Diskovi u Domaru, Lampica na Traci | da | 1.0 | 0,8 č-m |
+| 764 | kolona Beleška i *Skriveni fajlovi* u Ormaru, F-tasteri | delom (prozor Ormara) | 1.0 | 0,4 č-m |
+| 765 | Miri i sanitajzeri u CI, oznaka Generalka u `VER` | da | 1.0 | 0,3 č-m |
+| 768 | lozinka ili PIN po profilu, skrivena obaveštenja na zaključanom ekranu | da | 1.0 | 0,5 č-m |
+| 769 | zamrznut prozor sa pahuljicom dok je pauziran, *Pauza* na dugmetu Trake | da | 1.0 | 0,2 č-m |
+| 770 | strana Uređivača starta za skripte događaja, događaji slaba baterija i prazan ekran | da | 1.0 | 0,3 č-m |
+| 771 | izbor i kopiranje bilo kog teksta na ekranu, *Kopiraj celu poruku*, latinicom ili ćirilicom | da | 1.0 | 0,4 č-m |
+| 772 | 7z, TAR, LHA, LZX i ADF kao fascikle (ZIP je gotov) | da (prvo TAR, LHA, ADF u Rust-u) | 1.0 | 0,8 č-m |
+| 773 | *Kopiraj vezu* na stranama Podešavanja i fasciklama | da | 1.0 | 0,1 č-m |
+| 776 | naredbe sa spiska koje još nisu u Neo DOS-u | da | 1.0 | 0,3 č-m |
+| 777 | TLSF test vremena u CI | da | 1.0 | 0,2 č-m |
+| 766, 767 | Sheet ODS i puni XLSX; CardDAV i CalDAV | da | 1.1, ranije | 9,5 č-m |
+| 774, 775 | deljena tastatura i miš (Input Leap) i Wake-on-LAN; snimač makroa u svakom programu | da | 1.1, ranije | 3,5 č-m |
+| 778 | jedan interfejs za senzore | da | 1.1, ranije | 1,5 č-m |
+| 786 | VNC server i RDP/VNC klijent | klijent traži Linux kutiju (FreeRDP) | 1.1, ranije | 3 č-m |
+
+Deo za 1.0 je oko 9 č-m od postojećih procena koraka (zbir se ne menja); rani deo iz 1.1 oko 17,5 č-m, broji se u 1.1 kao i ranije. Može da zauzme više od jedne runde kodiranja; red je red u tabeli.
+
+**Posle runde 46: prvo test mašina, pa sve što je već u redu** (vlasnik, 25. decembar 2026, 13:10 po beogradskom vremenu: *„Upisi sve kao prioritet posle runde 46”*). Runde 45 (GEOS) i 46 (MorphOS) ostaju kako su. Zatim Neo mora potpuno da radi na vlasnikovoj test mašini (Threadripper PRO 3945WX, ASRock WRX80 Creator R2.0, Intel Arc B580, 1920x1080), a tek posle toga dolaze provera System 7, AROS API, Scalos i ostatak redosleda ispod.
+
+| Red | Korak | Šta (krajnji korisnik) | Napredni korisnik | Verzija | Oko |
+| --- | --- | --- | --- | --- | --- |
+| 1 | popravka | **USB miš se više ne zamrzava** na test mašini | uzrok nađen u USB putu za unos i test protiv vraćanja greške, bez svog koraka | 1.0 | 0,3 č-m |
+| 2 | 689 | USB zvuk do kraja: Realtek zvuk ploče preko USB mosta pušta i snima | ostatak USB audio klase, most iza čvorišta | 1.0 | 1 č-m |
+| 3 | 1274 | HDMI zvuk sa Arc kartice do kraja | ostatak Intel HDMI kodek puta, probano na WRX80 | 1.0 | 0,7 č-m |
+| 4 | 625 | LAN i Wi-Fi na test mašini | mrežni čipovi ploče, DHCP i lampica veze na Traci | 1.0 | 3 č-m |
+| 5 | 1275 | 2,5 GbE nativno (Intel I225/I226, Realtek RTL8125) | `NET` pokazuje brzinu | 1.0 | 2 č-m |
+| 6 | 1395 | **NVMe punom brzinom na test mašini** (novo): vidi se svaki M.2 disk, Neo se pokreće sa svog diska, kopiranje brzo koliko disk dozvoljava | više redova po disku, prekidi po procesoru, `DISKS SPEED` | 1.0 | 2 č-m |
+| 7 | 1396 | **Radna površina skalirana za 1920x1080** (novo): oštar tekst i Traka, meniji i prozori na 100, 125 ili 150 % | `SCALE 125`, Podešavanja › Ekran › Veličina, ENVARC:scale | 1.0 | 1,5 č-m |
+| 8 | 495 do 503 | otvoreni delovi CPU profila na Threadripper-u: PCID (499), XSAVE i AVX za `neo-vec` (502), profil u O sistemu (503) | `PROFILE`, jedan red po procesoru | 1.0 | 1,5 č-m |
+| 9 | 1260 | nativni Arc ekranski motor (postavljanje moda, smena bez cepanja slike, strelica, drugi izlaz) | Neo RTG na Xe ekranskom motoru | 1.0 | 8 č-m |
+| 10 | 1267 | nativni Arc GPU drajver (Xe2), Mesa ANV povrh njega, posle njega 3D deo eye candy-ja | počinje kad 1260 proradi | 1.0 | 60 do 100 č-m |
+
+Novi koraci 1395 i 1396 dodaju **3,5 č-m** u 1.0; ostali redovi zadržavaju svoje procene (otvoreni delovi 689, 1274 i 495 do 503 su već u njima). Redovi 1 do 8 su oko 12 č-m i mogu odmah da se kodiraju; 9 i 10 su dugi i idu kao posebne runde. Svaki red se proba na WRX80 sa svojom REAL-PC-TEST listom, jer QEMU nema Arc karticu, HDMI zvuk ni čipove ploče.
+
 Šta se pomera: delovi Pera i NeoFilm-a iz 1.1 (oko 11 č-m) i deo 735 i 736 za ta dva programa (oko 2 č-m) prelaze u 1.0, pa je 1.0 veći za oko 13 č-m (plus 2 č-m za novi korak 1390), a 1.1 manji za isto toliko. NeoFilm Pro (1099 do 1101, Kdenlive) ostaje u 1.3. Ostale runde čekaju dok se redovi 1 do 9 ne završe. Posle sledeće izmene (00:32) i Gramofon sa Produkcijom prelazi iz 1.1 u 1.0 (oko 12 č-m), kao i NeoFilm deo 728 i delovi 658, 659, 661. NeoFilm na vlasnikovom WRX80 zavisi od toga da Linux kutija sa Waylandom radi na Intel Arc B580, pa je prvi ISO sa njim pre svega test.
 
 | Korak | Šta | Gde i kako | Inspirisano | Oko | Verzija |
@@ -1786,6 +1872,8 @@ Italijanski (koraci 1315 do 1320, 7,75 č-m) radi se u završnoj rundi 1.0, kad 
 **Dodato 24. decembra 2026 (koraci 1359 do 1374, Epski junaci, naša fantazijska strategija inspirisana igrom Master of Magic sa pravim imenima srpskih epskih junaka, igra preko LAN-a i interneta za sve naše igre i korisnikov original u Arkadi, vlasnik: opcija *A*, pa *„Epski junaci, LAN i internet MP za 1.3, pa i za sve naše igre”* i *„Sva tri da”*, [EPIC-HEROES.sr.md](EPIC-HEROES.sr.md)):** 1.3 raste za **37,5 č-m** (igra 1359 do 1369 i 1372: 28 č-m; igra u mreži za sve igre 1370, 1371, 1373: 9 č-m; original u Arkadi kroz DOSBox sa korisnikovim fajlovima 1374: 0,5 č-m) na **oko 191,75 č-m** ([ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)). Dekompilacija ostaje potpuno podalje; dečji profil igra samo blagi način. 1.0, 1.1 i 1.2 se ne menjaju. Sledeći slobodan korak: **1375**.
 
 **Dodato 25. decembra 2026 (koraci 1391 do 1393, džojpedi, vlasnik: *„Dodaj podršku za džojped u 1.1, kao i opštu podršku za razne joypade”*):** 1.1 raste za **5 č-m** (1391: 2, 1392: 1, 1393 Bluetooth i ostali bežični džojpedi: 2). Džojpedi na kabl (640, 1.1), osnovni Bluetooth HID (627 u 1.0, 731 u 1.1) i telefon kao džojped (1189, 1.2) su već bili u planu i ne ponavljaju se. Korak 1390 (prozor Bioskopa, 1.0, 2 č-m) dodat je istog dana u odeljku *Red posle Sobe 2.5D*. Sledeći slobodan korak 1395 (1394 je 2.5D brzina iz PR-a runde 28).
+
+**Dodato 25. decembra 2026 (koraci 1395 i 1396, prvo test mašina, vlasnik: *„Upisi sve kao prioritet posle runde 46”*):** 1.0 raste za **3,5 č-m** (1395 NVMe punom brzinom na test mašini: 2; 1396 radna površina skalirana za 1920x1080: 1,5). Oba su u odeljku *Posle runde 46: prvo test mašina*. Sledeći slobodan korak 1397.
 
 ## Inspiracije → koraci
 

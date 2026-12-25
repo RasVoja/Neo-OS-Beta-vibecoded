@@ -34,6 +34,18 @@ Arkada bira način pokretanja programa, a korisnik bira program. Classic Mac OS 
 
 **Ne isporučuje se:** Apple ROM slike i Apple sistemski softver. Većini ovih emulatora trebaju oba. Arkada traži od korisnika njegove kopije i pokazuje običan opis, a zatim pokreće program kao i za svaki drugi sistem. Emulatori idu kao posebni programi, po pravilu o licencama iz [AMIGA.sr.md](AMIGA.sr.md).
 
+## Provera licence (25. decembar 2026, korak 1014)
+
+Vlasnik je tražio (25. decembar 2026): *„Proveri licencu i stavi u naredni korak za kodiranje.”*
+
+| Pitanje | Odgovor |
+| --- | --- |
+| Licenca | **MIT**, iz fajla LICENSE u repozitorijumu: *Copyright (c) 2025 Kelsi Rae Davis* (pročitano 25. decembra 2026) |
+| Sme li Neo da ga koristi? | Da, MIT kod sme u GPLv3 kod ako se sačuvaju red o autorskom pravu i MIT tekst (u THIRD_PARTY_NOTICES) |
+| Šta nas koči | README ga opisuje kao reverzni inženjering Apple System 7 uz pomoć veštačke inteligencije, a slike pokazuju Apple font Chicago i logo. Licenca pokriva autorov rad, ne ono što je uzeto od Apple-a |
+| Zato | Korak 1014 proverava svaki fajl koji bismo hteli, jedan po jedan: bez Apple ROM-a ili sistemskog koda, bez Apple fontova, ikona, zvukova i resursa. Koriste se samo fajlovi koji prođu, uz MIT napomenu. Do tada se ništa ne kopira; proučava se ponašanje, kao i do sada |
+| Šta bi moglo da koristi | njegov 68K interpreter za Arkadu, spisak Toolbox poziva kao uzor za ponašanje, ispravke pokretanja koje opisuje (GDT, PIC kaskada, UEFI ISO) kao spisak za proveru našeg loadera |
+
 ## Redosled
 
 CSS i demo su gotovi odmah. Emulatori dolaze uz Arkadu, posle Linux boxa; Advanced Mac Substitute vredi prvo probati jer ne traži Apple fajlove.

@@ -605,6 +605,22 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dp. Eye candy bez 3D drajvera i VU metar u Gramofonu (25. decembar 2026, runda 44)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `EFFECTS CALM`, pogledaj donju desnu ivicu prozora | meka senka koja zatamnjuje ono ispod, a ne ravna siva traka (slika) |
+| 2 | `EFFECTS FULL`, otvori dva prozora | dublja senka; prozor iza je malo tamniji |
+| 3 | `NOCNO 2`, pa `NOCNO OFF` | ceo ekran topliji (manje plave), pa normalan; i Traka |
+| 4 | `LUPA 2`, pređi mišem preko sitnog teksta, pa `LUPA OFF` | uokvirena lupa pored strelice pokazuje mesto dva puta veće i prati je |
+| 5 | `CRT ON`, pa `CRT OFF` | Neo DOS prozor dobija linije i zeleni sjaj, ostali prozori ne |
+| 6 | Otvori Gramofon, pusti pesmu | vreme na preklopnim karticama desno od trake; igla VU metra se pomera uz muziku |
+| 7 | Restart (topli) | noćno svetlo, lupa i CRT se vraćaju kako si ih ostavio |
+
+Isto kao spisak: 1) senke sa providnošću; 2) Puno zatamnjuje prozore iza; 3) noćno svetlo; 4) lupa; 5) CRT na Neo DOS-u; 6) preklopne kartice i VU u Gramofonu; 7) ostaje posle restarta.
+
 ## 4do. Gramofon u svom prozoru, režim Disk (25. decembar 2026, runda 43)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na stolu, sa zvukom preko HDMI-ja ili zvučnika.

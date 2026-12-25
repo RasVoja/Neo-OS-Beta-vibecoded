@@ -3567,6 +3567,25 @@ expect "^GRAMOPHONE .<folder>.: Gramophone in a window, Disc mode"
 expect "^NeoFilm · short help (F1)"
 expect "^The Room (2.5D) · manual"
 expect "^The Room (2.5D) · short help (F1)"
+# Round 44 (eye candy without the 3D driver): night light, zoom, CRT,
+# in a boot of their own (long typed input can pass the time limit).
+input='night 2
+zoom 3
+crt on
+night off
+zoom off
+crt off
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 44 (eye effects): exit status $status, expected 33"
+expect "^Night light: warm."
+expect "^Zoom: three times as large, beside the pointer."
+expect "^CRT: Neo DOS as a Galaksija screen"
+expect "^Night light: off."
+expect "^Zoom: off."
+expect "^CRT: Neo DOS is a plain window again."
 
 # Steps 1378 and 1379: Neo awards (TROPHY) and Arena 22: Day One. The
 # list before anything is earned, the switch, the game without a screen

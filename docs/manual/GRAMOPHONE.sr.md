@@ -12,7 +12,7 @@ U Neo DOS-u isto poglavlje je `PRIRUCNIK GRAMOFON`. Lekcija je `UCI GRAMOFON`, a
 | --- | --- |
 | Otvori Gramofon | Neo meni › Programi › Gramofon › *Gramofon · Disk (prozor)*, ili `GRAMOFON [<fascikla>]`. Bez fascikle uzima fasciklu gde si stao, inače `DH0:Music/` |
 | Nabavi muziku | Stavi WAV fajlove u `DH0:Music/` (ili bilo koju fasciklu, na primer na stiku: `GRAMOFON USB0:Music/`). `SAMPLES MAKE` pravi dvanaest kratkih zvukova u `DH0:samples/` za probu |
-| Pusti | Gore i dole biraju pesmu, Enter je pušta. Disk se vrti i pokazuje broj pesme; traka ispod pokazuje vreme |
+| Pusti | Gore i dole biraju pesmu, Enter je pušta. Disk se vrti i pokazuje broj pesme; traka ispod pokazuje vreme, preklopne kartice minute i sekunde, igla VU metra koliko je glasno |
 | Pauza i dalje | Razmak; opet Razmak nastavlja od iste sekunde |
 | Sledeća i prethodna | N i P; posle poslednje pesme disk staje |
 | Kretanje kroz pesmu | Levo i desno: 5 sekundi nazad i napred |

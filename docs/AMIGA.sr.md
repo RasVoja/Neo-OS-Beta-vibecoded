@@ -43,6 +43,8 @@ Ne treba svakoj Amiga ideji AROS. Neke idu pravo u NBPOS-ov sopstveni sto.
 
 Sloj API-ja čeka da Neo pređe na Genode i seL4 (odluka 0001), da bi se pisao jednom, za konačno jezgro.
 
+**Red od 25. decembra 2026** (vlasnik: *„Samo ScalOS i AROS API ubaci, Zune, Wanderer, Dopus možeš da ostaviš za kasnije”*): A1 (1003) i A7 Scalos (1009) su u redu za kodiranje posle runde 44 i provere System 7 (1014); A1 se pravi posle Genode-a, Scalos na njemu. A2 do A6, A8 i A9 ostaju u planu za kasnije. Vidi ROADMAP-1.0, *red posle Sobe 2.5D*.
+
 ## Izvori
 
 - Directory Opus 5, APL 1.1: [THIRD_PARTY_NOTICES](https://raw.githubusercontent.com/BlitterStudio/dopus5/master/THIRD_PARTY_NOTICES.md), [Generation Amiga, april 2026.](https://www.generationamiga.com/2026/04/22/the-return-of-directory-opus-amigas-legendary-file-manager-gets-new-life/)
