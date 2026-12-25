@@ -3521,6 +3521,7 @@ expect "^Lesson: Quill in five minutes"
 expect "^Not yet; here it is again:"
 expect "^Well done, that's it."
 expect "^Quill · manual"
+expect "Ctrl+U, Ctrl+R, Ctrl+F, Ctrl+G  undo, redo, find, next"
 expect "^Quill · short help (F1)"
 # Round 31 (the Room 798, BENCH 25D 1394 stage 1): the Room's window is
 # checked on screenshots; BENCH 25D, its saved result and the Room's pages.

@@ -4416,6 +4416,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 32 of 25 December 2026: Quill selects, copies, undoes and finds (194, window part)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Select | Shift+arrows, Ctrl+A; typing replaces what is marked | an anchor and the cursor; with a selection the lines are shown as typed, so the marks keep their place |
+| Clipboard | Ctrl+C, Ctrl+X, Ctrl+V; with nothing marked Ctrl+C copies the line | the kernel's clipboard (HW_CLIP), the same one Neo DOS and the terminal use |
+| Undo and redo | Ctrl+U, Ctrl+R, six steps | whole copies in a ring of six; a run of typing or deleting is one step. Not Ctrl+Z or Ctrl+Y (the owner's rule: Z and Y change place between keyboards) |
+| Find | Ctrl+F, type, Enter for the next, Esc ends; Ctrl+G again | case-insensitive for Latin letters, from the cursor, then from the top |
+
+- Where: `user/neodos/src/quillwin.rs`, `clip.rs` (get and set for Quill), `quillhelp.rs` (reference); docs manual/QUILL, ROADMAP 194 to 197, REAL-PC-TEST 4dd.
+- Not done: replace, find in Cyrillic without case, word jumps (Ctrl+arrows), the mouse to place the cursor and select.
+- Tested in QEMU on the desk: Shift+Left three times marking *tri*, Ctrl+C, Home, Ctrl+V, *Copied.*, Ctrl+U *Undone.*, Ctrl+F *dv* Enter marking it, Esc ending the find line, Esc saving.
+- About 150 h (selection and drawing 40, clipboard 20, undo ring 40, find 30, docs and tests 20; 0.9 person-months). Running total about 243.4 person-months, 4.55 % of 5 350.
+
 ## Round 31 of 25 December 2026: the Room (2.5D), first part (798), and BENCH 25D, stage 1 (1394)
 
 The 2.5D library (796) came from the Arena 22 work the same night; this round builds the owner's Room on it and measures the software renderer first, as he asked.
