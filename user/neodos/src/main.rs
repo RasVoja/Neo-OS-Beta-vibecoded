@@ -108,6 +108,7 @@ mod everyday;
 mod fonts;
 mod gamesound;
 mod gramwin;
+mod eyefx;
 mod groups;
 mod guide;
 mod health;
@@ -2293,6 +2294,11 @@ const COMMANDS: &[&str] = &[
     "arena22",
     "gamesound",
     "zvukigre",
+    "night",
+    "nocno",
+    "zoom",
+    "lupa",
+    "crt",
     "tester",
     "reboot",
     "alias",
@@ -4751,6 +4757,8 @@ fn set_var(arg: &str) {
     // Step 1389: the sound output switch stays where it was left.
     soundcards::apply_env(name, text);
     gamesound::apply_env(name, text);
+    // Round 44: the night light, the zoom lens and the CRT come back.
+    eyefx::apply_env(name, text);
     // The ICE stipple on the desk (step 267): ICE STIPPLE ON or OFF.
     if name.eq_ignore_ascii_case("icestipple") {
         neo_rt::tell_desk(neo_rt::LOOK_FX, 2, text.trim().eq_ignore_ascii_case("on") as u64);
@@ -7081,6 +7089,15 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("arena22") {
         // Step 1378: Arena 22: Day One.
         arena22::command(shell, arg);
+    } else if is("night") || is("nocno") {
+        // Round 44 (E30): the night light.
+        eyefx::night(arg);
+    } else if is("zoom") || is("lupa") {
+        // Round 44 (E29): the zoom lens beside the pointer.
+        eyefx::zoom(arg);
+    } else if is("crt") {
+        // Round 44 (E33): Neo DOS as a Galaksija screen.
+        eyefx::crt(arg);
     } else if is("gamesound") || is("zvukigre") {
         // Step 797: the sound of Neo games, placed where it happens.
         gamesound::command(arg);
@@ -7183,8 +7200,8 @@ fn effects_line(profile: u64, extras: u64) {
         print!(
             " {}",
             tr(
-                "(klasa 0 crta Mirno dok ne stigne drajver kartice)",
-                "(class 0 draws Calm until a graphics driver comes)"
+                "(procesor crta dublje senke i zatamnjuje prozore iza; ostalo čeka 3D na kartici)",
+                "(the processor draws deeper shadows and dims the windows behind; the rest waits for 3D on the card)"
             )
         );
     }

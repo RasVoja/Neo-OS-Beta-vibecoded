@@ -34,6 +34,18 @@ Arcade picks the way to run a program, and the user picks the program. Classic M
 
 **Not shipped:** Apple ROM images and Apple system software. Most of these emulators need both. Arcade asks the user for their own copies and shows a plain explanation, and then runs the program as with any other system. Emulators ship as separate programs, per the licence rule in [AMIGA.md](AMIGA.md).
 
+## Licence check (25 December 2026, step 1014)
+
+The owner asked (25 December 2026): *"Check the licence and put it in the next coding step."*
+
+| Question | Answer |
+| --- | --- |
+| Licence | **MIT**, from the repository's LICENSE file: *Copyright (c) 2025 Kelsi Rae Davis* (read 25 December 2026) |
+| May Neo use it? | Yes, MIT code may go into GPLv3 code if the copyright line and the MIT text are kept (in THIRD_PARTY_NOTICES) |
+| What holds us back | The README calls it an AI-assisted reverse-engineering project of Apple's System 7, and its screenshots show Apple's Chicago font and logo. The licence covers the author's own work, not anything taken from Apple |
+| So | Step 1014 checks each file we would want, one by one: no Apple ROM or system code, no Apple fonts, icons, sounds or resources. Only files that pass are used, with the MIT notice. Until then nothing is copied; the behaviour is studied, as before |
+| What could be useful | its 68K interpreter for Arcade, the Toolbox call list as a reference for behaviour, the boot fixes it documents (GDT, PIC cascade, UEFI ISO) as a check list for our own loader |
+
 ## Order
 
 The CSS and the demo are ready now. The emulators come with Arcade, after the Linux box; Advanced Mac Substitute is worth testing first because it needs no Apple files.

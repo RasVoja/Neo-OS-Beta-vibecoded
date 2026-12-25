@@ -99,6 +99,16 @@ Then:
 
 The totals do not change: 429 to 434 stay 4.6 pm (2.9 now, 1.7 later), and the Puma steps keep their 6.5 pm in 1.0. Step 612 (animated backdrops) stays last.
 
+**After round 44: System 7 licence check, then the AROS API and Scalos** (owner, 25 December 2026, 13:01 Belgrade: *"Check the licence and put it in the next coding step"*; 13:03: *"Put in only Scalos and the AROS API; Zune, Wanderer and DOpus can wait"*). No new step numbers: the System 7 evaluation is step 1014 (C3), the AROS API layer is A1 (1003) and Scalos is A7 (1009) in docs/AMIGA. The other Amiga items (A2 Shell, A3 Zune, A4 Wanderer, A5 Directory Opus, A6 Galileo, A8 FS-UAE, A9 Janus-UAE) stay in the plan for later. The licences stay apart: APL 1.1 and GPL-2.0-only projects ship as separate programs, never merged into Neo's GPLv3 code.
+
+| Order | What | Step | Licence | Waits for | About |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Kelsidavis/System7: licence and origin check** (C3). The LICENSE file says **MIT** (Copyright 2025 Kelsi Rae Davis), checked 25 December 2026; MIT may be used in GPLv3 code with its notice kept. The project calls itself AI-assisted reverse engineering of Apple's system and shows Apple's Chicago font and logo, so each file we would take is checked for Apple-derived code, fonts, icons and resources first; until then nothing is copied, only behaviour is studied (docs/SYSTEM7-REFERENCE) | 1014 | MIT | nothing | 1 pm |
+| 2 | A1 **AmigaOS API layer** from AROS (exec, dos, intuition, graphics, icon, workbench), hosted on Neo: Amiga programs rebuilt from source run natively | 1003 | APL 1.1, separate program | the move to Genode (decision 0001); the hosted part can be studied and prototyped before | 60 pm |
+| 3 | A7 **Scalos**: a classic Amiga desk with its icon handling and plugins, as an option beside the Neo desk | 1009 | BSD, GPL-2.0, LGPL-2.0 (settled file by file) | A1 | 8 pm |
+
+What can be coded right after round 44: 1014. A1 is planned and prototyped next, and built for real after Genode; Scalos comes on top of it. These steps were already in 1.0, so the total does not change; only the order does. Gramophone's Production follows 1014.
+
 What moves: the 1.1 parts of Quill and NeoFilm (about 11 pm) and the part of 735 and 736 for those two programs (about 2 pm) move into 1.0, so 1.0 grows by about 13 pm (plus 2 pm for the new step 1390) and 1.1 shrinks by the same. NeoFilm Pro (1099 to 1101, Kdenlive) stays in 1.3. The other rounds wait until rows 1 to 9 are done. After the next change (00:32) Gramophone with Production also moves from 1.1 into 1.0 (about 12 pm), as do NeoFilm's part of 728 and the parts of 658, 659, 661. NeoFilm on the owner's WRX80 depends on the Linux box with Wayland working on the Intel Arc B580, so the first ISO with it is a test above all.
 
 | Step | What | Where and how | Inspired by | About | Version |

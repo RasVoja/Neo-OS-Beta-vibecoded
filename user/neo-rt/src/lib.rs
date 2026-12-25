@@ -1066,6 +1066,10 @@ pub const TROPHY: u64 = 51;
 /// The desk is told the game sound (step 797, `GAMESOUND`): a0 0 off, 1
 /// speakers, 2 headphones; a1 the volume, 0 to 100. Prefs shows them.
 pub const GAMESOUND: u64 = 52;
+/// Eye effects the processor draws (round 44, EYE-CANDY 9b): a0 1 the
+/// night light (a1 0 off, 1 to 3 warmer), 2 the zoom lens (a1 0 off, 2 or
+/// 3 times), 3 the Neo DOS window as a Galaksija CRT (a1 1 on, 0 off).
+pub const EYE_FX: u64 = 53;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.

@@ -99,6 +99,16 @@ Pa onda:
 
 Zbirovi se ne menjaju: 429 do 434 ostaju 4,6 č-m (2,9 sada, 1,7 kasnije), a Puma koraci zadržavaju svojih 6,5 č-m u 1.0. Korak 612 (animirane pozadine) ostaje poslednji.
 
+**Posle runde 44: provera licence System 7, pa AROS API i Scalos** (vlasnik, 25. decembar 2026, 13:01 po beogradskom vremenu: *„Proveri licencu i stavi u naredni korak za kodiranje”*; 13:03: *„Samo ScalOS i AROS API ubaci, Zune, Wanderer, Dopus možeš da ostaviš za kasnije”*). Novih brojeva koraka nema: procena System 7 je korak 1014 (C3), sloj AROS API-ja je A1 (1003), a Scalos je A7 (1009) u docs/AMIGA. Ostale Amiga stavke (A2 Shell, A3 Zune, A4 Wanderer, A5 Directory Opus, A6 Galileo, A8 FS-UAE, A9 Janus-UAE) ostaju u planu za kasnije. Licence ostaju odvojene: projekti pod APL 1.1 i GPL-2.0-only idu kao zasebni programi, nikad spojeni sa Neo GPLv3 kodom.
+
+| Red | Šta | Korak | Licenca | Čeka | Oko |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Kelsidavis/System7: provera licence i porekla** (C3). Fajl LICENSE kaže **MIT** (Copyright 2025 Kelsi Rae Davis), provereno 25. decembra 2026; MIT sme u GPLv3 kod uz sačuvanu napomenu. Projekat sebe opisuje kao reverzni inženjering Apple sistema uz pomoć veštačke inteligencije i prikazuje Apple font Chicago i logo, pa se svaki fajl koji bismo uzeli prvo proverava da nema koda, fontova, ikona i resursa izvedenih iz Apple-a; do tada se ništa ne kopira, samo se proučava ponašanje (docs/SYSTEM7-REFERENCE) | 1014 | MIT | ništa | 1 č-m |
+| 2 | A1 **sloj AmigaOS API-ja** iz AROS-a (exec, dos, intuition, graphics, icon, workbench) na Neo-u: Amiga programi prevedeni iz izvornog koda rade direktno | 1003 | APL 1.1, zaseban program | prelazak na Genode (odluka 0001); deo koji radi na Neo-u može da se prouči i proba ranije | 60 č-m |
+| 3 | A7 **Scalos**: klasičan Amiga sto sa svojim ikonama i dodacima, kao izbor pored Neo stola | 1009 | BSD, GPL-2.0, LGPL-2.0 (po fajlu) | A1 | 8 č-m |
+
+Šta može da se kodira odmah posle runde 44: 1014. A1 se planira i proba sledeći, a pravi posle Genode-a; Scalos dolazi na njega. Ovi koraci su već bili u 1.0, pa se zbir ne menja, samo red. Produkcija u Gramofonu ide posle 1014.
+
 Šta se pomera: delovi Pera i NeoFilm-a iz 1.1 (oko 11 č-m) i deo 735 i 736 za ta dva programa (oko 2 č-m) prelaze u 1.0, pa je 1.0 veći za oko 13 č-m (plus 2 č-m za novi korak 1390), a 1.1 manji za isto toliko. NeoFilm Pro (1099 do 1101, Kdenlive) ostaje u 1.3. Ostale runde čekaju dok se redovi 1 do 9 ne završe. Posle sledeće izmene (00:32) i Gramofon sa Produkcijom prelazi iz 1.1 u 1.0 (oko 12 č-m), kao i NeoFilm deo 728 i delovi 658, 659, 661. NeoFilm na vlasnikovom WRX80 zavisi od toga da Linux kutija sa Waylandom radi na Intel Arc B580, pa je prvi ISO sa njim pre svega test.
 
 | Korak | Šta | Gde i kako | Inspirisano | Oko | Verzija |
