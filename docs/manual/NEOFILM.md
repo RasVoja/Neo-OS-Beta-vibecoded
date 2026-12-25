@@ -17,6 +17,8 @@ In Neo DOS the same chapter is `MANUAL FILM`. The lesson is `LEARN FILM`, and th
 | Cut | S cuts the clip under the playhead in two; Del takes the piece out and the gap closes |
 | Undo | Ctrl+U undoes, Ctrl+R redoes (no keys on Z or Y) |
 | Play | Space moves the playhead in real time; the viewer shows the clip and the title |
+| Make a title | T, then 1 to 6 (Slava, Wedding, Graduation, School show, 1980s news, Yugo VHS), type the text, Tab for Cyrillic, Enter: the title is written to `DH0:Videos/titles/` and goes on T where the playhead is. In Neo DOS: `VIDEO TITLE <kind> [CIR] <text>` |
+| Use the mouse | A click on a clip chooses it; a click on a track chooses the track and puts the playhead there |
 | Follow a guide | Press G (or `FILM LEVEL GUIDED`, then the picker opens by itself) and choose 1 *Cut the boring part*, 2 *Add a title* or 3 *Music under speech*. The strip under the viewer says the next step and moves on by itself when the timeline shows it done |
 | Music under speech | M lowers the music by 12 dB while the video talks; track A then reads A-. M again brings it back |
 | Keep and export | Ctrl+S keeps the project. Ctrl+E also writes `<name>.mlt` for Shotcut and `melt`, with the titles joined in `<name>.ass`, and `<name>.render.sh`, the `melt` line that makes the MP4 on this PC's engine. Esc keeps and closes |
@@ -33,6 +35,7 @@ In Neo DOS the same chapter is `MANUAL FILM`. The lesson is `LEARN FILM`, and th
 | Tab, arrows, Home, End | the bin or the timeline; choosing; the playhead |
 | Enter, S, Del, Space | put on the track, cut, take out, play |
 | G, M | the guide picker, music under speech |
+| T, the mouse | a new title on T; a clip or a place on the timeline |
 | Ctrl+U, Ctrl+R, Ctrl+S, Ctrl+E, F1, Esc | undo, redo, keep, export, help, keep and close |
 
 ## Under the hood
@@ -43,6 +46,7 @@ In Neo DOS the same chapter is `MANUAL FILM`. The lesson is `LEARN FILM`, and th
 | The export | MLT XML 7: a producer a piece, the playlists *video* and *music*, a mix of the two, and the titles through the `avfilter.subtitles` filter |
 | Lengths | From the file: MP4 and MOV boxes, MKV and WebM elements, the AVI header, the WAV `fmt ` and `data` parts |
 | The picture | The Linux box makes it (Shotcut, `melt`); the viewer shows the clip's card, its time and the title |
+| Titles | ASS files (1920x1080) with the kind's font, colour and place; Yugo VHS adds *PLAY ▶* in the top left corner; Cyrillic goes through the same Latin to Cyrillic rule as CLIPS (lj, nj, dž one letter), the file name gets `cir-` |
 | The guide | Each step is a check on the timeline: more V pieces after S, fewer after Del, a T piece, an A piece, the music lowered, Space pressed |
 | Music under speech | The line `duck on` in the project; in the export a `volume` filter with `gain` 0.25 on the *music* playlist |
 | The engine | Chosen from the graphics card on the PCI bus; `<name>.render.sh` runs `melt <name>.mlt -consumer avformat:<name>.mp4 vcodec=<av1_qsv\|av1_vaapi\|av1_nvenc\|libsvtav1> acodec=libopus` |

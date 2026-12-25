@@ -288,9 +288,24 @@ fn fill_bin(shell: &Shell, bin: &mut [Clip; BIN]) -> usize {
                 Track::Title => ends_ci(rest, ".ass"),
                 Track::Music => ends_ci(rest, ".wav"),
             };
-            if !fits || place.len() + rest.len() > NAME {
+            if !fits {
                 continue;
             }
+            let Some(c) = clip_at(shell, place, rest, track) else { continue };
+            bin[n] = c;
+            n += 1;
+        }
+    }
+    n
+}
+
+/// One clip of the bin from its place and name.
+fn clip_at(shell: &Shell, place: &str, rest: &str, track: Track) -> Option<Clip> {
+    if place.len() + rest.len() > NAME {
+        return None;
+    }
+    {
+        {
             let mut c = Clip { track, ..Clip::NONE };
             c.path[..place.len()].copy_from_slice(place.as_bytes());
             c.path[place.len()..place.len() + rest.len()].copy_from_slice(rest.as_bytes());
@@ -309,11 +324,9 @@ fn fill_bin(shell: &Shell, bin: &mut [Clip; BIN]) -> usize {
                 // A length we cannot read: ten seconds, cut it to fit.
                 c.ms = 10_000;
             }
-            bin[n] = c;
-            n += 1;
+            Some(c)
         }
     }
-    n
 }
 
 /// The video engine for this PC (step 1097): (where, decoding,
@@ -449,6 +462,8 @@ struct View<'a> {
     duck: bool,
     /// The engine's place for the title strip (step 1097).
     engine: &'a str,
+    /// The title maker (step 1096): the kind, the text, Cyrillic.
+    maker: Option<(Option<usize>, &'a str, bool)>,
 }
 
 const BIN_W: i32 = 196;
@@ -623,6 +638,44 @@ fn draw(c: &Canvas, v: &View, look: &Look) {
     if v.picking {
         draw_guides(c, look);
     }
+    if let Some(m) = v.maker {
+        draw_maker(c, look, m);
+    }
+}
+
+/// The title maker (T, step 1096): six kinds, then the text.
+fn draw_maker(c: &Canvas, look: &Look, m: (Option<usize>, &str, bool)) {
+    let titles = &crate::simpler::TITLES;
+    let (x, y, w, h) = (100, 50, W - 200, 32 + (titles.len() as i32 + 4) * LH);
+    c.rect(x + 4, y + 4, w, h, 0x000000);
+    c.rect(x, y, w, h, look.panel);
+    c.frame(x, y, w, h, look.accent);
+    c.text(x + 12, y + 10, tr("Novi naslov: izaberi 1 do 6", "A new title: choose 1 to 6").as_str(), 1, look.accent);
+    for (k, t) in titles.iter().enumerate() {
+        let mut line = Txt::new();
+        let _ = core::fmt::Write::write_fmt(&mut line, format_args!("{}  {}", k + 1, tr(t.1, t.2).as_str()));
+        let ink = if m.0 == Some(k) { look.accent } else { look.ink };
+        c.text(x + 20, y + 14 + (k as i32 + 1) * LH, line.as_str(), 1, ink);
+    }
+    let yy = y + 18 + (titles.len() as i32 + 1) * LH;
+    if let Some(k) = m.0 {
+        c.rect(x + 12, yy - 2, w - 24, LH + 2, look.back);
+        let mut line = Txt::new();
+        line.push(if m.1.is_empty() { tr(titles[k].3, titles[k].4) } else { tr(m.1, m.1) }.as_str());
+        line.push("_");
+        c.text(x + 16, yy, line.as_str(), 1, if m.1.is_empty() { look.muted } else { look.ink });
+        let hint = if m.2 {
+            tr(
+                "Ćirilica. Tab: latinica. Enter: na traku. Esc: ne.",
+                "Cyrillic. Tab: Latin. Enter: on the track. Esc: no.",
+            )
+        } else {
+            tr("Tab: ćirilica. Enter: na traku. Esc: ne.", "Tab: Cyrillic. Enter: on the track. Esc: no.")
+        };
+        c.text(x + 12, yy + LH + 4, hint.as_str(), 1, look.muted);
+    } else {
+        c.text(x + 12, yy, tr("Esc: ne.", "Esc: no.").as_str(), 1, look.muted);
+    }
 }
 
 // ------------------------------------------------------------ guides (1094)
@@ -762,7 +815,7 @@ fn title_text(shell: &Shell, file: &str, out: &mut [u8; 48]) -> usize {
 static mut TEXT: [u8; 4096] = [0; 4096];
 
 fn draw_help(c: &Canvas, look: &Look) {
-    let lines: [(&str, &str); 16] = [
+    let lines: [(&str, &str); 17] = [
         ("NeoFilm: pomoć (F1)", "NeoFilm: help (F1)"),
         (
             "Levo klipovi, u sredini prikaz, dole vremenska traka.",
@@ -785,6 +838,10 @@ fn draw_help(c: &Canvas, look: &Look) {
         (
             "G vodič korak po korak; M stišava muziku ispod govora.",
             "G a guide step by step; M lowers the music under speech.",
+        ),
+        (
+            "T novi naslov (6 vrsta, Tab ćirilica); miš bira klip i mesto.",
+            "T a new title (6 kinds, Tab Cyrillic); the mouse picks clip and place.",
         ),
         (
             "Ctrl+S čuva; Ctrl+E izvoz za Shotcut (.mlt); Esc čuva i zatvara.",
@@ -1130,9 +1187,9 @@ pub fn film(shell: &mut Shell, arg: &str) {
         return;
     }
     // Safe: one command at a time; only NeoFilm's window uses the bin.
-    let bin = unsafe { &mut *core::ptr::addr_of_mut!(BIN_CLIPS) };
-    let n_bin = fill_bin(shell, bin);
-    let bin = &bin[..n_bin];
+    let bin_all = unsafe { &mut *core::ptr::addr_of_mut!(BIN_CLIPS) };
+    let mut n_bin = fill_bin(shell, bin_all);
+    let bin = &bin_all[..n_bin];
     let mut cut = Cut::new();
     let (missing, mut duck) = load(shell, name, bin, &mut cut);
     crate::drawer::close_window();
@@ -1183,7 +1240,18 @@ pub fn film(shell: &mut Shell, arg: &str) {
     let mut changed = false;
     let mut esc = 0u8;
     let mut swallow = false;
-    let show = |cut: &Cut, chosen, in_bin, head, track, note: &str, help, g: Option<(usize, usize)>, picking, duck| {
+    let show = |bin: &[Clip],
+                cut: &Cut,
+                chosen,
+                in_bin,
+                head,
+                track,
+                note: &str,
+                help,
+                g: Option<(usize, usize)>,
+                picking,
+                duck,
+                maker: Option<(Option<usize>, &str, bool)>| {
         let line = g.and_then(|(k, st)| GUIDES[k].1.get(st)).map(|p| tr(p.0, p.1));
         let line_s = line.as_ref().map_or("", |t| t.as_str());
         let v = View {
@@ -1201,21 +1269,117 @@ pub fn film(shell: &mut Shell, arg: &str) {
             picking,
             duck,
             engine: place_line.as_str(),
+            maker,
         };
         draw(&win.canvas, &v, look);
         let _ = win.drawn();
     };
-    show(&cut, chosen, in_bin, head, track, note.as_str(), help, guide, picking, duck);
+    // Step 1096: the title maker (T): the kind, the text, Cyrillic or not.
+    let mut maker: Option<(Option<usize>, [u8; 60], usize, bool)> = None;
+    let mut new_clip: Option<Clip> = None;
+    show(bin, &cut, chosen, in_bin, head, track, note.as_str(), help, guide, picking, duck, None);
     'run: loop {
         let mut redraw = false;
+        let bin = &bin_all[..n_bin];
         while let Ok(Some(e)) = win.poll() {
-            let Event::Key(b) = e else {
-                if matches!(e, Event::Quit) {
-                    break 'run;
+            let b = match e {
+                Event::Key(b) => b,
+                Event::Quit => break 'run,
+                Event::Click { x, y, .. } if maker.is_none() && !help && !picking => {
+                    // The mouse (round 40): a clip in the bin, or a place on a track.
+                    redraw = true;
+                    let rows = ((VIEW_H - 26) / LH) as usize;
+                    let first = chosen.saturating_sub(rows - 1);
+                    if x < BIN_W + 4 && y >= VIEW_Y + 23 && y < VIEW_Y + VIEW_H {
+                        let k = first + ((y - VIEW_Y - 23) / LH) as usize;
+                        in_bin = true;
+                        if k < bin.len() {
+                            chosen = k;
+                        }
+                    } else if y >= TL_Y + 8 && x >= 36 {
+                        // The ruler's lower half counts as the first track.
+                        let ts = tracks(quick);
+                        let row = ((y - TL_Y - 16).max(0) / 30) as usize;
+                        if let Some(t) = ts.get(row) {
+                            track = *t;
+                            in_bin = false;
+                            let length = cut.length().max(20_000) + 2000;
+                            let ms = ((x - 40).max(0) as u64 * length as u64 / (W as u64 - 48)) as u32;
+                            head = ms.min(cut.length().max(20_000));
+                        }
+                    }
+                    continue;
                 }
-                continue;
+                _ => continue,
             };
             redraw = true;
+            if let Some((kind, mut text, mut n, mut cyr)) = maker {
+                match (kind, b) {
+                    (_, 0x1B) => {
+                        maker = None;
+                        continue;
+                    }
+                    (None, b'1'..=b'6') => maker = Some((Some((b - b'1') as usize), text, n, cyr)),
+                    (None, _) => {}
+                    (Some(_), b'\t') => {
+                        cyr = !cyr;
+                        maker = Some((kind, text, n, cyr));
+                    }
+                    (Some(_), 0x7F | 0x08) => {
+                        // Back over one letter, whole (UTF-8).
+                        while n > 0 {
+                            n -= 1;
+                            if text[n] & 0xC0 != 0x80 {
+                                break;
+                            }
+                        }
+                        maker = Some((kind, text, n, cyr));
+                    }
+                    (Some(k), b'\r' | b'\n') => {
+                        let typed = core::str::from_utf8(&text[..n]).unwrap_or("");
+                        maker = None;
+                        note = Txt::new();
+                        let made = crate::simpler::make_title(shell, k, typed, cyr);
+                        let clip = made.as_ref().and_then(|p| {
+                            let rest = p.as_str().strip_prefix("DH0:Videos/titles/")?;
+                            clip_at(shell, "DH0:Videos/titles/", rest, Track::Title)
+                        });
+                        match clip {
+                            Some(c) => {
+                                // The same title again keeps its place in the bin.
+                                let at = bin.iter().position(|o| o.path() == c.path());
+                                let index = at.unwrap_or(n_bin);
+                                if at.is_none() && n_bin == BIN {
+                                    note.push(tr("Klipova je previše (40).", "Too many clips (40).").as_str());
+                                    continue;
+                                }
+                                undo.keep(&cut);
+                                let piece =
+                                    Piece { track: Track::Title, clip: index as u8, inn: 0, out: c.ms, at: head };
+                                if cut.push(piece) {
+                                    changed = true;
+                                    note.push(tr("Naslov na traci:", "A title on the track:").as_str());
+                                    note.push(" ");
+                                    note.push(c.name());
+                                }
+                                if at.is_none() {
+                                    new_clip = Some(c);
+                                    // The bin grows after this round of keys.
+                                    break;
+                                }
+                            }
+                            None => note.push(tr("Naslov nije zapisan.", "The title was not written.").as_str()),
+                        }
+                    }
+                    (Some(_), 0x20..=0x7E | 0x80..=0xFF) if n < text.len() => {
+                        text[n] = b;
+                        n += 1;
+                        maker = Some((kind, text, n, cyr));
+                    }
+                    _ => {}
+                }
+                continue;
+            }
             if help {
                 help = false;
                 if b != 0x1B {
@@ -1320,6 +1484,7 @@ pub fn film(shell: &mut Shell, arg: &str) {
                     head = head.min(cut.length());
                 }
                 (_, b'g' | b'G') => picking = true,
+                (_, b't' | b'T') if !quick => maker = Some((None, [0; 60], 0, false)),
                 (_, b'm' | b'M') => {
                     duck = !duck;
                     changed = true;
@@ -1414,12 +1579,20 @@ pub fn film(shell: &mut Shell, arg: &str) {
             }
             redraw = true;
         }
+        if let Some(c) = new_clip.take() {
+            bin_all[n_bin] = c;
+            n_bin += 1;
+            chosen = n_bin - 1;
+        }
+        let bin = &bin_all[..n_bin];
         if redraw {
-            show(&cut, chosen, in_bin, head, track, note.as_str(), help, guide, picking, duck);
+            let shown = maker.as_ref().map(|(k, t, n, c)| (*k, core::str::from_utf8(&t[..*n]).unwrap_or(""), *c));
+            show(bin, &cut, chosen, in_bin, head, track, note.as_str(), help, guide, picking, duck, shown);
         }
         neo_rt::sleep(if playing { 10 } else { 1 });
     }
     let _ = win.close();
+    let bin = &bin_all[..n_bin];
     if changed && save(shell, name, bin, &cut, duck) {
         println!("{} DH0:Videos/{}.neofilm", tr("Sačuvano:", "Kept:"), name);
     }
@@ -1430,7 +1603,7 @@ pub fn film(shell: &mut Shell, arg: &str) {
 
 type Pair = (&'static str, &'static str);
 
-const MANUAL: [Pair; 13] = [
+const MANUAL: [Pair; 15] = [
     ("NeoFilm je mala montažna soba: klipovi u nizu, rez, naslov, muzika, izvoz.", "NeoFilm is a small cutting room: clips in a row, a cut, a title, music, an export."),
     ("Otvaranje: Neo meni › Programi › NeoFilm, ili FILM [<ime>].", "Opening: Neo menu › Programs › NeoFilm, or FILM [<name>]."),
     ("Klipovi dolaze iz DH0:Videos/ (video), DH0:Music/ (WAV) i DH0:Videos/titles/ (naslovi iz VIDEO TITLE).", "Clips come from DH0:Videos/ (video), DH0:Music/ (WAV) and DH0:Videos/titles/ (titles from VIDEO TITLE)."),
@@ -1441,6 +1614,8 @@ const MANUAL: [Pair; 13] = [
     ("Ctrl+E piše <ime>.mlt za Shotcut i melt, a naslove spaja u <ime>.ass.", "Ctrl+E writes <name>.mlt for Shotcut and melt, and joins the titles in <name>.ass."),
     ("Prikaz pokazuje karticu klipa i naslov; sliku pravi Linux kutija (Shotcut, melt).", "The viewer shows the clip's card and the title; the Linux box makes the picture (Shotcut, melt)."),
     ("Vodič (G, ili FILM LEVEL GUIDED): Iseci dosadni deo, Dodaj naslov, Muzika ispod govora; traka gore kaže sledeći korak i sama proverava.", "The guide (G, or FILM LEVEL GUIDED): Cut the boring part, Add a title, Music under speech; the strip on top says the next step and checks it by itself."),
+    ("T pravi novi naslov: izaberi vrstu 1 do 6 (Slava, Venčanje, Matura, Priredba, Dnevnik 80-ih, Yugo VHS), otkucaj tekst, Tab za ćirilicu, Enter ga stavlja na traku T tamo gde je glava.", "T makes a new title: choose the kind 1 to 6 (Slava, Wedding, Graduation, School show, 1980s news, Yugo VHS), type the text, Tab for Cyrillic, Enter puts it on track T where the playhead is."),
+    ("Miš: klik na klip ga bira; klik na traku bira traku i stavlja glavu na to mesto.", "The mouse: a click on a clip chooses it; a click on a track chooses the track and puts the playhead there."),
     ("M stišava muziku ispod govora (-12 dB); traka A tada piše A-, a izvoz dobija filter jačine.", "M lowers the music under the speech (-12 dB); track A then reads A-, and the export gets a volume filter."),
     ("FILM ENGINE pokazuje ko dekodira, obrađuje i kodira: Intel (oneVPL), AMD (VA-API), NVIDIA (NVENC) ili CPU; Ctrl+E piše i <ime>.render.sh za melt.", "FILM ENGINE shows who decodes, processes and encodes: Intel (oneVPL), AMD (VA-API), NVIDIA (NVENC) or the CPU; Ctrl+E also writes <name>.render.sh for melt."),
     ("Ispod: FILM LOOK SIMPLE ON|OFF (taman ili boje stola), FILM LEVEL QUICK|FULL|GUIDED (bez trake naslova, sa njom, sa vodičem), FILM ENGINE CPU|AUTO.", "Underneath: FILM LOOK SIMPLE ON|OFF (dark or the desk's colours), FILM LEVEL QUICK|FULL|GUIDED (without the title track, with it, with a guide), FILM ENGINE CPU|AUTO."),
