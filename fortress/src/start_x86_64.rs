@@ -376,6 +376,7 @@ fn self_test() {
     let pp = arch::paging::protection_test();
     kprintln!("Self-test: page protection {}", if pp { "ok" } else { "FAILED" });
     kprintln!("{}", arch::paging::protection_line());
+    kprintln!("{}", arch::xsave_line());
 
     // A second run when the first one fails: the USB boot's keyboard job
     // can take a small block during the test and leave the free space in

@@ -100,11 +100,17 @@ fn protect_finish() {
         // thread's registers): CR4.OSFXSR and OSXMMEXCPT; CR0.MP on, EM
         // and TS off.
         cr4 |= 0x600;
+        // Step 502: XSAVE for AVX (and AVX-512) in programs; XCR0 is set
+        // right after CR4 (xsave_setup).
+        if core::arch::x86_64::__cpuid(1).ecx & (1 << 26) != 0 {
+            cr4 |= 1 << 18;
+        }
         let cr0: u64;
         asm!("mov {}, cr0", out(reg) cr0, options(nomem, nostack, preserves_flags));
         asm!("mov cr0, {}", in(reg) (cr0 | 0x2) & !0xC, options(nostack, preserves_flags));
         asm!("mov cr4, {}", in(reg) cr4, options(nostack, preserves_flags));
     }
+    super::xsave_setup();
 }
 
 /// One line for BOOTLOG and PROFILE: which page protections are on.

@@ -410,6 +410,8 @@ pub fn listing(f: &Features) -> String {
     ));
     s.push_str(&crate::arch::paging::protection_line());
     s.push('\n');
+    s.push_str(&crate::arch::xsave_line());
+    s.push('\n');
     if BOOT_MINIMUM.load(core::sync::atomic::Ordering::Relaxed) {
         s.push_str("Boot menu: the Minimum profile for this start (neo.level=min).\n");
     }
