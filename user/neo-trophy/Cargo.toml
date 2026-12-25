@@ -1,0 +1,9 @@
+[package]
+name = "neo-trophy"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-trophy.library (alias trophy.library): Neo awards (Odličja), each an icon, a name and one short line Dijana says, kept on the disk and moved with the user (step 1379)"
+
+[lib]
+bench = false

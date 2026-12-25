@@ -4,7 +4,7 @@
 
 The owner asked (24 December 2026): *"After the 2.5 desk put one example of game (inspired by 22nd century gladiator) for coding. It will be nice system test. Also for this game, and overall for our games and even productivity app usage, we could create some achievement system. Should not be distracting, too often and too easy to get, but visible at one place (as Steam trophies and achievements at profile page). Should be funny and motivational. Our first game should also test it."* And a minute later: *"Also savable, transferable and shown in user's profile. Kind of personalization of OS by user and OS awards to the user."* Then: *"Usage of various icons and symbols and linked short messages (as in achievements in games on Steam) should be a baseline idea."* And: *"Also mascot could just say the text part (or repeat it), when clicked or mouse hovered over. Can we use mouse hovering as usable action in some apps and games?"*
 
-The owner adopted the whole plan the same evening; the open questions of section 10 are answered as proposed. **Documentation only, nothing is coded.** Coding starts only after the current coding round ends and the owner confirms. Every number of work is an **estimate** (1 pm = 160 hours).
+The owner adopted the whole plan the same evening; the open questions of section 10 are answered as proposed. **Steps 1378 and 1379 are coded** (24 December 2026, first slice, section 11); the other steps are documentation only. Every number of work is an **estimate** (1 pm = 160 hours).
 
 ## 1. In short
 
@@ -188,6 +188,29 @@ Every step has a GUI entry with graphical output, a Neo DOS command and a Neo BA
 | Q2 | Is the award library and cabinet in 1.0, or only with the games in 1.3? | 1.0 for 1379 to 1382, so Day One can test it; programs in 1.1 |
 | Q3 | RetroAchievements (an outside server, optional) or not? | Yes, in 1.2, off by default, with the user's own account |
 | Q4 | The Serbian name: *Odličja*, *Trofeji* or *Priznanja*? | *Odličja* in Serbian, *Awards* in English |
+
+## 11. What is coded (24 December 2026, steps 1378 and 1379)
+
+The owner agreed to code steps 1378 and 1379 on 24 December 2026 (*"Slažem se"*). This is the first slice: the game is playable from start to end, and every award is its icon, its name and its short line, kept on the disk and moved to another PC.
+
+| Part | Where | What works |
+| --- | --- | --- |
+| `neo-trophy.library` (alias `trophy.library`) | `user/neo-trophy` | The ten Day One awards with their own icons drawn from lines and discs (bronze, silver, gold, platinum frames; grey when not yet earned; a question mark for the secret one), names and short lines in SR and EN; the switch *Off / Quiet / Full*; the card rule (at most one an hour in Quiet, none in Focus or *Do not disturb*, the award then waits marked new); the ledger as a plain text file (`NEO-TROPHIES 1`, one line per award: id, time, *here* or *brought*); export and import that keep what is already there; your own awards as one line each (`award <id> <tier> [icon] \| name sr \| name en \| line sr \| line en [\| hint sr \| hint en]`); Champion of Day One given by itself when every gold and silver that can be earned is in. 7 tests |
+| The game's rules and drawing | `user/neo-arena22` | Belgrade Waterfront in 2126: the Sava, the pier with boats, the promenade glass, lamps, kiosks, containers and barriers (24 objects, each with three looks and debris, whole again each day); three robots (Vrabac fast, Lala medium, Puž slow and tough), normal and hard level, three rounds of drones (orange ones shoot), an upgrade between rounds with Dijana's tip for the choice in front (link L7), hints (H), pause, the story card, the awards of the day with their icons; the demo plays itself after 6 seconds on the title; isometric drawing with depth sorting of up to 117 objects. 7 tests |
+| The program | `C:arena22` | A 640 x 400 window; arrows or W A S D, Space, Ctrl+Space or X, H, Esc or P, J for the language, L for the level, 1 to 3; **nothing on Z or Y**; a click picks on the title and the upgrades; 50 game ticks a second; ends by itself after two minutes untouched on the title or the awards |
+| Neo DOS | `TROPHY`, SR `ODLICJA`; `ARENA22` | `TROPHY [LIST]`, `TROPHY SAY <id>`, `TROPHY MODE OFF\|QUIET\|FULL` (SR `ISKLJUCENO\|TIHO\|PUNO`), `TROPHY UNLOCK <id>` (own awards only; a built-in one is earned in its game), `TROPHY EXPORT [TO] <file>`, `TROPHY IMPORT <file>`, `TROPHY CHECK <file>`, `TROPHY OPTIONS`; `ARENA22` (the game, game mode with GAMEMODE AUTO, the day's awards given at the end), `ARENA22 BENCH` (300 frames of the demo in its window: frames a second, first frame, most objects), `ARENA22 SIM [s]` (the demo without a screen), `ARENA22 AWARDS`; PREFS lists *Awards* under User profile |
+| Neo BASIC | `TROPHY`, `ODLICJA`, `ARENA22` | `TROPHY UNLOCK "moja.prva"`, `TROPHY LIST`, `ARENA22 BENCH`: the words go to Neo DOS as typed |
+| The desk | the card, Prefs, the menu | The award's card under the notification (icon in its frame, tier, name, line, 4 seconds); a click on it and Dijana says the line, again with each click (link L1); Prefs › User and profiles: *Awards Off / Quiet / Full* and *My awards*; Programs › **Games and awards**: Arena 22: Day One, My awards (TROPHY), and the speed test as an expert item; More options… reaches the Prefs window as for every menu (General GUI principle) |
+| Tests | CI | 14 library tests and one Neo BASIC test; four boots in QEMU: the list, the switch, SIM, BENCH in a window (about 300 frames a second in QEMU), a built-in award that cannot be typed, an own award written by Neo BASIC, earned once and not twice, kept on the disk and exported, Serbian, Dijana and the menu; and the game opened, started, paused and left with the keyboard |
+
+**Not yet, said plainly:**
+
+- The 2.5D library (796) and the Room (798) are not coded yet, so Day One carries its own small isometric drawing, written to move into `neo-25dgui.library` when 796 comes. It draws the whole frame every tick through the CPU; dirty rectangles, and the OpenGL and Vulkan paths (1255 to 1257), come later.
+- No game sound yet (Sonic Weapon is not wired to programs), and no game pad driver, so *Remote Control* cannot be earned yet; Champion of Day One does not wait for it.
+- A program's window gets clicks and keys but not pointer movement, so Dijana's tip between rounds follows the choice picked with the keys or a click; real hover is step 1388.
+- Your own awards show as a plain notification for now; their icon on a card, the Trophy cabinet (1380), the rewards (1381) and the backup check (1382) come with their steps. Export and import, and the *here / brought* mark, are already in.
+- `TROPHIES:` is not an assign yet; the files are in `DH0:trophies/`.
+- A day left with Esc is not kept for the next start.
 
 ## Inspired by
 

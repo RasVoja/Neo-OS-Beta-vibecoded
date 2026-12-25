@@ -91,6 +91,11 @@ fn focus_now() -> Option<usize> {
     FOCUS.iter().position(|f| v.eq_ignore_ascii_case(f.0))
 }
 
+/// Whether a Focus mode is on (an award's card waits then, step 1379).
+pub fn focus_on() -> bool {
+    focus_now().is_some()
+}
+
 static mut HELD: [[u8; 80]; 8] = [[0; 80]; 8];
 static mut HELD_LEN: [usize; 8] = [0; 8];
 static mut HELD_N: usize = 0;
@@ -197,7 +202,7 @@ pub fn focus(arg: &str) {
 // ----------------------------------------------------------- GAMEMODE
 
 /// The programs that are games (the Games shelf, Arkada, Steam).
-const GAMES: [&str; 8] = ["arkada", "arcade", "igre", "games", "steam", "boing", "zmija", "tetris"];
+const GAMES: [&str; 9] = ["arkada", "arcade", "igre", "games", "steam", "boing", "zmija", "tetris", "arena22"];
 
 fn game_on(quiet: bool) {
     if now_text(b"gm_before").is_empty() || now_text(b"gm_before") == "none" {

@@ -50,6 +50,7 @@ use neo_gfx::kit;
 use neo_rt::{Error, Handle};
 
 mod anim;
+mod awards;
 mod caretaker;
 mod effects;
 mod lang;
@@ -2090,6 +2091,7 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     thumb::capture(s, desk_w(), desk_h());
     if !LOCK_ON.load(Ordering::Relaxed) {
         note_toast(s);
+        award_card(s);
         thumb::draw(s, desk_w(), desk_h());
     }
     reset_ask(s);
@@ -3666,7 +3668,7 @@ enum MAct {
 // the rest in groups that open to the side; rare items are expert items.
 // Inspired by: Workbench submenus (Amiga, 1985), MagicMenu (Amiga, 1993),
 // the Macintosh hierarchical menus (System 7, 1991).
-const MGROUPS: [((&str, &str), &[MAct]); 21] = [
+const MGROUPS: [((&str, &str), &[MAct]); 22] = [
     // 0-6: Neo.
     (
         ("Računar", "Computer"),
@@ -3922,6 +3924,15 @@ const MGROUPS: [((&str, &str), &[MAct]); 21] = [
     ),
     // Step 876: About Voyager, the homage.
     (("O…", "About…"), &[MAct::Dos("voyager", ("O Putniku (Voyager)", "About Voyager (Putnik)"))]),
+    // 21: Programs (steps 1378 and 1379): the first Neo game and the awards.
+    (
+        ("Igre i odličja", "Games and awards"),
+        &[
+            MAct::Dos("arena22", ("Arena 22: Prvi dan", "Arena 22: Day One")),
+            MAct::Dos("trophy list", ("Moja odličja (TROPHY)", "My awards (TROPHY)")),
+            MAct::X(&MAct::Dos("arena22 bench", ("Arena 22: proba brzine (BENCH)", "Arena 22: speed test (BENCH)"))),
+        ],
+    ),
 ];
 
 /// The menus on the bar: the title, the items on top (groups as
@@ -3973,6 +3984,7 @@ const MBAR: [((&str, &str), &[MAct], bool); 5] = [
             MAct::Sub(14),
             MAct::Sub(15),
             MAct::Sub(16),
+            MAct::Sub(21),
             // Step 992: the settings of the program in front, in place.
             MAct::Dos("prefs here", ("Podešavanja ovog programa (Win+,)", "Settings of this program (Win+,)")),
             MAct::More,
@@ -4649,6 +4661,14 @@ const HUB_CTLS: [&[Ctl]; 9] = [
         Ctl::Open(("Obaveštenja", "Notifications"), "notify"),
         Ctl::Choice(("Ne uznemiravaj", "Do not disturb"), ON_OFF, 0, &["quick dnd on", "quick dnd off"]),
         Ctl::Open(("Rezervna kopija", "Backup"), "backup status"),
+        // Step 1379: the awards' one switch, and the list (TROPHY).
+        Ctl::Choice(
+            ("Odličja", "Awards"),
+            &[("Isključeno", "Off"), ("Tiho", "Quiet"), ("Puno", "Full")],
+            17,
+            &["trophy mode off", "trophy mode quiet", "trophy mode full"],
+        ),
+        Ctl::Open(("Moja odličja", "My awards"), "trophy list"),
     ],
     &[
         Ctl::Choice(
@@ -4711,6 +4731,7 @@ fn prefs_now(id: u8) -> Option<u64> {
         14 => b(&MENU_HOVER),
         15 => Some(MENU_FAVS.load(Ordering::Relaxed)),
         16 => Some(PREFS_MENU.load(Ordering::Relaxed)),
+        17 => Some(awards::MODE.load(Ordering::Relaxed)),
         _ => None,
     }
 }
@@ -5226,6 +5247,7 @@ fn prefs_local(id: u8, v: u64) {
         10 => menu_setting(1, v),
         14 => menu_setting(5, v),
         15 => menu_setting(6, v),
+        17 => awards::MODE.store(v.min(2), Ordering::Relaxed),
         _ => {}
     }
 }
@@ -7009,6 +7031,28 @@ fn note_toast(s: &Screen) {
     let text = notes::text(&n);
     let cut = text.char_indices().nth(40).map_or(text.len(), |(i, _)| i);
     s.text(x + 12, y + 24, &text[..cut], 1, pal().ink);
+}
+
+/// A new award's card (step 1379), under the notification: the award's
+/// icon in its tier's frame, its name and its short line.
+fn award_at() -> Rect {
+    (desk_w() - 352, desk_top() + 60, 344, 60)
+}
+fn award_card(s: &Screen) {
+    let Some(a) = awards::card() else { return };
+    let (x, y, w, h) = award_at();
+    s.rect(x + 3, y + 3, w, h, mix(pal().wall_bottom, 0, 1, 2));
+    s.rect(x, y, w, h, pal().page);
+    s.frame(x, y, w, h, pal().line);
+    s.rect(x, y, 4, h, a.tier.colour());
+    neo_trophy::draw_icon(&mut awards::ScreenPen(s), a.icon, a.tier, (x + 10, y + 8), 44, true);
+    let mut head = lang::Txt::new();
+    head.push(lang::pick_one("Odličje", "Award").as_str());
+    head.push(" · ");
+    head.push(lang::pick_one(a.tier.name().0, a.tier.name().1).as_str());
+    s.text(x + 62, y + 4, head.as_str(), 1, pal().muted);
+    s.text(x + 62, y + 22, cut(lang::pick_one(a.name.0, a.name.1).as_str(), 34), 1, pal().ink);
+    s.text(x + 62, y + 40, cut(lang::pick_one(a.line.0, a.line.1).as_str(), 34), 1, pal().ink);
 }
 
 /// Help for the whole system (step 366): every topic with its four ways
@@ -10363,6 +10407,17 @@ fn neo_main() -> i64 {
                             continue;
                         }
                     }
+                    // A click on an award's card: Dijana says its line
+                    // (step 1379, link L1; each click again).
+                    let (ax, ay, aw, ah) = award_at();
+                    if clicked && (ax..ax + aw).contains(&p.0) && (ay..ay + ah).contains(&p.1) {
+                        if let Some(a) = awards::card() {
+                            dog.say(a.line.0, a.line.1);
+                            add(union(dog_at(), bubble_at()));
+                            desk.buttons = buttons;
+                            continue;
+                        }
+                    }
                     // A click on the notification puts it away (step 227).
                     let (nx, ny, nw, nh) = note_at();
                     if clicked
@@ -10869,6 +10924,29 @@ fn neo_main() -> i64 {
                         }
                     }
                 }
+                neo_rt::TROPHY => {
+                    // Neo awards (step 1379): the switch, a card, Dijana
+                    // saying an award's line.
+                    match m.a0 {
+                        0 => {
+                            awards::MODE.store(m.a1.min(2), Ordering::Relaxed);
+                            if PREFS_OPEN.load(Ordering::Relaxed) != 0 {
+                                add(prefs_at());
+                            }
+                        }
+                        1 => {
+                            if awards::show(m.a1) {
+                                add(award_at());
+                            }
+                        }
+                        _ => {
+                            if let Some((sr, en)) = awards::line(m.a1) {
+                                dog.say(sr, en);
+                                add(union(dog_at(), bubble_at()));
+                            }
+                        }
+                    }
+                }
                 neo_rt::QUICK_PANEL => {
                     // QUICK in Neo DOS (step 991): the panel on the desk.
                     let open = match m.a0 {
@@ -11220,6 +11298,9 @@ fn neo_main() -> i64 {
         }
         if notes::tick(20) {
             add(full_at());
+        }
+        if awards::tick(20) {
+            add(award_at());
         }
         if thumb::tick(20) {
             add(thumb::at(desk_w(), desk_h()));

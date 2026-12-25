@@ -73,7 +73,16 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 52] = [
+const PREFS: [Pref; 53] = [
+    // Step 1379: the awards' one switch (Prefs › User and profiles › Awards).
+    p(
+        PROFILE,
+        ("Odličja", "Awards"),
+        "trophymode",
+        "TROPHY MODE OFF|QUIET|FULL",
+        "odlicja awards trophy trofeji dostignuca achievements vitrina cabinet",
+        false,
+    ),
     p(
         LOOK,
         ("Izgled radnog stola", "Desk look"),

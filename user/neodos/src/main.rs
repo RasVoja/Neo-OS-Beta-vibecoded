@@ -89,6 +89,7 @@
 
 mod access;
 mod appspeed;
+mod arena22;
 mod basic;
 mod bridges;
 mod bugreport;
@@ -151,6 +152,7 @@ mod talas;
 mod tester;
 mod timetrip;
 mod treasury;
+mod trophy;
 mod ui;
 mod usable;
 mod voyager;
@@ -2272,6 +2274,9 @@ const COMMANDS: &[&str] = &[
     "state",
     "prefs",
     "menu",
+    "trophy",
+    "odlicja",
+    "arena22",
     "tester",
     "reboot",
     "alias",
@@ -4720,6 +4725,8 @@ fn set_var(arg: &str) {
     looks::apply_env(name, text);
     // Steps 1375 to 1377: the menus' settings, for the desk.
     menus::apply_env(name, text);
+    // Step 1379: the awards' switch, for the desk's Prefs.
+    trophy::apply_env(name, text);
     // Step 1389: the sound output switch stays where it was left.
     soundcards::apply_env(name, text);
     // The ICE stipple on the desk (step 267): ICE STIPPLE ON or OFF.
@@ -7020,6 +7027,12 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("menu") || is("meni") {
         // Steps 1375 to 1377: the menus' groups and settings.
         menus::command(arg);
+    } else if is("trophy") || is("odlicja") || is("odličja") {
+        // Step 1379: Neo awards.
+        trophy::command(shell, arg);
+    } else if is("arena22") {
+        // Step 1378: Arena 22: Day One.
+        arena22::command(shell, arg);
     } else if is("prefs") || is("podesavanja") || is("podešavanja") {
         // Step 1217: with EXPERT ON, PREFS shows the advanced rows too.
         if arg.trim().is_empty() && steady::expert_on() {
