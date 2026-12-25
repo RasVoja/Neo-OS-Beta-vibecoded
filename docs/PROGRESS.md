@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 54 of 25 December 2026: menus that learn, without hiding (1414, first part)
+
+Block 2 of the plan; the GUI rule: adapt the order and the size, never what is there.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The mark | the items you use most sit on top under *Favourites · sorted for you*, and the whole menu stays below under *Everything, in the usual order* | builds on step 1377's favourites (the group items chosen most since the start) |
+| *Usual order* | one click and the menus are as they always were | `MAct::Usual`: favourites to 0 at once, saved through Neo DOS as `menus learn off` (ENVARC:menufavs) |
+| `MENUS` / `MENIJI` | `MENUS LEARN ON|OFF`, `MENUS RESET` | RESET is desk key 8 of MENU_PREFS: the counts go to 0 |
+
+- Where: `user/display/src/main.rs`, `user/neodos/src/menus.rs`, `main.rs`; the boot test; REAL-PC-TEST 4eb.
+- Tested in QEMU: picked *This computer* with the mouse, the menu showed the mark, the favourite and the usual order below (screenshot); *Usual order* turned the learning off.
+- Still to do: the counts kept across restarts (DH0:system/menus.list), a greyed item's reason on hover, the same in the right-click menu (1412).
+- About 80 h (0.5 person-months), counted toward 1.0. Running total about 262.6 person-months, 4.91 % of 5 350.
+
 ## Round 53 of 25 December 2026: back where you were (1418, first part)
 
 Block 2 of the plan; Neo Zen 8: your work, your time and your focus.

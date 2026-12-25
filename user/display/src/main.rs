@@ -3795,6 +3795,9 @@ enum MAct {
     Prefs,
     /// More options… (step 1376): the Prefs window on its Menus icon.
     More,
+    /// Usual order (step 1414): below the favourites, one click back to
+    /// the menus as they were, the learning off.
+    Usual,
 }
 
 // The menus in groups (step 1375, the owner, 24 December 2026: "Opcije su
@@ -4243,10 +4246,14 @@ fn mbar_rows(t: usize) -> ([MRow; MROWS], usize) {
     }
     favs[..want].sort_unstable_by(|a, b| b.0.cmp(&a.0));
     if favs[..want].iter().any(|f| f.0 > 0) {
-        push(MRow::Head(("Omiljeno", "Favourites")), &mut n);
+        // Step 1414: the mark says the order is learned, and one click
+        // gives the usual order back; every item also stays in its place.
+        push(MRow::Head(("Omiljeno · složeno za tebe", "Favourites · sorted for you")), &mut n);
         for f in favs[..want].iter().filter(|f| f.0 > 0) {
             push(MRow::Act(f.2, f.1), &mut n);
         }
+        push(MRow::Act(MAct::Usual, NO_FAV), &mut n);
+        push(MRow::Head(("Sve, uobičajenim redom", "Everything, in the usual order")), &mut n);
     }
     for a in items.iter().filter_map(|a| unwrap_x(*a)) {
         match a {
@@ -4580,6 +4587,11 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
             let mut t = lang::Txt::new();
             t.push("Više opcija…");
             (t, "More options…")
+        }
+        MAct::Usual => {
+            let mut t = lang::Txt::new();
+            t.push("Uobičajen red (meniji ne uče)");
+            (t, "Usual order (menus stop learning)")
         }
         MAct::Grab(video) => {
             let mut t = lang::Txt::new();
@@ -4947,6 +4959,8 @@ fn menu_setting(key: u64, v: u64) {
         5 => MENU_HOVER.store(v != 0, Ordering::Relaxed),
         6 => MENU_FAVS.store(v.min(5), Ordering::Relaxed),
         7 => MENU_HIDE.store(v, Ordering::Relaxed),
+        // MENUS RESET (step 1414): what was counted is forgotten.
+        8 => FAV_USE.iter().for_each(|u| u.store(0, Ordering::Relaxed)),
         _ => {}
     }
     MBAR_SUB.store(0, Ordering::Relaxed);
@@ -10361,6 +10375,11 @@ fn neo_main() -> i64 {
                                     }
                                 }
                                 Some(MAct::Sub(_) | MAct::X(_)) => {}
+                                Some(MAct::Usual) => {
+                                    // Saved through Neo DOS, as MENU SET FAVS 0.
+                                    MENU_FAVS.store(0, Ordering::Relaxed);
+                                    type_line(b"menus learn off\r");
+                                }
                                 Some(MAct::Neo(i)) => chosen = Some(i),
                                 Some(MAct::Win(k)) => {
                                     let seq = crate::front(&desk.windows).and_then(|i| desk.windows[i]).map(|w| w.seq);
