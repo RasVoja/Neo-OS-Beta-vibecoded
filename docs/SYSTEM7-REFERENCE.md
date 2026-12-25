@@ -18,7 +18,24 @@ The CSS libraries for this look are separate projects (for example system7.css).
 
 ## 2. Font and icon style for documentation and demos
 
-Neo has its own bitmap font, "Neo System", planned in Latin and Cyrillic, plus its own pixel icons. Chicago and Geneva are Apple's; Neo does not use them or copies of them. Until Neo System exists, documents and demos use a monospace system font. The feel (heavy one-pixel strokes, tight spacing) is the guide for the new font, not the glyph shapes.
+Neo has its own bitmap font, **"Neo System"**, in Serbian Latin, Cyrillic and English, plus its own pixel icons. **Version 0.1 is coded (25 December 2026, step 1395):** an 8x16 font made from DejaVu Sans Bold by `scripts/make-neo-system-font.py` (heavy strokes, tight spacing), drawn by the desk in the First Desk look. DejaVu is under the Bitstream Vera licence, which allows changed versions if they do not use the names Bitstream, Vera or DejaVu, so this one is called Neo System and ships with the OS. Chicago and Geneva are Apple's; Neo does not use them.
+
+### Font licences checked (25 December 2026)
+
+The owner asked: *"Check the licence of every font, whether we can also ship them with the OS."* These are the free recreations of the classic Mac fonts that projects like system.css use, and the fonts Neo already has.
+
+| Font | What it recreates | Author | Licence | Ship with Neo? |
+| --- | --- | --- | --- | --- |
+| **DejaVu Sans, Sans Mono** (base of Neo System and the everyday desk font) | none, Neo's own base | Bitstream, DejaVu team | Bitstream Vera licence, DejaVu changes public domain | **Yes**, already in the OS; changed versions under another name |
+| **Sysfont** | Chicago (scalable revival) | Arne Ekberg | SIL OFL 1.1 ([README](https://raw.githubusercontent.com/arnesava/sysfont/main/README.md)) | **Yes, legally**: OFL allows shipping and changes; the OFL text goes along, a changed version needs another name. Serbian letters not confirmed (the author says accents were guesswork); a Chicago look-alike, so only as an optional font in `FONTS:`, not as the system font |
+| **ChiKareGo2** | Chicago 12 | Giles Booth | Creative Commons Attribution ([BitFontMaker2](https://www.pentacom.jp/pentacom/bitfontmaker2/gallery/?id=3780)) | **Yes, with credit** (name and licence in the About box and `FONTS:` notes); Latin only |
+| **FindersKeepers** | Geneva 9 | Giles Booth | not confirmed (no licence found) | **No**, until the author confirms a licence |
+| **ChicagoFLF** | Chicago | Casady & Greene (Robin Casady) | conflicting: often called public domain, but FontSpace lists it as freeware, non-commercial | **No**, unclear |
+| **Monaco** (as shipped in system.css) | Monaco | Apple | Apple's font, no licence to ship | **No** |
+| **Urban Renewal** (Athene, Liverpool, Los Altos, Sanfrisco, Valencia, Torrance, Parc Place) | Athens, London, Los Angeles, San Francisco, Venice, Toronto | Kreative Software | not stated on its page | **No**, until a licence is confirmed |
+| **system.css** itself (the CSS, not its fonts) | System 6 controls | sakofchit | MIT | **Yes** for ideas and code with the MIT notice; its fonts each follow their own row above |
+
+**Decision for 1.0:** the system font of First Desk is our own Neo System (1395). Sysfont (OFL) and ChiKareGo2 (CC BY) can go into `FONTS:` as optional extras with their licence files and credits, once the owner says so; nothing marked *No* ships. No font is called Chicago, Geneva or Monaco in Neo.
 
 ## 3. A Classic Mac emulator in Arcade
 
