@@ -33,3 +33,5 @@ Iz toga slede dva pravila. **Ideje i ponašanje** iz njega uzimamo slobodno. **K
 - [OSS Insight: Kelsidavis/System7](https://ossinsight.io/analyze/Kelsidavis/System7)
 
 Koraci (23. decembar 2026): C1 **1012**, C2 **1013**, C3 **1014**, sve u 1.0, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).
+
+**Stanje (25. decembar 2026):** C1 ima **prioritet** (vlasnik). Prvi deo je kodiran: izgled *Prvi sto* (broj 29; `SETENV look prvisto`, Prikaz › Izgled › Prvi sto, `ERA 1984`) sa sivom tačkastom pozadinom, sedam pruga u naslovu sa imenom u sredini, kutijom za zatvaranje levo, oštrim uglovima i debelim fontom **Neo System** (korak 1397, verzija 0.1). Ostaje u C1: jednobitni klizači, polja za izbor i dugmad u Neo Kitu, kutija za zum desno, meniji u klasičnom stilu i font u prozoru svakog programa. Provera licenci fontova je u [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md).

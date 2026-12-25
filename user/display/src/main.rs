@@ -1045,6 +1045,42 @@ const BRIGHT_DARK: Palette = Palette {
     rulers: false,
 };
 static BRIGHT_DARK_ON: AtomicBool = AtomicBool::new(false);
+/// First Desk (step 1012, C1 in docs/CLASSIC-MAC.md, first part): one bit,
+/// black on white, a grey stipple desk, striped title bars with the name on
+/// a white gap, the close box on the left, square corners, and the heavy
+/// "Neo System" font. Neo's own drawing; no Apple names, fonts or art.
+/// Inspired by: Lisa Office System (Apple, 1983), System 1 to 7 (Apple,
+/// 1984 to 1991).
+const FIRST_DESK: Palette = Palette {
+    wall_top: neo_look::LOOKS[29].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[29].colours.wall_bottom,
+    window: neo_look::LOOKS[29].colours.window,
+    page: neo_look::LOOKS[29].colours.page,
+    ink: neo_look::LOOKS[29].colours.ink,
+    muted: neo_look::LOOKS[29].colours.muted,
+    line: neo_look::LOOKS[29].colours.line,
+    accent: neo_look::LOOKS[29].colours.accent,
+    amber: 0x000000,
+    tile: 0xFFFFFF,
+    bar: 0xFFFFFF,
+    border: 1,
+    title: 0xFFFFFF,
+    title_ink: 0x000000,
+    bevel: false,
+    title2: None,
+    wall_pattern: 1,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+const FIRST_DESK_LOOK: u64 = 29;
+/// Whether First Desk is the look now (its title bar, its close box on the
+/// left, its font).
+fn first_desk() -> bool {
+    LOOK.load(Ordering::Relaxed) == FIRST_DESK_LOOK && !PAPER_ON.load(Ordering::Relaxed)
+}
 /// The Roots stripes, top to bottom.
 const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
 /// 0 Neo Silver, 1 ICE Look (ICE 4), 2 Roots, 3 ICE 8, 4 Grey Office,
@@ -1052,10 +1088,11 @@ const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
 /// 4, 10 Workbench, 11 AROS, 12 Gold Cabinet, 13 GEOS, 14 Spectrum, 15
 /// SymbOS, 16 Grey Office 2000 (23 December 2026); 17 Glass, 18 Retro
 /// Window, 19 Soft Dock, 20 Frost, 21 GEM, 22 MiNT, 23 Press Desk, 24 Lilac
-/// Pad, 25 Turbo Black, 26 Night Cat (round 9, 24 December 2026), 27 Starke (step 998).
+/// Pad, 25 Turbo Black, 26 Night Cat (round 9, 24 December 2026), 27 Starke (step 998),
+/// 28 Bright Pane (step 1358), 29 First Desk (step 1012).
 static LOOK: AtomicU64 = AtomicU64::new(0);
 /// How many looks Win+L goes through.
-const LOOKS: u64 = 29;
+const LOOKS: u64 = 30;
 /// Retro Window's variant (step 318): 0 Windows 3.1, 1 95, 2 ME.
 static RETRO_MODE: AtomicU64 = AtomicU64::new(1);
 /// Turbo Black's 16-bit mode (step 377); 8-bit when off.
@@ -1177,6 +1214,7 @@ fn palette_of(look: u64) -> &'static Palette {
         STARKE_LOOK => &STARKE,
         BRIGHT_LOOK if BRIGHT_DARK_ON.load(Ordering::Relaxed) => &BRIGHT_DARK,
         BRIGHT_LOOK => &BRIGHT,
+        FIRST_DESK_LOOK => &FIRST_DESK,
         _ => &SILVER,
     }
 }
@@ -2957,6 +2995,7 @@ const LOOK_NAMES: [(&str, &str); LOOKS as usize] = [
     ("Noćna mačka", "Night Cat"),
     ("Starke (jaka boja)", "Starke (one strong colour)"),
     ("Svetlo okno", "Bright Pane"),
+    ("Prvi sto", "First Desk"),
 ];
 /// Three colours that stand for a look, on the Bar's look button.
 fn look_swatch(look: u64) -> [u32; 3] {
@@ -2989,6 +3028,7 @@ fn look_swatch(look: u64) -> [u32; 3] {
         26 => [0x0A0A0A, 0xFF5A1E, 0xC8321E],
         STARKE_LOOK => [0xD0021B, 0xFFFFFF, 0x111111],
         BRIGHT_LOOK => [0x0067C0, 0xF3F3F3, 0x9EBEDF],
+        FIRST_DESK_LOOK => [0x000000, 0xFFFFFF, 0x808080],
         _ => [0x5A8086, 0x0D6F78, 0xE4E8E5],
     }
 }
@@ -3009,6 +3049,7 @@ fn next_look() -> u64 {
         n @ 8..=25 => n + 1,
         26 => STARKE_LOOK,
         STARKE_LOOK => BRIGHT_LOOK,
+        BRIGHT_LOOK => FIRST_DESK_LOOK,
         _ => 0,
     }
 }
@@ -3323,6 +3364,7 @@ fn say_look(dog: &mut Dijana) {
         BRIGHT_LOOK => {
             dog.say("Svetlo okno: mirno i pregledno, kao kod kuće.", "Bright Pane: light and calm, like home.")
         }
+        FIRST_DESK_LOOK => dog.say("Prvi sto: crno na belom, kao 1984.", "First Desk: black on white, as in 1984."),
         _ => dog.say("Opet Neo Srebro.", "Neo Silver again."),
     }
 }
@@ -3846,6 +3888,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 22] = [
             MAct::Dos("era", ("Vremeplov izgleda", "Time machine of looks")),
             MAct::Dos("setenv save look starke", ("Izgled › Starke", "Look › Starke")),
             MAct::Dos("setenv save look bright", ("Izgled › Svetlo okno", "Look › Bright Pane")),
+            MAct::Dos("setenv save look firstdesk", ("Izgled › Prvi sto", "Look › First Desk")),
             MAct::X(&MAct::Dos("look", ("Izgledi i njihove boje (LOOK)", "Looks and their colours (LOOK)"))),
             MAct::X(&MAct::Dos("theme show", ("Tema iz fajla", "Theme file"))),
             MAct::X(&MAct::Dos("pointer edit", ("Uređivač pokazivača", "Pointer editor"))),
@@ -5904,6 +5947,10 @@ fn draw_icons(s: &Screen, windows: &[Option<Window>], lit: Option<u32>) {
 /// The close box: a square with an X at the right end of a title bar, and
 /// the square around it that takes the click.
 fn close_dot(w: i32) -> (i32, i32) {
+    // First Desk: the close box at the left end, as on the classic desks.
+    if first_desk() {
+        return (16, 14);
+    }
     (w - 16, 14)
 }
 /// The minimize box: a square with a bar at its bottom, left of the close
@@ -6007,6 +6054,19 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
         let n = title.chars().count() as i32;
         s.rect(x + 6, y + 3, n * 8 + 8, TITLE_H - 6, pal().page);
     }
+    if first_desk() {
+        // First Desk (step 1012): seven thin black stripes across the title
+        // bar, the name on a white gap in the middle, a white gap round
+        // the close box on the left and round the boxes on the right.
+        for k in 0..7 {
+            s.rect(x + 3, y + 4 + 3 * k, w - 6, 1, pal().ink);
+        }
+        let n = title.chars().count() as i32;
+        let tx = x + (w - n * 8) / 2;
+        s.rect(tx - 6, y + 2, n * 8 + 12, TITLE_H - 4, pal().page);
+        s.rect(x + 6, y + 2, 20, TITLE_H - 4, pal().page);
+        s.rect(x + min_dot(w).0 - 10, y + 2, w - min_dot(w).0 + 4, TITLE_H - 4, pal().page);
+    }
     if LOOK.load(Ordering::Relaxed) == SPECTRUM_LOOK {
         // The ZX Spectrum 128's four stripes at the right of the title.
         for (k, c) in [0xD70000, 0xD7D700, 0x00D700, 0x00D7D7].iter().enumerate() {
@@ -6035,7 +6095,13 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
     s.frame(x + mx - 6, y + my - 6, 13, 13, pal().line);
     s.rect(x + mx - 4, y + my + 2, 9, 3, pal().line);
     max_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
-    s.text(x + 10, y + 6, title, 1, pal().title_ink);
+    if first_desk() {
+        // The name in the middle of the stripes.
+        let n = title.chars().count() as i32;
+        s.text(x + (w - n * 8) / 2, y + 6, title, 1, pal().title_ink);
+    } else {
+        s.text(x + 10, y + 6, title, 1, pal().title_ink);
+    }
     // Trust colours (step 359): whose window it is, as a stripe on the
     // left of the title bar.
     if savers::TRUST.load(Ordering::Relaxed) {
@@ -6407,6 +6473,7 @@ const LOOK_WORDS: [&str; LOOKS as usize] = [
     "nightcat",
     "starke",
     "bright",
+    "firstdesk",
 ];
 /// The order the chooser lists the looks in (as Win+L goes round).
 const LOOK_ORDER: [u64; LOOKS as usize] = [
@@ -6439,6 +6506,7 @@ const LOOK_ORDER: [u64; LOOKS as usize] = [
     26,
     STARKE_LOOK,
     BRIGHT_LOOK,
+    FIRST_DESK_LOOK,
 ];
 
 /// The Welcome window shows the Neo Kit (step 222): a list of 100 000
@@ -8583,6 +8651,8 @@ impl Desk {
         }
         // Ја волим Србију: everything in Cyrillic, and back when it goes.
         lang::force_cyrillic(look == SRBIJA_LOOK);
+        // First Desk writes in its heavy "Neo System" font (step 1012).
+        neo_gfx::set_system_font(look == FIRST_DESK_LOOK);
         if look == SRBIJA_LOOK {
             // Čika Bre raises his šajkača each time the look comes.
             srbija::greet();

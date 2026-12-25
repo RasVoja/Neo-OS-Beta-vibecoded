@@ -49,7 +49,7 @@ pub struct Look {
 }
 
 /// Every look, in the chooser's order.
-pub const LOOKS: [Look; 29] = [
+pub const LOOKS: [Look; 30] = [
     Look {
         number: 0,
         name: "Neo Silver",
@@ -609,6 +609,31 @@ pub const LOOKS: [Look; 29] = [
         progress: ("Tanka plava traka", "A thin blue bar"),
         sounds: "chip",
     },
+    // Step 1012 (C1, docs/CLASSIC-MAC.md), first part: First Desk, one bit
+    // black on white, a grey stipple desk, striped title bars with the name
+    // on a white gap, the close box on the left, square corners and the
+    // heavy "Neo System" font. Neo's own drawing and font; no Apple names,
+    // fonts, icons or artwork. Inspired by: Lisa Office System (Apple,
+    // 1983), System 1 to 7 (Apple, 1984 to 1991).
+    Look {
+        number: 29,
+        name: "First Desk",
+        word: "firstdesk",
+        aliases: "firstdesk,first,classic,desk1984,prvisto,klasik",
+        colours: Colours {
+            wall_top: 0xFFFFFF,
+            wall_bottom: 0x000000,
+            window: 0xFFFFFF,
+            page: 0xFFFFFF,
+            ink: 0x000000,
+            muted: 0x555555,
+            line: 0x000000,
+            accent: 0x000000,
+        },
+        resident: "Dijana",
+        progress: ("Crno-bela traka sa prugama", "A black and white striped bar"),
+        sounds: "chip",
+    },
 ];
 
 /// The look by number (Neo Silver when unknown).
@@ -657,10 +682,11 @@ pub fn hex(c: u32, out: &mut [u8; 7]) -> &str {
 /// machine* pick the look of that year; every function stays, only the
 /// look changes. Inspired by: Kaleidoscope schemes (Mac OS, 1990s) and
 /// the era picker of retro game collections.
-pub const ERAS: [(u16, u64); 24] = [
+pub const ERAS: [(u16, u64); 25] = [
     (1982, 14),
     (1984, 1),
     (1984, 3),
+    (1984, 29),
     (1985, 21),
     (1985, 25),
     (1986, 13),
@@ -707,6 +733,7 @@ mod tests {
     #[test]
     fn eras_pick_the_year() {
         assert_eq!(era(1970), 14);
+        assert_eq!(era(1984), 29);
         assert_eq!(era(1985), 25);
         assert_eq!(era(1991), 24);
         assert_eq!(era(2009), 9);
