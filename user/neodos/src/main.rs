@@ -126,6 +126,7 @@ mod menus;
 mod moderns;
 mod modes;
 mod morphos;
+mod neofilm;
 mod nettools;
 mod notes;
 mod offline;
@@ -6248,6 +6249,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("basic") {
         // Step 865: Neo BASIC from neo-basic.library.
         basic::basic(shell, hist, arg, depth);
+    } else if is("film") || is("neofilm") {
+        // FILM (steps 1092, 1093): NeoFilm's own window.
+        neofilm::film(shell, arg);
     } else if is("room") || is("soba") {
         // ROOM (SR SOBA, step 798): the folder as a 2.5D room.
         room::room(shell, arg);
@@ -9065,6 +9069,14 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
         }
         return;
     }
+    if prog.eq_ignore_ascii_case("film") || prog.eq_ignore_ascii_case("neofilm") {
+        if learn {
+            neofilm::learn();
+        } else {
+            neofilm::manual();
+        }
+        return;
+    }
     if prog.eq_ignore_ascii_case("room") || prog.eq_ignore_ascii_case("soba") {
         if learn {
             room::learn();
@@ -9077,11 +9089,14 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
         println!(
             "{}",
             if learn {
-                tr("UCI <program>: lekcija. Imaju je: PERO, SOBA.", "LEARN <program>: a lesson. Have one: QUILL, ROOM.")
+                tr(
+                    "UCI <program>: lekcija. Imaju je: PERO, SOBA, FILM.",
+                    "LEARN <program>: a lesson. Have one: QUILL, ROOM, FILM.",
+                )
             } else {
                 tr(
-                    "PRIRUCNIK <program>: poglavlje. Imaju ga: PERO, SOBA.",
-                    "MANUAL <program>: the chapter. Have one: QUILL, ROOM.",
+                    "PRIRUCNIK <program>: poglavlje. Imaju ga: PERO, SOBA, FILM.",
+                    "MANUAL <program>: the chapter. Have one: QUILL, ROOM, FILM.",
                 )
             }
         );

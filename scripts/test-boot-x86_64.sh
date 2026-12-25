@@ -3530,6 +3530,11 @@ bench 25d
 manual room
 help room
 room draw
+film level full
+film look simple off
+film look simple on
+manual film
+help film
 endcli
 '
 boot "neo.shell"
@@ -3540,6 +3545,11 @@ expect "^Before: stage1-soft-"
 expect "^SSE registers kept over a task switch: yes"
 expect "^Fast picture same as the full one: yes"
 expect "^The Room draws: "
+expect "^NeoFilm level: Full (video, titles, music)"
+expect "^NeoFilm look: plain, the desk's colours"
+expect "^NeoFilm look: simple, dark (the Editing Room)"
+expect "^NeoFilm · manual"
+expect "^NeoFilm · short help (F1)"
 expect "^The Room (2.5D) · manual"
 expect "^The Room (2.5D) · short help (F1)"
 

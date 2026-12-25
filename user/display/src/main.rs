@@ -3878,6 +3878,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 22] = [
         &[
             // Step 739: JPEG photos (neo-jpeg.library, jpeg.datatype).
             MAct::Dos("jpeg test", ("Fotografije › Proba JPEG-a", "Photos › JPEG test")),
+            // Steps 1092, 1093: NeoFilm's own window.
+            MAct::Dos("film", ("NeoFilm (montaža)", "NeoFilm (cutting)")),
             // Step 748: the Knowledge Library, Neo's own ZIM first.
             MAct::Dos("know boot:tools/neo-znanje.zim", ("Biblioteka znanja (KNOW)", "Knowledge Library (KNOW)")),
             MAct::Dos("treasury", ("Riznica › Polica", "Treasury › Shelf")),
@@ -4439,7 +4441,7 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 1] = ["Quill"];
+const SELF_HELP: [&str; 2] = ["Quill", "NeoFilm"];
 
 /// F1 and Help › This program (step 733): Neo DOS shows the short help of
 /// the window in front (`HELP PROGRAM <its title>`); Neo DOS comes to the

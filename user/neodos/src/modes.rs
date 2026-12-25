@@ -1200,11 +1200,15 @@ fn mkv_walk(b: &[u8], v: &mut Video, scale: &mut u64, dur: &mut f64, depth: u8) 
     }
 }
 
-fn video_info(shell: &Shell, file: &str) {
-    let Some(f) = shell.open(file) else {
-        crate::no_file(file);
-        return;
-    };
+/// A video file's container, length in ms, width and height (NeoFilm's
+/// bin, step 1092); None when it cannot be read or is not a video.
+pub fn video_length(shell: &Shell, file: &str) -> Option<(&'static str, u64, u32, u32)> {
+    let v = probe(shell, file)?;
+    (v.kind != "?").then_some((v.kind, v.ms, v.w, v.h))
+}
+
+fn probe(shell: &Shell, file: &str) -> Option<Video> {
+    let f = shell.open(file)?;
     let size = neo_rt::file_size(f).unwrap_or(0);
     let b = big();
     let mut got = neo_rt::read(f, b, 0).unwrap_or(0).min(b.len());
@@ -1251,6 +1255,19 @@ fn video_info(shell: &Shell, file: &str) {
         }
     }
     let _ = neo_rt::close(f);
+    Some(v)
+}
+
+fn video_info(shell: &Shell, file: &str) {
+    let Some(v) = probe(shell, file) else {
+        crate::no_file(file);
+        return;
+    };
+    let size = shell.open(file).map_or(0, |f| {
+        let s = neo_rt::file_size(f).unwrap_or(0);
+        let _ = neo_rt::close(f);
+        s
+    });
     if v.kind == "?" {
         println!("{}: {}", file, tr("nije MP4, MOV, MKV, WebM ni AVI.", "is not MP4, MOV, MKV, WebM or AVI."));
         return;
