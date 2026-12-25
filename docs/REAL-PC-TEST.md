@@ -605,6 +605,19 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4di. Arena 22's sound comes first (25 December 2026, round 37)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 4 minutes, with the USB sound of the WRX80 (speakers or headphones).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `GAMESOUND` | the setting and the line *The game comes first: …* |
+| 2 | `GAMESOUND TEST` | three zaps: left, in front, right, from the USB sound |
+| 3 | Play Arena 22 for a minute; meanwhile click menus and windows that make desk sounds | the game's sound never drops out or stutters because of a desk sound; desk sounds stay quiet while the game plays |
+| 4 | Close the game, wait 2 s, `SOUND CHIME` | the chime plays again |
+
+Same as a list: 1) GAMESOUND line; 2) test on USB; 3) game sound first; 4) desk sounds come back.
+
 ## 4dh. The Room draws the fast way, ROOM DRAW (25 December 2026, round 36)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 4 minutes, on the desk and in Neo DOS.

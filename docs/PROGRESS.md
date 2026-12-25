@@ -4416,6 +4416,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 37 of 25 December 2026: Arena 22's sound comes first (797)
+
+The owner: "Zvuk u Areni 22 neka dobije prioritet, ako nam je USB zvuk omogućen".
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The game first | the game's sound is never cut by a click of the desk | `hda::play_stereo` (kernel call 49) marks the sound as the game's for 1.5 s after each mix; `play` and `play_clip` (tunes, chimes, clips) then answer *a game has the sound now* |
+| USB sound | nothing to do | when a desk sound still plays, the game's mix goes to the USB card at once and replaces what waits in its queue (the queue has its own lock); before, the mix was refused as *busy* |
+| Where it shows | `GAMESOUND` says *The game comes first* | `GAMESOUND TEST` waits 1.6 s so Neo DOS's next sound is not held back |
+
+- Where: `fortress/src/hda.rs`, `user/neodos/src/gamesound.rs`; docs ROADMAP 797, REAL-PC-TEST 4di.
+- Tested: built for x86_64 and aarch64; local boot test with the new GAMESOUND line. The sound itself is not testable here (QEMU has no USB sound card like the WRX80's); 4di is for the owner's PC.
+- About 30 h (0.19 person-months). Running total about 246.6 person-months, 4.61 % of 5 350.
+
 ## Round 36 of 25 December 2026: the Room's window draws the fast way (1255, second part), ROOM DRAW (1256, first part)
 
 | Part | End user | Power user |

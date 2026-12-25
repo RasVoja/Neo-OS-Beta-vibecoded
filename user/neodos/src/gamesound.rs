@@ -66,6 +66,13 @@ fn show() {
             "Sound is where things happen: left, right, near, far (neo-3dsound)."
         )
     );
+    println!(
+        "{}",
+        tr(
+            "Igra ima prednost: dok svira (i 1,5 s posle), zvuci stola čekaju; na USB zvuku igra odmah smenjuje ono što čeka.",
+            "The game comes first: while it plays (and 1.5 s after), desk sounds wait; on USB sound the game at once replaces what waits."
+        )
+    );
 }
 
 /// Tells the desk (from SETENV, so at start too): Prefs shows it.
@@ -139,9 +146,9 @@ pub fn command(arg: &str) {
             ),
             said.as_str()
         );
-        // The call returns at once; wait for the test to end before the
-        // next sound of Neo DOS.
-        neo_rt::sleep(100);
+        // The call returns at once; wait for the test to end and for the
+        // game's hold on the sound (1.5 s) before the next sound of Neo DOS.
+        neo_rt::sleep(160);
         return;
     }
     if is("options", "opcije") {
