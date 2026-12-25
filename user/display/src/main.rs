@@ -3866,6 +3866,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 22] = [
     (
         ("Pisanje i brojevi", "Writing and numbers"),
         &[
+            MAct::Dos("quill open DH0:Documents/Beleska.md", ("Pero (piši)", "Quill (write)")),
             MAct::Dos("quill", ("Pero (tekst, Markdown, izvoz)", "Quill (text, Markdown, export)")),
             MAct::Dos("sheet", ("Tablica (CSV sa formulama)", "Sheet (CSV with formulas)")),
             MAct::Dos("calendar", ("Kalendar i praznici", "Calendar and holidays")),

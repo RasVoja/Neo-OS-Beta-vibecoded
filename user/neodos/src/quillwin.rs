@@ -105,6 +105,24 @@ impl Doc<'_> {
         self.at = p;
         self.changed = true;
     }
+    /// Ctrl+Left: to the start of this word or the one before.
+    pub fn word_left(&mut self) {
+        while self.at > 0 && self.b[self.at - 1] == b' ' {
+            self.at -= 1;
+        }
+        while self.at > 0 && !matches!(self.b[self.at - 1], b' ' | b'\n') {
+            self.at -= 1;
+        }
+    }
+    /// Ctrl+Right: past this word and the spaces after it.
+    pub fn word_right(&mut self) {
+        while self.at < self.n && !matches!(self.b[self.at], b' ' | b'\n') {
+            self.at += 1;
+        }
+        while self.at < self.n && self.b[self.at] == b' ' {
+            self.at += 1;
+        }
+    }
     pub fn left(&mut self) {
         self.at = self.prev();
     }
@@ -274,6 +292,8 @@ impl Undo {
 struct View<'a> {
     sel: Option<(usize, usize)>,
     find: Option<&'a str>,
+    /// The *Replace with* text and whether typing goes there.
+    repl: Option<(&'a str, bool)>,
     note: &'a str,
 }
 
@@ -435,10 +455,28 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, vie
         let mut t = neo_rt::lang::Txt::new();
         t.push(tr("Traži: ", "Find: ").as_str());
         t.push(f);
-        let x = c.text(8, y + 3, t.as_str(), 1, INK);
-        c.rect(x, y + 3, 2, LH, ACCENT);
-        c.text(W - 24 - 24 * CW, y + 3, tr("Enter sledeće · Esc kraj", "Enter next · Esc done").as_str(), 1, MUTED);
-    } else if !view.note.is_empty() {
+        let mut x = c.text(8, y + 3, t.as_str(), 1, INK);
+        let in_repl = view.repl.is_some_and(|r| r.1);
+        if !in_repl {
+            c.rect(x, y + 3, 2, LH, ACCENT);
+        }
+        if let Some((r, _)) = view.repl {
+            let mut t = neo_rt::lang::Txt::new();
+            t.push(tr("  Zameni sa: ", "  Replace with: ").as_str());
+            t.push(r);
+            x = c.text(x, y + 3, t.as_str(), 1, INK);
+            if in_repl {
+                c.rect(x, y + 3, 2, LH, ACCENT);
+            }
+        }
+        let hint = if in_repl {
+            tr("Enter zameni · Ctrl+A sve", "Enter replace · Ctrl+A all")
+        } else {
+            tr("Enter sledeće · Tab zameni", "Enter next · Tab replace")
+        };
+        c.text(W - 40 - hint.as_str().chars().count() as i32 * CW, y + 3, hint.as_str(), 1, MUTED);
+    }
+    if !view.note.is_empty() {
         let w = view.note.chars().count() as i32 * CW + 12;
         c.rect(W - w - 8, y - LH - 6, w, LH + 4, 0xFFF4C8);
         c.text(W - w - 2, y - LH - 4, view.note, 1, INK);
@@ -448,14 +486,15 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, vie
 /// F1 in Quill's window (step 733): the keys, in a box over the text; any
 /// key closes it. The whole chapter is in the manual (step 734).
 fn draw_help(c: &Canvas) {
-    let lines: [(&str, &str); 12] = [
+    let lines: [(&str, &str); 13] = [
         ("Pero: pomoć (F1)", "Quill: help (F1)"),
         ("Piši; Enter je nov red, Tab četiri razmaka.", "Type; Enter starts a line, Tab is four spaces."),
         ("Strelice, Home, End: kursor.", "Arrows, Home, End: the cursor."),
         ("Ctrl+S čuva; Esc čuva i zatvara.", "Ctrl+S saves; Esc saves and closes."),
         ("Shift+strelice označavaju; Ctrl+A sve; Ctrl+C, X, V.", "Shift+arrows select; Ctrl+A all; Ctrl+C, X, V."),
         ("Ctrl+U poništi, Ctrl+R vrati.", "Ctrl+U undoes, Ctrl+R redoes."),
-        ("Ctrl+F traži, Ctrl+G sledeće.", "Ctrl+F finds, Ctrl+G the next."),
+        ("Ctrl+F traži, Ctrl+G sledeće; Tab: zameni sa.", "Ctrl+F finds, Ctrl+G the next; Tab: replace with."),
+        ("Ctrl+strelice: po rečima; klik: kursor tamo.", "Ctrl+arrows: by words; a click: the cursor there."),
         (
             "Markdown: # naslov, - stavka, **jako**, [tekst](adresa).",
             "Markdown: # heading, - item, **bold**, [text](address).",
@@ -483,6 +522,46 @@ fn cursor_row(doc: &Doc) -> usize {
     rows + doc.column() / COLS
 }
 
+/// The byte under a click: `row` counts wrapped rows from the top of the
+/// document, `col` letters from the left.
+fn offset_at(doc: &Doc, row: usize, col: usize) -> usize {
+    let mut r = 0usize;
+    let mut off = 0usize;
+    for line in doc.text().split('\n') {
+        let letters = line.chars().count();
+        let rows = letters.div_ceil(COLS).max(1);
+        if row < r + rows {
+            let k = ((row - r) * COLS + col).min(letters);
+            return off + line.char_indices().nth(k).map_or(line.len(), |x| x.0);
+        }
+        r += rows;
+        off += line.len() + 1;
+    }
+    doc.n
+}
+
+/// Replaces every `what` (Latin letters in any case) with `with`; gives
+/// how many.
+fn replace_all(doc: &mut Doc, what: &[u8], with: &[u8]) -> usize {
+    if what.is_empty() {
+        return 0;
+    }
+    let mut count = 0;
+    let mut k = 0;
+    while k + what.len() <= doc.n {
+        if doc.b[k..k + what.len()].eq_ignore_ascii_case(what) {
+            doc.delete(k, k + what.len());
+            doc.at = k;
+            doc.insert(with);
+            k += with.len();
+            count += 1;
+        } else {
+            k += 1;
+        }
+    }
+    count
+}
+
 /// `QUILL OPEN <file>` (SR `PERO OTVORI`): the document in Quill's window.
 pub fn open(shell: &mut Shell, file: &str) {
     // Safe: Neo DOS runs one command at a time; only Quill's window uses it.
@@ -507,7 +586,7 @@ pub fn open(shell: &mut Shell, file: &str) {
     };
     let name = file.rsplit([':', '/']).next().unwrap_or(file);
     let mut top = 0usize;
-    draw(&win.canvas, &doc, lower_md, top, name, mode, &View { sel: None, find: None, note: "" });
+    draw(&win.canvas, &doc, lower_md, top, name, mode, &View { sel: None, find: None, repl: None, note: "" });
     let _ = win.drawn();
     println!(
         "{} {} ({}): {}",
@@ -532,6 +611,11 @@ pub fn open(shell: &mut Shell, file: &str) {
     let mut find = [0u8; 48];
     let mut find_n = 0usize;
     let mut finding = false;
+    // Replace (round 33): Tab in the find line goes to *Replace with*.
+    let mut repl = [0u8; 48];
+    let mut repl_n = 0usize;
+    let mut in_repl = false;
+    let mut count_note = neo_rt::lang::Txt::new();
     let mut note: &str = "";
     'run: loop {
         let mut redraw = false;
@@ -542,24 +626,49 @@ pub fn open(shell: &mut Shell, file: &str) {
                     redraw = true;
                     if esc == 0 {
                         note = "";
+                        count_note = neo_rt::lang::Txt::new();
                     }
                     let shift = neo_gfx::modifiers() & neo_keys::SHIFT != 0;
                     if finding && esc == 0 && b != 0x1B {
+                        let (field, len) = if in_repl { (&mut repl, &mut repl_n) } else { (&mut find, &mut find_n) };
                         match b {
+                            b'\t' => in_repl = !in_repl,
                             b'\r' | b'\n' | 0x07 => {
+                                if in_repl {
+                                    // Replace the found word, then find the next.
+                                    if let Some((s0, e0)) = range(anchor, doc.at) {
+                                        if doc.b[s0..e0].eq_ignore_ascii_case(&find[..find_n]) {
+                                            undo.push(&doc);
+                                            doc.delete(s0, e0);
+                                            doc.insert(&repl[..repl_n]);
+                                            anchor = None;
+                                        }
+                                    }
+                                }
                                 note = find_next(&mut doc, &find[..find_n], &mut anchor);
                             }
+                            0x01 => {
+                                // Ctrl+A in the find line: replace all.
+                                undo.push(&doc);
+                                let n = replace_all(&mut doc, &find[..find_n], &repl[..repl_n]);
+                                anchor = None;
+                                count_note = neo_rt::lang::Txt::new();
+                                let _ = core::fmt::Write::write_fmt(
+                                    &mut count_note,
+                                    format_args!("{} {}", tr_static("Zamenjeno:", "Replaced:"), n),
+                                );
+                            }
                             0x08 | 0x7F => {
-                                while find_n > 0 {
-                                    find_n -= 1;
-                                    if find[find_n] & 0xC0 != 0x80 {
+                                while *len > 0 {
+                                    *len -= 1;
+                                    if field[*len] & 0xC0 != 0x80 {
                                         break;
                                     }
                                 }
                             }
-                            c if c >= 0x20 && find_n < find.len() => {
-                                find[find_n] = c;
-                                find_n += 1;
+                            c if c >= 0x20 && *len < field.len() => {
+                                field[*len] = c;
+                                *len += 1;
                             }
                             _ => {}
                         }
@@ -594,9 +703,12 @@ pub fn open(shell: &mut Shell, file: &str) {
                             } else {
                                 anchor = None;
                             }
+                            let ctrl = neo_gfx::modifiers() & neo_keys::CTRL != 0;
                             match k {
                                 b'A' => doc.vertical(true),
                                 b'B' => doc.vertical(false),
+                                b'C' if ctrl => doc.word_right(),
+                                b'D' if ctrl => doc.word_left(),
                                 b'C' => doc.right(),
                                 b'D' => doc.left(),
                                 b'H' => doc.home(),
@@ -716,6 +828,21 @@ pub fn open(shell: &mut Shell, file: &str) {
                     }
                     esc = 0;
                 }
+                Event::Click { x, y, .. } if y < H - LH - 6 => {
+                    // A click puts the cursor there; with Shift it marks up to it.
+                    let row = top + ((y - 4).max(0) / LH) as usize;
+                    let col = ((x - 8).max(0) / CW) as usize;
+                    let shift = neo_gfx::modifiers() & neo_keys::SHIFT != 0;
+                    if shift {
+                        anchor.get_or_insert(doc.at);
+                    } else {
+                        anchor = None;
+                    }
+                    doc.at = offset_at(&doc, row, col);
+                    last_kind = 0;
+                    note = "";
+                    redraw = true;
+                }
                 Event::Wheel(s) | Event::WheelLines(s) => {
                     top = if s > 0 { top.saturating_sub(s as usize) } else { top + (-s) as usize };
                     redraw = true;
@@ -741,7 +868,14 @@ pub fn open(shell: &mut Shell, file: &str) {
                 top = r + 1 - SHOWN;
             }
             let f = core::str::from_utf8(&find[..find_n]).unwrap_or("");
-            let view = View { sel: range(anchor, doc.at), find: if finding { Some(f) } else { None }, note };
+            let r = core::str::from_utf8(&repl[..repl_n]).unwrap_or("");
+            let shown_note = if count_note.as_str().is_empty() { note } else { count_note.as_str() };
+            let view = View {
+                sel: range(anchor, doc.at),
+                find: if finding { Some(f) } else { None },
+                repl: if finding && (in_repl || repl_n > 0) { Some((r, in_repl)) } else { None },
+                note: shown_note,
+            };
             draw(&win.canvas, &doc, lower_md, top, name, mode, &view);
             if help {
                 draw_help(&win.canvas);

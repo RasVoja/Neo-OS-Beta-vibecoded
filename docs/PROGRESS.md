@@ -4416,6 +4416,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 33 of 25 December 2026: Quill replaces, jumps by words, follows the mouse, is in the menu (194, window part)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Replace | in the find line Tab goes to *Replace with*; Enter replaces and finds the next; Ctrl+A replaces all | Latin letters in any case; replace all is one undo step |
+| Words | Ctrl+Left, Ctrl+Right | spaces and line ends are the word edges |
+| The mouse | a click puts the cursor there, Shift+click marks | wrapped rows mapped back to the byte under the click |
+| Menu | Programs › *Quill (write)* | `QUILL OPEN DH0:Documents/Beleska.md` |
+
+- Where: `user/neodos/src/quillwin.rs`, `quillhelp.rs`, `user/display/src/main.rs` (menu); docs manual/QUILL, ROADMAP 194 to 197, REAL-PC-TEST 4de.
+- Tested in QEMU on the desk: Ctrl+Right twice and Shift+Right, find ` i ` replaced with ` & ` by Ctrl+A in the whole line. Not tested here: the mouse in the window (the test script cannot click inside a window).
+- About 90 h (replace 35, words 10, mouse 25, menu, help and docs 20; 0.56 person-months). Running total about 244.0 person-months, 4.56 % of 5 350.
+
 ## Round 32 of 25 December 2026: Quill selects, copies, undoes and finds (194, window part)
 
 | Part | End user | Power user |
