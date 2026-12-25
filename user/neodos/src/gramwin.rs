@@ -28,6 +28,7 @@
 //! Winamp (Nullsoft, 1997).
 
 use crate::{tr, Shell, KEYBOARD};
+use neo_gfx::ctxmenu::{Colors, Entry};
 use neo_gfx::{Canvas, Event, Window};
 use neo_rt::lang::Txt;
 use neo_rt::println;
@@ -438,6 +439,31 @@ fn buttons(playing: bool) -> [(i32, i32, Pair, u8); 5] {
     ]
 }
 
+/// Step 1412: Gramophone's right-click menu, for the place clicked: on
+/// a track of the list it plays that track; the keys each entry types.
+fn menu(playing: bool, tracks: bool) -> ([Entry<'static>; 8], [&'static [u8]; 8]) {
+    let t = |sr: &'static str, en: &'static str| -> &'static str {
+        if crate::dos_lang() >= 2 {
+            sr
+        } else {
+            en
+        }
+    };
+    (
+        [
+            Entry::new(t("Pusti izabranu", "Play the chosen one"), "Enter").when(tracks),
+            Entry::new(if playing { t("Pauza", "Pause") } else { t("Nastavi", "Go on") }, "Space").when(tracks),
+            Entry::new(t("Sledeća", "Next"), "N").when(tracks),
+            Entry::new(t("Prethodna", "Previous"), "P").when(tracks),
+            Entry::new(t("Stop", "Stop"), "S").then_line(),
+            Entry::new(t("5 sekundi napred", "5 seconds forward"), t("Desno", "Right")).when(playing),
+            Entry::new(t("Tasteri", "The keys"), "F1"),
+            Entry::new(t("Priručnik", "The manual"), "F2"),
+        ],
+        [b"\r", b" ", b"n", b"p", b"s", b"\x1b[C", b"\x1bOP", b"\x1bOQ"],
+    )
+}
+
 fn button_at(playing: bool, x: i32, y: i32) -> Option<u8> {
     if !(BTN_Y..BTN_Y + BTN_H).contains(&y) {
         return None;
@@ -549,8 +575,8 @@ fn draw_help(c: &Canvas, s: &Skin) {
         ("N sledeća, P prethodna, S stop.", "N the next, P the previous, S stop."),
         ("Levo, desno: 5 sekundi nazad i napred.", "Left, right: 5 seconds back and forward."),
         (
-            "Dugmad dole rade isto mišem; klik na pesmu je bira.",
-            "The buttons below do the same; a click chooses a track.",
+            "Dugmad dole rade isto; klik bira pesmu, desni klik: meni.",
+            "The buttons below do the same; a click chooses, a right click: the menu.",
         ),
         ("Esc pamti mesto i zatvara; sledeći put ide odatle.", "Esc keeps the place and closes; next time it goes on."),
         ("Ispod: GRAMOPHONE <fascikla>, GRAMOPHONE SKIN.", "Underneath: GRAMOPHONE <folder>, GRAMOPHONE SKIN."),
@@ -667,12 +693,31 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
             m
         };
     show(chosen, playing_index, &player, turn, note.as_str(), help, manual);
+    let mut ctx = crate::ctxrun::Ctx::new();
+    let colors = Colors { page: s.panel, ink: s.ink, muted: s.muted, accent: s.accent, line: s.muted };
     'run: loop {
         let mut redraw = false;
-        while let Ok(Some(e)) = win.poll() {
+        while let Some(e) = ctx.next(&win) {
+            let (entries, keys) = menu(player.playing, n > 0);
+            if ctx.take(&e, &entries, &keys) {
+                redraw = true;
+                continue;
+            }
             let b = match e {
                 Event::Key(b) => b,
                 Event::Quit => break 'run,
+                Event::Click { x, y, buttons } if buttons & 2 != 0 && !help && manual.is_none() => {
+                    // Step 1412: a right click on a track chooses it, then the menu.
+                    if x >= LIST_X - 8 && (52..52 + 14 * LH).contains(&y) {
+                        let k = chosen.saturating_sub(13) + ((y - 52) / LH) as usize;
+                        if k < n {
+                            chosen = k;
+                        }
+                    }
+                    ctx.open((x, y), &entries, (W, H));
+                    redraw = true;
+                    continue;
+                }
                 Event::Click { x, y, buttons } if !help && manual.is_none() => {
                     redraw = true;
                     if let Some(k) = button_at(player.playing, x, y) {
@@ -845,9 +890,16 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
                 redraw = true;
             }
         }
+        if ctx.settle() {
+            redraw = true;
+        }
         if redraw {
             if let Some(m) = show(chosen, playing_index, &player, turn, note.as_str(), help, manual) {
                 manual = Some(m);
+            }
+            if ctx.at.is_some() {
+                ctx.draw(&win, &menu(player.playing, n > 0).0, &colors);
+                let _ = win.drawn();
             }
         }
         neo_rt::sleep(if player.playing { 5 } else { 2 });

@@ -18,6 +18,7 @@ In Neo DOS the same chapter is `MANUAL GRAMOPHONE`. The lesson is `LEARN GRAMOPH
 | Move in a track | Left and right: 5 seconds back and forward |
 | Stop | S |
 | Use the mouse | A click on a track chooses it; the buttons (P prev, Space, N next, S stop, Enter play) press their key |
+| The right-click menu | A right click on a track chooses it and opens the menu: Play the chosen one, Pause or Go on, Next, Previous, Stop, 5 seconds forward, The keys (F1), The manual (F2). The Menu key or Shift+F10 opens it too; the arrows and Enter pick, Esc closes |
 | Close and come back | Esc keeps the folder, the track and the second, and closes. Next time Enter goes on from there: good for audio books and long mixes |
 | Change the colours | `GRAMOPHONE SKIN PLATINUM`, `CDTV`, `CD32`, `3DO` or `WOOD` |
 

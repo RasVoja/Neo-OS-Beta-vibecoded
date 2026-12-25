@@ -30,3 +30,23 @@ Inspirisano: "pravilo tri klika" u veb dizajnu (Jeffrey Zeldman, 2001), Apple Hu
 - **Običan korisnik:** svaki posao je prvi red u svom meniju, najviše tri klika daleko.
 - **Napredni korisnik:** isti posao kao jedan red Neo DOS-a, u skripti ili na tasteru (MACRO).
 - CI provera dubine menija dolazi kasnije (sa Neo Kit prozorima, 617 do 619); do tada se ova lista proverava ručno uz svaki ISO.
+
+## Meni na desni klik, svuda (korak 1412)
+
+Desni taster miša otvara meni koji odgovara mestu klika. Taster Menu i Shift+F10 otvaraju isti meni gde je pokazivač, pa radi i bez miša. Stavke koje ne odgovaraju mestu su posivljene, nikad sakrivene, pa svaki meni zadržava oblik. Svaka stavka pokazuje svoj taster, pa meni uči i tastere.
+
+| Gde klikneš desnim | Šta meni nudi |
+| --- | --- |
+| Prazan sto ili Traka | Neo DOS, izgled, jezik, O sistemu, Dobrodošli, traka menija uklj./isklj. |
+| Gornja traka stola | glavni meni, spušten iznad pokazivača |
+| Naslovna traka prozora ili njegovo dugme na Traci | U prvi plan, Na Traku, Pločica ili prozor, Zatvori, Ikona na stolu, Podešavanja ovog programa |
+| Pločica Sat | Sat sa kazaljkama, Sat sa ciframa, Tajmer 5 minuta, Štoperica, Kalendar meseca |
+| Pločica Merač | Domar, Kazaljke, Brojevi, Struja procesora |
+| U Neo DOS-u | Kopiraj red, Nalepi, Opet poslednja, Kratka pomoć, Šta sad? |
+| U Quill-u | Ispravi ovu reč (na crvenim tačkicama), Iseci i Kopiraj (sa izborom), Nalepi, Izaberi sve, Podebljano, Link, Znak, Fusnota, Sadržaj, Nađi, Vrati, Pomoć |
+| U Gramofonu | Pusti izabranu, Pauza ili Nastavi, Sledeća, Prethodna, Stop, 5 sekundi napred, Tasteri, Priručnik |
+| U NeoFilm-u, na klipu | Na traku, Naslov, Vodič, Na vremensku liniju, Vrati, Ponovi, Sačuvaj, Izvezi, Tasteri, Priručnik, Zatvori |
+| U NeoFilm-u, na vremenskoj liniji | Seci ovde, Izbaci deo, Pusti / stani, Naslov, Tiša muzika ispod glasa, Vrati, Sačuvaj, Izvezi, U korpu sa snimcima, Tasteri, Priručnik |
+
+- **Krajnji korisnik:** klikni desnim gde jesi; meni ima samo ono što tu ima smisla.
+- **Napredni korisnik:** svaka stavka je taster ili Neo DOS naredba, napisana pored nje; programi prave svoj meni sa `neo_gfx::ctxmenu` (jedan izgled za sve).

@@ -5467,6 +5467,29 @@ const WINDOW_CTX: [(&str, &str); 6] = [
     ("Podešavanja ovog programa", "Settings of this program"),
 ];
 const CTX_W_ONE: i32 = 240;
+/// Step 1412: the menu of a tile (0 none, 1 Clock, 2 Meter): what the
+/// tile itself can do, each a Neo DOS command.
+static CTX_TILE: AtomicU64 = AtomicU64::new(0);
+const CLOCK_CTX: [((&str, &str), &str); 5] = [
+    (("Sat sa kazaljkama", "Analogue clock"), "clock analog"),
+    (("Sat sa ciframa", "Digital clock"), "clock digital"),
+    (("Tajmer 5 minuta", "Timer 5 minutes"), "timer 5"),
+    (("Štoperica", "Stopwatch"), "stopwatch start"),
+    (("Kalendar meseca", "This month"), "cal"),
+];
+const METER_CTX: [((&str, &str), &str); 4] = [
+    (("Domar: ko troši", "Caretaker: who uses it"), "caretaker"),
+    (("Kazaljke", "Gauges"), "meter gauges on"),
+    (("Brojevi", "Numbers"), "meter gauges off"),
+    (("Struja procesora", "Processor power"), "energy"),
+];
+fn tile_ctx() -> &'static [((&'static str, &'static str), &'static str)] {
+    match CTX_TILE.load(Ordering::Relaxed) {
+        1 => &CLOCK_CTX,
+        2 => &METER_CTX,
+        _ => &[],
+    }
+}
 
 /// The right-click menu's width: wider when it shows both languages.
 fn ctx_w() -> i32 {
@@ -5483,7 +5506,9 @@ fn ctx_window() -> Option<u32> {
 }
 
 fn ctx_len() -> usize {
-    if ctx_window().is_some() {
+    if !tile_ctx().is_empty() {
+        tile_ctx().len()
+    } else if ctx_window().is_some() {
         WINDOW_CTX.len()
     } else {
         DESK_CTX.len()
@@ -5504,7 +5529,18 @@ fn ctx_open((px, py): (i32, i32), window: Option<u32>) {
     CTX_X.store(px, Ordering::Relaxed);
     CTX_Y.store(py, Ordering::Relaxed);
     CTX_WINDOW.store(window.map_or(0, |s| s as u64 + 1), Ordering::Relaxed);
+    CTX_TILE.store(0, Ordering::Relaxed);
     CTX_OPEN.store(true, Ordering::Relaxed);
+}
+
+/// The tile under `p` that has a menu of its own (Clock 1, Meter 2).
+fn ctx_tile_at((px, py): (i32, i32)) -> u64 {
+    for (i, t) in [(0, 1), (1, 2)] {
+        if tile_at(i).is_some_and(|(x, y, w, h)| (x..x + w).contains(&px) && (y..y + h).contains(&py)) {
+            return t;
+        }
+    }
+    0
 }
 
 /// The right-click menu's item at a point.
@@ -5525,7 +5561,9 @@ fn ctx_menu(s: &Screen) {
     s.frame(x, y, w, h, pal().line);
     for k in 0..ctx_len() {
         let iy = y + 4 + k as i32 * ITEM_H;
-        if ctx_window().is_some() {
+        if let Some((words, _)) = tile_ctx().get(k) {
+            lang::draw(s, x + 12, iy + 5, *words, pal().ink, pal().muted);
+        } else if ctx_window().is_some() {
             if k == WINDOW_CTX.len() - 2 {
                 s.rect(x + 6, iy - 1, w - 12, 1, pal().line);
             }
@@ -9252,6 +9290,18 @@ impl Desk {
         }
     }
 
+    /// The program window whose inside is under `p`: its event port and
+    /// the point inside it (step 1412, the Menu key).
+    fn program_under(&self, (px, py): (i32, i32)) -> Option<(neo_rt::Handle, i32, i32)> {
+        if self.ctx_target((px, py)).is_some() {
+            return None;
+        }
+        let w = self.windows[self.hit((px, py))?]?;
+        let Content { events: Some(port), w: cw, h: ch, .. } = w.content? else { return None };
+        let (cx, cy) = (px - w.at.0 - 1, py - w.at.1 - TITLE_H - 1);
+        ((0..cw).contains(&cx) && (0..ch).contains(&cy)).then_some((port, cx, cy))
+    }
+
     /// What a right click at `p` opens (step 613): Some(None) the desk's
     /// menu, Some(Some(seq)) a window's; None inside a program's window,
     /// where the click is the program's.
@@ -10092,7 +10142,17 @@ fn neo_main() -> i64 {
                     if clicked && CTX_OPEN.load(Ordering::Relaxed) {
                         CTX_OPEN.store(false, Ordering::Relaxed);
                         add(ctx_at());
+                        let tile = tile_ctx();
                         match (ctx_item(p), ctx_window()) {
+                            (Some(k), None) if k < tile.len() => {
+                                // A tile's own item: its Neo DOS command.
+                                if let Some(r) = run_dos(&mut desk, &[tile[k].1]) {
+                                    add(r);
+                                }
+                                CTX_TILE.store(0, Ordering::Relaxed);
+                                desk.buttons = buttons;
+                                continue;
+                            }
                             (Some(k), None) if DESK_CTX[k] == MBAR_ITEM => {
                                 keep_menubar(!mbar_on());
                                 desk.buttons = buttons;
@@ -10407,6 +10467,20 @@ fn neo_main() -> i64 {
                             desk.buttons = buttons;
                             continue;
                         }
+                    }
+                    if right && !RESET_ASK.load(Ordering::Relaxed) && desk.hit(p).is_none() && ctx_tile_at(p) != 0 {
+                        // Step 1412: the Clock and the Meter have menus of their own.
+                        if CTX_OPEN.load(Ordering::Relaxed) {
+                            add(ctx_at());
+                        }
+                        if MENU_OPEN.swap(false, Ordering::Relaxed) {
+                            add(union(menu_at(), neo_box_at()));
+                        }
+                        ctx_open(p, None);
+                        CTX_TILE.store(ctx_tile_at(p), Ordering::Relaxed);
+                        add(ctx_at());
+                        desk.buttons = buttons;
+                        continue;
                     }
                     if right && !RESET_ASK.load(Ordering::Relaxed) {
                         if let Some(target) = desk.ctx_target(p) {
@@ -11515,6 +11589,13 @@ fn neo_main() -> i64 {
                     // menu where the pointer is, or closed if it is open.
                     if CTX_OPEN.swap(false, Ordering::Relaxed) {
                         add(ctx_at());
+                    } else if let Some((port, cx, cy)) =
+                        desk.program_under(pointer.unwrap_or((desk_w() / 2, desk_h() / 2)))
+                    {
+                        // Step 1412: inside a program's window the Menu key
+                        // and Shift+F10 open the program's own menu, as a
+                        // right click there does.
+                        let _ = neo_rt::try_send(port, neo_rt::EVENT_CLICK, (cx as u64) << 16 | cy as u64, 2);
                     } else {
                         let p = pointer.unwrap_or((desk_w() / 2, desk_h() / 2));
                         let target = desk

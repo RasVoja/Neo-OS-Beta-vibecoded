@@ -38,6 +38,7 @@
 //! (Meltytech, 2011), the MLT framework (2004), Scala MM (Amiga, 1990s).
 
 use crate::{tr, Shell};
+use neo_gfx::ctxmenu::{Colors, Entry};
 use neo_gfx::{Canvas, Event, Window};
 use neo_rt::lang::Txt;
 use neo_rt::println;
@@ -733,6 +734,55 @@ fn buttons(in_bin: bool) -> impl Iterator<Item = (i32, i32, Txt, u8)> {
     })
 }
 
+/// Step 1412: NeoFilm's right-click menu, for the place clicked: on a
+/// clip of the bin it offers putting it on the track; on the timeline
+/// cutting, taking out and playing at the place clicked. The second list
+/// is the keys each entry types (the same as the buttons and keys).
+fn menu(in_bin: bool, have_clips: bool, quick: bool) -> ([Entry<'static>; 11], [&'static [u8]; 11]) {
+    let t = |sr: &'static str, en: &'static str| -> &'static str {
+        if crate::dos_lang() >= 2 {
+            sr
+        } else {
+            en
+        }
+    };
+    if in_bin {
+        (
+            [
+                Entry::new(t("Na traku", "To the track"), "Enter").when(have_clips),
+                Entry::new(t("Naslov…", "Title…"), "T").when(!quick),
+                Entry::new(t("Vodič…", "Guide…"), "G"),
+                Entry::new(t("Na vremensku liniju", "To the timeline"), "Tab").then_line(),
+                Entry::new(t("Vrati", "Undo"), "Ctrl+U"),
+                Entry::new(t("Ponovi", "Redo"), "Ctrl+R"),
+                Entry::new(t("Sačuvaj", "Save"), "Ctrl+S"),
+                Entry::new(t("Izvezi", "Export"), "Ctrl+E").then_line(),
+                Entry::new(t("Tasteri", "The keys"), "F1"),
+                Entry::new(t("Priručnik", "The manual"), "F2"),
+                Entry::new(t("Zatvori", "Close"), "Esc"),
+            ],
+            [b"\r", b"t", b"g", b"\t", b"\x15", b"\x12", b"\x13", b"\x05", b"\x1bOP", b"\x1bOQ", b"\x1b\x1b"],
+        )
+    } else {
+        (
+            [
+                Entry::new(t("Seci ovde", "Cut here"), "S"),
+                Entry::new(t("Izbaci deo", "Take out the part"), "Del"),
+                Entry::new(t("Pusti / stani", "Play / stop"), t("Razmak", "Space")),
+                Entry::new(t("Naslov…", "Title…"), "T").when(!quick),
+                Entry::new(t("Tiša muzika ispod glasa", "Music under the voice"), "M").then_line(),
+                Entry::new(t("Vrati", "Undo"), "Ctrl+U"),
+                Entry::new(t("Sačuvaj", "Save"), "Ctrl+S"),
+                Entry::new(t("Izvezi", "Export"), "Ctrl+E"),
+                Entry::new(t("U korpu sa snimcima", "To the bin"), "Tab").then_line(),
+                Entry::new(t("Tasteri", "The keys"), "F1"),
+                Entry::new(t("Priručnik", "The manual"), "F2"),
+            ],
+            [b"s", b"\x7f", b" ", b"t", b"m", b"\x15", b"\x13", b"\x05", b"\t", b"\x1bOP", b"\x1bOQ"],
+        )
+    }
+}
+
 /// The key of the button under a click, if any.
 fn button_at(in_bin: bool, x: i32, y: i32) -> Option<u8> {
     if !(BTN_Y..BTN_Y + BTN_H).contains(&y) {
@@ -906,7 +956,10 @@ fn draw_help(c: &Canvas, look: &Look) {
             "T novi naslov (6 vrsta, Tab ćirilica); miš bira klip i mesto.",
             "T a new title (6 kinds, Tab Cyrillic); the mouse picks clip and place.",
         ),
-        ("Dugmad ispod prikaza rade isto mišem.", "The buttons under the viewer do the same with the mouse."),
+        (
+            "Dugmad rade isto mišem; desni klik: meni za to mesto.",
+            "The buttons do the same; a right click: the menu for that place.",
+        ),
         (
             "Ctrl+S čuva; Ctrl+E izvoz za Shotcut (.mlt); Esc čuva i zatvara.",
             "Ctrl+S keeps; Ctrl+E export for Shotcut (.mlt); Esc keeps and closes.",
@@ -1364,10 +1417,25 @@ pub fn film(shell: &mut Shell, arg: &str) {
     let mut manual: Option<usize> = None;
     let mut new_clip: Option<Clip> = None;
     show(bin, &cut, chosen, in_bin, head, track, note.as_str(), help, guide, picking, duck, None);
+    let mut ctx = crate::ctxrun::Ctx::new();
+    let mut menu_at: Option<(i32, i32)> = None;
+    let colors = Colors { page: look.panel, ink: look.ink, muted: look.muted, accent: look.accent, line: look.muted };
     'run: loop {
         let mut redraw = false;
         let bin = &bin_all[..n_bin];
-        while let Ok(Some(e)) = win.poll() {
+        while let Some(e) = ctx.next(&win) {
+            let (entries, keys) = menu(in_bin, !bin.is_empty(), quick);
+            if ctx.take(&e, &entries, &keys) {
+                redraw = true;
+                continue;
+            }
+            // Step 1412: a right click first chooses the place, as a left
+            // click does, then the menu opens there.
+            if let Event::Click { x, y, buttons } = e {
+                if buttons & 2 != 0 && maker.is_none() && !help && !picking && guide.is_none() {
+                    menu_at = Some((x, y));
+                }
+            }
             let b = match e {
                 Event::Key(b) => b,
                 Event::Quit => break 'run,
@@ -1711,12 +1779,23 @@ pub fn film(shell: &mut Shell, arg: &str) {
             chosen = n_bin - 1;
         }
         let bin = &bin_all[..n_bin];
+        if let Some(p) = menu_at.take() {
+            ctx.open(p, &menu(in_bin, !bin.is_empty(), quick).0, (W, H));
+            redraw = true;
+        }
+        if ctx.settle() {
+            redraw = true;
+        }
         if redraw {
             let shown = maker.as_ref().map(|(k, t, n, c)| (*k, core::str::from_utf8(&t[..*n]).unwrap_or(""), *c));
             show(bin, &cut, chosen, in_bin, head, track, note.as_str(), help, guide, picking, duck, shown);
             if let Some(top) = manual {
                 let col = (look.back, look.panel, look.accent, look.ink, look.muted);
                 manual = Some(crate::manview::draw(&win.canvas, W, H, &CHAPTER, top, col));
+                let _ = win.drawn();
+            }
+            if ctx.at.is_some() {
+                ctx.draw(&win, &menu(in_bin, !bin.is_empty(), quick).0, &colors);
                 let _ = win.drawn();
             }
         }
@@ -1734,7 +1813,7 @@ pub fn film(shell: &mut Shell, arg: &str) {
 
 type Pair = (&'static str, &'static str);
 
-const MANUAL: [Pair; 16] = [
+const MANUAL: [Pair; 17] = [
     ("NeoFilm je mala montažna soba: klipovi u nizu, rez, naslov, muzika, izvoz.", "NeoFilm is a small cutting room: clips in a row, a cut, a title, music, an export."),
     ("Otvaranje: Neo meni › Programi › NeoFilm, ili FILM [<ime>].", "Opening: Neo menu › Programs › NeoFilm, or FILM [<name>]."),
     ("Klipovi dolaze iz DH0:Videos/ (video), DH0:Music/ (WAV) i DH0:Videos/titles/ (naslovi iz VIDEO TITLE).", "Clips come from DH0:Videos/ (video), DH0:Music/ (WAV) and DH0:Videos/titles/ (titles from VIDEO TITLE)."),
@@ -1748,6 +1827,7 @@ const MANUAL: [Pair; 16] = [
     ("T pravi novi naslov: izaberi vrstu 1 do 6 (Slava, Venčanje, Matura, Priredba, Dnevnik 80-ih, Yugo VHS), otkucaj tekst, Tab za ćirilicu, Enter ga stavlja na traku T tamo gde je glava.", "T makes a new title: choose the kind 1 to 6 (Slava, Wedding, Graduation, School show, 1980s news, Yugo VHS), type the text, Tab for Cyrillic, Enter puts it on track T where the playhead is."),
     ("Dugmad ispod prikaza nose ime tastera (S seci, Del izbaci, Razmak pusti, T naslov, G vodič, Ctrl+E izvoz); klik na dugme pritiska taj taster.", "The buttons under the viewer carry the key's name (S cut, Del take out, Space play, T title, G guide, Ctrl+E export); a click on one presses that key."),
     ("Miš: klik na klip ga bira; klik na traku bira traku i stavlja glavu na to mesto.", "The mouse: a click on a clip chooses it; a click on a track chooses the track and puts the playhead there."),
+    ("Desni klik (ili taster Menu, Shift+F10) otvara meni za mesto klika: na klipu Na traku, Naslov, Vodič; na traci Seci ovde, Izbaci deo, Pusti, Izvezi.", "A right click (or the Menu key, Shift+F10) opens the menu for the place clicked: on a clip To the track, Title, Guide; on the timeline Cut here, Take out the part, Play, Export."),
     ("M stišava muziku ispod govora (-12 dB); traka A tada piše A-, a izvoz dobija filter jačine.", "M lowers the music under the speech (-12 dB); track A then reads A-, and the export gets a volume filter."),
     ("FILM ENGINE pokazuje ko dekodira, obrađuje i kodira: Intel (oneVPL), AMD (VA-API), NVIDIA (NVENC) ili CPU; Ctrl+E piše i <ime>.render.sh za melt.", "FILM ENGINE shows who decodes, processes and encodes: Intel (oneVPL), AMD (VA-API), NVIDIA (NVENC) or the CPU; Ctrl+E also writes <name>.render.sh for melt."),
     ("Ispod: FILM LOOK SIMPLE ON|OFF (taman ili boje stola), FILM LEVEL QUICK|FULL|GUIDED (bez trake naslova, sa njom, sa vodičem), FILM ENGINE CPU|AUTO.", "Underneath: FILM LOOK SIMPLE ON|OFF (dark or the desk's colours), FILM LEVEL QUICK|FULL|GUIDED (without the title track, with it, with a guide), FILM ENGINE CPU|AUTO."),

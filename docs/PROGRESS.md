@@ -4416,6 +4416,23 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 47 of 25 December 2026: the right-click menu in every program (1412, one block)
+
+The owner's rule from today: code bigger blocks tied by a theme at once. This round is one block: one menu widget and every program that has a window.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| One menu for all (`neo_gfx::ctxmenu`) | a rounded menu with a soft shadow, the key beside each entry, greyed entries that do not fit | `Entry`, `place`, `draw`, `hit`, `step`; Neo DOS windows share `ctxrun::Ctx`, which feeds the entry's keys back as if typed |
+| Quill | Fix this word (only on red dots), Cut and Copy (only with a selection), Paste, Select all, Bold, Link, Symbol, Footnote, Contents, Find, Undo, Help | a right click inside a selection keeps it |
+| Gramophone, NeoFilm | the menu for the track, clip or timeline place clicked | a right click first chooses the place, as a left click |
+| Neo DOS | Copy line, Paste, Last again, Short help, What now? | the terminal says both languages, as the desk's menus |
+| Clock and Meter tiles | their own menus (clock face, timer, stopwatch, calendar; Caretaker, gauges, energy) | each entry is a Neo DOS command |
+| Menu key, Shift+F10 | open the program's menu where the pointer is | the desk sends the program a right click |
+
+- Where: `user/neo-gfx/src/ctxmenu.rs` (new), `user/neodos/src/ctxrun.rs` (new), `quillwin.rs`, `gramwin.rs`, `neofilm.rs`, `user/terminal/src/main.rs`, `user/display/src/main.rs`; manuals QUILL, GRAMOPHONE, NEOFILM; docs/CLICKS; ROADMAP 1412 and 1413 (gestures); REAL-PC-TEST 4dt.
+- Tested in QEMU (screenshots): the Quill menu and *Fix this word*, the Gramophone menu, the Neo DOS menu and *Short help*, the Clock tile menu. Not tested: the Menu key on a real keyboard, NeoFilm's menu by mouse, the WRX80.
+- About 180 h (the widget 40, Quill 25, Gramophone 15, NeoFilm 20, Neo DOS 25, tiles 20, Menu key 10, docs 25; 1.13 person-months), counted toward 1.0. Running total about 256.8 person-months, 4.80 % of 5 350.
+
 ## Round 46 of 25 December 2026, part two: fixes from the S-178 test, Quill page tools (689, 760)
 
 | Part | End user | Power user |

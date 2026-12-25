@@ -99,3 +99,24 @@ Ekran pristanka primer: *„Slika particije će zauzeti oko 48 GB na disku USB1 
 | 507 | Testovi u QEMU (pokvaren `SYS:`, pokvarena podešavanja, tri neuspela starta, svaki korak lestvice) i lista za REAL-PC-TEST |
 
 Procena: oko **4 čoveko-meseca**. Vremeplov Spas (korak 364, [BACKUP.sr.md](BACKUP.sr.md)) ostaje kakav jeste, sa slikom particije kao naprednim izborom.
+
+## Kad nestane struje, kad pukne program, kad stane sam Neo (25. decembar 2026)
+
+Vlasnik: *„Upisati i iskoristiti za promo, uz ograde koliko je Neo efikasan u slučaju nasilnog prekida/pada struje a kako u slučaju pucanja programa ili OS-a.”* Pravilo uz Neo Zen 8: **vraćaš se tamo gde si stao** (korak 1418).
+
+| Šta se desilo | Šta se vraća danas | Šta dodaje korak 1418 (1.0) | Ograda |
+|---|---|---|---|
+| **Nestanak struje** ili izvučen kabl | Neo kreće od najnovijeg dobrog snimka (korak 698, svakih 5 minuta podrazumevano, dve kopije naizmenično sa kontrolnim zbirom): podešavanja (`ENV:`), aliasi, prompt, poslednji otkucani redovi i spisak otvorenih programa; *Posle nestanka struje: vraćen poslednji automatski snimak* | otvoreni dokumenti, mesta kursora i prozori; nesačuvan tekst se čuva svakih nekoliko sekundi u kopiji `.neo-keep` pored fajla | gubi se ono posle poslednjeg snimka (oko 5 minuta, najmanje 1); fajl koji se upravo tada pisao može da se pokvari, njegova ranija kopija je u Vremeplovu; `RAD:` u memoriji posle nestanka struje uvek nestaje; za sada provereno samo u QEMU-u, ne na pravom računaru |
+| **Pukne program** (Pero, NeoFilm, igra) | ode samo taj program: svaki program ima svoju memoriju, Kosač kaže koji, zašto i gde (`GURU`); sto i ostali programi rade dalje; Pero, Gramofon i editor Neo DOS-a pamte mesto (`AUTOSAVE`, korak 1304) | program može ponovo da se pokrene na istom mestu, sa sklonjenim tekstom | dok 1418 nije kodiran, može da se izgubi ono što je otkucano posle poslednjeg automatskog čuvanja tog programa |
+| **Stane sam Neo** (stop kernela, *Software Failure*) | miran prozor *Software Failure* sa brojem; posle restarta Neo se vraća od najnovijeg snimka, kao posle nestanka struje | isto kao kod nestanka struje, sa dokumentima | drajveri još žive u kernelu (USB, zvuk, diskovi), pa greška drajvera može da zaustavi ceo sistem; njihovo odvajanje je u planu (specifikacija 12b) |
+| **Računar se zamrzne** | tri prsta držana 2 s prvo snime pa restartuju (korak 697); izlaz u nuždi levi Shift + desni Shift + Esc restartuje odmah | ništa više | izlaz u nuždi ništa ne snima, služi za zamrznut računar; gubi se ono što nije bilo u snimku |
+| **Običan restart** | sve što Neo DOS čuva vraća se odmah (korak 697, topli restart 616) | i dokumenti i prozori | nema |
+
+### Rečenice za promo (uvek sa ogradom ispod)
+
+- ***„U slučaju nestanka struje ste 5 minuta nazad gde ste stali.”*** Ograda: *podrazumevano; 1 minut ako tako podesiš; provereno u QEMU-u, pravi računari slede.*
+- ***„Pukne program, Neo ostaje.”*** Ograda: *svaki program ima svoju memoriju; greška u drajveru još može da zaustavi sistem.*
+- ***„Tri prsta više ne brišu posao.”*** Ograda: *drže se 2 sekunde; tasteri za nuždu ništa ne snimaju.*
+- ***„Vraćaš se tamo gde si stao.”*** Ograda: *dokumenti i prozori dolaze sa korakom 1418 u 1.0.*
+
+Nikad ne obećavamo *ništa se nikad ne gubi*: Neo obećava da izgubi što manje i jasno kaže šta se vratilo i od kada.

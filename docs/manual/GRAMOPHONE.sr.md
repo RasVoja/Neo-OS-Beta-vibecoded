@@ -18,6 +18,7 @@ U Neo DOS-u isto poglavlje je `PRIRUCNIK GRAMOFON`. Lekcija je `UCI GRAMOFON`, a
 | Kretanje kroz pesmu | Levo i desno: 5 sekundi nazad i napred |
 | Stop | S |
 | Miš | Klik na pesmu je bira; dugmad (P pret., Razmak, N sled., S stop, Enter pusti) pritiskaju svoj taster |
+| Meni na desni klik | Desni klik na pesmu je bira i otvara meni: Pusti izabranu, Pauza ili Nastavi, Sledeća, Prethodna, Stop, 5 sekundi napred, Tasteri (F1), Priručnik (F2). Otvara ga i taster Menu ili Shift+F10; strelice i Enter biraju, Esc zatvara |
 | Zatvori i vrati se | Esc pamti fasciklu, pesmu i sekund, i zatvara. Sledeći put Enter nastavlja odatle: dobro za audio knjige i duge mikseve |
 | Promeni boje | `GRAMOFON SKIN PLATINUM`, `CDTV`, `CD32`, `3DO` ili `WOOD` |
 

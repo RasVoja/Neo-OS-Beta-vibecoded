@@ -36,12 +36,12 @@ Ten short lines. They are meant for the splash screen tips, the About window, th
 
 1. **Start in seconds.** If the desk takes longer than a cup of coffee to pour, it is a bug.
 2. **Small is a feature.** Every megabyte has to earn its place; the base system says how big it is.
-3. **The user is in charge.** Nothing starts, updates or uploads without asking, and everything can be undone.
+3. **The user is in control.** Nothing starts, updates or uploads without asking, and everything can be undone.
 4. **You can read your own computer.** Start-up, settings and logs are plain text in plain places.
 5. **Mouse and keyboard are equals.** Every action has a menu, a key and a Neo DOS command.
 6. **One program per job, more inside it.** Grow modes and tabs, do not add yet another app.
 7. **Every file opens everywhere.** Formats are the system's job (datatypes), not each program's.
-8. **Details are kindness.** A sound, a tip, a remembered window position: small care, every day.
+8. **Details are kindness.** A sound, a tip, a remembered window position; your work kept where you left it, your time saved, your focus brought back to the work: small care, every day.
 9. **Quiet by default.** No push, no nagging, no ads; Dijana speaks when asked.
 10. **Fun is allowed.** Easter eggs, retro looks and games are part of the system, and can be switched off.
 
