@@ -26,6 +26,7 @@ neo-font = { path = "../neo-font" }
 neo-trophy = { path = "../neo-trophy" }
 neo-arena22 = { path = "../neo-arena22" }
 neo-3dsound = { path = "../neo-3dsound" }
+neo-25dgui = { path = "../neo-25dgui" }
 
 [[bin]]
 name = "neodos"

@@ -605,6 +605,22 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dc. Soba 2.5D i BENCH 25D (25. decembar 2026, runda 31)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta, na radnom stolu; prvo stavi nekoliko fajlova u DH0:Documents/ (.md, .jpg, .wav, video, fasciklu).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Traka menija › Prikaz › Radna površina › *Soba 2.5D* (ili `SOBA` u Neo DOS-u) | prozor *Room*: dva zida, drveni pod, pirotski ćilim, sto sa Galaksijom; tvoji fajlovi kao predmeti (sveska, ram, ploča, rolna filma, kutija) (slika) |
+| 2 | Strelice, pa klik na drugi predmet | plava pločica ispod izabranog; donji red kaže ime i vrstu |
+| 3 | Izaberi svesku (.md ili .txt), Enter | ravan prozor Pera sa tekstom; Esc ga zatvara i Soba se vraća |
+| 4 | Izaberi kutiju (fasciklu), Enter; pa Backspace | fascikla kao soba; Backspace vraća gore |
+| 5 | F (ili Esc) | prozor se zatvara; Neo DOS kaže *Nazad na ravan sto* |
+| 6 | `BENCH 25D SAVE`, pa `BENCH 25D` | *faza 1 (softver) … slika u sekundi (… ms po slici)*; drugi put piše *Ranije:* sa prvim rezultatom (slika: broj Threadripper-a) |
+| 7 | `HELP SOBA`, `PRIRUCNIK SOBA`, `UCI SOBA` | kratka pomoć, poglavlje, tri koraka lekcije |
+
+Dok je Soba otvorena Neo DOS je čeka. Isto kao spisak: 1) otvori Sobu; 2) biraj; 3) tekst u Peru i nazad; 4) fascikla i nazad gore; 5) F; 6) BENCH 25D; 7) pomoć, priručnik, lekcija.
+
 ## 4db. Prozor Pera, pomoć, priručnik i lekcija (25. decembar 2026, runda 30)
 
 Za sledeći apdejt. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta, na radnom stolu.
