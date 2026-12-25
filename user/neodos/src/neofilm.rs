@@ -347,6 +347,19 @@ pub fn engine() -> (&'static str, &'static str, &'static str, &'static str, &'st
     }
 }
 
+/// The processor for the export (steps 658 and 659, NeoFilm's part):
+/// (cores, threads the export gets, AVX2, AVX-512). One core stays for
+/// the desk, so it never stutters while a film is made.
+fn cpu_power() -> (u64, u64, bool, bool) {
+    let mut buf = [0u8; 4096];
+    let n = neo_rt::hardware(crate::KEYBOARD, neo_rt::HW_CPU, &mut buf).unwrap_or(0).min(buf.len());
+    let t = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    let cores: u64 = t.split_whitespace().next().and_then(|w| w.parse().ok()).unwrap_or(1).max(1);
+    let n = neo_rt::hardware(crate::KEYBOARD, neo_rt::HW_PROFILE, &mut buf).unwrap_or(0).min(buf.len());
+    let t = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    (cores, (cores - 1).max(1), t.contains("AVX2 yes"), t.contains("AVX-512F yes"))
+}
+
 /// `FILM ENGINE [AUTO|CPU|GPU]` (step 1097): the engine layer by layer.
 fn film_engine(arg: &str) {
     let a = arg.trim();
@@ -380,6 +393,19 @@ fn film_engine(arg: &str) {
         };
         println!("  {:<22} {}", tr(sr, en).as_str(), v);
     }
+    let (cores, threads, avx2, avx512) = cpu_power();
+    let yes = |b: bool| if b { tr("da", "yes") } else { tr("ne", "no") };
+    println!(
+        "{} {} {}, {} {} {}; AVX2 {}, AVX-512 {}",
+        tr("Procesor:", "Processor:"),
+        cores,
+        tr("jezgara", "cores").as_str(),
+        tr("izvoz dobija", "the export gets").as_str(),
+        threads,
+        tr("(jedno ostaje stolu)", "(one stays for the desk)").as_str(),
+        yes(avx2).as_str(),
+        yes(avx512).as_str()
+    );
     println!("{} {} {}, {}", tr("Izvoz:", "Export:"), tr("na", "on").as_str(), place, codec);
     println!(
         "{}",
@@ -559,16 +585,13 @@ fn draw(c: &Canvas, v: &View, look: &Look) {
         }
     }
     // Keys.
-    let keys = if v.in_bin {
-        tr("Enter na traku · Tab vremenska traka · F1 pomoć", "Enter to the track · Tab the timeline · F1 help")
-    } else {
-        tr(
-            "S seci · Del izbaci · Razmak pusti · Ctrl+E izvoz · F1",
-            "S cut · Del take out · Space play · Ctrl+E export · F1",
-        )
-    };
     if v.guide.is_empty() {
-        c.text(8, VIEW_Y + VIEW_H + 6, keys.as_str(), 1, look.muted);
+        // Step 1093: the big buttons strip, the keys written on them.
+        for (x, w, label, _) in buttons(v.in_bin) {
+            c.rect(x, BTN_Y, w, BTN_H, look.panel);
+            c.frame(x, BTN_Y, w, BTN_H, look.muted);
+            c.text(x + 6, BTN_Y + 2, label.as_str(), 1, look.ink);
+        }
     } else {
         c.rect(0, VIEW_Y + VIEW_H + 2, W, 20, look.accent);
         c.text(8, VIEW_Y + VIEW_H + 5, v.guide, 1, look.back);
@@ -676,6 +699,46 @@ fn draw_maker(c: &Canvas, look: &Look, m: (Option<usize>, &str, bool)) {
     } else {
         c.text(x + 12, yy, tr("Esc: ne.", "Esc: no.").as_str(), 1, look.muted);
     }
+}
+
+// ------------------------------------------------------------ buttons (1093)
+
+const BTN_Y: i32 = VIEW_Y + VIEW_H + 2;
+const BTN_H: i32 = 19;
+
+/// The buttons under the viewer: (x, width, label, the key it presses).
+fn buttons(in_bin: bool) -> impl Iterator<Item = (i32, i32, Txt, u8)> {
+    const BIN_KEYS: [(&str, &str, u8); 4] = [
+        ("Enter na traku", "Enter to the track", b'\r'),
+        ("Tab traka", "Tab the timeline", b'\t'),
+        ("T naslov", "T title", b't'),
+        ("G vodič", "G guide", b'g'),
+    ];
+    const CUT_KEYS: [(&str, &str, u8); 6] = [
+        ("S seci", "S cut", b's'),
+        ("Del izbaci", "Del take out", 0x7F),
+        ("Razmak pusti", "Space play", b' '),
+        ("T naslov", "T title", b't'),
+        ("G vodič", "G guide", b'g'),
+        ("Ctrl+E izvoz", "Ctrl+E export", 0x05),
+    ];
+    let keys: &'static [(&str, &str, u8)] = if in_bin { &BIN_KEYS } else { &CUT_KEYS };
+    let mut x = 8;
+    keys.iter().map(move |(sr, en, key)| {
+        let label = tr(sr, en);
+        let w = label.as_str().chars().count() as i32 * 8 + 12;
+        let at = x;
+        x += w + 6;
+        (at, w, label, *key)
+    })
+}
+
+/// The key of the button under a click, if any.
+fn button_at(in_bin: bool, x: i32, y: i32) -> Option<u8> {
+    if !(BTN_Y..BTN_Y + BTN_H).contains(&y) {
+        return None;
+    }
+    buttons(in_bin).find(|(bx, w, _, _)| (*bx..bx + w).contains(&x)).map(|b| b.3)
 }
 
 // ------------------------------------------------------------ guides (1094)
@@ -815,7 +878,7 @@ fn title_text(shell: &Shell, file: &str, out: &mut [u8; 48]) -> usize {
 static mut TEXT: [u8; 4096] = [0; 4096];
 
 fn draw_help(c: &Canvas, look: &Look) {
-    let lines: [(&str, &str); 17] = [
+    let lines: [(&str, &str); 18] = [
         ("NeoFilm: pomoć (F1)", "NeoFilm: help (F1)"),
         (
             "Levo klipovi, u sredini prikaz, dole vremenska traka.",
@@ -843,6 +906,7 @@ fn draw_help(c: &Canvas, look: &Look) {
             "T novi naslov (6 vrsta, Tab ćirilica); miš bira klip i mesto.",
             "T a new title (6 kinds, Tab Cyrillic); the mouse picks clip and place.",
         ),
+        ("Dugmad ispod prikaza rade isto mišem.", "The buttons under the viewer do the same with the mouse."),
         (
             "Ctrl+S čuva; Ctrl+E izvoz za Shotcut (.mlt); Esc čuva i zatvara.",
             "Ctrl+S keeps; Ctrl+E export for Shotcut (.mlt); Esc keeps and closes.",
@@ -1100,7 +1164,24 @@ fn export(shell: &Shell, name: &str, bin: &[Clip], cut: &Cut, duck: bool) -> boo
     o.put(name);
     o.put(".mp4 vcodec=");
     o.put(vcodec);
-    o.put(" acodec=libopus\n");
+    o.put(" acodec=libopus");
+    // Steps 658 and 659: all cores but one, and the processor's vectors.
+    let (_, threads, avx2, avx512) = cpu_power();
+    o.put(" real_time=-");
+    o.num(threads as u32);
+    o.put("\n# ");
+    o.num(threads as u32);
+    o.put(" threads; one core stays for the desk.");
+    if vcodec == "libsvtav1" {
+        o.put(if avx512 {
+            " SVT-AV1 takes its AVX-512 paths here."
+        } else if avx2 {
+            " SVT-AV1 takes its AVX2 paths here."
+        } else {
+            " SVT-AV1 runs its plain paths here."
+        });
+    }
+    o.put("\n");
     let mut f = Txt::new();
     project_file(name, ".render.sh", &mut f);
     shell.put_quiet(f.as_str(), o.bytes())
@@ -1285,6 +1366,15 @@ pub fn film(shell: &mut Shell, arg: &str) {
             let b = match e {
                 Event::Key(b) => b,
                 Event::Quit => break 'run,
+                Event::Click { x, y, buttons }
+                    if maker.is_none() && !help && !picking && guide.is_none() && button_at(in_bin, x, y).is_some() =>
+                {
+                    // A button presses its key, once, on the press.
+                    if buttons & 1 == 0 {
+                        continue;
+                    }
+                    button_at(in_bin, x, y).unwrap_or(0)
+                }
                 Event::Click { x, y, .. } if maker.is_none() && !help && !picking => {
                     // The mouse (round 40): a clip in the bin, or a place on a track.
                     redraw = true;
@@ -1603,7 +1693,7 @@ pub fn film(shell: &mut Shell, arg: &str) {
 
 type Pair = (&'static str, &'static str);
 
-const MANUAL: [Pair; 15] = [
+const MANUAL: [Pair; 16] = [
     ("NeoFilm je mala montažna soba: klipovi u nizu, rez, naslov, muzika, izvoz.", "NeoFilm is a small cutting room: clips in a row, a cut, a title, music, an export."),
     ("Otvaranje: Neo meni › Programi › NeoFilm, ili FILM [<ime>].", "Opening: Neo menu › Programs › NeoFilm, or FILM [<name>]."),
     ("Klipovi dolaze iz DH0:Videos/ (video), DH0:Music/ (WAV) i DH0:Videos/titles/ (naslovi iz VIDEO TITLE).", "Clips come from DH0:Videos/ (video), DH0:Music/ (WAV) and DH0:Videos/titles/ (titles from VIDEO TITLE)."),
@@ -1615,6 +1705,7 @@ const MANUAL: [Pair; 15] = [
     ("Prikaz pokazuje karticu klipa i naslov; sliku pravi Linux kutija (Shotcut, melt).", "The viewer shows the clip's card and the title; the Linux box makes the picture (Shotcut, melt)."),
     ("Vodič (G, ili FILM LEVEL GUIDED): Iseci dosadni deo, Dodaj naslov, Muzika ispod govora; traka gore kaže sledeći korak i sama proverava.", "The guide (G, or FILM LEVEL GUIDED): Cut the boring part, Add a title, Music under speech; the strip on top says the next step and checks it by itself."),
     ("T pravi novi naslov: izaberi vrstu 1 do 6 (Slava, Venčanje, Matura, Priredba, Dnevnik 80-ih, Yugo VHS), otkucaj tekst, Tab za ćirilicu, Enter ga stavlja na traku T tamo gde je glava.", "T makes a new title: choose the kind 1 to 6 (Slava, Wedding, Graduation, School show, 1980s news, Yugo VHS), type the text, Tab for Cyrillic, Enter puts it on track T where the playhead is."),
+    ("Dugmad ispod prikaza nose ime tastera (S seci, Del izbaci, Razmak pusti, T naslov, G vodič, Ctrl+E izvoz); klik na dugme pritiska taj taster.", "The buttons under the viewer carry the key's name (S cut, Del take out, Space play, T title, G guide, Ctrl+E export); a click on one presses that key."),
     ("Miš: klik na klip ga bira; klik na traku bira traku i stavlja glavu na to mesto.", "The mouse: a click on a clip chooses it; a click on a track chooses the track and puts the playhead there."),
     ("M stišava muziku ispod govora (-12 dB); traka A tada piše A-, a izvoz dobija filter jačine.", "M lowers the music under the speech (-12 dB); track A then reads A-, and the export gets a volume filter."),
     ("FILM ENGINE pokazuje ko dekodira, obrađuje i kodira: Intel (oneVPL), AMD (VA-API), NVIDIA (NVENC) ili CPU; Ctrl+E piše i <ime>.render.sh za melt.", "FILM ENGINE shows who decodes, processes and encodes: Intel (oneVPL), AMD (VA-API), NVIDIA (NVENC) or the CPU; Ctrl+E also writes <name>.render.sh for melt."),

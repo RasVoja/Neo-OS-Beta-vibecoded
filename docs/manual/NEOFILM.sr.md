@@ -18,7 +18,7 @@ U Neo DOS-u isto poglavlje je `PRIRUCNIK FILM`. Lekcija je `UCI FILM`, a kratka 
 | Poništi | Ctrl+U poništava, Ctrl+R vraća (nema tastera na Z ni Y) |
 | Pusti | Razmak pomera glavu u stvarnom vremenu; prikaz pokazuje klip i naslov |
 | Napravi naslov | T, pa 1 do 6 (Slava, Venčanje, Matura, Priredba, Dnevnik 80-ih, Yugo VHS), otkucaj tekst, Tab za ćirilicu, Enter: naslov se piše u `DH0:Videos/titles/` i ide na T tamo gde je glava. U Neo DOS-u: `VIDEO TITLE <vrsta> [CIR] <tekst>` |
-| Koristi miš | Klik na klip ga bira; klik na traku bira traku i stavlja glavu na to mesto |
+| Koristi miš | Klik na klip ga bira; klik na traku bira traku i stavlja glavu na to mesto; dugmad ispod prikaza (S seci, Del izbaci, Razmak pusti, T naslov, G vodič, Ctrl+E izvoz) pritiskaju svoj taster |
 | Prati vodič | Pritisni G (ili `FILM LEVEL GUIDED`, pa se birač otvara sam) i izaberi 1 *Iseci dosadni deo*, 2 *Dodaj naslov* ili 3 *Muzika ispod govora*. Traka ispod prikaza kaže sledeći korak i sama ide dalje kad vremenska traka pokaže da je gotov |
 | Muzika ispod govora | M stišava muziku za 12 dB dok video govori; traka A tada piše A-. Opet M vraća punu muziku |
 | Sačuvaj i izvezi | Ctrl+S čuva projekat. Ctrl+E piše i `<ime>.mlt` za Shotcut i `melt`, a naslove spaja u `<ime>.ass`, i `<ime>.render.sh`, red za `melt` koji pravi MP4 na motoru ovog PC-ja. Esc čuva i zatvara |
@@ -48,6 +48,7 @@ U Neo DOS-u isto poglavlje je `PRIRUCNIK FILM`. Lekcija je `UCI FILM`, a kratka 
 | Slika | Pravi je Linux kutija (Shotcut, `melt`); prikaz pokazuje karticu klipa, vreme i naslov |
 | Naslovi | ASS fajlovi (1920x1080) sa slovima, bojom i mestom vrste; Yugo VHS dodaje *PLAY ▶* u gornji levi ugao; ćirilica ide po istom pravilu latinica u ćirilicu kao CLIPS (lj, nj, dž jedno slovo), ime fajla dobija `cir-` |
 | Vodič | Svaki korak je provera na traci: više delova na V posle S, manje posle Del, deo na T, deo na A, stišana muzika, pritisnut Razmak |
+| Izvoz na procesoru | `<ime>.render.sh` daje melt-u `real_time=-<jezgra - 1>`: sva jezgra osim jednog, da sto nikad ne zastane; `FILM ENGINE` pokazuje jezgra i da li postoje AVX2 i AVX-512 (SVT-AV1 po njima bira svoje puteve) |
 | Muzika ispod govora | Red `duck on` u projektu; u izvozu filter `volume` sa `gain` 0.25 na listi *music* |
 | Motor | Bira se po grafičkoj kartici na PCI magistrali; `<ime>.render.sh` pokreće `melt <ime>.mlt -consumer avformat:<ime>.mp4 vcodec=<av1_qsv\|av1_vaapi\|av1_nvenc\|libsvtav1> acodec=libopus` |
 

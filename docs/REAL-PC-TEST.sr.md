@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dm. Dugmad NeoFilm-a i procesor (25. decembar 2026, runda 41)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 3 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `FILM ENGINE` | red *Procesor: 24 jezgara, izvoz dobija 23 (jedno ostaje stolu); AVX2 da, AVX-512 ne* (Threadripper 3945WX ima 12 jezgara i 24 niti; zapiši šta piše) |
+| 2 | Otvori NeoFilm, Tab | dugmad ispod prikaza: S seci, Del izbaci, Razmak pusti, T naslov, G vodič, Ctrl+E izvoz (slika) |
+| 3 | Klikni *Razmak pusti*, pa *S seci* na videu | glava ide; video je isečen gde je stala |
+| 4 | Klikni *Ctrl+E izvoz*, Esc, `TYPE DH0:Videos/film.render.sh` | `real_time=-` sa brojem iz reda 1 |
+
+Isto kao spisak: 1) jezgra i vektori; 2) dugmad; 3) dugmad puštaju i seku; 4) sva jezgra osim jednog u redu za izvoz.
+
 ## 4dl. Naslovi i miš u NeoFilm-u (25. decembar 2026, runda 40)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na radnom stolu.
