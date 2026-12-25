@@ -18,8 +18,9 @@
 //! ARexx ports driving MUI programs (1990s).
 
 use crate::tr;
+use neo_gfx::{Canvas, Event, Window};
 use neo_rt::{print, println};
-use neo_ui::{Class, Id, Paint, Put, Role, Ui, LETTERS, NONE};
+use neo_ui::{Class, Id, Key, Paint, Put, Role, Ui, LETTERS, NONE, PIXELS};
 
 static mut UI: Ui<64, 32> = Ui::new();
 
@@ -159,10 +160,14 @@ pub fn command(arg: &str) {
         };
         let mut parent = NONE;
         let (kw, after) = first(rest);
+        // IN (SR U) only when a group's number follows: "U redu" on a
+        // button is its text, not "in redu".
         if kw.eq_ignore_ascii_case("in") || kw.eq_ignore_ascii_case("u") {
             let (p, after2) = first(after);
-            parent = id_of(p).unwrap_or(NONE);
-            rest = after2;
+            if let Some(g) = id_of(p) {
+                parent = g;
+                rest = after2;
+            }
         }
         match u.new_object(class, parent) {
             Ok(id) => {
@@ -252,6 +257,9 @@ pub fn command(arg: &str) {
         }
     } else if is(&["show", "pokazi", "pokaži"]) {
         show(rest.trim().parse::<i32>().unwrap_or(0));
+    } else if is(&["window", "prozor"]) {
+        let title = rest.trim();
+        window_on(ui(), if title.is_empty() { "Neo Kit" } else { title });
     } else if is(&["click", "klik"]) {
         let mut p = rest.split_whitespace().filter_map(|v| v.parse::<i32>().ok());
         let (Some(x), Some(y)) = (p.next(), p.next()) else {
@@ -425,11 +433,18 @@ static mut ABOUT: Ui<64, 32> = Ui::new();
 /// is based on (with its *Inspired by*), the licence, where the authors
 /// and translators are listed, and the way to its manual. False when the words name no program.
 pub fn about(arg: &str) -> bool {
+    // `ABOUT <program> WINDOW` (SR `OPROGRAMU <program> PROZOR`): the same
+    // objects in a real window on the desk (step 617).
+    let a = arg.trim();
+    let (arg, in_window) = match a.rsplit_once(' ') {
+        Some((name, w)) if w.eq_ignore_ascii_case("window") || w.eq_ignore_ascii_case("prozor") => (name, true),
+        _ => (a, false),
+    };
     let Some(p) = crate::progdocs::find(arg) else { return false };
     // Safe: Neo DOS runs one command at a time; only ABOUT uses it.
     let u = unsafe { &mut *core::ptr::addr_of_mut!(ABOUT) };
     u.clear();
-    let mut line = |u: &mut Ui<64, 32>, parent: Id, class: Class, text: &str| {
+    let line = |u: &mut Ui<64, 32>, parent: Id, class: Class, text: &str| {
         if let Ok(id) = u.new_object(class, parent) {
             let _ = u.set_text(id, text);
         }
@@ -475,9 +490,201 @@ pub fn about(arg: &str) -> bool {
     );
     line(u, g, Class::Link, tr("Uputstvo|HELP ", "Manual|HELP ").as_str());
     let _ = u.new_object(Class::Button, g).map(|b| u.set_text(b, tr("U redu", "OK").as_str()));
+    if in_window {
+        window_on(u, tr(p.name.0, p.name.1).as_str());
+        return true;
+    }
     show_on(u, 0);
     println!("{} HELP {}", tr("Kratka pomoć:", "Short help:"), p.keys[0]);
     true
+}
+
+/// Neo Kit's colours on the desk: page, ink, muted, line, accent.
+const PAGE: u32 = 0xECECEC;
+const INK: u32 = 0x1E1E1E;
+const MUTED: u32 = 0x707070;
+const LINE: u32 = 0x9A9A9A;
+const ACCENT: u32 = 0x2F6FD0;
+
+/// Neo BOOPSI's painter for a real window: the objects in pixels, with the
+/// Neo 8x16 font (step 617, the window base).
+struct Pixels<'a>(&'a Canvas);
+
+fn role_rgb(role: Role) -> u32 {
+    match role {
+        Role::Page => PAGE,
+        Role::Ink => INK,
+        Role::Muted => MUTED,
+        Role::Line => LINE,
+        Role::Accent => ACCENT,
+    }
+}
+
+impl Paint for Pixels<'_> {
+    fn fill(&mut self, r: (i32, i32, i32, i32), role: Role) {
+        self.0.rect(r.0, r.1, r.2, r.3, role_rgb(role));
+    }
+    fn colour(&mut self, r: (i32, i32, i32, i32), rgb: u32) {
+        self.0.rect(r.0, r.1, r.2, r.3, rgb);
+    }
+    fn frame(&mut self, r: (i32, i32, i32, i32), role: Role) {
+        self.0.frame(r.0, r.1, r.2, r.3, role_rgb(role));
+        if role == Role::Accent {
+            // The object with the keyboard's focus: a second ring inside.
+            self.0.frame(r.0 + 1, r.1 + 1, r.2 - 2, r.3 - 2, ACCENT);
+        }
+    }
+    fn text(&mut self, x: i32, y: i32, s: &str, role: Role) {
+        self.0.text(x, y, s, 1, role_rgb(role));
+    }
+}
+
+/// The root objects, one under the other: their ids and the size they need.
+fn roots(u: &Ui<64, 32>, m: &neo_ui::Metrics) -> ([Id; 16], usize, i32, i32) {
+    let mut roots = [NONE; 16];
+    let mut k = 0;
+    let (mut w, mut h) = (0, 0);
+    for id in u.ids() {
+        if u.parent(id) == Some(NONE) && k < roots.len() {
+            roots[k] = id;
+            k += 1;
+            let (rw, rh) = u.min_size(id, m);
+            w = w.max(rw);
+            h += rh + m.spacing;
+        }
+    }
+    (roots, k, w, h)
+}
+
+/// `UI WINDOW [<title>]` (SR `UI PROZOR`, step 617, the window base): the
+/// objects made with UI, NEWOBJECT or a program, in a real window on the
+/// desk. A click presses buttons, turns checks over, picks a list's row
+/// and opens links; Tab and Shift+Tab move the focus, the arrows move a
+/// slider or a list, Enter and Space press; Esc, the close box or an OK
+/// button closes the window, and what changed is in UI LIST afterwards.
+/// End user: a window like any other. Power user: the same objects, notes
+/// and layout as UI SHOW, now in pixels.
+/// Inspired by: MUI's windows built from objects (Amiga, 1993), BOOPSI
+/// gadgets in Intuition windows (AmigaOS 2.0, 1990).
+fn window_on(u: &mut Ui<64, 32>, title: &str) {
+    let m = PIXELS;
+    let (ids, k, need_w, need_h) = roots(u, &m);
+    if k == 0 {
+        println!("{}", tr("Nema objekata: prvo UI NOVI <klasa>.", "No objects: UI NEW <class> first."));
+        return;
+    }
+    let pad = 8;
+    // Room at the bottom for the window's size grip.
+    let (w, h) = ((need_w + 2 * pad).clamp(240, 760), (need_h + 2 * pad + 16).clamp(96, 560));
+    crate::drawer::close_window();
+    let Ok(win) = Window::open(title, w, h) else {
+        println!(
+            "{}",
+            tr(
+                "UI PROZOR treba radni sto (Neo DOS je bez njega).",
+                "UI WINDOW needs the desk (Neo DOS runs without it)."
+            )
+        );
+        return;
+    };
+    let mut y = pad;
+    for &id in &ids[..k] {
+        let (_, rh) = u.min_size(id, &m);
+        u.layout(id, (pad, y, w - 2 * pad, rh), &m);
+        y += rh + m.spacing;
+    }
+    let draw = |u: &Ui<64, 32>| {
+        let c = &win.canvas;
+        c.rect(0, 0, w, h, PAGE);
+        let mut p = Pixels(c);
+        for &id in &ids[..k] {
+            u.paint(id, &mut p);
+        }
+        let _ = win.drawn();
+    };
+    draw(u);
+    println!(
+        "{}",
+        tr(
+            "Prozor je otvoren: klik, Tab, strelice, Enter; Esc ili U redu ga zatvara.",
+            "The window is open: click, Tab, the arrows, Enter; Esc or OK closes it."
+        )
+    );
+    let mut esc = 0u8;
+    'run: loop {
+        let mut changed = false;
+        while let Ok(Some(e)) = win.poll() {
+            let key = match e {
+                Event::Quit => break 'run,
+                Event::Click { x, y, .. } => {
+                    if let Some(id) = u.click(x, y) {
+                        if u.class(id) == Some(Class::Link) {
+                            link(id);
+                        }
+                        if closes(u, id) {
+                            break 'run;
+                        }
+                    }
+                    changed = true;
+                    None
+                }
+                Event::Key(b) => {
+                    let k = match (esc, b) {
+                        (1, b'[') => {
+                            esc = 2;
+                            continue;
+                        }
+                        (2, b'A') => Some(Key::Up),
+                        (2, b'B') => Some(Key::Down),
+                        (2, b'C') => Some(Key::Right),
+                        (2, b'D') => Some(Key::Left),
+                        (2, b'Z') => Some(Key::BackTab),
+                        (_, 0x1B) => {
+                            esc = 1;
+                            continue;
+                        }
+                        (1, _) => break 'run,
+                        (_, b'\t') => Some(Key::Tab),
+                        (_, b'\r' | b'\n' | b' ') => Some(Key::Press),
+                        _ => None,
+                    };
+                    esc = 0;
+                    k
+                }
+                _ => None,
+            };
+            if let Some(k) = key {
+                if let Some(id) = u.key(k) {
+                    if k == Key::Press && closes(u, id) {
+                        break 'run;
+                    }
+                }
+                changed = true;
+            }
+        }
+        // Esc alone (no arrow after it): the window closes.
+        if esc == 1 {
+            break;
+        }
+        if changed {
+            draw(u);
+        }
+        neo_rt::sleep(1);
+    }
+    let _ = win.close();
+    println!(
+        "{}",
+        tr("Prozor je zatvoren (UI SPISAK pokazuje vrednosti).", "The window is closed (UI LIST shows the values).")
+    );
+}
+
+/// Whether pressing `id` closes the window: a button that says OK, Close or
+/// Cancel, in either language.
+fn closes(u: &Ui<64, 32>, id: Id) -> bool {
+    u.class(id) == Some(Class::Button)
+        && ["ok", "u redu", "zatvori", "close", "cancel", "otkaži", "otkazi"]
+            .iter()
+            .any(|w| u.text(id).trim().eq_ignore_ascii_case(w))
 }
 
 fn show_on(u: &mut Ui<64, 32>, width: i32) {

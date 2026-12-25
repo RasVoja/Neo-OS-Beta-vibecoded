@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 29 of 25 December 2026: the base for windows, Neo Kit objects in a real window (617 to 619)
+
+The owner's order after HDMI sound puts the base for windows before Quill. While the 2.5D library (796) comes from the Arena 22 work, this round gives Neo BOOPSI its first real window.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| A window from objects | `UI WINDOW Probni` shows the objects as a window: click, Tab, arrows, Enter, Esc or OK closes it | a pixel painter for `neo_ui::Paint` over the program's window canvas (Neo 8x16 font, page, ink, line, accent), the same layout as UI SHOW in pixel metrics; clicks go to `Ui::click`, keys to `Ui::key` (arrows from their escape sequences) |
+| About as a window (K37) | `ABOUT neodos WINDOW` (SR `OPROGRAMU neodos PROZOR`) | the same About objects, in a window |
+| Fix | `UI NEW button U redu` keeps *U redu* as its text | the Serbian *U* (in) counts only when a group's number follows |
+
+- Where: `user/neodos/src/ui.rs`, `drawer.rs` (one window per program), `user/neo-ui/src/lib.rs` (a button's label in the middle); docs ROADMAP 617 to 619, REAL-PC-TEST 4cz.
+- Not done: Wayland in the Linux box (632) and the Neo look for Linux programs (723 to 726) need the Linux box, which is not running yet; windows that stay open while Neo DOS goes on (now a window waits like a dialog); tabs and ToolBar by drag, button sets.
+- Tested: neo-ui host tests (15), Neo BASIC host tests (33); in QEMU on the desk the window with a check, a slider at 40 % and *U redu*, Tab and Space turning the check over, Tab Tab Enter closing it, `ABOUT neodos WINDOW` and Esc.
+- About 120 h (the pixel painter and event loop 70, About window 15, fix 5, tests and docs 30; 0.75 person-months). Running total about 239.7 person-months, 4.48 % of 5 350.
+
 ## Round 28 of 25 December 2026: HDMI sound (1274, first part) and the sound output switch (1389, first part)
 
 The owner: *"Ako je moguc lak izbor izmedju ova tri podsevanja, kao switch"* (an easy choice between the three, as a switch), then *"HDMI zvuk dobija apsolutni prioritet"* (HDMI sound gets absolute priority) and *"ostavi mi i zvuk preko Line Out i FRONT na kucistu ako HDMI zvuk zakaze"* (keep line out and the front jack in case HDMI fails).

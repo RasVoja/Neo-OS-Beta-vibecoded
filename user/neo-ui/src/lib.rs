@@ -986,12 +986,10 @@ impl<const N: usize, const M: usize> Ui<N, M> {
             Class::Link => p.text(r.0, r.1, self.label(id), Role::Accent),
             Class::Button => {
                 p.frame(r, line);
-                p.text(
-                    r.0 + (r.2 - chars(self.text(id)) * cw(r, self.min_size(id, &LETTERS))) / 2,
-                    r.1,
-                    self.text(id),
-                    ink,
-                );
+                let unit = cw(r, self.min_size(id, &LETTERS));
+                // On the desk the label sits in the middle of the taller button.
+                let lh = if unit > 1 { 16 } else { 1 };
+                p.text(r.0 + (r.2 - chars(self.text(id)) * unit) / 2, r.1 + (r.3 - lh).max(0) / 2, self.text(id), ink);
             }
             Class::Check => {
                 let on = self.get(id, A_VALUE) == Some(1);
