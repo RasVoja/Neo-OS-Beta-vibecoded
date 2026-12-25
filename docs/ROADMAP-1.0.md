@@ -107,7 +107,33 @@ The totals do not change: 429 to 434 stay 4.6 pm (2.9 now, 1.7 later), and the P
 | 2 | A1 **AmigaOS API layer** from AROS (exec, dos, intuition, graphics, icon, workbench), hosted on Neo: Amiga programs rebuilt from source run natively | 1003 | APL 1.1, separate program | the move to Genode (decision 0001); the hosted part can be studied and prototyped before | 60 pm |
 | 3 | A7 **Scalos**: a classic Amiga desk with its icon handling and plugins, as an option beside the Neo desk | 1009 | BSD, GPL-2.0, LGPL-2.0 (settled file by file) | A1 | 8 pm |
 
-What can be coded right after round 44: 1014. A1 is planned and prototyped next, and built for real after Genode; Scalos comes on top of it. These steps were already in 1.0, so the total does not change; only the order does. Gramophone's Production follows 1014.
+What can be coded right after round 44: 1014. A1 is planned and prototyped next, and built for real after Genode; Scalos comes on top of it. These steps were already in 1.0, so the total does not change; only the order does. Gramophone's Production follows 1014 and the MorphOS round below.
+
+**Round 45: everything from MorphOS still not coded** (owner, 25 December 2026, 13:04 Belgrade: *"Put everything not coded into the next round"*). Read as the MorphOS list, steps 759 to 778 and 786 (docs/MORPHOS); it comes right after round 44 and the System 7 check (1014), before the AROS API. No new step numbers. Assumption: the 1.1 steps of the list (766 Sheet half, 767, 774, 775, 778, 786) are pulled forward the way Quill's and NeoFilm's were, and like them are not counted in the 1.0 percent.
+
+| Step | Still open (first parts were coded in rounds 2 to 13) | Without the Linux box | Version | About (open part) |
+| --- | --- | --- | --- | --- |
+| 759 | spelling as a red line in every Neo Kit text field, suggestions on right click, the dictionary files | yes | 1.0 | 1 pm |
+| 760 | Quill page tools: table of contents, bookmarks, cross-references, comments, footnotes, symbol and emoji picker | yes | 1.0 | 1.5 pm |
+| 761 | the Sheet view in DreamCatcher tables (formulas, cell types, sort), a window for `SHEET` | yes (IronCalc later) | 1.0 | 1.5 pm |
+| 762 | *Settings for this…* direct links from every program | yes | 1.0 | 0.3 pm |
+| 763 | `IMAGE WRITE` to a stick with a SHA-256 check, the Disks page in Caretaker, the Lamp on the Bar | yes | 1.0 | 0.8 pm |
+| 764 | Note column and *Hidden files* in Cabinet, F-keys | partly (Cabinet window) | 1.0 | 0.4 pm |
+| 765 | Miri and sanitizers in CI, the Generalka label in `VER` | yes | 1.0 | 0.3 pm |
+| 768 | a password or PIN per profile, hidden notifications on the lock screen | yes | 1.0 | 0.5 pm |
+| 769 | a frosted window with a snowflake while paused, *Pause* on the Bar button | yes | 1.0 | 0.2 pm |
+| 770 | the Startup Editor page for event scripts, battery low and blank events | yes | 1.0 | 0.3 pm |
+| 771 | select and copy any text on screen, *Copy the whole message*, as Latin or Cyrillic | yes | 1.0 | 0.4 pm |
+| 772 | 7z, TAR, LHA, LZX and ADF as folders (ZIP is done) | yes (TAR, LHA, ADF in Rust first) | 1.0 | 0.8 pm |
+| 773 | *Copy link* on Prefs pages and folders | yes | 1.0 | 0.1 pm |
+| 776 | the commands of the list not yet in Neo DOS | yes | 1.0 | 0.3 pm |
+| 777 | the TLSF timing test in CI | yes | 1.0 | 0.2 pm |
+| 766, 767 | Sheet ODS and full XLSX; CardDAV and CalDAV | yes | 1.1, early | 9.5 pm |
+| 774, 775 | shared keyboard and mouse (Input Leap) and Wake-on-LAN; the macro recorder in every program | yes | 1.1, early | 3.5 pm |
+| 778 | one sensors interface | yes | 1.1, early | 1.5 pm |
+| 786 | VNC server and RDP/VNC client | the client needs the Linux box (FreeRDP) | 1.1, early | 3 pm |
+
+The 1.0 part is about 9 pm of the steps' existing estimates (no change to the total); the early 1.1 part about 17.5 pm, counted in 1.1 as before. It may take more than one coding round; the order is the table's.
 
 What moves: the 1.1 parts of Quill and NeoFilm (about 11 pm) and the part of 735 and 736 for those two programs (about 2 pm) move into 1.0, so 1.0 grows by about 13 pm (plus 2 pm for the new step 1390) and 1.1 shrinks by the same. NeoFilm Pro (1099 to 1101, Kdenlive) stays in 1.3. The other rounds wait until rows 1 to 9 are done. After the next change (00:32) Gramophone with Production also moves from 1.1 into 1.0 (about 12 pm), as do NeoFilm's part of 728 and the parts of 658, 659, 661. NeoFilm on the owner's WRX80 depends on the Linux box with Wayland working on the Intel Arc B580, so the first ISO with it is a test above all.
 

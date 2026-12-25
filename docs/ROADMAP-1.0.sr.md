@@ -107,7 +107,33 @@ Zbirovi se ne menjaju: 429 do 434 ostaju 4,6 č-m (2,9 sada, 1,7 kasnije), a Pum
 | 2 | A1 **sloj AmigaOS API-ja** iz AROS-a (exec, dos, intuition, graphics, icon, workbench) na Neo-u: Amiga programi prevedeni iz izvornog koda rade direktno | 1003 | APL 1.1, zaseban program | prelazak na Genode (odluka 0001); deo koji radi na Neo-u može da se prouči i proba ranije | 60 č-m |
 | 3 | A7 **Scalos**: klasičan Amiga sto sa svojim ikonama i dodacima, kao izbor pored Neo stola | 1009 | BSD, GPL-2.0, LGPL-2.0 (po fajlu) | A1 | 8 č-m |
 
-Šta može da se kodira odmah posle runde 44: 1014. A1 se planira i proba sledeći, a pravi posle Genode-a; Scalos dolazi na njega. Ovi koraci su već bili u 1.0, pa se zbir ne menja, samo red. Produkcija u Gramofonu ide posle 1014.
+Šta može da se kodira odmah posle runde 44: 1014. A1 se planira i proba sledeći, a pravi posle Genode-a; Scalos dolazi na njega. Ovi koraci su već bili u 1.0, pa se zbir ne menja, samo red. Produkcija u Gramofonu ide posle 1014 i MorphOS runde ispod.
+
+**Runda 45: sve iz MorphOS-a što još nije kodirano** (vlasnik, 25. decembar 2026, 13:04 po beogradskom vremenu: *„Ubaci sve nekodirano u narednu rundu”*). Shvaćeno kao MorphOS spisak, koraci 759 do 778 i 786 (docs/MORPHOS); ide odmah posle runde 44 i provere System 7 (1014), pre AROS API-ja. Novih brojeva koraka nema. Pretpostavka: koraci iz 1.1 sa spiska (Sheet polovina 766, 767, 774, 775, 778, 786) povlače se ranije kao kod Pera i NeoFilm-a, i kao i oni ne ulaze u procenat za 1.0.
+
+| Korak | Još otvoreno (prvi delovi kodirani u rundama 2 do 13) | Bez Linux kutije | Verzija | Oko (otvoreni deo) |
+| --- | --- | --- | --- | --- |
+| 759 | pravopis kao crvena linija u svakom Neo Kit polju za tekst, predlozi na desni klik, fajlovi rečnika | da | 1.0 | 1 č-m |
+| 760 | alati za stranu u Peru: sadržaj, obeleživači, unakrsne veze, komentari, fusnote, birač simbola i emodžija | da | 1.0 | 1,5 č-m |
+| 761 | prikaz *Tablica* u DreamCatcher tabelama (formule, vrste ćelija, sortiranje), prozor za `SHEET` | da (IronCalc kasnije) | 1.0 | 1,5 č-m |
+| 762 | direktne veze *Podešavanja za ovo…* iz svakog programa | da | 1.0 | 0,3 č-m |
+| 763 | `IMAGE WRITE` na stik sa SHA-256 proverom, strana Diskovi u Domaru, Lampica na Traci | da | 1.0 | 0,8 č-m |
+| 764 | kolona Beleška i *Skriveni fajlovi* u Ormaru, F-tasteri | delom (prozor Ormara) | 1.0 | 0,4 č-m |
+| 765 | Miri i sanitajzeri u CI, oznaka Generalka u `VER` | da | 1.0 | 0,3 č-m |
+| 768 | lozinka ili PIN po profilu, skrivena obaveštenja na zaključanom ekranu | da | 1.0 | 0,5 č-m |
+| 769 | zamrznut prozor sa pahuljicom dok je pauziran, *Pauza* na dugmetu Trake | da | 1.0 | 0,2 č-m |
+| 770 | strana Uređivača starta za skripte događaja, događaji slaba baterija i prazan ekran | da | 1.0 | 0,3 č-m |
+| 771 | izbor i kopiranje bilo kog teksta na ekranu, *Kopiraj celu poruku*, latinicom ili ćirilicom | da | 1.0 | 0,4 č-m |
+| 772 | 7z, TAR, LHA, LZX i ADF kao fascikle (ZIP je gotov) | da (prvo TAR, LHA, ADF u Rust-u) | 1.0 | 0,8 č-m |
+| 773 | *Kopiraj vezu* na stranama Podešavanja i fasciklama | da | 1.0 | 0,1 č-m |
+| 776 | naredbe sa spiska koje još nisu u Neo DOS-u | da | 1.0 | 0,3 č-m |
+| 777 | TLSF test vremena u CI | da | 1.0 | 0,2 č-m |
+| 766, 767 | Sheet ODS i puni XLSX; CardDAV i CalDAV | da | 1.1, ranije | 9,5 č-m |
+| 774, 775 | deljena tastatura i miš (Input Leap) i Wake-on-LAN; snimač makroa u svakom programu | da | 1.1, ranije | 3,5 č-m |
+| 778 | jedan interfejs za senzore | da | 1.1, ranije | 1,5 č-m |
+| 786 | VNC server i RDP/VNC klijent | klijent traži Linux kutiju (FreeRDP) | 1.1, ranije | 3 č-m |
+
+Deo za 1.0 je oko 9 č-m od postojećih procena koraka (zbir se ne menja); rani deo iz 1.1 oko 17,5 č-m, broji se u 1.1 kao i ranije. Može da zauzme više od jedne runde kodiranja; red je red u tabeli.
 
 Šta se pomera: delovi Pera i NeoFilm-a iz 1.1 (oko 11 č-m) i deo 735 i 736 za ta dva programa (oko 2 č-m) prelaze u 1.0, pa je 1.0 veći za oko 13 č-m (plus 2 č-m za novi korak 1390), a 1.1 manji za isto toliko. NeoFilm Pro (1099 do 1101, Kdenlive) ostaje u 1.3. Ostale runde čekaju dok se redovi 1 do 9 ne završe. Posle sledeće izmene (00:32) i Gramofon sa Produkcijom prelazi iz 1.1 u 1.0 (oko 12 č-m), kao i NeoFilm deo 728 i delovi 658, 659, 661. NeoFilm na vlasnikovom WRX80 zavisi od toga da Linux kutija sa Waylandom radi na Intel Arc B580, pa je prvi ISO sa njim pre svega test.
 
