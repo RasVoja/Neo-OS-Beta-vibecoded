@@ -4416,6 +4416,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 45 of 25 December 2026: ideas from GEOS, coded early (1066, 1067, 1068, 1070)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Scrap albums (1066, G1) | `CLIPS ALBUM`: named albums of clips, leafed page by page, kept after a restart | one plain file `DH0:system/albums.list`, a page per line |
+| Desk accessories (1067, G2) | `ACCESSORY` and Neo menu › Tools › Desk accessories: Calculator, Notes, Clock, Calendar, Clips, Albums, Prefs | one list, the same from every program |
+| Mail merge (1068, G3, text part) | `MERGE <letter> WITH <table.csv>`: one letter per row; `MERGE LABELS` address labels | `{Column}` placeholders, Post of Serbia address order, `PRETEND` |
+| User levels (1070, G5) | `LEVEL USER BEGINNER/INTERMEDIATE/ADVANCED` and Neo menu › Computer › My level | three settings at once: `userlevel`, `expert`, `filmlevel` |
+
+- Where: `user/neodos/src/geos.rs` (new), `main.rs`, `bridges.rs` (the CSV reader shared), `user/display/src/main.rs` (menu items); REAL-PC-TEST 4dq.
+- Tested in QEMU in Neo DOS: albums (add, leaf, pick), accessories, mail merge to letters and labels, the levels. Not tested: on the WRX80; pictures in albums (not yet), the accessories as small windows over a program (they open in Neo DOS for now), mail merge in Quill and Letter windows (only the command so far).
+- These are 1.1 steps coded early (the owner put them in the next free round): about 150 h, **not counted** toward 1.0. Running total stays about 254.2 person-months, 4.75 %. Still open from round 45: 1069 font editor, 1078 promotion materials (with the promo work at 5 %), 1074 to 1077 (1.3, they need Quill page mode, Collection forms, the game pad step 1391 and DOSBox in Arcade).
+
 ## Round 44 of 25 December 2026: eye candy without the 3D driver, Gramophone's analogue gadgets (429a to 433a, 996)
 
 | Part | End user | Power user |

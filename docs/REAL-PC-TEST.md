@@ -605,6 +605,22 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4dq. Ideas from GEOS: scrap albums, desk accessories, mail merge, your level (25 December 2026, round 45)
+
+For the update after S-178. **Write down your BitLocker key before the test.** About 5 minutes, in Neo DOS.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `CLIPS ALBUM ADD Recipes Sarma`, then `CLIPS ALBUM ADD Recipes Gibanica`, then `CLIPS ALBUM` | `Album Recipes now has pages: 2.`; the list shows Recipes with 2 pages |
+| 2 | `CLIPS ALBUM Recipes 2`, then `CLIPS ALBUM PICK Recipes 1` and Ctrl+V in a text field | page 2/2 shows Gibanica; Ctrl+V types Sarma |
+| 3 | Restart, `CLIPS ALBUM Recipes` | the album is still there (DH0:system/albums.list) |
+| 4 | `ACCESSORY`, then `ACCESSORY calculator 2+3`; Neo menu › Tools › Desk accessories | the list of seven; 5; the same list from the menu |
+| 5 | Make a table `DH0:a.csv` (header `name,surname,street,postcode,city`) and a letter `DH0:p.txt` with `Dear {name}`; `MERGE DH0:p.txt WITH DH0:a.csv`, `TYPE DH0:p-1.txt` | one letter per row, the name filled in |
+| 6 | `MERGE LABELS DH0:a.csv TO DH0:labels.txt`, `TYPE DH0:labels.txt` | labels in the Post of Serbia's order: name, street, postcode and place |
+| 7 | `LEVEL USER BEGINNER`, then `PREFS`, then `LEVEL USER INTERMEDIATE` | Beginner shows the twelve commands to start with; PREFS without the expert rows; back to usual |
+
+Same as a list: 1) albums; 2) leaf and pick; 3) kept after a restart; 4) accessories; 5) mail merge; 6) labels; 7) user level.
+
 ## 4dp. Eye candy without the 3D driver, and Gramophone's VU meter (25 December 2026, round 44)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.

@@ -104,11 +104,11 @@ Spisak koji se dodaje na *Inspired by* strane i u Commodore deo [COMING-FROM.sr.
 
 | Korak | Ideja | Verzija |
 | --- | --- | --- |
-| 1066 | G1 Albumi isečaka u Isečcima | 1.1 |
-| 1067 | G2 Dodaci stola u svakom programu | 1.1 |
-| 1068 | G3 Spajanje pošte u Peru i Pismu | 1.1 |
+| 1066 | G1 Albumi isečaka u Isečcima | 1.1 (prvi deo kodiran, runda 45) |
+| 1067 | G2 Dodaci stola u svakom programu | 1.1 (prvi deo kodiran, runda 45) |
+| 1068 | G3 Spajanje pošte u Peru i Pismu | 1.1 (naredba kodirana, runda 45) |
 | 1069 | G4 Editor bitmap fontova u Theme SDK-u | 1.1 |
-| 1070 | G5 Nivoi korisnika u svakom programu | 1.1 |
+| 1070 | G5 Nivoi korisnika u svakom programu | 1.1 (prvi deo kodiran, runda 45) |
 | 1071 | G6 Commodore 64 kutija sa GEOS čarobnjakom | 1.2 |
 | 1072 | G7 Most do pravog Commodore-a u Ormaru | 1.2 |
 | 1073 | G8 Otvaranje GEOS dokumenata | 1.2 |

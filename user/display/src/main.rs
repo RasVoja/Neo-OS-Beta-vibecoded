@@ -3730,6 +3730,11 @@ const MGROUPS: [((&str, &str), &[MAct]); 22] = [
             MAct::X(&MAct::Dos("libstat", ("Biblioteke (LIBS:)", "Libraries (LIBS:)"))),
             MAct::X(&MAct::Dos("profile", ("Profil procesora", "Processor profile"))),
             MAct::X(&MAct::Dos("level", ("Nivo računara (LEVEL)", "This PC's level (LEVEL)"))),
+            // Step 1070 (GEOS G5): beginner, intermediate or advanced.
+            MAct::Dos(
+                "level user",
+                ("Moj nivo (početnik, srednji, napredni)", "My level (beginner, intermediate, advanced)"),
+            ),
         ],
     ),
     (
@@ -3805,6 +3810,9 @@ const MGROUPS: [((&str, &str), &[MAct]); 22] = [
     (
         ("Alati", "Tools"),
         &[
+            // Steps 1067, 1066 (GEOS G2, G1): desk accessories, scrap albums.
+            MAct::Dos("accessory", ("Pomoćni programi", "Desk accessories")),
+            MAct::Dos("clips album", ("Albumi isečaka", "Scrap albums")),
             // Step 852: Guides (neo-guide.library); step 821: Notes.
             MAct::Dos("wizard", ("Vodiči…", "Guides…")),
             MAct::Dos("note list", ("DreamCatcher › Beleške (Win+D)", "DreamCatcher › Notes (Win+D)")),

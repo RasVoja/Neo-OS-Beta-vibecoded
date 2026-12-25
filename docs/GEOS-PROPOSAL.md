@@ -104,11 +104,11 @@ A list to add to the *Inspired by* pages and to the Commodore part of [COMING-FR
 
 | Step | Idea | Version |
 | --- | --- | --- |
-| 1066 | G1 Scrap albums in Clips | 1.1 |
-| 1067 | G2 Desk accessories in every program | 1.1 |
-| 1068 | G3 Mail merge in Quill and Letter | 1.1 |
+| 1066 | G1 Scrap albums in Clips | 1.1 (first part coded, round 45) |
+| 1067 | G2 Desk accessories in every program | 1.1 (first part coded, round 45) |
+| 1068 | G3 Mail merge in Quill and Letter | 1.1 (command coded, round 45) |
 | 1069 | G4 Bitmap font editor in the Theme SDK | 1.1 |
-| 1070 | G5 User levels in every program | 1.1 |
+| 1070 | G5 User levels in every program | 1.1 (first part coded, round 45) |
 | 1071 | G6 Commodore 64 box with the GEOS wizard | 1.2 |
 | 1072 | G7 Bridge to a real Commodore in Cabinet | 1.2 |
 | 1073 | G8 Open GEOS documents | 1.2 |

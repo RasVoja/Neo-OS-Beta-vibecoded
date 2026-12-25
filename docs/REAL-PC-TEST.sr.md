@@ -605,6 +605,22 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dq. Ideje iz GEOS-a: albumi isečaka, pomoćni programi, spajanje pošte, tvoj nivo (25. decembar 2026, runda 45)
+
+Za osvežavanje posle S-178. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, u Neo DOS-u.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ISECCI ALBUM ADD Recepti Sarma`, pa `ISECCI ALBUM ADD Recepti Gibanica`, pa `ISECCI ALBUM` | `Album Recepti sada ima strana: 2.`; spisak pokazuje Recepti sa 2 strane |
+| 2 | `ISECCI ALBUM Recepti 2`, pa `ISECCI ALBUM PICK Recepti 1` i Ctrl+V u polju za tekst | strana 2/2 pokazuje Gibanica; Ctrl+V kuca Sarma |
+| 3 | Restart, `ISECCI ALBUM Recepti` | album je i dalje tu (DH0:system/albums.list) |
+| 4 | `POMOCNI`, pa `POMOCNI kalkulator 2+3`; Neo meni › Alati › Pomoćni programi | spisak od sedam; 5; isti spisak iz menija |
+| 5 | Napravi tabelu `DH0:a.csv` (zaglavlje `ime,prezime,ulica,postanski broj,mesto`) i pismo `DH0:p.txt` sa `Dragi {ime}`; `SPOJI DH0:p.txt WITH DH0:a.csv`, `TYPE DH0:p-1.txt` | jedno pismo po redu, ime upisano |
+| 6 | `SPOJI NALEPNICE DH0:a.csv TO DH0:nalepnice.txt`, `TYPE DH0:nalepnice.txt` | nalepnice po redu Pošte Srbije: ime, ulica, poštanski broj i mesto |
+| 7 | `NIVO KORISNIK POCETNIK`, pa `PREFS`, pa `NIVO KORISNIK SREDNJI` | Početnik pokazuje dvanaest naredbi za početak; PREFS bez stručnih redova; nazad na obično |
+
+Isto kao spisak: 1) albumi; 2) listanje i uzimanje; 3) ostaje posle restarta; 4) pomoćni programi; 5) spajanje pošte; 6) nalepnice; 7) korisnički nivo.
+
 ## 4dp. Eye candy bez 3D drajvera i VU metar u Gramofonu (25. decembar 2026, runda 44)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na stolu.

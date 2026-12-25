@@ -820,7 +820,7 @@ pub fn starter() {
 
 /// Splits one CSV line into fields (commas or semicolons, quotes kept
 /// together); how many.
-fn fields<'a>(line: &'a str, out: &mut [&'a str; 16]) -> usize {
+pub(crate) fn fields<'a>(line: &'a str, out: &mut [&'a str; 16]) -> usize {
     let sep = if line.contains(';') && !line.contains(',') { b';' } else { b',' };
     let b = line.as_bytes();
     let (mut n, mut start, mut quote) = (0, 0, false);
