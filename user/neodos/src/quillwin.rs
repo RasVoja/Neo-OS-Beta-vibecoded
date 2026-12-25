@@ -40,6 +40,8 @@ const MUTED: u32 = 0x7A7A7A;
 const ACCENT: u32 = 0x2F6FD0;
 const BAR: u32 = 0xE4E2DC;
 const SELECT: u32 = 0xBFD4F2;
+/// The red of a spelling mistake (step 759).
+const MISTAKE: u32 = 0xD03030;
 
 /// Fits the buffer Neo DOS writes a file from in one go.
 const MAX: usize = 46 * 1024;
@@ -348,6 +350,64 @@ pub fn md_inline(s: &str, mut f: impl FnMut(&str, bool)) {
     }
 }
 
+/// Step 759: a red dotted line under every word the spelling check knows
+/// as wrong, in a piece of text drawn from x0 at row y.
+fn underline_mistakes(c: &Canvas, x0: i32, y: i32, text: &str) {
+    let mut col = 0i32;
+    let mut word_start: Option<(i32, usize)> = None;
+    let end_word = |start: Option<(i32, usize)>, upto: usize, col: i32| {
+        if let Some((sc, sb)) = start {
+            if crate::spell::wrong(&text[sb..upto]).is_some() {
+                let mut x = x0 + sc * CW;
+                while x < x0 + col * CW && x < W - 8 {
+                    c.rect(x, y + LH - 2, 2, 1, MISTAKE);
+                    x += 3;
+                }
+            }
+        }
+    };
+    for (bi, ch) in text.char_indices() {
+        if ch.is_alphabetic() {
+            if word_start.is_none() {
+                word_start = Some((col, bi));
+            }
+        } else {
+            end_word(word_start.take(), bi, col);
+        }
+        col += 1;
+    }
+    end_word(word_start, text.len(), col);
+}
+
+/// F7 (step 759): the word at the cursor, if the check knows it as wrong,
+/// becomes the right one. True when it changed.
+fn fix_word_at_cursor(doc: &mut Doc) -> bool {
+    let t = doc.text();
+    let at = doc.at.min(t.len());
+    let s = t[..at].char_indices().rev().take_while(|(_, c)| c.is_alphabetic()).last().map_or(at, |(i, _)| i);
+    let e = t[at..].char_indices().find(|(_, c)| !c.is_alphabetic()).map_or(t.len(), |(i, _)| at + i);
+    if s >= e {
+        return false;
+    }
+    let Some(right) = crate::spell::wrong(&t[s..e]) else { return false };
+    let upper = t[s..e].chars().next().is_some_and(|c| c.is_uppercase());
+    doc.delete(s, e);
+    let mut buf = [0u8; 64];
+    let mut n = 0;
+    for (k, ch) in right.chars().enumerate() {
+        let ch = if k == 0 && upper { ch.to_uppercase().next().unwrap_or(ch) } else { ch };
+        let mut b = [0u8; 4];
+        let enc = ch.encode_utf8(&mut b).as_bytes();
+        if n + enc.len() > buf.len() {
+            break;
+        }
+        buf[n..n + enc.len()].copy_from_slice(enc);
+        n += enc.len();
+    }
+    doc.insert(&buf[..n]);
+    true
+}
+
 fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, view: &View) {
     c.rect(0, 0, W, H, PAGE);
     // With a selection every line is shown as it is, so the marked letters
@@ -386,6 +446,9 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, vie
                     }
                     _ => (INK, 8, 1),
                 };
+                if style == 0 && !body.contains('*') {
+                    underline_mistakes(c, 8, y0, body);
+                }
                 if scale == 2 {
                     // A heading: in the accent and underlined, so it stands out.
                     let cut = body.char_indices().nth(COLS / 2).map_or(body.len(), |x| x.0);
@@ -415,6 +478,7 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, vie
                             }
                         }
                         c.text(8, y, &rest[..cut], 1, INK);
+                        underline_mistakes(c, 8, y, &rest[..cut]);
                     }
                     off += cut;
                     rest = &rest[cut..];
@@ -486,7 +550,7 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, vie
 /// F1 in Quill's window (step 733): the keys, in a box over the text; any
 /// key closes it. The whole chapter is in the manual (step 734).
 fn draw_help(c: &Canvas) {
-    let lines: [(&str, &str); 15] = [
+    let lines: [(&str, &str); 16] = [
         ("Pero: pomoć (F1)", "Quill: help (F1)"),
         ("Piši; Enter je nov red, Tab četiri razmaka.", "Type; Enter starts a line, Tab is four spaces."),
         ("Strelice, Home, End: kursor.", "Arrows, Home, End: the cursor."),
@@ -497,6 +561,7 @@ fn draw_help(c: &Canvas) {
         ("Ctrl+strelice: po rečima; klik: kursor tamo.", "Ctrl+arrows: by words; a click: the cursor there."),
         ("Ctrl+E izvoz (PDF, EPUB, HTML); Ctrl+O naslovi.", "Ctrl+E export (PDF, EPUB, HTML); Ctrl+O headings."),
         ("Ctrl+B **jako**, Ctrl+K [link]().", "Ctrl+B **bold**, Ctrl+K [link]()."),
+        ("Crveno tačkasto: greška; F7 je ispravlja.", "Red dots: a mistake; F7 fixes it."),
         (
             "Markdown: # naslov, - stavka, **jako**, [tekst](adresa).",
             "Markdown: # heading, - item, **bold**, [text](address).",
@@ -850,6 +915,14 @@ pub fn open(shell: &mut Shell, file: &str) {
                             esc = 3;
                             continue;
                         }
+                        (3 | 6, b'V' | b'~') => {
+                            // F7 (ESC O V from the desk): fix the word at the cursor.
+                            if fix_word_at_cursor(&mut doc) {
+                                note = tr_static("Ispravljeno (F7).", "Fixed (F7).");
+                            } else {
+                                note = tr_static("Ovde nema poznate greške.", "No known mistake here.");
+                            }
+                        }
                         (3, b'P') => help = !help,
                         (3, b'Q') => manual = Some(0),
                         (3, _) => {}
@@ -863,7 +936,12 @@ pub fn open(shell: &mut Shell, file: &str) {
                             continue;
                         }
                         (5, b'~') => help = !help,
-                        (4 | 5, _) => {}
+                        (4, b'8') => {
+                            // ESC [ 1 8 ~ is F7 on a terminal.
+                            esc = 6;
+                            continue;
+                        }
+                        (4 | 5 | 6, _) => {}
                         _ if help => help = false,
                         (2, k @ (b'A' | b'B' | b'C' | b'D' | b'H' | b'F')) => {
                             if shift {

@@ -3611,6 +3611,12 @@ expect "^Desk accessories (the same from every program):"
 expect "^5[[:space:]]*$"
 expect "^Your level: Beginner"
 expect "^Your level: Intermediate"
+# Round 46 (773): LINK COPY puts the link in the clipboard.
+input='link copy prefs sound\rclips\rendcli\r'
+boot "neo.shell"
+input=""
+expect "^neo:prefs/sound"
+expect "^The link is in the clipboard"
 
 # Steps 1378 and 1379: Neo awards (TROPHY) and Arena 22: Day One. The
 # list before anything is earned, the switch, the game without a screen

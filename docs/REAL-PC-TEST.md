@@ -605,6 +605,20 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4dr. MorphOS round, part one: TAR and Amiga floppies as folders, Copy link, spelling in Quill (25 December 2026, round 46)
+
+**Write down your BitLocker key before the test.** About 5 minutes. You need a stick with a `.tar` file and an Amiga `.adf` floppy image (Workbench or any game disk).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `DIR USB0:<file>.tar/`, then `TYPE USB0:<file>.tar/<a text file inside>` | the archive's files and folders like a drawer; the text printed |
+| 2 | `DIR USB0:<disk>.adf/`, then `DIR USB0:<disk>.adf/S` and `TYPE USB0:<disk>.adf/S/Startup-Sequence` | *Floppy <name> (OFS or FFS)*, the files; the Amiga start script printed (photo) |
+| 3 | `LINK COPY PREFS sound`, then Ctrl+V in a text field | `neo:prefs/sound`; the link is in the clipboard |
+| 4 | In Quill write `neznam predhodno`, look at the words | red dots under both |
+| 5 | Put the cursor in `neznam` and press F7 | it becomes `ne znam`; the note *Fixed (F7)* |
+
+Same as a list: 1) tar as a folder; 2) Amiga floppy as a folder; 3) Copy link; 4) red dots; 5) F7.
+
 ## 4dq. Ideas from GEOS: scrap albums, desk accessories, mail merge, your level (25 December 2026, round 45)
 
 For the update after S-178. **Write down your BitLocker key before the test.** About 5 minutes, in Neo DOS.

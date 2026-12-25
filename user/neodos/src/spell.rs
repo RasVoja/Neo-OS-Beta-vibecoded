@@ -135,7 +135,7 @@ const YAT: [(&str, &str); 30] = [
     ("lečiti", "liječiti"),
 ];
 
-fn wrong(word: &str) -> Option<&'static str> {
+pub(crate) fn wrong(word: &str) -> Option<&'static str> {
     if let Some(r) = WORDS.iter().find(|(w, _)| same(w, word)).map(|(_, r)| *r) {
         return Some(r);
     }

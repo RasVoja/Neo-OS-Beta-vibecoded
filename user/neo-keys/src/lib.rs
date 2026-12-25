@@ -39,6 +39,8 @@ const PAGE_DOWN: u16 = 109;
 const F1: u16 = 59;
 const F2: u16 = 60;
 const F4: u16 = 62;
+/// F7, the spelling key (step 759).
+const F7: u16 = 65;
 const F10: u16 = 68;
 const TAB: u16 = 15;
 /// The Menu key, right of the right Win key (KEY_COMPOSE in Linux).
@@ -434,6 +436,9 @@ impl Keys {
             // them, except Alt+F4, the desk's close (step 1357).
             F4 if self.alt => b"",
             F2..=F4 => &[b"\x1bOQ", b"\x1bOR", b"\x1bOS"][(code - F1 - 1) as usize][..],
+            // F7 fixes the word at the cursor in Quill (step 759); three
+            // bytes like F2 to F4, so it fits the same short sequence.
+            F7 => b"\x1bOV",
             _ => b"",
         };
         if !seq.is_empty() {

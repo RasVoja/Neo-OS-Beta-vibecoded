@@ -511,6 +511,12 @@ pub fn link(arg: &str) {
         );
         return;
     }
+    // LINK COPY ... (step 773): the same link, straight into the clipboard,
+    // so Copy link works for a Prefs page or a folder from anywhere.
+    let (copy, arg) = match arg.split_once(' ') {
+        Some((c, r)) if c.eq_ignore_ascii_case("copy") || c.eq_ignore_ascii_case("kopiraj") => (true, r.trim()),
+        _ => (false, arg),
+    };
     let (first, rest) = arg.split_once(' ').unwrap_or((arg, ""));
     let (kind, what) = if first.eq_ignore_ascii_case("prefs") {
         ("prefs", rest.trim())
@@ -519,13 +525,25 @@ pub fn link(arg: &str) {
     } else {
         ("dos", arg)
     };
-    print!("neo:{}/", kind);
+    let mut out = neo_rt::lang::Txt::new();
+    out.push("neo:");
+    out.push(kind);
+    out.push("/");
     for c in what.chars() {
         match c {
-            ' ' => print!("+"),
-            '%' | '+' | '"' | '#' | '?' => print!("%{:02X}", c as u32),
-            _ => print!("{}", c),
+            ' ' => out.push("+"),
+            '%' | '+' | '"' | '#' | '?' => {
+                let _ = core::fmt::Write::write_fmt(&mut out, format_args!("%{:02X}", c as u32));
+            }
+            _ => {
+                let mut b = [0u8; 4];
+                out.push(c.encode_utf8(&mut b));
+            }
         }
     }
-    println!();
+    println!("{}", out.as_str());
+    if copy {
+        crate::clip::set(out.as_str().as_bytes());
+        println!("{}", tr("Link je u ostavi (Ctrl+V ga kuca).", "The link is in the clipboard (Ctrl+V types it)."));
+    }
 }

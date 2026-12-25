@@ -33,7 +33,7 @@ fn why(e: Error) -> crate::Txt {
     }
 }
 
-fn load(shell: &Shell, name: &str) -> Option<&'static [u8]> {
+pub(crate) fn load(shell: &Shell, name: &str) -> Option<&'static [u8]> {
     let big = crate::disc::big();
     let top = &mut big[HALF..];
     match shell.read_all(name, top) {

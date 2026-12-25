@@ -89,6 +89,7 @@
 
 mod access;
 mod appspeed;
+mod archives;
 mod arena22;
 mod basic;
 mod bridges;
@@ -5958,13 +5959,13 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         // Step 772c: DIR <file.zip>/ goes into the archive like a drawer.
         if bridges::image_as_folder(arg, false) {
             run_queued(shell, hist, depth);
-        } else if !zip::as_folder(shell, arg, false) {
+        } else if !zip::as_folder(shell, arg, false) && !archives::as_folder(shell, arg, false) {
             shell.dir(arg);
         }
     } else if is("type") || is("cat") {
         if bridges::image_as_folder(arg, true) {
             run_queued(shell, hist, depth);
-        } else if !zip::as_folder(shell, arg, true) {
+        } else if !zip::as_folder(shell, arg, true) && !archives::as_folder(shell, arg, true) {
             shell.type_file(arg);
         }
     } else if cmd.starts_with('!') {

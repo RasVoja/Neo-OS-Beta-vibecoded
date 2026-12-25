@@ -605,6 +605,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dr. MorphOS runda, prvi deo: TAR i Amiga diskete kao fascikle, Kopiraj link, pravopis u Quill-u (25. decembar 2026, runda 46)
+
+**Zapiši BitLocker ključ pre testa.** Oko 5 minuta. Treba ti stik sa `.tar` fajlom i Amiga slikom diskete `.adf` (Workbench ili bilo koja igra).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `DIR USB0:<fajl>.tar/`, pa `TYPE USB0:<fajl>.tar/<tekst unutra>` | fajlovi i fascikle arhive kao fioka; tekst ispisan |
+| 2 | `DIR USB0:<disk>.adf/`, pa `DIR USB0:<disk>.adf/S` i `TYPE USB0:<disk>.adf/S/Startup-Sequence` | *Disketa <ime> (OFS ili FFS)*, fajlovi; Amiga skripta za start ispisana (slika) |
+| 3 | `LINK COPY PREFS sound`, pa Ctrl+V u polju za tekst | `neo:prefs/sound`; link je u ostavi |
+| 4 | U Quill-u napiši `neznam predhodno`, pogledaj reči | crvene tačkice ispod obe |
+| 5 | Stavi kursor u `neznam` i pritisni F7 | postaje `ne znam`; poruka *Ispravljeno (F7)* |
+
+Isto kao spisak: 1) tar kao fascikla; 2) Amiga disketa kao fascikla; 3) Kopiraj link; 4) crvene tačkice; 5) F7.
+
 ## 4dq. Ideje iz GEOS-a: albumi isečaka, pomoćni programi, spajanje pošte, tvoj nivo (25. decembar 2026, runda 45)
 
 Za osvežavanje posle S-178. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, u Neo DOS-u.

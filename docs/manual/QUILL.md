@@ -36,6 +36,7 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 | Shift+arrows, Ctrl+A | select, select all (typing replaces the selection) |
 | Ctrl+C, Ctrl+X, Ctrl+V | copy, cut, paste (the system clipboard, shared with Neo DOS); with nothing selected, Ctrl+C copies the line |
 | Ctrl+U, Ctrl+R | undo, redo (six steps; a run of typing is one step). Not Ctrl+Z or Ctrl+Y: Z and Y change place between Serbian and English keyboards |
+| F7 | fixes the word at the cursor when it is underlined with red dots (a known spelling mistake, SPELL LIST shows them) |
 | Ctrl+F, Ctrl+G | find (type, Enter for the next, Esc ends), find the next |
 | In the find line: Tab, Enter, Ctrl+A | Tab goes to *Replace with*; Enter replaces the found word and finds the next; Ctrl+A replaces all (one undo step) |
 | Ctrl+Left, Ctrl+Right | a word back, a word on |
