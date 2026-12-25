@@ -605,6 +605,22 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dj. Sopstveni prozor NeoFilm-a (25. decembar 2026, runda 38)
+
+Za update S-177. **Zapiši BitLocker ključ pre testa.** Oko 8 minuta, na radnom stolu. Prvo stavi jedan ili dva kratka videa u `DH0:Videos/` i WAV u `DH0:Music/` (COMEOVER WINDOWS ili USB fleš).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `VIDEO TITLE SLAVA Srećna slava`, pa Neo meni › Programi › Slike i znanje › NeoFilm | taman prozor: levo klipovi sa dužinama, prikaz, trake V i A (slika) |
+| 2 | Enter na video, Dole, Enter na muziku | delovi na V i A, dugi koliko klipovi |
+| 3 | `FILM LEVEL FULL`, opet otvori NeoFilm, Enter na naslov | traka T sa naslovom; kad je glava na njemu, prikaz pokazuje *Srećna slava* |
+| 4 | Tab, desna strelica pet puta, S; pa Del | video isečen na 5 s; Del izbacuje deo i praznina se zatvara; Ctrl+U ga vraća |
+| 5 | F1, pa Esc | tasteri; Esc zatvara samo pomoć |
+| 6 | Ctrl+E, zatvori sa Esc, pa `TYPE DH0:Videos/film.mlt` | poruka *Izvezeno*; fajl je MLT XML; otvori ga u Shotcut-u na Windows-u (kopiraj `DH0:Videos/` sa klipovima) |
+| 7 | `FILM LOOK SIMPLE OFF`, otvori NeoFilm | svetle boje stola |
+
+Isto kao spisak: 1) prozor; 2) klipovi na trakama; 3) traka naslova; 4) rez, izbacivanje, poništavanje; 5) pomoć; 6) izvoz za Shotcut; 7) običan izgled.
+
 ## 4di. Zvuk Arene 22 ima prednost (25. decembar 2026, runda 37)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 4 minuta, sa USB zvukom WRX80 (zvučnici ili slušalice).

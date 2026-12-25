@@ -605,6 +605,22 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4dj. NeoFilm's own window (25 December 2026, round 38)
+
+For the update S-177. **Write down your BitLocker key before the test.** About 8 minutes, on the desk. Put one or two short videos in `DH0:Videos/` and a WAV in `DH0:Music/` first (COMEOVER WINDOWS or a USB stick).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `VIDEO TITLE SLAVA Srećna slava`, then Neo menu › Programs › Pictures and knowledge › NeoFilm | a dark window: clips on the left with their lengths, the viewer, the V and A tracks (photo) |
+| 2 | Enter on a video, Down, Enter on the music | pieces on V and A, as long as the clips |
+| 3 | `FILM LEVEL FULL`, open NeoFilm again, Enter on the title | the T track with the title; with the playhead on it the viewer shows *Srećna slava* |
+| 4 | Tab, the right arrow five times, S; then Del | the video cut at 5 s; Del takes out the piece and the gap closes; Ctrl+U brings it back |
+| 5 | F1, then Esc | the keys; Esc closes only the help |
+| 6 | Ctrl+E, close with Esc, then `TYPE DH0:Videos/film.mlt` | the note *Exported*; the file is MLT XML; open it in Shotcut on Windows (copy `DH0:Videos/` with the clips) |
+| 7 | `FILM LOOK SIMPLE OFF`, open NeoFilm | the desk's light colours |
+
+Same as a list: 1) window; 2) clips on tracks; 3) title track; 4) cut, take out, undo; 5) help; 6) export for Shotcut; 7) plain look.
+
 ## 4di. Arena 22's sound comes first (25 December 2026, round 37)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 4 minutes, with the USB sound of the WRX80 (speakers or headphones).

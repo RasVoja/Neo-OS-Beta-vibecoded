@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 38 of 25 December 2026: NeoFilm's own window (1092 and 1093, first part; the NeoFilm part of 728)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The window | Programs › NeoFilm or `FILM [<name>]`: clips, viewer, timeline in the dark Editing Room look | 640x400; the bin from DH0:Videos/ (MP4, MOV, MKV, WebM, AVI), DH0:Music/ (WAV) and DH0:Videos/titles/ (.ass); lengths read from the containers |
+| Cutting | Enter puts a clip on its track; S cuts, Del takes out, Space plays, Ctrl+U and Ctrl+R | pieces on V and A follow one another, a title has its place on T; whole copies for undo (8) |
+| Viewer | the clip and the time under the playhead, the title on the picture | the picture itself comes with the video engine (1097) |
+| Keep and export | Ctrl+S, Esc; Ctrl+E for Shotcut | `.neofilm` text project; `.mlt` (MLT XML 7, video and music playlists, a mix, the subtitles filter) and the titles joined in `.ass` at their places |
+| Look and level (1093) | `FILM LOOK SIMPLE ON\|OFF`, `FILM LEVEL QUICK\|FULL` | ENVARC:filmlook, ENVARC:filmlevel |
+| Help | F1 in the window, `MANUAL FILM`, `LEARN FILM`, `HELP FILM` | docs/manual/NEOFILM (SR+EN); F1 goes to the window (display's SELF_HELP) |
+
+- Where: `user/neodos/src/neofilm.rs` (new), `modes.rs` (`video_length`), `main.rs`, `progdocs.rs`, `user/display/src/main.rs` (menu, F1); docs ROADMAP 1092 and 1093, REAL-PC-TEST 4dj, manual/NEOFILM.
+- Tested in QEMU on the desk: a bin of a video, a title and a WAV; Enter three times, Tab, a cut at 5 s, the project kept with 5 pieces, F1 then Esc closing only the help, the title shown on the viewer, Ctrl+E writing `prvi.mlt` and `prvi.ass` (read back with TYPE). Not tested: opening the .mlt in Shotcut or melt (no Linux box here), real videos (QEMU's disk had made-up files; their length falls back to 10 s), the mouse.
+- About 280 h (window 120, project and export 60, bin and lengths 30, look and level 15, help, manual, lesson and docs 35, tests 20; 1.75 person-months). Running total about 248.4 person-months, 4.64 % of 5 350.
+
 ## Round 37 of 25 December 2026: Arena 22's sound comes first (797)
 
 The owner: "Zvuk u Areni 22 neka dobije prioritet, ako nam je USB zvuk omogućen".

@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 12] = [
+pub const PAGES: [Page; 13] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -264,6 +264,27 @@ pub const PAGES: [Page; 12] = [
         keys_help: (
             "Strelice, Enter, Backspace gore, F ravno; PRIRUCNIK SOBA, UCI SOBA, BENCH 25D.",
             "Arrows, Enter, Backspace up, F flat; MANUAL ROOM, LEARN ROOM, BENCH 25D.",
+        ),
+    },
+    Page {
+        keys: &["film", "neofilm"],
+        name: ("NeoFilm", "NeoFilm"),
+        what: (
+            "Mala montažna soba: klipovi u nizu, rez, naslov i muzika, izvoz za Shotcut.",
+            "A small cutting room: clips in a row, a cut, a title and music, an export for Shotcut.",
+        ),
+        based: (
+            "Neo kod (Rust); projekat je tekst, izvoz MLT XML; ugledano na Premiere Elements (Adobe, 2004) i Shotcut (2011).",
+            "Neo's own code (Rust); the project is text, the export MLT XML; modelled on Premiere Elements (Adobe, 2004) and Shotcut (2011).",
+        ),
+        first: [
+            ("FILM otvara prozor; levo su klipovi iz DH0:Videos/ i DH0:Music/.", "FILM opens the window; the clips of DH0:Videos/ and DH0:Music/ are on the left."),
+            ("Enter stavlja klip na traku; Tab vodi na traku, S seče.", "Enter puts a clip on the track; Tab goes to the timeline, S cuts."),
+            ("Ctrl+E piše .mlt za Shotcut; Esc čuva i zatvara.", "Ctrl+E writes an .mlt for Shotcut; Esc keeps and closes."),
+        ],
+        keys_help: (
+            "Tab, strelice, Enter, S, Del, Razmak; F1 pomoć; PRIRUCNIK FILM, UCI FILM.",
+            "Tab, arrows, Enter, S, Del, Space; F1 help; MANUAL FILM, LEARN FILM.",
         ),
     },
 ];
