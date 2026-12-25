@@ -605,6 +605,22 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ee. All windows at a glance (25 December 2026, round 57)
+
+About 2 minutes on the desk; open two or three programs first (Quill, Gramophone, Neo DOS).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Win+Tab | the desk darkens and every window shows small in a grid, its name under it; one is framed (photo) |
+| 2 | Win+Tab again, then Win+arrows | the frame moves to the next window, then left, right, up and down |
+| 3 | Win+Enter | the framed window comes to the front and the view closes |
+| 4 | Win+Tab, then click a picture | that window comes forward |
+| 5 | Win+Tab, then tap the Win key alone | the view closes, nothing else changes |
+| 6 | Alt+Tab | the next window at once, without the view (the quick switch) |
+| 7 | Menu bar › Window › *All windows (Win+Tab)* | Neo DOS shows `windows all` and the view opens |
+
+Same as a list: 1) Win+Tab; 2) Win+Tab and Win+arrows; 3) Win+Enter; 4) a click; 5) the Win key alone; 6) Alt+Tab; 7) Window › All windows.
+
 ## 4ed. Quill with the mouse: buttons, Open and Save as (25 December 2026, round 56)
 
 About 3 minutes; Neo installed on the disk (DH0: must be writable).

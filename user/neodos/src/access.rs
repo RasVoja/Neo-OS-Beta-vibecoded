@@ -198,7 +198,7 @@ pub fn access(arg: &str) {
         println!("{}", tr("Samo tastatura (korak 151):", "The keyboard alone (step 151):"));
         let keys: [(&str, &str, &str); 10] = [
             ("Win", "otvara Neo meni", "opens the Neo menu"),
-            ("Win+Tab", "sledeći prozor", "the next window"),
+            ("Win+Tab", "svi prozori odjednom (Alt+Tab: sledeći)", "all windows at a glance (Alt+Tab: the next)"),
             ("Win+H", "skloni prozor u Traku", "hides the window into the Bar"),
             ("Win+W", "zatvori prozor", "closes the window"),
             ("Win+F", "prozor preko celog ekrana", "the window full screen"),

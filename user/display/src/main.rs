@@ -1814,6 +1814,105 @@ struct Window {
     icon: bool,
 }
 
+/// All windows at a glance (step 1421): the place in the Bar's order of
+/// the lit picture, or -1 while the view is closed.
+static OVERVIEW: core::sync::atomic::AtomicI32 = core::sync::atomic::AtomicI32::new(-1);
+/// Times the view was opened, for the boot test.
+static OVERVIEWS: AtomicU64 = AtomicU64::new(0);
+
+fn overview_open() -> bool {
+    OVERVIEW.load(Ordering::Relaxed) >= 0
+}
+
+/// Columns in the view's grid for `n` windows.
+fn overview_cols(n: usize) -> usize {
+    match n {
+        0..=1 => 1,
+        2..=4 => 2,
+        5..=9 => 3,
+        _ => 4,
+    }
+}
+
+/// Cell `k` of `n` in the view's grid: x, y, w, h (the picture and its
+/// name under it), largest first in rows of up to four.
+fn overview_cell(k: usize, n: usize) -> Rect {
+    let cols = overview_cols(n);
+    let rows = n.div_ceil(cols).max(1);
+    let (top, bottom) = (desk_top() + 40, desk_h() - 41 - 12);
+    let (cw, ch) = ((desk_w() - 40) / cols as i32, (bottom - top) / rows as i32);
+    let (c, r) = ((k % cols) as i32, (k / cols) as i32);
+    (20 + c * cw + 8, top + r * ch + 6, cw - 16, ch - 12)
+}
+
+/// Draws the view over the desk: the desk dimmed, every window small with
+/// its name, the lit one framed in the look's accent.
+fn draw_overview(s: &Screen, windows: &[Option<Window>]) {
+    let sel = OVERVIEW.load(Ordering::Relaxed);
+    if sel < 0 {
+        return;
+    }
+    effects::shade_area(s, (0, desk_top(), desk_w(), desk_h() - 41 - desk_top()), 70);
+    let head = lang::pick_one(
+        "Svi prozori · klik ili Win+Enter dovodi napred, Win+Tab i Win+strelice biraju",
+        "All windows · a click or Win+Enter brings one forward, Win+Tab and Win+arrows choose",
+    );
+    s.text(28, desk_top() + 14, head.as_str(), 1, pal().page);
+    let (order, n) = tasks(windows);
+    for (k, &i) in order[..n].iter().enumerate() {
+        let Some(w) = windows[i] else { continue };
+        let (x, y, cw, ch) = overview_cell(k, n);
+        // The picture keeps the window's shape inside the cell.
+        let (ww, wh) = w.size();
+        let room_h = ch - 22;
+        let scale_num = (cw * 1000 / ww.max(1)).min(room_h * 1000 / wh.max(1)).clamp(50, 1000);
+        let (tw, th) = (ww * scale_num / 1000, wh * scale_num / 1000);
+        let (tx, ty) = (x + (cw - tw) / 2, y + (room_h - th) / 2);
+        s.rect(tx + 4, ty + 4, tw, th, mix(pal().wall_bottom, 0, 1, 2));
+        s.rect(tx, ty, tw, th, pal().page);
+        s.rect(tx, ty, tw, (TITLE_H * scale_num / 1000).max(3), pal().title);
+        if w.content.is_none() {
+            // The welcome window has no picture of its own: its name.
+            let t = lang::pick_one("Dobrodošli", "Welcome");
+            s.text(tx + 8, ty + th / 2 - 8, cut(t.as_str(), ((tw - 16) / 8).max(1) as usize), 1, pal().ink);
+        }
+        if let Some(c) = w.content {
+            // Nearest pixel from the program's own picture.
+            let (vw, vh) = w.view.unwrap_or((c.w, c.h));
+            let (ox, oy) = (tx + 1, ty + (TITLE_H * scale_num / 1000).max(3));
+            let (pw, ph) = ((vw * scale_num / 1000).min(tw - 2), (vh * scale_num / 1000).min(th - (oy - ty) - 1));
+            for row in 0..ph.max(0) {
+                let sy = row * 1000 / scale_num;
+                if sy >= c.h.min(c.cap_h) {
+                    break;
+                }
+                for col in 0..pw.max(0) {
+                    let sx = col * 1000 / scale_num;
+                    if sx >= c.w.min(c.stride) {
+                        break;
+                    }
+                    // Inside the shared block, whose size was checked.
+                    let px = unsafe { c.pixels.add((sy * c.stride + sx) as usize).read_volatile() };
+                    s.put(ox + col, oy + row, px & 0xFF_FFFF);
+                }
+            }
+        }
+        let lit = k as i32 == sel;
+        for t in 0..if lit { 3 } else { 1 } {
+            s.frame(tx - t, ty - t, tw + 2 * t, th + 2 * t, if lit { pal().accent } else { pal().line });
+        }
+        let name = lang::pick_joined(task_name(&w));
+        let shown = cut(name.as_str(), (cw / 8).max(1) as usize);
+        let nx = x + (cw - shown.chars().count() as i32 * 8) / 2;
+        // The name right under its picture.
+        let ny = (ty + th + 6).min(y + ch - 18);
+        if lit {
+            s.rect(nx - 4, ny - 1, shown.chars().count() as i32 * 8 + 8, 18, pal().accent);
+        }
+        s.text(nx, ny, shown, 1, pal().page);
+    }
+}
+
 /// Snap steps and layouts done (step 1420), for the boot test.
 static SNAPS: AtomicU64 = AtomicU64::new(0);
 
@@ -2242,6 +2341,7 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
             s.frame(x, y, w, h, pal().accent);
         }
     }
+    draw_overview(s, windows);
     bar(s, now, windows);
     srbija::guest(s, desk_w(), desk_h());
     dog.draw(s);
@@ -4170,6 +4270,7 @@ const MBAR: [((&str, &str), &[MAct], bool); 5] = [
             MAct::Win(2),
             MAct::Win(4),
             MAct::Win(3),
+            MAct::Dos("windows all", ("Svi prozori (Win+Tab)", "All windows (Win+Tab)")),
             // Snap layouts (step 1420); the halves are Win+arrows.
             MAct::Dos("window snap left", ("Uz levu ivicu (Win+levo)", "To the left half (Win+Left)")),
             MAct::Dos("window snap right", ("Uz desnu ivicu (Win+desno)", "To the right half (Win+Right)")),
@@ -8040,7 +8141,10 @@ fn dog_at() -> Rect {
 /// Her speech bubble, above and left of her, with its tail; also in front.
 /// What the Neo menu's Help says, one after the other.
 const HELP_TIPS: [(&str, &str); 5] = [
-    ("Win+Tab: sledeći prozor. Win+W: zatvori.", "Win+Tab: next window. Win+W: close."),
+    (
+        "Win+Tab: svi prozori, Alt+Tab: sledeći. Win+W: zatvori.",
+        "Win+Tab: all windows, Alt+Tab: the next. Win+W: close.",
+    ),
     ("Win+H umanji prozor, Win+F ceo ekran.", "Win+H minimizes, Win+F a whole screen."),
     ("Kucaj HELP u Neo DOS-u za komande.", "Type HELP in Neo DOS for the commands."),
     ("Shift+Alt+Alt restartuje, kao na Amigi.", "Shift+Alt+Alt restarts, as on the Amiga."),
@@ -8961,8 +9065,25 @@ impl Desk {
         let front = front(&self.windows);
         match k.to_ascii_lowercase() {
             b'\t' => {
-                // The next window in the Bar's order after the front one,
-                // minimized ones too.
+                // Step 1421: Win+Tab shows all windows; again, the next one.
+                let (order, n) = tasks(&self.windows);
+                if n == 0 {
+                    return None;
+                }
+                let sel = OVERVIEW.load(Ordering::Relaxed);
+                let next = if sel >= 0 {
+                    (sel as usize + 1) % n
+                } else {
+                    OVERVIEWS.fetch_add(1, Ordering::Relaxed);
+                    front.and_then(|f| order[..n].iter().position(|&i| i == f)).map_or(0, |k| (k + 1) % n)
+                };
+                OVERVIEW.store(next as i32, Ordering::Relaxed);
+                Some(full_at())
+            }
+            0x15 => {
+                OVERVIEW.store(-1, Ordering::Relaxed);
+                // Alt+Tab: the quick switch, the next window in the Bar's
+                // order after the front one, minimized ones too.
                 let (order, n) = tasks(&self.windows);
                 if n == 0 {
                     return None;
@@ -9000,6 +9121,27 @@ impl Desk {
             }
             b'm' => self.screen_to(None),
             b'n' => self.screen_to(Some(false)),
+            // In the view of all windows (step 1421): the arrows choose,
+            // Enter brings the lit one forward, the Win key alone closes.
+            0x11..=0x14 if overview_open() => {
+                let (_, n) = tasks(&self.windows);
+                let cols = overview_cols(n);
+                let sel = OVERVIEW.load(Ordering::Relaxed) as usize;
+                let to = match k {
+                    0x11 => sel.checked_sub(cols).unwrap_or(sel),
+                    0x12 if sel + cols < n => sel + cols,
+                    0x13 => sel.saturating_sub(1),
+                    0x14 if sel + 1 < n => sel + 1,
+                    _ => sel,
+                };
+                OVERVIEW.store(to as i32, Ordering::Relaxed);
+                Some(full_at())
+            }
+            b'\r' | b'\n' if overview_open() => self.overview_pick(None),
+            0x1E if overview_open() => {
+                OVERVIEW.store(-1, Ordering::Relaxed);
+                Some(full_at())
+            }
             // Win+arrows (step 1420): halves, the whole desk, back; from a
             // half, Up and Down make its quarter.
             0x11..=0x14 => {
@@ -9009,6 +9151,40 @@ impl Desk {
             }
             _ => None,
         }
+    }
+
+    /// Closes the view of all windows (step 1421) and brings forward the
+    /// lit window, or the one clicked at `at` (a click elsewhere only
+    /// closes it).
+    fn overview_pick(&mut self, at: Option<(i32, i32)>) -> Option<Rect> {
+        let sel = OVERVIEW.swap(-1, Ordering::Relaxed);
+        let (order, n) = tasks(&self.windows);
+        let k = match at {
+            Some((px, py)) => (0..n).find(|&k| {
+                let (x, y, w, h) = overview_cell(k, n);
+                (x..x + w).contains(&px) && (y..y + h).contains(&py)
+            }),
+            None => (sel >= 0 && (sel as usize) < n).then_some(sel as usize),
+        };
+        let mut area = full_at();
+        if let Some(k) = k {
+            if let Some(r) = self.bring_back(order[k]) {
+                area = union(area, r);
+            }
+        }
+        Some(area)
+    }
+
+    /// WINDOWS ALL from Neo DOS (step 1421): opens the view, or closes it.
+    fn overview_cmd(&mut self, open: bool) -> Option<Rect> {
+        if !open {
+            OVERVIEW.store(-1, Ordering::Relaxed);
+            return Some(full_at());
+        }
+        if overview_open() {
+            return None;
+        }
+        self.key(b'\t')
     }
 
     /// One Snap step for window `f`: 1 to 3 and 5 to 8 as `snap`, 4 back.
@@ -9157,6 +9333,10 @@ impl Desk {
             });
         SIZE_POINTER.store(over_edge, Ordering::Relaxed);
         self.buttons = buttons;
+        if overview_open() {
+            // The view of all windows takes the clicks (step 1421).
+            return if pressed & 1 != 0 { self.overview_pick(Some((px, py))) } else { None };
+        }
         let (bx, by, bw, bh) = look_box_at();
         if pressed & 1 != 0 && (bx..bx + bw).contains(&px) && (by..by + bh).contains(&py) {
             // The look button: the next look, at once (step 151).
@@ -11589,7 +11769,12 @@ fn neo_main() -> i64 {
                 }
                 neo_rt::SNAP => {
                     // WINDOW SNAP from Neo DOS (step 1420).
-                    if let Some(r) = desk.snap_cmd(m.a0) {
+                    let r = match m.a0 {
+                        20 => desk.overview_cmd(true),
+                        21 => desk.overview_cmd(false),
+                        _ => desk.snap_cmd(m.a0),
+                    };
+                    if let Some(r) = r {
                         add(r);
                     }
                 }
@@ -11821,6 +12006,12 @@ fn neo_main() -> i64 {
                     }
                     say_look(&mut dog);
                     add(union(dog_at(), bubble_at()));
+                }
+                neo_rt::DESK_KEY if m.a0 == 0x1E && overview_open() => {
+                    // The Win key alone closes the view of all windows
+                    // (step 1421) before it opens the Neo menu.
+                    OVERVIEW.store(-1, Ordering::Relaxed);
+                    add(full_at());
                 }
                 neo_rt::DESK_KEY if m.a0 == 0x1E => {
                     // The Win key alone (the owner, 3.12.2026): the Neo menu

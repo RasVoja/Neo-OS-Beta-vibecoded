@@ -298,7 +298,18 @@ pub fn window(arg: &str) {
         (&["big", "veliki", "glavni"], 12, "jedan veliki i dva mala", "one large and two small"),
         (&["four", "cetiri", "četiri", "4"], 13, "četiri četvrtine", "four quarters"),
     ];
-    let pick: Option<(u64, &str, &str)> = if is(first, &["snap", "pribij", "uz"]) {
+    let pick: Option<(u64, &str, &str)> = if is(first, &["all", "svi", "sve"]) {
+        // Step 1421: every window at a glance, as Win+Tab.
+        if is(second, &["off", "ne", "close", "zatvori"]) {
+            Some((21, "pregled zatvoren", "the view is closed"))
+        } else {
+            Some((
+                20,
+                "svi prozori odjednom (klik dovodi napred)",
+                "all windows at a glance (a click brings one forward)",
+            ))
+        }
+    } else if is(first, &["snap", "pribij", "uz"]) {
         places.iter().find(|p| is(second, p.0)).map(|p| (p.1, p.2, p.3))
     } else if is(first, &["layout", "raspored"]) {
         layouts.iter().find(|p| is(second, p.0)).map(|p| (p.1, p.2, p.3))
@@ -313,7 +324,8 @@ pub fn window(arg: &str) {
         None => {
             println!(
                 "WINDOW SNAP LEFT|RIGHT|FULL|BACK|TOPLEFT|TOPRIGHT|BOTTOMLEFT|BOTTOMRIGHT\n\
-                 WINDOW LAYOUT TWO|THREE|BIG|FOUR"
+                 WINDOW LAYOUT TWO|THREE|BIG|FOUR\n\
+                 WINDOWS ALL [OFF]"
             );
             println!(
                 "{}",

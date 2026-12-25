@@ -207,6 +207,11 @@ fn desk_key(b: u8, modifiers: u64) -> bool {
                 | 0x1F
                 // Win+arrows: snap (step 1420).
                 | 0x11..=0x14
+                // Alt+Tab, the quick switch, and Win+Enter in the view of
+                // all windows (step 1421).
+                | 0x15
+                | b'\r'
+                | b'\n'
         )
     {
         return false;

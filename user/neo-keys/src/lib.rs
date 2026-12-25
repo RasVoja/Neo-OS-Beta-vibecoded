@@ -67,6 +67,8 @@ pub const HELP_TAP: u8 = 0x1C;
 /// The bytes Win+Up, Win+Down, Win+Left and Win+Right type, with NEO held:
 /// the kernel hands them to the desk, which snaps the window in front to
 /// the whole screen, back, the left or the right half (step 1420).
+/// Alt+Tab (step 1421): the quick switch, apart from Win+Tab's view.
+pub const QUICK_TAB: u8 = 0x15;
 pub const SNAP_UP: u8 = 0x11;
 pub const SNAP_DOWN: u8 = 0x12;
 pub const SNAP_LEFT: u8 = 0x13;
@@ -366,11 +368,12 @@ impl Keys {
                 self.neo_tap = true;
                 return Some(CLOSE_TAP as char);
             }
-            // Alt+Tab: the next window, as Win+Tab (step 1357, as in
-            // Windows); Alt+Shift+Tab too, so it does not switch the layout.
+            // Alt+Tab: the quick switch to the next window (step 1357, as
+            // in Windows; Alt+Shift+Tab too, so it does not switch the
+            // layout). Win+Tab shows all windows (step 1421).
             TAB if down && self.alt => {
                 self.neo_tap = true;
-                return Some('\t');
+                return Some(QUICK_TAB as char);
             }
             // F1: help for the program in front (step 733).
             F1 if down => {
@@ -509,12 +512,12 @@ mod tests {
     }
 
     #[test]
-    fn alt_tab_is_the_desks_next_window() {
+    fn alt_tab_is_the_desks_quick_switch() {
         let mut k = Keys::default();
         let mut out = [0u8; 4];
         press(&mut k, &[(LALT, true)]);
         let n = k.key_bytes(TAB, true, &mut out);
-        assert_eq!(&out[..n], b"\t");
+        assert_eq!(&out[..n], &[QUICK_TAB]);
         assert!(k.modifiers() & NEO != 0);
         press(&mut k, &[(LALT, false)]);
         assert!(k.modifiers() & NEO == 0);
