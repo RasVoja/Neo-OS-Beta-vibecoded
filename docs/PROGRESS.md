@@ -4416,6 +4416,18 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 41 of 25 December 2026: NeoFilm's buttons and the processor (1093; 658 and 659 early)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Big buttons (1093) | S cut, Del take out, Space play, T title, G guide, Ctrl+E export under the viewer; in the clips Enter, Tab, T, G | a click on the press sends the button's key into the same key path |
+| All cores but one (658, NeoFilm's part, 1.1) | the export never makes the desk stutter | `real_time=-<cores - 1>` in `<name>.render.sh` |
+| Vectors (659, NeoFilm's part, 1.1) | `FILM ENGINE` says AVX2 and AVX-512 | read from the CPU profile (HW_PROFILE) |
+
+- Where: `user/neodos/src/neofilm.rs`; docs ROADMAP 1093, 658, 659, REAL-PC-TEST 4dm, manual/NEOFILM.
+- Tested in QEMU (4 processors, `-cpu max`): *Processor: 4 cores, the export gets 3 … AVX2 yes, AVX-512 no*, the render line with `real_time=-3`, the buttons drawn, a click on *Space play* starting the playhead. Not tested: on the Threadripper, melt itself.
+- About 100 h: 1.0 about 65 h (buttons 40, help, docs and tests 25; 0.4 person-months), plus 658 and 659 NeoFilm parts about 35 h coded early for 1.1 and not counted. Running total about 250.8 person-months, 4.69 % of 5 350.
+
 ## Round 40 of 25 December 2026: NeoFilm titles and the mouse (1096)
 
 | Part | End user | Power user |
