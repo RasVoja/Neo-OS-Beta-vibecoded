@@ -83,6 +83,22 @@ Then:
 | 9 | **Cinema, NeoPhoto, Album and the other programs, only what must be in 1.0, nearer the end** (owner, 00:15 and 00:32: *"watching films, photos and the like can come later, towards the end"*) | Cinema: new step **1390** (below) and the rest of 1241; NeoPhoto and Album: the GIMP and gThumb part of 723 to 727, 841, 845, 740 *Snaps*, the rest of 1240; Letter: the 1.0 parts of 198 to 205; for each program 733 (F1 page) and its chapter in 734. Their 1.1 parts (TV 1345, DVD and Blu-ray 869 and 870, 1082, 1083 and the rest) stay in 1.1, and the full manual (735) for them stays in 1.1 | 1.0 | about 12 pm (estimate) |
 | 10 | The rest, in the order it had | the other rounds up to 5 % and the other steps | as planned | — |
 
+**Round 44 comes first: Puma UI and eye candy without the Arc 3D driver** (owner, 25 December 2026, 12:46 Belgrade: *"Put the so-called Puma UI elements into the next coding round"*, and 12:50: *"Shadows, effects and eye candy elements that can work without the ARC 3D driver right away, the rest as soon as possible"*). Gramophone's Production (row 6) follows right after. No new step numbers: the Puma steps are 991 to 1000 (section *Version 1.0: simple, quick programs in the Puma Phone way*), and the eye candy steps 429 to 434 (EYE-CANDY section 9) are split into a part drawn by the processor now (**a**) and a part that waits for 3D on the graphics card (**b**).
+
+| Part | What | Without the Arc 3D driver | About |
+| --- | --- | --- | --- |
+| Puma 992, 994 to 997 (rest) | the gear tab unfolds the settings in the window; the Favourites page with up to 8 large tiles moved by drag; *One job* as a Neo Kit layout for guides, first start and Kids; analogue gadgets (dial, gauge, VU meter, flip counter) in Neo Kit, used by Clock, Meter, Gramophone; drawn pictograms in FONTS: with a *Pictogram* button | yes, all of it | about 3 pm (the open parts of the 4.5 pm of these steps) |
+| Puma 991, 993, 998 | Quick panel, three pages, the Starke look: first parts coded (rounds 7, 8 and 28); round 44 checks what is still missing | yes | inside the 3 pm |
+| 429a windows | E1 fade, E5 glide and scale, E8 translucent while moving, E9 dim inactive | yes, processor blending on the framebuffer, small windows first | 0.5 pm |
+| 430a light and glass | E13 soft shadows with alpha, E16 contrast, E17 translucent Bar and menus, a light blur only behind small menus | yes | 0.6 pm |
+| 431a overview | E21 overview as a still grid, E22 desk grid still, E25 Alt+Tab thumbnails, E26 previews on the Bar | yes, scaled pictures | 0.7 pm |
+| 432 pointer and access | E28 click rings, E29 zoom, E30 night light | yes, the whole step | 0.3 pm |
+| 433a retro and fun | E33 Galaksija CRT in a Neo DOS window, E34 copper title bars, E35 Boing idle, E36 Dijana reacts, Pirot kilim patterns | yes | 0.5 pm |
+| 434a watchdog | ms per frame for every effect, the budget bar, an effect off by itself when it costs too much | yes | 0.3 pm |
+| 429b to 434b, later | E4 Magic Lamp, E6 wobbly windows, E11 live resize, E12 burn, E15 full blur, E24 desk cube, E25 flip, E31 moving wallpaper, the *try Full* line on class 3 | no: they wait for 3D on the Arc (Neo RTG or Mesa in the Linux box), coded as soon as that works | 1.7 pm |
+
+The totals do not change: 429 to 434 stay 4.6 pm (2.9 now, 1.7 later), and the Puma steps keep their 6.5 pm in 1.0. Step 612 (animated backdrops) stays last.
+
 What moves: the 1.1 parts of Quill and NeoFilm (about 11 pm) and the part of 735 and 736 for those two programs (about 2 pm) move into 1.0, so 1.0 grows by about 13 pm (plus 2 pm for the new step 1390) and 1.1 shrinks by the same. NeoFilm Pro (1099 to 1101, Kdenlive) stays in 1.3. The other rounds wait until rows 1 to 9 are done. After the next change (00:32) Gramophone with Production also moves from 1.1 into 1.0 (about 12 pm), as do NeoFilm's part of 728 and the parts of 658, 659, 661. NeoFilm on the owner's WRX80 depends on the Linux box with Wayland working on the Intel Arc B580, so the first ISO with it is a test above all.
 
 | Step | What | Where and how | Inspired by | About | Version |

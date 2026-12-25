@@ -211,6 +211,22 @@ Posle koraka 424 (412–418 Osternostalgie, PR #133; 419–424 SysInfo/BENCH, PR
 
 Rečima: jedanaest koraka, od 425 do 435, oko 7,7 čovek-meseci. Mašina, profili, provera klase i podskup koji crta procesor (425 do 428) mogu da se grade već sada na današnjem framebufferu; GPU efekti (429 do 434) čekaju Neo RTG; strane pomoći, demo i video dolaze poslednji, renderuju se samo na milestone-u.
 
+## 9b. Bez 3D drajvera odmah, ostalo kasnije (vlasnik, 25. decembar 2026)
+
+Vlasnik (12:50 po beogradskom vremenu): *„Senke, efekti i eye candy elementi koji mogu da rade bez ARC 3D drajvera odmah, ostalo čim bude moguće.”* Koraci 429 do 434 se dele; zbirovi ostaju.
+
+| Korak | Sada, crta procesor (a) | Kasnije, 3D na grafičkoj karti (b) | č-m sada / kasnije |
+| --- | --- | --- | --- |
+| 429 | E1, E5, E8, E9 | E4, E6, E11, E12 | 0,5 / 0,5 |
+| 430 | E13 sa providnošću, E16, E17, lako zamućenje iza malih menija | E15 puno zamućenje | 0,6 / 0,4 |
+| 431 | E21 i E22 kao mirne mreže, E25 sličice, E26 | E24 kocka, E25 listanje i omot | 0,7 / 0,5 |
+| 432 | E28, E29, E30 (ceo korak) | ništa | 0,3 / 0 |
+| 433 | E33 u Neo DOS prozoru, E34, E35, E36, ćilim šare | E31 pokretna pozadina | 0,5 / 0,1 |
+| 434 | ms po slici za svaki efekat, traka budžeta, gašenje onog što košta previše | red *probaj Puno* na klasi 3 | 0,3 / 0,2 |
+| | **Ukupno** | | **2,9 / 1,7** |
+
+Kodira se u rundi 44 zajedno sa ostatkom Puma koraka (991 do 998); deo (b) čim 3D proradi na Arc B580.
+
 ## 10. Koje klase prve (odlučeno)
 
 **Vlasnik je odlučio 2. decembra 2026:** prve idu **klasa 3** (test mašina sa Arc B580, gde se vidi ceo raspon) i **klasa 0** (ono na čemu danas radi svaki ISO), zatim klasa 1 (većina laptopova), pa klasa 2.

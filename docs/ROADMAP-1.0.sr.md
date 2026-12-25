@@ -83,6 +83,22 @@ Pa onda:
 | 9 | **Bioskop, NeoPhoto, Album i ostali programi, samo ono što mora u 1.0, bliže kraju** (vlasnik, 00:15 i 00:32: *„gledanje filmova, fotografija i sl. može kasnije, ka kraju”*) | Bioskop: novi korak **1390** (ispod) i ostatak 1241; NeoPhoto i Album: GIMP i gThumb deo 723 do 727, 841, 845, 740 *Snimke*, ostatak 1240; Pismo: 1.0 delovi 198 do 205; za svaki program 733 (F1 strana) i njegovo poglavlje u 734. Njihovi 1.1 delovi (TV 1345, DVD i Blu-ray 869 i 870, 1082, 1083 i ostalo) ostaju u 1.1, a puno uputstvo (735) za njih ostaje u 1.1 | 1.0 | oko 12 č-m (procena) |
 | 10 | Ostalo, po dosadašnjem redu | ostale runde do 5 % i ostali koraci | po planu | — |
 
+**Runda 44 ide prva: Puma UI i eye candy bez Arc 3D drajvera** (vlasnik, 25. decembar 2026, 12:46 po beogradskom vremenu: *„Ubaci tzv Puma UI elemente u narednu rundu kodiranja”*, i 12:50: *„Senke, efekti i eye candy elementi koji mogu da rade bez ARC 3D drajvera odmah, ostalo čim bude moguće”*). Produkcija u Gramofonu (red 6) ide odmah posle. Novih brojeva koraka nema: Puma koraci su 991 do 1000 (odeljak *Verzija 1.0: jednostavni, brzi programi na Puma Phone način*), a koraci efekata 429 do 434 (EYE-CANDY odeljak 9) dele se na deo koji crta procesor odmah (**a**) i deo koji čeka 3D na grafičkoj karti (**b**).
+
+| Deo | Šta | Bez Arc 3D drajvera | Oko |
+| --- | --- | --- | --- |
+| Puma 992, 994 do 997 (ostatak) | zupčanik otvara podešavanja u prozoru; strana Omiljeno sa do 8 velikih pločica koje se pomeraju prevlačenjem; *Jedan posao* kao Neo Kit raspored za vodiče, prvi start i Decu; analogni dodaci (brojčanik, merač, VU metar, preklopni brojač) u Neo Kit-u, koriste ih Sat, Merač, Gramofon; nacrtani piktogrami u FONTS: sa dugmetom *Piktogram* | da, sve | oko 3 č-m (otvoreni delovi od 4,5 č-m ovih koraka) |
+| Puma 991, 993, 998 | Brzi panel, tri strane, izgled Starke: prvi delovi kodirani (runde 7, 8 i 28); runda 44 proverava šta još fali | da | u okviru 3 č-m |
+| 429a prozori | E1 pojavljivanje, E5 klizanje i skaliranje, E8 providno dok se pomera, E9 zatamni neaktivne | da, procesor meša na frejmbaferu, prvo mali prozori | 0,5 č-m |
+| 430a svetlo i staklo | E13 meke senke sa providnošću, E16 kontrast, E17 providna Traka i meniji, lako zamućenje samo iza malih menija | da | 0,6 č-m |
+| 431a pregled | E21 pregled kao mirna mreža, E22 mreža stolova mirna, E25 sličice za Alt+Tab, E26 pregled na Traci | da, umanjene slike | 0,7 č-m |
+| 432 pokazivač i pristupačnost | E28 krugovi na klik, E29 uveličavanje, E30 noćno svetlo | da, ceo korak | 0,3 č-m |
+| 433a retro i zabava | E33 Galaksija CRT u Neo DOS prozoru, E34 bakarne naslovne trake, E35 Boing u miru, E36 Dijana reaguje, pirotski ćilim | da | 0,5 č-m |
+| 434a čuvar | ms po slici za svaki efekat, traka budžeta, efekat se sam gasi kad košta previše | da | 0,3 č-m |
+| 429b do 434b, kasnije | E4 Čarobna lampa, E6 drhtavi prozori, E11 živa promena veličine, E12 gorenje, E15 puno zamućenje, E24 kocka stolova, E25 listanje, E31 pokretna pozadina, red *probaj Puno* na klasi 3 | ne: čekaju 3D na Arc-u (Neo RTG ili Mesa u Linux kutiji), kodiraju se čim to proradi | 1,7 č-m |
+
+Zbirovi se ne menjaju: 429 do 434 ostaju 4,6 č-m (2,9 sada, 1,7 kasnije), a Puma koraci zadržavaju svojih 6,5 č-m u 1.0. Korak 612 (animirane pozadine) ostaje poslednji.
+
 Šta se pomera: delovi Pera i NeoFilm-a iz 1.1 (oko 11 č-m) i deo 735 i 736 za ta dva programa (oko 2 č-m) prelaze u 1.0, pa je 1.0 veći za oko 13 č-m (plus 2 č-m za novi korak 1390), a 1.1 manji za isto toliko. NeoFilm Pro (1099 do 1101, Kdenlive) ostaje u 1.3. Ostale runde čekaju dok se redovi 1 do 9 ne završe. Posle sledeće izmene (00:32) i Gramofon sa Produkcijom prelazi iz 1.1 u 1.0 (oko 12 č-m), kao i NeoFilm deo 728 i delovi 658, 659, 661. NeoFilm na vlasnikovom WRX80 zavisi od toga da Linux kutija sa Waylandom radi na Intel Arc B580, pa je prvi ISO sa njim pre svega test.
 
 | Korak | Šta | Gde i kako | Inspirisano | Oko | Verzija |
