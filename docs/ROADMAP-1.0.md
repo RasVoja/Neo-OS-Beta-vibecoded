@@ -1953,6 +1953,17 @@ Italian (steps 1315 to 1320, 7.75 pm) is done in the 1.0 closing round, after th
 
 **Added on 25 December 2026 (step 1427, the owner: *"OK, and Obsidian"*):** 1.0 grows by **1 pm**, the Obsidian look in the section *Then: a softer, rounder and more modern desk*, beside Candy and Night neon. Next free step 1428.
 
+**Added on 25 December 2026 (the AI plan, the owner: *"How many of the basic AI functions users expect can we replace with the personal assistant and the Brain?"*, then *"I accept the plan"*):** about two thirds of what people use AI for in an OS every day can be covered without the cloud. No AI from a company's cloud, ever; small offline tools are allowed, the large local model stays the Neo assistant (668-672, 1.2).
+
+| Step | What | Version | Size |
+| --- | --- | --- | --- |
+| 1428 | **Assistance without a model** in the Brain and DreamCatcher (new): the next step suggested, deadlines from text and the Calendar, related files, a summary made of the text's own key sentences (marked *picked, not rewritten*); all rules, nothing leaves the computer; promo line *Neo helps you, and sends nothing to anyone* | 1.0 | 2 pm |
+| 1429 | **Dictation and live captions offline** (new): Vosk or whisper.cpp small, Serbian and English, in Quill and as captions for any sound (with 155); off until turned on | 1.1 | 2 pm |
+| 722 | Text from a picture (OCR, Tesseract) moves from 1.2 to **1.1** | 1.1 | 1 pm |
+| 1018 | Translate by right-click (LibreTranslate or Argos, offline) goes to **1.1** | 1.1 | 3 pm |
+
+1.0 grows by **2 pm**, 1.1 by **2 pm** plus the moved 722 and 1018. Next free step 1430.
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.

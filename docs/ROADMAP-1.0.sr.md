@@ -1953,6 +1953,17 @@ Italijanski (koraci 1315 do 1320, 7,75 č-m) radi se u završnoj rundi 1.0, kad 
 
 **Dodato 25. decembra 2026 (korak 1427, vlasnik: *„U redu i Obsedian”*):** 1.0 raste za **1 č-m**, izgled Opsidijan u odeljku *Zatim: mekši, okrugliji i moderniji sto*, pored Ratluka i Noćnog neona. Sledeći slobodan korak 1428.
 
+**Dodato 25. decembra 2026 (plan za AI, vlasnik: *„Koliko osnovne AI funkcije koje korisnik očekuje možemo da zamenimo ličnim asistentom i mozgom?”*, pa *„Prihvatam plan”*):** oko dve trećine onoga što ljudi svakodnevno koriste od AI u OS-u može se pokriti bez oblaka. Nikad AI iz oblaka neke kompanije; mali offline alati su dozvoljeni, veliki lokalni model ostaje Neo asistent (668-672, 1.2).
+
+| Korak | Šta | Verzija | Veličina |
+| --- | --- | --- | --- |
+| 1428 | **Asistencija bez modela** u Mozgu i DreamCatcher-u (novo): predlog sledećeg koraka, rokovi iz teksta i Kalendara, povezani fajlovi, rezime od sopstvenih ključnih rečenica teksta (označen *izvučeno, ne prepričano*); sve pravila, ništa ne napušta računar; promo rečenica *Neo ti pomaže, a ništa ne šalje nikome* | 1.0 | 2 č-m |
+| 1429 | **Diktiranje i titlovi uživo, offline** (novo): Vosk ili whisper.cpp small, srpski i engleski, u Peru i kao titlovi za svaki zvuk (uz 155); isključeno dok se ne uključi | 1.1 | 2 č-m |
+| 722 | Tekst sa slike (OCR, Tesseract) prelazi iz 1.2 u **1.1** | 1.1 | 1 č-m |
+| 1018 | Prevod na desni klik (LibreTranslate ili Argos, offline) ide u **1.1** | 1.1 | 3 č-m |
+
+1.0 raste za **2 č-m**, 1.1 za **2 č-m** plus premeštene 722 i 1018. Sledeći slobodan korak 1430.
+
 ## Inspiracije → koraci
 
 Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori označeni sa „treba proveriti” na tematskim stranama ostaju takvi i ovde.
