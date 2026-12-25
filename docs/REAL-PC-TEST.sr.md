@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dy. Realtek LAN (25. decembar 2026, runda 51)
+
+**Zapiši BitLocker ključ pre testa.** Oko 3 minuta, na PC-ju ili kartici sa Realtek RTL8111/8168 (1 GbE) ili RTL8125 (2,5 GbE) priključkom i kablom do rutera. WRX80 nema Realtek LAN; može bilo koji drugi PC koji ga ima.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `NET` | *LAN: 10ec:8168 Realtek RTL8111/8168 1 GbE* (ili *10ec:8125 … 2.5 GbE*) *, MAC …, link up, 1000 Mb/s* (ili 2500) *, address …* (slika) |
+| 2 | `NET PING` | *Reply from <gateway>* |
+| 3 | `DRIVERS MAP` | red za Realtek kaže *Fortress drajver* |
+| 4 | Ako 1 kaže *no link* ili nema adrese | slika `NET` i `BOOTLOG` (potraži *LAN*); model čipa iz Windows Device Manager-a pomaže |
+
+Isto kao spisak: 1) NET; 2) NET PING; 3) DRIVERS MAP; 4) slike ako ne radi.
+
 ## 4dx. Brzi USB diskovi preko UAS-a (25. decembar 2026, runda 50)
 
 **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, sa USB 3 diskom ili brzim stikom (većina SSD-ova u USB kućištu i noviji stikovi govore UAS) u plavom USB 3 priključku.

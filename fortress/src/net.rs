@@ -23,6 +23,7 @@
 //! (Amiga, 2005), lwIP (2001), the Linux e1000 driver (1999).
 
 mod aq2;
+mod rtl;
 
 use crate::mem::{frame, PAGE_SIZE};
 use crate::pci;
@@ -67,6 +68,8 @@ enum Kind {
     E1000(Gen),
     /// Marvell AQtion AQC113 family (net/aq2.rs).
     Aq2,
+    /// Realtek RTL8111/8168 (false) and RTL8125 (true) (net/rtl.rs).
+    Rtl(bool),
     /// Found and named; the driver comes later.
     Later(&'static str),
     Wifi(&'static str),
@@ -114,8 +117,9 @@ fn known(id: u32, class: u32) -> (&'static str, Kind) {
         }
         (0x1D6A, d) if aq2::is_aq2(d) => ("Marvell AQtion AQC113 10 GbE", Kind::Aq2),
         (0x1D6A, _) => ("Marvell AQtion 10 GbE (AQC107 family)", later("atlantic AQC107, next part")),
-        (0x10EC, 0x8168 | 0x8161 | 0x8136) => ("Realtek RTL8111/8168 1 GbE", later("r8169, next part")),
-        (0x10EC, 0x8125 | 0x3000) => ("Realtek RTL8125 2.5 GbE", later("r8169, next part")),
+        (0x10EC, 0x8168 | 0x8161) => ("Realtek RTL8111/8168 1 GbE", Kind::Rtl(false)),
+        (0x10EC, 0x8136) => ("Realtek RTL810x 100 Mb/s", later("r8169 fast Ethernet, next part")),
+        (0x10EC, 0x8125 | 0x3000) => ("Realtek RTL8125 2.5 GbE", Kind::Rtl(true)),
         (0x1AF4, 0x1000 | 0x1041) => ("virtio network card (QEMU)", later("virtio-net, next part")),
         (0x8086, 0x2723) => ("Intel Wi-Fi 6 AX200", Kind::Wifi("iwlwifi, firmware iwlwifi-cc-a0")),
         (0x8086, 0x2725) => ("Intel Wi-Fi 6E AX210", Kind::Wifi("iwlwifi, firmware iwlwifi-ty-a0-gf-a0")),
@@ -401,6 +405,7 @@ impl E1000 {
 enum Hw {
     Intel(E1000),
     Aq(aq2::Aq2),
+    Rtl(rtl::Rtl),
 }
 
 /// A card that is up, with its address.
@@ -414,18 +419,21 @@ impl Card {
         match &self.hw {
             Hw::Intel(e) => e.link(),
             Hw::Aq(a) => a.link(),
+            Hw::Rtl(r) => r.link(),
         }
     }
     fn send(&mut self, frame: &[u8]) -> bool {
         match &mut self.hw {
             Hw::Intel(e) => e.send(frame),
             Hw::Aq(a) => a.send(frame),
+            Hw::Rtl(r) => r.send(frame),
         }
     }
     fn recv(&mut self, out: &mut [u8; BUF]) -> Option<usize> {
         match &mut self.hw {
             Hw::Intel(e) => e.recv(out),
             Hw::Aq(a) => a.recv(out),
+            Hw::Rtl(r) => r.recv(out),
         }
     }
 }
@@ -471,6 +479,7 @@ pub fn init() -> String {
         let up = match f.kind {
             Kind::E1000(gen) => E1000::init(&f.func, gen).map(|e| Card { mac: e.mac, hw: Hw::Intel(e) }),
             Kind::Aq2 => aq2::Aq2::init(&f.func).map(|a| Card { mac: a.mac, hw: Hw::Aq(a) }),
+            Kind::Rtl(fast) => rtl::Rtl::init(&f.func, fast).map(|r| Card { mac: r.mac, hw: Hw::Rtl(r) }),
             _ => continue,
         };
         match up {
@@ -509,11 +518,11 @@ fn describe(net: &Net, t: &mut String) {
             Kind::Later(driver) => {
                 let _ = writeln!(
                     t,
-                    "LAN: {:04x}:{:04x} {} at {}: found; its driver ({}) comes next. Neo drives the Intel e1000, e1000e, igb and igc families and the Marvell AQC113 today.",
+                    "LAN: {:04x}:{:04x} {} at {}: found; its driver ({}) comes next. Neo drives the Intel e1000, e1000e, igb and igc families, the Marvell AQC113 and the Realtek RTL8111/8168 and RTL8125 today.",
                     vendor, device, f.name, place, driver
                 );
             }
-            Kind::E1000(_) | Kind::Aq2 => match &net.card {
+            Kind::E1000(_) | Kind::Aq2 | Kind::Rtl(_) => match &net.card {
                 Some((c, e)) if *c == k => {
                     let link = match e.link() {
                         Some(speed) => alloc::format!("link up, {} Mb/s", speed),
@@ -532,6 +541,9 @@ fn describe(net: &Net, t: &mut String) {
                     if let Hw::Aq(a) = &e.hw {
                         let (ma, mi, b) = a.firmware;
                         let _ = write!(t, ", card firmware {}.{}.{} (driver not yet tried on a real card)", ma, mi, b);
+                    }
+                    if let Hw::Rtl(_) = &e.hw {
+                        let _ = write!(t, " (driver not yet tried on a real chip)");
                     }
                     match &net.lease {
                         Some(l) => {
