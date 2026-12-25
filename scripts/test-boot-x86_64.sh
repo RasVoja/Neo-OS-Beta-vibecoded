@@ -114,15 +114,15 @@ expect "fib(50) = 12586269025"
 expect "Self-test: Rust programs ok"
 expect "Program crash stopped: general protection fault\|Program crash stopped: page fault"
 expect "Grim Reaper: Guru Meditation #0000000[DE]\.[0-9A-F]\{8\}; the system carries on."
-expect "Boot image at 0x[0-9a-f]*: 24 files"
+expect "Boot image at 0x[0-9a-f]*: 25 files"
 expect "bin/hello-rust ("
-expect "Self-test: boot image ok (24 files"
+expect "Self-test: boot image ok (25 files"
 # Step 342: the system volume checked against its SHA-256 list.
-expect "^System volume: 23 files whole (SHA-256), read only."
+expect "^System volume: 24 files whole (SHA-256), read only."
 expect "runner: README says: Neo Boing Platinum OS boot image"
 expect "runner: bin/crash was stopped, as it should be"
 expect "Disk: virtio, [0-9]* sectors"
-expect "Self-test: disk ok (11 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, disk is read-only, writes refused, 0 frames leaked)"
+expect "Self-test: disk ok (12 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, disk is read-only, writes refused, 0 frames leaked)"
 expect "Self-test: faulty program stopped ok"
 expect "Hello through the console service!"
 expect "6 x 7 = 42 (a longer line, sent in pieces of 16 bytes)"
@@ -146,7 +146,7 @@ expect "Self-test: keyboard service ok (38 keys typed .Hi 42.n.*z.*n.*. through 
 fresh_disk
 boot "neo.test"
 [ "$status" -eq 33 ] || fail "writable disk: exit status $status, expected 33"
-expect "Self-test: disk ok (11 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, written, rewritten and deleted files, 0 frames leaked)"
+expect "Self-test: disk ok (12 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, written, rewritten and deleted files, 0 frames leaked)"
 tar -tf "$rwdisk" >/dev/null 2>&1 || fail "tar cannot read the disk after writing"
 [ "$(tar -tf "$rwdisk" | grep -c '^selftest/note.txt$')" -eq 3 ] || fail "the disk does not hold the three entries of note.txt (first, second, deleted)"
 [ "$(tar -xOf "$rwdisk" selftest/note.txt | head -c 5)" = "first" ] || fail "tar does not read the first copy"
@@ -174,10 +174,10 @@ input=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo DOS 0.7. Type HELP for the commands."
 expect "Files: DIR .vol:. .pattern., TYPE <file>, MORE <file>"
-expect "  BOOT:  *24 files"
-expect "  DH0:  *11 files"
+expect "  BOOT:  *25 files"
+expect "  DH0:  *12 files"
 expect "  bin/neodos "
-expect "24 files on BOOT:"
+expect "25 files on BOOT:"
 expect "Neo Boing Platinum OS boot image"
 expect "Neo Boing Platinum OS disk DH0:"
 expect "DH0:> crash"
@@ -375,7 +375,7 @@ diskdev="-device nvme,drive=d0,serial=neo0001"
 boot "neo.test"
 [ "$status" -eq 33 ] || fail "NVMe disk: exit status $status, expected 33"
 expect "^Disk: NVMe, [0-9]* sectors (8 MiB)"
-expect "Self-test: disk ok (11 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, written, rewritten and deleted files, 0 frames leaked)"
+expect "Self-test: disk ok (12 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, written, rewritten and deleted files, 0 frames leaked)"
 tar -tf "$rwdisk" >/dev/null 2>&1 || fail "tar cannot read the NVMe disk after writing"
 head -c 4194304 /dev/zero > "$rwdisk"
 input='info\rwrite dh0:x no\rdiskhealth\rendcli\r'
@@ -829,7 +829,7 @@ expect "^Processor: 52.5 °C (made up for the test (neo.temptest)), limit 95.0 �
 expect "^The Caretaker is on the desk"
 expect "^BOOT:s/startup-sequence: script (446"
 expect "^DRAWER BOOT: 15 icons (more not shown)"
-expect "^   10 Neo program"
+expect "^   11 Neo program"
 expect "^Ctrl+Amiga+Amiga *Shift+Alt+Alt or Ctrl+Alt+Del"
 expect "^  CALC 2+2 is like PRINT 2+2."
 # UNIQ, repeated lines in a row.
@@ -1234,7 +1234,7 @@ input=""
 expect "^Изглед: Ja volim Srbiju (I love Serbia) (Win+L"
 expect "^BOOT: Бре> recnik komsibut"
 expect "^комшибут: Покретање толико гласно да комшија зна да си будан."
-expect "^Фајлова на BOOT: 24"
+expect "^Фајлова на BOOT: 25"
 expect "^Look: Neo Silver"
 expect "^Bye."
 # Steps 592 and 593: the feast, the backdrop and Čika Bre, set from Neo DOS
@@ -1686,8 +1686,8 @@ expect "^Goodbye screen on the desk for two seconds: Dijana is sad to see you go
 expect "^Saved goodbye=off to ENVARC:"
 expect "^Goodbye screens: off."
 expect "^Libraries (LIBS:, Settings › Libraries):"
-expect "^  neo-rt.library *0.0.1 *10 "
-expect "^  neo-gfx.library *0.0.1 *4 "
+expect "^  neo-rt.library *0.0.1 *11 "
+expect "^  neo-gfx.library *0.0.1 *5 "
 expect "^  neo-guide.library *0.1.0 *1 "
 expect "^  neo-dos.library *0.1.0 *1 "
 expect "^  neo-hw.library *0.1.0 *1 "
@@ -2770,7 +2770,7 @@ PY
     expect "^NVMe namespace 2: 128 MiB, 512-byte sectors, a disk of its own, read only."
     expect "^IOSTAT BATCH: [0-9]* files of BOOT: ([0-9]* KiB), sizes in 1 call, first 512 bytes of each ([0-9]* bytes) in 1 call: 2 calls instead of [0-9]*."
     expect "^I/O batches (step 299): 2 calls carried [0-9]* requests"
-    expect "^SYSCHECK: the system is whole: 23 files on BOOT: match their SHA-256 sums."
+    expect "^SYSCHECK: the system is whole: 24 files on BOOT: match their SHA-256 sums."
     expect "^2 NUMA nodes (ACPI SRAT):"
     expect "^  Node 0: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 0 1)"
     expect "^  Node 1: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 2 3)"
@@ -3522,6 +3522,93 @@ expect "^Not yet; here it is again:"
 expect "^Well done, that's it."
 expect "^Quill · manual"
 expect "^Quill · short help (F1)"
+
+# Steps 1378 and 1379: Neo awards (TROPHY) and Arena 22: Day One. The
+# list before anything is earned, the switch, the game without a screen
+# (SIM) and its speed test in a window (BENCH), a built-in award cannot be
+# typed.
+fresh_disk
+input='trophy\rtrophy mode tiho\rarena22 sim 30\rarena22 bench\rtrophy unlock a22.usce\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "awards and Arena 22: exit status $status, expected 33"
+expect "^Neo awards (TROPHY MODE): 0 bronze, 0 silver, 0 gold, 0 platinum  (switch: Quiet)"
+expect "^  \[ . \] Welcome to Ušće (Bronze)  Finish round 1."
+expect "^  \[ ? \] A secret, keep exploring."
+expect "^Awards: quiet, a card at most once an hour, no sound."
+expect "^Arena 22 SIM: 30 s of game without a screen in [0-9]* ms. drones down [1-9][0-9]*, objects broken [0-9]*"
+expect "^Arena 22 BENCH: 300 frames in [0-9]* ms ([0-9]* frames a second), first frame [0-9]* ms, most objects [0-9]*."
+expect "^This award is earned in its game, not typed."
+# Your own award, written by Neo BASIC, earned once and not twice, kept on
+# the disk, and the move (EXPORT); then in Serbian, Dijana and the menu.
+fresh_disk
+input='basic OPEN_NEW #1,"DH0:trophies/own.txt":PRINT #1,"award moja.prva gold robot|Prva|First|Bravo!|Well done!":CLOSE #1\rtrophy check dh0:trophies/own.txt\rbasic TROPHY UNLOCK "moja.prva"\rtrophy unlock moja.prva\rtrophy export to dh0:odlicja.txt\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "own awards: exit status $status, expected 33"
+expect "^Good: 1, bad: 0"
+expect "^Award: First (Gold): Well done!"
+expect "^You already have it: nothing is earned twice."
+expect "^Awards 1 written to dh0:odlicja.txt"
+input='setenv lang sr\rtrophy list\rtype dh0:odlicja.txt\rtrophy say a22.bre\rtrophy mode full\rmenu\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "awards kept: exit status $status, expected 33"
+expect "^  \[Z\] Prva ([0-9.]*, moja.prva)  Bravo!"
+expect "^NEO-TROPHIES 1"
+expect "^moja.prva [0-9]* here"
+expect "^Dijana: Bre! Prvi dan je iza tebe."
+expect "^Odličja: puno, kartica za svako odličje, sa zvukom."
+expect "^  22. Programi › Igre i odličja"
+
+# The game itself in its window, played with the keyboard: Enter starts
+# round 1, Space fires, Esc pauses, Esc again leaves the day; Neo DOS
+# carries on.
+extra="-monitor unix:$sock,server,nowait"
+input=''
+python3 scripts/sendkeys.py "$sock" 5 "arena22\r{sleep 3}{sendkey ret}{sleep 2}{sendkey spc}{sendkey spc}{sleep 1}{sendkey esc}{sleep 1}{sendkey esc}{sleep 2}ver arena22\rendcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "Arena 22 in its window: exit status $status, expected 33"
+expect "^Arena 22: Day One. Arrows or W A S D, Space fires"
+expect "arena22 0.1 (24.12.2026)"
+
+# Steps 796 and 797: the 2.5D library under Arena 22 and its sound.
+# GAMESOUND keeps where the games' sound goes and how loud; its TEST
+# plays a zap on the left, in front and on the right through the kernel's
+# stereo call that does not wait (49); the WAV shows the left side first
+# and the right side last. BENCH also times the mixer.
+wav=$(mktemp --suffix=.wav)
+fresh_disk
+extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0"
+input='gamesound headphones\rgamesound volume 90\rgamesound\rgamesound test\rarena22 bench\rbasic GAMESOUND SPEAKERS\rendcli\r'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "GAMESOUND: exit status $status, expected 33"
+expect "^Game sound: headphones, volume 90 %."
+expect "^Game sound test: a zap on the left, in front, then on the right. (Playing a stereo mix: 21600 frames, 900 ms.)"
+expect "^  Sound: 10 mixes of all 8 sounds in [0-9]* ms ([0-9]* frames a mix, neo-3dsound)."
+expect "^Game sound: speakers, volume 90 %."
+python3 - "$wav" <<'PY' || fail "GAMESOUND TEST did not go from left to right"
+import struct, sys, wave
+w = wave.open(sys.argv[1])
+d = w.readframes(w.getnframes())
+n = len(d) // 4
+lr = [struct.unpack_from("<hh", d, 4 * i) for i in range(n)]
+loud = [i for i, (l, r) in enumerate(lr) if max(abs(l), abs(r)) > 800]
+assert loud, "silence"
+rate = w.getframerate()
+a = loud[0]
+def e(ch, s, t):
+    return sum(abs(lr[i][ch]) for i in range(a + int(s * rate), min(n, a + int(t * rate))))
+assert e(0, 0, 0.12) > 2 * e(1, 0, 0.12), ("the first zap is not on the left", e(0, 0, 0.12), e(1, 0, 0.12))
+assert e(1, 0.5, 0.62) > 2 * e(0, 0.5, 0.62), ("the last zap is not on the right", e(0, 0.5, 0.62), e(1, 0.5, 0.62))
+assert loud[-1] - a < 1.0 * rate, ("the test is longer than its 0.9 s", loud[-1] - a)
+PY
+rm -f "$wav"
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

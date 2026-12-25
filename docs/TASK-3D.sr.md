@@ -242,8 +242,8 @@ Redosled po težini: Kristal mod (najlakši, igra postoji) › Atomi › Arena 2
 | 793 | **Uđi u fajl**: brzo uređivanje slike, videa i teksta u Kabinetu iz NeoPhoto/NeoFilm/Quill koda | 1.1 | 2,5 č-m |
 | 794 | Multimodalno "ovo/ovde": glas + pokazivač/prst | 1.2 | 1,5 č-m |
 | 795 | Ambijentalni okidači (vreme, baterija, uređaj) i *Fokus* po zadatku, sve isključeno dok korisnik ne uključi | 1.1 | 1 č-m |
-| 796 | **neo-25dgui.library** (izometrija, atlas, dirty rects, Voxel Space) | 1.1 | 2,5 č-m |
-| 797 | **neo-3dsound.library** + prostorni zvuk na stolu, earconi, sonar | 1.1 | 2 č-m |
+| 796 | **neo-25dgui.library** (izometrija, atlas, dirty rects, Voxel Space); prebačeno u 1.0, prvi deo kodiran 25. dec. 2026 (`user/neo-25dgui`) | 1.1 | 2,5 č-m |
+| 797 | **neo-3dsound.library** + prostorni zvuk na stolu, earconi, sonar; prebačeno na kraj 1.0, prvi deo kodiran 25. dec. 2026 za Arenu 22 (`user/neo-3dsound`, `GAMESOUND`) | 1.1 | 2 č-m |
 | 798 | **Soba 2.5D** mod radnog stola (predmeti po vrsti fajla, Soba iz '85) | 1.1, eksperiment | 3 č-m |
 | 799 | **neo-3dgui.library** (softverski rasterizer, Vulkan preko Mese, OpenXR most) | 1.2 | 4 č-m |
 | 800 | **Prostor 3D** mod radnog stola, isti u VR-u | 1.2 | 3 č-m |

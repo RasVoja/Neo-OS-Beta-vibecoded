@@ -699,6 +699,9 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         // and the temperature (33) are the Caretaker's (steps 207 to 209).
         // The clipboard (step 771): the terminal copies and pastes.
         Some(Kind::Typing) if which == 44 => {}
+        // A program's own sound (step 797, a game's stereo mix): any
+        // program may play, as any program may open a window.
+        Some(_) if which == 49 => {}
         Some(Kind::KeyFocus) if matches!(which, 3 | 4 | 5 | 7 | 29 | 33) => {
             if which == 29 {
                 crate::kprintln!("Grim Reaper window: the desk shows the report.");
@@ -707,7 +710,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         Some(_) => return Err(ERR_DENIED),
         None => return Err(ERR_BAD_HANDLE),
     }
-    let len = len.min(MAX_READ);
+    // A game's stereo mix (49) is up to 0.9 s: 86 400 bytes.
+    let len = if which == 49 { len.min(96 * 1024) } else { len.min(MAX_READ) };
     if !range_ok(buf, len, true) {
         return Err(ERR_BAD_POINTER);
     }
@@ -862,6 +866,14 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
                     }
                 }
             }
+            // Step 797: a game's stereo mix (16-bit left, right at 24
+            // kHz, 0.9 s at most); returns at once.
+            49 => {
+                let n = (len as usize / 4).min(crate::hda::CLIP_RATE) * 2;
+                let mut mix = alloc::vec![0i16; n];
+                unsafe { core::ptr::copy_nonoverlapping(buf as *const u8, mix.as_mut_ptr() as *mut u8, 2 * n) };
+                crate::hda::play_stereo(&mix)
+            }
             _ => return Err(ERR_NOT_FOUND),
         }
     };
@@ -881,7 +893,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
                 alloc::format!("aperture=0 screen={} mode={}x{}\n", h * pitch, w, h)
             }
             13 | 14 => alloc::string::String::from("cores=0 one=0 all=0\n"),
-            8..=12 | 17 | 18 | 38..=40 => {
+            8..=12 | 17 | 18 | 38..=40 | 49 => {
                 alloc::string::String::from("Sound on ARM comes later (step 146 is HD Audio on PCs).\n")
             }
             15 | 16 => {

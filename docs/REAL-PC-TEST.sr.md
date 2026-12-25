@@ -679,6 +679,47 @@ Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 2 minuta.
 | 3 | `OPROGRAMU nista` | *OPROGRAMU <program>; HELP PROGRAMS pokazuje koji postoje.* |
 
 Isto kao spisak: 1) OPROGRAMU neodos; 2) isto za Talas; 3) nepoznato ime.
+## 4da. Arena 22 sa zvukom i biblioteka 2.5D (25. decembar 2026, koraci 796 i 797)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta. Na WRX80 sa Arc B580; zvuk kroz USB karticu ploče (ALC1220) i, ako imaš, slušalice.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Neo DOS-u `ZVUKIGRE` | *Zvuk igara: zvučnici, glasnoća 70 %.* |
+| 2 | `ZVUKIGRE PROBA` sa zvučnicima | tri kratka pucnja: levo, ispred, pa desno; red se završava sa *Playing a stereo mix …* |
+| 3 | `ZVUKIGRE SLUSALICE`, stavi slušalice, ponovo `ZVUKIGRE PROBA` | levi pucanj je jasno u levom uvu, desni u desnom, srednji u glavi; zapiši da li deluje šire nego na zvučnicima |
+| 4 | Podešavanja › **Korisnik i profili**: dugmad *Zvuk igara* i klizač *Glasnoća igara* | dugmad pokazuju *Slušalice*; pomeri klizač na 40 i nazad; `ZVUKIGRE` u Neo DOS-u pokazuje isto |
+| 5 | Traka menija › Programi › **Igre i odličja** › *Arena 22: Prvi dan*, Enter | naslov, pa runda 1; iza starog grada preko reke meka plava brda (Voxel Space); fotografija |
+| 6 | Pucaj sa **Space**, pa **klikni** negde na pod | svaki pucanj zvuči; klik okreće robota ka tački ispod miša i puca |
+| 7 | Pogodi kontejner sa leve strane, pa jedan sa desne | udarci i lom dolaze sa te strane; dron koji padne je meka eksplozija tamo gde je bio |
+| 8 | Pusti da te dron dodirne | zujanje; robot treperi |
+| 9 | Pritisni **M** tri puta | Dijanina rečenica dole: *Zvuk: slušalice (M)*, *Zvuk: isključen (M)*, *Zvuk: zvučnici (M)*; isključen je zaista tih |
+| 10 | Završi rundu 1 | četiri note naviše kad se runda dobije; odličje dodaje dve svetle note |
+| 11 | Izađi iz igre, pa `ARENA22 BENCH` | red sa slikama, pa *Zvuk: 10 miksova svih 8 zvukova za N ms*; zapiši oba broja ovde |
+| 12 | `ZVUKIGRE ISKLJUCENO`, ponovo pokreni igru, pucaj | tišina; zatim `ZVUKIGRE ZVUCNICI` |
+
+Isto kao spisak: 1) ZVUKIGRE; 2) PROBA na zvučnicima; 3) PROBA na slušalicama; 4) dugmad i klizač u Podešavanjima; 5) brda; 6) Space i klik koji nišani; 7) zvuci sleva i zdesna; 8) zujanje kad te pogode; 9) M tri puta; 10) note runde; 11) BENCH sa mikserom; 12) ISKLJUCENO je tiho.
+
+## 4cz. Arena 22: Prvi dan i Neo odličja (24. decembar 2026, koraci 1378 i 1379)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 20 minuta (jedan ceo dan igre). Na WRX80 sa Arc B580 na 1920 x 1080.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Neo DOS-u `ODLICJA` (ili `TROPHY`) | deset odličja Prvog dana, sva sa tačkom i savetom, jedno kao znak pitanja (tajno); brojevi 0 bronza, 0 srebro, 0 zlato, 0 platina; prekidač Tiho |
+| 2 | Traka menija › **Programi** › **Igre i odličja** › *Arena 22: Prvi dan* | prozor *Arena 22*: naslov, Beograd na vodi 2126, tri robota (Vrabac, Lala, Puž); fotografija |
+| 3 | Sačekaj 6 sekundi bez tastera | demo igra sam (*DEMO* gore); bilo koji taster vraća naslov |
+| 4 | Izaberi **3** (Puž), Enter | runda 1: šetalište pored Save, čamci, staklo, lampe, kiosci, kontejneri; robot i četiri drona; fotografija |
+| 5 | Strelice (ili W A S D) i **Space**; pogodi kontejner nekoliko puta | robot se kreće i puca; kontejner dobije pukotine, pa padne u ruševinu sa krhotinama; staklo pada od jednog pogotka |
+| 6 | Pritisni **H** jednom | Dijanin savet dole (ovaj dan neće dati *Dijana je ponosna*) |
+| 7 | Pritisni **Esc**, pa **Enter** | Pauza, pa igra ide dalje |
+| 8 | Završi rundu 1, izaberi **2**, pa u rundi 2 probaj **Ctrl+Space** (ili X) | nadogradnje: Oklop, Drugo oružje, Brzina; Dijanin savet se menja sa strelicama; drugo oružje je talas koji ruši sve oko robota |
+| 9 | Završi dan (runda 3) | kartica sa pričom, pa *Odličja Prvog dana* sa ikonom, imenom i rečenicom svakog; Esc zatvara prozor |
+| 10 | Nazad u Neo DOS-u, pa klikni na **karticu** gore desno | redovi *Odličje: …* za ono što si osvojio; jedna kartica sa ikonom (Tiho: samo jedna u ovom satu); na klik Dijana izgovori rečenicu odličja; fotografija |
+| 11 | `ARENA22 BENCH` | oko 300 slika, slika u sekundi i vreme prve slike; upiši brojeve ovde |
+| 12 | `ODLICJA EXPORT TO USB0:odlicja.txt` (stik u računaru), pa Podešavanja › **Korisnik i profili** › Odličja **Isključeno** i nazad **Tiho** | fajl na stiku (otvori ga na Windows-u: običan tekst); prekidač se menja; `ODLICJA` posle restarta Nea i dalje nabraja odličja |
+
+Isto kao spisak: 1) ODLICJA pre; 2) igra iz menija Programi; 3) demo; 4) runda 1 sa Pužem; 5) kretanje, pucanje, kontejner pada; 6) savet; 7) pauza; 8) nadogradnja i drugo oružje; 9) kraj dana i odličja; 10) kartica i Dijana; 11) brojevi BENCH-a; 12) izvoz, prekidač u Podešavanjima, posle restarta.
 
 ## 4cu. Meniji po grupama, Više opcija i Podešavanja sa ikonicama (24. decembar 2026, koraci 1375 do 1377)
 

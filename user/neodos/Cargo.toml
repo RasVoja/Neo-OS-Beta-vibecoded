@@ -23,6 +23,9 @@ neo-jpeg = { path = "../neo-jpeg" }
 neo-print = { path = "../neo-print" }
 neo-zim = { path = "../neo-zim" }
 neo-font = { path = "../neo-font" }
+neo-trophy = { path = "../neo-trophy" }
+neo-arena22 = { path = "../neo-arena22" }
+neo-3dsound = { path = "../neo-3dsound" }
 
 [[bin]]
 name = "neodos"

@@ -679,6 +679,47 @@ For the ISO at 5 %. **Write down your BitLocker key before the test.** About 2 m
 | 3 | `ABOUT nothing` | *ABOUT <program>; HELP PROGRAMS lists them.* |
 
 Same as a list: 1) ABOUT neodos; 2) the same in Serbian; 3) an unknown name.
+## 4da. Arena 22 with sound and the 2.5D library (25 December 2026, steps 796 and 797)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes. On the WRX80 with the Arc B580; sound through the board's USB card (ALC1220) and, if you have them, headphones.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Neo DOS `GAMESOUND` | *Game sound: speakers, volume 70 %.* |
+| 2 | `GAMESOUND TEST` with speakers | three short zaps: on the left, in front, then on the right; the line ends with *Playing a stereo mix …* |
+| 3 | `GAMESOUND HEADPHONES`, put the headphones on, `GAMESOUND TEST` again | the left zap is clearly in the left ear, the right one in the right ear, the middle one inside your head; write down whether it feels wider than with speakers |
+| 4 | Prefs › **User and profiles**: *Game sound* buttons and the *Game volume* slider | the buttons show *Headphones*; move the slider to 40 and back; `GAMESOUND` in Neo DOS shows the same |
+| 5 | Menu bar › Programs › **Games and awards** › *Arena 22: Day One*, Enter | the title, then round 1; behind the old town across the river soft blue hills (Voxel Space); photo |
+| 6 | Fire with **Space**, then **click** on the floor somewhere | each shot zaps; a click turns the robot towards the point under the mouse and fires |
+| 7 | Shoot a container on your left, then one on your right | the knocks and the crash come from that side; a drone going down is a soft boom where it was |
+| 8 | Let a drone touch you | a buzz; the robot blinks |
+| 9 | Press **M** three times | Dijana's line at the bottom: *Sound: headphones (M)*, *Sound: off (M)*, *Sound: speakers (M)*; off really is silent |
+| 10 | Finish round 1 | four notes up when the round is won; an award adds two bright notes |
+| 11 | Leave the game, then `ARENA22 BENCH` | the frames line, then *Sound: 10 mixes of all 8 sounds in N ms*; write both numbers here |
+| 12 | `GAMESOUND OFF`, start the game again, fire | silence; then `GAMESOUND SPEAKERS` |
+
+Same as a list: 1) GAMESOUND; 2) TEST on speakers; 3) TEST on headphones; 4) Prefs buttons and slider; 5) the hills; 6) Space and the click that aims; 7) sounds from the left and the right; 8) the hurt buzz; 9) M three times; 10) the round's notes; 11) BENCH with the mixer; 12) OFF is silent.
+
+## 4cz. Arena 22: Day One and Neo awards (24 December 2026, steps 1378 and 1379)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 20 minutes (one whole day of the game). On the WRX80 with the Arc B580 at 1920 x 1080.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Neo DOS `TROPHY` | the ten awards of Day One, all with a dot and their hint, one as a question mark (the secret); the counts 0 bronze, 0 silver, 0 gold, 0 platinum; the switch Quiet |
+| 2 | Menu bar › **Programs** › **Games and awards** › *Arena 22: Day One* | a window *Arena 22*: the title, Belgrade Waterfront 2126, three robots (Sparrow, Lala, Snail); photo |
+| 3 | Wait 6 seconds without a key | the demo plays itself (*DEMO* at the top); any key brings the title back |
+| 4 | Pick **3** (Snail), Enter | round 1: the promenade by the Sava, boats, glass, lamps, kiosks, containers; the robot and four drones; photo |
+| 5 | Arrows (or W A S D) and **Space**; shoot a container several times | the robot moves and fires; the container gets cracks, then falls into rubble with debris; the glass breaks with one hit |
+| 6 | Press **H** once | Dijana's hint at the bottom (this day will not give *Dijana Is Proud*) |
+| 7 | Press **Esc**, then **Enter** | Paused, then the game goes on |
+| 8 | Finish round 1, pick **2**, then in round 2 try **Ctrl+Space** (or X) | the upgrades: Armour, Second weapon, Speed; Dijana's tip changes with the arrows; the second weapon is a wave that knocks down all around |
+| 9 | Finish the day (round 3) | the story card, then *Awards of Day One* with each award's icon, name and line; Esc closes the window |
+| 10 | Back in Neo DOS, then click the **card** at the top right | *Award: …* lines for what you earned; one card with the icon (Quiet: only one this hour); a click and Dijana says the award's line; photo |
+| 11 | `ARENA22 BENCH` | about 300 frames, frames a second and the first frame's time; write the numbers here |
+| 12 | `TROPHY EXPORT TO USB0:odlicja.txt` (a stick in), then Prefs › **User and profiles** › Awards **Off** and back to **Quiet** | the file on the stick (open it on Windows: plain text); the switch changes; `TROPHY` after a Neo restart still lists the awards |
+
+Same as a list: 1) TROPHY before; 2) the game from the Programs menu; 3) the demo; 4) round 1 with the Snail; 5) moving, firing, a container falls; 6) a hint; 7) pause; 8) an upgrade and the second weapon; 9) the end of the day and its awards; 10) the card and Dijana; 11) BENCH numbers; 12) export, the switch in Prefs, after a restart.
 
 ## 4cu. Menus in groups, More options and Prefs with icons (24 December 2026, steps 1375 to 1377)
 

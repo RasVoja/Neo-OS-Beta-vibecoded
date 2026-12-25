@@ -4,7 +4,7 @@
 
 Vlasnik je tražio (24. decembar 2026): *„Posle 2.5D stola stavi jedan primer igre (inspirisan 22nd Century Gladiator-om) za kodiranje. Biće to lep test sistema. Takođe, za ovu igru, i uopšte za naše igre, pa i za korišćenje programa za rad, mogli bismo da napravimo neki sistem dostignuća. Ne sme da ometa, da se dobija prečesto ni prelako, ali da se vidi na jednom mestu (kao Steam trofeji i dostignuća na stranici profila). Treba da bude duhovit i da motiviše. Naša prva igra treba i to da testira.”* Minut kasnije: *„Takođe da se čuvaju, prenose i prikazuju u profilu korisnika. Neka vrsta personalizacije OS-a od strane korisnika, a OS nagrađuje korisnika.”* I još: *„Korišćenje raznih ikona i simbola i uz njih kratkih poruka (kao kod dostignuća u igrama na Steam-u) treba da bude osnovna ideja.”* I: *„Maskota bi mogla i da izgovori tekst (ili da ga ponovi) kad se klikne ili pređe mišem. Možemo li da koristimo prelaz mišem kao korisnu radnju u nekim programima i igrama?”*
 
-Vlasnik je usvojio ceo plan iste večeri; otvorena pitanja iz odeljka 10 su odgovorena kako je predloženo. **Samo dokumentacija, ništa nije kodirano.** Kodiranje počinje tek kad se završi tekuća runda kodiranja i vlasnik potvrdi. Svaki broj rada je **procena** (1 č-m = 160 sati).
+Vlasnik je usvojio ceo plan iste večeri; otvorena pitanja iz odeljka 10 su odgovorena kako je predloženo. **Koraci 1378 i 1379 su kodirani** (24. decembar 2026, prvi deo, odeljak 11); ostali koraci su samo dokumentacija. Svaki broj rada je **procena** (1 č-m = 160 sati).
 
 ## 1. Ukratko
 
@@ -188,6 +188,46 @@ Svaki korak ima ulaz u GUI-ju sa grafičkim izlazom, Neo DOS komandu i Neo BASIC
 | Q2 | Da li su biblioteka i Vitrina u 1.0, ili tek sa igrama u 1.3? | 1.0 za 1379 do 1382, da Prvi dan može da ih testira; programi u 1.1 |
 | Q3 | RetroAchievements (spoljni server, po izboru) ili ne? | Da, u 1.2, isključeno podrazumevano, sa korisnikovim nalogom |
 | Q4 | Srpsko ime: *Odličja*, *Trofeji* ili *Priznanja*? | *Odličja* na srpskom, *Awards* na engleskom |
+
+## 11. Šta je kodirano (24. decembar 2026, koraci 1378 i 1379)
+
+Vlasnik je pristao da se koraci 1378 i 1379 kodiraju 24. decembra 2026 (*„Slažem se”*). Ovo je prvi deo: igra se igra od početka do kraja, a svako odličje je svoja ikona, ime i kratka rečenica, čuva se na disku i seli na drugi računar.
+
+| Deo | Gde | Šta radi |
+| --- | --- | --- |
+| `neo-trophy.library` (alias `trophy.library`) | `user/neo-trophy` | Deset odličja Prvog dana sa sopstvenim ikonama nacrtanim od linija i krugova (okviri bronza, srebro, zlato, platina; sive dok nisu osvojene; znak pitanja za tajno), imena i kratke rečenice SR i EN; prekidač *Isključeno / Tiho / Puno*; pravilo kartice (najviše jedna na sat u Tiho, nijedna u Fokusu ili *Ne uznemiravaj*, odličje tada čeka označeno kao novo); knjiga odličja kao običan tekstualni fajl (`NEO-TROPHIES 1`, jedan red po odličju: id, vreme, *here* ili *brought*); izvoz i uvoz koji čuvaju ono što već postoji; sopstvena odličja, jedan red svako (`award <id> <stepen> [ikona] \| ime sr \| ime en \| rečenica sr \| rečenica en [\| savet sr \| savet en]`); Šampion Prvog dana stiže sam kad su tu sva zlatna i srebrna koja mogu da se osvoje. 7 testova |
+| Pravila i crtanje igre | `user/neo-arena22` | Beograd na vodi 2126: Sava, pristan sa čamcima, staklo šetališta, lampe, kiosci, kontejneri i barijere (24 predmeta, svaki sa tri izgleda i krhotinama, opet celi svakog dana); tri robota (Vrabac brz, Lala srednji, Puž spor i jak), običan i težak nivo, tri runde dronova (narandžasti pucaju), nadogradnja između rundi sa Dijaninim savetom za izbor ispred (veza L7), saveti (H), pauza, kartica sa pričom, odličja dana sa ikonama; demo igra sam posle 6 sekundi na naslovu; izometrijsko crtanje sa redom po dubini za do 117 objekata. 7 testova |
+| Program | `C:arena22` | Prozor 640 x 400; strelice ili W A S D, Space, Ctrl+Space ili X, H, Esc ili P, J za jezik, L za nivo, 1 do 3; **ništa na Z ili Y**; klik bira na naslovu i kod nadogradnji, a u rundi nišani i puca (od 25. decembra 2026, uz M za zvuk); 50 otkucaja igre u sekundi; sam se zatvara posle dva minuta bez dodira na naslovu ili odličjima |
+| Neo DOS | `TROPHY`, SR `ODLICJA`; `ARENA22` | `TROPHY [LIST]`, `TROPHY SAY <id>`, `TROPHY MODE OFF\|QUIET\|FULL` (SR `ISKLJUCENO\|TIHO\|PUNO`), `TROPHY UNLOCK <id>` (samo sopstvena; ugrađeno se zaslužuje u igri), `TROPHY EXPORT [TO] <fajl>`, `TROPHY IMPORT <fajl>`, `TROPHY CHECK <fajl>`, `TROPHY OPTIONS`; `ARENA22` (igra, režim igre uz GAMEMODE AUTO, odličja dana na kraju), `ARENA22 BENCH` (300 slika dema u prozoru: slika u sekundi, prva slika, najviše objekata), `ARENA22 SIM [s]` (demo bez ekrana), `ARENA22 AWARDS`; PREFS navodi *Odličja* pod Profil korisnika |
+| Neo BASIC | `TROPHY`, `ODLICJA`, `ARENA22` | `TROPHY UNLOCK "moja.prva"`, `TROPHY LIST`, `ARENA22 BENCH`: reči idu u Neo DOS kako su otkucane |
+| Radni sto | kartica, Podešavanja, meni | Kartica odličja ispod obaveštenja (ikona u okviru, stepen, ime, rečenica, 4 sekunde); klik na nju i Dijana izgovori rečenicu, ponovo sa svakim klikom (veza L1); Podešavanja › Korisnik i profili: *Odličja Isključeno / Tiho / Puno* i *Moja odličja*; Programi › **Igre i odličja**: Arena 22: Prvi dan, Moja odličja (TROPHY) i proba brzine kao stručna stavka; Više opcija… vodi u prozor Podešavanja kao za svaki meni (Opšti GUI princip) |
+| Testovi | CI | 14 testova biblioteka i jedan test Neo BASIC-a; četiri boota u QEMU-u: spisak, prekidač, SIM, BENCH u prozoru (oko 300 slika u sekundi u QEMU-u), ugrađeno odličje koje ne može da se otkuca, sopstveno odličje koje je upisao Neo BASIC, osvojeno jednom a ne dvaput, sačuvano na disku i izvezeno, srpski, Dijana i meni; i igra otvorena, pokrenuta, pauzirana i napuštena tastaturom |
+
+### 11.1 Zvuk i biblioteka 2.5D (25. decembar 2026, koraci 796 i 797, prvi deo)
+
+Vlasnik je tražio (25. decembar 2026, *„Dodaj zvuk u igri i 2.5D biblioteku”*). Prvi dan sada crta kroz `neo-25dgui.library` i zvuči kroz `neo-3dsound.library`, prve delove koraka 796 i 797.
+
+| Deo | Gde | Šta radi |
+| --- | --- | --- |
+| `neo-25dgui.library` (796) | `user/neo-25dgui` | Izometrijska mreža (`Iso`: svet u ekran i nazad, pločica ispod miša), sortiranje po dubini (`Depth`, daleko prvo, stabilno), klik na predmet (`Picks`, pobeđuje onaj spreda), prljavi pravougaonici (`Dirty`, spajaju se, jedan okvir kad ih je previše), sprajtovi kao impostori (`Sprite`, nacrtan jednom, pa kopiran kroz `Paint::blit`), Voxel Space brda (`Terrain`, diamond-square iz semena, crtano kolonu po kolonu, bliže brdo skriva dalje); samo softver, GPU klasa 0, bez alokacije, 7 testova |
+| `neo-3dsound.library` (797) | `user/neo-3dsound` | Zvuk ima mesto, slušalac mesto i pravac gledanja: dalje je tiše, levo i desno sa jednakom snagom; na **slušalicama** jednostavan model glave (dalje uvo čuje do 0,6 ms kasnije, tiše i tuplje, iza tebe još tuplje; model, ne izmeren HRTF, oni dolaze sa 839); mikser od 16 zvukova; osam zvukova igara napravljenih od brojeva (pucanj, pucanj drona, udarac, lom, eksplozija, pogodak u tebe, dobijena runda, odličje); 6 testova |
+| Kernel | `hardware` poziv 49 | Stereo miks programa, 16 bita, 24 kHz, do 0,9 s, **bez čekanja**: zamenjuje ono što svira (HD Audio: tok krene i tajmer ga zaustavi; USB zvuk: red se zameni), pa igra šalje ceo miks od sada svaki put kad počne neki zvuk, a repovi starijih zvukova su u njemu. Svaki program sme da pusti svoj zvuk, kao što svaki program sme da otvori prozor |
+| Arena 22 | `C:arena22` | Crta kroz biblioteku (mreža, sortiranje po dubini, zamagljena brda iza starog grada u Voxel Space-u), **klik u rundi nišani u tačku poda ispod miša i puca**, svaki pucanj, pogodak, lom, eksplozija, pogodak u tebe, dobijena runda i odličje čuje se tamo gde se desilo, slušalac je tvoj robot; **M** menja Isključen / Zvučnici / Slušalice u igri; `ARENA22 BENCH` meri i 10 miksova svih osam zvukova |
+| Neo DOS | `GAMESOUND`, SR `ZVUKIGRE` | `GAMESOUND OFF\|SPEAKERS\|HEADPHONES` (SR `ISKLJUCENO\|ZVUCNICI\|SLUSALICE`), `GAMESOUND VOLUME 0-100` (SR `GLASNOCA`), `GAMESOUND TEST` (SR `PROBA`: pucanj levo, ispred, pa desno), `GAMESOUND OPTIONS`; čuva se u `ENVARC:gamesound` i `ENVARC:gamevolume`; PREFS navodi oba pod Profil korisnika |
+| Neo BASIC | `GAMESOUND`, `ZVUKIGRE` | `GAMESOUND HEADPHONES`, `ZVUKIGRE GLASNOCA 50`: reči idu u Neo DOS |
+| Radni sto | Podešavanja, meni | Podešavanja › Korisnik i profili: *Zvuk igara Isključen / Zvučnici / Slušalice* (tri dugmeta) i *Glasnoća igara* (klizač), prikazano kako ih Neo DOS čuva (oznaka stola 52); Programi › Igre i odličja: *Proba zvuka igara*, *slušalice*, *zvučnici* i *isključen* kao stručna stavka; Više opcija… vodi u prozor Podešavanja (Opšti GUI princip) |
+| Testovi | CI | 7 + 6 testova biblioteka, testovi Arene 22 sada proveravaju i da se čuje svaka vrsta trenutka i da je demo nem, i klik koji nišani; jedan boot u QEMU-u snima zvuk u WAV: `GAMESOUND TEST` ide sleva nadesno, BENCH meri mikser, Neo BASIC podešava zvuk |
+
+Džojped za *Na daljinski* dolazi sa koracima 1391 i 1393 (1.1, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)), koji rade za Arenu 22, sve igre u sistemu i Arkadu.
+
+**Još nije, rečeno otvoreno:**
+
+- Soba (798) još nije kodirana. Prvi dan crta celu sliku svakog otkucaja preko procesora; biblioteka ima prljave pravougaonike i sprajtove, ali ih igra još ne koristi, a putevi OpenGL i Vulkan (1255 do 1257, faze za Arc u 1394) dolaze kasnije.
+- Još nema drajvera za džojped (koraci 1391 i 1393, 1.1), pa *Na daljinski* još ne može da se osvoji; Šampion Prvog dana ga ne čeka. Zvuk igre još nema muziku, a model glave nije izmeren HRTF.
+- Prozor programa dobija klikove i tastere, ali ne i pomeranje miša, pa Dijanin savet između rundi prati izbor napravljen tasterima ili klikom; pravi prelaz mišem je korak 1388.
+- Sopstvena odličja se za sada pokazuju kao obično obaveštenje; njihova ikona na kartici, Vitrina (1380), nagrade (1381) i provera rezervne kopije (1382) dolaze sa svojim koracima. Izvoz i uvoz, i oznaka *ovde / doneto*, već postoje.
+- `TROPHIES:` još nije assign; fajlovi su u `DH0:trophies/`.
+- Dan napušten sa Esc se ne čuva za sledeći start.
 
 ## Inspirisano
 

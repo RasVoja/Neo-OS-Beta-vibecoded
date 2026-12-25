@@ -73,7 +73,33 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 52] = [
+const PREFS: [Pref; 55] = [
+    // Step 1379: the awards' one switch (Prefs › User and profiles › Awards).
+    p(
+        PROFILE,
+        ("Odličja", "Awards"),
+        "trophymode",
+        "TROPHY MODE OFF|QUIET|FULL",
+        "odlicja awards trophy trofeji dostignuca achievements vitrina cabinet",
+        false,
+    ),
+    // Step 797: the games' sound, placed where it happens.
+    p(
+        PROFILE,
+        ("Zvuk igara", "Game sound"),
+        "gamesound",
+        "GAMESOUND OFF|SPEAKERS|HEADPHONES",
+        "zvuk igre igara game sound slusalice headphones zvucnici speakers 3d prostorni spatial",
+        false,
+    ),
+    p(
+        PROFILE,
+        ("Glasnoća igara", "Game volume"),
+        "gamevolume",
+        "GAMESOUND VOLUME 0-100",
+        "glasnoca volume igre game zvuk sound",
+        false,
+    ),
     p(
         LOOK,
         ("Izgled radnog stola", "Desk look"),

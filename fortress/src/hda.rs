@@ -652,6 +652,17 @@ impl Hda {
     /// Plays `ms` milliseconds of what is in the buffer (it loops), then
     /// stops. Needs the timer (it sleeps), so only from a program's call.
     fn play(&mut self, ms: u64) -> Result<(), &'static str> {
+        self.start()?;
+        crate::sched::sleep(ms.div_ceil(10));
+        stop_stream(self.regs, self.out_sd);
+        Ok(())
+    }
+
+    /// Starts the stream on what is in the buffer and returns at once (it
+    /// loops until `stop_stream`).
+    fn start(&mut self) -> Result<(), &'static str> {
+        // A game's mix that was still due to stop is replaced by this.
+        STOP_AT.store(0, Ordering::Relaxed);
         if !self.has_out() {
             return Err("no way out to a speaker");
         }
@@ -689,10 +700,48 @@ impl Hda {
         // The stream number in bits 20 to 23 of the control register.
         set8(r, sd + SD_CTL + 2, (STREAM << 4) as u8);
         set8(r, sd + SD_CTL, 2);
-        crate::sched::sleep(ms.div_ceil(10));
-        set8(r, sd + SD_CTL, 0);
-        wait(10_000, || reg8(r, sd + SD_CTL) & 2 == 0);
         Ok(())
+    }
+
+    /// Step 797: writes interleaved stereo frames (left, right) at
+    /// `CLIP_RATE` into the sound buffer, stretched to the mode's rate,
+    /// silence after them; returns the milliseconds.
+    fn render_stereo(&mut self, frames_in: &[i16]) -> usize {
+        let mode = self.mode();
+        let rate = mode.rate;
+        let wide = mode.frame_bytes() == 8;
+        let n = frames_in.len() / 2;
+        let used = (n * rate / CLIP_RATE).min(rate);
+        for i in 0..rate {
+            let (l, r): (i32, i32) = if i >= used || n == 0 {
+                (0, 0)
+            } else {
+                let pos = i * CLIP_RATE * 256 / rate;
+                let (a, f) = (pos / 256, (pos % 256) as i32);
+                let a0 = a.min(n - 1);
+                let a1 = (a + 1).min(n - 1);
+                let mix = |ch: usize| {
+                    let s0 = frames_in[2 * a0 + ch] as i32;
+                    let s1 = frames_in[2 * a1 + ch] as i32;
+                    s0 + (s1 - s0) * f / 256
+                };
+                (mix(0), mix(1))
+            };
+            // Same layout as `render`; checked by BUFFER_PAGES.
+            unsafe {
+                if wide {
+                    let out = self.buffer as *mut i32;
+                    out.add(2 * i).write(l << 16);
+                    out.add(2 * i + 1).write(r << 16);
+                } else {
+                    let out = self.buffer as *mut i16;
+                    out.add(2 * i).write(l as i16);
+                    out.add(2 * i + 1).write(r as i16);
+                }
+            }
+        }
+        fence(Ordering::SeqCst);
+        used * 1000 / rate
     }
 
     /// Fills the buffer with Neo's chime: two soft notes, a fifth apart
@@ -1212,6 +1261,74 @@ pub fn play(tune: Tune) -> String {
 #[cfg(target_arch = "x86_64")]
 fn usb_first(taken: &Option<Hda>) -> bool {
     crate::usbaudio::ready() && (taken.as_ref().is_none_or(|h| !h.has_out()) || crate::usbaudio::wants_usb())
+}
+
+/// Stops an output stream (from a program's call or the timer).
+fn stop_stream(r: usize, sd: usize) {
+    set8(r, sd + SD_CTL, 0);
+    wait(10_000, || reg8(r, sd + SD_CTL) & 2 == 0);
+}
+
+/// Step 797: the stream a game started without waiting, and the timer
+/// tick at which it stops (0: none).
+static RUN_REGS: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static RUN_SD: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static STOP_AT: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+
+/// Called by the timer: stops the game's sound once it has played.
+pub fn tick(now: u64) {
+    let at = STOP_AT.load(Ordering::Relaxed);
+    if at != 0 && now >= at && STOP_AT.compare_exchange(at, 0, Ordering::AcqRel, Ordering::Relaxed).is_ok() {
+        let r = RUN_REGS.load(Ordering::Relaxed);
+        if r != 0 {
+            set8(r, RUN_SD.load(Ordering::Relaxed) + SD_CTL, 0);
+        }
+    }
+}
+
+/// Step 797 (`neo-3dsound`): plays interleaved stereo frames (16 bits,
+/// left then right, 24 kHz, 0.9 s at most) and returns at once; a new
+/// call replaces what is playing, so a game sends its whole mix from now
+/// on every time a sound starts. Returns what happened, as text.
+/// Inspired by: Paula's four DMA channels (Amiga, 1985), DirectSound's
+/// secondary buffers (Windows 95, 1995).
+pub fn play_stereo(frames: &[i16]) -> String {
+    let frames = &frames[..frames.len().min(2 * CLIP_RATE * 9 / 10) & !1];
+    if PLAYING.swap(true, Ordering::Acquire) {
+        return String::from("Sound: busy playing.\n");
+    }
+    let taken = SOUND.lock().take();
+    if usb_first(&taken) {
+        if let Some(h) = taken {
+            *SOUND.lock() = Some(h);
+        }
+        let said = crate::usbaudio::play_stereo(frames, CLIP_RATE as u32);
+        PLAYING.store(false, Ordering::Release);
+        return said;
+    }
+    let Some(mut h) = taken else {
+        PLAYING.store(false, Ordering::Release);
+        return String::from("Sound: nothing to play on (SOUND tells why).\n");
+    };
+    // The old mix stops, the new one starts from its beginning.
+    STOP_AT.store(0, Ordering::Relaxed);
+    if h.has_out() {
+        stop_stream(h.regs, h.out_sd);
+    }
+    let ms = h.render_stereo(frames) as u64;
+    let said = match h.start() {
+        Ok(()) => {
+            RUN_REGS.store(h.regs, Ordering::Relaxed);
+            RUN_SD.store(h.out_sd, Ordering::Relaxed);
+            let now = crate::sched::TICKS.load(Ordering::Relaxed);
+            STOP_AT.store(now + (ms + 30).div_ceil(10) + 1, Ordering::Relaxed);
+            alloc::format!("Playing a stereo mix: {} frames, {} ms.\n", frames.len() / 2, ms)
+        }
+        Err(e) => alloc::format!("Sound: could not play: {}.\n", e),
+    };
+    *SOUND.lock() = Some(h);
+    PLAYING.store(false, Ordering::Release);
+    said
 }
 
 /// The rate of the clips programs hand over (step 867, Talas): 24 kHz,

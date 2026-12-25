@@ -1,0 +1,9 @@
+[package]
+name = "neo-3dsound"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-3dsound.library (alias 3dsound.library): sound at a place (step 797): distance, left and right, a simple head model on headphones, a small mixer and the sounds of Neo games"
+
+[lib]
+bench = false

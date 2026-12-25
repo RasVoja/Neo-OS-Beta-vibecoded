@@ -3485,7 +3485,7 @@ The owner's order of 11 December 2026 (*"pokreni kodiranje narednih 10 koraka"*)
 | 303 | **`IOSTAT`**: every disk driver counts its requests, bytes and microseconds at the lowest level (virtio, memory disk, NVMe, USB sticks); `IOSTAT` lists reads, writes, MiB and MB/s per kind, the path the data takes, the NVMe queues and the cache. Menu bar › Neo › *Disk speed* | the NVMe boot test reads the rows | 40 h |
 | 300, first slice | **NUMA nodes** from the ACPI SRAT (processor and memory affinity, x2APIC too) and the SLIT distances; a boot log line; **`MEM NUMA`** (also `NUMA`). Huge pages for the file cache and memory given near the core that asks are next | QEMU with two nodes of 256 MiB and two processors each | 60 h |
 | 301, first slice | **NVMe namespaces**: the active namespace list (Identify CNS 2), each one's size and sector size; namespaces 2 and up with 512-byte sectors are disks of their own, read only: `MOUNT` lists them as `NVME2` ..., `MOUNT USB0 NVME2 0` mounts one; `IOSTAT` names them | a controller with two namespaces, exFAT on the second, a file read from it | 60 h |
-| 299, first slice | **I/O in batches** (`io_batch`, kernel call 48): up to 64 requests of 32 bytes (read, size) in one call, each answered in its own entry, one bad entry does not stop the others; `neo_rt::IoEntry`; **`IOSTAT BATCH`** reads every BOOT: file's size and first 512 bytes in two calls | the NVMe boot test | 70 h |
+| 299, first slice | **I/O in batches** (`io_batch`, kernel call 49): up to 64 requests of 32 bytes (read, size) in one call, each answered in its own entry, one bad entry does not stop the others; `neo_rt::IoEntry`; **`IOSTAT BATCH`** reads every BOOT: file's size and first 512 bytes in two calls | the NVMe boot test | 70 h |
 | 342, first slice | **The protected system volume**: the build puts a SHA-256 list of every file on BOOT: (`SYSTEM.sha256`); Fortress has its own SHA-256 (FIPS 180-4, self-tested) and checks BOOT: at start (*System volume: 11 files whole*) and on demand with **`SYSCHECK`**, naming changed, missing and extra files. The signature over the list, A and B copies and snapshots are next. Menu bar › Neo › *Check the system* | boot tests | 60 h |
 | 490 | **The Grim Reaper window on the desk**: when a program Neo DOS ran is stopped, Neo DOS tells the desk (`GRIM_REAPER`), and the desk opens a calm requester in the look's colours with the program, the reason, the Guru number and **Continue**, **Restart** (types `GURU AGAIN`), **Details**, **Save report** (types `GURU SAVE`). It never takes the keys | new boot test: the window shown, Details, Save report, Continue | 80 h |
 | 491 | **Details**: the kernel keeps the registers of the stopped program and walks its stack by the frame pointers (only memory that is the program's own); `GURU DETAILS` and the window's Details show them; **`GURU SAVE`** writes `RAM:guru-report.txt` (and DH0: on a Neo disk) for bug reports. Names from the ELF next | the boot test reads `rax=` | 60 h |
@@ -4815,3 +4815,29 @@ The owner: *"The options are good, but hard to find and without clear grouping"*
 - Desk message 50 `MENU_PREFS`; settings in `ENVARC:` (menuflat, menuexpert, menunames, menukeys, menuhover, menufavs, menuhide). Choices in the Prefs window are typed into Neo DOS behind it, so the window stays in front.
 - The boot test's clicks on Help › Rečnik, View › Choose a look, Neo › Neo SysInfo and View › Screen picture follow the new places. Checked in QEMU (800x600): the Disks and Look submenus, the Prefs icons, the Menus tile, Expert items and Flat list.
 - REAL-PC-TEST 4cu (14 rows). Not yet: the favourites' counts over a restart, the menus' own language, keyboard navigation in submenus.
+
+## Arena 22: Day One and Neo awards (24 December 2026, steps 1378 and 1379)
+
+The owner agreed to code the first game and the awards' core (*"Slažem se"*). Details and what is not yet: [ACHIEVEMENTS.md](ACHIEVEMENTS.md), section 11.
+
+| Step | What | Neo DOS | GUI |
+| --- | --- | --- | --- |
+| 1378 | Arena 22: Day One at Belgrade Waterfront in 2126: three robots, three rounds of drones, upgrades with Dijana's tip, hints, pause, a destructible arena (24 objects, three looks each, debris), the story card, the day's awards; demo after 6 s; the speed test | `ARENA22`, `ARENA22 BENCH`, `ARENA22 SIM [s]`, `ARENA22 AWARDS` | Programs › Games and awards › Arena 22: Day One (window `C:arena22`) |
+| 1379 | `neo-trophy.library`: ten Day One awards, each an icon drawn in its tier's frame, a name and a short line SR and EN; the switch *Off / Quiet / Full*; at most one card an hour in Quiet, none in Focus or *Do not disturb*; the ledger `DH0:trophies/earned.txt`; export and import (*brought* mark); own awards in `DH0:trophies/own.txt` | `TROPHY` / `ODLICJA` `LIST`, `SAY`, `MODE`, `UNLOCK`, `EXPORT`, `IMPORT`, `CHECK`, `OPTIONS` | the award's card (a click and Dijana says the line); Prefs › User and profiles › Awards and My awards; Programs › Games and awards › My awards |
+
+- New crates `neo-trophy` and `neo-arena22` (library-shaped, 14 tests), the program `arena22` in `C:`; desk message 51 `TROPHY`; Neo BASIC passes `TROPHY`, `ODLICJA` and `ARENA22` to Neo DOS; the menu group 22 *Games and awards*; GAMEMODE AUTO knows `arena22`.
+- Boot test: four boots (list and switch, SIM and BENCH, own awards from Neo BASIC kept and exported, the game opened, started, paused and left with the keyboard). Checked in QEMU with screen pictures: the title with the three robots and round 1 at the waterfront. BENCH in QEMU: 300 frames in about one second.
+- REAL-PC-TEST 4cz (12 rows). Not yet: the 2.5D library (796) underneath, game sound, the game pad, hover (1388), the cabinet (1380).
+
+## Arena 22 with sound and the 2.5D library (25 December 2026, steps 796 and 797, first parts)
+
+The owner asked: *"Add sound in the game and the 2.5D library"*. Details and what is not yet: [ACHIEVEMENTS.md](ACHIEVEMENTS.md), section 11.1.
+
+| Step | What | Neo DOS | GUI |
+| --- | --- | --- | --- |
+| 796 | `neo-25dgui.library`: the isometric grid and its inverse (the tile under the mouse), depth sort, picks, dirty rectangles, sprites as impostors, Voxel Space hills; Arena 22 draws through it, a click aims and fires | `ARENA22 BENCH` | the hills behind the old town in Arena 22 |
+| 797 | `neo-3dsound.library`: place, distance, equal power panning, a head model on headphones, a 16-sound mixer, eight game sounds; kernel `hardware` call 49 plays a stereo mix without waiting (HD Audio and USB sound) | `GAMESOUND` / `ZVUKIGRE` `OFF`, `SPEAKERS`, `HEADPHONES`, `VOLUME`, `TEST`, `OPTIONS` | Prefs › User and profiles › Game sound and Game volume; Programs › Games and awards › Game sound test, headphones, speakers, off; M in the game |
+
+- New crates `neo-25dgui` and `neo-3dsound` (13 tests), Arena 22's tests check the sounds and the click; desk message 52 `GAMESOUND`; Neo BASIC passes `GAMESOUND` and `ZVUKIGRE`.
+- Boot test: one boot records the sound into a WAV and checks that `GAMESOUND TEST` goes from the left to the right; BENCH times the mixer (10 mixes of all eight sounds in about 60 ms in QEMU).
+- REAL-PC-TEST 4da (12 rows). Not yet: the Room (798), the desk's spatial sound (earcons, Sonar), music, a measured HRTF (839), the game pad (1391, 1393, 1.1).
