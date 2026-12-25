@@ -605,6 +605,20 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4du. The test machine, first part: the mouse, every NVMe drive, AVX (25 December 2026, round 48)
+
+**Write down your BitLocker key before the test.** About 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Click quickly through the menus and move the mouse for a minute, then type `USB` | the mouse never stops; if a line *Events found without an interrupt: N* shows, the lost interrupts were caught (send a photo) |
+| 2 | `DISKS` | every M.2 drive by name and size; the one Neo uses says *Neo uses it as DH0:*, a Windows drive says *Neo reads it* |
+| 3 | `DISKS SPEED` | two numbers in MB/s, *one command after another* and *several commands at once*; the second is higher (send a photo) |
+| 4 | `PROFILE` | the line *Registers kept per program: x87, SSE, AVX (XSAVE, step 502)* (the Threadripper has AVX2, no AVX-512) |
+| 5 | `BENCH 25D` | *SSE registers kept over a task switch: yes* and *AVX registers kept over a task switch: yes* |
+
+Same as a list: 1) the mouse and `USB`; 2) DISKS; 3) DISKS SPEED; 4) PROFILE; 5) BENCH 25D.
+
 ## 4dt. The right-click menu in every program (25 December 2026, round 47)
 
 **Write down your BitLocker key before the test.** About 5 minutes, with the mouse.

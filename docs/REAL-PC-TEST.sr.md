@@ -605,6 +605,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4du. Test mašina, prvi deo: miš, svi NVMe diskovi, AVX (25. decembar 2026, runda 48)
+
+**Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Brzo klikći po menijima i pomeraj miš minut, pa otkucaj `USB` | miš se nikad ne zaustavi; ako se vidi red *Events found without an interrupt: N*, izgubljeni prekidi su uhvaćeni (pošalji sliku) |
+| 2 | `DISKOVI` | svaki M.2 disk po imenu i veličini; onaj koji Neo koristi kaže *Neo ga koristi kao DH0:*, Windows disk kaže *Neo ga čita* |
+| 3 | `DISKOVI BRZINA` | dva broja u MB/s, *jedna komanda za drugom* i *više komandi odjednom*; drugi je veći (pošalji sliku) |
+| 4 | `PROFILE` | red *Registers kept per program: x87, SSE, AVX (XSAVE, step 502)* (Threadripper ima AVX2, nema AVX-512) |
+| 5 | `BENCH 25D` | *SSE registri sačuvani pri smeni zadataka: da* i *AVX registri sačuvani pri smeni zadataka: da* |
+
+Isto kao spisak: 1) miš i `USB`; 2) DISKOVI; 3) DISKOVI BRZINA; 4) PROFILE; 5) BENCH 25D.
+
 ## 4dt. Meni na desni klik u svakom programu (25. decembar 2026, runda 47)
 
 **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, mišem.

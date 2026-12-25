@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 48 of 25 December 2026: the test machine, first part (mouse, 1395, 502, 503)
+
+The first block of the plan from 5 % to 10 % (the owner: *"Go"*): Neo made to run fully on the owner's Threadripper.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The mouse that freezes (fix) | the mouse and keyboard can no longer stop when an interrupt gets lost | the USB thread waits for an interrupt **or** 20 ms (`sched::park_for`, `irq::wait_for`); at start only the first of the WRX80's controllers is checked for interrupts, so another one's lost messages froze its mouse; `USB` shows *Events found without an interrupt* when that happened |
+| Every NVMe drive (1395, first part) | `DISKS` lists every M.2 drive and which one Neo uses | all controllers are set up and kept, the reasons for any refused one shown |
+| Faster NVMe (1395) | copying and starting read faster | four commands in flight per transfer on each queue (the disk works on the next while the last one's data is copied); `DISKS SPEED` compares: QEMU 466 MB/s one at a time, 1172 MB/s four at once |
+| AVX for programs (502, 503) | programs can use the processor's wide registers (AVX2 on the Threadripper) | XSAVE and XRSTOR per thread instead of FXSAVE, XCR0 with x87, SSE, AVX and AVX-512 when whole; `PROFILE` and the boot log name them; `BENCH 25D` checks ymm5 over a task switch |
+
+- Where: `fortress/src/usb.rs`, `irq.rs`, `sched.rs`, `nvme.rs`, `arch/x86_64/mod.rs`, `paging.rs`, `smp.rs`, `syscall.rs` (HW 50), `user/neodos/src/disks.rs` (new), `room.rs`; the boot test (`DISKS SPEED`, the AVX line, a timed wait in the scheduler test); REAL-PC-TEST 4du.
+- Tested in QEMU: two NVMe drives listed, `DISKS SPEED`, AVX kept with `-cpu max` and "no AVX" with `-cpu qemu64`. Not tested: the WRX80 (its controllers, its drives, its interrupts). The AVX check is weak: with only FXSAVE the upper half would also survive if no other program used AVX. PCID (499) is left for later: it changes how stale page entries are dropped, too risky to do blind.
+- About 155 h (mouse 25, NVMe 70, DISKS 20, XSAVE 40; 0.97 person-months), counted toward 1.0. Running total about 257.8 person-months, 4.82 % of 5 350.
+
 ## Round 47 of 25 December 2026: the right-click menu in every program (1412, one block)
 
 The owner's rule from today: code bigger blocks tied by a theme at once. This round is one block: one menu widget and every program that has a window.
