@@ -605,6 +605,23 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ef. Računanje, jedinice i Danas (25. decembar 2026, runda 58)
+
+Oko 3 minuta u Neo DOS-u; Neo instaliran na disk (DH0: mora da može da se piše).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RACUNAJ 15 % od 2400`, pa `RACUNAJ 10/4` i `RACUNAJ 2^10` | *360*, *2,5* (na engleskom stolu *2.5*), *1024* |
+| 2 | `PRETVORI 5 inca U cm`, pa `PRETVORI 72 F U C` | *5 in = 12,7 cm*, *72 °F = 22,2222 °C* |
+| 3 | `PRETVORI 10 EUR U RSD` | *Nema kursa za EUR* i kako da ga upišeš; ništa se ne skida sa mreže |
+| 4 | `KURS EUR 117,2`, pa `PRETVORI 10 EUR U RSD` i `KURS` | *10 EUR = 1172 RSD*, pa spisak sa tvojim kursom |
+| 5 | Win+Space, ukucaj `2+2*3`, Enter | *= 8 (u isečcima)*; Ctrl+V u Peru ubaci 8 |
+| 6 | `DANAS DODAJ pozovi banku SA DH0:Documents/proba.md`, `DANAS DODAJ kupi hleb`, `DANAS ZAKAČI 2` | `DANAS` pokaže datum, *kupi hleb* zakačeno na vrhu, zadatak za banku sa fajlom i skorašnji rad (slika) |
+| 7 | `DANAS OTVORI 2` | Pero otvori proba.md |
+| 8 | `DANAS GOTOVO 1`, pa `DANAS OČISTI`; restart i opet `DANAS` | gotov zadatak nestane; ostali su tu i posle restarta |
+
+Isto kao spisak: 1) RACUNAJ sa %, decimalama i ^; 2) PRETVORI jedinice; 3) nema kursa; 4) KURS i novac; 5) račun u Win+Space; 6) DANAS sa zadacima; 7) DANAS OTVORI; 8) GOTOVO, OČISTI i restart.
+
 ## 4ee. Svi prozori odjednom (25. decembar 2026, runda 57)
 
 Oko 2 minuta na stolu; prvo otvori dva ili tri programa (Pero, Gramofon, Neo DOS).

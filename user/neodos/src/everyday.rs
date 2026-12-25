@@ -234,7 +234,7 @@ pub fn look_try(arg: &str) {
 
 // ------------------------------------------------------------ CONTINUE
 
-const RECENT_FILE: &str = "DH0:system/recent.list";
+pub(crate) const RECENT_FILE: &str = "DH0:system/recent.list";
 /// The commands whose file is remembered.
 const REMEMBERED: [&str; 14] = [
     "type", "sheet", "tablica", "table", "talas", "wave", "video", "gpx", "basic", "open", "otvori", "quill", "pero",

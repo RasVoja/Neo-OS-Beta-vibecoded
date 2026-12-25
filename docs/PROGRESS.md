@@ -4416,6 +4416,23 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 58 of 25 December 2026: sums, units and Today (1423, 1425 first part)
+
+Answers without a program, all offline; currency rates only as you type them (the AI plan: assistance without a model).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| `CALC` / `RACUNAJ` | *15 % of 2400*, *10/4*, *2^10*, decimals with a dot or a comma; the answer goes to the clipboard | fixed point with six decimals (`sums.rs`, no floating point in Neo DOS); whole answers stay as before, so old scripts read the same |
+| `CONVERT 5 inches TO cm` / `PRETVORI` | length, mass, temperature, volume, speed, data, area and time, in English and Serbian names | units by kind and a base unit; temperature through Celsius; a file as the first word still goes to step 290's CONVERT |
+| `RATE EUR 117,2` / `KURS` | 10 EUR in RSD at your own rate; *Neo never fetches one* | `ENVARC:rate_<code>`, dinars for one unit; RSD is 1 |
+| `DO` and Win+Space | a sum or a conversion is answered at once | `sums::quick` before the verbs of DO and before FIND ALL; a lone number stays a search |
+| `TODAY` / `DANAS` | the date and holiday, today's tasks with pinned ones on top, the recent work; a task carries its files and `TODAY OPEN <n>` opens them | `DH0:system/today.list`, one line a task: `-`, `*` or `x`, the text, then `|` and the files |
+
+- Where: `user/neodos/src/sums.rs` (new), `today.rs` (new), `main.rs`, `fluid.rs`, `usable.rs`, `calendar.rs`, `everyday.rs`; the boot test; REAL-PC-TEST 4ef.
+- Tested in QEMU: every row of 4ef from 1 to 4 and 6 to 8 by typing on the serial line (the clipboard paste in Quill and Win+Space by the keyboard not yet).
+- Still to do in 1425: the Today window with the files changed today on the right, background jobs' progress, the desk page; in 1423: the Do… box's line showing the answer while you type.
+- About 200 h (1423 110, 1425 first part 70, help and docs 20; 1.25 person-months), counted toward 1.0. Running total about 265.9 person-months, 4.97 % of 5 350.
+
 ## Round 57 of 25 December 2026: all windows at a glance (1421, first part)
 
 To stand beside Mission Control and Task View; the GUI rule: nothing is hidden, the view only shows what is open.
