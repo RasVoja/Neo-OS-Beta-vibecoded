@@ -605,6 +605,21 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dw. Radni sto na 125 i 150 % (25. decembar 2026, runda 49)
+
+**Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `VELICINA` (ili `SCALE`) | *Veličina radnog stola: 100 %* i izbori 100, 125, 150, 175, 200 |
+| 2 | `VELICINA 125` | sve poraste za četvrtinu; tekst Neo DOS-a, Trake i menija ima ravnomerne poteze (nijedno slovo deblje od suseda); slika |
+| 3 | `VELICINA 150` | sto je 1280 x 720 nacrtan na ceo ekran 1920 x 1080; tekst malo mekan na ivicama ali ravnomeran; slika |
+| 4 | Traka menija › Podešavanja › *Ekran i napajanje*, padajuća lista *Veličina*, izaberi 100 % | vraća se ceo sto |
+| 5 | `VELICINA 150`, pa restart | Neo se ponovo pokrene na 150 % (čuva se u ENVARC:access) |
+| 6 | Traka menija › Podešavanja › Ekran › *Veličina (100, 125, 150 %)* | Neo DOS pokaže `SCALE` |
+
+Isto kao spisak: 1) VELICINA; 2) VELICINA 125; 3) VELICINA 150; 4) Podešavanja › Ekran i napajanje › Veličina; 5) čuva se posle restarta; 6) stavka menija.
+
 ## 4dv. LAN tvoje ploče: Marvell AQC113 (25. decembar 2026, runda 48)
 
 **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, sa mrežnim kablom u 10 GbE priključku ploče. **Ovaj drajver je napisan iz činjenica o registrima kartice i nikad nije radio na pravoj kartici** (QEMU nema takvu karticu): svaki red koji ispiše pomaže, i greška.

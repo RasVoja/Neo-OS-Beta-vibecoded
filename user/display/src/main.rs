@@ -1410,6 +1410,31 @@ struct Compositor {
     scale: i32,
 }
 
+/// Step 1396: the desk pixels a screen pixel `o` covers at `sc` percent
+/// (more than 100): the first, the second (the same when it covers only
+/// one) and the second's share in 256ths.
+fn cover(o: i32, sc: i32, len: i32) -> (i32, i32, u32) {
+    let s0 = o * 25_600 / sc;
+    let s1 = (o + 1) * 25_600 / sc;
+    let a = (s0 >> 8).min(len - 1);
+    let edge = (a + 1) << 8;
+    if s1 <= edge || a + 1 >= len {
+        return (a, a, 0);
+    }
+    (a, a + 1, ((s1 - edge) * 256 / (s1 - s0).max(1)) as u32)
+}
+
+/// Two colours mixed, `w` 256ths of the second.
+fn mix256(c0: u32, c1: u32, w: u32) -> u32 {
+    if w == 0 || c0 == c1 {
+        return c0;
+    }
+    let v = 256 - w;
+    let rb = ((c0 & 0x00FF_00FF) * v + (c1 & 0x00FF_00FF) * w) >> 8 & 0x00FF_00FF;
+    let g = ((c0 & 0x0000_FF00) * v + (c1 & 0x0000_FF00) * w) >> 8 & 0x0000_FF00;
+    rb | g | c0 & 0xFF00_0000
+}
+
 /// Rows are copied whole where the framebuffer takes wide writes
 /// (x86_64); AArch64 maps it as device memory, which wants one aligned
 /// 32-bit write per pixel.
@@ -1492,24 +1517,43 @@ impl Compositor {
         self.copied += ((x1 - x0) * (y1 - y0)) as u64;
     }
 
-    /// `present` at a scale other than 100 % (step 155): every screen
-    /// pixel takes the desk pixel under it (nearest, no blur, so text and
-    /// the pixel looks stay sharp), the arrow drawn the same way.
+    /// `present` at a scale other than 100 % (step 155): at 200 and 300 %
+    /// every screen pixel takes the desk pixel under it (nearest, no
+    /// blur). At 125, 150 and 175 % (step 1396) nearest would make some
+    /// strokes one pixel wide and others two, so each screen pixel mixes
+    /// the desk pixels it covers by how much of each it covers: every
+    /// stroke keeps the same width and text stays even. The arrow is
+    /// always drawn by nearest, so it stays crisp.
     fn present_scaled(&mut self, (x0, y0, x1, y1): (i32, i32, i32, i32)) {
         let k = arrow_scale();
         let sc = self.scale;
+        let smooth = sc % 100 != 0;
         let (sw, sh) = (desk_w() * sc / 100, desk_h() * sc / 100);
         let (sx0, sy0) = (x0 * sc / 100, y0 * sc / 100);
         let (sx1, sy1) = (((x1 * sc + 99) / 100).min(sw), ((y1 * sc + 99) / 100).min(sh));
         let (body, edge) = pointer_colours();
+        let night = effects::night();
         for oy in sy0..sy1 {
             let yy = (oy * 100 / sc).min(desk_h() - 1);
             let row = (yy * desk_w()) as usize;
             let out = (oy * self.pitch) as isize;
+            let (ya, yb, wy) = cover(oy, sc, desk_h());
             for ox in sx0..sx1 {
                 let xx = (ox * 100 / sc).min(desk_w() - 1);
-                // The back buffer holds desk_w() x desk_h() pixels; xx, yy are inside.
-                let mut c = effects::night_px(unsafe { self.back.add(row + xx as usize).read() }, effects::night());
+                let px = |x: i32, y: i32| {
+                    // x and y come from cover(), inside the desk_w() x desk_h() back buffer.
+                    unsafe { self.back.add((y * desk_w() + x) as usize).read() }
+                };
+                let c = if smooth {
+                    let (xa, xb, wx) = cover(ox, sc, desk_w());
+                    let top = mix256(px(xa, ya), px(xb, ya), wx);
+                    let bottom = if yb == ya { top } else { mix256(px(xa, yb), px(xb, yb), wx) };
+                    mix256(top, bottom, wy)
+                } else {
+                    // The back buffer holds desk_w() x desk_h() pixels; xx, yy are inside.
+                    unsafe { self.back.add(row + xx as usize).read() }
+                };
+                let mut c = effects::night_px(c, night);
                 if let Some((ax, ay)) = self.arrow {
                     let (dx, dy) = (xx - ax, yy - ay);
                     if (0..ARROW_W * k).contains(&dx) && (0..ARROW_H * k).contains(&dy) {
@@ -3931,6 +3975,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 22] = [
             MAct::Dos("grab to", ("Snimak ekrana › Gde (Win+Shift+P)", "Screen picture › Where (Win+Shift+P)")),
             MAct::Dos("gfx", ("Ekran i grafička kartica", "Screen and card")),
             MAct::Dos("gfx mode", ("Mod ekrana", "Screen mode")),
+            // Step 1396: the desk at 100, 125, 150, 175 or 200 %.
+            MAct::Dos("scale", ("Veličina (100, 125, 150 %)", "Size (100, 125, 150 %)")),
             MAct::X(&MAct::Dos("gfx card", ("Profil grafičke kartice", "Graphics card profile"))),
         ],
     ),
@@ -4782,6 +4828,12 @@ const HUB_CTLS: [&[Ctl]; 9] = [
     &[
         Ctl::Open(("Ekran i grafička kartica", "Screen and card"), "gfx"),
         Ctl::Open(("Mod ekrana", "Screen mode"), "gfx mode"),
+        Ctl::Drop(
+            ("Veličina", "Size"),
+            &[("100 %", "100 %"), ("125 %", "125 %"), ("150 %", "150 %"), ("175 %", "175 %"), ("200 %", "200 %")],
+            0,
+            &["scale 100", "scale 125", "scale 150", "scale 175", "scale 200"],
+        ),
         Ctl::Slider(("Čuvar ekrana posle", "Screen saver after"), 6, 1, 30, "setenv save saverwait ", ("min", "min")),
         Ctl::Open(("Energija", "Energy"), "energy"),
         Ctl::Open(("Brzina starta", "Start speed"), "speed budget"),

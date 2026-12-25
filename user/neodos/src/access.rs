@@ -365,6 +365,45 @@ pub fn access(arg: &str) {
     save(&a);
 }
 
+/// `SCALE [100|125|150|175|200]` / `VELICINA` (step 1396): the size of
+/// the whole desk, the Bar, menus, windows and text, in one word. The
+/// same setting as `ACCESS SCALE` (kept in ENVARC:access as scale=), so
+/// either one changes it. At 125, 150 and 175 % the desk is mixed pixel
+/// by pixel, so text keeps even strokes; at 200 % every pixel is doubled.
+pub fn scale(arg: &str) {
+    let value = arg.split_whitespace().next().unwrap_or("");
+    if value.is_empty() {
+        let a = now();
+        println!("{} {} %", tr("Veličina radnog stola:", "Size of the desk:"), a.scale);
+        println!(
+            "  {}",
+            tr(
+                "SCALE 100 | 125 | 150 | 175 | 200  (Podešavanja › Ekran i napajanje › Veličina)",
+                "SCALE 100 | 125 | 150 | 175 | 200  (Settings › Screen and power › Size)"
+            )
+            .as_str()
+        );
+        println!(
+            "  {}",
+            tr(
+                "Na 1920 x 1080: 125 % daje sto 1536 x 864, 150 % daje 1280 x 720; sto ostaje bar 800 x 600.",
+                "On 1920 x 1080: 125 % gives a desk of 1536 x 864, 150 % one of 1280 x 720; the desk stays at least 800 x 600."
+            )
+            .as_str()
+        );
+        return;
+    }
+    let n = value.trim_end_matches('%');
+    if !matches!(n, "100" | "125" | "150" | "175" | "200") {
+        println!("SCALE 100 | 125 | 150 | 175 | 200");
+        return;
+    }
+    let mut l = neo_rt::lang::Txt::new();
+    l.push("scale ");
+    l.push(n);
+    access(l.as_str());
+}
+
 /// Step 159: when ACCESS CAPTIONS is on, a sound Neo plays is also shown on
 /// the desk as words, for people who cannot hear it (or have the sound
 /// off). Inspired by: ShowSounds (Windows 95 Accessibility Options, 1995)
