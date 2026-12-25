@@ -8,8 +8,15 @@
 //! task: `-` open, `*` pinned, `x` done, then the text, then `|` and the
 //! files. Neo's own notes in DH0:system/ are skipped by SEARCH.
 //!
+//! Step 1426 first part, sorting without AI: rules you can see and switch
+//! (`TODAY RULES`): a date in a task (*by 28.12.*, *tomorrow*) moves it up
+//! and says *late* once it passed; a recent file whose name shares a word
+//! with a task stands beside it; done tasks go to the bottom. Nothing
+//! leaves the computer and no model guesses.
+//!
 //! Inspired by: Microsoft To Do's *My Day* (2017), GNOME's recent files
-//! (2011), the Newton's *Assist* (Apple, 1993).
+//! (2011), the Newton's *Assist* (Apple, 1993); for the rules Gmail's
+//! filters (Google, 2004) and the Amiga's Reminder (1985).
 
 use crate::{tr, Shell, Txt};
 use neo_rt::println;
@@ -86,18 +93,168 @@ fn save(shell: &Shell, n: usize) {
 }
 
 /// The shown order: pinned, then open, then done; numbers follow it.
+/// With rule 1 the ones with the nearest date come first in each group.
 fn order(n: usize) -> ([usize; MOST], usize) {
     let mut o = [0usize; MOST];
     let mut k = 0;
+    let dated = rule_on(1);
+    let today = today_days();
     for want in [b'*', b'-', b'x'] {
+        let start = k;
         for (i, t) in tasks()[..n].iter().enumerate() {
             if t.flag == want {
                 o[k] = i;
                 k += 1;
             }
         }
+        if dated && want != b'x' {
+            // A few tasks: a plain insertion sort, stable.
+            let key = |i: usize| deadline(tasks()[i].text(), today).unwrap_or(i64::MAX);
+            for a in start + 1..k {
+                let mut b = a;
+                while b > start && key(o[b - 1]) > key(o[b]) {
+                    o.swap(b - 1, b);
+                    b -= 1;
+                }
+            }
+        }
     }
     (o, k)
+}
+
+/// Today as days since 1970.
+fn today_days() -> i64 {
+    let (y, m, d, _, _, _) = crate::from_unix(neo_rt::clock());
+    crate::calendar::days(y as i64, m as i64, d as i64)
+}
+
+/// The date a task names, as days since 1970: `28.12.`, `28.12.2026`,
+/// `2026-12-28`, *today* / *danas*, *tomorrow* / *sutra*.
+fn deadline(text: &str, today: i64) -> Option<i64> {
+    let (ty, _, _, _, _, _) = crate::from_unix(neo_rt::clock());
+    for w in text.split(|c: char| c.is_whitespace() || c == ',') {
+        let lw = w.trim_end_matches(['!', '?']);
+        if word_is(lw, &["today", "danas"]) {
+            return Some(today);
+        }
+        if word_is(lw, &["tomorrow", "sutra"]) {
+            return Some(today + 1);
+        }
+        let mut nums = [0i64; 3];
+        let mut k = 0;
+        let iso = lw.contains('-');
+        for part in lw.split(['.', '-', '/']).filter(|p| !p.is_empty()) {
+            let Ok(v) = part.parse::<i64>() else {
+                k = 9;
+                break;
+            };
+            if k < 3 {
+                nums[k] = v;
+            }
+            k += 1;
+        }
+        let (y, m, d) = match (k, iso) {
+            (3, true) => (nums[0], nums[1], nums[2]),
+            (2, false) if lw.contains('.') => (ty as i64, nums[1], nums[0]),
+            (3, false) => (nums[2], nums[1], nums[0]),
+            _ => continue,
+        };
+        if (1..=12).contains(&m) && (1..=31).contains(&d) && (1900..=2099).contains(&y) {
+            return Some(crate::calendar::days(y, m, d));
+        }
+    }
+    None
+}
+
+/// The three rules: 1 dates move tasks up, 2 recent files that share a
+/// word go beside the task, 3 done tasks go to the bottom (it hides
+/// nothing, so it stays on). ENVARC:todayrules holds the ones off.
+const RULES: [(&str, &str); 3] = [
+    (
+        "datum u zadatku ga pomera gore i kaže *kasni* kad prođe",
+        "a date in a task moves it up and says *late* when it passed",
+    ),
+    (
+        "skorašnji fajl sa istom rečju u imenu stoji pored zadatka",
+        "a recent file sharing a word with the task stands beside it",
+    ),
+    ("gotovi zadaci idu na dno", "done tasks go to the bottom"),
+];
+
+fn rule_on(k: usize) -> bool {
+    let off = crate::var_text("todayrules").unwrap_or("");
+    !off.split(',').any(|w| w.trim().parse::<usize>().ok() == Some(k))
+}
+
+/// TODAY RULES [<1|2> ON|OFF].
+fn rules(arg: &str) {
+    let mut w = arg.split_whitespace();
+    if let (Some(Ok(k)), Some(sw)) = (w.next().map(str::parse::<usize>), w.next()) {
+        if !(1..=2).contains(&k) {
+            println!(
+                "{}",
+                tr("Pravilo 3 se ne isključuje: ništa ne skriva.", "Rule 3 does not switch off: it hides nothing.")
+                    .as_str()
+            );
+            return;
+        }
+        let on = word_is(sw, &["on", "da", "ukljuci", "uključi"]);
+        let mut off = [false; 3];
+        for (k2, o) in off.iter_mut().enumerate().skip(1) {
+            *o = !rule_on(k2);
+        }
+        off[k] = !on;
+        let mut line = Txt::new();
+        line.push("save todayrules ");
+        match (off[1], off[2]) {
+            (true, true) => line.push("1,2"),
+            (true, false) => line.push("1"),
+            (false, true) => line.push("2"),
+            _ => line.push("none"),
+        }
+        crate::setenv(line.as_str());
+    }
+    println!(
+        "{}",
+        tr(
+            "Pravila za Danas (bez AI, ništa ne napušta računar):",
+            "Rules for Today (no AI, nothing leaves the computer):"
+        )
+        .as_str()
+    );
+    for (i, (sr, en)) in RULES.iter().enumerate() {
+        let on = i == 2 || rule_on(i + 1);
+        println!("  {}. [{}] {}", i + 1, if on { "ON " } else { "OFF" }, tr(sr, en).as_str());
+    }
+    println!("  TODAY RULES <1|2> ON|OFF");
+}
+
+/// For LIGHTS (step 1424): the open and the done tasks.
+pub fn counts(shell: &Shell) -> (usize, usize) {
+    let n = load(shell);
+    let done = tasks()[..n].iter().filter(|t| t.flag == b'x').count();
+    (n - done, done)
+}
+
+/// Rule 2: a recent file whose name holds a word (four letters or more) of
+/// the task, and that the task does not carry yet.
+fn sharing<'a>(t: &Task, recent: &'a str) -> Option<&'a str> {
+    for l in recent.lines() {
+        let Some(file) = l.split_whitespace().find(|w| w.contains('.')) else { continue };
+        if t.files().split_whitespace().any(|f| f.eq_ignore_ascii_case(file)) {
+            continue;
+        }
+        let name = file.rsplit(['/', ':']).next().unwrap_or(file).as_bytes();
+        let hit = t
+            .text()
+            .split(|c: char| !c.is_alphanumeric())
+            .filter(|w| w.len() >= 4)
+            .any(|w| name.windows(w.len()).any(|x| x.eq_ignore_ascii_case(w.as_bytes())));
+        if hit {
+            return Some(file);
+        }
+    }
+    None
 }
 
 fn word_is(w: &str, names: &[&str]) -> bool {
@@ -233,10 +390,14 @@ pub fn command(shell: &Shell, arg: &str) -> Option<Txt> {
         println!("{} {}", tr("Gotovi zadaci sklonjeni:", "Done tasks put away:").as_str(), n - k);
         return None;
     }
+    if word_is(first, &["rules", "pravila"]) {
+        rules(rest);
+        return None;
+    }
     if !first.is_empty() {
-        println!("TODAY [ADD <task> [WITH <file>]|DONE <n>|PIN <n>|UNPIN <n>|WITH <n> <file>|OPEN <n>|CLEAR]");
+        println!("TODAY [ADD <task> [WITH <file>]|DONE <n>|PIN <n>|UNPIN <n>|WITH <n> <file>|OPEN <n>|CLEAR|RULES]");
         println!(
-            "DANAS [DODAJ <zadatak> [SA <fajl>]|GOTOVO <n>|ZAKAČI <n>|OTKAČI <n>|SA <n> <fajl>|OTVORI <n>|OČISTI]"
+            "DANAS [DODAJ <zadatak> [SA <fajl>]|GOTOVO <n>|ZAKAČI <n>|OTKAČI <n>|SA <n> <fajl>|OTVORI <n>|OČISTI|PRAVILA]"
         );
         return None;
     }
@@ -262,6 +423,10 @@ fn show(shell: &Shell, n: usize) {
     if len == 0 {
         println!("  {}", tr("(nijedan; TODAY ADD <zadatak> dodaje)", "(none; TODAY ADD <task> adds one)").as_str());
     }
+    let mut b = [0u8; 2048];
+    let m = shell.read_all(crate::everyday::RECENT_FILE, &mut b).unwrap_or(0);
+    let recent = core::str::from_utf8(&b[..m]).unwrap_or("");
+    let today = today_days();
     for (k, &i) in o[..len].iter().enumerate() {
         let t = &tasks()[i];
         let mark = match t.flag {
@@ -269,22 +434,38 @@ fn show(shell: &Shell, n: usize) {
             b'x' => "[x]",
             _ => "[ ]",
         };
+        let late = rule_on(1) && t.flag != b'x' && deadline(t.text(), today).is_some_and(|d| d < today);
+        let late = if late { tr("  (kasni)", "  (late)") } else { Txt::new() };
         if t.files().is_empty() {
-            println!("  {:>2}. {} {}", k + 1, mark, t.text());
+            println!("  {:>2}. {} {}{}", k + 1, mark, t.text(), late.as_str());
         } else {
-            println!("  {:>2}. {} {}   ({} {})", k + 1, mark, t.text(), tr("uz", "with").as_str(), t.files());
+            println!(
+                "  {:>2}. {} {}{}   ({} {})",
+                k + 1,
+                mark,
+                t.text(),
+                late.as_str(),
+                tr("uz", "with").as_str(),
+                t.files()
+            );
+        }
+        if rule_on(2) && t.flag != b'x' {
+            if let Some(f) = sharing(t, recent) {
+                println!("        {} {}   (TODAY WITH {} {})", tr("možda uz:", "maybe with:").as_str(), f, k + 1, f);
+            }
         }
     }
     println!();
     println!("{}", tr("Skorašnji rad (CONTINUE <n> nastavlja):", "Recent work (CONTINUE <n> goes on):").as_str());
-    let mut b = [0u8; 2048];
-    let m = shell.read_all(crate::everyday::RECENT_FILE, &mut b).unwrap_or(0);
     let mut any = false;
-    for (i, l) in core::str::from_utf8(&b[..m]).unwrap_or("").lines().filter(|l| !l.is_empty()).take(5).enumerate() {
+    for (i, l) in recent.lines().filter(|l| !l.is_empty()).take(5).enumerate() {
         println!("  {:>2}. {}", i + 1, l);
         any = true;
     }
     if !any {
         println!("  {}", tr("(još ništa)", "(nothing yet)").as_str());
     }
+    println!();
+    println!("{}", tr("Menjano danas (FIND ALL new:1):", "Changed today (FIND ALL new:1):").as_str());
+    crate::usable::find_all(shell, "new:1");
 }

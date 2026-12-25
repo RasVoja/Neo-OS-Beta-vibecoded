@@ -605,6 +605,23 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4eg. The status strip and Today's rules (25 December 2026, round 59)
+
+About 3 minutes; Neo installed on the disk; set View › Effects › Full for rows 3 and 4.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `LIGHTS` | *Status strip: off (all is quiet)* and *Nothing waits*, or the reasons listed (on a full disk *nearly full*) |
+| 2 | `TODAY ADD pay rent by 20.12.`, `TODAY ADD call mum`, then `TODAY` | the rent task first with *(late)*; at the end *Changed today* lists today's files |
+| 3 | `LIGHTS` with Full effects | a thin cyan line right under the menu bar (photo); `[~] Open tasks for today: 2` |
+| 4 | Click the thin line | Neo DOS comes forward and runs `lights` |
+| 5 | Write a file named `rent-note.txt` (`ECHO x > DH0:rent-note.txt`, then `TYPE DH0:rent-note.txt`), then `TODAY` | under the rent task: *maybe with: DH0:rent-note.txt* |
+| 6 | `TODAY RULES`, then `TODAY RULES 2 OFF` and `TODAY` | three rules with ON; after OFF the *maybe with* line is gone |
+| 7 | `TODAY DONE 1`, `TODAY DONE 1`, then `LIGHTS` | *All of today's tasks are done*; with Full a green line |
+| 8 | Menu bar › Programs › Writing and numbers › *Today*, *Rates*, *Status strip* | Neo DOS runs `today`, `rate`, `lights` |
+
+Same as a list: 1) LIGHTS; 2) a late task and Changed today; 3) the cyan line; 4) a click on it; 5) maybe with; 6) TODAY RULES; 7) green when all is done; 8) the three menu items.
+
 ## 4ef. Sums, units and Today (25 December 2026, round 58)
 
 About 3 minutes in Neo DOS; Neo installed on the disk (DH0: must be writable).

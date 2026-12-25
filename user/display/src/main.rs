@@ -2347,6 +2347,7 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     dog.draw(s);
     prefs_window(s);
     menu_bar(s, windows);
+    status_strip(s);
     menu(s);
     ctx_menu(s);
     quick_menu(s);
@@ -4163,6 +4164,10 @@ const MGROUPS: [((&str, &str), &[MAct]); 22] = [
             MAct::Dos("sheet", ("Tablica (CSV sa formulama)", "Sheet (CSV with formulas)")),
             MAct::Dos("calendar", ("Kalendar i praznici", "Calendar and holidays")),
             MAct::Dos("clips", ("Isečci (CLIPS)", "Clips (CLIPS)")),
+            // Steps 1423-1426: the day, sums and the status strip.
+            MAct::Dos("today", ("Danas (zadaci i rad)", "Today (tasks and work)")),
+            MAct::Dos("rate", ("Kursevi (KURS, upisani rukom)", "Rates (RATE, typed by hand)")),
+            MAct::Dos("lights", ("Traka stanja (SVETLA)", "Status strip (LIGHTS)")),
         ],
     ),
     (
@@ -4816,6 +4821,31 @@ fn quick_note(desk: &mut Desk) -> Option<Rect> {
         let _ = neo_rt::type_to_console(FOCUS, b);
     }
     r
+}
+
+/// The status strip's colour (step 1424): 0 off, 1 cyan, 2 green, 3 amber,
+/// as Neo DOS's LIGHTS sends it (desk tag 55).
+static STATUS_LIGHT: AtomicU64 = AtomicU64::new(0);
+/// Its height in pixels, just under the menu bar.
+const STRIP_H: i32 = 3;
+
+/// The strip shows: amber always, cyan and green only with Full effects
+/// (Calm is quiet by default, Neo Zen line 9).
+fn strip_colour() -> Option<u32> {
+    let c = STATUS_LIGHT.load(Ordering::Relaxed);
+    let calm = effects::profile() != effects::FULL;
+    match c {
+        3 => Some(0xE0A030),
+        1 if !calm => Some(0x30C8D8),
+        2 if !calm => Some(0x40B860),
+        _ => None,
+    }
+}
+
+fn status_strip(s: &Screen) {
+    if let Some(c) = strip_colour() {
+        s.rect(0, desk_top(), desk_w(), STRIP_H, c);
+    }
 }
 
 fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
@@ -9337,6 +9367,14 @@ impl Desk {
             // The view of all windows takes the clicks (step 1421).
             return if pressed & 1 != 0 { self.overview_pick(Some((px, py))) } else { None };
         }
+        if pressed & 1 != 0 && strip_colour().is_some() && (desk_top()..desk_top() + STRIP_H + 2).contains(&py) {
+            // The status strip (step 1424): Neo DOS says why.
+            let r = self.neodos().and_then(|i| self.bring_back(i));
+            for b in core::iter::once(0x18).chain(*b"lights\r") {
+                let _ = neo_rt::type_to_console(FOCUS, b);
+            }
+            return r;
+        }
         let (bx, by, bw, bh) = look_box_at();
         if pressed & 1 != 0 && (bx..bx + bw).contains(&px) && (by..by + bh).contains(&py) {
             // The look button: the next look, at once (step 151).
@@ -11766,6 +11804,12 @@ fn neo_main() -> i64 {
                         desk.restyle();
                     }
                     add(full_at());
+                }
+                neo_rt::STATUS_LIGHT => {
+                    // LIGHTS from Neo DOS (step 1424): the strip's colour.
+                    if STATUS_LIGHT.swap(m.a0.min(3), Ordering::Relaxed) != m.a0.min(3) {
+                        add((0, desk_top(), desk_w(), STRIP_H));
+                    }
                 }
                 neo_rt::SNAP => {
                     // WINDOW SNAP from Neo DOS (step 1420).

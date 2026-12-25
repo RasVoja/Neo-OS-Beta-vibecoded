@@ -127,6 +127,7 @@ mod know;
 mod level;
 mod libapis;
 mod libstat;
+mod lights;
 mod lockscreen;
 mod looks;
 mod manview;
@@ -2307,6 +2308,7 @@ const COMMANDS: &[&str] = &[
     "windows",
     "rate",
     "today",
+    "lights",
     "trophy",
     "odlicja",
     "arena22",
@@ -3620,7 +3622,7 @@ fn help() {
         "Help and the desk: HELP TOPICS (Help for the whole system), HELP <topic> [DO | OPEN | WATCH]; TOUR FROM WINDOWS|MAC|AMIGA|LINUX (tips for switching); THEME [SHOW | TEST | SAVE <file> | LOAD <file>] (a theme file, put in use at once); ICONS (the Neo icons); THUMB [picture] (a thumbnail, kept in the cache); NOTIFY [DONE|WARN] <text> (a notification on the desk; NOTIFY alone lists them); GFX MODE (the mode, the refresh and the 1920 x 1080 plan).",
         "Files: DIR [vol:] [pattern], TYPE <file>, MORE <file>, CD <vol:>, INFO, WRITE <file> <text>, ECHO <text> [> or >> <file>], COPY <from> <to> (or <pattern> <place>), MOVE, RENAME <from> <to>, DELETE <file or pattern>, TOUCH <file>, TREE [vol:], EDIT <file> (a line editor), HISTORY. Patterns take * and ?.",
         "Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n], SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.",
-        "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, IF WARN|ERROR|FAIL <cmd>; in a script IF ... ELSE ... ENDIF blocks, ASK \"<question>\" (yes = WARN), SKIP <label> [BACK] and LAB <label>, FAILAT <n>, QUIT [<rc>]; RC the last return code; <COMMAND> ? its template (AmigaDOS style); patterns #?, ~(...), [a-z], [~a-z], % and 'x; FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum> with decimals, % (15 % of 2400), ^ and units (CALC 72 F in C; SR RACUNAJ), CONVERT <number> <unit> TO <unit> (inches, feet, miles, pounds, F, gallons, mph, GB, hectares and more; SR PRETVORI ... U ...), RATE [<code> <dinars>] currency rates you type yourself, never fetched (SR KURS; CONVERT 10 EUR TO RSD), DO and Win+Space answer a sum or a conversion at once, TODAY the day's tasks and recent work (TODAY ADD <task> [WITH <file>], DONE|PIN|UNPIN|OPEN <n>, WITH <n> <file>, CLEAR; SR DANAS DODAJ, GOTOVO, ZAKAČI, OTVORI, OČISTI).",
+        "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, IF WARN|ERROR|FAIL <cmd>; in a script IF ... ELSE ... ENDIF blocks, ASK \"<question>\" (yes = WARN), SKIP <label> [BACK] and LAB <label>, FAILAT <n>, QUIT [<rc>]; RC the last return code; <COMMAND> ? its template (AmigaDOS style); patterns #?, ~(...), [a-z], [~a-z], % and 'x; FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum> with decimals, % (15 % of 2400), ^ and units (CALC 72 F in C; SR RACUNAJ), CONVERT <number> <unit> TO <unit> (inches, feet, miles, pounds, F, gallons, mph, GB, hectares and more; SR PRETVORI ... U ...), RATE [<code> <dinars>] currency rates you type yourself, never fetched (SR KURS; CONVERT 10 EUR TO RSD), DO and Win+Space answer a sum or a conversion at once, TODAY the day's tasks and recent work (TODAY ADD <task> [WITH <file>], DONE|PIN|UNPIN|OPEN <n>, WITH <n> <file>, CLEAR, RULES the sorting rules you can see and switch, no AI; SR DANAS DODAJ, GOTOVO, ZAKAČI, OTVORI, OČISTI, PRAVILA), LIGHTS [OFF|ON] the thin status strip under the menu bar: amber waits for you, cyan tasks open, green all done; a click on it says why (SR SVETLA).",
         "Settings: SETENV [SAVE] <name> <text> (SAVE keeps it in ENVARC: on DH0:; SETENV SAVE alone keeps all of ENV:), GETENV <name>, UNSETENV [SAVE] <name>, ENV (what is set), ENVARC (what is kept). ENVARC: is loaded at start and is protected: DELETE <file> FORCE if you mean it. Keyboard: SETENV SAVE kbd us|sr|cyr (Alt+Shift and the Bar do it themselves).",
         "Looks: LOOKMENU (or LOOKS, IZGLED) picks Neo Silver, ICE Look, ICE 8 or Roots and keeps it in ENVARC:look; A there asks at every start, N never. SETENV look ice8 does it by hand; Win+L switches at once. SETENV look srbija is Ja volim Srbiju (I love Serbia): everything in Cyrillic, the prompt Бре>, RECNIK (the joke dictionary; RECNIK DODAJ word = meaning adds yours, RECNIK LISTA, RECNIK DANA), BRE, and Cyrillic names such as ДИР and ПОМОЋ.",
         "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
@@ -3644,7 +3646,7 @@ fn help() {
         "Pomoć i radni sto: HELP TOPICS (Pomoć za ceo sistem), HELP <tema> [DO | OPEN | WATCH]; TOUR FROM WINDOWS|MAC|AMIGA|LINUX (saveti za prelazak); THEME [SHOW | TEST | SAVE <fajl> | LOAD <fajl>] (fajl teme, odmah u upotrebi); ICONS (Neo ikone); THUMB [slika] (sličica, čuva se u kešu); NOTIFY [DONE|WARN] <tekst> (obaveštenje na radnom stolu; samo NOTIFY ih izlistava); GFX MODE (režim, osvežavanje i plan za 1920 x 1080).",
         "Fajlovi: DIR [vol:] [uzorak], TYPE <fajl>, MORE <fajl>, CD <vol:>, INFO, WRITE <fajl> <tekst>, ECHO <tekst> [> ili >> <fajl>], COPY <odakle> <kuda> (ili <uzorak> <mesto>), MOVE, RENAME <staro> <novo>, DELETE <fajl ili uzorak>, TOUCH <fajl>, TREE [vol:], EDIT <fajl> (uređivač redova), HISTORY. Uzorci primaju * i ?.",
         "Tekst: HEAD, TAIL <fajl> [n], WC, SORT, UNIQ, TAC, NUMBER <fajl>, CMP <a> <b>, HEXDUMP <fajl> [n], SEARCH <reč> [vol:] (u fajlovima), FIND <deo> [vol:] (u imenima), REPLACE <fajl> <staro> <novo>.",
-        "Skripte: EXECUTE <skripta>, SET <ime> <tekst> i $ime, IF [NOT] EXISTS <fajl> <naredba>, IF [NOT] <a> = <b> <naredba>, IF WARN|ERROR|FAIL <naredba>; u skripti blokovi IF ... ELSE ... ENDIF, ASK \"<pitanje>\" (da = WARN), SKIP <oznaka> [BACK] i LAB <oznaka>, FAILAT <n>, QUIT [<rc>]; RC poslednji povratni kod; <NAREDBA> ? njen šablon (kao u AmigaDOS-u); obrasci #?, ~(...), [a-z], [~a-z], % i 'x; FOR <ime> IN <reči> DO <naredba>, REPEAT <n> <naredba>, WAIT <sekunde>, ALIAS <ime> <tekst>, CALC <račun> sa decimalama, % (15 % od 2400), ^ i jedinicama (RACUNAJ 72 F u C), PRETVORI <broj> <jedinica> U <jedinica> (inči, stope, milje, funte, F, galoni, mph, GB, hektari i drugo; EN CONVERT ... TO ...), KURS [<kod> <dinara>] kursevi koje sam upišeš, Neo ih nikad ne skida (EN RATE; PRETVORI 10 EUR U RSD), URADI i Win+Space odmah odgovaraju na račun ili pretvaranje, DANAS zadaci za danas i skorašnji rad (DANAS DODAJ <zadatak> [SA <fajl>], GOTOVO|ZAKAČI|OTKAČI|OTVORI <n>, SA <n> <fajl>, OČISTI; EN TODAY ADD, DONE, PIN, OPEN, CLEAR).",
+        "Skripte: EXECUTE <skripta>, SET <ime> <tekst> i $ime, IF [NOT] EXISTS <fajl> <naredba>, IF [NOT] <a> = <b> <naredba>, IF WARN|ERROR|FAIL <naredba>; u skripti blokovi IF ... ELSE ... ENDIF, ASK \"<pitanje>\" (da = WARN), SKIP <oznaka> [BACK] i LAB <oznaka>, FAILAT <n>, QUIT [<rc>]; RC poslednji povratni kod; <NAREDBA> ? njen šablon (kao u AmigaDOS-u); obrasci #?, ~(...), [a-z], [~a-z], % i 'x; FOR <ime> IN <reči> DO <naredba>, REPEAT <n> <naredba>, WAIT <sekunde>, ALIAS <ime> <tekst>, CALC <račun> sa decimalama, % (15 % od 2400), ^ i jedinicama (RACUNAJ 72 F u C), PRETVORI <broj> <jedinica> U <jedinica> (inči, stope, milje, funte, F, galoni, mph, GB, hektari i drugo; EN CONVERT ... TO ...), KURS [<kod> <dinara>] kursevi koje sam upišeš, Neo ih nikad ne skida (EN RATE; PRETVORI 10 EUR U RSD), URADI i Win+Space odmah odgovaraju na račun ili pretvaranje, DANAS zadaci za danas i skorašnji rad (DANAS DODAJ <zadatak> [SA <fajl>], GOTOVO|ZAKAČI|OTKAČI|OTVORI <n>, SA <n> <fajl>, OČISTI, PRAVILA pravila slaganja koja vidiš i menjaš, bez AI; EN TODAY ADD, DONE, PIN, OPEN, CLEAR, RULES), SVETLA [OFF|ON] tanka traka stanja ispod trake menija: žuto čeka tebe, plavo otvoreni zadaci, zeleno sve gotovo; klik na nju kaže zašto (EN LIGHTS).",
         "Podešavanja: SETENV [SAVE] <ime> <tekst> (SAVE ga čuva u ENVARC: na DH0:; samo SETENV SAVE čuva ceo ENV:), GETENV <ime>, UNSETENV [SAVE] <ime>, ENV (šta je postavljeno), ENVARC (šta je sačuvano). ENVARC: se učitava na startu i zaštićen je: DELETE <fajl> FORCE ako baš želiš. Jezik: SETENV SAVE LANG EN|SR|CYR|BOTH, ili dugme jezika gore desno. Tastatura: SETENV SAVE KBD US|SR|CYR (Alt+Shift i Traka to rade same).",
         "Izgledi: LOOKMENU (ili LOOKS, IZGLED) bira NEO SILVER, ICE LOOK, ICE 8 ili ROOTS i čuva ga u ENVARC:look; A tamo pita na svakom startu, N nikad. SETENV LOOK ICE8 to radi ručno; Win+L menja odmah. SETENV LOOK SRBIJA je izgled Ja volim Srbiju: sve na ćirilici, odziv Бре>, RECNIK (šaljivi rečnik; RECNIK DODAJ reč = značenje dodaje tvoju, RECNIK LISTA, RECNIK DANA), BRE i ćirilične naredbe kao ДИР i ПОМОЋ.",
         "Kanta: DELETE čuva kopiju u Kanti (Dijana); BIN je izlistava, RESTORE <ime>, EMPTYBIN.",
@@ -5784,6 +5786,8 @@ fn command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Option<i
         modes::tick();
         // Step 1302: a calm card when memory runs low.
         steady::memguard_tick();
+        // Step 1424: the status strip follows what waits.
+        lights::tick(shell);
         // Step 1233: the file of TYPE, SHEET, TALAS OPEN... for CONTINUE.
         let rest = text.trim_start().get(first.len()..).unwrap_or("");
         everyday::touched(shell, first, rest);
@@ -6780,6 +6784,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("quiet") || is("tisina") || is("tišina") {
         // QUIET ON|OFF (step 1225): sounds, motion, notifications.
         everyday::quiet(arg);
+    } else if is("lights") || is("svetla") {
+        // LIGHTS (step 1424): the status strip's colour and why.
+        lights::command(shell, arg);
     } else if is("today") || is("danas") {
         // TODAY (step 1425): the day's tasks, their files and recent work.
         if let Some(lines) = today::command(shell, arg) {
@@ -7918,6 +7925,7 @@ fn neo_main() -> i64 {
         state::restore(&mut shell);
         // Step 1418: documents left open by a crash or a power cut.
         session::at_start(&shell);
+        lights::tick(&shell);
     }
     // Step 899: Dijana's welcome on the desk (GOODBYE OFF keeps it away).
     if goodbye_on() {

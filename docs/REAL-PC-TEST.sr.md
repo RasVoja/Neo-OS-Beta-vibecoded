@@ -605,6 +605,23 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4eg. Traka stanja i pravila za Danas (25. decembar 2026, runda 59)
+
+Oko 3 minuta; Neo instaliran na disk; za redove 3 i 4 stavi Prikaz › Efekti › Puno.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SVETLA` | *Traka stanja: ugašeno (sve je mirno)* i *Ništa ne čeka*, ili spisak razloga (na punom disku *skoro pun*) |
+| 2 | `DANAS DODAJ plati kiriju do 20.12.`, `DANAS DODAJ pozovi mamu`, pa `DANAS` | zadatak za kiriju prvi sa *(kasni)*; na kraju *Menjano danas* nabraja današnje fajlove |
+| 3 | `SVETLA` sa efektima Puno | tanka plava linija odmah ispod trake menija (slika); `[~] Otvorenih zadataka za danas: 2` |
+| 4 | Klikni tanku liniju | Neo DOS dođe napred i pokrene `lights` |
+| 5 | Napravi fajl `kirija-beleska.txt` (`ECHO x > DH0:kirija-beleska.txt`, pa `TYPE DH0:kirija-beleska.txt`), pa `DANAS` | ispod zadatka za kiriju: *možda uz: DH0:kirija-beleska.txt* |
+| 6 | `DANAS PRAVILA`, pa `DANAS PRAVILA 2 OFF` i `DANAS` | tri pravila sa ON; posle OFF red *možda uz* nestane |
+| 7 | `DANAS GOTOVO 1`, `DANAS GOTOVO 1`, pa `SVETLA` | *Svi današnji zadaci su gotovi*; sa Puno zelena linija |
+| 8 | Traka menija › Programi › Pisanje i brojevi › *Danas*, *Kursevi*, *Traka stanja* | Neo DOS pokrene `today`, `rate`, `lights` |
+
+Isto kao spisak: 1) SVETLA; 2) zadatak koji kasni i Menjano danas; 3) plava linija; 4) klik na nju; 5) možda uz; 6) DANAS PRAVILA; 7) zeleno kad je sve gotovo; 8) tri stavke menija.
+
 ## 4ef. Računanje, jedinice i Danas (25. decembar 2026, runda 58)
 
 Oko 3 minuta u Neo DOS-u; Neo instaliran na disk (DH0: mora da može da se piše).

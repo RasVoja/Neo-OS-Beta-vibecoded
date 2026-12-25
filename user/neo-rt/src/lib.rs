@@ -1080,6 +1080,10 @@ pub const EYE_FX: u64 = 53;
 /// and two small, 13 four quarters for the windows in front.
 /// 20 opens the view of all windows (step 1421), 21 closes it.
 pub const SNAP: u64 = 54;
+/// The thin status strip along the top of the desk (step 1424, `LIGHTS`):
+/// a0 0 off, 1 cyan (working), 2 green (done), 3 amber (waiting for you).
+/// A click on it types `lights` into Neo DOS, which says why.
+pub const STATUS_LIGHT: u64 = 55;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.

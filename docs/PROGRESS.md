@@ -4416,6 +4416,22 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 59 of 25 December 2026: the status strip, Today's rules and files (1424, 1426 first parts, 1425 more); 5 % crossed
+
+From the task-oriented designs, with the GUI rule: nothing hidden, every rule visible and switchable, no AI.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| `LIGHTS` / `SVETLA` (1424) | a thin line under the menu bar: amber when something waits for you (disk nearly full, memory low, documents left by a crash), cyan while today's tasks are open, green when all are done; a click says why | Neo DOS checks after commands at most every 30 s and tells the desk only a change (desk tag 55 `STATUS_LIGHT`); with Calm effects only amber shows; `LIGHTS OFF` keeps it off (ENVARC:lights) |
+| `TODAY RULES` / `DANAS PRAVILA` (1426) | a date in a task (*20.12.*, *tomorrow*, *2026-12-28*) moves it up and says *late*; a recent file sharing a word stands beside the task as *maybe with*; done tasks at the bottom | rules 1 and 2 switch in ENVARC:todayrules; rule 3 hides nothing, so it stays on |
+| `TODAY` (1425) | *Changed today* lists the files changed today | the same search as `FIND ALL new:1` |
+| Menus | Programs › Writing and numbers › Today, Rates, Status strip | `MAct::Dos` items |
+
+- Where: `user/neodos/src/lights.rs` (new), `today.rs`, `session.rs`, `calendar.rs`, `main.rs`; `user/display/src/main.rs`; `user/neo-rt/src/lib.rs`; the boot test; REAL-PC-TEST 4eg.
+- Tested in QEMU: LIGHTS amber on the small test disk, the line's pixels amber under the menu bar (screen picture), a late task sorted first, *maybe with* for a file sharing a word, TODAY RULES 2 OFF, Changed today.
+- Still to do: the Today window with two columns and background jobs' progress, the strip speaking for screen readers, an update waiting as a reason, deadlines from the Calendar's own entries.
+- About 260 h (1424 110, 1426 80, 1425 changed today 30, menus 20, help and docs 20; 1.63 person-months), counted toward 1.0. Running total about 267.5 person-months, **5.0 %** of 5 350.
+
 ## Round 58 of 25 December 2026: sums, units and Today (1423, 1425 first part)
 
 Answers without a program, all offline; currency rates only as you type them (the AI plan: assistance without a model).

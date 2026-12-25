@@ -162,6 +162,14 @@ pub fn cursor(shell: &Shell, file: &str) -> Option<usize> {
     (0..e.n).map(|k| e.parts(k)).find(|p| p.1.eq_ignore_ascii_case(name.as_str())).map(|p| p.2)
 }
 
+/// How many documents were left open by a crash (for LIGHTS, step 1424).
+pub fn left_open(shell: &Shell) -> usize {
+    if !present_dh0() {
+        return 0;
+    }
+    Entries::load(shell).n
+}
+
 fn present_dh0() -> bool {
     let mut b = [0u8; 4];
     neo_rt::list(VOLUMES[DH0].1, 0, &mut b).is_ok()
