@@ -8340,6 +8340,33 @@ fn unsetenv(arg: &str) {
 /// Inspired by: the Guided Tour disks (Macintosh, 1984).
 fn tour(arg: &str) {
     let arg = arg.trim();
+    // TOUR WELCOME OFF|ON (the owner's S-178 test, 25 December 2026): the
+    // Welcome window with Dijana at every start, or only when asked for.
+    if let Some(rest) = arg.split_once(' ').filter(|(w, _)| {
+        w.eq_ignore_ascii_case("welcome")
+            || w.eq_ignore_ascii_case("dobrodosli")
+            || w.eq_ignore_ascii_case("dobrodošli")
+    }) {
+        let off = rest.1.trim().eq_ignore_ascii_case("off") || rest.1.trim().eq_ignore_ascii_case("ne");
+        if off {
+            setenv("save welcome off");
+        } else {
+            unsetenv("save welcome");
+        }
+        tour_tell_desk();
+        println!(
+            "{}",
+            if off {
+                tr(
+                    "Prozor Dobrodošli se neće otvarati na startu. TOUR WELCOME ON ga vraća.",
+                    "The Welcome window will not open at the start. TOUR WELCOME ON brings it back.",
+                )
+            } else {
+                tr("Prozor Dobrodošli se opet otvara na startu.", "The Welcome window opens at the start again.")
+            }
+        );
+        return;
+    }
     if arg.eq_ignore_ascii_case("done") || arg.eq_ignore_ascii_case("off") {
         setenv("save tour done");
         tour_tell_desk();
@@ -8371,8 +8398,8 @@ fn tour(arg: &str) {
         println!(
             "{}",
             tr(
-                "TOUR [OFF|ON]  (obilazak Prvi koraci; OFF = ne prikazuj na startu)",
-                "TOUR [OFF|ON]  (the First steps tour; OFF = do not show at the start)"
+                "TOUR [OFF|ON]  (obilazak Prvi koraci; OFF = ne prikazuj na startu), TOUR WELCOME OFF|ON (prozor Dobrodošli)",
+                "TOUR [OFF|ON]  (the First steps tour; OFF = do not show at the start), TOUR WELCOME OFF|ON (the Welcome window)"
             )
         );
     }
@@ -8382,7 +8409,12 @@ fn tour(arg: &str) {
 /// shows it; the tour itself is not opened.
 fn tour_tell_desk() {
     let hidden = if var_value(b"tour").is_some() { neo_rt::TOUR_HIDDEN } else { 0 };
-    let _ = neo_rt::tell_desk(neo_rt::TOUR, 0, neo_rt::TOUR_STATE_ONLY | hidden);
+    let welcome = if var_value(b"welcome").is_some_and(|v| v.eq_ignore_ascii_case(b"off")) {
+        neo_rt::TOUR_WELCOME_HIDDEN
+    } else {
+        0
+    };
+    let _ = neo_rt::tell_desk(neo_rt::TOUR, 0, neo_rt::TOUR_STATE_ONLY | hidden | welcome);
 }
 
 /// Goes through ENVARC: on the disk; `load` puts each setting into ENV:,

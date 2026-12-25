@@ -618,8 +618,9 @@ Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) 
 | 5 | U Quill-u: Ctrl+P, pa 1 | mali spisak od deset znakova („ ” – — … € № ° × ©); 1 upiše „ |
 | 6 | U Quill-u sa redovima `# Naslov`: Ctrl+T | *Sadržaj* sa svim naslovima stane na mesto kursora |
 | 7 | U Quill-u: Ctrl+N | oznaka fusnote `[^1]` na kursoru i `[^1]: ` na kraju za njen tekst |
+| 8 | U prozoru Dobrodošli štikliraj *Ne prikazuj na startu*, pa Neo meni › Ponovo pokreni Neo | prozor Dobrodošli ne dolazi; `TOUR WELCOME ON` ga vraća na sledećem startu (obilazak Prvi koraci ima svoju kućicu) |
 
-Isto kao lista: 1) USB zvuk ploče; 2) X zatvara Neo DOS; 3) Neo meni ga vraća; 4) meniji se ne zamrzavaju; 5) znakovi Ctrl+P; 6) sadržaj Ctrl+T; 7) fusnota Ctrl+N.
+Isto kao lista: 1) USB zvuk ploče; 2) X zatvara Neo DOS; 3) Neo meni ga vraća; 4) meniji se ne zamrzavaju; 5) znakovi Ctrl+P; 6) sadržaj Ctrl+T; 7) fusnota Ctrl+N; 8) prozor Dobrodošli samo kad hoćeš.
 
 ## 4dr. MorphOS runda, prvi deo: TAR i Amiga diskete kao fascikle, Kopiraj link, pravopis u Quill-u (25. decembar 2026, runda 46)
 

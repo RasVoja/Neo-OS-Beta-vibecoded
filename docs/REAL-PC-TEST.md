@@ -618,8 +618,9 @@ Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) 
 | 5 | In Quill: Ctrl+P, then 1 | a small list of ten signs („ ” – — … € № ° × ©); 1 types „ |
 | 6 | In Quill with `# Heading` lines: Ctrl+T | *Contents* with every heading is put at the cursor |
 | 7 | In Quill: Ctrl+N | a footnote mark `[^1]` at the cursor and `[^1]: ` at the end for its text |
+| 8 | In the Welcome window tick *Do not show at the start*, then Neo menu › Restart Neo | the Welcome window does not come; `TOUR WELCOME ON` brings it back at the next start (the First steps tour has its own box) |
 
-Same as a list: 1) USB sound on the board; 2) X closes Neo DOS; 3) Neo menu brings it back; 4) menus do not freeze; 5) signs Ctrl+P; 6) contents Ctrl+T; 7) footnote Ctrl+N.
+Same as a list: 1) USB sound on the board; 2) X closes Neo DOS; 3) Neo menu brings it back; 4) menus do not freeze; 5) signs Ctrl+P; 6) contents Ctrl+T; 7) footnote Ctrl+N; 8) Welcome window only when you want it.
 
 ## 4dr. MorphOS round, part one: TAR and Amiga floppies as folders, Copy link, spelling in Quill (25 December 2026, round 46)
 

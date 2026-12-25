@@ -4422,6 +4422,7 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 | --- | --- | --- |
 | USB sound on the WRX80 board (689) | the board's own USB sound chip (ASRock 26ce:0a05) plays, also when it has a button interface | a USB Audio 2.0 device that also has a HID interface (not a boot keyboard or mouse) is now taken as sound first; before, the HID part hid the sound part |
 | X closes Neo DOS | X on Neo DOS closes the window and takes it off the Bar; Neo menu › Neo DOS opens it again with its contents | the shell keeps running (it cannot restart); the window is only parked |
+| The Welcome window's box | *Do not show at the start* in the Welcome window; the First steps tour keeps its own box | `TOUR WELCOME OFF|ON`, ENVARC:welcome |
 | Quill page tools (760, first part) | Ctrl+P ten signs („ ” – — … € № ° × ©), Ctrl+T table of contents from the headings, Ctrl+N footnote | the contents and footnotes are plain Markdown (`[^1]`); eight new letters in the system font |
 
 - Where: `fortress/src/usb.rs`, `user/display/src/main.rs`, `user/neodos/src/quillwin.rs`, `user/neo-gfx/src/font.rs`; manual QUILL; REAL-PC-TEST 4ds.
