@@ -607,6 +607,8 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
             Ok(said) => {
                 crate::kprintln!("  USB port {}: {}", path, said);
                 out[at].audio = true;
+                // Step 1389: SOUND OUT moves it to another setting later.
+                crate::usbaudio::keep(c.id, slot, slot_ctx, speed, audio, ring, &path, vendor, buf);
             }
             Err(e) => {
                 crate::kprintln!("  USB port {}: USB sound not started: {}", path, e);
@@ -1158,6 +1160,7 @@ fn poll_one(id: usize) {
         for (slot, dci) in rang {
             c.doorbell(slot, dci);
         }
+        crate::usbaudio::switch_if_asked(c);
         crate::usbaudio::feed(c);
         c.interrupt_done();
     });

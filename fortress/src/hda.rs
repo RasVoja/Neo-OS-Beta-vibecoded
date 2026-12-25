@@ -74,6 +74,19 @@ const P_OUT_AMP: u32 = 0x12;
 /// The rates and sample sizes a converter takes (section 7.3.4.7).
 const P_PCM: u32 = 0x0A;
 const GET_PIN_SENSE: u32 = 0xF09;
+// Digital (HDMI and DisplayPort) verbs.
+const SET_DIGI_CONVERT_1: u32 = 0x70D;
+const SET_CVT_CHAN_COUNT: u32 = 0x72D;
+const SET_HDMI_DIP_INDEX: u32 = 0x730;
+const SET_HDMI_DIP_DATA: u32 = 0x731;
+const SET_HDMI_DIP_XMIT: u32 = 0x732;
+const SET_DEVICE_SEL: u32 = 0x735;
+/// Intel's vendor verbs: bit 0 shows the 2nd and 3rd pins and converters.
+const INTEL_GET_VENDOR: u32 = 0xF81;
+const INTEL_SET_VENDOR: u32 = 0x781;
+/// A pin's kind for HDMI or DisplayPort, with a monitor seen behind it
+/// (5) or not (6), after the analog kinds 0 to 2.
+const KIND_HDMI: u32 = 5;
 
 // Widget types (bits 20 to 23 of the widget capabilities).
 const W_OUTPUT: u32 = 0;
@@ -158,7 +171,8 @@ struct Path {
     /// node behind it, and so on).
     select: [u8; 6],
     len: usize,
-    /// The pin's kind: 0 line out, 1 speaker, 2 headphones.
+    /// The pin's kind: 0 line out, 1 speaker, 2 headphones, 5 HDMI or
+    /// DisplayPort with a monitor, 6 the same with none seen (step 1274).
     kind: u32,
 }
 
@@ -323,6 +337,9 @@ impl Hda {
             }
             hda.codecs[hda.codec_count] = vendor;
             hda.codec_count += 1;
+            if vendor >> 16 == 0x8086 {
+                hda.intel_all_pins(cad, vendor);
+            }
             hda.find_paths(cad);
         }
         if hda.codec_count == 0 {
@@ -499,9 +516,19 @@ impl Hda {
                     continue; // cannot send sound out
                 }
                 let config = self.verb(cad, nid, GET_CONFIG_DEFAULT, 0).unwrap_or(0);
-                let kind = config >> 20 & 0xF;
+                let caps = self.param(cad, nid, P_PIN_CAPS);
+                let mut kind = config >> 20 & 0xF;
                 // Connectivity 1: nothing is connected to this pin.
-                if config >> 30 == 1 || kind > 2 {
+                if config >> 30 == 1 {
+                    continue;
+                }
+                // Step 1274: an HDMI or DisplayPort pin (caps bits 7, 24);
+                // a monitor seen behind it sorts it first among them.
+                let digital = caps & (1 << 7 | 1 << 24) != 0;
+                if digital && matches!(kind, 4 | 5 | 6) {
+                    let seen = self.verb(cad, nid, GET_PIN_SENSE, 0).unwrap_or(0) & 1 << 31 != 0;
+                    kind = if seen { KIND_HDMI } else { KIND_HDMI + 1 };
+                } else if kind > 2 {
                     continue;
                 }
                 let mut path = Path { codec: cad, nodes: [0; 6], select: [0; 6], len: 1, kind };
@@ -583,6 +610,43 @@ impl Hda {
         let dac = p.nodes[p.len - 1] as u32;
         let _ = self.verb(cad, dac, SET_FORMAT, self.mode().word() as u32);
         let _ = self.verb(cad, dac, SET_STREAM_CHANNEL, STREAM << 4);
+        if p.kind >= KIND_HDMI {
+            self.open_digital(cad, pin, dac);
+        }
+    }
+
+    /// Step 1274: Intel's HDMI codecs hide their 2nd and 3rd pins and
+    /// converters until the vendor verb shows them (as Linux's
+    /// intel_haswell_enable_all_pins). The verb lives on node 2 from Ice
+    /// Lake on (Battlemage is 0x281e), 0x0b on Gemini Lake, 8 before.
+    fn intel_all_pins(&mut self, cad: u32, vendor: u32) {
+        let model = vendor & 0xFFFF;
+        let nid = match model {
+            0x280d => 0x0b,
+            m if m >= 0x280f => 0x02,
+            _ => 0x08,
+        };
+        if let Some(v) = self.verb(cad, nid, INTEL_GET_VENDOR, 0) {
+            if v != 0xFFFF_FFFF && v & 1 == 0 {
+                let _ = self.verb(cad, nid, INTEL_SET_VENDOR, (v | 1) & 0xFF);
+            }
+        }
+    }
+
+    /// An HDMI or DisplayPort way out: the converter's digital output on,
+    /// two channels, the pin's first device, and an audio InfoFrame that
+    /// says "two channels, the rest from the stream" (CEA-861).
+    fn open_digital(&mut self, cad: u32, pin: u32, dac: u32) {
+        let _ = self.verb(cad, dac, SET_CVT_CHAN_COUNT, 1);
+        let _ = self.verb(cad, dac, SET_DIGI_CONVERT_1, 0x01);
+        let _ = self.verb(cad, pin, SET_DEVICE_SEL, 0);
+        let frame = audio_infoframe();
+        let _ = self.verb(cad, pin, SET_HDMI_DIP_INDEX, 0);
+        for b in frame {
+            let _ = self.verb(cad, pin, SET_HDMI_DIP_DATA, b as u32);
+        }
+        // Send it with every frame (best effort), as Linux does.
+        let _ = self.verb(cad, pin, SET_HDMI_DIP_XMIT, 0xC0);
     }
 
     /// Plays `ms` milliseconds of what is in the buffer (it loops), then
@@ -753,10 +817,16 @@ impl Hda {
         }
         let _ = writeln!(out, " (codec mask {:#06x}).", self.present);
         if !self.has_out() {
-            let _ = writeln!(out, "Sound out: no analog output pin with a converter found (HDMI or digital only).");
+            let _ = writeln!(out, "Sound out: no output pin with a converter found.");
         }
         for p in self.paths.into_iter().flatten() {
-            let kind = ["line out (rear green)", "speaker", "headphones (front)"][p.kind as usize];
+            let kind = match p.kind {
+                0 => "line out (rear green)",
+                1 => "speaker",
+                2 => "headphones (front)",
+                KIND_HDMI => "HDMI or DisplayPort (the monitor)",
+                _ => "HDMI or DisplayPort (no monitor seen)",
+            };
             let _ = write!(out, "Sound out: {} (codec {}, pin {:#x})", kind, p.codec, p.nodes[0]);
             for &n in &p.nodes[1..p.len] {
                 let _ = write!(out, " <- {:#x}", n);
@@ -853,6 +923,26 @@ pub fn init() -> Option<String> {
     }
 }
 
+/// The audio InfoFrame (CEA-861 type 0x84, version 1, 10 bytes): two
+/// channels, coding and rate from the stream header; its checksum makes
+/// the bytes add up to 0.
+pub fn audio_infoframe() -> [u8; 14] {
+    let mut f = [0u8; 14];
+    f[0] = 0x84;
+    f[1] = 0x01;
+    f[2] = 0x0A;
+    f[4] = 0x01; // CC: two channels
+    let sum = f.iter().fold(0u8, |a, &b| a.wrapping_add(b));
+    f[3] = 0u8.wrapping_sub(sum);
+    f
+}
+
+/// Step 1274: whether the HD Audio controller in use plays to an HDMI or
+/// DisplayPort monitor (its best way out is a digital pin).
+pub fn hdmi_ready() -> bool {
+    SOUND.lock().as_ref().is_some_and(|h| h.paths[0].is_some_and(|p| p.kind >= KIND_HDMI))
+}
+
 /// A codec's maker and model in words, for the ones PCs have most.
 fn codec_name(vendor: u32) -> &'static str {
     match vendor >> 16 {
@@ -899,6 +989,7 @@ pub fn listing() -> String {
     text += &OTHERS.lock();
     #[cfg(target_arch = "x86_64")]
     {
+        text += &crate::hdmiaudio::state();
         text += &crate::usbaudio::listing();
         let usb = crate::usb::AUDIO_SEEN.load(Ordering::Relaxed);
         if usb != 0 && SOUND.lock().as_ref().is_none_or(|h| !h.has_out()) && !crate::usbaudio::ready() {
@@ -1078,7 +1169,7 @@ pub fn play(tune: Tune) -> String {
     }
     let taken = SOUND.lock().take();
     #[cfg(target_arch = "x86_64")]
-    if taken.as_ref().is_none_or(|h| !h.has_out()) && crate::usbaudio::ready() {
+    if usb_first(&taken) {
         // Step 689: the sound chip is on USB.
         if let Some(h) = taken {
             *SOUND.lock() = Some(h);
@@ -1103,8 +1194,24 @@ pub fn play(tune: Tune) -> String {
         Err(e) => alloc::format!("Sound: could not play: {}.\n", e),
     };
     *SOUND.lock() = Some(h);
+    // Step 1389: when HDMI fails, the USB card (line out, front jack)
+    // plays it instead.
+    #[cfg(target_arch = "x86_64")]
+    if said.starts_with("Sound: could not") && crate::usbaudio::ready() {
+        let pcm = tune_pcm(tune, CLIP_RATE);
+        let usb = crate::usbaudio::play(&pcm, CLIP_RATE as u32, SIDE.load(Ordering::Relaxed));
+        PLAYING.store(false, Ordering::Release);
+        return alloc::format!("{}{} (USB sound, HDMI failed)\n", said, usb.trim_end());
+    }
     PLAYING.store(false, Ordering::Release);
     said
+}
+
+/// Whether the USB card plays this sound: there is no HD Audio way out,
+/// or the chosen output is one of the USB card's (step 1389).
+#[cfg(target_arch = "x86_64")]
+fn usb_first(taken: &Option<Hda>) -> bool {
+    crate::usbaudio::ready() && (taken.as_ref().is_none_or(|h| !h.has_out()) || crate::usbaudio::wants_usb())
 }
 
 /// The rate of the clips programs hand over (step 867, Talas): 24 kHz,
@@ -1122,7 +1229,7 @@ pub fn play_clip(clip: &[i16]) -> String {
     }
     let taken = SOUND.lock().take();
     #[cfg(target_arch = "x86_64")]
-    if taken.as_ref().is_none_or(|h| !h.has_out()) && crate::usbaudio::ready() {
+    if usb_first(&taken) {
         if let Some(h) = taken {
             *SOUND.lock() = Some(h);
         }
@@ -1140,6 +1247,12 @@ pub fn play_clip(clip: &[i16]) -> String {
         Err(e) => alloc::format!("Sound: could not play: {}.\n", e),
     };
     *SOUND.lock() = Some(h);
+    #[cfg(target_arch = "x86_64")]
+    if said.starts_with("Sound: could not") && crate::usbaudio::ready() {
+        let usb = crate::usbaudio::play(clip, CLIP_RATE as u32, SIDE.load(Ordering::Relaxed));
+        PLAYING.store(false, Ordering::Release);
+        return alloc::format!("{}{}", said, usb);
+    }
     PLAYING.store(false, Ordering::Release);
     said
 }

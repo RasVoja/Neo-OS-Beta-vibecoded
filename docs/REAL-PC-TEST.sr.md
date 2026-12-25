@@ -605,6 +605,25 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cy. HDMI zvuk i prekidač za izlaz zvuka (25. decembar 2026, runda 28)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta, sa monitorom na HDMI-ju Arc karte (zvučnici monitora uključeni), zvučnicima na zelenom jacku pozadi i slušalicama napred.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ZVUK IZLAZ` (EN `SOUND OUT`) | *Izlaz zvuka: ...* i svako USB podešavanje zvuka ploče sa tim kuda ide (zvučnici, slušalice); fotografija molim, ona kaže koje jackove ima Realtek most |
+| 2 | `ZVUK IZLAZ SLUŠALICE`, pa `SOUND TEST` | *Zvuk prelazi na izabrani izlaz.*, pa zvonce u slušalicama |
+| 3 | `ZVUK IZLAZ ZVUČNICI`, pa `SOUND TEST` | zvonce iz zvučnika |
+| 4 | Win+A, klik na *Zvuk: slušalice*, pa *Zvuk: zvučnici* | isto kao 2 i 3, iz Brzog panela |
+| 5 | `ZVUK IZLAZ HDMI`, pa `SOUND TEST` | *Zvuk ide na monitor preko HDMI-ja*, pa zvonce iz zvučnika monitora; ili *HDMI zvuk sa grafičke karte nije nađen*, i zvuk ostaje na zvučnicima |
+| 6 | Restartuj Neo, pa `ZVUK IZLAZ` | izbor je i dalje tu (ENVARC:soundout) |
+| 7 | `BOOTLOG sound` (ili `SOUND`) | redovi *HDMI sound: output A is HDMI ...*, *card 8086:e20b audio part on* i *codec 8086:281e (Intel HDMI)* na kontroleru 8086:e2f7, *Sound out: HDMI or DisplayPort (the monitor)*; fotografija molim, šta god piše |
+| 8 | Samo ako se slika pokvarila na startu (crno, treperi): restart, u loaderu pritisni E i dodaj `neo.hdmi=off` | Neo se pokreće bez diranja karte; javi mi, sa fotografijom BOOTLOG sound |
+
+Ako 2 ili 3 ne da zvuk ili SOUND kaže *output not moved*, pošalji BOOTLOG usb i fotografiju reda 1. Ako HDMI zakaže, zvučnici i prednji jack i dalje rade: `ZVUK IZLAZ ZVUČNICI` ili `SLUŠALICE`, a zvuk koji HDMI ne odsvira sam prelazi na USB kartu.
+
+Isto kao spisak: 1) ZVUK IZLAZ; 2) slušalice; 3) zvučnici; 4) Brzi panel; 5) HDMI zvuk; 6) ostaje posle restarta; 7) fotografija BOOTLOG sound; 8) neo.hdmi=off samo ako se slika pokvarila.
+
 ## 4cw. Spiskovi, lampice, boje, VERSION biblioteke (24. decembar 2026, runda 26)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta.

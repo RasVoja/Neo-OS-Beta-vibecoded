@@ -732,6 +732,11 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         46 => Some(crate::energy::text()),
         // One directory of a mounted volume (step 1353).
         47 => Some(crate::mounts::list_under(&args())),
+        // SOUND OUT (step 1389): auto, line, front or hdmi in the buffer.
+        #[cfg(target_arch = "x86_64")]
+        48 => Some(crate::usbaudio::set_output(&args())),
+        #[cfg(not(target_arch = "x86_64"))]
+        48 => Some(alloc::string::String::from("no usb card\nchosen auto\n")),
         // The disk map for the installer and dual boot (steps 230, 231, 673).
         34 => Some(crate::mounts::disk_map()),
         // DISKHEALTH (step 763): the NVMe health log.

@@ -494,3 +494,147 @@ pub fn map(arg: &str) {
         )
     );
 }
+
+/// Asks the kernel to play on `word` ("auto", "line", "front", "hdmi",
+/// or "" to ask only): its answer (HW 48).
+fn sound_out_hw<'b>(word: &str, buf: &'b mut [u8; 1024]) -> &'b str {
+    let k = word.len().min(16);
+    buf[..k].copy_from_slice(&word.as_bytes()[..k]);
+    buf[k] = 0;
+    let n = neo_rt::hardware(KEYBOARD, neo_rt::HW_SOUND_OUT, &mut buf[..]).unwrap_or(0).min(buf.len());
+    core::str::from_utf8(&buf[..n]).unwrap_or("")
+}
+
+/// The word for each of the switch's places, the owner's three (step 1389).
+fn out_word(arg: &str) -> Option<&'static str> {
+    let a = arg.trim();
+    let any = |w: &[&str]| w.iter().any(|x| a.eq_ignore_ascii_case(x));
+    if any(&["hdmi", "monitor", "dp", "displayport"]) {
+        Some("hdmi")
+    } else if any(&["line", "speakers", "back", "zvucnici", "zvučnici", "zvucnik", "pozadi", "linija"]) {
+        Some("line")
+    } else if any(&["front", "headphones", "phones", "slusalice", "slušalice", "napred", "prednji"]) {
+        Some("front")
+    } else if any(&["auto", "samo", "sam"]) {
+        Some("auto")
+    } else {
+        None
+    }
+}
+
+/// The ENVARC:soundout value at start (step 1389): the switch stays where
+/// it was left.
+pub fn apply_env(name: &str, text: &str) {
+    if name.eq_ignore_ascii_case("soundout") {
+        if let Some(w) = out_word(text) {
+            let mut buf = [0u8; 1024];
+            let _ = sound_out_hw(w, &mut buf);
+        }
+    }
+}
+
+/// SOUND OUT [HDMI|LINE|FRONT|AUTO] (SR `ZVUK IZLAZ HDMI|ZVUČNICI|
+/// SLUŠALICE|SAMO`, step 1389): one switch with three places, the
+/// monitor over HDMI, the speakers on the line out at the back, the
+/// headphones in the front jack. Without a word it shows where the sound
+/// goes and what this card can reach.
+/// Inspired by: the sound output menu of macOS (Option-click on the
+/// volume, 2007), Windows' playback devices (Vista, 2007).
+pub fn output(arg: &str) {
+    let a = arg.trim();
+    let word = if a.is_empty() { Some("") } else { out_word(a) };
+    let Some(word) = word else {
+        println!(
+            "SOUND OUT HDMI|LINE|FRONT|AUTO   ({})",
+            tr("ZVUK IZLAZ HDMI|ZVUČNICI|SLUŠALICE|SAMO", "ZVUK IZLAZ in Serbian")
+        );
+        return;
+    };
+    let mut buf = [0u8; 1024];
+    let text = sound_out_hw(word, &mut buf);
+    if !word.is_empty() {
+        crate::looks::keep("soundout", word);
+    }
+    let name = |w: &str| match w {
+        "hdmi" => tr("HDMI (monitor)", "HDMI (the monitor)"),
+        "line" => tr("Zvučnici (line out, pozadi)", "Speakers (line out, at the back)"),
+        "front" => tr("Slušalice (prednji jack)", "Headphones (the front jack)"),
+        _ => tr("Sam bira (automatski)", "Chooses by itself (automatic)"),
+    };
+    let chosen = text.lines().find_map(|l| l.strip_prefix("chosen ")).unwrap_or("auto");
+    println!("{} {}", tr("Izlaz zvuka:", "Sound output:"), name(chosen).as_str());
+    let mut any = false;
+    for l in text.lines().filter_map(|l| l.strip_prefix("setting ")) {
+        any = true;
+        let playing = l.ends_with("playing");
+        let mut reach = neo_rt::lang::Txt::new();
+        for (w, sr, en) in [
+            ("line", "zvučnici", "speakers"),
+            ("front", "slušalice", "headphones"),
+            ("digital", "digitalni", "digital"),
+        ] {
+            if l.split_whitespace().any(|x| x == w) {
+                if !reach.as_str().is_empty() {
+                    reach.push(", ");
+                }
+                reach.push(tr(sr, en).as_str());
+            }
+        }
+        println!(
+            "  {} {}: {}{}",
+            tr("USB podešavanje", "USB setting"),
+            l.split_whitespace().next().unwrap_or("?"),
+            if reach.as_str().is_empty() { tr("ne kaže kuda", "does not say where") } else { reach },
+            if playing { tr(" (svira)", " (playing)") } else { tr("", "") }
+        );
+    }
+    let reaches =
+        |w: &str| text.lines().filter_map(|l| l.strip_prefix("setting ")).any(|l| l.split_whitespace().any(|x| x == w));
+    if any && matches!(chosen, "line" | "front") && !reaches(chosen) && (reaches("line") || reaches("front")) {
+        println!(
+            "{}",
+            tr(
+                "Ova karta nema taj izlaz zasebno; svira na onom koji ima.",
+                "This card has no such output of its own; it plays on the one it has."
+            )
+        );
+    }
+    if text.lines().any(|l| l == "moving") {
+        println!("{}", tr("Zvuk prelazi na izabrani izlaz.", "The sound moves to the chosen output."));
+    }
+    let hdmi = text.lines().any(|l| l == "hdmi ready");
+    if hdmi && matches!(chosen, "hdmi" | "auto") {
+        println!(
+            "{}",
+            tr(
+                "Zvuk ide na monitor preko HDMI-ja (grafička karta); ZVUK IZLAZ ZVUČNICI ili SLUŠALICE ga vraća na USB kartu.",
+                "The sound goes to the monitor over HDMI (the graphics card); SOUND OUT LINE or FRONT moves it to the USB card."
+            )
+        );
+    } else if chosen == "hdmi" {
+        println!(
+            "{}",
+            tr(
+                "HDMI zvuk sa grafičke karte nije nađen (SOUND kaže zašto); zvuk ostaje na zvučnicima ili slušalicama.",
+                "No HDMI sound found on the graphics card (SOUND says why); the sound stays on the speakers or headphones."
+            )
+        );
+    }
+    if text.lines().any(|l| l == "no usb card") {
+        println!(
+            "{}",
+            tr(
+                "Nema USB zvučne karte; izbor je zapamćen i važi kad se karta pojavi.",
+                "No USB sound card; the choice is kept and holds when a card appears."
+            )
+        );
+    } else if any && !text.lines().any(|l| l.contains("line") || l.contains("front")) {
+        println!(
+            "{}",
+            tr(
+                "Ova karta ne kaže koji izlaz je koji; svira na jedinom koji ima.",
+                "This card does not say which output is which; it plays on the one it has."
+            )
+        );
+    }
+}

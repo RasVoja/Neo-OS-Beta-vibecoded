@@ -264,6 +264,8 @@ expect "USB port [0-9]*: 0627:0001, .*, keyboard (boot protocol), reports on end
 expect "USB port [0-9]*: 0627:0001, .*, mouse (report protocol, 8-bit movement, wheel), reports on endpoint 0x81, 4 bytes"
 expect "USB port [0-9]*: 0627:0001, .*, tablet (report protocol, 16-bit positions, wheel), reports on endpoint 0x81, 8 bytes"
 expect "Self-test: HID report descriptors ok"
+expect "Self-test: USB sound outputs ok"
+expect "Self-test: HDMI sound ok"
 extra=""
 
 # 7. Neo DOS on the USB keyboard and mouse.
@@ -3479,6 +3481,15 @@ input=""
 [ "$status" -eq 33 ] || fail "round 27 (ABOUT): exit status $status, expected 33"
 expect "^|Neo DOS · About"
 expect "^|Licence: GNU GPL v3 or later."
+input='sound out front
+sound out hdmi
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 28 (SOUND OUT): exit status $status, expected 33"
+expect "^Sound output: Headphones (the front jack)"
+expect "^No HDMI sound found on the graphics card (SOUND says why)"
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as
