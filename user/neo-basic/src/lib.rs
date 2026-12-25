@@ -842,8 +842,9 @@ impl<'p> Basic<'p> {
             return self.next_for(host, want, p);
         }
         // Steps 1378 and 1379: `TROPHY UNLOCK "id"`, `TROPHY LIST`,
-        // `ARENA22`, `ARENA22 BENCH`: the words go to Neo DOS as typed.
-        for word in ["TROPHY", "ODLICJA", "ARENA22"] {
+        // `ARENA22`, `ARENA22 BENCH`, and step 797's `GAMESOUND
+        // HEADPHONES` / `ZVUKIGRE`: the words go to Neo DOS as typed.
+        for word in ["TROPHY", "ODLICJA", "ARENA22", "GAMESOUND", "ZVUKIGRE"] {
             if let Some(q) = self.kw(p, end, word) {
                 let q = self.ws(q, end);
                 let mut stop = q;
@@ -3597,7 +3598,7 @@ const SHORT: [(&str, usize); 7] =
 
 /// Step 258 (B10): the other words Neo BASIC knows, shown in capitals by
 /// `show_keywords`.
-const WORDS: [&str; 71] = [
+const WORDS: [&str; 73] = [
     "NEWOBJECT",
     "SETATTR",
     "GETATTR",
@@ -3665,6 +3666,8 @@ const WORDS: [&str; 71] = [
     "TROPHY",
     "ODLICJA",
     "ARENA22",
+    "GAMESOUND",
+    "ZVUKIGRE",
     "CHANNELS",
     "BGET",
     "BPUT",
@@ -4746,9 +4749,9 @@ mod tests {
     fn trophy_and_arena22_go_to_neo_dos() {
         // Steps 1378 and 1379: the words as typed, the quotes left out.
         let mut d = Disk(Default::default(), String::new());
-        let p = "TROPHY UNLOCK \"moja.prva\": arena22 bench\nODLICJA LIST";
+        let p = "TROPHY UNLOCK \"moja.prva\": arena22 bench\nODLICJA LIST\nGAMESOUND HEADPHONES: ZVUKIGRE GLASNOCA 50";
         Basic::new(p).unwrap().run(&mut Asked(&mut d, std::vec::Vec::new())).unwrap();
-        assert_eq!(d.1, "[dos TROPHY UNLOCK moja.prva][dos ARENA22 bench][dos ODLICJA LIST]");
+        assert_eq!(d.1, "[dos TROPHY UNLOCK moja.prva][dos ARENA22 bench][dos ODLICJA LIST][dos GAMESOUND HEADPHONES][dos ZVUKIGRE GLASNOCA 50]");
     }
 
     #[test]

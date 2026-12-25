@@ -27,6 +27,9 @@
 
 #![cfg_attr(not(test), no_std)]
 
+pub use neo_25dgui::Paint;
+use neo_25dgui::{Depth, Iso, Terrain};
+pub use neo_3dsound::Sfx;
 use neo_trophy::{Pair, DAY_ONE};
 
 pub const VERSION: &str = "0.1";
@@ -47,19 +50,16 @@ const OY: i32 = 150;
 /// Game ticks a second.
 pub const HZ: u32 = 50;
 
+/// The arena's isometric grid (`neo-25dgui.library`, step 796).
+pub const GRID: Iso = Iso::new(T, HW, OX, OY);
+
 /// Where a point of the arena is on the screen.
-pub fn iso(x: i32, y: i32) -> (i32, i32) {
-    (OX + (x - y) * HW / T, OY + (x + y) * HH / T)
+pub const fn iso(x: i32, y: i32) -> (i32, i32) {
+    GRID.at(x, y)
 }
 
-/// What draws: the game's window, a test that counts.
-pub trait Paint {
-    fn rect(&mut self, x: i32, y: i32, w: i32, h: i32, c: u32);
-    fn disc(&mut self, cx: i32, cy: i32, r: i32, c: u32);
-    fn line(&mut self, x0: i32, y0: i32, x1: i32, y1: i32, thick: i32, c: u32);
-    /// Text in 8 x 16 letters (`scale` 1) or bigger; returns its width.
-    fn text(&mut self, x: i32, y: i32, s: &str, scale: i32, c: u32) -> i32;
-}
+/// Sounds waiting for the program, at most this many a tick.
+pub const SOUNDS: usize = 8;
 
 // ---------------------------------------------------------------------
 // A small random number source (xorshift), the same on every computer.
@@ -354,6 +354,11 @@ pub struct Game {
     pub idle: u32,
     /// The demo's driver plays (the attract mode, the tests).
     pub autopilot: bool,
+    /// The sounds of this tick and where they are (`take_sounds`).
+    pub sounds: [(Sfx, i32, i32); SOUNDS],
+    pub n_sounds: usize,
+    /// The hills behind the old town, Voxel Space (step 796).
+    pub hills: Terrain<64>,
     rng: Rng,
     hint_next: usize,
 }
@@ -390,6 +395,9 @@ impl Game {
             ticks: 0,
             idle: 0,
             autopilot: false,
+            sounds: [(Sfx::Zap, 0, 0); SOUNDS],
+            n_sounds: 0,
+            hills: Terrain::hills(1878, 120),
             rng: Rng::new(seed),
             hint_next: 0,
         };
@@ -475,8 +483,27 @@ impl Game {
 
     fn earn(&mut self, k: usize) {
         if self.phase != Phase::Attract {
+            if self.awards & 1 << k == 0 {
+                self.sound(Sfx::Award, self.px, self.py);
+            }
             self.awards |= 1 << k;
         }
+    }
+
+    /// A sound at a place of the arena (`neo-3dsound.library`, step 797);
+    /// the demo is silent.
+    fn sound(&mut self, s: Sfx, x: i32, y: i32) {
+        if self.phase != Phase::Attract && self.n_sounds < SOUNDS {
+            self.sounds[self.n_sounds] = (s, x, y);
+            self.n_sounds += 1;
+        }
+    }
+
+    /// The sounds since the last call, and where they are.
+    pub fn take_sounds(&mut self) -> &[(Sfx, i32, i32)] {
+        let n = self.n_sounds;
+        self.n_sounds = 0;
+        &self.sounds[..n]
     }
 
     /// The awards this day earned, by their ids.
@@ -577,6 +604,18 @@ impl Game {
                     return;
                 }
             }
+        } else if matches!(self.phase, Phase::Round(_)) && !self.paused && y > 100 {
+            // Aim with the mouse: the floor point under it (the grid's
+            // inverse, step 796), and a shot.
+            let (wx, wy) = GRID.floor_at(x, y + 10);
+            let (fx, fy) = norm(wx - self.px, wy - self.py, T);
+            if (fx, fy) != (0, 0) {
+                self.fx = fx;
+                self.fy = fy;
+            }
+            if self.cool == 0 {
+                self.fire(Input { fire: true, ..Input::default() });
+            }
         } else {
             self.key(Key::Enter);
         }
@@ -665,6 +704,7 @@ impl Game {
     }
 
     fn round_won(&mut self, n: u8) {
+        self.sound(Sfx::Win, self.px, self.py);
         if n == 1 {
             self.earn(0);
         }
@@ -770,11 +810,13 @@ impl Game {
             self.cool = 12;
             let (vx, vy) = (self.fx * 24 / T, self.fy * 24 / T);
             self.shoot(self.px + self.fx / 3, self.py + self.fy / 3, vx, vy, false);
+            self.sound(Sfx::Zap, self.px, self.py);
         }
         if i.fire2 && self.second && self.cool2 == 0 {
             // The wave: everything near goes down, drones and objects.
             self.cool2 = 90;
             self.blast = 12;
+            self.sound(Sfx::Boom, self.px, self.py);
             let reach = (T * 2).pow(2);
             for k in 0..DRONES {
                 let d = self.drones[k];
@@ -821,6 +863,7 @@ impl Game {
                     let (bx, by) = norm(self.px - d.x, self.py - d.y, 12);
                     self.drones[k] = d;
                     self.shoot(d.x, d.y, bx, by, true);
+                    self.sound(Sfx::EnemyZap, d.x, d.y);
                     d = self.drones[k];
                 }
             }
@@ -843,6 +886,7 @@ impl Game {
         }
         self.hp -= n;
         self.hurt = 40;
+        self.sound(Sfx::Hurt, self.px, self.py);
         self.stats.hit_this_round = true;
     }
 
@@ -890,6 +934,10 @@ impl Game {
             let (x, y) = (d.x, d.y);
             self.stats.drones_down += 1;
             self.burst(x, y, 5, 0xC8C8D0);
+            self.sound(Sfx::Boom, x, y);
+        } else {
+            let (x, y) = (d.x, d.y);
+            self.sound(Sfx::Thud, x, y);
         }
     }
 
@@ -901,8 +949,10 @@ impl Game {
         if before > 0 && p.hp == 0 {
             self.stats.props_broken += 1;
             self.burst(x, y, 8, prop_colour(kind));
+            self.sound(Sfx::Crash, x, y);
         } else {
             self.burst(x, y, 3, prop_colour(kind));
+            self.sound(Sfx::Thud, x, y);
         }
     }
 
@@ -997,40 +1047,29 @@ enum Thing {
 /// (the speed test logs it).
 pub fn draw(g: &Game, p: &mut dyn Paint) -> usize {
     p.rect(0, 0, W, H, SKY);
-    backdrop(p);
+    backdrop(p, g);
     floor(p);
-    let mut list = [(0i32, Thing::Robot); 24 + DRONES + BOLTS + DEBRIS + 1];
-    let mut n = 0;
-    let mut add = |key: i32, t: Thing, n: &mut usize| {
-        list[*n] = (key, t);
-        *n += 1;
-    };
+    let mut list: Depth<Thing, { 24 + DRONES + BOLTS + DEBRIS + 1 }> = Depth::new(Thing::Robot);
     for (k, pr) in g.props.iter().enumerate() {
-        add(pr.x + pr.y, Thing::Prop(k), &mut n);
+        list.add(Iso::depth(pr.x, pr.y, 0), Thing::Prop(k));
     }
     let playing = matches!(g.phase, Phase::Round(_) | Phase::Attract | Phase::Lost(_));
     if playing {
         for (k, d) in g.drones.iter().enumerate().filter(|(_, d)| d.alive) {
-            add(d.x + d.y, Thing::Drone(k), &mut n);
+            list.add(Iso::depth(d.x, d.y, 0), Thing::Drone(k));
         }
-        add(g.px + g.py, Thing::Robot, &mut n);
+        list.add(Iso::depth(g.px, g.py, 0), Thing::Robot);
         for (k, b) in g.bolts.iter().enumerate().filter(|(_, b)| b.life > 0) {
-            add(b.x + b.y, Thing::Bolt(k), &mut n);
+            list.add(Iso::depth(b.x, b.y, 0), Thing::Bolt(k));
         }
     }
     for (k, d) in g.debris.iter().enumerate().filter(|(_, d)| d.life > 0) {
-        add(d.x + d.y, Thing::Debris(k), &mut n);
+        list.add(Iso::depth(d.x, d.y, 0), Thing::Debris(k));
     }
-    // Depth sort: far (small x + y) first. Insertion sort, the list is
-    // short and nearly in order from the last frame.
-    for i in 1..n {
-        let mut j = i;
-        while j > 0 && list[j - 1].0 > list[j].0 {
-            list.swap(j - 1, j);
-            j -= 1;
-        }
-    }
-    for &(_, t) in &list[..n] {
+    // Depth sort (`neo-25dgui`): far (small x + y) first.
+    list.sort();
+    let n = list.len();
+    for t in list.items() {
         match t {
             Thing::Prop(k) => draw_prop(p, &g.props[k], g.ticks),
             Thing::Drone(k) => draw_drone(p, &g.drones[k], g.ticks),
@@ -1052,8 +1091,10 @@ pub fn draw(g: &Game, p: &mut dyn Paint) -> usize {
     n
 }
 
-fn backdrop(p: &mut dyn Paint) {
+fn backdrop(p: &mut dyn Paint, g: &Game) {
     p.rect(0, 40, W, 50, SKY2);
+    // The hills behind the old town, Voxel Space style (`neo-25dgui`).
+    g.hills.draw(p, (0, 30, W, 62), (8, 0), 230, 90, 6, 160, &[0x34507A, 0x3C5A86, 0x466692]);
     // The old town across the river: the fortress walls, roofs, a church
     // tower and the two bridges (drawn by us, no real logos).
     let mut x = 0;
@@ -1106,11 +1147,7 @@ fn floor(p: &mut dyn Paint) {
 
 /// A tile: a diamond of rows.
 fn diamond(p: &mut dyn Paint, cx: i32, cy: i32, c: u32) {
-    for r in 0..HH {
-        let w = (r + 1) * HW / HH;
-        p.rect(cx - w, cy - HH + r, 2 * w, 1, c);
-        p.rect(cx - w, cy + HH - 1 - r, 2 * w, 1, c);
-    }
+    neo_25dgui::diamond(p, cx, cy, HW, HH, c);
 }
 
 fn draw_prop(p: &mut dyn Paint, pr: &Prop, ticks: u64) {
@@ -1492,7 +1529,14 @@ mod tests {
             }
             g.autopilot = true;
             g.step(Input::default());
+            for &(s, _, _) in g.take_sounds() {
+                HEARD.with(|h| h.borrow_mut().push(s));
+            }
         }
+    }
+
+    std::thread_local! {
+        static HEARD: std::cell::RefCell<Vec<Sfx>> = const { std::cell::RefCell::new(Vec::new()) };
     }
 
     #[test]
@@ -1538,6 +1582,11 @@ mod tests {
             assert!(ids.contains(&want), "{ids:?}");
         }
         assert!(!ids.contains(&"a22.most"), "not on the hard level");
+        // Every kind of moment was heard (`neo-3dsound`, step 797).
+        let heard = HEARD.with(|h| h.borrow().clone());
+        for want in [Sfx::Zap, Sfx::Boom, Sfx::Thud, Sfx::Win, Sfx::Award] {
+            assert!(heard.contains(&want), "{want:?} not in {heard:?}");
+        }
         assert!(!ids.contains(&"a22.daljinski"), "no game pad");
         g.key(Key::Enter);
         assert_eq!(g.phase, Phase::End);
@@ -1607,6 +1656,7 @@ mod tests {
         }
         assert_eq!(g.phase, Phase::Attract);
         assert_eq!(g.awards, 0, "the demo earns nothing");
+        assert!(g.take_sounds().is_empty(), "the demo is silent");
         g.key(Key::Fire);
         assert_eq!(g.phase, Phase::Title);
     }
@@ -1618,5 +1668,17 @@ mod tests {
         assert!((0..W).contains(&x0) && (0..H).contains(&y0));
         assert!((0..W).contains(&x1) && (0..H).contains(&y1));
         assert_eq!(norm(3 * T, 4 * T, 10), (6, 8));
+    }
+
+    #[test]
+    fn a_click_aims_at_the_floor_under_the_mouse() {
+        let mut g = Game::new(5, false);
+        g.key(Key::Enter);
+        assert!(matches!(g.phase, Phase::Round(1)));
+        let (sx, sy) = iso(g.px + 3 * T, g.py);
+        g.click(sx, sy - 10);
+        assert!(g.fx > 200 && g.fy.abs() < 60, "faces +x: {} {}", g.fx, g.fy);
+        assert!(g.bolts.iter().any(|b| b.life > 0 && !b.enemy), "and shoots");
+        assert!(g.take_sounds().iter().any(|&(s, _, _)| s == Sfx::Zap));
     }
 }

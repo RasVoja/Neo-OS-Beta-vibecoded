@@ -10,3 +10,5 @@ bench = false
 
 [dependencies]
 neo-trophy = { path = "../neo-trophy" }
+neo-25dgui = { path = "../neo-25dgui" }
+neo-3dsound = { path = "../neo-3dsound" }

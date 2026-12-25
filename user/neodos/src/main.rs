@@ -106,6 +106,7 @@ mod envver;
 mod events;
 mod everyday;
 mod fonts;
+mod gamesound;
 mod groups;
 mod guide;
 mod health;
@@ -2277,6 +2278,8 @@ const COMMANDS: &[&str] = &[
     "trophy",
     "odlicja",
     "arena22",
+    "gamesound",
+    "zvukigre",
     "tester",
     "reboot",
     "alias",
@@ -4729,6 +4732,7 @@ fn set_var(arg: &str) {
     trophy::apply_env(name, text);
     // Step 1389: the sound output switch stays where it was left.
     soundcards::apply_env(name, text);
+    gamesound::apply_env(name, text);
     // The ICE stipple on the desk (step 267): ICE STIPPLE ON or OFF.
     if name.eq_ignore_ascii_case("icestipple") {
         neo_rt::tell_desk(neo_rt::LOOK_FX, 2, text.trim().eq_ignore_ascii_case("on") as u64);
@@ -7033,6 +7037,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("arena22") {
         // Step 1378: Arena 22: Day One.
         arena22::command(shell, arg);
+    } else if is("gamesound") || is("zvukigre") {
+        // Step 797: the sound of Neo games, placed where it happens.
+        gamesound::command(arg);
     } else if is("prefs") || is("podesavanja") || is("podešavanja") {
         // Step 1217: with EXPERT ON, PREFS shows the advanced rows too.
         if arg.trim().is_empty() && steady::expert_on() {

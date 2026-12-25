@@ -490,6 +490,18 @@ pub const HW_BOOT_WINDOWS: u64 = 37;
 /// right (step 868, `SOUND TEST LEFT` and `SOUND TEST RIGHT`).
 pub const HW_SOUND_LEFT: u64 = 38;
 pub const HW_SOUND_RIGHT: u64 = 39;
+/// `which` for `hardware`: a program's stereo mix (step 797,
+/// `neo-3dsound`): 16-bit frames, left then right, 24 kHz, 0.9 s at most;
+/// it replaces what was playing and the call returns at once. Any handle
+/// of the program will do (a game has its pass handle).
+pub const HW_GAME_MIX: u64 = 49;
+
+/// Plays a program's stereo mix (`HW_GAME_MIX`): `frames` interleaved
+/// left, right. The answer (text) is written over them afterwards.
+pub fn play_mix(any: Handle, frames: &mut [i16]) -> Result<usize, Error> {
+    check(unsafe { syscall(28, any, frames.as_mut_ptr() as u64, (frames.len() * 2) as u64, HW_GAME_MIX) })
+        .map(|n| n as usize)
+}
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
@@ -1051,6 +1063,9 @@ pub const MENU_PREFS: u64 = 50;
 /// 1 the card of built-in award a1 (`neo_trophy::DAY_ONE[a1]`); 2 Dijana
 /// says that award's line.
 pub const TROPHY: u64 = 51;
+/// The desk is told the game sound (step 797, `GAMESOUND`): a0 0 off, 1
+/// speakers, 2 headphones; a1 the volume, 0 to 100. Prefs shows them.
+pub const GAMESOUND: u64 = 52;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.

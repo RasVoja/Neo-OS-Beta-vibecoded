@@ -662,6 +662,27 @@ For the ISO at 5 %. **Write down your BitLocker key before the test.** About 2 m
 | 3 | `ABOUT nothing` | *ABOUT <program>; HELP PROGRAMS lists them.* |
 
 Same as a list: 1) ABOUT neodos; 2) the same in Serbian; 3) an unknown name.
+## 4da. Arena 22 with sound and the 2.5D library (25 December 2026, steps 796 and 797)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes. On the WRX80 with the Arc B580; sound through the board's USB card (ALC1220) and, if you have them, headphones.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Neo DOS `GAMESOUND` | *Game sound: speakers, volume 70 %.* |
+| 2 | `GAMESOUND TEST` with speakers | three short zaps: on the left, in front, then on the right; the line ends with *Playing a stereo mix …* |
+| 3 | `GAMESOUND HEADPHONES`, put the headphones on, `GAMESOUND TEST` again | the left zap is clearly in the left ear, the right one in the right ear, the middle one inside your head; write down whether it feels wider than with speakers |
+| 4 | Prefs › **User and profiles**: *Game sound* buttons and the *Game volume* slider | the buttons show *Headphones*; move the slider to 40 and back; `GAMESOUND` in Neo DOS shows the same |
+| 5 | Menu bar › Programs › **Games and awards** › *Arena 22: Day One*, Enter | the title, then round 1; behind the old town across the river soft blue hills (Voxel Space); photo |
+| 6 | Fire with **Space**, then **click** on the floor somewhere | each shot zaps; a click turns the robot towards the point under the mouse and fires |
+| 7 | Shoot a container on your left, then one on your right | the knocks and the crash come from that side; a drone going down is a soft boom where it was |
+| 8 | Let a drone touch you | a buzz; the robot blinks |
+| 9 | Press **M** three times | Dijana's line at the bottom: *Sound: headphones (M)*, *Sound: off (M)*, *Sound: speakers (M)*; off really is silent |
+| 10 | Finish round 1 | four notes up when the round is won; an award adds two bright notes |
+| 11 | Leave the game, then `ARENA22 BENCH` | the frames line, then *Sound: 10 mixes of all 8 sounds in N ms*; write both numbers here |
+| 12 | `GAMESOUND OFF`, start the game again, fire | silence; then `GAMESOUND SPEAKERS` |
+
+Same as a list: 1) GAMESOUND; 2) TEST on speakers; 3) TEST on headphones; 4) Prefs buttons and slider; 5) the hills; 6) Space and the click that aims; 7) sounds from the left and the right; 8) the hurt buzz; 9) M three times; 10) the round's notes; 11) BENCH with the mixer; 12) OFF is silent.
+
 ## 4cz. Arena 22: Day One and Neo awards (24 December 2026, steps 1378 and 1379)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 20 minutes (one whole day of the game). On the WRX80 with the Arc B580 at 1920 x 1080.

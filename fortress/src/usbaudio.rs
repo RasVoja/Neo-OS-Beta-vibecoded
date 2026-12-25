@@ -284,8 +284,8 @@ struct Player {
     interval_us: u32,
     /// Frames owed to the next TRBs, in millionths (44.1 kHz needs it).
     acc: u64,
-    /// Samples waiting (mono, at `rate`) and the side each plays on.
-    queue: VecDeque<(i16, u8)>,
+    /// Frames waiting (left, right, at `rate`).
+    queue: VecDeque<(i16, i16)>,
     pushed: u64,
     done: u64,
     /// TRBs with IOC: (address, how many TRBs were pushed with it).
@@ -653,14 +653,9 @@ pub fn feed(c: &mut Controller) {
         let at = p.pages[(k * SLOT / PAGE_SIZE) as usize] + k * SLOT % PAGE_SIZE;
         let out = unsafe { core::slice::from_raw_parts_mut(at as *mut u8, SLOT as usize) };
         for f in 0..frames {
-            let (s, side) = p.queue.pop_front().unwrap_or((0, 0));
+            let (l, r) = p.queue.pop_front().unwrap_or((0, 0));
             for ch in 0..p.alt.channels as usize {
-                let on = match side {
-                    1 => ch % 2 == 0,
-                    2 => ch % 2 == 1,
-                    _ => true,
-                };
-                let v = if on { s as i32 } else { 0 };
+                let v = if ch % 2 == 0 { l as i32 } else { r as i32 };
                 let o = f * frame_bytes + ch * p.alt.subslot as usize;
                 let wide = (v << 16).to_le_bytes();
                 match p.alt.subslot {
@@ -706,7 +701,12 @@ pub fn play(clip: &[i16], rate: u32, side: u8) -> String {
             let (k, frac) = ((pos / 1024) as usize, (pos % 1024) as i32);
             let a = clip.get(k).copied().unwrap_or(0) as i32;
             let b = clip.get(k + 1).copied().unwrap_or(a as i16) as i32;
-            p.queue.push_back(((a + (b - a) * frac / 1024) as i16, side));
+            let v = (a + (b - a) * frac / 1024) as i16;
+            p.queue.push_back(match side {
+                1 => (v, 0),
+                2 => (0, v),
+                _ => (v, v),
+            });
         }
     }
     crate::xhci::with_id(ctl, feed);
@@ -727,6 +727,38 @@ pub fn play(clip: &[i16], rate: u32, side: u8) -> String {
         card.1 & 0xFFFF,
         clip.len(),
         clip.len() as u64 * 1000 / rate.max(1) as u64
+    )
+}
+
+/// Step 797: interleaved stereo frames (left, right) at `rate`; they
+/// replace whatever still waits, and the call returns at once.
+pub fn play_stereo(frames: &[i16], rate: u32) -> String {
+    let ctl;
+    let n_in = frames.len() / 2;
+    {
+        let mut g = PLAYER.lock();
+        let Some(p) = g.as_mut() else { return String::from("Sound: nothing to play on (SOUND tells why).\n") };
+        ctl = p.ctl;
+        p.queue.clear();
+        let n = n_in as u64 * p.rate as u64 / rate.max(1) as u64;
+        for i in 0..n {
+            if p.queue.len() >= MAX_QUEUED {
+                break;
+            }
+            let pos = i * rate as u64 * 1024 / p.rate as u64;
+            let (k, frac) = ((pos / 1024) as usize, (pos % 1024) as i32);
+            let at =
+                |k: usize, ch: usize| frames.get(2 * k.min(n_in.saturating_sub(1)) + ch).copied().unwrap_or(0) as i32;
+            let l = at(k, 0) + (at(k + 1, 0) - at(k, 0)) * frac / 1024;
+            let r = at(k, 1) + (at(k + 1, 1) - at(k, 1)) * frac / 1024;
+            p.queue.push_back((l as i16, r as i16));
+        }
+    }
+    crate::xhci::with_id(ctl, feed);
+    alloc::format!(
+        "Playing a stereo mix on USB sound: {} frames, {} ms.\n",
+        n_in,
+        n_in as u64 * 1000 / rate.max(1) as u64
     )
 }
 

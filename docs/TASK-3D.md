@@ -242,8 +242,8 @@ Order by difficulty: Crystal mode (easiest, the game exists) › Atoms › Arena
 | 793 | **Step into the file**: quick editing of photo, video and text in Cabinet from NeoPhoto/NeoFilm/Quill code | 1.1 | 2.5 pm |
 | 794 | Multimodal "this/here": voice + pointer/finger | 1.2 | 1.5 pm |
 | 795 | Ambient triggers (time, battery, device) and *Focus* per task, all off until the user turns them on | 1.1 | 1 pm |
-| 796 | **neo-25dgui.library** (isometry, atlas, dirty rects, Voxel Space) | 1.1 | 2.5 pm |
-| 797 | **neo-3dsound.library** + spatial sound on the desk, earcons, sonar | 1.1 | 2 pm |
+| 796 | **neo-25dgui.library** (isometry, atlas, dirty rects, Voxel Space); moved into 1.0, first part coded 25 Dec 2026 (`user/neo-25dgui`) | 1.1 | 2.5 pm |
+| 797 | **neo-3dsound.library** + spatial sound on the desk, earcons, sonar; moved to the end of 1.0, first part coded 25 Dec 2026 for Arena 22 (`user/neo-3dsound`, `GAMESOUND`) | 1.1 | 2 pm |
 | 798 | **Room 2.5D** desk mode (objects by file kind, Room from '85) | 1.1, experiment | 3 pm |
 | 799 | **neo-3dgui.library** (software rasteriser, Vulkan through Mesa, OpenXR bridge) | 1.2 | 4 pm |
 | 800 | **Space 3D** desk mode, the same in VR | 1.2 | 3 pm |

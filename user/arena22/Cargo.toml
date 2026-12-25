@@ -9,6 +9,7 @@ description = "Arena 22: Day One (step 1378), the first Neo game in its own wind
 neo-rt = { path = "../neo-rt" }
 neo-gfx = { path = "../neo-gfx" }
 neo-arena22 = { path = "../neo-arena22" }
+neo-3dsound = { path = "../neo-3dsound" }
 
 [[bin]]
 name = "arena22"

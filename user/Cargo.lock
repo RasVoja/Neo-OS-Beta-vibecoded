@@ -6,6 +6,7 @@ version = 4
 name = "arena22"
 version = "0.1.0"
 dependencies = [
+ "neo-3dsound",
  "neo-arena22",
  "neo-gfx",
  "neo-rt",
@@ -66,9 +67,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "neo-25dgui"
+version = "0.1.0"
+
+[[package]]
+name = "neo-3dsound"
+version = "0.1.0"
+
+[[package]]
 name = "neo-arena22"
 version = "0.1.0"
 dependencies = [
+ "neo-25dgui",
+ "neo-3dsound",
  "neo-trophy",
 ]
 
@@ -166,6 +177,7 @@ version = "0.1.0"
 name = "neodos"
 version = "0.0.1"
 dependencies = [
+ "neo-3dsound",
  "neo-arena22",
  "neo-basic",
  "neo-disc",
