@@ -3591,6 +3591,37 @@ expect "^CRT: Neo DOS as a Galaksija screen"
 expect "^Night light: off."
 expect "^Zoom: off."
 expect "^CRT: Neo DOS is a plain window again."
+# Round 45 (GEOS ideas 1066, 1067, 1070, coded early): scrap albums kept
+# on DH0:, the desk accessories, the user level.
+fresh_disk
+input='clips album add Recipes Sarma with cabbage
+clips album add Recipes Gibanica
+clips album recipes 2
+clips album pick recipes 1
+accessory
+accessory calculator 2+3
+level user beginner
+level user intermediate
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 45 (GEOS ideas): exit status $status, expected 33"
+expect "^Album Recipes now has pages: 1."
+expect "^Album Recipes now has pages: 2."
+expect "^recipes · page 2/2"
+expect "^Gibanica"
+expect "^Page 1 is in the clipboard"
+expect "^Desk accessories (the same from every program):"
+expect "^5[[:space:]]*$"
+expect "^Your level: Beginner"
+expect "^Your level: Intermediate"
+# Round 46 (773): LINK COPY puts the link in the clipboard.
+input='link copy prefs sound\rclips\rendcli\r'
+boot "neo.shell"
+input=""
+expect "^neo:prefs/sound"
+expect "^The link is in the clipboard"
 
 # Steps 1378 and 1379: Neo awards (TROPHY) and Arena 22: Day One. The
 # list before anything is earned, the switch, the game without a screen

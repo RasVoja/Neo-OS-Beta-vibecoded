@@ -4416,6 +4416,44 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 46 of 25 December 2026, part two: fixes from the S-178 test, Quill page tools (689, 760)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| USB sound on the WRX80 board (689) | the board's own USB sound chip (ASRock 26ce:0a05) plays, also when it has a button interface | a USB Audio 2.0 device that also has a HID interface (not a boot keyboard or mouse) is now taken as sound first; before, the HID part hid the sound part |
+| X closes Neo DOS | X on Neo DOS closes the window and takes it off the Bar; Neo menu › Neo DOS opens it again with its contents | the shell keeps running (it cannot restart); the window is only parked |
+| The Welcome window's box | *Do not show at the start* in the Welcome window; the First steps tour keeps its own box | `TOUR WELCOME OFF|ON`, ENVARC:welcome |
+| Quill page tools (760, first part) | Ctrl+P ten signs („ ” – — … € № ° × ©), Ctrl+T table of contents from the headings, Ctrl+N footnote | the contents and footnotes are plain Markdown (`[^1]`); eight new letters in the system font |
+
+- Where: `fortress/src/usb.rs`, `user/display/src/main.rs`, `user/neodos/src/quillwin.rs`, `user/neo-gfx/src/font.rs`; manual QUILL; REAL-PC-TEST 4ds.
+- Tested in QEMU: X and Neo menu › Neo DOS, three rounds of fast menu clicks with no freeze (the freeze on the WRX80 did not come back here), Quill's contents, picker and footnote (screenshots). Not tested: the USB sound chip (QEMU has none), the WRX80.
+- About 90 h (USB sound 20, X 10, Quill page tools 45, letters 10, docs 5; 0.56 person-months), counted toward 1.0. Running total about 255.7 person-months, 4.78 %.
+
+## Round 46 of 25 December 2026, part one: from the MorphOS list (772, 773, 759)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| TAR and ADF as folders (772) | `DIR <file.tar>/` and `DIR <disk.adf>/` open like drawers; `TYPE` prints a file inside | ustar and old tar; Amiga OFS and FFS read in place, nothing unpacked (up to 2 MB) |
+| Copy link (773) | `LINK COPY PREFS <word>`, `LINK COPY FOLDER <path>` put the `neo:` link in the clipboard | the same link `LINK` prints |
+| Spelling in Quill (759) | red dots under known mistakes; F7 fixes the word at the cursor | the list of `SPELL LIST`; F7 reaches windows as ESC O V |
+
+- Where: `user/neodos/src/archives.rs` (new), `zip.rs`, `morphos.rs`, `quillwin.rs`, `spell.rs`, `user/neo-keys` (F7); manual QUILL; REAL-PC-TEST 4dr.
+- Tested in QEMU: a tar and a made-up FFS floppy on a USB stick (DIR, TYPE), Quill's red dots and F7 (screenshots). Not tested: a real Workbench ADF, OFS floppies, the WRX80.
+- About 140 h (TAR 35, ADF 55, Copy link 10, spelling in Quill 30, docs and tests 10; 0.88 person-months), counted toward 1.0. Running total about 255.1 person-months, 4.77 %.
+
+## Round 45 of 25 December 2026: ideas from GEOS, coded early (1066, 1067, 1068, 1070)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Scrap albums (1066, G1) | `CLIPS ALBUM`: named albums of clips, leafed page by page, kept after a restart | one plain file `DH0:system/albums.list`, a page per line |
+| Desk accessories (1067, G2) | `ACCESSORY` and Neo menu › Tools › Desk accessories: Calculator, Notes, Clock, Calendar, Clips, Albums, Prefs | one list, the same from every program |
+| Mail merge (1068, G3, text part) | `MERGE <letter> WITH <table.csv>`: one letter per row; `MERGE LABELS` address labels | `{Column}` placeholders, Post of Serbia address order, `PRETEND` |
+| User levels (1070, G5) | `LEVEL USER BEGINNER/INTERMEDIATE/ADVANCED` and Neo menu › Computer › My level | three settings at once: `userlevel`, `expert`, `filmlevel` |
+
+- Where: `user/neodos/src/geos.rs` (new), `main.rs`, `bridges.rs` (the CSV reader shared), `user/display/src/main.rs` (menu items); REAL-PC-TEST 4dq.
+- Tested in QEMU in Neo DOS: albums (add, leaf, pick), accessories, mail merge to letters and labels, the levels. Not tested: on the WRX80; pictures in albums (not yet), the accessories as small windows over a program (they open in Neo DOS for now), mail merge in Quill and Letter windows (only the command so far).
+- These are 1.1 steps coded early (the owner put them in the next free round): about 150 h, **not counted** toward 1.0. Running total stays about 254.2 person-months, 4.75 %. Still open from round 45: 1069 font editor, 1078 promotion materials (with the promo work at 5 %), 1074 to 1077 (1.3, they need Quill page mode, Collection forms, the game pad step 1391 and DOSBox in Arcade).
+
 ## Round 44 of 25 December 2026: eye candy without the 3D driver, Gramophone's analogue gadgets (429a to 433a, 996)
 
 | Part | End user | Power user |

@@ -598,8 +598,15 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
         );
         return Ok(());
     }
-    if interface.is_none() && !audio.alts.is_empty() {
+    // A sound card with a HID interface for its volume buttons (the WRX80's
+    // board sound 26ce:0a05: USB Audio 2.0 plus HID 03.00.00, the owner's
+    // S-178 test on 25 December 2026) is a sound card first; only a boot
+    // keyboard or mouse wins over it.
+    let sound_first = audio.plays() && boot.is_none();
+    if (interface.is_none() || sound_first) && !audio.alts.is_empty() {
         d.sound_out = true;
+        d.kind = Kind::Other;
+        d.endpoint = None;
         // Step 689: USB sound. The board's sound on ASRock TRX40/WRX80.
         let vendor = (d.vendor as u32) << 16 | d.product as u32;
         let (slot_ctx, speed, path) = (d.slot_ctx, d.speed, d.path.clone());

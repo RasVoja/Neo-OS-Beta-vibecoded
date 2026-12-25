@@ -605,6 +605,53 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ds. Fixes from your S-178 photos, and Quill's page tools (25 December 2026, round 46 part two)
+
+**Write down your BitLocker key before the test.** About 5 minutes. Sound through the board's USB sound chip (the ASRock 26ce:0a05) could only be checked here by reading the code: QEMU has no such chip.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SOUND CARDS`, then `SOUND TEST` with speakers on the back line out | the board's USB sound (26ce:0a05) is in the list as a card that plays; you hear the test tone. If not: `HW USB` and `BOOTLOG sound`, photo |
+| 2 | Click X on Neo DOS | the window closes and its button leaves the Bar; Dijana says Neo menu › Neo DOS opens it again |
+| 3 | Neo menu › *Neo DOS* | the window is back, with everything that was in it |
+| 4 | Click quickly through all the menus at the top for half a minute | nothing freezes; if it does, say which menu was open and whether the mouse or the keyboard stopped |
+| 5 | In Quill: Ctrl+P, then 1 | a small list of ten signs („ ” – — … € № ° × ©); 1 types „ |
+| 6 | In Quill with `# Heading` lines: Ctrl+T | *Contents* with every heading is put at the cursor |
+| 7 | In Quill: Ctrl+N | a footnote mark `[^1]` at the cursor and `[^1]: ` at the end for its text |
+| 8 | In the Welcome window tick *Do not show at the start*, then Neo menu › Restart Neo | the Welcome window does not come; `TOUR WELCOME ON` brings it back at the next start (the First steps tour has its own box) |
+
+Same as a list: 1) USB sound on the board; 2) X closes Neo DOS; 3) Neo menu brings it back; 4) menus do not freeze; 5) signs Ctrl+P; 6) contents Ctrl+T; 7) footnote Ctrl+N; 8) Welcome window only when you want it.
+
+## 4dr. MorphOS round, part one: TAR and Amiga floppies as folders, Copy link, spelling in Quill (25 December 2026, round 46)
+
+**Write down your BitLocker key before the test.** About 5 minutes. You need a stick with a `.tar` file and an Amiga `.adf` floppy image (Workbench or any game disk).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `DIR USB0:<file>.tar/`, then `TYPE USB0:<file>.tar/<a text file inside>` | the archive's files and folders like a drawer; the text printed |
+| 2 | `DIR USB0:<disk>.adf/`, then `DIR USB0:<disk>.adf/S` and `TYPE USB0:<disk>.adf/S/Startup-Sequence` | *Floppy <name> (OFS or FFS)*, the files; the Amiga start script printed (photo) |
+| 3 | `LINK COPY PREFS sound`, then Ctrl+V in a text field | `neo:prefs/sound`; the link is in the clipboard |
+| 4 | In Quill write `neznam predhodno`, look at the words | red dots under both |
+| 5 | Put the cursor in `neznam` and press F7 | it becomes `ne znam`; the note *Fixed (F7)* |
+
+Same as a list: 1) tar as a folder; 2) Amiga floppy as a folder; 3) Copy link; 4) red dots; 5) F7.
+
+## 4dq. Ideas from GEOS: scrap albums, desk accessories, mail merge, your level (25 December 2026, round 45)
+
+For the update after S-178. **Write down your BitLocker key before the test.** About 5 minutes, in Neo DOS.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `CLIPS ALBUM ADD Recipes Sarma`, then `CLIPS ALBUM ADD Recipes Gibanica`, then `CLIPS ALBUM` | `Album Recipes now has pages: 2.`; the list shows Recipes with 2 pages |
+| 2 | `CLIPS ALBUM Recipes 2`, then `CLIPS ALBUM PICK Recipes 1` and Ctrl+V in a text field | page 2/2 shows Gibanica; Ctrl+V types Sarma |
+| 3 | Restart, `CLIPS ALBUM Recipes` | the album is still there (DH0:system/albums.list) |
+| 4 | `ACCESSORY`, then `ACCESSORY calculator 2+3`; Neo menu › Tools › Desk accessories | the list of seven; 5; the same list from the menu |
+| 5 | Make a table `DH0:a.csv` (header `name,surname,street,postcode,city`) and a letter `DH0:p.txt` with `Dear {name}`; `MERGE DH0:p.txt WITH DH0:a.csv`, `TYPE DH0:p-1.txt` | one letter per row, the name filled in |
+| 6 | `MERGE LABELS DH0:a.csv TO DH0:labels.txt`, `TYPE DH0:labels.txt` | labels in the Post of Serbia's order: name, street, postcode and place |
+| 7 | `LEVEL USER BEGINNER`, then `PREFS`, then `LEVEL USER INTERMEDIATE` | Beginner shows the twelve commands to start with; PREFS without the expert rows; back to usual |
+
+Same as a list: 1) albums; 2) leaf and pick; 3) kept after a restart; 4) accessories; 5) mail merge; 6) labels; 7) user level.
+
 ## 4dp. Eye candy without the 3D driver, and Gramophone's VU meter (25 December 2026, round 44)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.
@@ -1372,7 +1419,7 @@ Same as a list: 1) No entry or title says Lite; 2) The Quick panel opens and clo
 | 3 | Shift + left Alt + right Alt, hold 2 seconds, let go | a warm restart; the keyboard layout stays the same (before, Shift+Alt+Alt changed the layout) |
 | 4 | Ctrl+Alt+Del (the Del above the arrows), hold 2 seconds, let go | Neo saves the state and restarts; a short press does nothing on purpose (step 697); if not: `BOOTLOG keys`, photo |
 | 5 | Look at the Meter, row DISK | used / total for the Neo partition: the total is the partition's size (about 230 GB on your disk), no longer 458.8/685.1 |
-| 6 | Click X on Neo DOS | Neo DOS goes to the Bar and Dijana says why it stays on (it is the system's shell); a click on its button on the Bar brings it back |
+| 6 | Click X on Neo DOS | Neo DOS closes (it keeps running as the system's shell); Neo menu › Neo DOS opens it again (changed in 4ds) |
 | 7 | The *Ја волим Србију* look, then Neo Silver; and language ENG | Dijana's sentence *…на ћирилици, бре.* is whole inside the bubble; the bubble is as wide as its text, longer sentences take two lines |
 | 8 | Two quick clicks on **Neo DOS's button on the Bar at the bottom** (not inside the window) | the window comes to the front and fills the desk; two clicks again put it back |
 | 9 | At the top *View › Language* | the language changes (the item is in the *View* menu, once called Look) |

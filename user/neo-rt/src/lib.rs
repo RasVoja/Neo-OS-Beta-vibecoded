@@ -732,6 +732,9 @@ pub const TOUR_HIDDEN: u64 = 1;
 /// TOUR's a1, bit 1: only the saved state for the box; the tour is not
 /// opened.
 pub const TOUR_STATE_ONLY: u64 = 2;
+/// TOUR's a1, bit 2: the Welcome window does not open at the start
+/// (`TOUR WELCOME OFF`, ENVARC:welcome; the owner's S-178 test).
+pub const TOUR_WELCOME_HIDDEN: u64 = 4;
 
 /// BENCH's results for the *Neo SysInfo* window (step 422): a0 the
 /// processors, a1 four marks (times 1000, 16 bits each) against the

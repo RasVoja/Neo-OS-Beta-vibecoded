@@ -3432,6 +3432,11 @@ fn local((h, m, s): (i32, i32, i32)) -> (i32, i32, i32) {
 /// Neo DOS's X was clicked: it went to the Bar, and Dijana says why (the
 /// S-172 test, 23 December 2026: "X does not close, it minimises").
 static DOS_X_CLICKED: AtomicBool = AtomicBool::new(false);
+/// Neo DOS closed with its X (the owner's S-178 test, 25 December 2026:
+/// "X only puts the window down, like minimize"): it keeps running as the
+/// system's shell, but its window leaves the desk and the Bar; Neo menu ›
+/// Neo DOS opens it again.
+static DOS_PARKED: AtomicBool = AtomicBool::new(false);
 
 /// The language button's word: S·E (both), ENG, SRP, СРП.
 fn lang_short(l: u64) -> &'static str {
@@ -3772,6 +3777,11 @@ const MGROUPS: [((&str, &str), &[MAct]); 22] = [
             MAct::X(&MAct::Dos("libstat", ("Biblioteke (LIBS:)", "Libraries (LIBS:)"))),
             MAct::X(&MAct::Dos("profile", ("Profil procesora", "Processor profile"))),
             MAct::X(&MAct::Dos("level", ("Nivo računara (LEVEL)", "This PC's level (LEVEL)"))),
+            // Step 1070 (GEOS G5): beginner, intermediate or advanced.
+            MAct::Dos(
+                "level user",
+                ("Moj nivo (početnik, srednji, napredni)", "My level (beginner, intermediate, advanced)"),
+            ),
         ],
     ),
     (
@@ -3847,6 +3857,9 @@ const MGROUPS: [((&str, &str), &[MAct]); 22] = [
     (
         ("Alati", "Tools"),
         &[
+            // Steps 1067, 1066 (GEOS G2, G1): desk accessories, scrap albums.
+            MAct::Dos("accessory", ("Pomoćni programi", "Desk accessories")),
+            MAct::Dos("clips album", ("Albumi isečaka", "Scrap albums")),
             // Step 852: Guides (neo-guide.library); step 821: Notes.
             MAct::Dos("wizard", ("Vodiči…", "Guides…")),
             MAct::Dos("note list", ("DreamCatcher › Beleške (Win+D)", "DreamCatcher › Notes (Win+D)")),
@@ -5738,7 +5751,9 @@ fn tasks(windows: &[Option<Window>]) -> ([usize; MAX_WINDOWS], usize) {
     let mut order = [0; MAX_WINDOWS];
     let mut n = 0;
     for (i, w) in windows.iter().enumerate() {
-        if w.is_some() && n < MAX_WINDOWS {
+        let parked = DOS_PARKED.load(Ordering::Relaxed)
+            && w.is_some_and(|w| w.hidden && w.content.is_some() && w.title.starts_with(b"Neo DOS"));
+        if w.is_some() && !parked && n < MAX_WINDOWS {
             order[n] = i;
             n += 1;
         }
@@ -6840,6 +6855,14 @@ static COMING_FROM: AtomicU64 = AtomicU64::new(0);
 /// shows the truth. Inspired by: the "Show this at startup" box of the
 /// Windows 95 Welcome screen (1995).
 static TOUR_HIDE: AtomicBool = AtomicBool::new(false);
+/// The Welcome window's box *Ne prikazuj na startu · Do not show at the
+/// start* (the owner's S-178 test, 25 December 2026: "no box to tick so it
+/// does not show, or shows only the first time?"). A click types `TOUR
+/// WELCOME OFF|ON` into Neo DOS (ENVARC:welcome); at the start Neo DOS
+/// tells the desk, and the window closes before it is seen.
+static WELCOME_HIDE: AtomicBool = AtomicBool::new(false);
+/// The first saved state from Neo DOS has come (the start is over).
+static WELCOME_TOLD: AtomicBool = AtomicBool::new(false);
 const TOUR_PAGES: u64 = 6;
 /// Each page: its title, four Serbian lines, four English lines.
 type TourPage = ((&'static str, &'static str), [&'static str; 4], [&'static str; 4]);
@@ -6953,6 +6976,40 @@ fn tour_check(s: &Screen, (x, y): (i32, i32)) {
         ("Ne prikazuj ponovo", "Do not show again")
     };
     lang::draw(s, x + bx + 26, y + by + 5, words, pal().ink, pal().muted);
+}
+/// The Welcome page's *Do not show at the start* box, relative to the
+/// window's top left corner: under Dijana's lines.
+fn welcome_check_at() -> Rect {
+    (20, WIN_H - 32, 300, 24)
+}
+fn welcome_check(s: &Screen, (x, y): (i32, i32)) {
+    let (bx, by, _, _) = welcome_check_at();
+    s.rect(x + bx + 4, y + by + 4, 16, 16, pal().page);
+    s.frame(x + bx + 4, y + by + 4, 16, 16, pal().line);
+    if WELCOME_HIDE.load(Ordering::Relaxed) {
+        s.rect(x + bx + 8, y + by + 8, 8, 8, pal().accent);
+    }
+    let words = if lang::get() == lang::BOTH {
+        ("Ne prikazuj", "Do not show")
+    } else {
+        ("Ne prikazuj na startu", "Do not show at the start")
+    };
+    lang::draw(s, x + bx + 26, y + by + 4, words, pal().ink, pal().muted);
+}
+/// True when the Welcome window shows its own page (no tour, About, Help
+/// or other page in it).
+fn welcome_plain() -> bool {
+    TOUR_PAGE.load(Ordering::Relaxed) == 0
+        && caretaker::PAGE.load(Ordering::Relaxed) == 0
+        && MORE_PAGE.load(Ordering::Relaxed) == 0
+        && EXTRA_PAGE.load(Ordering::Relaxed) == 0
+        && !REAPER_PAGE.load(Ordering::Relaxed)
+        && !SYSINFO_PAGE.load(Ordering::Relaxed)
+        && !RECNIK_PAGE.load(Ordering::Relaxed)
+        && !LOOKS_PAGE.load(Ordering::Relaxed)
+        && !KIT_PAGE.load(Ordering::Relaxed)
+        && !ABOUT_PAGE.load(Ordering::Relaxed)
+        && !HELP_PAGE.load(Ordering::Relaxed)
 }
 fn tour_button(s: &Screen, (x, y): (i32, i32), b: TourButton, sr: &str, en: &str, lit: bool) {
     let (bx, by, bw, bh) = tour_button_at(b);
@@ -7756,7 +7813,8 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
     s.text(x + 24, y + 164, "Testiraš? U Neo DOS-u: TESTER KRENI", 1, pal().ink);
     s.text(x + 24, y + 194, "Hi! I am Dijana, your Neo companion.", 1, pal().muted);
     s.text(x + 24, y + 214, "Win key: menu · F1: help · Win+Shift+P: picture", 1, pal().muted);
-    s.rect(x + 24, y + 236, 120, 2, pal().amber);
+    s.rect(x + 24, y + 232, 120, 2, pal().amber);
+    welcome_check(s, (x, y));
 }
 
 fn tx_at() -> i32 {
@@ -8292,6 +8350,20 @@ impl Desk {
     }
 
     /// Whether the point is on the tour's *Do not show again* box.
+    /// Whether the point is on the Welcome page's *Do not show at the
+    /// start* box.
+    fn welcome_check(&self, (px, py): (i32, i32)) -> bool {
+        if !welcome_plain() {
+            return false;
+        }
+        let Some(w) = self.hit((px, py)).and_then(|i| self.windows[i]).filter(|w| w.content.is_none()) else {
+            return false;
+        };
+        let (x, y) = w.at;
+        let (bx, by, bw, bh) = welcome_check_at();
+        (x + bx..x + bx + bw).contains(&px) && (y + by..y + by + bh).contains(&py)
+    }
+
     fn tour_check(&self, (px, py): (i32, i32)) -> bool {
         if TOUR_PAGE.load(Ordering::Relaxed) == 0 {
             return false;
@@ -8773,6 +8845,9 @@ impl Desk {
     /// Window `i` to the front with the keys; a minimized one slides out
     /// of its button first (step 129). A screen comes to the front.
     fn bring_back(&mut self, i: usize) -> Option<Rect> {
+        if Some(i) == self.neodos() {
+            DOS_PARKED.store(false, Ordering::Relaxed);
+        }
         if let Some(w) = self.windows[i].as_mut().filter(|w| w.icon) {
             w.icon = false;
             DIRTY_ICONS.store(true, Ordering::Relaxed);
@@ -9154,6 +9229,7 @@ impl Desk {
         // report, 30.11.2026).
         if Some(i) == self.neodos() {
             DOS_X_CLICKED.store(true, Ordering::Relaxed);
+            DOS_PARKED.store(true, Ordering::Relaxed);
             return Some(self.minimize(i));
         }
         match w.content {
@@ -10709,6 +10785,27 @@ fn neo_main() -> i64 {
                         desk.buttons = buttons;
                         continue;
                     }
+                    // A click on the Welcome page's *Do not show at the start* box.
+                    if clicked && desk.welcome_check(p) {
+                        let hide = !WELCOME_HIDE.load(Ordering::Relaxed);
+                        WELCOME_HIDE.store(hide, Ordering::Relaxed);
+                        if hide {
+                            type_line(b"tour welcome off\r");
+                            dog.say(
+                                "Važi, prozor Dobrodošli neće dolaziti na startu (TOUR WELCOME ON ga vraća).",
+                                "All right, the Welcome window will not come at the start (TOUR WELCOME ON brings it back).",
+                            );
+                        } else {
+                            type_line(b"tour welcome on\r");
+                            dog.say("Opet ću ga prikazati na startu.", "It will show at the start again.");
+                        }
+                        if let Some(r) = desk.refresh_welcome() {
+                            add(r);
+                        }
+                        add(union(dog_at(), bubble_at()));
+                        desk.buttons = buttons;
+                        continue;
+                    }
                     // A click on the tour's *Do not show again* box.
                     if clicked && desk.tour_check(p) {
                         let hide = !TOUR_HIDE.load(Ordering::Relaxed);
@@ -10976,8 +11073,8 @@ fn neo_main() -> i64 {
                     }
                     if DOS_X_CLICKED.swap(false, Ordering::Relaxed) {
                         dog.say(
-                            "Neo DOS ostaje uključen (on je ljuska sistema): sklonjen je na Traku, klik na njegovo dugme ga vraća.",
-                            "Neo DOS stays on (it is the system's shell): it went to the Bar, a click on its button brings it back.",
+                            "Neo DOS je zatvoren. Neo meni › Neo DOS ga opet otvara, sa svim što je bilo u njemu.",
+                            "Neo DOS is closed. Neo menu › Neo DOS opens it again, with everything that was in it.",
                         );
                         dog.wake();
                         add(union(dog_at(), bubble_at()));
@@ -11238,6 +11335,23 @@ fn neo_main() -> i64 {
                     // tour is not opened.
                     if m.a1 & neo_rt::TOUR_STATE_ONLY != 0 {
                         TOUR_HIDE.store(m.a1 & neo_rt::TOUR_HIDDEN != 0, Ordering::Relaxed);
+                        let hide_welcome = m.a1 & neo_rt::TOUR_WELCOME_HIDDEN != 0;
+                        WELCOME_HIDE.store(hide_welcome, Ordering::Relaxed);
+                        // At the start only: the Welcome window goes before
+                        // it is looked at, unless the tour is in it.
+                        if !WELCOME_TOLD.swap(true, Ordering::Relaxed) && hide_welcome && welcome_plain() {
+                            if let Some(i) = desk.windows.iter().position(|w| w.is_some_and(|w| w.content.is_none())) {
+                                if let Some(r) = desk.close_window(i) {
+                                    add(r);
+                                }
+                            }
+                            continue;
+                        }
+                        if welcome_plain() {
+                            if let Some(r) = desk.refresh_welcome() {
+                                add(r);
+                            }
+                        }
                         if TOUR_PAGE.load(Ordering::Relaxed) != 0 {
                             if let Some(r) = desk.refresh_welcome() {
                                 add(r);
