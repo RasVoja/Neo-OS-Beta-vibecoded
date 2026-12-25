@@ -141,6 +141,7 @@ mod quillnow;
 mod quillwin;
 mod redirect;
 mod rescue;
+mod room;
 mod scripts;
 mod sheet;
 mod simpler;
@@ -692,6 +693,13 @@ impl Shell {
         } else {
             println!("{} {} on {}:", shown_count, plural(shown_count, "file", "files"), VOLUMES[v].0);
         }
+    }
+
+    /// The folder handle and the path in it for a place like `DH0:Documents/`
+    /// (the Room, step 798).
+    pub(crate) fn place_dir<'a>(&self, place: &'a str) -> Option<(Handle, &'a str)> {
+        let (v, path) = self.resolve(place)?;
+        Some((VOLUMES[v].1, path))
     }
 
     pub(crate) fn open(&self, name: &str) -> Option<Handle> {
@@ -3866,6 +3874,11 @@ fn bench_run(round: impl FnMut() -> u64) -> u64 {
     units / micros.max(1)
 }
 
+/// `bench_time` for other modules (BENCH 25D, step 1394).
+pub(crate) fn bench_time_pub(round: impl FnMut() -> u64) -> (u64, u64) {
+    bench_time(round)
+}
+
 /// Runs `round` for a quarter of a second; gives the units it returned
 /// and the microseconds it took.
 fn bench_time(mut round: impl FnMut() -> u64) -> (u64, u64) {
@@ -6235,6 +6248,17 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("basic") {
         // Step 865: Neo BASIC from neo-basic.library.
         basic::basic(shell, hist, arg, depth);
+    } else if is("room") || is("soba") {
+        // ROOM (SR SOBA, step 798): the folder as a 2.5D room.
+        room::room(shell, arg);
+    } else if is("look") && first_word_is(arg, &["desk", "sto"]) {
+        // LOOK DESK ROOM|FLAT (step 798): the Room, or back to the flat desk.
+        let rest = arg.trim().split_once(' ').map_or("", |x| x.1).trim();
+        if rest.eq_ignore_ascii_case("room") || rest.eq_ignore_ascii_case("soba") {
+            room::room(shell, "");
+        } else {
+            println!("{}", tr("Sto je ravan (SOBA otvara sobu 2.5D).", "The desk is flat (ROOM opens the 2.5D room)."));
+        }
     } else if is("look") && first_word_is(arg, &["inside", "unutra"]) {
         // LOOK INSIDE <file.neoapp> (step 976).
         steady::inside(shell, arg.split_once(' ').map_or("", |(_, r)| r));
@@ -6405,6 +6429,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         print_hw(neo_rt::HW_IOSTAT);
     } else if is("avail") {
         avail(arg);
+    } else if is("bench") && first_word_is(arg, &["25d"]) {
+        // BENCH 25D (step 1394, stage 1): the Room drawn in software.
+        room::bench(arg.trim()[3..].trim());
     } else if is("bench") {
         bench(arg);
     } else if is("temp") {
@@ -9036,13 +9063,24 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
         }
         return;
     }
+    if prog.eq_ignore_ascii_case("room") || prog.eq_ignore_ascii_case("soba") {
+        if learn {
+            room::learn();
+        } else {
+            room::manual();
+        }
+        return;
+    }
     if prog.is_empty() {
         println!(
             "{}",
             if learn {
-                tr("UCI <program>: lekcija. Ima je: PERO.", "LEARN <program>: a lesson. Has one: QUILL.")
+                tr("UCI <program>: lekcija. Imaju je: PERO, SOBA.", "LEARN <program>: a lesson. Have one: QUILL, ROOM.")
             } else {
-                tr("PRIRUCNIK <program>: poglavlje. Ima ga: PERO.", "MANUAL <program>: the chapter. Has one: QUILL.")
+                tr(
+                    "PRIRUCNIK <program>: poglavlje. Imaju ga: PERO, SOBA.",
+                    "MANUAL <program>: the chapter. Have one: QUILL, ROOM.",
+                )
             }
         );
         return;

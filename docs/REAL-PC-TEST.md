@@ -605,6 +605,22 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4dc. The Room (2.5D) and BENCH 25D (25 December 2026, round 31)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes, on the desk; put a few files in DH0:Documents/ first (a .md, a .jpg, a .wav, a video, a folder).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Menu bar › View › Desk › *Room 2.5D* (or `ROOM` in Neo DOS) | a window *Room*: two walls, a wooden floor, a Pirot rug, a desk with the Galaksija; your files as objects (notebook, frame, record, film reel, box) (photo) |
+| 2 | The arrows, then a click on another object | a blue tile under the chosen one; the bottom line says its name and kind |
+| 3 | Choose a notebook (.md or .txt), Enter | Quill's flat window with the text; Esc closes it and the Room comes back |
+| 4 | Choose a box (folder), Enter; then Backspace | the folder as a room; Backspace goes back up |
+| 5 | F (or Esc) | the window closes; Neo DOS says *Back to the flat desk* |
+| 6 | `BENCH 25D SAVE`, then `BENCH 25D` | *stage 1 (software) … frames a second (… ms a frame)*; the second run shows *Before:* with the first result (photo: the Threadripper's number) |
+| 7 | `HELP ROOM`, `MANUAL ROOM`, `LEARN ROOM` | the short help, the chapter, three lesson steps |
+
+While the Room is open Neo DOS waits for it. Same as a list: 1) open the Room; 2) choose; 3) a text in Quill and back; 4) a folder and back up; 5) F; 6) BENCH 25D; 7) help, manual, lesson.
+
 ## 4db. Quill's window, help, manual and lesson (25 December 2026, round 30)
 
 For the next update. **Write down your BitLocker key before the test.** About 10 minutes, on the desk.

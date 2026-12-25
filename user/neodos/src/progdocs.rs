@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 11] = [
+pub const PAGES: [Page; 12] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -243,6 +243,27 @@ pub const PAGES: [Page; 11] = [
         keys_help: (
             "Strelice, Home, End; F1 pomoć; PRIRUCNIK PERO, UCI PERO.",
             "Arrows, Home, End; F1 help; MANUAL QUILL, LEARN QUILL.",
+        ),
+    },
+    Page {
+        keys: &["room", "soba"],
+        name: ("Soba 2.5D", "The Room (2.5D)"),
+        what: (
+            "Fascikla kao soba: fajlovi su predmeti na podu (sveska, ram, ploča, rolna filma, kutija).",
+            "A folder as a room: the files are objects on the floor (notebook, frame, record, film reel, box).",
+        ),
+        based: (
+            "Neo kod (Rust) na biblioteci neo-25dgui; ugledano na SGI fsn (IRIX, 1992).",
+            "Neo's own code (Rust) on the neo-25dgui library; modelled on SGI fsn (IRIX, 1992).",
+        ),
+        first: [
+            ("SOBA otvara Documents kao sobu.", "ROOM opens Documents as a room."),
+            ("Strelice biraju, Enter otvara (tekst u Peru).", "Arrows choose, Enter opens (a text in Quill)."),
+            ("F ili Esc: nazad na ravan sto.", "F or Esc: back to the flat desk."),
+        ],
+        keys_help: (
+            "Strelice, Enter, Backspace gore, F ravno; PRIRUCNIK SOBA, UCI SOBA, BENCH 25D.",
+            "Arrows, Enter, Backspace up, F flat; MANUAL ROOM, LEARN ROOM, BENCH 25D.",
         ),
     },
 ];

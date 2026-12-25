@@ -4416,6 +4416,22 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 31 of 25 December 2026: the Room (2.5D), first part (798), and BENCH 25D, stage 1 (1394)
+
+The 2.5D library (796) came from the Arena 22 work the same night; this round builds the owner's Room on it and measures the software renderer first, as he asked.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The Room (798) | View › Desk › *Room 2.5D*, `ROOM [<folder>]` (SR `SOBA`), `LOOK DESK ROOM`: files as objects in the Room from '85 (Galaksija, Pirot rug); arrows or a click choose, Enter opens, Backspace up, F back to Flat | neo-25dgui's `Iso`, `Depth` (far first) and `Picks` (click on an object) over the window canvas; a text opens in Quill's flat window and the Room comes back |
+| BENCH 25D, stage 1 (1394) | `BENCH 25D`: frames a second and ms a frame | the same Room with 24 objects drawn in memory by the software renderer for a quarter second; `BENCH 25D SAVE` keeps it in ENVARC:bench25d, the next run shows *Before* |
+| Help in the same round | `HELP ROOM`, `MANUAL ROOM`, `LEARN ROOM` | the Room's help page, chapter and three lesson steps |
+
+- Where: `user/neodos/src/room.rs` (new), `main.rs` (ROOM, LOOK DESK, BENCH 25D, MANUAL and LEARN ROOM, `place_dir`), `progdocs.rs`, `user/display/src/main.rs` (View › Desk › Room 2.5D); docs ROADMAP 798 and 1394, REAL-PC-TEST 4dc.
+- Measured in QEMU (TCG, no KVM): about 480 to 510 frames a second, 2 ms a frame, at 640x400 with 24 objects. The Threadripper's number comes with the owner's test.
+- Not done: the Room as the desk itself instead of a window, task desks (1248), positions kept in ENVARC:room/ (1251), the same keys check (1250), sound from the objects' side (797 is there, not wired), stage 2 and 3 of 1394, the SIMD path (1255).
+- Tested in QEMU on the desk: the Room with seven kinds of files, arrows and the chosen tile, Enter on a notebook opening Quill and coming back, F closing it, `LOOK DESK ROOM` on DH0:, `BENCH 25D SAVE` and *Before*.
+- About 240 h (Room scene and art 90, keys, clicks, folders and Quill 50, BENCH 25D 40, help, manual and lesson 25, tests and docs 35; 1.5 person-months). Running total about 242.5 person-months, 4.53 % of 5 350.
+
 ## Round 30 of 25 December 2026: Quill's window, with its help, manual and lesson (194, 195, 733 to 737 Quill parts)
 
 Next in the owner's order is Quill to the max, with help and manual in the same round (the rule at the top of ROADMAP-1.0). The 2.5D Room waits for the Arena 22 work's library (796).

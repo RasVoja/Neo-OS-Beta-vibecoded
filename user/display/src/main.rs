@@ -3798,6 +3798,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 22] = [
         ("Radna površina", "Desk"),
         &[
             MAct::Neo(BACKDROP_ITEM),
+            MAct::Dos("room", ("Soba 2.5D (fajlovi kao predmeti)", "Room 2.5D (files as objects)")),
             MAct::Dos("resident next", ("Stanar (sledeći)", "Resident (next)")),
             MAct::Dos("desk pages 3", ("Tri strane: Rad · Omiljeno · Igra", "Three pages: Work · Favourites · Play")),
             MAct::Dos("desk pages 1", ("Jedna strana radne površine", "One desk page")),

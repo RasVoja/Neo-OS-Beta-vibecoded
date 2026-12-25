@@ -3522,6 +3522,21 @@ expect "^Not yet; here it is again:"
 expect "^Well done, that's it."
 expect "^Quill · manual"
 expect "^Quill · short help (F1)"
+# Round 31 (the Room 798, BENCH 25D 1394 stage 1): the Room's window is
+# checked on screenshots; BENCH 25D, its saved result and the Room's pages.
+input='bench 25d save
+bench 25d
+manual room
+help room
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 31 (Room): exit status $status, expected 33"
+expect "^BENCH 25D, stage 1 (software): the Room 640x400, 24 objects: "
+expect "^Before: stage1-soft-"
+expect "^The Room (2.5D) · manual"
+expect "^The Room (2.5D) · short help (F1)"
 
 # Steps 1378 and 1379: Neo awards (TROPHY) and Arena 22: Day One. The
 # list before anything is earned, the switch, the game without a screen
