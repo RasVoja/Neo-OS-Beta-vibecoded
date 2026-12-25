@@ -2757,7 +2757,7 @@ PY
     # is a disk of its own, two NUMA nodes, and IOSTAT counts it all.
     numa="-object memory-backend-ram,id=m0,size=256M -object memory-backend-ram,id=m1,size=256M -numa node,nodeid=0,cpus=0-1,memdev=m0 -numa node,nodeid=1,cpus=2-3,memdev=m1"
     extra="-smp 4 $numa -drive file=$sticks/two.img,format=raw,if=none,id=nv,readonly=on -drive file=$sticks/ex.img,format=raw,if=none,id=nv2,readonly=on -device nvme,id=nvc,serial=neo1 -device nvme-ns,drive=nv,bus=nvc,nsid=1 -device nvme-ns,drive=nv2,bus=nvc,nsid=2"
-    input='mount\rcopy dh1:big.bin ram:b\rcrc ram:b\rmount usb0 nvme2 0\rtype usb0:zdravo.txt\riostat batch\riostat\rmem numa\rsyscheck\rendcli\r'
+    input='mount\rcopy dh1:big.bin ram:b\rcrc ram:b\rmount usb0 nvme2 0\rtype usb0:zdravo.txt\riostat batch\riostat\rmem numa\rsyscheck\rdisks speed\rendcli\r'
     boot "neo.shell"
     input=""
     extra=""
@@ -2780,6 +2780,11 @@ PY
     expect "^2 NUMA nodes (ACPI SRAT):"
     expect "^  Node 0: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 0 1)"
     expect "^  Node 1: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 2 3)"
+    # Step 1395: DISKS lists the drive, DISKS SPEED reads with one command
+    # at a time and with several at once.
+    expect "^NVMe 1: QEMU NVMe Ctrl, [0-9]* [MG][iB]*B*, Neo reads it"
+    expect "^  One command after another: *[0-9]* MB/s$"
+    expect "^  Several commands at once: *[0-9]* MB/s$"
     # Steps 229 to 232 and 673 (11 December 2026): a Windows PC's NVMe
     # disk (GPT: EFI with the Windows Boot Manager and an Ubuntu shim, MSR,
     # NTFS, then 19.8 GiB free): HWCHECK, DRIVERS, PART, INSTALL PLAN (a

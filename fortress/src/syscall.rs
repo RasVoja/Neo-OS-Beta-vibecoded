@@ -746,6 +746,11 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         // DISKHEALTH (step 763): the NVMe health log.
         #[cfg(target_arch = "x86_64")]
         41 => Some(crate::nvme::health_text()),
+        // DISKS (step 1395): every NVMe drive; "speed" also times reads.
+        #[cfg(target_arch = "x86_64")]
+        50 => Some(crate::nvme::disks_text(&args())),
+        #[cfg(not(target_arch = "x86_64"))]
+        50 => Some(alloc::string::String::new()),
         // NTP, ROUTE, TRACE, DNS (step 250): the words in the buffer.
         #[cfg(target_arch = "x86_64")]
         42 => Some(crate::net::tools(&args())),
