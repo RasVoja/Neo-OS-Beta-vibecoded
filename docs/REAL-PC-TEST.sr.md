@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dg. SIMD put Sobe i SSE u programima (25. decembar 2026, runda 35)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 3 minuta, u Neo DOS-u.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `BENCH 25D` | tri reda: obično, *brzo, sprajtovi i kopija piksel po piksel*, *brzo, sprajtovi i SIMD kopija*, svaki sa slikama u sekundi i koliko puta brže od običnog (slika: brojevi Threadripper-a) |
+| 2 | Pogledaj red *SIMD na ovom procesoru* | *SSE2 (AVX2 off)* na Threadripper-u (AVX2 se uključuje sa XSAVE, korak 502) |
+| 3 | Pogledaj *SSE registri sačuvani pri smeni zadataka* | *da* |
+| 4 | Koristi sto nekoliko minuta (prozori, Neo DOS, Soba) | ništa se ne zamrzava i ne pada (programi sada smeju da koriste SSE2; sistem čuva registre svakog) |
+
+Isto kao spisak: 1) BENCH 25D tri brzine; 2) SIMD nivo; 3) SSE sačuvan; 4) sto ostaje miran.
+
 ## 4df. Pero: izvoz, naslovi, jako i link iz prozora (25. decembar 2026, runda 34)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na radnom stolu.

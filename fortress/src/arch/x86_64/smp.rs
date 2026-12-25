@@ -239,6 +239,10 @@ pub fn ap_init(cpu: usize) {
     unsafe {
         let cr4 = CR4;
         asm!("mov cr4, {}", in(reg) cr4, options(nostack, preserves_flags));
+        // SSE for programs, as on the boot processor (step 1255).
+        let cr0: u64;
+        asm!("mov {}, cr0", out(reg) cr0, options(nomem, nostack, preserves_flags));
+        asm!("mov cr0, {}", in(reg) (cr0 | 0x2) & !0xC, options(nostack, preserves_flags));
     }
     super::pat_init();
     apic::init_ap();

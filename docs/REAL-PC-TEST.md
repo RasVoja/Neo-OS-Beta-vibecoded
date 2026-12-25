@@ -605,6 +605,19 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4dg. The Room's SIMD path and SSE in programs (25 December 2026, round 35)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 3 minutes, in Neo DOS.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `BENCH 25D` | three lines: plain, *fast, sprites and a pixel-at-a-time copy*, *fast, sprites and the SIMD copy*, each with frames a second and how many times faster than plain (photo: the Threadripper's numbers) |
+| 2 | Look at the line *SIMD on this processor* | *SSE2 (AVX2 off)* on the Threadripper (AVX2 turns on with XSAVE, step 502) |
+| 3 | Look at *SSE registers kept over a task switch* | *yes* |
+| 4 | Use the desk for a few minutes (windows, Neo DOS, the Room) | nothing freezes or crashes (programs may now use SSE2; the system keeps each one's registers) |
+
+Same as a list: 1) BENCH 25D three speeds; 2) SIMD level; 3) SSE kept; 4) the desk stays steady.
+
 ## 4df. Quill: export, headings, bold and link from the window (25 December 2026, round 34)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.

@@ -56,6 +56,9 @@ struct Thread {
     break_pending: bool,
     /// PAUSE n (step 207): it does not run until RESUME n.
     paused: bool,
+    /// The thread's SSE registers while another runs (step 1255: programs
+    /// may use SSE2; the kernel never touches them).
+    fpu: Box<arch::FpuState>,
 }
 
 struct Scheduler {
@@ -89,6 +92,7 @@ pub fn init() {
         born: 0,
         break_pending: false,
         paused: false,
+        fpu: Box::new(arch::FpuState::fresh()),
     });
     *SCHED.lock() = Some(Scheduler {
         threads: alloc::vec![boot],
@@ -147,6 +151,7 @@ fn spawn_inner(name: &'static str, entry: fn(), process: Option<Box<Process>>) -
         born: TICKS.load(Ordering::Relaxed),
         break_pending: false,
         paused: false,
+        fpu: Box::new(arch::FpuState::fresh()),
     }));
     id
 }
@@ -284,7 +289,7 @@ pub fn timer_tick() {
 /// Picks the next ready thread round-robin and switches to it.
 /// Must be called with interrupts off.
 fn schedule() {
-    let (save, next) = {
+    let save = {
         let mut guard = SCHED.lock();
         let Some(s) = guard.as_mut() else { return };
         s.slice_left = SLICE_TICKS;
@@ -323,13 +328,22 @@ fn schedule() {
             IDLE_RUNS.fetch_add(1, Ordering::Relaxed);
         }
         let save = &mut s.threads[cur].rsp as *mut u64;
+        let save_fpu = &mut *s.threads[cur].fpu as *mut arch::FpuState;
         let t = &s.threads[next];
+        let load_fpu = &*t.fpu as *const arch::FpuState;
         arch::prepare_thread(t.process.as_ref().map(|p| p.root()), t.kstack_top);
-        (save, t.rsp)
+        (save, t.rsp, save_fpu, load_fpu)
     };
+    let (save, next, save_fpu, load_fpu) = (save.0, save.1, save.2, save.3);
     // The thread boxes do not move, so `save` stays valid after unlocking.
     SWITCHES.fetch_add(1, Ordering::Relaxed);
-    unsafe { arch::switch(save, next) };
+    // SAFETY: both areas belong to live threads (boxes that do not move),
+    // interrupts are off here, and the kernel itself never uses SSE, so the
+    // registers hold the current thread's state until they are saved.
+    unsafe {
+        arch::fpu_switch(save_fpu, load_fpu);
+        arch::switch(save, next)
+    };
 }
 
 /// Ids and names of live threads (for diagnostics).

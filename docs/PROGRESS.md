@@ -4416,6 +4416,22 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 35 of 25 December 2026: the Room's SIMD path, first part (1255), with SSE for programs
+
+Arc 1 in the owner's order starts with the measured software path: the Room must be fast on the processor before the card takes over.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| SSE in programs | nothing to do; programs may use SSE2 | Fortress turns on CR4.OSFXSR and OSXMMEXCPT on every processor and keeps each thread's x87 and SSE registers with FXSAVE and FXRSTOR when it switches threads; `BENCH 25D` checks that xmm5 survives other tasks running |
+| SIMD sprite copy | the Room's objects are copied, not drawn | `neo_25dgui::blit_keyed`: four pixels at a time with SSE2 (inline assembly, since the programs are built without SSE), the see-through colour kept |
+| Impostors | `BENCH 25D` shows plain, fast and SIMD speeds | the still room drawn once and copied a frame at a time, each kind of object drawn once into a 48x44 sprite |
+| SIMD level | the line *SIMD on this processor* | CPUID and XGETBV; AVX2 shows as off until XSAVE (502) saves the wider registers |
+
+- Where: `fortress/src/sched.rs` and `arch/x86_64/{mod,paging,smp}.rs` (the registers kept, SSE turned on), `arch/aarch64/mod.rs` (a stub), `user/neo-25dgui/src/lib.rs` (`simd`, `blit_keyed`, a host test), `user/neodos/src/room.rs` (fast bench, the check); docs ROADMAP 1255, REAL-PC-TEST 4dg.
+- Measured in QEMU (TCG emulates SSE, so it shows no SIMD gain there): plain about 490 frames a second, impostors about 1 470 (3x), impostors with the SSE2 copy about 1 420. The Threadripper's numbers come with the owner's test.
+- Not done: AVX2 (needs XSAVE, 502), alpha and scaling with SIMD, dirty rectangles in the Room's window, NEON on ARM, the Room's window drawn through the fast path.
+- About 170 h (registers kept by the kernel 60, SSE2 copy 30, impostor bench 40, SIMD level 15, tests and docs 25; 1.06 person-months). Running total about 245.6 person-months, 4.59 % of 5 350.
+
 ## Round 34 of 25 December 2026: Quill exports from the window, shows the headings, marks bold and links (194, 195, 197)
 
 | Part | End user | Power user |

@@ -141,6 +141,12 @@ fn wall(p: &mut dyn Paint, iso: &Iso, a: (i32, i32), b: (i32, i32), h: i32, c: u
 /// The whole room: walls, floor, rug, the desk with the Galaksija and the
 /// objects in depth order, the chosen one lit. Fills `picks`.
 pub fn scene(p: &mut dyn Paint, iso: &Iso, things: &Things, chosen: usize, picks: &mut Picks<MAX>) -> usize {
+    back(p, iso);
+    objects(p, iso, things, chosen, picks)
+}
+
+/// What does not move: walls, floor, rug, the desk with the Galaksija.
+fn back(p: &mut dyn Paint, iso: &Iso) {
     let s = SIDE * T;
     p.rect(0, 0, W, H, 0x3A4A52);
     // The two back walls, a window in the left one.
@@ -177,7 +183,10 @@ pub fn scene(p: &mut dyn Paint, iso: &Iso, things: &Things, chosen: usize, picks
     iso.block(p, 3 * T, T / 3, T * 3 / 4, T * 3 / 4, 0x4A4A4A);
     let (mx, my) = iso.at3(3 * T, T / 3, T * 3 / 4 + T * 3 / 4);
     p.rect(mx - 6, my + 4, 12, 9, 0x2F9F4F);
-    // The objects, far first.
+}
+
+/// The objects, far first, the chosen one on a blue tile.
+fn objects(p: &mut dyn Paint, iso: &Iso, things: &Things, chosen: usize, picks: &mut Picks<MAX>) -> usize {
     let mut order: Depth<usize, MAX> = Depth::new(0);
     for i in 0..things.n {
         let (x, y) = place(i);
@@ -491,15 +500,35 @@ fn status(c: &Canvas, things: &Things, chosen: usize, here: &str) {
 /// A painter into memory: the software renderer measured alone.
 struct Mem<'a> {
     px: &'a mut [u32],
+    w: i32,
+    h: i32,
+    /// Copy sprites with SSE2 (step 1255) or a pixel at a time.
+    simd: bool,
 }
 
 impl Paint for Mem<'_> {
     fn rect(&mut self, x: i32, y: i32, w: i32, h: i32, c: u32) {
         let (x0, y0) = (x.max(0), y.max(0));
-        let (x1, y1) = ((x + w).min(W), (y + h).min(H));
+        let (x1, y1) = ((x + w).min(self.w), (y + h).min(self.h));
         for yy in y0..y1 {
-            let row = (yy * W) as usize;
+            let row = (yy * self.w) as usize;
             self.px[row + x0 as usize..row + x1.max(x0) as usize].fill(c);
+        }
+    }
+    fn blit(&mut self, x: i32, y: i32, w: i32, h: i32, src: &[u32]) {
+        let (x0, x1) = (x.max(0), (x + w).min(self.w));
+        if x1 <= x0 {
+            return;
+        }
+        for r in y.max(0)..(y + h).min(self.h) {
+            let s = ((r - y) * w + (x0 - x)) as usize;
+            let d = (r * self.w + x0) as usize;
+            let len = (x1 - x0) as usize;
+            if self.simd {
+                neo_25dgui::blit_keyed(&mut self.px[d..d + len], &src[s..s + len]);
+            } else {
+                neo_25dgui::blit_keyed_plain(&mut self.px[d..d + len], &src[s..s + len]);
+            }
         }
     }
     fn disc(&mut self, cx: i32, cy: i32, r: i32, c: u32) {
@@ -546,12 +575,77 @@ pub fn bench_frames() -> (u64, u64) {
     let px = unsafe { &mut *core::ptr::addr_of_mut!(FRAME) };
     let mut frame = 0u64;
     let (frames, micros) = crate::bench_time_pub(|| {
-        let mut m = Mem { px: &mut px[..] };
+        let mut m = Mem { px: &mut px[..], w: W, h: H, simd: false };
         scene(&mut m, &iso, &things, (frame % 24) as usize, &mut picks);
         frame += 1;
         1
     });
     (frames, micros)
+}
+
+const SW: i32 = 48;
+const SH: i32 = 44;
+static mut BACK: [u32; (W * H) as usize] = [0; (W * H) as usize];
+static mut SPRITES: [[u32; (SW * SH) as usize]; 6] = [[0; (SW * SH) as usize]; 6];
+
+const KINDS: [Kind; 6] = [Kind::Text, Kind::Picture, Kind::Sound, Kind::Video, Kind::Folder, Kind::Other];
+
+/// The same Room the fast way (step 1255): the still part drawn once and
+/// copied, each kind of object drawn once into a sprite and then only
+/// copied (impostors), the copies with SSE2 when `simd`.
+pub fn bench_fast(simd: bool) -> (u64, u64) {
+    let iso = grid();
+    // Safe: one command at a time; only BENCH 25D uses these buffers.
+    let (back_px, sprites, px) = unsafe {
+        (
+            &mut *core::ptr::addr_of_mut!(BACK),
+            &mut *core::ptr::addr_of_mut!(SPRITES),
+            &mut *core::ptr::addr_of_mut!(FRAME),
+        )
+    };
+    back(&mut Mem { px: &mut back_px[..], w: W, h: H, simd }, &iso);
+    let small = Iso { ox: SW / 2, oy: SH - 12, ..iso };
+    for (k, kind) in KINDS.iter().enumerate() {
+        sprites[k].fill(neo_25dgui::CLEAR);
+        object(&mut Mem { px: &mut sprites[k][..], w: SW, h: SH, simd }, &small, 0, 0, *kind);
+    }
+    let mut order: Depth<usize, MAX> = Depth::new(0);
+    for i in 0..24 {
+        let (x, y) = place(i);
+        order.add(Iso::depth(x, y, 0), i);
+    }
+    order.sort();
+    let mut frame = 0usize;
+    crate::bench_time_pub(|| {
+        px.copy_from_slice(&back_px[..]);
+        let mut m = Mem { px: &mut px[..], w: W, h: H, simd };
+        for i in order.items() {
+            let (x, y) = place(i);
+            let (cx, cy) = iso.at(x, y);
+            if i == frame % 24 {
+                diamond(&mut m, cx, cy, iso.hw - 2, iso.hh - 1, ACCENT);
+            }
+            m.blit(cx - SW / 2, cy - (SH - 12), SW, SH, &sprites[i % 6]);
+        }
+        frame += 1;
+        1
+    })
+}
+
+/// Puts a value in xmm5, lets other tasks run, and reads it back: Fortress
+/// must keep each program's SSE registers (step 1255).
+#[cfg(target_arch = "x86_64")]
+fn sse_kept() -> bool {
+    let want: u32 = 0x5EE2_1255;
+    // SAFETY: SSE2 is on (CR4.OSFXSR, step 1255); this program is built
+    // without SSE, so nothing else uses xmm5 between the two blocks.
+    unsafe { core::arch::asm!("movd xmm5, {:e}", in(reg) want, options(nostack, nomem)) };
+    for _ in 0..3 {
+        neo_rt::sleep(1);
+    }
+    let got: u32;
+    unsafe { core::arch::asm!("movd {:e}, xmm5", out(reg) got, options(nostack, nomem)) };
+    got == want
 }
 
 /// `BENCH 25D [SAVE]`.
@@ -571,6 +665,31 @@ pub fn bench(arg: &str) {
         us / 1000,
         us % 1000 / 100,
         tr("po slici", "a frame").as_str()
+    );
+    let simd = neo_25dgui::simd();
+    for (label, on) in [
+        (tr("  brzo, sprajtovi i kopija piksel po piksel:", "  fast, sprites and a pixel-at-a-time copy:"), false),
+        (tr("  brzo, sprajtovi i SIMD kopija:", "  fast, sprites and the SIMD copy:"), true),
+    ] {
+        let (f, us_all) = bench_fast(on);
+        let fps = f * 10_000_000 / us_all.max(1);
+        let times10 = fps * 10 / fps10.max(1);
+        println!(
+            "{} {}.{} {} ({}.{}x)",
+            label.as_str(),
+            fps / 10,
+            fps % 10,
+            tr("slika u sekundi", "frames a second").as_str(),
+            times10 / 10,
+            times10 % 10
+        );
+    }
+    println!("{} {}", tr("SIMD na ovom procesoru:", "SIMD on this processor:"), simd.name());
+    #[cfg(target_arch = "x86_64")]
+    println!(
+        "{} {}",
+        tr("SSE registri sačuvani pri smeni zadataka:", "SSE registers kept over a task switch:"),
+        if sse_kept() { tr("da", "yes") } else { tr("NE", "NO") }.as_str()
     );
     if let Some(t) = crate::var_text("bench25d") {
         println!("{} {}", tr("Ranije:", "Before:"), t);
