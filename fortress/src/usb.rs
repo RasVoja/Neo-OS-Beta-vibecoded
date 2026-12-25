@@ -86,6 +86,8 @@ pub struct Device {
     interfaces: alloc::string::String,
     /// A stick's endpoints and control ring, until usbstore takes them.
     pub storage: Option<StorageEps>,
+    /// How a stick is driven once set up ("UAS", "Bulk-Only"), step 1407.
+    pub storage_how: &'static str,
     /// Step 689: its sound is played by usbaudio.
     pub audio: bool,
     /// It has a USB Audio setting that plays out (not only a microphone,
@@ -99,10 +101,30 @@ pub struct Device {
 #[derive(Debug)]
 pub struct StorageEps {
     pub iface: u8,
+    /// Bulk-Only endpoints (address, max packet), if the device has them.
     pub bulk_in: (u8, u16),
     pub bulk_out: (u8, u16),
+    pub bot: bool,
+    /// UAS (USB Attached SCSI, step 1407), if the device offers it.
+    pub uas: Option<UasEps>,
     pub ring: ProducerRing,
     pub slot_ctx: [u32; 3],
+    /// The device's speed (xHCI speed id: 3 high, 4 and up SuperSpeed).
+    pub speed: u32,
+}
+
+/// A UAS interface (class 08, SCSI 06, protocol 62): its alternate
+/// setting and its four pipes by their pipe usage descriptors.
+#[derive(Clone, Copy, Debug)]
+pub struct UasEps {
+    pub iface: u8,
+    pub alt: u8,
+    pub command: (u8, u16),
+    pub status: (u8, u16),
+    pub data_in: (u8, u16),
+    pub data_out: (u8, u16),
+    /// The most streams the bulk pipes have (log2; 0 = none, USB 2).
+    pub streams: u8,
 }
 
 /// A hub's control endpoint and where it is, kept for hot-plug behind it.
@@ -183,7 +205,12 @@ impl Device {
                 },
                 Kind::Hub(0) => "hub (its ports could not be read)".into(),
                 Kind::Hub(n) => alloc::format!("hub, {} ports", n),
-                Kind::Storage => "USB stick or disk (mass storage, Bulk-Only)".into(),
+                Kind::Storage => match (&self.storage, self.storage_how) {
+                    (_, how) if !how.is_empty() => alloc::format!("USB stick or disk (mass storage, {})", how),
+                    (Some(e), _) if e.uas.is_some() && !e.bot => "USB stick or disk (mass storage, UAS)".into(),
+                    (Some(e), _) if e.uas.is_some() => "USB stick or disk (mass storage, Bulk-Only and UAS)".into(),
+                    _ => "USB stick or disk (mass storage, Bulk-Only)".into(),
+                },
                 // Class e0, subclass 01, protocol 01: a Bluetooth adapter. Found and
                 // named so far; the stack to talk to it (HCI) comes next.
                 Kind::Other if self.interfaces.contains(" e0.01.01") => {
@@ -368,6 +395,7 @@ impl Device {
             hub: None,
             interfaces: alloc::string::String::new(),
             storage: None,
+            storage_how: "",
             audio: false,
             sound_out: false,
         }
@@ -484,6 +512,12 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
     // bulk endpoints (step 526).
     let mut in_storage = false;
     let mut storage: Option<(u8, Option<(u8, u16)>, Option<(u8, u16)>)> = None;
+    // Step 1407: a UAS interface (protocol 62), its pipes by pipe id
+    // (1 command, 2 status, 3 data in, 4 data out), the last endpoint seen
+    // (the pipe usage descriptor follows it) and the most streams.
+    let mut in_uas = false;
+    let mut uas: Option<(u8, u8, [Option<(u8, u16)>; 4], u8)> = None;
+    let mut last_bulk: Option<(u8, u16)> = None;
     // A printer interface (class 07, subclass 01; step 708): number,
     // alternate setting, protocol (1 one-way, 2 bidirectional, 4 IPP over USB).
     let mut printer: Option<(u8, u8, u8)> = None;
@@ -504,6 +538,10 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
                 // Alternate settings other than 0 are not used.
                 in_hid = cfg[i + 5] == 3 && cfg[i + 3] == 0 && n_hids < hids.len();
                 in_storage = cfg[i + 5] == 8 && cfg[i + 6] == 6 && cfg[i + 7] == 0x50 && cfg[i + 3] == 0;
+                in_uas = cfg[i + 5] == 8 && cfg[i + 6] == 6 && cfg[i + 7] == 0x62 && uas.is_none();
+                if in_uas {
+                    uas = Some((cfg[i + 2], cfg[i + 3], [None; 4], 0));
+                }
                 if cfg[i + 5] == 7 && cfg[i + 6] == 1 {
                     // Prefer the bidirectional interface (protocol 2) for PCL.
                     if printer.is_none_or(|p| p.2 != 2) {
@@ -519,6 +557,22 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
                 }
             }
             0x21 if len >= 9 && in_hid => hid_lens[n_hids - 1] = u16::from_le_bytes([cfg[i + 7], cfg[i + 8]]),
+            5 if len >= 7 && in_uas && cfg[i + 3] & 3 == 2 => {
+                let size = u16::from_le_bytes([cfg[i + 4], cfg[i + 5]]) & 0x7FF;
+                last_bulk = Some((cfg[i + 2], size));
+            }
+            // The SuperSpeed endpoint companion: MaxStreams of a bulk pipe.
+            0x30 if len >= 4 && in_uas => {
+                if let Some(u) = uas.as_mut() {
+                    u.3 = u.3.max(cfg[i + 3] & 0x1F);
+                }
+            }
+            // The UAS pipe usage descriptor names the endpoint before it.
+            0x24 if len >= 4 && in_uas => {
+                if let (Some(u), 1..=4) = (uas.as_mut(), cfg[i + 2]) {
+                    u.2[cfg[i + 2] as usize - 1] = last_bulk;
+                }
+            }
             5 if len >= 7 && in_storage && cfg[i + 3] & 3 == 2 => {
                 let address = cfg[i + 2];
                 let size = u16::from_le_bytes([cfg[i + 4], cfg[i + 5]]) & 0x7FF;
@@ -624,9 +678,26 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
         }
         return Ok(());
     }
-    if let Some((iface, Some(bulk_in), Some(bulk_out))) = storage.filter(|_| interface.is_none()) {
+    let uas = match uas {
+        Some((iface, alt, [Some(command), Some(status), Some(data_in), Some(data_out)], streams)) => {
+            Some(UasEps { iface, alt, command, status, data_in, data_out, streams })
+        }
+        _ => None,
+    };
+    let bot = storage.and_then(|s| Some((s.0, s.1?, s.2?)));
+    if interface.is_none() && (bot.is_some() || uas.is_some()) {
+        let (iface, bulk_in, bulk_out) = bot.unwrap_or((0, (0, 0), (0, 0)));
         d.kind = Kind::Storage;
-        d.storage = Some(StorageEps { iface, bulk_in, bulk_out, ring, slot_ctx: d.slot_ctx });
+        d.storage = Some(StorageEps {
+            iface,
+            bulk_in,
+            bulk_out,
+            bot: bot.is_some(),
+            uas,
+            ring,
+            slot_ctx: d.slot_ctx,
+            speed: d.speed,
+        });
         return Ok(());
     }
     let Some((iface, ..)) = interface else { return Ok(()) };
@@ -1455,6 +1526,16 @@ pub fn listing() -> alloc::string::String {
     for d in lines {
         s.push_str(&d.line);
         s.push('\n');
+    }
+    // Step 1407: disks over UAS, and any that fell back to Bulk-Only.
+    let (uas, back) =
+        (crate::usbstore::UAS_STICKS.load(Ordering::Relaxed), crate::usbstore::UAS_FELL_BACK.load(Ordering::Relaxed));
+    if uas > 0 || back > 0 {
+        s.push_str(&alloc::format!(
+            "Disks set up over UAS since start: {}; UAS fell back to Bulk-Only: {}.\n",
+            uas,
+            back
+        ));
     }
     // Signs of a mouse or keyboard that stalls: shown only when they happened.
     let (lost, errors) = (FOUND_WITHOUT_INTERRUPT.load(Ordering::Relaxed), REPORT_ERRORS.load(Ordering::Relaxed));

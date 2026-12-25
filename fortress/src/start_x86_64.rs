@@ -45,6 +45,10 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     let noprotect = info.cmdline().split(' ').any(|w| w == "neo.noprotect");
     cpufeat::set_boot_minimum(info.cmdline().split(' ').any(|w| w == "neo.level=min"));
     // Step 1174: Bedem (Mungwall), walls around every kernel heap block.
+    // Step 1407: UAS off for every USB disk (they fall back to Bulk-Only).
+    if info.cmdline().split(' ').any(|w| w == "neo.uas=off") {
+        crate::usbstore::UAS_OFF.store(true, core::sync::atomic::Ordering::Relaxed);
+    }
     if info.cmdline().split(' ').any(|w| w == "neo.mungwall") {
         if mem::heap::walls_on() {
             kprintln!("Bedem (Mungwall): walls around every kernel heap block (neo.mungwall).");

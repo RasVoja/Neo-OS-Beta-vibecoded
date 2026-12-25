@@ -16,8 +16,13 @@
 //! runs is set up by the USB thread; one pulled out is forgotten with its
 //! memory, and its volume (`USB0:`) goes away.
 //!
-//! UAS (USB Attached SCSI, faster on USB 3) comes later; every stick also
-//! speaks Bulk-Only.
+//! UAS (USB Attached SCSI, step 1407): a disk or stick that offers it is
+//! driven over its four pipes (command, status, data in, data out). On
+//! USB 3 the status and data pipes use one stream each (the controller's
+//! stream context array), on USB 2 the device says "ready" on the status
+//! pipe before the data moves. If UAS does not work, a device that also
+//! speaks Bulk-Only falls back to it; `neo.uas=off` on the start line
+//! turns UAS off.
 //!
 //! Inspired by: the Amiga's `DF0:` that appears when a disk goes in
 //! (AmigaOS, 1985), Linux usb-storage (2000), and the USB Mass Storage
@@ -34,6 +39,7 @@ use core::sync::atomic::{AtomicU64, Ordering};
 const TRB_NORMAL: u32 = 1;
 const TRB_CONFIGURE_ENDPOINT: u32 = 12;
 const TRB_RESET_ENDPOINT: u32 = 14;
+const TRB_STOP_ENDPOINT: u32 = 15;
 const TRB_SET_DEQUEUE: u32 = 16;
 const TRB_TRANSFER_DONE: u32 = 32;
 const COMPLETION_SHORT: u32 = 13;
@@ -50,6 +56,11 @@ pub const MAX_BYTES: usize = DATA_PAGES * PAGE_SIZE as usize;
 pub static COMMANDS: AtomicU64 = AtomicU64::new(0);
 pub static BYTES_READ: AtomicU64 = AtomicU64::new(0);
 pub static BYTES_WRITTEN: AtomicU64 = AtomicU64::new(0);
+/// UAS turned off on the start line (`neo.uas=off`, step 1407).
+pub static UAS_OFF: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+/// Sticks driven over UAS, and UAS starts that fell back to Bulk-Only.
+pub static UAS_STICKS: AtomicU64 = AtomicU64::new(0);
+pub static UAS_FELL_BACK: AtomicU64 = AtomicU64::new(0);
 /// Sticks set up since boot, and ones that went away.
 pub static ATTACHED: AtomicU64 = AtomicU64::new(0);
 /// Bumped whenever a stick comes or goes, so mounts know to look again.
@@ -86,6 +97,46 @@ pub struct Stick {
     pub read_only: bool,
     /// A number that stays with it while it is plugged in.
     pub id: u64,
+    /// UAS pipes (step 1407); None for Bulk-Only.
+    uas: Option<Uas>,
+}
+
+/// The two UAS pipes besides data (the data pipes are in_* and out_*).
+struct Uas {
+    cmd_dci: u32,
+    status_dci: u32,
+    cmd_ring: ProducerRing,
+    status_ring: ProducerRing,
+    /// USB 3: status and data go on stream 1.
+    streams: bool,
+}
+
+/// A transfer queued on a ring, waited for later (UAS has three at once).
+struct Td {
+    dci: u32,
+    at: Vec<u64>,
+    sizes: Vec<usize>,
+    /// Bytes moved, once it is done.
+    done: Option<usize>,
+}
+
+/// Queues `len` bytes over `pages` on `ring` as one transfer descriptor.
+fn queue_td(ring: &mut ProducerRing, dci: u32, pages: &[u64], len: usize, packet: usize) -> Td {
+    let page = PAGE_SIZE as usize;
+    let (mut at, mut sizes) = (Vec::new(), Vec::new());
+    let mut left = len;
+    for &p in pages {
+        if left == 0 {
+            break;
+        }
+        let n = left.min(page - (p as usize % page));
+        left -= n;
+        let td_size = left.div_ceil(packet.max(8)).min(31) as u32;
+        let flags = if left > 0 { CHAIN | ISP } else { IOC | ISP };
+        at.push(ring.push(Trb { param: p, status: n as u32 | td_size << 17, control: TRB_NORMAL << 10 | flags }));
+        sizes.push(n);
+    }
+    Td { dci, at, sizes, done: None }
 }
 
 // The rings and pages belong to the driver; access goes through the lock.
@@ -111,14 +162,16 @@ pub fn attach(c: &mut Controller, devices: &mut [Device]) {
         let Some(eps) = d.storage.take() else { continue };
         match start(c, d, eps) {
             Ok(s) => {
+                d.storage_how = if s.uas.is_some() { "UAS" } else { "Bulk-Only" };
                 crate::kprintln!(
-                    "  USB port {}: stick \"{}\", {} blocks of {} bytes ({}){}",
+                    "  USB port {}: stick \"{}\", {} blocks of {} bytes ({}){}{}",
                     s.path,
                     s.name,
                     s.blocks,
                     s.block,
                     size_text(s.blocks * s.block as u64),
-                    if s.read_only { ", write-protected" } else { "" }
+                    if s.read_only { ", write-protected" } else { "" },
+                    s.transport()
                 );
                 STICKS.lock().push(s);
                 ATTACHED.fetch_add(1, Ordering::Relaxed);
@@ -139,7 +192,76 @@ pub fn size_text(bytes: u64) -> String {
     }
 }
 
-fn start(c: &mut Controller, d: &Device, eps: crate::usb::StorageEps) -> Result<Stick, &'static str> {
+/// One endpoint for Configure Endpoint: its index, max packet, type (2
+/// bulk OUT, 6 bulk IN), where its transfers start (a ring with the cycle
+/// bit, or a stream context array) and MaxPStreams (0 for none).
+type EpCfg = (u32, u16, u32, u64, u32);
+
+/// Configure Endpoint for the endpoints in `eps`, dropping the ones in
+/// `drop` (a mask of endpoint indexes).
+fn configure(
+    c: &mut Controller,
+    slot: u32,
+    slot_ctx: [u32; 3],
+    input: u64,
+    eps: &[EpCfg],
+    drop: u32,
+) -> Result<(), &'static str> {
+    let cs = c.ctx_size;
+    let last = eps.iter().map(|e| e.0).max().unwrap_or(1);
+    unsafe {
+        (input as *mut u8).write_bytes(0, PAGE_SIZE as usize);
+        let w = |ctx: u64, dword: u64, v: u32| ((input + ctx * cs + 4 * dword) as *mut u32).write_volatile(v);
+        let add = eps.iter().fold(1u32, |m, e| m | 1 << e.0);
+        w(0, 0, drop & !add & !3);
+        w(0, 1, add);
+        w(1, 0, slot_ctx[0] & !(0x1F << 27) | last.max(slot_ctx[0] >> 27) << 27);
+        w(1, 1, slot_ctx[1]);
+        w(1, 2, slot_ctx[2]);
+        for &(dci, size, kind, deq, streams) in eps {
+            let ep = 1 + dci as u64;
+            // Streams: MaxPStreams and a linear stream array (LSA).
+            w(ep, 0, if streams > 0 { streams << 10 | 1 << 15 } else { 0 });
+            // 3 retries, the type, max packet size, no burst.
+            w(ep, 1, 3 << 1 | kind << 3 | (size.max(8) as u32) << 16);
+            w(ep, 2, deq as u32);
+            w(ep, 3, (deq >> 32) as u32);
+            w(ep, 4, 3072); // average TRB length, as the spec suggests for bulk
+        }
+    }
+    match c.command(Trb { param: input, status: 0, control: TRB_CONFIGURE_ENDPOINT << 10 | slot << 24 }) {
+        Some(ev) if ev.code() == COMPLETION_SUCCESS => Ok(()),
+        Some(_) => Err("Configure Endpoint failed"),
+        None => Err("no answer to Configure Endpoint"),
+    }
+}
+
+fn start(c: &mut Controller, d: &Device, mut eps: crate::usb::StorageEps) -> Result<Stick, &'static str> {
+    let mut drop = 0;
+    match eps.uas.filter(|_| !UAS_OFF.load(Ordering::Relaxed)) {
+        Some(u) => match start_uas(c, d, (eps.speed, eps.slot_ctx), u, eps.ring) {
+            Ok(s) => {
+                UAS_STICKS.fetch_add(1, Ordering::Relaxed);
+                return Ok(s);
+            }
+            Err((e, ring)) => {
+                eps.ring = ring;
+                if !eps.bot {
+                    return Err(e);
+                }
+                crate::kprintln!("  USB port {}: UAS did not work ({}); Bulk-Only instead", d.path, e);
+                UAS_FELL_BACK.fetch_add(1, Ordering::Relaxed);
+                // Back to the Bulk-Only alternate setting (0).
+                let buf = zeroed_page().ok_or("no memory")?;
+                let _ = crate::usb::control(c, &mut eps.ring, d.slot, (0x01, 11, 0, u.iface as u16, 0), buf);
+                frame::free(buf);
+                drop = 1 << dci(u.command.0) | 1 << dci(u.status.0) | 1 << dci(u.data_in.0) | 1 << dci(u.data_out.0);
+            }
+        },
+        None if !eps.bot => return Err("it speaks only UAS, which is turned off (neo.uas=off)"),
+        None => {}
+    }
+    let eps = eps;
     let mut pages = Vec::new();
     let mut page = || -> Result<u64, &'static str> {
         let p = zeroed_page().ok_or("no memory")?;
@@ -159,31 +281,13 @@ fn start(c: &mut Controller, d: &Device, eps: crate::usb::StorageEps) -> Result<
     let (in_addr, in_size) = eps.bulk_in;
     let (out_addr, out_size) = eps.bulk_out;
     let (in_dci, out_dci) = (dci(in_addr), dci(out_addr));
-    let cs = c.ctx_size;
-    let last = in_dci.max(out_dci);
     let fail = |pages: &Vec<u64>, e| {
         pages.iter().copied().for_each(frame::free);
         Err(e)
     };
-    unsafe {
-        let w = |ctx: u64, dword: u64, v: u32| ((input + ctx * cs + 4 * dword) as *mut u32).write_volatile(v);
-        w(0, 1, 1 | 1 << in_dci | 1 << out_dci);
-        w(1, 0, eps.slot_ctx[0] | last << 27);
-        w(1, 1, eps.slot_ctx[1]);
-        w(1, 2, eps.slot_ctx[2]);
-        for (dci, size, ring, kind) in [(in_dci, in_size, &in_ring, 6u32), (out_dci, out_size, &out_ring, 2u32)] {
-            let ep = 1 + dci as u64;
-            // 3 retries, bulk IN (6) or OUT (2), max packet size, no burst.
-            w(ep, 1, 3 << 1 | kind << 3 | (size.max(8) as u32) << 16);
-            w(ep, 2, ring.base as u32 | 1);
-            w(ep, 3, (ring.base >> 32) as u32);
-            w(ep, 4, 3072); // average TRB length, as the spec suggests for bulk
-        }
-    }
-    match c.command(Trb { param: input, status: 0, control: TRB_CONFIGURE_ENDPOINT << 10 | d.slot << 24 }) {
-        Some(ev) if ev.code() == COMPLETION_SUCCESS => {}
-        Some(_) => return fail(&pages, "Configure Endpoint failed"),
-        None => return fail(&pages, "no answer to Configure Endpoint"),
+    let list = [(in_dci, in_size, 6, in_ring.base | 1, 0), (out_dci, out_size, 2, out_ring.base | 1, 0)];
+    if let Err(e) = configure(c, d.slot, eps.slot_ctx, input, &list, drop) {
+        return fail(&pages, e);
     }
     let mut s = Stick {
         ctl: c.id,
@@ -208,6 +312,7 @@ fn start(c: &mut Controller, d: &Device, eps: crate::usb::StorageEps) -> Result<
         blocks: 0,
         read_only: false,
         id: NEXT_ID.fetch_add(1, Ordering::Relaxed),
+        uas: None,
     };
     if let Err(e) = s.identify(c) {
         let pages = core::mem::take(&mut s.pages);
@@ -216,7 +321,126 @@ fn start(c: &mut Controller, d: &Device, eps: crate::usb::StorageEps) -> Result<
     Ok(s)
 }
 
+/// Step 1407: sets a UAS device up: its alternate setting, the four pipes
+/// (with one stream on the status and data pipes on USB 3, when the
+/// controller and the device both have streams), then INQUIRY and the rest
+/// over UAS. On failure the control ring is handed back for Bulk-Only.
+fn start_uas(
+    c: &mut Controller,
+    d: &Device,
+    (speed, slot_ctx): (u32, [u32; 3]),
+    u: crate::usb::UasEps,
+    control: ProducerRing,
+) -> Result<Stick, (&'static str, ProducerRing)> {
+    let mut pages = Vec::new();
+    let give_back = |pages: &mut Vec<u64>, e: &'static str, control: ProducerRing| {
+        pages.iter().copied().for_each(frame::free);
+        Err((e, control))
+    };
+    let alloc_page = |pages: &mut Vec<u64>| -> Option<u64> {
+        let p = zeroed_page()?;
+        pages.push(p);
+        Some(p)
+    };
+    let (Some(input), Some(cmd)) = (alloc_page(&mut pages), alloc_page(&mut pages)) else {
+        return give_back(&mut pages, "no memory", control);
+    };
+    let mut data = [0u64; DATA_PAGES];
+    for p in data.iter_mut() {
+        match alloc_page(&mut pages) {
+            Some(x) => *p = x,
+            None => return give_back(&mut pages, "no memory", control),
+        }
+    }
+    let rings: Option<[ProducerRing; 4]> =
+        (|| Some([ProducerRing::new()?, ProducerRing::new()?, ProducerRing::new()?, ProducerRing::new()?]))();
+    let Some([cmd_ring, status_ring, in_ring, out_ring]) = rings else {
+        return give_back(&mut pages, "no memory", control);
+    };
+    for r in [&cmd_ring, &status_ring, &in_ring, &out_ring] {
+        pages.push(r.base);
+    }
+    // USB 3 needs streams for UAS; one stream (1) is enough for one
+    // command at a time. MaxPStreams 1 is an array of four entries.
+    let streams = speed >= 4 && u.streams > 0;
+    if streams && c.max_psa == 0 {
+        return give_back(&mut pages, "the controller has no streams", control);
+    }
+    let deq = |ring: &ProducerRing, pages: &mut Vec<u64>| -> Option<u64> {
+        if !streams {
+            return Some(ring.base | 1);
+        }
+        let arr = zeroed_page()?;
+        pages.push(arr);
+        // Stream 1: the ring, its cycle bit, type 1 (a primary ring).
+        unsafe { ((arr + 16) as *mut u64).write_volatile(ring.base | 1 | 1 << 1) };
+        Some(arr)
+    };
+    let (Some(st_deq), Some(in_deq), Some(out_deq)) =
+        (deq(&status_ring, &mut pages), deq(&in_ring, &mut pages), deq(&out_ring, &mut pages))
+    else {
+        return give_back(&mut pages, "no memory", control);
+    };
+    let ps = if streams { 1 } else { 0 };
+    let list = [
+        (dci(u.command.0), u.command.1, 2, cmd_ring.base | 1, 0),
+        (dci(u.status.0), u.status.1, 6, st_deq, ps),
+        (dci(u.data_in.0), u.data_in.1, 6, in_deq, ps),
+        (dci(u.data_out.0), u.data_out.1, 2, out_deq, ps),
+    ];
+    if let Err(e) = configure(c, d.slot, slot_ctx, input, &list, 0) {
+        return give_back(&mut pages, e, control);
+    }
+    let mut s = Stick {
+        ctl: c.id,
+        slot: d.slot,
+        path: d.path.clone(),
+        name: String::new(),
+        iface: u.iface,
+        in_addr: u.data_in.0,
+        out_addr: u.data_out.0,
+        in_dci: dci(u.data_in.0),
+        out_dci: dci(u.data_out.0),
+        in_size: u.data_in.1,
+        out_size: u.data_out.1,
+        in_ring,
+        out_ring,
+        control,
+        cmd,
+        data,
+        pages,
+        tag: 1,
+        block: 512,
+        blocks: 0,
+        read_only: false,
+        id: NEXT_ID.fetch_add(1, Ordering::Relaxed),
+        uas: Some(Uas { cmd_dci: dci(u.command.0), status_dci: dci(u.status.0), cmd_ring, status_ring, streams }),
+    };
+    // SET_INTERFACE to the UAS setting (most devices have Bulk-Only as 0).
+    if u.alt != 0 {
+        let buf = s.cmd + 128;
+        if crate::usb::control(c, &mut s.control, s.slot, (0x01, 11, u.alt as u16, u.iface as u16, 0), buf).is_err() {
+            let Stick { mut pages, control, .. } = s;
+            return give_back(&mut pages, "SET_INTERFACE to UAS refused", control);
+        }
+    }
+    if let Err(e) = s.identify(c) {
+        let Stick { mut pages, control, .. } = s;
+        return give_back(&mut pages, e, control);
+    }
+    Ok(s)
+}
+
 impl Stick {
+    /// How it is driven, for the log and `USB`: "" for Bulk-Only.
+    pub fn transport(&self) -> &'static str {
+        match &self.uas {
+            Some(u) if u.streams => ", over UAS (USB 3 streams)",
+            Some(_) => ", over UAS",
+            None => "",
+        }
+    }
+
     /// INQUIRY, TEST UNIT READY until it is, READ CAPACITY, MODE SENSE.
     fn identify(&mut self, c: &mut Controller) -> Result<(), &'static str> {
         let mut cb = [0u8; 16];
@@ -283,10 +507,152 @@ impl Stick {
         unsafe { core::slice::from_raw_parts(self.data[0] as *const u8, n.min(PAGE_SIZE as usize)) }
     }
 
-    /// One Bulk-Only command: CBW, `len` bytes of data in the data pages
-    /// (IN if `into`), CSW. Returns the bytes moved.
+    /// One SCSI command with `len` bytes of data in the data pages (IN if
+    /// `into`), over UAS or Bulk-Only. Returns the bytes moved.
     fn command(&mut self, c: &mut Controller, cb: &[u8], into: bool, len: usize) -> Result<usize, &'static str> {
         COMMANDS.fetch_add(1, Ordering::Relaxed);
+        if self.uas.is_some() {
+            return self.uas_command(c, cb, into, len);
+        }
+        self.bot_command(c, cb, into, len)
+    }
+
+    /// Step 1407: one UAS command. The status read (and on USB 3 the data
+    /// transfer, on stream 1) is queued first, then the 32-byte command IU;
+    /// on USB 2 the device answers READ READY or WRITE READY on the status
+    /// pipe, the data moves, and the sense IU follows.
+    fn uas_command(&mut self, c: &mut Controller, cb: &[u8], into: bool, len: usize) -> Result<usize, &'static str> {
+        let tag: u16 = 1;
+        let mut iu = [0u8; 32];
+        iu[0] = 0x01; // COMMAND IU
+        iu[2..4].copy_from_slice(&tag.to_be_bytes());
+        iu[16..16 + cb.len().min(16)].copy_from_slice(&cb[..cb.len().min(16)]);
+        unsafe {
+            core::ptr::copy_nonoverlapping(iu.as_ptr(), self.cmd as *mut u8, 32);
+            ((self.cmd + 256) as *mut u8).write_bytes(0, 128);
+        }
+        let Some(u) = self.uas.as_mut() else { return Err("not UAS") };
+        let streams = u.streams;
+        let stream = if streams { 1u32 << 16 } else { 0 };
+        let (cmd_dci, status_dci) = (u.cmd_dci, u.status_dci);
+        let status_at = self.cmd + 256;
+        let mut tds = Vec::new();
+        tds.push(queue_td(&mut u.status_ring, status_dci, &[status_at], 96, 64));
+        c.doorbell(self.slot, status_dci | stream);
+        let data = self.data;
+        let (data_dci, packet) =
+            if into { (self.in_dci, self.in_size as usize) } else { (self.out_dci, self.out_size as usize) };
+        let mut data_queued = false;
+        if streams && len > 0 {
+            let ring = if into { &mut self.in_ring } else { &mut self.out_ring };
+            tds.push(queue_td(ring, data_dci, &data, len, packet));
+            c.doorbell(self.slot, data_dci | stream);
+            data_queued = true;
+        }
+        let Some(u) = self.uas.as_mut() else { return Err("not UAS") };
+        tds.push(queue_td(&mut u.cmd_ring, cmd_dci, &[self.cmd], 32, 64));
+        c.doorbell(self.slot, cmd_dci);
+        if let Err(e) = self.wait_tds(c, &mut tds) {
+            self.uas_recover(c);
+            return Err(e);
+        }
+        let mut moved = tds.iter().find(|t| t.dci == data_dci && data_queued).and_then(|t| t.done).unwrap_or(0);
+        let iu_id = unsafe { (status_at as *const u8).read_volatile() };
+        if matches!(iu_id, 6 | 7) {
+            // USB 2: READ READY or WRITE READY; now the data, and the sense
+            // IU after it.
+            unsafe { (status_at as *mut u8).write_bytes(0, 128) };
+            let Some(u) = self.uas.as_mut() else { return Err("not UAS") };
+            let mut tds = Vec::new();
+            tds.push(queue_td(&mut u.status_ring, status_dci, &[status_at], 96, 64));
+            c.doorbell(self.slot, status_dci);
+            let ring = if into { &mut self.in_ring } else { &mut self.out_ring };
+            tds.push(queue_td(ring, data_dci, &data, len, packet));
+            c.doorbell(self.slot, data_dci);
+            if let Err(e) = self.wait_tds(c, &mut tds) {
+                self.uas_recover(c);
+                return Err(e);
+            }
+            moved = tds[1].done.unwrap_or(0);
+        }
+        let sense = unsafe { core::slice::from_raw_parts(status_at as *const u8, 16) };
+        match sense[0] {
+            // SENSE IU: byte 6 is the SCSI status (0 good).
+            3 if sense[6] == 0 => Ok(moved),
+            3 => Err("the stick said the command failed"),
+            4 => Err("the stick answered with a response IU (command not taken)"),
+            _ => {
+                self.uas_recover(c);
+                Err("no status from the stick (UAS)")
+            }
+        }
+    }
+
+    /// Waits for every transfer in `tds` (in any order).
+    fn wait_tds(&mut self, c: &mut Controller, tds: &mut [Td]) -> Result<(), &'static str> {
+        let slot = self.slot;
+        let dcis: Vec<u32> = tds.iter().map(|t| t.dci).collect();
+        let ours = |ev: &Trb| {
+            ev.kind() == TRB_TRANSFER_DONE && ev.control >> 24 == slot && dcis.contains(&((ev.control >> 16) & 0x1F))
+        };
+        let mut misses = 0;
+        while tds.iter().any(|t| t.done.is_none()) {
+            let Some(ev) = c.wait_event(ours) else {
+                misses += 1;
+                if misses >= 20 {
+                    return Err("the stick did not answer");
+                }
+                continue;
+            };
+            let Some(t) = tds.iter_mut().find(|t| t.done.is_none() && t.at.contains(&ev.param)) else { continue };
+            let k = t.at.iter().position(|&a| a == ev.param).unwrap_or(0);
+            let last = *t.at.last().unwrap_or(&0);
+            let before: usize = t.sizes[..k].iter().sum();
+            let residual = (ev.status & 0xFF_FFFF) as usize;
+            match ev.code() {
+                COMPLETION_SUCCESS if ev.param == last => t.done = Some(before + t.sizes[k] - residual.min(t.sizes[k])),
+                COMPLETION_SUCCESS => {}
+                COMPLETION_SHORT => {
+                    t.done = Some(before + t.sizes[k] - residual.min(t.sizes[k]));
+                    if ev.param != last {
+                        let _ = c.wait_event(|e| ours(e) && e.param == last);
+                    }
+                }
+                COMPLETION_STALL => return Err("stall"),
+                _ => return Err("USB transfer error"),
+            }
+        }
+        Ok(())
+    }
+
+    /// After a UAS error: every pipe stopped, reset when halted, its ring
+    /// moved past what was queued (stream 1 on USB 3), and its halt cleared
+    /// on the device's side.
+    fn uas_recover(&mut self, c: &mut Controller) {
+        let Some(u) = self.uas.as_ref() else { return };
+        let streams = u.streams;
+        let pipes = [
+            (u.cmd_dci, u.cmd_ring.enqueue(), false),
+            (u.status_dci, u.status_ring.enqueue(), streams),
+            (self.in_dci, self.in_ring.enqueue(), streams),
+            (self.out_dci, self.out_ring.enqueue(), streams),
+        ];
+        for (dci, next, on_stream) in pipes {
+            let ctl = dci << 16 | self.slot << 24;
+            let _ = c.command(Trb { param: 0, status: 0, control: TRB_STOP_ENDPOINT << 10 | ctl });
+            let _ = c.command(Trb { param: 0, status: 0, control: TRB_RESET_ENDPOINT << 10 | ctl });
+            let (param, status) = if on_stream { (next | 1 << 1, 1u32 << 16) } else { (next, 0) };
+            let _ = c.command(Trb { param, status, control: TRB_SET_DEQUEUE << 10 | ctl });
+        }
+        let buf = self.cmd + 128;
+        for addr in [self.in_addr, self.out_addr] {
+            let _ = crate::usb::control(c, &mut self.control, self.slot, (0x02, 1, 0, addr as u16, 0), buf);
+        }
+    }
+
+    /// One Bulk-Only command: CBW, `len` bytes of data in the data pages
+    /// (IN if `into`), CSW. Returns the bytes moved.
+    fn bot_command(&mut self, c: &mut Controller, cb: &[u8], into: bool, len: usize) -> Result<usize, &'static str> {
         let tag = self.tag;
         self.tag = self.tag.wrapping_add(1);
         let mut cbw = [0u8; 31];
@@ -572,4 +938,46 @@ pub fn forget(ctl: usize, slots: &[u32]) -> Vec<u64> {
         crate::kprintln!("USB stick pulled out.");
     }
     pages
+}
+
+/// `USB SPEED` (HW 51, step 1407): every stick read for up to 16 MiB from
+/// its start, 64 KiB a command; one line a stick:
+/// `stick=<n> how=<UAS|UAS3|BOT> mib=<read> ms=<..> mbs=<MB/s> name=<..>`.
+pub fn speed_text() -> String {
+    let mut t = String::new();
+    let mut buf = alloc::vec![0u8; MAX_BYTES];
+    for i in 0..count() {
+        let Some((_, name, blocks, block, _, _)) = info(i) else { continue };
+        let how = with_stick(i, |s, _| match &s.uas {
+            Some(u) if u.streams => "UAS3",
+            Some(_) => "UAS",
+            None => "BOT",
+        })
+        .unwrap_or("BOT");
+        let total = (16u64 << 20).min(blocks * block as u64) / MAX_BYTES as u64 * MAX_BYTES as u64;
+        let start = crate::arch::boot_ms().unwrap_or(0);
+        let mut read_ok = 0u64;
+        let mut lba = 0u64;
+        while read_ok < total {
+            if read(i, lba, &mut buf).is_err() {
+                break;
+            }
+            read_ok += MAX_BYTES as u64;
+            lba += (MAX_BYTES / block as usize) as u64;
+        }
+        let ms = crate::arch::boot_ms().unwrap_or(0).saturating_sub(start).max(1);
+        let _ = core::fmt::Write::write_fmt(
+            &mut t,
+            format_args!(
+                "stick={} how={} mib={} ms={} mbs={} name={}\n",
+                i,
+                how,
+                read_ok >> 20,
+                ms,
+                read_ok / 1000 / ms,
+                name
+            ),
+        );
+    }
+    t
 }

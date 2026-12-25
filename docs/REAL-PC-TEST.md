@@ -605,6 +605,20 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4dx. Fast USB disks over UAS (25 December 2026, round 50)
+
+**Write down your BitLocker key before the test.** About 5 minutes, with a USB 3 disk or a fast stick (most SSDs in a USB case and newer sticks speak UAS) in a blue USB 3 port.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `USB` | your disk's line says *(mass storage, UAS)* or *(mass storage, Bulk-Only)*; a line *Disks set up over UAS since start: 1* when UAS was used (photo) |
+| 2 | `BOOTLOG`, look for *stick* | *stick "…", … blocks …, over UAS (USB 3 streams)*; or *UAS did not work (…); Bulk-Only instead* with the reason (photo either way) |
+| 3 | `USB SPEED` | *USB0: <name>, NNN MB/s (16 MiB in NN ms), UAS with USB 3 streams* (photo; the number tells us how fast your port and disk are) |
+| 4 | `DIR USB0:` and copy a file to it, then open it on Windows | the file is whole |
+| 5 | Restart with `neo.uas=off` added on the start line (GRUB: E), then `USB SPEED` | the same disk now says *Bulk-Only (the old way)*; compare the MB/s |
+
+Same as a list: 1) USB; 2) BOOTLOG stick line; 3) USB SPEED; 4) copy and check on Windows; 5) neo.uas=off and USB SPEED again.
+
 ## 4dw. The desk at 125 and 150 % (25 December 2026, round 49)
 
 **Write down your BitLocker key before the test.** About 5 minutes.

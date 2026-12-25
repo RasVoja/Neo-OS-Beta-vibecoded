@@ -78,3 +78,35 @@ pub fn command(arg: &str) {
         println!("{}", tr("DISKS SPEED meri brzinu čitanja.", "DISKS SPEED times the reads."));
     }
 }
+
+/// `USB SPEED` / `USB BRZINA` (step 1407): how fast each USB stick or disk
+/// reads, and whether it goes over UAS (with USB 3 streams) or Bulk-Only.
+pub fn usb_speed() {
+    println!("{}", tr("Merim brzinu USB diskova (do 16 MiB)...", "Timing USB disks (up to 16 MiB)..."));
+    let mut buf = [0u8; 2048];
+    let n = neo_rt::hardware(KEYBOARD, neo_rt::HW_USB_SPEED, &mut buf).unwrap_or(0).min(buf.len());
+    let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    let mut any = false;
+    for line in text.lines().filter(|l| l.starts_with("stick=")) {
+        any = true;
+        let name = line.find("name=").map(|i| &line[i + 5..]).unwrap_or("?");
+        let how = match field(line, "how") {
+            "UAS3" => tr("UAS sa USB 3 tokovima", "UAS with USB 3 streams"),
+            "UAS" => tr("UAS", "UAS"),
+            _ => tr("Bulk-Only (stari način)", "Bulk-Only (the old way)"),
+        };
+        println!(
+            "USB{}: {}, {} MB/s ({} MiB {} {} ms), {}",
+            field(line, "stick"),
+            name.trim(),
+            field(line, "mbs"),
+            field(line, "mib"),
+            tr("za", "in"),
+            field(line, "ms"),
+            how.as_str()
+        );
+    }
+    if !any {
+        println!("{}", tr("Nema USB diska.", "No USB disk."));
+    }
+}

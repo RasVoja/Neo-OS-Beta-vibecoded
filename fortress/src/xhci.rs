@@ -141,6 +141,9 @@ pub struct Controller {
     rt: usize,
     /// Context size in bytes: 32, or 64 when HCCPARAMS1.CSZ is set.
     pub ctx_size: u64,
+    /// The largest primary stream array it takes (HCCPARAMS1.MaxPSASize:
+    /// 2^(n+1) entries; 0 means no streams), for UAS (step 1407).
+    pub max_psa: u32,
     pub dcbaa: u64,
     pub commands: ProducerRing,
     events: u64,
@@ -393,12 +396,14 @@ fn start(f: &crate::pci::Function, base: usize, id: usize) -> Result<Found, &'st
     }
 
     let ctx_size = if r32(base + HCCPARAMS1) & (1 << 2) != 0 { 64 } else { 32 };
+    let max_psa = r32(base + HCCPARAMS1) >> 12 & 0xF;
     let mut c = Controller {
         id,
         op,
         db,
         rt,
         ctx_size,
+        max_psa,
         dcbaa,
         commands,
         events,
