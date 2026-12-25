@@ -1,9 +1,9 @@
 FONTS: (BOOT:fonts/) - fonts that ship with Neo Boing Platinum OS
 
-Step 1396 (docs/SYSTEM7-REFERENCE.md, licence table of 25 December 2026).
+Step 1398 (docs/SYSTEM7-REFERENCE.md, licence table of 25 December 2026).
 FONTS <file> in Neo DOS says what a font is and whether it has every
 Serbian letter. The desk itself draws with its built-in bitmap fonts
-(the everyday 8x16 font and Neo System, step 1395) until the outline
+(the everyday 8x16 font and Neo System, step 1397) until the outline
 renderer of step 631 is done.
 
 Sysfont.otf
@@ -20,7 +20,7 @@ ChiKareGo2.ttf
   TTF; the glyphs are not changed.
   Latin only: no Cyrillic and no Serbian letters.
 
-Free fonts with Serbian Latin and Cyrillic (step 1396, unchanged; the
+Free fonts with Serbian Latin and Cyrillic (step 1398, unchanged; the
 bigger ones are packed as .z on BOOT: and FONTS unpacks them; every
 copyright line and licence text is in LICENCES.txt):
   NotoSans-Regular, NotoSerif-Regular (SIL OFL 1.1)

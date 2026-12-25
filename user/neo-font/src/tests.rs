@@ -38,7 +38,7 @@ fn not_a_font() {
     assert_eq!(Font::parse(b"\0\x01\0\0\0\x09").err(), Some(Error::Short));
 }
 
-/// The extra fonts in FONTS: (step 1396) parse, and their missing Serbian
+/// The extra fonts in FONTS: (step 1398) parse, and their missing Serbian
 /// letters are counted, so FONTS can warn before one is used for Serbian.
 #[test]
 fn fonts_assign_extras_parse() {

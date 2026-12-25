@@ -1,4 +1,4 @@
-LICENCES for the fonts in FONTS: (BOOT:fonts/), step 1396.
+LICENCES for the fonts in FONTS: (BOOT:fonts/), step 1398.
 Each font ships unchanged. On BOOT: the bigger ones are packed with raw deflate
 (.z); FONTS unpacks them, byte for byte the same font. Taken from the Ubuntu
 packages named below. Sysfont and ChiKareGo2: see README and OFL-Sysfont.txt.
