@@ -29,8 +29,6 @@
 //! Inspired by: Filmation (Ultimate Play the Game, ZX Spectrum, 1984),
 //! Populous (Bullfrog, Amiga, 1989), Voxel Space (NovaLogic, Comanche, DOS,
 //! 1992), dirty rectangles (the Amiga's layers.library, 1985).
-//!
-//! Copyright (C) 2026 The Neo OS Authors. GPL-3.0-or-later.
 
 #![no_std]
 

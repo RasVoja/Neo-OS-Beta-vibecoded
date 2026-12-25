@@ -33,8 +33,6 @@
 //! Inspired by: SonicFinder (Apple Macintosh, 1989), Aureal A3D (PC,
 //! 1997), OpenAL and OpenAL Soft (1999, 2006; LGPL, read, not copied),
 //! the sound chips of the 8-bit computers, Paula (Amiga, 1985).
-//!
-//! Copyright (C) 2026 The Neo OS Authors. GPL-3.0-or-later.
 
 #![no_std]
 
