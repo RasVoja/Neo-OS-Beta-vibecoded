@@ -503,7 +503,10 @@ fn draw_help(c: &Canvas) {
         ),
         ("Oznake se vide samo u redu sa kursorom.", "The marks show only on the cursor's line."),
         ("Ispod: QUILL EXPORT … HTML|EPUB|PDF u Neo DOS-u.", "Underneath: QUILL EXPORT … HTML|EPUB|PDF in Neo DOS."),
-        ("Priručnik: PRIRUCNIK PERO; lekcija: UCI PERO.", "The manual: MANUAL QUILL; a lesson: LEARN QUILL."),
+        (
+            "Priručnik: F2 ili PRIRUCNIK PERO; lekcija: UCI PERO.",
+            "The manual: F2 or MANUAL QUILL; a lesson: LEARN QUILL.",
+        ),
         ("Bilo koji taster zatvara ovo.", "Any key closes this."),
     ];
     let (x, y, w, h) = (40, 40, W - 80, 24 + lines.len() as i32 * LH);
@@ -685,6 +688,8 @@ pub fn open(shell: &mut Shell, file: &str) {
     );
     let mut esc = 0u8;
     let mut help = false;
+    // Round 42: the manual over the window (F2), from wrapped line `top`.
+    let mut manual: Option<usize> = None;
     let mut utf = [0u8; 4];
     let mut have = 0usize;
     // Round 32: selection (Shift with the arrows, Ctrl+A), the clipboard
@@ -744,6 +749,30 @@ pub fn open(shell: &mut Shell, file: &str) {
                         if b != 0x1B {
                             continue;
                         }
+                    }
+                    if let Some(top) = manual {
+                        // The manual takes the keys: arrows, Space, F2; Esc after.
+                        match (esc, b) {
+                            (0, 0x1B) => esc = 1,
+                            (1, b'[') => esc = 2,
+                            (1, b'O') => esc = 3,
+                            (2, b'A') => {
+                                manual = Some(top.saturating_sub(1));
+                                esc = 0;
+                            }
+                            (2, b'B') => {
+                                manual = Some(top + 1);
+                                esc = 0;
+                            }
+                            (3, b'Q') => {
+                                manual = None;
+                                esc = 0;
+                            }
+                            (0, b' ') => manual = Some(top + crate::manview::page(H)),
+                            _ => esc = 0,
+                        }
+                        redraw = true;
+                        continue;
                     }
                     if let Some(sel) = outline {
                         if esc == 0 && b != 0x1B {
@@ -822,6 +851,7 @@ pub fn open(shell: &mut Shell, file: &str) {
                             continue;
                         }
                         (3, b'P') => help = !help,
+                        (3, b'Q') => manual = Some(0),
                         (3, _) => {}
                         (2, b'1') => {
                             // ESC [ 1 1 ~ is F1 on some terminals.
@@ -1013,9 +1043,10 @@ pub fn open(shell: &mut Shell, file: &str) {
                 _ => {}
             }
         }
-        if esc == 1 && (exporting || outline.is_some()) {
+        if esc == 1 && (exporting || outline.is_some() || manual.is_some()) {
             exporting = false;
             outline = None;
+            manual = None;
             esc = 0;
             redraw = true;
         }
@@ -1054,6 +1085,10 @@ pub fn open(shell: &mut Shell, file: &str) {
             }
             if let Some(sel) = outline {
                 draw_outline(&win.canvas, &doc, sel);
+            }
+            if let Some(top) = manual {
+                let col = (BAR, PAGE, ACCENT, INK, MUTED);
+                manual = Some(crate::manview::draw(&win.canvas, W, H, &crate::quillhelp::CHAPTER, top, col));
             }
             let _ = win.drawn();
         }

@@ -16,6 +16,9 @@ Pisano uputstvo za Neo radni sto i osnovne programe (korak 734). Svaka strana ov
 | 8 | Testerski sto | Spisak test zadataka ovog ISO-a, sa Prošlo / Palo / Preskočeno i izvozom. |
 | 9 | Obnova | Osvežava instalirani Neo sa fleša: pokaže šta je novo, jedno dugme, i povratak na raniju verziju. |
 | 10 | Zaključan ekran | Prekriva sto dok nisi tu; PIN otključava, a nijedan program ne vidi šta kucaš. |
+| 11 | Pero | Program za pisanje: tekst, Markdown i HTML, izvoz u PDF, EPUB i HTML. |
+| 12 | Soba 2.5D | Fascikla kao soba: fajlovi su predmeti na podu (sveska, ram, ploča, rolna filma, kutija). |
+| 13 | NeoFilm | Mala montažna soba: klipovi u nizu, rez, naslov i muzika, izvoz za Shotcut. |
 
 ## 1. Neo DOS
 
@@ -156,5 +159,47 @@ Prve tri stvari:
 1. LOCK PIN <pin> postavlja PIN.
 2. Win+Shift+L zaključava.
 3. PIN pa Enter otključava.
+
+## 11. Pero
+
+Program za pisanje: tekst, Markdown i HTML, izvoz u PDF, EPUB i HTML.
+
+- **Zasnovano na:** Neo kod (Rust); Markdown po Džonu Gruberu (2004).
+- **Tasteri:** Strelice, Home, End; F1 pomoć; PRIRUCNIK PERO, UCI PERO.
+- **Nalazi se sa:** F1, `HELP QUILL`
+
+Prve tri stvari:
+
+1. PERO OTVORI <fajl.md> otvara prozor za pisanje.
+2. Esc čuva i zatvara; Ctrl+S samo čuva.
+3. PERO IZVEZI <fajl> PDF pravi PDF za štampu.
+
+## 12. Soba 2.5D
+
+Fascikla kao soba: fajlovi su predmeti na podu (sveska, ram, ploča, rolna filma, kutija).
+
+- **Zasnovano na:** Neo kod (Rust) na biblioteci neo-25dgui; ugledano na SGI fsn (IRIX, 1992).
+- **Tasteri:** Strelice, Enter, Backspace gore, F ravno; PRIRUCNIK SOBA, UCI SOBA, BENCH 25D.
+- **Nalazi se sa:** F1, `HELP ROOM`
+
+Prve tri stvari:
+
+1. SOBA otvara Documents kao sobu.
+2. Strelice biraju, Enter otvara (tekst u Peru).
+3. F ili Esc: nazad na ravan sto.
+
+## 13. NeoFilm
+
+Mala montažna soba: klipovi u nizu, rez, naslov i muzika, izvoz za Shotcut.
+
+- **Zasnovano na:** Neo kod (Rust); projekat je tekst, izvoz MLT XML; ugledano na Premiere Elements (Adobe, 2004) i Shotcut (2011).
+- **Tasteri:** Tab, strelice, Enter, S, Del, Razmak, miš; T naslov, G vodič, M tiša muzika; F1 pomoć; FILM ENGINE; PRIRUCNIK FILM, UCI FILM.
+- **Nalazi se sa:** F1, `HELP FILM`
+
+Prve tri stvari:
+
+1. FILM otvara prozor; levo su klipovi iz DH0:Videos/ i DH0:Music/.
+2. Enter stavlja klip na traku; Tab vodi na traku, S seče.
+3. Ctrl+E piše .mlt za Shotcut; Esc čuva i zatvara.
 
 Inspirisano: priručnik za Amiga Workbench (Commodore, 1985), Macintosh owner's guide (Apple, 1984); srpski ugao: *Računari u vašoj kući* (Galaksija, 1984).

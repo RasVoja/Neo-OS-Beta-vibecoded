@@ -149,6 +149,16 @@ fn head(n: usize, s: &str) {
     }
 }
 
+/// The chapter for the manual inside Quill's window (F2, round 42).
+pub(crate) const CHAPTER: crate::manview::Chapter = crate::manview::Chapter {
+    title: ("Pero · priručnik (F2)", "Quill · manual (F2)"),
+    sections: &[
+        (("Vodič za korisnika", "User guide"), &GUIDE),
+        (("Referenca", "Reference"), &REFERENCE),
+        (("Lekcija: Pero za pet minuta", "Lesson: Quill in five minutes"), &STEPS),
+    ],
+};
+
 const PRACTICE: &str = "RAM:vezba.md";
 
 /// Which step of the lesson is next (0 = not started).

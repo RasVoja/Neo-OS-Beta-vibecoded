@@ -16,6 +16,9 @@ The written manual of Neo's desk and basic programs (step 734). Every page here 
 | 8 | Tester's desk | This ISO's test tasks, with Passed / Failed / Skipped and an export. |
 | 9 | Renewal | Updates the installed Neo from a flash stick: shows what is new, one button, and a way back. |
 | 10 | Lock screen | Covers the desk while you are away; the PIN opens it, and no program sees what you type. |
+| 11 | Quill | The writing program: text, Markdown and HTML, export to PDF, EPUB and HTML. |
+| 12 | The Room (2.5D) | A folder as a room: the files are objects on the floor (notebook, frame, record, film reel, box). |
+| 13 | NeoFilm | A small cutting room: clips in a row, a cut, a title and music, an export for Shotcut. |
 
 ## 1. Neo DOS
 
@@ -156,5 +159,47 @@ The first three things:
 1. LOCK PIN <pin> sets the PIN.
 2. Win+Shift+L locks.
 3. The PIN, then Enter, opens it.
+
+## 11. Quill
+
+The writing program: text, Markdown and HTML, export to PDF, EPUB and HTML.
+
+- **Based on:** Neo's own code (Rust); Markdown after John Gruber (2004).
+- **Keys:** Arrows, Home, End; F1 help; MANUAL QUILL, LEARN QUILL.
+- **Found by:** F1, `HELP QUILL`
+
+The first three things:
+
+1. QUILL OPEN <file.md> opens the writing window.
+2. Esc saves and closes; Ctrl+S only saves.
+3. QUILL EXPORT <file> PDF makes a PDF to print.
+
+## 12. The Room (2.5D)
+
+A folder as a room: the files are objects on the floor (notebook, frame, record, film reel, box).
+
+- **Based on:** Neo's own code (Rust) on the neo-25dgui library; modelled on SGI fsn (IRIX, 1992).
+- **Keys:** Arrows, Enter, Backspace up, F flat; MANUAL ROOM, LEARN ROOM, BENCH 25D.
+- **Found by:** F1, `HELP ROOM`
+
+The first three things:
+
+1. ROOM opens Documents as a room.
+2. Arrows choose, Enter opens (a text in Quill).
+3. F or Esc: back to the flat desk.
+
+## 13. NeoFilm
+
+A small cutting room: clips in a row, a cut, a title and music, an export for Shotcut.
+
+- **Based on:** Neo's own code (Rust); the project is text, the export MLT XML; modelled on Premiere Elements (Adobe, 2004) and Shotcut (2011).
+- **Keys:** Tab, arrows, Enter, S, Del, Space, the mouse; T title, G guide, M quieter music; F1 help; FILM ENGINE; MANUAL FILM, LEARN FILM.
+- **Found by:** F1, `HELP FILM`
+
+The first three things:
+
+1. FILM opens the window; the clips of DH0:Videos/ and DH0:Music/ are on the left.
+2. Enter puts a clip on the track; Tab goes to the timeline, S cuts.
+3. Ctrl+E writes an .mlt for Shotcut; Esc keeps and closes.
 
 Inspired by: the Amiga Workbench manual (Commodore, 1985), the Macintosh owner's guide (Apple, 1984); Serbian angle: *Računari u vašoj kući* (Galaksija, 1984).

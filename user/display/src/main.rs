@@ -3647,6 +3647,9 @@ enum MAct {
     /// Help › This program (step 733): the short help of the window in
     /// front, as F1.
     HelpThis,
+    /// Help › Manual for this program (round 42): Quill and NeoFilm open
+    /// their chapter over the window (F2); others get the short help.
+    ManualThis,
     /// Screen picture › Take a picture now (false) / Record video (true):
     /// as Win+Shift+P and Win+Shift+R (the owner, 24 December 2026).
     Grab(bool),
@@ -3912,6 +3915,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 22] = [
         &[
             // Step 733: the short help of the program in front (F1).
             MAct::HelpThis,
+            MAct::ManualThis,
             MAct::Neo(2),
             // Step 921: one search across the system.
             MAct::Dos("find all", ("Traži svuda… (Win+Space)", "Search everywhere… (Win+Space)")),
@@ -4410,6 +4414,11 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
             let mut t = lang::Txt::new();
             t.push("Ovaj program (F1)");
             (t, "This program (F1)")
+        }
+        MAct::ManualThis => {
+            let mut t = lang::Txt::new();
+            t.push("Priručnik ovog programa (F2)");
+            (t, "Manual for this program (F2)")
         }
         MAct::Sub(k) => {
             let mut t = lang::Txt::new();
@@ -10130,7 +10139,15 @@ fn neo_main() -> i64 {
                                     // Dijana then says where it went (0x1B).
                                     let _ = neo_rt::grab(FOCUS, neo_rt::GRAB_FROM_MENU, video as u64);
                                 }
-                                Some(MAct::HelpThis) => {
+                                Some(MAct::ManualThis) if front_self_help(&desk) => {
+                                    // F2 as the keys ESC O Q, as a terminal sends it.
+                                    if let Some(port) = desk.focus {
+                                        for b in [0x1Bu8, b'O', b'Q'] {
+                                            let _ = neo_rt::try_send(port, neo_rt::EVENT_KEY, b as u64, 0);
+                                        }
+                                    }
+                                }
+                                Some(MAct::HelpThis | MAct::ManualThis) => {
                                     if let Some(r) = help_this(&mut desk) {
                                         add(r);
                                     }

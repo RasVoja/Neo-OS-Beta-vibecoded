@@ -4416,6 +4416,18 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 42 of 25 December 2026: the manual inside Quill and NeoFilm (734)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The chapter in the window | F2 in Quill or NeoFilm, or Help › *Manual for this program (F2)*; arrows, Space; Esc or F2 closes only the manual | `manview.rs`: one chapter = sections of SR/EN pairs, wrapped by letters to the window; the same pairs as `MANUAL QUILL` and `MANUAL FILM` |
+| The menu item | Help › *Manual for this program (F2)* | the display sends ESC O Q to Quill and NeoFilm; other windows get the short help |
+| The printed guide | docs/manual (Quill, NeoFilm) is in the HTML and PDF guide | `scripts/build-docs.sh` takes docs/manual/*.md; `make-program-manual.py` refreshed PROGRAMS.md |
+
+- Where: `user/neodos/src/manview.rs` (new), `neofilm.rs` (CHAPTER, LESSON, F2), `quillhelp.rs` (CHAPTER), `quillwin.rs` (F2), `user/display/src/main.rs` (Help menu), `scripts/build-docs.sh`, docs/PROGRAMS; ROADMAP 733 to 734, REAL-PC-TEST 4dn.
+- Tested in QEMU on the desk: F2 in NeoFilm (*1-19 / 50*), Esc closing only the manual, F2 and Space in Quill (*18-36 / 51*), Help › *Manual for this program (F2)* clicked over NeoFilm opening the chapter; `build-docs.sh html en` writing QUILL.html and NEOFILM.html. Not tested: the PDF (no wkhtmltopdf here), Cyrillic in the window (the chapter is in Latin there).
+- About 130 h (the viewer 50, Quill and NeoFilm 30, the menu 15, guide build and PROGRAMS 10, docs 15, tests 10; 0.81 person-months). Running total about 251.6 person-months, 4.70 % of 5 350.
+
 ## Round 41 of 25 December 2026: NeoFilm's buttons and the processor (1093; 658 and 659 early)
 
 | Part | End user | Power user |

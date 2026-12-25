@@ -916,7 +916,10 @@ fn draw_help(c: &Canvas, look: &Look) {
             "Underneath: FILM LOOK SIMPLE ON|OFF, FILM LEVEL QUICK|FULL|GUIDED.",
         ),
         ("FILM ENGINE: ko dekodira i kodira (kartica ili CPU).", "FILM ENGINE: who decodes and encodes (card or CPU)."),
-        ("Priručnik: PRIRUCNIK FILM; lekcija: UCI FILM.", "The manual: MANUAL FILM; a lesson: LEARN FILM."),
+        (
+            "Priručnik: F2 ili PRIRUCNIK FILM; lekcija: UCI FILM.",
+            "The manual: F2 or MANUAL FILM; a lesson: LEARN FILM.",
+        ),
         ("Bilo koji taster zatvara ovo.", "Any key closes this."),
     ];
     let (x, y, w, h) = (36, 30, W - 72, 24 + lines.len() as i32 * LH);
@@ -1357,6 +1360,8 @@ pub fn film(shell: &mut Shell, arg: &str) {
     };
     // Step 1096: the title maker (T): the kind, the text, Cyrillic or not.
     let mut maker: Option<(Option<usize>, [u8; 60], usize, bool)> = None;
+    // Round 42: the manual over the window (F2), from wrapped line `top`.
+    let mut manual: Option<usize> = None;
     let mut new_clip: Option<Clip> = None;
     show(bin, &cut, chosen, in_bin, head, track, note.as_str(), help, guide, picking, duck, None);
     'run: loop {
@@ -1478,6 +1483,30 @@ pub fn film(shell: &mut Shell, arg: &str) {
                 // An Esc that only closes the help, unless F1 follows.
                 swallow = true;
             }
+            if let Some(top) = manual {
+                // The manual takes the keys: arrows, Space, F2 or Esc.
+                match (esc, b) {
+                    (0, 0x1B) => esc = 1,
+                    (1, b'[') => esc = 2,
+                    (1, b'O') => esc = 3,
+                    (2, b'A') => {
+                        manual = Some(top.saturating_sub(1));
+                        esc = 0;
+                    }
+                    (2, b'B') => {
+                        manual = Some(top + 1);
+                        esc = 0;
+                    }
+                    (3, b'Q') => {
+                        manual = None;
+                        esc = 0;
+                    }
+                    (0, b' ') => manual = Some(top + crate::manview::page(H)),
+                    _ => esc = 0,
+                }
+                swallow = esc == 1;
+                continue;
+            }
             if picking {
                 picking = false;
                 if (b'1'..=b'3').contains(&b) {
@@ -1515,6 +1544,7 @@ pub fn film(shell: &mut Shell, arg: &str) {
                 (3, b'P') => {
                     help = true;
                 }
+                (3, b'Q') => manual = Some(0),
                 (2, k) => {
                     let ts = tracks(quick);
                     let ti = ts.iter().position(|t| *t == track).unwrap_or(0);
@@ -1654,7 +1684,13 @@ pub fn film(shell: &mut Shell, arg: &str) {
                 }
             }
         }
-        if esc == 1 && swallow {
+        if esc == 1 && manual.is_some() {
+            // A lone Esc closes only the manual.
+            manual = None;
+            esc = 0;
+            swallow = false;
+            redraw = true;
+        } else if esc == 1 && swallow {
             esc = 0;
             swallow = false;
         } else if esc == 1 {
@@ -1678,6 +1714,11 @@ pub fn film(shell: &mut Shell, arg: &str) {
         if redraw {
             let shown = maker.as_ref().map(|(k, t, n, c)| (*k, core::str::from_utf8(&t[..*n]).unwrap_or(""), *c));
             show(bin, &cut, chosen, in_bin, head, track, note.as_str(), help, guide, picking, duck, shown);
+            if let Some(top) = manual {
+                let col = (look.back, look.panel, look.accent, look.ink, look.muted);
+                manual = Some(crate::manview::draw(&win.canvas, W, H, &CHAPTER, top, col));
+                let _ = win.drawn();
+            }
         }
         neo_rt::sleep(if playing { 10 } else { 1 });
     }
@@ -1712,6 +1753,23 @@ const MANUAL: [Pair; 16] = [
     ("Ispod: FILM LOOK SIMPLE ON|OFF (taman ili boje stola), FILM LEVEL QUICK|FULL|GUIDED (bez trake naslova, sa njom, sa vodičem), FILM ENGINE CPU|AUTO.", "Underneath: FILM LOOK SIMPLE ON|OFF (dark or the desk's colours), FILM LEVEL QUICK|FULL|GUIDED (without the title track, with it, with a guide), FILM ENGINE CPU|AUTO."),
 ];
 
+const LESSON: [Pair; 5] = [
+    ("1/5: Otkucaj VIDEO TITLE SLAVA Srećna slava, pa FILM prvi. Levo su klipovi.", "1/5: Type VIDEO TITLE SLAVA Happy slava, then FILM first. The clips are on the left."),
+    ("2/5: Izaberi video i pritisni Enter; isto za muziku (WAV). Tab vodi na traku.", "2/5: Choose a video and press Enter; the same for music (WAV). Tab goes to the timeline."),
+    ("3/5: Desnom strelicom idi na peti sekund i pritisni S: klip je isečen. Del izbacuje deo pod glavom.", "3/5: Go to the fifth second with the right arrow and press S: the clip is cut. Del takes out the piece under the playhead."),
+    ("4/5: Pritisni G i izaberi 3: vodič te vodi do muzike ispod govora (M).", "4/5: Press G and choose 3: the guide leads you to music under speech (M)."),
+    ("5/5: Ctrl+E: u DH0:Videos/ su prvi.mlt i prvi.render.sh; Shotcut ili melt prave film.", "5/5: Ctrl+E: DH0:Videos/ has first.mlt and first.render.sh; Shotcut or melt makes the film."),
+];
+
+/// The chapter for the manual inside the window (F2, round 42).
+pub(crate) const CHAPTER: crate::manview::Chapter = crate::manview::Chapter {
+    title: ("NeoFilm · priručnik (F2)", "NeoFilm · manual (F2)"),
+    sections: &[
+        (("Vodič za korisnika", "User guide"), &MANUAL),
+        (("Lekcija: prvi film za tri minuta", "Lesson: a first film in three minutes"), &LESSON),
+    ],
+};
+
 pub fn manual() {
     println!("{}", tr("NeoFilm · priručnik", "NeoFilm · manual"));
     for (k, p) in MANUAL.iter().enumerate() {
@@ -1728,13 +1786,7 @@ pub fn manual() {
 
 pub fn learn() {
     println!("{}", tr("Lekcija: prvi film za tri minuta.", "Lesson: a first film in three minutes."));
-    let steps: [Pair; 5] = [
-        ("1/5: Otkucaj VIDEO TITLE SLAVA Srećna slava, pa FILM prvi. Levo su klipovi.", "1/5: Type VIDEO TITLE SLAVA Happy slava, then FILM first. The clips are on the left."),
-        ("2/5: Izaberi video i pritisni Enter; isto za muziku (WAV). Tab vodi na traku.", "2/5: Choose a video and press Enter; the same for music (WAV). Tab goes to the timeline."),
-        ("3/5: Desnom strelicom idi na peti sekund i pritisni S: klip je isečen. Del izbacuje deo pod glavom.", "3/5: Go to the fifth second with the right arrow and press S: the clip is cut. Del takes out the piece under the playhead."),
-        ("4/5: Pritisni G i izaberi 3: vodič te vodi do muzike ispod govora (M).", "4/5: Press G and choose 3: the guide leads you to music under speech (M)."),
-        ("5/5: Ctrl+E: u DH0:Videos/ su prvi.mlt i prvi.render.sh; Shotcut ili melt prave film.", "5/5: Ctrl+E: DH0:Videos/ has first.mlt and first.render.sh; Shotcut or melt makes the film."),
-    ];
+    let steps = &LESSON;
     for s in steps.iter() {
         println!("  {}", tr(s.0, s.1).as_str());
     }

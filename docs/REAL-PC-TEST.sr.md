@@ -605,6 +605,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dn. Priručnik u Peru i NeoFilm-u (25. decembar 2026, runda 42)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 3 minuta, na radnom stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otvori NeoFilm, pritisni F2 | poglavlje preko prozora: *Vodič za korisnika*, pa lekcija; dole red *1-19 / 50* (slika) |
+| 2 | Nekoliko puta strelica dole, pa Razmak | tekst ide za red, pa za stranu |
+| 3 | Esc | zatvara se samo priručnik; NeoFilm ostaje otvoren |
+| 4 | Otvori Pero (Programi › Pero), pa traka menija › Pomoć › *Priručnik ovog programa (F2)* | poglavlje Pera: vodič, referenca, lekcija |
+| 5 | Opet F2 | priručnik se zatvara |
+
+Isto kao spisak: 1) F2 u NeoFilm-u; 2) pomeranje; 3) Esc zatvara samo priručnik; 4) stavka menija Pomoć u Peru; 5) F2 zatvara.
+
 ## 4dm. Dugmad NeoFilm-a i procesor (25. decembar 2026, runda 41)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 3 minuta.

@@ -1341,10 +1341,11 @@ read_only_disk
 expect "^Language: English (the language button at the top right switches it)"
 expect "^Menu bar at the top: off (a right click on the desk brings it back)"
 # Step 597: Help › Rečnik in the menu bar types RECNIK DANA into Neo DOS
-# (step 1375: Help in headings, Rečnik the 7th row, under Learning).
+# (step 1375: Help in headings, Rečnik the 8th row, under Learning;
+# round 42 added Manual for this program as the 3rd).
 extra="-monitor unix:$sock,server,nowait"
 input=''
-python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -100 -296}$click{sleep 0.5}{mouse_move 0 193}$click{sleep 1}endcli\r" &
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -100 -296}$click{sleep 0.5}{mouse_move 0 219}$click{sleep 1}endcli\r" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
