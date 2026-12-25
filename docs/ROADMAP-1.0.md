@@ -164,10 +164,11 @@ The 1.0 part is about 9 pm of the steps' existing estimates (no change to the to
 | 6 | 1395 | **NVMe at full speed on the test machine** (new): every M.2 drive seen, Neo starts from its own drive, copying as fast as the drive allows | several queues per drive, interrupts per processor, `DISKS SPEED` | 1.0 | 2 pm |
 | 7 | 1396 | **The desk scaled for 1920x1080** (new): sharp text and the Bar, menus and windows at 100, 125 or 150 % | `SCALE 125`, Settings › Screen › Size, ENVARC:scale | 1.0 | 1.5 pm |
 | 8 | 495 to 503 | the open parts of the CPU profiles on the Threadripper: PCID (499), XSAVE and AVX for `neo-vec` (502), the profile in About (503) | `PROFILE`, one line per processor | 1.0 | 1.5 pm |
-| 9 | 1260 | the native Arc display engine (mode set, tear-free flip, cursor, second output) | Neo RTG on the Xe display engine | 1.0 | 8 pm |
-| 10 | 1267 | the native Arc GPU driver (Xe2), Mesa ANV on top, the 3D part of eye candy after it | starts once 1260 works | 1.0 | 60 to 100 pm |
+| 9 | 1407 | **USB 3 to the end** (new): fast USB disks over UASP, USB 3 sound, power saving, a device that hangs is reset instead of freezing the port; helps every PC, not only the test machine | UAS with streams, SuperSpeed and SuperSpeedPlus (USB 3.2 Gen 2 and 2x2) audio, BOS descriptors and LPM, xHCI error recovery, `USB SPEED`, `HW USB` shows the version of every port | 1.0 | 2 pm |
+| 10 | 1260 | the native Arc display engine (mode set, tear-free flip, cursor, second output) | Neo RTG on the Xe display engine | 1.0 | 8 pm |
+| 11 | 1267 | the native Arc GPU driver (Xe2), Mesa ANV on top, the 3D part of eye candy after it | starts once 1260 works | 1.0 | 60 to 100 pm |
 
-New steps 1395 and 1396 add **3.5 pm** to 1.0; the other rows keep their estimates (the open parts of 689, 1274 and 495 to 503 are already inside them). Order 1 to 8 is about 12 pm and can be coded at once; 9 and 10 are long and run as their own rounds. Each row is tested on the WRX80 with its own REAL-PC-TEST list, since QEMU has no Arc card, HDMI sound or the board's chips.
+New steps 1395 and 1396 add **3.5 pm** to 1.0; the other rows keep their estimates (the open parts of 689, 1274 and 495 to 503 are already inside them). Order 1 to 9 is about 14 pm and can be coded at once; 10 and 11 are long and run as their own rounds. Each row is tested on the WRX80 with its own REAL-PC-TEST list, since QEMU has no Arc card, HDMI sound or the board's chips.
 
 What moves: the 1.1 parts of Quill and NeoFilm (about 11 pm) and the part of 735 and 736 for those two programs (about 2 pm) move into 1.0, so 1.0 grows by about 13 pm (plus 2 pm for the new step 1390) and 1.1 shrinks by the same. NeoFilm Pro (1099 to 1101, Kdenlive) stays in 1.3. The other rounds wait until rows 1 to 9 are done. After the next change (00:32) Gramophone with Production also moves from 1.1 into 1.0 (about 12 pm), as do NeoFilm's part of 728 and the parts of 658, 659, 661. NeoFilm on the owner's WRX80 depends on the Linux box with Wayland working on the Intel Arc B580, so the first ISO with it is a test above all.
 
@@ -1888,6 +1889,8 @@ Italian (steps 1315 to 1320, 7.75 pm) is done in the 1.0 closing round, after th
 **Added on 25 December 2026 (step 1397, the Neo System font, and the priority of First Desk 1012, the owner: *"Give it priority. Check the licence of every font, whether we can also ship them with the OS"*):** 1.0 grows by **1.5 pm** (1397). The font licence check is in [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md). Next free step 1398 (then 1407, see below).
 
 **Added on 25 December 2026 (steps 1398 to 1406, every planned idea that had no step, the owner: *"Yes, put the fonts in. Give steps to all these ideas"*):** 1.0 grows by **1.15 pm** (1398 with the twelve fonts: 0.15, coded; 1406: 1), 1.2 by **5 pm** (1399: 2, 1402: 3) and 1.3 by **6 pm** (1400: 4, 1401: 2). 1403 to 1405 are concept hardware and are not counted in the OS. Next free step 1407.
+
+**Added on 25 December 2026 (step 1407, USB 3 to the end, the owner: *"Raise Neo's USB support to 3.3 or whatever the current standard is, if it can solve problems for others too"*):** there is no USB 3.3; the newest standard is USB4 version 2 (80 Gb/s), before it USB 3.2. Neo already speaks USB 3 (xHCI, SuperSpeed, USB 3 hubs), and the board's sound chip is a USB 2 device, so the version was not the fault. 1407 finishes USB 3 for every PC; USB4 and Thunderbolt stay step 635 (1.1). 1.0 grows by **2 pm**. Next free step 1408.
 
 ## Inspirations → steps
 
