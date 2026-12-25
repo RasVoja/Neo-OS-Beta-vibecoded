@@ -99,16 +99,16 @@ Vlasnik je rekao *„Add steps, update readme and other doc files”*. Svaka fun
 
 ## Ponovo provereno 25. decembra 2026
 
-Vlasnik je pitao: *„proveri da li imamo još planiranih funkcija bez koraka.”* Tabela u odeljku 2 i dalje piše NONE u mnogim redovima, ali ti redovi su 23. decembra 2026 dobili korake 1001 do 1065 (vidi „Urađeno 23. decembra 2026”). Posle novog prolaza kroz docs, ovo su bile jedine planirane stvari bez koraka; vlasnik je zatim rekao *„Dodeli korake svim ovim idejama”*, pa su sada 1395 do 1404:
+Vlasnik je pitao: *„proveri da li imamo još planiranih funkcija bez koraka.”* Tabela u odeljku 2 i dalje piše NONE u mnogim redovima, ali ti redovi su 23. decembra 2026 dobili korake 1001 do 1065 (vidi „Urađeno 23. decembra 2026”). Posle novog prolaza kroz docs, ovo su bile jedine planirane stvari bez koraka; vlasnik je zatim rekao *„Dodeli korake svim ovim idejama”*, pa su sada 1397 do 1406:
 
 | Šta | Gde | Verzija | Stanje |
 | --- | --- | --- | --- |
-| Font Neo System | SYSTEM7-REFERENCE.sr.md | 1.0 | **sada korak 1395** (0.1 kodiran) |
-| Amithlon i Umilator | ADVANCED.sr.md | 1.2 | **korak 1397** (Amithlon start) |
-| Pravi NBPOS u kartici pregledača (x86_64 emulator u WebAssembly-ju) | BASIC-EXPORT-PROPOSAL.sr.md | 1.3 | **korak 1398** |
-| Neo BASIC plejer na AROS-u | BASIC-EXPORT-PROPOSAL.sr.md | 1.3 | **korak 1399** |
-| Lokalni dodatak za Neo asistenta, istreniran na tvojim dokumentima | BRAIN.sr.md | 1.2 | **korak 1400** |
-| Dodatni klasični Mac fontovi u `FONTS:` (Sysfont, OFL; ChiKareGo2, CC BY) | SYSTEM7-REFERENCE.sr.md | 1.0, ako vlasnik želi | **korak 1396**, kodirano |
-| Konceptni hardver (Glyph svetla, solarno punjenje, E Ink NeoPocket) | CONCEPT-COMPUTER.sr.md | konceptni hardver | **koraci 1401 do 1403**, odvojeno od OS-a |
+| Font Neo System | SYSTEM7-REFERENCE.sr.md | 1.0 | **sada korak 1397** (0.1 kodiran) |
+| Amithlon i Umilator | ADVANCED.sr.md | 1.2 | **korak 1399** (Amithlon start) |
+| Pravi NBPOS u kartici pregledača (x86_64 emulator u WebAssembly-ju) | BASIC-EXPORT-PROPOSAL.sr.md | 1.3 | **korak 1400** |
+| Neo BASIC plejer na AROS-u | BASIC-EXPORT-PROPOSAL.sr.md | 1.3 | **korak 1401** |
+| Lokalni dodatak za Neo asistenta, istreniran na tvojim dokumentima | BRAIN.sr.md | 1.2 | **korak 1402** |
+| Dodatni klasični Mac fontovi u `FONTS:` (Sysfont, OFL; ChiKareGo2, CC BY) | SYSTEM7-REFERENCE.sr.md | 1.0, ako vlasnik želi | **korak 1398**, kodirano |
+| Konceptni hardver (Glyph svetla, solarno punjenje, E Ink NeoPocket) | CONCEPT-COMPUTER.sr.md | konceptni hardver | **koraci 1403 do 1405**, odvojeno od OS-a |
 
 Otvorena pitanja bez koraka (odluke, ne funkcije): slogan Sobe 2.5D, moto Pitaj Neo, devet pitanja o rečima iz TRANSLATION-REVIEW.sr.md.

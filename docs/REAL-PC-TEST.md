@@ -605,6 +605,22 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4dp. Eye candy without the 3D driver, and Gramophone's VU meter (25 December 2026, round 44)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `EFFECTS CALM`, look at a window's lower right edge | a soft shadow that darkens what is under it, not a flat grey band (photo) |
+| 2 | `EFFECTS FULL`, open two windows | a deeper shadow; the window behind is a little darker |
+| 3 | `NIGHT 2`, then `NIGHT OFF` | the whole screen warmer (less blue), then normal; the Bar too |
+| 4 | `ZOOM 2`, move the mouse over small text, then `ZOOM OFF` | a framed lens beside the pointer shows the place twice as large and follows it |
+| 5 | `CRT ON`, then `CRT OFF` | the Neo DOS window gets scan lines and a green glow, the other windows do not |
+| 6 | Open Gramophone, play a track | the time on flip cards right of the bar; the VU needle moves with the music |
+| 7 | Restart (warm) | the night light, zoom and CRT come back as you left them |
+
+Same as a list: 1) shadows with alpha; 2) Full dims the windows behind; 3) night light; 4) zoom lens; 5) CRT on Neo DOS; 6) Gramophone flip cards and VU; 7) kept after a restart.
+
 ## 4do. Gramophone in its own window, Disc mode (25 December 2026, round 43)
 
 For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk, with sound over HDMI or the speakers.

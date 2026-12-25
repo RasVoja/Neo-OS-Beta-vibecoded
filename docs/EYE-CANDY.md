@@ -211,6 +211,24 @@ After step 424 (412–418 Osternostalgie, PR #133; 419–424 SysInfo/BENCH, PR #
 
 In words: eleven steps, 425 to 435, about 7.7 person-months. The engine, the profiles, the class detection and the processor-drawn subset (425 to 428) can be built now on today's framebuffer; the GPU effects (429 to 434) wait for Neo RTG; help pages, the demo and the video come last, rendered only at a milestone.
 
+## 9b. Without the 3D driver now, the rest later (owner, 25 December 2026)
+
+The owner (12:50 Belgrade): *"Shadows, effects and eye candy elements that can work without the ARC 3D driver right away, the rest as soon as possible."* Steps 429 to 434 are split; the totals stay.
+
+| Step | Now, drawn by the processor (a) | Later, 3D on the graphics card (b) | č-m now / later |
+| --- | --- | --- | --- |
+| 429 | E1, E5, E8, E9 | E4, E6, E11, E12 | 0.5 / 0.5 |
+| 430 | E13 with alpha, E16, E17, light blur behind small menus | E15 full blur | 0.6 / 0.4 |
+| 431 | E21 and E22 as still grids, E25 thumbnails, E26 | E24 cube, E25 flip and cover | 0.7 / 0.5 |
+| 432 | E28, E29, E30 (the whole step) | none | 0.3 / 0 |
+| 433 | E33 in a Neo DOS window, E34, E35, E36, kilim patterns | E31 moving wallpaper | 0.5 / 0.1 |
+| 434 | ms per frame per effect, budget bar, switching off what costs too much | the *try Full* line on class 3 | 0.3 / 0.2 |
+| | **Total** | | **2.9 / 1.7** |
+
+**Coded in round 44 (25 December 2026):** E13 shadows with alpha (Calm and Full), E9 dim inactive (Full), E30 night light (`NIGHT`), E29 zoom lens (`ZOOM`), E33 Galaksija CRT on the Neo DOS window (`CRT`); tested in QEMU. Still open in the (a) part: E1, E5, E8, E16, E17, the light blur, E21, E22, E25, E26, the budget bar.
+
+Coded in round 44 together with the rest of the Puma steps (991 to 998); the (b) part as soon as 3D runs on the Arc B580.
+
 ## 10. Which classes first (decided)
 
 **Decided by the owner on 2 December 2026:** **class 3** (the Arc B580 test machine, where the full range can be seen) together with **class 0** (what every ISO runs today) go first, then class 1 (most laptops), then class 2.

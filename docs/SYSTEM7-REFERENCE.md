@@ -18,7 +18,7 @@ The CSS libraries for this look are separate projects (for example system7.css).
 
 ## 2. Font and icon style for documentation and demos
 
-Neo has its own bitmap font, **"Neo System"**, in Serbian Latin, Cyrillic and English, plus its own pixel icons. **Version 0.1 is coded (25 December 2026, step 1395):** an 8x16 font made from DejaVu Sans Bold by `scripts/make-neo-system-font.py` (heavy strokes, tight spacing), drawn by the desk in the First Desk look. DejaVu is under the Bitstream Vera licence, which allows changed versions if they do not use the names Bitstream, Vera or DejaVu, so this one is called Neo System and ships with the OS. Chicago and Geneva are Apple's; Neo does not use them.
+Neo has its own bitmap font, **"Neo System"**, in Serbian Latin, Cyrillic and English, plus its own pixel icons. **Version 0.1 is coded (25 December 2026, step 1397):** an 8x16 font made from DejaVu Sans Bold by `scripts/make-neo-system-font.py` (heavy strokes, tight spacing), drawn by the desk in the First Desk look. DejaVu is under the Bitstream Vera licence, which allows changed versions if they do not use the names Bitstream, Vera or DejaVu, so this one is called Neo System and ships with the OS. Chicago and Geneva are Apple's; Neo does not use them.
 
 ### Font licences checked (25 December 2026)
 
@@ -35,9 +35,9 @@ The owner asked: *"Check the licence of every font, whether we can also ship the
 | **Urban Renewal** (Athene, Liverpool, Los Altos, Sanfrisco, Valencia, Torrance, Parc Place) | Athens, London, Los Angeles, San Francisco, Venice, Toronto | Kreative Software | not stated on its page | **No**, until a licence is confirmed |
 | **system.css** itself (the CSS, not its fonts) | System 6 controls | sakofchit | MIT | **Yes** for ideas and code with the MIT notice; its fonts each follow their own row above |
 
-**Decision for 1.0:** the system font of First Desk is our own Neo System (1395). The owner said yes on 25 December 2026, so Sysfont (OFL) and ChiKareGo2 (CC BY) are in `FONTS:` (step 1396) with their licence and credits; nothing marked *No* ships. No font is called Chicago, Geneva or Monaco in Neo. Both licences allow our own versions with the Serbian letters (OFL under a new name, CC BY with credit): step 1404, *Neo Klasik*.
+**Decision for 1.0:** the system font of First Desk is our own Neo System (1397). The owner said yes on 25 December 2026, so Sysfont (OFL) and ChiKareGo2 (CC BY) are in `FONTS:` (step 1398) with their licence and credits; nothing marked *No* ships. No font is called Chicago, Geneva or Monaco in Neo. Both licences allow our own versions with the Serbian letters (OFL under a new name, CC BY with credit): step 1406, *Neo Klasik*.
 
-### The other fonts in `FONTS:` (step 1396, 25 December 2026)
+### The other fonts in `FONTS:` (step 1398, 25 December 2026)
 
 The owner: *"Put in right away about ten more free and popular fonts with Serbian support, and Carlito and Caladea."* Checked with fontTools for every Serbian letter (Latin č ć đ š ž, the whole Serbian Cyrillic); "Serbian forms" means the font has its own Serbian (SRB) language forms, such as the Serbian italic б, г, д, п, т.
 
@@ -71,6 +71,18 @@ Arcade picks the way to run a program, and the user picks the program. Classic M
 | Advanced Mac Substitute | to check | old Mac programs without Apple ROM or system software |
 
 **Not shipped:** Apple ROM images and Apple system software. Most of these emulators need both. Arcade asks the user for their own copies and shows a plain explanation, and then runs the program as with any other system. Emulators ship as separate programs, per the licence rule in [AMIGA.md](AMIGA.md).
+
+## Licence check (25 December 2026, step 1014)
+
+The owner asked (25 December 2026): *"Check the licence and put it in the next coding step."*
+
+| Question | Answer |
+| --- | --- |
+| Licence | **MIT**, from the repository's LICENSE file: *Copyright (c) 2025 Kelsi Rae Davis* (read 25 December 2026) |
+| May Neo use it? | Yes, MIT code may go into GPLv3 code if the copyright line and the MIT text are kept (in THIRD_PARTY_NOTICES) |
+| What holds us back | The README calls it an AI-assisted reverse-engineering project of Apple's System 7, and its screenshots show Apple's Chicago font and logo. The licence covers the author's own work, not anything taken from Apple |
+| So | Step 1014 checks each file we would want, one by one: no Apple ROM or system code, no Apple fonts, icons, sounds or resources. Only files that pass are used, with the MIT notice. Until then nothing is copied; the behaviour is studied, as before |
+| What could be useful | its 68K interpreter for Arcade, the Toolbox call list as a reference for behaviour, the boot fixes it documents (GDT, PIC cascade, UEFI ISO) as a check list for our own loader |
 
 ## Order
 

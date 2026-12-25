@@ -4416,6 +4416,23 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 44 of 25 December 2026: eye candy without the 3D driver, Gramophone's analogue gadgets (429a to 433a, 996)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Shadows with alpha (E13, 430a) | Calm and Full: a soft shadow that darkens what is under it | `effects::soft_shadow`: a thin L of read and darkened pixels, 5 px Calm, 8 px Full |
+| Dim inactive (E9, 429a) | Full: the windows behind are a little darker | `shade_area` over every window but the front one |
+| Night light (E30, 432) | `NIGHT 1..3` warmer colours | changed only in the copy to the screen (the back buffer stays true); ENVARC:nightlight |
+| Zoom (E29, 432) | `ZOOM 2` or `3`, a lens beside the pointer | drawn in the copy to the screen from the back buffer; follows the pointer; ENVARC:zoom |
+| Galaksija CRT (E33, 433a) | `CRT ON` on the Neo DOS window | scan lines and green glow on that window only; ENVARC:crt |
+| Analogue gadgets (996) | Gramophone: flip cards for the time, a VU meter with a needle | the level is the loudest sample of each quarter second |
+| The queue | Puma UI, eye candy, System 7 licence (MIT), round 45 GEOS (1066 to 1070, 1074 to 1078), round 46 MorphOS, AROS API and Scalos in the roadmap | ROADMAP order section, EYE-CANDY 9b, SYSTEM7-REFERENCE, AMIGA |
+
+- Where: `user/display/src/effects.rs`, `user/display/src/main.rs` (compositor copy, window shadow, repaint), `user/neodos/src/eyefx.rs` (new), `gramwin.rs`, `user/neo-rt` (tag 53 EYE_FX); docs ROADMAP, EYE-CANDY, SYSTEM7-REFERENCE, AMIGA, REAL-PC-TEST 4dp.
+- Tested in QEMU on the desk: night light 3, the zoom lens following the pointer, CRT lines on the Neo DOS window, Full's shadow and the dimmed window behind, the flip cards and the VU dial in Gramophone. Not tested: on the Arc B580 at 1920x1080 (speed of the per-pixel copy with the night light), the VU needle with real sound.
+- Not done yet from round 44's list: the rest of Puma (992 settings in place, 994 Favourites tiles, 995 One job layout class, 997 drawn pictograms) and E1, E5, E8, E16, E17, E21, E22, E25, E26, the budget bar; they come in a later round.
+- About 225 h (shadows and dim 45, night light 25, zoom 40, CRT 15, Neo DOS commands 25, flip cards and VU 30, plans and docs 30, tests 15; 1.41 person-months). Running total about 254.2 person-months, 4.75 % of 5 350.
+
 ## Round 43 of 25 December 2026: Gramophone in its own window, Disc mode (310, 311)
 
 | Part | End user | Power user |

@@ -1428,10 +1428,16 @@ impl Compositor {
         }
         let k = arrow_scale();
         let arrow_rows = self.arrow.map_or(0..0, |(_, ay)| ay..ay + ARROW_H * k);
+        // Round 44: the night light (E30) changes every pixel; the zoom
+        // lens (E29) shows the place around the pointer larger.
+        let night = effects::night();
+        let zoom = effects::zoom();
+        let lens = self.arrow.filter(|_| zoom > 0).map(|p| (p, effects::lens_at(p, (desk_w(), desk_h()))));
+        let lens_rows = lens.map_or(0..0, |(_, (_, ly, _, lh))| ly..ly + lh);
         for yy in y0..y1 {
             let row = (yy * desk_w()) as usize;
             let out = (yy * self.pitch) as isize;
-            if !arrow_rows.contains(&yy) && FAST_ROWS {
+            if !arrow_rows.contains(&yy) && FAST_ROWS && night == 0 && !lens_rows.contains(&yy) {
                 // A whole row at once (step 125): the framebuffer is mapped
                 // write-combining on x86_64, so the CPU sends it in bursts
                 // instead of one 4-byte write after the other.
@@ -1448,6 +1454,20 @@ impl Compositor {
             for xx in x0..x1 {
                 // Both buffers hold desk_w() x desk_h() pixels; the point is inside.
                 let mut c = unsafe { self.back.add(row + xx as usize).read() };
+                if let Some((p, l)) = lens {
+                    let (lx, ly, lw, lh) = l;
+                    if (lx..lx + lw).contains(&xx) && (ly..ly + lh).contains(&yy) {
+                        c = match effects::lens_source((xx, yy), l, p, zoom) {
+                            Some((sx, sy)) if (0..desk_w()).contains(&sx) && (0..desk_h()).contains(&sy) => {
+                                // Checked inside the back buffer just above.
+                                unsafe { self.back.add((sy * desk_w() + sx) as usize).read() }
+                            }
+                            Some(_) => 0,
+                            None => pointer_colours().1,
+                        };
+                    }
+                }
+                c = effects::night_px(c, night);
                 if let Some((ax, ay)) = self.arrow {
                     let (dx, dy) = (xx - ax, yy - ay);
                     if (0..ARROW_W * k).contains(&dx) && (0..ARROW_H * k).contains(&dy) {
@@ -1489,7 +1509,7 @@ impl Compositor {
             for ox in sx0..sx1 {
                 let xx = (ox * 100 / sc).min(desk_w() - 1);
                 // The back buffer holds desk_w() x desk_h() pixels; xx, yy are inside.
-                let mut c = unsafe { self.back.add(row + xx as usize).read() };
+                let mut c = effects::night_px(unsafe { self.back.add(row + xx as usize).read() }, effects::night());
                 if let Some((ax, ay)) = self.arrow {
                     let (dx, dy) = (xx - ax, yy - ay);
                     if (0..ARROW_W * k).contains(&dx) && (0..ARROW_H * k).contains(&dy) {
@@ -1556,6 +1576,12 @@ impl Compositor {
         // The old place at the largest size, in case the size just changed.
         for (x, y) in [old, to].into_iter().flatten() {
             self.present((x, y, ARROW_W * 3, ARROW_H * 3));
+        }
+        // The zoom lens follows the pointer (E29): where it was, where it is.
+        if effects::zoom() > 0 {
+            for p in [old, to].into_iter().flatten() {
+                self.present(effects::lens_at(p, (desk_w(), desk_h())));
+            }
         }
     }
 }
@@ -1809,7 +1835,8 @@ impl Window {
     /// The window with its shadow.
     fn area(&self) -> Rect {
         let (w, h) = self.shown();
-        (self.at.0, self.at.1, w + 6, h + 8)
+        // Room for the deepest shadow (E13 with Full reaches 8 pixels).
+        (self.at.0, self.at.1, w + 9, h + 9)
     }
 
     /// The widget face (step 147): a thin strip with the name, then the
@@ -1859,10 +1886,14 @@ impl Window {
         // Rounded corners (E14): what is under the corners is kept and put
         // back over the window, then the arc's edge is drawn.
         let round = effects::rounds(square_look());
-        if round {
+        if round && effects::alpha_shadows() {
+            // Round 44 (E13): the shadow darkens what is under it, a thin L
+            // right of and under the window.
+            effects::soft_shadow(s, (x, y, w, h));
+        } else if round {
             // The soft shadow (step 696): four bands, darkest under the
             // window, fading outward; no pixel is read back, so it costs
-            // the same as the hard one.
+            // the same as the hard one (the Off profile keeps it).
             for k in 0..4 {
                 s.rect(x + 2 + k, y + 3 + k, w + 4 - 2 * k, h + 5 - 2 * k, mix(pal().wall_bottom, 0, k + 1, 8));
             }
@@ -2091,8 +2122,18 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     meter(s);
     calc.draw(s);
     draw_icons(s, windows, desk.last_icon.map(|l| l.0));
+    let front = windows.iter().flatten().rev().find(|w| !w.hidden && !desk.is_screen(w) && !w.icon).map(|w| w.at);
     for w in windows.iter().flatten().filter(|w| !w.hidden && !desk.is_screen(w)) {
         w.draw(s);
+        let ((x, y), (ww, wh)) = (w.at, w.shown());
+        // Round 44: the Neo DOS window as a Galaksija screen (E33), and
+        // the windows behind dimmed with Full (E9).
+        if effects::crt() && !w.widget && w.title.starts_with(b"Neo DOS") {
+            effects::crt_lines(s, (x + 1, y + TITLE_H + 1, ww - 2, wh - TITLE_H - 2));
+        }
+        if effects::dim_inactive() && !w.icon && Some(w.at) != front {
+            effects::shade_area(s, (x, y, ww, wh), 225);
+        }
     }
     // The focus ring (step 151): three pixels of the look's accent just
     // inside the front window's edge, so the keyboard's place is plain.
@@ -11122,6 +11163,13 @@ fn neo_main() -> i64 {
                 neo_rt::EFFECTS => {
                     // Neo DOS's ENVARC:effects, or EFFECTS (step 426).
                     if effects::set(m.a0, m.a1) {
+                        desk.restyle();
+                    }
+                    add(full_at());
+                }
+                neo_rt::EYE_FX => {
+                    // Round 44: NIGHT, ZOOM and CRT from Neo DOS.
+                    if effects::set_eye(m.a0, m.a1) {
                         desk.restyle();
                     }
                     add(full_at());

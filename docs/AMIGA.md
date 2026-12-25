@@ -43,6 +43,8 @@ Not every Amiga idea needs AROS. Some go straight into NBPOS's own desk.
 
 The API layer waits until Neo runs on Genode and seL4 (decision 0001), so that it is written once, for the final kernel.
 
+**Queue of 25 December 2026** (owner: *"Put in only Scalos and the AROS API; Zune, Wanderer and DOpus can wait"*): A1 (1003) and A7 Scalos (1009) are in the coding queue after round 44 and the System 7 check (1014); A1 is built for real after Genode, Scalos on top of it. A2 to A6, A8 and A9 stay in the plan for later. See ROADMAP-1.0, *the order after the 2.5D Room*.
+
 ## Sources
 
 - Directory Opus 5, APL 1.1: [THIRD_PARTY_NOTICES](https://raw.githubusercontent.com/BlitterStudio/dopus5/master/THIRD_PARTY_NOTICES.md), [Generation Amiga, April 2026](https://www.generationamiga.com/2026/04/22/the-return-of-directory-opus-amigas-legendary-file-manager-gets-new-life/)

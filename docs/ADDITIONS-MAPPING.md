@@ -99,16 +99,16 @@ The owner said *"Add steps, update readme and other doc files"*. Every feature i
 
 ## Checked again on 25 December 2026
 
-The owner asked: *"check whether we have more planned features without a step."* The table in section 2 still says NONE in many rows, but those rows got steps 1001 to 1065 on 23 December 2026 (see "Done on 23 December 2026"). Going through the docs again, these were the only planned things left with no step; the owner then said *"Give steps to all these ideas"*, so they are now 1395 to 1404:
+The owner asked: *"check whether we have more planned features without a step."* The table in section 2 still says NONE in many rows, but those rows got steps 1001 to 1065 on 23 December 2026 (see "Done on 23 December 2026"). Going through the docs again, these were the only planned things left with no step; the owner then said *"Give steps to all these ideas"*, so they are now 1397 to 1406:
 
 | What | Where | Version | State |
 | --- | --- | --- | --- |
-| Neo System font | SYSTEM7-REFERENCE.md | 1.0 | **now step 1395** (0.1 coded) |
-| Amithlon and Umilator | ADVANCED.md | 1.2 | **step 1397** (Amithlon start) |
-| The real NBPOS in a browser tab (an x86_64 emulator in WebAssembly) | BASIC-EXPORT-PROPOSAL.md | 1.3 | **step 1398** |
-| A Neo BASIC Player on AROS | BASIC-EXPORT-PROPOSAL.md | 1.3 | **step 1399** |
-| A local adapter for the Neo Assistant, trained on your own documents | BRAIN.md | 1.2 | **step 1400** |
-| Optional classic Mac fonts in `FONTS:` (Sysfont, OFL; ChiKareGo2, CC BY) | SYSTEM7-REFERENCE.md | 1.0, if the owner wants them | **step 1396**, coded |
-| Concept hardware (Glyph lights, solar charging, E Ink NeoPocket) | CONCEPT-COMPUTER.md | concept hardware | **steps 1401 to 1403**, kept apart from the OS |
+| Neo System font | SYSTEM7-REFERENCE.md | 1.0 | **now step 1397** (0.1 coded) |
+| Amithlon and Umilator | ADVANCED.md | 1.2 | **step 1399** (Amithlon start) |
+| The real NBPOS in a browser tab (an x86_64 emulator in WebAssembly) | BASIC-EXPORT-PROPOSAL.md | 1.3 | **step 1400** |
+| A Neo BASIC Player on AROS | BASIC-EXPORT-PROPOSAL.md | 1.3 | **step 1401** |
+| A local adapter for the Neo Assistant, trained on your own documents | BRAIN.md | 1.2 | **step 1402** |
+| Optional classic Mac fonts in `FONTS:` (Sysfont, OFL; ChiKareGo2, CC BY) | SYSTEM7-REFERENCE.md | 1.0, if the owner wants them | **step 1398**, coded |
+| Concept hardware (Glyph lights, solar charging, E Ink NeoPocket) | CONCEPT-COMPUTER.md | concept hardware | **steps 1403 to 1405**, kept apart from the OS |
 
 Open questions with no step (decisions, not features): the 2.5D Room tagline, the Ask Neo motto, the nine word questions of TRANSLATION-REVIEW.md.

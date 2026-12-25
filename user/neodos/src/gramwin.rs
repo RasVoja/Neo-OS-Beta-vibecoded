@@ -198,6 +198,9 @@ struct Player {
     playing: bool,
     /// The card took the sound (false: no card, the clock still runs).
     heard: bool,
+    /// The loudest sample of the last quarter second, 0 to 100, for the
+    /// VU meter (step 996).
+    level: u32,
 }
 
 impl Player {
@@ -212,6 +215,7 @@ impl Player {
             base: 0,
             playing: false,
             heard: true,
+            level: 0,
         }
     }
 
@@ -298,6 +302,8 @@ impl Player {
             }
             let got = neo_rt::hardware(KEYBOARD, 40, &mut bytes[..2 * n]).unwrap_or(0);
             self.heard = bytes[..got.min(6)].starts_with(b"Played");
+            let peak = pcm[..n].iter().map(|v| v.unsigned_abs() as u32).max().unwrap_or(0);
+            self.level = peak * 100 / 32768;
             self.fed += neo_wave::ms(n);
         }
         true
@@ -359,6 +365,7 @@ struct View<'a> {
     at: u64,
     playing: bool,
     heard: bool,
+    level: u32,
     turn: usize,
     folder: &'a str,
     note: &'a str,
@@ -366,6 +373,56 @@ struct View<'a> {
 }
 
 const LIST_X: i32 = 300;
+/// The progress bar's width: room is left for the flip cards (step 996).
+const BAR_W: i32 = W - 32 - 112;
+const VU_X: i32 = 588;
+const VU_Y: i32 = 366;
+
+/// Sine of `deg` degrees times 1000, a table every 6 degrees.
+fn sin1000(deg: i32) -> i32 {
+    const T: [i32; 16] = [0, 105, 208, 309, 407, 500, 588, 669, 743, 809, 866, 914, 951, 978, 995, 1000];
+    let d = deg.rem_euclid(360);
+    let q = |a: i32| T[(a / 6) as usize];
+    match d {
+        0..=90 => q(d),
+        91..=180 => q(180 - d),
+        181..=270 => -q(d - 180),
+        _ => -q(360 - d),
+    }
+}
+
+/// The time as two flip cards, minutes and seconds, with the hinge line
+/// across (step 996, the analogue gadgets of Neo Kit).
+fn flip_cards(c: &Canvas, s: &Skin, ms: u64) {
+    let sec = ms / 1000;
+    let (x, y) = (W - 16 - 100, BAR_Y - 8);
+    for (k, v) in [(sec / 60).min(99), sec % 60].iter().enumerate() {
+        let cx = x + k as i32 * 52;
+        c.rect(cx, y, 48, 30, s.ink);
+        let mut d = Txt::new();
+        let _ = core::fmt::Write::write_fmt(&mut d, format_args!("{:02}", v));
+        c.text(cx + 8, y + 7, d.as_str(), 2, s.panel);
+        c.rect(cx, y + 15, 48, 1, s.muted);
+    }
+}
+
+/// A half dial with a needle (step 996): `value` of 100, the last fifth in
+/// the accent colour, as on a 1980s hi-fi deck.
+fn vu(c: &Canvas, s: &Skin, (cx, cy): (i32, i32), r: i32, value: u32) {
+    c.rect(cx - r - 4, cy - r - 4, 2 * r + 8, r + 10, s.panel);
+    c.frame(cx - r - 4, cy - r - 4, 2 * r + 8, r + 10, s.muted);
+    for i in 0..=10 {
+        let deg = 180 - i * 18;
+        let (ox, oy) = (sin1000(deg + 90), sin1000(deg));
+        let len = if i % 5 == 0 { 6 } else { 3 };
+        let ink = if i >= 8 { s.accent } else { s.ink };
+        c.line(cx + r * ox / 1000, cy - r * oy / 1000, cx + (r - len) * ox / 1000, cy - (r - len) * oy / 1000, 1, ink);
+    }
+    let deg = 180 - (value.min(100) as i32 * 180 / 100);
+    let (ox, oy) = (sin1000(deg + 90), sin1000(deg));
+    c.line(cx, cy, cx + (r - 4) * ox / 1000, cy - (r - 4) * oy / 1000, 2, if value >= 80 { s.accent } else { s.ink });
+    c.text(cx - 8, cy - r + 9, "VU", 1, s.muted);
+}
 const BAR_Y: i32 = 300;
 const BTN_Y: i32 = 330;
 const BTN_H: i32 = 26;
@@ -449,9 +506,9 @@ fn draw(c: &Canvas, v: &View, s: &Skin) {
     }
     // The progress bar and the time.
     let total = v.playing_index.and_then(|i| v.tracks.get(i)).map_or(0, |t| t.ms);
-    c.rect(16, BAR_Y, W - 32, 10, s.panel);
-    c.frame(16, BAR_Y, W - 32, 10, s.muted);
-    if let Some(w) = (v.at.min(total) * (W as u64 - 34)).checked_div(total) {
+    c.rect(16, BAR_Y, BAR_W, 10, s.panel);
+    c.frame(16, BAR_Y, BAR_W, 10, s.muted);
+    if let Some(w) = (v.at.min(total) * (BAR_W as u64 - 2)).checked_div(total) {
         let w = w as i32;
         c.rect(17, BAR_Y + 1, w, 8, s.accent);
     }
@@ -469,6 +526,9 @@ fn draw(c: &Canvas, v: &View, s: &Skin) {
             s.muted,
         );
     }
+    // Step 996: the time on flip cards and a VU meter with a needle.
+    flip_cards(c, s, v.at);
+    vu(c, s, (VU_X, VU_Y), 30, if v.playing { v.level } else { 0 });
     // The buttons.
     for (x, w, label, _) in buttons(v.playing).iter() {
         c.rect(*x, BTN_Y, *w, BTN_H, s.panel);
@@ -593,6 +653,7 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
                 at: player.at(),
                 playing: player.playing,
                 heard: player.heard,
+                level: player.level,
                 turn,
                 folder: folder.as_str(),
                 note,
