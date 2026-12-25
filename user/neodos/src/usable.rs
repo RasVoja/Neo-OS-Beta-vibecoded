@@ -703,6 +703,10 @@ fn kind_fits(kind: &str, name: &str) -> bool {
 }
 
 pub fn find_all(shell: &Shell, arg: &str) {
+    // Step 1423: Win+Space answers a sum or a conversion first.
+    if crate::sums::quick(arg) {
+        return;
+    }
     let mut plain = crate::Txt::new();
     let filt = filters(arg, &mut plain);
     let filtered = !filt.kind.is_empty() || filt.min_kib > 0 || filt.vol.is_some() || filt.days > 0;

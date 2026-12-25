@@ -605,6 +605,23 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ef. Sums, units and Today (25 December 2026, round 58)
+
+About 3 minutes in Neo DOS; Neo installed on the disk (DH0: must be writable).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `CALC 15 % of 2400`, then `CALC 10/4` and `CALC 2^10` | *360*, *2.5* (on a Serbian desk *2,5*), *1024* |
+| 2 | `CONVERT 5 inches TO cm`, then `CONVERT 72 F TO C` | *5 in = 12.7 cm*, *72 °F = 22.2222 °C* |
+| 3 | `CONVERT 10 EUR TO RSD` | *No rate for EUR*, and how to type one; nothing is fetched from the network |
+| 4 | `RATE EUR 117,2`, then `CONVERT 10 EUR TO RSD` and `RATE` | *10 EUR = 1172 RSD*, then the list with your rate |
+| 5 | Win+Space, type `2+2*3`, Enter | *= 8 (on the clipboard)*; Ctrl+V in Quill pastes 8 |
+| 6 | `TODAY ADD call the bank WITH DH0:Documents/proba.md`, `TODAY ADD buy bread`, `TODAY PIN 2` | `TODAY` shows the date, *buy bread* pinned on top, the bank task with its file, and the recent work (photo) |
+| 7 | `TODAY OPEN 2` | Quill opens proba.md |
+| 8 | `TODAY DONE 1`, then `TODAY CLEAR`; restart and `TODAY` again | the done task goes away; the rest are still there after the restart |
+
+Same as a list: 1) CALC with %, decimals and ^; 2) CONVERT units; 3) no rate; 4) RATE and money; 5) a sum in Win+Space; 6) TODAY with tasks; 7) TODAY OPEN; 8) DONE, CLEAR and a restart.
+
 ## 4ee. All windows at a glance (25 December 2026, round 57)
 
 About 2 minutes on the desk; open two or three programs first (Quill, Gramophone, Neo DOS).

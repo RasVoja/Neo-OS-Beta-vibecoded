@@ -765,6 +765,22 @@ input=""
 expect "^14"
 expect "^17"
 expect "^CALC <sum>, for example"
+# Step 1423: decimals, percent, units, rates typed by hand, DO answers;
+# step 1425: TODAY keeps tasks with their files in DH0:system/today.list.
+input='calc 15 %% of 2400\rcalc 10/4\rconvert 5 inches to cm\rconvert 72 F to C\rconvert 10 EUR to RSD\rrate EUR 117,2\rconvert 10 EUR to RSD\rdo 2^10\rtoday add call the bank with DH0:a.txt\rtoday add buy bread\rtoday pin 2\rtoday\rtoday done 1\rtoday clear\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "CALC 1423: exit status $status, expected 33"
+expect "^360"
+expect "^2.5"
+expect "^5 in = 12.7 cm"
+expect "^72 °F = 22.2222 °C"
+expect "^No rate for EUR. Neo never fetches one"
+expect "^10 EUR = 1172 RSD"
+expect "^= 1024 "
+expect "^   1. \[\*\] buy bread"
+expect "^   2. \[ \] call the bank   (with DH0:a.txt)"
+expect "^Done tasks put away: 1"
 # KIT (step 222): the Neo Kit list over 100 000 rows, sorted, found, drawn.
 input='ver\rkit\rkit mil\rendcli\r'
 boot "neo.shell"

@@ -145,6 +145,10 @@ fn score(verb: &Verb, words: &str) -> usize {
 
 /// `DO <words>`: opens what fits best; with no words, the list.
 pub fn command(arg: &str) {
+    // Step 1423: a sum or a conversion is answered at once.
+    if crate::sums::quick(arg) {
+        return;
+    }
     let mut b = [0u8; 160];
     let words = plain(arg.trim(), &mut b);
     if words.is_empty() {

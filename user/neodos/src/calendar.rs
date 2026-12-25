@@ -224,6 +224,11 @@ pub fn command(arg: &str) {
     }
 }
 
+/// The day's line for TODAY (step 1425): date, holiday or working day.
+pub fn today_line() {
+    show("day");
+}
+
 fn show(arg: &str) {
     let now = neo_rt::clock();
     let (ty, tm, td, h, _, _) = from_unix(now);
