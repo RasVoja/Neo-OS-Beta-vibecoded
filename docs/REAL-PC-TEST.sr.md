@@ -605,6 +605,24 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4do. Gramofon u svom prozoru, režim Disk (25. decembar 2026, runda 43)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na stolu, sa zvukom preko HDMI-ja ili zvučnika.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Kopiraj dva ili tri WAV fajla (muzika, bilo koja brzina) u `DH0:Music/` (sa stika: `COPY USB0:<fajl>.wav DH0:Music/`) | fajlovi su tu (`DIR DH0:Music/`) |
+| 2 | Traka menija › Programi › Gramofon › *Gramofon · Disk (prozor)* | prozor sa diskom levo i pesmama sa dužinama desno (slika) |
+| 3 | Strelica dole, Enter | muzika svira; oznaka na disku se vrti, traka i vreme idu |
+| 4 | Razmak, sačekaj, Razmak | muzika staje odmah, pa nastavlja sa istog mesta |
+| 5 | N, pa strelica desno dva puta | sledeća pesma; pa 10 sekundi napred |
+| 6 | Klik na *N sled. >\|* i *[] S stop* | sledeća pesma; pa staje |
+| 7 | F1, Esc, pa F2, Esc | kratka pomoć, pa priručnik preko prozora; Esc zatvara samo njih |
+| 8 | Pusti pesmu, sačekaj 20 s, Esc; otvori Gramofon opet, Enter | nastavlja od otprilike iste sekunde |
+| 9 | `GRAMOFON SKIN CD32`, otvori ga opet | plave i zlatne boje |
+
+Isto kao spisak: 1) WAV fajlovi u DH0:Music/; 2) prozor iz menija; 3) Enter pušta; 4) Razmak odmah pauzira; 5) N i strelice; 6) dugmad; 7) F1 i F2; 8) mesto se pamti; 9) koža.
+
 ## 4dn. Priručnik u Peru i NeoFilm-u (25. decembar 2026, runda 42)
 
 Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 3 minuta, na radnom stolu.
