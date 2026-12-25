@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4eb. Meniji koji uče, bez skrivanja (25. decembar 2026, runda 54)
+
+Oko 3 minuta na stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Neo › Računar › Ovaj računar, dvaput | pokrene se svaki put |
+| 2 | Ponovo otvori meni Neo | na vrhu *Omiljeno · složeno za tebe* sa *Ovaj računar*, pa *Uobičajen red (meniji ne uče)*, pa *Sve, uobičajenim redom*: svaka stavka i dalje na svom mestu (slika) |
+| 3 | Klikni *Uobičajen red* | Neo DOS pokaže `menus learn off`; meni je kao uvek |
+| 4 | `MENIJI UCI DA`, pa `MENIJI ISPOCETKA` | učenje se vraća, omiljeno kreće iznova |
+
+Isto kao spisak: 1) Ovaj računar dvaput; 2) meni Neo; 3) Uobičajen red; 4) MENIJI UCI DA i MENIJI ISPOCETKA.
+
 ## 4ea. Nazad gde si stao posle nestanka struje (25. decembar 2026, runda 53)
 
 **Zapiši BitLocker ključ pre testa.** Oko 4 minuta; Neo instaliran na disk (DH0: mora da se može pisati).

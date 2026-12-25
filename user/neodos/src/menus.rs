@@ -205,3 +205,68 @@ fn fmt(v: u64, buf: &mut [u8; 20]) -> &str {
     }
     core::str::from_utf8(&buf[i..]).unwrap_or("0")
 }
+
+/// `MENUS LEARN ON|OFF`, `MENUS RESET` (SR `MENIJI UCI DA|NE`, `MENIJI
+/// ISPOCETKA`; step 1414): menus that learn, without hiding. The items
+/// used most go to the top under *Favourites · sorted for you*, and every
+/// item also stays in its usual place below; *Usual order* in the menu
+/// turns the learning off in one click. ON keeps the favourites you had
+/// (3 if none), OFF is `MENU SET FAVS 0`, RESET forgets what was counted.
+/// Inspired by: the adaptive menus of Office 2000 (Microsoft, 1999),
+/// turned round: nothing is ever hidden.
+pub fn learn(arg: &str) {
+    let mut w = arg.split_whitespace();
+    let first = w.next().unwrap_or("");
+    let second = w.next().unwrap_or("");
+    let is = |x: &str, names: &[&str]| names.iter().any(|n| x.eq_ignore_ascii_case(n));
+    if is(first, &["reset", "ispocetka", "ispočetka"]) {
+        neo_rt::tell_desk(neo_rt::MENU_PREFS, 8, 0);
+        println!(
+            "{}",
+            tr(
+                "Meniji su zaboravili šta si koristio; omiljeno se puni iznova.",
+                "The menus forgot what you used; the favourites fill up again."
+            )
+        );
+        return;
+    }
+    if is(first, &["learn", "uci", "uči"]) {
+        let on = if is(second, &["on", "da", "yes", "1"]) {
+            true
+        } else if is(second, &["off", "ne", "no", "0"]) {
+            false
+        } else {
+            println!("MENUS LEARN ON|OFF  (MENIJI UCI DA|NE)");
+            return;
+        };
+        let favs = if on { ["3", "1", "2", "3", "4", "5"][value(5).min(5) as usize] } else { "0" };
+        save("menufavs", favs);
+        neo_rt::tell_desk(neo_rt::MENU_PREFS, 6, favs.parse().unwrap_or(0));
+        if on {
+            println!(
+                "{} {}",
+                tr(
+                    "Meniji uče: najkorišćenije stavke na vrhu, mesta:",
+                    "The menus learn: the items used most on top, places:"
+                ),
+                favs
+            );
+        } else {
+            println!(
+                "{}",
+                tr(
+                    "Meniji su uobičajenim redom; MENIJI UCI DA vraća učenje.",
+                    "The menus are in the usual order; MENUS LEARN ON brings the learning back."
+                )
+            );
+        }
+        return;
+    }
+    let favs = value(5);
+    if favs > 0 {
+        println!("{} {}", tr("Meniji uče: da, mesta na vrhu:", "The menus learn: yes, places on top:"), favs);
+    } else {
+        println!("{}", tr("Meniji uče: ne (uobičajen red).", "The menus learn: no (usual order)."));
+    }
+    println!("MENUS LEARN ON|OFF | MENUS RESET");
+}

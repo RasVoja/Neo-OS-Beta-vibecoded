@@ -3318,7 +3318,7 @@ fresh_disk
 input='echo QUILL DH0:pismo.md 3 > DH0:system/session.list\rendcli\r'
 boot "neo.shell"
 [ "$status" -eq 33 ] || fail "step 1418 (session list): exit status $status, expected 33"
-input='session\rsession forget\rsession\rendcli\r'
+input='session\rsession forget\rsession\rmenus learn off\rmenus\rmenus reset\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "step 1418 (SESSION): exit status $status, expected 33"
@@ -3326,6 +3326,9 @@ expect "^Left open last time: 1 documents."
 expect "^  DH0:pismo.md (cursor at byte 3)"
 expect "^The session list is cleared, entries: 1"
 expect "^The session is empty"
+# Step 1414: menus that learn, off and back to the usual order.
+expect "^The menus learn: no (usual order)."
+expect "^The menus forgot what you used"
 # Round 18: Quill without saving (1232), the front row (1203), FX TEST
 # (1261).
 fresh_disk
