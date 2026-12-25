@@ -684,11 +684,12 @@ pub fn desk_test() -> (bool, String) {
     neo(b'f');
     ok &= check("window again", crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) == teal && desk_above()));
 
-    // 129 and 130: Win+H minimizes it (it slides into the Bar), Win+Tab
-    // brings it back (it slides out), Win+W closes it.
+    // 129 and 130: Win+H minimizes it (it slides into the Bar), Alt+Tab
+    // (the quick switch, 0x15 since step 1421 gave Win+Tab the view of all
+    // windows) brings it back (it slides out), Win+W closes it.
     neo(b'h');
     ok &= check("minimized", crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) != teal));
-    neo(b'\t');
+    neo(0x15);
     ok &= check("back", crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) == teal));
     neo(b'w');
     let code = process::wait(id);
