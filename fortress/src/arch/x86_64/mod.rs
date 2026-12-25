@@ -255,14 +255,24 @@ const FPU_AREA: usize = 4096;
 static XCR0: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
 
 impl FpuState {
-    /// The state after reset: x87 control 0x037F, MXCSR 0x1F80 (all
-    /// exceptions masked), every register zero; the XSAVE header is zero,
-    /// so XRSTOR starts the AVX registers at zero too.
-    pub fn fresh() -> Self {
-        let mut b = [0u8; FPU_AREA];
-        b[0..2].copy_from_slice(&0x037Fu16.to_le_bytes());
-        b[24..28].copy_from_slice(&0x1F80u32.to_le_bytes());
-        FpuState(b)
+    /// The state after reset, made straight on the heap: x87 control
+    /// 0x037F, MXCSR 0x1F80 (all exceptions masked), every register zero;
+    /// the XSAVE header is zero, so XRSTOR starts the AVX registers at
+    /// zero too. Not built on the stack: 4 KiB built on the stack
+    /// and then moved overflowed the small boot stack with some compiler
+    /// versions (CI, 25 December 2026, in the scheduler self-test).
+    pub fn boxed() -> alloc::boxed::Box<Self> {
+        let layout = core::alloc::Layout::new::<FpuState>();
+        unsafe {
+            let p = alloc::alloc::alloc_zeroed(layout) as *mut FpuState;
+            if p.is_null() {
+                alloc::alloc::handle_alloc_error(layout);
+            }
+            let b = p as *mut u8;
+            b.cast::<u16>().write(0x037F);
+            b.add(24).cast::<u32>().write(0x1F80);
+            alloc::boxed::Box::from_raw(p)
+        }
     }
 }
 

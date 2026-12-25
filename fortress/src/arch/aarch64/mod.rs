@@ -262,8 +262,8 @@ pub fn cpu() -> usize {
 pub struct FpuState;
 
 impl FpuState {
-    pub fn fresh() -> Self {
-        FpuState
+    pub fn boxed() -> alloc::boxed::Box<Self> {
+        alloc::boxed::Box::new(FpuState)
     }
 }
 

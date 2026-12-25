@@ -94,7 +94,7 @@ pub fn init() {
         born: 0,
         break_pending: false,
         paused: false,
-        fpu: Box::new(arch::FpuState::fresh()),
+        fpu: arch::FpuState::boxed(),
     });
     *SCHED.lock() = Some(Scheduler {
         threads: alloc::vec![boot],
@@ -153,7 +153,7 @@ fn spawn_inner(name: &'static str, entry: fn(), process: Option<Box<Process>>) -
         born: TICKS.load(Ordering::Relaxed),
         break_pending: false,
         paused: false,
-        fpu: Box::new(arch::FpuState::fresh()),
+        fpu: arch::FpuState::boxed(),
     }));
     id
 }
