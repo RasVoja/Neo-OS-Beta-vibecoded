@@ -4351,7 +4351,8 @@ static MENU_HIDE: AtomicU64 = AtomicU64::new(0);
 static MBAR_SUB: AtomicU64 = AtomicU64::new(0);
 /// How often each group item was chosen since the start (k * 16 + i), for
 /// the favourites.
-static FAV_USE: [core::sync::atomic::AtomicU8; 21 * 16] = [const { core::sync::atomic::AtomicU8::new(0) }; 21 * 16];
+static FAV_USE: [core::sync::atomic::AtomicU8; MGROUPS.len() * 16] =
+    [const { core::sync::atomic::AtomicU8::new(0) }; MGROUPS.len() * 16];
 const NO_FAV: u16 = u16::MAX;
 
 /// One row of a pulled-down menu: an item (with its place among the group

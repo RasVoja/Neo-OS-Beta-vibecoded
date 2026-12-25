@@ -33,16 +33,28 @@ Sve u grupama 1 do 5 je **[1.0]**: softver za obične x86_64 i ARM računare, be
 
 ## Gde smo
 
+Osveženo 25. decembra 2026, na prekretnici od 5 % (ISO S-180, build 27f08a2, runde 1 do 60).
+
 ```
-Urađeni koraci kodiranja:  138 od 443 planiranih   [##################----------------------------------]  36 %
-Urađen posao:              oko 45,1 č-m od procene od 5 350 č-m za 1.0   [#---------]  0,84 %
+Urađen posao:  oko 268 č-m od procene od 5 350 č-m za 1.0   [#####---------------------------------------------]  5,0 %
+Ostalo:        oko 5 082 č-m (95 %)
+Sledeći cilj:  10 % (535 č-m), po vlasnikovom planu u blokovima (test mašina, meniji i fluidan sto, mekši sto, MorphOS, osnova prozora, Pero i NeoFilm, Gramofon, DreamCatcher, Putnik, Arc)
 ```
 
-Korak 138 (Restart) je gotov (PR #121); koraci 139 do 147 slede u istoj seriji. Po želji vlasnika **ICE Look ide napred**: koraci 148 i 149 (jednostavan izbor izgleda, pa ICE Look kao prvi izgled u njemu) dolaze odmah posle te serije, mnogo pre uređivača tema.
+| Oblast | Šta sada radi (prvi delovi gde nije celo) | Provereno |
+| --- | --- | --- |
+| Jezgro i pokretanje | Tvrđava na x86_64 (AArch64 samo u QEMU-u), BIOS i UEFI, Secure Boot sa našim ključem, SMP, NX/SMEP/UMIP, zidovi heap-a, topli restart, meni za start, profil Minimum | QEMU i CI; vlasnikov Threadripper za ISO-e do S-174 |
+| Diskovi, USB, mreža | NVMe (svi diskovi), SATA, USB 2/3 sa UAS-om, stikovi sa FAT/exFAT, čitanje NTFS-a, ISO slike, Intel e1000/igb/igc, Realtek, Marvell AQC113 prvi deo | QEMU; pravi PC delimično (liste 4du do 4dy čekaju) |
+| Radni sto | prozori, traka menija sa grupama, meni na desni klik svuda, Traka, pločice, 30 izgleda, efekti na procesoru, Snap i četiri rasporeda, svi prozori odjednom (Win+Tab), traka stanja, 125 i 150 % | QEMU sa slikama ekrana |
+| Neo DOS i Neo BASIC | oko 370 naredbi (575 imena sa srpskim), skripte, cevi, istorija, Tab, Neo BASIC sa srpskim rečima i Neo Kit objektima | boot test (svaka runda) |
+| Programi | Pero (Markdown, izvoz, dugmad, Otvori i Sačuvaj kao, pravopis), NeoFilm (svoj prozor, naslovi, vodiči), Gramofon (Disk), Soba 2.5D, Arena 22, Kalendar, Tablica, Danas, računanje i jedinice, lista Testera | QEMU; Pero i Gramofon delimično na pravom PC-ju |
+| Čuvanje rada | INSTALL i INSTALL UPDATE u mestu, bekap i vraćanje, podešavanja sa verzijama, sesija posle nestanka struje, poništavanje umesto pitanja | pravi PC (S-163) i QEMU |
+
+Pravila koja važe celim putem: SR i EN zajedno, lako na vrhu i moć ispod, tri načina za svaki posao (grafika, DOS, BASIC), ništa skriveno u menijima koji uče, bez AI iz oblaka.
 
 ## Redosled rada
 
-Pravilo za redosled: **prvo ono što smeta testiranju na vlasnikovom računaru** (AMD Threadripper PRO 3945WX, ASUS WRX80, 64 GB, Intel Arc B580, 1920 x 1080), **zatim ono što traži prvi ISO sa stolom, Dijanom i osnovnim programima**, zatim čuvanje podataka i pomoć, zatim izgledi, pa napredne i moderne ideje. Korak iz kasnije grupe može ranije kad je mali i kad ga nešto iz ranije grupe traži.
+Pravilo za redosled: **prvo ono što smeta testiranju na vlasnikovom računaru** (AMD Threadripper PRO 3945WX, ASRock WRX80 Creator R2.0, 64 GB, Intel Arc B580, 1920 x 1080), **zatim ono što traži prvi ISO sa stolom, Dijanom i osnovnim programima**, zatim čuvanje podataka i pomoć, zatim izgledi, pa napredne i moderne ideje. Korak iz kasnije grupe može ranije kad je mali i kad ga nešto iz ranije grupe traži.
 
 | # | Grupa | Koraci | Oko | Stanje |
 | --- | --- | --- | --- | --- |

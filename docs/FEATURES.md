@@ -1,6 +1,6 @@
 # NBPOS feature list
 
-**English** · [Srpski](FEATURES.sr.md) · Updated 29 November 2026
+**English** · [Srpski](FEATURES.sr.md) · Updated 25 December 2026
 
 One page with everything NBPOS (Neo Boing Platinum OS) does or plans to do, tagged by scope. Details live in [STATUS.md](STATUS.md) (milestones), the specification (PDF) and the plan pages linked at the end.
 
@@ -18,15 +18,17 @@ Rule for the tags: anything that does not need Neo hardware gets the version it 
 
 ## At a glance
 
+Updated 25 December 2026, at 5 % of the 1.0 work (ISO S-180). First parts count as [done] where you can use them today; the rest of the step stays [1.0].
+
 | Area | [done] | [next] | [1.0] |
 | --- | --- | --- | --- |
-| Kernel and programs | Fortress on x86_64 and AArch64, user programs, ports, capabilities | Genode on seL4 | Renewal, Chronos, Lock |
-| Boot and drivers | ISO for BIOS and UEFI, GOP desk, USB keyboard and mouse, PCI, ACPI | First boot on real PCs | Network services (web view, remote folders, SMB, WebDAV), drivers only for found devices, network, sound, storage, Raspberry Pi 5 (main ARM target) and Pi 4 |
-| Desktop | First window, Clock, Meter and Calculator tiles, Dijana, Neo DOS 0.6 | Compositor, Tiles, Shelf and Bar | Neo Kit, Neo Silver, First Desk, live language switch, Open Translation |
-| Apps | | | Cabinet Pro, Album (gThumb), NeoFilm (Kdenlive), NeoPhoto (GIMP and Inkscape), DreamCatcher, Channel (FreeTube), Meeting (Jitsi), Broadcast (OBS), Decks (Mixxx), office, mail, web |
-| Games | | | Neo's own games (with School Bell), Flatpak games, Arcade (MAME, DOSBox, ScummVM, RetroArch, ZX Spectrum) |
-| Music | | | HippoPlayer, qBittorrent, Hydrogen, tracker, beatmaker |
-| Help | Beta manual, HTML and PDF guide | | Help program, F1, pictures of the real screen |
+| Kernel and programs | Fortress on x86_64 (AArch64 in QEMU), SMP, NX/SMEP/UMIP, heap walls, SSE per thread, warm restart, the Minimum profile, Grim Reaper | Genode on seL4 | Renewal, Chronos, Lock |
+| Boot and drivers | ISO for BIOS and UEFI, Secure Boot with our key, NVMe, SATA, USB 2/3 with UAS, sticks with FAT/exFAT, NTFS read, USB sound, Intel and Realtek LAN | The test machine (mouse, sound, every USB port, Marvell LAN), Arc display | Arc graphics driver, Wi-Fi, Bluetooth, network services |
+| Desktop | Windows, menu bar with groups, right-click menus, Bar, tiles, 30 looks, eye candy on the processor, Snap and layouts, all windows at a glance, status strip, Neo DOS 0.7 (about 370 commands) and Neo BASIC | Gestures, the softer desk, the window base (Neo Kit) | Neo Kit whole, live language switch, Open Translation |
+| Apps | Quill, NeoFilm (own window), Gramophone (Disc), the Room 2.5D, Calendar, Sheet, Today, sums and units, the Tester's list, Installer | Quill and NeoFilm to the end of 1.0, Gramophone and music | DreamCatcher, Voyager, Cinema, NeoPhoto, Album, the Linux box apps |
+| Games | Arena 22 (first part) | | Neo's own games, Flatpak games, Arcade |
+| Music | Gramophone plays WAV, Wave edits, tracker rows, samples | Piano roll, mixer, radio, mini player | HippoPlayer, Hydrogen, beatmaker |
+| Help | F1 and F2 (manual) inside programs, HELP, MANUAL and LEARN in Neo DOS, beta manual | Help for every program in its round | Help program with pictures of the real screen |
 
 ## 1. Works now [done]
 
@@ -79,9 +81,16 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serb
 
 ## 2. Being built [next]
 
-- First boot on real PCs (see [BUILD-ISO.md](BUILD-ISO.md)).
-- Genode on seL4: wake-up by signal, shared memory, handles in messages, then Neo DOS.
-- Desktop: the rest of the compositor (then screen drag and window slide), more tiles, resizing windows, Shelf and Bar, drag and drop, Neo menu, command palette, then the Neo Silver look.
+The order is the owner's plan from 5 % to 10 % (blocks, see [ROADMAP-1.0.md](ROADMAP-1.0.md#where-we-are)):
+
+| Block | What |
+| --- | --- |
+| 1 | The test machine: mouse, sound over HDMI and the board, every USB port, the Marvell LAN, CPU profiles |
+| 2 | Menus, gestures and the fluid desk (the 100 ms rule, the Do… box, undo instead of questions) |
+| 3 | The softer desk: Candy, Night neon, Kids soft, desk icons and the Bin |
+| 4 to 6 | MorphOS ideas, the window base (Neo Kit), Quill and NeoFilm to the end of 1.0 |
+| 7 to 11 | Gramophone and music, DreamCatcher, Voyager, Cinema and photos, help |
+| 12 to 16 | System 7 check, AROS and Scalos parts, the Linux box, the Arc display and graphics driver, Bluetooth, print and scan |
 
 ## 3. Planned for 1.0 and later [1.0]
 

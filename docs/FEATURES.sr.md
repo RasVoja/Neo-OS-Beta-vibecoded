@@ -1,6 +1,6 @@
 # NBPOS lista mogućnosti
 
-[English](FEATURES.md) · **Srpski** · Ažurirano 29. novembra 2026.
+[English](FEATURES.md) · **Srpski** · Ažurirano 25. decembra 2026.
 
 Jedna strana sa svim što NBPOS (Neo Boing Platinum OS) radi ili planira, sa oznakom obima. Detalji su u [STATUS.sr.md](STATUS.sr.md) (etape), specifikaciji (PDF) i stranama plana na kraju.
 
@@ -18,15 +18,17 @@ Pravilo za oznake: sve što ne traži Neo hardver dobija verziju za koju je plan
 
 ## Na prvi pogled
 
+Osveženo 25. decembra 2026, na 5 % posla za 1.0 (ISO S-180). Prvi delovi se broje kao [gotovo] kad se danas mogu koristiti; ostatak koraka ostaje [1.0].
+
 | Oblast | [gotovo] | [u izradi] | [1.0] |
 | --- | --- | --- | --- |
-| Jezgro i programi | Tvrđava na x86_64 i AArch64, korisnički programi, portovi, ovlašćenja | Genode na seL4 | Obnova, Hronos, Brava |
-| Pokretanje i drajveri | ISO za BIOS i UEFI, sto na GOP ekranu, USB tastatura i miš, PCI, ACPI | Prvo paljenje na pravim PC-jima | Mrežni servisi (prikaz veba, udaljeni folderi, SMB, WebDAV), drajveri samo za nađene uređaje, mreža, zvuk, diskovi, Raspberry Pi 5 (glavni ARM cilj) i Pi 4 |
-| Radna površina | Prvi prozor, pločice Sat, Merač i Kalkulator, Dijana, Neo DOS 0.6 | Kompozitor, Pločice, Polica i Traka | Neo Kit, Neo Srebro, Prvi Sto, promena jezika u radu, Otvoreni prevod |
-| Programi | | | Ormar Pro, Album (gThumb), NeoFilm (Kdenlive), NeoPhoto (GIMP i Inkscape), DreamCatcher, Kanal (FreeTube), Sastanak (Jitsi), Emisija (OBS), DJ pult (Mixxx), kancelarija, pošta, veb |
-| Igre | | | Naše Neo igre (sa Školskim zvonom), Flatpak igre, Arkada (MAME, DOSBox, ScummVM, RetroArch, ZX Spectrum) |
-| Muzika | | | HippoPlayer, qBittorrent, Hydrogen, treker, beatmaker |
-| Pomoć | Beta priručnik, HTML i PDF vodič | | Program Pomoć, F1, slike pravog ekrana |
+| Jezgro i programi | Tvrđava na x86_64 (AArch64 u QEMU-u), SMP, NX/SMEP/UMIP, zidovi heap-a, SSE po niti, topli restart, profil Minimum, Kosač | Genode na seL4 | Obnova, Hronos, Brava |
+| Pokretanje i drajveri | ISO za BIOS i UEFI, Secure Boot sa našim ključem, NVMe, SATA, USB 2/3 sa UAS-om, stikovi sa FAT/exFAT, čitanje NTFS-a, USB zvuk, Intel i Realtek LAN | Test mašina (miš, zvuk, svaki USB port, Marvell LAN), Arc ekran | Arc grafički drajver, Wi-Fi, Bluetooth, mrežne usluge |
+| Radna površina | Prozori, traka menija sa grupama, meni na desni klik, Traka, pločice, 30 izgleda, efekti na procesoru, Snap i rasporedi, svi prozori odjednom, traka stanja, Neo DOS 0.7 (oko 370 naredbi) i Neo BASIC | Gestovi, mekši sto, osnova prozora (Neo Kit) | ceo Neo Kit, promena jezika uživo, Otvoreni prevod |
+| Programi | Pero, NeoFilm (svoj prozor), Gramofon (Disk), Soba 2.5D, Kalendar, Tablica, Danas, računanje i jedinice, lista Testera, Instaler | Pero i NeoFilm do kraja 1.0, Gramofon i muzika | DreamCatcher, Putnik, Bioskop, NeoPhoto, Album, programi Linux kutije |
+| Igre | Arena 22 (prvi deo) | | Naše Neo igre, Flatpak igre, Arkada |
+| Muzika | Gramofon pušta WAV, Talas uređuje, redovi trekera, semplovi | Klavirski valjak, mikseta, radio, mali plejer | HippoPlayer, Hydrogen, beatmaker |
+| Pomoć | F1 i F2 (uputstvo) u programima, HELP, MANUAL i LEARN u Neo DOS-u, beta priručnik | Pomoć za svaki program u njegovoj rundi | Program Pomoć sa slikama pravog ekrana |
 
 ## 1. Radi danas [gotovo]
 
@@ -79,9 +81,16 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska
 
 ## 2. U izradi [u izradi]
 
-- Prvo paljenje na pravim PC-jevima (vidi [BUILD-ISO.sr.md](BUILD-ISO.sr.md)).
-- Genode na seL4: buđenje signalom, deljena memorija, ručke u porukama, zatim Neo DOS.
-- Radna površina: ostatak kompozitora (zatim povuci ekran i klizanje prozora), još pločica, menjanje veličine prozora, Polica i Traka, prevlačenje, Neo meni, komandna paleta, pa izgled Neo Srebro.
+Redosled je vlasnikov plan od 5 % do 10 % (blokovi, vidi [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md#gde-smo)):
+
+| Blok | Šta |
+| --- | --- |
+| 1 | Test mašina: miš, zvuk preko HDMI-ja i ploče, svaki USB port, Marvell LAN, CPU profili |
+| 2 | Meniji, gestovi i fluidan sto (pravilo od 100 ms, polje Uradi…, poništavanje umesto pitanja) |
+| 3 | Mekši sto: Candy, Noćni neon, Meko za decu, ikone na stolu i Kanta |
+| 4 do 6 | Ideje iz MorphOS-a, osnova prozora (Neo Kit), Pero i NeoFilm do kraja 1.0 |
+| 7 do 11 | Gramofon i muzika, DreamCatcher, Putnik, Bioskop i fotografije, pomoć |
+| 12 do 16 | Provera System 7, delovi AROS-a i Scalos-a, Linux kutija, Arc ekran i grafički drajver, Bluetooth, štampa i skeniranje |
 
 ## 3. Planirano za 1.0 i kasnije [1.0]
 

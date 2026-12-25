@@ -1,10 +1,24 @@
 # Neo Boing Platinum OS: status and targets
 
-**English** · [Srpski](STATUS.sr.md) · Updated 30 November 2026
+**English** · [Srpski](STATUS.sr.md) · Updated 25 December 2026 (5 % milestone)
 
 > **Ease of look, ease of feel, ease of work, and real fun.** (the official leitmotiv) · *Just open the toolbox and work.* · *The best files are yours to view, use and make.* · *Jack of all trades.*
 
 This page tracks what is done and what is planned, area by area. It also sets the **contribution threshold**: the point at which the code moves from the private working repository into this one, so that others can build it, run it and add to it. The threshold was reached on 18 November 2026, and development continues here.
+
+## At 5 % (25 December 2026)
+
+About 268 of the 5 350 person-months of 1.0 are done (5.0 %), in 60 coding rounds; the test ISO is S-180 (build 27f08a2). The table of what works now, area by area, is in [ROADMAP-1.0.md, *Where we are*](ROADMAP-1.0.md#where-we-are); the round by round log is [PROGRESS.md](PROGRESS.md). The milestone table below keeps its tags; M1 and much of M2 and M3 now have first parts, while the move to Genode, the Arc graphics driver, the Linux box and the browser are still ahead.
+
+| Next blocks to 10 % (the owner's plan) | About |
+| --- | --- |
+| The test machine (mouse, sound, LAN, every USB port) and its fixes | 14 pm |
+| Menus, gestures and the fluid desk; the softer desk | 20 pm |
+| MorphOS ideas, the window base (Neo Kit), Quill and NeoFilm to the end of 1.0 | 46 pm |
+| Gramophone and music, DreamCatcher, Voyager, Cinema and photos | 48 pm |
+| Help for the programs, System 7 check, AROS and Scalos parts, the Linux box first part | 35 pm |
+| The Arc display and graphics driver | 78 pm |
+| Bluetooth, print and scan; promotion at 10 % | 11.5 pm |
 
 ## Tags
 

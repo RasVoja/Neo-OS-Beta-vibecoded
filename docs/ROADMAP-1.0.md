@@ -33,16 +33,28 @@ Everything in groups 1 to 5 is **[1.0]**: software for ordinary x86_64 and ARM c
 
 ## Where we are
 
+Updated 25 December 2026, at the 5 % milestone (ISO S-180, build 27f08a2, rounds 1 to 60).
+
 ```
-Coding steps done:  138 of 443 planned   [##################----------------------------------]  36 %
-Work done:          about 45.1 pm of the 5 350 pm estimate for 1.0   [#---------]  0.84 %
+Work done:   about 268 pm of the 5 350 pm estimate for 1.0   [#####---------------------------------------------]  5.0 %
+Left:        about 5 082 pm (95 %)
+Next goal:   10 % (535 pm), by the owner's plan in blocks (the test machine, menus and the fluid desk, the softer desk, MorphOS, the window base, Quill and NeoFilm, Gramophone, DreamCatcher, Voyager, Arc)
 ```
 
-Step 138 (Restart) is done (PR #121); steps 139 to 147 follow in the same coding batch. On the owner's wish the **ICE Look moves forward**: steps 148 and 149 (a simple look chooser, then the ICE Look as its first look) come right after that batch, long before the theme editor.
+| Area | What works now (first parts where not whole) | Tested |
+| --- | --- | --- |
+| Kernel and start | Fortress on x86_64 (AArch64 in QEMU only), BIOS and UEFI, Secure Boot with our key, SMP, NX/SMEP/UMIP, the heap walls, warm restart, the start menu, the Minimum profile | QEMU and CI; the owner's Threadripper for the ISOs up to S-174 |
+| Disks, USB, network | NVMe (all drives), SATA, USB 2/3 with UAS, sticks with FAT/exFAT, NTFS read, ISO images, Intel e1000/igb/igc, Realtek, Marvell AQC113 first part | QEMU; real PC partly (lists 4du to 4dy wait) |
+| Desk | windows, the menu bar with groups, right-click menus everywhere, the Bar, tiles, 30 looks, eye candy on the processor, Snap and four layouts, all windows at a glance (Win+Tab), the status strip, 125 and 150 % | QEMU with screen pictures |
+| Neo DOS and Neo BASIC | about 370 commands (575 names with the Serbian ones), scripts, pipes, history, Tab, Neo BASIC with Serbian keywords and Neo Kit objects | the boot test (every round) |
+| Programs | Quill (Markdown, export, buttons, Open and Save as, spelling), NeoFilm (own window, titles, guides), Gramophone (Disc), the Room 2.5D, Arena 22, Calendar, Sheet, Today, sums and units, the Tester's list | QEMU; Quill and Gramophone partly on the real PC |
+| Keeping your work | INSTALL and INSTALL UPDATE in place, backup and restore, settings with versions, the session back after a power cut, undo instead of questions | real PC (S-163) and QEMU |
+
+Rules that hold the whole way: SR and EN together, easy on top and power underneath, three ways to do things (graphics, DOS, BASIC), nothing hidden by menus that learn, no cloud AI.
 
 ## The order of work
 
-The rule for the order: **first what stops testing on the owner's PC** (AMD Threadripper PRO 3945WX, ASUS WRX80, 64 GB, Intel Arc B580, 1920 x 1080), **then what the first ISO with a desk, Dijana and basic programs needs**, then keeping your data and help, then looks, then the advanced and modern ideas. A step from a later group can be done earlier when it is small and something in an earlier group needs it.
+The rule for the order: **first what stops testing on the owner's PC** (AMD Threadripper PRO 3945WX, ASRock WRX80 Creator R2.0, 64 GB, Intel Arc B580, 1920 x 1080), **then what the first ISO with a desk, Dijana and basic programs needs**, then keeping your data and help, then looks, then the advanced and modern ideas. A step from a later group can be done earlier when it is small and something in an earlier group needs it.
 
 | # | Group | Steps | About | State |
 | --- | --- | --- | --- | --- |
