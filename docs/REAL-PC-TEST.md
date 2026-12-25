@@ -605,6 +605,19 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4dv. Your board's own LAN: the Marvell AQC113 (25 December 2026, round 48)
+
+**Write down your BitLocker key before the test.** About 5 minutes, with the network cable in the 10 GbE port of the board. **This driver is written from the card's register facts and has never run on a real card** (QEMU has no such card): every line it prints helps, even an error.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `BOOTLOG`, look for the line starting with *LAN:* | *LAN: 1d6a:… Marvell AQtion AQC113 10 GbE at …, MAC …, link up, 1000 (or 2500, 10000) Mb/s, card firmware x.y.z*; or *not set up (…)* with the reason (photo either way) |
+| 2 | `NET` | the same line with *address 192.168.…/24, gateway …, DNS … (DHCP)*; or *DHCP: …* with the reason (photo) |
+| 3 | `NET PING` | an answer from your router with the time in ms; or the reason (photo) |
+| 4 | Take the cable out, wait 5 seconds, put it back, then `NET` | the link line again (photo) |
+
+Same as a list: 1) BOOTLOG line *LAN:*; 2) NET; 3) NET PING; 4) cable out and in, then NET.
+
 ## 4du. The test machine, first part: the mouse, every NVMe drive, AVX (25 December 2026, round 48)
 
 **Write down your BitLocker key before the test.** About 5 minutes.

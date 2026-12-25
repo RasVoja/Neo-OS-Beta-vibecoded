@@ -159,7 +159,7 @@ Deo za 1.0 je oko 9 č-m od postojećih procena koraka (zbir se ne menja); rani 
 | 1 | popravka | **USB miš se više ne zamrzava** na test mašini | uzrok nađen u USB putu za unos i test protiv vraćanja greške, bez svog koraka | 1.0 | 0,3 č-m ; **verovatan uzrok popravljen** (runda 48: USB nit gleda i svakih 20 ms, `USB` broji događaje bez prekida; potvrda na WRX80) |
 | 2 | 689 | USB zvuk do kraja: Realtek zvuk ploče preko USB mosta pušta i snima | ostatak USB audio klase, most iza čvorišta | 1.0 | 1 č-m |
 | 3 | 1274 | HDMI zvuk sa Arc kartice do kraja | ostatak Intel HDMI kodek puta, probano na WRX80 | 1.0 | 0,7 č-m |
-| 4 | 625 | LAN i Wi-Fi na test mašini | mrežni čipovi ploče, DHCP i lampica veze na Traci | 1.0 | 3 č-m |
+| 4 | 625 | LAN i Wi-Fi na test mašini | mrežni čipovi ploče, DHCP i lampica veze na Traci | 1.0 | 3 č-m; **LAN delom kodiran** (runda 48: sopstveni drajver za Marvell AQC113, pisan naslepo iz činjenica o registrima, čeka probu na WRX80, REAL-PC-TEST 4dv); Wi-Fi AX210 i lampica na Traci tek dolaze |
 | 5 | 1275 | 2,5 GbE nativno (Intel I225/I226, Realtek RTL8125) | `NET` pokazuje brzinu | 1.0 | 2 č-m |
 | 6 | 1395 | **NVMe punom brzinom na test mašini** (novo): vidi se svaki M.2 disk, Neo se pokreće sa svog diska, kopiranje brzo koliko disk dozvoljava | više redova po disku, prekidi po procesoru, `DISKS SPEED` | 1.0 | 2 č-m; **prvi deo kodiran** (runda 48: svaki disk na spisku, četiri komande u letu, `DISKOVI`, `DISKOVI BRZINA`; start sa svog diska i prekidi još otvoreni) |
 | 7 | 1396 | **Radna površina skalirana za 1920x1080** (novo): oštar tekst i Traka, meniji i prozori na 100, 125 ili 150 % | `SCALE 125`, Podešavanja › Ekran › Veličina, ENVARC:scale | 1.0 | 1,5 č-m |
