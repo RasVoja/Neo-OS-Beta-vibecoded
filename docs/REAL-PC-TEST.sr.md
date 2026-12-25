@@ -605,6 +605,24 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4dt. Meni na desni klik u svakom programu (25. decembar 2026, runda 47)
+
+**Zapiši BitLocker ključ pre testa.** Oko 5 minuta, mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Quill-u napiši `neznam predhodno`, desni klik na `neznam` | zaobljen meni sa senkom; *Ispravi ovu reč F7* je crno, *Iseci* i *Kopiraj* sivo; svaka stavka pokazuje svoj taster |
+| 2 | Klikni *Ispravi ovu reč* | postane `ne znam`; poruka *Ispravljeno (F7)* |
+| 3 | Označi reč Shift+strelicama, desni klik na nju, pa *Kopiraj*; desni klik drugde, *Nalepi* | reč se kopira i ubaci |
+| 4 | Otvori meni opet, koristi strelice i Enter; pa ga otvori i pritisni Esc | strelice pale stavke, Enter radi jednu; Esc zatvara samo meni, Quill ostaje |
+| 5 | U Gramofonu desni klik na pesmu, pa *Pusti izabranu* | pesma je izabrana i svira |
+| 6 | U NeoFilm-u desni klik na klip, pa na vremensku liniju | meni klipa (Na traku, Naslov, Vodič...), pa meni linije (Seci ovde, Izbaci deo, Pusti...) |
+| 7 | Desni klik u Neo DOS-u, pa *Kratka pomoć* | Kopiraj red, Nalepi, Opet poslednja, Kratka pomoć, Šta sad?; HELP SHORT se izvrši |
+| 8 | Desni klik na pločicu Sat, pa *Sat sa ciframa*; na pločicu Merač, pa *Domar* | sat se promeni; otvori se Domar |
+| 9 | Stavi pokazivač u Quill i pritisni taster Menu (ili Shift+F10) | isti meni Quill-a otvori se gde je pokazivač |
+
+Isto kao lista: 1) meni u Quill-u; 2) Ispravi ovu reč; 3) Kopiraj i Nalepi; 4) strelice, Enter, Esc; 5) Gramofon; 6) NeoFilm; 7) Neo DOS; 8) pločice Sat i Merač; 9) taster Menu.
+
 ## 4ds. Popravke sa tvojih S-178 slika i alati za stranu u Quill-u (25. decembar 2026, runda 46, drugi deo)
 
 **Zapiši BitLocker ključ pre testa.** Oko 5 minuta. Zvuk preko USB zvučnog čipa ploče (ASRock 26ce:0a05) ovde je proveren samo čitanjem koda: QEMU nema takav čip.

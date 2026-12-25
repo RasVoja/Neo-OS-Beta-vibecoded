@@ -24,6 +24,7 @@
 #![no_std]
 #![no_main]
 
+use neo_gfx::ctxmenu::{self, Colors, Entry};
 use neo_gfx::{Event, Window};
 use neo_rt::{Error, Handle};
 
@@ -340,6 +341,17 @@ impl Term {
     }
 }
 
+/// Step 1412: Neo DOS's right-click menu. The terminal does not know the
+/// language, so it says both, like the desk's own menus.
+const MENU: [Entry<'static>; 5] = [
+    Entry::new("Kopiraj red · Copy line", ""),
+    Entry::new("Nalepi · Paste", "Ctrl+V").then_line(),
+    Entry::new("Opet poslednja · Last again", ""),
+    Entry::new("Kratka pomoć · Short help", ""),
+    Entry::new("Šta sad? · What now?", ""),
+];
+const MENU_COLORS: Colors = Colors { page: 0xF6F7F8, ink: INK, muted: 0x7A8086, accent: 0x2F7A86, line: 0xB8BEC4 };
+
 fn run() -> Result<i64, Error> {
     let win =
         Window::open_sized("Neo DOS", COLS as i32 * CW, ROWS as i32 * CH, MAX_COLS as i32 * CW, MAX_ROWS as i32 * CH)?;
@@ -375,6 +387,9 @@ fn run() -> Result<i64, Error> {
     t.redraw();
     t.draw_cursor(true);
     t.show()?;
+    // The open menu: where, the entry lit, and the row clicked.
+    let mut menu: Option<((i32, i32), Option<usize>, usize)> = None;
+    let mut menu_esc = 0u8;
     loop {
         let mut changed = false;
         while let Some(m) = neo_rt::try_recv(TEXT_PORT)? {
@@ -383,6 +398,11 @@ fn run() -> Result<i64, Error> {
                 continue;
             }
             if !changed {
+                if menu.take().is_some() {
+                    // New text closes the menu.
+                    menu_esc = 0;
+                    t.redraw();
+                }
                 t.live();
                 if t.picked.take().is_some() {
                     t.redraw();
@@ -398,6 +418,58 @@ fn run() -> Result<i64, Error> {
             }
         }
         while let Some(event) = t.win.poll()? {
+            if let Some((at, hover, row)) = menu {
+                // The menu takes the arrows, Enter, Esc and clicks.
+                let mut pick = None;
+                let mut keep = true;
+                match event {
+                    Event::Key(0x1B) if menu_esc == 0 => menu_esc = 1,
+                    Event::Key(b'[') if menu_esc == 1 => menu_esc = 2,
+                    Event::Key(k @ (b'A' | b'B')) if menu_esc == 2 => {
+                        menu = Some((at, ctxmenu::step(hover, &MENU, k == b'B'), row));
+                        menu_esc = 0;
+                    }
+                    Event::Key(b'\r') if menu_esc == 0 => pick = hover,
+                    Event::Click { x, y, .. } if ctxmenu::inside(at, &MENU, (x, y)) => {
+                        pick = ctxmenu::hit(at, &MENU, (x, y));
+                    }
+                    Event::Quit => {
+                        let _ = t.win.close();
+                        return Ok(t.shown);
+                    }
+                    _ => keep = false,
+                }
+                if pick.is_some() || !keep {
+                    menu = None;
+                    menu_esc = 0;
+                    t.redraw();
+                    t.draw_cursor(t.back == 0);
+                }
+                let typed: &[u8] = match pick {
+                    Some(0) => {
+                        t.picked = None;
+                        t.pick(row);
+                        b""
+                    }
+                    Some(1) => {
+                        t.paste();
+                        b""
+                    }
+                    // The arrow up brings the last command back, Enter runs it.
+                    Some(2) => b"\x1b[A\r",
+                    Some(3) => b"help short\r",
+                    Some(4) => b"whatnow\r",
+                    _ => b"",
+                };
+                for &b in typed {
+                    let _ = neo_rt::type_to_console(TYPING, b);
+                }
+                if let Some((at, hover, _)) = menu {
+                    ctxmenu::draw(&t.win.canvas, at, &MENU, hover, &MENU_COLORS);
+                }
+                t.show()?;
+                continue;
+            }
             match event {
                 Event::Quit => {
                     // The window goes with the program.
@@ -451,8 +523,24 @@ fn run() -> Result<i64, Error> {
                     }
                     t.show()?;
                 }
+                Event::Click { x, y, buttons } if buttons & 2 != 0 => {
+                    // Step 1412: the menu where the right click was.
+                    let at = ctxmenu::place((x, y), &MENU, t.px);
+                    menu = Some((at, None, (y.max(0) / t.ch()) as usize));
+                    menu_esc = 0;
+                    ctxmenu::draw(&t.win.canvas, at, &MENU, None, &MENU_COLORS);
+                    t.show()?;
+                }
                 Event::Click { .. } => {}
             }
+        }
+        if menu_esc == 1 && menu.is_some() {
+            // A lone Esc closes the menu.
+            menu = None;
+            menu_esc = 0;
+            t.redraw();
+            t.draw_cursor(t.back == 0);
+            t.show()?;
         }
         if changed {
             t.draw_cursor(true);

@@ -174,6 +174,8 @@ Novi koraci 1395 i 1396 dodaju **3,5 č-m** u 1.0; ostali redovi zadržavaju svo
 
 | Red | Korak | Šta (krajnji korisnik) | Napredni korisnik | Inspirisano | Verzija | Oko |
 | --- | --- | --- | --- | --- | --- | --- |
+| 0 (prvo) | 1412 | **Meni na desni klik u svakom programu, menja se po mestu klika** (novo, vlasnik mu je dao prioritet): Quill, Gramofon, NeoFilm, Neo DOS, pločice Sat i Merač; stavke koje ne odgovaraju su posivljene; otvara ga i taster Menu ili Shift+F10 | jedan element za sve, `neo_gfx::ctxmenu`; svaka stavka je taster ili Neo DOS naredba napisana pored nje; programi koji dolaze kasnije (Tablica, Fotografije, Putnik) koriste isti | meniji desnog tastera na Amiga Workbench-u (Commodore, 1985), kontekst meni u Windows 95 (Microsoft, 1995) | 1.0 | 1,5 č-m, **prvi deo kodiran u rundi 47** |
+| 0 (drugo) | 1413 | **Pokreti na mišu i tasterima, isti na dodiru i u 3D** (novo): jedan sloj pretvara svaki ulaz u iste radnje, pa miš, tastatura, ekran na dodir i 3D kontroler svi rade dodir, dupli dodir, dugi pritisak, prevlačenje, štipanje i okretanje; vidi tabelu ispod | `GESTURES` pokazuje radnje i njihove ulaze, `GESTURES LEARN <radnja>` vezuje novi; programi traže radnje, nikad sirov ulaz | pokreti u iOS-u i Android-u (2007, 2008), libinput pokreti (Linux, 2015), OpenXR sistem radnji (Khronos, 2019) | 1.0 (sloj, miš, tasteri, dodir); 3D kontroleri 1.2 uz 663-667 | 2 č-m (1.0) |
 | 1 | 696 (ostatak) | **Zaobljeni uglovi, meki okviri i zaobljeni meniji u svakom prozoru i programu**, ne samo na stolu: meniji, iskačući prozori, pitanja, Neo DOS i svaki Neo Kit prozor | poluprečnik i vrsta okvira iz fajla teme izgleda (0 px u četvrtastim izgledima) | već u 696 | 1.0 | u okviru 696 |
 | 2 | 430a (E17) | **Providna Traka i meniji**: pozadina se vidi kroz njih, sa blagim zamućenjem iza malih menija | Prikaz › Efekti; `EFFECTS CUSTOM translucent 60`; isključeno u Mirnom kad je procesor spor | već u 430a | 1.0 | u okviru 430a |
 | 3 | 1408 | **Izgled Ratluk (Candy)** (novo): sjajna gel dugmad, blage pruge, zaobljene ivice prozora i okrugla dugmad na naslovu, u Neo bojama (ruža i pistać, boje ratluka) | fajl izgleda kao ostali; `SETENV look candy`, `LOOK TRY candy`; sjaj crta procesor, bez 3D drajvera | nedovršeni vizuelni stil „Candy” za Windows XP (Microsoft, 2001); Aqua (Apple, 2000) samo kao ideja, ništa kopirano | 1.0 | 1,5 č-m |
@@ -182,6 +184,24 @@ Novi koraci 1395 i 1396 dodaju **3,5 č-m** u 1.0; ostali redovi zadržavaju svo
 | 6 | 1411 | **Sto sa stvarima na njemu** (novo): ikone diskova (DH0:, USB stikovi i diskovi kako dolaze i odlaze, dupli klik otvara fioku), kolona nedavnih dokumenata (iz CONTINUE 1233), pločice u mreži, Dijana u donjem desnom uglu stola (danas živi na Traci) i *Kanta* koja prima fajlove prevlačenjem i vraća ih | `DESK ICONS ON|OFF`, `DESK RECENT 5`, Kanta u DH0:system/bin sa `BIN LIST|RESTORE|EMPTY`; korak za Kantu iz 111-120 je skladište, ovo je njena ikona | ikone diskova na Amiga Workbench-u (Commodore, 1985), Mac Trash (Apple, 1984), Nedavni dokumenti u Windows-u (Microsoft, 1995) | 1.0 | 2,5 č-m |
 
 Moji predlozi, već u planu i rade se ovim redom uz redove iznad: zaglađen tekst u svakom prozoru sa sistemskim fontovima (631, 1397, 1398), radna površina skalirana za 1920x1080 (1396) i pokretni delovi eye candy-ja bez 3D drajvera (429a). Novi koraci 1408 do 1411 dodaju **7 č-m** u 1.0. Svaki red dobija svoju REAL-PC-TEST listu, F1 pomoć i stranu uputstva u svojoj rundi.
+
+**Korak 1413: koji miš i taster rade koji pokret** (vlasnik, 25. decembar 2026: *„Kako da tastaturom i mišem zamenimo moderne gestures, double tap, swipe, a da zadržimo i ove pokrete za 3D i touchscreen podršku”*). Kolone za dodir i 3D ostaju, pa isti program radi na tabletu i u VR-u bez izmena.
+
+| Radnja | Dodir | Miš | Tastatura | 3D kontroler (1.2) |
+| --- | --- | --- | --- | --- |
+| Dodir (izaberi, pritisni) | dodir | klik | Enter ili Razmak | okidač |
+| Dupli dodir (otvori) | dupli dodir | dupli klik | Enter na izabranoj stavci | okidač dvaput |
+| Dugi pritisak (meni, još) | drži 0,5 s | desni klik | taster Menu ili Shift+F10 | stisak |
+| Prevlačenje levo ili desno (strana, sto, sledeće) | prevuci | točkić sa Shift-om, ili prevlačenje po praznom | Win+levo, Win+desno; Page Up, Page Down u programu | palica levo ili desno |
+| Prevlačenje gore ili dole (listanje) | prevuci | točkić | strelice, Page Up, Page Down | palica gore ili dole |
+| Prevlačenje sa ivice (Brzi panel, pregled) | sa gornje ili bočne ivice | pokazivač gurnut u gornji desni ugao | Win+A, Win+Tab | dugme meni |
+| Štipanje i širenje (uvećanje) | dva prsta | Ctrl+točkić | Ctrl+plus, Ctrl+minus, Ctrl+0 | obe ruke razmakni ili skupi |
+| Okretanje | dva prsta u krug | Ctrl+Shift+točkić | Ctrl+[ i Ctrl+] | okret zgloba |
+| Prevlačenje predmeta (pomeri) | drži i vuci | prevuci | Ctrl+X, pa Ctrl+V; strelice sa Alt-om u prozoru | uhvati i pomeri |
+| Tri prsta (drugi program) | prevlačenje sa tri prsta | Win+Tab | Alt+Tab, Win+Tab | klik palicom |
+| Nazad | prevuci sa leve ivice | dugme nazad na mišu | Esc, Alt+levo | dugme B |
+
+Nijedan pokret ne koristi Z ili Y, koji menjaju mesto između tastatura.
 
 Šta se pomera: delovi Pera i NeoFilm-a iz 1.1 (oko 11 č-m) i deo 735 i 736 za ta dva programa (oko 2 č-m) prelaze u 1.0, pa je 1.0 veći za oko 13 č-m (plus 2 č-m za novi korak 1390), a 1.1 manji za isto toliko. NeoFilm Pro (1099 do 1101, Kdenlive) ostaje u 1.3. Ostale runde čekaju dok se redovi 1 do 9 ne završe. Posle sledeće izmene (00:32) i Gramofon sa Produkcijom prelazi iz 1.1 u 1.0 (oko 12 č-m), kao i NeoFilm deo 728 i delovi 658, 659, 661. NeoFilm na vlasnikovom WRX80 zavisi od toga da Linux kutija sa Waylandom radi na Intel Arc B580, pa je prvi ISO sa njim pre svega test.
 
@@ -1906,6 +1926,8 @@ Italijanski (koraci 1315 do 1320, 7,75 č-m) radi se u završnoj rundi 1.0, kad 
 **Dodato 25. decembra 2026 (korak 1407, USB 3 do kraja, vlasnik: *„Podići Neo USB podršku do 3.3 ili koji je aktuelni standard, ako može da reši probleme i drugima”*):** USB 3.3 ne postoji; najnoviji standard je USB4 verzija 2 (80 Gb/s), pre njega USB 3.2. Neo već govori USB 3 (xHCI, SuperSpeed, USB 3 hubovi), a zvučni čip ploče je USB 2 uređaj, pa verzija nije bila kriva. 1407 završava USB 3 za svaki PC; USB4 i Thunderbolt ostaju korak 635 (1.1). 1.0 raste za **2 č-m**. Sledeći slobodan korak 1408.
 
 **Dodato 25. decembra 2026 (koraci 1408 do 1411, mekša i modernija radna površina, vlasnik: *„Šta možemo da iskoristimo da imamo lepši, zaobljeniji i moderniji GUI? Tvoje sugestije plus”*, *„Ubaci i providnu traku i zaobljene menije za sve”*, *„DA, i ubaci u skori roadmap”*):** 1.0 raste za **7 č-m** (1408 izgled Ratluk 1,5, 1409 Noćni neon 2, 1410 mek izgled za decu 1, 1411 sto sa stvarima na njemu 2,5). Providna Traka i meniji su E17 iz 430a, a zaobljeni meniji su 696, pa nisu dobili nove brojeve. Sve je u odeljku *Zatim: mekša, zaobljenija i modernija radna površina*, posle test mašine. Sledeći slobodan korak 1412.
+
+**Dodato 25. decembra 2026 (koraci 1412 i 1413, vlasnik: *„Daj prioritet i meniju unutar programa i promenljivom kontekst delu. Kako da tastaturom i mišem zamenimo moderne gestures, double tap, swipe, a da zadržimo i ove pokrete za 3D i touchscreen podršku”*):** 1.0 raste za **3,5 č-m** (1412 meni na desni klik u svakom programu: 1,5, prvi deo kodiran u rundi 47; 1413 pokreti na mišu i tasterima: 2). 3D kontroleri za 1413 idu uz 663 do 667 u 1.2. Oba su na vrhu odeljka *Zatim: mekša, zaobljenija i modernija radna površina*. Sledeći slobodan korak 1414.
 
 ## Inspiracije → koraci
 

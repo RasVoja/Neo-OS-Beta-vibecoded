@@ -22,6 +22,7 @@
 //! the Amiga's Ed and CygnusEd (1987), Mac Write (1984).
 
 use crate::{tr, Shell};
+use neo_gfx::ctxmenu::{Colors, Entry};
 use neo_gfx::{Canvas, Event, Window};
 use neo_rt::println;
 
@@ -379,6 +380,53 @@ fn underline_mistakes(c: &Canvas, x0: i32, y: i32, text: &str) {
     end_word(word_start, text.len(), col);
 }
 
+/// The word around the cursor, as byte offsets (empty when none).
+fn word_at_cursor(doc: &Doc) -> (usize, usize) {
+    let t = doc.text();
+    let at = doc.at.min(t.len());
+    let s = t[..at].char_indices().rev().take_while(|(_, c)| c.is_alphabetic()).last().map_or(at, |(i, _)| i);
+    let e = t[at..].char_indices().find(|(_, c)| !c.is_alphabetic()).map_or(t.len(), |(i, _)| at + i);
+    (s, e.max(s))
+}
+
+/// Step 1412: whether the word at the cursor has the red dots (F7 can fix it).
+fn mistake_at_cursor(doc: &Doc) -> bool {
+    let (s, e) = word_at_cursor(doc);
+    s < e && crate::spell::wrong(&doc.text()[s..e]).is_some()
+}
+
+/// Step 1412: Quill's right-click menu, built for the place clicked: Cut
+/// and Copy only with a selection, *Fix this word* only on a word with red
+/// dots. Each entry does what its key does, so the menu also teaches the
+/// keys; the second list is the keys each entry types.
+fn menu(sel: bool, mistake: bool) -> ([Entry<'static>; 13], [&'static [u8]; 13]) {
+    let t = tr_static;
+    (
+        [
+            Entry::new(t("Ispravi ovu reč", "Fix this word"), "F7").when(mistake).then_line(),
+            Entry::new(t("Iseci", "Cut"), "Ctrl+X").when(sel),
+            Entry::new(t("Kopiraj", "Copy"), "Ctrl+C").when(sel),
+            Entry::new(t("Nalepi", "Paste"), "Ctrl+V"),
+            Entry::new(t("Izaberi sve", "Select all"), "Ctrl+A").then_line(),
+            Entry::new(t("Podebljano", "Bold"), "Ctrl+B"),
+            Entry::new(t("Link", "Link"), "Ctrl+K"),
+            Entry::new(t("Znak…", "Symbol…"), "Ctrl+P"),
+            Entry::new(t("Fusnota", "Footnote"), "Ctrl+N"),
+            Entry::new(t("Sadržaj", "Contents"), "Ctrl+T").then_line(),
+            Entry::new(t("Nađi…", "Find…"), "Ctrl+F"),
+            Entry::new(t("Vrati", "Undo"), "Ctrl+U").then_line(),
+            Entry::new(t("Pomoć", "Help"), "F1"),
+        ],
+        [
+            b"\x1bOV", b"\x18", b"\x03", b"\x16", b"\x01", b"\x02", b"\x0b", b"\x10", b"\x0e", b"\x14", b"\x06",
+            b"\x15", b"\x1bOP",
+        ],
+    )
+}
+
+/// The right-click menu's colours: Quill's own.
+const MENU_COLORS: Colors = Colors { page: PAGE, ink: INK, muted: MUTED, accent: ACCENT, line: 0xC8C4BA };
+
 /// F7 (step 759): the word at the cursor, if the check knows it as wrong,
 /// becomes the right one. True when it changed.
 fn fix_word_at_cursor(doc: &mut Doc) -> bool {
@@ -647,7 +695,10 @@ fn draw_help(c: &Canvas) {
         ("Shift+strelice označavaju; Ctrl+A sve; Ctrl+C, X, V.", "Shift+arrows select; Ctrl+A all; Ctrl+C, X, V."),
         ("Ctrl+U poništi, Ctrl+R vrati.", "Ctrl+U undoes, Ctrl+R redoes."),
         ("Ctrl+F traži, Ctrl+G sledeće; Tab: zameni sa.", "Ctrl+F finds, Ctrl+G the next; Tab: replace with."),
-        ("Ctrl+strelice: po rečima; klik: kursor tamo.", "Ctrl+arrows: by words; a click: the cursor there."),
+        (
+            "Ctrl+strelice: po rečima; klik: kursor; desni klik: meni.",
+            "Ctrl+arrows: by words; a click: the cursor; a right click: the menu.",
+        ),
         ("Ctrl+E izvoz (PDF, EPUB, HTML); Ctrl+O naslovi.", "Ctrl+E export (PDF, EPUB, HTML); Ctrl+O headings."),
         ("Ctrl+B **jako**, Ctrl+K [link]().", "Ctrl+B **bold**, Ctrl+K [link]()."),
         ("Crveno tačkasto: greška; F7 je ispravlja.", "Red dots: a mistake; F7 fixes it."),
@@ -870,10 +921,19 @@ pub fn open(shell: &mut Shell, file: &str) {
     let mut outline: Option<usize> = None;
     // Round 46 (step 760): the symbol picker (Ctrl+P).
     let mut picking = false;
+    // Step 1412: the right-click menu, shared with the other windows.
+    let mut ctx = crate::ctxrun::Ctx::new();
     let mut note: &str = "";
     'run: loop {
         let mut redraw = false;
-        while let Ok(Some(e)) = win.poll() {
+        while let Some(e) = ctx.next(&win) {
+            if ctx.at.is_some() {
+                let (entries, keys) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc));
+                if ctx.take(&e, &entries, &keys) {
+                    redraw = true;
+                    continue;
+                }
+            }
             match e {
                 Event::Quit => break 'run,
                 Event::Key(b) => {
@@ -1245,6 +1305,25 @@ pub fn open(shell: &mut Shell, file: &str) {
                     }
                     esc = 0;
                 }
+                Event::Click { x, y, buttons } if buttons & 2 != 0 => {
+                    // Step 1412: a right click opens the menu there; the
+                    // cursor goes to the word clicked, unless it is inside
+                    // the selection (then Cut and Copy work on it).
+                    if y < H - LH - 6 {
+                        let row = top + ((y - 4).max(0) / LH) as usize;
+                        let col = ((x - 8).max(0) / CW) as usize;
+                        let at = offset_at(&doc, row, col);
+                        if !range(anchor, doc.at).is_some_and(|(s0, e0)| (s0..e0).contains(&at)) {
+                            anchor = None;
+                            doc.at = at;
+                        }
+                    }
+                    let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc));
+                    ctx.open((x, y), &entries, (W, H));
+                    help = false;
+                    picking = false;
+                    redraw = true;
+                }
                 Event::Click { x, y, .. } if y < H - LH - 6 => {
                     // A click puts the cursor there; with Shift it marks up to it.
                     let row = top + ((y - 4).max(0) / LH) as usize;
@@ -1266,6 +1345,9 @@ pub fn open(shell: &mut Shell, file: &str) {
                 }
                 _ => {}
             }
+        }
+        if ctx.settle() {
+            redraw = true;
         }
         if esc == 1 && (exporting || picking || outline.is_some() || manual.is_some()) {
             exporting = false;
@@ -1313,6 +1395,10 @@ pub fn open(shell: &mut Shell, file: &str) {
             }
             if picking {
                 draw_symbols(&win.canvas);
+            }
+            if ctx.at.is_some() {
+                let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc));
+                ctx.draw(&win, &entries, &MENU_COLORS);
             }
             if let Some(top) = manual {
                 let col = (BAR, PAGE, ACCENT, INK, MUTED);

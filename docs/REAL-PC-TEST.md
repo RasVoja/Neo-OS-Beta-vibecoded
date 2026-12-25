@@ -605,6 +605,24 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4dt. The right-click menu in every program (25 December 2026, round 47)
+
+**Write down your BitLocker key before the test.** About 5 minutes, with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Quill write `neznam predhodno`, right-click on `neznam` | a rounded menu with a shadow; *Fix this word F7* is black, *Cut* and *Copy* are grey; each entry shows its key |
+| 2 | Click *Fix this word* | it becomes `ne znam`; the note *Fixed (F7)* |
+| 3 | Select a word with Shift+arrows, right-click on it, then *Copy*; right-click elsewhere, *Paste* | the word is copied and put in |
+| 4 | Open the menu again, use the arrows and Enter; then open it and press Esc | the arrows light the entries, Enter does one; Esc closes only the menu, Quill stays |
+| 5 | In Gramophone right-click on a track, then *Play the chosen one* | the track is chosen and plays |
+| 6 | In NeoFilm right-click on a clip, then on the timeline | the clip menu (To the track, Title, Guide...), then the timeline menu (Cut here, Take out the part, Play...) |
+| 7 | Right-click inside Neo DOS, then *Short help* | Copy line, Paste, Last again, Short help, What now?; HELP SHORT runs |
+| 8 | Right-click on the Clock tile, then *Digital clock*; on the Meter tile, then *Caretaker* | the clock changes; the Caretaker opens |
+| 9 | Point inside Quill and press the Menu key (or Shift+F10) | the same Quill menu opens where the pointer is |
+
+Same as a list: 1) Quill menu; 2) Fix this word; 3) Copy and Paste; 4) arrows, Enter, Esc; 5) Gramophone; 6) NeoFilm; 7) Neo DOS; 8) Clock and Meter tiles; 9) the Menu key.
+
 ## 4ds. Fixes from your S-178 photos, and Quill's page tools (25 December 2026, round 46 part two)
 
 **Write down your BitLocker key before the test.** About 5 minutes. Sound through the board's USB sound chip (the ASRock 26ce:0a05) could only be checked here by reading the code: QEMU has no such chip.

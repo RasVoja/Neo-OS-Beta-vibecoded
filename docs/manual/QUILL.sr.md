@@ -40,6 +40,7 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 | Ctrl+N | fusnota: oznaka [^1] kod kursora, njen red na kraju teksta, kursor tamo |
 | Ctrl+P | birač znakova: „ ” – — … € № ° × ©, taster 1 do 0 ubacuje jedan, Esc zatvara |
 | F7 | ispravlja reč kod kursora kad je podvučena crvenim tačkicama (poznata greška u pisanju, SPELL LIST ih pokazuje) |
+| Desni klik (ili taster Menu, Shift+F10) | meni za mesto klika: Ispravi ovu reč (samo na reči sa crvenim tačkicama), Iseci i Kopiraj (samo sa izborom), Nalepi, Izaberi sve, Podebljano, Link, Znak…, Fusnota, Sadržaj, Nađi…, Vrati, Pomoć. Svaka stavka pokazuje svoj taster; posivljene ovde ne rade. Strelice i Enter biraju, Esc zatvara |
 | Ctrl+F, Ctrl+G | traži (kucaj, Enter za sledeće, Esc završava), sledeće |
 | U redu za traženje: Tab, Enter, Ctrl+A | Tab ide na *Zameni sa*; Enter zamenjuje nađeno i traži sledeće; Ctrl+A menja sve (jedan korak za poništavanje) |
 | Ctrl+Levo, Ctrl+Desno | reč nazad, reč napred |

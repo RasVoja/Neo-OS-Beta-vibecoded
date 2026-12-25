@@ -40,6 +40,7 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 | Ctrl+N | a footnote: the mark [^1] at the cursor, its line at the end of the text, the cursor there |
 | Ctrl+P | the symbol picker: „ ” – — … € № ° × ©, key 1 to 0 puts one in, Esc closes |
 | F7 | fixes the word at the cursor when it is underlined with red dots (a known spelling mistake, SPELL LIST shows them) |
+| Right click (or the Menu key, Shift+F10) | the menu for the place clicked: Fix this word (only on a word with red dots), Cut and Copy (only with a selection), Paste, Select all, Bold, Link, Symbol…, Footnote, Contents, Find…, Undo, Help. Each entry shows its key; greyed entries do not fit here. The arrows and Enter pick, Esc closes |
 | Ctrl+F, Ctrl+G | find (type, Enter for the next, Esc ends), find the next |
 | In the find line: Tab, Enter, Ctrl+A | Tab goes to *Replace with*; Enter replaces the found word and finds the next; Ctrl+A replaces all (one undo step) |
 | Ctrl+Left, Ctrl+Right | a word back, a word on |

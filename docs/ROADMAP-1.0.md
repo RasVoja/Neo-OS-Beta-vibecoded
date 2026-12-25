@@ -174,6 +174,8 @@ New steps 1395 and 1396 add **3.5 pm** to 1.0; the other rows keep their estimat
 
 | Order | Step | What (end user) | Power user | Inspired by | Version | About |
 | --- | --- | --- | --- | --- | --- | --- |
+| 0 (first) | 1412 | **The right-click menu inside every program, changing with the place clicked** (new, the owner gave it priority): Quill, Gramophone, NeoFilm, Neo DOS, the Clock and Meter tiles; entries that do not fit are greyed; the Menu key and Shift+F10 open it | one widget for all, `neo_gfx::ctxmenu`; each entry is a key or a Neo DOS command shown beside it; programs that come later (Sheet, Photos, Voyager) use the same | the right mouse button menus of the Amiga Workbench (Commodore, 1985), the context menu of Windows 95 (Microsoft, 1995) | 1.0 | 1.5 pm, **first part coded in round 47** |
+| 0 (second) | 1413 | **Gestures on the mouse and keys, the same on touch and in 3D** (new): one layer turns every input into the same actions, so a mouse, a keyboard, a touch screen and a 3D controller all do tap, double tap, long press, swipe, pinch and turn; see the table below | `GESTURES` lists the actions and their inputs, `GESTURES LEARN <action>` binds a new one; programs ask for actions, never for raw input | iOS and Android gestures (2007, 2008), libinput gestures (Linux, 2015), the OpenXR action system (Khronos, 2019) | 1.0 (the layer, mouse, keys, touch); 3D controllers 1.2 with 663-667 | 2 pm (1.0) |
 | 1 | 696 (rest) | **Rounded corners, soft frames and rounded menus in every window and program**, not only on the desk: menus, pop-ups, requesters, Neo DOS and every Neo Kit window | the radius and frame kind from the look's theme file (0 px in the square looks) | already in 696 | 1.0 | inside 696 |
 | 2 | 430a (E17) | **The translucent Bar and menus**: the wallpaper shows through, with a light blur behind small menus | View › Effects; `EFFECTS CUSTOM translucent 60`; off in Calm when the processor is slow | already in 430a | 1.0 | inside 430a |
 | 3 | 1408 | **The Candy look** (new): glossy gel buttons, soft pinstripes, rounded window borders and round title buttons, in Neo's own colours (Serbian name *Ratluk*, rose and pistachio candy colours) | a look file like the others; `SETENV look candy`, `LOOK TRY candy`; the gloss is drawn by the processor, no 3D driver | the unfinished "Candy" visual style of Windows XP (Microsoft, 2001); Aqua (Apple, 2000) only as an idea, nothing copied | 1.0 | 1.5 pm |
@@ -182,6 +184,24 @@ New steps 1395 and 1396 add **3.5 pm** to 1.0; the other rows keep their estimat
 | 6 | 1411 | **A desk with things on it** (new): disk icons (DH0:, USB sticks and discs as they come and go, double click opens the drawer), a column of recent documents (from CONTINUE 1233), the tiles on a grid, Dijana in the bottom right corner of the desk (today she lives on the Bar), and a Bin (*Kanta*) that takes files by drag and gives them back | `DESK ICONS ON|OFF`, `DESK RECENT 5`, the Bin in DH0:system/bin with `BIN LIST|RESTORE|EMPTY`; the Bin step 111-120 is the store, this is its icon | Amiga Workbench disk icons (Commodore, 1985), the Mac Trash (Apple, 1984), Windows Recent documents (Microsoft, 1995) | 1.0 | 2.5 pm |
 
 My suggestions, already in the plan and done in this order with the rows above: anti-aliased text in every window with the system fonts (631, 1397, 1398), the desk scaled for 1920x1080 (1396), and the moving parts of eye candy without the 3D driver (429a). New steps 1408 to 1411 add **7 pm** to 1.0. Each row gets its REAL-PC-TEST list, F1 help and a manual page in its round.
+
+**Step 1413: which mouse and key does each gesture** (owner, 25 December 2026: *"How do we replace modern gestures, double tap, swipe, with keyboard and mouse, and keep these moves for 3D and touchscreen support"*). The touch and 3D columns stay, so the same program works on a tablet and in VR without changes.
+
+| Action | Touch | Mouse | Keyboard | 3D controller (1.2) |
+| --- | --- | --- | --- | --- |
+| Tap (choose, press) | tap | click | Enter or Space | trigger |
+| Double tap (open) | double tap | double click | Enter on a chosen item | trigger twice |
+| Long press (menu, more) | hold 0.5 s | right click | Menu key or Shift+F10 | grip |
+| Swipe left or right (page, desk, next) | swipe | wheel with Shift, or drag on empty space | Win+Left, Win+Right; Page Up, Page Down in a program | thumbstick left or right |
+| Swipe up or down (scroll) | swipe | wheel | arrows, Page Up, Page Down | thumbstick up or down |
+| Swipe from the edge (Quick panel, overview) | from the top or side edge | pointer pushed into the top right corner | Win+A, Win+Tab | menu button |
+| Pinch and spread (zoom) | two fingers | Ctrl+wheel | Ctrl+plus, Ctrl+minus, Ctrl+0 | both hands apart or together |
+| Turn (rotate) | two fingers turning | Ctrl+Shift+wheel | Ctrl+[ and Ctrl+] | wrist turn |
+| Drag (move) | hold and move | drag | Ctrl+X, then Ctrl+V; arrows with Alt in a window | grab and move |
+| Three fingers (switch program) | three-finger swipe | Win+Tab | Alt+Tab, Win+Tab | thumbstick click |
+| Back | swipe from the left edge | the mouse's back button | Esc, Alt+Left | B button |
+
+No gesture uses Z or Y, which change place between keyboards.
 
 What moves: the 1.1 parts of Quill and NeoFilm (about 11 pm) and the part of 735 and 736 for those two programs (about 2 pm) move into 1.0, so 1.0 grows by about 13 pm (plus 2 pm for the new step 1390) and 1.1 shrinks by the same. NeoFilm Pro (1099 to 1101, Kdenlive) stays in 1.3. The other rounds wait until rows 1 to 9 are done. After the next change (00:32) Gramophone with Production also moves from 1.1 into 1.0 (about 12 pm), as do NeoFilm's part of 728 and the parts of 658, 659, 661. NeoFilm on the owner's WRX80 depends on the Linux box with Wayland working on the Intel Arc B580, so the first ISO with it is a test above all.
 
@@ -1906,6 +1926,8 @@ Italian (steps 1315 to 1320, 7.75 pm) is done in the 1.0 closing round, after th
 **Added on 25 December 2026 (step 1407, USB 3 to the end, the owner: *"Raise Neo's USB support to 3.3 or whatever the current standard is, if it can solve problems for others too"*):** there is no USB 3.3; the newest standard is USB4 version 2 (80 Gb/s), before it USB 3.2. Neo already speaks USB 3 (xHCI, SuperSpeed, USB 3 hubs), and the board's sound chip is a USB 2 device, so the version was not the fault. 1407 finishes USB 3 for every PC; USB4 and Thunderbolt stay step 635 (1.1). 1.0 grows by **2 pm**. Next free step 1408.
 
 **Added on 25 December 2026 (steps 1408 to 1411, a softer and more modern desk, the owner: *"What can we use to have a nicer, rounder and more modern GUI? Your suggestions plus"*, *"Put in the translucent Bar and rounded menus for everything too"*, *"YES, and put it in the near roadmap"*):** 1.0 grows by **7 pm** (1408 Candy look 1.5, 1409 Night neon 2, 1410 Kids soft look 1, 1411 a desk with things on it 2.5). The translucent Bar and menus are E17 of 430a and the rounded menus are 696, so they got no new numbers. All in the section *Then: a softer, rounder and more modern desk*, after the test machine. Next free step 1412.
+
+**Added on 25 December 2026 (steps 1412 and 1413, the owner: *"Give priority to the menu inside programs and the part that changes with the context. How do we replace modern gestures, double tap, swipe, with keyboard and mouse, and keep these moves for 3D and touchscreen support"*):** 1.0 grows by **3.5 pm** (1412 the right-click menu inside every program: 1.5, first part coded in round 47; 1413 gestures on mouse and keys: 2). 3D controllers for 1413 go with 663 to 667 in 1.2. Both head the section *Then: a softer, rounder and more modern desk*. Next free step 1414.
 
 ## Inspirations → steps
 
