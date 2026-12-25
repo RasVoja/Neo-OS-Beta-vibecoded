@@ -35,7 +35,28 @@ The owner asked: *"Check the licence of every font, whether we can also ship the
 | **Urban Renewal** (Athene, Liverpool, Los Altos, Sanfrisco, Valencia, Torrance, Parc Place) | Athens, London, Los Angeles, San Francisco, Venice, Toronto | Kreative Software | not stated on its page | **No**, until a licence is confirmed |
 | **system.css** itself (the CSS, not its fonts) | System 6 controls | sakofchit | MIT | **Yes** for ideas and code with the MIT notice; its fonts each follow their own row above |
 
-**Decision for 1.0:** the system font of First Desk is our own Neo System (1395). Sysfont (OFL) and ChiKareGo2 (CC BY) can go into `FONTS:` as optional extras with their licence files and credits, once the owner says so; nothing marked *No* ships. No font is called Chicago, Geneva or Monaco in Neo.
+**Decision for 1.0:** the system font of First Desk is our own Neo System (1395). The owner said yes on 25 December 2026, so Sysfont (OFL) and ChiKareGo2 (CC BY) are in `FONTS:` (step 1396) with their licence and credits; nothing marked *No* ships. No font is called Chicago, Geneva or Monaco in Neo. Both licences allow our own versions with the Serbian letters (OFL under a new name, CC BY with credit): step 1404, *Neo Klasik*.
+
+### The other fonts in `FONTS:` (step 1396, 25 December 2026)
+
+The owner: *"Put in right away about ten more free and popular fonts with Serbian support, and Carlito and Caladea."* Checked with fontTools for every Serbian letter (Latin č ć đ š ž, the whole Serbian Cyrillic); "Serbian forms" means the font has its own Serbian (SRB) language forms, such as the Serbian italic б, г, д, п, т.
+
+| Font | Licence | Serbian Latin and Cyrillic | Serbian forms | Packed size |
+| --- | --- | --- | --- | --- |
+| Noto Sans | SIL OFL 1.1 | yes | yes | 252 KiB |
+| Noto Serif | SIL OFL 1.1 | yes | yes | 272 KiB |
+| Open Sans | Apache 2.0 | yes | no | 111 KiB |
+| Roboto | Apache 2.0 | yes | no | 177 KiB |
+| PT Sans | ParaType Free Font License | yes | no | 217 KiB |
+| PT Serif | ParaType Free Font License | yes | no | 162 KiB |
+| IBM Plex Sans | SIL OFL 1.1 | yes | no | 81 KiB |
+| Inter | SIL OFL 1.1 | yes | no | 220 KiB |
+| Fira Code | SIL OFL 1.1 | yes | no | 137 KiB |
+| JetBrains Mono | SIL OFL 1.1 | yes | no | 119 KiB |
+| **Carlito** (metric-compatible with Calibri) | SIL OFL 1.1, Reserved Font Name "Carlito" | yes | yes | 261 KiB |
+| **Caladea** (metric-compatible with Cambria) | Apache 2.0 | Latin only, **no Cyrillic** | no | 39 KiB |
+
+All ship unchanged (only packed with raw deflate on BOOT:); `BOOT:fonts/LICENCES.txt` holds every copyright line and the full OFL and Apache texts. BOOT: grows by about 2 MiB, so its Neo Zen limit goes from 2 560 to 4 608 KiB. Drawing these fonts on the desk needs the outline renderer of 631, which now has priority.
 
 ## 3. A Classic Mac emulator in Arcade
 

@@ -8619,11 +8619,12 @@ fn saver_word(arg: &str) -> bool {
 /// 523 to 525). Longest names first. `S:` is not here: it is two places
 /// (see `s_place`). Inspired by: the AmigaOS 1.x to 3.x layout and ASSIGN
 /// (Commodore, 1985 to 1992).
-const ASSIGNS: [(&[u8], &[u8], &str, &str); 12] = [
+const ASSIGNS: [(&[u8], &[u8], &str, &str); 13] = [
     (b"EXPANSION:", b"BOOT:expansion/", "drivers for add-on cards", "drajveri za dodatne kartice"),
     (b"PROGDATA:", b"DH0:progdata/", "each program's own drawer (step 1303)", "fioka svakog programa (korak 1303)"),
     (b"SAMPLES:", b"DH0:samples/", "the CC0 sound pack (step 872)", "CC0 paket zvukova (korak 872)"),
     (b"PREFS:", b"BOOT:prefs/", "the settings programs", "programi za podešavanja"),
+    (b"FONTS:", b"BOOT:fonts/", "fonts that ship with Neo (step 1396)", "fontovi koji idu uz Neo (korak 1396)"),
     (b"TOOLS:", b"BOOT:tools/", "small tools", "mali alati"),
     (b"TEMP:", b"RAM:t/", "things made for a moment", "stvari za trenutak"),
     (b"PIPE:", b"RAM:t/pipe", "what one command hands the next (|)", "što jedna naredba daje sledećoj (|)"),
@@ -8958,12 +8959,13 @@ fn assign() {
     }
     println!("{}", tr("Dodele (ASSIGN, kao na Amigi):", "Assigns (as on the Amiga):"));
     // The order an Amiga user knows: SYS:, C:, S:, L:, LIBS:, DEVS:, then the rest.
-    let order: [&[u8]; 11] = [
+    let order: [&[u8]; 12] = [
         b"SYS:",
         b"C:",
         b"L:",
         b"LIBS:",
         b"DEVS:",
+        b"FONTS:",
         b"PREFS:",
         b"TOOLS:",
         b"EXPANSION:",

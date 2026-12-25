@@ -35,7 +35,28 @@ Vlasnik je pitao: *„Proveri licencu svakog fonta, ako možemo i da ih damo uz 
 | **Urban Renewal** (Athene, Liverpool, Los Altos, Sanfrisco, Valencia, Torrance, Parc Place) | Athens, London, Los Angeles, San Francisco, Venice, Toronto | Kreative Software | nije navedena na stranici | **Ne**, dok se licenca ne potvrdi |
 | **system.css** sam (CSS, ne njegovi fontovi) | kontrole System 6 | sakofchit | MIT | **Da** za ideje i kod uz MIT napomenu; svaki njegov font prati svoj red iznad |
 
-**Odluka za 1.0:** sistemski font Prvog stola je naš Neo System (1395). Sysfont (OFL) i ChiKareGo2 (CC BY) mogu u `FONTS:` kao dodatni fontovi, sa fajlom licence i navođenjem autora, kad vlasnik kaže; ništa označeno sa *Ne* ne ide uz OS. Nijedan font u Neo-u se ne zove Chicago, Geneva ni Monaco.
+**Odluka za 1.0:** sistemski font Prvog stola je naš Neo System (1395). Vlasnik je rekao „da” 25. decembra 2026, pa su Sysfont (OFL) i ChiKareGo2 (CC BY) u `FONTS:` (korak 1396) sa licencom i navođenjem autora; ništa označeno sa *Ne* ne ide uz OS. Nijedan font u Neo-u se ne zove Chicago, Geneva ni Monaco. Obe licence dozvoljavaju naše verzije sa srpskim slovima (OFL pod novim imenom, CC BY uz navođenje autora): korak 1404, *Neo Klasik*.
+
+### Ostali fontovi u `FONTS:` (korak 1396, 25. decembar 2026)
+
+Vlasnik: *„Ubaci odmah još desetak slobodnih a popularnih fontova koji imaju SR podršku, kao i Carlito i Caladea.”* Provereno alatom fontTools za svako srpsko slovo (latinica č ć đ š ž, cela srpska ćirilica); „srpski oblici” znači da font ima svoje oblike za srpski jezik (SRB), na primer srpska kurzivna б, г, д, п, т.
+
+| Font | Licenca | Srpska latinica i ćirilica | Srpski oblici | Spakovano |
+| --- | --- | --- | --- | --- |
+| Noto Sans | SIL OFL 1.1 | da | da | 252 KiB |
+| Noto Serif | SIL OFL 1.1 | da | da | 272 KiB |
+| Open Sans | Apache 2.0 | da | ne | 111 KiB |
+| Roboto | Apache 2.0 | da | ne | 177 KiB |
+| PT Sans | ParaType Free Font License | da | ne | 217 KiB |
+| PT Serif | ParaType Free Font License | da | ne | 162 KiB |
+| IBM Plex Sans | SIL OFL 1.1 | da | ne | 81 KiB |
+| Inter | SIL OFL 1.1 | da | ne | 220 KiB |
+| Fira Code | SIL OFL 1.1 | da | ne | 137 KiB |
+| JetBrains Mono | SIL OFL 1.1 | da | ne | 119 KiB |
+| **Carlito** (metrički jednak Calibri-ju) | SIL OFL 1.1, rezervisano ime „Carlito” | da | da | 261 KiB |
+| **Caladea** (metrički jednak Cambria-i) | Apache 2.0 | samo latinica, **bez ćirilice** | ne | 39 KiB |
+
+Svi idu neizmenjeni (na BOOT: samo spakovani sirovim deflate-om); `BOOT:fonts/LICENCES.txt` ima svaki red o autorskim pravima i pune tekstove OFL i Apache licenci. BOOT: raste za oko 2 MiB, pa njegova Neo Zen granica ide sa 2 560 na 4 608 KiB. Za crtanje ovih fontova na stolu treba crtač kontura iz koraka 631, koji sada ima prioritet.
 
 ## 3. Emulator Classic Mac-a u Arkadi
 

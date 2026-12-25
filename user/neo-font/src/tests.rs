@@ -37,3 +37,21 @@ fn not_a_font() {
     assert_eq!(Font::parse(b"PK\x03\x04").err(), Some(Error::NotFont));
     assert_eq!(Font::parse(b"\0\x01\0\0\0\x09").err(), Some(Error::Short));
 }
+
+/// The extra fonts in FONTS: (step 1396) parse, and their missing Serbian
+/// letters are counted, so FONTS can warn before one is used for Serbian.
+#[test]
+fn fonts_assign_extras_parse() {
+    let sys = include_bytes!("../../../system/fonts/Sysfont.otf");
+    let f = Font::parse(sys).unwrap();
+    let mut b = [0u8; 64];
+    assert_eq!(f.name(1, &mut b), "Sysfont");
+    assert!(f.glyph('A') != 0);
+    let mut miss = ['\0'; 16];
+    assert!(missing_serbian(&f, &mut miss) > 0, "Sysfont has no Cyrillic");
+    let chi = include_bytes!("../../../system/fonts/ChiKareGo2.ttf");
+    let f = Font::parse(chi).unwrap();
+    assert_eq!(f.name(1, &mut b), "ChiKareGo2");
+    assert!(f.glyph('A') != 0);
+    assert!(missing_serbian(&f, &mut miss) > 0, "ChiKareGo2 has no Serbian letters");
+}
