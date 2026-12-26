@@ -1,10 +1,10 @@
-# Neo icons: theme icon sets and a retro-futuristic base set (proposal)
+# Neo icons: theme icon sets and a retro-futuristic base set (adopted)
 
 [Srpski](ICON-SETS.sr.md)
 
 The owner asked (26 December 2026): *"Can we make icon sets like MagicWB/NewIcons on the Amiga and icon packs, by theme? And also a nicer, retro-futuristic base set of icons for file types, drives and so on?"*
 
-**Short answer: yes.** The groundwork is there: step 225 made Neo icons as vector shapes with a 16-colour palette (MagicWB's grey, blue and beige plus eight Neo colours), in four sizes, with a glow and a high-contrast set. Today that is only **8 icons** (Disk, Drawer, Document, Neo DOS, Help, Meter, Bin, Prefs). This proposal grows them into a full base set and adds theme icon sets. **Docs only, nothing is coded**; the steps below are a proposal until the owner adopts them.
+**Short answer: yes.** The groundwork is there: step 225 made Neo icons as vector shapes with a 16-colour palette (MagicWB's grey, blue and beige plus eight Neo colours), in four sizes, with a glow and a high-contrast set. Today that is only **8 icons** (Disk, Drawer, Document, Neo DOS, Help, Meter, Bin, Prefs). This proposal grows them into a full base set and adds theme icon sets. **Docs only, nothing is coded**; the steps below were adopted on 26 December 2026 and are in ROADMAP-1.0.
 
 ![Preview: the 29-icon base set in six theme icon sets](img/icon-sets/icon-sets-en.png)
 
@@ -78,7 +78,7 @@ Every look has its default set, and the user can mix them ("Icons from another l
 
 End user: picks a look and the icons follow. Customisation: mixing sets, your own pack, the editor.
 
-## 5. Proposed steps (from 1436; next free after them 1442)
+## 5. Adopted steps (from 1436; next free after them 1442)
 
 | Step | What | Version | Estimate |
 |---|---|---|---|
@@ -89,7 +89,7 @@ End user: picks a look and the icons follow. Customisation: mixing sets, your ow
 | 1440 | **Icon pack as a file** (`.neoicons`): import, export, freedesktop export for Linux programs (723), a pack icon in `.info` (1015) | 1.1 | 2 pm |
 | 1441 | **Treasury › Icons and a guide for icon artists**: community packs, docs/ICON-GUIDE (grid, palette, rules, SR and EN), Turkish Delight and Soft for kids sets | 1.1 | 1.5 pm |
 
-Total: **1.0 = 8.5 pm**, **1.1 = 3.5 pm**. Once adopted, they go into ROADMAP-1.0 (SR+EN), the size table and the planned updates list.
+Total: **1.0 = 8.5 pm**, **1.1 = 3.5 pm**. Written into ROADMAP-1.0 (SR+EN), the size table and the planned updates list.
 
 ## 6. Serbian angle
 

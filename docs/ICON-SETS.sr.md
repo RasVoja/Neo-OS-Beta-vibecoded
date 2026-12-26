@@ -1,10 +1,10 @@
-# Neo ikone: setovi po temama i retro-futuristički osnovni set (predlog)
+# Neo ikone: setovi po temama i retro-futuristički osnovni set (usvojeno)
 
 [English](ICON-SETS.md)
 
 Vlasnik je pitao (26. decembar 2026): *„Da li mogu da se urade iconsetovi slično MagicWB/New Icons i sl. kod Amige i ikon pakovima, po temama? A takođe lepši, retro futuristički osnovni set ikona za vrste fajlova, drajvove i sl.?”*
 
-**Kratak odgovor: da.** Osnova već postoji: korak 225 je napravio Neo ikone kao vektorske oblike sa paletom od 16 boja (MagicWB sivo-plava-bež plus osam Neo boja), u četiri veličine, sa sjajem i setom visokog kontrasta. To su danas samo **8 ikona** (Disk, Fioka, Dokument, Neo DOS, Pomoć, Merač, Korpa, Podešavanja). Ovaj predlog ih proširuje na ceo osnovni set i dodaje setove po temama. **Samo dokumentacija, ništa nije kodirano**; koraci ispod su predlog dok ih vlasnik ne usvoji.
+**Kratak odgovor: da.** Osnova već postoji: korak 225 je napravio Neo ikone kao vektorske oblike sa paletom od 16 boja (MagicWB sivo-plava-bež plus osam Neo boja), u četiri veličine, sa sjajem i setom visokog kontrasta. To su danas samo **8 ikona** (Disk, Fioka, Dokument, Neo DOS, Pomoć, Merač, Korpa, Podešavanja). Ovaj predlog ih proširuje na ceo osnovni set i dodaje setove po temama. **Samo dokumentacija, ništa nije kodirano**; koraci ispod su usvojeni 26. decembra 2026 i upisani u ROADMAP-1.0.
 
 ![Pregled: osnovni set od 29 ikona u šest setova po temama](img/icon-sets/icon-sets-sr.png)
 
@@ -78,7 +78,7 @@ Svaki izgled ima svoj podrazumevani set, a korisnik može da ih meša („Ikone 
 
 Krajnji korisnik: izabere izgled i ikone same prate. Prilagođavanje: mešanje setova, svoj paket, uređivač.
 
-## 5. Predloženi koraci (od 1436; sledeći slobodan posle njih 1442)
+## 5. Usvojeni koraci (od 1436; sledeći slobodan posle njih 1442)
 
 | Korak | Šta | Verzija | Procena |
 |---|---|---|---|
@@ -89,7 +89,7 @@ Krajnji korisnik: izabere izgled i ikone same prate. Prilagođavanje: mešanje s
 | 1440 | **Paket ikona kao fajl** (`.neoicons`): uvoz, izvoz, freedesktop izvoz za Linux programe (723), ikona iz paketa u `.info` (1015) | 1.1 | 2 č-m |
 | 1441 | **Riznica › Ikone i vodič za crtače**: paketi zajednice, docs/ICON-GUIDE (mreža, paleta, pravila, SR i EN), Ratluk i Mek za decu setovi | 1.1 | 1,5 č-m |
 
-Ukupno: **1.0 = 8,5 č-m**, **1.1 = 3,5 č-m**. Kad se usvoje, upisuju se u ROADMAP-1.0 (SR+EN), tabelu veličina i spisak planiranih updatea.
+Ukupno: **1.0 = 8,5 č-m**, **1.1 = 3,5 č-m**. Upisani u ROADMAP-1.0 (SR+EN), tabelu veličina i spisak planiranih updatea.
 
 ## 6. Srpski ugao
 

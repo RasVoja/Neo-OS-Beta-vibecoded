@@ -1998,6 +1998,8 @@ Inspired by: the futuristic HUD interface kits (Figma community, 2024) and the f
 
 **Added on 26 December 2026 (step 1434, the owner: *"all Neo DOS tutorials should also exist in a GUI version, say Help menu › Tutorials, with references to them in the help and the user guide"*):** the lessons that today run only in Neo DOS (`LEARN QUILL`, `LEARN FILM`, `LEARN GRAMOPHONE`, `LEARN ROOM`, the First steps tour) get a window of their own.
 
+**Added on 26 December 2026 (steps 1436 to 1441, icon sets by theme, [ICON-SETS.md](ICON-SETS.md)):** 1.0 grows by **8.5 pm** (1436 to 1439), and 1.1 by **3.5 pm** (1440, 1441). Next free step 1442.
+
 | Step | End user | Power user | Inspired by | Version | Size |
 | --- | --- | --- | --- | --- | --- |
 | 1434 | **Tutorials in a window** (new): Help › *Tutorials* lists every lesson by program; a lesson opens as a card beside the program with what to do, a *Check* button (the same check as `LEARN … CHECK`), *Again* and *Next*; done lessons get a tick; every program's F1 help and manual chapter end with *Tutorial: Help › Tutorials › <program>* | the same lessons and checks as the Neo DOS ones, one text for both (SR and EN); `LEARN` lists them, `LEARN <program> WINDOW` opens the card; a new program adds its lesson to the list in its own round (the rule at the top) | Apple Guide coach marks (System 7.5, 1994), AmigaGuide (1992), the Windows 95 Welcome tour (1995) | 1.0, block 11 (help 733/734) | 2 pm |
@@ -2021,6 +2023,21 @@ The interactive tutorials inside programs (737) stay as planned; 1434 is their w
 | Step | What | Where in the GUI / Neo DOS | Inspired by | Version | About |
 | --- | --- | --- | --- | --- | --- |
 | 1435 | **DreamCatcher and Neo BASIC take the look of the OS theme**, in the flat board (2D) and in the corkboard of the Room (2.5D): board colour, node shape, line style, font (Neo System 1397 in the classic looks), window frame (neo-ui.library), Dijana in the theme's outfit, and the Room's furniture and wall follow the chosen look (Neo, First Desk, ICE Look, Roots, Neon Noir, *Ја волим Србију* in Cyrillic, *Room from '85*). Neo BASIC's editor, Flow view and Map view take the same palette for keywords, pins and wires. A theme changes the look, never the board: the file stays the same. One theme file part `dream` per look (Theme SDK) | Neo menu › Look (follows by itself), DreamCatcher › View › *Board* / *Corkboard (Room)*; `LOOK`, `DREAM VIEW BOARD`, `DREAM VIEW ROOM` | Amiga Workbench palette prefs (Commodore, 1985); Appearance Manager themes (Apple, Mac OS 8, 1997); KDE colour schemes (KDE, 1998); Miro and Milanote corkboards (2011, 2015) | 1.0 | 1.5 pm |
+
+## Icon sets by theme and a retro-futuristic base set (steps 1436 to 1441, 26 December 2026)
+
+The owner (26 December 2026): *"Can we make icon sets like MagicWB/NewIcons on the Amiga and icon packs, by theme? And also a nicer, retro-futuristic base set of icons for file types, drives and so on?"*, then the **rule**: *"Remember as a rule that every theme has its own icon set"*; the steps were adopted on the card (*"Yes, all as proposed"*). The full proposal, a preview of 29 icons in six sets and Inspired by: [ICON-SETS.md](ICON-SETS.md). **Rule:** a look without its own icon set is not finished; until a hand-drawn set arrives, the set is derived from the theme file (224).
+
+| Step | What | Where and how | Inspired by | Version | About |
+| --- | --- | --- | --- | --- | --- |
+| 1436 | **Neo Retrofuture base set**: about 60 icons on a 64 grid (growing 225: drives, devices, drawers, file types, system), chrome and cream, teal and amber, a status lamp; file type → icon through datatypes (226); device icons on the desk as they come (1411) | Drawer, desk, Bar; `ICONS LIST` | MagicWB (Amiga, 1993); Haiku HVIF (2006); Tango (2005) | 1.0 | 3 pm |
+| 1437 | **Every theme has its own set**: a set derived from the theme file for every look (palette + style gradient/flat/pixel/neon) and hand-made sets Classic 8 colours, Glow, Night Neon (closes 1409), Galaksija 83, Ја волим Србију; a CI check that no look is without a set | Prefs › Look › Icons (list with preview, *Icons follow the look*, slider 16 to 96 px, *Advanced*: mix by group), View › Icons, `ICONS SET`, Neo BASIC `ICONS SET` | MagicWB (1993); GlowIcons (AmigaOS 3.5, 1999); Candy Icons (2019); Galaksija (1983) | 1.0 | 3 pm |
+| 1438 | **Pixel tuning** at 16 and 24 px for the Classic and Galaksija sets, and the icon and pixel editor in Theme Central (finishes 439) | Theme Central, right click › *Change icon…* | Amiga IconEdit (1985); NewIcons (1997) | end of 1.0 | 1.5 pm |
+| 1439 | **The icon shows state**: read and write lamp (with 1016), full Bin, a stick being ejected, a file being copied; the chosen glow per set | desk, Drawer | Amiga drive light (1985); Mac Trash (1984) | 1.0, with 1016 | 1 pm |
+| 1440 | **Icon pack as a file** (`.neoicons`): import by drag and drop, export, freedesktop export for Linux programs (723), a pack icon in `.info` (1015) | Prefs › Look › Icons, `ICONS INSTALL`, `ICONS EXPORT` | NewIcons (Amiga, 1997); freedesktop icon themes (2000s) | 1.1 | 2 pm |
+| 1441 | **Treasury › Icons and a guide for icon artists**: community packs, docs/ICON-GUIDE (grid, palette, rules, SR and EN), Turkish Delight and Soft for kids sets | Treasury, Help | Aminet icon packs (1990s) | 1.1 | 1.5 pm |
+
+End user: picks a look and the icons follow. Customisation: mixing sets, your own pack, the editor. Serbian angle: the Galaksija 83 and Ја волим Србију sets, icon names in Latin and Cyrillic, the font icon shows *Жж*. **1.0 grows by 8.5 pm, 1.1 by 3.5 pm.** Next free step: **1442**.
 
 ## Inspirations → steps
 
