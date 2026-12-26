@@ -4416,6 +4416,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 67 of 26 December 2026: the see-through Bar and menu bar (430a first part)
+
+Block 3 of the plan from 5 % to 10 % (the softer desk).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| See-through Bar (430a, E17) | the Bar and the menu bar can show the desk behind them, softened, from 0 (solid, the default) to 80 % | `MENU SET TRANSLUCENT 0..80` (ENVARC:bartranslucent), Prefs › Look slider; eight pixels averaged across as a light blur, from the desk's kept picture, so it costs little; the Paper look stays solid |
+
+- Where: `user/display/src/main.rs`, `user/neodos/src/menus.rs`; REAL-PC-TEST 4eo.
+- Tested in QEMU: Bright Pane with 60 %, the Bar's pixels take the desk's blue (screen picture).
+- Not done yet: the blur behind small menus and pop-ups.
+- About 50 h (40 code, 10 docs and test; 0.31 person-months), counted toward 1.0. Running total about 272.0 person-months, 5.08 % of 5 350.
+
 ## Round 66 of 26 December 2026: disks and the Bin on the desk (1411 first part)
 
 Block 3 of the plan from 5 % to 10 % (the softer desk).

@@ -843,6 +843,13 @@ input=""
 expect "^The desk without disk and Bin icons."
 expect "^On the desk: DH0:, RAM: and the Bin (a double click opens)."
 expect "^DESK ICONS ON|OFF"
+# TRANSLUCENT 430a (round 67): the see-through Bar, set and capped at 80.
+input='menu set translucent 50\rmenu set translucent 95\rmenu set translucent 0\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "TRANSLUCENT 430a: exit status $status, expected 33"
+expect "^Saved bartranslucent=50 to ENVARC:"
+expect "^Saved bartranslucent=80 to ENVARC:"
 # KIT (step 222): the Neo Kit list over 100 000 rows, sorted, found, drawn.
 input='ver\rkit\rkit mil\rendcli\r'
 boot "neo.shell"
