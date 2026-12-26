@@ -812,6 +812,22 @@ input=""
 expect "^For that: "
 expect "^  A window opens where it was (PLACES): off"
 expect "^Window places are forgotten."
+# CANDY 1408 (round 63): the Candy look by its word and its Serbian name,
+# and the Quill keys in MANUAL QUILL.
+input='setenv save look candy\rsetenv save look ratluk\rmanual quill\rsetenv save look silver\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "CANDY 1408: exit status $status, expected 33"
+expect "^Look: Candy"
+expect "F7 *fixes a word with red dots"
+expect "Ctrl+T, Ctrl+N, Ctrl+P  contents, footnote, symbols"
+# NEON 1409 (round 64): the Night Neon look by its word and its Serbian
+# name.
+input='setenv save look neon\rsetenv save look terazije\rsetenv save look silver\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "NEON 1409: exit status $status, expected 33"
+expect "^Look: Night Neon"
 # KIT (step 222): the Neo Kit list over 100 000 rows, sorted, found, drawn.
 input='ver\rkit\rkit mil\rendcli\r'
 boot "neo.shell"

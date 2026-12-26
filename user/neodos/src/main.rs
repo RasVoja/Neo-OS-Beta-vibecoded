@@ -5282,7 +5282,7 @@ fn lang_number(text: &str) -> u64 {
 /// The high-contrast look's number (step 150).
 const CONTRAST_LOOK: u64 = 7;
 
-const LOOK_CHOICES: [(u64, &str, &str); 30] = [
+const LOOK_CHOICES: [(u64, &str, &str); 32] = [
     neo_look::choice(0),
     neo_look::choice(1),
     neo_look::choice(2),
@@ -5313,6 +5313,8 @@ const LOOK_CHOICES: [(u64, &str, &str); 30] = [
     neo_look::choice(27),
     neo_look::choice(28),
     neo_look::choice(29),
+    neo_look::choice(30),
+    neo_look::choice(31),
 ];
 
 /// The desk's number for a look's word: 1 ICE Look (ICE 4), 3 ICE 8 (the

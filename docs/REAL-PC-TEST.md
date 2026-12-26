@@ -605,6 +605,31 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4el. The Night Neon look (26 December 2026, round 64)
+
+About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | View › Look › *Look › Night Neon* (or `SETENV SAVE look neon`, SR `nocnineon`) | a dark violet desk with a row of houses along the bottom, their roofs and signs outlined in pink, cyan, purple and orange (photo) |
+| 2 | `QUILL OPEN RAM:a.md`, `TESTER WINDOW` | each window has its own neon outline and name colour (the same window always the same colour); three neon rings: cyan minimizes, orange makes it big, pink closes |
+| 3 | Win+L after Candy; `LOOKMENU` | Night Neon is the last look; Dijana says *Night Neon: Terazije after midnight.* |
+
+Same as a list: 1) Night Neon on; 2) neon outlines and rings work; 3) Win+L and LOOKMENU.
+
+## 4ek. The Candy look (26 December 2026, round 63)
+
+About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | View › Look › *Look › Candy* (or `SETENV SAVE look candy`, SR `ratluk`) | a rose to pistachio desk with soft pinstripes, rose gel title bars with a shine on top, round title buttons: pistachio minimizes, honey makes it big, rose closes (photo) |
+| 2 | `QUILL OPEN RAM:a.md`, then the three round buttons one by one | each does what its square did in other looks |
+| 3 | Win+L until Candy comes after First Desk; `LOOKMENU` | Candy is the last look in both; Dijana says *Candy: rose and pistachio, glossy.* |
+| 4 | `MANUAL QUILL` | the key list now has Ctrl+T, Ctrl+N, Ctrl+P, F7 and the right click |
+
+Same as a list: 1) Candy on; 2) round buttons work; 3) Win+L and LOOKMENU; 4) Quill keys in the manual.
+
 ## 4ej. Windows keep their place, Win+Space knows verbs (26 December 2026, round 62)
 
 About 2 minutes.

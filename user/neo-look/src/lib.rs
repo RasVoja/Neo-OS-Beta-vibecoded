@@ -49,7 +49,7 @@ pub struct Look {
 }
 
 /// Every look, in the chooser's order.
-pub const LOOKS: [Look; 30] = [
+pub const LOOKS: [Look; 32] = [
     Look {
         number: 0,
         name: "Neo Silver",
@@ -632,6 +632,56 @@ pub const LOOKS: [Look; 30] = [
         },
         resident: "Dijana",
         progress: ("Crno-bela traka sa prugama", "A black and white striped bar"),
+        sounds: "chip",
+    },
+    // Step 1408 (first part): Candy, SR Ratluk: glossy gel title bars and
+    // buttons, round title buttons, soft pinstripes on the desk, rounded
+    // windows, in rose and pistachio, the colours of the sweet. Drawn by
+    // the processor, no 3D driver. Inspired by: the unfinished "Candy"
+    // style of Windows XP (Microsoft, 2001); Aqua (Apple, 2000) only as an
+    // idea, nothing copied.
+    Look {
+        number: 30,
+        name: "Candy",
+        word: "candy",
+        aliases: "candy,ratluk,gel,bombona,slatko",
+        colours: Colours {
+            wall_top: 0xF7DCE5,
+            wall_bottom: 0xCFE6C3,
+            window: 0xFBF6F7,
+            page: 0xFFFFFF,
+            ink: 0x3B2630,
+            muted: 0x7D6872,
+            line: 0xDDB6C4,
+            accent: 0xD6336C,
+        },
+        resident: "Dijana",
+        progress: ("Sjajna ružičasta traka", "A glossy rose bar"),
+        sounds: "chip",
+    },
+    // Step 1409 (first part): Night Neon, SR Noćni neon: a dark desk,
+    // windows outlined in pink, cyan, purple and orange neon, round neon
+    // title buttons, a skyline of neon signs at the bottom of the desk, as
+    // the old signs of Terazije and Knez Mihailova at night. Our own
+    // drawing. Inspired by: Candy Icons and Sweet-Dark (Linux desktops,
+    // 2019).
+    Look {
+        number: 31,
+        name: "Night Neon",
+        word: "neon",
+        aliases: "neon,nightneon,nocnineon,noćnineon,terazije",
+        colours: Colours {
+            wall_top: 0x1A0E33,
+            wall_bottom: 0x05030C,
+            window: 0x15111E,
+            page: 0x0D0A15,
+            ink: 0xF2E9FF,
+            muted: 0x9C8FB5,
+            line: 0x3A2E55,
+            accent: 0xFF2E88,
+        },
+        resident: "Dijana",
+        progress: ("Svetleća ružičasta traka", "A glowing pink bar"),
         sounds: "chip",
     },
 ];
