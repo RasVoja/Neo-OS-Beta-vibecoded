@@ -3577,6 +3577,9 @@ static LOCK_ON: AtomicBool = AtomicBool::new(false);
 static LOCK_NOTE: AtomicU64 = AtomicU64::new(0);
 /// Dots typed, tries, seconds to wait.
 static LOCK_DOTS: AtomicU64 = AtomicU64::new(0);
+/// Messages that came while the desk was locked (step 768): the lock
+/// screen shows how many, never what they say.
+static LOCK_HELD: AtomicU64 = AtomicU64::new(0);
 static LOCK_TRIES: AtomicU64 = AtomicU64::new(0);
 static LOCK_WAIT: AtomicU64 = AtomicU64::new(0);
 
@@ -3680,6 +3683,17 @@ fn lock_screen(s: &Screen, time: (i32, i32, i32)) {
         _ => "PIN, pa Enter · PIN, then Enter",
     };
     line(note, py + 204, 1, pal().muted);
+    // Notifications stay hidden: only how many wait (step 768).
+    let held = LOCK_HELD.load(Ordering::Relaxed);
+    if held > 0 {
+        let mut c = Cursor { buf: &mut buf, len: 0 };
+        let _ = core::fmt::Write::write_fmt(
+            &mut c,
+            format_args!("Poruka čeka: {} (skrivene) · {} waiting (hidden)", held, held),
+        );
+        let len = c.len;
+        line(core::str::from_utf8(&buf[..len]).unwrap_or(""), py + 226, 1, pal().accent);
+    }
     let _ = cyr;
 }
 
@@ -8904,14 +8918,26 @@ struct Dijana {
     /// Two lines (Serbian, English) and how long they stay.
     says: Option<(&'static str, &'static str)>,
     say_ms: i32,
+    /// What she was to say while the desk was locked (step 768): kept
+    /// out of sight and said once it is open.
+    held: Option<(&'static str, &'static str)>,
     /// Woken by Help or the Neo menu: she sniffs about this long.
     awake_ms: i32,
 }
 
 impl Dijana {
     fn new() -> Dijana {
-        let mut d =
-            Dijana { mood: Mood::Idle, frame: 0, step: 1, left_ms: 0, still_ms: 0, says: None, say_ms: 0, awake_ms: 0 };
+        let mut d = Dijana {
+            mood: Mood::Idle,
+            frame: 0,
+            step: 1,
+            left_ms: 0,
+            still_ms: 0,
+            says: None,
+            say_ms: 0,
+            held: None,
+            awake_ms: 0,
+        };
         d.set(Mood::Idle);
         // She speaks up by herself at start-up.
         d.say("Zdravo! Ja sam Dijana.", "Hello! I'm Dijana. Welcome.");
@@ -8943,6 +8969,12 @@ impl Dijana {
     }
 
     fn say(&mut self, sr: &'static str, en: &'static str) {
+        if LOCK_ON.load(Ordering::Relaxed) {
+            // Hidden on the lock screen (step 768): only how many wait.
+            self.held = Some((sr, en));
+            LOCK_HELD.fetch_add(1, Ordering::Relaxed);
+            return;
+        }
         self.says = Some((sr, en));
         self.say_ms = SAY_MS;
     }
@@ -8971,6 +9003,15 @@ impl Dijana {
         if self.mood != Mood::Sleep && self.still_ms >= SLEEP_AFTER_MS {
             self.set(Mood::Sleep);
             dirty = Some(dog_at());
+        }
+        if !LOCK_ON.load(Ordering::Relaxed) {
+            if let Some(said) = self.held.take() {
+                // The desk is open: what waited is said now.
+                LOCK_HELD.store(0, Ordering::Relaxed);
+                self.says = Some(said);
+                self.say_ms = SAY_MS;
+                dirty = Some(union(dirty.unwrap_or(bubble_at()), bubble_at()));
+            }
         }
         if self.says.is_some() {
             self.say_ms -= ms;
@@ -11228,8 +11269,10 @@ fn neo_main() -> i64 {
                         add(thumb::at(desk_w(), desk_h()));
                     }
                 }
-                // The lock screen (step 768): the kernel's messages.
-                neo_rt::DESK_KEY if m.a0 == 0x1D => {
+                // The lock screen (step 768): the kernel's messages. 0x1A,
+                // since 0x1D is Alt+F4 (CLOSE_TAP), which used to catch
+                // them first and close the front window (round 73 fix).
+                neo_rt::DESK_KEY if m.a0 == 0x1A => {
                     if lock_message(m.a1) {
                         add(full_at());
                     }
