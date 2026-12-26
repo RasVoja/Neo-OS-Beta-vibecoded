@@ -1998,6 +1998,8 @@ Inspirisano: futuristički HUD kompleti za interfejs (Figma zajednica, 2024) i e
 
 **Dodato 26. decembra 2026 (korak 1434, vlasnik: *„svi Neo DOS tutorijali treba da postoje i u GUI varijanti, recimo Help meni › Tutorials, i reference na njih u helpu i user guide-u”*):** lekcije koje danas rade samo u Neo DOS-u (`UCI PERO`, `LEARN FILM`, `LEARN GRAMOPHONE`, `LEARN ROOM`, obilazak Prvi koraci) dobijaju svoj prozor.
 
+**Dodato 26. decembra 2026 (koraci 1436 do 1441, setovi ikona po temama, [ICON-SETS.sr.md](ICON-SETS.sr.md)):** 1.0 raste za **11,5 č-m** (1436 do 1439, sa svih 33 izgleda i uređivačem), a 1.1 za **3,5 č-m** (1440, 1441). Sledeći slobodan korak 1442.
+
 | Korak | Krajnji korisnik | Napredni korisnik | Inspirisano | Verzija | Veličina |
 | --- | --- | --- | --- | --- | --- |
 | 1434 | **Tutorijali u prozoru** (novo): Pomoć › *Tutorijali* nabraja sve lekcije po programima; lekcija se otvara kao kartica pored programa sa onim što treba uraditi, dugmetom *Proveri* (ista provera kao `UCI … PROVERI`), *Ponovo* i *Dalje*; završene lekcije dobijaju kvačicu; F1 pomoć i poglavlje uputstva svakog programa završavaju se sa *Tutorijal: Pomoć › Tutorijali › <program>* | iste lekcije i provere kao u Neo DOS-u, jedan tekst za oba (SR i EN); `LEARN` ih nabraja, `LEARN <program> WINDOW` otvara karticu; nov program dodaje svoju lekciju na spisak u svojoj rundi (pravilo na vrhu) | Apple Guide trenerske oznake (System 7.5, 1994), AmigaGuide (1992), Windows 95 obilazak dobrodošlice (1995) | 1.0, blok 11 (pomoć 733/734) | 2 č-m |
@@ -2021,6 +2023,21 @@ Interaktivni tutorijali unutar programa (737) ostaju po planu; 1434 je njihov pr
 | Korak | Šta | Gde u GUI-ju / Neo DOS | Inspirisano | Verzija | Oko |
 | --- | --- | --- | --- | --- | --- |
 | 1435 | **DreamCatcher i Neo BASIC uzimaju izgled teme OS-a**, na ravnoj tabli (2D) i na pluti u Sobi (2.5D): boja table, oblik čvora, vrsta linije, font (Neo System 1397 u klasičnim izgledima), okvir prozora (neo-ui.library), Dijana u odeći teme, a nameštaj i zid Sobe prate izabrani izgled (Neo, Prvi sto, ICE Look, Korenje, Neon Noar, *Ја волим Србију* na ćirilici, *Soba iz '85*). Editor Neo BASIC-a, prikaz Tok i prikaz Mapa uzimaju istu paletu za ključne reči, pinove i žice. Tema menja izgled, nikad tablu: fajl ostaje isti. Jedan deo fajla teme `dream` po izgledu (Theme SDK) | Neo meni › Izgled (prati sam), DreamCatcher › Prikaz › *Tabla* / *Pluta (Soba)*; `LOOK`, `DREAM VIEW BOARD`, `DREAM VIEW ROOM` | Amiga Workbench podešavanje palete (Commodore, 1985); teme Appearance Manager-a (Apple, Mac OS 8, 1997); KDE šeme boja (KDE, 1998); table Miro i Milanote (2011, 2015) | 1.0 | 1,5 č-m |
+
+## Setovi ikona po temama i retro-futuristički osnovni set (koraci 1436 do 1441, 26. decembar 2026)
+
+Vlasnik (26. decembar 2026): *„Da li mogu da se urade iconsetovi slično MagicWB/New Icons i sl. kod Amige i ikon pakovima, po temama? A takođe lepši, retro futuristički osnovni set ikona za vrste fajlova, drajvove i sl.?”*, pa **pravilo**: *„Memoriši kao pravilo da svaka tema ima svoj iconset”*; koraci usvojeni na kartici (*„Da, sve kako je predloženo”*). Ceo predlog, pregled 29 ikona u šest setova i Inspired by: [ICON-SETS.sr.md](ICON-SETS.sr.md). **Pravilo:** izgled bez svog seta ikona nije završen; dok ručni set ne stigne, set se izvodi iz fajla teme (224).
+
+| Korak | Šta | Gde i kako | Inspired by | Verzija | Oko |
+| --- | --- | --- | --- | --- | --- |
+| 1436 | **Osnovni set Neo Retrofutura**: oko 60 ikona na mreži 64 (proširenje 225: diskovi, uređaji, fioke, vrste fajlova, sistem), hrom i krem, tirkiz i ćilibar, lampica stanja; vrsta fajla → ikona kroz datatypes (226); ikone uređaja na stolu kako dolaze (1411) | Fioka, sto, Traka; `ICONS LIST` | MagicWB (Amiga, 1993); Haiku HVIF (2006); Tango (2005) | 1.0 | 3 č-m |
+| 1437 | **Svaka tema ima svoj set, za svih 33 izgleda** (vlasnik: *„Uraditi za sve teme”*): ručno dorađen set za svaki izgled (paleta + stil + nekoliko svojih ikona; spisak u [ICON-SETS.sr.md](ICON-SETS.sr.md)), set izveden iz fajla teme samo kao privremena zamena za novi izgled; Noćni neon zatvara 1409; CI provera da nijedan izgled nije bez seta | Podešavanja › Izgled › Ikone (lista sa pregledom, *Ikone prate izgled*, klizač 16 do 96 px, *Napredno*: mešanje po grupi), Prikaz › Ikone, `ICONS SET`, Neo BASIC `ICONS SET` | MagicWB (1993); GlowIcons (AmigaOS 3.5, 1999); Candy Icons (2019); Galaksija (1983) | 1.0 | 5 č-m |
+| 1438 | **Uređivač tema: izmena ikona i elemenata izgleda** (vlasnik: *„ostaviti mogućnost izmene ikona ili elemenata tema u theme editoru”*): jedna ikona (vektor i pikseli, iz drugog seta, uvoz slike), ceo set (paleta, stil, kontura, sjaj), elementi izgleda (boje, gedžeti, fontovi, zaobljenje, providnost, pozadine, Dijanina odeća, traka napretka, pokazivač, zvukovi); *Sačuvaj kao moj izgled*, *Vrati na fabričko*; pikselne dorade na 16 i 24 px; dovršava 439 | Centrala tema, desni klik › *Promeni ikonu…*, `THEME EDIT`, `ICONS EDIT`, `THEME RESET` | Amiga IconEdit (1985); NewIcons (1997); Appearance Manager (Mac OS 8, 1997) | 1.0 kraj | 2,5 č-m |
+| 1439 | **Ikona prati stanje**: lampica čitanja i pisanja (uz 1016), puna Kanta, stik koji se izbacuje, fajl koji se kopira; sjaj izabrane po setu | sto, Fioka | Amiga lampica diska (1985); Mac Trash (1984) | 1.0, uz 1016 | 1 č-m |
+| 1440 | **Paket ikona kao fajl** (`.neoicons`): uvoz prevlačenjem, izvoz, freedesktop izvoz za Linux programe (723), ikona iz paketa u `.info` (1015) | Podešavanja › Izgled › Ikone, `ICONS INSTALL`, `ICONS EXPORT` | NewIcons (Amiga, 1997); freedesktop teme ikona (2000-te) | 1.1 | 2 č-m |
+| 1441 | **Riznica › Ikone i vodič za crtače**: paketi zajednice, docs/ICON-GUIDE (mreža, paleta, pravila, SR i EN), setovi Ratluk i Mek za decu | Riznica, Pomoć | Aminet icon pakovi (1990-te) | 1.1 | 1,5 č-m |
+
+Krajnji korisnik: izabere izgled i ikone same prate. Prilagođavanje: mešanje setova, svoj paket, uređivač. Srpski ugao: set Galaksija 83 i set Ја волим Србију, imena ikona na latinici i ćirilici, ikona fonta pokazuje *Жж*. **1.0 raste za 11,5 č-m, 1.1 za 3,5 č-m.** Sledeći slobodan korak: **1442**.
 
 ## Inspiracije → koraci
 

@@ -6,6 +6,8 @@ Svaki izgled NBPOS-a je **jedan fajl teme** (JSON) koji odjednom postavlja boje,
 
 ## Teme
 
+**Pravilo (vlasnik, 26. decembar 2026): svaka tema ima svoj set ikona.** Izgled bez seta ikona nije završen; dok ručni set ne stigne, set se izvodi iz fajla teme. Vidi [ICON-SETS.sr.md](ICON-SETS.sr.md).
+
 | Tema | Kako izgleda | Inspirisano sa (platforma, godina) | Gde je planirana |
 | --- | --- | --- | --- |
 | **Neo Srebro** (podrazumevana) | Mirni srebrnosivi prozori, Neo ikone sa jednom osnovnom paletom od 16 boja | Klasični Mac OS Platinum (Mac OS 8, 1997); MagicWB (Amiga, 1993) | [FEATURES.sr.md](FEATURES.sr.md), [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) K5 |
