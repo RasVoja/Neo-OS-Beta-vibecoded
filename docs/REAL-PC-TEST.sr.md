@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4eq. Pauza programa i veza do Podešavanja (26. decembar 2026, runda 69)
+
+Oko 2 minuta sa mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RUN hello-window`, pa desni klik na njegovo dugme *Zdravo!* na Traci › *Pauza ili nastavak* | prozor pobledi kao zaleđeno staklo sa plavom pahuljom u sredini; mala pahuljica na dugmetu na Traci (slika) |
+| 2 | Ista stavka ponovo | inje nestaje, prozor je opet živ |
+| 3 | Ista stavka na Peru (`QUILL OPEN RAM:a.txt`) | ništa se ne pauzira; Dijana kaže da prozor radi u Neo DOS-u, koji se ne pauzira |
+| 4 | Podešavanja › Izgled › *Kopiraj vezu* (gore desno), pa `CLIP` u Neo DOS-u | dugme kaže *Veza kopirana*; CLIP pokazuje `neo:prefs/look`; ukucana veza otvara stranu Izgled |
+
+Isto kao lista: 1) pauza, inje; 2) nastavak; 3) Pero se ne pauzira; 4) Kopiraj vezu.
+
 ## 4ep. Zaobljeni meniji (26. decembar 2026, runda 68)
 
 Oko 1 minut sa mišem.

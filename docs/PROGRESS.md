@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 69 of 26 December 2026: pause a program, copy a Prefs link (769, 773)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Pause from the Bar (769) | right click a program's Bar button (or title bar) › *Pause or go on*: the window turns pale as frosted glass with a snowflake, its Bar button shows a small snowflake; the same item lets it go on | the PAUSE and RESUME of steps 206 and 207 (HW call 32) with the window's owner; `FREEZE`/`THAW` in Neo DOS do the same, and a program that draws again loses the frost; Fortress now lets the desk send only PAUSE and RESUME; Neo DOS and the programs it runs inside itself (Quill, Gramophone, NeoFilm) are system tasks and stay running, and Dijana says why |
+| Copy link in Prefs (773) | every Prefs page has *Copy link* top right; the button then says *Link copied* | puts `neo:prefs/<word>` in the clipboard through `LINK COPY PREFS <word>`; the link typed or clicked opens the page |
+
+- Where: `user/display/src/main.rs`; REAL-PC-TEST 4eq.
+- Tested in QEMU: `RUN hello-window` paused from its Bar button (frost, snowflake, screen picture) and went on again; Prefs › Menus › *Copy link* turned to *Link copied*; `LINK COPY PREFS look` then `CLIP` shows `neo:prefs/look`.
+- Fixed: the bilingual right-click menu was too narrow for *Settings of this program* (now twice the one-language width).
+- Not done yet: the pause button in the Caretaker, frost when FREEZE comes from Neo DOS (it shows only from the Bar), pausing a program that Neo DOS runs inside itself, *Copy link* on folders in Cabinet.
+- About 55 h (pause and frost 30, copy link 10, docs and test 15; 0.34 person-months), counted toward 1.0. Running total about 272.6 person-months, 5.10 % of 5 350.
+
 ## Round 68 of 26 December 2026: rounded menus (696 rest, menus)
 
 Block 3 of the plan from 5 % to 10 % (the softer desk).

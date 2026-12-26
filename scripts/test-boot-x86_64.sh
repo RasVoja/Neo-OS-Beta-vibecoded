@@ -857,6 +857,14 @@ input=""
 [ "$status" -eq 33 ] || fail "ROUND 696: exit status $status, expected 33"
 expect "^Saved menuround=off to ENVARC:"
 expect "^Saved menuround=on to ENVARC:"
+# COPY LINK 773 (round 69): what Prefs › Copy link runs.
+input='link copy prefs look\rclip\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "COPY LINK 773: exit status $status, expected 33"
+expect "^neo:prefs/look"
+expect "^The link is in the clipboard"
+expect "^Clipboard (14 bytes):"
 # KIT (step 222): the Neo Kit list over 100 000 rows, sorted, found, drawn.
 input='ver\rkit\rkit mil\rendcli\r'
 boot "neo.shell"

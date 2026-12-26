@@ -150,11 +150,11 @@ Zajedno 1066 do 1070 i 1078 su 6 č-m (1.1), a 1074 do 1077 su 6,5 č-m (1.3). O
 | 764 | kolona Beleška i *Skriveni fajlovi* u Ormaru, F-tasteri | delom (prozor Ormara) | 1.0 | 0,4 č-m |
 | 765 | Miri i sanitajzeri u CI, oznaka Generalka u `VER` | da | 1.0 | 0,3 č-m |
 | 768 | lozinka ili PIN po profilu, skrivena obaveštenja na zaključanom ekranu | da | 1.0 | 0,5 č-m |
-| 769 | zamrznut prozor sa pahuljicom dok je pauziran, *Pauza* na dugmetu Trake | da | 1.0 | 0,2 č-m |
+| 769 | zamrznut prozor sa pahuljicom dok je pauziran, *Pauza* na dugmetu Trake (urađeno u rundi 69: desni klik na dugme na Traci ili naslovnu traku › *Pauza ili nastavak*, inje i pahulja, pahuljica na dugmetu Trake; dugme u Domaru tek dolazi) | da | 1.0 | 0,2 č-m |
 | 770 | strana Uređivača starta za skripte događaja, događaji slaba baterija i prazan ekran | da | 1.0 | 0,3 č-m |
 | 771 | izbor i kopiranje bilo kog teksta na ekranu, *Kopiraj celu poruku*, latinicom ili ćirilicom | da | 1.0 | 0,4 č-m |
 | 772 | 7z, TAR, LHA, LZX i ADF kao fascikle (ZIP je gotov) | da (prvo TAR, LHA, ADF u Rust-u) | 1.0 | 0,8 č-m |
-| 773 | *Kopiraj vezu* na stranama Podešavanja i fasciklama | da | 1.0 | 0,1 č-m |
+| 773 | *Kopiraj vezu* na stranama Podešavanja i fasciklama (Podešavanja urađena u rundi 69: *Kopiraj vezu* gore desno na svakoj strani; fascikle u Ormaru tek dolaze) | da | 1.0 | 0,1 č-m |
 | 776 | naredbe sa spiska koje još nisu u Neo DOS-u | da | 1.0 | 0,3 č-m |
 | 777 | TLSF test vremena u CI | da | 1.0 | 0,2 č-m |
 | 766, 767 | Sheet ODS i puni XLSX; CardDAV i CalDAV | da | 1.1, ranije | 9,5 č-m |

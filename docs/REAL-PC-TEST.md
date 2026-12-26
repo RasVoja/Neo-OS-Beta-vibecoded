@@ -605,6 +605,19 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4eq. Pause a program and copy a Prefs link (26 December 2026, round 69)
+
+About 2 minutes with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RUN hello-window`, then right click its button *Zdravo!* on the Bar › *Pause or go on* | the window turns pale as frosted glass with a blue snowflake in the middle; a small snowflake on its Bar button (photo) |
+| 2 | The same item again | the frost goes, the window is lively again |
+| 3 | The same item on Quill (`QUILL OPEN RAM:a.txt`) | nothing is paused; Dijana says the window runs inside Neo DOS, which is not paused |
+| 4 | Prefs › Look › *Copy link* (top right), then `CLIP` in Neo DOS | the button says *Link copied*; CLIP shows `neo:prefs/look`; typing that link opens the Look page |
+
+Same as a list: 1) pause, frost; 2) go on; 3) Quill is not paused; 4) Copy link.
+
 ## 4ep. Rounded menus (26 December 2026, round 68)
 
 About 1 minute with the mouse.
