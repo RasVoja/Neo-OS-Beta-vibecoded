@@ -2459,6 +2459,7 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     meter(s);
     calc.draw(s);
     draw_icons(s, windows, desk.last_icon.map(|l| l.0));
+    draw_desk_things(s, desk.last_thing.map(|l| l.0));
     let front = windows.iter().flatten().rev().find(|w| !w.hidden && !desk.is_screen(w) && !w.icon).map(|w| w.at);
     for w in windows.iter().flatten().filter(|w| !w.hidden && !desk.is_screen(w)) {
         w.draw(s);
@@ -5235,6 +5236,13 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             4,
             &["desk pages 1", "desk pages 3"],
         ),
+        // Step 1411: the disks and the Bin on the desk.
+        Ctl::Switch(
+            ("Diskovi i Kanta na stolu", "Disks and the Bin on the desk"),
+            23,
+            "menu set deskicons on",
+            "menu set deskicons off",
+        ),
         Ctl::Open(("Centrala tema", "Theme Central"), "theme central"),
     ],
     &[
@@ -5394,6 +5402,7 @@ fn prefs_now(id: u8) -> Option<u64> {
         20 => b(&LOOK_PREVIEW),
         21 => b(&LONG_PRESS),
         22 => b(&PLACES_ON),
+        23 => b(&DESK_ICONS_ON),
         _ => None,
     }
 }
@@ -5424,6 +5433,8 @@ fn menu_setting(key: u64, v: u64) {
                 PLACES_ON.store(v != 0, Ordering::Relaxed);
             }
         }
+        // Step 1411: the disks and the Bin on the desk.
+        12 => DESK_ICONS_ON.store(v != 0, Ordering::Relaxed),
         _ => {}
     }
     MBAR_SUB.store(0, Ordering::Relaxed);
@@ -6476,11 +6487,84 @@ fn icon_order(windows: &[Option<Window>]) -> [Option<usize>; MAX_WINDOWS] {
 }
 /// Icon `k`'s place: a column on the desk's left, under the menu bar.
 fn icon_at(k: usize) -> Rect {
-    (10, desk_top() + 12 + ICON_CELL * k as i32, 72, ICON_CELL - 6)
+    (10, desk_top() + 12 + things_h() + ICON_CELL * k as i32, 72, ICON_CELL - 6)
 }
 /// The column all icons can take.
 fn icons_area() -> Rect {
     (0, desk_top(), 92, desk_h() - desk_top() - 40)
+}
+
+/// The disks and the Bin on the desk (step 1411, first part): DH0:, RAM:
+/// and the Bin (*Kanta*) in a row above the Bar's right end, as the disk
+/// icons of the Workbench and the Mac's Trash; a double click opens the
+/// disk's drawer or the Bin's list in Neo DOS. `DESK ICONS ON|OFF`,
+/// Prefs › Look. Inspired by: Amiga Workbench disk icons (Commodore,
+/// 1985), the Mac Trash (Apple, 1984).
+static DESK_ICONS_ON: AtomicBool = AtomicBool::new(true);
+/// The things on the desk: the name (Serbian, English) and the command a
+/// double click runs.
+const DESK_THINGS: [(Pair, &str); 3] =
+    [(("DH0:", "DH0:"), "drawer DH0:"), (("RAM:", "RAM:"), "drawer RAM:"), (("Kanta", "Bin"), "bin")];
+/// Thing `k`'s place: the top of the desk's left column, as the disks on
+/// the Workbench; iconified windows (step 228) come under them.
+fn thing_at(k: usize) -> Rect {
+    (10, desk_top() + 12 + THING_CELL * k as i32, 72, THING_CELL - 8)
+}
+const THING_CELL: i32 = 76;
+/// How far down the iconified windows start (the things above them).
+fn things_h() -> i32 {
+    if DESK_ICONS_ON.load(Ordering::Relaxed) {
+        THING_CELL * DESK_THINGS.len() as i32
+    } else {
+        0
+    }
+}
+fn things_area() -> Rect {
+    (0, desk_top(), 92, 12 + THING_CELL * DESK_THINGS.len() as i32)
+}
+/// The thing under the point, if the things are on the desk.
+fn thing_hit((px, py): (i32, i32)) -> Option<usize> {
+    if !DESK_ICONS_ON.load(Ordering::Relaxed) {
+        return None;
+    }
+    (0..DESK_THINGS.len()).find(|&k| {
+        let (x, y, w, h) = thing_at(k);
+        (x..x + w).contains(&px) && (y..y + h).contains(&py)
+    })
+}
+fn draw_desk_things(s: &Screen, lit: Option<usize>) {
+    if !DESK_ICONS_ON.load(Ordering::Relaxed) {
+        return;
+    }
+    for (k, ((sr, en), _)) in DESK_THINGS.iter().enumerate() {
+        let (x, y, w, _) = thing_at(k);
+        let (bx, by) = (x + (w - 48) / 2, y + 4);
+        let on = lit == Some(k);
+        let edge = if on { pal().accent } else { pal().ink };
+        if k < 2 {
+            // A disk: a flat box with a slot and a light.
+            s.rect(bx, by + 12, 48, 28, pal().tile);
+            s.frame(bx, by + 12, 48, 28, edge);
+            s.rect(bx + 6, by + 30, 24, 3, pal().muted);
+            s.rect(bx + 38, by + 30, 4, 3, if k == 0 { 0x2EB82E } else { 0x3399FF });
+        } else {
+            // The Bin: a pail with a lid and three ribs.
+            s.rect(bx + 6, by + 2, 36, 5, edge);
+            s.rect(bx + 20, by - 1, 8, 3, edge);
+            s.rect(bx + 9, by + 9, 30, 34, pal().tile);
+            s.frame(bx + 9, by + 9, 30, 34, edge);
+            for r in 0..3 {
+                s.rect(bx + 15 + 7 * r, by + 13, 2, 26, pal().muted);
+            }
+        }
+        let t = lang::pick_one(sr, en);
+        let n = t.as_str().chars().count() as i32;
+        let tx = x + (w - n * 8) / 2;
+        if on {
+            s.rect(tx - 2, by + 48, n * 8 + 4, 14, pal().accent);
+        }
+        s.text(tx, by + 49, t.as_str(), 1, if on { pal().page } else { pal().ink });
+    }
 }
 
 /// The iconified windows as icons (step 228): a small copy of the window's
@@ -8902,6 +8986,8 @@ struct Desk {
     last_title: Option<(u32, u32)>,
     /// The icon clicked last and when (step 228), for the double click.
     last_icon: Option<(u32, u32)>,
+    /// The desk thing clicked last and when (step 1411), for a double click.
+    last_thing: Option<(usize, u32)>,
     /// The last press on a window's button on the Bar, the same way, so a
     /// double click there works as one on the title bar.
     last_bar: Option<(u32, u32)>,
@@ -8921,6 +9007,16 @@ impl Desk {
     }
 
     /// Neo DOS's window (the terminal's), if it is on the desk.
+    /// Neo DOS in front with `cmd` typed on a fresh line (Ctrl+X first),
+    /// as a menu item does; the area to draw again.
+    fn run_dos(&mut self, cmd: &str) -> Option<Rect> {
+        let r = self.neodos().and_then(|i| self.bring_back(i));
+        for b in core::iter::once(0x18).chain(cmd.bytes()).chain(core::iter::once(b'\r')) {
+            let _ = neo_rt::type_to_console(FOCUS, b);
+        }
+        r
+    }
+
     fn neodos(&self) -> Option<usize> {
         self.windows.iter().position(|w| w.is_some_and(|w| w.content.is_some() && w.title.starts_with(b"Neo DOS")))
     }
@@ -9885,6 +9981,18 @@ impl Desk {
                 self.last_icon = Some((seq, now));
                 return Some(icons_area());
             }
+            // The disks and the Bin (step 1411): a click marks one, a
+            // double click opens it through Neo DOS.
+            if let Some(k) = thing_hit((px, py)) {
+                let now = ticks();
+                if self.last_thing.is_some_and(|(t, at)| t == k && now.wrapping_sub(at) < DOUBLE_CLICK_TICKS) {
+                    self.last_thing = None;
+                    let r = self.run_dos(DESK_THINGS[k].1);
+                    return Some(r.map_or(things_area(), |r| union(r, things_area())));
+                }
+                self.last_thing = Some((k, now));
+                return Some(things_area());
+            }
         }
         let mut dirty = None;
         if pressed != 0 {
@@ -10554,6 +10662,7 @@ fn neo_main() -> i64 {
         sizing: None,
         last_title: None,
         last_icon: None,
+        last_thing: None,
         last_bar: None,
         turns: 0,
     };
@@ -12203,6 +12312,10 @@ fn neo_main() -> i64 {
                         add(mbar_area());
                         menu_setting(m.a0, m.a1);
                         add(mbar_area());
+                        if m.a0 == 12 {
+                            // The disks and the Bin come or go (step 1411).
+                            add(icons_area());
+                        }
                         if PREFS_OPEN.load(Ordering::Relaxed) != 0 {
                             add(prefs_at());
                         }

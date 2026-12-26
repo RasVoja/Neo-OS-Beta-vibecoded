@@ -835,6 +835,14 @@ boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "KIDSOFT 1410: exit status $status, expected 33"
 expect "^Look: Kids Soft"
+# DESK ICONS 1411 (round 66): the disks and the Bin on the desk, off and on.
+input='desk icons off\rsto ikone da\rdesk icons\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "DESK ICONS 1411: exit status $status, expected 33"
+expect "^The desk without disk and Bin icons."
+expect "^On the desk: DH0:, RAM: and the Bin (a double click opens)."
+expect "^DESK ICONS ON|OFF"
 # KIT (step 222): the Neo Kit list over 100 000 rows, sorted, found, drawn.
 input='ver\rkit\rkit mil\rendcli\r'
 boot "neo.shell"

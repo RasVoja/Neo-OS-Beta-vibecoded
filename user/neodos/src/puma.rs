@@ -162,10 +162,34 @@ pub fn tell_pages() {
 
 const PAGE_NAMES: [(&str, &str); 3] = [("Rad", "Work"), ("Omiljeno", "Favourites"), ("Igra", "Play")];
 
-/// DESK [PAGES 3|1].
+/// DESK [PAGES 3|1 | ICONS ON|OFF].
 pub fn desk(arg: &str) {
     let mut w = arg.split_whitespace();
     let first = w.next().unwrap_or("");
+    // Step 1411: the disks and the Bin as icons on the desk.
+    if first.eq_ignore_ascii_case("icons") || first.eq_ignore_ascii_case("ikone") {
+        let on = match w.next() {
+            Some(v) if v.eq_ignore_ascii_case("on") || v.eq_ignore_ascii_case("da") => true,
+            Some(v) if v.eq_ignore_ascii_case("off") || v.eq_ignore_ascii_case("ne") => false,
+            _ => {
+                println!("DESK ICONS ON|OFF  (SR STO IKONE DA|NE)");
+                return;
+            }
+        };
+        crate::menus::command(if on { "set deskicons on" } else { "set deskicons off" });
+        println!(
+            "{}",
+            if on {
+                tr(
+                    "Na stolu: DH0:, RAM: i Kanta (dupli klik otvara).",
+                    "On the desk: DH0:, RAM: and the Bin (a double click opens).",
+                )
+            } else {
+                tr("Sto bez ikona diskova i Kante.", "The desk without disk and Bin icons.")
+            }
+        );
+        return;
+    }
     if first.eq_ignore_ascii_case("pages") || first.eq_ignore_ascii_case("strane") {
         match w.next() {
             Some("3") => {

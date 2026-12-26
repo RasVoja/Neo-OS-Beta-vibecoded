@@ -605,6 +605,19 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4en. Disks and the Bin on the desk (26 December 2026, round 66)
+
+About 2 minutes with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Look at the top of the desk's left column | three icons: DH0:, RAM: and the Bin (*Kanta* in Serbian) (photo) |
+| 2 | Double click *DH0:* | Neo DOS comes to the front and shows DH0: as a drawer of icons (`drawer DH0:`) |
+| 3 | Double click the Bin | Neo DOS shows what is in the Bin (`bin`) |
+| 4 | `DESK ICONS OFF`, then `DESK ICONS ON`; also Prefs › Look › *Disks and the Bin on the desk* | the icons go and come back; an iconified window (`ICONIFY`) sits under them |
+
+Same as a list: 1) three icons; 2) DH0: opens; 3) the Bin opens; 4) OFF and ON.
+
 ## 4em. The Kids Soft look (26 December 2026, round 65)
 
 About 2 minutes.
