@@ -4416,6 +4416,18 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 70 of 26 December 2026: the pause everywhere (769 rest)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Frost from everywhere (769) | the Caretaker's *Hold* and *Go*, and `FREEZE`/`THAW`/`PAUSE`/`RESUME` in Neo DOS, frost and thaw the program's window just as its Bar button does | Neo DOS tells the desk only when Fortress did it (`SNAP` 30 frost, 31 thaw, with the task); Neo DOS's own windows are never frosted |
+
+- Where: `user/display/src/main.rs`, `user/neodos/src/main.rs`, `morphos.rs`; REAL-PC-TEST 4er.
+- Tested in QEMU: `RUN hello-window &`, `FREEZE hello-window` put the snowflake on its Bar button and frosted it, `THAW hello-window` took both away. The Caretaker's buttons were not clicked in QEMU.
+- About 25 h (code 15, docs and test 10; 0.16 person-months), counted toward 1.0. Running total about 272.8 person-months, 5.10 % of 5 350.
+
 ## Round 69 of 26 December 2026: pause a program, copy a Prefs link (769, 773)
 
 Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).

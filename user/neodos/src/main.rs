@@ -3208,7 +3208,8 @@ fn mount(arg: &str, dismount: bool) {
 /// BREAK, PAUSE and RESUME <task> (steps 206 and 207): asks the kernel to
 /// stop, hold or let go a program by its number from TASKS. Inspired by:
 /// BREAK in AmigaDOS (Amiga, 1985) and kill -STOP / -CONT (Unix).
-fn task_act(word: &str, arg: &str) {
+/// Returns whether Fortress did it (paused, running again or stopped).
+fn task_act(word: &str, arg: &str) -> bool {
     let arg = arg.trim();
     if arg.is_empty() || arg.len() > 20 {
         println!(
@@ -3220,7 +3221,7 @@ fn task_act(word: &str, arg: &str) {
             },
             tr("TASKS daje brojeve", "TASKS gives the numbers")
         );
-        return;
+        return false;
     }
     let mut buf = [0u8; 512];
     let mut n = 0;
@@ -3230,11 +3231,16 @@ fn task_act(word: &str, arg: &str) {
     }
     match neo_rt::hardware(KEYBOARD, neo_rt::HW_TASK_ACT, &mut buf) {
         Ok(n) => {
-            for l in core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("?").lines() {
+            let text = core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("?");
+            for l in text.lines() {
                 println!("{}", l);
             }
+            text.contains("paused") || text.contains("runs again") || text.contains("BREAK sent")
         }
-        Err(e) => println!("Cannot ask the kernel ({:?})", e),
+        Err(e) => {
+            println!("Cannot ask the kernel ({:?})", e);
+            false
+        }
     }
 }
 
@@ -7096,9 +7102,13 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("break") {
         task_act("break", arg);
     } else if is("pause") {
-        task_act("pause", arg);
+        if task_act("pause", arg) {
+            morphos::frost(arg.trim().parse().unwrap_or(0), true);
+        }
     } else if is("resume") {
-        task_act("resume", arg);
+        if task_act("resume", arg) {
+            morphos::frost(arg.trim().parse().unwrap_or(0), false);
+        }
     } else if (is("tasks") || is("procs") || is("ps"))
         && (arg.eq_ignore_ascii_case("groups") || arg.eq_ignore_ascii_case("grupe"))
     {

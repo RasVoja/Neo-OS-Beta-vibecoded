@@ -605,6 +605,18 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4er. Pause from the Caretaker and Neo DOS (26 December 2026, round 70)
+
+About 1 minute.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RUN hello-window &` (the & keeps Neo DOS free), then `FREEZE hello-window` | the window turns frosted with a snowflake, as with the Bar button (photo) |
+| 2 | `THAW hello-window` | the frost goes, the window is lively again |
+| 3 | `CARETAKER`, then *Hold* on the hello-window row, then *Go* | the window frosts and thaws with the button |
+
+Same as a list: 1) FREEZE frosts; 2) THAW thaws; 3) the Caretaker's Hold and Go.
+
 ## 4eq. Pause a program and copy a Prefs link (26 December 2026, round 69)
 
 About 2 minutes with the mouse.
