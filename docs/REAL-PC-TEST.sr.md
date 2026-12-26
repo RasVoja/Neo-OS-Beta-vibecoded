@@ -605,6 +605,18 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4el. Izgled Noćni neon (26. decembar 2026, runda 64)
+
+Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Prikaz › Izgled › *Izgled › Noćni neon* (ili `SETENV SAVE look nocnineon`, EN `neon`) | tamnoljubičast sto sa nizom kuća na dnu, krovovi i natpisi obrubljeni ružičastim, cijan, ljubičastim i narandžastim neonom (slika) |
+| 2 | `PERO OTVORI RAM:a.md`, `TESTER WINDOW` | svaki prozor ima svoj neonski obrub i boju imena (isti prozor uvek istu boju); tri neonska prstena: cijan spušta, narandžasti uvećava, ružičasti zatvara |
+| 3 | Win+L posle Ratluka; `LOOKMENU` | Noćni neon je poslednji izgled; Dijana kaže *Noćni neon: Terazije posle ponoći.* |
+
+Isto kao lista: 1) Noćni neon uključen; 2) neonski obrubi i prstenovi rade; 3) Win+L i LOOKMENU.
+
 ## 4ek. Izgled Ratluk (26. decembar 2026, runda 63)
 
 Oko 2 minuta.

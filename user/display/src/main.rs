@@ -1105,6 +1105,46 @@ const CANDY: Palette = Palette {
     rulers: false,
 };
 const CANDY_LOOK: u64 = 30;
+/// Night Neon, SR Noćni neon (step 1409, first part): a dark desk with a
+/// skyline of neon signs, windows outlined in neon, round neon title
+/// buttons. Inspired by: Candy Icons and Sweet-Dark (2019); the Serbian
+/// angle is the old neon signs of Terazije and Knez Mihailova.
+const NEON: Palette = Palette {
+    wall_top: neo_look::LOOKS[31].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[31].colours.wall_bottom,
+    window: neo_look::LOOKS[31].colours.window,
+    page: neo_look::LOOKS[31].colours.page,
+    ink: neo_look::LOOKS[31].colours.ink,
+    muted: neo_look::LOOKS[31].colours.muted,
+    line: neo_look::LOOKS[31].colours.line,
+    accent: neo_look::LOOKS[31].colours.accent,
+    amber: 0xFF8A00,
+    tile: 0x1C1726,
+    bar: 0x0D0A15,
+    border: 1,
+    title: 0x15111E,
+    title_ink: 0x00E5FF,
+    bevel: false,
+    title2: None,
+    wall_pattern: 7,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+const NEON_LOOK: u64 = 31;
+/// The four neon colours: pink, cyan, purple, orange.
+const NEON_COLOURS: [u32; 4] = [0xFF2E88, 0x00E5FF, 0xB14CFF, 0xFF8A00];
+/// Whether Night Neon is the look now.
+fn neon() -> bool {
+    LOOK.load(Ordering::Relaxed) == NEON_LOOK && !PAPER_ON.load(Ordering::Relaxed)
+}
+/// A window's neon colour, the same each time for the same name.
+fn neon_of(title: &str) -> u32 {
+    let sum = title.bytes().fold(0u32, |a, b| a.wrapping_mul(31).wrapping_add(b as u32));
+    NEON_COLOURS[(sum % 4) as usize]
+}
 /// Whether Candy is the look now (gel title bar, round title buttons, gel
 /// buttons).
 fn candy() -> bool {
@@ -1170,7 +1210,7 @@ static ANSWER_SUM: AtomicU64 = AtomicU64::new(0);
 static ANSWER_MAX: AtomicU64 = AtomicU64::new(0);
 static ANSWER_SLOW: AtomicU64 = AtomicU64::new(0);
 /// How many looks Win+L goes through.
-const LOOKS: u64 = 31;
+const LOOKS: u64 = 32;
 /// Retro Window's variant (step 318): 0 Windows 3.1, 1 95, 2 ME.
 static RETRO_MODE: AtomicU64 = AtomicU64::new(1);
 /// Turbo Black's 16-bit mode (step 377); 8-bit when off.
@@ -1294,6 +1334,7 @@ fn palette_of(look: u64) -> &'static Palette {
         BRIGHT_LOOK => &BRIGHT,
         FIRST_DESK_LOOK => &FIRST_DESK,
         CANDY_LOOK => &CANDY,
+        NEON_LOOK => &NEON,
         _ => &SILVER,
     }
 }
@@ -2656,6 +2697,8 @@ fn wallpaper(s: &Screen) {
             let c = page_tint(mix(pal().wall_top, pal().wall_bottom, y, desk_h()));
             s.rect(0, y, desk_w(), 1, if y % 4 == 0 { mix(c, 0xFFFFFF, 1, 3) } else { c });
         }
+    } else if pal().wall_pattern == 7 {
+        neon_wall(s);
     } else if pal().wall_pattern == 5 {
         // Turbo Black 8-bit (step 377): black with a dark red grid.
         s.rect(0, 0, desk_w(), desk_h(), pal().wall_top);
@@ -2669,6 +2712,44 @@ fn wallpaper(s: &Screen) {
         for y in 0..desk_h() {
             s.rect(0, y, desk_w(), 1, page_tint(mix(pal().wall_top, pal().wall_bottom, y, desk_h())));
         }
+    }
+}
+
+/// Night Neon's desk (step 1409): a dark violet sky and a row of houses
+/// along the bottom with their roofs and signs outlined in neon, as a
+/// street of old Belgrade signs at night. The same picture every time
+/// (no chance in it), so it is drawn once and only copied.
+fn neon_wall(s: &Screen) {
+    let (w, h) = (desk_w(), desk_h());
+    for y in 0..h {
+        s.rect(0, y, w, 1, mix(pal().wall_top, pal().wall_bottom, y, h));
+    }
+    let base = h - 41;
+    let mut x = 0;
+    let mut k = 0u32;
+    while x < w {
+        let bw = 60 + ((k * 37) % 70) as i32;
+        let bh = 50 + ((k * 53) % 130) as i32;
+        let top = base - bh;
+        s.rect(x, top, bw - 4, bh, 0x0A0714);
+        let c = NEON_COLOURS[(k % 4) as usize];
+        // The glow: a dim wide line under the bright thin one.
+        s.rect(x - 1, top - 2, bw - 2, 5, mix(0x0A0714, c, 1, 4));
+        s.rect(x, top, bw - 4, 1, c);
+        s.rect(x, top, 1, bh, mix(0x0A0714, c, 1, 2));
+        s.rect(x + bw - 5, top, 1, bh, mix(0x0A0714, c, 1, 2));
+        // A sign on every third house, a lit window or two on the rest.
+        if k % 3 == 1 {
+            let sw = bw - 20;
+            s.frame(x + 6, top + 12, sw, 14, c);
+            s.rect(x + 9, top + 18, sw - 6, 2, mix(c, 0xFFFFFF, 1, 3));
+        } else {
+            for j in 0..(bh / 30) {
+                s.rect(x + 10 + (j % 2) * 20, top + 14 + j * 24, 8, 10, mix(0x0A0714, 0xFFC86B, 1, 2));
+            }
+        }
+        x += bw;
+        k += 1;
     }
 }
 
@@ -3269,6 +3350,7 @@ const LOOK_NAMES: [(&str, &str); LOOKS as usize] = [
     ("Svetlo okno", "Bright Pane"),
     ("Prvi sto", "First Desk"),
     ("Ratluk", "Candy"),
+    ("Noćni neon", "Night Neon"),
 ];
 /// Three colours that stand for a look, on the Bar's look button.
 fn look_swatch(look: u64) -> [u32; 3] {
@@ -3303,6 +3385,7 @@ fn look_swatch(look: u64) -> [u32; 3] {
         BRIGHT_LOOK => [0x0067C0, 0xF3F3F3, 0x9EBEDF],
         FIRST_DESK_LOOK => [0x000000, 0xFFFFFF, 0x808080],
         CANDY_LOOK => [0xD6336C, 0xF7DCE5, 0x93C47D],
+        NEON_LOOK => [0xFF2E88, 0x00E5FF, 0x1A0E33],
         _ => [0x5A8086, 0x0D6F78, 0xE4E8E5],
     }
 }
@@ -3325,6 +3408,7 @@ fn next_look() -> u64 {
         STARKE_LOOK => BRIGHT_LOOK,
         BRIGHT_LOOK => FIRST_DESK_LOOK,
         FIRST_DESK_LOOK => CANDY_LOOK,
+        CANDY_LOOK => NEON_LOOK,
         _ => 0,
     }
 }
@@ -3641,6 +3725,7 @@ fn say_look(dog: &mut Dijana) {
         }
         FIRST_DESK_LOOK => dog.say("Prvi sto: crno na belom, kao 1984.", "First Desk: black on white, as in 1984."),
         CANDY_LOOK => dog.say("Ratluk: ružičasto i pistać, sjajno.", "Candy: rose and pistachio, glossy."),
+        NEON_LOOK => dog.say("Noćni neon: Terazije posle ponoći.", "Night Neon: Terazije after midnight."),
         _ => dog.say("Opet Neo Srebro.", "Neo Silver again."),
     }
 }
@@ -4166,6 +4251,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("setenv save look bright", ("Izgled › Svetlo okno", "Look › Bright Pane")),
             MAct::Dos("setenv save look firstdesk", ("Izgled › Prvi sto", "Look › First Desk")),
             MAct::Dos("setenv save look candy", ("Izgled › Ratluk", "Look › Candy")),
+            MAct::Dos("setenv save look neon", ("Izgled › Noćni neon", "Look › Night Neon")),
             MAct::X(&MAct::Dos("look", ("Izgledi i njihove boje (LOOK)", "Looks and their colours (LOOK)"))),
             MAct::X(&MAct::Dos("theme show", ("Tema iz fajla", "Theme file"))),
             MAct::X(&MAct::Dos("pointer edit", ("Uređivač pokazivača", "Pointer editor"))),
@@ -5491,7 +5577,9 @@ fn button(s: &Screen, (x, y, w, h): Rect, (sr, en): Pair, lit: bool) {
             s.rect(x + 1, y + r, w - 2, 1, gel(c, r - 1, h - 2));
         }
     }
-    s.frame(x, y, w, h, pal().line);
+    // Night Neon (step 1409): a neon outline, cyan, pink when lit.
+    let edge = if neon() { NEON_COLOURS[if lit { 0 } else { 1 }] } else { pal().line };
+    s.frame(x, y, w, h, edge);
     let t = lang::pick_one(sr, en);
     let n = t.as_str().chars().count() as i32;
     s.text(x + (w - n * 8) / 2, y + (h - 12) / 2, t.as_str(), 1, if lit { pal().page } else { pal().ink });
@@ -6529,6 +6617,31 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
         s.text(x + 30, y + 6, title, 1, pal().ink);
         return;
     }
+    if neon() {
+        // Night Neon (step 1409): the window outlined in its neon colour
+        // with a dim glow inside, the name and three neon rings.
+        let c = neon_of(title);
+        s.frame(x, y, w, wh, c);
+        s.frame(x + 1, y + 1, w - 2, wh - 2, mix(pal().window, c, 1, 3));
+        s.rect(x + 2, y + TITLE_H, w - 4, 1, mix(pal().window, c, 1, 2));
+        let (cx, cy) = close_dot(w);
+        s.ring(x + cx, y + cy, 6, NEON_COLOURS[0]);
+        s.line(x + cx - 2, y + cy - 2, x + cx + 2, y + cy + 2, 1, NEON_COLOURS[0]);
+        s.line(x + cx - 2, y + cy + 2, x + cx + 2, y + cy - 2, 1, NEON_COLOURS[0]);
+        let (mx, my) = min_dot(w);
+        s.ring(x + mx, y + my, 6, NEON_COLOURS[1]);
+        s.rect(x + mx - 2, y + my + 1, 5, 1, NEON_COLOURS[1]);
+        let (zx, zy) = zoom_dot(w);
+        s.ring(x + zx, y + zy, 6, NEON_COLOURS[3]);
+        s.frame(x + zx - 2, y + zy - 2, 5, 5, NEON_COLOURS[3]);
+        s.text(x + 10, y + 6, title, 1, c);
+        if savers::TRUST.load(Ordering::Relaxed) {
+            let b = pal().border;
+            let kind = FRAME_TRUST.swap(0, Ordering::Relaxed);
+            s.rect(x + b, y + b, 4, TITLE_H - b, savers::trust_colour(kind));
+        }
+        return;
+    }
     if candy() {
         // Round gel title buttons: rose closes, pistachio minimizes, honey
         // makes it as big as it gets.
@@ -6936,6 +7049,7 @@ const LOOK_WORDS: [&str; LOOKS as usize] = [
     "bright",
     "firstdesk",
     "candy",
+    "neon",
 ];
 /// The order the chooser lists the looks in (as Win+L goes round).
 const LOOK_ORDER: [u64; LOOKS as usize] = [
@@ -6970,6 +7084,7 @@ const LOOK_ORDER: [u64; LOOKS as usize] = [
     BRIGHT_LOOK,
     FIRST_DESK_LOOK,
     CANDY_LOOK,
+    NEON_LOOK,
 ];
 
 /// The Welcome window shows the Neo Kit (step 222): a list of 100 000

@@ -49,7 +49,7 @@ pub struct Look {
 }
 
 /// Every look, in the chooser's order.
-pub const LOOKS: [Look; 31] = [
+pub const LOOKS: [Look; 32] = [
     Look {
         number: 0,
         name: "Neo Silver",
@@ -657,6 +657,31 @@ pub const LOOKS: [Look; 31] = [
         },
         resident: "Dijana",
         progress: ("Sjajna ružičasta traka", "A glossy rose bar"),
+        sounds: "chip",
+    },
+    // Step 1409 (first part): Night Neon, SR Noćni neon: a dark desk,
+    // windows outlined in pink, cyan, purple and orange neon, round neon
+    // title buttons, a skyline of neon signs at the bottom of the desk, as
+    // the old signs of Terazije and Knez Mihailova at night. Our own
+    // drawing. Inspired by: Candy Icons and Sweet-Dark (Linux desktops,
+    // 2019).
+    Look {
+        number: 31,
+        name: "Night Neon",
+        word: "neon",
+        aliases: "neon,nightneon,nocnineon,noćnineon,terazije",
+        colours: Colours {
+            wall_top: 0x1A0E33,
+            wall_bottom: 0x05030C,
+            window: 0x15111E,
+            page: 0x0D0A15,
+            ink: 0xF2E9FF,
+            muted: 0x9C8FB5,
+            line: 0x3A2E55,
+            accent: 0xFF2E88,
+        },
+        resident: "Dijana",
+        progress: ("Svetleća ružičasta traka", "A glowing pink bar"),
         sounds: "chip",
     },
 ];
