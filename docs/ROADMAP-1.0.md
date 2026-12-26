@@ -147,7 +147,7 @@ What can be coded after the test machine block: 1014. A1 is planned and prototyp
 | 761 | the Sheet view in DreamCatcher tables (formulas, cell types, sort), a window for `SHEET` | yes (IronCalc later) | 1.0 | 1.5 pm |
 | 762 | *Settings for this…* direct links from every program | yes | 1.0 | 0.3 pm |
 | 763 | `IMAGE WRITE` to a stick with a SHA-256 check, the Disks page in Caretaker, the Lamp on the Bar | yes | 1.0 | 0.8 pm |
-| 764 | Note column and *Hidden files* in Cabinet, F-keys (round 71 in the Drawer: notes under the icons, hidden files kept back, `DRAWER HIDDEN`, `DRAWER NOTES`; F-keys need the Drawer's own window loop, still to come) | partly (Cabinet window) | 1.0 | 0.4 pm |
+| 764 | Note column and *Hidden files* in Cabinet, F-keys (round 71 in the Drawer: notes under the icons, hidden files kept back, `DRAWER HIDDEN`, `DRAWER NOTES`; round 72: the Drawer's own loop, `DRAWER <volume:> GO` with arrows, H/F3, N/F4, L, clicks and a right-click menu) | mostly (Drawer window) | 1.0 | 0.4 pm |
 | 765 | Miri and sanitizers in CI, the Generalka label in `VER` | yes | 1.0 | 0.3 pm |
 | 768 | a password or PIN per profile, hidden notifications on the lock screen | yes | 1.0 | 0.5 pm |
 | 769 | a frosted window with a snowflake while paused, *Pause* on the Bar button (done in round 69: right click on the Bar button or title bar › *Pause or go on*, frost and snowflake, a snowflake on the Bar button; round 70: the Caretaker's Hold and Go, `FREEZE`, `THAW`, `PAUSE` and `RESUME` frost and thaw the window too) | yes | 1.0 | 0.2 pm |

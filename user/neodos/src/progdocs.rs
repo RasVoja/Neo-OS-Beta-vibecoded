@@ -122,11 +122,14 @@ pub const PAGES: [Page; 14] = [
             "Neo's own code; modelled on Workbench drawers (Amiga, 1985).",
         ),
         first: [
-            ("DRAWER DH0: otvara fioku.", "DRAWER DH0: opens a drawer."),
-            ("Dupli klik otvara fajl.", "A double click opens a file."),
+            ("DRAWER DH0: GO otvara fioku sa tasterima i mišem.", "DRAWER DH0: GO opens a drawer with keys and mouse."),
+            ("Klik bira ikonu, drugi klik ili Enter je otvara.", "A click chooses an icon, a second click or Enter opens it."),
             ("DATATYPE <fajl> kaže šta je fajl.", "DATATYPE <file> says what a file is."),
         ],
-        keys_help: ("Miš; X zatvara.", "The mouse; X closes."),
+        keys_help: (
+            "Strelice biraju; H (F3) skriveni; N (F4) beleške; L veza; desni klik meni; Esc nazad u Neo DOS.",
+            "Arrows choose; H (F3) hidden; N (F4) notes; L link; right click menu; Esc back to Neo DOS.",
+        ),
     },
     Page {
         keys: &["sysinfo", "neo sysinfo", "bench", "meter", "merac"],
