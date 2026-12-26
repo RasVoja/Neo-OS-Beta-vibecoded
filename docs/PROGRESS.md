@@ -4416,6 +4416,22 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 61 of 26 December 2026: try before you click, gestures and the 100 ms rule (1419, 1413 and 1415 first parts)
+
+Block 2 of the plan from 5 % to 10 % (menus, gestures and the fluid desk).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Try before you click (1419) | pointing at a look in the View menu or the look chooser shows it on the desk at once; pointing away puts the old one back; a click keeps it | drawn, not saved; `MENU SET PREVIEW ON|OFF` (ENVARC:lookpreview), Prefs › Look; greetings and firsts of a look wait for the click |
+| Long press (1413) | holding the left button still on the empty desk for 0.6 s opens its right-click menu, as on a touch screen | `GESTURES HOLD ON|OFF` = `MENU SET HOLD` (ENVARC:longpress), Prefs › Menus; not on windows or tiles |
+| `GESTURES` / `GESTOVI` (1413) | one table: tap, double tap, long press, swipe, scroll, pinch, turn on the mouse, the keys and touch, with what works now | touch waits for a touch screen driver; 3D controllers are 1.2 |
+| `SPEED ANSWER` / `BRZINA ODZIV` (1415) | how fast the desk answered clicks: average, slowest, how many over 100 ms, as a notification | measured from a press or let go until the desk's picture is on the screen, in 10 ms ticks; `CLEAR` counts again; desk tag 49 op 10 |
+| Fix | `MENU HIDE|SHOW` now knows Help › Testing (23 groups) | |
+
+- Where: `user/display/src/main.rs` (preview, long press, answer times), `user/neodos/src/gestures.rs` (new), `menus.rs`, `main.rs`; REAL-PC-TEST 4ei.
+- Not done yet: Esc to leave a preview (the desk does not get plain keys), fonts, colours and wallpapers in the preview, `GESTURES LEARN`, touch, the answer time of each Neo window (only the desk's).
+- About 150 h (preview 60, long press and the table 50, answer times 30, docs 10; 0.94 person-months), counted toward 1.0. Running total about 269.0 person-months, 5.03 % of 5 350.
+
 ## Round 60 of 25 December 2026: test tasks as a list in a window (691, window part)
 
 The owner: *"the tester as a to-do list like Quill's, with comments, in a debug menu: test tasks, the tester's desk and report a bug"*.
