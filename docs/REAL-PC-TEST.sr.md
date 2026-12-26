@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4en. Diskovi i Kanta na stolu (26. decembar 2026, runda 66)
+
+Oko 2 minuta sa mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pogledaj vrh leve kolone stola | tri ikone: DH0:, RAM: i Kanta (slika) |
+| 2 | Dupli klik na *DH0:* | Neo DOS dolazi napred i pokazuje DH0: kao fioku sa ikonama (`drawer DH0:`) |
+| 3 | Dupli klik na Kantu | Neo DOS pokazuje šta je u Kanti (`bin`) |
+| 4 | `STO IKONE NE`, pa `STO IKONE DA`; i Podešavanja › Izgled › *Diskovi i Kanta na stolu* | ikone odlaze i vraćaju se; prozor spušten u ikonu (`ICONIFY`) stoji ispod njih |
+
+Isto kao lista: 1) tri ikone; 2) DH0: se otvara; 3) Kanta se otvara; 4) NE i DA.
+
 ## 4em. Izgled Meko za decu (26. decembar 2026, runda 65)
 
 Oko 2 minuta.

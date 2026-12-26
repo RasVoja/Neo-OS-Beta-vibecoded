@@ -4416,6 +4416,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 66 of 26 December 2026: disks and the Bin on the desk (1411 first part)
+
+Block 3 of the plan from 5 % to 10 % (the softer desk).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Disks and the Bin on the desk (1411) | DH0:, RAM: and the Bin (*Kanta*) as icons at the top of the left column; a click marks one, a double click opens the disk's drawer or the Bin's list | `DESK ICONS ON|OFF` (SR `STO IKONE DA|NE`) = `MENU SET DESKICONS`, ENVARC:deskicons, Prefs › Look; iconified windows go under them; the double click types the command in Neo DOS, as a menu item does |
+
+- Where: `user/display/src/main.rs`, `user/neodos/src/menus.rs`, `puma.rs`; REAL-PC-TEST 4en.
+- Tested in QEMU: the icons drawn, a double click on the Bin ran `bin` in Neo DOS (screen picture), DESK ICONS OFF took them away.
+- Not done yet: USB sticks and discs as they come and go, the column of recent documents, dragging files to the Bin, Dijana in the corner of the desk.
+- About 90 h (icons and clicks 60, setting and Prefs 15, docs and test 15; 0.56 person-months), counted toward 1.0. Running total about 271.7 person-months, 5.08 % of 5 350.
+
 ## Round 65 of 26 December 2026: the Kids Soft look (1410 first part)
 
 Block 3 of the plan from 5 % to 10 % (the softer desk).
