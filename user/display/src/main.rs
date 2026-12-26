@@ -4065,12 +4065,47 @@ fn menu_item((px, py): (i32, i32)) -> Option<usize> {
     ((x..x + w).contains(&px) && py >= y + 4 && (i as usize) < MENU_ITEMS.len()).then_some(row_item(i as usize))
 }
 
+/// Rounded menus (step 696, the rest): the Neo menu, the menu bar's
+/// menus, their submenus and the right-click menus get the same small arc
+/// as the windows in the looks that round (not ICE, Grey Office and the
+/// other square looks, and not with the Off profile). `keep` saves what
+/// is under the four corners before the menu is drawn; when the drawing
+/// ends (also on an early return) the corners are put back and the arc's
+/// edge is drawn.
+/// `MENU SET ROUND OFF` keeps the menus square in every look.
+static MENU_ROUND: AtomicBool = AtomicBool::new(true);
+struct Rounded<'a> {
+    s: &'a Screen,
+    r: Rect,
+    under: Option<[u32; effects::CORNER_PIXELS]>,
+}
+impl<'a> Rounded<'a> {
+    fn keep(s: &'a Screen, r: Rect) -> Self {
+        let on = MENU_ROUND.load(Ordering::Relaxed) && effects::rounds(square_look());
+        let under = on.then(|| {
+            let mut u = [0u32; effects::CORNER_PIXELS];
+            effects::corner_cut(r, |n, px, py| u[n] = s.get(px, py));
+            u
+        });
+        Rounded { s, r, under }
+    }
+}
+impl Drop for Rounded<'_> {
+    fn drop(&mut self) {
+        if let Some(u) = self.under {
+            effects::corner_cut(self.r, |n, px, py| self.s.put(px, py, u[n]));
+            effects::corner_edge(self.s, self.r, pal().line);
+        }
+    }
+}
+
 fn menu(s: &Screen) {
     if !MENU_OPEN.load(Ordering::Relaxed) {
         return;
     }
     let (x, y, w, h) = menu_at();
     s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
+    let _round = Rounded::keep(s, (x, y, w, h));
     s.rect(x, y, w, h, pal().page);
     s.frame(x, y, w, h, pal().line);
     for (i, (sr, en)) in MENU_ITEMS.iter().enumerate() {
@@ -5121,6 +5156,7 @@ fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
     let (x, y, w, h) = mbar_menu_at(t);
     let (w, h) = (w - 4, h - 5);
     s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
+    let _round = Rounded::keep(s, (x, y, w, h));
     s.rect(x, y, w, h, pal().page);
     s.frame(x, y, w, h, pal().line);
     let (_, cw, rows, _) = mbar_layout(t);
@@ -5143,6 +5179,7 @@ fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
         let (x, y, w, h) = mbar_sub_at(t, sub - 1);
         let (w, h) = (w - 4, h - 5);
         s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
+        let _round = Rounded::keep(s, (x, y, w, h));
         s.rect(x, y, w, h, pal().page);
         s.frame(x, y, w, h, pal().line);
         for (row, (_, a)) in group_items(sub - 1).enumerate() {
@@ -5252,6 +5289,8 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             "menu set translucent ",
             ("%", "%"),
         ),
+        // Step 696 (the rest): rounded menus.
+        Ctl::Switch(("Zaobljeni meniji", "Rounded menus"), 25, "menu set round on", "menu set round off"),
         Ctl::Open(("Centrala tema", "Theme Central"), "theme central"),
     ],
     &[
@@ -5413,6 +5452,7 @@ fn prefs_now(id: u8) -> Option<u64> {
         22 => b(&PLACES_ON),
         23 => b(&DESK_ICONS_ON),
         24 => Some(BAR_SEE.load(Ordering::Relaxed)),
+        25 => b(&MENU_ROUND),
         _ => None,
     }
 }
@@ -5447,6 +5487,8 @@ fn menu_setting(key: u64, v: u64) {
         12 => DESK_ICONS_ON.store(v != 0, Ordering::Relaxed),
         // Step 430a: the desk through the Bar and the menu bar.
         13 => BAR_SEE.store(v.min(80), Ordering::Relaxed),
+        // Step 696 (the rest): rounded menus, on or square.
+        14 => MENU_ROUND.store(v != 0, Ordering::Relaxed),
         _ => {}
     }
     MBAR_SUB.store(0, Ordering::Relaxed);
@@ -6118,6 +6160,7 @@ fn ctx_menu(s: &Screen) {
     let (x, y, _, h) = ctx_at();
     let (w, h) = (ctx_w(), h - 5);
     s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
+    let _round = Rounded::keep(s, (x, y, w, h));
     s.rect(x, y, w, h, pal().page);
     s.frame(x, y, w, h, pal().line);
     for k in 0..ctx_len() {
@@ -6198,6 +6241,7 @@ fn quick_menu(s: &Screen) {
     let (x, y, w, h) = quick_at();
     let (w, h) = (w - 4, h - 5);
     s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
+    let _round = Rounded::keep(s, (x, y, w, h));
     s.rect(x, y, w, h, pal().page);
     s.frame(x, y, w, h, pal().line);
     s.rect(x + 1, y + 1, w - 2, 22, pal().window);
