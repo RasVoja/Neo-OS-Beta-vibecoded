@@ -1998,7 +1998,7 @@ Inspired by: the futuristic HUD interface kits (Figma community, 2024) and the f
 
 **Added on 26 December 2026 (step 1434, the owner: *"all Neo DOS tutorials should also exist in a GUI version, say Help menu › Tutorials, with references to them in the help and the user guide"*):** the lessons that today run only in Neo DOS (`LEARN QUILL`, `LEARN FILM`, `LEARN GRAMOPHONE`, `LEARN ROOM`, the First steps tour) get a window of their own.
 
-**Added on 26 December 2026 (steps 1436 to 1441, icon sets by theme, [ICON-SETS.md](ICON-SETS.md)):** 1.0 grows by **8.5 pm** (1436 to 1439), and 1.1 by **3.5 pm** (1440, 1441). Next free step 1442.
+**Added on 26 December 2026 (steps 1436 to 1441, icon sets by theme, [ICON-SETS.md](ICON-SETS.md)):** 1.0 grows by **11.5 pm** (1436 to 1439, with all 33 looks and the editor), and 1.1 by **3.5 pm** (1440, 1441). Next free step 1442.
 
 | Step | End user | Power user | Inspired by | Version | Size |
 | --- | --- | --- | --- | --- | --- |
@@ -2031,13 +2031,13 @@ The owner (26 December 2026): *"Can we make icon sets like MagicWB/NewIcons on t
 | Step | What | Where and how | Inspired by | Version | About |
 | --- | --- | --- | --- | --- | --- |
 | 1436 | **Neo Retrofuture base set**: about 60 icons on a 64 grid (growing 225: drives, devices, drawers, file types, system), chrome and cream, teal and amber, a status lamp; file type → icon through datatypes (226); device icons on the desk as they come (1411) | Drawer, desk, Bar; `ICONS LIST` | MagicWB (Amiga, 1993); Haiku HVIF (2006); Tango (2005) | 1.0 | 3 pm |
-| 1437 | **Every theme has its own set**: a set derived from the theme file for every look (palette + style gradient/flat/pixel/neon) and hand-made sets Classic 8 colours, Glow, Night Neon (closes 1409), Galaksija 83, Ја волим Србију; a CI check that no look is without a set | Prefs › Look › Icons (list with preview, *Icons follow the look*, slider 16 to 96 px, *Advanced*: mix by group), View › Icons, `ICONS SET`, Neo BASIC `ICONS SET` | MagicWB (1993); GlowIcons (AmigaOS 3.5, 1999); Candy Icons (2019); Galaksija (1983) | 1.0 | 3 pm |
-| 1438 | **Pixel tuning** at 16 and 24 px for the Classic and Galaksija sets, and the icon and pixel editor in Theme Central (finishes 439) | Theme Central, right click › *Change icon…* | Amiga IconEdit (1985); NewIcons (1997) | end of 1.0 | 1.5 pm |
+| 1437 | **Every theme has its own set, for all 33 looks** (the owner: *"Do it for all themes"*): a hand-tuned set for every look (palette + style + a few icons of its own; list in [ICON-SETS.md](ICON-SETS.md)), a set derived from the theme file only as a stand-in for a new look; Night Neon closes 1409; a CI check that no look is without a set | Prefs › Look › Icons (list with preview, *Icons follow the look*, slider 16 to 96 px, *Advanced*: mix by group), View › Icons, `ICONS SET`, Neo BASIC `ICONS SET` | MagicWB (1993); GlowIcons (AmigaOS 3.5, 1999); Candy Icons (2019); Galaksija (1983) | 1.0 | 5 pm |
+| 1438 | **Theme editor: change icons and parts of a look** (the owner: *"leave a way to change icons or theme elements in the theme editor"*): one icon (vector and pixels, from another set, import a picture), the whole set (palette, style, outline, glow), parts of the look (colours, gadgets, fonts, rounding, transparency, backdrops, Dijana's outfit, progress bar, pointer, sounds); *Save as my look*, *Back to factory*; pixel tuning at 16 and 24 px; finishes 439 | Theme Central, right click › *Change icon…*, `THEME EDIT`, `ICONS EDIT`, `THEME RESET` | Amiga IconEdit (1985); NewIcons (1997); Appearance Manager (Mac OS 8, 1997) | end of 1.0 | 2.5 pm |
 | 1439 | **The icon shows state**: read and write lamp (with 1016), full Bin, a stick being ejected, a file being copied; the chosen glow per set | desk, Drawer | Amiga drive light (1985); Mac Trash (1984) | 1.0, with 1016 | 1 pm |
 | 1440 | **Icon pack as a file** (`.neoicons`): import by drag and drop, export, freedesktop export for Linux programs (723), a pack icon in `.info` (1015) | Prefs › Look › Icons, `ICONS INSTALL`, `ICONS EXPORT` | NewIcons (Amiga, 1997); freedesktop icon themes (2000s) | 1.1 | 2 pm |
 | 1441 | **Treasury › Icons and a guide for icon artists**: community packs, docs/ICON-GUIDE (grid, palette, rules, SR and EN), Turkish Delight and Soft for kids sets | Treasury, Help | Aminet icon packs (1990s) | 1.1 | 1.5 pm |
 
-End user: picks a look and the icons follow. Customisation: mixing sets, your own pack, the editor. Serbian angle: the Galaksija 83 and Ја волим Србију sets, icon names in Latin and Cyrillic, the font icon shows *Жж*. **1.0 grows by 8.5 pm, 1.1 by 3.5 pm.** Next free step: **1442**.
+End user: picks a look and the icons follow. Customisation: mixing sets, your own pack, the editor. Serbian angle: the Galaksija 83 and Ја волим Србију sets, icon names in Latin and Cyrillic, the font icon shows *Жж*. **1.0 grows by 11.5 pm, 1.1 by 3.5 pm.** Next free step: **1442**.
 
 ## Inspirations → steps
 

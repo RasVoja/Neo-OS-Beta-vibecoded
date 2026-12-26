@@ -1998,7 +1998,7 @@ Inspirisano: futuristički HUD kompleti za interfejs (Figma zajednica, 2024) i e
 
 **Dodato 26. decembra 2026 (korak 1434, vlasnik: *„svi Neo DOS tutorijali treba da postoje i u GUI varijanti, recimo Help meni › Tutorials, i reference na njih u helpu i user guide-u”*):** lekcije koje danas rade samo u Neo DOS-u (`UCI PERO`, `LEARN FILM`, `LEARN GRAMOPHONE`, `LEARN ROOM`, obilazak Prvi koraci) dobijaju svoj prozor.
 
-**Dodato 26. decembra 2026 (koraci 1436 do 1441, setovi ikona po temama, [ICON-SETS.sr.md](ICON-SETS.sr.md)):** 1.0 raste za **8,5 č-m** (1436 do 1439), a 1.1 za **3,5 č-m** (1440, 1441). Sledeći slobodan korak 1442.
+**Dodato 26. decembra 2026 (koraci 1436 do 1441, setovi ikona po temama, [ICON-SETS.sr.md](ICON-SETS.sr.md)):** 1.0 raste za **11,5 č-m** (1436 do 1439, sa svih 33 izgleda i uređivačem), a 1.1 za **3,5 č-m** (1440, 1441). Sledeći slobodan korak 1442.
 
 | Korak | Krajnji korisnik | Napredni korisnik | Inspirisano | Verzija | Veličina |
 | --- | --- | --- | --- | --- | --- |
@@ -2031,13 +2031,13 @@ Vlasnik (26. decembar 2026): *„Da li mogu da se urade iconsetovi slično Magic
 | Korak | Šta | Gde i kako | Inspired by | Verzija | Oko |
 | --- | --- | --- | --- | --- | --- |
 | 1436 | **Osnovni set Neo Retrofutura**: oko 60 ikona na mreži 64 (proširenje 225: diskovi, uređaji, fioke, vrste fajlova, sistem), hrom i krem, tirkiz i ćilibar, lampica stanja; vrsta fajla → ikona kroz datatypes (226); ikone uređaja na stolu kako dolaze (1411) | Fioka, sto, Traka; `ICONS LIST` | MagicWB (Amiga, 1993); Haiku HVIF (2006); Tango (2005) | 1.0 | 3 č-m |
-| 1437 | **Svaka tema ima svoj set**: set izveden iz fajla teme za svaki izgled (paleta + stil prelivi/ravno/pikseli/neon) i ručni setovi Klasik 8 boja, Sjaj, Noćni neon (zatvara 1409), Galaksija 83, Ја волим Србију; CI provera da nijedan izgled nije bez seta | Podešavanja › Izgled › Ikone (lista sa pregledom, *Ikone prate izgled*, klizač 16 do 96 px, *Napredno*: mešanje po grupi), Prikaz › Ikone, `ICONS SET`, Neo BASIC `ICONS SET` | MagicWB (1993); GlowIcons (AmigaOS 3.5, 1999); Candy Icons (2019); Galaksija (1983) | 1.0 | 3 č-m |
-| 1438 | **Pikselne dorade** na 16 i 24 px za Klasik i Galaksija set, i uređivač ikona i piksela u Centrali tema (dovršava 439) | Centrala tema, desni klik › *Promeni ikonu…* | Amiga IconEdit (1985); NewIcons (1997) | 1.0 kraj | 1,5 č-m |
+| 1437 | **Svaka tema ima svoj set, za svih 33 izgleda** (vlasnik: *„Uraditi za sve teme”*): ručno dorađen set za svaki izgled (paleta + stil + nekoliko svojih ikona; spisak u [ICON-SETS.sr.md](ICON-SETS.sr.md)), set izveden iz fajla teme samo kao privremena zamena za novi izgled; Noćni neon zatvara 1409; CI provera da nijedan izgled nije bez seta | Podešavanja › Izgled › Ikone (lista sa pregledom, *Ikone prate izgled*, klizač 16 do 96 px, *Napredno*: mešanje po grupi), Prikaz › Ikone, `ICONS SET`, Neo BASIC `ICONS SET` | MagicWB (1993); GlowIcons (AmigaOS 3.5, 1999); Candy Icons (2019); Galaksija (1983) | 1.0 | 5 č-m |
+| 1438 | **Uređivač tema: izmena ikona i elemenata izgleda** (vlasnik: *„ostaviti mogućnost izmene ikona ili elemenata tema u theme editoru”*): jedna ikona (vektor i pikseli, iz drugog seta, uvoz slike), ceo set (paleta, stil, kontura, sjaj), elementi izgleda (boje, gedžeti, fontovi, zaobljenje, providnost, pozadine, Dijanina odeća, traka napretka, pokazivač, zvukovi); *Sačuvaj kao moj izgled*, *Vrati na fabričko*; pikselne dorade na 16 i 24 px; dovršava 439 | Centrala tema, desni klik › *Promeni ikonu…*, `THEME EDIT`, `ICONS EDIT`, `THEME RESET` | Amiga IconEdit (1985); NewIcons (1997); Appearance Manager (Mac OS 8, 1997) | 1.0 kraj | 2,5 č-m |
 | 1439 | **Ikona prati stanje**: lampica čitanja i pisanja (uz 1016), puna Kanta, stik koji se izbacuje, fajl koji se kopira; sjaj izabrane po setu | sto, Fioka | Amiga lampica diska (1985); Mac Trash (1984) | 1.0, uz 1016 | 1 č-m |
 | 1440 | **Paket ikona kao fajl** (`.neoicons`): uvoz prevlačenjem, izvoz, freedesktop izvoz za Linux programe (723), ikona iz paketa u `.info` (1015) | Podešavanja › Izgled › Ikone, `ICONS INSTALL`, `ICONS EXPORT` | NewIcons (Amiga, 1997); freedesktop teme ikona (2000-te) | 1.1 | 2 č-m |
 | 1441 | **Riznica › Ikone i vodič za crtače**: paketi zajednice, docs/ICON-GUIDE (mreža, paleta, pravila, SR i EN), setovi Ratluk i Mek za decu | Riznica, Pomoć | Aminet icon pakovi (1990-te) | 1.1 | 1,5 č-m |
 
-Krajnji korisnik: izabere izgled i ikone same prate. Prilagođavanje: mešanje setova, svoj paket, uređivač. Srpski ugao: set Galaksija 83 i set Ја волим Србију, imena ikona na latinici i ćirilici, ikona fonta pokazuje *Жж*. **1.0 raste za 8,5 č-m, 1.1 za 3,5 č-m.** Sledeći slobodan korak: **1442**.
+Krajnji korisnik: izabere izgled i ikone same prate. Prilagođavanje: mešanje setova, svoj paket, uređivač. Srpski ugao: set Galaksija 83 i set Ја волим Србију, imena ikona na latinici i ćirilici, ikona fonta pokazuje *Жж*. **1.0 raste za 11,5 č-m, 1.1 za 3,5 č-m.** Sledeći slobodan korak: **1442**.
 
 ## Inspiracije → koraci
 

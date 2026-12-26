@@ -64,6 +64,59 @@ Every look has its default set, and the user can mix them ("Icons from another l
 
 **Licences:** the original MagicWB, NewIcons and GlowIcons drawings are not free to ship; **we copy no pixel**, only the idea (few colours, thick outline, glow). Free sets a user can import as a pack (licences to be checked before shipping): Tango (public domain), Haiku icons (MIT), Papirus (GPL-3.0).
 
+### All 33 looks in the code, each with its own set
+
+| # | Look | Icon set |
+|---|---|---|
+| 0 | Neo Silver | Neo Retrofuture (base) |
+| 1 | ICE Look | ice: clear blue glass, thin lines |
+| 2 | Roots | red-yellow-green, vinyl and speaker |
+| 3 | ICE 8 | ICE in 8 colours, pixels |
+| 4 | Grey Office | flat grey, 3D edge like 1995 |
+| 5 | Clear Grey | flat, one colour, thin outline |
+| 6 | I love Serbia | tricolour, Pirot kilim, embroidery |
+| 7 | High contrast | black, white, yellow (already in 225) |
+| 8 | Ambient | MorphOS style, soft gradients |
+| 9 | AmigaOS 4 | Glow (GlowIcons style) |
+| 10 | Workbench | Classic 8 colours (MagicWB style) |
+| 11 | AROS | blue-grey, AROS spirit, our drawing |
+| 12 | Gold Cabinet | gold and dark wood |
+| 13 | GEOS | black and white, 16 px pixels |
+| 14 | Spectrum | bright ZX colours, pixels, slanted rainbow |
+| 15 | SymbOS | CPC palette, pixels |
+| 16 | Grey Office 2000 | grey with a soft gradient |
+| 17 | Glass | see-through glass, reflection |
+| 18 | Retro Window | 16 colours, 32 px pixels |
+| 19 | Soft Dock | big, rounded, shadow |
+| 20 | Frost | white-blue, frost on the edges |
+| 21 | GEM Look | black, white, green, pixels |
+| 22 | MiNT Look | GEM with colour, crisp |
+| 23 | Press Desk | paper and lead, black on cream |
+| 24 | Lilac Pad | lilac and grey, round buttons |
+| 25 | Turbo Black | black with red and chrome |
+| 26 | Night Cat | black and red, sharp corners |
+| 27 | Starke (one strong colour) | one strong colour on white |
+| 28 | Bright Pane | light, flat, thin lines |
+| 29 | First Desk | Classic 8 colours, pixels |
+| 30 | Candy | pastel rose and pistachio, glossy gel |
+| 31 | Night Neon | dark, pink and cyan neon |
+| 32 | Kids Soft | big, round, clear colours |
+
+Planned looks get their set with their own step: Obsidian (1427), Code (1430 to 1432), Galaksija 83 and Yugonostalgia (580 to 586), Roots/Korenje (382 to 388), Brass Works and Anarcho, Osternostalgie, Paper and every future look.
+
+### The theme editor: change an icon or any part of a look
+
+The owner (26 December 2026): *"Do it for all themes, and leave a way to change icons or theme elements in the theme editor."* Theme Central (439) becomes a full editor:
+
+| What you change | How |
+|---|---|
+| One icon | double click an icon in the set: shape (vector) and pixel editor, take the same icon from another set, or import a picture (PNG, SVG, QOI) |
+| The whole set | the set's palette, style (gradient, flat, pixel, neon), outline width, glow, size |
+| Parts of the look | colours, gadgets (buttons, sliders, frames), fonts, rounding, transparency, backdrops, Dijana's outfit, progress bar, pointer, sounds |
+| Saving | *Save as my look* makes a copy (the original is never overwritten), *Back to factory* per part or whole; export as `.neoicons` and a theme file for sharing |
+
+An end user never has to touch it; whoever wants to changes one icon in two clicks. Neo DOS `THEME EDIT`, `ICONS EDIT <icon>`, `THEME RESET <part>`; Neo BASIC the same.
+
 ## 4. How it is used
 
 | Where | What |
@@ -83,13 +136,13 @@ End user: picks a look and the icons follow. Customisation: mixing sets, your ow
 | Step | What | Version | Estimate |
 |---|---|---|---|
 | 1436 | **Neo Retrofuture base set**: about 60 icons on a 64 grid (growing 225), status lamp, file type → icon links through datatypes (226), device icons on the desk as they come (1411) | 1.0 | 3 pm |
-| 1437 | **Every theme has its own set** (owner's rule): a set derived from the theme file for every look (palette + style), plus hand-made Classic 8 colours, Glow, Night Neon (closes the icon set of 1409), Galaksija 83, Ја волим Србију; a look picks its set; Prefs › Look › Icons, `ICONS SET`; a CI check that no look is without a set | 1.0 | 3 pm |
-| 1438 | **Pixel tuning** at 16 and 24 px in the Classic and Galaksija sets, and the icon and pixel editor in Theme Central (finishes 439) | end of 1.0 | 1.5 pm |
+| 1437 | **Every theme has its own set, for all 33 looks** (owner's rule, *"Do it for all themes"*): a hand-tuned set for every look in the table in section 3 (palette + style + a few icons of its own per look), a set derived from the theme file only as a stand-in for a new look; Night Neon closes 1409; a look picks its set; Prefs › Look › Icons, `ICONS SET`; a CI check that no look is without a set | 1.0 | 5 pm |
+| 1438 | **Theme editor: change icons and parts of a look** (the owner, 26 December 2026): Theme Central (439) changes one icon (vector and pixels, take from another set, import a picture), the whole set (palette, style, outline, glow) and parts of the look (colours, gadgets, fonts, rounding, transparency, backdrops, Dijana's outfit, progress bar, pointer, sounds); *Save as my look*, *Back to factory*; pixel tuning at 16 and 24 px | end of 1.0 | 2.5 pm |
 | 1439 | **The icon shows state**: read and write lamp (with 1016), full Bin, a stick being ejected, a file being copied; the chosen glow per set | 1.0, with 1016 | 1 pm |
 | 1440 | **Icon pack as a file** (`.neoicons`): import, export, freedesktop export for Linux programs (723), a pack icon in `.info` (1015) | 1.1 | 2 pm |
 | 1441 | **Treasury › Icons and a guide for icon artists**: community packs, docs/ICON-GUIDE (grid, palette, rules, SR and EN), Turkish Delight and Soft for kids sets | 1.1 | 1.5 pm |
 
-Total: **1.0 = 8.5 pm**, **1.1 = 3.5 pm**. Written into ROADMAP-1.0 (SR+EN), the size table and the planned updates list.
+Total: **1.0 = 11.5 pm**, **1.1 = 3.5 pm**. Written into ROADMAP-1.0 (SR+EN), the size table and the planned updates list.
 
 ## 6. Serbian angle
 

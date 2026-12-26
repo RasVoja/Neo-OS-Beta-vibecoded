@@ -64,6 +64,59 @@ Svaki izgled ima svoj podrazumevani set, a korisnik može da ih meša („Ikone 
 
 **Licence:** MagicWB, NewIcons i GlowIcons originalni crteži nisu slobodni za isporuku; **ne kopiramo nijedan piksel**, samo ideju (malo boja, debela kontura, sjaj). Slobodni setovi koje korisnik može sam da uveze kao paket (za proveru licenci pre isporuke): Tango (javno vlasništvo), Haiku ikone (MIT), Papirus (GPL-3.0).
 
+### Svih 33 izgleda u kodu, svaki sa svojim setom
+
+| # | Izgled | Set ikona |
+|---|---|---|
+| 0 | Neo Srebro | Neo Retrofutura (osnovni) |
+| 1 | ICE | led: providno plavo staklo, tanke linije |
+| 2 | Roots | crveno-žuto-zeleno, vinil i zvučnik |
+| 3 | ICE 8 | ICE u 8 boja, pikseli |
+| 4 | Siva kancelarija | ravno sivo, 3D ivica kao 1995 |
+| 5 | Čisto sivo | ravno, jedna boja, tanka kontura |
+| 6 | Ja volim Srbiju | trobojka, pirotski ćilim, vez |
+| 7 | Visok kontrast | crna, bela, žuta (već u 225) |
+| 8 | Ambient | MorphOS stil, meki prelivi |
+| 9 | AmigaOS 4 | Sjaj (GlowIcons stil) |
+| 10 | Workbench | Klasik 8 boja (MagicWB stil) |
+| 11 | AROS | plavo-sivo, AROS duh, naš crtež |
+| 12 | Zlatni ormarić | zlato i tamno drvo |
+| 13 | GEOS | crno-belo, pikseli 16 px |
+| 14 | Spectrum | jarke boje ZX, pikseli, kosa duga |
+| 15 | SymbOS | CPC paleta, pikseli |
+| 16 | Siva kancelarija 2000 | sivo sa blagim prelivom |
+| 17 | Staklo | providno staklo, odsjaj |
+| 18 | Retro prozor | 16 boja, pikseli 32 px |
+| 19 | Meki dok | krupne, zaobljene, senka |
+| 20 | Inje | belo-plavo, inje na ivicama |
+| 21 | GEM | crno-belo-zeleno, pikseli |
+| 22 | MiNT | GEM sa bojama, oštro |
+| 23 | Štamparski sto | papir i olovo, crno na krem |
+| 24 | Lila pad | lila i siva, okrugli dugmići |
+| 25 | Turbo crno | crno sa crvenim i hromom |
+| 26 | Noćna mačka | crno i crveno, oštri uglovi |
+| 27 | Starke (jaka boja) | jedna jaka boja na belom |
+| 28 | Svetlo okno | svetlo, ravno, tanke linije |
+| 29 | Prvi sto | Klasik 8 boja, pikseli |
+| 30 | Ratluk | pastel ruža i pistać, sjajni gel |
+| 31 | Noćni neon | tamno, ružičast i tirkizan neon |
+| 32 | Meko za decu | krupne, okrugle, jasne boje |
+
+Planirani izgledi dobijaju svoj set sa svojim korakom: Opsidijan (1427), Kod (1430 do 1432), Galaksija 83 i Jugonostalgija (580 do 586), Korenje (382 do 388), Mesingana radionica i Anarho, Osternostalgie, Papir i svaki budući izgled.
+
+### Uređivač tema: izmeni ikonu ili bilo koji deo izgleda
+
+Vlasnik (26. decembar 2026): *„Uraditi za sve teme, ostaviti mogućnost izmene ikona ili elemenata tema u theme editoru.”* Centrala tema (439) postaje pun uređivač:
+
+| Šta menjaš | Kako |
+|---|---|
+| Jednu ikonu | dupli klik na ikonu u setu: uređivač oblika (vektor) i piksela, uzmi istu ikonu iz drugog seta, ili uvezi sliku (PNG, SVG, QOI) |
+| Ceo set | paleta seta, stil (prelivi, ravno, pikseli, neon), debljina konture, sjaj, veličina |
+| Elemente izgleda | boje, gedžeti (dugmad, klizači, okviri), fontovi, zaobljenje, providnost, pozadine, Dijanina odeća, traka napretka, pokazivač, zvukovi |
+| Čuvanje | *Sačuvaj kao moj izgled* pravi kopiju (original se nikad ne gazi), *Vrati na fabričko* po delu ili celom; izvoz u `.neoicons` i fajl teme za deljenje |
+
+Krajnji korisnik ništa ne mora da dira; ko hoće, menja jednu ikonu u dva klika. Neo DOS `THEME EDIT`, `ICONS EDIT <ikona>`, `THEME RESET <deo>`; Neo BASIC isto.
+
 ## 4. Kako se koristi
 
 | Gde | Šta |
@@ -83,13 +136,13 @@ Krajnji korisnik: izabere izgled i ikone same prate. Prilagođavanje: mešanje s
 | Korak | Šta | Verzija | Procena |
 |---|---|---|---|
 | 1436 | **Osnovni set Neo Retrofutura**: oko 60 ikona na mreži 64 (proširenje 225), lampica stanja, veze vrsta fajla → ikona kroz datatypes (226), ikone uređaja na stolu kako dolaze (1411) | 1.0 | 3 č-m |
-| 1437 | **Svaka tema ima svoj set** (pravilo vlasnika): set izveden iz fajla teme za svaki izgled (paleta + stil), plus ručni setovi Klasik 8 boja, Sjaj, Noćni neon (zatvara skup ikona iz 1409), Galaksija 83, Ја волим Србију; izgled bira svoj set; Podešavanja › Izgled › Ikone, `ICONS SET`; provera u CI-ju da nijedan izgled nije bez seta | 1.0 | 3 č-m |
-| 1438 | **Pikselne dorade** za 16 i 24 px u Klasik i Galaksija setu, i uređivač ikona i piksela u Centrali tema (dovršava 439) | 1.0 kraj | 1,5 č-m |
+| 1437 | **Svaka tema ima svoj set, za svih 33 izgleda** (pravilo vlasnika, *„Uraditi za sve teme”*): ručno dorađen set za svaki izgled iz tabele u odeljku 3 (paleta + stil + po izgledu nekoliko svojih ikona), set izveden iz fajla teme samo kao privremena zamena za novi izgled; Noćni neon zatvara 1409; izgled bira svoj set; Podešavanja › Izgled › Ikone, `ICONS SET`; CI provera da nijedan izgled nije bez seta | 1.0 | 5 č-m |
+| 1438 | **Uređivač tema: izmena ikona i elemenata izgleda** (vlasnik, 26. decembar 2026): Centrala tema (439) menja jednu ikonu (vektor i pikseli, uzmi iz drugog seta, uvezi sliku), ceo set (paleta, stil, kontura, sjaj) i elemente izgleda (boje, gedžeti, fontovi, zaobljenje, providnost, pozadine, Dijanina odeća, traka napretka, pokazivač, zvukovi); *Sačuvaj kao moj izgled*, *Vrati na fabričko*; pikselne dorade na 16 i 24 px | 1.0 kraj | 2,5 č-m |
 | 1439 | **Ikona prati stanje**: lampica čitanja i pisanja (sa 1016), puna Kanta, stik koji se izbacuje, fajl koji se kopira; sjaj izabrane po setu | 1.0, uz 1016 | 1 č-m |
 | 1440 | **Paket ikona kao fajl** (`.neoicons`): uvoz, izvoz, freedesktop izvoz za Linux programe (723), ikona iz paketa u `.info` (1015) | 1.1 | 2 č-m |
 | 1441 | **Riznica › Ikone i vodič za crtače**: paketi zajednice, docs/ICON-GUIDE (mreža, paleta, pravila, SR i EN), Ratluk i Mek za decu setovi | 1.1 | 1,5 č-m |
 
-Ukupno: **1.0 = 8,5 č-m**, **1.1 = 3,5 č-m**. Upisani u ROADMAP-1.0 (SR+EN), tabelu veličina i spisak planiranih updatea.
+Ukupno: **1.0 = 11,5 č-m**, **1.1 = 3,5 č-m**. Upisani u ROADMAP-1.0 (SR+EN), tabelu veličina i spisak planiranih updatea.
 
 ## 6. Srpski ugao
 
