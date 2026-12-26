@@ -363,7 +363,7 @@ pub fn room(shell: &mut Shell, arg: &str) {
     let mut esc = 0u8;
     loop {
         crate::drawer::close_window();
-        let Ok(win) = Window::open("Room", W, H) else {
+        let Ok(win) = Window::open(tr("Soba", "Room").as_str(), W, H) else {
             println!("{}", tr("SOBA treba radni sto.", "ROOM needs the desk."));
             return;
         };

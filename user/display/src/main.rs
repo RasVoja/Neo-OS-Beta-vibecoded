@@ -4246,7 +4246,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
         &[
             MAct::Dos("mount", ("Diskovi i stikovi", "Disks and sticks")),
             // Steps 226, 764 and 773: the Drawer, its hidden files and its link.
-            MAct::Dos("drawer DH0:", ("Fioka DH0: sa ikonama (DRAWER)", "Drawer DH0: as icons (DRAWER)")),
+            MAct::Dos("drawer DH0: go", ("Fioka DH0: sa ikonama (DRAWER)", "Drawer DH0: as icons (DRAWER)")),
             MAct::Dos("drawer link", ("Fioka › Kopiraj vezu", "Drawer › Copy link")),
             MAct::X(&MAct::Dos("drawer hidden on", ("Fioka › Pokaži skrivene fajlove", "Drawer › Show hidden files"))),
             MAct::X(&MAct::Dos("drawer hidden off", ("Fioka › Sakrij skrivene fajlove", "Drawer › Hide hidden files"))),
@@ -6672,7 +6672,7 @@ static DESK_ICONS_ON: AtomicBool = AtomicBool::new(true);
 /// The things on the desk: the name (Serbian, English) and the command a
 /// double click runs.
 const DESK_THINGS: [(Pair, &str); 3] =
-    [(("DH0:", "DH0:"), "drawer DH0:"), (("RAM:", "RAM:"), "drawer RAM:"), (("Kanta", "Bin"), "bin")];
+    [(("DH0:", "DH0:"), "drawer DH0: go"), (("RAM:", "RAM:"), "drawer RAM: go"), (("Kanta", "Bin"), "bin")];
 /// Thing `k`'s place: the top of the desk's left column, as the disks on
 /// the Workbench; iconified windows (step 228) come under them.
 fn thing_at(k: usize) -> Rect {

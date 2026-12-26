@@ -498,8 +498,11 @@ const VIEW_Y: i32 = 22;
 const VIEW_H: i32 = 210;
 const TL_Y: i32 = 258;
 
-fn tracks(quick: bool) -> &'static [Track] {
-    if quick {
+/// The tracks shown. The Quick level shows V and A, and T as well once a
+/// title is on the timeline (round 72: a title added from the bin was on
+/// the cut but on no track).
+fn tracks(quick: bool, cut: &Cut) -> &'static [Track] {
+    if quick && cut.track_len(Track::Title) == 0 {
         &[Track::Video, Track::Music]
     } else {
         &[Track::Video, Track::Title, Track::Music]
@@ -577,7 +580,7 @@ fn draw(c: &Canvas, v: &View, look: &Look) {
             c.text(fx + 16, fy + 16, tr("Ovde nema videa.", "No video here.").as_str(), 1, 0x8C9098);
         }
     }
-    if !v.quick {
+    {
         if let Some(k) = v.cut.under(Track::Title, v.head) {
             let clip = &v.bin[v.cut.p[k].clip as usize];
             let s = core::str::from_utf8(&clip.label[..clip.ln]).unwrap_or("");
@@ -619,7 +622,7 @@ fn draw(c: &Canvas, v: &View, look: &Look) {
         }
         s += step;
     }
-    for (row, t) in tracks(v.quick).iter().enumerate() {
+    for (row, t) in tracks(v.quick, &v.cut).iter().enumerate() {
         let y = TL_Y + 16 + row as i32 * 30;
         let label = match t {
             Track::Video => "V",
@@ -652,7 +655,7 @@ fn draw(c: &Canvas, v: &View, look: &Look) {
         }
     }
     let hx = px(v.head);
-    c.rect(hx, TL_Y + 10, 2, tracks(v.quick).len() as i32 * 30 + 8, 0xE04040);
+    c.rect(hx, TL_Y + 10, 2, tracks(v.quick, &v.cut).len() as i32 * 30 + 8, 0xE04040);
     // The note line.
     c.rect(0, H - 18, W, 18, look.panel);
     c.text(8, H - 17, v.note, 1, look.ink);
@@ -1461,7 +1464,7 @@ pub fn film(shell: &mut Shell, arg: &str) {
                         }
                     } else if y >= TL_Y + 8 && x >= 36 {
                         // The ruler's lower half counts as the first track.
-                        let ts = tracks(quick);
+                        let ts = tracks(quick, &cut);
                         let row = ((y - TL_Y - 16).max(0) / 30) as usize;
                         if let Some(t) = ts.get(row) {
                             track = *t;
@@ -1614,7 +1617,7 @@ pub fn film(shell: &mut Shell, arg: &str) {
                 }
                 (3, b'Q') => manual = Some(0),
                 (2, k) => {
-                    let ts = tracks(quick);
+                    let ts = tracks(quick, &cut);
                     let ti = ts.iter().position(|t| *t == track).unwrap_or(0);
                     match (in_bin, k) {
                         (true, b'A') => chosen = chosen.saturating_sub(1),

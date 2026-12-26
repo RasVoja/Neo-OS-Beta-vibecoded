@@ -605,6 +605,24 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4et. The Drawer with keys and mouse, and three fixes (26 December 2026, round 72)
+
+About 4 minutes with the mouse and a speaker.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Disks › *Drawer DH0: as icons* (or `DRAWER DH0: GO`) | a *Drawer* window, the first icon blue; Neo DOS says which keys work |
+| 2 | The arrows, then arrow down on the last row | the blue frame moves over the icons; at the bottom the drawer scrolls a row if there are more files (picture) |
+| 3 | `H`, then `H` (or F3); `N` (or F4) | hidden files show and go; notes go and come back |
+| 4 | Right click in the Drawer | the menu *Open, Hidden files, Notes, Copy link, Back to Neo DOS*, with the key beside each entry |
+| 5 | Click an icon, then click the same one again (or Enter) | the first click chooses it, the second opens it as `OPEN` does (a sound in Talas, text in Quill) |
+| 6 | `L`, then Esc, then `CLIP` | `neo:folder/DH0:`; after Esc the Drawer stays open and Neo DOS is free |
+| 7 | `SET lang sr`, then `SOBA` | the window title and the Bar button say *Soba* (it was *Room*) |
+| 8 | `GRAMOPHONE DH0:Music/` on a PC with an HDA sound card (built-in sound), Enter | the song plays and the time runs (it stood at 0:00 / 0:00); at the end of the disc *The end of the disc.* shows at once |
+| 9 | `VIDEO TITLE VHS Leto na Adi`, `FILM`, Tab, choose vhs-leto-na-adi.ass, Enter | at the Quick level a T track appears with the title (before, the title was on no track) |
+
+Same as a list: 1) the Drawer with keys; 2) arrows and scrolling; 3) H and N; 4) right click; 5) two clicks open; 6) L and Esc; 7) Soba; 8) Gramophone with HDA; 9) the T track in NeoFilm.
+
 ## 4es. The Drawer's notes, hidden files and link (26 December 2026, round 71)
 
 About 2 minutes.

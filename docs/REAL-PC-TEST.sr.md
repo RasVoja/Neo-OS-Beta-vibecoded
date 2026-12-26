@@ -605,6 +605,24 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4et. Fioka sa tasterima i mišem, i tri popravke (26. decembar 2026, runda 72)
+
+Oko 4 minuta sa mišem i zvučnikom.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Diskovi › *Fioka DH0: sa ikonama* (ili `DRAWER DH0: GO`) | prozor *Fioka*, prva ikona plava; Neo DOS kaže koji tasteri rade |
+| 2 | Strelice, pa strelica dole na poslednjem redu | plavi okvir ide po ikonama; dole se fioka pomeri za red ako ima još fajlova (slika) |
+| 3 | `H`, pa `H` (ili F3); `N` (ili F4) | skriveni fajlovi se pojave i nestanu; beleške nestanu i vrate se |
+| 4 | Desni klik u Fioci | meni *Otvori, Skriveni fajlovi, Beleške, Kopiraj vezu, Nazad u Neo DOS*, taster pored svake stavke |
+| 5 | Klik na ikonu, pa još jedan klik na istu (ili Enter) | prvi klik je bira, drugi je otvara kao `OPEN` (zvuk u Talasu, tekst u Peru) |
+| 6 | `L`, pa Esc, pa `CLIP` | `neo:folder/DH0:`; posle Esc Fioka ostaje otvorena, Neo DOS je slobodan |
+| 7 | `SET lang sr`, pa `SOBA` | naslov prozora i dugme na Traci kažu *Soba* (ranije *Room*) |
+| 8 | `GRAMOPHONE DH0:Music/` na računaru sa HDA zvučnom kartom (ugrađeni zvuk), Enter | pesma svira, vreme ide (ranije je stajalo na 0:00 / 0:00); na kraju diska odmah piše *Kraj diska.* |
+| 9 | `VIDEO TITLE VHS Leto na Adi`, `FILM`, Tab, izaberi vhs-leto-na-adi.ass, Enter | na nivou Brzo se pojavi traka T sa naslovom (ranije se naslov nije video ni na jednoj traci) |
+
+Isto kao lista: 1) Fioka sa tasterima; 2) strelice i pomeranje; 3) H i N; 4) desni klik; 5) dva klika otvaraju; 6) L i Esc; 7) Soba; 8) Gramofon sa HDA; 9) traka T u NeoFilm-u.
+
 ## 4es. Beleške, skriveni fajlovi i veza u Fioci (26. decembar 2026, runda 71)
 
 Oko 2 minuta.

@@ -6980,7 +6980,11 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         access::scale(arg);
     } else if is("drawer") || is("fioka") {
         // DRAWER <volume:> (step 226): the files as icons, made from the files.
-        drawer::drawer(shell, arg);
+        if let Some(line) = drawer::drawer(shell, arg) {
+            // DRAWER <volume:> GO (round 72): the icon opened there.
+            println!("> {}", line);
+            return command(shell, hist, line.as_str(), depth + 1);
+        }
     } else if is("note") || is("zabelezi") {
         // NOTE <text> | LIST | TASK | DONE | DEL | FIND (step 821):
         // DreamCatcher's Inbox, Win+D anywhere.

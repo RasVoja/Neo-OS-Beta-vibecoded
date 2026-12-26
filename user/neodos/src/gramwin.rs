@@ -202,6 +202,9 @@ struct Player {
     /// The loudest sample of the last quarter second, 0 to 100, for the
     /// VU meter (step 996).
     level: u32,
+    /// The card answers only once the piece has played (HDA): the window
+    /// then sleeps less between pieces.
+    waits: bool,
 }
 
 impl Player {
@@ -217,6 +220,7 @@ impl Player {
             playing: false,
             heard: true,
             level: 0,
+            waits: false,
         }
     }
 
@@ -301,11 +305,20 @@ impl Player {
             for (k, v) in pcm[..n].iter().enumerate() {
                 bytes[2 * k..2 * k + 2].copy_from_slice(&v.to_le_bytes());
             }
+            let asked = now_ms();
             let got = neo_rt::hardware(KEYBOARD, 40, &mut bytes[..2 * n]).unwrap_or(0);
             self.heard = bytes[..got.min(6)].starts_with(b"Played");
             let peak = pcm[..n].iter().map(|v| v.unsigned_abs() as u32).max().unwrap_or(0);
             self.level = peak * 100 / 32768;
             self.fed += neo_wave::ms(n);
+            // The sound chip (HDA) plays a clip to its end before it
+            // answers, so the card is never ahead of the clock: one piece
+            // per round, then the window reads its keys and draws again
+            // (the fix for a Gramophone that stood at 0:00 with a card).
+            self.waits = now_ms().saturating_sub(asked) >= neo_wave::ms(n) / 2;
+            if self.waits {
+                break;
+            }
         }
         true
     }
@@ -881,6 +894,8 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
                         playing_index = None;
                         note = Txt::new();
                         note.push(tr("Kraj diska.", "The end of the disc.").as_str());
+                        // Drawn at once, not only at the next key (round 72).
+                        redraw = true;
                     }
                 }
             }
@@ -902,7 +917,13 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
                 let _ = win.drawn();
             }
         }
-        neo_rt::sleep(if player.playing { 5 } else { 2 });
+        neo_rt::sleep(if player.playing && !player.waits {
+            5
+        } else if player.playing {
+            0
+        } else {
+            2
+        });
     }
     // Keep the place: folder, track, second.
     let at = player.at();

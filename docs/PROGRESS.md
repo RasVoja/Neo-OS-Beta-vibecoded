@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 72 of 26 December 2026: the Drawer's own loop (764), three fixes
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest), and three bugs found while filming the 5 % video.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The Drawer's loop (764) | Disks › *Drawer DH0: as icons* now stays live: arrows choose, Enter or a second click opens, the wheel scrolls, a right click gives a menu | `DRAWER <volume:> GO` (SR `KRENI`); H or F3 hidden files, N or F4 notes, L copies the link, Esc back to Neo DOS with the Drawer open; the opened icon runs `OPEN <volume:file>`; plain `DRAWER <volume:>` stays as it was for scripts |
+| Fix: Room title | the window and Bar button say *Soba* in Serbian | the title follows `lang` when the window opens |
+| Fix: Gramophone with an HDA card | the song plays and the time runs | the sound chip answers only after a piece has played, so the Gramophone sent pieces in a loop that never ended; now one piece per turn, then it reads keys and draws |
+| Fix: NeoFilm titles at the Quick level | a title added from the bin shows on a T track | the Quick level shows T once a title is on the timeline, and the title over the picture too |
+
+- Where: `user/neodos/src/drawer.rs`, `main.rs`, `room.rs`, `gramwin.rs`, `neofilm.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4et.
+- Tested in QEMU: arrows, scrolling a row, the right-click menu and *Open* (Pesma.wav opened in Talas) in the Drawer; *Soba* in the title and on the Bar; the Gramophone with `-device intel-hda -device hda-output` played a 44.1 kHz stereo WAV (the tone is in QEMU's recorded sound) and the clock ran to 0:06; NeoFilm's T track with the VHS title (screen pictures). Not tested: gaps between pieces on a real HDA card, F3 and F4 keys (only H and N were pressed).
+- About 60 h (Drawer 40, fixes 12, docs and test 8; 0.38 person-months), counted toward 1.0. Running total about 273.6 person-months, 5.11 % of 5 350.
+
 ## Round 71 of 26 December 2026: the Drawer's notes, hidden files and link (764, 773)
 
 Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).

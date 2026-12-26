@@ -11,6 +11,7 @@
 //! view with previews (2007).
 
 use crate::{setenv, tr, var_value, Shell, Txt, VOLUMES};
+use neo_gfx::ctxmenu::{Colors, Entry};
 use neo_gfx::datatypes::{self, Kind};
 use neo_gfx::{icons, thumb, Canvas, Event, Window};
 use neo_rt::println;
@@ -49,6 +50,19 @@ fn hidden(name: &str) -> bool {
     let short = name.rsplit('/').next().unwrap_or(name);
     short.starts_with('.') || short.ends_with(".info") || short.ends_with(".neo-keep") || name == "filenotes"
 }
+
+/// The Drawer's own loop (`DRAWER <volume:> GO`, round 72): the files
+/// skipped before the first icon (scrolling), the chosen icon, the names
+/// of the icons shown and the volume they are on, whether more follow, and
+/// whether a redraw should print nothing in Neo DOS.
+static mut SKIP: usize = 0;
+static mut SEL: usize = usize::MAX;
+static mut NAMES: [[u8; 100]; (COLS * ROWS) as usize] = [[0; 100]; (COLS * ROWS) as usize];
+static mut NLEN: [usize; (COLS * ROWS) as usize] = [0; (COLS * ROWS) as usize];
+static mut SHOWN: usize = 0;
+static mut MORE: bool = false;
+static mut VOL: usize = 0;
+static mut QUIET: bool = false;
 
 fn win() -> &'static mut Option<Window> {
     // Neo DOS runs one command at a time: the Drawer is used only here.
@@ -204,9 +218,227 @@ fn icon(c: &Canvas, (x, y): (i32, i32), dir: neo_rt::Handle, name: &str) -> Kind
 }
 
 /// DRAWER <volume:> (FIOKA): the volume's files as icons in a window;
-/// DRAWER CLOSE closes it. Prints what it showed.
-pub fn drawer(shell: &Shell, arg: &str) {
+/// DRAWER CLOSE closes it. Prints what it showed. `DRAWER <volume:> GO`
+/// stays in the Drawer for keys and clicks; it returns the OPEN command
+/// for the icon opened there, for Neo DOS to run.
+pub fn drawer(shell: &Shell, arg: &str) -> Option<Txt> {
     let arg = arg.trim();
+    let go_word = arg.rsplit_once(' ').filter(|(_, w)| w.eq_ignore_ascii_case("go") || w.eq_ignore_ascii_case("kreni"));
+    if let Some((vol, _)) = go_word {
+        unsafe {
+            SKIP = 0;
+            SEL = 0;
+        }
+        draw(shell, vol.trim());
+        return win().is_some().then(|| go(shell)).flatten();
+    }
+    if !unsafe { QUIET } {
+        unsafe {
+            SKIP = 0;
+            SEL = usize::MAX;
+        }
+    }
+    draw(shell, arg);
+    None
+}
+
+/// The Drawer's loop (round 72, step 764's F-keys): arrows choose an
+/// icon, Enter or a second click opens it, the wheel and the arrows past
+/// the edge scroll, H (F3) shows hidden files, N (F4) the notes, L copies
+/// the link, a right click gives the same as a menu, Esc goes back to
+/// Neo DOS with the Drawer left open. Inspired by: the Workbench drawer
+/// with the keyboard (AmigaOS 3.5, 1999), Cabinet Pro's F-keys (MorphOS).
+fn go(shell: &Shell) -> Option<Txt> {
+    println!(
+        "{}",
+        tr(
+            "Fioka: strelice biraju, Enter otvara, H skriveni (F3), N beleške (F4), L veza, desni klik meni, Esc nazad.",
+            "Drawer: arrows choose, Enter opens, H hidden (F3), N notes (F4), L link, right click menu, Esc back."
+        )
+    );
+    let t = |sr: &'static str, en: &'static str| if crate::dos_lang() >= 2 { sr } else { en };
+    let entries = [
+        Entry::new(t("Otvori", "Open"), "Enter").then_line(),
+        Entry::new(t("Skriveni fajlovi", "Hidden files"), "H"),
+        Entry::new(t("Beleške", "Notes"), "N"),
+        Entry::new(t("Kopiraj vezu", "Copy link"), "L").then_line(),
+        Entry::new(t("Nazad u Neo DOS", "Back to Neo DOS"), "Esc"),
+    ];
+    let keys: [&[u8]; 5] = [b"\r", b"h", b"n", b"l", b"q"];
+    let colors = Colors { page: PAGE, ink: INK, muted: 0x707070, accent: 0x2F6FB0, line: 0xA0A0A0 };
+    let mut ctx = crate::ctxrun::Ctx::new();
+    let mut esc = 0u8;
+    loop {
+        let mut redraw = false;
+        let mut open: Option<usize> = None;
+        let mut leave = false;
+        loop {
+            let e = {
+                let w = win().as_ref()?;
+                match ctx.next(w) {
+                    Some(e) => e,
+                    None => break,
+                }
+            };
+            if ctx.at.is_some() && ctx.take(&e, &entries, &keys) {
+                redraw = true;
+                continue;
+            }
+            let (sel, shown) = unsafe { (SEL, SHOWN) };
+            let step = |by: i64| -> usize {
+                let to = sel as i64 + by;
+                if to < 0 {
+                    // Above the first row: scroll back a row.
+                    unsafe { SKIP = SKIP.saturating_sub(COLS as usize) };
+                    sel
+                } else if to as usize >= shown {
+                    // Past the last icon: a row further, if there is one.
+                    if unsafe { MORE } {
+                        unsafe { SKIP += COLS as usize };
+                        sel.saturating_sub(COLS as usize).max(0)
+                    } else {
+                        shown.saturating_sub(1)
+                    }
+                } else {
+                    to as usize
+                }
+            };
+            match e {
+                Event::Quit => {
+                    close_window();
+                    return None;
+                }
+                Event::Key(0x1B) if esc == 0 => esc = 1,
+                Event::Key(b'[') if esc == 1 => esc = 2,
+                Event::Key(b'O') if esc == 1 => esc = 3,
+                Event::Key(k) if esc == 2 => {
+                    esc = 0;
+                    let to = match k {
+                        b'A' => step(-(COLS as i64)),
+                        b'B' => step(COLS as i64),
+                        b'C' => step(1),
+                        b'D' => step(-1),
+                        _ => sel,
+                    };
+                    unsafe { SEL = to };
+                    redraw = true;
+                }
+                Event::Key(k) if esc == 3 => {
+                    // F3 and F4 (ESC O R, ESC O S), as Cabinet Pro.
+                    esc = 0;
+                    match k {
+                        b'R' => toggle("drawerhidden", false),
+                        b'S' => toggle("drawernotes", true),
+                        _ => {}
+                    }
+                    redraw = true;
+                }
+                Event::Key(b'\r' | b'\n') if sel < shown => open = Some(sel),
+                Event::Key(b'h' | b'H') => {
+                    toggle("drawerhidden", false);
+                    redraw = true;
+                }
+                Event::Key(b'n' | b'N') => {
+                    toggle("drawernotes", true);
+                    redraw = true;
+                }
+                Event::Key(b'l' | b'L') => {
+                    let last =
+                        unsafe { core::str::from_utf8(&(&*core::ptr::addr_of!(LAST))[..LAST_LEN]).unwrap_or("") };
+                    let mut cmd = Txt::new();
+                    cmd.push("copy folder ");
+                    cmd.push(last);
+                    crate::morphos::link(cmd.as_str());
+                }
+                Event::Key(b'q') => leave = true,
+                Event::Click { x, y, buttons } if buttons & 2 != 0 => {
+                    ctx.open((x, y), &entries, (W, H));
+                    redraw = true;
+                }
+                Event::Click { x, y, .. } => {
+                    if let Some(k) = cell_at(x, y).filter(|&k| k < shown) {
+                        if k == sel {
+                            open = Some(k);
+                        } else {
+                            unsafe { SEL = k };
+                            redraw = true;
+                        }
+                    }
+                }
+                Event::Wheel(n) | Event::WheelLines(n) => {
+                    unsafe {
+                        if n > 0 {
+                            SKIP = SKIP.saturating_sub(COLS as usize);
+                        } else if MORE {
+                            SKIP += COLS as usize;
+                        }
+                    }
+                    redraw = true;
+                }
+                _ => esc = 0,
+            }
+        }
+        if esc == 1 {
+            // A lone Esc: the menu closes, or back to Neo DOS.
+            esc = 0;
+            if ctx.at.take().is_some() {
+                redraw = true;
+            } else {
+                leave = true;
+            }
+        }
+        if leave {
+            println!(
+                "{}",
+                tr(
+                    "Fioka ostaje otvorena (DRAWER CLOSE je zatvara).",
+                    "The Drawer stays open (DRAWER CLOSE closes it)."
+                )
+            );
+            return None;
+        }
+        if let Some(k) = open {
+            let mut cmd = Txt::new();
+            cmd.push("open ");
+            cmd.push(VOLUMES[unsafe { VOL }].0);
+            cmd.push(":");
+            let name = unsafe { &(&*core::ptr::addr_of!(NAMES))[k][..NLEN[k]] };
+            cmd.push(core::str::from_utf8(name).unwrap_or(""));
+            return Some(cmd);
+        }
+        if redraw {
+            let last = unsafe { core::str::from_utf8(&(&*core::ptr::addr_of!(LAST))[..LAST_LEN]).unwrap_or("") };
+            let mut again = Txt::new();
+            again.push(last);
+            unsafe { QUIET = true };
+            draw(shell, again.as_str());
+            unsafe { QUIET = false };
+            if let Some(w) = win().as_ref() {
+                ctx.draw(w, &entries, &colors);
+                let _ = w.drawn();
+            }
+        }
+        neo_rt::sleep(1);
+    }
+}
+
+/// Turns a Drawer switch kept in ENVARC: the other way.
+fn toggle(env: &str, default: bool) {
+    let mut line = Txt::new();
+    line.push("save ");
+    line.push(env);
+    line.push(if switch(env, default) { " off" } else { " on" });
+    setenv(line.as_str());
+}
+
+/// The icon cell under a click, if any.
+fn cell_at(x: i32, y: i32) -> Option<usize> {
+    let (cx, cy) = ((x - 4).div_euclid(CELL_W), (y - 4).div_euclid(CELL_H));
+    ((0..COLS).contains(&cx) && (0..ROWS).contains(&cy) && x >= 4 && y >= 4).then(|| (cy * COLS + cx) as usize)
+}
+
+/// Draws the Drawer for `arg` (`VOLUME:folder`); prints unless QUIET.
+fn draw(shell: &Shell, arg: &str) {
     if arg.eq_ignore_ascii_case("close") || arg.eq_ignore_ascii_case("zatvori") {
         if let Some(w) = win().take() {
             let _ = w.close();
@@ -234,7 +466,7 @@ pub fn drawer(shell: &Shell, arg: &str) {
             return;
         }
         if win().is_some() && !again.as_str().is_empty() {
-            return drawer(shell, again.as_str());
+            return draw(shell, again.as_str());
         }
         return;
     }
@@ -269,7 +501,7 @@ pub fn drawer(shell: &Shell, arg: &str) {
     }
     let mut kept_back = 0;
     if win().is_none() {
-        match Window::open("Drawer", W, H) {
+        match Window::open(tr("Fioka", "Drawer").as_str(), W, H) {
             Ok(w) => *win() = Some(w),
             Err(_) => {
                 println!("{}", tr("DRAWER treba radni sto.", "DRAWER needs the desk."));
@@ -283,6 +515,9 @@ pub fn drawer(shell: &Shell, arg: &str) {
     let mut name = [0u8; 100];
     let (mut index, mut shown, mut more) = (0, 0, 0);
     let mut counts = [0u32; 12];
+    // Files passed over by scrolling (round 72).
+    let mut skip = unsafe { SKIP };
+    unsafe { VOL = v };
     while let Ok(n) = neo_rt::list(dir, index, &mut name) {
         index += 1;
         let Ok(file) = core::str::from_utf8(&name[..n.min(name.len())]) else { continue };
@@ -293,11 +528,28 @@ pub fn drawer(shell: &Shell, arg: &str) {
             kept_back += 1;
             continue;
         }
+        if skip > 0 {
+            skip -= 1;
+            continue;
+        }
         if shown == COLS * ROWS {
             more += 1;
             continue;
         }
         let (cx, cy) = (4 + (shown % COLS) * CELL_W, 4 + (shown / COLS) * CELL_H);
+        {
+            // Kept, so a click or Enter can open it.
+            let names = unsafe { &mut *core::ptr::addr_of_mut!(NAMES) };
+            let k = shown as usize;
+            let m = file.len().min(100);
+            names[k][..m].copy_from_slice(&file.as_bytes()[..m]);
+            unsafe { NLEN[k] = m };
+        }
+        if shown as usize == unsafe { SEL } {
+            // The chosen icon (round 72).
+            c.rect(cx + 2, cy, CELL_W - 4, CELL_H - 2, 0xC8DCF0);
+            c.frame(cx + 2, cy, CELL_W - 4, CELL_H - 2, 0x2F6FB0);
+        }
         let kind = icon(c, (cx + (CELL_W - 48) / 2, cy + 2), dir, file);
         counts[kind as usize] += 1;
         // The name under it: the part after the last /, ten letters.
@@ -320,6 +572,13 @@ pub fn drawer(shell: &Shell, arg: &str) {
         }
         shown += 1;
     }
+    unsafe {
+        SHOWN = shown as usize;
+        MORE = more > 0;
+        if SEL != usize::MAX && SEL >= SHOWN {
+            SEL = SHOWN.saturating_sub(1);
+        }
+    }
     let mut status = neo_rt::lang::Txt::new();
     let _ = core::fmt::Write::write_fmt(
         &mut status,
@@ -337,6 +596,9 @@ pub fn drawer(shell: &Shell, arg: &str) {
     c.rect(0, H - 20, W, 20, 0xD0D0D0);
     c.text(6, H - 16, status.as_str(), 1, INK);
     let _ = w.drawn();
+    if unsafe { QUIET } {
+        return;
+    }
     println!(
         "DRAWER {}:{} {} {} {}",
         VOLUMES[v].0,
