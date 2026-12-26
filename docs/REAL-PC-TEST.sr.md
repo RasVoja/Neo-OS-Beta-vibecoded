@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ek. Izgled Ratluk (26. decembar 2026, runda 63)
+
+Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Prikaz › Izgled › *Izgled › Ratluk* (ili `SETENV SAVE look ratluk`, EN `candy`) | sto od ružičaste do pistać boje sa mekim prugama, ružičaste sjajne trake naslova sa odsjajem gore, okrugla dugmad u naslovu: pistać spušta, med uvećava, ružičasto zatvara (slika) |
+| 2 | `PERO OTVORI RAM:a.md`, pa redom tri okrugla dugmeta | svako radi isto što i kvadrat u drugim izgledima |
+| 3 | Win+L dok Ratluk ne dođe posle Prvog stola; `LOOKMENU` | Ratluk je poslednji izgled na oba mesta; Dijana kaže *Ratluk: ružičasto i pistać, sjajno.* |
+| 4 | `PRIRUCNIK PERO` | spisak tastera sada ima Ctrl+T, Ctrl+N, Ctrl+P, F7 i desni klik |
+
+Isto kao lista: 1) Ratluk uključen; 2) okrugla dugmad rade; 3) Win+L i LOOKMENU; 4) tasteri Pera u priručniku.
+
 ## 4ej. Prozori pamte mesto, Win+Space zna glagole (26. decembar 2026, runda 62)
 
 Oko 2 minuta.

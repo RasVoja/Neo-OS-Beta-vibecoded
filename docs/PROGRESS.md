@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 63 of 26 December 2026: the Candy look, Quill's keys in its manual, step 1433 (1408 first part)
+
+Block 3 of the plan from 5 % to 10 % (the softer desk).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Candy, SR *Ratluk* (1408) | look 30: a rose to pistachio desk with soft pinstripes, gel title bars with a shine, round gel title buttons, gel buttons on the desk, rounded windows | `SETENV SAVE look candy` (also `ratluk`, `gel`), View › Look, Win+L after First Desk, LOOKMENU; drawn by the processor, no 3D driver; neo-look.library knows it |
+| Quill's keys in `MANUAL QUILL` (733) | the key list in Neo DOS has Ctrl+T, Ctrl+N, Ctrl+P, F7 and the right click, as F1 in the window already had | `quillhelp.rs` |
+| Step 1433 written | Quill's own WYSIWYG view (*As printed*), block 6, +3 pm in 1.0 | ROADMAP SR+EN, plan files |
+
+- Where: `user/neo-look/src/lib.rs`, `user/display/src/main.rs`, `user/neodos/src/main.rs`, `quillhelp.rs`; REAL-PC-TEST 4ek.
+- Tested in QEMU: Candy on the desk with Quill open (screen picture). The round buttons were not clicked in QEMU yet.
+- Not done yet: gel buttons inside programs drawn with Neo Kit (Quill's strip, Calculator), which keep their own colours.
+- About 100 h (Candy 85, Quill keys 5, step 1433 and docs 10; 0.63 person-months), counted toward 1.0. Running total about 270.2 person-months, 5.05 % of 5 350.
+
 ## Round 62 of 26 December 2026: windows keep their place, Win+Space knows verbs (1418, 1416 more)
 
 | Part | End user | Power user |
