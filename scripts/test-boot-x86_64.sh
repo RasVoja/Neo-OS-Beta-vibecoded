@@ -828,6 +828,13 @@ boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "NEON 1409: exit status $status, expected 33"
 expect "^Look: Night Neon"
+# KIDSOFT 1410 (round 65): the Kids Soft look by its word and its
+# Serbian name.
+input='setenv save look kidsoft\rsetenv save look meko\rsetenv save look silver\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "KIDSOFT 1410: exit status $status, expected 33"
+expect "^Look: Kids Soft"
 # KIT (step 222): the Neo Kit list over 100 000 rows, sorted, found, drawn.
 input='ver\rkit\rkit mil\rendcli\r'
 boot "neo.shell"
