@@ -37,6 +37,40 @@ Lessons from Epic's Blueprints for the map-to-program path (typed pins, a live d
 
 DreamCatcher becomes the Brain's workspace: Notes instead of the Notes widget (step 821, 1.0), the Conversation panel and Worksheets (819), Task and "Neo, do" (791, 817), "Show me how" (818), NeoGenie (825) and object links (827), all without cloud AI. See [BRAIN.md](BRAIN.md).
 
+## How it looks: 2D and 2.5D in 1.0, 3D in 1.2 (added 26 December 2026)
+
+The owner decided (26 December 2026): *"Confirm, and move the BASIC layer of DreamCatcher into 1.0"*, *"Put 2D and 2.5D into 1.0"*, *"They also adapt to the OS theme in their look"* and *"DreamCatcher is our own separate program too, the hub but also the link between applications."* The pictures below are **concepts, not screenshots**; nothing of this is coded yet.
+
+**DreamCatcher is its own program** (Tools › DreamCatcher, Win+D for quick catch): the **hub** where a piece of work starts and ends, and the **link between programs**. A node points to a file of any program (Quill, NeoFilm, Gramophone, NeoPhoto, Neo BASIC, Cabinet), opens it in that program through the Neo Plumber, and the program can send things back to the board. No program needs DreamCatcher to work; DreamCatcher only ties them together.
+
+**Neo BASIC is its own program too** (Tools › Neo BASIC, `BASIC` in Neo DOS; in the code already `user/neo-basic`, `neo-basic.library`). It opens plain-text listings (`.txt`, `.bas`, item B55 in [NEO-BASIC.md](NEO-BASIC.md)), and it also works inside DreamCatcher: a board opens as a listing and a listing as a board (517, DreamCatcher part of 1215).
+
+| View | What you see | How you use it | Version | Step |
+| --- | --- | --- | --- | --- |
+| **2D: the flat board** (default) | one Neo window: tabs *Map*, *Outline*, *Tasks*, *Sheet*, *Neo BASIC*; nodes and labelled lines on a dotted board; on the right the workflow (*Research › Draft › Review › Send*) and a live Neo BASIC listing of the board; Dijana mentions an open step at most once | drag files in, a node becomes a task with one key, double-click opens the file in its program | 1.0 | 174 to 189 (DreamCatcher part), 761, 821, 1215 |
+| **2.5D: the corkboard in the Room** | the same board pinned on a corkboard on the wall of the 2.5D Room: nodes are cards, links are red strings; on the desk the board's files as objects (Quill notebook, vinyl record for a song, film reel for a video); the Room in the theme of the OS (*Room from '85* with a Galaksija and a Pirot rug) | click a card and it flies out into an ordinary, flat and sharp 2D window; **Tab** goes back to the flat board; View › *Corkboard (Room)*, `DREAM VIEW ROOM` | 1.0 | 1248 (corkboard part), 798, 796 |
+| **3D: the board in space** | cards as a wall in 3D space or in VR; the edited card always flies out flat | for showing and overview, not for typing | 1.2 | 800, 663 to 667 |
+| **Neo BASIC views** | editor, *Flow* view (typed pins and wires) and *Map* view, in the same theme colours | listing ↔ board, `DREAM OPEN <board> AS BASIC` | 1.0 | 517, 1131, 1132, 1215 |
+
+**Every view follows the OS theme** (step 1435, and the rule for all Neo programs): board colour, node shape, line style, font, window frame and Dijana's outfit change with the look; the board file stays the same.
+
+| Theme | The board looks like |
+| --- | --- |
+| Neo (default) | light grey dotted board, white rounded nodes, the centre in orange |
+| ICE Look | black board, red frames, green lines, square nodes, monospaced font (Sinclair QL, 1985) |
+| Roots | cork and wood, red, yellow and green lines and nodes |
+| Neon Noir | night blue, cyan frames, magenta lines |
+| *Ја волим Србију* | everything in Cyrillic, white board, red embroidery-like border and blue lines |
+| First Desk | 1-bit black and white, dithered board, Neo System font |
+
+![DreamCatcher 2D: the flat board](img/dreamcatcher/dc-2d-en.png)
+
+![DreamCatcher 2.5D: the corkboard in the Room](img/dreamcatcher/dc-25d-en.png)
+
+![The same board in OS themes](img/dreamcatcher/dc-themes-en.png)
+
+Inspired by: Minder and VYM mind maps (Linux, 2018 and 2004); Milanote and Miro boards (2015, 2011); the Magic Cap room (General Magic, 1994); Amiga Workbench palette prefs (Commodore, 1985). Serbian angle: *Room from '85* with a Galaksija (1983) and a Pirot rug, the *Ја волим Србију* look fully in Cyrillic, school boards (*Školski projekat*) and a *Slava* board.
+
 ## Based on
 
 The mind-map engine follows open-source programs: **Minder** (GPL-3.0) and **VYM** (GPL-2.0) for the map, **Heimer** (GPL-3.0) for its simple style, and the FreeMind format for exchange. Live editing on the network uses a CRDT library (**Yjs** or **Automerge**, both MIT). The Neo interface is new, written with Neo Kit. Licences are checked again before code is taken ([APP-NAMES.md](APP-NAMES.md)).
