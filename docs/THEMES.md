@@ -6,6 +6,8 @@ Every look of NBPOS is **one theme file** (JSON) that sets colours, fonts, gadge
 
 ## The themes
 
+**Rule (the owner, 26 December 2026): every theme has its own icon set.** A look without an icon set is not finished; until a hand-drawn set arrives, the set is derived from the theme file. See [ICON-SETS.md](ICON-SETS.md).
+
 | Theme | What it looks like | Inspired by (platform, year) | Where it is planned |
 | --- | --- | --- | --- |
 | **Neo Silver** (default) | Calm silver-grey windows, Neo icons with one 16-colour core palette | Classic Mac OS Platinum (Mac OS 8, 1997); MagicWB (Amiga, 1993) | [FEATURES.md](FEATURES.md), [LOOK-AND-KIT.md](LOOK-AND-KIT.md) K5 |
