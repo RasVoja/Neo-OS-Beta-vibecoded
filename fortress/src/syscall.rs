@@ -702,6 +702,19 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         // A program's own sound (step 797, a game's stereo mix): any
         // program may play, as any program may open a window.
         Some(_) if which == 49 => {}
+        // Pause and go on from a window's Bar button (step 769): the desk
+        // may hold and free a program, never stop it.
+        Some(Kind::KeyFocus) if which == 32 => {
+            // The words must lie in the desk's own memory.
+            if !range_ok(buf, len.min(256), false) {
+                return Err(ERR_BAD_POINTER);
+            }
+            // Checked just above: mapped and the desk's own.
+            let b = unsafe { core::slice::from_raw_parts(buf as *const u8, len.min(256) as usize) };
+            if !(b.starts_with(b"pause ") || b.starts_with(b"resume ")) {
+                return Err(ERR_DENIED);
+            }
+        }
         Some(Kind::KeyFocus) if matches!(which, 3 | 4 | 5 | 7 | 29 | 33) => {
             if which == 29 {
                 crate::kprintln!("Grim Reaper window: the desk shows the report.");

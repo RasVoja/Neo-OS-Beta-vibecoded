@@ -1965,6 +1965,10 @@ struct Window {
     /// Iconified (step 228): an icon on the desk instead of the window;
     /// a double click on it brings the window back.
     icon: bool,
+    /// Paused from its Bar button's menu (step 769): the window is frosted
+    /// with a snowflake until it goes on (or its program draws again,
+    /// when THAW in Neo DOS woke it).
+    frozen: bool,
 }
 
 /// All windows at a glance (step 1421): the place in the Bar's order of
@@ -2247,6 +2251,9 @@ impl Window {
         } else {
             // The picture holds w x h pixels.
             unsafe { s.blit(x, y, self.pic, w, h, w) };
+        }
+        if self.frozen && self.content.is_some() {
+            frost(s, (x + 1, y + TITLE_H + 1, w - 2, h - TITLE_H - 2));
         }
         if round {
             effects::corner_cut((x, y, w, h), |n, px, py| s.put(px, py, under[n]));
@@ -5561,6 +5568,15 @@ fn prefs_back_at() -> Rect {
     let (x, y, _, _) = prefs_at();
     (x + 12, y + TITLE_H + 6, 84, 24)
 }
+/// Copy link (step 773): top right of a hub, puts `neo:prefs/<word>` in
+/// the clipboard (LINK COPY PREFS in Neo DOS), to paste in a note, a mail
+/// or a guide; a click on such a link opens this page again.
+fn prefs_link_at() -> Rect {
+    let (x, y, w, _) = prefs_at();
+    (x + w - 16 - 150, y + TITLE_H + 6, 150, 24)
+}
+/// The hub whose link was copied, + 1 (its button then says so).
+static PREFS_LINKED: AtomicU64 = AtomicU64::new(0);
 /// The Advanced switch's row, after the controls.
 fn prefs_more_row(hub: usize) -> usize {
     HUB_CTLS[hub].len()
@@ -5608,6 +5624,9 @@ fn prefs_window(s: &Screen) {
     let (bx, by, bw, bh) = prefs_back_at();
     button(s, (bx, by, bw, bh), ("< Sve", "< All"), false);
     hub_icon(s, hub, (bx + bw + 34, by + 16));
+    let copied = PREFS_LINKED.load(Ordering::Relaxed) == hub as u64 + 1;
+    let label = if copied { ("Veza kopirana", "Link copied") } else { ("Kopiraj vezu", "Copy link") };
+    button(s, prefs_link_at(), label, copied);
     let right = prefs_col_r(hub);
     for (i, c) in HUB_CTLS[hub].iter().enumerate() {
         draw_ctl(s, c, prefs_row_y(i), right);
@@ -5877,6 +5896,7 @@ enum PrefsDo {
     Front(&'static str),
     PrefsMore(&'static str),
     Looks,
+    CopyLink(&'static str),
 }
 
 fn prefs_click(p: (i32, i32)) -> (bool, PrefsDo, Option<Rect>) {
@@ -5923,7 +5943,12 @@ fn prefs_click(p: (i32, i32)) -> (bool, PrefsDo, Option<Rect>) {
     if inside(prefs_back_at()) {
         PREFS_OPEN.store(1, Ordering::Relaxed);
         PREFS_DROP.store(0, Ordering::Relaxed);
+        PREFS_LINKED.store(0, Ordering::Relaxed);
         return (true, PrefsDo::Nothing, all);
+    }
+    if inside(prefs_link_at()) {
+        PREFS_LINKED.store(hub as u64 + 1, Ordering::Relaxed);
+        return (true, PrefsDo::CopyLink(PREFS_HUBS[hub].1), all);
     }
     let right = prefs_col_r(hub);
     let row_hit = |ry: i32, (cx, cw): (i32, i32)| (cx..cx + cw).contains(&p.0) && (ry..ry + PREFS_ROW).contains(&p.1);
@@ -6058,7 +6083,7 @@ static CTX_WINDOW: AtomicU64 = AtomicU64::new(0);
 const DESK_CTX: [usize; 6] = [0, LOOK_ITEM, LANG_ITEM, 2, 1, MBAR_ITEM];
 const MBAR_ITEM: usize = 100;
 /// A window's menu.
-const WINDOW_CTX: [(&str, &str); 6] = [
+const WINDOW_CTX: [(&str, &str); 7] = [
     ("U prvi plan", "To the front"),
     ("Na Traku", "To the Bar"),
     // Step 147: the widget face, and back (the same item).
@@ -6068,6 +6093,8 @@ const WINDOW_CTX: [(&str, &str); 6] = [
     ("Ikona na radnom stolu", "Iconify to the desk"),
     // Step 992: the Settings corner, the program's own settings in place.
     ("Podešavanja ovog programa", "Settings of this program"),
+    // Step 769: pause the program (frosted) and go on, as FREEZE and THAW.
+    ("Pauza ili nastavak", "Pause or go on"),
 ];
 const CTX_W_ONE: i32 = 240;
 /// Step 1412: the menu of a tile (0 none, 1 Clock, 2 Meter): what the
@@ -6097,7 +6124,7 @@ fn tile_ctx() -> &'static [((&'static str, &'static str), &'static str)] {
 /// The right-click menu's width: wider when it shows both languages.
 fn ctx_w() -> i32 {
     if lang::get() == lang::BOTH {
-        (CTX_W_ONE * 7 / 4).min(desk_w() - 8)
+        (CTX_W_ONE * 2).min(desk_w() - 8)
     } else {
         CTX_W_ONE
     }
@@ -6405,6 +6432,44 @@ fn tasks(windows: &[Option<Window>]) -> ([usize; MAX_WINDOWS], usize) {
     (order, n)
 }
 
+/// The last Pause was refused: the window belongs to Neo DOS itself.
+static FREEZE_SAID_NO: AtomicBool = AtomicBool::new(false);
+
+/// A paused window (step 769): its inside turns pale, as through frosted
+/// glass, with a snowflake in the middle. Inspired by: MorphOS's Freeze
+/// (MorphOS 2.x), the frosted look of paused apps in macOS (2020s).
+fn frost(s: &Screen, (x, y, w, h): Rect) {
+    let (cx0, cy0, cx1, cy1) = s.clip();
+    let ice = 0x00E8_F4FC;
+    for py in y.max(cy0)..(y + h).min(cy1) {
+        for px in x.max(cx0)..(x + w).min(cx1) {
+            s.put(px, py, mix(s.get(px, py), ice, 2, 3));
+        }
+    }
+    snowflake(s, (x + w / 2, y + h / 2), (w.min(h) / 6).clamp(8, 40), 0x0046_82B4);
+}
+
+/// A six-armed snowflake of radius `r` around `(cx, cy)`, each arm with
+/// two small branches.
+fn snowflake(s: &Screen, (cx, cy): (i32, i32), r: i32, c: u32) {
+    // The six directions, as (dx, dy) * 1000 (0, 60, 120 ... degrees).
+    const DIRS: [(i32, i32); 6] = [(1000, 0), (500, 866), (-500, 866), (-1000, 0), (-500, -866), (500, -866)];
+    let dot = |px: i32, py: i32| s.rect(px - 1, py - 1, 2, 2, c);
+    for (k, &(dx, dy)) in DIRS.iter().enumerate() {
+        for t in 0..=r {
+            dot(cx + dx * t / 1000, cy + dy * t / 1000);
+        }
+        // Two branches two thirds out, along the neighbouring directions.
+        let (bx, by) = (cx + dx * r * 2 / 3000, cy + dy * r * 2 / 3000);
+        for side in [(k + 1) % 6, (k + 5) % 6] {
+            let (ex, ey) = DIRS[side];
+            for t in 0..=r / 3 {
+                dot(bx + ex * t / 1000, by + ey * t / 1000);
+            }
+        }
+    }
+}
+
 /// The window whose Bar button is at a point, if any.
 fn task_at(windows: &[Option<Window>], (px, py): (i32, i32)) -> Option<usize> {
     let (order, n) = tasks(windows);
@@ -6495,6 +6560,10 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
         };
         s.rect(x, task_y_at(), TASK_W, TASK_H, fill);
         s.frame(x, task_y_at(), TASK_W, TASK_H, pal().line);
+        if w.frozen {
+            // Paused (step 769): a small snowflake at the button's right.
+            snowflake(s, (x + TASK_W - 10, task_y_at() + TASK_H / 2), 5, 0x0046_82B4);
+        }
         if w.content.is_none() {
             s.text(x + 8, task_y_at() + 4, lang::pick_one("Dobrodošli", "Welcome").as_str(), 1, ink);
         } else {
@@ -10409,8 +10478,50 @@ impl Desk {
             1 => None,
             2 => self.toggle_widget(i),
             4 => self.iconify(i),
+            6 => self.freeze(i),
             _ => self.close_window(i).or(Some(bar_area_at())),
         }
+    }
+
+    /// Pause or go on (step 769): the window's program is held by Fortress
+    /// (the PAUSE of steps 206 and 207, FREEZE in Neo DOS) and its window
+    /// frosted; the same again lets it go on. Neo DOS itself is not paused
+    /// from here, since it is where THAW is typed.
+    fn freeze(&mut self, i: usize) -> Option<Rect> {
+        let w = self.windows[i].as_mut().filter(|w| w.content.is_some())?;
+        let owner = w.content?.owner;
+        let mut buf = [0u8; 256];
+        let word: &[u8] = if w.frozen { b"resume " } else { b"pause " };
+        let mut n = word.len();
+        buf[..n].copy_from_slice(word);
+        let mut digits = [0u8; 20];
+        let mut k = 0;
+        let mut v = owner;
+        loop {
+            digits[k] = b'0' + (v % 10) as u8;
+            k += 1;
+            v /= 10;
+            if v == 0 {
+                break;
+            }
+        }
+        while k > 0 {
+            k -= 1;
+            buf[n] = digits[k];
+            n += 1;
+        }
+        let said = neo_rt::hardware(FOCUS, neo_rt::HW_TASK_ACT, &mut buf).unwrap_or(0).min(buf.len());
+        // Fortress leaves the system's own tasks alone: Neo DOS and the
+        // programs it runs inside itself (Quill, Gramophone, NeoFilm) keep
+        // the system going, so Dijana says why instead.
+        let done = core::str::from_utf8(&buf[..said]).is_ok_and(|t| t.contains("paused") || t.contains("runs again"));
+        if !done {
+            FREEZE_SAID_NO.store(true, Ordering::Relaxed);
+            return None;
+        }
+        w.frozen = !w.frozen;
+        w.stale = true;
+        Some(union(w.area(), bar_area_at()))
     }
 
     /// Window `i` becomes an icon on the desk (step 228): the program keeps
@@ -10572,6 +10683,7 @@ impl Desk {
                     restore: None,
                     widget: false,
                     icon: false,
+                    frozen: false,
                 });
                 slot
             }
@@ -10647,6 +10759,7 @@ impl Desk {
             restore: None,
             widget: false,
             icon: false,
+            frozen: false,
         };
         self.windows[slot] = Some(win);
         // A new window comes up in front and gets the keys.
@@ -10662,6 +10775,9 @@ impl Desk {
         let screen = self.screen;
         let w = self.windows.iter_mut().flatten().find(|w| w.content.is_some_and(|c| c.owner == owner))?;
         let old = w.area();
+        // A paused program does not draw: drawing means it goes on again
+        // (THAW in Neo DOS), so the frost goes (step 769).
+        let thawed = core::mem::take(&mut w.frozen);
         if size != 0 {
             if let Some(c) = w.content.as_mut() {
                 c.w = ((size >> 16) as i32 & 0xFFFF).clamp(1, c.stride);
@@ -10669,8 +10785,8 @@ impl Desk {
             }
         }
         w.stale = true;
-        if size != 0 {
-            return Some(union(old, w.area()));
+        if size != 0 || thawed {
+            return Some(union(union(old, w.area()), if thawed { bar_area_at() } else { old }));
         }
         Some(match screen {
             Some(sc) if sc.seq == w.seq => (0, sc.y, desk_w(), desk_h() - sc.y),
@@ -10739,6 +10855,7 @@ fn neo_main() -> i64 {
         restore: None,
         widget: false,
         icon: false,
+        frozen: false,
     };
     let mut desk = Desk {
         windows: [Some(welcome), None, None, None],
@@ -11307,6 +11424,12 @@ fn neo_main() -> i64 {
                                 if let Some(r) = desk.window_action(seq, k) {
                                     add(r);
                                 }
+                                if FREEZE_SAID_NO.swap(false, Ordering::Relaxed) {
+                                    dog.say(
+                                        "Ovaj prozor radi u Neo DOS-u, a njega ne pauziram.",
+                                        "This window runs inside Neo DOS, which I do not pause.",
+                                    );
+                                }
                                 desk.buttons = buttons;
                                 continue;
                             }
@@ -11594,6 +11717,7 @@ fn neo_main() -> i64 {
                                     add(r);
                                 }
                             }
+                            PrefsDo::CopyLink(word) => dos_quiet(&["link copy prefs ", word]),
                             PrefsDo::Looks => {
                                 if let Some(r) = show_page(&mut desk, 2) {
                                     add(r);
