@@ -49,7 +49,7 @@ pub struct Look {
 }
 
 /// Every look, in the chooser's order.
-pub const LOOKS: [Look; 32] = [
+pub const LOOKS: [Look; 33] = [
     Look {
         number: 0,
         name: "Neo Silver",
@@ -682,6 +682,31 @@ pub const LOOKS: [Look; 32] = [
         },
         resident: "Dijana",
         progress: ("Svetleća ružičasta traka", "A glowing pink bar"),
+        sounds: "chip",
+    },
+    // Step 1410 (first part): Kids Soft, SR Meko za decu: a sky to meadow
+    // desk with soft bubbles, sunny title bars, big round title buttons
+    // with plain signs, rounded windows and buttons, no small grey parts.
+    // The Kids profile (1.1) will pick it by itself; today it is a look
+    // like the others. Inspired by: Android 4.4 KitKat (Google, 2013) and
+    // CandyOS (2024).
+    Look {
+        number: 32,
+        name: "Kids Soft",
+        word: "kidsoft",
+        aliases: "kidsoft,kids,kidssoft,meko,mekozadecu,deca,decje",
+        colours: Colours {
+            wall_top: 0xBFE6FF,
+            wall_bottom: 0xC9F2C7,
+            window: 0xFFFFFF,
+            page: 0xFFFFFF,
+            ink: 0x24324A,
+            muted: 0x5E6E86,
+            line: 0xA9C7E8,
+            accent: 0xFF7A59,
+        },
+        resident: "Dijana",
+        progress: ("Debela narandžasta traka", "A thick orange bar"),
         sounds: "chip",
     },
 ];

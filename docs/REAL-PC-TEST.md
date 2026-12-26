@@ -605,6 +605,18 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4em. The Kids Soft look (26 December 2026, round 65)
+
+About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | View › Look › *Look › Kids Soft* (or `SETENV SAVE look kidsoft`, SR `meko`) | a sky blue to meadow green desk with big soft bubbles, sunny yellow title bars, thick rounded window edges (photo) |
+| 2 | `TESTER WINDOW`, then the three round buttons one by one | big round buttons with white signs: blue minus minimizes, green square makes it big, red cross closes |
+| 3 | Win+L after Night Neon; `LOOKMENU` | Kids Soft is the last look; Dijana says *Kids Soft: big, bright, nothing tiny.* |
+
+Same as a list: 1) Kids Soft on; 2) big round buttons work; 3) Win+L and LOOKMENU.
+
 ## 4el. The Night Neon look (26 December 2026, round 64)
 
 About 2 minutes.

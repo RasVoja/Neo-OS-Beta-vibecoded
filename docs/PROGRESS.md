@@ -4416,6 +4416,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 65 of 26 December 2026: the Kids Soft look (1410 first part)
+
+Block 3 of the plan from 5 % to 10 % (the softer desk).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Kids Soft, SR *Meko za decu* (1410) | look 32: a sky to meadow desk with big soft bubbles, sunny title bars, thick rounded window edges, big round title buttons with white signs (minus, square, cross) | `SETENV SAVE look kidsoft` (also `meko`, `deca`), View › Look, Win+L after Night Neon, LOOKMENU |
+
+- Where: `user/neo-look/src/lib.rs`, `user/display/src/main.rs`, `user/neodos/src/main.rs`; REAL-PC-TEST 4em.
+- Tested in QEMU: Kids Soft with the Tester window open (screen picture).
+- Not done yet: large tiles, the Roboto type, the translucent Bar (430a), and the Kids profile picking it by itself (profiles are 1.1).
+- About 60 h (look 50, docs and test 10; 0.38 person-months), counted toward 1.0. Running total about 271.1 person-months, 5.07 % of 5 350.
+
 ## Round 64 of 26 December 2026: the Night Neon look (1409 first part)
 
 Block 3 of the plan from 5 % to 10 % (the softer desk).
