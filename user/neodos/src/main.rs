@@ -6931,7 +6931,7 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("quick") || is("brzo") {
         // Step 991: the Quick panel (Win+A).
         puma::quick(arg);
-    } else if is("desk") || is("radnapovrsina") {
+    } else if is("desk") || is("radnapovrsina") || is("sto") {
         // Step 993: three pages of the desk.
         puma::desk(arg);
     } else if is("deskpage") || is("strana") {
