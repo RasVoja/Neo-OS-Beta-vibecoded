@@ -605,6 +605,19 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ej. Windows keep their place, Win+Space knows verbs (26 December 2026, round 62)
+
+About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `TESTER WINDOW`, drag the window by its title to the top left, Esc, then `TESTER WINDOW` again | the window opens where you left it (photo) |
+| 2 | `WINDOW PLACES FORGET`, Esc in the Tester, `TESTER WINDOW` | the window is back at its usual place |
+| 3 | `WINDOW PLACES OFF`, then row 1 again; `WINDOW PLACES ON` | while off it always opens at the usual place; Prefs › Menus shows the switch |
+| 4 | Win+Space, type `write a letter`, Enter | the first line says *For that: … (DO write a letter)* before the rest of the results |
+
+Same as a list: 1) the place is kept; 2) FORGET; 3) OFF and ON; 4) Win+Space with a verb.
+
 ## 4ei. Try before you click, the long press and the 100 ms rule (26 December 2026, round 61)
 
 About 3 minutes with the mouse.

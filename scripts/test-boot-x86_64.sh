@@ -804,6 +804,14 @@ expect "^  Long press "
 expect "^  Long press = right click (HOLD): off"
 expect "^ANSWER "
 expect "^  A look shows when pointed at (PREVIEW): off"
+# Steps 1416 and 1418: Win+Space knows a verb, windows keep their place.
+input='find all write a letter\rwindow places off\rwindow places forget\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "PLACES 1418: exit status $status, expected 33"
+expect "^For that: "
+expect "^  A window opens where it was (PLACES): off"
+expect "^Window places are forgotten."
 # KIT (step 222): the Neo Kit list over 100 000 rows, sorted, found, drawn.
 input='ver\rkit\rkit mil\rendcli\r'
 boot "neo.shell"

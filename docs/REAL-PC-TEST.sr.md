@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ej. Prozori pamte mesto, Win+Space zna glagole (26. decembar 2026, runda 62)
+
+Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `TESTER PROZOR`, povuci prozor za naslov gore levo, Esc, pa opet `TESTER PROZOR` | prozor se otvara gde si ga ostavio (slika) |
+| 2 | `PROZOR MESTA ZABORAVI`, Esc u Testeru, `TESTER PROZOR` | prozor je opet na uobičajenom mestu |
+| 3 | `PROZOR MESTA NE`, pa opet red 1; `PROZOR MESTA DA` | dok je isključeno uvek se otvara na uobičajenom mestu; Podešavanja › Meniji imaju prekidač |
+| 4 | Win+Space, ukucaj `napisi pismo`, Enter | prvi red kaže *Za to: … (DO napisi pismo)* pre ostalih rezultata |
+
+Isto kao spisak: 1) mesto se pamti; 2) ZABORAVI; 3) NE i DA; 4) Win+Space sa glagolom.
+
 ## 4ei. Probaj pre klika, dugo držanje i pravilo od 100 ms (26. decembar 2026, runda 61)
 
 Oko 3 minuta mišem.

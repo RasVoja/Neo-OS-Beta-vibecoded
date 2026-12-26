@@ -4416,6 +4416,18 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 62 of 26 December 2026: windows keep their place, Win+Space knows verbs (1418, 1416 more)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Windows keep their place (1418) | a window put somewhere by hand opens there again next time (closed and opened, or the program started again) | by the window's name, 16 places, this session; `WINDOW PLACES ON|OFF|FORGET` (SR `PROZOR MESTA DA|NE|ZABORAVI`), `MENU SET PLACES`, Prefs › Menus; a place that no longer fits the desk is skipped |
+| Win+Space knows verbs (1416) | *write a letter*, *play music* typed into Win+Space show the program for it first, then the files and commands | the same table as `DO`; `fluid::suggest` |
+
+- Where: `user/display/src/main.rs`, `user/neodos/src/menus.rs`, `fluid.rs`, `usable.rs`; REAL-PC-TEST 4ej.
+- Tested in QEMU: the Tester window dragged to the top left, closed with Esc and opened again where it was left (screen picture).
+- Not done yet: places kept across a restart (they live in the desk for this session), window sizes.
+- About 100 h (places 70, Win+Space 20, docs 10; 0.63 person-months), counted toward 1.0. Running total about 269.6 person-months, 5.04 % of 5 350.
+
 ## Round 61 of 26 December 2026: try before you click, gestures and the 100 ms rule (1419, 1413 and 1415 first parts)
 
 Block 2 of the plan from 5 % to 10 % (menus, gestures and the fluid desk).
