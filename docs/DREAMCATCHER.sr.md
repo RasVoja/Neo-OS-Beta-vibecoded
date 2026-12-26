@@ -37,6 +37,40 @@ Pouke iz Epic-ovog Blueprints-a za put od mape do programa (priključci sa tipom
 
 DreamCatcher postaje radni prostor Mozga: Beleške umesto Notes widgeta (korak 821, 1.0), panel Razgovor i Radni listovi (819), Zadatak i „Neo, uradi” (791, 817), „Pokaži mi kako” (818), NeoGenie (825) i veze objekata (827), sve bez AI-ja iz oblaka. Vidi [BRAIN.sr.md](BRAIN.sr.md).
 
+## Kako izgleda: 2D i 2.5D u 1.0, 3D u 1.2 (dodato 26. decembra 2026)
+
+Vlasnik je odlučio (26. decembar 2026): *„Potvrdi a basic sloj dreamcatchera prebaci u 1.0”*, *„Ubaci 2D i 2.5D u 1.0”*, *„Takođe, prilagođavaju se temi OS-a u izgledu”* i *„I DreamCatcher je naš zaseban program, centrala ali i poveznica aplikacija.”* Slike ispod su **koncept, ne snimak ekrana**; ništa od ovoga još nije kodirano.
+
+**DreamCatcher je svoj program** (Alati › DreamCatcher, Win+D za brzo hvatanje): **centrala** gde posao počinje i završava se, i **poveznica programa**. Čvor pokazuje na fajl bilo kog programa (Pero, NeoFilm, Gramofon, NeoPhoto, Neo BASIC, Ormar), otvara ga u tom programu preko Neo Razvodnika, a program može da vrati stvari na tablu. Nijedan program ne treba DreamCatcher da bi radio; DreamCatcher ih samo povezuje.
+
+**I Neo BASIC je svoj program** (Alati › Neo BASIC, `BASIC` u Neo DOS-u; u kodu već `user/neo-basic`, `neo-basic.library`). Otvara obične tekstualne listinge (`.txt`, `.bas`, stavka B55 u [NEO-BASIC.sr.md](NEO-BASIC.sr.md)), a radi i u okviru DreamCatcher-a: tabla se otvara kao listing i listing kao tabla (517, deo DreamCatcher-a iz 1215).
+
+| Prikaz | Šta vidiš | Kako radiš | Verzija | Korak |
+| --- | --- | --- | --- | --- |
+| **2D: ravna tabla** (podrazumevano) | jedan Neo prozor: kartice *Mapa*, *Pregled*, *Zadaci*, *Tabela*, *Neo BASIC*; čvorovi i imenovane linije na tačkastoj tabli; desno tok rada (*Istraži › Napiši › Proveri › Pošalji*) i živ Neo BASIC listing table; Dijana pomene otvoren korak najviše jednom | prevuci fajlove, čvor postaje zadatak jednim tasterom, dupli klik otvara fajl u njegovom programu | 1.0 | 174 do 189 (deo DreamCatcher-a), 761, 821, 1215 |
+| **2.5D: pluta u Sobi** | ista tabla zakačena na plutu na zidu Sobe 2.5D: čvorovi su kartice, veze crveni konci; na stolu fajlovi table kao predmeti (Perova sveska, ploča za pesmu, filmska rolna za video); Soba u temi OS-a (*Soba iz '85* sa Galaksijom i pirotskim ćilimom) | klik na karticu i ona izleti u običan, ravan i oštar 2D prozor; **Tab** vraća na ravnu tablu; Prikaz › *Pluta (Soba)*, `DREAM VIEW ROOM` | 1.0 | 1248 (deo sa plutom), 798, 796 |
+| **3D: tabla u prostoru** | kartice kao zid u 3D prostoru ili u VR-u; kartica koju menjaš uvek izleti ravna | za pokazivanje i pregled, ne za kucanje | 1.2 | 800, 663 do 667 |
+| **Prikazi Neo BASIC-a** | editor, prikaz *Tok* (pinovi i žice sa tipom) i prikaz *Mapa*, u bojama iste teme | listing ↔ tabla, `DREAM OPEN <tabla> AS BASIC` | 1.0 | 517, 1131, 1132, 1215 |
+
+**Svaki prikaz prati temu OS-a** (korak 1435, i pravilo za sve Neo programe): boja table, oblik čvora, vrsta linije, font, okvir prozora i Dijanina odeća menjaju se sa izgledom; fajl table ostaje isti.
+
+| Tema | Tabla izgleda ovako |
+| --- | --- |
+| Neo (podrazumevana) | svetlosiva tačkasta tabla, beli zaobljeni čvorovi, centar narandžast |
+| ICE Look | crna tabla, crveni okviri, zelene linije, četvrtasti čvorovi, font iste širine (Sinclair QL, 1985) |
+| Korenje | pluta i drvo, crvene, žute i zelene linije i čvorovi |
+| Neon Noar | noćno plava, cijan okviri, magenta linije |
+| *Ја волим Србију* | sve na ćirilici, bela tabla, crvena ivica kao vez i plave linije |
+| Prvi sto | 1-bit crno-belo, tačkasta tabla, font Neo System |
+
+![DreamCatcher 2D: ravna tabla](img/dreamcatcher/dc-2d-sr.png)
+
+![DreamCatcher 2.5D: pluta u Sobi](img/dreamcatcher/dc-25d-sr.png)
+
+![Ista tabla u temama OS-a](img/dreamcatcher/dc-teme-sr.png)
+
+Inspirisano: mape uma Minder i VYM (Linux, 2018 i 2004); table Milanote i Miro (2015, 2011); soba Magic Cap-a (General Magic, 1994); Amiga Workbench podešavanje palete (Commodore, 1985). Srpski aspekt: *Soba iz '85* sa Galaksijom (1983) i pirotskim ćilimom, izgled *Ја волим Србију* potpuno na ćirilici, školske table (*Školski projekat*) i tabla *Slava*.
+
 ## Zasnovano na
 
 Mašina za mape uma prati programe otvorenog koda: **Minder** (GPL-3.0) i **VYM** (GPL-2.0) za mapu, **Heimer** (GPL-3.0) za jednostavan stil i FreeMind format za razmenu. Uređivanje uživo preko mreže koristi CRDT biblioteku (**Yjs** ili **Automerge**, obe MIT). Neo interfejs je nov, pisan Neo Kit-om. Licence se ponovo proveravaju pre preuzimanja koda ([APP-NAMES.sr.md](APP-NAMES.sr.md)).
