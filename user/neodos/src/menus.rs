@@ -28,7 +28,7 @@ use neo_rt::println;
 
 /// The settings: the words (English, Serbian), the ENV: name, the desk's
 /// key (MENU_PREFS a0), whether it is a number, its default.
-const KEYS: [(&str, &str, &str, u64, bool, u64); 11] = [
+const KEYS: [(&str, &str, &str, u64, bool, u64); 12] = [
     ("flat", "ravno", "menuflat", 1, false, 0),
     ("expert", "strucno", "menuexpert", 2, false, 0),
     ("names", "imena", "menunames", 3, false, 0),
@@ -44,6 +44,9 @@ const KEYS: [(&str, &str, &str, u64, bool, u64); 11] = [
     ("places", "mesta", "winplaces", 11, false, 1),
     // Step 1411: the disks and the Bin on the desk.
     ("deskicons", "ikone", "deskicons", 12, false, 1),
+    // Step 430a: how much of the desk shows through the Bar and the menu
+    // bar, 0 to 80 per cent.
+    ("translucent", "providno", "bartranslucent", 13, true, 0),
 ];
 
 /// The groups, in the desk's order (`MGROUPS`), with their menu.
@@ -127,7 +130,7 @@ pub fn command(arg: &str) {
     if is("set", "postavi") {
         let (Some(k), Some(v)) = (w.next().and_then(key), w.next()) else {
             println!(
-                "MENU SET FLAT|EXPERT|NAMES|KEYS|HOVER|PREVIEW|HOLD ON|OFF, MENU SET FAVS 0..5, MENU SET HIDE <mask>"
+                "MENU SET FLAT|EXPERT|NAMES|KEYS|HOVER|PREVIEW|HOLD|PLACES|DESKICONS ON|OFF, MENU SET FAVS 0..5, MENU SET TRANSLUCENT 0..80, MENU SET HIDE <mask>"
             );
             return;
         };
@@ -137,7 +140,13 @@ pub fn command(arg: &str) {
                 println!("MENU SET FAVS 0..5 | MENU SET HIDE <{}>", tr("maska", "mask"));
                 return;
             };
-            let n = if k == 5 { n.min(5) } else { n };
+            let n = if k == 5 {
+                n.min(5)
+            } else if KEYS[k].3 == 13 {
+                n.min(80)
+            } else {
+                n
+            };
             let mut b = [0u8; 20];
             save(env, fmt(n, &mut b));
         } else {

@@ -5092,7 +5092,7 @@ fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
         return;
     }
     let open = MBAR_OPEN.load(Ordering::Relaxed) as usize;
-    s.rect(0, 0, desk_w(), MBAR_H, pal().page);
+    see_through(s, 0, MBAR_H, pal().page);
     s.rect(0, MBAR_H, desk_w(), 1, pal().line);
     for (t, ((sr, en), _, _)) in MBAR.iter().enumerate() {
         let (x, w) = mbar_title_x(t);
@@ -5242,6 +5242,15 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             23,
             "menu set deskicons on",
             "menu set deskicons off",
+        ),
+        // Step 430a: the see-through Bar and menu bar.
+        Ctl::Slider(
+            ("Providna Traka i meni", "See-through Bar and menu"),
+            24,
+            0,
+            80,
+            "menu set translucent ",
+            ("%", "%"),
         ),
         Ctl::Open(("Centrala tema", "Theme Central"), "theme central"),
     ],
@@ -5403,6 +5412,7 @@ fn prefs_now(id: u8) -> Option<u64> {
         21 => b(&LONG_PRESS),
         22 => b(&PLACES_ON),
         23 => b(&DESK_ICONS_ON),
+        24 => Some(BAR_SEE.load(Ordering::Relaxed)),
         _ => None,
     }
 }
@@ -5435,6 +5445,8 @@ fn menu_setting(key: u64, v: u64) {
         }
         // Step 1411: the disks and the Bin on the desk.
         12 => DESK_ICONS_ON.store(v != 0, Ordering::Relaxed),
+        // Step 430a: the desk through the Bar and the menu bar.
+        13 => BAR_SEE.store(v.min(80), Ordering::Relaxed),
         _ => {}
     }
     MBAR_SUB.store(0, Ordering::Relaxed);
@@ -6373,8 +6385,46 @@ fn task_name(w: &Window) -> &str {
 
 /// The Bar, along the bottom, with the window list, the layout switch and
 /// the time on it.
+/// The see-through Bar and menu bar (step 430a, E17, first part): how
+/// much of the desk shows through them, 0 (solid, the default) to 80 per
+/// cent; `MENU SET TRANSLUCENT 50`, Prefs › Look. The desk behind is
+/// softened by averaging eight pixels across, a light blur that costs
+/// little. Off by default (the person turns it on, on any machine); the
+/// Paper look keeps the bars solid. Inspired by: Windows Vista's Aero glass (2006), the translucent
+/// menu bar of Mac OS X 10.5 (2007).
+static BAR_SEE: AtomicU64 = AtomicU64::new(0);
+/// Fills `(0, y, desk_w(), h)` with `c`, or with `c` over the softened
+/// desk when the bars are see-through.
+fn see_through(s: &Screen, y: i32, h: i32, c: u32) {
+    let see = BAR_SEE.load(Ordering::Relaxed) as i32;
+    let wall = WALL.load(Ordering::Relaxed);
+    if see == 0 || wall.is_null() || PAPER_ON.load(Ordering::Relaxed) {
+        s.rect(0, y, desk_w(), h, c);
+        return;
+    }
+    let w = desk_w();
+    for r in y.max(0)..(y + h).min(desk_h()) {
+        // WALL holds desk_w() x desk_h() pixels; row r is inside it.
+        let row = unsafe { core::slice::from_raw_parts(wall.add((r * w) as usize), w as usize) };
+        let mut x = 0;
+        while x < w {
+            let end = (x + 8).min(w);
+            let (mut rs, mut gs, mut bs) = (0u32, 0u32, 0u32);
+            for p in &row[x as usize..end as usize] {
+                rs += (p >> 16) & 0xFF;
+                gs += (p >> 8) & 0xFF;
+                bs += p & 0xFF;
+            }
+            let n = (end - x) as u32;
+            let behind = ((rs / n) << 16) | ((gs / n) << 8) | (bs / n);
+            s.rect(x, r, end - x, 1, mix(c, behind, see, 100));
+            x = end;
+        }
+    }
+}
+
 fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
-    s.rect(0, desk_h() - 40, desk_w(), 40, pal().bar);
+    see_through(s, desk_h() - 40, 40, pal().bar);
     s.rect(0, desk_h() - 41, desk_w(), 1, pal().line);
     stripes(s, 0, desk_h() - 40, desk_w());
     // Dijana's head is the logo, then the name: together the Neo menu's
@@ -12312,6 +12362,10 @@ fn neo_main() -> i64 {
                         add(mbar_area());
                         menu_setting(m.a0, m.a1);
                         add(mbar_area());
+                        if m.a0 == 13 {
+                            add(bar_area_at());
+                            add(mbar_area());
+                        }
                         if m.a0 == 12 {
                             // The disks and the Bin come or go (step 1411).
                             add(icons_area());
