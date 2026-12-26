@@ -795,7 +795,7 @@ expect "^  \[~\] Open tasks for today: "
 expect "^  2. \[OFF\] a recent file sharing a word"
 # Steps 1413, 1415 and 1419: the gestures table, the long press switch,
 # the desk's answer times and the look preview switch.
-input='gestures\rgestures hold off\rspeed answer\rmenu set preview off\rendcli\r'
+input='gestures\rgestures hold off\rspeed answer\rwait 1\rmenu set preview off\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "GESTURES 1413: exit status $status, expected 33"
