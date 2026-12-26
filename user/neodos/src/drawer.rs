@@ -10,7 +10,7 @@
 //! (1992), Enhancer's thumbnail icons (AmigaOS 4), the Mac Finder's icon
 //! view with previews (2007).
 
-use crate::{tr, Shell, VOLUMES};
+use crate::{setenv, tr, var_value, Shell, Txt, VOLUMES};
 use neo_gfx::datatypes::{self, Kind};
 use neo_gfx::{icons, thumb, Canvas, Event, Window};
 use neo_rt::println;
@@ -28,6 +28,27 @@ static mut WIN: Option<Window> = None;
 static mut T: thumb::Thumb = thumb::Thumb { w: 0, h: 0, px: [0; thumb::SIDE * thumb::SIDE] };
 static mut ICON: [u32; 48 * 48] = [0; 48 * 48];
 static mut PIC: [u8; 2 << 20] = [0; 2 << 20];
+
+/// The last place shown (`VOLUME:folder`), so the switches below can show
+/// it again; and its length.
+static mut LAST: [u8; 120] = [0; 120];
+static mut LAST_LEN: usize = 0;
+
+/// Whether a switch kept in ENVARC: is on (`on`, `da`), else `default`.
+fn switch(env: &str, default: bool) -> bool {
+    match var_value(env.as_bytes()).and_then(|v| core::str::from_utf8(v).ok()).map(str::trim) {
+        Some(t) if !t.is_empty() => ["on", "da", "yes", "1"].iter().any(|w| t.eq_ignore_ascii_case(w)),
+        _ => default,
+    }
+}
+
+/// Hidden files (step 764, MorphOS's Cabinet): names that start with a
+/// dot, icons' `.info` files, Quill's `.neo-keep` copies and the notes file
+/// itself. `DRAWER HIDDEN ON` shows them.
+fn hidden(name: &str) -> bool {
+    let short = name.rsplit('/').next().unwrap_or(name);
+    short.starts_with('.') || short.ends_with(".info") || short.ends_with(".neo-keep") || name == "filenotes"
+}
 
 fn win() -> &'static mut Option<Window> {
     // Neo DOS runs one command at a time: the Drawer is used only here.
@@ -192,12 +213,61 @@ pub fn drawer(shell: &Shell, arg: &str) {
         }
         return;
     }
+    let (first, rest) = arg.split_once(' ').map_or((arg, ""), |(a, b)| (a, b.trim()));
+    let is = |a: &str, b: &str| first.eq_ignore_ascii_case(a) || first.eq_ignore_ascii_case(b);
+    let last = unsafe { core::str::from_utf8(&(&*core::ptr::addr_of!(LAST))[..LAST_LEN]).unwrap_or("") };
+    let mut again = Txt::new();
+    again.push(last);
+    // DRAWER HIDDEN|NOTES ON|OFF (step 764) and DRAWER LINK (step 773).
+    if is("hidden", "skriveni") || is("notes", "beleske") {
+        let on = ["on", "da", "yes", "1"].iter().any(|w| rest.eq_ignore_ascii_case(w));
+        let off = ["off", "ne", "no", "0"].iter().any(|w| rest.eq_ignore_ascii_case(w));
+        let env = if is("hidden", "skriveni") { "drawerhidden" } else { "drawernotes" };
+        if on || off {
+            let mut line = Txt::new();
+            line.push("save ");
+            line.push(env);
+            line.push(if on { " on" } else { " off" });
+            setenv(line.as_str());
+        } else {
+            println!("DRAWER HIDDEN|NOTES ON|OFF");
+            return;
+        }
+        if win().is_some() && !again.as_str().is_empty() {
+            return drawer(shell, again.as_str());
+        }
+        return;
+    }
+    if is("link", "veza") {
+        if again.as_str().is_empty() {
+            println!("{}", tr("Prvo otvori fioku: DRAWER <disk:>.", "Open a drawer first: DRAWER <volume:>."));
+            return;
+        }
+        let mut cmd = Txt::new();
+        cmd.push("copy folder ");
+        cmd.push(again.as_str());
+        crate::morphos::link(cmd.as_str());
+        return;
+    }
     let vol = if arg.is_empty() { "BOOT:" } else { arg };
     let Some((v, folder)) = shell.resolve(vol) else {
         println!("{}: {}", vol.trim_end_matches(':'), tr("nema tog diska", "no such volume"));
         return;
     };
     let dir = VOLUMES[v].1;
+    {
+        // Kept for HIDDEN, NOTES and LINK.
+        let keep = unsafe { &mut *core::ptr::addr_of_mut!(LAST) };
+        let n = vol.len().min(keep.len());
+        keep[..n].copy_from_slice(&vol.as_bytes()[..n]);
+        unsafe { LAST_LEN = n };
+    }
+    let show_hidden = switch("drawerhidden", false);
+    let show_notes = switch("drawernotes", true);
+    if show_notes {
+        crate::notes::load();
+    }
+    let mut kept_back = 0;
     if win().is_none() {
         match Window::open("Drawer", W, H) {
             Ok(w) => *win() = Some(w),
@@ -219,6 +289,10 @@ pub fn drawer(shell: &Shell, arg: &str) {
         if !folder.is_empty() && !file.starts_with(folder) {
             continue;
         }
+        if !show_hidden && hidden(file) {
+            kept_back += 1;
+            continue;
+        }
         if shown == COLS * ROWS {
             more += 1;
             continue;
@@ -231,6 +305,19 @@ pub fn drawer(shell: &Shell, arg: &str) {
         let cut = short.char_indices().nth(10).map_or(short.len(), |(k, _)| k);
         let tw = short[..cut].chars().count() as i32 * 8;
         c.text(cx + (CELL_W - tw) / 2, cy + 56, &short[..cut], 1, INK);
+        // The Note column (step 764): a yellow corner on the icon and the
+        // note's first ten letters under the name.
+        if let Some(note) = show_notes.then(|| crate::notes::note(v, file)).flatten() {
+            c.rect(cx + (CELL_W + 48) / 2 - 10, cy + 2, 10, 10, 0xF2D24A);
+            c.frame(cx + (CELL_W + 48) / 2 - 10, cy + 2, 10, 10, 0x806A10);
+            let cut = note.char_indices().nth(10).map_or(note.len(), |(k, _)| k);
+            let nw = note[..cut].chars().count() as i32 * 8;
+            c.text(cx + (CELL_W - nw) / 2, cy + 68, &note[..cut], 1, 0x6A5A10);
+        }
+        if hidden(file) {
+            // A hidden file shown: its name greyed.
+            c.rect(cx + 4, cy + 66, CELL_W - 8, 1, 0xA0A0A0);
+        }
         shown += 1;
     }
     let mut status = neo_rt::lang::Txt::new();
@@ -240,6 +327,12 @@ pub fn drawer(shell: &Shell, arg: &str) {
     );
     if more > 0 {
         let _ = core::fmt::Write::write_fmt(&mut status, format_args!("{} {}", more, tr("još (DIR)", "more (DIR)")));
+    }
+    if kept_back > 0 {
+        let _ = core::fmt::Write::write_fmt(
+            &mut status,
+            format_args!("  {} {}", kept_back, tr("skrivenih (HIDDEN ON)", "hidden (HIDDEN ON)")),
+        );
     }
     c.rect(0, H - 20, W, 20, 0xD0D0D0);
     c.text(6, H - 16, status.as_str(), 1, INK);
@@ -252,6 +345,13 @@ pub fn drawer(shell: &Shell, arg: &str) {
         tr("ikona", "icons"),
         if more > 0 { tr("(ima još)", "(more not shown)") } else { tr("", "") }
     );
+    if kept_back > 0 {
+        println!(
+            "  {} {}",
+            kept_back,
+            tr("skrivenih fajlova (DRAWER HIDDEN ON ih pokazuje)", "hidden files (DRAWER HIDDEN ON shows them)")
+        );
+    }
     for (k, n) in counts.iter().enumerate().filter(|(_, n)| **n > 0) {
         let kind = KINDS[k];
         let (sr, en) = kind.name();

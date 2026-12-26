@@ -865,6 +865,14 @@ input=""
 expect "^neo:prefs/look"
 expect "^The link is in the clipboard"
 expect "^Clipboard (14 bytes):"
+# DRAWER 764 (round 71): hidden files switch, the link needs an open drawer.
+input='drawer link\rdrawer hidden on\rdrawer hidden off\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "DRAWER 764: exit status $status, expected 33"
+expect "^Open a drawer first: DRAWER <volume:>."
+expect "^Saved drawerhidden=on to ENVARC:"
+expect "^Saved drawerhidden=off to ENVARC:"
 # KIT (step 222): the Neo Kit list over 100 000 rows, sorted, found, drawn.
 input='ver\rkit\rkit mil\rendcli\r'
 boot "neo.shell"

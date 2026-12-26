@@ -4245,6 +4245,11 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
         ("Diskovi", "Disks"),
         &[
             MAct::Dos("mount", ("Diskovi i stikovi", "Disks and sticks")),
+            // Steps 226, 764 and 773: the Drawer, its hidden files and its link.
+            MAct::Dos("drawer DH0:", ("Fioka DH0: sa ikonama (DRAWER)", "Drawer DH0: as icons (DRAWER)")),
+            MAct::Dos("drawer link", ("Fioka › Kopiraj vezu", "Drawer › Copy link")),
+            MAct::X(&MAct::Dos("drawer hidden on", ("Fioka › Pokaži skrivene fajlove", "Drawer › Show hidden files"))),
+            MAct::X(&MAct::Dos("drawer hidden off", ("Fioka › Sakrij skrivene fajlove", "Drawer › Hide hidden files"))),
             MAct::Dos("part", ("Particije (PART)", "Partitions (PART)")),
             MAct::Dos("iostat", ("Brzina diskova", "Disk speed")),
             MAct::Dos("diskhealth", ("Zdravlje diska (DISKHEALTH)", "Disk health (DISKHEALTH)")),

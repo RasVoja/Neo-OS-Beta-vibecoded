@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4es. Beleške, skriveni fajlovi i veza u Fioci (26. decembar 2026, runda 71)
+
+Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ECHO zdravo > DH0:pismo.txt`, `ECHO tajna > DH0:.skriven`, `FILENOTE DH0:pismo.txt "Za baku"`, pa `DRAWER DH0:` (ili Diskovi › *Fioka DH0: sa ikonama*) | pismo.txt ima žuti ugao i *Za baku* ispod imena; .skriven se ne vidi; traka dole i Neo DOS kažu koliko je fajlova skriveno (slika) |
+| 2 | `DRAWER HIDDEN ON`, pa `DRAWER HIDDEN OFF` | skriveni fajlovi se pojave (sa sivom crtom ispod), pa opet nestanu |
+| 3 | `DRAWER NOTES OFF`, pa `DRAWER NOTES ON` | beleške nestanu i vrate se |
+| 4 | `DRAWER LINK` (ili Diskovi › *Fioka › Kopiraj vezu*), pa `CLIP` | `neo:folder/DH0:`; ukucana veza nabraja DH0: |
+
+Isto kao lista: 1) beleška i broj skrivenih; 2) HIDDEN; 3) NOTES; 4) LINK.
+
 ## 4er. Pauza iz Domara i Neo DOS-a (26. decembar 2026, runda 70)
 
 Oko 1 minut.
