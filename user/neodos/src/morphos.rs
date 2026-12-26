@@ -362,6 +362,12 @@ fn task_by_name(name: &str) -> Option<u64> {
     })
 }
 
+/// Tells the desk to frost (or thaw) the program's window (step 769), so
+/// FREEZE and PAUSE look the same as the Bar button's Pause.
+pub fn frost(id: u64, frozen: bool) {
+    neo_rt::tell_desk(neo_rt::SNAP, if frozen { 30 } else { 31 }, id);
+}
+
 /// `FREEZE <task|name>` and `THAW <task|name>` (step 769).
 pub fn freeze(arg: &str, thaw: bool) {
     let arg = arg.trim();
@@ -386,8 +392,10 @@ pub fn freeze(arg: &str, thaw: bool) {
         );
         return;
     }
-    if arg.parse::<u64>().is_ok() {
-        crate::task_act(word, arg);
+    if let Ok(id) = arg.parse::<u64>() {
+        if crate::task_act(word, arg) {
+            frost(id, !thaw);
+        }
         return;
     }
     match task_by_name(arg) {
@@ -410,7 +418,9 @@ pub fn freeze(arg: &str, thaw: bool) {
                 b[n] = digits[k];
                 n += 1;
             }
-            crate::task_act(word, core::str::from_utf8(&b[..n]).unwrap_or("0"));
+            if crate::task_act(word, core::str::from_utf8(&b[..n]).unwrap_or("0")) {
+                frost(id, !thaw);
+            }
         }
         None => println!(
             "{} {} {}",

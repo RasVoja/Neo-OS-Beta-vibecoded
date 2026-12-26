@@ -10483,6 +10483,20 @@ impl Desk {
         }
     }
 
+    /// The window of program `owner` frosted (paused) or not, when the
+    /// Caretaker holds or lets it go (step 769). Returns what to draw.
+    fn frost_owner(&mut self, owner: u64, frozen: bool) -> Option<Rect> {
+        // Neo DOS itself is never paused, so its windows are never frosted.
+        let dos = self.neodos().and_then(|i| self.windows[i]).and_then(|w| w.content).map(|c| c.owner);
+        if owner == 0 || dos == Some(owner) {
+            return None;
+        }
+        let w = self.windows.iter_mut().flatten().find(|w| w.content.is_some_and(|c| c.owner == owner))?;
+        w.frozen = frozen;
+        w.stale = true;
+        Some(union(w.area(), bar_area_at()))
+    }
+
     /// Pause or go on (step 769): the window's program is held by Fortress
     /// (the PAUSE of steps 206 and 207, FREEZE in Neo DOS) and its window
     /// frosted; the same again lets it go on. Neo DOS itself is not paused
@@ -12031,6 +12045,13 @@ fn neo_main() -> i64 {
                                     (0, false) => b"pause ",
                                     _ => b"break ",
                                 };
+                                // Hold or Go also frosts or thaws the program's
+                                // window, as its Bar button does (step 769).
+                                if k == 0 {
+                                    if let Some(r) = desk.frost_owner(t.id, !t.paused) {
+                                        add(r);
+                                    }
+                                }
                                 let mut num = lang::Txt::new();
                                 let _ = core::fmt::Write::write_fmt(&mut num, format_args!("{}", t.id));
                                 for b in core::iter::once(0x18)
@@ -12625,6 +12646,8 @@ fn neo_main() -> i64 {
                     let r = match m.a0 {
                         20 => desk.overview_cmd(true),
                         21 => desk.overview_cmd(false),
+                        // FREEZE, THAW, PAUSE and RESUME in Neo DOS (step 769).
+                        30 | 31 => desk.frost_owner(m.a1, m.a0 == 30),
                         _ => desk.snap_cmd(m.a0),
                     };
                     if let Some(r) = r {

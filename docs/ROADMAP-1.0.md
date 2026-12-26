@@ -150,7 +150,7 @@ What can be coded after the test machine block: 1014. A1 is planned and prototyp
 | 764 | Note column and *Hidden files* in Cabinet, F-keys | partly (Cabinet window) | 1.0 | 0.4 pm |
 | 765 | Miri and sanitizers in CI, the Generalka label in `VER` | yes | 1.0 | 0.3 pm |
 | 768 | a password or PIN per profile, hidden notifications on the lock screen | yes | 1.0 | 0.5 pm |
-| 769 | a frosted window with a snowflake while paused, *Pause* on the Bar button (done in round 69: right click on the Bar button or title bar › *Pause or go on*, frost and snowflake, a snowflake on the Bar button; the Caretaker button still to come) | yes | 1.0 | 0.2 pm |
+| 769 | a frosted window with a snowflake while paused, *Pause* on the Bar button (done in round 69: right click on the Bar button or title bar › *Pause or go on*, frost and snowflake, a snowflake on the Bar button; round 70: the Caretaker's Hold and Go, `FREEZE`, `THAW`, `PAUSE` and `RESUME` frost and thaw the window too) | yes | 1.0 | 0.2 pm |
 | 770 | the Startup Editor page for event scripts, battery low and blank events | yes | 1.0 | 0.3 pm |
 | 771 | select and copy any text on screen, *Copy the whole message*, as Latin or Cyrillic | yes | 1.0 | 0.4 pm |
 | 772 | 7z, TAR, LHA, LZX and ADF as folders (ZIP is done) | yes (TAR, LHA, ADF in Rust first) | 1.0 | 0.8 pm |
