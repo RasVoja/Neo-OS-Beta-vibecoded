@@ -143,6 +143,23 @@ fn score(verb: &Verb, words: &str) -> usize {
         .sum()
 }
 
+/// Step 1416 in Win+Space: the verb that fits the words best, as (what
+/// it opens in Serbian and English, its command), for FIND ALL to show
+/// first.
+pub fn suggest(arg: &str) -> Option<((&'static str, &'static str), &'static str)> {
+    let mut b = [0u8; 160];
+    let words = plain(arg.trim(), &mut b);
+    if words.is_empty() {
+        return None;
+    }
+    VERBS
+        .iter()
+        .map(|v| (v, score(v, words)))
+        .filter(|(_, s)| *s > 0)
+        .max_by_key(|(_, s)| *s)
+        .map(|(v, _)| (v.what, v.command))
+}
+
 /// `DO <words>`: opens what fits best; with no words, the list.
 pub fn command(arg: &str) {
     // Step 1423: a sum or a conversion is answered at once.

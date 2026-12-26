@@ -28,7 +28,7 @@ use neo_rt::println;
 
 /// The settings: the words (English, Serbian), the ENV: name, the desk's
 /// key (MENU_PREFS a0), whether it is a number, its default.
-const KEYS: [(&str, &str, &str, u64, bool, u64); 9] = [
+const KEYS: [(&str, &str, &str, u64, bool, u64); 10] = [
     ("flat", "ravno", "menuflat", 1, false, 0),
     ("expert", "strucno", "menuexpert", 2, false, 0),
     ("names", "imena", "menunames", 3, false, 0),
@@ -40,6 +40,8 @@ const KEYS: [(&str, &str, &str, u64, bool, u64); 9] = [
     ("preview", "pregled", "lookpreview", 9, false, 1),
     // Step 1413: a long press on the empty desk opens its menu.
     ("hold", "drzi", "longpress", 10, false, 1),
+    // Step 1418: a window opens where it was last put.
+    ("places", "mesta", "winplaces", 11, false, 1),
 ];
 
 /// The groups, in the desk's order (`MGROUPS`), with their menu.
@@ -186,6 +188,7 @@ fn show() {
     println!("  {} {}", tr("Omiljeno na vrhu (FAVS):", "Favourites on top (FAVS):"), value(5));
     println!("  {} {}", tr("Izgled se vidi kad pokažeš (PREVIEW):", "A look shows when pointed at (PREVIEW):"), on(7));
     println!("  {} {}", tr("Dugo držanje = desni klik (HOLD):", "Long press = right click (HOLD):"), on(8));
+    println!("  {} {}", tr("Prozor se otvara gde je bio (PLACES):", "A window opens where it was (PLACES):"), on(9));
     let mask = value(6);
     println!("{}", tr("Grupe (MENU HIDE|SHOW <broj>):", "Groups (MENU HIDE|SHOW <number>):"));
     for (i, (menu, sr, en)) in GROUPS.iter().enumerate() {
@@ -308,6 +311,25 @@ pub fn window(arg: &str) {
         (&["big", "veliki", "glavni"], 12, "jedan veliki i dva mala", "one large and two small"),
         (&["four", "cetiri", "četiri", "4"], 13, "četiri četvrtine", "four quarters"),
     ];
+    if is(first, &["places", "mesta", "mesto"]) {
+        // Step 1418: WINDOW PLACES ON|OFF|FORGET.
+        if is(second, &["forget", "zaboravi"]) {
+            neo_rt::tell_desk(neo_rt::MENU_PREFS, 11, 2);
+            println!("{}", tr("Mesta prozora su zaboravljena.", "Window places are forgotten."));
+        } else if is(second, &["on", "off", "da", "ne"]) {
+            let on = is(second, &["on", "da"]);
+            command(if on { "set places on" } else { "set places off" });
+        } else {
+            println!(
+                "{}",
+                tr(
+                    "WINDOW PLACES ON|OFF|FORGET: prozor se otvara gde si ga poslednji put stavio.",
+                    "WINDOW PLACES ON|OFF|FORGET: a window opens where you last put it."
+                )
+            );
+        }
+        return;
+    }
     let pick: Option<(u64, &str, &str)> = if is(first, &["all", "svi", "sve"]) {
         // Step 1421: every window at a glance, as Win+Tab.
         if is(second, &["off", "ne", "close", "zatvori"]) {

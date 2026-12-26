@@ -707,6 +707,10 @@ pub fn find_all(shell: &Shell, arg: &str) {
     if crate::sums::quick(arg) {
         return;
     }
+    // Step 1416: words that say what you want to do get the program first.
+    if let Some((what, command)) = crate::fluid::suggest(arg) {
+        println!("{} {} ({}; DO {})", tr("Za to:", "For that:"), tr(what.0, what.1), command, arg.trim());
+    }
     let mut plain = crate::Txt::new();
     let filt = filters(arg, &mut plain);
     let filtered = !filt.kind.is_empty() || filt.min_kib > 0 || filt.vol.is_some() || filt.days > 0;

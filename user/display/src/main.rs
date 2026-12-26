@@ -5127,6 +5127,13 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             "menu set hold on",
             "menu set hold off",
         ),
+        // Step 1418: windows keep their place.
+        Ctl::Switch(
+            ("Prozor se otvara gde je bio", "A window opens where it was"),
+            22,
+            "menu set places on",
+            "menu set places off",
+        ),
         Ctl::Choice(
             ("Podmeni se otvara", "A submenu opens"),
             &[("Klikom", "On click"), ("Preletom", "On hover")],
@@ -5172,6 +5179,7 @@ fn prefs_now(id: u8) -> Option<u64> {
         19 => Some(GAME_VOLUME.load(Ordering::Relaxed)),
         20 => b(&LOOK_PREVIEW),
         21 => b(&LONG_PRESS),
+        22 => b(&PLACES_ON),
         _ => None,
     }
 }
@@ -5194,6 +5202,14 @@ fn menu_setting(key: u64, v: u64) {
         9 => LOOK_PREVIEW.store(v != 0, Ordering::Relaxed),
         // Step 1413: a long press opens the right-click menu.
         10 => LONG_PRESS.store(v != 0, Ordering::Relaxed),
+        // Step 1418: windows keep their place (0 off, 1 on, 2 forget).
+        11 => {
+            if v == 2 {
+                PLACE_KEY.iter().for_each(|k| k.store(0, Ordering::Relaxed));
+            } else {
+                PLACES_ON.store(v != 0, Ordering::Relaxed);
+            }
+        }
         _ => {}
     }
     MBAR_SUB.store(0, Ordering::Relaxed);
@@ -9671,6 +9687,12 @@ impl Desk {
             // desk the preview showed (E10, step 428).
             let side = effects::take_snap();
             if let Some((i, _, _)) = self.grab.take() {
+                // Step 1418: the window's place is kept for its name.
+                if let Some(w) = self.windows[i] {
+                    if side == 0 && w.content.is_some() {
+                        keep_place(w.title, w.at);
+                    }
+                }
                 // A widget keeps its size (step 147): no snapping.
                 if side != 0 && !self.windows[i].is_some_and(|w| w.widget) {
                     if let Some(r) = self.snap(i, side) {
@@ -10094,6 +10116,11 @@ impl Desk {
             (570 - 24 * (slot as i32 - 1)).min(800 - ow - 8).max(8),
             (340 - 24 * (slot as i32 - 1)).min(600 - 41 - oh - 8).max(8),
         );
+        // Step 1418: a program opens where its window was last put, if it
+        // still fits on the desk.
+        let at = kept_place(title)
+            .filter(|&(x, y)| x >= 0 && y >= desk_top() && x + ow <= desk_w() && y + oh <= desk_h() - 41)
+            .unwrap_or(at);
         let events = match self.events.take() {
             Some((from, port)) if from == owner => Some(port),
             Some((_, port)) => {
@@ -12598,6 +12625,38 @@ fn answer_report(clear: bool) {
             a.store(0, Ordering::Relaxed);
         }
     }
+}
+
+/// Step 1418: where each window was last put by hand, by its name (the
+/// eight bytes of the title as one number), for this session.
+const PLACES: usize = 16;
+static PLACE_KEY: [AtomicU64; PLACES] = [const { AtomicU64::new(0) }; PLACES];
+static PLACE_AT: [AtomicU64; PLACES] = [const { AtomicU64::new(0) }; PLACES];
+static PLACE_NEXT: AtomicU64 = AtomicU64::new(0);
+/// Windows keep their place (on by default; `WINDOW PLACES OFF`).
+static PLACES_ON: AtomicBool = AtomicBool::new(true);
+
+fn keep_place(title: [u8; 8], (x, y): (i32, i32)) {
+    if !PLACES_ON.load(Ordering::Relaxed) {
+        return;
+    }
+    let key = u64::from_le_bytes(title).max(1);
+    let k = (0..PLACES).find(|&k| PLACE_KEY[k].load(Ordering::Relaxed) == key).unwrap_or_else(|| {
+        let k = PLACE_NEXT.fetch_add(1, Ordering::Relaxed) as usize % PLACES;
+        PLACE_KEY[k].store(key, Ordering::Relaxed);
+        k
+    });
+    PLACE_AT[k].store((x as u32 as u64) << 32 | y as u32 as u64, Ordering::Relaxed);
+}
+
+fn kept_place(title: [u8; 8]) -> Option<(i32, i32)> {
+    if !PLACES_ON.load(Ordering::Relaxed) {
+        return None;
+    }
+    let key = u64::from_le_bytes(title).max(1);
+    let k = (0..PLACES).find(|&k| PLACE_KEY[k].load(Ordering::Relaxed) == key)?;
+    let v = PLACE_AT[k].load(Ordering::Relaxed);
+    Some(((v >> 32) as u32 as i32, v as u32 as i32))
 }
 
 /// Step 1261: FX TEST asked for (desk tag 49, 8).
