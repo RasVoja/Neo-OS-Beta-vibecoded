@@ -4416,6 +4416,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 71 of 26 December 2026: the Drawer's notes, hidden files and link (764, 773)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Notes in the Drawer (764) | a file with a note gets a yellow corner and the note's first words under its name | `DRAWER NOTES ON|OFF` (ENVARC:drawernotes, on by default), notes from `FILENOTE` (DH0:filenotes) |
+| Hidden files (764) | dot files, `.info`, Quill's `.neo-keep` copies and the notes file stay out of sight; the strip says how many | `DRAWER HIDDEN ON|OFF` (ENVARC:drawerhidden), Disks › *Drawer › Show/Hide hidden files* (expert items) |
+| Copy link to a folder (773) | Disks › *Drawer › Copy link* | `DRAWER LINK` puts `neo:folder/<volume:folder>` in the clipboard |
+
+- Where: `user/neodos/src/drawer.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4es.
+- Tested in QEMU: DH0: with pismo.txt and its note *Za baku*, .skriven hidden (2 hidden), HIDDEN ON, LINK and CLIP (screen picture).
+- Not done yet: F-keys and clicks inside the Drawer (it has no window loop of its own yet), a Prefs switch, editing a note in place.
+- About 60 h (code 40, docs and test 20; 0.38 person-months), counted toward 1.0. Running total about 273.2 person-months, 5.11 % of 5 350.
+
 ## Round 70 of 26 December 2026: the pause everywhere (769 rest)
 
 Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
