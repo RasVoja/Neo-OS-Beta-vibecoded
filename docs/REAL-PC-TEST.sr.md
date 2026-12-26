@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ep. Zaobljeni meniji (26. decembar 2026, runda 68)
+
+Oko 1 minut sa mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U zaobljenom izgledu (Neo Srebro, Ratluk) otvori *Prikaz* na traci menija, pa *Izgled ›* | meni i podmeni imaju male zaobljene uglove, kao prozori (slika) |
+| 2 | Desni klik na pločicu, pa otvori Neo meni | isti zaobljeni uglovi |
+| 3 | Win+L do ICE izgleda | meniji su opet četvrtasti |
+| 4 | `MENU SET ROUND OFF` (ili Podešavanja › Izgled › *Zaobljeni meniji*), pa `MENU SET ROUND ON` | četvrtasti meniji u svakom izgledu, pa opet zaobljeni |
+
+Isto kao lista: 1) Prikaz i Izgled › zaobljeni; 2) desni klik i Neo meni; 3) ICE četvrtast; 4) OFF i ON.
+
 ## 4eo. Providna Traka (26. decembar 2026, runda 67)
 
 Oko 1 minut.

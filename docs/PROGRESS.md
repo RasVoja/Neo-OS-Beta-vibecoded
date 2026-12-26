@@ -4416,6 +4416,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 68 of 26 December 2026: rounded menus (696 rest, menus)
+
+Block 3 of the plan from 5 % to 10 % (the softer desk).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Rounded menus (696 rest) | the Neo menu, the menu bar's menus and their submenus, the right-click menus and the Quick panel get the same small rounded corners as the windows, in every look that rounds; ICE, Grey Office and the other square looks keep square menus | `MENU SET ROUND ON|OFF` (SR `MENU POSTAVI OBLO`, ENVARC:menuround), Prefs › Look switch; one `Rounded` guard saves the pixels under the four corners before the menu is drawn and puts them back when the drawing ends, then draws the arc's edge |
+
+- Where: `user/display/src/main.rs`, `user/neodos/src/menus.rs`; REAL-PC-TEST 4ep.
+- Tested in QEMU: Candy with View › Look › open, both menus rounded (screen picture).
+- Not done yet: requesters, Neo DOS's own pop-ups and the Neo Kit windows; a radius per look.
+- About 45 h (code 30, docs and test 15; 0.28 person-months), counted toward 1.0. Running total about 272.3 person-months, 5.09 % of 5 350.
+
 ## Round 67 of 26 December 2026: the see-through Bar and menu bar (430a first part)
 
 Block 3 of the plan from 5 % to 10 % (the softer desk).

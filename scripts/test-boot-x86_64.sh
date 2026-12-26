@@ -850,6 +850,13 @@ input=""
 [ "$status" -eq 33 ] || fail "TRANSLUCENT 430a: exit status $status, expected 33"
 expect "^Saved bartranslucent=50 to ENVARC:"
 expect "^Saved bartranslucent=80 to ENVARC:"
+# ROUND 696 (round 68): rounded menus can be switched off and on.
+input='menu set round off\rmenu set round on\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ROUND 696: exit status $status, expected 33"
+expect "^Saved menuround=off to ENVARC:"
+expect "^Saved menuround=on to ENVARC:"
 # KIT (step 222): the Neo Kit list over 100 000 rows, sorted, found, drawn.
 input='ver\rkit\rkit mil\rendcli\r'
 boot "neo.shell"

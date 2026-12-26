@@ -605,6 +605,19 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ep. Rounded menus (26 December 2026, round 68)
+
+About 1 minute with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In a round look (Neo Silver, Candy), open the menu bar's *View*, then *Look ›* | the menu and its submenu have small rounded corners, like the windows (photo) |
+| 2 | Right click a tile, and open the Neo menu | the same rounded corners |
+| 3 | Win+L to the ICE Look | the menus are square again |
+| 4 | `MENU SET ROUND OFF` (or Prefs › Look › *Rounded menus*), then `MENU SET ROUND ON` | square menus in every look, then round again |
+
+Same as a list: 1) View and Look › rounded; 2) right click and Neo menu; 3) ICE square; 4) OFF and ON.
+
 ## 4eo. The see-through Bar (26 December 2026, round 67)
 
 About 1 minute.

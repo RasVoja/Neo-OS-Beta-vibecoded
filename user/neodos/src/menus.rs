@@ -28,7 +28,7 @@ use neo_rt::println;
 
 /// The settings: the words (English, Serbian), the ENV: name, the desk's
 /// key (MENU_PREFS a0), whether it is a number, its default.
-const KEYS: [(&str, &str, &str, u64, bool, u64); 12] = [
+const KEYS: [(&str, &str, &str, u64, bool, u64); 13] = [
     ("flat", "ravno", "menuflat", 1, false, 0),
     ("expert", "strucno", "menuexpert", 2, false, 0),
     ("names", "imena", "menunames", 3, false, 0),
@@ -47,6 +47,8 @@ const KEYS: [(&str, &str, &str, u64, bool, u64); 12] = [
     // Step 430a: how much of the desk shows through the Bar and the menu
     // bar, 0 to 80 per cent.
     ("translucent", "providno", "bartranslucent", 13, true, 0),
+    // Step 696 (the rest): rounded menus in the looks that round.
+    ("round", "oblo", "menuround", 14, false, 1),
 ];
 
 /// The groups, in the desk's order (`MGROUPS`), with their menu.
@@ -130,7 +132,7 @@ pub fn command(arg: &str) {
     if is("set", "postavi") {
         let (Some(k), Some(v)) = (w.next().and_then(key), w.next()) else {
             println!(
-                "MENU SET FLAT|EXPERT|NAMES|KEYS|HOVER|PREVIEW|HOLD|PLACES|DESKICONS ON|OFF, MENU SET FAVS 0..5, MENU SET TRANSLUCENT 0..80, MENU SET HIDE <mask>"
+                "MENU SET FLAT|EXPERT|NAMES|KEYS|HOVER|PREVIEW|HOLD|PLACES|DESKICONS|ROUND ON|OFF, MENU SET FAVS 0..5, MENU SET TRANSLUCENT 0..80, MENU SET HIDE <mask>"
             );
             return;
         };
@@ -200,6 +202,7 @@ fn show() {
     println!("  {} {}", tr("Izgled se vidi kad pokažeš (PREVIEW):", "A look shows when pointed at (PREVIEW):"), on(7));
     println!("  {} {}", tr("Dugo držanje = desni klik (HOLD):", "Long press = right click (HOLD):"), on(8));
     println!("  {} {}", tr("Prozor se otvara gde je bio (PLACES):", "A window opens where it was (PLACES):"), on(9));
+    println!("  {} {}", tr("Zaobljeni meniji (ROUND):", "Rounded menus (ROUND):"), on(12));
     let mask = value(6);
     println!("{}", tr("Grupe (MENU HIDE|SHOW <broj>):", "Groups (MENU HIDE|SHOW <number>):"));
     for (i, (menu, sr, en)) in GROUPS.iter().enumerate() {
