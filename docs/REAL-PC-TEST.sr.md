@@ -605,6 +605,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4eu. Zaključan ekran sa skrivenim porukama, cela poruka u ostavu (26. decembar 2026, runda 73)
+
+Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `TIMER 0:05`, pa odmah `LOCK` (ili Win+Shift+L) | ekran *Zaključano* preko svega; prozori ostaju otvoreni (ranije je zaključavanje zatvaralo prednji prozor i ekran se nije video) |
+| 2 | Sačekaj 5 sekundi | na zaključanom ekranu piše *Poruka čeka: 1 (skrivene)*, bez teksta poruke (slika) |
+| 3 | Enter (ili PIN pa Enter) | radni sto se vrati, Dijana tek tada kaže *Vreme je isteklo!* |
+| 4 | `VER`, pa desni klik u Neo DOS prozoru › *Kopiraj celu poruku* | Neo DOS kaže da je ceo izlaz poslednje naredbe u ostavi |
+| 5 | Desni klik › *Ostava u ćirilicu*, pa *Ostava u latinicu* | Neo DOS pokaže ostavu ćirilicom, pa latinicom |
+
+Isto kao lista: 1) LOCK pokazuje ekran; 2) broj skrivenih poruka; 3) poruka posle otključavanja; 4) Kopiraj celu poruku; 5) ćirilica i latinica.
+
 ## 4et. Fioka sa tasterima i mišem, i tri popravke (26. decembar 2026, runda 72)
 
 Oko 4 minuta sa mišem i zvučnikom.

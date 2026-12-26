@@ -36,7 +36,7 @@ pub static OPENED: AtomicU64 = AtomicU64::new(0);
 /// The code of the lock's messages to the display service (`DESK_KEY`
 /// with a0 = this): a1 = 0 open, 1 locked, 2 | count << 8 typing,
 /// 3 | tries << 8 a wrong PIN, 4 | seconds << 8 waiting.
-pub const LOCK_CODE: u64 = 0x1D;
+pub const LOCK_CODE: u64 = 0x1A;
 
 fn tell(a1: u64) {
     crate::input::desk_message(LOCK_CODE, a1);
