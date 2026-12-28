@@ -149,10 +149,10 @@ What can be coded after the test machine block: 1014. A1 is planned and prototyp
 | 763 | `IMAGE WRITE` to a stick with a SHA-256 check, the Disks page in Caretaker, the Lamp on the Bar | yes | 1.0 | 0.8 pm |
 | 764 | Note column and *Hidden files* in Cabinet, F-keys (round 71 in the Drawer: notes under the icons, hidden files kept back, `DRAWER HIDDEN`, `DRAWER NOTES`; round 72: the Drawer's own loop, `DRAWER <volume:> GO` with arrows, H/F3, N/F4, L, clicks and a right-click menu) | mostly (Drawer window) | 1.0 | 0.4 pm |
 | 765 | Miri and sanitizers in CI, the Generalka label in `VER` | yes | 1.0 | 0.3 pm |
-| 768 | a password or PIN per profile, hidden notifications on the lock screen | yes | 1.0 | 0.5 pm |
+| 768 | a password or PIN per profile, hidden notifications on the lock screen (round 73: messages wait hidden, the lock screen shows how many) | yes | 1.0 | 0.5 pm |
 | 769 | a frosted window with a snowflake while paused, *Pause* on the Bar button (done in round 69: right click on the Bar button or title bar › *Pause or go on*, frost and snowflake, a snowflake on the Bar button; round 70: the Caretaker's Hold and Go, `FREEZE`, `THAW`, `PAUSE` and `RESUME` frost and thaw the window too) | yes | 1.0 | 0.2 pm |
 | 770 | the Startup Editor page for event scripts, battery low and blank events | yes | 1.0 | 0.3 pm |
-| 771 | select and copy any text on screen, *Copy the whole message*, as Latin or Cyrillic | yes | 1.0 | 0.4 pm |
+| 771 | select and copy any text on screen, *Copy the whole message*, as Latin or Cyrillic (round 73: in Neo DOS's right-click menu) | yes | 1.0 | 0.4 pm |
 | 772 | 7z, TAR, LHA, LZX and ADF as folders (ZIP is done) | yes (TAR, LHA, ADF in Rust first) | 1.0 | 0.8 pm |
 | 773 | *Copy link* on Prefs pages and folders (Prefs done in round 69: *Copy link* at the top right of every page; folders in round 71: `DRAWER LINK`, Disks › *Drawer › Copy link*) | yes | 1.0 | 0.1 pm |
 | 776 | the commands of the list not yet in Neo DOS | yes | 1.0 | 0.3 pm |

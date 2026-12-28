@@ -149,10 +149,10 @@ Zajedno 1066 do 1070 i 1078 su 6 č-m (1.1), a 1074 do 1077 su 6,5 č-m (1.3). O
 | 763 | `IMAGE WRITE` na stik sa SHA-256 proverom, strana Diskovi u Domaru, Lampica na Traci | da | 1.0 | 0,8 č-m |
 | 764 | kolona Beleška i *Skriveni fajlovi* u Ormaru, F-tasteri (runda 71 u Fioci: beleške ispod ikona, skriveni fajlovi se ne prikazuju, `DRAWER HIDDEN`, `DRAWER NOTES`; runda 72: sopstvena petlja Fioke, `DRAWER <disk:> GO` sa strelicama, H/F3, N/F4, L, klikovima i menijem na desni klik) | većim delom (prozor Fioke) | 1.0 | 0,4 č-m |
 | 765 | Miri i sanitajzeri u CI, oznaka Generalka u `VER` | da | 1.0 | 0,3 č-m |
-| 768 | lozinka ili PIN po profilu, skrivena obaveštenja na zaključanom ekranu | da | 1.0 | 0,5 č-m |
+| 768 | lozinka ili PIN po profilu, skrivena obaveštenja na zaključanom ekranu (runda 73: poruke čekaju skrivene, ekran pokazuje koliko ih je) | da | 1.0 | 0,5 č-m |
 | 769 | zamrznut prozor sa pahuljicom dok je pauziran, *Pauza* na dugmetu Trake (urađeno u rundi 69: desni klik na dugme na Traci ili naslovnu traku › *Pauza ili nastavak*, inje i pahulja, pahuljica na dugmetu Trake; runda 70: Domarovo Stani i Kreni, `FREEZE`, `THAW`, `PAUSE` i `RESUME` takođe zaleđuju i odleđuju prozor) | da | 1.0 | 0,2 č-m |
 | 770 | strana Uređivača starta za skripte događaja, događaji slaba baterija i prazan ekran | da | 1.0 | 0,3 č-m |
-| 771 | izbor i kopiranje bilo kog teksta na ekranu, *Kopiraj celu poruku*, latinicom ili ćirilicom | da | 1.0 | 0,4 č-m |
+| 771 | izbor i kopiranje bilo kog teksta na ekranu, *Kopiraj celu poruku*, latinicom ili ćirilicom (runda 73: u meniju desnog klika u Neo DOS-u) | da | 1.0 | 0,4 č-m |
 | 772 | 7z, TAR, LHA, LZX i ADF kao fascikle (ZIP je gotov) | da (prvo TAR, LHA, ADF u Rust-u) | 1.0 | 0,8 č-m |
 | 773 | *Kopiraj vezu* na stranama Podešavanja i fasciklama (Podešavanja urađena u rundi 69: *Kopiraj vezu* gore desno na svakoj strani; fascikle u rundi 71: `DRAWER LINK`, Diskovi › *Fioka › Kopiraj vezu*) | da | 1.0 | 0,1 č-m |
 | 776 | naredbe sa spiska koje još nisu u Neo DOS-u | da | 1.0 | 0,3 č-m |

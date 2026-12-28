@@ -343,8 +343,13 @@ impl Term {
 
 /// Step 1412: Neo DOS's right-click menu. The terminal does not know the
 /// language, so it says both, like the desk's own menus.
-const MENU: [Entry<'static>; 5] = [
+/// Round 73 (step 771): *Copy the whole message* (the last command's
+/// whole output) and the clipboard in the other Serbian script.
+const MENU: [Entry<'static>; 8] = [
     Entry::new("Kopiraj red · Copy line", ""),
+    Entry::new("Kopiraj celu poruku · Copy the whole message", "CLIP LAST"),
+    Entry::new("Ostava u ćirilicu · Clipboard to Cyrillic", ""),
+    Entry::new("Ostava u latinicu · Clipboard to Latin", ""),
     Entry::new("Nalepi · Paste", "Ctrl+V").then_line(),
     Entry::new("Opet poslednja · Last again", ""),
     Entry::new("Kratka pomoć · Short help", ""),
@@ -451,14 +456,17 @@ fn run() -> Result<i64, Error> {
                         t.pick(row);
                         b""
                     }
-                    Some(1) => {
+                    Some(1) => b"clip last\r",
+                    Some(2) => b"clip cyrillic\r",
+                    Some(3) => b"clip latin\r",
+                    Some(4) => {
                         t.paste();
                         b""
                     }
                     // The arrow up brings the last command back, Enter runs it.
-                    Some(2) => b"\x1b[A\r",
-                    Some(3) => b"help short\r",
-                    Some(4) => b"whatnow\r",
+                    Some(5) => b"\x1b[A\r",
+                    Some(6) => b"help short\r",
+                    Some(7) => b"whatnow\r",
                     _ => b"",
                 };
                 for &b in typed {

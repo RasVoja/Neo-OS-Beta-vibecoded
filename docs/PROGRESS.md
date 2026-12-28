@@ -4416,6 +4416,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 73 of 26 December 2026: hidden messages on the lock screen (768), the whole message (771), the lock fixed
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Hidden notifications (768) | while the desk is locked Dijana's messages wait; the lock screen shows only how many; after unlocking she says the last one | `LOCK_HELD` in the desk counts them; nothing of the text is drawn while locked |
+| Copy the whole message, other script (771) | Neo DOS's right-click menu: *Copy the whole message*, *Clipboard to Cyrillic*, *Clipboard to Latin* | the entries type `CLIP LAST`, `CLIP CYRILLIC`, `CLIP LATIN` |
+| Fix: the lock screen | `LOCK` and Win+Shift+L show the lock screen again and close no window | the kernel's lock messages used the code 0x1D, which is also Alt+F4 (round 20), so the desk closed the front window; now 0x1A |
+
+- Where: `user/display/src/main.rs`, `user/terminal/src/main.rs`, `fortress/src/lock.rs`; REAL-PC-TEST 4eu.
+- Tested in QEMU: `TIMER 0:05`, `LOCK`: the lock screen with *1 waiting (hidden)*, Enter brought the desk back with all windows and the bubble *Time is up!*; the menu's *Copy the whole message* after `VER` and *Clipboard to Cyrillic* (screen pictures). Not tested: Win+Shift+L on a real keyboard, a PIN per profile (profiles are 1.1).
+- About 45 h (code 25, fix 10, docs and test 10; 0.28 person-months), counted toward 1.0. Running total about 273.9 person-months, 5.12 % of 5 350.
+
 ## Round 72 of 26 December 2026: the Drawer's own loop (764), three fixes
 
 Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest), and three bugs found while filming the 5 % video.
