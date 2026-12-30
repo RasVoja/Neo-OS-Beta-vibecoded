@@ -99,7 +99,7 @@ Inspirisano: `fortune` (Unix, 1979), dub eho King Tubby-ja i Lee "Scratch" Perry
 
 **Stanje: plan. Odobrenje nije potrebno: sve ovde je naše ili vlasnikovo.**
 
-- **Zvučni font Korenja:** zvučni font izgleda Korenje (koraci 1465 do 1469) čine naši zvuci i vlasnikovi instrumentali: skank obaveštenje, dub eho na Kanti, start i gašenje.
+- **Zvučni font Korenja:** zvučni font izgleda Korenje (koraci 1466 do 1470) čine naši zvuci i vlasnikovi instrumentali: skank obaveštenje, dub eho na Kanti, start i gašenje.
 - **Oznaka 18+:** kutak Legalizuj nosi oznaku **18+**, prvi put pita *„Da li imaš 18 ili više godina?"*, i skriven je na dečjim nalozima i u dečjem profilu.
 - **Link:** egg `LEGALIZE` i O sistemu › *Muzika* pokazuju link ka kompilaciji *Legalizuj 2026* (https://www.ltdfmmusic.rs/).
 - **Prekidač:** Podešavanja › Izgled › Korenje › *Kutak Legalizuj (18+)*, isključen dok ga ne uključiš; jedan klik ga opet gasi. U Neo DOS-u: `LEGALIZUJ ON` (prvi put postavi pitanje o godinama), `LEGALIZUJ OFF`, samo `LEGALIZUJ` pokazuje egg kad je kutak uključen, a inače kaže kako se uključuje; engleski `LEGALIZE ON|OFF`. Na dečjem nalogu komanda odgovara samo *„Nije za ovaj nalog."* Podešavanje se čuva kao `ENVARC:legalize`.

@@ -133,6 +133,20 @@ Odred na mapi ima najviše **osam** jedinica.
 | Muzika | Naša muzika u Gramofonovoj Produkciji (CC0 semplovi koraka 872); zvuk frule, gusala, tamburice i kavala; stare narodne melodije (javno dobro) u novim aranžmanima |
 | Jezik | Srpski ćirilica i latinica i engleski od prvog builda; imena basmi u narodnom duhu |
 
+### Gosti iz Zaludije: omaži (vlasnik, 30. decembar 2026, korak 1465)
+
+Vlasnik: *„Iste likove kao omaž možemo ubaciti i u naše Heroje.”* Isti likovi kao u igrama Zaludije ([SATIRE-GAME-1.3-PROPOSAL.sr.md](SATIRE-GAME-1.3-PROPOSAL.sr.md)), u srednjovekovnom ruhu, kao slučajni događaji i gosti na mapi.
+
+| Gost | Omaž | U igri |
+| --- | --- | --- |
+| Putujući trgovac sa kolicima na tri točka | *Mućke* (BBC, 1981) | Prodaje „pravi” mač Kraljevića Marka, pa još jedan; predmet je ponekad koristan, češće nije |
+| Kafedžija koji krije svetinju u kobasici i glasnik koji sve kaže dvaput | *'Alo 'Alo!* (BBC, 1982) | Događaj u gradu: sakrivena relikvija, poruka koju moraš da čuješ dvaput |
+| Dvorski činovnik *Odeljenja za smešan hod* | *Leteći cirkus Montija Pajtona* (BBC, 1969) | Jedinica prolazi kroz grad samo ako prijavi hod; daje bonus kretanja |
+| Vitez koji ne priznaje ranu | *Monty Python and the Holy Grail* (film, 1975) | Čuva most; što je više povređen, to tvrdoglavije kaže da je to ništa (naše reči) |
+| Jova Glasina i Vo Belko | Zaludija (naši likovi) | Jova prodaje glasine o susedima, Belko daje savet |
+
+Isto pravilo kao u Zaludiji: samo naše reči i crteži, bez imena likova, rečenica, muzike i slika iz serija i filma, *Monty Python* samo u zaslugama, sve pod prekidačem *Šale*; u dečjem profilu samo blagi događaji.
+
 ## 5. U Neo sistemu
 
 | Deo | Kako |
@@ -171,10 +185,12 @@ Odred na mapi ima najviše **osam** jedinica.
 | 9 Igra u mreži | 1372 | **Igra u mreži u Epskim junacima**: 2 do 6 ljudi, računarski protivnici popunjavaju slobodna mesta, potezi jedan za drugim ili **istovremeno** uz sat poteza, diplomatija i Sabor među ljudima, bitke koje gledaju obe strane, duga partija snimljena i nastavljena drugo veče, potezi poslati kroz BBBS ili poštu kao fajlovi (*play by mail*) | Nova partija › *Sa ljudima*; `IGRA DOMACIN epskijunaci` | Play-by-mail u Civilization II (MicroProse, 1996); istovremeni potezi u Master of Orion II (MicroProse, 1996) | 1,5 č-m |
 | 9 Igra u mreži | 1373 | **Igra u mreži za sve naše igre** (pravilo vlasnika, 24. decembar 2026): svaka igra iz koraka 924 do 971 dobija način koji joj odgovara, na primer dva igrača u Sputniku 89 i Šumskom Banetu, dvoboji u Areni 22 i Bloku 70, Velemajstor, Preferans i Remi za jednim stolom, nadigravanje u Kolu, Potjera kao kviz veče, trgovina u Orbiti, flote u Uskocima; Ponoćni poker samo između odraslih profila; dugme *Igrajmo zajedno* na polici Neo igara (932); svaka nova Neo igra od sada se planira sa svojim načinom igre u mreži | Arkada › *Igrajmo zajedno*; `IGRA SPISAK MREZA` | predvorje u stilu Battle.net-a, ali bez naloga (1996); Steam Remote Play Together (Valve, 2019) | 3,5 č-m |
 | 10 Arkada | 1374 | **Donesi svoj original** („da” vlasnika, 24. decembar 2026): Arkada › *Donesi svoje fajlove igre* nalazi fajlove korisnikove kopije igre Master of Magic (GOG, Steam ili stare diskete), proverava ih samo po veličini i kontrolnom zbiru i pokreće u DOSBox-u u Neo okviru sa Neo tasterima, CRT izgled kao opcija, snimci u `DOCS:Games/`, strana pomoći na srpskom i engleskom; Neo ne isporučuje i ne preuzima ništa od igre, a dekompilacija se nikad ne koristi | Arkada › *Donesi svoje fajlove igre* › *Master of Magic*; `ARKADA DODAJ mom fascikla`; `ARCADE "mom", folder$` | uvoz podataka u OpenXcom (slobodan, 2010); GOG DOSBox paketi (2008); DOSBox (slobodan, 2002) | 0,5 č-m |
+| 11 Omaži | 1465 | **Gosti iz Zaludije**: trgovac, kafedžija i glasnik, činovnik za smešan hod, tvrdoglavi vitez, Jova Glasina i Vo Belko kao slučajni događaji (vidi odeljak 4) | `EVENT` u Neo BASIC-u; prekidač *Šale* | Mućke (BBC, 1981); 'Alo 'Alo! (BBC, 1982); Monty Python's Flying Circus (BBC, 1969); Monty Python and the Holy Grail (1975) | 0,25 č-m |
 | | | **Epski junaci ukupno** (1359 do 1369 i 1372) | | | **28 č-m** |
 | | | **Igra u mreži za sve igre** (1370, 1371, 1373) | | | **9 č-m** |
 | | | **Tvoj original u Arkadi** (1374) | | | **0,5 č-m** |
-| | | **Tema 7 ukupno** | | | **37,5 č-m** |
+| | | **Gosti iz Zaludije** (1465) | | | **0,25 č-m** |
+| | | **Tema 7 ukupno** | | | **37,75 č-m** |
 
 Redosled rada: 1359, pa 1360 do 1362 (mapa za igranje sa gradovima i vremenom), 1363 i 1364, 1365 (prva cela partija protiv jednog protivnika), 1366, 1367, 1368, 1369. Faze 6 i 7 mogu da idu uporedo sa fazama 4 i 5. Igra u mreži: prvo 1370 i 1371, jer ih koriste sve igre, pa 1372 i 1373.
 

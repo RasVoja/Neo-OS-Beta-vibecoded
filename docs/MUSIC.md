@@ -180,7 +180,7 @@ Next to FL Studio, Production was strong in retro and smart parts (tracker, Amig
 
 ## M12: Hi-Fi line, MP3, visualisers and the folder chooser (added 30 December 2026)
 
-**The new name** (the owner on the card, 30 December 2026: *"Hi Fi Sound Box + Sonic Catcher"*): the music program is now **Hi Fi Sound Box** (`SOUNDBOX`; `GRAMOPHONE` stays as an old name), and its recording part, multitrack recording and the microphone (889, 1474), will be **Sonic Catcher**. Wave (Talas) stays the editing mode. Older parts of this file still say Gramophone.
+**The new name** (the owner on the card, 30 December 2026: *"Hi Fi Sound Box + Sonic Catcher"*): the music program is now **Hi Fi Sound Box** (`SOUNDBOX`; `GRAMOPHONE` stays as an old name), and its recording part, multitrack recording and the microphone (889, 1475), will be **Sonic Catcher**. Wave (Talas) stays the editing mode. Older parts of this file still say Gramophone.
 
 The owner (27 December 2026): *"Where is the file selector? It plays WAV now; when do MP3 and the visualisers come? Offer an alternative Gramophone skin as a hi-fi line; the turntable stays only for Roots."*
 

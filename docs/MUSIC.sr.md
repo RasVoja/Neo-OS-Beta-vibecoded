@@ -180,7 +180,7 @@ U poređenju sa FL Studiom, Produkcija je bila jaka u retro i pametnom delu (tre
 
 ## M12: Hi-Fi linija, MP3, vizualizeri i birač fascikli (dodato 30. decembra 2026)
 
-**Novo ime** (vlasnik na kartici, 30. decembar 2026: *„Hi Fi Sound Box + Sonic Catcher"*): program za muziku se sada zove **Hi Fi Sound Box** (`SOUNDBOX`; `GRAMOFON` ostaje kao staro ime), a deo za snimanje, snimanje više traka i mikrofon (889, 1474), biće **Sonic Catcher**. Talas ostaje režim za uređivanje. Stariji delovi ovog fajla još kažu Gramofon.
+**Novo ime** (vlasnik na kartici, 30. decembar 2026: *„Hi Fi Sound Box + Sonic Catcher"*): program za muziku se sada zove **Hi Fi Sound Box** (`SOUNDBOX`; `GRAMOFON` ostaje kao staro ime), a deo za snimanje, snimanje više traka i mikrofon (889, 1475), biće **Sonic Catcher**. Talas ostaje režim za uređivanje. Stariji delovi ovog fajla još kažu Gramofon.
 
 Vlasnik (27. decembar 2026): *"Gde je selektor fajlova? Sada pušta WAV; kada se očekuje MP3 i vizualizeri? Ponuditi alt skin gramofona kao hi-fi linije, gramofon da ostane samo za Roots."*
 

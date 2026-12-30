@@ -99,7 +99,7 @@ Inspired by: `fortune` (Unix, 1979), the dub echo of King Tubby and Lee "Scratch
 
 **Status: plan. No approval is needed: everything here is ours or the owner's.**
 
-- **Roots sound font:** the Roots look's sound font (steps 1465 to 1469) is made of our own sounds and the owner's instrumentals: skank notification, dub echo on the Bin, start and shut-down.
+- **Roots sound font:** the Roots look's sound font (steps 1466 to 1470) is made of our own sounds and the owner's instrumentals: skank notification, dub echo on the Bin, start and shut-down.
 - **18+ marking:** the Legalize corner carries an **18+** mark, asks *"Are you 18 or older?"* the first time, and is hidden on children's accounts and in the Kids profile.
 - **Link:** the `LEGALIZE` egg and About › *Music* show a link to the *Legalizuj 2026* compilation (https://www.ltdfmmusic.rs/).
 - **Switch:** Prefs › Look › Roots › *Legalize corner (18+)*, off by default; one click turns it off again. In Neo DOS: `LEGALIZE ON` (asks the age question the first time), `LEGALIZE OFF`, `LEGALIZE` alone shows the egg when the corner is on, else says how to turn it on; Serbian `LEGALIZUJ ON|OFF`. On a children's account the command answers only *"Not on this account."* The setting is kept as `ENVARC:legalize`.
