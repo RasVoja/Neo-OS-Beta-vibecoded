@@ -119,7 +119,7 @@ The owner asked: *"Add everything to roadmap that has no step, plus re-check aft
 
 | What was found | What was done |
 | --- | --- |
-| No planned feature is left without a step | Nothing new to number. The last numbers are still 1436 to 1441 (icon sets); next free step **1442** |
+| No planned feature is left without a step | Nothing new to number. The last numbers are still 1436 to 1441 (icon sets); next free step **1442** (1476 after the other plans of the same day: 1442 to 1451 LumaOS, 1452, 1453 to 1475) |
 | **1402 repeated 1037** (the personal adapter for the Neo Assistant was numbered twice, on 23 and 25 December 2026) | Merged into **1037** (3 pm, planned for 1.2); 1402 stays empty; the 25 December size note is corrected (1.2 grows by 3 pm, not 5) |
 | Old "no step" lines in ADVANCED (Amithlon), BASIC-EXPORT-PROPOSAL (Neo in a browser tab, Player on AROS), BRAIN (the adapter) and ADDITIONS-REVIEW (Warp3D) | Now point to 1399, 1400, 1401, 1037 and 580 with 1003 to 1011 (SR and EN) |
 | Four open pull requests could not merge because main moved on (same lines changed): #210 BOOPSI, #234 Sculpt OS 779 to 785, #247 Knowledge Library in FEATURES, #291 next free step | main merged into each, both sides kept: #234 brings 779 to 785 and SCULPT.md into main, #247 the FEATURES 3h section, #210 the decision note in `LIBS:` with 1327 to 1329, #291 now points to the current next free step |

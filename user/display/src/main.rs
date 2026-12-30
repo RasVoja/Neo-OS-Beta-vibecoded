@@ -3580,6 +3580,8 @@ static LOCK_DOTS: AtomicU64 = AtomicU64::new(0);
 /// Messages that came while the desk was locked (step 768): the lock
 /// screen shows how many, never what they say.
 static LOCK_HELD: AtomicU64 = AtomicU64::new(0);
+/// Dijana barks "Vau!" and "Av!" in turn (the owner, 30 December 2026).
+static BARK_AV: AtomicBool = AtomicBool::new(false);
 static LOCK_TRIES: AtomicU64 = AtomicU64::new(0);
 static LOCK_WAIT: AtomicU64 = AtomicU64::new(0);
 
@@ -4019,7 +4021,7 @@ const MENU_ITEMS: [(&str, &str); 13] = [
     ("Neo DOS", "Neo DOS"),
     ("O sistemu", "About"),
     ("Pomoć", "Help"),
-    ("Prvi koraci", "First steps"),
+    ("Obilazak", "First steps"),
     ("Izgled", "Look"),
     ("Izgled pri startu", "Look at start"),
     ("Jezik", "Language"),
@@ -6839,7 +6841,7 @@ fn on_dot((x, y): (i32, i32), dot: (i32, i32), (px, py): (i32, i32)) -> bool {
 /// A window's frame and title bar (the shadow is drawn under it by
 /// `Window::draw`).
 fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
-    // "Prvi koraci · First steps": in one language only the one (step 372).
+    // "Obilazak · First steps": in one language only the one (step 372).
     let title = lang::pick_joined(title);
     let title = title.as_str();
     s.rect(x, y, w, wh, pal().window);
@@ -7765,7 +7767,7 @@ const SYSINFO_REFS: [&str; 4] = ["QEMU (CI)", "Raspberry Pi 5", "AMD Zen 2", "In
 /// click on a line runs its command in Neo DOS, in front.
 /// The first line starts the first-steps tour (step 142) on the desk.
 const HELP_CMDS: [(&str, &str); 9] = [
-    ("TOUR     Prvi koraci · First steps", "tour"),
+    ("TOUR     Obilazak · First steps", "tour"),
     ("VER ALL  Verzije · Versions", "ver all"),
     ("MEM      Memorija · Memory", "mem"),
     ("AVAIL    Slobodno · Free space", "avail"),
@@ -7879,7 +7881,7 @@ const TOUR: [TourPage; TOUR_PAGES as usize - 1] = [
         [
             "Dijana daje savet kad nešto zapne.",
             "Pomoć je u Neo meniju. Ovaj obilazak je",
-            "tamo pod Prvi koraci, a u Neo DOS-u: TOUR.",
+            "tamo pod Obilazak, a u Neo DOS-u: TOUR.",
             "Vodič je na USB-u: guide/index.html.",
         ],
         [
@@ -8016,7 +8018,7 @@ fn tour(s: &Screen, (x, y): (i32, i32), page: u64) {
         return coming_from_page(s, (x, y));
     }
     let ((sr, en), lines_sr, lines_en) = TOUR[(page - 1) as usize];
-    frame(s, (x, y), (WIN_W, WIN_H), "Prvi koraci · First steps");
+    frame(s, (x, y), (WIN_W, WIN_H), "Obilazak · First steps");
     s.rect(x + 8, y + 36, WIN_W - 16, WIN_H - 44, pal().page);
     // Five dots right of the page's name: the page now is lit.
     for k in 0..TOUR_PAGES {
@@ -8064,7 +8066,7 @@ const FROM_TIPS: [[(&str, &str); 3]; 7] = [
         ("Kanta je Dijanina Korpa.", "The Trash is Dijana's Bin."),
     ],
     [
-        ("Shift+Alt+Alt: meki reset.", "Shift+Alt+Alt: the soft reset."),
+        ("Shift+Alt+Alt: topli restart.", "Shift+Alt+Alt: the warm restart."),
         ("Desni klik na traku menija.", "Right-click the menu bar."),
         ("DH0:, RAM:, ENVARC: su tu.", "DH0:, RAM:, ENVARC: are here."),
     ],
@@ -8098,7 +8100,7 @@ fn from_button_at(k: usize) -> Rect {
 /// buttons; the chosen one's three tips under them. A click types `TOUR
 /// FROM <name>` into Neo DOS, which keeps it in ENVARC:from.
 fn coming_from_page(s: &Screen, (x, y): (i32, i32)) {
-    frame(s, (x, y), (WIN_W, WIN_H), "Prvi koraci · First steps");
+    frame(s, (x, y), (WIN_W, WIN_H), "Obilazak · First steps");
     s.rect(x + 8, y + 36, WIN_W - 16, WIN_H - 44, pal().page);
     for k in 0..TOUR_PAGES {
         let c = if k + 1 == TOUR_PAGES { pal().accent } else { pal().line };
@@ -8732,7 +8734,7 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
             let ry = help_top(y) + HELP_ROW * k as i32;
             // A small button in front of each line: it is clicked.
             s.rect(x + 16, ry + 3, 8, 8, pal().accent);
-            // "TOUR     Prvi koraci · First steps": the command, then the words.
+            // "TOUR     Obilazak · First steps": the command, then the words.
             let (cmd, words) = line.split_at(9);
             let after = s.text(x + 32, ry, cmd, 1, pal().ink);
             s.text(after, ry, lang::pick_joined(words).as_str(), 1, pal().ink);
@@ -9088,7 +9090,13 @@ impl Dijana {
             dirty = Some(dog_at());
         }
         if clicked && on {
-            self.say("Vau! Pomoć: kucaj HELP u Neo DOS-u.", "Woof! For help, type HELP in Neo DOS.");
+            // The owner (30 December 2026): "Vau" and the Serbian "Av" in turn.
+            let av = BARK_AV.fetch_xor(true, Ordering::Relaxed);
+            if av {
+                self.say("Av! Pomoć: kucaj HELP u Neo DOS-u.", "Woof! For help, type HELP in Neo DOS.");
+            } else {
+                self.say("Vau! Pomoć: kucaj HELP u Neo DOS-u.", "Woof! For help, type HELP in Neo DOS.");
+            }
             dirty = Some(union(dirty.unwrap_or(bubble_at()), bubble_at()));
         }
         dirty
@@ -12288,7 +12296,7 @@ fn neo_main() -> i64 {
                                 if let Some(r) = desk.welcome() {
                                     add(r);
                                 }
-                                dog.say("Prvi koraci su u Neo meniju.", "First steps are in the Neo menu.");
+                                dog.say("Obilazak je u Neo meniju.", "First steps are in the Neo menu.");
                                 dog.wake();
                             }
                             TourButton::ShowMe => match page {

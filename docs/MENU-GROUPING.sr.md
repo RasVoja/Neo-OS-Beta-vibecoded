@@ -46,7 +46,7 @@ Podešavanja na vrhu otvara Podešavanja; Napredna podešavanja, Pristupačnost 
 | Grupa | Stavke |
 |---|---|
 | Pomoć / Help | Ovaj program (F1), Pomoć za ceo sistem (spaja dve današnje), Traži svuda (Win+Space) |
-| Učenje / Learning | Prvi koraci, Rečnik, Sličice |
+| Učenje / Learning | Obilazak, Rečnik, Sličice |
 | Kad nešto ne radi / When something goes wrong | Poslednji pad (GURU), Prijavi grešku… |
 | O… / About… | O Putniku (Voyager), **Više opcija…** |
 

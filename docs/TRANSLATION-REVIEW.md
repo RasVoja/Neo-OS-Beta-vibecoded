@@ -19,7 +19,21 @@ The owner asked (12 December 2026) for a check of every Serbian word in the prog
 | Neo DOS, about 35 messages only in English | e.g. *Deleted*, *Renamed*, *The Bin is empty.*, *Look:*, EDIT, CMP, GRAB, ENVARC:, RAM:, Restart, NOTIFY, TOUR | in Serbian (Latin and Cyrillic) when `lang` is `sr` or `cyr`; English stays word for word | English left in Serbian |
 | First start line | English only | Serbian too | same |
 
-## For the owner to decide
+## Decided by the owner (30 December 2026)
+
+| # | Where | Decision | Done in code |
+| --- | --- | --- | --- |
+| 1 | Neo menu, RESET question | *Laku noć* stays | nothing to change |
+| 2 | Shift+Alt+Alt | **topli restart** (warm restart): it restarts Neo without the BIOS (step 616), so it is not a reset to the BIOS | tour, HELP, Kit tip, boot test (EN *warm restart*) |
+| 3 | The tour | **Obilazak** everywhere (*tura*, *tutorijal* only as search words) | Neo menu, window title, Help line, Dijana, Neo DOS TOUR lines, Prefs row |
+| 4 | Save | **Sačuvaj** everywhere instead of *snimi* for saving (recording stays *snimi*) | *Sačuvaj na DH0:*, *Sačuvano*, *nije sačuvan*, `RESTART (sačuvaj stanje…)`, `SACUVAJ` next to `SNIMI` in STATE and TALAS |
+| 5 | GFX PROFILE | **nedostupno** (EN *unavailable*), and on hover Dijana says what is missing to use it | the word in Neo DOS; the hover is new step **1452** |
+| 6 | TOUCH | **Dodirnuto:** (it is an action) | Neo DOS |
+| 7 | Dijana's bark | **Vau!** and **Av!** in turn | desk, click on Dijana |
+| 8 | INSTALL CHECK | **Neo nije u spisku firmvera.** | Neo DOS |
+| 9 | Time Traveller | *Povratna karta* stays | nothing to change |
+
+## For the owner to decide (answered on 30 December 2026, see above)
 
 | # | Where | Now | Question |
 | --- | --- | --- | --- |

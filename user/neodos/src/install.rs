@@ -1156,7 +1156,7 @@ const KERNEL_LINES: [(&str, &str); 9] = [
             "UEFI: not started by UEFI (the firmware's list cannot be read here).",
             "UEFI: sistem nije pokrenut preko UEFI-ja (spisak firmvera se ovde ne čita).",
         ),
-        ("No Neo entry in the firmware's list.", "Neo nije bio u spisku firmvera."),
+        ("No Neo entry in the firmware's list.", "Neo nije u spisku firmvera."),
 ];
 
 /// Lines of text, built in place.
