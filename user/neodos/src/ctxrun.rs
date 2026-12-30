@@ -79,6 +79,13 @@ impl Ctx {
         if let Some(k) = pick {
             self.at = None;
             let b = keys[k];
+            // Step 762, *Settings of this program*: `\0` and a hub's
+            // number open that hub in the desk's Prefs window at once
+            // (Neo DOS is busy with this program, so nothing is typed).
+            if let [0, hub] = *b {
+                neo_rt::tell_desk(neo_rt::MENU_PREFS, 0, hub as u64 + 1);
+                return true;
+            }
             let n = b.len().min(self.typed.len());
             self.typed[..n].copy_from_slice(&b[..n]);
             self.typed_n = n;

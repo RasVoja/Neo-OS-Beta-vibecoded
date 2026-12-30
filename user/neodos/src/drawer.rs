@@ -262,9 +262,11 @@ fn go(shell: &Shell) -> Option<Txt> {
         Entry::new(t("Skriveni fajlovi", "Hidden files"), "H"),
         Entry::new(t("Beleške", "Notes"), "N"),
         Entry::new(t("Kopiraj vezu", "Copy link"), "L").then_line(),
+        // Step 762: Prefs › Look.
+        Entry::new(t("Podešavanja ovog programa", "Settings of this program"), "Win+,"),
         Entry::new(t("Nazad u Neo DOS", "Back to Neo DOS"), "Esc"),
     ];
-    let keys: [&[u8]; 5] = [b"\r", b"h", b"n", b"l", b"q"];
+    let keys: [&[u8]; 6] = [b"\r", b"h", b"n", b"l", b"\0\x00", b"q"];
     let colors = Colors { page: PAGE, ink: INK, muted: 0x707070, accent: 0x2F6FB0, line: 0xA0A0A0 };
     let mut ctx = crate::ctxrun::Ctx::new();
     let mut esc = 0u8;

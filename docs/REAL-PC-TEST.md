@@ -605,6 +605,20 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ew. Settings of this program from the Gramophone, Quill, NeoFilm and the Drawer (30 December 2026, round 75)
+
+About 3 minutes with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `GRAMOPHONE`, right click in the window › *Settings of this program* | the Prefs window opens at once on Sound, while the Gramophone keeps running (picture) |
+| 2 | The same in Quill (`QUILL OPEN DH0:letter.txt`) | Prefs › Language and keyboard |
+| 3 | The same in NeoFilm (`FILM`) | Prefs › Screen and power |
+| 4 | The same in the Drawer (`DRAWER DH0: GO`) | Prefs › Look |
+| 5 | Win+, (comma) or right click on the window's title › *Settings of this program*, with the Gramophone in front | the same as 1 (before, Neo DOS waited for the Gramophone to close) |
+
+Same as a list: 1) Gramophone › Sound; 2) Quill › Language; 3) NeoFilm › Screen; 4) Drawer › Look; 5) Win+, and the window's title.
+
 ## 4ev. Event scripts in Prefs and the screen saver's event (30 December 2026, round 74)
 
 About 3 minutes.

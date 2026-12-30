@@ -605,6 +605,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ew. Podešavanja ovog programa iz Gramofona, Pera, NeoFilm-a i Fioke (30. decembar 2026, runda 75)
+
+Oko 3 minuta sa mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `GRAMOPHONE`, desni klik u prozoru › *Podešavanja ovog programa* | odmah se otvori prozor Podešavanja › Zvuk, dok Gramofon i dalje radi (slika) |
+| 2 | Isto u Peru (`QUILL OPEN DH0:pismo.txt`) | Podešavanja › Jezik i tastatura |
+| 3 | Isto u NeoFilm-u (`FILM`) | Podešavanja › Ekran i napajanje |
+| 4 | Isto u Fioci (`DRAWER DH0: GO`) | Podešavanja › Izgled |
+| 5 | Win+, (zarez) ili desni klik na naslov prozora › *Podešavanja ovog programa*, sa Gramofonom napred | isto kao 1 (ranije je Neo DOS čekao da se Gramofon zatvori) |
+
+Isto kao lista: 1) Gramofon › Zvuk; 2) Pero › Jezik; 3) NeoFilm › Ekran; 4) Fioka › Izgled; 5) Win+, i naslov prozora.
+
 ## 4ev. Skripte događaja u Podešavanjima i događaj čuvara ekrana (30. decembar 2026, runda 74)
 
 Oko 3 minuta.

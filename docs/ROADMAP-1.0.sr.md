@@ -145,7 +145,7 @@ Zajedno 1066 do 1070 i 1078 su 6 č-m (1.1), a 1074 do 1077 su 6,5 č-m (1.3). O
 | 759 | pravopis kao crvena linija u svakom Neo Kit polju za tekst, predlozi na desni klik, fajlovi rečnika | da | 1.0 | 1 č-m |
 | 760 | alati za stranu u Peru: sadržaj, obeleživači, unakrsne veze, komentari, fusnote, birač simbola i emodžija | da | 1.0 | 1,5 č-m |
 | 761 | prikaz *Tablica* u DreamCatcher tabelama (formule, vrste ćelija, sortiranje), prozor za `SHEET` | da (IronCalc kasnije) | 1.0 | 1,5 č-m |
-| 762 | direktne veze *Podešavanja za ovo…* iz svakog programa | da | 1.0 | 0,3 č-m |
+| 762 | direktne veze *Podešavanja za ovo…* iz svakog programa (runda 75: u menijima Gramofona, Pera, NeoFilm-a i Fioke, i Win+, dok rade) | da | 1.0 | 0,3 č-m |
 | 763 | `IMAGE WRITE` na stik sa SHA-256 proverom, strana Diskovi u Domaru, Lampica na Traci | da | 1.0 | 0,8 č-m |
 | 764 | kolona Beleška i *Skriveni fajlovi* u Ormaru, F-tasteri (runda 71 u Fioci: beleške ispod ikona, skriveni fajlovi se ne prikazuju, `DRAWER HIDDEN`, `DRAWER NOTES`; runda 72: sopstvena petlja Fioke, `DRAWER <disk:> GO` sa strelicama, H/F3, N/F4, L, klikovima i menijem na desni klik) | većim delom (prozor Fioke) | 1.0 | 0,4 č-m |
 | 765 | Miri i sanitajzeri u CI, oznaka Generalka u `VER` | da | 1.0 | 0,3 č-m |

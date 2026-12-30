@@ -4416,6 +4416,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 75 of 30 December 2026: *Settings of this program* from every program (762)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| In the programs' own menus (762) | the right-click menus of the Gramophone, Quill, NeoFilm and the Drawer end with *Settings of this program* (Win+,) | the entry opens the program's Prefs hub straight in the desk's Prefs window: Sound, Language and keyboard, Screen and power, Look |
+| From the desk (762) | Win+, the gear tab and the title's right-click menu work while such a program runs | those programs run inside Neo DOS, so typing `PREFS HERE` waited until they closed; the desk now opens their hub itself, other programs still get `PREFS HERE <name>` |
+
+- Where: `user/neodos/src/ctxrun.rs`, `gramwin.rs`, `quillwin.rs`, `neofilm.rs`, `drawer.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4ew.
+- Tested in QEMU: the Gramophone's right-click menu › *Settings of this program* opened Prefs › Sound with the Gramophone still open (screen pictures). Not tested: the same entry in Quill, NeoFilm and the Drawer, Win+, and the gear tab (they share the code that was tested).
+- About 40 h (code 25, docs and test 15; 0.25 person-months), counted toward 1.0. Running total about 274.45 person-months, 5.13 % of 5 350.
+
 ## Round 74 of 30 December 2026: the event scripts' page and the blank event (770)
 
 Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).

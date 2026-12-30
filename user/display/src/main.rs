@@ -5542,6 +5542,35 @@ fn prefs_at() -> Rect {
 }
 
 /// Opens the Prefs window on its icons (1) or a hub (2 + k); what to draw.
+/// Step 762, *Settings for this…*: the Prefs hub of a program that runs
+/// inside Neo DOS (Neo DOS is busy with it, so typing PREFS HERE would
+/// wait until it closes): the hub's number, or None.
+fn hub_of(name: &str) -> Option<u64> {
+    let has = |w: &str| {
+        name.len() >= w.len() && name.as_bytes().windows(w.len()).any(|x| x.eq_ignore_ascii_case(w.as_bytes()))
+    };
+    if has("gramof") || has("talas") || has("ritam") {
+        Some(1)
+    } else if has("neofilm") {
+        Some(4)
+    } else if has("quill") || has("pero") || has("neo dos") {
+        Some(3)
+    } else if has("fioka") || has("drawer") || has("soba") || has("room") {
+        Some(0)
+    } else {
+        None
+    }
+}
+
+/// The settings of the program called `name`, in place (step 762): its
+/// Prefs hub straight in the Prefs window, else `PREFS HERE <name>`.
+fn settings_here(desk: &mut Desk, name: &str) -> Option<Rect> {
+    match hub_of(name) {
+        Some(h) => prefs_open(2 + h),
+        None => run_dos(desk, &["prefs here ", name]),
+    }
+}
+
 fn prefs_open(to: u64) -> Option<Rect> {
     PREFS_OPEN.store(to, Ordering::Relaxed);
     PREFS_MORE.store(false, Ordering::Relaxed);
@@ -10279,7 +10308,7 @@ impl Desk {
                 {
                     let mut name = lang::Txt::new();
                     name.push(task_name(&w));
-                    let r = run_dos(self, &["prefs here ", name.as_str()]);
+                    let r = settings_here(self, name.as_str());
                     return match (r, dirty) {
                         (Some(a), Some(b)) => Some(union(a, b)),
                         (a, b) => a.or(b),
@@ -11251,7 +11280,7 @@ fn neo_main() -> i64 {
                 }
                 neo_rt::DESK_KEY if m.a0 == b',' as u64 => {
                     let name = front_name(&desk);
-                    if let Some(r) = run_dos(&mut desk, &["prefs here ", name.as_str()]) {
+                    if let Some(r) = settings_here(&mut desk, name.as_str()) {
                         add(r);
                     }
                 }
@@ -11491,7 +11520,7 @@ fn neo_main() -> i64 {
                                 if let Some(w) = desk.windows.iter().flatten().find(|w| w.seq == seq) {
                                     name.push(task_name(w));
                                 }
-                                if let Some(r) = run_dos(&mut desk, &["prefs here ", name.as_str()]) {
+                                if let Some(r) = settings_here(&mut desk, name.as_str()) {
                                     add(r);
                                 }
                                 desk.buttons = buttons;
