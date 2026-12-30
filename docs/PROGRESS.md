@@ -1980,19 +1980,18 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    Windows Vista/7 (2007/2009), Unity launcher (2010). About 1
    person-month. See [LOOK-AND-KIT.md](LOOK-AND-KIT.md), PB1 to PB7.
 
-34. Roots look and Root Sounds (planned 30 November 2026), steps 382 to
+34. Roots look and the 18+ Legalize corner (planned 30 November 2026), steps 382 to
    388, optional and never the default; **reserved for the end of the
    distro roadmap** (owner, 3 December 2026: coded last, all decisions
-   accepted, remind the owner then; the Root Sounds pack stays out of
-   the ISO): 382 Roots look (red, gold, green
+   accepted, remind the owner then): 382 Roots look (red, gold, green
    stripes, vinyl black, sand, palm wood, record-crate icons, three
    backdrops, own sounds); 383 turntable skin for Gramophone; 384 Dijana
    Roots variant and the empty guest slot; 385 Neo DOS eggs `ONELOVE`,
    `ROOTS`, `DUB`, `SKANK`, `IRIE`; 386 *Dub waves* screen saver and
-   start sound; 387 Root Sounds pack format (separate, non-GPL, outside
-   the base ISO, only with LTDFM Music Global's written permission,
-   credits in About and Sound, off switch, `LEGALIZE` egg inside the
-   pack only, as decided); 388 demo tab and video at a milestone. Inspired
+   start sound; 387 Roots sounds (ours and the owner's own) and
+   the 18+ Legalize corner (`LEGALIZE` with a link to the compilation,
+   adult accounts only, off by default; changed 30 December 2026, no
+   label pack and no permission to wait for); 388 demo tab and video at a milestone. Inspired
    by: Rastafarian red, gold and green (Jamaica, from the 1930s), sound
    system culture (Jamaica, 1950s on), `fortune` (Unix, 1979), *After
    Dark* (Mac, 1989). About 7 person-months. See
@@ -2035,8 +2034,7 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    (2007), Blockly (2012), DRAKON (1986), FreeMind (2000), Statecharts
    (1987). About 16 person-months. See [NEO-BASIC.md](NEO-BASIC.md),
    sections 9 to 11, and [DREAMCATCHER.md](DREAMCATCHER.md).
-37. Strategy shelf, games that need your own files and the LTDFM
-   soundtrack pack (planned 30 November 2026), steps 560 to 565, no new
+37. Strategy shelf and games that need your own files (planned 30 November 2026), steps 560 to 565, no new
    programs (Arcade grows): 560 free strategy games through Flatpak
    (Freeciv, OpenTTD with OpenGFX/OpenSFX/OpenMSX, UFO: Alien Invasion,
    FreeOrion, Widelands, Warzone 2100, Hedgewars) with licence check;
@@ -2046,9 +2044,8 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    copy into `DOCS:Games/`, re-check after updates; also for OpenApoc,
    Pyskool, ROMs and BIOS files); 563 OpenRA with its own freeware
    content assistant; 564 the strategy shelf in the Arcade Hall with
-   help pages and DeLorean saves; 565 LTDFM soundtrack pack as a
-   separate optional package, only after a written agreement with the
-   publisher. Inspired by: OpenXcom (2010 on), the MAME ROM audit (1997
+   help pages and DeLorean saves; 565 (a label soundtrack pack) dropped
+   on 30 December 2026. Inspired by: OpenXcom (2010 on), the MAME ROM audit (1997
    on), OpenRA (2010 on), OpenTTD free base sets (year to be checked),
    licensed soundtracks in Wipeout (Psygnosis, 1995). About 5
    person-months. See [GAMES.md](GAMES.md).
@@ -2616,7 +2613,7 @@ fly").
 The owner gave the Rasta/Reggae look priority for the next test build (spec: RASTA-THEME.md, PR #126).
 
 - A third look on the same palette record as the ICE Look: sand windows, palm-wood lines, a vinyl-black to wood desk, a gold Bar; red, gold and green only as three thin stripes under each title bar and on top of the Bar, never as a flag. `SETENV look roots` (or `rasta`, `reggae`); **Win+L** goes Neo Silver → ICE → Roots → Neo Silver. Never the default.
-- Neo DOS eggs: `ONELOVE` (a record and "One love. Neo is for everyone."), `ROOTS` (a tree whose roots are the volumes, and a folk saying), `DUB` (echo), `SKANK` (the off-beat), `IRIE`. Our own lines and folk sayings only; no lyrics, nothing about legalisation (that stays in the optional Root Sounds pack, step 387).
+- Neo DOS eggs: `ONELOVE` (a record and "One love. Neo is for everyone."), `ROOTS` (a tree whose roots are the volumes, and a folk saying), `DUB` (echo), `SKANK` (the off-beat), `IRIE`. Our own lines and folk sayings only; no lyrics, nothing about legalisation (that is the 18+ corner, step 387).
 - Not yet: the turntable skin (383), Dijana Roots (384), the Dub waves screen saver and start sound (386), the backdrops and icons.
 - Inspired by: the red, gold and green of Rastafarian culture (Jamaica, from the 1930s), Jamaican sound system culture (1950s on), `fortune` (Unix, 1979), the dub echo of King Tubby and Lee "Scratch" Perry (Jamaica, 1970s).
 ## Steps 382 to 384: Roots backdrops, the Gramophone and Dijana Roots (3 December 2026)
@@ -2630,7 +2627,7 @@ The rest of the Roots look for the next test build (spec: RASTA-THEME.md); the o
 | 384 | **Dijana Roots**: a knitted red, gold and green cap, round sunglasses and headphones, one overlay moved with her head over all 12 frames (scripts/make-dijana-roots.py, assets/dijana/pixel/dijana-roots-sheet*.png, assets/dijana/svg/dijana-roots.svg), also on the Bar's head. She nods one pixel on the beat (75 a minute) while a record plays, not while she sleeps. The guest slot beside the turntable stays empty (named `roots-guest` since 10 December 2026; the Snake was dropped on 5 December) | Win+L to Roots; play the record |
 
 - The Neo menu has eight items now; the kernel's self-test and boot test 12 click lower for About. Boot test: in the Roots look GRAB shows the Gramophone's plinth and no Neo Silver at the top of the desk.
-- Not yet: sound (HD audio driver, then the owner's instrumentals), *Reduced motion* (with Settings), *Dub waves* (386), Root Sounds (387), demo and video (388).
+- Not yet: sound (HD audio driver, then the owner's instrumentals), *Reduced motion* (with Settings), *Dub waves* (386), the Roots sounds and the 18+ corner (387), demo and video (388).
 - Inspired by: Jamaican sound system culture (1950s on), record shop crates and 7-inch singles, the turntable in Winamp skins (Windows, 1997 on), the setting-sun posters of the 1970s and 1980s.
 
 ## Fixes from the Roots test (3 December 2026)

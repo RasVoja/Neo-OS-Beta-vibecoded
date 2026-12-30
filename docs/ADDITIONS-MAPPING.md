@@ -40,7 +40,7 @@ There are no separate ROADMAP-1.1 or ROADMAP-1.2 files; 1.1 and 1.2 live in ROAD
 
 **Answer for the review:** yes, everything the owner approved on 3 December 2026 is in the roadmap (572 to 581, SR and EN). What is missing is **FEATURES.md**: eight of the ten approved steps (573 to 581 without 572) are not listed there. Only the concept hardware has no step, as intended.
 
-Two old references in ADDITIONS-REVIEW are out of date: "Theme Central 382 to 385" is now **439** (382 to 388 are Roots), and "Meter gauges 387" is now Root Sounds (387). Theme Central (439) is also missing from FEATURES.md.
+Two old references in ADDITIONS-REVIEW are out of date: "Theme Central 382 to 385" is now **439** (382 to 388 are Roots), and "Meter gauges 387" is now the Roots sounds and the 18+ corner (387). Theme Central (439) is also missing from FEATURES.md.
 
 ## 2. Other docs: features in prose with no step
 
@@ -119,7 +119,7 @@ The owner asked: *"Add everything to roadmap that has no step, plus re-check aft
 
 | What was found | What was done |
 | --- | --- |
-| No planned feature is left without a step | Nothing new to number. The last numbers are still 1436 to 1441 (icon sets); next free step **1442** (1453 after the LumaOS steps 1442 to 1451 and step 1452 of the same day) |
+| No planned feature is left without a step | Nothing new to number. The last numbers are still 1436 to 1441 (icon sets); next free step **1442** (1476 after the other plans of the same day: 1442 to 1451 LumaOS, 1452, 1453 to 1475) |
 | **1402 repeated 1037** (the personal adapter for the Neo Assistant was numbered twice, on 23 and 25 December 2026) | Merged into **1037** (3 pm, planned for 1.2); 1402 stays empty; the 25 December size note is corrected (1.2 grows by 3 pm, not 5) |
 | Old "no step" lines in ADVANCED (Amithlon), BASIC-EXPORT-PROPOSAL (Neo in a browser tab, Player on AROS), BRAIN (the adapter) and ADDITIONS-REVIEW (Warp3D) | Now point to 1399, 1400, 1401, 1037 and 580 with 1003 to 1011 (SR and EN) |
 | Four open pull requests could not merge because main moved on (same lines changed): #210 BOOPSI, #234 Sculpt OS 779 to 785, #247 Knowledge Library in FEATURES, #291 next free step | main merged into each, both sides kept: #234 brings 779 to 785 and SCULPT.md into main, #247 the FEATURES 3h section, #210 the decision note in `LIBS:` with 1327 to 1329, #291 now points to the current next free step |

@@ -352,6 +352,9 @@ pub fn set_output(word: &str) -> String {
         "line" => OUT_LINE,
         "front" => OUT_FRONT,
         "digital" => OUT_DIGITAL,
+        "hdmi" if !crate::hdmiaudio::allowed() => {
+            return String::from("error hdmi sound is off for now; line out plays\n");
+        }
         "hdmi" => PREF_HDMI,
         "auto" | "" => 0,
         _ => return String::from("error words: auto, line, front, hdmi\n"),

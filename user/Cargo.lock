@@ -67,6 +67,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "nanomp3-core"
+version = "0.2.0"
+
+[[package]]
 name = "neo-25dgui"
 version = "0.1.0"
 
@@ -164,6 +168,9 @@ version = "0.1.0"
 [[package]]
 name = "neo-wave"
 version = "0.1.0"
+dependencies = [
+ "nanomp3-core",
+]
 
 [[package]]
 name = "neo-zim"

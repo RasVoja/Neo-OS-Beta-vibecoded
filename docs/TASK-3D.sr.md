@@ -116,7 +116,7 @@ Neo ne briše razliku fajl/program, ali je **sklanja sa puta**: korisnik radi sa
 
 | # | Posao | Kako izgleda |
 |---|---|---|
-| D1 | **Spot za pesmu** (LTDFM) | DreamCatcher: zadatak "Spot". Iz Gramofona prevučeš pesmu, iz foldera omot ploče. U NeoFilm-u *uđeš u snimak*, pokažeš mišem mesto i kažeš "seci ovde". Kraj: izvoz MP4, zadatak gotov, izveštaj |
+| D1 | **Spot za pesmu** (vlasnikovu) | DreamCatcher: zadatak "Spot". Iz Gramofona prevučeš pesmu, iz foldera omot ploče. U NeoFilm-u *uđeš u snimak*, pokažeš mišem mesto i kažeš "seci ovde". Kraj: izvoz MP4, zadatak gotov, izveštaj |
 | D2 | **Referat o Tesli** (škola) | Zadatak iz šablona. Pitaj Neo (offline) predloži plan, DreamCatcher ga pretvori u kostur u Quill-u. Slike *uđeš i iseci* na licu mesta. Kraj: PDF i pošalji nastavniku |
 | D3 | **Slike sa puta** | Traka: "smanji ove slike na pola i pošalji Marku". Neo pokaže plan (14 slika, 48 MB › 9 MB, Pismo, primalac Marko), ti klikneš *Uradi*, posle *Poništi* radi |
 | D4 | **Dečja priča** (Dečja soba) | Krupni čvorovi i nalepnice, glasom "dodaj mačku ovde", štampa |

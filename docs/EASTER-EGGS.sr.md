@@ -191,7 +191,7 @@ Uz uključen **Spectrum Look** ([THEMES.sr.md](THEMES.sr.md), Z9), `CLASH` u Neo
 
 ## Korenje egg-ovi: ONELOVE, ROOTS, DUB, SKANK, IRIE (dodato 30. novembra 2026)
 
-U svakom izgledu Neo DOS odgovara na `ONELOVE` (ASCII ploča koja se vrti i *"One love. Neo je za svakoga."*), `ROOTS` (ASCII drvo čiji su koreni stablo tekuće fascikle), `DUB` (sledeća tri reda imaju eho), `SKANK` (Dijana pleše na slabom delu takta) i `IRIE`. Čuvar ekrana *Dub talasi* i kratak skank zvuk starta dolaze uz izgled Korenje. `LEGALIZE` nije u osnovnom sistemu; može da postoji samo u opcionom paketu Root Sounds ako vlasnik tako odluči. Detalji i rizici: [RASTA-THEME.sr.md](RASTA-THEME.sr.md). **Inspirisano:** `fortune` (Unix, 1979), dub eho King Tubby-ja i Lee "Scratch" Perry-ja (Jamajka, 1970-e). Koraci 385 i 386.
+U svakom izgledu Neo DOS odgovara na `ONELOVE` (ASCII ploča koja se vrti i *"One love. Neo je za svakoga."*), `ROOTS` (ASCII drvo čiji su koreni stablo tekuće fascikle), `DUB` (sledeća tri reda imaju eho), `SKANK` (Dijana pleše na slabom delu takta) i `IRIE`. Čuvar ekrana *Dub talasi* i kratak skank zvuk starta dolaze uz izgled Korenje. `LEGALIZE` je egg 18+: samo nalozi odraslih, kad se uključi kutak Legalizuj, sa linkom ka kompilaciji *Legalizuj 2026*. Detalji i rizici: [RASTA-THEME.sr.md](RASTA-THEME.sr.md). **Inspirisano:** `fortune` (Unix, 1979), dub eho King Tubby-ja i Lee "Scratch" Perry-ja (Jamajka, 1970-e). Koraci 385 i 386.
 
 ## Drug Robi i petogodišnji plan (dodato 30. novembra 2026)
 

@@ -272,7 +272,7 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 
 **Time Traveller, easy keeping of your data, a trip through time:** backup and restore drawn as our own retro-futuristic car that drives into the future while it backs up and turns into a Victorian time machine (after H. G. Wells, 1895) when it restores. The name was DeLorean in the plan; it is not used because it is a protected mark. One file that any system can open holds your settings, documents and Desk, never the system; restoring shows the date and a preview of the past, asks twice and keeps a return ticket. Help grows too: one search for the whole OS, a first-start tutorial and *If you are coming from…* pages for Windows, Mac, Linux, Amiga and the 8-bit classics; a pointer you always see, in three sizes; a quick language switch by the clock. Plan: steps 361 to 374 ([docs/BACKUP.md](docs/BACKUP.md), [docs/HELP.md](docs/HELP.md)).
 
-**Roots, a Rasta and Reggae look (optional):** red, gold and green stripes on vinyl black, a turntable in Gramophone, Dijana in sunglasses, the *Dub waves* screen saver and the Neo DOS eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK` and `IRIE`. Never the default. Songs from Root Label / LTDFM Music Global may come later as a separate, non-GPL Root Sounds pack, only with the label's written permission ([docs/RASTA-THEME.md](docs/RASTA-THEME.md), steps 382 to 388).
+**Roots, a Rasta and Reggae look (optional):** red, gold and green stripes on vinyl black, a turntable in Gramophone, Dijana in sunglasses, the *Dub waves* screen saver and the Neo DOS eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK` and `IRIE`. Never the default. The sounds are ours and the owner's own; the Legalize theme is an 18+ corner with a link to the compilation, adult accounts only ([docs/RASTA-THEME.md](docs/RASTA-THEME.md), steps 382 to 388).
 
 ## Learning with Neo
 
@@ -360,3 +360,5 @@ These documents were written before the system and the concept were separated, s
 ## Licence
 
 Neo Boing Platinum OS is free software under the GNU General Public License, version 3 or (at your option) any later version. See [LICENSE](LICENSE).
+
+Third-party code kept in the tree under its own licence: `user/vendor/nanomp3-core` (the MP3 decoder in Gramophone, a Rust port of minimp3 by Robert B. Langer, MIT or Apache-2.0); the fonts in `system/fonts/` (see `LICENCES.txt` there).

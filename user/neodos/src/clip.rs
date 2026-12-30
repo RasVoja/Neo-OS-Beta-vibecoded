@@ -29,6 +29,16 @@ pub fn last_done(n: usize) {
     unsafe { LAST_LEN = n.min(8192) };
 }
 
+/// The whole output of the last typed command (CLIP LAST's text).
+pub fn last_text() -> &'static str {
+    let (buf, n) = unsafe { (&*core::ptr::addr_of!(LAST), LAST_LEN) };
+    let mut n = n.min(buf.len());
+    while n > 0 && core::str::from_utf8(&buf[..n]).is_err() {
+        n -= 1;
+    }
+    core::str::from_utf8(&buf[..n]).unwrap_or("")
+}
+
 pub(crate) fn get() -> &'static str {
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(BUF) };
     buf[..4].copy_from_slice(b"get\0");

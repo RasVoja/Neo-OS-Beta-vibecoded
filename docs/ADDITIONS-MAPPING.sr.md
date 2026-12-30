@@ -40,7 +40,7 @@ Posebni fajlovi ROADMAP-1.1 i ROADMAP-1.2 ne postoje; 1.1 i 1.2 su u ROADMAP-1.0
 
 **Odgovor za pregled:** da, sve što je vlasnik odobrio 3. decembra 2026 je u roadmapu (572 do 581, SR i EN). Nedostaje **FEATURES**: osam od deset odobrenih koraka (573 do 581 bez 572) tamo nije navedeno. Samo koncept hardver nema korak, kako je i dogovoreno.
 
-Dve stare reference u ADDITIONS-REVIEW su zastarele: "Centrala tema 382 do 385" je sada **439** (382 do 388 su Roots), a "Meter manometri 387" je sada Root Sounds (387). Centrala tema (439) takođe nedostaje u FEATURES.
+Dve stare reference u ADDITIONS-REVIEW su zastarele: "Centrala tema 382 do 385" je sada **439** (382 do 388 su Roots), a "Meter manometri 387" je sada zvuci Korenja i kutak 18+ (387). Centrala tema (439) takođe nedostaje u FEATURES.
 
 ## 2. Ostali docs: funkcije opisane u tekstu bez koraka
 
@@ -119,7 +119,7 @@ Vlasnik je tražio: *"Dodaj u roadmap sve što nema korak, pa ponovo proveri."* 
 
 | Šta je nađeno | Šta je urađeno |
 | --- | --- |
-| Nijedna planirana funkcija nije ostala bez koraka | Ništa novo za numerisanje. Poslednji brojevi su i dalje 1436 do 1441 (setovi ikona); sledeći slobodan korak **1442** (1453 posle LumaOS koraka 1442 do 1451 i koraka 1452 istog dana) |
+| Nijedna planirana funkcija nije ostala bez koraka | Ništa novo za numerisanje. Poslednji brojevi su i dalje 1436 do 1441 (setovi ikona); sledeći slobodan korak **1442** (1476 posle drugih planova istog dana: 1442 do 1451 LumaOS, 1452, 1453 do 1475) |
 | **1402 je ponavljao 1037** (lični adapter za Neo asistenta dobio je broj dva puta, 23. i 25. decembra 2026) | Spojen u **1037** (3 č-m, planirano za 1.2); 1402 ostaje prazan; beleška o veličini od 25. decembra je ispravljena (1.2 raste za 3 č-m, ne 5) |
 | Stare linije "bez koraka" u ADVANCED (Amithlon), BASIC-EXPORT-PROPOSAL (Neo u kartici pregledača, Player na AROS-u), BRAIN (adapter) i ADDITIONS-REVIEW (Warp3D) | Sada upućuju na 1399, 1400, 1401, 1037 i 580 sa 1003 do 1011 (SR i EN) |
 | Četiri otvorena pull requesta nisu mogla u merge jer je main otišao dalje (iste linije menjane): #210 BOOPSI, #234 Sculpt OS 779 do 785, #247 Biblioteka znanja u FEATURES, #291 sledeći slobodan korak | main spojen u svaki, obe strane sačuvane: #234 donosi 779 do 785 i SCULPT u main, #247 odeljak FEATURES 3h, #210 belešku o odluci u `LIBS:` sa 1327 do 1329, #291 sada upućuje na tekući sledeći slobodan korak |

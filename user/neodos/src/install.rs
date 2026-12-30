@@ -1139,8 +1139,8 @@ const KERNEL_LINES: [(&str, &str); 9] = [
             "Neo nije instaliran na ovom disku (INSTALL CHECK; INSTALL DO ga instalira)",
         ),
         (
-            "Neo is installed. Take the stick out and restart; the firmware starts Neo first, and Neo's menu offers Windows (10 seconds to choose).",
-            "Neo je instaliran. Izvadi stik i restartuj; firmver prvo pokreće Neo, a Neo meni nudi i Windows (10 sekundi za izbor).",
+            "Neo is installed. Take the stick out and restart; the firmware starts Neo first. Windows: the firmware's boot menu (F11), or DUALBOOT WINDOWS from Neo.",
+            "Neo je instaliran. Izvadi stik i restartuj; firmver prvo pokreće Neo. Windows: meni firmvera (F11) ili DUALBOOT WINDOWS iz Nea.",
         ),
         (
             "Neo is installed. Windows still starts by itself, as before. To start Neo: the firmware's boot menu (F11 on ASRock and ASUS, F12 or F8 elsewhere) and \"Neo Boing Platinum OS\", or in Neo DUALBOOT FIRST NEO to make Neo the default (DUALBOOT FIRST WINDOWS takes it back).",
@@ -1344,7 +1344,8 @@ pub fn dualboot(shell: &Shell, arg: &str) {
     }
     // DUALBOOT FIRST NEO|WINDOWS (step 683): which system the firmware starts
     // by itself. Windows first keeps BitLocker's measurements as Windows
-    // expects them; Neo first shows Neo's menu, which offers Windows.
+    // expects them; Neo first shows Neo's menu (no Windows row since 2026-12-27:
+    // Windows started from it asks for the BitLocker key).
     let mut w = a.split_whitespace();
     if w.next().is_some_and(|x| x.eq_ignore_ascii_case("first") || x.eq_ignore_ascii_case("prvi")) {
         let which = w.next().unwrap_or("");
@@ -1430,8 +1431,8 @@ pub fn dualboot(shell: &Shell, arg: &str) {
     println!(
         "  1. {}",
         tr(
-            "Neo prvi u UEFI redu: Neo meni nudi Windows (bootmgfw.efi, potpisan, radi i sa Secure Boot-om) i Linux. Ako ga Windows update pomeri, Neo to vidi i nudi popravku.",
-            "Neo first in the UEFI order: Neo's menu offers Windows (bootmgfw.efi, signed, works with Secure Boot too) and Linux. If a Windows update moves it, Neo notices and offers to fix it."
+            "Neo prvi u UEFI redu: Windows pokreće firmver (F11 ili DUALBOOT WINDOWS), da BitLocker ne traži ključ. Ako ga Windows update pomeri, Neo to vidi i nudi popravku.",
+            "Neo first in the UEFI order: the firmware starts Windows (F11 or DUALBOOT WINDOWS), so BitLocker does not ask for its key. If a Windows update moves it, Neo notices and offers to fix it."
         )
     );
     println!(
