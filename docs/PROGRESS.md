@@ -4416,6 +4416,18 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 79 of 30 December 2026: renaming in the Drawer with F2 (617, K33)
+
+Block 5 of the plan from 5 % to 10 % (window base, 617 to 619 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Edit in place (617, K33) | in the Drawer, F2 (or the right-click menu's *Rename*) lets you type a new name right there; Enter renames, Esc keeps the old one, UNDO brings it back | the same RENAME as Neo DOS (same volume, never over a file that is there); the folder stays, only the name changes; space, `/` and `:` are not taken |
+
+- Where: `user/neodos/src/drawer.rs`; REAL-PC-TEST 4fa.
+- Tested in QEMU: F2 on *pismo.txt*, Backspace, `md`, Enter renamed it to *pismomd* and the Drawer showed the new name (screen pictures r79-*). Not tested: Esc, the menu entry, UNDO after it (they use code that was tested). Not done: F2 in Cabinet Pro and DreamCatcher lists, column widths, tabs and ToolBar by drag (617 rest).
+- About 40 h (code 20, docs and test 20; 0.25 person-months), counted toward 1.0. Running total about 275.49 person-months, 5.15 % of 5 350.
+
 ## Round 78 of 30 December 2026: an image to a USB stick, checked (763)
 
 Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).

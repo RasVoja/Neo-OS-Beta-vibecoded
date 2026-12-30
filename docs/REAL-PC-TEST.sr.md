@@ -605,6 +605,21 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fa. Preimenovanje u Fioci tasterom F2 (30. decembar 2026, runda 79)
+
+Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `WRITE DH0:pismo.txt zdravo`, pa `DRAWER DH0: GO` | Fioka sa *pismo.txt* među ikonama |
+| 2 | Klikni jednom na *pismo.txt*, pritisni F2 | red stanja kaže *Novo ime: pismo.txt* i ime je uokvireno (slika) |
+| 3 | Četiri puta Backspace, ukucaj `md`, Enter | Neo DOS pokazuje *Renamed DH0:pismo.txt to DH0:pismomd*; ikona ima novo ime |
+| 4 | Opet F2, pa Esc | staro ime ostaje |
+| 5 | Desni klik na ikonu › *Preimenuj (F2)* | isto kao 2 |
+| 6 | `UNDO` u Neo DOS-u | staro ime se vraća |
+
+Isto kao lista: 1) Fioka; 2) F2; 3) Enter preimenuje; 4) Esc ostavlja; 5) stavka menija; 6) UNDO.
+
 ## 4ez. Upis slike na USB stik (30. decembar 2026, runda 78)
 
 Oko 5 minuta. **Koristi rezervni stik: sve na njemu se briše.** Dva stika: jedan sa slikom (FAT32, sa Windows-a), drugi na koji se piše.

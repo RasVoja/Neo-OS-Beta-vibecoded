@@ -63,6 +63,10 @@ static mut SHOWN: usize = 0;
 static mut MORE: bool = false;
 static mut VOL: usize = 0;
 static mut QUIET: bool = false;
+/// F2 rename in place (step 617, K33): the new name while it is typed.
+static mut EDIT: [u8; 64] = [0; 64];
+static mut EDIT_LEN: usize = 0;
+static mut EDITING: Option<usize> = None;
 
 fn win() -> &'static mut Option<Window> {
     // Neo DOS runs one command at a time: the Drawer is used only here.
@@ -252,13 +256,14 @@ fn go(shell: &Shell) -> Option<Txt> {
     println!(
         "{}",
         tr(
-            "Fioka: strelice biraju, Enter otvara, H skriveni (F3), N beleške (F4), L veza, desni klik meni, Esc nazad.",
-            "Drawer: arrows choose, Enter opens, H hidden (F3), N notes (F4), L link, right click menu, Esc back."
+            "Fioka: strelice biraju, Enter otvara, F2 preimenuje, H skriveni (F3), N beleške (F4), L veza, desni klik meni, Esc nazad.",
+            "Drawer: arrows choose, Enter opens, F2 renames, H hidden (F3), N notes (F4), L link, right click menu, Esc back."
         )
     );
     let t = |sr: &'static str, en: &'static str| if crate::dos_lang() >= 2 { sr } else { en };
     let entries = [
-        Entry::new(t("Otvori", "Open"), "Enter").then_line(),
+        Entry::new(t("Otvori", "Open"), "Enter"),
+        Entry::new(t("Preimenuj", "Rename"), "F2").then_line(),
         Entry::new(t("Skriveni fajlovi", "Hidden files"), "H"),
         Entry::new(t("Beleške", "Notes"), "N"),
         Entry::new(t("Kopiraj vezu", "Copy link"), "L").then_line(),
@@ -266,7 +271,7 @@ fn go(shell: &Shell) -> Option<Txt> {
         Entry::new(t("Podešavanja ovog programa", "Settings of this program"), "Win+,"),
         Entry::new(t("Nazad u Neo DOS", "Back to Neo DOS"), "Esc"),
     ];
-    let keys: [&[u8]; 6] = [b"\r", b"h", b"n", b"l", b"\0\x00", b"q"];
+    let keys: [&[u8]; 7] = [b"\r", b"\x1bOQ", b"h", b"n", b"l", b"\0\x00", b"q"];
     let colors = Colors { page: PAGE, ink: INK, muted: 0x707070, accent: 0x2F6FB0, line: 0xA0A0A0 };
     let mut ctx = crate::ctxrun::Ctx::new();
     let mut esc = 0u8;
@@ -287,6 +292,38 @@ fn go(shell: &Shell) -> Option<Txt> {
                 continue;
             }
             let (sel, shown) = unsafe { (SEL, SHOWN) };
+            // Typing a new name (F2): letters go into it, Enter renames,
+            // Esc leaves the old name.
+            if let (Some(k), Event::Key(c)) = (unsafe { EDITING }, &e) {
+                let c = *c;
+                let buf = unsafe { &mut *core::ptr::addr_of_mut!(EDIT) };
+                let len = unsafe { &mut *core::ptr::addr_of_mut!(EDIT_LEN) };
+                match c {
+                    b'\r' | b'\n' => {
+                        unsafe { EDITING = None };
+                        rename(shell, k, core::str::from_utf8(&buf[..*len]).unwrap_or(""));
+                    }
+                    0x1B => unsafe { EDITING = None },
+                    0x7F | 0x08 => {
+                        // One letter back, a whole UTF-8 letter.
+                        while *len > 0 {
+                            *len -= 1;
+                            if buf[*len] & 0xC0 != 0x80 {
+                                break;
+                            }
+                        }
+                    }
+                    b' ' | b'/' | b':' => {}
+                    0x20.. if *len < buf.len() => {
+                        buf[*len] = c;
+                        *len += 1;
+                    }
+                    _ => {}
+                }
+                esc = 0;
+                redraw = true;
+                continue;
+            }
             let step = |by: i64| -> usize {
                 let to = sel as i64 + by;
                 if to < 0 {
@@ -329,6 +366,7 @@ fn go(shell: &Shell) -> Option<Txt> {
                     // F3 and F4 (ESC O R, ESC O S), as Cabinet Pro.
                     esc = 0;
                     match k {
+                        b'Q' if sel < shown => start_rename(sel),
                         b'R' => toggle("drawerhidden", false),
                         b'S' => toggle("drawernotes", true),
                         _ => {}
@@ -422,6 +460,51 @@ fn go(shell: &Shell) -> Option<Txt> {
         }
         neo_rt::sleep(1);
     }
+}
+
+/// F2: the name of icon `k` (without its folder) ready to be changed.
+fn start_rename(k: usize) {
+    let name = unsafe { &(&*core::ptr::addr_of!(NAMES))[k][..NLEN[k]] };
+    let base = name.rsplit(|&b| b == b'/').next().unwrap_or(name);
+    let n = base.len().min(64);
+    unsafe {
+        (&mut *core::ptr::addr_of_mut!(EDIT))[..n].copy_from_slice(&base[..n]);
+        EDIT_LEN = n;
+        EDITING = Some(k);
+    }
+}
+
+/// RENAME of icon `k` to `new` in the same folder, as Neo DOS's RENAME.
+fn rename(shell: &Shell, k: usize, new: &str) {
+    let name = unsafe { &(&*core::ptr::addr_of!(NAMES))[k][..NLEN[k]] };
+    let name = core::str::from_utf8(name).unwrap_or("");
+    let folder = name.rsplit_once('/').map_or("", |(f, _)| f);
+    if new.is_empty() || name.ends_with(new) && name.len() - new.len() == folder.len() + (!folder.is_empty()) as usize {
+        return;
+    }
+    if name.contains(' ') {
+        println!(
+            "{}",
+            tr("Ime sa razmakom preimenuj u Neo DOS-u: RENAME \"...\"", "A name with a space: rename it in Neo DOS")
+        );
+        return;
+    }
+    let vol = VOLUMES[unsafe { VOL }].0;
+    let mut arg = Txt::new();
+    arg.push(vol);
+    arg.push(":");
+    arg.push(name);
+    arg.push(" ");
+    arg.push(vol);
+    arg.push(":");
+    if !folder.is_empty() {
+        arg.push(folder);
+        arg.push("/");
+    }
+    arg.push(new);
+    println!("> RENAME {}", arg.as_str());
+    shell.rename(arg.as_str());
+    crate::usable::after_rename(shell, arg.as_str());
 }
 
 /// Turns a Drawer switch kept in ENVARC: the other way.
@@ -594,6 +677,16 @@ fn draw(shell: &Shell, arg: &str) {
             &mut status,
             format_args!("  {} {}", kept_back, tr("skrivenih (HIDDEN ON)", "hidden (HIDDEN ON)")),
         );
+    }
+    if let Some(k) = unsafe { EDITING } {
+        // F2: the new name in the status line, the icon framed.
+        status = Txt::new();
+        status.push(tr("Novo ime: ", "New name: ").as_str());
+        status.push(unsafe { core::str::from_utf8(&(&*core::ptr::addr_of!(EDIT))[..EDIT_LEN]).unwrap_or("") });
+        status.push("_   ");
+        status.push(tr("Enter preimenuje, Esc ostavlja", "Enter renames, Esc keeps it").as_str());
+        let (cx, cy) = (4 + (k as i32 % COLS) * CELL_W, 4 + (k as i32 / COLS) * CELL_H);
+        c.frame(cx + 1, cy + 52, CELL_W - 2, 14, 0x2F6FB0);
     }
     c.rect(0, H - 20, W, 20, 0xD0D0D0);
     c.text(6, H - 16, status.as_str(), 1, INK);
