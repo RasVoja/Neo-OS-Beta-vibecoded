@@ -73,7 +73,7 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 55] = [
+const PREFS: [Pref; 56] = [
     // Step 1379: the awards' one switch (Prefs › User and profiles › Awards).
     p(
         PROFILE,
@@ -457,6 +457,18 @@ const PREFS: [Pref; 55] = [
         "",
         "STARTUP LIST, STARTUP OFF|ON|REMOVE <n>, STARTUP ADD <line>",
         "startup start pokretanje user-startup autostart",
+        false,
+    ),
+    // Round 74, step 770: the Startup Editor's page for event scripts.
+    p(
+        START,
+        (
+            "Skripte događaja (start, mreža, stik, gašenje, čuvar)",
+            "Event scripts (start, network, stick, shutdown, saver)",
+        ),
+        "",
+        "EVENTS, EVENTS ON|OFF, EVENTS EDIT <event>, EVENTS TEST <event>",
+        "events dogadjaji skripte scripts on-start on-blank cuvar saver",
         false,
     ),
     // Step 255: the Caretaker's Cleaning.

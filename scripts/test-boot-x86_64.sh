@@ -2416,7 +2416,9 @@ tz Europe/Belgrade
 date
 echo echo Zdravo od starta >dh0:s/on-start
 echo echo Laku noc >dh0:s/on-shutdown
+echo echo Cuvar krenuo >dh0:s/on-blank
 events
+events fire blank
 endcli
 '
 boot "neo.shell"
@@ -2426,6 +2428,10 @@ expect "^default  *10.0.2.2  *lan0"
 expect "^Saved tz=Europe/Belgrade to ENVARC:"
 expect "^20[0-9-]* [0-9:]* CES*T (local)"
 expect "^  start     DH0:s/on-start     has a script"
+# Round 74 (step 770): the blank event, as the desk calls it when the saver starts.
+expect "^  blank     DH0:s/on-blank     has a script"
+expect "^Event blank (DH0:s/on-blank)"
+expect "^Cuvar krenuo$"
 expect "^Event shutdown (DH0:s/on-shutdown)"
 expect "^Laku noc$"
 input='endcli

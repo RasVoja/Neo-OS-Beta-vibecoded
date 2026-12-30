@@ -605,6 +605,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ev. Skripte događaja u Podešavanjima i događaj čuvara ekrana (30. decembar 2026, runda 74)
+
+Oko 3 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PREFS WINDOW screen` (ili Podešavanja › Ekran i napajanje) | redovi *Skripte događaja* (prekidač), *Skripte događaja: spisak* i *Skripta kad krene čuvar* (slika) |
+| 2 | *Skripta kad krene čuvar* › Otvori (ili `EVENTS EDIT blank`) | Pero otvara DH0:s/on-blank sa kratkim primerom u komentarima |
+| 3 | Dopiši red `ECHO čuvar je krenuo`, Esc, pa `SAVER STARS` i `SAVER TEST` | čuvar ekrana krene, a u Neo DOS-u piše *Događaj blank* i *čuvar je krenuo* |
+| 4 | Prekidač *Skripte događaja* na Isključeno, pa opet `SAVER TEST` | čuvar krene, skripta se ne pokreće |
+| 5 | `EVENTS` | pet redova: start, network, stick, shutdown, blank |
+
+Isto kao lista: 1) strana u Podešavanjima; 2) EVENTS EDIT; 3) događaj čuvara; 4) prekidač gasi; 5) EVENTS.
+
 ## 4eu. Zaključan ekran sa skrivenim porukama, cela poruka u ostavu (26. decembar 2026, runda 73)
 
 Oko 2 minuta.

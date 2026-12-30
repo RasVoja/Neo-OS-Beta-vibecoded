@@ -4416,6 +4416,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 74 of 30 December 2026: the event scripts' page and the blank event (770)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The Startup Editor's page (770) | Prefs › Screen and power: a switch for event scripts, their list, and *Script when the saver starts* | the controls type `EVENTS ON|OFF`, `EVENTS`, `EVENTS EDIT blank`; also in `PREFS screen` |
+| Edit a script (770) | the script opens in Quill, with a short example the first time | `EVENTS EDIT <event>` (SR `UREDI`) |
+| The blank event (770) | a script of yours runs when the screen saver starts | `DH0:s/on-blank`; Neo DOS tells the desk whether it exists (`MENU_PREFS` key 15), the desk types `EVENTS FIRE blank` only then |
+
+- Where: `user/neodos/src/events.rs`, `prefs.rs`, `main.rs`, `user/display/src/main.rs`, `savers.rs`; REAL-PC-TEST 4ev; boot test fires the blank event.
+- Tested in QEMU: `SAVER STARS` and `SAVER TEST` ran DH0:s/on-blank and the saver stayed on; the Prefs page with the three rows; `EVENTS EDIT blank` opened Quill with the example (screen pictures). Not done: the battery-low event (it needs ACPI's battery methods, which Neo does not run yet); the switch's Off was not clicked in QEMU.
+- About 50 h (code 30, docs and test 20; 0.31 person-months), counted toward 1.0. Running total about 274.2 person-months, 5.13 % of 5 350.
+
 ## Round 73 of 26 December 2026: hidden messages on the lock screen (768), the whole message (771), the lock fixed
 
 Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).

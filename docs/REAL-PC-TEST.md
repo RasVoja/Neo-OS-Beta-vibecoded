@@ -605,6 +605,20 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ev. Event scripts in Prefs and the screen saver's event (30 December 2026, round 74)
+
+About 3 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `PREFS WINDOW screen` (or Prefs › Screen and power) | the rows *Event scripts* (a switch), *Event scripts: the list* and *Script when the saver starts* (picture) |
+| 2 | *Script when the saver starts* › Open (or `EVENTS EDIT blank`) | Quill opens DH0:s/on-blank with a short example in comments |
+| 3 | Add the line `ECHO the saver started`, Esc, then `SAVER STARS` and `SAVER TEST` | the saver starts, and Neo DOS shows *Event blank* and *the saver started* |
+| 4 | The *Event scripts* switch to Off, then `SAVER TEST` again | the saver starts, the script does not run |
+| 5 | `EVENTS` | five rows: start, network, stick, shutdown, blank |
+
+Same as a list: 1) the page in Prefs; 2) EVENTS EDIT; 3) the saver's event; 4) the switch stops it; 5) EVENTS.
+
 ## 4eu. The lock screen with hidden messages, the whole message to the clipboard (26 December 2026, round 73)
 
 About 2 minutes.

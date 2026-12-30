@@ -4094,6 +4094,10 @@ fn menu_item((px, py): (i32, i32)) -> Option<usize> {
 /// ends (also on an early return) the corners are put back and the arc's
 /// edge is drawn.
 /// `MENU SET ROUND OFF` keeps the menus square in every look.
+/// Event scripts allowed (`EVENTS ON`), and a script for the screen
+/// saver's start in DH0:s/on-blank (round 74, step 770).
+static EVENTS_ON: AtomicBool = AtomicBool::new(true);
+static BLANK_EVENT: AtomicBool = AtomicBool::new(false);
 static MENU_ROUND: AtomicBool = AtomicBool::new(true);
 struct Rounded<'a> {
     s: &'a Screen,
@@ -5365,6 +5369,10 @@ const HUB_CTLS: [&[Ctl]; 9] = [
         Ctl::Slider(("Čuvar ekrana posle", "Screen saver after"), 6, 1, 30, "setenv save saverwait ", ("min", "min")),
         Ctl::Open(("Energija", "Energy"), "energy"),
         Ctl::Open(("Brzina starta", "Start speed"), "speed budget"),
+        // Round 74, step 770: the Startup Editor's page for event scripts.
+        Ctl::Switch(("Skripte događaja", "Event scripts"), 26, "events on", "events off"),
+        Ctl::Open(("Skripte događaja: spisak", "Event scripts: the list"), "events"),
+        Ctl::Open(("Skripta kad krene čuvar", "Script when the saver starts"), "events edit blank"),
     ],
     &[
         Ctl::Open(("Uređaji", "Devices"), "hw"),
@@ -5479,6 +5487,7 @@ fn prefs_now(id: u8) -> Option<u64> {
         23 => b(&DESK_ICONS_ON),
         24 => Some(BAR_SEE.load(Ordering::Relaxed)),
         25 => b(&MENU_ROUND),
+        26 => b(&EVENTS_ON),
         _ => None,
     }
 }
@@ -5515,6 +5524,12 @@ fn menu_setting(key: u64, v: u64) {
         13 => BAR_SEE.store(v.min(80), Ordering::Relaxed),
         // Step 696 (the rest): rounded menus, on or square.
         14 => MENU_ROUND.store(v != 0, Ordering::Relaxed),
+        // Round 74 (step 770): Neo DOS says whether event scripts are on
+        // (bit 0) and whether DH0:s/on-blank waits for the saver (bit 1).
+        15 => {
+            EVENTS_ON.store(v & 1 != 0, Ordering::Relaxed);
+            BLANK_EVENT.store(v & 2 != 0, Ordering::Relaxed);
+        }
         _ => {}
     }
     MBAR_SUB.store(0, Ordering::Relaxed);
@@ -13106,6 +13121,11 @@ fn neo_main() -> i64 {
         // Коло after the desk rests (step 595).
         if srbija::kolo_tick(20) | savers::tick(20) | savers::concert_tick(20) {
             add(full_at());
+        }
+        // The blank event (step 770): Neo DOS runs DH0:s/on-blank when
+        // the saver starts, only if that script is there.
+        if savers::started() && BLANK_EVENT.load(Ordering::Relaxed) {
+            let _ = desk.run_dos("events fire blank");
         }
         if savers::strip_tick(20) {
             add((0, desk_h() - 41, desk_w(), 4));

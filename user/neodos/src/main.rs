@@ -7959,6 +7959,7 @@ fn neo_main() -> i64 {
     }
     // Step 770: DH0:s/on-start, after every start script.
     events::fire(&mut shell, &hist, "start");
+    events::announce();
     // Step 919: when the prompt first shows, for SPEED.
     usable::prompt_ready();
     // Step 1243: the history comes back from the last session.
