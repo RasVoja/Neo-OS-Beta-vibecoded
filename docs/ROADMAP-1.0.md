@@ -2230,3 +2230,5 @@ The owner asked (29 November 2026): *"Where is my QL theme, and is there a resta
 No new program: the chooser is part of the start, the look is part of the desk. About 1.5 pm for both steps. A small preview picture comes with step 149; an HTML demo and a video only at a milestone.
 
 Inspired by: Linux display manager session menus (GDM and LightDM, 2000s); Amiga Early Startup Control (Kickstart 2.0, 1990); Sinclair QL reset button and F1/F2 start question (Sinclair Research, 1984); QL ICE (Eidersoft, 1985); QJump Pointer Environment information windows (1986).
+
+**Added on 30 December 2026 (steps 1453 to 1464, theme 9 in [ROADMAP-1.3.md](ROADMAP-1.3.md), [SATIRE-GAME-1.3-PROPOSAL.md](SATIRE-GAME-1.3-PROPOSAL.md)):** Futilia, the decision game *Beware of Yourselves* and the adventure *Futilia: The Clerk and the Stamp* after Domanović, Nušić and Reiss; 1.3 grows by **15 pm** to **about 208.25 pm**; 1.0, 1.1 and 1.2 do not change. Next free step 1465.

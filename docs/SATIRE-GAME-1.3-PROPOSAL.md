@@ -1,6 +1,6 @@
 # A game after Domanović, Nušić and Reiss for 1.3: proposal
 
-**English** · [Srpski](SATIRE-GAME-1.3-PROPOSAL.sr.md) · Proposal, 30 December 2026, extended the same day (Futilia, the adventure, the *Strange Country* frame, tributes) · **Waiting for the owner's decision**
+**English** · [Srpski](SATIRE-GAME-1.3-PROPOSAL.sr.md) · Proposal, 30 December 2026, extended the same day (Futilia, the adventure, the *Strange Country* frame, tributes) · **Adopted on 30 December 2026: option F (both games), steps 1453 to 1464, theme 9 in [ROADMAP-1.3.md](ROADMAP-1.3.md)**. The text below is the proposal as it was; P1-P7 and E1-E8 became steps 1453-1464.
 
 The owner wrote (30 December 2026): *"For 1.3 and beyond: a game proposal. Work it out using the short stories of Domanović and Nušić, and Hear, Serbs by A. Reiss."* This page is a **proposal**: it does not change [ROADMAP-1.3.md](ROADMAP-1.3.md), and no step has a number yet. Numbers come only after the owner picks an option, starting from the first free number on main and in open PRs. Every amount of work is an **estimate** (1 pm = 160 hours).
 

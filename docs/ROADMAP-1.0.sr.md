@@ -2230,3 +2230,5 @@ Vlasnik je pitao (29. novembra 2026): *„Gde je moja QL tema i restart u njemu?
 Bez novog programa: izbor je deo starta, izgled je deo stola. Oko 1,5 č-m za oba koraka. Mala slika za preview dolazi sa korakom 149; HTML demo i video tek na prekretnici.
 
 Inspirisano: meni sesije u Linux menadžerima prijave (GDM i LightDM, 2000-te); Amiga Early Startup Control (Kickstart 2.0, 1990); Sinclair QL dugme za reset i pitanje F1/F2 pri paljenju (Sinclair Research, 1984); QL ICE (Eidersoft, 1985); prozori sa informacijom u QJump Pointer Environment-u (1986).
+
+**Dodato 30. decembra 2026 (koraci 1453 do 1464, tema 9 u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md), [SATIRE-GAME-1.3-PROPOSAL.sr.md](SATIRE-GAME-1.3-PROPOSAL.sr.md)):** Zaludija, igra odluka *Čuvajte se sebe* i avantura *Zaludija: Pisar i pečat* po Domanoviću, Nušiću i Rajsu; 1.3 raste za **15 č-m** na **oko 208,25 č-m**; 1.0, 1.1 i 1.2 se ne menjaju. Sledeći slobodan korak 1465.

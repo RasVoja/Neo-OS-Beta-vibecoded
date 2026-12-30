@@ -1,6 +1,6 @@
 # Igra po Domanoviću, Nušiću i Rajsu za 1.3: predlog
 
-[English](SATIRE-GAME-1.3-PROPOSAL.md) · **Srpski** · Predlog, 30. decembar 2026, dopunjen istog dana (Zaludija, avantura, okvir *Neka čudna zemlja*, omaži) · **Čeka odluku vlasnika**
+[English](SATIRE-GAME-1.3-PROPOSAL.md) · **Srpski** · Predlog, 30. decembar 2026, dopunjen istog dana (Zaludija, avantura, okvir *Neka čudna zemlja*, omaži) · **Usvojeno 30. decembra 2026: opcija F (obe igre), koraci 1453 do 1464, tema 9 u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)**. Tekst ispod je predlog kako je bio; brojevi P1-P7 i E1-E8 su postali koraci 1453-1464.
 
 Vlasnik je napisao (30. decembar 2026): *„Za 1.3 i dalje: predlog igre. Razradi koristeći pripovetke Domanovića i Nušića kao i Čujte Srbi A. Rajsa.”* Ova strana je **predlog**: ne menja [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md) i nijedan korak još nema broj. Brojevi dolaze tek kad vlasnik izabere opciju, od prvog slobodnog broja na main-u i u otvorenim PR-ovima. Svaki broj rada je **procena** (1 č-m = 160 sati).
 
