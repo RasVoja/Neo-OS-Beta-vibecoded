@@ -539,6 +539,17 @@ Motto: **"Learns with you, not for you."** The Brain is local memory and rules, 
 - **Added 18 December 2026 (the owner's "Sve", all)**: Brain privacy rules (local only, permission per thing, summary answers, access log, forget, encrypted with your password, never marketing; [BRAIN.md](BRAIN.md) section 17) and 18 more uses, steps 901 to 918: in 1.1 resume my project, music studio memory, skill map, accessibility memory, my words, household bills with IPS QR, family calendar with slava, what is normal for my PC, privacy guard, Neo BASIC coach, exam planner, find it the way I remember it, knowledge links, simple mode for older users, places in photos; in 1.2 games at your level, voice notes, faces in photos, digital legacy.
 - **1.2**: NeoGenie with free description (825) and a datatype that draws itself in 2.5D and 3D (828), in synergy with the Room and Space (789 to 805).
 
+## 3h. Knowledge Library without internet (added 17 December 2026)
+
+Wikipedia, a dictionary and lessons on disk, with no internet and no account. Not a new application: the early edition is an icon and a Help item, and the full edition reads the packs in the existing Reader and searches them from Help › Learn. The steps are in [ROADMAP-1.0.md](ROADMAP-1.0.md) (PR #228; the owner chose "Early in 1.0 + full in 1.1" on 16 December 2026 and confirmed it on 17 December 2026).
+
+| Step | What | Version | About |
+| --- | --- | --- | --- |
+| 748 | Kiwix as a Flatpak in the Linux box with the Serbian (Cyrillic and Latin) and English Wikipedia and Wiktionary; a *Knowledge Library* icon in the start menu, pull-down Help › Knowledge Library; packs are downloaded once or copied from a USB stick [lite] | 1.0 | 0.2 pm |
+| 749 | ZIM packs read natively in Reader (no Linux box), search from Help › Learn and from Find, links in Neo School open the real article, lessons through Kolibri, packs per profile (Kids' Room), updates from a USB stick; x86_64 first, the Neo Everywhere ARM profile (581) the same | 1.1 | 1.3 pm |
+
+About **1.5 pm** in total. Inspired by: Kiwix (Kiwix, Linux, Windows, macOS, Android, 2007), libzim and the ZIM format (openZIM, 2007), Kolibri (Learning Equality, 2017), Encarta (Microsoft, Windows, 1993), Wikipedia (2001). Serbian angle: the Serbian Wikipedia first on the list in the chosen script, a Serbian school glossary and Serbian Wikibooks in the same search.
+
 ## 4. Performance on today's hardware (estimate)
 
 NBPOS is made for x86_64 and ARM (AArch64) computers that exist today. Three machines are the yardstick: a **Raspberry Pi 5** as the minimum, an **AMD Zen 2** PC as the reference, and an **Intel Core 10th generation** PC as its Intel equivalent.

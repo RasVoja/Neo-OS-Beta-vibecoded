@@ -539,6 +539,17 @@ Moto: **„Uči sa tobom, ne umesto tebe.”** Mozak je lokalno pamćenje i prav
 - **Dodato 18. decembra 2026 (vlasnik „Sve”)**: pravila privatnosti Mozga (samo lokalno, dozvola za svaku stvar, sažeti odgovori, dnevnik pristupa, zaboravi, šifrovano tvojom lozinkom, nikad marketing; [BRAIN.sr.md](BRAIN.sr.md) odeljak 17) i još 18 primena, koraci 901 do 918: u 1.1 nastavi moj projekat, pamćenje muzičkog studija, mapa veština, pamćenje pristupačnosti, moje reči, kućni računi sa IPS QR, porodični kalendar sa slavom, šta je normalno za moj PC, čuvar privatnosti, Neo BASIC trener, planer za ispite, nađi kako pamtim, veze znanja, jednostavan režim za starije, mesta na slikama; u 1.2 igre na tvom nivou, glasovne beleške, lica na slikama, digitalno nasleđe.
 - **1.2**: NeoGenie sa slobodnim opisom (825) i datatype koji se crta u 2.5D i 3D (828), u sinergiji sa Sobom i Prostorom (789 do 805).
 
+## 3h. Biblioteka znanja bez interneta (dodato 17. decembra 2026)
+
+Vikipedija, rečnik i lekcije na disku, bez interneta i bez naloga. Nije nova aplikacija: rano izdanje je ikona i stavka u Pomoći, a puno izdanje čita pakete u postojećem Listaj-u i pretražuje ih iz Pomoć › Nauči. Koraci su upisani u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (PR #228, vlasnik izabrao 16. decembra 2026 „Rano u 1.0 + puno u 1.1”, potvrdio 17. decembra 2026).
+
+| Korak | Šta | Verzija | Oko |
+| --- | --- | --- | --- |
+| 748 | Kiwix kao Flatpak u Linux kutiji sa srpskom (ćirilica i latinica) i engleskom Vikipedijom i Vikirečnikom; ikona *Biblioteka znanja* u start meniju, pull-down Pomoć › Biblioteka znanja; paketi se preuzmu jednom ili kopiraju sa USB fleša [lite] | 1.0 | 0,2 č-m |
+| 749 | ZIM paketi nativno u Listaj-u (bez Linux kutije), pretraga iz Pomoć › Nauči i iz Traži, linkovi iz Neo škole otvaraju pravi članak, lekcije preko Kolibrija, paketi po profilu (Dečja soba), ažuriranje sa fleša; x86_64 prvo, ARM profil Neo Svuda (581) isto | 1.1 | 1,3 č-m |
+
+Ukupno oko **1,5 č-m**. Inspirisano sa: Kiwix (Kiwix, Linux, Windows, macOS, Android, 2007), libzim i ZIM format (openZIM, 2007), Kolibri (Learning Equality, 2017), Encarta (Microsoft, Windows, 1993), Wikipedia (2001). Srpski aspekt: srpska Vikipedija prva na spisku u izabranom pismu, srpski školski pojmovnik i Vikiknjige na srpskom u istoj pretrazi.
+
 ## 4. Performanse na današnjem hardveru (procena)
 
 NBPOS pravi se za x86_64 i ARM (AArch64) računare koji postoje danas. Tri mašine su merilo: **Raspberry Pi 5** kao minimum, PC sa **AMD Zen 2** procesorom kao referenca i PC sa **Intel Core 10. generacije** kao njen Intel ekvivalent.
