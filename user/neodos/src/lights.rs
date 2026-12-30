@@ -1,6 +1,7 @@
 //! Step 1424 first part: the thin status strip. One line a few pixels
 //! high under the menu bar lights amber when something waits for you
-//! (the disk nearly full, memory low, documents left open by a crash),
+//! (the disk nearly full or failing, memory low, documents left open by
+//! a crash),
 //! cyan while today's tasks are open, green when all of them are done.
 //! A click on it, or `LIGHTS` (SR `SVETLA`), says why and what to do.
 //!
@@ -53,6 +54,32 @@ fn reasons(shell: &Shell, out: &mut [Option<Why>; 6]) -> u64 {
                 add(AMBER, t);
             }
         }
+    }
+    // The NVMe disk's own health (step 763, the Lamp on the Bar).
+    match crate::health::verdict() {
+        2 => {
+            let mut t = Txt::new();
+            t.push(
+                tr(
+                    "Disk se kvari: kopiraj svoj rad odmah (BACKUP DH0:); DISKHEALTH kaže zašto.",
+                    "The disk is failing: copy your work now (BACKUP DH0:); DISKHEALTH says why.",
+                )
+                .as_str(),
+            );
+            add(AMBER, t);
+        }
+        1 => {
+            let mut t = Txt::new();
+            t.push(
+                tr(
+                    "Disk je star ili vruć: napravi rezervnu kopiju uskoro; DISKHEALTH kaže više.",
+                    "The disk is old or hot: make a backup soon; DISKHEALTH says more.",
+                )
+                .as_str(),
+            );
+            add(AMBER, t);
+        }
+        _ => {}
     }
     // Memory under a tenth.
     if let Ok(st) = neo_rt::stats() {

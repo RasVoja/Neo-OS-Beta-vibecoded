@@ -893,6 +893,17 @@ if command -v mkfs.fat >/dev/null && command -v mcopy >/dev/null; then
     cmp -n 300000 "$iw/small.img" "$iw/dst.img" || fail "IMAGE WRITE 763: the stick does not hold the image"
     rm -rf "$iw"
 fi
+# LIGHTS and DISKHEALTH 763 (round 80): a failing NVMe disk (QEMU's
+# critical warning) lights the status strip amber, the Lamp on the Bar.
+olddev=$diskdev
+diskdev="-device nvme,drive=d0,serial=neo0002,smart_critical_warning=4"
+input='diskhealth\rlights\rendcli\r'
+boot "neo.shell"
+input=""
+diskdev=$olddev
+[ "$status" -eq 33 ] || fail "LIGHTS 763: exit status $status, expected 33"
+expect "^Verdict: the disk is failing. Copy your work now (BACKUP DH0:)."
+expect "The disk is failing: copy your work now (BACKUP DH0:); DISKHEALTH says why."
 # WHATSNEW 765 (round 76): what this release brings, and its kind.
 input='whatsnew\rendcli\r'
 boot "neo.shell"
