@@ -49,6 +49,18 @@ Not for Neo:
 | Interesting for Neo ARM | Raspberry Pi 5 drivers: RP1 Ethernet, CYW43455 Wi-Fi, VideoCore (GPL, Neo may learn from them while respecting the licence) |
 | Recommendation | LiberNT as a second guest in the NT box: "ReactOS (classic, 32-bit)" and "LiberNT (64-bit, experimental)". For real Windows programs the main path stays Wine/Proton in the Linux box, as it is far more compatible than both |
 
+### Two Windows guests and Wine: pros and cons
+
+| | ReactOS box | LiberNT box | Wine in the Linux box |
+|---|---|---|---|
+| What it is | A free NT clone, aiming at Windows XP/2003 (today also parts of Vista/7) | A ReactOS fork aiming at NT10/Windows 11 | A layer that translates Windows calls to Linux, with no Windows kernel |
+| Pros | Mature and more stable than LiberNT, 32-bit, good for old programs and games from 1995-2005, small (runs in 256 MB RAM), a long community history (since 1998) | 64-bit first, UEFI (easy in QEMU/KVM with OVMF), WoW64 for 32-bit programs, D3D9-12 and Vulkan, new NTFS and USB xHCI, ARM64 with FEX for x86 programs, closer to today's drivers | By far the widest compatibility with programs and games (Proton for Steam), runs in a window on the Neo desk, no whole second OS, quick start |
+| Cons | Weak for new programs (64-bit, newer .NET, DirectX 10+), an old driver model, less stable on real hardware | Pre-release ("VM only"), no published list of programs that work, a small team, user-side DLLs still mostly the same as ReactOS | Not real Windows: no Windows drivers or kernel services, some protected programs (anti-cheat, DRM) do not run |
+| When Neo picks it | An old 32-bit program that does not run in Wine | A program that needs a 64-bit NT environment or an NT driver, and for trying Windows 11 compatibility | Always first, for every `.exe` |
+| Licence | GPL-2.0-or-later (mostly) | GPL-3.0, inherited GPL-2.0-or-later; name and logo protected | LGPL-2.1-or-later |
+
+The *Run Windows program* button (1451) tries in order: Wine → ReactOS (old 32-bit) → LiberNT (64-bit), and remembers what worked for that program.
+
 Good practices from LiberNT: every program has `/selftest` (exit code = number of failures), strict clean-room rules, an honest AI rule (a PR says what AI wrote and how it was tested).
 
 ## 4. Serbian angle

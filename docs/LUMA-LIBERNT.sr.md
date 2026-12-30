@@ -49,6 +49,18 @@ Nije za Neo:
 | Zanimljivo za Neo ARM | Drajveri za Raspberry Pi 5: RP1 Ethernet, CYW43455 Wi-Fi, VideoCore (GPL, Neo sme da uči, uz poštovanje licence) |
 | Preporuka | LiberNT kao drugi gost u NT kutiji: "ReactOS (klasičan, 32-bit)" i "LiberNT (64-bit, eksperimentalno)". Za stvarne Windows programe glavni put ostaje Wine/Proton u Linux kutiji, jer je mnogo kompatibilniji od oba |
 
+### Dva Windows gosta i Wine: prednosti i mane
+
+| | ReactOS kutija | LiberNT kutija | Wine u Linux kutiji |
+|---|---|---|---|
+| Šta je | Slobodan NT klon, cilj Windows XP/2003 (danas i delovi Vista/7) | Fork ReactOS-a, cilj NT10/Windows 11 | Sloj koji prevodi Windows pozive na Linux, bez Windows jezgra |
+| Prednosti | Zreo i stabilniji od LiberNT-a, 32-bit, dobar za stare programe i igre iz 1995-2005, mali (radi sa 256 MB RAM-a), dug rad zajednice (od 1998) | 64-bit prvo, UEFI (lako u QEMU/KVM sa OVMF), WoW64 za 32-bit programe, D3D9-12 i Vulkan, novi NTFS i USB xHCI, ARM64 sa FEX-om za x86 programe, bliži današnjim drajverima | Daleko najveća kompatibilnost sa programima i igrama (Proton za Steam), radi u prozoru Neo stola, bez celog drugog OS-a, brzo pokretanje |
+| Mane | Slab za nove programe (64-bit, .NET novi, DirectX 10+), stari drajver model, manje stabilan na pravom hardveru | Pre-release ("samo u VM-u"), nema objavljenog spiska programa koji rade, mali tim, korisnički DLL-ovi i dalje uglavnom isti kao u ReactOS-u | Nije pravi Windows: nema Windows drajvera ni servisa jezgra, neki programi sa zaštitom (anti-cheat, DRM) ne rade |
+| Kada ga Neo bira | Stari 32-bit program koji ne radi u Wine-u | Program koji traži 64-bit NT okruženje ili NT drajver, i za probu Windows 11 kompatibilnosti | Uvek prvo, za svaki `.exe` |
+| Licenca | GPL-2.0-or-later (većina) | GPL-3.0, nasleđeno GPL-2.0-or-later; ime i logo zaštićeni | LGPL-2.1-or-later |
+
+Dugme *Pokreni Windows program* (1451) ide redom: Wine → ReactOS (stari 32-bit) → LiberNT (64-bit), i pamti šta je radilo za taj program.
+
 Dobre prakse iz LiberNT-a: svaki program ima `/selftest` (izlazni kod = broj grešaka), stroga clean-room pravila, iskreno pravilo o upotrebi AI (PR kaže šta je AI pisao i kako je testirano).
 
 ## 4. Srpski ugao
