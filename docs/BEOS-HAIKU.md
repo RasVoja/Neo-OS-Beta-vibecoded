@@ -27,3 +27,5 @@ What to take from BeOS and Haiku. Haiku's code is MIT-licensed (to be confirmed 
 ## Order
 
 H1 to H3 and H5 arrive with the desktop and Cabinet work. H9 is decided while the audio server is designed, before [MUSIC.md](MUSIC.md) item M1.
+
+Steps (23 December 2026, the owner: *"Add all"*): H5 **1059**, H9 **1060**, H10 **1061** in 1.0; H8 **1062** and H11 **1063** in 1.1, [ROADMAP-1.0.md](ROADMAP-1.0.md).

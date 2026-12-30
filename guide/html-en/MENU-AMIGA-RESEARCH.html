@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Menus from the Amiga world: research for the Neo menus</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="menus-from-the-amiga-world-research-for-the-neo-menus">Menus
+from the Amiga world: research for the Neo menus</h1>
+<p><strong>English</strong> · <a
+href="../html-sr/MENU-AMIGA-RESEARCH.sr.html">Srpski</a> · Research, 23 December
+2026; steps 950 to 959 added the same day after the owner's answer
+(section 5). Docs only, no code changed.</p>
+<p>The owner (23 December 2026): <em>"user additions to the menus are
+not a bad idea; look at Amiga MagicMenu 2.x and 3.x on GitHub and
+Aminet, take shadow, custom and pop-up menus and everything that makes
+sense, read the readmes and the GitHub code. Look at VisualPrefs and
+NewIcons."</em></p>
+<p>NBPOS already has the right-click menu (step 613, first part done)
+and the menu bar at the top (step 614, first part done), both drawn by
+<code>user/display</code>. Everything below would grow those two, plus
+Prefs (step 699) and <code>neo-ui.library</code> (step 696), following
+the rule "grow a program before adding one" and the modularity rule
+(shared code in <code>LIBS:</code>, settings in
+<code>ENVARC:</code>).</p>
+<h2 id="1-what-was-read">1. What was read</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Program</th>
+<th>Version read</th>
+<th>Authors</th>
+<th>Licence</th>
+<th>Source</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>MagicMenu 2.x</strong></td>
+<td>2.35 (20 March 2002, last 2.x)</td>
+<td>Martin Korndörfer, Olaf Barthel, Stephan Rupprecht, Jens
+Langner</td>
+<td><strong>GPL-2.0-or-later</strong> (opened 1 June 2009)</td>
+<td><a
+href="https://github.com/jens-maus/magicmenu">github.com/jens-maus/magicmenu</a>,
+<a href="https://aminet.net/package/util/wb/MagicMenu_2.35">Aminet
+util/wb/MagicMenu_2.35</a>, <a
+href="https://sourceforge.net/projects/magicmenu/">SourceForge</a></td>
+<td><code>COPYING</code>, <code>src/prefs.h</code>,
+<code>docu/MagicMenu.guide</code> (all prefs pages),
+<code>ChangeLog</code></td>
+</tr>
+<tr class="even">
+<td><strong>MagicMenu 3.x</strong></td>
+<td>3.0 (22 July 2026), 3.1 (15 August 2026)</td>
+<td>same, plus Jan Zahurancik (AmiKit)</td>
+<td><strong>GPL-2.0-or-later</strong></td>
+<td><a
+href="https://github.com/AmiKit/MagicMenu">github.com/AmiKit/MagicMenu</a>,
+<a href="http://generic.aminet.net/package/util/wb/MagicMenu_3.1">Aminet
+util/wb/MagicMenu_3.1</a>, <a
+href="https://www.amiga-news.de/en/news/AN-2026-08-00086-EN.html">amiga-news.de</a></td>
+<td><code>LICENSE</code>, <code>README.md</code></td>
+</tr>
+<tr class="odd">
+<td><strong>popupmenu.library</strong> (pop-up menus)</td>
+<td>10.11 (2026, amigazen project); 10.10 by the author</td>
+<td>Henrik Isaksson (1996-2002), amigazen project</td>
+<td><strong>BSD-2-Clause</strong> (the author allowed "any licence" when
+giving the source to AROS)</td>
+<td><a
+href="https://github.com/amigazen/popupmenu.library">github.com/amigazen/popupmenu.library</a>;
+also in AROS `workbench/libs/popupmenu`</td>
+<td><code>LICENSE.md</code>, <code>README.md</code>,
+<code>CHANGELOG.md</code>, the <code>PM_</code> tags in
+<code>SDK/</code></td>
+</tr>
+<tr class="even">
+<td><strong>ToolsMenu</strong> (user's own menu entries)</td>
+<td>1.11.4 (27 September 2024)</td>
+<td>Kim Fastrup Larsen</td>
+<td>not stated on Aminet</td>
+<td>full source in the archive</td>
+<td><a href="https://se.aminet.net/util/cdity/ToolsMenu.readme">Aminet
+readme</a></td>
+</tr>
+<tr class="odd">
+<td><strong>MyMenu</strong></td>
+<td>1.0 (8 March 1998)</td>
+<td>Ralf Stecher</td>
+<td>not stated</td>
+<td>source in the archive</td>
+<td><a
+href="https://mos.aminet.net/package/util/wb/MyMenu">Aminet</a></td>
+</tr>
+<tr class="even">
+<td><strong>WBMenuEditor</strong> (editor for AmigaOS 3.2
+MenuTools)</td>
+<td>1.0</td>
+<td>C.R.A.N.E (TecniMan)</td>
+<td>not stated</td>
+<td>JavaScript source in the archive</td>
+<td><a href="https://aminet.net/util/wb/WBMenuEditorV1.0.readme">Aminet
+readme</a></td>
+</tr>
+<tr class="odd">
+<td><strong>UserMenus</strong></td>
+<td>1.01 (19 February 2023)</td>
+<td>Nathan Hesterman</td>
+<td>not stated</td>
+<td>no source</td>
+<td><a
+href="https://pup.aminet.net/package/util/wb/UserMenus">Aminet</a></td>
+</tr>
+<tr class="even">
+<td><strong>NewIcons</strong></td>
+<td>4.6 (23 June 1999)</td>
+<td>Nicola Salmoria (first), Eric Sauvageau, Phil Vedovatti</td>
+<td>"totally free", no formal licence</td>
+<td>only DefIcons prefs and ShowNI source</td>
+<td><a href="https://aminet.net/package/util/wb/NewIcons46">Aminet
+util/wb/NewIcons46</a></td>
+</tr>
+<tr class="odd">
+<td><strong>VisualPrefs</strong></td>
+<td>1.5k (20 October 2001)</td>
+<td>Massimo Tantignone</td>
+<td><strong>shareware</strong></td>
+<td>no source</td>
+<td><a
+href="https://generic.aminet.net/util/wb/VisualPrefs.readme">Aminet
+readme</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>"Shadow" and "Custom" menus:</strong> no Amiga tool named
+<em>ShadowMenu</em> turned up on Aminet or GitHub, and
+<code>CUSTOMMENU</code> on Aminet is a CNet BBS add-on, not a desktop
+menu tool. So this page reads them as the <em>features</em>: drop
+shadows (MagicMenu, popupmenu.library) and custom, user-made menus
+(ToolsMenu, MyMenu, MenuTools, UserMenus). The owner confirmed this the
+same day (section 5).</p>
+<h2 id="2-features-one-table-per-source">2. Features, one table per
+source</h2>
+<p><strong>Neo fit:</strong> <em>yes</em> = fits 1.0 next to steps
+613/614/696/699; <em>later</em> = 1.1 or with Effects; <em>no</em> = not
+needed or does not fit. Each line has the Serbian angle (project
+rule).</p>
+<h3 id="2a-magicmenu-2x-and-3x-gpl-20-or-later-may-be-reused">2a.
+MagicMenu 2.x and 3.x (GPL-2.0-or-later, may be reused)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Feature</th>
+<th>What it does</th>
+<th>Neo fit</th>
+<th>Serbian angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MM1</td>
+<td><strong>Sticky menus</strong></td>
+<td>The menu opens on the right button and stays open after you let go;
+press again to close</td>
+<td>yes</td>
+<td>Setting reads <em>"Meni ostaje otvoren"</em>, good for older users
+who can't hold a button</td>
+</tr>
+<tr class="even">
+<td>MM2</td>
+<td><strong>Smart select</strong></td>
+<td>Menu stays open, items are picked with the left button</td>
+<td>yes</td>
+<td>Default in the Kids' profile and with ACCESS (steps 150-154)</td>
+</tr>
+<tr class="odd">
+<td>MM3</td>
+<td><strong>Pull-down or pop-up by pointer position</strong></td>
+<td>In the top bar you get a pull-down; anywhere else the same menus pop
+up under the pointer</td>
+<td>yes</td>
+<td>Sample menus in the demo use <em>Datoteka, Uredi, Prikaz</em> in
+both scripts</td>
+</tr>
+<tr class="even">
+<td>MM4</td>
+<td><strong>Keyboard control</strong></td>
+<td>A hotkey (Amiga: Right Amiga + Space or Right Amiga + Right Alt)
+opens the menus; arrows, Enter, Esc</td>
+<td>yes</td>
+<td>Neo: Win + Space is the command palette, so the menu key would be
+<strong>Win + Right Alt</strong> (like Right Amiga + Right Alt); works
+with the Serbian layout, letters Č Ć Š Ž Đ as shortcuts</td>
+</tr>
+<tr class="odd">
+<td>MM5</td>
+<td><strong>Three looks: flat, old 3D, multicolour 3D</strong>
+(MagicWB)</td>
+<td>Menu drawing follows a style, with its own checkmark and Amiga-key
+images</td>
+<td>yes</td>
+<td>Each Neo look brings its menu style; the Roots and Osternostalgie
+looks get their own checkmark picture</td>
+</tr>
+<tr class="even">
+<td>MM6</td>
+<td><strong>Drop shadows, adjustable</strong> (3.x: 1-10 px, 1-100
+%)</td>
+<td>Shadow under menus; on truecolour it darkens the real pixels</td>
+<td>yes</td>
+<td>Shadow follows the Effects profile: <em>Isključeno / Mirno /
+Puno</em></td>
+</tr>
+<tr class="odd">
+<td>MM7</td>
+<td><strong>Transparency and background picture</strong></td>
+<td>Menu background shines through, or shows an image (also
+transparent)</td>
+<td>later</td>
+<td>Background picture can be a <em>ćilim</em> (Pirot rug) pattern in
+the folk look</td>
+</tr>
+<tr class="even">
+<td>MM8</td>
+<td><strong>Opening delay</strong> (3.x: 0-1000 ms)</td>
+<td>Submenus open only when the mouse rests, so big menus don't
+flicker</td>
+<td>yes</td>
+<td>Slider label <em>"Sačekaj pre otvaranja"</em></td>
+</tr>
+<tr class="odd">
+<td>MM9</td>
+<td><strong>Separator style: dent or gap</strong></td>
+<td>Short indented line, or a line across the whole menu</td>
+<td>yes</td>
+<td>Small thing; the folk look can use a <em>vez</em> (embroidery)
+line</td>
+</tr>
+<tr class="even">
+<td>MM10</td>
+<td><strong>Submenu marker</strong></td>
+<td>An arrow on items that have a submenu</td>
+<td>yes</td>
+<td>Arrow side follows the text direction, same in Cyrillic</td>
+</tr>
+<tr class="odd">
+<td>MM11</td>
+<td><strong>Highlight disabled items</strong></td>
+<td>Greyed items also light up under the pointer, for a steady look</td>
+<td>yes</td>
+<td>Under ACCESS (steps 150-154): with a spoken
+<em>"nedostupno"</em></td>
+</tr>
+<tr class="even">
+<td>MM12</td>
+<td><strong>Bypass key</strong></td>
+<td>Holding Alt or Ctrl while opening shows the plain system menu</td>
+<td>yes</td>
+<td>A safe way out when a theme breaks; told in <em>Prva pomoć</em></td>
+</tr>
+<tr class="odd">
+<td>MM13</td>
+<td><strong>Ctrl toggles 3D/flat while open</strong></td>
+<td>Quick switch of look inside an open menu</td>
+<td>no</td>
+<td>Too hidden; Win+L already changes the look</td>
+</tr>
+<tr class="even">
+<td>MM14</td>
+<td><strong>Own settings for pull-down and pop-up, Prefs that grey out
+what can't apply, bubble help</strong> (3.x)</td>
+<td>Two columns side by side; switching something off greys its
+sliders</td>
+<td>yes</td>
+<td>In Prefs (step 699): every row has an SR/EN bubble</td>
+</tr>
+<tr class="odd">
+<td>MM15</td>
+<td><strong>Non-blocking menus</strong></td>
+<td>The screen keeps updating while a menu is open; no freeze</td>
+<td>yes (rule)</td>
+<td>Neo's compositor already does it; write it down as a rule</td>
+</tr>
+<tr class="even">
+<td>MM16</td>
+<td><strong>Verify and fix patches</strong></td>
+<td>Guards MagicMenu's OS patches against other patches</td>
+<td>no</td>
+<td>Neo menus are native, nothing to patch</td>
+</tr>
+<tr class="odd">
+<td>MM17</td>
+<td><strong>Own banner picture in Prefs</strong>
+(<code>magicmenuprefs.pic</code>)</td>
+<td>User picture on top of the editor</td>
+<td>later</td>
+<td>Dijana on the banner by default</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2b-popupmenulibrary-bsd-2-clause-may-be-reused">2b.
+popupmenu.library (BSD-2-Clause, may be reused)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Feature</th>
+<th>What it does</th>
+<th>Neo fit</th>
+<th>Serbian angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PM1</td>
+<td><strong>A menu library for every program</strong></td>
+<td>One shared library draws pop-up and pull-down menus for all
+programs, set up from one prefs file</td>
+<td>yes</td>
+<td>As part of <code>neo-ui.library</code> in <code>LIBS:</code>, with
+Amiga name <code>popupmenu.library</code> as an alias</td>
+</tr>
+<tr class="even">
+<td>PM2</td>
+<td><strong>Icons and pictures in items</strong></td>
+<td>Small icon beside the text, also selected/unselected states</td>
+<td>yes</td>
+<td>Icons from the Neo set; the Serbian flag next to the language
+item</td>
+</tr>
+<tr class="odd">
+<td>PM3</td>
+<td><strong>Multi-select</strong></td>
+<td>Tick several check items without the menu closing</td>
+<td>yes</td>
+<td>Good for <em>Prikaz</em> options (show hidden, show sizes)</td>
+</tr>
+<tr class="even">
+<td>PM4</td>
+<td><strong>Mutual-exclude groups</strong></td>
+<td>Picking one item clears the others in the group</td>
+<td>yes</td>
+<td>Script choice <em>ćirilica / latinica</em> as a pair</td>
+</tr>
+<tr class="odd">
+<td>PM5</td>
+<td><strong>Submenus built when opened</strong>
+(<code>PM_SubConstruct</code>, <code>PM_AbortHook</code>)</td>
+<td>A submenu fills itself only when opened: recent files, Wi-Fi
+networks, disks</td>
+<td>yes</td>
+<td><em>Skorašnji dokumenti</em>, <em>Wi-Fi mreže</em> and
+<em>Diskovi</em> with Serbian names</td>
+</tr>
+<tr class="even">
+<td>PM6</td>
+<td><strong>Insert and remove items at runtime</strong></td>
+<td>Programs add and take away their entries</td>
+<td>yes</td>
+<td>Step 613 already wants it (Open, Info, Crunch,
+<em>Prevedi</em>)</td>
+</tr>
+<tr class="odd">
+<td>PM7</td>
+<td><strong>Menus in the window's title bar</strong> ("windowbar")</td>
+<td>Pull-down drops from the window itself, not the screen bar</td>
+<td>later</td>
+<td>For people who switch the top bar off
+(<code>SETENV menubar off</code>)</td>
+</tr>
+<tr class="even">
+<td>PM8</td>
+<td><strong>Tooltip / hint box</strong> (<code>PM_HintBox</code>)</td>
+<td>Short hint when the pointer rests, gone when it moves</td>
+<td>yes</td>
+<td>Dijana's tips can use the same box</td>
+</tr>
+<tr class="odd">
+<td>PM9</td>
+<td><strong>Locale hook</strong> (<code>PM_LocaleHook</code>,
+<code>PM_StringID</code>)</td>
+<td>Menu text from a catalogue by ID</td>
+<td>yes</td>
+<td>SR latin, SR Cyrillic and EN from one ID; ties to the Language SDK
+(1.1)</td>
+</tr>
+<tr class="even">
+<td>PM10</td>
+<td><strong>Bold, italic, shadow, outline text; colour box
+items</strong></td>
+<td>Styled item text and colour swatches</td>
+<td>yes</td>
+<td>Colour box for the colour picker (K-list, step 617-619)</td>
+</tr>
+<tr class="odd">
+<td>PM11</td>
+<td><strong>Open/close animations</strong> (Fade, Pixels,
+Rez/Derez)</td>
+<td>Menus dissolve in and out</td>
+<td>later</td>
+<td>With Effects <em>Puno</em> only; a <em>Rez</em> effect fits the
+retro looks</td>
+</tr>
+<tr class="even">
+<td>PM12</td>
+<td><strong>Toast notices with stacking animation</strong> (10.11)</td>
+<td>Pop-up notices that slide when one goes away</td>
+<td>no</td>
+<td>Neo has Lampica on the Bar already</td>
+</tr>
+<tr class="odd">
+<td>PM13</td>
+<td><strong>Shadow intensity, depth, "real shadow" off</strong></td>
+<td>Shadow strength and limits</td>
+<td>yes</td>
+<td>Same as MM6</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="2c-users-own-menu-entries-toolsmenu-mymenu-menutools--wbmenueditor-usermenus-licences-not-stated-inspiration-only">2c.
+User's own menu entries: ToolsMenu, MyMenu, MenuTools + WBMenuEditor,
+UserMenus (licences not stated: inspiration only)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Feature</th>
+<th>What it does</th>
+<th>Neo fit</th>
+<th>Serbian angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UM1</td>
+<td><strong>User entries in a Tools menu</strong></td>
+<td>The user adds programs, scripts and documents to a <em>Tools</em>
+menu at the top</td>
+<td>yes</td>
+<td>Menu name <strong>Alati / Tools</strong>; first sample entries
+<em>Kalkulator</em>, <em>Pero</em>, a Neo DOS script</td>
+</tr>
+<tr class="even">
+<td>UM2</td>
+<td><strong>Selected icons go along as arguments</strong></td>
+<td>Pick files in Cabinet, then a Tools entry: the program gets those
+files</td>
+<td>yes</td>
+<td>Example: <em>"Pošalji na štampač"</em> for selected PDFs</td>
+</tr>
+<tr class="odd">
+<td>UM3</td>
+<td><strong>Documents open with their own program</strong></td>
+<td>A document in the menu opens with its default tool</td>
+<td>yes</td>
+<td>Works with the datatypes; the sample is a Serbian recipe file</td>
+</tr>
+<tr class="even">
+<td>UM4</td>
+<td><strong>Own menus and submenus</strong> (MenuTools in AmigaOS
+3.2)</td>
+<td>Not only Tools: the user makes a new top menu with submenus</td>
+<td>yes</td>
+<td>E.g. <em>Škola</em>, <em>Posao</em>, <em>Muzika</em> menus a family
+sets up</td>
+</tr>
+<tr class="odd">
+<td>UM5</td>
+<td><strong>Text file + visual editor, backup before
+saving</strong></td>
+<td><code>ENVARC:menus</code> as plain text, an editor in Prefs,
+<code>.bak</code> before every save</td>
+<td>yes</td>
+<td>Editor fully in Serbian; the file may hold Cyrillic names</td>
+</tr>
+<tr class="even">
+<td>UM6</td>
+<td><strong>Hotkey list window, sort and reorder</strong> (ToolsMenu:
+Ctrl+Alt+T)</td>
+<td>A small window with all entries; drag to reorder, sort A-Z</td>
+<td>yes</td>
+<td>Sorting follows Serbian order (Č after C, Dž, Lj, Nj as
+letters)</td>
+</tr>
+<tr class="odd">
+<td>UM7</td>
+<td><strong>Separator by name</strong> (<code>-</code>, <code>_</code>
+or <code>~</code>)</td>
+<td>An entry named only <code>-</code> becomes a line</td>
+<td>yes</td>
+<td>Same in both scripts, no translation needed</td>
+</tr>
+<tr class="even">
+<td>UM8</td>
+<td><strong>Run Shell and Workbench programs alike</strong></td>
+<td>Entry can be a Neo DOS command or a desk program</td>
+<td>yes</td>
+<td>Neo DOS commands in both languages (step 815)</td>
+</tr>
+<tr class="odd">
+<td>UM9</td>
+<td><strong>Small floating menu strip</strong> (UserMenus)</td>
+<td>User menus in a little window on the bar, movable</td>
+<td>later</td>
+<td>A <em>Pločica</em> (tile) with the user's own menu</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2d-newicons-free-no-formal-licence-inspiration-only">2d.
+NewIcons (free, no formal licence: inspiration only)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Feature</th>
+<th>What it does</th>
+<th>Neo fit</th>
+<th>Serbian angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NI1</td>
+<td><strong>Many-colour icons whatever the palette</strong></td>
+<td>Icons show right colours on any screen</td>
+<td>no</td>
+<td>Neo is truecolour already</td>
+</tr>
+<tr class="even">
+<td>NI2</td>
+<td><strong>Default icons by file type</strong> (DefIcons, by
+content)</td>
+<td>A file without its own icon gets one from its type</td>
+<td>yes</td>
+<td>Types named in Serbian (<em>Slika, Pesma, Dokument</em>)</td>
+</tr>
+<tr class="odd">
+<td>NI3</td>
+<td><strong>Borderless icons</strong></td>
+<td>Icons without the frame</td>
+<td>yes</td>
+<td>Look setting; the Roots look without frames</td>
+</tr>
+<tr class="even">
+<td>NI4</td>
+<td><strong>Transparent dragging</strong></td>
+<td>Icons see-through while dragged</td>
+<td>later</td>
+<td>With Effects <em>Mirno</em> and up</td>
+</tr>
+<tr class="odd">
+<td>NI5</td>
+<td><strong>Icon data in fast memory, on/off as a
+commodity</strong></td>
+<td>Speed and a switch</td>
+<td>no</td>
+<td>Not needed on modern PCs</td>
+</tr>
+<tr class="even">
+<td>NI6</td>
+<td><strong>Read old NewIcons and <code>.info</code> icons</strong></td>
+<td>Show Amiga users' icons as they were</td>
+<td>later</td>
+<td>With the <code>.info</code> icons item at the end of 1.0; credit in
+<em>Inspired by</em>. MIT library <a
+href="https://github.com/damir-sijakovic/iffliction">iffliction</a>
+reads these formats and may be reused</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2e-visualprefs-shareware-inspiration-only">2e. VisualPrefs
+(shareware: inspiration only)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Feature</th>
+<th>What it does</th>
+<th>Neo fit</th>
+<th>Serbian angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VP1</td>
+<td><strong>Active and inactive edge colours</strong></td>
+<td>Different colours for the front window and the rest</td>
+<td>yes</td>
+<td>Part of each look; Iskra and Osternostalgie colours</td>
+</tr>
+<tr class="even">
+<td>VP2</td>
+<td><strong>Border thickness, title bar height not tied to the
+font</strong></td>
+<td>Thicker or thinner frames and title bars</td>
+<td>yes</td>
+<td>Bigger title bar with ACCESS large text</td>
+</tr>
+<tr class="odd">
+<td>VP3</td>
+<td><strong>Title position: centred in drag bar or whole
+bar</strong></td>
+<td>Where the window title sits</td>
+<td>yes</td>
+<td>Small setting in Prefs › Izgled</td>
+</tr>
+<tr class="even">
+<td>VP4</td>
+<td><strong>Cycle gadgets as pop-up menus</strong></td>
+<td>A cycle button opens a list instead of stepping</td>
+<td>yes</td>
+<td>Fits the menus directly: language and script pickers become
+pop-ups</td>
+</tr>
+<tr class="odd">
+<td>VP5</td>
+<td><strong>Same gadget style across toolkits</strong> (MUI, ClassAct,
+DirOpus, Scalos)</td>
+<td>One look in every program</td>
+<td>later</td>
+<td>Matches step 750 (Linux programs in the Neo look, 1.2)</td>
+</tr>
+<tr class="even">
+<td>VP6</td>
+<td><strong>Per-screen look or one global look</strong></td>
+<td>Each screen its own style</td>
+<td>later</td>
+<td>With multi-monitor plans; one monitor in Cyrillic, one in
+latin?</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-what-we-may-reuse-and-what-only-inspires">3. What we may reuse
+and what only inspires</h2>
+<p>NBPOS is GPLv3-or-later, written in Rust, so "reuse" means porting
+logic, keeping copyright lines and naming the source; the original C
+code is not dropped in.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Licence</th>
+<th>With GPLv3</th>
+<th>What that means for Neo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MagicMenu 2.x and 3.x</td>
+<td>GPL-2.0-or-later</td>
+<td><strong>compatible</strong> (the "or later" lets us use it under
+GPLv3)</td>
+<td>We may port behaviour, prefs layout, shadow and transparency math;
+keep the authors in the file header and in <em>Inspired by</em></td>
+</tr>
+<tr class="even">
+<td>popupmenu.library</td>
+<td>BSD-2-Clause</td>
+<td><strong>compatible</strong></td>
+<td>We may port the API ideas, tag names, shadow code and animations;
+keep the BSD notice</td>
+</tr>
+<tr class="odd">
+<td>ToolsMenu, MyMenu, WBMenuEditor</td>
+<td>not stated</td>
+<td><strong>unclear</strong></td>
+<td>Inspiration only, until an author confirms a licence; ToolsMenu and
+MyMenu have source, so we could ask</td>
+</tr>
+<tr class="even">
+<td>UserMenus</td>
+<td>not stated, no source</td>
+<td>no</td>
+<td>Inspiration only</td>
+</tr>
+<tr class="odd">
+<td>AmigaOS 3.2 MenuTools</td>
+<td>closed (Hyperion)</td>
+<td>no</td>
+<td>Inspiration only</td>
+</tr>
+<tr class="even">
+<td>NewIcons</td>
+<td>"free", no licence</td>
+<td>no</td>
+<td>Inspiration only; read the icon format from public docs or the MIT
+library iffliction</td>
+</tr>
+<tr class="odd">
+<td>VisualPrefs</td>
+<td>shareware</td>
+<td>no</td>
+<td>Inspiration only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-top-five-fits">4. Top five fits</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Feature</th>
+<th>Why first</th>
+<th>Builds on</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>UM1 + UM4 + UM5: user's own menus (Alati /
+Tools)</strong></td>
+<td>Exactly the owner's wish; small work on top of the menu bar</td>
+<td>614, 699</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>MM1 + MM2: sticky menus and smart select</strong></td>
+<td>Easier for older users, kids and touchpads</td>
+<td>613, 614</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>MM3: pull-down or pop-up by pointer position</strong></td>
+<td>Joins 613 and 614 into one feel</td>
+<td>613, 614</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>MM4: full keyboard control of menus</strong></td>
+<td>Accessibility and speed; Menu key and Shift+F10 already exist</td>
+<td>613, 150-154</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>PM5 + PM6: menus that fill themselves and programs that add
+entries</strong></td>
+<td>Recent files, Wi-Fi, disks, and step 613's "programs add their
+entries"</td>
+<td>613, 625</td>
+</tr>
+</tbody>
+</table>
+<p>Close runners-up: MM6 adjustable shadows, PM2 icons in menus, VP4
+cycle buttons as pop-ups.</p>
+<h2 id="5-steps-950-to-959">5. Steps 950 to 959</h2>
+<p>The owner's answer (23 December 2026): "shadow" and "custom" meant
+<strong>shadowed menus and custom menus as features</strong>, not
+programs. Make steps for the five fits above, plus shadows and the
+customization options, and add his new ideas: the <strong>Bar and the
+menu bar hide after a while without use and come back when the mouse
+touches them</strong>, <strong>a right click in the upper part of the
+screen opens the menus</strong>, <strong>see-through bars as an
+alternative to hiding</strong>, and <strong>a focus mode in programs
+where the bars go away</strong>.</p>
+<p><strong>Which version:</strong> by the rule of <a
+href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a> (PR #279), a feature goes to
+1.2 while 1.2 stays under about 250 pm; larger work goes to 1.3. 1.2 is
+about 175 to 245 pm today, so only the smallest steps that the owner
+wants most go to 1.2 and stay under the line. The other seven (8 pm) go
+to 1.3. The owner accepted the steps the same day and moved <strong>952
+into 1.0</strong> (<em>"Yes, I accept, but 952 goes to 1.0"</em>): 950
+and 951 stay in 1.2 (3.25 pm, 1.2 about 178.25 to 248.25 pm). Step 613
+(right-click menu) and 614 (menu bar) stay in 1.0 as they are; these
+steps build on them.</p>
+<p>Every step follows the project rules: a menu entry and a Prefs item,
+Neo DOS and Neo BASIC as well as the GUI, SR + EN docs, <em>Inspired
+by</em>, and a demo/video at the milestone. The keys are proposals,
+checked against the Win key table when coded.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Version</th>
+<th>What</th>
+<th>Inspired by (source, platform, year)</th>
+<th>About</th>
+<th>Serbian angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>950</strong></td>
+<td><strong>1.2</strong></td>
+<td><strong>Your own menus</strong>: a <strong>Tools</strong> menu (SR
+<em>Alati</em>) in the menu bar where you add programs, scripts,
+documents and Neo DOS commands; your own top menus with submenus (e.g.
+<em>School</em>, <em>Work</em>, <em>Music</em>); files selected in
+Cabinet go along as arguments; an entry named <code>-</code> is a
+separator line. Kept as plain text in <code>ENVARC:menus</code>
+(Cyrillic allowed), edited in Prefs › Menus with drag to reorder and A-Z
+sort, a <code>.bak</code> before every save; <strong>Win+Alt+T</strong>
+opens a small list of all entries; Neo DOS
+<code>MENU ADD/REMOVE/LIST</code>, Neo BASIC <code>MENU ADD</code>
+(UM1-UM8)</td>
+<td>ToolsMenu (Kim Fastrup Larsen, AmigaOS, 1990s-2024), MyMenu (Ralf
+Stecher, AmigaOS, 1998), MenuTools (AmigaOS 3.2, 2021)</td>
+<td>2.5 pm</td>
+<td>A-Z follows Serbian order (Č after C; Dž, Lj, Nj as letters); first
+sample entries <em>Kalkulator</em>, <em>Pero</em>, one Neo DOS
+script</td>
+</tr>
+<tr class="even">
+<td><strong>951</strong></td>
+<td><strong>1.2</strong></td>
+<td><strong>Menus that stay open</strong>: <em>sticky</em> (opens on the
+right button, stays after release, a second press closes it) and
+<em>smart select</em> (stays open, pick with the left button); set apart
+for pull-down and pop-up menus; smart select is the default in the Kids'
+profile and with ACCESS (MM1, MM2)</td>
+<td>MagicMenu (Martin Korndörfer, AmigaOS, 1993), popupmenu.library
+sticky mode (Henrik Isaksson, 1997)</td>
+<td>0.75 pm</td>
+<td>Setting reads <em>"Meni ostaje otvoren"</em>; helps older users who
+cannot hold a button</td>
+</tr>
+<tr class="odd">
+<td><strong>952</strong></td>
+<td><strong>1.0</strong> (owner, 23 Dec)</td>
+<td><strong>Pull-down or pop-up by where the pointer is, and a right
+click up top</strong>: on the menu bar the menus drop down; anywhere
+else the same front-program menus pop up under the pointer (a setting,
+off by default, since a plain right click on the desk keeps the menu of
+step 613); a <strong>right click in the upper part of the
+screen</strong> (the top band; later also when the menu bar is hidden by
+957) opens the menu bar's menus, Amiga style (MM3 + the owner's
+idea)</td>
+<td>MagicMenu "mouse pointer position dependent" (AmigaOS, 1993); the
+Amiga right mouse button and screen title bar menus (Commodore,
+1985)</td>
+<td>0.75 pm</td>
+<td>The demo shows <em>Datoteka, Uredi, Prikaz</em> in both scripts</td>
+</tr>
+<tr class="even">
+<td><strong>953</strong></td>
+<td><strong>1.3</strong></td>
+<td><strong>Menus by keyboard</strong>: <strong>Win+Right Alt</strong>
+opens the menu bar (like Right Amiga + Right Alt), arrows move, Enter
+opens or picks, Esc goes back; the underlined letter picks, Č Ć Š Ž Đ
+too; holding Alt or Ctrl while opening shows the plain system menu, a
+safe way out when a look breaks (MM4, MM12)</td>
+<td>MagicMenu keyboard control (AmigaOS, 1993); Windows Alt menus
+(1985)</td>
+<td>0.75 pm</td>
+<td>Works with the Serbian layouts (Latin and Cyrillic)</td>
+</tr>
+<tr class="odd">
+<td><strong>954</strong></td>
+<td><strong>1.3</strong></td>
+<td><strong>Richer menu items</strong>: submenus that fill when opened
+(recent documents, Wi-Fi networks, disks), programs add and remove their
+entries while running, small icons beside items, several ticks without
+the menu closing, groups where one choice clears the others (Cyrillic /
+Latin), hint boxes; text from catalogues by ID; part of
+<code>neo-ui.library</code> in <code>LIBS:</code> with
+<code>popupmenu.library</code> as an Amiga alias (PM1-PM6, PM8,
+PM9)</td>
+<td>popupmenu.library (Henrik Isaksson, AmigaOS, 1996-2002; BSD-2,
+amigazen 2026)</td>
+<td>1.5 pm</td>
+<td><em>Skorašnji dokumenti</em>, <em>Wi-Fi mreže</em>,
+<em>Diskovi</em>; one ID gives SR Latin, SR Cyrillic and EN</td>
+</tr>
+<tr class="even">
+<td><strong>955</strong></td>
+<td><strong>1.3</strong></td>
+<td><strong>Shadowed menus</strong>: a drop shadow under every menu and
+pop-up, distance 1 to 10 px and strength 1 to 100 %, darkening the real
+pixels; follows the Effects profile (<em>Off</em>: none, <em>Calm</em>:
+soft, <em>Full</em>: deep) and the GPU class (MM6, PM13)</td>
+<td>MagicMenu 3 adjustable shadows (AmiKit, AmigaOS, 2026),
+popupmenu.library shadows (1997)</td>
+<td>1 pm</td>
+<td>Profile names <em>Isključeno / Mirno / Puno</em></td>
+</tr>
+<tr class="odd">
+<td><strong>956</strong></td>
+<td><strong>1.3</strong></td>
+<td><strong>Custom menus, the look</strong>: each look brings its menu
+style (flat, 3D, multicolour 3D) with its own checkmark; separators
+short or full width; opening delay 0 to 1000 ms; submenu arrow;
+highlight greyed items; transparent or picture background; open/close
+animation (fade, <em>rez</em>) only with Effects <em>Full</em>; in Prefs
+› Menus two columns (pull-down, pop-up) that grey out what cannot apply,
+with an SR/EN bubble on every row (MM5, MM7-MM11, MM14, PM10, PM11)</td>
+<td>MagicMenu 2.x and 3.x (AmigaOS, 1993-2026), MagicWB (Martin
+Huttenloher, 1993), popupmenu.library (1996-2002)</td>
+<td>1.5 pm</td>
+<td>A <em>ćilim</em> (Pirot rug) background and an embroidery separator
+in the folk look</td>
+</tr>
+<tr class="even">
+<td><strong>957</strong></td>
+<td><strong>1.3</strong></td>
+<td><strong>Bars that hide on their own</strong>: after a time without
+use (Prefs: 2, 5, 10 s or never) the Bar and the menu bar slide away;
+touching the screen edge with the mouse, pressing Win, or a notice from
+Lampica brings them back; off by default, never on in the Kids' profile
+unless an adult turns it on</td>
+<td>Windows 95 auto-hide taskbar (1995), OS X El Capitan auto-hide menu
+bar (2015), Amiga backdrop windows over the title bar (1985)</td>
+<td>1.5 pm</td>
+<td>Setting reads <em>"Sakrij trake kad miruju"</em></td>
+</tr>
+<tr class="odd">
+<td><strong>958</strong></td>
+<td><strong>1.3</strong></td>
+<td><strong>See-through bars instead of hiding</strong>: the third
+choice next to <em>Always shown</em> and <em>Hide</em>: after the same
+wait the bars fade to a set see-through level (20 to 80 %) and turn
+solid when the mouse comes near; with Effects <em>Off</em> this falls
+back to plain hiding</td>
+<td>Windows Vista Aero glass (2007), KDE Plasma adaptive panel opacity
+(2014), MagicMenu transparent menus (1997)</td>
+<td>0.75 pm</td>
+<td>Three choices <em>Uvek vidljive / Sakrij / Providne</em></td>
+</tr>
+<tr class="even">
+<td><strong>959</strong></td>
+<td><strong>1.3</strong></td>
+<td><strong>Focus mode in programs</strong>: View › Focus mode
+(<strong>Win+Shift+F</strong>) hides the Bar, the menu bar and the
+program's own toolbars, so only the work is left; the mouse at the top
+edge or Win shows them for a moment, Win+Shift+F or Esc twice ends it;
+Quill, Pero, NeoPhoto, NeoFilm and Voyager first; Neo DOS
+<code>FOCUS ON/OFF</code>, Neo BASIC <code>FOCUS</code></td>
+<td>WriteRoom (Hog Bay Software, macOS, 2007), Mac OS X Lion full screen
+(2011), VS Code Zen mode (2016)</td>
+<td>1 pm</td>
+<td>Name <em>Fokus</em> / <em>Focus mode</em>; a small Dijana in the
+corner says <em>"Samo ti i tekst"</em> the first time</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Steps</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0</td>
+<td>952 (the owner moved it, 23 December 2026)</td>
+<td>0.75 pm (1.0 about 5 564.25 pm)</td>
+</tr>
+<tr class="even">
+<td>1.2</td>
+<td>950, 951</td>
+<td>3.25 pm (1.2 about 178.25 to 248.25 pm, under the 250 line)</td>
+</tr>
+<tr class="odd">
+<td>1.3</td>
+<td>953 to 959</td>
+<td>8 pm</td>
+</tr>
+<tr class="even">
+<td><strong>In all</strong></td>
+<td><strong>950 to 959</strong></td>
+<td><strong>12 pm</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Next free step after these: <strong>972</strong> (960 to 971 are
+taken by the games plan).</p>
+<h2 id="inspired-by">Inspired by</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Platform</th>
+<th>Year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MagicMenu (Martin Korndörfer; later Olaf Barthel, Stephan Rupprecht,
+Jens Langner; 3.x Jan Zahurancik, AmiKit)</td>
+<td>AmigaOS</td>
+<td>1993; GPL 2009; 3.0/3.1 2026</td>
+</tr>
+<tr class="even">
+<td>popupmenu.library (Henrik Isaksson; amigazen project)</td>
+<td>AmigaOS, AROS</td>
+<td>1996-2002; 10.11 2026</td>
+</tr>
+<tr class="odd">
+<td>ToolsMenu (Kim Fastrup Larsen)</td>
+<td>AmigaOS</td>
+<td>1.11.4, 2024</td>
+</tr>
+<tr class="even">
+<td>MyMenu (Ralf Stecher)</td>
+<td>AmigaOS</td>
+<td>1998</td>
+</tr>
+<tr class="odd">
+<td>MenuTools (AmigaOS 3.2) and WBMenuEditor (C.R.A.N.E)</td>
+<td>AmigaOS 3.2</td>
+<td>2021+</td>
+</tr>
+<tr class="even">
+<td>UserMenus (Nathan Hesterman)</td>
+<td>AmigaOS, AROS</td>
+<td>2023</td>
+</tr>
+<tr class="odd">
+<td>NewIcons (Nicola Salmoria, Eric Sauvageau, Phil Vedovatti)</td>
+<td>AmigaOS</td>
+<td>1995-1999</td>
+</tr>
+<tr class="even">
+<td>VisualPrefs (Massimo Tantignone)</td>
+<td>AmigaOS</td>
+<td>1998-2001</td>
+</tr>
+<tr class="odd">
+<td>MagicWB look (Martin Huttenloher)</td>
+<td>AmigaOS</td>
+<td>1993</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

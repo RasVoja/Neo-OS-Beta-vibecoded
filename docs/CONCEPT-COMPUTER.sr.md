@@ -6,8 +6,8 @@
 
 Vlasnik je odlučio da razdvoji dve stvari koje su u dokumentima, demoima i video snimcima bile pomešane:
 
-1. **Operativni sistem** (Neo Boing Platinum OS, sa Neo Boing Platinum OS Lite kao prvim izdanjem). Radi na postojećem običnom x86_64 i ARM hardveru i **dominantna** je stvar u repozitorijumu, demoima i video snimcima.
-2. **Koncept idealnog računara** (Neo 500, 2000, 4000, ručni NeoPocket, Neo paket, FPGA jezgra, Sunce stanica i tako dalje). Računar koji bi se isporučivao sa sistemom, prikazan **potpuno odvojeno**, označen kao konceptni hardver. U njemu je **Neo Boing Platinum samo jedna dodatna mogućnost**, a ne identitet celine.
+1. **Operativni sistem** (Neo Boing Platinum OS, sa verzijom 1.0 kao prvim izdanjem, a posle nje 1.1, 1.2, 1.3 i kasnije). Radi na postojećem običnom x86_64 i ARM hardveru i **dominantna** je stvar u repozitorijumu, demoima i video snimcima.
+2. **Koncept idealnog računara** (Neo 500, 2000, 4000, ručni NeoPocket, Neo paket, FPGA jezgra, Sunce stanica i tako dalje). Računar koji bi se isporučivao sa sistemom, prikazan **potpuno odvojeno**, označen kao konceptni hardver. Izdanje OS-a podešeno za ovaj hardver bilo bi samo optimizovana podverzija istog OS-a, ne posebno izdanje. U njemu je **Neo Boing Platinum samo jedna dodatna mogućnost**, a ne identitet celine.
 
 **Ime.** Sistem je **Neo Boing Platinum OS** (odlučeno 18. novembra 2026) i stoji sam za sebe na bilo kom PC-ju ili ARM ploči. Na konceptnom računaru (konceptni hardver) unapred instaliran Neo Boing Platinum OS je jedna dodatna mogućnost mašine, pored njenih čipova, kertridža i ROM-a; mašina nikad nije uslov za sistem.
 
@@ -61,6 +61,6 @@ Repozitorijum čuva kopije videa u 720p u [docs/video/](video/), a spisak je u [
 
 ### Šta snimci znače za sistem (po prvom pogledu na kadrove)
 
-- **Pripada sistemu (Lite, demo materijal):** Prvi Sto i izgled Neo Srebro, Gramofon, Brava (privatnost), polica sa igrama, montaža, tri zvučne teme (Kristal, Drvo, Čip), tri pisma sa ćirilicom i latinicom, pločice sa živim podacima, stanar Dijana (raspoloženja: dobro jutro, greška, spavanje).
+- **Pripada sistemu (1.0 i kasnije, demo materijal):** Prvi Sto i izgled Neo Srebro, Gramofon, Brava (privatnost), polica sa igrama, montaža, tri zvučne teme (Kristal, Drvo, Čip), tri pisma sa ćirilicom i latinicom, pločice sa živim podacima, stanar Dijana (raspoloženja: dobro jutro, greška, spavanje).
 - **Samo koncept računara (označiti kao koncept):** ploča sa ARM-om, FPGA i VSA-6000, ROM i NVMe kertridži, solarni panel i baterija, modeli Neo 500/2000/4000, „Studio u kutiji”.
 - Snimci koji mešaju oba treba da se iseku ili da dobiju oznaku „koncept” pre nego što postanu glavni demo sistema. Gledani su kadrovi samo dva od šest snimaka; ostalo nije provereno.

@@ -2,9 +2,9 @@
 
 [English](MAP.md) · **Srpski** · Plan, 28. novembar 2026.
 
-**Mapa** (EN: *Map*) je NBPOS program za mape, zasnovan na OpenStreetMap-u: mape koje rade bez interneta, rute peške, biciklom i kolima, i jedna sistemska ideja koja je vezuje za sve ostalo, **adresa napisana bilo gde je mesto koje možeš da otvoriš**. Sve ovde je **[lite]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
+**Mapa** (EN: *Map*) je NBPOS program za mape, zasnovan na OpenStreetMap-u: mape koje rade bez interneta, rute peške, biciklom i kolima, i jedna sistemska ideja koja je vezuje za sve ostalo, **adresa napisana bilo gde je mesto koje možeš da otvoriš**. Sve ovde je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
 
-## Šta Mapa radi [lite]
+## Šta Mapa radi [1.0]
 
 - **Mape bez interneta:** jednom preuzmeš državu ili region (Srbija je nekoliko stotina megabajta), pa pretražuješ, razgledaš i planiraš sa isključenom mrežom. Ažuriranja se nude jednom mesečno, nikad nasilno.
 - **Rute:** peške, biciklom (sa prikazom uspona) i kolima, sa uputstvima skretanje po skretanje, i bez interneta. Javni prevoz gde grad objavljuje otvorene GTFS podatke, uz internet.
@@ -14,7 +14,7 @@
 
 ## Svaka adresa je mesto (ideja tipova podataka)
 
-Sistem prepoznaje adresu kao što prepoznaje sliku: preko **Datatypes** (tipova podataka). Kad Pero, Pismo, Razgovor, Vidik, Listaj, Rokovnik ili čak Neo DOS prikažu tekst koji je adresa, ime mesta ili koordinate, on je tiho podvučen. Klik ga otvara u Mapi; desni klik nudi **Prikaži na mapi**, **Ruta odavde** i **Kopiraj kao koordinate**. Radi i Pametno spuštanje: prevučeš adresu na Mapu na Traci i Mapa je prikaže. Prepoznavanje radi na tvom računaru (libpostal za adrese, obični obrasci za koordinate i plus kodove), bez interneta.
+Sistem prepoznaje adresu kao što prepoznaje sliku: preko **Datatypes** (tipova podataka). Kad Pero, Pismo, Razgovor, Putnik, Listaj, Rokovnik ili čak Neo DOS prikažu tekst koji je adresa, ime mesta ili koordinate, on je tiho podvučen. Klik ga otvara u Mapi; desni klik nudi **Prikaži na mapi**, **Ruta odavde** i **Kopiraj kao koordinate**. Radi i Pametno spuštanje: prevučeš adresu na Mapu na Traci i Mapa je prikaže. Prepoznavanje radi na tvom računaru (libpostal za adrese, obični obrasci za koordinate i plus kodove), bez interneta.
 
 ## Mapa sa drugim programima
 

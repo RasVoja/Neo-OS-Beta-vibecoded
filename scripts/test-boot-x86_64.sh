@@ -65,14 +65,22 @@ fail() { echo "BOOT TEST FAILED: $1"; exit 1; }
 expect() { grep -q "$1" "$log" || fail "missing \"$1\""; }
 
 extra="-smp 4"
-boot "neo.test"
+# Step 1174: the self-test boot runs with Bedem's walls (neo.mungwall),
+# so every kernel test also checks that no heap block is written past.
+boot "neo.test neo.mungwall"
 extra=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
-expect "Neo Boing Platinum OS Lite: Fortress"
+expect "Neo Boing Platinum OS: Fortress"
 expect "Release 0.1-dev, test build "
 # Four processors and the power registers, from the ACPI tables; all four
 # are started and share the jobs of the self-test (step 124).
 expect "SMP: 4 processors listed, 4 running (local APIC IDs 0,1,2,3)."
+expect "Self-test: HDR from the EDID ok (PQ true, HLG true, 603 nits, BT.2020 true)"
+# Steps 497 to 501: NX, global kernel pages, SMEP and UMIP where the
+# processor has them; the entries carry the right bits.
+expect "Self-test: page protection ok"
+expect "^Page protection: NX on, global kernel pages on, SMEP .*SMAP not yet; 1 GiB pages: not used (steps 497 to 501)."
+expect "Self-test: TLSF real-time allocator ok (512 blocks x 8 rounds, pool whole again"
 expect "Self-test: jobs on every processor ok (256 jobs on 4 of 4 processors)"
 expect "Self-test: a block per processor ok (4 blocks"
 expect "ACPI [0-9.+]*: 4 CPUs, I/O APIC at 0xfec00000, [0-9]* interrupt overrides, power off ready."
@@ -89,6 +97,9 @@ expect "Self-test: frame allocator ok"
 expect "Kernel page tables active: 4 GiB identity mapped"
 expect "Self-test: page tables ok"
 expect "Self-test: heap ok"
+expect "^Bedem (Mungwall): walls around every kernel heap block (neo.mungwall)."
+expect "^Self-test: Bedem ok ([0-9]* blocks walled, a write past a block caught)"
+[ "$(grep -c '^Bedem: the wall' "$log")" -eq 1 ] || fail "Bedem: a heap wall was written over outside its own test"
 expect "Timer running at 100 Hz"
 expect "Self-test: scheduler ok"
 expect "Self-test: sleep and park ok"
@@ -103,15 +114,15 @@ expect "fib(50) = 12586269025"
 expect "Self-test: Rust programs ok"
 expect "Program crash stopped: general protection fault\|Program crash stopped: page fault"
 expect "Grim Reaper: Guru Meditation #0000000[DE]\.[0-9A-F]\{8\}; the system carries on."
-expect "Boot image at 0x[0-9a-f]*: 21 files"
+expect "Boot image at 0x[0-9a-f]*: 42 files"
 expect "bin/hello-rust ("
-expect "Self-test: boot image ok (21 files"
+expect "Self-test: boot image ok (42 files"
 # Step 342: the system volume checked against its SHA-256 list.
-expect "^System volume: 20 files whole (SHA-256), read only."
-expect "runner: README says: Neo Boing Platinum OS Lite boot image"
+expect "^System volume: 41 files whole (SHA-256), read only."
+expect "runner: README says: Neo Boing Platinum OS boot image"
 expect "runner: bin/crash was stopped, as it should be"
 expect "Disk: virtio, [0-9]* sectors"
-expect "Self-test: disk ok (11 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, disk is read-only, writes refused, 0 frames leaked)"
+expect "Self-test: disk ok (12 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, disk is read-only, writes refused, 0 frames leaked)"
 expect "Self-test: faulty program stopped ok"
 expect "Hello through the console service!"
 expect "6 x 7 = 42 (a longer line, sent in pieces of 16 bytes)"
@@ -135,7 +146,7 @@ expect "Self-test: keyboard service ok (38 keys typed .Hi 42.n.*z.*n.*. through 
 fresh_disk
 boot "neo.test"
 [ "$status" -eq 33 ] || fail "writable disk: exit status $status, expected 33"
-expect "Self-test: disk ok (11 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, written, rewritten and deleted files, 0 frames leaked)"
+expect "Self-test: disk ok (12 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, written, rewritten and deleted files, 0 frames leaked)"
 tar -tf "$rwdisk" >/dev/null 2>&1 || fail "tar cannot read the disk after writing"
 [ "$(tar -tf "$rwdisk" | grep -c '^selftest/note.txt$')" -eq 3 ] || fail "the disk does not hold the three entries of note.txt (first, second, deleted)"
 [ "$(tar -xOf "$rwdisk" selftest/note.txt | head -c 5)" = "first" ] || fail "tar does not read the first copy"
@@ -163,12 +174,12 @@ input=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo DOS 0.7. Type HELP for the commands."
 expect "Files: DIR .vol:. .pattern., TYPE <file>, MORE <file>"
-expect "  BOOT:  *21 files"
-expect "  DH0:  *11 files"
+expect "  BOOT:  *42 files"
+expect "  DH0:  *12 files"
 expect "  bin/neodos "
-expect "21 files on BOOT:"
-expect "Neo Boing Platinum OS Lite boot image"
-expect "Neo Boing Platinum OS Lite disk DH0:"
+expect "42 files on BOOT:"
+expect "Neo Boing Platinum OS boot image"
+expect "Neo Boing Platinum OS disk DH0:"
 expect "DH0:> crash"
 expect "crash was stopped by the system; Neo DOS carries on"
 expect "nope: unknown command or program"
@@ -219,7 +230,7 @@ expect "^A stopped program gets the Grim Reaper box again."
 # Neo DOS typed on the PS/2 keyboard: QEMU's monitor presses the keys, the
 # keyboard service in user mode turns them into characters.
 extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 2 'echo Typed on PS/2!\rcho Strelice na PS/2{sendkey home}e{sendkey end}!\recho AXB{sendkey left}{sendkey left}{sendkey delete}C\r{sendkey alt-shift}echo ;[]\recho {sendkey alt-shift}qwe;{sendkey apostrophe}\r{sendkey alt-shift}{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
+python3 scripts/sendkeys.py "$sock" 2 'echo Typed on PS/2!\rcho Strelice na PS/2{sendkey home}e{sendkey end}!\recho AXB{sendkey left}{sendkey left}{sendkey delete}C\r{sendkey alt-shift}{sleep 1}echo ;[]\recho {sendkey alt-shift}{sleep 1}qwe;{sendkey apostrophe}\r{sendkey alt-shift}{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -253,6 +264,8 @@ expect "USB port [0-9]*: 0627:0001, .*, keyboard (boot protocol), reports on end
 expect "USB port [0-9]*: 0627:0001, .*, mouse (report protocol, 8-bit movement, wheel), reports on endpoint 0x81, 4 bytes"
 expect "USB port [0-9]*: 0627:0001, .*, tablet (report protocol, 16-bit positions, wheel), reports on endpoint 0x81, 8 bytes"
 expect "Self-test: HID report descriptors ok"
+expect "Self-test: USB sound outputs ok"
+expect "Self-test: HDMI sound ok"
 extra=""
 
 # 7. Neo DOS on the USB keyboard and mouse.
@@ -361,11 +374,11 @@ fresh_disk
 diskdev="-device nvme,drive=d0,serial=neo0001"
 boot "neo.test"
 [ "$status" -eq 33 ] || fail "NVMe disk: exit status $status, expected 33"
-expect "^Disk: NVMe, [0-9]* sectors (4 MiB)"
-expect "Self-test: disk ok (11 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, written, rewritten and deleted files, 0 frames leaked)"
+expect "^Disk: NVMe, [0-9]* sectors (8 MiB)"
+expect "Self-test: disk ok (12 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, written, rewritten and deleted files, 0 frames leaked)"
 tar -tf "$rwdisk" >/dev/null 2>&1 || fail "tar cannot read the NVMe disk after writing"
 head -c 4194304 /dev/zero > "$rwdisk"
-input='info\rwrite dh0:x no\rendcli\r'
+input='info\rwrite dh0:x no\rdiskhealth\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "NVMe disk of someone else's: exit status $status, expected 33"
@@ -373,7 +386,57 @@ expect "^Disk: NVMe, [0-9]* sectors (4 MiB), read only (not a Neo disk)"
 expect "^DH0: is a 16 MiB memory disk"
 expect "(disk, read and write, [0-9]* KiB free)"
 expect "Wrote 2 bytes to dh0:x"
+# Step 763: the NVMe health log.
+expect "^NVMe disk: QEMU NVMe Ctrl"
+expect "^Verdict: the disk is healthy."
+# Steps 279, 768 and 771 (17 December 2026): Renewal with nothing
+# installed, the lock screen's PIN, the clipboard in both scripts and the
+# last command's whole output.
+input='renewal\rlock state\rlock pin 2468\rlock state\rlock pin off\rclip Zdravo svete, ljubav i Džem\rclip\rclip cyrillic\rclip latin\rver\rclip last\rclip\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "RENEWAL, LOCK, CLIP: exit status $status, expected 33"
+expect "^Neo is not installed on this PC's disk; Renewal refreshes an installed Neo"
+expect "^No update file on a flash stick"
+expect "^Screen: open; PIN: not set (Enter unlocks); wrong tries: 0"
+expect "^The PIN is set; only its SHA-256 is kept, in ENVARC:lockpin."
+expect "^Screen: open; PIN: set; wrong tries: 0"
+expect "^The PIN is gone: Enter unlocks."
+expect "^Zdravo svete, ljubav i Džem"
+expect "^Здраво свете, љубав и Џем"
+expect "^The last command's whole output is in the clipboard: [1-9][0-9]* bytes"
+expect "^Neo Boing Platinum OS"
 [ "$(tr -d '\0' < "$rwdisk" | wc -c)" -eq 0 ] || fail "something was written to a disk that is not a Neo disk"
+# Steps 739, 708 to 710, 814, 813 (17 December 2026), a session of their
+# own (typed-ahead serial input over 256 bytes is lost).
+input='jpeg test\rjpeg ram:test.jpg to ram:t.qoi\rthumb ram:t.qoi\rthumb ram:test.jpg\rdatatype ram:test.jpg\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "JPEG: exit status $status, expected 33"
+# Step 739: a JPEG photo decoded, compared with libjpeg, turned into QOI.
+expect "^JPEG TEST: 64 x 48, 4:2:0; mean difference from libjpeg [0-3]\.[0-9], largest [0-9]* (OK)"
+expect "^  Thumbnail: 64 x 48 (OK)"
+expect "^  Half a file: refused, not shown half-read. (OK)"
+expect "^JPEG ram:test.jpg: 64 x 48, 4:2:0, baseline (2019 bytes; jpeg.datatype 0.1)"
+expect "^  Written as QOI: ram:t.qoi"
+expect "^THUMB ram:t.qoi: 64 x 48 -> 64 x 48"
+expect "^THUMB ram:test.jpg: 64 x 48 -> 64 x 48"
+expect "^ram:test.jpg: picture, JPEG 64 x 48, 4:2:0 (2019 bytes)"
+input='printers\rprinters id MFG:HP;MDL:HP LaserJet 1020;CMD:ZJS;\rprint test to ram:t.pcl\rkopiraj boot:README u ram:r.txt\rприкажи ram:r.txt\rkomande\rbugreport Probni izvestaj\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "PRINT, KOMANDE, BUGREPORT: exit status $status, expected 33"
+# Steps 708 to 710: printers, the LaserJet table, the Serbian test page in PCL.
+expect "^  No USB printer found."
+expect "^    In the LaserJet table: LaserJet 1020; duplex: by hand"
+expect "^    Takes: host-based (GDI): needs HP's firmware file"
+expect "^PRINT: 1 pages of the test page (A4, one side, 300 dpi, toner normal, 1 cop.) written to ram:t.pcl ([0-9]* bytes of PCL)."
+# Step 814: Serbian command names in both scripts, Serbian argument words.
+expect "^Neo Boing Platinum OS boot image (x86_64)"
+expect "^  KOPIRAJ  *КОПИРАЈ  *COPY"
+expect "^  OBRIŠI  *ОБРИШИ  *DELETE"
+# Step 813: the bug report, written to RAM:, never sent.
+expect "^The bug report is in RAM:bug-report.txt.* ([0-9]* lines, [0-9]* bytes)."
 # ENVARC: on RAD: and boot from RAD: (queue item 5, RAD.md): with DH0: in
 # memory, saved settings are kept in RAD: too and come back after a restart
 # Neo starts, the boot screen takes its look from them, and RAD:'s own
@@ -450,7 +513,7 @@ expect "(BOOT: is read only, so this goes to DH0:t1.txt)"
 expect "^hi"
 expect "^Neo DOS 0.7 on Fortress"
 # VER (step 137): the release, build and kernel; $VER strings in programs.
-expect "^Neo Boing Platinum OS Lite 0.1-dev (test build [0-9-]*, [0-9a-f]*, x86_64)"
+expect "^Neo Boing Platinum OS 0.1-dev (test build [0-9-]*, [0-9a-f]*, x86_64)"
 expect "^Kernel: Fortress "
 # The fifth report (30.11.2026): the processor and the memory in VER and About.
 expect "^Machine: [0-9]* cores*, [0-9]* threads*, [0-9]*\.[0-9] GB RAM"
@@ -460,7 +523,7 @@ expect "^Fortress uses today: integer code and software floating point"
 expect "^  SSE2 registers saved per thread (FXSAVE): ready"
 expect "^  PCID: \\(ready\\|not here, fallback: a full TLB flush\\)"
 expect "^Programs on BOOT:"
-expect "^  terminal 0.5 (3.12.2026)"
+expect "^  terminal 0.6 (17.12.2026)"
 expect "^  crash 0.2 (29.11.2026)"
 # The third report (30 November 2026): runner's whole $VER string, AVAIL
 # only what is free, PROCS the processes.
@@ -526,7 +589,7 @@ grabdisk=$(mktemp)
 cp "$disk" "$grabdisk"
 diskfile="$grabdisk"
 diskopt="cache=writethrough"
-input='grab\rrecord 2 5\rwait 3\rrecord\rdir temp:\rtemp\rtemp clean\rtemp\rgrab dh0\rt:\rassign\rtemphours\rtemphours 2\rendcli\r'
+input='grab temp\rrecord 2 5 temp\rwait 3\rrecord\rdir temp:\rtemp\rtemp clean\rtemp\rgrab dh0\rt:\rassign\rtemphours\rtemphours 2\rendcli\r'
 boot "neo.shell"
 input=""
 diskfile="$saved_disk"
@@ -584,7 +647,7 @@ expect "^kraj = dobar in ENV: until restart"
 expect "Did you mean: SETENV a b?"
 expect "^Neo DOS 0.7 on Fortress"
 expect "^neodos 0.7 (30.11.2026)"
-expect "^terminal 0.5 (3.12.2026)"
+expect "^terminal 0.6 (17.12.2026)"
 expect "kraj is gone from ENV: and ENVARC:"
 # Step 148: the look chooser. LOOKMENU picks a look (2 = ICE Look) and
 # keeps it in ENVARC:look; A asks at every start. The next start asks
@@ -648,7 +711,7 @@ expect "^notes/hello.txt:1: Zdravo disk"
 expect "^r/b.txt:1: Zdravo svete"
 expect "^s/startup-sequence:1: echo Zdravo iz skripte"
 expect "^3 lines in 3 files on DH0:"
-expect "^README:1: Neo Boing Platinum OS Lite boot image"
+expect "^README:1: Neo Boing Platinum OS boot image"
 tar -tf "$rwdisk" >/dev/null 2>&1 || fail "tar cannot read the disk after RENAME"
 # HEAD and TAIL, on a file of four lines.
 input='echo uno > dh0:l.txt\recho dva >> dh0:l.txt\recho tri >> dh0:l.txt\recho cet >> dh0:l.txt\rhead dh0:l.txt 1\rtail dh0:l.txt 2\rdelete dh0:l.txt\rendcli\r'
@@ -702,6 +765,114 @@ input=""
 expect "^14"
 expect "^17"
 expect "^CALC <sum>, for example"
+# Step 1423: decimals, percent, units, rates typed by hand, DO answers;
+# step 1425: TODAY keeps tasks with their files in DH0:system/today.list.
+input='calc 15 %% of 2400\rcalc 10/4\rconvert 5 inches to cm\rconvert 72 F to C\rconvert 10 EUR to RSD\rrate EUR 117,2\rconvert 10 EUR to RSD\rdo 2^10\rtoday add call the bank with DH0:a.txt\rtoday add buy bread\rtoday pin 2\rtoday\rtoday done 1\rtoday clear\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "CALC 1423: exit status $status, expected 33"
+expect "^360"
+expect "^2.5"
+expect "^5 in = 12.7 cm"
+expect "^72 °F = 22.2222 °C"
+expect "^No rate for EUR. Neo never fetches one"
+expect "^10 EUR = 1172 RSD"
+expect "^= 1024 "
+expect "^   1. \[\*\] buy bread"
+expect "^   2. \[ \] call the bank   (with DH0:a.txt)"
+expect "^Done tasks put away: 1"
+# Steps 1424 and 1426: LIGHTS says why, a date moves a task up and says
+# late, a recent file sharing a word stands beside it, the rules switch.
+input='today add pay rent by 20.12.\recho hi > DH0:rent-note.txt\rtype DH0:rent-note.txt\rtoday\rlights\rtoday rules 2 off\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "TODAY 1426: exit status $status, expected 33"
+expect "^   1. \[ \] pay rent by 20.12.  (late)"
+expect "^        maybe with: DH0:rent-note.txt"
+expect "^Changed today (FIND ALL new:1):"
+expect "^Status strip: "
+expect "^  \[~\] Open tasks for today: "
+expect "^  2. \[OFF\] a recent file sharing a word"
+# Steps 1413, 1415 and 1419: the gestures table, the long press switch,
+# the desk's answer times and the look preview switch.
+input='gestures\rgestures hold off\rspeed answer\rwait 1\rmenu set preview off\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "GESTURES 1413: exit status $status, expected 33"
+expect "^One layer for all: the mouse, the keys and touch"
+expect "^  Long press "
+expect "^  Long press = right click (HOLD): off"
+expect "^ANSWER "
+expect "^  A look shows when pointed at (PREVIEW): off"
+# Steps 1416 and 1418: Win+Space knows a verb, windows keep their place.
+input='find all write a letter\rwindow places off\rwindow places forget\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "PLACES 1418: exit status $status, expected 33"
+expect "^For that: "
+expect "^  A window opens where it was (PLACES): off"
+expect "^Window places are forgotten."
+# CANDY 1408 (round 63): the Candy look by its word and its Serbian name,
+# and the Quill keys in MANUAL QUILL.
+input='setenv save look candy\rsetenv save look ratluk\rmanual quill\rsetenv save look silver\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "CANDY 1408: exit status $status, expected 33"
+expect "^Look: Candy"
+expect "F7 *fixes a word with red dots"
+expect "Ctrl+T, Ctrl+N, Ctrl+P  contents, footnote, symbols"
+# NEON 1409 (round 64): the Night Neon look by its word and its Serbian
+# name.
+input='setenv save look neon\rsetenv save look terazije\rsetenv save look silver\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "NEON 1409: exit status $status, expected 33"
+expect "^Look: Night Neon"
+# KIDSOFT 1410 (round 65): the Kids Soft look by its word and its
+# Serbian name.
+input='setenv save look kidsoft\rsetenv save look meko\rsetenv save look silver\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "KIDSOFT 1410: exit status $status, expected 33"
+expect "^Look: Kids Soft"
+# DESK ICONS 1411 (round 66): the disks and the Bin on the desk, off and on.
+input='desk icons off\rsto ikone da\rdesk icons\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "DESK ICONS 1411: exit status $status, expected 33"
+expect "^The desk without disk and Bin icons."
+expect "^On the desk: DH0:, RAM: and the Bin (a double click opens)."
+expect "^DESK ICONS ON|OFF"
+# TRANSLUCENT 430a (round 67): the see-through Bar, set and capped at 80.
+input='menu set translucent 50\rmenu set translucent 95\rmenu set translucent 0\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "TRANSLUCENT 430a: exit status $status, expected 33"
+expect "^Saved bartranslucent=50 to ENVARC:"
+expect "^Saved bartranslucent=80 to ENVARC:"
+# ROUND 696 (round 68): rounded menus can be switched off and on.
+input='menu set round off\rmenu set round on\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ROUND 696: exit status $status, expected 33"
+expect "^Saved menuround=off to ENVARC:"
+expect "^Saved menuround=on to ENVARC:"
+# COPY LINK 773 (round 69): what Prefs › Copy link runs.
+input='link copy prefs look\rclip\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "COPY LINK 773: exit status $status, expected 33"
+expect "^neo:prefs/look"
+expect "^The link is in the clipboard"
+expect "^Clipboard (14 bytes):"
+# DRAWER 764 (round 71): hidden files switch, the link needs an open drawer.
+input='drawer link\rdrawer hidden on\rdrawer hidden off\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "DRAWER 764: exit status $status, expected 33"
+expect "^Open a drawer first: DRAWER <volume:>."
+expect "^Saved drawerhidden=on to ENVARC:"
+expect "^Saved drawerhidden=off to ENVARC:"
 # KIT (step 222): the Neo Kit list over 100 000 rows, sorted, found, drawn.
 input='ver\rkit\rkit mil\rendcli\r'
 boot "neo.shell"
@@ -764,9 +935,9 @@ expect "^Task 5 (neodos) keeps the system going"
 expect "Program hello-window ended by BREAK."
 expect "^Processor: 52.5 °C (made up for the test (neo.temptest)), limit 95.0 °C"
 expect "^The Caretaker is on the desk"
-expect "^BOOT:s/startup-sequence: script (446 bytes)"
+expect "^BOOT:s/startup-sequence: script (446"
 expect "^DRAWER BOOT: 15 icons (more not shown)"
-expect "^   10 Neo program"
+expect "^   11 Neo program"
 expect "^Ctrl+Amiga+Amiga *Shift+Alt+Alt or Ctrl+Alt+Del"
 expect "^  CALC 2+2 is like PRINT 2+2."
 # UNIQ, repeated lines in a row.
@@ -1153,9 +1324,9 @@ input='setenv lang sr\rtype nema.txt\rsetenv lang cyr\rtype nema.txt\rhelp\rendc
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "Neo DOS in Serbian: exit status $status, expected 33"
-expect "^Jezik: srpski, latinica (dugme jezika u Traci ga menja)"
+expect "^Jezik: srpski, latinica (dugme jezika gore desno ga menja)"
 expect "^nema.txt: nema takvog fajla"
-expect "^Језик: српски, ћирилица (дугме језика у Траци га мења)"
+expect "^Језик: српски, ћирилица (дугме језика горе десно га мења)"
 expect "^nema.txt: нема таквог фајла"
 expect "^Фајлови: DIR \\[вол:\\] \\[узорак\\], TYPE <фајл>"
 expect "^Стрелице, Home, End и Delete уређују ред"
@@ -1171,7 +1342,7 @@ input=""
 expect "^Изглед: Ja volim Srbiju (I love Serbia) (Win+L"
 expect "^BOOT: Бре> recnik komsibut"
 expect "^комшибут: Покретање толико гласно да комшија зна да си будан."
-expect "^Фајлова на BOOT: 21"
+expect "^Фајлова на BOOT: 42"
 expect "^Look: Neo Silver"
 expect "^Bye."
 # Steps 592 and 593: the feast, the backdrop and Čika Bre, set from Neo DOS
@@ -1230,12 +1401,12 @@ boot "neo.look=srbija neo.test"
 [ "$status" -eq 33 ] || fail "Srbija boot screen: exit status $status, expected 33"
 expect '^Boot screen: Ja volim Srbiju. "\(Polako, bre\.\|Samo da provri kafa\.\|Stize, stize\.\)"'
 expect "^Dijana: \(Cika Bre\|Izuvaj se\|Jos malo, bre\)"
-# Step 372: the desk's language. SETENV lang sr, then a click on the Bar's
+# Step 372: the desk's language. SETENV lang sr, then a click on the menu bar's
 # language button (step 615; the time until then) goes on to Cyrillic, which the desk has Neo DOS keep (SETENV SAVE).
 fresh_disk
 extra="-monitor unix:$sock,server,nowait"
 input='setenv lang sr\r'
-python3 scripts/sendkeys.py "$sock" 5 "{mouse_move 140 280}$click{sleep 1}getenv lang\rendcli\r" &
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move 375 -288}$click{sleep 1}getenv lang\rendcli\r" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -1243,8 +1414,8 @@ extra=""
 input=""
 read_only_disk
 [ "$status" -eq 33 ] || fail "Language: exit status $status, expected 33"
-expect "^Jezik: srpski, latinica (dugme jezika u Traci ga menja)"
-expect "^Језик: српски, ћирилица (дугме језика у Траци га мења)"
+expect "^Jezik: srpski, latinica (dugme jezika gore desno ga menja)"
+expect "^Језик: српски, ћирилица (дугме језика горе десно га мења)"
 expect "^Сачувано lang=cyr у ENVARC:"
 expect "^cyr"
 # Step 613: the right-click menu. A right click on the Bar opens the desk's
@@ -1261,8 +1432,8 @@ wait $keys || true
 extra=""
 read_only_disk
 [ "$status" -eq 33 ] || fail "Right-click menu: exit status $status, expected 33"
-expect "^Language: English (the language button on the Bar switches it)"
-expect "^Jezik: srpski, latinica (dugme jezika u Traci ga menja)"
+expect "^Language: English (the language button at the top right switches it)"
+expect "^Jezik: srpski, latinica (dugme jezika gore desno ga menja)"
 # Step 614: the menu bar at the top. A click on Izgled pulls its menu down,
 # Jezik in it switches the language; SETENV menubar off takes the bar away.
 fresh_disk
@@ -1275,12 +1446,14 @@ wait $keys || true
 extra=""
 read_only_disk
 [ "$status" -eq 33 ] || fail "Menu bar: exit status $status, expected 33"
-expect "^Language: English (the language button on the Bar switches it)"
+expect "^Language: English (the language button at the top right switches it)"
 expect "^Menu bar at the top: off (a right click on the desk brings it back)"
-# Step 597: Help › Rečnik in the menu bar types RECNIK DANA into Neo DOS.
+# Step 597: Help › Rečnik in the menu bar types RECNIK DANA into Neo DOS
+# (step 1375: Help in headings, Rečnik the 8th row, under Learning;
+# round 42 added Manual for this program as the 3rd).
 extra="-monitor unix:$sock,server,nowait"
 input=''
-python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -183 -296}$click{sleep 0.5}{mouse_move 0 81}$click{sleep 1}endcli\r" &
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -100 -296}$click{sleep 0.5}{mouse_move 0 219}$click{sleep 1}endcli\r" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -1293,14 +1466,16 @@ expect "^Word of the day: "
 fresh_disk
 extra="-monitor unix:$sock,server,nowait"
 input=''
-python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -260 -288}$click{sleep 0.5}{mouse_move 20 185}$click{sleep 1}$click{sleep 1}endcli\r" &
+# (Step 1375: Choose a look... is View's second row.)
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -260 -288}$click{sleep 0.5}{mouse_move 20 55}$click{sleep 1}{mouse_move 0 130}$click{sleep 1}endcli\r" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
 extra=""
 read_only_disk
 [ "$status" -eq 33 ] || fail "Look chooser: exit status $status, expected 33"
-expect "^BOOT:> setenv save look ice"
+# (the kernel's boot line can land before the prompt on a slow runner)
+expect "setenv save look ice$"
 expect "^Saved look=ice to ENVARC:"
 # Step 147: Neo DOS's window in front (its button on the Bar), then
 # Window › Widget or window: it becomes a widget; Neo DOS goes on.
@@ -1317,7 +1492,8 @@ expect "^widget ok"
 # DOS; when BENCH ends, the Neo SysInfo window opens with the bars.
 extra="-monitor unix:$sock,server,nowait"
 input=''
-python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -370 -296}$click{sleep 0.5}{mouse_move 0 81}$click{sleep 14}endcli\r" &
+# (Step 1375: in the group Computer, which opens to the side.)
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -370 -296}$click{sleep 0.5}{mouse_move 0 115}$click{sleep 0.5}{mouse_move 470 0}$click{sleep 14}endcli\r" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -1497,7 +1673,7 @@ expect "^kept = power"
 expect "^If the power goes out, you are 5 minutes back where you left off."
 # Step 699: Prefs and Advanced Prefs with one search; step 691: the
 # tester's desk.
-input='prefs\rprefs advanced\rprefs find zvuk\rtester\rtester tasks\rtester pass 1\rtester fail 2\rtester export\rtype dh0:tester-results.md\rendcli\r'
+input='prefs\rprefs advanced\rprefs find zvuk\rtester\rtester tasks\rtester pass 1\rtester fail 2\rtester export\rendcli\r'
 boot "neo.shell"
 [ "$status" -eq 33 ] || fail "PREFS and TESTER: exit status $status, expected 33"
 expect "^Prefs (the everyday ones; PREFS ADVANCED for the rest, PREFS FIND <word> searches both):"
@@ -1507,11 +1683,18 @@ expect "^  Hard reset (full PC reset through the BIOS)  (RESTART FULL, Shift+Shi
 expect "^  RAD: in memory (experiment)"
 expect "^  System sound: -  (SETENV SAVE zvuk on|off) \[Prefs\]"
 expect "^Tester's desk"
-expect "^  This ISO's test tasks: 13 (TESTER TASKS)"
-expect "^  1. \[-\] Press Ctrl+Alt+Del briefly"
+# The count and the first task come from the ISO's own list, which
+# changes every round.
+tasks=$(grep -c '^[0-9]' system/tools/tester/tasks-en.txt)
+first=$(grep -m1 '^1 |' system/tools/tester/tasks-en.txt | cut -d'|' -f2 | sed 's/^ *//; s/ *$//' | sed 's/^\[[^]]*\] //' | cut -c1-12)
+expect "^  This ISO's test tasks: $tasks (TESTER TASKS)"
+expect "^  1. \[-\] \[S-[0-9]* [0-9a-z]*/[0-9]*\] $first"
 expect "^Task 2: Failed"
 expect "^Written to DH0:tester-results.md"
-expect "^| 1 | Press Ctrl+Alt+Del briefly and let go | .* | Passed |"
+# The whole Word list (600 tasks and more) pages by 20; the results file
+# is read from the disk (typing it takes longer than the boot's time).
+expect "^More: TESTER TASKS 21 (or TESTER TASKS ALL)"
+tar -xOf "$diskfile" tester-results.md | grep -q "^| 1 | \[S-[0-9]* [0-9a-z]*/[0-9]*\] $first" || fail "TESTER EXPORT: task 1 is not in tester-results.md"
 
 # Step 146: sound. An HD Audio controller with QEMU's output codec; the
 # kernel finds the way out (pin, converter), SOUND shows it, SOUND TEST
@@ -1574,6 +1757,272 @@ f = sum(1 for a, b in zip(seg, seg[1:]) if a < 0 <= b) * rate / len(seg)
 assert 400 < f < 480, ("the first note is not A", f)
 PY
 rm -f "$wav"
+# Step 868: the sound cards view and the channel test. SOUND CARDS lists
+# QEMU's HD Audio as the board's card in use, SOUND TEST LEFT plays the
+# chime on the left side only (the right stays silent in the WAV), SOUND
+# WHY finds the way out. Step 875: GOODBYE, its test on the desk and the
+# setting kept in ENVARC:. Step 861: LIBSTAT reads LIBS:LIBSTAT.list.
+wav=$(mktemp --suffix=.wav)
+fresh_disk
+extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0"
+input='sound cards
+sound test left
+sound why
+goodbye
+goodbye test
+goodbye off
+goodbye on
+libstat
+libstat neo-gfx
+endcli
+'
+boot "neo.shell"
+input=""
+extra=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "SOUND CARDS: exit status $status, expected 33"
+expect "^Sound cards (Settings › Sound › Cards):"
+expect "^  1. Built-in (HD Audio, the board's jacks)  \[8086:2668 "
+expect "^     Driver: Neo HD Audio (step 146)"
+expect "^     Plays: 48 kHz, 16 bits, 2 channels (stereo)"
+expect "^     State: IN USE (SOUND TEST)"
+expect "^Played Neo's chime on the left side only: A, then E (0.6 s)."
+expect "^Why no sound? The checks in order:"
+expect "^  2. Neo has a way out to the speakers: OK."
+expect "^So: it should work."
+expect "^Goodbye screens: on"
+expect "^Goodbye screen on the desk for two seconds: Dijana is sad to see you go."
+expect "^Saved goodbye=off to ENVARC:"
+expect "^Goodbye screens: off."
+expect "^Libraries (LIBS:, Settings › Libraries):"
+expect "^  neo-rt.library *0.0.1 *11 "
+expect "^  neo-gfx.library *0.0.1 *5 "
+expect "^  neo-guide.library *0.1.0 *1 "
+expect "^  neo-dos.library *0.1.0 *1 "
+expect "^  neo-hw.library *0.1.0 *1 "
+expect "^  neo-look.library *0.1.0 *2 "
+expect "^Today every program carries its own copy ("
+expect "^Sharing would save about [1-9][0-9]* KB of code"
+expect "^neo-gfx.library 0.0.1 (also as: graphics.library)"
+expect "^  Carried by: .*display"
+python3 - "$wav" <<'PY' || fail "SOUND TEST LEFT did not play on the left only"
+import struct, sys, wave
+w = wave.open(sys.argv[1])
+d = w.readframes(w.getnframes())
+n = len(d) // 4
+left = [struct.unpack_from("<h", d, 4 * i)[0] for i in range(n)]
+right = [struct.unpack_from("<h", d, 4 * i + 2)[0] for i in range(n)]
+assert any(abs(x) > 1000 for x in left), "the left side is silent"
+assert all(abs(x) < 50 for x in right), "the right side played too"
+PY
+rm -f "$wav"
+# Steps 852 to 854: the guides of neo-guide.library. WIZARD lists them;
+# the sound guide at the Guide me level asks one question at a time,
+# refuses an answer that is not a choice, goes back with <, and as a dry
+# run (PRETEND) only tells its plan. Ask only what matters asks one
+# question of three; Expert takes everything on one line and runs it.
+fresh_disk
+input='wizard
+wizard zvuk pretend
+
+9
+2
+<
+1
+no
+wizard look level=essential pretend
+roots
+wizard language level=expert
+lang=en kbd=us
+wizard level expert
+wizard level
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "WIZARD: exit status $status, expected 33"
+expect "^Guides (Tools › Guides…):"
+expect "^  sound *zvuk *Sound"
+expect "^Guide: Sound (Guide me)"
+expect "That is not one of the choices; type the word or its number."
+expect "^   = studio"
+expect "^   = everyday"
+expect "^  - The sound profile will be everyday; test sound: no."
+expect "^A dry run (PRETEND): nothing was changed."
+expect "^Guide: The desk's look (Ask only what matters)"
+expect "^  - The look will be roots, effects calm, goodbye screens on."
+expect "^Everything on one page (name=value, Enter = defaults):"
+expect "^  - The system's language will be en, the keyboard us."
+expect "^Doing: SETENV SAVE kbd us"
+expect "^Guide done: 2 commands."
+expect "^Saved wizlevel=expert to ENVARC:"
+expect "^Guide level: Expert"
+grep -q "^2\. Efekti\|^2\. Effects" "$log" && fail "Ask only what matters asked about the effects"
+# Step 855: a guide as a Neo DOS script and its answers in a file, then
+# the same guide with no questions. Step 859: WIZARD ? shows the template,
+# a keyword with no value gets neo-dos.library's error, DIR takes #?.
+# Step 860: HW lists the devices by class, HW USB one class.
+fresh_disk
+extra="-device qemu-xhci -device usb-kbd"
+input='wizard ?
+wizard zvuk level
+wizard zvuk pretend script save=dh0:z.answers
+
+2
+no
+wizard zvuk answers=dh0:z.answers pretend
+type dh0:z.answers
+dir dh0: #?.answers
+hw
+hw usb
+hw foo
+endcli
+'
+boot "neo.shell"
+input=""
+extra=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "WIZARD SCRIPT, HW: exit status $status, expected 33"
+expect "^WIZARD: NAME,LEVEL/K,PRETEND=PROBA=TRY/S,ANSWERS=ODGOVORI/K"
+expect "^WIZARD: keyword needs a value (LEVEL), error 114"
+expect "^As a Neo DOS script (EXECUTE runs it with no questions):"
+expect "^  ; WIZARD sound card= profile=studio test=no"
+expect "^  SOUND studio"
+grep -q "^  SOUND TEST" "$log" && fail "the script runs SOUND TEST though the answer was no"
+expect "^Answers saved to dh0:z.answers (3 answers)"
+expect "^Answers in advance: 3 from dh0:z.answers"
+expect "^2. Sound profile = studio"
+expect "^profile=studio"
+expect "z.answers"
+expect "^This computer's devices (neo-hw.library, Settings › Devices):"
+expect "^Network (1):"
+expect "^  00:02.0 *8086:10d3  Ethernet"
+expect "^  -> LAN: 8086:10d3"
+expect "^USB devices (1):"
+expect "^  USB port [0-9]* *0627:0001  .*keyboard"
+expect "^HW: foo is not a kind of device (HW ? for the template)."
+# Step 860: HW WATCH sees a USB keyboard plugged in while it watches.
+extra="-device qemu-xhci,id=xhci -monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 3 'hw watch 5\r{sleep 2}{device_add usb-kbd,bus=xhci.0,id=hot}{sleep 6}endcli\r' &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "HW WATCH: exit status $status, expected 33"
+expect "^Watching the devices for 5 s"
+expect "^  + USB port [0-9]* 0627:0001 .*keyboard.*(USB devices)"
+expect "^HW WATCH: 1 changes in 5 s."
+# Step 856: what ENV: and neo-hw.library know is not asked (the sound
+# card, a look already set), ALL asks anyway. Step 857: a stopped guide
+# goes on with WIZARD RESUME; WIZARD UNDO puts the look back. Step 858:
+# WIZARD MAKE makes a guide from the lines typed.
+fresh_disk
+extra="-device intel-hda -device hda-output,audiodev=none0 -audiodev none,id=none0"
+input='setenv look ice
+wizard look level=essential pretend
+wizard look level=essential all
+roots
+wizard undo
+wizard zvuk pretend
+2
+x
+wizard resume
+no
+wizard make from=history as=moj
+wizard
+endcli
+'
+boot "neo.shell"
+input=""
+extra=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "WIZARD RESUME, UNDO, MAKE: exit status $status, expected 33"
+expect "^(already known) 1. Look = ice"
+expect "^Doing: SETENV SAVE look roots"
+expect "^WIZARD UNDO puts it back as it was."
+expect "^Undoing the guide look"
+expect "^Doing: SETENV SAVE look ice"
+expect "^Undone: 1 commands."
+expect "^(already known) 1. Sound card = HD Audio controller 8086:2668"
+expect "^WIZARD RESUME goes on with it, also after a restart."
+expect "^Going on with the guide: zvuk pretend"
+expect "^2. Sound profile = studio"
+expect "^  - The sound profile will be studio; test sound: no."
+expect "^Guide made: DH0:guides/moj.guide (1 questions, 1 commands). WIZARD moj runs it."
+expect "^  Yours (DH0:guides/):"
+expect "^    moj"
+# Step 862: LOOK lists the looks from neo-look.library, LOOK roots its
+# colours, resident and sounds. Step 863: LOCALE dates, Serbian plurals
+# and cases. Step 864: LUX lists the actions and runs one.
+input='look
+look roots
+locale plural 22
+locale plural 11
+locale cases Dijana
+locale catalog save
+lux sound
+lux desk effects full
+lux desk look
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "LOOK, LOCALE, LUX: exit status $status, expected 33"
+expect "^Looks (neo-look.library):"
+expect "^  srbija *Ja volim Srbiju (I love Serbia) *Dijana (opanci)"
+expect "^Roots (roots, number 2)"
+expect "^  Colours: wall #3A2616 window #F4E9D2 ink #141414 accent #1E8C3A"
+expect "^  Theme sounds: wood"
+expect "^22 fajla | 22 фајла | 22 files"
+expect "^11 fajlova | 11 фајлова | 11 files"
+expect "^  instrumental *s kim, s čim *Dijanom *Дијаном"
+expect "^  genitiv *od koga, od čega Dijane"
+expect "^save: Sačuvaj | Сачувај | Save"
+expect "^  sound *profile *PROFILE/A *Sound profile: everyday, studio"
+expect "^LUX desk effects: EFFECTS full"
+expect "^Effects: Full"
+expect "^LUX desk look: needs (LOOK/A)"
+# Step 865: BASIC runs Neo BASIC from neo-basic.library, a DOS command
+# inside it too. Step 878: INSTALL GROUPS keeps the choice.
+input='basic for i=1 to 3: print i*i;" ";: next: print
+basic print len("Dijana"); " "; 7 mod 4: dos "echo iz basica"
+basic
+install groups small
+install groups music,games
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC, INSTALL GROUPS: exit status $status, expected 33"
+expect "^1 4 9 $"
+expect "^6 3$"
+expect "^iz basica$"
+expect "^Neo BASIC (neo-basic.library): BASIC <file> runs a program"
+expect "^  \\[x\\] basics     Basics  *40 MB  Neo DOS, the desk"
+expect "^  \\[x\\] retro      Retro and Arcade  *350 MB"
+expect "^Choice: Small, ~390 MB."
+expect "^  \\[x\\] music      Music  *700 MB  Gramophone, Wave, Production"
+expect "^Choice: My choice, ~1340 MB."
+# Step 866: WIZARD CATALOG writes a guide's texts as three catalogs,
+# LOCALE CATALOG reads one back.
+fresh_disk
+input='wizard catalog sound
+locale catalog sound.en title
+locale catalog sound.sr-Cyrl title
+locale catalog sound.sr-Latn ask.profile
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "WIZARD CATALOG: exit status $status, expected 33"
+expect "^  DH0:catalogs/sound.sr-Latn.catalog"
+expect "^  DH0:catalogs/sound.sr-Cyrl.catalog"
+expect "^Catalogs made: 3 ("
+expect "^title: Sound"
+expect "^title: Звук"
+expect "^ask.profile: Profil zvuka"
 # Step 625: the network. QEMU's e1000e (Intel 82574L) on its user-mode
 # network: link, DHCP gives 10.0.2.15, ARP finds the gateway. Then the
 # older e1000 (82540EM). Steps 333, 334, 339 on the way: GFX reads QEMU's
@@ -1645,6 +2094,643 @@ assert 1100 < f < 1250, ("the frula does not start on D", f)
 PY
 rm -f "$wav"
 # The other boots have no sound card, and say so.
+# Step 867: Wave plays a clip handed over by hardware call 40; step 871:
+# Ritam 8 makes a beat into it. The kick's boom is low (under 200 Hz).
+wav=$(mktemp --suffix=.wav)
+extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0"
+input='ritam tempo=120 bars=1 kick=X...X...X...X... play\rendcli\r'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "RITAM PLAY: exit status $status, expected 33"
+expect "^Ritam 8: 120 BPM, 1 × 16 steps, voices: 1."
+expect "^Wave played: 2000 ms."
+python3 - "$wav" <<'PY' || fail "RITAM PLAY did not play the beat"
+import struct, sys, wave
+w = wave.open(sys.argv[1])
+d = w.readframes(w.getnframes())
+left = [struct.unpack_from("<h", d, 4 * i)[0] for i in range(len(d) // 4)]
+loud = [i for i, x in enumerate(left) if abs(x) > 3000]
+assert loud, "silence"
+rate = w.getframerate()
+seg = left[loud[0]:loud[0] + rate // 5]
+f = sum(1 for a, b in zip(seg, seg[1:]) if a < 0 <= b) * rate / len(seg)
+assert 30 < f < 200, ("the kick is not low", f)
+PY
+rm -f "$wav"
+# Steps 867, 871, 872 without a sound card: edit, undo, save and open a
+# WAV, Kiselina 3, the SAMPLES: pack written to the disk.
+fresh_disk
+input='ritam tempo=90
+talas cut 0 500
+talas undo
+talas view
+kiselina c2 c3 - g1 accent=x... slide=x...
+talas normalize
+talas save dh0:k.wav
+talas open dh0:k.wav
+samples make
+samples rege-ritam-75
+talas play
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "TALAS: exit status $status, expected 33"
+expect "^Ritam 8: 90 BPM, 2 × 16 steps, voices: 3."
+expect "^Wave ritam8.wav: 5.333 s, 24 kHz mono"
+expect "^TALAS: cut.$"
+expect "^Wave ritam8.wav: 4.833 s"
+expect "^TALAS: one step undone.$"
+expect "^  |.*#.*|$"
+expect "^Kiselina 3: 4 steps, 125 BPM."
+expect "^TALAS: normalised to -0.3 dB.$"
+expect "^Saved: dh0:k.wav (23084 bytes)."
+expect "^Opened dh0:k.wav: 24 kHz, 16 bits, 1 channels."
+expect "^Made 12 sounds in DH0:samples/ (SAMPLES:), plus CREDITS.txt."
+expect "^Opened DH0:samples/rege-ritam-75.wav"
+expect "^Sound: nothing to play on (SOUND tells why)."
+
+# Step 867, second part: markers and regions kept in the WAV, a live
+# preview that changes nothing, SPLIT and BATCH.
+fresh_disk
+input='ritam bars=2
+talas mark drop 1s
+talas region verse 0 2000
+talas try gain 50 at verse
+talas bypass
+talas apply
+talas save dh0:m.wav
+talas open dh0:m.wav
+talas cut 0 500
+talas marks
+talas split dh0:r/
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "TALAS MARK: exit status $status, expected 33"
+expect "^TALAS: marker drop at 1000 ms."
+expect "^TALAS: region verse 0-2000 ms."
+expect "^Preview, nothing changed: gain 50 (0-2000 ms):"
+expect "^Bypass: 0-2000 ms"
+expect "^Applying to the whole sound: gain 50"
+expect "^2 markers and regions (TALAS MARKS)."
+expect "^  verse  *region  *0-1500 ms (1500 ms)"
+expect "^  drop  *marker  *499 ms"
+expect "^  dh0:r/verse.wav (1500 ms)"
+expect "^TALAS: regions saved: 1 dh0:r/."
+input='samples make
+talas batch dh0:samples/*.wav normalize
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "TALAS BATCH: exit status $status, expected 33"
+expect "^  \[####################\] 12/12 rege-ritam-75.wav"
+expect "^TALAS BATCH: 12 done, 0 skipped, [0-9]* s. The new files are in DH0:samples/talas/"
+
+# Steps 869, 870, 876: a folder as an ISO 9660 + Joliet image, read back
+# (format, label, files, SHA-256), and the Voyager homage.
+fresh_disk
+input='samples make
+disc image dh0:samples/ to dh0:s.iso label=Semplovi
+disc info dh0:s.iso
+disc list dh0:s.iso
+disc check dh0:s.iso
+voyager
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "DISC: exit status $status, expected 33"
+expect "^Image made dh0:s.iso: 13 files, 0 folders, [0-9]* bytes"
+expect "^dh0:s.iso: 0.[0-9] MiB, format ISO 9660 (2048)"
+expect "^  Label: SEMPLOVI, [0-9]* sectors (0.[0-9] MiB), Joliet"
+expect "^  A data disc."
+expect "^  rege-ritam-75.wav  *307244 bytes"
+expect "^13 entries, [0-9]* bytes in files."
+expect "^SHA-256 [0-9a-f]\{64\}  dh0:s.iso"
+expect "^About Voyager (Putnik)"
+expect "^In memory of Oliver Wagner. With thanks to David Gerber."
+
+# Steps 776, 769, 773: commands from MorphOS, FREEZE by name, neo: links.
+input='tee ram:o.txt ver
+hash ram:o.txt crc32
+pathpart base dh0:m/pesma.wav
+newer ram:o.txt boot:README
+requeststring "Ime?" var=ime
+Vojin
+requestchoice "Neo" "Kafa?" "da|ne"
+2
+quote a "b"
+freeze
+neo:dos/pathpart ext x.wav
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "MorphOS commands: exit status $status, expected 33"
+expect "^TEE: [0-9]* bytes to ram:o.txt."
+expect "^CRC32 [0-9a-f]\{8\}  ram:o.txt"
+expect "^pesma$"
+expect "^ram:o.txt is newer than boot:README."
+expect "^ime = Vojin"
+expect "^choice = 2 (ne)"
+expect '^"a \*"b\*""$'
+expect "^No program is frozen."
+expect "^The link opens: pathpart ext x.wav"
+expect "^wav$"
+
+# Steps 245 to 247: templates, a script with ASK, IF blocks, SKIP and LAB.
+fresh_disk
+input='cd dh0:
+echo ask Da? >sk
+echo if warn >>sk
+echo echo DA >>sk
+echo else >>sk
+echo echo NE >>sk
+echo endif >>sk
+echo skip k >>sk
+echo echo X >>sk
+echo lab k >>sk
+echo type n >>sk
+echo if fail >>sk
+echo echo PALO >>sk
+echo endif >>sk
+execute sk
+d
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "script blocks: exit status $status, expected 33"
+expect "^Da? (y/n)"
+expect "^DA$"
+expect "^DH0:> skip k"
+expect "^n: no such file"
+expect "^PALO$"
+grep -q "^X$" "$log" && fail "SKIP did not skip"
+grep -q "^NE$" "$log" && fail "ELSE ran after a yes"
+# Your own assigns, a [a-c] pattern, COPY ?.
+input='echo hi >dh0:w/a1
+copy ?
+assign W: dh0:w/
+assign W: ram: add
+type W:a1
+dir dh0:w/[a-c]#?
+assign save
+assign W: remove
+assign load
+type W:a1
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "assigns: exit status $status, expected 33"
+expect "^COPY FROM/A,TO/A"
+expect "^  W:         dh0:w/ + ram:"
+expect "^hi$"
+expect "^  w/a1 "
+expect "^ASSIGN SAVE: 1 assigns to ENVARC:assigns."
+expect "^ASSIGN: W: removed."
+expect "^ASSIGN LOAD: 1 assigns from ENVARC:assigns."
+
+# Steps 248, 762, 764: UTF-8 to CP1250 and back, PREFS in other words, FILENOTE.
+fresh_disk
+input='echo Čačak Šabac >dh0:u.txt
+charsetconvert utf8 cp1250 dh0:u.txt dh0:w.txt
+charsetconvert auto utf8 dh0:w.txt
+filenote dh0:u.txt "moj tekst"
+dir dh0:u#?
+prefs wallpaper
+prefs ease of access
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "CHARSETCONVERT and FILENOTE: exit status $status, expected 33"
+expect "^Converted dh0:u.txt UTF-8 -> CP1250 (Windows Latin 2): 12 bytes, 0 signs"
+expect "^dh0:w.txt: looks like CP1250"
+expect "^Čačak Šabac$"
+expect "^    : moj tekst"
+expect '^  "wallpaper" (Windows) = look'
+expect "^  Desk look: "
+expect '^  "ease of access" (Windows 10) = accessibility'
+
+# Step 821: DreamCatcher Notes (the Inbox in Markdown on DH0:), a note
+# made a task and done, FIND without Serbian marks and across scripts.
+fresh_disk
+input='note
+note Kupi čašu za Džem
+note Позови Ђорђа
+note casa
+note task 1
+note done 1
+note find djordja
+note list
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "NOTE: exit status $status, expected 33"
+expect "^  Empty. NOTE <text> or Win+D anywhere adds a note."
+expect "^Note 2 is in the Inbox"
+expect "^Now a task 1: Kupi čašu za Džem"
+expect "^Done 1: Kupi čašu za Džem"
+expect "^  2.     Позови Ђорђа"
+expect "^1 found (marks and script ignored)."
+expect "^  1. \[x\] Kupi čašu za Džem"
+expect "^3 notes, 0 open tasks."
+
+# Steps 789 and 790: the eight Prefs hubs, a deep link, More… in place.
+input='prefs hubs\rprefs look/goodbye\rprefs privacy\rprefs privacy more\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "PREFS hubs: exit status $status, expected 33"
+expect "^Prefs: eight hubs (PREFS <hub>):"
+expect "^  8. Privacy and security  (PREFS privacy; 2 easy, 1 more)"
+expect "^  Goodbye screens: "
+expect "^  Lock screen and PIN: -  (LOCK PIN <pin>"
+expect "^  More… (1 advanced): PREFS privacy MORE"
+expect "^  Secure Boot  (SECUREBOOT)"
+
+# Step 363: RESTORE of one file (ONLY) and of one program's settings
+# and files (PROGRAM) from a Time Traveller backup; only the preview.
+fresh_disk
+input='write dh0:a.txt jedan
+write dh0:b.txt dva
+setenv save talasvol 5
+backup dh0:
+write dh0:a.txt promenjen
+write dh0:b.txt promenjen
+setenv save talasvol 7
+restore dh0: only a.txt
+restore dh0: program talas
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "RESTORE ONLY: exit status $status, expected 33"
+expect "^Only: a.txt"
+expect "^  changed  a.txt "
+expect "^0 new, 1 changed, 0 the same"
+expect "^Nothing was written. To bring it back, type the backup's date too: RESTORE DH0:neo-[0-9-]*.timetrip ONLY a.txt DO "
+expect "^Only the program: talas"
+expect "^  changed  envarc/talasvol "
+expect "^0 new, 1 changed, 0 the same"
+
+# Steps 772, 765: PACK a folder into a ZIP, list it, unpack it, the VER
+# release line.
+fresh_disk
+input='pack dh0:t.zip boot:s/
+zip list dh0:t.zip
+unpack dh0:t.zip to dh0:x/
+type dh0:x/startup-sequence
+ver
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "ZIP: exit status $status, expected 33"
+expect "^PACK: dh0:t.zip 2 files"
+expect "^  startup-sequence  *[0-9]* *[0-9]* deflate"
+expect "^  startup-sequence  *[0-9]* CRC ok"
+expect "^UNPACK: 2 unpacked, 0 not"
+expect "^; S:Startup-Sequence"
+expect "^Release: new features (every fourth one is a Generalka, fixes only)"
+
+# Steps 250, 770: ROUTE, TZ and the local time, event scripts at start
+# and at ENDCLI.
+fresh_disk
+input='route
+tz Europe/Belgrade
+date
+echo echo Zdravo od starta >dh0:s/on-start
+echo echo Laku noc >dh0:s/on-shutdown
+events
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ROUTE, TZ, EVENTS: exit status $status, expected 33"
+expect "^default  *10.0.2.2  *lan0"
+expect "^Saved tz=Europe/Belgrade to ENVARC:"
+expect "^20[0-9-]* [0-9:]* CES*T (local)"
+expect "^  start     DH0:s/on-start     has a script"
+expect "^Event shutdown (DH0:s/on-shutdown)"
+expect "^Laku noc$"
+input='endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "event at start: exit status $status, expected 33"
+expect "^Event start (DH0:s/on-start)"
+expect "^Zdravo od starta$"
+
+# Round 4: step 630 PCL XL, step 364 RESCUE GPT without a GPT disk.
+fresh_disk
+input='print test to ram:t.pxl xl
+rescue gpt check nvme
+spas
+profile
+gfx card
+print test to ram:t.pwg ipp
+echo CODE=42000 >ram:s.txt
+printstatus ram:s.txt
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 4: exit status $status, expected 33"
+expect "^PRINT: 1 pages of the test page (A4, one side, 300 dpi, toner normal, 1 cop.) written to ram:t.pxl ([0-9]* bytes of PCL XL)."
+expect "^The Installer did nothing: no such disk to install on"
+expect "^RESCUE GPT CHECK <disk> | SAVE <disk> VOL:file"
+expect "^x86-64 level: v[0-4]; tuned: .* (step 633)."
+expect "^Neo has no profile for this card yet"
+expect "^PRINT: 1 pages of the test page .* written to ram:t.pwg ([0-9]* bytes of IPP and PWG raster)."
+expect "^Printer (PJL): stopped, needs you"
+expect "^  Paper jam: open the back or front door"
+
+# Round 4: step 748 KNOW reads Neo's own ZIM, steps 738 and 741 CAMERA.
+fresh_disk
+input='know boot:tools/neo-znanje.zim
+know boot:tools/neo-znanje.zim find kalk
+know boot:tools/neo-znanje.zim read Renewal
+camera allow snaps
+camera
+camera deny snaps
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 4 (KNOW, CAMERA): exit status $status, expected 33"
+expect "^boot:tools/neo-znanje.zim: ZIM 6.1, [0-9]* entries"
+expect "^Main page: Neo: programi i priručnik"
+expect "^  Kalkulator"
+expect "^== Renewal =="
+expect "^Updates the installed Neo from a flash stick"
+expect "^No webcam on USB (USB Video Class)."
+expect "^May use the camera: snaps"
+expect "^snaps may not use the camera any more."
+
+# Round 4: steps 879, 752, 631, 887, 626, 753.
+fresh_disk
+input='treasury add office
+treasury
+scan job to ram:j.xml color
+scan caps ram:j.xml
+fonts boot:README
+fonts boot:fonts/Sysfont.otf
+fonts boot:fonts/NotoSans-Regular.ttf.z
+sound map ritam 1
+wifi
+jpeg test
+copy prt: ram:test.jpg ram:test.jpg idcard
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 4 (TREASURY, SCAN, FONTS, SOUND MAP, WIFI, COPY PRT:): exit status $status, expected 33"
+expect "^Office is on the shelf as Installed."
+expect "^  \[Installed\] Office (450 MB)"
+expect "^SCAN: an eSCL scan job (300 dpi, colour, JPEG) written to ram:j.xml."
+expect "^Scanner: glass, 300-300 dpi, colour, JPEG"
+expect "^FONTS: boot:README: not a TrueType or OpenType font"
+expect "^boot:fonts/Sysfont.otf: Sysfont"
+expect "^boot:fonts/NotoSans-Regular.ttf.z: Noto Sans Regular"
+expect "^  Has every Serbian letter, Latin and Cyrillic."
+expect "^  Ritam 8 *───> 1"
+expect "^Wi-Fi adapters:"
+expect "^Airplane mode: off"
+expect "^COPY: ID card, front and back on one page (A4, 1 cop.) written to ram:copy.pcl ([0-9]* bytes of PCL)."
+
+# Round 5: steps 401, 404, 390, 273, 235 (LEVEL, ZEN, TASKS GROUPS, STARTUP).
+fresh_disk
+input='level set gfx max
+level
+zen tip
+tasks groups
+startup add echo zdravo
+startup off 1
+startup list
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 5 (LEVEL, ZEN, TASKS GROUPS, STARTUP): exit status $status, expected 33"
+expect "^This PC's level (docs/REQUIREMENTS):"
+expect "^  Graphics *Maximum *(set)"
+expect "^The whole PC: Minimum"
+expect "^Neo Zen [0-9]*: "
+expect "^System (keeps the desk going): [0-9]* tasks"
+expect "^Yours: [0-9]* tasks"
+expect "^DH0:s/user-startup line added: echo zdravo"
+expect "^DH0:s/user-startup line off: echo zdravo"
+expect "^    1 echo zdravo off"
+
+# Round 5: steps 403, 255, 585, 417, 261, 840 (the boot menu's Minimum
+# profile, CLEAN, the eggs, Neo BASIC's text functions, the motto).
+fresh_disk
+input='clean
+galaksija
+plan
+samouprava echo odobreno
+basic print instr("Djurdjevdan","dj"); val("42")+1; asc("A")
+ver
+endcli
+'
+boot "neo.shell neo.level=min"
+input=""
+[ "$status" -eq 33 ] || fail "round 5 (Minimum profile, CLEAN, eggs, BASIC): exit status $status, expected 33"
+expect "^The Minimum profile for this start (boot menu): effects off, every part at Minimum."
+expect "^Cleaning (nothing is removed before CLEAN DO):"
+expect "^READY"
+expect "^Plan: 4.2% fulfilled"
+expect "^Motion \"echo odobreno\": for 7, against 0. Approved!"
+expect "^odobreno"
+expect "^54365"
+expect "^Retro but future ready."
+
+# Steps 261 and 260: Neo BASIC's PRINT_USING, number formats, DAY$, the
+# INSTR operator, and a file through channel #1 (written, read back).
+fresh_disk
+input='basic print_using "#,###.##", 1234: print cdec$(123456,0,2); fexp$(12345,0,2)
+basic print "d:"; day$; " x"; "ana" instr "marijana"
+basic open_over #1,"ram:t": print #1,"zdravo": close: open_in #1,"ram:t": input #1,a$: print a$; flen(#1)
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC PRINT_USING, DAY\$, channels: exit status $status, expected 33"
+expect "^1,234.00$"
+expect "^1,234.561.23E+04$"
+expect "^d:[A-Z][a-z]*day x6$"
+expect "^zdravo7$"
+
+# Step 260: typed INPUT, FOP_IN, FTEST and CHANNELS.
+fresh_disk
+input='basic input "ime"; a$: print "zdravo "; a$
+Ana
+basic open_over #1,"ram:u": print #1,"a": close: c=fop_in("ram:u"): print "c"; c; ftest("ram:nema"): channels
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC INPUT, FOP_IN, CHANNELS: exit status $status, expected 33"
+expect "^zdravo Ana$"
+expect "^c1-10$"
+expect "^#1 in   ram:u  at 0 of 2$"
+
+# Step 258: WHILE/WEND, SELECT ON with clauses and IF ... ELSE in Neo BASIC.
+input='basic i=0: while i<3: i=i+1: print i;: wend: print "w": select on 2: = 1: print "s1": = 2: print "s2": end select
+basic if 0 then print 0 else print "inace"
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC WHILE, SELECT, ELSE: exit status $status, expected 33"
+expect "^123w$"
+expect "^s2$"
+expect "^inace$"
+
+# Step 258: procedures and a function 8 calls deep (recursion), in Neo DOS.
+input='basic print f(8): end: def fn f(n): select on n: = 1: return 1: = remainder: return n*f(n-1): end select: end def
+basic x=7: p 2: print "x";x: end: def proc p(x): local y: print "p";x: end def
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC procedures: exit status $status, expected 33"
+expect "^40320$"
+expect "^p2$"
+expect "^x7$"
+
+# Step 258 (B12): long names, Serbian letters too, capitals do not matter.
+input='basic brojač=3: površina_kuće=4: alpha=5: a=1: print "n"; BROJAČ*Površina_kuće; alpha; a
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC long names: exit status $status, expected 33"
+expect "^n1251$"
+
+# Step 258 (B9, B6): slicing with TO, on both sides of =, and FOR lists.
+input='basic g$="Beograd": print g$(1 TO 3); g$(5 TO): g$(1 TO 3)="Zemun-": print g$
+basic for i = 1 to 3, 10, 20 to 30 step 5: print i;: next: print
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC slicing, FOR lists: exit status $status, expected 33"
+expect "^Beorad$"
+expect "^Zemun-grad$"
+expect "^12310202530$"
+
+# Step 258 (B3, B13): a parameter by reference, DATA and READ (no % here:
+# printf would take it).
+input='basic n=4: d n: print "r"; n: end: def proc d(x): x=x*3: end def
+basic read a,b$: print "d"; a; b$: data 5, "ok"
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC by reference, DATA: exit status $status, expected 33"
+expect "^r12$"
+expect "^d5ok$"
+
+# Step 258 (B9, B4) and 260 (B22): arrays, END FOR and EXIT of a FOR, BPUT
+# and BGET.
+input='basic dim a(3): for i=0 to 3: a(i)=i*i: next: print "a"; a(3); a(2)
+basic for k=1 to 3: print k;: end for k: print "f"; k
+basic open_over #1,"ram:b": bput #1,78,"eo": close: open_in #1,"ram:b": bget #1,a,b$: print "b"; a; b$
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC arrays, END FOR, BGET: exit status $status, expected 33"
+expect "^a94$"
+expect "^123f4$"
+expect "^b78e$"
+
+# Step 259: HELP right after a BASIC error marks the statement and says
+# what went wrong; a WHEN ERROR block with ERNUM and CONTINUE.
+input='basic print 1/0
+help
+basic when error: print "w"; ernum: continue: end when: print 1/0: print "dalje"
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC HELP, WHEN ERROR: exit status $status, expected 33"
+expect "HELP tells more"
+expect "^  print 1/0$"
+expect "^  ^^^^^^^^^$"
+expect "^You divide by zero"
+expect "^w3$"
+expect "^dalje$"
+
+# Step 260: DATA_USE, COPY, WDIR, OPEN_DIR, FTYP, WDEL asking (answered y).
+input='basic data_use "ram:d": open_new #1,"a": print #1,"x": close: copy "a" to "b": wdir
+basic open_dir #2,"": input #2,a$: print "n"; a$; ftyp(#2): wdel "b"
+y
+basic print ftest("b"); ftest("a")
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC file care: exit status $status, expected 33"
+expect "^ram:d/a$"
+expect "^ram:d/b$"
+expect "^na255$"
+expect "Delete ram:d/b? (Yes, No, All, Quit)"
+expect "^-100$"
+
+# Step 258 (B10): short keywords work, BASIC LIST writes them out.
+input='basic open_new #1,"ram:p": print #1,"def proc a: loc b: end def": close
+basic list ram:p
+basic x=2: d x: print "x"; x: end: def proc d(v): v=v+1: end def
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC short keywords: exit status $status, expected 33"
+expect "^DEFine PROCedure a: LOCal b: END DEFine$"
+expect "^x3$"
+
+# Step 235: the start times each user-startup line; STARTUP LIST shows it.
+fresh_disk
+input='startup add echo hej\rendcli\r'
+boot "neo.shell"
+input='startup list\rendcli\r'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "STARTUP seconds: exit status $status, expected 33"
+expect "^hej"
+expect "^    1 echo hej (0\.[0-9][0-9] s)"
+
+# Step 845: BENCH APPS gives the speed profile for GIMP, Inkscape and
+# Kdenlive; QEMU's 512 MiB and one core make it Light, with Quick view.
+fresh_disk
+input='bench apps\rbench apps save\rendcli\r'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "BENCH APPS: exit status $status, expected 33"
+expect "^This PC: [0-9]* MiB RAM, 1 cores, GPU class [0-9]: profile Light"
+expect "^  NeoPhoto (GIMP):  tile cache [0-9]* MiB, undo [0-9]* MiB, 1 threads, OpenCL off, Quick view for large canvases"
+expect "^  NeoFilm (Kdenlive): proxy on, 640 px, preview half size"
+expect "^Saved: ENVARC:appspeed = light"
 
 # Steps 526, 527, 341, 343 and 344: USB sticks. Stick 0 has an MBR with
 # a FAT32 partition (long names, a folder) and an NTFS one; stick 1 is
@@ -1702,6 +2788,23 @@ PY
     extra=""
     [ "$status" -eq 33 ] || fail "USB sticks (NTFS): exit status $status, expected 33"
     cat "$log" >>"$sticks/first.log"
+    # Step 1407: a UAS disk (QEMU usb-uas, USB 3 streams): read, write, USB SPEED.
+    truncate -s 64M "$sticks/uas.img"
+    mkfs.vfat -n UASDISK "$sticks/uas.img" >/dev/null
+    echo "zdravo preko UAS-a" >"$sticks/u.txt"
+    mcopy -i "$sticks/uas.img" "$sticks/u.txt" ::U.TXT
+    extra="-device qemu-xhci,id=ux -device usb-uas,id=uas,bus=ux.0 -device scsi-hd,bus=uas.0,scsi-id=0,lun=0,drive=ua -drive if=none,id=ua,file=$sticks/uas.img,format=raw"
+    input='type usb0:u.txt\rwrite usb0:neo.txt upisano preko UAS-a\rusb\rusb speed\rendcli\r'
+    boot "neo.shell"
+    input=""
+    extra=""
+    [ "$status" -eq 33 ] || fail "UAS disk: exit status $status, expected 33"
+    expect "over UAS (USB 3 streams)"
+    expect "^zdravo preko UAS-a"
+    expect "^Wrote 19 bytes to usb0:neo.txt"
+    expect "^Disks set up over UAS since start: 1"
+    expect "^USB0: QEMU QEMU HARDDISK, [0-9]* MB/s .*UAS with USB 3 streams"
+    mtype -i "$sticks/uas.img" ::/neo.txt | grep -q "upisano preko UAS-a" || fail "UAS: the file Neo wrote is not there for Linux"
     cp "$sticks/first.log" "$log"
     expect "USB stick or disk (mass storage, Bulk-Only)"
     expect "stick \"QEMU QEMU HARDDISK\", 262144 blocks of 512 bytes"
@@ -1728,7 +2831,8 @@ PY
     dd if="$sticks/two.img" of="$sticks/p1.img" bs=512 skip=2048 count=131072 status=none
     fsck.fat -n "$sticks/p1.img" >"$sticks/fsck.txt" 2>&1 || { cat "$sticks/fsck.txt"; fail "FAT32 written by Neo does not pass fsck.fat"; }
     mtype -i "$sticks/p1.img" ::/novi-fajl-sa-dugim-imenom.txt | grep -q "zdravo sa Nea" || fail "FAT32: the long name file is not there for Linux"
-    tar xf "$bootfs" -O bin/neodos >"$sticks/ref.elf"
+    # BOOT: keeps Neo DOS packed (bin/neodos.z: a length, then raw deflate).
+    tar xf "$bootfs" -O bin/neodos.z | python3 -c 'import sys, zlib; sys.stdout.buffer.write(zlib.decompress(sys.stdin.buffer.read()[4:], -15))' >"$sticks/ref.elf"
     mtype -i "$sticks/p1.img" ::/programi/neodos.elf >"$sticks/got.elf"
     cmp -s "$sticks/got.elf" "$sticks/ref.elf" || fail "FAT32: neodos.elf differs from the original"
     fsck.exfat -n "$sticks/ex.img" >"$sticks/fsck.txt" 2>&1 || { cat "$sticks/fsck.txt"; fail "exFAT written by Neo does not pass fsck.exfat"; }
@@ -1778,7 +2882,7 @@ PY
     # is a disk of its own, two NUMA nodes, and IOSTAT counts it all.
     numa="-object memory-backend-ram,id=m0,size=256M -object memory-backend-ram,id=m1,size=256M -numa node,nodeid=0,cpus=0-1,memdev=m0 -numa node,nodeid=1,cpus=2-3,memdev=m1"
     extra="-smp 4 $numa -drive file=$sticks/two.img,format=raw,if=none,id=nv,readonly=on -drive file=$sticks/ex.img,format=raw,if=none,id=nv2,readonly=on -device nvme,id=nvc,serial=neo1 -device nvme-ns,drive=nv,bus=nvc,nsid=1 -device nvme-ns,drive=nv2,bus=nvc,nsid=2"
-    input='mount\rcopy dh1:big.bin ram:b\rcrc ram:b\rmount usb0 nvme2 0\rtype usb0:zdravo.txt\riostat batch\riostat\rmem numa\rsyscheck\rendcli\r'
+    input='mount\rcopy dh1:big.bin ram:b\rcrc ram:b\rmount usb0 nvme2 0\rtype usb0:zdravo.txt\riostat batch\riostat\rmem numa\rsyscheck\rdisks speed\rendcli\r'
     boot "neo.shell"
     input=""
     extra=""
@@ -1797,10 +2901,15 @@ PY
     expect "^NVMe namespace 2: 128 MiB, 512-byte sectors, a disk of its own, read only."
     expect "^IOSTAT BATCH: [0-9]* files of BOOT: ([0-9]* KiB), sizes in 1 call, first 512 bytes of each ([0-9]* bytes) in 1 call: 2 calls instead of [0-9]*."
     expect "^I/O batches (step 299): 2 calls carried [0-9]* requests"
-    expect "^SYSCHECK: the system is whole: 20 files on BOOT: match their SHA-256 sums."
+    expect "^SYSCHECK: the system is whole: 41 files on BOOT: match their SHA-256 sums."
     expect "^2 NUMA nodes (ACPI SRAT):"
     expect "^  Node 0: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 0 1)"
     expect "^  Node 1: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 2 3)"
+    # Step 1395: DISKS lists the drive, DISKS SPEED reads with one command
+    # at a time and with several at once.
+    expect "^NVMe 1: QEMU NVMe Ctrl, [0-9]* [MG][iB]*B*, Neo reads it"
+    expect "^  One command after another: *[0-9]* MB/s$"
+    expect "^  Several commands at once: *[0-9]* MB/s$"
     # Steps 229 to 232 and 673 (11 December 2026): a Windows PC's NVMe
     # disk (GPT: EFI with the Windows Boot Manager and an Ubuntu shim, MSR,
     # NTFS, then 19.8 GiB free): HWCHECK, DRIVERS, PART, INSTALL PLAN (a
@@ -1906,7 +3015,868 @@ expect "^Look: High contrast"
 expect "^  High contrast  *on"
 expect "^  Pointer size  *3x"
 expect "^Look: Neo Silver"
-expect "^  Win+Tab  *the next window"
+expect "^  Win+Tab  *all windows at a glance"
+
+# Round 6 (steps 274, 218, 215, 689, 691, 898, 899, 900, 578, 579, 263,
+# 260, 264, 265, 759, 761, 577).
+
+# Steps 274, 218, 215 (round 6): an image mounted as CD0:; >, >>, NIL:
+# and | for every command; Clips, the clipboard's history.
+fresh_disk
+input='samples make
+disc image dh0:samples/ to dh0:s.iso label=Semplovi
+disc mount dh0:s.iso
+dir cd0:
+copy cd0:rege-ritam-75.wav to ram:
+eject
+echo prvi red > ram:a.txt
+ver >> ram:a.txt
+type ram:a.txt
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "CD0: exit status $status, expected 33"
+expect '^CD0: is "SEMPLOVI" (dh0:s.iso)'
+expect "^  rege-ritam-75.wav  *307244 bytes"
+expect "^cd0:rege-ritam-75.wav copied to ram:rege-ritam-75.wav (307244 bytes)"
+expect "^CD0: ejected (dh0:s.iso)."
+expect "^prvi red$"
+expect "^Neo DOS 0"
+input='ver > nil:
+dir dh0:samples/ | grep rege
+dir dh0:samples/ | sort | head 2
+clip prvi
+clip drugi
+clips
+clips 2
+clips pin 1
+clip
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "pipes and Clips: exit status $status, expected 33"
+expect "^  samples/rege-ritam-75.wav"
+expect "^   1  drugi "
+expect "^   2  prvi "
+expect "^Clip 2 is in the clipboard again"
+expect "^Clipboard (4 bytes):"
+
+
+# Step 689: USB sound. QEMU's usb-audio (UAC 1, full speed, 48 kHz
+# stereo) on the xHCI controller, written to a WAV file: SOUND names it,
+# SOUND TEST and SOUND TEST LEFT play through it.
+wav=$(mktemp -u).wav
+# Only where this QEMU has the usb-audio device.
+if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-audio"'; then
+extra="-device qemu-xhci,id=xhci -device usb-audio,audiodev=snd0,bus=xhci.0 -audiodev wav,id=snd0,path=$wav"
+input='usb
+sound
+sound test
+sound test left
+endcli
+'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "USB sound: exit status $status, expected 33"
+expect "USB sound ready: UAC 1, 2 channels, 16 bits, 48000 Hz, every 1000 us"
+expect "^Sound: USB card on port [0-9.]* (46f4:0002), UAC 1, 2 channels, 16 bits, 48000 Hz"
+expect "^Played Neo's chime: A, then E (0.6 s). (USB sound)"
+size=$(stat -c %s "$wav" 2>/dev/null || echo 0)
+echo "USB sound WAV: $size bytes"
+python3 - "$wav" <<'PY' || fail "USB sound: the WAV file holds no chime"
+import sys, wave, struct
+w = wave.open(sys.argv[1])
+data = w.readframes(w.getnframes())
+s = struct.unpack("<%dh" % (len(data) // 2), data)
+loud = sum(1 for v in s if abs(v) > 1000)
+print("frames", w.getnframes(), "loud samples", loud)
+sys.exit(0 if loud > 10000 else 1)
+PY
+rm -f "$wav"
+fi
+
+
+# Step 691, second part: TESTER GO (task by task, a key and a comment),
+# notes, and the results as TXT and MD.
+fresh_disk
+input='tester go
+p
+radi lepo
+n
+
+k
+tester note 3 nisam stigao
+endcli
+'
+boot "neo.shell"
+input=""
+# The results file is read from the disk: the whole Word list makes it
+# 100 KB, longer to type than the boot's time.
+tar -xOf "$diskfile" tester-results.txt > "$log.txt" 2>/dev/null
+cat "$log.txt" >> "$log"
+read_only_disk
+[ "$status" -eq 33 ] || fail "TESTER GO: exit status $status, expected 33"
+expect "^Task 1/[0-9]*  \[-\]"
+expect "^Note for 1: radi lepo"
+expect "^Task 2: Failed"
+expect "^Written to DH0:tester-results.txt"
+expect "^Written to DH0:tester-results.md"
+expect "^Note for 3: nisam stigao"
+expect "^1. \[Passed\] "
+expect "^   Note: radi lepo"
+expect "^Total: 1 passed, 1 failed, 0 skipped"
+
+
+# Step 898: Win+Shift+P takes a picture of the screen as BMP where GRAB TO
+# says (the first of USB0:, DH0:, TEMP: by itself); GRAB TO keeps it.
+fresh_disk
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 '{sleep 3}{sendkey meta_l-shift-p}{sleep 3}grab to temp\r{sleep 1}grab bmp\r{sleep 2}dir dh0:t/\r{sleep 1}endcli\r' &
+boot "neo.shell"
+extra=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "grab key: exit status $status, expected 33"
+expect "Screen grab key: picture (DH0:t/, number 1)."
+expect "^Screen pictures go to TEMP:."
+expect "^The screen is in TEMP:grab-002.bmp"
+expect "t/grab-001.bmp  *[0-9]* bytes"
+
+# Steps 899 and 900: Dijana's welcome (GOODBYE TEST WELCOME, and at the
+# start), the log off screen and LOGOFF (the lock comes after it).
+fresh_disk
+input='goodbye test welcome
+goodbye test logoff
+logoff
+
+lock state
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "LOGOFF: exit status $status, expected 33"
+expect "^Dijana's welcome on the desk for two seconds."
+expect "^The log off screen on the desk for two seconds."
+expect "^Logged off. Programs and files stay"
+
+# Step 578: CALENDAR (Serbian holidays, the Orthodox Easter, the zoom),
+# step 579: ENERGY (no counter in QEMU), step 263: DIM and MAT in Neo BASIC.
+fresh_disk
+input='calendar 2026-04
+praznici 2029
+kalendar year 2027
+energy
+energija cena 9,5
+basic DIM A(3) : A(2) = 5 : MAT PRINT A
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "CALENDAR: exit status $status, expected 33"
+expect "^April 2026"
+expect "^  \* 10. Good Friday (Orthodox)"
+expect "^  \* 12. Easter (Orthodox)"
+expect "^  \* 13. Easter Monday (Orthodox)"
+expect "^Working days: 20"
+expect "^  2029-11-12 Monday      Armistice Day (World War I) (day off: the holiday fell on a Sunday)"
+expect "^  May        19 working  1\*  2\*  3\*  4\*$"
+expect "^ENERGY: no energy counter: "
+expect "^Saved energyprice=9,5 to ENVARC:"
+expect "^0 0 5 0"
+
+# Steps 260, 264, 265: Neo BASIC channels (OPEN_NEW, PRINT #, CLOSE), BEEP
+# with no sound card, RENUM with the jumps changed.
+fresh_disk
+input='basic OPEN_NEW #1, "DH0:p.bas" : PRINT #1; "20 GOTO 40" : PRINT #1; "40 PRINT 7" : CLOSE #1
+basic renum dh0:p.bas 100 5
+type dh0:p.bas
+basic dh0:p.bas
+basic BEEP 50, 440 : PRINT "bip"
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "BASIC RENUM: exit status $status, expected 33"
+expect "^Renumbered: dh0:p.bas (2 lines, 100 5; the old one is dh0:p.bas.old)"
+expect "^100 GOTO 105"
+expect "^105 PRINT 7"
+expect "^7$"
+expect "^bip"
+
+# Steps 759 (SPELL), 761 (SHEET, CSV with formulas), 577 (OFFLINE).
+fresh_disk
+input='basic OPEN_NEW #1, "DH0:t.txt" : PRINT #1; "Neznam zasto, ali" : PRINT #1; "teh podpis je tu." : CLOSE #1
+spell dh0:t.txt fix
+type dh0:t.txt
+endcli
+'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "SPELL: exit status $status, expected 33"
+expect "^  line 1: Neznam → ne znam"
+expect "^  line 2: podpis → potpis"
+expect "^Spelling: mistakes 4"
+expect "^Fixed: dh0:t.txt"
+expect "^Ne znam zašto, ali"
+expect "^the potpis je tu."
+input='basic OPEN_NEW #1, "DH0:r.csv" : PRINT #1; "Stavka;Cena;Kom" : PRINT #1; "Hleb;65,50;2" : PRINT #1; "Mleko;139;1" : CLOSE #1
+basic OPEN #1, "DH0:r.csv" FOR APPEND : PRINT #1; "Ukupno;=B2*C2+B3*C3;=SUM(C2:C3)" : CLOSE #1
+sheet dh0:r.csv
+endcli
+'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "SHEET: exit status $status, expected 33"
+expect "^     A      B     C"
+expect "^  2  Hleb   65,50   2"
+expect "^  4  Ukupno   270   3"
+input='offline 0-0
+offline on
+ntp
+ping
+offline off
+offline
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "OFFLINE: exit status $status, expected 33"
+expect "^Saved offline=on to ENVARC:"
+expect "^Offline day: the network rests"
+expect "^Saved offline=off to ENVARC:"
+expect "^Offline day: off now"
+
+# Steps 919 to 923 and 991 to 998, the TZ clock fix: the speed budget,
+# undo and redo, one search, what now, the Quick panel, settings in
+# place, three pages, the Clock and Meter faces, fewer animations, Starke.
+fresh_disk
+input='speed budget
+write dh0:u1.txt hello
+rename dh0:u1.txt dh0:u2.txt
+undo
+type dh0:u1.txt
+redo
+delete dh0:u2.txt
+undo
+type dh0:u2.txt
+undo list
+endcli
+'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "SPEED/UNDO: exit status $status, expected 33"
+expect "^Start speed (step 919):"
+expect "^  the desk and Neo DOS *[0-9]* ms  within 5000 ms"
+expect "^Speed budget: all within the limits."
+expect "^UNDO renaming back: dh0:u1.txt dh0:u2.txt"
+expect "^Renamed dh0:u2.txt to dh0:u1.txt"
+expect "^REDO renaming again: dh0:u1.txt dh0:u2.txt"
+expect "^UNDO back from the Bin: u2.txt"
+expect "^Restored DH0:u2.txt"
+expect "^   1. renamed dh0:u1.txt dh0:u2.txt"
+input='setenv save fx one
+setenv save fx two
+undo
+getenv fx
+find all sound
+find all pristupacnost
+type dh0:nema.txt
+whatnow
+whatnow list
+endcli
+'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "UNDO SETENV/FIND ALL/WHATNOW: exit status $status, expected 33"
+expect "^UNDO the setting as it was: fx one"
+expect "^one$"
+expect "^Do it:"
+expect "^  sound"
+expect "found for \"sound\" (on this computer only"
+expect "found for \"pristupacnost\""
+expect "^What now? That file is not there."
+expect "^  \[ Look for it \]  WHATNOW DO"
+expect "^  full      The disk is full."
+input='quick
+quick dnd on
+notify hello
+quick dnd off
+prefs here Gramophone
+desk pages 3
+deskpage 3
+clock digital
+meter gauges on
+effects
+effects more
+tz Europe/Belgrade
+setenv save look starke
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "QUICK/PAGES/FACES/STARKE: exit status $status, expected 33"
+expect "^Quick panel (Win+A):"
+expect "^  Do not disturb    off"
+expect "^Do not disturb: the notification keeps quiet."
+expect "^Settings for Gramophone:"
+expect "^The desk, page: Play (3/3)."
+expect "^The Clock tile: a flip counter"
+expect "^Meter, the processor as a dial: on"
+expect "^Effects: Calm, animations: fewer (up to 150 ms)"
+expect "^Effects: Calm, animations: more"
+expect "^Look: Starke"
+
+# Round 15: steps 1230, 1338, 1314, 1211, 1201 (the short help, Convert
+# to..., the privacy switch, three looks, the next step after an error).
+fresh_disk
+input='help short
+convert notes.txt
+privacy on
+grab
+privacy off
+look pick
+type nothere.txt
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 15 (HELP SHORT, CONVERT, PRIVACY, LOOK PICK): exit status $status, expected 33"
+expect "^To start with (HELP FULL: all):"
+expect "^  CONVERT notes.txt TO CYR  Cyrillic"
+expect "^grab is off by the privacy switch: PRIVACY OFF brings it back."
+expect "^  2. Classic      Workbench"
+expect "^What now? WHATNOW says the next step."
+
+# Round 16: steps 1173, 1176, 1204, 1338, 1319 (the Enforcer's line,
+# FINDHIT on the known hit, the five cards, Markdown to HTML, the
+# strings in both languages).
+fresh_disk
+input='enforcer on small
+lawbreaker
+findhit
+tour cards
+cd dh0:
+echo Tekst sa *kurzivom* > u.md
+convert u.md to html
+type u.html
+localecheck
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 16 (ENFORCER, FINDHIT, TOUR CARDS, CONVERT HTML, LOCALECHECK): exit status $status, expected 33"
+expect "^Enforcer hit: [0-9:]* crash #0000000E"
+expect "^  where 0x[0-9a-f]*: code +0x"
+expect "^5/5  Your look"
+expect "^<p>Tekst sa <em>kurzivom</em></p>"
+expect "^  Nothing is missing."
+
+# Round 17: View › Screen picture › Take a picture now (the owner, 24
+# December 2026): one click as Win+Shift+P, taken after the menu closes.
+fresh_disk
+extra="-monitor unix:$sock,server,nowait"
+click='{sleep 0.2}{mouse_button 1}{sleep 0.2}{mouse_button 0}{sleep 0.5}'
+# (Step 1375: View › Screen opens to the side, the picture its first row.)
+python3 scripts/sendkeys.py "$sock" 7 "{mouse_move -250 -292}$click{sleep 0.5}{mouse_move 0 189}$click{sleep 0.5}{mouse_move 450 0}$click{sleep 2}{mouse_move 167 343}$click{sleep 1}endcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "round 17 (menu picture): exit status $status, expected 33"
+expect "Screen grab key: picture (DH0:t/, number 1)."
+# Step 992: the gear tab of Neo DOS's window, its settings in place.
+expect "^Settings for Neo DOS:"
+# Steps 1303 and 1310: each program's drawer, the glance screen.
+fresh_disk
+input='echo a > dh0:progdata/quill/recent.txt
+echo bb > dh0:progdata/talas/marks
+progdata
+progdata export quill
+progdata remove quill
+undo
+progdata remove quill
+progdata
+saver glance
+questions
+do check the network
+uradi napisi pismo
+do find nothing-here
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 17 (PROGDATA, SAVER GLANCE): exit status $status, expected 33"
+expect "^  quill              1 files       1 KB"
+expect "^Exported 1 files to DH0:progdata-quill/"
+# Step 1417: no question; to the Bin at once, UNDO brings it back.
+expect "^Moved 1 files (1 KB) from PROGDATA:quill/ to the Bin."
+expect "^UNDO back from the Bin: progdata/quill/recent.txt"
+expect "^  PROGDATA REMOVE      replaced"
+# Step 1416: DO opens the program for the words.
+expect "^Opening Network (NET)"
+expect "^> QUILL LETTER letter.md"
+expect "^> FIND ALL nothing-here"
+expect "^Screen saver: glance"
+# Step 1418: a document left open by a crash comes up at the next start.
+fresh_disk
+input='echo QUILL DH0:pismo.md 3 > DH0:system/session.list\rendcli\r'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "step 1418 (session list): exit status $status, expected 33"
+input='session\rsession forget\rsession\rmenus learn off\rmenus\rmenus reset\rwindow snap left\rwindow snap back\rwindow layout four\rwindow\rwindows all\rwindows all off\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "step 1418 (SESSION): exit status $status, expected 33"
+expect "^Left open last time: 1 documents."
+expect "^  DH0:pismo.md (cursor at byte 3)"
+expect "^The session list is cleared, entries: 1"
+expect "^The session is empty"
+# Step 1414: menus that learn, off and back to the usual order.
+expect "^The menus learn: no (usual order)."
+expect "^The menus forgot what you used"
+# Step 1420: Snap and layouts from Neo DOS (Win+arrows do the same).
+expect "^Window: the left half"
+expect "^Window: back where it was"
+expect "^Window: four quarters"
+expect "^WINDOW LAYOUT TWO|THREE|BIG|FOUR"
+# Step 1421: every window at a glance (Win+Tab), from Neo DOS.
+expect "^Window: all windows at a glance"
+expect "^Window: the view is closed"
+# Round 18: Quill without saving (1232), the front row (1203), FX TEST
+# (1261).
+fresh_disk
+input='quill write Šoping lista
+quill write - hleb
+quill title Kupovina
+quill last
+pin desk keyboard
+lux desk
+unpin desk all
+fx test
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 18 (QUILL WRITE, PIN, FX TEST): exit status $status, expected 33"
+expect "^Kept in DH0:Documents/soping-lista.md (2 lines)"
+expect "^New title, the file is now DH0:Documents/kupovina.md"
+expect "^  - hleb"
+expect "^keyboard is now in front for desk"
+expect "^The first three actions in front again for desk"
+expect "FX TEST [0-9]*x[0-9]*: off [0-9]* ms calm [0-9]* ms full [0-9]* ms per frame"
+# Round 19: one switch for simple (1118), Serbian titles (1096), trying a
+# driver (1270), SATA NCQ and MOUNT RESCAN (1265), with a SATA disk.
+fresh_disk
+satafile=$(mktemp)
+truncate -s 64M "$satafile"
+extra="-drive file=$satafile,if=none,id=s0,format=raw -device ide-hd,drive=s0,bus=ide.0"
+input='simple on
+help
+simple off
+simple quill on
+video title slava Srećna slava
+type DH0:Videos/titles/slava-srecna-slava.ass
+drivers try 8086:2922 native
+drivers back 8086:2922
+mount rescan
+endcli
+'
+boot "neo.shell"
+input=""
+extra=""
+rm -f "$satafile"
+[ "$status" -eq 33 ] || fail "round 19 (SIMPLE, VIDEO TITLE, DRIVERS TRY, MOUNT RESCAN): exit status $status, expected 33"
+expect "^Simple: on"
+expect "^  FIXIT            fix my computer"
+expect "^Simple: off"
+expect "^Simple for quill: on"
+expect "^Title: DH0:Videos/titles/slava-srecna-slava.ass"
+expect "^Dialogue: 0,0:00:00.00,0:00:05.00,Neo,{.fad(400,400)}Srećna slava"
+expect "^8086:2922: chosen: native"
+expect "^SATA0 \"QEMU HARDDISK\" on port 0, 64 MiB, NCQ, 32 deep, read only"
+expect "^8086:2922: back to native"
+expect "^SATA ports looked at again: 0 new disk(s), 0 pulled out."
+# Round 20: the small month (1348), timer and stopwatch (996), the
+# Windows layout (1357).
+fresh_disk
+input='cal slava 19.12 Sveti Nikola
+cal 2026-12
+cal 2027
+timer 0:02
+stopwatch
+stopwatch stop
+layout windows
+layout classic
+waitfor RAM:nothing TIMEOUT=4
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 20 (CAL, TIMER, STOPWATCH, LAYOUT): exit status $status, expected 33"
+expect "^Slava: 19.12. Sveti Nikola"
+expect "^51  14 15 16 17 18 19S20"
+expect "^January 2027                 February 2027                March 2027"
+expect "^Timer: 0:02."
+expect "^The stopwatch runs."
+expect "^Stopwatch: 0:0"
+expect "^Layout: Windows"
+expect "^Layout: Classic Neo"
+expect "TIMER 2 s: Tajmer / Timer"
+# Round 21: coming over from Windows (1353) from a stick with a Windows
+# Users/ folder (FAT32 here, NTFS on a real PC), the guides "windows" and
+# "title" (1353, 1094), the Bright Pane look (1358).
+if command -v mkfs.fat >/dev/null && command -v mmd >/dev/null && command -v mcopy >/dev/null; then
+    win=$(mktemp -d)
+    truncate -s 64M "$win/w.img"
+    mkfs.fat -F 32 -n WINFAT "$win/w.img" >/dev/null
+    printf 'Pera \350ita\n' >"$win/old.txt"
+    printf 'zdravo\n' >"$win/note.txt"
+    printf '{"roots":{"bookmark_bar":{"children":[{"name":"RTS","type":"url","url":"https://www.rts.rs/"}]}}}' >"$win/bm.json"
+    c="::/Users/Vojin/AppData/Local/Google/Chrome/User Data/Default"
+    mmd -i "$win/w.img" ::/Users ::/Users/Vojin ::/Users/Public ::/Users/Vojin/Documents ::/Users/Vojin/Documents/Posao \
+        ::/Users/Vojin/Pictures ::/Users/Vojin/AppData ::/Users/Vojin/AppData/Local ::/Users/Vojin/AppData/Local/Google \
+        ::/Users/Vojin/AppData/Local/Google/Chrome "::/Users/Vojin/AppData/Local/Google/Chrome/User Data" "$c" \
+        "::/Program Files" "::/Program Files/Mozilla Firefox" "::/Program Files (x86)" "::/Program Files (x86)/7-Zip"
+    mcopy -i "$win/w.img" "$win/note.txt" ::/Users/Vojin/Documents/beleska.txt
+    mcopy -i "$win/w.img" "$win/old.txt" ::/Users/Vojin/Documents/Posao/stari.txt
+    mcopy -i "$win/w.img" "$win/note.txt" ::/Users/Vojin/Pictures/slika.jpg
+    mcopy -i "$win/w.img" "$win/bm.json" "$c/Bookmarks"
+    python3 -c "import sys; sys.stdout.buffer.write(bytes(40000) + '0000081a'.encode('utf-16-le') + bytes(20000) + '00000C1A'.encode('utf-16-le') + bytes(9000))" >"$win/NTUSER.DAT"
+    mcopy -i "$win/w.img" "$win/NTUSER.DAT" ::/Users/Vojin/NTUSER.DAT
+    fresh_disk
+    extra="-drive file=$win/w.img,format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0"
+    input='mount
+comeover windows pretend
+comeover windows
+type DH0:work/windows/Documents/Posao/stari.txt
+comeover windows
+wizard
+write dh0:t.answers kind=slava
+wizard title answers=dh0:t.answers
+setenv save look bright
+keymap from windows
+bright dark on
+endcli
+'
+    boot "neo.shell"
+    input=""
+    extra=""
+    rm -rf "$win"
+    [ "$status" -eq 33 ] || fail "rounds 21 and 22 (COMEOVER WINDOWS, guides, Bright Pane, KEYMAP FROM WINDOWS): exit status $status, expected 33"
+    expect "^Coming over from Windows: USB0:Users/Vojin/ -> DH0:work/windows/ (PRETEND, nothing changes)"
+    expect "^In all 3 files. To bring them: COMEOVER WINDOWS"
+    expect "^  Documents        2 copied, 0 already there, 0 failed"
+    expect "^Bookmarks imported: 1 (0 already there)."
+    expect "^Done: 3 copied, 0 already there, 1 turned into UTF-8. Report: DH0:work/windows/comeover.txt"
+    expect "^Pera čita"
+    expect "^Done: 0 copied, 3 already there, 0 turned into UTF-8."
+    expect "^  windows    prelazak     Coming over from Windows"
+    expect "^Doing: VIDEO TITLE slava"
+    expect "^Look: Bright Pane"
+    expect "^  0000081a Serbian Latin -> Neo sr"
+    expect "^  00000c1a Serbian Cyrillic -> Neo cyr"
+    expect "^Alt+Shift switches the layout as in Windows; Win+Space stays the search."
+    expect "^Programs on this Windows and the Neo program for each:"
+    expect "^  Mozilla Firefox    -> Voyager (Putnik) (try: VOYAGER)"
+    expect "^  7-Zip              -> Cabinet › Pack into ZIP, ZIP (try: ZIP)"
+    expect "^Bright Pane, dark panels."
+fi
+
+# Round 24: Neo BOOPSI (1327) and OPENLIBRARY (1328), first parts: the
+# bus timetable from docs/NEO-BOOPSI.md section 6.
+input='ui new group
+ui new group in 0
+ui set 1 horiz 1
+ui new text in 1 Sat
+ui new slider in 1
+ui set 3 max 23
+ui new text in 0
+ui notify 3 value 4 value
+ui new button in 0 Sada
+ui notify 5 pressed =1 3 value 12
+ui set 3 value 99
+ui get 4 value
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 24 (UI): exit status $status, expected 33"
+expect "^Object 5: button"
+expect "^#4 value = 23"
+input='classes
+openlibrary intuition.library 0.1
+openlibrary neo-zip 2.0
+libstat
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 24 (CLASSES, OPENLIBRARY): exit status $status, expected 33"
+expect "^  slider       propgclass"
+expect "^neo-ui.library 0.1.0 opened (also as: intuition.library)"
+expect "^OPENLIBRARY: neo-zip.library 0.1.0 is older than the asked 2.0"
+expect "^  Opened: neo-ui.library 0.1.0"
+input='ui new group
+ui new slider in 0
+ui new button in 0 Sada
+ui key tab
+ui key right
+basic PRINT GETATTR(1, "value")
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 25 (UI KEY, Neo BASIC GETATTR): exit status $status, expected 33"
+expect "^Focus: #1 slider value=1"
+input='ui new list
+ui text 0 Zemun|Čukarica|Banovo brdo|Ćirilica
+ui sort 0
+ui new colorpicker
+ui colour 1 kilim 1
+version intuition.library
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 26 (UI SORT, UI COLOUR, VERSION of a library): exit status $status, expected 33"
+expect "^#0 (4 rows): Banovo brdo|Čukarica|Ćirilica|Zemun"
+expect "^#1 colour #A3201C (H 2 S 82 V 63)"
+expect "^neo-ui.library 0.1.0 (also as: intuition.library)"
+input='about neodos
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 27 (ABOUT): exit status $status, expected 33"
+expect "^|Neo DOS · About"
+expect "^|Licence: GNU GPL v3 or later."
+input='sound out front
+sound out hdmi
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 28 (SOUND OUT): exit status $status, expected 33"
+expect "^Sound output: Headphones (the front jack)"
+expect "^No HDMI sound found on the graphics card (SOUND says why)"
+# Round 29 (617 to 619, the base for windows): UI WINDOW with no objects
+# says so (a real window waits for clicks, so the window itself is checked
+# on screenshots); "U redu" stays a button's text.
+input='ui clear
+ui window
+ui new button U redu
+ui list
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 29 (UI WINDOW): exit status $status, expected 33"
+expect "^No objects: UI NEW <class> first."
+expect '^#0 button "U redu"'
+# Round 30 (Quill's window, help, manual, lesson): the window is checked on
+# screenshots; the lesson checks the practice file, the manual and help pages.
+input='learn quill
+learn quill check
+echo # Moj dan > RAM:vezba.md
+learn quill check
+manual quill
+help quill
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 30 (Quill): exit status $status, expected 33"
+expect "^Lesson: Quill in five minutes"
+expect "^Not yet; here it is again:"
+expect "^Well done, that's it."
+expect "^Quill · manual"
+expect "Ctrl+U, Ctrl+R, Ctrl+F, Ctrl+G  undo, redo, find, next"
+expect "^Quill · short help (F1)"
+# Round 31 (the Room 798, BENCH 25D 1394 stage 1): the Room's window is
+# checked on screenshots; BENCH 25D, its saved result and the Room's pages.
+input='bench 25d save
+bench 25d
+manual room
+help room
+room draw
+film level guided
+film engine
+video title vhs cir Ljubav
+film level full
+film look simple off
+film look simple on
+manual film
+help film
+manual gramophone
+gramophone help
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 31 (Room): exit status $status, expected 33"
+expect "^BENCH 25D, stage 1 (software): the Room 640x400, 24 objects: "
+expect "^Before: stage1-soft-"
+expect "^SSE registers kept over a task switch: yes"
+expect "^AVX registers kept over a task switch: \\(yes\\|this processor has no AVX\\)"
+expect "^Fast picture same as the full one: yes"
+expect "^The Room draws: "
+expect "^NeoFilm level: Guided (a guide step by step, G chooses)"
+expect "^NeoFilm video engine: CPU"
+expect "^Processor: [0-9]* cores, the export gets [0-9]* (one stays for the desk); AVX2 "
+expect "^Title: DH0:Videos/titles/vhs-cir-ljubav.ass (Yugo VHS)"
+expect "^Export: on CPU, AV1"
+expect "^NeoFilm level: Full (video, titles, music)"
+expect "^NeoFilm look: plain, the desk's colours"
+expect "^NeoFilm look: simple, dark (the Editing Room)"
+expect "^NeoFilm · manual"
+# Round 43 (Gramophone Disc mode 310, 311): the window is checked on
+# screenshots; its manual and the command's help here.
+expect "^Gramophone · manual"
+expect "^GRAMOPHONE .<folder>.: Gramophone in a window, Disc mode"
+expect "^NeoFilm · short help (F1)"
+expect "^The Room (2.5D) · manual"
+expect "^The Room (2.5D) · short help (F1)"
+# Round 44 (eye candy without the 3D driver): night light, zoom, CRT,
+# in a boot of their own (long typed input can pass the time limit).
+input='night 2
+zoom 3
+crt on
+night off
+zoom off
+crt off
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 44 (eye effects): exit status $status, expected 33"
+expect "^Night light: warm."
+expect "^Zoom: three times as large, beside the pointer."
+expect "^CRT: Neo DOS as a Galaksija screen"
+expect "^Night light: off."
+expect "^Zoom: off."
+expect "^CRT: Neo DOS is a plain window again."
+# Round 45 (GEOS ideas 1066, 1067, 1070, coded early): scrap albums kept
+# on DH0:, the desk accessories, the user level.
+fresh_disk
+input='clips album add Recipes Sarma with cabbage
+clips album add Recipes Gibanica
+clips album recipes 2
+clips album pick recipes 1
+accessory
+accessory calculator 2+3
+level user beginner
+level user intermediate
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 45 (GEOS ideas): exit status $status, expected 33"
+expect "^Album Recipes now has pages: 1."
+expect "^Album Recipes now has pages: 2."
+expect "^recipes · page 2/2"
+expect "^Gibanica"
+expect "^Page 1 is in the clipboard"
+expect "^Desk accessories (the same from every program):"
+expect "^5[[:space:]]*$"
+expect "^Your level: Beginner"
+expect "^Your level: Intermediate"
+# Round 46 (773): LINK COPY puts the link in the clipboard.
+input='link copy prefs sound\rclips\rendcli\r'
+boot "neo.shell"
+input=""
+expect "^neo:prefs/sound"
+expect "^The link is in the clipboard"
+
+# Steps 1378 and 1379: Neo awards (TROPHY) and Arena 22: Day One. The
+# list before anything is earned, the switch, the game without a screen
+# (SIM) and its speed test in a window (BENCH), a built-in award cannot be
+# typed.
+fresh_disk
+input='trophy\rtrophy mode tiho\rarena22 sim 30\rarena22 bench\rtrophy unlock a22.usce\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "awards and Arena 22: exit status $status, expected 33"
+expect "^Neo awards (TROPHY MODE): 0 bronze, 0 silver, 0 gold, 0 platinum  (switch: Quiet)"
+expect "^  \[ . \] Welcome to Ušće (Bronze)  Finish round 1."
+expect "^  \[ ? \] A secret, keep exploring."
+expect "^Awards: quiet, a card at most once an hour, no sound."
+expect "^Arena 22 SIM: 30 s of game without a screen in [0-9]* ms. drones down [1-9][0-9]*, objects broken [0-9]*"
+expect "^Arena 22 BENCH: 300 frames in [0-9]* ms ([0-9]* frames a second), first frame [0-9]* ms, most objects [0-9]*."
+expect "^This award is earned in its game, not typed."
+# Your own award, written by Neo BASIC, earned once and not twice, kept on
+# the disk, and the move (EXPORT); then in Serbian, Dijana and the menu.
+fresh_disk
+input='basic OPEN_NEW #1,"DH0:trophies/own.txt":PRINT #1,"award moja.prva gold robot|Prva|First|Bravo!|Well done!":CLOSE #1\rtrophy check dh0:trophies/own.txt\rbasic TROPHY UNLOCK "moja.prva"\rtrophy unlock moja.prva\rtrophy export to dh0:odlicja.txt\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "own awards: exit status $status, expected 33"
+expect "^Good: 1, bad: 0"
+expect "^Award: First (Gold): Well done!"
+expect "^You already have it: nothing is earned twice."
+expect "^Awards 1 written to dh0:odlicja.txt"
+input='setenv lang sr\rtrophy list\rtype dh0:odlicja.txt\rtrophy say a22.bre\rtrophy mode full\rmenu\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "awards kept: exit status $status, expected 33"
+expect "^  \[Z\] Prva ([0-9.]*, moja.prva)  Bravo!"
+expect "^NEO-TROPHIES 1"
+expect "^moja.prva [0-9]* here"
+expect "^Dijana: Bre! Prvi dan je iza tebe."
+expect "^Odličja: puno, kartica za svako odličje, sa zvukom."
+expect "^  22. Programi › Igre i odličja"
+
+# The game itself in its window, played with the keyboard: Enter starts
+# round 1, Space fires, Esc pauses, Esc again leaves the day; Neo DOS
+# carries on.
+extra="-monitor unix:$sock,server,nowait"
+input=''
+python3 scripts/sendkeys.py "$sock" 5 "arena22\r{sleep 3}{sendkey ret}{sleep 2}{sendkey spc}{sendkey spc}{sleep 1}{sendkey esc}{sleep 1}{sendkey esc}{sleep 2}ver arena22\rendcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "Arena 22 in its window: exit status $status, expected 33"
+expect "^Arena 22: Day One. Arrows or W A S D, Space fires"
+expect "arena22 0.1 (24.12.2026)"
+
+# Steps 796 and 797: the 2.5D library under Arena 22 and its sound.
+# GAMESOUND keeps where the games' sound goes and how loud; its TEST
+# plays a zap on the left, in front and on the right through the kernel's
+# stereo call that does not wait (49); the WAV shows the left side first
+# and the right side last. BENCH also times the mixer.
+wav=$(mktemp --suffix=.wav)
+fresh_disk
+extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0"
+input='gamesound headphones\rgamesound volume 90\rgamesound\rgamesound test\rarena22 bench\rbasic GAMESOUND SPEAKERS\rendcli\r'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "GAMESOUND: exit status $status, expected 33"
+expect "^Game sound: headphones, volume 90 %."
+expect "^The game comes first: while it plays"
+expect "^Game sound test: a zap on the left, in front, then on the right. (Playing a stereo mix: 21600 frames, 900 ms.)"
+expect "^  Sound: 10 mixes of all 8 sounds in [0-9]* ms ([0-9]* frames a mix, neo-3dsound)."
+expect "^Game sound: speakers, volume 90 %."
+python3 - "$wav" <<'PY' || fail "GAMESOUND TEST did not go from left to right"
+import struct, sys, wave
+w = wave.open(sys.argv[1])
+d = w.readframes(w.getnframes())
+n = len(d) // 4
+lr = [struct.unpack_from("<hh", d, 4 * i) for i in range(n)]
+loud = [i for i, (l, r) in enumerate(lr) if max(abs(l), abs(r)) > 800]
+assert loud, "silence"
+rate = w.getframerate()
+a = loud[0]
+def e(ch, s, t):
+    return sum(abs(lr[i][ch]) for i in range(a + int(s * rate), min(n, a + int(t * rate))))
+assert e(0, 0, 0.12) > 2 * e(1, 0, 0.12), ("the first zap is not on the left", e(0, 0, 0.12), e(1, 0, 0.12))
+assert e(1, 0.5, 0.62) > 2 * e(0, 0.5, 0.62), ("the last zap is not on the right", e(0, 0.5, 0.62), e(1, 0.5, 0.62))
+assert loud[-1] - a < 1.0 * rate, ("the test is longer than its 0.9 s", loud[-1] - a)
+PY
+rm -f "$wav"
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

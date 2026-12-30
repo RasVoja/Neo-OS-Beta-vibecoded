@@ -1,0 +1,9 @@
+[package]
+name = "neo-ui"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-ui.library (alias intuition.library): Neo BOOPSI, classes, typed attributes, notification and automatic layout for Neo Kit (step 1327)"
+
+[lib]
+bench = false

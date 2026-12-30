@@ -80,3 +80,30 @@ pub fn wait(lines: &[usize]) -> Option<u64> {
         sched::park();
     }
 }
+
+/// Like `wait`, but gives up after `ticks` timer ticks and returns
+/// `Some(0)`: a driver that must not stall on a lost interrupt (the USB
+/// mouse and keyboard) still looks at its device that often.
+#[cfg_attr(not(target_arch = "x86_64"), allow(dead_code))]
+pub fn wait_for(lines: &[usize], ticks: u64) -> Option<u64> {
+    let me = sched::current_id();
+    let leave = || lines.iter().for_each(|&l| WAITER[l].store(NOBODY, Ordering::Relaxed));
+    let mut parked = false;
+    loop {
+        let mut n = 0;
+        for &line in lines {
+            WAITER[line].store(me, Ordering::Relaxed);
+            if REVOKED[line].load(Ordering::Relaxed) {
+                leave();
+                return None;
+            }
+            n += PENDING[line].swap(0, Ordering::Relaxed);
+        }
+        if n > 0 || parked {
+            leave();
+            return Some(n);
+        }
+        sched::park_for(ticks);
+        parked = true;
+    }
+}

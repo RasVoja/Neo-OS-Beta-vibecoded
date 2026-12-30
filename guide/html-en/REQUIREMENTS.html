@@ -33,19 +33,19 @@ Plan, 29 November 2026.</p>
 <blockquote>
 <p><strong>Flies on every class.</strong></p>
 </blockquote>
-<p>Neo Boing Platinum OS (NBPOS) Lite runs on ordinary
+<p>Neo Boing Platinum OS (NBPOS) runs on ordinary
 <strong>x86_64</strong> PCs and <strong>ARM (AArch64)</strong> boards.
 It does not need any Neo hardware. This page sets three levels,
 <strong>Minimum</strong>, <strong>Optimal</strong> and
 <strong>Maximum</strong>, says what each level gives you, and explains
 how the system finds its level by itself and tunes itself to it.</p>
-<p><strong>Status:</strong> these are targets for Lite 1.0, not
-measurements. Today's ISO draws the desk on the boot loader's
-framebuffer (UEFI GOP or VBE), has no GPU driver and no sound driver yet
-(<a href="STATUS.html">STATUS.md</a>). Items marked <em>(to be
-checked)</em> are not confirmed yet.</p>
+<p><strong>Status:</strong> these are targets for 1.0, not measurements.
+Today's ISO draws the desk on the boot loader's framebuffer (UEFI GOP or
+VBE), has no GPU driver and no sound driver yet (<a
+href="STATUS.html">STATUS.md</a>). Items marked <em>(to be checked)</em>
+are not confirmed yet.</p>
 <h2 id="1-the-three-levels-on-x86_64">1. The three levels on x86_64</h2>
-<p>All numbers below are <strong>estimates</strong> for Lite 1.0, not
+<p>All numbers below are <strong>estimates</strong> for 1.0, not
 measurements.</p>
 <table>
 <thead>
@@ -348,8 +348,8 @@ system itself: they only fit very old boards. In the Arcade, DOSBox and
 demos (<a href="GAMES.html">GAMES.md</a>). PCI Live!/Audigy cards may work
 later through the Linux box drivers (<code>snd-emu10k1</code>, <em>to be
 checked</em>).</p>
-<h3 id="native-asio-lite-added-2-december-2026">Native ASIO [lite]
-(added 2 December 2026)</h3>
+<h3 id="native-asio-10-added-2-december-2026">Native ASIO [1.0] (added 2
+December 2026)</h3>
 <p>NBPOS speaks <strong>ASIO natively</strong>: the ASIO 2 driver
 interface is part of the system, not only a bridge from Windows. A music
 program built for NBPOS opens an ASIO device directly, the same way it
@@ -517,8 +517,8 @@ cache profile.</p>
 <p>The graphics plan itself (Vulkan 1.4 as the base, OpenGL through
 Zink, Glide as a retro mode, Neo RTG) is on its own page, <a
 href="GRAPHICS.html">GRAPHICS.md</a>.</p>
-<h2 id="5-level-detection-and-self-tuning-profiles-lite">5. Level
-detection and self-tuning profiles [lite]</h2>
+<h2 id="5-level-detection-and-self-tuning-profiles-10">5. Level
+detection and self-tuning profiles [1.0]</h2>
 <p>At every start NBPOS <strong>finds its level by itself</strong> and
 picks a matching profile. The user never has to know the words "SSE2" or
 "Vulkan".</p>
@@ -645,21 +645,26 @@ framebuffer; result in <code>ENV:Level</code></td>
 <tr class="even">
 <td>401</td>
 <td>Neo DOS <code>LEVEL</code> command (show, <code>SET</code>, per
-part) and <code>ENVARC:Level</code></td>
+part) and <code>ENVARC:Level</code> <strong>First part coded (17
+December 2026), REAL-PC-TEST 4by.</strong></td>
 </tr>
 <tr class="odd">
 <td>402</td>
 <td>Settings › This computer › Level page with marks per part and the
-override choices</td>
+override choices <strong>First part coded (17 December 2026),
+REAL-PC-TEST 4by.</strong></td>
 </tr>
 <tr class="even">
 <td>403</td>
-<td>Boot menu: Shift → <em>Start with the Minimum profile</em></td>
+<td>Boot menu: Shift → <em>Start with the Minimum profile</em>
+<strong>First part coded (17 December 2026), REAL-PC-TEST
+4by.</strong></td>
 </tr>
 <tr class="odd">
 <td>404</td>
 <td>Desk profile: screen size, effects on/off, Calm level, from the
-level</td>
+level <strong>First part coded (17 December 2026), REAL-PC-TEST
+4by.</strong></td>
 </tr>
 <tr class="even">
 <td>405</td>
@@ -678,7 +683,8 @@ Zink, llvmpipe fallback</td>
 </tr>
 <tr class="odd">
 <td>408</td>
-<td>Hardware change check at start and the one-line note</td>
+<td>Hardware change check at start and the one-line note <strong>First
+part coded (17 December 2026), REAL-PC-TEST 4by.</strong></td>
 </tr>
 <tr class="even">
 <td>409</td>

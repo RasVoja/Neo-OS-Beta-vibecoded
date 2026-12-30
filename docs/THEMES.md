@@ -2,9 +2,11 @@
 
 **English** · [Srpski](THEMES.sr.md) · Plan, 29 November 2026.
 
-Every look of NBPOS is **one theme file** (JSON) that sets colours, fonts, gadget shapes, spacing and sounds for every Neo program at once, and as far as they allow for Linux box programs ([LOOK-AND-KIT.md](LOOK-AND-KIT.md), K7, step 224). A theme is a file you can share. Everything here is **[lite]**: software only, on ordinary x86_64 and ARM computers.
+Every look of NBPOS is **one theme file** (JSON) that sets colours, fonts, gadget shapes, spacing and sounds for every Neo program at once, and as far as they allow for Linux box programs ([LOOK-AND-KIT.md](LOOK-AND-KIT.md), K7, step 224). A theme is a file you can share. Everything here is **[1.0]**: software only, on ordinary x86_64 and ARM computers.
 
 ## The themes
+
+**Rule (the owner, 26 December 2026): every theme has its own icon set.** A look without an icon set is not finished; until a hand-drawn set arrives, the set is derived from the theme file. See [ICON-SETS.md](ICON-SETS.md).
 
 | Theme | What it looks like | Inspired by (platform, year) | Where it is planned |
 | --- | --- | --- | --- |
@@ -18,7 +20,7 @@ Every look of NBPOS is **one theme file** (JSON) that sets colours, fonts, gadge
 | **Workbench Look** (new, with an AROS variant) | The classic Amiga desk: grey and blue, flat bevelled edges, a Topaz-like font, pattern backdrop | AmigaOS Workbench 3.1 (Commodore, 1994); AROS (open source, from 1995) | This page |
 | **AmigaOS 4 Look** (new, Reaction) | Modern Workbench: 24-bit icons, translucent windows, Reaction gadgets, a dock | AmigaOS 4.1 (Hyperion, 2008) | This page |
 | **Gold Cabinet** (new) | Black and gold arcade cabinet, pixel-perfect icons, bigger elements for a gamepad | Neo Geo MVS and AES (SNK, 1990) | This page |
-| **GEOS Look** (new, "retro lite") | Small windows, black and white or four colours, fill patterns, the lightest look | GEOS (Berkeley Softworks, Commodore 64, 1986) | This page |
+| **GEOS Look** (new, "retro light") | Small windows, black and white or four colours, fill patterns, the lightest look | GEOS (Berkeley Softworks, Commodore 64, 1986) | This page |
 | **Spectrum Look** (new) | Black screen, 15 Spectrum colours, 8 x 8 attribute cells, the border as a frame, BRIGHT for emphasis, a Next mode | ZX Spectrum 128 (Sinclair Research, 1985/1986); ZX Spectrum Next (2017 to 2020) | This page |
 | **Grey Office** (new, after Windows NT 4.0 and 2000) | Grey 3D bevels, a compact window, a blue title bar, a classic one-column Start-style menu; no gloss | Windows NT 4.0 (Microsoft, 1996); Windows 2000 (Microsoft, 2000) | This page |
 | **Glass** (new, after Windows Vista and 7) | Frosted glass title bars (optional), rounded corners, depth and soft shadows, window previews on the Bar | Windows Vista Aero (Microsoft, 2007); Windows 7 (Microsoft, 2009) | This page |
@@ -81,12 +83,12 @@ These go into programs and parts NBPOS already has; no new program.
 | --- | --- | --- | --- |
 | S1 | **Tiles (widgets) as tasks of their own** | Every tile on the desk (Clock, Meter, Calculator, Weather) is a small task of its own, in its own sandbox, that talks to the desk only by messages ("draw this", "the user clicked here"). A tile that hangs or crashes is restarted alone; the desk never waits for it. Caretaker lists tiles as tasks | SymbOS: applications and the desktop manager are separate processes that talk by messages (Prodatron, 2006, details to be checked); also AmigaOS Exec messages (1985) |
 | S2 | **A window described as data** | A Neo Kit program can hand the desk a description of its window (controls, their places, texts) instead of drawing every pixel; the desk draws it in the current theme and sends back events as messages. Small programs, Neo BASIC windows and tiles stay tiny, and every theme (ICE Look, SymbOS Look, First Desk) applies to them for free | SymbOS window and control records drawn by the desktop manager (2006, details to be checked); MUI (Amiga, 1993) |
-| S3 | **One drawing interface over any screen** | neo-gfx keeps one small drawing interface (rectangles, lines, text, pictures) that does not depend on the graphics hardware: the same desk on VGA, GOP, ramfb on ARM and a GPU compositor. This is already how the Lite desk runs on x86_64 and AArch64; the rule is now written down | SymbOS: the same desktop on the Amstrad CPC, MSX, PCW and Enterprise through one screen layer (details to be checked) |
+| S3 | **One drawing interface over any screen** | neo-gfx keeps one small drawing interface (rectangles, lines, text, pictures) that does not depend on the graphics hardware: the same desk on VGA, GOP, ramfb on ARM and a GPU compositor. This is already how the NBPOS desk runs on x86_64 and AArch64; the rule is now written down | SymbOS: the same desktop on the Amstrad CPC, MSX, PCW and Enterprise through one screen layer (details to be checked) |
 | S4 | **Small is a feature** | A memory and speed budget for the desk itself: the basic desk with Dijana, the Bar and three tiles must start and stay smooth on a Raspberry Pi 5 with 2 GB; Caretaker shows what the desk itself uses | SymbOS running a full multitasking desktop in 128 KB (Amstrad CPC 6128, 2006) |
 
 ## Six more looks: Ambient, Workbench, AmigaOS 4, Gold Cabinet, GEOS and Spectrum (added 29 November 2026)
 
-**Why** (Vojin, 29 November 2026): more looks from the systems NBPOS learns from, and "an advanced Spectrum theme à la ZX128 and Spectrum Next". Each look is **one theme file** over the same Neo Kit ([LOOK-AND-KIT.md](LOOK-AND-KIT.md), K7): programs do not change, only the drawing. All artwork, icons, fonts and sounds are drawn for Neo in the spirit of the original; no original artwork, ROM fonts or logos are copied. Everything here is **[lite]**.
+**Why** (Vojin, 29 November 2026): more looks from the systems NBPOS learns from, and "an advanced Spectrum theme à la ZX128 and Spectrum Next". Each look is **one theme file** over the same Neo Kit ([LOOK-AND-KIT.md](LOOK-AND-KIT.md), K7): programs do not change, only the drawing. All artwork, icons, fonts and sounds are drawn for Neo in the spirit of the original; no original artwork, ROM fonts or logos are copied. Everything here is **[1.0]**.
 
 The arcade look is called **Gold Cabinet**, not "Neo Geo Look": the name belongs to SNK, and next to the system's own "Neo" it would confuse. The credit below says where it comes from.
 
@@ -137,7 +139,7 @@ An arcade cabinet desk in black and gold, big enough for a gamepad.
 | G4 | **A bold title font and game-select lists** | A big bold pixel font for titles; lists with cover tiles, as in a game-select screen | Neo Geo MVS game select (SNK, 1990) |
 | G5 | **Coin sounds** | A short coin-in sound when a program starts and a select click, Neo's own; held back by the Calm level | Arcade cabinets (1980s and 1990s) |
 
-### GEOS Look ("retro lite")
+### GEOS Look ("retro light")
 
 The lightest look: small windows, black and white or four colours, patterns.
 
@@ -174,7 +176,7 @@ The same rules as for the ICE Look: programs work the same, accessibility settin
 
 ## Nine more looks: Windows, Linux and Atari TOS (added 29 November 2026)
 
-**Why** (Vojin, 29 November 2026): "a theme for hard-core Windows users: WinNT/2000, Windows Vista or some Windows 7 elements; Win 3.x to ME are less pretty, but consider them. The default look is nice for Linux users, but think about MATE, Zorin and Deepin themes and GUI elements." Atari TOS and FreeMiNT looks and a Calamus-style DTP look come with them. Each look is **one theme file** over the same Neo Kit ([LOOK-AND-KIT.md](LOOK-AND-KIT.md), K7); programs do not change. All artwork, icons, fonts and sounds are drawn for Neo in the spirit of the original; no original artwork, fonts, sounds or logos are copied. Everything here is **[lite]**.
+**Why** (Vojin, 29 November 2026): "a theme for hard-core Windows users: WinNT/2000, Windows Vista or some Windows 7 elements; Win 3.x to ME are less pretty, but consider them. The default look is nice for Linux users, but think about MATE, Zorin and Deepin themes and GUI elements." Atari TOS and FreeMiNT looks and a Calamus-style DTP look come with them. Each look is **one theme file** over the same Neo Kit ([LOOK-AND-KIT.md](LOOK-AND-KIT.md), K7); programs do not change. All artwork, icons, fonts and sounds are drawn for Neo in the spirit of the original; no original artwork, fonts, sounds or logos are copied. Everything here is **[1.0]**.
 
 **Names:** the Windows looks get Neo's own names (*Grey Office*, *Glass*, *Retro Window*), because Windows, Luna and Aero are Microsoft's names and would suggest Microsoft software; the same for *Clear Grey*, *Soft Dock*, *Frost* and *Press Desk*. The credits say where each comes from. **A correction:** Luna was the look of Windows XP (2001); Windows NT 4.0 and 2000 used the classic grey look, so *Grey Office* follows that, flat and without gloss.
 
@@ -292,7 +294,7 @@ The same rules as for the other themes: programs work the same, accessibility se
 
 ## Three console looks: Lilac Pad, Turbo Black and Night Cat (added 29 November 2026)
 
-**Why** (Vojin, 29 November 2026): "Does it make sense to do Neo Geo, Atari Jaguar, Sega Master System and Genesis, and SNES themes? I would not touch PlayStation, because it is alive and the company is very protective." The Neo Geo already has its look, **Gold Cabinet** (G1 to G5 above, step 306). Three more follow here. Each is **one theme file** over the same Neo Kit ([LOOK-AND-KIT.md](LOOK-AND-KIT.md), K7); programs do not change. Everything here is **[lite]**.
+**Why** (Vojin, 29 November 2026): "Does it make sense to do Neo Geo, Atari Jaguar, Sega Master System and Genesis, and SNES themes? I would not touch PlayStation, because it is alive and the company is very protective." The Neo Geo already has its look, **Gold Cabinet** (G1 to G5 above, step 306). Three more follow here. Each is **one theme file** over the same Neo Kit ([LOOK-AND-KIT.md](LOOK-AND-KIT.md), K7); programs do not change. Everything here is **[1.0]**.
 
 All three follow the rule **Respecting console brands** ([LOOK-AND-KIT.md](LOOK-AND-KIT.md)): we take only the palette, the layout and the feel, give every look a Neo name, and use no logos, fonts, sounds or protected names of the console makers. The console names appear only in the "Inspired by" credits. **No PlayStation look is made** (Vojin, 29 November 2026): the brand is alive and its owner protects it closely.
 
@@ -340,16 +342,16 @@ The same rules as for the other themes: programs work the same, accessibility se
 
 ## Retrofuture: Brass Works and Anarcho (added 30 November 2026)
 
-Two optional looks over the same theme file (K7), both **[lite]** and never the default; details, credits and limits in [RETROFUTURE.md](RETROFUTURE.md). Small preview: [retrofuture-looks.svg](img/retrofuture-looks.svg).
+Two optional looks over the same theme file (K7), both **[1.0]** and never the default; details, credits and limits in [RETROFUTURE.md](RETROFUTURE.md). Small preview: [retrofuture-looks.svg](img/retrofuture-looks.svg).
 
 - **Brass Works** (B1 to B8, steampunk): brass, copper, walnut and green glass, valve and cog gadgets, a pressure-gauge progress bar, a gear busy pointer, gauge Meter and pocket-watch Clock, a brass Time Traveller, steam and spring effects. Inspired by: steampunk (K. W. Jeter, 1987), Jules Verne illustrations (1860s on), Babbage's Difference Engine (1822).
 - **Anarcho** (X1 to X8, red and black cyberpunk): black and signal red, stencil titles, a signal-line progress bar, short glitch and scanlines (with *Reduced flashing*), zine backdrops. Inspired by: the red and black flag of anarcho-syndicalism (Spain, 1930s), punk zines (1970s on), cyberpunk (*Neuromancer*, William Gibson, 1984).
 - Both put **Pass it on**, **the Library**, **Strongroom**, **Beehive** and **Station** up front; those work in every look too.
-- **New for every theme:** a theme file may carry skins for the system programs (Gramophone first, then Clock, Calculator, Meter, Neo DOS, Cabinet's toolbar) and **one visualisation of its own** for Gramophone ([RETROFUTURE.md](RETROFUTURE.md), section 5; [LOOK-AND-KIT.md](LOOK-AND-KIT.md), K32). Since 2 December 2026 every theme has its row: the whole theme kit and a table of skins and visualisations for all themes are in [THEME-KIT.md](THEME-KIT.md) (steps 425 to 427).
+- **New for every theme:** a theme file may carry skins for the system programs (Gramophone first, then Clock, Calculator, Meter, Neo DOS, Cabinet's toolbar) and **one visualisation of its own** for Gramophone ([RETROFUTURE.md](RETROFUTURE.md), section 5; [LOOK-AND-KIT.md](LOOK-AND-KIT.md), K32). Since 2 December 2026 every theme has its row: the whole theme kit and a table of skins and visualisations for all themes are in [THEME-KIT.md](THEME-KIT.md) (steps 1051 to 1053).
 
 ## Osternostalgie: the East European space-age look (added 30 November 2026)
 
-One optional look, **[lite]**, never the default, low priority; details, tone rules and credits in [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md). Small preview: [osternostalgie.svg](img/osternostalgie.svg).
+One optional look, **[1.0]**, never the default, low priority; details, tone rules and credits in [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md). Small preview: [osternostalgie.svg](img/osternostalgie.svg).
 
 - **Osternostalgie** (K1 to K11): poster red, cream paper, cosmic navy and case beige; windows as plastic cases with lamp gadgets and membrane-key buttons; crayon backdrops in the style of a child's space poster with lines like *To the stars!*; Neo DOS in a KC mode (blue screen, `%` prompt, 40 columns); the *five-year plan* progress bar (*Ahead of plan!*); Sputnik on the Clock with a beep beep beep; Planetarium and Laser show screensavers; Gramophone as a cassette deck; **Comrade Robi**, a tin robot who says *"Yes, comrade!"*; Dijana the cosmonaut; a *Peak 1989* card in About.
 - **Tone:** a retro look about engineering, optics and space-age optimism; it neither praises nor condemns any state. No emblems, flags, hammer and sickle, party slogans or leaders; Robotron and Carl Zeiss only in the credits. Yugoslavia was not in the Eastern Bloc, so the Galaksija, the Yugo and self-management go to a later theme of their own, *Yugonostalgia*.
@@ -357,7 +359,7 @@ One optional look, **[lite]**, never the default, low priority; details, tone ru
 
 ## Yugonostalgia: Yugoslav computers and everyday life (added 3 December 2026)
 
-One optional look, **[lite]**, never the default, low priority; details, tone rules and credits in [YUGONOSTALGIA.md](YUGONOSTALGIA.md). Small preview: [yugonostalgia.svg](img/yugonostalgia.svg). Apart from Osternostalgie, because Yugoslavia was non-aligned and not in the Eastern Bloc.
+One optional look, **[1.0]**, never the default, low priority; details, tone rules and credits in [YUGONOSTALGIA.md](YUGONOSTALGIA.md). Small preview: [yugonostalgia.svg](img/yugonostalgia.svg). Apart from Osternostalgie, because Yugoslavia was non-aligned and not in the Eastern Bloc.
 
 - **Yugonostalgia** (J1 to J11): small-car orange, mustard, olive, cream and walnut veneer; windows like 1980s radio and TV sets with piano-key gadgets; Neo DOS in a Galaksija mode (`READY`, with Orao, Pecom and TIM-011 palettes); a *push to start* busy pointer; the self-management progress bar (*Workers' council: approved*); the relay baton when copying; a TV test card and *End of programme. Good night.*; a 1980s record-label Gramophone skin; the **non-aligned window** that snaps to the middle; Dijana on the Adriatic; every language of the former Yugoslavia up front, Latin and Cyrillic.
 - **Tone:** warm memory, not a political message; no flags, coats of arms or the red star, no portraits, no 1990s wars, equal warmth for every republic; brand names only in the credits.
@@ -391,6 +393,57 @@ Coded 3 December 2026 (steps 382 to 384): the three backdrops, Roots icons in th
 
 A joking folk look in which everything is in Serbian Cyrillic: Čika Bre in a gunj and šajkača on the Bar, a piglet turning on the spit as the progress bar (or lamb, or gibanica and proja), Dijana in jelek and opanci, three backdrops (Šumadija, Lunch in the yard, Village fair) and the joke dictionary `РЕЧНИК`. Never the default; one click goes back to your language. Waits for step 374 (Serbian Cyrillic font). Full plan: [SRBIJA-THEME.md](SRBIJA-THEME.md). Inspired by: Srbovanje and Vukajlija (ideas only), Vuk's *Srpski rječnik* (1818). Coding steps 590 to 597, about 4 person-months.
 
+## Nine new looks and your own pointer (23 December 2026, steps 304 to 309, 285, 316, 267, 370, 371)
+
+| Look | Word for SETENV | What you see | Inspired by |
+| --- | --- | --- | --- |
+| Ambient | ambient | MorphOS grey-blue, soft titles | MorphOS Ambient (2004) |
+| AmigaOS 4 | os4 | blue titles with a gradient | AmigaOS 4.1 (2008) |
+| Workbench | workbench | grey-blue and orange, woven desk, square windows | AmigaOS 3.1 (1994) |
+| AROS | aros | AROS grey and blue | AROS Wanderer (2000s) |
+| Gold Cabinet | gold | black and gold | Neo Geo MVS cabinets (1990) |
+| GEOS | geos | dotted desk, lined titles, black and white | GEOS (Berkeley Softworks, 1986) |
+| Spectrum | spectrum | cyan border, four stripes on titles, `CLASH` | ZX Spectrum and Spectrum 128 (1982, 1986) |
+| SymbOS | symbos | Windows-like blue titles on a CPC | SymbOS (Amstrad CPC, 2006) |
+| Grey Office 2000 | office2000 | grey with blue gradient titles | Windows 2000 (2000) |
+
+- Easy on top: View › *Choose a look…* shows all 17 looks in two columns, each with a small live picture; Win+L steps through them.
+- Power underneath: `SETENV SAVE look <word>`, `LOOKMENU <n>`, `CLASH`, `ICE STIPPLE ON|OFF`, `POINTER THEME ON|OFF`, `POINTER SHOW|SET|SAVE|RESET`.
+- The pointer wears each look's colours (step 370) and can be drawn by you in View › *Pointer editor* (step 371, Inspired by: the Workbench pointer editor, Amiga, 1985).
+
+## Ten more looks, Theme Central and the time machine (24 December 2026, round 9)
+
+| Look | Word | What you see | Power underneath |
+| --- | --- | --- | --- |
+| Glass | glass | the desk shows through the title bars | `GLASS SOLID ON` |
+| Retro Window | retro | teal desk, grey 3D windows | `RETRO 31\|95\|ME` |
+| Soft Dock | softdock | light, rounded, blue accent | |
+| Frost | frost | dark frosted glass | `GLASS SOLID ON` |
+| GEM Look | gem | green desk, dotted titles | `GEM DROP ON` (menus on touch) |
+| MiNT Look | mint | TOS in colour, 3D | |
+| Press Desk | pressdesk | grey pasteboard, rulers | |
+| Lilac Pad | lilac | lilac sky, a tilted floor | |
+| Turbo Black | turbo | 8-bit red grid or 16-bit chrome | `TURBO 8\|16` |
+| Night Cat | nightcat | black and red-orange, heavy bevels | `NIGHTCAT PURPLE` |
+
+- Clear Grey got the Clearlooks title bars (step 319).
+- View › *Theme Central* (step 439): every colour of the look on now; a click on a chip changes it live; *Save* writes `DH0:central.theme`.
+- View › *Time machine of looks* (step 440): 24 systems from 1982 (Spectrum) to 2026 (Neo Silver); `ERA 1985` gives GEM's year.
+- The Gramophone (steps 312, 328, 441): `GRAMOPHONE SKIN look|wood|platinum|cdtv|cd32|3do`; it plays the look's own visualisation.
+## The animated corner, sound sets and the Paper look (24 December 2026, round 10)
+
+Every look now has a small living corner under the Meter, its own system sounds, and the Offline day has a calm look of its own.
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 600 | The animated corner: a 128 x 72 scene that moves with the effects (ten pictures a second with Full, two with Calm, still with Off) | it is on by itself; View › *The look's animation* shows its scenes | `ANIM ON\|OFF\|<scene>` (SR `ANIMACIJA`), `ENVARC:anim` |
+| 601 to 608 | Scenes: Yugonostalgia (the pushed car, the council's vote, Galaksija), the piglet on the spit and the Kolo, the record at 33 and 45, cogs and steam, scanlines and zine pages, the Platinum Ball, QL colours and the Microdrive, one for the other looks | pick a look, the scene follows | `ANIM yugo`, `spit`, `roots`, `brass`, `retro`, `ball`, `ql`, `other` |
+| 609 | Sound sets: Neo Silver's chime, ICE's QL beeps, Roots' marimba, the frula, chip tunes, Brass Works' horn; six moments (start, open, close, error, mail, done) | `SOUNDSET AUTO`: the sounds follow the look | `SOUNDSET <set>`, `SOUNDSET PLAY <moment> [<set>]` (SR `ZVUCI`), `ENVARC:soundset`; quiet by default |
+| 610 | The corner dances to music: two pictures a beat, the frame lights on the beat, three small bars jump | play something in Wave, Ritam, Kiselina or the Gramophone | the beat comes with desk tag 48 (a0 3) |
+| 577b | The Paper look of the Offline day: off-white paper, black ink, no colour, over whichever look is on | `OFFLINE ON` puts it on | `PAPER ON\|OFF` (SR `PAPIR`), `ENVARC:paper` |
+
+Inspired by: Amiga Workbench backdrops (1985), the Windows sound schemes (Windows 3.1, 1992), AHI (Amiga, 1996), Mudita Pure (2021), Kindle's e-ink (2007).
+
 ## Demo and video
 
 **Demo now:** [neo-themes.html](html/en/demo/neo-themes.html) shows both looks side by side: the ICE desk with a Neo BASIC window (switch ICE 4, ICE 8 and ICE High Colour; Sleep and Esc work) and the SymbOS desk with Start menu, taskbar and a tile that talks to the desk by messages. It is drawn in the browser as Neo's own artwork, not QL or SymbOS artwork. The video is made when step 267 is coded.
@@ -401,7 +454,7 @@ A joking folk look in which everything is in Serbian Cyrillic: Čika Bre in a gu
 
 **Planned for the three console looks:** three more tabs in the same demo (Lilac Pad with the tilted floor, Turbo Black with the 8-bit and 16-bit switch, Night Cat with the keypad overlay) and a Hall page with the skin switcher; one video for both. Made with step 381, at a milestone. Now only the small preview [console-looks.svg](img/console-looks.svg).
 
-**Planned for Retrofuture:** two more tabs in the same demo (Brass Works with the pressure gauge and the steam puff, Anarcho with the glitch and the zine backdrop, both with Gramophone's skin and visualisation) and a video; both made with step 389, at a milestone.
+**Planned for Retrofuture:** two more tabs in the same demo (Brass Works with the pressure gauge and the steam puff, Anarcho with the glitch and the zine backdrop, both with Gramophone's skin and visualisation) and a video; both made with step 1047, at a milestone.
 
 **Planned for Osternostalgie:** one more tab in the same demo (the crayon desk, the plan bar, Neo DOS in KC mode, Robi and the Sputnik beep beep beep) and a short video, EN and SR apart; made with step 418, at a milestone. Now only the small preview [osternostalgie.svg](img/osternostalgie.svg).
 
@@ -436,7 +489,7 @@ Also planned together with the Neo BASIC demo ([NEO-BASIC.md](NEO-BASIC.md)): th
 | 379 | Arcade Hall skins: the skin file (apart from the theme file), the skin picker in Arcade, *Follow the shelf*, seven skins: Platinum, Gold Cabinet, Silver Remote (CDTV), Blue Disc (CD32), Lilac Pad, Turbo Black, Night Cat ([GAMES.md](GAMES.md)) |
 | 380 | Consoles in the whole system: console games known by their content (datatypes and the offline libretro database), the engine per console, controller profiles per console, the BIOS and firmware check, *Play in Arcade* from Cabinet, the *Consoles* shelf |
 | 381 | The three looks in the theme picker, the brand check in the theme and skin tools, help pages, the demo tabs and the video at the next milestone |
-| 382 to 389 | Brass Works (382), Anarcho (383), skins for system programs and one visualisation per theme (384), then Pass it on, the Library, Strongroom, Beehive and Station, Zine mode, eggs, picker, help and demo (385 to 389); details in [RETROFUTURE.md](RETROFUTURE.md) |
+| 1040 to 1047 | Brass Works (1040), Anarcho (1041), skins for system programs and one visualisation per theme (1042), then Pass it on, the Library, Strongroom, Beehive and Station, Zine mode, eggs, picker, help and demo (1043 to 1047); details in [RETROFUTURE.md](RETROFUTURE.md) |
 | 412 to 418 | Osternostalgie: the look (412), Neo DOS KC mode (413), the five-year plan bar and Sputnik (414), Planetarium, Laser show and the lens (415), the cassette-deck skin (416), Comrade Robi, Dijana the cosmonaut and the eggs (417), picker, tone check, help and demo (418); details in [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md) |
 | 580 to 586 | Yugonostalgia: the look (580), Neo DOS Galaksija mode (581), push-to-start pointer, self-management bar and relay baton (582), test card and record-label skin (583), the non-aligned centre snap and Dijana on the Adriatic (584), eggs (585), picker, languages, tone check, help and demo (586); details in [YUGONOSTALGIA.md](YUGONOSTALGIA.md) |
 
@@ -448,7 +501,7 @@ The nine more looks, steps 316 to 324: about **6 person-months** (Grey Office 0.
 
 The three console looks, Hall skins and console support, steps 376 to 381: about **6 person-months** (Lilac Pad 0.5; Turbo Black 0.75, two modes; Night Cat 0.75 with the keypad overlay; Hall skins 1.5; consoles in the whole system 2; picker, brand check, help and demo 0.5). They need steps 222 to 224 (Neo Kit and the theme file), the gamepad navigation of step 306 and the Arcade Hall, steps 292 to 297. No new programs.
 
-Retrofuture, steps 382 to 389: about **12 person-months** (the two looks 1.75, skins and visualisations 1.5, the rest is sharing, the Library, Strongroom, Beehive and Station; see [RETROFUTURE.md](RETROFUTURE.md)). No new programs.
+Retrofuture, steps 1040 to 1047: about **12 person-months** (the two looks 1.75, skins and visualisations 1.5, the rest is sharing, the Library, Strongroom, Beehive and Station; see [RETROFUTURE.md](RETROFUTURE.md)). No new programs.
 
 See also [LOOK-AND-KIT.md](LOOK-AND-KIT.md), [NEO-BASIC.md](NEO-BASIC.md), [CLASSIC-MAC.md](CLASSIC-MAC.md), [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md).
 

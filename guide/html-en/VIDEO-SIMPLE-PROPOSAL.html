@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>NeoFilm Simple: a simple, dark video editor that grows into a
+pro one</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="neofilm-simple-a-simple-dark-video-editor-that-grows-into-a-pro-one">NeoFilm
+Simple: a simple, dark video editor that grows into a pro one</h1>
+<p><strong>English</strong> · <a
+href="../html-sr/VIDEO-SIMPLE-PROPOSAL.sr.html">Srpski</a> · Proposal of 23 December
+2026 (working name <em>Video Elements</em>, renamed
+<strong>Simple</strong> by the owner the same day). Docs only, nothing
+coded. <strong>Adopted the same day</strong> (<em>"Reserve steps"</em>):
+steps <strong>1092 to 1101</strong> in <a
+href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a></p>
+<p>The owner asked (23 December 2026): <em>"I prefer the Adobe Premiere
+Elements interface, and even the simpler Shotcut NLE look, much more
+than Kdenlive 2026 (or the DaVinci Resolve pro look). And I would love a
+dark-themed NLE. Is this possible? How much work, and is it easier to
+reskin Shotcut than Kdenlive to this look and ease of use? How does that
+affect the options for users and the power of the NLE we offer? Take
+Premiere Elements 2023 as the reference for look and abilities. Or make
+it a future Video Elements editor in 1.3? Since Kdenlive is not coded
+yet and is more powerful and more complex, maybe move it to 1.3 and do
+Shotcut with an Elements interface now? Ideally one video manager that
+grows from Elements / Normal into a pro mode. Can the video engine be
+switched like the web engine or the audio layer?"</em></p>
+<h2 id="in-short">In short</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Is a dark, Elements-like simple editor possible?</td>
+<td><strong>Yes.</strong> Shotcut already ships <em>Fusion Dark</em> as
+a theme, has layout presets and a plain three-part window (player,
+playlist, timeline). An Elements-like <strong>Quick</strong> view on top
+of it is a modest job</td>
+</tr>
+<tr class="even">
+<td>Shotcut or Kdenlive for the reskin?</td>
+<td><strong>Shotcut is clearly easier</strong>: plain Qt 6, few docks,
+no KDE Frameworks, a timeline already in QML. Kdenlive has far more
+panels, menus and KDE parts to hide or restyle</td>
+</tr>
+<tr class="odd">
+<td>How much work?</td>
+<td>Theme and layout only: <strong>about 1.5 to 2.5 pm</strong>.
+Elements-like Quick and Guided modes (theme, a few upstreamable Shotcut
+patches, Neo Guide wizards): <strong>about 6 to 8 pm</strong> for 1.0
+and 1.1 together. A new Neo Kit front end on MLT: <strong>about 25 to 45
+pm</strong> (not now)</td>
+</tr>
+<tr class="even">
+<td>Does the user lose power?</td>
+<td>Not in the end. In 1.0 they get Shotcut's full power one click away
+(<em>Expert</em>), which covers most home, school and channel work. What
+waits until the Pro mode (Kdenlive, 1.3): multicam, scene detection,
+object masking, advanced titling and the deeper effect stack</td>
+</tr>
+<tr class="odd">
+<td>One video manager from Elements to pro?</td>
+<td><strong>Yes: NeoFilm stays the one video program</strong> with
+levels Quick → Guided → Expert (Shotcut) and later <strong>Pro</strong>
+(Kdenlive). Both run on the same engine (MLT), so a project can move
+up</td>
+</tr>
+<tr class="even">
+<td>Can the video engine be switched like the web engine?</td>
+<td><strong>Partly.</strong> The layers <em>below</em> the editor
+(decoding, encoding, GPU processing, display) switch like the audio
+layer. The editing engine itself (MLT) is shared by Shotcut and
+Kdenlive, so it does not need switching; projects move between editors
+through OpenTimelineIO, not by swapping engines</td>
+</tr>
+<tr class="odd">
+<td>Kdenlive to 1.3, Shotcut with the Simple look in 1.0?</td>
+<td><strong>Yes, it makes sense</strong> (table in section 8). It lowers
+1.0 risk, gives the owner the asked-for look first, and Kdenlive comes
+back as Pro mode when 1.0 to 1.2 are done</td>
+</tr>
+<tr class="even">
+<td>Names (decided)</td>
+<td><strong>NeoFilm Simple</strong> for the simple look, <strong>NeoFilm
+Pro</strong> for the pro mode; <strong>VideoCraft</strong> stays our
+video converter (HandBrake, <em>Convert to…</em>, <a
+href="APP-NAMES.html">APP-NAMES.md</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-where-we-stand-today">1. Where we stand today</h2>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>State in main</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NeoFilm</td>
+<td>Planned as <strong>Kdenlive</strong> under the Neo name (<a
+href="CREATIVE-APPS.html">CREATIVE-APPS.md</a>); <strong>not
+coded</strong>, waits for the Linux box and Flatpak (168 to 173)</td>
+</tr>
+<tr class="even">
+<td>Steps built around Kdenlive</td>
+<td>286 to 291 (codecs, hardware encode, proxies, <em>Convert to…</em>),
+723 to 727 (look and tuning in the Linux box), 841 to 851 (app gaps, <a
+href="APP-GAPS.html">APP-GAPS.md</a>); in open PR #287: FA-5 / 1084
+(DreamCatcher storyboard → timeline)</td>
+</tr>
+<tr class="odd">
+<td>VideoCraft</td>
+<td>The <strong>converter</strong> (HandBrake + FFmpeg) behind
+right-click <em>Convert to…</em></td>
+</tr>
+<tr class="even">
+<td>Shotcut</td>
+<td>Not used anywhere yet</td>
+</tr>
+</tbody>
+</table>
+<p>So nothing has to be thrown away: none of these steps is coded, and
+most of them are about the <strong>engine</strong> (FFmpeg, MLT,
+VA-API), which Shotcut and Kdenlive share.</p>
+<h2 id="2-the-four-editors-side-by-side">2. The four editors side by
+side</h2>
+<p>Versions checked: <strong>Premiere Elements 2023</strong> (Adobe,
+Windows and macOS, paid), <strong>Shotcut 26.11</strong> (Meltytech,
+GPL-3.0, November 2026), <strong>Kdenlive 26.12</strong> (KDE, GPL-3.0,
+December 2026), <strong>DaVinci Resolve 20</strong> (Blackmagic, free
+and Studio). From the official docs, release notes and screenshots;
+anything not confirmed is marked <em>to be checked</em>.</p>
+<h3 id="21-the-interface">2.1 The interface</h3>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Premiere Elements 2023</th>
+<th>Shotcut 26.11</th>
+<th>Kdenlive 26.12</th>
+<th>DaVinci Resolve 20</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>First impression</td>
+<td>three tabs <strong>Quick / Guided / Expert</strong>; big buttons
+along the bottom (Add Media, Titles, Transitions, Effects, Music,
+Export)</td>
+<td>one window: player, playlist, timeline; panels you open from the
+toolbar</td>
+<td>many docks (bin, monitors, effects, properties, mixer); welcome
+screen and new dock system since 25.12</td>
+<td>seven <strong>pages</strong> along the bottom (Media, Cut, Edit,
+Fusion, Color, Fairlight, Deliver)</td>
+</tr>
+<tr class="even">
+<td>Dark theme</td>
+<td>dark grey by default</td>
+<td><strong>Fusion Dark</strong> and Fusion Light themes, rounded
+corners since 26.9</td>
+<td>Breeze Dark and other colour schemes</td>
+<td>dark only</td>
+</tr>
+<tr class="odd">
+<td>Layouts</td>
+<td>fixed per mode</td>
+<td>presets: Logging, Editing, FX, Color, Audio, Player, and your
+own</td>
+<td>presets: Logging, Editing, Audio, Effects, Color</td>
+<td>one page per job</td>
+</tr>
+<tr class="even">
+<td>Learning curve</td>
+<td>lowest</td>
+<td>low to medium</td>
+<td>medium to high</td>
+<td>high (the Cut page is the gentle one)</td>
+</tr>
+<tr class="odd">
+<td>Help for beginners</td>
+<td><strong>Guided Edits</strong> step by step inside the program</td>
+<td>tooltips, online videos</td>
+<td>welcome screen, online manual</td>
+<td>training books, the Cut page</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="22-features-what-shotcut-and-kdenlive-have-and-lack-against-elements-2023">2.2
+Features: what Shotcut and Kdenlive have and lack against Elements
+2023</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Elements 2023 feature</th>
+<th>Shotcut 26.11</th>
+<th>Kdenlive 26.12</th>
+<th>Resolve 20</th>
+<th>Neo plan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Quick mode (one simple timeline)</td>
+<td>no (layout can be trimmed)</td>
+<td>no</td>
+<td>Cut page</td>
+<td><strong>Quick mode</strong> (V2)</td>
+</tr>
+<tr class="even">
+<td>Guided Edits</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td><strong>Guided mode</strong> through the Neo Guide (V3)</td>
+</tr>
+<tr class="odd">
+<td>Instant Movie / auto edit from a theme</td>
+<td>no</td>
+<td>no</td>
+<td>partly (AI tools in Studio)</td>
+<td><strong>Quick film</strong> from Album or DreamCatcher (V4)</td>
+</tr>
+<tr class="even">
+<td>Slideshows with styles</td>
+<td>slideshow generator in the playlist</td>
+<td>slideshow clip</td>
+<td>yes</td>
+<td>style pack (V5)</td>
+</tr>
+<tr class="odd">
+<td>Motion titles, animated overlays</td>
+<td>text filters, Glaxnimate animations</td>
+<td>titler, Glaxnimate</td>
+<td>Fusion titles</td>
+<td>Serbian title pack (V5)</td>
+</tr>
+<tr class="even">
+<td>Artistic Effects (style of famous artworks, new in 2023)</td>
+<td>no</td>
+<td>no</td>
+<td>Studio effects</td>
+<td>local, offline style filter (V7, 1.1)</td>
+</tr>
+<tr class="odd">
+<td>Smart Trim, Smart Fix colour</td>
+<td>no</td>
+<td>no</td>
+<td>auto colour</td>
+<td>V7, 1.1</td>
+</tr>
+<tr class="even">
+<td>Auto Reframe for phones</td>
+<td>no</td>
+<td>no (manual)</td>
+<td>Smart Reframe (Studio)</td>
+<td>V7, 1.1</td>
+</tr>
+<tr class="odd">
+<td>Freeze frame with a title, video collage</td>
+<td>freeze by speed; collage by hand</td>
+<td>by hand</td>
+<td>yes</td>
+<td>V7 helpers</td>
+</tr>
+<tr class="even">
+<td>Stabilise (Shake Stabilizer)</td>
+<td><strong>yes</strong> (vid.stab)</td>
+<td><strong>yes</strong></td>
+<td>yes</td>
+<td>already there</td>
+</tr>
+<tr class="odd">
+<td>Time remapping, speed</td>
+<td><strong>yes</strong></td>
+<td><strong>yes</strong></td>
+<td>yes</td>
+<td>already there</td>
+</tr>
+<tr class="even">
+<td>Audio ducking under speech (Smart Mix)</td>
+<td><strong>yes</strong> (26.9), Audio Mixing Assistant (26.11)</td>
+<td><strong>yes</strong> (26.12)</td>
+<td>Fairlight</td>
+<td>already there</td>
+</tr>
+<tr class="odd">
+<td>Speech to subtitles</td>
+<td><strong>yes</strong> (Whisper, Vulkan since 26.4)</td>
+<td><strong>yes</strong> (Whisper)</td>
+<td>yes</td>
+<td>Serbian Latin and Cyrillic subtitles</td>
+</tr>
+<tr class="even">
+<td>Organizer (faces, tags, albums)</td>
+<td>no</td>
+<td>bin with tags</td>
+<td>media pool</td>
+<td><strong>Album</strong> (gThumb) does this, once for all
+programs</td>
+</tr>
+<tr class="odd">
+<td>Export presets for web and phones</td>
+<td><strong>yes</strong>, many</td>
+<td><strong>yes</strong></td>
+<td>Deliver page</td>
+<td>AV1 first (286 to 291)</td>
+</tr>
+<tr class="even">
+<td>HDR, 10-bit</td>
+<td><strong>yes</strong> (HDR10, HLG since 26.6; HDR preview not yet on
+Linux)</td>
+<td>planned in MLT</td>
+<td>yes</td>
+<td>follows upstream</td>
+</tr>
+<tr class="odd">
+<td>Scene detection, multicam</td>
+<td>no</td>
+<td><strong>yes</strong></td>
+<td>yes</td>
+<td>Pro mode (Kdenlive)</td>
+</tr>
+<tr class="even">
+<td>Object masking (AI)</td>
+<td>no</td>
+<td><strong>yes</strong> (SAM2, 25.04)</td>
+<td>Magic Mask</td>
+<td>Pro mode</td>
+</tr>
+<tr class="odd">
+<td>Node compositing, deep colour, pro audio</td>
+<td>no</td>
+<td>partly</td>
+<td>Fusion, Color, Fairlight</td>
+<td>Pro mode + Natron (848), Ardour (889)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What this says:</strong> for the Elements-level user, Shotcut
+is missing the <em>beginner path</em> (Quick, Guided, Instant Movie,
+smart helpers), not the <em>engine power</em>. Those are exactly the
+parts Neo can add <strong>around</strong> Shotcut with the Neo Guide,
+Album and DreamCatcher, without forking the editor.</p>
+<h2 id="3-reskin-shotcut-or-kdenlive-or-a-new-front-end">3. Reskin
+Shotcut or Kdenlive, or a new front end?</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>What it is</th>
+<th>Shotcut</th>
+<th>Kdenlive</th>
+<th>What the user gets</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A. Theme and layout only</strong></td>
+<td>Neo dark palette and Qt style sheet, a <em>Simple</em> layout preset
+(player large, timeline below, a strip of big buttons), Neo fonts,
+language, Win key shortcuts</td>
+<td><strong>1.5 to 2.5 pm</strong>; no code change in Shotcut</td>
+<td>2.5 to 4 pm; many more panels, KDE colour schemes and XMLGUI menus
+to trim</td>
+<td>the look, but still all the menus</td>
+</tr>
+<tr class="even">
+<td><strong>B. A + Quick and Guided modes</strong></td>
+<td>A, plus a small Shotcut patch for a <strong>Simple layout</strong>
+(hide panels, big buttons, offered upstream), plus Guided Edits and
+Quick film from the Neo side (the Neo Guide writes an MLT project and
+opens it)</td>
+<td><strong>6 to 8 pm</strong> (1.0 and 1.1)</td>
+<td>10 to 14 pm; Kdenlive's project file has more of its own structure,
+more to patch and maintain</td>
+<td>the Elements feel, full Shotcut power one click away</td>
+</tr>
+<tr class="odd">
+<td><strong>C. A new Neo Kit front end on MLT</strong></td>
+<td>Our own Rust/Neo Kit editor window over the MLT engine</td>
+<td>25 to 45 pm (any engine)</td>
+<td>same</td>
+<td>full Neo look, but years of work to reach Shotcut's features; every
+tutorial in the world stops applying</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why Shotcut is easier:</strong> plain Qt 6 widgets and QML, a
+small number of docks, one main toolbar, layouts already saved by name,
+its project file is plain MLT XML (so Neo tools can write one directly),
+and no KDE Frameworks to pull into the Linux box. Kdenlive is built from
+KDE Frameworks (XMLGUI menus, KXmlGui toolbars, KDE colour schemes, many
+docks); trimming it to an Elements feel means touching many more places,
+and every Kdenlive release (three a year) moves them.</p>
+<p><strong>One honest limit:</strong> Shotcut has no scripting or D-Bus
+interface like Kdenlive's. The Neo bridge (FA-1,
+<code>neo-bridge.library</code>) talks to Shotcut by <strong>writing MLT
+XML projects</strong> and by running the same MLT engine
+(<code>melt</code>) for renders, not by remote control. That covers
+Guided mode, Quick film and render queues; live control of an open
+Shotcut window would need an upstream patch (<em>to be checked</em> with
+the Shotcut authors).</p>
+<p><strong>Recommendation: option B on Shotcut.</strong> It gives the
+look and ease the owner asked for, keeps every Shotcut tutorial valid,
+and its patches are small enough to offer upstream (787, 788).</p>
+<h2 id="4-how-it-changes-options-and-power">4. How it changes options
+and power</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Kdenlive as NeoFilm in 1.0 (today's plan)</th>
+<th>Shotcut with the Simple look in 1.0 (this proposal)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Beginner, child, school</td>
+<td>steep; we would have to hide a lot</td>
+<td><strong>Quick and Guided modes</strong>, dark and calm</td>
+</tr>
+<tr class="even">
+<td>Family film, wedding, <em>slava</em>, channel</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr class="odd">
+<td>Small studio, multicam, masking, many tracks of effects</td>
+<td><strong>yes</strong></td>
+<td>partly in 1.0; <strong>full in Pro mode (1.3)</strong></td>
+</tr>
+<tr class="even">
+<td>Download size in the Linux box</td>
+<td>larger (KDE Frameworks)</td>
+<td>smaller (Qt 6 only)</td>
+</tr>
+<tr class="odd">
+<td>Upstream releases to check</td>
+<td>3 a year, 100 to 150 h a year (from PR #287)</td>
+<td>Shotcut releases almost monthly, but each check is smaller; about 80
+to 120 h a year (<em>estimate</em>)</td>
+</tr>
+<tr class="even">
+<td>ARM (Raspberry Pi 5)</td>
+<td>Flathub builds for aarch64 <em>to be checked</em></td>
+<td>Flathub aarch64 <em>to be checked</em>; proxies matter most
+there</td>
+</tr>
+<tr class="odd">
+<td>Fits Neo rules</td>
+<td>yes</td>
+<td>yes: still <strong>one program, NeoFilm</strong>, features added to
+it, no new app</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-the-proposal-neofilm-with-four-levels">5. The proposal:
+NeoFilm with four levels</h2>
+<p>One video program, <strong>NeoFilm</strong>, one icon, one entry in
+the Neo menu. Inside it, the level is a switch in the View menu and in
+the settings corner (Puma rule, 991 to 1000):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>SR</th>
+<th>Under the hood</th>
+<th>Version</th>
+<th>Looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Quick</strong></td>
+<td><strong>Brzo</strong></td>
+<td>Shotcut, Simple layout, big buttons, one video and one music track
+shown</td>
+<td>1.0</td>
+<td>Elements <em>Quick</em></td>
+</tr>
+<tr class="even">
+<td><strong>Guided</strong></td>
+<td><strong>Vođeno</strong></td>
+<td>the same window, with a Neo Guide wizard in a side panel (<em>Cut
+out the boring part</em>, <em>Add a title</em>, <em>Music under
+speech</em>, <em>Make it for the phone</em>, <em>Old VHS
+look</em>…)</td>
+<td>1.0 first 3 guides, 1.1 the rest</td>
+<td>Elements <em>Guided</em></td>
+</tr>
+<tr class="odd">
+<td><strong>Expert</strong></td>
+<td><strong>Stručno</strong></td>
+<td>full Shotcut, every panel, in the Neo dark theme</td>
+<td>1.0</td>
+<td>Shotcut / Elements <em>Expert</em></td>
+</tr>
+<tr class="even">
+<td><strong>Pro</strong></td>
+<td><strong>NeoFilm Pro</strong></td>
+<td>Kdenlive opens the same project (through OpenTimelineIO) for
+multicam, masking and the deep effect stack</td>
+<td>1.3</td>
+<td>Kdenlive in the Neo dark theme</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Default:</strong> Quick for a new user and in Kids' Room,
+Expert once the user picks it; the choice is kept per profile
+(<code>ENVARC:film/level</code>).</li>
+<li><strong>Moving up</strong> is one click (<em>View › Level ›
+Expert</em>); <strong>moving to Pro</strong> is <em>File › Open in Pro
+mode</em>, which writes an OTIO file and opens it in Kdenlive; the
+original Shotcut project stays.</li>
+<li><strong>Menus and keys:</strong> NeoFilm icon in Start › Video and a
+pull-down <em>NeoFilm › Level</em>; shortcuts with the Win key, none on
+Z or Y; Neo DOS <code>FILM LEVEL QUICK | GUIDED | EXPERT | PRO</code>,
+<code>FILM NEW FROM ALBUM</code>, <code>FILM ENGINE</code>.</li>
+<li><strong>Simple look on or off (owner, 23 December 2026):</strong>
+<em>Settings › Video › Simple look</em> (also NeoFilm › Settings) is one
+switch, <strong>On</strong> by default. <strong>On</strong>: the dark
+<em>Editing Room</em> theme and the Simple layout (big buttons strip,
+large player). <strong>Off</strong>: the plain Shotcut look and layout,
+following the desk look (light or dark). The level (Quick, Guided,
+Expert, Pro) and the switch are independent, so Expert can also run in
+the Simple look. Kept per profile in <code>ENVARC:film/simple</code>
+(<code>ON</code> / <code>OFF</code>); Neo DOS
+<code>FILM LOOK SIMPLE ON | OFF</code>; pull-down <em>NeoFilm › View ›
+Simple look</em>. Part of V1 and V2.</li>
+<li><strong>Dark theme:</strong> <em>Editing Room</em> (SR <em>Montažna
+sala</em>): Neo dark palette on Fusion Dark, softer contrast, Neo accent
+colour; a light variant follows the desk look. Inspired by the dark
+editing rooms of TV broadcasters and by Elements' grey (Adobe,
+2023).</li>
+</ul>
+<p><strong>Name of the simple editor:</strong> the working name was
+"Video Elements", but <em>Elements</em> is part of Adobe's product names
+(Premiere Elements, Photoshop Elements). The owner decided (23 December
+2026): it is called <strong>Simple</strong> (<em>NeoFilm Simple</em>, SR
+<em>NeoFilm Jednostavno</em>), and the switch is <em>Simple look</em>.
+Premiere Elements stays only as the reference we compare with (D2).</p>
+<h2
+id="6-can-the-video-engine-be-switched-like-the-web-engine-or-the-audio-layer">6.
+Can the video engine be switched like the web engine or the audio
+layer?</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What it is</th>
+<th>Switchable?</th>
+<th>Like</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Editing engine</strong></td>
+<td>MLT (timeline, filters, transitions, project format)</td>
+<td><strong>Not needed</strong>: Shotcut and Kdenlive both use MLT.
+Other engines (GStreamer Editing Services under Pitivi, Olive's own
+engine) use other project formats, so a switch would only be an
+<em>export</em></td>
+<td>not like the web engine: web engines all read the same HTML; editors
+do not share one project format</td>
+</tr>
+<tr class="even">
+<td><strong>Project exchange</strong></td>
+<td>OpenTimelineIO (OTIO): Kdenlive imports and exports it since 25.04;
+for Shotcut through an MLT adapter (<em>to be checked</em>)</td>
+<td><strong>Yes</strong>, by export and import</td>
+<td>like <em>Convert to…</em></td>
+</tr>
+<tr class="odd">
+<td><strong>Decode and encode</strong></td>
+<td>FFmpeg in software; VA-API and oneVPL (Intel Arc), VA-API (AMD),
+NVENC/NVDEC (NVIDIA), V4L2 (Pi 5); Vulkan Video later</td>
+<td><strong>Yes</strong>, chosen by itself or by hand</td>
+<td><strong>like the audio layer</strong> (Sonic Weapon: ALSA →
+PipeWire, best mode by itself)</td>
+</tr>
+<tr class="even">
+<td><strong>Processing</strong></td>
+<td>CPU 8-bit, CPU or GPU 10-bit (Shotcut processing modes)</td>
+<td><strong>Yes</strong>, a setting</td>
+<td>like effect profiles by GPU class (<a
+href="EYE-CANDY.html">EYE-CANDY.md</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Display</strong></td>
+<td>OpenGL, Vulkan (Shotcut on Linux since 26.6)</td>
+<td><strong>Yes</strong>, a setting</td>
+<td>like Neo RTG profiles</td>
+</tr>
+</tbody>
+</table>
+<p>So Neo can offer <strong>Settings › Video › Engine</strong> with
+<em>Automatic</em> (default) and the choices per layer, shown in one
+line during export (<em>Exporting on Intel Arc, AV1, GPU 10-bit</em>),
+and <code>FILM ENGINE</code> in Neo DOS. The editing engine stays MLT
+for both levels, which is exactly what makes "one video manager from
+Quick to Pro" possible.</p>
+<h2 id="7-serbian-and-yugoslav-angle">7. Serbian and Yugoslav angle</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Idea</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Title pack</td>
+<td><em>Slava</em>, <em>Wedding</em>, <em>Graduation (matura)</em>,
+<em>School show</em>, <em>News</em> in the style of the evening news of
+the 1980s; Latin and Cyrillic, correct Serbian letters (Š Đ Č Ć Ž and
+Cyrillic forms)</td>
+</tr>
+<tr class="even">
+<td>Guided edit <em>Old VHS</em></td>
+<td>the look of a home tape from the 1980s (<em>Yugo VHS</em>): noise,
+colour bleed, date in the corner</td>
+</tr>
+<tr class="odd">
+<td>Subtitles</td>
+<td>speech to text in Serbian (Whisper, <code>sr</code>), written in
+Latin or Cyrillic by one switch, the same as in Cinema</td>
+</tr>
+<tr class="even">
+<td>Archive</td>
+<td>FFV1 master (already in 286 to 291), the format film archives use; a
+<em>For the archive</em> preset in the spirit of the Yugoslav Film
+Archive (Jugoslovenska kinoteka)</td>
+</tr>
+<tr class="odd">
+<td>Inspired by</td>
+<td>Avala Film and Neoplanta (Yugoslav film studios); the editing rooms
+of TV Belgrade (RTB)</td>
+</tr>
+<tr class="even">
+<td>Upstream</td>
+<td>Serbian translation of Shotcut kept at 100 % (part of 788)</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="8-kdenlive-to-13-and-shotcut-with-the-simple-look-in-10-trade-offs">8.
+Kdenlive to 1.3 and Shotcut with the Simple look in 1.0: trade-offs</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>For</th>
+<th>Against</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1.0 scope and risk</strong></td>
+<td>One simpler program to tune in 1.0 (Kdenlive half of 727 moves out);
+smaller Linux box download</td>
+<td>Shotcut must be learned and tuned instead; work on 727 changes, not
+disappears</td>
+</tr>
+<tr class="even">
+<td><strong>What the owner wants</strong></td>
+<td>Dark, Elements-like, simple editor in the first release</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><strong>Power for pros</strong></td>
+<td>Pro mode in 1.3 is still Kdenlive, with all its power</td>
+<td>Studio users wait for multicam and masking until 1.3 (they can
+install Kdenlive from Flathub themselves before that)</td>
+</tr>
+<tr class="even">
+<td><strong>Engine and formats</strong></td>
+<td>Same MLT engine, same FFmpeg, codecs and hardware encode, so 286 to
+291 stay valid</td>
+<td>OTIO bridge between the two editors is new work (V8) and loses some
+effects in transfer (<em>to be checked</em>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Upstream</strong></td>
+<td>Small, clear patches (Simple layout) easier to get accepted</td>
+<td>Two upstreams to follow in the long run (Shotcut from 1.0, Kdenlive
+from 1.3)</td>
+</tr>
+<tr class="even">
+<td><strong>Why 1.3, not 1.2</strong></td>
+<td>1.2 is close to its 250 pm line (<a
+href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a>); Pro mode with the bridge is
+more than 5 pm</td>
+<td>If 1.2 has room later, Pro mode can move forward</td>
+</tr>
+<tr class="odd">
+<td><strong>Tutorials and habits</strong></td>
+<td>Shotcut and Kdenlive tutorials both stay valid</td>
+<td>Users switching from Premiere Pro find Kdenlive closer; that waits
+for 1.3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation: yes.</strong> Shotcut with the Simple look as
+NeoFilm in 1.0, Kdenlive as NeoFilm's Pro mode in 1.3.</p>
+<h2 id="9-steps-reserved-on-23-december-2026">9. Steps (reserved on 23
+December 2026)</h2>
+<p>Main ends at step <strong>1000</strong> today; open PRs #284, #286
+and #287 hold 1001 to 1091. The owner adopted this page and reserved
+<strong>1092 to 1101</strong> on 23 December 2026.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step (provisional)</th>
+<th>What</th>
+<th>Version</th>
+<th>Work</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1 / 1092</td>
+<td><strong>NeoFilm on Shotcut</strong>: Flatpak in the Linux box,
+<em>Editing Room</em> dark theme (Fusion Dark + Neo palette and style
+sheet), Neo fonts and language, Win key shortcuts; replaces the Kdenlive
+part of 727</td>
+<td>1.0</td>
+<td>1.5 pm</td>
+<td>Premiere Elements (Adobe, Windows and macOS, 2004; 2023 as
+reference); Shotcut (Meltytech, 2011)</td>
+</tr>
+<tr class="even">
+<td>V2 / 1093</td>
+<td><strong>Quick level</strong>: Simple layout (big buttons strip, one
+video and one music track shown, large player); patch offered
+upstream</td>
+<td>1.0</td>
+<td>2 pm</td>
+<td>Elements Quick view (Adobe, 2010s)</td>
+</tr>
+<tr class="odd">
+<td>V3 / 1094</td>
+<td><strong>Guided level</strong> through the Neo Guide
+(neo-guide.library): first 3 guides in 1.0, 10 more in 1.1</td>
+<td>1.0 / 1.1</td>
+<td>1 + 1.5 pm</td>
+<td>Elements Guided Edits (Adobe, 2010s)</td>
+</tr>
+<tr class="even">
+<td>V4 / 1095</td>
+<td><strong>Quick film</strong> from an Album selection or a
+DreamCatcher board (writes an MLT project, music from Gramophone); joins
+FA-5 / 1084</td>
+<td>1.1</td>
+<td>1.5 pm</td>
+<td>Elements Instant Movie (Adobe, 2000s)</td>
+</tr>
+<tr class="odd">
+<td>V5 / 1096</td>
+<td><strong>Serbian title and slideshow pack</strong>, Latin and
+Cyrillic, <em>Yugo VHS</em> look</td>
+<td>1.0</td>
+<td>1 pm</td>
+<td>Elements Motion Titles (2020s); TV Belgrade news titles (1980s)</td>
+</tr>
+<tr class="even">
+<td>V6 / 1097</td>
+<td><strong>Settings › Video › Engine</strong> per layer,
+<code>FILM ENGINE</code>, one-line engine report on export</td>
+<td>1.0</td>
+<td>1 pm</td>
+<td>Sonic Weapon (Neo, 331); HandBrake encoder choice (2003)</td>
+</tr>
+<tr class="odd">
+<td>V7 / 1098</td>
+<td><strong>Smart helpers</strong>, local and offline, off until turned
+on: Smart Trim, Smart Fix colour, Auto Reframe for phones, freeze frame
+with title, collage, style filter</td>
+<td>1.1</td>
+<td>4 pm</td>
+<td>Elements 2023 Artistic Effects, Smart Trim, Auto Reframe
+(Adobe)</td>
+</tr>
+<tr class="even">
+<td>V8 / 1099</td>
+<td><strong>Open in Pro mode</strong>: OTIO bridge Shotcut → Kdenlive
+and back where possible</td>
+<td>1.3</td>
+<td>2 pm</td>
+<td>OpenTimelineIO (Pixar, 2017)</td>
+</tr>
+<tr class="odd">
+<td>V9 / 1100</td>
+<td><strong>NeoFilm Pro mode = Kdenlive</strong>: the Kdenlive parts of
+727 and 847, 848 move here, Neo dark theme for Kdenlive</td>
+<td>1.3</td>
+<td>3 pm (plus the moved Kdenlive work)</td>
+<td>Kdenlive (KDE, 2002)</td>
+</tr>
+<tr class="even">
+<td>V10 / 1101</td>
+<td>Check in 1.3, with 1091: keep Shotcut + Kdenlive, or one own Neo Kit
+front end on MLT (option C)</td>
+<td>1.3</td>
+<td>0.25 pm</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>In all:</strong> 1.0 about <strong>6.5 pm</strong> (V1, V2,
+V3 first part, V5, V6), 1.1 about <strong>7 pm</strong> (V3 rest, V4,
+V7), 1.3 about <strong>5.25 pm</strong> (V8 to V10). The Kdenlive part
+of 727 (about 0.3 pm) leaves 1.0 for 1.3.</p>
+<h2 id="10-decisions-all-made-by-the-owner-on-23-december-2026">10.
+Decisions (all made by the owner on 23 December 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Question</th>
+<th>Proposal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td>Name of the pro mode (VideoCraft is the converter today)</td>
+<td><strong>Decided by the owner (23 December 2026): NeoFilm
+Pro</strong>; VideoCraft stays the converter</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td>Public name of the simple editor</td>
+<td><strong>Decided by the owner (23 December 2026): Simple</strong>
+(<em>NeoFilm Simple</em>, SR <em>NeoFilm Jednostavno</em>), not
+<em>Elements</em></td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td>Kdenlive to 1.3 and Shotcut with the Simple look in 1.0</td>
+<td><strong>Decided by the owner (23 December 2026): yes</strong>,
+NeoFilm Pro (Kdenlive) in 1.3</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td>Option B (small Shotcut patches, offered upstream) or A only (no
+patches)</td>
+<td><strong>Decided by the owner (23 December 2026): B</strong>, all the
+Shotcut patches accepted</td>
+</tr>
+<tr class="odd">
+<td>D5</td>
+<td>Default level for a new user</td>
+<td><strong>Decided by the owner (23 December 2026): Quick</strong>;
+Kids' Room always Quick or Guided</td>
+</tr>
+<tr class="even">
+<td>D6</td>
+<td>Simple look as a switch</td>
+<td><strong>Decided by the owner (23 December 2026)</strong>: one video
+program with levels, and the dark Simple editor on or off in
+Settings</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sources">Sources</h2>
+<p><a
+href="https://helpx.adobe.com/premiere-elements/desktop/using/whats-new-2023.html">Premiere
+Elements 2023, what's new (Adobe)</a> · <a
+href="https://shotcut.org/blog/">Shotcut blog (releases 26.1 to
+26.11)</a> · <a
+href="https://shotcut.org/blog/new-release-26.6.25/">Shotcut 26.6:
+HDR</a> · <a href="https://www.phoronix.com/news/Shotcut-26.9">Shotcut
+26.9 (Phoronix)</a> · <a
+href="https://planet.kde.org/kdenlive-2026-04-18-state-of-kdenlive-2026/">State
+of Kdenlive 2026</a> · <a
+href="https://kdenlive.org/news/releases/26.04.0/">Kdenlive 26.04</a> ·
+<a
+href="https://linuxiac.com/kdenlive-26-12-video-editor-adds-automatic-audio-ducking-11-new-effects/">Kdenlive
+26.12 (Linuxiac)</a> · <a
+href="https://www.blackmagicdesign.com/products/davinciresolve/">DaVinci
+Resolve (Blackmagic Design)</a> · <a
+href="https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolve_20_New_Features_Guide.pdf">DaVinci
+Resolve 20 New Features Guide</a></p>
+<h2 id="11-the-same-idea-for-the-whole-os-23-december-2026">11. The same
+idea for the whole OS (23 December 2026)</h2>
+<p>The owner, the same evening: <em>"Build the Simple look, the easy
+mode, as a principle for all Neo programs, even games, and the principle
+that they use the OS's features as much as they can."</em> Both are now
+rules at the top of <a href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Rule</th>
+<th>What</th>
+<th>Step</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Simple look everywhere</td>
+<td>every Neo program and game has a dark Simple look with the main
+actions in front; one system switch plus one per program;
+<code>SIMPLE</code>, <code>ENVARC:simple</code>; in games big menus,
+default keys, easy level</td>
+<td><strong>1118</strong> (<code>neo-ui.library</code>, desk programs
+and Arcade first), 1.0, 2 pm</td>
+</tr>
+<tr class="even">
+<td>Use the OS fully</td>
+<td>datatypes, logical names, Lux port, Plumber, Time Traveller, Brain,
+DreamCatcher, Gramophone, Tiles, Help, Neo DOS and Neo BASIC instead of
+each program's own copies; checked before a step counts as done</td>
+<td>no step, every step carries its part</td>
+</tr>
+</tbody>
+</table>
+<p>Steps 1102 to 1117 are held by other open proposals (Enforcer 1102 to
+1113, browser import 1114 to 1117), so this step is
+<strong>1118</strong>; next free: <strong>1119</strong>.</p>
+</body>
+</html>

@@ -6,16 +6,16 @@ Za programera, ili AI asistenta sa malim kontekstom (na primer besplatan nalog),
 
 ## Čitati ovim redom
 
-1. [README.sr.md](../README.sr.md): šta je NBPOS i šta znači Lite.
+1. [README.sr.md](../README.sr.md): šta je NBPOS i kako su funkcije podeljene po verzijama (1.0, 1.1, 1.2, 1.3, kasnije).
 2. [STATUS.sr.md](STATUS.sr.md): etape i šta je gotovo.
 3. [CONTRIBUTING.sr.md](../CONTRIBUTING.sr.md): građenje, probe, pravila koda, kako se dodaje program ili servis.
 4. [decisions/0001-fortress-and-genode.sr.md](decisions/0001-fortress-and-genode.sr.md): zašto će jezgro ustupiti mesto Genode-u na seL4.
-5. [FEATURES.sr.md](FEATURES.sr.md): obim, **prvo Lite**, concept art odvojen.
+5. [FEATURES.sr.md](FEATURES.sr.md): obim, **prvo 1.0**, concept art odvojen.
 6. Ova strana. [PROGRESS.md](PROGRESS.md) ima oko 50 KB: čitati samo poslednji odeljak.
 
 ## Pravila za svaki korak
 
-- Jedan korak, jedna grana, nazvana `claude/neo-lite-stepNN-kratak-naziv`, jedan pull request.
+- Jedan korak, jedna grana, nazvana `claude/neo-stepNN-kratak-naziv`, jedan pull request.
 - Probe paljenja moraju da prolaze: `./scripts/test-boot-x86_64.sh`, `./scripts/test-boot-aarch64.sh`, `./scripts/test-usb-x86_64.sh`. Kad se doda program, ažurirati brojeve fajlova u skriptama.
 - Formatirati sa `cargo fmt` u korenu i u `user/`.
 - Na kraju koraka dodati zapis u PROGRESS.md i štiklirati liniju u STATUS.md.
@@ -25,6 +25,7 @@ Za programera, ili AI asistenta sa malim kontekstom (na primer besplatan nalog),
 - Concept art svuda označiti kao koncept (dokumenti, video, primeri).
 - Strane o sistemu govore samo o x86_64 i ARM-u (referentne mašine: Raspberry Pi 5, AMD Zen 2, Intel Core 10. gen.). Neo hardver (Neo 500, 2000, 4000, NeoPocket, čipovi, FPGA) ide samo u kratak odeljak „Konceptni hardver” na kraju strane.
 - Nijedan AI iz oblaka neke kompanije se ne pominje niti ugrađuje u proizvod (vlasnik, 11. decembar 2026). Jedini asistent je Neo asistent u Pitaj Neo: otvoreni model na korisnikovom računaru, podrazumevano isključen, verzija 1.2 (koraci 668 do 672).
+- Na kraju svake verzije (1.0, 1.1, 1.2 i 1.3) zaključna runda pomoći: kompletna pomoć u programu, dokumentacija, korisnička uputstva i tutorijali za sav softver koji ta verzija isporučuje, na srpskom i engleskom zajedno; verzija nije gotova bez toga (vlasnik, 23. decembar 2026). Procena po verziji: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), odeljak *Pomoć i uputstva na kraju verzije*.
 - Ne tvrditi da mogućnost radi dok je proba ne pokaže.
 - Svaki tekst koji korisnik vidi dolazi iz jezičkog kataloga, nikad iz ugrađenog niza, da bi jezik mogao da se menja dok sistem radi ([FEATURES.sr.md](FEATURES.sr.md)).
 
@@ -49,4 +50,4 @@ Stavke u `RISC-OS.sr.md` označene kao **nove** (BeOS i Haiku stavke H9 do H11 s
 
 ## Nalepiti na početku sesije
 
-> Nastavljaš NBPOS (Neo Boing Platinum OS), prvo Lite. Pročitaj README.sr.md, docs/STATUS.sr.md, CONTRIBUTING.sr.md i docs/HANDOFF.sr.md. Radi na prvoj neoznačenoj stavci reda čekanja iz HANDOFF.sr.md, jedna grana i jedan korak. Drži probe paljenja zelenim, ažuriraj PROGRESS.md i STATUS.md, piši dokumente na engleskom i srpskom i jasno reci šta nisi probao.
+> Nastavljaš NBPOS (Neo Boing Platinum OS), prvo 1.0. Pročitaj README.sr.md, docs/STATUS.sr.md, CONTRIBUTING.sr.md i docs/HANDOFF.sr.md. Radi na prvoj neoznačenoj stavci reda čekanja iz HANDOFF.sr.md, jedna grana i jedan korak. Drži probe paljenja zelenim, ažuriraj PROGRESS.md i STATUS.md, piši dokumente na engleskom i srpskom i jasno reci šta nisi probao.

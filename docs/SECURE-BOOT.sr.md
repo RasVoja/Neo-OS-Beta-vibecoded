@@ -1,10 +1,10 @@
 # Secure Boot
 
-Običan USB (GRUB, `neo-boing-platinum-os-lite-x86_64.iso`) **ne** diže se sa
+Običan USB (GRUB, `neo-boing-platinum-os-x86_64.iso`) **ne** diže se sa
 uključenim Secure Boot-om: GRUB-ov shim ne može da proveri Fortress, koji je
 ELF fajl, a ne potpisan PE. Za računare sa Secure Boot-om postoji druga slika:
 
-    neo-boing-platinum-os-lite-x86_64-secureboot.img
+    neo-boing-platinum-os-x86_64-secureboot.img
 
 Upiši je na USB kao sliku diska (Rufus u DD režimu, balenaEtcher ili `dd`).
 Radi samo na UEFI računarima, sa uključenim ili isključenim Secure Boot-om.

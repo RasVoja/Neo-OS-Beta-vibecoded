@@ -2,7 +2,7 @@
 
 [English](TASKS.md) · **Srpski** · Plan, 28. novembar 2026.
 
-Dve male odluke koje sistem čine razumljivijim: program koji radi zove se **zadatak**, a Traka tiho pored sata pokazuje **temperaturu** procesora i grafičke kartice. Sve ovde je **[lite]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
+Dve male odluke koje sistem čine razumljivijim: program koji radi zove se **zadatak**, a Traka tiho pored sata pokazuje **temperaturu** procesora i grafičke kartice. Sve ovde je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
 
 ## Program koji radi je zadatak
 
@@ -19,7 +19,7 @@ U NBPOS-u program koji radi, ili sistemska usluga koja radi u pozadini, je **zad
 - *Radni prostori zadataka* u Lisa stilu iz specifikacije (svi dokumenti jednog posla zajedno) sada se zovu **Projekti** (EN: *Projects*), da bi „zadatak” u sistemskim ekranima značio samo program koji radi.
 - Stavka za uraditi u DreamCatcher-u ili zadatak za razred u Školskoj klupi ostaju kartice; iz konteksta je jasno o čemu se radi, a sistemski ekrani ih nikad ne mešaju.
 
-## Temperatura na Traci [lite]
+## Temperatura na Traci [1.0]
 
 Mali pokazatelj pored sata na Traci: termometar i jedan broj, na primer **54°**, toplije od procesora i grafičke kartice.
 

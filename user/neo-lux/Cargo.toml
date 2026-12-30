@@ -1,0 +1,10 @@
+[package]
+name = "neo-lux"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-lux.library (alias rexxsyslib.library): the actions programs declare, called the same way from Neo DOS, guides and Neo BASIC (step 864)"
+
+[lib]
+test = false
+bench = false

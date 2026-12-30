@@ -98,7 +98,8 @@ expect "^  Boot[0-9A-F]*  *1\.  Neo Boing Platinum OS"
 expect "^The Installer did nothing: Neo is running from this partition now"
 typed 15 'type dh0:install-test.txt\r'
 expect "^zdravo"
-# Step 757: the start menu of the installed Neo is a list like GRUB's.
+# Step 757: the start menu of the installed Neo is a list like GRUB's
+# (step 806: drawn in the Neo look; it says so on the serial port).
 # Down twice and Enter pick its third entry, the boot self-test, which
 # ends QEMU with 33; Windows and the firmware's setup are rows of it.
 set +e
@@ -114,6 +115,8 @@ grep -aq "start menu (izbor pri startu)" "$log" || fail "the start menu has no t
 grep -aq "Windows (on this PC's disk)" "$log" || fail "the start menu has no Windows entry"
 grep -aq "UEFI firmware settings (BIOS)" "$log" || fail "the start menu has no firmware entry"
 grep -aq "Count stopped: choose with" "$log" || fail "a key did not stop the count"
+# Step 806: the menu is drawn in the Neo look (QEMU's screen can be drawn on).
+grep -aq "start menu (izbor pri startu), Neo look" "$log" || fail "the start menu is not in the Neo look"
 expect "Neo loader: start menu entry 3, Neo boot self-test (for developers)."
 expect "Neo loader: starting Fortress (neo.test "
 # Step 688, INSTALL UPDATE (the owner's wish: test a new ISO without
@@ -173,6 +176,67 @@ expect "^Neo on nvme is already this version: nothing to update."
 expect "^Update file USB0:neo-update.tar: [0-9]* KiB"
 expect "^The Installer did nothing: usb0:damaged.tar: .* does not match its SHA-256\\|^The Installer did nothing: usb0:damaged.tar: not an update file"
 rm -f "$stick"
+# Steps 279, 280 and 342 (17 December 2026): Renewal, a differential
+# update file and the kept earlier version. The installed boot image is
+# made "older" (a few bytes changed), the delta file is made against that
+# older set, so only the changed part travels; the ISO's RENEWAL shows it,
+# INSTALL UPDATE builds bootfs.tar from the installed one and keeps the
+# older one as prev-bootfs.tar. The older set would not start (the loader
+# carries the sums of its own files), so INSTALL BACK refuses it. Then the
+# kept copy is replaced by this build's (a whole set) and the installed
+# Neo goes back to it from the disk.
+base=$(mktemp -d)
+pkg=$(mktemp -d)
+for f in grubx64.efi fortress bootfs.tar; do mcopy -o -i "$disk@@1048576" "::/EFI/neo/$f" "$base/$f"; done
+cp "$base/bootfs.tar" "$pkg/real-bootfs.tar"
+python3 - "$base/bootfs.tar" <<'PY2'
+import sys
+d = bytearray(open(sys.argv[1], "rb").read())
+for i in range(len(d) // 3, len(d) // 3 + 64):
+    d[i] ^= 0x5A
+open(sys.argv[1], "wb").write(d)
+PY2
+mcopy -o -i "$disk@@1048576" "$base/bootfs.tar" ::/EFI/neo/bootfs.tar
+NEO_UPDATE_BASE="$base" ./scripts/make-update-package.sh "$pkg/neo-update-delta.tar"
+tar -tf "$pkg/neo-update-delta.tar" | grep -q '^bootfs.tar.delta$' || fail "the differential file has no bootfs.tar.delta"
+stick=$(mktemp)
+truncate -s 96M "$stick"
+python3 - "$stick" <<'PY2'
+import struct, sys
+start, sectors = 2048, 96 * 2048
+mbr = bytearray(512)
+mbr[446:462] = struct.pack("<B3sB3sII", 0, b"\xfe\xff\xff", 0x0C, b"\xfe\xff\xff", start, sectors - start)
+mbr[510:512] = b"\x55\xaa"
+open(sys.argv[1], "r+b").write(mbr)
+PY2
+mformat -i "$stick@@1048576" -F -v UPDATE ::
+mcopy -i "$stick@@1048576" "$pkg/neo-update-delta.tar" ::/neo-update-delta.tar
+usb="-drive file=$stick,format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0"
+typed 15 'mount\rrenewal\rinstall update flash\rinstall back nvme\r' -drive file="$image",media=cdrom,if=none,id=cd \
+    -device ide-cd,drive=cd,bus=ide.0,bootindex=0 $usb
+echo "--- UEFI: RENEWAL and a differential update from the ISO (exit $status)"
+grep -a "^Renewal\|^File:\|^  bootfs\|built from\|earlier version\|Installer did nothing" "$log" || true
+[ "$status" -eq 33 ] || { tail -40 "$log"; fail "differential update: exit status $status, expected 33"; }
+expect "^File: USB0:neo-update-delta.tar"
+expect "^New version: Neo update .*differential)"
+expect "^  - Renewal: one place shows what an update brings"
+expect "^  bootfs.tar .*changes, only the difference travels"
+expect "^  bootfs.tar built from the installed one: [0-9]* KiB carried instead of [0-9]* KiB (differential update, step 280)."
+expect "^  bootfs.tar ([0-9]* KiB) updated"
+expect "^The earlier version is kept beside it (prev-\*, step 342)"
+expect "^The Installer did nothing: the earlier version is not whole: its Neo loader was not built with this bootfs.tar"
+mcopy -o -i "$disk@@1048576" ::/EFI/neo/bootfs.tar "$pkg/built-bootfs.tar"
+cmp -s "$pkg/built-bootfs.tar" "$pkg/real-bootfs.tar" || fail "bootfs.tar built from the delta is not this build's"
+mcopy -o -i "$disk@@1048576" "$pkg/real-bootfs.tar" ::/EFI/neo/prev-bootfs.tar
+typed 15 'mount\rrenewal\rinstall back nvme\r' $usb
+echo "--- UEFI: RENEWAL BACK on the installed Neo (exit $status)"
+[ "$status" -eq 33 ] || { tail -40 "$log"; fail "INSTALL BACK: exit status $status, expected 33"; }
+expect "^Neo loader: starting the installed Neo"
+expect "^Earlier version kept to go back to: "
+expect "^The installed Neo is already this version: nothing to update."
+expect "^  bootfs.tar ([0-9]* KiB) back"
+expect "^Neo on nvme is back at the earlier version"
+rm -rf "$base" "$pkg" "$stick"
 # Neo is first in the firmware's order now: the stick is picked as with
 # the firmware's boot key (F11), by its boot index.
 typed 15 'install undo nvme\rinstall check\r' -drive file="$image",media=cdrom,if=none,id=cd \
@@ -180,6 +244,7 @@ typed 15 'install undo nvme\rinstall check\r' -drive file="$image",media=cdrom,i
 echo "--- UEFI: INSTALL UNDO from the ISO (exit $status)"
 [ "$status" -eq 33 ] || fail "INSTALL UNDO: exit status $status, expected 33"
 expect "^\\\\EFI\\\\neo\\\\ removed (8 files)"
+expect "^The kept earlier version went with it (2 files)."
 expect "^Partition 4 \"Neo\" ([0-9]* MiB) removed from both tables"
 # OVMF rebuilds its list when QEMU names a boot index, and may already
 # have dropped Neo's entry; either answer is right here.
@@ -205,6 +270,70 @@ _, used2 = table(alt)
 assert used == used2 == 3, (used, used2)
 print("GPT whole: 3 partitions in both copies")
 PY
+# Time Traveller Rescue for the GPT (step 364): the first copy is damaged,
+# CHECK sees it, REPAIR rebuilds it from the backup, SAVE keeps the table
+# on a stick; then both copies are wiped and RESTORE brings them back.
+gpt_whole() {
+    python3 - "$disk" <<'PY' || fail "$1"
+import struct, sys, zlib
+f = open(sys.argv[1], "rb")
+def table(lba):
+    f.seek(lba * 512)
+    h = bytearray(f.read(92))
+    crc = struct.unpack_from("<I", h, 16)[0]
+    struct.pack_into("<I", h, 16, 0)
+    assert h[:8] == b"EFI PART" and zlib.crc32(bytes(h)) == crc
+    alt, ent, n, size, ecrc = struct.unpack_from("<Q", h, 32)[0], *struct.unpack_from("<QIII", h, 72)
+    f.seek(ent * 512)
+    e = f.read(n * size)
+    assert zlib.crc32(e) == ecrc
+    return alt, sum(1 for i in range(n) if any(e[i * size:i * size + 16]))
+alt, used = table(1)
+_, used2 = table(alt)
+assert used == used2 == 3, (used, used2)
+PY
+}
+stick=$(mktemp)
+truncate -s 64M "$stick"
+mformat -i "$stick" -F -v RESCUE ::
+python3 - "$disk" <<'PY2'
+import sys
+f = open(sys.argv[1], "r+b")
+f.seek(512 + 40)
+f.write(b"\xde\xad")
+PY2
+usb="-drive file=$stick,format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0"
+typed 15 'mount\rrescue gpt check nvme\rrescue gpt repair nvme yes\rrescue gpt repair nvme yes nvme\rrescue gpt check nvme\rrescue gpt save nvme usb0:gpt.neogpt\r' \
+    -drive file="$image",media=cdrom,if=none,id=cd -device ide-cd,drive=cd,bus=ide.0,bootindex=0 $usb
+echo "--- UEFI: RESCUE GPT CHECK, REPAIR, SAVE (exit $status)"
+grep -a "^GPT on\|^  First copy\|^  Backup copy\|^  Both\|^  One\|^!!\|^Both copies\|^The partition table" "$log" || true
+[ "$status" -eq 33 ] || { tail -40 "$log"; fail "RESCUE GPT: exit status $status, expected 33"; }
+expect "^  First copy (start of the disk): damaged: header CRC is wrong"
+expect "^  One copy is damaged: RESCUE GPT REPAIR rebuilds it from the good one."
+expect "^!! To confirm, add YES and the disk's name once more"
+expect "^Both copies of the table on NVME are written again from the good one."
+expect "^  Both copies are good and the same."
+expect "^The partition table of NVME (3 partitions, disk .*) is saved in usb0:gpt.neogpt"
+gpt_whole "RESCUE GPT REPAIR did not make both tables whole"
+mcopy -i "$stick" ::/gpt.neogpt - | head -c 8 | grep -q NEOGPT01 || fail "usb0:gpt.neogpt is not a saved table"
+python3 - "$disk" <<'PY2'
+import os, sys
+f = open(sys.argv[1], "r+b")
+f.seek(512)
+f.write(bytes(512 * 33))
+f.seek(-512 * 33, os.SEEK_END)
+f.write(bytes(512 * 33))
+PY2
+typed 15 'mount\rrescue gpt check nvme\rspas gpt vrati nvme usb0:gpt.neogpt da nvme\r' \
+    -drive file="$image",media=cdrom,if=none,id=cd -device ide-cd,drive=cd,bus=ide.0,bootindex=0 $usb
+echo "--- UEFI: RESCUE GPT RESTORE after both copies were wiped (exit $status)"
+grep -a "^  Both\|^The partition table\|did nothing" "$log" || true
+[ "$status" -eq 33 ] || { tail -40 "$log"; fail "RESCUE GPT RESTORE: exit status $status, expected 33"; }
+expect "^  Both copies are damaged: only RESCUE GPT RESTORE from a saved file can help."
+expect "^Tabela particija diska NVME je vraćena\|^The partition table of NVME is back as saved in usb0:gpt.neogpt"
+gpt_whole "RESCUE GPT RESTORE did not bring both tables back"
+rm -f "$stick"
+echo "GPT rescue: repair, save and restore work"
 # SATA (steps 684 to 687): an empty SATA disk becomes Neo's whole disk
 # (INSTALL DO WHOLE: a new GPT, an EFI partition formatted FAT32, Neo),
 # the PC starts from it with DH0: on the Neo partition of the SATA disk,
@@ -217,7 +346,7 @@ typed 15 'part\rinstall do whole sata0\r' -cdrom "$image"
 echo "--- SATA: INSTALL DO WHOLE (exit $status)"
 grep -a "^SATA\|^\[#\|^New GPT" "$log" || true
 [ "$status" -eq 33 ] || fail "INSTALL DO WHOLE: exit status $status, expected 33"
-expect "^SATA0: port 3, \"QEMU HARDDISK\", 20480 MiB, read only (step 684)"
+expect "^SATA0: port 3, \"QEMU HARDDISK\", 20480 MiB, NCQ, 32 deep, read only (step 684)"
 expect "^New GPT on SATA0: EFI system partition 512 MiB (FAT32), [0-9]* MiB for Neo."
 expect "^Neo is installed."
 typed 15 'echo sata > dh0:sata-test.txt\rdualboot first windows\rdualboot keep on\rmount\r'

@@ -1,0 +1,9 @@
+[package]
+name = "neo-print"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-print.library (alias printer.device): IEEE 1284 Device IDs, the LaserJet model table, PJL and PCL 5e raster pages with Serbian text in Neo's font (steps 708 to 710)"
+
+[lib]
+bench = false

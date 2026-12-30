@@ -1,0 +1,9 @@
+[package]
+name = "neo-25dgui"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-25dgui.library (alias 25dgui.library): the 2.5D drawing path (step 796): an isometric grid, depth sort, sprites kept as impostors, dirty rectangles, click on an object, Voxel Space terrain; software only, GPU class 0"
+
+[lib]
+bench = false

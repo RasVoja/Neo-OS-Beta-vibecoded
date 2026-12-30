@@ -31,8 +31,14 @@ fn run_hello_rust(file: &[u8]) -> bool {
 
 /// Frames in use beyond what the heap grew by since `free`/`heap`.
 fn leaked_since(free: usize, heap: usize) -> i64 {
-    let heap_frames = (mem::heap::stats().mapped - heap) as u64 / mem::PAGE_SIZE;
-    free as i64 - mem::frame::free_frames() as i64 - heap_frames as i64
+    let mapped = mem::heap::stats().mapped;
+    let heap_frames = (mapped - heap) as u64 / mem::PAGE_SIZE;
+    // A heap that grows past a 2 MiB line also takes one page-table frame
+    // for the new range; that is the heap's too, not a leak (it showed when
+    // the programs on the disk grew, 24 December 2026).
+    let line = |m: usize| (crate::arch::HEAP_BASE + m as u64).saturating_sub(1) / (2 << 20);
+    let tables = if mapped > heap { line(mapped) - line(heap) } else { 0 };
+    free as i64 - mem::frame::free_frames() as i64 - heap_frames as i64 - tables as i64
 }
 
 /// The boot image: lists it and runs hello-rust from it, the way programs
@@ -46,7 +52,7 @@ pub fn bootfs_test() -> (bool, alloc::string::String) {
     let heap = mem::heap::stats().mapped;
     let mut files = 0;
     for f in fs.files() {
-        kprintln!("  {} ({} bytes)", f.name(), f.data.len());
+        kprintln!("  {} ({} bytes)", f.name(), f.bytes().len());
         files += 1;
     }
     let mut ok = match fs.find("bin/hello-rust") {
@@ -192,7 +198,7 @@ pub fn disk_test() -> (bool, alloc::string::String) {
         (Ok(_), None) => true,
         _ => false,
     };
-    ok &= diskfs::read_file("README").is_ok_and(|r| r.starts_with(b"Neo Boing Platinum OS Lite disk"));
+    ok &= diskfs::read_file("README").is_ok_and(|r| r.starts_with(b"Neo Boing Platinum OS disk"));
     ok &= same;
     ok &= diskfs::read_file("bin/no-such-program").is_err();
     ok &= virtio_blk::read(sectors, &mut [0u8; 512]).is_err();

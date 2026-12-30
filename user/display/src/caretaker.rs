@@ -51,6 +51,9 @@ impl Task {
     }
 }
 
+/// The idle task's share in percent at the last look (u64::MAX: not seen).
+pub static IDLE_SHARE: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(u64::MAX);
+
 /// The kernel's TASKS text, as rows: programs first, then the system's
 /// services, then the kernel's own tasks (at most ROWS).
 pub fn tasks(text: &str) -> ([Task; ROWS], usize) {
@@ -64,6 +67,14 @@ pub fn tasks(text: &str) -> ([Task; ROWS], usize) {
             continue;
         };
         let Ok(id) = id.parse::<u64>() else { continue };
+        if name == "idle" && kind == "kernel" {
+            // Not a row: the processor's use is shown instead, as task
+            // managers do (the owner, S-172 test: "normally usage is shown,
+            // not idle").
+            let idle: u64 = share.trim_end_matches('%').parse().unwrap_or(0);
+            IDLE_SHARE.store(idle.min(100), core::sync::atomic::Ordering::Relaxed);
+            continue;
+        }
         if !matches!(kind, "program" | "system" | "kernel") {
             continue;
         }

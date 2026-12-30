@@ -1,4 +1,4 @@
-# Contributing to Neo Boing Platinum OS Lite
+# Contributing to Neo Boing Platinum OS
 
 *Srpski: [CONTRIBUTING.sr.md](CONTRIBUTING.sr.md)*
 
@@ -43,11 +43,11 @@ Run Neo DOS with the boot image and a screen by passing the same QEMU options th
 ### A bootable PC image
 
 ```sh
-./scripts/make-usb-image.sh        # target/neo-lite-x86_64.iso, for BIOS and UEFI PCs
+./scripts/make-usb-image.sh        # target/neo-x86_64.iso, for BIOS and UEFI PCs
 ./scripts/test-usb-x86_64.sh       # boots that image with BIOS and with UEFI, runs the self-test
 ```
 
-The image is a hybrid ISO: GRUB loads Fortress with Multiboot2 and the boot image as a module. Boot it in QEMU (`qemu-system-x86_64 -machine q35 -m 512M -cdrom target/neo-lite-x86_64.iso`) or write it to a USB stick. The first menu entry starts the desk and Neo DOS, the second runs the self-test. It needs `grub-pc-bin`, `grub-efi-amd64-bin`, `xorriso`, `mtools` and, for the UEFI test, `ovmf`. On a real PC the desk appears on the screen GRUB sets up (UEFI GOP or VBE); typing and the mouse work with a USB keyboard and mouse plugged straight into the PC (xHCI, boot protocol) or with PS/2 ones.
+The image is a hybrid ISO: GRUB loads Fortress with Multiboot2 and the boot image as a module. Boot it in QEMU (`qemu-system-x86_64 -machine q35 -m 512M -cdrom target/neo-x86_64.iso`) or write it to a USB stick. The first menu entry starts the desk and Neo DOS, the second runs the self-test. It needs `grub-pc-bin`, `grub-efi-amd64-bin`, `xorriso`, `mtools` and, for the UEFI test, `ovmf`. On a real PC the desk appears on the screen GRUB sets up (UEFI GOP or VBE); typing and the mouse work with a USB keyboard and mouse plugged straight into the PC (xHCI, boot protocol) or with PS/2 ones.
 
 Kernel command line words:
 
@@ -84,6 +84,10 @@ The kernel's `build.rs` builds the `user/` workspace and embeds the programs the
 5. **Drivers live in user mode when they can.** A driver gets exactly the capabilities it needs (ports, an interrupt line, device memory) and nothing more. Kernel drivers (`virtio_blk`, `virtio_input`) are a bootstrap until DMA buffers can be handed out as capabilities.
 6. **Comments say why.** Each file starts with a `//!` paragraph on what it is for. Write in plain English that a newcomer can follow.
 7. **One step per pull request,** with a short entry in `docs/PROGRESS.md`: what changed and how it is tested.
+8. **Clippy has no errors.** CI runs `cargo clippy` on the kernel (x86_64 and AArch64), `user/` and `loader/`; fix new warnings in the code you touch.
+9. **AI coding agents follow [AI_ENGINEERING_RULES.md](AI_ENGINEERING_RULES.md)** (CI green on the final commit, no boot claim without an observed boot, a regression test with every bug fix).
+10. **Every new feature brings one end-user improvement and one customisation improvement** (the owner, 23 December 2026). Its step says in one line what gets easier for someone who never opens Prefs and in one line what a person can change, script or switch off, and it passes the ten-point list in [docs/EASY-EVERY-DAY.md](docs/EASY-EVERY-DAY.md).
+11. **The General GUI principle** (the owner, 24 December 2026). Every new option gets the control that fits the kind of choice (a switch for on and off, buttons for two or three choices, a drop-down list for more, a slider or a field for a number or a time), goes into the right group of its menu (a rare option is an expert item), gets a place in Prefs with icons and in its menu's *More options…*, and works from Neo DOS and Neo BASIC. See [docs/ROADMAP-1.0.md](docs/ROADMAP-1.0.md) (introduction) and [docs/MENU-GROUPING.md](docs/MENU-GROUPING.md).
 
 ## Adding a user program
 
@@ -117,6 +121,10 @@ The roadmap is in `docs/PROGRESS.md` under "Next steps". Twelve first tasks, eac
 - New Neo DOS commands in `user/neodos`, such as `TIME` or `MEM`.
 - More characters in the font (`scripts/make-font.py`), for example Serbian Cyrillic.
 - A second test for an error path that is not covered yet.
+
+## Talk to us
+
+Questions before a first change are welcome in the [Telegram group](https://t.me/neoboing) or on [Reddit r/neoboing](https://www.reddit.com/r/neoboing/); bugs and proposals go in GitHub issues. Videos are on [Odysee](https://odysee.com/@RasVoja:f).
 
 ## Licence
 

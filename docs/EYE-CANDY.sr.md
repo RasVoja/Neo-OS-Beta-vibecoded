@@ -1,6 +1,6 @@
 # Ukrasi za oko: efekti po klasi grafičke karte, uz Neo Zen
 
-*Dodato 2. decembra 2026. **Koraci 425 do 428 kodirani 4. decembra 2026** (klasa 0: profili, `EFFECTS`, Win+E, snap, prstenovi pokazivača, talas na klik, copper, Boing u miru, Dijana reaguje; vidi PROGRESS.md). **Ostatak klase 0 kodiran 9. decembra 2026** (izbor vlasnika: zaobljeni uglovi E14, MUI pozadine E18 sa pirotskim ćilimom kao dodatkom Po meri, pritisak dugmeta E19, glatko pomeranje E20, klizanje ekrana do radne površine E23). Koraci 429 do 434 čekaju drajver grafičke karte. Koraci 425 do 435 ([lite]). Prioritet: MID. Godine i verzije koje nismo mogli da potvrdimo označene su sa **treba proveriti**.*
+*Dodato 2. decembra 2026. **Koraci 425 do 428 kodirani 4. decembra 2026** (klasa 0: profili, `EFFECTS`, Win+E, snap, prstenovi pokazivača, talas na klik, copper, Boing u miru, Dijana reaguje; vidi PROGRESS.md). **Ostatak klase 0 kodiran 9. decembra 2026** (izbor vlasnika: zaobljeni uglovi E14, MUI pozadine E18 sa pirotskim ćilimom kao dodatkom Po meri, pritisak dugmeta E19, glatko pomeranje E20, klizanje ekrana do radne površine E23). Koraci 429 do 434 čekaju drajver grafičke karte. Koraci 425 do 435 ([1.0]). Prioritet: MID. Godine i verzije koje nismo mogli da potvrdimo označene su sa **treba proveriti**.*
 
 [English](EYE-CANDY.md) · **Srpski**
 
@@ -9,7 +9,7 @@ Vlasnik je tražio odmeren skup vizuelnih efekata („eye candy”) za NBPOS, po
 1. sačuvati **Neo Zen**, *mirni OS* ([NEO-ZEN.sr.md](NEO-ZEN.sr.md)), i
 2. iskoristiti ono što grafička karta stvarno ume.
 
-Odgovor na ovoj strani: **profili** (Isključeno, Mirno, Puno) koje razume svaki računar, **klase grafičke karte** koje određuju šta je moguće, i lista **Po meri** gde korisnik dodaje još neki efekat koji njegova klasa podržava. Sve ovde je **[lite]**: obični x86_64 i ARM računari, bez Neo hardvera.
+Odgovor na ovoj strani: **profili** (Isključeno, Mirno, Puno) koje razume svaki računar, **klase grafičke karte** koje određuju šta je moguće, i lista **Po meri** gde korisnik dodaje još neki efekat koji njegova klasa podržava. Sve ovde je **[1.0]**: obični x86_64 i ARM računari, bez Neo hardvera.
 
 ## Ukratko
 
@@ -27,7 +27,7 @@ Rečima: tri profila, Isključeno, Mirno i Puno, a Mirno je podrazumevano na sva
 
 ## 1. Neo Zen pravila za efekte
 
-Sedam pravila koja svaki efekat mora da poštuje. Ona pretvaraju red 1 (*Start za par sekundi*), red 8 (*Detalji su ljubaznost*) i red 9 (*Tiho po osnovi*) Neo Zena u brojke.
+Sedam pravila koja svaki efekat mora da poštuje. Ona pretvaraju red 1 (*Start za par sekundi*), red 8 (*I đavo i anđeo su u detaljima*) i red 9 (*Tiho po osnovi*) Neo Zena u brojke.
 
 | # | Pravilo | U praksi |
 | --- | --- | --- |
@@ -210,6 +210,24 @@ Posle koraka 424 (412–418 Osternostalgie, PR #133; 419–424 SysInfo/BENCH, PR
 **Redosled:** 425–428 mogu da počnu pre bilo kog GPU drajvera, jer podskup klase 0 radi na današnjem framebufferu (skupljanje pri zatvaranju i klizanje u Traku već postoje). Koraci 429–434 čekaju Neo RTG na grafičkoj karti (koraci 333 i dalje). Cela grupa je MID prioritet: posle ISO popravki, ćirilične tastature, točkića miša, promene veličine prozora i ICE Look-a.
 
 Rečima: jedanaest koraka, od 425 do 435, oko 7,7 čovek-meseci. Mašina, profili, provera klase i podskup koji crta procesor (425 do 428) mogu da se grade već sada na današnjem framebufferu; GPU efekti (429 do 434) čekaju Neo RTG; strane pomoći, demo i video dolaze poslednji, renderuju se samo na milestone-u.
+
+## 9b. Bez 3D drajvera odmah, ostalo kasnije (vlasnik, 25. decembar 2026)
+
+Vlasnik (12:50 po beogradskom vremenu): *„Senke, efekti i eye candy elementi koji mogu da rade bez ARC 3D drajvera odmah, ostalo čim bude moguće.”* Koraci 429 do 434 se dele; zbirovi ostaju.
+
+| Korak | Sada, crta procesor (a) | Kasnije, 3D na grafičkoj karti (b) | č-m sada / kasnije |
+| --- | --- | --- | --- |
+| 429 | E1, E5, E8, E9 | E4, E6, E11, E12 | 0,5 / 0,5 |
+| 430 | E13 sa providnošću, E16, E17, lako zamućenje iza malih menija | E15 puno zamućenje | 0,6 / 0,4 |
+| 431 | E21 i E22 kao mirne mreže, E25 sličice, E26 | E24 kocka, E25 listanje i omot | 0,7 / 0,5 |
+| 432 | E28, E29, E30 (ceo korak) | ništa | 0,3 / 0 |
+| 433 | E33 u Neo DOS prozoru, E34, E35, E36, ćilim šare | E31 pokretna pozadina | 0,5 / 0,1 |
+| 434 | ms po slici za svaki efekat, traka budžeta, gašenje onog što košta previše | red *probaj Puno* na klasi 3 | 0,3 / 0,2 |
+| | **Ukupno** | | **2,9 / 1,7** |
+
+**Kodirano u rundi 44 (25. decembar 2026):** E13 senke sa providnošću (Mirno i Puno), E9 zatamni neaktivne (Puno), E30 noćno svetlo (`NOCNO`), E29 lupa (`LUPA`), E33 Galaksija CRT na Neo DOS prozoru (`CRT`); probano u QEMU. Još otvoreno u delu (a): E1, E5, E8, E16, E17, lako zamućenje, E21, E22, E25, E26, traka budžeta.
+
+Kodira se u rundi 44 zajedno sa ostatkom Puma koraka (991 do 998); deo (b) čim 3D proradi na Arc B580.
 
 ## 10. Koje klase prve (odlučeno)
 

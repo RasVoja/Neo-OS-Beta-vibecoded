@@ -1,0 +1,9 @@
+[package]
+name = "neo-zip"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-zip.library (alias xadmaster.library): ZIP archives read (stored and deflate) and written (stored) for Neo DOS ZIP (step 772)"
+
+[lib]
+bench = false

@@ -2,7 +2,7 @@
 
 [English](RAD.md) · **Srpski** · Plan, 27. novembar 2026.
 
-`RAD:` je brzi disk u memoriji koji čuva sadržaj preko restarta („Radni sto” u Lako režimu). Vlasnik je odlučio da pripada **osnovnoj Lite verziji**, ne concept artu. Ova strana ga deli na nivoe koje softver može da isporuči na običnom x86_64 PC-ju ili ARM ploči.
+`RAD:` je brzi disk u memoriji koji čuva sadržaj preko restarta („Radni sto” u Lako režimu). Vlasnik je odlučio da pripada **verziji 1.0**, ne concept artu. Ova strana ga deli na nivoe koje softver može da isporuči na običnom x86_64 PC-ju ili ARM ploči.
 
 | Nivo | Šta | Traži | Stanje |
 | --- | --- | --- | --- |

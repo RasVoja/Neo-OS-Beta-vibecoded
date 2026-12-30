@@ -2,7 +2,7 @@
 
 [English](MORPHOS.md) · **Srpski** · Plan, 28. novembar 2026; deo MorphOS 3.x i BasicWorks dodat 16. decembra 2026.
 
-**MorphOS** (prva javna izdanja od 2000, redovna izdanja od 2002. na PowerPC Mac-ovima i Pegasos pločama) je sistem u Amiga duhu koji je sačuvao Amiga osećaj i učinio ga brzim i modernim: radna površina *Ambient*, MUI programi, brzo pokretanje i miran, dosledan izgled. NBPOS već mnogo uzima od Amige ([AMIGA.sr.md](AMIGA.sr.md)); ova strana navodi sedam svakodnevnih pogodnosti koje korisnici MorphOS-a vole. Sve ovde je **[lite]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
+**MorphOS** (prva javna izdanja od 2000, redovna izdanja od 2002. na PowerPC Mac-ovima i Pegasos pločama) je sistem u Amiga duhu koji je sačuvao Amiga osećaj i učinio ga brzim i modernim: radna površina *Ambient*, MUI programi, brzo pokretanje i miran, dosledan izgled. NBPOS već mnogo uzima od Amige ([AMIGA.sr.md](AMIGA.sr.md)); ova strana navodi sedam svakodnevnih pogodnosti koje korisnici MorphOS-a vole. Sve ovde je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
 
 Zasluge navodimo što poštenije možemo. Gde detalj iz MorphOS originala još treba proveriti na pravoj MorphOS mašini, red to i kaže; ispravke su dobrodošle kao issue.
 
@@ -29,18 +29,18 @@ Posle koraka 214 ([MAP.sr.md](MAP.sr.md)):
 | Korak | Posao |
 | --- | --- |
 | 215 | Montiranje slike desnim klikom: čitač ISO 9660 i UDF u Tvrđavi (samo za čitanje), loop montiranje u Linux kutiji, *Montiraj* i *Izbaci* u Ormaru Pro i Neo DOS-u (`MOUNT`, `EJECT`) |
-| 216 | Traka putanje u Ormaru Pro, sa spuštanjem za premeštanje i menijima suseda |
+| 216 | Traka putanje u Ormaru Pro, sa spuštanjem za premeštanje i menijima suseda; **prvi deo kodiran** (runda 13, 24. decembar 2026: `PUTANJA`, REAL-PC-TEST 4ch) |
 | 217 | Meniji na dugmićima svakog Neo Kit prozora; isti meni na naslovnoj traci |
 | 218 | Isečci: istorija ostave na Traci, kačenje, izuzimanje Ključara, pravilo Dečje sobe |
 | 219 | Emulacija u prozoru: režim prozora i oštro uvećanje piksela za svaki emulator u Arkadi, Neo + Enter |
-| 220 | Arkada čarobnjak za Amigu: nalaženje ROM-ova (Amiga Forever, AROS ROM), podešavanje Workbench-a sa korisnikovih diskova, uvoz WHDLoad foldera, jedna kutija u Arkadi |
+| 220 | Arkada čarobnjak za Amigu: nalaženje ROM-ova (Amiga Forever, AROS ROM), podešavanje Workbench-a sa korisnikovih diskova, uvoz WHDLoad foldera, jedna kutija u Arkadi; **prvi deo kodiran** (runda 13, 24. decembar 2026: `AMIGA ROMS`, REAL-PC-TEST 4ch) |
 | 221 | Disk kao fajl: sirove slike u `DEVS:Diskovi/` iza Brave, rezervna kopija i vraćanje uz potvrdu sa imenom diska |
 
 Oko **9 čovek-meseci**: montiranje slika 1,5, traka putanje 0,5, meniji na dugmićima 1, Isečci 1, emulacija u prozoru 1, čarobnjak za Amigu 2,5, disk kao fajl 1,5. Svaki korak sa testom pokretanja ili testom snimka ekrana.
 
 ## Drugi Amiga putevi: p.OS, Amithlon i Amiga Anywhere (dodato 29. novembra 2026)
 
-MorphOS je bio jedan od nekoliko pokušaja oko 2000. da se Amiga ponese dalje. Tri druga nisu uspela kao proizvodi, ali su ostavila dobre ideje. NBPOS od svakog uzima po jednu konkretnu stvar. Sve tri su **[lite]**.
+MorphOS je bio jedan od nekoliko pokušaja oko 2000. da se Amiga ponese dalje. Tri druga nisu uspela kao proizvodi, ali su ostavila dobre ideje. NBPOS od svakog uzima po jednu konkretnu stvar. Sve tri su **[1.0]**.
 
 ### p.OS (proDAD, 1996 do 1998)
 
@@ -212,6 +212,65 @@ Vlasnik je 16. decembra 2026 usvojio M8 do M24, D12 do D19, S1 i S2 i tražio ih
 | Sa prelaskom na Genode na seL4 | 777 TLSF | Pripada putanjama memorije u kernelu |
 | 1.1 | 766, 767, 774, 775, 778 | Posle 1.0, redom za 1.1 |
 
-Ukupno pregled MorphOS-a je oko **18 č-m u 1.0** (759 do 765, 768 do 773, 776, 777) i **14,5 č-m u 1.1** (766, 767, 774, 775, 778). Sledeći slobodan korak: 786 (779 do 785 su Sculpt OS koraci iz docs/SCULPT).
+Ukupno pregled MorphOS-a je oko **18 č-m u 1.0** (759 do 765, 768 do 773, 776, 777) i **14,5 č-m u 1.1** (766, 767, 774, 775, 778). Sledeći slobodan korak: 787 (779 do 785 su Sculpt OS koraci iz docs/SCULPT; 786 je ispod).
+
+### Udaljeni sto: VNC server i RDP klijent (1.1, korak 786, dodato 16. decembra 2026)
+
+Vlasnik je izabrao (16. decembar 2026): *„VNC server, RDesktop: stavi u 1.1.“*
+
+| # | Ideja | Ide u (bez novog programa) | Start meni / ikona i pull-down meni | Inspired by (izvor, platforma, godina) | Srpski aspekt |
+| --- | --- | --- | --- | --- | --- |
+| M25 | **Udaljeni sto u oba smera**: **VNC server** da drugi računar (ili telefon) vidi i pomogne na ovom Neo stolu, podrazumevano ugašen, samo u kućnoj mreži dok korisnik ne dozvoli više, lozinka i Lampica na Traci dok neko gleda, *Samo gledanje* ili *Dozvoli upravljanje*; i **RDP i VNC klijent** koji otvara Windows PC ili drugi računar u običnom Neo prozoru (klipbord, fajlovi prevlačenjem, zvuk) | Prozor u moj Neo (korak 355), Podešavanja › Deljenje, Ormar Pro za fajlove | Podešavanja › Deljenje › Dozvoli da neko vidi moj sto; start meni Mreža › Udaljeni sto…; Neo DOS `VNCSERVER ON`, `REMOTE <host>` | VNCServer (MorphOS 3.6), RDesktop i RDesktopGui (MorphOS 3.2, 3.4); RFB/VNC (Olivetti and Oracle Research Lab, 1998); FreeRDP (2009); KRDC i Remmina (Linux) | Pomozi roditeljima ili baki sa svog računara: dugme *Pomozi mi* šalje jednokratni kod umesto adrese |
+
+| Korak | Verzija | Rad | Oko |
+| --- | --- | --- | --- |
+| 786 | 1.1 | M25, VNC server (po uzoru na wayvnc, podrazumevano ugašen, lozinka, Lampica, gledanje ili upravljanje, jednokratni kod *Pomozi mi*) i RDP/VNC klijent u Neo prozoru (FreeRDP, LibVNCClient), klipbord i prevlačenje fajlova; prvo x86_64 (ARM stub) | 2 č-m |
 
 Vidi i [ATARI.sr.md](ATARI.sr.md), [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [GAMES.sr.md](GAMES.sr.md), [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md).
+
+## Kod: koraci 776, 769 i 773 (17. decembar 2026)
+
+| Korak | Šta radi | Još ne |
+| --- | --- | --- |
+| 776 | Neo DOS `HASH <fajl> [SHA256|CRC32]`, `TIMEIT <naredba>`, `NEWER <a> <b>` (postavlja `newer` na 1 ili 0), `PATHPART DIR|FILE|BASE|EXT|VOLUME <putanja>`, `TEE <fajl> <naredba>` (ispis na ekranu i u fajlu, preko hvatanja u `neo-rt`), `REQUESTSTRING "<pitanje>" [VAR=] [DEFAULT=]`, `REQUESTCHOICE "<naslov>" "<tekst>" "<a|b|c>" [VAR=]` (broj ili prva slova), `WAITFOR <fajl> [TIMEOUT=]`, `BATTERY`, `NETSTAT`, `QUOTE <tekst>` (`*"` i `**` na AmigaDOS način) | `BATTERY` još ništa ne čita (ACPI metode baterije traže AML); `NETSTAT` nema veze da navede do TCP-a (korak 276); pitanja su tekst u Neo DOS-u, Neo Kit prozor stiže sa pitanjima radnog stola |
+| 769 | `FREEZE <zadatak|ime>` i `THAW <zadatak|ime>` (PAUSE i RESUME iz koraka 206 i 207, sada i po imenu programa), samo `FREEZE` navodi zamrznute; Neo › *Zamrzni program (FREEZE)* | Dugme u Domaru i na Traci |
+| 773 | `neo:` linkovi otkucani sami ili sa `OPEN`: `neo:prefs/<reč>`, `neo:dos/<naredba>` (`+` i `%20` za razmak), `neo:folder/<disk:putanja>`, `neo:help/<tema>`; `LINK <naredba>`, `LINK PREFS <reč>`, `LINK FOLDER <putanja>` prave link; Neo › *Alati › Napravi link (LINK)* | *Kopiraj link* u Podešavanjima i Ormaru (klipbord), linkovi na klik u Quill-u i Pismu |
+
+Inspirisano: MorphOS 2.0 do 3.20 (2008 do 2025), AmigaDOS 3.1 `PATHPART`, `REQUESTSTRING`, `REQUESTCHOICE` (1994), Unix `tee` (1974) i `time` (1971), Windows `ms-settings:` linkovi (2015).
+
+## Kod: koraci 762 i 764 (17. decembar 2026)
+
+| Korak | Urađeno | Još nije |
+| --- | --- | --- |
+| 762 | `PREFS <reči>`: svaka reč mora da se poklopi, na srpskom ili engleskom, sa ili bez č ć š ž đ; 30 reči drugih sistema (Windows *control panel*, *wallpaper*, *ease of access*, Mac *appearance*, *universal access*, AmigaOS *screenmode*, *locale*, *wbstartup*, srpski Windows *pozadina*, *bežična* ...) kažu koju Neo reč znače; linkovi `neo:prefs/<reč>` (korak 773) su direktni linkovi | Polje za pretragu u grafičkom prozoru Podešavanja (Neo Kit, koraci 617 do 619), *Podešavanja za ovo…* u meniju desnog klika |
+| 764 | `FILENOTE <fajl> "<beleška>"`, `FILENOTE <fajl>`, `FILENOTE <fajl> ""`, `FILENOTE LIST`, `FILENOTE FIND <reč>`; `DIR` pokazuje belešku ispod fajla; čuva se u `DH0:filenotes` | Pravi prošireni atribut u diskfs-u (beleška još ne prati `COPY` ni `RENAME`), kolona Beleška i *Skriveni fajlovi* u Ormaru Pro (još nije kodiran) |
+
+Inspirisano: FILENOTE (AmigaDOS, 1985), kolona Comment u Ambient-u (MorphOS), pretraga Windows Settings (2015) i macOS System Settings (2022). Test lista: REAL-PC-TEST 4bi.
+
+## Kod: koraci 772, 763 i 765 (17. decembar 2026)
+
+| Korak | Urađeno | Još nije |
+| --- | --- | --- |
+| 772 | neo-zip.library (alias xadmaster.library): ZIP čitanje (stored i deflate, provera CRC-32), pisanje (stored i deflate, drugi deo koraka 772); `ZIP LIST`, `ZIP TYPE`, `UNPACK [TO]`, `PACK <fascikla/ ili obrazac>`; imena ne mogu da izađu iz fascikle | Arhive kao fascikle u Ormaru Pro i Fioci, LhA, 7z, tar.gz; arhive preko 2 MB |
+| 763 | `DISKHEALTH`: zdravstveni dnevnik NVMe diska (temperatura, potrošeno od veka, rezerva, sati, paljenja, gašenja bez reda, greške medija) i presuda jednostavnim rečima; kernel čuva admin red za to (HW poziv 41) | SATA SMART preko AHCI, strana Diskovi u Domaru, Lampica, kretanje kroz vreme, `IMAGE WRITE` na stik (pisanje na USB stikove prvo traži sigurnosne provere Instalera) |
+| 765 | *Generalka* provere u CI: testovi na hostu koji hiljade oštećenih ulaza daju svakom čitaču fajlova koji Neo ima u biblioteci (ISO 9660/Joliet, ZIP i inflate, WAV zaglavlje i markeri, kodne strane); našli su i popravili pad na prekratkom ISO zapisu fascikle; `VER` kaže vrstu izdanja | Miri i sanitajzeri (traže nightly alat u CI), čitači DOCX/XLSX/PNG/QOI (još nisu kodirani), oznaka u Obnovi |
+
+Inspirisano: xadmaster.library (Amiga, 1998), SMARTDoctor (MorphOS 3.20, 2026), smartmontools (2002), MorphOS 3.22 i Snow Leopard (izdanja samo sa popravkama). Test lista: REAL-PC-TEST 4bj.
+
+## Kod: korak 770 (17. decembar 2026)
+
+| Korak | Urađeno | Još nije |
+| --- | --- | --- |
+| 770 | Skripte događaja `DH0:s/on-start`, `on-network` (prvi put kad NTP ili ROUTE nađu mrežu), `on-stick` (montiran stik), `on-shutdown` (ENDCLI ili gašenje); `EVENTS` ih izlistava, `EVENTS TEST <događaj>`, `EVENTS OFF` / `ON` | Slaba baterija (čeka čitanje baterije), stik uključen bez MOUNT-a, strana Startup Editor u Podešavanjima |
+
+Inspirisano: WBStartup i Startup Editor (MorphOS), udev pravila (Linux), Folder Actions (Mac OS 9, 1999). Test lista: REAL-PC-TEST 4bk.
+
+## Kod: koraci 768, 771 i 777 (17. decembar 2026)
+
+| Korak | Urađeno | Još nije |
+| --- | --- | --- |
+| 768 | Zaključan ekran na **Win+Shift+L** i `ZAKLJUCAJ` (EN `LOCK`): sat, Dijana spava, obaveštenja skrivena; `LOCK PIN <pin>` čuva samo SHA-256 u `ENVARC:lockpin`; kernel uzima svaki taster dok je zaključano, pa nijedan program ne vidi PIN; 30 s čekanja posle pet pogrešnih pokušaja (HW poziv 43) | Lozinka po profilu (profili su 1.1), poklopac i čuvar ekrana, Neo Kit prozor za PIN |
+| 771 | Ostava u kernelu (64 KiB, HW poziv 44): `OSTAVA`, `OSTAVA <tekst>`, `CLIP LAST` (ceo izlaz poslednje naredbe), `CLIP LATIN` / `CLIP CYRILLIC`, `CLIP SAVE` / `LOAD`; u terminalu klik bira red, drugi klik raspon, Ctrl+V ga kuca | Biranje u svakom Neo Kit polju i prozoru, *Kopiraj celu poruku* u dijalozima |
+| 777 | TLSF u Tvrđavi (`fortress/src/mem/tlsf.rs`): O(1) uzimanje i vraćanje iz bazena od 2 MiB za realno vreme; bafer zvučnog klipa (HW poziv 40) dolazi iz njega; samoprovera pri startu (512 blokova x 8 krugova) poredi najgore vreme sa kernelovim heap-om | Drajveri i kompozitor na njemu; merenje vremena kao poseban CI posao |
+
+Inspirisano: MorphOS zaključan ekran i clipboard.device (MorphOS 3.x), TLSF (M. Masmano i drugi, 2004). Test lista: REAL-PC-TEST 4bq.

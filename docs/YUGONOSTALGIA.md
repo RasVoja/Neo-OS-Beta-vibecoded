@@ -1,6 +1,6 @@
 # Yugonostalgia: the look of Yugoslav computers and everyday life
 
-*Planned 3 December 2026. Everything on this page is **[lite]**: it runs on ordinary x86_64 and ARM computers, needs no Neo hardware, and the look is **optional**. The default look stays Neo Silver. Priority: **low** (owner's decision, 30 November 2026). Srpski: [YUGONOSTALGIA.sr.md](YUGONOSTALGIA.sr.md).*
+*Planned 3 December 2026. Everything on this page is **[1.0]**: it runs on ordinary x86_64 and ARM computers, needs no Neo hardware, and the look is **optional**. The default look stays Neo Silver. Priority: **low** (owner's decision, 30 November 2026). Srpski: [YUGONOSTALGIA.sr.md](YUGONOSTALGIA.sr.md).*
 
 **Why** (Vojin, 30 November 2026): the Galaksija, the Yugo, Tito and the self-management slogans did not belong in [Osternostalgie](OSTERNOSTALGIE.md), because Yugoslavia was **not** in the Warsaw Pact or the Eastern Bloc: it was non-aligned, took Western loans and had its own mixed economy with workers' self-management. So it gets a look of its own, with the home computers of the 1980s, the cars, the television and the jokes everyone from the Vardar to Triglav still remembers.
 
@@ -86,7 +86,7 @@ Dates and makers are from general sources and are marked *to be checked* before 
 | 582 | Push-to-start busy pointer, the self-management progress bar, the relay baton when copying (J4 to J6) |
 | 583 | TV test card screensaver and the end-of-programme shutdown, the record-label Gramophone skin and *VU needles* (J7, J8; needs the theme skins of step 384) |
 | 584 | The non-aligned centre snap in the window manager (J9), Dijana on the Adriatic (J10) |
-| 585 | The eggs `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA`, the midnight shutdown line |
+| 585 | The eggs `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA`, the midnight shutdown line **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
 | 586 | The look in the theme picker, the language and keyboard choice up front (J11, with steps 372 to 374), the tone and brand check, help pages SR and EN, the demo tab and the video at the next milestone |
 
 About **3 person-months** (look 0.75, Galaksija mode 0.5, pointer, plan bar and baton 0.5, test card and record skin 0.5, centre snap and Dijana 0.25, eggs 0.25, picker, languages, help and demo 0.25). They need steps 222 to 224 (Neo Kit gadget classes and the theme file); J11 rests on steps 372 to 374. No new programs. Not yet in the 5 350 person-month estimate.

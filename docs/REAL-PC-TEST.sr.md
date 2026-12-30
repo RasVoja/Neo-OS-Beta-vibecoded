@@ -1,4 +1,4 @@
-# Proba Neo Boing Platinum OS Lite na pravom računaru
+# Proba Neo Boing Platinum OS na pravom računaru
 
 [English](REAL-PC-TEST.md) · **Srpski** · 28. novembar 2026.
 
@@ -13,9 +13,9 @@ ISO se pali u QEMU-u posle svake izmene. Ono što QEMU ne može da pokaže je ka
 
 ## Šta da očekuješ na svom računaru
 
-Slika je za sada samo za x86_64; ARM slika za Raspberry Pi 5 dolazi kasnije. Najviše želimo izveštaje sa mašina koje su merilo za Lite: bilo koji PC sa **AMD Zen 2** (Ryzen 3000 i Zen 2 APU kao Ryzen 5 4600G ili 4500U) i bilo koji PC sa **Intel Core 10. generacije** (kao i5-10400). Stariji i noviji računari su takođe dobrodošli.
+Slika je za sada samo za x86_64; ARM slika za Raspberry Pi 5 dolazi kasnije. Najviše želimo izveštaje sa mašina koje su merilo za NBPOS: bilo koji PC sa **AMD Zen 2** (Ryzen 3000 i Zen 2 APU kao Ryzen 5 4600G ili 4500U) i bilo koji PC sa **Intel Core 10. generacije** (kao i5-10400). Stariji i noviji računari su takođe dobrodošli.
 
-| | Današnja slika (ova proba) | Planirani Lite 1.0 (procena) |
+| | Današnja slika (ova proba) | Planirani 1.0 (procena) |
 | --- | --- | --- |
 | AMD Zen 2 (npr. Ryzen 5 3600), 16 GB, referenca | od GRUB-a do stola za par sekundi; sto na 800 x 600; Neo DOS, miš, Dijana | oko 5–8 s do stola; 4K na 60 Hz sa svim efektima (sa grafičkom karticom); 50 i više prozora |
 | Intel Core 10. gen. (npr. i5-10400), 16 GB | isto kao Zen 2 | oko 5–8 s; 1440p sa svim efektima na UHD 630, 4K sa manje; oko 40 prozora |
@@ -56,14 +56,14 @@ Dosadašnji test buildovi:
 
 ## 1. Upiši sliku
 
-Preuzmi `neo-boing-platinum-os-lite-x86_64.iso` (ili ga napravi: `./scripts/make-usb-image.sh`) i upiši ga na ključ programom balenaEtcher, Raspberry Pi Imager, Rufus u **DD režimu**, ili sa `dd if=… of=/dev/sdX bs=4M` na Linuksu.
+Preuzmi `neo-boing-platinum-os-x86_64.iso` (ili ga napravi: `./scripts/make-usb-image.sh`) i upiši ga na ključ programom balenaEtcher, Raspberry Pi Imager, Rufus u **DD režimu**, ili sa `dd if=… of=/dev/sdX bs=4M` na Linuksu.
 
 ## 2. Pokreni
 
 1. **Windows sa BitLocker-om:** ako menjaš Secure Boot, Windows posle može da traži ključ za oporavak. Prvo nađi ključ (tvoj Microsoft nalog, „BitLocker recovery key").
 2. Slika nije potpisana: **isključi Secure Boot** za probu, i uključi ga posle.
 3. Izaberi ključ u jednokratnom meniju za pokretanje (često F8, F11, F12 ili Esc dok se računar pali).
-4. GRUB pokazuje tri stavke **jednu sekundu** (pritisni ↓ da zaustaviš odbrojavanje). Prva, **Neo Boing Platinum OS Lite**, pokreće radnu površinu. Druga, **text only**, ne pokreće radnu površinu nego ostavlja dnevnik podizanja na ekranu (beli znaci na crnom), pa je to ono što treba slikati kad prva stavka daje crn ekran; od koraka 445 iznad njega su ime, kratak red i boje izgleda. Treća pokreće samoproveru.
+4. GRUB pokazuje tri stavke **jednu sekundu** (pritisni ↓ da zaustaviš odbrojavanje). Prva, **Neo Boing Platinum OS**, pokreće radnu površinu. Druga, **text only**, ne pokreće radnu površinu nego ostavlja dnevnik podizanja na ekranu (beli znaci na crnom), pa je to ono što treba slikati kad prva stavka daje crn ekran; od koraka 445 iznad njega su ime, kratak red i boje izgleda. Treća pokreće samoproveru.
 
 ## 3. Šta treba da vidiš
 
@@ -538,7 +538,7 @@ Isto kao lista: 1) zaobljeni uglovi prate izgled; 2) tasteri se utiskuju; 3) dod
 | 1 | Levi Alt + Shift dva puta (polje na Traci pokazuje СР) | u Neo DOS-u se pojave redovi `setenv save kbd sr`, pa `setenv save kbd cyr` i *Tastatura: СР* |
 | 2 | Neo meni › Ponovo pokreni | na tvom PC-ju (WRX80, ECC memorija) `BOOTLOG rad` verovatno kaže *RAD: nothing came back*: memorija se briše pri restartu, pa ništa iz ENVARC: ne preživi dok Neo ne piše na USB fleš (koraci 526 do 531); slikaj taj red |
 | 3 | Odmah posle starta: `SETENV kbd cyr` | polje na Traci je СР, kucanje je ćirilica (ovo ručno vraća raspored kad restart ne pamti) |
-| 4 | Pokreni ISO i ne diraj ništa | GRUB posle jedne sekunde diže prvu stavku (Neo Boing Platinum OS Lite), ne treću |
+| 4 | Pokreni ISO i ne diraj ništa | GRUB posle jedne sekunde diže prvu stavku (Neo Boing Platinum OS), ne treću |
 | 5 | Neo meni › Gramofon, pa klik na sat dok ne dođe ćirilica | naslov *Грамофон*, ispod *Стоји*, pa *Свира* kad klikneš ploču |
 
 Isto kao lista: 1) Alt+Shift čuva raspored u ENVARC:kbd; 2) restart na tvom PC-ju još ne pamti (memorija se briše), BOOTLOG rad to kaže; 3) SETENV kbd cyr vraća ćirilicu ručno; 4) GRUB sam diže prvu stavku; 5) Gramofon piše ćirilicom.
@@ -605,13 +605,1787 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4eu. Zaključan ekran sa skrivenim porukama, cela poruka u ostavu (26. decembar 2026, runda 73)
+
+Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `TIMER 0:05`, pa odmah `LOCK` (ili Win+Shift+L) | ekran *Zaključano* preko svega; prozori ostaju otvoreni (ranije je zaključavanje zatvaralo prednji prozor i ekran se nije video) |
+| 2 | Sačekaj 5 sekundi | na zaključanom ekranu piše *Poruka čeka: 1 (skrivene)*, bez teksta poruke (slika) |
+| 3 | Enter (ili PIN pa Enter) | radni sto se vrati, Dijana tek tada kaže *Vreme je isteklo!* |
+| 4 | `VER`, pa desni klik u Neo DOS prozoru › *Kopiraj celu poruku* | Neo DOS kaže da je ceo izlaz poslednje naredbe u ostavi |
+| 5 | Desni klik › *Ostava u ćirilicu*, pa *Ostava u latinicu* | Neo DOS pokaže ostavu ćirilicom, pa latinicom |
+
+Isto kao lista: 1) LOCK pokazuje ekran; 2) broj skrivenih poruka; 3) poruka posle otključavanja; 4) Kopiraj celu poruku; 5) ćirilica i latinica.
+
+## 4et. Fioka sa tasterima i mišem, i tri popravke (26. decembar 2026, runda 72)
+
+Oko 4 minuta sa mišem i zvučnikom.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Diskovi › *Fioka DH0: sa ikonama* (ili `DRAWER DH0: GO`) | prozor *Fioka*, prva ikona plava; Neo DOS kaže koji tasteri rade |
+| 2 | Strelice, pa strelica dole na poslednjem redu | plavi okvir ide po ikonama; dole se fioka pomeri za red ako ima još fajlova (slika) |
+| 3 | `H`, pa `H` (ili F3); `N` (ili F4) | skriveni fajlovi se pojave i nestanu; beleške nestanu i vrate se |
+| 4 | Desni klik u Fioci | meni *Otvori, Skriveni fajlovi, Beleške, Kopiraj vezu, Nazad u Neo DOS*, taster pored svake stavke |
+| 5 | Klik na ikonu, pa još jedan klik na istu (ili Enter) | prvi klik je bira, drugi je otvara kao `OPEN` (zvuk u Talasu, tekst u Peru) |
+| 6 | `L`, pa Esc, pa `CLIP` | `neo:folder/DH0:`; posle Esc Fioka ostaje otvorena, Neo DOS je slobodan |
+| 7 | `SET lang sr`, pa `SOBA` | naslov prozora i dugme na Traci kažu *Soba* (ranije *Room*) |
+| 8 | `GRAMOPHONE DH0:Music/` na računaru sa HDA zvučnom kartom (ugrađeni zvuk), Enter | pesma svira, vreme ide (ranije je stajalo na 0:00 / 0:00); na kraju diska odmah piše *Kraj diska.* |
+| 9 | `VIDEO TITLE VHS Leto na Adi`, `FILM`, Tab, izaberi vhs-leto-na-adi.ass, Enter | na nivou Brzo se pojavi traka T sa naslovom (ranije se naslov nije video ni na jednoj traci) |
+
+Isto kao lista: 1) Fioka sa tasterima; 2) strelice i pomeranje; 3) H i N; 4) desni klik; 5) dva klika otvaraju; 6) L i Esc; 7) Soba; 8) Gramofon sa HDA; 9) traka T u NeoFilm-u.
+
+## 4es. Beleške, skriveni fajlovi i veza u Fioci (26. decembar 2026, runda 71)
+
+Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ECHO zdravo > DH0:pismo.txt`, `ECHO tajna > DH0:.skriven`, `FILENOTE DH0:pismo.txt "Za baku"`, pa `DRAWER DH0:` (ili Diskovi › *Fioka DH0: sa ikonama*) | pismo.txt ima žuti ugao i *Za baku* ispod imena; .skriven se ne vidi; traka dole i Neo DOS kažu koliko je fajlova skriveno (slika) |
+| 2 | `DRAWER HIDDEN ON`, pa `DRAWER HIDDEN OFF` | skriveni fajlovi se pojave (sa sivom crtom ispod), pa opet nestanu |
+| 3 | `DRAWER NOTES OFF`, pa `DRAWER NOTES ON` | beleške nestanu i vrate se |
+| 4 | `DRAWER LINK` (ili Diskovi › *Fioka › Kopiraj vezu*), pa `CLIP` | `neo:folder/DH0:`; ukucana veza nabraja DH0: |
+
+Isto kao lista: 1) beleška i broj skrivenih; 2) HIDDEN; 3) NOTES; 4) LINK.
+
+## 4er. Pauza iz Domara i Neo DOS-a (26. decembar 2026, runda 70)
+
+Oko 1 minut.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RUN hello-window &` (& ostavlja Neo DOS slobodnim), pa `FREEZE hello-window` | prozor se zaledi sa pahuljom, kao sa dugmetom na Traci (slika) |
+| 2 | `THAW hello-window` | inje nestaje, prozor je opet živ |
+| 3 | `CARETAKER` (`DOMAR`), pa *Stani* u redu hello-window, pa *Kreni* | prozor se zaledi i odledi sa dugmetom |
+
+Isto kao lista: 1) FREEZE zaleđuje; 2) THAW odleđuje; 3) Domarovo Stani i Kreni.
+
+## 4eq. Pauza programa i veza do Podešavanja (26. decembar 2026, runda 69)
+
+Oko 2 minuta sa mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RUN hello-window`, pa desni klik na njegovo dugme *Zdravo!* na Traci › *Pauza ili nastavak* | prozor pobledi kao zaleđeno staklo sa plavom pahuljom u sredini; mala pahuljica na dugmetu na Traci (slika) |
+| 2 | Ista stavka ponovo | inje nestaje, prozor je opet živ |
+| 3 | Ista stavka na Peru (`QUILL OPEN RAM:a.txt`) | ništa se ne pauzira; Dijana kaže da prozor radi u Neo DOS-u, koji se ne pauzira |
+| 4 | Podešavanja › Izgled › *Kopiraj vezu* (gore desno), pa `CLIP` u Neo DOS-u | dugme kaže *Veza kopirana*; CLIP pokazuje `neo:prefs/look`; ukucana veza otvara stranu Izgled |
+
+Isto kao lista: 1) pauza, inje; 2) nastavak; 3) Pero se ne pauzira; 4) Kopiraj vezu.
+
+## 4ep. Zaobljeni meniji (26. decembar 2026, runda 68)
+
+Oko 1 minut sa mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U zaobljenom izgledu (Neo Srebro, Ratluk) otvori *Prikaz* na traci menija, pa *Izgled ›* | meni i podmeni imaju male zaobljene uglove, kao prozori (slika) |
+| 2 | Desni klik na pločicu, pa otvori Neo meni | isti zaobljeni uglovi |
+| 3 | Win+L do ICE izgleda | meniji su opet četvrtasti |
+| 4 | `MENU SET ROUND OFF` (ili Podešavanja › Izgled › *Zaobljeni meniji*), pa `MENU SET ROUND ON` | četvrtasti meniji u svakom izgledu, pa opet zaobljeni |
+
+Isto kao lista: 1) Prikaz i Izgled › zaobljeni; 2) desni klik i Neo meni; 3) ICE četvrtast; 4) OFF i ON.
+
+## 4eo. Providna Traka (26. decembar 2026, runda 67)
+
+Oko 1 minut.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `MENU SET TRANSLUCENT 60` (ili Podešavanja › Izgled › *Providna Traka i meni*) | Traka dole i traka menija gore blago uzimaju boje stola iza sebe (slika) |
+| 2 | Promeni izgled sa Win+L nekoliko puta | trake prate svaki novi sto |
+| 3 | `MENU SET TRANSLUCENT 0` | trake su opet pune |
+
+Isto kao lista: 1) providnost uključena; 2) prati izgled; 3) isključeno.
+
+## 4en. Diskovi i Kanta na stolu (26. decembar 2026, runda 66)
+
+Oko 2 minuta sa mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pogledaj vrh leve kolone stola | tri ikone: DH0:, RAM: i Kanta (slika) |
+| 2 | Dupli klik na *DH0:* | Neo DOS dolazi napred i pokazuje DH0: kao fioku sa ikonama (`drawer DH0:`) |
+| 3 | Dupli klik na Kantu | Neo DOS pokazuje šta je u Kanti (`bin`) |
+| 4 | `STO IKONE NE`, pa `STO IKONE DA`; i Podešavanja › Izgled › *Diskovi i Kanta na stolu* | ikone odlaze i vraćaju se; prozor spušten u ikonu (`ICONIFY`) stoji ispod njih |
+
+Isto kao lista: 1) tri ikone; 2) DH0: se otvara; 3) Kanta se otvara; 4) NE i DA.
+
+## 4em. Izgled Meko za decu (26. decembar 2026, runda 65)
+
+Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Prikaz › Izgled › *Izgled › Meko za decu* (ili `SETENV SAVE look meko`, EN `kidsoft`) | sto od nebeskoplave do livadske zelene sa velikim mekim mehurićima, sunčano žute trake naslova, debele zaobljene ivice prozora (slika) |
+| 2 | `TESTER WINDOW`, pa redom tri okrugla dugmeta | krupna okrugla dugmad sa belim znacima: plavi minus spušta, zeleni kvadrat uvećava, crveni krstić zatvara |
+| 3 | Win+L posle Noćnog neona; `LOOKMENU` | Meko za decu je poslednji izgled; Dijana kaže *Meko za decu: krupno, šareno, bez sitnica.* |
+
+Isto kao lista: 1) Meko za decu uključeno; 2) krupna dugmad rade; 3) Win+L i LOOKMENU.
+
+## 4el. Izgled Noćni neon (26. decembar 2026, runda 64)
+
+Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Prikaz › Izgled › *Izgled › Noćni neon* (ili `SETENV SAVE look nocnineon`, EN `neon`) | tamnoljubičast sto sa nizom kuća na dnu, krovovi i natpisi obrubljeni ružičastim, cijan, ljubičastim i narandžastim neonom (slika) |
+| 2 | `PERO OTVORI RAM:a.md`, `TESTER WINDOW` | svaki prozor ima svoj neonski obrub i boju imena (isti prozor uvek istu boju); tri neonska prstena: cijan spušta, narandžasti uvećava, ružičasti zatvara |
+| 3 | Win+L posle Ratluka; `LOOKMENU` | Noćni neon je poslednji izgled; Dijana kaže *Noćni neon: Terazije posle ponoći.* |
+
+Isto kao lista: 1) Noćni neon uključen; 2) neonski obrubi i prstenovi rade; 3) Win+L i LOOKMENU.
+
+## 4ek. Izgled Ratluk (26. decembar 2026, runda 63)
+
+Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Prikaz › Izgled › *Izgled › Ratluk* (ili `SETENV SAVE look ratluk`, EN `candy`) | sto od ružičaste do pistać boje sa mekim prugama, ružičaste sjajne trake naslova sa odsjajem gore, okrugla dugmad u naslovu: pistać spušta, med uvećava, ružičasto zatvara (slika) |
+| 2 | `PERO OTVORI RAM:a.md`, pa redom tri okrugla dugmeta | svako radi isto što i kvadrat u drugim izgledima |
+| 3 | Win+L dok Ratluk ne dođe posle Prvog stola; `LOOKMENU` | Ratluk je poslednji izgled na oba mesta; Dijana kaže *Ratluk: ružičasto i pistać, sjajno.* |
+| 4 | `PRIRUCNIK PERO` | spisak tastera sada ima Ctrl+T, Ctrl+N, Ctrl+P, F7 i desni klik |
+
+Isto kao lista: 1) Ratluk uključen; 2) okrugla dugmad rade; 3) Win+L i LOOKMENU; 4) tasteri Pera u priručniku.
+
+## 4ej. Prozori pamte mesto, Win+Space zna glagole (26. decembar 2026, runda 62)
+
+Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `TESTER PROZOR`, povuci prozor za naslov gore levo, Esc, pa opet `TESTER PROZOR` | prozor se otvara gde si ga ostavio (slika) |
+| 2 | `PROZOR MESTA ZABORAVI`, Esc u Testeru, `TESTER PROZOR` | prozor je opet na uobičajenom mestu |
+| 3 | `PROZOR MESTA NE`, pa opet red 1; `PROZOR MESTA DA` | dok je isključeno uvek se otvara na uobičajenom mestu; Podešavanja › Meniji imaju prekidač |
+| 4 | Win+Space, ukucaj `napisi pismo`, Enter | prvi red kaže *Za to: … (DO napisi pismo)* pre ostalih rezultata |
+
+Isto kao spisak: 1) mesto se pamti; 2) ZABORAVI; 3) NE i DA; 4) Win+Space sa glagolom.
+
+## 4ei. Probaj pre klika, dugo držanje i pravilo od 100 ms (26. decembar 2026, runda 61)
+
+Oko 3 minuta mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Traka menija › Prikaz › Izgled, pokaži na *Izgled › Starke* bez klika | sto odmah postaje Starke (slika); skloni pokazivač (ili zatvori meni) i stari izgled se vraća |
+| 2 | Isto, pa klikni *Izgled › Starke* | Starke ostaje; Neo DOS pokazuje `setenv save look starke` |
+| 3 | `LOOKMENU`, pokaži na nekoliko izgleda u biraču, pa skloni pokazivač sa spiska | svaki izgled se vidi dok pokazuješ na njega; van spiska se vraća stari; klik zadržava jedan |
+| 4 | Drži levo dugme mirno na praznom delu stola oko sekund | otvara se meni stola na desni klik, tamo gde držiš (slika) |
+| 5 | `GESTOVI` | tabela od osam radnji sa mišem, tasterima i dodirom; *Dugo držanje* kaže da radi |
+| 6 | `GESTOVI DRZI OFF`, pa opet red 4; zatim `GESTOVI DRZI ON` | dok je isključeno nema menija; vraća se kad uključiš |
+| 7 | Klikći po stolu minut (meniji, prozori), pa `BRZINA ODZIV` | obaveštenje *ANSWER n clicks: average … ms, slowest … ms, over 100 ms …*; zapiši brojeve |
+| 8 | `MENU SET PREVIEW OFF`, pa opet red 1; zatim `MENU SET PREVIEW ON` | dok je isključeno nema pregleda; Podešavanja › Izgled imaju isti prekidač |
+
+Isto kao spisak: 1) pokaži na izgled u meniju Prikaz; 2) klik ga zadržava; 3) birač; 4) dugo držanje na stolu; 5) GESTOVI; 6) DRZI OFF i ON; 7) brojevi BRZINA ODZIV; 8) prekidač pregleda.
+
+## 4eh. Zadaci za test kao lista u prozoru (25. decembar 2026, runda 60)
+
+Oko 3 minuta mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Traka menija › Pomoć › Testiranje › *Zadaci za test (lista)* | prozor *Tester*: dugmad gore, redovi sa kućicom, brojem, oznakom i zadatkom; izabran je prvi otvoreni zadatak; ispod ceo *Probaj* i *Očekuj* (slika) |
+| 2 | Pritisni P, pa F | kućica pozeleni, pa sledeća pocrveni; izbor ide dalje |
+| 3 | Pritisni C, ukucaj par reči, Enter | *Komentar sačuvan.*; komentar se vidi ispod zadatka i `*` na kraju reda |
+| 4 | Klikni kućicu nekoliko puta | otvoren › prošao › pao › preskočen › otvoren |
+| 5 | Pritisni O | ostaju samo otvoreni zadaci; O opet pokazuje sve |
+| 6 | Pritisni F1, pa bilo koji taster | pomoć samog prozora, pa nazad na listu |
+| 7 | Pritisni R, ukucaj `proba`, Enter | *Prijava greške je upisana*; `DIR USB0:` (ili DH0:) pokazuje neo-bug-report.md |
+| 8 | Pritisni E, Esc, pa `TESTER TASKS 1` | upisani tester-results.txt i .md; Neo DOS pokazuje iste oznake |
+
+Isto kao spisak: 1) prozor; 2) P i F; 3) komentar; 4) klikovi na kućicu; 5) samo otvoreni; 6) F1; 7) prijava greške; 8) izvoz i iste oznake u Neo DOS-u.
+
+## 4eg. Traka stanja i pravila za Danas (25. decembar 2026, runda 59)
+
+Oko 3 minuta; Neo instaliran na disk; za redove 3 i 4 stavi Prikaz › Efekti › Puno.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SVETLA` | *Traka stanja: ugašeno (sve je mirno)* i *Ništa ne čeka*, ili spisak razloga (na punom disku *skoro pun*) |
+| 2 | `DANAS DODAJ plati kiriju do 20.12.`, `DANAS DODAJ pozovi mamu`, pa `DANAS` | zadatak za kiriju prvi sa *(kasni)*; na kraju *Menjano danas* nabraja današnje fajlove |
+| 3 | `SVETLA` sa efektima Puno | tanka plava linija odmah ispod trake menija (slika); `[~] Otvorenih zadataka za danas: 2` |
+| 4 | Klikni tanku liniju | Neo DOS dođe napred i pokrene `lights` |
+| 5 | Napravi fajl `kirija-beleska.txt` (`ECHO x > DH0:kirija-beleska.txt`, pa `TYPE DH0:kirija-beleska.txt`), pa `DANAS` | ispod zadatka za kiriju: *možda uz: DH0:kirija-beleska.txt* |
+| 6 | `DANAS PRAVILA`, pa `DANAS PRAVILA 2 OFF` i `DANAS` | tri pravila sa ON; posle OFF red *možda uz* nestane |
+| 7 | `DANAS GOTOVO 1`, `DANAS GOTOVO 1`, pa `SVETLA` | *Svi današnji zadaci su gotovi*; sa Puno zelena linija |
+| 8 | Traka menija › Programi › Pisanje i brojevi › *Danas*, *Kursevi*, *Traka stanja* | Neo DOS pokrene `today`, `rate`, `lights` |
+
+Isto kao spisak: 1) SVETLA; 2) zadatak koji kasni i Menjano danas; 3) plava linija; 4) klik na nju; 5) možda uz; 6) DANAS PRAVILA; 7) zeleno kad je sve gotovo; 8) tri stavke menija.
+
+## 4ef. Računanje, jedinice i Danas (25. decembar 2026, runda 58)
+
+Oko 3 minuta u Neo DOS-u; Neo instaliran na disk (DH0: mora da može da se piše).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RACUNAJ 15 % od 2400`, pa `RACUNAJ 10/4` i `RACUNAJ 2^10` | *360*, *2,5* (na engleskom stolu *2.5*), *1024* |
+| 2 | `PRETVORI 5 inca U cm`, pa `PRETVORI 72 F U C` | *5 in = 12,7 cm*, *72 °F = 22,2222 °C* |
+| 3 | `PRETVORI 10 EUR U RSD` | *Nema kursa za EUR* i kako da ga upišeš; ništa se ne skida sa mreže |
+| 4 | `KURS EUR 117,2`, pa `PRETVORI 10 EUR U RSD` i `KURS` | *10 EUR = 1172 RSD*, pa spisak sa tvojim kursom |
+| 5 | Win+Space, ukucaj `2+2*3`, Enter | *= 8 (u isečcima)*; Ctrl+V u Peru ubaci 8 |
+| 6 | `DANAS DODAJ pozovi banku SA DH0:Documents/proba.md`, `DANAS DODAJ kupi hleb`, `DANAS ZAKAČI 2` | `DANAS` pokaže datum, *kupi hleb* zakačeno na vrhu, zadatak za banku sa fajlom i skorašnji rad (slika) |
+| 7 | `DANAS OTVORI 2` | Pero otvori proba.md |
+| 8 | `DANAS GOTOVO 1`, pa `DANAS OČISTI`; restart i opet `DANAS` | gotov zadatak nestane; ostali su tu i posle restarta |
+
+Isto kao spisak: 1) RACUNAJ sa %, decimalama i ^; 2) PRETVORI jedinice; 3) nema kursa; 4) KURS i novac; 5) račun u Win+Space; 6) DANAS sa zadacima; 7) DANAS OTVORI; 8) GOTOVO, OČISTI i restart.
+
+## 4ee. Svi prozori odjednom (25. decembar 2026, runda 57)
+
+Oko 2 minuta na stolu; prvo otvori dva ili tri programa (Pero, Gramofon, Neo DOS).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Win+Tab | sto se zatamni i svaki prozor se pokaže umanjen u mreži, sa imenom ispod; jedan je uokviren (slika) |
+| 2 | Ponovo Win+Tab, pa Win+strelice | okvir pređe na sledeći prozor, pa levo, desno, gore i dole |
+| 3 | Win+Enter | uokvireni prozor dođe napred i pregled se zatvori |
+| 4 | Win+Tab, pa klik na sličicu | taj prozor dođe napred |
+| 5 | Win+Tab, pa sam Win taster | pregled se zatvori, ništa drugo se ne menja |
+| 6 | Alt+Tab | odmah sledeći prozor, bez pregleda (brza promena) |
+| 7 | Traka menija › Prozor › *Svi prozori (Win+Tab)* | Neo DOS pokaže `windows all` i pregled se otvori |
+
+Isto kao spisak: 1) Win+Tab; 2) Win+Tab i Win+strelice; 3) Win+Enter; 4) klik; 5) sam Win taster; 6) Alt+Tab; 7) Prozor › Svi prozori.
+
+## 4ed. Pero mišem: dugmad, Otvori i Sačuvaj kao (25. decembar 2026, runda 56)
+
+Oko 3 minuta; Neo instaliran na disk (DH0: mora da može da se piše).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Neo meni › Programi › *Pero (piši)* | prozor ima traku dugmadi gore: Otvori, Sačuvaj, Kao…, B, Link, Znak, Nađi, Izvoz, Vrati, Ponovi, ? (slika) |
+| 2 | Otkucaj par reči | *Sačuvaj* postane plavo; klikni ga i vrati se |
+| 3 | Klikni *Otvori* | okvir sa dokumentima iz fascikle (.md, .txt, .html); strelice biraju, klik otvara u istom prozoru |
+| 4 | Klikni *Kao…*, otkucaj `proba`, Enter | donja linija pokaže `proba.md`; u Neo DOS-u `DIR DH0:Documents/` ga pokaže |
+| 5 | Označi reč pa klikni *B*, zatim *Vrati* | `**` oko reči, pa opet nestane |
+
+Isto kao spisak: 1) traka dugmadi; 2) Sačuvaj svetli; 3) Otvori; 4) Kao… proba; 5) B i Vrati.
+
+## 4ec. Snap: polovine, četvrtine i rasporedi (25. decembar 2026, runda 55)
+
+Oko 3 minuta na stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Klikni prozor Neo DOS-a, pa Win+levo | zauzme levu polovinu stola (slika) |
+| 2 | Win+gore, pa Win+desno | gornja leva četvrtina, pa gornja desna |
+| 3 | Win+dole, pa dvaput Win+gore | desna polovina, gornja desna četvrtina, pa ceo sto |
+| 4 | Win+dole | nazad gde je bio i kolik je bio |
+| 5 | Traka menija › Prozor › *Raspored: četiri četvrtine* | Neo DOS pokaže `window layout four`; prozori napred zauzmu četvrtine |
+| 6 | `PROZOR UZ DESNO`, pa `PROZOR UZ NAZAD` | desna polovina, pa nazad |
+
+Isto kao spisak: 1) Win+levo; 2) Win+gore i Win+desno; 3) Win+dole i dvaput Win+gore; 4) Win+dole nazad; 5) Prozor › Raspored: četiri četvrtine; 6) PROZOR UZ DESNO i NAZAD.
+
+## 4eb. Meniji koji uče, bez skrivanja (25. decembar 2026, runda 54)
+
+Oko 3 minuta na stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Neo › Računar › Ovaj računar, dvaput | pokrene se svaki put |
+| 2 | Ponovo otvori meni Neo | na vrhu *Omiljeno · složeno za tebe* sa *Ovaj računar*, pa *Uobičajen red (meniji ne uče)*, pa *Sve, uobičajenim redom*: svaka stavka i dalje na svom mestu (slika) |
+| 3 | Klikni *Uobičajen red* | Neo DOS pokaže `menus learn off`; meni je kao uvek |
+| 4 | `MENIJI UCI DA`, pa `MENIJI ISPOCETKA` | učenje se vraća, omiljeno kreće iznova |
+
+Isto kao spisak: 1) Ovaj računar dvaput; 2) meni Neo; 3) Uobičajen red; 4) MENIJI UCI DA i MENIJI ISPOCETKA.
+
+## 4ea. Nazad gde si stao posle nestanka struje (25. decembar 2026, runda 53)
+
+**Zapiši BitLocker ključ pre testa.** Oko 4 minuta; Neo instaliran na disk (DH0: mora da se može pisati).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PERO OTVORI DH0:proba.md`, otkucaj par reči, sačekaj 10 sekundi | ništa se ne vidi; tekst se čuva pored fajla |
+| 2 | Izvuci struju (ili drži dugme za napajanje) bez čuvanja | PC se gasi |
+| 3 | Pokreni Neo ponovo | *Left open last time: 1 documents. SESSION BACK …* (slika) |
+| 4 | `SESIJA` | *DH0:proba.md (cursor at byte …)* |
+| 5 | `SESIJA NAZAD` | Pero se otvara sa rečima koje si kucao i kaže *Brought back text that was not saved* (slika) |
+| 6 | Esc, pa `TYPE DH0:proba.md` | reči su u fajlu; `SESIJA` kaže da je prazna |
+
+Isto kao spisak: 1) PERO OTVORI i kucanje; 2) gašenje; 3) red pri startu; 4) SESIJA; 5) SESIJA NAZAD; 6) Esc i TYPE.
+
+## 4dz. Uradi… i poništavanje umesto pitanja (25. decembar 2026, runda 52)
+
+Oko 3 minuta u Neo DOS-u.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `URADI napiši pismo` | *Opening Quill, a new letter (QUILL LETTER)*, pa Pero pravi `pismo.md` |
+| 2 | `DO play music` | otvara se Gramofon |
+| 3 | `URADI nađi recept` | pokreće se *FIND ALL recept* |
+| 4 | `URADI` | spisak od 22 stvari koje zna |
+| 5 | `PITANJA` | 6 redova: 4 zadržana (diskovi), 2 zamenjena poništavanjem |
+| 6 | `ECHO a > DH0:progdata/probe/x.txt`, pa `PROGDATA REMOVE probe`, pa `UNDO` | bez pitanja; *Moved 1 files … to the Bin*, pa UNDO vraća |
+
+Isto kao spisak: 1) URADI napiši pismo; 2) DO play music; 3) URADI nađi recept; 4) URADI; 5) PITANJA; 6) PROGDATA REMOVE i UNDO.
+
+## 4dy. Realtek LAN (25. decembar 2026, runda 51)
+
+**Zapiši BitLocker ključ pre testa.** Oko 3 minuta, na PC-ju ili kartici sa Realtek RTL8111/8168 (1 GbE) ili RTL8125 (2,5 GbE) priključkom i kablom do rutera. WRX80 nema Realtek LAN; može bilo koji drugi PC koji ga ima.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `NET` | *LAN: 10ec:8168 Realtek RTL8111/8168 1 GbE* (ili *10ec:8125 … 2.5 GbE*) *, MAC …, link up, 1000 Mb/s* (ili 2500) *, address …* (slika) |
+| 2 | `NET PING` | *Reply from <gateway>* |
+| 3 | `DRIVERS MAP` | red za Realtek kaže *Fortress drajver* |
+| 4 | Ako 1 kaže *no link* ili nema adrese | slika `NET` i `BOOTLOG` (potraži *LAN*); model čipa iz Windows Device Manager-a pomaže |
+
+Isto kao spisak: 1) NET; 2) NET PING; 3) DRIVERS MAP; 4) slike ako ne radi.
+
+## 4dx. Brzi USB diskovi preko UAS-a (25. decembar 2026, runda 50)
+
+**Zapiši BitLocker ključ pre testa.** Oko 5 minuta, sa USB 3 diskom ili brzim stikom (većina SSD-ova u USB kućištu i noviji stikovi govore UAS) u plavom USB 3 priključku.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `USB` | red tvog diska kaže *(mass storage, UAS)* ili *(mass storage, Bulk-Only)*; red *Disks set up over UAS since start: 1* kad je UAS korišćen (slika) |
+| 2 | `BOOTLOG`, potraži *stick* | *stick "…", … blocks …, over UAS (USB 3 streams)*; ili *UAS did not work (…); Bulk-Only instead* sa razlogom (slika u oba slučaja) |
+| 3 | `USB BRZINA` | *USB0: <ime>, NNN MB/s (16 MiB za NN ms), UAS sa USB 3 tokovima* (slika; broj kaže koliko su brzi tvoj priključak i disk) |
+| 4 | `DIR USB0:` i kopiraj fajl na njega, pa ga otvori na Windows-u | fajl je ceo |
+| 5 | Restartuj sa `neo.uas=off` dodatim u start liniju (GRUB: E), pa `USB BRZINA` | isti disk sada kaže *Bulk-Only (stari način)*; uporedi MB/s |
+
+Isto kao spisak: 1) USB; 2) BOOTLOG red stick; 3) USB BRZINA; 4) kopiranje i provera na Windows-u; 5) neo.uas=off i ponovo USB BRZINA.
+
+## 4dw. Radni sto na 125 i 150 % (25. decembar 2026, runda 49)
+
+**Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `VELICINA` (ili `SCALE`) | *Veličina radnog stola: 100 %* i izbori 100, 125, 150, 175, 200 |
+| 2 | `VELICINA 125` | sve poraste za četvrtinu; tekst Neo DOS-a, Trake i menija ima ravnomerne poteze (nijedno slovo deblje od suseda); slika |
+| 3 | `VELICINA 150` | sto je 1280 x 720 nacrtan na ceo ekran 1920 x 1080; tekst malo mekan na ivicama ali ravnomeran; slika |
+| 4 | Traka menija › Podešavanja › *Ekran i napajanje*, padajuća lista *Veličina*, izaberi 100 % | vraća se ceo sto |
+| 5 | `VELICINA 150`, pa restart | Neo se ponovo pokrene na 150 % (čuva se u ENVARC:access) |
+| 6 | Traka menija › Podešavanja › Ekran › *Veličina (100, 125, 150 %)* | Neo DOS pokaže `SCALE` |
+
+Isto kao spisak: 1) VELICINA; 2) VELICINA 125; 3) VELICINA 150; 4) Podešavanja › Ekran i napajanje › Veličina; 5) čuva se posle restarta; 6) stavka menija.
+
+## 4dv. LAN tvoje ploče: Marvell AQC113 (25. decembar 2026, runda 48)
+
+**Zapiši BitLocker ključ pre testa.** Oko 5 minuta, sa mrežnim kablom u 10 GbE priključku ploče. **Ovaj drajver je napisan iz činjenica o registrima kartice i nikad nije radio na pravoj kartici** (QEMU nema takvu karticu): svaki red koji ispiše pomaže, i greška.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `BOOTLOG`, potraži red koji počinje sa *LAN:* | *LAN: 1d6a:… Marvell AQtion AQC113 10 GbE at …, MAC …, link up, 1000 (ili 2500, 10000) Mb/s, card firmware x.y.z*; ili *not set up (…)* sa razlogom (slika u oba slučaja) |
+| 2 | `NET` | isti red sa *address 192.168.…/24, gateway …, DNS … (DHCP)*; ili *DHCP: …* sa razlogom (slika) |
+| 3 | `NET PING` | odgovor tvog rutera sa vremenom u ms; ili razlog (slika) |
+| 4 | Izvuci kabl, sačekaj 5 sekundi, vrati ga, pa `NET` | ponovo red sa vezom (slika) |
+
+Isto kao spisak: 1) BOOTLOG red *LAN:*; 2) NET; 3) NET PING; 4) kabl napolje i nazad, pa NET.
+
+## 4du. Test mašina, prvi deo: miš, svi NVMe diskovi, AVX (25. decembar 2026, runda 48)
+
+**Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Brzo klikći po menijima i pomeraj miš minut, pa otkucaj `USB` | miš se nikad ne zaustavi; ako se vidi red *Events found without an interrupt: N*, izgubljeni prekidi su uhvaćeni (pošalji sliku) |
+| 2 | `DISKOVI` | svaki M.2 disk po imenu i veličini; onaj koji Neo koristi kaže *Neo ga koristi kao DH0:*, Windows disk kaže *Neo ga čita* |
+| 3 | `DISKOVI BRZINA` | dva broja u MB/s, *jedna komanda za drugom* i *više komandi odjednom*; drugi je veći (pošalji sliku) |
+| 4 | `PROFILE` | red *Registers kept per program: x87, SSE, AVX (XSAVE, step 502)* (Threadripper ima AVX2, nema AVX-512) |
+| 5 | `BENCH 25D` | *SSE registri sačuvani pri smeni zadataka: da* i *AVX registri sačuvani pri smeni zadataka: da* |
+
+Isto kao spisak: 1) miš i `USB`; 2) DISKOVI; 3) DISKOVI BRZINA; 4) PROFILE; 5) BENCH 25D.
+
+## 4dt. Meni na desni klik u svakom programu (25. decembar 2026, runda 47)
+
+**Zapiši BitLocker ključ pre testa.** Oko 5 minuta, mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Quill-u napiši `neznam predhodno`, desni klik na `neznam` | zaobljen meni sa senkom; *Ispravi ovu reč F7* je crno, *Iseci* i *Kopiraj* sivo; svaka stavka pokazuje svoj taster |
+| 2 | Klikni *Ispravi ovu reč* | postane `ne znam`; poruka *Ispravljeno (F7)* |
+| 3 | Označi reč Shift+strelicama, desni klik na nju, pa *Kopiraj*; desni klik drugde, *Nalepi* | reč se kopira i ubaci |
+| 4 | Otvori meni opet, koristi strelice i Enter; pa ga otvori i pritisni Esc | strelice pale stavke, Enter radi jednu; Esc zatvara samo meni, Quill ostaje |
+| 5 | U Gramofonu desni klik na pesmu, pa *Pusti izabranu* | pesma je izabrana i svira |
+| 6 | U NeoFilm-u desni klik na klip, pa na vremensku liniju | meni klipa (Na traku, Naslov, Vodič...), pa meni linije (Seci ovde, Izbaci deo, Pusti...) |
+| 7 | Desni klik u Neo DOS-u, pa *Kratka pomoć* | Kopiraj red, Nalepi, Opet poslednja, Kratka pomoć, Šta sad?; HELP SHORT se izvrši |
+| 8 | Desni klik na pločicu Sat, pa *Sat sa ciframa*; na pločicu Merač, pa *Domar* | sat se promeni; otvori se Domar |
+| 9 | Stavi pokazivač u Quill i pritisni taster Menu (ili Shift+F10) | isti meni Quill-a otvori se gde je pokazivač |
+
+Isto kao lista: 1) meni u Quill-u; 2) Ispravi ovu reč; 3) Kopiraj i Nalepi; 4) strelice, Enter, Esc; 5) Gramofon; 6) NeoFilm; 7) Neo DOS; 8) pločice Sat i Merač; 9) taster Menu.
+
+## 4ds. Popravke sa tvojih S-178 slika i alati za stranu u Quill-u (25. decembar 2026, runda 46, drugi deo)
+
+**Zapiši BitLocker ključ pre testa.** Oko 5 minuta. Zvuk preko USB zvučnog čipa ploče (ASRock 26ce:0a05) ovde je proveren samo čitanjem koda: QEMU nema takav čip.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SOUND CARDS`, pa `SOUND TEST` sa zvučnicima na zadnjem line out-u | USB zvuk ploče (26ce:0a05) je na spisku kao karta koja svira; čuješ probni ton. Ako ne: `HW USB` i `BOOTLOG sound`, slika |
+| 2 | Klik na X na Neo DOS-u | prozor se zatvori i njegovo dugme nestane sa Trake; Dijana kaže da ga Neo meni › Neo DOS opet otvara |
+| 3 | Neo meni › *Neo DOS* | prozor se vrati, sa svim što je bilo u njemu |
+| 4 | Brzo klikći po svim menijima gore pola minuta | ništa se ne zamrzne; ako se zamrzne, reci koji meni je bio otvoren i da li je stao miš ili tastatura |
+| 5 | U Quill-u: Ctrl+P, pa 1 | mali spisak od deset znakova („ ” – — … € № ° × ©); 1 upiše „ |
+| 6 | U Quill-u sa redovima `# Naslov`: Ctrl+T | *Sadržaj* sa svim naslovima stane na mesto kursora |
+| 7 | U Quill-u: Ctrl+N | oznaka fusnote `[^1]` na kursoru i `[^1]: ` na kraju za njen tekst |
+| 8 | U prozoru Dobrodošli štikliraj *Ne prikazuj na startu*, pa Neo meni › Ponovo pokreni Neo | prozor Dobrodošli ne dolazi; `TOUR WELCOME ON` ga vraća na sledećem startu (obilazak Prvi koraci ima svoju kućicu) |
+
+Isto kao lista: 1) USB zvuk ploče; 2) X zatvara Neo DOS; 3) Neo meni ga vraća; 4) meniji se ne zamrzavaju; 5) znakovi Ctrl+P; 6) sadržaj Ctrl+T; 7) fusnota Ctrl+N; 8) prozor Dobrodošli samo kad hoćeš.
+
+## 4dr. MorphOS runda, prvi deo: TAR i Amiga diskete kao fascikle, Kopiraj link, pravopis u Quill-u (25. decembar 2026, runda 46)
+
+**Zapiši BitLocker ključ pre testa.** Oko 5 minuta. Treba ti stik sa `.tar` fajlom i Amiga slikom diskete `.adf` (Workbench ili bilo koja igra).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `DIR USB0:<fajl>.tar/`, pa `TYPE USB0:<fajl>.tar/<tekst unutra>` | fajlovi i fascikle arhive kao fioka; tekst ispisan |
+| 2 | `DIR USB0:<disk>.adf/`, pa `DIR USB0:<disk>.adf/S` i `TYPE USB0:<disk>.adf/S/Startup-Sequence` | *Disketa <ime> (OFS ili FFS)*, fajlovi; Amiga skripta za start ispisana (slika) |
+| 3 | `LINK COPY PREFS sound`, pa Ctrl+V u polju za tekst | `neo:prefs/sound`; link je u ostavi |
+| 4 | U Quill-u napiši `neznam predhodno`, pogledaj reči | crvene tačkice ispod obe |
+| 5 | Stavi kursor u `neznam` i pritisni F7 | postaje `ne znam`; poruka *Ispravljeno (F7)* |
+
+Isto kao spisak: 1) tar kao fascikla; 2) Amiga disketa kao fascikla; 3) Kopiraj link; 4) crvene tačkice; 5) F7.
+
+## 4dq. Ideje iz GEOS-a: albumi isečaka, pomoćni programi, spajanje pošte, tvoj nivo (25. decembar 2026, runda 45)
+
+Za osvežavanje posle S-178. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, u Neo DOS-u.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ISECCI ALBUM ADD Recepti Sarma`, pa `ISECCI ALBUM ADD Recepti Gibanica`, pa `ISECCI ALBUM` | `Album Recepti sada ima strana: 2.`; spisak pokazuje Recepti sa 2 strane |
+| 2 | `ISECCI ALBUM Recepti 2`, pa `ISECCI ALBUM PICK Recepti 1` i Ctrl+V u polju za tekst | strana 2/2 pokazuje Gibanica; Ctrl+V kuca Sarma |
+| 3 | Restart, `ISECCI ALBUM Recepti` | album je i dalje tu (DH0:system/albums.list) |
+| 4 | `POMOCNI`, pa `POMOCNI kalkulator 2+3`; Neo meni › Alati › Pomoćni programi | spisak od sedam; 5; isti spisak iz menija |
+| 5 | Napravi tabelu `DH0:a.csv` (zaglavlje `ime,prezime,ulica,postanski broj,mesto`) i pismo `DH0:p.txt` sa `Dragi {ime}`; `SPOJI DH0:p.txt WITH DH0:a.csv`, `TYPE DH0:p-1.txt` | jedno pismo po redu, ime upisano |
+| 6 | `SPOJI NALEPNICE DH0:a.csv TO DH0:nalepnice.txt`, `TYPE DH0:nalepnice.txt` | nalepnice po redu Pošte Srbije: ime, ulica, poštanski broj i mesto |
+| 7 | `NIVO KORISNIK POCETNIK`, pa `PREFS`, pa `NIVO KORISNIK SREDNJI` | Početnik pokazuje dvanaest naredbi za početak; PREFS bez stručnih redova; nazad na obično |
+
+Isto kao spisak: 1) albumi; 2) listanje i uzimanje; 3) ostaje posle restarta; 4) pomoćni programi; 5) spajanje pošte; 6) nalepnice; 7) korisnički nivo.
+
+## 4dp. Eye candy bez 3D drajvera i VU metar u Gramofonu (25. decembar 2026, runda 44)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `EFFECTS CALM`, pogledaj donju desnu ivicu prozora | meka senka koja zatamnjuje ono ispod, a ne ravna siva traka (slika) |
+| 2 | `EFFECTS FULL`, otvori dva prozora | dublja senka; prozor iza je malo tamniji |
+| 3 | `NOCNO 2`, pa `NOCNO OFF` | ceo ekran topliji (manje plave), pa normalan; i Traka |
+| 4 | `LUPA 2`, pređi mišem preko sitnog teksta, pa `LUPA OFF` | uokvirena lupa pored strelice pokazuje mesto dva puta veće i prati je |
+| 5 | `CRT ON`, pa `CRT OFF` | Neo DOS prozor dobija linije i zeleni sjaj, ostali prozori ne |
+| 6 | Otvori Gramofon, pusti pesmu | vreme na preklopnim karticama desno od trake; igla VU metra se pomera uz muziku |
+| 7 | Restart (topli) | noćno svetlo, lupa i CRT se vraćaju kako si ih ostavio |
+
+Isto kao spisak: 1) senke sa providnošću; 2) Puno zatamnjuje prozore iza; 3) noćno svetlo; 4) lupa; 5) CRT na Neo DOS-u; 6) preklopne kartice i VU u Gramofonu; 7) ostaje posle restarta.
+
+## 4do. Gramofon u svom prozoru, režim Disk (25. decembar 2026, runda 43)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na stolu, sa zvukom preko HDMI-ja ili zvučnika.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Kopiraj dva ili tri WAV fajla (muzika, bilo koja brzina) u `DH0:Music/` (sa stika: `COPY USB0:<fajl>.wav DH0:Music/`) | fajlovi su tu (`DIR DH0:Music/`) |
+| 2 | Traka menija › Programi › Gramofon › *Gramofon · Disk (prozor)* | prozor sa diskom levo i pesmama sa dužinama desno (slika) |
+| 3 | Strelica dole, Enter | muzika svira; oznaka na disku se vrti, traka i vreme idu |
+| 4 | Razmak, sačekaj, Razmak | muzika staje odmah, pa nastavlja sa istog mesta |
+| 5 | N, pa strelica desno dva puta | sledeća pesma; pa 10 sekundi napred |
+| 6 | Klik na *N sled. >\|* i *[] S stop* | sledeća pesma; pa staje |
+| 7 | F1, Esc, pa F2, Esc | kratka pomoć, pa priručnik preko prozora; Esc zatvara samo njih |
+| 8 | Pusti pesmu, sačekaj 20 s, Esc; otvori Gramofon opet, Enter | nastavlja od otprilike iste sekunde |
+| 9 | `GRAMOFON SKIN CD32`, otvori ga opet | plave i zlatne boje |
+
+Isto kao spisak: 1) WAV fajlovi u DH0:Music/; 2) prozor iz menija; 3) Enter pušta; 4) Razmak odmah pauzira; 5) N i strelice; 6) dugmad; 7) F1 i F2; 8) mesto se pamti; 9) koža.
+
+## 4dn. Priručnik u Peru i NeoFilm-u (25. decembar 2026, runda 42)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 3 minuta, na radnom stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otvori NeoFilm, pritisni F2 | poglavlje preko prozora: *Vodič za korisnika*, pa lekcija; dole red *1-19 / 50* (slika) |
+| 2 | Nekoliko puta strelica dole, pa Razmak | tekst ide za red, pa za stranu |
+| 3 | Esc | zatvara se samo priručnik; NeoFilm ostaje otvoren |
+| 4 | Otvori Pero (Programi › Pero), pa traka menija › Pomoć › *Priručnik ovog programa (F2)* | poglavlje Pera: vodič, referenca, lekcija |
+| 5 | Opet F2 | priručnik se zatvara |
+
+Isto kao spisak: 1) F2 u NeoFilm-u; 2) pomeranje; 3) Esc zatvara samo priručnik; 4) stavka menija Pomoć u Peru; 5) F2 zatvara.
+
+## 4dm. Dugmad NeoFilm-a i procesor (25. decembar 2026, runda 41)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 3 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `FILM ENGINE` | red *Procesor: 24 jezgara, izvoz dobija 23 (jedno ostaje stolu); AVX2 da, AVX-512 ne* (Threadripper 3945WX ima 12 jezgara i 24 niti; zapiši šta piše) |
+| 2 | Otvori NeoFilm, Tab | dugmad ispod prikaza: S seci, Del izbaci, Razmak pusti, T naslov, G vodič, Ctrl+E izvoz (slika) |
+| 3 | Klikni *Razmak pusti*, pa *S seci* na videu | glava ide; video je isečen gde je stala |
+| 4 | Klikni *Ctrl+E izvoz*, Esc, `TYPE DH0:Videos/film.render.sh` | `real_time=-` sa brojem iz reda 1 |
+
+Isto kao spisak: 1) jezgra i vektori; 2) dugmad; 3) dugmad puštaju i seku; 4) sva jezgra osim jednog u redu za izvoz.
+
+## 4dl. Naslovi i miš u NeoFilm-u (25. decembar 2026, runda 40)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na radnom stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `VIDEO TITLE` | šest vrsta, poslednja *vhs Yugo VHS* |
+| 2 | `VIDEO TITLE VHS CIR Leto u Beogradu`, pa `TYPE DH0:Videos/titles/vhs-cir-leto-u-beogradu.ass` | *Лето у Београду* ćirilicom i red *PLAY ▶* (slika) |
+| 3 | `FILM LEVEL FULL`, otvori NeoFilm, pritisni T | pravljenje naslova sa 1 do 6 (slika) |
+| 4 | 1, otkucaj *Srećna slava*, Enter | naslov ide u klipove i na T na mestu glave; prikaz ga pokazuje |
+| 5 | T, 6, Tab, otkucaj *Ljubav*, Enter | drugi naslov, zapisan ćirilicom (`vhs-cir-ljubav.ass`) |
+| 6 | Klikni na klip levo, pa na traku V oko 10 s | klip je izabran; glava skače na klik i izabrana je V |
+| 7 | Po želji: na Windows-u pusti video sa .ass u mpv-u (`mpv video.mp4 --sub-file=…`) | žuta VHS slova dole levo i PLAY gore levo |
+
+Isto kao spisak: 1) šest vrsta; 2) VHS ćirilicom; 3) T otvara pravljenje; 4) naslov na T; 5) ćirilica u prozoru; 6) miš; 7) mpv.
+
+## 4dk. NeoFilm vodi i zna motor (25. decembar 2026, runda 39)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 6 minuta, na radnom stolu. Zadrži videe i WAV iz 4dj u `DH0:Videos/` i `DH0:Music/`.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `FILM ENGINE` | *NeoFilm video motor: Intel Arc B580*; dekodiranje oneVPL / VA-API, kodiranje oneVPL (QSV); *Izvoz: na Intel Arc B580, AV1* (slika) |
+| 2 | `FILM ENGINE CPU`, pa `FILM ENGINE AUTO` | prvo FFmpeg i SVT-AV1 na procesoru, pa opet kartica |
+| 3 | `FILM LEVEL GUIDED`, otvori NeoFilm | traka naslova piše *Vođeno* i *motor: Intel Arc B580, AV1*; birač vodiča 1, 2, 3 se otvara sam (slika) |
+| 4 | 1 *Iseci dosadni deo*: prati narandžastu traku (Enter na video, Tab, strelice, S, strelice, S, Levo, Del) | traka sama ide dalje na svakom koraku; na kraju *Vodič je gotov. Bravo!* |
+| 5 | G, 3 *Muzika ispod govora*: Enter na video, Enter na muziku, M | traka se završava; traka A piše *A-*; opet M vraća *A* |
+| 6 | G, 2 *Dodaj naslov*: Tab, desna strelica dva puta, Tab, Enter na naslov, Tab, Razmak | naslov na T na 2 s, na prikazu dok glava prolazi; vodič se završava |
+| 7 | Ctrl+E, Esc, pa `TYPE DH0:Videos/film.render.sh` i `TYPE DH0:Videos/film.mlt` | red za `melt` sa `vcodec=av1_qsv`; u .mlt filter `volume` sa gain 0.25 na *music* (kad je M uključen). Po želji: na Windows-u otvori .mlt u Shotcut-u i proveri da je muzika tiša |
+| 8 | F1 | novi red *G vodič korak po korak; M stišava muziku ispod govora* |
+
+Isto kao spisak: 1) FILM ENGINE na Arc-u; 2) CPU i nazad; 3) vođeni nivo otvara birač; 4) vodič 1; 5) vodič 3 i M; 6) vodič 2; 7) red za izvoz i filter jačine; 8) pomoć.
+
+## 4dj. Sopstveni prozor NeoFilm-a (25. decembar 2026, runda 38)
+
+Za update S-177. **Zapiši BitLocker ključ pre testa.** Oko 8 minuta, na radnom stolu. Prvo stavi jedan ili dva kratka videa u `DH0:Videos/` i WAV u `DH0:Music/` (COMEOVER WINDOWS ili USB fleš).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `VIDEO TITLE SLAVA Srećna slava`, pa Neo meni › Programi › Slike i znanje › NeoFilm | taman prozor: levo klipovi sa dužinama, prikaz, trake V i A (slika) |
+| 2 | Enter na video, Dole, Enter na muziku | delovi na V i A, dugi koliko klipovi |
+| 3 | `FILM LEVEL FULL`, opet otvori NeoFilm, Enter na naslov | traka T sa naslovom; kad je glava na njemu, prikaz pokazuje *Srećna slava* |
+| 4 | Tab, desna strelica pet puta, S; pa Del | video isečen na 5 s; Del izbacuje deo i praznina se zatvara; Ctrl+U ga vraća |
+| 5 | F1, pa Esc | tasteri; Esc zatvara samo pomoć |
+| 6 | Ctrl+E, zatvori sa Esc, pa `TYPE DH0:Videos/film.mlt` | poruka *Izvezeno*; fajl je MLT XML; otvori ga u Shotcut-u na Windows-u (kopiraj `DH0:Videos/` sa klipovima) |
+| 7 | `FILM LOOK SIMPLE OFF`, otvori NeoFilm | svetle boje stola |
+
+Isto kao spisak: 1) prozor; 2) klipovi na trakama; 3) traka naslova; 4) rez, izbacivanje, poništavanje; 5) pomoć; 6) izvoz za Shotcut; 7) običan izgled.
+
+## 4di. Zvuk Arene 22 ima prednost (25. decembar 2026, runda 37)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 4 minuta, sa USB zvukom WRX80 (zvučnici ili slušalice).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ZVUKIGRE` | podešavanje i red *Igra ima prednost: …* |
+| 2 | `ZVUKIGRE PROBA` | tri pucnja: levo, ispred, desno, sa USB zvuka |
+| 3 | Igraj Arenu 22 minut; usput klikni menije i prozore koji imaju zvuk stola | zvuk igre nikad ne nestaje i ne secka zbog zvuka stola; zvuci stola ćute dok igra svira |
+| 4 | Zatvori igru, sačekaj 2 s, `SOUND CHIME` | zvono opet svira |
+
+Isto kao spisak: 1) red u ZVUKIGRE; 2) proba na USB-u; 3) zvuk igre prvi; 4) zvuci stola se vraćaju.
+
+## 4dh. Soba crta brzim putem, SOBA CRTAJ (25. decembar 2026, runda 36)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 4 minuta, na radnom stolu i u Neo DOS-u.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SOBA CRTAJ` | *Soba crta: SIMD (AUTO)*, pet načina (SOFT, FAST, SIMD, GLES, VULKAN; poslednja dva *još ne*) i *SIMD na ovom procesoru* |
+| 2 | `SOBA`, pa brzo strelice levo i desno | plava pločica odmah prati, bez zaostalih plavih pločica i iscepanih predmeta (slika) |
+| 3 | `SOBA CRTAJ SOFT`, `SOBA`, iste strelice | ista soba; na Threadripper-u razlika u brzini možda se ne vidi |
+| 4 | `SOBA CRTAJ AUTO`, pa `BENCH ROOM` | redovi BENCH 25D i *Brza slika ista kao puna: da* |
+
+Isto kao spisak: 1) SOBA CRTAJ; 2) izbor u Sobi se pomera čisto; 3) SOFT crta isto; 4) BENCH ROOM i provera.
+
+## 4dg. SIMD put Sobe i SSE u programima (25. decembar 2026, runda 35)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 3 minuta, u Neo DOS-u.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `BENCH 25D` | tri reda: obično, *brzo, sprajtovi i kopija piksel po piksel*, *brzo, sprajtovi i SIMD kopija*, svaki sa slikama u sekundi i koliko puta brže od običnog (slika: brojevi Threadripper-a) |
+| 2 | Pogledaj red *SIMD na ovom procesoru* | *SSE2 (AVX2 off)* na Threadripper-u (AVX2 se uključuje sa XSAVE, korak 502) |
+| 3 | Pogledaj *SSE registri sačuvani pri smeni zadataka* | *da* |
+| 4 | Koristi sto nekoliko minuta (prozori, Neo DOS, Soba) | ništa se ne zamrzava i ne pada (programi sada smeju da koriste SSE2; sistem čuva registre svakog) |
+
+Isto kao spisak: 1) BENCH 25D tri brzine; 2) SIMD nivo; 3) SSE sačuvan; 4) sto ostaje miran.
+
+## 4df. Pero: izvoz, naslovi, jako i link iz prozora (25. decembar 2026, runda 34)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na radnom stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Peru napiši `# Uvod`, red, `## Drugi deo`, red; pa Ctrl+O | okvir sa *Uvod* i, uvučeno, *Drugi deo*; Dole i Enter vode kursor tamo (slika) |
+| 2 | Označi reč (Shift+strelice), Ctrl+B | `**` sa obe strane; kad kursor napusti red reč je plava |
+| 3 | Označi reč, Ctrl+K, otkucaj adresu | `[reč](adresa)` sa kursorom u zagradi |
+| 4 | Ctrl+E, pa P | okvir sa P, E, H; pa beleška *Izvezeno: PDF*; PDF je pored fajla (otvori ga na Windows-u) |
+| 5 | Ctrl+E, pa E | .epub pored fajla |
+
+Isto kao spisak: 1) naslovi; 2) jako; 3) link; 4) PDF; 5) EPUB.
+
+## 4de. Pero: zamena, reči, miš, meni (25. decembar 2026, runda 33)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na radnom stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Traka menija › Programi › *Pero (piši)* | prozor Pera sa `Beleska.md` (prvi put prazan) |
+| 2 | Otkucaj `mama i tata i baba`, pa Ctrl+F, otkucaj ` i `, Tab, otkucaj ` & `, Ctrl+A | tekst postaje *mama & tata & baba*; beleška *Zamenjeno: 2* (slika) |
+| 3 | Ctrl+U | zamena se vraća u jednom koraku |
+| 4 | Ctrl+Levo i Ctrl+Desno | kursor skače reč po reč |
+| 5 | Klik u sred reči; Shift+klik dalje | kursor ide gde si kliknuo; Shift+klik označava do tamo |
+
+Isto kao spisak: 1) Pero iz menija; 2) zameni sve; 3) poništi; 4) skokovi po rečima; 5) miš.
+
+## 4dd. Pero: označi, kopiraj, poništi, traži (25. decembar 2026, runda 32)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na radnom stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PERO OTVORI DH0:Documents/proba.md`, otkucaj `jedan dva tri`, pa tri puta Shift+Levo | *tri* je označeno svetloplavo (slika) |
+| 2 | Ctrl+C, Home, Ctrl+V | *tri* je nalepljeno na početak; mala beleška kaže *Kopirano.* |
+| 3 | Ctrl+U, pa Ctrl+R | nalepljeno nestaje (*Poništeno.*), pa se vraća (*Vraćeno.*) |
+| 4 | Ctrl+F, otkucaj `dv`, Enter | žuti red za traženje; *dv* u *dva* je označeno; Esc završava traženje, prozor ostaje |
+| 5 | Ctrl+A, pa otkucaj `x` | ceo tekst postaje *x*; Ctrl+U ga vraća |
+| 6 | Ctrl+C na redu u Peru, pa Ctrl+V u Neo DOS-u | isti tekst u Neo DOS-u (jedna ostava) |
+
+Isto kao spisak: 1) označi; 2) kopiraj i nalepi; 3) poništi i vrati; 4) traži; 5) označi sve i kucaj; 6) jedna ostava sa Neo DOS-om.
+
+## 4dc. Soba 2.5D i BENCH 25D (25. decembar 2026, runda 31)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta, na radnom stolu; prvo stavi nekoliko fajlova u DH0:Documents/ (.md, .jpg, .wav, video, fasciklu).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Traka menija › Prikaz › Radna površina › *Soba 2.5D* (ili `SOBA` u Neo DOS-u) | prozor *Room*: dva zida, drveni pod, pirotski ćilim, sto sa Galaksijom; tvoji fajlovi kao predmeti (sveska, ram, ploča, rolna filma, kutija) (slika) |
+| 2 | Strelice, pa klik na drugi predmet | plava pločica ispod izabranog; donji red kaže ime i vrstu |
+| 3 | Izaberi svesku (.md ili .txt), Enter | ravan prozor Pera sa tekstom; Esc ga zatvara i Soba se vraća |
+| 4 | Izaberi kutiju (fasciklu), Enter; pa Backspace | fascikla kao soba; Backspace vraća gore |
+| 5 | F (ili Esc) | prozor se zatvara; Neo DOS kaže *Nazad na ravan sto* |
+| 6 | `BENCH 25D SAVE`, pa `BENCH 25D` | *faza 1 (softver) … slika u sekundi (… ms po slici)*; drugi put piše *Ranije:* sa prvim rezultatom (slika: broj Threadripper-a) |
+| 7 | `HELP SOBA`, `PRIRUCNIK SOBA`, `UCI SOBA` | kratka pomoć, poglavlje, tri koraka lekcije |
+
+Dok je Soba otvorena Neo DOS je čeka. Isto kao spisak: 1) otvori Sobu; 2) biraj; 3) tekst u Peru i nazad; 4) fascikla i nazad gore; 5) F; 6) BENCH 25D; 7) pomoć, priručnik, lekcija.
+
+## 4db. Prozor Pera, pomoć, priručnik i lekcija (25. decembar 2026, runda 30)
+
+Za sledeći apdejt. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta, na radnom stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Neo DOS-u: `PERO OTVORI DH0:Documents/proba.md` (EN `QUILL OPEN`) | prozor *Quill*, prazan, dole *proba.md  Markdown  red 1  reči 0* |
+| 2 | Otkucaj `# Moj dan`, Enter, `- **jutro** kafa`, Enter, `- veče`, pa nekoliko srpskih slova (č ć š ž đ) | tekst se pojavljuje; kad kursor napusti red oznake nestanu: naslov plav i podvučen, stavke sa tačkom, *jutro* plavo (slika) |
+| 3 | Strelice, Home, End, Backspace | kursor se pomera; Backspace briše jedno slovo, i srpsko |
+| 4 | F1 | okvir sa tasterima u prozoru; bilo koji taster ga zatvara |
+| 5 | Esc | prozor se zatvara; Neo DOS kaže *Sačuvano* i broj reči; `TYPE DH0:Documents/proba.md` pokazuje tekst sa oznakama |
+| 6 | `PERO IZVEZI DH0:Documents/proba.md PDF` | PDF pored njega (otvori ga na Windows-u) |
+| 7 | `HELP PERO`, `PRIRUCNIK PERO` | kratka pomoć; poglavlje sa vodičem i referencom |
+| 8 | `UCI PERO`, pa uradi svaki korak i otkucaj `UCI PERO PROVERI` | četiri koraka, *Odlično* posle svakog, *Ispod haube* na kraju |
+
+Dok je prozor otvoren Neo DOS ga čeka. Isto kao spisak: 1) otvori; 2) piši, oznake skrivene; 3) tasteri za kursor; 4) F1; 5) Esc čuva; 6) PDF; 7) pomoć i priručnik; 8) lekcija.
+
+## 4cz. Objekti Neo Kit-a u pravom prozoru (25. decembar 2026, runda 29)
+
+Za sledeće osvežavanje. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta, na radnom stolu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Neo DOS-u: `UI OBRIŠI` (EN `UI CLEAR`), `UI NOVI check Zvuk`, `UI NOVI slider`, `UI SET 1 value 40`, `UI NOVI button U redu`, `UI PROZOR Probni` | prozor *Probni* sa *[ ] Zvuk*, plavom trakom na 40 % i dugmetom *U redu* (fotografija) |
+| 2 | Klikni *Zvuk*, pa dva puta Tab i strelicu desno | *[x] Zvuk*; okvir klizača postaje plav i traka raste |
+| 3 | Klikni *U redu* (ili Esc) | prozor se zatvara; Neo DOS kaže *Prozor je zatvoren*; `UI SPISAK` pokazuje nove vrednosti |
+| 4 | `OPROGRAMU neodos PROZOR` (EN `ABOUT neodos WINDOW`) | prozor O programu za Neo DOS na stolu: ime, verzija, na čemu je zasnovan, licenca, autori, *Uputstvo*, *U redu* (fotografija) |
+
+Dok je prozor otvoren, Neo DOS čeka na njega (kao dijalog). Isto kao spisak: 1) prozor od objekata; 2) klik, Tab, strelice; 3) U redu ili Esc ga zatvara; 4) O programu kao prozor.
+
+## 4cy. HDMI zvuk i prekidač za izlaz zvuka (25. decembar 2026, runda 28)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta, sa monitorom na HDMI-ju Arc karte (zvučnici monitora uključeni), zvučnicima na zelenom jacku pozadi i slušalicama napred.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ZVUK IZLAZ` (EN `SOUND OUT`) | *Izlaz zvuka: ...* i svako USB podešavanje zvuka ploče sa tim kuda ide (zvučnici, slušalice); fotografija molim, ona kaže koje jackove ima Realtek most |
+| 2 | `ZVUK IZLAZ SLUŠALICE`, pa `SOUND TEST` | *Zvuk prelazi na izabrani izlaz.*, pa zvonce u slušalicama |
+| 3 | `ZVUK IZLAZ ZVUČNICI`, pa `SOUND TEST` | zvonce iz zvučnika |
+| 4 | Win+A, klik na *Zvuk: slušalice*, pa *Zvuk: zvučnici* | isto kao 2 i 3, iz Brzog panela |
+| 5 | `ZVUK IZLAZ HDMI`, pa `SOUND TEST` | *Zvuk ide na monitor preko HDMI-ja*, pa zvonce iz zvučnika monitora; ili *HDMI zvuk sa grafičke karte nije nađen*, i zvuk ostaje na zvučnicima |
+| 6 | Restartuj Neo, pa `ZVUK IZLAZ` | izbor je i dalje tu (ENVARC:soundout) |
+| 7 | `BOOTLOG sound` (ili `SOUND`) | redovi *HDMI sound: output A is HDMI ...*, *card 8086:e20b audio part on* i *codec 8086:281e (Intel HDMI)* na kontroleru 8086:e2f7, *Sound out: HDMI or DisplayPort (the monitor)*; fotografija molim, šta god piše |
+| 8 | Samo ako se slika pokvarila na startu (crno, treperi): restart, u loaderu pritisni E i dodaj `neo.hdmi=off` | Neo se pokreće bez diranja karte; javi mi, sa fotografijom BOOTLOG sound |
+
+Ako 2 ili 3 ne da zvuk ili SOUND kaže *output not moved*, pošalji BOOTLOG usb i fotografiju reda 1. Ako HDMI zakaže, zvučnici i prednji jack i dalje rade: `ZVUK IZLAZ ZVUČNICI` ili `SLUŠALICE`, a zvuk koji HDMI ne odsvira sam prelazi na USB kartu.
+
+Isto kao spisak: 1) ZVUK IZLAZ; 2) slušalice; 3) zvučnici; 4) Brzi panel; 5) HDMI zvuk; 6) ostaje posle restarta; 7) fotografija BOOTLOG sound; 8) neo.hdmi=off samo ako se slika pokvarila.
+
+## 4cw. Spiskovi, lampice, boje, VERSION biblioteke (24. decembar 2026, runda 26)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `UI CLEAR`, `UI NEW list`, `UI TEXT 0 Zemun|Čukarica|Banovo brdo|Ćirilica`, `UI SLOŽI 0`, `UI SHOW 20` | redovi *Banovo brdo, Čukarica, Ćirilica, Zemun*, `>` pred prvim, `^` u uglu (fotografija) |
+| 2 | `UI DODAJ 0 Dorćol`, `UI POMERI 0 5 1`, `UI SLOŽI 0 DOLE` | posle pomeranja *Dorćol* je prvi; posle SLOŽI DOLE prvi je *Zemun* |
+| 3 | `UI NEW colorpicker`, `UI BOJA 1 KILIM 1`, `UI KILIM` | *#A3201C*; osam boja ćilima sa srpskim imenima |
+| 4 | `UI NEW lamp`, `UI TEXT 2 Mreža`, `UI SET 2 state 3`, `UI SHOW 20` | `(!) Mreža`, oblik a ne samo boja |
+| 5 | `VERSION intuition.library`, pa `VER DOS` | *neo-ui.library 0.1.0 (i kao: intuition.library)*; VER DOS i dalje pokazuje Neo DOS 0.7 |
+
+Isto kao spisak: 1) složi spisak; 2) dodaj, pomeri, složi nadole; 3) boje ćilima; 4) lampica sa oblikom; 5) VERSION biblioteke.
+
+## 4cv. Jedan prozor O programu (24. decembar 2026, runda 27)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `OPROGRAMU neodos` (EN `ABOUT neodos`) | okvir: *Neo DOS · O programu*, red sa verzijom, na čemu je, licenca, autori i prevodioci, *Uputstvo*, dugme U redu (fotografija) |
+| 2 | `LANG SR`, pa `OPROGRAMU talas` | isti prozor na srpskom za Talas |
+| 3 | `OPROGRAMU nista` | *OPROGRAMU <program>; HELP PROGRAMS pokazuje koji postoje.* |
+
+Isto kao spisak: 1) OPROGRAMU neodos; 2) isto za Talas; 3) nepoznato ime.
+## 4da. Arena 22 sa zvukom i biblioteka 2.5D (25. decembar 2026, koraci 796 i 797)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta. Na WRX80 sa Arc B580; zvuk kroz USB karticu ploče (ALC1220) i, ako imaš, slušalice.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Neo DOS-u `ZVUKIGRE` | *Zvuk igara: zvučnici, glasnoća 70 %.* |
+| 2 | `ZVUKIGRE PROBA` sa zvučnicima | tri kratka pucnja: levo, ispred, pa desno; red se završava sa *Playing a stereo mix …* |
+| 3 | `ZVUKIGRE SLUSALICE`, stavi slušalice, ponovo `ZVUKIGRE PROBA` | levi pucanj je jasno u levom uvu, desni u desnom, srednji u glavi; zapiši da li deluje šire nego na zvučnicima |
+| 4 | Podešavanja › **Korisnik i profili**: dugmad *Zvuk igara* i klizač *Glasnoća igara* | dugmad pokazuju *Slušalice*; pomeri klizač na 40 i nazad; `ZVUKIGRE` u Neo DOS-u pokazuje isto |
+| 5 | Traka menija › Programi › **Igre i odličja** › *Arena 22: Prvi dan*, Enter | naslov, pa runda 1; iza starog grada preko reke meka plava brda (Voxel Space); fotografija |
+| 6 | Pucaj sa **Space**, pa **klikni** negde na pod | svaki pucanj zvuči; klik okreće robota ka tački ispod miša i puca |
+| 7 | Pogodi kontejner sa leve strane, pa jedan sa desne | udarci i lom dolaze sa te strane; dron koji padne je meka eksplozija tamo gde je bio |
+| 8 | Pusti da te dron dodirne | zujanje; robot treperi |
+| 9 | Pritisni **M** tri puta | Dijanina rečenica dole: *Zvuk: slušalice (M)*, *Zvuk: isključen (M)*, *Zvuk: zvučnici (M)*; isključen je zaista tih |
+| 10 | Završi rundu 1 | četiri note naviše kad se runda dobije; odličje dodaje dve svetle note |
+| 11 | Izađi iz igre, pa `ARENA22 BENCH` | red sa slikama, pa *Zvuk: 10 miksova svih 8 zvukova za N ms*; zapiši oba broja ovde |
+| 12 | `ZVUKIGRE ISKLJUCENO`, ponovo pokreni igru, pucaj | tišina; zatim `ZVUKIGRE ZVUCNICI` |
+
+Isto kao spisak: 1) ZVUKIGRE; 2) PROBA na zvučnicima; 3) PROBA na slušalicama; 4) dugmad i klizač u Podešavanjima; 5) brda; 6) Space i klik koji nišani; 7) zvuci sleva i zdesna; 8) zujanje kad te pogode; 9) M tri puta; 10) note runde; 11) BENCH sa mikserom; 12) ISKLJUCENO je tiho.
+
+## 4cz. Arena 22: Prvi dan i Neo odličja (24. decembar 2026, koraci 1378 i 1379)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 20 minuta (jedan ceo dan igre). Na WRX80 sa Arc B580 na 1920 x 1080.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Neo DOS-u `ODLICJA` (ili `TROPHY`) | deset odličja Prvog dana, sva sa tačkom i savetom, jedno kao znak pitanja (tajno); brojevi 0 bronza, 0 srebro, 0 zlato, 0 platina; prekidač Tiho |
+| 2 | Traka menija › **Programi** › **Igre i odličja** › *Arena 22: Prvi dan* | prozor *Arena 22*: naslov, Beograd na vodi 2126, tri robota (Vrabac, Lala, Puž); fotografija |
+| 3 | Sačekaj 6 sekundi bez tastera | demo igra sam (*DEMO* gore); bilo koji taster vraća naslov |
+| 4 | Izaberi **3** (Puž), Enter | runda 1: šetalište pored Save, čamci, staklo, lampe, kiosci, kontejneri; robot i četiri drona; fotografija |
+| 5 | Strelice (ili W A S D) i **Space**; pogodi kontejner nekoliko puta | robot se kreće i puca; kontejner dobije pukotine, pa padne u ruševinu sa krhotinama; staklo pada od jednog pogotka |
+| 6 | Pritisni **H** jednom | Dijanin savet dole (ovaj dan neće dati *Dijana je ponosna*) |
+| 7 | Pritisni **Esc**, pa **Enter** | Pauza, pa igra ide dalje |
+| 8 | Završi rundu 1, izaberi **2**, pa u rundi 2 probaj **Ctrl+Space** (ili X) | nadogradnje: Oklop, Drugo oružje, Brzina; Dijanin savet se menja sa strelicama; drugo oružje je talas koji ruši sve oko robota |
+| 9 | Završi dan (runda 3) | kartica sa pričom, pa *Odličja Prvog dana* sa ikonom, imenom i rečenicom svakog; Esc zatvara prozor |
+| 10 | Nazad u Neo DOS-u, pa klikni na **karticu** gore desno | redovi *Odličje: …* za ono što si osvojio; jedna kartica sa ikonom (Tiho: samo jedna u ovom satu); na klik Dijana izgovori rečenicu odličja; fotografija |
+| 11 | `ARENA22 BENCH` | oko 300 slika, slika u sekundi i vreme prve slike; upiši brojeve ovde |
+| 12 | `ODLICJA EXPORT TO USB0:odlicja.txt` (stik u računaru), pa Podešavanja › **Korisnik i profili** › Odličja **Isključeno** i nazad **Tiho** | fajl na stiku (otvori ga na Windows-u: običan tekst); prekidač se menja; `ODLICJA` posle restarta Nea i dalje nabraja odličja |
+
+Isto kao spisak: 1) ODLICJA pre; 2) igra iz menija Programi; 3) demo; 4) runda 1 sa Pužem; 5) kretanje, pucanje, kontejner pada; 6) savet; 7) pauza; 8) nadogradnja i drugo oružje; 9) kraj dana i odličja; 10) kartica i Dijana; 11) brojevi BENCH-a; 12) izvoz, prekidač u Podešavanjima, posle restarta.
+
+## 4cu. Meniji po grupama, Više opcija i Podešavanja sa ikonicama (24. decembar 2026, koraci 1375 do 1377)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Traka menija › **Neo** | gore O sistemu, Neo DOS, Podešavanja…; pa sedam grupa sa „›” (Računar do Alati); dole Ponovo pokreni Neo, Odjavi se…, Laku noć, Više opcija…; fotografija |
+| 2 | Neo › klik na **Diskovi** | podmeni se otvara u stranu (Diskovi i stikovi, Particije, …); klik na *Particije* pokreće `PART` u Neo DOS-u |
+| 3 | Traka menija › **Prikaz**, pa **Programi**, pa **Pomoć** | Prikaz: Izgled, Izaberi izgled…, Jezik i šest grupa; Programi: Gramofon, Pisanje i brojevi, Slike i znanje, Uređaji; Pomoć: četiri naslova sa stavkama ispod, bez podmenija |
+| 4 | Drži **desno dugme** na naslovu Neo, pređi preko *Mreža*, pa pusti na *Wi-Fi* | Amiga način: podmeni se otvori dok držiš, Wi-Fi se pokrene |
+| 5 | Neo › **Podešavanja…** (ili Neo start meni › Podešavanja) | prozor sa devet ikonica: Izgled, Zvuk, Mreža, Jezik i tastatura, Ekran i napajanje, Uređaji, Korisnik i profili, Privatnost, Meniji; fotografija |
+| 6 | Klik na **Izgled**, pa na *Efekti › Puno*, pa *Sat › Brojevi* | dugme postaje zeleno, efekti i sat se promene odmah; prozor ostaje napred |
+| 7 | **< Sve**, pa **Jezik i tastatura**, pa *Tastatura* (padajuća lista) › Srpska ćirilica | lista se otvori ispod, izbor se primeni; `GETENV kbd` u Neo DOS-u kaže srcyr |
+| 8 | Bilo koji meni › **Više opcija…** | Podešavanja › Meniji: Raspored, Stručne stavke, Imena komandi, Prečice, Podmeni se otvara, Omiljeno na vrhu (klizač), Grupe menija; desno kvačice za grupe |
+| 9 | Uključi **Stručne stavke**, pa otvori Neo › Diskovi | na dnu podmenija *Spas tabele particija* |
+| 10 | Klikni **Ravna lista**, pa otvori Neo | sve grupe sa naslovima u kolonama, bez podmenija; vrati na *Grupe* |
+| 11 | Skini kvačicu sa **Alati**, otvori Neo | grupa Alati je nestala; vrati kvačicu |
+| 12 | Tri puta Neo › Diskovi › Brzina diskova, pa otvori Neo | na vrhu naslov *Omiljeno* i *Brzina diskova* |
+| 13 | U Neo DOS-u `MENU`, pa `MENU SET NAMES ON`, pa otvori Neo › Diskovi | spisak podešavanja i 21 grupa; posle toga *Particije (PART)* sa imenom komande |
+| 14 | Restartuj Neo (Neo › Ponovo pokreni Neo) | podešavanja menija ostaju (čuva ih ENVARC:); brojač omiljenih kreće od nule |
+
+Isto kao lista: 1) meni Neo po grupama; 2) podmeni Diskovi; 3) Prikaz, Programi, Pomoć; 4) desno dugme po Amiga načinu; 5) Podešavanja sa ikonicama; 6) Efekti i Sat iz prozora; 7) padajuća lista Tastatura; 8) Više opcija…; 9) stručne stavke; 10) ravna lista; 11) sakrivena grupa; 12) Omiljeno na vrhu; 13) MENU i imena komandi; 14) posle restarta.
+
+## 4ct. Objekti iz Neo BASIC-a, Tab, Alt+Tab (24. decembar 2026, runda 25)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Na stolu otvori dva prozora (Neo DOS i Podešavanja), pa nekoliko puta **Alt+Tab** | svaki pritisak donosi sledeći prozor napred, kao Win+Tab |
+| 2 | Drži Alt i pritisni Shift, pusti | raspored tastature se i dalje menja (Alt+Shift), Alt+Tab ga nije pokvario |
+| 3 | `UI CLEAR`, `UI NEW group`, `UI NEW slider IN 0`, `UI NEW button IN 0 Sada`, pa `UI TASTER TAB`, `UI TASTER DESNO`, `UI SHOW 12` | *Fokus: #1 slider value=1*; klizač je nacrtan sa uglastim zagradama `< >` |
+| 4 | `BASIC g=NEWOBJECT("group"):s=NEWOBJECT("slider",g):SETATTR s,"value",40:DOS "UI SHOW 10"` | okvir sa klizačem popunjenim oko 40 % |
+
+Isto kao spisak: 1) Alt+Tab; 2) Alt+Shift i dalje menja raspored; 3) Tab i strelice u UI; 4) objekti iz Neo BASIC-a.
+
+## 4cs. Neo BOOPSI i OTVORIBIBLIOTEKU (24. decembar 2026, runda 24)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta. Ovo je alat za one koji pišu programe; prozor na stolu dolazi kasnije.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `KLASE` (EN `CLASSES`), pa `KLASE slider` | 12 klasa sa Amiga imenima; atributi klizača sa vrstom |
+| 2 | Red vožnje iz docs/NEO-BOOPSI.md, odeljak 6, red po red | posle `UI SHOW` okvir sa *Sat*, trakom i *14* ispod; `UI SET 3 value 99` zadrži 23 (fotografija) |
+| 3 | `UI TEXT 2 Час поласка`, pa `UI SHOW` | prozor je sam širi, ćirilični natpis staje |
+| 4 | `OTVORIBIBLIOTEKU intuition.library 0.1`, pa `LIBSTAT` | *neo-ui.library 0.1.0 otvorena (i kao: intuition.library)*; LIBSTAT pokazuje *Otvorena: neo-ui.library 0.1.0* |
+| 5 | `OTVORIBIBLIOTEKU neo-zip 2.0` | *je starija od tražene 2.0* |
+
+Isto kao spisak: 1) KLASE; 2) red vožnje; 3) ćirilični natpis; 4) OTVORIBIBLIOTEKU i LIBSTAT; 5) prenova verzija.
+
+## 4cr. Saveti za programe sa Windowsa, dvojezična prva strana, tamno Svetlo okno (24. decembar 2026, runda 23)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PRELAZAK WINDOWS PROBA` | posle plana: *Programi sa ovog Windowsa i Neo program za svaki*, po jedan red za svaki program koji Neo zna u Program Files (Office, Firefox, VLC, 7-Zip, GIMP...) sa naredbom za probu (fotografija) |
+| 2 | `POCETAK` (EN `STARTER`) | prvi redovi su odjednom na srpskoj latinici, srpskoj ćirilici i engleskom; pitanje 1 nudi sr, cyr, en ili oba |
+| 3 | `SETENV SAVE look bright`, pa `SVETLO TAMNO UKLJ` (EN `BRIGHT DARK ON`) | isti izgled sa tamnim panelima i svetloplavim akcentom (fotografija); `SVETLO TAMNO ISKLJ` vraća svetle panele |
+
+Isto kao spisak: 1) saveti za programe u PRELAZAK; 2) POCETAK na tri pisma; 3) SVETLO TAMNO uklj i isklj.
+
+## 4cq. Tastature sa Windowsa, manja slika za start (24. decembar 2026, runda 22)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `TASTATURA SA WINDOWSA PROBA` (EN `KEYMAP FROM WINDOWS PRETEND`) | tastature koje je tvoj Windows imao (na primer *srpska latinica*, *srpska ćirilica*, *engleska (SAD)*) i Neo raspored za svaku; ništa se ne menja (fotografija) |
+| 2 | `TASTATURA SA WINDOWSA` | isti spisak, pa *Tastatura: SR* (ili prva nađena); sa dve ili više: *Alt+Shift menja raspored kao na Windowsu* |
+| 3 | Pritisni Alt+Shift i otkucaj nekoliko slova | raspored na Traci se promeni i slova ga prate |
+| 4 | Pokreni Neo sa stika i zapamti koliko traje do stola | otprilike brzo kao ranije (dva velika programa su sada spakovana na stiku i raspakuju se pri startu); `SYSCHECK` kaže da je sistem čitav |
+
+Isto kao spisak: 1) TASTATURA SA WINDOWSA PROBA; 2) TASTATURA SA WINDOWSA; 3) Alt+Shift; 4) vreme starta i SYSCHECK.
+
+## 4cp. Prelazak sa Windowsa, dva nova vodiča, izgled Svetlo okno (24. decembar 2026, runda 21)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Windows particiju zaključanu BitLocker-om Neo ne može da pročita; tada uzmi USB stik sa kopijom svoje fascikle `Users\<ime>`. Oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PRELAZAK WINDOWS PROBA` (EN `COMEOVER WINDOWS PRETEND`) | Windows disk (DH1: ili USB0:) i tvoja fascikla pod `Users/`; koliko fajlova ima u Dokumentima, Slikama, Muzici, Videu i na Radnoj površini; *Obeleživači iz Chrome-a* ili *Edge-a* ako ih imaš; ništa se ne kopira (fotografija) |
+| 2 | Ako pokaže više ljudi: `PRELAZAK WINDOWS PROBA KORISNIK <ime>` | plan za tu fasciklu |
+| 3 | `PRELAZAK WINDOWS` (dodaj `KORISNIK <ime>` ako treba) | brojevi po fasciklama, *Obeleživači uvezeni*, *Gotovo: ... Izveštaj: DH0:work/windows/comeover.txt*; sa mnogo fajlova potraje (fotografija) |
+| 4 | `DIR DH0:work/windows/Documents/` i `TYPE` stari .txt na srpskom | fajlovi su tu; stari tekstovi sa č, ć, š, ž se vide kako treba (pretvoreni su u UTF-8) |
+| 5 | Posle toga pokreni Windows | sve je i dalje tamo: Neo je samo kopirao |
+| 6 | `PRELAZAK WINDOWS` još jednom | *0 kopirano, N već tu*: drugi put donosi samo novo |
+| 7 | `VODIC`, pa `VODIC PRELAZAK` i `VODIC NASLOV` | spisak ima *Prelazak sa Windowsa* i *Naslov za film*; svaki vodič pita, pokaže plan, pa uradi |
+| 8 | Neo meni › Izgled › *Svetlo okno*, ili `SETENV SAVE look bright` | svetao, miran sto sa plavim akcentom i zaobljenim uglovima; Win+L ide dalje na Neo Srebro (fotografija) |
+
+Isto kao spisak: 1) PRELAZAK WINDOWS PROBA; 2) KORISNIK <ime>; 3) PRELAZAK WINDOWS; 4) DIR i TYPE u DH0:work/windows/; 5) Windows netaknut; 6) drugi put; 7) vodiči prelazak i naslov; 8) izgled Svetlo okno.
+
+## 4co. Mali mesec sa sata, tajmer i štoperica, Windows raspored i Alt+F4 (24. decembar 2026, runda 20)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Klikni vreme na Traci | Dijana kaže datum, a Neo DOS pokaže ovaj mesec sa brojevima nedelja, danas označen sa `<` |
+| 2 | `CAL SLAVA 19.12 Sveti Nikola`, pa `CAL 2026-12` i `CAL 2027` | `19S` u decembru; cela 2027. po tri meseca u redu, praznici označeni sa `*` (fotografija) |
+| 3 | `TAJMER 1`, pa zatvori ili spusti Neo DOS i sačekaj minut | obaveštenje *TIMER 1 min* i Dijana kaže *Vreme je isteklo!* |
+| 4 | `STOPERICA`, sačekaj, `STOPERICA KRUG`, `STOPERICA STANI` | krug i ukupno u minutima, sekundama i desetinkama |
+| 5 | `RASPORED WINDOWS` | traka menija gore odmah nestane; Neo dugme na Traci otvara Neo meni |
+| 6 | Otvori Kalkulator ili prozor dobrodošlice i pritisni Alt+F4 | prozor se zatvori; Neo DOS ode na Traku i Dijana kaže zašto |
+| 7 | `RASPORED KLASICNI` | traka menija se vrati |
+
+Isto kao spisak: 1) klik na sat; 2) CAL sa slavom i godinom; 3) TAJMER; 4) STOPERICA; 5) RASPORED WINDOWS; 6) Alt+F4; 7) RASPORED KLASICNI.
+
+## 4cn. Jedan prekidač za jednostavan Neo, srpski naslovi za video, proba drajvera, SATA ponovo (24. decembar 2026, runda 19)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `JEDNOSTAVNO ON`, pa `HELP` | *Jednostavno: uključeno*; HELP pokazuje dvanaest naredbi za početak; `JEDNOSTAVNO OFF` vraća Stručno i efekte |
+| 2 | `JEDNOSTAVNO QUILL ON`, pa `JEDNOSTAVNO QUILL` | *Jednostavno za quill: uključeno* |
+| 3 | `VIDEO NASLOVI`, pa `VIDEO NASLOV slava Srećna slava!` | pet vrsta naslova; *Naslov: DH0:Videos/titles/slava-srecna-slava.ass*; pogledaj ga sa `TYPE` |
+| 4 | Kopiraj taj `.ass` fajl na stik i otvori neki video sa njim u VLC-u ili mpv-u na Windows-u | naslov u sredini pet sekundi, polako se pojavi i nestane (fotografija) |
+| 5 | `DRIVERS MAP`, pa `DRIVERS TRY <broj tvog SATA-a> NATIVE`, pa `DRIVERS BACK <broj>` | *izabrano: native*, odmah se pokrene MOUNT kao proba; *nazad na native* |
+| 6 | `MOUNT` na WRX80 sa SATA diskom | svaki SATA disk kaže *NCQ, 32 deep* (ili *no NCQ*) (fotografija) |
+| 7 | `MOUNT PONOVO` | *SATA ports looked at again: 0 new disk(s), 0 pulled out* |
+
+Isto kao spisak: 1) JEDNOSTAVNO ON i HELP; 2) JEDNOSTAVNO za jedan program; 3) VIDEO NASLOV; 4) naslov u plejeru; 5) DRIVERS TRY i BACK; 6) NCQ u MOUNT-u; 7) MOUNT PONOVO.
+
+## 4cm. Pisanje bez čuvanja, zupčanik, prvi red, FX TEST (24. decembar 2026, runda 18)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PERO PISI Šoping lista`, `PERO PISI - hleb` | *Kept in DH0:Documents/soping-lista.md*, bez pitanja za čuvanje |
+| 2 | `PERO NASLOV Badnje veče`, pa `PERO POSLEDNJI` | fajl dobija novo ime; poslednji redovi i mesto gde si stao |
+| 3 | Klikni mali zupčanik dole desno na prozoru Neo DOS-a | Neo DOS pokaže *Settings for Neo DOS* |
+| 4 | `ZAKACI desk keyboard`, pa `LUX desk` | *keyboard* pod *Napred*, ostalo pod *Još*; `OTKACI desk ALL` vraća prve tri |
+| 5 | `FX TEST` na WRX80 | red i obaveštenje: ms po slici za Isključeno, Mirno i Puno (fotografija) |
+
+Isto kao spisak: 1) PERO PISI; 2) PERO NASLOV i POSLEDNJI; 3) zupčanik; 4) ZAKACI i OTKACI; 5) FX TEST.
+
+## 4cl. Testerski sto sa celom Word listom, snimak ekrana iz menija i u uglu, meniji koji staju (24. decembar 2026, runda 17)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 20 minuta. FAT32 ili exFAT stik.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `TESTER` | *Test zadaci ovog ISO-a:* broj zadataka iz Word fajla |
+| 2 | `TESTER TASKS`, pa `TESTER TASKS 21` | 20 zadataka sa istim brojevima kao u Wordu, svaki sa listom i redom u zagradi, *[S-174 4cd/1]*; *Dalje: TESTER TASKS 21* |
+| 3 | `TESTER KRENI 5`, označi tri zadatka, pa K | prvo zadatak 5; na kraju *Upisano USB0:tester-results.txt* |
+| 4 | Otvori `tester-results.txt` sa stika na Windows-u | jedan red po zadatku sa tvojom oznakom i komentarom, zbir na kraju |
+| 5 | **Prikaz › Snimak ekrana › Slikaj sada** sa utaknutim stikom | Dijana kaže da je slika na stiku; meni nije na slici |
+| 6 | Pogledaj ugao posle 5 | mala slika ekrana sa *Na stik* i *Pošalji…*, šest sekundi |
+| 7 | Win+Shift+P, pa *Pošalji…* u uglu | Neo DOS pokaže mesta za SENDTO za tu sliku |
+| 8 | **Prikaz › Snimak ekrana › Snimaj video / stani** dvaput | snimanje počne, pa stane; kadrovi na stiku |
+| 9 | Otvori **Prikaz** sa dugmetom jezika na S·E | nijedna stavka ne ulazi u susednu kolonu; znaci › i … se vide |
+| 10 | `CUVAR GLANCE`, pa `CUVAR TEST` | taman ekran, vreme i datum u tamnosivoj; pomeranje vraća sto |
+| 11 | `FIOKE` (ili `PROGDATA`) | fioke programa u PROGDATA: (možda još nijedna) |
+| 12 | `SOUND` na WRX80 (kao 4ck red 21) | veb kamera je *a microphone only*; fotografija `BOOTLOG sound` |
+
+Isto kao spisak: 1) TESTER broji Word listu; 2) TESTER TASKS po 20; 3) TESTER KRENI od 5; 4) TXT na Windows-u; 5) slika iz menija; 6) slika u uglu; 7) Pošalji… iz ugla; 8) snimak iz menija; 9) meni Prikaz staje; 10) CUVAR GLANCE; 11) FIOKE; 12) USB zvuk.
+
+## 4ck. Čuvari za testere i čuvari za svaki dan: Bedem, Čuvar, NADJI, fascikla koja svira, Preuzimanja, Tišina i Privatnost u Brzom panelu (24. decembar 2026, runda 16)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Stik sa dva ili tri WAV fajla i jednim PDF-om.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Meni za start › *debug (Bedem walls in the kernel heap)*, pa `BEDEM` | zidovi uključeni; red samotesta *Bedem ok*; jedan prepisan zid (od samog testa) |
+| 2 | Običan start, `BEDEM` | *nije uključen u ovom startu*, i kako se uključuje |
+| 3 | `CUVAR ON FULL DATESTAMP`, `PREKRSILAC` | ispod Kosača: *Enforcer hit:* sa datumom, razlogom i adresom |
+| 4 | `NADJI` | *Program: crash*, *code +0x..*, adresa kao *memorija kernela* |
+| 5 | `POGOCI`, restart, `TYPE DH0:system/hits.log` | pogodak je i posle restarta na disku |
+| 6 | `TESTER REPORT` | izveštaj ima *Zero hits rule* i *Heap walls (Bedem)* |
+| 7 | Kopiraj WAV-ove u `DH0:book/`, `PUSTI DH0:book/`, restart dok svira drugi, opet `PUSTI DH0:book/` | fajlovi jedan za drugim; drugi put *Nastavljam od 2* |
+| 8 | `AUTOSAVE`, `AUTOSAVE EVERY 120` | spisak programa; *snimak na svaka 2 minuta* |
+| 9 | `TOUR KARTICE` | pet kartica |
+| 10 | `LOCALECHECK`, `LOCALECHECK en` | *Ništa ne nedostaje* |
+| 11 | Kopiraj PDF i WAV u `DH0:Downloads/`, `PREUZIMANJA`, `PREUZIMANJA DO` | gde koji ide; pa traka do 100 % i *2 fajlova premešteno* |
+| 12 | `NADJI SVE novo:1 u:DH0:` | samo današnji fajlovi |
+| 13 | `ECHO # Naslov > DH0:a.md`, `CONVERT DH0:a.md TO HTML`, otvori a.html u Windows-u | veb strana sa naslovom |
+| 14 | Win+A › *Tišina*, pa opet *Tišina* | bez zvukova i kretanja; pa nazad |
+| 15 | Win+A › *Privatnost*, pa `GRAB`, pa opet *Privatnost* | slika ekrana odbijena, pa dozvoljena |
+| 16 | Traka menija › Neo › *Popravi računar* | POPRAVI radi u Neo DOS-u |
+| 17 | `STRUCNO ON quill`, `STRUCNO` | *Stručno za quill: uključeno*; prekidač profila kakav je bio |
+| 18 | `LOOK FOTO` sa bledom fotografijom (sneg, nebo) | *Naglasak potamnjen da se čita* |
+| 19 | Neka poslednja kopija bude starija od nedelju dana, restart | jedan red *Poslednja rezervna kopija je od pre N dana* |
+| 20 | `MEMGUARD 50` na zauzetom računaru | mirna kartica u Neo DOS-u i obaveštenje na Traci |
+| 21 | `SOUND`, `SOUND TEST`, `BOOTLOG sound` na WRX80 | veb kamera kao *a microphone only*; USB karta ploče nađena, ili red koji kaže zašto (fotografija) |
+
+Isto kao spisak: 1) BEDEM sa stavkom debug; 2) BEDEM na običnom startu; 3) CUVAR FULL sa PREKRSILAC; 4) NADJI; 5) pogoci na disku posle restarta; 6) pravila pogodaka u izveštaju; 7) PUSTI fasciklu i nastavi; 8) AUTOSAVE; 9) TOUR KARTICE; 10) LOCALECHECK; 11) PREUZIMANJA; 12) NADJI SVE novo:; 13) CONVERT TO HTML; 14) Tišina u Brzom panelu; 15) Privatnost u Brzom panelu; 16) Neo › Popravi računar; 17) STRUCNO po programu; 18) kontrast u LOOK FOTO; 19) podsetnik za kopiju; 20) MEMGUARD na Traci; 21) USB zvuk na WRX80.
+
+## 4cj. Mirno i jednostavno: kratka pomoć, Stručno, Popravi računar, čuvar memorije, pogoci, privatnost, tri izgleda, izgled iz slike, paketi (24. decembar 2026, runda 15)
+
+Za ISO na 5 %. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Priključi FAT32 ili exFAT stik sa jednom JPEG fotografijom.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `HELP KRATKO`, pa `HELP SVE` | dvanaest naredbi za početak; pa ceo spisak |
+| 2 | `STRUCNO ON`, `PREFS`, `STRUCNO OFF`, `PREFS` | prvo napredni redovi, pa svakodnevni |
+| 3 | `POPRAVI` | provera sistema i diska; imenovani poslednji zaustavljeni program i tačka povratka |
+| 4 | `MEMGUARD` | slobodna memorija u %, i kad čuvar progovara (10 %) |
+| 5 | `PREKRSILAC`, pa `POGOCI` | poznati pogodak zaustavljen, Neo DOS radi dalje; POGOCI pokazuje jedan red |
+| 6 | `TESTER REPORT` | izveštaj na stiku ima red *Hits this session* |
+| 7 | `PRIVATNOST ON`, `GRAB`, `KAMERA`, `PRIVATNOST OFF`, `GRAB` | GRAB i KAMERA odbijeni dok je uključeno; posle OFF slikanje ekrana opet radi |
+| 8 | `LOOK BIRAJ`, pa `LOOK BIRAJ 2`, pa `LOOK BIRAJ 1` | tri izgleda; Klasičan (Workbench), pa opet Neo Silver |
+| 9 | `LOOK FOTO USB0:<slika>.jpg` | deset boja iz fotografije, izgled se menja prema njoj |
+| 10 | `BACKUP STANJE`, `BACKUP DH0:`, `BACKUP STANJE` | *još nijedna*, pa najnovija kopija sa datumom |
+| 11 | `TASTERI` | četrnaest tastera radnog stola i Neo DOS-a; `KEYS FROM amiga` i dalje stara tabela |
+| 12 | `CONVERT notes.txt`, `CONVERT list.csv` | u šta svaki fajl može da se pretvori |
+| 13 | `NADJI SVE vrsta:slika u:USB0:`, `NADJI SVE velicina>1mb` | samo fotografije sa stika; samo veliki fajlovi |
+| 14 | `MAKEDIR DH0:app`, `ECHO hi > DH0:app/a.txt`, `SVUDA PACK DH0:app DH0:app.neoapp` | tekstualna traka do 100 %, pa *Napravljen paket* |
+| 15 | `LOOK UNUTRA DH0:app.neoapp` | manifest i a.txt, označeni *izvor, čitljiv* |
+| 16 | `RENAME DH0:app/a.txt DH0:app/b.txt` | ispod: *UNDO ili Win+U vraća staro ime* |
+| 17 | `TYPE nema.txt` | greška, pa *Šta sad? STASAD kaže sledeći korak* |
+| 18 | `STARTER` do kraja | *Prvi start je trajao N s (cilj je ispod dva minuta)* |
+| 19 | `HELP KRATKO` na srpskom (`LANG sr`) | *Za početak*, naredbe sa *<fajl>* |
+| 20 | Izbroj klikove za 20 poslova iz docs/CLICKS.sr.md na radnom stolu | upiši broj u kolonu *Sto danas*; preko tri je greška |
+
+Isto kao spisak: 1) HELP KRATKO i SVE; 2) STRUCNO i PREFS; 3) POPRAVI; 4) MEMGUARD; 5) PREKRSILAC i POGOCI; 6) pogoci u TESTER REPORT; 7) PRIVATNOST ON/OFF; 8) LOOK BIRAJ; 9) LOOK FOTO; 10) BACKUP STANJE; 11) TASTERI; 12) CONVERT ciljevi; 13) NADJI SVE filteri; 14) SVUDA PACK; 15) LOOK UNUTRA; 16) napomena o poništavanju posle RENAME; 17) sledeći korak posle greške; 18) vreme STARTER-a; 19) kratka pomoć na srpskom; 20) klikovi za 20 poslova.
+
+## 4ci. Svaki dan lakše: jedan klizač, jedan prekidač za tišinu, probanje izgleda, skorašnji rad, Pošalji u, brze radnje, slike, titlovi, osobine, Otvori (24. decembar 2026, runda 14)
+
+Uz ISO na 4 %. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Priključi FAT32 ili exFAT stik; za red 9 telefon ili karticu sa fasciklom DCIM.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `LAKSE 4`, pa `LAKSE 1` | krupniji tekst, veća površina i visok kontrast; pa opet obično |
+| 2 | `TISINA ON`, `NOTIFY Test`, pa `TISINA OFF` | bez zvukova, bez kretanja, obaveštenje čeka; OFF vraća sve i pokazuje šta je čekalo |
+| 3 | `LOOK TRY starke`, pa `LOOK BACK` | izgled Starke na trenutak, pa opet stari |
+| 4 | `LOOK TRY glass`, `LOOK KEEP`, restart | Staklo ostaje i posle restarta |
+| 5 | `TYPE S:startup-sequence`, pa `NASTAVI`, pa `NASTAVI 1` | fajl je na spisku skorašnjeg rada, NASTAVI 1 ga opet pokazuje; spisak ostaje i posle restarta |
+| 6 | `POSALJIU S:startup-sequence`, pa `POSALJIU S:startup-sequence USB` | mesta gde može; pa kopija na stiku |
+| 7 | `RADNJE DH0:*.txt`, pa `RADNJE DH0:*.txt 1` | radnje za tekstualne fajlove; 1 svaki pretvara u ćirilicu |
+| 8 | `OSOBINE DH0:notes.txt author=Vojin rating=5`, `UPIT author=voj` | fajl je nađen po osobini |
+| 9 | `SLIKE UVEZI` sa telefonom ili karticom, pa isto još jednom | nove slike u DH0:Photos/<godina-mesec>/, drugi put sve *već uvezenih* |
+| 10 | `TITLOVI USB0:film.mkv` sa `film.sr.srt` pored | fajl titlova, označen kao srpski; `TITLOVI USB0:film.sr.srt` pokazuje prve redove |
+| 11 | `OTVORI DH0:list.csv`, `OTVORISA .csv sheet`, `OTVORI DH0:list.csv`, `OTVORISA .csv DEFAULT` | prvo kao tabela, pa u Tablici, pa opet tabela |
+| 12 | otkucaj nekoliko naredbi, restart, Ctrl+R posle `dir` | istorija je preživela restart; Ctrl+R vraća poslednji red sa *dir* |
+| 13 | `DRIVERS MAP` | svaki uređaj: Neo (svoj), Linux domen ili još niko, sa zbirom |
+| 14 | `BRZINA ISTORIJA` posle dva-tri starta | startovi sa vremenima; spor start je imenovan |
+| 15 | kopiraj podebljanu reč sa veb strane ili iz Pera, pa `ISECCI OBICNO` | isečak je običan tekst (bez zvezdica, oznaka i zakrivljenih navodnika) |
+| 16 | `RECIPE SAVE`, promeni izgled, `RECIPE SHOW` | red izgleda je označen * sa sadašnjom vrednošću; ostali *isto* |
+| 17 | `NADJI SVE bech` | ništa, pa *Možda si mislio: bench* |
+| 18 | `DIR DH0:` uz `TZ Europe/Belgrade` | vremena fajlova su lokalna, kao na satu Trake |
+| 19 | klik na brojčanik Metra (ne na naslov) | otvara se Domar, Dijana kaže koliko je procesor zauzet |
+| 20 | `STARTER` do kraja | tri pitanja, pa *Izabrano za tebe*: efekti, tastatura, rezervna kopija, veličina teksta |
+
+Isto kao lista: 1) LAKSE 4 i 1; 2) TISINA ON/OFF; 3) LOOK TRY i BACK; 4) LOOK KEEP preko restarta; 5) NASTAVI; 6) POSALJIU; 7) RADNJE; 8) OSOBINE i UPIT; 9) SLIKE UVEZI dvaput; 10) TITLOVI; 11) OTVORI i OTVORISA; 12) istorija preko restarta i Ctrl+R; 13) DRIVERS MAP; 14) BRZINA ISTORIJA; 15) ISECCI OBICNO; 16) RECIPE SHOW oznake; 17) NADJI SVE sa greškom u kucanju; 18) DIR u lokalnom vremenu; 19) klik na Metar; 20) podrazumevano iz STARTER-a.
+
+## 4ch. Fokus i Igra, zvučni profili, zaključan folder, obeleživači, podaci o videu, treker, jedna pretraga (24. decembar 2026, runda 13)
+
+Uz ISO na 4 %. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Ubaci FAT32 ili exFAT stik. Stari redovi o Traka menija › Pomoć › *Neo Kit* (4ak red 11, 4am red 4) više ne važe: taj izlog je prešao u SDK.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `FOKUS RAD`, pa dvaput `NOTIFY Test`, pa `FOKUS ISKLJUCI` | prvo obaveštenje čeka, drugo zvoni (ista poruka za 15 minuta); FOKUS ISKLJUCI pokaže šta je čekalo |
+| 2 | `FOKUS DOZVOLI Mama`, `FOKUS UCENJE`, `NOTIFY Mama zove`, `FOKUS ISKLJUCI` | poruka sa *Mama* prođe odmah |
+| 3 | `IGRA ON`, pogledaj prozore, pa `IGRA OFF` | efekti isključeni (bez senki i pokreta), pa vraćeni kako su bili |
+| 4 | `ZVUKPROFIL TIHO DO <vreme za 2 minuta>`, otkucaj `xyzzy`, sačekaj, otkucaj `ver` | nema zvuka greške; posle tog vremena *vreme je isteklo, opet Obično* |
+| 5 | `UMESTO word`, `UMESTO photoshop`, `UMESTO` | Neo program za svaki; ceo spisak od 22 |
+| 6 | `RIZNICA DOSEG games`, pa `RIZNICA DOSEG` | fajlovi, mreža, kamera i mikrofon običnim rečima, uz boju poverenja |
+| 7 | `CPU FIT` | *x86-64-v3* i *glavno Neo izdanje* na Threadripper-u |
+| 8 | Firefox, Chrome ili Edge: izvezi obeleživače u HTML na stik; `OBELEZIVACI UVEZI USB0:<fajl>.html`, pa `OBELEZIVACI` i `OBELEZIVACI NADJI <reč>` | obeleživači sa adresama; drugi uvoz ne dodaje ništa |
+| 9 | `MOUNT` Windows particiju, `OBELEZIVACI GDE`, pa `OBELEZIVACI UVEZI <disk>:Users/<ti>/AppData/Local/Google/Chrome/User Data/Default/Bookmarks` | Chrome obeleživači pravo sa Windows-a |
+| 10 | `WRITE DH0:privatno/a.txt tajna`, `TREZOR ZAKLJUCAJ DH0:privatno/ <lozinka od 8+>`, `DIR DH0:privatno/`, `TREZOR OTVORI DH0:privatno/ <lozinka>`, `TYPE DH0:privatno/a.txt` | samo *a.txt.locked*, prikazan ključ za oporavak; posle OTVORI tekst je opet tu |
+| 11 | Zaključaj opet, pa `TREZOR OTVORI DH0:privatno/ <ključ za oporavak>` | otvara se i ključem za oporavak |
+| 12 | `TREKER PUSTI` | kratka melodija: vodeći glas, bas i bubnjevi |
+| 13 | Kopiraj MP4 ili MKV sa Windows-a na stik, `VIDEO INFO USB0:<fajl>` | trajanje, veličina slike i kodeci (na primer avc1, mp4a ili V_VP9) |
+| 14 | `VIDEO MOTOR`, `VIDEO IZVOZ` | Intel Arc: *oneVPL / VA-API*; tri izvoza |
+| 15 | `WRITE DH0:t.txt Zdravo, ljubav i džem`, `PRETVORI DH0:t.txt U CIR`, `TYPE DH0:t.cir.txt` | *Здраво, љубав и џем*; obaveštenje *Pretvoreno* |
+| 16 | Stavi Kickstart ROM (iz Amiga Forever ili sa tvoje Amige) na stik, `AMIGA ROMS` | fajl, veličina i verzija Kickstart-a |
+| 17 | `PUTANJA DH0:s/startup` | *DH0: › s › startup* i šta je pored svakog dela |
+| 18 | `JEDANPOSAO ON`, `WIZARD language`, Q za kraj, `JEDANPOSAO OFF` | ime vodiča krupno u okviru |
+| 19 | Na radnom stolu desni klik u gornjem pojasu ekrana gde nema prozora | spusti se meni iznad pokazivača (prvi, ako iznad nema naslova) |
+| 20 | `NADJI SVE bench` | naredba, tema pomoći i podešavanja sa tom reči |
+| 21 | `INSTALL UPDATE` sa novog stika (kao ranije), restart, pogledaj prve redove, pa `TACKAPOVRATKA` | *Tačka povratka: N podešavanja sačuvano* pre osvežavanja; posle restarta jednom *Neo je osvežen…*; TACKAPOVRATKA pokaže datum. **O sistemu** mora da pokaže novi build |
+
+Isto kao lista: 1) FOKUS RAD, dvaput NOTIFY, FOKUS ISKLJUCI; 2) FOKUS DOZVOLI; 3) IGRA ON/OFF; 4) ZVUKPROFIL TIHO DO; 5) UMESTO; 6) RIZNICA DOSEG; 7) CPU FIT; 8) OBELEZIVACI UVEZI html; 9) OBELEZIVACI iz Chrome-a na Windows-u; 10) TREZOR ZAKLJUCAJ/OTVORI; 11) TREZOR ključ za oporavak; 12) TREKER PUSTI; 13) VIDEO INFO; 14) VIDEO MOTOR/IZVOZ; 15) PRETVORI U CIR; 16) AMIGA ROMS; 17) PUTANJA; 18) JEDANPOSAO; 19) desni klik gore; 20) NADJI SVE; 21) INSTALL UPDATE i TACKAPOVRATKA.
+
+## 4cg. Neo BASIC na srpskom, Tab, skripte koje vode programe, makroi, Plumber, omiljeni, piktogrami, tabele, odlazna pošta (24. decembar 2026, runda 12)
+
+Uz ISO posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Uključi FAT32 ili exFAT stik.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `BASIC 10 ZA I = 1 DO 3: STAMPAJ I: SLEDECI I` | 1, 2 i 3 u tri reda: program sa srpskim rečima radi |
+| 2 | `WRITE DH0:p.bas 10 ZA I = 1 DO 2: STAMPAJ I: SLEDECI I`, pa `BASIC SHOW DH0:p.bas EN` i `BASIC SHOW DH0:p.bas CIR` | isti program sa FOR, PRINT, NEXT, pa sa ЗА, ШТАМПАЈ, СЛЕДЕЋИ; `JEZIK KEYWORDS CIR` čini ćirilicu podrazumevanom |
+| 3 | Otkucaj `plu` i pritisni Tab; otkucaj `sa` i pritisni Tab dva puta | prvo postane `plumb `; drugo izlista SAVER, SAMPLES i ostale naredbe koje tako počinju |
+| 4 | `ADRESA PERO NEW DH0:a.md` | Pero napravi fajl, kao `QUILL NEW DH0:a.md` |
+| 5 | Stavi `ADDRESS QUILL` u skriptu (`ECHO ADDRESS QUILL > DH0:s1`) i pokreni `EXECUTE DH0:s1` | *Brava: skripta hoće da upravlja portom QUILL*; posle `ADDRESS ALLOW QUILL` skripta sme |
+| 6 | `MAKRO RECORD m1`, `VER`, `DATE`, `MAKRO STOP`, pa `MAKRO PLAY m1` | VER i DATE se izvrše sami |
+| 7 | `MAKRO BASIC m1`, pa `TYPE DH0:macros/m1.bas` i `BASIC DH0:macros/m1.bas` | Neo BASIC program sa redovima `DOS "ver"` koji radi isto |
+| 8 | `TTP dir`, otkucaj `DH0:`, Enter; pa opet `TTP dir` i samo Enter | izvrši se DIR DH0:; drugi put ponude se i upotrebe prošli parametri |
+| 9 | `POSALJI https://neo.rs`, `POSALJI "Knez Mihailova ulica 12"`, `POSALJI DH0:t.csv` | strana Putnika, adresa sa linkom za mapu, tabela |
+| 10 | `PLUMB ADD .txt type {}`, `PLUMB RULES` | tvoje pravilo je prvo na spisku |
+| 11 | `OMILJENI ADD Gramofon`, `OMILJENI ADD Sat`, `OMILJENI`, `OMILJENI RUN 1` | dve velike pločice; RUN 1 pokreće prvu (najviše 8) |
+| 12 | `PIKTOGRAM kafa`, `PIKTOGRAM kuća`, `PICTO LIST` | šolja kafe i kuća od velikih tačaka; 24 imena na srpskom i engleskom |
+| 13 | `POCETAK` | tri pitanja (jezik, izgled, moto dana); svaki odgovor se pamti |
+| 14 | Kopiraj .csv iz Windows-a (Excel: Sačuvaj kao CSV) na stik, pa `TABLICA USB0:<fajl>.csv`, pa sa `WHERE <kolona>=<vrednost> SORT <kolona>` | poravnata tabela; samo traženi redovi, sortirani (brojevi kao brojevi) |
+| 15 | `QUILL LETTER DH0:l.md`, `QUILL MAIL DH0:l.md TO ti@primer.rs`, pa `ODLAZNA ADD DH0:l.eml 2`, `ODLAZNA`, `ODLAZNA UNDO 1` | pismo čeka dva minuta i može da se vrati |
+| 16 | `SETENV SAVE myname Vojin`, `SETENV SAVE myplace Beograd`, pa `SABLON USE hvala DH0:h.txt TO Jovane` i `TYPE DH0:h.txt` | *Beograd, <danas>*, *Poštovani Jovane*, i tvoje ime na kraju |
+| 17 | `ZBORNO SET Izlet "Trg Republike 1, Beograd"`, `ZBORNO` | zborno mesto sa linkom za OpenStreetMap |
+| 18 | `ASSIGN W: DH0:`, `ASSIGN W: USB0: ADD`, `ASSIGN LAYERS W: README` | dva sloja; README dolazi sa DH0: |
+| 19 | Otkucaj `foo`, pa `STASAD` | šta dalje: HELP, Tab ili program iz BIN: |
+| 20 | `PERO MAP DH0:l.md "Kalemegdan, Beograd"`, `TYPE DH0:l.md` | link za mapu na kraju pisma |
+| 21 | `DISC IMAGE DH0:iso/ TO DH0:x.iso` (posle `ECHO hello > DH0:iso/a.txt`), pa `DIR DH0:x.iso/` i `TYPE DH0:x.iso/a.txt` | slika se sama montira kao CD0:; *hello* |
+
+Isto kao spisak: 1) BASIC 10 ZA I = 1 DO 3: STAMPAJ I: SLEDECI I; 2) WRITE DH0:p.bas 10 ZA I = 1 DO 2: STAMPAJ I: SLEDECI I; 3) plu; 4) ADRESA PERO NEW DH0:a.md; 5) ADDRESS QUILL; 6) MAKRO RECORD m1; 7) MAKRO BASIC m1; 8) TTP dir; 9) POSALJI https://neo.rs; 10) PLUMB ADD .txt type {}; 11) OMILJENI ADD Gramofon; 12) PIKTOGRAM kafa; 13) POCETAK; 14) TABLICA USB0:<fajl>.csv; 15) QUILL LETTER DH0:l.md; 16) SETENV SAVE myname Vojin; 17) ZBORNO SET Izlet "Trg Republike 1, Beograd"; 18) ASSIGN W: DH0:; 19) foo; 20) PERO MAP DH0:l.md "Kalemegdan, Beograd"; 21) DISC IMAGE DH0:iso/ TO DH0:x.iso.
+
+## 4cf. Podešavanja u jednom fajlu, Polica, staze, vesti, robotski glas, dopis i pošta iz Pera, .xlsx, čuvari ekrana, boje poverenja, Koncert (24. decembar 2026, runda 11)
+
+Sa ISO-om posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta. Uključi FAT32 ili exFAT stik.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RECEPT SAVE`, pa `RECEPT SHOW` | *Recipe: N settings in DH0:neo.recipe*; SHOW ih nabraja (izgled, jezik i ostalo) |
+| 2 | `COPY DH0:neo.recipe TO USB0:`, pa na Windows-u otvori neo.recipe u Notepad-u | jedno podešavanje po redu, *ime vrednost* |
+| 3 | `POLICA ADD DH0:neo.recipe`, `POLICA`, `POLICA COPY TO USB0:`, `POLICA CLEAR` | polica pokazuje fajl, COPY ga stavlja na stik, CLEAR prazni policu |
+| 4 | Stavi .gpx fajl sa telefona ili sata na stik, pa `GPX USB0:<fajl>.gpx` | tačke, dužina u km, uspon u m, vreme i tempo; uporedi sa aplikacijom iz koje je |
+| 5 | `ULICE "Knez Mihailova ulica 12 i Main Street 5"` | dve adrese, svaka sa linkom za OpenStreetMap |
+| 6 | Sačuvaj RSS izvor kao fajl na stik (u pregledaču: Sačuvaj stranicu kao… na adresi izvora), pa `VESTI USB0:<fajl>.xml` | ime izvora i do 12 naslova |
+| 7 | `GOVORI Zdravo Neo` | mali robotski glas kroz zvučnike (USB ili HD Audio); uz `ACCESS CAPTIONS ON` reči se i vide |
+| 8 | `PROVERIMODUL BOOT:bin/neodos` | *ELF 64-bit, x86_64, program*, SHA-256, *In the system's list: yes* |
+| 9 | `QUILL LETTER USB0:dopis.md`, pa `QUILL EXPORT USB0:dopis.md PDF` | službeni dopis sa današnjim datumom; na Windows-u se PDF otvara spreman za štampu |
+| 10 | `QUILL MAIL USB0:dopis.md TO neko@example.org SUBJECT Proba` | USB0:dopis.eml; na Windows-u se otvara u Outlook-u ili Thunderbird-u sa tekstom |
+| 11 | Napravi malu tabelu u Excel-u ili LibreOffice-u (brojevi i SUM), sačuvaj kao .xlsx na stik, pa `TABLICA USB0:<fajl>.xlsx` | tabela sa izračunatim zbirom |
+| 12 | `TABLICA USB0:<fajl>.xlsx SAVE USB0:nova.xlsx`, otvori nova.xlsx na Windows-u | Excel ili LibreOffice je otvara sa istim brojevima i formulom |
+| 13 | `PRAVOPIS IJEKAVSKI`, pa `PRAVOPIS "mleko i reka"`, pa `PRAVOPIS OBA` | označi *mleko → mlijeko* i *reka → rijeka*; OBA opet prihvata oba |
+| 14 | `PACK USB0:arhiva.zip DH0:`, pa `DIR USB0:arhiva.zip/` i `TYPE USB0:arhiva.zip/neo.recipe` | arhiva prikazana kao fioka; fajl ispisan iz nje |
+| 15 | `CUVAR BOING`, pa `CUVAR TEST` | kockasta lopta skače preko poda sa mrežom; pomeranje miša je prekida; i `CUVAR STARS` i `CUVAR CLOCK`; slika |
+| 16 | `CUVAR 1`, pa ostavi računar minut | čuvar se sam uključi |
+| 17 | `POVERENJE ON` | obojena traka levo na svakoj naslovnoj traci (plava za Neo prozore, zelena za programe); `POVERENJE OFF` |
+| 18 | `GLYPH ON`, pa `NOTIFY Proba` | red malih tačaka uz gornju ivicu Trake zasvetli i kratko trči |
+| 19 | `KONCERT ON`, pa `RITAM kick=X...X...X...X... TEMPO=120` | dok svira, ceo ekran je svetlosna predstava; pomeranje miša je prekida |
+| 20 | `LOOK FOR hello-window ice`, pa `hello-window` i zatvori njegov prozor | sto postane ICE dok program radi, pa se vrati; `LOOK FOR hello-window OFF` |
+| 21 | `VOODOO` i `SLOGAN` | kocka od žica koja se vrti i red o prvim 3D karticama; slogan dana |
+
+Isto kao spisak: 1) RECEPT; 2) recept na Windows-u; 3) POLICA; 4) GPX; 5) ULICE; 6) VESTI; 7) GOVORI; 8) PROVERIMODUL; 9) QUILL LETTER; 10) QUILL MAIL; 11) TABLICA čita .xlsx; 12) TABLICA piše .xlsx; 13) PRAVOPIS IJEKAVSKI; 14) arhiva kao fascikla; 15) CUVAR; 16) čuvar sam; 17) POVERENJE; 18) GLYPH; 19) KONCERT; 20) LOOK FOR; 21) VOODOO i SLOGAN.
+
+## 4ce. Animirani ugao, stanari, zvučni setovi, izgled Papir, vati u Meraču (24. decembar 2026, runda 10, koraci 600 do 611, 620 do 624, 577b, 578b, 579b)
+
+Sa ISO-om posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 20 minuta. Prvo zatvori prozor Prvi koraci da se vidi ugao ispod Merača.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pogledaj ispod Merača (desno) uz Neo srebro | mali prozor u kome se kreće platinasta kugla; slika |
+| 2 | `EFFECTS FULL`, pa `EFFECTS CALM`, pa `EFFECTS OFF` | kugla se kreće brzo, pa sporo, pa stoji |
+| 3 | `ANIMACIJA yugo`, `ANIMACIJA spit`, `ANIMACIJA roots`, `ANIMACIJA brass`, `ANIMACIJA ql`, pa `ANIMACIJA look` | scena za scenom (gurani Fića, ražanj, ploča, zupčanici, QL boje), pa opet scena izgleda |
+| 4 | Prikaz › *Stanar (sledeći)* četiri puta | Dijana na Traci postaje prase, mačka, šimpanza, pa monogram NB; logo levo na Traci prati; slika |
+| 5 | Restartuj Neo | izabrani stanar je i dalje tu |
+| 6 | `STANAR dijana`, pa izgled Korenje | Dijana sa kapom se vratila |
+| 7 | `ZVUCI`, pa `ZVUCI AUTO` | spisak šest setova; AUTO pušta zvuk početka za uključeni izgled (preko USB ili HD Audio zvuka) |
+| 8 | `ZVUCI PLAY error ql`, `ZVUCI PLAY mail roots`, `ZVUCI PLAY done brass` | tri različita zvuka: dubok QL bip, marimba, rog |
+| 9 | Uz `ZVUCI AUTO` otkucaj `xyzzy` | zvuk greške iz seta izgleda; `ZVUCI OFF` ga opet utiša |
+| 10 | `RITAM kick=X...X...X...X... TEMPO=120` | dok svira, ugao se kreće u taktu, okvir zasvetli na taktu i skaču tri male trake |
+| 11 | `BEZMREZE ON`, pa `BEZMREZE OFF` | ceo sto postaje crno na beličastom papiru, Dijana to kaže; OFF vraća izgled |
+| 12 | `PAPIR ON`, pa `PAPIR OFF` | isti izgled Papir ručno |
+| 13 | `KALENDAR UMANJI`, `KALENDAR UMANJI`, `KALENDAR UVECAJ`, pa samo `KALENDAR` | mesec, pa godina, pa opet mesec; samo KALENDAR otvara poslednji nivo |
+| 14 | Pogledaj red *Procesi* u Meraču na Threadripper-u | broj vati (na primer *45 W*) ispred broja procesa; uporedi sa `ENERGIJA` |
+
+Isto kao spisak: 1) ugao ispod Merača; 2) efekti menjaju brzinu; 3) scene; 4) stanari; 5) stanar posle restarta; 6) Dijana u Korenju; 7) ZVUCI AUTO; 8) tri seta; 9) zvuk greške; 10) ugao igra uz Ritam; 11) BEZMREZE sa Papirom; 12) PAPIR ručno; 13) zum kalendara; 14) vati u Meraču.
+
+## 4cd. Još deset izgleda, Centrala tema, vremeplov izgleda, kože Gramofona (24. decembar 2026, koraci 317 do 324, 376 do 378, 381, 312, 328, 441, 439, 440, 159)
+
+Uz ISO posle S-173. **Zapiši BitLocker ključ pre testa.** Oko 25 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Prikaz › *Izaberi izgled…* | tri kolone, 27 izgleda, svaki sa malom slikom; slika |
+| 2 | Izaberi *Staklo*, pa `GLASS SOLID ON`, pa `GLASS SOLID OFF` | naslovi uzimaju boju stola iza sebe sa svetlim sjajem; SOLID: jedna mirna boja |
+| 3 | Izaberi *Retro prozor*, pa `RETRO 31`, `RETRO ME`, `RETRO 95` | tirkizni sto, sivi 3D prozori; 3.1 i 95 tamnoplav naslov, ME prelaz iz tamnoplave u svetloplavu |
+| 4 | Izaberi *GEM*, pa `GEM DROP ON` i pređi pokazivačem preko naslova menija | zeleni sto, naslovi sa tačkicama; meniji padaju čim pokazivač dodirne naslov, bez klika; `GEM DROP OFF` vraća klik |
+| 5 | Izaberi *Štamparski sto* | sivi sto, beli prozori sa lenjirom u milimetrima ispod svakog naslova |
+| 6 | Izaberi *Lila pad* | lila nebo i pod od pločica do horizonta; slika |
+| 7 | Izaberi *Turbo crno*, pa `TURBO 16`, pa `TURBO 8` | 8-bit: crno sa crvenom mrežom; 16-bit: tamnoplav sto i hromirani naslovi |
+| 8 | Izaberi *Noćnu mačku*, pa `NIGHTCAT PURPLE` | crno i crveno-narandžasto sa teškim ivicama; pa ljubičasto |
+| 9 | Win+L kroz *Meki dok*, *Inje*, *MiNT* i *Čisto sivo* | Meki dok svetao i plav, Inje tamno staklo, MiNT sivi 3D sa plavim naslovom; naslovi Čisto sivo svetli gore sa zeleno-sivom linijom |
+| 10 | Prikaz › *Centrala tema*, klikni boje u dva reda, pa *Sačuvaj* | boje se menjaju odmah; Neo DOS piše DH0:central.theme; *Natrag* vraća raniji izgled; `THEME LOAD DH0:central.theme` vraća tvoj |
+| 11 | Prikaz › *Vremeplov izgleda*, klikni *1985 GEM*, pa `DOBA 2007` | sto postaje GEM, pa Staklo; Dijana imenuje svaki |
+| 12 | `GRAMOFON SKIN cdtv`, klikni disk | Gramofon pokazuje crni plejer sa kompakt diskom; okreće se, a mala vizualizacija svira pored *Svira* |
+| 13 | ICE izgled i Workbench dok Gramofon svira (`GRAMOFON SKIN look`) | ICE: zelene i crvene trake na crnom; Workbench: copper trake boja |
+| 14 | `ACCESS CAPTIONS ON`, pa `CLASH` i `BASIC BEEP 200, 440` | obaveštenje sa zvukom opisanim rečima za svaki |
+
+Isto kao spisak: 1) birač u tri kolone; 2) Staklo; 3) Retro prozor; 4) GEM i meniji na dodir; 5) Štamparski sto; 6) Lila pad; 7) Turbo crno; 8) Noćna mačka; 9) Meki dok, Inje, MiNT, Čisto sivo; 10) Centrala tema; 11) vremeplov; 12) CD koža; 13) vizualizacija; 14) titlovi
+
+## 4cc. Devet novih izgleda, birač izgleda, tvoj pokazivač, veći ekran i tekst, red čitača, auto Vremeplovca, utisci o Pomoći, izvoz iz Pera (23. decembar 2026, koraci 304 do 309, 285, 316, 267, 370, 371, 155 do 158, 365, 369, 194, 195, 197)
+
+Prvo lista 4ca (O programu mora da pokaže ovaj build). Pokreni instalirani Neo osvežen novim fajlovima (INSTALL UPDATE, ili Neo meni › Osveži Neo sa fleša) i ubaci FAT32 ili exFAT stik. **Zapiši BitLocker ključ pre testa** (Windows pokrenut preko Neo menija može da ga traži). Traje oko 30 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Prikaz › *Izaberi izgled…* | dve kolone izgleda (17), svaki sa malom živom slikom stola i prozora u svojim bojama; slika |
+| 2 | Izaberi *Spectrum* (ili `SETENV SAVE look spectrum`) | cijan okvir oko stola, naslovi prozora sa četiri obojene pruge; Dijana kaže *Probaj CLASH* |
+| 3 | `CLASH` | nekoliko sekundi okvir pokazuje pruge učitavanja sa kasete i boje stola se sudaraju u kvadratima, pa se smiri |
+| 4 | Win+L više puta | posle Kontrasta idu Ambient, AmigaOS 4, Workbench (tkani sto), AROS, Zlatni ormar, GEOS (sto sa tačkicama, naslovi sa linijama), Spectrum, SymbOS, Sivi Office 2000, pa nazad Neo Silver; Dijana imenuje svaki |
+| 5 | ICE izgled, pa `ICE STIPPLE ON` | sto dobija QL šaru tačkica; pokazivač je zelen sa tamnom ivicom; `ICE STIPPLE OFF` skida tačkice |
+| 6 | `POINTER THEME OFF`, pa `POINTER THEME ON` | OFF: bela strelica u svakom izgledu; ON: pokazivač opet u bojama izgleda (zlatan u Zlatnom ormaru, narandžast u Workbench-u) |
+| 7 | Prikaz › *Uređivač pokazivača* | mreža 12 x 19 polja i pokazivač u 1x, 2x, 3x; klik menja polje: prazno, ivica, telo; *Sačuvaj* i novi pokazivač se kreće po stolu; slika |
+| 8 | Restartuj Neo, pa `POINTER SHOW`, pa `POINTER RESET` | tvoj pokazivač je tu posle starta; SHOW ispisuje mrežu i red POINTER SAVE; RESET vraća nacrtanu strelicu |
+| 9 | `ACCESS SCALE 150`, pa `ACCESS SCALE 300`, pa `ACCESS SCALE 100` | na 150 sve (prozori, tekst, Traka, Dijana) je za pola veće; 300 se svodi na koliko ekran dozvoljava (180 % na 1920 x 1080) i Dijana to kaže; 100 nazad na normalno |
+| 10 | `ACCESS READER ON`, pomeri pokazivač preko Trake, prozora, sata, Dijane | red na dnu kaže šta je ispod pokazivača (*Traka: Neo DOS*, *Sat*, ...); `ACCESS READER OFF` ga sklanja |
+| 11 | `ACCESS TEXT 2`, pa `ACCESS TEXT 1` | slova u Neo DOS-u duplo veća (manje kolona), pa opet normalna |
+| 12 | `ACCESS LARGE ON`, pa `ACCESS LARGE OFF` | ON: razmera, tekst i pokazivač krupni odjednom; OFF: vraćaju se ranija podešavanja |
+| 13 | `BACKUP DH0:` (sa stikom: `BACKUP DH0: TO USB0:`) | dok piše, mali auto prolazi dnom ekrana; sa Prikaz › Efekti › Isključeno i dalje se vidi, ali mirno |
+| 14 | Pomoć › *Pomoć za ceo sistem*, otvori temu, klikni *Nije pomoglo · Did not help* | Dijana se zahvaljuje; `HELP FEEDBACK` pokazuje tu temu sa datumom; `HELP REVIEW` ispisuje spisak pregleda |
+| 15 | `PERO NEW usb0:probni.md`, pa `PERO VIEW usb0:probni.md` | novi Markdown fajl sa naslovom, podebljanim tekstom i listom; VIEW ga pokazuje uređenog, bez oznaka |
+| 16 | `PERO EXPORT usb0:probni.md PDF`, `… EPUB`, `… HTML` | tri fajla na stiku; na Windows-u PDF se otvara u pregledaču (A4, broj strane), HTML u pregledaču, EPUB u bilo kom programu za e-knjige (i na telefonu); slika |
+| 17 | `PERO MODE usb0:probni.md HTML` | novi probni.html pored njega; .md ostaje |
+
+Isto kao spisak: 1) birač u dve kolone; 2) Spectrum; 3) CLASH; 4) Win+L kroz nove izglede; 5) ICE tačkice i zeleni pokazivač; 6) POINTER THEME; 7) uređivač pokazivača; 8) tvoj pokazivač posle restarta; 9) ACCESS SCALE; 10) red čitača; 11) ACCESS TEXT; 12) ACCESS LARGE; 13) auto tokom BACKUP-a; 14) Nije pomoglo; 15) PERO NEW i VIEW; 16) PDF, EPUB, HTML; 17) PERO MODE
+
+## 4cb. Brzi panel, poništi i ponovi, jedna pretraga, Šta sad?, podešavanja ovog programa, tri strane, sat na listiće i brojčanik, manje animacija, izgled Starke, budžet brzine, sat na Traci po tvojoj zoni, nema više „Lite" (23. decembar 2026, koraci 919, 920, 921, 922, 923, 991, 992, 993, 996, 998)
+
+Pokreni instalirani Neo osvežen novim fajlovima (INSTALL UPDATE ili Neo meni › Osveži Neo sa fleša). Prvo pogledaj Neo meni › O sistemu: datum builda mora biti 23. decembar 2026 ili kasniji, inače nadogradnja nije stigla na disk. Traje oko 20 minuta. **Zapiši BitLocker ključ za oporavak pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Restartuj i gledaj meni za start (GRUB i Neo loader) | Nijedna stavka ni naslov ne kaže *Lite*; stavke kažu *Neo Boing Platinum OS* |
+| 2 | Klikni malo dugme pored sata na Traci, pa **Win+A** | Brzi panel se otvara i zatvara: Wi-Fi, Bluetooth, zvuk, tiho, Ne uznemiravaj, izgled, jezik, ćirilica/latinica, efekti; klik na sam sat i dalje pokazuje datum |
+| 3 | `QUICK mute on`, `QUICK dnd on`, pa `NOTIFY test` | *Tiho: uključeno*, *Ne uznemiravaj: uključeno*; obaveštenje ne iskače; `QUICK dnd off` ih vraća |
+| 4 | `RENAME RAM:a RAM:b` (prvo napravi `RAM:a` sa `ECHO >RAM:a zdravo`), pa **Win+U** na stolu, pa **Win+R** | Poništi vraća staro ime, ponovi novo; `UNDO LIST` pokazuje korake |
+| 5 | `SETENV SAVE look ice`, pa `UNDO` | Izgled se vraća na prethodni |
+| 6 | **Win+Space**, ukucaj `pristupacnost` (bez kvačica), Enter | `FIND ALL` pokazuje podešavanja Pristupačnosti, temu pomoći i komande; isto sa `приступачност` |
+| 7 | `TYPE RAM:nema`, pa `WHATNOW` i `WHATNOW DO` | Jedna mirna rečenica (*Fajl ne postoji*) i jedna predložena radnja, koju `WHATNOW DO` izvršava |
+| 8 | Otvori Gramofon, desni klik na naslov prozora › *Podešavanja ovog programa*, pa **Win+,** (zarez) | Oba otvaraju podešavanja Gramofona (`PREFS HERE Gramophone`) |
+| 9 | `DESK PAGES 3`, `DESKPAGE 1`, `DESKPAGE 3`, klikni traku strana | Traka *Rad · Omiljeno · Igra* na stolu; strana se menja klikom i komandom; `DESK PAGES 1` je sklanja |
+| 10 | `CLOCK DIGITAL`, `METER GAUGES ON`, otvori Merač | Pločica sata pokazuje sat na listiće; Merač pokazuje brojčanik za procesor; `CLOCK ANALOG` i `METER GAUGES OFF` vraćaju |
+| 11 | `EFFECTS`, `EFFECTS MORE`, otvori i zatvori prozor, `EFFECTS FEWER` | *Animacije: manje* podrazumevano; sa MORE pokret je duži i živahniji; FEWER je miran i kratak |
+| 12 | **Win+L** dok ne dođe izgled *Starke*, ili `SETENV SAVE look starke` | Belo sa jakom crvenom, debela slova, ravno; restart: izgled ostaje |
+| 13 | `TZ Europe/Belgrade`, pogledaj sat na Traci | Traka pokazuje lokalno vreme (zimi sat ispred UTC-a); red sa datumom kaže *(lokalno)* |
+| 14 | `SPEED`, pa `SPEED BUDGET` | Vremena ovog starta (kernel, sto, prompt) pored granica; *u budžetu* ili koje je preko; slika |
+| 15 | `INSTALL GROUPS` | Izbor kaže *Malo*, nigde *Lite* |
+
+Isto kao spisak: 1) Nijedna stavka ni naslov ne kaže Lite; 2) Brzi panel se otvara i zatvara: Wi-Fi, Bluetooth, zvuk, tiho, Ne uznemiravaj, izgled, jezik, ćirilica/latinica, efekti; 3) Tiho: uključeno, Ne uznemiravaj: uključeno; 4) Poništi vraća staro ime, ponovi novo; 5) Izgled se vraća na prethodni; 6) `FIND ALL` pokazuje podešavanja Pristupačnosti, temu pomoći i komande; 7) Jedna mirna rečenica (Fajl ne postoji) i jedna predložena radnja, koju `WHATNOW DO` izvršava; 8) Oba otvaraju podešavanja Gramofona (`PREFS HERE Gramophone`); 9) Traka Rad · Omiljeno · Igra na stolu; 10) Pločica sata pokazuje sat na listiće; 11) Animacije: manje podrazumevano; 12) Belo sa jakom crvenom, debela slova, ravno; 13) Traka pokazuje lokalno vreme (zimi sat ispred UTC-a); 14) Vremena ovog starta (kernel, sto, prompt) pored granica; 15) Izbor kaže Malo, nigde Lite.
+## 4ca. Popravke iz testa S-172 (23. decembar 2026)
+
+**Prvo proveri koji Neo je na disku.** Na slikama iz testa O sistemu kaže *test build 2026-12-17, d182127*: to je build pre S-172, pa USB zvuk (korak 689) i Dijanina dobrodošlica (korak 899) još nisu stigli na tvoj disk, a lista 4bz još nije probana. Osveži Neo novim fajlovima (`INSTALL UPDATE` ili Neo meni › *Osveži Neo sa fleša*), pa ova lista. **Zapiši BitLocker ključ za oporavak pre testa.** Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Neo meni › *O sistemu* | *test build* sa datumom i kodom ovog ISO-a, ne *2026-12-17, d182127*; slika |
+| 2 | Levi Alt + Shift, pa pusti oba | raspored na Traci se menja kad pustiš tastere (ne više čim ih pritisneš) |
+| 3 | Shift + levi Alt + desni Alt, drži 2 sekunde, pa pusti | topli restart; raspored tastature ostaje isti (ranije je Shift+Alt+Alt menjao raspored) |
+| 4 | Ctrl+Alt+Del (Del iznad strelica), drži 2 sekunde, pa pusti | Neo snima stanje i restartuje se; kratak pritisak namerno ne radi ništa (korak 697); ako ne: `BOOTLOG keys`, slika |
+| 5 | Pogledaj Merač, red DISK | zauzeto / ukupno za Neo particiju: ukupno je veličina particije (oko 230 GB na tvom disku), ne više 458.8/685.1 |
+| 6 | Klik na X na Neo DOS-u | Neo DOS se zatvori (radi dalje kao ljuska sistema); Neo meni › Neo DOS ga opet otvara (promenjeno u 4ds) |
+| 7 | Izgled *Ја волим Србију*, pa Neo Silver; i jezik ENG | Dijanina rečenica *…на ћирилици, бре.* je cela u balončiću; balončić je širok koliko tekst, a duže rečenice idu u dva reda |
+| 8 | Dva brza klika na **dugme Neo DOS-a na Traci dole** (ne u prozor) | prozor dođe napred i raširi se preko radne površine; opet dva klika ga vraćaju |
+| 9 | Gore *Prikaz › Jezik* | jezik se menja (stavka je u meniju *Prikaz*, ranije zvanom Izgled) |
+| 10 | Povuci Neo DOS za naslovnu traku do leve ivice ekrana i pusti | prozor zauzme levu polovinu; ako opet pokrije ceo ekran i ode izvan njega, Win+Shift+P (slika na stik) i `BOOTLOG` |
+| 11 | Pogledaj traku menija gore desno | dugme za jezik (**S·E**, ENG, SRP, СРП) je sada tamo, odvojeno od rasporeda tastature (US/SR/СР) dole na Traci; klik menja jezik kao ranije |
+| 12 | Neo meni › *Domar* | nema više reda *idle*; dole piše *Procesor zauzet: N %* (u mirovanju blizu 0 %) |
+
+Isto kao lista: 1) O sistemu pokazuje novi build; 2) Alt+Shift menja raspored kad pustiš; 3) Shift+Alt+Alt držan 2 s restartuje bez promene rasporeda; 4) Ctrl+Alt+Del držan 2 s; 5) DISK pokazuje Neo particiju; 6) X na Neo DOS-u i Dijanino objašnjenje; 7) ceo tekst u balončiću; 8) dupli klik na dugme na Traci; 9) Prikaz › Jezik; 10) prozor na levoj ivici zauzme polovinu; 11) jezik gore desno; 12) Domar pokazuje zauzeće procesora.
+
+## 4bz. USB zvuk, testiranje sa beleškama na stiku, slika ekrana tasterom, Dijanina dobrodošlica i odjava, kalendar, energija, Dan bez mreže, pravopis, tablica, Neo BASIC (18. decembar 2026, koraci 689, 691, 898, 899, 900, 274, 218, 215, 578, 579, 577, 759, 761, 258, 260, 263, 264, 265, 503, 235)
+
+Pokreni instalirani Neo osvežen novim fajlovima (INSTALL UPDATE ili Neo meni › Osveži Neo sa fleša). Prvo uključi USB stik FAT32 ili exFAT: tamo idu rezultati i slike. USB zvuk ploče (Realtek ALC1220-VB na WRX80) ili bilo koje USB slušalice neka budu uključeni kao inače. Traje oko 25 minuta. **Zapiši BitLocker ključ za oporavak pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `USB`, pa `SOUND` | Red *USB sound (USB Audio Class, played by Neo: step 689)* za zvučni uređaj; `SOUND` imenuje USB kartu sa UAC 1 ili 2, kanalima, bitovima i frekvencijom; slika oba |
+| 2 | `SOUND TEST`, `SOUND TEST LEFT`, `FRULA` | Čuješ zvonce, pa samo levu stranu, pa frulu, sa USB zvuka; ako ne: `SOUND WHY` i `BOOTLOG usb` (slika) |
+| 3 | `TALAS OPEN samples:rege-ritam-75.wav`, pa `TALAS PLAY` | Ritam svira preko USB zvuka |
+| 4 | `TESTER KRENI`: P, F sa komentarom, S, pa Q | Zadatak po zadatak, komentar ostaje; na kraju *Written to USB0:tester-results.txt* i *.md*; otvori TXT na Windows-u: red po zadatku sa tvojom beleškom i zbirom |
+| 5 | `TESTER PASS 3 radi`, `TESTER NOTE 4 nisam stigao`, `TESTER EXPORT` | *Note for 4: ...*; fajlovi na stiku osveženi |
+| 6 | Pritisni **Win+Shift+P** na stolu | Dijana kaže gde je slika: *USB0:t/grab-NNN.bmp*; na Windows-u se BMP otvara i pokazuje sto |
+| 7 | **Win+Shift+R**, sačekaj 10 s, pa opet **Win+Shift+R** | Snimanje počinje, pa staje; kadrovi su na stiku |
+| 8 | `GRAB TO DH0`, Win+Shift+P, `GRAB TO AUTO` | Dok je podešeno, slika ide u DH0:t/; AUTO opet prvo bira USB0: |
+| 9 | Restartuj Neo | Na startu Dijanina dobrodošlica dve sekunde (*Dobar dan! Dijana te čeka.* po satu); prvi prozor kaže *Zdravo! Ja sam Dijana...* sa tasterima, nema više reči o jezgru |
+| 10 | Neo meni › *Odjavi se…* (ili `ODJAVA`) | *Odjavljuješ se. Vidimo se!* sa Dijanom, pa ekran za zaključavanje; Enter (ili tvoj PIN) otvara i Dijana opet pozdravlja |
+| 11 | `GOODBYE OFF`, restart, pa `GOODBYE ON` | Dok je isključeno nema dobrodošlice; vraća se kad je uključeno |
+| 12 | `KALENDAR`, `KALENDAR GODINA`, `PRAZNICI 2027` | Ovaj mesec, danas u zagradama, praznici sa zvezdicom, radni dani; godina sa radnim danima po mesecu; pravoslavni Vaskrs 2027. 2. maja, Praznik rada pomeren na 4. maj |
+| 13 | `ENERGIJA`, pa `ENERGIJA CENA 9,5` i `ENERGIJA 5` | Na Threadripper-u: *The processor draws now: NN.N W (AMD RAPL...)* (SR: *Procesor sada troši*) i cena meseca po tvojoj ceni; slika |
+| 14 | `BEZMREZE ON`, `NTP`, `NOTIFY zdravo`, `BEZMREZE OFF` | NTP čeka (*Dan bez mreže: mreža odmara*), NOTIFY ćuti; posle OFF oba rade |
+| 15 | Napiši tekst sa *neznam* i *predpostavka* (WRITE ili fajl na stiku), `PRAVOPIS <fajl>`, pa `PRAVOPIS <fajl> ISPRAVI` | Obe greške nađene sa ispravnim oblikom; fajl ispravljen, stari kao .old |
+| 16 | CSV iz Excel-a sa `;` i ćelijom `=SUM(B2:B4)` na stiku, `TABLICA usb0:<fajl>.csv` | Tabela sa zbirom do pare; `TABLICA ... SAVE usb0:out.csv` se otvara u Excel-u sa vrednostima |
+| 17 | `BASIC DIM A(3) : A(2) = 5 : MAT PRINT A`, `BASIC BEEP 300, 440` | *0 0 5 0*; kratak pisak sa USB zvuka |
+| 18 | Neo BASIC program na stiku sa `DEFine PROCedure`, `REPeat ... EXIT`, `OPEN_NEW #1` i `PRINT #1`; pa `BASIC RENUM usb0:<fajl> 100 10` | Radi i piše svoj fajl; RENUM ga prenumeriše i menja GOTO brojeve |
+| 19 | `DIR DH0: > usb0:dir.txt`, `DIR DH0: \| GREP s`, `ISECCI` | Spisak u fajlu, filtrirani redovi, poslednji isečci |
+| 20 | `DISC MOUNT <.iso na stiku>`, `DIR CD0:`, `EJECT` | Slika diska kao CD0:, njeni fajlovi, pa izbačena |
+| 21 | Meni za start instaliranog diska | Novi red *Neo, profil Minimum (kad start ne uspe)* |
+| 22 | `STARTUP` | Svaka start skripta sa *ran, N ms* (SR *pokrenuta, N ms*) |
+
+Isto kao spisak: 1) USB zvuk nađen; 2) zvonce, levo, frula; 3) Talas na USB-u; 4) TESTER KRENI na stik; 5) PASS, NOTE, EXPORT; 6) Win+Shift+P; 7) Win+Shift+R; 8) GRAB TO; 9) dobrodošlica na startu; 10) Odjava; 11) GOODBYE OFF; 12) kalendar; 13) energija; 14) Dan bez mreže; 15) pravopis; 16) tablica; 17) nizovi i BEEP; 18) procedure, fajlovi, RENUM; 19) > i |, ISECCI; 20) CD0:; 21) Minimum u meniju za start; 22) vreme start skripti.
+
+## 4by. Zaštita stranica, nivo računara, Neo Zen, redovi na startu, čišćenje, uskršnja jaja, Neo BASIC (17. decembar 2026, koraci 497, 498, 500, 501, 503, 401 do 404, 408, 390, 391, 840, 417, 585, 273, 235, 255, 259, 261)
+
+Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 15 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PROFILE` | Red *Page protection: NX on, global kernel pages on, SMEP on, UMIP on, SMAP not yet; 1 GiB pages: N in use*; na Threadripper-u sve četiri *on* i oko 60 stranica od 1 GiB; slika |
+| 2 | Koristi sto nekoliko minuta (prozori, Neo DOS, Gramofon) | Ništa što je radilo ne staje i ne zamrzava se; ako se desi, pokreni jednom sa `neo.noprotect` (meni za pokretanje, `e`) i javi šta se promenilo |
+| 3 | `NIVO` (EN `LEVEL`) | Red po delu (Procesor, Memorija, Disk, Grafika, Ekran) sa Minimum, Optimalno ili Maksimum; na Threadripper-u: Procesor Maksimum, Memorija Maksimum, Disk Optimalno, Grafika Minimum (još nema GPU drajvera), Ekran Optimalno; slika |
+| 4 | `LEVEL SET gfx opt`, `LEVEL`, pa `LEVEL SET all auto` | Grafika pokazuje *Optimalno (postavljeno)*, pa se vraća |
+| 5 | `LEVEL CHECK`, restart, pa opet `LEVEL CHECK` | Prvo *Hardver je zapamćen*, pa *Hardver je isti kao prošli put* |
+| 6 | Meni za pokretanje (sa fleša): *Neo Boing Platinum OS: Minimum profile (effects off, this once)* | Neo DOS kaže *Minimalni profil za ovaj start*; nema efekata; sledeći običan start ih vraća |
+| 7 | Ekran za pokretanje, nekoliko startova | Povremeno red Neo Zen-a (*Neo Zen 3: korisnik ima kontrolu.*) ili *Retro, ali spreman za budućnost.*; `ZEN` daje svih deset redova |
+| 8 | Neo meni › O sistemu | Ispod verzije: *Retro, ali spreman za budućnost* |
+| 9 | `TASKS GROUPS` (ili `ZADACI GRUPE`) | *Sistem*, *Tvoji programi* i *U pozadini* sa zadacima i vremenom procesora |
+| 10 | `STARTUP ADD echo zdravo`, `STARTUP LIST`, `STARTUP OFF 1`, restart, `STARTUP ON 1` | Red je na spisku; isključen se ne pokreće na startu; uključen opet radi |
+| 11 | `CLEAN` (ili `CISTI`), pa `CLEAN DO` | Prvo spisak sa veličinama, ništa obrisano; pa *Obrisano: N fajlova* |
+| 12 | `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA ver`, `ROBI`, `PLAN`, `MEGABIT`, `SPUTNIK` | Svako se odigra u Neo DOS-u; SAMOUPRAVA usvaja i pokreće `VER` |
+| 13 | `BASIC PRINT INSTR("Đurđevdan","đ"); VAL("41")+1` i program sa `ON ERROR GOTO` (docs/NEO-BASIC) | *442*; greška je uhvaćena, `ERR`, `ERL`, `ERR$` i `RESUME NEXT` rade |
+| 14 | Traka menija: *Nivo računara*, *Šta se pokreće na startu*, *Domar › Čišćenje*, *Grupe zadataka*, *Neo Zen*; `PREFS FIND nivo` | Svaka radi; Podešavanja imaju red za nivo |
+
+Isto kao lista: 1) PROFILE zaštita stranica; 2) svakodnevni rad; 3) NIVO; 4) LEVEL SET; 5) LEVEL CHECK; 6) Minimalni profil u meniju za pokretanje; 7) Zen redovi na startu; 8) moto u O sistemu; 9) TASKS GROUPS; 10) STARTUP uređivač; 11) CLEAN; 12) uskršnja jaja; 13) Neo BASIC; 14) meniji i Podešavanja.
+
+## 4bx. Fontovi, mapa zvuka, Wi-Fi i režim aviona, fotokopija od skenova, meke ivice prozora (17. decembar 2026, koraci 631, 887, 626, 753, 696)
+
+Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 10 minuta. Za red 1 stavi TrueType font sa Windowsa (na primer `C:\Windows\Fonts\arial.ttf`) na FAT32 fleš.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `MOUNT`, pa `FONTOVI USB0:arial.ttf` (EN `FONTS`) | *Arial Regular, ..., N znakova, ... KB* i *Ima sva srpska slova, latinicu i ćirilicu.* (ili slova koja nedostaju) |
+| 2 | `SOUND MAP` | *Mapa zvuka (Podešavanja › Zvuk › Mapa):*, red po programu sa žicom do karte 1 i njenim imenom |
+| 3 | `SOUND MAP ritam 2`, `SOUND MAP SAVE pesma`, `SOUND MAP ritam 1`, `SOUND MAP LOAD pesma` | Ritam 8 prelazi na kartu 2 i vraća se sa sačuvanim projektom (treba dve karte, na primer na ploči i USB) |
+| 4 | `WIFI` | *Wi-Fi adapteri:* sa imenom kartice ako ploča ima Wi-Fi (*... nađen; drajver dolazi u koraku 625*), inače *Nema Wi-Fi adaptera*; *Režim aviona: isključen*; slika |
+| 5 | `WIFI AVION ON`, restart, `WIFI`, pa `WIFI AVION OFF` | *Režim aviona: uključen* ostaje posle restarta |
+| 6 | Kopiraj JPEG sliku dokumenta (na primer slika lične karte sa telefona, lice i poleđina) na fleš, pa `COPY PRT: USB0:lice.jpg USB0:poledjina.jpg IDCARD` | *COPY: lična karta, lice i poleđina na jednoj strani (A4, 1 kop.) upisano u RAM:copy.pcl (N bajtova PCL).* |
+| 7 | `COPY PRT: USB0:lice.jpg TWOUP` i `COPY PRT: USB0:lice.jpg DARKER COPIES 2 TO RAM:c.pcl` | *IDCARD i TWOUP traže dva skena*; drugi se upisuje sa *tamnije, ... 2 kop.* |
+| 8 | Prikaz › Efekti › Puno, otvori dva prozora | Zaobljeni prozori sada imaju meku svetlu ivicu unutra gore i levo i tamnu desno i dole; slika |
+| 9 | Meni na traci sa *Fontovi (FONTS)*, *Mreža › Wi-Fi (WIFI)*, *Gramofon › Mapa zvuka*; `PREFS` | Neo DOS pokreće svaku; Podešavanja imaju *Fontovi*, *Wi-Fi i režim aviona*, *Mapa zvuka* |
+
+Isto kao lista: 1) FONTOVI na Windows fontu; 2) SOUND MAP; 3) pomeri žicu, SAVE i LOAD; 4) WIFI; 5) režim aviona posle restarta; 6) kopija lične karte; 7) TWOUP i DARKER; 8) meke ivice prozora; 9) meniji i Podešavanja.
+
+## 4bw. Spas tabele particija (17. decembar 2026, korak 364)
+
+Pokreni Neo **sa stika** (ISO). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Za sačuvanu tabelu treba FAT32 fleš. Traje oko 10 minuta. Na tvom računaru su dovoljni `PROVERI` i `SACUVAJ`; `POPRAVI` i `VRATI` pišu tabelu, pa ih probaj samo na rezervnom disku.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PART`, pa `SPAS GPT PROVERI nvme` (EN `RESCUE GPT CHECK nvme`) | *GPT on NVME: ... sectors*, *First copy (start of the disk): good*, *Backup copy (end of the disk): good*, *Both copies are good and the same.*; slika |
+| 2 | `MOUNT`, pa `SPAS GPT SACUVAJ nvme USB0:gpt-nvme.neogpt` | *The partition table of NVME (N partitions, disk ...) is saved in USB0:gpt-nvme.neogpt*; na Windows-u fajl ima oko 17 KB |
+| 3 | `SPAS GPT POPRAVI nvme` (bez potvrde) | Dva reda *!! Ovo piše tabelu particija diska...* i ništa se ne piše |
+| 4 | Traka menija › Alati › *Spas tabele particija (SPAS)* | Neo DOS pokreće `RESCUE GPT CHECK nvme` |
+| 5 | (samo rezervni disk) `SPAS GPT VRATI <disk> USB0:gpt-<disk>.neogpt DA <disk>` | *The partition table of ... is back as saved*; sa fajlom drugog diska: *... wrong disk* |
+
+Isto kao lista: 1) SPAS GPT PROVERI; 2) SACUVAJ na stik; 3) POPRAVI bez potvrde ne piše ništa; 4) stavka menija; 5) VRATI samo na rezervnom disku.
+
+## 4bv. Štampanje bez drajvera: PCL XL, IPP, stanje štampača, skeniranje (17. decembar 2026, koraci 630, 711, 721, 751, 752)
+
+Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 15 minuta. Slanje samom štampaču dolazi u sledećem delu, pa se poslovi pišu u fajlove; na Windows-u možeš da pošalješ fajl štampaču da proveriš.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `STAMPAJ TEST U RAM:t.pxl XL` | *PRINT: 1 strana probne strane ... upisano u RAM:t.pxl (N bajtova PCL XL)* |
+| 2 | `STAMPAJ TEST U RAM:t.pwg IPP` | *... (N bajtova IPP i PWG rastera)*; to je format za HP LaserJet MFP M139-M142 |
+| 3 | Priključi M139-M142 (ili drugi štampač) preko USB-a, pa `PRINTERS` i `USB` | Štampač sa svojim Device ID-jem; `USB` kaže *printer, IPP over USB (driverless)* za M139-M142; slika |
+| 4 | `WRITE RAM:s.txt CODE=41000`, pa `PRINTSTATUS RAM:s.txt` | *Štampač (PJL): stao, treba ti pažnja* i *Nema papira: dodaj papir u ladicu.* |
+| 5 | `SKENIRAJ POSAO U RAM:j.xml BOJA PDF`, pa `TYPE RAM:j.xml` | *posao za eSCL skener (300 dpi, u boji, PDF) upisan u RAM:j.xml*; XML koji Neo šalje skeneru |
+| 6 | Traka menija › Prikaz › *Štampači › Probna strana (PCL XL)*, *(IPP)*, *Stanje* | Neo DOS pokreće svaku |
+| 7 | (po želji, na Windows-u) kopiraj `t.pxl` na stik i pošalji ga PCL 6 LaserJet-u (`copy /b t.pxl \\localhost\<deljeni štampač>`) | Srpska probna strana sa č, ć, đ i ćirilicom; slika |
+
+Isto kao lista: 1) PCL XL fajl; 2) IPP fajl; 3) USB štampač prepoznat; 4) PRINTSTATUS; 5) SKENIRAJ POSAO; 6) stavke menija; 7) po želji štampa sa Windows-a.
+
+## 4bu. Podešeno za ovaj PC: procesor, grafička kartica, HDR (17. decembar 2026, koraci 629, 633, 634)
+
+Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PROFILE` (ili Traka menija › Prikaz › *Profil procesora*) | *CPU family 0x17, model 0x31 ...: AMD Zen 2 (Ryzen 3000/4000, Threadripper 3000, EPYC Rome)* i *x86-64 level: v3; tuned: v3 build; 4-core CCX ...*; slika |
+| 2 | `GFX CARD` (ili Prikaz › *Profil grafičke kartice*) | *Kartica: 8086:e20b Intel Arc B580*, *Porodica: Intel Xe2 (Battlemage)*, najbolji mod, 10 bita, HDR, AV1, *Resizable BAR: koristi se kad je uključen u BIOS-u*; slika |
+| 3 | `GFX EDID`, pa `GFX` | Sa HDR monitorom red *HDR: PQ (HDR10) ..., up to N nits, BT.2020 colours*; bez njega nema HDR reda |
+| 4 | `BOOTLOG HDR` | *Self-test: HDR from the EDID ok (PQ true, HLG true, 603 nits, BT.2020 true)* |
+
+Isto kao lista: 1) PROFILE sa Zen 2 i v3; 2) GFX CARD sa Arc B580; 3) HDR red od monitora; 4) HDR samoprovera.
+
+## 4bt. Kamera, Biblioteka znanja, polica Riznice (17. decembar 2026, koraci 738, 741, 748, 879)
+
+Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Priključi USB veb kameru, pa `KAMERA` (EN `CAMERA`) | Njen red *webcam (USB Video Class ...)*, *Slika stiže sa UVC drajverom*, *Kamera je isključena za sve programe.* |
+| 2 | `KAMERA DOZVOLI snaps`, `KAMERA`, `KAMERA ZABRANI snaps` | *Kameru smeju da koriste: snaps*, pa *snaps više ne sme da koristi kameru.*; spisak ostaje i posle restarta |
+| 3 | `ZNANJE BOOT:tools/neo-znanje.zim` (EN `KNOW`) | *ZIM 6.1, N unosa*, *Glavna strana: Neo: programi i priručnik* |
+| 4 | `ZNANJE BOOT:tools/neo-znanje.zim FIND kalk`, pa `... READ Renewal` | Nađen *Kalkulator*; strana Renewal kao tekst |
+| 5 | (po želji) Kiwix ZIM sa download.kiwix.org na stiku: `ZNANJE USB0:<ime>.zim` i `FIND` | Njegova veličina i nađeni naslovi; `READ` kaže *compressed with zstd (the decoder comes next)* |
+| 6 | `RIZNICA` (EN `TREASURY`), `RIZNICA DODAJ office`, `RIZNICA`, `RIZNICA UKLONI office` | Polica sa *[Instalirano]* i *[Dodaj]*; Kancelarija prelazi između njih; Osnovno ne može da se ukloni |
+| 7 | Traka menija › Prikaz › *Kamera i dozvole*, *Biblioteka znanja*; `PREFS privatnost`, `PREFS uredjaji` | Svaka se pokreće; Podešavanja pokazuju *Kamera: ko sme da je koristi* i *Stanje štampača* |
+
+Isto kao lista: 1) veb kamera prepoznata; 2) KAMERA DOZVOLI i ZABRANI; 3) ZNANJE; 4) FIND i READ; 5) pravi Kiwix fajl; 6) polica Riznice; 7) meniji i Podešavanja.
+
+## 4bs. Prijava greške iz Kosača, meniji u kolonama, ZIP sa sažimanjem (17. decembar 2026, koraci 772, 813)
+
+Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RUN crash` | Prozor Kosača sa pet dugmadi; *Prijavi* kuca `BUGREPORT Guru Meditation #... crash` i prijava je u RAM:bug-report.txt |
+| 2 | Otvori prvi meni trake menija (onaj dugački) | Prikazan je u kolonama i svaka stavka može da se klikne, i poslednje (ranije su izlazile ispod ekrana) |
+| 3 | `PACK RAM:t.zip BOOT:s/`, `ZIP LIST RAM:t.zip` | Fajl spakovan sa *deflate* (manji nego ranije); na Windows-u se ZIP otvara |
+
+Isto kao lista: 1) dugme Prijavi; 2) dugački meniji u kolonama; 3) ZIP sa deflate.
+
+## 4br. Obnova: šta donosi osvežavanje, diferencijalno osvežavanje, povratak (17. decembar 2026, koraci 279, 280, 342)
+
+Pokreni **instalirani** Neo. **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Stavi novi `neo-update.tar` (ili `neo-update-delta.tar`) na FAT32 fleš. Traje oko 15 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `MOUNT`, pa `OBNOVA` (EN `RENEWAL`) | *Obnova*, *Instalirano na nvme: ...*, *Sada radi: ...*, *Fajl: USB0:neo-update...*, *Nova verzija*, *Šta je novo* (nekoliko redova), pa red po fajlu: *isto* ili *menja se* sa veličinom |
+| 2 | Neo meni › *Obnova (šta donosi osvežavanje)* | Neo DOS pokreće `RENEWAL` |
+| 3 | `OBNOVA DO` (ili Neo meni › *Obnova › Osveži*) | Fajlovi osveženi; sa delta fajlom *... napravljen od instaliranog: preneto N KiB umesto M KiB*; *Ranija verzija je sačuvana pored (prev-*)* |
+| 4 | Restart sa diska | Novi build u `VER`; tvoji fajlovi i podešavanja su tu |
+| 5 | Ponovo `OBNOVA` | *Ranija verzija za povratak*, i *Instalirani Neo je već ova verzija* |
+| 6 | `OBNOVA BACK` (ili `INSTALL BACK nvme`, Neo meni › *Obnova › Vrati raniju verziju*) | *Vraćam na: ...*, *Pročitano nazad: SHA-256 svakog fajla se slaže*, *Neo na nvme je vraćen na raniju verziju* |
+| 7 | Restart sa diska | Raniji build u `VER`; ponovo `OBNOVA BACK` ide napred |
+
+Isto kao lista: 1) OBNOVA pokazuje osvežavanje; 2) stavka menija; 3) OBNOVA DO; 4) restart; 5) već ova verzija; 6) OBNOVA BACK; 7) restart, raniji build.
+
+## 4bq. Zaključan ekran, ostava, alokator za realno vreme (17. decembar 2026, koraci 768, 771, 777)
+
+Pokreni instalirani Neo osvežen novim fajlovima (4br). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pritisni **Win+Shift+L** | Zaključan ekran: sat, Dijana spava, *Pritisni Enter*; Enter ga otvara (PIN još nije zadat) |
+| 2 | `ZAKLJUCAJ PIN 2468` (EN `LOCK`), pa Win+Shift+L | Tačka za svaku otkucanu cifru; pogrešan PIN kaže koliko pokušaja; 2468 i Enter otvara |
+| 3 | Pet pogrešnih PIN-ova | *Sačekaj 30 s*; tasteri do tada ništa ne rade |
+| 4 | `LOCK STATE`, `LOCK PIN OFF` | *Ekran: otvoren; PIN: zadat*, pa *PIN-a više nema* |
+| 5 | U prozoru Neo DOS-a klikni red, pa drugi red | Redovi su označeni; Ctrl+V ih kuca u komandnu liniju |
+| 6 | `OSTAVA Zdravo, ljubav i Džem`, `OSTAVA CYRILLIC`, `OSTAVA LATIN` (EN `CLIP`) | *Здраво, љубав и Џем*, pa opet latinica |
+| 7 | `DIR BOOT:`, pa `CLIP LAST`, `CLIP SAVE RAM:dir.txt`, `TYPE RAM:dir.txt` | Ceo spisak u fajlu |
+| 8 | `BOOTLOG TLSF` | *Self-test: TLSF real-time allocator ok (512 blocks x 8 rounds ...)* sa najgorim vremenima; fotografija |
+
+Isto kao lista: 1) Win+Shift+L; 2) PIN; 3) pet pogrešnih pokušaja; 4) LOCK STATE i PIN OFF; 5) označi redove i Ctrl+V; 6) OSTAVA na oba pisma; 7) CLIP LAST i SAVE; 8) red TLSF samoprovere.
+
+## 4bp. F1 pomoć, JPEG fotografije, DreamCatcher Beleške (17. decembar 2026, koraci 733, 739, 821)
+
+Kopiraj dve-tri fotografije sa telefona ili aparata (JPEG, manje od 16 MB) na fleš. Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otvori Kalkulator, pritisni **F1** | Neo DOS dolazi napred sa kratkom pomoći za Kalkulator |
+| 2 | `HELP PROGRAMS`, pa Pomoć › *Ovaj program (F1)* | Spisak strana pomoći po programu; pomoć prozora u prvom planu |
+| 3 | `JPEG TEST` | *prosečna razlika od libjpeg-a ... (OK)*, *Sličica: 64 x 48 (OK)*, *Pola fajla: odbijeno (OK)* |
+| 4 | `MOUNT`, `JPEG USB0:<foto>.jpg` | Veličina, *4:2:0*, *osnovni*, *Cela slika se čita, dekodirana za N ms*; progresivna fotografija kaže *progresivni JPEG (dolazi kasnije)* |
+| 5 | `JPEG USB0:<foto>.jpg U DH0:foto.qoi`, pa `THUMB DH0:foto.qoi` i `THUMB USB0:<foto>.jpg` | *Upisano kao QOI*, pa dve sličice |
+| 6 | `DRAWER USB0:` | Fotografije manje od 2 MB se vide kao male slike (veće za sada kao ikone) |
+| 7 | Pritisni **Win+D** bilo gde, otkucaj *Kupi hleb*, Enter | Neo DOS sa otkucanim `note `; *Beleška 1 je u Prijemnom* |
+| 8 | `ZABELEZI Позови Ђорђа`, `NOTE TASK 1`, `NOTE DONE 1`, `NOTE FIND djordja`, `NOTE LIST` | Ćirilična beleška nađena sa *djordja*; *[x] Kupi hleb* |
+| 9 | Neo meni › *DreamCatcher › Beleške (Win+D)* | Neo DOS pokreće `NOTE LIST` |
+
+Isto kao lista: 1) F1; 2) HELP PROGRAMS; 3) JPEG TEST; 4) tvoja fotografija; 5) u QOI i sličice; 6) Fioka; 7) Win+D; 8) beleške, zadaci, pretraga; 9) stavka menija.
+
+## 4bo. Štampanje na HP LaserJet: koji je štampač, srpska probna strana (17. decembar 2026, prvi delovi koraka 708, 709, 710)
+
+Tvoj **HP LaserJet MFP M139-M142** preko USB kabla. Traje oko 10 minuta. Napomena: ovaj model je najverovatnije *bez drajvera* (PWG raster, URF, PCLm), pa Neo na njega još ne može da štampa (IPP Everywhere, korak 241); ovaj test je o tome da ga pronađe.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Štampač uključen, USB uključen, pa pokreni Neo; `BOOTLOG printer` | *USB port N: printer, Device ID: MFG:HP;MDL:...;CMD:...*; fotografija reda |
+| 2 | `STAMPACI` (EN `PRINTERS`) | Tvoj štampač, *dvosmerni* ili *IPP preko USB-a*, jezici, *U tabeli LaserJet-a: MFP M14x*, *Prima: bez drajvera ...*; fotografija |
+| 3 | `PRINTERS ID MFG:HP;MDL:LaserJet Pro M404dn;CMD:PCL,PJL,PCLXL;` | *Prima: PCL 5e i PCL 6 sa PJL: Neo štampa sam* |
+| 4 | `STAMPAJ PROBA U DH0:probna.pcl` (EN `PRINT TEST TO`), `PRINT TEST TO DH0:test.pcl EN` | *1 strana probne strane ... upisano* |
+| 5 | Kopiraj `probna.pcl` na Windows; ako imaš bilo koji PCL LaserJet (škola, kancelarija), pošalji ga direktno (`copy /b probna.pcl \\racunar\stampac`) | Jedna strana: oba pisma, *Ђурђевдан, Šećer, Džep*, skala sive, okvir na ivici strane |
+| 6 | Neo meni › *Štampači*, *Štampači › Probna strana (PCL)* | Neo DOS ih pokreće |
+
+Isto kao lista: 1) BOOTLOG printer; 2) STAMPACI; 3) PRINTERS ID; 4) probna strana; 5) strana na PCL štampaču, ako ga imaš; 6) stavke menija.
+
+## 4bn. Jedan fajl nazad iz rezervne kopije, srpska imena komandi, prijava greške (17. decembar 2026, koraci 363, 814, 813)
+
+Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `BACKUP USB0:` (fleš), pa promeni jedan svoj fajl na DH0: | Fajl rezervne kopije |
+| 2 | `RESTORE USB0: SAMO <taj fajl>` | *Samo: ...*, jedan red *menja se*, i komanda sa `ONLY` i datumom za kucanje |
+| 3 | Otkucaj tu komandu sa datumom | Vraća se samo taj fajl; povratna karta je zapisana |
+| 4 | `RESTORE USB0: PROGRAM talas` | Samo podešavanja Talasa (`envarc/talas...`) |
+| 5 | `KOMANDE` | Tabela: latinica, ćirilica, engleski (*KOPIRAJ КОПИРАЈ COPY*) |
+| 6 | `KOPIRAJ BOOT:README U RAM:r.txt`, `ПРИКАЖИ RAM:r.txt`, `OBRIŠI RAM:r.txt SILOM` | Kopirano, prikazano, obrisano, kao COPY, TYPE, DELETE |
+| 7 | `PRIJAVI Meni se zamrzne posle F1` (EN `BUGREPORT`), `TYPE RAM:bug-report.txt` | *Izveštaj o grešci je u RAM:bug-report.txt i DH0:bug-report.txt*; u fajlu su verzija, procesor, poslednji zaustavljeni program i kraj BOOTLOG-a, nijedan tvoj fajl |
+| 8 | Pomoć › *Prijavi grešku…* | Neo DOS pokreće `BUGREPORT` |
+
+Isto kao lista: 1) BACKUP; 2) RESTORE SAMO; 3) sa datumom; 4) RESTORE PROGRAM; 5) KOMANDE; 6) srpske komande; 7) PRIJAVI; 8) stavka menija.
+
+## 4bm. Čvorišta Podešavanja i direktni linkovi, meka senka (17. decembar 2026, koraci 789, 790, prvi deo 696)
+
+Traje oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PREFS CVORISTA` (EN `PREFS HUBS`) | Osam čvorišta: Izgled, Zvuk, Mreža, Jezik i tastatura, Ekran i napajanje, Uređaji, Korisnik i profili, Privatnost i bezbednost |
+| 2 | `PREFS izgled`, `PREFS look` | Laki izbori čvorišta Izgled, i *Još… PREFS look JOS* |
+| 3 | `PREFS izgled JOS` | Napredni se otvore u istom spisku |
+| 4 | `PREFS look/goodbye`, `PREFS privacy/pin` | Samo to podešavanje (direktan link) |
+| 5 | Pogledaj prozor u izgledu Silver, pa `SETENV look ice` | Silver: meka senka koja bledi; ICE: tvrda, četvrtasta senka; fotografija oba |
+
+Isto kao lista: 1) PREFS CVORISTA; 2) čvorište; 3) JOS; 4) direktni linkovi; 5) meka senka.
+
+## 4bl. Neo test kutija na Windowsu, uputstvo za programe (17. decembar 2026, koraci 811, 734)
+
+Na Windowsu 10 ili 11, sa instaliranim QEMU-om za Windows (qemu.weilnetz.de). Traje oko 15 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Raspakuj `neo-testbox.zip`, dupli klik na `neo-testbox.bat` | QEMU prozor, Neo meni za start, pa radni sto |
+| 2 | U prozoru: `SETENV SAVE look srbija`, zatvori QEMU, pokreni ponovo | Izgled Srbija ostaje (fajl-disk od 2 GB čuva DH0:) |
+| 3 | Otvori `guide/html-sr/PROGRAMS.sr.html` (ili `PROGRAMS.html`) | Uputstvo za radni sto i osnovne programe, iste strane kao F1 |
+
+Isto kao lista: 1) test kutija se pokreće; 2) podešavanja ostaju; 3) uputstvo za programe.
+
+## 4bk. Sat sa mreže, vremenska zona, ROUTE i TRACE, skripte događaja (17. decembar 2026, koraci 250, 770)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). LAN kabl uključen (Intel LAN na WRX80). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ROUTE` | Tvoja mreža (na primer 192.168.1.0/24), *default* tvoj ruter, DNS |
+| 2 | `NSLOOKUP pool.ntp.org` | Adresa |
+| 3 | `NTP` | *NTP: pool.ntp.org ... UTC* i koliko je sat odstupao (*ispravljeno*) |
+| 4 | `TZ Europe/Belgrade`, `DATE` | Red UTC, pa lokalno vreme sa *CET* (zimi) |
+| 5 | `TRACE 1.1.1.1` | Tvoj ruter kao skok 1, pa još skokova (neki mogu biti `*`) |
+| 6 | `ECHO echo Zdravo od starta >DH0:s/on-start`, `ECHO echo Laku noc >DH0:s/on-shutdown`, `EVENTS` | Oba *ima skriptu* |
+| 7 | Restartuj Neo | *Događaj start (DH0:s/on-start)*, pa *Zdravo od starta*; pri gašenju *Laku noc* pre pozdrava |
+| 8 | `ECHO echo Stik je tu >DH0:s/on-stick`, uključi stik, `MOUNT USB0 USB0 1` (ili kako `MOUNT` pokaže) | Posle montiranja *Stik je tu* |
+| 9 | `EVENTS OFF`, restart | Nema redova događaja; `EVENTS ON` ih vraća |
+| 10 | Neo › *Alati › Sat sa mreže (NTP)* i *Alati › Skripte događaja (EVENTS)* | Neo DOS pokreće `NTP` i `EVENTS` |
+
+Isto kao lista: 1) ROUTE; 2) NSLOOKUP; 3) NTP; 4) TZ i DATE; 5) TRACE; 6) skripte događaja; 7) događaji start i gašenje; 8) događaj stik; 9) EVENTS OFF; 10) stavke menija.
+
+## 4bj. ZIP arhive, zdravlje diska, red Generalka u VER (17. decembar 2026, koraci 772, 763, 765)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Pomaže ZIP napravljen na Windows-u (desni klik › *Send to › Compressed folder*, do 2 MB) na stiku. Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `DISKHEALTH` | Model tvog NVMe diska (na WRX80 disk sa kog Neo radi), temperatura, potrošeno od veka, sati, presuda; slika molim |
+| 2 | `PACK DH0:s.zip DH0:s/`, `ZIP LIST DH0:s.zip` | *PACK: ... files*; spisak sa veličinama i *stored* |
+| 3 | Kopiraj `DH0:s.zip` na stik, otvori ga na Windows-u | Windows ga otvara i pokazuje fajlove |
+| 4 | Tvoj Windows ZIP: `ZIP LIST USB0:<fajl>.zip`, `UNPACK USB0:<fajl>.zip TO DH0:raspakovano/`, `DIR DH0:raspakovano/` | Članovi sa *deflate*; svaki *CRC u redu*; fajlovi su tu |
+| 5 | `ZIP TYPE USB0:<fajl>.zip <neki .txt unutra>` | Tekst na ekranu |
+| 6 | `VER` | Poslednji red: *Izdanje: nove funkcije (svako četvrto je Generalka, samo popravke)* |
+| 7 | Neo › *Alati › ZIP arhive (ZIP)* i *Alati › Zdravlje diska (DISKHEALTH)* | Neo DOS pokreće `ZIP` i `DISKHEALTH` |
+
+Isto kao lista: 1) DISKHEALTH; 2) PACK i LIST; 3) Windows otvara Neov ZIP; 4) Windows ZIP raspakovan; 5) ZIP TYPE; 6) VER; 7) stavke menija.
+
+## 4bi. Stare kodne strane, Podešavanja rečima drugih sistema, beleške uz fajlove (17. decembar 2026, koraci 248, 762, 764)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Pomaže stari tekst sa Windows-a na stiku (Notepad *Save as* ANSI sa srpskim slovima, ili stari .txt iz devedesetih). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `CHARSETCONVERT LIST` | Osam skupova: UTF-8, CP1250, CP1251, ISO-8859-2, ISO-8859-5, CP852, CP855, YUSCII |
+| 2 | `ECHO Čačak Šabac >DH0:u.txt`, `CHARSETCONVERT UTF8 CP1250 DH0:u.txt DH0:w.txt`, `CHARSETCONVERT AUTO UTF8 DH0:w.txt` | *Pretvoreno ... 0 znakova bez mesta*; *izgleda kao CP1250*, pa `Čačak Šabac` |
+| 3 | Tvoj stari Windows tekst: `CHARSETCONVERT GUESS USB0:<fajl>.txt`, pa `CHARSETCONVERT AUTO UTF8 USB0:<fajl>.txt DH0:novo.txt`, `TYPE DH0:novo.txt` | Pravi skup (CP1250 za latinicu, CP1251 za ćirilicu); slova č ć š ž đ ili ćirilica ispravna |
+| 4 | `PREFS wallpaper`, `PREFS control panel sound`, `PREFS ease of access`, `PREFS bežična` | Svaka kaže koju Neo reč znači i pokazuje podešavanja koja odgovaraju |
+| 5 | `PREFS nešto što ne postoji` | *U Podešavanjima i Naprednim podešavanjima nema ...* |
+| 6 | `FILENOTE DH0:u.txt "moj prvi tekst"`, `DIR DH0:u#?` | Ispod u.txt: `: moj prvi tekst` |
+| 7 | `FILENOTE FIND prvi`, `FILENOTE LIST`, `FILENOTE DH0:u.txt ""` | Beleška nađena; na spisku; *beleška uklonjena* |
+| 8 | Neo › *Alati › Beleške fajlova (FILENOTE)* i *Alati › Kodne strane (CHARSETCONVERT)* | Neo DOS pokreće `FILENOTE LIST` i `CHARSETCONVERT LIST` |
+
+Isto kao lista: 1) skupovi; 2) UTF-8 u CP1250 i nazad; 3) tvoj stari Windows tekst; 4) PREFS drugim rečima; 5) ništa nađeno; 6) FILENOTE i DIR; 7) FIND, LIST, uklanjanje; 8) stavke menija.
+
+## 4bh. Skripte na AmigaDOS način: šabloni, tvoje dodele, IF blokovi (17. decembar 2026, koraci 245, 246, 247)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `COPY ?`, `ASSIGN ?`, `DISC ?` | Po jedan red šablona, `COPY FROM/A,TO/A` |
+| 2 | `DIR BOOT:[a-m]#?`, `DIR BOOT:[~a-m]#?` | Samo imena od a do m; pa sva ostala |
+| 3 | `MAKEDIR DH0:posao` (ili `ECHO x >DH0:posao/x`), `ASSIGN POSAO: DH0:posao/`, `ASSIGN POSAO: RAM: ADD`, `ASSIGN` | Na kraju spiska *Tvoje dodele*: `POSAO: DH0:posao/ + RAM:` |
+| 4 | `ECHO zdravo >RAM:r.txt`, `TYPE POSAO:r.txt` | `zdravo` (nađeno na drugom mestu) |
+| 5 | `ASSIGN SAVE`, restartuj Neo, `TYPE POSAO:x` | *1 dodela u ENVARC:assigns*; posle restarta POSAO: i dalje radi |
+| 6 | `ASSIGN C: DH0:` | *pripada sistemu i ne menja se* |
+| 7 | Sa `ECHO ... >>DH0:sk` napravi skriptu: `ask Dalje?`, `if warn`, `echo DA`, `else`, `echo NE`, `endif`; pa `EXECUTE DH0:sk`, odgovori `d` | `DA`; pokreni opet i odgovori `n`: `NE` |
+| 8 | Dodaj `skip kraj`, `echo preskočeno`, `lab kraj`, `failat 10`, `type nema`, `echo posle`; pokreni | Nema *preskočeno*; *nema: nema takvog fajla*, pa *skripta staje posle reda ...*, nema *posle* |
+| 9 | `TYPE nema`, `IF FAIL ECHO palo`, `RC` | `palo`, pa `RC 0` (ECHO je uspeo) |
+| 10 | Neo › *Alati › Moje dodele (ASSIGN)* | Neo DOS pokreće `ASSIGN` |
+
+Isto kao lista: 1) šabloni; 2) obrasci [a-m]; 3) ASSIGN ADD; 4) drugo mesto; 5) SAVE preživi restart; 6) sistemska imena zaštićena; 7) ASK i IF/ELSE; 8) SKIP, FAILAT; 9) IF FAIL i RC; 10) stavka menija.
+
+## 4bg. Komande iz MorphOS-a, zamrzavanje programa, neo: linkovi (17. decembar 2026, koraci 776, 769, 773)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `HASH BOOT:README`, `HASH BOOT:README CRC32` | Red SHA256 i red CRC32 |
+| 2 | `TIMEIT SYSCHECK` | SYSCHECK, pa *TIMEIT: n.nn s* |
+| 3 | `PATHPART BASE DH0:muzika/pesma.wav`, `PATHPART EXT DH0:muzika/pesma.wav` | `pesma`, pa `wav` |
+| 4 | `TEE RAM:ver.txt VER`, `TYPE RAM:ver.txt` | VER na ekranu, pa isti tekst iz fajla |
+| 5 | `REQUESTSTRING "Kako se zoveš?" VAR=ime`, otkucaj ime, pa `ECHO $ime` | `ime = <tvoje ime>`, pa tvoje ime |
+| 6 | `REQUESTCHOICE "Neo" "Kafa?" "da\|ne\|možda"`, otkucaj `2` | `choice = 2 (ne)` |
+| 7 | `NEWER RAM:ver.txt BOOT:README`, `WAITFOR RAM:ver.txt`, `QUOTE a "b"` | *je noviji od*; *je tu*; `"a *"b*""` |
+| 8 | `BATTERY`, `NETSTAT` | Pošteno: baterija se još ne čita; tvoj LAN red, *Veze: nijedna otvorena* |
+| 9 | `RUN hello-window &`, `FREEZE hello-window`, `FREEZE`, `THAW hello-window` | *is paused*; spisak ga pokazuje kao *paused*; *runs again* |
+| 10 | `LINK PREFS zvuk`, pa otkucaj `neo:prefs/zvuk`; `neo:dos/ver` | `neo:prefs/zvuk`; podešavanja zvuka; VER |
+| 11 | Neo › *Zamrzni program (FREEZE)* i *Alati › Napravi link (LINK)* | Neo DOS pokreće `FREEZE` i `LINK` |
+
+Isto kao lista: 1) HASH; 2) TIMEIT; 3) PATHPART; 4) TEE; 5) REQUESTSTRING; 6) REQUESTCHOICE; 7) NEWER, WAITFOR, QUOTE; 8) BATTERY, NETSTAT; 9) FREEZE i THAW; 10) neo: linkovi; 11) stavke menija.
+
+## 4bf. Slike diskova u oba smera, šta je na disku, O Putniku (17. decembar 2026, prvi delovi koraka 869, 870, 876)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Pomaže FAT32 ili exFAT stik (korak 526). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SAMPLES MAKE`, `DISC IMAGE DH0:samples/ TO DH0:semplovi.iso LABEL=Semplovi` | *Image made ... 13 files* (na srpskom *Napravljena slika*), red sa SHA-256 |
+| 2 | `DISC INFO DH0:semplovi.iso`, `DISC LIST DH0:semplovi.iso` | *ISO 9660 (2048)*, ime SEMPLOVI, Joliet, *Disk sa podacima*; 13 fajlova sa pravim imenima |
+| 3 | `COPY DH0:semplovi.iso USB0:`, otvori ga na Windows-u (dupli klik) | Windows ga montira i pokaže 13 WAV fajlova |
+| 4 | Stavi na stik bilo koji ISO sa Windows-a (Linux ISO, sam Neo ISO), `DISC INFO USB0:<fajl>.iso` | Njegov oblik, ime i veličina |
+| 5 | `DISC CHECK USB0:<fajl>.iso <njegov SHA-256 sa sajta>` | *Zbir se SLAŽE* (velike slike pokazuju korake od 10 %) |
+| 6 | Ako imaš svoj DVD-Video ISO (kamera, kućni video): `DISC INFO USB0:<dvd>.iso` | *DVD-Video: N naslova, najviše poglavlja: M* |
+| 7 | Mali BIN/CUE (ispod 4 MB): `DISC CONVERT USB0:<x>.cue TO DH0:x.iso` | *Pretvoreno ... sektora od 2048 bajtova* |
+| 8 | `DISC BURN`, `DISC PLAY` | Pošteni odgovori: šta narezivanje i puštanje čekaju, bez ključeva |
+| 9 | `PUTNIK` i `PUTNIK BALL`; Pomoć › *O Putniku (Voyager)* | Platinasta kugla od slova, *U spomen na Olivera Wagnera. Hvala Davidu Gerberu.* |
+| 10 | Neo › *Slike diskova (DISC)* | Neo DOS pokreće `DISC` |
+
+Isto kao lista: 1) DISC IMAGE; 2) INFO i LIST; 3) Windows je otvara; 4) INFO tvog ISO-a; 5) CHECK sa zbirom; 6) DVD-Video naslovi; 7) CONVERT BIN-a; 8) pošteni BURN i PLAY; 9) Putnik; 10) stavka menija.
+
+## 4be. Talas: markeri, pregled uživo, mnogo fajlova odjednom (17. decembar 2026, korak 867, drugi deo)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Zvučnici uključeni (na WRX80 zvuk može da kaže *no codec*: tada važi samo tekst). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RITAM TEMPO=90 BARS=4`, `TALAS REGION strofa 0 3s`, `TALAS REGION refren 3s 6s`, `TALAS MARK drop 4500`, `TALAS MARKS` | Tri reda: strofa, drop, refren sa vremenima |
+| 2 | `TALAS PLAY refren` | Svira samo refren |
+| 3 | `TALAS TRY ECHO 300 60 AT strofa` | *Pregled, ništa nije promenjeno*, strofa sa ehom, vrh posle efekta |
+| 4 | `TALAS BYPASS`, pa `TALAS APPLY` | Isti deo bez eha; pa *Primenjujem na ceo zvuk* |
+| 5 | `TALAS SAVE DH0:pesma.wav`, `TALAS OPEN DH0:pesma.wav`, `TALAS MARKS` | *3 markera i regiona*, isti spisak |
+| 6 | `TALAS SPLIT DH0:delovi/`, `DIR DH0:delovi/` | strofa.wav i refren.wav |
+| 7 | `SAMPLES MAKE`, `TALAS BATCH DH0:samples/*.wav NORMALIZE` | Traka `[####....] n/12` za svaki fajl, pa *12 gotovo* |
+| 8 | Kopiraj `DH0:pesma.wav` na stik i otvori ga u Audacity-ju na Windows-u | Markeri i regioni su tu kao oznake |
+| 9 | Prikaz › Gramofon › *Markeri i regioni (Talas)* | Neo DOS pokreće `TALAS MARKS` |
+
+Isto kao lista: 1) regioni i marker; 2) sviraj region; 3) TRY; 4) BYPASS, APPLY; 5) snimljeno sa markerima; 6) SPLIT; 7) BATCH; 8) Audacity ih čita; 9) stavka menija.
+
+## 4bd. Telefon kao ARM tester; profili brzine za kreativne programe (17. decembar 2026, koraci 873 i 845)
+
+Deo A na PC-ju (instalirani Neo, osvežen novim `neo-update.tar`). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Deo B na Android telefonu (na primer Nothing Phone 2a ili Redmi Turbo 5 Max). Traje oko 15 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | PC: `BENCH APPS` | *Ovaj računar: ... MiB RAM, 24 jezgara, GPU klasa ...: profil Snažan* (Threadripper sa 64 GB), podešavanja za NeoPhoto, Inkscape i NeoFilm |
+| 2 | PC: `BENCH APPS SAVE`, pa `GETENV appspeed` | *strong* |
+| 3 | Telefon: instaliraj Termux sa F-Droid-a, `pkg install qemu-system-aarch64-headless unzip` | Instalirano |
+| 4 | Telefon: raspakuj NBPOS-ARM zip iz Download-a, `sh start-neo-arm.sh` | Zbirovi provereni, `BOOT:>` posle par sekundi |
+| 5 | Telefon: `VER`, `HELP`, `BENCH`, `ENDCLI` | Odgovori; Neo se završava |
+| 6 | Telefon: `cat neo-arm-report.txt \| head` | Model telefona i verzija Androida na vrhu, pa sesija |
+
+Win taster: telefon u QEMU-u nema PC tastaturu, pa se prečice sa Win tasterom proveravaju samo na PC-ju.
+
+Isto kao lista: 1) BENCH APPS; 2) BENCH APPS SAVE; 3) Termux i QEMU; 4) start na telefonu; 5) VER, HELP, BENCH; 6) fajl izveštaja.
+
+## 4bc. Talas, Ritam 8, Kiselina 3 i semplovi (17. decembar 2026, koraci 867, 871 i 872)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Zvučnici ili slušalice na zadnjem zelenom priključku (na WRX80 je Realtek na USB-u, pa HD Audio može da kaže *no codec*: tada važe samo stavke sa tekstom). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RITAM PLAY` | Osnovni ritam, dva takta na 120 BPM: bas bubanj, doboš, hi-hat |
+| 2 | `RITAM TEMPO=90 kick=X.....x...x..... snare=....X.......X... hat=x.x.x.x.x.x.x.xx PLAY` | Rap ritam |
+| 3 | `KISELINA PLAY` | Kiseli bas (akcenti i klizanja) |
+| 4 | `TALAS VIEW`, `TALAS FADE OUT 500 S`, `TALAS PLAY` | Talas u tekstu; kraj se meko utišava |
+| 5 | `TALAS UNDO`, `TALAS SAVE DH0:bas.wav` | Jedan korak nazad; fajl snimljen |
+| 6 | `SAMPLES MAKE`, `DIR SAMPLES:` | 12 WAV fajlova i CREDITS.txt |
+| 7 | `SAMPLES dub-sirena`, `TALAS ECHO 300 50`, `TALAS PLAY` | Sirena sa ehom |
+| 8 | Kopiraj WAV iz Windowsa na stik, `TALAS OPEN USB0:<fajl>.wav`, `TALAS PLAY 0 5s` | Pet sekundi tvog fajla (stereo postaje mono) |
+| 9 | Prikaz › Gramofon › *Uredi zvuk (Talas)* i *Ritam 8* | Neo DOS pušta `TALAS`, pa `RITAM PLAY` |
+
+Isto kao lista: 1) RITAM PLAY; 2) rap ritam; 3) KISELINA PLAY; 4) pogled i utišavanje; 5) vraćanje i snimanje; 6) SAMPLES MAKE; 7) sirena sa ehom; 8) tvoj WAV; 9) stavke menija.
+
+## 4bb. Neo BASIC, katalozi vodiča i šta da instaliram (17. decembar 2026, koraci 865, 866 i 878)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `BASIC FOR I=1 TO 5: PRINT I;" ";: NEXT: PRINT` | *1 2 3 4 5* |
+| 2 | `BASIC DOS "VER"` | Red sa verzijom Neo DOS-a |
+| 3 | Neo › *Alati › Neo BASIC* | Neo DOS pokazuje kako se koristi BASIC |
+| 4 | `VODIC CATALOG zvuk` | Tri fajla u DH0:catalogs/ |
+| 5 | `LOCALE CATALOG sound.sr-Cyrl title`, pa `TYPE DH0:catalogs/sound.sr-Latn.catalog` | *title: Звук*; srpski tekstovi vodiča za zvuk |
+| 6 | `INSTALL GROUPS`, `INSTALL GROUPS music,games`, pa `INSTALL PLAN` | Osam grupa; tvoj izbor sa veličinom; plan pokazuje *Grupe programa* |
+| 7 | Neo › *Šta da instaliram (grupe)* | Neo DOS pušta `INSTALL GROUPS` |
+
+Isto kao lista: 1) BASIC petlja; 2) DOS u BASIC-u; 3) stavka menija; 4) VODIC CATALOG; 5) čitanje kataloga; 6) INSTALL GROUPS i plan; 7) stavka menija.
+
+## 4ba. Izgledi, jezik i radnje programa kao biblioteke (17. decembar 2026, koraci 862 do 864)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `LOOK`, pa `LOOK srbija` | Osam izgleda, *<- sada* pored tvog; Ja volim Srbiju sa bojama, *Dijana (opanci)*, pljuckavica, zvuci drveta |
+| 2 | Win+L kroz sve izglede | Svaki izgled izgleda isto kao pre (boje su prešle u neo-look.library); fotografija dva izgleda |
+| 3 | `LOCALE` | Današnji datum latinicom, ćirilicom i engleski, sa danom u nedelji |
+| 4 | `LOCALE PLURAL 21`, `LOCALE PLURAL 14`, `LOCALE CASES Traka` | *21 fajl*, *14 fajlova*; Traka, Trake, Traci, Traku... |
+| 5 | `LUX`, pa `LUX desk effects calm` | 14 radnji; *LUX desk effects: EFFECTS calm* i efekti se menjaju |
+| 6 | Prikaz › *Jezik i datumi*; Neo › *Alati › Radnje programa* | Neo DOS pušta `LOCALE`, pa `LUX` |
+
+Isto kao lista: 1) LOOK; 2) svi izgledi isti kao pre (fotografija); 3) LOCALE; 4) množina i padeži; 5) LUX; 6) dve stavke menija.
+
+## 4az. Nevidljivi vodič, nastavi i vrati, vodič od onoga što si uradio (17. decembar 2026, koraci 856 do 858)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `VODIC jezik` | Oba pitanja *(već poznato)* (jezik i tastatura su sačuvani); samo plan |
+| 2 | `VODIC jezik ALL` | Oba pitanja ponovo |
+| 3 | `VODIC izgled`, odgovor `roots`, ostalo Enter; pa `VODIC UNDO` | Radni sto postaje Roots, pa se vraća izgled koji je bio |
+| 4 | `VODIC zvuk`, odgovori na profil, pa `x`; restartuj PC; `VODIC` pa `VODIC RESUME` | *Prekinut vodič čeka*; RESUME počinje od sledećeg pitanja |
+| 5 | `SETENV SAVE effects full`, `GOODBYE OFF`, pa `VODIC MAKE FROM=HISTORY AS=moj`, `VODIC moj PRETEND` | *Vodič napravljen: DH0:guides/moj.guide*; plan ima oba reda |
+| 6 | `VODIC zvuk` na WRX80 | *Zvučna karta* je *(već poznato)* samo gde HD Audio ima kodek; na WRX80 se pita (zvuk je na USB-u, korak 689) |
+
+Isto kao lista: 1) poznati odgovori se ne pitaju; 2) ALL; 3) UNDO; 4) RESUME posle restarta; 5) MAKE iz HISTORY; 6) zvučna karta poznata ili ne.
+
+## 4ay. Vodič kao skripta, odgovori unapred, šabloni, uređaji (17. decembar 2026, koraci 855, 859, 860)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `VODIC ?` | Šablon `NAME,LEVEL/K,PRETEND=PROBA=TRY/S,...` |
+| 2 | `VODIC izgled SCRIPT SAVE=DH0:izgled.answers`, odgovori na pitanja | Plan, *Kao Neo DOS skripta* sa SETENV, EFFECTS i GOODBYE, *Odgovori sačuvani*; izgled se menja |
+| 3 | `VODIC izgled ANSWERS=DH0:izgled.answers` | Bez pitanja; isti izgled ponovo |
+| 4 | `DIR DH0: #?.answers` | `izgled.answers` |
+| 5 | `HW` | Na WRX80: Arc B580 pod Grafika, LAN pod Mreža, NVMe i SATA pod Diskovi, USB uređaji; fotografija |
+| 6 | `HW WATCH 20`, uključi USB stik, izvuci ga | `+ USB port …` pa `- USB port …`, *2 promene* |
+| 7 | `HW SENSORS` | Temperatura Threadrippera |
+| 8 | `HW foo`, `VODIC izgled LEVEL` | Ista vrsta greške, sa brojem |
+| 9 | Traka menija › Neo › *Uređaji (HW)* | Neo DOS pušta `HW` |
+
+Isto kao lista: 1) VODIC ?; 2) SCRIPT i SAVE; 3) ANSWERS bez pitanja; 4) DIR #?; 5) HW (fotografija); 6) HW WATCH sa stikom; 7) HW SENSORS; 8) greške; 9) Neo › Uređaji.
+
+## 4ax. Neo Vodič: vodiči, tri nivoa, proba (17. decembar 2026, koraci 852 do 854)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Traka menija › Neo › *Alati › Vodiči…* | Neo DOS pušta `WIZARD`: jezik, izgled, zvuk, instalacija i nivo |
+| 2 | `VODIC zvuk PRETEND`; Enter, `9`, `2`, `<`, `1`, `no` | `9` se odbija, `<` vraća jedno pitanje, pa *Plan:* i *Proba (PRETEND): ništa nije promenjeno.* |
+| 3 | `WIZARD look LEVEL=ESSENTIAL`, odgovor `roots` | Pita samo izgled; radni sto postaje Roots, efekti mirno, ekrani za rastanak uključeni |
+| 4 | `WIZARD language LEVEL=EXPERT`, odgovor `lang=sr kbd=sr` | Jedna strana sa dva pitanja; Neo DOS na srpskom, srpska tastatura |
+| 5 | `WIZARD LEVEL EXPERT`, restart, `WIZARD LEVEL` | *Ekspert* ostaje |
+| 6 | `PREFS FIND vodic` | *Vodiči (Vodi me) i njihov nivo* |
+
+Isto kao lista: 1) Alati › Vodiči…; 2) proba vodiča za zvuk sa pogrešnim odgovorom i nazad; 3) izgled na nivou Pitaj samo bitno; 4) jezik na nivou Ekspert; 5) nivo ostaje; 6) PREFS FIND.
+
+## 4aw. Zvučne karte, ekrani za rastanak i LIBSTAT (17. decembar 2026, koraci 868, 875, 861)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut iz Neo menija za start može da ga traži). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SOUND CARDS` u Neo DOS-u | Sve karte sa brojem: na WRX80 HD Audio ploče sa *no codec*, HDMI i DisplayPort zvuk Arc B580, i *USB zvuk (USB Audio Class)* (ALC1220-VB) sa *korak 689*; slika |
+| 2 | `SOUND WHY` | Provere redom; na WRX80: *nema kodek iza sebe* i *Zvuk ove ploče je na USB-u ... korak 689*; slika |
+| 3 | Na računaru gde zvuk radi (ili kasnije na WRX80): `SOUND TEST LEFT`, pa `SOUND TEST RIGHT` | Zvonce samo iz levog zvučnika, pa samo iz desnog |
+| 4 | Traka menija › Neo › *Zvučne karte* | Neo DOS dolazi napred i pokreće `SOUND CARDS` |
+| 5 | `GOODBYE TEST` | Dve sekunde: Dijana sklupčana i *Dijani je žao što odlaziš · Dijana is sad to see you go*; pa opet radni sto; slika |
+| 6 | `GOODBYE TEST NIGHT` | Isto sa *Laku noć · Good night* |
+| 7 | Neo meni › *Laku noć* (gašenje) | Ekran za rastanak dve sekunde, pa se računar gasi; sledeći put pritisni taster dok se vidi: odmah nestaje |
+| 8 | `GOODBYE OFF`, ugasi, pokreni ponovo, `GOODBYE ON` | Dok je isključeno, nema ekrana za rastanak |
+| 9 | `LIBSTAT`, pa `LIBSTAT neo-gfx` | Tabela biblioteka (neo-rt, neo-gfx, neo-keys, neo-ring), *Deljeno 0 KB*, koliko bi deljenje uštedelo, i one u planu; pa programi koji nose neo-gfx |
+| 10 | `PREFS FIND karte`, `PREFS FIND rastanak`, `PREFS FIND biblioteke` | *Zvučne karte*, *Ekrani za rastanak*, *Biblioteke* |
+
+Isto kao spisak: 1) SOUND CARDS (slika); 2) SOUND WHY (slika); 3) levo i desno gde zvuk radi; 4) Neo › Zvučne karte; 5) GOODBYE TEST (slika); 6) GOODBYE TEST NIGHT; 7) gašenje ga pokazuje, taster ga preskače; 8) GOODBYE OFF i ON; 9) LIBSTAT; 10) PREFS FIND nalazi sva tri.
+
+## 4av. Meni za start u Neo izgledu (16. decembar 2026, korak 806)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut iz Neo menija za start može da ga traži). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Uključi računar (Neo prvi) i sačekaj | Meni za start u Neo izgledu: noćnoplav ekran, Dijanin logo, *Neo Boing Platinum OS*, zaobljen panel sa stavkama na engleskom i srpskom, plava traka na prvoj sa crvenom tačkom, ispod panela traka koja se prazni, *Starts in N s · Kreće za N s*; posle 10 s kreće Neo; slika |
+| 2 | Restartuj, pritisni dva puta **strelicu dole**, pa jednom **gore** | Plava traka prati; *Count stopped · Odbrojavanje stalo* |
+| 3 | Pritisni **K** | Klasičan tekstualni meni iz 4at, na istoj stavci; slika |
+| 4 | Restartuj i sačekaj | Opet klasičan meni (izbor je zapamćen) |
+| 5 | Pritisni **C** | Opet Neo izgled; **Enter** na prvoj stavci, kreće Neo |
+| 6 | U Neu: traka menija › Neo › *Izgled menija za start (Neo / klasičan)* | Neo DOS: *Meni za start: klasičan ...* i *Vidi se pri sledećem startu.* |
+| 7 | Traka menija › Neo › *Restartuj računar (kroz BIOS)* | Pojavi se klasičan meni; **C** vraća Neo izgled |
+| 8 | U Neo DOS-u: `DUALBOOT MENU` | *Meni za start: Neo izgled ...* |
+| 9 | Da li je u Neo izgledu nešto odsečeno ili mutno na 1920 x 1080? | Zapiši uz sliku |
+
+Isto kao spisak: 1) Neo izgled i traka odbrojavanja (slika); 2) strelice pomeraju traku, odbrojavanje staje; 3) K daje klasičan meni (slika); 4) klasičan meni ostaje posle restarta; 5) C vraća Neo izgled; 6) stavka Neo menija menja izgled; 7) sledeći start pokazuje klasičan meni; 8) `DUALBOOT MENU` kaže izgled; 9) ništa odsečeno na 1920 x 1080.
+
+## 4au. Reči za prevod: tvoja odluka (16. decembar 2026, korak 758)
+
+Devet srpskih reči iz [TRANSLATION-REVIEW.sr.md](TRANSLATION-REVIEW.sr.md) koje čekaju tvoju odluku. Ništa nije promenjeno: pogledaj reč u Neo-u i u kolonu Rezultat upiši šta da ostane ili šta da bude. Radi u bilo kom ISO-u od S-165 dalje, sa jezikom `sr`. Traje oko 10 minuta. Prečice su već odlučene (16. decembar 2026): Win+L ostaje za izglede, zaključavanje ekrana je Win+Shift+L.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RESET` u Neo DOS-u (pitanje sa dugmadima) | Dugme za gašenje kaže *Laku noć*. Odluči: ostaje šaljivo *Laku noć*, ili *Isključi* kao svuda? |
+| 2 | Prvi koraci, strana o restartu, pa `ACCESS KEYS` | Shift+Alt+Alt se u obilasku zove *meki reset*, a u ACCESS KEYS *topli restart*. Odluči jedno ime (predlog: *topli restart*) |
+| 3 | Neo meni › Prvi koraci, `TOUR` u Neo DOS-u, `PREFS FIND tura` | Isti obilazak se zove *Prvi koraci*, *Obilazak* i *tura*. Odluči jednu reč (predlog: *Prvi koraci* svuda, *tutorijal* samo za pretragu) |
+| 4 | `CRASH`, pa pogledaj dugmad prozora Kosača | Dugme kaže *Sačuvaj* (EN *Save report*); *Sačuvaj izveštaj* ne staje u dugme. Odluči: ostaje *Sačuvaj*? |
+| 5 | `GFX PROFILE` | Izbor koji nije dostupan piše *sivo*. Odluči: *nedostupno*, ili ostaje *sivo*? |
+| 6 | `TOUCH RAM:proba` | Red kaže *Datum osvežen: RAM:proba*. Odluči: u redu, ili *Dodirnuto*? |
+| 7 | Klikni Dijanu na stolu | Oblačić kaže *Vau!*. Odluči: ostaje *Vau!*, ili srpski *Av!*? |
+| 8 | `INSTALL CHECK` (najlakše sa stika, bez Neo stavke u firmveru) | Red *Neo nije bio u spisku firmvera.* Odluči: ostaje, ili *Neo nije u spisku firmvera.*? |
+| 9 | `RESTORE USB0: DO <datum>` (Vremeplov, kao 4aq tačka 12) | Red *Povratna karta: ...*. Odluči: šala ostaje, ili *zapis za vraćanje*? |
+
+Isto kao spisak: 1) Laku noć ili Isključi; 2) meki reset ili topli restart; 3) Prvi koraci, Obilazak, tura ili tutorijal; 4) Sačuvaj na Kosaču; 5) sivo ili nedostupno; 6) Datum osvežen ili Dodirnuto; 7) Vau ili Av; 8) nije bio ili nije u spisku firmvera; 9) Povratna karta ili zapis za vraćanje.
+
 ## 4at. Meni za start kao GRUB, i nema više Windows-a u Neo meniju (16. decembar 2026, korak 757)
 
 Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut iz Neo menija za start može da ga traži). Traje oko 10 minuta.
 
 | # | Probaj | Očekuj |
 | --- | --- | --- |
-| 1 | Uključi računar (Neo prvi) i sačekaj | Meni za start: okvir sa stavkama, prva u obrnutim bojama (svetla traka), *"Neo Boing Platinum OS Lite" starts in 10 s.* odbrojava; posle 10 s Neo se sam pokreće; slika |
+| 1 | Uključi računar (Neo prvi) i sačekaj | Meni za start: okvir sa stavkama, prva u obrnutim bojama (svetla traka), *"Neo Boing Platinum OS" starts in 10 s.* odbrojava; posle 10 s Neo se sam pokreće; slika |
 | 2 | Restartuj, pritisni jednom **strelicu dole** | Traka prelazi na *Neo, text only*; red kaže *Count stopped: choose with ↑ ↓ and press Enter.* i ništa se ne pokreće samo |
 | 3 | Nekoliko puta **gore**, **dole**, **Home**, **End**, pa **Enter** na prvoj stavci | Traka prati tastere (gore sa vrha ide na dno); Enter pokreće stavku pod trakom |
 | 4 | Restartuj, pritisni **2** | Odmah se pokreće Neo samo tekst (tasteri sa brojevima i dalje rade) |
@@ -756,7 +2530,7 @@ Stik ne treba, osim za stavku 14 (Secure Boot stik, po želji).
 | 11 | `DRAWER BOOT:`, pa `GRAB` i `DRAWER RAM:t/` | prozor *Drawer* sa ikonama: programi, strane teksta sa redovima, skripta; snimak ekrana kao sopstvena mala slika; slika |
 | 12 | `RUN hello-window &`, pa traka menija › Prozor › *Ikona na radnom stolu* (ili `ICONIFY`) | prozor postane svoja mala slika gore levo na radnom stolu; dupli klik ga vraća |
 | 13 | `KEYS FROM AMIGA` (i WINDOWS, MAC, LINUX, QL, CONSOLE, RARE); Pomoć › Prvi koraci, poslednja strana | tabela tastera; sedam dugmadi na poslednjoj strani (QL/8-bit, Konzola, Retko su nova) |
-| 14 | Po želji, sa Secure Boot stikom (`neo-boing-platinum-os-lite-x86_64-secureboot.img`, Secure Boot uključen, ključ upisan): `SECUREBOOT` | *Secure Boot: on; shim, loader, Fortress and BOOT: all checked.*, karike 1 do 5 *yes* |
+| 14 | Po želji, sa Secure Boot stikom (`neo-boing-platinum-os-x86_64-secureboot.img`, Secure Boot uključen, ključ upisan): `SECUREBOOT` | *Secure Boot: on; shim, loader, Fortress and BOOT: all checked.*, karike 1 do 5 *yes* |
 
 Isto kao spisak: 1) ASSIGN; 2) DIR C:, TYPE S:, LIBS:; 3) STARTUP; 4) SECUREBOOT; 5) SENSORS (slika); 6) stepeni na Baru i grafik sata; 7) Neo › Domar; 8) Stani, Dalje, X; 9) dugme ?; 10) TASKS, BREAK 5; 11) DRAWER (slika); 12) ikona na stolu; 13) KEYS FROM i sedam dugmadi; 14) po želji Secure Boot stik.
 

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>DVD i Blu-ray: snimanje kroz fajl sistem, slike u oba smera,
+puštanje (koraci 869 i 870)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="dvd-i-blu-ray-snimanje-kroz-fajl-sistem-slike-u-oba-smera-puštanje-koraci-869-i-870">DVD
+i Blu-ray: snimanje kroz fajl sistem, slike u oba smera, puštanje
+(koraci 869 i 870)</h1>
+<p>Vlasnik je tražio (17. decembar 2026) punu podršku za DVD i Blu-ray:
+<strong>transparentno snimanje kroz fajl sistem na RW medijima</strong>,
+snimanje <strong>iz i u ISO, IMG i slične fajlove</strong> i
+<strong>puštanje koliko god slobodan softver dozvoljava</strong>. Ova
+strana je predlog rešenja i otvorena rasprava. Samo dokumentacija, ništa
+nije kodirano. Koraci 869 (snimanje, slike i arhive, 1.1, 4 č-m) i 870
+(puštanje, video diskovi i kopiranje tvojih diskova, 1.1, 3,5 č-m) su u
+<a href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>. Prvo x86_64, ARM
+stub. Bilo koji USB ili SATA optički uređaj; ništa ne traži Neo
+hardver.</p>
+<h2 id="0-šta-je-plan-već-imao-provereno-u-main-u-17-decembra-2026">0.
+Šta je plan već imao (provereno u main-u 17. decembra 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta pokriva</th>
+<th>Šta ne pokriva</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>343</td>
+<td>ISO 9660 i UDF handleri u Tvrđavi, <strong>samo
+čitanje</strong></td>
+<td>snimanje</td>
+</tr>
+<tr class="even">
+<td>215</td>
+<td>Montiranje ISO-a desnim klikom, samo čitanje, <em>Montiraj</em> i
+<em>Izbaci</em> u Ormaru</td>
+<td>IMG, BIN i CUE, disk u sliku</td>
+</tr>
+<tr class="odd">
+<td>362</td>
+<td>Vremeplov snima <strong>rezervnu kopiju</strong> na CD, DVD ili
+Blu-ray i deli je na više diskova</td>
+<td>drugo snimanje, fajl sistem na RW</td>
+</tr>
+<tr class="even">
+<td>310 do 315</td>
+<td>Disk režim Gramofona: <strong>audio CD</strong></td>
+<td>video DVD i Blu-ray</td>
+</tr>
+</tbody>
+</table>
+<p>Dakle snimanje kroz fajl sistem na RW medijima, slike u oba smera i
+puštanje videa nisu imali korak. Koraci 869 i 870 ih dodaju i koriste
+handlere iz 343 i 215 i kod za snimanje iz 362, pa se ništa ne radi
+dvaput.</p>
+<h2 id="1-rešenje-u-jednoj-tabeli">1. Rešenje u jednoj tabeli</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Deo</th>
+<th>Šta vidiš</th>
+<th>Kako radi</th>
+<th>Slobodan softver ispod (licence proveriti)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fajl sistem na RW medijima</strong></td>
+<td>Ubaciš DVD+RW, DVD-RW, DVD-RAM ili BD-RE i on se u Ormaru pojavi kao
+disk: kopiraš, preimenuješ, brišeš, kao na stiku</td>
+<td>Neo handler <code>UDF:</code> u <code>DEVS:</code> (pravilo
+modularnosti) piše UDF 2.01 direktno na uređaj MMC komandama; DVD+RW,
+DVD-RAM i BD-RE se pišu nasumično u blokovima od 32 KiB (DVD) ili 64 KiB
+(BD), DVD-RW se prvo prebaci u restricted overwrite; upisi se keširaju u
+RAM-u i spuštaju na <em>Izbaci</em> ili posle kratke tišine, uz lampicu
+<em>Snimam… ne vadi disk</em></td>
+<td>naš handler; znanje o UDF-u iz udftools (GPL) i Linux UDF
+drajvera</td>
+</tr>
+<tr class="even">
+<td><strong>Mediji za jedno snimanje</strong> (DVD±R, BD-R)</td>
+<td><em>Fascikla za snimanje</em> na stolu: prevučeš fajlove, pritisneš
+<em>Snimi</em>; kasnije <em>Dodaj na disk</em> dopisuje novu sesiju</td>
+<td>Priprema u <code>TEMP:</code>, pa se snima cela sesija; više sesija
+za kasnije dodavanje</td>
+<td>libburnia: libburn i libisofs, xorriso (GPL; naš ISO build već
+koristi xorriso)</td>
+</tr>
+<tr class="odd">
+<td><strong>Slika na disk</strong></td>
+<td>Desni klik na ISO ili IMG › <em>Snimi na disk</em>; Neo DOS
+<code>DISC BURN &lt;slika&gt;</code></td>
+<td>Sirovo snimanje slike, pa čitanje nazad i provera SHA-256</td>
+<td>libburn ili growisofs (dvd+rw-tools, GPL)</td>
+</tr>
+<tr class="even">
+<td><strong>Disk u sliku</strong></td>
+<td>Desni klik na disk › <em>Sačuvaj disk kao sliku</em>; `DISC IMAGE
+<fajl> [FORMAT=ISO</td>
+<td>BIN]`</td>
+<td>Diskovi sa podacima u ISO; audio i mešoviti CD-ovi u BIN i CUE; loši
+sektori se ponavljaju kao u ddrescue i navode u izveštaju</td>
+</tr>
+<tr class="odd">
+<td><strong>Fascikla u sliku</strong></td>
+<td>Desni klik na fasciklu › <em>Napravi sliku diska</em>;
+<code>DISC MAKE &lt;fascikla&gt; &lt;fajl&gt;</code></td>
+<td>ISO 9660 sa Joliet i Rock Ridge, plus UDF za fajlove veće od 4 GiB,
+ćirilična imena ostaju</td>
+<td>libisofs, xorriso</td>
+</tr>
+<tr class="even">
+<td><strong>Otvori sliku bez diska</strong></td>
+<td>Dupli klik na ISO, IMG, BIN i CUE, NRG, MDF i MDS ili CHD i ona se
+montira samo za čitanje u Ormaru</td>
+<td>Loop montiranje kroz iste handlere kao pravi disk</td>
+<td>naši handleri; libcdio (GPL) za retke formate; chdman (MAME, BSD) za
+CHD</td>
+</tr>
+<tr class="odd">
+<td><strong>Brisanje i formatiranje</strong></td>
+<td><em>Obriši disk</em> (brzo ili potpuno), <em>Formatiraj za
+fajlove</em> (UDF)</td>
+<td>MMC komande blank i format</td>
+<td>libburn</td>
+</tr>
+<tr class="even">
+<td><strong>Puštanje DVD-a</strong></td>
+<td>Bioskop se otvori na disku: meniji, poglavlja, audio trake, titlovi;
+izgled kao Disk režim Gramofona</td>
+<td>libdvdnav i libdvdread nad FFmpeg-om; hardversko dekodiranje kroz
+VA-API gde ga karta ima (vlasnikova Arc B580 dekodira MPEG-2 i
+H.264)</td>
+<td>libdvdnav, libdvdread (GPL), FFmpeg (LGPL i GPL)</td>
+</tr>
+<tr class="odd">
+<td><strong>Puštanje Blu-ray-a</strong></td>
+<td>Isto, sa BD menijima</td>
+<td>libbluray; BD-J (Java) meniji samo ako je instaliran Java runtime,
+inače <em>prost meni</em> (lista naslova)</td>
+<td>libbluray (LGPL), opciono OpenJDK</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="1b-sve-ostalo-što-slobodan-softver-može-vlasnik-sve-što-je-moguće-17-decembar-2026">1b.
+Sve ostalo što slobodan softver može (vlasnik: <em>„sve što je
+moguće”</em>, 17. decembar 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Oblast</th>
+<th>Šta Neo dodaje</th>
+<th>Slobodan softver ispod (licence proveriti)</th>
+<th>Korak</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Više medija kao fajl sistem</strong></td>
+<td>CD-RW (UDF sa fiksnim paketima), DVD-RAM, <strong>BD-R kao fajl
+sistem</strong> kroz pseudo-overwrite (UDF 2.50 i 2.60: fajlove na
+Blu-ray-u za jedno snimanje menjaš dok se ne napuni), BD-XL (100 i 128
+GB), DVD+R DL sa prelomom slojeva koji se sam podesi</td>
+<td>naš handler <code>UDF:</code>, libburn</td>
+<td>869</td>
+</tr>
+<tr class="even">
+<td><strong>Dugotrajne arhive</strong></td>
+<td>M-DISC DVD i BD; <em>Zaštiti ovaj disk</em> dodaje podatke za
+ispravku grešaka, pa se i izgreban disk može pročitati (na disku ili kao
+fajl pored njega)</td>
+<td>dvdisaster (GPL)</td>
+<td>869</td>
+</tr>
+<tr class="odd">
+<td><strong>Zdravlje diska</strong></td>
+<td><em>Proveri disk</em>: brzina čitanja, stope grešaka (C1 i C2 na
+CD-u, PI i PO na DVD-u, LDC i BIS na BD-u gde ih uređaj javlja) i slika
+površine; <em>Da li je ovaj disk još siguran?</em></td>
+<td>QPxTool (GPL, podrška uređaja varira), naš test čitanja</td>
+<td>869</td>
+</tr>
+<tr class="even">
+<td><strong>Audio CD-ovi</strong></td>
+<td>Snimanje audio CD-a bez pauza, sa CD-Text-om i mešovitim ili
+Enhanced CD-om; <strong>sigurno presnimavanje</strong> u FLAC uz proveru
+preko AccurateRip i CUETools baza, u Disk režimu Gramofona</td>
+<td>cdrdao (GPL), cyanrip ili whipper (GPL), libcdio-paranoia</td>
+<td>869 (snimanje), 310 do 315 (presnimavanje)</td>
+</tr>
+<tr class="odd">
+<td><strong>Više formata slika</strong></td>
+<td>Čitanje ISO, IMG, BIN i CUE, CCD i SUB, NRG, MDF i MDS, CDI, CHD;
+pisanje ISO, BIN i CUE, CHD; pretvaranje između njih
+(<code>DISC CONVERT</code>)</td>
+<td>libcdio, libmirage (GPL, proveriti), chdman</td>
+<td>869</td>
+</tr>
+<tr class="even">
+<td><strong>Napravi video disk</strong></td>
+<td>NeoFilm › Izvoz › <em>Disk</em>: DVD-Video sa menijima i
+poglavljima, ili Blu-ray ili AVCHD disk od tvojih videa; pa snimanje ili
+čuvanje kao ISO</td>
+<td>dvdauthor (GPL), tsMuxeR (Apache 2.0), FFmpeg</td>
+<td>870</td>
+</tr>
+<tr class="odd">
+<td><strong>Kopiraj nezaštićen disk u fajlove</strong></td>
+<td><em>Sačuvaj disk kao video</em>: naslovi tvojih DVD i Blu-ray
+diskova u MKV sa poglavljima, svim audio trakama i titlovima</td>
+<td>FFmpeg, libdvdnav, libbluray, mkvtoolnix (GPL)</td>
+<td>870</td>
+</tr>
+<tr class="even">
+<td><strong>Sve što može da se pusti</strong></td>
+<td>DVD-Video, Blu-ray (BDMV), AVCHD, VCD i SVCD, video deo DVD-Audio
+diska i nešifrovan DVD-Audio (MLP), HD DVD bez šifrovanja (proveriti),
+HDR10 sa nešifrovanih UHD diskova koje si sam napravio, PGS i DVD
+titlovi, nastavak i obeleživači po disku</td>
+<td>FFmpeg, libdvdnav, libbluray</td>
+<td>870</td>
+</tr>
+<tr class="odd">
+<td><strong>3D Blu-ray</strong></td>
+<td>2D puštanje uvek; 3D (MVC) samo ako slobodan dekoder sazri (pitanje
+H)</td>
+<td>FFmpeg (MVC dekodiranje proveriti)</td>
+<td>870</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-puštanje-šta-slobodan-softver-može-a-šta-ne">2. Puštanje: šta
+slobodan softver može, a šta ne</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Disk</th>
+<th>Radi u Neo-u?</th>
+<th>Zašto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tvoj video DVD, DVD sa kamere, domaći Blu-ray ili AVCHD</td>
+<td><strong>Da, potpuno</strong></td>
+<td>Nema šifrovanja</td>
+</tr>
+<tr class="even">
+<td>Komercijalni DVD sa CSS-om</td>
+<td><strong>Ne odmah</strong> (vidi pitanje A)</td>
+<td>Treba CSS dešifrovanje (libdvdcss); zakon o probijanju zaštite se
+razlikuje po zemljama</td>
+</tr>
+<tr class="odd">
+<td>Komercijalni Blu-ray (AACS, BD+)</td>
+<td><strong>Ne</strong></td>
+<td>Trebaju AACS ključevi i BD+ kod koje Neo neće isporučiti (libaacs,
+libbdplus bez ključeva)</td>
+</tr>
+<tr class="even">
+<td>4K Ultra HD Blu-ray (AACS 2.0)</td>
+<td><strong>Ne</strong></td>
+<td>Ne postoji slobodan put</td>
+</tr>
+<tr class="odd">
+<td>Audio CD, Video CD, Super Video CD</td>
+<td><strong>Da</strong></td>
+<td>Disk režim Gramofona i Bioskop</td>
+</tr>
+<tr class="even">
+<td>Regionalni kodovi</td>
+<td>Nikad ne menjamo region uređaja</td>
+<td>RPC-2 je u firmveru uređaja; promena je ograničena i može da
+zaključa uređaj</td>
+</tr>
+</tbody>
+</table>
+<p>Kad disk ne može da se pusti, Bioskop to iskreno kaže jednom
+rečenicom (<em>„Ovaj disk je zaštićen od kopiranja; Neo ne može da ga
+pusti”</em>) i ne zamrzne se.</p>
+<h2 id="3-rasprava-otvorena-pitanja">3. Rasprava (otvorena pitanja)</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Pitanje</th>
+<th>Opcije</th>
+<th>Predlog</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A</strong></td>
+<td>CSS na komercijalnim DVD-ovima</td>
+<td>1) Neo ne isporučuje libdvdcss, iskrena poruka; 2) Neo ga
+isporučuje; 3) poseban opcioni paket koji korisnik doda</td>
+<td><strong>1</strong> dok se ne proveri srpski i EU zakon (Zakon o
+autorskom i srodnim pravima, EU Direktiva 2001/29/EZ); izbor je
+vlasnikov posle te provere</td>
+</tr>
+<tr class="even">
+<td><strong>B</strong></td>
+<td>BD-J meniji traže Javu (oko 40 do 50 MB)</td>
+<td>1) nikad; 2) opcioni paket; 3) uvek</td>
+<td><strong>2</strong>: podrazumevano prost meni naslova</td>
+</tr>
+<tr class="odd">
+<td><strong>C</strong></td>
+<td>CD-RW u handleru <code>UDF:</code></td>
+<td>CD-RW traži fiksne pakete i spor je</td>
+<td><strong>Odlučeno: ulazi</strong> (vlasnik, <em>„sve što je
+moguće”</em>, 17. decembar 2026), vidi 1b</td>
+</tr>
+<tr class="even">
+<td><strong>D</strong></td>
+<td>Kada se RAM keš spušta na disk</td>
+<td>samo na Izbaci, ili i posle 5 s tišine</td>
+<td><strong>Oba</strong>, uz lampicu; nestanak struje može da izgubi
+najviše poslednjih 5 s</td>
+</tr>
+<tr class="odd">
+<td><strong>E</strong></td>
+<td>Vlasnikov uređaj</td>
+<td>WRX80 test PC možda nema optički uređaj</td>
+<td><strong>Pitati vlasnika</strong>; USB DVD ili BD rezač je dovoljan
+za test</td>
+</tr>
+<tr class="even">
+<td><strong>G</strong></td>
+<td>AACS ključevi koje korisnik sam donese</td>
+<td>libaacs može da pročita fajl sa ključevima koji korisnik tamo stavi;
+Neo nikad ne isporučuje niti preuzima ključeve</td>
+<td><strong>Otvoreno, pravno</strong>: ista provera kao A; do tada Neo
+ne traži takav fajl</td>
+</tr>
+<tr class="odd">
+<td><strong>H</strong></td>
+<td>3D Blu-ray (MVC)</td>
+<td>čekati slobodan dekoder, ili samo 2D</td>
+<td><strong>Samo 2D</strong> dok slobodan dekoder ne sazri</td>
+</tr>
+<tr class="even">
+<td><strong>F</strong></td>
+<td>Linux drajver za packet writing (pktcdvd)</td>
+<td>zastareo je u novijim Linux kernelima (proveriti)</td>
+<td>Naš handler, ne pktcdvd; Linux kutija samo kao rezerva</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-inspirisano">4. Inspirisano</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Izvor</th>
+<th>Platforma</th>
+<th>Godina</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DirectCD (Adaptec), packet writing</td>
+<td>Windows</td>
+<td>1990-e</td>
+</tr>
+<tr class="even">
+<td>Toast (Astarte, kasnije Roxio)</td>
+<td>Mac</td>
+<td>1990-e</td>
+</tr>
+<tr class="odd">
+<td>Fascikle za snimanje (Burn folders)</td>
+<td>Mac OS X</td>
+<td>2000-e (proveriti)</td>
+</tr>
+<tr class="even">
+<td>growisofs i dvd+rw-tools (Andy Polyakov)</td>
+<td>Linux</td>
+<td>2000-e</td>
+</tr>
+<tr class="odd">
+<td>K3b</td>
+<td>Linux (KDE)</td>
+<td>od 1998</td>
+</tr>
+<tr class="even">
+<td>libburnia (libburn, libisofs, xorriso)</td>
+<td>Linux i BSD</td>
+<td>od 2006</td>
+</tr>
+<tr class="odd">
+<td>VLC (VideoLAN)</td>
+<td>više platformi</td>
+<td>2001</td>
+</tr>
+<tr class="even">
+<td>CDTV i CD32 plejeri (Commodore)</td>
+<td>Amiga</td>
+<td>1991, 1993</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-meniji-i-komande">5. Meniji i komande</h2>
+<ul>
+<li>Start meni › Diskovi (na mestu Ormara u meniju, nema novog
+programa); pull-down Ormar › Disk › <em>Snimi</em>, <em>Sačuvaj kao
+sliku</em>, <em>Obriši</em>, <em>Formatiraj za fajlove</em>,
+<em>Izbaci</em>.</li>
+<li>Bioskop › Fajl › <em>Otvori disk</em>; Gramofon › Režim › Disk za
+audio CD-ove.</li>
+<li>Neo DOS: <code>DISC INFO</code>, <code>DISC BURN</code>,
+<code>DISC IMAGE</code>, <code>DISC MAKE</code>,
+<code>DISC ERASE</code>, <code>DISC FORMAT</code>,
+<code>DISC EJECT</code>.</li>
+</ul>
+<p><strong>Srpski aspekt:</strong> imena diskova i fajlova na ćirilici
+ostaju (Joliet i UDF su Unicode); <em>Sačuvaj disk kao sliku</em> je
+najbrži način da se spasu porodični DVD-ovi i školski CD-ovi iz 2000-ih
+pre nego što izblede; vodič <em>Spasi stare diskove</em> u Neo Vodiču
+(852).</p>
+<h2
+id="6-kod-šta-radi-danas-17-decembar-2026-prvi-delovi-koraka-869-i-870">6.
+Kod: šta radi danas (17. decembar 2026, prvi delovi koraka 869 i
+870)</h2>
+<p><code>neo-disc.library</code> (alias <code>cdrom.library</code>,
+<code>user/neo-disc</code>) i Neo DOS <code>DISC</code>. Ništa od ovoga
+ne traži narezivač, pa radi na svakom računaru već sada. Padajući meni
+Neo › <em>Slike diskova (DISC)</em>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Komanda</th>
+<th>Šta radi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DISC IMAGE &lt;fascikla/&gt; TO &lt;fajl.iso&gt; [LABEL=&lt;ime&gt;]</code></td>
+<td>Fascikla (sa podfasciklama) kao ISO 9660 + Joliet slika: kratka
+imena za stare sisteme, prava imena (ćirilica, č ć š ž đ) za Windows,
+macOS i Linux; pokazuje SHA-256. Za sada do 4 MiB (najveći fajl koji Neo
+disk piše odjednom), 128 fajlova, 32 fascikle</td>
+</tr>
+<tr class="even">
+<td><code>DISC INFO &lt;slika&gt;</code></td>
+<td>Oblik (ISO, sirovi 2352 BIN/IMG/MDF mod 1 ili 2, 2336, Nero NRG,
+samo UDF), ime i veličina volumena, Joliet i UDF most, i šta je disk:
+podaci, <strong>DVD-Video sa naslovima i poglavljima</strong>, Blu-ray
+(sa AACS-om ili bez), VCD, AVCHD (korak 870)</td>
+</tr>
+<tr class="odd">
+<td><code>DISC LIST &lt;slika&gt; [fascikla]</code></td>
+<td>Fajlovi unutra, sa pravim imenima</td>
+</tr>
+<tr class="even">
+<td><code>DISC CHECK &lt;slika&gt; [zbir]</code></td>
+<td>SHA-256 slike bilo koje veličine, upoređen sa otkucanim zbirom ili
+sa <code>&lt;slika&gt;.sha256</code> pored nje</td>
+</tr>
+<tr class="odd">
+<td><code>DISC CONVERT &lt;slika&gt; TO &lt;fajl.iso&gt;</code></td>
+<td>BIN (i preko njegovog CUE-a), IMG, MDF i NRG u običan ISO (ista
+granica od 4 MiB)</td>
+</tr>
+<tr class="even">
+<td><code>DISC BURN</code>, <code>DISC ERASE</code>,
+<code>DISC PLAY</code></td>
+<td>Kažu šta čekaju: drajver narezivača i <code>UDF:</code> (869),
+libdvdnav i libbluray u Bioskopu (870)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Nijedna zaštita se ne razbija ni ne zaobilazi: CSS disk se imenuje,
+AACS Blu-ray dobija pošten odgovor, Neo ne isporučuje ključeve (otvorena
+pitanja A i G gore ostaju otvorena).</li>
+<li>Testirano: testovi biblioteke na računaru (slika pročitana kroz oba
+stabla, sirova 2352 slika, CUE, 200 nasumičnih slika bez pada) i QEMU
+test pokretanja (IMAGE, INFO, LIST, CHECK); slika se otvara u
+xorriso-u.</li>
+<li>Još ne: narezivač, <code>UDF:</code>, slike preko 4 MiB,
+puštanje.</li>
+</ul>
+</body>
+</html>

@@ -14,6 +14,12 @@
 //! allows (blockdev, steps 674 and 685), and DH0: when it lives on Neo's
 //! own partition of the disk (`neo.root`, step 685).
 //!
+//! Step 1265 (first part, round 19): the disk says whether it can queue
+//! commands (NCQ, and how deep), and `MOUNT RESCAN` looks at every port
+//! again: a disk plugged in while Neo runs gets its `SATAn` name, a disk
+//! pulled out is marked gone and every read says so instead of waiting.
+//! Commands still go one at a time; queued reads are the next part.
+//!
 //! Inspired by: AHCI 1.0 (Intel, 2004), the Amiga's `scsi.device` with one
 //! unit per drive (Commodore, 1990), and Linux's libata (2003).
 
@@ -75,13 +81,23 @@ struct Disk {
     bounce: [u64; PAGES],
     sectors: u64,
     model: String,
+    /// Queue depth when both the controller and the disk can queue (NCQ).
+    ncq: u8,
+    /// Pulled out (found by a read or by `MOUNT RESCAN`).
+    gone: bool,
 }
 
 pub struct Info {
     pub port: u32,
     pub sectors: u64,
     pub model: String,
+    pub ncq: u8,
+    pub gone: bool,
 }
+
+/// The controllers' registers, for `MOUNT RESCAN`.
+static CTRLS: SpinLock<Vec<usize>> = SpinLock::new(Vec::new());
+const CAP_SNCQ: u32 = 1 << 30;
 
 static DISKS: SpinLock<Vec<SpinLock<Disk>>> = SpinLock::new(Vec::new());
 /// Controllers found and ports that had a CD/DVD drive (for the log).
@@ -184,6 +200,10 @@ impl Disk {
     }
 
     fn transfer(&mut self, mut lba: u64, read: Option<&mut [u8]>, data: Option<&[u8]>) -> Result<(), &'static str> {
+        if self.gone || self.port_reg(P_SSTS) & 0xF != 3 {
+            self.gone = true;
+            return Err("the SATA disk was pulled out (MOUNT RESCAN finds it again)");
+        }
         let len = read.as_ref().map_or_else(|| data.map_or(0, |d| d.len()), |r| r.len());
         if len % SECTOR != 0 {
             return Err("not whole sectors");
@@ -255,7 +275,7 @@ fn start_port(regs: usize, port: u32) -> Result<Disk, &'static str> {
     set(regs, p + P_CMD, reg(regs, p + P_CMD) | CMD_FRE);
     wait(1000, || reg(regs, p + P_TFD) & (TFD_BSY | TFD_DRQ) == 0);
     set(regs, p + P_CMD, reg(regs, p + P_CMD) | CMD_ST);
-    let mut d = Disk { regs, port, page, bounce, sectors: 1, model: String::new() };
+    let mut d = Disk { regs, port, page, bounce, sectors: 1, model: String::new(), ncq: 0, gone: false };
     d.command(ATA_IDENTIFY, 0, 0, SECTOR, false)?;
     let id = unsafe { core::slice::from_raw_parts(d.bounce[0] as *const u16, 256) };
     let lba48 = id[83] & (1 << 10) != 0;
@@ -274,6 +294,10 @@ fn start_port(regs: usize, port: u32) -> Result<Disk, &'static str> {
         model.push((*w & 0xFF) as u8 as char);
     }
     d.model = String::from(model.trim());
+    // Words 75 and 76: queue depth and NCQ (ATA8-ACS 7.16).
+    if reg(regs, HOST_CAP) & CAP_SNCQ != 0 && id[76] & (1 << 8) != 0 {
+        d.ncq = (id[75] & 31) as u8 + 1;
+    }
     if d.sectors == 0 {
         return Err("the disk says it has no sectors");
     }
@@ -300,6 +324,7 @@ pub fn init() -> usize {
             crate::kprintln!("SATA: a controller without 64-bit addresses is left alone.");
             continue;
         }
+        CTRLS.lock().push(regs);
         let pi = reg(regs, HOST_PI);
         for port in 0..32u32 {
             if pi & (1 << port) == 0 {
@@ -337,7 +362,54 @@ pub fn count() -> usize {
 pub fn info(i: usize) -> Option<Info> {
     let disks = DISKS.lock();
     let d = disks.get(i)?.lock();
-    Some(Info { port: d.port, sectors: d.sectors, model: d.model.clone() })
+    Some(Info { port: d.port, sectors: d.sectors, model: d.model.clone(), ncq: d.ncq, gone: d.gone })
+}
+
+/// `MOUNT RESCAN`: marks pulled-out disks gone and starts new ones. A new
+/// disk takes the place of a gone one on the same port, so its `SATAn`
+/// name comes back; else it is added at the end. Returns (new, gone).
+pub fn rescan() -> (usize, usize) {
+    let ctrls = CTRLS.lock().clone();
+    let mut disks = DISKS.lock();
+    let mut gone = 0;
+    for d in disks.iter() {
+        let mut d = d.lock();
+        if !d.gone && d.port_reg(P_SSTS) & 0xF != 3 {
+            d.gone = true;
+        }
+        gone += d.gone as usize;
+    }
+    let mut new = 0;
+    for &regs in &ctrls {
+        let pi = reg(regs, HOST_PI);
+        for port in 0..32u32 {
+            let p = 0x100 + port as usize * 0x80;
+            if pi & (1 << port) == 0 || reg(regs, p + P_SSTS) & 0xF != 3 || reg(regs, p + P_SIG) != SIG_ATA {
+                continue;
+            }
+            let here = disks.iter().position(|d| {
+                let d = d.lock();
+                d.regs == regs && d.port == port
+            });
+            if here.is_some_and(|i| !disks[i].lock().gone) {
+                continue;
+            }
+            match start_port(regs, port) {
+                Ok(d) => {
+                    new += 1;
+                    match here {
+                        Some(i) => {
+                            gone -= 1;
+                            *disks[i].lock() = d;
+                        }
+                        None => disks.push(SpinLock::new(d)),
+                    }
+                }
+                Err(e) => crate::kprintln!("SATA: port {}: {}", port, e),
+            }
+        }
+    }
+    (new, gone)
 }
 
 pub fn sectors(i: usize) -> Option<u64> {
@@ -370,12 +442,23 @@ pub fn lines() -> Vec<String> {
         .enumerate()
         .map(|(i, d)| {
             alloc::format!(
-                "SATA{}: port {}, \"{}\", {} MiB, read only (step 684)",
+                "SATA{}: port {}, \"{}\", {} MiB, {}, read only (step 684){}",
                 i,
                 d.port,
                 d.model,
-                d.sectors * SECTOR as u64 >> 20
+                d.sectors * SECTOR as u64 >> 20,
+                ncq_text(d.ncq),
+                if d.gone { ", pulled out" } else { "" }
             )
         })
         .collect()
+}
+
+/// "NCQ, 32 deep" or "no NCQ".
+pub fn ncq_text(n: u8) -> String {
+    if n > 0 {
+        alloc::format!("NCQ, {} deep", n)
+    } else {
+        String::from("no NCQ")
+    }
 }

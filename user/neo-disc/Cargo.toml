@@ -1,0 +1,9 @@
+[package]
+name = "neo-disc"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-disc.library: disc images (ISO 9660 + Joliet writer, image formats, DVD-Video and Blu-ray facts, SHA-256), steps 869 and 870"
+
+[lib]
+bench = false

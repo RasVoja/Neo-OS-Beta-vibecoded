@@ -1,4 +1,4 @@
-# Trying Neo Boing Platinum OS Lite on a real PC
+# Trying Neo Boing Platinum OS on a real PC
 
 **English** · [Srpski](REAL-PC-TEST.sr.md) · 28 November 2026
 
@@ -13,9 +13,9 @@ The ISO runs in QEMU on every change. What QEMU cannot show is how it behaves on
 
 ## What to expect on your machine
 
-The image is x86_64 only for now; an ARM image for the Raspberry Pi 5 comes later. The machines we most want reports from are the yardsticks of Lite: any **AMD Zen 2** PC (Ryzen 3000, and Zen 2 APUs such as the Ryzen 5 4600G or 4500U) and any **Intel Core 10th generation** PC (such as the i5-10400). Older and newer PCs are welcome too.
+The image is x86_64 only for now; an ARM image for the Raspberry Pi 5 comes later. The machines we most want reports from are the yardsticks of NBPOS: any **AMD Zen 2** PC (Ryzen 3000, and Zen 2 APUs such as the Ryzen 5 4600G or 4500U) and any **Intel Core 10th generation** PC (such as the i5-10400). Older and newer PCs are welcome too.
 
-| | Today's image (this test) | Planned Lite 1.0 (estimate) |
+| | Today's image (this test) | Planned 1.0 (estimate) |
 | --- | --- | --- |
 | AMD Zen 2 (e.g. Ryzen 5 3600), 16 GB, reference | GRUB to desk in a few seconds; desk at 800 x 600; Neo DOS, mouse, Dijana | about 5–8 s to the desk; 4K at 60 Hz with all effects (with a graphics card); 50 or more windows |
 | Intel Core 10th gen (e.g. i5-10400), 16 GB | the same as Zen 2 | about 5–8 s; 1440p with all effects on UHD 630, 4K with fewer; about 40 windows |
@@ -56,14 +56,14 @@ Test builds so far:
 
 ## 1. Write the image
 
-Download `neo-boing-platinum-os-lite-x86_64.iso` (or build it: `./scripts/make-usb-image.sh`) and write it to the stick with balenaEtcher, Raspberry Pi Imager, Rufus in **DD mode**, or `dd if=… of=/dev/sdX bs=4M` on Linux.
+Download `neo-boing-platinum-os-x86_64.iso` (or build it: `./scripts/make-usb-image.sh`) and write it to the stick with balenaEtcher, Raspberry Pi Imager, Rufus in **DD mode**, or `dd if=… of=/dev/sdX bs=4M` on Linux.
 
 ## 2. Boot it
 
 1. **Windows with BitLocker:** if you change Secure Boot, Windows may later ask for its recovery key. Find the key first (your Microsoft account, "BitLocker recovery key").
 2. The image is not signed: switch **Secure Boot off** for the test, and back on afterwards.
 3. Pick the stick in the one-time boot menu (often F8, F11, F12 or Esc while the PC starts).
-4. GRUB shows three entries for **one second** (press ↓ to stop the count). The first, **Neo Boing Platinum OS Lite**, starts the desk. The second, **text only**, does not start the desk: it keeps the boot log on the screen (white letters on black), which is what to photograph when the first entry gives a black screen; since step 445 it has the name, a short line and the colours of the look above it. The third runs the boot self-test.
+4. GRUB shows three entries for **one second** (press ↓ to stop the count). The first, **Neo Boing Platinum OS**, starts the desk. The second, **text only**, does not start the desk: it keeps the boot log on the screen (white letters on black), which is what to photograph when the first entry gives a black screen; since step 445 it has the name, a short line and the colours of the look above it. The third runs the boot self-test.
 
 ## 3. What you should see
 
@@ -538,7 +538,7 @@ The same as a list: 1) rounded corners follow the look; 2) keys press in; 3) the
 | 1 | Left Alt + Shift twice (the Bar's field shows СР) | Neo DOS shows `setenv save kbd sr`, then `setenv save kbd cyr` and *Keyboard: СР* |
 | 2 | Neo menu › Restart | on your PC (WRX80, ECC memory) `BOOTLOG rad` most likely says *RAD: nothing came back*: memory is cleared on a restart, so nothing in ENVARC: survives until Neo writes to a USB stick (steps 526 to 531); take a photo of that line |
 | 3 | Right after the start: `SETENV kbd cyr` | the Bar's field is СР, typing is Cyrillic (this sets the layout by hand while a restart cannot keep it) |
-| 4 | Start the ISO and touch nothing | after one second GRUB starts the first entry (Neo Boing Platinum OS Lite), not the third |
+| 4 | Start the ISO and touch nothing | after one second GRUB starts the first entry (Neo Boing Platinum OS), not the third |
 | 5 | Neo menu › Gramophone, then click the time until Cyrillic | title *Грамофон*, below it *Стоји*, then *Свира* when you click the record |
 
 Same as a list: 1) Alt+Shift keeps the layout in ENVARC:kbd; 2) a restart on your PC does not keep it yet (memory is cleared), BOOTLOG rad says so; 3) SETENV kbd cyr brings Cyrillic back by hand; 4) GRUB starts the first entry by itself; 5) the Gramophone writes in Cyrillic.
@@ -605,13 +605,1787 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4eu. The lock screen with hidden messages, the whole message to the clipboard (26 December 2026, round 73)
+
+About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `TIMER 0:05`, then at once `LOCK` (or Win+Shift+L) | the *Locked* screen over everything; the windows stay open (before, locking closed the front window and the screen did not show) |
+| 2 | Wait 5 seconds | the lock screen says *1 waiting (hidden)*, without the message's text (picture) |
+| 3 | Enter (or the PIN, then Enter) | the desk comes back, and only then Dijana says *Time is up!* |
+| 4 | `VER`, then right click in the Neo DOS window › *Copy the whole message* | Neo DOS says the last command's whole output is in the clipboard |
+| 5 | Right click › *Clipboard to Cyrillic*, then *Clipboard to Latin* | Neo DOS shows the clipboard in Cyrillic, then in Latin |
+
+Same as a list: 1) LOCK shows the screen; 2) the count of hidden messages; 3) the message after unlocking; 4) Copy the whole message; 5) Cyrillic and Latin.
+
+## 4et. The Drawer with keys and mouse, and three fixes (26 December 2026, round 72)
+
+About 4 minutes with the mouse and a speaker.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Disks › *Drawer DH0: as icons* (or `DRAWER DH0: GO`) | a *Drawer* window, the first icon blue; Neo DOS says which keys work |
+| 2 | The arrows, then arrow down on the last row | the blue frame moves over the icons; at the bottom the drawer scrolls a row if there are more files (picture) |
+| 3 | `H`, then `H` (or F3); `N` (or F4) | hidden files show and go; notes go and come back |
+| 4 | Right click in the Drawer | the menu *Open, Hidden files, Notes, Copy link, Back to Neo DOS*, with the key beside each entry |
+| 5 | Click an icon, then click the same one again (or Enter) | the first click chooses it, the second opens it as `OPEN` does (a sound in Talas, text in Quill) |
+| 6 | `L`, then Esc, then `CLIP` | `neo:folder/DH0:`; after Esc the Drawer stays open and Neo DOS is free |
+| 7 | `SET lang sr`, then `SOBA` | the window title and the Bar button say *Soba* (it was *Room*) |
+| 8 | `GRAMOPHONE DH0:Music/` on a PC with an HDA sound card (built-in sound), Enter | the song plays and the time runs (it stood at 0:00 / 0:00); at the end of the disc *The end of the disc.* shows at once |
+| 9 | `VIDEO TITLE VHS Leto na Adi`, `FILM`, Tab, choose vhs-leto-na-adi.ass, Enter | at the Quick level a T track appears with the title (before, the title was on no track) |
+
+Same as a list: 1) the Drawer with keys; 2) arrows and scrolling; 3) H and N; 4) right click; 5) two clicks open; 6) L and Esc; 7) Soba; 8) Gramophone with HDA; 9) the T track in NeoFilm.
+
+## 4es. The Drawer's notes, hidden files and link (26 December 2026, round 71)
+
+About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `ECHO zdravo > DH0:pismo.txt`, `ECHO tajna > DH0:.skriven`, `FILENOTE DH0:pismo.txt "Za baku"`, then `DRAWER DH0:` (or Disks › *Drawer DH0: as icons*) | pismo.txt has a yellow corner and *Za baku* under its name; .skriven is not shown; the strip at the bottom and Neo DOS say how many files are hidden (photo) |
+| 2 | `DRAWER HIDDEN ON`, then `DRAWER HIDDEN OFF` | the hidden files come in (with a grey line under them), then go again |
+| 3 | `DRAWER NOTES OFF`, then `DRAWER NOTES ON` | the notes go and come back |
+| 4 | `DRAWER LINK` (or Disks › *Drawer › Copy link*), then `CLIP` | `neo:folder/DH0:`; typing that link lists DH0: |
+
+Same as a list: 1) note and hidden count; 2) HIDDEN; 3) NOTES; 4) LINK.
+
+## 4er. Pause from the Caretaker and Neo DOS (26 December 2026, round 70)
+
+About 1 minute.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RUN hello-window &` (the & keeps Neo DOS free), then `FREEZE hello-window` | the window turns frosted with a snowflake, as with the Bar button (photo) |
+| 2 | `THAW hello-window` | the frost goes, the window is lively again |
+| 3 | `CARETAKER`, then *Hold* on the hello-window row, then *Go* | the window frosts and thaws with the button |
+
+Same as a list: 1) FREEZE frosts; 2) THAW thaws; 3) the Caretaker's Hold and Go.
+
+## 4eq. Pause a program and copy a Prefs link (26 December 2026, round 69)
+
+About 2 minutes with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RUN hello-window`, then right click its button *Zdravo!* on the Bar › *Pause or go on* | the window turns pale as frosted glass with a blue snowflake in the middle; a small snowflake on its Bar button (photo) |
+| 2 | The same item again | the frost goes, the window is lively again |
+| 3 | The same item on Quill (`QUILL OPEN RAM:a.txt`) | nothing is paused; Dijana says the window runs inside Neo DOS, which is not paused |
+| 4 | Prefs › Look › *Copy link* (top right), then `CLIP` in Neo DOS | the button says *Link copied*; CLIP shows `neo:prefs/look`; typing that link opens the Look page |
+
+Same as a list: 1) pause, frost; 2) go on; 3) Quill is not paused; 4) Copy link.
+
+## 4ep. Rounded menus (26 December 2026, round 68)
+
+About 1 minute with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In a round look (Neo Silver, Candy), open the menu bar's *View*, then *Look ›* | the menu and its submenu have small rounded corners, like the windows (photo) |
+| 2 | Right click a tile, and open the Neo menu | the same rounded corners |
+| 3 | Win+L to the ICE Look | the menus are square again |
+| 4 | `MENU SET ROUND OFF` (or Prefs › Look › *Rounded menus*), then `MENU SET ROUND ON` | square menus in every look, then round again |
+
+Same as a list: 1) View and Look › rounded; 2) right click and Neo menu; 3) ICE square; 4) OFF and ON.
+
+## 4eo. The see-through Bar (26 December 2026, round 67)
+
+About 1 minute.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `MENU SET TRANSLUCENT 60` (or Prefs › Look › *See-through Bar and menu*) | the Bar at the bottom and the menu bar at the top take the colours of the desk behind them, softly (photo) |
+| 2 | Change the look with Win+L a few times | the bars follow each new desk |
+| 3 | `MENU SET TRANSLUCENT 0` | the bars are solid again |
+
+Same as a list: 1) see-through on; 2) follows the look; 3) off.
+
+## 4en. Disks and the Bin on the desk (26 December 2026, round 66)
+
+About 2 minutes with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Look at the top of the desk's left column | three icons: DH0:, RAM: and the Bin (*Kanta* in Serbian) (photo) |
+| 2 | Double click *DH0:* | Neo DOS comes to the front and shows DH0: as a drawer of icons (`drawer DH0:`) |
+| 3 | Double click the Bin | Neo DOS shows what is in the Bin (`bin`) |
+| 4 | `DESK ICONS OFF`, then `DESK ICONS ON`; also Prefs › Look › *Disks and the Bin on the desk* | the icons go and come back; an iconified window (`ICONIFY`) sits under them |
+
+Same as a list: 1) three icons; 2) DH0: opens; 3) the Bin opens; 4) OFF and ON.
+
+## 4em. The Kids Soft look (26 December 2026, round 65)
+
+About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | View › Look › *Look › Kids Soft* (or `SETENV SAVE look kidsoft`, SR `meko`) | a sky blue to meadow green desk with big soft bubbles, sunny yellow title bars, thick rounded window edges (photo) |
+| 2 | `TESTER WINDOW`, then the three round buttons one by one | big round buttons with white signs: blue minus minimizes, green square makes it big, red cross closes |
+| 3 | Win+L after Night Neon; `LOOKMENU` | Kids Soft is the last look; Dijana says *Kids Soft: big, bright, nothing tiny.* |
+
+Same as a list: 1) Kids Soft on; 2) big round buttons work; 3) Win+L and LOOKMENU.
+
+## 4el. The Night Neon look (26 December 2026, round 64)
+
+About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | View › Look › *Look › Night Neon* (or `SETENV SAVE look neon`, SR `nocnineon`) | a dark violet desk with a row of houses along the bottom, their roofs and signs outlined in pink, cyan, purple and orange (photo) |
+| 2 | `QUILL OPEN RAM:a.md`, `TESTER WINDOW` | each window has its own neon outline and name colour (the same window always the same colour); three neon rings: cyan minimizes, orange makes it big, pink closes |
+| 3 | Win+L after Candy; `LOOKMENU` | Night Neon is the last look; Dijana says *Night Neon: Terazije after midnight.* |
+
+Same as a list: 1) Night Neon on; 2) neon outlines and rings work; 3) Win+L and LOOKMENU.
+
+## 4ek. The Candy look (26 December 2026, round 63)
+
+About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | View › Look › *Look › Candy* (or `SETENV SAVE look candy`, SR `ratluk`) | a rose to pistachio desk with soft pinstripes, rose gel title bars with a shine on top, round title buttons: pistachio minimizes, honey makes it big, rose closes (photo) |
+| 2 | `QUILL OPEN RAM:a.md`, then the three round buttons one by one | each does what its square did in other looks |
+| 3 | Win+L until Candy comes after First Desk; `LOOKMENU` | Candy is the last look in both; Dijana says *Candy: rose and pistachio, glossy.* |
+| 4 | `MANUAL QUILL` | the key list now has Ctrl+T, Ctrl+N, Ctrl+P, F7 and the right click |
+
+Same as a list: 1) Candy on; 2) round buttons work; 3) Win+L and LOOKMENU; 4) Quill keys in the manual.
+
+## 4ej. Windows keep their place, Win+Space knows verbs (26 December 2026, round 62)
+
+About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `TESTER WINDOW`, drag the window by its title to the top left, Esc, then `TESTER WINDOW` again | the window opens where you left it (photo) |
+| 2 | `WINDOW PLACES FORGET`, Esc in the Tester, `TESTER WINDOW` | the window is back at its usual place |
+| 3 | `WINDOW PLACES OFF`, then row 1 again; `WINDOW PLACES ON` | while off it always opens at the usual place; Prefs › Menus shows the switch |
+| 4 | Win+Space, type `write a letter`, Enter | the first line says *For that: … (DO write a letter)* before the rest of the results |
+
+Same as a list: 1) the place is kept; 2) FORGET; 3) OFF and ON; 4) Win+Space with a verb.
+
+## 4ei. Try before you click, the long press and the 100 ms rule (26 December 2026, round 61)
+
+About 3 minutes with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Menu bar › View › Look, point at *Look › Starke* without clicking | the desk turns Starke at once (photo); point away (or close the menu) and the old look is back |
+| 2 | The same, then click *Look › Starke* | Starke stays; Neo DOS shows `setenv save look starke` |
+| 3 | `LOOKMENU`, point at a few looks in the chooser, then move the pointer off the list | each look shows while pointed at; off the list the old one is back; a click keeps one |
+| 4 | Hold the left button still on an empty part of the desk for about a second | the desk's right-click menu opens where you hold (photo) |
+| 5 | `GESTURES` | a table of eight actions with mouse, keys and touch; *Long press* says it works |
+| 6 | `GESTURES HOLD OFF`, then row 4 again; then `GESTURES HOLD ON` | no menu while off; it comes back when on |
+| 7 | Click around the desk for a minute (menus, windows), then `SPEED ANSWER` | a notification *ANSWER n clicks: average … ms, slowest … ms, over 100 ms …*; write the numbers down |
+| 8 | `MENU SET PREVIEW OFF`, then row 1 again; then `MENU SET PREVIEW ON` | no preview while off; Prefs › Look shows the same switch |
+
+Same as a list: 1) point at a look in the View menu; 2) click keeps it; 3) the chooser; 4) long press on the desk; 5) GESTURES; 6) HOLD OFF and ON; 7) SPEED ANSWER numbers; 8) the preview switch.
+
+## 4eh. Test tasks as a list in a window (25 December 2026, round 60)
+
+About 3 minutes with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Menu bar › Help › Testing › *Test tasks (list)* | a window *Tester*: buttons on top, rows with a box, number, tag and task; the first open task is chosen; below it *Try* and *Expect* in full (photo) |
+| 2 | Press P, then F | the box turns green, then the next one red; the selection moves on |
+| 3 | Press C, type a few words, Enter | *Comment kept.*; the comment shows under the task and a `*` at the end of its row |
+| 4 | Click a box a few times | open › passed › failed › skipped › open |
+| 5 | Press O | only open tasks stay; O again shows all |
+| 6 | Press F1, then any key | the window's own help, then back to the list |
+| 7 | Press R, type `proba`, Enter | *The bug report is written*; `DIR USB0:` (or DH0:) shows neo-bug-report.md |
+| 8 | Press E, Esc, then `TESTER TASKS 1` | tester-results.txt and .md written; Neo DOS shows the same marks |
+
+Same as a list: 1) the window; 2) P and F; 3) a comment; 4) clicks on a box; 5) open only; 6) F1; 7) report a bug; 8) export and the same marks in Neo DOS.
+
+## 4eg. The status strip and Today's rules (25 December 2026, round 59)
+
+About 3 minutes; Neo installed on the disk; set View › Effects › Full for rows 3 and 4.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `LIGHTS` | *Status strip: off (all is quiet)* and *Nothing waits*, or the reasons listed (on a full disk *nearly full*) |
+| 2 | `TODAY ADD pay rent by 20.12.`, `TODAY ADD call mum`, then `TODAY` | the rent task first with *(late)*; at the end *Changed today* lists today's files |
+| 3 | `LIGHTS` with Full effects | a thin cyan line right under the menu bar (photo); `[~] Open tasks for today: 2` |
+| 4 | Click the thin line | Neo DOS comes forward and runs `lights` |
+| 5 | Write a file named `rent-note.txt` (`ECHO x > DH0:rent-note.txt`, then `TYPE DH0:rent-note.txt`), then `TODAY` | under the rent task: *maybe with: DH0:rent-note.txt* |
+| 6 | `TODAY RULES`, then `TODAY RULES 2 OFF` and `TODAY` | three rules with ON; after OFF the *maybe with* line is gone |
+| 7 | `TODAY DONE 1`, `TODAY DONE 1`, then `LIGHTS` | *All of today's tasks are done*; with Full a green line |
+| 8 | Menu bar › Programs › Writing and numbers › *Today*, *Rates*, *Status strip* | Neo DOS runs `today`, `rate`, `lights` |
+
+Same as a list: 1) LIGHTS; 2) a late task and Changed today; 3) the cyan line; 4) a click on it; 5) maybe with; 6) TODAY RULES; 7) green when all is done; 8) the three menu items.
+
+## 4ef. Sums, units and Today (25 December 2026, round 58)
+
+About 3 minutes in Neo DOS; Neo installed on the disk (DH0: must be writable).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `CALC 15 % of 2400`, then `CALC 10/4` and `CALC 2^10` | *360*, *2.5* (on a Serbian desk *2,5*), *1024* |
+| 2 | `CONVERT 5 inches TO cm`, then `CONVERT 72 F TO C` | *5 in = 12.7 cm*, *72 °F = 22.2222 °C* |
+| 3 | `CONVERT 10 EUR TO RSD` | *No rate for EUR*, and how to type one; nothing is fetched from the network |
+| 4 | `RATE EUR 117,2`, then `CONVERT 10 EUR TO RSD` and `RATE` | *10 EUR = 1172 RSD*, then the list with your rate |
+| 5 | Win+Space, type `2+2*3`, Enter | *= 8 (on the clipboard)*; Ctrl+V in Quill pastes 8 |
+| 6 | `TODAY ADD call the bank WITH DH0:Documents/proba.md`, `TODAY ADD buy bread`, `TODAY PIN 2` | `TODAY` shows the date, *buy bread* pinned on top, the bank task with its file, and the recent work (photo) |
+| 7 | `TODAY OPEN 2` | Quill opens proba.md |
+| 8 | `TODAY DONE 1`, then `TODAY CLEAR`; restart and `TODAY` again | the done task goes away; the rest are still there after the restart |
+
+Same as a list: 1) CALC with %, decimals and ^; 2) CONVERT units; 3) no rate; 4) RATE and money; 5) a sum in Win+Space; 6) TODAY with tasks; 7) TODAY OPEN; 8) DONE, CLEAR and a restart.
+
+## 4ee. All windows at a glance (25 December 2026, round 57)
+
+About 2 minutes on the desk; open two or three programs first (Quill, Gramophone, Neo DOS).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Win+Tab | the desk darkens and every window shows small in a grid, its name under it; one is framed (photo) |
+| 2 | Win+Tab again, then Win+arrows | the frame moves to the next window, then left, right, up and down |
+| 3 | Win+Enter | the framed window comes to the front and the view closes |
+| 4 | Win+Tab, then click a picture | that window comes forward |
+| 5 | Win+Tab, then tap the Win key alone | the view closes, nothing else changes |
+| 6 | Alt+Tab | the next window at once, without the view (the quick switch) |
+| 7 | Menu bar › Window › *All windows (Win+Tab)* | Neo DOS shows `windows all` and the view opens |
+
+Same as a list: 1) Win+Tab; 2) Win+Tab and Win+arrows; 3) Win+Enter; 4) a click; 5) the Win key alone; 6) Alt+Tab; 7) Window › All windows.
+
+## 4ed. Quill with the mouse: buttons, Open and Save as (25 December 2026, round 56)
+
+About 3 minutes; Neo installed on the disk (DH0: must be writable).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Neo menu › Programs › *Quill (write)* | the window has a strip of buttons on top: Open, Save, As…, B, Link, Symbol, Find, Export, Undo, Redo, ? (photo) |
+| 2 | Type a few words | *Save* turns blue; click it and it turns back |
+| 3 | Click *Open* | a box with the documents of the folder (.md, .txt, .html); arrows move, a click opens one in the same window |
+| 4 | Click *As…*, type `proba`, Enter | the bottom line shows `proba.md`; in Neo DOS `DIR DH0:Documents/` shows it |
+| 5 | Click *B* with a word selected, then *Undo* | `**` around the word, then gone again |
+
+Same as a list: 1) the button strip; 2) Save lights up; 3) Open; 4) As… proba; 5) B and Undo.
+
+## 4ec. Snap: halves, quarters and layouts (25 December 2026, round 55)
+
+About 3 minutes on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Click the Neo DOS window, then Win+Left | it fills the left half of the desk (photo) |
+| 2 | Win+Up, then Win+Right | the top left quarter, then the top right quarter |
+| 3 | Win+Down, then Win+Up twice | the right half, the top right quarter, then the whole desk |
+| 4 | Win+Down | back where and how large it was |
+| 5 | Menu bar › Window › *Layout: four quarters* | Neo DOS shows `window layout four`; the windows in front take the quarters |
+| 6 | `WINDOW SNAP RIGHT`, then `WINDOW SNAP BACK` | the right half, then back |
+
+Same as a list: 1) Win+Left; 2) Win+Up and Win+Right; 3) Win+Down and Win+Up twice; 4) Win+Down back; 5) Window › Layout: four quarters; 6) WINDOW SNAP RIGHT and BACK.
+
+## 4eb. Menus that learn, without hiding (25 December 2026, round 54)
+
+About 3 minutes on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Neo › Computer › This computer, twice | it runs each time |
+| 2 | Open the Neo menu again | on top *Favourites · sorted for you* with *This computer*, then *Usual order (menus stop learning)*, then *Everything, in the usual order*: every item still in its place (photo) |
+| 3 | Click *Usual order* | Neo DOS shows `menus learn off`; the menu is as it always was |
+| 4 | `MENUS LEARN ON`, then `MENUS RESET` | the learning is back, and the favourites start over |
+
+Same as a list: 1) This computer twice; 2) the Neo menu; 3) Usual order; 4) MENUS LEARN ON and MENUS RESET.
+
+## 4ea. Back where you were after a power cut (25 December 2026, round 53)
+
+**Write down your BitLocker key before the test.** About 4 minutes; Neo installed on the disk (DH0: must be writable).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `QUILL OPEN DH0:proba.md`, type a few words, wait 10 seconds | nothing to see; the text is kept beside the file |
+| 2 | Pull the power (or hold the power button) without saving | the PC goes off |
+| 3 | Start Neo again | *Left open last time: 1 documents. SESSION BACK …* (photo) |
+| 4 | `SESSION` | *DH0:proba.md (cursor at byte …)* |
+| 5 | `SESSION BACK` | Quill opens with the words you typed and says *Brought back text that was not saved* (photo) |
+| 6 | Esc, then `TYPE DH0:proba.md` | the words are in the file; `SESSION` says it is empty |
+
+Same as a list: 1) QUILL OPEN and type; 2) power off; 3) the start line; 4) SESSION; 5) SESSION BACK; 6) Esc and TYPE.
+
+## 4dz. Do… and undo instead of questions (25 December 2026, round 52)
+
+About 3 minutes in Neo DOS.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `URADI napiši pismo` | *Opening Quill, a new letter (QUILL LETTER)*, then Quill makes `pismo.md` |
+| 2 | `DO play music` | Gramophone opens |
+| 3 | `URADI nađi recept` | *FIND ALL recept* runs |
+| 4 | `DO` | the list of 22 things it knows |
+| 5 | `PITANJA` | 6 rows: 4 kept (disks), 2 replaced by undo |
+| 6 | `ECHO a > DH0:progdata/probe/x.txt`, then `PROGDATA REMOVE probe`, then `UNDO` | no question; *Moved 1 files … to the Bin*, then UNDO brings it back |
+
+Same as a list: 1) URADI napiši pismo; 2) DO play music; 3) URADI nađi recept; 4) DO; 5) PITANJA; 6) PROGDATA REMOVE and UNDO.
+
+## 4dy. Realtek LAN (25 December 2026, round 51)
+
+**Write down your BitLocker key before the test.** About 3 minutes, on a PC or card with a Realtek RTL8111/8168 (1 GbE) or RTL8125 (2.5 GbE) port and a cable to the router. The WRX80 has no Realtek LAN; any other PC with one will do.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `NET` | *LAN: 10ec:8168 Realtek RTL8111/8168 1 GbE* (or *10ec:8125 … 2.5 GbE*) *, MAC …, link up, 1000 Mb/s* (or 2500) *, address …* (photo) |
+| 2 | `NET PING` | *Reply from <gateway>* |
+| 3 | `DRIVERS MAP` | the Realtek line says *Fortress driver* |
+| 4 | If 1 says *no link* or no address | photo of `NET` and of `BOOTLOG` (look for *LAN*); the chip's model from Windows Device Manager helps |
+
+Same as a list: 1) NET; 2) NET PING; 3) DRIVERS MAP; 4) photos if it does not work.
+
+## 4dx. Fast USB disks over UAS (25 December 2026, round 50)
+
+**Write down your BitLocker key before the test.** About 5 minutes, with a USB 3 disk or a fast stick (most SSDs in a USB case and newer sticks speak UAS) in a blue USB 3 port.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `USB` | your disk's line says *(mass storage, UAS)* or *(mass storage, Bulk-Only)*; a line *Disks set up over UAS since start: 1* when UAS was used (photo) |
+| 2 | `BOOTLOG`, look for *stick* | *stick "…", … blocks …, over UAS (USB 3 streams)*; or *UAS did not work (…); Bulk-Only instead* with the reason (photo either way) |
+| 3 | `USB SPEED` | *USB0: <name>, NNN MB/s (16 MiB in NN ms), UAS with USB 3 streams* (photo; the number tells us how fast your port and disk are) |
+| 4 | `DIR USB0:` and copy a file to it, then open it on Windows | the file is whole |
+| 5 | Restart with `neo.uas=off` added on the start line (GRUB: E), then `USB SPEED` | the same disk now says *Bulk-Only (the old way)*; compare the MB/s |
+
+Same as a list: 1) USB; 2) BOOTLOG stick line; 3) USB SPEED; 4) copy and check on Windows; 5) neo.uas=off and USB SPEED again.
+
+## 4dw. The desk at 125 and 150 % (25 December 2026, round 49)
+
+**Write down your BitLocker key before the test.** About 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SCALE` | *Size of the desk: 100 %* and the choices 100, 125, 150, 175, 200 |
+| 2 | `SCALE 125` | everything grows a quarter; the text of Neo DOS, the Bar and the menus has even strokes (no letter thicker than its neighbour); photo |
+| 3 | `SCALE 150` | the desk is 1280 x 720 drawn on the whole 1920 x 1080 screen; text soft at the edges but even; photo |
+| 4 | Menu bar › Settings › *Screen and power*, the drop-down list *Size*, pick 100 % | back to the full desk |
+| 5 | `SCALE 150`, then restart | Neo starts again at 150 % (kept in ENVARC:access) |
+| 6 | Menu bar › Settings › Screen › *Size (100, 125, 150 %)* | Neo DOS shows `SCALE` |
+
+Same as a list: 1) SCALE; 2) SCALE 125; 3) SCALE 150; 4) Settings › Screen and power › Size; 5) kept after a restart; 6) the menu entry.
+
+## 4dv. Your board's own LAN: the Marvell AQC113 (25 December 2026, round 48)
+
+**Write down your BitLocker key before the test.** About 5 minutes, with the network cable in the 10 GbE port of the board. **This driver is written from the card's register facts and has never run on a real card** (QEMU has no such card): every line it prints helps, even an error.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `BOOTLOG`, look for the line starting with *LAN:* | *LAN: 1d6a:… Marvell AQtion AQC113 10 GbE at …, MAC …, link up, 1000 (or 2500, 10000) Mb/s, card firmware x.y.z*; or *not set up (…)* with the reason (photo either way) |
+| 2 | `NET` | the same line with *address 192.168.…/24, gateway …, DNS … (DHCP)*; or *DHCP: …* with the reason (photo) |
+| 3 | `NET PING` | an answer from your router with the time in ms; or the reason (photo) |
+| 4 | Take the cable out, wait 5 seconds, put it back, then `NET` | the link line again (photo) |
+
+Same as a list: 1) BOOTLOG line *LAN:*; 2) NET; 3) NET PING; 4) cable out and in, then NET.
+
+## 4du. The test machine, first part: the mouse, every NVMe drive, AVX (25 December 2026, round 48)
+
+**Write down your BitLocker key before the test.** About 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Click quickly through the menus and move the mouse for a minute, then type `USB` | the mouse never stops; if a line *Events found without an interrupt: N* shows, the lost interrupts were caught (send a photo) |
+| 2 | `DISKS` | every M.2 drive by name and size; the one Neo uses says *Neo uses it as DH0:*, a Windows drive says *Neo reads it* |
+| 3 | `DISKS SPEED` | two numbers in MB/s, *one command after another* and *several commands at once*; the second is higher (send a photo) |
+| 4 | `PROFILE` | the line *Registers kept per program: x87, SSE, AVX (XSAVE, step 502)* (the Threadripper has AVX2, no AVX-512) |
+| 5 | `BENCH 25D` | *SSE registers kept over a task switch: yes* and *AVX registers kept over a task switch: yes* |
+
+Same as a list: 1) the mouse and `USB`; 2) DISKS; 3) DISKS SPEED; 4) PROFILE; 5) BENCH 25D.
+
+## 4dt. The right-click menu in every program (25 December 2026, round 47)
+
+**Write down your BitLocker key before the test.** About 5 minutes, with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Quill write `neznam predhodno`, right-click on `neznam` | a rounded menu with a shadow; *Fix this word F7* is black, *Cut* and *Copy* are grey; each entry shows its key |
+| 2 | Click *Fix this word* | it becomes `ne znam`; the note *Fixed (F7)* |
+| 3 | Select a word with Shift+arrows, right-click on it, then *Copy*; right-click elsewhere, *Paste* | the word is copied and put in |
+| 4 | Open the menu again, use the arrows and Enter; then open it and press Esc | the arrows light the entries, Enter does one; Esc closes only the menu, Quill stays |
+| 5 | In Gramophone right-click on a track, then *Play the chosen one* | the track is chosen and plays |
+| 6 | In NeoFilm right-click on a clip, then on the timeline | the clip menu (To the track, Title, Guide...), then the timeline menu (Cut here, Take out the part, Play...) |
+| 7 | Right-click inside Neo DOS, then *Short help* | Copy line, Paste, Last again, Short help, What now?; HELP SHORT runs |
+| 8 | Right-click on the Clock tile, then *Digital clock*; on the Meter tile, then *Caretaker* | the clock changes; the Caretaker opens |
+| 9 | Point inside Quill and press the Menu key (or Shift+F10) | the same Quill menu opens where the pointer is |
+
+Same as a list: 1) Quill menu; 2) Fix this word; 3) Copy and Paste; 4) arrows, Enter, Esc; 5) Gramophone; 6) NeoFilm; 7) Neo DOS; 8) Clock and Meter tiles; 9) the Menu key.
+
+## 4ds. Fixes from your S-178 photos, and Quill's page tools (25 December 2026, round 46 part two)
+
+**Write down your BitLocker key before the test.** About 5 minutes. Sound through the board's USB sound chip (the ASRock 26ce:0a05) could only be checked here by reading the code: QEMU has no such chip.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SOUND CARDS`, then `SOUND TEST` with speakers on the back line out | the board's USB sound (26ce:0a05) is in the list as a card that plays; you hear the test tone. If not: `HW USB` and `BOOTLOG sound`, photo |
+| 2 | Click X on Neo DOS | the window closes and its button leaves the Bar; Dijana says Neo menu › Neo DOS opens it again |
+| 3 | Neo menu › *Neo DOS* | the window is back, with everything that was in it |
+| 4 | Click quickly through all the menus at the top for half a minute | nothing freezes; if it does, say which menu was open and whether the mouse or the keyboard stopped |
+| 5 | In Quill: Ctrl+P, then 1 | a small list of ten signs („ ” – — … € № ° × ©); 1 types „ |
+| 6 | In Quill with `# Heading` lines: Ctrl+T | *Contents* with every heading is put at the cursor |
+| 7 | In Quill: Ctrl+N | a footnote mark `[^1]` at the cursor and `[^1]: ` at the end for its text |
+| 8 | In the Welcome window tick *Do not show at the start*, then Neo menu › Restart Neo | the Welcome window does not come; `TOUR WELCOME ON` brings it back at the next start (the First steps tour has its own box) |
+
+Same as a list: 1) USB sound on the board; 2) X closes Neo DOS; 3) Neo menu brings it back; 4) menus do not freeze; 5) signs Ctrl+P; 6) contents Ctrl+T; 7) footnote Ctrl+N; 8) Welcome window only when you want it.
+
+## 4dr. MorphOS round, part one: TAR and Amiga floppies as folders, Copy link, spelling in Quill (25 December 2026, round 46)
+
+**Write down your BitLocker key before the test.** About 5 minutes. You need a stick with a `.tar` file and an Amiga `.adf` floppy image (Workbench or any game disk).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `DIR USB0:<file>.tar/`, then `TYPE USB0:<file>.tar/<a text file inside>` | the archive's files and folders like a drawer; the text printed |
+| 2 | `DIR USB0:<disk>.adf/`, then `DIR USB0:<disk>.adf/S` and `TYPE USB0:<disk>.adf/S/Startup-Sequence` | *Floppy <name> (OFS or FFS)*, the files; the Amiga start script printed (photo) |
+| 3 | `LINK COPY PREFS sound`, then Ctrl+V in a text field | `neo:prefs/sound`; the link is in the clipboard |
+| 4 | In Quill write `neznam predhodno`, look at the words | red dots under both |
+| 5 | Put the cursor in `neznam` and press F7 | it becomes `ne znam`; the note *Fixed (F7)* |
+
+Same as a list: 1) tar as a folder; 2) Amiga floppy as a folder; 3) Copy link; 4) red dots; 5) F7.
+
+## 4dq. Ideas from GEOS: scrap albums, desk accessories, mail merge, your level (25 December 2026, round 45)
+
+For the update after S-178. **Write down your BitLocker key before the test.** About 5 minutes, in Neo DOS.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `CLIPS ALBUM ADD Recipes Sarma`, then `CLIPS ALBUM ADD Recipes Gibanica`, then `CLIPS ALBUM` | `Album Recipes now has pages: 2.`; the list shows Recipes with 2 pages |
+| 2 | `CLIPS ALBUM Recipes 2`, then `CLIPS ALBUM PICK Recipes 1` and Ctrl+V in a text field | page 2/2 shows Gibanica; Ctrl+V types Sarma |
+| 3 | Restart, `CLIPS ALBUM Recipes` | the album is still there (DH0:system/albums.list) |
+| 4 | `ACCESSORY`, then `ACCESSORY calculator 2+3`; Neo menu › Tools › Desk accessories | the list of seven; 5; the same list from the menu |
+| 5 | Make a table `DH0:a.csv` (header `name,surname,street,postcode,city`) and a letter `DH0:p.txt` with `Dear {name}`; `MERGE DH0:p.txt WITH DH0:a.csv`, `TYPE DH0:p-1.txt` | one letter per row, the name filled in |
+| 6 | `MERGE LABELS DH0:a.csv TO DH0:labels.txt`, `TYPE DH0:labels.txt` | labels in the Post of Serbia's order: name, street, postcode and place |
+| 7 | `LEVEL USER BEGINNER`, then `PREFS`, then `LEVEL USER INTERMEDIATE` | Beginner shows the twelve commands to start with; PREFS without the expert rows; back to usual |
+
+Same as a list: 1) albums; 2) leaf and pick; 3) kept after a restart; 4) accessories; 5) mail merge; 6) labels; 7) user level.
+
+## 4dp. Eye candy without the 3D driver, and Gramophone's VU meter (25 December 2026, round 44)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `EFFECTS CALM`, look at a window's lower right edge | a soft shadow that darkens what is under it, not a flat grey band (photo) |
+| 2 | `EFFECTS FULL`, open two windows | a deeper shadow; the window behind is a little darker |
+| 3 | `NIGHT 2`, then `NIGHT OFF` | the whole screen warmer (less blue), then normal; the Bar too |
+| 4 | `ZOOM 2`, move the mouse over small text, then `ZOOM OFF` | a framed lens beside the pointer shows the place twice as large and follows it |
+| 5 | `CRT ON`, then `CRT OFF` | the Neo DOS window gets scan lines and a green glow, the other windows do not |
+| 6 | Open Gramophone, play a track | the time on flip cards right of the bar; the VU needle moves with the music |
+| 7 | Restart (warm) | the night light, zoom and CRT come back as you left them |
+
+Same as a list: 1) shadows with alpha; 2) Full dims the windows behind; 3) night light; 4) zoom lens; 5) CRT on Neo DOS; 6) Gramophone flip cards and VU; 7) kept after a restart.
+
+## 4do. Gramophone in its own window, Disc mode (25 December 2026, round 43)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk, with sound over HDMI or the speakers.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Copy two or three WAV files (music, any rate) to `DH0:Music/` (from a stick: `COPY USB0:<file>.wav DH0:Music/`) | the files are there (`DIR DH0:Music/`) |
+| 2 | Menu bar › Programs › Gramophone › *Gramophone · Disc (window)* | a window with a disc on the left and the tracks with their lengths on the right (photo) |
+| 3 | Down arrow, Enter | the music plays; the disc's mark turns, the bar and the time move |
+| 4 | Space, wait, Space | the music stops at once, then goes on from the same place |
+| 5 | N, then the right arrow twice | the next track; then 10 seconds forward |
+| 6 | Click *N next >\|* and *[] S stop* | the next track; then it stops |
+| 7 | F1, Esc, then F2, Esc | the short help, then the manual over the window; Esc closes only them |
+| 8 | Play a track, wait 20 s, Esc; open Gramophone again, Enter | it goes on from about the same second |
+| 9 | `GRAMOPHONE SKIN CD32`, open it again | blue and gold colours |
+
+Same as a list: 1) WAV files in DH0:Music/; 2) the window from the menu; 3) Enter plays; 4) Space pauses at once; 5) N and the arrows; 6) the buttons; 7) F1 and F2; 8) the place is kept; 9) a skin.
+
+## 4dn. The manual inside Quill and NeoFilm (25 December 2026, round 42)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 3 minutes, on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Open NeoFilm, press F2 | the chapter over the window: *User guide*, then the lesson; a line *1-19 / 50* at the bottom (photo) |
+| 2 | Down arrow a few times, then Space | the text moves a line, then a page |
+| 3 | Esc | only the manual closes; NeoFilm stays open |
+| 4 | Open Quill (Programs › Quill), then menu bar › Help › *Manual for this program (F2)* | Quill's chapter: user guide, reference, lesson |
+| 5 | F2 again | the manual closes |
+
+Same as a list: 1) F2 in NeoFilm; 2) scrolling; 3) Esc closes only the manual; 4) the Help menu item in Quill; 5) F2 closes.
+
+## 4dm. NeoFilm's buttons and the processor (25 December 2026, round 41)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 3 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `FILM ENGINE` | a line *Processor: 24 cores, the export gets 23 (one stays for the desk); AVX2 yes, AVX-512 no* (the Threadripper 3945WX has 12 cores and 24 threads; write down what it says) |
+| 2 | Open NeoFilm, Tab | buttons under the viewer: S cut, Del take out, Space play, T title, G guide, Ctrl+E export (photo) |
+| 3 | Click *Space play*, then *S cut* on a video | the playhead runs; the video is cut where it stopped |
+| 4 | Click *Ctrl+E export*, Esc, `TYPE DH0:Videos/film.render.sh` | `real_time=-` with the number from row 1 |
+
+Same as a list: 1) cores and vectors; 2) buttons; 3) buttons play and cut; 4) all cores but one in the render line.
+
+## 4dl. NeoFilm titles and the mouse (25 December 2026, round 40)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `VIDEO TITLE` | six kinds, the last *vhs Yugo VHS* |
+| 2 | `VIDEO TITLE VHS CIR Leto u Beogradu`, then `TYPE DH0:Videos/titles/vhs-cir-leto-u-beogradu.ass` | *Лето у Београду* in Cyrillic and a *PLAY ▶* line (photo) |
+| 3 | `FILM LEVEL FULL`, open NeoFilm, press T | the title maker with 1 to 6 (photo) |
+| 4 | 1, type *Srećna slava*, Enter | the title goes into the clips and onto T at the playhead; the viewer shows it |
+| 5 | T, 6, Tab, type *Ljubav*, Enter | a second title, written in Cyrillic (`vhs-cir-ljubav.ass`) |
+| 6 | Click a clip on the left, then click the V track at about 10 s | the clip is chosen; the playhead jumps to the click and V is chosen |
+| 7 | Optional: on Windows play a video with the .ass in mpv (`mpv video.mp4 --sub-file=…`) | yellow VHS letters bottom left and PLAY top left |
+
+Same as a list: 1) six kinds; 2) VHS in Cyrillic; 3) T opens the maker; 4) a title on T; 5) Cyrillic in the window; 6) the mouse; 7) mpv.
+
+## 4dk. NeoFilm guides you and knows the engine (25 December 2026, round 39)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 6 minutes, on the desk. Keep the videos and the WAV from 4dj in `DH0:Videos/` and `DH0:Music/`.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `FILM ENGINE` | *NeoFilm video engine: Intel Arc B580*; decoding oneVPL / VA-API, encoding oneVPL (QSV); *Export: on Intel Arc B580, AV1* (photo) |
+| 2 | `FILM ENGINE CPU`, then `FILM ENGINE AUTO` | first FFmpeg and SVT-AV1 on the CPU, then the card again |
+| 3 | `FILM LEVEL GUIDED`, open NeoFilm | the title strip says *Guided* and *engine: Intel Arc B580, AV1*; the guide picker 1, 2, 3 opens by itself (photo) |
+| 4 | 1 *Cut the boring part*: follow the orange strip (Enter on a video, Tab, arrows, S, arrows, S, Left, Del) | the strip moves on at each step by itself; at the end *The guide is done. Well done!* |
+| 5 | G, 3 *Music under speech*: Enter on a video, Enter on the music, M | the strip ends; track A reads *A-*; M again brings back *A* |
+| 6 | G, 2 *Add a title*: Tab, right arrow twice, Tab, Enter on the title, Tab, Space | the title on T at 2 s, on the viewer while the playhead passes it; the guide ends |
+| 7 | Ctrl+E, Esc, then `TYPE DH0:Videos/film.render.sh` and `TYPE DH0:Videos/film.mlt` | a `melt` line with `vcodec=av1_qsv`; in the .mlt a `volume` filter with gain 0.25 on *music* (when M was on). Optional: on Windows run the .mlt in Shotcut and check that the music is quieter |
+| 8 | F1 | the new line *G a guide step by step; M lowers the music under speech* |
+
+Same as a list: 1) FILM ENGINE on the Arc; 2) CPU and back; 3) guided level opens the picker; 4) guide 1; 5) guide 3 and M; 6) guide 2; 7) render line and volume filter; 8) help.
+
+## 4dj. NeoFilm's own window (25 December 2026, round 38)
+
+For the update S-177. **Write down your BitLocker key before the test.** About 8 minutes, on the desk. Put one or two short videos in `DH0:Videos/` and a WAV in `DH0:Music/` first (COMEOVER WINDOWS or a USB stick).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `VIDEO TITLE SLAVA Srećna slava`, then Neo menu › Programs › Pictures and knowledge › NeoFilm | a dark window: clips on the left with their lengths, the viewer, the V and A tracks (photo) |
+| 2 | Enter on a video, Down, Enter on the music | pieces on V and A, as long as the clips |
+| 3 | `FILM LEVEL FULL`, open NeoFilm again, Enter on the title | the T track with the title; with the playhead on it the viewer shows *Srećna slava* |
+| 4 | Tab, the right arrow five times, S; then Del | the video cut at 5 s; Del takes out the piece and the gap closes; Ctrl+U brings it back |
+| 5 | F1, then Esc | the keys; Esc closes only the help |
+| 6 | Ctrl+E, close with Esc, then `TYPE DH0:Videos/film.mlt` | the note *Exported*; the file is MLT XML; open it in Shotcut on Windows (copy `DH0:Videos/` with the clips) |
+| 7 | `FILM LOOK SIMPLE OFF`, open NeoFilm | the desk's light colours |
+
+Same as a list: 1) window; 2) clips on tracks; 3) title track; 4) cut, take out, undo; 5) help; 6) export for Shotcut; 7) plain look.
+
+## 4di. Arena 22's sound comes first (25 December 2026, round 37)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 4 minutes, with the USB sound of the WRX80 (speakers or headphones).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `GAMESOUND` | the setting and the line *The game comes first: …* |
+| 2 | `GAMESOUND TEST` | three zaps: left, in front, right, from the USB sound |
+| 3 | Play Arena 22 for a minute; meanwhile click menus and windows that make desk sounds | the game's sound never drops out or stutters because of a desk sound; desk sounds stay quiet while the game plays |
+| 4 | Close the game, wait 2 s, `SOUND CHIME` | the chime plays again |
+
+Same as a list: 1) GAMESOUND line; 2) test on USB; 3) game sound first; 4) desk sounds come back.
+
+## 4dh. The Room draws the fast way, ROOM DRAW (25 December 2026, round 36)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 4 minutes, on the desk and in Neo DOS.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `ROOM DRAW` | *The Room draws: SIMD (AUTO)*, five ways (SOFT, FAST, SIMD, GLES, VULKAN; the last two *not yet*) and *SIMD on this processor* |
+| 2 | `ROOM`, then arrows quickly left and right | the blue tile follows at once, no leftover blue tiles or torn objects (photo) |
+| 3 | `ROOM DRAW SOFT`, `ROOM`, the same arrows | the same room; on the Threadripper you may not see a difference in speed |
+| 4 | `ROOM DRAW AUTO`, then `BENCH ROOM` | the BENCH 25D lines and *Fast picture same as the full one: yes* |
+
+Same as a list: 1) ROOM DRAW; 2) the Room's choice moves cleanly; 3) SOFT draws the same; 4) BENCH ROOM and the check.
+
+## 4dg. The Room's SIMD path and SSE in programs (25 December 2026, round 35)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 3 minutes, in Neo DOS.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `BENCH 25D` | three lines: plain, *fast, sprites and a pixel-at-a-time copy*, *fast, sprites and the SIMD copy*, each with frames a second and how many times faster than plain (photo: the Threadripper's numbers) |
+| 2 | Look at the line *SIMD on this processor* | *SSE2 (AVX2 off)* on the Threadripper (AVX2 turns on with XSAVE, step 502) |
+| 3 | Look at *SSE registers kept over a task switch* | *yes* |
+| 4 | Use the desk for a few minutes (windows, Neo DOS, the Room) | nothing freezes or crashes (programs may now use SSE2; the system keeps each one's registers) |
+
+Same as a list: 1) BENCH 25D three speeds; 2) SIMD level; 3) SSE kept; 4) the desk stays steady.
+
+## 4df. Quill: export, headings, bold and link from the window (25 December 2026, round 34)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Quill write `# Uvod`, a line, `## Drugi deo`, a line; then Ctrl+O | a box with *Uvod* and, indented, *Drugi deo*; Down and Enter take the cursor there (photo) |
+| 2 | Mark a word (Shift+arrows), Ctrl+B | `**` on both sides; when the cursor leaves the line the word is blue |
+| 3 | Mark a word, Ctrl+K, type an address | `[word](address)` with the cursor in the brackets |
+| 4 | Ctrl+E, then P | a box with P, E, H; then a note *Exported: PDF*; the PDF is beside the file (open it on Windows) |
+| 5 | Ctrl+E, then E | an .epub beside the file |
+
+Same as a list: 1) headings; 2) bold; 3) link; 4) PDF; 5) EPUB.
+
+## 4de. Quill: replace, words, the mouse, the menu (25 December 2026, round 33)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Menu bar › Programs › *Quill (write)* | Quill's window with `Beleska.md` (empty the first time) |
+| 2 | Type `mama i tata i baba`, then Ctrl+F, type ` i `, Tab, type ` & `, Ctrl+A | the text becomes *mama & tata & baba*; a note *Replaced: 2* (photo) |
+| 3 | Ctrl+U | the replacing goes back in one step |
+| 4 | Ctrl+Left and Ctrl+Right | the cursor jumps word by word |
+| 5 | Click in the middle of a word; Shift+click further on | the cursor goes where you clicked; Shift+click marks up to there |
+
+Same as a list: 1) Quill from the menu; 2) replace all; 3) undo it; 4) word jumps; 5) the mouse.
+
+## 4dd. Quill: select, copy, undo, find (25 December 2026, round 32)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `QUILL OPEN DH0:Documents/proba.md`, type `jedan dva tri`, then Shift+Left three times | *tri* is marked in light blue (photo) |
+| 2 | Ctrl+C, Home, Ctrl+V | *tri* is pasted at the start; a small note says *Copied.* |
+| 3 | Ctrl+U, then Ctrl+R | the paste goes away (*Undone.*), then comes back (*Redone.*) |
+| 4 | Ctrl+F, type `dv`, Enter | a yellow find line; *dv* in *dva* is marked; Esc ends the find line and the window stays |
+| 5 | Ctrl+A, then type `x` | the whole text becomes *x*; Ctrl+U brings it back |
+| 6 | Ctrl+C on a line in Quill, then Ctrl+V in Neo DOS | the same text in Neo DOS (one clipboard) |
+
+Same as a list: 1) select; 2) copy and paste; 3) undo and redo; 4) find; 5) select all and type; 6) one clipboard with Neo DOS.
+
+## 4dc. The Room (2.5D) and BENCH 25D (25 December 2026, round 31)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes, on the desk; put a few files in DH0:Documents/ first (a .md, a .jpg, a .wav, a video, a folder).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Menu bar › View › Desk › *Room 2.5D* (or `ROOM` in Neo DOS) | a window *Room*: two walls, a wooden floor, a Pirot rug, a desk with the Galaksija; your files as objects (notebook, frame, record, film reel, box) (photo) |
+| 2 | The arrows, then a click on another object | a blue tile under the chosen one; the bottom line says its name and kind |
+| 3 | Choose a notebook (.md or .txt), Enter | Quill's flat window with the text; Esc closes it and the Room comes back |
+| 4 | Choose a box (folder), Enter; then Backspace | the folder as a room; Backspace goes back up |
+| 5 | F (or Esc) | the window closes; Neo DOS says *Back to the flat desk* |
+| 6 | `BENCH 25D SAVE`, then `BENCH 25D` | *stage 1 (software) … frames a second (… ms a frame)*; the second run shows *Before:* with the first result (photo: the Threadripper's number) |
+| 7 | `HELP ROOM`, `MANUAL ROOM`, `LEARN ROOM` | the short help, the chapter, three lesson steps |
+
+While the Room is open Neo DOS waits for it. Same as a list: 1) open the Room; 2) choose; 3) a text in Quill and back; 4) a folder and back up; 5) F; 6) BENCH 25D; 7) help, manual, lesson.
+
+## 4db. Quill's window, help, manual and lesson (25 December 2026, round 30)
+
+For the next update. **Write down your BitLocker key before the test.** About 10 minutes, on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Neo DOS: `QUILL OPEN DH0:Documents/proba.md` (SR `PERO OTVORI`) | a window *Quill*, empty, with *proba.md  Markdown  line 1  words 0* at the bottom |
+| 2 | Type `# Moj dan`, Enter, `- **jutro** kafa`, Enter, `- veče`, then a few Serbian letters (č ć š ž đ) | the text appears; when the cursor leaves a line its marks go: the heading blue and underlined, the items with a bullet, *jutro* in blue (photo) |
+| 3 | Arrows, Home, End, Backspace | the cursor moves; Backspace takes one letter, also a Serbian one |
+| 4 | F1 | a box with the keys in the window; any key closes it |
+| 5 | Esc | the window closes; Neo DOS says *Saved* and the words; `TYPE DH0:Documents/proba.md` shows the text with its marks |
+| 6 | `QUILL EXPORT DH0:Documents/proba.md PDF` | a PDF beside it (open it on Windows) |
+| 7 | `HELP QUILL`, `MANUAL QUILL` | the short help; the chapter with the user guide and the reference |
+| 8 | `LEARN QUILL`, then do each step and type `LEARN QUILL CHECK` | four steps, *Well done* after each, *Under the hood* at the end |
+
+While the window is open Neo DOS waits for it. Same as a list: 1) open; 2) write, marks hidden; 3) cursor keys; 4) F1; 5) Esc saves; 6) PDF; 7) help and manual; 8) the lesson.
+
+## 4cz. Neo Kit objects in a real window (25 December 2026, round 29)
+
+For the next update. **Write down your BitLocker key before the test.** About 5 minutes, on the desk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Neo DOS: `UI CLEAR`, `UI NEW check Zvuk`, `UI NEW slider`, `UI SET 1 value 40`, `UI NEW button U redu`, `UI WINDOW Probni` | a window *Probni* with *[ ] Zvuk*, a blue bar at 40 % and a button *U redu* (photo) |
+| 2 | Click *Zvuk*, then press Tab twice and the right arrow | *[x] Zvuk*; the slider's frame turns blue and the bar grows |
+| 3 | Click *U redu* (or press Esc) | the window closes; Neo DOS says *The window is closed*; `UI LIST` shows the new values |
+| 4 | `ABOUT neodos WINDOW` (SR `OPROGRAMU neodos PROZOR`) | the About window of Neo DOS on the desk: name, version, based on, licence, authors, *Manual*, *OK* (photo) |
+
+While the window is open Neo DOS waits for it (like a dialog). Same as a list: 1) a window from objects; 2) click, Tab, arrows; 3) OK or Esc closes it; 4) About as a window.
+
+## 4cy. HDMI sound and the sound output switch (25 December 2026, round 28)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes, with the monitor on the Arc card's HDMI (its speakers on), the speakers on the back's green jack and headphones in the front.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SOUND OUT` (SR `ZVUK IZLAZ`) | *Sound output: ...* and every USB setting of the board's sound with where it goes (speakers, headphones); photo please, it tells which jacks the Realtek bridge has |
+| 2 | `SOUND OUT FRONT`, then `SOUND TEST` | *The sound moves to the chosen output.*, then the chime in the headphones |
+| 3 | `SOUND OUT LINE`, then `SOUND TEST` | the chime from the speakers |
+| 4 | Win+A, click *Sound: headphones*, then *Sound: speakers* | the same as 2 and 3, from the Quick panel |
+| 5 | `SOUND OUT HDMI`, then `SOUND TEST` | *The sound goes to the monitor over HDMI*, then the chime from the monitor's speakers; or *No HDMI sound found*, and the sound stays on the speakers |
+| 6 | Restart Neo, then `SOUND OUT` | the choice is still there (ENVARC:soundout) |
+| 7 | `BOOTLOG sound` (or `SOUND`) | lines *HDMI sound: output A is HDMI ...*, *card 8086:e20b audio part on*, and *codec 8086:281e (Intel HDMI)* on controller 8086:e2f7, *Sound out: HDMI or DisplayPort (the monitor)*; photo please, whatever it says |
+| 8 | Only if the picture went wrong at start (black, flicker): restart, in the loader press E and add `neo.hdmi=off` | Neo starts without touching the card; tell me, with a photo of BOOTLOG sound |
+
+If 2 or 3 gives no sound or SOUND says *output not moved*, please send BOOTLOG usb and the photo of row 1. If HDMI fails, the speakers and the front jack still work: `SOUND OUT LINE` or `FRONT`, and a failed HDMI sound plays on the USB card by itself.
+
+Same as a list: 1) SOUND OUT; 2) headphones; 3) speakers; 4) the Quick panel; 5) HDMI sound; 6) kept after a restart; 7) BOOTLOG sound photo; 8) neo.hdmi=off only if the picture broke.
+
+## 4cw. Lists, lamps, colours, VERSION of a library (24 December 2026, round 26)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `UI CLEAR`, `UI NEW list`, `UI TEXT 0 Zemun|Čukarica|Banovo brdo|Ćirilica`, `UI SORT 0`, `UI SHOW 20` | rows *Banovo brdo, Čukarica, Ćirilica, Zemun*, a `>` before the first, a `^` in the corner (photo) |
+| 2 | `UI ADD 0 Dorćol`, `UI MOVE 0 5 1`, `UI SORT 0 DOWN` | *Dorćol* first after the move; after SORT DOWN *Zemun* is first |
+| 3 | `UI NEW colorpicker`, `UI COLOUR 1 KILIM 1`, `UI KILIM` | *#A3201C*; eight kilim colours with Serbian names |
+| 4 | `UI NEW lamp`, `UI TEXT 2 Mreža`, `UI SET 2 state 3`, `UI SHOW 20` | `(!) Mreža`, the shape and not only a colour |
+| 5 | `VERSION intuition.library`, then `VER DOS` | *neo-ui.library 0.1.0 (also as: intuition.library)*; VER DOS still shows Neo DOS 0.7 |
+
+Same as a list: 1) sort a list; 2) add, move, sort down; 3) kilim colours; 4) a lamp with a shape; 5) VERSION of a library.
+
+## 4cv. One About window (24 December 2026, round 27)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `ABOUT neodos` (SR `OPROGRAMU neodos`) | a frame: *Neo DOS · About*, the version line, what it is based on, the licence, authors and translators, *Manual*, an OK button (photo) |
+| 2 | `LANG SR`, then `OPROGRAMU talas` | the same window in Serbian for Talas |
+| 3 | `ABOUT nothing` | *ABOUT <program>; HELP PROGRAMS lists them.* |
+
+Same as a list: 1) ABOUT neodos; 2) the same in Serbian; 3) an unknown name.
+## 4da. Arena 22 with sound and the 2.5D library (25 December 2026, steps 796 and 797)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes. On the WRX80 with the Arc B580; sound through the board's USB card (ALC1220) and, if you have them, headphones.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Neo DOS `GAMESOUND` | *Game sound: speakers, volume 70 %.* |
+| 2 | `GAMESOUND TEST` with speakers | three short zaps: on the left, in front, then on the right; the line ends with *Playing a stereo mix …* |
+| 3 | `GAMESOUND HEADPHONES`, put the headphones on, `GAMESOUND TEST` again | the left zap is clearly in the left ear, the right one in the right ear, the middle one inside your head; write down whether it feels wider than with speakers |
+| 4 | Prefs › **User and profiles**: *Game sound* buttons and the *Game volume* slider | the buttons show *Headphones*; move the slider to 40 and back; `GAMESOUND` in Neo DOS shows the same |
+| 5 | Menu bar › Programs › **Games and awards** › *Arena 22: Day One*, Enter | the title, then round 1; behind the old town across the river soft blue hills (Voxel Space); photo |
+| 6 | Fire with **Space**, then **click** on the floor somewhere | each shot zaps; a click turns the robot towards the point under the mouse and fires |
+| 7 | Shoot a container on your left, then one on your right | the knocks and the crash come from that side; a drone going down is a soft boom where it was |
+| 8 | Let a drone touch you | a buzz; the robot blinks |
+| 9 | Press **M** three times | Dijana's line at the bottom: *Sound: headphones (M)*, *Sound: off (M)*, *Sound: speakers (M)*; off really is silent |
+| 10 | Finish round 1 | four notes up when the round is won; an award adds two bright notes |
+| 11 | Leave the game, then `ARENA22 BENCH` | the frames line, then *Sound: 10 mixes of all 8 sounds in N ms*; write both numbers here |
+| 12 | `GAMESOUND OFF`, start the game again, fire | silence; then `GAMESOUND SPEAKERS` |
+
+Same as a list: 1) GAMESOUND; 2) TEST on speakers; 3) TEST on headphones; 4) Prefs buttons and slider; 5) the hills; 6) Space and the click that aims; 7) sounds from the left and the right; 8) the hurt buzz; 9) M three times; 10) the round's notes; 11) BENCH with the mixer; 12) OFF is silent.
+
+## 4cz. Arena 22: Day One and Neo awards (24 December 2026, steps 1378 and 1379)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 20 minutes (one whole day of the game). On the WRX80 with the Arc B580 at 1920 x 1080.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Neo DOS `TROPHY` | the ten awards of Day One, all with a dot and their hint, one as a question mark (the secret); the counts 0 bronze, 0 silver, 0 gold, 0 platinum; the switch Quiet |
+| 2 | Menu bar › **Programs** › **Games and awards** › *Arena 22: Day One* | a window *Arena 22*: the title, Belgrade Waterfront 2126, three robots (Sparrow, Lala, Snail); photo |
+| 3 | Wait 6 seconds without a key | the demo plays itself (*DEMO* at the top); any key brings the title back |
+| 4 | Pick **3** (Snail), Enter | round 1: the promenade by the Sava, boats, glass, lamps, kiosks, containers; the robot and four drones; photo |
+| 5 | Arrows (or W A S D) and **Space**; shoot a container several times | the robot moves and fires; the container gets cracks, then falls into rubble with debris; the glass breaks with one hit |
+| 6 | Press **H** once | Dijana's hint at the bottom (this day will not give *Dijana Is Proud*) |
+| 7 | Press **Esc**, then **Enter** | Paused, then the game goes on |
+| 8 | Finish round 1, pick **2**, then in round 2 try **Ctrl+Space** (or X) | the upgrades: Armour, Second weapon, Speed; Dijana's tip changes with the arrows; the second weapon is a wave that knocks down all around |
+| 9 | Finish the day (round 3) | the story card, then *Awards of Day One* with each award's icon, name and line; Esc closes the window |
+| 10 | Back in Neo DOS, then click the **card** at the top right | *Award: …* lines for what you earned; one card with the icon (Quiet: only one this hour); a click and Dijana says the award's line; photo |
+| 11 | `ARENA22 BENCH` | about 300 frames, frames a second and the first frame's time; write the numbers here |
+| 12 | `TROPHY EXPORT TO USB0:odlicja.txt` (a stick in), then Prefs › **User and profiles** › Awards **Off** and back to **Quiet** | the file on the stick (open it on Windows: plain text); the switch changes; `TROPHY` after a Neo restart still lists the awards |
+
+Same as a list: 1) TROPHY before; 2) the game from the Programs menu; 3) the demo; 4) round 1 with the Snail; 5) moving, firing, a container falls; 6) a hint; 7) pause; 8) an upgrade and the second weapon; 9) the end of the day and its awards; 10) the card and Dijana; 11) BENCH numbers; 12) export, the switch in Prefs, after a restart.
+
+## 4cu. Menus in groups, More options and Prefs with icons (24 December 2026, steps 1375 to 1377)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Menu bar › **Neo** | on top About, Neo DOS, Prefs…; then seven groups with "›" (Computer to Tools); at the bottom Restart Neo, Log off…, Shut down, More options…; photo |
+| 2 | Neo › click **Disks** | a submenu opens to the side (Disks and sticks, Partitions, …); a click on *Partitions* runs `PART` in Neo DOS |
+| 3 | Menu bar › **View**, then **Programs**, then **Help** | View: Look, Choose a look…, Language and six groups; Programs: Gramophone, Writing and numbers, Pictures and knowledge, Devices; Help: four headings with their items, no submenus |
+| 4 | Hold the **right button** on the Neo title, move over *Network*, let go on *Wi-Fi* | the Amiga way: the submenu opens while you hold, Wi-Fi runs |
+| 5 | Neo › **Prefs…** (or the Neo start menu › Prefs) | a window with nine icons: Look, Sound, Network, Language and keyboard, Screen and power, Devices, User and profiles, Privacy, Menus; photo |
+| 6 | Click **Look**, then *Effects › Full*, then *Clock › Flip* | the button turns green, the effects and the clock change at once; the window stays in front |
+| 7 | **< All**, then **Language and keyboard**, then *Keyboard* (drop-down list) › Serbian Cyrillic | the list opens below, the choice takes effect; `GETENV kbd` in Neo DOS says srcyr |
+| 8 | Any menu › **More options…** | Prefs › Menus: Layout, Expert items, Command names, Shortcuts, A submenu opens, Favourites on top (slider), Groups of the menu; ticks for the groups on the right |
+| 9 | Switch on **Expert items**, then open Neo › Disks | *Partition table rescue* at the bottom of the submenu |
+| 10 | Click **Flat list**, then open Neo | every group with its heading, in columns, no submenus; set *Groups* again |
+| 11 | Untick **Tools**, open Neo | the Tools group is gone; tick it again |
+| 12 | Three times Neo › Disks › Disk speed, then open Neo | the heading *Favourites* and *Disk speed* on top |
+| 13 | In Neo DOS `MENU`, then `MENU SET NAMES ON`, then open Neo › Disks | the settings and the 21 groups; after that *Partitions (PART)* with the command name |
+| 14 | Restart Neo (Neo › Restart Neo) | the menu settings stay (ENVARC: keeps them); the favourites count starts from zero |
+
+Same as a list: 1) the Neo menu in groups; 2) the Disks submenu; 3) View, Programs, Help; 4) the right button the Amiga way; 5) Prefs with icons; 6) Effects and Clock from the window; 7) the Keyboard drop-down list; 8) More options…; 9) expert items; 10) a flat list; 11) a hidden group; 12) Favourites on top; 13) MENU and command names; 14) after a restart.
+
+## 4ct. Neo BASIC objects, Tab, Alt+Tab (24 December 2026, round 25)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | On the desk open two windows (Neo DOS and Prefs), then **Alt+Tab** a few times | each press brings the next window to the front, as Win+Tab |
+| 2 | Hold Alt and press Shift, let go | the keyboard layout still switches (Alt+Shift), Alt+Tab did not break it |
+| 3 | `UI CLEAR`, `UI NEW group`, `UI NEW slider IN 0`, `UI NEW button IN 0 Sada`, then `UI KEY TAB`, `UI KEY RIGHT`, `UI SHOW 12` | *Focus: #1 slider value=1*; the slider is drawn `<=--->` style (angle brackets) |
+| 4 | `BASIC g=NEWOBJECT("group"):s=NEWOBJECT("slider",g):SETATTR s,"value",40:DOS "UI SHOW 10"` | a frame with a slider filled to about 40 % |
+
+Same as a list: 1) Alt+Tab; 2) Alt+Shift still switches the layout; 3) Tab and arrows in UI; 4) objects from Neo BASIC.
+
+## 4cs. Neo BOOPSI and OPENLIBRARY (24 December 2026, round 24)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes. This is a tool for people who write programs; the window on the desk comes later.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `CLASSES` (SR `KLASE`), then `CLASSES slider` | 12 classes with their Amiga names; the slider's attributes with their kinds |
+| 2 | The bus timetable from docs/NEO-BOOPSI.md section 6, line by line | after `UI SHOW` a frame with *Sat*, a bar and *14* under it; `UI SET 3 value 99` keeps 23 (photo) |
+| 3 | `UI TEXT 2 Час поласка`, then `UI SHOW` | the window is wider by itself, the Cyrillic label fits |
+| 4 | `OPENLIBRARY intuition.library 0.1`, then `LIBSTAT` | *neo-ui.library 0.1.0 opened (also as: intuition.library)*; LIBSTAT shows *Opened: neo-ui.library 0.1.0* |
+| 5 | `OPENLIBRARY neo-zip 2.0` | *is older than the asked 2.0* |
+
+Same as a list: 1) CLASSES; 2) the bus timetable; 3) the Cyrillic label; 4) OPENLIBRARY and LIBSTAT; 5) a version too new.
+
+## 4cr. Program tips from Windows, a bilingual first page, Bright Pane dark (24 December 2026, round 23)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `COMEOVER WINDOWS PRETEND` | after the plan: *Programs on this Windows and the Neo program for each*, one row for each program Neo knows in Program Files (Office, Firefox, VLC, 7-Zip, GIMP...) with the command to try (photo) |
+| 2 | `STARTER` (SR `POCETAK`) | the first lines are in Serbian Latin, Serbian Cyrillic and English at once; question 1 offers sr, cyr, en or both |
+| 3 | `SETENV SAVE look bright`, then `BRIGHT DARK ON` (SR `SVETLO TAMNO UKLJ`) | the same look with dark panels and a light blue accent (photo); `BRIGHT DARK OFF` brings the light panels back |
+
+Same as a list: 1) program tips in COMEOVER; 2) STARTER in three scripts; 3) BRIGHT DARK ON and OFF.
+
+## 4cq. The keyboards from Windows, a smaller boot image (24 December 2026, round 22)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `KEYMAP FROM WINDOWS PRETEND` (SR `TASTATURA SA WINDOWSA PROBA`) | the keyboards your Windows had (for example *Serbian Latin*, *Serbian Cyrillic*, *English (US)*) and the Neo layout for each; nothing changes (photo) |
+| 2 | `KEYMAP FROM WINDOWS` | the same list, then *Keyboard: SR* (or the first one found); with two or more: *Alt+Shift switches the layout as in Windows* |
+| 3 | Press Alt+Shift and type a few letters | the layout on the Bar changes and the letters follow it |
+| 4 | Start Neo from the stick and note how long it takes to the desk | about as fast as before (the two large programs are now packed on the stick and unpacked at start); `SYSCHECK` says the system is whole |
+
+Same as a list: 1) KEYMAP FROM WINDOWS PRETEND; 2) KEYMAP FROM WINDOWS; 3) Alt+Shift; 4) start time and SYSCHECK.
+
+## 4cp. Coming over from Windows, two new guides, the Bright Pane look (24 December 2026, round 21)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** A Windows partition locked by BitLocker cannot be read by Neo; then use a USB stick with a copy of your `Users\<name>` folder. About 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `COMEOVER WINDOWS PRETEND` (SR `PRELAZAK WINDOWS PROBA`) | the Windows disk (DH1: or USB0:) and your folder under `Users/`; how many files in Documents, Pictures, Music, Videos and Desktop; *Bookmarks from Chrome* or *Edge* if you have them; nothing is copied (photo) |
+| 2 | If it lists more than one person: `COMEOVER WINDOWS PRETEND USER <name>` | the plan for that folder |
+| 3 | `COMEOVER WINDOWS` (add `USER <name>` if needed) | the counts per folder, *Bookmarks imported*, *Done: ... Report: DH0:work/windows/comeover.txt*; with many files it takes a while (photo) |
+| 4 | `DIR DH0:work/windows/Documents/` and `TYPE` an old .txt in Serbian | the files are there; old texts with č, ć, š, ž show right (they were turned into UTF-8) |
+| 5 | Start Windows afterwards | everything is still there: Neo only copied |
+| 6 | `COMEOVER WINDOWS` once more | *0 copied, N already there*: a second run brings only what is new |
+| 7 | `WIZARD` (SR `VODIC`), then `WIZARD WINDOWS` and `WIZARD TITLE` | the list has *Coming over from Windows* and *A title for a film*; each guide asks, shows the plan, then does it |
+| 8 | Neo menu › Look › *Bright Pane*, or `SETENV SAVE look bright` | a light, calm desk with a blue accent and rounded corners; Win+L goes on to Neo Silver (photo) |
+
+Same as a list: 1) COMEOVER WINDOWS PRETEND; 2) USER <name>; 3) COMEOVER WINDOWS; 4) DIR and TYPE in DH0:work/windows/; 5) Windows untouched; 6) a second run; 7) the guides windows and title; 8) the Bright Pane look.
+
+## 4co. A small month from the clock, a timer and a stopwatch, the Windows layout and Alt+F4 (24 December 2026, round 20)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Click the time on the Bar | Dijana says the date and Neo DOS shows this month with week numbers, today marked `<` |
+| 2 | `CAL SLAVA 19.12 Sveti Nikola`, then `CAL 2026-12` and `CAL 2027` | `19S` in December; the whole of 2027 three months to a row, holidays marked `*` (photo) |
+| 3 | `TIMER 1`, then close or minimise Neo DOS and wait a minute | a notification *TIMER 1 min* and Dijana says *Time is up!* |
+| 4 | `STOPWATCH`, wait, `STOPWATCH LAP`, `STOPWATCH STOP` | the lap and the total in minutes, seconds and tenths |
+| 5 | `LAYOUT WINDOWS` | the menu bar on top goes away at once; the Neo button on the Bar opens the Neo menu |
+| 6 | Open the Calculator or the welcome window and press Alt+F4 | the window closes; on Neo DOS it goes to the Bar and Dijana says why |
+| 7 | `LAYOUT CLASSIC` | the menu bar is back |
+
+Same as a list: 1) a click on the clock; 2) CAL with the slava and a year; 3) TIMER; 4) STOPWATCH; 5) LAYOUT WINDOWS; 6) Alt+F4; 7) LAYOUT CLASSIC.
+
+## 4cn. One switch for a simple Neo, Serbian video titles, trying a driver, SATA again (24 December 2026, round 19)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SIMPLE ON`, then `HELP` | *Simple: on*; HELP shows the twelve commands to start with; `SIMPLE OFF` puts Expert and the effects back |
+| 2 | `SIMPLE QUILL ON`, then `SIMPLE QUILL` | *Simple for quill: on* |
+| 3 | `VIDEO TITLES`, then `VIDEO TITLE slava Srećna slava!` | five kinds of title; *Title: DH0:Videos/titles/slava-srecna-slava.ass*; `TYPE` it |
+| 4 | Copy that `.ass` file to a stick and open a video with it in VLC or mpv on Windows | the title in the middle for five seconds, fading in and out (photo) |
+| 5 | `DRIVERS MAP`, then `DRIVERS TRY <your SATA id> NATIVE`, then `DRIVERS BACK <id>` | *chosen: native*, MOUNT runs at once as the test; *back to native* |
+| 6 | `MOUNT` on the WRX80 with a SATA disk | each SATA disk says *NCQ, 32 deep* (or *no NCQ*) (photo) |
+| 7 | `MOUNT RESCAN` | *SATA ports looked at again: 0 new disk(s), 0 pulled out* |
+
+Same as a list: 1) SIMPLE ON and HELP; 2) SIMPLE for one program; 3) VIDEO TITLE; 4) the title in a player; 5) DRIVERS TRY and BACK; 6) NCQ in MOUNT; 7) MOUNT RESCAN.
+
+## 4cm. Writing without saving, the gear tab, the front row, FX TEST (24 December 2026, round 18)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `QUILL WRITE Shopping list`, `QUILL WRITE - bread` | *Kept in DH0:Documents/shopping-list.md*, no Save asked |
+| 2 | `QUILL TITLE Christmas Eve`, then `QUILL LAST` | the file is renamed; its last lines and the place you stopped |
+| 3 | Click the small gear at the bottom right of Neo DOS's window | Neo DOS shows *Settings for Neo DOS* |
+| 4 | `PIN desk keyboard`, then `LUX desk` | *keyboard* under *In front*, the rest under *More*; `UNPIN desk ALL` brings back the first three |
+| 5 | `FX TEST` on the WRX80 | a line and a notification: ms per frame for Off, Calm and Full (photo) |
+
+Same as a list: 1) QUILL WRITE; 2) QUILL TITLE and LAST; 3) the gear tab; 4) PIN and UNPIN; 5) FX TEST.
+
+## 4cl. The tester's desk with the whole Word list, a screen picture from the menu and in the corner, menus that fit (24 December 2026, round 17)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 20 minutes. A FAT32 or exFAT stick.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `TESTER` | *This ISO's test tasks:* the number of tasks in the Word file |
+| 2 | `TESTER TASKS`, then `TESTER TASKS 21` | 20 tasks with the same numbers as in Word, each with its list and row in brackets, *[S-174 4cd/1]*; *More: TESTER TASKS 21* |
+| 3 | `TESTER GO 5`, mark three tasks, then Q | task 5 first; at the end *Written to USB0:tester-results.txt* |
+| 4 | Open `tester-results.txt` from the stick on Windows | one line per task with your mark and comment, the total at the end |
+| 5 | **View › Screen picture › Take a picture now** with a stick in | Dijana says the picture is on the stick; the menu is not in the picture |
+| 6 | Look at the corner after 5 | a small picture of the screen with *To stick* and *Send to…* for six seconds |
+| 7 | Win+Shift+P, then *Send to…* in the corner | Neo DOS shows the SENDTO places for that picture |
+| 8 | **View › Screen picture › Record video / stop** twice | the take starts, then stops; frames on the stick |
+| 9 | Open **View** with the language button on S·E | no item runs into the next column; the › and … signs show |
+| 10 | `SAVER GLANCE`, then `SAVER TEST` | a dark screen, the time and date in dim grey; a move brings the desk back |
+| 11 | `PROGDATA` | the program drawers in PROGDATA: (maybe none yet) |
+| 12 | `SOUND` on the WRX80 (as 4ck row 21) | the webcam is *a microphone only*; photo of `BOOTLOG sound` |
+
+Same as a list: 1) TESTER counts the Word list; 2) TESTER TASKS by 20; 3) TESTER GO from 5; 4) the TXT on Windows; 5) a picture from the menu; 6) the picture in the corner; 7) Send to… from the corner; 8) a recording from the menu; 9) the View menu fits; 10) SAVER GLANCE; 11) PROGDATA; 12) USB sound.
+
+## 4ck. Guards for testers and keepers for every day: Bedem, the Enforcer, FINDHIT, a folder played, Downloads, the Quick panel's Quiet and Privacy (24 December 2026, round 16)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 25 minutes. A stick with two or three WAV files and one PDF.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Start menu › *debug (Bedem walls in the kernel heap)*, then `BEDEM` | the walls on; the self-test line *Bedem ok*; one wall written over (the test's own) |
+| 2 | Normal start, `BEDEM` | *not on for this start*, and how to turn it on |
+| 3 | `ENFORCER ON FULL DATESTAMP`, `LAWBREAKER` | under the Grim Reaper: *Enforcer hit:* with the date, reason and address |
+| 4 | `FINDHIT` | *Program: crash*, *code +0x..*, the address as *kernel memory* |
+| 5 | `HITS`, restart, `TYPE DH0:system/hits.log` | the hit is still on the disk after the restart |
+| 6 | `TESTER REPORT` | the report has *Zero hits rule* and *Heap walls (Bedem)* |
+| 7 | Copy the WAVs to `DH0:book/`, `PLAY DH0:book/`, restart while the second one plays, `PLAY DH0:book/` again | the files one after another; the second time *Going on from 2* |
+| 8 | `AUTOSAVE`, `AUTOSAVE EVERY 120` | the list of programs; *Automatic snapshot every 2 minutes* |
+| 9 | `TOUR CARDS` (then `LANG sr`, `TOUR KARTICE`) | five cards; in Serbian too |
+| 10 | `LOCALECHECK`, `LOCALECHECK en` | *Nothing is missing* |
+| 11 | Copy the PDF and a WAV into `DH0:Downloads/`, `DOWNLOADS`, `DOWNLOADS DO` | where each goes; then a bar to 100 % and *2 files moved* |
+| 12 | `FIND ALL new:1 in:DH0:` | only today's files |
+| 13 | `ECHO # Naslov > DH0:a.md`, `CONVERT DH0:a.md TO HTML`, open a.html in Windows | a web page with the heading |
+| 14 | Win+A › *Quiet*, then *Quiet* again | no sounds and no motion; then back |
+| 15 | Win+A › *Privacy*, then `GRAB`, then *Privacy* again | the screen picture refused, then allowed |
+| 16 | Menu bar › Neo › *Fix my computer* | FIXIT runs in Neo DOS |
+| 17 | `EXPERT ON quill`, `EXPERT` | *Expert for quill: on*; the profile switch as it was |
+| 18 | `LOOK PHOTO` with a pale photo (snow, sky) | *The accent made darker so it reads* |
+| 19 | Leave the last backup older than a week (or set the clock), restart | one line *The last backup is N days old* |
+| 20 | `MEMGUARD 50` on a busy PC | the calm card in Neo DOS and a note on the Bar |
+| 21 | `SOUND`, `SOUND TEST`, `BOOTLOG sound` on the WRX80 | the webcam named *a microphone only*; the board's USB card found, or a line saying why (photo) |
+
+Same as a list: 1) BEDEM with the debug entry; 2) BEDEM on a normal start; 3) ENFORCER FULL with LAWBREAKER; 4) FINDHIT; 5) hits on the disk after a restart; 6) the report's hit rules; 7) PLAY a folder and go on; 8) AUTOSAVE; 9) TOUR CARDS; 10) LOCALECHECK; 11) DOWNLOADS; 12) FIND ALL new:; 13) CONVERT TO HTML; 14) Quiet in the Quick panel; 15) Privacy in the Quick panel; 16) Neo › Fix my computer; 17) EXPERT per program; 18) LOOK PHOTO's contrast; 19) the backup reminder; 20) MEMGUARD on the Bar; 21) USB sound on the WRX80.
+
+## 4cj. Steady and simple: a short help, Expert, Fix my computer, the memory guard, hits, privacy, three looks, a look from a photo, packages (24 December 2026, round 15)
+
+For the ISO at 5 %. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick with one JPEG photo on it.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `HELP SHORT`, then `HELP FULL` | twelve commands to start with; then the whole list |
+| 2 | `EXPERT ON`, `PREFS`, `EXPERT OFF`, `PREFS` | first the advanced rows, then the everyday ones |
+| 3 | `FIXIT` | the system check and the disk check run; the last stopped program and the restore point named |
+| 4 | `MEMGUARD` | the free memory in %, and when the guard speaks (10 %) |
+| 5 | `LAWBREAKER`, then `HITS` | the known hit is stopped, Neo DOS carries on; HITS lists one line |
+| 6 | `TESTER REPORT` | the report on the stick has a line *Hits this session* |
+| 7 | `PRIVACY ON`, `GRAB`, `CAMERA`, `PRIVACY OFF`, `GRAB` | GRAB and CAMERA refused while on; the screen picture works again after OFF |
+| 8 | `LOOK PICK`, then `LOOK PICK 2`, then `LOOK PICK 1` | three looks; Classic (Workbench), then Neo Silver again |
+| 9 | `LOOK PHOTO USB0:<photo>.jpg` | ten colours from the photo, and the look changes to match it |
+| 10 | `BACKUP STATUS`, `BACKUP DH0:`, `BACKUP STATUS` | *none yet*, then the newest backup with its date |
+| 11 | `KEYS` | fourteen keys of the desk and Neo DOS; `KEYS FROM amiga` still the old table |
+| 12 | `CONVERT notes.txt`, `CONVERT list.csv` | the targets for each kind of file |
+| 13 | `FIND ALL type:picture in:USB0:`, `FIND ALL size>1mb` | only the photos on the stick; only the big files |
+| 14 | `MAKEDIR DH0:app`, `ECHO hi > DH0:app/a.txt`, `ANYWHERE PACK DH0:app DH0:app.neoapp` | a text bar to 100 %, then *Made the package* |
+| 15 | `LOOK INSIDE DH0:app.neoapp` | the manifest and a.txt, marked *source, readable* |
+| 16 | `RENAME DH0:app/a.txt DH0:app/b.txt` | under it: *UNDO or Win+U brings the old name back* |
+| 17 | `TYPE nothere.txt` | the error, then *What now? WHATNOW says the next step* |
+| 18 | `STARTER` to its end | *The first start took N s (the aim is under two minutes)* |
+| 19 | `HELP SHORT` in Serbian (`LANG sr`) | *Za početak*, the commands with *<fajl>* |
+| 20 | Count the clicks of the 20 tasks in docs/CLICKS.md on the desk | write the number in the *Desk today* column; over three is a bug |
+
+Same as a list: 1) HELP SHORT and FULL; 2) EXPERT and PREFS; 3) FIXIT; 4) MEMGUARD; 5) LAWBREAKER and HITS; 6) hits in TESTER REPORT; 7) PRIVACY ON/OFF; 8) LOOK PICK; 9) LOOK PHOTO; 10) BACKUP STATUS; 11) KEYS; 12) CONVERT targets; 13) FIND ALL filters; 14) ANYWHERE PACK; 15) LOOK INSIDE; 16) the undo note after RENAME; 17) the next step after an error; 18) STARTER's time; 19) the short help in Serbian; 20) clicks of the 20 tasks.
+
+## 4ci. Every day made easier: one slider, one Quiet switch, trying a look, recent work, Send to, quick actions, photos, subtitles, attributes, Open (24 December 2026, round 14)
+
+With the ISO at 4 %. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick; for row 9 a phone or a card with a DCIM folder.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `EASIER 4`, then `EASIER 1` | larger text, larger desk and high contrast; then back to normal |
+| 2 | `QUIET ON`, `NOTIFY Test`, then `QUIET OFF` | no sounds, no motion, the note waits; OFF puts everything back and shows what waited |
+| 3 | `LOOK TRY starke`, then `LOOK BACK` | the Starke look for a moment, then the old look again |
+| 4 | `LOOK TRY glass`, `LOOK KEEP`, restart | Glass stays after the restart |
+| 5 | `TYPE S:startup-sequence`, then `CONTINUE`, then `CONTINUE 1` | the file is listed as recent work, CONTINUE 1 shows it again; the list is still there after a restart |
+| 6 | `SENDTO S:startup-sequence`, then `SENDTO S:startup-sequence USB` | the places it can go; then a copy on the stick |
+| 7 | `ACTIONS DH0:*.txt`, then `ACTIONS DH0:*.txt 1` | the actions for text files; 1 turns each into Cyrillic |
+| 8 | `ATTR DH0:notes.txt author=Vojin rating=5`, `QUERY author=voj` | the file is found by its attribute |
+| 9 | `PHOTOS IMPORT` with a phone or card in, then the same again | new photos copied into DH0:Photos/<year-month>/, the second time all are *already imported* |
+| 10 | `SUBTITLES USB0:film.mkv` with `film.sr.srt` beside it | the subtitle file, marked Serbian; `SUBTITLES USB0:film.sr.srt` shows the first lines |
+| 11 | `OPEN DH0:list.csv`, `OPENWITH .csv sheet`, `OPEN DH0:list.csv`, `OPENWITH .csv DEFAULT` | first as a table, then in Sheet, then back to the table |
+| 12 | type a few commands, restart, press Ctrl+R after typing `dir` | the history survived the restart; Ctrl+R brings the last line with *dir* |
+| 13 | `DRIVERS MAP` | each device: Neo (native), Linux domain, or none yet, with a count |
+| 14 | `SPEED HISTORY` after two or three starts | the starts with their times; a slow one is named |
+| 15 | copy a bold word from a web page or Quill, then `CLIPS PLAIN` | the clip is plain text (no stars, tags or curly quotes) |
+| 16 | `RECIPE SAVE`, change the look, `RECIPE SHOW` | the look's line is marked * with its value now; the rest *the same* |
+| 17 | `FIND ALL bech` | nothing found, then *Did you mean: bench* |
+| 18 | `DIR DH0:` with `TZ Europe/Belgrade` | the file times are local, as on the Bar's clock |
+| 19 | click the Meter's dial (not its title) | the Caretaker opens, Dijana says how busy the processor is |
+| 20 | `STARTER` to its end | three questions, then *Chosen for you*: effects, keyboard, backup, text size |
+
+Same as a list: 1) EASIER 4 and 1; 2) QUIET ON/OFF; 3) LOOK TRY and BACK; 4) LOOK KEEP over a restart; 5) CONTINUE; 6) SENDTO; 7) ACTIONS; 8) ATTR and QUERY; 9) PHOTOS IMPORT twice; 10) SUBTITLES; 11) OPEN and OPENWITH; 12) history over a restart and Ctrl+R; 13) DRIVERS MAP; 14) SPEED HISTORY; 15) CLIPS PLAIN; 16) RECIPE SHOW marks; 17) FIND ALL with a typo; 18) DIR in local time; 19) a click on the Meter; 20) STARTER's chosen defaults.
+
+## 4ch. Focus and Game modes, sound profiles, a locked folder, bookmarks, video facts, a tracker, one search (24 December 2026, round 13)
+
+With the ISO at 4 %. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick. Older rows about Menu bar › Help › *Neo Kit* (4ak row 11, 4am row 4) are void: that showcase moved to the SDK.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `FOCUS WORK`, then `NOTIFY Test` twice, then `FOCUS OFF` | the first note waits, the second rings (same note within 15 minutes); FOCUS OFF lists what waited |
+| 2 | `FOCUS ALLOW Mama`, `FOCUS STUDY`, `NOTIFY Mama zove`, `FOCUS OFF` | the note with *Mama* comes through at once |
+| 3 | `GAMEMODE ON`, look at the windows, then `GAMEMODE OFF` | effects off (no shadows or motion), then back as they were |
+| 4 | `SOUNDPROFILE SILENT UNTIL <a time 2 minutes from now>`, type `xyzzy`, wait, type `ver` | no error sound; after the time *the time is over, Normal again* |
+| 5 | `INSTEAD word`, `INSTEAD photoshop`, `INSTEAD` | the Neo program for each; the whole list of 22 |
+| 6 | `TREASURY REACH games`, then `TREASURY REACH` | files, network, camera and microphone in plain words, with the trust colour |
+| 7 | `CPU FIT` | *x86-64-v3* and *the main Neo build* on the Threadripper |
+| 8 | Firefox, Chrome or Edge: export the bookmarks to HTML onto the stick; `BOOKMARKS IMPORT USB0:<file>.html`, then `BOOKMARKS` and `BOOKMARKS FIND <word>` | the bookmarks listed with their addresses; a second import adds none |
+| 9 | `MOUNT` the Windows partition, `BOOKMARKS WHERE`, then `BOOKMARKS IMPORT <volume>:Users/<you>/AppData/Local/Google/Chrome/User Data/Default/Bookmarks` | Chrome's bookmarks straight from Windows |
+| 10 | `WRITE DH0:private/a.txt secret`, `VAULT LOCK DH0:private/ <a passphrase of 8+>`, `DIR DH0:private/`, `VAULT OPEN DH0:private/ <the passphrase>`, `TYPE DH0:private/a.txt` | *a.txt.locked* only, a recovery key shown; after OPEN the text is back |
+| 11 | Lock again, then `VAULT OPEN DH0:private/ <the recovery key>` | it opens with the recovery key too |
+| 12 | `TRACKER PLAY` | a short tune: lead, bass and drums |
+| 13 | Copy an MP4 or MKV from Windows to the stick, `VIDEO INFO USB0:<file>` | length, picture size and codecs (for example avc1, mp4a or V_VP9) |
+| 14 | `VIDEO ENGINE`, `VIDEO PRESETS` | Intel Arc: *oneVPL / VA-API*; the three exports |
+| 15 | `WRITE DH0:t.txt Zdravo, ljubav i džem`, `CONVERT DH0:t.txt TO CYR`, `TYPE DH0:t.cir.txt` | *Здраво, љубав и џем*; a notification *Converted* |
+| 16 | Put a Kickstart ROM (from Amiga Forever or your Amiga) on the stick, `AMIGA ROMS` | the file, its size and the Kickstart version |
+| 17 | `PATHBAR DH0:s/startup` | *DH0: › s › startup* and what is beside each part |
+| 18 | `ONEJOB ON`, `WIZARD language`, Q to stop, `ONEJOB OFF` | the guide's name large in a frame |
+| 19 | On the desk, right click in the top band of the screen where no window is | the menu above the pointer pulls down (the first one when no title is above) |
+| 20 | `FIND ALL bench` | the command, the help topic and the settings with that word |
+| 21 | `INSTALL UPDATE` from the new stick (as before), restart, look at the first lines, then `RESTOREPOINT` | *Restore point: N settings kept* before the update; after the restart *Neo was updated…* once; RESTOREPOINT shows the date. **About** must show the new build |
+
+Same as a list: 1) FOCUS WORK, NOTIFY twice, FOCUS OFF; 2) FOCUS ALLOW; 3) GAMEMODE ON/OFF; 4) SOUNDPROFILE SILENT UNTIL; 5) INSTEAD; 6) TREASURY REACH; 7) CPU FIT; 8) BOOKMARKS IMPORT html; 9) BOOKMARKS from Chrome on Windows; 10) VAULT LOCK/OPEN; 11) VAULT recovery key; 12) TRACKER PLAY; 13) VIDEO INFO; 14) VIDEO ENGINE/PRESETS; 15) CONVERT TO CYR; 16) AMIGA ROMS; 17) PATHBAR; 18) ONEJOB; 19) right click at the top; 20) FIND ALL; 21) INSTALL UPDATE and RESTOREPOINT.
+
+## 4cg. Neo BASIC in Serbian, Tab, scripts that drive programs, macros, the Plumber, favourites, pictograms, tables, the outbox (24 December 2026, round 12)
+
+With the ISO after S-173. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `BASIC 10 ZA I = 1 DO 3: STAMPAJ I: SLEDECI I` | 1, 2 and 3 on three lines: a program in Serbian keywords runs |
+| 2 | `WRITE DH0:p.bas 10 ZA I = 1 DO 2: STAMPAJ I: SLEDECI I`, then `BASIC SHOW DH0:p.bas EN` and `BASIC SHOW DH0:p.bas CIR` | the same program with FOR, PRINT, NEXT, then with ЗА, ШТАМПАЈ, СЛЕДЕЋИ; `LANG KEYWORDS CIR` makes Cyrillic the default |
+| 3 | Type `plu` and press Tab; type `sa` and press Tab twice | the first becomes `plumb `; the second lists SAVER, SAMPLES and the other commands that start so |
+| 4 | `ADDRESS QUILL NEW DH0:a.md` | Quill makes the file, as `QUILL NEW DH0:a.md` would |
+| 5 | Put `ADDRESS QUILL` in a script (`ECHO ADDRESS QUILL > DH0:s1`) and run `EXECUTE DH0:s1` | *Lock: a script wants to drive the port QUILL*; after `ADDRESS ALLOW QUILL` the script may |
+| 6 | `MACRO RECORD m1`, `VER`, `DATE`, `MACRO STOP`, then `MACRO PLAY m1` | VER and DATE run again by themselves |
+| 7 | `MACRO BASIC m1`, then `TYPE DH0:macros/m1.bas` and `BASIC DH0:macros/m1.bas` | a Neo BASIC program with `DOS "ver"` lines that does the same |
+| 8 | `TTP dir`, type `DH0:`, Enter; then `TTP dir` again and only Enter | DIR DH0: runs; the second time the last parameters are offered and used |
+| 9 | `PLUMB https://neo.rs`, `PLUMB "Knez Mihailova ulica 12"`, `PLUMB DH0:t.csv` | Voyager's page, the address with a map link, the table |
+| 10 | `PLUMB ADD .txt type {}`, `PLUMB RULES` | your rule is listed first |
+| 11 | `FAVS ADD Gramofon`, `FAVS ADD Sat`, `FAVS`, `FAVS RUN 1` | two big tiles; RUN 1 starts the first (8 at most) |
+| 12 | `PICTO kafa`, `PICTO kuća`, `PICTO LIST` | a coffee cup and a house in big dots; 24 names in Serbian and English |
+| 13 | `STARTER` | three questions (language, look, motto of the day); each answer is kept |
+| 14 | Copy a .csv from Windows (Excel: Save as CSV) to the stick, then `TABLE USB0:<file>.csv`, then with `WHERE <column>=<value> SORT <column>` | an aligned table; only the rows asked for, sorted (numbers as numbers) |
+| 15 | `QUILL LETTER DH0:l.md`, `QUILL MAIL DH0:l.md TO you@example.com`, then `OUTBOX ADD DH0:l.eml 2`, `OUTBOX`, `OUTBOX UNDO 1` | the letter waits two minutes and can be taken back |
+| 16 | `SETENV SAVE myname Vojin`, `SETENV SAVE myplace Beograd`, then `TEMPLATE USE hvala DH0:h.txt TO Jovane` and `TYPE DH0:h.txt` | *Beograd, <today>*, *Poštovani Jovane*, and your name at the end |
+| 17 | `MEETPOINT SET Izlet "Trg Republike 1, Beograd"`, `MEETPOINT` | the meeting point with an OpenStreetMap link |
+| 18 | `ASSIGN W: DH0:`, `ASSIGN W: USB0: ADD`, `ASSIGN LAYERS W: README` | two layers; the README comes from DH0: |
+| 19 | Type `foo`, then `WHATNOW` | what to do next: HELP, Tab, or a program from BIN: |
+| 20 | `QUILL MAP DH0:l.md "Kalemegdan, Beograd"`, `TYPE DH0:l.md` | a map link at the end of the letter |
+| 21 | `DISC IMAGE DH0:iso/ TO DH0:x.iso` (after `ECHO hello > DH0:iso/a.txt`), then `DIR DH0:x.iso/` and `TYPE DH0:x.iso/a.txt` | the image mounts as CD0: by itself; *hello* |
+
+Same as a list: 1) BASIC 10 ZA I = 1 DO 3: STAMPAJ I: SLEDECI I; 2) WRITE DH0:p.bas 10 ZA I = 1 DO 2: STAMPAJ I: SLEDECI I; 3) plu; 4) ADDRESS QUILL NEW DH0:a.md; 5) ADDRESS QUILL; 6) MACRO RECORD m1; 7) MACRO BASIC m1; 8) TTP dir; 9) PLUMB https://neo.rs; 10) PLUMB ADD .txt type {}; 11) FAVS ADD Gramofon; 12) PICTO kafa; 13) STARTER; 14) TABLE USB0:<file>.csv; 15) QUILL LETTER DH0:l.md; 16) SETENV SAVE myname Vojin; 17) MEETPOINT SET Izlet "Trg Republike 1, Beograd"; 18) ASSIGN W: DH0:; 19) foo; 20) QUILL MAP DH0:l.md "Kalemegdan, Beograd"; 21) DISC IMAGE DH0:iso/ TO DH0:x.iso.
+
+## 4cf. Settings in one file, the Shelf, tracks, news, a robot voice, Quill letters and mail, .xlsx, screen savers, trust colours, Concert (24 December 2026, round 11)
+
+With the ISO after S-173. **Write down your BitLocker key before the test.** About 25 minutes. Plug in a FAT32 or exFAT stick.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RECIPE SAVE`, then `RECIPE SHOW` | *Recipe: N settings in DH0:neo.recipe*; SHOW lists them (look, language and others) |
+| 2 | `COPY DH0:neo.recipe TO USB0:`, then on Windows open neo.recipe in Notepad | one setting per line, *name value* |
+| 3 | `SHELF ADD DH0:neo.recipe`, `SHELF`, `SHELF COPY TO USB0:`, `SHELF CLEAR` | the shelf lists the file, COPY puts it on the stick, CLEAR empties the shelf |
+| 4 | Put a .gpx file from a phone or a watch on the stick, then `GPX USB0:<file>.gpx` | points, distance in km, climb in m, time and pace; compare with the app it came from |
+| 5 | `STREETS "Knez Mihailova ulica 12 i Main Street 5"` | two addresses, each with an OpenStreetMap link |
+| 6 | Save an RSS feed as a file on the stick (in the browser: Save page as… on a feed address), then `NEWS USB0:<file>.xml` | the feed's name and up to 12 titles |
+| 7 | `SPEAK Zdravo Neo` | a small robot voice through the speakers (USB or HD Audio); with `ACCESS CAPTIONS ON` the words also show |
+| 8 | `MODCHECK BOOT:bin/neodos` | *ELF 64-bit, x86_64, program*, a SHA-256, *In the system's list: yes* |
+| 9 | `QUILL LETTER USB0:dopis.md`, then `QUILL EXPORT USB0:dopis.md PDF` | an official letter with today's date; on Windows the PDF opens ready to print |
+| 10 | `QUILL MAIL USB0:dopis.md TO someone@example.org SUBJECT Proba` | USB0:dopis.eml; on Windows it opens in Outlook or Thunderbird with the text |
+| 11 | Make a small table in Excel or LibreOffice (numbers and a SUM), save as .xlsx on the stick, then `SHEET USB0:<file>.xlsx` | the table with the sum computed |
+| 12 | `SHEET USB0:<file>.xlsx SAVE USB0:nova.xlsx`, open nova.xlsx on Windows | Excel or LibreOffice opens it with the same numbers and the formula |
+| 13 | `SPELL IJEKAVSKI`, then `SPELL "mleko i reka"`, then `SPELL OBA` | it marks *mleko → mlijeko* and *reka → rijeka*; OBA accepts both again |
+| 14 | `PACK USB0:arhiva.zip DH0:`, then `DIR USB0:arhiva.zip/` and `TYPE USB0:arhiva.zip/neo.recipe` | the archive listed like a drawer; the file printed from inside |
+| 15 | `SAVER BOING`, then `SAVER TEST` | the checkered ball bounces over a grid floor; a mouse move ends it; `SAVER STARS` and `SAVER CLOCK` too; photo |
+| 16 | `SAVER 1`, then leave the PC for a minute | the saver starts by itself |
+| 17 | `TRUST ON` | a coloured stripe on the left of each title bar (blue for Neo's own windows, green for programs); `TRUST OFF` |
+| 18 | `GLYPH ON`, then `NOTIFY Proba` | a line of small dots along the top of the Bar lights up and runs for a moment |
+| 19 | `CONCERT ON`, then `RITAM kick=X...X...X...X... TEMPO=120` | while it plays the whole screen is a light show; a mouse move ends it |
+| 20 | `LOOK FOR hello-window ice`, then `hello-window` and close its window | the desk turns ICE while the program runs, then back; `LOOK FOR hello-window OFF` |
+| 21 | `VOODOO` and `SLOGAN` | a spinning wire cube and a line about the first 3D cards; a slogan of the day |
+
+Same as a list: 1) RECIPE; 2) the recipe on Windows; 3) SHELF; 4) GPX; 5) STREETS; 6) NEWS; 7) SPEAK; 8) MODCHECK; 9) QUILL LETTER; 10) QUILL MAIL; 11) SHEET reads .xlsx; 12) SHEET writes .xlsx; 13) SPELL IJEKAVSKI; 14) archive as a folder; 15) SAVER; 16) the saver by itself; 17) TRUST; 18) GLYPH; 19) CONCERT; 20) LOOK FOR; 21) VOODOO and SLOGAN.
+
+## 4ce. The animated corner, residents, sound sets, the Paper look, watts in the Meter (24 December 2026, round 10, steps 600 to 611, 620 to 624, 577b, 578b, 579b)
+
+With the ISO after S-173. **Write down your BitLocker key before the test.** About 20 minutes. Close the First steps window first so the corner under the Meter shows.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Look under the Meter (right side) with Neo Silver | a small window with the Platinum Ball moving; photo |
+| 2 | `EFFECTS FULL`, then `EFFECTS CALM`, then `EFFECTS OFF` | the ball moves quickly, then slowly, then stands still |
+| 3 | `ANIM yugo`, `ANIM spit`, `ANIM roots`, `ANIM brass`, `ANIM ql`, then `ANIM look` | each scene in turn (the pushed car, the spit, the record, cogs, QL colours), then the look's own again |
+| 4 | View › *Resident (next)* four times | Dijana on the Bar becomes a piglet, a cat, a chimpanzee, then the NB monogram; the logo at the left of the Bar follows; photo |
+| 5 | Restart Neo | the resident you picked is still there |
+| 6 | `RESIDENT dijana`, then the Roots look | Dijana with her cap is back |
+| 7 | `SOUNDSET`, then `SOUNDSET AUTO` | the six sets are listed; AUTO plays the start sound of the look on now (through USB or HD Audio sound) |
+| 8 | `SOUNDSET PLAY error ql`, `SOUNDSET PLAY mail roots`, `SOUNDSET PLAY done brass` | three different sounds: a low QL beep, a marimba, a horn |
+| 9 | With `SOUNDSET AUTO` on, type `xyzzy` | the error sound of the look's set; `SOUNDSET OFF` makes it quiet again |
+| 10 | `RITAM kick=X...X...X...X... TEMPO=120` | while it plays the corner moves in time, its frame lights on the beat and three small bars jump |
+| 11 | `OFFLINE ON`, then `OFFLINE OFF` | the whole desk turns into black on off-white paper, Dijana says so; OFF brings the look back |
+| 12 | `PAPER ON`, then `PAPER OFF` | the same Paper look by hand |
+| 13 | `CALENDAR OUT`, `CALENDAR OUT`, `CALENDAR IN`, then just `CALENDAR` | month, then year, then month again; plain CALENDAR opens at the last level |
+| 14 | Look at the Meter's *Processes* row on the Threadripper | a number of watts (for example *45 W*) before the count of processes; compare with `ENERGY` |
+
+Same as a list: 1) the corner under the Meter; 2) effects change its speed; 3) the scenes; 4) residents; 5) the resident after a restart; 6) Dijana in Roots; 7) SOUNDSET AUTO; 8) three sets; 9) the error sound; 10) the corner dances to Ritam; 11) OFFLINE with Paper; 12) PAPER by hand; 13) calendar zoom; 14) watts in the Meter.
+
+## 4cd. Ten more looks, Theme Central, the time machine of looks, Gramophone skins (24 December 2026, steps 317 to 324, 376 to 378, 381, 312, 328, 441, 439, 440, 159)
+
+With the ISO after S-173. **Write down your BitLocker key before the test.** About 25 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | View › *Choose a look…* | three columns, 27 looks, each with a small picture; photo |
+| 2 | Pick *Glass*, then `GLASS SOLID ON`, then `GLASS SOLID OFF` | the title bars take the desk's colour behind them with a light sheen; SOLID: one steady tint |
+| 3 | Pick *Retro Window*, then `RETRO 31`, `RETRO ME`, `RETRO 95` | teal desk, grey 3D windows; 3.1 and 95 a navy title, ME a navy to light blue gradient |
+| 4 | Pick *GEM Look*, then `GEM DROP ON` and move the pointer over the menu bar titles | green desk, dotted title bars; the menus drop as the pointer touches each title, without a click; `GEM DROP OFF` back to clicks |
+| 5 | Pick *Press Desk* | grey desk, white windows with a millimetre ruler under each title |
+| 6 | Pick *Lilac Pad* | lilac sky and a floor of tiles running to the horizon; photo |
+| 7 | Pick *Turbo Black*, then `TURBO 16`, then `TURBO 8` | 8-bit: black with a red grid; 16-bit: dark blue desk and chrome titles |
+| 8 | Pick *Night Cat*, then `NIGHTCAT PURPLE` | black and red-orange with heavy edges; then purple |
+| 9 | Win+L through *Soft Dock*, *Frost*, *MiNT* and *Clear Grey* | Soft Dock light and blue, Frost dark glass, MiNT grey 3D with a blue title; Clear Grey's titles are light at the top with a green-grey line |
+| 10 | View › *Theme Central*, click chips in two rows, then *Save* | the colours change at once; Neo DOS writes DH0:central.theme; *Back* returns to the look before; `THEME LOAD DH0:central.theme` brings yours back |
+| 11 | View › *Time machine of looks*, click *1985 GEM*, then `ERA 2007` | the desk turns into GEM, then into Glass; Dijana names each |
+| 12 | `GRAMOPHONE SKIN cdtv`, click the disc | the Gramophone shows a black player with a compact disc; it turns, and a small visualisation plays beside *Plays* |
+| 13 | ICE Look and Workbench with the Gramophone playing (`GRAMOPHONE SKIN look`) | ICE: green and red bars on black; Workbench: copper colour bands |
+| 14 | `ACCESS CAPTIONS ON`, then `CLASH` and `BASIC BEEP 200, 440` | a notification with the sound in words for each |
+
+Same as a list: 1) chooser in three columns; 2) Glass; 3) Retro Window; 4) GEM and menus on touch; 5) Press Desk; 6) Lilac Pad; 7) Turbo Black; 8) Night Cat; 9) Soft Dock, Frost, MiNT, Clear Grey; 10) Theme Central; 11) time machine; 12) CD skin; 13) visualisation; 14) captions
+
+## 4cc. Nine new looks, the look chooser, your own pointer, larger screen and text, the reader line, the Time Traveller's car, Help feedback, Quill export (23 December 2026, steps 304 to 309, 285, 316, 267, 370, 371, 155 to 158, 365, 369, 194, 195, 197)
+
+Do list 4ca first (About must show this build). Start the installed Neo updated with the new files (INSTALL UPDATE, or Neo menu › Update Neo from a flash stick) and plug in a FAT32 or exFAT stick. **Write down your BitLocker key before the test** (Windows started from the Neo menu can ask for it). Takes about 30 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | View › *Choose a look…* | two columns of looks (17), each with a small live picture of a desk and a window in its colours; photo |
+| 2 | Pick *Spectrum* (or `SETENV SAVE look spectrum`) | a cyan border round the desk, window titles with four coloured stripes; Dijana says *Try CLASH* |
+| 3 | `CLASH` | for a few seconds the border shows the tape loading stripes and the colours of the desk clash in squares, then it calms down |
+| 4 | Win+L several times | after Contrast come Ambient, AmigaOS 4, Workbench (a woven desk), AROS, Gold Cabinet, GEOS (dotted desk, lined titles), Spectrum, SymbOS, Grey Office 2000, then back to Neo Silver; Dijana names each one |
+| 5 | ICE Look, then `ICE STIPPLE ON` | the desk gets the QL dot pattern; the pointer is green with a dark edge; `ICE STIPPLE OFF` takes the dots away |
+| 6 | `POINTER THEME OFF`, then `POINTER THEME ON` | OFF: the white arrow in every look; ON: the pointer again in the look's colours (gold in Gold Cabinet, orange in Workbench) |
+| 7 | View › *Pointer editor* | a grid of 12 x 19 cells and the pointer at 1x, 2x, 3x; a click turns a cell clear, edge, body; *Save* and the new pointer moves on the desk; photo |
+| 8 | Restart Neo, then `POINTER SHOW`, then `POINTER RESET` | your pointer is back after the start; SHOW prints its grid and a POINTER SAVE line; RESET brings the drawn arrow back |
+| 9 | `ACCESS SCALE 150`, then `ACCESS SCALE 300`, then `ACCESS SCALE 100` | at 150 everything (windows, text, Bar, Dijana) is half again as large; 300 is cut to what the screen allows (180 % on 1920 x 1080) and Dijana says so; 100 back to normal |
+| 10 | `ACCESS READER ON`, move the pointer over the Bar, a window, the clock, Dijana | a line at the bottom names what is under the pointer (*Bar: Neo DOS*, *Clock*, ...); `ACCESS READER OFF` hides it |
+| 11 | `ACCESS TEXT 2`, then `ACCESS TEXT 1` | Neo DOS letters twice as large (fewer columns), then normal again |
+| 12 | `ACCESS LARGE ON`, then `ACCESS LARGE OFF` | ON: scale, text and pointer all large in one go; OFF: your earlier settings come back |
+| 13 | `BACKUP DH0:` (a stick in: `BACKUP DH0: TO USB0:`) | while it writes a small car drives across the bottom of the screen; with View › Effects › Off it still shows, but calmly |
+| 14 | Help › *Help for the system*, open a topic, click *Nije pomoglo · Did not help* | Dijana thanks you; `HELP FEEDBACK` lists that topic with the date; `HELP REVIEW` prints the review list |
+| 15 | `QUILL NEW usb0:probni.md`, then `QUILL VIEW usb0:probni.md` | a new Markdown file with a heading, bold text and a list; VIEW shows it formatted, the marks gone |
+| 16 | `QUILL EXPORT usb0:probni.md PDF`, `… EPUB`, `… HTML` | three files on the stick; on Windows the PDF opens in the browser (A4, page number), the HTML in the browser, the EPUB in any e-book app (also on a phone); photo |
+| 17 | `QUILL MODE usb0:probni.md HTML` | a new probni.html beside it; the .md stays |
+
+Same as a list: 1) the chooser in two columns; 2) Spectrum; 3) CLASH; 4) Win+L through the new looks; 5) ICE stipple and green pointer; 6) POINTER THEME; 7) the pointer editor; 8) your pointer after a restart; 9) ACCESS SCALE; 10) the reader line; 11) ACCESS TEXT; 12) ACCESS LARGE; 13) the car during BACKUP; 14) Did not help; 15) QUILL NEW and VIEW; 16) PDF, EPUB, HTML; 17) QUILL MODE
+
+## 4cb. Quick panel, undo and redo, one search, What now?, settings of this program, three pages, flip clock and dial, fewer animations, the Starke look, speed budget, Bar clock in your time zone, no more "Lite" (23 December 2026, steps 919, 920, 921, 922, 923, 991, 992, 993, 996, 998)
+
+Start the installed Neo updated with the new files (INSTALL UPDATE, or Neo menu › Update Neo from a flash stick). First check Neo menu › About: the build date must be 23 December 2026 or later, otherwise the update did not reach the disk. Takes about 20 minutes. **Write your BitLocker recovery key down before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Restart and watch the start menu (GRUB and the Neo loader) | No entry or title says *Lite*; the entries say *Neo Boing Platinum OS* |
+| 2 | Click the small button next to the Bar's clock, then **Win+A** | The Quick panel opens and closes: Wi-Fi, Bluetooth, sound, mute, Do not disturb, look, language, Cyrillic/Latin, effects; a click on the clock itself still shows the date |
+| 3 | `QUICK mute on`, `QUICK dnd on`, then `NOTIFY test` | *Mute: on*, *Do not disturb: on*; the notification does not pop up; `QUICK dnd off` brings them back |
+| 4 | `RENAME RAM:a RAM:b` (make `RAM:a` first with `ECHO >RAM:a hi`), then **Win+U** on the desk, then **Win+R** | Undo gives the old name back, redo the new one; `UNDO LIST` shows the steps |
+| 5 | `SETENV SAVE look ice`, then `UNDO` | The look goes back to the one before |
+| 6 | **Win+Space**, type `pristupacnost` (no diacritics), Enter | `FIND ALL` shows the Accessibility settings, the help topic and the commands; the same with `приступачност` |
+| 7 | `TYPE RAM:nema`, then `WHATNOW` and `WHATNOW DO` | One calm sentence (*The file is not there*) and one suggested action, which `WHATNOW DO` runs |
+| 8 | Open Gramophone, right-click its title bar › *Settings of this program*, then **Win+,** (comma) | Both open the Gramophone settings (`PREFS HERE Gramophone`) |
+| 9 | `DESK PAGES 3`, `DESKPAGE 1`, `DESKPAGE 3`, click the page strip | A strip *Work · Favourites · Play* on the desk; the page changes with a click and the command; `DESK PAGES 1` takes it away |
+| 10 | `CLOCK DIGITAL`, `METER GAUGES ON`, open Meter | The clock tile shows a flip clock; Meter shows a dial for the processor; `CLOCK ANALOG` and `METER GAUGES OFF` go back |
+| 11 | `EFFECTS`, `EFFECTS MORE`, open and close a window, `EFFECTS FEWER` | *Animations: fewer* by default; with MORE the motion is longer and livelier; FEWER is calm and short |
+| 12 | **Win+L** until the *Starke* look comes, or `SETENV SAVE look starke` | White with strong red, bold type, flat; restart: the look stays |
+| 13 | `TZ Europe/Belgrade`, look at the Bar's clock | The Bar shows local time (an hour ahead of UTC in winter); the date line says *(local)* |
+| 14 | `SPEED`, then `SPEED BUDGET` | The start times from this start (kernel, desk, prompt) next to the limits; *within budget* or which one is over; photo |
+| 15 | `INSTALL GROUPS` | The choice says *Small*, nowhere *Lite* |
+
+Same as a list: 1) No entry or title says Lite; 2) The Quick panel opens and closes: Wi-Fi, Bluetooth, sound, mute, Do not disturb, look, language, Cyrillic/Latin, effects; 3) Mute: on, Do not disturb: on; 4) Undo gives the old name back, redo the new one; 5) The look goes back to the one before; 6) `FIND ALL` shows the Accessibility settings, the help topic and the commands; 7) One calm sentence (The file is not there) and one suggested action, which `WHATNOW DO` runs; 8) Both open the Gramophone settings (`PREFS HERE Gramophone`); 9) A strip Work · Favourites · Play on the desk; 10) The clock tile shows a flip clock; 11) Animations: fewer by default; 12) White with strong red, bold type, flat; 13) The Bar shows local time (an hour ahead of UTC in winter); 14) The start times from this start (kernel, desk, prompt) next to the limits; 15) The choice says Small, nowhere Lite.
+## 4ca. Fixes from the S-172 test (23 December 2026)
+
+**First check which Neo is on the disk.** In the test photos About says *test build 2026-12-17, d182127*: that is a build from before S-172, so the USB sound (step 689) and Dijana's welcome (step 899) have not reached your disk yet, and list 4bz has not been tried. Update Neo with the new files (`INSTALL UPDATE`, or Neo menu › *Update Neo from a flash stick*), then this list. **Write your BitLocker recovery key down before the test.** Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Neo menu › *About* | *test build* with this ISO's date and code, not *2026-12-17, d182127*; photo |
+| 2 | Left Alt + Shift, then let go of both | the layout on the Bar changes when you let go (no longer as soon as you press) |
+| 3 | Shift + left Alt + right Alt, hold 2 seconds, let go | a warm restart; the keyboard layout stays the same (before, Shift+Alt+Alt changed the layout) |
+| 4 | Ctrl+Alt+Del (the Del above the arrows), hold 2 seconds, let go | Neo saves the state and restarts; a short press does nothing on purpose (step 697); if not: `BOOTLOG keys`, photo |
+| 5 | Look at the Meter, row DISK | used / total for the Neo partition: the total is the partition's size (about 230 GB on your disk), no longer 458.8/685.1 |
+| 6 | Click X on Neo DOS | Neo DOS closes (it keeps running as the system's shell); Neo menu › Neo DOS opens it again (changed in 4ds) |
+| 7 | The *Ја волим Србију* look, then Neo Silver; and language ENG | Dijana's sentence *…на ћирилици, бре.* is whole inside the bubble; the bubble is as wide as its text, longer sentences take two lines |
+| 8 | Two quick clicks on **Neo DOS's button on the Bar at the bottom** (not inside the window) | the window comes to the front and fills the desk; two clicks again put it back |
+| 9 | At the top *View › Language* | the language changes (the item is in the *View* menu, once called Look) |
+| 10 | Drag Neo DOS by its title bar to the left edge of the screen and let go | the window takes the left half; if it covers the whole screen again and goes past it, Win+Shift+P (picture to the stick) and `BOOTLOG` |
+| 11 | Look at the menu bar's right end | the language button (**S·E**, ENG, SRP, СРП) is there now, apart from the keyboard layout (US/SR/СР) on the Bar below; a click changes the language as before |
+| 12 | Neo menu › *Caretaker* | no *idle* row any more; at the bottom *Processor in use: N %* (near 0 % when quiet) |
+
+Same as a list: 1) About shows the new build; 2) Alt+Shift changes the layout on letting go; 3) Shift+Alt+Alt held 2 s restarts without changing the layout; 4) Ctrl+Alt+Del held 2 s; 5) DISK shows the Neo partition; 6) X on Neo DOS and Dijana's explanation; 7) the whole text in the bubble; 8) double click on the Bar button; 9) View › Language; 10) a window at the left edge takes half; 11) the language at the top right; 12) Caretaker shows the processor's use.
+
+## 4bz. USB sound, testing with notes on a stick, screen pictures by key, Dijana's welcome and log off, calendar, energy, Offline day, spelling, sheet, Neo BASIC (18 December 2026, steps 689, 691, 898, 899, 900, 274, 218, 215, 578, 579, 577, 759, 761, 258, 260, 263, 264, 265, 503, 235)
+
+Start the installed Neo updated with the new files (INSTALL UPDATE, or Neo menu › Update Neo from a flash stick). Plug in a FAT32 or exFAT USB stick first: the results and the pictures go there. Plug the board's USB sound (Realtek ALC1220-VB on the WRX80) or any USB headset in as usual. Takes about 25 minutes. **Write your BitLocker recovery key down before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `USB`, then `SOUND` | A line *USB sound (USB Audio Class, played by Neo: step 689)* for the sound device; `SOUND` names the USB card with UAC 1 or 2, channels, bits and rate; photo of both |
+| 2 | `SOUND TEST`, `SOUND TEST LEFT`, `FRULA` | You hear the chime, then only the left side, then the frula, from the USB sound; if not: `SOUND WHY` and `BOOTLOG usb` (photo) |
+| 3 | `TALAS OPEN samples:rege-ritam-75.wav`, then `TALAS PLAY` | The beat plays through the USB sound |
+| 4 | `TESTER KRENI` (EN `TESTER GO`): P, F with a comment, S, then Q | Task by task with your comment kept; at the end *Written to USB0:tester-results.txt* and *.md*; open the TXT on Windows: one line per task with your note and the total |
+| 5 | `TESTER PASS 3 radi`, `TESTER NOTE 4 nisam stigao`, `TESTER EXPORT` | *Note for 4: ...*; the files on the stick are refreshed |
+| 6 | Press **Win+Shift+P** on the desk | Dijana says where the picture went: *USB0:t/grab-NNN.bmp*; on Windows the BMP opens and shows the desk |
+| 7 | **Win+Shift+R**, wait 10 s, **Win+Shift+R** again | A recording starts, then stops; the frames are on the stick |
+| 8 | `GRAB TO DH0`, Win+Shift+P, `GRAB TO AUTO` | The picture goes to DH0:t/ while set; AUTO goes back to USB0: first |
+| 9 | Restart Neo | At the start Dijana's welcome for two seconds (*Dobar dan! Dijana te čeka.* by the hour); the first window says *Hi! I am Dijana...* with the keys, no more words about the kernel |
+| 10 | Neo menu › *Log off…* (or `ODJAVA`) | *Logging off. See you soon!* with Dijana, then the lock screen; Enter (or your PIN) opens it and Dijana says hello again |
+| 11 | `GOODBYE OFF`, restart, then `GOODBYE ON` | No welcome while off; back when on |
+| 12 | `KALENDAR`, `KALENDAR GODINA`, `PRAZNICI 2027` | This month with today in brackets and holidays starred, working days; the year with working days per month; Orthodox Easter 2027 on 2 May, Labour Day moved to 4 May |
+| 13 | `ENERGIJA`, then `ENERGIJA CENA 9,5` and `ENERGIJA 5` | On the Threadripper: *The processor draws now: NN.N W (AMD RAPL...)* and the cost of a month at your price; photo |
+| 14 | `BEZMREZE ON`, `NTP`, `NOTIFY zdravo`, `BEZMREZE OFF` | NTP waits (*Offline day: the network rests*), NOTIFY keeps quiet; after OFF both work |
+| 15 | Write a text with *neznam* and *predpostavka* (WRITE or a stick file), `PRAVOPIS <file>`, then `PRAVOPIS <file> ISPRAVI` | Both found with the right form; the file corrected, the old one as .old |
+| 16 | A CSV from Excel with `;` and a formula cell `=SUM(B2:B4)` on the stick, `TABLICA usb0:<file>.csv` | The table with the sum to the para; `TABLICA ... SAVE usb0:out.csv` opens in Excel with values |
+| 17 | `BASIC DIM A(3) : A(2) = 5 : MAT PRINT A`, `BASIC BEEP 300, 440` | *0 0 5 0*; a short beep from the USB sound |
+| 18 | A Neo BASIC program on the stick with `DEFine PROCedure`, `REPeat ... EXIT`, `OPEN_NEW #1` and `PRINT #1`; then `BASIC RENUM usb0:<file> 100 10` | It runs and writes its file; RENUM numbers it anew with the GOTOs changed |
+| 19 | `DIR DH0: > usb0:dir.txt`, `DIR DH0: \| GREP s`, `CLIPS` | The list in the file, the filtered lines, the last clips |
+| 20 | `DISC MOUNT <an .iso on the stick>`, `DIR CD0:`, `EJECT` | The disc image as CD0:, its files, then ejected |
+| 21 | Start menu of the installed disk | A new row *Neo, Minimum profile (when a start goes wrong)* |
+| 22 | `STARTUP` | Each start script with *ran, N ms* |
+
+Same as a list: 1) USB sound found; 2) chime, left, frula; 3) Talas on USB; 4) TESTER KRENI to the stick; 5) PASS, NOTE, EXPORT; 6) Win+Shift+P; 7) Win+Shift+R; 8) GRAB TO; 9) welcome at start; 10) Log off; 11) GOODBYE OFF; 12) calendar; 13) energy; 14) Offline day; 15) spelling; 16) sheet; 17) arrays and BEEP; 18) procedures, files, RENUM; 19) > and |, CLIPS; 20) CD0:; 21) Minimum in the start menu; 22) start times.
+
+## 4by. Page protection, the PC's level, Neo Zen, start-up lines, cleaning, the eggs, Neo BASIC (17 December 2026, steps 497, 498, 500, 501, 503, 401 to 404, 408, 390, 391, 840, 417, 585, 273, 235, 255, 259, 261)
+
+Start the installed Neo updated with the new files. Takes about 15 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `PROFILE` | A line *Page protection: NX on, global kernel pages on, SMEP on, UMIP on, SMAP not yet; 1 GiB pages: N in use*; on the Threadripper all four *on* and about 60 GiB pages; photo |
+| 2 | Use the desk for a few minutes (windows, Neo DOS, Gramophone) | Nothing stops or freezes that worked before; if something does, start once with `neo.noprotect` (boot menu, `e`) and tell what changed |
+| 3 | `LEVEL` (SR `NIVO`) | A line per part (Processor, Memory, Storage, Graphics, Screen) with Minimum, Optimal or Maximum; on the Threadripper: Processor Maximum, Memory Maximum, Storage Optimal, Graphics Minimum (no GPU driver yet), Screen Optimal; photo |
+| 4 | `LEVEL SET gfx opt`, `LEVEL`, then `LEVEL SET all auto` | Graphics shows *Optimal (set)*, then goes back |
+| 5 | `LEVEL CHECK`, restart, then `LEVEL CHECK` again | First *The hardware is remembered*, then *The hardware is the same as last time* |
+| 6 | Boot menu (from the stick): *Neo Boing Platinum OS: Minimum profile (effects off, this once)* | Neo DOS says *The Minimum profile for this start*; no effects; the next normal start has them back |
+| 7 | The boot screen, a few starts | Now and then a Neo Zen line (*Neo Zen 3: the user is in control.*) or *Retro but future ready.*; `ZEN` lists the ten lines |
+| 8 | Neo menu › About | Under the version: *Retro but future ready* (SR *Retro, ali spreman za budućnost*) |
+| 9 | `TASKS GROUPS` | *System*, *Yours* and *Background* with tasks and processor time |
+| 10 | `STARTUP ADD echo zdravo`, `STARTUP LIST`, `STARTUP OFF 1`, restart, `STARTUP ON 1` | The line is listed; when off it does not run at start; on again it does |
+| 11 | `CLEAN`, then `CLEAN DO` | A list with sizes first, nothing removed; then *Removed: N files* |
+| 12 | `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA ver`, `ROBI`, `PLAN`, `MEGABIT`, `SPUTNIK` | Each plays in Neo DOS; SAMOUPRAVA approves and runs `VER` |
+| 13 | `BASIC PRINT INSTR("Đurđevdan","đ"); VAL("41")+1` and a program with `ON ERROR GOTO` (docs/NEO-BASIC) | *442*; the error is caught, `ERR`, `ERL`, `ERR$` and `RESUME NEXT` work |
+| 14 | Menu bar: *This PC's level*, *What runs at start*, *Caretaker › Cleaning*, *Task groups*, *Neo Zen*; `PREFS FIND level` | Each runs; Prefs show the level row |
+
+Same as a list: 1) PROFILE page protection; 2) everyday use; 3) LEVEL; 4) LEVEL SET; 5) LEVEL CHECK; 6) Minimum profile in the boot menu; 7) Zen lines at start; 8) the motto in About; 9) TASKS GROUPS; 10) STARTUP editor; 11) CLEAN; 12) the eggs; 13) Neo BASIC; 14) menus and Prefs.
+
+## 4bx. Fonts, the sound map, Wi-Fi and airplane mode, photocopies from scans, soft window edges (17 December 2026, steps 631, 887, 626, 753, 696)
+
+Start the installed Neo updated with the new files. Takes about 10 minutes. For row 1 put a TrueType font from Windows (for example `C:\Windows\Fonts\arial.ttf`) on a FAT32 stick.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `MOUNT`, then `FONTS USB0:arial.ttf` (SR `FONTOVI`) | *Arial Regular, outlines, N glyphs, ... KB* and *Has every Serbian letter, Latin and Cyrillic.* (or the letters it misses) |
+| 2 | `SOUND MAP` | *Sound map (Settings › Sound › Map):*, a line per program with a wire to card 1 and its name |
+| 3 | `SOUND MAP ritam 2`, `SOUND MAP SAVE pesma`, `SOUND MAP ritam 1`, `SOUND MAP LOAD pesma` | Ritam 8 moves to card 2 and comes back with the saved project (needs two cards, for example the onboard and a USB one) |
+| 4 | `WIFI` | *Wi-Fi adapters:* with the card's name if the board has Wi-Fi (*... found; its driver comes in step 625*), else *No Wi-Fi adapter*; *Airplane mode: off*; photo |
+| 5 | `WIFI AIRPLANE ON`, restart, `WIFI`, then `WIFI AIRPLANE OFF` | *Airplane mode: on* stays after the restart |
+| 6 | Copy a JPEG photo of a document (for example a phone photo of an ID card front and back) to the stick, then `COPY PRT: USB0:front.jpg USB0:back.jpg IDCARD` | *COPY: ID card, front and back on one page (A4, 1 cop.) written to RAM:copy.pcl (N bytes of PCL).* |
+| 7 | `COPY PRT: USB0:front.jpg TWOUP` and `COPY PRT: USB0:front.jpg DARKER COPIES 2 TO RAM:c.pcl` | *TWOUP and IDCARD need two scans*; the second is written with *darker, ... 2 cop.* |
+| 8 | View › Effects › Full, open two windows | Rounded windows now have a soft light edge inside the top and left and a dark one inside the right and bottom; photo |
+| 9 | The menu bar menu with *Fonts (FONTS)*, *Network › Wi-Fi (WIFI)*, *Gramophone › Sound map*; `PREFS` | Neo DOS runs each; Prefs list *Fonts*, *Wi-Fi and airplane mode*, *Sound map* |
+
+Same as a list: 1) FONTS on a Windows font; 2) SOUND MAP; 3) move a wire, SAVE and LOAD; 4) WIFI; 5) airplane mode after a restart; 6) ID card copy; 7) TWOUP and DARKER; 8) soft window edges; 9) menus and Prefs.
+
+## 4bw. Partition table rescue (17 December 2026, step 364)
+
+Start Neo **from the stick** (the ISO). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Use a FAT32 stick for the saved table. Takes about 10 minutes. Only `CHECK` and `SAVE` are needed on your PC; `REPAIR` and `RESTORE` write the table, so try them only on a spare disk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `PART`, then `RESCUE GPT CHECK nvme` (SR `SPAS GPT PROVERI nvme`) | *GPT on NVME: ... sectors*, *First copy (start of the disk): good*, *Backup copy (end of the disk): good*, *Both copies are good and the same.*; photo |
+| 2 | `MOUNT`, then `RESCUE GPT SAVE nvme USB0:gpt-nvme.neogpt` | *The partition table of NVME (N partitions, disk ...) is saved in USB0:gpt-nvme.neogpt*; on Windows the file is about 17 KB |
+| 3 | `RESCUE GPT REPAIR nvme` (no confirmation) | Two red lines *!! This writes the disk's partition table...* and nothing is written |
+| 4 | Menu bar › Tools › *Partition table rescue (RESCUE)* | Neo DOS runs `RESCUE GPT CHECK nvme` |
+| 5 | (spare disk only) `RESCUE GPT RESTORE <disk> USB0:gpt-<disk>.neogpt YES <disk>` | *The partition table of ... is back as saved*; with the file of another disk: *... wrong disk* |
+
+Same as a list: 1) RESCUE GPT CHECK; 2) SAVE to a stick; 3) REPAIR without confirmation writes nothing; 4) the menu item; 5) RESTORE on a spare disk only.
+
+## 4bv. Printing without drivers: PCL XL, IPP, printer status, scanning (17 December 2026, steps 630, 711, 721, 751, 752)
+
+Start the installed Neo updated with the new files. Takes about 15 minutes. Sending to the printer itself comes in the next part, so the jobs are written to files; on Windows you can send a file to a printer to check it.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `PRINT TEST TO RAM:t.pxl XL` | *PRINT: 1 pages of the test page ... written to RAM:t.pxl (N bytes of PCL XL)* |
+| 2 | `PRINT TEST TO RAM:t.pwg IPP` | *... (N bytes of IPP and PWG raster)*; this is the format of the HP LaserJet MFP M139-M142 |
+| 3 | Plug in the M139-M142 (or another printer) by USB, then `PRINTERS` and `USB` | The printer with its Device ID; `USB` says *printer, IPP over USB (driverless)* for the M139-M142; photo |
+| 4 | `WRITE RAM:s.txt CODE=41000`, then `PRINTSTATUS RAM:s.txt` | *Printer (PJL): stopped, needs you* and *Out of paper: put paper in the tray.* |
+| 5 | `SCAN JOB TO RAM:j.xml COLOR PDF`, then `TYPE RAM:j.xml` | *an eSCL scan job (300 dpi, colour, PDF) written to RAM:j.xml*; the XML Neo will send to the scanner |
+| 6 | Menu bar › View › *Printers › Test page (PCL XL)*, *(IPP)*, *Status* | Neo DOS runs each |
+| 7 | (optional, on Windows) copy `t.pxl` to a stick and send it to a PCL 6 LaserJet (`copy /b t.pxl \\localhost\<shared printer>`) | The Serbian test page with č, ć, đ and Cyrillic; photo |
+
+Same as a list: 1) PCL XL file; 2) IPP file; 3) USB printer named; 4) PRINTSTATUS; 5) SCAN JOB; 6) menu items; 7) optional print from Windows.
+
+## 4bu. Tuned for this PC: processor, graphics card, HDR (17 December 2026, steps 629, 633, 634)
+
+Start the installed Neo updated with the new files. Takes about 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `PROFILE` (or Menu bar › View › *Processor profile*) | *CPU family 0x17, model 0x31 ...: AMD Zen 2 (Ryzen 3000/4000, Threadripper 3000, EPYC Rome)* and *x86-64 level: v3; tuned: v3 build; 4-core CCX ...*; photo |
+| 2 | `GFX CARD` (or View › *Graphics card profile*) | *Card: 8086:e20b Intel Arc B580*, *Family: Intel Xe2 (Battlemage)*, the best mode, 10 bits, HDR, AV1, *Resizable BAR: used when it is on in the BIOS*; photo |
+| 3 | `GFX EDID`, then `GFX` | With an HDR monitor a line *HDR: PQ (HDR10) ..., up to N nits, BT.2020 colours*; without one no HDR line |
+| 4 | `BOOTLOG HDR` | *Self-test: HDR from the EDID ok (PQ true, HLG true, 603 nits, BT.2020 true)* |
+
+Same as a list: 1) PROFILE with Zen 2 and v3; 2) GFX CARD with Arc B580; 3) HDR line from the monitor; 4) the HDR self-test.
+
+## 4bt. Camera, Knowledge Library, the Treasury shelf (17 December 2026, steps 738, 741, 748, 879)
+
+Start the installed Neo updated with the new files. Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Plug in a USB webcam, then `CAMERA` (SR `KAMERA`) | Its line *webcam (USB Video Class ...)*, *The picture comes with the UVC driver*, *The camera is off for every program.* |
+| 2 | `CAMERA ALLOW snaps`, `CAMERA`, `CAMERA DENY snaps` | *May use the camera: snaps*, then *snaps may not use the camera any more.*; the list stays after a restart |
+| 3 | `KNOW BOOT:tools/neo-znanje.zim` (SR `ZNANJE`) | *ZIM 6.1, N entries*, *Main page: Neo: programi i priručnik* |
+| 4 | `KNOW BOOT:tools/neo-znanje.zim FIND kalk`, then `... READ Renewal` | *Kalkulator* found; the Renewal page as text |
+| 5 | (optional) a Kiwix ZIM from download.kiwix.org on a stick: `KNOW USB0:<name>.zim` and `FIND` | Its size and titles found; `READ` says *compressed with zstd (the decoder comes next)* |
+| 6 | `TREASURY` (SR `RIZNICA`), `TREASURY ADD office`, `TREASURY`, `TREASURY REMOVE office` | The shelf with *[Installed]* and *[Add]*; Office moves between them; Basics cannot be removed |
+| 7 | Menu bar › View › *Camera and permissions*, *Knowledge Library*; `PREFS privacy`, `PREFS devices` | Each runs; Prefs show *Camera: who may use it* and *Printer status* |
+
+Same as a list: 1) webcam named; 2) CAMERA ALLOW and DENY; 3) KNOW; 4) FIND and READ; 5) a real Kiwix file; 6) TREASURY shelf; 7) menus and Prefs.
+
+## 4bs. Report a bug from the Grim Reaper, menus in columns, ZIP with compression (17 December 2026, steps 772, 813)
+
+Start the installed Neo updated with the new files. Takes about 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RUN crash` | The Grim Reaper window with five buttons; *Report* types `BUGREPORT Guru Meditation #... crash` and the report is in RAM:bug-report.txt |
+| 2 | Open the first menu of the menu bar (the long one) | It shows in columns and every item can be clicked, also the last ones (before, they went past the bottom of the screen) |
+| 3 | `PACK RAM:t.zip BOOT:s/`, `ZIP LIST RAM:t.zip` | The file packed with *deflate* (smaller than before); on Windows the ZIP opens |
+
+Same as a list: 1) Report button; 2) long menus in columns; 3) ZIP with deflate.
+
+## 4br. Renewal: what an update brings, a differential update, going back (17 December 2026, steps 279, 280, 342)
+
+Start the **installed** Neo. **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Put the new `neo-update.tar` (or `neo-update-delta.tar`) on a FAT32 stick. Takes about 15 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `MOUNT`, then `RENEWAL` (SR `OBNOVA`) | *Renewal*, *Installed on nvme: ...*, *Running now: ...*, *File: USB0:neo-update...*, *New version*, *What is new* (a few lines), then a line per file: *same* or *changes* with its size |
+| 2 | Neo menu › *Renewal (what an update brings)* | Neo DOS runs `RENEWAL` |
+| 3 | `RENEWAL DO` (or Neo menu › *Renewal › Update*) | The files updated; with the delta file *... built from the installed one: N KiB carried instead of M KiB*; *The earlier version is kept beside it (prev-*)* |
+| 4 | Restart from the disk | The new build in `VER`; your files and settings are there |
+| 5 | `RENEWAL` again | *Earlier version kept to go back to*, and *The installed Neo is already this version* |
+| 6 | `RENEWAL BACK` (or `INSTALL BACK nvme`, Neo menu › *Renewal › Go back*) | *Going back to: ...*, *Read back: every file's SHA-256 matches*, *Neo on nvme is back at the earlier version* |
+| 7 | Restart from the disk | The earlier build in `VER`; `RENEWAL BACK` again goes forward |
+
+Same as a list: 1) RENEWAL shows the update; 2) menu item; 3) RENEWAL DO; 4) restart; 5) already this version; 6) RENEWAL BACK; 7) restart, earlier build.
+
+## 4bq. The lock screen, the clipboard, the real-time allocator (17 December 2026, steps 768, 771, 777)
+
+Start the installed Neo updated with the new files (4br). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Press **Win+Shift+L** | The lock screen: the clock, Dijana asleep, *Press Enter*; Enter opens it (no PIN set yet) |
+| 2 | `LOCK PIN 2468` (SR `ZAKLJUCAJ`), then Win+Shift+L | Dots for each digit typed; a wrong PIN says how many tries; 2468 and Enter opens |
+| 3 | Five wrong PINs | *Wait 30 s*; the keys do nothing until then |
+| 4 | `LOCK STATE`, `LOCK PIN OFF` | *Screen: open; PIN: set*, then *The PIN is gone* |
+| 5 | In the Neo DOS window click a line, click another line | The lines are marked; Ctrl+V types them at the prompt |
+| 6 | `CLIP Zdravo, ljubav i Džem`, `CLIP CYRILLIC`, `CLIP LATIN` (SR `OSTAVA`) | *Здраво, љубав и Џем*, then the Latin again |
+| 7 | `DIR BOOT:`, then `CLIP LAST`, `CLIP SAVE RAM:dir.txt`, `TYPE RAM:dir.txt` | The whole listing in the file |
+| 8 | `BOOTLOG TLSF` | *Self-test: TLSF real-time allocator ok (512 blocks x 8 rounds ...)* with the worst times; photo |
+
+Same as a list: 1) Win+Shift+L; 2) PIN; 3) five wrong tries; 4) LOCK STATE and PIN OFF; 5) select lines and Ctrl+V; 6) CLIP in both scripts; 7) CLIP LAST and SAVE; 8) TLSF self-test line.
+
+## 4bp. F1 help, JPEG photos, DreamCatcher Notes (17 December 2026, steps 733, 739, 821)
+
+Copy two or three photos from your phone or camera (JPEG, under 16 MB) to a stick. Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Open the Calculator, press **F1** | Neo DOS comes forward with the Calculator's short help |
+| 2 | `HELP PROGRAMS`, then Help › *This program (F1)* | The list of program help pages; the help of the window in front |
+| 3 | `JPEG TEST` | *mean difference from libjpeg ... (OK)*, *Thumbnail: 64 x 48 (OK)*, *Half a file: refused (OK)* |
+| 4 | `MOUNT`, `JPEG USB0:<photo>.jpg` | Its size, *4:2:0*, *baseline*, *The whole picture reads, decoded in N ms*; a progressive photo says *progressive JPEG (comes later)* |
+| 5 | `JPEG USB0:<photo>.jpg TO DH0:photo.qoi`, then `THUMB DH0:photo.qoi` and `THUMB USB0:<photo>.jpg` | *Written as QOI*, then two thumbnails |
+| 6 | `DRAWER USB0:` | Photos under 2 MB show as small pictures (larger ones as icons, for now) |
+| 7 | Press **Win+D** anywhere, type *Kupi hleb*, Enter | Neo DOS with `note ` typed; *Note 1 is in the Inbox* |
+| 8 | `NOTE Позови Ђорђа`, `NOTE TASK 1`, `NOTE DONE 1`, `NOTE FIND djordja`, `NOTE LIST` (SR `ZABELEZI`) | The Cyrillic note found by *djordja*; *[x] Kupi hleb* |
+| 9 | Neo menu › *DreamCatcher › Notes (Win+D)* | Neo DOS runs `NOTE LIST` |
+
+Same as a list: 1) F1; 2) HELP PROGRAMS; 3) JPEG TEST; 4) your photo; 5) to QOI and thumbnails; 6) Drawer; 7) Win+D; 8) notes, tasks, find; 9) menu item.
+
+## 4bo. Printing to an HP LaserJet: what the printer is, the Serbian test page (17 December 2026, first parts of steps 708, 709, 710)
+
+Your **HP LaserJet MFP M139-M142** by USB cable. Takes about 10 minutes. Note: this model is most likely *driverless* (PWG raster, URF, PCLm), so Neo cannot print to it yet (IPP Everywhere, step 241); this test is about finding it.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Printer on, USB in, then start Neo; `BOOTLOG printer` | *USB port N: printer, Device ID: MFG:HP;MDL:...;CMD:...*; photo of the line |
+| 2 | `PRINTERS` (SR `STAMPACI`) | Your printer, *bidirectional* or *IPP over USB*, its languages, *In the LaserJet table: MFP M14x*, *Takes: driverless ...*; photo |
+| 3 | `PRINTERS ID MFG:HP;MDL:LaserJet Pro M404dn;CMD:PCL,PJL,PCLXL;` | *Takes: PCL 5e and PCL 6 with PJL: Neo prints by itself* |
+| 4 | `PRINT TEST TO DH0:probna.pcl` (SR `STAMPAJ PROBA U ...`), `PRINT TEST TO DH0:test.pcl EN` | *1 pages of the test page ... written* |
+| 5 | Copy `probna.pcl` to Windows; if you have any PCL LaserJet (school, office), send it raw (`copy /b probna.pcl \\computer\printer`) | One page: both scripts, *Ђурђевдан, Šećer, Džep*, a grey scale, a frame at the page's edge |
+| 6 | Neo menu › *Printers*, *Printers › Test page (PCL)* | Neo DOS runs them |
+
+Same as a list: 1) BOOTLOG printer; 2) PRINTERS; 3) PRINTERS ID; 4) PRINT TEST; 5) the page on a PCL printer, if you have one; 6) menu items.
+
+## 4bn. One file back from a backup, Serbian command names, a bug report (17 December 2026, steps 363, 814, 813)
+
+Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `BACKUP USB0:` (a stick), then change one file of yours on DH0: | The backup file |
+| 2 | `RESTORE USB0: ONLY <that file>` | *Only: ...*, one line *changed*, and the command with `ONLY` and the date to type |
+| 3 | Type that command with the date | Only that one file comes back; the return ticket is written |
+| 4 | `RESTORE USB0: PROGRAM talas` | Only Wave's settings (`envarc/talas...`) |
+| 5 | `KOMANDE` | The table: Latin, Cyrillic, English (*KOPIRAJ КОПИРАЈ COPY*) |
+| 6 | `KOPIRAJ BOOT:README U RAM:r.txt`, `ПРИКАЖИ RAM:r.txt`, `OBRISI RAM:r.txt SILOM` | Copied, shown, deleted, as COPY, TYPE, DELETE |
+| 7 | `BUGREPORT Meni se zamrzne posle F1` (SR `PRIJAVI`), `TYPE RAM:bug-report.txt` | *The bug report is in RAM:bug-report.txt and DH0:bug-report.txt*; the file has the version, CPU, last stopped program and the end of BOOTLOG, none of your files |
+| 8 | Help › *Report a bug…* | Neo DOS runs `BUGREPORT` |
+
+Same as a list: 1) BACKUP; 2) RESTORE ONLY; 3) with the date; 4) RESTORE PROGRAM; 5) KOMANDE; 6) Serbian commands; 7) BUGREPORT; 8) menu item.
+
+## 4bm. Prefs hubs and deep links, the soft shadow (17 December 2026, steps 789, 790, first part of 696)
+
+Takes about 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `PREFS HUBS` (SR `PREFS CVORISTA`) | Eight hubs: Look, Sound, Network, Language and keyboard, Screen and power, Devices, User and profiles, Privacy and security |
+| 2 | `PREFS look`, `PREFS izgled` | The Look hub's easy choices, and *More… PREFS look MORE* |
+| 3 | `PREFS look MORE` | The advanced ones unfold in the same list |
+| 4 | `PREFS look/goodbye`, `PREFS privacy/pin` | Only that setting (a deep link) |
+| 5 | Look at a window on the Silver look, then `SETENV look ice` | Silver: a soft shadow that fades out; ICE: the hard square shadow; photo of both |
+
+Same as a list: 1) PREFS HUBS; 2) a hub; 3) MORE; 4) deep links; 5) soft shadow.
+
+## 4bl. The Neo test box on Windows, the program manual (17 December 2026, steps 811, 734)
+
+On Windows 10 or 11, with QEMU for Windows installed (qemu.weilnetz.de). Takes about 15 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Unpack `neo-testbox.zip`, double-click `neo-testbox.bat` | A QEMU window, Neo's start menu, then the desk |
+| 2 | In the window: `SETENV SAVE look srbija`, close QEMU, start again | The Srbija look stays (the 2 GB disk file keeps DH0:) |
+| 3 | Open `guide/html-en/PROGRAMS.html` (or `PROGRAMS.sr.html`) | The manual of the desk and the basic programs, the same pages as F1 |
+
+Same as a list: 1) the test box starts; 2) settings stay; 3) the program manual.
+
+## 4bk. The clock from the network, time zone, ROUTE and TRACE, event scripts (17 December 2026, steps 250, 770)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). The LAN cable in (the Intel LAN of the WRX80). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `ROUTE` | Your network (for example 192.168.1.0/24), *default* your router, DNS |
+| 2 | `NSLOOKUP pool.ntp.org` | An address |
+| 3 | `NTP` | *NTP: pool.ntp.org ... UTC* and how far the clock was off (*corrected*) |
+| 4 | `TZ Europe/Belgrade`, `DATE` | The UTC line, then the local time with *CET* (in winter) |
+| 5 | `TRACE 1.1.1.1` | Your router as hop 1, more hops (some may be `*`) |
+| 6 | `ECHO echo Zdravo od starta >DH0:s/on-start`, `ECHO echo Laku noc >DH0:s/on-shutdown`, `EVENTS` | Both *has a script* |
+| 7 | Restart Neo | *Event start (DH0:s/on-start)*, then *Zdravo od starta*; on shutting down *Laku noc* before goodbye |
+| 8 | `ECHO echo Stik je tu >DH0:s/on-stick`, plug in a stick, `MOUNT USB0 USB0 1` (or as `MOUNT` shows) | After the mount, *Stik je tu* |
+| 9 | `EVENTS OFF`, restart | No event lines; `EVENTS ON` brings them back |
+| 10 | Neo › *Tools › Clock from the network (NTP)* and *Tools › Event scripts (EVENTS)* | Neo DOS runs `NTP` and `EVENTS` |
+
+Same as a list: 1) ROUTE; 2) NSLOOKUP; 3) NTP; 4) TZ and DATE; 5) TRACE; 6) event scripts; 7) start and shutdown events; 8) stick event; 9) EVENTS OFF; 10) menu items.
+
+## 4bj. ZIP archives, disk health, the Generalka line in VER (17 December 2026, steps 772, 763, 765)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). A ZIP made on Windows (right-click › *Send to › Compressed folder*, under 2 MB) on a stick helps. Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `DISKHEALTH` | Your NVMe model (on the WRX80 the disk Neo runs from), temperature, life used, hours, a verdict; photo please |
+| 2 | `PACK DH0:s.zip DH0:s/`, `ZIP LIST DH0:s.zip` | *PACK: ... files*; the list with sizes and *stored* |
+| 3 | Copy `DH0:s.zip` to a stick, open it on Windows | Windows opens it and shows the files |
+| 4 | Your Windows ZIP: `ZIP LIST USB0:<file>.zip`, `UNPACK USB0:<file>.zip TO DH0:raspakovano/`, `DIR DH0:raspakovano/` | The members with *deflate*; each *CRC ok*; the files there |
+| 5 | `ZIP TYPE USB0:<file>.zip <a .txt inside>` | The text on the screen |
+| 6 | `VER` | The last line: *Release: new features (every fourth one is a Generalka, fixes only)* |
+| 7 | Neo › *Tools › ZIP archives (ZIP)* and *Tools › Disk health (DISKHEALTH)* | Neo DOS runs `ZIP` and `DISKHEALTH` |
+
+Same as a list: 1) DISKHEALTH; 2) PACK and LIST; 3) Windows opens Neo's ZIP; 4) a Windows ZIP unpacked; 5) ZIP TYPE; 6) VER; 7) menu items.
+
+## 4bi. Old code pages, Prefs in other systems' words, file notes (17 December 2026, steps 248, 762, 764)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). An old text from Windows (Notepad *Save as* ANSI with Serbian letters, or an old .txt from the 1990s) on a stick helps. Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `CHARSETCONVERT LIST` | Eight sets: UTF-8, CP1250, CP1251, ISO-8859-2, ISO-8859-5, CP852, CP855, YUSCII |
+| 2 | `ECHO Čačak Šabac >DH0:u.txt`, `CHARSETCONVERT UTF8 CP1250 DH0:u.txt DH0:w.txt`, `CHARSETCONVERT AUTO UTF8 DH0:w.txt` | *Converted ... 0 signs with no place*; *looks like CP1250*, then `Čačak Šabac` |
+| 3 | Your old Windows text: `CHARSETCONVERT GUESS USB0:<file>.txt`, then `CHARSETCONVERT AUTO UTF8 USB0:<file>.txt DH0:novo.txt`, `TYPE DH0:novo.txt` | The right set (CP1250 for Latin, CP1251 for Cyrillic); the letters č ć š ž đ or Cyrillic right |
+| 4 | `PREFS wallpaper`, `PREFS control panel sound`, `PREFS ease of access`, `PREFS bežična` | Each says which Neo word it means and shows the matching settings |
+| 5 | `PREFS nešto što ne postoji` | *Nothing in Prefs or Advanced Prefs for ...* |
+| 6 | `FILENOTE DH0:u.txt "moj prvi tekst"`, `DIR DH0:u#?` | Under u.txt: `: moj prvi tekst` |
+| 7 | `FILENOTE FIND prvi`, `FILENOTE LIST`, `FILENOTE DH0:u.txt ""` | The note found; listed; *note taken away* |
+| 8 | Neo › *Tools › File notes (FILENOTE)* and *Tools › Code pages (CHARSETCONVERT)* | Neo DOS runs `FILENOTE LIST` and `CHARSETCONVERT LIST` |
+
+Same as a list: 1) the sets; 2) UTF-8 to CP1250 and back; 3) your old Windows text; 4) PREFS in other words; 5) nothing found; 6) FILENOTE and DIR; 7) FIND, LIST, remove; 8) menu items.
+
+## 4bh. Scripts the AmigaDOS way: templates, your own assigns, IF blocks (17 December 2026, steps 245, 246, 247)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `COPY ?`, `ASSIGN ?`, `DISC ?` | One template line each, `COPY FROM/A,TO/A` |
+| 2 | `DIR BOOT:[a-m]#?`, `DIR BOOT:[~a-m]#?` | Only names starting with a to m; then all the others |
+| 3 | `MAKEDIR DH0:posao` (or `ECHO x >DH0:posao/x`), `ASSIGN POSAO: DH0:posao/`, `ASSIGN POSAO: RAM: ADD`, `ASSIGN` | At the end of the list *Your assigns*: `POSAO: DH0:posao/ + RAM:` |
+| 4 | `ECHO zdravo >RAM:r.txt`, `TYPE POSAO:r.txt` | `zdravo` (found in the second place) |
+| 5 | `ASSIGN SAVE`, restart Neo, `TYPE POSAO:x` | *1 assigns to ENVARC:assigns*; after the restart POSAO: still works |
+| 6 | `ASSIGN C: DH0:` | *belongs to the system and does not change* |
+| 7 | With `ECHO ... >>DH0:sk` make a script: `ask Dalje?`, `if warn`, `echo DA`, `else`, `echo NE`, `endif`; then `EXECUTE DH0:sk`, answer `d` | `DA`; run it again and answer `n`: `NE` |
+| 8 | Add to it `skip kraj`, `echo preskočeno`, `lab kraj`, `failat 10`, `type nema`, `echo posle`; run it | No *preskočeno*; *nema: no such file*, then *the script stops after line ...*, no *posle* |
+| 9 | `TYPE nema`, `IF FAIL ECHO palo`, `RC` | `palo`, then `RC 0` (ECHO succeeded) |
+| 10 | Neo › *Tools › My assigns (ASSIGN)* | Neo DOS runs `ASSIGN` |
+
+Same as a list: 1) templates; 2) [a-m] patterns; 3) ASSIGN ADD; 4) the second place; 5) SAVE survives a restart; 6) system names protected; 7) ASK and IF/ELSE; 8) SKIP, FAILAT; 9) IF FAIL and RC; 10) menu item.
+
+## 4bg. Commands from MorphOS, freezing a program, neo: links (17 December 2026, steps 776, 769, 773)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `HASH BOOT:README`, `HASH BOOT:README CRC32` | A SHA256 line and a CRC32 line |
+| 2 | `TIMEIT SYSCHECK` | SYSCHECK, then *TIMEIT: n.nn s* |
+| 3 | `PATHPART BASE DH0:muzika/pesma.wav`, `PATHPART EXT DH0:muzika/pesma.wav` | `pesma`, then `wav` |
+| 4 | `TEE RAM:ver.txt VER`, `TYPE RAM:ver.txt` | VER on the screen, then the same text from the file |
+| 5 | `REQUESTSTRING "Kako se zoveš?" VAR=ime`, type your name, then `ECHO $ime` | `ime = <your name>`, then your name |
+| 6 | `REQUESTCHOICE "Neo" "Kafa?" "da\|ne\|možda"`, type `2` | `choice = 2 (ne)` |
+| 7 | `NEWER RAM:ver.txt BOOT:README`, `WAITFOR RAM:ver.txt`, `QUOTE a "b"` | *is newer than*; *is there*; `"a *"b*""` |
+| 8 | `BATTERY`, `NETSTAT` | Honest: no battery read yet; your LAN line, *Connections: none open* |
+| 9 | `RUN hello-window &`, `FREEZE hello-window`, `FREEZE`, `THAW hello-window` | *is paused*; the list shows it *paused*; *runs again* |
+| 10 | `LINK PREFS zvuk`, then type `neo:prefs/zvuk`; `neo:dos/ver` | `neo:prefs/zvuk`; the sound settings; VER |
+| 11 | Neo › *Freeze a program (FREEZE)* and *Tools › Make a link (LINK)* | Neo DOS runs `FREEZE` and `LINK` |
+
+Same as a list: 1) HASH; 2) TIMEIT; 3) PATHPART; 4) TEE; 5) REQUESTSTRING; 6) REQUESTCHOICE; 7) NEWER, WAITFOR, QUOTE; 8) BATTERY, NETSTAT; 9) FREEZE and THAW; 10) neo: links; 11) menu items.
+
+## 4bf. Disc images both ways, what a disc holds, About Voyager (17 December 2026, first parts of steps 869, 870, 876)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). A FAT32 or exFAT stick helps (step 526). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SAMPLES MAKE`, `DISC IMAGE DH0:samples/ TO DH0:semplovi.iso LABEL=Semplovi` | *Image made ... 13 files*, a SHA-256 line |
+| 2 | `DISC INFO DH0:semplovi.iso`, `DISC LIST DH0:semplovi.iso` | *ISO 9660 (2048)*, label SEMPLOVI, Joliet, *A data disc*; the 13 files with real names |
+| 3 | `COPY DH0:semplovi.iso USB0:`, open it on Windows (double click) | Windows mounts it and shows the 13 WAV files |
+| 4 | Put any ISO from Windows on the stick (a Linux ISO, the Neo ISO itself), `DISC INFO USB0:<file>.iso` | Its format, label and size |
+| 5 | `DISC CHECK USB0:<file>.iso <its SHA-256 from the web page>` | *The sum MATCHES* (big images show 10 % steps) |
+| 6 | If you have a DVD-Video ISO of your own (camera, home video): `DISC INFO USB0:<dvd>.iso` | *DVD-Video: N titles, most chapters: M* |
+| 7 | A small BIN/CUE (under 4 MB): `DISC CONVERT USB0:<x>.cue TO DH0:x.iso` | *Converted ... sectors of 2048 bytes* |
+| 8 | `DISC BURN`, `DISC PLAY` | Honest messages: what burning and playback wait for, no keys |
+| 9 | `VOYAGER` and `PUTNIK BALL`; Help › *About Voyager (Putnik)* | The platinum ball in letters, *In memory of Oliver Wagner. With thanks to David Gerber.* |
+| 10 | Neo › *Disc images (DISC)* | Neo DOS runs `DISC` |
+
+Same as a list: 1) DISC IMAGE; 2) INFO and LIST; 3) Windows opens it; 4) INFO of your ISO; 5) CHECK with the sum; 6) DVD-Video titles; 7) CONVERT a BIN; 8) honest BURN and PLAY; 9) Voyager; 10) menu item.
+
+## 4be. Wave: markers, live preview, many files at once (17 December 2026, step 867, second part)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Speakers on (on the WRX80 the sound may say *no codec*: then only the text counts). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RITAM TEMPO=90 BARS=4`, `TALAS REGION verse 0 3s`, `TALAS REGION chorus 3s 6s`, `TALAS MARK drop 4500`, `TALAS MARKS` | Three lines: verse, drop, chorus with their times |
+| 2 | `TALAS PLAY chorus` | Only the chorus part plays |
+| 3 | `TALAS TRY ECHO 300 60 AT verse` | *Preview, nothing changed*, the verse with echo, the peak after it |
+| 4 | `TALAS BYPASS`, then `TALAS APPLY` | The same part without echo; then *Applying to the whole sound* |
+| 5 | `TALAS SAVE DH0:pesma.wav`, `TALAS OPEN DH0:pesma.wav`, `TALAS MARKS` | *3 markers and regions*, the same list |
+| 6 | `TALAS SPLIT DH0:delovi/`, `DIR DH0:delovi/` | verse.wav and chorus.wav |
+| 7 | `SAMPLES MAKE`, `TALAS BATCH DH0:samples/*.wav NORMALIZE` | A bar `[####....] n/12` per file, then *12 done* |
+| 8 | Copy `DH0:pesma.wav` to a stick and open it in Audacity on Windows | The markers and the regions are there as labels |
+| 9 | View › Gramophone › *Markers and regions (Wave)* | Neo DOS runs `TALAS MARKS` |
+
+Same as a list: 1) regions and marker; 2) play a region; 3) TRY; 4) BYPASS, APPLY; 5) saved with markers; 6) SPLIT; 7) BATCH; 8) Audacity reads them; 9) menu item.
+
+## 4bd. A phone as the ARM tester; speed profiles for the creative programs (17 December 2026, steps 873 and 845)
+
+Part A on the PC (installed Neo, updated with the new `neo-update.tar`). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Part B on an Android phone (for example Nothing Phone 2a or Redmi Turbo 5 Max). Takes about 15 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | PC: `BENCH APPS` | *This PC: ... MiB RAM, 24 cores, GPU class ...: profile Strong* (Threadripper with 64 GB), settings for NeoPhoto, Inkscape and NeoFilm |
+| 2 | PC: `BENCH APPS SAVE`, then `GETENV appspeed` | *strong* |
+| 3 | Phone: install Termux from F-Droid, `pkg install qemu-system-aarch64-headless unzip` | Installed |
+| 4 | Phone: unzip the NBPOS-ARM zip from Download, `sh start-neo-arm.sh` | Sums checked, `BOOT:>` after a few seconds |
+| 5 | Phone: `VER`, `HELP`, `BENCH`, `ENDCLI` | Answers; Neo ends |
+| 6 | Phone: `cat neo-arm-report.txt \| head` | The phone model and Android version at the top, then the session |
+
+Win key: a phone in QEMU has no PC keyboard, so Win key shortcuts are tested on the PC only.
+
+Same as a list: 1) BENCH APPS; 2) BENCH APPS SAVE; 3) Termux and QEMU; 4) start on the phone; 5) VER, HELP, BENCH; 6) the report file.
+
+## 4bc. Wave, Ritam 8, Kiselina 3 and the samples (17 December 2026, steps 867, 871 and 872)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Speakers or headphones on the rear green jack (on the WRX80 the Realtek is on USB, so HD Audio may say *no codec*: then only the text items count). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RITAM PLAY` | A basic beat, two bars at 120 BPM: kick, snare, hat |
+| 2 | `RITAM TEMPO=90 kick=X.....x...x..... snare=....X.......X... hat=x.x.x.x.x.x.x.xx PLAY` | A rap beat |
+| 3 | `KISELINA PLAY` | A squelchy bass line (accents and glides) |
+| 4 | `TALAS VIEW`, `TALAS FADE OUT 500 S`, `TALAS PLAY` | The wave in text; the end fades softly |
+| 5 | `TALAS UNDO`, `TALAS SAVE DH0:bas.wav` | One step back; file saved |
+| 6 | `SAMPLES MAKE`, `DIR SAMPLES:` | 12 WAV files and CREDITS.txt |
+| 7 | `SAMPLES dub-sirena`, `TALAS ECHO 300 50`, `TALAS PLAY` | The siren with an echo |
+| 8 | Copy a WAV from Windows to a stick, `TALAS OPEN USB0:<file>.wav`, `TALAS PLAY 0 5s` | Five seconds of your file (stereo becomes mono) |
+| 9 | View › Gramophone › *Edit sound (Wave)* and *Ritam 8* | Neo DOS runs `TALAS`, then `RITAM PLAY` |
+
+Same as a list: 1) RITAM PLAY; 2) rap beat; 3) KISELINA PLAY; 4) view and fade; 5) undo and save; 6) SAMPLES MAKE; 7) siren with echo; 8) your WAV; 9) menu items.
+
+## 4bb. Neo BASIC, guide catalogs and what to install (17 December 2026, steps 865, 866 and 878)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `BASIC FOR I=1 TO 5: PRINT I;" ";: NEXT: PRINT` | *1 2 3 4 5* |
+| 2 | `BASIC DOS "VER"` | Neo DOS's version line |
+| 3 | Neo › *Tools › Neo BASIC* | Neo DOS shows how to use BASIC |
+| 4 | `WIZARD CATALOG sound` | Three files in DH0:catalogs/ |
+| 5 | `LOCALE CATALOG sound.sr-Cyrl title`, then `TYPE DH0:catalogs/sound.en.catalog` | *title: Звук*; the English texts of the sound guide |
+| 6 | `INSTALL GROUPS`, `INSTALL GROUPS music,games`, then `INSTALL PLAN` | Eight groups; your choice with its size; the plan shows *Program groups* |
+| 7 | Neo › *What to install (groups)* | Neo DOS runs `INSTALL GROUPS` |
+
+Same as a list: 1) BASIC loop; 2) DOS inside BASIC; 3) menu item; 4) WIZARD CATALOG; 5) catalogs read; 6) INSTALL GROUPS and plan; 7) menu item.
+
+## 4ba. Looks, language and program actions as libraries (17 December 2026, steps 862 to 864)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `LOOK`, then `LOOK srbija` | Eight looks, *<- now* by yours; Ja volim Srbiju with its colours, *Dijana (opanci)*, the spit bar, wood sounds |
+| 2 | Win+L through every look | Every look looks exactly as before (the colours moved into neo-look.library); photo of two looks |
+| 3 | `LOCALE` | Today in Serbian Latin, Cyrillic and English with the day of the week |
+| 4 | `LOCALE PLURAL 21`, `LOCALE PLURAL 14`, `LOCALE CASES Traka` | *21 fajl*, *14 fajlova*; Traka, Trake, Traci, Traku... |
+| 5 | `LUX`, then `LUX desk effects calm` | 14 actions; *LUX desk effects: EFFECTS calm* and the effects change |
+| 6 | View › *Language and dates*; Neo › *Tools › Program actions* | Neo DOS runs `LOCALE`, then `LUX` |
+
+Same as a list: 1) LOOK; 2) all looks the same as before (photo); 3) LOCALE; 4) plurals and cases; 5) LUX; 6) the two menu items.
+
+## 4az. Invisible guide, resume and undo, a guide from what you did (17 December 2026, steps 856 to 858)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `WIZARD language` | Both questions *(already known)* (your language and keyboard are saved); only the plan |
+| 2 | `WIZARD language ALL` | Both questions asked again |
+| 3 | `WIZARD look`, answer `roots`, the rest Enter; then `WIZARD UNDO` | The desk turns Roots, then back to the look you had |
+| 4 | `WIZARD zvuk`, answer the profile, then `x`; restart the PC; `WIZARD` then `WIZARD RESUME` | *A stopped guide waits*; RESUME starts at the next question |
+| 5 | `SETENV SAVE effects full`, `GOODBYE OFF`, then `WIZARD MAKE FROM=HISTORY AS=moj`, `WIZARD moj PRETEND` | *Guide made: DH0:guides/moj.guide*; the plan has both lines |
+| 6 | `WIZARD zvuk` on the WRX80 | *Sound card* is *(already known)* only where HD Audio has a codec; on the WRX80 it is asked (its sound is on USB, step 689) |
+
+Same as a list: 1) known answers not asked; 2) ALL; 3) UNDO; 4) RESUME after a restart; 5) MAKE from HISTORY; 6) sound card known or not.
+
+## 4ay. Guide as a script, answers in advance, templates, devices (17 December 2026, steps 855, 859, 860)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `WIZARD ?` | The template `NAME,LEVEL/K,PRETEND=PROBA=TRY/S,...` |
+| 2 | `WIZARD look SCRIPT SAVE=DH0:look.answers`, answer the questions | The plan, *As a Neo DOS script* with SETENV, EFFECTS and GOODBYE, *Answers saved*; the look changes |
+| 3 | `WIZARD look ANSWERS=DH0:look.answers` | No questions; the same look again |
+| 4 | `DIR DH0: #?.answers` | `look.answers` |
+| 5 | `HW` | On the WRX80: the Arc B580 under Graphics, the LAN under Network, NVMe and SATA under Storage, the USB devices; photo |
+| 6 | `HW WATCH 20`, plug in a USB stick, pull it out | `+ USB port …` then `- USB port …`, *2 changes* |
+| 7 | `HW SENSORS` | The Threadripper's temperature |
+| 8 | `HW foo`, `WIZARD look LEVEL` | The same kind of error, with its number |
+| 9 | Menu bar › Neo › *Devices (HW)* | Neo DOS runs `HW` |
+
+Same as a list: 1) WIZARD ?; 2) SCRIPT and SAVE; 3) ANSWERS with no questions; 4) DIR #?; 5) HW (photo); 6) HW WATCH with a stick; 7) HW SENSORS; 8) errors; 9) Neo › Devices.
+
+## 4ax. Neo Guide: guides, three levels, dry run (17 December 2026, steps 852 to 854)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Menu bar › Neo › *Tools › Guides…* | Neo DOS runs `WIZARD`: language, look, sound, install, and the level |
+| 2 | `VODIC zvuk PRETEND`; Enter, `9`, `2`, `<`, `1`, `no` | `9` is refused, `<` goes back a question, then *The plan:* and *A dry run (PRETEND): nothing was changed.* |
+| 3 | `WIZARD look LEVEL=ESSENTIAL`, answer `roots` | Only the look is asked; the desk turns Roots, effects calm, goodbye screens on |
+| 4 | `WIZARD language LEVEL=EXPERT`, answer `lang=sr kbd=sr` | One page of two questions; Neo DOS in Serbian, the Serbian keyboard |
+| 5 | `WIZARD LEVEL EXPERT`, restart, `WIZARD LEVEL` | *Expert* is kept |
+| 6 | `PREFS FIND vodic` | *Guides (Guide me) and their level* |
+
+Same as a list: 1) Tools › Guides…; 2) sound guide dry run with a wrong answer and Back; 3) look at Ask only what matters; 4) language at Expert; 5) level kept; 6) PREFS FIND.
+
+## 4aw. Sound cards, goodbye screens and LIBSTAT (17 December 2026, steps 868, 875, 861)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SOUND CARDS` in Neo DOS | Every card numbered: on the WRX80 the board's HD Audio with *no codec*, the Arc B580's HDMI and DisplayPort sound, and *USB sound (USB Audio Class)* (the ALC1220-VB) with *step 689*; photo |
+| 2 | `SOUND WHY` | The checks in order; on the WRX80: *no codec behind it* and *This board's sound is on USB ... step 689*; photo |
+| 3 | On a PC whose sound works (or later on the WRX80): `SOUND TEST LEFT`, then `SOUND TEST RIGHT` | The chime from the left speaker only, then the right only |
+| 4 | Menu bar › Neo › *Sound cards* | Neo DOS comes to the front and runs `SOUND CARDS` |
+| 5 | `GOODBYE TEST` | For two seconds: Dijana curled up and *Dijani je žao što odlaziš · Dijana is sad to see you go*; then the desk again; photo |
+| 6 | `GOODBYE TEST NIGHT` | The same with *Laku noć · Good night* |
+| 7 | Neo menu › *Shut down* (Laku noć) | The goodbye screen for two seconds, then the PC switches off; on the next try press a key while it shows: it goes at once |
+| 8 | `GOODBYE OFF`, shut down, start again, `GOODBYE ON` | No goodbye screen while it is off |
+| 9 | `LIBSTAT`, then `LIBSTAT neo-gfx` | The table of libraries (neo-rt, neo-gfx, neo-keys, neo-ring), *Shared 0 KB*, what sharing would save, and the planned ones; then the programs that carry neo-gfx |
+| 10 | `PREFS FIND karte`, `PREFS FIND rastanak`, `PREFS FIND biblioteke` | *Sound cards*, *Goodbye screens*, *Libraries* |
+
+Same as a list: 1) SOUND CARDS (photo); 2) SOUND WHY (photo); 3) left and right where sound works; 4) Neo › Sound cards; 5) GOODBYE TEST (photo); 6) GOODBYE TEST NIGHT; 7) Shut down shows it, a key skips it; 8) GOODBYE OFF and ON; 9) LIBSTAT; 10) PREFS FIND finds all three.
+
+## 4av. The start menu in the Neo look (16 December 2026, step 806)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Switch the PC on (Neo first) and wait | The start menu in the Neo look: night-blue screen, Dijana's logo, *Neo Boing Platinum OS*, a rounded panel with the entries in English and Serbian, a blue bar on the first one with a red dot, a bar under the panel that empties, *Starts in N s · Kreće za N s*; after 10 s Neo starts; photo |
+| 2 | Restart, press **Down** twice, then **Up** once | The blue bar follows; *Count stopped · Odbrojavanje stalo* |
+| 3 | Press **K** | The classic text menu of 4at, on the same entry; photo |
+| 4 | Restart and wait | The classic menu again (the choice is kept) |
+| 5 | Press **C** | The Neo look again; press **Enter** on the first entry, Neo starts |
+| 6 | In Neo: menu bar › Neo › *Start menu look (Neo / classic)* | Neo DOS: *Start menu: classic ...* and *It shows at the next start.* |
+| 7 | Menu bar › Neo › *Restart the PC (through the BIOS)* | The classic menu shows; press **C** to go back to the Neo look |
+| 8 | In Neo DOS: `DUALBOOT MENU` | *Start menu: Neo look ...* |
+| 9 | On the Neo look, is anything cut off or blurry at 1920 x 1080? | Note it with a photo |
+
+Same as a list: 1) the Neo look and the count bar (photo); 2) Down and Up move the bar, the count stops; 3) K gives the classic menu (photo); 4) the classic menu is kept after a restart; 5) C brings the Neo look back; 6) the Neo menu item switches the look; 7) the next start shows the classic menu; 8) `DUALBOOT MENU` says the look; 9) nothing cut off at 1920 x 1080.
+
+## 4au. Words for the translation: your decision (16 December 2026, step 758)
+
+Nine Serbian words from [TRANSLATION-REVIEW.md](TRANSLATION-REVIEW.md) that wait for your decision. Nothing has been changed: look at the word in Neo and write in the Result column what stays or what it should be. Works on any ISO from S-165 on, with language `sr`. Takes about 10 minutes. The shortcuts are already decided (16 December 2026): Win+L stays for looks, the screen lock is Win+Shift+L.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RESET` in Neo DOS (the question with buttons) | The shut-down button says *Laku noć* (Good night). Decide: keep the playful *Laku noć*, or *Isključi* (Shut down) as everywhere else? |
+| 2 | First steps, the restart page, then `ACCESS KEYS` | Shift+Alt+Alt is *meki reset* (soft reset) in the tour and *topli restart* (warm restart) in ACCESS KEYS. Decide one name (proposal: *topli restart*) |
+| 3 | Neo menu › First steps, `TOUR` in Neo DOS, `PREFS FIND tura` | The same tour is called *Prvi koraci*, *Obilazak* and *tura*. Decide one word (proposal: *Prvi koraci* everywhere, *tutorijal* only as a search word) |
+| 4 | `CRASH`, then look at the Grim Reaper window buttons | The button says *Sačuvaj* (Save; EN *Save report*); *Sačuvaj izveštaj* does not fit the button. Decide: keep *Sačuvaj*? |
+| 5 | `GFX PROFILE` | A choice that is not available says *sivo* (grey). Decide: *nedostupno* (unavailable), or keep *sivo*? |
+| 6 | `TOUCH RAM:proba` | The line says *Datum osvežen: RAM:proba* (Date refreshed). Decide: fine, or *Dodirnuto* (Touched)? |
+| 7 | Click Dijana on the desk | The bubble says *Vau!*. Decide: keep *Vau!*, or the Serbian bark *Av!*? |
+| 8 | `INSTALL CHECK` (easiest from a stick, with no Neo entry in the firmware) | The line *Neo nije bio u spisku firmvera.* (Neo was not in the firmware's list). Decide: keep it, or *Neo nije u spisku firmvera.* (Neo is not in the list)? |
+| 9 | `RESTORE USB0: DO <date>` (Time Traveller, as 4aq item 12) | The line *Povratna karta: ...* (Return ticket). Decide: the joke stays, or *zapis za vraćanje* (restore record)? |
+
+Same as a list: 1) Laku noć or Isključi; 2) meki reset or topli restart; 3) Prvi koraci, Obilazak, tura or tutorijal; 4) Sačuvaj on the Grim Reaper; 5) sivo or nedostupno; 6) Datum osvežen or Dodirnuto; 7) Vau or Av; 8) nije bio or nije u spisku firmvera; 9) Povratna karta or zapis za vraćanje.
+
 ## 4at. The start menu like GRUB, and no Windows in the Neo menu (16 December 2026, step 757)
 
 Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
 
 | # | Try | Expect |
 | --- | --- | --- |
-| 1 | Switch the PC on (Neo first) and wait | The start menu: a frame with the entries, the first one in reverse colours (light bar), *"Neo Boing Platinum OS Lite" starts in 10 s.* counting down; after 10 s Neo starts by itself; photo |
+| 1 | Switch the PC on (Neo first) and wait | The start menu: a frame with the entries, the first one in reverse colours (light bar), *"Neo Boing Platinum OS" starts in 10 s.* counting down; after 10 s Neo starts by itself; photo |
 | 2 | Restart, press **Down** once | The bar moves to *Neo, text only*; the line says *Count stopped: choose with ↑ ↓ and press Enter.* and nothing starts by itself |
 | 3 | **Up**, **Down**, **Home**, **End** a few times, then **Enter** on the first entry | The bar follows the keys (Up from the top goes to the bottom); Enter starts the entry under the bar |
 | 4 | Restart, press **2** | Neo text only starts at once (the number keys still work) |
@@ -756,7 +2530,7 @@ No stick needed, except for item 14 (the Secure Boot stick, optional).
 | 11 | `DRAWER BOOT:`, then `GRAB` and `DRAWER RAM:t/` | a *Drawer* window with icons: programs, text pages with their lines, the script; the grab shows as its own small picture; photo |
 | 12 | `RUN hello-window &`, then menu bar › Window › *Iconify to the desk* (or `ICONIFY`) | the window becomes a small picture of itself at the top left of the desk; a double click brings it back |
 | 13 | `KEYS FROM AMIGA` (and WINDOWS, MAC, LINUX, QL, CONSOLE, RARE); Help › First steps, last page | the key table; seven buttons on the tour's last page (QL/8-bit, Console, Rare are new) |
-| 14 | Optional, with the Secure Boot stick (`neo-boing-platinum-os-lite-x86_64-secureboot.img`, Secure Boot on, key enrolled): `SECUREBOOT` | *Secure Boot: on; shim, loader, Fortress and BOOT: all checked.*, links 1 to 5 *yes* |
+| 14 | Optional, with the Secure Boot stick (`neo-boing-platinum-os-x86_64-secureboot.img`, Secure Boot on, key enrolled): `SECUREBOOT` | *Secure Boot: on; shim, loader, Fortress and BOOT: all checked.*, links 1 to 5 *yes* |
 
 Same as a list: 1) ASSIGN; 2) DIR C:, TYPE S:, LIBS:; 3) STARTUP; 4) SECUREBOOT; 5) SENSORS (photo); 6) degrees on the Bar and the hour graph; 7) Neo › Caretaker; 8) Hold, Go, X; 9) the ? button; 10) TASKS, BREAK 5; 11) DRAWER (photo); 12) iconify; 13) KEYS FROM and the tour's seven buttons; 14) optional Secure Boot stick.
 

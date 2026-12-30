@@ -2,7 +2,9 @@
 
 [English](CREATIVE-APPS.md) · **Srpski** · Plan, osveženo 4. decembra 2026.
 
-Sva tri su **[lite]**: rade na običnom x86_64 i ARM hardveru i ne čekaju Neo hardver. Svaki prvo radi kao zreo slobodan program u **Linux kutiji** (preko Flatpaka), pod jednostavnim Neo imenom, sa redom „zasnovano na” na uvodnom ekranu, u O programu i u Pomoći ([APP-NAMES.sr.md](APP-NAMES.sr.md)). Neo Kit interfejs dolazi kad radna površina bude postojala. Licence se moraju ponovo proveriti u repozitorijumu svakog projekta pre ubacivanja bilo kog koda.
+> **Slabosti naspram Photoshop-a, Illustrator-a, Premiere-a i Resolve-a, i kako ih zatvaramo** (16. decembar 2026, koraci 841 do 851, u roadmapu od 17. decembra 2026): [APP-GAPS.sr.md](APP-GAPS.sr.md).
+
+Sva tri su **[1.0]**: rade na običnom x86_64 i ARM hardveru i ne čekaju Neo hardver. Svaki prvo radi kao zreo slobodan program u **Linux kutiji** (preko Flatpaka), pod jednostavnim Neo imenom, sa redom „zasnovano na” na uvodnom ekranu, u O programu i u Pomoći ([APP-NAMES.sr.md](APP-NAMES.sr.md)). Neo Kit interfejs dolazi kad radna površina bude postojala. Licence se moraju ponovo proveriti u repozitorijumu svakog projekta pre ubacivanja bilo kog koda.
 
 | Prikazuje se kao | Zasnovano na | Licenca (proveriti ponovo) | Šta radi |
 | --- | --- | --- | --- |
@@ -17,18 +19,18 @@ Sva tri su **[lite]**: rade na običnom x86_64 i ARM hardveru i ne čekaju Neo h
 | FilmCraft | **NeoFilm** | ArtCraft (storytold/artcraft, MIT ili Apache-2.0) je u oktobru 2026. izdao svoj video editor koji se zove FilmCraft |
 | PhotoCraft | **NeoPhoto** | Ista ArtCraft porodica ima editor slika koji se zove PhotoCraft |
 
-Video i foto programi u Lite-u preimenovani su 4. decembra 2026. (odluka Vojina), da se ne mešaju sa ArtCraft-ovim FilmCraft-om i PhotoCraft-om, koji su drugi programi drugog projekta. Imena FilmCraft i PhotoCraft na ovim stranama sada znače samo ArtCraft programe. Brza pretraga na vebu nije našla poznat program koji se zove NeoFilm ili NeoPhoto; ovo nije pravna provera žiga. Imena kasnijih profesionalnih izdanja planiranih za Neo 1.1 (ranije zapisana kao „FilmCraft Pro” i „PhotoCraft Pro”, na osnovu ArtCraft-a) još su otvorena i traže novu odluku.
+Video i foto programi NBPOS-a preimenovani su 4. decembra 2026. (odluka Vojina), da se ne mešaju sa ArtCraft-ovim FilmCraft-om i PhotoCraft-om, koji su drugi programi drugog projekta. Imena FilmCraft i PhotoCraft na ovim stranama sada znače samo ArtCraft programe. Brza pretraga na vebu nije našla poznat program koji se zove NeoFilm ili NeoPhoto; ovo nije pravna provera žiga. Imena kasnijih profesionalnih izdanja planiranih za Neo 1.1 (ranije zapisana kao „FilmCraft Pro” i „PhotoCraft Pro”, na osnovu ArtCraft-a) odlučena su 24. decembra 2026: zadržavaju svoja imena, FilmCraft i PhotoCraft, uz *by ArtCraft*.
 
 ## NeoFilm: video editor (Kdenlive)
 
-- **Plan.** NeoFilm je Kdenlive pod Neo imenom. Zreo je, radi na x86_64 i ARM-u i ima ga na Flathubu, pa može da stigne sa prvim Lite-om koji ima Linux kutiju. Ovo zamenjuje raniju stavku „Montaža (Kdenlive)” iz specifikacije; program je isti, ime koje se vidi je NeoFilm.
+- **Plan.** NeoFilm je Kdenlive pod Neo imenom. Zreo je, radi na x86_64 i ARM-u i ima ga na Flathubu, pa može da stigne sa prvim ISO-om koji ima Linux kutiju. Ovo zamenjuje raniju stavku „Montaža (Kdenlive)” iz specifikacije; program je isti, ime koje se vidi je NeoFilm.
 - **Neo dodaci.** Otvara fajlove iz Ormara i Albuma, čuva gotove snimke u korisnikov folder Filmovi, koristi Tipove podataka za formate kad budu postojali i prikazuje Neo strane pomoći.
-- **Kasnije.** Neo Kit interfejs („NeoGUI”) preko istog motora (MLT). Rust video editor projekta ArtCraft (njegovo ime je FilmCraft, vidi Imena ispod) prati se kao mogući kasniji motor; još je u ranoj fazi (verzije 0.2 do 0.5 u izveštajima).
+- **Kasnije.** Neo Kit interfejs („NeoGUI”) preko istog motora (MLT). Rust video editor projekta ArtCraft (njegovo ime je FilmCraft, vidi Imena ispod) prati se kao mogući kasniji motor; još je u ranoj fazi (verzije 0.2 do 0.5 u izveštajima). **Odlučeno 24. decembra 2026:** pravi FilmCraft i PhotoCraft dolaze sa Neo GUI-jem u 1.3, kao sobe u NeoFilm-u i NeoPhoto-u (koraci 1324 do 1326, [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)).
 - **Prvo treba.** Linux kutija, zvučni server, GPU ili softversko iscrtavanje preko Mese.
 
 ## NeoFilm za današnji video rad (dodato 29. novembra 2026)
 
-Video je jedna od svakodnevnih delatnosti našeg doba: školski projekti, porodični filmovi, kanali, male firme i studiji. Zato je NeoFilm **podrazumevani video program** NBPOS-a, a profesionalni put živi u njemu. Novi program se ne dodaje: profesionalni režimi su režimi NeoFilm-a, a brza konverzija koristi VideoCraft motor (HandBrake i FFmpeg, [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md)) desnim klikom bilo gde. Sve ovde je **[lite]**: traži FFmpeg, MLT i grafičke drajvere, nikad Neo hardver.
+Video je jedna od svakodnevnih delatnosti našeg doba: školski projekti, porodični filmovi, kanali, male firme i studiji. Zato je NeoFilm **podrazumevani video program** NBPOS-a, a profesionalni put živi u njemu. Novi program se ne dodaje: profesionalni režimi su režimi NeoFilm-a, a brza konverzija koristi VideoCraft motor (HandBrake i FFmpeg, [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md)) desnim klikom bilo gde. Sve ovde je **[1.0]**: traži FFmpeg, MLT i grafičke drajvere, nikad Neo hardver.
 
 ### Jedan video, tri posla
 
@@ -89,11 +91,11 @@ Cinelerra (Heroine Virtual, Linux, 2002) i njena Cinelerra-GG linija (Linux, 201
 
 | Korak | Šta |
 | --- | --- |
-| 286 | Skup kodeka FFmpeg i MLT u Linux kutiji; video tip podataka (Svojstva iz `ffprobe`); provera licenci kodeka |
-| 287 | Prepoznavanje hardverskog motora (VA-API, oneVPL, NVENC, V4L2) i red sa motorom; rezerva na procesoru |
+| 286 | Skup kodeka FFmpeg i MLT u Linux kutiji; video tip podataka (Svojstva iz `ffprobe`); provera licenci kodeka; **prvi deo kodiran** (runda 13, 24. decembar 2026: `VIDEO INFO`, REAL-PC-TEST 4ch) |
+| 287 | Prepoznavanje hardverskog motora (VA-API, oneVPL, NVENC, V4L2) i red sa motorom; rezerva na procesoru; **prvi deo kodiran** (runda 13, 24. decembar 2026: `VIDEO MOTOR`, REAL-PC-TEST 4ch) |
 | 288 | Automatski proksiji u pozadini, prekidač *Proksi / Original*, izvoz iz originala; keš u Domaru |
-| 289 | Tri posla kao preseti izvoza u NeoFilm-u: Original (FFV1), Proksi (ProRes ili DNxHR), Objava (AV1) |
-| 290 | *Konvertuj u…* u Ormaru, Albumu, Pismu i Kanalu, Smart Drop *Malo za poštu*, `CONVERT` u Neo DOS-u, zadatak u pozadini i Dijanina poruka |
+| 289 | Tri posla kao preseti izvoza u NeoFilm-u: Original (FFV1), Proksi (ProRes ili DNxHR), Objava (AV1); **prvi deo kodiran** (runda 13, 24. decembar 2026: `VIDEO IZVOZ`, REAL-PC-TEST 4ch) |
+| 290 | *Konvertuj u…* u Ormaru, Albumu, Pismu i Kanalu, Smart Drop *Malo za poštu*, `CONVERT` u Neo DOS-u, zadatak u pozadini i Dijanina poruka; **prvi deo kodiran** (runda 13, 24. decembar 2026: `PRETVORI`, REAL-PC-TEST 4ch) |
 | 291 | Strane pomoći, HTML demo i kratak video (SR i EN) |
 
 ## NeoPhoto: editor slika (GIMP i Inkscape)

@@ -1,6 +1,6 @@
 # Vremeplov: lako čuvanje podataka, put kroz vreme
 
-[English](BACKUP.md) · **Srpski** · Plan, 29. novembar 2026. Sve na ovoj strani je **[lite]**: samo softver, na običnim x86_64 i ARM računarima.
+[English](BACKUP.md) · **Srpski** · Plan, 29. novembar 2026. Sve na ovoj strani je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima.
 
 ![Vremeplov: levo viktorijanska vremenska mašina sa mesinganim točkom i kristalnim polugama (PROŠLOST, vraćanje), desno zaobljen srebrni retro-futuristički auto (BUDUĆNOST, kopija)](assets/time-traveller.sr.svg)
 
@@ -103,6 +103,10 @@ Kad sistem **ne može da se pokrene**, obična kopija ne može da radi. Za taj s
 
 Vraćanje sa **pregledom prošlosti** (slika Stola iz kopije pored današnje i običan spisak onoga što će se promeniti), **dve potvrde, od kojih druga imenuje datum**, i automatska **povratna karta**, u fajlu koji svaki sistem može da otvori. Vidi [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md), stavka 24.
 
+## Predstava Vremeplovca, prvi deo (23. decembar 2026, korak 365)
+
+Dok `BACKUP` piše, mali auto prolazi dnom ekrana; pre nego što `RESTORE` počne da piše, mesingana vremenska mašina okreće točak. Uz smanjeno kretanje slika miruje. Obični korisnik: ništa ne radi. Napredni korisnik: oznaka stola 45 (1 auto, 2 mašina) za skripte i druge programe.
+
 ## Koraci kodiranja 361 do 365 (oko 10 čovek-meseci)
 
 | Korak | Šta |
@@ -110,5 +114,5 @@ Vraćanje sa **pregledom prošlosti** (slika Stola iz kopije pored današnje i o
 | 361 | Format `.timetrip`: tar i zstd, manifest sa slikom Stola, BLAKE3 kontrolni zbirovi, PAR2, delovi manji od 4 GB za FAT32, izborna age lozinka; biblioteka i testovi koji fajl otvaraju običnim `tar` i `zstd` na Linuksu |
 | 362 | Pravljenje kopije: šta ulazi, *Samo ono što se promenilo* po dnevniku promena, provera posle upisa, odredišta USB, optika (narezivanje i deljenje), `SMB:`/`SSH:`/`NAS:`; raspored; Dijanin nedeljni podsetnik; `TIMETRAVEL` u Neo DOS-u |
 | 363 | Vraćanje: otvaranje fajla, datum i pregled (Sto uporedo, spisak promena), dve potvrde, povratna karta, vraćanje jednog fajla i po programu, prevođenje starih podešavanja po `ENV:` verzijama, pitanje u Instaleru |
-| 364 | Vremeplov Spas: slika particije i kopija GPT-a i njihovo vraćanje iz menija za pokretanje i sa USB ključa, spasavanje `DOCS:`/`ENVARC:`/Stola iz sistema koji ne kreće; crveni okvir i dvostruka potvrda |
+| 364 | Vremeplov Spas: slika particije i kopija GPT-a i njihovo vraćanje iz menija za pokretanje i sa USB ključa, spasavanje `DOCS:`/`ENVARC:`/Stola iz sistema koji ne kreće; crveni okvir i dvostruka potvrda **Prvi deo kodiran (17. decembar 2026):** deo za GPT, Neo DOS `SPAS GPT PROVERI|SACUVAJ|POPRAVI|VRATI` (EN `RESCUE GPT CHECK|SAVE|REPAIR|RESTORE`; DA i ponovo ime diska pre pisanja), [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md) 4bw. |
 | 365 | Nacrtan auto i viktorijanska mašina kao ikona, auto vozi napred pri kopiji i pretvara se u mašinu koja putuje nazad pri vraćanju, kao animacija, slogani, strane pomoći SR i EN, HTML demo i video (renderuje se na sledećoj prekretnici) |

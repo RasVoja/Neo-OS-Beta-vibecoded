@@ -1,6 +1,6 @@
 # Eye candy: effects by GPU class, with Neo Zen kept
 
-*Added 2 December 2026. **Steps 425 to 428 coded on 4 December 2026** (class 0: profiles, `EFFECTS`, Win+E, snap, pointer finder, ripple, copper, Boing idle, Dijana reacts; see PROGRESS.md). **The rest of class 0 coded on 9 December 2026** (the owner's choice: rounded corners E14, MUI backgrounds E18 with the Pirot kilim as a Custom extra, button press E19, smooth scrolling E20, the screen sliding to the desk E23). Steps 429 to 434 wait for a graphics driver. Steps 425 to 435 ([lite]). Priority: MID. Years and versions we could not confirm are marked **to be checked**.*
+*Added 2 December 2026. **Steps 425 to 428 coded on 4 December 2026** (class 0: profiles, `EFFECTS`, Win+E, snap, pointer finder, ripple, copper, Boing idle, Dijana reacts; see PROGRESS.md). **The rest of class 0 coded on 9 December 2026** (the owner's choice: rounded corners E14, MUI backgrounds E18 with the Pirot kilim as a Custom extra, button press E19, smooth scrolling E20, the screen sliding to the desk E23). Steps 429 to 434 wait for a graphics driver. Steps 425 to 435 ([1.0]). Priority: MID. Years and versions we could not confirm are marked **to be checked**.*
 
 **English** · [Srpski](EYE-CANDY.sr.md)
 
@@ -9,7 +9,7 @@ The owner asked for a measured set of visual effects ("eye candy") for NBPOS, in
 1. keep **Neo Zen**, *the calm OS* ([NEO-ZEN.md](NEO-ZEN.md)), and
 2. use what the graphics card can really do.
 
-The answer on this page: **profiles** (Off, Calm, Full) that every computer understands, **GPU classes** that decide what is possible, and a **Custom** list where the user adds any extra effect their class supports. Everything here is **[lite]**: ordinary x86_64 and ARM computers, no Neo hardware.
+The answer on this page: **profiles** (Off, Calm, Full) that every computer understands, **GPU classes** that decide what is possible, and a **Custom** list where the user adds any extra effect their class supports. Everything here is **[1.0]**: ordinary x86_64 and ARM computers, no Neo hardware.
 
 ## In short
 
@@ -210,6 +210,24 @@ After step 424 (412–418 Osternostalgie, PR #133; 419–424 SysInfo/BENCH, PR #
 **Order:** 425–428 can start before any GPU driver, because the class 0 subset runs on today's framebuffer (the close shrink and slide into the Bar are already there). Steps 429–434 wait for Neo RTG on the GPU (steps 333 and on). The whole group is MID priority: after the ISO fixes, the Cyrillic keyboard, the mouse wheel, window resize and ICE Look.
 
 In words: eleven steps, 425 to 435, about 7.7 person-months. The engine, the profiles, the class detection and the processor-drawn subset (425 to 428) can be built now on today's framebuffer; the GPU effects (429 to 434) wait for Neo RTG; help pages, the demo and the video come last, rendered only at a milestone.
+
+## 9b. Without the 3D driver now, the rest later (owner, 25 December 2026)
+
+The owner (12:50 Belgrade): *"Shadows, effects and eye candy elements that can work without the ARC 3D driver right away, the rest as soon as possible."* Steps 429 to 434 are split; the totals stay.
+
+| Step | Now, drawn by the processor (a) | Later, 3D on the graphics card (b) | č-m now / later |
+| --- | --- | --- | --- |
+| 429 | E1, E5, E8, E9 | E4, E6, E11, E12 | 0.5 / 0.5 |
+| 430 | E13 with alpha, E16, E17, light blur behind small menus | E15 full blur | 0.6 / 0.4 |
+| 431 | E21 and E22 as still grids, E25 thumbnails, E26 | E24 cube, E25 flip and cover | 0.7 / 0.5 |
+| 432 | E28, E29, E30 (the whole step) | none | 0.3 / 0 |
+| 433 | E33 in a Neo DOS window, E34, E35, E36, kilim patterns | E31 moving wallpaper | 0.5 / 0.1 |
+| 434 | ms per frame per effect, budget bar, switching off what costs too much | the *try Full* line on class 3 | 0.3 / 0.2 |
+| | **Total** | | **2.9 / 1.7** |
+
+**Coded in round 44 (25 December 2026):** E13 shadows with alpha (Calm and Full), E9 dim inactive (Full), E30 night light (`NIGHT`), E29 zoom lens (`ZOOM`), E33 Galaksija CRT on the Neo DOS window (`CRT`); tested in QEMU. Still open in the (a) part: E1, E5, E8, E16, E17, the light blur, E21, E22, E25, E26, the budget bar.
+
+Coded in round 44 together with the rest of the Puma steps (991 to 998); the (b) part as soon as 3D runs on the Arc B580.
 
 ## 10. Which classes first (decided)
 
