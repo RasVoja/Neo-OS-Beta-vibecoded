@@ -267,7 +267,7 @@ Vlasnik je pitao da li Mozak treba da se sam menja dok uči, da prati rast i zna
 | Predlozi | Prihvaćeni dobijaju veću težinu, odbijeni manju, stare navike vremenom blede |
 | Kontrola | Strana *Mozak…* u svakom programu pokazuje nivo sa *Poništi*, *Zaboravi* i prekidačem *Uči u ovom programu*; Neo DOS `BRAIN LEVEL <program>` |
 
-Pouka: lični meniji u Office 2000 (Microsoft, 1999) pomerali su stavke bez pitanja i smetali ljudima, zato Mozak samo predlaže i ništa ne pomera sam. Za 1.2 samo ideja, bez koraka: Neo asistent (668 do 672) mogao bi da dobije mali lokalni dodatak modelu naučen na tvojim podacima, isključen dok ga ne uključiš, uz *Izvezi* i *Obriši*.
+Pouka: lični meniji u Office 2000 (Microsoft, 1999) pomerali su stavke bez pitanja i smetali ljudima, zato Mozak samo predlaže i ništa ne pomera sam. Za 1.2, korak **1037** (dobio broj 23. decembra 2026): Neo asistent (668 do 672) mogao bi da dobije mali lokalni dodatak modelu naučen na tvojim podacima, isključen dok ga ne uključiš, uz *Izvezi* i *Obriši*.
 
 Ukupno **5,5 č-m**, sve 1.1. Srpski ugao: prozor za pristanak i strana po programu na jednostavnom srpskom, latinica i ćirilica; porodica na jednom računaru (roditelji i deca) je prvi primer u Pomoći.
 

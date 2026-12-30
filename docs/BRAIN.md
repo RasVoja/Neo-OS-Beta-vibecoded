@@ -267,7 +267,7 @@ The owner asked whether the Brain should change itself while it learns, to follo
 | Suggestions | Accepted ones weigh more, refused ones less, old habits fade over time |
 | Control | The *Brain…* page of every program shows the level with *Undo*, *Forget* and the switch *Learn in this program*; Neo DOS `BRAIN LEVEL <program>` |
 
-Lesson taken: the personalised menus of Office 2000 (Microsoft, 1999) moved items without asking and annoyed people, so the Brain only suggests and never moves anything by itself. For 1.2 an idea only, no step: the Neo Assistant (668 to 672) could get a small local adapter trained on your data, off until you turn it on, with *Export* and *Delete*.
+Lesson taken: the personalised menus of Office 2000 (Microsoft, 1999) moved items without asking and annoyed people, so the Brain only suggests and never moves anything by itself. For 1.2, step **1037** (numbered 23 December 2026): the Neo Assistant (668 to 672) could get a small local adapter trained on your data, off until you turn it on, with *Export* and *Delete*.
 
 Together **5.5 pm**, all 1.1. Serbian angle: the consent dialog and the per-program page in plain Serbian, Latin and Cyrillic; a family on one computer (parents and children) is the first example in Help.
 
