@@ -101,7 +101,7 @@ expect "^zdravo"
 # Step 757: the start menu of the installed Neo is a list like GRUB's
 # (step 806: drawn in the Neo look; it says so on the serial port).
 # Down twice and Enter pick its third entry, the boot self-test, which
-# ends QEMU with 33; Windows and the firmware's setup are rows of it.
+# ends QEMU with 33; the firmware's setup is a row of it (Windows no longer).
 set +e
 (sleep 6; printf '\033[B'; sleep 1; printf '\033[B'; sleep 1; printf '\r'; sleep 60) | timeout 120 qemu-system-x86_64 \
     -machine q35 -m 1G -display none -serial stdio -no-reboot -device isa-debug-exit,iobase=0xf4,iosize=0x04 -smp 2 \
@@ -112,7 +112,8 @@ echo "--- UEFI: the start menu, Down Down Enter (exit $status)"
 grep -a "Neo loader: start menu\|Count stopped" "$log" | tr -d '\033' || true
 [ "$status" -eq 33 ] || { tail -40 "$log"; fail "start menu: exit status $status, expected 33"; }
 grep -aq "start menu (izbor pri startu)" "$log" || fail "the start menu has no title"
-grep -aq "Windows (on this PC's disk)" "$log" || fail "the start menu has no Windows entry"
+# No Windows row since 2026-12-27 (BitLocker asked for its key).
+if grep -aq "Windows (on this PC's disk)" "$log"; then fail "the start menu still has a Windows entry"; fi
 grep -aq "UEFI firmware settings (BIOS)" "$log" || fail "the start menu has no firmware entry"
 grep -aq "Count stopped: choose with" "$log" || fail "a key did not stop the count"
 # Step 806: the menu is drawn in the Neo look (QEMU's screen can be drawn on).

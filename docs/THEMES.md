@@ -385,7 +385,7 @@ Inspired by: the Amiga pointer editor in Preferences (Workbench 1.0, Commodore, 
 
 ## Roots look, Rasta and Reggae (added 30 November 2026)
 
-An optional look in red, gold and green stripes on vinyl black, sand and palm wood, with record-crate icons, three backdrops *Roots and vinyl*, a turntable skin for Gramophone and Dijana in sunglasses and a knitted cap. Never the default. Music from the owner's label LTDFM Music Global comes only as a separate, non-GPL **Root Sounds** pack with written permission. Full plan, easter eggs and risks: [RASTA-THEME.md](RASTA-THEME.md). Inspired by: Rastafarian red, gold and green (Jamaica, from the 1930s), Jamaican sound system culture (1950s on). Coding steps 382 to 388, about 7 person-months.
+An optional look in red, gold and green stripes on vinyl black, sand and palm wood, with record-crate icons, three backdrops *Roots and vinyl*, a turntable skin for Gramophone and Dijana in sunglasses and a knitted cap. Never the default. The sounds are ours and the owner's own; the Legalize theme is an **18+** corner with a link to the compilation. Full plan, easter eggs and risks: [RASTA-THEME.md](RASTA-THEME.md). Inspired by: Rastafarian red, gold and green (Jamaica, from the 1930s), Jamaican sound system culture (1950s on). Coding steps 382 to 388, about 7 person-months.
 
 Coded 3 December 2026 (steps 382 to 384): the three backdrops, Roots icons in the Neo menu, the Gramophone tile with its turntable and Dijana Roots; see *What is coded* in [RASTA-THEME.md](RASTA-THEME.md).
 

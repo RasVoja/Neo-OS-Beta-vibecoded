@@ -78,7 +78,7 @@ The owner asked (11 December 2026): *"Maximum dual boot support with Windows and
 
 **Coded now:**
 
-- The normal ISO's GRUB menu has **Windows (on this PC's disk)**, **Linux: Ubuntu / Debian / Fedora (on this PC's disk)** when their loaders are found, and **UEFI firmware settings (BIOS)**, so no F11 is needed even from the stick (UEFI only). The Secure Boot image's chain (shim, Neo's loader) is not changed.
+- The normal ISO's GRUB menu (since 30 December 2026 without a Windows row: Windows started from it asked for the BitLocker key; use F11 or the firmware settings row) has **Linux: Ubuntu / Debian / Fedora (on this PC's disk)** when their loaders are found, and **UEFI firmware settings (BIOS)**, so no F11 is needed even from the stick (UEFI only). The Secure Boot image's chain (shim, Neo's loader) is not changed.
 - `DUALBOOT` lists what the EFI system partition starts (Windows Boot Manager, Linux loaders by folder, Neo) and the three ways.
 - `DUALBOOT SCRIPT` writes `neo-dual-boot.cmd` (to USB0: or DH0:): run as administrator in Windows, it checks Secure Boot (`Confirm-SecureBootUEFI`) and takes way 2 (off) or way 1 + 3 (on); `neo-dual-boot.cmd restart` restarts into Neo once; `neo-dual-boot.cmd remove` takes the entry away again. It refuses to run before Neo's files are in `\EFI\neo\`, which the Installer's writing part (step 231, next) puts there.
 - **It is part of the installation** (the owner, 11 December 2026): `INSTALL PLAN` has the line *Add Neo to the Windows boot menu* whenever Windows is on the disk, and the undo record removes it again; `DUALBOOT SCRIPT` is the same thing by hand.

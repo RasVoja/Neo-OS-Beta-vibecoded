@@ -4024,7 +4024,7 @@ const MENU_ITEMS: [(&str, &str); 13] = [
     ("Izgled pri startu", "Look at start"),
     ("Jezik", "Language"),
     ("Pozadina", "Backdrop"),
-    ("Gramofon", "Gramophone"),
+    ("Hi Fi Sound Box", "Hi Fi Sound Box"),
     ("Ponovo pokreni Neo", "Restart Neo"),
     ("Laku noć", "Shut down"),
     ("Efekti", "Effects"),
@@ -4430,11 +4430,11 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
     ),
     // 13-16: Programs.
     (
-        ("Gramofon", "Gramophone"),
+        ("Hi Fi Sound Box", "Hi Fi Sound Box"),
         &[
             MAct::Neo(GRAMOPHONE_ITEM),
             // Steps 310, 311: Disc mode in its own window.
-            MAct::Dos("gramophone", ("Gramofon · Disk (prozor)", "Gramophone · Disc (window)")),
+            MAct::Dos("soundbox", ("Hi Fi Sound Box · Disk (prozor)", "Hi Fi Sound Box · Disc (window)")),
             // Steps 867, 871, 872: Gramophone's Edit mode and the synths.
             MAct::Dos("talas", ("Uredi zvuk (Talas)", "Edit sound (Wave)")),
             MAct::Dos("ritam play", ("Ritam 8", "Ritam 8")),
@@ -4533,7 +4533,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
         ("Testiranje", "Testing"),
         &[
             MAct::Dos("tester window", ("Zadaci za test (lista)", "Test tasks (list)")),
-            MAct::Dos("tester", ("Testerski sto", "Tester's desk")),
+            MAct::Dos("tester window", ("Testerski sto", "Tester's desk")),
             MAct::Dos("tester window report", ("Prijavi grešku testera", "Tester's bug report")),
             MAct::Dos("tester export", ("Izvoz rezultata na USB", "Export the results to USB")),
             MAct::X(&MAct::Dos("tester go", ("Zadatak po zadatak (Neo DOS)", "Task by task (Neo DOS)"))),
@@ -5071,7 +5071,7 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 4] = ["Quill", "NeoFilm", "Gramofon", "Tester"];
+const SELF_HELP: [&str; 4] = ["Quill", "NeoFilm", "SoundBox", "Tester"];
 
 /// F1 and Help › This program (step 733): Neo DOS shows the short help of
 /// the window in front (`HELP PROGRAM <its title>`); Neo DOS comes to the
@@ -5095,15 +5095,7 @@ fn help_this(desk: &mut Desk) -> Option<Rect> {
             return None;
         }
     }
-    let mut r = None;
-    if let Some(i) = desk.neodos() {
-        r = desk.bring_back(i);
-    }
-    let cmd = b"help program ";
-    for &b in core::iter::once(&0x18u8).chain(cmd.iter()).chain(name[..n].iter()).chain(core::iter::once(&b'\r')) {
-        let _ = neo_rt::type_to_console(FOCUS, b);
-    }
-    r
+    run_dos(desk, &["help program ", core::str::from_utf8(&name[..n]).unwrap_or("")])
 }
 
 /// Is the window in front one that shows its own F1 help?
@@ -6311,12 +6303,48 @@ fn quick_button(s: &Screen) {
 }
 
 /// Types `parts` into Neo DOS, in front, on a fresh line (Ctrl+X first).
+/// While Neo DOS is not open on the desk (owner, 2026-12-27) the line
+/// goes in quietly instead (Ctrl+] first): Neo DOS stays where it is and
+/// shows the answer in a message window of its own.
 fn run_dos(desk: &mut Desk, parts: &[&str]) -> Option<Rect> {
-    let r = desk.neodos().and_then(|i| desk.bring_back(i));
-    for b in core::iter::once(0x18u8).chain(parts.iter().flat_map(|p| p.bytes())).chain(core::iter::once(b'\r')) {
+    let quiet = desk.dos_quiet() && !parts.first().is_some_and(|p| needs_dos(p));
+    let r = if quiet { None } else { desk.neodos().and_then(|i| desk.bring_back(i)) };
+    let first = if quiet { QUIET_LINE } else { 0x18u8 };
+    for b in core::iter::once(first).chain(parts.iter().flat_map(|p| p.bytes())).chain(core::iter::once(b'\r')) {
         let _ = neo_rt::type_to_console(FOCUS, b);
     }
     r
+}
+
+/// The byte that starts a quiet line (GS, Ctrl+]): Neo DOS runs it out of
+/// sight and answers in a message window.
+const QUIET_LINE: u8 = 0x1D;
+
+/// Commands that ask questions in Neo DOS itself, so it comes forward for
+/// them even when it is put away.
+fn needs_dos(cmd: &str) -> bool {
+    let c = cmd.trim_start();
+    [
+        "more",
+        "edit",
+        "lookmenu",
+        "looks",
+        "izgled",
+        "wizard",
+        "vodic",
+        "vodič",
+        "tester go",
+        "tester kreni",
+        "requeststring",
+        "requestchoice",
+        "ttp",
+        "macro record",
+        "makro record",
+        "note ",
+        "find all",
+    ]
+    .iter()
+    .any(|w| c.len() >= w.len() && c.is_char_boundary(w.len()) && c[..w.len()].eq_ignore_ascii_case(w))
 }
 
 /// The front program window's name, for PREFS HERE (step 992).
@@ -9219,11 +9247,14 @@ impl Desk {
     /// Neo DOS in front with `cmd` typed on a fresh line (Ctrl+X first),
     /// as a menu item does; the area to draw again.
     fn run_dos(&mut self, cmd: &str) -> Option<Rect> {
-        let r = self.neodos().and_then(|i| self.bring_back(i));
-        for b in core::iter::once(0x18).chain(cmd.bytes()).chain(core::iter::once(b'\r')) {
-            let _ = neo_rt::type_to_console(FOCUS, b);
-        }
-        r
+        run_dos(self, &[cmd])
+    }
+
+    /// Neo DOS is not open on the desk: put away (its X, or the start's
+    /// `neo.dos=menu`), on the Bar, or an icon. Menu items then run their
+    /// command quietly (owner, 2026-12-27).
+    fn dos_quiet(&self) -> bool {
+        self.neodos().and_then(|i| self.windows[i]).is_some_and(|w| w.hidden || w.icon)
     }
 
     fn neodos(&self) -> Option<usize> {
@@ -11066,7 +11097,7 @@ fn neo_main() -> i64 {
                 neo_rt::LOOK_FX if m.a0 == 8 => {
                     // GRAMOPHONE SKIN (steps 312, 328, 441); it shows the
                     // Gramophone too.
-                    roots::SKIN.store(m.a1.min(5), Ordering::Relaxed);
+                    roots::SKIN.store(m.a1.min(6), Ordering::Relaxed);
                     roots::SHOWN.store(true, Ordering::Relaxed);
                     roots::PICKED.store(true, Ordering::Relaxed);
                     add(full_at());
@@ -11119,6 +11150,17 @@ fn neo_main() -> i64 {
                         4 => savers::STRIP.store(m.a1 == 1, Ordering::Relaxed),
                         5 => savers::TRUST.store(m.a1 == 1, Ordering::Relaxed),
                         6 => savers::CONCERT.store(m.a1 == 1, Ordering::Relaxed),
+                        // Owner, 2026-12-27: Neo DOS starts put away, in the
+                        // Neo menu (the boot menu's `neo.dos=menu`).
+                        11 => {
+                            if let Some(i) = desk.neodos() {
+                                if let Some(w) = desk.windows[i].as_mut() {
+                                    w.hidden = true;
+                                }
+                                DOS_PARKED.store(true, Ordering::Relaxed);
+                                desk.set_focus(None);
+                            }
+                        }
                         // Step 1261: FX TEST, measured in the loop below.
                         8 => FX_TEST.store(true, Ordering::Relaxed),
                         // Step 1415: SPEED ANSWER, the clicks' answer times.
@@ -11969,9 +12011,9 @@ fn neo_main() -> i64 {
                                     }
                                     add(roots::area());
                                     if shown {
-                                        dog.say("Gramofon: klikni na ploču.", "Gramophone: click the record.");
+                                        dog.say("Gramofon: klikni na ploču.", "Turntable: click the record.");
                                     } else {
-                                        dog.say("Gramofon je sklonjen.", "The Gramophone is put away.");
+                                        dog.say("Gramofon je sklonjen.", "The turntable is put away.");
                                     }
                                     add(union(dog_at(), bubble_at()));
                                 }

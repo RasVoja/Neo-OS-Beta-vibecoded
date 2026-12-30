@@ -151,7 +151,7 @@ pub const PAGES: [Page; 14] = [
     },
     Page {
         keys: &["talas", "wave"],
-        name: ("Gramofon › Talas", "Gramophone › Wave"),
+        name: ("Hi Fi Sound Box › Talas", "Hi Fi Sound Box › Wave"),
         what: (
             "Uređivač zvuka: seci, utišaj, pojačaj, odjek, markeri i regioni.",
             "The sound editor: cut, fade, normalise, echo, markers and regions.",
@@ -169,8 +169,8 @@ pub const PAGES: [Page; 14] = [
             ("TALAS SAVE <fajl.wav>.", "TALAS SAVE <file.wav>."),
         ],
         keys_help: (
-            "Naredbe u Neo DOS-u; muziku pušta prozor Gramofona (GRAMOFON).",
-            "Commands in Neo DOS; the Gramophone window (GRAMOPHONE) plays music.",
+            "Naredbe u Neo DOS-u; muziku pušta prozor Hi Fi Sound Box (SOUNDBOX).",
+            "Commands in Neo DOS; the Hi Fi Sound Box window (SOUNDBOX) plays music.",
         ),
     },
     Page {
@@ -291,8 +291,8 @@ pub const PAGES: [Page; 14] = [
         ),
     },
     Page {
-        keys: &["gramophone", "gramofon"],
-        name: ("Gramofon · Disk", "Gramophone · Disc"),
+        keys: &["soundbox", "gramophone", "gramofon"],
+        name: ("Hi Fi Sound Box · Disk", "Hi Fi Sound Box · Disc"),
         what: (
             "CD plejer na stolu: disk koji se vrti, spisak pesama, velika dugmad; pamti gde si stao.",
             "The CD player on the desk: a spinning disc, the list of tracks, big buttons; it keeps where you stopped.",
@@ -302,13 +302,13 @@ pub const PAGES: [Page; 14] = [
             "Neo's own code (Rust), neo-wave.library; modelled on the 3DO CD Player (1993), CDTV (1991) and CD32 (1993).",
         ),
         first: [
-            ("GRAMOFON otvara prozor sa WAV fajlovima iz DH0:Music/.", "GRAMOPHONE opens the window with the WAV files of DH0:Music/."),
+            ("SOUNDBOX (i GRAMOFON) otvara prozor sa WAV i MP3 fajlovima iz DH0:Music/.", "SOUNDBOX (or GRAMOPHONE) opens the window with the WAV and MP3 files of DH0:Music/."),
             ("Strelice biraju, Enter pušta, Razmak pauzira.", "The arrows choose, Enter plays, Space pauses."),
             ("Esc pamti mesto; sledeći put Enter nastavlja.", "Esc keeps the place; next time Enter goes on."),
         ],
         keys_help: (
-            "Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik; GRAMOFON SKIN; PRIRUCNIK GRAMOFON, UCI GRAMOFON.",
-            "Up, down, Enter, Space, N, P, S, left, right (5 s), the mouse; F1 help, F2 manual; GRAMOPHONE SKIN; MANUAL GRAMOPHONE, LEARN GRAMOPHONE.",
+            "Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik, O fascikla, V vizuelizator; SOUNDBOX SKIN; PRIRUCNIK SOUNDBOX, UCI SOUNDBOX.",
+            "Up, down, Enter, Space, N, P, S, left, right (5 s), the mouse; F1 help, F2 manual, O folder, V visualiser; SOUNDBOX SKIN; MANUAL SOUNDBOX, LEARN SOUNDBOX.",
         ),
     },
 ];

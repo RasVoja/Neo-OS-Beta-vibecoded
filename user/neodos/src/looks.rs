@@ -145,13 +145,15 @@ pub fn apply_env(name: &str, text: &str) {
 }
 
 /// The Gramophone's skins (steps 312, 328, 441).
-const SKINS: [(&str, &str, &str); 6] = [
-    ("look", "Prati izgled", "Follows the look"),
+const SKINS: [(&str, &str, &str); 7] = [
+    ("look", "Prati izgled (Korenje gramofon, ostali Hi-Fi)", "Follows the look (Roots the turntable, the rest Hi-Fi)"),
     ("wood", "Palmino drvo, ploča", "Palm wood, a record"),
     ("platinum", "Platinasti CD plejer", "Platinum CD player"),
     ("cdtv", "Srebrni daljinski (CDTV)", "Silver Remote (CDTV)"),
     ("cd32", "Plavi disk (CD32)", "Blue Disc (CD32)"),
     ("3do", "Zlatne linije (3DO)", "Gold Lines (3DO)"),
+    // Owner, 2026-12-27: the Hi-Fi line, the default outside Roots.
+    ("hifi", "Hi-Fi linija", "Hi-Fi line"),
 ];
 fn skin_number(word: &str) -> Option<u64> {
     SKINS.iter().position(|s| s.0.eq_ignore_ascii_case(word)).map(|i| i as u64)
@@ -337,14 +339,14 @@ pub fn gramophone(arg: &str) {
     if (what.eq_ignore_ascii_case("skin") || what.eq_ignore_ascii_case("koza")) && skin_number(name).is_some() {
         let i = skin_number(name).unwrap_or(0) as usize;
         keep("gramskin", SKINS[i].0);
-        println!("{} {}", tr("Gramofon:", "Gramophone:"), tr(SKINS[i].1, SKINS[i].2));
+        println!("{} {}", tr("Hi Fi Sound Box:", "Hi Fi Sound Box:"), tr(SKINS[i].1, SKINS[i].2));
         return;
     }
-    println!("{}", tr("Kože Gramofona:", "Gramophone skins:"));
+    println!("{}", tr("Kože za Hi Fi Sound Box:", "Hi Fi Sound Box skins:"));
     for (word, sr, en) in SKINS.iter() {
         println!("  {:<10} {}", word, tr(sr, en));
     }
-    println!("GRAMOPHONE SKIN <name>");
+    println!("SOUNDBOX SKIN <name>");
 }
 
 /// ERA [<year>] (SR DOBA, step 440): the look of a year, or the list and

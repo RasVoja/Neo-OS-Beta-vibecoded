@@ -361,7 +361,7 @@ Redosled je vlasnikov plan od 5 % do 10 % (blokovi, vidi [ROADMAP-1.0.sr.md](ROA
 - **Slobodne strateške igre [1.0]:** Freeciv, OpenTTD (sa slobodnim kompletima OpenGFX/OpenSFX/OpenMSX), UFO: Alien Invasion (potpuno slobodna igra u stilu X-COM-a), FreeOrion, Widelands, Warzone 2100 i Hedgewars pridružuju se igrama 0 A.D. i Wesnoth kao gotove igre preko Flatpaka.
 - **OpenXcom kao „Branioci” [1.0]:** isporučuje se GPL-3.0 motor; originalni X-COM podaci nisu slobodni, pa ih korisnik donosi iz svoje kopije (Steam, GOG ili CD). Neo nikad ne isporučuje zaštićene fajlove igara.
 - **„Ova igra traži tvoje fajlove” [1.0]:** jedna strana u Arkadi za OpenXcom, OpenApoc, Pyskool, ROM-ove i BIOS fajlove: nađi ih na ovom računaru, izaberi folder ili CD/ISO, provera imena i kontrolnih suma, kopija u `DOCS:Games/`, ponovna provera posle ažuriranja kroz Obnovu. Inspirisano: folder sa podacima u OpenXcom-u (od 2010), provera ROM-ova u MAME-u (od 1997), OpenRA instalacija sadržaja (od 2010).
-- **LTDFM paket muzike [1.3, plan]:** muzika i crteži izdavača LTDFM za naše Neo igre (Kristal, Fliper Kosmos, Potjera) kao odvojen opcioni paket, tek posle pisanog dogovora sa izdavačem; ISO ostaje slobodan. Inspirisano: licencirana muzika u igrama *Wipeout* (Psygnosis, 1995) i *Tony Hawk's Pro Skater* (Neversoft, 1999).
+- *Korak 565, paket muzike izdavača, otpao je 30. decembra 2026 (vlasnik): muzika igara je naša ili vlasnikova.*
 - Koraci kodiranja 560 do 565, oko 5 čovek-meseci. **Verzija 1.1:** domaći Neo portovi ovih igara kroz SDL na Neo Kitu, koraci 566 do 571, oko 24 čovek-meseca.
 
 **Grafika, stariji računari i fajl sistemi** (dodato 29. novembra 2026; detalji u [GRAPHICS.sr.md](GRAPHICS.sr.md), [FILESYSTEM.sr.md](FILESYSTEM.sr.md), [INSTALLER.sr.md](INSTALLER.sr.md))
@@ -429,10 +429,10 @@ Redosled je vlasnikov plan od 5 % do 10 % (blokovi, vidi [ROADMAP-1.0.sr.md](ROA
 **Liste uzora**
 - AmigaOS, Atari TOS i FreeMiNT, klasični Mac, BeOS i Haiku, RISC OS, Plan 9 from Bell Labs, ZX Spectrum, te navike modernog macOS-a i Unix sveta: vidi strane plana ispod.
 
-### Izgled Korenje i Root Sounds (dodato 30. novembra 2026)
+### Izgled Korenje i kutak Legalizuj 18+ (dodato 30. novembra 2026)
 
 - **Izgled Korenje** (opcioni, nikad podrazumevan): crvena, zlatna i zelena pruga na vinil crnoj, pesku i palminom drvetu; ikone kao sanduk ploča; tri pozadine *Korenje i vinil*; izgled gramofona za Gramofon; Dijana sa naočarima i pletenom kapom; Neo DOS egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE`; čuvar ekrana *Dub talasi*. Inspirisano: rastafarijanska crvena, zlatna i zelena (Jamajka, od 1930-ih), sound system kultura (Jamajka, od 1950-ih), `fortune` (Unix, 1979).
-- Paket **Root Sounds**: pesme i krediti Root Label / LTDFM Music Global, poseban paket van GPL-a i van osnovnog ISO-a, samo uz pismenu dozvolu izdavača; može da se isključi ili ukloni.
+- **Zvuci Korenja i kutak Legalizuj 18+** (promenjeno 30. decembra 2026): naši i vlasnikovi zvuci kao zvučni font Korenja; egg `LEGALIZE` sa linkom ka kompilaciji *Legalizuj 2026*, oznaka 18+, samo nalozi odraslih, isključen dok se ne uključi.
 - Kodirano 3. decembra 2026 (koraci 382 do 384): tri pozadine *Korenje*, *Vinil* i *Sound system* (Neo meni › Pozadina), Roots ikone u Neo meniju, pločica **Gramofon** sa pločom koja se vrti i ručicom (Neo meni › Gramofon, u svakom izgledu), Dijana Korenje koja klima u ritmu i prazno mesto za gosta. Još bez zvuka (nema audio drajvera). Posle vlasnikovog testa: Gramofon ostaje u svakom izgledu, a svaka pločica na desktopu se pomera za traku sa naslovom.
 - Koraci kodiranja 382 do 388, oko 7 čovek-meseci ([RASTA-THEME.sr.md](RASTA-THEME.sr.md)).
 

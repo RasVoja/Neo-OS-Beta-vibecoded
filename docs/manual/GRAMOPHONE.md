@@ -1,6 +1,8 @@
-# Gramophone: manual
+# Hi Fi Sound Box (was Gramophone): manual
 
 [Srpski](GRAMOPHONE.sr.md)
+
+*Since 30 December 2026 the program is called **Hi Fi Sound Box** (the owner's choice); its recording part, when it comes, is **Sonic Catcher**. `SOUNDBOX` opens it; `GRAMOPHONE` and `GRAMOFON` still work. The turntable stays as the skin of the Roots look; the other looks get the Hi-Fi line. Keys O (folder) and V (visualiser) are new.*
 
 Gramophone is Neo's music program. Its first mode, Disc, is the CD player on the desk: a spinning disc, the list of tracks and big buttons. Easy on top: put music in a folder, open Gramophone, press Enter. Power underneath: any WAV is mixed to the sound card's rate, the place is kept in a plain setting, and the skins follow the looks.
 

@@ -78,7 +78,7 @@ Vlasnik je pitao (11. decembar 2026): *"Maksimalna podrška dual bootu sa Window
 
 **Kodirano sada:**
 
-- GRUB meni običnog ISO-a ima **Windows (on this PC's disk)**, **Linux: Ubuntu / Debian / Fedora (on this PC's disk)** kad nađe njihove loadere, i **UEFI firmware settings (BIOS)**, pa F11 ne treba ni sa stika (samo UEFI). Lanac Secure Boot slike (shim, Neo loader) nije menjan.
+- GRUB meni običnog ISO-a (od 30. decembra 2026 bez reda za Windows: Windows pokrenut odatle je tražio BitLocker ključ; koristi F11 ili red za podešavanja firmvera) ima **Linux: Ubuntu / Debian / Fedora (on this PC's disk)** kad nađe njihove loadere, i **UEFI firmware settings (BIOS)**, pa F11 ne treba ni sa stika (samo UEFI). Lanac Secure Boot slike (shim, Neo loader) nije menjan.
 - `DUALBOOT` kaže šta EFI particija pokreće (Windows Boot Manager, Linux loaderi po folderu, Neo) i tri načina.
 - `DUALBOOT SCRIPT` piše `neo-dual-boot.cmd` (na USB0: ili DH0:): pokrenuta kao administrator u Windowsu, proverava Secure Boot (`Confirm-SecureBootUEFI`) i bira način 2 (isključen) ili 1 + 3 (uključen); `neo-dual-boot.cmd restart` jednom restartuje u Neo; `neo-dual-boot.cmd remove` uklanja stavku. Odbija da radi dok Neo fajlovi nisu u `\EFI\neo\`, gde ih stavlja deo Instalera koji piše (korak 231, sledeći).
 - **Deo je instalacije** (vlasnik, 11. decembar 2026): `INSTALL PLAN` ima red *Dodaj Neo u Windows boot meni* kad god je Windows na disku, a zapis za vraćanje ga uklanja; `DUALBOOT SCRIPT` je isto to ručno.

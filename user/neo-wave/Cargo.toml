@@ -7,3 +7,7 @@ description = "neo-wave.library: Wave (Talas) sound editing, the Ritam 8 and Kis
 
 [lib]
 bench = false
+
+[dependencies]
+# MP3 for Gramophone (owner, 2026-12-27): minimp3 ported to safe Rust.
+nanomp3-core = { path = "../vendor/nanomp3-core", default-features = false }

@@ -66,7 +66,7 @@ const GROUPS: [(&str, &str, &str); 23] = [
     ("Prikaz|View", "Ekran", "Screen"),
     ("Prikaz|View", "Jezik i pismo", "Language and script"),
     ("Prikaz|View", "Za stare izglede", "Retro touches"),
-    ("Programi|Programs", "Gramofon", "Gramophone"),
+    ("Programi|Programs", "Hi Fi Sound Box", "Hi Fi Sound Box"),
     ("Programi|Programs", "Pisanje i brojevi", "Writing and numbers"),
     ("Programi|Programs", "Slike i znanje", "Pictures and knowledge"),
     ("Programi|Programs", "Uređaji", "Devices"),

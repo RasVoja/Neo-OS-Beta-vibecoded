@@ -58,8 +58,10 @@ set gfxpayload=1920x1080x32,1024x768x32,800x600x32,auto
 set timeout=1
 set default=$default
 
+# neo.dos=menu (owner, 2026-12-27): Neo DOS waits in the Neo menu until
+# it is opened; the system's answers come as message windows.
 menuentry "Neo Boing Platinum OS" {
-    multiboot2 /boot/fortress neo.shell
+    multiboot2 /boot/fortress neo.shell neo.dos=menu
     module2 /boot/bootfs.tar bootfs
     module2 /boot/fortress install:fortress
     module2 /boot/install/grubx64.efi install:grubx64.efi
@@ -85,7 +87,7 @@ menuentry "Neo Boing Platinum OS: boot self-test (for developers; restarts after
 # Restarts always through the BIOS (no warm jump): for a PC where Neo's
 # warm restart (kexec, docs/RAD.md) shows a black screen or freezes.
 menuentry "Neo Boing Platinum OS: restart through the BIOS (if the warm restart freezes)" {
-    multiboot2 /boot/fortress neo.shell neo.restart=bios
+    multiboot2 /boot/fortress neo.shell neo.restart=bios neo.dos=menu
     module2 /boot/bootfs.tar bootfs
     module2 /boot/fortress install:fortress
     module2 /boot/install/grubx64.efi install:grubx64.efi
@@ -95,7 +97,7 @@ menuentry "Neo Boing Platinum OS: restart through the BIOS (if the warm restart 
 # Step 403: every part at Minimum and the effects off, this once (an old
 # PC, a slow screen, or to see whether the effects are the trouble).
 menuentry "Neo Boing Platinum OS: Minimum profile (effects off, this once)" {
-    multiboot2 /boot/fortress neo.shell neo.level=min
+    multiboot2 /boot/fortress neo.shell neo.level=min neo.dos=menu
     module2 /boot/bootfs.tar bootfs
     module2 /boot/fortress install:fortress
     module2 /boot/install/grubx64.efi install:grubx64.efi
@@ -114,19 +116,15 @@ menuentry "Neo Boing Platinum OS: debug (Bedem walls in the kernel heap)" {
 
 # Dual boot (step 673): the other systems on this PC's disks, found by
 # their UEFI loaders, so the firmware's boot key (F11, F8, F12) is not
-# needed. UEFI only; nothing on any disk is changed. Windows' own loader
-# is signed, so this works with Secure Boot too.
+# needed. UEFI only; nothing on any disk is changed.
 if [ "\$grub_platform" = "efi" ]; then
     insmod part_gpt
     insmod part_msdos
     insmod fat
     insmod chain
-    if search --no-floppy --file --set=found /EFI/Microsoft/Boot/bootmgfw.efi; then
-        menuentry "Windows (on this PC's disk)" {
-            search --no-floppy --file --set=root /EFI/Microsoft/Boot/bootmgfw.efi
-            chainloader /EFI/Microsoft/Boot/bootmgfw.efi
-        }
-    fi
+    # No Windows row (owner, 2026-12-27): Windows started from here asks
+    # for the BitLocker key. Windows starts from the firmware's boot menu
+    # (F11) or through "UEFI firmware settings (BIOS)" below.
     if search --no-floppy --file --set=found /EFI/ubuntu/shimx64.efi; then
         menuentry "Linux: Ubuntu (on this PC's disk)" {
             search --no-floppy --file --set=root /EFI/ubuntu/shimx64.efi

@@ -259,6 +259,15 @@ pub enum Event {
     Resize(i32, i32),
 }
 
+/// Windows this program asked for since it started (Neo DOS: did a
+/// command open its own window?).
+static OPENED: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+
+/// How many windows this program has asked for.
+pub fn windows_opened() -> usize {
+    OPENED.load(core::sync::atomic::Ordering::Relaxed)
+}
+
 /// A window of this program's own, opened through the display service.
 pub struct Window {
     pub canvas: Canvas,
@@ -278,6 +287,7 @@ impl Window {
     /// and after `Event::Resize` the program draws again and calls
     /// `drawn_at` with the size it drew.
     pub fn open_sized(title: &str, w: i32, h: i32, max_w: i32, max_h: i32) -> Result<Window, Error> {
+        OPENED.fetch_add(1, core::sync::atomic::Ordering::Relaxed);
         let display = neo_rt::find_port("display")?;
         let (max_w, max_h) = (max_w.max(w), max_h.max(h));
         let pages = ((max_w * max_h * 4) as u64).div_ceil(4096);

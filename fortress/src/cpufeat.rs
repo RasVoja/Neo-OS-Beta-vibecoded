@@ -392,6 +392,14 @@ pub fn set_boot_minimum(on: bool) {
     BOOT_MINIMUM.store(on, core::sync::atomic::Ordering::Relaxed);
 }
 
+/// The boot menu's normal entries say `neo.dos=menu` (owner, 2026-12-27):
+/// Neo DOS starts waiting in the Neo menu, not as a window on the desk.
+static DOS_IN_MENU: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+pub fn set_dos_in_menu(on: bool) {
+    DOS_IN_MENU.store(on, core::sync::atomic::Ordering::Relaxed);
+}
+
 pub fn listing(f: &Features) -> String {
     let mut s = String::new();
     for l in boot_lines(f) {
@@ -414,6 +422,9 @@ pub fn listing(f: &Features) -> String {
     s.push('\n');
     if BOOT_MINIMUM.load(core::sync::atomic::Ordering::Relaxed) {
         s.push_str("Boot menu: the Minimum profile for this start (neo.level=min).\n");
+    }
+    if DOS_IN_MENU.load(core::sync::atomic::Ordering::Relaxed) {
+        s.push_str("Boot menu: Neo DOS waits in the Neo menu (neo.dos=menu).\n");
     }
     s.push_str(&alloc::format!(
         "CPU extras: SSE4a {}, CMPXCHG16B {}, LZCNT {}, MOVBE {}, XSAVE {}, 3DNow! {}, CLFLUSHOPT {}, FSGSBASE {}, RDRAND {}.\n",
