@@ -933,12 +933,20 @@ expect "^  Found \"mil\": place [0-9]* (Mil"
 expect "^  End: place 100000 chosen"
 [ "$(grep -c '^KIT: all good.' "$log")" -eq 2 ] || fail "KIT is not all good"
 # SOUND FONTS 1466-1469 (round 85): 33 made fonts, 40 moments, a font of
-# your own in SOUNDS: made from Candy, read back and used.
-fresh_disk
+# your own in SOUNDS: made from Candy, read back and used. On a disk of
+# its own, so the writable DH0: the next blocks use stays as it was.
+sfdisk=$(mktemp)
+cp "$disk" "$sfdisk"
+olddiskfile=$diskfile
+olddiskopt=$diskopt
+diskfile="$sfdisk"
+diskopt="cache=writethrough"
 input='soundfont\rsoundfont moments\rsoundfont use neon\rsoundfont play done\rsoundfont make moj from candy\rsoundfont info moj\rsoundfont use moj\rsoundfont play mail\rsoundfont use nema\rendcli\r'
 boot "neo.shell"
 input=""
-read_only_disk
+diskfile=$olddiskfile
+diskopt=$olddiskopt
+rm -f "$sfdisk"
 [ "$status" -eq 33 ] || fail "SOUND FONTS 1466: exit status $status, expected 33"
 expect "^    31 neon        Night Neon: a synth$"
 expect "^    battery    the battery is low$"
