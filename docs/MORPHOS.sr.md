@@ -123,7 +123,7 @@ Vlasnik je pitao (13. decembar 2026): *„Poslednje izdanje MorphOS-a donelo je 
 | Workbench ekran na više monitora, EDID (3.20) | Više monitora (MULTI-MONITOR.sr.md), `GFX EDID` (korak 336) |
 | Uređivanje liste sa višestrukim izborom, birač boja sa skorašnjim bojama | Neo Kit K33 i K39 (koraci 617 do 619); M9 dodaje *boje iz dokumenta* |
 | QOI datatip (3.20) | QOI slike u snimaču ekrana (SCREEN-RECORDER.md) |
-| FirstFlight dobrodošlica (3.10) | Obilazak Prvi koraci (korak 757) |
+| FirstFlight dobrodošlica (3.10) | Obilazak (korak 757) |
 | Iris pošta, Wayfarer (WebKit) | Pismo, Pregledač (WebKit prvi) |
 | Hollywood u FlowStudio-u (3.12) | Neo BASIC u Hollywood stilu (NEO-BASIC.sr.md) |
 | Hex editor (3.18) | `HEXDUMP` u Neo DOS-u (korak 81); pun hex editor se ne uzima za 1.0 |

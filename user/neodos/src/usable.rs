@@ -846,7 +846,7 @@ const CATALOGUE: [Entry; 7] = [
     (
         "readonly",
         ("Na taj disk se ne može pisati.", "That disk cannot be written to."),
-        ("Snimi na DH0:", "Save to DH0:"),
+        ("Sačuvaj na DH0:", "Save to DH0:"),
         "avail",
         ("MOUNT, COPY na stik", "MOUNT, COPY to a stick"),
     ),

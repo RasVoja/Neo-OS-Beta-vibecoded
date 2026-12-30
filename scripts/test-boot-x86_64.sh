@@ -908,7 +908,7 @@ expect "^Target: 1920 x 1080 at 60.00 Hz: total 2000 x 1111, 133.320 MHz, from V
 expect "^  crash      When a program crashes"
 expect "^  Do it: HELP disks DO   (MOUNT)"
 expect "^DH0 (the first disk)"
-expect "^  Shift+Alt+Alt is the soft reset, as Ctrl+Amiga+Amiga."
+expect "^  Shift+Alt+Alt is the warm restart, as Ctrl+Amiga+Amiga."
 expect "^Notification sent: Zdravo"
 # Steps 655 to 657, 206 to 209, 226, 228 and 368 (11 December 2026): the
 # AmigaOS-like layout, the start scripts, the Secure Boot chain, tasks with

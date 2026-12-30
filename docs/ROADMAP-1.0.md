@@ -2039,6 +2039,16 @@ The owner (26 December 2026): *"Can we make icon sets like MagicWB/NewIcons on t
 
 End user: picks a look and the icons follow. Customisation: mixing sets, your own pack, the editor. Serbian angle: the Galaksija 83 and Ја волим Србију sets, icon names in Latin and Cyrillic, the font icon shows *Жж*. **1.0 grows by 11.5 pm, 1.1 by 3.5 pm.** Next free step: **1442**.
 
+### Version 1.0: Dijana says why an option is unavailable (step 1442)
+
+The owner answered the word questions (30 December 2026, [TRANSLATION-REVIEW.md](TRANSLATION-REVIEW.md)): an option that cannot be used is shown as **unavailable** (SR *nedostupno*, not *sivo*), and *"on hover Dijana says what is missing to use it"*. Neo DOS already prints the reason next to the word (GFX PROFILE); this step brings it to every window.
+
+| Step | What | DOS / GUI / BASIC | Inspired by (source, platform, year) | Version | About | State |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1442 | **Why is this unavailable?** Every unavailable checkbox, button or menu item in `neo-ui.library` carries a short reason (*needs a newer driver*, *the card has no HDR*, *turn on Expert*); when the mouse rests on it, Dijana (or the chosen resident) says it in her bubble, with one *Show me* link to the place that fixes it; the same line on a long press in touch mode and for the screen reader | Neo DOS prints the reason next to *unavailable* (GFX PROFILE already does), `WHY <setting>`; GUI: hover over any unavailable item; Neo BASIC `WHY$(control)` | balloon help (Apple, System 7, 1991); MUI bubble help (Amiga, 1993); tooltips on disabled controls (Windows 95, 1995) | 1.0 | 1 pm | planned; the word *nedostupno* is done (30 December 2026) |
+
+End user: no more guessing why a box will not tick. Customisation: hints can be turned off in Prefs › Help, or shown as a plain tooltip without Dijana. Serbian angle: the reasons are written in plain Serbian first, Latin and Cyrillic. **1.0 grows by 1 pm.** Next free step: **1443**.
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.

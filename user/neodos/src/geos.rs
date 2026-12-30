@@ -178,7 +178,7 @@ pub fn album(shell: &Shell, arg: &str) {
             println!(
                 "{}",
                 tr(
-                    "Album nije snimljen (DH0: je pun ili samo za čitanje).",
+                    "Album nije sačuvan (DH0: je pun ili samo za čitanje).",
                     "The album was not saved (DH0: is full or read-only)."
                 )
             );
@@ -233,7 +233,7 @@ pub fn album(shell: &Shell, arg: &str) {
         if shell.put_quiet(ALBUMS, &out[..n]) {
             println!("{} {} {} {}.", tr("Strana", "Page"), p, tr("je izvađena iz albuma", "is out of the album"), name);
         } else {
-            println!("{}", tr("Album nije snimljen.", "The album was not saved."));
+            println!("{}", tr("Album nije sačuvan.", "The album was not saved."));
         }
         return;
     }
@@ -548,7 +548,7 @@ pub fn merge(shell: &Shell, arg: &str) {
                 println!("{}", core::str::from_utf8(&out[..n]).unwrap_or(""));
             }
         } else if !shell.put_quiet(file.as_str(), &out[..n]) {
-            println!("{} {}", tr("Nije snimljeno:", "Not saved:"), file.as_str());
+            println!("{} {}", tr("Nije sačuvano:", "Not saved:"), file.as_str());
             return;
         }
     }
@@ -557,7 +557,7 @@ pub fn merge(shell: &Shell, arg: &str) {
             "{} {}",
             count,
             tr(
-                "pisama bi bilo napisano (PRETEND: ništa nije snimljeno).",
+                "pisama bi bilo napisano (PRETEND: ništa nije sačuvano).",
                 "letters would be written (PRETEND: nothing saved)."
             )
         );
