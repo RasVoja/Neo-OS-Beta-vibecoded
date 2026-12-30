@@ -156,7 +156,7 @@ What can be coded after the test machine block: 1014. A1 is planned and prototyp
 | 772 | 7z, TAR, LHA, LZX and ADF as folders (ZIP is done) | yes (TAR, LHA, ADF in Rust first) | 1.0 | 0.8 pm |
 | 773 | *Copy link* on Prefs pages and folders (Prefs done in round 69: *Copy link* at the top right of every page; folders in round 71: `DRAWER LINK`, Disks › *Drawer › Copy link*) | yes | 1.0 | 0.1 pm |
 | 776 | the commands of the list not yet in Neo DOS | yes | 1.0 | 0.3 pm |
-| 777 | the TLSF timing test in CI | yes | 1.0 | 0.2 pm |
+| 777 | the TLSF timing test in CI (round 77: steps counted, at most 3 per allocation and per free, checked in the self-test boot) | yes | 1.0 | 0.2 pm |
 | 766, 767 | Sheet ODS and full XLSX; CardDAV and CalDAV | yes | 1.1, early | 9.5 pm |
 | 774, 775 | shared keyboard and mouse (Input Leap) and Wake-on-LAN; the macro recorder in every program | yes | 1.1, early | 3.5 pm |
 | 778 | one sensors interface | yes | 1.1, early | 1.5 pm |

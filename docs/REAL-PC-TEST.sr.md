@@ -605,6 +605,17 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ey. Test vremena memorije za rad u realnom vremenu (30. decembar 2026, runda 77)
+
+Oko 1 minut; ništa se ne klikće, pokretanje sve uradi.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pokreni sa `neo.test` (Neo meni › Pokretanje sa samoproverom, ili u redu za pokretanje) | *Self-test: TLSF real-time allocator ok (... 3 steps per allocation and 3 per free at most (constant time) ...)*; slika |
+| 2 | Uporedi broj *worst allocation ... cycles* sa onim iz QEMU-a (oko 670 000) | na Threadripper-u je mnogo manji; koraci ostaju 3 i 3 |
+
+Isto kao lista: 1) red za TLSF kaže constant time; 2) broj ciklusa na pravom računaru.
+
 ## 4ex. Šta je novo u ovom izdanju i oznaka Generalka (30. decembar 2026, runda 76)
 
 Oko 1 minut.

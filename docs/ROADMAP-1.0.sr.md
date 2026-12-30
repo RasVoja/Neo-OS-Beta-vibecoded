@@ -156,7 +156,7 @@ Zajedno 1066 do 1070 i 1078 su 6 č-m (1.1), a 1074 do 1077 su 6,5 č-m (1.3). O
 | 772 | 7z, TAR, LHA, LZX i ADF kao fascikle (ZIP je gotov) | da (prvo TAR, LHA, ADF u Rust-u) | 1.0 | 0,8 č-m |
 | 773 | *Kopiraj vezu* na stranama Podešavanja i fasciklama (Podešavanja urađena u rundi 69: *Kopiraj vezu* gore desno na svakoj strani; fascikle u rundi 71: `DRAWER LINK`, Diskovi › *Fioka › Kopiraj vezu*) | da | 1.0 | 0,1 č-m |
 | 776 | naredbe sa spiska koje još nisu u Neo DOS-u | da | 1.0 | 0,3 č-m |
-| 777 | TLSF test vremena u CI | da | 1.0 | 0,2 č-m |
+| 777 | TLSF test vremena u CI (runda 77: broje se koraci, najviše 3 po dodeli i po oslobađanju, provera u pokretanju sa samoproverom) | da | 1.0 | 0,2 č-m |
 | 766, 767 | Sheet ODS i puni XLSX; CardDAV i CalDAV | da | 1.1, ranije | 9,5 č-m |
 | 774, 775 | deljena tastatura i miš (Input Leap) i Wake-on-LAN; snimač makroa u svakom programu | da | 1.1, ranije | 3,5 č-m |
 | 778 | jedan interfejs za senzore | da | 1.1, ranije | 1,5 č-m |

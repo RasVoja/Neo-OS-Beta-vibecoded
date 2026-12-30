@@ -4416,6 +4416,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 77 of 30 December 2026: the TLSF timing test in CI (777)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Timing test (777) | sound and other real-time work never wait longer for memory, however full it is; the self-test boot proves it on every build | the TLSF pool counts its list steps (inserts, removes, a second bitmap look); the self-test asserts at most 3 per allocation and 3 per free over 512 blocks x 8 rounds, and prints them |
+| Why steps, not cycles | the same check passes in an emulator and on a real PC | cycles in QEMU (TCG) say little and change from run to run, so CI checks the count; cycles are still printed for real hardware |
+
+- Where: `fortress/src/mem/tlsf.rs`, `scripts/test-boot-x86_64.sh`; REAL-PC-TEST 4ey.
+- Tested in QEMU: the self-test boot printed *3 steps per allocation and 3 per free at most (constant time)*. Not tested on real hardware yet (4ey).
+- About 25 h (code 10, docs and test 15; 0.16 person-months), counted toward 1.0. Running total about 274.86 person-months, 5.14 % of 5 350.
+
 ## Round 76 of 30 December 2026: what is new, and the Generalka label (765)
 
 Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).

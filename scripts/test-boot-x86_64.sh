@@ -81,6 +81,8 @@ expect "Self-test: HDR from the EDID ok (PQ true, HLG true, 603 nits, BT.2020 tr
 expect "Self-test: page protection ok"
 expect "^Page protection: NX on, global kernel pages on, SMEP .*SMAP not yet; 1 GiB pages: not used (steps 497 to 501)."
 expect "Self-test: TLSF real-time allocator ok (512 blocks x 8 rounds, pool whole again"
+# Step 777 (round 77): the TLSF timing test, counted in steps, not cycles.
+expect "Self-test: TLSF.* [0-3] steps per allocation and [0-3] per free at most (constant time)"
 expect "Self-test: jobs on every processor ok (256 jobs on 4 of 4 processors)"
 expect "Self-test: a block per processor ok (4 blocks"
 expect "ACPI [0-9.+]*: 4 CPUs, I/O APIC at 0xfec00000, [0-9]* interrupt overrides, power off ready."
