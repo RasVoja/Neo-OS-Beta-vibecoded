@@ -605,6 +605,21 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fg. Uređivač boja ikona (30. decembar 2026, runda 84)
+
+Oko 3 minuta mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Podešavanja › Izgled › *Ikone › Uredi boje…* (ili `ICONS EDIT`) | prozor *Ikone*: ikona velika levo, 16 boja seta gore desno, kutija novih boja ispod njih (slika) |
+| 2 | Strelice levo i desno, ili klik na malu ikonu ispod velike | ikona se menja |
+| 3 | Klik na plavu boju (četvrtu), pa na crvenu u kutiji | USB stik i svaki plavi deo odmah postaju crveni; red kaže *nije sačuvano* |
+| 4 | S, pa Esc | *Saved iconset=mine*; ikone stola koriste tvoje boje |
+| 5 | Opet `ICONS EDIT`, F, S | vraćaju se fabričke boje seta od kog si krenuo |
+| 6 | `ICONS SET LOOK`, pa `ICONS SET MINE` | set izgleda, pa opet tvoj set |
+
+Isto kao spisak: 1) uređivač; 2) izbor ikone; 3) promena boje; 4) S čuva; 5) F fabričke; 6) ICONS SET MINE.
+
 ## 4ff. Set ikona za svaki izgled (30. decembar 2026, runda 83)
 
 Oko 3 minuta.

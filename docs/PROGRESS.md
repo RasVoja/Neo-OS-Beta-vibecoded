@@ -4413,6 +4413,17 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 84 of 30 December 2026: the icon colour editor (1438, first part)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Icon editor (1438) | Prefs › Look › *Icons › Edit colours…*: click a colour of the set, then a new one, and every icon changes at once; S keeps it as *my set*, F brings the factory colours back; the original set is never changed | `ICONS EDIT [<icon number>]` (SR `IKONE UREDI`); my set is ENVARC:iconbase (the set it started from, which gives the style) plus iconmine and iconmine2 (eight colours each, as a variable holds 64 letters) |
+| My set (1438) | `ICONS SET MINE` puts your set back after another one | the desk gets the colours as LOOK_FX 14 (place and colour) and the base set as LOOK_FX 15, and redraws after each eight |
+
+- Where: `user/neodos/src/iconedit.rs` (new), `iconsets.rs`, `main.rs`, `whatsnew.txt`, `user/display/src/main.rs`; REAL-PC-TEST 4fg.
+- Tested in QEMU: `ICONS EDIT 9` showed the USB stick; a click on blue and on red made it red, S saved the three variables and `iconset mine`; with a red outline the desk icons were framed in red (screen pictures r84-*). Not tested: F, Tab, up and down arrows (simple code). Not done: changing an icon's shapes and pixels, taking an icon from another set, importing a picture, the size slider, parts of the look beyond icons (1438 rest).
+- About 55 h (code 35, docs and test 20; 0.34 person-months), counted toward 1.0. Running total about 279.50 person-months, 5.22 % of 5 350.
+
 ## Round 83 of 30 December 2026: a set of icons for every look (1437, first part)
 
 Owner's rule (26 December): every theme has its own icon set.

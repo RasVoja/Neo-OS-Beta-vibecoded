@@ -4374,6 +4374,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             // Step 1437: every look has its own icon set.
             MAct::Dos("icons set look", ("Ikone › Prate izgled", "Icons › Follow the look")),
             MAct::Dos("icons sets", ("Ikone › Svi setovi (ICONS SETS)", "Icons › All sets (ICONS SETS)")),
+            MAct::Dos("icons edit", ("Ikone › Uredi boje… (ICONS EDIT)", "Icons › Edit colours… (ICONS EDIT)")),
             MAct::X(&MAct::Dos("look", ("Izgledi i njihove boje (LOOK)", "Looks and their colours (LOOK)"))),
             MAct::X(&MAct::Dos("theme show", ("Tema iz fajla", "Theme file"))),
             MAct::X(&MAct::Dos("pointer edit", ("Uređivač pokazivača", "Pointer editor"))),
@@ -6810,9 +6811,20 @@ fn thing_hit((px, py): (i32, i32)) -> Option<usize> {
 /// The icon set (step 1437): 0 follows the look, k + 1 is set k
 /// (`ICONS SET`, ENVARC:iconset, sent by Neo DOS as LOOK_FX 13).
 static ICON_SET: AtomicU64 = AtomicU64::new(0);
+/// My set from the icon editor (step 1438): colours and base set sent by
+/// Neo DOS as LOOK_FX 14 and 15; used when ICON_SET is 100.
+static mut MINE_SET: neo_gfx::icons::LookSet = neo_gfx::icons::LookSet {
+    word: "mine",
+    sr: "Moj set",
+    en: "My set",
+    style: neo_gfx::icons::Style::Gradient,
+    palette: neo_gfx::icons::PALETTE,
+};
 fn icon_set() -> &'static neo_gfx::icons::LookSet {
     match ICON_SET.load(Ordering::Relaxed) {
         0 => neo_gfx::icons::set_for_look(LOOK.load(Ordering::Relaxed)),
+        // Only the display service's one thread writes it.
+        100 => unsafe { &*core::ptr::addr_of!(MINE_SET) },
         k => neo_gfx::icons::LOOK_SETS.get(k as usize - 1).unwrap_or(&neo_gfx::icons::LOOK_SETS[0]),
     }
 }
@@ -11257,6 +11269,21 @@ fn neo_main() -> i64 {
                         }
                     }
                     add(full_at());
+                }
+                neo_rt::LOOK_FX if m.a0 == 14 || m.a0 == 15 => {
+                    // Step 1438: my set's colour (place << 24 | colour) or
+                    // its base set; redrawn after the last of each eight.
+                    // Only this thread writes MINE_SET.
+                    let mine = unsafe { &mut *core::ptr::addr_of_mut!(MINE_SET) };
+                    if m.a0 == 14 {
+                        mine.palette[(m.a1 >> 24) as usize & 15] = (m.a1 & 0xFF_FFFF) as u32;
+                    } else if let Some(b) = neo_gfx::icons::LOOK_SETS.get(m.a1 as usize) {
+                        mine.style = b.style;
+                    }
+                    if ICON_SET.load(Ordering::Relaxed) == 100 && (m.a0 == 15 || m.a1 >> 24 & 7 == 7) {
+                        paint_wall();
+                        add(full_at());
+                    }
                 }
                 neo_rt::LOOK_FX if m.a0 == 13 => {
                     // Step 1437: ICONS SET, the desk icons redrawn.

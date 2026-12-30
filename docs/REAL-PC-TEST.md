@@ -605,6 +605,21 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fg. The icon colour editor (30 December 2026, round 84)
+
+About 3 minutes with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Prefs › Look › *Icons › Edit colours…* (or `ICONS EDIT`) | a window *Icons*: the icon big on the left, the set's 16 colours top right, a box of new colours under them (picture) |
+| 2 | Left and right arrows, or a click on a small icon under the big one | the icon changes |
+| 3 | Click the blue colour (the fourth), then red in the box | the USB stick and every blue part turn red at once; the line says *not saved* |
+| 4 | S, then Esc | *Saved iconset=mine*; the desk icons use your colours |
+| 5 | `ICONS EDIT` again, F, S | the factory colours of the set you started from come back |
+| 6 | `ICONS SET LOOK`, then `ICONS SET MINE` | the look's set, then your set again |
+
+Same as a list: 1) the editor; 2) choose an icon; 3) change a colour; 4) S keeps it; 5) F factory; 6) ICONS SET MINE.
+
 ## 4ff. A set of icons for every look (30 December 2026, round 83)
 
 About 3 minutes.

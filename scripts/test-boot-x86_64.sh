@@ -943,6 +943,13 @@ expect "^  13 geos  *GEOS  *pixel  *GEOS  <- now"
 expect "^  31 neon  *Night Neon  *neon  *Night Neon$"
 expect "^The icons follow the look: Neo Retrofuture"
 expect "^No icon set called nema"
+# ICON EDITOR 1438 (round 84): my set needs the editor's colours first.
+input='icons set mine\rsetenv iconbase classic\rsetenv iconmine FF0000,959595,FFFFFF,3B67A2,7B7B7B,AFAFAF,AA907C,FFA997\rsetenv iconmine2 C86F00,0D6F78,2E8B3A,C0302A,E8C547,6B4A2B,9FC6E8,3A3A50\ricons set mine\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ICON EDITOR 1438: exit status $status, expected 33"
+expect "^No set of your own yet: ICONS EDIT makes one (S keeps it)."
+expect "^Icon set: my set"
 # Steps 223, 224, 225, 302, 333 to 336, 366, 367 and 227 (11 December
 # 2026): Neo Kit gadgets, the theme file, Neo icons, thumbnails and their
 # cache, GFX MODE, Help for the whole system, TOUR FROM, NOTIFY.
