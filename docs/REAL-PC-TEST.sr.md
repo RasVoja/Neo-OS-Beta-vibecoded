@@ -605,6 +605,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fe. Osnovni set ikona (30. decembar 2026, runda 82)
+
+Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pogledaj levu kolonu stola | DH0: kao siv disk sa zelenim svetlom, RAM: kao zelena memorijska pločica sa zlatnim nožicama, Kanta kao siva kofa (slika) |
+| 2 | `ICONS` u Neo DOS-u | 34 ikone (od Diska do Slike diska), svaka u četiri veličine, pa *ICONS: all good.* (fotografija) |
+| 3 | `DRAWER DH0: GO` | programi kao raketa, PDF sa crvenom trakom, slika kao brda i sunce, zvuk kao dve note, ZIP kao kutija sa rajsferšlusom, nepoznat fajl sa upitnikom |
+| 4 | Traka menija › Prikaz › Izgled › Visok kontrast, pa opet pogledaj sto | tri ikone stola samo u crnoj, beloj i žutoj |
+| 5 | Pomoć › Neo Kit › kartica *Ikone* | onoliko ikona koliko staje u karticu, sve oštre |
+
+Isto kao spisak: 1) ikone stola; 2) ICONS; 3) ikone u Fioci po vrsti fajla; 4) visok kontrast; 5) kartica Ikone u Neo Kit-u.
+
 ## 4fd. Lekcije u prozoru (30. decembar 2026, runda 81)
 
 Oko 3 minuta sa mišem.

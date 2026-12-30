@@ -4413,6 +4413,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 82 of 30 December 2026: the base set of icons (1436, first part)
+
+Owner's order (30 December): icon sets first, then sound fonts and haptics, then update S-182.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Base set (1436) | 26 new icons beside the first eight: USB stick, CD/DVD, RAM:, network, floppy, printer, picture, sound, video, archive, script, Neo BASIC, program, font, look, PDF, spreadsheet, unknown, open drawer, Documents, Pictures, Music, full Bin, phone, camera, disk image | the same vector shapes on a 48 grid in the 16 colours of step 225, four sizes; `ICONS` checks every one (the cover share steady across sizes, at least a fifth at 48 px) |
+| File type → icon (1436, 226) | in the Drawer each kind of file has its own picture: a rocket for programs, notes for sound, a red band for PDF | `datatypes::Kind::icon()` points each kind at its icon; the numbers of the first eight stay, so older programs keep working |
+| Desk icons (1436, 1411) | DH0:, RAM: and the Bin on the desk are drawn from the same set; in the high-contrast look only black, white and yellow | `draw_desk_things` renders `icons::SET` 0, 10 and 6 at 48 px with the hover glow |
+
+- Fixed: the MagicWB credit in `icons.rs` now names Martin Huttenloher (as FEATURES does).
+- Where: `user/neo-gfx/src/icons.rs`, `datatypes.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4fe.
+- Tested in QEMU: `ICONS` listed all 34 and said *ICONS: all good.*; the desk and the Drawer showed the new icons (screen pictures r82-*). Not tested: high contrast on the desk, the Neo Kit tab (same render path). Not done: the other ~26 icons, the 64 grid, the status lamp, `ICONS LIST`, a set per look (1437) and the editor (1438).
+- About 50 h (code 30, docs and test 20; 0.31 person-months), counted toward 1.0. Running total about 276.43 person-months, 5.17 % of 5 350.
+
 ## Round 81 of 30 December 2026: the lessons in a window (1434)
 
 Block 6 of the plan from 5 % to 10 % (Quill and NeoFilm; 1434 the lessons in a window).

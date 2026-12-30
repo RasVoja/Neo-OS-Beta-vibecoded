@@ -163,4 +163,4 @@ Total: **1.0 = 11.5 pm**, **1.1 = 3.5 pm**. Written into ROADMAP-1.0 (SR+EN), th
 | Candy Icons | Linux | 2019 |
 | The Galaksija screen (Voja Antonić) | Galaksija | 1983 |
 
-Note: the comment in `user/neo-gfx/src/icons.rs` credits the MagicWB palette to Roman Patzner, FEATURES to Martin Huttenloher; check and fix with step 1436.
+Note: the MagicWB credit in `user/neo-gfx/src/icons.rs` now names Martin Huttenloher, as FEATURES does (fixed in round 82, step 1436).

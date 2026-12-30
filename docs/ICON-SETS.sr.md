@@ -163,4 +163,4 @@ Ukupno: **1.0 = 11,5 č-m**, **1.1 = 3,5 č-m**. Upisani u ROADMAP-1.0 (SR+EN), 
 | Candy Icons | Linux | 2019 |
 | Galaksija ekran (Voja Antonić) | Galaksija | 1983 |
 
-Napomena: komentar u `user/neo-gfx/src/icons.rs` pripisuje MagicWB paletu Romanu Patzneru, a FEATURES Martinu Huttenloheru; proveriti i ispraviti uz korak 1436.
+Napomena: zasluga za MagicWB u `user/neo-gfx/src/icons.rs` sada navodi Martina Huttenlohera, kao i FEATURES (ispravljeno u rundi 82, korak 1436).

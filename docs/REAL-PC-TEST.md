@@ -605,6 +605,20 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fe. The base set of icons (30 December 2026, round 82)
+
+About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Look at the desk's left column | DH0: as a grey disk with a green light, RAM: as a green memory bar with gold pins, the Bin as a grey pail (picture) |
+| 2 | `ICONS` in Neo DOS | 34 icons (Disk to Disk image), each in four sizes, then *ICONS: all good.* (photo) |
+| 3 | `DRAWER DH0: GO` | programs as a rocket, a PDF with a red band, a picture as hills and a sun, a sound as two notes, a ZIP as a box with a zip, an unknown file with a question mark |
+| 4 | Menu bar › View › Look › High contrast, look at the desk again | the three desk icons only in black, white and yellow |
+| 5 | Help › Neo Kit › the *Icons* tab | as many icons as fit the tab, all sharp |
+
+Same as a list: 1) desk icons; 2) ICONS; 3) Drawer icons by file type; 4) high contrast; 5) Neo Kit Icons tab.
+
 ## 4fd. The lessons in a window (30 December 2026, round 81)
 
 About 3 minutes with the mouse.

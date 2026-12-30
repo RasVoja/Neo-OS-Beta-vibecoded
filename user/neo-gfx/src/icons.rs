@@ -10,7 +10,7 @@
 //! set swaps the palette for black, white and yellow, as the
 //! accessibility settings ask.
 //!
-//! Inspired by: MagicWB (Amiga, Roman Patzner, 1993, its 8-colour
+//! Inspired by: MagicWB (Amiga, Martin Huttenloher, 1993, its 8-colour
 //! palette), NewIcons (Amiga, 1997), the Tango icon palette (2005), Haiku's
 //! HVIF vector icons (2006), Workbench 2.0 icons (1990).
 
@@ -61,8 +61,10 @@ pub struct Icon {
 
 use Shape::*;
 
-/// The first set: what the desk, the Bar and Help show most.
-pub const SET: [Icon; 8] = [
+/// The base set (step 225's first eight, step 1436 the next 26): the
+/// desk, the Bar and Help first, then drives, devices, file types and
+/// drawers by purpose. The numbers stay: programs keep using them.
+pub const SET: [Icon; 34] = [
     Icon {
         sr: "Disk",
         en: "Disk",
@@ -160,6 +162,376 @@ pub const SET: [Icon; 8] = [
             Rect(36, 21, 9, 6, 0),
             Disc(24, 24, 6, 0),
             Disc(24, 24, 4, 2),
+        ],
+    },
+    // 8
+    Icon {
+        sr: "USB stik",
+        en: "USB stick",
+        shapes: &[
+            Rect(14, 4, 20, 10, 0),
+            Rect(15, 5, 18, 8, 5),
+            Rect(18, 7, 4, 3, 0),
+            Rect(26, 7, 4, 3, 0),
+            Rect(10, 13, 28, 32, 0),
+            Rect(11, 14, 26, 30, 3),
+            Rect(15, 18, 18, 8, 14),
+            Disc(24, 36, 3, 9),
+        ],
+    },
+    // 9
+    Icon {
+        sr: "CD/DVD",
+        en: "CD/DVD",
+        shapes: &[
+            Disc(24, 24, 21, 0),
+            Disc(24, 24, 20, 5),
+            Disc(24, 24, 14, 14),
+            Disc(24, 24, 6, 0),
+            Disc(24, 24, 4, 2),
+        ],
+    },
+    // 10
+    Icon {
+        sr: "RAM:",
+        en: "RAM:",
+        shapes: &[
+            Rect(4, 12, 40, 22, 0),
+            Rect(5, 13, 38, 20, 10),
+            Rect(9, 17, 8, 12, 15),
+            Rect(20, 17, 8, 12, 15),
+            Rect(31, 17, 8, 12, 15),
+            Rect(7, 34, 3, 6, 12),
+            Rect(14, 34, 3, 6, 12),
+            Rect(21, 34, 3, 6, 12),
+            Rect(28, 34, 3, 6, 12),
+            Rect(35, 34, 3, 6, 12),
+        ],
+    },
+    // 11
+    Icon {
+        sr: "Mreža",
+        en: "Network",
+        shapes: &[
+            Disc(24, 24, 17, 0),
+            Disc(24, 24, 16, 14),
+            Line((8, 24), (40, 24), 2, 3),
+            Line((24, 8), (24, 40), 2, 3),
+            Line((3, 33), (45, 15), 3, 8),
+            Disc(41, 17, 4, 8),
+        ],
+    },
+    // 12
+    Icon {
+        sr: "Disketa",
+        en: "Floppy",
+        shapes: &[
+            Rect(6, 6, 36, 36, 0),
+            Rect(7, 7, 34, 34, 3),
+            Rect(14, 7, 18, 12, 5),
+            Rect(26, 9, 4, 8, 0),
+            Rect(11, 24, 26, 16, 2),
+            Rect(14, 28, 20, 2, 4),
+            Rect(14, 33, 16, 2, 4),
+        ],
+    },
+    // 13
+    Icon {
+        sr: "Štampač",
+        en: "Printer",
+        shapes: &[
+            Rect(12, 4, 24, 14, 0),
+            Rect(13, 5, 22, 13, 2),
+            Rect(4, 16, 40, 20, 0),
+            Rect(5, 17, 38, 18, 5),
+            Rect(12, 30, 24, 14, 0),
+            Rect(13, 31, 22, 12, 2),
+            Disc(38, 22, 2, 10),
+        ],
+    },
+    // 14
+    Icon {
+        sr: "Slika",
+        en: "Picture",
+        shapes: &[
+            Rect(4, 8, 40, 32, 0),
+            Rect(5, 9, 38, 30, 14),
+            Disc(34, 17, 4, 12),
+            Tri([(5, 38), (19, 19), (32, 38)], 10),
+            Tri([(22, 38), (32, 26), (43, 38)], 9),
+        ],
+    },
+    // 15
+    Icon {
+        sr: "Zvuk",
+        en: "Sound",
+        shapes: &[
+            Rect(4, 4, 40, 40, 0),
+            Rect(5, 5, 38, 38, 7),
+            Disc(15, 34, 6, 0),
+            Disc(32, 31, 6, 0),
+            Rect(18, 10, 3, 24, 0),
+            Rect(35, 8, 3, 23, 0),
+            Line((19, 11), (37, 8), 5, 0),
+        ],
+    },
+    // 16
+    Icon {
+        sr: "Video",
+        en: "Video",
+        shapes: &[
+            Rect(4, 8, 40, 32, 0),
+            Rect(10, 9, 28, 30, 15),
+            Rect(5, 11, 4, 4, 2),
+            Rect(5, 19, 4, 4, 2),
+            Rect(5, 27, 4, 4, 2),
+            Rect(5, 35, 4, 3, 2),
+            Rect(39, 11, 4, 4, 2),
+            Rect(39, 19, 4, 4, 2),
+            Rect(39, 27, 4, 4, 2),
+            Rect(39, 35, 4, 3, 2),
+            Tri([(19, 16), (19, 32), (31, 24)], 8),
+        ],
+    },
+    // 17
+    Icon {
+        sr: "Arhiva",
+        en: "Archive",
+        shapes: &[
+            Rect(6, 10, 36, 32, 0),
+            Rect(7, 11, 34, 30, 6),
+            Rect(4, 6, 40, 8, 0),
+            Rect(5, 7, 38, 6, 13),
+            Rect(22, 14, 4, 24, 0),
+            Rect(22, 17, 4, 2, 12),
+            Rect(22, 23, 4, 2, 12),
+            Rect(22, 29, 4, 2, 12),
+        ],
+    },
+    // 18
+    Icon {
+        sr: "Skripta",
+        en: "Script",
+        shapes: &[
+            Rect(10, 4, 28, 40, 0),
+            Rect(11, 5, 26, 38, 15),
+            Line((15, 14), (21, 19), 2, 10),
+            Line((21, 19), (15, 24), 2, 10),
+            Rect(23, 23, 8, 2, 10),
+            Rect(15, 30, 18, 2, 9),
+            Rect(15, 35, 12, 2, 9),
+        ],
+    },
+    // 19
+    Icon {
+        sr: "Neo BASIC",
+        en: "Neo BASIC",
+        shapes: &[
+            Rect(4, 8, 40, 32, 0),
+            Rect(5, 9, 38, 30, 3),
+            Rect(10, 15, 6, 3, 12),
+            Rect(19, 15, 18, 3, 2),
+            Rect(10, 22, 6, 3, 12),
+            Rect(19, 22, 14, 3, 2),
+            Rect(10, 29, 6, 3, 12),
+            Rect(19, 29, 16, 3, 2),
+        ],
+    },
+    // 20
+    Icon {
+        sr: "Program",
+        en: "Program",
+        shapes: &[
+            Rect(15, 18, 18, 20, 0),
+            Rect(16, 19, 16, 18, 5),
+            Tri([(24, 2), (14, 19), (34, 19)], 11),
+            Tri([(15, 26), (5, 42), (15, 38)], 11),
+            Tri([(33, 26), (43, 42), (33, 38)], 11),
+            Disc(24, 26, 4, 14),
+            Tri([(18, 38), (30, 38), (24, 47)], 8),
+        ],
+    },
+    // 21
+    Icon {
+        sr: "Font",
+        en: "Font",
+        shapes: &[
+            Rect(4, 4, 40, 40, 0),
+            Rect(5, 5, 38, 38, 2),
+            Line((12, 38), (24, 10), 4, 3),
+            Line((24, 10), (36, 38), 4, 3),
+            Rect(17, 27, 14, 3, 3),
+        ],
+    },
+    // 22
+    Icon {
+        sr: "Izgled",
+        en: "Look",
+        shapes: &[
+            Disc(24, 24, 20, 0),
+            Disc(24, 24, 19, 6),
+            Disc(15, 16, 4, 11),
+            Disc(26, 12, 4, 12),
+            Disc(35, 19, 4, 10),
+            Disc(34, 31, 4, 3),
+            Disc(18, 32, 5, 2),
+        ],
+    },
+    // 23
+    Icon {
+        sr: "PDF",
+        en: "PDF",
+        shapes: &[
+            Rect(10, 4, 28, 40, 0),
+            Rect(11, 5, 26, 38, 2),
+            Tri([(29, 5), (37, 5), (37, 13)], 1),
+            Rect(11, 24, 26, 12, 11),
+            Rect(15, 14, 18, 2, 4),
+            Rect(15, 38, 14, 2, 4),
+        ],
+    },
+    // 24
+    Icon {
+        sr: "Tabela",
+        en: "Spreadsheet",
+        shapes: &[
+            Rect(6, 6, 36, 36, 0),
+            Rect(7, 7, 34, 34, 2),
+            Rect(7, 7, 34, 6, 10),
+            Rect(18, 7, 1, 34, 4),
+            Rect(29, 7, 1, 34, 4),
+            Rect(7, 20, 34, 1, 4),
+            Rect(7, 27, 34, 1, 4),
+            Rect(7, 34, 34, 1, 4),
+        ],
+    },
+    // 25
+    Icon {
+        sr: "Nepoznato",
+        en: "Unknown",
+        shapes: &[
+            Rect(10, 4, 28, 40, 0),
+            Rect(11, 5, 26, 38, 2),
+            Tri([(29, 5), (37, 5), (37, 13)], 1),
+            Line((19, 18), (24, 13), 3, 4),
+            Line((24, 13), (29, 18), 3, 4),
+            Line((29, 18), (24, 25), 3, 4),
+            Rect(22, 25, 4, 4, 4),
+            Rect(22, 32, 4, 4, 4),
+        ],
+    },
+    // 26
+    Icon {
+        sr: "Otv. fioka",
+        en: "Open drawer",
+        shapes: &[
+            Rect(4, 8, 40, 22, 0),
+            Rect(5, 9, 38, 20, 6),
+            Rect(10, 12, 14, 14, 2),
+            Rect(26, 10, 12, 14, 2),
+            Rect(2, 24, 44, 18, 0),
+            Rect(3, 25, 42, 16, 13),
+            Rect(18, 31, 12, 3, 12),
+        ],
+    },
+    // 27
+    Icon {
+        sr: "Dokumenti",
+        en: "Documents",
+        shapes: &[
+            Rect(4, 14, 18, 6, 0),
+            Rect(4, 18, 40, 22, 0),
+            Rect(5, 19, 38, 20, 6),
+            Rect(5, 15, 16, 4, 6),
+            Rect(5, 23, 38, 1, 13),
+            Rect(28, 24, 13, 15, 0),
+            Rect(29, 25, 11, 13, 2),
+            Rect(31, 29, 7, 1, 4),
+            Rect(31, 33, 7, 1, 4),
+        ],
+    },
+    // 28
+    Icon {
+        sr: "Slike",
+        en: "Pictures",
+        shapes: &[
+            Rect(4, 14, 18, 6, 0),
+            Rect(4, 18, 40, 22, 0),
+            Rect(5, 19, 38, 20, 6),
+            Rect(5, 15, 16, 4, 6),
+            Rect(5, 23, 38, 1, 13),
+            Rect(25, 25, 17, 13, 0),
+            Rect(26, 26, 15, 11, 14),
+            Disc(37, 29, 2, 12),
+            Tri([(26, 37), (31, 30), (36, 37)], 10),
+        ],
+    },
+    // 29
+    Icon {
+        sr: "Muzika",
+        en: "Music",
+        shapes: &[
+            Rect(4, 14, 18, 6, 0),
+            Rect(4, 18, 40, 22, 0),
+            Rect(5, 19, 38, 20, 6),
+            Rect(5, 15, 16, 4, 6),
+            Rect(5, 23, 38, 1, 13),
+            Disc(31, 34, 4, 0),
+            Rect(34, 24, 2, 10, 0),
+            Line((35, 25), (40, 28), 2, 0),
+        ],
+    },
+    // 30
+    Icon {
+        sr: "Puna korpa",
+        en: "Bin full",
+        shapes: &[
+            Rect(15, 1, 8, 11, 0),
+            Rect(16, 2, 6, 9, 2),
+            Rect(25, 2, 8, 10, 0),
+            Rect(26, 3, 6, 8, 14),
+            Rect(12, 14, 24, 28, 0),
+            Rect(13, 15, 22, 26, 1),
+            Rect(8, 9, 32, 5, 0),
+            Rect(17, 18, 2, 20, 4),
+            Rect(23, 18, 2, 20, 4),
+            Rect(29, 18, 2, 20, 4),
+        ],
+    },
+    // 31
+    Icon {
+        sr: "Telefon",
+        en: "Phone",
+        shapes: &[Rect(13, 2, 22, 44, 0), Rect(14, 3, 20, 42, 15), Rect(16, 7, 16, 30, 14), Disc(24, 41, 2, 5)],
+    },
+    // 32
+    Icon {
+        sr: "Kamera",
+        en: "Camera",
+        shapes: &[
+            Rect(4, 14, 40, 26, 0),
+            Rect(5, 15, 38, 24, 15),
+            Rect(14, 9, 12, 6, 0),
+            Disc(24, 27, 9, 0),
+            Disc(24, 27, 7, 3),
+            Disc(24, 27, 3, 14),
+            Disc(37, 19, 2, 12),
+        ],
+    },
+    // 33
+    Icon {
+        sr: "Slika diska",
+        en: "Disk image",
+        shapes: &[
+            Disc(22, 22, 19, 0),
+            Disc(22, 22, 18, 15),
+            Disc(22, 22, 12, 4),
+            Disc(22, 22, 5, 0),
+            Disc(22, 22, 3, 5),
+            Rect(28, 30, 18, 16, 0),
+            Rect(29, 31, 16, 14, 8),
+            Rect(32, 35, 10, 2, 2),
+            Rect(32, 39, 10, 2, 2),
         ],
     },
 ];

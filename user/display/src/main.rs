@@ -6804,6 +6804,9 @@ fn thing_hit((px, py): (i32, i32)) -> Option<usize> {
         (x..x + w).contains(&px) && (y..y + h).contains(&py)
     })
 }
+fn icons_hc() -> [u32; 16] {
+    neo_gfx::icons::HIGH_CONTRAST
+}
 fn draw_desk_things(s: &Screen, lit: Option<usize>) {
     if !DESK_ICONS_ON.load(Ordering::Relaxed) {
         return;
@@ -6812,23 +6815,14 @@ fn draw_desk_things(s: &Screen, lit: Option<usize>) {
         let (x, y, w, _) = thing_at(k);
         let (bx, by) = (x + (w - 48) / 2, y + 4);
         let on = lit == Some(k);
-        let edge = if on { pal().accent } else { pal().ink };
-        if k < 2 {
-            // A disk: a flat box with a slot and a light.
-            s.rect(bx, by + 12, 48, 28, pal().tile);
-            s.frame(bx, by + 12, 48, 28, edge);
-            s.rect(bx + 6, by + 30, 24, 3, pal().muted);
-            s.rect(bx + 38, by + 30, 4, 3, if k == 0 { 0x2EB82E } else { 0x3399FF });
-        } else {
-            // The Bin: a pail with a lid and three ribs.
-            s.rect(bx + 6, by + 2, 36, 5, edge);
-            s.rect(bx + 20, by - 1, 8, 3, edge);
-            s.rect(bx + 9, by + 9, 30, 34, pal().tile);
-            s.frame(bx + 9, by + 9, 30, 34, edge);
-            for r in 0..3 {
-                s.rect(bx + 15 + 7 * r, by + 13, 2, 26, pal().muted);
-            }
-        }
+        // Step 1436: the base set's Disk, RAM: and Bin; high contrast in
+        // the high-contrast look (each look's own set is step 1437).
+        static mut BUF: [u32; 48 * 48] = [0; 48 * 48];
+        // Only the display service's one thread draws.
+        let buf = unsafe { &mut *core::ptr::addr_of_mut!(BUF) };
+        let palette = if LOOK.load(Ordering::Relaxed) == 7 { &icons_hc() } else { &neo_gfx::icons::PALETTE };
+        neo_gfx::icons::render(&neo_gfx::icons::SET[[0, 10, 6][k]], 48, palette, buf);
+        neo_gfx::icons::draw(s, bx, by, 48, buf, on.then_some(pal().accent));
         let t = lang::pick_one(sr, en);
         let n = t.as_str().chars().count() as i32;
         let tx = x + (w - n * 8) / 2;

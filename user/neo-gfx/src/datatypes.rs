@@ -54,13 +54,20 @@ impl Kind {
     }
 
     /// The icon of `icons::SET` the kind uses when it has no picture of
-    /// its own: 0 disk, 2 document, 3 Neo DOS, 7 settings.
+    /// its own (step 1436: one per file type).
     pub fn icon(self) -> usize {
         match self {
-            Kind::Program | Kind::Script => 3,
-            Kind::DiskImage => 0,
+            Kind::Program => 20,
+            Kind::Script => 18,
+            Kind::Picture | Kind::PictureQoi => 14,
+            Kind::Sound => 15,
+            Kind::Pdf => 23,
+            Kind::Archive => 17,
+            Kind::DiskImage => 33,
+            Kind::Font => 21,
             Kind::Sums => 7,
-            _ => 2,
+            Kind::Text => 2,
+            Kind::Unknown => 25,
         }
     }
 
