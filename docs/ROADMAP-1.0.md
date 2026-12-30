@@ -146,7 +146,7 @@ What can be coded after the test machine block: 1014. A1 is planned and prototyp
 | 760 | Quill page tools: table of contents, bookmarks, cross-references, comments, footnotes, symbol and emoji picker | yes | 1.0 | 1.5 pm |
 | 761 | the Sheet view in DreamCatcher tables (formulas, cell types, sort), a window for `SHEET` | yes (IronCalc later) | 1.0 | 1.5 pm |
 | 762 | *Settings for this…* direct links from every program (round 75: in the menus of the Gramophone, Quill, NeoFilm and the Drawer, and Win+, while they run) | yes | 1.0 | 0.3 pm |
-| 763 | `IMAGE WRITE` to a stick with a SHA-256 check, the Disks page in Caretaker, the Lamp on the Bar (round 78: `IMAGE WRITE` with the .sha256 check and reading back, Disks › *Write image to USB stick…*) | yes | 1.0 | 0.8 pm |
+| 763 | `IMAGE WRITE` to a stick with a SHA-256 check, the Disks page in Caretaker, the Lamp on the Bar (round 78: `IMAGE WRITE` with the .sha256 check and reading back, Disks › *Write image to USB stick…*; round 80: the disk's verdict on the status strip) | yes | 1.0 | 0.8 pm |
 | 764 | Note column and *Hidden files* in Cabinet, F-keys (round 71 in the Drawer: notes under the icons, hidden files kept back, `DRAWER HIDDEN`, `DRAWER NOTES`; round 72: the Drawer's own loop, `DRAWER <volume:> GO` with arrows, H/F3, N/F4, L, clicks and a right-click menu) | mostly (Drawer window) | 1.0 | 0.4 pm |
 | 765 | Miri and sanitizers in CI, the Generalka label in `VER` (round 76: `WHATSNEW`, Help › About… › *What is new*, Renewal's news from the same lines; Miri waits for a nightly Rust in CI) | yes | 1.0 | 0.3 pm |
 | 768 | a password or PIN per profile, hidden notifications on the lock screen (round 73: messages wait hidden, the lock screen shows how many) | yes | 1.0 | 0.5 pm |

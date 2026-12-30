@@ -4416,6 +4416,18 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 80 of 30 December 2026: the disk's health on the status strip (763)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The Lamp on the Bar (763) | when the disk is old, hot or failing, the thin strip under the menu bar turns amber; a click or `LIGHTS` says what to do (a backup) | the NVMe health verdict is asked at most every ten minutes and joins the strip's reasons; the same rules as `DISKHEALTH` |
+
+- Where: `user/neodos/src/health.rs`, `lights.rs`; REAL-PC-TEST 4fb; boot test with QEMU's NVMe critical warning.
+- Tested in QEMU: with `smart_critical_warning=4` DISKHEALTH said *failing* and LIGHTS showed the amber disk line. Not tested on a real disk (4fb). Not done: the Caretaker's Disks page and SATA SMART (763 rest).
+- About 30 h (code 12, docs and test 18; 0.19 person-months), counted toward 1.0. Running total about 275.68 person-months, 5.15 % of 5 350.
+
 ## Round 79 of 30 December 2026: renaming in the Drawer with F2 (617, K33)
 
 Block 5 of the plan from 5 % to 10 % (window base, 617 to 619 rest).

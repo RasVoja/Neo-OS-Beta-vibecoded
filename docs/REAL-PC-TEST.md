@@ -605,6 +605,18 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fb. The disk's health on the status strip (30 December 2026, round 80)
+
+About 1 minute.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `DISKHEALTH` | the NVMe disk's numbers and a verdict (photo) |
+| 2 | `LIGHTS` | with a healthy disk no disk line; if the verdict was *keep an eye on it* or *failing*, an amber line about the disk |
+| 3 | Look at the thin strip under the menu bar | amber only when the disk (or something else) waits for you |
+
+Same as a list: 1) DISKHEALTH; 2) LIGHTS; 3) the strip.
+
 ## 4fa. Renaming in the Drawer with F2 (30 December 2026, round 79)
 
 About 2 minutes.
