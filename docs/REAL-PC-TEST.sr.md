@@ -611,7 +611,7 @@ Oko 1 minut; ništa se ne klikće, pokretanje sve uradi.
 
 | # | Probaj | Očekuj |
 | --- | --- | --- |
-| 1 | Pokreni sa `neo.test` (Neo meni › Pokretanje sa samoproverom, ili u redu za pokretanje) | *Self-test: TLSF real-time allocator ok (... 3 steps per allocation and 3 per free at most (constant time) ...)*; slika |
+| 1 | Pokreni sa `neo.test` (u meniju za start pritisni E i dodaj ga u red za pokretanje) | *Self-test: TLSF real-time allocator ok (... 3 steps per allocation and 3 per free at most (constant time) ...)*; slika |
 | 2 | Uporedi broj *worst allocation ... cycles* sa onim iz QEMU-a (oko 670 000) | na Threadripper-u je mnogo manji; koraci ostaju 3 i 3 |
 
 Isto kao lista: 1) red za TLSF kaže constant time; 2) broj ciklusa na pravom računaru.

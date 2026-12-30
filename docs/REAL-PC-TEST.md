@@ -611,7 +611,7 @@ About 1 minute; nothing to click, the boot does it.
 
 | # | Try | Expect |
 | --- | --- | --- |
-| 1 | Boot with `neo.test` (Neo menu › Self-test boot, or the boot line) | *Self-test: TLSF real-time allocator ok (... 3 steps per allocation and 3 per free at most (constant time) ...)*; photo |
+| 1 | Boot with `neo.test` (in the start menu press E and add it to the boot line) | *Self-test: TLSF real-time allocator ok (... 3 steps per allocation and 3 per free at most (constant time) ...)*; photo |
 | 2 | Compare the *worst allocation ... cycles* number with the QEMU one (about 670 000) | on the Threadripper it is far lower; the steps stay 3 and 3 |
 
 Same as a list: 1) the TLSF line says constant time; 2) the cycles number on real hardware.
