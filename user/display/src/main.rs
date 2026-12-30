@@ -4512,10 +4512,10 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
     (
         ("Učenje", "Learning"),
         &[
-            MAct::Dos("lessons", ("Lekcije…", "Lessons…")),
             MAct::Neo(TOUR_ITEM),
             MAct::Recnik,
             MAct::Dos("thumb", ("Sličice", "Thumbnails")),
+            MAct::Dos("lessons", ("Lekcije…", "Lessons…")),
         ],
     ),
     (
