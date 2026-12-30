@@ -47,10 +47,10 @@ const FILM: Chapter = Chapter {
     ],
 };
 const GRAM: Chapter = Chapter {
-    title: ("Lekcija: Gramofon", "Lesson: Gramophone"),
+    title: ("Lekcija: Hi Fi Sound Box", "Lesson: Hi Fi Sound Box"),
     sections: &[
         (("Koraci", "Steps"), &crate::gramwin::LESSON),
-        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI GRAMOFON.", "LEARN GRAMOPHONE.")]),
+        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI SOUNDBOX.", "LEARN SOUNDBOX.")]),
     ],
 };
 const ROOM: Chapter = Chapter {
@@ -69,7 +69,11 @@ const LESSONS: [(&Chapter, Pair, &str); 4] = [
         "quill open ram:vezba.md",
     ),
     (&FILM, ("NeoFilm: prvi film sa naslovom i muzikom", "NeoFilm: a first film with a title and music"), "film"),
-    (&GRAM, ("Gramofon: zvuci, pesma, pauza, mesto", "Gramophone: sounds, a track, pause, the place"), "gramophone"),
+    (
+        &GRAM,
+        ("Hi Fi Sound Box: zvuci, pesma, pauza, mesto", "Hi Fi Sound Box: sounds, a track, pause, the place"),
+        "soundbox",
+    ),
     (
         &ROOM,
         ("Soba 2.5D: predmeti, sveska, nazad na sto", "The 2.5D Room: objects, a notebook, back to the desk"),

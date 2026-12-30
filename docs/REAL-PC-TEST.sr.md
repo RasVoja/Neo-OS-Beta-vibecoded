@@ -605,7 +605,7 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
-## 4fc. Lekcije u prozoru (30. decembar 2026, runda 81)
+## 4fd. Lekcije u prozoru (30. decembar 2026, runda 81)
 
 Oko 3 minuta sa mišem.
 
@@ -618,7 +618,7 @@ Oko 3 minuta sa mišem.
 
 Isto kao lista: 1) Pomoć › Lekcije; 2) koraci lekcije; 3) P za probu; 4) Esc nazad i zatvaranje.
 
-## 4fb. Zdravlje diska na traci stanja (30. decembar 2026, runda 80)
+## 4fc. Zdravlje diska na traci stanja (30. decembar 2026, runda 80)
 
 Oko 1 minut.
 
@@ -630,7 +630,7 @@ Oko 1 minut.
 
 Isto kao lista: 1) DISKHEALTH; 2) SVETLA; 3) traka.
 
-## 4fa. Preimenovanje u Fioci tasterom F2 (30. decembar 2026, runda 79)
+## 4fb. Preimenovanje u Fioci tasterom F2 (30. decembar 2026, runda 79)
 
 Oko 2 minuta.
 
@@ -645,7 +645,7 @@ Oko 2 minuta.
 
 Isto kao lista: 1) Fioka; 2) F2; 3) Enter preimenuje; 4) Esc ostavlja; 5) stavka menija; 6) UNDO.
 
-## 4ez. Upis slike na USB stik (30. decembar 2026, runda 78)
+## 4fa. Upis slike na USB stik (30. decembar 2026, runda 78)
 
 Oko 5 minuta. **Koristi rezervni stik: sve na njemu se briše.** Dva stika: jedan sa slikom (FAT32, sa Windows-a), drugi na koji se piše.
 
@@ -659,7 +659,7 @@ Oko 5 minuta. **Koristi rezervni stik: sve na njemu se briše.** Dva stika: jeda
 
 Isto kao lista: 1) dva stika; 2) plan i upozorenje; 3) DA upisuje i proverava; 4) odbijeno sa istog stika; 5) stavka u meniju Diskovi.
 
-## 4ey. Test vremena memorije za rad u realnom vremenu (30. decembar 2026, runda 77)
+## 4ez. Test vremena memorije za rad u realnom vremenu (30. decembar 2026, runda 77)
 
 Oko 1 minut; ništa se ne klikće, pokretanje sve uradi.
 
@@ -670,7 +670,7 @@ Oko 1 minut; ništa se ne klikće, pokretanje sve uradi.
 
 Isto kao lista: 1) red za TLSF kaže constant time; 2) broj ciklusa na pravom računaru.
 
-## 4ex. Šta je novo u ovom izdanju i oznaka Generalka (30. decembar 2026, runda 76)
+## 4ey. Šta je novo u ovom izdanju i oznaka Generalka (30. decembar 2026, runda 76)
 
 Oko 1 minut.
 
@@ -682,21 +682,21 @@ Oko 1 minut.
 
 Isto kao lista: 1) Šta je novo; 2) VER; 3) Obnova pokazuje iste novine.
 
-## 4ew. Podešavanja ovog programa iz Gramofona, Pera, NeoFilm-a i Fioke (30. decembar 2026, runda 75)
+## 4ex. Podešavanja ovog programa iz Hi Fi Sound Box-a, Pera, NeoFilm-a i Fioke (30. decembar 2026, runda 75)
 
 Oko 3 minuta sa mišem.
 
 | # | Probaj | Očekuj |
 | --- | --- | --- |
-| 1 | `GRAMOPHONE`, desni klik u prozoru › *Podešavanja ovog programa* | odmah se otvori prozor Podešavanja › Zvuk, dok Gramofon i dalje radi (slika) |
+| 1 | `SOUNDBOX`, desni klik u prozoru › *Podešavanja ovog programa* | odmah se otvori prozor Podešavanja › Zvuk, dok Hi Fi Sound Box i dalje radi (slika) |
 | 2 | Isto u Peru (`QUILL OPEN DH0:pismo.txt`) | Podešavanja › Jezik i tastatura |
 | 3 | Isto u NeoFilm-u (`FILM`) | Podešavanja › Ekran i napajanje |
 | 4 | Isto u Fioci (`DRAWER DH0: GO`) | Podešavanja › Izgled |
-| 5 | Win+, (zarez) ili desni klik na naslov prozora › *Podešavanja ovog programa*, sa Gramofonom napred | isto kao 1 (ranije je Neo DOS čekao da se Gramofon zatvori) |
+| 5 | Win+, (zarez) ili desni klik na naslov prozora › *Podešavanja ovog programa*, sa Hi Fi Sound Boxom napred | isto kao 1 (ranije je Neo DOS čekao da se Hi Fi Sound Box zatvori) |
 
-Isto kao lista: 1) Gramofon › Zvuk; 2) Pero › Jezik; 3) NeoFilm › Ekran; 4) Fioka › Izgled; 5) Win+, i naslov prozora.
+Isto kao lista: 1) Hi Fi Sound Box › Zvuk; 2) Pero › Jezik; 3) NeoFilm › Ekran; 4) Fioka › Izgled; 5) Win+, i naslov prozora.
 
-## 4ev. Skripte događaja u Podešavanjima i događaj čuvara ekrana (30. decembar 2026, runda 74)
+## 4ew. Skripte događaja u Podešavanjima i događaj čuvara ekrana (30. decembar 2026, runda 74)
 
 Oko 3 minuta.
 
@@ -709,6 +709,28 @@ Oko 3 minuta.
 | 5 | `EVENTS` | pet redova: start, network, stick, shutdown, blank |
 
 Isto kao lista: 1) strana u Podešavanjima; 2) EVENTS EDIT; 3) događaj čuvara; 4) prekidač gasi; 5) EVENTS.
+## 4ev. Zvuk na zvučnike, meni za start bez Windows-a, Neo DOS čeka u meniju, Hi Fi Sound Box (ranije Gramofon) sa MP3 i Hi-Fi (30. decembar 2026)
+
+Oko 10 minuta, zvučnici na line out, jedan ili dva MP3 na stiku ili u `DH0:Music/`.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pokreni Neo sa diska (ili stika) i sačekaj 10 minuta, sa muzikom ili bez | **nema zamrzavanja**: HDMI zvuk je za sada isključen; `BOOTLOG sound` kaže *HDMI sound: off for now, sound goes to line out* i *controller ...:e2f7 is the graphics card's HDMI sound, off for now* |
+| 2 | `SOUND TEST` | zvonce iz **zvučnika** (line out), ne iz monitora |
+| 3 | `ZVUK IZLAZ HDMI` | *HDMI zvuk je za sada isključen, dok grafički drajver ne bude gotov; zvuk ide na zvučnike (line out).* |
+| 4 | Restartuj i pogledaj Neo meni za start | redovi: Neo, samo tekst, samoprovera, restart kroz BIOS, Minimum, **UEFI podešavanja firmvera (BIOS)**; **nema reda za Windows**, pa ni pitanja za BitLocker. Windows: F11 pri startu, ili *UEFI podešavanja firmvera* |
+| 5 | Radni sto posle starta | **nema Neo DOS prozora**; Neo meni › *Neo DOS* ga otvara (i onda ostaje kao ranije) |
+| 6 | Dok je Neo DOS sklonjen: Neo meni › Pomoć › *Poslednji pad (GURU)* ili traka menija › Neo › *Provera sistema* | Neo DOS ostaje sklonjen; odgovor dolazi u prozoru **Neo kaže** (U redu, Kopiraj, gore/dole); kratak odgovor dolazi kao obaveštenje; slika |
+| 7 | Otvori Neo DOS (Neo meni › Neo DOS), pa ista stavka menija | sada se naredba vidi u Neo DOS-u, kao ranije |
+| 8 | Pomoć › Testiranje › *Testerski sto* | otvara se **prozor** sa zadacima (ne tekst u Neo DOS-u) |
+| 9 | Neo meni › Programi › Hi Fi Sound Box | **Hi-Fi linija**: crno-srebrni uređaj sa ćilibarnim displejom, trakama nivoa i spektrom; u izgledu Korenje ostaje gramofon; slika |
+| 10 | U Hi Fi Sound Box-u pritisni **O** (ili dugme *O fascikla…*) | birač fascikli: *Pusti ovu*, `..`, diskovi, fascikle sa brojem pesama; Enter otvara fasciklu, prvi red je pušta |
+| 11 | Izaberi fasciklu sa MP3 fajlovima, Enter na pesmu | MP3 svira; displej kaže *SVIRA MP3*, vreme ide, spektar se miče uz muziku; javi ako secka (dekoder radi samo na procesoru) |
+| 12 | Pritisni **V** dva puta, pa još jednom | spektar, talas (osciloskop), nazad na displej; pamti se i posle zatvaranja |
+| 13 | Strelice desno i levo na MP3 pesmi | 5 sekundi napred i nazad |
+| 14 | Neo meni › Hi Fi Sound Box na stolu (pločica), van Korenja | Hi-Fi pločica sa displejom; u Korenju ploča i vizualizacija **ispod** gramofona, ne preko njega; slika |
+
+Isto kao lista: 1) nema zamrzavanja, HDMI isključen; 2) SOUND TEST na zvučnicima; 3) ZVUK IZLAZ HDMI je isključen; 4) nema Windows-a u meniju za start; 5) nema Neo DOS-a pri startu; 6) prozor Neo kaže; 7) otvoren Neo DOS, pa meni; 8) prozor Testerskog stola; 9) Gramofon Hi-Fi; 10) birač fascikli; 11) MP3 svira; 12) V za spektar i talas; 13) strelice na MP3; 14) pločica.
 
 ## 4eu. Zaključan ekran sa skrivenim porukama, cela poruka u ostavu (26. decembar 2026, runda 73)
 

@@ -272,7 +272,7 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 
 **Vremeplov, lako čuvanje podataka, put kroz vreme:** rezervne kopije i vraćanje nacrtani kao naš retro-futuristički auto koji vozi u budućnost dok pravi kopiju i pretvara se u viktorijansku vremensku mašinu (po H. Dž. Velsu, 1895) kad vraća. U planu se zvao DeLorean; to ime se ne koristi jer je zaštićen znak. Jedan fajl koji svaki sistem može da otvori čuva tvoja podešavanja, dokumente i Sto, nikad sistem; vraćanje pokaže datum i pregled prošlosti, pita dva puta i čuva povratnu kartu. Raste i pomoć: jedna pretraga za ceo OS, tutorijal pri prvom paljenju i strane *Ako prelazite sa…* za Windows, Mac, Linux, Amigu i 8-bitne klasike; pokazivač koji se uvek vidi, u tri veličine; brza promena jezika pored sata. Plan: koraci 361 do 374 ([docs/BACKUP.sr.md](docs/BACKUP.sr.md), [docs/HELP.sr.md](docs/HELP.sr.md)).
 
-**Korenje, Rasta i Reggae izgled (opciono):** crvena, zlatna i zelena pruga na vinil crnoj, gramofon u Gramofonu, Dijana sa naočarima, čuvar ekrana *Dub talasi* i Neo DOS egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK` i `IRIE`. Nikad podrazumevano. Pesme Root Label / LTDFM Music Global mogu kasnije da dođu kao poseban Root Sounds paket van GPL-a, samo uz pismenu dozvolu izdavača ([docs/RASTA-THEME.sr.md](docs/RASTA-THEME.sr.md), koraci 382 do 388).
+**Korenje, Rasta i Reggae izgled (opciono):** crvena, zlatna i zelena pruga na vinil crnoj, gramofon u Gramofonu, Dijana sa naočarima, čuvar ekrana *Dub talasi* i Neo DOS egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK` i `IRIE`. Nikad podrazumevano. Zvuci su naši i vlasnikovi; tema Legalizuj je kutak 18+ sa linkom ka kompilaciji, samo za naloge odraslih ([docs/RASTA-THEME.sr.md](docs/RASTA-THEME.sr.md), koraci 382 do 388).
 
 ## Učenje sa Neom
 
@@ -360,3 +360,5 @@ Ovi dokumenti su pisani pre nego što su sistem i koncept razdvojeni, pa mešaju
 ## Licenca
 
 Neo Boing Platinum OS je slobodan softver pod GNU opštom javnom licencom (GPL), verzija 3 ili (po tvom izboru) bilo koja kasnija. Vidi [LICENSE](LICENSE).
+
+Kod trećih strana koji stoji u stablu pod svojom licencom: `user/vendor/nanomp3-core` (MP3 dekoder u Gramofonu, Rust port minimp3-a, autor Robert B. Langer, MIT ili Apache-2.0); fontovi u `system/fonts/` (vidi `LICENCES.txt` tamo).

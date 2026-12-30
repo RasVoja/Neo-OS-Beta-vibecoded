@@ -45,8 +45,8 @@ const VERBS: [Verb; 22] = [
     },
     Verb {
         words: &["muzik", "music", "pesm", "song", "plo", "record", "slusa", "listen", "play music", "pusti"],
-        what: ("Gramofon", "Gramophone"),
-        command: "GRAMOPHONE",
+        what: ("Hi Fi Sound Box", "Hi Fi Sound Box"),
+        command: "SOUNDBOX",
     },
     Verb {
         words: &["zvuk uredi", "snimak zvuka", "audio", "wave", "talas"],

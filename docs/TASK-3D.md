@@ -116,7 +116,7 @@ A **Task** = a node of type *task* in DreamCatcher that holds: files, open windo
 
 | # | Job | What it looks like |
 |---|---|---|
-| D1 | **Music video for a song** (LTDFM) | DreamCatcher: task "Video". Drag the song from Gramophone and the record cover from a folder. In NeoFilm *step into the clip*, point with the mouse and say "cut here". End: MP4 export, task done, report |
+| D1 | **Music video for a song** (the owner's own) | DreamCatcher: task "Video". Drag the song from Gramophone and the record cover from a folder. In NeoFilm *step into the clip*, point with the mouse and say "cut here". End: MP4 export, task done, report |
 | D2 | **School essay on Tesla** | Task from a template. Ask Neo (offline) suggests a plan, DreamCatcher turns it into an outline in Quill. *Step into* photos and crop them in place. End: PDF and send to the teacher |
 | D3 | **Holiday photos** | Bar: "shrink these photos by half and send them to Marko". Neo shows the plan (14 photos, 48 MB › 9 MB, Pismo, recipient Marko), you click *Do it*, and *Undo* still works afterwards |
 | D4 | **A children's story** (Kids' room) | Large nodes and stickers, by voice "add a cat here", print |

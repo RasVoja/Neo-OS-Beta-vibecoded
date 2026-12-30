@@ -1,0 +1,19 @@
+# Vendored copy of nanomp3-core 0.2.0 (crates.io), MIT OR Apache-2.0,
+# by Robert B. Langer: a safe Rust port of minimp3 (lieff, CC0). Neo uses it
+# for MP3 in Gramophone (neo-wave.library). Unchanged except: this file
+# (no `wide` dependency, no Layer I/II), the tests and test sound removed.
+[package]
+name = "nanomp3-core"
+version = "0.2.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "MPEG audio frame decoder (port of minimp3), vendored for Neo"
+
+[features]
+default = []
+layer12 = []
+wide = []
+
+[lib]
+path = "src/lib.rs"
+bench = false

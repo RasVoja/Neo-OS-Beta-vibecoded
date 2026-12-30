@@ -605,7 +605,7 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
-## 4fc. The lessons in a window (30 December 2026, round 81)
+## 4fd. The lessons in a window (30 December 2026, round 81)
 
 About 3 minutes with the mouse.
 
@@ -618,7 +618,7 @@ About 3 minutes with the mouse.
 
 Same as a list: 1) Help › Lessons; 2) a lesson's steps; 3) P tries it; 4) Esc back and close.
 
-## 4fb. The disk's health on the status strip (30 December 2026, round 80)
+## 4fc. The disk's health on the status strip (30 December 2026, round 80)
 
 About 1 minute.
 
@@ -630,7 +630,7 @@ About 1 minute.
 
 Same as a list: 1) DISKHEALTH; 2) LIGHTS; 3) the strip.
 
-## 4fa. Renaming in the Drawer with F2 (30 December 2026, round 79)
+## 4fb. Renaming in the Drawer with F2 (30 December 2026, round 79)
 
 About 2 minutes.
 
@@ -645,7 +645,7 @@ About 2 minutes.
 
 Same as a list: 1) the Drawer; 2) F2; 3) Enter renames; 4) Esc keeps it; 5) the menu entry; 6) UNDO.
 
-## 4ez. Writing an image to a USB stick (30 December 2026, round 78)
+## 4fa. Writing an image to a USB stick (30 December 2026, round 78)
 
 About 5 minutes. **Use a spare stick: everything on it is erased.** Two sticks: one with the image (FAT32, from Windows), one to be written.
 
@@ -659,7 +659,7 @@ About 5 minutes. **Use a spare stick: everything on it is erased.** Two sticks: 
 
 Same as a list: 1) two sticks; 2) the plan and the warning; 3) YES writes and checks; 4) refused from the same stick; 5) the Disks menu item.
 
-## 4ey. The real-time memory's timing test (30 December 2026, round 77)
+## 4ez. The real-time memory's timing test (30 December 2026, round 77)
 
 About 1 minute; nothing to click, the boot does it.
 
@@ -670,7 +670,7 @@ About 1 minute; nothing to click, the boot does it.
 
 Same as a list: 1) the TLSF line says constant time; 2) the cycles number on real hardware.
 
-## 4ex. What is new in this release and the Generalka label (30 December 2026, round 76)
+## 4ey. What is new in this release and the Generalka label (30 December 2026, round 76)
 
 About 1 minute.
 
@@ -682,21 +682,21 @@ About 1 minute.
 
 Same as a list: 1) What is new; 2) VER; 3) Renewal shows the same news.
 
-## 4ew. Settings of this program from the Gramophone, Quill, NeoFilm and the Drawer (30 December 2026, round 75)
+## 4ex. Settings of this program from Hi Fi Sound Box, Quill, NeoFilm and the Drawer (30 December 2026, round 75)
 
 About 3 minutes with the mouse.
 
 | # | Try | Expect |
 | --- | --- | --- |
-| 1 | `GRAMOPHONE`, right click in the window › *Settings of this program* | the Prefs window opens at once on Sound, while the Gramophone keeps running (picture) |
+| 1 | `SOUNDBOX`, right click in the window › *Settings of this program* | the Prefs window opens at once on Sound, while Hi Fi Sound Box keeps running (picture) |
 | 2 | The same in Quill (`QUILL OPEN DH0:letter.txt`) | Prefs › Language and keyboard |
 | 3 | The same in NeoFilm (`FILM`) | Prefs › Screen and power |
 | 4 | The same in the Drawer (`DRAWER DH0: GO`) | Prefs › Look |
-| 5 | Win+, (comma) or right click on the window's title › *Settings of this program*, with the Gramophone in front | the same as 1 (before, Neo DOS waited for the Gramophone to close) |
+| 5 | Win+, (comma) or right click on the window's title › *Settings of this program*, with Hi Fi Sound Box in front | the same as 1 (before, Neo DOS waited for Hi Fi Sound Box to close) |
 
-Same as a list: 1) Gramophone › Sound; 2) Quill › Language; 3) NeoFilm › Screen; 4) Drawer › Look; 5) Win+, and the window's title.
+Same as a list: 1) Hi Fi Sound Box › Sound; 2) Quill › Language; 3) NeoFilm › Screen; 4) Drawer › Look; 5) Win+, and the window's title.
 
-## 4ev. Event scripts in Prefs and the screen saver's event (30 December 2026, round 74)
+## 4ew. Event scripts in Prefs and the screen saver's event (30 December 2026, round 74)
 
 About 3 minutes.
 
@@ -709,6 +709,28 @@ About 3 minutes.
 | 5 | `EVENTS` | five rows: start, network, stick, shutdown, blank |
 
 Same as a list: 1) the page in Prefs; 2) EVENTS EDIT; 3) the saver's event; 4) the switch stops it; 5) EVENTS.
+## 4ev. Sound to the speakers, the boot menu without Windows, Neo DOS waits in the menu, Hi Fi Sound Box (was Gramophone) with MP3 and Hi-Fi (30 December 2026)
+
+About 10 minutes, speakers on the line out, an MP3 or two on the stick or in `DH0:Music/`.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Start Neo from the disk (or the stick) and wait 10 minutes with music or without | **no freeze**: HDMI sound is off for now; `BOOTLOG sound` says *HDMI sound: off for now, sound goes to line out* and *controller ...:e2f7 is the graphics card's HDMI sound, off for now* |
+| 2 | `SOUND TEST` | the bell from the **speakers** (line out), not from the monitor |
+| 3 | `SOUND OUT HDMI` | *HDMI sound is off for now, until the graphics driver is done; the sound goes to the speakers (line out).* |
+| 4 | Restart and look at Neo's start menu | rows: Neo, text only, self-test, restart through the BIOS, Minimum, **UEFI firmware settings (BIOS)**; **no Windows row**, so no BitLocker question. Windows: F11 at the start, or *UEFI firmware settings* |
+| 5 | The desk after the start | **no Neo DOS window**; Neo menu › *Neo DOS* opens it (and it then stays as before) |
+| 6 | With Neo DOS put away: Neo menu › Help › *Last crash (GURU)* or Menu bar › Neo › *Check the system* | Neo DOS stays away; the answer comes in a window **Neo says** (OK, Copy, Up/Down); a short answer comes as a notification instead; picture |
+| 7 | Open Neo DOS (Neo menu › Neo DOS), then the same menu item | now the command shows in Neo DOS, as before |
+| 8 | Help › Testing › *Tester's desk* | the test tasks **window** opens (not text in Neo DOS) |
+| 9 | Neo menu › Programs › Hi Fi Sound Box | the **Hi-Fi line**: a black and silver deck with an amber display, the level bars and a spectrum; in the Roots look the turntable stays; picture |
+| 10 | In Hi Fi Sound Box press **O** (or the *O folder…* button) | the folder chooser: *Play this one*, `..`, the disks, the folders with their number of tracks; Enter opens a folder, the first row plays it |
+| 11 | Choose a folder with MP3 files, Enter on a track | the MP3 plays; the display says *PLAY MP3*, the time runs, the spectrum moves with the music; tell us if it stutters (the decoder runs on the processor alone) |
+| 12 | Press **V** twice, then once more | the spectrum, the wave (oscilloscope), back to the display; it stays after closing |
+| 13 | Right and left arrows on an MP3 | 5 seconds forward and back |
+| 14 | Neo menu › Hi Fi Sound Box on the desk (the tile), outside Roots | the Hi-Fi tile with the display; in Roots the record and the visualisation **under** the turntable, not over it; picture |
+
+Same as a list: 1) no freeze, HDMI off; 2) SOUND TEST on the speakers; 3) SOUND OUT HDMI is off; 4) no Windows in the start menu; 5) no Neo DOS at the start; 6) the Neo says window; 7) Neo DOS opened, then the menu; 8) the Tester's desk window; 9) Gramophone Hi-Fi; 10) the folder chooser; 11) MP3 plays; 12) V for spectrum and wave; 13) the arrows on MP3; 14) the tile.
 
 ## 4eu. The lock screen with hidden messages, the whole message to the clipboard (26 December 2026, round 73)
 

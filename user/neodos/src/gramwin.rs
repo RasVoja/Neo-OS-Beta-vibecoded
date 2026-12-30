@@ -39,7 +39,8 @@ const LH: i32 = 16;
 const MAX: usize = 40;
 const PATH: usize = 64;
 
-/// The colours of a skin: back, panel, disc, label, ink, muted, accent.
+/// The colours of a skin: back, panel, disc, label, ink, muted, accent;
+/// `hifi` draws the front of a hi-fi deck instead of the disc.
 #[derive(Clone, Copy)]
 struct Skin {
     back: u32,
@@ -49,6 +50,7 @@ struct Skin {
     ink: u32,
     muted: u32,
     accent: u32,
+    hifi: bool,
 }
 
 const PLATINUM: Skin = Skin {
@@ -59,6 +61,7 @@ const PLATINUM: Skin = Skin {
     ink: 0x1E1E1E,
     muted: 0x6A6E76,
     accent: 0x2F6FD0,
+    hifi: false,
 };
 const CDTV: Skin = Skin {
     back: 0x2A2A2E,
@@ -68,6 +71,7 @@ const CDTV: Skin = Skin {
     ink: 0xF0F0F0,
     muted: 0xA0A0A8,
     accent: 0xE04040,
+    hifi: false,
 };
 const CD32: Skin = Skin {
     back: 0x10204A,
@@ -77,6 +81,7 @@ const CD32: Skin = Skin {
     ink: 0xF0F4FF,
     muted: 0x9AAAD8,
     accent: 0xF0C020,
+    hifi: false,
 };
 const THREEDO: Skin = Skin {
     back: 0x101010,
@@ -86,6 +91,7 @@ const THREEDO: Skin = Skin {
     ink: 0xF2E6C0,
     muted: 0xA89870,
     accent: 0xD8B040,
+    hifi: false,
 };
 const WOOD: Skin = Skin {
     back: 0x6A4426,
@@ -95,6 +101,23 @@ const WOOD: Skin = Skin {
     ink: 0xFBEBD0,
     muted: 0xD8B890,
     accent: 0xF0C878,
+    hifi: false,
+};
+
+/// The Hi-Fi line (owner, 2026-12-27): a black and silver deck front
+/// with an amber display, the default in every look but Roots, which
+/// keeps the turntable. Drawn by us, no maker's design.
+/// Inspired by: 1980s hi-fi stacks (Technics, Sony, Gorenje's own Hi-Fi
+/// line from Velenje), Winamp's classic skin (1997).
+const HIFI: Skin = Skin {
+    back: 0x15171B,
+    panel: 0x24272D,
+    disc: 0xB8BCC4,
+    label: 0xF0A030,
+    ink: 0xE8EAEE,
+    muted: 0x8A9099,
+    accent: 0xF0A030,
+    hifi: true,
 };
 
 fn skin() -> &'static Skin {
@@ -103,20 +126,35 @@ fn skin() -> &'static Skin {
         s if s.eq_ignore_ascii_case("cd32") => &CD32,
         s if s.eq_ignore_ascii_case("3do") => &THREEDO,
         s if s.eq_ignore_ascii_case("wood") => &WOOD,
-        _ => &PLATINUM,
+        s if s.eq_ignore_ascii_case("platinum") => &PLATINUM,
+        s if s.eq_ignore_ascii_case("hifi") => &HIFI,
+        // Follows the look: the turntable only in Roots, Hi-Fi elsewhere.
+        _ if crate::var_text("look").is_some_and(|l| l.trim().eq_ignore_ascii_case("roots")) => &WOOD,
+        _ => &HIFI,
     }
 }
 
-/// One track: its path and length.
+/// What the left side shows (`V` in the window, ENVARC:gramvis): 0 the
+/// disc (the display on Hi-Fi), 1 the spectrum, 2 the wave (scope).
+fn vis_mode() -> u8 {
+    match crate::var_text("gramvis").unwrap_or("").trim() {
+        "spectrum" => 1,
+        "scope" => 2,
+        _ => 0,
+    }
+}
+
+/// One track: its path and length; MP3 or WAV.
 #[derive(Clone, Copy)]
 struct Track {
     path: [u8; PATH],
     n: usize,
     ms: u64,
+    mp3: bool,
 }
 
 impl Track {
-    const NONE: Track = Track { path: [0; PATH], n: 0, ms: 0 };
+    const NONE: Track = Track { path: [0; PATH], n: 0, ms: 0, mp3: false };
     fn path(&self) -> &str {
         core::str::from_utf8(&self.path[..self.n]).unwrap_or("")
     }
@@ -130,7 +168,7 @@ impl Track {
 
 static mut TRACKS: [Track; MAX] = [Track::NONE; MAX];
 
-/// The WAV files of `folder`, sorted by name, with their lengths.
+/// The WAV and MP3 files of `folder`, sorted by name, with their lengths.
 fn fill(shell: &Shell, folder: &str, tracks: &mut [Track; MAX]) -> usize {
     let Some((v, pre)) = shell.resolve(folder) else { return 0 };
     let (vol, dir) = crate::VOLUMES[v];
@@ -144,25 +182,60 @@ fn fill(shell: &Shell, folder: &str, tracks: &mut [Track; MAX]) -> usize {
             continue;
         }
         let wav = f.rsplit_once('.').is_some_and(|(_, e)| e.eq_ignore_ascii_case("wav"));
+        let mp3 = neo_wave::mp3::is_mp3(f);
         let len = vol.len() + 1 + f.len();
-        if wav && n < MAX && len <= PATH {
+        if (wav || mp3) && n < MAX && len <= PATH {
             let mut t = Track::NONE;
             t.path[..vol.len()].copy_from_slice(vol.as_bytes());
             t.path[vol.len()] = b':';
             t.path[vol.len() + 1..len].copy_from_slice(f.as_bytes());
             t.n = len;
+            t.mp3 = mp3;
             tracks[n] = t;
             n += 1;
         }
     }
     tracks[..n].sort_unstable_by(|a, b| a.path().cmp(b.path()));
     for t in tracks[..n].iter_mut() {
-        t.ms = format_of(shell, t.path()).map_or(0, |(f, h)| {
-            let _ = neo_rt::close(h);
-            f.ms()
-        });
+        t.ms = if t.mp3 {
+            mp3_of(shell, t.path()).map_or(0, |(m, h)| {
+                let _ = neo_rt::close(h);
+                m.ms
+            })
+        } else {
+            format_of(shell, t.path()).map_or(0, |(f, h)| {
+                let _ = neo_rt::close(h);
+                f.ms()
+            })
+        };
     }
     n
+}
+
+/// An MP3 file's start (rate, length, where the frames begin) and its
+/// file handle (open).
+fn mp3_of(shell: &Shell, path: &str) -> Option<(neo_wave::mp3::Head, neo_rt::Handle)> {
+    let (v, p) = shell.resolve(path)?;
+    let f = neo_rt::open(crate::VOLUMES[v].1, p).ok()?;
+    let len = neo_rt::file_size(f).unwrap_or(0) as usize;
+    let mut head = [0u8; 4096];
+    let got = neo_rt::read(f, &mut head, 0).unwrap_or(0);
+    // A big ID3 tag (a cover picture): the frames start after it.
+    let tag = neo_wave::mp3::id3_len(&head[..got]);
+    let from = if tag + 64 > got { tag } else { 0 };
+    let got = if from > 0 { neo_rt::read(f, &mut head, from as u64).unwrap_or(0) } else { got };
+    let mut tail = [0u8; 128];
+    let t = if len >= 128 { neo_rt::read(f, &mut tail, (len - 128) as u64).unwrap_or(0) } else { 0 };
+    match neo_wave::mp3::probe(&head[..got], len.saturating_sub(from), &tail[..t]) {
+        Some(mut m) => {
+            m.start += from;
+            Some((m, f))
+        }
+        None => {
+            let _ = neo_rt::close(f);
+            None
+        }
+    }
 }
 
 /// A WAV file's format and its file handle (open).
@@ -189,6 +262,9 @@ struct Player {
     file: Option<neo_rt::Handle>,
     format: Option<neo_wave::Format>,
     reader: Option<neo_wave::Reader>,
+    /// An MP3 track: its start, the file's end (its frames go through
+    /// the MP3 stream instead of `reader`).
+    mp3: Option<neo_wave::mp3::Head>,
     /// The next byte to read, from the file's start.
     off: usize,
     /// Milliseconds sent to the sound card, from the track's start.
@@ -213,6 +289,7 @@ impl Player {
             file: None,
             format: None,
             reader: None,
+            mp3: None,
             off: 0,
             fed: 0,
             start: 0,
@@ -230,6 +307,7 @@ impl Player {
         }
         self.format = None;
         self.reader = None;
+        self.mp3 = None;
         self.playing = false;
     }
 
@@ -245,6 +323,19 @@ impl Player {
     /// Opens `t` at `ms` and plays from there.
     fn open(&mut self, shell: &Shell, t: &Track, ms: u64) -> bool {
         self.stop();
+        if t.mp3 {
+            let Some((m, f)) = mp3_of(shell, t.path()) else { return false };
+            // Safe: one command at a time; the stream is the window's.
+            unsafe { (*core::ptr::addr_of_mut!(MP3)).reset() };
+            self.off = m.offset_at(ms);
+            self.file = Some(f);
+            self.mp3 = Some(m);
+            self.base = ms;
+            self.fed = ms;
+            self.start = now_ms();
+            self.playing = true;
+            return true;
+        }
         let Some((fm, f)) = format_of(shell, t.path()) else { return false };
         let fb = fm.frame_bytes().max(1);
         let frames = (ms * fm.rate as u64 / 1000) as usize;
@@ -270,7 +361,7 @@ impl Player {
         // The card may still hold what was sent ahead: start again from
         // the clock's place, so nothing is heard twice or lost.
         let at = self.base;
-        if self.format.is_some() {
+        if self.format.is_some() || self.mp3.is_some() {
             self.open(shell, t, at);
         }
     }
@@ -278,6 +369,9 @@ impl Player {
     /// Sends the next quarter seconds while the card is less than 0.6 s
     /// ahead of the clock. Returns false at the end of the file.
     fn feed(&mut self) -> bool {
+        if self.mp3.is_some() {
+            return self.feed_mp3();
+        }
         let (Some(f), Some(fm)) = (self.file, self.format) else { return false };
         let end = fm.data + fm.data_len;
         // Safe: one command at a time; the buffers are the window's.
@@ -310,6 +404,7 @@ impl Player {
             self.heard = bytes[..got.min(6)].starts_with(b"Played");
             let peak = pcm[..n].iter().map(|v| v.unsigned_abs() as u32).max().unwrap_or(0);
             self.level = peak * 100 / 32768;
+            keep_last(&pcm[..n], self.fed);
             self.fed += neo_wave::ms(n);
             // The sound chip (HDA) plays a clip to its end before it
             // answers, so the card is never ahead of the clock: one piece
@@ -322,6 +417,114 @@ impl Player {
         }
         true
     }
+}
+
+impl Player {
+    /// The MP3 side of `feed`: up to 16 KiB of the file at a time through
+    /// the decoder, the same quarter seconds to the card.
+    fn feed_mp3(&mut self) -> bool {
+        let (Some(f), Some(m)) = (self.file, self.mp3) else { return false };
+        let end = m.start + m.len;
+        // Safe: one command at a time; the buffers are the window's.
+        let (raw, pcm, bytes, st) = unsafe {
+            (
+                &mut *core::ptr::addr_of_mut!(MP3RAW),
+                &mut *core::ptr::addr_of_mut!(PCM),
+                &mut *core::ptr::addr_of_mut!(BYTES),
+                &mut *core::ptr::addr_of_mut!(MP3),
+            )
+        };
+        while self.playing && self.fed < self.at() + 600 {
+            if self.off >= end {
+                return self.fed > self.at();
+            }
+            let want = (end - self.off).min(raw.len());
+            let got = neo_rt::read(f, &mut raw[..want], self.off as u64).unwrap_or(0);
+            if got == 0 {
+                self.off = end;
+                continue;
+            }
+            let last = self.off + got >= end;
+            let (used, n) = st.push(&raw[..got], &mut pcm[..], last);
+            self.off += if used == 0 && n == 0 { got } else { used };
+            if n == 0 {
+                continue;
+            }
+            for (k, v) in pcm[..n].iter().enumerate() {
+                bytes[2 * k..2 * k + 2].copy_from_slice(&v.to_le_bytes());
+            }
+            let asked = now_ms();
+            let got = neo_rt::hardware(KEYBOARD, 40, &mut bytes[..2 * n]).unwrap_or(0);
+            self.heard = bytes[..got.min(6)].starts_with(b"Played");
+            let peak = pcm[..n].iter().map(|v| v.unsigned_abs() as u32).max().unwrap_or(0);
+            self.level = peak * 100 / 32768;
+            keep_last(&pcm[..n], self.fed);
+            self.fed += neo_wave::ms(n);
+            self.waits = now_ms().saturating_sub(asked) >= neo_wave::ms(n) / 2;
+            if self.waits {
+                break;
+            }
+        }
+        true
+    }
+}
+
+/// The MP3 decoder and 16 KiB of the file (a frame is trusted once the
+/// next one is seen).
+static mut MP3: neo_wave::mp3::Stream = neo_wave::mp3::Stream::new();
+static mut MP3RAW: [u8; 16384] = [0; 16384];
+
+/// The last piece sent to the card and the track's millisecond where it
+/// starts: what the visualisers look at.
+static mut LAST: [i16; 6000] = [0; 6000];
+static mut LAST_N: usize = 0;
+static mut LAST_FROM: u64 = 0;
+
+fn keep_last(pcm: &[i16], from: u64) {
+    // Safe: one command at a time; the buffers are the window's.
+    unsafe {
+        let last = &mut *core::ptr::addr_of_mut!(LAST);
+        let n = pcm.len().min(last.len());
+        last[..n].copy_from_slice(&pcm[..n]);
+        LAST_N = n;
+        LAST_FROM = from;
+    }
+}
+
+/// The 512 samples heard at `at` (track ms), from the last piece.
+fn heard_window(at: u64) -> &'static [i16] {
+    // Safe: as in `keep_last`.
+    unsafe {
+        let last = &*core::ptr::addr_of!(LAST);
+        let n = LAST_N;
+        if n < 512 {
+            return &last[..n];
+        }
+        let k = (at.saturating_sub(LAST_FROM) as usize * neo_wave::RATE as usize / 1000).min(n - 512);
+        &last[k..k + 512]
+    }
+}
+
+/// Sixteen bands from 60 Hz to 9.6 kHz (Goertzel, 2 cos(2 pi f / 24 kHz)
+/// in 1/16384), each 0 to 100.
+fn bands(w: &[i16]) -> [u32; 16] {
+    const C: [i64; 16] = [
+        32764, 32760, 32752, 32737, 32707, 32649, 32534, 32308, 31865, 30999, 29319, 26099, 20091, 9474, -7184, -26510,
+    ];
+    let mut out = [0u32; 16];
+    for (b, &c) in C.iter().enumerate() {
+        let (mut s1, mut s2) = (0i64, 0i64);
+        for &x in w {
+            let s0 = x as i64 + ((c * s1) >> 14) - s2;
+            s2 = s1;
+            s1 = s0;
+        }
+        let p = (s1 * s1 + s2 * s2 - ((c * s1) >> 14) * s2).max(0) as u64;
+        // About 3 dB a step of the log: quiet music still moves.
+        let lg = 64 - p.leading_zeros();
+        out[b] = (lg.saturating_sub(22) * 100 / 22).min(100);
+    }
+    out
 }
 
 /// A quarter second: 6 000 samples at 24 kHz; the raw bytes for up to
@@ -384,6 +587,94 @@ struct View<'a> {
     folder: &'a str,
     note: &'a str,
     help: bool,
+    /// The left side: 0 the disc (Hi-Fi: the display), 1 spectrum, 2 wave.
+    vis: u8,
+    /// The folder chooser, when open.
+    pick: Option<&'a Picker>,
+}
+
+/// The folder chooser (owner, 2026-12-27: "gde je selektor fajlova?"):
+/// O or the Folder button. The first row plays the folder shown; then up
+/// a level, the disks, and the folders inside, each with its count of
+/// music files. Enter opens a folder or plays the first row; Backspace
+/// goes up; Esc closes the chooser only.
+/// Inspired by: the ASL file requester (AmigaOS 2.0, 1990), Winamp's
+/// "Add folder" (1997).
+struct Picker {
+    at: Txt,
+    rows: [([u8; PATH], usize, u16); PICK_MAX],
+    n: usize,
+    chosen: usize,
+}
+
+const PICK_MAX: usize = 24;
+/// The rows' kinds (the third field): 0xFFFF play this, 0xFFFE up, 0xFFFD a disk.
+const ROW_PLAY: u16 = 0xFFFF;
+const ROW_UP: u16 = 0xFFFE;
+const ROW_DISK: u16 = 0xFFFD;
+
+impl Picker {
+    fn row_text(&self, k: usize) -> &str {
+        let (b, n, _) = &self.rows[k];
+        core::str::from_utf8(&b[..*n]).unwrap_or("")
+    }
+
+    fn push(&mut self, text: &str, kind: u16) {
+        if self.n < PICK_MAX && text.len() <= PATH {
+            let mut b = [0u8; PATH];
+            b[..text.len()].copy_from_slice(text.as_bytes());
+            self.rows[self.n] = (b, text.len(), kind);
+            self.n += 1;
+        }
+    }
+
+    /// The rows for folder `at` ("DH0:Music/").
+    fn open(shell: &Shell, at: &str) -> Picker {
+        let mut p = Picker { at: Txt::new(), rows: [([0; PATH], 0, 0); PICK_MAX], n: 0, chosen: 0 };
+        p.at.push(at);
+        p.push(at, ROW_PLAY);
+        let colon = at.find(':').map_or(0, |i| i + 1);
+        if at.len() > colon {
+            p.push("..", ROW_UP);
+        }
+        for (vol, _) in crate::VOLUMES.iter() {
+            if *vol != "BOOT" {
+                let mut d = Txt::new();
+                d.push(vol);
+                d.push(":");
+                p.push(d.as_str(), ROW_DISK);
+            }
+        }
+        // The folders inside, from the flat list of the volume's files.
+        if let Some((v, pre)) = shell.resolve(at) {
+            let dir = crate::VOLUMES[v].1;
+            let mut name = [0u8; 100];
+            let mut i = 0u64;
+            while let Ok(k) = neo_rt::list(dir, i, &mut name) {
+                i += 1;
+                let f = core::str::from_utf8(&name[..k.min(name.len())]).unwrap_or("");
+                let inside =
+                    f.len() > pre.len() && f.is_char_boundary(pre.len()) && f[..pre.len()].eq_ignore_ascii_case(pre);
+                if !inside {
+                    continue;
+                }
+                let rest = &f[pre.len()..];
+                let music = neo_wave::mp3::is_mp3(rest)
+                    || rest.rsplit_once('.').is_some_and(|(_, e)| e.eq_ignore_ascii_case("wav"));
+                let Some((sub, _)) = rest.split_once('/') else { continue };
+                let mut full = Txt::new();
+                full.push(at);
+                full.push(sub);
+                full.push("/");
+                match (0..p.n).find(|&r| p.row_text(r).eq_ignore_ascii_case(full.as_str())) {
+                    Some(r) if music => p.rows[r].2 += 1,
+                    Some(_) => {}
+                    None => p.push(full.as_str(), u16::from(music)),
+                }
+            }
+        }
+        p
+    }
 }
 
 const LIST_X: i32 = 300;
@@ -494,9 +785,23 @@ fn draw(c: &Canvas, v: &View, s: &Skin) {
     let mut top = Txt::new();
     let _ = core::fmt::Write::write_fmt(
         &mut top,
-        format_args!("{} · {}", tr("Gramofon · Disk", "Gramophone · Disc").as_str(), v.folder),
+        format_args!("{} · {}", tr("Hi Fi Sound Box · Disk", "Hi Fi Sound Box · Disc").as_str(), v.folder),
     );
     c.text(10, 6, top.as_str(), 1, s.accent);
+    if s.hifi {
+        hifi_front(c, v, s);
+    } else if v.vis != 0 {
+        c.rect(14, 30, 272, 256, s.panel);
+        c.frame(14, 30, 272, 256, s.muted);
+        visualiser(c, s, v, (22, 40, 256, 236));
+    } else {
+        disc_side(c, v, s);
+    }
+    list_side(c, v, s);
+}
+
+/// The disc skins' left side: the disc that turns, the track's number.
+fn disc_side(c: &Canvas, v: &View, s: &Skin) {
     // The disc: grooves, the label, the hole, a mark that turns.
     let (cx, cy, r) = (150, 160, 118);
     disc(c, cx + 4, cy + 4, r, 0x000000);
@@ -519,14 +824,143 @@ fn draw(c: &Canvas, v: &View, s: &Skin) {
         None => num.push("--"),
     }
     c.text(cx - 8, cy + 14, num.as_str(), 1, s.back);
+}
+
+/// The Hi-Fi front: an amber display with the track, the time and what
+/// plays, two level bars, and the visualiser in its own window below.
+fn hifi_front(c: &Canvas, v: &View, s: &Skin) {
+    // The brushed front: silver lines on black.
+    c.rect(10, 26, 282, 262, 0x2C3036);
+    for k in 0..13 {
+        c.rect(10, 30 + k * 20, 282, 1, 0x343940);
+    }
+    c.frame(10, 26, 282, 262, 0x5A6068);
+    // The display.
+    c.rect(20, 34, 262, 72, 0x0C0D0F);
+    c.frame(20, 34, 262, 72, 0x5A6068);
+    let mut num = Txt::new();
+    match v.playing_index {
+        Some(i) => {
+            let _ = core::fmt::Write::write_fmt(&mut num, format_args!("{:02}", i + 1));
+        }
+        None => num.push("--"),
+    }
+    c.text(30, 44, num.as_str(), 3, s.accent);
+    let mut t = Txt::new();
+    clock(v.at, &mut t);
+    c.text(120, 44, t.as_str(), 3, s.accent);
+    let kind = v.playing_index.and_then(|i| v.tracks.get(i)).map(|t| if t.mp3 { "MP3" } else { "WAV" });
+    let state = if v.playing {
+        tr("SVIRA", "PLAY")
+    } else if v.playing_index.is_some() {
+        tr("PAUZA", "PAUSE")
+    } else {
+        tr("STOP", "STOP")
+    };
+    let mut line = Txt::new();
+    line.push(state.as_str());
+    if let Some(k) = kind {
+        line.push("  ");
+        line.push(k);
+    }
+    line.push("  24 kHz");
+    c.text(30, 88, line.as_str(), 1, mix(s.accent, 0x0C0D0F));
+    // Two level bars (left, right: the card gets one channel, so both
+    // follow it), as on a cassette deck.
+    for (k, name) in ["L", "R"].iter().enumerate() {
+        let y = 114 + k as i32 * 12;
+        c.text(20, y, name, 1, s.muted);
+        let lit = if v.playing { v.level.min(100) as i32 * 24 / 100 } else { 0 };
+        for b in 0..24 {
+            let ink = if b >= lit {
+                0x30343A
+            } else if b >= 20 {
+                0xE04030
+            } else if b >= 16 {
+                s.accent
+            } else {
+                0x50D060
+            };
+            c.rect(34 + b * 10, y + 1, 8, 8, ink);
+        }
+    }
+    // The visualiser window.
+    c.rect(20, 142, 262, 138, 0x0C0D0F);
+    c.frame(20, 142, 262, 138, 0x5A6068);
+    visualiser(c, s, v, (26, 148, 250, 126));
+}
+
+/// Halfway between two colours.
+fn mix(a: u32, b: u32) -> u32 {
+    let h = |sh: u32| (((a >> sh & 0xFF) + (b >> sh & 0xFF)) / 2) << sh;
+    h(16) | h(8) | h(0)
+}
+
+/// The visualiser (owner, 2026-12-27): the spectrum (sixteen bands with
+/// falling tops) or the wave as an oscilloscope, of what is heard now.
+/// V switches: disc or display, spectrum, wave.
+/// Inspired by: Winamp's spectrum and oscilloscope (1997), the analyser
+/// of 1980s hi-fi stacks.
+fn visualiser(c: &Canvas, s: &Skin, v: &View, (x, y, w, h): (i32, i32, i32, i32)) {
+    let win = if v.playing { heard_window(v.at) } else { &[] };
+    let scope = v.vis == 2;
+    if scope {
+        c.rect(x, y + h / 2, w, 1, s.muted);
+        if win.len() >= 2 {
+            let mut prev = (x, y + h / 2);
+            for k in 0..w {
+                let sm = win[(k as usize * win.len() / w as usize).min(win.len() - 1)] as i32;
+                let py = y + h / 2 - sm * (h / 2 - 2) / 32768;
+                c.line(prev.0, prev.1, x + k, py, 1, s.accent);
+                prev = (x + k, py);
+            }
+        }
+        return;
+    }
+    let b = if win.len() >= 64 { bands(win) } else { [0; 16] };
+    let bw = w / 16;
+    for (k, &l) in b.iter().enumerate() {
+        let bh = l as i32 * (h - 4) / 100;
+        let bx = x + k as i32 * bw;
+        // Segments, green to amber to red, as the LED analysers.
+        let mut yy = y + h - 2;
+        let seg = 6;
+        let mut filled = 0;
+        while filled + seg <= bh {
+            let part = filled * 100 / (h - 4).max(1);
+            let ink = if part >= 80 {
+                0xE04030
+            } else if part >= 55 {
+                s.accent
+            } else {
+                0x50D060
+            };
+            c.rect(bx + 1, yy - seg + 2, bw - 3, seg - 2, ink);
+            yy -= seg;
+            filled += seg;
+        }
+    }
+    if !v.playing {
+        c.text(x + w / 2 - 40, y + h / 2 - 4, tr("tišina", "silence").as_str(), 1, s.muted);
+    }
+}
+
+/// The list side: the tracks, the Folder button, the bar, the buttons.
+fn list_side(c: &Canvas, v: &View, s: &Skin) {
     // The tracks.
     c.rect(LIST_X - 8, 26, W - LIST_X, 262, s.panel);
     c.text(LIST_X, 32, tr("Pesme", "Tracks").as_str(), 1, s.accent);
     if v.tracks.is_empty() {
-        c.text(LIST_X, 56, tr("Nema WAV fajlova u", "No WAV files in").as_str(), 1, s.muted);
+        c.text(LIST_X, 56, tr("Nema WAV ni MP3 fajlova u", "No WAV or MP3 files in").as_str(), 1, s.muted);
         c.text(LIST_X, 72, v.folder, 1, s.muted);
         c.text(LIST_X, 96, tr("Stavi muziku u DH0:Music/", "Put music in DH0:Music/").as_str(), 1, s.muted);
+        c.text(LIST_X, 112, tr("ili O: izaberi fasciklu", "or O: choose a folder").as_str(), 1, s.muted);
     }
+    // The Folder button (O), top right of the list.
+    let (fx, fy, fw, fh) = FOLDER_BTN;
+    c.rect(fx, fy, fw, fh, s.back);
+    c.frame(fx, fy, fw, fh, s.muted);
+    c.text(fx + 6, fy + 3, tr("O fascikla…", "O folder…").as_str(), 1, s.ink);
     let rows = 14usize;
     let first = v.chosen.saturating_sub(rows - 1);
     for (k, t) in v.tracks.iter().enumerate().skip(first).take(rows) {
@@ -577,14 +1011,66 @@ fn draw(c: &Canvas, v: &View, s: &Skin) {
         c.text(x + 8, BTN_Y + 5, tr(label.0, label.1).as_str(), 1, s.ink);
     }
     c.text(16, H - 20, v.note, 1, s.muted);
+    if let Some(p) = v.pick {
+        draw_pick(c, s, p);
+    }
     if v.help {
         draw_help(c, s);
     }
 }
 
+/// The Folder button: x, y, width, height.
+const FOLDER_BTN: (i32, i32, i32, i32) = (W - 112, 28, 100, 18);
+
+fn draw_pick(c: &Canvas, s: &Skin, p: &Picker) {
+    let (x, y, w) = (40, 30, W - 80);
+    let h = 34 + PICK_ROWS as i32 * LH;
+    c.rect(x + 4, y + 4, w, h, 0x000000);
+    c.rect(x, y, w, h, s.panel);
+    c.frame(x, y, w, h, s.accent);
+    c.text(x + 10, y + 6, tr("Izaberi fasciklu sa muzikom", "Choose a folder of music").as_str(), 1, s.accent);
+    let first = p.chosen.saturating_sub(PICK_ROWS - 1);
+    for k in first..(first + PICK_ROWS).min(p.n) {
+        let ry = y + 26 + (k - first) as i32 * LH;
+        if k == p.chosen {
+            c.rect(x + 6, ry - 1, w - 12, LH, s.accent);
+        }
+        let ink = if k == p.chosen { s.panel } else { s.ink };
+        let (_, _, kind) = p.rows[k];
+        let mut line = Txt::new();
+        match kind {
+            ROW_PLAY => {
+                line.push(tr("> Pusti ovu: ", "> Play this one: ").as_str());
+                line.push(p.row_text(k));
+            }
+            ROW_UP => line.push(tr(".. (gore)", ".. (up)").as_str()),
+            ROW_DISK => {
+                line.push(tr("disk ", "disk ").as_str());
+                line.push(p.row_text(k));
+            }
+            n => {
+                line.push(p.row_text(k));
+                if n > 0 {
+                    let _ = core::fmt::Write::write_fmt(&mut line, format_args!("  ({})", n));
+                }
+            }
+        }
+        c.text(x + 12, ry, line.as_str(), 1, ink);
+    }
+    c.text(
+        x + 10,
+        y + h - 14,
+        tr("Enter otvara, Backspace gore, Esc zatvara", "Enter opens, Backspace up, Esc closes").as_str(),
+        1,
+        s.muted,
+    );
+}
+
+const PICK_ROWS: usize = 18;
+
 fn draw_help(c: &Canvas, s: &Skin) {
     let lines: [Pair; 10] = [
-        ("Gramofon: pomoć (F1)", "Gramophone: help (F1)"),
+        ("Hi Fi Sound Box: pomoć (F1)", "Hi Fi Sound Box: help (F1)"),
         ("Gore, dole biraju pesmu; Enter je pušta.", "Up, down choose a track; Enter plays it."),
         ("Razmak: pauza i dalje.", "Space: pause and go on."),
         ("N sledeća, P prethodna, S stop.", "N the next, P the previous, S stop."),
@@ -594,8 +1080,11 @@ fn draw_help(c: &Canvas, s: &Skin) {
             "The buttons below do the same; a click chooses, a right click: the menu.",
         ),
         ("Esc pamti mesto i zatvara; sledeći put ide odatle.", "Esc keeps the place and closes; next time it goes on."),
-        ("Ispod: GRAMOPHONE <fascikla>, GRAMOPHONE SKIN.", "Underneath: GRAMOPHONE <folder>, GRAMOPHONE SKIN."),
-        ("Priručnik: F2 ili PRIRUCNIK GRAMOFON.", "The manual: F2 or MANUAL GRAMOPHONE."),
+        (
+            "O: druga fascikla (birač). V: disk, spektar ili talas.",
+            "O: another folder (the chooser). V: disc, spectrum or wave.",
+        ),
+        ("Priručnik: F2 ili PRIRUCNIK SOUNDBOX.", "The manual: F2 or MANUAL SOUNDBOX."),
         ("Bilo koji taster zatvara ovo.", "Any key closes this."),
     ];
     let (x, y, w, h) = (60, 50, W - 120, 24 + lines.len() as i32 * LH);
@@ -622,8 +1111,8 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
         println!(
             "{}",
             tr(
-                "GRAMOFON [<fascikla>]: Gramofon u prozoru, režim Disk (DH0:Music/ kad nema fascikle). GRAMOFON SKIN <ime>. F1 i F2 u prozoru.",
-                "GRAMOPHONE [<folder>]: Gramophone in a window, Disc mode (DH0:Music/ when no folder is given). GRAMOPHONE SKIN <name>. F1 and F2 in the window."
+                "SOUNDBOX [<fascikla>]: Hi Fi Sound Box u prozoru, režim Disk (DH0:Music/ kad nema fascikle). SOUNDBOX SKIN <ime>. F1 i F2 u prozoru.",
+                "SOUNDBOX [<folder>]: Hi Fi Sound Box in a window, Disc mode (DH0:Music/ when no folder is given). SOUNDBOX SKIN <name>. F1 and F2 in the window."
             )
         );
         return;
@@ -650,11 +1139,17 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
     let n = fill(shell, folder.as_str(), tracks_all);
     let tracks = &tracks_all[..n];
     crate::drawer::close_window();
-    let Ok(win) = Window::open("Gramofon", W, H) else {
-        println!("{}", tr("GRAMOFON treba radni sto.", "GRAMOPHONE needs the desk."));
+    let Ok(win) = Window::open("SoundBox", W, H) else {
+        println!("{}", tr("SOUNDBOX treba radni sto.", "SOUNDBOX needs the desk."));
         return;
     };
-    println!("{} {} ({} {}).", tr("Gramofon:", "Gramophone:"), folder.as_str(), n, tr("pesama", "tracks").as_str());
+    println!(
+        "{} {} ({} {}).",
+        tr("Hi Fi Sound Box:", "Hi Fi Sound Box:"),
+        folder.as_str(),
+        n,
+        tr("pesama", "tracks").as_str()
+    );
     let s = skin();
     let same = kf.eq_ignore_ascii_case(folder.as_str());
     let mut chosen =
@@ -685,29 +1180,42 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
     let mut esc = 0u8;
     let mut turn = 0usize;
     let mut last_turn = now_ms();
-    let show =
-        |chosen, playing_index, player: &Player, turn, note: &str, help, manual: Option<usize>| -> Option<usize> {
-            let v = View {
-                tracks,
-                chosen,
+    let show = |chosen,
                 playing_index,
-                at: player.at(),
-                playing: player.playing,
-                heard: player.heard,
-                level: player.level,
+                player: &Player,
                 turn,
-                folder: folder.as_str(),
-                note,
+                note: &str,
                 help,
-            };
-            draw(&win.canvas, &v, s);
-            let m = manual.map(|top| {
-                crate::manview::draw(&win.canvas, W, H, &CHAPTER, top, (s.back, s.panel, s.accent, s.ink, s.muted))
-            });
-            let _ = win.drawn();
-            m
+                manual: Option<usize>,
+                ui: (u8, Option<&Picker>)|
+     -> Option<usize> {
+        let v = View {
+            tracks,
+            chosen,
+            playing_index,
+            at: player.at(),
+            playing: player.playing,
+            heard: player.heard,
+            level: player.level,
+            turn,
+            folder: folder.as_str(),
+            note,
+            help,
+            vis: ui.0,
+            pick: ui.1,
         };
-    show(chosen, playing_index, &player, turn, note.as_str(), help, manual);
+        draw(&win.canvas, &v, s);
+        let m = manual.map(|top| {
+            crate::manview::draw(&win.canvas, W, H, &CHAPTER, top, (s.back, s.panel, s.accent, s.ink, s.muted))
+        });
+        let _ = win.drawn();
+        m
+    };
+    let mut vis = vis_mode();
+    let mut pick: Option<Picker> = None;
+    // A folder chosen in the chooser: the window opens again on it.
+    let mut reopen: Option<Txt> = None;
+    show(chosen, playing_index, &player, turn, note.as_str(), help, manual, (vis, None));
     let mut ctx = crate::ctxrun::Ctx::new();
     let colors = Colors { page: s.panel, ink: s.ink, muted: s.muted, accent: s.accent, line: s.muted };
     'run: loop {
@@ -732,6 +1240,33 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
                     ctx.open((x, y), &entries, (W, H));
                     redraw = true;
                     continue;
+                }
+                Event::Click { x, y, buttons } if pick.is_some() && buttons & 1 != 0 => {
+                    // A click on a row of the chooser: as Enter on it;
+                    // outside the chooser it closes.
+                    redraw = true;
+                    let Some(p) = pick.as_mut() else { continue };
+                    let first = p.chosen.saturating_sub(PICK_ROWS - 1);
+                    let inside = (40..W - 40).contains(&x) && (56..56 + PICK_ROWS as i32 * LH).contains(&y);
+                    if !inside {
+                        pick = None;
+                        continue;
+                    }
+                    let k = first + ((y - 56) / LH) as usize;
+                    if k < p.n {
+                        p.chosen = k;
+                        b'\r'
+                    } else {
+                        continue;
+                    }
+                }
+                Event::Click { x, y, buttons }
+                    if !help && manual.is_none() && buttons & 1 != 0 && {
+                        let (fx, fy, fw, fh) = FOLDER_BTN;
+                        (fx..fx + fw).contains(&x) && (fy..fy + fh).contains(&y)
+                    } =>
+                {
+                    b'o'
                 }
                 Event::Click { x, y, buttons } if !help && manual.is_none() => {
                     redraw = true;
@@ -768,6 +1303,43 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
                 help = false;
                 if b == 0x1B {
                     esc = 4;
+                }
+                continue;
+            }
+            if let Some(p) = pick.as_mut() {
+                match (esc, b) {
+                    (0, 0x1B) => esc = 1,
+                    (1, b'[') => esc = 2,
+                    (1, b'O') => esc = 3,
+                    (2, b'A') => {
+                        p.chosen = p.chosen.saturating_sub(1);
+                        esc = 0;
+                    }
+                    (2, b'B') => {
+                        p.chosen = (p.chosen + 1).min(p.n.saturating_sub(1));
+                        esc = 0;
+                    }
+                    (0, 0x08 | 0x7F) => {
+                        let up = parent(p.at.as_str());
+                        *p = Picker::open(shell, up.as_str());
+                    }
+                    (0, b'\r' | b'\n') => {
+                        let (_, _, kind) = p.rows[p.chosen];
+                        let row = p.row_text(p.chosen);
+                        let mut to = Txt::new();
+                        if kind == ROW_PLAY {
+                            to.push(row);
+                            reopen = Some(to);
+                            break 'run;
+                        }
+                        if kind == ROW_UP {
+                            to = parent(p.at.as_str());
+                        } else {
+                            to.push(row);
+                        }
+                        *p = Picker::open(shell, to.as_str());
+                    }
+                    _ => esc = 0,
                 }
                 continue;
             }
@@ -836,7 +1408,7 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
                         note.push(" ");
                         note.push(tracks[chosen].name());
                     } else {
-                        note.push(tr("Ovaj WAV ne mogu da pročitam.", "This WAV cannot be read.").as_str());
+                        note.push(tr("Ovu pesmu ne mogu da pročitam.", "This track cannot be read.").as_str());
                     }
                 }
                 (_, b' ') => match playing_index {
@@ -864,12 +1436,33 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
                     player.base = 0;
                     playing_index = None;
                 }
+                (_, b'o' | b'O') => pick = Some(Picker::open(shell, folder.as_str())),
+                (_, b'v' | b'V') => {
+                    vis = (vis + 1) % 3;
+                    let word = ["disc", "spectrum", "scope"][vis as usize];
+                    crate::looks::keep("gramvis", word);
+                    note = Txt::new();
+                    note.push(tr("Prikaz:", "View:").as_str());
+                    note.push(" ");
+                    note.push(
+                        tr(
+                            ["disk ili displej", "spektar", "talas"][vis as usize],
+                            ["disc or display", "spectrum", "wave"][vis as usize],
+                        )
+                        .as_str(),
+                    );
+                }
                 _ => {}
             }
             esc = 0;
         }
         if esc >= 4 {
             esc = 0;
+        }
+        if esc == 1 && pick.is_some() {
+            pick = None;
+            esc = 0;
+            redraw = true;
         }
         if esc == 1 {
             if manual.is_some() {
@@ -911,7 +1504,9 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
             redraw = true;
         }
         if redraw {
-            if let Some(m) = show(chosen, playing_index, &player, turn, note.as_str(), help, manual) {
+            if let Some(m) =
+                show(chosen, playing_index, &player, turn, note.as_str(), help, manual, (vis, pick.as_ref()))
+            {
                 manual = Some(m);
             }
             if ctx.at.is_some() {
@@ -933,39 +1528,65 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
     player.stop();
     let _ = win.close();
     let mut line = Txt::new();
-    let _ = core::fmt::Write::write_fmt(&mut line, format_args!("save gramplace {}|{}|{}", folder.as_str(), idx, at));
+    match reopen.as_ref() {
+        Some(to) => {
+            let _ = core::fmt::Write::write_fmt(&mut line, format_args!("save gramplace {}|0|0", to.as_str()));
+        }
+        None => {
+            let _ = core::fmt::Write::write_fmt(
+                &mut line,
+                format_args!("save gramplace {}|{}|{}", folder.as_str(), idx, at),
+            );
+        }
+    }
     crate::setenv(line.as_str());
+    if let Some(to) = reopen {
+        return gramophone(shell, to.as_str());
+    }
     println!(
         "{} {} {}",
-        tr("Gramofon je zatvoren; mesto je pesma", "Gramophone is closed; the place is track"),
+        tr("Hi Fi Sound Box je zatvoren; mesto je pesma", "Hi Fi Sound Box is closed; the place is track"),
         idx + 1,
         tr("(čuva se).", "(kept).").as_str()
     );
 }
 
+/// The folder above `at` ("DH0:Music/Rock/" -> "DH0:Music/"; a disk stays).
+fn parent(at: &str) -> Txt {
+    let colon = at.find(':').map_or(0, |i| i + 1);
+    let body = at[colon..].trim_end_matches('/');
+    let keep = body.rfind('/').map_or(0, |i| i + 1);
+    let mut t = Txt::new();
+    t.push(&at[..colon]);
+    t.push(&body[..keep]);
+    t
+}
+
 // --------------------------------------------------------------- manual, lesson
 
-const MANUAL: [Pair; 9] = [
-    ("Gramofon pušta muziku; režim Disk je CD plejer na stolu: disk koji se vrti, spisak pesama, dugmad.", "Gramophone plays music; Disc mode is the CD player on the desk: a spinning disc, the list of tracks, buttons."),
-    ("Otvaranje: Neo meni › Programi › Gramofon, ili GRAMOFON [<fascikla>]. Bez fascikle uzima DH0:Music/ ili fasciklu gde si stao.", "Opening: Neo menu › Programs › Gramophone, or GRAMOPHONE [<folder>]. Without a folder it takes DH0:Music/ or the folder where you stopped."),
-    ("Pesme su WAV fajlovi fascikle, po imenu; levo je disk sa brojem pesme, desno spisak sa dužinama.", "The tracks are the folder's WAV files, by name; on the left the disc with the track's number, on the right the list with lengths."),
+const MANUAL: [Pair; 11] = [
+    ("Hi Fi Sound Box pušta muziku; režim Disk je CD plejer na stolu: disk koji se vrti, spisak pesama, dugmad.", "Hi Fi Sound Box plays music; Disc mode is the CD player on the desk: a spinning disc, the list of tracks, buttons."),
+    ("Otvaranje: Neo meni › Programi › Hi Fi Sound Box, ili SOUNDBOX [<fascikla>]. Bez fascikle uzima DH0:Music/ ili fasciklu gde si stao.", "Opening: Neo menu › Programs › Hi Fi Sound Box, or SOUNDBOX [<folder>]. Without a folder it takes DH0:Music/ or the folder where you stopped."),
+    ("Pesme su WAV i MP3 fajlovi fascikle, po imenu; levo je displej Hi-Fi linije (u izgledu Korenje gramofon sa pločom), desno spisak sa dužinama.", "The tracks are the folder's WAV and MP3 files, by name; on the left the Hi-Fi line's display (in the Roots look the turntable), on the right the list with lengths."),
+    ("Druga fascikla: O ili dugme O fascikla… otvara birač: diskovi (DH0:, USB0:…), fascikle sa brojem pesama, Enter otvara, prvi red pušta.", "Another folder: O or the O folder… button opens the chooser: the disks (DH0:, USB0:…), folders with their number of tracks, Enter opens, the first row plays."),
+    ("V menja levu stranu: disk ili displej, spektar (16 traka) ili talas (osciloskop); pamti se.", "V changes the left side: disc or display, spectrum (16 bands) or wave (oscilloscope); it is kept."),
     ("Gore i dole biraju, Enter pušta; Razmak pauzira i nastavlja; N i P sledeća i prethodna; S stop.", "Up and down choose, Enter plays; Space pauses and goes on; N and P the next and previous; S stops."),
     ("Levo i desno: 5 sekundi nazad i napred. Posle poslednje pesme disk staje.", "Left and right: 5 seconds back and forward. After the last track the disc stops."),
     ("Miš: klik na pesmu je bira; dugmad dole rade isto što i tasteri.", "The mouse: a click on a track chooses it; the buttons below do what the keys do."),
     ("Esc pamti fasciklu, pesmu i sekund; sledeći put Enter nastavlja odatle (knjige, duži miksevi).", "Esc keeps the folder, the track and the second; next time Enter goes on from there (books, long mixes)."),
-    ("Koža: GRAMOFON SKIN PLATINUM, CDTV, CD32, 3DO ili WOOD menja boje.", "The skin: GRAMOPHONE SKIN PLATINUM, CDTV, CD32, 3DO or WOOD changes the colours."),
-    ("Ispod: WAV bilo koje brzine i 8 do 32 bita meša se u 24 kHz za zvučnu kartu (neo-wave.library); FLAC, MP3, Ogg i CD dolaze sa Linux kutijom.", "Underneath: WAV of any rate and 8 to 32 bits is mixed to 24 kHz for the sound card (neo-wave.library); FLAC, MP3, Ogg and the CD come with the Linux box."),
+    ("Koža: SOUNDBOX SKIN HIFI, WOOD (gramofon), PLATINUM, CDTV, CD32 ili 3DO; LOOK prati izgled.", "The skin: SOUNDBOX SKIN HIFI, WOOD (turntable), PLATINUM, CDTV, CD32 or 3DO; LOOK follows the look."),
+    ("Ispod: WAV bilo koje brzine i 8 do 32 bita i MP3 (MPEG-1 i 2, Layer III, CBR i VBR) mešaju se u 24 kHz za zvučnu kartu (neo-wave.library, MP3 dekoder nanomp3, port minimp3-a); FLAC, Ogg i CD kasnije.", "Underneath: WAV of any rate and 8 to 32 bits and MP3 (MPEG-1 and 2, Layer III, CBR and VBR) are mixed to 24 kHz for the sound card (neo-wave.library, the MP3 decoder nanomp3, a port of minimp3); FLAC, Ogg and the CD later."),
 ];
 
 pub(crate) const LESSON: [Pair; 4] = [
     ("1/4: Otkucaj SAMPLES MAKE: u SAMPLES: nastaju zvuci; kopiraj dva u DH0:Music/ (COPY SAMPLES:kick.wav DH0:Music/).", "1/4: Type SAMPLES MAKE: sounds appear in SAMPLES:; copy two to DH0:Music/ (COPY SAMPLES:kick.wav DH0:Music/)."),
-    ("2/4: Otvori Gramofon (GRAMOFON). Strelicom izaberi pesmu i pritisni Enter: disk se vrti.", "2/4: Open Gramophone (GRAMOPHONE). Choose a track with the arrow and press Enter: the disc turns."),
+    ("2/4: Otvori Hi Fi Sound Box (SOUNDBOX). Strelicom izaberi pesmu i pritisni Enter: disk se vrti.", "2/4: Open Hi Fi Sound Box (SOUNDBOX). Choose a track with the arrow and press Enter: the disc turns."),
     ("3/4: Razmak pauzira; opet Razmak nastavlja. N ide na sledeću.", "3/4: Space pauses; Space again goes on. N goes to the next."),
     ("4/4: Esc zatvara i pamti mesto. Otvori opet: Enter nastavlja tamo gde si stao.", "4/4: Esc closes and keeps the place. Open it again: Enter goes on where you stopped."),
 ];
 
 pub(crate) const CHAPTER: crate::manview::Chapter = crate::manview::Chapter {
-    title: ("Gramofon · priručnik (F2)", "Gramophone · manual (F2)"),
+    title: ("Hi Fi Sound Box · priručnik (F2)", "Hi Fi Sound Box · manual (F2)"),
     sections: &[
         (("Vodič za korisnika", "User guide"), &MANUAL),
         (("Lekcija: prvi disk", "Lesson: a first disc"), &LESSON),
@@ -973,15 +1594,15 @@ pub(crate) const CHAPTER: crate::manview::Chapter = crate::manview::Chapter {
 };
 
 pub fn manual() {
-    println!("{}", tr("Gramofon · priručnik", "Gramophone · manual"));
+    println!("{}", tr("Hi Fi Sound Box · priručnik", "Hi Fi Sound Box · manual"));
     for (k, p) in MANUAL.iter().enumerate() {
         println!("  {}. {}", k + 1, tr(p.0, p.1).as_str());
     }
     println!(
         "{}",
         tr(
-            "Lekcija: UCI GRAMOFON. Pomoć: F1 u prozoru, HELP GRAMOPHONE.",
-            "A lesson: LEARN GRAMOPHONE. Help: F1 in the window, HELP GRAMOPHONE."
+            "Lekcija: UCI SOUNDBOX. Pomoć: F1 u prozoru, HELP SOUNDBOX.",
+            "A lesson: LEARN SOUNDBOX. Help: F1 in the window, HELP SOUNDBOX."
         )
     );
 }

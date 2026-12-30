@@ -231,7 +231,7 @@ const PREFS: [Pref; 56] = [
         ("Talas, Ritam 8, Kiselina 3 i semplovi", "Wave, Ritam 8, Kiselina 3 and samples"),
         "",
         "TALAS, RITAM, KISELINA, SAMPLES LIST|MAKE",
-        "talas wave zvuk sound uredi edit ritam beat bas bass semplovi samples gramofon gramophone",
+        "talas wave zvuk sound uredi edit ritam beat bas bass semplovi samples gramofon gramophone soundbox hifi",
         false,
     ),
     // Step 865: Neo BASIC; step 878: the groups of programs to install.
@@ -762,7 +762,7 @@ fn here(program: &str) {
     // A program's name to the words of its settings.
     let low =
         |w: &str| p.len() >= w.len() && p.as_bytes().windows(w.len()).any(|x| x.eq_ignore_ascii_case(w.as_bytes()));
-    let words = if low("gramof") || low("talas") || low("wave") || low("ritam") {
+    let words = if low("gramof") || low("sound box") || low("soundbox") || low("talas") || low("wave") || low("ritam") {
         "zvuk sound"
     } else if low("dos") || low("terminal") || low("shell") {
         "jezik language"

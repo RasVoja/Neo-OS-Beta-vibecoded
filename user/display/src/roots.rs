@@ -319,7 +319,19 @@ fn guest_x() -> i32 {
 }
 fn centre() -> (i32, i32) {
     let (x, y, _, _) = at();
-    (x + 78, y + 96)
+    // y + 92 keeps the record inside the plinth, above the bottom row
+    // (owner, 2026-12-27: the visualisation sat over the turntable).
+    (x + 78, y + 92)
+}
+
+/// The Hi-Fi line on the tile (owner, 2026-12-27): every look but Roots,
+/// unless a skin is chosen; skin 6 asks for it in any look.
+pub fn hifi() -> bool {
+    match SKIN.load(Ordering::Relaxed) {
+        6 => true,
+        0 => !on(),
+        _ => false,
+    }
 }
 const R: i32 = 58;
 fn pivot() -> (i32, i32) {
@@ -339,6 +351,11 @@ pub enum Press {
 pub fn press_at((px, py): (i32, i32)) -> Option<Press> {
     if !SHOWN.load(Ordering::Relaxed) {
         return None;
+    }
+    if hifi() {
+        // The deck's front plays and stops; no record speeds on it.
+        let (x, y, w, _) = at();
+        return ((x + 6..x + w - 6).contains(&px) && (y + 24..y + 156).contains(&py)).then_some(Press::Record);
     }
     for fast in [false, true] {
         let (x, y, w, h) = speed_box(fast);
@@ -410,10 +427,16 @@ pub fn draw(s: &Screen) {
     // In the desk's language, like the Clock and the Meter (owner's
     // Cyrillic test, 9.12.2026: it stayed in Latin).
     s.text(x + 22, y + 6, super::lang::pick("Gramofon", "Gramophone").as_str(), 1, pal().ink);
-    // The plinth, in the skin's colours (steps 312, 328, 441).
+    if hifi() {
+        hifi_tile(s, (x, y, w, h));
+        return;
+    }
+    // The plinth, in the skin's colours (steps 312, 328, 441); it ends
+    // above the bottom row, so the speeds and the visualisation are not
+    // drawn over it.
     let sk = skin_colours();
-    s.rect(x + 6, y + 26, w - 12, 140, sk.base);
-    s.frame(x + 6, y + 26, w - 12, 140, sk.edge);
+    s.rect(x + 6, y + 26, w - 12, 130, sk.base);
+    s.frame(x + 6, y + 26, w - 12, 130, sk.edge);
     for k in 0..6 {
         // The wood's grain, or the player's lines.
         s.rect(x + 10, y + 34 + k * 22, w - 20, 1, sk.grain);
@@ -457,6 +480,44 @@ pub fn draw(s: &Screen) {
     if playing && on() {
         guest(s, (guest_x(), y + h - 52));
     }
+}
+
+/// The Hi-Fi tile: a black deck with an amber display, the state and the
+/// look's visualisation inside the display, two silver knobs, nothing
+/// over anything else.
+fn hifi_tile(s: &Screen, (x, y, w, _): (i32, i32, i32, i32)) {
+    s.rect(x + 6, y + 24, w - 12, 132, 0x24272D);
+    for k in 0..6 {
+        s.rect(x + 6, y + 30 + k * 20, w - 12, 1, 0x30343A);
+    }
+    s.frame(x + 6, y + 24, w - 12, 132, 0x5A6068);
+    // The display.
+    s.rect(x + 14, y + 32, w - 28, 92, 0x0C0D0F);
+    s.frame(x + 14, y + 32, w - 28, 92, 0x5A6068);
+    let playing = PLAYING.load(Ordering::Relaxed);
+    let amber = 0xF0A030;
+    let words = if playing { super::lang::pick("SVIRA", "PLAY") } else { super::lang::pick("STOP", "STOP") };
+    s.text(x + 22, y + 38, words.as_str(), 1, amber);
+    let sec = PLAYED_MS.load(Ordering::Relaxed) / 1000;
+    let mut t = [b'0'; 5];
+    t[0] += (sec / 600 % 10) as u8;
+    t[1] += (sec / 60 % 10) as u8;
+    t[2] = b':';
+    t[3] += (sec % 60 / 10) as u8;
+    t[4] += (sec % 10) as u8;
+    s.text(x + w - 70, y + 38, core::str::from_utf8(&t).unwrap_or(""), 1, amber);
+    if playing {
+        visualisation(s, (x + 22, y + 58, w - 44, 58));
+    } else {
+        s.rect(x + 22, y + 112, w - 44, 2, 0x30343A);
+    }
+    // Two knobs below the display.
+    for kx in [x + 34, x + w - 34] {
+        s.disc(kx, y + 140, 10, 0x9AA0A8);
+        s.disc(kx, y + 140, 7, 0xC8CCD2);
+        s.rect(kx - 1, y + 131, 2, 6, 0x24272D);
+    }
+    s.text(x + w / 2 - 20, y + 136, "HI-FI", 1, 0x8A9099);
 }
 
 // ------------------------------------------------- Dijana and the guest
@@ -636,7 +697,7 @@ fn visualisation(s: &Screen, (x, y, w, h): (i32, i32, i32, i32)) {
     match LOOK.load(Ordering::Relaxed) {
         1 | 3 => {
             s.rect(x, y, w, h, 0x000000);
-            for k in 0..8 {
+            for k in 0..(w / 8) {
                 let l = level(k);
                 s.rect(x + 1 + k * 8, y + h - l, 6, l, if k % 2 == 0 { 0x00D000 } else { 0xD00000 });
             }
@@ -658,7 +719,7 @@ fn visualisation(s: &Screen, (x, y, w, h): (i32, i32, i32, i32)) {
         }
         _ => {
             s.rect(x, y, w, h, pal().page);
-            for k in 0..8 {
+            for k in 0..(w / 8) {
                 let l = level(k);
                 s.rect(x + 1 + k * 8, y + h - l, 6, l, pal().accent);
             }

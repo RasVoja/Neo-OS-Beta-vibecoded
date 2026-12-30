@@ -158,7 +158,7 @@ const PORTS: [(&str, &str, &str); 14] = [
     ("SAVER", "CUVAR", "saver"),
     ("SOUNDSET", "ZVUCI", "soundset"),
     ("NOTES", "BELESKE", "notes"),
-    ("GRAMOPHONE", "GRAMOFON", "gramophone"),
+    ("SOUNDBOX", "GRAMOFON", "gramophone"),
     ("DISC", "DISK", "disc"),
     ("CAMERA", "KAMERA", "camera"),
     ("DESK", "STO", "desk"),
@@ -622,10 +622,7 @@ pub fn favs(arg: &str) {
     if count == 0 {
         println!(
             "{}",
-            tr(
-                "Omiljenih još nema. FAVS ADD Gramofon (najviše 8).",
-                "No favourites yet. FAVS ADD Gramophone (8 at most)."
-            )
+            tr("Omiljenih još nema. FAVS ADD Quill (najviše 8).", "No favourites yet. FAVS ADD Quill (8 at most).")
         );
         return;
     }

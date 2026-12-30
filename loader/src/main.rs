@@ -697,6 +697,9 @@ const INSTALL_FILES: [(&str, &uefi::CStr16, &uefi::CStr16); 4] = [
     ("install:neo-secure-boot.der", cstr16!(r"\EFI\neo\neo-secure-boot.der"), cstr16!(r"\neo-secure-boot.der")),
 ];
 
+/// Whether the start menu offers Windows (off since 2026-12-27, see main).
+const OFFER_WINDOWS: bool = false;
+
 /// The Windows Boot Manager, on the EFI partition the loader is on.
 const WINDOWS: &uefi::CStr16 = cstr16!(r"\EFI\Microsoft\Boot\bootmgfw.efi");
 
@@ -778,9 +781,13 @@ fn run() -> Result<(), &'static str> {
     println!("Neo loader: Secure Boot is {}.", sb);
     let checked = check("boot/fortress", &kernel, sums::FORTRESS)? & check("boot/bootfs.tar", &bootfs, sums::BOOTFS)?;
     let chain = Chain { secure_boot: sb, checked };
-    // Installed beside Windows (step 678): the menu offers the Windows Boot
-    // Manager on the same EFI partition, so no firmware key (F11) is needed.
-    let windows = installed && fs.try_exists(WINDOWS).unwrap_or(false);
+    // Installed beside Windows (step 678) the menu could offer the Windows
+    // Boot Manager on the same EFI partition. Off (owner, 2026-12-27):
+    // Windows started from Neo's menu asks for the BitLocker key, because
+    // the start chain differs from the firmware's own. Windows starts from
+    // the firmware (F11, or the firmware settings row in this menu, or
+    // DUALBOOT WINDOWS in Neo, which asks the firmware itself).
+    let windows = OFFER_WINDOWS && installed && fs.try_exists(WINDOWS).unwrap_or(false);
     let entry_name = match menu(default.unwrap_or("neo.shell"), default.is_some(), windows, firmware_setup_supported())
     {
         Choice::Neo(words) => words,
@@ -788,6 +795,11 @@ fn run() -> Result<(), &'static str> {
         Choice::Firmware => return start_firmware_setup(),
     };
     let mut line = alloc::string::String::from(entry_name);
+    // Owner, 2026-12-27: on the desk Neo DOS waits in the Neo menu until
+    // it is opened (not for the tests' `\boot\default.txt` starts).
+    if default.is_none() && entry_name.starts_with("neo.shell") {
+        line.push_str(" neo.dos=menu");
+    }
     line.push_str(" neo.sb=");
     line.push_str(chain.secure_boot);
     line.push_str(if chain.checked { " neo.signed=ok" } else { " neo.signed=none" });

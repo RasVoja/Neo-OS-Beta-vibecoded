@@ -1,6 +1,8 @@
-# Gramofon: priručnik
+# Hi Fi Sound Box (ranije Gramofon): priručnik
 
 [English](GRAMOPHONE.md)
+
+*Od 30. decembra 2026 program se zove **Hi Fi Sound Box** (izbor vlasnika); deo za snimanje, kad dođe, zove se **Sonic Catcher**. `SOUNDBOX` ga otvara; `GRAMOFON` i `GRAMOPHONE` i dalje rade. Gramofon ostaje kao koža izgleda Roots; ostali izgledi dobijaju Hi-Fi liniju. Tasteri O (fascikla) i V (vizualizer) su novi.*
 
 Gramofon je Neo program za muziku. Njegov prvi režim, Disk, je CD plejer na stolu: disk koji se vrti, spisak pesama i velika dugmad. Lako na vrhu: stavi muziku u fasciklu, otvori Gramofon, pritisni Enter. Snaga ispod: svaki WAV se meša u brzinu zvučne karte, mesto se pamti u običnom podešavanju, a kože prate izglede.
 

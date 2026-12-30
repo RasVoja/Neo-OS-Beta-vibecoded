@@ -1980,19 +1980,18 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    Windows Vista/7 (2007/2009), Unity launcher (2010). About 1
    person-month. See [LOOK-AND-KIT.md](LOOK-AND-KIT.md), PB1 to PB7.
 
-34. Roots look and Root Sounds (planned 30 November 2026), steps 382 to
+34. Roots look and the 18+ Legalize corner (planned 30 November 2026), steps 382 to
    388, optional and never the default; **reserved for the end of the
    distro roadmap** (owner, 3 December 2026: coded last, all decisions
-   accepted, remind the owner then; the Root Sounds pack stays out of
-   the ISO): 382 Roots look (red, gold, green
+   accepted, remind the owner then): 382 Roots look (red, gold, green
    stripes, vinyl black, sand, palm wood, record-crate icons, three
    backdrops, own sounds); 383 turntable skin for Gramophone; 384 Dijana
    Roots variant and the empty guest slot; 385 Neo DOS eggs `ONELOVE`,
    `ROOTS`, `DUB`, `SKANK`, `IRIE`; 386 *Dub waves* screen saver and
-   start sound; 387 Root Sounds pack format (separate, non-GPL, outside
-   the base ISO, only with LTDFM Music Global's written permission,
-   credits in About and Sound, off switch, `LEGALIZE` egg inside the
-   pack only, as decided); 388 demo tab and video at a milestone. Inspired
+   start sound; 387 Roots sounds (ours and the owner's own) and
+   the 18+ Legalize corner (`LEGALIZE` with a link to the compilation,
+   adult accounts only, off by default; changed 30 December 2026, no
+   label pack and no permission to wait for); 388 demo tab and video at a milestone. Inspired
    by: Rastafarian red, gold and green (Jamaica, from the 1930s), sound
    system culture (Jamaica, 1950s on), `fortune` (Unix, 1979), *After
    Dark* (Mac, 1989). About 7 person-months. See
@@ -2035,8 +2034,7 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    (2007), Blockly (2012), DRAKON (1986), FreeMind (2000), Statecharts
    (1987). About 16 person-months. See [NEO-BASIC.md](NEO-BASIC.md),
    sections 9 to 11, and [DREAMCATCHER.md](DREAMCATCHER.md).
-37. Strategy shelf, games that need your own files and the LTDFM
-   soundtrack pack (planned 30 November 2026), steps 560 to 565, no new
+37. Strategy shelf and games that need your own files (planned 30 November 2026), steps 560 to 565, no new
    programs (Arcade grows): 560 free strategy games through Flatpak
    (Freeciv, OpenTTD with OpenGFX/OpenSFX/OpenMSX, UFO: Alien Invasion,
    FreeOrion, Widelands, Warzone 2100, Hedgewars) with licence check;
@@ -2046,9 +2044,8 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    copy into `DOCS:Games/`, re-check after updates; also for OpenApoc,
    Pyskool, ROMs and BIOS files); 563 OpenRA with its own freeware
    content assistant; 564 the strategy shelf in the Arcade Hall with
-   help pages and DeLorean saves; 565 LTDFM soundtrack pack as a
-   separate optional package, only after a written agreement with the
-   publisher. Inspired by: OpenXcom (2010 on), the MAME ROM audit (1997
+   help pages and DeLorean saves; 565 (a label soundtrack pack) dropped
+   on 30 December 2026. Inspired by: OpenXcom (2010 on), the MAME ROM audit (1997
    on), OpenRA (2010 on), OpenTTD free base sets (year to be checked),
    licensed soundtracks in Wipeout (Psygnosis, 1995). About 5
    person-months. See [GAMES.md](GAMES.md).
@@ -2616,7 +2613,7 @@ fly").
 The owner gave the Rasta/Reggae look priority for the next test build (spec: RASTA-THEME.md, PR #126).
 
 - A third look on the same palette record as the ICE Look: sand windows, palm-wood lines, a vinyl-black to wood desk, a gold Bar; red, gold and green only as three thin stripes under each title bar and on top of the Bar, never as a flag. `SETENV look roots` (or `rasta`, `reggae`); **Win+L** goes Neo Silver → ICE → Roots → Neo Silver. Never the default.
-- Neo DOS eggs: `ONELOVE` (a record and "One love. Neo is for everyone."), `ROOTS` (a tree whose roots are the volumes, and a folk saying), `DUB` (echo), `SKANK` (the off-beat), `IRIE`. Our own lines and folk sayings only; no lyrics, nothing about legalisation (that stays in the optional Root Sounds pack, step 387).
+- Neo DOS eggs: `ONELOVE` (a record and "One love. Neo is for everyone."), `ROOTS` (a tree whose roots are the volumes, and a folk saying), `DUB` (echo), `SKANK` (the off-beat), `IRIE`. Our own lines and folk sayings only; no lyrics, nothing about legalisation (that is the 18+ corner, step 387).
 - Not yet: the turntable skin (383), Dijana Roots (384), the Dub waves screen saver and start sound (386), the backdrops and icons.
 - Inspired by: the red, gold and green of Rastafarian culture (Jamaica, from the 1930s), Jamaican sound system culture (1950s on), `fortune` (Unix, 1979), the dub echo of King Tubby and Lee "Scratch" Perry (Jamaica, 1970s).
 ## Steps 382 to 384: Roots backdrops, the Gramophone and Dijana Roots (3 December 2026)
@@ -2630,7 +2627,7 @@ The rest of the Roots look for the next test build (spec: RASTA-THEME.md); the o
 | 384 | **Dijana Roots**: a knitted red, gold and green cap, round sunglasses and headphones, one overlay moved with her head over all 12 frames (scripts/make-dijana-roots.py, assets/dijana/pixel/dijana-roots-sheet*.png, assets/dijana/svg/dijana-roots.svg), also on the Bar's head. She nods one pixel on the beat (75 a minute) while a record plays, not while she sleeps. The guest slot beside the turntable stays empty (named `roots-guest` since 10 December 2026; the Snake was dropped on 5 December) | Win+L to Roots; play the record |
 
 - The Neo menu has eight items now; the kernel's self-test and boot test 12 click lower for About. Boot test: in the Roots look GRAB shows the Gramophone's plinth and no Neo Silver at the top of the desk.
-- Not yet: sound (HD audio driver, then the owner's instrumentals), *Reduced motion* (with Settings), *Dub waves* (386), Root Sounds (387), demo and video (388).
+- Not yet: sound (HD audio driver, then the owner's instrumentals), *Reduced motion* (with Settings), *Dub waves* (386), the Roots sounds and the 18+ corner (387), demo and video (388).
 - Inspired by: Jamaican sound system culture (1950s on), record shop crates and 7-inch singles, the turntable in Winamp skins (Windows, 1997 on), the setting-sun posters of the 1970s and 1980s.
 
 ## Fixes from the Roots test (3 December 2026)
@@ -4424,7 +4421,7 @@ Block 6 of the plan from 5 % to 10 % (Quill and NeoFilm; 1434 the lessons in a w
 | --- | --- | --- |
 | Lessons window (1434) | Help › Learning › *Lessons…*: the lessons of Quill, NeoFilm, Gramophone and the Room in one window, step by step; P opens the program to try them | `LESSONS` (SR `LEKCIJE`); the steps are the very same text as `LEARN <program>` (the lesson tables are shared), shown by the manual viewer of step 734 |
 
-- Where: `user/neodos/src/tutwin.rs` (new), `quillhelp.rs`, `neofilm.rs`, `gramwin.rs`, `room.rs`, `main.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4fc.
+- Where: `user/neodos/src/tutwin.rs` (new), `quillhelp.rs`, `neofilm.rs`, `gramwin.rs`, `room.rs`, `main.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4fd.
 - Tested in QEMU: `LEKCIJE`, the list, down arrow and Enter showed the NeoFilm lesson, P opened NeoFilm (screen pictures r81-*). Not tested: clicks in the list and the wheel (same code paths as other windows). Not done: the First steps tour in the window, a check mark when a step is done, references in each program's F1 (1434 rest).
 - About 70 h (code 40, docs and test 30; 0.44 person-months), counted toward 1.0. Running total about 276.12 person-months, 5.16 % of 5 350.
 
@@ -4436,8 +4433,8 @@ Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
 | --- | --- | --- |
 | The Lamp on the Bar (763) | when the disk is old, hot or failing, the thin strip under the menu bar turns amber; a click or `LIGHTS` says what to do (a backup) | the NVMe health verdict is asked at most every ten minutes and joins the strip's reasons; the same rules as `DISKHEALTH` |
 
-- Where: `user/neodos/src/health.rs`, `lights.rs`; REAL-PC-TEST 4fb; boot test with QEMU's NVMe critical warning.
-- Tested in QEMU: with `smart_critical_warning=4` DISKHEALTH said *failing* and LIGHTS showed the amber disk line. Not tested on a real disk (4fb). Not done: the Caretaker's Disks page and SATA SMART (763 rest).
+- Where: `user/neodos/src/health.rs`, `lights.rs`; REAL-PC-TEST 4fc; boot test with QEMU's NVMe critical warning.
+- Tested in QEMU: with `smart_critical_warning=4` DISKHEALTH said *failing* and LIGHTS showed the amber disk line. Not tested on a real disk (4fc). Not done: the Caretaker's Disks page and SATA SMART (763 rest).
 - About 30 h (code 12, docs and test 18; 0.19 person-months), counted toward 1.0. Running total about 275.68 person-months, 5.15 % of 5 350.
 
 ## Round 79 of 30 December 2026: renaming in the Drawer with F2 (617, K33)
@@ -4448,7 +4445,7 @@ Block 5 of the plan from 5 % to 10 % (window base, 617 to 619 rest).
 | --- | --- | --- |
 | Edit in place (617, K33) | in the Drawer, F2 (or the right-click menu's *Rename*) lets you type a new name right there; Enter renames, Esc keeps the old one, UNDO brings it back | the same RENAME as Neo DOS (same volume, never over a file that is there); the folder stays, only the name changes; space, `/` and `:` are not taken |
 
-- Where: `user/neodos/src/drawer.rs`; REAL-PC-TEST 4fa.
+- Where: `user/neodos/src/drawer.rs`; REAL-PC-TEST 4fb.
 - Tested in QEMU: F2 on *pismo.txt*, Backspace, `md`, Enter renamed it to *pismomd* and the Drawer showed the new name (screen pictures r79-*). Not tested: Esc, the menu entry, UNDO after it (they use code that was tested). Not done: F2 in Cabinet Pro and DreamCatcher lists, column widths, tabs and ToolBar by drag (617 rest).
 - About 40 h (code 20, docs and test 20; 0.25 person-months), counted toward 1.0. Running total about 275.49 person-months, 5.15 % of 5 350.
 
@@ -4461,8 +4458,8 @@ Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
 | Write to USB stick (763) | Disks › *Write image to USB stick…*: a Neo image goes onto a stick without Rufus or another PC; nothing is written until you add YES, because the stick's old contents cannot come back | `IMAGE WRITE <image> TO <USB0|USB1> [YES]` (SR `DA`); a volume on that stick is let go first; an image on the same stick is refused |
 | Checks (763) | a damaged download is caught before the stick is touched | the image against `<image>.sha256` when it lies beside it; the kernel reads back every 32 KiB piece and compares (HW call 52, `fortress/src/mounts.rs`) |
 
-- Where: `user/neodos/src/image.rs` (new), `fortress/src/mounts.rs`, `fortress/src/syscall.rs`, `user/neo-rt/src/lib.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4ez; boot test checks the plan, the refusals and that the stick holds the image byte for byte.
-- Tested in QEMU with two USB sticks: the plan, YES and DA, the wrong .sha256, the image on the same stick, the image from RAM:; the written stick compared with `cmp`. Not tested on a real stick yet (4ez). Not done: the Caretaker's Disks page, the Lamp on the Bar, SATA SMART (the rest of 763).
+- Where: `user/neodos/src/image.rs` (new), `fortress/src/mounts.rs`, `fortress/src/syscall.rs`, `user/neo-rt/src/lib.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4fa; boot test checks the plan, the refusals and that the stick holds the image byte for byte.
+- Tested in QEMU with two USB sticks: the plan, YES and DA, the wrong .sha256, the image on the same stick, the image from RAM:; the written stick compared with `cmp`. Not tested on a real stick yet (4fa). Not done: the Caretaker's Disks page, the Lamp on the Bar, SATA SMART (the rest of 763).
 - About 60 h (code 35, docs and test 25; 0.38 person-months), counted toward 1.0. Running total about 275.24 person-months, 5.14 % of 5 350.
 
 ## Round 77 of 30 December 2026: the TLSF timing test in CI (777)
@@ -4474,8 +4471,8 @@ Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
 | Timing test (777) | sound and other real-time work never wait longer for memory, however full it is; the self-test boot proves it on every build | the TLSF pool counts its list steps (inserts, removes, a second bitmap look); the self-test asserts at most 3 per allocation and 3 per free over 512 blocks x 8 rounds, and prints them |
 | Why steps, not cycles | the same check passes in an emulator and on a real PC | cycles in QEMU (TCG) say little and change from run to run, so CI checks the count; cycles are still printed for real hardware |
 
-- Where: `fortress/src/mem/tlsf.rs`, `scripts/test-boot-x86_64.sh`; REAL-PC-TEST 4ey.
-- Tested in QEMU: the self-test boot printed *3 steps per allocation and 3 per free at most (constant time)*. Not tested on real hardware yet (4ey).
+- Where: `fortress/src/mem/tlsf.rs`, `scripts/test-boot-x86_64.sh`; REAL-PC-TEST 4ez.
+- Tested in QEMU: the self-test boot printed *3 steps per allocation and 3 per free at most (constant time)*. Not tested on real hardware yet (4ez).
 - About 25 h (code 10, docs and test 15; 0.16 person-months), counted toward 1.0. Running total about 274.86 person-months, 5.14 % of 5 350.
 
 ## Round 76 of 30 December 2026: what is new, and the Generalka label (765)
@@ -4488,7 +4485,7 @@ Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
 | The Generalka label (765) | the list and `VER` say whether this release brings new features or is a Generalka, only fixes | built with `NEO_GENERALKA=1` |
 | Renewal's news (279, 765) | an update from a stick shows the same news | `make-update-package.sh` makes NEWS.sr and NEWS.en from whatsnew.txt, the release's kind first (the old hand-written NEWS files were stale) |
 
-- Where: `user/neodos/src/whatsnew.rs`, `whatsnew.txt`, `main.rs`, `user/display/src/main.rs`, `scripts/make-update-package.sh`; REAL-PC-TEST 4ex; boot test checks `WHATSNEW`.
+- Where: `user/neodos/src/whatsnew.rs`, `whatsnew.txt`, `main.rs`, `user/display/src/main.rs`, `scripts/make-update-package.sh`; REAL-PC-TEST 4ey; boot test checks `WHATSNEW`.
 - Tested in QEMU: Help › About… › *What is new in this release* typed `WHATSNEW` and showed the list in Serbian (screen pictures); the NEWS-making part of the update script was run on its own. Not done: Miri and sanitizers in CI (they need a nightly Rust in CI); a whole update package was not built this round.
 - About 35 h (code 20, docs and test 15; 0.22 person-months), counted toward 1.0. Running total about 274.7 person-months, 5.13 % of 5 350.
 
@@ -4501,7 +4498,7 @@ Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
 | In the programs' own menus (762) | the right-click menus of the Gramophone, Quill, NeoFilm and the Drawer end with *Settings of this program* (Win+,) | the entry opens the program's Prefs hub straight in the desk's Prefs window: Sound, Language and keyboard, Screen and power, Look |
 | From the desk (762) | Win+, the gear tab and the title's right-click menu work while such a program runs | those programs run inside Neo DOS, so typing `PREFS HERE` waited until they closed; the desk now opens their hub itself, other programs still get `PREFS HERE <name>` |
 
-- Where: `user/neodos/src/ctxrun.rs`, `gramwin.rs`, `quillwin.rs`, `neofilm.rs`, `drawer.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4ew.
+- Where: `user/neodos/src/ctxrun.rs`, `gramwin.rs`, `quillwin.rs`, `neofilm.rs`, `drawer.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4ex.
 - Tested in QEMU: the Gramophone's right-click menu › *Settings of this program* opened Prefs › Sound with the Gramophone still open (screen pictures). Not tested: the same entry in Quill, NeoFilm and the Drawer, Win+, and the gear tab (they share the code that was tested).
 - About 40 h (code 25, docs and test 15; 0.25 person-months), counted toward 1.0. Running total about 274.45 person-months, 5.13 % of 5 350.
 
@@ -4515,7 +4512,7 @@ Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
 | Edit a script (770) | the script opens in Quill, with a short example the first time | `EVENTS EDIT <event>` (SR `UREDI`) |
 | The blank event (770) | a script of yours runs when the screen saver starts | `DH0:s/on-blank`; Neo DOS tells the desk whether it exists (`MENU_PREFS` key 15), the desk types `EVENTS FIRE blank` only then |
 
-- Where: `user/neodos/src/events.rs`, `prefs.rs`, `main.rs`, `user/display/src/main.rs`, `savers.rs`; REAL-PC-TEST 4ev; boot test fires the blank event.
+- Where: `user/neodos/src/events.rs`, `prefs.rs`, `main.rs`, `user/display/src/main.rs`, `savers.rs`; REAL-PC-TEST 4ew; boot test fires the blank event.
 - Tested in QEMU: `SAVER STARS` and `SAVER TEST` ran DH0:s/on-blank and the saver stayed on; the Prefs page with the three rows; `EVENTS EDIT blank` opened Quill with the example (screen pictures). Not done: the battery-low event (it needs ACPI's battery methods, which Neo does not run yet); the switch's Off was not clicked in QEMU.
 - About 50 h (code 30, docs and test 20; 0.31 person-months), counted toward 1.0. Running total about 274.2 person-months, 5.13 % of 5 350.
 

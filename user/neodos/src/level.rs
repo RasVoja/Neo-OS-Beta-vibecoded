@@ -172,6 +172,13 @@ pub fn boot_minimum() -> bool {
     ask(neo_rt::HW_PROFILE, &mut buf).contains("the Minimum profile for this start")
 }
 
+/// The boot menu's normal entries (owner, 2026-12-27): Neo DOS waits in
+/// the Neo menu instead of standing on the desk from the start.
+pub fn dos_in_menu() -> bool {
+    let mut buf = [0u8; 8192];
+    ask(neo_rt::HW_PROFILE, &mut buf).contains("Neo DOS waits in the Neo menu")
+}
+
 /// The levels in use: measured, then what you set; everything Minimum
 /// when the boot menu asked for it.
 pub fn levels(f: &Found) -> [Lv; 5] {
