@@ -201,7 +201,13 @@ pub fn tee(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
 
 /// Reads one line typed by a person.
 pub(crate) fn ask_line<'a>(line: &'a mut [u8; crate::LINE_MAX]) -> Option<&'a str> {
-    let mut h = History { lines: [[0; crate::LINE_MAX]; crate::HISTORY], lens: [0; crate::HISTORY], count: 0, next: 0 };
+    let mut h = History {
+        lines: [[0; crate::LINE_MAX]; crate::HISTORY],
+        lens: [0; crate::HISTORY],
+        count: 0,
+        next: 0,
+        loaded: 0,
+    };
     print!("> ");
     crate::read_line(crate::keys(), line, &mut h)
 }
@@ -356,6 +362,12 @@ fn task_by_name(name: &str) -> Option<u64> {
     })
 }
 
+/// Tells the desk to frost (or thaw) the program's window (step 769), so
+/// FREEZE and PAUSE look the same as the Bar button's Pause.
+pub fn frost(id: u64, frozen: bool) {
+    neo_rt::tell_desk(neo_rt::SNAP, if frozen { 30 } else { 31 }, id);
+}
+
 /// `FREEZE <task|name>` and `THAW <task|name>` (step 769).
 pub fn freeze(arg: &str, thaw: bool) {
     let arg = arg.trim();
@@ -380,8 +392,10 @@ pub fn freeze(arg: &str, thaw: bool) {
         );
         return;
     }
-    if arg.parse::<u64>().is_ok() {
-        crate::task_act(word, arg);
+    if let Ok(id) = arg.parse::<u64>() {
+        if crate::task_act(word, arg) {
+            frost(id, !thaw);
+        }
         return;
     }
     match task_by_name(arg) {
@@ -404,7 +418,9 @@ pub fn freeze(arg: &str, thaw: bool) {
                 b[n] = digits[k];
                 n += 1;
             }
-            crate::task_act(word, core::str::from_utf8(&b[..n]).unwrap_or("0"));
+            if crate::task_act(word, core::str::from_utf8(&b[..n]).unwrap_or("0")) {
+                frost(id, !thaw);
+            }
         }
         None => println!(
             "{} {} {}",
@@ -505,6 +521,12 @@ pub fn link(arg: &str) {
         );
         return;
     }
+    // LINK COPY ... (step 773): the same link, straight into the clipboard,
+    // so Copy link works for a Prefs page or a folder from anywhere.
+    let (copy, arg) = match arg.split_once(' ') {
+        Some((c, r)) if c.eq_ignore_ascii_case("copy") || c.eq_ignore_ascii_case("kopiraj") => (true, r.trim()),
+        _ => (false, arg),
+    };
     let (first, rest) = arg.split_once(' ').unwrap_or((arg, ""));
     let (kind, what) = if first.eq_ignore_ascii_case("prefs") {
         ("prefs", rest.trim())
@@ -513,13 +535,25 @@ pub fn link(arg: &str) {
     } else {
         ("dos", arg)
     };
-    print!("neo:{}/", kind);
+    let mut out = neo_rt::lang::Txt::new();
+    out.push("neo:");
+    out.push(kind);
+    out.push("/");
     for c in what.chars() {
         match c {
-            ' ' => print!("+"),
-            '%' | '+' | '"' | '#' | '?' => print!("%{:02X}", c as u32),
-            _ => print!("{}", c),
+            ' ' => out.push("+"),
+            '%' | '+' | '"' | '#' | '?' => {
+                let _ = core::fmt::Write::write_fmt(&mut out, format_args!("%{:02X}", c as u32));
+            }
+            _ => {
+                let mut b = [0u8; 4];
+                out.push(c.encode_utf8(&mut b));
+            }
         }
     }
-    println!();
+    println!("{}", out.as_str());
+    if copy {
+        crate::clip::set(out.as_str().as_bytes());
+        println!("{}", tr("Link je u ostavi (Ctrl+V ga kuca).", "The link is in the clipboard (Ctrl+V types it)."));
+    }
 }

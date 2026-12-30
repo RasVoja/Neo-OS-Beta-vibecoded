@@ -27,7 +27,7 @@ if [ "$kind" = secureboot ]; then
     cp "$keys/neo-sb.der" "$dir/neo-secure-boot.der"
     # The very files on the Secure Boot image (make-bootfs.sh is not byte
     # for byte the same twice, and the signed loader carries their sums).
-    img=target/neo-lite-x86_64-secureboot.img
+    img=target/neo-x86_64-secureboot.img
     mcopy -o -i "$img@@1048576" ::/boot/bootfs.tar "$dir/bootfs-sb.tar"
     mcopy -o -i "$img@@1048576" ::/boot/fortress "$dir/fortress"
     mcopy -o -i "$img@@1048576" ::/EFI/BOOT/grubx64.efi "$dir/grubx64.efi"

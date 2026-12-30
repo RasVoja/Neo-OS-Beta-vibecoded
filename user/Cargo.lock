@@ -3,6 +3,16 @@
 version = 4
 
 [[package]]
+name = "arena22"
+version = "0.1.0"
+dependencies = [
+ "neo-3dsound",
+ "neo-arena22",
+ "neo-gfx",
+ "neo-rt",
+]
+
+[[package]]
 name = "console"
 version = "0.0.1"
 dependencies = [
@@ -23,6 +33,7 @@ dependencies = [
  "neo-gfx",
  "neo-look",
  "neo-rt",
+ "neo-trophy",
 ]
 
 [[package]]
@@ -56,8 +67,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "neo-25dgui"
+version = "0.1.0"
+
+[[package]]
+name = "neo-3dsound"
+version = "0.1.0"
+
+[[package]]
+name = "neo-arena22"
+version = "0.1.0"
+dependencies = [
+ "neo-25dgui",
+ "neo-3dsound",
+ "neo-trophy",
+]
+
+[[package]]
 name = "neo-basic"
 version = "0.1.0"
+dependencies = [
+ "neo-locale",
+ "neo-ui",
+]
 
 [[package]]
 name = "neo-disc"
@@ -122,6 +154,14 @@ name = "neo-rt"
 version = "0.0.1"
 
 [[package]]
+name = "neo-trophy"
+version = "0.1.0"
+
+[[package]]
+name = "neo-ui"
+version = "0.1.0"
+
+[[package]]
 name = "neo-wave"
 version = "0.1.0"
 
@@ -137,6 +177,9 @@ version = "0.1.0"
 name = "neodos"
 version = "0.0.1"
 dependencies = [
+ "neo-25dgui",
+ "neo-3dsound",
+ "neo-arena22",
  "neo-basic",
  "neo-disc",
  "neo-dos",
@@ -145,11 +188,14 @@ dependencies = [
  "neo-guide",
  "neo-hw",
  "neo-jpeg",
+ "neo-keys",
  "neo-locale",
  "neo-look",
  "neo-lux",
  "neo-print",
  "neo-rt",
+ "neo-trophy",
+ "neo-ui",
  "neo-wave",
  "neo-zim",
  "neo-zip",

@@ -73,7 +73,33 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 52] = [
+const PREFS: [Pref; 55] = [
+    // Step 1379: the awards' one switch (Prefs › User and profiles › Awards).
+    p(
+        PROFILE,
+        ("Odličja", "Awards"),
+        "trophymode",
+        "TROPHY MODE OFF|QUIET|FULL",
+        "odlicja awards trophy trofeji dostignuca achievements vitrina cabinet",
+        false,
+    ),
+    // Step 797: the games' sound, placed where it happens.
+    p(
+        PROFILE,
+        ("Zvuk igara", "Game sound"),
+        "gamesound",
+        "GAMESOUND OFF|SPEAKERS|HEADPHONES",
+        "zvuk igre igara game sound slusalice headphones zvucnici speakers 3d prostorni spatial",
+        false,
+    ),
+    p(
+        PROFILE,
+        ("Glasnoća igara", "Game volume"),
+        "gamevolume",
+        "GAMESOUND VOLUME 0-100",
+        "glasnoca volume igre game zvuk sound",
+        false,
+    ),
     p(
         LOOK,
         ("Izgled radnog stola", "Desk look"),
@@ -221,8 +247,8 @@ const PREFS: [Pref; 52] = [
         SYSTEM,
         ("Šta da instaliram (grupe programa)", "What to install (groups of programs)"),
         "installgroups",
-        "INSTALL GROUPS LITE|ALL|<grupe|groups>",
-        "instalacija install grupe groups paketi packages lite",
+        "INSTALL GROUPS SMALL|ALL|<grupe|groups>",
+        "instalacija install grupe groups paketi packages small malo",
         false,
     ),
     // Step 860: Settings › Devices, the one list of neo-hw.library.
@@ -691,10 +717,81 @@ fn hub_view(i: usize, word: Option<&str>, more: bool) {
     }
 }
 
-/// PREFS [HUBS | <hub>[/<word>] [MORE] | ADVANCED | FIND <word>].
+/// FIND ALL (step 921): the Settings whose names or words hold `needle`
+/// (already folded); returns how many were shown.
+pub fn find_into(needle: &[u8]) -> usize {
+    let mut n = 0;
+    for p in PREFS.iter() {
+        let f = |t: &str| crate::usable::finds(t, needle);
+        if (f(p.name.0) || f(p.name.1) || p.words.split(' ').any(f)) && n < 6 {
+            println!("  {}: {}  ({})", tr(p.cat.0, p.cat.1), tr(p.name.0, p.name.1), p.how);
+            n += 1;
+        }
+    }
+    n
+}
+
+/// PREFS HERE <program> (step 992, the Settings corner): the settings of
+/// the program in front, in place. The desk types it for Win+, (comma),
+/// View › Settings of this program and the window's right-click menu.
+/// Inspired by: the Puma Phone settings corner (2010); AmigaOS Prefs (1985).
+fn here(program: &str) {
+    let p = program.trim();
+    if p.is_empty() {
+        println!(
+            "{}",
+            tr(
+                "PREFS HERE <program>: podešavanja programa na licu mesta. Na radnoj površini Win+, (zarez) za prozor u prvom planu.",
+                "PREFS HERE <program>: a program's settings in place. On the desk Win+, (comma) for the window in front."
+            )
+        );
+        return;
+    }
+    // A program's name to the words of its settings.
+    let low =
+        |w: &str| p.len() >= w.len() && p.as_bytes().windows(w.len()).any(|x| x.eq_ignore_ascii_case(w.as_bytes()));
+    let words = if low("gramof") || low("talas") || low("wave") || low("ritam") {
+        "zvuk sound"
+    } else if low("dos") || low("terminal") || low("shell") {
+        "jezik language"
+    } else if low("meter") || low("merac") || low("caretaker") || low("domar") {
+        "efekti effects"
+    } else if low("calc") || low("kalk") || low("dobrodo") || low("welcome") {
+        "izgled look"
+    } else {
+        p
+    };
+    println!("{} {}:", tr("Podešavanja za", "Settings for"), p);
+    if search(words) == 0 {
+        println!(
+            "  {}",
+            tr(
+                "Ovaj program još nema svoja podešavanja; PREFS pokazuje sva.",
+                "This program has no settings of its own yet; PREFS shows them all."
+            )
+        );
+    }
+}
+
+/// PREFS [HUBS | <hub>[/<word>] [MORE] | ADVANCED | FIND <word> | HERE <program>].
 pub fn command(arg: &str) {
     let arg = arg.trim();
     let (first, rest) = arg.split_once(' ').unwrap_or((arg, ""));
+    if first.eq_ignore_ascii_case("here") || first.eq_ignore_ascii_case("ovde") {
+        here(rest);
+        return;
+    }
+    if first.eq_ignore_ascii_case("window") || first.eq_ignore_ascii_case("prozor") {
+        // The Prefs window with its icons (step 789's window): PREFS
+        // WINDOW, or PREFS WINDOW <hub> straight on one.
+        let to = hub(rest.trim()).map_or(0, |i| i as u64 + 1);
+        neo_rt::tell_desk(neo_rt::MENU_PREFS, 0, to);
+        println!(
+            "{}",
+            tr("Podešavanja su na stolu (prozor sa ikonicama).", "Prefs are on the desk (the window with the icons).")
+        );
+        return;
+    }
     if first.eq_ignore_ascii_case("hubs")
         || first.eq_ignore_ascii_case("cvorista")
         || first.eq_ignore_ascii_case("čvorišta")

@@ -157,7 +157,7 @@ Bitno: Neo danas **nema GPU drajver** (klasa 0, crta procesor preko UEFI framebu
 | Raspberry Pi 5 (V3D 7) | Da | Jednostavan, 720p (netestirano, nema ARM testera) |
 | Stari PC bez drajvera | Da, CPU | Ne |
 
-**Zaključak:** 2.5D Soba je pravi eksperiment za sada: radi na tvom PC-u već na framebufferu, radi na svim Lite ciljevima, i ne čeka GPU drajver.
+**Zaključak:** 2.5D Soba je pravi eksperiment za sada: radi na tvom PC-u već na framebufferu, radi na svim NBPOS ciljevima, i ne čeka GPU drajver.
 
 ### 5.3 Texeli i vokseli: da li ubrzavaju 2.5D?
 
@@ -222,7 +222,7 @@ Sve su **originalne** igre (bez tuđih imena, slika, muzike i nivoa), na policam
 |---|---|---|---|---|
 | **Atomi** (nova originalna igra) | Atomix (Thalion, Amiga/Atari ST, 1990); KAtomic (KDE, GPL, Linux) | Klizi atome dok ne složiš molekul | 2D tabla › izometrijska › 3D molekul u kocki od voksela › VR "laboratorija" | Nivoi za hemiju u školi sa srpskim nazivima; paket *Laboratorija Pavla Savića* |
 | **Kristal: Dragulji** (mod postojećeg **Kristala**, ne nova igra) | Columns (Sega, 1990); Bejeweled (PopCap, 2001) | Pored heksagonalnih blokova, mod spajanja dragulja i editor nivoa | 2D › 2.5D heks tabla › 3D toranj | Dragulji kao motivi sa pirotskog ćilima; muzika iz Gramofona |
-| **Arena 22** (nova originalna igra) | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga/Atari ST, 1991) | Kratka arena: tvoje vozilo protiv dronova, polja za skok/štit, kupovina oružja između dana. **Showcase koji korisnici modduju** (nova arena, dron, oružje kao tekst fajl) | 2.5D izometrijski › 3D › VR | Arena u Beogradu 2126, na Ušću; dronovi "Vrapci" |
+| **Arena 22** (nova originalna igra) | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga/Atari ST, 1991) | Kratka arena: tvoje vozilo protiv dronova, polja za skok/štit, kupovina oružja između dana. **Showcase koji korisnici modduju** (nova arena, dron, oružje kao tekst fajl) | 2.5D izometrijski › 3D › VR | Arena u Beogradu 2126, u Beogradu na vodi (puna igra: Ušće, Terazije, Pula, Rim, Viminacijum), uništiva u borbi; dronovi "Vrapci" |
 | **Orbita** (nova originalna igra) | Elite (Acornsoft, BBC Micro, 1984); Frontier: Elite II (1993); Frontier: First Encounters (1995); Oolite (GPL, 2004) | Mali svemirski demo: jedan sistem, jedan brod, njutnovski let, pristajanje na stanicu, trgovina sa 5 roba. Korisnik dodaje sisteme i brodove | Vektorski 3D sa teksturama, Voxel Space za sletanje › VR kokpit | Sistem *Milanković*, stanice *Tesla* i *Pupin*, brod *Galeb* (po G-2 Galebu) |
 
 **Važno za Orbitu i JJFFE:** JJFFE je rekonstrukcija **originalnog** DOS izvršnog fajla Frontier: First Encounters; i novi Amiga 68K port (novembar 2026) zahteva originalne podatke igre i nije zvaničan. Neo **ne može da isporuči** igru zasnovanu na JJFFE. Predlog: **sopstveni motor** na neo-3dgui.library, a za ljubitelje Oolite (GPL) u Linux kutiji i *Donesi svoje fajlove* stranica (kao za OpenXcom) za one koji imaju original.
@@ -242,8 +242,8 @@ Redosled po težini: Kristal mod (najlakši, igra postoji) › Atomi › Arena 2
 | 793 | **Uđi u fajl**: brzo uređivanje slike, videa i teksta u Kabinetu iz NeoPhoto/NeoFilm/Quill koda | 1.1 | 2,5 č-m |
 | 794 | Multimodalno "ovo/ovde": glas + pokazivač/prst | 1.2 | 1,5 č-m |
 | 795 | Ambijentalni okidači (vreme, baterija, uređaj) i *Fokus* po zadatku, sve isključeno dok korisnik ne uključi | 1.1 | 1 č-m |
-| 796 | **neo-25dgui.library** (izometrija, atlas, dirty rects, Voxel Space) | 1.1 | 2,5 č-m |
-| 797 | **neo-3dsound.library** + prostorni zvuk na stolu, earconi, sonar | 1.1 | 2 č-m |
+| 796 | **neo-25dgui.library** (izometrija, atlas, dirty rects, Voxel Space); prebačeno u 1.0, prvi deo kodiran 25. dec. 2026 (`user/neo-25dgui`) | 1.1 | 2,5 č-m |
+| 797 | **neo-3dsound.library** + prostorni zvuk na stolu, earconi, sonar; prebačeno na kraj 1.0, prvi deo kodiran 25. dec. 2026 za Arenu 22 (`user/neo-3dsound`, `GAMESOUND`) | 1.1 | 2 č-m |
 | 798 | **Soba 2.5D** mod radnog stola (predmeti po vrsti fajla, Soba iz '85) | 1.1, eksperiment | 3 č-m |
 | 799 | **neo-3dgui.library** (softverski rasterizer, Vulkan preko Mese, OpenXR most) | 1.2 | 4 č-m |
 | 800 | **Prostor 3D** mod radnog stola, isti u VR-u | 1.2 | 3 č-m |

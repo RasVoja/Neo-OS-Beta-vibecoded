@@ -319,9 +319,19 @@ the passphrase</td>
 <tr class="odd">
 <td>Profiles</td>
 <td>Every profile (child, regular, pro) has its own Brain; they cannot
-see each other</td>
+see each other. A child's profile has its own, separate Brain. Sharing
+only with explicit consent, through BBBS, chat or Hive (step 895,
+section 16)</td>
 </tr>
 <tr class="even">
+<td>Backup and transfer</td>
+<td>Export and import of one profile's Brain with the progress (it
+continues where it stopped), encrypted with a password you choose, a
+3-places password warning at every backup, optional part of a full
+backup, protected import, under the same consent rule (step 896, section
+16)</td>
+</tr>
+<tr class="odd">
 <td>Theft</td>
 <td>A stolen file without the passphrase is useless; no copy on the
 internet</td>
@@ -584,6 +594,15 @@ most clearly</td>
 <td><strong>Made to measure / Po tvojoj meri</strong></td>
 <td>Better English than "fits your size"</td>
 </tr>
+<tr class="odd">
+<td><strong>Your Brain, your profile. Shared only when you say so. /
+Tvoj Mozak, tvoj profil. Deli se samo kad ti kažeš.</strong></td>
+<td>Promo line for steps 895 to 897 (18 December 2026), always with the
+follow-up <em>"It learns your settings, never rewrites the program." /
+"Uči tvoja podešavanja, nikad ne prepravlja program."</em> For the
+backup (896): <em>"Take your Brain along. It continues where it
+stopped." / "Ponesi svoj Mozak. Nastavlja gde je stao."</em></td>
+</tr>
 </tbody>
 </table>
 <p>How human the OS should feel: <strong>it behaves like a good
@@ -755,6 +774,10 @@ milestone)</td>
 </table>
 <p>Total about <strong>33.5 pm</strong>: 1.0 = 1.5; 1.1 = about 29; 1.2
 = about 3. The size table in ROADMAP-1.0 is updated.</p>
+<p>Added on 18 December 2026 (section 16): steps <strong>895 to
+897</strong>, all 1.1, <strong>4.5 pm</strong>. With them the Brain
+block is about <strong>39 pm</strong>: 1.0 = 1.5; 1.1 = about 34.5; 1.2
+= about 3.</p>
 <h2 id="14-synergy-with-the-25d-and-3d-views-steps-789-to-805">14.
 Synergy with the 2.5D and 3D views (steps 789 to 805)</h2>
 <p>The owner asked (16 December 2026): <em>"Can some of these concepts
@@ -906,8 +929,222 @@ every file</td>
 <td>816 to 831 written in; 789 to 805 were adopted the same day,
 overlaps (791, 792, 796, 802) are resolved in section 14</td>
 </tr>
+<tr class="even">
+<td>D10</td>
+<td>Profile Brain (18 December 2026)</td>
+<td>Every 1.1 profile has its own Brain, a child's profile a separate
+one; sharing only with explicit consent through BBBS, chat or Hive
+(895)</td>
+</tr>
+<tr class="odd">
+<td>D11</td>
+<td>Backup and transfer (18 December 2026, extended the same day)</td>
+<td>Export and import of a profile's Brain, under the same consent rule;
+the export carries the progress with the user and continues where it
+stopped, always needs a password the user chooses, and every backup
+warns to keep the password in 3 places; the Brain is an optional,
+protected part of a full backup (basics restore without it), can be
+exported alone, and is imported only through protected import (896,
+unique feature 35)</td>
+</tr>
+<tr class="even">
+<td>D12</td>
+<td>Per-program options (18 December 2026)</td>
+<td>A Brain entry in a program opens that program's options: what was
+learned, with undo. The Brain never changes program code;
+self-modification is <strong>not</strong> planned (897)</td>
+</tr>
 </tbody>
 </table>
+<h2
+id="16-profile-brain-backup-and-per-program-options-steps-895-to-897-18-december-2026">16.
+Profile Brain, backup and per-program options (steps 895 to 897, 18
+December 2026)</h2>
+<p>The owner confirmed (18 December 2026): every user profile of 1.1
+gets its own Brain, the Brain can be backed up and moved, and every
+program gets its own Brain options. Docs only, nothing is coded.</p>
+<h3 id="the-rules">The rules</h3>
+<ul>
+<li><strong>One profile, one Brain.</strong> Every profile (Kids' Room,
+regular, Pro; profiles come in 1.1) has its own <code>.neobrain</code>
+(822) with its own key. A <strong>child's profile has its own, separate
+Brain</strong>: it never mixes with an adult's Brain and holds only what
+a child's level needs (hints, level per subject, 820).</li>
+<li><strong>Sharing only with explicit consent.</strong> Nothing goes
+from one Brain to another by itself. Sharing goes only through
+<strong>BBBS, chat or Hive</strong>, after a dialog that shows exactly
+which entries go, to whom, and whether once or always; the receiver also
+accepts. In Kids' Room an adult confirms as well, the same way as the
+camera permissions (743). Every share is in the Caretaker log and can be
+withdrawn.</li>
+<li><strong>Backup and transfer under the same rule.</strong> A
+profile's Brain can be exported and imported, whole or in chosen parts;
+importing into another profile or on another person's computer asks for
+consent on both sides.</li>
+<li><strong>The backup carries the progress, not only the
+library</strong> (owner, 18 December 2026). Besides what the Brain
+knows, the export keeps what it achieved with you: what it learned about
+you, your level per subject, the help-ladder rung, open lessons and
+where it stopped. After import on a new computer or a reinstalled Neo,
+it <strong>continues where it stopped</strong>. The backup is also the
+backup of the Brain's <strong>growth</strong> (owner, 18 December 2026):
+its level, Apprentice → Journeyman → Master, and everything it learned
+are saved and restored with the Brain, under the same password; it never
+starts again as an Apprentice.</li>
+<li><strong>Password required, 3 places, every time.</strong> Because
+the progress is personal, an export cannot be made without a password
+the user chooses (the 822 key does not replace it). At every backup Neo
+shows the same plain warning: <em>"Keep this password in 3 places (for
+example on paper, in a password manager, on a second device). Without it
+nobody can open this backup, not even Neo."</em> The warning never turns
+into <em>Don't show again</em>.</li>
+<li><strong>An optional, protected part of the backup</strong> (owner,
+18 December 2026). In a full Time Traveller backup the Brain is a
+separate, password-protected part you can tick or leave out. The system
+restores its basics without it; with it, the progress comes back too. A
+<strong>Brain-only export</strong> is enough to continue on another
+computer. <strong>Protected import</strong>: asks for the password,
+checks that the file is whole and unchanged, shows what comes in
+(profile, date, how much progress) and only then writes, with undo.</li>
+<li><strong>Per-program options.</strong> Clicking the Brain entry
+inside a program opens <strong>that program's options</strong>: what the
+Brain learned there, each item with <em>Undo</em> and <em>Forget</em>,
+and a switch <em>Learn in this program</em>.</li>
+<li><strong>The Brain never changes program code.</strong> It learns
+settings, templates, words and suggestions, all stored in the profile
+and all undoable. <strong>Self-modification is not planned</strong>: no
+program rewrites itself, no code is generated into the system.</li>
+</ul>
+<h3 id="steps">Steps</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Version</th>
+<th>Estimate</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>895</td>
+<td><strong>Profile Brain</strong>: one <code>.neobrain</code> per
+profile, a child's profile with its own separate Brain; sharing chosen
+entries only with explicit consent through BBBS, chat or Hive (sender
+and receiver confirm, an adult too in Kids' Room), log in Caretaker,
+withdraw at any time; Settings › Brain › Sharing (pull-down Settings ›
+Brain), Neo DOS <code>BRAIN SHARE</code></td>
+<td>1.1 (with profiles)</td>
+<td>1.5 pm</td>
+<td>Multiple Users (Apple, Mac OS 9, 1999); Screen Time (Apple, iOS 12,
+2018)</td>
+</tr>
+<tr class="even">
+<td>896</td>
+<td><strong>Brain backup and transfer, with the progress</strong>
+(unique feature 35): export and import of one profile's Brain, whole or
+chosen parts, to a stick, through Syncthing or to another Neo. The
+export carries not only the library (what the Brain knows) but
+<strong>the progress with this user</strong>: what it learned about you,
+level per subject (820), the rung of the help ladder, open lessons and
+where it stopped, so after import it <strong>continues where it
+stopped</strong>. The backup of the Brain is also the backup of
+<strong>its growth</strong>: its level (Apprentice → Journeyman →
+Master) and everything it learned are saved and restored together with
+the Brain, under the same password. The export is always encrypted and
+<strong>requires a password the user chooses</strong> (no export without
+one; the 822 key and recovery phrase do not replace it); at
+<strong>every</strong> backup, not only the first, a warning asks you to
+<strong>keep the password in 3 places</strong> (for example on paper, in
+a password manager, on a second device), because without it nobody can
+open the backup, not even Neo; in a full Time Traveller backup the Brain
+is an <strong>optional, protected part</strong>: the system restores its
+basics without it, and with it the progress comes back too; a
+<strong>Brain-only export</strong> is enough to continue on another
+computer; <strong>protected import</strong> asks for the password,
+checks the file is whole and unchanged, and shows what comes in before
+writing anything; importing into another profile or on another person's
+computer asks both sides (the consent rule of 895); Settings › Brain ›
+Back up and move, Neo DOS <code>BRAIN EXPORT</code> (asks for the
+password), <code>BRAIN IMPORT</code> (protected, asks for the
+password)</td>
+<td>1.1</td>
+<td>1 pm (size unchanged, 18 December 2026: encryption reuses 822 and
+the progress already lives in <code>.neobrain</code>; the password
+dialog and warning are small, risk up to +0.5 pm)</td>
+<td>Time Machine (Apple, Mac OS X 10.5, 2007); right to data portability
+(GDPR article 20, EU, 2016); the 3-2-1 backup rule (Peter Krogh, The DAM
+Book, 2000s); password-protected export (Bitwarden, 2020s)</td>
+</tr>
+<tr class="odd">
+<td>897</td>
+<td><strong>Brain options in every program</strong>: a <em>Brain…</em>
+item in each program's menu (Neo Kit gives it to third-party programs
+too) opens that program's options: what was learned (settings,
+templates, words, shortcuts), each with <em>Undo</em> and
+<em>Forget</em>, a switch <em>Learn in this program</em>; the Brain
+never changes code; Neo DOS <code>BRAIN SHOW &lt;program&gt;</code>,
+<code>BRAIN UNDO &lt;program&gt;</code></td>
+<td>1.1</td>
+<td>3 pm (with <em>Growing with you</em>)</td>
+<td>Workbench ToolTypes (Commodore, Amiga, 1985); Siri Suggestions per
+app "Learn from this app" (Apple, iOS 12, 2018, to be checked)</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="growing-with-you-apprentice-journeyman-master-step-897-with-853-added-18-december-2026">Growing
+with you: Apprentice, Journeyman, Master (step 897 with 853, added 18
+December 2026)</h3>
+<p>The owner asked whether the Brain should change itself while it
+learns, to follow the user's growth and knowledge. The answer, adopted
+the same day: <strong>yes for its picture of you, never for its
+code.</strong> No new step; the work is inside 897 (1 pm more, now 3 pm)
+and uses the Guide levels of 853.</p>
+<table>
+<thead>
+<tr class="header">
+<th>What grows</th>
+<th>How (no AI model, local rules and counts)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Level per program</td>
+<td>Shortcuts used, Help opened, Undo; <em>Apprentice → Journeyman →
+Master</em> (SR <em>Šegrt → Kalfa → Majstor</em>, the old Serbian craft
+ranks); the Brain <strong>suggests</strong> moving the Guide level (853)
+and moves it only after you confirm</td>
+</tr>
+<tr class="even">
+<td>What you already know</td>
+<td>A map of learned topics (Help › Learn, Neo School 747): the Brain
+stops explaining what you know and suggests the next step</td>
+</tr>
+<tr class="odd">
+<td>Suggestions</td>
+<td>Accepted ones weigh more, refused ones less, old habits fade over
+time</td>
+</tr>
+<tr class="even">
+<td>Control</td>
+<td>The <em>Brain…</em> page of every program shows the level with
+<em>Undo</em>, <em>Forget</em> and the switch <em>Learn in this
+program</em>; Neo DOS <code>BRAIN LEVEL &lt;program&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Lesson taken: the personalised menus of Office 2000 (Microsoft, 1999)
+moved items without asking and annoyed people, so the Brain only
+suggests and never moves anything by itself. For 1.2 an idea only, no
+step: the Neo Assistant (668 to 672) could get a small local adapter
+trained on your data, off until you turn it on, with <em>Export</em> and
+<em>Delete</em>.</p>
+<p>Together <strong>5.5 pm</strong>, all 1.1. Serbian angle: the consent
+dialog and the per-program page in plain Serbian, Latin and Cyrillic; a
+family on one computer (parents and children) is the first example in
+Help.</p>
 <p>Phone sources: <a
 href="https://www.gsmarena.com/redmi_turbo_5_max-14453.php">Redmi Turbo
 5 Max (GSMArena)</a>, <a
@@ -915,5 +1152,451 @@ href="https://f-droid.org/en/packages/com.github.catfriend1.syncthingfork">Synct
 (F-Droid)</a>, <a
 href="https://apps.apple.com/us/app/kde-connect/id1580245991">KDE
 Connect for iPhone (App Store)</a>.</p>
+<h2 id="17-permissions-and-privacy-18-december-2026">17. Permissions and
+privacy (18 December 2026)</h2>
+<p>The owner confirmed (18 December 2026): the Brain holds personal
+data, so it gets firm privacy rules. These rules apply to every Brain
+step already planned (816, 822, 895 to 897) and to every future one. No
+new step number: the rules are carried by 816 (core), 822 (encryption),
+896 (export) and 897 (per-program options). Docs only, nothing is
+coded.</p>
+<p><strong>The Brain never sends data for marketing, advertising or
+profiling.</strong> Not to us, not to anyone. There is no telemetry from
+the Brain, no ad ID, no "anonymous statistics". This rule has no
+switch.</p>
+<h3 id="the-rules-1">The rules</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Rule</th>
+<th>What it means in practice</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>Local only</strong></td>
+<td>The Brain lives only on your computer (<code>BRAIN:</code>). No
+cloud, no account, no server, no sign-in. Sync with your own devices
+(section 6) is device to device and off until you turn it on</td>
+<td>Syncthing (2013); local-first software (Ink &amp; Switch, 2019)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>Permission per program, per thing</strong></td>
+<td>A program does not get "the Brain". It asks for one specific thing
+(for example <em>your level in spreadsheets</em>, <em>your working
+hours</em>, <em>your words for translation</em>). A dialog in plain
+language: <strong>Allow once / While the program is open / Always /
+Don't allow</strong>. Default is <em>Don't allow</em>. In Kids' Room an
+adult confirms too (as in 743 and 895)</td>
+<td>Runtime permissions (Android 6.0, 2015); one-time permissions
+(Android 11, 2020)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>Summary answers, not raw data</strong></td>
+<td>A program gets an answer, not the records behind it: "level:
+beginner", not your history; "usually works 9-17", not every login. A
+program never reads the Brain's graph directly, only through
+<code>neo-brain.library</code> questions</td>
+<td>Approximate location (Apple iOS 14, 2020; Android 12, 2021)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>Access log</strong></td>
+<td>Every question is written down: which program asked, what, when and
+how often, and whether it was allowed. Settings › Brain › Who asked
+(pull-down Settings › Brain › Who asked), Neo DOS
+<code>BRAIN LOG</code>, Neo BASIC reads the same log. Unusual asking
+(many questions, at night, from a program you rarely use) is marked</td>
+<td>App Privacy Report (Apple iOS 15.2, 2021); Privacy Dashboard
+(Android 12, 2021)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>Undo and forget</strong></td>
+<td>Every permission can be withdrawn with one click, and every memory
+can be forgotten (<em>Forget this</em>, section 1). <strong>Forget
+really deletes</strong> (from the graph, from search indexes and, at the
+next backup, from backups). Before forgetting, Neo offers to
+<strong>export</strong> what is being deleted, so nothing is lost by
+mistake. Neo DOS <code>BRAIN DENY &lt;program&gt;</code>,
+<code>BRAIN FORGET</code></td>
+<td>Right to erasure (GDPR article 17, EU, 2016); data portability (GDPR
+article 20)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><strong>Encryption at rest, with your password</strong></td>
+<td>The Brain on disk is always encrypted (822: XChaCha20-Poly1305,
+Argon2id). The key cannot be opened <strong>without your
+password</strong>; the TPM may add a second lock and the recovery phrase
+is the way back, but neither replaces the password. A stolen disk or
+file is useless</td>
+<td>FileVault (Mac OS X 10.3, 2003); LUKS (Linux, 2004)</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><strong>Export only with a password</strong></td>
+<td>No export, backup or share leaves the computer unencrypted. Every
+export asks for a password you choose (896) and warns to keep it in 3
+places</td>
+<td>Password-protected export (Bitwarden, 2020s)</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><strong>Clear label for every program</strong></td>
+<td>Treasury and each program's <em>Brain…</em> page (897) show a short
+label: what the program may ask the Brain, and what it has asked so
+far</td>
+<td>App Privacy labels (Apple, iOS 14.3, 2020)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><strong>No marketing, ever</strong></td>
+<td>Nothing from the Brain is used for ads, offers or profiles, inside
+or outside Neo. A program that tries to send Brain answers off the
+computer is stopped and shown in the log</td>
+<td>App Tracking Transparency (Apple iOS 14.5, 2021)</td>
+</tr>
+</tbody>
+</table>
+<p>Serbian angle: the dialogs and labels in plain Serbian, Latin and
+Cyrillic; the rules follow the Serbian <em>Zakon o zaštiti podataka o
+ličnosti</em> (Personal Data Protection Act, 2018, modelled on GDPR),
+and Help explains them on the example of a family sharing one
+computer.</p>
+<p>Size: the rules fold into 816, 822, 896 and 897. If coding shows that
+the permission dialog and the access log need more than those steps
+allow, the estimate is about <strong>+1 to +1.5 pm</strong> in 1.1, to
+be decided when coded.</p>
+<h2
+id="18-more-uses-of-the-brain-steps-901-to-918-adopted-18-december-2026">18.
+More uses of the Brain (steps 901 to 918, adopted 18 December 2026)</h2>
+<p>The owner asked (18 December 2026): <em>"If you have more uses of the
+Brain, now is the time."</em> Proposals P1 to P18 were first given
+without numbers; the owner answered the same day <strong>"Sve"
+(all)</strong>, so all are adopted as steps 901 to 918 (the
+<em>Steps</em> table below) and written into <a
+href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>. Every proposal follows the
+rules of section 17 (local, permission per thing, log, forget) and the
+motto <em>"Learns with you, not for you."</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Idea</th>
+<th>What it does</th>
+<th>Version (proposal)</th>
+<th>Why</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1</td>
+<td><strong>Resume my project</strong></td>
+<td>Remembers which files, windows and programs belong to a project and
+opens them together, where you stopped ("Continue: song <em>Legalize
+It</em>")</td>
+<td>1.1</td>
+<td>Uses the snapshots from 697-699 and the Brain graph; saves time
+every day</td>
+<td>Resume (Apple, Mac OS X 10.7, 2011)</td>
+</tr>
+<tr class="even">
+<td>P2</td>
+<td><strong>Music studio memory</strong></td>
+<td>In Gramofon/Talas and the mini DAW (885-888) remembers your
+templates, favourite samples, effect chains and BPM habits; offers "your
+usual vocal chain"</td>
+<td>1.1</td>
+<td>The owner produces music; it fits the Produkcija programs without a
+model</td>
+<td>Ableton Live templates (2001)</td>
+</tr>
+<tr class="odd">
+<td>P3</td>
+<td><strong>Skill map per program</strong></td>
+<td>Shows what you already know in each program and offers the next
+feature to learn, with <em>Show me</em> (818)</td>
+<td>1.1</td>
+<td>Learning instead of dependence; uses the level per subject from
+820</td>
+<td>Khan Academy mastery (2010s)</td>
+</tr>
+<tr class="even">
+<td>P4</td>
+<td><strong>Accessibility memory</strong></td>
+<td>Remembers the font size, contrast, speech speed and pointer size you
+need, and applies them in every program and on every Neo you move
+to</td>
+<td>1.1</td>
+<td>Builds on ACCESS (150-154) and on export (896)</td>
+<td>Accessibility Wizard (Windows 98, 1998)</td>
+</tr>
+<tr class="odd">
+<td>P5</td>
+<td><strong>My words: writing and translation</strong></td>
+<td>Remembers your typos, terms and script (Latin/Cyrillic); Quill and
+the translator use your choices</td>
+<td>1.1</td>
+<td>Translation and writing get better with your own vocabulary, with no
+model</td>
+<td>OmegaT translation memory (2002); AutoCorrect (Word 6.0, 1993)</td>
+</tr>
+<tr class="even">
+<td>P6</td>
+<td><strong>Household papers and bills</strong></td>
+<td>Recognises recurring bills in your scans and notes (Infostan, EPS,
+phone) and reminds you before the due date; reads the IPS QR code</td>
+<td>1.1</td>
+<td>Real everyday help; all local, no bank access</td>
+<td>Bill reminders (Microsoft Money, 1990s); IPS QR code (National Bank
+of Serbia, 2020s)</td>
+</tr>
+<tr class="odd">
+<td>P7</td>
+<td><strong>Family calendar with slava and birthdays</strong></td>
+<td>One family calendar across profiles (with consent), Orthodox
+holidays, slava, name days, school schedule</td>
+<td>1.1</td>
+<td>Serbian angle; uses profiles (895) and CalDAV sync (823)</td>
+<td>Cozi family organizer (2005)</td>
+</tr>
+<tr class="even">
+<td>P8</td>
+<td><strong>What is normal for my PC</strong></td>
+<td>Learns normal boot time, temperatures and disk speed and tells you
+when something changes ("the disk got slower since Tuesday")</td>
+<td>1.1</td>
+<td>Fits Caretaker and IOSTAT; no personal data at all</td>
+<td>Reliability Monitor (Windows Vista, 2007)</td>
+</tr>
+<tr class="odd">
+<td>P9</td>
+<td><strong>Privacy guard</strong></td>
+<td>Watches the access log (section 17) and warns when a program asks
+unusually (many questions, at night, after an update)</td>
+<td>1.1</td>
+<td>Makes the privacy rules active, not only written</td>
+<td>Little Snitch (macOS, 2003)</td>
+</tr>
+<tr class="even">
+<td>P10</td>
+<td><strong>Neo BASIC coach</strong></td>
+<td>Remembers which commands you know and explains errors at your level;
+offers the next command</td>
+<td>1.1</td>
+<td>All of Neo BASIC is in 1.0; the coach makes it a learning tool for
+children and adults</td>
+<td>Scratch (MIT, 2007)</td>
+</tr>
+<tr class="odd">
+<td>P11</td>
+<td><strong>Exam and learning planner</strong></td>
+<td>From the school timetable and the date of a test, plans short
+reviews (Leitner, 820) day by day</td>
+<td>1.1</td>
+<td>Neo School and the camera/education steps (738-747)</td>
+<td>Anki (2006)</td>
+</tr>
+<tr class="even">
+<td>P12</td>
+<td><strong>Find it the way I remember it</strong></td>
+<td>Search by context: "the document I wrote last week while the
+Kopaonik photos were open"; free sentences in 1.2</td>
+<td>1.1 (graph), 1.2 (free text)</td>
+<td>The graph already knows when and with what you worked</td>
+<td>Lifestreams (Yale, 1996); Spotlight (Mac OS X 10.4, 2005)</td>
+</tr>
+<tr class="odd">
+<td>P13</td>
+<td><strong>Knowledge links</strong></td>
+<td>Connects your notes with articles in the Knowledge Library (Kiwix,
+748-749) and shows "you wrote about this too"</td>
+<td>1.1</td>
+<td>Offline Wikipedia becomes part of your own map</td>
+<td>Memex (Vannevar Bush, 1945)</td>
+</tr>
+<tr class="even">
+<td>P14</td>
+<td><strong>Simple mode for older users</strong></td>
+<td>Remembers which steps a person repeats and offers a big, calm "my 5
+things" screen; repeats guidance patiently</td>
+<td>1.1</td>
+<td>"OS with a human face" for grandparents too</td>
+<td>Assistive Access (Apple, iOS 17, 2023)</td>
+</tr>
+<tr class="odd">
+<td>P15</td>
+<td><strong>Games at your level</strong></td>
+<td>Neo games and chess remember your level and adjust difficulty, and
+after a game show where it could be better</td>
+<td>1.2</td>
+<td>The chess coach philosophy from section 3, in play</td>
+<td>Dynamic difficulty (Resident Evil 4, 2005)</td>
+</tr>
+<tr class="even">
+<td>P16</td>
+<td><strong>Voice notes into nodes</strong></td>
+<td>You speak, whisper.cpp writes it down offline, the Brain places it
+on the board as a note with links</td>
+<td>1.2</td>
+<td>Needs the speech layer (668-672)</td>
+<td>whisper.cpp (2022)</td>
+</tr>
+<tr class="odd">
+<td>P17</td>
+<td><strong>Faces and places in photos</strong></td>
+<td>Groups photos by place (from EXIF, 1.1) and by face (local model,
+1.2), only after explicit permission, never shared</td>
+<td>1.1 places, 1.2 faces</td>
+<td>Faces are the most sensitive data: only local, off by default</td>
+<td>People album (Apple Photos, 2016)</td>
+</tr>
+<tr class="even">
+<td>P18</td>
+<td><strong>Digital legacy</strong></td>
+<td>You choose a trusted person who can open your Brain export if
+something happens to you (sealed, with a waiting period)</td>
+<td>1.2</td>
+<td>Your memory should not be lost, nor opened without your will</td>
+<td>Legacy Contact (Apple iOS 15.2, 2021); Inactive Account Manager
+(Google, 2013)</td>
+</tr>
+</tbody>
+</table>
+<p>Coding order: 909 (P9) and 901 (P1) first, then 902, 904, 905, 908
+(P2, P4, P5, P8); the 1.2 steps wait for the speech layer (668-672).</p>
+<h3 id="steps-1">Steps</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Proposal</th>
+<th>Version</th>
+<th>Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>901</td>
+<td>P1</td>
+<td>1.1</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>902</td>
+<td>P2</td>
+<td>1.1</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>903</td>
+<td>P3</td>
+<td>1.1</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>904</td>
+<td>P4</td>
+<td>1.1</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>905</td>
+<td>P5</td>
+<td>1.1</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>906</td>
+<td>P6</td>
+<td>1.1</td>
+<td>2 pm</td>
+</tr>
+<tr class="odd">
+<td>907</td>
+<td>P7</td>
+<td>1.1</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>908</td>
+<td>P8</td>
+<td>1.1</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>909</td>
+<td>P9</td>
+<td>1.1</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>910</td>
+<td>P10</td>
+<td>1.1</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>911</td>
+<td>P11</td>
+<td>1.1</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>912</td>
+<td>P12</td>
+<td>1.1 + 1.2</td>
+<td>2.5 pm</td>
+</tr>
+<tr class="odd">
+<td>913</td>
+<td>P13</td>
+<td>1.1</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>914</td>
+<td>P14</td>
+<td>1.1</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>915</td>
+<td>P15</td>
+<td>1.2</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>916</td>
+<td>P16</td>
+<td>1.2</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>917</td>
+<td>P17</td>
+<td>1.1 + 1.2</td>
+<td>3 pm</td>
+</tr>
+<tr class="even">
+<td>918</td>
+<td>P18</td>
+<td>1.2</td>
+<td>1.5 pm</td>
+</tr>
+</tbody>
+</table>
+<p>Together <strong>26.5 pm</strong>: 1.1 = <strong>19.5</strong>, 1.2 =
+<strong>7</strong>. Every step has a pull-down menu item and a Neo DOS
+command (the DOS / GUI / BASIC rule) and follows the rules of section
+17. Descriptions and "Inspired by" are in the table above and in
+ROADMAP.</p>
 </body>
 </html>

@@ -4,14 +4,14 @@
 
 Decisions of the project owner, with what each one needs first. Licences are as found on 27 November 2026 and must be read again in the project's own files before any code is merged. NBPOS is GPLv3-or-later; a program under another licence ships as a **separate program** (see the rule in [AMIGA.md](AMIGA.md)).
 
-**Scope: all eight items are [lite].** None of them needs Neo hardware; they run on generic x86_64 and ARM PCs, first through Flatpak in the Linux box, later natively where it pays off. qBittorrent is also how Gramophone and the tracker fetch large free music collections, such as Creative Commons albums and module archives, with Lock limiting it to the download folder.
+**Scope: all eight items are [1.0].** None of them needs Neo hardware; they run on generic x86_64 and ARM PCs, first through Flatpak in the Linux box, later natively where it pays off. qBittorrent is also how Gramophone and the tracker fetch large free music collections, such as Creative Commons albums and module archives, with Lock limiting it to the download folder.
 
 | # | Item | Licence (to re-check) | Plan | Needs first |
 | --- | --- | --- | --- | --- |
 | M1 | **HippoPlayer** as the audio engine of Gramophone | MIT and Apache per the Arch package; plugins such as UADE carry their own licences | Use the player core and its replay plugins for Amiga, C64 and chip formats. Neo's own front end (Gramophone) replaces its Qt window. Fits the "Paula mode" for MOD music in the specification | Audio driver and a software mixer; Linux box until the core is built natively |
 | M2 | **qBittorrent** as the torrent app | GPL, version to be checked | Qt program, so it runs in the Linux box. Lock gives it network access and one download folder (the Letterbox), nothing else | Network stack, Linux box, Lock |
 | M3 | **Hydrogen** drum machine | GPL-2.0-or-later | Separate program in the Linux box, audio through Neo's audio server | Audio server, Linux box |
-| M4 | **Beatmaker with a language model** | to be chosen | A local model (no cloud) writes drum patterns from a text prompt and hands them to Hydrogen as a song file or MIDI. Always a preview first, always undoable. On Lite it runs on the CPU with a small model | M3, local-model runtime (also needed by Ask Neo) |
+| M4 | **Beatmaker with a language model** | to be chosen | A local model (no cloud) writes drum patterns from a text prompt and hands them to Hydrogen as a song file or MIDI. Always a preview first, always undoable. On an ordinary PC it runs on the CPU with a small model | M3, local-model runtime (also needed by Ask Neo) |
 | M5 | **Tracker** (OpenMPT with features of Schism Tracker and MilkyTracker) | OpenMPT BSD-3-Clause; Schism and MilkyTracker GPL (to check) | **Decided 27 November 2026: a Neo tracker**, built on libopenmpt, that adds Schism's and MilkyTracker's keyboard workflow and features. OpenMPT itself is Windows-only; running it in the Windows box stays an optional fallback | Audio server, MIDI ports |
 | M6 | **Mutual exchange** between tracker, Hydrogen and the beatmaker | n/a | Live MIDI between programs through named Exec-N ports (`midi.*`, plus USB MIDI devices). Stems as WAV files: each program exports to one shared Stems folder, others see new files at once (a Cabinet trigger) and can import them | M3 and M5, message ports (done) |
 | M7 | **Disc mode, the Neo CD player** (a mode of Gramophone, not a new program) | libcdio GPL-3.0-or-later, GStreamer LGPL (to check) | Audio CD, files, internet radio and podcasts with the look of the 3DO and CDTV/CD32 players: spinning disc, cover art found by itself, Concert mode, rip to library; see below | Audio server, USB mass storage, Neo Kit |
@@ -21,7 +21,7 @@ Decisions of the project owner, with what each one needs first. Licences are as 
 
 ## M7: Disc mode, the Neo CD player (added 29 November 2026)
 
-**Decision of the project owner, 29 November 2026:** a CD player with the look of the 3DO and the Amiga CDTV and CD32 players, and the functions those machines never had. By the rule *grow a program before adding one* it is **not a new program**: it is Gramophone's **Disc** mode, beside Library and Production. Put a CD in and Gramophone opens on it. **[lite]**: it needs an ordinary USB or SATA optical drive, or no drive at all (disc images and files play the same way); nothing needs Neo hardware.
+**Decision of the project owner, 29 November 2026:** a CD player with the look of the 3DO and the Amiga CDTV and CD32 players, and the functions those machines never had. By the rule *grow a program before adding one* it is **not a new program**: it is Gramophone's **Disc** mode, beside Library and Production. Put a CD in and Gramophone opens on it. **[1.0]**: it needs an ordinary USB or SATA optical drive, or no drive at all (disc images and files play the same way); nothing needs Neo hardware.
 
 **Why.** The 3DO, CDTV and CD32 players were a pleasure to look at, full-screen and made for the sofa, but they could only play the disc in the drive. The CD players on the Amiga desktop systems went the other way: a small utility window with play, stop and a track number, no cover, often no track names. Disc mode keeps the looks and adds everything a music player can do today.
 
@@ -73,7 +73,7 @@ Needs first: the audio driver and audio server (step 1 of the order below), the 
 
 ## M8: Sonic Weapon, the sound system (added 29 November 2026)
 
-**Decision of the project owner, 29 November 2026.** Motto: **"Low end sound chip required, best sound given always."** Any sound chip works, from a Sound Blaster 16 to a modern pro audio interface, and NBPOS always gives the best sound that chip can make, without the user choosing drivers, sample rates or buffers. **[lite]**: it runs on ordinary PCs and the Raspberry Pi 5; no Neo hardware.
+**Decision of the project owner, 29 November 2026.** Motto: **"Low end sound chip required, best sound given always."** Any sound chip works, from a Sound Blaster 16 to a modern pro audio interface, and NBPOS always gives the best sound that chip can make, without the user choosing drivers, sample rates or buffers. **[1.0]**: it runs on ordinary PCs and the Raspberry Pi 5; no Neo hardware.
 
 **How it is built (the chain):** sound chip → driver (Intel HDA, AC'97, USB Audio Class 1, 2 and 3, Sound Blaster 16 and compatibles, HDMI and DisplayPort audio from the graphics card, Bluetooth A2DP and LE Audio, pro cards) → the ALSA layer in the Linux driver domain → **PipeWire** as the one audio server for Neo programs and Linux box programs alike (PulseAudio and JACK programs work through it) → every program. Neo programs see one small audio API on top of this, in the way the Amiga's AHI gave every program one way to every sound card.
 
@@ -104,11 +104,11 @@ This is step 1 of the order below, the audio driver and audio server everything 
 
 ## M9: skins and one visualisation per theme (added 30 November 2026)
 
-Every theme can now skin Gramophone (and the Clock, Calculator, Meter, Neo DOS and Cabinet's toolbar) and bring **one visualisation of its own** for the player view and Concert mode, next to the projectM presets: Steam Organ (Brass Works), Pirate Signal (Anarcho), Platinum Ball (Neo Silver), Copper Bars (Workbench), Border Stripes (Spectrum) and more. Gramophone also gets **Station**, a local stream for the home, school or club network. Step 384 and 388; see [RETROFUTURE.md](RETROFUTURE.md), sections 4.5 and 5.
+Every theme can now skin Gramophone (and the Clock, Calculator, Meter, Neo DOS and Cabinet's toolbar) and bring **one visualisation of its own** for the player view and Concert mode, next to the projectM presets: Steam Organ (Brass Works), Pirate Signal (Anarcho), Platinum Ball (Neo Silver), Copper Bars (Workbench), Border Stripes (Spectrum) and more. Gramophone also gets **Station**, a local stream for the home, school or club network. Step 1042 and 1046; see [RETROFUTURE.md](RETROFUTURE.md), sections 4.5 and 5.
 
 ## M10: Wave (Talas), Gramophone's Edit mode (added 17 December 2026, step 867)
 
-The owner asked (17 December 2026) for a central audio editor **based on Audacity**, with *"something smart that Cool Edit, WaveLab and Sound Forge had"*. By the rule *grow a program before adding one* it is **not a new program**: it is Gramophone's **Edit** mode, beside Library, Production and Disc. The Audacity engine does the work (GPL-2.0 or later, to be checked); Neo adds the Neo Kit window, the menus and the ideas below. Step 867: the core in 1.0 (2 pm), the "smart" tools in 1.1 (1.5 pm).
+The owner asked (17 December 2026) for a central audio editor **based on Audacity**, with *"something smart that Cool Edit, WaveLab and Sound Forge had"*. By the rule *grow a program before adding one* it is **not a new program**: it is Gramophone's **Edit** mode, beside Library, Production and Disc. The Audacity engine does the work (GPL-2.0 or later, to be checked); Neo adds the Neo Kit window, the menus and the ideas below. Step 867: the core in 1.0 (2 pm), the "smart" tools in 1.1 (1.5 pm). Today Wave runs on our own `neo-wave.library`; step **1339** (1.1, 2 pm, adopted 24 December 2026) puts the Audacity engine behind it for multitrack, long files at full rate, more formats, the whole effect library, Nyquist, LV2 and VST3, repair tools, spectral editing and unlimited undo, while `neo-wave` stays the quick native path.
 
 ### What we take from the classics
 
@@ -188,7 +188,7 @@ Next to FL Studio, Production was strong in retro and smart parts (tracker, Amig
 
 ## Sound by level: SB16, AWE32, AWE64 / EAX / 5.1
 
-The sound requirements use the Sound Blaster names as a measure of what you hear: **Minimum** = SB16 level (16-bit stereo, 44.1 kHz, software MIDI), **Optimal** = AWE32 level (EMU8000-style wavetable, 32 voices, SoundFonts, reverb and chorus; the AWE32 had no EAX), **Maximum** = AWE64 / EAX / 5.1 level (64+ voices, EAX-style rooms through OpenAL Soft, 5.1/7.1, low latency). All of it goes through Sonic Weapon on any modern chip; ISA cards are only emulated in the Arcade (DOSBox, 86Box). What each card really had, and **native ASIO** (the ASIO 2 interface built into Sonic Weapon, steps 420–422), are in [REQUIREMENTS.md](REQUIREMENTS.md#3-sound-what-the-sound-blaster-names-mean-here).
+The sound requirements use the Sound Blaster names as a measure of what you hear: **Minimum** = SB16 level (16-bit stereo, 44.1 kHz, software MIDI), **Optimal** = AWE32 level (EMU8000-style wavetable, 32 voices, SoundFonts, reverb and chorus; the AWE32 had no EAX), **Maximum** = AWE64 / EAX / 5.1 level (64+ voices, EAX-style rooms through OpenAL Soft, 5.1/7.1, low latency). All of it goes through Sonic Weapon on any modern chip; ISA cards are only emulated in the Arcade (DOSBox, 86Box). What each card really had, and **native ASIO** (the ASIO 2 interface built into Sonic Weapon, steps 1048–1050), are in [REQUIREMENTS.md](REQUIREMENTS.md#3-sound-what-the-sound-blaster-names-mean-here).
 
 ## Open questions
 

@@ -2,7 +2,7 @@
 
 [English](NEO-DOS.md) · **Srpski** · Plan, 28. novembar 2026.
 
-Neo DOS je komandna linija NBPOS-a, u duhu AmigaDOS-a: cele reči, argumenti sa imenima, greške običnim jezikom. Sve ovde je **[lite]**: samo softver, na običnim x86_64 i ARM računarima.
+Neo DOS je komandna linija NBPOS-a, u duhu AmigaDOS-a: cele reči, argumenti sa imenima, greške običnim jezikom. Sve ovde je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima.
 
 ## U ISO-u danas
 
@@ -14,7 +14,7 @@ Od koraka 148 i 442 (3. decembar 2026): `LOOKMENU` (i `LOOKS`, `IZGLED`) je izbo
 
 Od koraka 134 do 136 (29. novembar 2026): **`ENV:` i `ENVARC:`**. `ENV:` su podešavanja u memoriji (ista tabela kao `SET` i `$ime`); `ENVARC:` je sačuvana kopija na disku (`DH0:envarc/`), i pri svakom pokretanju Neo DOS je učitava u `ENV:` („ENV: has 2 settings from ENVARC:“). `SETENV boja plava` menja samo `ENV:`, nestaje pri ponovnom pokretanju (Amigino *Use*); `SETENV SAVE boja plava` upisuje oba (Amigino *Save*); samo `SETENV SAVE` čuva sve iz `ENV:`; `GETENV boja` pokazuje jedno, `ENV` nabraja `ENV:`, `ENVARC` nabraja sačuvanu kopiju, `UNSETENV [SAVE] boja` uklanja jedno. `ENVARC:` je **zaštićen**: `DELETE`, `RENAME` i `MOVE` ga odbijaju („ENVARC: keeps your saved settings and is protected“), šablon kao `DELETE DH0:envarc/*` ga ne dira, i samo `DELETE <fajl> FORCE` ili `UNSETENV SAVE <ime>` uklanjaju podešavanje. To je prvi deo X17 ([ADVANCED.sr.md](ADVANCED.sr.md)); verzije, folderi po programu i Vremeplov dolaze kasnije. *Inspirisano sa: `ENV:` i `ENVARC:` sa Use i Save u AmigaOS-u (Amiga, 1990).*
 
-Od koraka 137 (29. novembar 2026): **`VER` kazuje verziju sistema**, za testere i za sve: `VER` pokazuje `Neo Boing Platinum OS Lite 0.1-dev (test build 2026-11-29, 4bd0ed0, x86_64)` (izdanje, datum i commit iz kog je napravljeno, procesor), `Kernel: Fortress 0.1.0` i Neo DOS; `VER display` pokazuje verziju jednog programa (`display 0.6 (29.11.2026)`), pročitanu iz niza `$VER:` u njegovom fajlu, kao na Amigi; `VER ALL` nabraja sve programe na `BOOT:`. Prijava greške sa redovima iz `VER` tačno kaže koji je to build. *Inspirisano sa: `VERSION` i niz `$VER:` u AmigaOS-u (Amiga, 1985 i 1990).*
+Od koraka 137 (29. novembar 2026): **`VER` kazuje verziju sistema**, za testere i za sve: `VER` pokazuje `Neo Boing Platinum OS 0.1-dev (test build 2026-11-29, 4bd0ed0, x86_64)` (izdanje, datum i commit iz kog je napravljeno, procesor), `Kernel: Fortress 0.1.0` i Neo DOS; `VER display` pokazuje verziju jednog programa (`display 0.6 (29.11.2026)`), pročitanu iz niza `$VER:` u njegovom fajlu, kao na Amigi; `VER ALL` nabraja sve programe na `BOOT:`. Prijava greške sa redovima iz `VER` tačno kaže koji je to build. *Inspirisano sa: `VERSION` i niz `$VER:` u AmigaOS-u (Amiga, 1985 i 1990).*
 
 Od koraka 520 do 525 (2. decembar 2026): **`TEMP:` i snimač ekrana**. `TEMP:` (ili `T:`) je `RAM:t/`: prazan posle svakog restarta, fajlovi stariji od `TEMPHOURS` (24) sati se sami brišu, `TEMP` kaže šta je u njemu, `TEMP CLEAN` ga prazni. `GRAB [DH0]` pravi sliku ekrana, `RECORD <sekunde> [slika u sekundi] [DH0]` ga snima dok radiš, `RECORD STOP` završava. Detalji: [SCREEN-RECORDER.sr.md](SCREEN-RECORDER.sr.md). *Inspirisano: `T:` u AmigaOS-u (Amiga, 1985) i Grabbit (Amiga, 1987).*
 

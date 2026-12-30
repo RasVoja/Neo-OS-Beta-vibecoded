@@ -25,8 +25,8 @@ Preuzeto iz specifikacije; redovi od NeoFilm-a naniže su dopune iz novembra 202
 | Ormar | fajlovi | Haiku Tracker, libarchive, GVfs |
 | Putnik (ranije radno ime Vidik; ime odlučeno 17. decembra 2026, inspirisano Voyager-om, Amiga, 1997) | veb | WPE WebKit, delovi Epiphany-ja |
 | Pismo | pošta: HTML pisanje, šabloni, pregled priloga, pravila (raniji radni naziv Golub; inspirisano sa YAM, Amiga 1995, i Iris, MorphOS) | jezgro Geary-ja, lettre, Sequoia-PGP (vidi [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md)) |
-| Pero | tekst: režimi običan tekst, Markdown i HTML; izvoz HTML, PDF, EPUB; pošalji kao mejl | jezgro LibreOffice Writer-a, pulldown-cmark, WPE WebKit (vidi [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md)) |
-| Abakus | tabele | LibreOffice Calc |
+| Pero | tekst: režimi običan tekst, Markdown i HTML; izvoz HTML, PDF, EPUB; pošalji kao mejl | Neo-ov sopstveni program (ne jezgro LibreOffice-a): sopstveni čitač i pisač DOCX, ODT i RTF u Rust-u od 1.0 (korak 766), pulldown-cmark, WPE WebKit; *Otvori u LibreOffice-u* za teške slučajeve (vidi [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md)) |
+| Abakus | tabele | LibreOffice Calc (Neo GUI preko LibreOfficeKit-a u 1.1; prvo Neo lice LibreOffice-a, korak 1090) |
 | Platno, Pozornica | crtanje, prezentacije | LibreOffice Draw, Impress |
 | Listaj | PDF, EPUB, MOBI, stripovi; beleške u PDF-u, spajanje i deljenje; polica | Poppler, Foliate, qpdf |
 | Album | pregled i organizacija slika | gThumb, sa Neo Kit interfejsom |

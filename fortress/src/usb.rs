@@ -86,8 +86,13 @@ pub struct Device {
     interfaces: alloc::string::String,
     /// A stick's endpoints and control ring, until usbstore takes them.
     pub storage: Option<StorageEps>,
+    /// How a stick is driven once set up ("UAS", "Bulk-Only"), step 1407.
+    pub storage_how: &'static str,
     /// Step 689: its sound is played by usbaudio.
     pub audio: bool,
+    /// It has a USB Audio setting that plays out (not only a microphone,
+    /// as a webcam has).
+    sound_out: bool,
 }
 
 /// What a USB stick needs (step 526): its interface, bulk IN and OUT
@@ -96,10 +101,30 @@ pub struct Device {
 #[derive(Debug)]
 pub struct StorageEps {
     pub iface: u8,
+    /// Bulk-Only endpoints (address, max packet), if the device has them.
     pub bulk_in: (u8, u16),
     pub bulk_out: (u8, u16),
+    pub bot: bool,
+    /// UAS (USB Attached SCSI, step 1407), if the device offers it.
+    pub uas: Option<UasEps>,
     pub ring: ProducerRing,
     pub slot_ctx: [u32; 3],
+    /// The device's speed (xHCI speed id: 3 high, 4 and up SuperSpeed).
+    pub speed: u32,
+}
+
+/// A UAS interface (class 08, SCSI 06, protocol 62): its alternate
+/// setting and its four pipes by their pipe usage descriptors.
+#[derive(Clone, Copy, Debug)]
+pub struct UasEps {
+    pub iface: u8,
+    pub alt: u8,
+    pub command: (u8, u16),
+    pub status: (u8, u16),
+    pub data_in: (u8, u16),
+    pub data_out: (u8, u16),
+    /// The most streams the bulk pipes have (log2; 0 = none, USB 2).
+    pub streams: u8,
 }
 
 /// A hub's control endpoint and where it is, kept for hot-plug behind it.
@@ -150,7 +175,7 @@ pub static AUDIO_SEEN: core::sync::atomic::AtomicU32 = core::sync::atomic::Atomi
 
 impl Device {
     fn is_audio(&self) -> bool {
-        self.interfaces.split(' ').any(|i| i.starts_with("01."))
+        self.sound_out
     }
 
     /// One line for the boot log: what it is and how it is read.
@@ -180,7 +205,12 @@ impl Device {
                 },
                 Kind::Hub(0) => "hub (its ports could not be read)".into(),
                 Kind::Hub(n) => alloc::format!("hub, {} ports", n),
-                Kind::Storage => "USB stick or disk (mass storage, Bulk-Only)".into(),
+                Kind::Storage => match (&self.storage, self.storage_how) {
+                    (_, how) if !how.is_empty() => alloc::format!("USB stick or disk (mass storage, {})", how),
+                    (Some(e), _) if e.uas.is_some() && !e.bot => "USB stick or disk (mass storage, UAS)".into(),
+                    (Some(e), _) if e.uas.is_some() => "USB stick or disk (mass storage, Bulk-Only and UAS)".into(),
+                    _ => "USB stick or disk (mass storage, Bulk-Only)".into(),
+                },
                 // Class e0, subclass 01, protocol 01: a Bluetooth adapter. Found and
                 // named so far; the stack to talk to it (HCI) comes next.
                 Kind::Other if self.interfaces.contains(" e0.01.01") => {
@@ -365,7 +395,9 @@ impl Device {
             hub: None,
             interfaces: alloc::string::String::new(),
             storage: None,
+            storage_how: "",
             audio: false,
+            sound_out: false,
         }
     }
 }
@@ -415,9 +447,13 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
     w(2, 2, ring.base as u32 | 1); // dequeue pointer, cycle 1
     w(2, 3, (ring.base >> 32) as u32);
     w(2, 4, 8); // average TRB length
+
+    // A device behind a hub's transaction translator can take longer than
+    // the usual second to answer SET_ADDRESS (the WRX80 test, 24 December
+    // 2026): wait up to three seconds for this command.
     let ev = c
-        .command(Trb { param: input, status: 0, control: TRB_ADDRESS_DEVICE << 10 | slot << 24 })
-        .ok_or("no answer to Address Device")?;
+        .command_patient(Trb { param: input, status: 0, control: TRB_ADDRESS_DEVICE << 10 | slot << 24 }, 3)
+        .ok_or("no answer to Address Device (3 s)")?;
     if ev.code() != COMPLETION_SUCCESS {
         return Err("the device took no address");
     }
@@ -476,6 +512,12 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
     // bulk endpoints (step 526).
     let mut in_storage = false;
     let mut storage: Option<(u8, Option<(u8, u16)>, Option<(u8, u16)>)> = None;
+    // Step 1407: a UAS interface (protocol 62), its pipes by pipe id
+    // (1 command, 2 status, 3 data in, 4 data out), the last endpoint seen
+    // (the pipe usage descriptor follows it) and the most streams.
+    let mut in_uas = false;
+    let mut uas: Option<(u8, u8, [Option<(u8, u16)>; 4], u8)> = None;
+    let mut last_bulk: Option<(u8, u16)> = None;
     // A printer interface (class 07, subclass 01; step 708): number,
     // alternate setting, protocol (1 one-way, 2 bidirectional, 4 IPP over USB).
     let mut printer: Option<(u8, u8, u8)> = None;
@@ -496,6 +538,10 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
                 // Alternate settings other than 0 are not used.
                 in_hid = cfg[i + 5] == 3 && cfg[i + 3] == 0 && n_hids < hids.len();
                 in_storage = cfg[i + 5] == 8 && cfg[i + 6] == 6 && cfg[i + 7] == 0x50 && cfg[i + 3] == 0;
+                in_uas = cfg[i + 5] == 8 && cfg[i + 6] == 6 && cfg[i + 7] == 0x62 && uas.is_none();
+                if in_uas {
+                    uas = Some((cfg[i + 2], cfg[i + 3], [None; 4], 0));
+                }
                 if cfg[i + 5] == 7 && cfg[i + 6] == 1 {
                     // Prefer the bidirectional interface (protocol 2) for PCL.
                     if printer.is_none_or(|p| p.2 != 2) {
@@ -511,6 +557,22 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
                 }
             }
             0x21 if len >= 9 && in_hid => hid_lens[n_hids - 1] = u16::from_le_bytes([cfg[i + 7], cfg[i + 8]]),
+            5 if len >= 7 && in_uas && cfg[i + 3] & 3 == 2 => {
+                let size = u16::from_le_bytes([cfg[i + 4], cfg[i + 5]]) & 0x7FF;
+                last_bulk = Some((cfg[i + 2], size));
+            }
+            // The SuperSpeed endpoint companion: MaxStreams of a bulk pipe.
+            0x30 if len >= 4 && in_uas => {
+                if let Some(u) = uas.as_mut() {
+                    u.3 = u.3.max(cfg[i + 3] & 0x1F);
+                }
+            }
+            // The UAS pipe usage descriptor names the endpoint before it.
+            0x24 if len >= 4 && in_uas => {
+                if let (Some(u), 1..=4) = (uas.as_mut(), cfg[i + 2]) {
+                    u.2[cfg[i + 2] as usize - 1] = last_bulk;
+                }
+            }
             5 if len >= 7 && in_storage && cfg[i + 3] & 3 == 2 => {
                 let address = cfg[i + 2];
                 let size = u16::from_le_bytes([cfg[i + 4], cfg[i + 5]]) & 0x7FF;
@@ -580,7 +642,25 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
         printer_found(&d, proto, &id);
         return Ok(());
     }
-    if interface.is_none() && !audio.alts.is_empty() {
+    if interface.is_none() && !audio.alts.is_empty() && !audio.plays() {
+        // A webcam's or a headset's microphone only (the WRX80 test on
+        // 24 December 2026: the webcam 1d6c:a586 was taken for the board's
+        // sound and hid it). Recording comes later; the search goes on.
+        crate::kprintln!(
+            "  USB port {}: a microphone only (USB Audio Class, recording comes later), not a sound card",
+            d.path
+        );
+        return Ok(());
+    }
+    // A sound card with a HID interface for its volume buttons (the WRX80's
+    // board sound 26ce:0a05: USB Audio 2.0 plus HID 03.00.00, the owner's
+    // S-178 test on 25 December 2026) is a sound card first; only a boot
+    // keyboard or mouse wins over it.
+    let sound_first = audio.plays() && boot.is_none();
+    if (interface.is_none() || sound_first) && !audio.alts.is_empty() {
+        d.sound_out = true;
+        d.kind = Kind::Other;
+        d.endpoint = None;
         // Step 689: USB sound. The board's sound on ASRock TRX40/WRX80.
         let vendor = (d.vendor as u32) << 16 | d.product as u32;
         let (slot_ctx, speed, path) = (d.slot_ctx, d.speed, d.path.clone());
@@ -588,6 +668,8 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
             Ok(said) => {
                 crate::kprintln!("  USB port {}: {}", path, said);
                 out[at].audio = true;
+                // Step 1389: SOUND OUT moves it to another setting later.
+                crate::usbaudio::keep(c.id, slot, slot_ctx, speed, audio, ring, &path, vendor, buf);
             }
             Err(e) => {
                 crate::kprintln!("  USB port {}: USB sound not started: {}", path, e);
@@ -596,9 +678,26 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
         }
         return Ok(());
     }
-    if let Some((iface, Some(bulk_in), Some(bulk_out))) = storage.filter(|_| interface.is_none()) {
+    let uas = match uas {
+        Some((iface, alt, [Some(command), Some(status), Some(data_in), Some(data_out)], streams)) => {
+            Some(UasEps { iface, alt, command, status, data_in, data_out, streams })
+        }
+        _ => None,
+    };
+    let bot = storage.and_then(|s| Some((s.0, s.1?, s.2?)));
+    if interface.is_none() && (bot.is_some() || uas.is_some()) {
+        let (iface, bulk_in, bulk_out) = bot.unwrap_or((0, (0, 0), (0, 0)));
         d.kind = Kind::Storage;
-        d.storage = Some(StorageEps { iface, bulk_in, bulk_out, ring, slot_ctx: d.slot_ctx });
+        d.storage = Some(StorageEps {
+            iface,
+            bulk_in,
+            bulk_out,
+            bot: bot.is_some(),
+            uas,
+            ring,
+            slot_ctx: d.slot_ctx,
+            speed: d.speed,
+        });
         return Ok(());
     }
     let Some((iface, ..)) = interface else { return Ok(()) };
@@ -1075,13 +1174,18 @@ fn hid_to_key(u: u8) -> Option<u16> {
 
 /// Handles finished transfers: hands each report on and queues its buffer
 /// again. Called by the USB thread a hundred times a second.
-pub fn poll() {
-    for id in 0..crate::xhci::count() {
-        poll_one(id);
-    }
+pub fn poll() -> usize {
+    (0..crate::xhci::count()).map(poll_one).sum()
 }
 
-fn poll_one(id: usize) {
+/// Transfers found finished when the USB thread woke by its timer and not
+/// by an interrupt: a controller whose interrupts get lost (seen as a
+/// mouse that freezes until a key is pressed). `USB` shows the count.
+pub static FOUND_WITHOUT_INTERRUPT: AtomicU64 = AtomicU64::new(0);
+
+/// Handles one controller's events; returns how many there were.
+fn poll_one(id: usize) -> usize {
+    let mut seen = 0;
     let mut changed = alloc::vec::Vec::new();
     // Hubs that reported changed ports: (slot, bitmap).
     let mut hubs = alloc::vec::Vec::new();
@@ -1091,6 +1195,7 @@ fn poll_one(id: usize) {
         // Events set aside while a command waited come first.
         let mut stashed = c.take_stash().into_iter();
         while let Some(ev) = stashed.next().or_else(|| c.next_event()) {
+            seen += 1;
             if ev.kind() == TRB_PORT_CHANGE {
                 let port = (ev.param >> 24) as u32 & 0xFF;
                 if !changed.contains(&port) {
@@ -1139,11 +1244,12 @@ fn poll_one(id: usize) {
         for (slot, dci) in rang {
             c.doorbell(slot, dci);
         }
+        crate::usbaudio::switch_if_asked(c);
         crate::usbaudio::feed(c);
         c.interrupt_done();
     });
     if changed.is_empty() && hubs.is_empty() {
-        return;
+        return seen;
     }
     // Setting a device up takes a while (port reset, descriptors): the
     // controller is taken out of its lock meanwhile, so interrupts and the
@@ -1157,6 +1263,7 @@ fn poll_one(id: usize) {
         }
         crate::xhci::put(c);
     }
+    seen
 }
 
 // ---- Devices that come and go (hot-plug, on root ports and behind hubs) ----
@@ -1363,8 +1470,11 @@ fn interrupts_arrive() -> bool {
 }
 
 /// The USB thread: hands on reports while there are devices to read. It
-/// sleeps until the controller interrupts, or polls a hundred times a
-/// second when its interrupts do not arrive.
+/// sleeps until a controller interrupts, or polls a hundred times a
+/// second when its interrupts do not arrive. Even with interrupts it
+/// looks every 20 ms: on a PC with several controllers (the WRX80 has
+/// four) only the first is checked for interrupts at start, and one whose
+/// messages get lost would freeze its mouse until another device spoke.
 pub fn thread() {
     let signal = crate::xhci::signal();
     let woken = signal.is_some() && interrupts_arrive();
@@ -1377,11 +1487,21 @@ pub fn thread() {
         (Some(_), false) => crate::kprintln!("USB interrupts did not arrive; polling 100 times a second."),
         (None, _) => crate::kprintln!("USB controller has no MSI or MSI-X; polling 100 times a second."),
     }
+    let mut by_timer = false;
     loop {
-        poll();
+        let seen = poll();
+        if by_timer && seen > 0 && crate::irq::pending(crate::irq::USB) == 0 {
+            if FOUND_WITHOUT_INTERRUPT.fetch_add(seen as u64, Ordering::Relaxed) == 0 {
+                crate::kprintln!("USB: events found without an interrupt; looking every 20 ms as well.");
+            }
+        }
         if woken {
-            match crate::irq::wait(&[crate::irq::USB]) {
-                Some(n) => INTERRUPTS.fetch_add(n, Ordering::Relaxed),
+            match crate::irq::wait_for(&[crate::irq::USB], 2) {
+                Some(0) => by_timer = true,
+                Some(n) => {
+                    by_timer = false;
+                    INTERRUPTS.fetch_add(n, Ordering::Relaxed);
+                }
                 None => return,
             };
         } else {
@@ -1406,6 +1526,25 @@ pub fn listing() -> alloc::string::String {
     for d in lines {
         s.push_str(&d.line);
         s.push('\n');
+    }
+    // Step 1407: disks over UAS, and any that fell back to Bulk-Only.
+    let (uas, back) =
+        (crate::usbstore::UAS_STICKS.load(Ordering::Relaxed), crate::usbstore::UAS_FELL_BACK.load(Ordering::Relaxed));
+    if uas > 0 || back > 0 {
+        s.push_str(&alloc::format!(
+            "Disks set up over UAS since start: {}; UAS fell back to Bulk-Only: {}.\n",
+            uas,
+            back
+        ));
+    }
+    // Signs of a mouse or keyboard that stalls: shown only when they happened.
+    let (lost, errors) = (FOUND_WITHOUT_INTERRUPT.load(Ordering::Relaxed), REPORT_ERRORS.load(Ordering::Relaxed));
+    if lost > 0 || errors > 0 {
+        s.push_str(&alloc::format!(
+            "Events found without an interrupt: {}; endpoints reset after an error: {}.\n",
+            lost,
+            errors
+        ));
     }
     s
 }

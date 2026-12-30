@@ -1,5 +1,5 @@
 #!/bin/sh
-# Neo Boing Platinum OS Lite on ARM (aarch64) in QEMU: Termux on an Android
+# Neo Boing Platinum OS on ARM (aarch64) in QEMU: Termux on an Android
 # phone, or Linux/macOS (step 873). Neo DOS answers in this terminal
 # (serial console). Nothing is written to the phone's system.
 #   Termux:  pkg install qemu-system-aarch64-headless

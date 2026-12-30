@@ -1,6 +1,6 @@
 # Osternostalgie: istočnoevropski izgled svemirskog doba
 
-*Planirano 30. novembra 2026. Sve na ovoj strani je **[lite]**: radi na običnim x86_64 i ARM računarima, ne treba mu Neo hardver, a izgled je **neobavezan**. Podrazumevani izgled ostaje Neo srebrni. Prioritet: **nizak** (odluka vlasnika, 30. novembar 2026). English: [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md).*
+*Planirano 30. novembra 2026. Sve na ovoj strani je **[1.0]**: radi na običnim x86_64 i ARM računarima, ne treba mu Neo hardver, a izgled je **neobavezan**. Podrazumevani izgled ostaje Neo srebrni. Prioritet: **nizak** (odluka vlasnika, 30. novembar 2026). English: [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md).*
 
 **Zašto** (Vojin, 30. novembar 2026): tema po računarima istočne Evrope, pre svega Z80 klonovima iz DDR-a (Istočne Nemačke, države) i kombinata elektronike **Robotron**, sa izgledom plakata svemirskog doba na kojima je dete nacrtalo maskotu, **Sputnjikom**, naprednim Z80 računarima, optikom **Carl Zeiss** i laserima, i godinom **1989** kao vrhuncem računara tog doba. Uz nju ide drug robot koji odgovara *„Da, druže!”*.
 

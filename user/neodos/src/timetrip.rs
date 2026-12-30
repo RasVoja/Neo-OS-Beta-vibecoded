@@ -251,18 +251,23 @@ pub fn backup(shell: &Shell, arg: &str) {
     at += 1024;
     let _ = files;
     match neo_rt::put(VOLUMES[v].1, &buf[..at], at0) {
-        Ok(_) => println!(
-            "{} {}:{} ({} {}, {} KiB). {} RESTORE {}:{}",
-            tr("Rezervna kopija:", "Backup:"),
-            VOLUMES[v].0,
-            path,
-            count,
-            tr("fajlova", "files"),
-            (at - at0) / 1024,
-            tr("Pregled:", "To look at it:"),
-            VOLUMES[v].0,
-            path
-        ),
+        // Step 365: the car drives forward across the desk.
+        Ok(_) => {
+            neo_rt::tell_desk(neo_rt::TIMETRIP_SHOW, 1, 0);
+            crate::access::caption("Zvuk: motor automobila", "Sound: a car's engine");
+            println!(
+                "{} {}:{} ({} {}, {} KiB). {} RESTORE {}:{}",
+                tr("Rezervna kopija:", "Backup:"),
+                VOLUMES[v].0,
+                path,
+                count,
+                tr("fajlova", "files"),
+                (at - at0) / 1024,
+                tr("Pregled:", "To look at it:"),
+                VOLUMES[v].0,
+                path
+            );
+        }
         Err(_) => println!("{} {}:", tr("Ne mogu da pišem na", "Cannot write to"), VOLUMES[v].0),
     }
 }
@@ -505,6 +510,9 @@ pub fn restore(shell: &Shell, arg: &str) {
         );
         return;
     }
+    // Step 365: the machine travels back across the desk.
+    neo_rt::tell_desk(neo_rt::TIMETRIP_SHOW, 2, 0);
+    crate::access::caption("Zvuk: vremenska mašina zuji", "Sound: the time machine hums");
     // The return ticket: today's copies of every file that will change.
     let now = neo_rt::clock();
     let mut tat = TICKET.len();

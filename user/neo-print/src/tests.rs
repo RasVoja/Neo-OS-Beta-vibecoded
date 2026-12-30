@@ -136,7 +136,7 @@ fn serbian_letters_are_drawn() {
     {
         assert_eq!(Page::missing(l), 0, "{}", l);
     }
-    assert_eq!(Page::missing("€"), 1);
+    assert_eq!(Page::missing("☃"), 1);
     let mut buf = vec![0u8; Page::bytes_for(64, 16)];
     let mut p = Page::new(&mut buf, 64, 16).unwrap();
     p.text(0, 0, "Ђ", 1);

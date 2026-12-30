@@ -1,6 +1,6 @@
 # Learning with Neo: the education features, and how we show them
 
-**English** · [Srpski](LEARNING.sr.md) · Plan, 12 December 2026 · **[lite]**
+**English** · [Srpski](LEARNING.sr.md) · Plan, 12 December 2026 · **[1.0]**
 
 The owner asked (12 December 2026) for a plan to promote the education features in the README, the docs, the promotion plan and the videos, and how our chat, cooperative work, file sharing and DreamCatcher fit in. This page gathers what already exists on other pages; its roadmap steps are 754 to 756 (the owner, 13 December 2026: *"the steps must go into the roadmap"*). Features that are not coded yet are always shown as *Plan, not yet coded*.
 
@@ -33,7 +33,7 @@ They are the **"together" half** of learning: help and tutorials teach one perso
 | **SchoolDesk** (Školska klupa) | The teacher sees the class as tiles, broadcasts a screen, sends a task | Veyon (open source) on the school's own network; a clear eye sign whenever a screen is watched |
 | **Profiles** (1.1) | Kid, normal and pro, each with its own settings and documents | Sharing between profiles only through Talk, the bulletin board or the Hive, with explicit consent |
 
-What is missing for school today: homework from home without the bridge, and a link to the school's own platform. A bridge to an existing school server (for example Moodle or Nextcloud) is an **idea only**, with no step, until the owner decides.
+What is missing for school today: homework from home without the bridge, and a link to the school's own platform. A bridge to an existing school server (for example Moodle or Nextcloud) is step **1028** (1.1, see [ROADMAP-1.0.md](ROADMAP-1.0.md)).
 
 ## Promotion plan for the education features
 
@@ -44,6 +44,7 @@ What is missing for school today: homework from home without the bridge, and a l
 | **Promotion plan** (the project's plan document) | An *education* line in each phase: devlog posts with the first manual and the tour (1.0), teachers and informatics groups at 1.0 launch, schools and the course pack at 1.1, tutorials at 1.2; nothing is posted without the owner's go | with the next update of the plan |
 | **Video** *Learn with Neo* (SR, EN, about 0:50) | See the script below | first version January 2027 (step 756), then refreshed every month (step 754) |
 | **HTML demo** `neo-learn.html` / `neo-ucenje.html` | Help with *Show me*, a manual page, a DreamCatcher board shared by two computers, Talk handing out a task, marked *Plan, not yet coded* where it is | with the video |
+| **Easy on top, power underneath** (the owner's rule, 23 December 2026) | Every lesson and every video shows the simple way first and ends with a short *Under the hood* part (the same task from Neo DOS or Neo BASIC); the slogan *Easy on top, power underneath* goes with the education line in each phase of the plan: easy for pupils and parents, power for teachers and informatics groups. Steps 1211 to 1217 in [ROADMAP-1.0.md](ROADMAP-1.0.md#versions-10-and-11-easy-on-top-power-underneath-steps-1211-to-1217), help in [HELP.md](HELP.md#easy-on-top-power-underneath) | from now on, in every tutorial and video |
 
 ### Video script: *Learn with Neo* (about 0:50)
 
@@ -85,9 +86,13 @@ The owner asked (13 December 2026) for the plan by phases and by months from now
 | Month | Steps done (education) | Coding overall | Person-months | Note |
 | --- | --- | --- | --- | --- |
 | December 2026 | 366 first slice, 367, 368, 372 to 374 | see [PROGRESS.md](PROGRESS.md) | about 66 of 5 350 pm (about 1.2 %) | plan written; numbers from the last coding report |
+| End of December 2026 | 369 (Help learns where it falls short), 155 to 158 (larger screen and text, the reader line), 194, 195, 197 (Quill with HTML, EPUB, PDF), 733 F1 and 734 manual first parts, 821 Notes | see [PROGRESS.md](PROGRESS.md), rounds 3 to 9 | about 184 of 5 350 pm (about 3.4 %) | ahead of the plan: Quill (planned for April 2027) has its first part; the video *Learn with Neo* still waits for January |
+| 25 December 2026 (5 % milestone) | 733 F1 and 734 manual inside Quill, NeoFilm, Gramophone and the Tester window (F1 and F2), Quill and NeoFilm manuals, LEARN QUILL, LEARN ROOM, LEARN GRAMOPHONE | see [PROGRESS.md](PROGRESS.md), rounds 10 to 60 | about 268 of 5 350 pm (5.0 %) | ISO S-180; the Tester holds all 952 open test tasks in one window; the video *Learn with Neo* still waits for January |
 
 ## Serbian angle
 
 The tone of *Računari u vašoj kući* (1984), whose step-by-step texts taught a generation to build the Galaksija at home, is the model for the manual and the video (the Galaksija only as history, never as a predecessor of Neo). Lessons follow the primary-school informatics curriculum; everything in Latin and Cyrillic. Channels for teachers (Serbian informatics teachers' groups and forums) are listed in the promotion plan and used only with the owner's go.
 
 Inspired by: the BBC Computer Literacy Project and the BBC Micro in schools (BBC, United Kingdom, 1981), Apple II in classrooms and MECC (United States, 1978 and later), Scratch and its online-free desktop editor (MIT, 2007 and later), Veyon (2017, earlier iTALC 2004).
+
+Steps (23 December 2026): the bridge to a school server (Moodle, Nextcloud) is step **1028** in 1.1, [ROADMAP-1.0.md](ROADMAP-1.0.md).

@@ -58,12 +58,12 @@ Kad disk ne može da se pusti, Bioskop to iskreno kaže jednom rečenicom (*„O
 
 | | Pitanje | Opcije | Predlog |
 | --- | --- | --- | --- |
-| **A** | CSS na komercijalnim DVD-ovima | 1) Neo ne isporučuje libdvdcss, iskrena poruka; 2) Neo ga isporučuje; 3) poseban opcioni paket koji korisnik doda | **1** dok se ne proveri srpski i EU zakon (Zakon o autorskom i srodnim pravima, EU Direktiva 2001/29/EZ); izbor je vlasnikov posle te provere |
+| **A** | CSS na komercijalnim DVD-ovima | 1) Neo ne isporučuje libdvdcss, iskrena poruka; 2) Neo ga isporučuje; 3) poseban opcioni paket koji korisnik doda | **Odgovoreno (24. decembar 2026, korak 1343):** opcija **1**: Neo ne isporučuje i ne preuzima libdvdcss; čl. 208 srpskog Zakona o autorskom i srodnim pravima i čl. 6 direktive 2001/29/EZ štite takve mere |
 | **B** | BD-J meniji traže Javu (oko 40 do 50 MB) | 1) nikad; 2) opcioni paket; 3) uvek | **2**: podrazumevano prost meni naslova |
 | **C** | CD-RW u handleru `UDF:` | CD-RW traži fiksne pakete i spor je | **Odlučeno: ulazi** (vlasnik, *„sve što je moguće”*, 17. decembar 2026), vidi 1b |
 | **D** | Kada se RAM keš spušta na disk | samo na Izbaci, ili i posle 5 s tišine | **Oba**, uz lampicu; nestanak struje može da izgubi najviše poslednjih 5 s |
-| **E** | Vlasnikov uređaj | WRX80 test PC možda nema optički uređaj | **Pitati vlasnika**; USB DVD ili BD rezač je dovoljan za test |
-| **G** | AACS ključevi koje korisnik sam donese | libaacs može da pročita fajl sa ključevima koji korisnik tamo stavi; Neo nikad ne isporučuje niti preuzima ključeve | **Otvoreno, pravno**: ista provera kao A; do tada Neo ne traži takav fajl |
+| **E** | Vlasnikov uređaj | WRX80 test PC možda nema optički uređaj | **Odgovoreno:** vlasnik ima USB DVD-RW uređaj; prvi testovi diskova idu na njemu (korak 1343) |
+| **G** | AACS ključevi koje korisnik sam donese | libaacs može da pročita fajl sa ključevima koji korisnik tamo stavi; Neo nikad ne isporučuje niti preuzima ključeve | **Odgovoreno (24. decembar 2026, korak 1343):** Neo nikad ne isporučuje ni ne preuzima ključeve i nikad ne traži fajl sa ključevima |
 | **H** | 3D Blu-ray (MVC) | čekati slobodan dekoder, ili samo 2D | **Samo 2D** dok slobodan dekoder ne sazri |
 | **F** | Linux drajver za packet writing (pktcdvd) | zastareo je u novijim Linux kernelima (proveriti) | Naš handler, ne pktcdvd; Linux kutija samo kao rezerva |
 
@@ -101,6 +101,6 @@ Kad disk ne može da se pusti, Bioskop to iskreno kaže jednom rečenicom (*„O
 | `DISC CONVERT <slika> TO <fajl.iso>` | BIN (i preko njegovog CUE-a), IMG, MDF i NRG u običan ISO (ista granica od 4 MiB) |
 | `DISC BURN`, `DISC ERASE`, `DISC PLAY` | Kažu šta čekaju: drajver narezivača i `UDF:` (869), libdvdnav i libbluray u Bioskopu (870) |
 
-- Nijedna zaštita se ne razbija ni ne zaobilazi: CSS disk se imenuje, AACS Blu-ray dobija pošten odgovor, Neo ne isporučuje ključeve (otvorena pitanja A i G gore ostaju otvorena).
+- Nijedna zaštita se ne razbija ni ne zaobilazi: CSS disk se imenuje, AACS Blu-ray dobija pošten odgovor, Neo ne isporučuje ključeve (pitanja A i G gore su odgovorena, korak 1343).
 - Testirano: testovi biblioteke na računaru (slika pročitana kroz oba stabla, sirova 2352 slika, CUE, 200 nasumičnih slika bez pada) i QEMU test pokretanja (IMAGE, INFO, LIST, CHECK); slika se otvara u xorriso-u.
 - Još ne: narezivač, `UDF:`, slike preko 4 MiB, puštanje.

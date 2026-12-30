@@ -6,5 +6,4 @@ license = "GPL-3.0-or-later"
 description = "neo-look.library (alias theme.library): the looks of Neo through one API (step 862)"
 
 [lib]
-test = false
 bench = false

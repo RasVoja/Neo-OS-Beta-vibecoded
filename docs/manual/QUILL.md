@@ -1,0 +1,65 @@
+# Quill: manual
+
+[Srpski](QUILL.sr.md)
+
+Quill is the writing program: plain text (`.txt`), Markdown (`.md`) and HTML (`.html`). The mode comes from the file's name. Easy on top: a window to write in. Power underneath: the same file from Neo DOS, its mode, its exports.
+
+In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the short help is F1 in the window or `HELP QUILL`.
+
+## User guide
+
+| Task | How |
+| --- | --- |
+| Start a document | `QUILL OPEN DH0:Documents/letter.md`; a file that does not exist is made when it is saved |
+| Write | Type; Enter starts a new line, Tab is four spaces. Serbian letters work with the Serbian keyboard layout |
+| Move | Arrows, Home, End; the mouse wheel scrolls |
+| See Markdown without marks | On every line except the cursor's the marks are hidden: headings in colour and underlined, items with a bullet, quotes with a bar, **bold** and links in the accent colour |
+| Save | Ctrl+S, or Esc, which saves the changes and closes the window |
+| Make a PDF, an e-book or a web page | `QUILL EXPORT letter.md PDF` (or `EPUB`, `HTML`); the PDF is A4, ready to print |
+| Write quickly without a name | `QUILL WRITE <text>`: kept in `DH0:Documents/`, named from the first line |
+| An official letter, a mail, a map link | `QUILL LETTER`, `QUILL MAIL … TO …`, `QUILL MAP <file> "<place>"` |
+
+## Reference
+
+| Command or key | What it does |
+| --- | --- |
+| `QUILL OPEN <file>` (SR `PERO OTVORI`) | the writing window |
+| `QUILL NEW <file>` | a new empty document |
+| `QUILL VIEW <file>` | Markdown shown in Neo DOS |
+| `QUILL MODE <file> TEXT\|MARKDOWN\|HTML` | the document in another mode (a new file beside it) |
+| `QUILL EXPORT <file> HTML\|EPUB\|PDF [TO <out>]` | the three exports |
+| `QUILL LETTER`, `MAIL`, `MAP`, `WRITE` | letter, `.eml`, map link, quick writing |
+| Arrows, Home, End | the cursor |
+| Backspace | deletes the letter before the cursor |
+| Ctrl+S / Esc | saves / saves and closes |
+| The buttons on top | Open, Save (lit while there is something to save), As…, B, Link, Symbol, Find, Export, Undo, Redo, ?: each does what its key does, so Quill works with the mouse alone |
+| F3 or *Open* | the documents of the file's folder (.md, .txt, .html) in a box; a click or Enter opens one in the same window (the one open now is saved first), Esc cancels |
+| F4 or *As…* | a name to type (offered: the name with *-copy*); Enter saves the text there (no dot gets `.md`) and goes on in the new file; the old file stays as it was |
+| F1 | the keys, in a box in the window; any key closes it |
+| Shift+arrows, Ctrl+A | select, select all (typing replaces the selection) |
+| Ctrl+C, Ctrl+X, Ctrl+V | copy, cut, paste (the system clipboard, shared with Neo DOS); with nothing selected, Ctrl+C copies the line |
+| Ctrl+U, Ctrl+R | undo, redo (six steps; a run of typing is one step). Not Ctrl+Z or Ctrl+Y: Z and Y change place between Serbian and English keyboards |
+| Ctrl+T | puts a table of contents from the headings at the cursor (Markdown links) |
+| Ctrl+N | a footnote: the mark [^1] at the cursor, its line at the end of the text, the cursor there |
+| Ctrl+P | the symbol picker: „ ” – — … € № ° × ©, key 1 to 0 puts one in, Esc closes |
+| F7 | fixes the word at the cursor when it is underlined with red dots (a known spelling mistake, SPELL LIST shows them) |
+| Right click (or the Menu key, Shift+F10) | the menu for the place clicked: Fix this word (only on a word with red dots), Cut and Copy (only with a selection), Paste, Select all, Bold, Link, Symbol…, Footnote, Contents, Find…, Undo, Help. Each entry shows its key; greyed entries do not fit here. The arrows and Enter pick, Esc closes |
+| Ctrl+F, Ctrl+G | find (type, Enter for the next, Esc ends), find the next |
+| In the find line: Tab, Enter, Ctrl+A | Tab goes to *Replace with*; Enter replaces the found word and finds the next; Ctrl+A replaces all (one undo step) |
+| Ctrl+Left, Ctrl+Right | a word back, a word on |
+| A click, Shift+click | the cursor where you click; with Shift, marks up to there |
+| Neo menu › Programs › *Quill (write)* | opens `DH0:Documents/Beleska.md` in the window |
+| Ctrl+E, then P, E or H | saves, then exports to PDF, EPUB or HTML beside the file |
+| Ctrl+O | the headings in a box; arrows choose, Enter goes there |
+| Ctrl+B, Ctrl+K | puts `**` around the selection (bold), or `[` `]()` (a link, the cursor in the brackets for the address) |
+| `#`, `##`, `###` | heading, sub-heading |
+| `-` or `*`, `>` | list item, quote |
+| `**bold**`, `[text](address)` | bold, link |
+
+Limits now: one document up to 46 KiB in the window; the window waits like a dialog (Neo DOS goes on after it closes).
+
+## Lesson
+
+`LEARN QUILL` (SR `UCI PERO`) has four steps on a practice copy, `RAM:vezba.md`: a heading, two items, one bold word, a PDF. `LEARN QUILL CHECK` looks at the file and gives the next step; the last card, *Under the hood*, shows the same from Neo DOS. `LEARN QUILL AGAIN` starts over.
+
+Inspired by: Markdown (John Gruber, 2004), Typora's live Markdown (2016), CygnusEd (Amiga, 1987), Apple Guide (1994).

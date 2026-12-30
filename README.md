@@ -10,15 +10,19 @@
 
 **English** · [Srpski](README.sr.md)
 
+**Community:** [Telegram](https://t.me/neoboing) · [Reddit r/neoboing](https://www.reddit.com/r/neoboing/) · [Odysee](https://odysee.com/@RasVoja:f) · [GitHub](https://github.com/RasVoja/Neo-OS-Beta-vibecoded)
+
 Neo Boing Platinum OS (NBPOS) is an operating system with a human face: one system that is the same for a child, an adult and a professional. It is meant to be the only computer in the house, covering mail, web, office, photos, music, learning, games and retro, with no account and no telemetry.
 
 **Dijana**, the resident who lives on the desktop, is the system's logo for now. She appears on the demo pages and in the videos. Her art is in [assets/dijana/](assets/dijana/).
 
 The **logo** is Dijana in a platinum seal with a blue orbit (variants, Cyrillic version and boot screen: [docs/LOGO.md](docs/LOGO.md)).
 
-**The system stands on its own.** Its first release, **Neo Boing Platinum OS Lite**, is built for ordinary computers that exist today: generic **x86_64 PCs** and **ARM boards**. No special hardware is needed. A separate *concept computer* (concept hardware) is described briefly at the end of this page as an optional idea for the future; it is not needed to build, run or use the system.
+**The system stands on its own.** Its first release, **Neo Boing Platinum OS**, is built for ordinary computers that exist today: generic **x86_64 PCs** and **ARM boards**. No special hardware is needed. A separate *concept computer* (concept hardware) is described briefly at the end of this page as an optional idea for the future; it is not needed to build, run or use the system.
 
 > **Status: the code is here and open for contributions.** The *Fortress* kernel boots on x86_64 and AArch64 under QEMU and from a bootable ISO (BIOS and UEFI). It runs Rust programs in user mode with capabilities and message ports, and has a keyboard (US and Serbian Latin), a mouse (PS/2 and USB), a screen with windows, a disk, a terminal and the Neo DOS command line. The first Neo program also runs on Genode and seL4 (see [genode/](genode/README.md)). [docs/STATUS.md](docs/STATUS.md) tracks what is done and planned; [docs/FEATURES.md](docs/FEATURES.md) lists every feature by scope; [docs/PROGRESS.md](docs/PROGRESS.md) is the step-by-step log.
+>
+> **Progress (25 December 2026):** about **5 %** of the 1.0 estimate is done (about 268 of 5 350 person-months, 60 coding rounds), with test ISO S-180. What works now, area by area: [ROADMAP-1.0.md, *Where we are*](docs/ROADMAP-1.0.md#where-we-are). Next goal: 10 %.
 
 > **About the name.** Until 18 November 2026 the system was called *NeoOS* (or *Neo OS*). Other, unrelated projects use that name, so it is now **Neo Boing Platinum OS**. *Boing* here is a nod to the Amiga spirit; the project does not use the Amiga Boing Ball logo, which is a trademark of its owner. Some program names inside the code still show the old name. The videos were updated to the new name on 27 November 2026 (see [docs/VIDEOS.md](docs/VIDEOS.md)).
 
@@ -42,9 +46,9 @@ The **logo** is Dijana in a platinum seal with a blue orbit (variants, Cyrillic 
 
 GitHub shows HTML as source. Download the repository as a ZIP (or the `guide/` folder) and open `index.html` in a browser; it needs no server and no network. `python3 scripts/build-guide.py` rebuilds the guide (HTML and PDF) from the Markdown files in `docs/`.
 
-## Neo Boing Platinum OS Lite: what it runs on
+## Neo Boing Platinum OS: what it runs on
 
-Lite is the part that is built and tested now. It takes in everything from the earlier full and Pro design that software can do on today's hardware, including the games, the creative and music apps, Cabinet Pro, Crunch, the Tiles and the help system.
+Neo Boing Platinum OS is one system, built and tested now, with features split across versions 1.0, 1.1, 1.2, 1.3 and later. It takes in everything from the earlier full and Pro design that software can do on today's hardware, including the games, the creative and music apps, Cabinet Pro, Crunch, the Tiles and the help system. A build tuned for Neo hardware would only be an optimisation sub-version of the same OS, not a separate edition.
 
 - **Generic x86_64 PCs**: first development target, with an AMD Zen 2 (Ryzen 3000) PC as the reference and Intel Core 10th generation as its equivalent. It runs under QEMU and from a USB stick or CD (hybrid ISO, BIOS and UEFI).
 - **Generic ARM (AArch64)**: QEMU `virt` now, then the **Raspberry Pi 5** (main ARM board; the Pi 4 as well).
@@ -70,7 +74,7 @@ The Sound Blaster names are a measure of what you hear, through the Sonic Weapon
 
 ### What to expect on today's hardware (estimate)
 
-Targets for the planned Lite 1.0 desktop, not measurements yet; the full table and notes are in [docs/FEATURES.md](docs/FEATURES.md#4-performance-on-todays-hardware-estimate).
+Targets for the planned 1.0 desktop, not measurements yet; the full table and notes are in [docs/FEATURES.md](docs/FEATURES.md#4-performance-on-todays-hardware-estimate).
 
 | | **Raspberry Pi 5**, 8 GB (optimal ARM) | **Intel Core 10th gen** (e.g. i5-10400), 16 GB | **AMD Zen 2** (e.g. Ryzen 5 3600 with a graphics card), 16 GB (reference) |
 | --- | --- | --- | --- |
@@ -80,9 +84,9 @@ Targets for the planned Lite 1.0 desktop, not measurements yet; the full table a
 | Linux box programs | office, web, GIMP; Kdenlive 1080p with proxy files | all; Kdenlive 4K with proxy files | all; Kdenlive 4K |
 | Games and Arcade | 2D games, SuperTuxKart on low; emulators up to PlayStation 1 | 3D games on medium; up to Nintendo 64 and Dreamcast | 3D games on high; up to PlayStation 2 and GameCube |
 
-**Open Translation [lite].** Right-click any document, web page or selected text and choose *Translate to…* to get it in a major world language. It uses **LibreTranslate** with Argos Translate models, running on your own computer and offline once the language packs are in; nothing is sent to Google Translate or any other cloud service. See [docs/FEATURES.md](docs/FEATURES.md).
+**Open Translation [1.0].** Right-click any document, web page or selected text and choose *Translate to…* to get it in a major world language. It uses **LibreTranslate** with Argos Translate models, running on your own computer and offline once the language packs are in; nothing is sent to Google Translate or any other cloud service. See [docs/FEATURES.md](docs/FEATURES.md).
 
-**Built-in network services and data [lite].** In the spirit of Amiga datatypes, the network is one more thing the system knows: web view as a system service (WebKit), FTP, SFTP, SMB and WebDAV servers as named disk icons on the desk, Flash through Ruffle, `.jar` programs through OpenJDK, SMB and NFS for a home NAS, Syncthing and the phone link without a cloud, and SQLite built in for every program. Only the drivers your hardware needs are started. See [docs/NETWORK-DATA.md](docs/NETWORK-DATA.md), and the list of proven ideas from 1982 to today in [docs/UNIQUE-FEATURES.md](docs/UNIQUE-FEATURES.md#proven-ideas-1982-to-today).
+**Built-in network services and data [1.0].** In the spirit of Amiga datatypes, the network is one more thing the system knows: web view as a system service (WebKit), FTP, SFTP, SMB and WebDAV servers as named disk icons on the desk, Flash through Ruffle, `.jar` programs through OpenJDK, SMB and NFS for a home NAS, Syncthing and the phone link without a cloud, and SQLite built in for every program. Only the drivers your hardware needs are started. See [docs/NETWORK-DATA.md](docs/NETWORK-DATA.md), and the list of proven ideas from 1982 to today in [docs/UNIQUE-FEATURES.md](docs/UNIQUE-FEATURES.md#proven-ideas-1982-to-today).
 
 ## System demos
 
@@ -125,6 +129,7 @@ The leitmotiv (official since 29 November 2026): **Ease of look, ease of feel, e
 - *Don't panic. It's only an operating system.* (Douglas Adams)
 - *Retrograde to the Future.* · *Upgraded Nostalgia.* · *Rewind. Evolve. Fast-Forward.* (the Retrofuture sub-line, [docs/RETROFUTURE.md](docs/RETROFUTURE.md))
 - **Retro but future ready.** (adopted 16 December 2026: the classics' look and habits on a base that uses the newest chips when they are there, and works fine without them; advanced hardware plan: [docs/FUTURE-READY.md](docs/FUTURE-READY.md))
+- **The best of open source, with new ideas.** / *Sve najbolje od otvorenog softvera, sa novim idejama.* Short: *Open engine, Neo heart.* / *Otvoren motor, Neo srce.* (adopted 23 December 2026: we ship the best free programs with the Neo face, the Neo connections and new ideas, and send fixes back; [docs/FLOSS-APPS-PROPOSAL.md](docs/FLOSS-APPS-PROPOSAL.md))
 
 ### Three lines for promotion
 
@@ -164,6 +169,19 @@ Adopted by the owner on 18 December 2026, next to the three lines for promotion 
 - It grows with **you**: the kid, normal and pro profiles (version 1.1), each with its own settings and documents; the Brain learns your habits on your computer ([docs/BRAIN.md](docs/BRAIN.md)); programs get new modes instead of being swapped for new apps.
 - It grows with **your computer**: the same system from a Raspberry Pi 5 or an older PC to a workstation, using newer hardware when it is there (*Retro but future ready*).
 
+### Easy on top, power underneath
+
+Adopted by the owner on 23 December 2026 as a rule for every feature from now on (*"Ease of use, power is beneath."*).
+
+| | English | Srpski |
+| --- | --- | --- |
+| Slogan | **Easy on top, power underneath.** | **Lako na vrhu, snaga ispod.** |
+| Longer | **Easy for everyone at first sight. All the power one click deeper.** | **Lako za svakoga na prvi pogled. Sva snaga klik dublje.** |
+
+- **On top**: every feature has one simple way in: three looks to pick from, one *Fix my computer* button, one search box, backup that is on by itself, one quiet hint from the Brain, games and videos that start at once, three to five choices on a Prefs page.
+- **Underneath**, on the same data: Theme Central, First Aid, search filters and Smart drawers, every backup setting, every Brain rule readable and editable, NeoFilm Pro, *Show expert options*, every setting as an `ENVARC:` text file, Neo DOS and Neo BASIC.
+- Nothing is converted or lost when you go deeper and come back. Steps 1211 to 1217 in [docs/ROADMAP-1.0.md](docs/ROADMAP-1.0.md#versions-10-and-11-easy-on-top-power-underneath-steps-1211-to-1217); how help and tutorials show it: [docs/HELP.md](docs/HELP.md#easy-on-top-power-underneath).
+
 ## The Browser
 
 The program people open most gets its own overview: **[docs/BROWSER.md](docs/BROWSER.md)**. Slogans: *End of Web Wars* · *Calm browsing, your rules.*
@@ -178,7 +196,7 @@ Search without AI answers by default (Mojeek, DuckDuckGo NoAI, SearXNG), never G
 
 ## System videos
 
-Two short videos of the system itself, and both use real screenshots from QEMU. The first shows BIOS and UEFI boot, the first window, Neo DOS, keyboard layouts and what is planned for Lite. The second shows what is new: Dijana on the Bar, her tip after an error and her good night at shutdown, the Meter tile, and the work under the hood (no flicker, USB behind hubs, USB and PCI in Neo DOS). No concept hardware appears in either.
+Two short videos of the system itself, and both use real screenshots from QEMU. The first shows BIOS and UEFI boot, the first window, Neo DOS, keyboard layouts and what is planned for 1.0. The second shows what is new: Dijana on the Bar, her tip after an error and her good night at shutdown, the Meter tile, and the work under the hood (no flicker, USB behind hubs, USB and PCI in Neo DOS). No concept hardware appears in either.
 
 | | English | Srpski |
 | --- | --- | --- |
@@ -260,7 +278,7 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 
 > ***The OS you learn with by making things.***
 
-Help that teaches while you work, a short Help page in every program and a written manual (1.0), full manuals (1.1) and interactive tutorials inside programs (1.2). Learning together needs no account and no cloud: **Talk**, **DreamCatcher** boards, **Quill Together** and **SchoolDesk** work on the home or school network, so children's work stays in the room. The plan, by version, with the video script and how the chat, cooperative work and file sharing fit in: [docs/LEARNING.md](docs/LEARNING.md). Not coded yet where it says *Plan*.
+Help that teaches while you work, a short Help page in every program and a written manual (1.0), full manuals (1.1) and interactive tutorials inside programs (1.2). Learning together needs no account and no cloud: **Talk**, **DreamCatcher** boards, **Quill Together** and **SchoolDesk** work on the home or school network, so children's work stays in the room. Already in the system (December 2026): Help for the whole system with *Did not help*, F1 in programs, the first-start tour, Quill with export to HTML, EPUB and PDF, a larger screen and the reader line. The plan, by version, with the video script and how the chat, cooperative work and file sharing fit in: [docs/LEARNING.md](docs/LEARNING.md). Not coded yet where it says *Plan*.
 
 ## The Brain
 
@@ -272,16 +290,18 @@ The **Brain** remembers and connects your projects, people, files and what you a
 
 | Page | What it covers |
 | --- | --- |
-| [docs/FEATURES.md](docs/FEATURES.md) | Everything the system does or plans, tagged [done], [next], [lite] or [concept] |
+| [docs/FEATURES.md](docs/FEATURES.md) | Everything the system does or plans, tagged [done], [next], [1.0], [1.1], [1.2], [1.3], [later] or [concept] |
 | [docs/STATUS.md](docs/STATUS.md) | Milestones and progress |
+| [docs/ROADMAP-1.0.md](docs/ROADMAP-1.0.md), [docs/ROADMAP-1.3.md](docs/ROADMAP-1.3.md) | Every step in order of priority for 1.0, 1.1 and 1.2, and the 1.3 plan; next free step number **1344** (24 December 2026) |
+| [docs/ADDITIONS-MAPPING.md](docs/ADDITIONS-MAPPING.md) | New on 23 December 2026: which documented features had a step and which did not; they now have steps **1001 to 1039** and **1059 to 1065** (BeOS and RISC OS ideas), and four number clashes moved to **1040 to 1058** (Retrofuture, Neo ASIO, the theme kit, Intelligent Crunch) |
 | [docs/BROWSER.md](docs/BROWSER.md) | The Browser in 1.0, 1.1 and 1.2 on one page: engines, search without AI, privacy, slogans, video script; added 12 December 2026 |
 | [docs/FUTURE-READY.md](docs/FUTURE-READY.md) | *Retro but future ready*: the motto, and advanced hardware (3D GUI, local Neural API, the Brain on a quiet chip, system offload, instructions per job) with the rule that everything works without it; steps 832 to 840 (in the roadmap); added 16 December 2026 |
-| [docs/GAMES.md](docs/GAMES.md) | Games in Lite: own games, Arcade (MAME, DOSBox, ScummVM, RetroArch) and open-source games through Flatpak |
+| [docs/GAMES.md](docs/GAMES.md) | Games in 1.0 and later: own games, Arcade (MAME, DOSBox, ScummVM, RetroArch) and open-source games through Flatpak |
 | [docs/CREATIVE-APPS.md](docs/CREATIVE-APPS.md) | NeoFilm (Kdenlive), NeoPhoto (GIMP and Inkscape), Album (gThumb); NeoFilm for pro video work (FFV1 master, ProRes or DNxHR proxies, AV1 delivery, hardware encoding, *Convert to…* by right-click), added 29 November 2026 |
 | [docs/MUSIC.md](docs/MUSIC.md) | HippoPlayer, qBittorrent, Hydrogen, a beatmaker, tracker exchange, the CD player, Sonic Weapon sound system |
 | [docs/WIDGETS.md](docs/WIDGETS.md) | Widget mode for every program, the music widget, media keys and voice commands |
 | [docs/APP-NAMES.md](docs/APP-NAMES.md) | Simple app names and what each program is based on |
-| [docs/KIDS.md](docs/KIDS.md) | Neo Boing Platinum OS Lite for children |
+| [docs/KIDS.md](docs/KIDS.md) | Neo Boing Platinum OS for children |
 | [docs/RAD.md](docs/RAD.md) | RAD: in the base version |
 | [docs/AMIGA.md](docs/AMIGA.md), [docs/CLASSIC-MAC.md](docs/CLASSIC-MAC.md), [docs/MORPHOS.md](docs/MORPHOS.md), [docs/ATARI.md](docs/ATARI.md), [docs/BEOS-HAIKU.md](docs/BEOS-HAIKU.md), [docs/RISC-OS.md](docs/RISC-OS.md), [docs/SYSTEM7-REFERENCE.md](docs/SYSTEM7-REFERENCE.md) | Ideas and software taken from other systems |
 | [docs/RESIDENTS.md](docs/RESIDENTS.md), [docs/MASCOT.md](docs/MASCOT.md) | Residents: Dijana, plus Mangalica piglet, Cat and Chimpanzee to pick in the menu |
@@ -302,6 +322,17 @@ The **Brain** remembers and connects your projects, people, files and what you a
 Anything that already exists as a mature open project is used as the foundation; only what is new is written from scratch, and changes go back upstream. Candidates include Genode on seL4, Linux driver code in isolated components, Btrfs and EROFS, Mesa, Smithay, the Haiku Interface Kit, PipeWire, Flatpak, QEMU, LLVM and Rust.
 
 **Giving back is a standard feature of the OS** (16 December 2026): whenever Neo extends a free program it ships, the work goes in one order: **Neo add-ons and services first** (GIMP and Inkscape in NeoPhoto, Kdenlive in NeoFilm: plug-ins, extensions, presets, palettes), **a patch upstream after**, **a fork only if upstream refuses**. Every change is on a public upstream list, and you see it in the system: Help › *Neo add-ons and upstream*, a tab in the Treasury, Neo DOS `UPSTREAM`. Serbian translations go back to the GNOME and KDE teams too. **Since 17 December 2026 Audacity is on the list as well** (Wave, Gramophone's Edit mode, step 867), and since then the upstream way is **general and automatic** for every Neo contribution. Where Neo has its own modified program, Neo offers only its own version, not the plain one (NeoPhoto, not plain GIMP; Wave, not plain Audacity), and says what is new and why it is easier. The docs keep one list of all Neo's FLOSS contributions: GIMP, Inkscape, Kdenlive, Audacity, AROS, disc tools, NetSurf and the Serbian translations ([docs/UPSTREAM.md](docs/UPSTREAM.md#our-floss-contributions-in-one-list-for-docs-and-promo)). *Built on free software, giving back.* Steps 787 (1.0) and 788 (1.1), [docs/UPSTREAM.md](docs/UPSTREAM.md).
+
+## Community
+
+| Where | What for | Link |
+|---|---|---|
+| Telegram group | news, devlog with every ISO, questions from testers (Serbian, with an English topic) | [t.me/neoboing](https://t.me/neoboing) |
+| Reddit | r/neoboing, posts, screenshots, discussion | [r/neoboing](https://www.reddit.com/r/neoboing/) |
+| Odysee | system videos and the NeoBoing playlist | [@RasVoja](https://odysee.com/@RasVoja:f) |
+| GitHub | code, issues, pull requests | [RasVoja/Neo-OS-Beta-vibecoded](https://github.com/RasVoja/Neo-OS-Beta-vibecoded) |
+
+These links and the channel logo go on every promo material (brochures, posters, demo pages, PDFs) and at the end of every system video. Avatar and banner pictures for these channels are in [assets/logo/social/](assets/logo/social/) (see [docs/LOGO.md](docs/LOGO.md#pictures-for-channels)).
 
 ## How to help
 

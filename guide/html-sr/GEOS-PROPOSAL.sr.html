@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Šta Neo može da nauči od GEOS-a: predlog</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="šta-neo-može-da-nauči-od-geos-a-predlog">Šta Neo može da nauči
+od GEOS-a: predlog</h1>
+<p><a href="../html-en/GEOS-PROPOSAL.html">English</a> · <strong>Srpski</strong> ·
+Predlog, 23. decembar 2026 · <strong>Usvojeno istog dana</strong></p>
+<p>Vlasnik je pitao (23. decembar 2026): <em>„Šta možemo da naučimo od
+GEOS-a i GEOS Office-a za C64 i 16/32-bitne računare? I dodamo u
+Inspired by za Commodore vlasnike? Istraži i apdejtovani GEOS za
+savremene C64 Ultimate, MEGA65 i slične računare.”</em></p>
+<blockquote>
+<p><strong>Usvojeno</strong> (vlasnik, 23. decembar 2026:
+<em>„Prihvatamo sve, i upisati inspired by commodore features i plan za
+promo kod njih”</em>): svih dvanaest ideja, sa koracima <strong>1066 do
+1077</strong> (odeljak 5), spisak <em>Inspired by</em> za vlasnike
+Commodore-a (odeljak 4, i u <a
+href="COMING-FROM.sr.html">COMING-FROM.sr.md</a>) i plan promocije
+(odeljak 7, koraci 1078 i 1079). Koraci 1066 do 1073, 1078, 1079 su u <a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>, 1074 do 1077 u <a
+href="../../docs/ROADMAP-1.3.sr.md">ROADMAP-1.3.sr.md</a>. Brojeve 1001 do 1012
+koje je ova strana prvo predložila istog dana je zauzeo drugi predlog,
+pa GEOS koraci počinju od 1066. Brojevi od 1080 naviše otišli su drugim
+stranama istog dana.</p>
+</blockquote>
+<p>Tekst ispod je predlog, sa konačnim brojevima koraka. Svaki obim
+posla je <strong>procena</strong> (1 č-m = 160 sati). „GEOS Office” nije
+ime jednog proizvoda: ovde znači GEOS kancelarijske programe na C64 i
+C128 (geoWrite, geoPaint, geoCalc, geoFile, geoPublish i ostali) i PC
+kancelarijski paket koji je izrastao iz GEOS-a (GeoWorks Ensemble,
+NewDeal Office, Breadbox Ensemble).</p>
+<p>Ista pravila kao za svaki predlog: nove funkcije idu u programe koji
+već postoje, ne u nove programe; svaka dobija ikonu ili mesto u Neo
+meniju i stavku u padajućem meniju; sve je dostupno iz GUI-ja, Neo DOS-a
+i Neo BASIC-a; SR i EN zajedno; <em>Win</em> u tekstu; nijedna prečica
+na Z ili Y.</p>
+<h2 id="1-šta-je-geos-bio-i-šta-je-danas">1. Šta je GEOS bio, i šta je
+danas</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Linija</th>
+<th>Ko, kada</th>
+<th>Šta je važno za Neo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>GEOS 64</strong> 1.0 do 2.0</td>
+<td>Berkeley Softworks, Commodore 64, 1986 (2.0 1988)</td>
+<td>Ceo radni sto sa prozorima, menijima, ikonama i proporcionalnim
+fontovima u 64 KB; geoWrite i geoPaint u kutiji; Photo Scrap i Text
+Scrap nose slike i tekst između programa; dodaci stola (desk
+accessories) otvaraju se preko bilo kog programa; drajveri za miš 1351,
+džojstik, svetlosnu olovku i KoalaPad; REU memorija kao brz RAM disk.
+Commodore ga je godinama isporučivao uz C64C</td>
+</tr>
+<tr class="even">
+<td><strong>GEOS 128, Apple II, Plus/4</strong></td>
+<td>Berkeley Softworks, 1987. i 1988.</td>
+<td>Isti sto u 80 kolona (640 x 200 na C128) i na drugim 8-bitnim
+mašinama</td>
+</tr>
+<tr class="odd">
+<td><strong>Dodatni programi</strong></td>
+<td>Berkeley Softworks, 1986. do 1988.</td>
+<td>geoCalc (tabele), geoFile (baza sa nacrtanom formom), geoPublish
+(prelom strane), geoMerge (spajanje pošte), geoSpell, geoDex (adrese),
+geoLabel, geoFont (editor bitmap fontova), geoChart, geoProgrammer,
+geoBASIC</td>
+</tr>
+<tr class="even">
+<td><strong>PC/GEOS: GeoWorks Ensemble</strong></td>
+<td>GeoWorks, PC, novembar 1990.</td>
+<td>Objektno orijentisan sistem u C-u sa objektima (GOC), skalabilni
+fontovi i cela kancelarija (GeoWrite, GeoDraw, GeoManager, GeoPlanner,
+GeoDex, GeoComm) na 8088 sa 640 KB</td>
+</tr>
+<tr class="odd">
+<td><strong>PEN/GEOS na ručnim uređajima</strong></td>
+<td>Tandy Zoomer (1993), HP OmniGo 100 (1995), Nokia 9000 Communicator
+(1996), Brother GeoBook (1997)</td>
+<td>Jedan sistem od stola do džepa</td>
+</tr>
+<tr class="even">
+<td><strong>NewDeal Office, Breadbox Ensemble</strong></td>
+<td>NewDeal (kasne 1990-e), Breadbox 4.0 (2001) do 4.1.3 (2009)</td>
+<td>PC linija je nastavila za škole i stare PC-jeve</td>
+</tr>
+<tr class="odd">
+<td><strong>FreeGEOS</strong></td>
+<td>bluewaysw/pcgeos, Apache-2.0, otvoren od 2016, i dalje aktivan
+2026.</td>
+<td>Izvorni kod Breadbox Ensemble 4.13 (neki moduli izvađeni zbog
+licenci), gradi se SDK-om na Windows-u i Linux-u, radi u DOSBox-u ili
+forku pcgeos-basebox</td>
+</tr>
+<tr class="even">
+<td><strong>Rekonstruisan izvorni kod GEOS 2.0</strong></td>
+<td>Maciej Witkowiak, pa Michael Steil za cc65 (2015. i 2016),
+mist64/geos</td>
+<td>Čitljiv izvorni kod C64 i C128 KERNAL-a i drajvera; gradi i
+varijante gateWay 2.51 i Wheels. Rekonstrukcija je javno dobro,
+originalni GEOS zadržava svoju licencu</td>
+</tr>
+<tr class="odd">
+<td><strong>MegaPatch 3 i GDOS64</strong></td>
+<td>Markus Kanet: MegaPatch 3.3 (2018, sada kraj podrške),
+<strong>GDOS64</strong> 0.99 do 1.03 (februar do maj 2026)</td>
+<td>GEOS 64 za brz hardver: RAM diskovi do 16 MB, CMD i SD2IEC drajvovi,
+Ultimate disk slike, menadžer zadataka do 8 zadataka, točkić miša,
+glatko povlačenje prozora, mreža na GeoDesk stolu</td>
+</tr>
+<tr class="even">
+<td><strong>GEOS na MEGA65</strong></td>
+<td>MEGA65 C64 jezgro sa REU od 512 KB (uputstvo osveženo 23. novembra
+2026); <strong>geos65</strong>, nativni MEGA65 GEOS „6.0” u ranoj beti
+(Falk Rehwagen, na rekonstruisanom kodu)</td>
+<td>Cilj: GEOS u visokim rezolucijama i na svakom MEGA65 drajvu (SD,
+disketa, serijski); puna boja je dodatni cilj</td>
+</tr>
+<tr class="odd">
+<td><strong>C64 Ultimate</strong></td>
+<td>Commodore (nova firma), 2025, FPGA na osnovu Ultimate 64 (Gideon
+Zweijtzer)</td>
+<td>16 MB RAM-a koji može da radi kao REU, HDMI, Wi-Fi, Ethernet, USB;
+GEOS u paketu kroz <strong>planirano</strong> ažuriranje firmvera
+(proveriti kad izađe)</td>
+</tr>
+<tr class="even">
+<td><strong>GeoUltra</strong> 0.1 pregled</td>
+<td>Xander Mol, Ultimate 64, planiran GPLv3, 2026.</td>
+<td>Sistem kompatibilan sa GEOS-om napisan od nule: pali se sa kertridža
+u REU, menadžer fajlova u dva panela za USB i SD, pretvara GEOS fajlove
+u <code>.cvt</code> pri kopiranju napolje i nazad pri kopiranju unutra,
+ljuska sa cevima. Još se ne može preuzeti</td>
+</tr>
+<tr class="odd">
+<td><strong>TeensyROM 0.9.1</strong></td>
+<td>10. decembar 2026.</td>
+<td>GEOS 64 i GEOS 128 sa D81 slike bez disk jedinice, USB miš i
+emulacija GeoRAM-a</td>
+</tr>
+</tbody>
+</table>
+<p>Rečima: GEOS je ponovo živ jer novi Commodore hardver (C64 Ultimate,
+Ultimate 64, MEGA65, TeensyROM) daje ono što mu je uvek falilo: puno
+RAM-a, brzo skladište i pravi miš. PC linija živi kao FreeGEOS pod
+Apache-2.0, koji Neo sme da isporuči.</p>
+<h2 id="2-šta-neo-već-ima-od-geos-a-ne-računa-se-ponovo">2. Šta Neo već
+ima od GEOS-a (ne računa se ponovo)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Iz GEOS-a</th>
+<th>U Neu</th>
+<th>Korak</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GEOS izgled (1 bit ili 4 boje, šare, strane fajlova, mali font)</td>
+<td>GEOS izgled u fajlu teme (<a href="THEMES.sr.html">THEMES.sr.md</a>,
+O1 do O6)</td>
+<td>307</td>
+</tr>
+<tr class="even">
+<td>Ceo sto na vrlo malo memorije</td>
+<td>GEOS izgled „namerno lagan” (O5) i budžet memorije stola</td>
+<td>307</td>
+</tr>
+<tr class="odd">
+<td>geoSpell</td>
+<td>Pravopis u svakom polju za tekst, srpski u oba pisma</td>
+<td>759</td>
+</tr>
+<tr class="even">
+<td>RAM disk u REU</td>
+<td><code>RAD:</code> i <code>TEMP:</code></td>
+<td>urađeno</td>
+</tr>
+<tr class="odd">
+<td>Više zadataka (MegaPatch menadžer zadataka)</td>
+<td>Neo je višezadaćni od početka; Domar</td>
+<td>urađeno</td>
+</tr>
+<tr class="even">
+<td>Klipbord</td>
+<td>Isečci (istorija klipborda)</td>
+<td>218</td>
+</tr>
+<tr class="odd">
+<td>Jedna kancelarija: pisanje, tabele, crtanje</td>
+<td>Pero, Abakus, Platno</td>
+<td>plan</td>
+</tr>
+<tr class="even">
+<td>GEOS na telefonu (Nokia 9000)</td>
+<td>NBPOS na telefonima</td>
+<td>1.2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-predlog-dvanaest-ideja">3. Predlog: dvanaest ideja</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Ideja</th>
+<th>Izvor</th>
+<th>Šta radi u Neu</th>
+<th>Platforma</th>
+<th>Neo verzija</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G1</td>
+<td><strong>Albumi isečaka</strong> u Isečcima</td>
+<td>Dodaci stola Photo Manager i Text Manager</td>
+<td>Imenovani albumi slika i teksta koji preživljavaju restart; listaš
+ih stranu po stranu i ubaciš bilo koju stranu u bilo koji program</td>
+<td>C64, 1986.</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>G2</td>
+<td><strong>Dodaci stola u svakom programu</strong></td>
+<td>GEOS dodaci stola (Calculator, Note Pad, Alarm Clock, Preference
+Manager)</td>
+<td>Krajnji levi meni svakog programa (GEOS meni) otvara Kalkulator,
+Beleške, Sat i alarm, Isečke i Prefs kao male prozore preko programa,
+bez izlaska iz njega</td>
+<td>C64, 1986; Macintosh, 1984.</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>G3</td>
+<td><strong>Spajanje pošte</strong> u Peru i Pismu</td>
+<td>geoMerge, geoLabel, geoDex</td>
+<td>Pismo, nalepnice ili koverte popunjeni iz Abakus tabele, Kolekcije
+ili adresara; štampaj ili pošalji svako kao mejl</td>
+<td>C64, 1987. do 1988. (za proveru)</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>G4</td>
+<td><strong>Editor bitmap fontova</strong> u Theme SDK-u</td>
+<td>geoFont</td>
+<td>Crtanje piksel fontova za teme (GEOS, ICE, Spectrum izgled), proba
+na uzorku teksta, snimanje u <code>FONTS:</code></td>
+<td>C64, 1987. (za proveru)</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>G5</td>
+<td><strong>Nivoi korisnika</strong> u svakom programu</td>
+<td>Nivoi korisnika u GeoWorks Ensemble 2.0</td>
+<td>Opcije › Nivo: Početni, Srednji, Napredni; meniji pokazuju manje ili
+više stavki; vezano za profile dete, obično i pro</td>
+<td>PC, 1993. (za proveru)</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>G6</td>
+<td><strong>Commodore 64 kutija</strong> u Arkadi, sa GEOS
+čarobnjakom</td>
+<td>GEOS na C64 i C64 Ultimate</td>
+<td>VICE u Arkadi kao Spectrum kutija; čarobnjak stavlja miš 1351 na
+pravi miš, REU od 16 MB i tvoje sopstvene GEOS disk slike</td>
+<td>C64, 1986; C64 Ultimate, 2025.</td>
+<td>1.2</td>
+</tr>
+<tr class="odd">
+<td>G7</td>
+<td><strong>Most do pravog Commodore-a</strong> u Ormaru</td>
+<td>GeoUltra, GDOS64, mrežni alati Ultimate-a i MEGA65</td>
+<td>D64, D71 i D81 slike otvaraju se kao fascikle; GEOS fajlovi čuvaju
+svoje podatke kroz <code>.cvt</code> pretvaranje; slanje fajlova na C64
+Ultimate, Ultimate 64 ili MEGA65 u lokalnoj mreži</td>
+<td>C64 Ultimate, Ultimate 64, MEGA65, 2025. i 2026.</td>
+<td>1.2</td>
+</tr>
+<tr class="even">
+<td>G8</td>
+<td><strong>Otvaranje GEOS dokumenata</strong></td>
+<td>Formati geoWrite, geoPaint, Photo Scrap (iz rekonstruisanog koda i
+njegove dokumentacije)</td>
+<td>Pero otvara geoWrite tekst, Album i NeoPhoto otvaraju geoPaint slike
+i isečke; <em>Pretvori u…</em> ODT, Markdown, PNG</td>
+<td>C64 i C128, 1986. do 1988.</td>
+<td>1.2</td>
+</tr>
+<tr class="odd">
+<td>G9</td>
+<td><strong>Režim Strana</strong> u Peru</td>
+<td>geoPublish; GeoWrite u Ensemble-u</td>
+<td>Glavne strane, okviri teksta povezani kroz kolone i strane, tekst
+teče oko slika; šabloni za školske novine, letak i bilten kluba</td>
+<td>C64, 1987; PC, 1990.</td>
+<td>1.3</td>
+</tr>
+<tr class="even">
+<td>G10</td>
+<td><strong>Nacrtaj svoju formu</strong> u Kolekciji</td>
+<td>geoFile</td>
+<td>Nacrtaš karticu (polja, natpisi, okviri), pa popunjavaš zapise;
+tražiš tako što popuniš istu karticu</td>
+<td>C64, 1987. (za proveru)</td>
+<td>1.3</td>
+</tr>
+<tr class="odd">
+<td>G11</td>
+<td><strong>Bilo koji uređaj kao pokazivač</strong> u Prefs</td>
+<td>GEOS ulazni drajveri (miš 1351, džojstik, svetlosna olovka,
+KoalaPad)</td>
+<td>Prefs › Pokazivač: miš, gejmped ili džojstik, grafička tabla, dodir;
+menja se bez restarta, jedan drajver po uređaju u
+<code>DEVS:</code></td>
+<td>C64, 1986.</td>
+<td>1.3</td>
+</tr>
+<tr class="even">
+<td>G12</td>
+<td><strong>FreeGEOS u Arkadi</strong></td>
+<td>FreeGEOS (izvorni kod Breadbox Ensemble 4.13), Apache-2.0</td>
+<td>Opcioni paket: PC GEOS kancelarija u DOSBox-u, spremna za pokretanje
+iz Arkade, sa Neo srpskim prevodom poslatim upstream</td>
+<td>PC, 1990. do 2026.</td>
+<td>1.3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="inspired-by-i-srpski-ugao-ideju-po-ideju">Inspired by i srpski
+ugao, ideju po ideju</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Neo program, meni, Neo DOS</th>
+<th>Inspired by (izvor, platforma, godina)</th>
+<th>Srpski ugao</th>
+<th>Oko</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G1</td>
+<td>Isečci › Albumi; <code>CLIPS ALBUM</code></td>
+<td>Photo Manager, Text Manager (Berkeley Softworks, Commodore 64,
+1986)</td>
+<td>Album „Moji isečci” spreman sa ćiriličnim i latiničnim uzorkom
+teksta, da korisnik vidi da se oba pisma kopiraju čisto</td>
+<td>0,5 č-m</td>
+</tr>
+<tr class="even">
+<td>G2</td>
+<td>Krajnji levi meni svakog programa › Dodaci stola;
+<code>ACCESSORY &lt;ime&gt;</code></td>
+<td>GEOS dodaci stola (Berkeley Softworks, Commodore 64, 1986);
+Macintosh desk accessories (Apple, 1984)</td>
+<td>Kalkulator sa srpskim formatom brojeva (decimalni zarez, 1.234,56),
+Sat sa srpskim praznicima u oba kalendara (gregorijanski i julijanski
+datumi pravoslavnih praznika)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="odd">
+<td>G3</td>
+<td>Pero › Alati › Spajanje pošte, Pismo › Novo › Serija;
+<code>MERGE</code></td>
+<td>geoMerge i geoLabel (Berkeley Softworks, Commodore 64, 1987. do
+1988, za proveru); geoDex (1987)</td>
+<td>Srpski redosled adrese i poštanski brojevi Pošte Srbije, koverte C5
+i DL, vokativ u pozdravu (<em>Poštovani Marko</em>, <em>Poštovana
+Jelena</em>)</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="even">
+<td>G4</td>
+<td>Theme SDK › Fontovi › Bitmap editor; <code>FONTEDIT</code></td>
+<td>geoFont (Berkeley Softworks, Commodore 64, 1987, za proveru)</td>
+<td>Crtanje srpskih kurzivnih oblika б, г, д, п, т (razlikuju se od
+ruskog kurziva); Neo bitmap font je danas samo uspravan (korak 374)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="odd">
+<td>G5</td>
+<td>Opcije › Nivo u svakom programu, Prefs › Profili;
+<code>LEVEL</code></td>
+<td>Nivoi korisnika u GeoWorks Ensemble 2.0 (GeoWorks, PC, 1993,
+proveriti u priručniku)</td>
+<td>Početni nivo za školarce podrazumevano na srpskoj ćirilici, kao
+prvom pismu koje se uči u srpskim školama</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="even">
+<td>G6</td>
+<td>Arkada › Commodore 64 kutija, čarobnjak GEOS;
+<code>C64BOX</code></td>
+<td>GEOS 64 (Berkeley Softworks, Commodore 64, 1986); C64 Ultimate
+(Commodore, 2025); VICE (VICE tim, GPL-2.0, od 1993)</td>
+<td>C64 je bio jedan od najraširenijih kućnih računara u Jugoslaviji
+1980-ih; kutija i čarobnjak govore srpski, a napomena „Galaksija u
+susedstvu” vodi do Galaksija kutije ako je Arkada dobije</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>G7</td>
+<td>Ormar › Disk slike, Ormar › Pošalji na › Commodore;
+<code>SEND C64:</code></td>
+<td>GeoUltra (Xander Mol, Ultimate 64, 2026); GDOS64 (Markus Kanet,
+Commodore 64, 2026); mrežni alati MEGA65 (MEGA65 tim, 2020-e, za
+proveru)</td>
+<td>Strane Pomoći na srpskom za lokalne Commodore klubove i vlasnike;
+imena fajlova sa č, ć, š, ž, đ pretvaraju se u imena bezbedna za PETSCII
+po jednom jasnom pravilu (č → c i tako dalje), prikazanom pre
+slanja</td>
+<td>2 č-m</td>
+</tr>
+<tr class="even">
+<td>G8</td>
+<td>Pero i Album › Otvori, <em>Pretvori u…</em>;
+<code>CONVERT &lt;fajl&gt; TO odt</code></td>
+<td>geoWrite i geoPaint (Berkeley Softworks, Commodore 64, 1986);
+mist64/geos (Michael Steil, 2016)</td>
+<td>Stara klupska pisma, školski radovi i crteži iz doba časopisa
+jugoslovenskih C64 vlasnika vraćaju se kao ODT i PNG; tekst pisan
+lokalnim YU skupovima znakova mapira se u Unicode gde je skup poznat (za
+proveru po skupu)</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>G9</td>
+<td>Pero › Prikaz › Strana; <code>QUILL PAGE</code></td>
+<td>geoPublish (Berkeley Softworks, Commodore 64, 1987); GeoWrite
+(GeoWorks Ensemble, PC, 1990)</td>
+<td>Šablon školskih novina na ćirilici i latinici, u duhu zidnih i
+razrednih novina srpskih škola; bilten kluba u duhu strana <em>Sveta
+kompjutera</em> (od 1984), naš crtež, bez kopirane grafike</td>
+<td>3 č-m</td>
+</tr>
+<tr class="even">
+<td>G10</td>
+<td>Kolekcija › Novo › Sopstvena forma; <code>FORM</code></td>
+<td>geoFile (Berkeley Softworks, Commodore 64, 1987, za proveru)</td>
+<td>Gotove forme: kartica školske biblioteke, spisak zimnice, spisak
+članova kluba; imena polja na srpskom, ređanje po srpskoj azbuci (а б в
+г д ђ…) i abecedi (dž, lj, nj kao slova)</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>G11</td>
+<td>Prefs › Pokazivač; <code>POINTER &lt;uređaj&gt;</code></td>
+<td>GEOS ulazni drajveri (Berkeley Softworks, Commodore 64, 1986)</td>
+<td>Učionice sa jeftinim gejmpedima umesto miševa; tekstovi Prefs-a u
+oba pisma</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>G12</td>
+<td>Arkada › Klasici kancelarije › FreeGEOS;
+<code>ARCADE FREEGEOS</code></td>
+<td>FreeGEOS (bluewaysw, Apache-2.0, od 2016); Breadbox Ensemble
+(Breadbox, PC, 2001. do 2009); GeoWorks Ensemble (GeoWorks, PC,
+1990)</td>
+<td>Neo srpski prevod FreeGEOS-a ide upstream po pravilu o upstream-u
+(korak 787)</td>
+<td>1 č-m</td>
+</tr>
+</tbody>
+</table>
+<p>Ukupno oko <strong>17 č-m</strong>: 1.1 = 5,5 č-m (G1 do G5), 1.2 = 5
+č-m (G6 do G8), 1.3 = 6,5 č-m (G9 do G12). 1.2 je skoro puna (oko 250
+č-m), pa tamo idu samo tri ideje za vlasnike Commodore-a; režim Strana,
+sopstvene forme, uređaji za pokazivač i FreeGEOS idu u 1.3. Ništa ne ide
+u 1.0: GEOS izgled (307) i pravopis (759) su već tamo.</p>
+<h2 id="4-inspired-by-za-vlasnike-commodore-a">4. Inspired by: za
+vlasnike Commodore-a</h2>
+<p>Spisak koji se dodaje na <em>Inspired by</em> strane i u Commodore
+deo <a href="COMING-FROM.sr.html">COMING-FROM.sr.md</a> kad vlasnik
+izabere ideje.</p>
+<ul>
+<li><strong>GEOS 64</strong>: Berkeley Softworks, Commodore 64, 1986.
+(2.0 1988). Ideje G1, G2, G6, G11 i GEOS izgled (307).</li>
+<li><strong>GEOS 128</strong>: Berkeley Softworks, Commodore 128, 1987.
+Sto u 80 kolona.</li>
+<li><strong>geoWrite i geoPaint</strong>: Berkeley Softworks, Commodore
+64, 1986. Ideja G8.</li>
+<li><strong>geoPublish</strong>: Berkeley Softworks, Commodore 64, 1987.
+Ideja G9.</li>
+<li><strong>geoFile</strong>: Berkeley Softworks, Commodore 64, 1987.
+(za proveru). Ideja G10.</li>
+<li><strong>geoMerge, geoLabel, geoDex</strong>: Berkeley Softworks,
+Commodore 64, 1987. do 1988. (za proveru). Ideja G3.</li>
+<li><strong>geoFont</strong>: Berkeley Softworks, Commodore 64, 1987.
+(za proveru). Ideja G4.</li>
+<li><strong>geoSpell</strong>: Berkeley Softworks, Commodore 64. Već u
+Neu kao korak 759.</li>
+<li><strong>GeoWorks Ensemble</strong>: GeoWorks, PC, 1990; nivoi
+korisnika u 2.0, 1993. (za proveru). Ideje G5, G9, G12.</li>
+<li><strong>FreeGEOS</strong>: bluewaysw, Apache-2.0, od 2016. Ideja
+G12.</li>
+<li><strong>Rekonstruisan kod GEOS 2.0</strong>: Maciej Witkowiak i
+Michael Steil, Commodore 64 i 128, 2015. i 2016. Ideja G8.</li>
+<li><strong>MegaPatch 3 i GDOS64</strong>: Markus Kanet, Commodore 64,
+2018. i 2026. Ideja G7.</li>
+<li><strong>geos65</strong>: Falk Rehwagen, MEGA65, beta. Ideja G7.</li>
+<li><strong>GeoUltra</strong>: Xander Mol, Ultimate 64, 2026. (pregled).
+Ideja G7.</li>
+<li><strong>C64 Ultimate</strong>: Commodore, 2025. Ideje G6 i G7.</li>
+<li><strong>TeensyROM 0.9.1</strong>: TeensyROM, Commodore 64 i 128,
+decembar 2026. GEOS bez disk jedinice i sa USB mišem, uzor za čarobnjak
+iz G6.</li>
+</ul>
+<h2 id="5-brojevi-koraka-usvojeno">5. Brojevi koraka (usvojeno)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Ideja</th>
+<th>Verzija</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1066</td>
+<td>G1 Albumi isečaka u Isečcima</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>1067</td>
+<td>G2 Dodaci stola u svakom programu</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>1068</td>
+<td>G3 Spajanje pošte u Peru i Pismu</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>1069</td>
+<td>G4 Editor bitmap fontova u Theme SDK-u</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>1070</td>
+<td>G5 Nivoi korisnika u svakom programu</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>1071</td>
+<td>G6 Commodore 64 kutija sa GEOS čarobnjakom</td>
+<td>1.2</td>
+</tr>
+<tr class="odd">
+<td>1072</td>
+<td>G7 Most do pravog Commodore-a u Ormaru</td>
+<td>1.2</td>
+</tr>
+<tr class="even">
+<td>1073</td>
+<td>G8 Otvaranje GEOS dokumenata</td>
+<td>1.2</td>
+</tr>
+<tr class="odd">
+<td>1074</td>
+<td>G9 Režim Strana u Peru</td>
+<td>1.3</td>
+</tr>
+<tr class="even">
+<td>1075</td>
+<td>G10 Nacrtaj svoju formu u Kolekciji</td>
+<td>1.3</td>
+</tr>
+<tr class="odd">
+<td>1076</td>
+<td>G11 Bilo koji uređaj kao pokazivač</td>
+<td>1.3</td>
+</tr>
+<tr class="even">
+<td>1077</td>
+<td>G12 FreeGEOS u Arkadi</td>
+<td>1.3</td>
+</tr>
+<tr class="odd">
+<td>1078</td>
+<td>Promocija za vlasnike Commodore-a: materijal (odeljak 7)</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>1079</td>
+<td>Promocija za vlasnike Commodore-a: objava (odeljak 7)</td>
+<td>1.2</td>
+</tr>
+</tbody>
+</table>
+<p>Veličine: 1.1 = 6 č-m, 1.2 = 5,25 č-m, 1.3 = 6,5 č-m, ukupno oko
+<strong>17,75 č-m</strong>.</p>
+<h2 id="6-otvorena-pitanja">6. Otvorena pitanja</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Pitanje</th>
+<th>Predlog</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1</td>
+<td>Sam GEOS nije slobodan softver. Sme li Neo da ga isporuči?</td>
+<td>Ne. Isporučuju se samo VICE (GPL) i FreeGEOS (Apache-2.0); korisnik
+donosi svoje GEOS 64 diskove, kao kod TeensyROM-a i GeoUltra-e</td>
+</tr>
+<tr class="even">
+<td>P2</td>
+<td>Da li je firmver C64 Ultimate-a dovoljno otvoren za G7?</td>
+<td>Koristiti samo dokumentovane mrežne funkcije svakog firmvera,
+proveriti ih kad G7 krene, i držati MEGA65 i Ultimate 64 kao prve
+ciljeve ako C64 Ultimate ostane zatvoren</td>
+</tr>
+<tr class="odd">
+<td>P3</td>
+<td>Godine označene <em>za proveru</em></td>
+<td>Proveriti u originalnim priručnicima pre nego što išta ode u
+promociju</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-plan-promocije-za-vlasnike-commodore-a-koraci-1078-i-1079">7.
+Plan promocije za vlasnike Commodore-a (koraci 1078 i 1079)</h2>
+<p>Deo Neo plana promocije od 10. decembra 2026: ništa se ne objavljuje
+ni na jednom kanalu bez vlasnikovog odobrenja za taj kanal, i svaka
+tvrdnja kaže šta je u ISO-u danas, a šta stiže.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Faza</th>
+<th>Kada</th>
+<th>Šta</th>
+<th>Gde</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0. Tiho</td>
+<td>sada, do 1.1</td>
+<td>Samo GEOS izgled (307) i postojeći retro izgledi na snimcima; nema
+Commodore tvrdnji pre nego što nešto izađe</td>
+<td>devlog kanali koji su već u planu (GitHub, Telegram, Odysee)</td>
+</tr>
+<tr class="even">
+<td>1. Materijal (1078)</td>
+<td>uz izdanje 1.1</td>
+<td>Strana <em>Neo za vlasnike Commodore-a</em> (SR i EN), PDF od 2
+strane, video od oko jednog minuta, napravljeni kao <em>Šta NBPOS duguje
+klasicima</em>: svaka funkcija označena <em>u ISO-u danas</em> ili
+<em>stiže u 1.2</em>; samo pravi snimci, ilustracije označene kao
+ilustracije</td>
+<td>repozitorijum <code>docs/html</code>, Neo folder, fajlovi
+projekta</td>
+</tr>
+<tr class="odd">
+<td>2. Objava (1079)</td>
+<td>uz izdanje 1.2, kad 1071 do 1073 rade na pravom PC-ju</td>
+<td>Jedna objava po zajednici, na njenom jeziku, sa videom i kratkim
+spiskom <em>šta radi danas</em></td>
+<td>Commodore i GEOS forumi (na primer Lemon64, Forum64, GEOS tabla na
+8bitboyz, za proveru), MEGA65 i Ultimate 64 zajednice, Commodore
+subrediti, srpske retro grupe i <em>Svet kompjutera</em></td>
+</tr>
+<tr class="even">
+<td>3. Zahvalnost</td>
+<td>posle faze 2</td>
+<td>Prvo pitati vlasnika, pa zahvaliti i dati linkove ljudima čiji je
+rad inspirisao korake (GDOS64, GeoUltra, geos65, FreeGEOS) i ponuditi
+Neo srpske prevode upstream gde ih žele</td>
+<td>njihovi kanali, samo uz vlasnikovo odobrenje</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Poruka.</strong> SR: <em>„Neo za vlasnike Commodore-a: GEOS
+navike na savremenom PC-ju i most do tvog C64 Ultimate-a i MEGA65.”</em>
+EN: <em>"Neo for Commodore owners: GEOS habits on a modern PC, and a
+bridge to your C64 Ultimate and MEGA65."</em> Uz nju, tri promo parole
+uobičajenim redom.</p>
+<p><strong>Pravila za ovu publiku.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Pravilo</th>
+<th>Zašto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><em>Commodore</em>, <em>C64 Ultimate</em>, <em>MEGA65</em>,
+<em>Ultimate 64</em> i <em>GEOS</em> su imena njihovih vlasnika; bez
+njihovih logotipa, uz kratku napomenu o žigovima na svakoj strani i u
+videu</td>
+<td>nisu naši</td>
+</tr>
+<tr class="even">
+<td>Nikad ne reći da Neo isporučuje GEOS; reći <em>donesi svoje GEOS
+diskove</em></td>
+<td>pravi GEOS nije slobodan softver</td>
+</tr>
+<tr class="odd">
+<td>Nijedna tvrdnja o firmveru C64 Ultimate-a pre nego što se 1072
+testira na njemu</td>
+<td>njegove mrežne funkcije su još za proveru</td>
+</tr>
+<tr class="even">
+<td>Šale samo o obećanjima naspram proizvoda, nikad o osobi (pravilo
+tona za Commodore USA)</td>
+<td>Neo Zen pravilo tona</td>
+</tr>
+<tr class="odd">
+<td>Odmah reći da je Neo kod pisan uz pomoć AI-ja</td>
+<td>pravilo iskrenosti iz plana promocije</td>
+</tr>
+<tr class="even">
+<td>Srpski ugao: C64 u Jugoslaviji 1980-ih, ćirilica i latinica u svakom
+kompletu snimaka, Galaksija samo kao istorija pored C64, nikad kao
+naslednik</td>
+<td>pravilo o Galaksiji iz plana promocije</td>
+</tr>
+</tbody>
+</table>
+<h2 id="izvori">Izvori</h2>
+<ul>
+<li><a
+href="https://en.wikipedia.org/wiki/GEOS_(8-bit_operating_system)">GEOS
+(8-bit operating system), Wikipedia</a></li>
+<li><a
+href="https://en.wikipedia.org/wiki/GEOS_(16-bit_operating_system)">GEOS
+(16-bit operating system), Wikipedia</a></li>
+<li><a href="https://github.com/mist64/geos">mist64/geos, rekonstruisan
+kod GEOS 2.0</a></li>
+<li><a href="https://github.com/bluewaysw/pcgeos">bluewaysw/pcgeos,
+FreeGEOS</a></li>
+<li><a
+href="https://github.com/dfernande132/geos65">dfernande132/geos65, GEOS
+za MEGA65</a></li>
+<li><a
+href="https://kugelblitz360.github.io/C64MEGA65DOCS/geos-on-the-mega65-c64-core.html">GEOS
+na MEGA65 C64 jezgru</a></li>
+<li><a
+href="https://forums.atariage.com/topic/284853-kanet-updates-geos-megapatch-geodos-64-geoconvert/">Kanet
+updates GEOS MegaPatch, AtariAge</a></li>
+<li><a
+href="https://8bitboyz.com/messageboards/geos/gdos64-v-99-teaser-first-boot-on-my-ultimate-64-cmd-hdd-setup/">GDOS64
+v.99 teaser, 8bitboyz</a></li>
+<li><a
+href="https://theoasisbbs.com/geoultra-0-1-previews-a-geos-compatible-system-for-the-ultimate-64/">GeoUltra
+0.1 pregled, The Oasis BBS</a></li>
+<li><a
+href="https://theoasisbbs.com/teensyrom-0-9-1-adds-geos-and-expands-c128-support/">TeensyROM
+0.9.1 dodaje GEOS, The Oasis BBS</a></li>
+<li><a
+href="https://www.hackster.io/news/keeping-up-with-the-commodore-a-hands-on-review-of-the-commodore-64-ultimate-235da0c5e23a">Commodore
+64 Ultimate prikaz, Hackster.io</a></li>
+</ul>
+</body>
+</html>

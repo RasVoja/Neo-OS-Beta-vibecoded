@@ -371,6 +371,22 @@ impl Ntfs {
         Ok(out)
     }
 
+    /// The names in one directory (directories end in "/"), for COMEOVER
+    /// WINDOWS (step 1353): a Windows disk's whole listing stops at
+    /// MAX_LIST long before `Users/<name>/Documents/`.
+    pub fn list_dir(&self, path: &str) -> Result<Vec<String>, &'static str> {
+        let (n, dir) = self.lookup(path)?;
+        if !dir {
+            return Err("not a directory");
+        }
+        Ok(self
+            .children(n)?
+            .into_iter()
+            .filter(|c| !c.0.starts_with('$') && c.0 != ".")
+            .map(|(name, _, d)| if d { alloc::format!("{}/", name) } else { name })
+            .collect())
+    }
+
     fn lookup(&self, path: &str) -> Result<(u64, bool), &'static str> {
         let mut n = ROOT;
         let mut dir = true;

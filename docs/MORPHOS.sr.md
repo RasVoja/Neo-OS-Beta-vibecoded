@@ -2,7 +2,7 @@
 
 [English](MORPHOS.md) · **Srpski** · Plan, 28. novembar 2026; deo MorphOS 3.x i BasicWorks dodat 16. decembra 2026.
 
-**MorphOS** (prva javna izdanja od 2000, redovna izdanja od 2002. na PowerPC Mac-ovima i Pegasos pločama) je sistem u Amiga duhu koji je sačuvao Amiga osećaj i učinio ga brzim i modernim: radna površina *Ambient*, MUI programi, brzo pokretanje i miran, dosledan izgled. NBPOS već mnogo uzima od Amige ([AMIGA.sr.md](AMIGA.sr.md)); ova strana navodi sedam svakodnevnih pogodnosti koje korisnici MorphOS-a vole. Sve ovde je **[lite]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
+**MorphOS** (prva javna izdanja od 2000, redovna izdanja od 2002. na PowerPC Mac-ovima i Pegasos pločama) je sistem u Amiga duhu koji je sačuvao Amiga osećaj i učinio ga brzim i modernim: radna površina *Ambient*, MUI programi, brzo pokretanje i miran, dosledan izgled. NBPOS već mnogo uzima od Amige ([AMIGA.sr.md](AMIGA.sr.md)); ova strana navodi sedam svakodnevnih pogodnosti koje korisnici MorphOS-a vole. Sve ovde je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
 
 Zasluge navodimo što poštenije možemo. Gde detalj iz MorphOS originala još treba proveriti na pravoj MorphOS mašini, red to i kaže; ispravke su dobrodošle kao issue.
 
@@ -29,18 +29,18 @@ Posle koraka 214 ([MAP.sr.md](MAP.sr.md)):
 | Korak | Posao |
 | --- | --- |
 | 215 | Montiranje slike desnim klikom: čitač ISO 9660 i UDF u Tvrđavi (samo za čitanje), loop montiranje u Linux kutiji, *Montiraj* i *Izbaci* u Ormaru Pro i Neo DOS-u (`MOUNT`, `EJECT`) |
-| 216 | Traka putanje u Ormaru Pro, sa spuštanjem za premeštanje i menijima suseda |
+| 216 | Traka putanje u Ormaru Pro, sa spuštanjem za premeštanje i menijima suseda; **prvi deo kodiran** (runda 13, 24. decembar 2026: `PUTANJA`, REAL-PC-TEST 4ch) |
 | 217 | Meniji na dugmićima svakog Neo Kit prozora; isti meni na naslovnoj traci |
 | 218 | Isečci: istorija ostave na Traci, kačenje, izuzimanje Ključara, pravilo Dečje sobe |
 | 219 | Emulacija u prozoru: režim prozora i oštro uvećanje piksela za svaki emulator u Arkadi, Neo + Enter |
-| 220 | Arkada čarobnjak za Amigu: nalaženje ROM-ova (Amiga Forever, AROS ROM), podešavanje Workbench-a sa korisnikovih diskova, uvoz WHDLoad foldera, jedna kutija u Arkadi |
+| 220 | Arkada čarobnjak za Amigu: nalaženje ROM-ova (Amiga Forever, AROS ROM), podešavanje Workbench-a sa korisnikovih diskova, uvoz WHDLoad foldera, jedna kutija u Arkadi; **prvi deo kodiran** (runda 13, 24. decembar 2026: `AMIGA ROMS`, REAL-PC-TEST 4ch) |
 | 221 | Disk kao fajl: sirove slike u `DEVS:Diskovi/` iza Brave, rezervna kopija i vraćanje uz potvrdu sa imenom diska |
 
 Oko **9 čovek-meseci**: montiranje slika 1,5, traka putanje 0,5, meniji na dugmićima 1, Isečci 1, emulacija u prozoru 1, čarobnjak za Amigu 2,5, disk kao fajl 1,5. Svaki korak sa testom pokretanja ili testom snimka ekrana.
 
 ## Drugi Amiga putevi: p.OS, Amithlon i Amiga Anywhere (dodato 29. novembra 2026)
 
-MorphOS je bio jedan od nekoliko pokušaja oko 2000. da se Amiga ponese dalje. Tri druga nisu uspela kao proizvodi, ali su ostavila dobre ideje. NBPOS od svakog uzima po jednu konkretnu stvar. Sve tri su **[lite]**.
+MorphOS je bio jedan od nekoliko pokušaja oko 2000. da se Amiga ponese dalje. Tri druga nisu uspela kao proizvodi, ali su ostavila dobre ideje. NBPOS od svakog uzima po jednu konkretnu stvar. Sve tri su **[1.0]**.
 
 ### p.OS (proDAD, 1996 do 1998)
 

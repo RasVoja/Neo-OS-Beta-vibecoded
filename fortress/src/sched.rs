@@ -33,6 +33,8 @@ pub enum State {
     Sleeping(u64),
     /// Parked until `unpark`.
     Blocked,
+    /// Parked until `unpark` or the given tick, whichever comes first.
+    BlockedUntil(u64),
     Dead,
 }
 
@@ -56,6 +58,9 @@ struct Thread {
     break_pending: bool,
     /// PAUSE n (step 207): it does not run until RESUME n.
     paused: bool,
+    /// The thread's SSE registers while another runs (step 1255: programs
+    /// may use SSE2; the kernel never touches them).
+    fpu: Box<arch::FpuState>,
 }
 
 struct Scheduler {
@@ -89,6 +94,7 @@ pub fn init() {
         born: 0,
         break_pending: false,
         paused: false,
+        fpu: arch::FpuState::boxed(),
     });
     *SCHED.lock() = Some(Scheduler {
         threads: alloc::vec![boot],
@@ -147,6 +153,7 @@ fn spawn_inner(name: &'static str, entry: fn(), process: Option<Box<Process>>) -
         born: TICKS.load(Ordering::Relaxed),
         break_pending: false,
         paused: false,
+        fpu: arch::FpuState::boxed(),
     }));
     id
 }
@@ -193,13 +200,37 @@ pub fn park() {
     end_if_broken();
 }
 
+/// Like `park`, but returns after `ticks` timer ticks at the latest, so a
+/// wake-up that never comes (a lost interrupt) only delays the caller.
+pub fn park_for(ticks: u64) {
+    let irq = arch::irq_save();
+    let block = {
+        let mut guard = SCHED.lock();
+        let s = guard.as_mut().expect("scheduler not started");
+        let cur = s.current;
+        let t = &mut s.threads[cur];
+        if t.unpark_pending {
+            t.unpark_pending = false;
+            false
+        } else {
+            t.state = State::BlockedUntil(TICKS.load(Ordering::Relaxed) + ticks.max(1));
+            true
+        }
+    };
+    if block {
+        schedule();
+    }
+    arch::irq_restore(irq);
+    end_if_broken();
+}
+
 /// Wakes a parked thread, or makes its next `park` return at once.
 pub fn unpark(id: u64) {
     let mut guard = SCHED.lock();
     let Some(s) = guard.as_mut() else { return };
     if let Some(t) = s.threads.iter_mut().find(|t| t.id == id) {
         match t.state {
-            State::Blocked => t.state = State::Ready,
+            State::Blocked | State::BlockedUntil(_) => t.state = State::Ready,
             State::Dead => {}
             _ => t.unpark_pending = true,
         }
@@ -245,7 +276,7 @@ pub fn timer_tick() {
             Some(s) => {
                 let mut woke = false;
                 for t in s.threads.iter_mut() {
-                    if let State::Sleeping(until) = t.state {
+                    if let State::Sleeping(until) | State::BlockedUntil(until) = t.state {
                         if until <= now {
                             t.state = State::Ready;
                             woke = true;
@@ -265,6 +296,9 @@ pub fn timer_tick() {
             None => false,
         }
     };
+    // A game's sound that has played stops (step 797).
+    #[cfg(target_arch = "x86_64")]
+    crate::hda::tick(now);
     // The state snapshot's beat (step 698), on the x86_64 timer.
     #[cfg(target_arch = "x86_64")]
     {
@@ -281,7 +315,7 @@ pub fn timer_tick() {
 /// Picks the next ready thread round-robin and switches to it.
 /// Must be called with interrupts off.
 fn schedule() {
-    let (save, next) = {
+    let save = {
         let mut guard = SCHED.lock();
         let Some(s) = guard.as_mut() else { return };
         s.slice_left = SLICE_TICKS;
@@ -320,13 +354,22 @@ fn schedule() {
             IDLE_RUNS.fetch_add(1, Ordering::Relaxed);
         }
         let save = &mut s.threads[cur].rsp as *mut u64;
+        let save_fpu = &mut *s.threads[cur].fpu as *mut arch::FpuState;
         let t = &s.threads[next];
+        let load_fpu = &*t.fpu as *const arch::FpuState;
         arch::prepare_thread(t.process.as_ref().map(|p| p.root()), t.kstack_top);
-        (save, t.rsp)
+        (save, t.rsp, save_fpu, load_fpu)
     };
+    let (save, next, save_fpu, load_fpu) = (save.0, save.1, save.2, save.3);
     // The thread boxes do not move, so `save` stays valid after unlocking.
     SWITCHES.fetch_add(1, Ordering::Relaxed);
-    unsafe { arch::switch(save, next) };
+    // SAFETY: both areas belong to live threads (boxes that do not move),
+    // interrupts are off here, and the kernel itself never uses SSE, so the
+    // registers hold the current thread's state until they are saved.
+    unsafe {
+        arch::fpu_switch(save_fpu, load_fpu);
+        arch::switch(save, next)
+    };
 }
 
 /// Ids and names of live threads (for diagnostics).
@@ -365,7 +408,7 @@ pub fn listing() -> alloc::string::String {
             State::Ready => "ready",
             State::Running => "running",
             State::Sleeping(_) => "sleeping",
-            State::Blocked => "waiting",
+            State::Blocked | State::BlockedUntil(_) => "waiting",
             State::Dead => "ended",
         };
         let age = now.saturating_sub(t.born).max(1);
@@ -421,7 +464,7 @@ pub fn task_act(id: u64, act: TaskAct) -> alloc::string::String {
             t.break_pending = true;
             t.paused = false;
             // Wake it, so it meets the BREAK at once.
-            if matches!(t.state, State::Blocked | State::Sleeping(_)) {
+            if matches!(t.state, State::Blocked | State::BlockedUntil(_) | State::Sleeping(_)) {
                 t.state = State::Ready;
             }
             t.unpark_pending = true;

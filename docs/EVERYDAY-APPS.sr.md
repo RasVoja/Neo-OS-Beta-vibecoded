@@ -1,6 +1,6 @@
 # Svakodnevni programi: dobre ideje programa koje ljudi vole
 
-[English](EVERYDAY-APPS.md) · **Srpski** · Plan, 28. novembar 2026. · **[lite]**
+[English](EVERYDAY-APPS.md) · **Srpski** · Plan, 28. novembar 2026. · **[1.0]**
 
 Vlasnik je nabrojao programe koje ljudi vole i tražio njihove najbolje ideje u NBPOS-u. Pravilo: uzimamo **ideju**, ne izgled ni ime, gradimo je Neo Kit-om na slobodnom softveru i zadržavamo **prvo bez interneta, bez naloga, bez obaveznog oblaka**. Svaki program ima jednostavno ime i red „zasnovano na” ([APP-NAMES.sr.md](APP-NAMES.sr.md)).
 

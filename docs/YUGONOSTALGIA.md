@@ -1,6 +1,6 @@
 # Yugonostalgia: the look of Yugoslav computers and everyday life
 
-*Planned 3 December 2026. Everything on this page is **[lite]**: it runs on ordinary x86_64 and ARM computers, needs no Neo hardware, and the look is **optional**. The default look stays Neo Silver. Priority: **low** (owner's decision, 30 November 2026). Srpski: [YUGONOSTALGIA.sr.md](YUGONOSTALGIA.sr.md).*
+*Planned 3 December 2026. Everything on this page is **[1.0]**: it runs on ordinary x86_64 and ARM computers, needs no Neo hardware, and the look is **optional**. The default look stays Neo Silver. Priority: **low** (owner's decision, 30 November 2026). Srpski: [YUGONOSTALGIA.sr.md](YUGONOSTALGIA.sr.md).*
 
 **Why** (Vojin, 30 November 2026): the Galaksija, the Yugo, Tito and the self-management slogans did not belong in [Osternostalgie](OSTERNOSTALGIE.md), because Yugoslavia was **not** in the Warsaw Pact or the Eastern Bloc: it was non-aligned, took Western loans and had its own mixed economy with workers' self-management. So it gets a look of its own, with the home computers of the 1980s, the cars, the television and the jokes everyone from the Vardar to Triglav still remembers.
 

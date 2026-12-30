@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Slobodni programi za foto i video koje isporučujemo: dokle da
+ih doteramo</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="slobodni-programi-za-foto-i-video-koje-isporučujemo-dokle-da-ih-doteramo">Slobodni
+programi za foto i video koje isporučujemo: dokle da ih doteramo</h1>
+<p><a href="../html-en/FLOSS-APPS-PROPOSAL.html">English</a> ·
+<strong>Srpski</strong> · Predlog, 23. decembar 2026.</p>
+<p>Vlasnik je pitao (23. decembra 2026): Gramofon, Pero (Quill) i
+DreamCatcher su praktično jedini Neo programi koji koriste sve što OS
+može. Kako slobodni (FLOSS) programi za foto i video koje preuzimamo da
+postanu upotrebljiviji, lakši od originala i da koriste pune mogućnosti
+OS-a? Koliko je to dodatnog posla, može li deo da ode upstream kao
+doprinos a da nama da početnu prednost, i koliko lako dugoročno možemo
+da vučemo njihove apdejte? Da li od 1.3 da razvijamo svoje zamene ili da
+zadržimo princip <em>sve najbolje od otvorenog softvera, sa novim
+idejama</em>? I da li je Neo GUI za LibreOffice već upisan?</p>
+<p><strong>Usvojeno 23. decembra 2026.</strong> Vlasnik: <em>„Zadržati
+princip. Izmeniti da je Pero native aplikacija ali kodirati da već u 1.0
+ima docx i odt podršku. Upisati NeoGUI za Libre Office. I Neo lice.
+Prihvatam sve navedeno, ubaci u korake.”</em> Samo dokumentacija, ništa
+nije kodirano. Svaka količina rada je <strong>procena</strong> (1 č-m =
+160 sati). Radne oznake sada imaju korake u <a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Oznaka</th>
+<th>Korak</th>
+<th>Verzija</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FA-1 do FA-10</td>
+<td>1080 do 1089</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>FA-11 Neo lice za LibreOffice</td>
+<td>1090</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>FA-12 provera „zadrži ili zameni”</td>
+<td>1091</td>
+<td>1.3</td>
+</tr>
+<tr class="even">
+<td>Neo GUI za LibreOffice (nativni office preko LibreOfficeKit-a:
+Abakus, Platno, Pozornica, Arhiva)</td>
+<td>1026 (otvoreni PR #284)</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>Pero DOCX, ODT, RTF (polovina 766 za Pero)</td>
+<td>766, prešao u 1.0</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+<p>Odluke O1 do O5 dole: sve <strong>da</strong>, kako je predloženo; O3
+promenjena: Neo GUI za LibreOffice se takođe upisuje, ne ostavlja za
+kasnije.</p>
+<p>"MindCatcher" iz pitanja čitamo kao <strong>DreamCatcher</strong> (sa
+Mozgom); program MindCatcher ne postoji u dokumentaciji.</p>
+<h2 id="kratak-odgovor">Kratak odgovor</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Pitanje</th>
+<th>Odgovor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Da li je Neo GUI za LibreOffice upisan?</td>
+<td><strong>Delimično, i bez svog koraka.</strong> Vidi odeljak 1</td>
+</tr>
+<tr class="even">
+<td>Mogu li FLOSS programi da koriste pun OS?</td>
+<td>Da, uglavnom <strong>bez diranja njihovog koda</strong>: jedan
+zajednički Neo most plus mali adapter po programu (FA-1 do FA-8)</td>
+</tr>
+<tr class="odd">
+<td>Dodatni posao</td>
+<td>oko <strong>19 č-m</strong> za foto i video programe, plus <strong>3
+č-m</strong> za jeftino Neo lice LibreOffice-a (FA-11); povrh onoga što
+je već planirano (723 do 728, 787, 788, 841 do 851)</td>
+</tr>
+<tr class="even">
+<td>Deo za upstream</td>
+<td>oko <strong>trećine</strong> tog posla može da se vrati: popravke
+automatizacije (D-Bus), srpski prevodi, jezik teksta <code>sr</code>,
+popravke portala i menija, Lua skripte za darktable, mpv skripte</td>
+</tr>
+<tr class="odd">
+<td>Cena vučenja apdejta</td>
+<td>samo sa dodacima oko <strong>2,5 do 3,5 č-m godišnje</strong> za
+svih šest programa; automatski "upstream voz" (FA-10) to smanjuje za oko
+40 %. Fork košta 3 do 5 puta više</td>
+</tr>
+<tr class="even">
+<td>Svoje zamene od 1.3?</td>
+<td><strong>Ne, zadržati princip.</strong> Svoje zamene koštaju oko
+<strong>100 do 200 č-m</strong> i <strong>15 do 30 č-m
+godišnje</strong>, a i dalje bi mogle manje. Pravimo samo svoje
+<em>lice</em> gde je malo (Album, brze izmene), otvoreni <em>motor</em>
+ostaje</td>
+</tr>
+<tr class="odd">
+<td>Ušteđeni sati</td>
+<td>oko <strong>12 500 do 28 500 sati</strong> odmah (78 do 178 č-m) i
+oko <strong>2 000 do 4 300 sati godišnje</strong> posle toga</td>
+</tr>
+<tr class="even">
+<td>Moto</td>
+<td><em><strong>Sve najbolje od otvorenog softvera, sa novim
+idejama.</strong></em> / <em><strong>The best of open source, with new
+ideas.</strong></em> Pored <em>Retro, ali spreman za budućnost</em>, ne
+umesto njega</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-da-li-je-neo-gui-za-libreoffice-upisan">1. Da li je Neo GUI za
+LibreOffice upisan?</h2>
+<p>Provereno u <code>main</code> (84ba1ed, 23. decembar 2026):
+<code>ROADMAP-1.0</code>, <code>ROADMAP-1.3</code>, lista za 1.1
+(<code>neo-1.1/NEO-1.1-kandidati.sr.md</code>), <code>APP-NAMES</code>,
+<code>IN-THE-BOX</code>, <code>UPSTREAM</code>,
+<code>MORPHOS</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Šta</th>
+<th>Gde</th>
+<th>Verzija</th>
+<th>Korak</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Nativni Neo office preko LibreOfficeKit-a</strong>: Pero,
+Abakus, Platno, Pozornica, Arhiva kao Neo Kit programi na LibreOffice
+jezgru (opcija B)</td>
+<td>lista za 1.1, stavka 1; tabela veličina u ROADMAP-1.0, red 1.1
+"dogovoreno bez koraka"</td>
+<td>1.1</td>
+<td><strong>nema</strong></td>
+<td>oko <strong>92 č-m</strong>, najveća nenumerisana stavka 1.1</td>
+</tr>
+<tr class="even">
+<td>LibreOffice kao opcioni paket u Linux kutiji, Neo okvir, "zasnovano
+na LibreOffice-u" (opcija A)</td>
+<td>lista za 1.1, stavka 1</td>
+<td>1.0 kad Linux kutija radi</td>
+<td><strong>nema</strong></td>
+<td>predloženo</td>
+</tr>
+<tr class="odd">
+<td><em>Pretvori u…</em> preko LibreOffice-a bez prozora, unoservera i
+Pandoca (opcija C)</td>
+<td>lista za 1.1, stavka 1</td>
+<td>odmah posle A</td>
+<td><strong>nema</strong></td>
+<td>predloženo</td>
+</tr>
+<tr class="even">
+<td>Naš Pero čita i piše DOCX, ODT, RTF; DreamCatcher <em>Tabela</em>
+čita i piše ODS i XLSX, LibreOffice za teške slučajeve (opcija E)</td>
+<td>ROADMAP-1.0, MORPHOS M15</td>
+<td>1.1</td>
+<td><strong>766</strong> (i 767 za kontakte)</td>
+<td>planirano, oko 8 č-m</td>
+</tr>
+<tr class="odd">
+<td>Svaki Linux program, i LibreOffice, u punom Neo izgledu (Qt i GTK
+Neo stil, meniji gore, portali)</td>
+<td>ROADMAP-1.0</td>
+<td>1.2</td>
+<td><strong>750</strong></td>
+<td>planirano, 9,5 č-m</td>
+</tr>
+<tr class="even">
+<td>Office u 1.3</td>
+<td>ROADMAP-1.3</td>
+<td>—</td>
+<td>—</td>
+<td>ništa</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Jedna protivrečnost za ispravku:</strong>
+<code>APP-NAMES</code> i dalje kaže da je Pero zasnovan na <em>jezgru
+LibreOffice Writer-a</em>, a odluka od 4. decembra 2026. (opcija E,
+korak 766) je da je Pero naš program, a LibreOffice samo iza njega za
+teške slučajeve. Predlog: ispraviti red za Pero u <code>APP-NAMES</code>
+i red u <code>UPSTREAM</code> kad se ova strana usvoji.</p>
+<p><strong>Predlog FA-11, jeftino Neo lice za LibreOffice (1.1, oko 3
+č-m):</strong> umesto čekanja nativnog office-a od 92 č-m,
+LibreOffice-ov sopstveni Qt 6 prikaz (već ga ima) ranije dobija Neo Qt
+stil iz koraka 750 deo (a), Neo traku menija (D-Bus globalni meni, 725),
+Neo dijalog za fajlove (portal, 726), Lux port preko UNO-a (da ga
+DreamCatcher, Neo BASIC i asistent mogu voditi), srpske šablone i
+<em>Pretvori u…</em>. Tako korisnik u 1.1 dobija LibreOffice koji
+izgleda i ponaša se kao Neo za oko 3 % cene; nativni office od 92 č-m
+ostaje posebna odluka za 1.2 ili 1.3. Srpski aspekt: šabloni za srpsku
+papirologiju (zahtev, izjava, CV, faktura) na oba pisma, jedan klik
+latinica ↔︎ ćirilica za ceo dokument, i LibreOffice-ov postojeći
+<code>sr-Latn</code> i <code>sr</code> pravopis i rastavljanje reči
+uključeni sami. Inspirisano: Collabora Office (LibreOfficeKit, 2015),
+KDE Plasma integracija LibreOffice-a (kf5/qt6 VCL dodatak, 2010-te).</p>
+<h2 id="2-šta-znači-pun-os-uzor-su-gramofon-pero-i-dreamcatcher">2. Šta
+znači "pun OS": uzor su Gramofon, Pero i DreamCatcher</h2>
+<p>Ova tri programa su pisana za Neo, pa dosežu svaku sistemsku uslugu.
+Tabela je lista prema kojoj se meri isporučeni FLOSS program, sa načinom
+da dobije svaki deo <strong>bez forka</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Neo funkcija</th>
+<th>Gramofon, Pero, DreamCatcher je imaju</th>
+<th>Kako je FLOSS program dobija</th>
+<th>Vrsta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Lux port</strong> (port za skripte u ARexx stilu)</td>
+<td>da</td>
+<td>most do sopstvene automatizacije programa: GIMP 3 Python dodatak,
+Inkscape akcije preko D-Bus-a, Kdenlive D-Bus, darktable Lua, mpv JSON
+IPC, gThumb ekstenzija</td>
+<td>dodatak (FA-1)</td>
+</tr>
+<tr class="even">
+<td><strong>Datatypes i Smart Drop</strong></td>
+<td>da</td>
+<td>MIME tipovi i sličice već postoje; Neo dodaje mete koje kažu
+<em>"NeoFilm: dodaj 3 klipa u korpu"</em></td>
+<td>Neo usluga</td>
+</tr>
+<tr class="odd">
+<td><strong>Neo Razvodnik</strong> (šalje fajl ili adresu pravom
+programu)</td>
+<td>da</td>
+<td>pravila zovu Lux most</td>
+<td>Neo usluga</td>
+</tr>
+<tr class="even">
+<td><strong>Neo traka menija i stavke pull-down menija</strong></td>
+<td>da</td>
+<td>D-Bus globalni meni (korak 725)</td>
+<td>već planirano</td>
+</tr>
+<tr class="odd">
+<td><strong>Neo dijalog za fajlove, Neo izgled, stanar</strong></td>
+<td>da</td>
+<td>portali (726), GTK i Qt Neo stil (723, 750)</td>
+<td>već planirano</td>
+</tr>
+<tr class="even">
+<td><strong>Opcije Mozga po programu</strong> (korak 897)</td>
+<td>da</td>
+<td>most javlja izabrane presete i skorašnje radnje (samo lokalno);
+Mozak predlaže, nikad ne menja kod</td>
+<td>dodatak (FA-7)</td>
+</tr>
+<tr class="odd">
+<td><strong>DreamCatcher veze i objekat Zadatak</strong></td>
+<td>da</td>
+<td><em>Pošalji u DreamCatcher</em> i <em>Otvori iz mape</em> kroz
+most</td>
+<td>dodatak (FA-5)</td>
+</tr>
+<tr class="even">
+<td><strong>Vremeplov snimci, Grim Reaper</strong></td>
+<td>da</td>
+<td>snimak fascikle projekta pre izvoza ili snimanja preko; Grim Reaper
+zaustavlja samo program koji pada i nudi poslednji autosnimak</td>
+<td>Neo usluga (FA-8)</td>
+</tr>
+<tr class="odd">
+<td><strong>Neo DOS i Neo BASIC komande</strong></td>
+<td>da</td>
+<td>komande <code>SLIKA</code>, <code>FILM</code>, <code>ALBUM</code>
+koje zovu program bez prozora (GIMP batch,
+<code>inkscape --actions</code>, <code>melt</code>,
+<code>darktable-cli</code>, <code>mpv</code>)</td>
+<td>dodatak (FA-6)</td>
+</tr>
+<tr class="even">
+<td><strong>Režim vidžeta i Pločice</strong></td>
+<td>da</td>
+<td>male Neo Kit pločice koje pričaju sa programom: red za render,
+slajd-šou, sada svira</td>
+<td>dodatak (FA-3, FA-5)</td>
+</tr>
+<tr class="odd">
+<td><strong>F1 pomoć, prečice sa Win tasterom, SR i EN</strong></td>
+<td>da</td>
+<td>727, 733, 735; srpski prevodi upstream</td>
+<td>planirano + upstream</td>
+</tr>
+<tr class="even">
+<td><strong>Logička imena</strong> (<code>WORK:</code>,
+<code>FONTS:</code>, <code>SAMPLES:</code>)</td>
+<td>da</td>
+<td>most ih preslikava u putanje u podešavanjima programa (fontovi,
+palete, LUT fascikle)</td>
+<td>dodatak (FA-1)</td>
+</tr>
+</tbody>
+</table>
+<p>Pošten zaključak: razlika nije u izgledu (to pokrivaju 723 do 728 i
+750) nego u <strong>vezama</strong>: skripte, Mozak, DreamCatcher,
+Vremeplov, Neo DOS i vidžeti. Jedan zajednički most zatvara većinu
+toga.</p>
+<h2 id="3-program-po-program">3. Program po program</h2>
+<p>Već planirano i ovde se ne broji ponovo: izgled i podešavanje 723 do
+727, nativne ljuske 728, najnoviji paketi 732, dodaci 787, zakrpe 788,
+koraci za slabosti 841 do 851, <em>Uđi u fajl</em> 793.</p>
+<h3 id="31-šta-svaki-program-dobija">3.1 Šta svaki program dobija</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Neo program</th>
+<th>Zasnovan na</th>
+<th>Šta dobija od punog OS-a</th>
+<th>Lakše od originala</th>
+<th>Srpski ili jugo aspekt</th>
+<th>Inspirisano</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Album</strong> (gledanje i sređivanje fotografija)</td>
+<td>gThumb</td>
+<td>Lux port, Smart Drop, pločica za slajd-šou, <em>Pošalji u
+DreamCatcher</em> (putovanje postaje tabla), mesta na Mapi, Mozak uči
+tvoja pravila sređivanja</td>
+<td>otvara se na <em>Danas, Ovaj mesec, Mesta, Ljudi koje si
+imenovao</em>; bez podešavanja kataloga; jedno dugme <em>Napravi album
+za štampu</em></td>
+<td>mesta u Srbiji na ćirilici ili latinici po jeziku teksta; šabloni
+albuma <em>Slava</em> i <em>Svadba</em></td>
+<td>iPhoto (Apple, 2002), Picasa (Google, 2004, samo ideje)</td>
+</tr>
+<tr class="even">
+<td><strong>Bioskop</strong> (gledanje videa)</td>
+<td>mpv</td>
+<td>Lux port preko JSON IPC (vrlo lako), pločica <em>sada svira</em>,
+Neo DOS <code>PUSTI</code>, nastavak gledanja po profilu</td>
+<td>jedan prozor, titlovi i zvuk bez strane podešavanja</td>
+<td><strong>Titlovi na latinici ili ćirilici</strong> po želji: srpski
+titlovi su često latinicom, Bioskop presloviljava u hodu; šablon liste
+<em>Veče jugoslovenskog filma</em></td>
+<td>QuickTime Player (Apple, 1991), MPC-HC (2006)</td>
+</tr>
+<tr class="odd">
+<td><strong>NeoPhoto, rasterski deo</strong></td>
+<td>GIMP 3</td>
+<td>Lux port kroz Python dodatak, preseti Mozga, istorija u Vremeplovu,
+Neo BASIC <code>SLIKA</code> za grupnu obradu, DreamCatcher tabla
+raspoloženja tamo i nazad</td>
+<td><strong>Lak režim (Lako)</strong>: početni ekran po zadatku
+(<em>Iseci i ispravi</em>, <em>Sredi portret</em>, <em>Ukloni
+predmet</em>, <em>Tekst na fotografiji</em>), dvanaest alata, pun GIMP
+jedan prekidač dalje</td>
+<td>ćirilični tekst sa srpskim kurzivnim oblicima (844) podrazumevano;
+palete iz izgleda Srbija i Jugonostalgija</td>
+<td>Photoshop Elements vođene izmene (Adobe, 2000-te), Paint.NET
+(2004)</td>
+</tr>
+<tr class="even">
+<td><strong>NeoPhoto, vektorski deo</strong></td>
+<td>Inkscape 1.x</td>
+<td>Lux port preko Inkscape akcija i D-Bus-a, simboli i palete iz
+<code>WORK:Libraries/</code> (849), Neo DOS <code>CRTEŽ IZVEZI</code> za
+ikone</td>
+<td>Lak režim: <em>Plakat</em>, <em>Pozivnica</em>, <em>Logo</em>,
+<em>Nalepnica</em>, <em>Školski natpis</em>, gotovi A4 i A3 okviri</td>
+<td>školski i kancelarijski natpisi na oba pisma; pozivnice za slavu i
+svadbu; tabak Dijaninih nalepnica</td>
+<td>CorelDRAW šabloni (1990-te), Canva (2013, samo ideje)</td>
+</tr>
+<tr class="odd">
+<td><strong>NeoFilm</strong></td>
+<td>Kdenlive i MLT</td>
+<td>Lux port preko D-Bus-a, pločica reda za render na Traci,
+<strong>DreamCatcher storiboard → vremenska linija</strong>, muzička
+podloga iz Gramofona sa stišavanjem ispod govora, snimak u Vremeplovu
+pre izvoza, <code>FILM RENDER</code> u Neo DOS-u</td>
+<td><strong>Brza montaža</strong>: ubaci klipove, skrati, naslov,
+muzika, izvoz u jednom redu; puna vremenska linija jedan prekidač
+dalje</td>
+<td>šabloni naslova <em>Vesti</em>, <em>Slava</em>, <em>Svadba</em>,
+<em>Priredba</em> na oba pisma; glasnoća po EBU R128 kako je koristi
+RTS; LUT <em>Beograd '85</em> (847)</td>
+<td>iMovie (Apple, 1999), Windows Movie Maker (2000)</td>
+</tr>
+<tr class="even">
+<td><strong>NeoPhoto Razvij RAW</strong></td>
+<td>darktable (842)</td>
+<td>Lux port kroz Lua, sličice u Albumu, Mozak uči tvoju početnu
+obradu</td>
+<td>preset <em>Automatski početak</em> i četiri klizača na vrhu, pun
+spisak modula skriven dok ne zatražiš</td>
+<td><strong>Izgledi jugoslovenskih filmova</strong>: crno-beli preseti
+<em>Efke</em> (Fotokemika, Samobor), napravljeni iz otvorenih merenja,
+imena za proveru</td>
+<td>Lightroom preseti (Adobe, 2007), darktable stilovi (2009)</td>
+</tr>
+<tr class="odd">
+<td><strong>NeoFilm animacija</strong></td>
+<td>Glaxnimate (848)</td>
+<td>animirani naslovi čuvani u <code>WORK:Libraries/</code>, koriste ih
+NeoFilm i Pero</td>
+<td>pet gotovih animiranih naslova, menjaš samo tekst</td>
+<td>set animiranih naslova u duhu <strong>Zagrebačke škole crtanog
+filma</strong> (Zagreb film, od 1950-ih), naši sopstveni crteži</td>
+<td>After Effects šabloni (Adobe, 1993)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-dodatni-posao-deo-za-upstream-i-dugoročna-cena">3.2 Dodatni
+posao, deo za upstream i dugoročna cena</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Oznaka</th>
+<th>Šta</th>
+<th>Verzija</th>
+<th>Dodatni posao</th>
+<th>Deo koji ide upstream</th>
+<th>Inspirisano</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>FA-1</strong></td>
+<td><strong><code>neo-bridge.library</code></strong>: jedan most od Lux
+porta, Datatypes, Razvodnika, logičkih imena, Mozga i Vremeplova do
+D-Bus-a, Python-a, Lua i JSON IPC; jedan fajl adaptera po programu</td>
+<td>1.1</td>
+<td>4 č-m</td>
+<td>popravke D-Bus-a i automatizacije nađene usput (Kdenlive,
+Inkscape)</td>
+<td>ARexx (Amiga, 1987; u AmigaOS 2.0, 1990), D-Bus (freedesktop.org,
+2006), KParts (KDE, 2000)</td>
+</tr>
+<tr class="even">
+<td><strong>FA-2</strong></td>
+<td><strong>Lak režim (Lako)</strong> u NeoPhoto-u (GIMP i Inkscape),
+NeoFilm-u i Razvij RAW: početni ekran po zadatku, kratak set alata,
+jedan prekidač do punog programa; kao dodaci i sačuvani radni
+prostori</td>
+<td>1.1</td>
+<td>3 č-m</td>
+<td>ne mora; ideja "jednostavne kutije alata" može se ponuditi GIMP UX
+timu</td>
+<td>Photoshop Elements (2001), iMovie (1999)</td>
+</tr>
+<tr class="odd">
+<td><strong>FA-3</strong></td>
+<td><strong>Album i Bioskop potpuno povezani</strong>: Lux portovi,
+pločice slajd-šou i sada svira, titlovi latinica ↔︎ ćirilica uživo,
+<code>PUSTI</code> i <code>ALBUM</code> u Neo DOS-u</td>
+<td>1.1 (deo za Bioskop može na kraj 1.0)</td>
+<td>2 č-m</td>
+<td>mpv korisničke skripte na mpv listu skripti; popravke gThumb
+ekstenzija</td>
+<td>MPC-HC (2006), Amiga datatypes (1992)</td>
+</tr>
+<tr class="even">
+<td><strong>FA-4</strong></td>
+<td><strong>Jedan NeoPhoto prozor nad dva programa</strong> (verzija sa
+dodacima, pre 728): <em>Uredi kao vektor</em> i <em>Uredi kao
+fotografiju</em> predaju jedan fajl između GIMP-a i Inkscape-a sa
+sačuvanim slojevima</td>
+<td>1.1</td>
+<td>1,5 č-m</td>
+<td>ništa</td>
+<td>Affinity persone (Serif, 2015)</td>
+</tr>
+<tr class="odd">
+<td><strong>FA-5</strong></td>
+<td><strong>NeoFilm sa DreamCatcher-om i Gramofonom</strong>: tabla
+storiboarda → Kdenlive projekat, muzička podloga sa stišavanjem iz
+Gramofona, pločica reda za render</td>
+<td>1.1</td>
+<td>2,5 č-m</td>
+<td>popravke MLT-a ili Kdenlive-a ako uvoz projekta zatreba</td>
+<td>Storyboard Pro (Toon Boom, 2000-te), automatsko stišavanje u Final
+Cut Pro X (Apple, 2011)</td>
+</tr>
+<tr class="even">
+<td><strong>FA-6</strong></td>
+<td><strong>Neo DOS i Neo BASIC za medije</strong>:
+<code>SLIKA SMANJI</code>, <code>SLIKA SREDI</code>,
+<code>CRTEŽ IZVEZI</code>, <code>FILM RENDER</code>,
+<code>RAW RAZVIJ</code>, dvojezično (EN <code>PHOTO</code>,
+<code>DRAW</code>, <code>FILM</code>, <code>RAW</code>)</td>
+<td>1.1</td>
+<td>1,5 č-m</td>
+<td>ništa</td>
+<td>ImageMagick (1990), AmigaDOS skripte (1985)</td>
+</tr>
+<tr class="odd">
+<td><strong>FA-7</strong></td>
+<td><strong>Kuke Mozga</strong> u ovim programima (koristi 897): uči
+presete, ciljeve izvoza, tekstove naslova; samo lokalno, dečji profil
+odvojeno</td>
+<td>1.1</td>
+<td>1 č-m</td>
+<td>ništa</td>
+<td>sam korak 897</td>
+</tr>
+<tr class="even">
+<td><strong>FA-8</strong></td>
+<td><strong>Vremeplov i Grim Reaper za projekte</strong>: snimak pre
+izvoza ili snimanja preko, pad → ponuđen poslednji autosnimak</td>
+<td>1.1</td>
+<td>1 č-m</td>
+<td>popravke autosnimanja ako se nađu</td>
+<td>Premiere auto-save, Guru Meditation (Amiga, 1985)</td>
+</tr>
+<tr class="odd">
+<td><strong>FA-9</strong></td>
+<td><strong>Upstream paket ovog posla</strong> (unutar 788): popravke
+automatizacije, srpski prevodi GIMP-a, Inkscape-a, Kdenlive-a, gThumb-a
+i darktable-a održavani na 100 %, jezik teksta <code>sr</code>, popravke
+portala i globalnog menija, darktable Lua skripte u
+<code>darktable-org/lua-scripts</code></td>
+<td>1.1, stalno</td>
+<td>1 č-m</td>
+<td><strong>sve</strong></td>
+<td>788</td>
+</tr>
+<tr class="even">
+<td><strong>FA-10</strong></td>
+<td><strong>Upstream voz</strong>: CI pravi najnoviji upstream Flatpak
+svakog programa sa Neo dodacima, pušta test listu iz 727 sa snimcima
+ekrana u svakom izgledu i javlja šta se pokvarilo pre nego što korisnik
+vidi</td>
+<td>1.1</td>
+<td>1,5 č-m</td>
+<td>izveštaji upstream-u kad je greška njihova</td>
+<td>Debian autopkgtest (2000-te), openQA (openSUSE, 2010-te)</td>
+</tr>
+<tr class="odd">
+<td><strong>FA-11</strong></td>
+<td><strong>Jeftino Neo lice za LibreOffice</strong> (odeljak 1)</td>
+<td>1.1</td>
+<td>3 č-m</td>
+<td>popravke Qt 6 prikaza i srpski šabloni za LibreOffice</td>
+<td>Collabora Office (2015)</td>
+</tr>
+<tr class="even">
+<td><strong>FA-12</strong></td>
+<td><strong>Kontrolna tačka u 1.3 "zadrži ili zameni"</strong>: jedan
+pregled po programu po pravilima iz odeljka 4</td>
+<td>1.3</td>
+<td>0,25 č-m</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Ukupno</strong></td>
+<td></td>
+<td><strong>oko 22 č-m</strong> (foto i video: 19, LibreOffice: 3); oko
+7 č-m toga je posao koji izlazi iz Nea kad ga upstream prihvati</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-koliko-je-lako-vući-apdejte">3.3 Koliko je lako vući
+apdejte</h3>
+<p>Ritam izdanja je iz istorije izdanja samih programa (provereno u <a
+href="APP-GAPS.sr.html">APP-GAPS.sr.md</a>, 16. decembar 2026; ritam je
+približan). Sati po izdanju su za proveru Neo dodataka, izgleda i test
+liste (20 do 40 sati iz 727 i 732).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Program</th>
+<th>Izdanja godišnje (oko)</th>
+<th>Samo dodaci, po izdanju</th>
+<th>Sa našim zakrpama koje čekaju upstream</th>
+<th>Sa forkom</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GIMP</td>
+<td>2 do 3</td>
+<td>25 h</td>
+<td>40 h</td>
+<td>80 do 120 h</td>
+</tr>
+<tr class="even">
+<td>Inkscape</td>
+<td>2 do 3</td>
+<td>20 h</td>
+<td>35 h</td>
+<td>80 h</td>
+</tr>
+<tr class="odd">
+<td>Kdenlive i MLT</td>
+<td>3 (april, avgust, decembar)</td>
+<td>30 h</td>
+<td>45 h</td>
+<td>100 do 150 h</td>
+</tr>
+<tr class="even">
+<td>gThumb</td>
+<td>2</td>
+<td>15 h</td>
+<td>20 h</td>
+<td>50 h</td>
+</tr>
+<tr class="odd">
+<td>darktable</td>
+<td>2</td>
+<td>15 h</td>
+<td>25 h</td>
+<td>80 h</td>
+</tr>
+<tr class="even">
+<td>mpv</td>
+<td>2</td>
+<td>5 h</td>
+<td>10 h</td>
+<td>30 h</td>
+</tr>
+<tr class="odd">
+<td><strong>Godišnje, svih šest</strong></td>
+<td><strong>oko 14 izdanja</strong></td>
+<td><strong>oko 400 do 550 h = 2,5 do 3,5 č-m</strong></td>
+<td>oko 4 do 5 č-m</td>
+<td>oko 9 do 14 č-m</td>
+</tr>
+<tr class="even">
+<td>sa upstream vozom (FA-10)</td>
+<td></td>
+<td><strong>oko 1,5 do 2 č-m</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Pravilo koje ovo drži jeftinim je već usvojeno u <a
+href="UPSTREAM.sr.html">UPSTREAM.sr.md</a>: prvo dodatak, pa zakrpa
+upstream, fork tek posle jasnog "ne", a prihvaćena zakrpa izlazi iz Nea.
+Nativne ljuske iz koraka 728 (Neo Kit nad GEGL-om i MLT-om) su u
+sredini: API motora se menja ređe od interfejsa programa, oko 3 do 4 č-m
+godišnje za obe.</p>
+<h2 id="4-svoje-zamene-od-13-ili-zadržati-princip">4. Svoje zamene od
+1.3, ili zadržati princip?</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>A. Svoje zamene od 1.3</strong></th>
+<th><strong>B. Zadržati "sve najbolje od otvorenog softvera, sa novim
+idejama"</strong> (preporuka)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Šta</td>
+<td>Neo-ov foto editor, vektorski editor, video editor i preglednik,
+pisani u Rust-u na Neo Kit-u</td>
+<td>Isporučiti najbolje FLOSS programe, dati im Neo lice, Neo veze (FA-1
+do FA-8) i naše nove ideje; popravke vratiti</td>
+</tr>
+<tr class="even">
+<td>Posao odmah</td>
+<td>foto editor na kućnom nivou 30 do 60 č-m, vektor 25 do 50, video 40
+do 80 (na FFmpeg-u i GStreamer-u), preglednik 5 do 8: <strong>oko 100 do
+200 č-m</strong>, više od svih numerisanih koraka 1.1</td>
+<td><strong>oko 22 č-m</strong> (ova strana)</td>
+</tr>
+<tr class="odd">
+<td>Posao svake godine</td>
+<td>15 do 30 č-m (greške, novi foto-aparati, kodeci, formati,
+kompatibilnost fajlova)</td>
+<td>2,5 do 3,5 č-m, 1,5 do 2 sa vozom</td>
+</tr>
+<tr class="even">
+<td>Šta korisnik dobija</td>
+<td>godinama kasnije, manje funkcija nego što GIMP, Inkscape i Kdenlive
+imaju danas</td>
+<td>od 1.1 pun skup funkcija plus Neo lakši režimi</td>
+</tr>
+<tr class="odd">
+<td>Poznati programi</td>
+<td>ne; tutorijali i navike iz sveta ne važe</td>
+<td>da: svaki tutorijal za GIMP, Inkscape i Kdenlive i dalje važi, a Lak
+režim je na vrhu</td>
+</tr>
+<tr class="even">
+<td>Kompatibilnost fajlova</td>
+<td>mora da se gradi iznova (XCF, SVG, Kdenlive projekti, PSD uvoz)</td>
+<td>dolazi sa programom</td>
+</tr>
+<tr class="odd">
+<td>Rizik</td>
+<td>veliki projekat koji odlaže sam OS</td>
+<td>upstream može da promeni pravac; odgovor je pravilo o forku i
+kontrolna tačka u 1.3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Preporuka: B.</strong> Štedi oko <strong>78 do 178 č-m (12
+500 do 28 500 sati)</strong> odmah i oko <strong>12 do 27 č-m (2 000 do
+4 300 sati) svake godine</strong>, daje pune funkcije od prvog dana i
+zadržava programe koje ljudi već znaju. Sami pravimo <strong>lice i
+veze</strong>, tamo gde je Neo zaista drugačiji: Lak režim, Lux port,
+Mozak, DreamCatcher, Vremeplov, Neo DOS, srpski rad.</p>
+<p><strong>Gde naš kod i dalje ima smisla</strong> (već u planu ili
+malo):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Naš deo</th>
+<th>Zašto</th>
+<th>Gde</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Album nativno u Neo Kit-u na idejama gThumb-a</td>
+<td>preglednik je mali, koristi se svaki dan i lice je sistema</td>
+<td>728, 5 do 8 č-m</td>
+</tr>
+<tr class="even">
+<td><em>Uđi u fajl</em>: iseci, okreni, skrati u Ormaru</td>
+<td>male izmene ne treba da otvaraju veliki program</td>
+<td>793, 2,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>Neo Kit ljuske nad GEGL-om i MLT-om</td>
+<td>naše lice, otvoreni motor</td>
+<td>728</td>
+</tr>
+<tr class="even">
+<td>Gramofon, Pero, DreamCatcher</td>
+<td>već su naši; ostaju uzor</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kontrolna tačka u 1.3 (FA-12)</strong> menja program našim
+samo ako važi nešto od ovoga: upstream odbije promenu koja nam treba i
+fork naraste preko oko 1 č-m godišnje; projekat ne izda ništa 18 meseci;
+licenca se promeni u onu koju Neo ne može da isporuči; ili bi mali naš
+program jasno bolje služio korisniku (kao kod Albuma). Inače program
+ostaje.</p>
+<h2 id="5-moto">5. Moto</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Predlog</th>
+<th>SR</th>
+<th>EN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Glavni (preporuka)</strong></td>
+<td><em><strong>Sve najbolje od otvorenog softvera, sa novim
+idejama.</strong></em></td>
+<td><em><strong>The best of open source, with new
+ideas.</strong></em></td>
+</tr>
+<tr class="even">
+<td>Kratak, za prozor O programu</td>
+<td><em>Otvoren motor, Neo srce.</em></td>
+<td><em>Open engine, Neo heart.</em></td>
+</tr>
+</tbody>
+</table>
+<p>Stoji pored usvojenog mota <em>Retro, ali spreman za budućnost</em> i
+lajtmotiva <em>Lako za oko, lako za ruku, lako za rad, i prava
+zabava</em>, i slaže se sa postojećom upstream rečenicom <em>Gradimo na
+slobodnom softveru i vraćamo</em>. Predložena mesta: README ispod mota,
+FEATURES odeljak 6, UPSTREAM, prozor O programu u NeoPhoto-u, NeoFilm-u
+i Albumu, i plan promocije (liste <code>PLANIRANI-UPDATEI</code> i
+<code>PLANNED-UPDATES</code>, kad se usvoji). Srpski aspekt: <em>sa
+novim idejama</em> podseća na jugoslovensku scenu kućnih računara
+osamdesetih (Galaksija, 1983, napravljena od delova koje je svako mogao
+da nabavi, sa novim idejama na vrhu).</p>
+<h2 id="6-odluke-za-vlasnika">6. Odluke za vlasnika</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Pitanje</th>
+<th>Predlog</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>O1</td>
+<td>Zadržati princip (B) i odustati od svojih zamena kao teme 1.3?</td>
+<td>Da, uz kontrolnu tačku FA-12</td>
+</tr>
+<tr class="even">
+<td>O2</td>
+<td>FA-1 do FA-10 u 1.1 (oko 19 č-m)? 1.1 ima mesta; 1.2 je skoro
+pun</td>
+<td>Da; deo FA-3 za Bioskop na kraj 1.0 ako ima mesta</td>
+</tr>
+<tr class="odd">
+<td>O3</td>
+<td>FA-11 jeftino Neo lice za LibreOffice u 1.1, a nativni office od 92
+č-m na kasniju odluku?</td>
+<td>Da</td>
+</tr>
+<tr class="even">
+<td>O4</td>
+<td>Usvojiti moto <em>Sve najbolje od otvorenog softvera, sa novim
+idejama</em> (i kratki <em>Otvoren motor, Neo srce</em>)?</td>
+<td>Da, oba</td>
+</tr>
+<tr class="odd">
+<td>O5</td>
+<td>Ispraviti red za Pero u APP-NAMES i UPSTREAM (Pero je naš, ne
+LibreOffice jezgro)?</td>
+<td>Da, u PR-u za usvajanje</td>
+</tr>
+</tbody>
+</table>
+<p>Kad vlasnik kaže da, stavke dobijaju brojeve koraka od sledećeg
+slobodnog broja u <code>main</code> (posle otvorenih PR-ova sa
+predlozima), a tabele veličina u ROADMAP-1.0 i liste planiranih apdejta
+se dopunjuju kako pravilo traži.</p>
+</body>
+</html>

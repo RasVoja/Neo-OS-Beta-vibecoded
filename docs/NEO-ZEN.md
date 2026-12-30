@@ -1,6 +1,6 @@
 # Neo Zen and Neo Anywhere
 
-*Added 30 November 2026. Plan page; nothing here is coded yet. Steps 390 to 396 ([lite]). Facts we could not confirm are marked **to be checked**.*
+*Added 30 November 2026. Plan page; nothing here is coded yet. Steps 390 to 396 ([1.0]). Facts we could not confirm are marked **to be checked**.*
 
 [Srpski](NEO-ZEN.sr.md)
 
@@ -36,12 +36,12 @@ Ten short lines. They are meant for the splash screen tips, the About window, th
 
 1. **Start in seconds.** If the desk takes longer than a cup of coffee to pour, it is a bug.
 2. **Small is a feature.** Every megabyte has to earn its place; the base system says how big it is.
-3. **The user is in charge.** Nothing starts, updates or uploads without asking, and everything can be undone.
+3. **The user is in control.** Nothing starts, updates or uploads without asking, and everything can be undone.
 4. **You can read your own computer.** Start-up, settings and logs are plain text in plain places.
 5. **Mouse and keyboard are equals.** Every action has a menu, a key and a Neo DOS command.
 6. **One program per job, more inside it.** Grow modes and tabs, do not add yet another app.
 7. **Every file opens everywhere.** Formats are the system's job (datatypes), not each program's.
-8. **Details are kindness.** A sound, a tip, a remembered window position: small care, every day.
+8. **Details are kindness.** A sound, a tip, a remembered window position; your work kept where you left it, your time saved, your focus brought back to the work: small care, every day.
 9. **Quiet by default.** No push, no nagging, no ads; Dijana speaks when asked.
 10. **Fun is allowed.** Easter eggs, retro looks and games are part of the system, and can be switched off.
 
@@ -72,7 +72,7 @@ About 75 seconds, SR and EN versions, 1920×1080, Dijana as the guide. Rendered 
 | Time | Picture | Words (EN) |
 | --- | --- | --- |
 | 0–6 s | A dark screen, one soft chime, the platinum ball rolls in | "Remember when your computer was ready before you were?" |
-| 6–15 s | The real boot of the Lite ISO in QEMU, timer in the corner | "Neo Boing Platinum OS starts in seconds." |
+| 6–15 s | The real boot of the NBPOS ISO in QEMU, timer in the corner | "Neo Boing Platinum OS starts in seconds." |
 | 15–25 s | Neo DOS and the desk side by side; the same copy done with the mouse, then with `COPY` | "Mouse and keyboard are equals." |
 | 25–35 s | Startup Editor opens, every line with its cost in milliseconds | "You can read your own computer." |
 | 35–45 s | A screen pulled down Amiga style, two programs at once | "Old habits, today's hardware." |
@@ -110,7 +110,7 @@ A small, fair note for the brochure and the classics page. We want the jokes to 
 **Slogans that pass the rule (EN):**
 
 - *Not a reskin. A rethink.* Every window in NBPOS is drawn by Neo Kit; the Linux box is a guest, not a coat of paint.
-- *We announce what we ship.* Every feature in the docs carries [done], [lite] or "concept"; the ISO is there to try today.
+- *We announce what we ship.* Every feature in the docs carries [done], [1.0] or "concept"; the ISO is there to try today.
 - *The heritage is in the habits, not in the logo.*
 - *An Amiga feeling you can actually download.*
 - *No sticker-deep nostalgia.*
@@ -129,7 +129,7 @@ A small, fair note for the brochure and the classics page. We want the jokes to 
 | 395 | **Brochure and classics page:** the slogans of section 5, the comparison table, the moniker *the calm OS* | 0.2 person-months |
 | 396 | **Comparison chart in promo:** the chart from [COMPARISON.md](COMPARISON.md) (`docs/img/comparison-en.svg`, PNG for print) in the brochure, the classics page and the last slide of the Neo Zen video, always with the line *estimate, not a test*; redrawn when a score changes | 0.1 person-months |
 
-About 2.8 person-months in all, not yet added to the 5,350 person-month estimate. All [lite]; no new programs.
+About 2.8 person-months in all, not yet added to the 5,350 person-month estimate. All [1.0]; no new programs.
 
 ## 7. Inspired by
 

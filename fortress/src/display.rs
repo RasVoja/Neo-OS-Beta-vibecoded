@@ -424,7 +424,7 @@ pub fn self_test() -> (bool, String) {
         (0, 0, 0xFFFFFFu32),            // the menu bar at the top (step 614)
         (300, 120, 0xECECEA),           // the window's title bar
         (300, 215, 0xFFFFFF),           // the window's page
-        (404 + rx, 500 + by, 0xFFFFFF), // Dijana's greeting bubble
+        (711 + rx, 500 + by, 0xFFFFFF), // Dijana's greeting bubble (its right edge stays; S-172 fix)
         (600 + rx, 290, 0xF4F6F3),      // the Clock tile
         (595 + rx, 440, 0xF4F6F3),      // the Meter tile, under it
         (740 + rx, 407, 0xFFFFFF),      // the end of the Meter's memory gauge
@@ -684,11 +684,12 @@ pub fn desk_test() -> (bool, String) {
     neo(b'f');
     ok &= check("window again", crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) == teal && desk_above()));
 
-    // 129 and 130: Win+H minimizes it (it slides into the Bar), Win+Tab
-    // brings it back (it slides out), Win+W closes it.
+    // 129 and 130: Win+H minimizes it (it slides into the Bar), Alt+Tab
+    // (the quick switch, 0x15 since step 1421 gave Win+Tab the view of all
+    // windows) brings it back (it slides out), Win+W closes it.
     neo(b'h');
     ok &= check("minimized", crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) != teal));
-    neo(b'\t');
+    neo(0x15);
     ok &= check("back", crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) == teal));
     neo(b'w');
     let code = process::wait(id);

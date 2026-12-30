@@ -141,6 +141,9 @@ pub struct Controller {
     rt: usize,
     /// Context size in bytes: 32, or 64 when HCCPARAMS1.CSZ is set.
     pub ctx_size: u64,
+    /// The largest primary stream array it takes (HCCPARAMS1.MaxPSASize:
+    /// 2^(n+1) entries; 0 means no streams), for UAS (step 1407).
+    pub max_psa: u32,
     pub dcbaa: u64,
     pub commands: ProducerRing,
     events: u64,
@@ -247,6 +250,14 @@ impl Controller {
         let at = self.commands.push(trb);
         self.doorbell(0, 0);
         self.wait_event(|ev| ev.kind() == TRB_COMMAND_DONE && ev.param == at)
+    }
+
+    /// A command whose answer may take up to `seconds` (Address Device
+    /// behind a hub).
+    pub fn command_patient(&mut self, trb: Trb, seconds: u32) -> Option<Trb> {
+        let at = self.commands.push(trb);
+        self.doorbell(0, 0);
+        (0..seconds.max(1)).find_map(|_| self.wait_event(|ev| ev.kind() == TRB_COMMAND_DONE && ev.param == at))
     }
 
     /// Waits (about a second at most) for an event that `wanted` accepts;
@@ -385,12 +396,14 @@ fn start(f: &crate::pci::Function, base: usize, id: usize) -> Result<Found, &'st
     }
 
     let ctx_size = if r32(base + HCCPARAMS1) & (1 << 2) != 0 { 64 } else { 32 };
+    let max_psa = r32(base + HCCPARAMS1) >> 12 & 0xF;
     let mut c = Controller {
         id,
         op,
         db,
         rt,
         ctx_size,
+        max_psa,
         dcbaa,
         commands,
         events,

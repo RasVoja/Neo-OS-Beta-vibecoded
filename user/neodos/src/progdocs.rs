@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 10] = [
+pub const PAGES: [Page; 14] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -122,11 +122,14 @@ pub const PAGES: [Page; 10] = [
             "Neo's own code; modelled on Workbench drawers (Amiga, 1985).",
         ),
         first: [
-            ("DRAWER DH0: otvara fioku.", "DRAWER DH0: opens a drawer."),
-            ("Dupli klik otvara fajl.", "A double click opens a file."),
+            ("DRAWER DH0: GO otvara fioku sa tasterima i mišem.", "DRAWER DH0: GO opens a drawer with keys and mouse."),
+            ("Klik bira ikonu, drugi klik ili Enter je otvara.", "A click chooses an icon, a second click or Enter opens it."),
             ("DATATYPE <fajl> kaže šta je fajl.", "DATATYPE <file> says what a file is."),
         ],
-        keys_help: ("Miš; X zatvara.", "The mouse; X closes."),
+        keys_help: (
+            "Strelice biraju; H (F3) skriveni; N (F4) beleške; L veza; desni klik meni; Esc nazad u Neo DOS.",
+            "Arrows choose; H (F3) hidden; N (F4) notes; L link; right click menu; Esc back to Neo DOS.",
+        ),
     },
     Page {
         keys: &["sysinfo", "neo sysinfo", "bench", "meter", "merac"],
@@ -147,7 +150,7 @@ pub const PAGES: [Page; 10] = [
         keys_help: ("Miš.", "The mouse."),
     },
     Page {
-        keys: &["talas", "wave", "gramophone", "gramofon"],
+        keys: &["talas", "wave"],
         name: ("Gramofon › Talas", "Gramophone › Wave"),
         what: (
             "Uređivač zvuka: seci, utišaj, pojačaj, odjek, markeri i regioni.",
@@ -166,8 +169,8 @@ pub const PAGES: [Page; 10] = [
             ("TALAS SAVE <fajl.wav>.", "TALAS SAVE <file.wav>."),
         ],
         keys_help: (
-            "Naredbe u Neo DOS-u; prozor Gramofona dolazi kasnije.",
-            "Commands in Neo DOS; the Gramophone window comes later.",
+            "Naredbe u Neo DOS-u; muziku pušta prozor Gramofona (GRAMOFON).",
+            "Commands in Neo DOS; the Gramophone window (GRAMOPHONE) plays music.",
         ),
     },
     Page {
@@ -224,9 +227,93 @@ pub const PAGES: [Page; 10] = [
         ],
         keys_help: ("Win+Shift+L; Win+L ostaje promena izgleda.", "Win+Shift+L; Win+L stays the look switch."),
     },
+    Page {
+        keys: &["quill", "pero"],
+        name: ("Pero", "Quill"),
+        what: (
+            "Program za pisanje: tekst, Markdown i HTML, izvoz u PDF, EPUB i HTML.",
+            "The writing program: text, Markdown and HTML, export to PDF, EPUB and HTML.",
+        ),
+        based: (
+            "Neo kod (Rust); Markdown po Džonu Gruberu (2004).",
+            "Neo's own code (Rust); Markdown after John Gruber (2004).",
+        ),
+        first: [
+            ("PERO OTVORI <fajl.md> otvara prozor za pisanje.", "QUILL OPEN <file.md> opens the writing window."),
+            ("Esc čuva i zatvara; Ctrl+S samo čuva.", "Esc saves and closes; Ctrl+S only saves."),
+            ("PERO IZVEZI <fajl> PDF pravi PDF za štampu.", "QUILL EXPORT <file> PDF makes a PDF to print."),
+        ],
+        keys_help: (
+            "Strelice, Home, End; F1 pomoć; PRIRUCNIK PERO, UCI PERO.",
+            "Arrows, Home, End; F1 help; MANUAL QUILL, LEARN QUILL.",
+        ),
+    },
+    Page {
+        keys: &["room", "soba"],
+        name: ("Soba 2.5D", "The Room (2.5D)"),
+        what: (
+            "Fascikla kao soba: fajlovi su predmeti na podu (sveska, ram, ploča, rolna filma, kutija).",
+            "A folder as a room: the files are objects on the floor (notebook, frame, record, film reel, box).",
+        ),
+        based: (
+            "Neo kod (Rust) na biblioteci neo-25dgui; ugledano na SGI fsn (IRIX, 1992).",
+            "Neo's own code (Rust) on the neo-25dgui library; modelled on SGI fsn (IRIX, 1992).",
+        ),
+        first: [
+            ("SOBA otvara Documents kao sobu.", "ROOM opens Documents as a room."),
+            ("Strelice biraju, Enter otvara (tekst u Peru).", "Arrows choose, Enter opens (a text in Quill)."),
+            ("F ili Esc: nazad na ravan sto.", "F or Esc: back to the flat desk."),
+        ],
+        keys_help: (
+            "Strelice, Enter, Backspace gore, F ravno; PRIRUCNIK SOBA, UCI SOBA, BENCH 25D.",
+            "Arrows, Enter, Backspace up, F flat; MANUAL ROOM, LEARN ROOM, BENCH 25D.",
+        ),
+    },
+    Page {
+        keys: &["film", "neofilm"],
+        name: ("NeoFilm", "NeoFilm"),
+        what: (
+            "Mala montažna soba: klipovi u nizu, rez, naslov i muzika, izvoz za Shotcut.",
+            "A small cutting room: clips in a row, a cut, a title and music, an export for Shotcut.",
+        ),
+        based: (
+            "Neo kod (Rust); projekat je tekst, izvoz MLT XML; ugledano na Premiere Elements (Adobe, 2004) i Shotcut (2011).",
+            "Neo's own code (Rust); the project is text, the export MLT XML; modelled on Premiere Elements (Adobe, 2004) and Shotcut (2011).",
+        ),
+        first: [
+            ("FILM otvara prozor; levo su klipovi iz DH0:Videos/ i DH0:Music/.", "FILM opens the window; the clips of DH0:Videos/ and DH0:Music/ are on the left."),
+            ("Enter stavlja klip na traku; Tab vodi na traku, S seče.", "Enter puts a clip on the track; Tab goes to the timeline, S cuts."),
+            ("Ctrl+E piše .mlt za Shotcut; Esc čuva i zatvara.", "Ctrl+E writes an .mlt for Shotcut; Esc keeps and closes."),
+        ],
+        keys_help: (
+            "Tab, strelice, Enter, S, Del, Razmak, miš; T naslov, G vodič, M tiša muzika; F1 pomoć; FILM ENGINE; PRIRUCNIK FILM, UCI FILM.",
+            "Tab, arrows, Enter, S, Del, Space, the mouse; T title, G guide, M quieter music; F1 help; FILM ENGINE; MANUAL FILM, LEARN FILM.",
+        ),
+    },
+    Page {
+        keys: &["gramophone", "gramofon"],
+        name: ("Gramofon · Disk", "Gramophone · Disc"),
+        what: (
+            "CD plejer na stolu: disk koji se vrti, spisak pesama, velika dugmad; pamti gde si stao.",
+            "The CD player on the desk: a spinning disc, the list of tracks, big buttons; it keeps where you stopped.",
+        ),
+        based: (
+            "Neo kod (Rust), neo-wave.library; ugledano na 3DO CD Player (1993), CDTV (1991) i CD32 (1993).",
+            "Neo's own code (Rust), neo-wave.library; modelled on the 3DO CD Player (1993), CDTV (1991) and CD32 (1993).",
+        ),
+        first: [
+            ("GRAMOFON otvara prozor sa WAV fajlovima iz DH0:Music/.", "GRAMOPHONE opens the window with the WAV files of DH0:Music/."),
+            ("Strelice biraju, Enter pušta, Razmak pauzira.", "The arrows choose, Enter plays, Space pauses."),
+            ("Esc pamti mesto; sledeći put Enter nastavlja.", "Esc keeps the place; next time Enter goes on."),
+        ],
+        keys_help: (
+            "Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik; GRAMOFON SKIN; PRIRUCNIK GRAMOFON, UCI GRAMOFON.",
+            "Up, down, Enter, Space, N, P, S, left, right (5 s), the mouse; F1 help, F2 manual; GRAMOPHONE SKIN; MANUAL GRAMOPHONE, LEARN GRAMOPHONE.",
+        ),
+    },
 ];
 
-fn find(word: &str) -> Option<&'static Page> {
+pub fn find(word: &str) -> Option<&'static Page> {
     let w = word.trim().trim_matches('"');
     PAGES.iter().find(|p| p.keys.iter().any(|k| k.eq_ignore_ascii_case(w)))
 }

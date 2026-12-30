@@ -2,7 +2,7 @@
 
 **English** · [Srpski](MORPHOS.sr.md) · Plan, 28 November 2026; MorphOS 3.x and BasicWorks part added 16 December 2026.
 
-**MorphOS** (first public releases from 2000, steady releases from 2002 on PowerPC Macs and Pegasos boards) is the Amiga-style system that kept the Amiga feel and made it fast and modern: the *Ambient* desktop, MUI programs, a quick start and a calm, consistent look. NBPOS already borrows much from the Amiga ([AMIGA.md](AMIGA.md)); this page lists seven everyday conveniences that MorphOS users love. Everything here is **[lite]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed.
+**MorphOS** (first public releases from 2000, steady releases from 2002 on PowerPC Macs and Pegasos boards) is the Amiga-style system that kept the Amiga feel and made it fast and modern: the *Ambient* desktop, MUI programs, a quick start and a calm, consistent look. NBPOS already borrows much from the Amiga ([AMIGA.md](AMIGA.md)); this page lists seven everyday conveniences that MorphOS users love. Everything here is **[1.0]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed.
 
 Credits are given as fairly as we can. Where a detail of the MorphOS original still needs checking on a real MorphOS machine, the line says so; corrections are welcome as issues.
 
@@ -29,18 +29,18 @@ After step 214 ([MAP.md](MAP.md)):
 | Step | Work |
 | --- | --- |
 | 215 | Mount an image by right-click: ISO 9660 and UDF reader in the Fortress (read-only), loop mounting in the Linux box, *Mount* and *Eject* in Cabinet Pro and Neo DOS (`MOUNT`, `EJECT`) |
-| 216 | Breadcrumb bar in Cabinet Pro, with drop to move and sibling menus |
+| 216 | Breadcrumb bar in Cabinet Pro, with drop to move and sibling menus; **first part coded** (round 13, 24 December 2026: `PATHBAR`, REAL-PC-TEST 4ch) |
 | 217 | Gadget menus on every Neo Kit window; the same menu on the title bar |
 | 218 | Clips: clipboard history on the Bar, pinning, Keyring exclusion, Kids' room rule |
 | 219 | Emulation in a window: windowed mode and pixel-sharp scaling for every Arcade emulator, Neo + Enter |
-| 220 | Arcade Amiga wizard: ROM finder (Amiga Forever, AROS ROM), Workbench set-up from the user's disks, WHDLoad folder import, one Arcade box |
+| 220 | Arcade Amiga wizard: ROM finder (Amiga Forever, AROS ROM), Workbench set-up from the user's disks, WHDLoad folder import, one Arcade box; **first part coded** (round 13, 24 December 2026: `AMIGA ROMS`, REAL-PC-TEST 4ch) |
 | 221 | A disk as a file: `DEVS:Disks/` raw images behind Lock, backup and restore with a named confirmation |
 
 About **9 person-months**: image mounting 1.5, breadcrumbs 0.5, gadget menus 1, Clips 1, emulation in a window 1, the Amiga wizard 2.5, a disk as a file 1.5. Each step with a boot test or a screenshot test.
 
 ## Other Amiga roads: p.OS, Amithlon and Amiga Anywhere (added 29 November 2026)
 
-MorphOS was one of several attempts around 2000 to carry the Amiga forward. Three others failed as products but left good ideas. NBPOS takes one concrete thing from each. All three are **[lite]**.
+MorphOS was one of several attempts around 2000 to carry the Amiga forward. Three others failed as products but left good ideas. NBPOS takes one concrete thing from each. All three are **[1.0]**.
 
 ### p.OS (proDAD, 1996 to 1998)
 

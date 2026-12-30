@@ -321,12 +321,25 @@ pub fn key(record: bool) {
 }
 
 static KEY_RECORD: AtomicBool = AtomicBool::new(false);
+/// Taken from the desk's menu: wait for the menu to close first, so it is
+/// not in the picture (the owner, 24 December 2026).
+static KEY_WAIT: AtomicBool = AtomicBool::new(false);
+
+/// Neo menu › Screen picture › Take a picture now / Record video: the
+/// same as Win+Shift+P or Win+Shift+R, a quarter second later.
+pub fn from_menu(record: bool) {
+    KEY_WAIT.store(true, Ordering::Relaxed);
+    key(record);
+}
 
 /// What the desk is told (code 0x1B): bits 0-1 the place, 2-3 what
 /// (0 picture, 1 take started, 2 take ended, 3 failed), 8.. the number.
 pub const GRAB_CODE: u64 = 0x1B;
 
 fn key_job() {
+    if KEY_WAIT.swap(false, Ordering::Relaxed) {
+        sched::sleep(25);
+    }
     let to = auto_place();
     let (what, n) = if KEY_RECORD.load(Ordering::Relaxed) {
         if RUNNING.load(Ordering::Relaxed) {

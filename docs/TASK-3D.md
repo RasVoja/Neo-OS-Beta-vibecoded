@@ -157,7 +157,7 @@ Important: today Neo has **no GPU driver** (class 0, the CPU draws through the U
 | Raspberry Pi 5 (V3D 7) | Yes | Simple, 720p (untested, no ARM tester) |
 | Old PC with no driver | Yes, CPU | No |
 
-**Conclusion:** the 2.5D Room is the right experiment for now: it runs on your PC already on the framebuffer, runs on every Lite target, and does not wait for a GPU driver.
+**Conclusion:** the 2.5D Room is the right experiment for now: it runs on your PC already on the framebuffer, runs on every NBPOS target, and does not wait for a GPU driver.
 
 ### 5.3 Texels and voxels: do they speed up 2.5D?
 
@@ -222,7 +222,7 @@ All are **original** games (no one else's names, pictures, music or levels), on 
 |---|---|---|---|---|
 | **Atoms** (new original game) | Atomix (Thalion, Amiga/Atari ST, 1990); KAtomic (KDE, GPL, Linux) | Slide atoms until you build the molecule | 2D board › isometric › 3D molecule in a voxel cube › VR "lab" | Chemistry levels for school with Serbian names; a pack *Pavle Savić's lab* |
 | **Crystal: Jewels** (a mode of the existing **Crystal**, not a new game) | Columns (Sega, 1990); Bejeweled (PopCap, 2001) | Next to hexagonal blocks, a jewel-matching mode and a level editor | 2D › 2.5D hex board › 3D tower | Jewels with Pirot rug motifs; music from Gramophone |
-| **Arena 22** (new original game) | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga/Atari ST, 1991) | A short arena: your vehicle against drones, jump/shield pads, buying weapons between days. **A showcase users mod** (new arena, drone, weapon as a text file) | 2.5D isometric › 3D › VR | An arena in Belgrade in 2126, at Ušće; drones called "Sparrows" |
+| **Arena 22** (new original game) | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga/Atari ST, 1991) | A short arena: your vehicle against drones, jump/shield pads, buying weapons between days. **A showcase users mod** (new arena, drone, weapon as a text file) | 2.5D isometric › 3D › VR | An arena in Belgrade in 2126, at Belgrade Waterfront (full game: Ušće, Terazije, Pula, Rome, Viminacium), destructible in the fight; drones called "Sparrows" |
 | **Orbit** (new original game) | Elite (Acornsoft, BBC Micro, 1984); Frontier: Elite II (1993); Frontier: First Encounters (1995); Oolite (GPL, 2004) | A small space demo: one system, one ship, Newtonian flight, docking at a station, trade in 5 goods. Users add systems and ships | Vector 3D with textures, Voxel Space for landing › VR cockpit | The *Milanković* system, *Tesla* and *Pupin* stations, the ship *Galeb* (after the G-2 Galeb jet) |
 
 **Important for Orbit and JJFFE:** JJFFE is a reconstruction of the **original** Frontier: First Encounters DOS executable; the new Amiga 68K port (November 2026) also needs the original game data and is not official. Neo **cannot ship** a game based on JJFFE. Proposal: **our own engine** on neo-3dgui.library; for fans, Oolite (GPL) in the Linux box and a *Bring your own files* page (as for OpenXcom) for those who own the original.
@@ -242,8 +242,8 @@ Order by difficulty: Crystal mode (easiest, the game exists) › Atoms › Arena
 | 793 | **Step into the file**: quick editing of photo, video and text in Cabinet from NeoPhoto/NeoFilm/Quill code | 1.1 | 2.5 pm |
 | 794 | Multimodal "this/here": voice + pointer/finger | 1.2 | 1.5 pm |
 | 795 | Ambient triggers (time, battery, device) and *Focus* per task, all off until the user turns them on | 1.1 | 1 pm |
-| 796 | **neo-25dgui.library** (isometry, atlas, dirty rects, Voxel Space) | 1.1 | 2.5 pm |
-| 797 | **neo-3dsound.library** + spatial sound on the desk, earcons, sonar | 1.1 | 2 pm |
+| 796 | **neo-25dgui.library** (isometry, atlas, dirty rects, Voxel Space); moved into 1.0, first part coded 25 Dec 2026 (`user/neo-25dgui`) | 1.1 | 2.5 pm |
+| 797 | **neo-3dsound.library** + spatial sound on the desk, earcons, sonar; moved to the end of 1.0, first part coded 25 Dec 2026 for Arena 22 (`user/neo-3dsound`, `GAMESOUND`) | 1.1 | 2 pm |
 | 798 | **Room 2.5D** desk mode (objects by file kind, Room from '85) | 1.1, experiment | 3 pm |
 | 799 | **neo-3dgui.library** (software rasteriser, Vulkan through Mesa, OpenXR bridge) | 1.2 | 4 pm |
 | 800 | **Space 3D** desk mode, the same in VR | 1.2 | 3 pm |

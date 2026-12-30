@@ -200,10 +200,42 @@ pub fn lux(shell: &mut Shell, hist: &History, arg: &str) {
             println!("{}", tr("LUX <program> <radnja> [reči] je izvršava.", "LUX <program> <action> [words] does it."));
         }
         (Some(p), None) => {
+            // Step 1203: the front row (pinned, or the first three), then
+            // the rest under More.
+            let pins = pins_of(p);
+            let mine = || neo_lux::ACTIONS.iter().filter(|x| x.program.eq_ignore_ascii_case(p));
+            let front = |x: &neo_lux::Action, k: usize| {
+                if pins.as_str().is_empty() {
+                    k < 3
+                } else {
+                    pins.as_str().split(',').any(|a| a.eq_ignore_ascii_case(x.name))
+                }
+            };
             let mut any = false;
-            for x in neo_lux::ACTIONS.iter().filter(|x| x.program.eq_ignore_ascii_case(p)) {
+            for (k, x) in mine().enumerate().filter(|(k, x)| front(x, *k)) {
+                if !any {
+                    println!("{}", tr("Napred:", "In front:"));
+                }
+                let _ = k;
                 say(x);
                 any = true;
+            }
+            let mut more = false;
+            for (_, x) in mine().enumerate().filter(|(k, x)| !front(x, *k)) {
+                if !more {
+                    println!("{}", tr("Još:", "More:"));
+                    more = true;
+                }
+                say(x);
+            }
+            if any {
+                println!(
+                    "{}",
+                    tr(
+                        "PIN <program> <radnja> je stavlja napred, UNPIN vraća.",
+                        "PIN <program> <action> puts it in front, UNPIN takes it back."
+                    )
+                );
             }
             if !any {
                 println!("LUX: {} {}", p, tr("nema radnji (LUX ih nabraja).", "declares no actions (LUX lists them)."));
@@ -245,4 +277,80 @@ fn cyr_if(s: &str) -> crate::Txt {
     } else {
         plain(s)
     }
+}
+
+/// The pinned actions of a program (ENVARC:pin<program>), "a,b,c".
+fn pins_of(program: &str) -> crate::Txt {
+    let mut key = crate::Txt::new();
+    key.push("pin");
+    key.push(program);
+    let mut low = [0u8; 40];
+    let k = key.as_str().len().min(low.len());
+    for (d, s) in low.iter_mut().zip(key.as_str().bytes()) {
+        *d = s.to_ascii_lowercase();
+    }
+    let v = crate::looks::now_text(&low[..k]);
+    plain(if v == "none" { "" } else { v })
+}
+
+/// PIN and UNPIN <program> <action> (step 1203, first part): the front
+/// row of a program's actions, kept per program in ENVARC:. PIN
+/// <program> shows it; UNPIN <program> ALL goes back to the first three.
+/// Inspired by: Customise Toolbar (Mac OS X Finder, 2001), the Quick
+/// Access Toolbar (Microsoft Office 2007).
+pub fn pin(arg: &str, on: bool) {
+    let mut w = arg.split_whitespace();
+    let (Some(p), a) = (w.next(), w.next()) else {
+        println!("PIN|UNPIN <program> <{}>", tr("radnja", "action"));
+        return;
+    };
+    let mut key = crate::Txt::new();
+    key.push("pin");
+    for c in p.chars() {
+        let mut b = [0u8; 4];
+        key.push(c.to_ascii_lowercase().encode_utf8(&mut b));
+    }
+    let old = pins_of(p);
+    let Some(a) = a else {
+        let shown = if old.as_str().is_empty() {
+            tr("prve tri radnje", "the first three actions")
+        } else {
+            plain(old.as_str())
+        };
+        println!("{} {}: {}", tr("Napred za", "In front for"), p, shown.as_str());
+        return;
+    };
+    if !on && a.eq_ignore_ascii_case("all") {
+        crate::looks::keep(key.as_str(), "none");
+        println!("{} {}", tr("Napred opet prve tri radnje za", "The first three actions in front again for"), p);
+        return;
+    }
+    let Some(x) = neo_lux::find(p, a) else {
+        println!("PIN: {} {} {}", p, a, tr("nije radnja (LUX ih nabraja).", "is not an action (LUX lists them)."));
+        return;
+    };
+    let mut new = crate::Txt::new();
+    for o in old.as_str().split(',').filter(|o| !o.is_empty() && !o.eq_ignore_ascii_case(x.name)) {
+        if !new.as_str().is_empty() {
+            new.push(",");
+        }
+        new.push(o);
+    }
+    if on {
+        if !new.as_str().is_empty() {
+            new.push(",");
+        }
+        new.push(x.name);
+    }
+    crate::looks::keep(key.as_str(), if new.as_str().is_empty() { "none" } else { new.as_str() });
+    println!(
+        "{} {} {}",
+        x.name,
+        if on {
+            tr("je sada napred za", "is now in front for")
+        } else {
+            tr("je sada pod Još za", "is now under More for")
+        },
+        x.program
+    );
 }

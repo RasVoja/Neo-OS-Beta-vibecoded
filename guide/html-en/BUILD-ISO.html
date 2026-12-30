@@ -98,10 +98,10 @@ image, optimized build and installing beside Windows 11</h1>
 Plan, 27 November 2026</p>
 <h2 id="1-what-exists">1. What exists</h2>
 <p><code>scripts/make-usb-image.sh</code> builds
-<code>target/neo-lite-x86_64.iso</code>: a hybrid ISO that boots from a
-CD or from a USB stick on PCs with BIOS or UEFI. GRUB loads Fortress
-with Multiboot2 and the boot image as a module. CI boots it with SeaBIOS
-and with OVMF (<code>scripts/test-usb-x86_64.sh</code>). It needs
+<code>target/neo-x86_64.iso</code>: a hybrid ISO that boots from a CD or
+from a USB stick on PCs with BIOS or UEFI. GRUB loads Fortress with
+Multiboot2 and the boot image as a module. CI boots it with SeaBIOS and
+with OVMF (<code>scripts/test-usb-x86_64.sh</code>). It needs
 <code>grub-pc-bin</code>, <code>grub-efi-amd64-bin</code>,
 <code>xorriso</code> and <code>mtools</code>.</p>
 <p>The image is a live system: nothing is written to any disk by itself.

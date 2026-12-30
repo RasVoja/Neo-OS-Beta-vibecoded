@@ -33,7 +33,7 @@ Gde Neo ima svoj izmenjeni program, **Neo nudi samo svoju verziju**. Riznica, In
 | **Talas** | Audacity | režim Gramofona, pregled efekta uživo, glasnoća po EBU R128, regioni u fajlove, razmena među režimima | popraviš snimak bez izlaska iz muzičkog programa |
 | **Putnik** | WebKit | engine po sajtu, Štit uključen od starta, strana na ćirilici ili latinici, Mojeek bez AI, Retro prikaz (877) | mirno, privatno pregledanje bez podešavanja |
 | **Gramofon** | HippoPlayer, libopenmpt, Hydrogen, projectM | Biblioteka, Disk, Produkcija i Uredi u jednom prozoru, Amiga i čip formati, skinovi tema | sav rad sa muzikom na jednom mestu |
-| **Pero** | jezgro LibreOffice Writer-a | režimi običan tekst, Markdown i HTML, pošalji kao mejl | pišeš i šalješ bez brige o formatu |
+| **Pero** | Neo-ov sopstveni program (sopstveni DOCX, ODT, RTF u 1.0); LibreOffice iza njega za teške slučajeve | režimi običan tekst, Markdown i HTML, pošalji kao mejl | pišeš i šalješ bez brige o formatu |
 | **Album** | gThumb | Neo Kit interfejs, Smart Drop, uvoz sa kamere (738) | slike sređene bez podešavanja |
 | **Ormar** | Haiku Tracker, libarchive | dva panela, arhive i diskovi kao fascikle, `UDF:` (869) | jedan menadžer fajlova za diskove, optičke diskove, telefone i arhive |
 

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Neo test box (step 811): Neo Boing Platinum OS in a QEMU window on Linux
 # or macOS, in two minutes. Put the ISO next to this script (any
-# NBPOS-*.iso or neo-boing-platinum-os-lite-x86_64.iso) and run:
+# NBPOS-*.iso or neo-boing-platinum-os-x86_64.iso) and run:
 #   sh neo-testbox.sh            the desk, 4 GB of memory, 4 cores
 # A disk file (neo-testbox-disk.img, 2 GB) keeps DH0: between runs, so
 # settings and files stay. Nothing is sent anywhere. NEO_TESTBOX_EXTRA adds
@@ -9,7 +9,7 @@
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 iso=$(ls "$here"/NBPOS-*.iso 2>/dev/null | tail -n 1 || true)
-[ -n "$iso" ] || iso="$here/neo-boing-platinum-os-lite-x86_64.iso"
+[ -n "$iso" ] || iso="$here/neo-boing-platinum-os-x86_64.iso"
 [ -f "$iso" ] || { echo "No Neo ISO next to this script: put NBPOS-...iso here."; exit 1; }
 qemu=$(command -v qemu-system-x86_64 || true)
 if [ -z "$qemu" ]; then

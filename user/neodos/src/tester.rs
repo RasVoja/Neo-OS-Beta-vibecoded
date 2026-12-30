@@ -18,8 +18,10 @@
 //! - `TESTER REPORT <text>`: one bug report file with the build, the marks
 //!   and the end of the boot log, on the stick or DH0:.
 //!
-//! The window on the desk with the same buttons comes with the Neo Kit
-//! window (steps 617 to 619); the QR code with it.
+//! - `TESTER WINDOW` (SR `TESTER PROZOR`, round 60): the same list as a
+//!   window, like a to-do list in Quill: a box per task (passed, failed,
+//!   skipped), the comment under it, Export and Report a bug on buttons;
+//!   Help › Testing on the menu bar opens it (`testwin.rs`).
 //!
 //! Inspired by: Ubuntu Apport (Linux, 2007), Feedback Hub (Windows, 2015)
 //! and the Grim Reaper report (AmigaOS 4, 2006).
@@ -30,25 +32,43 @@ use neo_rt::println;
 const GITHUB: &str = "https://github.com/RasVoja/Neo-OS-Beta-vibecoded/issues";
 const MARKS: &str = "tester/marks";
 const NOTES: &str = "tester/notes";
-const NOTES_LEN: usize = 8 * 1024;
+const NOTES_LEN: usize = 64 * 1024;
 static mut NOTE_BUF: [u8; NOTES_LEN] = [0; NOTES_LEN];
-const MOST: usize = 64;
-const TEXT_LEN: usize = 32 * 1024;
+static mut NOTE_OUT: [u8; NOTES_LEN] = [0; NOTES_LEN];
+/// Marks kept for this many tasks: the whole Word list of untested tasks
+/// (633 at S-174) comes into Neo from the 5 % ISO on (the owner, 24
+/// December 2026), with the same numbers as in Word.
+pub(crate) const MOST: usize = 1024;
+const TEXT_LEN: usize = 256 * 1024;
 static mut TASKS: [u8; TEXT_LEN] = [0; TEXT_LEN];
-static mut OUT: [u8; TEXT_LEN + 4096] = [0; TEXT_LEN + 4096];
+/// The list with marks and notes, as written out (TXT, MD).
+const SHEET_LEN: usize = TEXT_LEN + TEXT_LEN / 2 + NOTES_LEN;
+static mut SHEET: [u8; SHEET_LEN] = [0; SHEET_LEN];
+static mut OUT: [u8; SHEET_LEN + 64] = [0; SHEET_LEN + 64];
+static mut GO_COPY: [u8; TEXT_LEN] = [0; TEXT_LEN];
 
 /// The task list of this ISO, in the user's language.
-fn tasks() -> &'static str {
-    let path = if crate::dos_lang() >= 2 { "tools/tester/tasks-sr.txt" } else { "tools/tester/tasks-en.txt" };
-    // Safe: only the one thread of Neo DOS uses the buffer.
+pub(crate) fn tasks() -> &'static str {
+    let sr = crate::dos_lang() >= 2;
+    // Safe: only the one thread of Neo DOS uses the buffers.
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(TASKS) };
+    // BOOT: holds them packed (raw deflate, round 19); GO_COPY is free here.
+    let packed = if sr { "tools/tester/tasks-sr.z" } else { "tools/tester/tasks-en.z" };
+    let tmp = unsafe { &mut *core::ptr::addr_of_mut!(GO_COPY) };
+    let k = crate::envver::read_small(VOLUMES[0].1, packed, tmp);
+    if k > 0 && k < tmp.len() {
+        if let Ok(n) = neo_zip::inflate::inflate(&tmp[..k], buf) {
+            return core::str::from_utf8(&buf[..n]).unwrap_or("");
+        }
+    }
+    let path = if sr { "tools/tester/tasks-sr.txt" } else { "tools/tester/tasks-en.txt" };
     let n = crate::envver::read_small(VOLUMES[0].1, path, buf);
     core::str::from_utf8(&buf[..n]).unwrap_or("")
 }
 
 /// Task lines: "<n> | <try> | <expect>"; lines starting with # are the
 /// title.
-fn task_lines(text: &str) -> impl Iterator<Item = (usize, &str)> {
+pub(crate) fn task_lines(text: &str) -> impl Iterator<Item = (usize, &str)> {
     text.lines().filter_map(|l| {
         let (n, rest) = l.split_once('|')?;
         Some((n.trim().parse::<usize>().ok()?, rest.trim()))
@@ -68,23 +88,24 @@ fn store() -> Option<neo_rt::Handle> {
 }
 
 /// The notes file: "<n>|<text>" lines.
-fn notes() -> &'static str {
+pub(crate) fn notes() -> &'static str {
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(NOTE_BUF) };
     let n = store().map_or(0, |d| crate::envver::read_small(d, NOTES, buf));
     core::str::from_utf8(&buf[..n]).unwrap_or("")
 }
 
-fn note_of(all: &str, n: usize) -> &str {
+pub(crate) fn note_of(all: &str, n: usize) -> &str {
     all.lines()
         .filter_map(|l| l.split_once('|'))
         .find(|(k, _)| k.trim().parse::<usize>().ok() == Some(n))
         .map_or("", |(_, t)| t)
 }
 
-fn set_note(n: usize, text: &str) {
+pub(crate) fn set_note(n: usize, text: &str) {
     let Some(dir) = store() else { return };
     let old = notes();
-    let mut out = [0u8; NOTES_LEN];
+    // Safe: only the one thread of Neo DOS uses the buffer.
+    let out = unsafe { &mut *core::ptr::addr_of_mut!(NOTE_OUT) };
     let mut k = 0;
     let mut add = |b: &[u8], k: &mut usize| {
         let m = b.len().min(NOTES_LEN - *k);
@@ -123,7 +144,7 @@ impl Bars for str {
     }
 }
 
-fn marks() -> [u8; MOST] {
+pub(crate) fn marks() -> [u8; MOST] {
     let mut m = [b' '; MOST];
     let mut buf = [0u8; MOST];
     let n = store().map_or(0, |d| crate::envver::read_small(d, MARKS, &mut buf));
@@ -177,7 +198,7 @@ fn put(dir: neo_rt::Handle, name: &str, body: &[u8]) -> bool {
     neo_rt::put(dir, &out[..name.len() + body.len()], name.len()).is_ok()
 }
 
-fn set_mark(n: usize, m: u8) {
+pub(crate) fn set_mark(n: usize, m: u8) {
     if n == 0 || n > MOST {
         println!("TESTER: 1..{}", MOST);
         return;
@@ -305,17 +326,16 @@ fn plain(out: &mut [u8]) -> usize {
 }
 
 /// Writes tester-results.txt and .md to the stick (or DH0:).
-fn export() {
+pub(crate) fn export() {
     let Some((dir, vol)) = target() else {
         println!("{}", tr("TESTER: nema stika ni diska za upis.", "TESTER: no stick or disk to write to."));
         return;
     };
-    let body = unsafe { &mut *core::ptr::addr_of_mut!(TASKS) };
-    let mut tmp = [0u8; 16 * 1024];
+    // Safe: only the one thread of Neo DOS uses the buffer.
+    let sheet = unsafe { &mut *core::ptr::addr_of_mut!(SHEET) };
     for (name, md) in [("tester-results.txt", false), ("tester-results.md", true)] {
-        let n = if md { markdown(&mut tmp, "") } else { plain(&mut tmp) };
-        body[..n].copy_from_slice(&tmp[..n]);
-        if put(dir, name, &body[..n]) {
+        let n = if md { markdown(sheet, "") } else { plain(sheet) };
+        if put(dir, name, &sheet[..n]) {
             println!("{} {}{} ({} B)", tr("Upisano", "Written to"), vol, name, n);
         } else {
             println!("{} {}{}", tr("TESTER: upis nije uspeo:", "TESTER: could not write"), vol, name);
@@ -327,7 +347,8 @@ fn export() {
 fn go(from: usize) {
     let text = tasks();
     // Copy: tasks() and notes() share buffers with what is written.
-    let mut copy = [0u8; 16 * 1024];
+    // Safe: only the one thread of Neo DOS uses the buffer.
+    let copy = unsafe { &mut *core::ptr::addr_of_mut!(GO_COPY) };
     let k = text.len().min(copy.len());
     copy[..k].copy_from_slice(&text.as_bytes()[..k]);
     let text = core::str::from_utf8(&copy[..k]).unwrap_or("");
@@ -405,15 +426,37 @@ pub fn command(arg: &str) {
             if let Some(t) = text.lines().find(|l| l.starts_with('#')) {
                 println!("{}", t.trim_start_matches('#').trim());
             }
+            // The whole Word list is 600 tasks and more: a page of 20 at
+            // a time (TESTER TASKS <n> from task n, TESTER TASKS ALL).
             let m = marks();
-            let mut any = false;
+            let word = rest.split_whitespace().next().unwrap_or("");
+            let all = word.eq_ignore_ascii_case("all") || word.eq_ignore_ascii_case("sve");
+            let from = num().max(1);
+            let (mut shown, mut total, mut open, mut last) = (0, 0, 0, 0);
             for (n, rest) in task_lines(text) {
                 let mark = if n >= 1 && n <= MOST { m[n - 1] } else { b' ' };
-                println!("{:>3}. [{}] {}", n, mark_word(mark), rest);
-                any = true;
+                total += 1;
+                if mark == b' ' {
+                    open += 1;
+                }
+                if n >= from && (all || shown < 20) {
+                    println!("{:>3}. [{}] {}", n, mark_word(mark), rest);
+                    shown += 1;
+                    last = n;
+                }
             }
-            if !any {
+            if total == 0 {
                 println!("{}", tr("Na ovom ISO-u nema liste zadataka.", "This ISO has no task list."));
+            } else {
+                println!("{} {}, {} {}.", tr("Zadataka:", "Tasks:"), total, tr("otvoreno", "open"), open);
+                if !all && last < total {
+                    println!(
+                        "{} {} {}",
+                        tr("Dalje: TESTER TASKS", "More: TESTER TASKS"),
+                        last + 1,
+                        tr("(ili TESTER TASKS ALL)", "(or TESTER TASKS ALL)")
+                    );
+                }
             }
         }
         "pass" | "proslo" | "prošlo" | "fail" | "nije" | "skip" | "preskoci" | "preskoči" => {
@@ -439,57 +482,80 @@ pub fn command(arg: &str) {
         }
         "go" | "kreni" => go(num()),
         "export" | "izvoz" => export(),
-        "report" | "prijava" => {
-            let report = true;
-            let Some((dir, vol)) = target() else {
-                println!("{}", tr("TESTER: nema stika ni diska za upis.", "TESTER: no stick or disk to write to."));
-                return;
-            };
-            let body = unsafe { &mut *core::ptr::addr_of_mut!(TASKS) };
-            // The list is read into TASKS again by markdown(): build in a copy.
-            let mut tmp = [0u8; 16 * 1024];
-            let mut n = markdown(&mut tmp, if report { rest } else { "" });
-            if report {
-                // The end of the boot log, for the developers: read in
-                // chunks, the last 4 KiB kept.
-                let mut lb = [0u8; 4096];
-                let mut chunk = [0u8; 1024];
-                let (mut offset, mut kept) = (0u64, 0usize);
-                while let Ok(k) = neo_rt::read_log(KEYBOARD, &mut chunk, offset) {
-                    if k == 0 {
-                        break;
-                    }
-                    let k = k.min(chunk.len());
-                    offset += k as u64;
-                    if kept + k > lb.len() {
-                        let drop = kept + k - lb.len();
-                        lb.copy_within(drop..kept, 0);
-                        kept -= drop;
-                    }
-                    lb[kept..kept + k].copy_from_slice(&chunk[..k]);
-                    kept += k;
-                }
-                let head = b"\n## Boot log (end)\n\n```\n";
-                for part in [&head[..], &lb[..kept], b"\n```\n"] {
-                    let take = part.len().min(tmp.len() - n);
-                    tmp[n..n + take].copy_from_slice(&part[..take]);
-                    n += take;
-                }
-            }
-            body[..n].copy_from_slice(&tmp[..n]);
-            let name = if report { "neo-bug-report.md" } else { "tester-results.md" };
-            if put(dir, name, &body[..n]) {
-                println!("{} {}{} ({} B)", tr("Upisano", "Written to"), vol, name, n);
-                if report {
-                    println!("{} {}", tr("Pošalji ga na", "Send it to"), GITHUB);
-                }
-            } else {
-                println!("{} {}{}", tr("TESTER: upis nije uspeo:", "TESTER: could not write"), vol, name);
-            }
-        }
+        "report" | "prijava" => report(rest),
+        "window" | "prozor" => crate::testwin::open(),
         _ => println!(
-            "TESTER [GO [n] | TASKS | PASS|FAIL|SKIP <n> [note] | NOTE <n> <text> | EXPORT | REPORT <{}>]",
+            "TESTER [WINDOW | GO [n] | TASKS | PASS|FAIL|SKIP <n> [note] | NOTE <n> <text> | EXPORT | REPORT <{}>]",
             tr("tekst", "text")
         ),
+    }
+}
+
+/// TESTER REPORT <text>: one bug report with the build, the marks, the
+/// notes, the hits and the end of the boot log, on the stick or DH0:.
+pub(crate) fn report(rest: &str) {
+    let report = true;
+    let Some((dir, vol)) = target() else {
+        println!("{}", tr("TESTER: nema stika ni diska za upis.", "TESTER: no stick or disk to write to."));
+        return;
+    };
+    // Safe: only the one thread of Neo DOS uses the buffer.
+    let tmp = unsafe { &mut *core::ptr::addr_of_mut!(SHEET) };
+    let mut n = markdown(tmp, if report { rest } else { "" });
+    if report {
+        // The end of the boot log, for the developers: read in
+        // chunks, the last 4 KiB kept.
+        let mut lb = [0u8; 4096];
+        let mut chunk = [0u8; 1024];
+        let (mut offset, mut kept) = (0u64, 0usize);
+        while let Ok(k) = neo_rt::read_log(KEYBOARD, &mut chunk, offset) {
+            if k == 0 {
+                break;
+            }
+            let k = k.min(chunk.len());
+            offset += k as u64;
+            if kept + k > lb.len() {
+                let drop = kept + k - lb.len();
+                lb.copy_within(drop..kept, 0);
+                kept -= drop;
+            }
+            lb[kept..kept + k].copy_from_slice(&chunk[..k]);
+            kept += k;
+        }
+        // Step 1178: the hits this session (RAM:hits.log, HITS).
+        let mut hits = neo_rt::lang::Txt::new();
+        let _ = core::fmt::Write::write_fmt(
+            &mut hits,
+            format_args!("\n## Hits this session: {} (HITS, RAM:hits.log)\n", crate::steady::hit_count()),
+        );
+        // Step 1178: zero hits is a pass rule, and the heap walls.
+        let (walls, broken) = crate::keeper::bedem_state();
+        let _ = core::fmt::Write::write_fmt(
+            &mut hits,
+            format_args!(
+                "Zero hits rule: {}\nHeap walls (Bedem): {}, {} written over\n",
+                if crate::steady::hit_count() == 0 { "pass" } else { "fail (or LAWBREAKER on purpose)" },
+                if walls { "on" } else { "off" },
+                broken
+            ),
+        );
+        let take = hits.as_str().len().min(tmp.len() - n);
+        tmp[n..n + take].copy_from_slice(&hits.as_str().as_bytes()[..take]);
+        n += take;
+        let head = b"\n## Boot log (end)\n\n```\n";
+        for part in [&head[..], &lb[..kept], b"\n```\n"] {
+            let take = part.len().min(tmp.len() - n);
+            tmp[n..n + take].copy_from_slice(&part[..take]);
+            n += take;
+        }
+    }
+    let name = if report { "neo-bug-report.md" } else { "tester-results.md" };
+    if put(dir, name, &tmp[..n]) {
+        println!("{} {}{} ({} B)", tr("Upisano", "Written to"), vol, name, n);
+        if report {
+            println!("{} {}", tr("Pošalji ga na", "Send it to"), GITHUB);
+        }
+    } else {
+        println!("{} {}{}", tr("TESTER: upis nije uspeo:", "TESTER: could not write"), vol, name);
     }
 }

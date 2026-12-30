@@ -164,6 +164,11 @@ pub fn theme(shell: &Shell, arg: &str) {
     let (first, rest) = arg.split_once(' ').map_or((arg, ""), |(a, b)| (a, b.trim()));
     let is = |w: &str| first.eq_ignore_ascii_case(w);
     let mut text = [0u8; 1024];
+    if is("central") || is("centrala") {
+        // Theme Central (step 439).
+        crate::looks::theme_central(shell, rest);
+        return;
+    }
     if arg.is_empty() || is("show") || is("pokazi") {
         let n = theme::write(&silver(), &mut text);
         // The owner's S-162 report: with Roots on, this looked like the
@@ -544,6 +549,10 @@ pub fn help_topic(arg: &str) -> Option<&'static str> {
     let (word, how) = arg.rsplit_once(' ').map_or((arg, ""), |(a, b)| (a.trim(), b.trim()));
     let (word, how) = if neo_rt::help::find(word).is_some() && !how.is_empty() { (word, how) } else { (arg, "") };
     let sr = crate::dos_lang() >= 2;
+    // Step 369: HELP NOTHELPED <topic>, HELP FEEDBACK, HELP REVIEW.
+    if let Some(done) = crate::helpfb::command(arg) {
+        return done.then_some("");
+    }
     if word.eq_ignore_ascii_case("topics") || word.eq_ignore_ascii_case("teme") {
         println!(
             "{}",
@@ -762,7 +771,7 @@ const KEYS: [&[KeyRow]; 7] = [
     ],
     &[
         ("Ctrl+Amiga+Amiga", "Shift+Alt+Alt ili Ctrl+Alt+Del", "Shift+Alt+Alt or Ctrl+Alt+Del"),
-        ("desni taster: meni", "desni klik na traku menija", "right-click the menu bar"),
+        ("right button: menus", "desni klik na traku menija", "right-click the menu bar"),
         ("Amiga+M", "Prozor › Na Traku", "Window › To the Bar"),
         ("ASSIGN, C:, S:, LIBS:", "ASSIGN, C:, S:, LIBS: (korak 655)", "ASSIGN, C:, S:, LIBS: (step 655)"),
         ("S:Startup-Sequence", "S:startup-sequence, STARTUP", "S:startup-sequence, STARTUP"),
@@ -784,7 +793,7 @@ const KEYS: [&[KeyRow]; 7] = [
         ("PRINT 2+2", "CALC 2+2", "CALC 2+2"),
         ("LOAD \"\", RUN", "RUN <program>", "RUN <program>"),
         ("CAT, DIR mdv1_", "DIR DH0:", "DIR DH0:"),
-        ("QL izgled", "SETENV look ice (Win+L)", "SETENV look ice (Win+L)"),
+        ("QL look", "SETENV look ice (Win+L)", "SETENV look ice (Win+L)"),
     ],
     &[
         ("Home", "Win taster", "the Win key"),
@@ -810,7 +819,7 @@ pub fn keys_from(arg: &str) {
         println!("KEYS FROM WINDOWS | MAC | AMIGA | LINUX | QL | CONSOLE | RARE");
         return;
     };
-    println!("{:<24} {}", tr("Tamo", "There"), tr("Ovde, na Neo-u", "Here, on Neo"));
+    println!("{:<24} {}", tr("Tamo", "There").as_str(), tr("Ovde, na Neo-u", "Here, on Neo"));
     for (there, sr, en) in KEYS[n as usize - 1].iter() {
         println!("{:<24} {}", there, tr(sr, en));
     }

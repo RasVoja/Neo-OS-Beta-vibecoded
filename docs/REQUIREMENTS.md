@@ -4,13 +4,13 @@
 
 > **Flies on every class.**
 
-Neo Boing Platinum OS (NBPOS) Lite runs on ordinary **x86_64** PCs and **ARM (AArch64)** boards. It does not need any Neo hardware. This page sets three levels, **Minimum**, **Optimal** and **Maximum**, says what each level gives you, and explains how the system finds its level by itself and tunes itself to it.
+Neo Boing Platinum OS (NBPOS) runs on ordinary **x86_64** PCs and **ARM (AArch64)** boards. It does not need any Neo hardware. This page sets three levels, **Minimum**, **Optimal** and **Maximum**, says what each level gives you, and explains how the system finds its level by itself and tunes itself to it.
 
-**Status:** these are targets for Lite 1.0, not measurements. Today's ISO draws the desk on the boot loader's framebuffer (UEFI GOP or VBE), has no GPU driver and no sound driver yet ([STATUS.md](STATUS.md)). Items marked *(to be checked)* are not confirmed yet.
+**Status:** these are targets for 1.0, not measurements. Today's ISO draws the desk on the boot loader's framebuffer (UEFI GOP or VBE), has no GPU driver and no sound driver yet ([STATUS.md](STATUS.md)). Items marked *(to be checked)* are not confirmed yet.
 
 ## 1. The three levels on x86_64
 
-All numbers below are **estimates** for Lite 1.0, not measurements.
+All numbers below are **estimates** for 1.0, not measurements.
 
 | | **Minimum** | **Optimal** | **Maximum** |
 | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ NBPOS uses the Sound Blaster names as an easy **measure of what you hear**, the 
 
 **Real old cards.** Native drivers for ISA Sound Blaster cards (SB16, AWE32, AWE64) are **not planned** for the system itself: they only fit very old boards. In the Arcade, DOSBox and 86Box/PCem **emulate** the SB16 and AWE32 for old games and demos ([GAMES.md](GAMES.md)). PCI Live!/Audigy cards may work later through the Linux box drivers (`snd-emu10k1`, *to be checked*).
 
-### Native ASIO [lite] (added 2 December 2026)
+### Native ASIO [1.0] (added 2 December 2026)
 
 NBPOS speaks **ASIO natively**: the ASIO 2 driver interface is part of the system, not only a bridge from Windows. A music program built for NBPOS opens an ASIO device directly, the same way it would on Windows, and gets the card's own buffers with no mixer in between.
 
@@ -83,9 +83,9 @@ NBPOS speaks **ASIO natively**: the ASIO 2 driver interface is part of the syste
 
 | Step | Work |
 | --- | --- |
-| 420 | Neo ASIO service: the ASIO 2 interface from the GPLv3 SDK over Sonic Weapon's low-latency path; exclusive mode; one test program that records and plays back |
-| 421 | Settings › Sound › ASIO: card, buffer, rate, measured round-trip latency, direct monitoring; the Maximum profile finds the smallest stable buffer |
-| 422 | WineASIO bridge for Windows music programs in the Linux box; native VST 3 hosting for NBPOS music programs |
+| 1048 | Neo ASIO service: the ASIO 2 interface from the GPLv3 SDK over Sonic Weapon's low-latency path; exclusive mode; one test program that records and plays back |
+| 1049 | Settings › Sound › ASIO: card, buffer, rate, measured round-trip latency, direct monitoring; the Maximum profile finds the smallest stable buffer |
+| 1050 | WineASIO bridge for Windows music programs in the Linux box; native VST 3 hosting for NBPOS music programs |
 
 About **5 person-months**: the service 2.5, settings and buffer search 1, WineASIO and VST 3 1.5.
 
@@ -113,7 +113,7 @@ The **Calm** level and *reduced motion* switch animations off on every level. Pe
 
 The graphics plan itself (Vulkan 1.4 as the base, OpenGL through Zink, Glide as a retro mode, Neo RTG) is on its own page, [GRAPHICS.md](GRAPHICS.md).
 
-## 5. Level detection and self-tuning profiles [lite]
+## 5. Level detection and self-tuning profiles [1.0]
 
 At every start NBPOS **finds its level by itself** and picks a matching profile. The user never has to know the words "SSE2" or "Vulkan".
 

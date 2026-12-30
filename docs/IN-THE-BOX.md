@@ -8,7 +8,7 @@ The owner asked for one table of **every tool that comes in the box** with NBPOS
 
 - **Competitors, as checked on 12 December 2026:** Windows 11 version 25H2, macOS 27 Golden Gate, Ubuntu 26.04 LTS (Desktop). Only what comes with the system counts, not what you can download later.
 - **Every competitor claim has a source** in square brackets, for example [W1]; the list is at the end. Claims with no official source we could read are marked ***to be checked***. **Do not use a *to be checked* line in promo** until someone confirms it on the vendor's own page.
-- **NBPOS columns are a plan**, split by version: **1.0**, **1.1** and **1.2**. "Same" means the version keeps what the column to its left has. Today's NBPOS Lite is an early build (first desk, Neo DOS, small tools, installer, tested in QEMU and on one real PC); see [STATUS.md](STATUS.md). Where something already works today, the cell says **(works today)**.
+- **NBPOS columns are a plan**, split by version: **1.0**, **1.1** and **1.2**. "Same" means the version keeps what the column to its left has. Today's NBPOS is an early build (first desk, Neo DOS, small tools, installer, tested in QEMU and on one real PC); see [STATUS.md](STATUS.md). Where something already works today, the cell says **(works today)**.
 - No new roadmap steps come from this page. Step numbers point to [ROADMAP-1.0.md](ROADMAP-1.0.md) and [FEATURES.md](FEATURES.md).
 
 ## 1. Programs in the box

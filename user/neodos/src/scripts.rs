@@ -153,9 +153,47 @@ pub fn assign(shell: &Shell, arg: &str) -> bool {
         println!("ASSIGN LOAD: {} {}", n, tr("dodela iz ENVARC:assigns.", "assigns from ENVARC:assigns."));
         return true;
     }
+    // ASSIGN LAYERS <name:> [<file>] (step 242, first part): the places a
+    // union name stacks, top first, and which of them holds the file.
+    if first.eq_ignore_ascii_case("layers") || first.eq_ignore_ascii_case("slojevi") {
+        let name = w.next().unwrap_or("");
+        let file = w.next();
+        let Some(a) = mine().iter().find(|a| a.nlen > 0 && a.name().eq_ignore_ascii_case(name)) else {
+            println!("ASSIGN LAYERS <{}:> [<{}>]", tr("ime", "name"), tr("fajl", "file"));
+            return true;
+        };
+        println!("{} {} ({} {}):", tr("Slojevi imena", "Layers of"), a.name(), a.count, tr("mesta", "places"));
+        let mut found = false;
+        for k in 0..a.count {
+            let place = a.place(k);
+            let has = file.is_some_and(|f| {
+                let mut p = [0u8; 160];
+                let (pl, fl) = (place.len().min(80), f.len().min(79));
+                p[..pl].copy_from_slice(&place.as_bytes()[..pl]);
+                p[pl..pl + fl].copy_from_slice(&f.as_bytes()[..fl]);
+                core::str::from_utf8(&p[..pl + fl])
+                    .ok()
+                    .and_then(|path| shell.resolve(path))
+                    .is_some_and(|(v, path)| neo_rt::open(crate::VOLUMES[v].1, path).map(neo_rt::close).is_ok())
+            });
+            let mark = if has && !found {
+                found = true;
+                tr("  <- odavde je fajl", "  <- the file comes from here")
+            } else if has {
+                tr("  (i ovde, ali je skriven)", "  (here too, but hidden)")
+            } else {
+                tr("", "")
+            };
+            println!("  {}. {}{}", k + 1, place, mark);
+        }
+        if file.is_some() && !found {
+            println!("  {}", tr("Fajl nije ni u jednom sloju.", "The file is in no layer."));
+        }
+        return true;
+    }
     if !first.ends_with(':') || first.len() < 2 || first.len() > 16 {
         println!(
-            "ASSIGN <{}:> <{}> [ADD|PREPEND|DEFER|PATH] | <{}:> REMOVE | SAVE | LOAD",
+            "ASSIGN <{}:> <{}> [ADD|PREPEND|DEFER|PATH] | <{}:> REMOVE | SAVE | LOAD | LAYERS <name:> [file]",
             tr("ime", "name"),
             tr("mesto", "place"),
             tr("ime", "name")
@@ -360,6 +398,34 @@ pub fn load() -> usize {
 /// The return code of the last command (0 good, 5 WARN, 10 ERROR, 20 FAIL).
 static mut RC: u32 = 0;
 
+/// Step 235: while the start runs DH0:s/user-startup, how long each of its
+/// lines took, in milliseconds (index: the line, from 0; u32::MAX for a
+/// line that did not run).
+static mut LINE_MS: [u32; 64] = [u32::MAX; 64];
+static mut TIMING: bool = false;
+
+/// Step 235: turns the timing of script lines on (the start's
+/// user-startup) or off, and forgets the old times when turned on.
+pub fn time_lines(on: bool) {
+    // Safe: Neo DOS has one thread; only scripts::run reads these.
+    unsafe {
+        TIMING = on;
+        if on {
+            LINE_MS = [u32::MAX; 64];
+        }
+    }
+}
+
+/// The times of the last timed script: milliseconds per line.
+pub fn line_times() -> [u32; 64] {
+    unsafe { LINE_MS }
+}
+
+/// Milliseconds since boot, from the timer's ticks.
+fn now_ms() -> u64 {
+    neo_rt::stats().map_or(0, |s| s.ticks * 1000 / s.hz.max(1))
+}
+
 pub fn set_rc(rc: u32) {
     unsafe { RC = rc };
 }
@@ -410,7 +476,8 @@ pub fn ask(arg: &str) {
     let q = arg.trim().trim_matches('"');
     println!("{} ({}/{})", q, tr("d", "y"), tr("n", "n"));
     let mut line = [0u8; LINE_MAX];
-    let mut h = History { lines: [[0; LINE_MAX]; crate::HISTORY], lens: [0; crate::HISTORY], count: 0, next: 0 };
+    let mut h =
+        History { lines: [[0; LINE_MAX]; crate::HISTORY], lens: [0; crate::HISTORY], count: 0, next: 0, loaded: 0 };
     print!("> ");
     let got = read_line(keys(), &mut line, &mut h).unwrap_or("");
     let yes = matches!(got.trim().chars().next(), Some('y' | 'Y' | 'd' | 'D' | 'j' | 'J'));
@@ -525,7 +592,13 @@ pub fn run(shell: &mut Shell, hist: &History, script: &str) -> Option<i64> {
             ask(rest);
             continue;
         }
-        if let Some(code) = crate::command(shell, hist, line, 1) {
+        let timing = unsafe { TIMING };
+        let t0 = if timing { now_ms() } else { 0 };
+        let ended = crate::command(shell, hist, line, 1);
+        if timing && k - 1 < 64 {
+            unsafe { LINE_MS[k - 1] = (now_ms() - t0).min(u32::MAX as u64 - 1) as u32 };
+        }
+        if let Some(code) = ended {
             return Some(code);
         }
         if rc() >= failat {

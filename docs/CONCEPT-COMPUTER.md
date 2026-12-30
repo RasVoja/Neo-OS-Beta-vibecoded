@@ -6,8 +6,8 @@
 
 The owner decided to separate two things that have been mixed together in the documents, demos and videos:
 
-1. **The operating system** (Neo Boing Platinum OS, with Neo Boing Platinum OS Lite as its first release). It runs on existing generic x86_64 and ARM hardware, and it is the **dominant** thing in the repository, the demos and the videos.
-2. **The ideal computer concept** (Neo 500, 2000, 4000, the NeoPocket handheld, the Neo package, FPGA cores, Sun station and so on). A computer that would ship with the system, shown **fully apart**, labelled concept hardware. In it, **Neo Boing Platinum is only one extra feature**, and not the identity of the whole.
+1. **The operating system** (Neo Boing Platinum OS, with version 1.0 as its first release and 1.1, 1.2, 1.3 and later after it). It runs on existing generic x86_64 and ARM hardware, and it is the **dominant** thing in the repository, the demos and the videos.
+2. **The ideal computer concept** (Neo 500, 2000, 4000, the NeoPocket handheld, the Neo package, FPGA cores, Sun station and so on). A computer that would ship with the system, shown **fully apart**, labelled concept hardware. A build of the OS tuned for this hardware would only be an optimisation sub-version of the same OS, not a separate edition. In it, **Neo Boing Platinum is only one extra feature**, and not the identity of the whole.
 
 **The name.** The system is **Neo Boing Platinum OS** (decided 18 November 2026) and stands on its own on any PC or ARM board. On the concept computer (concept hardware) the preinstalled Neo Boing Platinum OS is one extra feature of the machine, next to its chips, cartridges and ROM; the machine is never a requirement of the system.
 
@@ -61,6 +61,6 @@ Six owner-made concept videos (about 7 minutes in total): Neo promo, Neo identit
 
 ### What the videos mean for the system (from a first look at frames)
 
-- **Belongs to the system (Lite, shown as demo material):** First Desk and the Neo Silver look, Gramophone, Vault (privacy), the games shelf, montage, three sound themes (Crystal, Wood, Chip), three fonts with Cyrillic and Latin, tiles with live data, the resident Dijana (moods: good morning, error, sleep).
+- **Belongs to the system (1.0 and later, shown as demo material):** First Desk and the Neo Silver look, Gramophone, Vault (privacy), the games shelf, montage, three sound themes (Crystal, Wood, Chip), three fonts with Cyrillic and Latin, tiles with live data, the resident Dijana (moods: good morning, error, sleep).
 - **Concept computer only (label as concept):** the board with ARM, FPGA and VSA-6000, ROM and NVMe cartridges, solar panel and battery, the Neo 500/2000/4000 models, "Studio in a box".
 - Videos that mix both need a cut or an on-screen "concept" label before they are used as the system's main demo. Only frames of two of the six were looked at; the rest is unchecked.

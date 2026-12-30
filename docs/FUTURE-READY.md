@@ -6,7 +6,7 @@
 
 The owner adopted this motto on 16 December 2026. It says in four words what the whole system is: the look, the habits and the fun of the classics, built on a base that uses the newest hardware when it is there. It sits next to the leitmotiv (*Ease of look, ease of feel, ease of work, and real fun*) and the Retrofuture sub-line (*Retrograde to the Future*, [RETROFUTURE.md](RETROFUTURE.md)); it does not replace them.
 
-The motto is adopted, and the owner said **"Da"** to the steps in section 6 (**832 to 840**) on 17 December 2026: they are in [ROADMAP-1.0.md](ROADMAP-1.0.md). Docs only, nothing is coded yet. Everything here is **[lite]**, for ordinary x86_64 and ARM computers. The concept computer (Neo 500, 2000, 4000) is separate and not needed (*concept hardware*, [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).
+The motto is adopted, and the owner said **"Da"** to the steps in section 6 (**832 to 840**) on 17 December 2026: they are in [ROADMAP-1.0.md](ROADMAP-1.0.md). Docs only, nothing is coded yet. Everything here is **[1.0]**, for ordinary x86_64 and ARM computers. The concept computer (Neo 500, 2000, 4000) is separate and not needed (*concept hardware*, [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).
 
 ## 1. Four rules that do not bend
 

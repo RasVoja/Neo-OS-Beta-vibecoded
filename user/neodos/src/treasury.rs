@@ -71,6 +71,10 @@ pub fn command(shell: &Shell, arg: &str) {
         );
         return;
     }
+    if is("reach", "doseg") {
+        // Step 1193: what a group can reach, in plain words.
+        return crate::modes::reach(rest);
+    }
     if is("pack", "paket") {
         return pack(shell, rest);
     }

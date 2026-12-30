@@ -268,3 +268,111 @@ pub fn command(shell: &Shell, arg: &str) {
         Err(e) => Shell::say_write_error(path, e),
     }
 }
+
+/// LOOK PHOTO <file.jpg> (step 1311, first part): the ten colours of a
+/// look drawn from a photo (the top and bottom of the picture for the
+/// backdrop, its most lively colour for the accent, the title's ink by
+/// contrast), written through Theme Central as DH0:central.theme.
+/// Inspired by: Material You (Android 12, 2021), the Windows 10 accent
+/// colour from the background (2015).
+pub fn look_from_photo(shell: &Shell, file: &str) {
+    let file = file.trim();
+    if file.is_empty() {
+        println!("LOOK PHOTO <{}.jpg>", tr("slika", "picture"));
+        return;
+    }
+    let Some(input) = block(0, MAX_IN) else { return };
+    let Some(n) = shell.read_all(file, input) else {
+        crate::no_file(file);
+        return;
+    };
+    static mut T: Thumb = Thumb { w: 0, h: 0, px: [0; SIDE * SIDE] };
+    let t = unsafe { &mut *core::ptr::addr_of_mut!(T) };
+    if let Err(e) = thumb_from(&input[..n], t) {
+        println!("{}: {}", file, say(e));
+        return;
+    }
+    let (w, h) = (t.w.max(1), t.h.max(1));
+    let avg = |y0: usize, y1: usize| -> u32 {
+        let (mut r, mut g, mut b, mut c) = (0u32, 0u32, 0u32, 0u32);
+        for y in y0..y1 {
+            for x in 0..w {
+                let p = t.px[y * SIDE + x];
+                r += p >> 16 & 0xFF;
+                g += p >> 8 & 0xFF;
+                b += p & 0xFF;
+                c += 1;
+            }
+        }
+        let c = c.max(1);
+        (r / c) << 16 | (g / c) << 8 | b / c
+    };
+    let (top, bottom) = (avg(0, h / 2), avg(h / 2, h));
+    // The most lively colour: the largest spread between channels, not
+    // too dark and not too light.
+    let mut accent = 0x3366AAu32;
+    let mut best = 0;
+    for y in 0..h {
+        for x in 0..w {
+            let p = t.px[y * SIDE + x];
+            let (r, g, b) = (p >> 16 & 0xFF, p >> 8 & 0xFF, p & 0xFF);
+            let (hi, lo) = (r.max(g).max(b), r.min(g).min(b));
+            if hi - lo > best && hi > 60 && lo < 200 {
+                best = hi - lo;
+                accent = p;
+            }
+        }
+    }
+    let mix = |a: u32, b: u32, k: u32| -> u32 {
+        let ch = |s: u32| ((a >> s & 0xFF) * (16 - k) + (b >> s & 0xFF) * k) / 16;
+        ch(16) << 16 | ch(8) << 8 | ch(0)
+    };
+    let luma = |p: u32| ((p >> 16 & 0xFF) * 299 + (p >> 8 & 0xFF) * 587 + (p & 0xFF) * 114) / 1000;
+    // Step 1311: the contrast check (WCAG 2): the accent must stand out
+    // from the page at least 3:1, so it is darkened step by step if not.
+    let lin = |c: u32| -> f32 {
+        let v = c as f32 / 255.0;
+        if v <= 0.04045 {
+            v / 12.92
+        } else {
+            // (v + 0.055) / 1.055 to the power 2.4, close enough by v^2.2.
+            let x = (v + 0.055) / 1.055;
+            x * x * (0.8 + 0.2 * x)
+        }
+    };
+    let lum = |p: u32| 0.2126 * lin(p >> 16 & 0xFF) + 0.7152 * lin(p >> 8 & 0xFF) + 0.0722 * lin(p & 0xFF);
+    let ratio = |a: u32, b: u32| {
+        let (x, y) = (lum(a), lum(b));
+        (x.max(y) + 0.05) / (x.min(y) + 0.05)
+    };
+    let mut darker = 0;
+    while ratio(accent, 0xF8F8F4) < 3.0 && darker < 12 {
+        accent = mix(accent, 0x000000, 3);
+        darker += 1;
+    }
+    if darker > 0 {
+        println!(
+            "{}",
+            tr("Naglasak potamnjen da se čita (kontrast 3:1).", "The accent made darker so it reads (contrast 3:1).")
+        );
+    }
+    let title_ink = if luma(accent) < 140 { 0xFFFFFF } else { 0x111111 };
+    let colours = [
+        top,
+        bottom,
+        mix(accent, 0xFFFFFF, 13),
+        0xF8F8F4,
+        0x111111,
+        0x666666,
+        mix(accent, 0x000000, 6),
+        accent,
+        accent,
+        title_ink,
+    ];
+    let mut line = neo_rt::lang::Txt::new();
+    for c in colours.iter() {
+        let _ = core::fmt::Write::write_fmt(&mut line, format_args!("{:06X} ", c));
+    }
+    println!("{} {}: {}", tr("Boje iz slike", "Colours from the picture"), file, line);
+    crate::looks::theme_central(shell, line.as_str());
+}

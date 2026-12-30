@@ -13,11 +13,17 @@
 //!   it a tiny IPv4 stack: ARP, DHCP for the address, and ICMP echo for
 //!   `NET PING`. The real stack (TCP:, UDP:, step 276) is a user-mode
 //!   service later.
+//! - **Marvell AQtion AQC113** (10 GbE, the owner's WRX80 board, part
+//!   3): its own driver in `net/aq2.rs`, written from the register
+//!   facts and not yet tried on a real card (QEMU has none).
 //! - **Wi-Fi** cards need their maker's firmware and WPA2/WPA3; they come
 //!   through the Linux driver box (iwlwifi, mt76, rtw89), the next part.
 //!
 //! Inspired by: the Amiga's SANA-II network drivers (1992), Roadshow
 //! (Amiga, 2005), lwIP (2001), the Linux e1000 driver (1999).
+
+mod aq2;
+mod rtl;
 
 use crate::mem::{frame, PAGE_SIZE};
 use crate::pci;
@@ -60,6 +66,10 @@ const BUF: usize = 2048;
 enum Kind {
     /// The e1000 driver here, in four generations.
     E1000(Gen),
+    /// Marvell AQtion AQC113 family (net/aq2.rs).
+    Aq2,
+    /// Realtek RTL8111/8168 (false) and RTL8125 (true) (net/rtl.rs).
+    Rtl(bool),
     /// Found and named; the driver comes later.
     Later(&'static str),
     Wifi(&'static str),
@@ -105,9 +115,11 @@ fn known(id: u32, class: u32) -> (&'static str, Kind) {
         (0x8086, 0x1528 | 0x1563 | 0x15D1 | 0x15FF | 0x1572 | 0x1581..=0x1584 | 0x1589 | 0x158A | 0x158B | 0x37D2) => {
             ("Intel 10 GbE (X540, X550 or X710)", later("ixgbe or i40e, next part"))
         }
-        (0x1D6A, _) => ("Marvell AQtion 10 GbE (AQC107 or AQC113)", later("atlantic, next part")),
-        (0x10EC, 0x8168 | 0x8161 | 0x8136) => ("Realtek RTL8111/8168 1 GbE", later("r8169, next part")),
-        (0x10EC, 0x8125 | 0x3000) => ("Realtek RTL8125 2.5 GbE", later("r8169, next part")),
+        (0x1D6A, d) if aq2::is_aq2(d) => ("Marvell AQtion AQC113 10 GbE", Kind::Aq2),
+        (0x1D6A, _) => ("Marvell AQtion 10 GbE (AQC107 family)", later("atlantic AQC107, next part")),
+        (0x10EC, 0x8168 | 0x8161) => ("Realtek RTL8111/8168 1 GbE", Kind::Rtl(false)),
+        (0x10EC, 0x8136) => ("Realtek RTL810x 100 Mb/s", later("r8169 fast Ethernet, next part")),
+        (0x10EC, 0x8125 | 0x3000) => ("Realtek RTL8125 2.5 GbE", Kind::Rtl(true)),
         (0x1AF4, 0x1000 | 0x1041) => ("virtio network card (QEMU)", later("virtio-net, next part")),
         (0x8086, 0x2723) => ("Intel Wi-Fi 6 AX200", Kind::Wifi("iwlwifi, firmware iwlwifi-cc-a0")),
         (0x8086, 0x2725) => ("Intel Wi-Fi 6E AX210", Kind::Wifi("iwlwifi, firmware iwlwifi-ty-a0-gf-a0")),
@@ -389,6 +401,43 @@ impl E1000 {
     }
 }
 
+/// The card Neo drives: an Intel e1000 family one or an AQC113.
+enum Hw {
+    Intel(E1000),
+    Aq(aq2::Aq2),
+    Rtl(rtl::Rtl),
+}
+
+/// A card that is up, with its address.
+struct Card {
+    mac: [u8; 6],
+    hw: Hw,
+}
+
+impl Card {
+    fn link(&self) -> Option<u32> {
+        match &self.hw {
+            Hw::Intel(e) => e.link(),
+            Hw::Aq(a) => a.link(),
+            Hw::Rtl(r) => r.link(),
+        }
+    }
+    fn send(&mut self, frame: &[u8]) -> bool {
+        match &mut self.hw {
+            Hw::Intel(e) => e.send(frame),
+            Hw::Aq(a) => a.send(frame),
+            Hw::Rtl(r) => r.send(frame),
+        }
+    }
+    fn recv(&mut self, out: &mut [u8; BUF]) -> Option<usize> {
+        match &mut self.hw {
+            Hw::Intel(e) => e.recv(out),
+            Hw::Aq(a) => a.recv(out),
+            Hw::Rtl(r) => r.recv(out),
+        }
+    }
+}
+
 /// One controller found on the bus.
 struct Found {
     func: pci::Function,
@@ -408,7 +457,7 @@ struct Lease {
 
 struct Net {
     found: Vec<Found>,
-    card: Option<(usize, E1000)>,
+    card: Option<(usize, Card)>,
     trouble: Option<&'static str>,
     lease: Option<Lease>,
     gateway_mac: Option<[u8; 6]>,
@@ -427,14 +476,18 @@ pub fn init() -> String {
     }
     let mut net = Net { found, card: None, trouble: None, lease: None, gateway_mac: None };
     for (k, f) in net.found.iter().enumerate() {
-        if let Kind::E1000(gen) = f.kind {
-            match E1000::init(&f.func, gen) {
-                Ok(e) => {
-                    net.card = Some((k, e));
-                    break;
-                }
-                Err(e) => net.trouble = Some(e),
+        let up = match f.kind {
+            Kind::E1000(gen) => E1000::init(&f.func, gen).map(|e| Card { mac: e.mac, hw: Hw::Intel(e) }),
+            Kind::Aq2 => aq2::Aq2::init(&f.func).map(|a| Card { mac: a.mac, hw: Hw::Aq(a) }),
+            Kind::Rtl(fast) => rtl::Rtl::init(&f.func, fast).map(|r| Card { mac: r.mac, hw: Hw::Rtl(r) }),
+            _ => continue,
+        };
+        match up {
+            Ok(c) => {
+                net.card = Some((k, c));
+                break;
             }
+            Err(e) => net.trouble = Some(e),
         }
     }
     let mut text = String::new();
@@ -465,11 +518,11 @@ fn describe(net: &Net, t: &mut String) {
             Kind::Later(driver) => {
                 let _ = writeln!(
                     t,
-                    "LAN: {:04x}:{:04x} {} at {}: found; its driver ({}) comes next. Neo drives the Intel e1000, e1000e, igb and igc families today.",
+                    "LAN: {:04x}:{:04x} {} at {}: found; its driver ({}) comes next. Neo drives the Intel e1000, e1000e, igb and igc families, the Marvell AQC113 and the Realtek RTL8111/8168 and RTL8125 today.",
                     vendor, device, f.name, place, driver
                 );
             }
-            Kind::E1000(_) => match &net.card {
+            Kind::E1000(_) | Kind::Aq2 | Kind::Rtl(_) => match &net.card {
                 Some((c, e)) if *c == k => {
                     let link = match e.link() {
                         Some(speed) => alloc::format!("link up, {} Mb/s", speed),
@@ -485,6 +538,13 @@ fn describe(net: &Net, t: &mut String) {
                         mac_text(&e.mac),
                         link
                     );
+                    if let Hw::Aq(a) = &e.hw {
+                        let (ma, mi, b) = a.firmware;
+                        let _ = write!(t, ", card firmware {}.{}.{} (driver not yet tried on a real card)", ma, mi, b);
+                    }
+                    if let Hw::Rtl(_) = &e.hw {
+                        let _ = write!(t, " (driver not yet tried on a real chip)");
+                    }
                     match &net.lease {
                         Some(l) => {
                             let bits = l.mask.iter().map(|b| b.count_ones()).sum::<u32>();
@@ -632,9 +692,21 @@ fn dhcp_answer(frame: &[u8], xid: u32) -> Option<(u8, Lease)> {
 
 /// Waits up to `ms` for a frame `pick` accepts; answers ARP questions for
 /// our address on the way.
-fn wait_for<T>(e: &mut E1000, me: Option<[u8; 4]>, ms: u64, mut pick: impl FnMut(&[u8]) -> Option<T>) -> Option<T> {
+///
+/// The time is the processor's clock (boot_ms), not a count of port
+/// writes: under QEMU a port write takes far less than a microsecond, so
+/// the five DHCP tries were over in about a second, before QEMU's e1000
+/// had finished bringing its link up, and NET got no lease (CI and the
+/// local boot test, 24 December 2026).
+fn wait_for<T>(e: &mut Card, me: Option<[u8; 4]>, ms: u64, mut pick: impl FnMut(&[u8]) -> Option<T>) -> Option<T> {
     let mut buf = [0u8; BUF];
-    for _ in 0..ms * 10 {
+    let until = crate::arch::boot_ms().map(|now| now + ms);
+    for k in 0.. {
+        match until {
+            Some(t) if crate::arch::boot_ms().is_some_and(|now| now >= t) => break,
+            None if k >= ms * 10 => break,
+            _ => {}
+        }
         while let Some(n) = e.recv(&mut buf) {
             let f = &buf[..n];
             if let Some(ip) = me {
@@ -661,10 +733,10 @@ fn wait_for<T>(e: &mut E1000, me: Option<[u8; 4]>, ms: u64, mut pick: impl FnMut
 }
 
 /// DHCP: discover, offer, request, acknowledge. Returns the lease.
-fn get_lease(e: &mut E1000) -> Result<Lease, &'static str> {
+fn get_lease(e: &mut Card) -> Result<Lease, &'static str> {
     let xid = (crate::clock::unix_seconds() as u32) ^ 0x4E45_4F21;
     let mac = e.mac;
-    let send = |e: &mut E1000, msg: Vec<u8>| {
+    let send = |e: &mut Card, msg: Vec<u8>| {
         let p = ipv4(17, [0; 4], [255; 4], &udp(68, 67, &msg));
         e.send(&ether(BROADCAST, mac, 0x0800, &p))
     };
@@ -690,7 +762,7 @@ fn get_lease(e: &mut E1000) -> Result<Lease, &'static str> {
 }
 
 /// ARP: the hardware address of `ip`.
-fn arp(e: &mut E1000, me: [u8; 4], ip: [u8; 4]) -> Option<[u8; 6]> {
+fn arp(e: &mut Card, me: [u8; 4], ip: [u8; 4]) -> Option<[u8; 6]> {
     let mut a = alloc::vec![0, 1, 8, 0, 6, 4, 0, 1];
     a.extend_from_slice(&e.mac);
     a.extend_from_slice(&me);
@@ -726,8 +798,9 @@ fn ensure_lease(net: &mut Net) -> Result<(), &'static str> {
     }
     let Some((_, e)) = net.card.as_mut() else { return Err("no card Neo drives") };
     if e.link().is_none() {
-        // A link can take a moment after the reset.
-        for _ in 0..30 {
+        // A link can take a moment after the reset (a 10 GbE one up to
+        // about five seconds; QEMU's igb on a busy machine longer).
+        for _ in 0..120 {
             crate::arch::delay_us(100_000);
             if e.link().is_some() {
                 break;

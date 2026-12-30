@@ -86,6 +86,36 @@ pub fn tasks_groups() {
 
 const USER_STARTUP: &str = "s/user-startup";
 const OFF: &str = "; off: ";
+/// Step 235: the seconds of each user-startup line at the last start, as
+/// `<line> <milliseconds>` lines.
+const TIMES: &str = "s/user-startup.times";
+
+/// Step 235: keeps the times the start measured in DH0:s/user-startup.times.
+pub fn save_startup_times() {
+    let ms = crate::scripts::line_times();
+    let mut buf = [0u8; TIMES.len() + 64 * 24];
+    buf[..TIMES.len()].copy_from_slice(TIMES.as_bytes());
+    let mut k = TIMES.len();
+    for (i, &t) in ms.iter().enumerate() {
+        if t == u32::MAX {
+            continue;
+        }
+        let mut line = Txt::new();
+        let _ = core::fmt::Write::write_fmt(&mut line, format_args!("{} {}\n", i + 1, t));
+        let b = line.as_str().as_bytes();
+        buf[k..k + b.len()].copy_from_slice(b);
+        k += b.len();
+    }
+    let _ = neo_rt::put(crate::VOLUMES[crate::DH0].1, &buf[..k], TIMES.len());
+}
+
+/// The milliseconds of user-startup line `n` (from 1) at the last start.
+fn startup_time(times: &str, n: usize) -> Option<u32> {
+    times.lines().find_map(|l| {
+        let (a, b) = l.split_once(' ')?;
+        (a.parse::<usize>().ok()? == n).then(|| b.trim().parse().ok())?
+    })
+}
 
 pub fn startup_edit(shell: &Shell, arg: &str) -> bool {
     let mut w = arg.splitn(2, ' ');
@@ -116,9 +146,23 @@ pub fn startup_edit(shell: &Shell, arg: &str) -> bool {
         if text.trim().is_empty() {
             println!("  {}", tr("(prazno; STARTUP ADD <red> dodaje red)", "(empty; STARTUP ADD <line> adds a line)"));
         }
+        // Step 235: how long each line took at the last start.
+        let mut tbuf = [0u8; 64 * 24];
+        let tn = shell.read_all("dh0:s/user-startup.times", &mut tbuf).unwrap_or(0);
+        let times = core::str::from_utf8(&tbuf[..tn]).unwrap_or("");
         for (i, l) in text.lines().enumerate() {
             let state = if l.starts_with(OFF) { tr("isključen", "off") } else { tr("", "") };
-            println!("  {:3} {} {}", i + 1, l.strip_prefix(OFF).unwrap_or(l), state.as_str());
+            match startup_time(times, i + 1) {
+                Some(ms) => println!(
+                    "  {:3} {} {}({}.{:02} s)",
+                    i + 1,
+                    l.strip_prefix(OFF).unwrap_or(l),
+                    state.as_str(),
+                    ms / 1000,
+                    ms % 1000 / 10
+                ),
+                None => println!("  {:3} {} {}", i + 1, l.strip_prefix(OFF).unwrap_or(l), state.as_str()),
+            }
         }
         println!(
             "{}",

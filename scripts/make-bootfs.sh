@@ -15,7 +15,7 @@ root=$(pwd)
 stage="$root/target/$kind-$arch"
 rm -rf "$stage"
 mkdir -p "$stage/bin"
-for prog in hello-rust crash runner neodos display hello-window terminal; do
+for prog in hello-rust crash runner neodos display hello-window terminal arena22; do
     cp "$root/target/user/$triple/release/$prog" "$stage/bin/"
 done
 if [ "$arch" = x86_64 ]; then
@@ -24,10 +24,30 @@ if [ "$arch" = x86_64 ]; then
     done
 fi
 # The AmigaOS-like layout of the system volume (step 655): s/ (S:), l/
-# (L:), libs/ (LIBS:), devs/ (DEVS:), prefs/, tools/, expansion/; bin/ is C:.
-layout="s l libs devs prefs tools expansion"
+# (L:), libs/ (LIBS:), devs/ (DEVS:), prefs/, tools/, expansion/, fonts/
+# (FONTS:, step 1398); bin/ is C:.
+layout="s l libs devs prefs tools expansion fonts"
 if [ "$kind" = boot ]; then
     cp -r "$root"/system/* "$stage/"
+    # The speed budget (step 919), read by SPEED BUDGET as BOOT:s/speed-budget.
+    cp "$root/scripts/speed-budget.txt" "$stage/s/speed-budget"
+    # The tester's task lists (step 691c) packed as raw deflate (.z): the
+    # whole Word list is 190 KiB as text, about a fifth of it packed, and
+    # BOOT: stays under the Zen limit (round 19). TESTER unpacks them.
+    for t in "$stage"/tools/tester/tasks-*.txt; do
+        [ -f "$t" ] || continue
+        python3 -I -c 'import sys,zlib; c=zlib.compressobj(9,zlib.DEFLATED,-15); d=open(sys.argv[1],"rb").read(); open(sys.argv[1][:-4]+".z","wb").write(c.compress(d)+c.flush())' "$t"
+        rm "$t"
+    done
+    # FONTS: (step 1398): fonts over 64 KiB go in packed as raw deflate
+    # (.z), about half the size; FONTS unpacks them. The small classic
+    # fonts, the README and the licences stay as they are.
+    for f in "$stage"/fonts/*.ttf "$stage"/fonts/*.otf; do
+        [ -f "$f" ] || continue
+        [ "$(wc -c <"$f")" -gt 65536 ] || continue
+        python3 -I -c 'import sys,zlib; c=zlib.compressobj(9,zlib.DEFLATED,-15); d=open(sys.argv[1],"rb").read(); open(sys.argv[1]+".z","wb").write(c.compress(d)+c.flush())' "$f"
+        rm "$f"
+    done
     # Neo's own small Knowledge Library (step 748): the program manual as
     # a ZIM file, read with KNOW BOOT:tools/neo-znanje.zim.
     python3 -I "$root/scripts/make-zim.py" "$stage/tools/neo-znanje.zim" "$root/docs/PROGRAMS.md" "$root/docs/PROGRAMS.sr.md"
@@ -38,7 +58,7 @@ fi
 if [ "$kind" = boot ]; then
     {
         echo "# name|version|programs|code bytes (scripts/make-bootfs.sh, step 861)"
-        for lib in neo-rt neo-gfx neo-keys neo-ring neo-guide neo-dos neo-hw neo-look neo-locale neo-lux neo-basic neo-wave neo-disc neo-zip neo-jpeg neo-print neo-zim neo-font; do
+        for lib in neo-rt neo-gfx neo-keys neo-ring neo-guide neo-dos neo-hw neo-look neo-locale neo-lux neo-basic neo-wave neo-disc neo-zip neo-jpeg neo-print neo-zim neo-font neo-ui neo-trophy neo-arena22 neo-25dgui neo-3dsound; do
             ver=$(sed -n 's/^version = "\(.*\)"/\1/p' "user/$lib/Cargo.toml" | head -n 1)
             users=""
             for prog in $(ls "$stage/bin"); do
@@ -58,10 +78,10 @@ if [ "$kind" = boot ]; then
     } >"$stage/libs/LIBSTAT.list"
 fi
 if [ "$kind" = disk ]; then
-    echo "Neo Boing Platinum OS Lite disk DH0: ($arch)" > "$stage/README"
+    echo "Neo Boing Platinum OS disk DH0: ($arch)" > "$stage/README"
     image="$root/target/disk-$arch.img"
 else
-    echo "Neo Boing Platinum OS Lite boot image ($arch)" > "$stage/README"
+    echo "Neo Boing Platinum OS boot image ($arch)" > "$stage/README"
     image="$root/target/bootfs-$arch.tar"
 fi
 # The system volume's list of SHA-256 sums (step 342): Fortress checks
@@ -72,10 +92,27 @@ if [ "$kind" = disk ]; then
 else
     # shellcheck disable=SC2086
     (cd "$stage" && find README bin $layout -type f | sort | xargs sha256sum >SYSTEM.sha256)
+    # Neo Zen (step 401): the two large programs go into BOOT: packed
+    # (bin/<name>.z: a 4-byte length, then raw deflate). Fortress shows
+    # them under their own names and unpacks them on first use; the sums
+    # above are of the unpacked files, so SYSCHECK sees no change.
+    for big in neodos display; do
+        [ -f "$stage/bin/$big" ] || continue
+        python3 -I - "$stage/bin/$big" <<'PY'
+import struct, sys, zlib
+p = sys.argv[1]
+d = open(p, "rb").read()
+c = zlib.compressobj(9, zlib.DEFLATED, -15)
+open(p + ".z", "wb").write(struct.pack("<I", len(d)) + c.compress(d) + c.flush())
+PY
+        rm "$stage/bin/$big"
+    done
     # shellcheck disable=SC2086
     tar --format=ustar --owner=0 --group=0 --numeric-owner -cf "$image" -C "$stage" README SYSTEM.sha256 bin $layout
 fi
 # The disk has room for new files: they are appended after the archive.
-[ "$kind" = disk ] && truncate -s 4M "$image"
+# 8 MiB: the programs alone fill half of 4 MiB now, and the test
+# writes sounds and a disc image after them.
+[ "$kind" = disk ] && truncate -s 8M "$image"
 true
 echo "$image"

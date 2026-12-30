@@ -43,6 +43,8 @@ Not every Amiga idea needs AROS. Some go straight into NBPOS's own desk.
 
 The API layer waits until Neo runs on Genode and seL4 (decision 0001), so that it is written once, for the final kernel.
 
+**Queue of 25 December 2026** (owner: *"Put in only Scalos and the AROS API; Zune, Wanderer and DOpus can wait"*): A1 (1003) and A7 Scalos (1009) are in the coding queue after round 44 and the System 7 check (1014); A1 is built for real after Genode, Scalos on top of it. A2 to A6, A8 and A9 stay in the plan for later. See ROADMAP-1.0, *the order after the 2.5D Room*.
+
 ## Sources
 
 - Directory Opus 5, APL 1.1: [THIRD_PARTY_NOTICES](https://raw.githubusercontent.com/BlitterStudio/dopus5/master/THIRD_PARTY_NOTICES.md), [Generation Amiga, April 2026](https://www.generationamiga.com/2026/04/22/the-return-of-directory-opus-amigas-legendary-file-manager-gets-new-life/)
@@ -50,3 +52,5 @@ The API layer waits until Neo runs on Genode and seL4 (decision 0001), so that i
 - Scalos: [Wikipedia](https://en.wikipedia.org/wiki/Scalos), [SourceForge](https://sourceforge.net/projects/scalos/)
 - Janus-UAE: [SourceForge](https://sourceforge.net/projects/janus-uae/)
 - FS-UAE: [fs-uae.net](https://next.fs-uae.net/download/source)
+
+Steps (23 December 2026): A1 to A9 are steps **1003 to 1011** in 1.0 (A1 1003, A2 1004, A3 1005, A4 1006, A5 1007, A6 1008, A7 1009, A8 1010, A9 1011), [ROADMAP-1.0.md](ROADMAP-1.0.md). A10 and A11 keep their steps (128, 129, 490 to 494).

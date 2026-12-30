@@ -39,7 +39,10 @@ const PAGE_DOWN: u16 = 109;
 const F1: u16 = 59;
 const F2: u16 = 60;
 const F4: u16 = 62;
+/// F7, the spelling key (step 759).
+const F7: u16 = 65;
 const F10: u16 = 68;
+const TAB: u16 = 15;
 /// The Menu key, right of the right Win key (KEY_COMPOSE in Linux).
 const MENU: u16 = 127;
 const KP_ENTER: u16 = 96;
@@ -61,6 +64,18 @@ pub const MENU_TAP: u8 = 0x1F;
 /// The byte F1 types, with NEO held: the kernel hands it to the desk,
 /// which opens the short help of the window in front (step 733).
 pub const HELP_TAP: u8 = 0x1C;
+/// The bytes Win+Up, Win+Down, Win+Left and Win+Right type, with NEO held:
+/// the kernel hands them to the desk, which snaps the window in front to
+/// the whole screen, back, the left or the right half (step 1420).
+/// Alt+Tab (step 1421): the quick switch, apart from Win+Tab's view.
+pub const QUICK_TAB: u8 = 0x15;
+pub const SNAP_UP: u8 = 0x11;
+pub const SNAP_DOWN: u8 = 0x12;
+pub const SNAP_LEFT: u8 = 0x13;
+pub const SNAP_RIGHT: u8 = 0x14;
+/// The byte Alt+F4 types, with NEO held: the kernel hands it to the desk,
+/// which closes the window in front as its close box does (step 1357).
+pub const CLOSE_TAP: u8 = 0x1D;
 
 /// PS/2 sends these keys as 0xE0 followed by a scan code that, alone,
 /// would be a key on the number pad. Turns that second code (without the
@@ -202,6 +217,11 @@ pub struct Keys {
     /// The Win key was just tapped alone: this event reports NEO_TAP.
     neo_tap: bool,
     alt: bool,
+    /// Alt+Shift went down with nothing else since: the layout switches
+    /// when one of the two is let go. On the release, not the press, so
+    /// Shift + left Alt + right Alt (the soft reset) does not switch the
+    /// layout on its way (S-172 test, 23 December 2026).
+    switch_pending: bool,
     /// Right Alt (AltGr) types like no Alt at all.
     altgr: bool,
     caps: bool,
@@ -295,9 +315,16 @@ impl Keys {
                 *held &= !b
             }
         };
+        if down && !matches!(code, LSHIFT | RSHIFT | LALT) {
+            // Any other key (right Alt too) makes it a chord, not a switch.
+            self.switch_pending = false;
+        }
         match code {
             LSHIFT | RSHIFT => {
                 if down && !self.shift && self.alt {
+                    self.switch_pending = true;
+                }
+                if !down && core::mem::take(&mut self.switch_pending) {
                     self.switch();
                 }
                 bit(&mut self.shifts, if code == LSHIFT { 1 } else { 2 });
@@ -305,6 +332,9 @@ impl Keys {
             }
             LALT => {
                 if down && !self.alt && self.shift {
+                    self.switch_pending = true;
+                }
+                if !down && core::mem::take(&mut self.switch_pending) {
                     self.switch();
                 }
                 self.alt = down;
@@ -332,6 +362,18 @@ impl Keys {
             F10 if down && self.shift => {
                 self.neo_tap = true;
                 return Some(MENU_TAP as char);
+            }
+            // Alt+F4: close the window in front (step 1357, as in Windows).
+            F4 if down && self.alt => {
+                self.neo_tap = true;
+                return Some(CLOSE_TAP as char);
+            }
+            // Alt+Tab: the quick switch to the next window (step 1357, as
+            // in Windows; Alt+Shift+Tab too, so it does not switch the
+            // layout). Win+Tab shows all windows (step 1421).
+            TAB if down && self.alt => {
+                self.neo_tap = true;
+                return Some(QUICK_TAB as char);
             }
             // F1: help for the program in front (step 733).
             F1 if down => {
@@ -388,6 +430,17 @@ impl Keys {
     /// Delete), so programs read them the same way from the serial line.
     /// Returns how many bytes it wrote.
     pub fn key_bytes(&mut self, code: u16, down: bool, out: &mut [u8; 4]) -> usize {
+        // Step 1420: the Win key with an arrow snaps the window in front.
+        if down && self.neos != 0 && matches!(code, UP | DOWN | LEFT | RIGHT) {
+            self.neo_alone = false;
+            out[0] = match code {
+                UP => SNAP_UP,
+                DOWN => SNAP_DOWN,
+                LEFT => SNAP_LEFT,
+                _ => SNAP_RIGHT,
+            };
+            return 1;
+        }
         let seq: &[u8] = match code {
             _ if !down => b"",
             UP => b"\x1b[A",
@@ -400,8 +453,13 @@ impl Keys {
             INSERT => b"\x1b[2~",
             PAGE_UP => b"\x1b[5~",
             PAGE_DOWN => b"\x1b[6~",
-            // F1 is the desk's (help, step 733); F2 to F4 as a VT100 sends them.
+            // F1 is the desk's (help, step 733); F2 to F4 as a VT100 sends
+            // them, except Alt+F4, the desk's close (step 1357).
+            F4 if self.alt => b"",
             F2..=F4 => &[b"\x1bOQ", b"\x1bOR", b"\x1bOS"][(code - F1 - 1) as usize][..],
+            // F7 fixes the word at the cursor in Quill (step 759); three
+            // bytes like F2 to F4, so it fits the same short sequence.
+            F7 => b"\x1bOV",
             _ => b"",
         };
         if !seq.is_empty() {
@@ -423,5 +481,59 @@ impl Keys {
             Layout::SerbianLatin if CYRILLIC_SHOWN => Layout::SerbianCyrillic,
             Layout::SerbianLatin | Layout::SerbianCyrillic => Layout::Us,
         };
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn press(k: &mut Keys, codes: &[(u16, bool)]) {
+        for &(c, d) in codes {
+            k.key(c, d);
+        }
+    }
+
+    #[test]
+    fn alt_shift_switches_on_release() {
+        let mut k = Keys::default();
+        press(&mut k, &[(LALT, true), (LSHIFT, true)]);
+        assert!(matches!(k.layout, Layout::Us));
+        press(&mut k, &[(LSHIFT, false), (LALT, false)]);
+        assert!(matches!(k.layout, Layout::SerbianLatin));
+    }
+
+    #[test]
+    fn shift_alt_alt_keeps_the_layout() {
+        // The soft reset (Shift + left Alt + right Alt) is not a switch.
+        let mut k = Keys::default();
+        press(&mut k, &[(LSHIFT, true), (LALT, true), (RALT, true), (RALT, false), (LALT, false), (LSHIFT, false)]);
+        assert!(matches!(k.layout, Layout::Us));
+    }
+
+    #[test]
+    fn alt_tab_is_the_desks_quick_switch() {
+        let mut k = Keys::default();
+        let mut out = [0u8; 4];
+        press(&mut k, &[(LALT, true)]);
+        let n = k.key_bytes(TAB, true, &mut out);
+        assert_eq!(&out[..n], &[QUICK_TAB]);
+        assert!(k.modifiers() & NEO != 0);
+        press(&mut k, &[(LALT, false)]);
+        assert!(k.modifiers() & NEO == 0);
+    }
+
+    #[test]
+    fn alt_f4_is_the_desks_close() {
+        // Step 1357: Alt+F4 types CLOSE_TAP with NEO held; F4 alone stays
+        // the VT100 sequence.
+        let mut k = Keys::default();
+        let mut out = [0u8; 4];
+        let n = k.key_bytes(F4, true, &mut out);
+        assert_eq!(&out[..n], b"\x1bOS");
+        press(&mut k, &[(LALT, true)]);
+        let n = k.key_bytes(F4, true, &mut out);
+        assert_eq!(&out[..n], &[CLOSE_TAP]);
+        assert!(k.modifiers() & NEO != 0);
     }
 }

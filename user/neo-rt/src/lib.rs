@@ -490,6 +490,18 @@ pub const HW_BOOT_WINDOWS: u64 = 37;
 /// right (step 868, `SOUND TEST LEFT` and `SOUND TEST RIGHT`).
 pub const HW_SOUND_LEFT: u64 = 38;
 pub const HW_SOUND_RIGHT: u64 = 39;
+/// `which` for `hardware`: a program's stereo mix (step 797,
+/// `neo-3dsound`): 16-bit frames, left then right, 24 kHz, 0.9 s at most;
+/// it replaces what was playing and the call returns at once. Any handle
+/// of the program will do (a game has its pass handle).
+pub const HW_GAME_MIX: u64 = 49;
+
+/// Plays a program's stereo mix (`HW_GAME_MIX`): `frames` interleaved
+/// left, right. The answer (text) is written over them afterwards.
+pub fn play_mix(any: Handle, frames: &mut [i16]) -> Result<usize, Error> {
+    check(unsafe { syscall(28, any, frames.as_mut_ptr() as u64, (frames.len() * 2) as u64, HW_GAME_MIX) })
+        .map(|n| n as usize)
+}
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
@@ -501,6 +513,9 @@ pub fn grab(console: Handle, op: u64, plan: u64) -> Result<u64, Error> {
     check(unsafe { syscall(47, console, op, plan, 0) })
 }
 pub const GRAB_PICTURE: u64 = 0;
+/// The desk's menu (its key focus handle): as Win+Shift+P (`plan` 0) or
+/// Win+Shift+R (`plan` 1), after the menu has closed.
+pub const GRAB_FROM_MENU: u64 = 7;
 pub const GRAB_RECORD: u64 = 1;
 pub const GRAB_STOP: u64 = 2;
 pub const GRAB_STATUS: u64 = 3;
@@ -717,6 +732,9 @@ pub const TOUR_HIDDEN: u64 = 1;
 /// TOUR's a1, bit 1: only the saved state for the box; the tour is not
 /// opened.
 pub const TOUR_STATE_ONLY: u64 = 2;
+/// TOUR's a1, bit 2: the Welcome window does not open at the start
+/// (`TOUR WELCOME OFF`, ENVARC:welcome; the owner's S-178 test).
+pub const TOUR_WELCOME_HIDDEN: u64 = 4;
 
 /// BENCH's results for the *Neo SysInfo* window (step 422): a0 the
 /// processors, a1 four marks (times 1000, 16 bits each) against the
@@ -991,6 +1009,81 @@ pub const ACCESS: u64 = 35;
 /// show "Dijana is sad to see you go" for two seconds now, 3 show "Good
 /// night" (GOODBYE TEST).
 pub const GOODBYE: u64 = 36;
+/// The time zone for the Bar's clock (the S-172 test: the Bar showed UTC
+/// while DATE knew the zone): a0 the seconds to add to UTC, as an i64.
+pub const CLOCK_OFFSET: u64 = 37;
+/// The Quick panel by the clock (step 991): a0 0 toggles it, 1 opens, 2
+/// closes.
+pub const QUICK_PANEL: u64 = 38;
+/// The three pages of the desk (step 993): a0 how many pages (1 or 3), a1
+/// the page shown (0 Work, 1 Favourites, 2 Play).
+pub const DESK_PAGES: u64 = 39;
+/// The Clock tile's face (step 996): a0 0 digital, 1 analogue.
+pub const CLOCK_FACE: u64 = 40;
+/// Effects of the looks (round 8, 23 December 2026): a0 1 the Spectrum's
+/// loading stripes and attribute clash for three seconds (`CLASH`, step
+/// 308), 2 the ICE stipple on the desk, a1 1 on or 0 off (step 267); 12
+/// Bright Pane's dark panels, a1 1 on or 0 off (step 1358).
+pub const LOOK_FX: u64 = 41;
+/// One row of your own pointer (step 371): a0 the row (0 to 18), a1 two
+/// bits a cell for its 12 cells (0 clear, 1 the edge, 2 the body); a0 99
+/// brings the drawn arrow back, a0 98 puts your own pointer on.
+pub const POINTER_ROW: u64 = 42;
+/// The pointer follows the look (step 370): a0 1 on, 0 always white with
+/// a black edge.
+pub const POINTER_THEME: u64 = 43;
+/// More accessibility for the desk (steps 155 to 158): a0 1 the scale in
+/// percent (a1: 100 to 300), 2 the reader line on (a1 1) or off, 3 the
+/// text size of window titles and the reader line (a1: 1 to 3).
+pub const ACCESS_MORE: u64 = 44;
+/// The Time Traveller's picture runs across the desk (step 365): a0 1 the
+/// car drives forward (a backup), 2 the machine travels back (a restore).
+pub const TIMETRIP_SHOW: u64 = 45;
+/// Help: *This page did not help* was pressed (step 369); the desk only
+/// says thanks, Neo DOS keeps the note. a0 the topic.
+pub const HELP_NOT_HELPED: u64 = 46;
+/// The resident on the Bar (steps 620 to 624): a0 0 Dijana, 1 the
+/// Mangalica piglet, 2 the Cat, 3 the Chimpanzee, 4 none (the logo
+/// follows: the NB monogram).
+pub const RESIDENT: u64 = 47;
+/// The look's animated corner (steps 600 to 608): a0 0 off, 1 on, 2 the
+/// scene a1 (0 the look's own, 1 Yugonostalgia, 2 the spit and the Kolo,
+/// 3 Roots, 4 Brass Works, 5 Retrofuture, 6 the Platinum Ball, 7 QL, 8
+/// the other looks).
+pub const ANIM: u64 = 48;
+/// Round 11 on the desk: a0 1 the screen saver (a1 0 off, 1 Stars, 2
+/// Boing, 3 Clock), 2 its wait in seconds, 3 show it now, 4 the light strip
+/// on the Bar (a1 1 on), 5 trust colours on the title bars (a1 1 on), 6
+/// Concert mode (a1 1 on), 7 a pulse of the light strip.
+pub const DESK_MORE: u64 = 49;
+/// The menus and the Prefs window (steps 1375 to 1377, 789): a0 0 opens
+/// the Prefs window (a1 0 its icons, 1 + k hub k, 9 Menus); a0 1 groups
+/// flat (a1 1), 2 expert items, 3 command names, 4 shortcuts, 5 submenus
+/// on hover, 6 favourites on top (a1 0 to 5), 7 the hidden groups (a1 a
+/// mask, bit k = group k).
+pub const MENU_PREFS: u64 = 50;
+/// Neo awards (step 1379): a0 0 the switch (a1 0 off, 1 quiet, 2 full);
+/// 1 the card of built-in award a1 (`neo_trophy::DAY_ONE[a1]`); 2 Dijana
+/// says that award's line.
+pub const TROPHY: u64 = 51;
+/// The desk is told the game sound (step 797, `GAMESOUND`): a0 0 off, 1
+/// speakers, 2 headphones; a1 the volume, 0 to 100. Prefs shows them.
+pub const GAMESOUND: u64 = 52;
+/// Eye effects the processor draws (round 44, EYE-CANDY 9b): a0 1 the
+/// night light (a1 0 off, 1 to 3 warmer), 2 the zoom lens (a1 0 off, 2 or
+/// 3 times), 3 the Neo DOS window as a Galaksija CRT (a1 1 on, 0 off).
+pub const EYE_FX: u64 = 53;
+/// Snap and layouts (step 1420, `WINDOW SNAP`): a0 1 the left half, 2 the
+/// right half, 3 the whole desk, 4 back to where it was, 5 to 8 the
+/// quarters (top left, top right, bottom left, bottom right) for the
+/// window in front; 10 two side by side, 11 three columns, 12 one large
+/// and two small, 13 four quarters for the windows in front.
+/// 20 opens the view of all windows (step 1421), 21 closes it.
+pub const SNAP: u64 = 54;
+/// The thin status strip along the top of the desk (step 1424, `LIGHTS`):
+/// a0 0 off, 1 cyan (working), 2 green (done), 3 amber (waiting for you).
+/// A click on it types `lights` into Neo DOS, which says why.
+pub const STATUS_LIGHT: u64 = 55;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.
@@ -1061,8 +1154,8 @@ pub mod help {
             key: "looks",
             name: ("Izgled i teme", "Looks and themes"),
             learn: (
-                "Sedam izgleda i tvoja tema iz fajla (THEME LOAD). Win+L menja izgled odmah.",
-                "Seven looks and your own theme file (THEME LOAD). Win+L changes the look at once.",
+                "27 izgleda, Centrala tema i Vremeplov u meniju Prikaz; ANIM ugao i RESIDENT stanar. Win+L menja izgled.",
+                "27 looks, Theme Central and the time machine in View; the ANIM corner and RESIDENT. Win+L switches looks.",
             ),
             do_it: "theme",
             watch: 4,
@@ -1335,3 +1428,19 @@ pub const HW_CLIP: u64 = 44;
 pub const HW_PRINTERS: u64 = 45;
 /// ENERGY (step 579): `rapl <source> <microjoules> <ticks>` or `none <why>`.
 pub const HW_ENERGY: u64 = 46;
+/// HW 47 (step 1353): "<USB0|USB1|DH1> <dir/>", the names in one
+/// directory of a mounted volume, one a line.
+pub const HW_LIST_UNDER: u64 = 47;
+/// HW 48 (step 1389): SOUND OUT. "auto", "line", "front", "hdmi" or ""
+/// (only asks); lines "setting <iface>.<alt> <outputs> [playing]", then
+/// "moving", "hdmi not yet" or "no usb card", then "chosen <word>".
+pub const HW_SOUND_OUT: u64 = 48;
+/// HW 50 (step 1395): DISKS. "" lists every NVMe drive, one line
+/// `drive=<n> model=<..> mib=<..> use=<dh0|read|seen> queues=<..> max_kib=<..>`
+/// (and `refused=<why>`); "speed" adds `speed_one=<MB/s> us=<..> ok=<..>`
+/// and `speed_many=...`, 32 MiB read one command at a time, then several.
+pub const HW_DISKS: u64 = 50;
+/// HW 51 (step 1407): USB SPEED. One line a stick:
+/// `stick=<n> how=<UAS|UAS3|BOT> mib=<..> ms=<..> mbs=<MB/s> name=<..>`
+/// (UAS3 is UAS with USB 3 streams), up to 16 MiB read from its start.
+pub const HW_USB_SPEED: u64 = 51;

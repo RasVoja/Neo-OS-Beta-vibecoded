@@ -344,7 +344,7 @@ fn open(handle: u64, ptr: u64, len: u64) -> Result<u64, u64> {
         Volume::Boot => {
             let fs = bootfs::image().ok_or(ERR_NOT_FOUND)?;
             let f = fs.files().find(|f| f.name() == name).ok_or(ERR_NOT_FOUND)?;
-            Cap::File { name: f.base_name(), data: FileData::Static(f.data) }
+            Cap::File { name: f.base_name(), data: FileData::Static(f.bytes()) }
         }
         Volume::Disk => {
             let data = diskfs::read_file(name).map_err(|_| ERR_NOT_FOUND)?;
@@ -449,6 +449,11 @@ fn volume_status(handle: u64, op: u64) -> Result<u64, u64> {
             Ok((false, _)) => Ok(0),
             Err(_) => Err(ERR_BAD_HANDLE),
         },
+        // DH0: had no answer of its own here and gave its free space
+        // coded as the status (2 x free + 1): the Meter showed 458.8 of
+        // 685.1 GB on a partition with about 228 GB free (the S-172 test,
+        // 23 December 2026).
+        Volume::Disk if op == 2 => Ok(diskfs::used_bytes().unwrap_or(0)),
         Volume::Disk => {
             if crate::virtio_blk::writable() {
                 Ok(diskfs::free_bytes().unwrap_or(0) << 1 | 1)
@@ -640,6 +645,12 @@ fn stats(buf: u64) -> Result<u64, u64> {
 fn grab(handle: u64, op: u64, plan: u64) -> Result<u64, u64> {
     match sched::with_current_process(|p| p.kind(handle)).flatten() {
         Some(Kind::Console) => {}
+        // The desk's menu (op 7): as Win+Shift+P (plan 0) or Win+Shift+R
+        // (plan 1), to GRAB TO's place; the desk is told where it went.
+        Some(Kind::KeyFocus) if op == 7 => {
+            crate::grab::from_menu(plan == 1);
+            return Ok(0);
+        }
         Some(_) => return Err(ERR_DENIED),
         None => return Err(ERR_BAD_HANDLE),
     }
@@ -688,6 +699,22 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         // and the temperature (33) are the Caretaker's (steps 207 to 209).
         // The clipboard (step 771): the terminal copies and pastes.
         Some(Kind::Typing) if which == 44 => {}
+        // A program's own sound (step 797, a game's stereo mix): any
+        // program may play, as any program may open a window.
+        Some(_) if which == 49 => {}
+        // Pause and go on from a window's Bar button (step 769): the desk
+        // may hold and free a program, never stop it.
+        Some(Kind::KeyFocus) if which == 32 => {
+            // The words must lie in the desk's own memory.
+            if !range_ok(buf, len.min(256), false) {
+                return Err(ERR_BAD_POINTER);
+            }
+            // Checked just above: mapped and the desk's own.
+            let b = unsafe { core::slice::from_raw_parts(buf as *const u8, len.min(256) as usize) };
+            if !(b.starts_with(b"pause ") || b.starts_with(b"resume ")) {
+                return Err(ERR_DENIED);
+            }
+        }
         Some(Kind::KeyFocus) if matches!(which, 3 | 4 | 5 | 7 | 29 | 33) => {
             if which == 29 {
                 crate::kprintln!("Grim Reaper window: the desk shows the report.");
@@ -696,7 +723,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         Some(_) => return Err(ERR_DENIED),
         None => return Err(ERR_BAD_HANDLE),
     }
-    let len = len.min(MAX_READ);
+    // A game's stereo mix (49) is up to 0.9 s: 86 400 bytes.
+    let len = if which == 49 { len.min(96 * 1024) } else { len.min(MAX_READ) };
     if !range_ok(buf, len, true) {
         return Err(ERR_BAD_POINTER);
     }
@@ -719,11 +747,28 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         33 => Some(crate::sensors::text()),
         // ENERGY (step 579): the package energy counter.
         46 => Some(crate::energy::text()),
+        // One directory of a mounted volume (step 1353).
+        47 => Some(crate::mounts::list_under(&args())),
+        // SOUND OUT (step 1389): auto, line, front or hdmi in the buffer.
+        #[cfg(target_arch = "x86_64")]
+        48 => Some(crate::usbaudio::set_output(&args())),
+        #[cfg(not(target_arch = "x86_64"))]
+        48 => Some(alloc::string::String::from("no usb card\nchosen auto\n")),
         // The disk map for the installer and dual boot (steps 230, 231, 673).
         34 => Some(crate::mounts::disk_map()),
         // DISKHEALTH (step 763): the NVMe health log.
         #[cfg(target_arch = "x86_64")]
         41 => Some(crate::nvme::health_text()),
+        // DISKS (step 1395): every NVMe drive; "speed" also times reads.
+        #[cfg(target_arch = "x86_64")]
+        50 => Some(crate::nvme::disks_text(&args())),
+        #[cfg(not(target_arch = "x86_64"))]
+        50 => Some(alloc::string::String::new()),
+        // USB SPEED (step 1407): every stick timed, and how it is driven.
+        #[cfg(target_arch = "x86_64")]
+        51 => Some(crate::usbstore::speed_text()),
+        #[cfg(not(target_arch = "x86_64"))]
+        51 => Some(alloc::string::String::new()),
         // NTP, ROUTE, TRACE, DNS (step 250): the words in the buffer.
         #[cfg(target_arch = "x86_64")]
         42 => Some(crate::net::tools(&args())),
@@ -844,6 +889,14 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
                     }
                 }
             }
+            // Step 797: a game's stereo mix (16-bit left, right at 24
+            // kHz, 0.9 s at most); returns at once.
+            49 => {
+                let n = (len as usize / 4).min(crate::hda::CLIP_RATE) * 2;
+                let mut mix = alloc::vec![0i16; n];
+                unsafe { core::ptr::copy_nonoverlapping(buf as *const u8, mix.as_mut_ptr() as *mut u8, 2 * n) };
+                crate::hda::play_stereo(&mix)
+            }
             _ => return Err(ERR_NOT_FOUND),
         }
     };
@@ -863,7 +916,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
                 alloc::format!("aperture=0 screen={} mode={}x{}\n", h * pitch, w, h)
             }
             13 | 14 => alloc::string::String::from("cores=0 one=0 all=0\n"),
-            8..=12 | 17 | 18 | 38..=40 => {
+            8..=12 | 17 | 18 | 38..=40 | 49 => {
                 alloc::string::String::from("Sound on ARM comes later (step 146 is HD Audio on PCs).\n")
             }
             15 | 16 => {

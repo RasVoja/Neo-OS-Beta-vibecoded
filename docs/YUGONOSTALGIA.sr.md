@@ -1,6 +1,6 @@
 # Jugonostalgija: izgled jugoslovenskih računara i svakodnevice
 
-*Planirano 3. decembra 2026. Sve na ovoj strani je **[lite]**: radi na običnim x86_64 i ARM računarima, ne treba mu Neo hardver, a izgled je **neobavezan**. Podrazumevani izgled ostaje Neo srebrni. Prioritet: **nizak** (odluka vlasnika, 30. novembar 2026). English: [YUGONOSTALGIA.md](YUGONOSTALGIA.md).*
+*Planirano 3. decembra 2026. Sve na ovoj strani je **[1.0]**: radi na običnim x86_64 i ARM računarima, ne treba mu Neo hardver, a izgled je **neobavezan**. Podrazumevani izgled ostaje Neo srebrni. Prioritet: **nizak** (odluka vlasnika, 30. novembar 2026). English: [YUGONOSTALGIA.md](YUGONOSTALGIA.md).*
 
 **Zašto** (Vojin, 30. novembar 2026): Galaksija, Jugo, Tito i samoupravljačke parole nisu pripadali [Osternostalgie](OSTERNOSTALGIE.sr.md), jer Jugoslavija **nije** bila u Varšavskom paktu ni u Istočnom bloku: bila je nesvrstana, uzimala zapadne kredite i imala svoju mešovitu ekonomiju sa radničkim samoupravljanjem. Zato dobija sopstveni izgled, sa kućnim računarima 1980-ih, autima, televizijom i šalama koje se još pamte od Vardara pa do Triglava.
 

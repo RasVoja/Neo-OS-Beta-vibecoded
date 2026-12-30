@@ -1,6 +1,6 @@
 # Neo Zen i Neo Anywhere
 
-*Dodato 30. novembra 2026. Strana plana; ništa ovde još nije kodirano. Koraci 390 do 396 ([lite]). Činjenice koje nismo mogli da potvrdimo označene su sa **treba proveriti**.*
+*Dodato 30. novembra 2026. Strana plana; ništa ovde još nije kodirano. Koraci 390 do 396 ([1.0]). Činjenice koje nismo mogli da potvrdimo označene su sa **treba proveriti**.*
 
 [English](NEO-ZEN.md)
 
@@ -36,12 +36,12 @@ Deset kratkih redova. Namenjeni su savetima na početnom ekranu, prozoru O siste
 
 1. **Start za par sekundi.** Ako se radna površina pali duže nego što se sipa kafa, to je greška.
 2. **Malo je mogućnost.** Svaki megabajt mora da zasluži mesto; osnovni sistem kaže koliko je velik.
-3. **Korisnik odlučuje.** Ništa se ne pokreće, ne ažurira i ne šalje bez pitanja, i sve može da se vrati.
+3. **Korisnik ima kontrolu.** Ništa se ne pokreće, ne ažurira i ne šalje bez pitanja, i sve može da se vrati.
 4. **Svoj računar možeš da pročitaš.** Start, podešavanja i dnevnici su običan tekst na običnim mestima.
 5. **Miš i tastatura su ravnopravni.** Svaka radnja ima meni, taster i Neo DOS komandu.
 6. **Jedan program po poslu, više u njemu.** Dodaj režime i kartice, ne još jednu aplikaciju.
 7. **Svaki fajl se otvara svuda.** Formati su posao sistema (datatipovi), ne svakog programa.
-8. **Detalji su ljubaznost.** Zvuk, savet, zapamćen položaj prozora: mala pažnja, svaki dan.
+8. **I đavo i anđeo su u detaljima.** Zvuk, savet, zapamćen položaj prozora; posao sačuvan tamo gde si stao, tvoje vreme sačuvano, fokus vraćen na rad: mala pažnja, svaki dan.
 9. **Tiho po osnovi.** Bez nametanja, bez dosađivanja, bez reklama; Dijana govori kad je pitaš.
 10. **Zabava je dozvoljena.** Uskršnja jaja, retro izgledi i igre su deo sistema i mogu da se isključe.
 
@@ -72,7 +72,7 @@ Oko 75 sekundi, SR i EN verzija, 1920×1080, Dijana kao vodič. Renderuje se tek
 | Vreme | Slika | Reči (SR) |
 | --- | --- | --- |
 | 0–6 s | Taman ekran, jedan blag zvuk, platinasta loptica se otkotrlja | „Sećaš se kad je računar bio spreman pre tebe?" |
-| 6–15 s | Pravi start Lite ISO-a u QEMU-u, štoperica u uglu | „Neo Boing Platinum OS se pali za par sekundi." |
+| 6–15 s | Pravi start NBPOS ISO-a u QEMU-u, štoperica u uglu | „Neo Boing Platinum OS se pali za par sekundi." |
 | 15–25 s | Neo DOS i radna površina jedno pored drugog; isto kopiranje mišem, pa sa `COPY` | „Miš i tastatura su ravnopravni." |
 | 25–35 s | Otvara se Uređivač starta, svaki red sa cenom u milisekundama | „Svoj računar možeš da pročitaš." |
 | 35–45 s | Ekran povučen nadole kao na Amigi, dva programa odjednom | „Stare navike, današnji hardver." |
@@ -110,7 +110,7 @@ Mala, poštena napomena za brošuru i stranu o klasicima. Hoćemo da šale budu 
 **Parole koje prolaze pravilo (SR):**
 
 - *Nije presvlaka. Nego promišljanje.* Svaki prozor u NBPOS-u crta Neo Kit; Linux kutija je gost, ne sloj farbe.
-- *Najavljujemo ono što isporučimo.* Svaka mogućnost u dokumentaciji nosi [done], [lite] ili „koncept"; ISO je tu da se proba danas.
+- *Najavljujemo ono što isporučimo.* Svaka mogućnost u dokumentaciji nosi [done], [1.0] ili „koncept"; ISO je tu da se proba danas.
 - *Nasleđe je u navikama, ne u logou.*
 - *Amiga osećaj koji stvarno možeš da skineš.*
 - *Bez nostalgije debele koliko nalepnica.*
@@ -129,7 +129,7 @@ Mala, poštena napomena za brošuru i stranu o klasicima. Hoćemo da šale budu 
 | 395 | **Brošura i strana o klasicima:** parole iz odeljka 5, tabela poređenja, nadimak *mirni OS* | 0,2 čovek-meseca |
 | 396 | **Grafikon poređenja u promo materijalu:** grafikon iz [COMPARISON.sr.md](COMPARISON.sr.md) (`docs/img/comparison-sr.svg`, PNG za štampu) u brošuri, na strani o klasicima i na poslednjem slajdu Neo Zen videa, uvek sa redom *procena, ne test*; ponovo se crta kad se ocena promeni | 0,1 čovek-meseca |
 
-Ukupno oko 2,8 čovek-meseci, još nije dodato u procenu od 5 350 čovek-meseci. Sve [lite]; bez novih programa.
+Ukupno oko 2,8 čovek-meseci, još nije dodato u procenu od 5 350 čovek-meseci. Sve [1.0]; bez novih programa.
 
 ## 7. Inspirisano
 

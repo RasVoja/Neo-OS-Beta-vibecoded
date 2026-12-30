@@ -2,7 +2,7 @@
 
 **English** · [Srpski](TASKS.sr.md) · Plan, 28 November 2026.
 
-Two small decisions that make the system easier to understand: a running program is called a **task**, and the Bar shows the **temperature** of the processor and the graphics card quietly next to the clock. Everything here is **[lite]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed.
+Two small decisions that make the system easier to understand: a running program is called a **task**, and the Bar shows the **temperature** of the processor and the graphics card quietly next to the clock. Everything here is **[1.0]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed.
 
 ## A running program is a task
 
@@ -19,7 +19,7 @@ In NBPOS a program that is running, or a system service running in the backgroun
 - The Lisa-style *task workspaces* in the specification (all documents of one job together) are now called **Projects** (SR: *Projekti*), so that "task" means only a running program in system screens.
 - A to-do in DreamCatcher or an assignment in SchoolDesk stays a to-do or an assignment card; the context makes it clear, and system screens never mix the two.
 
-## Temperature on the Bar [lite]
+## Temperature on the Bar [1.0]
 
 A small indicator next to the clock on the Bar: a thermometer and one number, for example **54°**, the warmer of the processor and the graphics card.
 

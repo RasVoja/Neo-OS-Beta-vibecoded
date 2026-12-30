@@ -49,11 +49,16 @@ report as an Issue: <a
 href="../../fortress/src/arch/aarch64/README.md">fortress/src/arch/aarch64/README.md</a>.</p>
 <p>Every item below and in <a href="FEATURES.html">FEATURES.md</a> carries
 one tag: <strong>[done]</strong> works and is tested in CI ·
-<strong>[next]</strong> being built now · <strong>[lite]</strong>
-planned for Neo Boing Platinum OS Lite on generic x86_64 and ARM, can
-enter the plan now · <strong>[concept]</strong> needs Neo hardware that
-does not exist (concept hardware). Anything that does not need Neo
-hardware is [lite].</p>
+<strong>[next]</strong> being built now · <strong>[1.0]</strong>,
+<strong>[1.1]</strong>, <strong>[1.2]</strong>, <strong>[1.3]</strong>
+planned for that version of Neo Boing Platinum OS ·
+<strong>[later]</strong> after 1.3, no version yet, on generic x86_64
+and ARM, can enter the plan now · <strong>[concept]</strong> needs Neo
+hardware that does not exist (concept hardware). Anything that does not
+need Neo hardware gets the version it is planned for, [1.0] unless the
+roadmap says 1.1, 1.2, 1.3 or later. A build tuned for Neo hardware
+would only be an optimisation sub-version of the same OS, not a separate
+edition.</p>
 <h2 id="milestones">Milestones</h2>
 <table>
 <thead>
@@ -73,7 +78,7 @@ advanced ideas; the ICE Look early through a look chooser (148, 149),
 Facelifting on the fly (438), Theme Central (439), <code>AVAIL</code>
 with VRAM (442); table <em>Inspirations → steps</em>; see <a
 href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a></td>
-<td>[lite]: about 563 person-months in groups 1 to 5</td>
+<td>[1.0]: about 563 person-months in groups 1 to 5</td>
 </tr>
 <tr class="even">
 <td><strong>M0: kernel seed</strong></td>
@@ -89,18 +94,18 @@ guide and starter tasks</td>
 <td>[done], 22 of 22 targets (18 November 2026)</td>
 </tr>
 <tr class="even">
-<td><strong>M2: Neo Boing Platinum OS Lite alpha</strong></td>
+<td><strong>M2: Neo Boing Platinum OS alpha</strong></td>
 <td>Boots from USB on a real PC (Neo Revive), network, Neo Kit windows,
 file manager, first everyday apps, the Linux box with Flatpak (first
 games, Album, NeoFilm, NeoPhoto, qBittorrent)</td>
 <td>[next]: real-PC boot work has started</td>
 </tr>
 <tr class="odd">
-<td><strong>M3: Neo Boing Platinum OS Lite beta</strong></td>
+<td><strong>M3: Neo Boing Platinum OS beta</strong></td>
 <td>Updates (Renewal), privacy (Lock), backups (Time Traveller),
 Treasury catalogue, Help program with F1, Serbian and English
 complete</td>
-<td>[lite]</td>
+<td>[1.0]</td>
 </tr>
 <tr class="even">
 <td><strong>ISO milestone: sound and widgets</strong> (set 30 November
@@ -112,7 +117,7 @@ commands, and Sonic Weapon sound (HDA, USB Audio, HDMI) on the
 Threadripper test PC; steps 325 to 332, see <a
 href="WIDGETS.html">WIDGETS.md</a>, <a href="MUSIC.html">MUSIC.md</a>
 M8</td>
-<td>[lite], next after the QL fix ISO</td>
+<td>[1.0], next after the QL fix ISO</td>
 </tr>
 <tr class="odd">
 <td><strong>AmigaOS feature set</strong></td>
@@ -120,7 +125,7 @@ M8</td>
 Opus 5, FS-UAE and Janus-UAE, about 106 person-months net, plus A10
 screen drag in Neo's own compositor; see <a
 href="AMIGA.html">AMIGA.md</a></td>
-<td>[lite]: FS-UAE and shell commands with M2, screen drag with the
+<td>[1.0]: FS-UAE and shell commands with M2, screen drag with the
 compositor, the rest after M3</td>
 </tr>
 <tr class="even">
@@ -129,10 +134,10 @@ compositor, the rest after M3</td>
 emulators in Arcade, an evaluation of the System 7 reimplementation
 (Kelsidavis/System7, MIT); about 13 person-months; see <a
 href="CLASSIC-MAC.html">CLASSIC-MAC.md</a></td>
-<td>[lite]: the theme with M3, the rest after M3</td>
+<td>[1.0]: the theme with M3, the rest after M3</td>
 </tr>
 <tr class="odd">
-<td><strong>Games, creative and music apps in Lite</strong></td>
+<td><strong>Games, creative and music apps in 1.0</strong></td>
 <td>Ready-made games through Flatpak, Arcade (MAME, DOSBox, ScummVM,
 RetroArch), Neo's own games, a strategy shelf (Freeciv, OpenTTD, UFO:
 Alien Invasion, OpenXcom with your own data); NeoFilm (Kdenlive),
@@ -140,7 +145,7 @@ NeoPhoto (GIMP and Inkscape), Album (gThumb); HippoPlayer, qBittorrent,
 Hydrogen, tracker; see <a href="GAMES.html">GAMES.md</a>, <a
 href="CREATIVE-APPS.html">CREATIVE-APPS.md</a>, <a
 href="MUSIC.html">MUSIC.md</a></td>
-<td>[lite]: Flatpak programs with M2, Neo Kit versions after the
+<td>[1.0]: Flatpak programs with M2, Neo Kit versions after the
 desktop</td>
 </tr>
 <tr class="even">
@@ -154,7 +159,7 @@ SchoolDesk, Weather, Collection, Reader PDF tools, VideoCraft; see <a
 href="DREAMCATCHER.html">DREAMCATCHER.md</a>, <a
 href="TOGETHER.html">TOGETHER.md</a>, <a href="PLAN9.html">PLAN9.md</a>, <a
 href="EVERYDAY-APPS.html">EVERYDAY-APPS.md</a></td>
-<td>[lite]: Flatpak programs with M2; <code>p9fs</code> with the Linux
+<td>[1.0]: Flatpak programs with M2; <code>p9fs</code> with the Linux
 box; Plumber and DreamCatcher after Neo Kit; coding steps 160 to 189;
 about 42 person-months</td>
 </tr>
@@ -165,7 +170,7 @@ with export to HTML, PDF, EPUB and Send as mail; Letter (mail, earlier
 working name Pigeon; inspired by YAM and Iris); Talk (chat with no
 account, inspired by WookieChat); SchoolDesk class view and screen
 broadcast; see <a href="WRITE-SEND-TALK.html">WRITE-SEND-TALK.md</a></td>
-<td>[lite]: after Neo Kit and the system web view; coding steps 194 to
+<td>[1.0]: after Neo Kit and the system web view; coding steps 194 to
 205; about 24 person-months</td>
 </tr>
 <tr class="even">
@@ -177,14 +182,14 @@ are now Projects; temperature next to the clock on the Bar, click to
 Caretaker; Map with offline OpenStreetMap, routes, the address datatype
 and school assembly points; see <a href="TASKS.html">TASKS.md</a>, <a
 href="MAP.html">MAP.md</a></td>
-<td>[lite]: steps 206 to 214; about 14 person-months</td>
+<td>[1.0]: steps 206 to 214; about 14 person-months</td>
 </tr>
 <tr class="odd">
 <td><strong>From MorphOS</strong> (added 28 November 2026)</td>
 <td>Mount an ISO by right-click, Arcade Amiga wizard, gadget menus, a
 disk as a file, breadcrumb bar in Cabinet Pro, emulation in a window,
 Clips (clipboard history); see <a href="MORPHOS.html">MORPHOS.md</a></td>
-<td>[lite]: steps 215 to 221; about 9 person-months</td>
+<td>[1.0]: steps 215 to 221; about 9 person-months</td>
 </tr>
 <tr class="even">
 <td><strong>One look, one kit; Installer and drivers</strong> (added 28
@@ -194,16 +199,16 @@ notification server, iconify, <code>SSH:</code>; a graphical Installer
 with partitions, a plan in words and undo; hardware check and driver
 offers; see <a href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>, <a
 href="INSTALLER.html">INSTALLER.md</a></td>
-<td>[lite]: steps 222 to 232; about 21 person-months. No installer
-exists yet</td>
+<td>[1.0]: steps 222 to 232; about 21 person-months. No installer exists
+yet</td>
 </tr>
 <tr class="odd">
 <td><strong>Advanced features</strong> (added 28 November 2026)</td>
-<td>AxRT for AROS programs (base Lite), boot menu, Neo Startup Editor,
-Stack &amp; Tile, font rendering, a screen of its own, one script for
-every program, network printing, union folders, Neo network disk, Neo
-Starter Pack; see <a href="ADVANCED.html">ADVANCED.md</a></td>
-<td>[lite]: steps 233 to 244; about 22 person-months. Nothing coded
+<td>AxRT for AROS programs (1.0), boot menu, Neo Startup Editor, Stack
+&amp; Tile, font rendering, a screen of its own, one script for every
+program, network printing, union folders, Neo network disk, Neo Starter
+Pack; see <a href="ADVANCED.html">ADVANCED.md</a></td>
+<td>[1.0]: steps 233 to 244; about 22 person-months. Nothing coded
 yet</td>
 </tr>
 <tr class="even">
@@ -216,7 +221,7 @@ yet</td>
 <code>MIRROR</code>, <code>AUTOMATE</code>, <code>NTP</code>,
 <code>PING</code>, <code>ROUTE</code>, <code>TRACE</code>; see <a
 href="NEO-DOS.html">NEO-DOS.md</a></td>
-<td>[lite]: steps 245 to 250; about 5 person-months. Today's Neo DOS has
+<td>[1.0]: steps 245 to 250; about 5 person-months. Today's Neo DOS has
 <code>*</code> and <code>?</code> patterns and one-line
 <code>IF</code></td>
 </tr>
@@ -227,7 +232,7 @@ href="NEO-DOS.html">NEO-DOS.md</a></td>
 art mode, Gramophone Production (the Tracker and beatmaker fold into
 it), Caretaker Cleaning tab, DreamCatcher tables, Lock a folder; see <a
 href="MORE-IN-EACH.html">MORE-IN-EACH.md</a></td>
-<td>[lite]: steps 251 to 257; about 16 person-months. No new
+<td>[1.0]: steps 251 to 257; about 16 person-months. No new
 programs</td>
 </tr>
 <tr class="even">
@@ -241,7 +246,7 @@ Neo BASIC and Arcade; a QL-style theme with paper and ink colours and a
 SymbOS-style theme; tiles as tasks with messages; see <a
 href="NEO-BASIC.html">NEO-BASIC.md</a>, <a
 href="THEMES.html">THEMES.md</a></td>
-<td>[lite]: steps 258 to 269; about 20 person-months. No new
+<td>[1.0]: steps 258 to 269; about 20 person-months. No new
 programs</td>
 </tr>
 <tr class="odd">
@@ -250,7 +255,7 @@ programs</td>
 counts and <code>MDIR</code>, named shared data between tiles, task
 groups System/Yours/Background, priority aging; see <a
 href="ADVANCED.html">ADVANCED.md</a></td>
-<td>[lite]: steps 270 to 273; about 6 person-months</td>
+<td>[1.0]: steps 270 to 273; about 6 person-months</td>
 </tr>
 <tr class="even">
 <td><strong>Handlers, settings, updates, speed and fun</strong> (added
@@ -267,17 +272,16 @@ href="NEO-DOS.html">NEO-DOS.md</a>, <a href="ADVANCED.html">ADVANCED.md</a>,
 href="EASTER-EGGS.html">EASTER-EGGS.md</a>, <a
 href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>, <a
 href="GAMES.html">GAMES.md</a></td>
-<td>[lite]: steps 274 to 285; about 18 person-months. No new
+<td>[1.0]: steps 274 to 285; about 18 person-months. No new
 programs</td>
 </tr>
 <tr class="odd">
 <td><strong>Six more looks</strong> (added 29 November 2026)</td>
 <td>Ambient (MorphOS), Workbench with an AROS variant, AmigaOS 4
-(Reaction), Gold Cabinet (after Neo Geo MVS/AES), GEOS ("retro lite")
+(Reaction), Gold Cabinet (after Neo Geo MVS/AES), GEOS ("retro light")
 and Spectrum (ZX Spectrum 128 and Next) themes, each one theme file with
 "Inspired by" credits; see <a href="THEMES.html">THEMES.md</a></td>
-<td>[lite]: steps 304 to 309; about 5 person-months. No new
-programs</td>
+<td>[1.0]: steps 304 to 309; about 5 person-months. No new programs</td>
 </tr>
 <tr class="even">
 <td><strong>Nine more looks: Windows, Linux and Atari TOS</strong>
@@ -288,8 +292,7 @@ visual elements), Retro Window (3.1, 95, ME; lower priority), Clear Grey
 TOS), MiNT Look (FreeMiNT, N.AES) and Press Desk (Calamus DTP), each one
 theme file with "Inspired by" credits; see <a
 href="THEMES.html">THEMES.md</a></td>
-<td>[lite]: steps 316 to 324; about 6 person-months. No new
-programs</td>
+<td>[1.0]: steps 316 to 324; about 6 person-months. No new programs</td>
 </tr>
 <tr class="odd">
 <td><strong>Three console looks, Arcade Hall skins, consoles in the
@@ -303,8 +306,7 @@ BIOS check, pad layouts; the rule <em>Respecting console brands</em>, no
 PlayStation look; see <a href="THEMES.html">THEMES.md</a>, <a
 href="GAMES.html">GAMES.md</a>, <a
 href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a></td>
-<td>[lite]: steps 376 to 381; about 6 person-months. No new
-programs</td>
+<td>[1.0]: steps 376 to 381; about 6 person-months. No new programs</td>
 </tr>
 <tr class="even">
 <td><strong>Osternostalgie, the East European space-age look</strong>
@@ -315,8 +317,7 @@ bar, Sputnik, Planetarium and Laser show, cassette-deck Gramophone,
 Comrade Robi (<em>"Yes, comrade!"</em>), Dijana the cosmonaut; retro
 look, not a political message; see <a
 href="OSTERNOSTALGIE.html">OSTERNOSTALGIE.md</a></td>
-<td>[lite]: steps 412 to 418; about 3 person-months. No new
-programs</td>
+<td>[1.0]: steps 412 to 418; about 3 person-months. No new programs</td>
 </tr>
 <tr class="odd">
 <td><strong>Yugonostalgia, Yugoslav computers and everyday life</strong>
@@ -327,8 +328,7 @@ progress bar, relay baton, TV test card, record-label Gramophone, the
 non-aligned centre snap, Dijana on the Adriatic, all languages of the
 former Yugoslavia up front; warm memory, not a political message; see <a
 href="YUGONOSTALGIA.html">YUGONOSTALGIA.md</a></td>
-<td>[lite]: steps 580 to 586; about 3 person-months. No new
-programs</td>
+<td>[1.0]: steps 580 to 586; about 3 person-months. No new programs</td>
 </tr>
 <tr class="even">
 <td><strong>Neo Zen, Neo Anywhere and an honest comparison</strong>
@@ -340,7 +340,7 @@ kind, fact-checked slogans about Commodore USA and Commodore OS; Windows
 11 vs Linux vs NBPOS table and bar chart by eight categories, marked as
 an estimate; see <a href="NEO-ZEN.html">NEO-ZEN.md</a>, <a
 href="COMPARISON.html">COMPARISON.md</a></td>
-<td>[lite]: steps 390 to 396; about 2.8 person-months. No new
+<td>[1.0]: steps 390 to 396; about 2.8 person-months. No new
 programs</td>
 </tr>
 <tr class="odd">
@@ -353,7 +353,7 @@ Wi-Fi Direct), Station, Zine mode in Quill; skins for system programs
 and one visualisation per theme; slogans <em>Retrograde to the
 Future</em> and <em>Upgraded Nostalgia</em>; no Tor, no dark web, no
 Anarchist Cookbook; see <a href="RETROFUTURE.html">RETROFUTURE.md</a></td>
-<td>[lite]: steps 382 to 389; about 12 person-months. No new
+<td>[1.0]: steps 382 to 389; about 12 person-months. No new
 programs</td>
 </tr>
 <tr class="even">
@@ -366,7 +366,7 @@ while the system starts at no boot cost; eggs <code>BAKUNIN</code>,
 <code>MAKHNO</code>, <code>KROPOTKIN</code>, <code>PROUDHON</code>,
 <code>MALATESTA</code>, <code>GOLDMAN</code>, <code>ANARCHY</code>; see
 <a href="THEME-KIT.html">THEME-KIT.md</a></td>
-<td>[lite]: steps 425 to 427; about 5.5 person-months. No new
+<td>[1.0]: steps 425 to 427; about 5.5 person-months. No new
 programs</td>
 </tr>
 <tr class="odd">
@@ -381,7 +381,7 @@ report file, services restarted by Guardian, the Guru number kept for
 the next start, Calm/Classic/Quiet styles; inspired by Guru Meditation
 (AmigaOS 1.x, 1985) and the Grim Reaper (AmigaOS 4.0, 2006); see <a
 href="AMIGA.html">AMIGA.md</a> A11</td>
-<td>[lite]: first part done; steps 490 to 494 first slices done 11
+<td>[1.0]: first part done; steps 490 to 494 first slices done 11
 December 2026 (the desk window, Details, GURU SAVE, the Guru at the next
 start, styles); about 4 person-months</td>
 </tr>
@@ -395,7 +395,7 @@ years the other cores start without the 10 ms INIT pause; a boot clock
 (<code>Boot time:</code> lines in <code>BOOTLOG</code>); the boot screen
 with the name, one slogan (EN or SR) and the colours of the look from
 <code>ENVARC:</code></td>
-<td>[lite]: steps 444 to 446 [done]; QEMU from start to the Neo DOS
+<td>[1.0]: steps 444 to 446 [done]; QEMU from start to the Neo DOS
 prompt 4.0 s → 2.0 s; step 447: Dijana and her words on the boot screen,
 different in each look</td>
 </tr>
@@ -408,7 +408,7 @@ log and <code>PROFILE</code> in Neo DOS [done, step 495]; next SSE2, NX,
 global pages, PCID, SMEP/SMAP/UMIP, 1 GB pages, AVX2/FMA3 vector
 library, profile in About (steps 496 to 503, about 2.5 pm); see <a
 href="CPU-PROFILES.html">CPU-PROFILES.md</a></td>
-<td>[lite]</td>
+<td>[1.0]</td>
 </tr>
 <tr class="even">
 <td><strong>First Aid: recovery without a partition backup</strong>
@@ -424,7 +424,7 @@ save <code>DOCS:</code>/<code>ENVARC:</code>/Desk into a
 pull-down item; the partition image and a local ISO copy stay advanced
 choices, only with an explanation and consent to the space; see <a
 href="RECOVERY.html">RECOVERY.md</a></td>
-<td>[lite]: steps 504 to 507, about 4 person-months</td>
+<td>[1.0]: steps 504 to 507, about 4 person-months</td>
 </tr>
 <tr class="odd">
 <td><strong>Intelligent Crunch: <code>crunch.library</code> after Amiga
@@ -440,7 +440,7 @@ USB and network go out uncompressed unless chosen; <code>UNCRUNCH</code>
 reads Imploder, PowerPacker, XPK and Shrinkler like XFD; Bar icon, File
 &gt; Crunch pull-down item; no UPX in the system; see <a
 href="CRUNCH.html">CRUNCH.md</a></td>
-<td>[lite]: steps 508 to 514, about 10 person-months</td>
+<td>[1.0]: steps 508 to 514, about 10 person-months</td>
 </tr>
 <tr class="even">
 <td><strong>Neo SysInfo: comparable BENCH</strong> (added 30 November
@@ -451,7 +451,7 @@ lines, a SysInfo-style window with bar charts, anonymous
 <code>BENCH SAVE</code>, later a sysbench-style standard part; inspired
 by SysInfo (Amiga, 1990s); see <a
 href="SYSINFO-BENCH.html">SYSINFO-BENCH.md</a></td>
-<td>[lite]: steps 419 to 424; about 2.2 person-months. Ten memory tests
+<td>[1.0]: steps 419 to 424; about 2.2 person-months. Ten memory tests
 and a score already done (PR #138)</td>
 </tr>
 <tr class="odd">
@@ -462,8 +462,7 @@ players: spinning disc, cover art and track names found by themselves,
 Concert mode with remote and game controller, optional lyrics; audio CD,
 files, gapless, internet radio, podcasts; auto-mount, Eject, rip to
 library; see <a href="MUSIC.html">MUSIC.md</a>, M7</td>
-<td>[lite]: steps 310 to 315; about 6 person-months. No new
-programs</td>
+<td>[1.0]: steps 310 to 315; about 6 person-months. No new programs</td>
 </tr>
 <tr class="even">
 <td><strong>Widget mode, music widget, media keys, Sonic Weapon</strong>
@@ -475,7 +474,7 @@ offline voice commands; Sonic Weapon sound system from Sound Blaster 16
 to pro cards (HDA/AC'97/USB → ALSA → PipeWire, best mode found by
 itself); see <a href="WIDGETS.html">WIDGETS.md</a>, <a
 href="MUSIC.html">MUSIC.md</a>, M8</td>
-<td>[lite]: steps 325 to 332; about 16 person-months. Today: minimise to
+<td>[1.0]: steps 325 to 332; about 16 person-months. Today: minimise to
 the Bar and Win+W for widgets work (steps 123, 130); no sound driver
 yet</td>
 </tr>
@@ -488,8 +487,7 @@ out of the box, hardware encoding (Intel Arc AV1, AMD VA-API, NVIDIA
 NVENC), <em>Convert to…</em> by right-click with Web, Phone, Archive,
 YouTube presets; see <a
 href="CREATIVE-APPS.html">CREATIVE-APPS.md</a></td>
-<td>[lite]: steps 286 to 291; about 9 person-months. No new
-programs</td>
+<td>[1.0]: steps 286 to 291; about 9 person-months. No new programs</td>
 </tr>
 <tr class="even">
 <td><strong>Arcade Hall, the game launcher</strong> (added 29 November
@@ -498,8 +496,7 @@ programs</td>
 quick search, couch mode and gamepad; emulators built from upstream and
 kept fresh through Renewal (after MorphOS Grunch); see <a
 href="GAMES.html">GAMES.md</a></td>
-<td>[lite]: steps 292 to 297; about 8 person-months. No new
-programs</td>
+<td>[1.0]: steps 292 to 297; about 8 person-months. No new programs</td>
 </tr>
 <tr class="odd">
 <td><strong>Graphics, older PCs and file systems</strong> (added 29
@@ -513,7 +510,7 @@ and handlers for FAT32, exFAT, ext3/4, NTFS, btrfs, OFS/FFS, SFS, PFS3;
 see <a href="GRAPHICS.html">GRAPHICS.md</a>, <a
 href="FILESYSTEM.html">FILESYSTEM.md</a>, <a
 href="INSTALLER.html">INSTALLER.md</a></td>
-<td>[lite]: steps 333 to 344; about 58 person-months. Today: GOP
+<td>[1.0]: steps 333 to 344; about 58 person-months. Today: GOP
 framebuffer only, the ustar-based file system</td>
 </tr>
 <tr class="even">
@@ -526,7 +523,7 @@ help and search for the whole OS, the first-start tutorial and <em>If
 you are coming from…</em> pages with videos; a white pointer with a
 black edge in 1x, 2x and 3x, per theme; a quick language switch by the
 clock, bilingual Neo DOS, Serbian Cyrillic keyboard later</td>
-<td>[lite], plan: steps 361 to 374, about 29 person-months (<a
+<td>[1.0], plan: steps 361 to 374, about 29 person-months (<a
 href="BACKUP.html">BACKUP.md</a>, <a href="HELP.html">HELP.md</a>, <a
 href="THEMES.html">THEMES.md</a>, <a
 href="FEATURES.html">FEATURES.md</a>)</td>
@@ -541,7 +538,7 @@ turntable in Gramophone, Dijana in sunglasses), Neo DOS eggs
 separate non-GPL Root Sounds pack with LTDFM Music Global songs only
 with written permission; see <a
 href="RASTA-THEME.html">RASTA-THEME.md</a></td>
-<td>[lite], steps 382 to 388, about 7 person-months; <strong>382 to 384
+<td>[1.0], steps 382 to 388, about 7 person-months; <strong>382 to 384
 coded</strong> (3 December 2026: palette, three backdrops, Roots icons,
 Gramophone turntable tile, Dijana Roots, empty guest slot) and the eggs
 of 385; 386 to 388 and all sounds still to come</td>
@@ -555,15 +552,14 @@ ProgressBar takes its colours, shape and style from the theme file, a
 style per look, your own bar in Settings (kept in <code>ENV:</code>),
 progress on the Bar button and in Neo DOS; see <a
 href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>, PB1 to PB7</td>
-<td>[lite]: steps 436 and 437; about 1 person-month. No new
-programs</td>
+<td>[1.0]: steps 436 and 437; about 1 person-month. No new programs</td>
 </tr>
 <tr class="odd">
 <td><strong>Accessibility</strong> (added 28 November 2026)</td>
 <td>High-contrast theme, keyboard-only use, screen reader over AT-SPI2
 (Orca), scalable interface, reduced motion; see <a
 href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a></td>
-<td>[lite]: coding steps 150 to 159, with the desktop and Neo Kit</td>
+<td>[1.0]: coding steps 150 to 159, with the desktop and Neo Kit</td>
 </tr>
 </tbody>
 </table>
@@ -670,7 +666,7 @@ tasks as issues, each with a clear test: twelve, issues #3 to
 <ul>
 <li><strong>Hardware path [next]:</strong> UEFI boot on real PCs
 (reference: AMD Zen 2 and Intel Core 10th generation), then the
-Raspberry Pi 5 [lite] (the Pi 4 as well). Expected performance on these
+Raspberry Pi 5 [1.0] (the Pi 4 as well). Expected performance on these
 machines: <a
 href="FEATURES.html#4-performance-on-todays-hardware-estimate">FEATURES.md,
 section 4</a>.
@@ -759,28 +755,27 @@ and the window list on the Bar; [done] a picture per window, screens of
 their own pulled down by the title bar (Amiga A10), the slide into the
 Bar, the desk by keys (Win+Tab, H, W, F, M, N); next Shelf and Bar, drag
 and drop, Neo menu and command palette, then the Neo Silver look.</li>
-<li><strong>Files [lite]:</strong> Cabinet Pro (dual pane, Magellan
+<li><strong>Files [1.0]:</strong> Cabinet Pro (dual pane, Magellan
 rules), Crunch (compression formats), Btrfs and EROFS.</li>
-<li><strong>Everyday apps [lite]:</strong> browser, office, mail, Album
+<li><strong>Everyday apps [1.0]:</strong> browser, office, mail, Album
 (gThumb), Gramophone with HippoPlayer, qBittorrent, through mature open
 projects in the Linux box first.</li>
-<li><strong>Games [lite]:</strong> SuperTuxKart, 0 A.D., Luanti, Frozen
+<li><strong>Games [1.0]:</strong> SuperTuxKart, 0 A.D., Luanti, Frozen
 Bubble, Battle for Wesnoth through Flatpak; Arcade with MAME, DOSBox,
 ScummVM, RetroArch; then Neo's own games (<a
 href="GAMES.html">GAMES.md</a>).</li>
-<li><strong>Open Translation [lite]:</strong> right-click a document,
+<li><strong>Open Translation [1.0]:</strong> right-click a document,
 choose <em>Translate to…</em>, get it in a major world language;
 LibreTranslate with Argos Translate models, local and offline once the
 language packs are in, no Google or other cloud service (<a
 href="FEATURES.html">FEATURES.md</a>).</li>
-<li><strong>Monitors and video walls [lite]:</strong> one continuous
-desk across monitors, windows that remember their monitor, Move to ›
-Monitor 2, monitor profiles, a video wall and showing one window on a
-projector; after the compositor and the first display driver that lists
-monitors (<a href="MULTI-MONITOR.html">MULTI-MONITOR.md</a>). What only
-NBPOS does is listed in <a
-href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>.</li>
-<li><strong>Requirements and levels [lite]:</strong> Minimum (Athlon 64
+<li><strong>Monitors and video walls [1.0]:</strong> one continuous desk
+across monitors, windows that remember their monitor, Move to › Monitor
+2, monitor profiles, a video wall and showing one window on a projector;
+after the compositor and the first display driver that lists monitors
+(<a href="MULTI-MONITOR.html">MULTI-MONITOR.md</a>). What only NBPOS does
+is listed in <a href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>.</li>
+<li><strong>Requirements and levels [1.0]:</strong> Minimum (Athlon 64
 X2 / Core 2, 4 GB, OpenGL 2.1, SB16 level), Optimal (Zen 2 / Intel 10th
 gen, 16 GB, Vulkan, AWE32 level), Maximum (Threadripper class, 64 GB,
 newest Vulkan, AWE64 / EAX / 5.1 level), ARM levels untested; level
@@ -789,11 +784,11 @@ classes, override in Settings and <code>LEVEL</code>; steps 400–411;
 native ASIO (GPLv3 ASIO SDK) and VST 3 for music programs, steps 420–422
 (<a href="REQUIREMENTS.html">REQUIREMENTS.md</a>). <em>Flies on every
 class.</em></li>
-<li><strong>Help [lite]:</strong> the user guide as HTML and PDF already
+<li><strong>Help [1.0]:</strong> the user guide as HTML and PDF already
 exists in <a href="../html-en/index.html">guide/</a> [done]; the
 Help program, F1 and pictures of the real screen come with the desktop
 (<a href="HELP.html">HELP.md</a>).</li>
-<li><strong>From Atari, p.OS, Amithlon and Amiga Anywhere [lite],
+<li><strong>From Atari, p.OS, Amithlon and Amiga Anywhere [1.0],
 plan:</strong> GEM conveniences, open drag and drop, Arcade Atari box,
 Page mode in Quill and the Print room, MIDI from the first minute (steps
 345 to 350, <a href="ATARI.html">ATARI.md</a>); tidy-up after a program, a
@@ -812,7 +807,7 @@ seL4, so it is an upper bound.</p>
 <blockquote>
 <p>Not a milestone of the system and not a blocker for it. The Neo 500,
 2000 and 4000, the NeoPocket handheld, the Neo 100, the Neo chips and
-FPGA cores are concept hardware, a vision for later; Lite uses software
+FPGA cores are concept hardware, a vision for later; NBPOS uses software
 versions of everything they would add (<a
 href="CONCEPT-COMPUTER.html">CONCEPT-COMPUTER.md</a>). The Neo Assistant
 is an open model on your own computer, planned for version 1.2 (steps

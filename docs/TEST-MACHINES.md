@@ -17,7 +17,7 @@ From a system report sent by the tester.
 | Graphics | Intel Arc B580 Graphics (Battlemage family, BMG-G21, ASRock board, 12 GB GDDR6, 192-bit, PCI 8086:E20B on bus 3, x8 link) |
 | PCI ids seen | AMD 1022:1480 root complex, 1481 IOMMU, 1482 host bridge, 1483 and 1484 bridges; Intel 8086:E2F0 and E2FF (the card's PCIe bridges) |
 
-What Neo Boing Platinum OS Lite does with it today:
+What Neo Boing Platinum OS does with it today:
 
 - **Screen:** the ISO asks the boot loader for 1920 x 1080 at 32 bits
   (UEFI GOP, which Arc cards provide). Whatever mode the loader gives is

@@ -1,4 +1,4 @@
-//! The display service: the first pixels of Neo Boing Platinum OS Lite.
+//! The display service: the first pixels of Neo Boing Platinum OS.
 //!
 //! Handle 0 is the framebuffer (memory the service maps into its own
 //! address space), handle 1 is the service's own port (a message with tag
@@ -49,12 +49,16 @@ use neo_gfx::dijana;
 use neo_gfx::kit;
 use neo_rt::{Error, Handle};
 
+mod anim;
+mod awards;
 mod caretaker;
 mod effects;
 mod lang;
 mod notes;
 mod roots;
+mod savers;
 mod srbija;
+mod thumb;
 
 const FRAMEBUFFER: Handle = 0;
 const CONTROL: Handle = 1;
@@ -83,6 +87,7 @@ fn desk_h() -> i32 {
 // colours are read through `pal()`, so a look changes while the desk runs
 // ("Facelifting on the fly"): every window is drawn again in the new one.
 /// The first eight colours come from neo-look.library (step 862).
+#[derive(Clone, Copy)]
 struct Palette {
     wall_top: u32,
     wall_bottom: u32,
@@ -103,6 +108,24 @@ struct Palette {
     title_ink: u32,
     /// Raised 3D edges inside the border (Grey Office).
     bevel: bool,
+    /// The title bar runs from `title` to this colour, left to right
+    /// (Ambient, AmigaOS 4, Grey Office 2000; step 304, 316).
+    title2: Option<u32>,
+    /// The desk: 0 a gradient, 1 a one-pixel stipple of the two wall
+    /// colours (GEOS, step 307), 2 the Spectrum's paper with its border
+    /// (step 308), 3 a quiet Workbench pattern (step 305).
+    wall_pattern: u8,
+    /// Square corners even without a bevel (GEOS, Spectrum).
+    square: bool,
+    /// The GEOS title bar: thin black lines on both sides of the name.
+    title_lines: bool,
+    /// Glass title bars (round 9): 0 none, 1 light glass tinted by the
+    /// desk behind (Glass, step 317), 2 dark frost (Frost, step 321).
+    glass: u8,
+    /// A dotted title bar with the name on a white gap (GEM, step 322).
+    title_pattern: bool,
+    /// A ruler in millimetres under the title (Press Desk, step 324).
+    rulers: bool,
 }
 const SILVER: Palette = Palette {
     wall_top: neo_look::LOOKS[0].colours.wall_top,
@@ -120,6 +143,13 @@ const SILVER: Palette = Palette {
     title: 0xECECEA,
     title_ink: 0x1B2125,
     bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// ICE Look, ICE 4 palette: black, red, green and white, as the Sinclair
 /// QL's MODE 4. Paper is black on the desk and white in windows, ink is
@@ -142,6 +172,13 @@ const ICE: Palette = Palette {
     title: 0x00B000,
     title_ink: 0x000000,
     bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// Roots look (step 382, docs/RASTA-THEME.md): sand windows, palm-wood
 /// lines, vinyl-black desk, gold Bar; red, gold and green only as three
@@ -164,6 +201,13 @@ const ROOTS: Palette = Palette {
     title: 0xF4E9D2,
     title_ink: 0x141414,
     bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// Grey Office (step 145, a small preview of step 316, docs/THEMES.md
 /// N1 and N2): a silver-grey face with raised 3D edges, square corners,
@@ -186,6 +230,13 @@ const GREY_OFFICE: Palette = Palette {
     title: 0x000080,
     title_ink: 0xFFFFFF,
     bevel: true,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// Clear Grey (step 145, a small preview of step 319, docs/THEMES.md E1):
 /// light grey faces, a green-grey selection, a calm green desk, compact.
@@ -206,6 +257,13 @@ const CLEAR_GREY: Palette = Palette {
     title: 0xD6D4D0,
     title_ink: 0x2E3436,
     bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// ICE 8 (step 149, Q2): the Sinclair QL's MODE 8 colours, black, blue,
 /// red, magenta, green, cyan, yellow and white: a blue desk, cyan strips,
@@ -227,6 +285,13 @@ const ICE8: Palette = Palette {
     title: 0x00C8C8,
     title_ink: 0x000000,
     bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// *Ја волим Србију* (steps 590 and 591, docs/SRBIJA-THEME.md): cream
 /// linen windows, walnut title bars with cream words, a red and white
@@ -250,6 +315,13 @@ const SRBIJA: Palette = Palette {
     title: 0x6B4226,
     title_ink: 0xFFF8E8,
     bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// The look's number (step 590).
 const SRBIJA_LOOK: u64 = 6;
@@ -275,16 +347,916 @@ const CONTRAST: Palette = Palette {
     title: 0x000000,
     title_ink: 0xFFFFFF,
     bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
 };
 /// Its number (step 150).
 const CONTRAST_LOOK: u64 = 7;
+
+/// Ambient (step 304, docs/THEMES.md): MorphOS's blue desk, light
+/// windows with soft corners and a blue title bar that fades from left to
+/// right. Inspired by: Ambient (MorphOS desktop, from 2004).
+const AMBIENT: Palette = Palette {
+    wall_top: neo_look::LOOKS[8].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[8].colours.wall_bottom,
+    window: neo_look::LOOKS[8].colours.window,
+    page: neo_look::LOOKS[8].colours.page,
+    ink: neo_look::LOOKS[8].colours.ink,
+    muted: neo_look::LOOKS[8].colours.muted,
+    line: neo_look::LOOKS[8].colours.line,
+    accent: neo_look::LOOKS[8].colours.accent,
+    amber: 0xC0392B,
+    tile: 0xF4F6FA,
+    bar: 0xD8DFEA,
+    border: 1,
+    title: 0x6E95D0,
+    title_ink: 0xFFFFFF,
+    bevel: false,
+    title2: Some(0x3A5F9E),
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// AmigaOS 4 (step 304): a dark night-blue desk, silver Reaction windows,
+/// a steel title bar with a gradient. Inspired by: AmigaOS 4.1 (Hyperion
+/// Entertainment, 2008) and its Reaction gadgets.
+const OS4: Palette = Palette {
+    wall_top: neo_look::LOOKS[9].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[9].colours.wall_bottom,
+    window: neo_look::LOOKS[9].colours.window,
+    page: neo_look::LOOKS[9].colours.page,
+    ink: neo_look::LOOKS[9].colours.ink,
+    muted: neo_look::LOOKS[9].colours.muted,
+    line: neo_look::LOOKS[9].colours.line,
+    accent: neo_look::LOOKS[9].colours.accent,
+    amber: 0xE08A1E,
+    tile: 0xE8EAEE,
+    bar: 0xC5CAD2,
+    border: 1,
+    title: 0x5C7BA6,
+    title_ink: 0xFFFFFF,
+    bevel: false,
+    title2: Some(0x2C4466),
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Workbench (step 305): the four colours of Workbench 3.1, grey, black,
+/// white and blue, raised edges, square windows, the blue title bar of the
+/// window in front, a quiet pattern on the desk. Inspired by: AmigaOS 3.1
+/// Workbench (Commodore, 1994).
+const WORKBENCH: Palette = Palette {
+    wall_top: neo_look::LOOKS[10].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[10].colours.wall_bottom,
+    window: neo_look::LOOKS[10].colours.window,
+    page: neo_look::LOOKS[10].colours.page,
+    ink: neo_look::LOOKS[10].colours.ink,
+    muted: neo_look::LOOKS[10].colours.muted,
+    line: neo_look::LOOKS[10].colours.line,
+    accent: neo_look::LOOKS[10].colours.accent,
+    amber: 0xFF8800,
+    tile: 0xBBBBBB,
+    bar: 0xAAAAAA,
+    border: 1,
+    title: 0x6688BB,
+    title_ink: 0x000000,
+    bevel: true,
+    title2: None,
+    wall_pattern: 3,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// AROS, the Workbench variant (step 305): Zune's light grey windows on a
+/// blue desk, a soft blue title. Inspired by: AROS Research Operating
+/// System and its Zune toolkit (from 1995; Icaros Desktop, 2007).
+const AROS: Palette = Palette {
+    wall_top: neo_look::LOOKS[11].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[11].colours.wall_bottom,
+    window: neo_look::LOOKS[11].colours.window,
+    page: neo_look::LOOKS[11].colours.page,
+    ink: neo_look::LOOKS[11].colours.ink,
+    muted: neo_look::LOOKS[11].colours.muted,
+    line: neo_look::LOOKS[11].colours.line,
+    accent: neo_look::LOOKS[11].colours.accent,
+    amber: 0xD06000,
+    tile: 0xE4E4E4,
+    bar: 0xC8C8C8,
+    border: 1,
+    title: 0x5A7AB0,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: Some(0x3A5588),
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Gold Cabinet (step 306): black and gold, gold words on dark pages, as
+/// the arcade cabinet's marquee. Inspired by: the Neo Geo MVS cabinet and
+/// AES console (SNK, 1990).
+const GOLD: Palette = Palette {
+    wall_top: neo_look::LOOKS[12].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[12].colours.wall_bottom,
+    window: neo_look::LOOKS[12].colours.window,
+    page: neo_look::LOOKS[12].colours.page,
+    ink: neo_look::LOOKS[12].colours.ink,
+    muted: neo_look::LOOKS[12].colours.muted,
+    line: neo_look::LOOKS[12].colours.line,
+    accent: neo_look::LOOKS[12].colours.accent,
+    amber: 0xFF9F1C,
+    tile: 0x26221A,
+    bar: 0x14110A,
+    border: 2,
+    title: 0x000000,
+    title_ink: 0xFFD34D,
+    bevel: false,
+    title2: Some(0x3A2C08),
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// GEOS (step 307): black on white, a stippled blue desk as the C64's,
+/// square windows, the title between thin black lines. Light to draw: no
+/// gradients, no shadows. Inspired by: GEOS (Berkeley Softworks,
+/// Commodore 64, 1986).
+const GEOS: Palette = Palette {
+    wall_top: neo_look::LOOKS[13].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[13].colours.wall_bottom,
+    window: neo_look::LOOKS[13].colours.window,
+    page: neo_look::LOOKS[13].colours.page,
+    ink: neo_look::LOOKS[13].colours.ink,
+    muted: neo_look::LOOKS[13].colours.muted,
+    line: neo_look::LOOKS[13].colours.line,
+    accent: neo_look::LOOKS[13].colours.accent,
+    amber: 0x000000,
+    tile: 0xFFFFFF,
+    bar: 0xFFFFFF,
+    border: 1,
+    title: 0xFFFFFF,
+    title_ink: 0x000000,
+    bevel: false,
+    title2: None,
+    wall_pattern: 1,
+    square: true,
+    title_lines: true,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Spectrum (step 308): the ZX Spectrum's grey paper inside a cyan border,
+/// black ink, a black title bar with the 128's four stripes. Inspired by:
+/// ZX Spectrum 128 (Sinclair Research, 1986).
+const SPECTRUM: Palette = Palette {
+    wall_top: neo_look::LOOKS[14].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[14].colours.wall_bottom,
+    window: neo_look::LOOKS[14].colours.window,
+    page: neo_look::LOOKS[14].colours.page,
+    ink: neo_look::LOOKS[14].colours.ink,
+    muted: neo_look::LOOKS[14].colours.muted,
+    line: neo_look::LOOKS[14].colours.line,
+    accent: neo_look::LOOKS[14].colours.accent,
+    amber: 0xD70000,
+    tile: 0xFFFFFF,
+    bar: 0xD7D7D7,
+    border: 1,
+    title: 0x000000,
+    title_ink: 0xFFFFFF,
+    bevel: false,
+    title2: None,
+    wall_pattern: 2,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// SymbOS (step 285): an 8-bit take on the Windows 95 desk, grey raised
+/// windows with a bright blue title on the CPC's dark blue. Inspired by:
+/// SymbOS (Jörn Mika "Prodatron", Amstrad CPC, 2006).
+const SYMBOS: Palette = Palette {
+    wall_top: neo_look::LOOKS[15].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[15].colours.wall_bottom,
+    window: neo_look::LOOKS[15].colours.window,
+    page: neo_look::LOOKS[15].colours.page,
+    ink: neo_look::LOOKS[15].colours.ink,
+    muted: neo_look::LOOKS[15].colours.muted,
+    line: neo_look::LOOKS[15].colours.line,
+    accent: neo_look::LOOKS[15].colours.accent,
+    amber: 0xFF8000,
+    tile: 0xC0C0C0,
+    bar: 0xC0C0C0,
+    border: 1,
+    title: 0x0000FF,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: None,
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Grey Office 2000 (step 316): the 2000 face of Grey Office, a warmer
+/// grey, the title fading from navy to light blue, the blue desk.
+/// Inspired by: Windows 2000 (Microsoft, 2000).
+const OFFICE2000: Palette = Palette {
+    wall_top: neo_look::LOOKS[16].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[16].colours.wall_bottom,
+    window: neo_look::LOOKS[16].colours.window,
+    page: neo_look::LOOKS[16].colours.page,
+    ink: neo_look::LOOKS[16].colours.ink,
+    muted: neo_look::LOOKS[16].colours.muted,
+    line: neo_look::LOOKS[16].colours.line,
+    accent: neo_look::LOOKS[16].colours.accent,
+    amber: 0x000000,
+    tile: 0xD4D0C8,
+    bar: 0xD4D0C8,
+    border: 1,
+    title: 0x0A246A,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: Some(0xA6CAF0),
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Glass (step 317): title bars of glass tinted by the desk behind them,
+/// soft and rounded. Inspired by: Windows Vista Aero (2007), Windows 7 (2009).
+const GLASS: Palette = Palette {
+    wall_top: neo_look::LOOKS[17].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[17].colours.wall_bottom,
+    window: neo_look::LOOKS[17].colours.window,
+    page: neo_look::LOOKS[17].colours.page,
+    ink: neo_look::LOOKS[17].colours.ink,
+    muted: neo_look::LOOKS[17].colours.muted,
+    line: neo_look::LOOKS[17].colours.line,
+    accent: neo_look::LOOKS[17].colours.accent,
+    amber: 0xC0392B,
+    tile: 0xF0F4F8,
+    bar: 0xDCE8F2,
+    border: 1,
+    title: 0x9CC4E4,
+    title_ink: 0x101820,
+    bevel: false,
+    title2: Some(0xE8F2FA),
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 1,
+    title_pattern: false,
+    rulers: false,
+};
+/// Retro Window (step 318): teal desk, grey 3D windows, a navy title;
+/// three variants (`RETRO 31|95|ME`). Inspired by: Windows 3.1 (1992),
+/// Windows 95 (1995), Windows ME (2000).
+const RETRO31: Palette = Palette {
+    wall_top: neo_look::LOOKS[18].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[18].colours.wall_bottom,
+    window: neo_look::LOOKS[18].colours.window,
+    page: neo_look::LOOKS[18].colours.page,
+    ink: neo_look::LOOKS[18].colours.ink,
+    muted: neo_look::LOOKS[18].colours.muted,
+    line: neo_look::LOOKS[18].colours.line,
+    accent: neo_look::LOOKS[18].colours.accent,
+    amber: 0x800000,
+    tile: 0xC0C0C0,
+    bar: 0xC0C0C0,
+    border: 1,
+    title: 0x000080,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: None,
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+const RETRO95: Palette = Palette {
+    wall_top: 0x008080,
+    wall_bottom: neo_look::LOOKS[18].colours.wall_bottom,
+    window: neo_look::LOOKS[18].colours.window,
+    page: neo_look::LOOKS[18].colours.page,
+    ink: neo_look::LOOKS[18].colours.ink,
+    muted: neo_look::LOOKS[18].colours.muted,
+    line: neo_look::LOOKS[18].colours.line,
+    accent: neo_look::LOOKS[18].colours.accent,
+    amber: 0x800000,
+    tile: 0xC0C0C0,
+    bar: 0xC0C0C0,
+    border: 1,
+    title: 0x000080,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: None,
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+const RETROME: Palette = Palette {
+    wall_top: neo_look::LOOKS[18].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[18].colours.wall_bottom,
+    window: neo_look::LOOKS[18].colours.window,
+    page: neo_look::LOOKS[18].colours.page,
+    ink: neo_look::LOOKS[18].colours.ink,
+    muted: neo_look::LOOKS[18].colours.muted,
+    line: neo_look::LOOKS[18].colours.line,
+    accent: neo_look::LOOKS[18].colours.accent,
+    amber: 0x800000,
+    tile: 0xC0C0C0,
+    bar: 0xC0C0C0,
+    border: 1,
+    title: 0x0A246A,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: Some(0xA6CAF0),
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Soft Dock (step 320): light, rounded, a blue accent. Inspired by:
+/// Zorin OS (2009 on), Ubuntu with its dock (2017).
+const SOFTDOCK: Palette = Palette {
+    wall_top: neo_look::LOOKS[19].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[19].colours.wall_bottom,
+    window: neo_look::LOOKS[19].colours.window,
+    page: neo_look::LOOKS[19].colours.page,
+    ink: neo_look::LOOKS[19].colours.ink,
+    muted: neo_look::LOOKS[19].colours.muted,
+    line: neo_look::LOOKS[19].colours.line,
+    accent: neo_look::LOOKS[19].colours.accent,
+    amber: 0xE95420,
+    tile: 0xFFFFFF,
+    bar: 0xEDEDED,
+    border: 1,
+    title: 0xF6F6F6,
+    title_ink: 0x2E3436,
+    bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Frost (step 321): dark frosted glass over a dusk desk. Inspired by:
+/// the Deepin desktop (DDE, 2015 look).
+const FROST: Palette = Palette {
+    wall_top: neo_look::LOOKS[20].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[20].colours.wall_bottom,
+    window: neo_look::LOOKS[20].colours.window,
+    page: neo_look::LOOKS[20].colours.page,
+    ink: neo_look::LOOKS[20].colours.ink,
+    muted: neo_look::LOOKS[20].colours.muted,
+    line: neo_look::LOOKS[20].colours.line,
+    accent: neo_look::LOOKS[20].colours.accent,
+    amber: 0xFF5A5A,
+    tile: 0x26303E,
+    bar: 0x1E2632,
+    border: 1,
+    title: 0x2A3446,
+    title_ink: 0xE8EEF5,
+    bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 2,
+    title_pattern: false,
+    rulers: false,
+};
+/// GEM Look (step 322): green desk, black and white windows with a
+/// dotted title bar, square. Inspired by: GEM on Atari TOS (1985).
+const GEM: Palette = Palette {
+    wall_top: neo_look::LOOKS[21].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[21].colours.wall_bottom,
+    window: neo_look::LOOKS[21].colours.window,
+    page: neo_look::LOOKS[21].colours.page,
+    ink: neo_look::LOOKS[21].colours.ink,
+    muted: neo_look::LOOKS[21].colours.muted,
+    line: neo_look::LOOKS[21].colours.line,
+    accent: neo_look::LOOKS[21].colours.accent,
+    amber: 0x000000,
+    tile: 0xFFFFFF,
+    bar: 0xFFFFFF,
+    border: 1,
+    title: 0xFFFFFF,
+    title_ink: 0x000000,
+    bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: true,
+    rulers: false,
+};
+/// MiNT Look (step 323): a newer TOS with 3D objects and colour.
+/// Inspired by: FreeMiNT with XaAES (1998 on), AES 4.1 (Falcon, 1992).
+const MINT: Palette = Palette {
+    wall_top: neo_look::LOOKS[22].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[22].colours.wall_bottom,
+    window: neo_look::LOOKS[22].colours.window,
+    page: neo_look::LOOKS[22].colours.page,
+    ink: neo_look::LOOKS[22].colours.ink,
+    muted: neo_look::LOOKS[22].colours.muted,
+    line: neo_look::LOOKS[22].colours.line,
+    accent: neo_look::LOOKS[22].colours.accent,
+    amber: 0xA00000,
+    tile: 0xC0C0C0,
+    bar: 0xC0C0C0,
+    border: 1,
+    title: 0x0000A0,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: Some(0x5A78C8),
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Press Desk (step 324): a white page on a grey pasteboard, rulers,
+/// thin lines. Inspired by: Calamus (Atari ST, 1987).
+const PRESS: Palette = Palette {
+    wall_top: neo_look::LOOKS[23].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[23].colours.wall_bottom,
+    window: neo_look::LOOKS[23].colours.window,
+    page: neo_look::LOOKS[23].colours.page,
+    ink: neo_look::LOOKS[23].colours.ink,
+    muted: neo_look::LOOKS[23].colours.muted,
+    line: neo_look::LOOKS[23].colours.line,
+    accent: neo_look::LOOKS[23].colours.accent,
+    amber: 0xC00000,
+    tile: 0xFFFFFF,
+    bar: 0xE8E8E8,
+    border: 1,
+    title: 0xFFFFFF,
+    title_ink: 0x000000,
+    bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: true,
+};
+/// Lilac Pad (step 376): lilac and light grey, a tilted floor desk.
+/// Inspired by: Super Famicom and Super Nintendo (1990, 1991).
+const LILAC: Palette = Palette {
+    wall_top: neo_look::LOOKS[24].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[24].colours.wall_bottom,
+    window: neo_look::LOOKS[24].colours.window,
+    page: neo_look::LOOKS[24].colours.page,
+    ink: neo_look::LOOKS[24].colours.ink,
+    muted: neo_look::LOOKS[24].colours.muted,
+    line: neo_look::LOOKS[24].colours.line,
+    accent: neo_look::LOOKS[24].colours.accent,
+    amber: 0xD03030,
+    tile: 0xF2F0F6,
+    bar: 0xE6E4EA,
+    border: 1,
+    title: 0xB8A8D8,
+    title_ink: 0x2A2440,
+    bevel: false,
+    title2: Some(0xE6E0F4),
+    wall_pattern: 4,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Turbo Black (step 377), two modes: 8-bit (red, a grid) and 16-bit
+/// (blue, chrome titles); `TURBO 8|16`. Inspired by: Sega Master System
+/// (1985), Mega Drive (1988).
+const TURBO8: Palette = Palette {
+    wall_top: neo_look::LOOKS[25].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[25].colours.wall_bottom,
+    window: neo_look::LOOKS[25].colours.window,
+    page: neo_look::LOOKS[25].colours.page,
+    ink: neo_look::LOOKS[25].colours.ink,
+    muted: neo_look::LOOKS[25].colours.muted,
+    line: neo_look::LOOKS[25].colours.line,
+    accent: neo_look::LOOKS[25].colours.accent,
+    amber: 0xE00000,
+    tile: 0x202020,
+    bar: 0x101010,
+    border: 1,
+    title: 0x000000,
+    title_ink: 0xFF2020,
+    bevel: false,
+    title2: None,
+    wall_pattern: 5,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+const TURBO16: Palette = Palette {
+    wall_top: 0x0A1030,
+    wall_bottom: 0x000000,
+    window: neo_look::LOOKS[25].colours.window,
+    page: neo_look::LOOKS[25].colours.page,
+    ink: neo_look::LOOKS[25].colours.ink,
+    muted: neo_look::LOOKS[25].colours.muted,
+    line: neo_look::LOOKS[25].colours.line,
+    accent: 0x2050E0,
+    amber: 0x2050E0,
+    tile: 0x202020,
+    bar: 0x101010,
+    border: 1,
+    title: 0xD8D8E0,
+    title_ink: 0x000000,
+    bevel: false,
+    title2: Some(0x6A6A78),
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Night Cat (step 378): black and red-orange with heavy bevels; a
+/// purple variant (`NIGHTCAT PURPLE`). Inspired by: Atari Jaguar (1993).
+const NIGHTCAT: Palette = Palette {
+    wall_top: neo_look::LOOKS[26].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[26].colours.wall_bottom,
+    window: neo_look::LOOKS[26].colours.window,
+    page: neo_look::LOOKS[26].colours.page,
+    ink: neo_look::LOOKS[26].colours.ink,
+    muted: neo_look::LOOKS[26].colours.muted,
+    line: neo_look::LOOKS[26].colours.line,
+    accent: neo_look::LOOKS[26].colours.accent,
+    amber: 0xFF5A1E,
+    tile: 0x2A2A2A,
+    bar: 0x1A1A1A,
+    border: 2,
+    title: 0xC8321E,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: Some(0xFF8A3C),
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+const NIGHTCAT_PURPLE: Palette = Palette {
+    wall_top: 0x0A0A0A,
+    wall_bottom: 0x240A30,
+    window: neo_look::LOOKS[26].colours.window,
+    page: neo_look::LOOKS[26].colours.page,
+    ink: neo_look::LOOKS[26].colours.ink,
+    muted: neo_look::LOOKS[26].colours.muted,
+    line: 0x4A2A5A,
+    accent: 0xB050FF,
+    amber: 0xB050FF,
+    tile: 0x2A2A2A,
+    bar: 0x1A1A1A,
+    border: 2,
+    title: 0x6A2AB0,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+    title2: Some(0xB070F0),
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// Starke (step 998): one strong colour (red) on white, black ink, flat
+/// square cards, a red title strip with white words, no glass.
+/// Inspired by: the Puma Phone look (Sagem and Puma, 2010).
+const STARKE: Palette = Palette {
+    wall_top: neo_look::LOOKS[27].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[27].colours.wall_bottom,
+    window: neo_look::LOOKS[27].colours.window,
+    page: neo_look::LOOKS[27].colours.page,
+    ink: neo_look::LOOKS[27].colours.ink,
+    muted: neo_look::LOOKS[27].colours.muted,
+    line: neo_look::LOOKS[27].colours.line,
+    accent: neo_look::LOOKS[27].colours.accent,
+    amber: 0xD0021B,
+    tile: 0xFFFFFF,
+    bar: 0xFFFFFF,
+    border: 2,
+    title: 0xD0021B,
+    title_ink: 0xFFFFFF,
+    bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+const STARKE_LOOK: u64 = 27;
+/// Bright Pane (step 1358, first part): flat light panels with rounded
+/// corners, a light glass title and one calm blue, for people who come
+/// from Windows 10 and 11. Inspired by: AnduinOS 2.0 (2026), Windows 11
+/// Fluent (2021).
+const BRIGHT: Palette = Palette {
+    wall_top: neo_look::LOOKS[28].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[28].colours.wall_bottom,
+    window: neo_look::LOOKS[28].colours.window,
+    page: neo_look::LOOKS[28].colours.page,
+    ink: neo_look::LOOKS[28].colours.ink,
+    muted: neo_look::LOOKS[28].colours.muted,
+    line: neo_look::LOOKS[28].colours.line,
+    accent: neo_look::LOOKS[28].colours.accent,
+    amber: 0x0067C0,
+    tile: 0xFBFBFB,
+    bar: 0xF3F3F3,
+    border: 1,
+    title: 0xF3F3F3,
+    title_ink: 0x1B1B1B,
+    bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 1,
+    title_pattern: false,
+    rulers: false,
+};
+const BRIGHT_LOOK: u64 = 28;
+/// Bright Pane with dark panels (`BRIGHT DARK ON`), for people used to the
+/// dark mode of Windows 10 and 11.
+const BRIGHT_DARK: Palette = Palette {
+    wall_top: 0x1F2A38,
+    wall_bottom: 0x0E1622,
+    window: 0x2B2B2B,
+    page: 0x202020,
+    ink: 0xF3F3F3,
+    muted: 0xA8A8A8,
+    line: 0x3C3C3C,
+    accent: 0x4CC2FF,
+    amber: 0x4CC2FF,
+    tile: 0x2B2B2B,
+    bar: 0x1C1C1C,
+    border: 1,
+    title: 0x2B2B2B,
+    title_ink: 0xF3F3F3,
+    bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: false,
+    title_lines: false,
+    glass: 2,
+    title_pattern: false,
+    rulers: false,
+};
+static BRIGHT_DARK_ON: AtomicBool = AtomicBool::new(false);
+/// First Desk (step 1012, C1 in docs/CLASSIC-MAC.md, first part): one bit,
+/// black on white, a grey stipple desk, striped title bars with the name on
+/// a white gap, the close box on the left, square corners, and the heavy
+/// "Neo System" font. Neo's own drawing; no Apple names, fonts or art.
+/// Inspired by: Lisa Office System (Apple, 1983), System 1 to 7 (Apple,
+/// 1984 to 1991).
+const FIRST_DESK: Palette = Palette {
+    wall_top: neo_look::LOOKS[29].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[29].colours.wall_bottom,
+    window: neo_look::LOOKS[29].colours.window,
+    page: neo_look::LOOKS[29].colours.page,
+    ink: neo_look::LOOKS[29].colours.ink,
+    muted: neo_look::LOOKS[29].colours.muted,
+    line: neo_look::LOOKS[29].colours.line,
+    accent: neo_look::LOOKS[29].colours.accent,
+    amber: 0x000000,
+    tile: 0xFFFFFF,
+    bar: 0xFFFFFF,
+    border: 1,
+    title: 0xFFFFFF,
+    title_ink: 0x000000,
+    bevel: false,
+    title2: None,
+    wall_pattern: 1,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+const FIRST_DESK_LOOK: u64 = 29;
+/// Candy, SR Ratluk (step 1408, first part): glossy gel title bars and
+/// buttons, round title buttons, soft pinstripes, rounded windows, in rose
+/// and pistachio. Inspired by: the unfinished "Candy" style of Windows XP
+/// (2001); Aqua (2000) only as an idea, nothing copied.
+const CANDY: Palette = Palette {
+    wall_top: neo_look::LOOKS[30].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[30].colours.wall_bottom,
+    window: neo_look::LOOKS[30].colours.window,
+    page: neo_look::LOOKS[30].colours.page,
+    ink: neo_look::LOOKS[30].colours.ink,
+    muted: neo_look::LOOKS[30].colours.muted,
+    line: neo_look::LOOKS[30].colours.line,
+    accent: neo_look::LOOKS[30].colours.accent,
+    amber: 0xD6336C,
+    tile: 0xFFFFFF,
+    bar: 0xF4E6EB,
+    border: 1,
+    title: 0xF2C4D3,
+    title_ink: 0x3B2630,
+    bevel: false,
+    title2: None,
+    wall_pattern: 6,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+const CANDY_LOOK: u64 = 30;
+/// Night Neon, SR Noćni neon (step 1409, first part): a dark desk with a
+/// skyline of neon signs, windows outlined in neon, round neon title
+/// buttons. Inspired by: Candy Icons and Sweet-Dark (2019); the Serbian
+/// angle is the old neon signs of Terazije and Knez Mihailova.
+const NEON: Palette = Palette {
+    wall_top: neo_look::LOOKS[31].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[31].colours.wall_bottom,
+    window: neo_look::LOOKS[31].colours.window,
+    page: neo_look::LOOKS[31].colours.page,
+    ink: neo_look::LOOKS[31].colours.ink,
+    muted: neo_look::LOOKS[31].colours.muted,
+    line: neo_look::LOOKS[31].colours.line,
+    accent: neo_look::LOOKS[31].colours.accent,
+    amber: 0xFF8A00,
+    tile: 0x1C1726,
+    bar: 0x0D0A15,
+    border: 1,
+    title: 0x15111E,
+    title_ink: 0x00E5FF,
+    bevel: false,
+    title2: None,
+    wall_pattern: 7,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+const NEON_LOOK: u64 = 31;
+/// Kids Soft, SR Meko za decu (step 1410, first part): sky and meadow,
+/// soft bubbles, sunny title bars, big round title buttons with plain
+/// signs. Inspired by: Android 4.4 KitKat (2013), CandyOS (2024).
+const KIDSOFT: Palette = Palette {
+    wall_top: neo_look::LOOKS[32].colours.wall_top,
+    wall_bottom: neo_look::LOOKS[32].colours.wall_bottom,
+    window: neo_look::LOOKS[32].colours.window,
+    page: neo_look::LOOKS[32].colours.page,
+    ink: neo_look::LOOKS[32].colours.ink,
+    muted: neo_look::LOOKS[32].colours.muted,
+    line: neo_look::LOOKS[32].colours.line,
+    accent: neo_look::LOOKS[32].colours.accent,
+    amber: 0xFF7A59,
+    tile: 0xFFFFFF,
+    bar: 0xEAF6FF,
+    border: 2,
+    title: 0xFFE38A,
+    title_ink: 0x24324A,
+    bevel: false,
+    title2: None,
+    wall_pattern: 8,
+    square: false,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+const KIDSOFT_LOOK: u64 = 32;
+/// Whether Kids Soft is the look now.
+fn kidsoft() -> bool {
+    LOOK.load(Ordering::Relaxed) == KIDSOFT_LOOK && !PAPER_ON.load(Ordering::Relaxed)
+}
+/// The four neon colours: pink, cyan, purple, orange.
+const NEON_COLOURS: [u32; 4] = [0xFF2E88, 0x00E5FF, 0xB14CFF, 0xFF8A00];
+/// Whether Night Neon is the look now.
+fn neon() -> bool {
+    LOOK.load(Ordering::Relaxed) == NEON_LOOK && !PAPER_ON.load(Ordering::Relaxed)
+}
+/// A window's neon colour, the same each time for the same name.
+fn neon_of(title: &str) -> u32 {
+    let sum = title.bytes().fold(0u32, |a, b| a.wrapping_mul(31).wrapping_add(b as u32));
+    NEON_COLOURS[(sum % 4) as usize]
+}
+/// Whether Candy is the look now (gel title bar, round title buttons, gel
+/// buttons).
+fn candy() -> bool {
+    LOOK.load(Ordering::Relaxed) == CANDY_LOOK && !PAPER_ON.load(Ordering::Relaxed)
+}
+/// A gel colour for row `r` of `h`: a white shine on the top half, the
+/// colour deepening to the bottom, lighter again at the very end, as a
+/// sweet in its wrapper.
+fn gel(c: u32, r: i32, h: i32) -> u32 {
+    let h = h.max(2);
+    if r < h / 2 {
+        mix(mix(c, 0xFFFFFF, 3, 5), mix(c, 0xFFFFFF, 1, 4), r, h / 2)
+    } else if r < h - 2 {
+        mix(c, mix(c, 0x000000, 1, 6), r - h / 2, h - h / 2)
+    } else {
+        mix(c, 0xFFFFFF, 1, 3)
+    }
+}
+/// A round gel title button: a candy ball with a shine at its top.
+fn gel_ball(s: &Screen, (cx, cy): (i32, i32), c: u32) {
+    s.disc(cx, cy, 6, mix(c, 0x000000, 1, 4));
+    for r in -5..=5 {
+        let half = isqrt(25 - r * r);
+        s.rect(cx - half, cy + r, 2 * half + 1, 1, gel(c, r + 5, 11));
+    }
+    s.rect(cx - 2, cy - 4, 4, 2, mix(c, 0xFFFFFF, 4, 5));
+}
+fn isqrt(n: i32) -> i32 {
+    let mut k = 0;
+    while (k + 1) * (k + 1) <= n {
+        k += 1;
+    }
+    k
+}
+/// Whether First Desk is the look now (its title bar, its close box on the
+/// left, its font).
+fn first_desk() -> bool {
+    LOOK.load(Ordering::Relaxed) == FIRST_DESK_LOOK && !PAPER_ON.load(Ordering::Relaxed)
+}
 /// The Roots stripes, top to bottom.
 const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
 /// 0 Neo Silver, 1 ICE Look (ICE 4), 2 Roots, 3 ICE 8, 4 Grey Office,
-/// 5 Clear Grey, 6 Ја волим Србију, 7 high contrast.
+/// 5 Clear Grey, 6 Ја волим Србију, 7 high contrast; 8 Ambient, 9 AmigaOS
+/// 4, 10 Workbench, 11 AROS, 12 Gold Cabinet, 13 GEOS, 14 Spectrum, 15
+/// SymbOS, 16 Grey Office 2000 (23 December 2026); 17 Glass, 18 Retro
+/// Window, 19 Soft Dock, 20 Frost, 21 GEM, 22 MiNT, 23 Press Desk, 24 Lilac
+/// Pad, 25 Turbo Black, 26 Night Cat (round 9, 24 December 2026), 27 Starke (step 998),
+/// 28 Bright Pane (step 1358), 29 First Desk (step 1012), 30 Candy (step
+/// 1408).
 static LOOK: AtomicU64 = AtomicU64::new(0);
+/// Try before you click (step 1419): pointing at a look shows it (on by
+/// default; `MENU SET PREVIEW OFF`, Prefs › Look).
+static LOOK_PREVIEW: AtomicBool = AtomicBool::new(true);
+/// The look that was on before the one pointed at, + 1 (0: no preview).
+static LOOK_FROM: AtomicU64 = AtomicU64::new(0);
+/// Long press (step 1413): holding the left button still on the empty
+/// desk opens its right-click menu, as on a touch screen.
+static LONG_PRESS: AtomicBool = AtomicBool::new(true);
+/// The 100 ms rule (step 1415): clicks measured, their total, the
+/// slowest and how many took over 100 ms (ticks of 10 ms).
+static ANSWER_N: AtomicU64 = AtomicU64::new(0);
+static ANSWER_SUM: AtomicU64 = AtomicU64::new(0);
+static ANSWER_MAX: AtomicU64 = AtomicU64::new(0);
+static ANSWER_SLOW: AtomicU64 = AtomicU64::new(0);
 /// How many looks Win+L goes through.
-const LOOKS: u64 = 8;
+const LOOKS: u64 = 33;
+/// Retro Window's variant (step 318): 0 Windows 3.1, 1 95, 2 ME.
+static RETRO_MODE: AtomicU64 = AtomicU64::new(1);
+/// Turbo Black's 16-bit mode (step 377); 8-bit when off.
+static TURBO16_ON: AtomicBool = AtomicBool::new(false);
+/// Night Cat's purple variant (step 378).
+static NIGHT_PURPLE: AtomicBool = AtomicBool::new(false);
+/// Glass without transparency (step 317, *Reduced transparency*): a solid
+/// tint instead of the desk showing through.
+static GLASS_SOLID: AtomicBool = AtomicBool::new(false);
+/// GEM menus that drop when the pointer touches their title (step 322,
+/// A3; off by default).
+static GEM_DROP: AtomicBool = AtomicBool::new(false);
+/// The Spectrum look's number (step 308).
+const SPECTRUM_LOOK: u64 = 14;
 /// The look of a theme file (step 224): its colours come from Neo DOS's
 /// `THEME LOAD` in THEME_COLOUR messages, and THEME_APPLY puts it in use.
 /// (It was 7 until high contrast took that number, step 150.)
@@ -316,8 +1288,72 @@ fn set_custom_colour(k: u64, v: u32) {
     *field = v & 0xFF_FFFF;
 }
 fn pal() -> &'static Palette {
-    match LOOK.load(Ordering::Relaxed) {
+    if PAPER_ON.load(Ordering::Relaxed) {
+        return &PAPER;
+    }
+    palette_of(LOOK.load(Ordering::Relaxed))
+}
+
+/// The Paper look of the Offline day (step 577b): off-white paper, black
+/// ink, one grey, no colour and square corners, like an e-ink page. It lies
+/// over whichever look is on (`PAPER ON`, and OFFLINE ON puts it on), so
+/// the look comes back as it was. Inspired by: Mudita Pure (2021), the
+/// reMarkable tablet (2017), Kindle's e-ink (2007).
+static PAPER_ON: AtomicBool = AtomicBool::new(false);
+const PAPER: Palette = Palette {
+    wall_top: 0xEEEBE3,
+    wall_bottom: 0xE2DED4,
+    window: 0xF6F4EE,
+    page: 0xFBFAF6,
+    ink: 0x1A1A1A,
+    muted: 0x6A6A66,
+    line: 0x8A8A86,
+    accent: 0x2A2A2A,
+    amber: 0x4A4A4A,
+    tile: 0xF0EDE6,
+    bar: 0xE6E2DA,
+    border: 1,
+    title: 0xE6E2DA,
+    title_ink: 0x1A1A1A,
+    bevel: false,
+    title2: None,
+    wall_pattern: 0,
+    square: true,
+    title_lines: false,
+    glass: 0,
+    title_pattern: false,
+    rulers: false,
+};
+/// The colours of any look, also one not on now (the chooser's live
+/// preview, step 309).
+fn palette_of(look: u64) -> &'static Palette {
+    match look {
         CUSTOM_LOOK => custom(),
+        8 => &AMBIENT,
+        9 => &OS4,
+        10 => &WORKBENCH,
+        11 => &AROS,
+        12 => &GOLD,
+        13 => &GEOS,
+        SPECTRUM_LOOK => &SPECTRUM,
+        15 => &SYMBOS,
+        16 => &OFFICE2000,
+        17 => &GLASS,
+        18 => match RETRO_MODE.load(Ordering::Relaxed) {
+            0 => &RETRO31,
+            2 => &RETROME,
+            _ => &RETRO95,
+        },
+        19 => &SOFTDOCK,
+        20 => &FROST,
+        21 => &GEM,
+        22 => &MINT,
+        23 => &PRESS,
+        24 => &LILAC,
+        25 if TURBO16_ON.load(Ordering::Relaxed) => &TURBO16,
+        25 => &TURBO8,
+        26 if NIGHT_PURPLE.load(Ordering::Relaxed) => &NIGHTCAT_PURPLE,
+        26 => &NIGHTCAT,
         1 => &ICE,
         2 => &ROOTS,
         3 => &ICE8,
@@ -325,6 +1361,13 @@ fn pal() -> &'static Palette {
         5 => &CLEAR_GREY,
         SRBIJA_LOOK => &SRBIJA,
         CONTRAST_LOOK => &CONTRAST,
+        STARKE_LOOK => &STARKE,
+        BRIGHT_LOOK if BRIGHT_DARK_ON.load(Ordering::Relaxed) => &BRIGHT_DARK,
+        BRIGHT_LOOK => &BRIGHT,
+        FIRST_DESK_LOOK => &FIRST_DESK,
+        CANDY_LOOK => &CANDY,
+        NEON_LOOK => &NEON,
+        KIDSOFT_LOOK => &KIDSOFT,
         _ => &SILVER,
     }
 }
@@ -337,7 +1380,7 @@ fn ice() -> bool {
 /// The looks whose windows stay square (E14): ICE, as the QL, and Grey
 /// Office, as NT 4.0.
 fn square_look() -> bool {
-    ice() || pal().bevel
+    ice() || pal().bevel || pal().square
 }
 
 /// Roots: three thin stripes (red, gold, green) `w` wide from `(x, y)`.
@@ -371,6 +1414,65 @@ type Screen = neo_gfx::Canvas;
 /// Inspired by: the Amiga Workbench pointer and its editor (1985).
 const POINTER_BODY: u32 = 0xFFFFFF;
 const POINTER_EDGE: u32 = 0x000000;
+/// The pointer wears the look's colours (step 370), unless `POINTER THEME
+/// OFF` keeps the white arrow everywhere.
+static POINTER_THEMED: AtomicBool = AtomicBool::new(true);
+/// The pointer's (body, edge) in the look now on. Each pair keeps a light
+/// and a dark side, so the arrow shows on any desk and any page.
+fn pointer_colours() -> (u32, u32) {
+    if !POINTER_THEMED.load(Ordering::Relaxed) {
+        return (POINTER_BODY, POINTER_EDGE);
+    }
+    match LOOK.load(Ordering::Relaxed) {
+        // ICE: the strip's green, as the QL pointer's ink and paper (Q9).
+        1 => (0x00D000, 0x000000),
+        3 => (0x00E0E0, 0x000000),
+        2 | 12 => (0xF2D24A, 0x000000),
+        SRBIJA_LOOK => (0xFFFFFF, 0xB22222),
+        // Workbench and AROS: the orange arrow of the Amiga.
+        10 | 11 => (0xFF8800, 0x000000),
+        // GEOS: black with a white edge, as on the C64.
+        13 => (0x000000, 0xFFFFFF),
+        8 | 9 => (0xFFFFFF, 0x1E3459),
+        _ => (POINTER_BODY, POINTER_EDGE),
+    }
+}
+/// Your own pointer (step 371): 19 rows of 12 cells (`.` clear, `#` edge,
+/// `o` body), drawn instead of the arrow when CUSTOM_ARROW_ON.
+static mut CUSTOM_ARROW: [[u8; 12]; 19] = [[b' '; 12]; 19];
+static CUSTOM_ARROW_ON: AtomicBool = AtomicBool::new(false);
+fn custom_arrow() -> &'static mut [[u8; 12]; 19] {
+    // Only the display service's one thread uses it.
+    unsafe { &mut *core::ptr::addr_of_mut!(CUSTOM_ARROW) }
+}
+/// The pointer now as the editor's Save types it for Neo DOS: four
+/// letters a row, two bits a cell (POINTER SAVE, step 371).
+fn pointer_code(out: &mut [u8; 76]) {
+    const B64: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    for r in 0..19 {
+        let v = (0..12).fold(0u64, |a, c| {
+            a | match arrow_cell(false, r, c) {
+                b'#' => 1,
+                b'o' => 2,
+                _ => 0,
+            } << (2 * c)
+        });
+        for k in 0..4 {
+            out[4 * r + k] = B64[((v >> (6 * k)) & 63) as usize];
+        }
+    }
+}
+/// The arrow's cell (`#`, `o` or blank) at `row`, `col`: the size arrow,
+/// your own pointer, or the drawn arrow.
+fn arrow_cell(size_shape: bool, row: usize, col: usize) -> u8 {
+    if size_shape {
+        SIZE_ARROW[row][col]
+    } else if CUSTOM_ARROW_ON.load(Ordering::Relaxed) {
+        custom_arrow()[row][col]
+    } else {
+        ARROW[row][col]
+    }
+}
 /// The arrow: `#` the black edge, `o` white, blank shows what is under it.
 const ARROW: [&[u8; 12]; 19] = [
     b"#           ",
@@ -422,6 +1524,10 @@ const ARROW_W: i32 = 12;
 const ARROW_H: i32 = 19;
 /// The pointer 1, 2 or 3 times its size (step 153, `ACCESS POINTER`).
 static POINTER_SCALE: core::sync::atomic::AtomicI32 = core::sync::atomic::AtomicI32::new(1);
+/// The interface scale in percent (step 155, `ACCESS SCALE`), as the
+/// compositor uses it; pointer positions from the kernel are in screen
+/// pixels and are turned into desk pixels with it.
+static SCALE: core::sync::atomic::AtomicI32 = core::sync::atomic::AtomicI32::new(100);
 /// A thick frame around the window in focus (step 151, `ACCESS FOCUS`).
 static FOCUS_RING: AtomicBool = AtomicBool::new(false);
 fn arrow_scale() -> i32 {
@@ -448,6 +1554,38 @@ struct Compositor {
     size_shape: bool,
     /// Pixels copied to the screen, for the log and tests.
     copied: u64,
+    /// The whole framebuffer and the screen mode (width, height), for the
+    /// scale of step 155.
+    fb: *mut u32,
+    mode: (i32, i32),
+    /// The interface scale in percent (step 155): 100 copies pixel for
+    /// pixel; more draws each desk pixel larger.
+    scale: i32,
+}
+
+/// Step 1396: the desk pixels a screen pixel `o` covers at `sc` percent
+/// (more than 100): the first, the second (the same when it covers only
+/// one) and the second's share in 256ths.
+fn cover(o: i32, sc: i32, len: i32) -> (i32, i32, u32) {
+    let s0 = o * 25_600 / sc;
+    let s1 = (o + 1) * 25_600 / sc;
+    let a = (s0 >> 8).min(len - 1);
+    let edge = (a + 1) << 8;
+    if s1 <= edge || a + 1 >= len {
+        return (a, a, 0);
+    }
+    (a, a + 1, ((s1 - edge) * 256 / (s1 - s0).max(1)) as u32)
+}
+
+/// Two colours mixed, `w` 256ths of the second.
+fn mix256(c0: u32, c1: u32, w: u32) -> u32 {
+    if w == 0 || c0 == c1 {
+        return c0;
+    }
+    let v = 256 - w;
+    let rb = ((c0 & 0x00FF_00FF) * v + (c1 & 0x00FF_00FF) * w) >> 8 & 0x00FF_00FF;
+    let g = ((c0 & 0x0000_FF00) * v + (c1 & 0x0000_FF00) * w) >> 8 & 0x0000_FF00;
+    rb | g | c0 & 0xFF00_0000
 }
 
 /// Rows are copied whole where the framebuffer takes wide writes
@@ -463,12 +1601,21 @@ impl Compositor {
         if x1 <= x0 || y1 <= y0 {
             return;
         }
+        if self.scale != 100 {
+            return self.present_scaled((x0, y0, x1, y1));
+        }
         let k = arrow_scale();
         let arrow_rows = self.arrow.map_or(0..0, |(_, ay)| ay..ay + ARROW_H * k);
+        // Round 44: the night light (E30) changes every pixel; the zoom
+        // lens (E29) shows the place around the pointer larger.
+        let night = effects::night();
+        let zoom = effects::zoom();
+        let lens = self.arrow.filter(|_| zoom > 0).map(|p| (p, effects::lens_at(p, (desk_w(), desk_h()))));
+        let lens_rows = lens.map_or(0..0, |(_, (_, ly, _, lh))| ly..ly + lh);
         for yy in y0..y1 {
             let row = (yy * desk_w()) as usize;
             let out = (yy * self.pitch) as isize;
-            if !arrow_rows.contains(&yy) && FAST_ROWS {
+            if !arrow_rows.contains(&yy) && FAST_ROWS && night == 0 && !lens_rows.contains(&yy) {
                 // A whole row at once (step 125): the framebuffer is mapped
                 // write-combining on x86_64, so the CPU sends it in bursts
                 // instead of one 4-byte write after the other.
@@ -485,13 +1632,27 @@ impl Compositor {
             for xx in x0..x1 {
                 // Both buffers hold desk_w() x desk_h() pixels; the point is inside.
                 let mut c = unsafe { self.back.add(row + xx as usize).read() };
+                if let Some((p, l)) = lens {
+                    let (lx, ly, lw, lh) = l;
+                    if (lx..lx + lw).contains(&xx) && (ly..ly + lh).contains(&yy) {
+                        c = match effects::lens_source((xx, yy), l, p, zoom) {
+                            Some((sx, sy)) if (0..desk_w()).contains(&sx) && (0..desk_h()).contains(&sy) => {
+                                // Checked inside the back buffer just above.
+                                unsafe { self.back.add((sy * desk_w() + sx) as usize).read() }
+                            }
+                            Some(_) => 0,
+                            None => pointer_colours().1,
+                        };
+                    }
+                }
+                c = effects::night_px(c, night);
                 if let Some((ax, ay)) = self.arrow {
                     let (dx, dy) = (xx - ax, yy - ay);
                     if (0..ARROW_W * k).contains(&dx) && (0..ARROW_H * k).contains(&dy) {
-                        let shape = if self.size_shape { &SIZE_ARROW } else { &ARROW };
-                        match shape[(dy / k) as usize][(dx / k) as usize] {
-                            b'#' => c = POINTER_EDGE,
-                            b'o' => c = POINTER_BODY,
+                        let (body, edge) = pointer_colours();
+                        match arrow_cell(self.size_shape, (dy / k) as usize, (dx / k) as usize) {
+                            b'#' => c = edge,
+                            b'o' => c = body,
                             _ => {}
                         }
                     }
@@ -509,6 +1670,96 @@ impl Compositor {
         self.copied += ((x1 - x0) * (y1 - y0)) as u64;
     }
 
+    /// `present` at a scale other than 100 % (step 155): at 200 and 300 %
+    /// every screen pixel takes the desk pixel under it (nearest, no
+    /// blur). At 125, 150 and 175 % (step 1396) nearest would make some
+    /// strokes one pixel wide and others two, so each screen pixel mixes
+    /// the desk pixels it covers by how much of each it covers: every
+    /// stroke keeps the same width and text stays even. The arrow is
+    /// always drawn by nearest, so it stays crisp.
+    fn present_scaled(&mut self, (x0, y0, x1, y1): (i32, i32, i32, i32)) {
+        let k = arrow_scale();
+        let sc = self.scale;
+        let smooth = sc % 100 != 0;
+        let (sw, sh) = (desk_w() * sc / 100, desk_h() * sc / 100);
+        let (sx0, sy0) = (x0 * sc / 100, y0 * sc / 100);
+        let (sx1, sy1) = (((x1 * sc + 99) / 100).min(sw), ((y1 * sc + 99) / 100).min(sh));
+        let (body, edge) = pointer_colours();
+        let night = effects::night();
+        for oy in sy0..sy1 {
+            let yy = (oy * 100 / sc).min(desk_h() - 1);
+            let row = (yy * desk_w()) as usize;
+            let out = (oy * self.pitch) as isize;
+            let (ya, yb, wy) = cover(oy, sc, desk_h());
+            for ox in sx0..sx1 {
+                let xx = (ox * 100 / sc).min(desk_w() - 1);
+                let px = |x: i32, y: i32| {
+                    // x and y come from cover(), inside the desk_w() x desk_h() back buffer.
+                    unsafe { self.back.add((y * desk_w() + x) as usize).read() }
+                };
+                let c = if smooth {
+                    let (xa, xb, wx) = cover(ox, sc, desk_w());
+                    let top = mix256(px(xa, ya), px(xb, ya), wx);
+                    let bottom = if yb == ya { top } else { mix256(px(xa, yb), px(xb, yb), wx) };
+                    mix256(top, bottom, wy)
+                } else {
+                    // The back buffer holds desk_w() x desk_h() pixels; xx, yy are inside.
+                    unsafe { self.back.add(row + xx as usize).read() }
+                };
+                let mut c = effects::night_px(c, night);
+                if let Some((ax, ay)) = self.arrow {
+                    let (dx, dy) = (xx - ax, yy - ay);
+                    if (0..ARROW_W * k).contains(&dx) && (0..ARROW_H * k).contains(&dy) {
+                        match arrow_cell(self.size_shape, (dy / k) as usize, (dx / k) as usize) {
+                            b'#' => c = edge,
+                            b'o' => c = body,
+                            _ => {}
+                        }
+                    }
+                }
+                // The scaled desk fits the screen (set_scale); one aligned write.
+                unsafe { self.front.offset(out + ox as isize).write_volatile(c) };
+            }
+        }
+        #[cfg(target_arch = "x86_64")]
+        unsafe {
+            core::arch::asm!("sfence", options(nostack, preserves_flags))
+        };
+        self.copied += ((sx1 - sx0) * (sy1 - sy0)).max(0) as u64;
+    }
+
+    /// The biggest scale this screen allows: the desk never gets smaller
+    /// than its own 800 x 600.
+    fn max_scale(&self) -> i32 {
+        (self.mode.0 * 100 / 800).min(self.mode.1 * 100 / 600).clamp(100, 300)
+    }
+
+    /// Puts the interface at `pct` percent (step 155): the desk gets
+    /// smaller by as much, and each of its pixels is drawn larger, so
+    /// everything (windows, text, the Bar, Dijana) grows together. The
+    /// largest the screen allows is used when `pct` is too big. Returns
+    /// the scale now.
+    fn set_scale(&mut self, pct: i32) -> i32 {
+        let pct = pct.clamp(100, self.max_scale());
+        let (mw, mh) = self.mode;
+        let (dw, dh) = ((mw * 100 / pct).clamp(800, MAX_DESK_W), (mh * 100 / pct).clamp(600, MAX_DESK_H));
+        DESK_W.store(dw, Ordering::Relaxed);
+        DESK_H.store(dh, Ordering::Relaxed);
+        // The rest of the screen black, the desk in the middle.
+        for y in 0..mh {
+            for x in 0..mw {
+                // Inside the mapped framebuffer (mode width and height).
+                unsafe { self.fb.offset((y * self.pitch + x) as isize).write_volatile(0) };
+            }
+        }
+        let (ox, oy) = (((mw - dw * pct / 100) / 2).max(0), ((mh - dh * pct / 100) / 2).max(0));
+        // Inside the framebuffer: the scaled desk fits from (ox, oy).
+        self.front = unsafe { self.fb.offset((oy * self.pitch + ox) as isize) };
+        self.scale = pct;
+        SCALE.store(pct, Ordering::Relaxed);
+        pct
+    }
+
     /// Moves the arrow: the old place gets the desk back, the new one the
     /// arrow.
     fn move_arrow(&mut self, to: Option<(i32, i32)>) {
@@ -522,6 +1773,12 @@ impl Compositor {
         // The old place at the largest size, in case the size just changed.
         for (x, y) in [old, to].into_iter().flatten() {
             self.present((x, y, ARROW_W * 3, ARROW_H * 3));
+        }
+        // The zoom lens follows the pointer (E29): where it was, where it is.
+        if effects::zoom() > 0 {
+            for p in [old, to].into_iter().flatten() {
+                self.present(effects::lens_at(p, (desk_w(), desk_h())));
+            }
         }
     }
 }
@@ -708,6 +1965,150 @@ struct Window {
     /// Iconified (step 228): an icon on the desk instead of the window;
     /// a double click on it brings the window back.
     icon: bool,
+    /// Paused from its Bar button's menu (step 769): the window is frosted
+    /// with a snowflake until it goes on (or its program draws again,
+    /// when THAW in Neo DOS woke it).
+    frozen: bool,
+}
+
+/// All windows at a glance (step 1421): the place in the Bar's order of
+/// the lit picture, or -1 while the view is closed.
+static OVERVIEW: core::sync::atomic::AtomicI32 = core::sync::atomic::AtomicI32::new(-1);
+/// Times the view was opened, for the boot test.
+static OVERVIEWS: AtomicU64 = AtomicU64::new(0);
+
+fn overview_open() -> bool {
+    OVERVIEW.load(Ordering::Relaxed) >= 0
+}
+
+/// Columns in the view's grid for `n` windows.
+fn overview_cols(n: usize) -> usize {
+    match n {
+        0..=1 => 1,
+        2..=4 => 2,
+        5..=9 => 3,
+        _ => 4,
+    }
+}
+
+/// Cell `k` of `n` in the view's grid: x, y, w, h (the picture and its
+/// name under it), largest first in rows of up to four.
+fn overview_cell(k: usize, n: usize) -> Rect {
+    let cols = overview_cols(n);
+    let rows = n.div_ceil(cols).max(1);
+    let (top, bottom) = (desk_top() + 40, desk_h() - 41 - 12);
+    let (cw, ch) = ((desk_w() - 40) / cols as i32, (bottom - top) / rows as i32);
+    let (c, r) = ((k % cols) as i32, (k / cols) as i32);
+    (20 + c * cw + 8, top + r * ch + 6, cw - 16, ch - 12)
+}
+
+/// Draws the view over the desk: the desk dimmed, every window small with
+/// its name, the lit one framed in the look's accent.
+fn draw_overview(s: &Screen, windows: &[Option<Window>]) {
+    let sel = OVERVIEW.load(Ordering::Relaxed);
+    if sel < 0 {
+        return;
+    }
+    effects::shade_area(s, (0, desk_top(), desk_w(), desk_h() - 41 - desk_top()), 70);
+    let head = lang::pick_one(
+        "Svi prozori · klik ili Win+Enter dovodi napred, Win+Tab i Win+strelice biraju",
+        "All windows · a click or Win+Enter brings one forward, Win+Tab and Win+arrows choose",
+    );
+    s.text(28, desk_top() + 14, head.as_str(), 1, pal().page);
+    let (order, n) = tasks(windows);
+    for (k, &i) in order[..n].iter().enumerate() {
+        let Some(w) = windows[i] else { continue };
+        let (x, y, cw, ch) = overview_cell(k, n);
+        // The picture keeps the window's shape inside the cell.
+        let (ww, wh) = w.size();
+        let room_h = ch - 22;
+        let scale_num = (cw * 1000 / ww.max(1)).min(room_h * 1000 / wh.max(1)).clamp(50, 1000);
+        let (tw, th) = (ww * scale_num / 1000, wh * scale_num / 1000);
+        let (tx, ty) = (x + (cw - tw) / 2, y + (room_h - th) / 2);
+        s.rect(tx + 4, ty + 4, tw, th, mix(pal().wall_bottom, 0, 1, 2));
+        s.rect(tx, ty, tw, th, pal().page);
+        s.rect(tx, ty, tw, (TITLE_H * scale_num / 1000).max(3), pal().title);
+        if w.content.is_none() {
+            // The welcome window has no picture of its own: its name.
+            let t = lang::pick_one("Dobrodošli", "Welcome");
+            s.text(tx + 8, ty + th / 2 - 8, cut(t.as_str(), ((tw - 16) / 8).max(1) as usize), 1, pal().ink);
+        }
+        if let Some(c) = w.content {
+            // Nearest pixel from the program's own picture.
+            let (vw, vh) = w.view.unwrap_or((c.w, c.h));
+            let (ox, oy) = (tx + 1, ty + (TITLE_H * scale_num / 1000).max(3));
+            let (pw, ph) = ((vw * scale_num / 1000).min(tw - 2), (vh * scale_num / 1000).min(th - (oy - ty) - 1));
+            for row in 0..ph.max(0) {
+                let sy = row * 1000 / scale_num;
+                if sy >= c.h.min(c.cap_h) {
+                    break;
+                }
+                for col in 0..pw.max(0) {
+                    let sx = col * 1000 / scale_num;
+                    if sx >= c.w.min(c.stride) {
+                        break;
+                    }
+                    // Inside the shared block, whose size was checked.
+                    let px = unsafe { c.pixels.add((sy * c.stride + sx) as usize).read_volatile() };
+                    s.put(ox + col, oy + row, px & 0xFF_FFFF);
+                }
+            }
+        }
+        let lit = k as i32 == sel;
+        for t in 0..if lit { 3 } else { 1 } {
+            s.frame(tx - t, ty - t, tw + 2 * t, th + 2 * t, if lit { pal().accent } else { pal().line });
+        }
+        let name = lang::pick_joined(task_name(&w));
+        let shown = cut(name.as_str(), (cw / 8).max(1) as usize);
+        let nx = x + (cw - shown.chars().count() as i32 * 8) / 2;
+        // The name right under its picture.
+        let ny = (ty + th + 6).min(y + ch - 18);
+        if lit {
+            s.rect(nx - 4, ny - 1, shown.chars().count() as i32 * 8 + 8, 18, pal().accent);
+        }
+        s.text(nx, ny, shown, 1, pal().page);
+    }
+}
+
+/// Snap steps and layouts done (step 1420), for the boot test.
+static SNAPS: AtomicU64 = AtomicU64::new(0);
+
+/// Where Win+arrow `k` takes window `w` (step 1420): from a half, Up and
+/// Down give its quarter; from a quarter, Down or Up gives the half
+/// again; Up on a free window fills the desk, Down puts it back.
+fn snap_side(w: Window, k: u8) -> u64 {
+    let now = if w.restore.is_some() { snapped_side(&w) } else { 0 };
+    match (k, now) {
+        (0x13, 6) => 5,
+        (0x13, 8) => 7,
+        (0x14, 5) => 6,
+        (0x14, 7) => 8,
+        (0x13, _) => 1,
+        (0x14, _) => 2,
+        (0x11, 1) => 5,
+        (0x11, 2) => 6,
+        (0x11, 7) => 1,
+        (0x11, 8) => 2,
+        (0x12, 1) => 7,
+        (0x12, 2) => 8,
+        (0x12, 5) => 1,
+        (0x12, 6) => 2,
+        (0x11, _) => 3,
+        _ => 4,
+    }
+}
+
+/// Which snap place window `w` sits in now (1, 2, 3, 5 to 8), or 0.
+fn snapped_side(w: &Window) -> u64 {
+    let (ww, wh) = w.size();
+    for side in [1, 2, 3, 5, 6, 7, 8] {
+        if let Some((x, y, rw, rh)) = effects::snap_rect(side, (desk_w(), desk_h(), desk_top())) {
+            if w.at == (x, y) && (ww - (rw - 8 + 2)).abs() <= 4 && (wh - (rh - 10)).abs() <= 4 + TITLE_H {
+                return side;
+            }
+        }
+    }
+    0
 }
 
 /// Looks changed in the chooser (step 438), for the test's count.
@@ -775,7 +2176,8 @@ impl Window {
     /// The window with its shadow.
     fn area(&self) -> Rect {
         let (w, h) = self.shown();
-        (self.at.0, self.at.1, w + 6, h + 8)
+        // Room for the deepest shadow (E13 with Full reaches 8 pixels).
+        (self.at.0, self.at.1, w + 9, h + 9)
     }
 
     /// The widget face (step 147): a thin strip with the name, then the
@@ -825,10 +2227,14 @@ impl Window {
         // Rounded corners (E14): what is under the corners is kept and put
         // back over the window, then the arc's edge is drawn.
         let round = effects::rounds(square_look());
-        if round {
+        if round && effects::alpha_shadows() {
+            // Round 44 (E13): the shadow darkens what is under it, a thin L
+            // right of and under the window.
+            effects::soft_shadow(s, (x, y, w, h));
+        } else if round {
             // The soft shadow (step 696): four bands, darkest under the
             // window, fading outward; no pixel is read back, so it costs
-            // the same as the hard one.
+            // the same as the hard one (the Off profile keeps it).
             for k in 0..4 {
                 s.rect(x + 2 + k, y + 3 + k, w + 4 - 2 * k, h + 5 - 2 * k, mix(pal().wall_bottom, 0, k + 1, 8));
             }
@@ -846,6 +2252,9 @@ impl Window {
             // The picture holds w x h pixels.
             unsafe { s.blit(x, y, self.pic, w, h, w) };
         }
+        if self.frozen && self.content.is_some() {
+            frost(s, (x + 1, y + TITLE_H + 1, w - 2, h - TITLE_H - 2));
+        }
         if round {
             effects::corner_cut((x, y, w, h), |n, px, py| s.put(px, py, under[n]));
             effects::corner_edge(s, (x, y, w, h), pal().line);
@@ -859,6 +2268,7 @@ impl Window {
             return welcome(s, (x, y));
         };
         let (w, wh) = self.size();
+        FRAME_TRUST.store(1, Ordering::Relaxed);
         frame(s, (x, y), (w, wh), core::str::from_utf8(&self.title).unwrap_or("?").trim_end_matches('\0'));
         // Only rows and columns inside the clip are copied.
         let (cx0, cy0, cx1, cy1) = s.clip();
@@ -878,7 +2288,29 @@ impl Window {
                 s.put(ox + col, oy + row, px & 0xFF_FFFF);
             }
         }
+        if !self.widget {
+            gear_tab(s, (x, y), (w, wh));
+        }
     }
+}
+
+/// Step 992: the Settings corner, a small gear tab at the bottom right,
+/// left of the resize corner; a click opens the program's own settings in
+/// place (PREFS HERE). Inspired by: the Puma Phone's settings corner
+/// (2010), AmigaOS Prefs (1985).
+fn gear_at((x, y): (i32, i32), (w, wh): (i32, i32)) -> Rect {
+    (x + w - 34, y + wh - 17, 18, 14)
+}
+fn gear_tab(s: &Screen, at: (i32, i32), size: (i32, i32)) {
+    let (gx, gy, gw, gh) = gear_at(at, size);
+    s.rect(gx, gy, gw, gh, pal().window);
+    s.frame(gx, gy, gw, gh, pal().line);
+    let (cx, cy) = (gx + gw / 2, gy + gh / 2);
+    for (dx, dy) in [(-4, 0), (4, 0), (0, -4), (0, 4), (-3, -3), (3, 3), (-3, 3), (3, -3)] {
+        s.rect(cx + dx - 1, cy + dy - 1, 2, 2, pal().muted);
+    }
+    s.disc(cx, cy, 3, pal().muted);
+    s.disc(cx, cy, 1, pal().window);
 }
 
 /// The smallest rectangle around both.
@@ -892,6 +2324,140 @@ fn union(a: Rect, b: Rect) -> Rect {
 /// tile, the windows (first to last), a window sliding to or from the Bar,
 /// then the Bar and Dijana, which stay on top; over all of it a program's
 /// screen, from where it has been pulled down to (step 128).
+/// The Time Traveller's picture (step 365): set by TIMETRIP_SHOW, drawn
+/// by `timetrip_show` while its time runs.
+static TIMETRIP_KIND: AtomicU64 = AtomicU64::new(0);
+static TIMETRIP_FROM: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(0);
+/// How long the picture runs: two and a half seconds.
+const TIMETRIP_TICKS: u32 = 250;
+fn timetrip_at() -> Rect {
+    (0, desk_top() + 70, desk_w(), 64)
+}
+/// Where in its run the picture is, 0 to 1000, while it runs.
+fn timetrip_phase() -> Option<i32> {
+    if TIMETRIP_KIND.load(Ordering::Relaxed) == 0 {
+        return None;
+    }
+    let t = ticks().wrapping_sub(TIMETRIP_FROM.load(Ordering::Relaxed));
+    (t < TIMETRIP_TICKS).then(|| (t * 1000 / TIMETRIP_TICKS) as i32)
+}
+/// The Time Traveller's picture (step 365, docs/BACKUP.md): on a backup
+/// the drawn car drives forward from left to right; on a restore the
+/// Victorian machine travels back from right to left, its brass wheel
+/// turning. A strip across the desk, two and a half seconds, then gone;
+/// with *Reduced motion* the picture stands still in the middle.
+/// Inspired by: the time machine of H. G. Wells (1895) and its film
+/// (George Pal, 1960), and the car-shaped time machine of the cinema
+/// (1985); drawn our own way.
+fn timetrip_show(s: &Screen) {
+    let Some(phase) = timetrip_phase() else { return };
+    let kind = TIMETRIP_KIND.load(Ordering::Relaxed);
+    let (x0, y0, w, h) = timetrip_at();
+    s.rect(x0, y0, w, h, mix(pal().page, pal().wall_bottom, 1, 6));
+    s.rect(x0, y0, w, 1, pal().line);
+    s.rect(x0, y0 + h - 1, w, 1, pal().line);
+    let still = effects::reduced_bit() != 0;
+    let travel = if still { 500 } else { phase };
+    let (sr, en) = if kind == 1 {
+        ("Vremeplov: kopija ide napred", "Time Traveller: the backup drives forward")
+    } else {
+        ("Vremeplov: vraćanje putuje nazad", "Time Traveller: the restore travels back")
+    };
+    lang::draw(s, x0 + 12, y0 + 6, (sr, en), pal().ink, pal().muted);
+    let road = y0 + h - 10;
+    s.rect(x0, road, w, 2, pal().muted);
+    if kind == 1 {
+        // The car: a low body, a cabin, two wheels, a headlight, speed lines.
+        let cx = x0 - 90 + (w + 180) * travel / 1000;
+        let body = 0xB22222;
+        s.rect(cx, road - 22, 80, 14, body);
+        s.rect(cx + 18, road - 34, 38, 13, body);
+        s.rect(cx + 24, road - 31, 12, 8, 0xCFE8EA);
+        s.rect(cx + 40, road - 31, 12, 8, 0xCFE8EA);
+        s.rect(cx + 76, road - 19, 4, 4, 0xFFE066);
+        for wx in [cx + 16, cx + 62] {
+            s.disc(wx, road - 7, 7, 0x202020);
+            s.disc(wx, road - 7, 3, 0xB0B0B0);
+        }
+        if !still {
+            for k in 0..3 {
+                s.rect(cx - 30 - 10 * k, road - 26 + 8 * k, 22, 2, pal().muted);
+            }
+        }
+    } else {
+        // The machine: a brass wheel with turning spokes, a red seat, rods.
+        let cx = x0 + w + 60 - (w + 120) * travel / 1000;
+        let brass = 0xC9A227;
+        s.ring(cx, road - 22, 20, brass);
+        s.ring(cx, road - 22, 19, brass);
+        let turn = phase * 2;
+        for k in 0..6 {
+            let deg = turn + 60 * k;
+            let (dx, dy) = (sin1000(deg + 90) * 18 / 1000, sin1000(deg) * 18 / 1000);
+            s.line(cx, road - 22, cx + dx, road - 22 + dy, 1, brass);
+        }
+        s.rect(cx + 18, road - 30, 28, 8, 0x8B1A1A);
+        s.rect(cx + 22, road - 44, 4, 14, brass);
+        s.rect(cx + 40, road - 22, 4, 20, brass);
+        s.rect(cx + 6, road - 3, 40, 3, brass);
+        if !still {
+            for k in 0..3 {
+                s.rect(cx + 56 + 10 * k, road - 30 + 8 * k, 22, 2, pal().muted);
+            }
+        }
+    }
+}
+
+/// The reader line (step 156, `ACCESS READER ON`): the name and kind of
+/// what is under the pointer, large, at the top of the desk: *Button:
+/// Close*, *Window: Neo DOS*, *Bar: the clock, 12:30*. The first piece of
+/// the screen reader: the same names go to speech (`SPEAK`, step 276) and
+/// to AT-SPI2 for Orca when those come.
+/// Inspired by: Orca (GNOME, 2006), Narrator (Windows 2000), VoiceOver
+/// (Mac OS X 10.4, 2005), and the Amiga's `SAY` (1985).
+static READER_ON: AtomicBool = AtomicBool::new(false);
+static mut READER_TEXT: ([u8; 120], usize) = ([0; 120], 0);
+/// The size of window titles and the reader line (step 157, `ACCESS TEXT
+/// 1|2|3`), apart from the scale of the whole interface (step 155).
+static TEXT_SIZE: core::sync::atomic::AtomicI32 = core::sync::atomic::AtomicI32::new(1);
+fn text_size() -> i32 {
+    TEXT_SIZE.load(Ordering::Relaxed).clamp(1, 3)
+}
+fn reader_text() -> &'static str {
+    // Only the display service's one thread uses it.
+    let t = unsafe { &*core::ptr::addr_of!(READER_TEXT) };
+    core::str::from_utf8(&t.0[..t.1]).unwrap_or("")
+}
+/// Puts a new text on the reader line; true when it changed.
+fn set_reader(text: &str) -> bool {
+    let t = unsafe { &mut *core::ptr::addr_of_mut!(READER_TEXT) };
+    let mut n = text.len().min(t.0.len());
+    while !text.is_char_boundary(n) {
+        n -= 1;
+    }
+    if &t.0[..t.1] == &text.as_bytes()[..n] {
+        return false;
+    }
+    t.0[..n].copy_from_slice(&text.as_bytes()[..n]);
+    t.1 = n;
+    true
+}
+fn reader_at() -> Rect {
+    let k = text_size().max(2);
+    (16, desk_top() + 6, desk_w() - 32, 16 * k + 12)
+}
+fn reader_line(s: &Screen) {
+    if !READER_ON.load(Ordering::Relaxed) || reader_text().is_empty() {
+        return;
+    }
+    let (x, y, w, h) = reader_at();
+    let k = text_size().max(2);
+    let room = ((w - 24) / (8 * k)).max(1) as usize;
+    s.rect(x, y, w, h, pal().ink);
+    s.frame(x, y, w, h, pal().accent);
+    s.text(x + 12, y + 6, cut(reader_text(), room), k, pal().page);
+}
+
 fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dijana, calc: &Calc) {
     let windows = &desk.windows;
     s.set_clip(area);
@@ -900,8 +2466,19 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     meter(s);
     calc.draw(s);
     draw_icons(s, windows, desk.last_icon.map(|l| l.0));
+    draw_desk_things(s, desk.last_thing.map(|l| l.0));
+    let front = windows.iter().flatten().rev().find(|w| !w.hidden && !desk.is_screen(w) && !w.icon).map(|w| w.at);
     for w in windows.iter().flatten().filter(|w| !w.hidden && !desk.is_screen(w)) {
         w.draw(s);
+        let ((x, y), (ww, wh)) = (w.at, w.shown());
+        // Round 44: the Neo DOS window as a Galaksija screen (E33), and
+        // the windows behind dimmed with Full (E9).
+        if effects::crt() && !w.widget && w.title.starts_with(b"Neo DOS") {
+            effects::crt_lines(s, (x + 1, y + TITLE_H + 1, ww - 2, wh - TITLE_H - 2));
+        }
+        if effects::dim_inactive() && !w.icon && Some(w.at) != front {
+            effects::shade_area(s, (x, y, ww, wh), 225);
+        }
     }
     // The focus ring (step 151): three pixels of the look's accent just
     // inside the front window's edge, so the keyboard's place is plain.
@@ -925,21 +2502,35 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
             s.frame(x, y, w, h, pal().accent);
         }
     }
+    draw_overview(s, windows);
     bar(s, now, windows);
     srbija::guest(s, desk_w(), desk_h());
     dog.draw(s);
+    prefs_window(s);
     menu_bar(s, windows);
+    status_strip(s);
     menu(s);
     ctx_menu(s);
+    quick_menu(s);
+    pages_strip(s);
+    // Step 1236: the picture just taken, small, before anything covers it.
+    thumb::capture(s, desk_w(), desk_h());
     if !LOCK_ON.load(Ordering::Relaxed) {
         note_toast(s);
+        award_card(s);
+        thumb::draw(s, desk_w(), desk_h());
     }
     reset_ask(s);
+    reader_line(s);
+    timetrip_show(s);
     // Eye candy over the desk (step 428): snap preview, ripple, finder
     // rings, the Boing ball.
     effects::overlay(s, (desk_w(), desk_h(), desk_top()), pal().accent, pal().ink);
     // Коло, the screen saver of Ја волим Србију (step 595), over all.
     srbija::kolo(s, desk_w(), desk_h());
+    // Step 283: the screen saver of the other looks; step 313: Concert.
+    savers::concert(s, desk_w(), desk_h());
+    savers::draw(s, desk_w(), desk_h(), (now.0, now.1));
     if let Some(sc) = desk.screen {
         if let Some(w) = windows.iter().flatten().find(|w| w.seq == sc.seq) {
             let (x0, y0, x1, y1) = s.clip();
@@ -1115,9 +2706,178 @@ fn wallpaper(s: &Screen) {
         roots::backdrop(s);
     } else if srbija::on() {
         srbija::backdrop(s);
-    } else {
+    } else if pal().wall_pattern == 1 || (ice() && ICE_STIPPLE.load(Ordering::Relaxed)) {
+        // A one-pixel stipple of two colours (GEOS, step 307; the ICE
+        // stipple Q3, step 267): the eye mixes them, as on the C64 and QL.
+        let (a, b) = if ice() {
+            (pal().wall_top, mix(pal().wall_top, pal().line, 1, 3))
+        } else {
+            (pal().wall_top, pal().wall_bottom)
+        };
+        for y in 0..desk_h() {
+            for x in 0..desk_w() {
+                s.put(x, y, if (x + y) % 2 == 0 { a } else { b });
+            }
+        }
+    } else if pal().wall_pattern == 2 {
+        spectrum_wall(s, SPECTRUM_LOADING.load(Ordering::Relaxed));
+    } else if pal().wall_pattern == 3 {
+        // Workbench (step 305): grey with a quiet two-pixel weave.
+        s.rect(0, 0, desk_w(), desk_h(), pal().wall_top);
+        for y in (0..desk_h()).step_by(4) {
+            for x in (((y / 4) % 2) * 2..desk_w()).step_by(4) {
+                s.put(x, y, pal().wall_bottom);
+            }
+        }
+    } else if pal().wall_pattern == 4 {
+        lilac_floor(s);
+    } else if pal().wall_pattern == 6 {
+        // Candy (step 1408): the rose to pistachio gradient with soft
+        // pinstripes, a lighter line every fourth row.
+        for y in 0..desk_h() {
+            let c = page_tint(mix(pal().wall_top, pal().wall_bottom, y, desk_h()));
+            s.rect(0, y, desk_w(), 1, if y % 4 == 0 { mix(c, 0xFFFFFF, 1, 3) } else { c });
+        }
+    } else if pal().wall_pattern == 8 {
+        // Kids Soft (step 1410): sky to meadow with big soft bubbles in
+        // the same places every time.
         for y in 0..desk_h() {
             s.rect(0, y, desk_w(), 1, mix(pal().wall_top, pal().wall_bottom, y, desk_h()));
+        }
+        for k in 0..18i32 {
+            let bx = (k * 211 + 37) % desk_w().max(1);
+            let by = (k * 137 + 61) % (desk_h() - 60).max(1);
+            let r = 18 + (k * 29) % 40;
+            let c = mix(wall_at(by), 0xFFFFFF, 1, 3);
+            s.disc(bx, by, r, c);
+        }
+    } else if pal().wall_pattern == 7 {
+        neon_wall(s);
+    } else if pal().wall_pattern == 5 {
+        // Turbo Black 8-bit (step 377): black with a dark red grid.
+        s.rect(0, 0, desk_w(), desk_h(), pal().wall_top);
+        for y in (0..desk_h()).step_by(16) {
+            s.rect(0, y, desk_w(), 1, 0x400000);
+        }
+        for x in (0..desk_w()).step_by(16) {
+            s.rect(x, 0, 1, desk_h(), 0x400000);
+        }
+    } else {
+        for y in 0..desk_h() {
+            s.rect(0, y, desk_w(), 1, page_tint(mix(pal().wall_top, pal().wall_bottom, y, desk_h())));
+        }
+    }
+}
+
+/// Night Neon's desk (step 1409): a dark violet sky and a row of houses
+/// along the bottom with their roofs and signs outlined in neon, as a
+/// street of old Belgrade signs at night. The same picture every time
+/// (no chance in it), so it is drawn once and only copied.
+fn neon_wall(s: &Screen) {
+    let (w, h) = (desk_w(), desk_h());
+    for y in 0..h {
+        s.rect(0, y, w, 1, mix(pal().wall_top, pal().wall_bottom, y, h));
+    }
+    let base = h - 41;
+    let mut x = 0;
+    let mut k = 0u32;
+    while x < w {
+        let bw = 60 + ((k * 37) % 70) as i32;
+        let bh = 50 + ((k * 53) % 130) as i32;
+        let top = base - bh;
+        s.rect(x, top, bw - 4, bh, 0x0A0714);
+        let c = NEON_COLOURS[(k % 4) as usize];
+        // The glow: a dim wide line under the bright thin one.
+        s.rect(x - 1, top - 2, bw - 2, 5, mix(0x0A0714, c, 1, 4));
+        s.rect(x, top, bw - 4, 1, c);
+        s.rect(x, top, 1, bh, mix(0x0A0714, c, 1, 2));
+        s.rect(x + bw - 5, top, 1, bh, mix(0x0A0714, c, 1, 2));
+        // A sign on every third house, a lit window or two on the rest.
+        if k % 3 == 1 {
+            let sw = bw - 20;
+            s.frame(x + 6, top + 12, sw, 14, c);
+            s.rect(x + 9, top + 18, sw - 6, 2, mix(c, 0xFFFFFF, 1, 3));
+        } else {
+            for j in 0..(bh / 30) {
+                s.rect(x + 10 + (j % 2) * 20, top + 14 + j * 24, 8, 10, mix(0x0A0714, 0xFFC86B, 1, 2));
+            }
+        }
+        x += bw;
+        k += 1;
+    }
+}
+
+/// Lilac Pad's desk (step 376): a lilac sky over a floor of tiles that
+/// runs away to the horizon, as the tilted floors of 16-bit games. It is
+/// a still picture, so *Reduced motion* has nothing to stop.
+/// Inspired by: Mode 7 floors on the Super Famicom (1990).
+fn lilac_floor(s: &Screen) {
+    let (w, h) = (desk_w(), desk_h());
+    let horizon = h * 2 / 5;
+    for y in 0..horizon {
+        s.rect(0, y, w, 1, mix(pal().wall_top, 0xF0E8FF, y, horizon));
+    }
+    for y in horizon..h {
+        // Depth: rows near the horizon are far away and small.
+        let d = (y - horizon + 1).max(1);
+        let z = 4096 / d;
+        for x in 0..w {
+            let u = (x - w / 2) * z / 64;
+            let cell = ((u.div_euclid(64)) + z / 8) % 2 == 0;
+            let c = if cell { pal().wall_bottom } else { mix(pal().wall_bottom, 0xFFFFFF, 1, 3) };
+            s.put(x, y, mix(0xE0D8F0, c, d, d + 6));
+        }
+    }
+}
+
+/// The desk's colour behind a point, for the glass title bars (step
+/// 317): the gradient's row, as the desk is drawn.
+fn wall_at(y: i32) -> u32 {
+    mix(pal().wall_top, pal().wall_bottom, y.clamp(0, desk_h()), desk_h().max(1))
+}
+
+/// The ICE stipple on the desk (step 267, THEMES.md Q3): off by default,
+/// Neo DOS `ICE STIPPLE ON|OFF` (ENVARC:icestipple).
+static ICE_STIPPLE: AtomicBool = AtomicBool::new(false);
+/// The Spectrum's loading stripes run on its border (`CLASH`, step 308).
+static SPECTRUM_LOADING: AtomicBool = AtomicBool::new(false);
+/// When the loading stripes stop (ticks()).
+static SPECTRUM_LOADING_TILL: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(0);
+/// The Spectrum's border, around the grey paper.
+const SPECTRUM_BORDER: i32 = 24;
+
+/// The Spectrum look's desk (step 308): grey paper inside a cyan border;
+/// while loading (`CLASH`), the border runs red and cyan stripes, as a
+/// tape loading, and the paper shows a few cells of attribute clash: two
+/// colours to each 8 x 8 cell, as the Spectrum's own screen.
+fn spectrum_wall(s: &Screen, loading: bool) {
+    let (w, h) = (desk_w(), desk_h());
+    if loading {
+        let mut y = 0;
+        let mut k = 0u32;
+        while y < h {
+            // Uneven stripes, as the pilot tone and the data look.
+            let band = 3 + ((k * 7 + 3) % 9) as i32;
+            s.rect(0, y, w, band, if k % 2 == 0 { 0xD70000 } else { 0x00D7D7 });
+            y += band;
+            k += 1;
+        }
+    } else {
+        s.rect(0, 0, w, h, 0x00D7D7);
+    }
+    let b = SPECTRUM_BORDER;
+    s.rect(b, b, w - 2 * b, h - 2 * b, 0xD7D7D7);
+    if loading {
+        // Attribute clash: a yellow ink and a magenta paper fight over the
+        // same cells, in blocks of 8 x 8.
+        let (cx, cy) = (w / 2 - 64, h / 3);
+        for j in 0..6 {
+            for i in 0..16 {
+                let (ink, paper) = if (i + j) % 3 == 0 { (0xD7D700, 0xD700D7) } else { (0x0000D7, 0xD7D7D7) };
+                let (x, y) = (cx + i * 8, cy + j * 8);
+                s.rect(x, y, 8, 8, paper);
+                s.rect(x + 2, y + 2, 4, 4, ink);
+            }
         }
     }
 }
@@ -1155,6 +2915,8 @@ fn draw(s: &Screen) {
 
     // The Gramophone tile (step 383), when it is shown.
     roots::draw(s);
+    // The look's animated corner (steps 600 to 608).
+    anim::draw(s);
 }
 
 /// The Calculator tile (Kalkulator), on the right under the Meter (bottom
@@ -1411,8 +3173,36 @@ fn measure(last: &mut neo_rt::Stats) {
     RAM_ALL.store(mib(now.ram_frames), Ordering::Relaxed);
     RAM_USED.store(mib(now.ram_frames.saturating_sub(now.free_frames)), Ordering::Relaxed);
     THREADS.store(now.threads, Ordering::Relaxed);
+    energy();
     BEATS.fetch_add(1, Ordering::Relaxed);
     *last = now;
+}
+
+/// The processor's draw for the Meter (step 579b): the energy counter
+/// (RAPL, kernel call 46, "rapl <kind> <microjoules> <ticks>") read with
+/// the clock; milliwatts from the difference, 0 where there is none (a
+/// virtual machine, an older processor). Same sum as Neo DOS's ENERGY.
+static ENERGY_LAST: AtomicU64 = AtomicU64::new(0);
+static ENERGY_TICKS: AtomicU64 = AtomicU64::new(0);
+static ENERGY_MW: AtomicU64 = AtomicU64::new(0);
+fn energy() {
+    let mut buf = [0u8; 96];
+    let n = neo_rt::hardware(FOCUS, neo_rt::HW_ENERGY, &mut buf).unwrap_or(0).min(buf.len());
+    let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    let mut w = text.split_whitespace();
+    if w.next() != Some("rapl") {
+        ENERGY_MW.store(0, Ordering::Relaxed);
+        return;
+    }
+    let _kind = w.next();
+    let uj: u64 = w.next().and_then(|v| v.parse().ok()).unwrap_or(0);
+    let ticks: u64 = w.next().and_then(|v| v.parse().ok()).unwrap_or(0);
+    let (e0, t0) = (ENERGY_LAST.swap(uj, Ordering::Relaxed), ENERGY_TICKS.swap(ticks, Ordering::Relaxed));
+    let dt = ticks.saturating_sub(t0);
+    if t0 == 0 || dt == 0 || uj < e0 {
+        return;
+    }
+    ENERGY_MW.store((uj - e0) * 100 / dt / 1000, Ordering::Relaxed);
 }
 
 /// A number into text without a heap.
@@ -1452,7 +3242,15 @@ fn gauge(s: &Screen, y: i32, label: &str, value: &[&str], part: u64, whole: u64)
 fn meter(s: &Screen) {
     let (mut a, mut b, mut c) = ([0u8; 20], [0u8; 20], [0u8; 20]);
     let cpu = CPU.load(Ordering::Relaxed);
-    gauge(s, my_at() + 24, "CPU", &[number(cpu, &mut a), " %"], cpu, 100);
+    if meter_dial() {
+        // Step 996: the processor as a dial with a needle.
+        s.rect(mx_at() + 1, my_at() + 24, MW - 2, 30, pal().tile);
+        s.text(mx_at() + 10, my_at() + 24, "CPU", 1, pal().muted);
+        s.text(mx_at() + 10, my_at() + 38, number(cpu, &mut a), 1, pal().ink);
+        dial(s, (mx_at() + MW / 2 + 20, my_at() + 52), 26, cpu);
+    } else {
+        gauge(s, my_at() + 24, "CPU", &[number(cpu, &mut a), " %"], cpu, 100);
+    }
     let (used, all) = (RAM_USED.load(Ordering::Relaxed), RAM_ALL.load(Ordering::Relaxed));
     if all >= 4096 {
         // 4 GB and more in GB with a tenth (the owner's report, 30.11.2026):
@@ -1485,6 +3283,22 @@ fn meter(s: &Screen) {
     let t = THREADS.load(Ordering::Relaxed);
     let n = number(t, &mut d);
     s.text(mx_at() + MW - 10 - 8 * n.len() as i32, my_at() + 118, n, 1, pal().ink);
+    // Step 579b: the processor's draw in watts between the label and the
+    // count, where the counter answers ("18 W").
+    let mw = ENERGY_MW.load(Ordering::Relaxed);
+    if mw > 0 {
+        let mut e = [0u8; 20];
+        let mut wt = lang::Txt::new();
+        wt.push(number((mw + 500) / 1000, &mut e));
+        wt.push(" W");
+        s.text(
+            mx_at() + MW - 26 - 8 * (n.len() + wt.as_str().len()) as i32,
+            my_at() + 118,
+            wt.as_str(),
+            1,
+            pal().accent,
+        );
+    }
     lightning(s, cpu);
 }
 
@@ -1534,7 +3348,7 @@ fn lightning(s: &Screen, load: u64) {
     let (x, y) = (mx_at() + MW - 34, my_at() + 4);
     s.rect(x - 2, y, 30, 19, pal().tile);
     let h = 8 + (10 * load.min(100) / 100) as i32;
-    let bright = !effects::motion() || BEATS.load(Ordering::Relaxed) % 2 == 0;
+    let bright = !effects::lively() || BEATS.load(Ordering::Relaxed) % 2 == 0;
     let colour = if load >= 80 {
         pal().amber
     } else if bright {
@@ -1549,7 +3363,7 @@ fn lightning(s: &Screen, load: u64) {
     s.line(x + 12 + w / 2, top, x + 12 - w / 2, mid, 2, colour);
     s.line(x + 12 - w / 2, mid, x + 12 + w / 2, mid, 2, colour);
     s.line(x + 12 + w / 2, mid, x + 12 - w / 2, y + 18, 2, colour);
-    if load >= 50 && effects::motion() && bright {
+    if load >= 50 && effects::lively() && bright {
         // Sparks when it is busy.
         s.put(x + 4, top + 2, colour);
         s.put(x + 20, mid + 2, colour);
@@ -1567,6 +3381,31 @@ const LOOK_NAMES: [(&str, &str); LOOKS as usize] = [
     ("Čisto sivo", "Clear Grey"),
     ("Ja volim Srbiju", "I love Serbia"),
     ("Visok kontrast", "High contrast"),
+    ("Ambient", "Ambient"),
+    ("AmigaOS 4", "AmigaOS 4"),
+    ("Workbench", "Workbench"),
+    ("AROS", "AROS"),
+    ("Zlatni ormarić", "Gold Cabinet"),
+    ("GEOS", "GEOS"),
+    ("Spectrum", "Spectrum"),
+    ("SymbOS", "SymbOS"),
+    ("Siva kancelarija 2000", "Grey Office 2000"),
+    ("Staklo", "Glass"),
+    ("Retro prozor", "Retro Window"),
+    ("Meki dok", "Soft Dock"),
+    ("Inje", "Frost"),
+    ("GEM", "GEM Look"),
+    ("MiNT", "MiNT Look"),
+    ("Štamparski sto", "Press Desk"),
+    ("Lila pad", "Lilac Pad"),
+    ("Turbo crno", "Turbo Black"),
+    ("Noćna mačka", "Night Cat"),
+    ("Starke (jaka boja)", "Starke (one strong colour)"),
+    ("Svetlo okno", "Bright Pane"),
+    ("Prvi sto", "First Desk"),
+    ("Ratluk", "Candy"),
+    ("Noćni neon", "Night Neon"),
+    ("Meko za decu", "Kids Soft"),
 ];
 /// Three colours that stand for a look, on the Bar's look button.
 fn look_swatch(look: u64) -> [u32; 3] {
@@ -1578,6 +3417,31 @@ fn look_swatch(look: u64) -> [u32; 3] {
         5 => [0x5E7A5A, 0xEDECEB, 0x6A8F5C],
         SRBIJA_LOOK => [0x7FA34A, 0xB22222, 0xF3EBD8],
         CONTRAST_LOOK => [0x000000, 0xFFFFFF, 0x0000B4],
+        8 => [0x5A7FB5, 0xE6EAF0, 0x3A5F9E],
+        9 => [0x2F3D52, 0xD9DCE1, 0x5C7BA6],
+        10 => [0xAAAAAA, 0x6688BB, 0x000000],
+        11 => [0x4A6A9A, 0xD2D2D2, 0x5A7AB0],
+        12 => [0x000000, 0xC9A227, 0xFFD34D],
+        13 => [0x6C5EB5, 0xFFFFFF, 0x000000],
+        SPECTRUM_LOOK => [0xD70000, 0xD7D700, 0x00D7D7],
+        15 => [0x000080, 0xC0C0C0, 0x0000FF],
+        16 => [0x3A6EA5, 0xD4D0C8, 0x0A246A],
+        17 => [0x2E6E9E, 0x9CC4E4, 0xF0F4F8],
+        18 => [0x008080, 0xC0C0C0, 0x000080],
+        19 => [0x15A6F0, 0xF6F6F6, 0xE95420],
+        20 => [0x1E2A44, 0x5A3C6E, 0x2CA7F8],
+        21 => [0x00A000, 0xFFFFFF, 0x000000],
+        22 => [0x5A7A8C, 0xC0C0C0, 0x0000A0],
+        23 => [0x8A8A8A, 0xFFFFFF, 0x0060A0],
+        24 => [0xC8B8E8, 0x6A4FB0, 0xE6E4EA],
+        25 => [0x000000, 0xE00000, 0x2050E0],
+        26 => [0x0A0A0A, 0xFF5A1E, 0xC8321E],
+        STARKE_LOOK => [0xD0021B, 0xFFFFFF, 0x111111],
+        BRIGHT_LOOK => [0x0067C0, 0xF3F3F3, 0x9EBEDF],
+        FIRST_DESK_LOOK => [0x000000, 0xFFFFFF, 0x808080],
+        CANDY_LOOK => [0xD6336C, 0xF7DCE5, 0x93C47D],
+        NEON_LOOK => [0xFF2E88, 0x00E5FF, 0x1A0E33],
+        KIDSOFT_LOOK => [0xFF7A59, 0xFFE38A, 0xBFE6FF],
         _ => [0x5A8086, 0x0D6F78, 0xE4E8E5],
     }
 }
@@ -1593,6 +3457,15 @@ fn next_look() -> u64 {
         4 => 5,
         5 => SRBIJA_LOOK,
         SRBIJA_LOOK => CONTRAST_LOOK,
+        // The looks of 23 December 2026 follow, then Neo Silver again.
+        CONTRAST_LOOK => 8,
+        n @ 8..=25 => n + 1,
+        26 => STARKE_LOOK,
+        STARKE_LOOK => BRIGHT_LOOK,
+        BRIGHT_LOOK => FIRST_DESK_LOOK,
+        FIRST_DESK_LOOK => CANDY_LOOK,
+        CANDY_LOOK => NEON_LOOK,
+        NEON_LOOK => KIDSOFT_LOOK,
         _ => 0,
     }
 }
@@ -1704,6 +3577,9 @@ static LOCK_ON: AtomicBool = AtomicBool::new(false);
 static LOCK_NOTE: AtomicU64 = AtomicU64::new(0);
 /// Dots typed, tries, seconds to wait.
 static LOCK_DOTS: AtomicU64 = AtomicU64::new(0);
+/// Messages that came while the desk was locked (step 768): the lock
+/// screen shows how many, never what they say.
+static LOCK_HELD: AtomicU64 = AtomicU64::new(0);
 static LOCK_TRIES: AtomicU64 = AtomicU64::new(0);
 static LOCK_WAIT: AtomicU64 = AtomicU64::new(0);
 
@@ -1807,6 +3683,17 @@ fn lock_screen(s: &Screen, time: (i32, i32, i32)) {
         _ => "PIN, pa Enter · PIN, then Enter",
     };
     line(note, py + 204, 1, pal().muted);
+    // Notifications stay hidden: only how many wait (step 768).
+    let held = LOCK_HELD.load(Ordering::Relaxed);
+    if held > 0 {
+        let mut c = Cursor { buf: &mut buf, len: 0 };
+        let _ = core::fmt::Write::write_fmt(
+            &mut c,
+            format_args!("Poruka čeka: {} (skrivene) · {} waiting (hidden)", held, held),
+        );
+        let len = c.len;
+        line(core::str::from_utf8(&buf[..len]).unwrap_or(""), py + 226, 1, pal().accent);
+    }
     let _ = cyr;
 }
 
@@ -1883,6 +3770,34 @@ fn say_look(dog: &mut Dijana) {
         4 => dog.say("Siva kancelarija, kao NT 4.0.", "Grey Office, as NT 4.0 and 2000."),
         5 => dog.say("Čisto sivo, kao MATE.", "Clear Grey, as MATE."),
         SRBIJA_LOOK => dog.say("Ja volim Srbiju. Sve je na ćirilici, bre.", "I love Serbia: all in Cyrillic."),
+        CONTRAST_LOOK => dog.say("Visok kontrast: crno na belom.", "High contrast: black on white."),
+        8 => dog.say("Ambient, kao MorphOS.", "Ambient, as on MorphOS."),
+        9 => dog.say("AmigaOS 4, srebro i čelik.", "AmigaOS 4: silver and steel."),
+        10 => dog.say("Workbench 3.1: četiri boje.", "Workbench 3.1: four colours."),
+        11 => dog.say("AROS, otvoreni Workbench.", "AROS, the open Workbench."),
+        12 => dog.say("Zlatni ormarić: ubaci žeton.", "Gold Cabinet: insert coin."),
+        13 => dog.say("GEOS: crno na belom, kao C64.", "GEOS: black on white, as the C64."),
+        SPECTRUM_LOOK => dog.say("Spectrum! Probaj CLASH u Neo DOS-u.", "Spectrum! Try CLASH in Neo DOS."),
+        15 => dog.say("SymbOS: Windows 95 na 8 bita.", "SymbOS: Windows 95 on 8 bits."),
+        16 => dog.say("Siva kancelarija 2000.", "Grey Office 2000."),
+        17 => dog.say("Staklo: sto se vidi kroz naslove.", "Glass: the desk shows through the titles."),
+        18 => dog.say("Retro prozor. Probaj RETRO 31 ili ME.", "Retro Window. Try RETRO 31 or ME."),
+        19 => dog.say("Meki dok: blago i zaobljeno.", "Soft Dock: gentle and rounded."),
+        20 => dog.say("Inje: tamno staklo.", "Frost: dark glass."),
+        21 => dog.say("GEM, kao Atari ST. Probaj GEM DROP ON.", "GEM, as the Atari ST. Try GEM DROP ON."),
+        22 => dog.say("MiNT: TOS u boji.", "MiNT: TOS in colour."),
+        23 => dog.say("Štamparski sto: lenjir na svakom prozoru.", "Press Desk: a ruler on every window."),
+        24 => dog.say("Lila pad: pod do horizonta.", "Lilac Pad: a floor to the horizon."),
+        25 => dog.say("Turbo crno. Probaj TURBO 16.", "Turbo Black. Try TURBO 16."),
+        26 => dog.say("Noćna mačka. Probaj NIGHTCAT PURPLE.", "Night Cat. Try NIGHTCAT PURPLE."),
+        STARKE_LOOK => dog.say("Starke: jedna jaka boja, ravno i jasno.", "Starke: one strong colour, flat and clear."),
+        BRIGHT_LOOK => {
+            dog.say("Svetlo okno: mirno i pregledno, kao kod kuće.", "Bright Pane: light and calm, like home.")
+        }
+        FIRST_DESK_LOOK => dog.say("Prvi sto: crno na belom, kao 1984.", "First Desk: black on white, as in 1984."),
+        CANDY_LOOK => dog.say("Ratluk: ružičasto i pistać, sjajno.", "Candy: rose and pistachio, glossy."),
+        NEON_LOOK => dog.say("Noćni neon: Terazije posle ponoći.", "Night Neon: Terazije after midnight."),
+        KIDSOFT_LOOK => dog.say("Meko za decu: krupno, šareno, bez sitnica.", "Kids Soft: big, bright, nothing tiny."),
         _ => dog.say("Opet Neo Srebro.", "Neo Silver again."),
     }
 }
@@ -1902,13 +3817,21 @@ fn layout_box_at() -> Rect {
 fn time_box_at() -> Rect {
     (desk_w() - 62, desk_h() - 34, 56, 28)
 }
-/// The language button on the Bar (step 615), left of Dijana and of the
+/// The language button (step 615), left of Dijana and of the
 /// ICE RESET square: one click, the next language of the desk. Also in the
 /// Neo menu and the View pull-down.
 /// Inspired by: the language bar of Windows XP (2001) and the input menu of
 /// Mac OS X (2001), as a button of its own, not under the clock.
+/// With the menu bar on, it sits at the bar's right end, apart from the
+/// keyboard layout on the Bar (the owner's choice after the S-172 test, 23
+/// December 2026: the two looked alike side by side); without it, on the
+/// Bar as before.
 fn lang_box_at() -> Rect {
-    (desk_w() - 276, desk_h() - 32, 32, 24)
+    if mbar_on() {
+        (desk_w() - 44, 2, 38, MBAR_H - 4)
+    } else {
+        (desk_w() - 276, desk_h() - 32, 32, 24)
+    }
 }
 static LANG_CLICKED: AtomicBool = AtomicBool::new(false);
 /// The processor's temperature on the Bar (step 209), left of the language
@@ -1920,6 +3843,33 @@ fn temp_box_at() -> Rect {
 }
 static TEMP_CLICKED: AtomicBool = AtomicBool::new(false);
 static CLOCK_CLICKED: AtomicBool = AtomicBool::new(false);
+/// Seconds to add to the clock chip's UTC for the Bar's time (Neo DOS's
+/// TZ, sent as CLOCK_OFFSET). The owner's S-172 test: the Bar showed UTC
+/// while DATE knew Europe/Belgrade.
+static CLOCK_OFF: core::sync::atomic::AtomicI64 = core::sync::atomic::AtomicI64::new(0);
+
+/// The glance screen's date (step 1310): "Petak, 4. decembar 2026" without
+/// the time.
+fn glance_date() -> (&'static str, &'static str) {
+    let off = CLOCK_OFF.load(Ordering::Relaxed);
+    let (sr, en) = date_words((neo_rt::clock() as i64 + off).max(0) as u64, off != 0);
+    let cut = |t: &'static str| t.rsplit_once(',').map_or(t, |(a, _)| a);
+    (cut(sr), cut(en))
+}
+
+/// The clock chip's time moved into the time zone Neo DOS set.
+fn local((h, m, s): (i32, i32, i32)) -> (i32, i32, i32) {
+    let secs = (h as i64 * 3600 + m as i64 * 60 + s as i64 + CLOCK_OFF.load(Ordering::Relaxed)).rem_euclid(86_400);
+    ((secs / 3600) as i32, (secs / 60 % 60) as i32, (secs % 60) as i32)
+}
+/// Neo DOS's X was clicked: it went to the Bar, and Dijana says why (the
+/// S-172 test, 23 December 2026: "X does not close, it minimises").
+static DOS_X_CLICKED: AtomicBool = AtomicBool::new(false);
+/// Neo DOS closed with its X (the owner's S-178 test, 25 December 2026:
+/// "X only puts the window down, like minimize"): it keeps running as the
+/// system's shell, but its window leaves the desk and the Bar; Neo menu ›
+/// Neo DOS opens it again.
+static DOS_PARKED: AtomicBool = AtomicBool::new(false);
 
 /// The language button's word: S·E (both), ENG, SRP, СРП.
 fn lang_short(l: u64) -> &'static str {
@@ -1948,7 +3898,7 @@ fn civil(days: i64) -> (i64, u32, u32) {
 /// The date and time in words, in Serbian and in English, as Dijana says
 /// them after a click on the Bar's time (step 615): "Petak, 4. decembar
 /// 2026, 17:45 (UTC)."
-fn date_words(secs: u64) -> (&'static str, &'static str) {
+fn date_words(secs: u64, zoned: bool) -> (&'static str, &'static str) {
     const DAYS_SR: [&str; 7] = ["Nedelja", "Ponedeljak", "Utorak", "Sreda", "Četvrtak", "Petak", "Subota"];
     const DAYS_EN: [&str; 7] = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const MONTHS_SR: [&str; 12] = [
@@ -2004,8 +3954,9 @@ fn date_words(secs: u64) -> (&'static str, &'static str) {
         let en = &mut *core::ptr::addr_of_mut!(EN);
         sr.n = 0;
         en.n = 0;
-        let _ = write!(sr, "{}, {}. {} {}, {:02}:{:02} (UTC).", DAYS_SR[wd], d, MONTHS_SR[m as usize - 1], y, h, mi);
-        let _ = write!(en, "{}, {} {} {}, {:02}:{:02} (UTC).", DAYS_EN[wd], d, MONTHS_EN[m as usize - 1], y, h, mi);
+        let (zs, ze) = if zoned { ("lokalno", "local") } else { ("UTC", "UTC") };
+        let _ = write!(sr, "{}, {}. {} {}, {:02}:{:02} ({}).", DAYS_SR[wd], d, MONTHS_SR[m as usize - 1], y, h, mi, zs);
+        let _ = write!(en, "{}, {} {} {}, {:02}:{:02} ({}).", DAYS_EN[wd], d, MONTHS_EN[m as usize - 1], y, h, mi, ze);
         (core::str::from_utf8(&sr.b[..sr.n]).unwrap_or("?"), core::str::from_utf8(&en.b[..en.n]).unwrap_or("?"))
     }
 }
@@ -2135,12 +4086,47 @@ fn menu_item((px, py): (i32, i32)) -> Option<usize> {
     ((x..x + w).contains(&px) && py >= y + 4 && (i as usize) < MENU_ITEMS.len()).then_some(row_item(i as usize))
 }
 
+/// Rounded menus (step 696, the rest): the Neo menu, the menu bar's
+/// menus, their submenus and the right-click menus get the same small arc
+/// as the windows in the looks that round (not ICE, Grey Office and the
+/// other square looks, and not with the Off profile). `keep` saves what
+/// is under the four corners before the menu is drawn; when the drawing
+/// ends (also on an early return) the corners are put back and the arc's
+/// edge is drawn.
+/// `MENU SET ROUND OFF` keeps the menus square in every look.
+static MENU_ROUND: AtomicBool = AtomicBool::new(true);
+struct Rounded<'a> {
+    s: &'a Screen,
+    r: Rect,
+    under: Option<[u32; effects::CORNER_PIXELS]>,
+}
+impl<'a> Rounded<'a> {
+    fn keep(s: &'a Screen, r: Rect) -> Self {
+        let on = MENU_ROUND.load(Ordering::Relaxed) && effects::rounds(square_look());
+        let under = on.then(|| {
+            let mut u = [0u32; effects::CORNER_PIXELS];
+            effects::corner_cut(r, |n, px, py| u[n] = s.get(px, py));
+            u
+        });
+        Rounded { s, r, under }
+    }
+}
+impl Drop for Rounded<'_> {
+    fn drop(&mut self) {
+        if let Some(u) = self.under {
+            effects::corner_cut(self.r, |n, px, py| self.s.put(px, py, u[n]));
+            effects::corner_edge(self.s, self.r, pal().line);
+        }
+    }
+}
+
 fn menu(s: &Screen) {
     if !MENU_OPEN.load(Ordering::Relaxed) {
         return;
     }
     let (x, y, w, h) = menu_at();
     s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
+    let _round = Rounded::keep(s, (x, y, w, h));
     s.rect(x, y, w, h, pal().page);
     s.frame(x, y, w, h, pal().line);
     for (i, (sr, en)) in MENU_ITEMS.iter().enumerate() {
@@ -2207,8 +4193,6 @@ enum MAct {
     Recnik,
     /// The look chooser (step 438).
     Looks,
-    /// The Neo Kit's list of 100 000 rows and its tabs (step 222).
-    Kit,
     /// A command typed into Neo DOS, in front: NET (step 625), GFX (step
     /// 333).
     Dos(&'static str, (&'static str, &'static str)),
@@ -2219,210 +4203,597 @@ enum MAct {
     /// Help › This program (step 733): the short help of the window in
     /// front, as F1.
     HelpThis,
+    /// Help › Manual for this program (round 42): Quill and NeoFilm open
+    /// their chapter over the window (F2); others get the short help.
+    ManualThis,
+    /// Screen picture › Take a picture now (false) / Record video (true):
+    /// as Win+Shift+P and Win+Shift+R (the owner, 24 December 2026).
+    Grab(bool),
+    /// A group (step 1375): its submenu, `MGROUPS[k]`.
+    Sub(usize),
+    /// An expert item (step 1375): shown only with *Expert items* on
+    /// (More options…, `MENU SET EXPERT ON`), as step 1217's switch.
+    X(&'static MAct),
+    /// The Prefs window with its icons (step 789's window, the owner, 24
+    /// December 2026: "kao kontrol panel ili Amiga preferences").
+    Prefs,
+    /// More options… (step 1376): the Prefs window on its Menus icon.
+    More,
+    /// Usual order (step 1414): below the favourites, one click back to
+    /// the menus as they were, the learning off.
+    Usual,
 }
-const MBAR: [((&str, &str), &[MAct]); 4] = [
+
+// The menus in groups (step 1375, the owner, 24 December 2026: "Opcije su
+// dobre, ali nepregledne i bez jasnog grupisanja"; the grouping he
+// confirmed is docs/MENU-GROUPING.md). Each menu keeps a few items on top,
+// the rest in groups that open to the side; rare items are expert items.
+// Inspired by: Workbench submenus (Amiga, 1985), MagicMenu (Amiga, 1993),
+// the Macintosh hierarchical menus (System 7, 1991).
+const MGROUPS: [((&str, &str), &[MAct]); 23] = [
+    // 0-6: Neo.
     (
-        ("Neo", "Neo"),
+        ("Računar", "Computer"),
         &[
-            MAct::Neo(0),
-            MAct::Neo(1),
             MAct::SysInfo,
             MAct::Caretaker,
-            MAct::Dos("net", ("Mreža", "Network")),
-            MAct::Dos("mount", ("Diskovi i stikovi", "Disks and sticks")),
-            MAct::Dos("part", ("Particije (PART)", "Partitions (PART)")),
-            MAct::Dos("iostat", ("Brzina diskova", "Disk speed")),
-            MAct::Dos("syscheck", ("Provera sistema", "Check the system")),
-            MAct::Dos("assign", ("Sistemske fascikle (ASSIGN)", "System folders (ASSIGN)")),
-            MAct::Dos("startup", ("Start skripte (STARTUP)", "Start scripts (STARTUP)")),
-            MAct::Dos("secureboot", ("Lanac poverenja (Secure Boot)", "Chain of trust (Secure Boot)")),
+            MAct::Dos("clean", ("Domar › Čišćenje (CLEAN)", "Caretaker › Cleaning (CLEAN)")),
+            MAct::Dos("tasks groups", ("Domar › Grupe zadataka", "Caretaker › Task groups")),
             MAct::Dos("hwcheck", ("Ovaj računar", "This computer")),
             // Step 860: every device by class, live (neo-hw.library).
             MAct::Dos("hw", ("Uređaji (HW)", "Devices (HW)")),
             MAct::Dos("drivers", ("Drajveri i firmver", "Drivers and firmware")),
-            MAct::Dos("install plan", ("Instaliraj (plan)", "Install (plan)")),
-            MAct::Dos("install check", ("Instalirani Neo (provera)", "Installed Neo (check)")),
-            MAct::Dos("install update flash", ("Osveži Neo sa fleša", "Update Neo from a flash stick")),
+            // Step 868: the sound cards view and test.
+            MAct::Dos("sound cards", ("Zvučne karte", "Sound cards")),
+            MAct::X(&MAct::Dos("libstat", ("Biblioteke (LIBS:)", "Libraries (LIBS:)"))),
+            MAct::X(&MAct::Dos("profile", ("Profil procesora", "Processor profile"))),
+            MAct::X(&MAct::Dos("level", ("Nivo računara (LEVEL)", "This PC's level (LEVEL)"))),
+            // Step 1070 (GEOS G5): beginner, intermediate or advanced.
+            MAct::Dos(
+                "level user",
+                ("Moj nivo (početnik, srednji, napredni)", "My level (beginner, intermediate, advanced)"),
+            ),
+        ],
+    ),
+    (
+        ("Diskovi", "Disks"),
+        &[
+            MAct::Dos("mount", ("Diskovi i stikovi", "Disks and sticks")),
+            // Steps 226, 764 and 773: the Drawer, its hidden files and its link.
+            MAct::Dos("drawer DH0: go", ("Fioka DH0: sa ikonama (DRAWER)", "Drawer DH0: as icons (DRAWER)")),
+            MAct::Dos("drawer link", ("Fioka › Kopiraj vezu", "Drawer › Copy link")),
+            MAct::X(&MAct::Dos("drawer hidden on", ("Fioka › Pokaži skrivene fajlove", "Drawer › Show hidden files"))),
+            MAct::X(&MAct::Dos("drawer hidden off", ("Fioka › Sakrij skrivene fajlove", "Drawer › Hide hidden files"))),
+            MAct::Dos("part", ("Particije (PART)", "Partitions (PART)")),
+            MAct::Dos("iostat", ("Brzina diskova", "Disk speed")),
+            MAct::Dos("diskhealth", ("Zdravlje diska (DISKHEALTH)", "Disk health (DISKHEALTH)")),
+            // Steps 869 and 870: disc images (neo-disc.library).
+            MAct::Dos("disc", ("Slike diskova (DISC)", "Disc images (DISC)")),
+            MAct::Dos("disc mount", ("Slika diska kao CD0:", "Disc image as CD0:")),
+            MAct::Dos("zip", ("ZIP arhive (ZIP)", "ZIP archives (ZIP)")),
+            MAct::X(&MAct::Dos(
+                "rescue gpt check nvme",
+                ("Spas tabele particija (SPAS)", "Partition table rescue (RESCUE)"),
+            )),
+        ],
+    ),
+    (
+        ("Mreža", "Network"),
+        &[
+            MAct::Dos("net", ("Mreža", "Network")),
+            MAct::Dos("wifi", ("Wi-Fi (WIFI)", "Wi-Fi (WIFI)")),
+            MAct::Dos("offline", ("Dan bez mreže", "Offline day")),
+            MAct::X(&MAct::Dos("ntp", ("Sat sa mreže (NTP)", "Clock from the network (NTP)"))),
+        ],
+    ),
+    (
+        ("Popravi i proveri", "Fix and check"),
+        &[
+            // Step 1212: one entry to fix the computer, the checks under it.
+            MAct::Dos("fixit", ("Popravi računar", "Fix my computer")),
+            MAct::Dos("syscheck", ("Provera sistema", "Check the system")),
+            MAct::Dos("whatnow", ("Šta sad? (posle greške)", "What now? (after an error)")),
+            MAct::Dos("undo list", ("Poništi… (Win+U)", "Undo… (Win+U)")),
+            MAct::X(&MAct::Dos("freeze", ("Zamrzni program (FREEZE)", "Freeze a program (FREEZE)"))),
+            MAct::X(&MAct::Dos("secureboot", ("Lanac poverenja (Secure Boot)", "Chain of trust (Secure Boot)"))),
+        ],
+    ),
+    (
+        ("Instalacija i osvežavanje", "Install and update"),
+        &[
+            // Steps 279, 280 and 342: Renewal and going back.
+            MAct::Dos("renewal", ("Obnova (šta donosi osvežavanje)", "Renewal (what an update brings)")),
+            MAct::Dos("renewal do", ("Obnova › Osveži", "Renewal › Update")),
+            MAct::Dos("renewal back", ("Obnova › Vrati raniju verziju", "Renewal › Go back")),
             MAct::Dos("install update", ("Osveži instalirani Neo", "Update the installed Neo")),
+            MAct::Dos("install update flash", ("Osveži Neo sa fleša", "Update Neo from a flash stick")),
+            MAct::Dos("install groups", ("Šta da instaliram (grupe)", "What to install (groups)")),
+            MAct::X(&MAct::Dos("install plan", ("Instaliraj (plan)", "Install (plan)"))),
+            MAct::X(&MAct::Dos("install check", ("Instalirani Neo (provera)", "Installed Neo (check)"))),
+        ],
+    ),
+    (
+        ("Pokretanje računara", "Starting the PC"),
+        &[
+            MAct::Dos("startup list", ("Šta se pokreće na startu", "What runs at start")),
+            MAct::Dos("speed budget", ("Brzina starta (SPEED)", "Start speed (SPEED)")),
             MAct::Dos("dualboot", ("Windows i Linux pored Nea", "Windows and Linux beside Neo")),
-            MAct::Dos("dualboot list", ("UEFI spisak za pokretanje", "UEFI boot list")),
-            // Step 757: no "Restart into Windows" here any more (the owner,
-            // 12 December 2026: it only invites mistakes, BitLocker asking
-            // for its key). A full restart through the BIOS instead, so the
-            // PC comes to the start menu, where Windows is one entry.
-            MAct::Dos("restart full", ("Restartuj računar (kroz BIOS)", "Restart the PC (through the BIOS)")),
             // Step 806: the start menu in the Neo look or the classic one.
             MAct::Dos(
                 "dualboot menu switch",
                 ("Izgled menija za start (Neo / klasičan)", "Start menu look (Neo / classic)"),
             ),
-            MAct::Dos("access", ("Pristupačnost", "Accessibility")),
-            MAct::Dos("notify", ("Obaveštenja", "Notifications")),
-            MAct::Dos("tester", ("Testerski sto", "Tester's desk")),
-            // Step 868: the sound cards view and test; step 861: LIBSTAT.
-            MAct::Dos("sound cards", ("Zvučne karte", "Sound cards")),
-            MAct::Dos("libstat", ("Biblioteke (LIBS:)", "Libraries (LIBS:)")),
-            // Step 852: Tools › Guides… (neo-guide.library).
-            MAct::Dos("wizard", ("Alati › Vodiči…", "Tools › Guides…")),
-            // Step 864: what programs can do (neo-lux.library).
-            MAct::Dos("lux", ("Alati › Radnje programa (LUX)", "Tools › Program actions (LUX)")),
-            // Step 865: Neo BASIC (neo-basic.library); step 878: what to install.
-            MAct::Dos("basic", ("Alati › Neo BASIC", "Tools › Neo BASIC")),
-            MAct::Dos("install groups", ("Šta da instaliram (grupe)", "What to install (groups)")),
-            // Steps 869 and 870: disc images (neo-disc.library).
-            MAct::Dos("disc", ("Slike diskova (DISC)", "Disc images (DISC)")),
-            // Steps 769 and 773: freeze a program by name, neo: links.
-            MAct::Dos("freeze", ("Zamrzni program (FREEZE)", "Freeze a program (FREEZE)")),
-            MAct::Dos("link", ("Alati › Napravi link (LINK)", "Tools › Make a link (LINK)")),
-            // Steps 245 to 247: your own assigns, templates, script blocks.
-            MAct::Dos("assign", ("Alati › Moje dodele (ASSIGN)", "Tools › My assigns (ASSIGN)")),
-            // Steps 764 and 248: file notes, old code pages to UTF-8.
-            MAct::Dos("filenote list", ("Alati › Beleške fajlova (FILENOTE)", "Tools › File notes (FILENOTE)")),
-            MAct::Dos(
-                "charsetconvert list",
-                ("Alati › Kodne strane (CHARSETCONVERT)", "Tools › Code pages (CHARSETCONVERT)"),
-            ),
-            // Steps 772 and 763: ZIP archives, the disk's health.
-            MAct::Dos("zip", ("Alati › ZIP arhive (ZIP)", "Tools › ZIP archives (ZIP)")),
-            MAct::Dos("diskhealth", ("Alati › Zdravlje diska (DISKHEALTH)", "Tools › Disk health (DISKHEALTH)")),
-            MAct::Dos(
-                "rescue gpt check nvme",
-                ("Alati › Spas tabele particija (SPAS)", "Tools › Partition table rescue (RESCUE)"),
-            ),
-            // Steps 250 and 770: the clock from the network, event scripts.
-            MAct::Dos("ntp", ("Alati › Sat sa mreže (NTP)", "Tools › Clock from the network (NTP)")),
-            MAct::Dos("events", ("Alati › Skripte događaja (EVENTS)", "Tools › Event scripts (EVENTS)")),
-            // Steps 279, 280 and 342: Renewal (what an update brings, one
-            // button, a differential file) and going back.
-            MAct::Dos("renewal", ("Obnova (šta donosi osvežavanje)", "Renewal (what an update brings)")),
-            MAct::Dos("renewal do", ("Obnova › Osveži", "Renewal › Update")),
-            MAct::Dos("renewal back", ("Obnova › Vrati raniju verziju", "Renewal › Go back")),
-            // Step 821: DreamCatcher Notes (Win+D adds one anywhere).
-            MAct::Dos("note list", ("DreamCatcher › Beleške (Win+D)", "DreamCatcher › Notes (Win+D)")),
-            MAct::Neo(PREFS_ITEM),
-            MAct::Dos("prefs advanced", ("Napredna podešavanja", "Advanced Prefs")),
-            MAct::Neo(RESTART_ITEM),
-            MAct::Neo(RESTART_ITEM + 1),
-            // Step 900: log off (the log off screen, then the lock).
-            MAct::Dos("logoff", ("Odjavi se…", "Log off…")),
+            // Step 757: a full restart through the BIOS, so the PC comes
+            // to the start menu, where Windows is one entry.
+            MAct::Dos("restart full", ("Restartuj računar (kroz BIOS)", "Restart the PC (through the BIOS)")),
+            MAct::X(&MAct::Dos("startup", ("Start skripte (STARTUP)", "Start scripts (STARTUP)"))),
+            MAct::X(&MAct::Dos("dualboot list", ("UEFI spisak za pokretanje", "UEFI boot list"))),
         ],
     ),
-    (("Prozor", "Window"), &[MAct::Win(0), MAct::Win(1), MAct::Win(2), MAct::Win(4), MAct::Win(3)]),
     (
-        ("Prikaz", "View"),
+        ("Alati", "Tools"),
         &[
-            MAct::Neo(LOOK_ITEM),
+            // Steps 1067, 1066 (GEOS G2, G1): desk accessories, scrap albums.
+            MAct::Dos("accessory", ("Pomoćni programi", "Desk accessories")),
+            MAct::Dos("clips album", ("Albumi isečaka", "Scrap albums")),
+            // Step 852: Guides (neo-guide.library); step 821: Notes.
+            MAct::Dos("wizard", ("Vodiči…", "Guides…")),
+            MAct::Dos("note list", ("DreamCatcher › Beleške (Win+D)", "DreamCatcher › Notes (Win+D)")),
+            MAct::Dos("basic", ("Neo BASIC", "Neo BASIC")),
+            MAct::X(&MAct::Dos("lux", ("Radnje programa (LUX)", "Program actions (LUX)"))),
+            MAct::X(&MAct::Dos("link", ("Napravi link (LINK)", "Make a link (LINK)"))),
+            // Steps 245 to 247: assigns (the menu had ASSIGN twice).
+            MAct::X(&MAct::Dos("assign", ("Dodele i fascikle (ASSIGN)", "Assigns and folders (ASSIGN)"))),
+            MAct::X(&MAct::Dos("filenote list", ("Beleške fajlova (FILENOTE)", "File notes (FILENOTE)"))),
+            MAct::X(&MAct::Dos(
+                "charsetconvert list",
+                ("Kodne strane (CHARSETCONVERT)", "Code pages (CHARSETCONVERT)"),
+            )),
+            MAct::X(&MAct::Dos("events", ("Skripte događaja (EVENTS)", "Event scripts (EVENTS)"))),
+        ],
+    ),
+    // 7-12: View.
+    (
+        ("Izgled", "Look"),
+        &[
             MAct::Neo(LOOK_START_ITEM),
-            MAct::Neo(LANG_ITEM),
-            MAct::Neo(EFFECTS_ITEM),
+            MAct::Dos("theme central", ("Centrala tema", "Theme Central")),
+            MAct::Dos("era", ("Vremeplov izgleda", "Time machine of looks")),
+            MAct::Dos("setenv save look starke", ("Izgled › Starke", "Look › Starke")),
+            MAct::Dos("setenv save look bright", ("Izgled › Svetlo okno", "Look › Bright Pane")),
+            MAct::Dos("setenv save look firstdesk", ("Izgled › Prvi sto", "Look › First Desk")),
+            MAct::Dos("setenv save look candy", ("Izgled › Ratluk", "Look › Candy")),
+            MAct::Dos("setenv save look neon", ("Izgled › Noćni neon", "Look › Night Neon")),
+            MAct::Dos("setenv save look kidsoft", ("Izgled › Meko za decu", "Look › Kids Soft")),
+            MAct::X(&MAct::Dos("look", ("Izgledi i njihove boje (LOOK)", "Looks and their colours (LOOK)"))),
+            MAct::X(&MAct::Dos("theme show", ("Tema iz fajla", "Theme file"))),
+            MAct::X(&MAct::Dos("pointer edit", ("Uređivač pokazivača", "Pointer editor"))),
+        ],
+    ),
+    (
+        ("Radna površina", "Desk"),
+        &[
             MAct::Neo(BACKDROP_ITEM),
-            MAct::Neo(GRAMOPHONE_ITEM),
-            MAct::Looks,
-            MAct::Dos("gfx", ("Ekran i grafička kartica", "Screen and card")),
-            MAct::Dos("gfx mode", ("Mod ekrana", "Screen mode")),
-            MAct::Dos("gfx card", ("Profil grafičke kartice", "Graphics card profile")),
-            MAct::Dos("profile", ("Profil procesora", "Processor profile")),
-            MAct::Dos("theme show", ("Tema iz fajla", "Theme file")),
+            MAct::Dos("room", ("Soba 2.5D (fajlovi kao predmeti)", "Room 2.5D (files as objects)")),
+            MAct::Dos("resident next", ("Stanar (sledeći)", "Resident (next)")),
+            MAct::Dos("desk pages 3", ("Tri strane: Rad · Omiljeno · Igra", "Three pages: Work · Favourites · Play")),
+            MAct::Dos("desk pages 1", ("Jedna strana radne površine", "One desk page")),
+            MAct::Dos("clock digital", ("Sat › Brojevi na preklop", "Clock › Flip counter")),
+            MAct::Dos("clock analog", ("Sat › Kazaljke", "Clock › Dial")),
+            MAct::Dos("meter gauges", ("Merač › Kazaljka (uklj/isklj)", "Meter › Dial (on/off)")),
+            MAct::Dos("quick", ("Brzi panel (Win+A)", "Quick panel (Win+A)")),
+            MAct::Dos("zen", ("Neo Zen", "Neo Zen")),
+            MAct::BarOff,
+        ],
+    ),
+    (
+        ("Pokret i zvuk", "Motion and sound"),
+        &[
+            MAct::Neo(EFFECTS_ITEM),
+            MAct::Dos("effects fewer", ("Animacije: manje", "Animations: fewer")),
+            MAct::Dos("effects more", ("Animacije: više", "Animations: more")),
+            MAct::Dos("anim", ("Animacija izgleda", "The look's animation")),
+            MAct::Dos("soundset auto", ("Zvuci izgleda", "The look's sounds")),
+            MAct::Dos("saver test", ("Čuvar ekrana (proba)", "Screen saver (try)")),
             // Step 875: the goodbye screens on shutting down.
             MAct::Dos("goodbye", ("Ekrani za rastanak", "Goodbye screens")),
-            // Steps 862 and 863: neo-look and neo-locale.
-            MAct::Dos("look", ("Izgledi i njihove boje (LOOK)", "Looks and their colours (LOOK)")),
-            MAct::Dos("locale", ("Jezik i datumi (LOCALE)", "Language and dates (LOCALE)")),
-            MAct::BarOff,
-            // Steps 867, 871, 872: Gramophone's Edit mode, the synths and the
-            // pack (last, so the items above keep their places).
-            MAct::Dos("talas", ("Gramofon › Uredi zvuk (Talas)", "Gramophone › Edit sound (Wave)")),
-            MAct::Dos("ritam play", ("Gramofon › Ritam 8", "Gramophone › Ritam 8")),
-            // Step 867, second part: markers and regions.
-            MAct::Dos(
-                "talas marks",
-                ("Gramofon › Markeri i regioni (Talas)", "Gramophone › Markers and regions (Wave)"),
-            ),
-            // Step 739: JPEG photos (neo-jpeg.library, jpeg.datatype).
-            MAct::Dos("jpeg test", ("Fotografije › Proba JPEG-a", "Photos › JPEG test")),
-            // Steps 708 to 710: printers and the Serbian test page.
-            MAct::Dos("printers", ("Štampači", "Printers")),
-            MAct::Dos("print test to ram:probna.pcl", ("Štampači › Probna strana (PCL)", "Printers › Test page (PCL)")),
-            // Round 4: PCL XL (630), IPP and PWG raster (721, 751), status (711).
-            MAct::Dos(
-                "print test to ram:probna.pxl xl",
-                ("Štampači › Probna strana (PCL XL)", "Printers › Test page (PCL XL)"),
-            ),
-            MAct::Dos(
-                "print test to ram:probna.pwg ipp",
-                ("Štampači › Probna strana (IPP)", "Printers › Test page (IPP)"),
-            ),
-            MAct::Dos("printstatus", ("Štampači › Stanje (PRINTSTATUS)", "Printers › Status (PRINTSTATUS)")),
-            // Steps 738 and 741: webcams and who may use them.
-            MAct::Dos("camera", ("Kamera i dozvole (CAMERA)", "Camera and permissions (CAMERA)")),
-            // Step 748: the Knowledge Library, Neo's own ZIM first.
-            MAct::Dos("know boot:tools/neo-znanje.zim", ("Biblioteka znanja (KNOW)", "Knowledge Library (KNOW)")),
-            // Steps 752, 879, 631: scanning, the Treasury shelf, fonts.
-            MAct::Dos("scan", ("Skener (SCAN, eSCL)", "Scanner (SCAN, eSCL)")),
-            MAct::Dos("treasury", ("Riznica › Polica", "Treasury › Shelf")),
-            MAct::Dos("fonts", ("Fontovi (FONTS)", "Fonts (FONTS)")),
-            MAct::Dos("wifi", ("Mreža › Wi-Fi (WIFI)", "Network › Wi-Fi (WIFI)")),
-            MAct::Dos("sound map", ("Gramofon › Mapa zvuka", "Gramophone › Sound map")),
-            // Round 5: the level, start, cleaning, task groups, Neo Zen.
-            MAct::Dos("level", ("Nivo računara (LEVEL)", "This PC's level (LEVEL)")),
-            MAct::Dos("startup list", ("Šta se pokreće na startu", "What runs at start")),
-            MAct::Dos("clean", ("Domar › Čišćenje (CLEAN)", "Caretaker › Cleaning (CLEAN)")),
-            MAct::Dos("tasks groups", ("Domar › Grupe zadataka", "Caretaker › Task groups")),
-            MAct::Dos("zen", ("Neo Zen", "Neo Zen")),
-            // Round 6: clips, disc images as CD0:, testing with notes,
-            // where screen pictures go.
-            MAct::Dos("clips", ("Isečci (CLIPS)", "Clips (CLIPS)")),
-            MAct::Dos("disc mount", ("Slika diska kao CD0:", "Disc image as CD0:")),
-            MAct::Dos("tester go", ("Testerski sto › Kreni", "Tester's desk › Go")),
-            MAct::Dos("tester export", ("Testerski sto › Izvoz na USB (TXT)", "Tester's desk › Export to USB (TXT)")),
-            MAct::Dos("grab to", ("Snimak ekrana › Gde (Win+Shift+P)", "Screen picture › Where (Win+Shift+P)")),
-            MAct::Dos("calendar", ("Kalendar i praznici", "Calendar and holidays")),
-            MAct::Dos("energy", ("Meter › Energija (W)", "Meter › Energy (W)")),
-            MAct::Dos("offline", ("Dan bez mreže", "Offline day")),
-            MAct::Dos("spell list", ("Pravopis (česte greške)", "Spelling (common mistakes)")),
-            MAct::Dos("sheet", ("Tablica (CSV sa formulama)", "Sheet (CSV with formulas)")),
         ],
     ),
+    (
+        ("Ekran", "Screen"),
+        &[
+            MAct::Grab(false),
+            MAct::Grab(true),
+            MAct::Dos("grab to", ("Snimak ekrana › Gde (Win+Shift+P)", "Screen picture › Where (Win+Shift+P)")),
+            MAct::Dos("gfx", ("Ekran i grafička kartica", "Screen and card")),
+            MAct::Dos("gfx mode", ("Mod ekrana", "Screen mode")),
+            // Step 1396: the desk at 100, 125, 150, 175 or 200 %.
+            MAct::Dos("scale", ("Veličina (100, 125, 150 %)", "Size (100, 125, 150 %)")),
+            MAct::X(&MAct::Dos("gfx card", ("Profil grafičke kartice", "Graphics card profile"))),
+        ],
+    ),
+    (
+        ("Jezik i pismo", "Language and script"),
+        &[
+            MAct::Dos("locale", ("Jezik i datumi (LOCALE)", "Language and dates (LOCALE)")),
+            MAct::Dos("fonts", ("Fontovi (FONTS)", "Fonts (FONTS)")),
+            MAct::Dos("spell list", ("Pravopis (česte greške)", "Spelling (common mistakes)")),
+        ],
+    ),
+    (
+        ("Za stare izglede", "Retro touches"),
+        &[
+            MAct::Dos("trust on", ("Boje poverenja", "Trust colours")),
+            MAct::Dos("ice stipple on", ("ICE › Šara na stolu", "ICE › Desk stipple")),
+            MAct::Dos("clash", ("Spectrum › CLASH", "Spectrum › CLASH")),
+        ],
+    ),
+    // 13-16: Programs.
+    (
+        ("Gramofon", "Gramophone"),
+        &[
+            MAct::Neo(GRAMOPHONE_ITEM),
+            // Steps 310, 311: Disc mode in its own window.
+            MAct::Dos("gramophone", ("Gramofon · Disk (prozor)", "Gramophone · Disc (window)")),
+            // Steps 867, 871, 872: Gramophone's Edit mode and the synths.
+            MAct::Dos("talas", ("Uredi zvuk (Talas)", "Edit sound (Wave)")),
+            MAct::Dos("ritam play", ("Ritam 8", "Ritam 8")),
+            MAct::Dos("sound map", ("Mapa zvuka", "Sound map")),
+            MAct::Dos("concert on", ("Koncert", "Concert")),
+            MAct::X(&MAct::Dos("talas marks", ("Markeri i regioni (Talas)", "Markers and regions (Wave)"))),
+        ],
+    ),
+    (
+        ("Pisanje i brojevi", "Writing and numbers"),
+        &[
+            MAct::Dos("quill open DH0:Documents/Beleska.md", ("Pero (piši)", "Quill (write)")),
+            MAct::Dos("quill", ("Pero (tekst, Markdown, izvoz)", "Quill (text, Markdown, export)")),
+            MAct::Dos("sheet", ("Tablica (CSV sa formulama)", "Sheet (CSV with formulas)")),
+            MAct::Dos("calendar", ("Kalendar i praznici", "Calendar and holidays")),
+            MAct::Dos("clips", ("Isečci (CLIPS)", "Clips (CLIPS)")),
+            // Steps 1423-1426: the day, sums and the status strip.
+            MAct::Dos("today", ("Danas (zadaci i rad)", "Today (tasks and work)")),
+            MAct::Dos("rate", ("Kursevi (KURS, upisani rukom)", "Rates (RATE, typed by hand)")),
+            MAct::Dos("lights", ("Traka stanja (SVETLA)", "Status strip (LIGHTS)")),
+        ],
+    ),
+    (
+        ("Slike i znanje", "Pictures and knowledge"),
+        &[
+            // Step 739: JPEG photos (neo-jpeg.library, jpeg.datatype).
+            MAct::Dos("jpeg test", ("Fotografije › Proba JPEG-a", "Photos › JPEG test")),
+            // Steps 1092, 1093: NeoFilm's own window.
+            MAct::Dos("film", ("NeoFilm (montaža)", "NeoFilm (cutting)")),
+            // Step 748: the Knowledge Library, Neo's own ZIM first.
+            MAct::Dos("know boot:tools/neo-znanje.zim", ("Biblioteka znanja (KNOW)", "Knowledge Library (KNOW)")),
+            MAct::Dos("treasury", ("Riznica › Polica", "Treasury › Shelf")),
+        ],
+    ),
+    (
+        ("Uređaji", "Devices"),
+        &[
+            // Steps 708 to 711, 630, 721, 751: printers.
+            MAct::Dos("printers", ("Štampači", "Printers")),
+            MAct::Dos("print test to ram:probna.pcl", ("Štampači › Probna strana (PCL)", "Printers › Test page (PCL)")),
+            MAct::Dos("printstatus", ("Štampači › Stanje (PRINTSTATUS)", "Printers › Status (PRINTSTATUS)")),
+            MAct::Dos("scan", ("Skener (SCAN, eSCL)", "Scanner (SCAN, eSCL)")),
+            // Steps 738 and 741: webcams and who may use them.
+            MAct::Dos("camera", ("Kamera i dozvole (CAMERA)", "Camera and permissions (CAMERA)")),
+            MAct::Dos("energy", ("Merač › Energija (W)", "Meter › Energy (W)")),
+            MAct::X(&MAct::Dos(
+                "print test to ram:probna.pxl xl",
+                ("Štampači › Probna strana (PCL XL)", "Printers › Test page (PCL XL)"),
+            )),
+            MAct::X(&MAct::Dos(
+                "print test to ram:probna.pwg ipp",
+                ("Štampači › Probna strana (IPP)", "Printers › Test page (IPP)"),
+            )),
+        ],
+    ),
+    // 17-20: Help (headings in the menu, no submenus).
     (
         ("Pomoć", "Help"),
         &[
-            MAct::Neo(2),
-            MAct::Neo(TOUR_ITEM),
-            MAct::Recnik,
-            MAct::Dos("help topics", ("Pomoć za ceo sistem", "Help for the system")),
-            MAct::Kit,
-            MAct::Dos("thumb", ("Sličice", "Thumbnails")),
-            MAct::Dos("guru", ("Poslednji pad (GURU)", "Last crash (GURU)")),
-            // Step 876: About Voyager, the homage.
-            MAct::Dos("voyager", ("O Putniku (Voyager)", "About Voyager (Putnik)")),
             // Step 733: the short help of the program in front (F1).
             MAct::HelpThis,
+            MAct::ManualThis,
+            MAct::Neo(2),
+            // Step 921: one search across the system.
+            MAct::Dos("find all", ("Traži svuda… (Win+Space)", "Search everywhere… (Win+Space)")),
+        ],
+    ),
+    (("Učenje", "Learning"), &[MAct::Neo(TOUR_ITEM), MAct::Recnik, MAct::Dos("thumb", ("Sličice", "Thumbnails"))]),
+    (
+        ("Kad nešto ne radi", "When something goes wrong"),
+        &[
+            MAct::Dos("guru", ("Poslednji pad (GURU)", "Last crash (GURU)")),
             // Step 813: a bug report, written, never sent.
             MAct::Dos("bugreport", ("Prijavi grešku…", "Report a bug…")),
         ],
     ),
+    // Step 876: About Voyager, the homage.
+    (("O…", "About…"), &[MAct::Dos("voyager", ("O Putniku (Voyager)", "About Voyager (Putnik)"))]),
+    // 21: Programs (steps 1378 and 1379): the first Neo game and the awards.
+    (
+        ("Igre i odličja", "Games and awards"),
+        &[
+            MAct::Dos("arena22", ("Arena 22: Prvi dan", "Arena 22: Day One")),
+            MAct::Dos("trophy list", ("Moja odličja (TROPHY)", "My awards (TROPHY)")),
+            MAct::X(&MAct::Dos("arena22 bench", ("Arena 22: proba brzine (BENCH)", "Arena 22: speed test (BENCH)"))),
+            // Step 797: the games' sound.
+            MAct::Dos("gamesound test", ("Proba zvuka igara (GAMESOUND)", "Game sound test (GAMESOUND)")),
+            MAct::Dos("gamesound headphones", ("Zvuk igara: slušalice", "Game sound: headphones")),
+            MAct::Dos("gamesound speakers", ("Zvuk igara: zvučnici", "Game sound: speakers")),
+            MAct::X(&MAct::Dos("gamesound off", ("Zvuk igara: isključen", "Game sound: off"))),
+        ],
+    ),
+    // 22: Help › Testing (step 691, round 60; the owner: a debug menu with
+    // the test tasks, the tester's desk and a bug report).
+    (
+        ("Testiranje", "Testing"),
+        &[
+            MAct::Dos("tester window", ("Zadaci za test (lista)", "Test tasks (list)")),
+            MAct::Dos("tester", ("Testerski sto", "Tester's desk")),
+            MAct::Dos("tester window report", ("Prijavi grešku testera", "Tester's bug report")),
+            MAct::Dos("tester export", ("Izvoz rezultata na USB", "Export the results to USB")),
+            MAct::X(&MAct::Dos("tester go", ("Zadatak po zadatak (Neo DOS)", "Task by task (Neo DOS)"))),
+        ],
+    ),
+];
+
+/// The menus on the bar: the title, the items on top (groups as
+/// `MAct::Sub`), and whether its groups are always shown in place, as
+/// headings (Help: ten items need no submenus).
+const MBAR: [((&str, &str), &[MAct], bool); 5] = [
+    (
+        ("Neo", "Neo"),
+        &[
+            MAct::Neo(1),
+            MAct::Neo(0),
+            MAct::Prefs,
+            MAct::Sub(0),
+            MAct::Sub(1),
+            MAct::Sub(2),
+            MAct::Sub(3),
+            MAct::Sub(4),
+            MAct::Sub(5),
+            MAct::Sub(6),
+            MAct::Neo(RESTART_ITEM),
+            // Step 900: log off (the log off screen, then the lock).
+            MAct::Dos("logoff", ("Odjavi se…", "Log off…")),
+            MAct::Neo(RESTART_ITEM + 1),
+            MAct::More,
+        ],
+        false,
+    ),
+    (
+        ("Prozor", "Window"),
+        &[
+            MAct::Win(0),
+            MAct::Win(1),
+            MAct::Win(2),
+            MAct::Win(4),
+            MAct::Win(3),
+            MAct::Dos("windows all", ("Svi prozori (Win+Tab)", "All windows (Win+Tab)")),
+            // Snap layouts (step 1420); the halves are Win+arrows.
+            MAct::Dos("window snap left", ("Uz levu ivicu (Win+levo)", "To the left half (Win+Left)")),
+            MAct::Dos("window snap right", ("Uz desnu ivicu (Win+desno)", "To the right half (Win+Right)")),
+            MAct::Dos("window layout two", ("Raspored: dva jedan pored drugog", "Layout: two side by side")),
+            MAct::Dos("window layout three", ("Raspored: tri kolone", "Layout: three columns")),
+            MAct::Dos("window layout big", ("Raspored: jedan veliki, dva mala", "Layout: one large, two small")),
+            MAct::Dos("window layout four", ("Raspored: četiri četvrtine", "Layout: four quarters")),
+        ],
+        false,
+    ),
+    (
+        ("Prikaz", "View"),
+        &[
+            MAct::Neo(LOOK_ITEM),
+            MAct::Looks,
+            MAct::Neo(LANG_ITEM),
+            MAct::Sub(7),
+            MAct::Sub(8),
+            MAct::Sub(9),
+            MAct::Sub(10),
+            MAct::Sub(11),
+            MAct::X(&MAct::Sub(12)),
+            MAct::More,
+        ],
+        false,
+    ),
+    (
+        ("Programi", "Programs"),
+        &[
+            MAct::Sub(13),
+            MAct::Sub(14),
+            MAct::Sub(15),
+            MAct::Sub(16),
+            MAct::Sub(21),
+            // Step 992: the settings of the program in front, in place.
+            MAct::Dos("prefs here", ("Podešavanja ovog programa (Win+,)", "Settings of this program (Win+,)")),
+            MAct::More,
+        ],
+        false,
+    ),
+    (("Pomoć", "Help"), &[MAct::Sub(17), MAct::Sub(18), MAct::Sub(19), MAct::Sub(22), MAct::Sub(20), MAct::More], true),
 ];
 /// The narrowest a pulled-down menu is.
 const MBAR_MENU_W: i32 = 200;
+
+// The menus' own settings (steps 1375 to 1377): More options… (the Prefs
+// window on its Menus icon) or `MENU SET` in Neo DOS, kept in ENVARC:.
+/// Groups in place, as headings, instead of submenus.
+static MENU_FLAT: AtomicBool = AtomicBool::new(false);
+/// Expert items shown (step 1217's switch, for the menus).
+static MENU_EXPERT: AtomicBool = AtomicBool::new(false);
+/// Command names in brackets shown: "Particije (PART)".
+static MENU_NAMES: AtomicBool = AtomicBool::new(false);
+/// Shortcuts in brackets shown: "Poništi… (Win+U)".
+static MENU_KEYS: AtomicBool = AtomicBool::new(true);
+/// A submenu opens when the pointer comes over its group, not only on a
+/// click.
+static MENU_HOVER: AtomicBool = AtomicBool::new(false);
+/// How many favourites at the top of a menu (step 1377), 0 to 5.
+static MENU_FAVS: AtomicU64 = AtomicU64::new(3);
+/// Groups taken out of their menus: bit k is `MGROUPS[k]`.
+static MENU_HIDE: AtomicU64 = AtomicU64::new(0);
+/// The submenu open: its group + 1, or 0.
+static MBAR_SUB: AtomicU64 = AtomicU64::new(0);
+/// How often each group item was chosen since the start (k * 16 + i), for
+/// the favourites.
+static FAV_USE: [core::sync::atomic::AtomicU8; MGROUPS.len() * 16] =
+    [const { core::sync::atomic::AtomicU8::new(0) }; MGROUPS.len() * 16];
+const NO_FAV: u16 = u16::MAX;
+
+/// One row of a pulled-down menu: an item (with its place among the group
+/// items, for the favourites) or a heading.
+#[derive(Clone, Copy, PartialEq)]
+enum MRow {
+    Act(MAct, u16),
+    Head((&'static str, &'static str)),
+}
+const MROWS: usize = 96;
+
+/// An expert item's own action, and whether it may show now.
+fn unwrap_x(a: MAct) -> Option<MAct> {
+    match a {
+        MAct::X(inner) => MENU_EXPERT.load(Ordering::Relaxed).then_some(*inner),
+        a => Some(a),
+    }
+}
+
+/// A group's items that show now: (place in the group, item).
+fn group_items(k: usize) -> impl Iterator<Item = (usize, MAct)> {
+    MGROUPS[k].1.iter().enumerate().filter_map(|(i, a)| unwrap_x(*a).map(|a| (i, a)))
+}
+
+/// Opens menu `t` + 1 (0 closes), its submenu closed.
+fn mbar_pull(t: u64) {
+    MBAR_OPEN.store(t, Ordering::Relaxed);
+    MBAR_SUB.store(0, Ordering::Relaxed);
+}
+
+/// The rows of menu `t` as they show now: the favourites (step 1377), the
+/// items on top, the groups as submenus or, flat (and always in Help), as
+/// headings with their items.
+fn mbar_rows(t: usize) -> ([MRow; MROWS], usize) {
+    let mut rows = [MRow::Head(("", "")); MROWS];
+    let mut n = 0;
+    let mut push = |r: MRow, n: &mut usize| {
+        if *n < MROWS {
+            rows[*n] = r;
+            *n += 1;
+        }
+    };
+    let (_, items, headings) = MBAR[t];
+    let flat = headings || MENU_FLAT.load(Ordering::Relaxed);
+    let hide = MENU_HIDE.load(Ordering::Relaxed);
+    // Favourites: the group items of this menu chosen most since the start.
+    let want = MENU_FAVS.load(Ordering::Relaxed).min(5) as usize;
+    let mut favs: [(u8, u16, MAct); 5] = [(0, NO_FAV, MAct::More); 5];
+    for a in items.iter().filter_map(|a| unwrap_x(*a)) {
+        if let MAct::Sub(k) = a {
+            if hide >> k & 1 != 0 {
+                continue;
+            }
+            for (i, item) in group_items(k) {
+                let id = (k * 16 + i) as u16;
+                let used = FAV_USE[id as usize].load(Ordering::Relaxed);
+                if used == 0 || want == 0 {
+                    continue;
+                }
+                if let Some(slot) = (0..want).min_by_key(|&s| favs[s].0).filter(|&s| favs[s].0 < used) {
+                    favs[slot] = (used, id, item);
+                }
+            }
+        }
+    }
+    favs[..want].sort_unstable_by(|a, b| b.0.cmp(&a.0));
+    if favs[..want].iter().any(|f| f.0 > 0) {
+        // Step 1414: the mark says the order is learned, and one click
+        // gives the usual order back; every item also stays in its place.
+        push(MRow::Head(("Omiljeno · složeno za tebe", "Favourites · sorted for you")), &mut n);
+        for f in favs[..want].iter().filter(|f| f.0 > 0) {
+            push(MRow::Act(f.2, f.1), &mut n);
+        }
+        push(MRow::Act(MAct::Usual, NO_FAV), &mut n);
+        push(MRow::Head(("Sve, uobičajenim redom", "Everything, in the usual order")), &mut n);
+    }
+    for a in items.iter().filter_map(|a| unwrap_x(*a)) {
+        match a {
+            MAct::Sub(k) if hide >> k & 1 != 0 => {}
+            MAct::Sub(k) if flat => {
+                push(MRow::Head(MGROUPS[k].0), &mut n);
+                for (i, item) in group_items(k) {
+                    push(MRow::Act(item, (k * 16 + i) as u16), &mut n);
+                }
+            }
+            a => push(MRow::Act(a, NO_FAV), &mut n),
+        }
+    }
+    (rows, n)
+}
+
+/// Takes the brackets a person did not ask for out of an item's words:
+/// command names ("(PART)", one word in capitals) unless *Command names*
+/// is on, shortcuts ("(Win+U)", "(F1)") unless *Shortcuts* is on.
+fn menu_clean(text: &str) -> lang::Txt {
+    let names = MENU_NAMES.load(Ordering::Relaxed);
+    let keys = MENU_KEYS.load(Ordering::Relaxed);
+    let mut t = lang::Txt::new();
+    let mut rest = text;
+    while let Some(open) = rest.find(" (") {
+        let Some(close) = rest[open..].find(')').map(|c| open + c) else { break };
+        let inner = &rest[open + 2..close];
+        let key = inner.starts_with("Win") || inner.starts_with("Ctrl") || (inner.len() <= 3 && inner.starts_with('F'));
+        let name = !key
+            && !inner.contains(' ')
+            && inner.chars().count() >= 3
+            && !inner.chars().any(|c| c.is_lowercase())
+            && !["PCL", "IPP", "TXT", "CSV", "USB"].contains(&inner);
+        t.push(&rest[..open]);
+        if !(key && !keys || name && !names) {
+            t.push(&rest[open..=close]);
+        }
+        rest = &rest[close + 1..];
+    }
+    t.push(rest);
+    t
+}
+
+/// A row's words, cleaned (a group's "›" is drawn at the row's end).
+fn mrow_words(r: MRow) -> (lang::Txt, lang::Txt) {
+    match r {
+        MRow::Head((sr, en)) => (menu_clean(sr), menu_clean(en)),
+        MRow::Act(a, _) => {
+            let (sr, en) = mbar_words(a);
+            (menu_clean(sr.as_str()), menu_clean(en))
+        }
+    }
+}
+
+/// How many characters a pair takes in the language shown.
+fn pair_len(sr: &str, en: &str) -> usize {
+    let (a, b) = (sr.chars().count(), en.chars().count());
+    if lang::get() == lang::BOTH {
+        a + 3 + b
+    } else if lang::one(sr, en).is_some_and(|t| t.as_str() == en) {
+        b
+    } else {
+        a
+    }
+}
 
 /// A pulled-down menu as wide as its longest item, in the language shown
 /// (both languages make it wider; the owner's S-162 report: items were cut
 /// off at 320 pixels), never past the right edge of the desk.
 fn mbar_menu_w(t: usize) -> i32 {
-    let both = lang::get() == lang::BOTH;
-    let longest = MBAR[t]
-        .1
+    let (rows, n) = mbar_rows(t);
+    let longest = rows[..n]
         .iter()
-        .map(|a| {
-            let (sr, en) = mbar_words(*a);
-            let (a, b) = (sr.as_str().chars().count(), en.chars().count());
-            if both {
-                a + 3 + b
-            } else if lang::one(sr.as_str(), en).is_some_and(|t| t.as_str() == en) {
-                b
-            } else {
-                a
-            }
+        .map(|r| {
+            let (sr, en) = mrow_words(*r);
+            pair_len(sr.as_str(), en.as_str()) + if matches!(r, MRow::Act(MAct::Sub(_), _)) { 3 } else { 0 }
         })
         .max()
         .unwrap_or(0) as i32;
@@ -2433,7 +4804,7 @@ fn mbar_menu_w(t: usize) -> i32 {
 /// 800x600 and its last items could not be reached): (left, column width,
 /// rows per column, columns), kept inside the desk.
 fn mbar_layout(t: usize) -> (i32, i32, usize, usize) {
-    let n = MBAR[t].1.len().max(1);
+    let n = mbar_rows(t).1.max(1);
     let rows = (((desk_h() - MBAR_H - 8 - 5 - 44) / ITEM_H).max(1) as usize).min(n);
     let cols = n.div_ceil(rows);
     let cw = mbar_menu_w(t);
@@ -2460,7 +4831,7 @@ fn desk_top() -> i32 {
 /// A title's place on the bar: x and width.
 fn mbar_title_x(t: usize) -> (i32, i32) {
     let mut x = 8;
-    for (k, ((sr, en), _)) in MBAR.iter().enumerate() {
+    for (k, ((sr, en), _, _)) in MBAR.iter().enumerate() {
         let w = lang::pick_one(sr, en).as_str().chars().count() as i32 * 8 + 20;
         if k == t {
             return (x, w);
@@ -2486,16 +4857,56 @@ fn mbar_menu_at(t: usize) -> Rect {
     (x, MBAR_H, cw * cols as i32 + 4, ITEM_H * rows as i32 + 8 + 5)
 }
 
-/// The bar and, if one is open, its menu: what to draw again.
+/// The row of group `k` in menu `t`: its column's left and its top.
+fn mbar_group_row(t: usize, k: usize) -> Option<(i32, i32)> {
+    let (x, cw, rows, _) = mbar_layout(t);
+    let (r, n) = mbar_rows(t);
+    let i = r[..n].iter().position(|r| *r == MRow::Act(MAct::Sub(k), NO_FAV))?;
+    Some((x + (i / rows) as i32 * cw, MBAR_H + 4 + (i % rows) as i32 * ITEM_H))
+}
+
+/// The open submenu's place (with its shadow): to the right of its group,
+/// or to the left when the desk ends.
+fn mbar_sub_at(t: usize, k: usize) -> Rect {
+    let n = group_items(k).count().max(1) as i32;
+    let longest = group_items(k)
+        .map(|(_, a)| {
+            let (sr, en) = mrow_words(MRow::Act(a, 0));
+            pair_len(sr.as_str(), en.as_str())
+        })
+        .max()
+        .unwrap_or(0) as i32;
+    let w = (longest * 8 + 24).max(MBAR_MENU_W).min(desk_w() / 2);
+    let h = ITEM_H * n + 8;
+    let (_, cw, _, _) = mbar_layout(t);
+    let (cx, cy) = mbar_group_row(t, k).unwrap_or((0, MBAR_H));
+    // No room on the right: against the desk's right edge, over the
+    // menu's right part, its group names still showing.
+    let x = if cx + cw + w + 4 <= desk_w() {
+        cx + cw - 2
+    } else {
+        (desk_w() - w - 6).max(cx + 140).min(desk_w() - w - 4).max(0)
+    };
+    let y = (cy - 4).min(desk_h() - 41 - h - 5).max(MBAR_H);
+    (x, y, w + 4, h + 5)
+}
+
+/// The bar and, if one is open, its menu and submenu: what to draw again.
 fn mbar_area() -> Rect {
     let bar = (0, 0, desk_w(), MBAR_H + 1);
     match MBAR_OPEN.load(Ordering::Relaxed) {
         0 => bar,
-        t => union(bar, mbar_menu_at(t as usize - 1)),
+        t => {
+            let r = union(bar, mbar_menu_at(t as usize - 1));
+            match MBAR_SUB.load(Ordering::Relaxed) {
+                0 => r,
+                k => union(r, mbar_sub_at(t as usize - 1, k as usize - 1)),
+            }
+        }
     }
 }
 
-fn mbar_item(t: usize, (px, py): (i32, i32)) -> Option<MAct> {
+fn mbar_item(t: usize, (px, py): (i32, i32)) -> Option<MRow> {
     let (x, cw, rows, cols) = mbar_layout(t);
     let y = MBAR_H;
     let row = (py - y - 4).div_euclid(ITEM_H);
@@ -2503,7 +4914,78 @@ fn mbar_item(t: usize, (px, py): (i32, i32)) -> Option<MAct> {
     if px < x || col >= cols as i32 || py < y + 4 || row >= rows as i32 {
         return None;
     }
-    MBAR[t].1.get(col as usize * rows + row as usize).copied()
+    let (r, n) = mbar_rows(t);
+    let i = col as usize * rows + row as usize;
+    (i < n).then(|| r[i])
+}
+
+/// The item of the open submenu under the pointer, with its favourite id.
+fn mbar_sub_item(t: usize, k: usize, (px, py): (i32, i32)) -> Option<(MAct, u16)> {
+    let (x, y, w, _) = mbar_sub_at(t, k);
+    if px < x || px >= x + w - 4 || py < y + 4 {
+        return None;
+    }
+    let row = ((py - y - 4) / ITEM_H) as usize;
+    group_items(k).nth(row).map(|(i, a)| (a, (k * 16 + i) as u16))
+}
+
+/// Whether a point is on the open submenu.
+fn on_sub(t: usize, p: (i32, i32)) -> bool {
+    match MBAR_SUB.load(Ordering::Relaxed) {
+        0 => false,
+        k => {
+            let (x, y, w, h) = mbar_sub_at(t, k as usize - 1);
+            (x..x + w).contains(&p.0) && (y..y + h).contains(&p.1)
+        }
+    }
+}
+
+/// Draws one menu row at (ix, iy) in a column `cw` wide.
+fn draw_mrow(s: &Screen, r: MRow, (ix, iy): (i32, i32), cw: i32, lit: bool) {
+    if lit {
+        s.rect(ix + 2, iy, cw - 4, ITEM_H - 1, pal().accent);
+    }
+    let (ink, muted) = if lit { (pal().page, pal().page) } else { (pal().ink, pal().muted) };
+    let (sr, en) = mrow_words(r);
+    let heading = matches!(r, MRow::Head(_));
+    let (ink, x0) = if heading { (pal().accent, ix + 8) } else { (ink, ix + 12) };
+    let group = matches!(r, MRow::Act(MAct::Sub(_), _));
+    if group {
+        s.text(ix + cw - 18, iy + 5, "›", 1, ink);
+    }
+    let room = ((cw - if group { 40 } else { 16 }) / 8).max(4) as usize;
+    let sr = cut(sr.as_str(), room);
+    let en = en.as_str();
+    if lang::get() == lang::BOTH && sr.chars().count() + 3 + en.chars().count() > room {
+        // Both languages in a narrow column ran into the next column
+        // (Prikaz on 800x600, 24 December 2026): the English part
+        // gets what is left, or the line stays Serbian.
+        let left = room.saturating_sub(sr.chars().count() + 3);
+        if left >= 6 {
+            let after = s.text(x0, iy + 5, sr, 1, ink);
+            let after = s.text(after, iy + 5, " · ", 1, muted);
+            s.text(after, iy + 5, cut(en, left), 1, muted);
+        } else {
+            s.text(x0, iy + 5, sr, 1, ink);
+        }
+    } else {
+        lang::draw(s, x0, iy + 5, (sr, cut(en, room)), ink, muted);
+    }
+}
+
+/// Whether a line goes above row `i`: before the groups, after them,
+/// before Restart, More options… and the headings.
+fn mrow_line(rows: &[MRow], i: usize) -> bool {
+    if i == 0 {
+        return false;
+    }
+    let sub = |r: &MRow| matches!(r, MRow::Act(MAct::Sub(_), _));
+    match rows[i] {
+        MRow::Head(_) => true,
+        MRow::Act(MAct::More | MAct::Win(2) | MAct::Neo(RESTART_ITEM), _) => true,
+        MRow::Act(MAct::Dos("prefs here", _), _) => true,
+        r => sub(&r) != sub(&rows[i - 1]) && !matches!(rows[i - 1], MRow::Head(_)),
+    }
 }
 
 fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
@@ -2539,11 +5021,6 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
             t.push("Neo SysInfo");
             (t, "Neo SysInfo")
         }
-        MAct::Kit => {
-            let mut t = lang::Txt::new();
-            t.push("Neo Kit (lista, gadžeti, ikone)");
-            (t, "Neo Kit (list, gadgets, icons)")
-        }
         MAct::Caretaker => {
             let mut t = lang::Txt::new();
             t.push("Domar (zadaci, temperatura)");
@@ -2554,8 +5031,47 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
             t.push("Ovaj program (F1)");
             (t, "This program (F1)")
         }
+        MAct::ManualThis => {
+            let mut t = lang::Txt::new();
+            t.push("Priručnik ovog programa (F2)");
+            (t, "Manual for this program (F2)")
+        }
+        MAct::Sub(k) => {
+            let mut t = lang::Txt::new();
+            t.push(MGROUPS[k].0 .0);
+            (t, MGROUPS[k].0 .1)
+        }
+        MAct::X(a) => mbar_words(*a),
+        MAct::Prefs => {
+            let mut t = lang::Txt::new();
+            t.push("Podešavanja…");
+            (t, "Prefs…")
+        }
+        MAct::More => {
+            let mut t = lang::Txt::new();
+            t.push("Više opcija…");
+            (t, "More options…")
+        }
+        MAct::Usual => {
+            let mut t = lang::Txt::new();
+            t.push("Uobičajen red (meniji ne uče)");
+            (t, "Usual order (menus stop learning)")
+        }
+        MAct::Grab(video) => {
+            let mut t = lang::Txt::new();
+            if video {
+                t.push("Snimak ekrana › Snimaj video / stani (Win+Shift+R)");
+                (t, "Screen picture › Record video / stop (Win+Shift+R)")
+            } else {
+                t.push("Snimak ekrana › Slikaj sada (Win+Shift+P)");
+                (t, "Screen picture › Take a picture now (Win+Shift+P)")
+            }
+        }
     }
 }
+
+/// Windows that show their own F1 help inside the window.
+const SELF_HELP: [&str; 4] = ["Quill", "NeoFilm", "Gramofon", "Tester"];
 
 /// F1 and Help › This program (step 733): Neo DOS shows the short help of
 /// the window in front (`HELP PROGRAM <its title>`); Neo DOS comes to the
@@ -2569,6 +5085,16 @@ fn help_this(desk: &mut Desk) -> Option<Rect> {
             n += 1;
         }
     }
+    // A window that draws its own help (Quill, round 30) gets F1 as the
+    // keys ESC O P, the way a terminal sends it, and shows it in place.
+    if SELF_HELP.iter().any(|t| name[..n].eq_ignore_ascii_case(t.as_bytes())) {
+        if let Some(port) = desk.focus {
+            for b in [0x1Bu8, b'O', b'P'] {
+                let _ = neo_rt::try_send(port, neo_rt::EVENT_KEY, b as u64, 0);
+            }
+            return None;
+        }
+    }
     let mut r = None;
     if let Some(i) = desk.neodos() {
         r = desk.bring_back(i);
@@ -2578,6 +5104,13 @@ fn help_this(desk: &mut Desk) -> Option<Rect> {
         let _ = neo_rt::type_to_console(FOCUS, b);
     }
     r
+}
+
+/// Is the window in front one that shows its own F1 help?
+fn front_self_help(desk: &Desk) -> bool {
+    front(&desk.windows)
+        .and_then(|i| desk.windows[i])
+        .is_some_and(|w| SELF_HELP.iter().any(|t| task_name(&w).eq_ignore_ascii_case(t)))
 }
 
 /// Win+D (step 821): Neo DOS forward with `NOTE ` typed, the line cleared
@@ -2590,14 +5123,39 @@ fn quick_note(desk: &mut Desk) -> Option<Rect> {
     r
 }
 
+/// The status strip's colour (step 1424): 0 off, 1 cyan, 2 green, 3 amber,
+/// as Neo DOS's LIGHTS sends it (desk tag 55).
+static STATUS_LIGHT: AtomicU64 = AtomicU64::new(0);
+/// Its height in pixels, just under the menu bar.
+const STRIP_H: i32 = 3;
+
+/// The strip shows: amber always, cyan and green only with Full effects
+/// (Calm is quiet by default, Neo Zen line 9).
+fn strip_colour() -> Option<u32> {
+    let c = STATUS_LIGHT.load(Ordering::Relaxed);
+    let calm = effects::profile() != effects::FULL;
+    match c {
+        3 => Some(0xE0A030),
+        1 if !calm => Some(0x30C8D8),
+        2 if !calm => Some(0x40B860),
+        _ => None,
+    }
+}
+
+fn status_strip(s: &Screen) {
+    if let Some(c) = strip_colour() {
+        s.rect(0, desk_top(), desk_w(), STRIP_H, c);
+    }
+}
+
 fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
     if !mbar_on() {
         return;
     }
     let open = MBAR_OPEN.load(Ordering::Relaxed) as usize;
-    s.rect(0, 0, desk_w(), MBAR_H, pal().page);
+    see_through(s, 0, MBAR_H, pal().page);
     s.rect(0, MBAR_H, desk_w(), 1, pal().line);
-    for (t, ((sr, en), _)) in MBAR.iter().enumerate() {
+    for (t, ((sr, en), _, _)) in MBAR.iter().enumerate() {
         let (x, w) = mbar_title_x(t);
         let lit = open == t + 1;
         if lit {
@@ -2611,11 +5169,12 @@ fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
     let name = match &front_w {
         Some(w) if w.content.is_some() => task_name(w),
         Some(_) => "Dobrodošli · Welcome",
-        None => "Neo Boing Platinum OS Lite",
+        None => "Neo Boing Platinum OS",
     };
     let picked = lang::pick_joined(name);
     let n = picked.as_str().chars().count() as i32;
-    s.text(desk_w() - 12 - n * 8, 4, picked.as_str(), 1, pal().muted);
+    s.text(lang_box_at().0 - 10 - n * 8, 4, picked.as_str(), 1, pal().muted);
+    draw_lang_box(s);
     if open == 0 {
         return;
     }
@@ -2623,22 +5182,882 @@ fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
     let (x, y, w, h) = mbar_menu_at(t);
     let (w, h) = (w - 4, h - 5);
     s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
+    let _round = Rounded::keep(s, (x, y, w, h));
     s.rect(x, y, w, h, pal().page);
     s.frame(x, y, w, h, pal().line);
     let (_, cw, rows, _) = mbar_layout(t);
-    for (k, a) in MBAR[t].1.iter().enumerate() {
+    let (list, n) = mbar_rows(t);
+    let sub = MBAR_SUB.load(Ordering::Relaxed) as usize;
+    for (k, r) in list[..n].iter().enumerate() {
         let (col, row) = ((k / rows) as i32, (k % rows) as i32);
         let (ix, iy) = (x + col * cw, y + 4 + row * ITEM_H);
         if col > 0 && row == 0 {
             s.rect(ix, y + 4, 1, h - 8, pal().line);
         }
-        if matches!(a, MAct::BarOff | MAct::Win(2)) || *a == MAct::Neo(RESTART_ITEM) {
+        if row > 0 && mrow_line(&list[..n], k) {
             s.rect(ix + 6, iy - 1, cw - 12, 1, pal().line);
         }
-        let (sr, en) = mbar_words(*a);
-        let room = ((cw - 16) / 8).max(4) as usize;
-        let (sr, en) = (cut(sr.as_str(), room), cut(en, room));
-        lang::draw(s, ix + 12, iy + 5, (sr, en), pal().ink, pal().muted);
+        let lit = sub > 0 && *r == MRow::Act(MAct::Sub(sub - 1), NO_FAV);
+        draw_mrow(s, *r, (ix, iy), cw, lit);
+    }
+    if sub > 0 {
+        // The group's submenu, to the side (step 1375).
+        let (x, y, w, h) = mbar_sub_at(t, sub - 1);
+        let (w, h) = (w - 4, h - 5);
+        s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
+        let _round = Rounded::keep(s, (x, y, w, h));
+        s.rect(x, y, w, h, pal().page);
+        s.frame(x, y, w, h, pal().line);
+        for (row, (_, a)) in group_items(sub - 1).enumerate() {
+            draw_mrow(s, MRow::Act(a, 0), (x, y + 4 + row as i32 * ITEM_H), w, false);
+        }
+    }
+}
+
+// The Prefs window (the window of step 789; the owner, 24 December 2026:
+// "jedan centralizovani Prefs sa ikonicama za grupe opcija ... kao kontrol
+// panel ili Amiga preferences, može u osnovni Neo start meni"). Nine icons,
+// the eight Prefs hubs and Menus; a click on one shows its few easy
+// choices, *Advanced* below unfolds the rest (in Neo DOS). Every choice is
+// a command typed into Neo DOS behind the window, so ENVARC: keeps it and
+// the same works from Neo DOS and Neo BASIC. The controls follow the
+// owner's rule of the same evening (the General GUI principle): a switch
+// for on and off, buttons for two or three choices, a list for more, a
+// slider for a number or a time.
+// Inspired by: the Amiga Prefs drawer (Workbench 2.0, 1990), the Control
+// Panel (Windows 95), System Preferences (Mac OS X, 2001), KDE System
+// Settings (2008).
+/// 0 closed, 1 the icons, 2 + k hub k.
+static PREFS_OPEN: AtomicU64 = AtomicU64::new(0);
+/// *Advanced* unfolded in the hub shown.
+static PREFS_MORE: AtomicBool = AtomicBool::new(false);
+/// The drop-down list open: its row + 1, or 0.
+static PREFS_DROP: AtomicU64 = AtomicU64::new(0);
+/// The menu whose groups the Menus hub shows (0 Neo .. 4 Help).
+static PREFS_MENU: AtomicU64 = AtomicU64::new(0);
+const MENUS_HUB: usize = 8;
+/// The hubs: their names and the word PREFS knows them by.
+const PREFS_HUBS: [((&str, &str), &str); 9] = [
+    (("Izgled", "Look"), "look"),
+    (("Zvuk", "Sound"), "sound"),
+    (("Mreža", "Network"), "network"),
+    (("Jezik i tastatura", "Language and keyboard"), "language"),
+    (("Ekran i napajanje", "Screen and power"), "screen"),
+    (("Uređaji", "Devices"), "devices"),
+    (("Korisnik i profili", "User and profiles"), "user"),
+    (("Privatnost", "Privacy"), "privacy"),
+    (("Meniji", "Menus"), "menus"),
+];
+type Pair = (&'static str, &'static str);
+/// One control: what it shows, which state it reads (`prefs_now`), and the
+/// commands it types.
+#[derive(Clone, Copy)]
+enum Ctl {
+    /// On and off.
+    Switch(Pair, u8, &'static str, &'static str),
+    /// Two or three choices, side by side.
+    Choice(Pair, &'static [Pair], u8, &'static [&'static str]),
+    /// More choices, in a drop-down list.
+    Drop(Pair, &'static [Pair], u8, &'static [&'static str]),
+    /// A number: min, max, the command before the number, the unit.
+    Slider(Pair, u8, u64, u64, &'static str, Pair),
+    /// Opens a tool (Neo DOS in front).
+    Open(Pair, &'static str),
+}
+const ON_OFF: &[Pair] = &[("Uključeno", "On"), ("Isključeno", "Off")];
+const HUB_CTLS: [&[Ctl]; 9] = [
+    &[
+        Ctl::Open(("Izaberi izgled…", "Choose a look…"), "#looks"),
+        // Step 1419: try before you click.
+        Ctl::Switch(
+            ("Izgled se vidi kad pokažeš", "A look shows when pointed at"),
+            20,
+            "menu set preview on",
+            "menu set preview off",
+        ),
+        Ctl::Choice(
+            ("Efekti", "Effects"),
+            &[("Isključeno", "Off"), ("Mirno", "Calm"), ("Puno", "Full")],
+            1,
+            &["setenv save effects off", "setenv save effects calm", "setenv save effects full"],
+        ),
+        Ctl::Switch(
+            ("Traka menija gore", "Menu bar at the top"),
+            2,
+            "setenv save menubar on",
+            "setenv save menubar off",
+        ),
+        Ctl::Choice(
+            ("Sat", "Clock"),
+            &[("Kazaljke", "Dial"), ("Brojevi", "Flip")],
+            3,
+            &["clock analog", "clock digital"],
+        ),
+        Ctl::Choice(
+            ("Strane stola", "Desk pages"),
+            &[("Jedna", "One"), ("Tri", "Three")],
+            4,
+            &["desk pages 1", "desk pages 3"],
+        ),
+        // Step 1411: the disks and the Bin on the desk.
+        Ctl::Switch(
+            ("Diskovi i Kanta na stolu", "Disks and the Bin on the desk"),
+            23,
+            "menu set deskicons on",
+            "menu set deskicons off",
+        ),
+        // Step 430a: the see-through Bar and menu bar.
+        Ctl::Slider(
+            ("Providna Traka i meni", "See-through Bar and menu"),
+            24,
+            0,
+            80,
+            "menu set translucent ",
+            ("%", "%"),
+        ),
+        // Step 696 (the rest): rounded menus.
+        Ctl::Switch(("Zaobljeni meniji", "Rounded menus"), 25, "menu set round on", "menu set round off"),
+        Ctl::Open(("Centrala tema", "Theme Central"), "theme central"),
+    ],
+    &[
+        Ctl::Choice(("Zvuk sistema", "System sound"), ON_OFF, 0, &["setenv save zvuk on", "setenv save zvuk off"]),
+        Ctl::Choice(
+            ("Profil zvuka", "Sound profile"),
+            &[("Svaki dan", "Everyday"), ("Studio", "Studio")],
+            0,
+            &["sound everyday", "sound studio"],
+        ),
+        Ctl::Choice(("Tišina", "Quiet"), ON_OFF, 0, &["quiet on", "quiet off"]),
+        Ctl::Open(("Zvučne karte", "Sound cards"), "sound cards"),
+        Ctl::Open(("Proba zvuka", "Sound test"), "sound test"),
+    ],
+    &[
+        Ctl::Open(("Mreža (LAN, Wi-Fi)", "Network (LAN, Wi-Fi)"), "net"),
+        Ctl::Open(("Wi-Fi mreže", "Wi-Fi networks"), "wifi"),
+        Ctl::Open(("Proba veze", "Connection test"), "net ping"),
+        Ctl::Open(("Dan bez mreže", "Offline day"), "offline"),
+    ],
+    &[
+        Ctl::Choice(
+            ("Jezik", "Language"),
+            &[("Srpski", "Serbian"), ("English", "English"), ("Oba", "Both")],
+            5,
+            &["setenv save lang sr", "setenv save lang en", "setenv save lang both"],
+        ),
+        Ctl::Drop(
+            ("Tastatura", "Keyboard"),
+            &[("US", "US"), ("Srpska latinica", "Serbian Latin"), ("Srpska ćirilica", "Serbian Cyrillic")],
+            0,
+            &["setenv save kbd us", "setenv save kbd sr", "setenv save kbd srcyr"],
+        ),
+        Ctl::Open(("Jezik i datumi", "Language and dates"), "locale"),
+        Ctl::Open(("Fontovi", "Fonts"), "fonts"),
+    ],
+    &[
+        Ctl::Open(("Ekran i grafička kartica", "Screen and card"), "gfx"),
+        Ctl::Open(("Mod ekrana", "Screen mode"), "gfx mode"),
+        Ctl::Drop(
+            ("Veličina", "Size"),
+            &[("100 %", "100 %"), ("125 %", "125 %"), ("150 %", "150 %"), ("175 %", "175 %"), ("200 %", "200 %")],
+            0,
+            &["scale 100", "scale 125", "scale 150", "scale 175", "scale 200"],
+        ),
+        Ctl::Slider(("Čuvar ekrana posle", "Screen saver after"), 6, 1, 30, "setenv save saverwait ", ("min", "min")),
+        Ctl::Open(("Energija", "Energy"), "energy"),
+        Ctl::Open(("Brzina starta", "Start speed"), "speed budget"),
+    ],
+    &[
+        Ctl::Open(("Uređaji", "Devices"), "hw"),
+        Ctl::Open(("Diskovi i stikovi", "Disks and sticks"), "mount"),
+        Ctl::Open(("Štampači", "Printers"), "printers"),
+        Ctl::Open(("Skener", "Scanner"), "scan"),
+        Ctl::Open(("Kamera", "Camera"), "camera"),
+    ],
+    &[
+        Ctl::Open(("Pristupačnost", "Accessibility"), "access"),
+        Ctl::Open(("Obaveštenja", "Notifications"), "notify"),
+        Ctl::Choice(("Ne uznemiravaj", "Do not disturb"), ON_OFF, 0, &["quick dnd on", "quick dnd off"]),
+        Ctl::Open(("Rezervna kopija", "Backup"), "backup status"),
+        // Step 1379: the awards' one switch, and the list (TROPHY).
+        Ctl::Choice(
+            ("Odličja", "Awards"),
+            &[("Isključeno", "Off"), ("Tiho", "Quiet"), ("Puno", "Full")],
+            17,
+            &["trophy mode off", "trophy mode quiet", "trophy mode full"],
+        ),
+        Ctl::Open(("Moja odličja", "My awards"), "trophy list"),
+        // Step 797: where the games' sound goes and how loud (GAMESOUND).
+        Ctl::Choice(
+            ("Zvuk igara", "Game sound"),
+            &[("Isključen", "Off"), ("Zvučnici", "Speakers"), ("Slušalice", "Headphones")],
+            18,
+            &["gamesound off", "gamesound speakers", "gamesound headphones"],
+        ),
+        Ctl::Slider(("Glasnoća igara", "Game volume"), 19, 0, 100, "gamesound volume ", ("%", "%")),
+    ],
+    &[
+        Ctl::Choice(
+            ("Bez kamere i snimaka", "No camera or recordings"),
+            ON_OFF,
+            0,
+            &["quick privacy on", "quick privacy off"],
+        ),
+        Ctl::Open(("Kamera i dozvole", "Camera and permissions"), "camera"),
+        Ctl::Open(("Lanac poverenja", "Chain of trust"), "secureboot"),
+        Ctl::Open(("Šta je privatno", "What stays private"), "privacy"),
+    ],
+    &[
+        Ctl::Choice(
+            ("Raspored", "Layout"),
+            &[("Grupe", "Groups"), ("Ravna lista", "Flat list")],
+            10,
+            &["menu set flat off", "menu set flat on"],
+        ),
+        Ctl::Switch(("Stručne stavke", "Expert items"), 11, "menu set expert on", "menu set expert off"),
+        Ctl::Switch(("Imena komandi", "Command names"), 12, "menu set names on", "menu set names off"),
+        Ctl::Switch(("Prečice", "Shortcuts"), 13, "menu set keys on", "menu set keys off"),
+        // Step 1413: a long press as a right click.
+        Ctl::Switch(
+            ("Dugo držanje = desni klik", "Long press = right click"),
+            21,
+            "menu set hold on",
+            "menu set hold off",
+        ),
+        // Step 1418: windows keep their place.
+        Ctl::Switch(
+            ("Prozor se otvara gde je bio", "A window opens where it was"),
+            22,
+            "menu set places on",
+            "menu set places off",
+        ),
+        Ctl::Choice(
+            ("Podmeni se otvara", "A submenu opens"),
+            &[("Klikom", "On click"), ("Preletom", "On hover")],
+            14,
+            &["menu set hover off", "menu set hover on"],
+        ),
+        Ctl::Slider(("Omiljeno na vrhu", "Favourites on top"), 15, 0, 5, "menu set favs ", ("", "")),
+        Ctl::Drop(
+            ("Grupe menija", "Groups of the menu"),
+            &[("Neo", "Neo"), ("Prikaz", "View"), ("Programi", "Programs"), ("Pomoć", "Help")],
+            16,
+            &["", "", "", ""],
+        ),
+    ],
+];
+/// The menus whose groups the Menus hub lists (Window has none).
+const PREFS_MENUS: [usize; 4] = [0, 2, 3, 4];
+
+/// What a control's state is now, as the desk knows it: the choice, the
+/// switch (1 on) or the number; None where only Neo DOS knows.
+fn prefs_now(id: u8) -> Option<u64> {
+    let b = |a: &AtomicBool| Some(a.load(Ordering::Relaxed) as u64);
+    match id {
+        1 => Some(effects::profile()).filter(|&p| p <= 2),
+        2 => Some(mbar_on() as u64),
+        3 => Some(FACES.load(Ordering::Relaxed) & 1),
+        4 => Some((PAGES.load(Ordering::Relaxed) == 3) as u64),
+        5 => Some(match lang::get() {
+            lang::EN => 1,
+            lang::BOTH => 2,
+            _ => 0,
+        }),
+        6 => Some((savers::AFTER_MS.load(Ordering::Relaxed).max(0) as u64 / 60_000).clamp(1, 30)),
+        10 => b(&MENU_FLAT),
+        11 => b(&MENU_EXPERT),
+        12 => b(&MENU_NAMES),
+        13 => b(&MENU_KEYS),
+        14 => b(&MENU_HOVER),
+        15 => Some(MENU_FAVS.load(Ordering::Relaxed)),
+        16 => Some(PREFS_MENU.load(Ordering::Relaxed)),
+        17 => Some(awards::MODE.load(Ordering::Relaxed)),
+        18 => Some(GAME_SOUND.load(Ordering::Relaxed)),
+        19 => Some(GAME_VOLUME.load(Ordering::Relaxed)),
+        20 => b(&LOOK_PREVIEW),
+        21 => b(&LONG_PRESS),
+        22 => b(&PLACES_ON),
+        23 => b(&DESK_ICONS_ON),
+        24 => Some(BAR_SEE.load(Ordering::Relaxed)),
+        25 => b(&MENU_ROUND),
+        _ => None,
+    }
+}
+
+/// The menus' settings from More options… or `MENU SET` (desk tag
+/// MENU_PREFS): 1 flat, 2 expert, 3 command names, 4 shortcuts, 5 hover,
+/// 6 favourites, 7 the hidden groups.
+fn menu_setting(key: u64, v: u64) {
+    match key {
+        1 => MENU_FLAT.store(v != 0, Ordering::Relaxed),
+        2 => MENU_EXPERT.store(v != 0, Ordering::Relaxed),
+        3 => MENU_NAMES.store(v != 0, Ordering::Relaxed),
+        4 => MENU_KEYS.store(v != 0, Ordering::Relaxed),
+        5 => MENU_HOVER.store(v != 0, Ordering::Relaxed),
+        6 => MENU_FAVS.store(v.min(5), Ordering::Relaxed),
+        7 => MENU_HIDE.store(v, Ordering::Relaxed),
+        // MENUS RESET (step 1414): what was counted is forgotten.
+        8 => FAV_USE.iter().for_each(|u| u.store(0, Ordering::Relaxed)),
+        // Step 1419: a look shows when pointed at.
+        9 => LOOK_PREVIEW.store(v != 0, Ordering::Relaxed),
+        // Step 1413: a long press opens the right-click menu.
+        10 => LONG_PRESS.store(v != 0, Ordering::Relaxed),
+        // Step 1418: windows keep their place (0 off, 1 on, 2 forget).
+        11 => {
+            if v == 2 {
+                PLACE_KEY.iter().for_each(|k| k.store(0, Ordering::Relaxed));
+            } else {
+                PLACES_ON.store(v != 0, Ordering::Relaxed);
+            }
+        }
+        // Step 1411: the disks and the Bin on the desk.
+        12 => DESK_ICONS_ON.store(v != 0, Ordering::Relaxed),
+        // Step 430a: the desk through the Bar and the menu bar.
+        13 => BAR_SEE.store(v.min(80), Ordering::Relaxed),
+        // Step 696 (the rest): rounded menus, on or square.
+        14 => MENU_ROUND.store(v != 0, Ordering::Relaxed),
+        _ => {}
+    }
+    MBAR_SUB.store(0, Ordering::Relaxed);
+}
+
+fn prefs_at() -> Rect {
+    let w = 680.min(desk_w() - 24);
+    let h = 440.min(desk_h() - desk_top() - 60);
+    ((desk_w() - w) / 2, desk_top() + (desk_h() - desk_top() - 41 - h) / 2, w, h)
+}
+
+/// Opens the Prefs window on its icons (1) or a hub (2 + k); what to draw.
+fn prefs_open(to: u64) -> Option<Rect> {
+    PREFS_OPEN.store(to, Ordering::Relaxed);
+    PREFS_MORE.store(false, Ordering::Relaxed);
+    PREFS_DROP.store(0, Ordering::Relaxed);
+    if to == 2 + MENUS_HUB as u64 {
+        // More options… of the menu just used shows that menu's groups.
+        let last = PREFS_MENU_FROM.load(Ordering::Relaxed);
+        PREFS_MENU.store(PREFS_MENUS.iter().position(|&m| m == last as usize).unwrap_or(0) as u64, Ordering::Relaxed);
+    }
+    Some(prefs_at())
+}
+/// The menu whose More options… was chosen last.
+static PREFS_MENU_FROM: AtomicU64 = AtomicU64::new(0);
+
+const PREFS_ROW: i32 = 32;
+/// The close box in the title bar.
+fn prefs_close_at() -> Rect {
+    let (x, y, w, _) = prefs_at();
+    let (cx, cy) = close_dot(w);
+    (x + cx - 9, y + cy - 9, 19, 19)
+}
+/// The icon tile `k`: 3 by 3.
+fn prefs_tile_at(k: usize) -> Rect {
+    let (x, y, w, h) = prefs_at();
+    let (tw, th) = ((w - 40) / 3, (h - TITLE_H - 24) / 3);
+    (x + 20 + (k % 3) as i32 * tw, y + TITLE_H + 12 + (k / 3) as i32 * th, tw, th)
+}
+/// The control rows' left column: its right edge (the Menus hub keeps its
+/// groups on the right).
+fn prefs_col_r(hub: usize) -> i32 {
+    let (x, _, w, _) = prefs_at();
+    if hub == MENUS_HUB {
+        x + w * 64 / 100
+    } else {
+        x + w - 16
+    }
+}
+fn prefs_row_y(i: usize) -> i32 {
+    prefs_at().1 + TITLE_H + 40 + i as i32 * PREFS_ROW
+}
+/// A control's own part of its row (the switch, the buttons, the list,
+/// the track, the button): x, width.
+fn prefs_ctl_x(c: &Ctl, right: i32) -> (i32, i32) {
+    let w = match c {
+        Ctl::Switch(..) => 44,
+        Ctl::Choice(_, opts, ..) => opts.iter().map(|o| choice_w(*o)).sum(),
+        Ctl::Drop(..) => 190,
+        Ctl::Slider(..) => 200,
+        Ctl::Open(..) => 90,
+    };
+    (right - w, w)
+}
+fn choice_w((sr, en): Pair) -> i32 {
+    lang::pick_one(sr, en).as_str().chars().count() as i32 * 8 + 16
+}
+/// The Back button of a hub.
+fn prefs_back_at() -> Rect {
+    let (x, y, _, _) = prefs_at();
+    (x + 12, y + TITLE_H + 6, 84, 24)
+}
+/// Copy link (step 773): top right of a hub, puts `neo:prefs/<word>` in
+/// the clipboard (LINK COPY PREFS in Neo DOS), to paste in a note, a mail
+/// or a guide; a click on such a link opens this page again.
+fn prefs_link_at() -> Rect {
+    let (x, y, w, _) = prefs_at();
+    (x + w - 16 - 150, y + TITLE_H + 6, 150, 24)
+}
+/// The hub whose link was copied, + 1 (its button then says so).
+static PREFS_LINKED: AtomicU64 = AtomicU64::new(0);
+/// The Advanced switch's row, after the controls.
+fn prefs_more_row(hub: usize) -> usize {
+    HUB_CTLS[hub].len()
+}
+
+fn prefs_window(s: &Screen) {
+    let open = PREFS_OPEN.load(Ordering::Relaxed);
+    if open == 0 {
+        return;
+    }
+    let (x, y, w, h) = prefs_at();
+    s.rect(x + 5, y + 6, w, h, mix(pal().wall_bottom, 0, 1, 2));
+    let title = if open == 1 {
+        let mut t = lang::Txt::new();
+        t.push("Podešavanja · Prefs");
+        t
+    } else {
+        let ((sr, en), _) = PREFS_HUBS[open as usize - 2];
+        let mut t = lang::Txt::new();
+        t.push("Podešavanja › ");
+        t.push(sr);
+        t.push(" · Prefs › ");
+        t.push(en);
+        t
+    };
+    // A window frame of the look; its close box closes it.
+    frame(s, (x, y), (w, h), title.as_str());
+    if open == 1 {
+        for (k, ((sr, en), _)) in PREFS_HUBS.iter().enumerate() {
+            let (tx, ty, tw, th) = prefs_tile_at(k);
+            s.rect(tx + 6, ty + 4, tw - 12, th - 8, pal().page);
+            s.frame(tx + 6, ty + 4, tw - 12, th - 8, pal().line);
+            hub_icon(s, k, (tx + tw / 2, ty + th / 2 - 12));
+            let name = lang::pick_one(sr, en);
+            let n = name.as_str().chars().count() as i32;
+            s.text(tx + (tw - n * 8) / 2, ty + th - 30, name.as_str(), 1, pal().ink);
+            if lang::get() == lang::BOTH {
+                let m = en.chars().count() as i32;
+                s.text(tx + (tw - m * 8) / 2, ty + th - 18, en, 1, pal().muted);
+            }
+        }
+        return;
+    }
+    let hub = open as usize - 2;
+    let (bx, by, bw, bh) = prefs_back_at();
+    button(s, (bx, by, bw, bh), ("< Sve", "< All"), false);
+    hub_icon(s, hub, (bx + bw + 34, by + 16));
+    let copied = PREFS_LINKED.load(Ordering::Relaxed) == hub as u64 + 1;
+    let label = if copied { ("Veza kopirana", "Link copied") } else { ("Kopiraj vezu", "Copy link") };
+    button(s, prefs_link_at(), label, copied);
+    let right = prefs_col_r(hub);
+    for (i, c) in HUB_CTLS[hub].iter().enumerate() {
+        draw_ctl(s, c, prefs_row_y(i), right);
+    }
+    // Advanced (step 789: Advanced Prefs as a switch in the same window).
+    let mr = prefs_more_row(hub);
+    let my = prefs_row_y(mr) + 6;
+    s.rect(x + 16, my - 4, right - x - 16, 1, pal().line);
+    let more = PREFS_MORE.load(Ordering::Relaxed);
+    draw_ctl(s, &Ctl::Switch(("Napredno", "Advanced"), 0, "", ""), my, right);
+    draw_switch(s, (right - 44, my + 4), more);
+    if more {
+        let open_all = Ctl::Open(("Sve opcije (u Neo DOS-u)", "Every option (in Neo DOS)"), "");
+        draw_ctl(s, &open_all, my + PREFS_ROW, right);
+    }
+    if hub == MENUS_HUB {
+        // The groups of the chosen menu: a tick shows it in its menu.
+        let gx = right + 24;
+        let m = PREFS_MENUS[PREFS_MENU.load(Ordering::Relaxed) as usize % PREFS_MENUS.len()];
+        let hide = MENU_HIDE.load(Ordering::Relaxed);
+        let room = ((x + w - gx - 12) / 8).max(4) as usize;
+        let head = lang::pick_one("Grupe u meniju", "Groups in the menu");
+        s.text(gx, prefs_row_y(0) + 8, cut(head.as_str(), room), 1, pal().accent);
+        for (i, k) in menu_groups(m).enumerate() {
+            let gy = prefs_row_y(i + 1);
+            s.rect(gx, gy + 6, 14, 14, pal().page);
+            s.frame(gx, gy + 6, 14, 14, pal().ink);
+            if hide >> k & 1 == 0 {
+                s.line(gx + 3, gy + 13, gx + 6, gy + 17, 2, pal().accent);
+                s.line(gx + 6, gy + 17, gx + 12, gy + 8, 2, pal().accent);
+            }
+            let (sr, en) = MGROUPS[k].0;
+            let room = room.saturating_sub(3).max(4);
+            s.text(gx + 22, gy + 8, cut(lang::pick_one(sr, en).as_str(), room), 1, pal().ink);
+        }
+    }
+    // The open drop-down list, over everything below it.
+    if let Some(Ctl::Drop(_, opts, id, _)) = open_drop(hub) {
+        let (lx, ly, lw, _) = drop_list_at(hub);
+        let now = prefs_now(id);
+        s.rect(lx, ly, lw, opts.len() as i32 * 24 + 4, pal().page);
+        s.frame(lx, ly, lw, opts.len() as i32 * 24 + 4, pal().ink);
+        for (j, (sr, en)) in opts.iter().enumerate() {
+            let iy = ly + 2 + j as i32 * 24;
+            if now == Some(j as u64) {
+                s.rect(lx + 2, iy, lw - 4, 23, pal().accent);
+            }
+            let ink = if now == Some(j as u64) { pal().page } else { pal().ink };
+            s.text(lx + 10, iy + 4, cut(lang::pick_one(sr, en).as_str(), ((lw - 20) / 8) as usize), 1, ink);
+        }
+    }
+}
+
+/// The groups of menu `m`, as `MGROUPS` numbers.
+fn menu_groups(m: usize) -> impl Iterator<Item = usize> {
+    MBAR[m].1.iter().filter_map(|a| match a {
+        MAct::Sub(k) => Some(*k),
+        MAct::X(MAct::Sub(k)) => Some(*k),
+        _ => None,
+    })
+}
+
+fn open_drop(hub: usize) -> Option<Ctl> {
+    match PREFS_DROP.load(Ordering::Relaxed) {
+        0 => None,
+        r => HUB_CTLS[hub].get(r as usize - 1).copied(),
+    }
+}
+fn drop_list_at(hub: usize) -> Rect {
+    let r = PREFS_DROP.load(Ordering::Relaxed).max(1) as usize - 1;
+    let c = HUB_CTLS[hub][r.min(HUB_CTLS[hub].len() - 1)];
+    let n = if let Ctl::Drop(_, opts, ..) = c { opts.len() } else { 1 };
+    let (cx, cw) = prefs_ctl_x(&c, prefs_col_r(hub));
+    (cx, prefs_row_y(r) + 28, cw, n as i32 * 24 + 4)
+}
+
+fn button(s: &Screen, (x, y, w, h): Rect, (sr, en): Pair, lit: bool) {
+    s.rect(x, y, w, h, if lit { pal().accent } else { pal().window });
+    if candy() {
+        // Candy (step 1408): a gel button, rose when lit, pistachio else.
+        let c = if lit { pal().accent } else { 0xD8EDCF };
+        for r in 1..h - 1 {
+            s.rect(x + 1, y + r, w - 2, 1, gel(c, r - 1, h - 2));
+        }
+    }
+    // Night Neon (step 1409): a neon outline, cyan, pink when lit.
+    let edge = if neon() { NEON_COLOURS[if lit { 0 } else { 1 }] } else { pal().line };
+    s.frame(x, y, w, h, edge);
+    let t = lang::pick_one(sr, en);
+    let n = t.as_str().chars().count() as i32;
+    s.text(x + (w - n * 8) / 2, y + (h - 12) / 2, t.as_str(), 1, if lit { pal().page } else { pal().ink });
+}
+
+fn draw_switch(s: &Screen, (x, y): (i32, i32), on: bool) {
+    s.rect(x, y, 44, 20, if on { pal().accent } else { pal().line });
+    s.rect(x + 1, y + 1, 42, 18, if on { pal().accent } else { pal().muted });
+    let kx = if on { x + 26 } else { x + 3 };
+    s.rect(kx, y + 3, 15, 14, pal().page);
+}
+
+fn draw_ctl(s: &Screen, c: &Ctl, y: i32, right: i32) {
+    let x = prefs_at().0 + 16;
+    let label = match c {
+        Ctl::Switch(l, ..) | Ctl::Choice(l, ..) | Ctl::Drop(l, ..) | Ctl::Slider(l, ..) | Ctl::Open(l, _) => *l,
+    };
+    let (cx, cw) = prefs_ctl_x(c, right);
+    draw_pair_cut(s, (x, y + 8), label, ((cx - x - 12) / 8).max(4) as usize);
+    match *c {
+        Ctl::Switch(_, id, ..) => {
+            if id != 0 {
+                draw_switch(s, (cx, y + 4), prefs_now(id) == Some(1));
+            }
+        }
+        Ctl::Choice(_, opts, id, _) => {
+            let now = prefs_now(id);
+            let mut bx = cx;
+            for (j, o) in opts.iter().enumerate() {
+                let bw = choice_w(*o);
+                button(s, (bx, y + 2, bw, 24), *o, now == Some(j as u64));
+                bx += bw - 1;
+            }
+        }
+        Ctl::Drop(_, opts, id, _) => {
+            let now = prefs_now(id).map_or(("…", "…"), |j| opts[j as usize % opts.len()]);
+            s.rect(cx, y + 2, cw, 24, pal().page);
+            s.frame(cx, y + 2, cw, 24, pal().ink);
+            s.text(cx + 8, y + 8, cut(lang::pick_one(now.0, now.1).as_str(), ((cw - 30) / 8) as usize), 1, pal().ink);
+            s.text(cx + cw - 16, y + 8, "v", 1, pal().ink);
+        }
+        Ctl::Slider(_, id, min, max, _, (usr, uen)) => {
+            let v = prefs_now(id).unwrap_or(min).clamp(min, max);
+            let tw = cw - 50;
+            let fill = ((v - min) * tw as u64 / (max - min).max(1)) as i32;
+            s.rect(cx, y + 13, tw, 4, pal().line);
+            s.rect(cx, y + 13, fill, 4, pal().accent);
+            s.disc(cx + fill, y + 15, 7, pal().accent);
+            s.disc(cx + fill, y + 15, 4, pal().page);
+            let mut t = lang::Txt::new();
+            let mut num = [0u8; 20];
+            t.push(fmt_u(v, &mut num));
+            let unit = lang::pick_one(usr, uen);
+            if !unit.as_str().is_empty() {
+                t.push(" ");
+                t.push(unit.as_str());
+            }
+            s.text(cx + tw + 10, y + 8, t.as_str(), 1, pal().ink);
+        }
+        Ctl::Open(..) => button(s, (cx, y + 2, cw, 24), ("Otvori", "Open"), false),
+    }
+}
+
+/// A pair in at most `room` characters: in both languages the English
+/// part gets what is left, or the label stays Serbian.
+fn draw_pair_cut(s: &Screen, (x, y): (i32, i32), (sr, en): Pair, room: usize) {
+    if lang::get() == lang::BOTH {
+        let sr = cut(sr, room);
+        let left = room.saturating_sub(sr.chars().count() + 3);
+        let after = s.text(x, y, sr, 1, pal().ink);
+        if left >= 5 {
+            let after = s.text(after, y, " · ", 1, pal().muted);
+            s.text(after, y, cut(en, left), 1, pal().muted);
+        }
+    } else {
+        let t = lang::pick_one(sr, en);
+        s.text(x, y, cut(t.as_str(), room), 1, pal().ink);
+    }
+}
+
+/// A small number as text.
+fn fmt_u(v: u64, buf: &mut [u8; 20]) -> &str {
+    let mut n = v;
+    let mut i = buf.len();
+    loop {
+        i -= 1;
+        buf[i] = b'0' + (n % 10) as u8;
+        n /= 10;
+        if n == 0 || i == 0 {
+            break;
+        }
+    }
+    core::str::from_utf8(&buf[i..]).unwrap_or("?")
+}
+
+/// The hubs' icons, drawn with lines and discs in the look's colours,
+/// about 48 by 40 around (cx, cy).
+fn hub_icon(s: &Screen, k: usize, (cx, cy): (i32, i32)) {
+    let (ink, acc, page) = (pal().ink, pal().accent, pal().page);
+    match k {
+        0 => {
+            // Look: a palette with three dabs.
+            s.disc(cx, cy, 18, ink);
+            s.disc(cx, cy, 16, page);
+            s.disc(cx - 7, cy - 6, 4, acc);
+            s.disc(cx + 6, cy - 7, 4, pal().line);
+            s.disc(cx + 8, cy + 5, 4, ink);
+            s.disc(cx - 4, cy + 8, 3, pal().window);
+        }
+        1 => {
+            // Sound: a speaker and two waves.
+            s.rect(cx - 16, cy - 6, 8, 12, ink);
+            s.line(cx - 8, cy - 6, cx, cy - 14, 2, ink);
+            s.line(cx - 8, cy + 6, cx, cy + 14, 2, ink);
+            s.line(cx, cy - 14, cx, cy + 14, 2, ink);
+            s.line(cx + 6, cy - 6, cx + 6, cy + 6, 2, acc);
+            s.line(cx + 12, cy - 11, cx + 12, cy + 11, 2, acc);
+        }
+        2 => {
+            // Network: four bars, growing.
+            for b in 0..4 {
+                let bh = 8 + b * 7;
+                s.rect(cx - 16 + b * 9, cy + 14 - bh, 6, bh, if b < 3 { acc } else { pal().line });
+            }
+        }
+        3 => {
+            // Language: "Aa" and "Ћ".
+            s.text(cx - 18, cy - 8, "Aa", 2, ink);
+            s.text(cx + 6, cy - 8, "Ћ", 2, acc);
+        }
+        4 => {
+            // Screen: a monitor on its foot.
+            s.rect(cx - 18, cy - 14, 36, 22, ink);
+            s.rect(cx - 15, cy - 11, 30, 16, acc);
+            s.rect(cx - 3, cy + 8, 6, 5, ink);
+            s.rect(cx - 10, cy + 13, 20, 3, ink);
+        }
+        5 => {
+            // Devices: a plug.
+            s.rect(cx - 10, cy - 6, 20, 16, ink);
+            s.rect(cx - 6, cy - 14, 3, 8, ink);
+            s.rect(cx + 3, cy - 14, 3, 8, ink);
+            s.rect(cx - 2, cy + 10, 4, 8, acc);
+        }
+        6 => {
+            // User: a head and shoulders.
+            s.disc(cx, cy - 7, 8, ink);
+            s.disc(cx, cy + 16, 15, ink);
+            s.rect(cx - 16, cy + 16, 32, 16, pal().page);
+            s.disc(cx, cy - 7, 5, acc);
+        }
+        7 => {
+            // Privacy: a padlock.
+            s.disc(cx, cy - 6, 9, ink);
+            s.disc(cx, cy - 6, 6, page);
+            s.rect(cx - 6, cy - 6, 12, 6, page);
+            s.rect(cx - 12, cy - 2, 24, 18, ink);
+            s.disc(cx, cy + 6, 3, acc);
+        }
+        _ => {
+            // Menus: a bar and a pulled-down list.
+            s.rect(cx - 18, cy - 14, 36, 6, ink);
+            s.rect(cx - 14, cy - 8, 22, 22, page);
+            s.frame(cx - 14, cy - 8, 22, 22, ink);
+            for r in 0..3 {
+                s.rect(cx - 10, cy - 4 + r * 6, 14, 2, if r == 1 { acc } else { ink });
+            }
+        }
+    }
+}
+
+/// What the Prefs window does with a click at `p` (it is open): the
+/// command to type into Neo DOS (`quiet` behind the window, or Neo DOS
+/// in front for a tool), and whether the click was the window's.
+enum PrefsDo {
+    Nothing,
+    Quiet(&'static str),
+    QuietNum(&'static str, u64),
+    Front(&'static str),
+    PrefsMore(&'static str),
+    Looks,
+    CopyLink(&'static str),
+}
+
+fn prefs_click(p: (i32, i32)) -> (bool, PrefsDo, Option<Rect>) {
+    let open = PREFS_OPEN.load(Ordering::Relaxed);
+    let (x, y, w, h) = prefs_at();
+    let inside = |(rx, ry, rw, rh): Rect| (rx..rx + rw).contains(&p.0) && (ry..ry + rh).contains(&p.1);
+    let all = Some(prefs_at());
+    if inside(prefs_close_at()) {
+        PREFS_OPEN.store(0, Ordering::Relaxed);
+        return (true, PrefsDo::Nothing, all);
+    }
+    if open >= 2 {
+        let hub = open as usize - 2;
+        if let Some(Ctl::Drop(_, opts, id, cmds)) = open_drop(hub) {
+            let (lx, ly, lw, lh) = drop_list_at(hub);
+            PREFS_DROP.store(0, Ordering::Relaxed);
+            if inside((lx, ly, lw, lh)) {
+                let j = (((p.1 - ly - 2) / 24).max(0) as usize).min(opts.len() - 1);
+                if id == 16 {
+                    PREFS_MENU.store(j as u64, Ordering::Relaxed);
+                    return (true, PrefsDo::Nothing, all);
+                }
+                return (true, PrefsDo::Quiet(cmds[j]), all);
+            }
+            if inside((x, y, w, h)) {
+                return (true, PrefsDo::Nothing, all);
+            }
+        }
+    }
+    if !inside((x, y, w, h)) {
+        return (false, PrefsDo::Nothing, None);
+    }
+    if open == 1 {
+        for k in 0..PREFS_HUBS.len() {
+            if inside(prefs_tile_at(k)) {
+                PREFS_OPEN.store(2 + k as u64, Ordering::Relaxed);
+                PREFS_MORE.store(false, Ordering::Relaxed);
+                return (true, PrefsDo::Nothing, all);
+            }
+        }
+        return (true, PrefsDo::Nothing, None);
+    }
+    let hub = open as usize - 2;
+    if inside(prefs_back_at()) {
+        PREFS_OPEN.store(1, Ordering::Relaxed);
+        PREFS_DROP.store(0, Ordering::Relaxed);
+        PREFS_LINKED.store(0, Ordering::Relaxed);
+        return (true, PrefsDo::Nothing, all);
+    }
+    if inside(prefs_link_at()) {
+        PREFS_LINKED.store(hub as u64 + 1, Ordering::Relaxed);
+        return (true, PrefsDo::CopyLink(PREFS_HUBS[hub].1), all);
+    }
+    let right = prefs_col_r(hub);
+    let row_hit = |ry: i32, (cx, cw): (i32, i32)| (cx..cx + cw).contains(&p.0) && (ry..ry + PREFS_ROW).contains(&p.1);
+    for (i, c) in HUB_CTLS[hub].iter().enumerate() {
+        let ry = prefs_row_y(i);
+        let (cx, cw) = prefs_ctl_x(c, right);
+        if !row_hit(ry, (cx, cw)) {
+            continue;
+        }
+        let what = match *c {
+            Ctl::Switch(_, id, on, off) => PrefsDo::Quiet(if prefs_now(id) == Some(1) { off } else { on }),
+            Ctl::Choice(_, opts, id, cmds) => {
+                let mut bx = cx;
+                let mut pick = None;
+                for (j, o) in opts.iter().enumerate() {
+                    let bw = choice_w(*o);
+                    if (bx..bx + bw).contains(&p.0) {
+                        pick = Some(j);
+                    }
+                    bx += bw - 1;
+                }
+                match pick {
+                    Some(j) => {
+                        prefs_local(id, j as u64);
+                        PrefsDo::Quiet(cmds[j])
+                    }
+                    None => PrefsDo::Nothing,
+                }
+            }
+            Ctl::Drop(..) => {
+                PREFS_DROP.store(i as u64 + 1, Ordering::Relaxed);
+                PrefsDo::Nothing
+            }
+            Ctl::Slider(_, id, min, max, cmd, _) => {
+                let tw = cw - 50;
+                let v = min + (((p.0 - cx).clamp(0, tw) as u64 * (max - min) + tw as u64 / 2) / tw.max(1) as u64);
+                prefs_local(id, v);
+                PrefsDo::QuietNum(cmd, v)
+            }
+            Ctl::Open(_, "#looks") => PrefsDo::Looks,
+            Ctl::Open(_, cmd) => PrefsDo::Front(cmd),
+        };
+        return (true, what, all);
+    }
+    // Advanced, and Every option under it.
+    let my = prefs_row_y(prefs_more_row(hub)) + 6;
+    if row_hit(my, (right - 44, 44)) {
+        PREFS_MORE.store(!PREFS_MORE.load(Ordering::Relaxed), Ordering::Relaxed);
+        return (true, PrefsDo::Nothing, all);
+    }
+    if PREFS_MORE.load(Ordering::Relaxed) && row_hit(my + PREFS_ROW, (right - 90, 90)) {
+        return (true, PrefsDo::PrefsMore(PREFS_HUBS[hub].1), all);
+    }
+    if hub == MENUS_HUB {
+        let gx = right + 24;
+        let m = PREFS_MENUS[PREFS_MENU.load(Ordering::Relaxed) as usize % PREFS_MENUS.len()];
+        for (i, k) in menu_groups(m).enumerate() {
+            if row_hit(prefs_row_y(i + 1), (gx, x + w - gx)) {
+                let hide = MENU_HIDE.load(Ordering::Relaxed) ^ (1 << k);
+                menu_setting(7, hide);
+                return (true, PrefsDo::QuietNum("menu set hide ", hide), all);
+            }
+        }
+    }
+    (true, PrefsDo::Nothing, None)
+}
+
+/// The games' sound as Neo DOS told it (step 797): 0 off, 1 speakers,
+/// 2 headphones; and the volume.
+static GAME_SOUND: AtomicU64 = AtomicU64::new(1);
+static GAME_VOLUME: AtomicU64 = AtomicU64::new(70);
+
+/// A menu choice takes effect on the desk at once; Neo DOS then keeps it.
+fn prefs_local(id: u8, v: u64) {
+    match id {
+        10 => menu_setting(1, v),
+        14 => menu_setting(5, v),
+        15 => menu_setting(6, v),
+        17 => awards::MODE.store(v.min(2), Ordering::Relaxed),
+        18 => GAME_SOUND.store(v.min(2), Ordering::Relaxed),
+        19 => GAME_VOLUME.store(v.min(100), Ordering::Relaxed),
+        _ => {}
+    }
+}
+
+/// Types a command into Neo DOS without bringing it forward: the Prefs
+/// window stays in front, Neo DOS keeps the setting in ENVARC:.
+fn dos_quiet(parts: &[&str]) {
+    for b in core::iter::once(0x18u8).chain(parts.iter().flat_map(|p| p.bytes())).chain(core::iter::once(b'\r')) {
+        let _ = neo_rt::type_to_console(FOCUS, b);
     }
 }
 
@@ -2647,7 +6066,7 @@ fn set_menubar(desk: &mut Desk, on: bool) -> bool {
     if MBAR_ON.swap(on, Ordering::Relaxed) == on {
         return false;
     }
-    MBAR_OPEN.store(0, Ordering::Relaxed);
+    mbar_pull(0);
     if on {
         // Windows under the bar come down below it.
         for w in desk.windows.iter_mut().flatten() {
@@ -2683,7 +6102,7 @@ static CTX_WINDOW: AtomicU64 = AtomicU64::new(0);
 const DESK_CTX: [usize; 6] = [0, LOOK_ITEM, LANG_ITEM, 2, 1, MBAR_ITEM];
 const MBAR_ITEM: usize = 100;
 /// A window's menu.
-const WINDOW_CTX: [(&str, &str); 5] = [
+const WINDOW_CTX: [(&str, &str); 7] = [
     ("U prvi plan", "To the front"),
     ("Na Traku", "To the Bar"),
     // Step 147: the widget face, and back (the same item).
@@ -2691,13 +6110,40 @@ const WINDOW_CTX: [(&str, &str); 5] = [
     ("Zatvori", "Close"),
     // Step 228: iconify, as AmigaOS 4 and MorphOS do.
     ("Ikona na radnom stolu", "Iconify to the desk"),
+    // Step 992: the Settings corner, the program's own settings in place.
+    ("Podešavanja ovog programa", "Settings of this program"),
+    // Step 769: pause the program (frosted) and go on, as FREEZE and THAW.
+    ("Pauza ili nastavak", "Pause or go on"),
 ];
 const CTX_W_ONE: i32 = 240;
+/// Step 1412: the menu of a tile (0 none, 1 Clock, 2 Meter): what the
+/// tile itself can do, each a Neo DOS command.
+static CTX_TILE: AtomicU64 = AtomicU64::new(0);
+const CLOCK_CTX: [((&str, &str), &str); 5] = [
+    (("Sat sa kazaljkama", "Analogue clock"), "clock analog"),
+    (("Sat sa ciframa", "Digital clock"), "clock digital"),
+    (("Tajmer 5 minuta", "Timer 5 minutes"), "timer 5"),
+    (("Štoperica", "Stopwatch"), "stopwatch start"),
+    (("Kalendar meseca", "This month"), "cal"),
+];
+const METER_CTX: [((&str, &str), &str); 4] = [
+    (("Domar: ko troši", "Caretaker: who uses it"), "caretaker"),
+    (("Kazaljke", "Gauges"), "meter gauges on"),
+    (("Brojevi", "Numbers"), "meter gauges off"),
+    (("Struja procesora", "Processor power"), "energy"),
+];
+fn tile_ctx() -> &'static [((&'static str, &'static str), &'static str)] {
+    match CTX_TILE.load(Ordering::Relaxed) {
+        1 => &CLOCK_CTX,
+        2 => &METER_CTX,
+        _ => &[],
+    }
+}
 
 /// The right-click menu's width: wider when it shows both languages.
 fn ctx_w() -> i32 {
     if lang::get() == lang::BOTH {
-        (CTX_W_ONE * 7 / 4).min(desk_w() - 8)
+        (CTX_W_ONE * 2).min(desk_w() - 8)
     } else {
         CTX_W_ONE
     }
@@ -2709,7 +6155,9 @@ fn ctx_window() -> Option<u32> {
 }
 
 fn ctx_len() -> usize {
-    if ctx_window().is_some() {
+    if !tile_ctx().is_empty() {
+        tile_ctx().len()
+    } else if ctx_window().is_some() {
         WINDOW_CTX.len()
     } else {
         DESK_CTX.len()
@@ -2730,7 +6178,18 @@ fn ctx_open((px, py): (i32, i32), window: Option<u32>) {
     CTX_X.store(px, Ordering::Relaxed);
     CTX_Y.store(py, Ordering::Relaxed);
     CTX_WINDOW.store(window.map_or(0, |s| s as u64 + 1), Ordering::Relaxed);
+    CTX_TILE.store(0, Ordering::Relaxed);
     CTX_OPEN.store(true, Ordering::Relaxed);
+}
+
+/// The tile under `p` that has a menu of its own (Clock 1, Meter 2).
+fn ctx_tile_at((px, py): (i32, i32)) -> u64 {
+    for (i, t) in [(0, 1), (1, 2)] {
+        if tile_at(i).is_some_and(|(x, y, w, h)| (x..x + w).contains(&px) && (y..y + h).contains(&py)) {
+            return t;
+        }
+    }
+    0
 }
 
 /// The right-click menu's item at a point.
@@ -2747,12 +6206,15 @@ fn ctx_menu(s: &Screen) {
     let (x, y, _, h) = ctx_at();
     let (w, h) = (ctx_w(), h - 5);
     s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
+    let _round = Rounded::keep(s, (x, y, w, h));
     s.rect(x, y, w, h, pal().page);
     s.frame(x, y, w, h, pal().line);
     for k in 0..ctx_len() {
         let iy = y + 4 + k as i32 * ITEM_H;
-        if ctx_window().is_some() {
-            if k == WINDOW_CTX.len() - 1 {
+        if let Some((words, _)) = tile_ctx().get(k) {
+            lang::draw(s, x + 12, iy + 5, *words, pal().ink, pal().muted);
+        } else if ctx_window().is_some() {
+            if k == WINDOW_CTX.len() - 2 {
                 s.rect(x + 6, iy - 1, w - 12, 1, pal().line);
             }
             lang::draw(s, x + 12, iy + 5, WINDOW_CTX[k], pal().ink, pal().muted);
@@ -2772,6 +6234,188 @@ fn ctx_menu(s: &Screen) {
             lang::draw(s, x + 12, iy + 5, (word.as_str(), en), pal().ink, pal().muted);
         }
     }
+}
+
+// The Quick panel (step 991): a small button on the Bar left of the
+// temperature, and Win+A; each row types `QUICK <item>` into Neo DOS,
+// which keeps the setting and tells the desk. A click on the clock still
+// says the date. Inspired by: the Puma Phone status tab (Sagem and Puma,
+// 2010) and Android quick settings (Google, 2012).
+static QUICK_OPEN: AtomicBool = AtomicBool::new(false);
+const QUICK_ITEMS: [((&str, &str), &str); 14] = [
+    (("Wi-Fi", "Wi-Fi"), "quick wifi"),
+    (("Bluetooth", "Bluetooth"), "quick bluetooth"),
+    (("Zvuk ili tišina", "Sound or mute"), "quick mute"),
+    (("Ne uznemiravaj", "Do not disturb"), "quick dnd"),
+    (("Sledeći izgled", "Next look"), "quick look"),
+    (("Jezik", "Language"), "quick lang"),
+    (("Ćirilica ili latinica", "Cyrillic or Latin"), "quick script"),
+    (("Efekti", "Effects"), "quick effects"),
+    (("Energija", "Energy"), "energy"),
+    // Step 1225: sounds, motion and notifications in one switch.
+    (("Tišina", "Quiet"), "quiet toggle"),
+    // Step 1314: no camera, screen pictures or recordings.
+    (("Privatnost", "Privacy"), "quick privacy"),
+    // Step 1389: the sound output switch, its three places.
+    (("Zvuk: HDMI", "Sound: HDMI"), "sound out hdmi"),
+    (("Zvuk: zvučnici", "Sound: speakers"), "sound out line"),
+    (("Zvuk: slušalice", "Sound: headphones"), "sound out front"),
+];
+fn quick_box_at() -> Rect {
+    (desk_w() - 362, desk_h() - 32, 30, 24)
+}
+fn quick_w() -> i32 {
+    if lang::get() == lang::BOTH {
+        360
+    } else {
+        220
+    }
+}
+fn quick_at() -> Rect {
+    let h = 28 + ITEM_H * QUICK_ITEMS.len() as i32 + 8;
+    (desk_w() - quick_w() - 12, desk_h() - 41 - h - 6, quick_w() + 4, h + 5)
+}
+fn quick_item((px, py): (i32, i32)) -> Option<usize> {
+    let (x, y, w, _) = quick_at();
+    let i = (py - y - 28).div_euclid(ITEM_H);
+    ((x..x + w).contains(&px) && py >= y + 28 && (i as usize) < QUICK_ITEMS.len()).then_some(i as usize)
+}
+fn quick_menu(s: &Screen) {
+    if !QUICK_OPEN.load(Ordering::Relaxed) {
+        return;
+    }
+    let (x, y, w, h) = quick_at();
+    let (w, h) = (w - 4, h - 5);
+    s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
+    let _round = Rounded::keep(s, (x, y, w, h));
+    s.rect(x, y, w, h, pal().page);
+    s.frame(x, y, w, h, pal().line);
+    s.rect(x + 1, y + 1, w - 2, 22, pal().window);
+    lang::draw(s, x + 10, y + 5, ("Brzi panel (Win+A)", "Quick panel (Win+A)"), pal().ink, pal().muted);
+    for (k, (words, _)) in QUICK_ITEMS.iter().enumerate() {
+        let iy = y + 28 + k as i32 * ITEM_H;
+        s.rect(x + 10, iy + 6, 8, 8, pal().accent);
+        lang::draw(s, x + 26, iy + 5, *words, pal().ink, pal().muted);
+    }
+}
+/// The Quick panel's button: three small sliders.
+fn quick_button(s: &Screen) {
+    let (x, y, w, h) = quick_box_at();
+    s.rect(x, y, w, h, if QUICK_OPEN.load(Ordering::Relaxed) { pal().window } else { pal().page });
+    s.frame(x, y, w, h, pal().line);
+    for k in 0..3 {
+        let ly = y + 6 + 6 * k;
+        s.rect(x + 6, ly, w - 12, 1, pal().ink);
+        s.rect(x + 8 + 6 * ((k + 1) % 3), ly - 2, 4, 5, pal().accent);
+    }
+}
+
+/// Types `parts` into Neo DOS, in front, on a fresh line (Ctrl+X first).
+fn run_dos(desk: &mut Desk, parts: &[&str]) -> Option<Rect> {
+    let r = desk.neodos().and_then(|i| desk.bring_back(i));
+    for b in core::iter::once(0x18u8).chain(parts.iter().flat_map(|p| p.bytes())).chain(core::iter::once(b'\r')) {
+        let _ = neo_rt::type_to_console(FOCUS, b);
+    }
+    r
+}
+
+/// The front program window's name, for PREFS HERE (step 992).
+fn front_name(desk: &Desk) -> lang::Txt {
+    let mut t = lang::Txt::new();
+    if let Some(w) = front(&desk.windows).and_then(|i| desk.windows[i]) {
+        t.push(task_name(&w));
+    }
+    t
+}
+
+// The desk as three pages (step 993): Work · Favourites · Play, named in
+// a strip at the top; a click on a name turns the page (DESKPAGE in Neo
+// DOS keeps it). Each page tints the backdrop a little. Inspired by: the
+// Puma Phone's Sport · Favourites · Lifestyle pages (2010).
+static PAGES: AtomicU64 = AtomicU64::new(1);
+static PAGE: AtomicU64 = AtomicU64::new(1);
+const PAGE_NAMES: [(&str, &str); 3] = [("Rad", "Work"), ("Omiljeno", "Favourites"), ("Igra", "Play")];
+fn pages_at() -> Rect {
+    ((desk_w() - 330) / 2, desk_top() + 6, 330, 22)
+}
+fn page_hit((px, py): (i32, i32)) -> Option<usize> {
+    if PAGES.load(Ordering::Relaxed) != 3 {
+        return None;
+    }
+    let (x, y, w, h) = pages_at();
+    ((x..x + w).contains(&px) && (y..y + h).contains(&py)).then(|| ((px - x) / (w / 3)).clamp(0, 2) as usize)
+}
+fn pages_strip(s: &Screen) {
+    if PAGES.load(Ordering::Relaxed) != 3 {
+        return;
+    }
+    let (x, y, w, h) = pages_at();
+    let now = PAGE.load(Ordering::Relaxed) as usize;
+    for (k, (sr, en)) in PAGE_NAMES.iter().enumerate() {
+        let bx = x + k as i32 * (w / 3);
+        let lit = k == now;
+        s.rect(bx, y, w / 3 - 4, h, if lit { pal().accent } else { pal().page });
+        s.frame(bx, y, w / 3 - 4, h, pal().line);
+        let word = lang::pick_one(sr, en);
+        s.text(bx + 10, y + 3, word.as_str(), 1, if lit { pal().page } else { pal().ink });
+    }
+}
+/// The backdrop's tint for the page: Work cooler, Play warmer.
+fn page_tint(c: u32) -> u32 {
+    if PAGES.load(Ordering::Relaxed) != 3 {
+        return c;
+    }
+    match PAGE.load(Ordering::Relaxed) {
+        0 => mix(c, 0x2A4A7A, 1, 5),
+        2 => mix(c, 0xC8641E, 1, 5),
+        _ => c,
+    }
+}
+
+// The Clock's flip counter and Meter's dial (step 996), the first
+// analogue gadgets of Neo Kit. Inspired by: 1970s flip clocks, 1980s hi-fi
+// VU meters, the Puma Phone stopwatch (2010).
+static FACES: AtomicU64 = AtomicU64::new(0);
+fn flip_clock() -> bool {
+    FACES.load(Ordering::Relaxed) & 1 != 0
+}
+fn meter_dial() -> bool {
+    FACES.load(Ordering::Relaxed) & 2 != 0
+}
+/// Two flip cards, HH and MM, with the hinge line across.
+fn flip_face(s: &Screen, (h, m, sec): (i32, i32, i32)) {
+    let (x, y) = (tx_at() + 12, ty_at() + 54);
+    for (k, v) in [h, m].iter().enumerate() {
+        let cx = x + k as i32 * 76;
+        s.rect(cx, y, 68, 80, pal().ink);
+        let d = two(*v);
+        s.text(cx + 6, y + 16, core::str::from_utf8(&d).unwrap_or(""), 4, pal().page);
+        s.rect(cx, y + 39, 68, 2, pal().tile);
+    }
+    // The seconds as a thin line under the cards.
+    s.rect(x, y + 90, 144, 4, pal().page);
+    s.rect(x, y + 90, 144 * sec / 60, 4, pal().amber);
+}
+/// A half dial with a needle for `value` of 100.
+fn dial(s: &Screen, (cx, cy): (i32, i32), r: i32, value: u64) {
+    for i in 0..=10 {
+        let deg = 180 - i * 18;
+        let (ox, oy) = (sin1000(deg + 90), sin1000(deg));
+        let len = if i % 5 == 0 { 6 } else { 3 };
+        s.line(
+            cx + r * ox / 1000,
+            cy - r * oy / 1000,
+            cx + (r - len) * ox / 1000,
+            cy - (r - len) * oy / 1000,
+            1,
+            pal().ink,
+        );
+    }
+    let deg = 180 - (value.min(100) as i32 * 180 / 100);
+    let (ox, oy) = (sin1000(deg + 90), sin1000(deg));
+    let c = if value >= 80 { pal().amber } else { pal().accent };
+    s.line(cx, cy, cx + (r - 4) * ox / 1000, cy - (r - 4) * oy / 1000, 2, c);
+    s.disc(cx, cy, 2, pal().ink);
 }
 
 /// The Bar's window list: a button per window, in the order they opened,
@@ -2796,13 +6440,53 @@ fn tasks(windows: &[Option<Window>]) -> ([usize; MAX_WINDOWS], usize) {
     let mut order = [0; MAX_WINDOWS];
     let mut n = 0;
     for (i, w) in windows.iter().enumerate() {
-        if w.is_some() && n < MAX_WINDOWS {
+        let parked = DOS_PARKED.load(Ordering::Relaxed)
+            && w.is_some_and(|w| w.hidden && w.content.is_some() && w.title.starts_with(b"Neo DOS"));
+        if w.is_some() && !parked && n < MAX_WINDOWS {
             order[n] = i;
             n += 1;
         }
     }
     order[..n].sort_unstable_by_key(|&i| windows[i].map_or(0, |w| w.seq));
     (order, n)
+}
+
+/// The last Pause was refused: the window belongs to Neo DOS itself.
+static FREEZE_SAID_NO: AtomicBool = AtomicBool::new(false);
+
+/// A paused window (step 769): its inside turns pale, as through frosted
+/// glass, with a snowflake in the middle. Inspired by: MorphOS's Freeze
+/// (MorphOS 2.x), the frosted look of paused apps in macOS (2020s).
+fn frost(s: &Screen, (x, y, w, h): Rect) {
+    let (cx0, cy0, cx1, cy1) = s.clip();
+    let ice = 0x00E8_F4FC;
+    for py in y.max(cy0)..(y + h).min(cy1) {
+        for px in x.max(cx0)..(x + w).min(cx1) {
+            s.put(px, py, mix(s.get(px, py), ice, 2, 3));
+        }
+    }
+    snowflake(s, (x + w / 2, y + h / 2), (w.min(h) / 6).clamp(8, 40), 0x0046_82B4);
+}
+
+/// A six-armed snowflake of radius `r` around `(cx, cy)`, each arm with
+/// two small branches.
+fn snowflake(s: &Screen, (cx, cy): (i32, i32), r: i32, c: u32) {
+    // The six directions, as (dx, dy) * 1000 (0, 60, 120 ... degrees).
+    const DIRS: [(i32, i32); 6] = [(1000, 0), (500, 866), (-500, 866), (-1000, 0), (-500, -866), (500, -866)];
+    let dot = |px: i32, py: i32| s.rect(px - 1, py - 1, 2, 2, c);
+    for (k, &(dx, dy)) in DIRS.iter().enumerate() {
+        for t in 0..=r {
+            dot(cx + dx * t / 1000, cy + dy * t / 1000);
+        }
+        // Two branches two thirds out, along the neighbouring directions.
+        let (bx, by) = (cx + dx * r * 2 / 3000, cy + dy * r * 2 / 3000);
+        for side in [(k + 1) % 6, (k + 5) % 6] {
+            let (ex, ey) = DIRS[side];
+            for t in 0..=r / 3 {
+                dot(bx + ex * t / 1000, by + ey * t / 1000);
+            }
+        }
+    }
 }
 
 /// The window whose Bar button is at a point, if any.
@@ -2829,8 +6513,46 @@ fn task_name(w: &Window) -> &str {
 
 /// The Bar, along the bottom, with the window list, the layout switch and
 /// the time on it.
+/// The see-through Bar and menu bar (step 430a, E17, first part): how
+/// much of the desk shows through them, 0 (solid, the default) to 80 per
+/// cent; `MENU SET TRANSLUCENT 50`, Prefs › Look. The desk behind is
+/// softened by averaging eight pixels across, a light blur that costs
+/// little. Off by default (the person turns it on, on any machine); the
+/// Paper look keeps the bars solid. Inspired by: Windows Vista's Aero glass (2006), the translucent
+/// menu bar of Mac OS X 10.5 (2007).
+static BAR_SEE: AtomicU64 = AtomicU64::new(0);
+/// Fills `(0, y, desk_w(), h)` with `c`, or with `c` over the softened
+/// desk when the bars are see-through.
+fn see_through(s: &Screen, y: i32, h: i32, c: u32) {
+    let see = BAR_SEE.load(Ordering::Relaxed) as i32;
+    let wall = WALL.load(Ordering::Relaxed);
+    if see == 0 || wall.is_null() || PAPER_ON.load(Ordering::Relaxed) {
+        s.rect(0, y, desk_w(), h, c);
+        return;
+    }
+    let w = desk_w();
+    for r in y.max(0)..(y + h).min(desk_h()) {
+        // WALL holds desk_w() x desk_h() pixels; row r is inside it.
+        let row = unsafe { core::slice::from_raw_parts(wall.add((r * w) as usize), w as usize) };
+        let mut x = 0;
+        while x < w {
+            let end = (x + 8).min(w);
+            let (mut rs, mut gs, mut bs) = (0u32, 0u32, 0u32);
+            for p in &row[x as usize..end as usize] {
+                rs += (p >> 16) & 0xFF;
+                gs += (p >> 8) & 0xFF;
+                bs += p & 0xFF;
+            }
+            let n = (end - x) as u32;
+            let behind = ((rs / n) << 16) | ((gs / n) << 8) | (bs / n);
+            s.rect(x, r, end - x, 1, mix(c, behind, see, 100));
+            x = end;
+        }
+    }
+}
+
 fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
-    s.rect(0, desk_h() - 40, desk_w(), 40, pal().bar);
+    see_through(s, desk_h() - 40, 40, pal().bar);
     s.rect(0, desk_h() - 41, desk_w(), 1, pal().line);
     stripes(s, 0, desk_h() - 40, desk_w());
     // Dijana's head is the logo, then the name: together the Neo menu's
@@ -2838,8 +6560,11 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     if MENU_OPEN.load(Ordering::Relaxed) {
         s.rect(1, desk_h() - 38, 66, 36, pal().window);
     }
-    s.sprite(4, desk_h() - 31, &dijana::HEAD, dijana::HEAD_W, &dijana::PALETTE, 1);
-    roots::head_over(s, (4, desk_h() - 31));
+    savers::strip(s, desk_w(), desk_h() - 39);
+    resident_head(s, (4, desk_h() - 31));
+    if RESIDENT.load(Ordering::Relaxed) == 0 {
+        roots::head_over(s, (4, desk_h() - 31));
+    }
     s.text(36, desk_h() - 28, lang::pick_one("Neo", "Neo").as_str(), 1, pal().ink);
     s.rect(70, desk_h() - 32, 1, 24, pal().line);
     let (order, n) = tasks(windows);
@@ -2854,6 +6579,10 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
         };
         s.rect(x, task_y_at(), TASK_W, TASK_H, fill);
         s.frame(x, task_y_at(), TASK_W, TASK_H, pal().line);
+        if w.frozen {
+            // Paused (step 769): a small snowflake at the button's right.
+            snowflake(s, (x + TASK_W - 10, task_y_at() + TASK_H / 2), 5, 0x0046_82B4);
+        }
         if w.content.is_none() {
             s.text(x + 8, task_y_at() + 4, lang::pick_one("Dobrodošli", "Welcome").as_str(), 1, ink);
         } else {
@@ -2892,11 +6621,13 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
         degree(s, end + 1, y + 4, 1, heat_colour(h));
         s.text(end + 6, y + 4, "C", 1, heat_colour(h));
     }
-    // The language button (step 615): the desk's language in three letters.
-    let (x, y, w, bh) = lang_box_at();
-    s.rect(x, y, w, bh, pal().page);
-    s.frame(x, y, w, bh, pal().line);
-    s.text(x + 4, y + 4, lang_short(lang::get()), 1, pal().ink);
+    // The Quick panel's button (step 991).
+    quick_button(s);
+    // The language button (step 615): the desk's language in three letters
+    // (in the menu bar when it is on).
+    if !mbar_on() {
+        draw_lang_box(s);
+    }
     let (x, y, w, bh) = layout_box_at();
     let layout = LAYOUT.load(Ordering::Relaxed);
     let serbian = layout != 0;
@@ -2905,6 +6636,13 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     // US, SR (Latin), СР (Cyrillic): both scripts alike.
     let name = ["US", "SR", "СР"][layout.min(2) as usize];
     s.text(x + 10, y + 4, name, 1, if serbian { pal().page } else { pal().ink });
+}
+
+fn draw_lang_box(s: &Screen) {
+    let (x, y, w, bh) = lang_box_at();
+    s.rect(x, y, w, bh, pal().page);
+    s.frame(x, y, w, bh, pal().line);
+    s.text(x + (w - 24) / 2, y + (bh - 16) / 2, lang_short(lang::get()), 1, pal().ink);
 }
 
 /// Iconified windows so far (step 228), for the tests.
@@ -2931,11 +6669,84 @@ fn icon_order(windows: &[Option<Window>]) -> [Option<usize>; MAX_WINDOWS] {
 }
 /// Icon `k`'s place: a column on the desk's left, under the menu bar.
 fn icon_at(k: usize) -> Rect {
-    (10, desk_top() + 12 + ICON_CELL * k as i32, 72, ICON_CELL - 6)
+    (10, desk_top() + 12 + things_h() + ICON_CELL * k as i32, 72, ICON_CELL - 6)
 }
 /// The column all icons can take.
 fn icons_area() -> Rect {
     (0, desk_top(), 92, desk_h() - desk_top() - 40)
+}
+
+/// The disks and the Bin on the desk (step 1411, first part): DH0:, RAM:
+/// and the Bin (*Kanta*) in a row above the Bar's right end, as the disk
+/// icons of the Workbench and the Mac's Trash; a double click opens the
+/// disk's drawer or the Bin's list in Neo DOS. `DESK ICONS ON|OFF`,
+/// Prefs › Look. Inspired by: Amiga Workbench disk icons (Commodore,
+/// 1985), the Mac Trash (Apple, 1984).
+static DESK_ICONS_ON: AtomicBool = AtomicBool::new(true);
+/// The things on the desk: the name (Serbian, English) and the command a
+/// double click runs.
+const DESK_THINGS: [(Pair, &str); 3] =
+    [(("DH0:", "DH0:"), "drawer DH0: go"), (("RAM:", "RAM:"), "drawer RAM: go"), (("Kanta", "Bin"), "bin")];
+/// Thing `k`'s place: the top of the desk's left column, as the disks on
+/// the Workbench; iconified windows (step 228) come under them.
+fn thing_at(k: usize) -> Rect {
+    (10, desk_top() + 12 + THING_CELL * k as i32, 72, THING_CELL - 8)
+}
+const THING_CELL: i32 = 76;
+/// How far down the iconified windows start (the things above them).
+fn things_h() -> i32 {
+    if DESK_ICONS_ON.load(Ordering::Relaxed) {
+        THING_CELL * DESK_THINGS.len() as i32
+    } else {
+        0
+    }
+}
+fn things_area() -> Rect {
+    (0, desk_top(), 92, 12 + THING_CELL * DESK_THINGS.len() as i32)
+}
+/// The thing under the point, if the things are on the desk.
+fn thing_hit((px, py): (i32, i32)) -> Option<usize> {
+    if !DESK_ICONS_ON.load(Ordering::Relaxed) {
+        return None;
+    }
+    (0..DESK_THINGS.len()).find(|&k| {
+        let (x, y, w, h) = thing_at(k);
+        (x..x + w).contains(&px) && (y..y + h).contains(&py)
+    })
+}
+fn draw_desk_things(s: &Screen, lit: Option<usize>) {
+    if !DESK_ICONS_ON.load(Ordering::Relaxed) {
+        return;
+    }
+    for (k, ((sr, en), _)) in DESK_THINGS.iter().enumerate() {
+        let (x, y, w, _) = thing_at(k);
+        let (bx, by) = (x + (w - 48) / 2, y + 4);
+        let on = lit == Some(k);
+        let edge = if on { pal().accent } else { pal().ink };
+        if k < 2 {
+            // A disk: a flat box with a slot and a light.
+            s.rect(bx, by + 12, 48, 28, pal().tile);
+            s.frame(bx, by + 12, 48, 28, edge);
+            s.rect(bx + 6, by + 30, 24, 3, pal().muted);
+            s.rect(bx + 38, by + 30, 4, 3, if k == 0 { 0x2EB82E } else { 0x3399FF });
+        } else {
+            // The Bin: a pail with a lid and three ribs.
+            s.rect(bx + 6, by + 2, 36, 5, edge);
+            s.rect(bx + 20, by - 1, 8, 3, edge);
+            s.rect(bx + 9, by + 9, 30, 34, pal().tile);
+            s.frame(bx + 9, by + 9, 30, 34, edge);
+            for r in 0..3 {
+                s.rect(bx + 15 + 7 * r, by + 13, 2, 26, pal().muted);
+            }
+        }
+        let t = lang::pick_one(sr, en);
+        let n = t.as_str().chars().count() as i32;
+        let tx = x + (w - n * 8) / 2;
+        if on {
+            s.rect(tx - 2, by + 48, n * 8 + 4, 14, pal().accent);
+        }
+        s.text(tx, by + 49, t.as_str(), 1, if on { pal().page } else { pal().ink });
+    }
 }
 
 /// The iconified windows as icons (step 228): a small copy of the window's
@@ -2978,6 +6789,10 @@ fn draw_icons(s: &Screen, windows: &[Option<Window>], lit: Option<u32>) {
 /// The close box: a square with an X at the right end of a title bar, and
 /// the square around it that takes the click.
 fn close_dot(w: i32) -> (i32, i32) {
+    // First Desk: the close box at the left end, as on the classic desks.
+    if first_desk() {
+        return (16, 14);
+    }
     (w - 16, 14)
 }
 /// The minimize box: a square with a bar at its bottom, left of the close
@@ -3005,10 +6820,110 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
         s.frame(x + k, y + k, w - 2 * k, wh - 2 * k, pal().line);
     }
     bevel(s, (x + pal().border, y + pal().border), (w - 2 * pal().border, wh - 2 * pal().border));
-    if pal().title != pal().window {
-        // Grey Office: the navy title bar, inside the edges.
+    if pal().title != pal().window || pal().title2.is_some() {
+        // Grey Office: the navy title bar, inside the edges; Ambient,
+        // AmigaOS 4 and Grey Office 2000 fade it from left to right.
         let b = pal().border + if pal().bevel { 2 } else { 0 };
-        s.rect(x + b, y + b, w - 2 * b, TITLE_H - b, pal().title);
+        match pal().title2 {
+            Some(to) => {
+                let tw = (w - 2 * b).max(1);
+                for k in 0..tw {
+                    s.rect(x + b + k, y + b, 1, TITLE_H - b, mix(pal().title, to, k, tw));
+                }
+            }
+            None => s.rect(x + b, y + b, w - 2 * b, TITLE_H - b, pal().title),
+        }
+    }
+    if LOOK.load(Ordering::Relaxed) == 5 {
+        // Clear Grey (step 319): the Clearlooks title bar, light at the top
+        // and a shade darker below, with the soft green-grey line of its
+        // selection under it. Inspired by: Clearlooks (GNOME 2, 2005).
+        for r in 1..TITLE_H {
+            s.rect(x + 1, y + r, w - 2, 1, mix(0xF4F3F1, 0xCFCCC6, r, TITLE_H));
+        }
+        s.rect(x + 1, y + TITLE_H - 2, w - 2, 2, 0x8FA889);
+    }
+    if pal().glass != 0 {
+        // Glass and Frost (steps 317, 321): the desk shows through the
+        // title bar, tinted light or dark; a light sheen on the top half.
+        // With GLASS SOLID (reduced transparency) one steady tint.
+        let b = pal().border;
+        let solid = GLASS_SOLID.load(Ordering::Relaxed);
+        let (tint, k) = if pal().glass == 1 { (0xFFFFFF, 2) } else { (0x101820, 2) };
+        for r in 0..TITLE_H - b {
+            let behind = if solid { pal().title } else { wall_at(y + b + r) };
+            let mut c = mix(behind, tint, k, 3);
+            if r < (TITLE_H - b) / 2 {
+                c = mix(c, 0xFFFFFF, 1, 5);
+            }
+            s.rect(x + b, y + b + r, w - 2 * b, 1, c);
+        }
+    }
+    if candy() {
+        // Candy (step 1408): a gel title bar, shine above, rose below.
+        let b = pal().border;
+        for r in 0..TITLE_H - b {
+            s.rect(x + b, y + b + r, w - 2 * b, 1, gel(pal().title, r, TITLE_H - b));
+        }
+    }
+    if pal().title_pattern {
+        // GEM (step 322, A2): the title bar dotted, the name on white.
+        for r in (3..TITLE_H - 3).step_by(2) {
+            for c in (4 + (r / 2) % 2 * 1..w - 4).step_by(2) {
+                s.put(x + c, y + r, pal().ink);
+            }
+        }
+        let n = title.chars().count() as i32;
+        s.rect(x + 6, y + 4, n * 8 + 8, TITLE_H - 8, pal().page);
+    }
+    if pal().rulers {
+        // Press Desk (step 324): a ruler under the title, one mark a
+        // millimetre (4 pixels at 100 %), longer at 5 and 10.
+        let ry = y + TITLE_H - 7;
+        s.rect(x + 2, ry, w - 4, 6, 0xF4F4F4);
+        let mut k = 0;
+        while 4 * k < w - 8 {
+            let len = if k % 10 == 0 {
+                6
+            } else if k % 5 == 0 {
+                4
+            } else {
+                2
+            };
+            s.rect(x + 4 + 4 * k, ry + 6 - len, 1, len, pal().muted);
+            k += 1;
+        }
+    }
+    if pal().title_lines {
+        // GEOS: thin black lines across the title bar, the name on a white
+        // gap (drawn below).
+        for k in 0..4 {
+            s.rect(x + 4, y + 5 + 3 * k, w - 8, 1, pal().ink);
+        }
+        let n = title.chars().count() as i32;
+        s.rect(x + 6, y + 3, n * 8 + 8, TITLE_H - 6, pal().page);
+    }
+    if first_desk() {
+        // First Desk (step 1012): seven thin black stripes across the title
+        // bar, the name on a white gap in the middle, a white gap round
+        // the close box on the left and round the boxes on the right.
+        for k in 0..7 {
+            s.rect(x + 3, y + 4 + 3 * k, w - 6, 1, pal().ink);
+        }
+        let n = title.chars().count() as i32;
+        let tx = x + (w - n * 8) / 2;
+        s.rect(tx - 6, y + 2, n * 8 + 12, TITLE_H - 4, pal().page);
+        s.rect(x + 6, y + 2, 20, TITLE_H - 4, pal().page);
+        s.rect(x + min_dot(w).0 - 10, y + 2, w - min_dot(w).0 + 4, TITLE_H - 4, pal().page);
+    }
+    if LOOK.load(Ordering::Relaxed) == SPECTRUM_LOOK {
+        // The ZX Spectrum 128's four stripes at the right of the title.
+        for (k, c) in [0xD70000, 0xD7D700, 0x00D700, 0x00D7D7].iter().enumerate() {
+            let sx = x + w - 120 + 9 * k as i32;
+            for r in 0..TITLE_H - 4 {
+                s.rect(sx + (TITLE_H - 4 - r) / 2, y + 2 + r, 8, 1, *c);
+            }
+        }
     }
     // Copper title bars (E34, Custom).
     effects::copper(s, (x + 1, y + 1, w - 2, TITLE_H - 1));
@@ -3017,6 +6932,70 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
     if ice() {
         ql_gadgets(s, (x, y), (w, wh));
         s.text(x + 30, y + 6, title, 1, pal().ink);
+        return;
+    }
+    if kidsoft() {
+        // Kids Soft (step 1410): big round buttons, each with a plain
+        // sign in white: a minus, a square, a cross.
+        let (cx, cy) = close_dot(w);
+        s.disc(x + cx, y + cy, 8, 0xFF6B6B);
+        s.line(x + cx - 3, y + cy - 3, x + cx + 3, y + cy + 3, 2, 0xFFFFFF);
+        s.line(x + cx - 3, y + cy + 3, x + cx + 3, y + cy - 3, 2, 0xFFFFFF);
+        let (mx, my) = min_dot(w);
+        s.disc(x + mx, y + my, 8, 0x4DABF7);
+        s.rect(x + mx - 4, y + my - 1, 9, 3, 0xFFFFFF);
+        let (zx, zy) = zoom_dot(w);
+        s.disc(x + zx, y + zy, 8, 0x51CF66);
+        s.frame(x + zx - 4, y + zy - 4, 9, 9, 0xFFFFFF);
+        s.frame(x + zx - 3, y + zy - 3, 7, 7, 0xFFFFFF);
+        s.text(x + 12, y + 6, title, 1, pal().title_ink);
+        if savers::TRUST.load(Ordering::Relaxed) {
+            let b = pal().border;
+            let kind = FRAME_TRUST.swap(0, Ordering::Relaxed);
+            s.rect(x + b, y + b, 4, TITLE_H - b, savers::trust_colour(kind));
+        }
+        return;
+    }
+    if neon() {
+        // Night Neon (step 1409): the window outlined in its neon colour
+        // with a dim glow inside, the name and three neon rings.
+        let c = neon_of(title);
+        s.frame(x, y, w, wh, c);
+        s.frame(x + 1, y + 1, w - 2, wh - 2, mix(pal().window, c, 1, 3));
+        s.rect(x + 2, y + TITLE_H, w - 4, 1, mix(pal().window, c, 1, 2));
+        let (cx, cy) = close_dot(w);
+        s.ring(x + cx, y + cy, 6, NEON_COLOURS[0]);
+        s.line(x + cx - 2, y + cy - 2, x + cx + 2, y + cy + 2, 1, NEON_COLOURS[0]);
+        s.line(x + cx - 2, y + cy + 2, x + cx + 2, y + cy - 2, 1, NEON_COLOURS[0]);
+        let (mx, my) = min_dot(w);
+        s.ring(x + mx, y + my, 6, NEON_COLOURS[1]);
+        s.rect(x + mx - 2, y + my + 1, 5, 1, NEON_COLOURS[1]);
+        let (zx, zy) = zoom_dot(w);
+        s.ring(x + zx, y + zy, 6, NEON_COLOURS[3]);
+        s.frame(x + zx - 2, y + zy - 2, 5, 5, NEON_COLOURS[3]);
+        s.text(x + 10, y + 6, title, 1, c);
+        if savers::TRUST.load(Ordering::Relaxed) {
+            let b = pal().border;
+            let kind = FRAME_TRUST.swap(0, Ordering::Relaxed);
+            s.rect(x + b, y + b, 4, TITLE_H - b, savers::trust_colour(kind));
+        }
+        return;
+    }
+    if candy() {
+        // Round gel title buttons: rose closes, pistachio minimizes, honey
+        // makes it as big as it gets.
+        let (cx, cy) = close_dot(w);
+        gel_ball(s, (x + cx, y + cy), 0xE04A7A);
+        let (mx, my) = min_dot(w);
+        gel_ball(s, (x + mx, y + my), 0x8CC474);
+        let (zx, zy) = zoom_dot(w);
+        gel_ball(s, (x + zx, y + zy), 0xF0B44C);
+        s.text(x + 10, y + 6, title, 1, pal().title_ink);
+        if savers::TRUST.load(Ordering::Relaxed) {
+            let b = pal().border;
+            let kind = FRAME_TRUST.swap(0, Ordering::Relaxed);
+            s.rect(x + b, y + b, 4, TITLE_H - b, savers::trust_colour(kind));
+        }
         return;
     }
     let (cx, cy) = close_dot(w);
@@ -3029,8 +7008,25 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
     s.frame(x + mx - 6, y + my - 6, 13, 13, pal().line);
     s.rect(x + mx - 4, y + my + 2, 9, 3, pal().line);
     max_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
-    s.text(x + 10, y + 6, title, 1, pal().title_ink);
+    if first_desk() {
+        // The name in the middle of the stripes.
+        let n = title.chars().count() as i32;
+        s.text(x + (w - n * 8) / 2, y + 6, title, 1, pal().title_ink);
+    } else {
+        s.text(x + 10, y + 6, title, 1, pal().title_ink);
+    }
+    // Trust colours (step 359): whose window it is, as a stripe on the
+    // left of the title bar.
+    if savers::TRUST.load(Ordering::Relaxed) {
+        let b = pal().border;
+        let kind = FRAME_TRUST.swap(0, Ordering::Relaxed);
+        s.rect(x + b, y + b, 4, TITLE_H - b, savers::trust_colour(kind));
+    }
 }
+
+/// Whose the next frame is (step 359): 0 the system's own windows, 1 a
+/// program's, 2 from outside (the Linux box); set just before `frame`.
+static FRAME_TRUST: core::sync::atomic::AtomicU8 = core::sync::atomic::AtomicU8::new(0);
 
 /// Grey Office's raised 3D edge (step 145): white on the top and left,
 /// grey on the bottom and right, two pixels, as NT 4.0's windows.
@@ -3144,7 +7140,7 @@ fn show_page(desk: &mut Desk, page: u8) -> Option<Rect> {
     KIT_PAGE.store(page == 3, Ordering::Relaxed);
     REAPER_PAGE.store(page == 4, Ordering::Relaxed);
     EXTRA_PAGE.store(0, Ordering::Relaxed);
-    caretaker::PAGE.store(0, Ordering::Relaxed);
+    MORE_PAGE.store(0, Ordering::Relaxed);
     caretaker::PAGE.store(0, Ordering::Relaxed);
     desk.welcome()
 }
@@ -3355,14 +7351,82 @@ fn one_side(sr: &str, en: &str) -> lang::Txt {
 }
 
 /// The look chooser's rows (step 438).
-const LOOKS_ROW: i32 = 26;
+const LOOKS_ROW: i32 = 22;
 fn looks_top(y: i32) -> i32 {
     y + 64
 }
 /// Neo DOS's word for each look, for `SETENV SAVE look`.
-const LOOK_WORDS: [&str; LOOKS as usize] = ["silver", "ice", "roots", "ice8", "office", "mate", "srbija", "contrast"];
+const LOOK_WORDS: [&str; LOOKS as usize] = [
+    "silver",
+    "ice",
+    "roots",
+    "ice8",
+    "office",
+    "mate",
+    "srbija",
+    "contrast",
+    "ambient",
+    "os4",
+    "workbench",
+    "aros",
+    "gold",
+    "geos",
+    "spectrum",
+    "symbos",
+    "office2000",
+    "glass",
+    "retro",
+    "softdock",
+    "frost",
+    "gem",
+    "mint",
+    "pressdesk",
+    "lilac",
+    "turbo",
+    "nightcat",
+    "starke",
+    "bright",
+    "firstdesk",
+    "candy",
+    "neon",
+    "kidsoft",
+];
 /// The order the chooser lists the looks in (as Win+L goes round).
-const LOOK_ORDER: [u64; LOOKS as usize] = [0, 1, 3, 2, 4, 5, SRBIJA_LOOK, CONTRAST_LOOK];
+const LOOK_ORDER: [u64; LOOKS as usize] = [
+    0,
+    1,
+    3,
+    2,
+    4,
+    5,
+    SRBIJA_LOOK,
+    CONTRAST_LOOK,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    STARKE_LOOK,
+    BRIGHT_LOOK,
+    FIRST_DESK_LOOK,
+    CANDY_LOOK,
+    NEON_LOOK,
+    KIDSOFT_LOOK,
+];
 
 /// The Welcome window shows the Neo Kit (step 222): a list of 100 000
 /// rows and tabs.
@@ -3498,7 +7562,7 @@ fn kit_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
         ("Klik na naslov slaže, drugi obrće.", "A click on a title sorts, again reverses."),
         ("Točkić i strelice listaju.", "The wheel and the arrows scroll."),
         ("KIT u Neo DOS-u meri brzinu.", "KIT in Neo DOS times it."),
-        ("Inspirisano: MUI Listview, BeOS.", "Inspired by: MUI Listview, BeOS."),
+        ("Inspirisano: MUI Listview (AmigaOS).", "Inspired by: MUI Listview (AmigaOS)."),
     ];
     let mut ty = r.1 + 8;
     for (sr, en) in lines {
@@ -3525,20 +7589,54 @@ fn looks_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
     lang::draw(s, x + 16, y + 42, ("Klikni, menja se odmah.", "Click, it changes at once."), pal().muted, pal().muted);
     let now = LOOK.load(Ordering::Relaxed);
     for (k, &look) in LOOK_ORDER.iter().enumerate() {
-        let ry = looks_top(y) + LOOKS_ROW * k as i32;
+        let (rx, ry) = look_row_at((x, y), k);
         if look == now {
-            s.rect(x + 12, ry - 3, w - 24, LOOKS_ROW - 2, pal().tile);
+            s.rect(rx - 4, ry - 3, LOOKS_COL - 8, LOOKS_ROW - 2, pal().tile);
         }
-        for (c, colour) in look_swatch(look).iter().enumerate() {
-            s.rect(x + 18 + 14 * c as i32, ry + 1, 12, 14, *colour);
-        }
-        s.frame(x + 17, ry, 43, 16, pal().line);
+        // A live preview of the look (step 309): its desk, a window with
+        // its title bar, border, page and ink.
+        mini_preview(s, (rx, ry), look);
         let (sr, en) = LOOK_NAMES[look as usize];
-        lang::draw(s, x + 72, ry + 2, (sr, en), pal().ink, pal().muted);
+        let name = lang::pick_one(sr, en);
+        s.text(rx + 34, ry + 3, cut(name.as_str(), 12), 1, pal().ink);
         if look == now {
-            s.rect(x + w - 36, ry + 4, 8, 8, pal().accent);
+            s.rect(rx + LOOKS_COL - 22, ry + 5, 6, 6, pal().accent);
         }
     }
+}
+
+/// The chooser's columns: three of nine rows (round 9: 27 looks).
+const LOOKS_COL: i32 = 144;
+const LOOKS_PER_COL: usize = 9;
+fn look_row_at((x, y): (i32, i32), k: usize) -> (i32, i32) {
+    (x + 16 + LOOKS_COL * (k / LOOKS_PER_COL) as i32, looks_top(y) + LOOKS_ROW * (k % LOOKS_PER_COL) as i32)
+}
+
+/// A look drawn small, 30 x 18 (step 309): the desk, and a window on it.
+fn mini_preview(s: &Screen, (x, y): (i32, i32), look: u64) {
+    let p = palette_of(look);
+    let (w, h) = (30, 18);
+    for r in 0..h {
+        s.rect(x, y + r, w, 1, mix(p.wall_top, p.wall_bottom, r, h));
+    }
+    if p.wall_pattern == 2 {
+        s.rect(x + 3, y + 3, w - 6, h - 6, 0xD7D7D7);
+    }
+    let (wx, wy, ww, wh) = (x + 4, y + 3, 23, 13);
+    s.rect(wx, wy, ww, wh, p.window);
+    s.frame(wx, wy, ww, wh, p.line);
+    for k in 0..ww - 2 {
+        let c = match p.title2 {
+            Some(to) => mix(p.title, to, k, ww - 2),
+            None => p.title,
+        };
+        s.rect(wx + 1 + k, wy + 1, 1, 4, c);
+    }
+    s.rect(wx + 2, wy + 6, ww - 4, wh - 8, p.page);
+    s.rect(wx + 4, wy + 8, 10, 1, p.ink);
+    s.rect(wx + 4, wy + 10, 7, 1, p.ink);
+    s.rect(wx + ww - 7, wy + 8, 3, 3, p.accent);
+    s.frame(x, y, w, h, pal().line);
 }
 
 fn sysinfo_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
@@ -3676,6 +7774,14 @@ static COMING_FROM: AtomicU64 = AtomicU64::new(0);
 /// shows the truth. Inspired by: the "Show this at startup" box of the
 /// Windows 95 Welcome screen (1995).
 static TOUR_HIDE: AtomicBool = AtomicBool::new(false);
+/// The Welcome window's box *Ne prikazuj na startu · Do not show at the
+/// start* (the owner's S-178 test, 25 December 2026: "no box to tick so it
+/// does not show, or shows only the first time?"). A click types `TOUR
+/// WELCOME OFF|ON` into Neo DOS (ENVARC:welcome); at the start Neo DOS
+/// tells the desk, and the window closes before it is seen.
+static WELCOME_HIDE: AtomicBool = AtomicBool::new(false);
+/// The first saved state from Neo DOS has come (the start is over).
+static WELCOME_TOLD: AtomicBool = AtomicBool::new(false);
 const TOUR_PAGES: u64 = 6;
 /// Each page: its title, four Serbian lines, four English lines.
 type TourPage = ((&'static str, &'static str), [&'static str; 4], [&'static str; 4]);
@@ -3790,6 +7896,40 @@ fn tour_check(s: &Screen, (x, y): (i32, i32)) {
     };
     lang::draw(s, x + bx + 26, y + by + 5, words, pal().ink, pal().muted);
 }
+/// The Welcome page's *Do not show at the start* box, relative to the
+/// window's top left corner: under Dijana's lines.
+fn welcome_check_at() -> Rect {
+    (20, WIN_H - 32, 300, 24)
+}
+fn welcome_check(s: &Screen, (x, y): (i32, i32)) {
+    let (bx, by, _, _) = welcome_check_at();
+    s.rect(x + bx + 4, y + by + 4, 16, 16, pal().page);
+    s.frame(x + bx + 4, y + by + 4, 16, 16, pal().line);
+    if WELCOME_HIDE.load(Ordering::Relaxed) {
+        s.rect(x + bx + 8, y + by + 8, 8, 8, pal().accent);
+    }
+    let words = if lang::get() == lang::BOTH {
+        ("Ne prikazuj", "Do not show")
+    } else {
+        ("Ne prikazuj na startu", "Do not show at the start")
+    };
+    lang::draw(s, x + bx + 26, y + by + 4, words, pal().ink, pal().muted);
+}
+/// True when the Welcome window shows its own page (no tour, About, Help
+/// or other page in it).
+fn welcome_plain() -> bool {
+    TOUR_PAGE.load(Ordering::Relaxed) == 0
+        && caretaker::PAGE.load(Ordering::Relaxed) == 0
+        && MORE_PAGE.load(Ordering::Relaxed) == 0
+        && EXTRA_PAGE.load(Ordering::Relaxed) == 0
+        && !REAPER_PAGE.load(Ordering::Relaxed)
+        && !SYSINFO_PAGE.load(Ordering::Relaxed)
+        && !RECNIK_PAGE.load(Ordering::Relaxed)
+        && !LOOKS_PAGE.load(Ordering::Relaxed)
+        && !KIT_PAGE.load(Ordering::Relaxed)
+        && !ABOUT_PAGE.load(Ordering::Relaxed)
+        && !HELP_PAGE.load(Ordering::Relaxed)
+}
 fn tour_button(s: &Screen, (x, y): (i32, i32), b: TourButton, sr: &str, en: &str, lit: bool) {
     let (bx, by, bw, bh) = tour_button_at(b);
     let (fill, ink) = if lit { (pal().accent, pal().page) } else { (pal().page, pal().ink) };
@@ -3808,6 +7948,7 @@ fn start_tour(desk: &mut Desk, dog: &mut Dijana) -> Option<Rect> {
     caretaker::PAGE.store(0, Ordering::Relaxed);
     LOOKS_PAGE.store(false, Ordering::Relaxed);
     REAPER_PAGE.store(false, Ordering::Relaxed);
+    MORE_PAGE.store(0, Ordering::Relaxed);
     TOUR_PAGE.store(1, Ordering::Relaxed);
     dog.say("Zdravo! Ja sam Dijana. Kreni sa Dalje.", "Hi! I am Dijana. Start with Next.");
     dog.wake();
@@ -4034,6 +8175,28 @@ fn note_toast(s: &Screen) {
     s.text(x + 12, y + 24, &text[..cut], 1, pal().ink);
 }
 
+/// A new award's card (step 1379), under the notification: the award's
+/// icon in its tier's frame, its name and its short line.
+fn award_at() -> Rect {
+    (desk_w() - 352, desk_top() + 60, 344, 60)
+}
+fn award_card(s: &Screen) {
+    let Some(a) = awards::card() else { return };
+    let (x, y, w, h) = award_at();
+    s.rect(x + 3, y + 3, w, h, mix(pal().wall_bottom, 0, 1, 2));
+    s.rect(x, y, w, h, pal().page);
+    s.frame(x, y, w, h, pal().line);
+    s.rect(x, y, 4, h, a.tier.colour());
+    neo_trophy::draw_icon(&mut awards::ScreenPen(s), a.icon, a.tier, (x + 10, y + 8), 44, true);
+    let mut head = lang::Txt::new();
+    head.push(lang::pick_one("Odličje", "Award").as_str());
+    head.push(" · ");
+    head.push(lang::pick_one(a.tier.name().0, a.tier.name().1).as_str());
+    s.text(x + 62, y + 4, head.as_str(), 1, pal().muted);
+    s.text(x + 62, y + 22, cut(lang::pick_one(a.name.0, a.name.1).as_str(), 34), 1, pal().ink);
+    s.text(x + 62, y + 40, cut(lang::pick_one(a.line.0, a.line.1).as_str(), 34), 1, pal().ink);
+}
+
 /// Help for the whole system (step 366): every topic with its four ways
 /// in; a click on a topic's name shows what to read, the buttons do the
 /// rest (Do it and Open it type the command into Neo DOS, Watch it opens
@@ -4041,6 +8204,11 @@ fn note_toast(s: &Screen) {
 const TOPIC_ROW: i32 = 18;
 fn topics_top(y: i32) -> i32 {
     y + 44
+}
+/// The *This page did not help* button of an open topic (step 369),
+/// relative to the window; `below` is where the topic's text starts.
+fn not_helped_at(below: i32) -> Rect {
+    (WIN_W - 132, below + 14, 116, 17)
 }
 const TOPIC_BUTTONS: [(&str, &str); 3] = [("Uradi", "Do it"), ("Gledaj", "Watch"), ("Otvori", "Open")];
 fn topic_button_x(k: usize) -> i32 {
@@ -4076,9 +8244,15 @@ fn topics_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), open: Option
             s.text(x + 16, below, &words[..cut], 1, pal().ink);
             if cut < words.len() {
                 let rest = words[cut..].trim_start();
-                let end = rest.char_indices().nth(53).map_or(rest.len(), |(k, _)| k);
+                // Room for the *This page did not help* button at the right.
+                let end = rest.char_indices().nth(38).map_or(rest.len(), |(k, _)| k);
                 s.text(x + 16, below + 16, &rest[..end], 1, pal().ink);
             }
+            // Step 369: *This page did not help*, one click, kept by Neo DOS.
+            let (bx, by, bw, bh) = not_helped_at(below - y);
+            s.rect(x + bx, y + by, bw, bh, pal().tile);
+            s.frame(x + bx, y + by, bw, bh, pal().line);
+            s.text(x + bx + 6, y + by + 1, lang::pick_one("Nije pomoglo", "Did not help").as_str(), 1, pal().ink);
         }
         None => {
             s.text(
@@ -4185,6 +8359,14 @@ fn caretaker_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
     if count == 0 {
         s.text(x + 16, y + 90, "TASKS?", 1, pal().muted);
     }
+    let idle = caretaker::IDLE_SHARE.load(Ordering::Relaxed);
+    if idle <= 100 {
+        let (mut sr, mut en) = (lang::Txt::new(), lang::Txt::new());
+        let _ = core::fmt::Write::write_fmt(&mut sr, format_args!("Procesor zauzet: {} %", 100 - idle));
+        let _ = core::fmt::Write::write_fmt(&mut en, format_args!("Processor in use: {} %", 100 - idle));
+        let t = lang::pick(sr.as_str(), en.as_str());
+        s.text(x + 12, y + wh - 26, t.as_str(), 1, pal().ink);
+    }
 }
 
 /// The temperature tab (steps 208 and 209): the number, the limit and the
@@ -4261,6 +8443,185 @@ fn caretaker_heat(s: &Screen, (x, y): (i32, i32), (w, _wh): (i32, i32)) {
     );
 }
 
+/// More pages of the Welcome window (round 8): 1 the pointer editor
+/// (step 371).
+static MORE_PAGE: AtomicU64 = AtomicU64::new(0);
+const POINTER_EDITOR: u64 = 1;
+/// Theme Central (step 439) and the time machine of looks (step 440).
+const THEME_CENTRAL: u64 = 2;
+const TIME_MACHINE: u64 = 3;
+/// Theme Central's rows: the colour (its theme-file key number) and its
+/// name. The look before the first change comes back with *Back*.
+const TC_ROWS: [(u64, &str, &str); 10] = [
+    (0, "Sto gore", "Desk, top"),
+    (1, "Sto dole", "Desk, bottom"),
+    (2, "Prozor", "Window"),
+    (3, "Strana", "Page"),
+    (4, "Mastilo", "Ink"),
+    (5, "Tiho", "Muted"),
+    (6, "Linija", "Line"),
+    (7, "Naglasak", "Accent"),
+    (11, "Naslov", "Title"),
+    (12, "Slova naslova", "Title words"),
+];
+/// Sixteen colours to pick from: greys, Neo's teal, navy, lilac, the
+/// Roots red, gold and green, orange and sand.
+const TC_CHIPS: [u32; 16] = [
+    0x000000, 0x404040, 0x808080, 0xC0C0C0, 0xFFFFFF, 0x1C3236, 0x5A8086, 0x0D6F78, 0x0A246A, 0x3A6EA5, 0x6A4FB0,
+    0xC8102E, 0xF2B705, 0x1E8C3A, 0xFF5A1E, 0xF4E9D2,
+];
+const TC_Y: i32 = 44;
+const TC_ROW: i32 = 17;
+const TC_CHIP_X: i32 = 214;
+/// The look on before Theme Central's first change.
+static TC_BEFORE: AtomicU64 = AtomicU64::new(u64::MAX);
+/// What a click on Theme Central hit.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum TcHit {
+    Chip(usize, usize),
+    Save,
+    Back,
+}
+fn tc_field(p: &Palette, key: u64) -> u32 {
+    match key {
+        0 => p.wall_top,
+        1 => p.wall_bottom,
+        2 => p.window,
+        3 => p.page,
+        4 => p.ink,
+        5 => p.muted,
+        6 => p.line,
+        7 => p.accent,
+        11 => p.title,
+        _ => p.title_ink,
+    }
+}
+
+/// Theme Central (step 439): every colour of the look on now, a click on
+/// a chip changes it live (the look becomes your own), *Save* writes it
+/// as a theme file through Neo DOS, *Back* returns to the look before.
+/// Easy on top; the theme file (step 224) is the power underneath.
+/// Inspired by: the Appearance panel of Mac OS 8 (1997), Kaleidoscope
+/// (Mac, 1990s), the Palette editor of Workbench Preferences (1985).
+fn theme_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
+    frame(s, (x, y), (w, wh), "Centrala tema · Theme Central");
+    s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
+    for (r, (key, sr, en)) in TC_ROWS.iter().enumerate() {
+        let ry = y + TC_Y + r as i32 * TC_ROW;
+        let name = lang::pick_one(sr, en);
+        s.text(x + 16, ry + 2, cut(name.as_str(), 14), 1, pal().ink);
+        s.rect(x + 140, ry, 60, TC_ROW - 3, tc_field(pal(), *key));
+        s.frame(x + 140, ry, 60, TC_ROW - 3, pal().line);
+        for (k, c) in TC_CHIPS.iter().enumerate() {
+            s.rect(x + TC_CHIP_X + 14 * k as i32, ry + 1, 12, TC_ROW - 5, *c);
+        }
+    }
+    for (k, (sr, en)) in [("Sačuvaj", "Save"), ("Natrag", "Back")].iter().enumerate() {
+        let (bx, by, bw, bh) = pe_button_at(k);
+        let lit = k == 0;
+        let (fill, ink) = if lit { (pal().accent, pal().page) } else { (pal().page, pal().ink) };
+        s.rect(x + bx, y + by, bw, bh, fill);
+        s.frame(x + bx, y + by, bw, bh, pal().line);
+        lang::draw(s, x + bx + 8, y + by + 5, (*sr, *en), ink, ink);
+    }
+}
+
+/// The time machine of looks (step 440): the systems by year; a click
+/// turns the desk into that era, every function stays.
+fn era_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
+    frame(s, (x, y), (w, wh), "Vremeplov izgleda · Time machine");
+    s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
+    lang::draw(s, x + 16, y + 42, ("Izaberi godinu.", "Pick a year."), pal().muted, pal().muted);
+    let now = LOOK.load(Ordering::Relaxed);
+    for (k, (year, look)) in neo_look::ERAS.iter().enumerate() {
+        let (rx, ry) = era_cell((x, y), k);
+        if *look == now {
+            s.rect(rx - 3, ry - 3, LOOKS_COL - 8, LOOKS_ROW - 2, pal().tile);
+        }
+        let mut t = lang::Txt::new();
+        let _ = core::fmt::Write::write_fmt(&mut t, format_args!("{} ", year));
+        let (sr, en) = LOOK_NAMES[*look as usize];
+        t.push(lang::pick_one(sr, en).as_str());
+        s.rect(rx, ry + 2, 8, 8, look_swatch(*look)[1]);
+        s.frame(rx, ry + 2, 8, 8, pal().line);
+        s.text(rx + 12, ry + 2, cut(t.as_str(), 16), 1, pal().ink);
+    }
+}
+/// Eight rows of three columns, from the top left.
+fn era_cell((x, y): (i32, i32), k: usize) -> (i32, i32) {
+    (x + 16 + LOOKS_COL * (k / 8) as i32, y + 64 + LOOKS_ROW * (k % 8) as i32)
+}
+/// The editor's grid: its top left corner in the window and a cell's size.
+const PE_X: i32 = 20;
+const PE_Y: i32 = 46;
+const PE_CELL: i32 = 10;
+/// Its two buttons: Save and the drawn arrow back.
+fn pe_button_at(k: usize) -> Rect {
+    (WIN_W - 16 - 132 * (2 - k as i32), WIN_H - 42, 124, 26)
+}
+/// What a click on the editor hit.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum PeHit {
+    Cell(usize, usize),
+    Save,
+    Reset,
+}
+
+/// The pointer editor (step 371): the grid, the pointer at 1x, 2x and 3x
+/// on the page and on the desk's colour, Save and Reset.
+/// Inspired by: the pointer editor of Workbench Preferences (Amiga, 1985).
+fn pointer_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
+    frame(s, (x, y), (w, wh), "Uređivač pokazivača · Pointer editor");
+    s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
+    let (body, edge) = pointer_colours();
+    for r in 0..19 {
+        for c in 0..12 {
+            let (cx, cy) = (x + PE_X + c as i32 * PE_CELL, y + PE_Y + r as i32 * PE_CELL);
+            let fill = match arrow_cell(false, r, c) {
+                b'#' => edge,
+                b'o' => body,
+                _ => mix(pal().page, pal().line, 1, 4),
+            };
+            s.rect(cx, cy, PE_CELL - 1, PE_CELL - 1, fill);
+        }
+    }
+    s.frame(x + PE_X - 1, y + PE_Y - 1, 12 * PE_CELL + 1, 19 * PE_CELL + 1, pal().line);
+    // The previews: 1x and 2x on the page, 3x on the desk's colour.
+    let draw_at = |ox: i32, oy: i32, k: i32| {
+        for r in 0..19 {
+            for c in 0..12 {
+                match arrow_cell(false, r, c) {
+                    b'#' => s.rect(ox + c as i32 * k, oy + r as i32 * k, k, k, edge),
+                    b'o' => s.rect(ox + c as i32 * k, oy + r as i32 * k, k, k, body),
+                    _ => {}
+                }
+            }
+        }
+    };
+    let px = x + 170;
+    lang::draw(s, px, y + 44, ("Klik: prazno, ivica, telo.", "Click: clear, edge, body."), pal().muted, pal().muted);
+    draw_at(px, y + 66, 1);
+    draw_at(px + 24, y + 66, 2);
+    s.rect(px + 64, y + 62, 48, 66, pal().wall_top);
+    draw_at(px + 70, y + 66, 3);
+    lang::draw(
+        s,
+        px,
+        y + 140,
+        ("Boje prate izgled (POINTER THEME).", "Colours follow the look (POINTER THEME)."),
+        pal().muted,
+        pal().muted,
+    );
+    for (k, (sr, en)) in [("Sačuvaj", "Save"), ("Strelica", "Arrow")].iter().enumerate() {
+        let (bx, by, bw, bh) = pe_button_at(k);
+        let lit = k == 0;
+        let (fill, ink) = if lit { (pal().accent, pal().page) } else { (pal().page, pal().ink) };
+        s.rect(x + bx, y + by, bw, bh, fill);
+        s.frame(x + bx, y + by, bw, bh, pal().line);
+        lang::draw(s, x + bx + 8, y + by + 5, (*sr, *en), ink, ink);
+    }
+}
+
 fn welcome(s: &Screen, (x, y): (i32, i32)) {
     let (w, wh) = (WIN_W, WIN_H);
     let page = TOUR_PAGE.load(Ordering::Relaxed);
@@ -4269,6 +8630,12 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
     }
     if caretaker::PAGE.load(Ordering::Relaxed) != 0 {
         return caretaker_page(s, (x, y), (w, wh));
+    }
+    match MORE_PAGE.load(Ordering::Relaxed) {
+        POINTER_EDITOR => return pointer_page(s, (x, y), (w, wh)),
+        THEME_CENTRAL => return theme_page(s, (x, y), (w, wh)),
+        TIME_MACHINE => return era_page(s, (x, y), (w, wh)),
+        _ => {}
     }
     match EXTRA_PAGE.load(Ordering::Relaxed) {
         0 => {}
@@ -4301,17 +8668,19 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
         // the kernel, as the kernel tells them (the same lines as VER).
         frame(s, (x, y), (w, wh), "O sistemu · About");
         s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
-        s.sprite(x + 20, y + 52, &dijana::FRAMES[0], dijana::W, &dijana::PALETTE, 1);
+        if let Some((f, palette)) = resident_frame(0) {
+            s.sprite(x + 20, y + 52, f, dijana::W, palette, 1);
+        }
         s.text(x + 96, y + 50, "Neo Boing", 2, pal().accent);
-        s.text(x + 96, y + 78, "Platinum OS Lite", 2, pal().accent);
+        s.text(x + 96, y + 78, "Platinum OS", 2, pal().accent);
         let mut buf = [0u8; 256];
         let n = neo_rt::hardware(FOCUS, neo_rt::HW_VERSION, &mut buf).unwrap_or(0).min(buf.len());
         let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
         let mut row = y + 124;
         for line in text.lines() {
-            // "Neo Boing Platinum OS Lite 0.1-dev (test build D, C, A)": the
+            // "Neo Boing Platinum OS 0.1-dev (test build D, C, A)": the
             // name is above, so from the version on.
-            let line = line.strip_prefix("Neo Boing Platinum OS Lite ").unwrap_or(line);
+            let line = line.strip_prefix("Neo Boing Platinum OS ").unwrap_or(line);
             for part in line.split(" (") {
                 s.text(x + 24, row, part.trim_end_matches(')'), 1, pal().ink);
                 row += 20;
@@ -4351,9 +8720,11 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
     frame(s, (x, y), (w, wh), "Dobrodošli · Welcome");
     s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
     // The logo: Dijana, then the name.
-    s.sprite(x + 20, y + 52, &dijana::FRAMES[0], dijana::W, &dijana::PALETTE, 1);
+    if let Some((f, palette)) = resident_frame(0) {
+        s.sprite(x + 20, y + 52, f, dijana::W, palette, 1);
+    }
     s.text(x + 96, y + 50, "Neo Boing", 2, pal().accent);
-    s.text(x + 96, y + 78, "Platinum OS Lite", 2, pal().accent);
+    s.text(x + 96, y + 78, "Platinum OS", 2, pal().accent);
     // Step 899 (the owner, 18.12.2026): Dijana says hello and how to
     // start, no more words about who drew the window.
     s.text(x + 24, y + 124, "Zdravo! Ja sam Dijana, tvoja Neo drugarica.", 1, pal().ink);
@@ -4361,7 +8732,8 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
     s.text(x + 24, y + 164, "Testiraš? U Neo DOS-u: TESTER KRENI", 1, pal().ink);
     s.text(x + 24, y + 194, "Hi! I am Dijana, your Neo companion.", 1, pal().muted);
     s.text(x + 24, y + 214, "Win key: menu · F1: help · Win+Shift+P: picture", 1, pal().muted);
-    s.rect(x + 24, y + 236, 120, 2, pal().amber);
+    s.rect(x + 24, y + 232, 120, 2, pal().amber);
+    welcome_check(s, (x, y));
 }
 
 fn tx_at() -> i32 {
@@ -4377,6 +8749,11 @@ const TH: i32 = 214;
 
 /// The clock face and the digits under it.
 fn clock(s: &Screen, (h, m, sec): (i32, i32, i32)) {
+    if flip_clock() {
+        s.rect(tx_at() + 1, ty_at() + 26, TW - 2, TH - 27, pal().tile);
+        flip_face(s, (h, m, sec));
+        return;
+    }
     let (cx, cy, r) = (tx_at() + TW / 2, ty_at() + 98, 62);
     s.disc(cx, cy, r, pal().page);
     s.ring(cx, cy, r, pal().ink);
@@ -4420,7 +8797,10 @@ fn dog_at() -> Rect {
 /// Her speech bubble, above and left of her, with its tail; also in front.
 /// What the Neo menu's Help says, one after the other.
 const HELP_TIPS: [(&str, &str); 5] = [
-    ("Win+Tab: sledeći prozor. Win+W: zatvori.", "Win+Tab: next window. Win+W: close."),
+    (
+        "Win+Tab: svi prozori, Alt+Tab: sledeći. Win+W: zatvori.",
+        "Win+Tab: all windows, Alt+Tab: the next. Win+W: close.",
+    ),
     ("Win+H umanji prozor, Win+F ceo ekran.", "Win+H minimizes, Win+F a whole screen."),
     ("Kucaj HELP u Neo DOS-u za komande.", "Type HELP in Neo DOS for the commands."),
     ("Shift+Alt+Alt restartuje, kao na Amigi.", "Shift+Alt+Alt restarts, as on the Amiga."),
@@ -4428,8 +8808,49 @@ const HELP_TIPS: [(&str, &str); 5] = [
 ];
 static HELP_SAID: AtomicU64 = AtomicU64::new(0);
 
+/// The most a speech bubble takes (its area to draw again): the bubble
+/// itself is as wide as its text and wraps long lines, so nothing runs past
+/// its edge (the S-172 test, 23 December 2026: "bre" and "Uf, vruće mi je"
+/// went out of it). Its right edge and bottom stay where they were.
+const BUBBLE_MAX_W: i32 = 480;
+const BUBBLE_MAX_H: i32 = 12 + 12 + 4 * BUBBLE_LINE_H;
+const BUBBLE_LINE_H: i32 = 18;
 fn bubble_at() -> Rect {
-    (dog_x_at() - 200, dog_y_at() - 62, 316, 62)
+    (dog_x_at() + 116 - BUBBLE_MAX_W, dog_y_at() - BUBBLE_MAX_H, BUBBLE_MAX_W, BUBBLE_MAX_H)
+}
+
+/// `text` broken at spaces into lines of at most `max` characters (a word
+/// longer than that gets a line of its own); at most `room` lines go into
+/// `out`, the count is returned.
+fn wrap<'a>(text: &'a str, max: usize, out: &mut [&'a str], room: usize) -> usize {
+    let mut n = 0;
+    let mut rest = text.trim();
+    while !rest.is_empty() && n < room.min(out.len()) {
+        if rest.chars().count() <= max {
+            out[n] = rest;
+            return n + 1;
+        }
+        // The last space within `max` characters, or the first after.
+        let mut cut = None;
+        for (count, (i, c)) in rest.char_indices().enumerate() {
+            if c == ' ' {
+                if count <= max || cut.is_none() {
+                    cut = Some(i);
+                }
+                if count > max {
+                    break;
+                }
+            }
+        }
+        let Some(i) = cut else {
+            out[n] = rest;
+            return n + 1;
+        };
+        out[n] = &rest[..i];
+        n += 1;
+        rest = rest[i..].trim_start();
+    }
+    n
 }
 /// How close the pointer comes before she sniffs at it.
 const SNIFF_REACH: i32 = 48;
@@ -4448,6 +8869,43 @@ enum Mood {
 }
 
 /// The first resident: which animation, which frame, and what she says.
+/// The resident on the Bar (steps 620 to 623): 0 Dijana, 1 the Mangalica
+/// piglet, 2 the Cat, 3 the Chimpanzee, 4 none. Kept by Neo DOS in
+/// `ENVARC:resident` (`RESIDENT <name>`, View › Resident).
+/// Inspired by: Neko (Mac, 1989), the Office Assistants (1997), without
+/// their ads or data: ours only live on the desk.
+static RESIDENT: AtomicU64 = AtomicU64::new(0);
+/// A frame of the resident now: its pixels and colours; None with no
+/// resident.
+fn resident_frame(frame: usize) -> Option<(&'static [u8], &'static [u32])> {
+    use neo_gfx::residents;
+    let r = match RESIDENT.load(Ordering::Relaxed) {
+        0 => return Some((&dijana::FRAMES[frame][..], &dijana::PALETTE[..])),
+        1 => &residents::PIGLET,
+        2 => &residents::CAT,
+        3 => &residents::CHIMP,
+        _ => return None,
+    };
+    Some((&r.frames[frame % 12][..], r.palette))
+}
+/// The logo follows the resident (step 624): its head on the Bar's Neo
+/// button; with none, the NB monogram.
+fn resident_head(s: &Screen, (x, y): (i32, i32)) {
+    use neo_gfx::residents;
+    let r = match RESIDENT.load(Ordering::Relaxed) {
+        0 => return s.sprite(x, y, &dijana::HEAD, dijana::HEAD_W, &dijana::PALETTE, 1),
+        1 => &residents::PIGLET,
+        2 => &residents::CAT,
+        3 => &residents::CHIMP,
+        _ => {
+            s.rect(x + 2, y + 2, 24, 18, pal().accent);
+            s.text(x + 6, y + 7, "NB", 1, pal().page);
+            return;
+        }
+    };
+    s.sprite(x, y, r.head, dijana::HEAD_W, r.palette, 1);
+}
+
 struct Dijana {
     mood: Mood,
     frame: usize,
@@ -4460,14 +8918,26 @@ struct Dijana {
     /// Two lines (Serbian, English) and how long they stay.
     says: Option<(&'static str, &'static str)>,
     say_ms: i32,
+    /// What she was to say while the desk was locked (step 768): kept
+    /// out of sight and said once it is open.
+    held: Option<(&'static str, &'static str)>,
     /// Woken by Help or the Neo menu: she sniffs about this long.
     awake_ms: i32,
 }
 
 impl Dijana {
     fn new() -> Dijana {
-        let mut d =
-            Dijana { mood: Mood::Idle, frame: 0, step: 1, left_ms: 0, still_ms: 0, says: None, say_ms: 0, awake_ms: 0 };
+        let mut d = Dijana {
+            mood: Mood::Idle,
+            frame: 0,
+            step: 1,
+            left_ms: 0,
+            still_ms: 0,
+            says: None,
+            say_ms: 0,
+            held: None,
+            awake_ms: 0,
+        };
         d.set(Mood::Idle);
         // She speaks up by herself at start-up.
         d.say("Zdravo! Ja sam Dijana.", "Hello! I'm Dijana. Welcome.");
@@ -4499,6 +8969,12 @@ impl Dijana {
     }
 
     fn say(&mut self, sr: &'static str, en: &'static str) {
+        if LOCK_ON.load(Ordering::Relaxed) {
+            // Hidden on the lock screen (step 768): only how many wait.
+            self.held = Some((sr, en));
+            LOCK_HELD.fetch_add(1, Ordering::Relaxed);
+            return;
+        }
         self.says = Some((sr, en));
         self.say_ms = SAY_MS;
     }
@@ -4527,6 +9003,15 @@ impl Dijana {
         if self.mood != Mood::Sleep && self.still_ms >= SLEEP_AFTER_MS {
             self.set(Mood::Sleep);
             dirty = Some(dog_at());
+        }
+        if !LOCK_ON.load(Ordering::Relaxed) {
+            if let Some(said) = self.held.take() {
+                // The desk is open: what waited is said now.
+                LOCK_HELD.store(0, Ordering::Relaxed);
+                self.says = Some(said);
+                self.say_ms = SAY_MS;
+                dirty = Some(union(dirty.unwrap_or(bubble_at()), bubble_at()));
+            }
         }
         if self.says.is_some() {
             self.say_ms -= ms;
@@ -4616,16 +9101,50 @@ impl Dijana {
     }
 
     fn draw(&self, s: &Screen) {
-        let f = &dijana::FRAMES[self.frame];
         // She nods to the beat while the Gramophone plays (step 384).
         let y = dog_y_at() + self.nod();
-        s.sprite(dog_x_at(), y, f, dijana::W, &dijana::PALETTE, DOG_SCALE);
-        roots::dijana_over(s, (dog_x_at(), y), self.frame);
-        let off = neo_gfx::dijana_roots::OFFSET;
-        srbija::dijana_over(s, (dog_x_at(), y), off[self.frame % off.len()]);
+        // The resident picked (steps 620 to 623): Dijana, the piglet, the
+        // Cat or the Chimpanzee, in the same frames; none shows only her
+        // words.
+        if let Some((f, palette)) = resident_frame(self.frame) {
+            s.sprite(dog_x_at(), y, f, dijana::W, palette, DOG_SCALE);
+        }
+        if RESIDENT.load(Ordering::Relaxed) == 0 {
+            roots::dijana_over(s, (dog_x_at(), y), self.frame);
+            let off = neo_gfx::dijana_roots::OFFSET;
+            srbija::dijana_over(s, (dog_x_at(), y), off[self.frame % off.len()]);
+        }
         if let Some((sr, en)) = self.says {
-            let (bx, by, bw, bh) = bubble_at();
-            let body = bh - 12;
+            let (mx, my, mw, mh) = bubble_at();
+            let max = ((mw - 20) / 8) as usize;
+            let one = lang::one(sr, en);
+            // Up to four lines: one language wrapped, or Serbian (ink) over
+            // English (muted), two lines each.
+            let mut lines: [(&str, bool); 4] = [("", false); 4];
+            let mut n = 0;
+            let mut part = [""; 4];
+            match &one {
+                Some(t) => {
+                    let k = wrap(t.as_str(), max, &mut part, 4);
+                    for &l in &part[..k] {
+                        lines[n] = (l, false);
+                        n += 1;
+                    }
+                }
+                None => {
+                    for (text, muted) in [(sr, false), (en, true)] {
+                        let k = wrap(text, max, &mut part, 2);
+                        for &l in &part[..k] {
+                            lines[n] = (l, muted);
+                            n += 1;
+                        }
+                    }
+                }
+            }
+            let widest = lines[..n].iter().map(|(l, _)| l.chars().count() as i32).max().unwrap_or(0);
+            let bw = (widest * 8 + 20).clamp(140, mw);
+            let body = n as i32 * BUBBLE_LINE_H + 12;
+            let (bx, by) = (mx + mw - bw, my + mh - body - 12);
             s.rect(bx, by, bw, body, pal().page);
             s.frame(bx, by, bw, body, pal().ink);
             // The tail points down to her head.
@@ -4634,14 +9153,9 @@ impl Dijana {
                 s.put(bx + bw - 60 + d, by + body - 1 + d, pal().ink);
                 s.put(bx + bw - 48, by + body - 1 + d, pal().ink);
             }
-            match lang::one(sr, en) {
-                Some(one) => {
-                    s.text(bx + 10, by + 16, one.as_str(), 1, pal().ink);
-                }
-                None => {
-                    s.text(bx + 10, by + 6, sr, 1, pal().ink);
-                    s.text(bx + 10, by + 26, en, 1, pal().muted);
-                }
+            for (k, (l, muted)) in lines[..n].iter().enumerate() {
+                let ink = if *muted { pal().muted } else { pal().ink };
+                s.text(bx + 10, by + 6 + k as i32 * BUBBLE_LINE_H, l, 1, ink);
             }
         }
     }
@@ -4681,6 +9195,8 @@ struct Desk {
     last_title: Option<(u32, u32)>,
     /// The icon clicked last and when (step 228), for the double click.
     last_icon: Option<(u32, u32)>,
+    /// The desk thing clicked last and when (step 1411), for a double click.
+    last_thing: Option<(usize, u32)>,
     /// The last press on a window's button on the Bar, the same way, so a
     /// double click there works as one on the title bar.
     last_bar: Option<(u32, u32)>,
@@ -4700,6 +9216,16 @@ impl Desk {
     }
 
     /// Neo DOS's window (the terminal's), if it is on the desk.
+    /// Neo DOS in front with `cmd` typed on a fresh line (Ctrl+X first),
+    /// as a menu item does; the area to draw again.
+    fn run_dos(&mut self, cmd: &str) -> Option<Rect> {
+        let r = self.neodos().and_then(|i| self.bring_back(i));
+        for b in core::iter::once(0x18).chain(cmd.bytes()).chain(core::iter::once(b'\r')) {
+            let _ = neo_rt::type_to_console(FOCUS, b);
+        }
+        r
+    }
+
     fn neodos(&self) -> Option<usize> {
         self.windows.iter().position(|w| w.is_some_and(|w| w.content.is_some() && w.title.starts_with(b"Neo DOS")))
     }
@@ -4757,6 +9283,18 @@ impl Desk {
         })
     }
 
+    /// A click on *This page did not help* (step 369): the open topic.
+    fn not_helped_click(&self, (px, py): (i32, i32)) -> Option<usize> {
+        let open = EXTRA_PAGE.load(Ordering::Relaxed);
+        if open < 3 || TOUR_PAGE.load(Ordering::Relaxed) != 0 {
+            return None;
+        }
+        let (x, y) = self.welcome_at((px, py))?;
+        let below = topics_top(0) + TOPIC_ROW * neo_rt::help::TOPICS.len() as i32 + 4;
+        let (bx, by, bw, bh) = not_helped_at(below);
+        ((x + bx..x + bx + bw).contains(&px) && (y + by..y + by + bh).contains(&py)).then_some(open as usize - 3)
+    }
+
     /// A click on Help for the whole system (step 366): the topic and the
     /// button (None for its name: Learn it).
     fn topic_click(&self, (px, py): (i32, i32)) -> Option<(usize, Option<usize>)> {
@@ -4773,6 +9311,20 @@ impl Desk {
     }
 
     /// Whether the point is on the tour's *Do not show again* box.
+    /// Whether the point is on the Welcome page's *Do not show at the
+    /// start* box.
+    fn welcome_check(&self, (px, py): (i32, i32)) -> bool {
+        if !welcome_plain() {
+            return false;
+        }
+        let Some(w) = self.hit((px, py)).and_then(|i| self.windows[i]).filter(|w| w.content.is_none()) else {
+            return false;
+        };
+        let (x, y) = w.at;
+        let (bx, by, bw, bh) = welcome_check_at();
+        (x + bx..x + bx + bw).contains(&px) && (y + by..y + by + bh).contains(&py)
+    }
+
     fn tour_check(&self, (px, py): (i32, i32)) -> bool {
         if TOUR_PAGE.load(Ordering::Relaxed) == 0 {
             return false;
@@ -4829,6 +9381,122 @@ impl Desk {
 
     /// The Welcome window at `p`, when it shows the Neo Kit (step 222):
     /// its top left corner.
+    /// What is under the pointer, for the reader line (step 156): its
+    /// kind and its name, in the desk's language.
+    fn describe(&self, p: (i32, i32), dog_area: Rect) -> lang::Txt {
+        let inside = |(x, y, w, h): Rect| (x..x + w).contains(&p.0) && (y..y + h).contains(&p.1);
+        let mut t = lang::Txt::new();
+        let pair = |t: &mut lang::Txt, sr: &str, en: &str, name: &str| {
+            t.push(lang::pick(sr, en).as_str());
+            if !name.is_empty() {
+                t.push(": ");
+                t.push(name);
+            }
+        };
+        if mbar_on() && p.1 < desk_top() {
+            if let Some(i) = mbar_title_at(p) {
+                let (sr, en) = MBAR[i].0;
+                pair(&mut t, "Meni", "Menu", lang::pick(sr, en).as_str());
+            } else {
+                pair(&mut t, "Traka menija", "Menu bar", "");
+            }
+            return t;
+        }
+        if let Some(i) = self.hit(p) {
+            let w = self.windows[i].unwrap_or_else(|| unreachable!());
+            let name = lang::pick_joined(task_name(&w));
+            let (x, y) = w.at;
+            let ww = w.shown().0;
+            let near = |(cx, cy): (i32, i32)| (p.0 - x - cx).abs() <= 7 && (p.1 - y - cy).abs() <= 7;
+            if near(close_dot(ww)) {
+                pair(&mut t, "Dugme", "Button", lang::pick("Zatvori", "Close").as_str());
+            } else if near(min_dot(ww)) {
+                pair(&mut t, "Dugme", "Button", lang::pick("U Traku", "To the Bar").as_str());
+            } else if near(zoom_dot(ww)) {
+                pair(&mut t, "Dugme", "Button", lang::pick("Najveći", "Full size").as_str());
+            } else if p.1 < y + TITLE_H {
+                pair(&mut t, "Naslov prozora", "Window title", name.as_str());
+            } else {
+                pair(&mut t, "Prozor", "Window", name.as_str());
+            }
+            return t;
+        }
+        if inside(dog_area) {
+            pair(&mut t, "Dijana, stanar", "Dijana, the resident", "");
+        } else if inside(neo_box_at()) {
+            pair(&mut t, "Dugme", "Button", lang::pick("Neo meni", "Neo menu").as_str());
+        } else if inside(time_box_at()) {
+            let (h, m, _) = time().unwrap_or((0, 0, 0));
+            let mut hm = lang::Txt::new();
+            let _ = core::fmt::Write::write_fmt(&mut hm, format_args!("{:02}:{:02}", h, m));
+            pair(&mut t, "Sat", "Clock", hm.as_str());
+        } else if inside(look_box_at()) {
+            let (sr, en) = LOOK_NAMES[next_look() as usize];
+            pair(&mut t, "Sledeći izgled", "Next look", lang::pick(sr, en).as_str());
+        } else if inside(layout_box_at()) {
+            pair(&mut t, "Raspored tastature", "Keyboard layout", "");
+        } else if inside(lang_box_at()) {
+            pair(&mut t, "Jezik", "Language", "");
+        } else if let Some(i) = task_at(&self.windows, p) {
+            let name = self.windows[i].map_or_else(lang::Txt::new, |w| lang::pick_joined(task_name(&w)));
+            pair(&mut t, "Dugme na Traci", "Bar button", name.as_str());
+        } else if inside(calc_at()) {
+            pair(&mut t, "Kalkulator", "Calculator", "");
+        } else if inside(anim::at()) && anim::ON.load(Ordering::Relaxed) {
+            let (sr, en) = anim::name();
+            pair(&mut t, sr, en, "");
+        } else if p.1 >= desk_h() - 40 {
+            pair(&mut t, "Traka", "Bar", "");
+        } else {
+            pair(&mut t, "Radni sto", "Desk", "");
+        }
+        t
+    }
+
+    /// A click in the pointer editor (step 371).
+    fn pointer_click(&self, (px, py): (i32, i32)) -> Option<PeHit> {
+        if MORE_PAGE.load(Ordering::Relaxed) != POINTER_EDITOR || TOUR_PAGE.load(Ordering::Relaxed) != 0 {
+            return None;
+        }
+        let (x, y) = self.welcome_at((px, py))?;
+        let (c, r) = ((px - x - PE_X).div_euclid(PE_CELL), (py - y - PE_Y).div_euclid(PE_CELL));
+        if (0..12).contains(&c) && (0..19).contains(&r) {
+            return Some(PeHit::Cell(r as usize, c as usize));
+        }
+        [PeHit::Save, PeHit::Reset].into_iter().enumerate().find_map(|(k, hit)| {
+            let (bx, by, bw, bh) = pe_button_at(k);
+            ((x + bx..x + bx + bw).contains(&px) && (y + by..y + by + bh).contains(&py)).then_some(hit)
+        })
+    }
+
+    /// A click on Theme Central (step 439).
+    fn theme_click(&self, (px, py): (i32, i32)) -> Option<TcHit> {
+        if MORE_PAGE.load(Ordering::Relaxed) != THEME_CENTRAL || TOUR_PAGE.load(Ordering::Relaxed) != 0 {
+            return None;
+        }
+        let (x, y) = self.welcome_at((px, py))?;
+        let (r, k) = ((py - y - TC_Y).div_euclid(TC_ROW), (px - x - TC_CHIP_X).div_euclid(14));
+        if (0..TC_ROWS.len() as i32).contains(&r) && (0..TC_CHIPS.len() as i32).contains(&k) {
+            return Some(TcHit::Chip(r as usize, k as usize));
+        }
+        [TcHit::Save, TcHit::Back].into_iter().enumerate().find_map(|(k, hit)| {
+            let (bx, by, bw, bh) = pe_button_at(k);
+            ((x + bx..x + bx + bw).contains(&px) && (y + by..y + by + bh).contains(&py)).then_some(hit)
+        })
+    }
+
+    /// A click on the time machine (step 440): the era's look.
+    fn era_click(&self, (px, py): (i32, i32)) -> Option<u64> {
+        if MORE_PAGE.load(Ordering::Relaxed) != TIME_MACHINE || TOUR_PAGE.load(Ordering::Relaxed) != 0 {
+            return None;
+        }
+        let (x, y) = self.welcome_at((px, py))?;
+        let (c, r) = ((px - x - 16).div_euclid(LOOKS_COL), (py - y - 64 + 3).div_euclid(LOOKS_ROW));
+        let k = c * 8 + r;
+        ((0..3).contains(&c) && (0..8).contains(&r) && (0..neo_look::ERAS.len() as i32).contains(&k))
+            .then(|| neo_look::ERAS[k as usize].1)
+    }
+
     fn kit_window(&self, p: (i32, i32)) -> Option<(i32, i32)> {
         if !KIT_PAGE.load(Ordering::Relaxed) {
             return None;
@@ -4872,8 +9540,13 @@ impl Desk {
         }
         let w = self.windows[self.hit((px, py))?].filter(|w| w.content.is_none())?;
         let (x, y) = w.at;
-        let k = (py - looks_top(y) + 3).div_euclid(LOOKS_ROW);
-        ((x + 12..x + WIN_W - 12).contains(&px) && (0..LOOKS as i32).contains(&k)).then(|| LOOK_ORDER[k as usize])
+        let row = (py - looks_top(y) + 3).div_euclid(LOOKS_ROW);
+        let col = (px - x - 12).div_euclid(LOOKS_COL);
+        let k = col * LOOKS_PER_COL as i32 + row;
+        ((x + 12..x + WIN_W - 12).contains(&px)
+            && (0..LOOKS_PER_COL as i32).contains(&row)
+            && (0..LOOKS as i32).contains(&k))
+        .then(|| LOOK_ORDER[k as usize])
     }
 
     /// Whether window `w` is a screen just now.
@@ -4991,19 +9664,78 @@ impl Desk {
     /// Draws everything in `look` from now on (0 Neo Silver, 1 ICE Look,
     /// step 149, 2 Roots, step 382); true if it changed.
     fn set_look(&mut self, look: u64) -> bool {
+        self.set_look_as(look, false)
+    }
+
+    /// Try before you click (step 1419): the look pointed at, or back to
+    /// the one before (None); the area to draw. Nothing is saved.
+    fn preview_look(&mut self, want: Option<u64>) -> Option<Rect> {
+        let from = LOOK_FROM.load(Ordering::Relaxed);
+        match want {
+            Some(l) => {
+                if from == 0 {
+                    let now = LOOK.load(Ordering::Relaxed);
+                    if l == now {
+                        return None;
+                    }
+                    LOOK_FROM.store(now + 1, Ordering::Relaxed);
+                }
+                self.set_look_as(l, true).then(full_at)
+            }
+            None if from != 0 => {
+                LOOK_FROM.store(0, Ordering::Relaxed);
+                self.set_look_as(from - 1, true).then(full_at)
+            }
+            None => None,
+        }
+    }
+
+    /// The look under the pointer (step 1419): a row of the look chooser,
+    /// or a menu item that puts a look on.
+    fn pointed_look(&self, p: (i32, i32)) -> Option<u64> {
+        if let Some(l) = self.look_line(p) {
+            return Some(l);
+        }
+        let pulled = MBAR_OPEN.load(Ordering::Relaxed) as usize;
+        if pulled == 0 {
+            return None;
+        }
+        let t = pulled - 1;
+        let act = if on_sub(t, p) {
+            let k = MBAR_SUB.load(Ordering::Relaxed) as usize;
+            k.checked_sub(1).and_then(|k| mbar_sub_item(t, k, p)).map(|(a, _)| a)
+        } else {
+            match mbar_item(t, p) {
+                Some(MRow::Act(a, _)) => Some(a),
+                _ => None,
+            }
+        };
+        match act? {
+            MAct::Dos(cmd, _) => {
+                let word = cmd.strip_prefix("setenv save look ")?;
+                LOOK_WORDS.iter().position(|w| *w == word).map(|k| k as u64)
+            }
+            _ => None,
+        }
+    }
+
+    /// `set_look`; `quiet` (a preview) leaves out greetings and firsts.
+    fn set_look_as(&mut self, look: u64, quiet: bool) -> bool {
         if LOOK.swap(look, Ordering::Relaxed) == look {
             return false;
         }
         // Ја волим Србију: everything in Cyrillic, and back when it goes.
         lang::force_cyrillic(look == SRBIJA_LOOK);
-        if look == SRBIJA_LOOK {
+        // First Desk writes in its heavy "Neo System" font (step 1012).
+        neo_gfx::set_system_font(look == FIRST_DESK_LOOK);
+        if look == SRBIJA_LOOK && !quiet {
             // Čika Bre raises his šajkača each time the look comes.
             srbija::greet();
         }
         // The Gramophone comes the first time the Roots look does, then
         // stays in every look until it is put away in the Neo menu (the
         // owner's test, 3.12.2026).
-        if look == 2 && !roots::PICKED.swap(true, Ordering::Relaxed) {
+        if look == 2 && !quiet && !roots::PICKED.swap(true, Ordering::Relaxed) {
             roots::SHOWN.store(true, Ordering::Relaxed);
         }
         paint_wall();
@@ -5085,8 +9817,25 @@ impl Desk {
         let front = front(&self.windows);
         match k.to_ascii_lowercase() {
             b'\t' => {
-                // The next window in the Bar's order after the front one,
-                // minimized ones too.
+                // Step 1421: Win+Tab shows all windows; again, the next one.
+                let (order, n) = tasks(&self.windows);
+                if n == 0 {
+                    return None;
+                }
+                let sel = OVERVIEW.load(Ordering::Relaxed);
+                let next = if sel >= 0 {
+                    (sel as usize + 1) % n
+                } else {
+                    OVERVIEWS.fetch_add(1, Ordering::Relaxed);
+                    front.and_then(|f| order[..n].iter().position(|&i| i == f)).map_or(0, |k| (k + 1) % n)
+                };
+                OVERVIEW.store(next as i32, Ordering::Relaxed);
+                Some(full_at())
+            }
+            0x15 => {
+                OVERVIEW.store(-1, Ordering::Relaxed);
+                // Alt+Tab: the quick switch, the next window in the Bar's
+                // order after the front one, minimized ones too.
                 let (order, n) = tasks(&self.windows);
                 if n == 0 {
                     return None;
@@ -5124,13 +9873,170 @@ impl Desk {
             }
             b'm' => self.screen_to(None),
             b'n' => self.screen_to(Some(false)),
+            // In the view of all windows (step 1421): the arrows choose,
+            // Enter brings the lit one forward, the Win key alone closes.
+            0x11..=0x14 if overview_open() => {
+                let (_, n) = tasks(&self.windows);
+                let cols = overview_cols(n);
+                let sel = OVERVIEW.load(Ordering::Relaxed) as usize;
+                let to = match k {
+                    0x11 => sel.checked_sub(cols).unwrap_or(sel),
+                    0x12 if sel + cols < n => sel + cols,
+                    0x13 => sel.saturating_sub(1),
+                    0x14 if sel + 1 < n => sel + 1,
+                    _ => sel,
+                };
+                OVERVIEW.store(to as i32, Ordering::Relaxed);
+                Some(full_at())
+            }
+            b'\r' | b'\n' if overview_open() => self.overview_pick(None),
+            0x1E if overview_open() => {
+                OVERVIEW.store(-1, Ordering::Relaxed);
+                Some(full_at())
+            }
+            // Win+arrows (step 1420): halves, the whole desk, back; from a
+            // half, Up and Down make its quarter.
+            0x11..=0x14 => {
+                let f = self.front_program()?;
+                let side = snap_side(self.windows[f]?, k);
+                self.snap_key(f, side)
+            }
             _ => None,
         }
+    }
+
+    /// Closes the view of all windows (step 1421) and brings forward the
+    /// lit window, or the one clicked at `at` (a click elsewhere only
+    /// closes it).
+    fn overview_pick(&mut self, at: Option<(i32, i32)>) -> Option<Rect> {
+        let sel = OVERVIEW.swap(-1, Ordering::Relaxed);
+        let (order, n) = tasks(&self.windows);
+        let k = match at {
+            Some((px, py)) => (0..n).find(|&k| {
+                let (x, y, w, h) = overview_cell(k, n);
+                (x..x + w).contains(&px) && (y..y + h).contains(&py)
+            }),
+            None => (sel >= 0 && (sel as usize) < n).then_some(sel as usize),
+        };
+        let mut area = full_at();
+        if let Some(k) = k {
+            if let Some(r) = self.bring_back(order[k]) {
+                area = union(area, r);
+            }
+        }
+        Some(area)
+    }
+
+    /// WINDOWS ALL from Neo DOS (step 1421): opens the view, or closes it.
+    fn overview_cmd(&mut self, open: bool) -> Option<Rect> {
+        if !open {
+            OVERVIEW.store(-1, Ordering::Relaxed);
+            return Some(full_at());
+        }
+        if overview_open() {
+            return None;
+        }
+        self.key(b'\t')
+    }
+
+    /// One Snap step for window `f`: 1 to 3 and 5 to 8 as `snap`, 4 back.
+    fn snap_key(&mut self, f: usize, side: u64) -> Option<Rect> {
+        SNAPS.fetch_add(1, Ordering::Relaxed);
+        match side {
+            4 => {
+                self.windows[f]?.restore?;
+                Some(self.zoom(f))
+            }
+            3 => {
+                if self.windows[f]?.restore.is_some() {
+                    // From a half or a quarter: back first, then the whole.
+                    let a = self.zoom(f);
+                    return Some(union(a, self.zoom(f)));
+                }
+                Some(self.zoom(f))
+            }
+            s => self.snap(f, s),
+        }
+    }
+
+    /// WINDOW SNAP (step 1420): 1 to 8 for the window in front (Neo DOS
+    /// itself when it is in front), 10 to 13 a layout.
+    fn snap_cmd(&mut self, what: u64) -> Option<Rect> {
+        if what >= 10 {
+            return self.layout(what);
+        }
+        let f = self.front_program()?;
+        self.snap_key(f, what)
+    }
+
+    /// The program window nearest the front (not the welcome window, an
+    /// icon or a widget): the one Snap moves (step 1420).
+    fn front_program(&self) -> Option<usize> {
+        (0..MAX_WINDOWS)
+            .rev()
+            .find(|&i| self.windows[i].is_some_and(|w| w.content.is_some() && !w.hidden && !w.icon && !w.widget))
+    }
+
+    /// A layout (step 1420) for the windows in front: 10 two side by side,
+    /// 11 three columns, 12 one large and two small, 13 four quarters.
+    fn layout(&mut self, kind: u64) -> Option<Rect> {
+        let want = match kind {
+            10 => 2,
+            11 | 12 => 3,
+            13 => 4,
+            _ => return None,
+        };
+        // The front windows that are programs' and shown, front first.
+        let mut picked = [0usize; 4];
+        let mut n = 0;
+        for i in (0..MAX_WINDOWS).rev() {
+            if n == want {
+                break;
+            }
+            if let Some(w) = self.windows[i] {
+                if w.content.is_some() && !w.hidden && !w.icon && !w.widget {
+                    picked[n] = i;
+                    n += 1;
+                }
+            }
+        }
+        if n == 0 {
+            return None;
+        }
+        let (dw, top) = (desk_w(), desk_top());
+        let h = desk_h() - 41 - top - 2;
+        let rects: [Rect; 4] = match kind {
+            10 => [(0, top, dw / 2, h), (dw / 2, top, dw - dw / 2, h), (0, 0, 0, 0), (0, 0, 0, 0)],
+            11 => [(0, top, dw / 3, h), (dw / 3, top, dw / 3, h), (2 * dw / 3, top, dw - 2 * dw / 3, h), (0, 0, 0, 0)],
+            12 => [
+                (0, top, dw * 2 / 3, h),
+                (dw * 2 / 3, top, dw - dw * 2 / 3, h / 2),
+                (dw * 2 / 3, top + h / 2, dw - dw * 2 / 3, h - h / 2),
+                (0, 0, 0, 0),
+            ],
+            _ => [
+                (0, top, dw / 2, h / 2),
+                (dw / 2, top, dw - dw / 2, h / 2),
+                (0, top + h / 2, dw / 2, h - h / 2),
+                (dw / 2, top + h / 2, dw - dw / 2, h - h / 2),
+            ],
+        };
+        let mut area: Option<Rect> = None;
+        for k in 0..n {
+            if let Some(r) = self.place(picked[k], rects[k]) {
+                area = Some(area.map_or(r, |a| union(a, r)));
+            }
+        }
+        SNAPS.fetch_add(1, Ordering::Relaxed);
+        area
     }
 
     /// Window `i` to the front with the keys; a minimized one slides out
     /// of its button first (step 129). A screen comes to the front.
     fn bring_back(&mut self, i: usize) -> Option<Rect> {
+        if Some(i) == self.neodos() {
+            DOS_PARKED.store(false, Ordering::Relaxed);
+        }
         if let Some(w) = self.windows[i].as_mut().filter(|w| w.icon) {
             w.icon = false;
             DIRTY_ICONS.store(true, Ordering::Relaxed);
@@ -5179,6 +10085,18 @@ impl Desk {
             });
         SIZE_POINTER.store(over_edge, Ordering::Relaxed);
         self.buttons = buttons;
+        if overview_open() {
+            // The view of all windows takes the clicks (step 1421).
+            return if pressed & 1 != 0 { self.overview_pick(Some((px, py))) } else { None };
+        }
+        if pressed & 1 != 0 && strip_colour().is_some() && (desk_top()..desk_top() + STRIP_H + 2).contains(&py) {
+            // The status strip (step 1424): Neo DOS says why.
+            let r = self.neodos().and_then(|i| self.bring_back(i));
+            for b in core::iter::once(0x18).chain(*b"lights\r") {
+                let _ = neo_rt::type_to_console(FOCUS, b);
+            }
+            return r;
+        }
         let (bx, by, bw, bh) = look_box_at();
         if pressed & 1 != 0 && (bx..bx + bw).contains(&px) && (by..by + bh).contains(&py) {
             // The look button: the next look, at once (step 151).
@@ -5272,6 +10190,18 @@ impl Desk {
                 self.last_icon = Some((seq, now));
                 return Some(icons_area());
             }
+            // The disks and the Bin (step 1411): a click marks one, a
+            // double click opens it through Neo DOS.
+            if let Some(k) = thing_hit((px, py)) {
+                let now = ticks();
+                if self.last_thing.is_some_and(|(t, at)| t == k && now.wrapping_sub(at) < DOUBLE_CLICK_TICKS) {
+                    self.last_thing = None;
+                    let r = self.run_dos(DESK_THINGS[k].1);
+                    return Some(r.map_or(things_area(), |r| union(r, things_area())));
+                }
+                self.last_thing = Some((k, now));
+                return Some(things_area());
+            }
         }
         let mut dirty = None;
         if pressed != 0 {
@@ -5324,6 +10254,22 @@ impl Desk {
                     return self.close_window(i).or(dirty.map(|d| union(d, bar_area_at())));
                 }
                 let (ww, wh) = w.size();
+                // Step 992: the gear tab, the program's settings in place.
+                let (gx, gy, gw, gh) = gear_at((x, y), (ww, wh));
+                if pressed & 1 != 0
+                    && w.content.is_some()
+                    && !w.widget
+                    && (gx..gx + gw).contains(&px)
+                    && (gy..gy + gh).contains(&py)
+                {
+                    let mut name = lang::Txt::new();
+                    name.push(task_name(&w));
+                    let r = run_dos(self, &["prefs here ", name.as_str()]);
+                    return match (r, dirty) {
+                        (Some(a), Some(b)) => Some(union(a, b)),
+                        (a, b) => a.or(b),
+                    };
+                }
                 let edges = (px >= x + ww - EDGE) as u8 | ((py >= y + wh - EDGE) as u8) << 1;
                 if pressed & 1 != 0 && edges != 0 && py >= y + TITLE_H && w.content.is_some() {
                     // An edge or the corner: resize (step 139).
@@ -5358,6 +10304,12 @@ impl Desk {
             // desk the preview showed (E10, step 428).
             let side = effects::take_snap();
             if let Some((i, _, _)) = self.grab.take() {
+                // Step 1418: the window's place is kept for its name.
+                if let Some(w) = self.windows[i] {
+                    if side == 0 && w.content.is_some() {
+                        keep_place(w.title, w.at);
+                    }
+                }
                 // A widget keeps its size (step 147): no snapping.
                 if side != 0 && !self.windows[i].is_some_and(|w| w.widget) {
                     if let Some(r) = self.snap(i, side) {
@@ -5426,15 +10378,29 @@ impl Desk {
             }
             return Some(self.zoom(i));
         }
-        let (x, y, w, h) = effects::snap_rect(side, (desk_w(), desk_h(), desk_top()))?;
+        let r = effects::snap_rect(side, (desk_w(), desk_h(), desk_top()))?;
+        self.place(i, r)
+    }
+
+    /// Window `i` in the rectangle `(x, y, w, h)` (its frame and shadow
+    /// inside), remembering where it was (step 1420, Snap and layouts).
+    fn place(&mut self, i: usize, (x, y, w, h): Rect) -> Option<Rect> {
         let win = self.windows[i].as_mut()?;
-        win.content?;
+        let c = win.content?;
         let old = win.area();
         if win.restore.is_none() {
             win.restore = Some((win.at, win.view));
         }
         win.at = (x, y);
-        win.view = Some(((w - 8).max(MIN_W), (h - TITLE_H - 10).max(MIN_H)));
+        // A program with a fixed block (no room to grow) keeps its size
+        // and only moves; one that follows its window fills the place.
+        let (vw, vh) = ((w - 8).max(MIN_W), (h - TITLE_H - 10).max(MIN_H));
+        let before = win.size();
+        win.view = Some((vw.min(c.stride.max(c.w)), vh.min(c.cap_h.max(c.h))));
+        if win.size() == before {
+            // Only moved: the picture it has is still right.
+            return Some(union(union(old, win.area()), bar_area_at()));
+        }
         Some(union(old, self.sized(i)))
     }
 
@@ -5495,6 +10461,8 @@ impl Desk {
         // puts it on the Bar, and the Neo menu brings it back (the owner's
         // report, 30.11.2026).
         if Some(i) == self.neodos() {
+            DOS_X_CLICKED.store(true, Ordering::Relaxed);
+            DOS_PARKED.store(true, Ordering::Relaxed);
             return Some(self.minimize(i));
         }
         match w.content {
@@ -5515,6 +10483,18 @@ impl Desk {
             }
             Some(_) => Some(self.close_at(i)),
         }
+    }
+
+    /// The program window whose inside is under `p`: its event port and
+    /// the point inside it (step 1412, the Menu key).
+    fn program_under(&self, (px, py): (i32, i32)) -> Option<(neo_rt::Handle, i32, i32)> {
+        if self.ctx_target((px, py)).is_some() {
+            return None;
+        }
+        let w = self.windows[self.hit((px, py))?]?;
+        let Content { events: Some(port), w: cw, h: ch, .. } = w.content? else { return None };
+        let (cx, cy) = (px - w.at.0 - 1, py - w.at.1 - TITLE_H - 1);
+        ((0..cw).contains(&cx) && (0..ch).contains(&cy)).then_some((port, cx, cy))
     }
 
     /// What a right click at `p` opens (step 613): Some(None) the desk's
@@ -5544,8 +10524,64 @@ impl Desk {
             1 => None,
             2 => self.toggle_widget(i),
             4 => self.iconify(i),
+            6 => self.freeze(i),
             _ => self.close_window(i).or(Some(bar_area_at())),
         }
+    }
+
+    /// The window of program `owner` frosted (paused) or not, when the
+    /// Caretaker holds or lets it go (step 769). Returns what to draw.
+    fn frost_owner(&mut self, owner: u64, frozen: bool) -> Option<Rect> {
+        // Neo DOS itself is never paused, so its windows are never frosted.
+        let dos = self.neodos().and_then(|i| self.windows[i]).and_then(|w| w.content).map(|c| c.owner);
+        if owner == 0 || dos == Some(owner) {
+            return None;
+        }
+        let w = self.windows.iter_mut().flatten().find(|w| w.content.is_some_and(|c| c.owner == owner))?;
+        w.frozen = frozen;
+        w.stale = true;
+        Some(union(w.area(), bar_area_at()))
+    }
+
+    /// Pause or go on (step 769): the window's program is held by Fortress
+    /// (the PAUSE of steps 206 and 207, FREEZE in Neo DOS) and its window
+    /// frosted; the same again lets it go on. Neo DOS itself is not paused
+    /// from here, since it is where THAW is typed.
+    fn freeze(&mut self, i: usize) -> Option<Rect> {
+        let w = self.windows[i].as_mut().filter(|w| w.content.is_some())?;
+        let owner = w.content?.owner;
+        let mut buf = [0u8; 256];
+        let word: &[u8] = if w.frozen { b"resume " } else { b"pause " };
+        let mut n = word.len();
+        buf[..n].copy_from_slice(word);
+        let mut digits = [0u8; 20];
+        let mut k = 0;
+        let mut v = owner;
+        loop {
+            digits[k] = b'0' + (v % 10) as u8;
+            k += 1;
+            v /= 10;
+            if v == 0 {
+                break;
+            }
+        }
+        while k > 0 {
+            k -= 1;
+            buf[n] = digits[k];
+            n += 1;
+        }
+        let said = neo_rt::hardware(FOCUS, neo_rt::HW_TASK_ACT, &mut buf).unwrap_or(0).min(buf.len());
+        // Fortress leaves the system's own tasks alone: Neo DOS and the
+        // programs it runs inside itself (Quill, Gramophone, NeoFilm) keep
+        // the system going, so Dijana says why instead.
+        let done = core::str::from_utf8(&buf[..said]).is_ok_and(|t| t.contains("paused") || t.contains("runs again"));
+        if !done {
+            FREEZE_SAID_NO.store(true, Ordering::Relaxed);
+            return None;
+        }
+        w.frozen = !w.frozen;
+        w.stale = true;
+        Some(union(w.area(), bar_area_at()))
     }
 
     /// Window `i` becomes an icon on the desk (step 228): the program keeps
@@ -5707,6 +10743,7 @@ impl Desk {
                     restore: None,
                     widget: false,
                     icon: false,
+                    frozen: false,
                 });
                 slot
             }
@@ -5753,6 +10790,11 @@ impl Desk {
             (570 - 24 * (slot as i32 - 1)).min(800 - ow - 8).max(8),
             (340 - 24 * (slot as i32 - 1)).min(600 - 41 - oh - 8).max(8),
         );
+        // Step 1418: a program opens where its window was last put, if it
+        // still fits on the desk.
+        let at = kept_place(title)
+            .filter(|&(x, y)| x >= 0 && y >= desk_top() && x + ow <= desk_w() && y + oh <= desk_h() - 41)
+            .unwrap_or(at);
         let events = match self.events.take() {
             Some((from, port)) if from == owner => Some(port),
             Some((_, port)) => {
@@ -5777,6 +10819,7 @@ impl Desk {
             restore: None,
             widget: false,
             icon: false,
+            frozen: false,
         };
         self.windows[slot] = Some(win);
         // A new window comes up in front and gets the keys.
@@ -5792,6 +10835,9 @@ impl Desk {
         let screen = self.screen;
         let w = self.windows.iter_mut().flatten().find(|w| w.content.is_some_and(|c| c.owner == owner))?;
         let old = w.area();
+        // A paused program does not draw: drawing means it goes on again
+        // (THAW in Neo DOS), so the frost goes (step 769).
+        let thawed = core::mem::take(&mut w.frozen);
         if size != 0 {
             if let Some(c) = w.content.as_mut() {
                 c.w = ((size >> 16) as i32 & 0xFFFF).clamp(1, c.stride);
@@ -5799,8 +10845,8 @@ impl Desk {
             }
         }
         w.stale = true;
-        if size != 0 {
-            return Some(union(old, w.area()));
+        if size != 0 || thawed {
+            return Some(union(union(old, w.area()), if thawed { bar_area_at() } else { old }));
         }
         Some(match screen {
             Some(sc) if sc.seq == w.seq => (0, sc.y, desk_w(), desk_h() - sc.y),
@@ -5840,12 +10886,22 @@ fn neo_main() -> i64 {
     let Ok(back) = neo_rt::share(pages).and_then(neo_rt::map_device) else { return 3 };
     // The mode is desk_w() x desk_h() at 32 bits, the whole framebuffer is mapped, and
     // the back buffer is as large.
-    let screen = unsafe { Screen::new(back as *mut u32, desk_w(), desk_h()) };
+    let mut screen = unsafe { Screen::new(back as *mut u32, desk_w(), desk_h()) };
     // The wallpaper's picture, as large (without it the wallpaper is drawn
     // every time).
     WALL.store(picture_memory(desk_w(), desk_h()), Ordering::Relaxed);
     paint_wall();
-    let mut out = Compositor { front, pitch, back: back as *const u32, arrow: None, size_shape: false, copied: 0 };
+    let mut out = Compositor {
+        front,
+        pitch,
+        back: back as *const u32,
+        arrow: None,
+        size_shape: false,
+        copied: 0,
+        fb: fb as *mut u32,
+        mode: (mw as i32, mh as i32),
+        scale: 100,
+    };
     let welcome_pic = picture_memory(WIN_W, WIN_H);
     let welcome = Window {
         at: (90, 100),
@@ -5859,6 +10915,7 @@ fn neo_main() -> i64 {
         restore: None,
         widget: false,
         icon: false,
+        frozen: false,
     };
     let mut desk = Desk {
         windows: [Some(welcome), None, None, None],
@@ -5876,6 +10933,7 @@ fn neo_main() -> i64 {
         sizing: None,
         last_title: None,
         last_icon: None,
+        last_thing: None,
         last_bar: None,
         turns: 0,
     };
@@ -5897,6 +10955,10 @@ fn neo_main() -> i64 {
     let mut goodbye_preview: Option<i32> = None;
     // The wheel's lines still to scroll, and the window's port (E20).
     let mut wheel: Option<(u64, i64)> = None;
+    // Step 1413: a left press held still on the empty desk: when, where.
+    let mut hold: Option<(u32, (i32, i32))> = None;
+    // Step 1415: when the click being answered came (ticks + 1, 0 none).
+    let mut answer_from: u32 = 0;
     // A tile being moved: which, where the pointer took it, its offset then.
     let mut tile_grab: Option<(usize, (i32, i32), (i32, i32))> = None;
     loop {
@@ -5923,6 +10985,181 @@ fn neo_main() -> i64 {
                 neo_rt::EVENT_KEY if closing.is_some() && GOODBYE.load(Ordering::Relaxed) != 0 => {
                     closing = Some(0);
                 }
+                neo_rt::POINTER_ROW => match m.a0 {
+                    // Your own pointer, row by row (step 371).
+                    r @ 0..=18 => {
+                        for (c, cell) in custom_arrow()[r as usize].iter_mut().enumerate() {
+                            *cell = match (m.a1 >> (2 * c)) & 3 {
+                                1 => b'#',
+                                2 => b'o',
+                                _ => b' ',
+                            };
+                        }
+                    }
+                    97 => {
+                        // POINTER EDIT: the editor in the Welcome window.
+                        if let Some(r) = show_page(&mut desk, 0) {
+                            add(r);
+                        }
+                        MORE_PAGE.store(POINTER_EDITOR, Ordering::Relaxed);
+                        if let Some(r) = desk.welcome() {
+                            add(r);
+                        }
+                    }
+                    98 | 99 => {
+                        CUSTOM_ARROW_ON.store(m.a0 == 98, Ordering::Relaxed);
+                        add(full_at());
+                        if MORE_PAGE.load(Ordering::Relaxed) == POINTER_EDITOR {
+                            if let Some(r) = desk.welcome() {
+                                add(r);
+                            }
+                        }
+                    }
+                    _ => {}
+                },
+                neo_rt::TIMETRIP_SHOW => {
+                    TIMETRIP_KIND.store(m.a0.clamp(1, 2), Ordering::Relaxed);
+                    TIMETRIP_FROM.store(ticks(), Ordering::Relaxed);
+                    add(timetrip_at());
+                }
+                neo_rt::HELP_NOT_HELPED => {
+                    dog.say(
+                        "Hvala, zapisano. Ova strana će biti bolja.",
+                        "Thank you, noted. This page will get better.",
+                    );
+                    dog.wake();
+                    add(union(dog_at(), bubble_at()));
+                }
+                neo_rt::POINTER_THEME => {
+                    POINTER_THEMED.store(m.a0 == 1, Ordering::Relaxed);
+                    add(full_at());
+                }
+                neo_rt::LOOK_FX if m.a0 == 1 => {
+                    // CLASH (step 308): three seconds of loading stripes.
+                    SPECTRUM_LOADING.store(true, Ordering::Relaxed);
+                    SPECTRUM_LOADING_TILL.store(ticks().wrapping_add(300), Ordering::Relaxed);
+                    if LOOK.load(Ordering::Relaxed) == SPECTRUM_LOOK {
+                        paint_wall();
+                        add(full_at());
+                    }
+                }
+                neo_rt::LOOK_FX if (3..=7).contains(&m.a0) => {
+                    // Round 9: glass solid (317), Retro Window's variant
+                    // (318), Turbo Black's mode (377), Night Cat purple
+                    // (378), GEM menus on touch (322).
+                    match m.a0 {
+                        3 => GLASS_SOLID.store(m.a1 == 1, Ordering::Relaxed),
+                        4 => RETRO_MODE.store(m.a1.min(2), Ordering::Relaxed),
+                        5 => TURBO16_ON.store(m.a1 == 16, Ordering::Relaxed),
+                        6 => NIGHT_PURPLE.store(m.a1 == 1, Ordering::Relaxed),
+                        _ => GEM_DROP.store(m.a1 == 1, Ordering::Relaxed),
+                    }
+                    paint_wall();
+                    add(full_at());
+                }
+                neo_rt::LOOK_FX if m.a0 == 12 => {
+                    // Bright Pane's dark panels (step 1358).
+                    BRIGHT_DARK_ON.store(m.a1 == 1, Ordering::Relaxed);
+                    paint_wall();
+                    add(full_at());
+                }
+                neo_rt::LOOK_FX if m.a0 == 8 => {
+                    // GRAMOPHONE SKIN (steps 312, 328, 441); it shows the
+                    // Gramophone too.
+                    roots::SKIN.store(m.a1.min(5), Ordering::Relaxed);
+                    roots::SHOWN.store(true, Ordering::Relaxed);
+                    roots::PICKED.store(true, Ordering::Relaxed);
+                    add(full_at());
+                }
+                neo_rt::LOOK_FX if m.a0 == 11 => {
+                    // PAPER ON|OFF and the Offline day (step 577b).
+                    PAPER_ON.store(m.a1 == 1, Ordering::Relaxed);
+                    paint_wall();
+                    if m.a1 == 1 {
+                        dog.say("Papir: dan bez mreže, tiho i mirno.", "Paper: an offline day, quiet and calm.");
+                    }
+                    add(full_at());
+                }
+                neo_rt::LOOK_FX if m.a0 == 9 || m.a0 == 10 => {
+                    // THEME CENTRAL (step 439) and ERA (step 440): the page
+                    // in the Welcome window.
+                    if let Some(r) = show_page(&mut desk, 0) {
+                        add(r);
+                    }
+                    MORE_PAGE.store(if m.a0 == 9 { THEME_CENTRAL } else { TIME_MACHINE }, Ordering::Relaxed);
+                    if let Some(r) = desk.welcome() {
+                        add(r);
+                    }
+                }
+                neo_rt::RESIDENT => {
+                    RESIDENT.store(m.a0.min(4), Ordering::Relaxed);
+                    match m.a0 {
+                        0 => dog.say("Dijana je opet tu.", "Dijana is back."),
+                        1 => {
+                            dog.say("Mangulica njuši fajlove kao tartufe.", "The Mangalica sniffs files like truffles.")
+                        }
+                        2 => dog.say("Mačka spava na Traci. Mjau.", "The Cat sleeps on the Bar. Miaow."),
+                        3 => dog.say(
+                            "Šimpanza nosi alat i sve popravlja.",
+                            "The Chimpanzee carries tools and fixes it all.",
+                        ),
+                        _ => dog.say("Bez stanara. Logo je NB.", "No resident. The logo is NB."),
+                    }
+                    add(full_at());
+                }
+                neo_rt::DESK_MORE => {
+                    // Round 11 (desk tag 49): savers, the light strip, trust
+                    // colours, Concert mode.
+                    match m.a0 {
+                        1 => {
+                            savers::KIND.store(m.a1.min(4), Ordering::Relaxed);
+                        }
+                        2 => savers::AFTER_MS.store((m.a1.clamp(10, 86_400) * 1000) as i32, Ordering::Relaxed),
+                        3 => savers::test(),
+                        4 => savers::STRIP.store(m.a1 == 1, Ordering::Relaxed),
+                        5 => savers::TRUST.store(m.a1 == 1, Ordering::Relaxed),
+                        6 => savers::CONCERT.store(m.a1 == 1, Ordering::Relaxed),
+                        // Step 1261: FX TEST, measured in the loop below.
+                        8 => FX_TEST.store(true, Ordering::Relaxed),
+                        // Step 1415: SPEED ANSWER, the clicks' answer times.
+                        10 => answer_report(m.a1 == 1),
+                        // Step 996: TIMER <minutes> from Neo DOS, a1 seconds (0 stops it).
+                        9 => {
+                            let at = if m.a1 == 0 { 0 } else { neo_rt::clock() + m.a1.min(86_400) };
+                            TIMER_AT.store(at, Ordering::Relaxed);
+                            TIMER_SECS.store(m.a1, Ordering::Relaxed);
+                        }
+                        _ => savers::pulse(),
+                    }
+                    if m.a0 == 4 && m.a1 == 1 {
+                        savers::pulse();
+                    }
+                    add(full_at());
+                }
+                neo_rt::ANIM => {
+                    match m.a0 {
+                        0 | 1 => anim::ON.store(m.a0 == 1, Ordering::Relaxed),
+                        // Step 610: music starts; the beat and its length.
+                        3 => {
+                            anim::BEAT.store((m.a1 & 0xFFFF) as u32, Ordering::Relaxed);
+                            anim::LEFT.store((m.a1 >> 16).min(600_000) as u32, Ordering::Relaxed);
+                            savers::pulse();
+                        }
+                        _ => {
+                            anim::ON.store(true, Ordering::Relaxed);
+                            anim::SCENE.store(m.a1.min(8), Ordering::Relaxed);
+                        }
+                    }
+                    add(full_at());
+                }
+                neo_rt::LOOK_FX if m.a0 == 2 => {
+                    // The ICE stipple (step 267, Q3).
+                    ICE_STIPPLE.store(m.a1 == 1, Ordering::Relaxed);
+                    if ice() {
+                        paint_wall();
+                        add(full_at());
+                    }
+                }
                 neo_rt::GOODBYE => match m.a0 {
                     0 | 1 => GOODBYE_ON.store(m.a0 == 1, Ordering::Relaxed),
                     // GOODBYE TEST: two seconds now, the desk stays; 4 is
@@ -5947,12 +11184,61 @@ fn neo_main() -> i64 {
                     }
                 }
                 // F1 (step 733): the short help of the window in front.
+                // Step 1357: Alt+F4 closes the window in front, as its X does.
+                neo_rt::DESK_KEY if m.a0 == 0x1D => {
+                    if let Some(i) = crate::front(&desk.windows) {
+                        if let Some(r) = desk.close_window(i) {
+                            add(r);
+                        }
+                    }
+                    if DOS_X_CLICKED.load(Ordering::Relaxed) {
+                        add(union(dog_at(), bubble_at()));
+                    }
+                }
                 neo_rt::DESK_KEY if m.a0 == 0x1C => {
+                    let own = front_self_help(&desk);
                     if let Some(r) = help_this(&mut desk) {
                         add(r);
                     }
-                    dog.say("Kratka pomoć je u Neo DOS-u.", "The short help is in Neo DOS.");
+                    if !own {
+                        dog.say("Kratka pomoć je u Neo DOS-u.", "The short help is in Neo DOS.");
+                        add(union(dog_at(), bubble_at()));
+                    }
+                }
+                // Steps 920, 921, 991 and 992: Win+U undo, Win+R redo,
+                // Win+Space one search, Win+A the Quick panel, Win+,
+                // the settings of the program in front.
+                neo_rt::DESK_KEY if (m.a0 as u8).eq_ignore_ascii_case(&b'u') => {
+                    if let Some(r) = run_dos(&mut desk, &["undo"]) {
+                        add(r);
+                    }
+                }
+                neo_rt::DESK_KEY if (m.a0 as u8).eq_ignore_ascii_case(&b'r') => {
+                    if let Some(r) = run_dos(&mut desk, &["redo"]) {
+                        add(r);
+                    }
+                }
+                neo_rt::DESK_KEY if m.a0 == b' ' as u64 => {
+                    // The line waits for the word: FIND ALL typed, no Enter.
+                    let r = desk.neodos().and_then(|i| desk.bring_back(i));
+                    for &b in core::iter::once(&0x18u8).chain(b"find all ".iter()) {
+                        let _ = neo_rt::type_to_console(FOCUS, b);
+                    }
+                    if let Some(r) = r {
+                        add(r);
+                    }
+                    dog.say("Upiši reč i Enter.", "Type a word and press Enter.");
                     add(union(dog_at(), bubble_at()));
+                }
+                neo_rt::DESK_KEY if (m.a0 as u8).eq_ignore_ascii_case(&b'a') => {
+                    QUICK_OPEN.store(!QUICK_OPEN.load(Ordering::Relaxed), Ordering::Relaxed);
+                    add(union(quick_at(), quick_box_at()));
+                }
+                neo_rt::DESK_KEY if m.a0 == b',' as u64 => {
+                    let name = front_name(&desk);
+                    if let Some(r) = run_dos(&mut desk, &["prefs here ", name.as_str()]) {
+                        add(r);
+                    }
                 }
                 // Win+D (step 821): quick capture into DreamCatcher's Inbox.
                 neo_rt::DESK_KEY if m.a0 == b'd' as u64 || m.a0 == b'D' as u64 => {
@@ -5977,9 +11263,16 @@ fn neo_main() -> i64 {
                     };
                     dog.say(sr, en);
                     add(union(dog_at(), bubble_at()));
+                    // Step 1236: the small picture in the corner.
+                    if what == 0 {
+                        thumb::start(to, m.a1 >> 8);
+                        add(thumb::at(desk_w(), desk_h()));
+                    }
                 }
-                // The lock screen (step 768): the kernel's messages.
-                neo_rt::DESK_KEY if m.a0 == 0x1D => {
+                // The lock screen (step 768): the kernel's messages. 0x1A,
+                // since 0x1D is Alt+F4 (CLOSE_TAP), which used to catch
+                // them first and close the front window (round 73 fix).
+                neo_rt::DESK_KEY if m.a0 == 0x1A => {
                     if lock_message(m.a1) {
                         add(full_at());
                     }
@@ -6018,11 +11311,21 @@ fn neo_main() -> i64 {
                     }
                 }
                 neo_rt::POINTER_MOVED => {
-                    if srbija::activity() {
+                    if srbija::activity() | savers::activity() | savers::concert_activity() {
                         add(full_at());
                     }
-                    let p = (m.a0 as i32, (m.a1 & 0xFFFF) as i32);
+                    let sc = SCALE.load(Ordering::Relaxed).max(100);
+                    let p = (
+                        (m.a0 as i32 * 100 / sc).min(desk_w() - 1),
+                        ((m.a1 & 0xFFFF) as i32 * 100 / sc).min(desk_h() - 1),
+                    );
                     pointer = Some(p);
+                    if READER_ON.load(Ordering::Relaxed) {
+                        let said = desk.describe(p, dog_at());
+                        if set_reader(said.as_str()) {
+                            add(reader_at());
+                        }
+                    }
                     let buttons = m.a1 >> 16;
                     // A program's screen in front takes the pointer first.
                     if let Some(r) = desk.screen_pointer(p, buttons) {
@@ -6032,6 +11335,46 @@ fn neo_main() -> i64 {
                         continue;
                     }
                     let clicked = buttons & !desk.buttons & 1 != 0;
+                    // Step 1415: a press or a let go starts the clock until
+                    // the desk has drawn its answer.
+                    if buttons != desk.buttons && answer_from == 0 {
+                        answer_from = ticks().wrapping_add(1);
+                    }
+                    // Step 1413: a long press on the empty desk, as on a
+                    // touch screen; moving or letting go ends it.
+                    if clicked
+                        && LONG_PRESS.load(Ordering::Relaxed)
+                        && desk.hit(p).is_none()
+                        && p.1 >= desk_top()
+                        && p.1 < desk_h() - 41
+                        && (0..4).all(|i| {
+                            tile_at(i)
+                                .is_none_or(|(x, y, w, h)| !(x..x + w).contains(&p.0) || !(y..y + h).contains(&p.1))
+                        })
+                        && !CTX_OPEN.load(Ordering::Relaxed)
+                        && !MENU_OPEN.load(Ordering::Relaxed)
+                        && MBAR_OPEN.load(Ordering::Relaxed) == 0
+                    {
+                        hold = Some((ticks(), p));
+                    } else if hold
+                        .is_some_and(|(_, q)| buttons & 1 == 0 || (p.0 - q.0).abs() > 6 || (p.1 - q.1).abs() > 6)
+                    {
+                        hold = None;
+                    }
+                    // Step 1419: try before you click. Pointing at a look
+                    // shows it; pointing away puts the old one back; a
+                    // click keeps it.
+                    let mut kept_preview = false;
+                    if LOOK_PREVIEW.load(Ordering::Relaxed) || LOOK_FROM.load(Ordering::Relaxed) != 0 {
+                        let want = if LOOK_PREVIEW.load(Ordering::Relaxed) { desk.pointed_look(p) } else { None };
+                        if clicked && want.is_some() {
+                            kept_preview = LOOK_FROM.swap(0, Ordering::Relaxed) != 0;
+                        } else if buttons & 1 == 0 {
+                            if let Some(r) = desk.preview_look(want) {
+                                add(r);
+                            }
+                        }
+                    }
                     // Eye candy (steps 427, 428): the pointer finder, the
                     // click ripple, the Boing ball stopping.
                     if let Some(r) = effects::pointer(p, ticks(), clicked, (desk_w(), desk_top())) {
@@ -6072,22 +11415,82 @@ fn neo_main() -> i64 {
                             continue;
                         }
                     }
+                    // The Quick panel (step 991) takes the next click while
+                    // it is open; its button opens it.
+                    if clicked && QUICK_OPEN.swap(false, Ordering::Relaxed) {
+                        add(quick_at());
+                        add(quick_box_at());
+                        if let Some(k) = quick_item(p) {
+                            if let Some(r) = run_dos(&mut desk, &[QUICK_ITEMS[k].1]) {
+                                add(r);
+                            }
+                        }
+                        desk.buttons = buttons;
+                        continue;
+                    }
+                    if clicked && {
+                        let (x, y, w, h) = quick_box_at();
+                        (x..x + w).contains(&p.0) && (y..y + h).contains(&p.1)
+                    } {
+                        QUICK_OPEN.store(true, Ordering::Relaxed);
+                        add(quick_at());
+                        add(quick_box_at());
+                        desk.buttons = buttons;
+                        continue;
+                    }
+                    // The three pages' strip (step 993): a click turns the page.
+                    if let Some(k) = page_hit(p).filter(|_| clicked) {
+                        let n = [b'1' + k as u8];
+                        if let Some(r) = run_dos(&mut desk, &["deskpage ", core::str::from_utf8(&n).unwrap_or("2")]) {
+                            add(r);
+                        }
+                        desk.buttons = buttons;
+                        continue;
+                    }
                     // The right-click menu (step 613) takes the next click
                     // while it is open; the desk's items are the Neo menu's.
                     let mut chosen = None;
                     if clicked && CTX_OPEN.load(Ordering::Relaxed) {
                         CTX_OPEN.store(false, Ordering::Relaxed);
                         add(ctx_at());
+                        let tile = tile_ctx();
                         match (ctx_item(p), ctx_window()) {
+                            (Some(k), None) if k < tile.len() => {
+                                // A tile's own item: its Neo DOS command.
+                                if let Some(r) = run_dos(&mut desk, &[tile[k].1]) {
+                                    add(r);
+                                }
+                                CTX_TILE.store(0, Ordering::Relaxed);
+                                desk.buttons = buttons;
+                                continue;
+                            }
                             (Some(k), None) if DESK_CTX[k] == MBAR_ITEM => {
                                 keep_menubar(!mbar_on());
                                 desk.buttons = buttons;
                                 continue;
                             }
                             (Some(k), None) => chosen = Some(DESK_CTX[k]),
+                            (Some(5), Some(seq)) => {
+                                // Step 992: PREFS HERE <the window's name>.
+                                let mut name = lang::Txt::new();
+                                if let Some(w) = desk.windows.iter().flatten().find(|w| w.seq == seq) {
+                                    name.push(task_name(w));
+                                }
+                                if let Some(r) = run_dos(&mut desk, &["prefs here ", name.as_str()]) {
+                                    add(r);
+                                }
+                                desk.buttons = buttons;
+                                continue;
+                            }
                             (Some(k), Some(seq)) => {
                                 if let Some(r) = desk.window_action(seq, k) {
                                     add(r);
+                                }
+                                if FREEZE_SAID_NO.swap(false, Ordering::Relaxed) {
+                                    dog.say(
+                                        "Ovaj prozor radi u Neo DOS-u, a njega ne pauziram.",
+                                        "This window runs inside Neo DOS, which I do not pause.",
+                                    );
                                 }
                                 desk.buttons = buttons;
                                 continue;
@@ -6106,13 +11509,30 @@ fn neo_main() -> i64 {
                     if mbar_on() && chosen.is_none() {
                         let title = mbar_title_at(p);
                         let let_go = desk.buttons & 2 != 0 && buttons & 2 == 0;
-                        if (clicked || right) && p.1 < MBAR_H {
+                        let (gx, gy, gw, gh) = lang_box_at();
+                        if clicked && (gx..gx + gw).contains(&p.0) && (gy..gy + gh).contains(&p.1) {
+                            // The language button at the bar's right end.
+                            next_language(&mut desk, &mut dog);
+                            add(full_at());
+                            desk.buttons = buttons;
+                            continue;
+                        }
+                        // Step 952 (the owner, 23 December 2026): a right
+                        // click in the top band of the desk, not on a
+                        // window, pulls down the menu above the pointer.
+                        let band = right
+                            && p.1 >= MBAR_H
+                            && p.1 < MBAR_H + desk_h() / 8
+                            && desk.hit(p).is_none()
+                            && !CTX_OPEN.load(Ordering::Relaxed);
+                        let title = if band { mbar_title_at((p.0, 2)).or(Some(0)) } else { title };
+                        if (clicked || right) && p.1 < MBAR_H || band {
                             add(mbar_area());
                             let to = match title {
                                 Some(t) if pulled != t + 1 || right => t + 1,
                                 _ => 0,
                             };
-                            MBAR_OPEN.store(to as u64, Ordering::Relaxed);
+                            mbar_pull(to as u64);
                             for flag in [&MENU_OPEN, &CTX_OPEN] {
                                 if flag.swap(false, Ordering::Relaxed) {
                                     add(full_at());
@@ -6122,21 +11542,95 @@ fn neo_main() -> i64 {
                             desk.buttons = buttons;
                             continue;
                         }
+                        if GEM_DROP.load(Ordering::Relaxed) && buttons == 0 && p.1 < MBAR_H {
+                            // GEM (step 322, A3): the menu drops when the
+                            // pointer touches its title, no click needed.
+                            if let Some(t) = title.filter(|&t| t + 1 != pulled) {
+                                add(mbar_area());
+                                mbar_pull(t as u64 + 1);
+                                add(mbar_area());
+                                desk.buttons = buttons;
+                                continue;
+                            }
+                        }
+                        // A group under the pointer (step 1375): its submenu
+                        // opens to the side; the menu stays.
+                        let group_at = |p| match mbar_item(pulled - 1, p) {
+                            Some(MRow::Act(MAct::Sub(k), _)) => Some(k),
+                            _ => None,
+                        };
+                        if pulled != 0
+                            && (buttons & 2 != 0 && !clicked || buttons == 0 && MENU_HOVER.load(Ordering::Relaxed))
+                            && !on_sub(pulled - 1, p)
+                        {
+                            if let Some(k) = group_at(p).filter(|&k| MBAR_SUB.load(Ordering::Relaxed) != k as u64 + 1) {
+                                add(mbar_area());
+                                MBAR_SUB.store(k as u64 + 1, Ordering::Relaxed);
+                                add(mbar_area());
+                                desk.buttons = buttons;
+                                continue;
+                            }
+                        }
                         if pulled != 0 && buttons & 2 != 0 && !clicked {
                             // The right button held: moving along the bar
                             // pulls the next menu down.
                             if let Some(t) = title.filter(|&t| t + 1 != pulled) {
                                 add(mbar_area());
-                                MBAR_OPEN.store(t as u64 + 1, Ordering::Relaxed);
+                                mbar_pull(t as u64 + 1);
                                 add(mbar_area());
                             }
                             desk.buttons = buttons;
                             continue;
                         }
                         if pulled != 0 && (clicked || let_go) {
+                            let t = pulled - 1;
+                            let picked = if on_sub(t, p) {
+                                let k = MBAR_SUB.load(Ordering::Relaxed) as usize - 1;
+                                mbar_sub_item(t, k, p).map(|(a, id)| (Some(a), id))
+                            } else {
+                                match mbar_item(t, p) {
+                                    Some(MRow::Act(MAct::Sub(k), _)) => {
+                                        // A click on a group opens its
+                                        // submenu (again: closes it).
+                                        add(mbar_area());
+                                        let open = MBAR_SUB.load(Ordering::Relaxed) == k as u64 + 1;
+                                        MBAR_SUB.store(if open { 0 } else { k as u64 + 1 }, Ordering::Relaxed);
+                                        add(mbar_area());
+                                        desk.buttons = buttons;
+                                        continue;
+                                    }
+                                    Some(MRow::Head(_)) => {
+                                        desk.buttons = buttons;
+                                        continue;
+                                    }
+                                    Some(MRow::Act(a, id)) => Some((Some(a), id)),
+                                    None => None,
+                                }
+                            };
+                            if let Some((_, id)) = picked.filter(|(_, id)| *id != NO_FAV) {
+                                let used = &FAV_USE[id as usize % FAV_USE.len()];
+                                used.store(used.load(Ordering::Relaxed).saturating_add(1), Ordering::Relaxed);
+                            }
                             add(mbar_area());
-                            MBAR_OPEN.store(0, Ordering::Relaxed);
-                            match mbar_item(pulled - 1, p) {
+                            mbar_pull(0);
+                            match picked.and_then(|(a, _)| a) {
+                                Some(MAct::Prefs) => {
+                                    if let Some(r) = prefs_open(1) {
+                                        add(r);
+                                    }
+                                }
+                                Some(MAct::More) => {
+                                    PREFS_MENU_FROM.store(t as u64, Ordering::Relaxed);
+                                    if let Some(r) = prefs_open(2 + MENUS_HUB as u64) {
+                                        add(r);
+                                    }
+                                }
+                                Some(MAct::Sub(_) | MAct::X(_)) => {}
+                                Some(MAct::Usual) => {
+                                    // Saved through Neo DOS, as MENU SET FAVS 0.
+                                    MENU_FAVS.store(0, Ordering::Relaxed);
+                                    type_line(b"menus learn off\r");
+                                }
                                 Some(MAct::Neo(i)) => chosen = Some(i),
                                 Some(MAct::Win(k)) => {
                                     let seq = crate::front(&desk.windows).and_then(|i| desk.windows[i]).map(|w| w.seq);
@@ -6197,14 +11691,6 @@ fn neo_main() -> i64 {
                                     dog.say("Domar: ko radi i koliko.", "The Caretaker: who works, and how much.");
                                     add(union(dog_at(), bubble_at()));
                                 }
-                                Some(MAct::Kit) => {
-                                    // The Neo Kit (step 222): 100 000 rows.
-                                    if let Some(r) = show_page(&mut desk, 3) {
-                                        add(r);
-                                    }
-                                    dog.say("Klikni naslov kolone da složiš.", "Click a column title to sort.");
-                                    add(union(dog_at(), bubble_at()));
-                                }
                                 Some(MAct::Dos(cmd, _)) => {
                                     // Neo DOS in front, the command typed
                                     // on a fresh line (Ctrl+X first).
@@ -6219,7 +11705,20 @@ fn neo_main() -> i64 {
                                     dog.say("Neo DOS radi to za tebe.", "Neo DOS runs it for you.");
                                     add(union(dog_at(), bubble_at()));
                                 }
-                                Some(MAct::HelpThis) => {
+                                Some(MAct::Grab(video)) => {
+                                    // The kernel waits for the menu to close;
+                                    // Dijana then says where it went (0x1B).
+                                    let _ = neo_rt::grab(FOCUS, neo_rt::GRAB_FROM_MENU, video as u64);
+                                }
+                                Some(MAct::ManualThis) if front_self_help(&desk) => {
+                                    // F2 as the keys ESC O Q, as a terminal sends it.
+                                    if let Some(port) = desk.focus {
+                                        for b in [0x1Bu8, b'O', b'Q'] {
+                                            let _ = neo_rt::try_send(port, neo_rt::EVENT_KEY, b as u64, 0);
+                                        }
+                                    }
+                                }
+                                Some(MAct::HelpThis | MAct::ManualThis) => {
                                     if let Some(r) = help_this(&mut desk) {
                                         add(r);
                                     }
@@ -6241,6 +11740,70 @@ fn neo_main() -> i64 {
                                 continue;
                             }
                         }
+                    }
+                    // The Prefs window (step 789's window) takes the
+                    // clicks inside it.
+                    if (clicked || right) && PREFS_OPEN.load(Ordering::Relaxed) != 0 {
+                        let (mine, what, r) = if clicked {
+                            prefs_click(p)
+                        } else {
+                            let (x, y, w, h) = prefs_at();
+                            ((x..x + w).contains(&p.0) && (y..y + h).contains(&p.1), PrefsDo::Nothing, None)
+                        };
+                        if let Some(r) = r {
+                            add(r);
+                        }
+                        match what {
+                            PrefsDo::Nothing => {}
+                            PrefsDo::Quiet(cmd) => {
+                                if !cmd.is_empty() {
+                                    dos_quiet(&[cmd]);
+                                }
+                            }
+                            PrefsDo::QuietNum(cmd, v) => {
+                                let mut num = [0u8; 20];
+                                dos_quiet(&[cmd, fmt_u(v, &mut num)]);
+                            }
+                            PrefsDo::Front(cmd) => {
+                                if let Some(r) = run_dos(&mut desk, &[cmd]) {
+                                    add(r);
+                                }
+                            }
+                            PrefsDo::PrefsMore(word) => {
+                                let r = if word == "menus" {
+                                    run_dos(&mut desk, &["menu"])
+                                } else {
+                                    run_dos(&mut desk, &["prefs ", word, " more"])
+                                };
+                                if let Some(r) = r {
+                                    add(r);
+                                }
+                            }
+                            PrefsDo::CopyLink(word) => dos_quiet(&["link copy prefs ", word]),
+                            PrefsDo::Looks => {
+                                if let Some(r) = show_page(&mut desk, 2) {
+                                    add(r);
+                                }
+                            }
+                        }
+                        if mine {
+                            desk.buttons = buttons;
+                            continue;
+                        }
+                    }
+                    if right && !RESET_ASK.load(Ordering::Relaxed) && desk.hit(p).is_none() && ctx_tile_at(p) != 0 {
+                        // Step 1412: the Clock and the Meter have menus of their own.
+                        if CTX_OPEN.load(Ordering::Relaxed) {
+                            add(ctx_at());
+                        }
+                        if MENU_OPEN.swap(false, Ordering::Relaxed) {
+                            add(union(menu_at(), neo_box_at()));
+                        }
+                        ctx_open(p, None);
+                        CTX_TILE.store(ctx_tile_at(p), Ordering::Relaxed);
+                        add(ctx_at());
+                        desk.buttons = buttons;
+                        continue;
                     }
                     if right && !RESET_ASK.load(Ordering::Relaxed) {
                         if let Some(target) = desk.ctx_target(p) {
@@ -6298,7 +11861,7 @@ fn neo_main() -> i64 {
                                     if let Some(r) = desk.welcome() {
                                         add(r);
                                     }
-                                    dog.say("Neo Boing Platinum OS Lite", "0.1-dev · Fortress 0.1 · VER ALL: build");
+                                    dog.say("Neo Boing Platinum OS", "0.1-dev · Fortress 0.1 · VER ALL: build");
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(2) => {
@@ -6360,7 +11923,10 @@ fn neo_main() -> i64 {
                                     // The next effects profile (step 426);
                                     // Neo DOS keeps it in ENVARC:effects.
                                     let next = effects::next();
-                                    if effects::set(next | effects::reduced_bit(), effects::extras()) {
+                                    if effects::set(
+                                        next | effects::reduced_bit() | effects::more_bit(),
+                                        effects::extras(),
+                                    ) {
                                         desk.restyle();
                                     }
                                     let (sr, en) = effects::name(next);
@@ -6416,11 +11982,11 @@ fn neo_main() -> i64 {
                                     let _ = neo_rt::restart(FOCUS);
                                 }
                                 Some(PREFS_ITEM) => {
-                                    // Prefs (step 699): Neo DOS shows them.
-                                    dog.say("Podešavanja su u Neo DOS-u.", "Prefs are in Neo DOS.");
-                                    add(union(dog_at(), bubble_at()));
-                                    for &b in b"\x18prefs\r" {
-                                        let _ = neo_rt::type_to_console(FOCUS, b);
+                                    // Prefs (steps 699 and 789): the window
+                                    // with the icons; PREFS in Neo DOS lists
+                                    // the same.
+                                    if let Some(r) = prefs_open(1) {
+                                        add(r);
                                     }
                                 }
                                 Some(_) => {
@@ -6475,6 +12041,35 @@ fn neo_main() -> i64 {
                         desk.buttons = buttons;
                         continue;
                     }
+                    // Step 1236: the screen picture's corner.
+                    if clicked {
+                        if let Some(k) = thumb::click(desk_w(), desk_h(), p) {
+                            let path = thumb::path();
+                            let r = match k {
+                                0 => run_dos(&mut desk, &["copy ", path, " usb0:"]),
+                                1 => run_dos(&mut desk, &["sendto ", path]),
+                                _ => None,
+                            };
+                            if let Some(r) = r {
+                                add(r);
+                            }
+                            thumb::hide();
+                            add(thumb::at(desk_w(), desk_h()));
+                            desk.buttons = buttons;
+                            continue;
+                        }
+                    }
+                    // A click on an award's card: Dijana says its line
+                    // (step 1379, link L1; each click again).
+                    let (ax, ay, aw, ah) = award_at();
+                    if clicked && (ax..ax + aw).contains(&p.0) && (ay..ay + ah).contains(&p.1) {
+                        if let Some(a) = awards::card() {
+                            dog.say(a.line.0, a.line.1);
+                            add(union(dog_at(), bubble_at()));
+                            desk.buttons = buttons;
+                            continue;
+                        }
+                    }
                     // A click on the notification puts it away (step 227).
                     let (nx, ny, nw, nh) = note_at();
                     if clicked
@@ -6498,6 +12093,13 @@ fn neo_main() -> i64 {
                                     (0, false) => b"pause ",
                                     _ => b"break ",
                                 };
+                                // Hold or Go also frosts or thaws the program's
+                                // window, as its Bar button does (step 769).
+                                if k == 0 {
+                                    if let Some(r) = desk.frost_owner(t.id, !t.paused) {
+                                        add(r);
+                                    }
+                                }
                                 let mut num = lang::Txt::new();
                                 let _ = core::fmt::Write::write_fmt(&mut num, format_args!("{}", t.id));
                                 for b in core::iter::once(0x18)
@@ -6539,6 +12141,19 @@ fn neo_main() -> i64 {
                         continue;
                     }
                     // Help for the whole system (step 366).
+                    if let Some(i) = desk.not_helped_click(p).filter(|_| clicked) {
+                        // Neo DOS keeps the note (HELP NOTHELPED <topic>).
+                        let key = neo_rt::help::TOPICS[i].key;
+                        for c in core::iter::once(0x18)
+                            .chain(b"help nothelped ".iter().copied())
+                            .chain(key.bytes())
+                            .chain(core::iter::once(b'\r'))
+                        {
+                            let _ = neo_rt::type_to_console(FOCUS, c);
+                        }
+                        desk.buttons = buttons;
+                        continue;
+                    }
                     if let Some((i, b)) = desk.topic_click(p).filter(|_| clicked) {
                         let t = &neo_rt::help::TOPICS[i];
                         match b {
@@ -6571,6 +12186,27 @@ fn neo_main() -> i64 {
                         if let Some(r) = desk.welcome() {
                             add(r);
                         }
+                        desk.buttons = buttons;
+                        continue;
+                    }
+                    // A click on the Welcome page's *Do not show at the start* box.
+                    if clicked && desk.welcome_check(p) {
+                        let hide = !WELCOME_HIDE.load(Ordering::Relaxed);
+                        WELCOME_HIDE.store(hide, Ordering::Relaxed);
+                        if hide {
+                            type_line(b"tour welcome off\r");
+                            dog.say(
+                                "Važi, prozor Dobrodošli neće dolaziti na startu (TOUR WELCOME ON ga vraća).",
+                                "All right, the Welcome window will not come at the start (TOUR WELCOME ON brings it back).",
+                            );
+                        } else {
+                            type_line(b"tour welcome on\r");
+                            dog.say("Opet ću ga prikazati na startu.", "It will show at the start again.");
+                        }
+                        if let Some(r) = desk.refresh_welcome() {
+                            add(r);
+                        }
+                        add(union(dog_at(), bubble_at()));
                         desk.buttons = buttons;
                         continue;
                     }
@@ -6663,6 +12299,109 @@ fn neo_main() -> i64 {
                     let help = desk.help_line(p).filter(|_| clicked);
                     // A click on a look in the chooser (step 438).
                     let look_pick = desk.look_line(p).filter(|_| clicked);
+                    // A click in the pointer editor (step 371).
+                    if let Some(hit) = desk.pointer_click(p).filter(|_| clicked) {
+                        match hit {
+                            PeHit::Cell(r, c) => {
+                                if !CUSTOM_ARROW_ON.swap(true, Ordering::Relaxed) {
+                                    for (row, from) in custom_arrow().iter_mut().zip(ARROW.iter()) {
+                                        *row = **from;
+                                    }
+                                }
+                                let cell = &mut custom_arrow()[r][c];
+                                *cell = match *cell {
+                                    b'#' => b'o',
+                                    b'o' => b' ',
+                                    _ => b'#',
+                                };
+                                add(full_at());
+                            }
+                            PeHit::Save => {
+                                let mut code = [0u8; 76];
+                                pointer_code(&mut code);
+                                for b in core::iter::once(0x18)
+                                    .chain(b"pointer save ".iter().copied())
+                                    .chain(code.iter().copied())
+                                    .chain(core::iter::once(b'\r'))
+                                {
+                                    let _ = neo_rt::type_to_console(FOCUS, b);
+                                }
+                                dog.say("Sačuvan tvoj pokazivač.", "Your pointer is saved.");
+                                add(union(dog_at(), bubble_at()));
+                            }
+                            PeHit::Reset => {
+                                for b in core::iter::once(0x18).chain(b"pointer reset\r".iter().copied()) {
+                                    let _ = neo_rt::type_to_console(FOCUS, b);
+                                }
+                            }
+                        }
+                        if let Some(r) = desk.welcome() {
+                            add(r);
+                        }
+                    }
+                    // A click on Theme Central (step 439).
+                    if let Some(hit) = desk.theme_click(p).filter(|_| clicked) {
+                        match hit {
+                            TcHit::Chip(r, k) => {
+                                let now = LOOK.load(Ordering::Relaxed);
+                                if now != CUSTOM_LOOK {
+                                    TC_BEFORE.store(now, Ordering::Relaxed);
+                                    *custom() = *pal();
+                                }
+                                set_custom_colour(TC_ROWS[r].0, TC_CHIPS[k]);
+                                LOOK.store(0, Ordering::Relaxed);
+                                desk.set_look(CUSTOM_LOOK);
+                                paint_wall();
+                                add(full_at());
+                            }
+                            TcHit::Save => {
+                                let mut line = lang::Txt::new();
+                                line.push("theme central");
+                                for (key, ..) in TC_ROWS.iter() {
+                                    let _ = core::fmt::Write::write_fmt(
+                                        &mut line,
+                                        format_args!(" {:06X}", tc_field(pal(), *key)),
+                                    );
+                                }
+                                for b in
+                                    core::iter::once(0x18).chain(line.as_str().bytes()).chain(core::iter::once(b'\r'))
+                                {
+                                    let _ = neo_rt::type_to_console(FOCUS, b);
+                                }
+                                dog.say("Tema je sačuvana.", "Your theme is saved.");
+                                add(union(dog_at(), bubble_at()));
+                            }
+                            TcHit::Back => {
+                                let before = TC_BEFORE.swap(u64::MAX, Ordering::Relaxed);
+                                if before != u64::MAX && desk.set_look(before) {
+                                    paint_wall();
+                                    add(full_at());
+                                }
+                            }
+                        }
+                        if let Some(r) = desk.welcome() {
+                            add(r);
+                        }
+                    }
+                    // A click on the time machine (step 440).
+                    if let Some(look) = desk.era_click(p).filter(|_| clicked) {
+                        if desk.set_look(look) {
+                            add(full_at());
+                            let word = LOOK_WORDS[look as usize];
+                            for b in core::iter::once(0x18)
+                                .chain(b"setenv save look ".iter().copied())
+                                .chain(word.bytes())
+                                .chain(core::iter::once(b'\r'))
+                            {
+                                let _ = neo_rt::type_to_console(FOCUS, b);
+                            }
+                        }
+                        say_look(&mut dog);
+                        add(union(dog_at(), bubble_at()));
+                        if let Some(r) = desk.welcome() {
+                            add(r);
+                        }
+                    }
                     // A click on the Neo Kit page (step 222).
                     let kit_moved = clicked && desk.kit_click(p);
                     // A click on the Calculator, where no window covers it.
@@ -6690,6 +12429,34 @@ fn neo_main() -> i64 {
                             continue;
                         }
                     }
+                    // Step 1242: a click on the Meter's body opens the
+                    // Caretaker, with one sentence on how busy it is.
+                    let (mx, my, mw, mh) = meter_at();
+                    if clicked
+                        && desk.hit(p).is_none()
+                        && (mx..mx + mw).contains(&p.0)
+                        && (my + 24..my + mh).contains(&p.1)
+                    {
+                        if let Some(r) = show_caretaker(&mut desk, 1) {
+                            add(r);
+                        }
+                        let busy = CPU.load(Ordering::Relaxed);
+                        if busy >= 50 {
+                            dog.say(
+                                "Procesor je zauzet više od pola: Domar pokazuje ko ga drži.",
+                                "The processor is more than half busy: the Caretaker shows who holds it.",
+                            );
+                        } else {
+                            dog.say(
+                                "Procesor je uglavnom slobodan: Domar pokazuje ko šta radi.",
+                                "The processor is mostly free: the Caretaker shows who does what.",
+                            );
+                        }
+                        dog.wake();
+                        add(union(dog_at(), bubble_at()));
+                        desk.buttons = buttons;
+                        continue;
+                    }
                     // A click on the Gramophone, where no window covers it.
                     let record = roots::press_at(p).filter(|_| clicked && desk.hit(p).is_none());
                     if let Some(r) = desk.pointer(p, buttons) {
@@ -6708,11 +12475,24 @@ fn neo_main() -> i64 {
                             add(r);
                         }
                     }
+                    if DOS_X_CLICKED.swap(false, Ordering::Relaxed) {
+                        dog.say(
+                            "Neo DOS je zatvoren. Neo meni › Neo DOS ga opet otvara, sa svim što je bilo u njemu.",
+                            "Neo DOS is closed. Neo menu › Neo DOS opens it again, with everything that was in it.",
+                        );
+                        dog.wake();
+                        add(union(dog_at(), bubble_at()));
+                    }
                     if CLOCK_CLICKED.swap(false, Ordering::Relaxed) {
-                        let (sr, en) = date_words(neo_rt::clock());
+                        let off = CLOCK_OFF.load(Ordering::Relaxed);
+                        let (sr, en) = date_words((neo_rt::clock() as i64 + off).max(0) as u64, off != 0);
                         dog.say(sr, en);
                         dog.wake();
                         add(union(dog_at(), bubble_at()));
+                        // Step 1348: and the small month in Neo DOS.
+                        if let Some(r) = run_dos(&mut desk, &["cal"]) {
+                            add(r);
+                        }
                     }
                     if kit_moved {
                         if let Some(r) = desk.welcome() {
@@ -6723,7 +12503,7 @@ fn neo_main() -> i64 {
                         // Facelifting on the fly (step 438): the new look at
                         // once, every window stays where it is; Neo DOS keeps
                         // it in ENVARC:look (Ctrl+X clears a half-typed line).
-                        if desk.set_look(look) {
+                        if desk.set_look(look) || kept_preview {
                             add(full_at());
                             LIFTS.fetch_add(1, Ordering::Relaxed);
                             let word = LOOK_WORDS[look as usize];
@@ -6806,12 +12586,121 @@ fn neo_main() -> i64 {
                         add(full_at());
                     }
                 }
+                neo_rt::MENU_PREFS => {
+                    // MENU in Neo DOS (steps 1375 to 1377): a0 0 opens the
+                    // Prefs window (a1 0 its icons, 1 + k a hub), else one
+                    // of the menus' settings.
+                    if m.a0 == 0 {
+                        let to = if m.a1 == 0 { 1 } else { 1 + m.a1.min(PREFS_HUBS.len() as u64) };
+                        if let Some(r) = prefs_open(to) {
+                            add(r);
+                        }
+                    } else {
+                        add(mbar_area());
+                        menu_setting(m.a0, m.a1);
+                        add(mbar_area());
+                        if m.a0 == 13 {
+                            add(bar_area_at());
+                            add(mbar_area());
+                        }
+                        if m.a0 == 12 {
+                            // The disks and the Bin come or go (step 1411).
+                            add(icons_area());
+                        }
+                        if PREFS_OPEN.load(Ordering::Relaxed) != 0 {
+                            add(prefs_at());
+                        }
+                    }
+                }
+                neo_rt::GAMESOUND => {
+                    GAME_SOUND.store(m.a0.min(2), Ordering::Relaxed);
+                    GAME_VOLUME.store(m.a1.min(100), Ordering::Relaxed);
+                    if PREFS_OPEN.load(Ordering::Relaxed) != 0 {
+                        add(prefs_at());
+                    }
+                }
+                neo_rt::TROPHY => {
+                    // Neo awards (step 1379): the switch, a card, Dijana
+                    // saying an award's line.
+                    match m.a0 {
+                        0 => {
+                            awards::MODE.store(m.a1.min(2), Ordering::Relaxed);
+                            if PREFS_OPEN.load(Ordering::Relaxed) != 0 {
+                                add(prefs_at());
+                            }
+                        }
+                        1 => {
+                            if awards::show(m.a1) {
+                                add(award_at());
+                            }
+                        }
+                        _ => {
+                            if let Some((sr, en)) = awards::line(m.a1) {
+                                dog.say(sr, en);
+                                add(union(dog_at(), bubble_at()));
+                            }
+                        }
+                    }
+                }
+                neo_rt::QUICK_PANEL => {
+                    // QUICK in Neo DOS (step 991): the panel on the desk.
+                    let open = match m.a0 {
+                        1 => true,
+                        2 => false,
+                        _ => !QUICK_OPEN.load(Ordering::Relaxed),
+                    };
+                    QUICK_OPEN.store(open, Ordering::Relaxed);
+                    add(union(quick_at(), quick_box_at()));
+                }
+                neo_rt::DESK_PAGES => {
+                    // DESK PAGES and DESKPAGE (step 993).
+                    PAGES.store(if m.a0 == 3 { 3 } else { 1 }, Ordering::Relaxed);
+                    PAGE.store(m.a1.min(2), Ordering::Relaxed);
+                    paint_wall();
+                    add(full_at());
+                }
+                neo_rt::CLOCK_FACE => {
+                    // CLOCK and METER GAUGES (step 996).
+                    FACES.store(m.a0 & 3, Ordering::Relaxed);
+                    add(union((tx_at(), ty_at(), TW, TH), meter_at()));
+                }
+                neo_rt::CLOCK_OFFSET => {
+                    // Neo DOS's TZ: the Bar's time in the local zone.
+                    CLOCK_OFF.store(m.a0 as i64, Ordering::Relaxed);
+                    add((desk_w() - 60, desk_h() - 32, 48, 20));
+                }
                 neo_rt::EFFECTS => {
                     // Neo DOS's ENVARC:effects, or EFFECTS (step 426).
                     if effects::set(m.a0, m.a1) {
                         desk.restyle();
                     }
                     add(full_at());
+                }
+                neo_rt::EYE_FX => {
+                    // Round 44: NIGHT, ZOOM and CRT from Neo DOS.
+                    if effects::set_eye(m.a0, m.a1) {
+                        desk.restyle();
+                    }
+                    add(full_at());
+                }
+                neo_rt::STATUS_LIGHT => {
+                    // LIGHTS from Neo DOS (step 1424): the strip's colour.
+                    if STATUS_LIGHT.swap(m.a0.min(3), Ordering::Relaxed) != m.a0.min(3) {
+                        add((0, desk_top(), desk_w(), STRIP_H));
+                    }
+                }
+                neo_rt::SNAP => {
+                    // WINDOW SNAP from Neo DOS (step 1420).
+                    let r = match m.a0 {
+                        20 => desk.overview_cmd(true),
+                        21 => desk.overview_cmd(false),
+                        // FREEZE, THAW, PAUSE and RESUME in Neo DOS (step 769).
+                        30 | 31 => desk.frost_owner(m.a1, m.a0 == 30),
+                        _ => desk.snap_cmd(m.a0),
+                    };
+                    if let Some(r) = r {
+                        add(r);
+                    }
                 }
                 neo_rt::DESK_KEY if (m.a0 as u8).eq_ignore_ascii_case(&b'e') => {
                     // Win+E: every effect off, and back (step 426).
@@ -6877,6 +12766,23 @@ fn neo_main() -> i64 {
                     // tour is not opened.
                     if m.a1 & neo_rt::TOUR_STATE_ONLY != 0 {
                         TOUR_HIDE.store(m.a1 & neo_rt::TOUR_HIDDEN != 0, Ordering::Relaxed);
+                        let hide_welcome = m.a1 & neo_rt::TOUR_WELCOME_HIDDEN != 0;
+                        WELCOME_HIDE.store(hide_welcome, Ordering::Relaxed);
+                        // At the start only: the Welcome window goes before
+                        // it is looked at, unless the tour is in it.
+                        if !WELCOME_TOLD.swap(true, Ordering::Relaxed) && hide_welcome && welcome_plain() {
+                            if let Some(i) = desk.windows.iter().position(|w| w.is_some_and(|w| w.content.is_none())) {
+                                if let Some(r) = desk.close_window(i) {
+                                    add(r);
+                                }
+                            }
+                            continue;
+                        }
+                        if welcome_plain() {
+                            if let Some(r) = desk.refresh_welcome() {
+                                add(r);
+                            }
+                        }
                         if TOUR_PAGE.load(Ordering::Relaxed) != 0 {
                             if let Some(r) = desk.refresh_welcome() {
                                 add(r);
@@ -6917,6 +12823,8 @@ fn neo_main() -> i64 {
                 neo_rt::NOTIFY_SHOW => {
                     notes::show(m.a0);
                     add(note_at());
+                    // The light strip pulses with a note (step 574).
+                    savers::pulse();
                     if EXTRA_PAGE.load(Ordering::Relaxed) == 1 {
                         if let Some(r) = desk.welcome() {
                             add(r);
@@ -6950,6 +12858,44 @@ fn neo_main() -> i64 {
                             add(r);
                         }
                     }
+                }
+                neo_rt::ACCESS_MORE => {
+                    match m.a0 {
+                        1 => {
+                            // The interface scale (step 155): a smaller desk,
+                            // drawn larger; windows kept inside it.
+                            let now = out.set_scale(m.a1 as i32);
+                            screen = unsafe { Screen::new(back as *mut u32, desk_w(), desk_h()) };
+                            for w in desk.windows.iter_mut().flatten() {
+                                let (ww, wh) = w.shown();
+                                w.at.0 = w.at.0.clamp(0, (desk_w() - ww).max(0));
+                                w.at.1 = w.at.1.clamp(desk_top(), (desk_h() - 40 - wh).max(desk_top()));
+                                w.stale = true;
+                            }
+                            paint_wall();
+                            let said = match now {
+                                _ if (now as u64) < m.a1 && now == 100 => (
+                                    "Ekran je mali za uvećanje: sto mora ostati bar 800 x 600.",
+                                    "The screen is too small to scale: the desk keeps at least 800 x 600.",
+                                ),
+                                _ if (now as u64) < m.a1 => {
+                                    ("Koliko ekran dozvoljava.", "As far as the screen allows.")
+                                }
+                                100 => ("Uvećanje 100 %.", "Scale 100 %."),
+                                101..=149 => ("Malo veće.", "A little larger."),
+                                150..=199 => ("Uvećanje oko 150 %.", "Scale about 150 %."),
+                                _ => ("Krupno: 200 % i više.", "Large: 200 % and more."),
+                            };
+                            dog.say(said.0, said.1);
+                        }
+                        2 => {
+                            READER_ON.store(m.a1 == 1, Ordering::Relaxed);
+                            set_reader("");
+                        }
+                        3 => TEXT_SIZE.store((m.a1 as i32).clamp(1, 3), Ordering::Relaxed),
+                        _ => {}
+                    }
+                    add(full_at());
                 }
                 neo_rt::ACCESS => {
                     // Neo DOS's ACCESS and ENVARC:access (steps 151 and 153).
@@ -6985,6 +12931,12 @@ fn neo_main() -> i64 {
                     say_look(&mut dog);
                     add(union(dog_at(), bubble_at()));
                 }
+                neo_rt::DESK_KEY if m.a0 == 0x1E && overview_open() => {
+                    // The Win key alone closes the view of all windows
+                    // (step 1421) before it opens the Neo menu.
+                    OVERVIEW.store(-1, Ordering::Relaxed);
+                    add(full_at());
+                }
                 neo_rt::DESK_KEY if m.a0 == 0x1E => {
                     // The Win key alone (the owner, 3.12.2026): the Neo menu
                     // opens, or closes if it is open.
@@ -7000,6 +12952,13 @@ fn neo_main() -> i64 {
                     // menu where the pointer is, or closed if it is open.
                     if CTX_OPEN.swap(false, Ordering::Relaxed) {
                         add(ctx_at());
+                    } else if let Some((port, cx, cy)) =
+                        desk.program_under(pointer.unwrap_or((desk_w() / 2, desk_h() / 2)))
+                    {
+                        // Step 1412: inside a program's window the Menu key
+                        // and Shift+F10 open the program's own menu, as a
+                        // right click there does.
+                        let _ = neo_rt::try_send(port, neo_rt::EVENT_CLICK, (cx as u64) << 16 | cy as u64, 2);
                     } else {
                         let p = pointer.unwrap_or((desk_w() / 2, desk_h() / 2));
                         let target = desk
@@ -7054,7 +13013,7 @@ fn neo_main() -> i64 {
                 }
                 neo_rt::WINDOW_DRAWN => {
                     // Typing shows in a window: the desk is in use.
-                    if srbija::activity() {
+                    if srbija::activity() | savers::activity() | savers::concert_activity() {
                         add(full_at());
                     }
                     if let Some(r) = effects::touched(desk_w(), desk_top()) {
@@ -7090,6 +13049,12 @@ fn neo_main() -> i64 {
         }
         if notes::tick(20) {
             add(full_at());
+        }
+        if awards::tick(20) {
+            add(award_at());
+        }
+        if thumb::tick(20) {
+            add(thumb::at(desk_w(), desk_h()));
         }
         // The temperature by the clock (step 209), every five seconds; the
         // Caretaker's page every two. Dijana fans herself once when it is hot.
@@ -7131,13 +13096,19 @@ fn neo_main() -> i64 {
         if roots::tick(20) {
             add(roots::area());
         }
+        if anim::tick(20) {
+            add(anim::at());
+        }
         // Čika Bre raises his šajkača at the start (step 593).
         if srbija::tick(20) {
             add(srbija::guest_at(desk_w(), desk_h()));
         }
         // Коло after the desk rests (step 595).
-        if srbija::kolo_tick(20) {
+        if srbija::kolo_tick(20) | savers::tick(20) | savers::concert_tick(20) {
             add(full_at());
+        }
+        if savers::strip_tick(20) {
+            add((0, desk_h() - 41, desk_w(), 4));
         }
         if dog.nod() != nod {
             add(dog_at());
@@ -7165,6 +13136,23 @@ fn neo_main() -> i64 {
             GOODBYE.store(3, Ordering::Relaxed);
             goodbye_preview = Some(GOODBYE_MS);
             add(full_at());
+        }
+        if TIMETRIP_KIND.load(Ordering::Relaxed) != 0 {
+            // The Time Traveller's picture moves on, and goes when done.
+            if timetrip_phase().is_none() {
+                TIMETRIP_KIND.store(0, Ordering::Relaxed);
+            }
+            add(timetrip_at());
+        }
+        if SPECTRUM_LOADING.load(Ordering::Relaxed)
+            && (ticks().wrapping_sub(SPECTRUM_LOADING_TILL.load(Ordering::Relaxed)) as i32) >= 0
+        {
+            // The tape has loaded: the border is cyan again.
+            SPECTRUM_LOADING.store(false, Ordering::Relaxed);
+            if LOOK.load(Ordering::Relaxed) == SPECTRUM_LOOK {
+                paint_wall();
+                add(full_at());
+            }
         }
         if let Some(left) = goodbye_preview {
             if left <= 0 {
@@ -7194,13 +13182,39 @@ fn neo_main() -> i64 {
             }
             closing = Some(left - 20);
         }
-        let now = time().unwrap_or((12, 0, 0));
+        let now = local(time().unwrap_or((12, 0, 0)));
         let clock_due = now != shown;
         // Draw in the back buffer, then copy what changed to the screen.
         desk.refresh();
         if let Some(r) = dirty {
             repaint(&screen, r, &desk, now, &dog, &calc);
             out.present(r);
+        }
+        // Step 1415: the click's answer is on the screen; how long it took.
+        if answer_from != 0 {
+            let t = ticks().wrapping_sub(answer_from.wrapping_sub(1)) as u64;
+            if dirty.is_some() {
+                ANSWER_N.fetch_add(1, Ordering::Relaxed);
+                ANSWER_SUM.fetch_add(t, Ordering::Relaxed);
+                ANSWER_MAX.fetch_max(t, Ordering::Relaxed);
+                if t > 10 {
+                    ANSWER_SLOW.fetch_add(1, Ordering::Relaxed);
+                }
+            }
+            answer_from = 0;
+        }
+        // Step 1413: held still long enough (0.6 s): the right-click menu.
+        if let Some((t0, q)) = hold {
+            if ticks().wrapping_sub(t0) >= 60 {
+                hold = None;
+                if desk.buttons & 1 != 0 && !CTX_OPEN.load(Ordering::Relaxed) {
+                    if let Some(target) = desk.ctx_target(q) {
+                        ctx_open(q, target);
+                        repaint(&screen, ctx_at(), &desk, now, &dog, &calc);
+                        out.present(ctx_at());
+                    }
+                }
+            }
         }
         if clock_due {
             // The tiles and the Bar's time, under windows that are over them.
@@ -7233,7 +13247,123 @@ fn neo_main() -> i64 {
                 }
             }
         }
+        // Step 996: the timer is up: a notification and Dijana says so.
+        let at = TIMER_AT.load(Ordering::Relaxed);
+        if at != 0 && neo_rt::clock() >= at {
+            TIMER_AT.store(0, Ordering::Relaxed);
+            let secs = TIMER_SECS.load(Ordering::Relaxed);
+            let mut line = lang::Txt::new();
+            if secs >= 60 && secs % 60 == 0 {
+                let _ = core::fmt::Write::write_fmt(&mut line, format_args!("TIMER {} min: Tajmer / Timer", secs / 60));
+            } else {
+                let _ = core::fmt::Write::write_fmt(&mut line, format_args!("TIMER {} s: Tajmer / Timer", secs));
+            }
+            notes::own(line.as_str(), 1);
+            line.push("\n");
+            let _ = neo_rt::print(line.as_str());
+            dog.say("Vreme je isteklo!", "Time is up!");
+            dog.wake();
+            repaint(&screen, full_at(), &desk, now, &dog, &calc);
+            out.present(full_at());
+        }
+        // Step 1261: FX TEST draws the whole desk ten times with every
+        // effects profile and writes the time per frame to the log, where
+        // Neo DOS reads it. The profile is put back.
+        if FX_TEST.swap(false, Ordering::Relaxed) {
+            let (old, extras) = (effects::profile() | effects::reduced_bit() | effects::more_bit(), effects::extras());
+            let mut line = lang::Txt::new();
+            let _ = core::fmt::Write::write_fmt(&mut line, format_args!("FX TEST {}x{}:", desk_w(), desk_h()));
+            for (p, word) in [(effects::OFF, "off"), (effects::CALM, "calm"), (effects::FULL, "full")] {
+                effects::set(p, extras);
+                desk.restyle();
+                let t0 = ticks();
+                for _ in 0..10 {
+                    repaint(&screen, full_at(), &desk, now, &dog, &calc);
+                    out.present(full_at());
+                }
+                // Ten frames, ticks of 10 ms: the ticks are the ms per frame.
+                let ms = ticks().wrapping_sub(t0);
+                let _ = core::fmt::Write::write_fmt(&mut line, format_args!(" {} {} ms", word, ms));
+            }
+            effects::set(old, extras);
+            desk.restyle();
+            repaint(&screen, full_at(), &desk, now, &dog, &calc);
+            out.present(full_at());
+            line.push(" per frame");
+            notes::own(line.as_str(), 1);
+            line.push("\n");
+            let _ = neo_rt::print(line.as_str());
+            repaint(&screen, full_at(), &desk, now, &dog, &calc);
+            out.present(full_at());
+        }
         out.move_arrow(pointer);
         neo_rt::sleep(2);
     }
 }
+
+/// Step 996: when the timer is up (the clock's seconds, 0 none) and how
+/// long it was (desk tag 49, 9).
+static TIMER_AT: AtomicU64 = AtomicU64::new(0);
+static TIMER_SECS: AtomicU64 = AtomicU64::new(0);
+
+/// Step 1415 (SPEED ANSWER, desk tag 49, 10): how fast the desk answered
+/// clicks since the start, as a notification and a line in the log (a1 1
+/// starts counting again).
+fn answer_report(clear: bool) {
+    let n = ANSWER_N.load(Ordering::Relaxed);
+    let mut line = lang::Txt::new();
+    if n == 0 {
+        line.push("ANSWER 0: nijedan klik još / no clicks yet");
+    } else {
+        let avg = ANSWER_SUM.load(Ordering::Relaxed) * 10 / n;
+        let max = ANSWER_MAX.load(Ordering::Relaxed) * 10;
+        let slow = ANSWER_SLOW.load(Ordering::Relaxed);
+        let _ = core::fmt::Write::write_fmt(
+            &mut line,
+            format_args!("ANSWER {} clicks: average {} ms, slowest {} ms, over 100 ms {}", n, avg, max, slow),
+        );
+    }
+    notes::own(line.as_str(), 1);
+    line.push("\n");
+    let _ = neo_rt::print(line.as_str());
+    if clear {
+        for a in [&ANSWER_N, &ANSWER_SUM, &ANSWER_MAX, &ANSWER_SLOW] {
+            a.store(0, Ordering::Relaxed);
+        }
+    }
+}
+
+/// Step 1418: where each window was last put by hand, by its name (the
+/// eight bytes of the title as one number), for this session.
+const PLACES: usize = 16;
+static PLACE_KEY: [AtomicU64; PLACES] = [const { AtomicU64::new(0) }; PLACES];
+static PLACE_AT: [AtomicU64; PLACES] = [const { AtomicU64::new(0) }; PLACES];
+static PLACE_NEXT: AtomicU64 = AtomicU64::new(0);
+/// Windows keep their place (on by default; `WINDOW PLACES OFF`).
+static PLACES_ON: AtomicBool = AtomicBool::new(true);
+
+fn keep_place(title: [u8; 8], (x, y): (i32, i32)) {
+    if !PLACES_ON.load(Ordering::Relaxed) {
+        return;
+    }
+    let key = u64::from_le_bytes(title).max(1);
+    let k = (0..PLACES).find(|&k| PLACE_KEY[k].load(Ordering::Relaxed) == key).unwrap_or_else(|| {
+        let k = PLACE_NEXT.fetch_add(1, Ordering::Relaxed) as usize % PLACES;
+        PLACE_KEY[k].store(key, Ordering::Relaxed);
+        k
+    });
+    PLACE_AT[k].store((x as u32 as u64) << 32 | y as u32 as u64, Ordering::Relaxed);
+}
+
+fn kept_place(title: [u8; 8]) -> Option<(i32, i32)> {
+    if !PLACES_ON.load(Ordering::Relaxed) {
+        return None;
+    }
+    let key = u64::from_le_bytes(title).max(1);
+    let k = (0..PLACES).find(|&k| PLACE_KEY[k].load(Ordering::Relaxed) == key)?;
+    let v = PLACE_AT[k].load(Ordering::Relaxed);
+    Some(((v >> 32) as u32 as i32, v as u32 as i32))
+}
+
+/// Step 1261: FX TEST asked for (desk tag 49, 8).
+static FX_TEST: AtomicBool = AtomicBool::new(false);
