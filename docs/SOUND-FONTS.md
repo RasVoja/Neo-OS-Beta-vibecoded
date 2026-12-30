@@ -30,7 +30,7 @@ What is missing is the **font itself**: one file format, one place (`SOUNDS:`), 
 | 1465 | **The sound font file and `SOUNDS:`**: a `.neosound` folder (or zip) with a `font.txt` that maps moments to sounds (WAV, MP3, or a synth line for Ritam/Kiselina) and says the font's name, author, licence; installed fonts live in the `SOUNDS:` assign (the modular rule: like `FONTS:` and `LIBS:`). The current `SOUNDSET` sets become the first six fonts | Prefs › Sound › *Sound font* (a list with Play); `SOUNDFONT LIST`, `SOUNDFONT USE <name>`, `SOUNDFONT PLAY <moment>` | type fonts (Mac OS, 1984); SoundFont 2 for MIDI (E-mu and Creative, 1996); Windows sound schemes (1992) |
 | 1466 | **The moments list (earcons)**: about 40 named moments in groups (system: start, shut down, log in, lock; windows: open, close, minimise, snap; files: copy, move, Bin, empty Bin; messages: info, attention, error, done, mail, chat; input: key, click, drag, drop, scroll end; time: timer, alarm, hour chime), each with a short description for authors. A font may fill only some; the rest fall back to the font *Neo Silver* | Theme editor › *Sounds* tab shows every moment with Play and Change | earcons (Meera Blattner and others, 1989); SonicFinder (William Gaver, Apple, 1989) |
 | 1467 | **`neo-sound.library`**: one call `play_moment("done")` for programs, games and Neo BASIC (`SOUND MOMENT "done"`); mixed with the music, never louder than it; follows the sound profile and the *Quiet* switch | — (a library); Neo BASIC `SOUND MOMENT` | AmigaOS `datatypes` and AHI (1992, 1996); the Android SoundPool (2008) |
-| 1468 | **Sound packs for all current looks**: every look gets its font, made by us (synths, our recordings, the owner's instrumentals), with a Serbian angle where it fits: Ja volim Srbiju (frula, tamburica, truba at 100 %), Yugonostalgia (Galaksija beeps, the TV test card tone), Roots (marimba, dub echo, the owner's riddims as LTDFM pack), ICE (QL beeps), Amiga looks (Paula-style chip tones), Spectrum (the loading tone), Hi-Fi (a deck's soft relays) | Look › *Sound and motion* › *Sound font: follows the look* | the looks' own sources (see [THEMES.md](THEMES.md)) |
+| 1468 | **Sound packs for all current looks**: every look gets its font, made by us (synths, our recordings, the owner's instrumentals), with a Serbian angle where it fits: Ja volim Srbiju (frula, tamburica, truba at 100 %), Yugonostalgia (Galaksija beeps, the TV test card tone), Roots (marimba, dub echo, the owner's own riddims), ICE (QL beeps), Amiga looks (Paula-style chip tones), Spectrum (the loading tone), Hi-Fi (a deck's soft relays) | Look › *Sound and motion* › *Sound font: follows the look* | the looks' own sources (see [THEMES.md](THEMES.md)) |
 | 1469 | **The theme editor's Sounds tab**: change any moment of a font by picking a file from `SAMPLES:`, `DH0:Music/` or a recording, cut it in Wave (Talas) first, Save as a new font (*Mine*); export and import a font as one file | Theme editor › Sounds; `SOUNDFONT SAVE AS <name>`, `SOUNDFONT EXPORT <name> TO USB0:` | Theme Central (step 439); Winamp skins (1997) |
 
 ### Part B: sound as the OS's output and the user's input (1.0 and 1.1)
@@ -58,12 +58,12 @@ What is missing is the **font itself**: one file format, one place (`SOUNDS:`), 
 | B, ambient, spatial earcons, audio haptics, sound for access | 1470 to 1473 | 1.0 (end, with 797) | about 4.5 pm |
 | B, sound as input | 1474 | 1.1 | about 1.5 pm |
 
-## Open questions for the owner
+## The owner's answers (30 December 2026)
 
-| # | Question | Proposal |
+| # | Question | Answer |
 | --- | --- | --- |
-| Q1 | Name: *Sound font* (SR *Zvučni font*), or *Sound pack* (SR *Zvučni paket*)? | *Zvučni font / Sound font*, since it works like a type font |
-| Q2 | Should every new look get its font from the start (rule like "every look has its icon set")? | Yes, with *Neo Silver* as the fallback for missing moments |
-| Q3 | Ambient sound in 1.0 or in 1.1? | 1.0 end, off by default |
-| Q4 | Sound as input (clap, whistle) in 1.1 or 1.2 with the assistant? | 1.1 for clap and level, voice in 1.2 |
-| Q5 | Should the LTDFM / Root Sounds pack be the Roots font (with the owner's music)? | Yes, as an optional pack, as the LTDFM rule says |
+| Q1 | Name: *Sound font* (SR *Zvučni font*), or *Sound pack* (SR *Zvučni paket*)? | **Sound font** (SR *Zvučni font*) |
+| Q2 | Should every new look get its font from the start (rule like "every look has its icon set")? | **Yes, a rule**: every look has its sound font, *Neo Silver* fills missing moments |
+| Q3 | Ambient sound in 1.0 or in 1.1? | **1.0** (end), off by default |
+| Q4 | Sound as input (clap, whistle) in 1.1 or 1.2 with the assistant? | **Yes**: 1.1 for clap and level, voice in 1.2 |
+| Q5 | What is the Roots font made of? | **Our own and the owner's own sounds**; no label pack and no approval to ask for. The Legalize theme stays as an **18+** corner with a link to the compilation ([RASTA-THEME.md](RASTA-THEME.md)) |

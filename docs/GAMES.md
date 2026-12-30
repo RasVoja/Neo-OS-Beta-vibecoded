@@ -188,18 +188,9 @@ These ship as ready-made games through Flatpak like the table above. All licence
 
 **Recommendation for the strategy shelf, in order:** Freeciv and OpenTTD first (smallest, run on a Pi 5), then UFO: Alien Invasion as the free X-COM, FreeOrion and Widelands, then OpenXcom ("Defenders") with *Bring your game files* for those who own X-COM.
 
-### Neo concept games with LTDFM music (optional, separate package)
+### Music in Neo concept games
 
-The owner's publisher **LTDFM** (LTDFM Music Global) may allow its music and cover art to be used in Neo games. This is a **plan, not a promise**, and it depends on a written agreement.
-
-- **Separate package, not in the free ISO.** Music and art under the publisher's licence are **not free (not GPL or CC)**, so they come as their own optional package, e.g. *Neo Soundtrack Pack: LTDFM*, which the user installs on purpose. The GPL games and the ISO stay fully free; the games still play with free music without the pack.
-- **What the agreement must say (to be checked with the publisher):** which tracks and pictures; may they be **redistributed for free** with the games; on which platforms (ISO extra, Treasury download, videos, demos); attribution text; how long; may they be streamed in videos and demos; what happens with artists' rights and collecting societies (e.g. SOKOJ in Serbia; to be checked).
-- **Where it fits:** Neo's own games first: **Crystal** (sound and particles already follow the music), **Cosmos Pinball** (one table per album), **Potjera** (the radio in the car), **Forest Bane**, the Arcade Hall start and attract mode, plus *Gramophone* playlists for the games. The art (covers, posters) can become a Pinball table, a Crystal background set or a loading screen, always with the artist's name.
-- **Credits in the game.** Every track shows *artist, title, LTDFM* in the game's music page and the end credits.
-
-Inspired by: game soundtracks licensed from labels, e.g. *Wipeout* (Psygnosis, PlayStation, 1995) and *Tony Hawk's Pro Skater* (Neversoft, 1999); the free-game rule of keeping non-free content in a separate package (Debian main and non-free, 1990s).
-
-Coding steps 560 to 565, about 5 person-months ([PROGRESS.md](PROGRESS.md)). A demo page and a video are planned for a milestone (no render now).
+The music of Neo's own games is ours or the owner's own (he is its only author), under a free licence, in the ISO. *The earlier plan of a label soundtrack pack with a written agreement was dropped on 30 December 2026 (owner).*
 
 ### Version 1.1: the games made at home in Neo (added 3 December 2026)
 
@@ -227,7 +218,7 @@ Inspired by: the SDL ports to AmigaOS 4 and MorphOS (2000s), Haiku's native game
 3. Grandmaster, Crystal, Cosmos Pinball, Forest Bane.
 4. Block 70, Uskoks, Midnight Poker, then Potjera (Pursuit).
 5. Warblade Neo only with a licence.
-6. Strategy shelf: Freeciv and OpenTTD, then UFO: Alien Invasion, FreeOrion and Widelands, then OpenXcom ("Defenders") with *Bring your game files*; the LTDFM soundtrack pack only after a written agreement.
+6. Strategy shelf: Freeciv and OpenTTD, then UFO: Alien Invasion, FreeOrion and Widelands, then OpenXcom ("Defenders") with *Bring your game files*.
 7. Version 1.1: native Neo ports of the Open Games Pack (steps 566 to 571).
 8. Version 1.3: Neo's own games made in Neo BASIC and Rust (Dijana's Trail, Forest Bane, Sputnik 89, steps 924 to 940), engine demos that grow into games and the rest of the games above with Orbit and Arena 22 in full (steps 941 to 949 and 960 to 971) ([ROADMAP-1.3.md](ROADMAP-1.3.md)).
 9. Version 1.3, theme 4: Neo games use the whole system (game profile, own screen, save anywhere, a port per game, datatypes, Dijana's hints, widgets, your own music, second monitor, LAN without accounts, fair-games rule), steps 1143 to 1158 ([GAMES-OS.md](GAMES-OS.md)).

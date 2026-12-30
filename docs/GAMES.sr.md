@@ -188,18 +188,9 @@ Dolaze kao gotove igre preko Flatpaka, kao u tabeli gore. Sve licence **treba po
 
 **Preporuka za policu strategija, redom:** prvo Freeciv i OpenTTD (najmanji, rade na Pi 5), pa UFO: Alien Invasion kao slobodni X-COM, FreeOrion i Widelands, pa OpenXcom („Branioci”) sa *Donesi fajlove svoje igre* za one koji imaju X-COM.
 
-### Neo koncept igre sa LTDFM muzikom (opcioni, odvojeni paket)
+### Muzika u Neo koncept igrama
 
-Vlasnikov izdavač **LTDFM** (LTDFM Music Global) može da dozvoli korišćenje svoje muzike i omota u Neo igrama. Ovo je **plan, ne obećanje**, i zavisi od pisanog dogovora.
-
-- **Odvojen paket, ne u slobodnom ISO-u.** Muzika i crteži pod licencom izdavača **nisu slobodni (nisu GPL ni CC)**, pa dolaze kao poseban opcioni paket, npr. *Neo Soundtrack paket: LTDFM*, koji korisnik namerno instalira. GPL igre i ISO ostaju potpuno slobodni; igre se igraju i bez paketa, sa slobodnom muzikom.
-- **Šta dogovor mora da kaže (proveriti sa izdavačem):** koje numere i slike; smeju li da se **besplatno dele** uz igre; na kojim mestima (dodatak uz ISO, preuzimanje iz Riznice, videi, demoi); tekst zahvalnice; koliko dugo; smeju li u videe i demoe; kako stoje prava izvođača i kolektivne organizacije (npr. SOKOJ u Srbiji; proveriti).
-- **Gde se uklapa:** prvo naše Neo igre: **Kristal** (zvuk i čestice već prate muziku), **Fliper Kosmos** (jedan sto po albumu), **Potjera** (radio u kolima), **Šumski Bane**, početak i attract mode Arkadne sale, plus *Gramofon* plejliste za igre. Crteži (omoti, posteri) mogu da postanu sto flipera, pozadine Kristala ili ekran za učitavanje, uvek sa imenom autora.
-- **Zahvalnica u igri.** Svaka numera pokazuje *izvođač, naslov, LTDFM* na strani muzike u igri i na odjavnoj špici.
-
-Inspirisano: muzika za igre licencirana od izdavača, npr. *Wipeout* (Psygnosis, PlayStation, 1995) i *Tony Hawk's Pro Skater* (Neversoft, 1999); pravilo slobodnih igara da neslobodan sadržaj ide u odvojen paket (Debian main i non-free, 1990-te).
-
-Koraci kodiranja 560 do 565, oko 5 čovek-meseci ([PROGRESS.md](PROGRESS.md)). Demo strana i video su planirani za milestone (bez renderovanja sada).
+Muzika naših Neo igara je naša ili vlasnikova (on joj je jedini autor), pod slobodnom licencom, u ISO-u. *Raniji plan paketa muzike izdavača uz pisani dogovor otpao je 30. decembra 2026 (vlasnik).*
 
 ### Verzija 1.1: igre domaće u Neou (dodato 3. decembra 2026)
 
@@ -227,7 +218,7 @@ Inspirisano: SDL portovi za AmigaOS 4 i MorphOS (2000-te), domaći portovi igara
 3. Velemajstor, Kristal, Fliper Kosmos, Šumski Bane.
 4. Blok 70, Uskoci, Ponoćni poker, pa Potjera.
 5. Warblade Neo samo uz licencu.
-6. Polica strategija: Freeciv i OpenTTD, pa UFO: Alien Invasion, FreeOrion i Widelands, pa OpenXcom („Branioci”) sa *Donesi fajlove svoje igre*; LTDFM paket muzike tek posle pisanog dogovora.
+6. Polica strategija: Freeciv i OpenTTD, pa UFO: Alien Invasion, FreeOrion i Widelands, pa OpenXcom („Branioci”) sa *Donesi fajlove svoje igre*.
 7. Verzija 1.1: domaći Neo portovi Open Games Pack-a (koraci 566 do 571).
 8. Verzija 1.3: Neo igre napravljene u Neo BASIC-u i Rust-u (Dijanin trag, Šumski Bane, Sputnik 89, koraci 924 do 940), demoi motora koji rastu u igre i ostale igre iznad sa Orbitom i Arenom 22 u punoj verziji (koraci 941 do 949 i 960 do 971) ([ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)).
 9. Verzija 1.3, tema 4: Neo igre koriste ceo sistem (profil za igru, svoj ekran, sejv bilo gde, port po igri, datatype-ovi, Dijanini saveti, vidžeti, tvoja muzika, drugi monitor, LAN bez naloga, pravilo poštenih igara), koraci 1143 do 1158 ([GAMES-OS.sr.md](GAMES-OS.sr.md)).

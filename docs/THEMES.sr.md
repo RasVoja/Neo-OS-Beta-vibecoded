@@ -385,7 +385,7 @@ Inspirisano sa: Amigin uređivač pokazivača u Preferences (Workbench 1.0, Comm
 
 ## Izgled Korenje, Rasta i Reggae (dodato 30. novembra 2026)
 
-Opcioni izgled sa crvenom, zlatnom i zelenom prugom na vinil crnoj, pesku i palminom drvetu, sa ikonama kao sanduk ploča, tri pozadine *Korenje i vinil*, izgledom gramofona za Gramofon i Dijanom sa naočarima i pletenom kapom. Nikad podrazumevan. Muzika sa vlasnikovog izdavača LTDFM Music Global dolazi samo kao poseban **Root Sounds** paket van GPL-a, uz pismenu dozvolu. Ceo plan, easter egg-ovi i rizici: [RASTA-THEME.sr.md](RASTA-THEME.sr.md). Inspirisano: rastafarijanska crvena, zlatna i zelena (Jamajka, od 1930-ih), jamajčanska sound system kultura (od 1950-ih). Koraci kodiranja 382 do 388, oko 7 čovek-meseci.
+Opcioni izgled sa crvenom, zlatnom i zelenom prugom na vinil crnoj, pesku i palminom drvetu, sa ikonama kao sanduk ploča, tri pozadine *Korenje i vinil*, izgledom gramofona za Gramofon i Dijanom sa naočarima i pletenom kapom. Nikad podrazumevan. Zvuci su naši i vlasnikovi; tema Legalizuj je kutak **18+** sa linkom ka kompilaciji. Ceo plan, easter egg-ovi i rizici: [RASTA-THEME.sr.md](RASTA-THEME.sr.md). Inspirisano: rastafarijanska crvena, zlatna i zelena (Jamajka, od 1930-ih), jamajčanska sound system kultura (od 1950-ih). Koraci kodiranja 382 do 388, oko 7 čovek-meseci.
 
 Kodirano 3. decembra 2026 (koraci 382 do 384): tri pozadine, Roots ikone u Neo meniju, pločica Gramofon sa gramofonom i Dijana Korenje; vidi *Šta je kodirano* u [RASTA-THEME.sr.md](RASTA-THEME.sr.md).
 

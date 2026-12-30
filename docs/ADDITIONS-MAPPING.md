@@ -40,7 +40,7 @@ There are no separate ROADMAP-1.1 or ROADMAP-1.2 files; 1.1 and 1.2 live in ROAD
 
 **Answer for the review:** yes, everything the owner approved on 3 December 2026 is in the roadmap (572 to 581, SR and EN). What is missing is **FEATURES.md**: eight of the ten approved steps (573 to 581 without 572) are not listed there. Only the concept hardware has no step, as intended.
 
-Two old references in ADDITIONS-REVIEW are out of date: "Theme Central 382 to 385" is now **439** (382 to 388 are Roots), and "Meter gauges 387" is now Root Sounds (387). Theme Central (439) is also missing from FEATURES.md.
+Two old references in ADDITIONS-REVIEW are out of date: "Theme Central 382 to 385" is now **439** (382 to 388 are Roots), and "Meter gauges 387" is now the Roots sounds and the 18+ corner (387). Theme Central (439) is also missing from FEATURES.md.
 
 ## 2. Other docs: features in prose with no step
 

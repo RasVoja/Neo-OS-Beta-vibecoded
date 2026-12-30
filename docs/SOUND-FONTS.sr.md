@@ -30,7 +30,7 @@ Fali **sam font**: jedan format fajla, jedno mesto (`SOUNDS:`), uređivač i tre
 | 1465 | **Fajl zvučnog fonta i `SOUNDS:`**: fascikla (ili zip) `.neosound` sa `font.txt` koji vezuje trenutke za zvukove (WAV, MP3 ili red za sintisajzer Ritam/Kiselina) i kaže ime fonta, autora, licencu; instalirani fontovi žive u `SOUNDS:` (pravilo modularnosti, kao `FONTS:` i `LIBS:`). Današnji setovi `SOUNDSET` postaju prvih šest fontova | Podešavanja › Zvuk › *Zvučni font* (spisak sa Pusti); `SOUNDFONT LIST`, `SOUNDFONT USE <ime>`, `SOUNDFONT PLAY <trenutak>` | fontovi slova (Mac OS, 1984); SoundFont 2 za MIDI (E-mu i Creative, 1996); zvučne šeme Windows-a (1992) |
 | 1466 | **Spisak trenutaka (zvučne ikonice, earcons)**: oko 40 imenovanih trenutaka u grupama (sistem: start, gašenje, prijava, zaključavanje; prozori: otvori, zatvori, umanji, prilepi; fajlovi: kopiraj, premesti, Korpa, isprazni Korpu; poruke: info, pažnja, greška, gotovo, pošta, ćaskanje; unos: taster, klik, prevlačenje, spuštanje, kraj skrola; vreme: tajmer, alarm, otkucaj sata), svaki sa kratkim opisom za autore. Font može da popuni samo deo; ostali se uzimaju iz fonta *Neo Srebro* | Uređivač tema › kartica *Zvuci* pokazuje svaki trenutak sa Pusti i Promeni | earcons (Meera Blattner i drugi, 1989); SonicFinder (William Gaver, Apple, 1989) |
 | 1467 | **`neo-sound.library`**: jedan poziv `play_moment("done")` za programe, igre i Neo BASIC (`SOUND MOMENT "done"`); meša se sa muzikom, nikad glasnije od nje; prati profil zvuka i prekidač *Tišina* | — (biblioteka); Neo BASIC `SOUND MOMENT` | AmigaOS `datatypes` i AHI (1992, 1996); Android SoundPool (2008) |
-| 1468 | **Zvučni paketi za sve današnje izglede**: svaki izgled dobija svoj font, koji pravimo mi (sintisajzeri, naši snimci, vlasnikovi instrumentali), sa srpskim uglom gde paše: Ja volim Srbiju (frula, tamburica, truba na 100 %), Jugonostalgija (pištanje Galaksije, ton test slike), Korenje (marimba, dab eho, vlasnikovi ritmovi kao LTDFM paket), ICE (QL pištanje), Amiga izgledi (čip tonovi u stilu Paule), Spectrum (ton učitavanja), Hi-Fi (meki releji uređaja) | Izgled › *Zvuk i pokret* › *Zvučni font: prati izgled* | izvori samih izgleda (vidi [THEMES.sr.md](THEMES.sr.md)) |
+| 1468 | **Zvučni paketi za sve današnje izglede**: svaki izgled dobija svoj font, koji pravimo mi (sintisajzeri, naši snimci, vlasnikovi instrumentali), sa srpskim uglom gde paše: Ja volim Srbiju (frula, tamburica, truba na 100 %), Jugonostalgija (pištanje Galaksije, ton test slike), Korenje (marimba, dab eho, vlasnikovi sopstveni ritmovi), ICE (QL pištanje), Amiga izgledi (čip tonovi u stilu Paule), Spectrum (ton učitavanja), Hi-Fi (meki releji uređaja) | Izgled › *Zvuk i pokret* › *Zvučni font: prati izgled* | izvori samih izgleda (vidi [THEMES.sr.md](THEMES.sr.md)) |
 | 1469 | **Kartica Zvuci u uređivaču tema**: menjaš bilo koji trenutak fonta biranjem fajla iz `SAMPLES:`, `DH0:Music/` ili snimka, prvo ga isečeš u Talasu, Sačuvaj kao novi font (*Moj*); izvoz i uvoz fonta kao jednog fajla | Uređivač tema › Zvuci; `SOUNDFONT SAVE AS <ime>`, `SOUNDFONT EXPORT <ime> TO USB0:` | Centrala tema (korak 439); Winamp skinovi (1997) |
 
 ### Deo B: zvuk kao izlaz OS-a i unos korisnika (1.0 i 1.1)
@@ -58,12 +58,12 @@ Fali **sam font**: jedan format fajla, jedno mesto (`SOUNDS:`), uređivač i tre
 | B, ambijent, prostorne zvučne ikonice, zvučna haptika, zvuk za pristupačnost | 1470 do 1473 | 1.0 (kraj, uz 797) | oko 4,5 č-m |
 | B, zvuk kao unos | 1474 | 1.1 | oko 1,5 č-m |
 
-## Otvorena pitanja za vlasnika
+## Odgovori vlasnika (30. decembar 2026)
 
-| # | Pitanje | Predlog |
+| # | Pitanje | Odgovor |
 | --- | --- | --- |
-| P1 | Ime: *Zvučni font* (EN *Sound font*) ili *Zvučni paket* (EN *Sound pack*)? | *Zvučni font / Sound font*, jer radi kao font slova |
-| P2 | Da li svaki novi izgled dobija svoj font od starta (pravilo kao "svaki izgled ima svoj set ikona")? | Da, sa *Neo Srebrom* kao rezervom za trenutke koji fale |
-| P3 | Ambijentalni zvuk u 1.0 ili u 1.1? | Kraj 1.0, podrazumevano isključen |
-| P4 | Zvuk kao unos (pljesak, zvižduk) u 1.1 ili u 1.2 uz asistenta? | 1.1 za pljesak i nivo, glas u 1.2 |
-| P5 | Da li LTDFM / Root Sounds paket bude font Korenja (sa vlasnikovom muzikom)? | Da, kao paket po izboru, kako kaže LTDFM pravilo |
+| P1 | Ime: *Zvučni font* (EN *Sound font*) ili *Zvučni paket* (EN *Sound pack*)? | **Zvučni font** (EN *Sound font*) |
+| P2 | Da li svaki novi izgled dobija svoj font od starta (pravilo kao "svaki izgled ima svoj set ikona")? | **Da, pravilo**: svaki izgled ima svoj zvučni font, *Neo Srebro* popunjava trenutke koji fale |
+| P3 | Ambijentalni zvuk u 1.0 ili u 1.1? | **1.0** (kraj), podrazumevano isključen |
+| P4 | Zvuk kao unos (pljesak, zvižduk) u 1.1 ili u 1.2 uz asistenta? | **Da**: 1.1 za pljesak i nivo, glas u 1.2 |
+| P5 | Od čega je font Korenja? | **Od naših i vlasnikovih zvukova**; nema paketa izdavača ni odobrenja koje se traži. Tema Legalizuj ostaje kao kutak **18+** sa linkom ka kompilaciji ([RASTA-THEME.sr.md](RASTA-THEME.sr.md)) |

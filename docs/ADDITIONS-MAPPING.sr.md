@@ -40,7 +40,7 @@ Posebni fajlovi ROADMAP-1.1 i ROADMAP-1.2 ne postoje; 1.1 i 1.2 su u ROADMAP-1.0
 
 **Odgovor za pregled:** da, sve što je vlasnik odobrio 3. decembra 2026 je u roadmapu (572 do 581, SR i EN). Nedostaje **FEATURES**: osam od deset odobrenih koraka (573 do 581 bez 572) tamo nije navedeno. Samo koncept hardver nema korak, kako je i dogovoreno.
 
-Dve stare reference u ADDITIONS-REVIEW su zastarele: "Centrala tema 382 do 385" je sada **439** (382 do 388 su Roots), a "Meter manometri 387" je sada Root Sounds (387). Centrala tema (439) takođe nedostaje u FEATURES.
+Dve stare reference u ADDITIONS-REVIEW su zastarele: "Centrala tema 382 do 385" je sada **439** (382 do 388 su Roots), a "Meter manometri 387" je sada zvuci Korenja i kutak 18+ (387). Centrala tema (439) takođe nedostaje u FEATURES.
 
 ## 2. Ostali docs: funkcije opisane u tekstu bez koraka
 

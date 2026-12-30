@@ -361,7 +361,7 @@ The order is the owner's plan from 5 % to 10 % (blocks, see [ROADMAP-1.0.md](ROA
 - **Free strategy games [1.0]:** Freeciv, OpenTTD (with its free OpenGFX/OpenSFX/OpenMSX sets), UFO: Alien Invasion (the fully free X-COM-style game), FreeOrion, Widelands, Warzone 2100 and Hedgewars join 0 A.D. and Wesnoth as ready-made games through Flatpak.
 - **OpenXcom as "Defenders" [1.0]:** the GPL-3.0 engine ships; the original X-COM data is not free, so the user brings it from their own copy (Steam, GOG or CD). Neo never ships protected game files.
 - **"This game needs your own files" [1.0]:** one page in Arcade for OpenXcom, OpenApoc, Pyskool, ROMs and BIOS files: find them on this computer, choose a folder or a CD/ISO, check names and checksums, copy into `DOCS:Games/`, re-check after a Renewal update. Inspired by: the OpenXcom data folder (2010 on), the MAME ROM audit (1997 on), the OpenRA content installer (2010 on).
-- **LTDFM soundtrack pack [1.3, plan]:** music and art of the LTDFM label for Neo's own games (Crystal, Cosmos Pinball, Potjera) as a separate optional package, only after a written agreement with the publisher; the ISO stays free. Inspired by: licensed soundtracks in *Wipeout* (Psygnosis, 1995) and *Tony Hawk's Pro Skater* (Neversoft, 1999).
+- *Step 565, a label soundtrack pack, dropped on 30 December 2026 (owner): game music is ours or the owner's own.*
 - Coding steps 560 to 565, about 5 person-months. **Version 1.1:** native Neo ports of these games through SDL on Neo Kit, steps 566 to 571, about 24 person-months.
 
 **Graphics, older PCs and file systems** (added 29 November 2026; details in [GRAPHICS.md](GRAPHICS.md), [FILESYSTEM.md](FILESYSTEM.md), [INSTALLER.md](INSTALLER.md))
@@ -419,10 +419,10 @@ The order is the owner's plan from 5 % to 10 % (blocks, see [ROADMAP-1.0.md](ROA
 **Inspiration lists**
 - AmigaOS, Atari TOS and FreeMiNT, classic Mac, BeOS and Haiku, RISC OS, Plan 9 from Bell Labs, the ZX Spectrum, and modern macOS and Unix habits: see the plan pages below.
 
-### Roots look and Root Sounds (added 30 November 2026)
+### Roots look and the 18+ Legalize corner (added 30 November 2026)
 
 - **Roots look** (optional, never the default): red, gold and green stripes on vinyl black, sand and palm wood; record-crate icons; three backdrops *Roots and vinyl*; a turntable skin for Gramophone; Dijana in sunglasses and a knitted cap; Neo DOS eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE`; *Dub waves* screen saver. Inspired by: Rastafarian red, gold and green (Jamaica, from the 1930s), sound system culture (Jamaica, 1950s on), `fortune` (Unix, 1979).
-- **Root Sounds** pack: songs and credits from Root Label / LTDFM Music Global, a separate non-GPL package outside the base ISO, only with the label's written permission; can be switched off or removed.
+- **Roots sounds and the 18+ Legalize corner** (changed 30 December 2026): our own and the owner's own sounds as the Roots sound font; the `LEGALIZE` egg with a link to the *Legalizuj 2026* compilation, marked 18+, adult accounts only, off by default.
 - Coded 3 December 2026 (steps 382 to 384): the three backdrops *Roots*, *Vinyl* and *Sound system* (Neo menu › Backdrop), Roots icons in the Neo menu, the **Gramophone** tile with a turning record and tonearm (Neo menu › Gramophone, in any look), Dijana Roots who nods on the beat, and an empty guest slot. No sound yet (no audio driver). After the owner's test: the Gramophone stays in every look, and every desk tile moves by its title strip.
 - Coding steps 382 to 388, about 7 person-months ([RASTA-THEME.md](RASTA-THEME.md)).
 
