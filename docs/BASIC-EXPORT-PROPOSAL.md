@@ -27,7 +27,7 @@ Rules that apply to every proposed step: everything is reachable from the **GUI,
 | Small Neo programs: tiles, Kids' room games, screen savers, school exercises | Neo Anywhere WebAssembly packages (P3, steps 353 and 354) | Same runtime, same package, one export wizard (steps 976, 977) | Tao Group VP and intent (1998); Amiga Anywhere (Amiga Inc., 2001, to be checked) | Neo School exercises shared with a class that uses other computers |
 | Macros and rules inside programs | `neo-basic.library` macros (step 865) | Macros stay inside their program; they can be shown as blocks (step 984), but are not exported apart from it | VBA (Microsoft, 1993) | |
 | Large programs (Quill, NeoFilm, Cabinet) | Native | Stay native; no export | | |
-| The OS itself | HTML demos of the desk exist ([html/](html/)) | Not exported. The browser demos stay demos; a real NBPOS in a browser tab would need an x86_64 emulator in WebAssembly and is only an idea for later, no step | | |
+| The OS itself | HTML demos of the desk exist ([html/](html/)) | Not exported. The browser demos stay demos; a real NBPOS in a browser tab would need an x86_64 emulator in WebAssembly and is now step **1400** (1.3, since 25 December 2026) | | |
 
 **Answer:** the export is not only for BASIC. It is an **OS service for small programs** (made in Neo BASIC, in a visual view, from a DreamCatcher map, or as a tile), with one package and one wizard. Big programs and the OS stay native.
 
@@ -117,7 +117,7 @@ Ideas already in the docs are not repeated: events (H4), buttons from areas (H5,
 | Web | One self-contained HTML file (runtime, `.wasm` and data inside), runs offline in any modern browser | 1.0 |
 | Windows, macOS, Linux | The free **Neo Player**, or a single file with the Player and the program joined | 1.0 (Linux, Windows), macOS to be checked (signing) |
 | Android and iOS | Neo Player for phones; iOS through a web app first, since shops limit runtimes | 1.2 |
-| AROS and classic Amiga | Only as an idea for 1.3: a Player on AROS ([AROS pack, steps 807 to 815](ROADMAP-1.0.md)); no step | idea |
+| AROS and classic Amiga | Only as an idea for 1.3: a Player on AROS ([AROS pack, steps 807 to 815](ROADMAP-1.0.md)); now step **1401** (since 25 December 2026) | planned |
 
 **What does not travel:** what needs the OS itself (Lux ports to other Neo programs, Datatypes beyond common formats, `ENV:`, live DreamCatcher boards, Neo DOS commands). The manifest lists it, the export wizard says in plain words *"These 2 things work only on NBPOS: ..."*, and the program can check `ON NBPOS` to offer a simpler path.
 

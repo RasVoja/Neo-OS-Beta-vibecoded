@@ -160,7 +160,7 @@ Steps 279 and 280 are the Renewal window ([INSTALLER.md](INSTALLER.md)), then:
 | 281 | AutoTune 1: builds for several processor levels in Treasury and Renewal, the installer picks one; runtime CPU feature detection in Neo libraries |
 | 282 | AutoTune 2 and 3: local use profile, PGO rebuild in the background with this computer's key and a way back; GPU compute for thumbnails, scaling and video |
 
-About **8 person-months**: `ENV:` with isolation 1.5, versions, history and backup 2, AutoTune builds and detection 1.5, PGO rebuild and GPU compute 3. Amithlon and Umilator are a design note, with no step of their own.
+About **8 person-months**: `ENV:` with isolation 1.5, versions, history and backup 2, AutoTune builds and detection 1.5, PGO rebuild and GPU compute 3. Amithlon and Umilator were a design note; since 25 December 2026 the *Amithlon start* is step **1399** (1.2) in [ROADMAP-1.0.md](ROADMAP-1.0.md).
 
 
 ## I/O for modern hardware (added 29 November 2026)
