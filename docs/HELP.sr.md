@@ -80,7 +80,7 @@ Vlasnikov cilj: pomoć i pretraga koje su **interaktivnije, privlačnije i intui
 ## Tutorijal pri prvom paljenju
 
 - Pokreće se sam pri **prvom paljenju**, posle pitanja Neo Starter Packa ([ADVANCED.sr.md](ADVANCED.sr.md), X11). Svaki ekran može da se preskoči, a ceo obilazak da se prekine i nastavi.
-- Uvek ponovo dostupan iz **Pomoć › Prvi koraci** i iz **Podešavanja › Pomoć i tutorijal**.
+- Uvek ponovo dostupan iz **Pomoć › Obilazak** i iz **Podešavanja › Pomoć i tutorijal**.
 - Kratke, interaktivne lekcije sa slikama pravog interfejsa: pomeri i zatvori prozor, Traka i Neo meni, nađi fajl, sačuvaj dokument, promeni jezik, napravi prvu Vremeplov kopiju ([BACKUP.sr.md](BACKUP.sr.md)), upoznaj Dijanu.
 - Posle prve lekcije postavi jedno pitanje, *Sa čega prelaziš?*, i doda odgovarajuću stranu odozdo u obilazak.
 

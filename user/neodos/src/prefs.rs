@@ -193,7 +193,7 @@ const PREFS: [Pref; 56] = [
     ),
     p(
         START,
-        ("Ne prikazuj Prvi koraci na startu", "Do not show First steps at the start"),
+        ("Ne prikazuj Obilazak na startu", "Do not show First steps at the start"),
         "tour",
         "TOUR OFF | TOUR ON",
         "tura tour obilazak dobrodosli welcome prikazuj show tutorijal tutorial",

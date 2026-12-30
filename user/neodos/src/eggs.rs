@@ -277,7 +277,7 @@ const SLOGANS: [(&str, &str); 12] = [
         "Od Galaksije do Threadrippera: računar sa ljudskim licem.",
         "From Galaksija to Threadripper: the computer with a human face.",
     ),
-    ("Ugasi ga mirne duše: sve je snimljeno.", "Switch off with an easy mind: everything is saved."),
+    ("Ugasi ga mirne duše: sve je sačuvano.", "Switch off with an easy mind: everything is saved."),
     ("Igraj, piši, sviraj. Neo ne pita zašto.", "Play, write, make music. Neo does not ask why."),
     ("Mali je lep. Svaki megabajt zaslužuje svoje mesto.", "Small is beautiful. Every megabyte earns its place."),
     (

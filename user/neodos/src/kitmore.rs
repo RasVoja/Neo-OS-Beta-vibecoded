@@ -684,8 +684,8 @@ pub fn tour_from(arg: &str) {
         ],
         3 => &[
             (
-                "Shift+Alt+Alt je meki reset, kao Ctrl+Amiga+Amiga.",
-                "Shift+Alt+Alt is the soft reset, as Ctrl+Amiga+Amiga.",
+                "Shift+Alt+Alt je topli restart, kao Ctrl+Amiga+Amiga.",
+                "Shift+Alt+Alt is the warm restart, as Ctrl+Amiga+Amiga.",
             ),
             ("Desni klik na traku menija, kao na Workbench-u.", "Right-click the menu bar, as on Workbench."),
             ("DH0:, RAM:, RAD:, ENVARC: su tu.", "DH0:, RAM:, RAD:, ENVARC: are there."),

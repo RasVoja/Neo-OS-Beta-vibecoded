@@ -472,7 +472,7 @@ pub fn command(arg: &str) {
     let mut low = [0u8; 16];
     match w.next().map(|s| crate::lower(s, &mut low)) {
         None | Some("show") => show(),
-        Some("save") | Some("snimi") => say_saved(save("save"), false),
+        Some("save") | Some("sacuvaj") | Some("snimi") => say_saved(save("save"), false),
         Some("forget") | Some("zaboravi") => {
             forget(false);
         }

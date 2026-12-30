@@ -204,7 +204,7 @@ pub fn talas(shell: &mut Shell, arg: &str) {
         info();
         return;
     }
-    if is("save") || is("snimi") {
+    if is("save") || is("sacuvaj") || is("snimi") {
         save(shell, words.next().unwrap_or(""));
         return;
     }
@@ -618,7 +618,7 @@ fn save(shell: &Shell, file: &str) {
         Ok(_) if quiet() => {}
         Ok(_) => {
             set_name(file);
-            println!("{} {} ({} {}).", tr("Snimljeno:", "Saved:"), file, at - path.len(), tr("bajtova", "bytes"));
+            println!("{} {} ({} {}).", tr("Sačuvano:", "Saved:"), file, at - path.len(), tr("bajtova", "bytes"));
         }
         Err(e) => Shell::say_write_error(path, e),
     }
@@ -931,7 +931,7 @@ fn split(shell: &Shell, folder: &str) {
     work()[..n].copy_from_slice(&u[..n]);
     set_len(n);
     unsafe { MARKS = all };
-    println!("TALAS: {} {} {}.", tr("snimljeno regiona:", "regions saved:"), saved, folder);
+    println!("TALAS: {} {} {}.", tr("sačuvano regiona:", "regions saved:"), saved, folder);
 }
 
 /// The effects a preview and a batch may use (they keep the length, or
