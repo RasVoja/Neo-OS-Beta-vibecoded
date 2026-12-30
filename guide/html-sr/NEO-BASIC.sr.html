@@ -42,7 +42,7 @@ uzima iz BASIC-a koje su korisnici decenijama poboljšavali:
 <strong>SuperBASIC</strong> sa Sinclair QL-a sa <strong>Toolkit
 II</strong> i Toolkit-ovima zajednice, <strong>SMSQ/E SBASIC</strong>,
 <strong>NextBASIC</strong> sa ZX Spectrum Next-a i <strong>BASIC
-65</strong> sa MEGA65. Sve je <strong>[lite]</strong>: samo softver, na
+65</strong> sa MEGA65. Sve je <strong>[1.0]</strong>: samo softver, na
 običnim x86_64 i ARM računarima.</p>
 <p><strong>Pravilo</strong> (Vojin, 28. novembar 2026): bez novih
 programa. Svaka ideja na ovoj strani daje Neo BASIC-u (ili programu sa
@@ -1227,7 +1227,7 @@ sopstveni povratak</td>
 i pogledom blokova (V1): dete nacrta mapu priče („mačka › skače › nađe
 ribu”) i dobije blokove koji je odigraju.</p>
 <p>Ništa ovde ne traži Neo hardver: sve u odeljcima 9 do 11 je
-<strong>[lite]</strong>.</p>
+<strong>[1.0]</strong>.</p>
 <h2 id="šta-dobijaju-drugi-programi-ne-novi-programi">Šta dobijaju drugi
 programi (ne novi programi)</h2>
 <table>
@@ -1284,6 +1284,20 @@ sprajtom i melodijom, nacrtan u temi <strong>ICE Look</strong>, i video
 od jednog minuta iz njega (SR i EN). Prave se kad se kodira korak 258,
 da pokažu pravu stvar.</p>
 <h2 id="koraci-kodiranja-i-procena">Koraci kodiranja i procena</h2>
+<p><strong>Ceo Neo BASIC je u verziji 1.0</strong> (vlasnik, 18.
+decembar 2026: <em>„Pomeri full BASIC u 1.0”</em>): koraci 258 do 266,
+268, 269, 510 do 518 ispod, kao i 815 (dvojezične ključne reči), 865
+(<code>neo-basic.library</code>) i 866 (katalozi i editor prozora u Neo
+BASIC IDE). Brojevi koraka ostaju; 510 do 518 se poklapaju sa koracima
+Intelligent Crunch-a (<a href="CRUNCH.sr.html">CRUNCH.sr.md</a>), pa u
+ROADMAP-u nose oznaku <em>(Neo BASIC)</em>. Zbirovi: <a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>, <em>Koliko su veliki 1.1
+i 1.2</em>.</p>
+<p><strong>Pravilo za 1.1 i 1.2: sve je dostupno iz Neo DOS-a, GUI-ja i
+Neo BASIC-a</strong> (vlasnik, 18. decembar 2026). Neo BASIC i Neo DOS
+se dopunjuju novim mogućnostima OS-a: svaka nova mogućnost dobija stavku
+u GUI-ju, komandu u Neo DOS-u i naredbu ili funkciju u Neo BASIC-u, u
+okviru koraka koji je uvodi, bez posebnih koraka.</p>
 <p>Posle koraka 257 (<a
 href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a>):</p>
 <table>
@@ -1302,7 +1316,11 @@ href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a>):</p>
 <code>EXIT</code>/<code>NEXT</code>, opsezi u <code>FOR</code>,
 <code>SELect ON</code>, sečenje sa <code>TO</code>, kratke ključne reči
 velikim slovima, celi brojevi i <code>%</code>, oznake; sinonimi iz
-NextBASIC-a i BASIC-a 65 (B1 do B13)</td>
+NextBASIC-a i BASIC-a 65 (B1 do B13) <strong>Prvi deo kodiran (18.
+decembar 2026): <code>DEFine PROCedure</code>/<code>END DEFine</code> sa
+pozivom po imenu,
+<code>REPeat</code>/<code>END REPeat</code>/<code>EXIT</code> sa
+imenima, kratke ključne reči; REAL-PC-TEST 4bz.</strong></td>
 </tr>
 <tr class="even">
 <td>259</td>
@@ -1310,14 +1328,19 @@ NextBASIC-a i BASIC-a 65 (B1 do B13)</td>
 <code>ERNUM</code>/<code>ERLIN</code>/<code>REPORT</code>/<code>RETRY</code>/<code>CONTINUE</code>,
 <code>ERR_xx</code>,
 <code>TRAP</code>/<code>RESUME</code>/<code>ON ERROR</code>,
-<code>HELP</code> sa Dijaninim savetom (B14 do B18)</td>
+<code>HELP</code> sa Dijaninim savetom (B14 do B18) <strong>Prvi deo
+kodiran (17. decembar 2026), REAL-PC-TEST 4by.</strong></td>
 </tr>
 <tr class="odd">
 <td>260</td>
 <td>Fajlovi i kanali: <code>OPEN_*</code>, <code>FOP_*</code>, podaci o
 fajlu, direktan pristup, podrazumevani folderi, rad po šablonu, porodica
 kopiranja, <code>CHANNELS</code>, <code>FSERVE</code> preko Neo mrežnog
-diska (B19 do B27)</td>
+diska (B19 do B27) <strong>Prvi deo kodiran (18. decembar 2026):
+<code>OPEN_IN</code>, <code>OPEN_NEW</code>,
+<code>OPEN #n, f$ FOR INPUT|OUTPUT|APPEND</code>, <code>PRINT #</code>,
+<code>INPUT #</code>, <code>EOF(n)</code>, <code>CLOSE</code>;
+REAL-PC-TEST 4bz.</strong></td>
 </tr>
 <tr class="even">
 <td>261</td>
@@ -1326,7 +1349,8 @@ diska (B19 do B27)</td>
 <code>INSTR</code>, <code>FILL$</code>,
 <code>UPPER$</code>/<code>LOWER$</code>/<code>TRIM$</code>/<code>PAD$</code>
 sa srpskim pravilima, datum rečima, <code>CLOCK</code>,
-<code>ALARM</code> (B28 do B34)</td>
+<code>ALARM</code> (B28 do B34) <strong>Prvi deo kodiran (17. decembar
+2026), REAL-PC-TEST 4by.</strong></td>
 </tr>
 <tr class="odd">
 <td>262</td>
@@ -1337,13 +1361,17 @@ pravilima Domara, <code>EXTRAS</code>, paketi proširenja iz Riznice,
 </tr>
 <tr class="even">
 <td>263</td>
-<td>Matrice (B41)</td>
+<td>Matrice (B41) <strong>Prvi deo kodiran (18. decembar 2026):
+<code>DIM A(n)</code>, <code>A(i)</code>, <code>MAT A = x</code>,
+<code>MAT PRINT A</code>; REAL-PC-TEST 4bz.</strong></td>
 </tr>
 <tr class="odd">
 <td>264</td>
 <td>Slike i zvuk: sprajtovi sa <code>SPRITE EDIT</code> u NeoPhoto-u,
 slojevi i pločice, QL reči za ekran, crtanje i kornjača,
-<code>PLAY</code> preko Gramofona (B42 do B46)</td>
+<code>PLAY</code> preko Gramofona (B42 do B46) <strong>Prvi deo kodiran
+(18. decembar 2026): <code>BEEP ms, hz</code> (HD Audio ili USB zvuk);
+REAL-PC-TEST 4bz.</strong></td>
 </tr>
 <tr class="even">
 <td>265</td>
@@ -1351,7 +1379,9 @@ slojevi i pločice, QL reči za ekran, crtanje i kornjača,
 <code>RENUM</code> sa referencama,
 <code>AUTO</code>/<code>FIND</code>/<code>CHANGE</code>, kursor režima,
 <code>ALTKEY</code>, porodica učitavanja, stari listinzi, naredbe sa
-tačkom (B47 do B53, B55, B56)</td>
+tačkom (B47 do B53, B55, B56) <strong>Prvi deo kodiran (18. decembar
+2026): <code>BASIC RENUM &lt;fajl&gt; [početak] [korak]</code> sa
+promenom GOTO, GOSUB, THEN, RESUME; REAL-PC-TEST 4bz.</strong></td>
 </tr>
 <tr class="odd">
 <td>266</td>

@@ -1,6 +1,6 @@
 # Progress log
 
-Neo Boing Platinum OS Lite is coded in small steps. Each step must build and pass its boot
+Neo Boing Platinum OS is coded in small steps. Each step must build and pass its boot
 test before the next one starts. This file says where the work stopped, so the
 next session can pick it up without asking.
 
@@ -388,7 +388,7 @@ x86_64)" -append neo.shell`.
 - A directory handle now names its volume: the boot image (`BOOT:`) or the
   disk (`DH0:`). `open`, `read`, `list` and `spawn` work the same on both;
   a file read from the disk is held in memory while a handle refers to it.
-- The disk now has its own contents (README "Neo Boing Platinum OS Lite disk DH0:", old name at the time and the
+- The disk now has its own contents (README "Neo Boing Platinum OS disk DH0:", old name at the time and the
   programs), built by `make-bootfs.sh ARCH disk`.
 - Neo DOS 0.2 gets the disk as handle 2 when there is one. New commands:
   `CD vol:` (or just `vol:`), `INFO` (volumes and sizes), and `DIR vol:`.
@@ -756,7 +756,7 @@ x86_64)" -append neo.shell`.
   loader's magic to `kmain`, which turns the Multiboot2 information
   (command line, first module, memory map) into the PVH start info the
   rest of the kernel already reads (`pvh::BootInfo::from_multiboot2`).
-- `scripts/make-usb-image.sh` builds `target/neo-lite-x86_64.iso`, a hybrid
+- `scripts/make-usb-image.sh` builds `target/neo-x86_64.iso`, a hybrid
   ISO from grub-mkrescue for CD or USB stick. Its menu starts the desk and
   Neo DOS, or the self-test.
 - `scripts/test-usb-x86_64.sh` boots it with SeaBIOS and with OVMF (UEFI);
@@ -900,8 +900,8 @@ are covered; next is trying the image on real machines.
   hint (HELP in Neo DOS). That is the behaviour of specification chapter
   8c that needs nothing more than the desk.
 - Her head is the logo at the left end of the Bar; the first window shows
-  her beside the name "Neo Boing Platinum OS Lite". The name also replaces
-  the old name "Neo OS Lite" in the GRUB menu, Neo DOS VERSION and the README files of
+  her beside the name "Neo Boing Platinum OS". The name also replaces
+  the old name "Neo OS" in the GRUB menu, Neo DOS VERSION and the README files of
   the boot image and the disk.
 - The display self-test checks her colours in her place, that her frame
   changes, and the greeting bubble, on both architectures.
@@ -948,7 +948,7 @@ are covered; next is trying the image on real machines.
   (27, for the holder of the console) reads them, and Neo DOS shows them
   with `BOOTLOG` (pages of 20 lines, or `BOOTLOG USB` for the lines with
   a word): on a real PC the screen is the only place to read them. The
-  kernel's banner now says "Neo Boing Platinum OS Lite".
+  kernel's banner now says "Neo Boing Platinum OS".
 - [REAL-PC-TEST.md](REAL-PC-TEST.md) (SR and EN) walks a tester through
   writing the stick, booting, what to look at and how to report it; a
   "Real PC report" issue template asks for the same.
@@ -1675,8 +1675,8 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    VideoCraft (HandBrake) and Foliate with Lock rules and Kids' room
    limits; then DreamCatcher (board, notes, graph mode, tasks), Quill
    Together, SchoolDesk, Weather, Collection, Reader PDF tools, the
-   Gramophone library and visualisations, School Bell and the Spectrum
-   box. See [TOGETHER.md](TOGETHER.md),
+   Gramophone library and visualisations and the Spectrum box (School Bell
+   is step 960 in 1.3 since 23 December 2026). See [TOGETHER.md](TOGETHER.md),
    [DREAMCATCHER.md](DREAMCATCHER.md),
    [EVERYDAY-APPS.md](EVERYDAY-APPS.md), [GAMES.md](GAMES.md).
 9. Smart Drop, steps 190 to 193: 190 typed drag in Neo Kit with the
@@ -1924,17 +1924,17 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    **ISO milestone (30 November 2026):** steps 325 to 332 are the next
    test ISO, right after the QL fix ISO.
 32. Retrofuture: Brass Works and Anarcho, sharing and the Library
-   (planned 30 November 2026), steps 382 to 389, no new programs: 382
+   (planned 30 November 2026), steps 1040 to 1047, no new programs: 1040
    Brass Works (steampunk: brass plates, valve gadgets, pressure-gauge
-   progress bar, gear pointer, brass DeLorean, steam effects); 383
+   progress bar, gear pointer, brass DeLorean, steam effects); 1041
    Anarcho (red and black cyberpunk: stencil titles, glitch with
-   *Reduced flashing*, zine backdrops); 384 skins for system programs
-   and one visualisation per theme in Gramophone; 385 Pass it on
+   *Reduced flashing*, zine backdrops); 1042 skins for system programs
+   and one visualisation per theme in Gramophone; 1043 Pass it on
    (LocalSend, three-word codes after Magic Wormhole, Syncthing,
-   metadata removal); 386 the Library in Reader (OPDS catalogues of
-   open libraries EN and SR, links only); 387 Strongroom and the
-   privacy panel; 388 Beehive (Bluetooth, Wi-Fi Direct) and Station
-   (local stream); 389 Zine mode in Quill, slogans *Retrograde to the
+   metadata removal); 1044 the Library in Reader (OPDS catalogues of
+   open libraries EN and SR, links only); 1045 Strongroom and the
+   privacy panel; 1046 Beehive (Bluetooth, Wi-Fi Direct) and Station
+   (local stream); 1047 Zine mode in Quill, slogans *Retrograde to the
    Future* and *Upgraded Nostalgia*, eggs, picker, help, demo and video
    at a milestone. Limits: no Anarchist Cookbook, no Tor or dark web
    feature, both looks optional. Inspired by: steampunk (K. W. Jeter,
@@ -1942,12 +1942,12 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    Wormhole (2016), Syncthing (2013), Briar (2018), PirateBox (2011),
    OPDS (2010), Winamp skins (1997). About 12 person-months. See
    [RETROFUTURE.md](RETROFUTURE.md).
-34. The theme kit for every theme (planned 2 December 2026), steps 425
-   to 427, no new programs: 425 the kit parts T1 to T12 in the theme
+34. The theme kit for every theme (planned 2 December 2026), steps 1051
+   to 1053, no new programs: 1051 the kit parts T1 to T12 in the theme
    file (skins, one visualisation, progress, pointers, sounds, effects,
    backdrops, screen saver, Dijana's costume, boot line, Neo DOS
-   colours), fallbacks to Neo Silver, mix and match in the picker; 426
-   skins and a visualisation for all 27 themes; 427 the slogan line on
+   colours), fallbacks to Neo Silver, mix and match in the picker; 1052
+   skins and a visualisation for all 27 themes; 1053 the slogan line on
    the splash and in `BOOTLOG`, at no boot cost (with the boot speed
    work). Also classic anarchist eggs in Neo DOS (`BAKUNIN`, `MAKHNO`,
    `KROPOTKIN`, `PROUDHON`, `MALATESTA`, `GOLDMAN`, `ANARCHY`), made
@@ -2087,7 +2087,7 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    items, help SR and EN, tone check, demo and video plan. **Stays a
    proposal until step 374** (Serbian Cyrillic layout and a font with the
    Serbian `locl` letter forms) is coded; it also needs 372, 373 and the
-   theme kit 425 to 427. Inspired by: Srbovanje (2010s) and Vukajlija
+   theme kit 1051 to 1053. Inspired by: Srbovanje (2010s) and Vukajlija
    (2007), ideas only, nothing copied; Urban Dictionary (1999); Vuk
    Karadžić's *Srpski rječnik* (1818); Microsoft Plus! themes (1995).
    About 4 person-months. See [SRBIJA-THEME.md](SRBIJA-THEME.md).
@@ -2123,7 +2123,7 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    theme; 609 sound sets for every theme; 610 animations that follow the
    music; 611 help, demo tab and video at a milestone. **Dependency:**
    sounds (609, 610) need the audio driver, step 146 (Intel HDA → ALSA
-   → PipeWire); Lite has none today and it is not planned for now, so
+   → PipeWire); NBPOS has none today and it is not planned for now, so
    they stay blocked; the animations do not wait for it. About 7.6
    person-months. See [THEME-SOUND-MOTION.md](THEME-SOUND-MOTION.md)
    (SR: [THEME-SOUND-MOTION.sr.md](THEME-SOUND-MOTION.sr.md)).
@@ -2367,7 +2367,7 @@ version, as on the Amiga.
 
 - The kernel's build script takes the date and short commit from git
   (the same commit always gives the same kernel); `hardware` call kind 4
-  (`HW_VERSION`) returns "Neo Boing Platinum OS Lite 0.1-dev (test build
+  (`HW_VERSION`) returns "Neo Boing Platinum OS 0.1-dev (test build
   DATE, COMMIT, ARCH)" and "Kernel: Fortress 0.0.1"; the boot log has a
   `Release` line.
 - `neo_rt::version!("display 0.6 (29.11.2026)")` puts an AmigaOS-style
@@ -2626,7 +2626,7 @@ The rest of the Roots look for the next test build (spec: RASTA-THEME.md); the o
 | Step | What | How to try |
 | --- | --- | --- |
 | 382 | Three backdrops drawn in code for any desk size: *Roots* (a palm against a setting sun, its roots going down as sound waves, three of them red, gold and green), *Vinyl* (a large record and a 7-inch single), *Sound system* (a wall of speaker boxes at dusk, silhouettes); the wallpaper is now one picture made when the look or backdrop changes and then only copied. Roots icons in the Neo menu: a crate of records (Neo DOS), a mixing desk knob (Look), a palm (Backdrop), a 7-inch single (Gramophone) | `SETENV look roots`, then Neo menu › *Pozadina · Backdrop* |
-| 383 | The **Gramophone** tile (top left): a palm-wood plinth, a record whose label (sand, three thin rings, two printed lines) turns at 33 or 45, a tonearm that swings onto the grooves and lifts on pause. On with the Roots look; in any look from Neo menu › *Gramofon · Gramophone* (it then stays when the look changes). No sound yet: Lite has no audio driver | click the record; click 33 or 45 |
+| 383 | The **Gramophone** tile (top left): a palm-wood plinth, a record whose label (sand, three thin rings, two printed lines) turns at 33 or 45, a tonearm that swings onto the grooves and lifts on pause. On with the Roots look; in any look from Neo menu › *Gramofon · Gramophone* (it then stays when the look changes). No sound yet: NBPOS has no audio driver | click the record; click 33 or 45 |
 | 384 | **Dijana Roots**: a knitted red, gold and green cap, round sunglasses and headphones, one overlay moved with her head over all 12 frames (scripts/make-dijana-roots.py, assets/dijana/pixel/dijana-roots-sheet*.png, assets/dijana/svg/dijana-roots.svg), also on the Bar's head. She nods one pixel on the beat (75 a minute) while a record plays, not while she sleeps. The guest slot beside the turntable stays empty (named `roots-guest` since 10 December 2026; the Snake was dropped on 5 December) | Win+L to Roots; play the record |
 
 - The Neo menu has eight items now; the kernel's self-test and boot test 12 click lower for About. Boot test: in the Roots look GRAB shows the Gramophone's plinth and no Neo Silver at the top of the desk.
@@ -2767,7 +2767,7 @@ The owner asked whether the last-resort recovery mode needs a whole-partition ba
 
 About 4 person-months. The partition image of Time Traveller Rescue (step 364) stays as an advanced choice, off by default. Next free step number: 508.
 
-## Steps 508 to 514 planned: Intelligent Crunch, crunch.library after Amiga XPK (3 December 2026)
+## Steps 508, 509 and 1054 to 1058 planned: Intelligent Crunch, crunch.library after Amiga XPK (3 December 2026)
 
 The owner asked for system compression where it pays plus a Crunch for the user, and named Amiga XPK as the ideal OS model. The system compresses what it writes itself (system image, Vremeplov backups, neopak installs, program data); the user crunches own files only by extension where it pays; copies to USB and network leave uncompressed unless the user chooses otherwise. Measured on 3 December 2026 on Linux x86-64 programs: LZMA2 with the x86 BCJ filter is 26% smaller than ZIP maximum, zstd -19 16%. UPX stays out of the system (no shared memory, breaks signing, antivirus alarms). Details: [CRUNCH.md](CRUNCH.md) ([CRUNCH.sr.md](CRUNCH.sr.md)).
 
@@ -2775,11 +2775,11 @@ The owner asked for system compression where it pays plus a Crunch for the user,
 | --- | --- |
 | 508 | `crunch.library` + ZSTD/LZ4F/LZMX sublibraries, mode 0-100, Neo FS layer (like XFH): transparent per-block compression, 64 KB trial, "incompressible" flag |
 | 509 | Data classes: system (LZMA2+BCJ or zstd), Vremeplov (zstd --long + dedup), neopak (xz+BCJ), program data (zstd 1-3) |
-| 510 | User Crunch / Uncrunch: right click, Bar icon, File > Crunch pull-down item, savings in the Info window, extension list in `ENV:crunch` |
-| 511 | Going out uncompressed (USB, network, mail), option "Send crunched (.zst / .7z)" |
-| 512 | EXE/ELF policy: BCJ in the FS layer; `SHRK` (Shrinkler) or UPX only by hand for moving one program, off by default |
-| 513 | Neo DOS `CRUNCH` (METHOD=ZSTD MODE=80), `UNCRUNCH` (XFD style: Imploder, PowerPacker, XPK, Shrinkler, ZIP, 7Z, ZST), `CRUNCH INFO`, Dijana monthly report; optional Imploder colour flash (off); docs, tests, demo plan |
-| 514 | Optional, user only: JPG through JPEG XL lossless (~20% smaller, bit-exact back), WAV to FLAC |
+| 1054 | User Crunch / Uncrunch: right click, Bar icon, File > Crunch pull-down item, savings in the Info window, extension list in `ENV:crunch` |
+| 1055 | Going out uncompressed (USB, network, mail), option "Send crunched (.zst / .7z)" |
+| 1056 | EXE/ELF policy: BCJ in the FS layer; `SHRK` (Shrinkler) or UPX only by hand for moving one program, off by default |
+| 1057 | Neo DOS `CRUNCH` (METHOD=ZSTD MODE=80), `UNCRUNCH` (XFD style: Imploder, PowerPacker, XPK, Shrinkler, ZIP, 7Z, ZST), `CRUNCH INFO`, Dijana monthly report; optional Imploder colour flash (off); docs, tests, demo plan |
+| 1058 | Optional, user only: JPG through JPEG XL lossless (~20% smaller, bit-exact back), WAV to FLAC |
 
 About 10 person-months. Inspired by: XPK (Amiga, early 1990s), Turbo Imploder and PowerPacker (Amiga, late 1980s), V.42bis (1989), Stacker (MS-DOS, 1990), DoubleSpace (MS-DOS 6.0, 1993), CompactOS (Windows 10, 2015), zstd in Btrfs (Linux, 2017), Shrinkler (Amiga, 2014). Serbian angle: "Sabij" in the Serbian UI, `CRUNCH /GALAKSIJA` easter egg. Next free step number: 515.
 
@@ -2984,7 +2984,7 @@ Queue item 6, first part ([SRBIJA-THEME.md](SRBIJA-THEME.md)).
 - Font check: the Neo bitmap font has all 30 Serbian Cyrillic letters (and
   ѕ), upright; a screenshot of `Ја волим Србију` in the terminal looks right.
   Italic Serbian forms (б, г, д, п, т) need the OFL font with `locl SRB`,
-  which comes with the theme kit (425-427) and *Ја волим Србију* (590-597).
+  which comes with the theme kit (1051-1043) and *Ја волим Србију* (590-597).
 - Tests: the Bar self-test clicks through Cyrillic and back; a boot types
   `ECHO Здраво, Србијо!`, writes `ram:ћирилица.txt` and reads it with `TYPE`
   and `HEAD`.
@@ -3371,7 +3371,7 @@ Queue item 9 ([EYE-CANDY.md](EYE-CANDY.md)), the part the processor draws on tod
 | FilmCraft (Kdenlive) | NeoFilm |
 | PhotoCraft (GIMP and Inkscape) | NeoPhoto |
 
-- Vojin's decision: the Lite video and image programs take Neo names, so they are not confused with ArtCraft's own FilmCraft and PhotoCraft (October 2026).
+- Vojin's decision: the NBPOS video and image programs take Neo names, so they are not confused with ArtCraft's own FilmCraft and PhotoCraft (October 2026).
 - Renamed in docs SR and EN, README, the guide, the demo pages and the beta manual. No code named them yet (they are Linux box programs, not on the desk).
 - Kept on purpose: "FilmCraft" where it means ArtCraft's Rust editor ([CREATIVE-APPS.md](CREATIVE-APPS.md)); the names of the later 1.1 pro editions are still open.
 
@@ -3485,7 +3485,7 @@ The owner's order of 11 December 2026 (*"pokreni kodiranje narednih 10 koraka"*)
 | 303 | **`IOSTAT`**: every disk driver counts its requests, bytes and microseconds at the lowest level (virtio, memory disk, NVMe, USB sticks); `IOSTAT` lists reads, writes, MiB and MB/s per kind, the path the data takes, the NVMe queues and the cache. Menu bar › Neo › *Disk speed* | the NVMe boot test reads the rows | 40 h |
 | 300, first slice | **NUMA nodes** from the ACPI SRAT (processor and memory affinity, x2APIC too) and the SLIT distances; a boot log line; **`MEM NUMA`** (also `NUMA`). Huge pages for the file cache and memory given near the core that asks are next | QEMU with two nodes of 256 MiB and two processors each | 60 h |
 | 301, first slice | **NVMe namespaces**: the active namespace list (Identify CNS 2), each one's size and sector size; namespaces 2 and up with 512-byte sectors are disks of their own, read only: `MOUNT` lists them as `NVME2` ..., `MOUNT USB0 NVME2 0` mounts one; `IOSTAT` names them | a controller with two namespaces, exFAT on the second, a file read from it | 60 h |
-| 299, first slice | **I/O in batches** (`io_batch`, kernel call 48): up to 64 requests of 32 bytes (read, size) in one call, each answered in its own entry, one bad entry does not stop the others; `neo_rt::IoEntry`; **`IOSTAT BATCH`** reads every BOOT: file's size and first 512 bytes in two calls | the NVMe boot test | 70 h |
+| 299, first slice | **I/O in batches** (`io_batch`, kernel call 49): up to 64 requests of 32 bytes (read, size) in one call, each answered in its own entry, one bad entry does not stop the others; `neo_rt::IoEntry`; **`IOSTAT BATCH`** reads every BOOT: file's size and first 512 bytes in two calls | the NVMe boot test | 70 h |
 | 342, first slice | **The protected system volume**: the build puts a SHA-256 list of every file on BOOT: (`SYSTEM.sha256`); Fortress has its own SHA-256 (FIPS 180-4, self-tested) and checks BOOT: at start (*System volume: 11 files whole*) and on demand with **`SYSCHECK`**, naming changed, missing and extra files. The signature over the list, A and B copies and snapshots are next. Menu bar › Neo › *Check the system* | boot tests | 60 h |
 | 490 | **The Grim Reaper window on the desk**: when a program Neo DOS ran is stopped, Neo DOS tells the desk (`GRIM_REAPER`), and the desk opens a calm requester in the look's colours with the program, the reason, the Guru number and **Continue**, **Restart** (types `GURU AGAIN`), **Details**, **Save report** (types `GURU SAVE`). It never takes the keys | new boot test: the window shown, Details, Save report, Continue | 80 h |
 | 491 | **Details**: the kernel keeps the registers of the stopped program and walks its stack by the frame pointers (only memory that is the program's own); `GURU DETAILS` and the window's Details show them; **`GURU SAVE`** writes `RAM:guru-report.txt` (and DH0: on a Neo disk) for bug reports. Names from the ELF next | the boot test reads `rax=` | 60 h |
@@ -3515,8 +3515,8 @@ The owner's order of 11 December 2026 (*"Izabrao genode. Kodiraj narednih 10 kor
 | 223 | **ToolBar, ProgressBar, PieChart, bar chart** in Neo Kit (`neo_gfx::gadgets`): pressed and disabled buttons, separators; the bar with its percentage, *unknown time* that walks (still with reduced motion); the pie by angle with whole numbers only. Help › Neo Kit › *Gadgets*; **`KIT GADGETS`** | the boot test: every gadget drawn and checked | 70 h |
 | 224, first slice | **The theme file** (`neo_gfx::theme`): one small JSON file with 13 colours, border and bevel; keys left out keep Neo Silver's, unknown keys are skipped, a mistake is found with its byte. **`THEME LOAD <file>`** puts it on the desk **live**; `THEME SAVE`, `SHOW`, `TEST`; View › *Theme file* | the boot test: written, read back, a short theme, a bad colour | 60 h |
 | 225, first slice | **Neo icons** (`neo_gfx::icons`): the 16-colour core palette (MagicWB's greys and blue, and Neo's), a vector source for each icon, the four sizes with 4 x 4 samples a pixel, a hover glow, a high-contrast set; eight icons. Help › Neo Kit › *Icons*; **`ICONS`** | the boot test: 32 pictures, the high-contrast colours, the glow | 60 h |
-| 227, first slice | **The notification server**: `neo_rt::notify` from any program, **`NOTIFY [DONE|WARN] <text>`**; a box top right under the menu bar for five seconds (a click puts it away), the last eight in Neo › *Notifications* | the boot test sends one; screenshots | 40 h |
-| 366, first slice | **Help for the whole system**: ten topics (windows, looks, Neo DOS, disks, network, screen, pictures, notifications, speed, crashes), each with **Do it, Learn it, Watch it, Open it**, the same in Neo DOS (`HELP TOPICS`, **`HELP <topic> [DO|OPEN|WATCH]`**) and on the desk (Help › *Help for the system*), from one table in `neo-rt` | the boot test: the list, a topic, its Do it | 50 h |
+| 227, first slice | **The notification server**: `neo_rt::notify` from any program, **`NOTIFY [DONE\|WARN] <text>`**; a box top right under the menu bar for five seconds (a click puts it away), the last eight in Neo › *Notifications* | the boot test sends one; screenshots | 40 h |
+| 366, first slice | **Help for the whole system**: ten topics (windows, looks, Neo DOS, disks, network, screen, pictures, notifications, speed, crashes), each with **Do it, Learn it, Watch it, Open it**, the same in Neo DOS (`HELP TOPICS`, **`HELP <topic> [DO\|OPEN\|WATCH]`**) and on the desk (Help › *Help for the system*), from one table in `neo-rt` | the boot test: the list, a topic, its Do it | 50 h |
 | 367, first slice | **The first-start tutorial's *If you are coming from…***: the tour's sixth page with Windows, Mac, Amiga and Linux, each with its tips; **`TOUR FROM <system>`** keeps it in `ENVARC:from` | the boot test: TOUR FROM AMIGA | 30 h |
 
 - ARM: the gadgets, the theme file, the icons, thumbnails, notifications and Help are shared code; `GFX MODE` says Neo RTG's modes on ARM come after the PC (AMD64 first). The AArch64 build passes.
@@ -3726,3 +3726,1746 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Tested in QEMU: the boot test clicks Next, then the box (30 px above Next), then Skip, and expects `TOUR OFF` saved in ENVARC:.
 - About 50 h (box and Prefs 20, Serbian check 30).
 - Next free step number: 759.
+
+## The start menu in the Neo look (16 December 2026, step 806)
+
+| What | Code |
+| --- | --- |
+| The Neo loader's start menu drawn in the frame buffer: night-blue gradient, Dijana's logo (variant C), the name, a rounded panel with platinum edge, entries in English and Serbian, number badges, a blue bar with a red scarf dot, the default marked, the count as an emptying bar; 2x on 1920 x 1080 and up; the classic text menu when there is no usable frame buffer | `loader/src/look.rs` (new) |
+| C or K switches looks (same entry, count stopped) and stores `NeoStartMenu` ("neo" or "classic") under Neo's vendor GUID; entries carry a Serbian line | `loader/src/main.rs` |
+| `DUALBOOT MENU [NEO\|CLASSIC\|SWITCH]` (`MENI NEO\|KLASICNI\|PREBACI`) through call 37 `menu`; menu bar › Neo › *Start menu look (Neo / classic)*; HELP line | `fortress/src/efi.rs`, `fortress/src/syscall.rs`, `user/neodos/src/install.rs`, `user/display/src/main.rs`, `user/neodos/src/main.rs` |
+
+- The owner, 16 December 2026: *"Da li ovo moze da izgleda malo lepse od GRUB, recimo vizuelno lepsi meni u Neo stilu?"*
+- Tested in QEMU with OVMF at 1280 x 800 and 1920 x 1080: the Neo look, Down, C to the classic menu, a restart keeps the classic menu, K brings the Neo look back. Pictures: [img/start-menu-neo-look.png](img/start-menu-neo-look.png), [img/start-menu-classic.png](img/start-menu-classic.png). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4av.
+- About 60 h.
+- Next free step number: 807.
+
+## Sound cards, goodbye screens and LIBSTAT (17 December 2026, steps 868, 875, 861)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 868 | **Sound cards view and test**: `SOUND CARDS` lists every card (the board's HD Audio, HDMI and DisplayPort on the graphics card, older AC'97-class chips, USB Audio Class) with its chip, driver, what it plays and its state; Bluetooth and FireWire get a line of their own. `SOUND TEST LEFT` and `SOUND TEST RIGHT` play the chime on one side only (new kernel calls `HW_SOUND_LEFT` 38 and `HW_SOUND_RIGHT` 39). `SOUND WHY` answers *Why no sound?* in words: any card, a way out, the jacks, the "no codec" case of boards with USB sound (step 689), system sounds off. Prefs › Sound › *Sound cards*; menu bar › Neo › *Sound cards* | `user/neodos/src/soundcards.rs`, `fortress/src/hda.rs` |
+| 875 | **Goodbye screens**: on shutting down, the desk shows Dijana curled up and *Dijani je žao što odlaziš · Dijana is sad to see you go*, or *Laku noć · Good night* after the RESET question's *Laku noć* button and between 20:00 and 5:00 by the PC's clock; in the look's own colours (Cyrillic in Ja volim Srbiju); two seconds, any key skips it (the kernel sends the keys to the desk while it is up), never on a restart. `GOODBYE ON\|OFF` (ENVARC:goodbye), `GOODBYE TEST [NIGHT]` shows it for two seconds without shutting down. Prefs › Look › *Goodbye screens*; menu bar › View › *Goodbye screens* | `user/display/src/main.rs`, `fortress/src/display.rs` |
+| 861 | **`LIBSTAT` and Prefs › Libraries**: the build writes `LIBS:LIBSTAT.list` (every library-shaped crate, its version, the programs that carry it, the size of its code); `LIBSTAT` shows the table with the Amiga alias, *Shared: 0 KB* and how much sharing would save (measured from the build), plus the 1.0 libraries still planned (852, 859, 860); `LIBSTAT <name>` one library and its programs. Menu bar › Neo › *Libraries (LIBS:)* | `user/neodos/src/libstat.rs`, `scripts/make-bootfs.sh` |
+
+- Inspired by: AHI Prefs (Martin Blom, Amiga, 1996), speaker-test (ALSA, Linux, 2000s), the Sound control panel (Windows 95, 1995); "It's now safe to turn off your computer" (Windows 95, 1995) and the Amiga Kickstart hand (1985); Avail and Version (AmigaDOS, 1985) and Scout (Amiga, 1990s).
+- Reading chosen for 875: Neo has one *Shut down* action (its Serbian label is *Laku noć*), so *Good night* shows after the RESET button that says *Laku noć* and late in the evening; any other shut down shows *Dijana is sad to see you go*.
+- Not yet: 5.1 and 7.1, the microphone meter and the loopback test of 868 need the recording side of the driver (with the mixer service); HDMI sound itself is not played yet.
+- Tested in QEMU (boot test: SOUND CARDS, SOUND TEST LEFT with the right side silent in the WAV, SOUND WHY, GOODBYE, LIBSTAT). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4aw.
+- About 320 h (868 160, 875 80, 861 80).
+- Next free step number: 876 (steps 867 to 875 come from PR #248).
+
+## Neo Guide: engine, three levels, dry run (17 December 2026, steps 852 to 854)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 852 | **Guide engine** `neo-guide.library` (alias `wizard.library`), a library-shaped crate: a `.guide` text file (GUIDE, TITLE, ASK, PLAN, DO, UNDO; `{var}` answers, `{was:name}` the ENV value before, `[var=value]` conditions), checked answers (a choice by word or number), Back with `<`, stop with `x`. Neo DOS `WIZARD` (SR `VODIC`, `VODIČ`) lists the guides; four built in (language, look, sound, the Installer's first screens) and people's own in `DH0:guides/`. Menu bar › Neo › *Tools › Guides…*; Prefs › System › *Guides* | `user/neo-guide/`, `user/neodos/src/guide.rs` |
+| 853 | **Three levels**: *Guide me* (one question at a time), *Ask only what matters* (questions marked `matters`, the rest by default), *Expert* (every question on one page, answered as `name=value` on one line). `WIZARD LEVEL` keeps it in `ENVARC:wizlevel`; `LEVEL=` for one run | same |
+| 854 | **Plan in sentences and a dry run**: every guide tells its plan before doing anything; `PRETEND` (also `PROBA`, `TRY`) stops there | same |
+
+- Inspired by: the Amiga Installer (Commodore, AmigaOS 2.1, 1992: Novice, Average, Expert and *Pretend to install*), the Windows 95 wizards (Microsoft, 1995), wizard.library (HAAGE & PARTNER, Amiga, 1996).
+- A guide started from a script or a FOR has no one to ask, so every question takes its default. ENV: now holds 24 settings (was 8).
+- `LIBSTAT` lists neo-guide.library 0.1.0 with its program.
+- Tested in QEMU (boot test: WIZARD, the sound guide with a wrong answer, Back and PRETEND, Ask only what matters, Expert running SETENV SAVE, WIZARD LEVEL). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ax.
+- About 330 h (852 170, 853 80, 854 80).
+
+## Guide as a script, neo-dos.library, neo-hw.library (17 December 2026, steps 855, 859, 860)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 855 | **Show as Neo DOS and answers in advance**: `WIZARD <name> SCRIPT` (and every `PRETEND`) prints the commands the guide runs with the answers in them, ready for `EXECUTE`; `SAVE=<file>` writes the answers (`name=value` lines), `ANSWERS=<file>` runs the same guide with no questions, each answer still checked (a classroom of 30 PCs from one file) | `user/neo-guide/`, `user/neodos/src/guide.rs` |
+| 859 | **`neo-dos.library`** (alias `dos.library`), library-shaped crate: `read_args` with AmigaDOS templates (`/A`, `/K`, `/S`, `/N`, `/M`, second names with `=`, quotes), `matches` for `#?`, `?`, `#x`, `(a\|b)`, `~` and `*` (DIR, COPY, DELETE and the rest use it now), `file_part`, `path_part`, `volume`, and numbered errors in SR and EN (`required argument missing`, 116; `keyword needs a value`, 114; ...). `WIZARD ?` and `HW ?` show the template | `user/neo-dos/` |
+| 860 | **`neo-hw.library`** (alias `hardware.library`): one snapshot of PCI devices by class, USB devices, the sound card and the network link, and the changes between two snapshots. Neo DOS `HW` (also `HW LIST`) lists them by class, `HW USB` (or GRAFIKA, NET, DISK...) one class, `HW WATCH [seconds]` shows what is plugged in or pulled out, `HW SENSORS` the temperature (778 is part of it now); `HWCHECK` (229) stays as its *what each needs* view. Settings › *Devices*, menu bar › Neo › *Devices (HW)* | `user/neo-hw/`, `user/neodos/src/hw.rs` |
+
+- Inspired by: Installer log (Amiga, 1992), unattend files (Microsoft, 1995+), the SQL Server *Script* button (2005); dos.library, ReadArgs and MatchPattern (AmigaOS 1.0 and 2.0, 1985 and 1990); expansion.library (Amiga, 1985), IOKit (Mac OS X, 2001), udev (Linux, 2003).
+- `LIBSTAT` lists neo-guide, neo-dos and neo-hw; no 1.0 library is planned any more.
+- Tested in QEMU (boot test: WIZARD ?, a keyword error, SCRIPT and SAVE, ANSWERS with no questions, DIR #?.answers, HW and HW USB, HW WATCH with a USB keyboard plugged in while it watches). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ay.
+- About 420 h (855 100, 859 160, 860 160).
+
+## Invisible guide, resume and undo, a guide from what you did (17 December 2026, steps 856 to 858)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 856 | **Invisible wizard**: before each question the engine asks ENV: (`known=`) and neo-hw.library (`hw=`: the sound card, the network link, a USB keyboard); what is known is not asked but shown as *(already known)*; a guide that knows everything is only a plan to confirm. `ALL` asks everything anyway | `user/neodos/src/guide.rs` |
+| 857 | **Resume and undo**: every answer is kept in `DH0:wizard/resume`, so a stopped guide (`x`, or a restart) goes on with `WIZARD RESUME`; before a guide changes anything its UNDO lines are filled with the values of now (`{was:look}`) into `DH0:wizard/undo`, and `WIZARD UNDO` runs them, newest first. `WIZARD` alone says when a guide waits or can be undone | same |
+| 858 | **A guide from what I did**: `WIZARD MAKE FROM=<script\|HISTORY> AS=<name>` turns a Neo DOS script or the lines just typed into `DH0:guides/<name>.guide`: `SETENV` lines become questions with their value as the default, the rest run as they were, each with a plan sentence and a way back | same |
+
+- Moved forward from 1.1 into this round (they needed nothing more than 852 to 855): the owner asked for 20 steps that can be coded now.
+- Inspired by: Setup Assistant (Apple, Mac OS X, 2001), Time Machine (Apple, 2007), the Installer's undo record (step 232), Automator (Apple, Mac OS X, 2005).
+- Not yet: *Save as guide* inside *Watch me* (step 240 is not written yet; MAKE takes a script or HISTORY meanwhile).
+- Tested in QEMU (boot test: the known look and sound card, ALL, UNDO, a guide stopped and resumed, MAKE FROM=HISTORY). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4az.
+- About 300 h (856 110, 857 100, 858 90).
+
+## neo-look, neo-locale and neo-lux (17 December 2026, steps 862 to 864)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 862 | **`neo-look.library`** (alias `theme.library`): the eight looks with their number, name, the words that choose them, eight colours, resident, progress bar style, theme sound set and the effects each GPU class gets. The desk's palettes take their colours from it and Neo DOS's look words and chooser come from it, so a look is described once. `LOOK` lists them, `LOOK <word>` shows one. View › *Looks and their colours* | `user/neo-look/`, `user/display/src/main.rs`, `user/neodos/src/libapis.rs` |
+| 863 | **`neo-locale.library`** (alias `locale.library`): Serbian plural forms (1 fajl, 2 fajla, 5 fajlova, 21 fajl, 11 fajlova), the seven cases for words on -a and on a consonant (Dijana, Dijane, Dijani...; NeoFilm, NeoFilma, NeoFilmom...), dates with the weekday in Serbian Latin, Cyrillic and English, catalogs (`key = Serbian \| English`). `LOCALE`, `LOCALE PLURAL <n>`, `LOCALE CASES <word>`, `LOCALE CATALOG <key>`. View › *Language and dates* | `user/neo-locale/` |
+| 864 | **`neo-lux.library`** (alias `rexxsyslib.library`): programs declare actions (name, parameters as a neo-dos template, Serbian and English sentence, how it is done now). `LUX` lists 14 actions of 7 programs, `LUX <program>` one program's, `LUX <program> <action> [words]` runs it; guides can say `DO LUX …`. Neo menu › *Tools › Program actions* | `user/neo-lux/` |
+
+- Moved forward from 1.1 (the owner asked for 20 steps that can be coded now): these are the API layers; the Theme SDK, Language SDK and the Lux ports (239) still come in 1.1.
+- Inspired by: MUI Prefs (Stefan Stuntz, Amiga, 1993), Kaleidoscope (Mac OS, 1997); locale.library (AmigaOS 2.1, 1992), gettext plurals (GNU, 1995), CLDR (Unicode, 2003); ARexx ports (William Hawes, Amiga, 1987), AppleScript dictionaries (1993), App Intents (Apple, 2022).
+- `LIBSTAT` shows all ten libraries (neo-look carried by two programs: the desk and Neo DOS).
+- Fix on the way: the look chooser's boot test no longer fails when the kernel's boot line lands before the prompt.
+- Tested in QEMU (boot test: LOOK, LOOK roots with its colours, LOCALE PLURAL 22 and 11, LOCALE CASES Dijana with Cyrillic, LOCALE CATALOG, LUX sound, LUX desk effects full, a missing parameter). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ba.
+- About 330 h (862 120, 863 120, 864 90).
+
+## Neo BASIC, guide catalogs and what to install (17 December 2026, steps 865, 866 and 878)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 865 | **`neo-basic.library`** (alias `neobasic.library`): a small Neo BASIC any program can carry for macros. PRINT (and `?`), LET, IF THEN, GOTO, GOSUB/RETURN, FOR/NEXT/STEP, END, REM, `:` between statements, LEN, ABS, STR$, CHR$, MOD, AND, OR, NOT; `DOS "…"` runs a Neo DOS command, `LUX "…"` a program's action. A step limit stops a program that never ends. `BASIC <file>` runs a program, `BASIC <statements>` one line. Neo menu › *Tools › Neo BASIC* | `user/neo-basic/`, `user/neodos/src/basic.rs` |
+| 866 | **Catalogs from a guide**: `WIZARD CATALOG <guide>` writes `DH0:catalogs/<guide>.sr-Latn.catalog`, `.sr-Cyrl.catalog` (made from the Latin one) and `.en.catalog` with the title, every question and every plan line as `key = text`; a translator changes the text after `=`. `LOCALE CATALOG <guide>.en title` reads one. The window editor of step 866 waits for the Neo BASIC IDE | `user/neo-guide/`, `user/neodos/src/guide.rs`, `user/neodos/src/libapis.rs` |
+| 878 | **What to install**: `INSTALL GROUPS` shows eight groups (Basics, Office, Classroom, Creative, Games, Retro and Arcade, Music, Develop) with planned sizes; `INSTALL GROUPS SMALL`, `ALL` or `office,music`. The choice is kept in ENVARC:installgroups, `INSTALL PLAN` shows it and the install guide asks it. Neo menu › *What to install (groups)* | `user/neodos/src/groups.rs`, `install.rs` |
+
+- Moved forward from 1.1 (865, 866): the owner asked for 20 steps that can be coded now.
+- Inspired by: ARexx in every Amiga program (1987), VBA (Microsoft, 1993), SuperBASIC (Sinclair QL, 1984); locale.library catalogs and CatComp (AmigaOS 2.1, 1992), wizard.library (HAAGE & PARTNER, Amiga, 1996); the NixOS installer's package sets (2003/2006), MorphOS Chrysalis.
+- Not done: the window editor (866) needs the Neo BASIC IDE; the groups other than Basics have no packages yet (Treasury, 879).
+- `LIBSTAT` shows eleven libraries.
+- Tested in QEMU (boot test: a FOR loop, functions and DOS inside BASIC, INSTALL GROUPS SMALL and a choice of groups, WIZARD CATALOG sound with LOCALE CATALOG reading English, Cyrillic and Latin). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bb.
+- About 300 h (865 150, 866 70, 878 80).
+
+## Wave, Ritam 8, Kiselina 3 and SAMPLES: (17 December 2026, steps 867, 871 and 872)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 867 | **Wave (Talas), the core of Gramophone's Edit mode**: `neo-wave.library` reads WAV (PCM 8 to 32 bits, mono or stereo, any rate) into 16-bit mono at 24 kHz (20 seconds for now) and writes it back. Neo DOS `TALAS` (`WAVE`): OPEN, NEW, VIEW (the wave in text), PLAY, CUT, KEEP, SILENCE, FADE IN/OUT with LINEAR, LOG or S curve, GAIN, NORMALIZE, REVERSE, ECHO, TRIM silence, UNDO, SAVE; cuts snap to zero crossings (Sound Forge). The kernel got **hardware call 40**: a program hands over one second of samples and the HD Audio card plays it (24 kHz stretched to the mode's rate) | `user/neo-wave/`, `user/neodos/src/talas.rs`, `fortress/src/hda.rs`, `fortress/src/syscall.rs` |
+| 871 | **Ritam 8 and Kiselina 3** (working names): `RITAM [TEMPO=] [BARS=] kick=X...x... snare=....X... [PLAY]`, eight voices synthesised from nothing (kick, snare, clap, closed and open hat, tom, rim, cowbell); `KISELINA C2 C2 C3 - ... ACCENT=x... SLIDE=..x.` a saw through a resonant filter with accent and slide. Both write into Wave, so the result is edited and saved like any sound | `user/neo-wave/` |
+| 872 | **`SAMPLES:`**: twelve sounds (the eight drums, a bass note, a dub siren, a rap beat at 90 BPM, a one-drop reggae beat at 75 BPM) made by the synths, so they are CC0; `SAMPLES MAKE` writes them with CREDITS.txt to DH0:samples/, `SAMPLES <name>` opens one in Wave. `SAMPLES:` is a new assign | `user/neo-wave/`, `user/neodos/src/main.rs` |
+
+- Moved forward (871, 872 from 1.1): the owner asked for 20 steps that can be coded now. No Roland names and no samples of other machines are in the product.
+- Inspired by: Audacity (Dominic Mazzoni and Roger Dannenberg, 2000), Sound Forge (Sonic Foundry, Windows, 1993), Cool Edit (Syntrillium, Windows, 1996), AudioMaster (Aegis, Amiga, 1987); Roland TR-808 (1980) and TB-303 (1981) as sounds to approach, Open303 (Robin Schmidt, 2009); Freesound (2005), Amiga ST-01 sample disks.
+- Pull-down View › Gramophone › *Edit sound (Wave)* and *Ritam 8*; Prefs › Sound; `LIBSTAT` shows twelve libraries.
+- Not done: the Audacity engine and the Gramophone Edit window (with the Linux box), FLAC, OGG, MP3, AIFF and 8SVX, markers, spectrum, longer files than 20 s, recorded samples; sound on ARM later.
+- Tested in QEMU (boot test: RITAM PLAY on QEMU's HD Audio, the kick's frequency checked in the captured WAV; TALAS cut, undo, view, KISELINA, normalise, save, open, SAMPLES MAKE, a pack sound opened). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bc.
+- About 400 h (867 220, 871 120, 872 60).
+
+## A phone as the ARM tester and speed profiles for the creative programs (17 December 2026, steps 873 and 845)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 873 | **A phone as the ARM tester, without flashing**: `scripts/make-arm-package.sh` builds the aarch64 kernel, BOOT: and DH0: into a zip named like the ISO (step, commit, date) with SHA256SUMS and the test page in Serbian and English. On the phone (Termux, `pkg install qemu-system-aarch64-headless`) `start-neo-arm.sh` checks QEMU and the sums, starts Neo DOS on the serial console and keeps everything Neo says in `neo-arm-report.txt` with the phone's model and Android version at the top; `start-neo-arm-screen.sh` shows the desk over VNC. No root, no unlocking, nothing written to the phone's system | `scripts/make-arm-package.sh`, `scripts/phone/` |
+| 845 | **Speed profiles for GIMP, Inkscape and Kdenlive**: `BENCH APPS` reads the memory, the cores and the GPU class and gives a profile (Light, Normal, Strong) with the settings: GIMP tile cache, undo memory, threads, OpenCL, *Quick view* for large canvases on a light PC; Inkscape render threads, cache and filter quality; Kdenlive proxy clips and their size, preview size, threads, GPU effects. `BENCH APPS SAVE` keeps it in ENVARC:appspeed | `user/neodos/src/appspeed.rs` |
+
+- Moved forward (873 from 1.2): the owner asked for 20 steps that can be coded now; the ARM package was asked for the same day.
+- Inspired by: Limbo PC Emulator (Android, 2012, to be checked), Termux (Fredrik Fornwall, Android, 2015), UTM SE (iOS, 2023); Photoshop's Performance preferences (Adobe), GIMP's tile cache, Kdenlive's proxy clips.
+- Not done: the three programs run in the Linux box, so the profile is written into their settings with step 727; Win key shortcuts cannot be tested on a phone (no PC keyboard in QEMU virt).
+- Tested in QEMU (boot test: BENCH APPS on QEMU's 512 MiB gives Light with Quick view; BENCH APPS SAVE). The phone itself: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bd.
+- About 200 h (873 120, 845 80).
+
+## Wave: markers and regions, live preview, many files at once (17 December 2026, step 867, second part)
+
+| Part | What | Where |
+| --- | --- | --- |
+| Markers and regions | `TALAS MARK <name> <place>`, `TALAS REGION <name> <from> <to>`, `TALAS MARKS`, `TALAS UNMARK`; kept in the WAV's `cue ` and `LIST`/`adtl` (`labl`, `ltxt`) chunks, read back on OPEN (after the data or before it, from any editor; nameless ones become m1, m2...); they follow CUT, KEEP, TRIM, REVERSE and UNDO; any place may be a marker's name, a region's name alone is its stretch. `TALAS SPLIT <folder/>` saves each region as a file | `user/neo-wave/src/marks.rs`, `user/neodos/src/talas.rs` |
+| Live preview | `TALAS TRY <effect> [AT from to \| AT region]`: the effect on a copy of at most 5 seconds, played, the peak after it shown, nothing changed; `TALAS BYPASS` the same part without it; `TALAS APPLY` on the whole sound | `user/neodos/src/talas.rs` |
+| Many files | `TALAS BATCH <pattern> <effect>`: every WAV the pattern finds, a progress bar per file, the results in a `talas/` folder beside them; the open sound is set aside for UNDO | `user/neodos/src/talas.rs` |
+
+- Inspired by: the Sound Forge regions list and Batch Converter (Sonic Foundry, Windows, 1990s), WaveLab markers and *Save each region* (Steinberg, Windows, 1995), Sound Forge's effect preview (1993), the RIFF WAVE cue chunk (Microsoft and IBM, 1991).
+- Pull-down View › Gramophone › *Markers and regions (Wave)*.
+- Not done: true background work while editing goes on (needs the Gramophone window and a second thread), the preview while a knob turns, markers drawn in the wave view.
+- Tested in QEMU (boot test: markers and regions, a preview with BYPASS and APPLY, saved and read back with the markers, CUT moving them, SPLIT into two files, BATCH NORMALIZE over the twelve samples). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4be.
+- About 160 h (markers 80, preview 40, batch 40).
+
+## Disc images both ways, what a disc holds, the Voyager homage (17 December 2026, first parts of steps 869, 870 and 876)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 869 | **`neo-disc.library`** (alias `cdrom.library`): an ISO 9660 + Joliet writer (short and real names, path tables, both trees on the same data), image formats (ISO, raw 2352 mode 1 and 2, 2336, Nero NRG, UDF only), SHA-256. Neo DOS `DISC IMAGE <folder/> TO <file.iso> [LABEL=]`, `DISC LIST`, `DISC CHECK <image> [sum]` (any size, or `<image>.sha256` beside it), `DISC CONVERT <bin/cue/img/mdf/nrg> TO <file.iso>`. Neo › *Disc images (DISC)* | `user/neo-disc/`, `user/neodos/src/disc.rs` |
+| 870 | `DISC INFO <image>`: format, label, size, Joliet, UDF bridge, and the content: data, DVD-Video (titles from the VMG's title table, the most chapters), Blu-ray with or without AACS, VCD, AVCHD; `DISC PLAY` says honestly what playback waits for. No CSS or AACS is touched | `user/neo-disc/src/image.rs`, `user/neodos/src/disc.rs` |
+| 876 | `VOYAGER` (`PUTNIK`): the platinum ball and *About Voyager* (in memory of Oliver Wagner, thanks to David Gerber). Help › *About Voyager (Putnik)* | `user/neodos/src/voyager.rs` |
+
+- Moved forward from 1.1 (869, 870): the parts that need no burner and no player; the owner asked for 20 steps that can be coded now.
+- Inspired by: mkisofs and isoinfo (cdrtools, Jörg Schilling, 1990s), Toast (Astarte and Roxio, Mac, 1990s), Daemon Tools (Windows, 2000), lsdvd (Linux, 2003), the CDTV and CD32 (Commodore, 1991 and 1993); Voyager (Oliver Wagner and David Gerber, VaporWare, Amiga, 1995), the Boing Ball (Amiga, 1984).
+- Not done: burning (`DISC BURN`, `ERASE`, `UDF:`), images over 4 MiB (Neo's disk writes a file in one piece), playback in Cinema; the ball in the Browser's toolbar (no Browser yet).
+- `LIBSTAT` shows thirteen libraries.
+- Tested: `cargo test -p neo-disc --target x86_64-unknown-linux-gnu` (5 tests: SHA-256 against the standard vectors, an image read back through the ISO and Joliet trees, raw 2352, CUE, 200 random images), xorriso reads the image; QEMU boot test (DISC IMAGE of SAMPLES:, INFO, LIST, CHECK, VOYAGER). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bf.
+- About 330 h (869 200, 870 90, 876 40).
+
+## Commands from MorphOS, freezing a program by name, neo: links (17 December 2026, steps 776, 769 and 773)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 776 | `HASH`, `TIMEIT`, `NEWER`, `PATHPART`, `TEE`, `REQUESTSTRING`, `REQUESTCHOICE`, `WAITFOR`, `BATTERY`, `NETSTAT`, `QUOTE` (details in [MORPHOS.md](MORPHOS.md)); `neo-rt` got an output capture for `TEE`; Neo DOS has one keyboard for all its readers now, so a command can ask a question without losing typed-ahead keys | `user/neodos/src/morphos.rs`, `user/neo-rt/src/lib.rs`, `user/neodos/src/main.rs` |
+| 769 | `FREEZE` / `THAW` by task number or program name, `FREEZE` lists the frozen ones | `user/neodos/src/morphos.rs` |
+| 773 | `neo:prefs/`, `neo:dos/`, `neo:folder/`, `neo:help/` links, typed or with `OPEN`; `LINK` makes them | `user/neodos/src/morphos.rs` |
+
+- Inspired by: MorphOS (2008 to 2025), AmigaDOS 3.1 (1994), Unix `tee` and `time` (1970s), Windows `ms-settings:` (2015).
+- Not done: `BATTERY` without AML, `NETSTAT` without TCP, the Caretaker's freeze button, *Copy link* to the clipboard.
+- Tested in QEMU (boot test: HASH SHA-256 and CRC32, TIMEIT, PATHPART, TEE into RAM:, NEWER, REQUESTSTRING and REQUESTCHOICE answered, WAITFOR, QUOTE, FREEZE, LINK and a `neo:prefs/` link). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bg.
+- About 260 h (776 170, 769 30, 773 60).
+
+## Scripts the AmigaDOS way: templates, patterns, your own assigns, IF blocks (17 December 2026, steps 245, 246 and 247)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 245 | `COMMAND ?` gives the template (44 commands); patterns `[a-z]`, `[~a-z]`, `%`, `'` next to `#?` and `~( )`, with host tests | `user/neo-dos/src/lib.rs`, `user/neodos/src/scripts.rs` |
+| 246 | `ASSIGN <name:> <place> [ADD\|PREPEND\|DEFER\|PATH]`, `REMOVE`, `SAVE`, `LOAD` (`ENVARC:assigns`, loaded at start), names used in every command line | `user/neodos/src/scripts.rs`, `user/neodos/src/main.rs` |
+| 247 | `ASK`, `IF WARN\|ERROR\|FAIL`, `IF ... ELSE ... ENDIF` blocks, `SKIP [BACK]`/`LAB`, `FAILAT`, `QUIT`, `RC`; failures set the return code | `user/neodos/src/scripts.rs` |
+
+- Inspired by: AmigaDOS 1.3 to 3.1 (Commodore, 1985 to 1994).
+- Not done: keyword synonyms from language packs (need the catalogs of step 863 per command).
+- Tested in QEMU (boot test: `COPY ?`, a script with ASK, IF WARN / ELSE / ENDIF, SKIP and LAB, IF FAIL; ASSIGN ADD, SAVE, REMOVE; DIR with `[a-c]#?`). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bh. Menu: Neo › *Tools › My assigns (ASSIGN)*.
+- About 230 h (245 70, 246 80, 247 80).
+
+## Old code pages to UTF-8, Prefs in other systems' words, file notes (17 December 2026, steps 248, 762 and 764)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 248 | `CHARSETCONVERT` CP1250, CP1251, ISO-8859-2/5, CP852, CP855, YUSCII to and from UTF-8, `GUESS`, `LIST`; tables in neo-locale.library with host tests | `user/neo-locale/src/charset.rs`, `user/neodos/src/notes.rs` |
+| 762 | `PREFS <words>` with 30 words of Windows, Mac, AmigaOS and Serbian Windows | `user/neodos/src/prefs.rs` |
+| 764 | `FILENOTE` set, show, remove, `LIST`, `FIND`; `DIR` shows notes (`DH0:filenotes`) | `user/neodos/src/notes.rs`, `user/neodos/src/main.rs` |
+
+- Inspired by: CharsetConvert and Ambient (MorphOS), FILENOTE (AmigaDOS, 1985), iconv, YUSCII, Windows Settings search (2015).
+- Not done: `CHANGETASKPRI` (no task priorities in the scheduler), notes as extended attributes (they do not follow COPY/RENAME yet), the Prefs window search field.
+- Tested in QEMU (boot test: UTF-8 to CP1250 and back with AUTO, GUESS, FILENOTE and DIR, PREFS wallpaper / control panel sound / ease of access). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bi. Menu: Neo › *Tools › File notes (FILENOTE)*, *Tools › Code pages (CHARSETCONVERT)*.
+- About 200 h (248 90, 762 50, 764 60).
+
+## ZIP archives, disk health, Generalka checks (17 December 2026, steps 772, 763 and 765)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 772 | neo-zip.library: inflate, CRC-32, central directory, stored writer; `ZIP LIST/TYPE`, `UNPACK`, `PACK` | `user/neo-zip/`, `user/neodos/src/zip.rs` |
+| 763 | NVMe Get Log Page 2 (SMART / Health), admin queue kept, HW call 41; `DISKHEALTH` with a verdict | `fortress/src/nvme.rs`, `fortress/src/syscall.rs`, `user/neodos/src/health.rs` |
+| 765 | Fuzz host tests for neo-disc, neo-zip, neo-wave, neo-locale in CI (`host-tests`); a crash on short ISO records fixed; `VER` release line (`NEO_GENERALKA=1` at build makes it a Generalka) | `user/neo-*/src`, `.github/workflows/boot.yml`, `user/neodos/src/main.rs` |
+
+- Not done: archives as folders, compressed writing, SATA SMART, Caretaker Disks page and the Lamp, `IMAGE WRITE`, Miri and sanitizers.
+- Tested in QEMU (boot test: PACK, ZIP LIST, UNPACK with CRC, TYPE; DISKHEALTH on QEMU's NVMe: *Verdict: the disk is healthy*; VER). Host tests: a ZIP made by Python's zipfile (deflate) unpacks byte for byte. Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bj. Menu: Neo › *Tools › ZIP archives (ZIP)*, *Tools › Disk health (DISKHEALTH)*.
+- About 330 h (772 150, 763 110, 765 70).
+
+## The clock from the network, time zone, ROUTE and TRACE, event scripts (17 December 2026, steps 250 and 770)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 250 | Kernel: DNS (A), SNTP, ICMP with a TTL for TRACE, the route, HW call 42; the clock keeps an NTP offset (the chip is not written). Neo DOS: `NTP [server]`, `TZ`, `DATE` local time with EU summer time, `ROUTE`, `TRACE`, `NSLOOKUP <name> [<server>]` | `fortress/src/net.rs`, `fortress/src/clock.rs`, `user/neodos/src/nettools.rs` |
+| 770 | `DH0:s/on-start`, `on-network`, `on-stick`, `on-shutdown`; `EVENTS`, `EVENTS TEST`, `EVENTS OFF/ON` | `user/neodos/src/events.rs`, `user/neodos/src/main.rs` |
+
+- Inspired by: SNTP (RFC 4330), AmigaOS SetDST, BSD route/traceroute/nslookup, MorphOS Startup Editor, udev.
+- Not done: `AUTOMATE`, NTP at every start by itself, battery-low event, the Startup Editor page.
+- Tested in QEMU: ROUTE, TZ and DATE (CET), TRACE to the gateway, events at start and at ENDCLI in the boot test; NTP and NSLOOKUP by hand against a small NTP and DNS server on the host (*The clock was behind by 125 s; corrected.*). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bk. Menu: Neo › *Tools › Clock from the network (NTP)*, *Tools › Event scripts (EVENTS)*.
+- About 220 h (250 150, 770 70).
+
+## Round 3 of 17 December 2026: Renewal, lock screen, clipboard, TLSF, F1, JPEG, Notes, printing, bilingual commands, Prefs hubs (20 steps)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 279 | Renewal: `RENEWAL` (SR `OBNOVA`) shows the installed and running version, the update file on a stick, *What is new* (`NEWS.sr`/`NEWS.en` in the package) and file by file *same* or *changes*; `RENEWAL DO`; Neo › *Renewal* | `fortress/src/install.rs` (`renewal`), `user/neodos/src/install.rs`, `scripts/renewal/` |
+| 280 | Differential update `NEODELTA1` (content-defined chunks, gear hash): `scripts/make-delta.py`, `NEO_UPDATE_BASE` in `make-update-package.sh` makes `neo-update-delta.tar`; the kernel builds each file from the installed one and checks SHA-256 before writing; a delta made for another set gives way to the full file | `fortress/src/delta.rs`, `fortress/src/install.rs`, `scripts/make-update-package.sh` |
+| 342 | Going back: INSTALL UPDATE keeps the changed files as `prev-*` (+ `prev.txt`); `INSTALL BACK <disk>` / `RENEWAL BACK` swaps them after checking the loader carries their sums; UNDO takes them too | `fortress/src/install.rs` |
+| 768 | Lock screen (Win+Shift+L, `LOCK`, PIN as SHA-256, HW call 43) | `fortress/src/lock.rs`, `fortress/src/input.rs`, `user/display`, `user/neodos/src/lockscreen.rs` |
+| 771 | Clipboard in the kernel (HW call 44), `CLIP`/`OSTAVA`, terminal select and Ctrl+V | `fortress/src/clip.rs`, `user/neodos/src/clip.rs`, `user/terminal` |
+| 777 | TLSF real-time allocator, its pool for the sound clip, boot self-test | `fortress/src/mem/tlsf.rs` |
+| 733 | F1 (and Help › *This program (F1)*): the short help of the window in front; `HELP PROGRAMS`, `HELP <program>`; 10 pages SR and EN | `user/neodos/src/progdocs.rs`, `user/display`, `user/neo-keys` |
+| 739 | neo-jpeg.library (alias jpeg.datatype): baseline JPEG band by band (4:4:4, 4:2:2, 4:2:0, grey, restart markers, bilinear chroma), a cut or damaged file refused; QOI writer; `JPEG <file> [TO <file.qoi>]`, `JPEG TEST`, THUMB, DATATYPE and Drawer thumbnails for JPEG | `user/neo-jpeg/`, `user/neodos/src/jpeg.rs` |
+| 821 | DreamCatcher Notes: `NOTE` (SR `ZABELEZI`) in `DH0:dreamcatcher/inbox.md` (Markdown task list), TASK, DONE, DEL, FIND across scripts and marks; **Win+D** quick capture | `user/neodos/src/dreamnotes.rs`, `fortress/src/input.rs`, `user/display` |
+| 708 | USB printer class found (07.01), IEEE 1284 Device ID read (GET_DEVICE_ID), HW call 45; `PRINTERS` (SR `STAMPACI`), the LaserJet model table (PCL, PCL XL, host-based, driverless) | `fortress/src/usb.rs`, `user/neo-print/src/models.rs`, `user/neodos/src/printing.rs` |
+| 709 | neo-print.library (alias printer.device): PJL job header (name, copies, duplex, EconoMode, resolution, paper) and PCL 5e raster pages (PackBits); `PRINT <file> TO <file.pcl>` with DUPLEX, SHORT, COPIES, ECONO, 600, LETTER, A5 | `user/neo-print/` |
+| 710 | Serbian text printed in Neo's own font (Latin and Cyrillic), the Serbian test page (`PRINT TEST TO`, `EN` for English) | `user/neo-print/src/lib.rs` |
+| 363 | `RESTORE <backup> ONLY <file\|prefix*>` and `RESTORE <backup> PROGRAM <name>`: one file or one program's settings and files | `user/neodos/src/timetrip.rs` |
+| 814 | Serbian command names in Latin (marks optional) and Cyrillic: `KOPIRAJ`, `SPISAK`, `OBRIŠI`, `PRIKAŽI` and 36 more; argument words `SVE`, `SILOM`, `U`, `OD`; `KOMANDE`; CLIP's Serbian name is now `OSTAVA` | `user/neodos/src/srdos.rs` |
+| 813 | `BUGREPORT` (SR `PRIJAVI`), Help › *Report a bug…*: version, date, language, CPU, last stopped program, end of BOOTLOG into `RAM:bug-report.txt` (and DH0:); nothing is sent | `user/neodos/src/bugreport.rs` |
+| 811 | The Neo test box: `scripts/testbox/neo-testbox.bat` (Windows, WHPX or TCG), `neo-testbox.sh` (Linux KVM, macOS HVF), README SR and EN, `scripts/make-testbox.sh` | `scripts/testbox/` |
+| 789 | Prefs hubs: `PREFS HUBS`, `PREFS <hub>` with the easy choices, `MORE` unfolds the advanced ones in place; new rows Printers, Lock screen and PIN, Secure Boot | `user/neodos/src/prefs.rs` |
+| 790 | Deep links `PREFS look/theme` | `user/neodos/src/prefs.rs` |
+| 734 | The written manual of the desk and basic programs from the same pages as F1: `scripts/make-program-manual.py` writes `docs/PROGRAMS.md` and `PROGRAMS.sr.md`, the guide build makes HTML and PDF | `scripts/make-program-manual.py`, `docs/PROGRAMS*.md` |
+| 696 | First part: the soft shadow under windows (four fading bands; square looks keep the hard one) | `user/display/src/main.rs` |
+
+- Fixed on the way: `RENEWAL` on an installed Neo said *no update file* when the delta on the stick was made for the older set; now a file already at its target counts as *same*.
+- Not done: sending a job to a USB printer (bulk OUT), network printers (241), PCL XL and the print panel (711), GDI firmware upload; Notes tile on the desk; Neo BASIC keywords in Serbian (815); per-profile lock password; the rest of 696 (theme radius, inner edge, MUI frames in every window); live preview and Undo bar in the Prefs window; GPT backup and rescue (364).
+- Tested in QEMU: boot test (RENEWAL without install, LOCK, CLIP in both scripts, JPEG TEST and QOI, THUMB and DATATYPE for JPEG, PRINTERS, PRINT TEST, KOMANDE and Cyrillic commands, BUGREPORT, NOTE with Cyrillic FIND, PREFS hubs, RESTORE ONLY and PROGRAM, the TLSF and lock self-tests), USB test (RENEWAL and a differential update from the ISO, INSTALL BACK refusing a mixed set, then going back on the installed Neo). Host tests: neo-jpeg against libjpeg fixtures (Pillow) and 2 000 damaged files, neo-print (Device ID, PackBits round trip, the PCL stream read back row by row). The test box script started the S-168 ISO in QEMU on Linux; the Windows .bat is untested. Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bl to 4br.
+- About 1 400 h (279 90, 280 120, 342 70, 768 80, 771 60, 777 80, 733 60, 739 140, 821 70, 708 90, 709 110, 710 50, 363 40, 814 70, 813 50, 811 50, 789 70, 790 20, 734 50, 696 30) plus fixes.
+
+## Round 4 of 17 December 2026: GPT rescue, driverless printing, scanning and copies, CPU and GPU profiles, HDR, camera, Knowledge Library, Treasury shelf, fonts, sound map, Wi-Fi (20 steps)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 772 | Second part: `PACK` compresses with deflate (fixed Huffman codes, LZ77 with a hash chain); ZIP files from Neo now open smaller on Windows | `user/neo-zip/src/deflate.rs` |
+| 364 | Partition table rescue: `RESCUE GPT CHECK\|SAVE\|REPAIR\|RESTORE` (SR `SPAS GPT`); CHECK compares both GPT copies and their CRCs, SAVE writes a `.neogpt` file (header, entries, SHA-256), REPAIR writes the good copy over the bad one, RESTORE puts a saved table back after checking the sum, sector size, disk size and disk GUID; REPAIR and RESTORE need YES and the disk name again. Tools › *Partition table rescue*. Inspired by gdisk recovery menu (Rod Smith, Linux, 2009) and TestDisk (Christophe Grenier, 1998) | `fortress/src/install.rs` (`gpt_rescue`), `user/neodos/src/rescue.rs` |
+| 630 | PCL XL (PCL 6) output: `PRINT ... XL` writes the page in 64-row bands of 1-bit gray. Inspired by HP PCL XL (HP, 1996) | `user/neo-print/src/pclxl.rs` |
+| 711 | Printer status: IPP Get-Printer-Attributes and PJL INFO STATUS read into one status (ready, printing, toner low, out of paper, jam, door open); `PRINTSTATUS`. Inspired by CUPS (Apple, 1999), HP Toolbox | `user/neo-print/src/ipp.rs`, `user/neodos/src/printing.rs` |
+| 721 | IPP over USB: `USB` and `PRINTERS` name printers with interface 07.01.04 as driverless | `fortress/src/usb.rs` |
+| 751 | PWG raster (8-bit gray, PackBits-like runs) and IPP Print-Job for driverless printers such as the HP LaserJet MFP M139-M142; `PRINT ... IPP`. Inspired by IPP Everywhere (PWG, 2013) | `user/neo-print/src/pwg.rs`, `user/neo-print/src/ipp.rs` |
+| 752 | Scanning: eSCL capabilities, status and scan job XML; `SCAN` (SR `SKENIRAJ`) `JOB`, `CAPS`. Inspired by eSCL/AirScan (Apple, 2014), SANE (1996) | `user/neo-print/src/escl.rs`, `user/neodos/src/printing.rs` |
+| 753 | Copies from scans: `COPY PRT: <scan.jpg> [<back.jpg>] [IDCARD\|TWOUP] [LIGHTER\|DARKER] [COPIES n] [TO file]`, a page dithered (Bayer 8 x 8) into PCL | `user/neodos/src/printing.rs` |
+| 633 | CPU profiles: family, model, stepping and the x86-64 level (v1 to v4); a table from AMD K10 to Zen 5 and Intel Skylake to Panther Lake with tuning hints; `PROFILE` | `fortress/src/cpufeat.rs` |
+| 634 | Graphics card profiles: `GFX CARD` names the card's family (Intel Arc Alchemist and Battlemage, AMD RDNA 1-4, NVIDIA Turing to Blackwell), best mode, colour depth, HDR, video codecs, Resizable BAR | `user/neodos/src/main.rs` (`gfx_card`) |
+| 629 | HDR from the EDID: the CTA-861.3 HDR static metadata block (PQ, HLG, max luminance) and BT.2020 colorimetry; a line in `GFX`, a boot self-test | `fortress/src/gfx.rs` |
+| 738 | Camera permissions: `CAMERA` (SR `KAMERA`) `LIST\|ALLOW\|DENY\|OFF`, list in ENVARC:camera; off for every program by default. Inspired by macOS camera privacy (Apple, 2018) | `user/neodos/src/camera.rs` |
+| 741 | USB Video Class webcams named in `USB` and `CAMERA` (picture with the UVC driver later) | `fortress/src/usb.rs` |
+| 748 | Knowledge Library first part: `neo-zim.library` (alias `zim.datatype`) reads ZIM files (header, URL and title lists, binary search, uncompressed clusters); `KNOW` (SR `ZNANJE`) `FIND`, `READ`; `BOOT:tools/neo-znanje.zim` built from the program manual by `scripts/make-zim.py`. Inspired by Kiwix (2007) | `user/neo-zim`, `user/neodos/src/know.rs`, `scripts/make-zim.py` |
+| 879 | Treasury shelf: `TREASURY` (SR `RIZNICA`) shows the package groups as *Installed* and *Add*, `ADD`, `REMOVE`, `PACK` (tar with SHA256SUMS); ENVARC:shelf. Inspired by the Steam library (Valve, 2003), NixOS (2003) | `user/neodos/src/treasury.rs` |
+| 631 | Fonts first part: `neo-font.library` (alias `diskfont.library`) reads TrueType and OpenType (cmap 4 and 12, name table) and checks every Serbian letter, Latin and Cyrillic; `FONTS` (SR `FONTOVI`) | `user/neo-font`, `user/neodos/src/fonts.rs` |
+| 887 | Sound map first part: `SOUND MAP` shows the wire from each program (System and Dijana, Gramophone, Wave, Ritam 8, Kiselina 3, Neo BASIC) to a card, moves it, `SAVE\|LOAD <project>`. Inspired by qpwgraph (Linux, 2021), AHI (Amiga, 1996) | `user/neodos/src/soundcards.rs` |
+| 626 | Wi-Fi first part: `WIFI` lists wireless cards (PCI class 0280, Intel and others named), airplane mode `WIFI AIRPLANE ON\|OFF` kept in ENVARC:airplane | `user/neodos/src/wifi.rs` |
+| 813 | Second part: the Grim Reaper window has a *Report* button that runs `BUGREPORT` with the Guru number | `user/display/src/main.rs` |
+| 696 | Third part: a thin light inner edge inside the top and left of rounded windows and a dark one inside the right and bottom | `user/display/src/effects.rs` |
+
+- Fixed on the way: long pull-down menus went past the bottom of the screen; now they are laid out in columns and every item can be clicked.
+- Every new command has a menu bar item and a Prefs row (PREFS now 48 rows).
+- Not done: sending jobs to a printer (USB bulk or IPP over USB transfer) and the eSCL transfer; zstd and xz in ZIM files (Kiwix files are compressed); the UVC picture; the font rasteriser and shipping DejaVu and Liberation in FONTS:; the Wi-Fi driver itself; the mixer that follows the sound map; the theme radius (696).
+- Tested in QEMU: boot test (PRINT XL and IPP, PRINTSTATUS, RESCUE without a disk, PROFILE, GFX CARD, the HDR self-test, KNOW with FIND and READ, CAMERA, TREASURY, SCAN, FONTS, SOUND MAP, WIFI, COPY PRT: IDCARD), USB test (GPT rescue: a broken primary header found and repaired, the table saved to a FAT stick, both copies wiped and restored). Host tests: neo-print (PCL XL, IPP, PWG, eSCL), neo-zim, neo-font (against system fonts). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bs to 4bx.
+- About 1 450 h (772 60, 364 120, 630 70, 711 70, 721 20, 751 90, 752 70, 753 60, 633 70, 634 60, 629 60, 738 50, 741 20, 748 130, 879 70, 631 90, 887 70, 626 50, 813 20, 696 30) plus the menu fix 30.
+
+## Round 5 of 17 December 2026: page protection, the PC's level, Neo Zen, start-up editor, cleaning, eggs, Neo BASIC (20 steps)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 497 | NX (EFER.NXE, copied to every processor): programs' writable pages, stacks, device and shared pages, the kernel's read-only data, data and stacks, and RAM above 4 GiB are never executable (W^X as on ARM) | `fortress/src/arch/x86_64/paging.rs` |
+| 498 | Global kernel pages (CR4.PGE, G bit on the kernel's mappings only) | `fortress/src/arch/x86_64/paging.rs` |
+| 500 | SMEP and UMIP when the processor has them; SMAP not yet (needs STAC/CLAC around every copy) | `fortress/src/arch/x86_64/paging.rs` |
+| 501 | 1 GiB pages for RAM above 4 GiB (below it RAM and device registers share a GiB) | `fortress/src/arch/x86_64/paging.rs` |
+| 503 | First part: the *Page protection* line in PROFILE and BOOTLOG; `neo.noprotect` turns all of it off | `fortress/src/cpufeat.rs`, `fortress/src/start_x86_64.rs` |
+| 401 | `LEVEL` (SR `NIVO`): Minimum, Optimal or Maximum per part, `LEVEL SET <part> min\|opt\|max\|auto` in ENVARC:level. Inspired by the Windows Experience Index (Vista, 2007) | `user/neodos/src/level.rs` |
+| 402 | First part: the level row in Prefs (System) | `user/neodos/src/prefs.rs` |
+| 403 | Boot menu entry *Minimum profile (effects off, this once)*: `neo.level=min` | `scripts/make-usb-image.sh`, `fortress/src/cpufeat.rs`, `user/neodos/src/level.rs` |
+| 404 | First part: `LEVEL APPLY` sets the effects from the level (Off, Calm, Full) | `user/neodos/src/level.rs` |
+| 408 | `LEVEL CHECK` remembers the hardware in ENVARC:hwprint; then one line at start when the processor, cores, memory or graphics card changed | `user/neodos/src/level.rs` |
+| 390 | Neo Zen: `ZEN`, `ZEN TIP`, the ten lines as rotating boot screen tips | `user/neodos/src/eggs.rs`, `fortress/src/bootline.rs` |
+| 391 | `scripts/zen-check.sh` with `scripts/zen-limits.txt`: kernel and boot image size limits checked in CI, start time and memory reported | `scripts/zen-check.sh` |
+| 840 | The motto *Retro but future ready* in About, VER and on the boot screen | `user/display/src/main.rs`, `user/neodos/src/main.rs`, `fortress/src/bootline.rs` |
+| 417 | Osternostalgie eggs in Neo DOS: `ROBI`, `PLAN` (the real progress), `MEGABIT`, `SPUTNIK` | `user/neodos/src/eggs.rs` |
+| 585 | Yugonostalgia eggs in Neo DOS: `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA <command>` | `user/neodos/src/eggs.rs` |
+| 273 | `TASKS GROUPS`: System, Yours, Background with processor time | `user/neodos/src/sysmore.rs` |
+| 235 | Startup Editor: `STARTUP LIST\|OFF\|ON\|ADD\|REMOVE` on DH0:s/user-startup | `user/neodos/src/sysmore.rs` |
+| 255 | `CLEAN` (SR `CISTI`): a list with sizes (TEMP:, DH0:t/, print jobs, screen grabs), `CLEAN DO` removes | `user/neodos/src/sysmore.rs` |
+| 259 | Neo BASIC errors: `ON ERROR GOTO` (and `WHEN ERROR GOTO`), `RESUME [NEXT\|line]`, `ERR`, `ERL`, `ERR$` | `user/neo-basic/src/lib.rs` |
+| 261 | Neo BASIC text and numbers: `LEFT$`, `RIGHT$`, `MID$`, `INSTR`, `HEX$`, `BIN$`, `VAL`, `ASC`, `UPPER$`, `LOWER$` (Serbian letters too), `FILL$` | `user/neo-basic/src/lib.rs` |
+
+- Fixed on the way: Neo DOS had room for 24 variables only (ENV: and ENVARC: together); now 48. ROADMAP statuses of 868, 875 and 876 said *planned* though coded.
+- Not done: SMAP, PCID (499), XSAVE (502); the level page as a window (402), screen size from the level (404); desk animations of the eggs; seconds per start-up line (235); `PRINT_USING` and Neo BASIC's channels (260).
+- Tested in QEMU: boot test (page protection self-test, the protection line, LEVEL, LEVEL SET, ZEN TIP, TASKS GROUPS, STARTUP ADD/OFF/LIST, the Minimum profile, CLEAN, GALAKSIJA, PLAN, SAMOUPRAVA, BASIC INSTR and VAL, the motto in VER); with `-cpu max` and 6 GiB: NX, global pages, SMEP, UMIP and four 1 GiB pages. Host tests: neo-basic (text functions with Serbian letters, ON ERROR). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4by.
+- About 1 300 h (497 40, 498 20, 500 50, 501 20, 503 20, 401 90, 402 20, 403 50, 404 30, 408 50, 390 40, 391 50, 840 20, 417 60, 585 80, 273 50, 235 70, 255 70, 259 100, 261 90) plus fixes.
+
+## Neo BASIC numbers and text, second part (18 December 2026, step 261)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 261 | `PRINT_USING "Total: #,###.## din", sum` (also `PRINT USING`): `#` digits, `.` and `,` between `#`s for decimals and thousands, `&` for a whole text, `\` for a plain character; a number too wide fills its field with `*`; more values start the template again, fewer end the line at the first empty field | `user/neo-basic/src/lib.rs` |
+| 261 | `FDEC$(v, field, places)`, `IDEC$` (v in 1/10^places, so cents print as `123.45`), `CDEC$` (IDEC$ with thousands marks), `FEXP$` (`1.23E+04`, rounded half up) | `user/neo-basic/src/lib.rs` |
+| 261 | `TRIM$`, `PAD$(t$, width)` (negative width aligns right, longer text is cut), `HEX("ff")`, `BIN("101")`, `INSTR_CASE` (capitals ignored, Serbian Latin and Cyrillic too) | `user/neo-basic/src/lib.rs` |
+| 261 | `"ana" INSTR ime$` as an operator (SuperBASIC), before comparisons; `DATE` (local seconds since 1970), `DATE$`, `DAY$` in the user's words (`18. decembar 2026.`, `petak`; neo-locale.library) and `TIME$`, each with an optional time; `Host::now` gives the clock (Neo DOS: the wall clock in the TZ zone) | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs` |
+| 261 | Marks by language: `Basic::serbian_numbers` gives `1.234,50`; Neo DOS `BASIC` sets it from the shell's language. The template is written the same in every language | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs` |
+
+- Decided (unattended): templates keep the English marks (`#,###.##`) in every language, so one program prints right everywhere; only the output follows the language. Overflow shows `*` in the whole field (Toolkit II style), not Microsoft's `%` prefix.
+- Not done: `CLOCK`, `ALARM` (need the desk and timers); `DATE$` and `DAY$` are in Latin letters even when Neo DOS speaks Cyrillic; Neo BASIC still has whole numbers only, so `FDEC$` of a number always shows zero decimals (use `IDEC$` for money in cents).
+- Tested: host tests in `user/neo-basic` (`cargo test --target x86_64-unknown-linux-gnu`, 6 tests: PRINT_USING, the FDEC$ family in English and Serbian, TRIM$/PAD$/HEX/BIN/INSTR_CASE, dates and the INSTR operator); `neodos` builds without warnings for x86_64 and AArch64. Boot tests: with the next section.
+- About 90 h.
+
+## Neo BASIC files and channels, first part (18 December 2026, step 260)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 260 | Channels #1 to #7: `OPEN_IN #n, path$` reads, `OPEN_NEW` makes a new file (error if it exists), `OPEN_OVER` makes or empties it, `OPEN` adds to the end; `CLOSE #n` or `CLOSE` for all | `user/neo-basic/src/lib.rs` |
+| 260 | `PRINT #n, ...` (everything PRINT can, into the file), `INPUT #n, A$, B` (one line per variable, numbers through VAL), `EOF(#n)`, `FLEN(#n)`, `DELETE path$` | `user/neo-basic/src/lib.rs` |
+| 260 | Seven new errors that ON ERROR and ERR see: not found (10), already exists, channel not open, bad channel, end of file, not allowed, disk full (16), in English and Serbian | `user/neo-basic/src/lib.rs` |
+| 260 | The carrier gives the files: `Host::file_read`, `file_size`, `file_write`, `file_delete`; Neo DOS answers through its volumes (BOOT:, DH0:, RAM:, USB0: ...) | `user/neodos/src/basic.rs` |
+
+- Fixed on the way: Neo DOS filled in `$name`s on a `BASIC` line too, so `BASIC PRINT A$` and `LEFT$(` lost their `$`; a BASIC line is now left as typed, like FOR's.
+- Decided (unattended): the disk call writes whole files, so Neo DOS adds to a file by reading it first; a channel's file can grow to about 8 KiB for now. `PRINT #` gathers up to 256 bytes before each write.
+- Not done: typed `INPUT` from the keyboard, `FOP_*`, `FTEST`, file facts, direct access (`BGET`, `GET`, `FPOS`), default folders, wildcard care, the copy family, `CHANNELS`, `FSERVE` (B20 to B27).
+- Tested: host tests in `user/neo-basic` (a disk in memory: write, read back line by line until EOF, numbers, OPEN adding, every error, ON ERROR, DELETE); `neodos` builds without warnings for x86_64 and AArch64. Boot tests passed in QEMU without KVM (with steps 261 and 260 together): `test-boot-x86_64.sh` (a new block types PRINT_USING, CDEC$, FEXP$, DAY$, the INSTR operator and a file written to RAM: and read back), `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- `scripts/setup-wsl.sh` now installs `dosfstools` and `gdisk`: `test-usb-x86_64.sh` needs `mkfs.fat` and `sgdisk`.
+- About 70 h.
+
+## Neo BASIC files and channels, second part; typed INPUT (18 December 2026, step 260)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 260 | `FOP_IN`, `FOP_NEW`, `FOP_OVER`, `FOPEN` (adds to the end): open on the first free channel and give its number, or a negative error number (-10 not found, -11 already exists, -13 no free channel...) without stopping the program; `FTEST(path$)` 0 when the file is there | `user/neo-basic/src/lib.rs` |
+| 260 | `FPOS(#n)` (where the next read starts; a written file's end) and `CHANNELS` (number, way, file, position, length; Serbian words too) | `user/neo-basic/src/lib.rs` |
+| 260 | Typed `INPUT ["question";] A$, B`: one line per variable, `?` as in Microsoft BASIC; `Host::read_line`, which Neo DOS answers from the keyboard as ASK does; error 17 *no keyboard* | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs` |
+| 260 | Expressions now reach the `Host` (needed for the FOP functions) | `user/neo-basic/src/lib.rs` |
+
+- Decided (unattended): an `INPUT` with several variables reads one typed line for each (not one line split by commas); the negative numbers the FOP functions give are Neo BASIC's own error numbers, as `ERR` shows them.
+- Not done: file facts (`FTYP`, `FDAT`...), direct access (`BGET`, `BPUT`, `GET`, `PUT`, `TRUNCATE`), default folders, wildcard care, the copy family, `FSERVE` (B21 to B27).
+- Tested: host tests in `user/neo-basic` (9: FOP functions with a full channel table, FTEST, FPOS, CHANNELS in English and Serbian, typed INPUT and its error); boot test (x86_64): a new block types an answer to INPUT and runs FOP_IN, FTEST and CHANNELS on a RAM: file. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 40 h.
+
+## Seconds per start-up line (18 December 2026, step 235)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 235 | The start times each line of DH0:s/user-startup (timer ticks, in milliseconds) and keeps the times in DH0:s/user-startup.times; `STARTUP LIST` shows them as `(0.25 s)` after each line | `user/neodos/src/scripts.rs`, `user/neodos/src/sysmore.rs`, `user/neodos/src/main.rs` |
+
+- Decided (unattended): the times live in a file next to user-startup, written at every start that runs it (nothing is written when DH0: is read only); lines that are off or did not run show no time.
+- Not done: start later, history (the rest of 235); times for S:Startup-Sequence.
+- Tested: boot test (x86_64): a new block adds a line with STARTUP ADD, starts again, and STARTUP LIST shows its seconds. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 20 h.
+
+## Neo BASIC blocks and loops, first part (18 December 2026, step 258)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | Block `IF c THEN` (nothing after THEN) ... `ELSE` ... `END IF` (or `ENDIF`), nested; `IF c THEN a ELSE b` on one line (B8) | `user/neo-basic/src/lib.rs` |
+| 258 | `WHILE`/`WEND`, `REPEAT`/`UNTIL`, `DO [WHILE|UNTIL c]` ... `LOOP [WHILE|UNTIL c]`, `EXIT` (B5) | `user/neo-basic/src/lib.rs` |
+| 258 | Named loops as in SuperBASIC: `REPEAT name` ... `END REPEAT name`, `EXIT name` leaves the named loop from deep inside (B4) | `user/neo-basic/src/lib.rs` |
+| 258 | `SELECT ON x` with clauses `= 1`, `= 2, 5`, `= 3 TO 9`, `= "text"`, `= REMAINDER`, `END SELECT`; a clause's statements may follow on its line or below it (B7) | `user/neo-basic/src/lib.rs` |
+| 258 | Three new errors: block without end (18), EXIT outside a loop (19), loop end without start (20) | `user/neo-basic/src/lib.rs` |
+
+- Decided (unattended): keywords are accepted in full only (`REPEAT`, not `REPeat` shortened to `REP`); shortening is B10, later. `END REPEAT` and `END WHILE` both close a loop; `END` alone still ends the program.
+- Not done: procedures and functions (B1 to B3), `NEXT name` for named loops and FOR epilogues, FOR lists (B6), BEGIN/BEND, slicing, `%` integers, long names, labels (B9 to B13). `EXIT` from a WHILE/REPEAT/DO does not close FOR loops opened inside it.
+- Tested: host tests in `user/neo-basic` (10: nested block IFs, every loop form, named EXIT, SELECT on numbers, ranges and text, the errors); boot test (x86_64): a new block runs WHILE, SELECT ON and IF ... ELSE typed in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 80 h.
+
+## Neo BASIC procedures and functions (18 December 2026, step 258 second part)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | `DEFINE PROCEDURE name(a, b$)` ... `END DEFINE` and `DEFINE FUNCTION`, also `DEF PROC`/`DEF FN` ... `END DEF` and `DEFPROC` ... `ENDPROC`; a procedure is called by its name like a command (`kuca 2, "crvena"`) or with `PROC name(...)`, a function inside expressions (`povrsina(3, 4)`, or `FN povrsina(3, 4)`) (B1) | `user/neo-basic/src/lib.rs` |
+| 258 | Parameters are the procedure's own (they hide the caller's variables of the same name until it returns, as in SuperBASIC); `LOCAL a, b$`; `RETURN` leaves early, a function's `RETURN value` gives its value; GOSUB still works inside (B1, B2) | `user/neo-basic/src/lib.rs` |
+| 258 | Recursion up to 8 calls deep; a RETURN from inside FOR, WHILE, REPEAT, DO or SELECT closes them; END inside a procedure ends the program; definitions met while running are skipped | `user/neo-basic/src/lib.rs` |
+| 258 | Neo DOS keeps the Neo BASIC machine in static memory, not on the 64 KiB program stack, which recursion needs; the built-in functions, PRINT_USING, PRINT # and the file statements run in their own small frames. BASIC inside a BASIC program (`DOS "BASIC ..."`) says Neo BASIC is already running | `user/neodos/src/basic.rs`, `user/neo-basic/src/lib.rs` |
+
+- Found by the boot test: `f(8)` recursion first overflowed Neo DOS's stack (a page fault, Neo DOS stopped); measured frames with objdump: the machine (about 13 KiB) and its copy took 26 KiB of `BASIC`'s frame.
+- Decided (unattended): parameters are passed by value only; by reference and the `PAR...` functions (B3) come later. Variables are still one per first letter, so `x` and `xa` are the same (long names are B12).
+- Not done: by-reference parameters, `PARTYP` and friends (B3); FOR lists (B6); BEGIN/BEND; slicing; `%`; long names; labels.
+- Tested: host tests in `user/neo-basic` (11: procedures by name and PROC, functions with FN, recursion 8 deep, LOCAL, early RETURN, RETURN from SELECT and loops, GOSUB inside, END inside, wrong arguments, too deep); boot test (x86_64): a new block runs `f(8)` recursively (40320) and a procedure with LOCAL. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 90 h.
+
+## Neo BASIC long names (18 December 2026, step 258, B12)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | Variables by their whole name: `ALPHA` and `A` are two variables (before, only the first letter counted); names up to 24 bytes with letters, digits and `_`, Serbian Latin and Cyrillic letters too (`brojač`, `površina_kuće`); capitals do not matter, Serbian ones included (`BROJAČ` is `brojač`); `ime` and `ime$` are two; up to 64 names a program | `user/neo-basic/src/lib.rs` |
+| 258 | Two new errors: name too long (21), too many names (22) | `user/neo-basic/src/lib.rs` |
+| 258 | `Basic::empty()` and `Basic::load()`: a carrier keeps one machine and loads programs into it in place; Neo DOS's machine is now a plain static, so no machine is ever built on the stack | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs` |
+
+- Decided (unattended): a program that relied on `ALPHA` being `A` now sees two variables (SuperBASIC and every later BASIC on this page use whole names). The machine as a static costs Neo DOS about 18 KiB of initialised data (the boot image is 1 890 KiB of its 2 560 KiB limit).
+- Tested: host tests in `user/neo-basic` (12: whole names, Serbian capitals, `ime` and `ime$`, long-named parameters, both errors, a machine loaded again); boot test (x86_64): a new block types Serbian names in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 30 h.
+
+## Neo BASIC slicing and FOR lists (18 December 2026, step 258, B9 and B6)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | Slicing text with `TO` (SuperBASIC, after the ZX81 and Spectrum): `ime$(1 TO 3)`, `ime$(5 TO)`, `ime$(TO 2)`, `ime$(4)`, counted in characters, so Serbian letters are one each; out-of-range parts are cut to the text (B9) | `user/neo-basic/src/lib.rs` |
+| 258 | Slicing on the left of `=`: `ime$(1 TO 3) = "Zemun-"` puts the text in place of the part, and the whole grows or shrinks (B9) | `user/neo-basic/src/lib.rs` |
+| 258 | `FOR i = 1 TO 5, 10, 20 TO 30 STEP 2`: one loop over several ranges and single values (B6) | `user/neo-basic/src/lib.rs` |
+
+- Decided (unattended): a slice on the left may change the text's length (SuperBASIC keeps the length); arrays do not exist yet, so slicing is for text only.
+- Not done: arrays and their slices; `NEXT name` epilogues; by-reference parameters (B3); `%` (B11); labels (B13); short keywords (B10).
+- Tested: host tests in `user/neo-basic` (14: slices of Serbian text, out of range, empty, on the left, errors; FOR lists up and down, nested); boot test (x86_64): a new block types slicing and a FOR list in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 30 h.
+
+## Neo BASIC by-reference parameters, labels, DATA, `%`, BEGIN/BEND and NEXT name (18 December 2026, step 258, B3, B4, B8, B11, B13)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | Parameters by reference (SuperBASIC): an argument that is only a variable's name gets the parameter's last value back when the call ends; `(x)` in brackets, numbers and expressions go by value. Procedures and functions alike; `name(a)` with the bracket right after the name is the bracketed call, `name (a)` passes `(a)` (B3) | `user/neo-basic/src/lib.rs` |
+| 258 | Labels: a line may start with `@name`; `GOTO`, `GO TO`, `GOSUB`, `GO SUB`, `THEN`, `ON ERROR GOTO`, `RESUME` and `RESTORE` take `@name` or a number (B13) | `user/neo-basic/src/lib.rs` |
+| 258 | `DATA`, `READ a, b$`, `RESTORE [line or @label]`; quoted items may hold commas; numbers are read as `VAL` reads them; error 23 "out of DATA" (B13) | `user/neo-basic/src/lib.rs` |
+| 258 | `count%` is a variable name of its own; a leading `%` before a number is accepted (B11) | `user/neo-basic/src/lib.rs` |
+| 258 | `IF c THEN BEGIN` ... `BEND` as a second spelling of a block `IF` ... `END IF`, with `ELSE` inside (B8) | `user/neo-basic/src/lib.rs` |
+| 258 | `NEXT name` starts the named `REPEAT` loop's next turn from however deep inside it; a `FOR` met again for the same variable drops the old one, so loops left with `GOTO` do not fill the stack (B4) | `user/neo-basic/src/lib.rs` |
+
+- Decided (unattended): every Neo BASIC number is whole, so `%` only names a variable; a built-in such as `ERL` passed bare is not written back. `PARTYP`, `PARUSE`, `PARNAM$`, `PARSTR$` are not done.
+- Not done: arrays (so no `READ` into arrays), FOR epilogues after `NEXT` (B4), short keywords (B10), `PAR...` functions.
+- Tested: host tests in `user/neo-basic` (20: NEXT name from inside a FOR, FOR left by GOTO 50 times; by reference with numbers, text, functions and a built-in; labels with GOTO, GO SUB, THEN, ON ERROR and a missing label; DATA with quotes, labels and RESTORE; `%`; BEGIN/BEND with ELSE); boot test (x86_64): a new block types a by-reference call and DATA/READ in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 30 h.
+
+## Neo BASIC arrays, PAR functions, FOR epilogues, BGET/BPUT/TRUNCATE (18 December 2026, steps 258 and 260, B3, B4, B9, B22)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | Arrays: `DIM a(10), m(3, 4), g$(5)`, counted from 0 to the size given; one or two sizes; numbers and texts; elements on both sides of `=` and in `READ`; a number array used without `DIM` has 0 to 10 (Microsoft BASIC); errors 24 "out of range" and 25 "out of memory" (room for 2 048 numbers and 128 texts in 16 arrays) (B9) | `user/neo-basic/src/lib.rs` |
+| 258 | `PARTYP`, `PARUSE`, `PARNAM$`, `PARSTR$` (Toolkit II) about a procedure's parameter, by its name or place (B3) | `user/neo-basic/src/lib.rs` |
+| 258 | `END FOR v` closes a FOR like `NEXT`; lines between the last `NEXT v` and `END FOR v` run only when the loop ends normally (SuperBASIC epilogue); `EXIT v` leaves a FOR past its `END FOR` (B4) | `user/neo-basic/src/lib.rs` |
+| 260 | `BGET #n[\pos], a, b$` one byte per variable; `BPUT #n, 72, "ej"` bytes to the file's end; `TRUNCATE #n[\pos]` (B22) | `user/neo-basic/src/lib.rs` |
+
+- Decided (unattended): every size of a text array is a count of texts (Microsoft BASIC); SuperBASIC's last size, the text length, is not used, since every Neo text holds up to 80 bytes. `PARUSE` is 1 for a variable passed by reference and 0 for a value. `BPUT` writes only at the end of a file and `TRUNCATE` copies the kept part out and back, because the disk writes whole files. `GET`/`PUT` (QL internal format), `FTYP`, `FDAT` are not done: Neo files have no type or data space.
+- Fixed on the way: the boot test's recursion `f(8)` overflowed Neo DOS's 64 KiB stack again; arguments and by-reference values now live in the machine (`argv`, `back`), not on the stack (`call` frame 1 352 to 584 bytes).
+- Not done: whole arrays as parameters, `DIMN`, array slices, short keywords (B10).
+- Tested: host tests in `user/neo-basic` (24: arrays of numbers and texts, READ into elements, every error; PAR functions; epilogue found and not found, END FOR, EXIT without END FOR; BGET, BPUT, TRUNCATE over 256 bytes, errors); boot test (x86_64): a new block types an array, END FOR, BPUT and BGET in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 30 h.
+
+## Neo BASIC errors, the rest of step 259 (18 December 2026, B14 to B18)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 259 | `WHEN ERRor` ... `END WHEN` (SuperBASIC): the lines inside run when an error happens below; reaching `END WHEN` stops the program with the error at its own line; `WHEN ERROR GOTO` still works (B14) | `user/neo-basic/src/lib.rs` |
+| 259 | `ERNUM`, `ERLIN`, `REPORT` (the error in words, Serbian when Neo DOS speaks Serbian), `RETRY [line or @label]` (the failing statement again), `CONTINUE [line or @label]` (on after it) (B15) | `user/neo-basic/src/lib.rs` |
+| 259 | `ERR_NF`, `ERR_EX`, `ERR_EF`, `ERR_DF`, `ERR_NO`, `ERR_BP`, `ERR_OR`, `ERR_OM`, `ERR_XP`, `ERR_OV`, `ERR_RO`, `ERR_BL`: -1 when the last error was of that kind (B16) | `user/neo-basic/src/lib.rs` |
+| 259 | `TRAP line or @label`, `TRAP` alone off (Commodore BASIC 7.0); `ON ERROR GO TO` with a space (B17) | `user/neo-basic/src/lib.rs` |
+| 259 | `HELP` right after a BASIC error in Neo DOS: the line with the failing statement marked `^^^`, what went wrong in plain words with what to try, Dijana's tip; the error line says "HELP tells more". Shown once, then HELP lists commands again (B18) | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs`, `user/neodos/src/main.rs` |
+
+- Decided (unattended): `REPORT` writes to the screen only (no `#channel`); only twelve `ERR_xx` have a Neo error to stand for (no `ERR_NC`, `ERR_IU`, `ERR_BN`...).
+- Tested: host tests in `user/neo-basic` (25: WHEN block with CONTINUE, RETRY after a fix, END WHEN stopping at the right line, TRAP and REPORT, ON ERROR GO TO, HELP's marked statement); boot test (x86_64): a new block types an error, HELP and a WHEN ERROR line. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 25 h.
+
+## Neo BASIC file care, the rest of step 260 (18 December 2026, B19 to B27)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 260 | `OPEN_DIR #n, folder$` and `FOP_DIR(folder$)`: `INPUT #n` gives the names in the folder one by one, `EOF(#n)` after the last (B19, B20) | `user/neo-basic/src/files.rs` |
+| 260 | `FNAME$`, `FTYP` (0 a file, 255 a folder), `FUPDT` (when written, from the disk), `FDAT`, `FXTRA`, `FBKDT` (0), of a channel or a name (B21) | `user/neo-basic/src/files.rs` |
+| 260 | `PUT #n, 7, "ime"` and `GET #n[\pos], a, b$`: numbers as 8 bytes, texts as a 2-byte length and the bytes (QL style); `FLUSH` (B22) | `user/neo-basic/src/files.rs` |
+| 260 | `DATA_USE`, `PROG_USE`, `DEST_USE`, `DLIST`, `DDOWN`, `DUP`, `DNEXT`: default folders; names without a volume go to the DATA_USE folder (B23) | `user/neo-basic/src/files.rs` |
+| 260 | `WDIR`, `WSTAT`, `WCOPY`, `WDEL`, `WREN` with `*`, `?` and `#?`; the last three ask for each file "Yes, No, All, Quit" (Serbian "Da, Ne, Sve, Kraj") (B24) | `user/neo-basic/src/files.rs` |
+| 260 | `COPY a TO b` (error if b is there), `COPY_O`, `COPY_N`, `COPY_H`, `RENAME`; `COPY a` alone copies into the DEST_USE folder; `SPL`/`SPLF` print with Neo DOS `PRINT` (B25) | `user/neo-basic/src/files.rs` |
+| 260 | `NFS_USE "pi", "RAM:share/"`: a short name for a place; `FSERVE` says the Neo network disk is not there yet (step 243) (B27) | `user/neo-basic/src/files.rs` |
+| 260 | Neo DOS gives Neo BASIC the volume's file list and file times (`Host::file_list`, `Host::file_time`) | `user/neodos/src/basic.rs` |
+
+- Decided (unattended): Neo files have no QL header, so `COPY_N` and `COPY_H` copy as `COPY`; `GET`/`PUT` use Neo's own byte layout (8-byte whole numbers), not the QL floating point; with no keyboard the asking W... commands stop with "no keyboard" rather than act on every file; a wildcard command takes at most 32 files; the default folders stay between programs, as in Toolkit II; `RENAME` copies and deletes (the disk has no rename call for Neo BASIC); `FSERVE` waits for step 243.
+- Tested: host tests in `user/neo-basic` (26: default folders, the copy family, file facts, a folder's channel, GET/PUT, WDEL/WCOPY/WREN with answers, no keyboard, NFS_USE, SPL, patterns); boot test (x86_64): a new block types DATA_USE, COPY, WDIR, OPEN_DIR, FTYP and WDEL with an answer in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 30 h.
+
+## Neo BASIC short keywords, the last of step 258 (18 December 2026, B10)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | SuperBASIC's short keywords: `def`/`DEFine`, `proc`/`PROCedure`, `func`/`FUNCtion`, `loc`/`LOCal`, `rep`/`REPeat`, `sel`/`SELect`, `ret`/`RETurn`, any length from the capitals up; a name that only starts like one (`rep1`, `loc$`) stays a name (B10) | `user/neo-basic/src/lib.rs` |
+| 258 | `show_keywords` and Neo DOS `BASIC LIST <file>`: the program with keywords written out and the letters you may type in capitals (`def proc` shows as `DEFine PROCedure`), texts and remarks as typed (B10) | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs` |
+
+- Decided (unattended): only seven keywords have short forms (those SuperBASIC shows with lower-case tails); the shortest form is three letters (four for PROCedure and FUNCtion) so that common names stay free. Serbian keywords (`DEFiniši PROCeduru`) wait for the Serbian language pack of Neo BASIC.
+- Tested: host tests in `user/neo-basic` (27: a program in short words, names that only start like keywords, three listings); boot test (x86_64): a new block writes a program in short words, lists it and runs a short-word procedure in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 10 h.
+
+## Neo BASIC steps 258 to 261: what is left (23 December 2026)
+
+Merged in one branch from the twelve patches of 18 December (`git am`, in order, on `bcddefd`): steps 258 (all of B1 to B13), 259 (all of B14 to B18), 260 (except `FSERVE`) and 261 (except `CLOCK` and `ALARM`), plus step 235 for seconds per start-up line.
+
+- Done and removed from the open roadmap: 258 and 259 in full; 260 files, channels, folders, wildcards, copy family, `GET`/`PUT`; 261 text and number functions, `PRINT_USING`, date words; 235 seconds per line.
+- Still open: `FSERVE` (waits for the Neo network disk, step 243); `CLOCK` and `ALARM` (wait for the desk's timers); 262 (programs as tasks), 263 (matrices), 264 (pictures and sound), 265 (editor), 266 (freeze key), 268 (demo), 269 (SymbOS ideas); 235 start later and history.
+- Merged with round 6 (PR #278, 23 December 2026): round 6 had its own smaller Neo BASIC for 258, 260 and 235. This branch's interpreter stays; from round 6 it takes `BEEP ms[, hz]` (264), `MAT PRINT` and `MAT a = x` (263, first part; two sizes too), `BASIC RENUM` (265), and round 6's own tests (procedures, named loops, channels, BEEP, RENUM, MAT), now 31 host tests. Round 6's channel calls in `Host` (`open`, `write`, `read_line(ch)`, `close`) are dropped: channels live in the interpreter over `Host::file_*`. Step 235 keeps both: seconds per line (this branch) and time per start script (round 6). The hours of 258, 260 and 235 are counted in both sections; the owner may take round 6's 258 80, 260 70 and 235 20 h off.
+- Also fixed: the kernel's "Boot time: the desk and Neo DOS start" line is printed just before Neo DOS starts; printed after, it could land inside the `BOOT:>` prompt on another processor and break the boot test's USB typing check.
+- The size estimate for the 258 to 269 group (19 pm) is not yet reduced; it needs a re-estimate by the owner.
+- Tested: 31 host tests in `user/neo-basic` pass (`cargo test --target x86_64-unknown-linux-gnu`). Boot tests were run in the patch session (QEMU without KVM): `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+
+
+## Round 6 of 18 December 2026: USB sound, testing with notes, screen pictures by key, Dijana's welcome and log off, calendar, energy, Neo BASIC (20 steps)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 689 | USB sound: USB Audio Class 1 and 2 descriptors, `SET_INTERFACE`, the sample rate, unmute; an isochronous OUT endpoint on xHCI (Configure Endpoint, Isoch TRBs, a ring of 256 slots); SOUND, SOUND TEST, FRULA, BEEP and Talas fall back to it when there is no HD Audio output. Tested on QEMU's usb-audio (UAC 1); UAC 2 and high speed wait for the WRX80 | `fortress/src/usbaudio.rs`, `fortress/src/usb.rs`, `fortress/src/hda.rs` |
+| 691 | Second part: `TESTER GO` (SR `KRENI`) task by task with a comment, `NOTE`, notes in the Markdown and in a TXT for Windows, `EXPORT` to USB0: (DH0: without a stick) | `user/neodos/src/tester.rs` |
+| 898 | Win+Shift+P a picture (24-bit BMP), Win+Shift+R a recording; `GRAB TO TEMP\|DH0\|USB0\|AUTO` (ENVARC:grabto), `GRAB BMP`; Dijana tells where | `fortress/src/grab.rs`, `fortress/src/input.rs`, `user/display/src/main.rs` |
+| 899 | Dijana's welcome at the desk's start and after the lock, by the hour; the first window's new text | `user/display/src/main.rs`, `user/neodos/src/main.rs` |
+| 900 | `LOGOFF` (SR `ODJAVA`), Neo menu › Log off: the log off screen, then the lock | same |
+| 274 | `>`, `>>`, `> NIL:`, pipes `a \| b \| c` through `PIPE:` (RAM:t/pipe), `GREP` after a pipe | `user/neodos/src/redirect.rs` |
+| 218 | `CLIPS` (SR `ISECCI`): the last twelve clips, `PIN`, `UNPIN`, `CLEAR`, a clip back by number | `fortress/src/clip.rs`, `user/neodos/src/clip.rs` |
+| 215 | `DISC MOUNT <image>` as `CD0:` (DIR, TYPE, COPY inside), `EJECT` | `user/neodos/src/disc.rs` |
+| 578 | `CALENDAR` (SR `KALENDAR`): day, week, month, year; Serbia's holidays with the Sunday rule and the Orthodox Easter (1900 to 2099), working days | `user/neodos/src/calendar.rs` |
+| 579 | `ENERGY` (SR `ENERGIJA`): watts from the package energy counter (AMD RAPL, Intel RAPL by model; kernel call 46), the cost of a month at `ENERGY PRICE` | `fortress/src/energy.rs`, `user/neodos/src/energy.rs` |
+| 577 | `OFFLINE` (SR `BEZMREZE`): ON, OFF or hours; NTP, PING, TRACE, NSLOOKUP wait, NOTIFY keeps quiet, no on-network script | `user/neodos/src/offline.rs` |
+| 759 | `SPELL` (SR `PRAVOPIS`): common mistakes in Serbian (both scripts) and English, `FIX` keeps the old file | `user/neodos/src/spell.rs` |
+| 761 | `SHEET` (SR `TABLICA`): CSV with `;` or `,`, decimal comma, formulas with cells, `SUM`/`ZBIR`, `AVG`, `MIN`, `MAX`, `COUNT`, amounts to the para, `SAVE` | `user/neodos/src/sheet.rs` |
+| 258 | Neo BASIC: `DEFine PROCedure`/`END DEFine`, called by name; `REPeat name`/`END REPeat`/`EXIT name`; QL short keywords | `user/neo-basic/src/lib.rs` |
+| 263 | Neo BASIC: `DIM`, array elements, `MAT A = x`, `MAT PRINT` | same |
+| 260 | Neo BASIC: `OPEN_IN`, `OPEN_NEW`, `OPEN … FOR INPUT\|OUTPUT\|APPEND`, `PRINT #`, `INPUT #`, `EOF`, `CLOSE` | same, `user/neodos/src/basic.rs` |
+| 264 | Neo BASIC: `BEEP ms, hz` | same |
+| 265 | `BASIC RENUM <file> [start] [step]` | same |
+| 503 | The rest: *Neo, Minimum profile* in the installed disk's start menu | `loader/src/main.rs` |
+| 235 | The rest: STARTUP shows how long each start script took | `user/neodos/src/main.rs` |
+
+- Fixed on the way: the stack of Neo DOS was too small for RENUM next to a Neo BASIC machine (the line splitter no longer builds one); the tester's task list on the ISO was still the one of S-165 (now the 22 tasks of 4bz).
+- Not done: USB sound recording and the volume mixer, UAC 2 tested only by code; the welcome as a real login with profiles (1.1); `SELect ON`, `LOCal`, functions with parameters, `PRINT_USING`; the Meter's energy page and the Eco profile; Hunspell dictionaries; the Sheet view as a window; the Paper look.
+- Tested in QEMU: boot test (redirection, pipes, CLIPS, CD0:, USB sound into a WAV file, TESTER GO with notes and TXT, Win+Shift+P to a BMP, GRAB TO and BMP, welcome and LOGOFF, CALENDAR, ENERGY without a counter, OFFLINE, SPELL FIX, SHEET, BASIC arrays, channels and RENUM). Host tests: neo-basic (procedures, loops, arrays, channels, BEEP, RENUM). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bz.
+- About 1 280 h (689 260, 691 50, 898 70, 899 40, 900 30, 274 90, 218 50, 215 60, 578 70, 579 60, 577 40, 759 50, 761 90, 258 80, 263 40, 260 70, 264 20, 265 40, 503 10, 235 20, menus and docs 40).
+## Round 8 of 23 December 2026: nine new looks, the look chooser, your own pointer, larger screen and text, the reader line, the Time Traveller's car, Help feedback, Quill export (20 steps)
+
+Each step has an easy entry (end user) and a power layer underneath (power user).
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 304 | Ambient look: MorphOS grey-blue, soft titles | View › Choose a look › Ambient, or Win+L | `SETENV SAVE look ambient`, `LOOKMENU 9` |
+| 305 | AmigaOS 4 and AROS looks: blue gradient titles (AmigaOS 4), AROS grey and blue | pick it in the chooser | `SETENV SAVE look os4` / `aros`; `neo-look.library` LOOKS 9 and 11 |
+| 306 | Workbench look: grey-blue with orange, woven desk, square windows | pick it in the chooser | `look workbench`; the weave is wall pattern 3 of the palette |
+| 307 | Gold Cabinet look: black and gold, arcade cabinet colours | pick it in the chooser | `look gold`; the pointer turns gold (370) |
+| 308 | Spectrum look: cyan border, four stripes on titles, `CLASH` with loading stripes and attribute clash | pick Spectrum, type `CLASH` | border width and the 300-tick clash in the palette; desk tag 41 `LOOK_FX` |
+| 309 | GEOS look (dotted desk, lined titles) and SymbOS; the chooser in two columns with a live small preview of each look | View › Choose a look shows every look as a picture | `LOOKMENU 1..17`, `SETENV SAVE look geos\|symbos` |
+| 285 | AmigaOS 4 colours for the ICE family's gradients (title2 in the palette) | nothing to do: it is the look | `Palette.title2` for any look |
+| 316 | Grey Office 2000 look | pick it in the chooser | `look office2000` |
+| 267 | ICE stipple desk (Q3), green ICE pointer (Q9) | `ICE STIPPLE ON` | `ENVARC:icestipple`; desk tag 41 a0 2 |
+| 370 | The pointer in the look's colours, always with a visible edge | nothing to do: on by default | `POINTER THEME OFF` (`ENVARC:pointertheme`), desk tag 43 |
+| 371 | Pointer editor: 12 x 19 grid, previews 1x, 2x, 3x, Save, Arrow | View › Pointer editor, click cells, Save | `POINTER SHOW\|SET <row> <cells>\|SAVE [code]\|RESET`, `DH0:pointer` (base64 rows), desk tag 42 |
+| 155 | The whole desk larger, 100 to 300 %, as far as the screen allows (desk stays at least 800 x 600) | Neo › Accessibility, `ACCESS SCALE 150` | `ENVARC:access` scale=; the compositor draws each desk pixel larger (nearest pixel); desk tag 44 a0 1 |
+| 156 | The reader line: names what is under the pointer (menu, window, button, Bar item, clock, Dijana) | `ACCESS READER ON` | desk tag 44 a0 2; the words come from the desk's own map, ready for Orca later |
+| 157 | Larger text in Neo DOS and the reader line, apart from the scale | `ACCESS TEXT 2` | terminal `ESC # 1\|2\|3`; desk tag 44 a0 3 |
+| 158 | The large profile: scale, text and pointer large in one switch | `ACCESS LARGE ON` | OFF restores the settings saved in `ENVARC:accessbefore` |
+| 365 | The Time Traveller show: the car drives while BACKUP writes, the brass machine before RESTORE | just run BACKUP | desk tag 45; still (no motion) with reduced motion |
+| 369 | Help learns where it falls short: *Did not help* button, `HELP FEEDBACK`, `HELP REVIEW` | click *Did not help* in an open topic | `HELP NOTHELPED <topic>`, `DH0:helpnotes` (nothing is sent), desk tag 46 |
+| 194 | Quill: three modes (text, Markdown, HTML), `QUILL NEW`, `QUILL MODE` | View › Quill, `QUILL NEW note.md` | `QUILL MODE <file> TEXT\|MARKDOWN\|HTML` (a new file beside the old one) |
+| 195 | Quill Markdown view: headings, lists, bold, links in words | `QUILL VIEW note.md` | the same parser feeds the exports |
+| 197 | Quill export: HTML, EPUB 3, PDF (A4, Helvetica, page numbers) | `QUILL EXPORT note.md PDF` | `… EPUB\|HTML TO <out>`; EPUB through `neo-zip.library` |
+
+- Where: `user/neo-look/src/lib.rs` (17 looks), `user/display/src/main.rs` (palettes, wall patterns, the chooser, pointer colours and editor, scale, reader line, Time Traveller strip, *Did not help*), `user/terminal/src/main.rs` (text size), `user/neodos/src/{looks,pointer,access,timetrip,helpfb,quill}.rs`, `user/neo-rt/src/lib.rs` (desk tags 41 to 46).
+- Fixed on the way: Quill's Markdown inline parser stepped bytes and broke on Serbian letters (now by characters); a help line mixed Serbian and English.
+- Not done: 196 (WebKit view, waits for the browser engine); the Quill window (Neo Kit 617 to 619); Orca and AT-SPI2 speech; 316's access letters and Tab order; Gold Cabinet gamepad moves and coin sounds; the Spectrum font and 128 menu; the GEOS page view; SymbOS's Start button; ICE Q6 to Q8, Q10, Q11; the boot screen for the new looks (it shows Neo Silver); the scale is limited by the screen (1920 x 1080 up to 180 %).
+- Tested in QEMU: boot test; screenshots of Spectrum (border, striped titles), Workbench with text size 2, ICE with stipple and the green pointer; serial: QUILL NEW, VIEW, EXPORT PDF, EPUB, HTML, MODE; HELP NOTHELPED, FEEDBACK, REVIEW; POINTER, POINTER SET; ICE STIPPLE ON; ACCESS. Scale above 100 % needs a screen larger than 800 x 600, so it waits for the real PC. Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4cc.
+- About 1 300 h (304 50, 305 60, 306 50, 307 40, 308 90, 309 110 with the chooser, 285 20, 316 30, 267 50, 370 50, 371 110, 155 120, 156 90, 157 50, 158 30, 365 70, 369 60, 194 60, 195 50, 197 140, menus and docs 40).
+
+## Round 9 of 24 December 2026: ten new looks, the time machine of looks, Theme Central, Gramophone skins and visualisation (20 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 317 | Glass: title bars of glass, the desk shows through, a light sheen | View › Choose a look › Glass | `GLASS SOLID ON` (reduced transparency), `ENVARC:glasssolid` |
+| 318 | Retro Window: teal desk, grey 3D windows, three variants | pick it in the chooser | `RETRO 31\|95\|ME` (`ENVARC:retromode`) |
+| 319 | Clear Grey: Clearlooks title bars with the green-grey line | pick Clear Grey | `SETENV SAVE look mate` |
+| 320 | Soft Dock: light, rounded, blue accent | pick it in the chooser | `look softdock` |
+| 321 | Frost: dark frosted glass over a dusk desk | pick it in the chooser | `look frost`, `GLASS SOLID` |
+| 322 | GEM Look: green desk, dotted title bars, square black and white windows; menus that drop on touch | pick GEM | `GEM DROP ON` (`ENVARC:gemdrop`) |
+| 323 | MiNT Look: TOS in colour, 3D bevels, a blue gradient title | pick it in the chooser | `look mint` |
+| 324 | Press Desk: grey pasteboard, white pages, a millimetre ruler under every title | pick it in the chooser | `look pressdesk` |
+| 376 | Lilac Pad: lilac sky and a tilted tiled floor to the horizon | pick it in the chooser | `look lilac`; the floor is wall pattern 4 |
+| 377 | Turbo Black: 8-bit (black, red grid) and 16-bit (blue, chrome titles) in one look | pick it, then `TURBO 16` | `TURBO 8\|16` (`ENVARC:turbomode`) |
+| 378 | Night Cat: black and red-orange, heavy bevels, purple variant | pick it in the chooser | `NIGHTCAT PURPLE\|ORANGE` (`ENVARC:nightcat`) |
+| 381 | The console looks in the chooser (three columns, 27 looks) and the time machine | View › Choose a look | `LOOKMENU 1..27` |
+| 312 | Gramophone CD player skins: Platinum, Silver Remote (CDTV), Blue Disc (CD32), Gold Lines (3DO), with a compact disc | `GRAMOPHONE SKIN cdtv` | `ENVARC:gramskin`, desk tag 41 a0 8 |
+| 328 | The music tile's own skins (palm wood, follow the look) | `GRAMOPHONE SKIN wood` | the skin list in `GRAMOPHONE` |
+| 441 | The Gramophone follows the look and plays its visualisation: QL bars (ICE), copper (Amiga looks), gold sparks (Gold Cabinet), accent bars | nothing to do: it follows the look | `GRAMOPHONE SKIN look` |
+| 439 | Theme Central: ten colours of the look on now, a click on a chip changes it live, Save, Back | View › Theme Central | `THEME CENTRAL <10 colours>` writes `DH0:central.theme`, `THEME LOAD` brings it back |
+| 440 | Time machine of looks: 24 systems by year, one click | View › Time machine of looks | `ERA <year>` (SR `DOBA`), `neo_look::ERAS` |
+| 159 | Captions also for Wave, BASIC BEEP, CLASH and the Time Traveller | `ACCESS CAPTIONS ON` | `access::caption` in each sound |
+| 754 | December refresh of the learning docs: LEARNING, the README section | read docs/LEARNING.md | the monthly checklist in LEARNING.md |
+| 755 | *Where we are* row for the end of December 2026 | docs/LEARNING.md › Month by month | numbers from this report |
+
+- Where: `user/neo-look/src/lib.rs` (27 looks, `ERAS`, host tests), `user/display/src/main.rs` (palettes, glass, GEM dots, rulers, Lilac floor, Turbo grid, Clearlooks titles, three-column chooser, Theme Central, the time machine, GEM menus on touch), `user/display/src/roots.rs` (skins, the compact disc, the visualisation), `user/neodos/src/looks.rs` (RETRO, TURBO, NIGHTCAT, GEM, GLASS, GRAMOPHONE, ERA, THEME CENTRAL), captions in `talas.rs`, `basic.rs`, `timetrip.rs`.
+- Not done: a true blur of the windows behind Glass and Frost (needs the GPU); Soft Dock's dock layouts and Frost's launcher; the Neo GEM font and TOS 2 touches; MiNT's colour icons; Press Desk's guides in Quill and NeoPhoto; Lilac Pad's round buttons and shoulder keys, Turbo Black's pad maps, Night Cat's keypad overlay; Arcade Hall skins (379) and consoles (380); the icon and pixel editors of Theme Central; skins for Disc mode, Meter and Calculator.
+- Tested in QEMU: screenshots of Theme Central over Glass, the time machine over GEM (dotted titles, green desk), Lilac Pad's floor with the CDTV Gramophone playing a compact disc; host tests of neo-look (every word finds its look, eras by year).
+- About 1 150 h (317 70, 318 60, 319 30, 320 30, 321 40, 322 80, 323 30, 324 50, 376 60, 377 60, 378 40, 381 30, 312 70, 328 30, 441 70, 439 120, 440 70, 159 20, 754 20, 755 10, menus and docs 60).
+
+## Round 10 of 24 December 2026: the animated corner, residents, sound sets, the Paper look (20 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 600 | The animation layer: a 128 x 72 corner under the Meter (or under the Calculator on a large desk), ten pictures a second with Full effects, two with Calm, still with Off or reduced motion | on by itself | `ANIM ON\|OFF` (SR `ANIMACIJA`), `ENVARC:anim` |
+| 601 | Yugonostalgia: the pushed car, the council's hands, Galaksija's READY | `ANIM yugo` | scene 1 |
+| 602 | The Cyrillic look: the piglet on the spit turns golden, then the Kolo | Ја волим Србију look | scene 2 |
+| 603 | Roots: the record at 33 and 45 and the speaker | Roots look | scene 3 |
+| 604 | Brass Works: cogs and steam | `ANIM brass` | scene 4 |
+| 605 | Retro and zine: scanlines and turning pages | `ANIM retro` | scene 5 |
+| 606 | The Platinum Ball for Neo Silver | Neo Silver | scene 6 |
+| 607 | ICE: QL colours and the Microdrive tape | ICE looks | scene 7 |
+| 608 | One scene for every other look in its colours | any other look | scene 8 |
+| 609 | Sound sets for the looks: six sets, six moments, an error in Neo DOS plays its sound | `SOUNDSET AUTO` | `SOUNDSET <set>`, `SOUNDSET PLAY <moment> [<set>]` (SR `ZVUCI`); quiet by default |
+| 610 | Animations follow the music: Wave, Ritam and Kiselina send the beat, the Gramophone counts as 120 a minute; the frame lights on the beat and three bars jump | play a clip | desk tag 48, a0 3, a1 the beat and the length |
+| 611 | Help: the *looks* topic tells of the corner and the residents; docs THEMES and RESIDENTS | Help › *looks* | `HELP looks` |
+| 620 | The resident picker | View › *Resident (next)* | `RESIDENT <name>\|NEXT` (SR `STANAR`), desk tag 47 |
+| 621 | The Mangalica piglet, twelve pictures | `RESIDENT piglet` | `user/neo-gfx/src/residents.rs` |
+| 622 | The cat | `RESIDENT cat` | made by `scripts/make-residents.py` |
+| 623 | The chimpanzee | `RESIDENT chimp` | `assets/residents/residents-sheet.png` |
+| 624 | The Bar logo follows the resident (NB monogram for none) | nothing to do | `RESIDENT none` |
+| 577b | The Paper look of the Offline day over any look | `OFFLINE ON` | `PAPER ON\|OFF` (SR `PAPIR`), desk tag 41 a0 11 |
+| 578b | The calendar's time zoom one level at a time, kept between starts | `CALENDAR IN`, `CALENDAR OUT` | SR `KALENDAR UVECAJ\|UMANJI`, `ENVARC:calzoom` |
+| 579b | The processor's draw in watts in the Meter, next to the processes (where the energy counter answers) | look at the Meter | the same sum as `ENERGY`, kernel call 46 |
+
+- Where: `user/display/src/anim.rs` (new), `user/display/src/main.rs` (residents, the Bar head, Paper, watts, menus), `user/neo-gfx/src/residents.rs` (new, generated), `user/neodos/src/soundset.rs` (new), `looks.rs` (RESIDENT, ANIM, PAPER), `talas.rs` (the beat), `calendar.rs` (IN and OUT).
+- Not done: animated backdrops (612, last by the owner's rule); sound sets made from recorded samples and for every look on its own (now six sets shared by look families); the residents' walk and their sounds; the watts on ARM; the desk's own calendar window with pinch zoom.
+- Tested in QEMU: screenshots of the cat and the chimpanzee on the Bar, the Platinum Ball corner under the Meter, the Paper look over the desk; Ritam sends the beat; the watts stay hidden in QEMU (no energy counter).
+- About 1 080 h (600 80, 601 to 608 8 x 45, 609 90, 610 60, 611 20, 620 50, 621 to 623 3 x 60, 624 40, 577b 60, 578b 30, 579b 40, menus and docs 70; about 6.75 person-months).
+
+## Round 11 of 24 December 2026: settings in one file, the Shelf, tracks, news, a robot voice, Quill letters and mail, .xlsx, screen savers, trust colours, Concert (20 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 358 | Neo Recipe: every setting of yours in one text file, applied again on another Neo | `RECIPE SAVE`, then `RECIPE APPLY` on the other PC | `RECIPE SHOW <file>`, `RECIPE APPLY <file> PRETEND` (SR `RECEPT`) |
+| 192 | The Shelf: park files while you work, copy them all at once | `SHELF ADD <file>` | `SHELF COPY TO <folder/>`, `REMOVE <n>`, `CLEAR` (SR `POLICA`), `DH0:shelf.list` |
+| 211 | GPX tracks: points, distance, climb, time, pace | `GPX <file.gpx>` | track and route points, ISO times |
+| 212 | Addresses in a text with an OpenStreetMap link each | `STREETS "<text>"` | `STREETS <file>` (SR `ULICE`; `ADDRESS` is the scripting bridge of step 239); Serbian and English street words |
+| 284 | News from a saved RSS or Atom feed | `NEWS <file.xml>` | `NEWS SET <file>` (ENVARC:newsfile; SR `VESTI`) |
+| 275 | A small robot voice made vowel by vowel, also as captions | `SPEAK Zdravo` | SR `GOVORI`; kernel call 40 |
+| 270 | A module's header (ELF, processor, kind), size and SHA-256, and whether BOOT:'s list knows it | `MODCHECK <file>` | SR `PROVERIMODUL`; BOOT:SYSTEM.sha256 |
+| 760 | Quill's *Official letter* template with today's date, Serbian or English | `QUILL LETTER <file.md>` | then `QUILL EXPORT … PDF` |
+| 200 | A document as mail: an .eml with a text part and an HTML part | `QUILL MAIL <file> TO <address>` | `SUBJECT <words>` |
+| 761b | Sheet reads .xlsx files (the first sheet, formulas kept) | `SHEET <file.xlsx>` | up to 64 KB; neo-zip |
+| 761c | Sheet writes .xlsx files | `SHEET <file.csv> SAVE <out.xlsx>` | numbers, words and formulas with values |
+| 759b | Spelling with ekavian or ijekavian | `SPELL IJEKAVSKI` | `SPELL EKAVSKI\|OBA` (ENVARC:izgovor), 30 yat pairs |
+| 772c | Archives as folders (M21) | `DIR <file.zip>/` | `DIR <file.zip>/docs/`, `TYPE <file.zip>/<member>` |
+| 283 | Screen savers for every look: Stars, Boing, Clock | `SAVER BOING`, View › *Screen saver (try)* | `SAVER <minutes>`, `SAVER TEST`, `SAVER OFF` (SR `CUVAR`); desk tag 49 |
+| 574 | The Dot look's light strip on the Bar that pulses with notes and music | `GLYPH ON` | desk tag 49 a0 4 and 7 |
+| 359 | Trust colours: a stripe on each title bar, blue system, green your programs, orange from outside | `TRUST ON`, View › *Trust colours* | SR `POVERENJE`; desk tag 49 a0 5 |
+| 313 | Concert mode: a full-screen light show while music plays, ends on a move | `CONCERT ON`, View › *Gramophone › Concert* | SR `KONCERT`; desk tag 49 a0 6 |
+| 573 | A program's own look while it runs in front | `LOOK FOR <program> <look>` | ENVARC:look_<program>, `LOOK FOR <program> OFF` |
+| 575 | The VOODOO egg: a spinning wire cube and a nod to the first 3D cards (no 3dfx art) | `VOODOO` | eggs.rs |
+| 576 | The slogan of the day in the style of 1980s computer ads | `SLOGAN` | `SLOGAN ALL` |
+
+- Where: `user/neodos/src/moderns.rs` (new: RECIPE, SHELF, GPX, NEWS, SPEAK, STREETS, MODCHECK), `quill.rs` (LETTER, MAIL), `sheet.rs` (.xlsx in and out), `spell.rs` (yat pairs), `zip.rs` (archives as folders), `looks.rs` (SAVER, GLYPH, TRUST, CONCERT, LOOK FOR), `eggs.rs` (VOODOO, SLOGAN, the plan at 3.7 %), `user/display/src/savers.rs` (new: savers, light strip, trust colours, Concert).
+- Not done: the Shelf and News on the desk as widgets; real speech (formants per consonant, Serbian rules); the map for GPX and STREETS; module signatures; Concert's projectM and lyrics; trust colours for Linux box windows (no box yet); the light strip's patterns per event.
+- Tested in QEMU: RECIPE SAVE and SHOW, SLOGAN, MODCHECK on Neo DOS itself (known to BOOT:'s list), STREETS with two addresses, VOODOO, the Boing saver (screenshot), trust colours on a title bar.
+- About 1 130 h (358 60, 192 50, 211 70, 212 50, 284 50, 275 70, 270 50, 760 40, 200 60, 761b 80, 761c 60, 759b 40, 772c 60, 283 90, 574 40, 359 50, 313 60, 573 50, 575 20, 576 20, menus and docs 60; about 7.1 person-months).
+
+## Round 12 of 24 December 2026: Neo BASIC in Serbian, Tab, scripts that drive programs, macros, the Plumber, favourites, pictograms, tables, the outbox (20 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 815 | Neo BASIC keywords in Serbian and English, Latin and Cyrillic: a program written in Serbian runs, and any program is shown in the language picked | `BASIC 10 ZA I = 1 DO 3: STAMPAJ I: SLEDECI I` | `BASIC SHOW <file> EN|SR|CIR`, `LANG KEYWORDS SR` (ENVARC:basickw); neo-basic `keywords()`, 25 pairs |
+| 980 | Tab completes a command's name, Serbian and English names alike | type `plu`, press Tab | Tab twice lists what fits |
+| 239 | The scripting bridge: drive a program's commands by its port name; a script needs your yes once per port (the Lock prompt in words) | `ADDRESS QUILL NEW <file>` | `ADDRESS ALLOW <port>|ALL`, `ADDRESS FORGET`, 14 ports in two languages (SR `ADRESA`) |
+| 240 | *Watch me*: what you type kept as a macro and played back | `MACRO RECORD m1` … `MACRO STOP`, `MACRO PLAY m1` | `MACRO LIST`, DH0:macros/ (SR `MAKRO`) |
+| 983 | The macro recorder writes Neo BASIC | `MACRO BASIC m1` | a .bas of `DOS` lines to change by hand |
+| 345 | GEM's TTP: a command asks for its parameters and offers the last ones | `TTP dir` | ENVARC:ttp_<command> |
+| 165 | Plumber rules: a kind of text and the command for it | `PLUMB RULES` | `PLUMB ADD <url|mail|address|.ext|word> <command with {}>`, DH0:plumbing first, 13 rules of Neo's |
+| 166 | Plumbing a text: a link to Voyager, an address to the map, a file to its program | `PLUMB https://neo.rs` | SR `POSALJI`; the kind decides (url, mail, address, file ending, word) |
+| 994 | Eight favourite programs as big tiles | `FAVS ADD Gramofon`, `FAVS` | `FAVS RUN <n>`, `FAVS REMOVE`, ENVARC:favs (SR `OMILJENI`) |
+| 997 | Neo's own pictograms with Serbian and English names | `PICTO kafa` | `PICTO LIST`, 24 drawn in 8 by 8 dots (SR `PIKTOGRAM`) |
+| 244 | The first-start questions: language, look, motto of the day | `STARTER` | answers kept in ENVARC: (SR `POCETAK`) |
+| 256 | Tables from a .csv: filtered, sorted, chosen columns | `TABLE <file.csv>` | `WHERE c=v`, `SORT c` (numbers as numbers), `COLS a,b` (SR `TABLICA`) |
+| 198 | The outbox: letters wait before they go and can be taken back | `OUTBOX ADD <file.eml> 2` | `OUTBOX`, `OUTBOX UNDO <n>`, `OUTBOX SEND` (SMTP later; SR `ODLAZNA`) |
+| 199 | Letter and mail templates with fields | `TEMPLATE USE hvala <file> TO Jovane` | {date} {name} {to} {place}, your own in DH0:templates/ (SR `SABLON`) |
+| 214 | Meeting and assembly points with map links | `MEETPOINT SET Izlet "Trg Republike 1, Beograd"` | `MEETPOINT`, `MEETPOINT <name>` (SR `ZBORNO`) |
+| 242 | The layers of a union name and which one holds a file | `ASSIGN LAYERS W:` | `ASSIGN LAYERS W: <file>` |
+| 923b | *What now?* after the last error, in words | `WHATNOW` | SR `STASAD`; unknown command, missing file, others |
+| 351 | Tidy-up after a program: its ENV: temporaries go when it ends | automatic | `ENV:<program>.tmp…` |
+| 213 | A map link in a Quill or Letter file | `QUILL MAP <file> "Kalemegdan, Beograd"` | OpenStreetMap search link |
+| 215b | Disc images as folders | `DIR <image.iso>/` | `TYPE <image.iso>/<file>`: mounted as CD0: by itself |
+
+- Where: `user/neodos/src/bridges.rs` (new: ADDRESS, MACRO, TTP, PLUMB, FAVS, PICTO, STARTER, TABLE, OUTBOX, TEMPLATE, MEETPOINT, WHATNOW, tidy-up, QUILL MAP, images as folders), `user/neo-basic/src/lib.rs` (keywords in two languages, with a host test), `basic.rs` (BASIC SHOW, LANG KEYWORDS), `main.rs` (Tab completion, the queue of commands, the dispatcher), `scripts.rs` (ASSIGN LAYERS).
+- Fixed on the way: round 11's street finder is `STREETS` (SR `ULICE`), so `ADDRESS` is the scripting bridge as step 239 says; the disk self-test counted a page-table frame for heap growth as a leak.
+- Not done: ports of running programs over Exec-N and Lua (239 rest), the macro recorder for mouse actions (240 rest), the Plumber in Cabinet Pro and Quill clicks (166 rest), the Favourites page on the desk (994 rest), the pictogram font in FONTS: and the Talk button (997 rest), SMTP sending (198 rest), the What now? window (923 rest).
+- Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
+- About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
+
+## Round 73 of 26 December 2026: hidden messages on the lock screen (768), the whole message (771), the lock fixed
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Hidden notifications (768) | while the desk is locked Dijana's messages wait; the lock screen shows only how many; after unlocking she says the last one | `LOCK_HELD` in the desk counts them; nothing of the text is drawn while locked |
+| Copy the whole message, other script (771) | Neo DOS's right-click menu: *Copy the whole message*, *Clipboard to Cyrillic*, *Clipboard to Latin* | the entries type `CLIP LAST`, `CLIP CYRILLIC`, `CLIP LATIN` |
+| Fix: the lock screen | `LOCK` and Win+Shift+L show the lock screen again and close no window | the kernel's lock messages used the code 0x1D, which is also Alt+F4 (round 20), so the desk closed the front window; now 0x1A |
+
+- Where: `user/display/src/main.rs`, `user/terminal/src/main.rs`, `fortress/src/lock.rs`; REAL-PC-TEST 4eu.
+- Tested in QEMU: `TIMER 0:05`, `LOCK`: the lock screen with *1 waiting (hidden)*, Enter brought the desk back with all windows and the bubble *Time is up!*; the menu's *Copy the whole message* after `VER` and *Clipboard to Cyrillic* (screen pictures). Not tested: Win+Shift+L on a real keyboard, a PIN per profile (profiles are 1.1).
+- About 45 h (code 25, fix 10, docs and test 10; 0.28 person-months), counted toward 1.0. Running total about 273.9 person-months, 5.12 % of 5 350.
+
+## Round 72 of 26 December 2026: the Drawer's own loop (764), three fixes
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest), and three bugs found while filming the 5 % video.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The Drawer's loop (764) | Disks › *Drawer DH0: as icons* now stays live: arrows choose, Enter or a second click opens, the wheel scrolls, a right click gives a menu | `DRAWER <volume:> GO` (SR `KRENI`); H or F3 hidden files, N or F4 notes, L copies the link, Esc back to Neo DOS with the Drawer open; the opened icon runs `OPEN <volume:file>`; plain `DRAWER <volume:>` stays as it was for scripts |
+| Fix: Room title | the window and Bar button say *Soba* in Serbian | the title follows `lang` when the window opens |
+| Fix: Gramophone with an HDA card | the song plays and the time runs | the sound chip answers only after a piece has played, so the Gramophone sent pieces in a loop that never ended; now one piece per turn, then it reads keys and draws |
+| Fix: NeoFilm titles at the Quick level | a title added from the bin shows on a T track | the Quick level shows T once a title is on the timeline, and the title over the picture too |
+
+- Where: `user/neodos/src/drawer.rs`, `main.rs`, `room.rs`, `gramwin.rs`, `neofilm.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4et.
+- Tested in QEMU: arrows, scrolling a row, the right-click menu and *Open* (Pesma.wav opened in Talas) in the Drawer; *Soba* in the title and on the Bar; the Gramophone with `-device intel-hda -device hda-output` played a 44.1 kHz stereo WAV (the tone is in QEMU's recorded sound) and the clock ran to 0:06; NeoFilm's T track with the VHS title (screen pictures). Not tested: gaps between pieces on a real HDA card, F3 and F4 keys (only H and N were pressed).
+- About 60 h (Drawer 40, fixes 12, docs and test 8; 0.38 person-months), counted toward 1.0. Running total about 273.6 person-months, 5.11 % of 5 350.
+
+## Round 71 of 26 December 2026: the Drawer's notes, hidden files and link (764, 773)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Notes in the Drawer (764) | a file with a note gets a yellow corner and the note's first words under its name | `DRAWER NOTES ON|OFF` (ENVARC:drawernotes, on by default), notes from `FILENOTE` (DH0:filenotes) |
+| Hidden files (764) | dot files, `.info`, Quill's `.neo-keep` copies and the notes file stay out of sight; the strip says how many | `DRAWER HIDDEN ON|OFF` (ENVARC:drawerhidden), Disks › *Drawer › Show/Hide hidden files* (expert items) |
+| Copy link to a folder (773) | Disks › *Drawer › Copy link* | `DRAWER LINK` puts `neo:folder/<volume:folder>` in the clipboard |
+
+- Where: `user/neodos/src/drawer.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4es.
+- Tested in QEMU: DH0: with pismo.txt and its note *Za baku*, .skriven hidden (2 hidden), HIDDEN ON, LINK and CLIP (screen picture).
+- Not done yet: F-keys and clicks inside the Drawer (it has no window loop of its own yet), a Prefs switch, editing a note in place.
+- About 60 h (code 40, docs and test 20; 0.38 person-months), counted toward 1.0. Running total about 273.2 person-months, 5.11 % of 5 350.
+
+## Round 70 of 26 December 2026: the pause everywhere (769 rest)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Frost from everywhere (769) | the Caretaker's *Hold* and *Go*, and `FREEZE`/`THAW`/`PAUSE`/`RESUME` in Neo DOS, frost and thaw the program's window just as its Bar button does | Neo DOS tells the desk only when Fortress did it (`SNAP` 30 frost, 31 thaw, with the task); Neo DOS's own windows are never frosted |
+
+- Where: `user/display/src/main.rs`, `user/neodos/src/main.rs`, `morphos.rs`; REAL-PC-TEST 4er.
+- Tested in QEMU: `RUN hello-window &`, `FREEZE hello-window` put the snowflake on its Bar button and frosted it, `THAW hello-window` took both away. The Caretaker's buttons were not clicked in QEMU.
+- About 25 h (code 15, docs and test 10; 0.16 person-months), counted toward 1.0. Running total about 272.8 person-months, 5.10 % of 5 350.
+
+## Round 69 of 26 December 2026: pause a program, copy a Prefs link (769, 773)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Pause from the Bar (769) | right click a program's Bar button (or title bar) › *Pause or go on*: the window turns pale as frosted glass with a snowflake, its Bar button shows a small snowflake; the same item lets it go on | the PAUSE and RESUME of steps 206 and 207 (HW call 32) with the window's owner; `FREEZE`/`THAW` in Neo DOS do the same, and a program that draws again loses the frost; Fortress now lets the desk send only PAUSE and RESUME; Neo DOS and the programs it runs inside itself (Quill, Gramophone, NeoFilm) are system tasks and stay running, and Dijana says why |
+| Copy link in Prefs (773) | every Prefs page has *Copy link* top right; the button then says *Link copied* | puts `neo:prefs/<word>` in the clipboard through `LINK COPY PREFS <word>`; the link typed or clicked opens the page |
+
+- Where: `user/display/src/main.rs`; REAL-PC-TEST 4eq.
+- Tested in QEMU: `RUN hello-window` paused from its Bar button (frost, snowflake, screen picture) and went on again; Prefs › Menus › *Copy link* turned to *Link copied*; `LINK COPY PREFS look` then `CLIP` shows `neo:prefs/look`.
+- Fixed: the bilingual right-click menu was too narrow for *Settings of this program* (now twice the one-language width).
+- Not done yet: the pause button in the Caretaker, frost when FREEZE comes from Neo DOS (it shows only from the Bar), pausing a program that Neo DOS runs inside itself, *Copy link* on folders in Cabinet.
+- About 55 h (pause and frost 30, copy link 10, docs and test 15; 0.34 person-months), counted toward 1.0. Running total about 272.6 person-months, 5.10 % of 5 350.
+
+## Round 68 of 26 December 2026: rounded menus (696 rest, menus)
+
+Block 3 of the plan from 5 % to 10 % (the softer desk).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Rounded menus (696 rest) | the Neo menu, the menu bar's menus and their submenus, the right-click menus and the Quick panel get the same small rounded corners as the windows, in every look that rounds; ICE, Grey Office and the other square looks keep square menus | `MENU SET ROUND ON|OFF` (SR `MENU POSTAVI OBLO`, ENVARC:menuround), Prefs › Look switch; one `Rounded` guard saves the pixels under the four corners before the menu is drawn and puts them back when the drawing ends, then draws the arc's edge |
+
+- Where: `user/display/src/main.rs`, `user/neodos/src/menus.rs`; REAL-PC-TEST 4ep.
+- Tested in QEMU: Candy with View › Look › open, both menus rounded (screen picture).
+- Not done yet: requesters, Neo DOS's own pop-ups and the Neo Kit windows; a radius per look.
+- About 45 h (code 30, docs and test 15; 0.28 person-months), counted toward 1.0. Running total about 272.3 person-months, 5.09 % of 5 350.
+
+## Round 67 of 26 December 2026: the see-through Bar and menu bar (430a first part)
+
+Block 3 of the plan from 5 % to 10 % (the softer desk).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| See-through Bar (430a, E17) | the Bar and the menu bar can show the desk behind them, softened, from 0 (solid, the default) to 80 % | `MENU SET TRANSLUCENT 0..80` (ENVARC:bartranslucent), Prefs › Look slider; eight pixels averaged across as a light blur, from the desk's kept picture, so it costs little; the Paper look stays solid |
+
+- Where: `user/display/src/main.rs`, `user/neodos/src/menus.rs`; REAL-PC-TEST 4eo.
+- Tested in QEMU: Bright Pane with 60 %, the Bar's pixels take the desk's blue (screen picture).
+- Not done yet: the blur behind small menus and pop-ups.
+- About 50 h (40 code, 10 docs and test; 0.31 person-months), counted toward 1.0. Running total about 272.0 person-months, 5.08 % of 5 350.
+
+## Round 66 of 26 December 2026: disks and the Bin on the desk (1411 first part)
+
+Block 3 of the plan from 5 % to 10 % (the softer desk).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Disks and the Bin on the desk (1411) | DH0:, RAM: and the Bin (*Kanta*) as icons at the top of the left column; a click marks one, a double click opens the disk's drawer or the Bin's list | `DESK ICONS ON|OFF` (SR `STO IKONE DA|NE`) = `MENU SET DESKICONS`, ENVARC:deskicons, Prefs › Look; iconified windows go under them; the double click types the command in Neo DOS, as a menu item does |
+
+- Where: `user/display/src/main.rs`, `user/neodos/src/menus.rs`, `puma.rs`; REAL-PC-TEST 4en.
+- Tested in QEMU: the icons drawn, a double click on the Bin ran `bin` in Neo DOS (screen picture), DESK ICONS OFF took them away.
+- Not done yet: USB sticks and discs as they come and go, the column of recent documents, dragging files to the Bin, Dijana in the corner of the desk.
+- About 90 h (icons and clicks 60, setting and Prefs 15, docs and test 15; 0.56 person-months), counted toward 1.0. Running total about 271.7 person-months, 5.08 % of 5 350.
+
+## Round 65 of 26 December 2026: the Kids Soft look (1410 first part)
+
+Block 3 of the plan from 5 % to 10 % (the softer desk).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Kids Soft, SR *Meko za decu* (1410) | look 32: a sky to meadow desk with big soft bubbles, sunny title bars, thick rounded window edges, big round title buttons with white signs (minus, square, cross) | `SETENV SAVE look kidsoft` (also `meko`, `deca`), View › Look, Win+L after Night Neon, LOOKMENU |
+
+- Where: `user/neo-look/src/lib.rs`, `user/display/src/main.rs`, `user/neodos/src/main.rs`; REAL-PC-TEST 4em.
+- Tested in QEMU: Kids Soft with the Tester window open (screen picture).
+- Not done yet: large tiles, the Roboto type, the translucent Bar (430a), and the Kids profile picking it by itself (profiles are 1.1).
+- About 60 h (look 50, docs and test 10; 0.38 person-months), counted toward 1.0. Running total about 271.1 person-months, 5.07 % of 5 350.
+
+## Round 64 of 26 December 2026: the Night Neon look (1409 first part)
+
+Block 3 of the plan from 5 % to 10 % (the softer desk).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Night Neon, SR *Noćni neon* (1409) | look 31: a dark violet desk with a neon street of old Belgrade signs along the bottom, every window outlined in its own neon colour (pink, cyan, purple, orange), three round neon title buttons, desk buttons outlined in neon | `SETENV SAVE look neon` (also `nocnineon`, `terazije`), View › Look, Win+L after Candy, LOOKMENU; the colour comes from the window's name, so it stays the same; the street is drawn once and copied |
+
+- Where: `user/neo-look/src/lib.rs`, `user/display/src/main.rs`, `user/neodos/src/main.rs`; REAL-PC-TEST 4el.
+- Tested in QEMU: Night Neon with Quill and First steps open (screen picture).
+- Not done yet: the neon icon set and `ICONS NEON` on any dark look; the Neo DOS window and Quill's page keep their light colours.
+- About 80 h (look 65, docs and test 15; 0.5 person-months), counted toward 1.0. Running total about 270.7 person-months, 5.06 % of 5 350.
+
+## Round 63 of 26 December 2026: the Candy look, Quill's keys in its manual, step 1433 (1408 first part)
+
+Block 3 of the plan from 5 % to 10 % (the softer desk).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Candy, SR *Ratluk* (1408) | look 30: a rose to pistachio desk with soft pinstripes, gel title bars with a shine, round gel title buttons, gel buttons on the desk, rounded windows | `SETENV SAVE look candy` (also `ratluk`, `gel`), View › Look, Win+L after First Desk, LOOKMENU; drawn by the processor, no 3D driver; neo-look.library knows it |
+| Quill's keys in `MANUAL QUILL` (733) | the key list in Neo DOS has Ctrl+T, Ctrl+N, Ctrl+P, F7 and the right click, as F1 in the window already had | `quillhelp.rs` |
+| Step 1433 written | Quill's own WYSIWYG view (*As printed*), block 6, +3 pm in 1.0 | ROADMAP SR+EN, plan files |
+
+- Where: `user/neo-look/src/lib.rs`, `user/display/src/main.rs`, `user/neodos/src/main.rs`, `quillhelp.rs`; REAL-PC-TEST 4ek.
+- Tested in QEMU: Candy on the desk with Quill open (screen picture). The round buttons were not clicked in QEMU yet.
+- Not done yet: gel buttons inside programs drawn with Neo Kit (Quill's strip, Calculator), which keep their own colours.
+- About 100 h (Candy 85, Quill keys 5, step 1433 and docs 10; 0.63 person-months), counted toward 1.0. Running total about 270.2 person-months, 5.05 % of 5 350.
+
+## Round 62 of 26 December 2026: windows keep their place, Win+Space knows verbs (1418, 1416 more)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Windows keep their place (1418) | a window put somewhere by hand opens there again next time (closed and opened, or the program started again) | by the window's name, 16 places, this session; `WINDOW PLACES ON|OFF|FORGET` (SR `PROZOR MESTA DA|NE|ZABORAVI`), `MENU SET PLACES`, Prefs › Menus; a place that no longer fits the desk is skipped |
+| Win+Space knows verbs (1416) | *write a letter*, *play music* typed into Win+Space show the program for it first, then the files and commands | the same table as `DO`; `fluid::suggest` |
+
+- Where: `user/display/src/main.rs`, `user/neodos/src/menus.rs`, `fluid.rs`, `usable.rs`; REAL-PC-TEST 4ej.
+- Tested in QEMU: the Tester window dragged to the top left, closed with Esc and opened again where it was left (screen picture).
+- Not done yet: places kept across a restart (they live in the desk for this session), window sizes.
+- About 100 h (places 70, Win+Space 20, docs 10; 0.63 person-months), counted toward 1.0. Running total about 269.6 person-months, 5.04 % of 5 350.
+
+## Round 61 of 26 December 2026: try before you click, gestures and the 100 ms rule (1419, 1413 and 1415 first parts)
+
+Block 2 of the plan from 5 % to 10 % (menus, gestures and the fluid desk).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Try before you click (1419) | pointing at a look in the View menu or the look chooser shows it on the desk at once; pointing away puts the old one back; a click keeps it | drawn, not saved; `MENU SET PREVIEW ON|OFF` (ENVARC:lookpreview), Prefs › Look; greetings and firsts of a look wait for the click |
+| Long press (1413) | holding the left button still on the empty desk for 0.6 s opens its right-click menu, as on a touch screen | `GESTURES HOLD ON|OFF` = `MENU SET HOLD` (ENVARC:longpress), Prefs › Menus; not on windows or tiles |
+| `GESTURES` / `GESTOVI` (1413) | one table: tap, double tap, long press, swipe, scroll, pinch, turn on the mouse, the keys and touch, with what works now | touch waits for a touch screen driver; 3D controllers are 1.2 |
+| `SPEED ANSWER` / `BRZINA ODZIV` (1415) | how fast the desk answered clicks: average, slowest, how many over 100 ms, as a notification | measured from a press or let go until the desk's picture is on the screen, in 10 ms ticks; `CLEAR` counts again; desk tag 49 op 10 |
+| Fix | `MENU HIDE|SHOW` now knows Help › Testing (23 groups) | |
+
+- Where: `user/display/src/main.rs` (preview, long press, answer times), `user/neodos/src/gestures.rs` (new), `menus.rs`, `main.rs`; REAL-PC-TEST 4ei.
+- Not done yet: Esc to leave a preview (the desk does not get plain keys), fonts, colours and wallpapers in the preview, `GESTURES LEARN`, touch, the answer time of each Neo window (only the desk's).
+- About 150 h (preview 60, long press and the table 50, answer times 30, docs 10; 0.94 person-months), counted toward 1.0. Running total about 269.0 person-months, 5.03 % of 5 350.
+
+## Round 60 of 25 December 2026: test tasks as a list in a window (691, window part)
+
+The owner: *"the tester as a to-do list like Quill's, with comments, in a debug menu: test tasks, the tester's desk and report a bug"*.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| `TESTER WINDOW` / `TESTER PROZOR` | every test task as a row with a box (green passed, red failed, grey skipped), P F S or a click, C a comment, the task in full below the list, O open only, E export, R report a bug, F1 help | the same DH0:tester/marks and tester/notes as `TESTER PASS|NOTE|GO`; numbers as in the Word file; `testwin.rs` |
+| Help › Testing | Test tasks (list), Tester's desk, Tester's bug report, Export the results to USB; Task by task (Neo DOS) as an expert item | menu group 22; the tester items moved there from Tools (moved, none gone) |
+| F1 | the window's own help | `Tester` added to the desk's windows with their own help |
+
+- Where: `user/neodos/src/testwin.rs` (new), `tester.rs` (REPORT as a function, helpers shared), `main.rs`; `user/display/src/main.rs`; docs/manual/TESTER SR+EN; REAL-PC-TEST 4eh.
+- Tested in QEMU with keys from the monitor: the window with 952 tasks, P and F marked tasks 1 and 2, C kept a comment on task 3 and Neo DOS behind showed the same (screen picture).
+- About 90 h (window 70, menu 10, docs 10; 0.56 person-months), counted toward 1.0. Running total about 268.1 person-months, 5.01 % of 5 350.
+
+## Round 59 of 25 December 2026: the status strip, Today's rules and files (1424, 1426 first parts, 1425 more); 5 % crossed
+
+From the task-oriented designs, with the GUI rule: nothing hidden, every rule visible and switchable, no AI.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| `LIGHTS` / `SVETLA` (1424) | a thin line under the menu bar: amber when something waits for you (disk nearly full, memory low, documents left by a crash), cyan while today's tasks are open, green when all are done; a click says why | Neo DOS checks after commands at most every 30 s and tells the desk only a change (desk tag 55 `STATUS_LIGHT`); with Calm effects only amber shows; `LIGHTS OFF` keeps it off (ENVARC:lights) |
+| `TODAY RULES` / `DANAS PRAVILA` (1426) | a date in a task (*20.12.*, *tomorrow*, *2026-12-28*) moves it up and says *late*; a recent file sharing a word stands beside the task as *maybe with*; done tasks at the bottom | rules 1 and 2 switch in ENVARC:todayrules; rule 3 hides nothing, so it stays on |
+| `TODAY` (1425) | *Changed today* lists the files changed today | the same search as `FIND ALL new:1` |
+| Menus | Programs › Writing and numbers › Today, Rates, Status strip | `MAct::Dos` items |
+
+- Where: `user/neodos/src/lights.rs` (new), `today.rs`, `session.rs`, `calendar.rs`, `main.rs`; `user/display/src/main.rs`; `user/neo-rt/src/lib.rs`; the boot test; REAL-PC-TEST 4eg.
+- Tested in QEMU: LIGHTS amber on the small test disk, the line's pixels amber under the menu bar (screen picture), a late task sorted first, *maybe with* for a file sharing a word, TODAY RULES 2 OFF, Changed today.
+- Still to do: the Today window with two columns and background jobs' progress, the strip speaking for screen readers, an update waiting as a reason, deadlines from the Calendar's own entries.
+- About 260 h (1424 110, 1426 80, 1425 changed today 30, menus 20, help and docs 20; 1.63 person-months), counted toward 1.0. Running total about 267.5 person-months, **5.0 %** of 5 350.
+
+## Round 58 of 25 December 2026: sums, units and Today (1423, 1425 first part)
+
+Answers without a program, all offline; currency rates only as you type them (the AI plan: assistance without a model).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| `CALC` / `RACUNAJ` | *15 % of 2400*, *10/4*, *2^10*, decimals with a dot or a comma; the answer goes to the clipboard | fixed point with six decimals (`sums.rs`, no floating point in Neo DOS); whole answers stay as before, so old scripts read the same |
+| `CONVERT 5 inches TO cm` / `PRETVORI` | length, mass, temperature, volume, speed, data, area and time, in English and Serbian names | units by kind and a base unit; temperature through Celsius; a file as the first word still goes to step 290's CONVERT |
+| `RATE EUR 117,2` / `KURS` | 10 EUR in RSD at your own rate; *Neo never fetches one* | `ENVARC:rate_<code>`, dinars for one unit; RSD is 1 |
+| `DO` and Win+Space | a sum or a conversion is answered at once | `sums::quick` before the verbs of DO and before FIND ALL; a lone number stays a search |
+| `TODAY` / `DANAS` | the date and holiday, today's tasks with pinned ones on top, the recent work; a task carries its files and `TODAY OPEN <n>` opens them | `DH0:system/today.list`, one line a task: `-`, `*` or `x`, the text, then `|` and the files |
+
+- Where: `user/neodos/src/sums.rs` (new), `today.rs` (new), `main.rs`, `fluid.rs`, `usable.rs`, `calendar.rs`, `everyday.rs`; the boot test; REAL-PC-TEST 4ef.
+- Tested in QEMU: every row of 4ef from 1 to 4 and 6 to 8 by typing on the serial line (the clipboard paste in Quill and Win+Space by the keyboard not yet).
+- Still to do in 1425: the Today window with the files changed today on the right, background jobs' progress, the desk page; in 1423: the Do… box's line showing the answer while you type.
+- About 200 h (1423 110, 1425 first part 70, help and docs 20; 1.25 person-months), counted toward 1.0. Running total about 265.9 person-months, 4.97 % of 5 350.
+
+## Round 57 of 25 December 2026: all windows at a glance (1421, first part)
+
+To stand beside Mission Control and Task View; the GUI rule: nothing is hidden, the view only shows what is open.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Win+Tab | every window small in a grid with its name; Win+Tab again and Win+arrows choose, Win+Enter or a click brings one forward, the Win key alone closes | `draw_overview` samples each program's own picture (nearest pixel); `OVERVIEW` holds the lit place in the Bar's order |
+| Alt+Tab | stays the quick switch to the next window | neo-keys sends 0x15 (`QUICK_TAB`); Fortress passes it and Win+Enter to the desk |
+| `WINDOWS ALL` / `PROZORI SVI` | the same from Neo DOS and the Window menu; `WINDOWS ALL OFF` closes | desk tag 54 `SNAP`, a0 20 and 21 |
+
+- Where: `user/display/src/main.rs`, `user/neo-keys/src/lib.rs`, `fortress/src/input.rs`, `user/neo-rt/src/lib.rs`, `user/neodos/src/menus.rs`, `main.rs`, `access.rs`; docs/COMING-FROM SR+EN; the boot test; REAL-PC-TEST 4ee.
+- Tested in QEMU with sendkey: Win+Tab opened the view (three windows), Win+Tab moved the frame, Win+Right moved it again, Win+Enter brought that window forward and closed the view (screenshots).
+- Still to do: the desk pages along the top with dragging a window onto one, the three-finger swipe up (1413), a gentle zoom in and out (E21 on Full).
+- About 120 h (0.75 person-months), counted toward 1.0. Running total about 264.65 person-months, 4.95 % of 5 350.
+
+## Round 56 of 25 December 2026: Quill with the mouse (buttons, Open, Save as)
+
+The owner: *"When will Quill have a GUI and be usable?"*, then *"Put it after Snap"*. Easy on top, power underneath: every button types its key.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Button strip | Open, Save (lit while there is something to save), As…, B, Link, Symbol, Find, Export, Undo, Redo, ? | `BUTTONS` in `quillwin.rs`; a click feeds the keys through `ctxrun::Ctx::feed`, the same path as the right-click menu |
+| Open (F3) | the documents of the file's folder in a box; a click or Enter opens one in the same window, the open one saved first | `bridges::each_file`, .md, .txt, .html, up to 16 |
+| Save as (F4) | a name to type (offered with *-copy*); Enter saves there and goes on in the new file | no dot gets `.md`; `/` and `:` are not taken; the session list follows the new file |
+
+- Where: `user/neodos/src/quillwin.rs`, `ctxrun.rs`, `quillhelp.rs`; docs/manual/QUILL SR+EN; REAL-PC-TEST 4ed.
+- Tested in QEMU with the mouse: the strip, Save lit after typing, Open listed `druga.md` and `spisak.txt`, a click opened `druga.md` and saved `prva.md` first, F4 and the As… box saved `nova.md` and went on in it (screenshots).
+- Still to do: folders in the Open box (going up and into them), a file name in the window title, fonts and sizes, printing (708-711).
+- About 90 h (0.56 person-months), counted toward 1.0 (Quill, 194-195). Running total about 263.9 person-months, 4.93 % of 5 350.
+
+## Round 55 of 25 December 2026: Snap, halves, quarters and layouts (1420, first part)
+
+To stand beside Windows 11 and macOS (the owner: *"Put in all the steps"*); the GUI rule: the keys move windows, nothing is hidden.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Win+arrows | Left and Right put the window on a half, Up fills the desk, Down puts it back; on a half, Up and Down give its quarter | neo-keys sends 0x11-0x14 while Win is held; Fortress passes them to the desk (DESK_KEY); the display finds the place from where the window sits now |
+| Layouts | Window menu: two side by side, three columns, one large and two small, four quarters | `WINDOW LAYOUT TWO|THREE|BIG|FOUR` (SR `PROZOR RASPORED`), desk tag 54 `SNAP` |
+| `WINDOW SNAP` / `PROZOR UZ` | LEFT, RIGHT, FULL, BACK and the four quarters | the same tag, a0 1-8; a program with a fixed picture only moves, one that follows its window fills the place |
+
+- Where: `user/neo-keys/src/lib.rs`, `fortress/src/input.rs`, `user/neo-rt/src/lib.rs`, `user/display/src/main.rs` and `effects.rs`, `user/neodos/src/menus.rs`, `main.rs`; the boot test; REAL-PC-TEST 4ec.
+- Tested in QEMU: Win+Left, Up, Right, Down, Up, Up, Down on the Neo DOS window with screen dumps (left half, top left quarter, right half, whole desk, back); `WINDOW SNAP LEFT/BACK`; the layouts with Neo DOS. Not yet seen: a layout with three or four program windows at once (in QEMU every second program window here is part of Neo DOS or closes by itself).
+- Still to do: the layout picker on the title bar's middle button, Win+Down to minimize from a free window, Neo BASIC calls, dragging to an edge with a preview for quarters.
+- About 110 h (0.7 person-months), counted toward 1.0. Running total about 263.3 person-months, 4.92 % of 5 350.
+
+## Round 54 of 25 December 2026: menus that learn, without hiding (1414, first part)
+
+Block 2 of the plan; the GUI rule: adapt the order and the size, never what is there.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The mark | the items you use most sit on top under *Favourites · sorted for you*, and the whole menu stays below under *Everything, in the usual order* | builds on step 1377's favourites (the group items chosen most since the start) |
+| *Usual order* | one click and the menus are as they always were | `MAct::Usual`: favourites to 0 at once, saved through Neo DOS as `menus learn off` (ENVARC:menufavs) |
+| `MENUS` / `MENIJI` | `MENUS LEARN ON|OFF`, `MENUS RESET` | RESET is desk key 8 of MENU_PREFS: the counts go to 0 |
+
+- Where: `user/display/src/main.rs`, `user/neodos/src/menus.rs`, `main.rs`; the boot test; REAL-PC-TEST 4eb.
+- Tested in QEMU: picked *This computer* with the mouse, the menu showed the mark, the favourite and the usual order below (screenshot); *Usual order* turned the learning off.
+- Still to do: the counts kept across restarts (DH0:system/menus.list), a greyed item's reason on hover, the same in the right-click menu (1412).
+- About 80 h (0.5 person-months), counted toward 1.0. Running total about 262.6 person-months, 4.91 % of 5 350.
+
+## Round 53 of 25 December 2026: back where you were (1418, first part)
+
+Block 2 of the plan; Neo Zen 8: your work, your time and your focus.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Kept text | a power cut no longer loses what you typed in Quill | every 5 seconds after typing, `<file>.neo-keep` beside the file, never over it; saving removes it |
+| The session list | at the next start Neo says what was left open | `DH0:system/session.list`, `QUILL <file> <byte>` a line, up to 8; a normal close takes the line off |
+| `SESSION` / `SESIJA` | `SESSION BACK` opens it again where the cursor was, with the kept text | `SESSION FORGET` clears the list |
+
+- Where: `user/neodos/src/session.rs` (new), `quillwin.rs`, `main.rs`; the boot test (the list and SESSION); REAL-PC-TEST 4ea; docs/RECOVERY already promised it.
+- Tested in QEMU: typing in Quill's window, QEMU stopped hard, the next start's line, SESSION BACK with the kept text, Esc saved it and the copy went.
+- Still to do: NeoFilm, Gramophone and Sheet on the list, window places and sizes, Settings › Start › *Bring back what was open*.
+- About 150 h (0.94 person-months), counted toward 1.0. Running total about 262.1 person-months, 4.90 % of 5 350.
+
+## Round 52 of 25 December 2026: Do… and undo instead of questions (1416, 1417 first parts)
+
+Block 2 of the plan: a more fluid desk.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| `DO <words>` / `URADI <reči>` (1416) | say what you want, *write a letter*, *play music*, *cut a video*, and the right program opens | 22 verbs in a table (Serbian without accents and English); the first word counts twice, a whole phrase six times; a file named goes along, FIND ALL gets the words after the verb; the command is queued and runs as if typed |
+| `QUESTIONS` / `PITANJA` (1417) | which questions Neo still asks and why | 4 kept (partition table, whole disk), 2 replaced by undo |
+| PROGDATA REMOVE (1417) | no *Yes? (Y/N)*: the files go to the Bin at once, UNDO brings them back | uses the Bin and the system undo list of step 920 |
+
+- Where: `user/neodos/src/fluid.rs` (new), `progdata.rs`, `main.rs`; the boot test; REAL-PC-TEST 4dz.
+- Tested in QEMU: DO with Serbian and English words, QUESTIONS, PROGDATA REMOVE and UNDO.
+- Still to do: Win+Space as the Do… box on the desk, verbs that programs declare in neo-lux.library, the desk's own questions.
+- About 170 h (1.06 person-months), counted toward 1.0. Running total about 261.2 person-months, 4.88 % of 5 350.
+
+## Round 51 of 25 December 2026: Realtek LAN (1275)
+
+The test machine block, row 5: 2.5 GbE native. Intel I225/I226 (igc) was already driven; now the Realtek chips that sit on most other boards.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| RTL8111/8168, RTL8125, Killer E3000 | the LAN port of most boards works without the Linux box | registers in BAR 2 (BAR 1 on older boards), reset, address from the board, C+ descriptor rings (32 receive, 8 send) polled; RTL8125: its own interrupt mask and send bell, the 2.5 Gb/s bit; the receive gate in MISC cleared |
+| `NET` | speed 10/100/1000/2500 Mb/s and "not yet tried on a real chip" | the PHY status register |
+| `DRIVERS MAP` | Realtek and Marvell AQC113 now say Fortress driver | the RTL810x 100 Mb/s chips stay for later |
+| LAN wait | DHCP waits up to 12 s for a link | a busy QEMU brought igb's link up after 6 s |
+
+- Where: `fortress/src/net/rtl.rs` (new), `fortress/src/net.rs`, `user/neodos/src/install.rs`; REAL-PC-TEST 4dy.
+- Not tested: no real Realtek chip here, and QEMU has no model of these chips. The RTL8125 PHY firmware patch is not loaded yet (most chips link without it).
+- About 90 h (0.56 person-months), counted toward 1.0. Running total about 260.1 person-months, 4.86 % of 5 350.
+
+## Round 50 of 25 December 2026: fast USB disks over UAS (1407, first part)
+
+The test machine block: USB 3 to the end, first part. Every PC gains, not only the WRX80.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| UAS (USB Attached SCSI) | SSDs in USB cases and newer sticks are driven the fast way | the four pipes by their pipe usage descriptors; on USB 3 the status and data pipes run on stream 1 (a stream context array per pipe, MaxPStreams 1, LSA), the doorbell names the stream; on USB 2 the device's READ READY and WRITE READY come first; SENSE and RESPONSE IUs read |
+| Falls back | a disk whose UAS does not work still works | SET_INTERFACE back to 0 and Configure Endpoint again with the UAS pipes dropped; `neo.uas=off` turns UAS off for every disk |
+| `USB SPEED` / `USB BRZINA` | how fast each USB disk reads, and how it is driven | HW 51: up to 16 MiB from the start, 64 KiB a command; `USB` counts disks over UAS and fallbacks |
+| Recovery | a UAS disk that stalls is reset, not left hanging | every pipe stopped and reset, its ring moved on (stream 1 on USB 3), halts cleared on the device |
+
+- Where: `fortress/src/usbstore.rs` (`configure`, `start_uas`, `uas_command`, `wait_tds`, `uas_recover`, `speed_text`), `usb.rs` (UAS descriptors, `UasEps`), `xhci.rs` (MaxPSASize), `syscall.rs` (HW 51), `start_x86_64.rs` (`neo.uas=off`), `user/neodos/src/disks.rs`; the boot test (a QEMU usb-uas disk: read, write, checked by Linux, `USB SPEED`); REAL-PC-TEST 4dx.
+- Tested in QEMU (usb-uas on qemu-xhci, SuperSpeed with streams): read, write, `USB SPEED` 390 MB/s against 524 MB/s for Bulk-Only (QEMU's UAS model is slower; on real disks UAS is the faster one). Not tested: the USB 2 way (QEMU puts usb-uas on USB 3), real UAS bridges (ASMedia, JMicron, Realtek), the WRX80.
+- About 150 h (0.94 person-months), counted toward 1.0. Running total about 259.5 person-months, 4.85 % of 5 350.
+
+## Round 49 of 25 December 2026: the desk at 125 and 150 % (1396, first part)
+
+The test machine block goes on: the WRX80's 1920 x 1080 screen with everything a quarter or a half larger.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| `SCALE` / `VELICINA` | one word for the size of the whole desk: 100, 125, 150, 175 or 200 % | the same setting as `ACCESS SCALE`, kept as scale= in ENVARC:access and put back at start |
+| Even text at 125, 150, 175 % | no letter has thicker strokes than its neighbour | the compositor mixes the desk pixels each screen pixel covers, by how much (in 256ths), instead of taking the nearest one; 200 and 300 % stay nearest; the arrow is always nearest |
+| Settings | Settings › Screen and power › *Size* (a drop-down list), Settings › Screen › *Size (100, 125, 150 %)* | the general GUI rule: a list for more than three choices, the same option in Neo DOS |
+
+- Where: `user/display/src/main.rs` (`cover`, `mix256`, `present_scaled`, the menu and the Size list), `user/neodos/src/access.rs` (`scale`), `main.rs` (the command, help SR+EN); REAL-PC-TEST 4dw; ROADMAP row 7.
+- Tested in QEMU from the PC image at 1920 x 1080 (screenshots at 125 and 150 %: even strokes, slightly soft edges). Not yet: fonts drawn at each size (sharp, not mixed), windows that remember a size per scale; the WRX80.
+- About 70 h (0.44 person-months), counted toward 1.0. Running total about 258.6 person-months, 4.83 % of 5 350.
+
+## Round 48 of 25 December 2026: the test machine, first part (mouse, 1395, 502, 503)
+
+The first block of the plan from 5 % to 10 % (the owner: *"Go"*): Neo made to run fully on the owner's Threadripper.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The mouse that freezes (fix) | the mouse and keyboard can no longer stop when an interrupt gets lost | the USB thread waits for an interrupt **or** 20 ms (`sched::park_for`, `irq::wait_for`); at start only the first of the WRX80's controllers is checked for interrupts, so another one's lost messages froze its mouse; `USB` shows *Events found without an interrupt* when that happened |
+| Every NVMe drive (1395, first part) | `DISKS` lists every M.2 drive and which one Neo uses | all controllers are set up and kept, the reasons for any refused one shown |
+| Faster NVMe (1395) | copying and starting read faster | four commands in flight per transfer on each queue (the disk works on the next while the last one's data is copied); `DISKS SPEED` compares: QEMU 466 MB/s one at a time, 1172 MB/s four at once |
+| AVX for programs (502, 503) | programs can use the processor's wide registers (AVX2 on the Threadripper) | XSAVE and XRSTOR per thread instead of FXSAVE, XCR0 with x87, SSE, AVX and AVX-512 when whole; `PROFILE` and the boot log name them; `BENCH 25D` checks ymm5 over a task switch; each thread's 4 KiB area is made straight on the heap (Rust 1.101 built it on the boot stack first and overflowed it) |
+| The board's LAN (625, Marvell AQC113) | the 10 GbE port of the WRX80 should get an address by DHCP and answer `NET PING` | own driver `fortress/src/net/aq2.rs`: firmware restart through the MIF boot register, the shared in/out windows (MTU, link mode, rates 10 Mb/s to 10 Gb/s, link state, filter layout, firmware version), one receive ring of 32 and one send ring of 8 (polled), unicast and broadcast filters, the action table sending every frame to queue 0; written from the register facts, no driver code copied (the Linux one is GPL-2.0-only) |
+
+- Where: `fortress/src/usb.rs`, `irq.rs`, `sched.rs`, `nvme.rs`, `net.rs`, `net/aq2.rs` (new), `arch/x86_64/mod.rs`, `paging.rs`, `smp.rs`, `syscall.rs` (HW 50), `user/neodos/src/disks.rs` (new), `room.rs`; the boot test (`DISKS SPEED`, the AVX line, a timed wait in the scheduler test); REAL-PC-TEST 4du and 4dv.
+- Tested in QEMU: two NVMe drives listed, `DISKS SPEED`, AVX kept with `-cpu max` and "no AVX" with `-cpu qemu64`. Not tested: the WRX80 (its controllers, its drives, its interrupts). The AVX check is weak: with only FXSAVE the upper half would also survive if no other program used AVX. PCID (499) is left for later: it changes how stale page entries are dropped, too risky to do blind. The AQC113 driver has **never run**: QEMU has no such card, so only the e1000 and igb boots show that the network code still works.
+- About 225 h (mouse 25, NVMe 70, DISKS 20, XSAVE 40, AQC113 70; 1.41 person-months), counted toward 1.0. Running total about 258.2 person-months, 4.83 % of 5 350.
+
+## Round 47 of 25 December 2026: the right-click menu in every program (1412, one block)
+
+The owner's rule from today: code bigger blocks tied by a theme at once. This round is one block: one menu widget and every program that has a window.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| One menu for all (`neo_gfx::ctxmenu`) | a rounded menu with a soft shadow, the key beside each entry, greyed entries that do not fit | `Entry`, `place`, `draw`, `hit`, `step`; Neo DOS windows share `ctxrun::Ctx`, which feeds the entry's keys back as if typed |
+| Quill | Fix this word (only on red dots), Cut and Copy (only with a selection), Paste, Select all, Bold, Link, Symbol, Footnote, Contents, Find, Undo, Help | a right click inside a selection keeps it |
+| Gramophone, NeoFilm | the menu for the track, clip or timeline place clicked | a right click first chooses the place, as a left click |
+| Neo DOS | Copy line, Paste, Last again, Short help, What now? | the terminal says both languages, as the desk's menus |
+| Clock and Meter tiles | their own menus (clock face, timer, stopwatch, calendar; Caretaker, gauges, energy) | each entry is a Neo DOS command |
+| Menu key, Shift+F10 | open the program's menu where the pointer is | the desk sends the program a right click |
+
+- Where: `user/neo-gfx/src/ctxmenu.rs` (new), `user/neodos/src/ctxrun.rs` (new), `quillwin.rs`, `gramwin.rs`, `neofilm.rs`, `user/terminal/src/main.rs`, `user/display/src/main.rs`; manuals QUILL, GRAMOPHONE, NEOFILM; docs/CLICKS; ROADMAP 1412 and 1413 (gestures); REAL-PC-TEST 4dt.
+- Tested in QEMU (screenshots): the Quill menu and *Fix this word*, the Gramophone menu, the Neo DOS menu and *Short help*, the Clock tile menu. Not tested: the Menu key on a real keyboard, NeoFilm's menu by mouse, the WRX80.
+- About 180 h (the widget 40, Quill 25, Gramophone 15, NeoFilm 20, Neo DOS 25, tiles 20, Menu key 10, docs 25; 1.13 person-months), counted toward 1.0. Running total about 256.8 person-months, 4.80 % of 5 350.
+
+## Round 46 of 25 December 2026, part two: fixes from the S-178 test, Quill page tools (689, 760)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| USB sound on the WRX80 board (689) | the board's own USB sound chip (ASRock 26ce:0a05) plays, also when it has a button interface | a USB Audio 2.0 device that also has a HID interface (not a boot keyboard or mouse) is now taken as sound first; before, the HID part hid the sound part |
+| X closes Neo DOS | X on Neo DOS closes the window and takes it off the Bar; Neo menu › Neo DOS opens it again with its contents | the shell keeps running (it cannot restart); the window is only parked |
+| The Welcome window's box | *Do not show at the start* in the Welcome window; the First steps tour keeps its own box | `TOUR WELCOME OFF|ON`, ENVARC:welcome |
+| Quill page tools (760, first part) | Ctrl+P ten signs („ ” – — … € № ° × ©), Ctrl+T table of contents from the headings, Ctrl+N footnote | the contents and footnotes are plain Markdown (`[^1]`); eight new letters in the system font |
+
+- Where: `fortress/src/usb.rs`, `user/display/src/main.rs`, `user/neodos/src/quillwin.rs`, `user/neo-gfx/src/font.rs`; manual QUILL; REAL-PC-TEST 4ds.
+- Tested in QEMU: X and Neo menu › Neo DOS, three rounds of fast menu clicks with no freeze (the freeze on the WRX80 did not come back here), Quill's contents, picker and footnote (screenshots). Not tested: the USB sound chip (QEMU has none), the WRX80.
+- About 90 h (USB sound 20, X 10, Quill page tools 45, letters 10, docs 5; 0.56 person-months), counted toward 1.0. Running total about 255.7 person-months, 4.78 %.
+
+## Round 46 of 25 December 2026, part one: from the MorphOS list (772, 773, 759)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| TAR and ADF as folders (772) | `DIR <file.tar>/` and `DIR <disk.adf>/` open like drawers; `TYPE` prints a file inside | ustar and old tar; Amiga OFS and FFS read in place, nothing unpacked (up to 2 MB) |
+| Copy link (773) | `LINK COPY PREFS <word>`, `LINK COPY FOLDER <path>` put the `neo:` link in the clipboard | the same link `LINK` prints |
+| Spelling in Quill (759) | red dots under known mistakes; F7 fixes the word at the cursor | the list of `SPELL LIST`; F7 reaches windows as ESC O V |
+
+- Where: `user/neodos/src/archives.rs` (new), `zip.rs`, `morphos.rs`, `quillwin.rs`, `spell.rs`, `user/neo-keys` (F7); manual QUILL; REAL-PC-TEST 4dr.
+- Tested in QEMU: a tar and a made-up FFS floppy on a USB stick (DIR, TYPE), Quill's red dots and F7 (screenshots). Not tested: a real Workbench ADF, OFS floppies, the WRX80.
+- About 140 h (TAR 35, ADF 55, Copy link 10, spelling in Quill 30, docs and tests 10; 0.88 person-months), counted toward 1.0. Running total about 255.1 person-months, 4.77 %.
+
+## Round 45 of 25 December 2026: ideas from GEOS, coded early (1066, 1067, 1068, 1070)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Scrap albums (1066, G1) | `CLIPS ALBUM`: named albums of clips, leafed page by page, kept after a restart | one plain file `DH0:system/albums.list`, a page per line |
+| Desk accessories (1067, G2) | `ACCESSORY` and Neo menu › Tools › Desk accessories: Calculator, Notes, Clock, Calendar, Clips, Albums, Prefs | one list, the same from every program |
+| Mail merge (1068, G3, text part) | `MERGE <letter> WITH <table.csv>`: one letter per row; `MERGE LABELS` address labels | `{Column}` placeholders, Post of Serbia address order, `PRETEND` |
+| User levels (1070, G5) | `LEVEL USER BEGINNER/INTERMEDIATE/ADVANCED` and Neo menu › Computer › My level | three settings at once: `userlevel`, `expert`, `filmlevel` |
+
+- Where: `user/neodos/src/geos.rs` (new), `main.rs`, `bridges.rs` (the CSV reader shared), `user/display/src/main.rs` (menu items); REAL-PC-TEST 4dq.
+- Tested in QEMU in Neo DOS: albums (add, leaf, pick), accessories, mail merge to letters and labels, the levels. Not tested: on the WRX80; pictures in albums (not yet), the accessories as small windows over a program (they open in Neo DOS for now), mail merge in Quill and Letter windows (only the command so far).
+- These are 1.1 steps coded early (the owner put them in the next free round): about 150 h, **not counted** toward 1.0. Running total stays about 254.2 person-months, 4.75 %. Still open from round 45: 1069 font editor, 1078 promotion materials (with the promo work at 5 %), 1074 to 1077 (1.3, they need Quill page mode, Collection forms, the game pad step 1391 and DOSBox in Arcade).
+
+## Round 44 of 25 December 2026: eye candy without the 3D driver, Gramophone's analogue gadgets (429a to 433a, 996)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Shadows with alpha (E13, 430a) | Calm and Full: a soft shadow that darkens what is under it | `effects::soft_shadow`: a thin L of read and darkened pixels, 5 px Calm, 8 px Full |
+| Dim inactive (E9, 429a) | Full: the windows behind are a little darker | `shade_area` over every window but the front one |
+| Night light (E30, 432) | `NIGHT 1..3` warmer colours | changed only in the copy to the screen (the back buffer stays true); ENVARC:nightlight |
+| Zoom (E29, 432) | `ZOOM 2` or `3`, a lens beside the pointer | drawn in the copy to the screen from the back buffer; follows the pointer; ENVARC:zoom |
+| Galaksija CRT (E33, 433a) | `CRT ON` on the Neo DOS window | scan lines and green glow on that window only; ENVARC:crt |
+| Analogue gadgets (996) | Gramophone: flip cards for the time, a VU meter with a needle | the level is the loudest sample of each quarter second |
+| The queue | Puma UI, eye candy, System 7 licence (MIT), round 45 GEOS (1066 to 1070, 1074 to 1078), round 46 MorphOS, AROS API and Scalos in the roadmap | ROADMAP order section, EYE-CANDY 9b, SYSTEM7-REFERENCE, AMIGA |
+
+- Where: `user/display/src/effects.rs`, `user/display/src/main.rs` (compositor copy, window shadow, repaint), `user/neodos/src/eyefx.rs` (new), `gramwin.rs`, `user/neo-rt` (tag 53 EYE_FX); docs ROADMAP, EYE-CANDY, SYSTEM7-REFERENCE, AMIGA, REAL-PC-TEST 4dp.
+- Tested in QEMU on the desk: night light 3, the zoom lens following the pointer, CRT lines on the Neo DOS window, Full's shadow and the dimmed window behind, the flip cards and the VU dial in Gramophone. Not tested: on the Arc B580 at 1920x1080 (speed of the per-pixel copy with the night light), the VU needle with real sound.
+- Not done yet from round 44's list: the rest of Puma (992 settings in place, 994 Favourites tiles, 995 One job layout class, 997 drawn pictograms) and E1, E5, E8, E16, E17, E21, E22, E25, E26, the budget bar; they come in a later round.
+- About 225 h (shadows and dim 45, night light 25, zoom 40, CRT 15, Neo DOS commands 25, flip cards and VU 30, plans and docs 30, tests 15; 1.41 person-months). Running total about 254.2 person-months, 4.75 % of 5 350.
+
+## Round 43 of 25 December 2026: Gramophone in its own window, Disc mode (310, 311)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The window (310) | Programs › Gramophone › *Gramophone · Disc (window)*, or `GRAMOPHONE`: a spinning disc, the tracks, big buttons | `GRAMOPHONE [<folder>]`, any folder of WAV files (`DH0:Music/` by default); up to 40 tracks by name |
+| Playing (311) | Enter, Space, N, P, S, left and right 5 s; the mouse on tracks and buttons | neo-wave.library mixes any WAV to 24 kHz; a quarter second at a time, at most 0.6 s ahead of the clock, so a pause is instant |
+| The place | Esc keeps it; Enter goes on next time | `ENVARC:gramplace` = `folder\|track\|ms` |
+| Skins | `GRAMOPHONE SKIN CD32` and the others colour the window | `ENVARC:gramskin` |
+| Help in the same round | F1 help, F2 manual in the window, `LEARN GRAMOPHONE`, `HELP GRAMOPHONE` | docs/manual/GRAMOPHONE(.sr).md; the chapter is shared with `MANUAL GRAMOPHONE` |
+
+- Where: `user/neodos/src/gramwin.rs` (new), `main.rs` (GRAMOPHONE, MANUAL and LEARN), `progdocs.rs` (its own help page), `user/display/src/main.rs` (menu item, F1 and F2 go to the window); docs ROADMAP 310 to 311, REAL-PC-TEST 4do, manual/GRAMOPHONE.
+- Fixed while testing: the window's name was cut to eight letters (*Gramopho*), so F1 went to the desk instead of the window; it is now *Gramofon*. Esc on the help closed the whole window; now it closes only the help.
+- Tested in QEMU on the desk with `SAMPLES MAKE` sounds: the list of 12 tracks with lengths, Enter playing track 3 with the disc turning and the bar moving, Space pausing, a click on *N next* going on, short tracks moving on to the next by themselves, F1 and F2 over the window, Esc on the help keeping the window, the place kept (*the place is track 3 (kept)*). Not tested: real sound (QEMU here has no sound card; the window said *no sound card: the time runs, no sound*), a stick folder, long files.
+- About 190 h (the player and its clock 90, the drawing and skins 30, help, manual and lesson 30, menu and help page 10, docs 20, tests 10; 1.19 person-months). Running total about 252.8 person-months, 4.73 % of 5 350.
+
+## Round 42 of 25 December 2026: the manual inside Quill and NeoFilm (734)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The chapter in the window | F2 in Quill or NeoFilm, or Help › *Manual for this program (F2)*; arrows, Space; Esc or F2 closes only the manual | `manview.rs`: one chapter = sections of SR/EN pairs, wrapped by letters to the window; the same pairs as `MANUAL QUILL` and `MANUAL FILM` |
+| The menu item | Help › *Manual for this program (F2)* | the display sends ESC O Q to Quill and NeoFilm; other windows get the short help |
+| The printed guide | docs/manual (Quill, NeoFilm) is in the HTML and PDF guide | `scripts/build-docs.sh` takes docs/manual/*.md; `make-program-manual.py` refreshed PROGRAMS.md |
+
+- Where: `user/neodos/src/manview.rs` (new), `neofilm.rs` (CHAPTER, LESSON, F2), `quillhelp.rs` (CHAPTER), `quillwin.rs` (F2), `user/display/src/main.rs` (Help menu), `scripts/build-docs.sh`, docs/PROGRAMS; ROADMAP 733 to 734, REAL-PC-TEST 4dn.
+- Tested in QEMU on the desk: F2 in NeoFilm (*1-19 / 50*), Esc closing only the manual, F2 and Space in Quill (*18-36 / 51*), Help › *Manual for this program (F2)* clicked over NeoFilm opening the chapter; `build-docs.sh html en` writing QUILL.html and NEOFILM.html. Not tested: the PDF (no wkhtmltopdf here), Cyrillic in the window (the chapter is in Latin there).
+- About 130 h (the viewer 50, Quill and NeoFilm 30, the menu 15, guide build and PROGRAMS 10, docs 15, tests 10; 0.81 person-months). Running total about 251.6 person-months, 4.70 % of 5 350.
+
+## Round 41 of 25 December 2026: NeoFilm's buttons and the processor (1093; 658 and 659 early)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Big buttons (1093) | S cut, Del take out, Space play, T title, G guide, Ctrl+E export under the viewer; in the clips Enter, Tab, T, G | a click on the press sends the button's key into the same key path |
+| All cores but one (658, NeoFilm's part, 1.1) | the export never makes the desk stutter | `real_time=-<cores - 1>` in `<name>.render.sh` |
+| Vectors (659, NeoFilm's part, 1.1) | `FILM ENGINE` says AVX2 and AVX-512 | read from the CPU profile (HW_PROFILE) |
+
+- Where: `user/neodos/src/neofilm.rs`; docs ROADMAP 1093, 658, 659, REAL-PC-TEST 4dm, manual/NEOFILM.
+- Tested in QEMU (4 processors, `-cpu max`): *Processor: 4 cores, the export gets 3 … AVX2 yes, AVX-512 no*, the render line with `real_time=-3`, the buttons drawn, a click on *Space play* starting the playhead. Not tested: on the Threadripper, melt itself.
+- About 100 h: 1.0 about 65 h (buttons 40, help, docs and tests 25; 0.4 person-months), plus 658 and 659 NeoFilm parts about 35 h coded early for 1.1 and not counted. Running total about 250.8 person-months, 4.69 % of 5 350.
+
+## Round 40 of 25 December 2026: NeoFilm titles and the mouse (1096)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Yugo VHS | `VIDEO TITLE VHS <text>`: yellow letters and PLAY ▶ like a home video of the 1980s | DejaVu Sans Mono 54, `&H0000E8FF`, bottom left, a second `{\an7}` line |
+| Cyrillic | `VIDEO TITLE <kind> CIR <text>`, Tab in the window | `clip::to_cyrillic` (lj, nj, dž one letter); the file name from the Latin text with `cir-` |
+| Title maker | T in NeoFilm: kind 1 to 6, the text, Enter puts it on T | `simpler::make_title` shared with VIDEO TITLE; a new title joins the bin at the end, so pieces keep their clips |
+| The mouse | a click on a clip or on a track | bin rows by `LH`; a track's place by the ruler's scale (20 s or the cut's length) |
+
+- Where: `user/neodos/src/simpler.rs` (make_title, the sixth kind), `neofilm.rs` (the maker, clicks, `clip_at`), `progdocs.rs`; docs ROADMAP 1096, REAL-PC-TEST 4dl, manual/NEOFILM.
+- Tested in QEMU on the desk: VIDEO TITLE VHS CIR (TYPE shows Cyrillic and PLAY ▶), T then 1 and a typed text onto T, T then 6, Tab and a text (written as `vhs-cir-ljubav.ass`), a click on the V track moving the playhead to 7.7 s. Not tested: the titles in mpv or Shotcut (no Linux box here), the click on a clip with many clips.
+- About 135 h (VHS and Cyrillic 25, title maker 50, the mouse 30, help, manual and docs 20, tests 10; 0.84 person-months). Running total about 250.4 person-months, 4.68 % of 5 350.
+
+## Round 39 of 25 December 2026: NeoFilm guides you and knows the engine (1094, 1097)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Guided level (1094) | `FILM LEVEL GUIDED` or G in the window: *Cut the boring part*, *Add a title*, *Music under speech*; an orange strip says the next step and moves on by itself | each step is a check on the timeline (V pieces up after S, down after Del, a T piece, an A piece, the playhead moved, Space pressed); ENVARC:filmlevel guided |
+| Music under speech | M lowers the music (-12 dB); track A reads A- | the line `duck on` in the `.neofilm`; an MLT `volume` filter, gain 0.25, on the *music* playlist |
+| Video engine (1097) | `FILM ENGINE`: who decodes and encodes; the engine in the window's title strip | by the card on the PCI bus: Intel oneVPL/QSV, AMD VA-API, NVIDIA NVDEC/NVENC, else FFmpeg and SVT-AV1; `FILM ENGINE CPU\|AUTO\|GPU` in ENVARC:filmengine; Ctrl+E also writes `<name>.render.sh` (`melt … vcodec=av1_qsv\|av1_vaapi\|av1_nvenc\|libsvtav1 acodec=libopus`) |
+| Help | F1, `HELP FILM`, `MANUAL FILM` and `LEARN FILM` (5 steps) say G, M and FILM ENGINE | docs/manual/NEOFILM (SR+EN): guide, music under speech and engine rows |
+
+- Where: `user/neodos/src/neofilm.rs`, `main.rs` (`effects_card` shared), `progdocs.rs`; docs ROADMAP 1094 and 1097, REAL-PC-TEST 4dk, manual/NEOFILM.
+- Fixed on the way: the playhead could not pass the end of the video, so a title could not be placed on an empty timeline; it now goes up to the ruler's 20 s.
+- Tested in QEMU on the desk: `FILM ENGINE`, `CPU`, `AUTO` (QEMU's card gives the CPU engine), `FILM LEVEL GUIDED` opening the picker, guide 2 *Add a title* run to *The guide is done*, M showing A- and the note, Ctrl+E writing `.render.sh` (libsvtav1), `.mlt` with the volume filter and `duck on` in the project (read back with TYPE). Not tested: the Arc, AMD and NVIDIA lines (no such card in QEMU), guides 1 and 3 with real videos, the render script in melt, the volume filter in Shotcut.
+- About 180 h (guides and checks 70, music under speech 20, engine and render line 50, help, manual, lesson and docs 25, tests 15; 1.1 person-months). Running total about 249.5 person-months, 4.66 % of 5 350.
+
+## Round 38 of 25 December 2026: NeoFilm's own window (1092 and 1093, first part; the NeoFilm part of 728)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The window | Programs › NeoFilm or `FILM [<name>]`: clips, viewer, timeline in the dark Editing Room look | 640x400; the bin from DH0:Videos/ (MP4, MOV, MKV, WebM, AVI), DH0:Music/ (WAV) and DH0:Videos/titles/ (.ass); lengths read from the containers |
+| Cutting | Enter puts a clip on its track; S cuts, Del takes out, Space plays, Ctrl+U and Ctrl+R | pieces on V and A follow one another, a title has its place on T; whole copies for undo (8) |
+| Viewer | the clip and the time under the playhead, the title on the picture | the picture itself comes with the video engine (1097) |
+| Keep and export | Ctrl+S, Esc; Ctrl+E for Shotcut | `.neofilm` text project; `.mlt` (MLT XML 7, video and music playlists, a mix, the subtitles filter) and the titles joined in `.ass` at their places |
+| Look and level (1093) | `FILM LOOK SIMPLE ON\|OFF`, `FILM LEVEL QUICK\|FULL` | ENVARC:filmlook, ENVARC:filmlevel |
+| Help | F1 in the window, `MANUAL FILM`, `LEARN FILM`, `HELP FILM` | docs/manual/NEOFILM (SR+EN); F1 goes to the window (display's SELF_HELP) |
+
+- Where: `user/neodos/src/neofilm.rs` (new), `modes.rs` (`video_length`), `main.rs`, `progdocs.rs`, `user/display/src/main.rs` (menu, F1); docs ROADMAP 1092 and 1093, REAL-PC-TEST 4dj, manual/NEOFILM.
+- Tested in QEMU on the desk: a bin of a video, a title and a WAV; Enter three times, Tab, a cut at 5 s, the project kept with 5 pieces, F1 then Esc closing only the help, the title shown on the viewer, Ctrl+E writing `prvi.mlt` and `prvi.ass` (read back with TYPE). Not tested: opening the .mlt in Shotcut or melt (no Linux box here), real videos (QEMU's disk had made-up files; their length falls back to 10 s), the mouse.
+- About 280 h (window 120, project and export 60, bin and lengths 30, look and level 15, help, manual, lesson and docs 35, tests 20; 1.75 person-months). Running total about 248.4 person-months, 4.64 % of 5 350.
+
+## Round 37 of 25 December 2026: Arena 22's sound comes first (797)
+
+The owner: "Zvuk u Areni 22 neka dobije prioritet, ako nam je USB zvuk omogućen".
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The game first | the game's sound is never cut by a click of the desk | `hda::play_stereo` (kernel call 49) marks the sound as the game's for 1.5 s after each mix; `play` and `play_clip` (tunes, chimes, clips) then answer *a game has the sound now* |
+| USB sound | nothing to do | when a desk sound still plays, the game's mix goes to the USB card at once and replaces what waits in its queue (the queue has its own lock); before, the mix was refused as *busy* |
+| Where it shows | `GAMESOUND` says *The game comes first* | `GAMESOUND TEST` waits 1.6 s so Neo DOS's next sound is not held back |
+
+- Where: `fortress/src/hda.rs`, `user/neodos/src/gamesound.rs`; docs ROADMAP 797, REAL-PC-TEST 4di.
+- Tested: built for x86_64 and aarch64; local boot test with the new GAMESOUND line. The sound itself is not testable here (QEMU has no USB sound card like the WRX80's); 4di is for the owner's PC.
+- About 30 h (0.19 person-months). Running total about 246.6 person-months, 4.61 % of 5 350.
+
+## Round 36 of 25 December 2026: the Room's window draws the fast way (1255, second part), ROOM DRAW (1256, first part)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Fast window | the Room answers the arrows at once | the still room and one sprite per kind drawn when the window opens; each frame copied from them, with SSE2 where the processor has it |
+| Dirty rectangles | nothing to do | when the choice moves, only the box around the old and the new object goes to the window |
+| ROOM DRAW | `ROOM DRAW` says how the Room draws | `ROOM DRAW SOFT\|FAST\|SIMD\|AUTO` (SR `SOBA CRTAJ`), kept in ENVARC:roomdraw; GLES and Vulkan listed for 1259 |
+| Check | `BENCH ROOM` is `BENCH 25D` | *Fast picture same as the full one*: three choices, with and without SIMD, compared pixel by pixel with drawing everything; in the boot test |
+
+- Where: `user/neodos/src/room.rs` (`prepare`, `compose`, `spot`, `room_draw`, `fast_matches`), `user/neodos/src/main.rs` (`BENCH ROOM`); docs ROADMAP 1255 and 1256, REAL-PC-TEST 4dh.
+- Tested in QEMU: `BENCH ROOM` gives the same speeds as round 35 and *yes* on the check; `ROOM DRAW`, `ROOM DRAW SOFT`, `ROOM DRAW AUTO` saved and read back; the Room's window after Right, Right, Down shows the blue tile moved with nothing left behind (screenshot). Not tested on real hardware.
+- Not done: GLES and Vulkan (need the Arc driver, 1259), AVX2 (502), NEON.
+- About 130 h (fast window 40, dirty rectangles 20, ROOM DRAW 25, the check 20, BENCH ROOM 5, tests and docs 20; 0.81 person-months). Running total about 246.4 person-months, 4.61 % of 5 350.
+
+## Round 35 of 25 December 2026: the Room's SIMD path, first part (1255), with SSE for programs
+
+Arc 1 in the owner's order starts with the measured software path: the Room must be fast on the processor before the card takes over.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| SSE in programs | nothing to do; programs may use SSE2 | Fortress turns on CR4.OSFXSR and OSXMMEXCPT on every processor and keeps each thread's x87 and SSE registers with FXSAVE and FXRSTOR when it switches threads; `BENCH 25D` checks that xmm5 survives other tasks running |
+| SIMD sprite copy | the Room's objects are copied, not drawn | `neo_25dgui::blit_keyed`: four pixels at a time with SSE2 (inline assembly, since the programs are built without SSE), the see-through colour kept |
+| Impostors | `BENCH 25D` shows plain, fast and SIMD speeds | the still room drawn once and copied a frame at a time, each kind of object drawn once into a 48x44 sprite |
+| SIMD level | the line *SIMD on this processor* | CPUID and XGETBV; AVX2 shows as off until XSAVE (502) saves the wider registers |
+
+- Where: `fortress/src/sched.rs` and `arch/x86_64/{mod,paging,smp}.rs` (the registers kept, SSE turned on), `arch/aarch64/mod.rs` (a stub), `user/neo-25dgui/src/lib.rs` (`simd`, `blit_keyed`, a host test), `user/neodos/src/room.rs` (fast bench, the check); docs ROADMAP 1255, REAL-PC-TEST 4dg.
+- Measured in QEMU (TCG emulates SSE, so it shows no SIMD gain there): plain about 490 frames a second, impostors about 1 470 (3x), impostors with the SSE2 copy about 1 420. The Threadripper's numbers come with the owner's test.
+- Not done: AVX2 (needs XSAVE, 502), alpha and scaling with SIMD, dirty rectangles in the Room's window, NEON on ARM, the Room's window drawn through the fast path.
+- About 170 h (registers kept by the kernel 60, SSE2 copy 30, impostor bench 40, SIMD level 15, tests and docs 25; 1.06 person-months). Running total about 245.6 person-months, 4.59 % of 5 350.
+
+## Round 34 of 25 December 2026: Quill exports from the window, shows the headings, marks bold and links (194, 195, 197)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Export (197) | Ctrl+E, then P, E or H: PDF, EPUB or HTML beside the file | saves first, then the same `QUILL EXPORT` as Neo DOS |
+| Headings | Ctrl+O: a box of headings, arrows and Enter go there | lines starting with `#`, up to 16, indented by level |
+| Bold and link (195) | Ctrl+B, Ctrl+K around the selection | `**…**` and `[…]()` with the cursor where the next thing goes |
+
+- Where: `user/neodos/src/quillwin.rs`, `quillhelp.rs`; docs manual/QUILL, ROADMAP 194 to 197, REAL-PC-TEST 4df.
+- Tested in QEMU on the desk: Ctrl+O with two headings, Down and Enter; Shift+Left twice and Ctrl+B; Ctrl+E and P making `RAM:d.pdf` (1 018 bytes) and the note.
+- About 80 h (export 20, headings 30, bold and link 15, docs and tests 15; 0.5 person-months). Running total about 244.5 person-months, 4.57 % of 5 350.
+
+## Round 33 of 25 December 2026: Quill replaces, jumps by words, follows the mouse, is in the menu (194, window part)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Replace | in the find line Tab goes to *Replace with*; Enter replaces and finds the next; Ctrl+A replaces all | Latin letters in any case; replace all is one undo step |
+| Words | Ctrl+Left, Ctrl+Right | spaces and line ends are the word edges |
+| The mouse | a click puts the cursor there, Shift+click marks | wrapped rows mapped back to the byte under the click |
+| Menu | Programs › *Quill (write)* | `QUILL OPEN DH0:Documents/Beleska.md` |
+
+- Where: `user/neodos/src/quillwin.rs`, `quillhelp.rs`, `user/display/src/main.rs` (menu); docs manual/QUILL, ROADMAP 194 to 197, REAL-PC-TEST 4de.
+- Tested in QEMU on the desk: Ctrl+Right twice and Shift+Right, find ` i ` replaced with ` & ` by Ctrl+A in the whole line. Not tested here: the mouse in the window (the test script cannot click inside a window).
+- About 90 h (replace 35, words 10, mouse 25, menu, help and docs 20; 0.56 person-months). Running total about 244.0 person-months, 4.56 % of 5 350.
+
+## Round 32 of 25 December 2026: Quill selects, copies, undoes and finds (194, window part)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Select | Shift+arrows, Ctrl+A; typing replaces what is marked | an anchor and the cursor; with a selection the lines are shown as typed, so the marks keep their place |
+| Clipboard | Ctrl+C, Ctrl+X, Ctrl+V; with nothing marked Ctrl+C copies the line | the kernel's clipboard (HW_CLIP), the same one Neo DOS and the terminal use |
+| Undo and redo | Ctrl+U, Ctrl+R, six steps | whole copies in a ring of six; a run of typing or deleting is one step. Not Ctrl+Z or Ctrl+Y (the owner's rule: Z and Y change place between keyboards) |
+| Find | Ctrl+F, type, Enter for the next, Esc ends; Ctrl+G again | case-insensitive for Latin letters, from the cursor, then from the top |
+
+- Where: `user/neodos/src/quillwin.rs`, `clip.rs` (get and set for Quill), `quillhelp.rs` (reference); docs manual/QUILL, ROADMAP 194 to 197, REAL-PC-TEST 4dd.
+- Not done: replace, find in Cyrillic without case, word jumps (Ctrl+arrows), the mouse to place the cursor and select.
+- Tested in QEMU on the desk: Shift+Left three times marking *tri*, Ctrl+C, Home, Ctrl+V, *Copied.*, Ctrl+U *Undone.*, Ctrl+F *dv* Enter marking it, Esc ending the find line, Esc saving.
+- About 150 h (selection and drawing 40, clipboard 20, undo ring 40, find 30, docs and tests 20; 0.9 person-months). Running total about 243.4 person-months, 4.55 % of 5 350.
+
+## Round 31 of 25 December 2026: the Room (2.5D), first part (798), and BENCH 25D, stage 1 (1394)
+
+The 2.5D library (796) came from the Arena 22 work the same night; this round builds the owner's Room on it and measures the software renderer first, as he asked.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The Room (798) | View › Desk › *Room 2.5D*, `ROOM [<folder>]` (SR `SOBA`), `LOOK DESK ROOM`: files as objects in the Room from '85 (Galaksija, Pirot rug); arrows or a click choose, Enter opens, Backspace up, F back to Flat | neo-25dgui's `Iso`, `Depth` (far first) and `Picks` (click on an object) over the window canvas; a text opens in Quill's flat window and the Room comes back |
+| BENCH 25D, stage 1 (1394) | `BENCH 25D`: frames a second and ms a frame | the same Room with 24 objects drawn in memory by the software renderer for a quarter second; `BENCH 25D SAVE` keeps it in ENVARC:bench25d, the next run shows *Before* |
+| Help in the same round | `HELP ROOM`, `MANUAL ROOM`, `LEARN ROOM` | the Room's help page, chapter and three lesson steps |
+
+- Where: `user/neodos/src/room.rs` (new), `main.rs` (ROOM, LOOK DESK, BENCH 25D, MANUAL and LEARN ROOM, `place_dir`), `progdocs.rs`, `user/display/src/main.rs` (View › Desk › Room 2.5D); docs ROADMAP 798 and 1394, REAL-PC-TEST 4dc.
+- Measured in QEMU (TCG, no KVM): about 480 to 510 frames a second, 2 ms a frame, at 640x400 with 24 objects. The Threadripper's number comes with the owner's test.
+- Not done: the Room as the desk itself instead of a window, task desks (1248), positions kept in ENVARC:room/ (1251), the same keys check (1250), sound from the objects' side (797 is there, not wired), stage 2 and 3 of 1394, the SIMD path (1255).
+- Tested in QEMU on the desk: the Room with seven kinds of files, arrows and the chosen tile, Enter on a notebook opening Quill and coming back, F closing it, `LOOK DESK ROOM` on DH0:, `BENCH 25D SAVE` and *Before*.
+- About 240 h (Room scene and art 90, keys, clicks, folders and Quill 50, BENCH 25D 40, help, manual and lesson 25, tests and docs 35; 1.5 person-months). Running total about 242.5 person-months, 4.53 % of 5 350.
+
+## Round 30 of 25 December 2026: Quill's window, with its help, manual and lesson (194, 195, 733 to 737 Quill parts)
+
+Next in the owner's order is Quill to the max, with help and manual in the same round (the rule at the top of ROADMAP-1.0). The 2.5D Room waits for the Arena 22 work's library (796).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The writing window (194) | `QUILL OPEN <file>` (SR `PERO OTVORI`): type, Enter, arrows, Home, End, Backspace, Serbian letters; Ctrl+S saves, Esc saves and closes | the document in a 46 KiB buffer, UTF-8 cursor on letter starts, long lines wrap, the view follows the cursor, the wheel scrolls |
+| Marks only on the cursor's line (195) | headings blue and underlined, items with a bullet, quotes with a bar, bold and links in blue | the same line parser as the exports, drawn on the window canvas |
+| F1 in the window (733) | a box with the keys | the desk sends F1 as ESC O P to windows that show their own help (Quill first); others keep the Neo DOS page |
+| Help, manual, lesson (733, 734, 735, 737 Quill parts) | `HELP QUILL`, `MANUAL QUILL` (SR `PRIRUCNIK PERO`), `LEARN QUILL` (SR `UCI PERO`) | [manual/QUILL.md](manual/QUILL.md) and [QUILL.sr.md](manual/QUILL.sr.md); the lesson checks the practice file `RAM:vezba.md` |
+
+- Where: `user/neodos/src/quillwin.rs` and `quillhelp.rs` (new), `quill.rs` (OPEN), `progdocs.rs` (the Quill page), `main.rs` (MANUAL, LEARN), `user/display/src/main.rs` (F1 to the window); docs ROADMAP 194 to 197, REAL-PC-TEST 4db.
+- Not done: selection, copy and paste inside the window, undo, find and replace, the window staying open while Neo DOS goes on, tables and pictures in the view, the Markdown preview of HTML documents, 196 (WebKit view), 766, 1208, 793, 905.
+- Tested in QEMU on the desk: a Markdown file with a heading, a bold item and a link shown without marks; arrows, End, typing and Esc saving (*Saved*, words counted); F1 showing the box; `LEARN QUILL` refusing step 1 before the heading and passing it after; `MANUAL QUILL`, `HELP QUILL`.
+- About 210 h (window and editing 80, marks hidden 25, F1 path 20, manual chapter 30, lesson 30, help page 5, tests and docs 20; 1.3 person-months). Running total about 241.0 person-months, 4.50 % of 5 350.
+
+## Round 29 of 25 December 2026: the base for windows, Neo Kit objects in a real window (617 to 619)
+
+The owner's order after HDMI sound puts the base for windows before Quill. While the 2.5D library (796) comes from the Arena 22 work, this round gives Neo BOOPSI its first real window.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| A window from objects | `UI WINDOW Probni` shows the objects as a window: click, Tab, arrows, Enter, Esc or OK closes it | a pixel painter for `neo_ui::Paint` over the program's window canvas (Neo 8x16 font, page, ink, line, accent), the same layout as UI SHOW in pixel metrics; clicks go to `Ui::click`, keys to `Ui::key` (arrows from their escape sequences) |
+| About as a window (K37) | `ABOUT neodos WINDOW` (SR `OPROGRAMU neodos PROZOR`) | the same About objects, in a window |
+| Fix | `UI NEW button U redu` keeps *U redu* as its text | the Serbian *U* (in) counts only when a group's number follows |
+
+- Where: `user/neodos/src/ui.rs`, `drawer.rs` (one window per program), `user/neo-ui/src/lib.rs` (a button's label in the middle); docs ROADMAP 617 to 619, REAL-PC-TEST 4cz.
+- Not done: Wayland in the Linux box (632) and the Neo look for Linux programs (723 to 726) need the Linux box, which is not running yet; windows that stay open while Neo DOS goes on (now a window waits like a dialog); tabs and ToolBar by drag, button sets.
+- Tested: neo-ui host tests (15), Neo BASIC host tests (33); in QEMU on the desk the window with a check, a slider at 40 % and *U redu*, Tab and Space turning the check over, Tab Tab Enter closing it, `ABOUT neodos WINDOW` and Esc.
+- About 120 h (the pixel painter and event loop 70, About window 15, fix 5, tests and docs 30; 0.75 person-months). Running total about 239.7 person-months, 4.48 % of 5 350.
+
+## Round 28 of 25 December 2026: HDMI sound (1274, first part) and the sound output switch (1389, first part)
+
+The owner: *"Ako je moguc lak izbor izmedju ova tri podsevanja, kao switch"* (an easy choice between the three, as a switch), then *"HDMI zvuk dobija apsolutni prioritet"* (HDMI sound gets absolute priority) and *"ostavi mi i zvuk preko Line Out i FRONT na kucistu ako HDMI zvuk zakaze"* (keep line out and the front jack in case HDMI fails).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Which jack each USB setting reaches | `SOUND OUT` says speakers or headphones for each | the audio control descriptors: output terminals (speaker, headphones, line, digital) walked back through feature, selector, mixer and processing units to the streaming interface's terminal |
+| Moving without a restart | the sound moves to the chosen jack | Stop Endpoint, the old interface back to its quiet setting, the endpoint dropped, then the setting that reaches the choice started; done by the USB thread, which owns endpoint 0 |
+| HDMI from the Arc card (1274) | the monitor's speakers play by default; `neo.hdmi=off` leaves the card alone | before the HD Audio controllers: display power states off, power well 2 on, the audio pin buffer, the codec wake signal, each lit HDMI output's pixel clock (AUD_CFG) and presence (AUD_PIN_ELD_CP_VLD), as Linux's i915 audio component; then Intel's vendor verb shows every pin, digital pins with a monitor sort first, the converter's digital output, two channels and an audio InfoFrame |
+| HDMI fails | the USB card plays it | a play error on HD Audio is played again on the USB card; `SOUND OUT LINE|FRONT` always sends sound to USB |
+| The switch | Win+A: *Sound: HDMI*, *Sound: speakers*, *Sound: headphones*; kept after a restart | `SOUND OUT HDMI|LINE|FRONT|AUTO` (SR `ZVUK IZLAZ HDMI|ZVUČNICI|SLUŠALICE|SAMO`), HW 48, ENVARC:soundout |
+
+- Where: `fortress/src/hdmiaudio.rs` (new), `hda.rs` (digital pins, InfoFrame, routing), `fortress/src/usbaudio.rs` (outputs, choice, move, self-test), `usb.rs`, `syscall.rs`, `start_x86_64.rs`; `user/neo-rt` (HW_SOUND_OUT); `user/neodos/src/soundcards.rs`, `puma.rs`, `main.rs`; `user/display/src/main.rs` (three Quick panel rows); docs ROADMAP 1389, REAL-PC-TEST 4cy.
+- Not done: the ELD (the monitor's sound abilities, needs the display driver), other cards than Arc B-series (DG2/A-series, AMD, NVIDIA), refresh rates other than 60 Hz for the HDMI clock, switching by itself when headphones are plugged in (the bridge's jack sense), three buttons side by side on the Bar's sound icon (the Quick panel rows for now).
+- Tested: the kernel self-test with a two-jack board's descriptors (each setting to its own jack, the choice picks it); in QEMU with a USB sound device `SOUND OUT` and every word, HDMI's answer with no Intel card, the choice kept in ENVARC:; the kernel self-test of card ids, HDMI clocks and the InfoFrame. **Not tested:** HDMI on a real Arc card (QEMU emulates none) and the move between two real jacks (QEMU's USB sound has one), so 4cy rows 2 to 5 and 7 are the real check.
+- About 360 h (terminals and choice 80, the move 60, Neo DOS and Quick panel 40, Arc display audio 80, HDMI codec path and InfoFrame 50, routing and fallback 20, tests and docs 30; 2.25 person-months). Running total about 238.9 person-months, 4.47 % of 5 350.
+
+## Round 27 of 24 December 2026: one About window (K37) and the sound output switch in the plan (1389)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 618 (more) | K37: one About window for every program | `ABOUT <program>` (SR `OPROGRAMU`): name, version, what it is based on, licence, authors, manual, OK | built from neo-ui.library objects; the program's page in `progdocs.rs` feeds it |
+| 1389 (planned) | the sound output switch: HDMI, Speakers (line out), Headphones (front jack) | three buttons on the Bar's sound icon and in the Quick panel | Settings › Sound › Output, `SOUND OUT`; coded with 1274 next |
+
+- Where: `user/neodos/src/ui.rs`, `progdocs.rs`, `main.rs`; docs NEO-BOOPSI, ROADMAP (1389, SR+EN), REAL-PC-TEST 4cv, the planned updates lists.
+- Tested: in QEMU `ABOUT neodos`.
+- About 80 h (About window 60, step 1389 in the plan and docs 20; 0.5 person-months). Running total about 236.6 person-months, 4.42 % of 5 350.
+
+## Round 26 of 24 December 2026: more from MUI 4 and MUI 5 in Neo BOOPSI (617 to 619)
+
+Coded while CI checked round 25.
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 617 (first part) | K33, K34, K40: rows of lists and tabs | edit, add, remove, move and sort rows in Serbian order with a sort arrow | `Ui::set_row` and the rest; `UI ROW|ADD|REMOVE|MOVE|SORT` |
+| 618 (first part) | K35 lamp, K36 link | a lamp has a shape for each state; a link shows its address first | `state`, `label|address`, `Ui::link_address` |
+| 619 (first part) | K38 background work, K39 colour picker | `40 %` on the bar; a colour with its hex code, the Pirot kilim palette | `to_hsv`, `from_hsv`, `hex`, `KILIM`; `UI COLOUR`, `UI KILIM` |
+| 1328 (more) | `VERSION <library>` | `VERSION intuition.library` | its version, Amiga name, the programs carrying it; VER DOS and VER of a program as before |
+
+- Where: `user/neo-ui/src/lib.rs`, `user/neodos/src/ui.rs`, `libstat.rs`, `main.rs`; docs NEO-BOOPSI, REAL-PC-TEST 4cw.
+- Not done: dragging on the desk, column widths, K37 About window, K40 button sets, eyedropper and recent colours.
+- Tested: neo-ui host tests (15: rows and Serbian sort in both scripts, colours, lamp, link, process); in QEMU the list, colour picker, process and VERSION.
+- About 310 h (rows and sort 100, tabs 40, lamp and link 40, process 20, colours 60, VERSION 20, tests and docs 30; 1.9 person-months). Running total about 236.1 person-months, 4.41 % of 5 350.
+
+## Round 25 of 24 December 2026: Neo BASIC objects, the keyboard in Neo BOOPSI, Alt+Tab
+
+Coded while CI checked round 24 (the owner: *"Ako to ne primejujemo, primeni - verovatno ubrzava"*).
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1327 (second part) | Neo BASIC `NEWOBJECT`, `SETATTR`, `GETATTR`, `NOTIFY` through `Host::ui` and `Ui::call` | — | a program builds a window's objects and their notes; the same objects as `UI` |
+| 1327 (third part) | the keyboard's focus | Tab and Shift+Tab between buttons, sliders, checks, lists and tabs; arrows and Space work on the one in focus | `Ui::key`, `UI KEY` (SR `UI TASTER`); disabled objects and texts are passed over |
+| 1357 (more) | Alt+Tab | the next window, as Win+Tab | neo-keys types Tab with the Win bit; Alt+Shift still switches the layout |
+
+- Where: `user/neo-ui/src/lib.rs` (Key, focus, call), `user/neo-basic/src/lib.rs` (words, `Host::ui`, `UI_*`), `user/neodos/src/ui.rs` and `basic.rs`, `user/neo-keys/src/lib.rs`; docs NEO-BOOPSI, COMING-FROM, FEATURES, REAL-PC-TEST 4ct.
+- Not done: Alt+Tab in the order of last use and a list with pictures (eye candy E25), the desk's own Neo BOOPSI windows.
+- Tested: host tests (neo-ui 13, neo-basic with a window, neo-keys Alt+Tab); in QEMU `UI KEY` and a Neo BASIC line drawing a slider. Alt+Tab on the desk is checked by the host test of neo-keys and by the kernel's Win+Tab path, not yet on a real PC.
+- About 180 h (BASIC words 60, focus and keys 60, the call 20, Alt+Tab 15, tests and docs 25; 1.1 person-months). Running total about 234.2 person-months, 4.38 % of 5 350.
+
+## Round 24 of 24 December 2026: Neo BOOPSI and OPENLIBRARY (2 steps, first parts)
+
+The owner chose the large Neo Kit steps over small rounds (card, 24 December 2026), since the 2.5D desk stands on them.
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1327 | Neo BOOPSI (first part) | — (programs use it) | new `neo-ui.library` (alias intuition.library): 12 public classes with Amiga aliases (K33 to K40 as `list`, `tabs`, `lamp`, `link`, `about`, `process`, `colorpicker`), typed attributes, notes in one line (a change that changes nothing does not notify again, so two-way ties do not loop), layout in groups by weight from each object's smallest size (letters, not bytes, so Cyrillic counts right), hit and click, drawing through `Paint`; no allocation; `CLASSES` (SR `KLASE`) and `UI NEW|TEXT|SET|GET|NOTIFY|CLICK|SHOW|LIST|CLEAR` in Neo DOS |
+| 1328 | Real libraries (first part, without a Fortress loader) | `LIBSTAT` shows the opened libraries | `OPENLIBRARY <name> [<version>]` (SR `OTVORIBIBLIOTEKU`) with Amiga names and a lowest version; the `extern "C"` layer `neo_ui::abi` (`neoui_new`, `neoui_set`, `neoui_get`, `neoui_notify`, `neoui_set_text`, `neoui_version`) that the shared `.library` keeps after Genode |
+
+- Where: `user/neo-ui/` (new), `user/neodos/src/ui.rs` (new), `libstat.rs`, `main.rs`; `scripts/make-bootfs.sh` (LIBSTAT lists neo-ui); `.github/workflows/boot.yml` (host tests); `docs/NEO-BOOPSI(.sr).md` section 6 with the bus timetable as the SDK example.
+- Not done: Neo BOOPSI windows drawn by the desk, keyboard focus and Tab, Neo BASIC keywords `NEWOBJECT` and the rest (today through `DOS`), the shared `.library` files (after Genode, as decided on 11 December 2026).
+- Tested: 11 host tests in neo-ui (classes, range, notes, two-way, fixed and opposite values, Cyrillic width, weights, click, pool, letters, the C layer); in QEMU the bus timetable with `UI SHOW`, the Cyrillic label, OPENLIBRARY with an alias, a too new version and LIBSTAT.
+- About 350 h (1327 260, 1328 60, tests and docs 30; 2.2 person-months). Running total about 233.1 person-months, 4.36 % of 5 350.
+
+## Round 23 of 24 December 2026: the rest of coming over from Windows (3 steps, second parts)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1353 | Program tips from Windows | `COMEOVER WINDOWS` (with `PRETEND` too) lists the programs it finds in Program Files and Program Files (x86), with the Neo program and the command to try | 16 programs in a table in `comeover.rs` (Office, LibreOffice, Firefox, Chrome, Brave, VLC, 7-Zip, WinRAR, Notepad++, Audacity, Winamp, GIMP, Inkscape, Adobe, Steam, OBS); each shown once |
+| 1354 | A bilingual first page | `STARTER` (SR `POCETAK`) opens in Serbian Latin, Serbian Cyrillic and English at once | question 1 takes sr, cyr, en or both |
+| 1358 | Bright Pane dark | `BRIGHT DARK ON|OFF` (SR `SVETLO TAMNO UKLJ|ISKLJ`) | ENVARC:brightdark, the desk's LOOK_FX 12; dark panels, a dark glass title, a light blue accent |
+
+- Where: `user/neodos/src/comeover.rs`, `bridges.rs`, `looks.rs`, `main.rs`; `user/display/src/main.rs`; `user/neo-rt/src/lib.rs`.
+- Not done: the Neo program names in the tips in Serbian; the centred start button of Bright Pane; the switch keys Windows used (Neo keeps Alt+Shift).
+- Tested in QEMU: COMEOVER WINDOWS PRETEND with Firefox and 7-Zip folders on a FAT32 stick, STARTER's first lines, BRIGHT DARK ON (picture).
+- About 95 h (1353 30, 1354 15, 1358 35, tests and docs 15; 0.6 person-months). Running total about 230.9 person-months, 4.32 % of 5 350.
+
+## Round 22 of 24 December 2026: the keyboards from Windows, a smaller BOOT: (2 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1354 | The keyboards Windows had (first part) | `KEYMAP FROM WINDOWS` (SR `TASTATURA SA WINDOWSA`), also at the end of `WIZARD WINDOWS` | `PRETEND`, `USER <name>`, `FROM <volume>`; the layout numbers of the person's registry file (NTUSER.DAT, *Preload*) found as text, Serbian Latin and Cyrillic, English, Croatian, Slovenian and Macedonian mapped to the Neo layouts; Alt+Shift switches as in Windows |
+| 401 to 404 | Neo Zen: BOOT: packed | — (BOOT: on the stick is half the size) | Neo DOS and the desk lie in BOOT: as `bin/<name>.z` (a length, then raw deflate, neo-zip.library's inflate now also in Fortress); they show under their own names, are unpacked once on first use, and SYSCHECK checks the unpacked files; BOOT: 2540 → 1300 KiB, so the Zen limit of 2560 KiB has room for the rounds to come |
+
+- Where: `user/neodos/src/comeover.rs`, `guide.rs`, `main.rs`; `fortress/src/bootfs.rs`, `syscall.rs`, `program_tests.rs`, `fortress/Cargo.toml`; `scripts/make-bootfs.sh`, `scripts/test-boot-x86_64.sh`.
+- Not done: the bilingual first page of first start (*Srpski · Српски · English*); the switch keys Windows used (Alt+Shift or Ctrl+Shift, the registry's *Toggle*), Neo keeps Alt+Shift; reading the registry as a tree (here the numbers are looked for as text).
+- Tested in QEMU: KEYMAP FROM WINDOWS and PRETEND on a stick with a registry file holding Serbian Latin and Cyrillic; SYSCHECK whole with the packed files, DIR BOOT:bin/ shows the full sizes. Start in QEMU about 0.4 s slower (unpacking 2.3 MB without a real processor's speed; well inside the speed budget). Not tested: a real NTUSER.DAT.
+- About 125 h (1354 45, Zen packing 60, tests and docs 20; 0.8 person-months). Running total about 230.3 person-months, 4.30 % of 5 350.
+
+## Round 21 of 24 December 2026: coming over from Windows (3 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1353 | Coming over from Windows (first part) | `COMEOVER WINDOWS` (SR `PRELAZAK WINDOWS`), or the guide `WIZARD WINDOWS` (SR `VODIC PRELAZAK`) | `PRETEND` (SR `PROBA`) the plan only, `USER <name>`, `FROM DH1|USB0|USB1`; Documents, Pictures, Music, Videos and Desktop copied into DH0:work/windows/ (never moved, a file already there is left alone), old .txt and .srt in CP1250, CP1251 or YUSCII turned into UTF-8, Chrome, Edge and Brave bookmarks into BOOKMARKS, a report in comeover.txt; the kernel lists one directory of a mounted volume (HW 47), so the NTFS walk reaches `Users/<name>/Documents/` on a full Windows disk |
+| 1094 | Guides for NeoFilm (first one) | `WIZARD TITLE` (SR `VODIC NASLOV`) | five kinds of Serbian title, the text, the plan, then `VIDEO TITLE`; `ANSWERS=` and `SAVE=` as every guide |
+| 1358 | Bright Pane look (first part) | Neo menu › Look › *Bright Pane* (SR *Svetlo okno*) | `SETENV SAVE look bright`; flat light panels, rounded corners, a light glass title, the blue accent; look 28 in neo-look.library, after Starke in Win+L |
+
+- Where: `user/neodos/src/comeover.rs` (new), `guide.rs`, `main.rs`; `fortress/src/ntfs.rs` (`list_dir`), `mounts.rs` (`list_under`), `syscall.rs`; `user/neo-rt/src/lib.rs` (`HW_LIST_UNDER`); `user/neo-look/src/lib.rs`, `user/display/src/main.rs`.
+- Fixed on the way: `SETENV SAVE look <word>` named every look after Starke as *Neo Silver*, because Neo DOS's list of look names stopped at 28.
+- Not done: the keyboards Windows had (1354, needs reading the registry); program tips per installed Windows program (now the INSTEAD line); a window with a progress bar (with the Neo Kit window); the other two NeoFilm guides (cut the boring part, music under speech) wait for NeoFilm itself; a dark Bright Pane and the centred start button.
+- Tested in QEMU: COMEOVER WINDOWS on an NTFS disk on SATA (made with mkntfs and ntfs-3g, with a CP1250 file in a sub folder and Chrome bookmarks) and on a FAT32 USB stick: PRETEND, the copy, the CP1250 text read back as UTF-8, the bookmarks, a second run with *already there*; both guides with expert answers and `ANSWERS=`; the Bright Pane look (picture). Not tested: a real Windows 10 or 11 disk, junctions such as *My Music*, a disk with thousands of files.
+- About 215 h (1353 120, 1094 25, 1358 45, tests and docs 25; 1.34 person-months). Running total about 229.5 person-months, 4.29 % of 5 350.
+
+## Round 20 of 24 December 2026: the clock, the timer and a familiar layout (3 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1348 | A small month from the clock | a click on the Bar's time | `CAL`, `CAL 2027`, `CAL 2027-05`, week numbers, holidays `*`, `CAL SLAVA <dd.mm> <name>` (ENVARC:slava) |
+| 996 | Timer and stopwatch (the Clock part) | `TIMER 5` (SR `TAJMER`), `STOPWATCH` (SR `STOPERICA`) | `TIMER 1:30`, `90s`, `1h`, `OFF`; the desk keeps the time (desk tag 49, op 9), a notification and Dijana when it is up; `STOPWATCH LAP` |
+| 1357 | Two layouts | `LAYOUT WINDOWS`, `LAYOUT CLASSIC` (SR `RASPORED`) | ENVARC:layout; the menu bar on or off at once, the Neo button as the start; Alt+F4 closes the window in front in both (neo-keys `CLOSE_TAP`, a host test) |
+
+- Where: `user/neodos/src/calendar.rs`, `simpler.rs`, `main.rs`; `user/display/src/main.rs` (clock click, timer, Alt+F4); `user/neo-keys/src/lib.rs`; `fortress/src/input.rs`.
+- Not done: the small month as its own window over the Bar (with the Neo Kit window); name days (907); the analogue dial, gauge and VU meter; a chime when the timer is up; menus inside each window and a centred start button for the Windows layout.
+- Tested in QEMU: CAL for a month and a year with the slava, TIMER 0:05 (the notification and Dijana), STOPWATCH, LAYOUT WINDOWS with Alt+F4 closing the welcome window (picture), the clock click. Host test for Alt+F4 in neo-keys.
+- About 210 h (1348 55, 996 60, 1357 70, tests and docs 25; 1.3 person-months). Running total about 228.2 person-months, 4.27 % of 5 350.
+
+## Round 19 of 24 December 2026: one switch for simple, titles in Serbian (4 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1118 | One switch for a simple Neo | `SIMPLE ON` (SR `JEDNOSTAVNO`) | Expert off, effects Calm, plain HELP the short list; `SIMPLE OFF` puts back what was there; `SIMPLE <program> ON|OFF`, ENVARC:simple_<program> |
+| 1096 | Serbian title pack | `VIDEO TITLES`, `VIDEO TITLE slava <text>` (SR `VIDEO NASLOV`) | Slava, Wedding, Graduation, School show, 1980s news; an `.ass` file in DH0:Videos/titles/ for FFmpeg, mpv and NeoFilm |
+| 1270 | Try a driver, go back | `DRIVERS TRY <id> NATIVE|LINUX`, `DRIVERS BACK <id>` | ENVARC:drv_<id> and drvold_<id>, the device's test runs at once (MOUNT, NET, SOUND, USB, GFX), the choice shown in DRIVERS MAP |
+| 1265 | SATA: NCQ and disks plugged in later | `MOUNT` says *NCQ, 32 deep*; `MOUNT RESCAN` (SR `MOUNT PONOVO`) | IDENTIFY words 75 and 76 with the controller's SNCQ bit; a pulled-out disk is marked and its reads say so; a new disk on the same port gets its old SATAn name |
+
+- Where: `user/neodos/src/simpler.rs` (new), `install.rs`, `main.rs`; `fortress/src/ahci.rs`, `mounts.rs`.
+- Fixed on the way: NET's DHCP waited by counting port writes, which QEMU does far faster than a microsecond, so the five tries ended in about a second and the e1000 test failed now and then (CI and the local boot test); it now waits by the clock. The heap self-test runs a second time before it reports a failure: on the USB boot a small block taken during the test left the free space in one more piece (about one boot in ten). BOOT: had grown to 2660 KiB, over the Zen limit of 2560 (CI on PR #317): the tester's task lists go into BOOT: packed (raw deflate, 75 KB instead of 190) and TESTER unpacks them, and Neo BASIC's machine is made on first use instead of lying in the file as 57 KB of data (it is made on the stack, so a program's stack grows from 64 to 128 KiB); BOOT: is 2510 KiB. Building each program as one code unit was tried first: it saved 100 KB but inlined so much into Neo DOS that its stack ran out on `JPEG … TO`, so it was dropped.
+- Not done: the Simple look of `neo-ui.library` that programs draw (with the Neo Kit window); queued SATA reads (NCQ is only reported); the kernel does not switch drivers yet (no Linux domain, 1263); the titles' moving styles.
+- Tested in QEMU: SIMPLE ON, HELP, SIMPLE OFF and per program; VIDEO TITLES and two titles, the file read back; DRIVERS TRY, MAP and BACK on the AHCI controller, MOUNT run as the test; MOUNT with a SATA disk (*NCQ, 32 deep*) and MOUNT RESCAN. Not tested: a disk plugged in while Neo runs (QEMU cannot do it on AHCI), the title in a real player.
+- About 225 h (1118 50, 1096 45, 1270 45, 1265 60, tests and docs 25; 1.4 person-months). Running total about 226.9 person-months, 4.24 % of 5 350.
+
+## Round 18 of 24 December 2026: fewer steps between you and the work (4 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1232 | Quill writes without saving | `QUILL WRITE <text>` | DH0:Documents/, the name from the first line, `QUILL TITLE`, `QUILL LAST`, ENVARC:quilllast (SR `PERO PISI`) |
+| 992 | The gear tab | a click on the small gear at a window's bottom right | `PREFS HERE <program>`, Win+comma |
+| 1203 | The front row of a program's actions | `LUX <program>` shows *In front* and *More* | `PIN`, `UNPIN <program> <action>|ALL`, ENVARC:pin<program> (SR `ZAKACI`, `OTKACI`) |
+| 1261 | FX TEST | `FX TEST` (or `EFFECTS TEST`) | ten full frames per profile, ms per frame in a notification and in Neo DOS |
+
+- Where: `user/neodos/src/quillnow.rs` (new), `quill.rs`, `libapis.rs`, `main.rs`; `user/display/src/main.rs` (gear tab, FX TEST), `notes.rs`.
+- Not done: Quill's own window (with the Neo Kit window), the tearing meter (needs a graphics driver), the front row in program windows (with the Neo Kit window).
+- Tested in QEMU: QUILL WRITE, TITLE and LAST with Serbian letters in the name, the gear tab on Neo DOS's window by mouse, PIN and UNPIN, FX TEST (800x600: Off 22, Calm 27, Full 27 ms per frame).
+- About 200 h (1232 50, 992 35, 1203 40, 1261 45, tests and docs 30; 1.25 person-months). Running total about 225.5 person-months, 4.22 % of 5 350.
+
+## Round 17 of 24 December 2026: the tester works inside Neo (7 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 689b | USB sound: the webcam's microphone is not the sound card | (by itself) | a microphone-only device is passed by; Address Device waits three seconds behind a hub |
+| 898b | A screen picture from the menu | View › Screen picture › *Take a picture now*, *Record video / stop* | call 47 op 7 for the desk; taken after the menu closes |
+| 1236 | The picture in the corner | six seconds, *To stick* and *Send to…* | `GRAB TO`, `SENDTO` |
+| 691c | The whole Word list on the tester's desk | `TESTER TASKS` by 20 | 1024 tasks, the Word numbers and `[S-174 4cd/1]` tags; `tasks.py` beside the Word generator |
+| 790b | Menus in columns fit | (by itself) | both languages cut to the column; the font gains › … – |
+| 1303 | Each program's drawer (1.1, coded early) | `PROGDATA` | `PROGDATA:`, `PROGDATA <program>`, `EXPORT`, `REMOVE` (SR `FIOKE`) |
+| 1310 | The glance screen (1.1, coded early) | `SAVER GLANCE` | dark, the time, the date and new notifications in dim grey, moved every minute |
+
+- Where: `fortress/src/usb.rs`, `usbaudio.rs`, `xhci.rs` (USB sound), `fortress/src/grab.rs` and `syscall.rs` (the menu's picture), `user/display/src/thumb.rs` (new), `savers.rs`, `notes.rs`, `main.rs`, `user/neo-gfx/src/font.rs` with `scripts/make-font.py`, `user/neodos/src/tester.rs`, `progdata.rs` (new), `looks.rs`, `keeper.rs`, `main.rs`.
+- Fixed on the way: since round 16 `CUVAR` went to the Enforcer only, so the Serbian `CUVAR STARS` (the screen saver) no longer worked; a saver's word, a number or TEST now means the saver. The View menu at 800x600 with both languages ran into its neighbour column.
+- Not done: *Mark* in the corner (crop, arrow, box, blur, text: with the Neo Kit window); the programs do not use their PROGDATA: drawers yet; the glance screen's icons for mail and chat.
+- Tested in QEMU: the View menu (picture and recording by mouse, the picture has no menu in it), the corner and *Send to…*, TESTER with 633 tasks (TASKS by 20, GO, EXPORT 100 KB), PROGDATA with EXPORT and REMOVE, SAVER GLANCE with two notifications, CUVAR both ways, USB sound behind a hub. Not tested: a real stick, the WRX80's sound.
+- About 200 h for 1.0 (689b 40, 898b 20, 1236 45, 691c 45, 790b 20, CUVAR 5, tests and docs 25; 1.25 person-months), plus 85 h of 1.1 coded early (1303 50, 1310 35), not counted. Running total about 224.3 person-months, 4.19 % of 5 350.
+
+## Round 16 of 24 December 2026: guards for testers, keepers for every day (20 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1174 | Bedem (Mungwall) for the kernel heap | start menu › *debug*, then `BEDEM` | walls of `$BEDABEDA` in front and behind every block, `$ABADCAFE` new, `$DEADBEEF` freed; `neo.mungwall`; the self-test boot runs with it |
+| 1173 | Enforcer mode | `ENFORCER ON` | `TINY`, `SMALL`, `FULL`, `DATESTAMP`, `QUIET`; the hit line in RAM:hits.log and on the screen (SR `CUVAR`) |
+| 1176 | FINDHIT | `FINDHIT` after a stop | `FINDHIT <address> [<program>]`: the ELF segment and offset, the function when the program has symbols (SR `NADJI`) |
+| 1239 | Play a folder, the place kept | `PLAY <folder>` | `PLAY <folder> FROM <n>`; ENVARC:playplace; stops and keeps the place when there is no sound (SR `PUSTI`) |
+| 1304 | Keep my work by itself | `AUTOSAVE` | `AUTOSAVE ON|OFF <program>`, `AUTOSAVE EVERY <seconds>` (Neo DOS through STATE AUTO) |
+| 1204 | The five-card first tour, Serbian first | `TOUR CARDS` | `TOUR` on the desk (SR `TOUR KARTICE`) |
+| 1319 | Missing strings | `LOCALECHECK` | `LOCALECHECK sr|en`: the tester's tasks and the guide catalogs in both languages |
+| 1238 | Downloads go where they belong | `DOWNLOADS` | `DOWNLOADS DO` moves them to Documents, Pictures, Music, Videos, Archives (SR `PREUZIMANJA`) |
+| 1212 | Fix my computer in the Neo menu | Neo › *Fix my computer* | runs FIXIT |
+| 1314 | Privacy in the Quick panel | Win+A › *Privacy* | `QUICK PRIVACY ON|OFF` |
+| 1225 | Quiet in the Quick panel | Win+A › *Quiet* | `QUIET TOGGLE` |
+| 1223 | Expert per program | `EXPERT ON quill` | ENVARC:expert<program>, the profile switch stays |
+| 1311 | The contrast check in LOOK PHOTO | (by itself) | the accent darkened until 3:1 against the page (WCAG 2) |
+| 1338 | Markdown to a web page | `CONVERT <file.md> TO HTML` | headings, lists, quotes, bold, italic, code, links |
+| 1226 | The text bar in DOWNLOADS DO | (by itself) | the same bar as ANYWHERE PACK |
+| 1214 | A backup reminder at the start | one line when the last backup is a week old | `SETENV SAVE backupremind off` |
+| 1302 | The memory guard on the Bar | a calm note on the Bar too | `MEMGUARD <1..50>` |
+| 1178 | The hit rules in the report | `TESTER REPORT` | *Zero hits rule* and *Heap walls (Bedem)* lines |
+| 1177 | Hits on the disk | `TYPE DH0:system/hits.log` | the last 7000 bytes kept across restarts |
+| 1213 | Search by date | `FIND ALL new:7` | with `type:`, `size>`, `in:` (SR `novo:`) |
+
+- Where: `fortress/src/mem/heap.rs` (Bedem), `fortress/src/start_x86_64.rs` (neo.mungwall and its self-test), `scripts/make-usb-image.sh` (the debug entry), `user/neodos/src/keeper.rs` (new), `steady.rs`, `usable.rs`, `modes.rs`, `jpeg.rs`, `tester.rs`, `talas.rs`, `puma.rs`, `user/display/src/main.rs` (Neo menu, Quick panel).
+- Fixed on the way: Neo DOS itself stopped on `LAWBREAKER` while this round was being written: PLAY's list of files had made the command function's stack frame larger than the stack allows on a nested command; the list now lives in its own function (`#[inline(never)]`). DOWNLOADS found only `Downloads/` with a capital D. From the owner's WRX80 photos (build 91a569e): USB sound took the webcam 1d6c:a586 (its microphone is USB Audio Class too, with no output) for the board's sound and gave up with *no stereo PCM output setting*; a microphone-only device is now passed by and the search goes on, and Address Device may take three seconds (one device behind a hub gave no answer in one second).
+- Not done: Bedem on ARM; double frees and wrong sizes named by Bedem (the walls catch writes past a block only); the Enforcer's QUIET for the Bar and the Caps Lock blink; file and line in FINDHIT (needs symbol files, neo-debug.library); PLAY for MP3, OGG and FLAC and the place inside a file; autosave in Quill, Notes and the rest (they need their windows); the five cards on the desk; LOCALECHECK for Italian and the CI gate; Voyager's downloads (no browser yet); the per-program Expert in menus; the Quick panel's switches showing their state.
+- Tested in QEMU: the self-test boot with `neo.mungwall` (all kernel self-tests pass with the walls, the deliberate write caught), BEDEM without it, ENFORCER ON FULL DATESTAMP with LAWBREAKER and HITS, FINDHIT on the hit and on an address, TOUR CARDS, LOCALECHECK sr and en, AUTOSAVE and EVERY 120, EXPERT ON quill, QUIET TOGGLE twice, CONVERT .md TO HTML (a heading, a list, bold, italic, a link), PLAY on SAMPLES: (no sound card in QEMU: it stops and keeps the place), FIND ALL new:1 with in: and type:, DOWNLOADS and DO. Not tested: the Quick panel's two new switches and the Neo menu entry by mouse, the backup reminder, the memory note on the Bar, LOOK PHOTO's contrast on a real photo, PLAY with a sound card.
+- About 535 h (1174 90, 1173 40, 1176 60, 1239 35, 1304 25, 1204 20, 1319 25, 1238 30, 1212 5, 1314 10, 1225 10, 1223 15, 1311 15, 1338 35, 1226 5, 1214 15, 1302 10, 1178 10, 1177 15, 1213 15, help, tests and docs 50; about 3.3 person-months). Running total about 223.0 person-months, 4.2 % of 5 350.
+
+## Round 15 of 24 December 2026: steady and simple (20 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 976 | `.neoapp` packages with the source inside | `ANYWHERE PACK <folder> <name>.neoapp`, `LOOK INSIDE <package>` | `ANYWHERE INFO`, `ANYWHERE RUN`; manifest.txt with name, main, made (SR `SVUDA`, `LOOK UNUTRA`) |
+| 1201 | No dead end: an error names the next step | (nothing to type) | *What now? WHATNOW says the next step* after every error |
+| 1202 | Undo you can see | `RENAME a b` says *UNDO or Win+U brings the old name back* | `UNDO`, `REDO` |
+| 1230 | Expert beyond Neo programs: a short help | `HELP SHORT` (twelve commands) | `HELP FULL`, `EXPERT ON` (SR `HELP KRATKO`, `STRUCNO`) |
+| 1217 | One switch for expert options | `EXPERT ON` | `PREFS` then shows the advanced rows; ENVARC:expert |
+| 1212 | *Fix my computer* | `FIXIT` | SYSCHECK, FSCHECK, the last stop, the restore point; `GURU`, `RESTOREPOINT` (SR `POPRAVI`) |
+| 1213 | Search filters | `FIND ALL type:picture` | `size>1mb`, `in:DH0:`, with or without a word (SR `vrsta:`, `velicina>`, `u:`) |
+| 1302 | Low memory guard | a calm card under 10 % free | `MEMGUARD <1..50>`, `MEMGUARD OFF`; at most once in ten minutes |
+| 1307 | Count the clicks | docs/CLICKS (20 tasks, three clicks each) | the Neo DOS line for each task |
+| 1177 | Where hits go | `HITS` | RAM:hits.log, the same hit counts once; `HITS CLEAR` (SR `POGOCI`) |
+| 1178 | Hits on the Tester's desk | `TESTER REPORT` | the *Hits this session* line in neo-bug-report.md |
+| 1175 | LawBreaker | `LAWBREAKER` | the known hit runs, Fortress stops it, HITS shows it (SR `PREKRSILAC`) |
+| 1314 | Privacy switch | `PRIVACY ON` | GRAB, RECORD and CAMERA refused; microphone and location with their drivers (SR `PRIVATNOST`) |
+| 1211 | One click to a look | `LOOK PICK` (Neo, Classic, Simple) | `LOOK TRY`, `THEME CENTRAL`, `LOOK PHOTO` underneath (SR `LOOK BIRAJ`) |
+| 1214 | Backup status | `BACKUP STATUS` | the newest .timetrip on every volume (SR `BACKUP STANJE`) |
+| 1244 | The keys of the desk | `KEYS` | `KEYS FROM <system>` for newcomers (SR `TASTERI`) |
+| 1226 | One way to show waiting | a text bar with the file's name | the same bar for other long jobs, next |
+| 1338 | *Convert to…* for a file | `CONVERT <file>` lists the targets | `CONVERT <file> TO CYR|LAT|TSV|CSV|TXT`; DOCX, ODT and PDF with Quill |
+| 1311 | A look from your own photo | `LOOK PHOTO <picture.jpg>` | ten colours to Theme Central (DH0:central.theme) (SR `LOOK FOTO`) |
+| 1200 | First start in under two minutes | `STARTER` says how long it took | the aim is under two minutes |
+
+- Where: `user/neodos/src/steady.rs` (new), hooks in `main.rs` (hits after a stop, the memory guard, the next-step line, PRIVACY, BACKUP STATUS, KEYS, HELP SHORT and FULL, LOOK INSIDE, PICK and PHOTO, PREFS with EXPERT), `usable.rs` (the undo note, FIND ALL filters), `modes.rs` (CONVERT targets), `jpeg.rs` (LOOK PHOTO), `tester.rs` (hits in the report), `bridges.rs` (STARTER's time), `docs/CLICKS(.sr).md`.
+- Fixed on the way: `KEYS FROM amiga` showed Serbian words in English (*desni taster: meni*, *QL izgled*) and its header lost its column width.
+- Not done: the *Fix my computer* entry in the boot menu and Neo menu; the memory guard's signal to programs and *Close* button on the card; hits on the Bar and a Caps Lock blink; LawBreaker's other three known hits; the privacy switch in the Quick panel and in the drivers; three big previews in Prefs › Look; the hourly backup on by itself; holding the Win key for the keys of the open program; the progress widget in neo-ui.library; *Convert to…* in right-click menus and for DOCX, ODT and PDF; the colour check for contrast in LOOK PHOTO; Dijana's five welcome pages; the CI check for menu depth.
+- Tested in QEMU: HELP SHORT, EXPERT ON and PREFS, MEMGUARD, PRIVACY ON with GRAB and OFF, KEYS, BACKUP STATUS with none, LOOK PICK, HITS, LAWBREAKER then HITS, FIXIT, CONVERT for .txt, .csv and .doc, FIND ALL type:text, size>1mb and in:DH0:, RENAME with the undo note and UNDO, ANYWHERE PACK, INFO and RUN without a main, LOOK INSIDE, TESTER REPORT, the next-step line after an error. Not tested: LOOK PHOTO on a real photo, the memory guard's card at low memory, STARTER's time, CAMERA with privacy on, the clicks on the desk.
+- About 705 h (976 80, 1201 20, 1202 15, 1230 25, 1217 30, 1212 40, 1213 50, 1302 40, 1307 15, 1177 40, 1178 15, 1175 25, 1314 40, 1211 30, 1214 30, 1244 20, 1226 25, 1338 30, 1311 60, 1200 15, help, tests and docs 60; about 4.4 person-months). Running total about 219.7 person-months, 4.1 % of 5 350.
+
+## Round 14 of 24 December 2026: every day made easier (20 steps, 4 % of 1.0)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1224 | One slider for text size and contrast | `EASIER 1..5` | `ACCESS TEXT`, `SCALE`, `CONTRAST` one by one (SR `LAKSE`) |
+| 1225 | One *Quiet* switch: sounds, motion and notifications | `QUIET ON`, `QUIET OFF` puts everything back | `SOUNDSET`, `ACCESS MOTION`, `FOCUS` alone (SR `TISINA`) |
+| 1229 | A look tried before it is kept | `LOOK TRY starke`, `LOOK KEEP` or `LOOK BACK` | a restart without KEEP brings the old look back |
+| 1233 | *Continue*: the recent work | `CONTINUE`, `CONTINUE 2` | DH0:system/recent.list, the last ten files of TYPE, SHEET, TABLE, TALAS, VIDEO, GPX, BASIC, OPEN (SR `NASTAVI`) |
+| 1234 | One *Send to…* for a file | `SENDTO <file>` lists the places | `SHELF`, `USB`, `DH0`, `LETTER`, `MAIL <address>`, `PRINTER` (SR `POSALJIU`) |
+| 1235 | Quick actions for the chosen files, by their type | `ACTIONS DH0:*.txt` | `ACTIONS <pattern> <n>` does one for each file, or one ZIP for all (SR `RADNJE`) |
+| 1237 | Plain paste | `CLIPS PLAIN` | strips HTML tags and entities, Markdown stars and hashes, curly quotes, hard spaces (SR `ISECCI OBICNO`) |
+| 1240 | New photos in one go | `PHOTOS IMPORT` (from USB0:DCIM/) | `PHOTOS IMPORT <folder>`; DH0:Photos/<year-month>/, the ones there skipped (SR `SLIKE UVEZI`) |
+| 1241 | Subtitles beside a video | `SUBTITLES <video>` | `SUBTITLES <file.srt>` counts the cues and shows the first lines; language from the name (SR `TITLOVI`) |
+| 1059 | Files carry attributes, queries find them | `ATTR <file> author=Vojin` | `QUERY author=voj`, `ATTR <file> DEL <key>`; DH0:system/attrs.list (SR `OSOBINE`, `UPIT`) |
+| 1061 | Each file type names its program | `OPEN <file>` | `OPENWITH .csv sheet`, `OPENWITH LIST`, `OPENWITH .csv DEFAULT` (SR `OTVORI`, `OTVORISA`) |
+| 1243 | Neo DOS for every day: the history kept across restarts, Ctrl+R | arrows and Ctrl+R after a restart | DH0:system/history.list (16 lines) |
+| 1266 | The driver map | `DRIVERS MAP` | Neo's own, the Linux domain (1263) or none yet, per device |
+| 1205 | Start speed on your own PC | `SPEED HISTORY` | DH0:system/speed.log, the last 12 starts; a start 20 % slower than the average is named (SR `BRZINA ISTORIJA`) |
+| 1227 | Plain words in every message | (nothing to type) | docs/PLAIN-WORDS, `scripts/check-plain-words.sh` in CI |
+| 1206 | One time for all: DIR shows file times in the TZ zone | `DIR DH0:` | `TZ <zone>` |
+| 1222 | Smart defaults: three questions, the rest chosen and said | `STARTER` | *Chosen for you*: effects by the graphics class, keyboard by language, backup, text size; all in PREFS |
+| 1228 | A search that forgives | `FIND ALL bech` → *Did you mean: bench* | one or two letters off, Latin and Cyrillic the same |
+| 1231 | Preview before a bigger change | `RECIPE SHOW` | the lines that would change marked * with the value now |
+| 1242 | The Caretaker from the Meter | a click on the Meter's dial | one sentence on how busy the processor is |
+
+- Neo keeps its own notes (history, recent work, start times, attributes) in `DH0:system/`, which SEARCH and FIND ALL pass by.
+- Where: `user/neodos/src/everyday.rs` (new), `main.rs` (history, Ctrl+R, local time, OPEN), `usable.rs` (SPEED HISTORY, the forgiving search), `clip.rs` (CLIPS PLAIN), `install.rs` (DRIVERS MAP), `moderns.rs` (RECIPE SHOW), `bridges.rs` (STARTER), `user/display/src/main.rs` (1242), `scripts/check-plain-words.sh` and `docs/PLAIN-WORDS(.sr).md` (1227).
+- Merged main in first (round 7: the Starke look is now number 27, the Quick panel, FIND ALL, WHATNOW): round 12's WHATNOW advice became the fallback of round 7's WHATNOW catalogue, and round 13's ANYWHERE was dropped for FIND ALL, so its 50 hours left the count (the name ANYWHERE stays free for step 976).
+- Not done: the Quick panel button for Quiet; the *Easier to read* slider on the desk (only the command); a preview window for looks (the look itself is the preview); *Continue* on the Bar's right click; Send to as a menu in every program; quick actions for photos (shrink, one PDF) wait for the picture code; photo dates from EXIF; resume position in Cinema; QUERY as a live view in Cabinet; a driver map window; the weekly speed run.
+- Tested in QEMU: EASIER 4, QUIET ON and OFF, LOOK TRY, BACK and KEEP, FIND ALL with a typo, DRIVERS MAP, SPEED HISTORY, TYPE then CONTINUE, SENDTO, ACTIONS (to Latin), ATTR and QUERY, OPENWITH and OPEN, SUBTITLES, PHOTOS IMPORT twice, RECIPE SHOW with a changed look, STARTER's chosen defaults, Ctrl+R. Not tested: the history after a real restart, CLIPS PLAIN on a real clip, the Meter click, DIR with a TZ set.
+- About 865 h (1224 40, 1225 40, 1229 40, 1233 50, 1234 40, 1235 50, 1237 30, 1240 50, 1241 40, 1059 60, 1061 50, 1243 60, 1266 30, 1205 40, 1227 30, 1206 20, 1222 20, 1228 30, 1231 25, 1242 30, help, tests and docs 60; about 5.4 person-months). Running total about 215.3 person-months, 4.0 % of 5 350.
+
+## Round 13 of 24 December 2026: Focus and Game modes, sound profiles, a locked folder, bookmarks, video facts, a tracker, one search (20 steps)
+
+| Step | What | End user | Power user |
+| --- | --- | --- | --- |
+| 1185 | Focus modes: notifications wait, an allow list lets names through, the same note twice in 15 minutes rings | `FOCUS WORK`, `FOCUS OFF` shows what waited | `FOCUS ALLOW <names>`, ENVARC:focus and focusallow (SR `FOKUS`) |
+| 1187 | Game mode: effects off, Focus *Game*, everything put back after | `GAMEMODE ON`, `GAMEMODE OFF` | `GAMEMODE AUTO` for Arkada, Games and Steam by themselves (SR `IGRA`) |
+| 1301 | Sound profiles with a time limit | `SOUNDPROFILE SILENT UNTIL 14:00` | MEETING, OUTDOOR, OFFLINE, `1H`, `30M`, `TOMORROW`; back to Normal by itself (SR `ZVUKPROFIL`) |
+| 1195 | *Instead of this Windows program* | `INSTEAD word` | `INSTEAD` alone lists 22 (SR `UMESTO`) |
+| 1193 | What a Treasury group can reach, in plain words, with its trust colour | `TREASURY REACH games` | `TREASURY REACH` lists all eight (SR `RIZNICA DOSEG`) |
+| 1194 | A restore point before every update | automatic in `INSTALL UPDATE` | `RESTOREPOINT`, `RESTOREPOINT BACK`; DH0:restore/ (SR `TACKAPOVRATKA`) |
+| 1114 | Bookmarks from any browser's HTML export | `BOOKMARKS IMPORT <bookmarks.html>` | `BOOKMARKS FIND <word>`, DH0:bookmarks.list (SR `OBELEZIVACI`) |
+| 1115 | Bookmarks straight from the Chromium family's `Bookmarks` file | `BOOKMARKS IMPORT <Bookmarks>` | `BOOKMARKS WHERE` shows the Windows paths for Chrome, Edge, Vivaldi, Brave |
+| 337 | Which Neo build fits this processor | `CPU FIT` | from the x86-64 level of `PROFILE` |
+| 257 | A folder locked with a passphrase and a recovery key (ChaCha20) | `VAULT LOCK DH0:private/ <passphrase>` | `VAULT OPEN` with the passphrase or the recovery key, `VAULT STATUS` (SR `TREZOR`) |
+| 254 | Gramophone's Production mode as a tracker: lead, bass and drums row by row | `TRACKER PLAY` | `TRACKER <file.trk> TEMPO=<n>`, rows `C-4 C-2 ks` (SR `TREKER`) |
+| 286 | What is in a video file: length, picture size, codecs (MP4, MOV, MKV, WebM, AVI) | `VIDEO INFO <file>` | reads the boxes and elements itself, no FFmpeg |
+| 287 | Which engine would play and make video on this card | `VIDEO ENGINE` | Intel oneVPL and VA-API, AMD VA-API, NVIDIA NVENC, else FFmpeg on the processor |
+| 289 | NeoFilm's three export presets | `VIDEO PRESETS` | Master FFV1, Proxy ProRes or DNxHR, Deliver AV1 |
+| 290 | *Convert to…*: text to Cyrillic or Latin, tables, Markdown to plain text | `CONVERT <file> TO CYR` | LAT, TSV, CSV, TXT; a notification when done (SR `PRETVORI`) |
+| 220 | The Amiga wizard's ROM finder | `AMIGA ROMS` | `AMIGA ROMS <volume:>`; Kickstart versions from the ROM header, encrypted Amiga Forever ROMs named |
+| 216 | The breadcrumb with the neighbours of each part | `PATHBAR DH0:s/startup` | folders shown with a slash (SR `PUTANJA`) |
+| 995 | *One job*: one large heading for the wizards | `ONEJOB ON` | the WIZARD heading framed and alone (SR `JEDANPOSAO`) |
+| 952 | A right click in the desk's top band, not on a window, pulls down the menu above the pointer | right click near the top | the first menu when no title is above |
+| 921 | One search: commands, help topics, settings words and file names | `FIND ALL bench` | merged into round 7's FIND ALL (SR `NADJI SVE`); the name ANYWHERE is left for step 976 |
+
+- Where: `user/neodos/src/modes.rs` (new), `user/neo-disc/src/chacha20.rs` (new, with the RFC 8439 test), `user/neo-wave/src/lib.rs` (tracker rows and the lead voice, with a host test), `user/neodos/src/talas.rs` (TRACKER), `user/display/src/main.rs` (952), `install.rs` (restore point), `treasury.rs` (REACH), `guide.rs` (One job heading).
+- Owner's notes on the same day: the Neo Kit list said *Inspired by: MUI Listview, BeOS*, which read as MUI from BeOS; it now says *MUI Listview (AmigaOS)*. Showing MUI-style gadgets on a list of made-up people and charts belongs in the SDK and its documents, not in the OS: Help › *Neo Kit* is gone from the menu bar and `KIT` from HELP (it stays a self-test for the boot test). Older test rows about Help › Neo Kit are void.
+- Fixed on the way: the Neo Zen check failed in CI (BOOT: 2580 KiB over 2560 KiB); the user programs are now built without symbol tables (`strip = true`), BOOT: is about 2290 KiB with this round.
+- Not done: Focus by itself (1186, 1.1), the Quick panel switch for Focus and the game bar; Game mode's CPU Performance, GPU class, paused background jobs and locked Win key wait for the drivers; louder ring for Outdoor waits for a mixer; Firefox `places.sqlite` (needs an SQLite reader); files over 64 KB in a vault, the key in the Keyring; VIDEO for MPEG-TS and the proxies (288); CONVERT of pictures, sound and video; the whole Amiga wizard (Workbench set-up, WHDLoad import); the breadcrumb bar in Cabinet Pro (drop to move); One job in Neo Kit windows; FIND ALL in the Neo menu's field.
+- Tested in QEMU: FOCUS WORK with a held and a repeated note, FOCUS ALLOW, FOCUS OFF listing what waited, INSTEAD, TREASURY REACH, CPU FIT, SOUNDPROFILE SILENT UNTIL, GAMEMODE ON and OFF, BOOKMARKS IMPORT of a Chromium file twice and FIND, CONVERT to Cyrillic and to Latin, PATHBAR, ONEJOB, FIND ALL, VIDEO ENGINE and PRESETS, AMIGA ROMS with none, RESTOREPOINT with none, VAULT LOCK, a wrong passphrase and OPEN, TRACKER. Not tested: VIDEO INFO on a real file, AMIGA ROMS with a real ROM, the restore point inside INSTALL UPDATE, GAMEMODE AUTO, the right click in the top band (952), the vault's recovery key.
+- About 1 005 h (1185 70, 1187 50, 1301 50, 1195 25, 1193 30, 1194 50, 1114 50, 1115 40, 337 30, 257 110, 254 80, 286 70, 287 30, 289 10, 290 50, 220 40, 216 40, 995 40, 952 30, 921 0 (its ANYWHERE was folded into round 7's FIND ALL when main was merged in), the Neo Kit notes and the Zen fix 20, help and docs 60; about 6.3 person-months).
+
+## Plan for version 1.3 and reserved steps (23 December 2026, steps 924 to 949 and 960 to 971, docs only)
+
+The owner asked: *"Prepare plan for 1.3 (reserve steps)."* The highest step used on main or in an open pull request was 923 (PR #276), so 1.3 starts at 924.
+
+| Steps | What | About |
+| --- | --- | --- |
+| 924 to 928 | Game tools: `neo-game.library`, game statements in Neo BASIC and `GAME` in Neo DOS, restyle to the Neo look in NeoPhoto, licence check and credits for CC0 and free assets, tile and level editor in the Neo BASIC IDE | 8.5 pm |
+| 929 to 931 | First batch: *Dijana's Trail* (puzzle, Neo BASIC), *Forest Bane* (platformer, Rust), *Sputnik 89* (shooter, Rust) | 7.5 pm |
+| 932 to 940 | Shelf and high scores, controls for everyone, sound and music, the *Make your own game* wizard, `.neogame` packages, replay tests in CI, ARM and touch, shared parts with the Open Games Pack, planning the second batch | 7.25 pm |
+| 941 to 947 | Engine demos A to G (2.5D harbour, Voxel Space mountains, raycaster in Neo BASIC, 3D night road, Block 70 room on ioquake3, pinball table on Box2D, Godot check) that grow into full games | 5.25 pm |
+| 948, 949, 960 to 971 | Full games: Grandmaster, Cosmos Pinball, School Bell, Midnight Poker, Block 70, Uskoks, Potjera, Kolo, Preferans and Remi, Kalemegdan, Dijana and the Lost Gramophone, Trolleybus 28, Orbit in full (inspired by Frontier: First Encounters), Arena 22 in full (inspired by Trex Warrior: 22nd Century Gladiator) | 62 pm |
+
+- Plan: [ROADMAP-1.3.md](ROADMAP-1.3.md) and [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md); 1.3 row added to the size table of [ROADMAP-1.0.md](ROADMAP-1.0.md) (SR and EN); a line in [GAMES.md](GAMES.md).
+- The owner took the whole games proposal ([GAMES-1.3-PROPOSAL.md](GAMES-1.3-PROPOSAL.md)) into 1.3 the same day. 941 to 949 were used for it; 950 to 959 are the Amiga menus (PR #280), so the rest is 960 to 971. 1.3 in all: about 90.5 pm.
+- Rule written down: 1.2 counts as full at about 250 pm; today it is about 175 to 245 pm.
+- No game key or shortcut on Z or Y.
+- Next free step number: 972.
+
+## Internet from the phone for 1.2 (23 December 2026, docs only, steps 972 to 975)
+
+The owner asked: *"Put support for internet from the phone into 1.2: tethering or by cable, 4G and 5G from the phone"*, with the motto *"Internet from LAN, Wi-Fi or phone. Be everywhere, by any means available."* (maximum native LAN and Wi-Fi, phones of several generations of Android, iOS and Sailfish OS). Nothing coded; details, Inspired by and the Serbian angle in [ROADMAP-1.0.md](ROADMAP-1.0.md), section *Version 1.2: internet from the phone*.
+
+| Step | What | Version | About |
+| --- | --- | --- | --- |
+| 972 | Android by USB cable: native RNDIS, CDC NCM and CDC ECM driver, Phone (USB) in the Wi-Fi box, metered network, data counter, `NET PHONE` | 1.2 | 0.75 pm |
+| 973 | iPhone and iPad by USB cable (Apple USB Ethernet, *Trust this computer*) | 1.2 | 0.5 pm |
+| 974 | Sailfish OS phones (RNDIS, hotspot or Bluetooth) | 1.2 | 0.25 pm |
+| 975 | Internet over Bluetooth PAN (BNEP, PANU), DUN for old phones | 1.2 | 0.25 pm |
+
+- Not added again: 625, 626, 650, 651 (LAN and Wi-Fi), 627, 628 (Bluetooth), 719 (4G and 5G modems without a phone), 720, 729, 730 (phone files and KDE Connect). The phone's Wi-Fi hotspot needs no step.
+- 1.2 grows by 1.75 pm: about 170.25 to 235.25 pm on main, about 180 to 250 pm with the open PRs #275 and #280. Motto added to the network section of the ROADMAP and to NETWORK-DATA (SR and EN).
+- Next free step number: 976.
+
+## Ten usability steps and the end of "Lite" (23 December 2026, steps 919 to 923, 991, 992, 993, 996, 998)
+
+The owner asked: *"Code the next ten steps. Remove the Lite label everywhere, this is the one and only OS."* First parts of ten 1.0 steps, tested in QEMU; real PC test list 4cb in [REAL-PC-TEST.md](REAL-PC-TEST.md).
+
+| Step | What is coded | Neo DOS | Keys and menus |
+| --- | --- | --- | --- |
+| 919 | Speed budget: start times against `scripts/speed-budget.txt` (`BOOT:s/speed-budget`) | `SPEED`, `SPEED BUDGET` | Neo menu › *Speed budget* |
+| 920 | Undo journal for rename, move, delete and settings | `UNDO`, `UNDO LIST`, `REDO` | Win+U, Win+R |
+| 921 | One search: commands, settings, help, files; Latin, Cyrillic, no diacritics | `FIND ALL <word>` | Win+Space, Help › *Find everywhere* |
+| 922 | Fewer animations by default, Calm capped at 7 frames | `EFFECTS FEWER`, `EFFECTS MORE` | View › Effects |
+| 923 | *What now?*: one sentence and one action after an error | `WHATNOW`, `WHATNOW DO` | Neo menu › *What now?* |
+| 991 | Quick panel next to the Bar's clock; Do not disturb | `QUICK`, `QUICK <item> ON|OFF` | Win+A, View › *Quick panel* |
+| 992 | Settings of this program | `PREFS HERE <program>` | Win+, (comma), right-click on a window |
+| 993 | Three pages *Work · Favourites · Play* with a strip on the desk | `DESK PAGES 3|1`, `DESKPAGE 1|2|3` | View › Desk pages |
+| 996 | Flip clock and Meter dial | `CLOCK ANALOG|DIGITAL`, `METER GAUGES ON|OFF` | View menu |
+| 998 | The *Starke* look (white with strong red) | `SETENV look starke` | Win+L, View › Look |
+
+- Also fixed: the Bar's clock follows `TZ` (it showed UTC; the test from the S-172 round). New desk messages 37 to 40 (clock offset, quick panel, pages, clock face).
+- *Lite* is gone from the code: GRUB and loader entries, the SBAT line, the Secure Boot certificate name, ISO and image file names (`target/neo-x86_64.iso`, `neo-x86_64-secureboot.img`), the install group *Small*, test scripts and profiles. Docs are cleaned in their own pull request.
+- Not yet: gear tab in Neo Kit windows, 994, 995, 997, undo in Cabinet and for closed windows, search inside file contents, the *What now?* window, CI timing of keys and windows.
+## Neo games use the whole system (23 December 2026, steps 1143 to 1158, docs only)
+
+The owner asked for a plan for our native games and how they can use the OS as much as possible. The games were already planned for 1.3 (steps 924 to 971); [GAMES-OS.md](GAMES-OS.md) adds theme 4 of [ROADMAP-1.3.md](ROADMAP-1.3.md): sixteen hooks built once in `neo-game.library` (game profile, own screen, freeze and rewind, a Lux port per game, datatypes, Dijana and the Brain, widgets, Gramophone music, second monitor, LAN and remote play without accounts, Trust and kids' limits, system look and language, *How is this made?*, offline medals, *Neo native* badge), the *Fair games* rule, and a table of which game shows which ability. About 16 pm; 1.3 now about 114.75 pm. Numbers up to 1142 and 1159 to 1172 were taken on main and by open pull requests, so this is 1143 to 1158; next free 1173.
+
+## Menus in groups, More options and Prefs with icons (24 December 2026, steps 1375 to 1377)
+
+The owner: *"The options are good, but hard to find and without clear grouping"*, then one central Prefs with icons, like a control panel or Amiga Preferences. He confirmed the grouping ([MENU-GROUPING.md](MENU-GROUPING.md)) and adopted the General GUI principle (ROADMAP-1.0 introduction, CONTRIBUTING rule 11).
+
+| Step | What | Neo DOS | GUI |
+| --- | --- | --- | --- |
+| 1375 | Neo, View, Programs (new) and Help in groups; groups open to the side (click, hover, right button held); expert items; command names hidden | `MENU`, `MENU HIDE|SHOW <n>` | the menu bar |
+| 1376 | More options… in every menu; Prefs with nine icons (the eight hubs of 789 and Menus), switches, buttons, a drop-down list, a slider, *Advanced* | `PREFS WINDOW [<hub>]`, `MENU OPTIONS`, `MENU SET ...` | Neo › Prefs…, start menu › Prefs |
+| 1377 | Favourites on top (0 to 5), flat list, command names, shortcuts, hidden groups | `MENU SET FAVS|FLAT|NAMES|KEYS|HOVER` | Prefs › Menus |
+
+- Desk message 50 `MENU_PREFS`; settings in `ENVARC:` (menuflat, menuexpert, menunames, menukeys, menuhover, menufavs, menuhide). Choices in the Prefs window are typed into Neo DOS behind it, so the window stays in front.
+- The boot test's clicks on Help › Rečnik, View › Choose a look, Neo › Neo SysInfo and View › Screen picture follow the new places. Checked in QEMU (800x600): the Disks and Look submenus, the Prefs icons, the Menus tile, Expert items and Flat list.
+- REAL-PC-TEST 4cu (14 rows). Not yet: the favourites' counts over a restart, the menus' own language, keyboard navigation in submenus.
+
+## Arena 22: Day One and Neo awards (24 December 2026, steps 1378 and 1379)
+
+The owner agreed to code the first game and the awards' core (*"Slažem se"*). Details and what is not yet: [ACHIEVEMENTS.md](ACHIEVEMENTS.md), section 11.
+
+| Step | What | Neo DOS | GUI |
+| --- | --- | --- | --- |
+| 1378 | Arena 22: Day One at Belgrade Waterfront in 2126: three robots, three rounds of drones, upgrades with Dijana's tip, hints, pause, a destructible arena (24 objects, three looks each, debris), the story card, the day's awards; demo after 6 s; the speed test | `ARENA22`, `ARENA22 BENCH`, `ARENA22 SIM [s]`, `ARENA22 AWARDS` | Programs › Games and awards › Arena 22: Day One (window `C:arena22`) |
+| 1379 | `neo-trophy.library`: ten Day One awards, each an icon drawn in its tier's frame, a name and a short line SR and EN; the switch *Off / Quiet / Full*; at most one card an hour in Quiet, none in Focus or *Do not disturb*; the ledger `DH0:trophies/earned.txt`; export and import (*brought* mark); own awards in `DH0:trophies/own.txt` | `TROPHY` / `ODLICJA` `LIST`, `SAY`, `MODE`, `UNLOCK`, `EXPORT`, `IMPORT`, `CHECK`, `OPTIONS` | the award's card (a click and Dijana says the line); Prefs › User and profiles › Awards and My awards; Programs › Games and awards › My awards |
+
+- New crates `neo-trophy` and `neo-arena22` (library-shaped, 14 tests), the program `arena22` in `C:`; desk message 51 `TROPHY`; Neo BASIC passes `TROPHY`, `ODLICJA` and `ARENA22` to Neo DOS; the menu group 22 *Games and awards*; GAMEMODE AUTO knows `arena22`.
+- Boot test: four boots (list and switch, SIM and BENCH, own awards from Neo BASIC kept and exported, the game opened, started, paused and left with the keyboard). Checked in QEMU with screen pictures: the title with the three robots and round 1 at the waterfront. BENCH in QEMU: 300 frames in about one second.
+- REAL-PC-TEST 4cz (12 rows). Not yet: the 2.5D library (796) underneath, game sound, the game pad, hover (1388), the cabinet (1380).
+
+## Arena 22 with sound and the 2.5D library (25 December 2026, steps 796 and 797, first parts)
+
+The owner asked: *"Add sound in the game and the 2.5D library"*. Details and what is not yet: [ACHIEVEMENTS.md](ACHIEVEMENTS.md), section 11.1.
+
+| Step | What | Neo DOS | GUI |
+| --- | --- | --- | --- |
+| 796 | `neo-25dgui.library`: the isometric grid and its inverse (the tile under the mouse), depth sort, picks, dirty rectangles, sprites as impostors, Voxel Space hills; Arena 22 draws through it, a click aims and fires | `ARENA22 BENCH` | the hills behind the old town in Arena 22 |
+| 797 | `neo-3dsound.library`: place, distance, equal power panning, a head model on headphones, a 16-sound mixer, eight game sounds; kernel `hardware` call 49 plays a stereo mix without waiting (HD Audio and USB sound) | `GAMESOUND` / `ZVUKIGRE` `OFF`, `SPEAKERS`, `HEADPHONES`, `VOLUME`, `TEST`, `OPTIONS` | Prefs › User and profiles › Game sound and Game volume; Programs › Games and awards › Game sound test, headphones, speakers, off; M in the game |
+
+- New crates `neo-25dgui` and `neo-3dsound` (13 tests), Arena 22's tests check the sounds and the click; desk message 52 `GAMESOUND`; Neo BASIC passes `GAMESOUND` and `ZVUKIGRE`.
+- Boot test: one boot records the sound into a WAV and checks that `GAMESOUND TEST` goes from the left to the right; BENCH times the mixer (10 mixes of all eight sounds in about 60 ms in QEMU).
+- REAL-PC-TEST 4da (12 rows). Not yet: the Room (798), the desk's spatial sound (earcons, Sonar), music, a measured HRTF (839), the game pad (1391, 1393, 1.1).

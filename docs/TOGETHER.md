@@ -1,6 +1,6 @@
 # Together: video, calls, streaming and making things with other people
 
-**English** · [Srpski](TOGETHER.sr.md) · Plan, 28 November 2026 · **[lite]**
+**English** · [Srpski](TOGETHER.sr.md) · Plan, 28 November 2026 · **[1.0]**
 
 The owner asked what NBPOS offers today's children and adults for video, streaming and web meetings, and what does the most for productivity, good fun and a healthy bond between people through a computer, while raising its educational and creative side. This page is the answer and the plan.
 
@@ -12,7 +12,7 @@ The owner asked what NBPOS offers today's children and adults for video, streami
 4. **Feeds you choose.** Subscriptions you picked, no endless recommendations, no autoplay into the next video (the rule already in the news feed: no push, no propaganda).
 5. **Rest.** Dijana's 20-20-20 break and "Good night" time apply here too ([KIDS.md](KIDS.md)).
 
-## New programs [lite]
+## New programs [1.0]
 
 All of them are free software that runs on x86_64 and ARM today, first as Flatpak programs in the Linux box, each with a simple name and the "based on" line ([APP-NAMES.md](APP-NAMES.md)).
 

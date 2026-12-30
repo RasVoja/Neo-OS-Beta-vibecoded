@@ -13,11 +13,17 @@
 //!   it a tiny IPv4 stack: ARP, DHCP for the address, and ICMP echo for
 //!   `NET PING`. The real stack (TCP:, UDP:, step 276) is a user-mode
 //!   service later.
+//! - **Marvell AQtion AQC113** (10 GbE, the owner's WRX80 board, part
+//!   3): its own driver in `net/aq2.rs`, written from the register
+//!   facts and not yet tried on a real card (QEMU has none).
 //! - **Wi-Fi** cards need their maker's firmware and WPA2/WPA3; they come
 //!   through the Linux driver box (iwlwifi, mt76, rtw89), the next part.
 //!
 //! Inspired by: the Amiga's SANA-II network drivers (1992), Roadshow
 //! (Amiga, 2005), lwIP (2001), the Linux e1000 driver (1999).
+
+mod aq2;
+mod rtl;
 
 use crate::mem::{frame, PAGE_SIZE};
 use crate::pci;
@@ -60,6 +66,10 @@ const BUF: usize = 2048;
 enum Kind {
     /// The e1000 driver here, in four generations.
     E1000(Gen),
+    /// Marvell AQtion AQC113 family (net/aq2.rs).
+    Aq2,
+    /// Realtek RTL8111/8168 (false) and RTL8125 (true) (net/rtl.rs).
+    Rtl(bool),
     /// Found and named; the driver comes later.
     Later(&'static str),
     Wifi(&'static str),
@@ -105,9 +115,11 @@ fn known(id: u32, class: u32) -> (&'static str, Kind) {
         (0x8086, 0x1528 | 0x1563 | 0x15D1 | 0x15FF | 0x1572 | 0x1581..=0x1584 | 0x1589 | 0x158A | 0x158B | 0x37D2) => {
             ("Intel 10 GbE (X540, X550 or X710)", later("ixgbe or i40e, next part"))
         }
-        (0x1D6A, _) => ("Marvell AQtion 10 GbE (AQC107 or AQC113)", later("atlantic, next part")),
-        (0x10EC, 0x8168 | 0x8161 | 0x8136) => ("Realtek RTL8111/8168 1 GbE", later("r8169, next part")),
-        (0x10EC, 0x8125 | 0x3000) => ("Realtek RTL8125 2.5 GbE", later("r8169, next part")),
+        (0x1D6A, d) if aq2::is_aq2(d) => ("Marvell AQtion AQC113 10 GbE", Kind::Aq2),
+        (0x1D6A, _) => ("Marvell AQtion 10 GbE (AQC107 family)", later("atlantic AQC107, next part")),
+        (0x10EC, 0x8168 | 0x8161) => ("Realtek RTL8111/8168 1 GbE", Kind::Rtl(false)),
+        (0x10EC, 0x8136) => ("Realtek RTL810x 100 Mb/s", later("r8169 fast Ethernet, next part")),
+        (0x10EC, 0x8125 | 0x3000) => ("Realtek RTL8125 2.5 GbE", Kind::Rtl(true)),
         (0x1AF4, 0x1000 | 0x1041) => ("virtio network card (QEMU)", later("virtio-net, next part")),
         (0x8086, 0x2723) => ("Intel Wi-Fi 6 AX200", Kind::Wifi("iwlwifi, firmware iwlwifi-cc-a0")),
         (0x8086, 0x2725) => ("Intel Wi-Fi 6E AX210", Kind::Wifi("iwlwifi, firmware iwlwifi-ty-a0-gf-a0")),
@@ -389,6 +401,43 @@ impl E1000 {
     }
 }
 
+/// The card Neo drives: an Intel e1000 family one or an AQC113.
+enum Hw {
+    Intel(E1000),
+    Aq(aq2::Aq2),
+    Rtl(rtl::Rtl),
+}
+
+/// A card that is up, with its address.
+struct Card {
+    mac: [u8; 6],
+    hw: Hw,
+}
+
+impl Card {
+    fn link(&self) -> Option<u32> {
+        match &self.hw {
+            Hw::Intel(e) => e.link(),
+            Hw::Aq(a) => a.link(),
+            Hw::Rtl(r) => r.link(),
+        }
+    }
+    fn send(&mut self, frame: &[u8]) -> bool {
+        match &mut self.hw {
+            Hw::Intel(e) => e.send(frame),
+            Hw::Aq(a) => a.send(frame),
+            Hw::Rtl(r) => r.send(frame),
+        }
+    }
+    fn recv(&mut self, out: &mut [u8; BUF]) -> Option<usize> {
+        match &mut self.hw {
+            Hw::Intel(e) => e.recv(out),
+            Hw::Aq(a) => a.recv(out),
+            Hw::Rtl(r) => r.recv(out),
+        }
+    }
+}
+
 /// One controller found on the bus.
 struct Found {
     func: pci::Function,
@@ -408,7 +457,7 @@ struct Lease {
 
 struct Net {
     found: Vec<Found>,
-    card: Option<(usize, E1000)>,
+    card: Option<(usize, Card)>,
     trouble: Option<&'static str>,
     lease: Option<Lease>,
     gateway_mac: Option<[u8; 6]>,
@@ -427,14 +476,18 @@ pub fn init() -> String {
     }
     let mut net = Net { found, card: None, trouble: None, lease: None, gateway_mac: None };
     for (k, f) in net.found.iter().enumerate() {
-        if let Kind::E1000(gen) = f.kind {
-            match E1000::init(&f.func, gen) {
-                Ok(e) => {
-                    net.card = Some((k, e));
-                    break;
-                }
-                Err(e) => net.trouble = Some(e),
+        let up = match f.kind {
+            Kind::E1000(gen) => E1000::init(&f.func, gen).map(|e| Card { mac: e.mac, hw: Hw::Intel(e) }),
+            Kind::Aq2 => aq2::Aq2::init(&f.func).map(|a| Card { mac: a.mac, hw: Hw::Aq(a) }),
+            Kind::Rtl(fast) => rtl::Rtl::init(&f.func, fast).map(|r| Card { mac: r.mac, hw: Hw::Rtl(r) }),
+            _ => continue,
+        };
+        match up {
+            Ok(c) => {
+                net.card = Some((k, c));
+                break;
             }
+            Err(e) => net.trouble = Some(e),
         }
     }
     let mut text = String::new();
@@ -465,11 +518,11 @@ fn describe(net: &Net, t: &mut String) {
             Kind::Later(driver) => {
                 let _ = writeln!(
                     t,
-                    "LAN: {:04x}:{:04x} {} at {}: found; its driver ({}) comes next. Neo drives the Intel e1000, e1000e, igb and igc families today.",
+                    "LAN: {:04x}:{:04x} {} at {}: found; its driver ({}) comes next. Neo drives the Intel e1000, e1000e, igb and igc families, the Marvell AQC113 and the Realtek RTL8111/8168 and RTL8125 today.",
                     vendor, device, f.name, place, driver
                 );
             }
-            Kind::E1000(_) => match &net.card {
+            Kind::E1000(_) | Kind::Aq2 | Kind::Rtl(_) => match &net.card {
                 Some((c, e)) if *c == k => {
                     let link = match e.link() {
                         Some(speed) => alloc::format!("link up, {} Mb/s", speed),
@@ -485,6 +538,13 @@ fn describe(net: &Net, t: &mut String) {
                         mac_text(&e.mac),
                         link
                     );
+                    if let Hw::Aq(a) = &e.hw {
+                        let (ma, mi, b) = a.firmware;
+                        let _ = write!(t, ", card firmware {}.{}.{} (driver not yet tried on a real card)", ma, mi, b);
+                    }
+                    if let Hw::Rtl(_) = &e.hw {
+                        let _ = write!(t, " (driver not yet tried on a real chip)");
+                    }
                     match &net.lease {
                         Some(l) => {
                             let bits = l.mask.iter().map(|b| b.count_ones()).sum::<u32>();
@@ -544,8 +604,13 @@ fn ether(to: [u8; 6], from: [u8; 6], kind: u16, payload: &[u8]) -> Vec<u8> {
 
 /// An IPv4 packet around `payload`.
 fn ipv4(proto: u8, from: [u8; 4], to: [u8; 4], payload: &[u8]) -> Vec<u8> {
+    ipv4_ttl(proto, from, to, payload, 64)
+}
+
+/// An IPv4 packet with its own time to live (TRACE, step 250).
+fn ipv4_ttl(proto: u8, from: [u8; 4], to: [u8; 4], payload: &[u8], ttl: u8) -> Vec<u8> {
     let len = 20 + payload.len();
-    let mut p = alloc::vec![0x45, 0, (len >> 8) as u8, len as u8, 0, 1, 0x40, 0, 64, proto, 0, 0];
+    let mut p = alloc::vec![0x45, 0, (len >> 8) as u8, len as u8, 0, 1, 0x40, 0, ttl, proto, 0, 0];
     p.extend_from_slice(&from);
     p.extend_from_slice(&to);
     let sum = checksum(&p);
@@ -627,9 +692,21 @@ fn dhcp_answer(frame: &[u8], xid: u32) -> Option<(u8, Lease)> {
 
 /// Waits up to `ms` for a frame `pick` accepts; answers ARP questions for
 /// our address on the way.
-fn wait_for<T>(e: &mut E1000, me: Option<[u8; 4]>, ms: u64, mut pick: impl FnMut(&[u8]) -> Option<T>) -> Option<T> {
+///
+/// The time is the processor's clock (boot_ms), not a count of port
+/// writes: under QEMU a port write takes far less than a microsecond, so
+/// the five DHCP tries were over in about a second, before QEMU's e1000
+/// had finished bringing its link up, and NET got no lease (CI and the
+/// local boot test, 24 December 2026).
+fn wait_for<T>(e: &mut Card, me: Option<[u8; 4]>, ms: u64, mut pick: impl FnMut(&[u8]) -> Option<T>) -> Option<T> {
     let mut buf = [0u8; BUF];
-    for _ in 0..ms * 10 {
+    let until = crate::arch::boot_ms().map(|now| now + ms);
+    for k in 0.. {
+        match until {
+            Some(t) if crate::arch::boot_ms().is_some_and(|now| now >= t) => break,
+            None if k >= ms * 10 => break,
+            _ => {}
+        }
         while let Some(n) = e.recv(&mut buf) {
             let f = &buf[..n];
             if let Some(ip) = me {
@@ -656,10 +733,10 @@ fn wait_for<T>(e: &mut E1000, me: Option<[u8; 4]>, ms: u64, mut pick: impl FnMut
 }
 
 /// DHCP: discover, offer, request, acknowledge. Returns the lease.
-fn get_lease(e: &mut E1000) -> Result<Lease, &'static str> {
+fn get_lease(e: &mut Card) -> Result<Lease, &'static str> {
     let xid = (crate::clock::unix_seconds() as u32) ^ 0x4E45_4F21;
     let mac = e.mac;
-    let send = |e: &mut E1000, msg: Vec<u8>| {
+    let send = |e: &mut Card, msg: Vec<u8>| {
         let p = ipv4(17, [0; 4], [255; 4], &udp(68, 67, &msg));
         e.send(&ether(BROADCAST, mac, 0x0800, &p))
     };
@@ -685,7 +762,7 @@ fn get_lease(e: &mut E1000) -> Result<Lease, &'static str> {
 }
 
 /// ARP: the hardware address of `ip`.
-fn arp(e: &mut E1000, me: [u8; 4], ip: [u8; 4]) -> Option<[u8; 6]> {
+fn arp(e: &mut Card, me: [u8; 4], ip: [u8; 4]) -> Option<[u8; 6]> {
     let mut a = alloc::vec![0, 1, 8, 0, 6, 4, 0, 1];
     a.extend_from_slice(&e.mac);
     a.extend_from_slice(&me);
@@ -721,8 +798,9 @@ fn ensure_lease(net: &mut Net) -> Result<(), &'static str> {
     }
     let Some((_, e)) = net.card.as_mut() else { return Err("no card Neo drives") };
     if e.link().is_none() {
-        // A link can take a moment after the reset.
-        for _ in 0..30 {
+        // A link can take a moment after the reset (a 10 GbE one up to
+        // about five seconds; QEMU's igb on a busy machine longer).
+        for _ in 0..120 {
             crate::arch::delay_us(100_000);
             if e.link().is_some() {
                 break;
@@ -810,6 +888,239 @@ pub fn ping() -> String {
     });
     if done.is_none() {
         t.push_str("Network: busy just now, or not started.\n");
+    }
+    t
+}
+
+// ---- Step 250: NTP, DNS, ROUTE, TRACE -------------------------------
+
+/// The gateway's hardware address (ARP once, then kept).
+fn gateway_mac(net: &mut Net) -> Result<[u8; 6], String> {
+    let lease = net.lease.unwrap_or_default();
+    if let Some(m) = net.gateway_mac {
+        return Ok(m);
+    }
+    let Some((_, e)) = net.card.as_mut() else { return Err(String::from("no card Neo drives")) };
+    match arp(e, lease.ip, lease.gateway) {
+        Some(m) => {
+            net.gateway_mac = Some(m);
+            Ok(m)
+        }
+        None => Err(alloc::format!("the gateway {} did not answer ARP", ip_text(&lease.gateway))),
+    }
+}
+
+fn parse_ip(text: &str) -> Option<[u8; 4]> {
+    let mut ip = [0u8; 4];
+    let mut parts = text.split('.');
+    for b in ip.iter_mut() {
+        *b = parts.next()?.parse().ok()?;
+    }
+    parts.next().is_none().then_some(ip)
+}
+
+/// Sends a UDP datagram through the gateway and waits for the answer
+/// from `to`'s port `port` to our port `mine`.
+fn udp_ask(net: &mut Net, to: [u8; 4], port: u16, mine: u16, msg: &[u8], ms: u64) -> Result<Vec<u8>, String> {
+    let lease = net.lease.unwrap_or_default();
+    let mac = gateway_mac(net)?;
+    let Some((_, e)) = net.card.as_mut() else { return Err(String::from("no card Neo drives")) };
+    let me = e.mac;
+    for _ in 0..3 {
+        e.send(&ether(mac, me, 0x0800, &ipv4(17, lease.ip, to, &udp(mine, port, msg))));
+        let got = wait_for(e, Some(lease.ip), ms, |f| {
+            let ihl = (f.get(14).copied().unwrap_or(0) & 0xF) as usize * 4;
+            let u = 14 + ihl;
+            (f.len() >= u + 8
+                && f[12..14] == [8, 0]
+                && f[23] == 17
+                && f[26..30] == to
+                && f[u..u + 2] == port.to_be_bytes()
+                && f[u + 2..u + 4] == mine.to_be_bytes())
+            .then(|| f[u + 8..].to_vec())
+        });
+        if let Some(g) = got {
+            return Ok(g);
+        }
+    }
+    Err(alloc::format!("{} did not answer", ip_text(&to)))
+}
+
+/// DNS: the first IPv4 address of `name` (an A question to the lease's
+/// DNS server, or the gateway).
+fn resolve(net: &mut Net, name: &str) -> Result<[u8; 4], String> {
+    resolve_via(net, name, None)
+}
+
+/// As `resolve`, asking `server` if given (NSLOOKUP <name> <server>).
+fn resolve_via(net: &mut Net, name: &str, server: Option<[u8; 4]>) -> Result<[u8; 4], String> {
+    if let Some(ip) = parse_ip(name) {
+        return Ok(ip);
+    }
+    let lease = net.lease.unwrap_or_default();
+    let dns = server.unwrap_or(if lease.dns == [0; 4] { lease.gateway } else { lease.dns });
+    let id = (crate::clock::unix_seconds() as u16) ^ 0x4E4F;
+    let mut q = alloc::vec![(id >> 8) as u8, id as u8, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0];
+    for label in name.trim_end_matches('.').split('.') {
+        if label.is_empty() || label.len() > 63 {
+            return Err(alloc::format!("{}: not a host name", name));
+        }
+        q.push(label.len() as u8);
+        q.extend_from_slice(label.as_bytes());
+    }
+    q.extend_from_slice(&[0, 0, 1, 0, 1]);
+    let a = udp_ask(net, dns, 53, 40053, &q, 1_500)?;
+    if a.len() < 12 || a[0..2] != id.to_be_bytes() {
+        return Err(String::from("a strange DNS answer"));
+    }
+    let answers = u16::from_be_bytes([a[6], a[7]]);
+    // Skip the question.
+    let mut at = 12;
+    while at < a.len() && a[at] != 0 {
+        at += 1 + a[at] as usize;
+    }
+    at += 5;
+    for _ in 0..answers {
+        // The name: a pointer (2 bytes) or labels.
+        if at >= a.len() {
+            break;
+        }
+        if a[at] & 0xC0 == 0xC0 {
+            at += 2;
+        } else {
+            while at < a.len() && a[at] != 0 {
+                at += 1 + a[at] as usize;
+            }
+            at += 1;
+        }
+        if at + 10 > a.len() {
+            break;
+        }
+        let kind = u16::from_be_bytes([a[at], a[at + 1]]);
+        let len = u16::from_be_bytes([a[at + 8], a[at + 9]]) as usize;
+        at += 10;
+        if kind == 1 && len == 4 && at + 4 <= a.len() {
+            return Ok([a[at], a[at + 1], a[at + 2], a[at + 3]]);
+        }
+        at += len;
+    }
+    Err(alloc::format!("{}: no address (DNS {})", name, ip_text(&dns)))
+}
+
+/// What Neo DOS asks with kernel call 28, `which` 42: `ntp [server]`,
+/// `route`, `trace <host>`, `dns <name>`.
+pub fn tools(args: &str) -> String {
+    let mut t = String::new();
+    let mut w = args.split_whitespace();
+    let what = w.next().unwrap_or("");
+    let arg = w.next();
+    let done = with_net(|net| {
+        if let Err(e) = ensure_lease(net) {
+            let _ = writeln!(t, "error {}", e);
+            return;
+        }
+        let lease = net.lease.unwrap_or_default();
+        match what {
+            "route" => {
+                let mut prefix = 0;
+                for b in lease.mask {
+                    prefix += b.count_ones();
+                }
+                let net_ip = [0, 1, 2, 3].map(|k| lease.ip[k] & lease.mask[k]);
+                let _ = writeln!(t, "net {}/{} lan0 {}", ip_text(&net_ip), prefix, ip_text(&lease.ip));
+                let _ = writeln!(t, "default {} lan0", ip_text(&lease.gateway));
+                let _ = writeln!(t, "dns {}", ip_text(&lease.dns));
+            }
+            "dns" => match resolve_via(net, arg.unwrap_or(""), w.next().and_then(parse_ip)) {
+                Ok(ip) => {
+                    let _ = writeln!(t, "ip {}", ip_text(&ip));
+                }
+                Err(e) => {
+                    let _ = writeln!(t, "error {}", e);
+                }
+            },
+            "ntp" => {
+                let server = arg.unwrap_or("pool.ntp.org");
+                let ip = match resolve(net, server) {
+                    Ok(ip) => ip,
+                    Err(e) => {
+                        let _ = writeln!(t, "error {}", e);
+                        return;
+                    }
+                };
+                let mut msg = [0u8; 48];
+                msg[0] = 0x23;
+                match udp_ask(net, ip, 123, 40123, &msg, 1_500) {
+                    Ok(a) if a.len() >= 48 && a[0] & 7 == 4 => {
+                        let s = u32::from_be_bytes([a[40], a[41], a[42], a[43]]) as u64;
+                        if s < 2_208_988_800 + 1_700_000_000 {
+                            let _ = writeln!(t, "error the server's time is not plausible");
+                            return;
+                        }
+                        let unix = s - 2_208_988_800;
+                        let off = crate::clock::correct(unix);
+                        let _ = writeln!(t, "server {} {}\nunix {}\noffset {}", server, ip_text(&ip), unix, off);
+                    }
+                    Ok(_) => {
+                        let _ = writeln!(t, "error a strange NTP answer");
+                    }
+                    Err(e) => {
+                        let _ = writeln!(t, "error {}", e);
+                    }
+                }
+            }
+            "trace" => {
+                let target = match resolve(net, arg.unwrap_or("")) {
+                    Ok(ip) => ip,
+                    Err(e) => {
+                        let _ = writeln!(t, "error {}", e);
+                        return;
+                    }
+                };
+                let mac = match gateway_mac(net) {
+                    Ok(m) => m,
+                    Err(e) => {
+                        let _ = writeln!(t, "error {}", e);
+                        return;
+                    }
+                };
+                let Some((_, e)) = net.card.as_mut() else { return };
+                let me = e.mac;
+                for ttl in 1..=15u8 {
+                    let mut icmp = alloc::vec![8, 0, 0, 0, 0x4E, 0x54, 0, ttl];
+                    icmp.extend_from_slice(b"Neo TRACE");
+                    let sum = checksum(&icmp);
+                    icmp[2..4].copy_from_slice(&sum.to_be_bytes());
+                    let start = crate::sched::TICKS.load(Ordering::Relaxed);
+                    e.send(&ether(mac, me, 0x0800, &ipv4_ttl(1, lease.ip, target, &icmp, ttl)));
+                    // Time exceeded (11) from a router on the way, or the echo reply (0).
+                    let got = wait_for(e, Some(lease.ip), 1_000, |f| {
+                        let ihl = (f.get(14).copied().unwrap_or(0) & 0xF) as usize * 4;
+                        let i = 14 + ihl;
+                        (f.len() >= i + 8 && f[12..14] == [8, 0] && f[23] == 1 && (f[i] == 11 || f[i] == 0))
+                            .then(|| ([f[26], f[27], f[28], f[29]], f[i]))
+                    });
+                    let ms = (crate::sched::TICKS.load(Ordering::Relaxed) - start) * 1000 / crate::arch::HZ as u64;
+                    match got {
+                        Some((from, kind)) => {
+                            let _ = writeln!(t, "hop {} {} {}", ttl, ip_text(&from), ms.max(10));
+                            if kind == 0 || from == target {
+                                break;
+                            }
+                        }
+                        None => {
+                            let _ = writeln!(t, "hop {} * 0", ttl);
+                        }
+                    }
+                }
+            }
+            _ => {
+                let _ = writeln!(t, "error ntp [server] | route | trace <host> | dns <name>");
+            }
+        }
+    });
+    if done.is_none() {
+        t.push_str("error the network is busy just now, or not started\n");
     }
     t
 }

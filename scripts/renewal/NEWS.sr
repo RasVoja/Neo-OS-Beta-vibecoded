@@ -1,0 +1,8 @@
+Sistem
+- Obnova: na jednom mestu vidiš šta donosi osvežavanje, jedno dugme osvežava (OBNOVA, Neo › Obnova).
+- Diferencijalno osvežavanje: kad je na stiku neo-update-delta.tar, putuju samo promenjeni delovi fajla.
+- Povratak: ranija verzija se čuva pored nove; OBNOVA NAZAD vraća na nju, i ponovo napred.
+Programi
+- Neo DOS: OBNOVA (RENEWAL), INSTALL BACK.
+Drajveri
+- U ovom osvežavanju nema promena drajvera.

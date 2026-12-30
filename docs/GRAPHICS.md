@@ -4,7 +4,7 @@
 
 > **Scales to GPU abilities, gives always best brighter sharpest display.**
 
-**Where we are today:** the desk is drawn on the framebuffer the boot loader sets up (UEFI GOP or VBE), write-combining, with no acceleration and no native graphics driver ([TEST-MACHINES.md](TEST-MACHINES.md), [REAL-PC-TEST.md](REAL-PC-TEST.md)). The ISO asks for 1920 x 1080 at 32 bits. This page plans what comes next. Everything here is **[lite]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed.
+**Where we are today:** the desk is drawn on the framebuffer the boot loader sets up (UEFI GOP or VBE), write-combining, with no acceleration and no native graphics driver ([TEST-MACHINES.md](TEST-MACHINES.md), [REAL-PC-TEST.md](REAL-PC-TEST.md)). The ISO asks for 1920 x 1080 at 32 bits. This page plans what comes next. Everything here is **[1.0]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed.
 
 ## The idea, after Amiga RTG
 

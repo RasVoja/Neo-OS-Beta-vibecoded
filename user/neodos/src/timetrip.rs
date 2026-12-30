@@ -251,18 +251,23 @@ pub fn backup(shell: &Shell, arg: &str) {
     at += 1024;
     let _ = files;
     match neo_rt::put(VOLUMES[v].1, &buf[..at], at0) {
-        Ok(_) => println!(
-            "{} {}:{} ({} {}, {} KiB). {} RESTORE {}:{}",
-            tr("Rezervna kopija:", "Backup:"),
-            VOLUMES[v].0,
-            path,
-            count,
-            tr("fajlova", "files"),
-            (at - at0) / 1024,
-            tr("Pregled:", "To look at it:"),
-            VOLUMES[v].0,
-            path
-        ),
+        // Step 365: the car drives forward across the desk.
+        Ok(_) => {
+            neo_rt::tell_desk(neo_rt::TIMETRIP_SHOW, 1, 0);
+            crate::access::caption("Zvuk: motor automobila", "Sound: a car's engine");
+            println!(
+                "{} {}:{} ({} {}, {} KiB). {} RESTORE {}:{}",
+                tr("Rezervna kopija:", "Backup:"),
+                VOLUMES[v].0,
+                path,
+                count,
+                tr("fajlova", "files"),
+                (at - at0) / 1024,
+                tr("Pregled:", "To look at it:"),
+                VOLUMES[v].0,
+                path
+            );
+        }
         Err(_) => println!("{} {}:", tr("Ne mogu da pišem na", "Cannot write to"), VOLUMES[v].0),
     }
 }
@@ -301,8 +306,41 @@ pub fn restore(shell: &Shell, arg: &str) {
         );
         return;
     };
-    let doit = w.next().is_some_and(|x| x.eq_ignore_ascii_case("do") || x.eq_ignore_ascii_case("uradi"));
-    let typed = w.next();
+    // ONLY <file|prefix*> and PROGRAM <name> (step 363): a single file or
+    // one program's settings and files instead of everything.
+    let mut doit = false;
+    let mut typed = None;
+    let mut only: Option<(&str, bool)> = None;
+    while let Some(x) = w.next() {
+        let is = |a: &str, b: &str| x.eq_ignore_ascii_case(a) || x.eq_ignore_ascii_case(b);
+        if is("do", "uradi") {
+            doit = true;
+            typed = w.next();
+        } else if is("only", "samo") {
+            only = w.next().map(|p| (p, false));
+        } else if is("program", "program") {
+            only = w.next().map(|p| (p, true));
+        }
+    }
+    let picked = |name: &str| -> bool {
+        match only {
+            None => true,
+            Some((p, false)) => match p.strip_suffix('*') {
+                Some(pre) => name.len() >= pre.len() && name[..pre.len()].eq_ignore_ascii_case(pre),
+                None => name.eq_ignore_ascii_case(p),
+            },
+            // A program's settings (envarc/<name>...) and its folder (<name>/...).
+            Some((p, true)) => {
+                let starts =
+                    |pre: &str, rest: &str| rest.len() >= pre.len() && rest[..pre.len()].eq_ignore_ascii_case(pre);
+                name.strip_prefix("envarc/").is_some_and(|r| starts(p, r))
+                    || (starts(p, name) && name.as_bytes().get(p.len()) == Some(&b'/'))
+            }
+        }
+    };
+    if let Some((p, prog)) = only {
+        println!("{} {}", if prog { tr("Samo program:", "Only the program:") } else { tr("Samo:", "Only:") }, p);
+    }
     // RESTORE <volume:> alone: the newest backup there (names sort by date).
     let mut newest = [0u8; 120];
     let file = match file.strip_suffix(':').and_then(|v| VOLUMES.iter().find(|x| x.0.eq_ignore_ascii_case(v))) {
@@ -389,7 +427,7 @@ pub fn restore(shell: &Shell, arg: &str) {
     let mut scratch = [0u8; 4096];
     let (mut new, mut changed, mut same, mut bad) = (0, 0, 0, 0);
     entries(tar, |name, at, size| {
-        if name == MANIFEST || name == ".pad" {
+        if name == MANIFEST || name == ".pad" || !picked(name) {
             return true;
         }
         let data = &tar[at..at + size];
@@ -435,15 +473,21 @@ pub fn restore(shell: &Shell, arg: &str) {
     if bad > 0 {
         return;
     }
+    let mut part = neo_rt::lang::Txt::new();
+    if let Some((p, prog)) = only {
+        let _ =
+            core::fmt::Write::write_fmt(&mut part, format_args!(" {} {}", if prog { "PROGRAM" } else { "ONLY" }, p));
+    }
     if !doit {
         if new + changed > 0 {
             println!(
-                "{} RESTORE {} DO {}",
+                "{} RESTORE {}{} DO {}",
                 tr(
                     "Ništa nije zapisano. Da vratiš, otkucaj i datum kopije:",
                     "Nothing was written. To bring it back, type the backup's date too:"
                 ),
                 file,
+                part.as_str(),
                 day.as_str()
             );
         }
@@ -451,9 +495,10 @@ pub fn restore(shell: &Shell, arg: &str) {
     }
     if typed != Some(day.as_str()) {
         println!(
-            "{} RESTORE {} DO {}",
+            "{} RESTORE {}{} DO {}",
             tr("Datum ne odgovara. Otkucaj:", "The date does not match. Type:"),
             file,
+            part.as_str(),
             day.as_str()
         );
         return;
@@ -465,6 +510,9 @@ pub fn restore(shell: &Shell, arg: &str) {
         );
         return;
     }
+    // Step 365: the machine travels back across the desk.
+    neo_rt::tell_desk(neo_rt::TIMETRIP_SHOW, 2, 0);
+    crate::access::caption("Zvuk: vremenska mašina zuji", "Sound: the time machine hums");
     // The return ticket: today's copies of every file that will change.
     let now = neo_rt::clock();
     let mut tat = TICKET.len();
@@ -475,7 +523,7 @@ pub fn restore(shell: &Shell, arg: &str) {
     let mut tcount = 0;
     let mut ok = true;
     entries(tar, |name, at, size| {
-        if name == MANIFEST || name == ".pad" {
+        if name == MANIFEST || name == ".pad" || !picked(name) {
             return true;
         }
         if tat + 512 > TICKET_LEN {
@@ -546,7 +594,7 @@ pub fn restore(shell: &Shell, arg: &str) {
     let mut written = 0;
     let mut failed = 0;
     entries(tar, |name, at, size| {
-        if name == MANIFEST || name == ".pad" {
+        if name == MANIFEST || name == ".pad" || !picked(name) {
             return true;
         }
         let ok = if name.len() + size <= scratch.len() {

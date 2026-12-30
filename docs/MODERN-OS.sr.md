@@ -4,7 +4,7 @@
 
 Najveći deo NBPOS-a uči od klasika (AmigaOS, klasični Mac, BeOS, RISC OS, Plan 9). Ova strana gleda na drugu stranu: na sisteme i projekte koji su novi ili se još razvijaju 2026, i svakom postavlja jedno pitanje: *šta radi što bi idealni OS učinilo boljim, a šta ne treba da kopiramo?* Vlasnik je pitao za FlowOS, HexOS, AnyVM i „Anywhere OS”; dodali smo istraživačke sisteme koji su najvažniji za „OS sa ljudskim licem” (Redox, Theseus, Fuchsia, Qubes OS, NixOS, MINIX 3).
 
-Sve što odavde uzimamo je **[lite]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban. Koraci kodiranja **355 do 360** su na kraju. Svaka ideja nosi svoj *Inspirisano* (Inspired by) kredit.
+Sve što odavde uzimamo je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban. Koraci kodiranja **355 do 360** su na kraju. Svaka ideja nosi svoj *Inspirisano* (Inspired by) kredit.
 
 ## Na prvi pogled
 
@@ -89,6 +89,8 @@ Napomena o imenu: program za rezervne kopije se sada zove Vremeplov (ranije Čuv
 **Šta je:** ceo sistem, paketi i podešavanja, zapisan u jednom fajlu; izgradi ga ponovo bilo gde i dobiješ isti sistem. Svaka promena je nova *generacija* u koju možeš da se vratiš pri pokretanju (to već navodimo kao uzor za verzije `ENV:`-a).
 
 **Šta NBPOS uzima:** **Neo recept** (EN *Neo Recipe*), bez programskog jezika. Podešavanja › *Ponesi svoj Neo* zapiše jedan čitljiv tekstualni fajl: programi instalirani iz Riznice, tema, Traka, podešavanja iz `ENVARC:`-a, deljenja Kućnog servera, Gosti. Na novom PC-ju instaler (ili `RECIPE APPLY` u Neo DOS-u) ga pročita, pokaže plan rečenicama kao što instaler već radi i napravi isti Neo. Dokumenti putuju sa Vremeplovom, ne u receptu.
+
+Još od NixOS-a (17. decembar 2026): paketi po grupama, Riznica kao polica, generacije programa, *Probaj*, koraci 878 do 884, [NIXOS.sr.md](NIXOS.sr.md).
 
 *Inspirisano: NixOS (Elko Dolstra, 2003/2006), Fedora Kickstart (Red Hat, 1999), Apple Migration Assistant (2003).*
 

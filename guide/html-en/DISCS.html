@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>DVD and Blu-ray: writing through the file system, images both
+ways, playback (steps 869 and 870)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="dvd-and-blu-ray-writing-through-the-file-system-images-both-ways-playback-steps-869-and-870">DVD
+and Blu-ray: writing through the file system, images both ways, playback
+(steps 869 and 870)</h1>
+<p>The owner asked (17 December 2026) for full DVD and Blu-ray support:
+<strong>transparent writing through the file system on RW
+media</strong>, writing <strong>from and to ISO, IMG and similar
+files</strong>, and <strong>the most playback that free software
+allows</strong>. This page is the proposed solution and the open
+discussion. Documentation only, nothing is coded. Steps 869 (writing,
+images and archives, 1.1, 4 pm) and 870 (playback, video discs and
+copying your own discs, 1.1, 3.5 pm) are in <a
+href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>. x86_64 first, ARM stub. Any
+USB or SATA optical drive; nothing needs Neo hardware.</p>
+<h2
+id="0-what-the-plan-already-had-checked-in-main-on-17-december-2026">0.
+What the plan already had (checked in main on 17 December 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What it covers</th>
+<th>What it does not cover</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>343</td>
+<td>ISO 9660 and UDF handlers in the Fortress, <strong>read
+only</strong></td>
+<td>writing</td>
+</tr>
+<tr class="even">
+<td>215</td>
+<td>Mount an ISO by right click, read only, <em>Mount</em> and
+<em>Eject</em> in Cabinet</td>
+<td>IMG, BIN and CUE, disc to image</td>
+</tr>
+<tr class="odd">
+<td>362</td>
+<td>Time Traveller burns a <strong>backup</strong> to CD, DVD or Blu-ray
+and splits it across discs</td>
+<td>any other burning, file system on RW</td>
+</tr>
+<tr class="even">
+<td>310 to 315</td>
+<td>Gramophone's Disc mode: <strong>audio CD</strong></td>
+<td>video DVD and Blu-ray</td>
+</tr>
+</tbody>
+</table>
+<p>So writing through the file system on RW media, images both ways and
+video playback had no step. Steps 869 and 870 add them and reuse the
+handlers of 343 and 215 and the burn code of 362, so nothing is done
+twice.</p>
+<h2 id="1-the-solution-in-one-table">1. The solution in one table</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>What you see</th>
+<th>How it works</th>
+<th>Free software under it (licences to be checked)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>File system on RW media</strong></td>
+<td>Put in a DVD+RW, DVD-RW, DVD-RAM or BD-RE and it appears in Cabinet
+as a disk: copy, rename, delete, like a stick</td>
+<td>A Neo <code>UDF:</code> handler in <code>DEVS:</code> (modularity
+rule) writes UDF 2.01 straight to the drive with MMC commands; DVD+RW,
+DVD-RAM and BD-RE are random-writable in 32 KiB (DVD) or 64 KiB (BD)
+blocks, DVD-RW is first switched to restricted overwrite; writes are
+cached in RAM and flushed on <em>Eject</em> or after a quiet moment,
+with a lamp <em>Writing… do not eject</em></td>
+<td>our own handler; UDF knowledge from udftools (GPL) and the Linux UDF
+driver</td>
+</tr>
+<tr class="even">
+<td><strong>Write-once media</strong> (DVD±R, BD-R)</td>
+<td>A <em>Burn folder</em> on the desk: drop files, press <em>Burn</em>;
+later <em>Add to disc</em> appends a new session</td>
+<td>Staging in <code>TEMP:</code>, then a whole session is written;
+multisession for later additions</td>
+<td>libburnia: libburn and libisofs, xorriso (GPL; our ISO build already
+uses xorriso)</td>
+</tr>
+<tr class="odd">
+<td><strong>Image to disc</strong></td>
+<td>Right click on ISO or IMG › <em>Burn to disc</em>; Neo DOS
+<code>DISC BURN &lt;image&gt;</code></td>
+<td>Raw write of the image, then read back and check SHA-256</td>
+<td>libburn or growisofs (dvd+rw-tools, GPL)</td>
+</tr>
+<tr class="even">
+<td><strong>Disc to image</strong></td>
+<td>Right click on the disc › <em>Save disc as image</em>; `DISC IMAGE
+<file> [FORMAT=ISO</td>
+<td>BIN]`</td>
+<td>Data discs to ISO; audio and mixed CDs to BIN and CUE; bad sectors
+retried like ddrescue and listed in a report</td>
+</tr>
+<tr class="odd">
+<td><strong>Folder to image</strong></td>
+<td>Right click on a folder › <em>Make disc image</em>;
+<code>DISC MAKE &lt;folder&gt; &lt;file&gt;</code></td>
+<td>ISO 9660 with Joliet and Rock Ridge, plus UDF for files over 4 GiB,
+Cyrillic names kept</td>
+<td>libisofs, xorriso</td>
+</tr>
+<tr class="even">
+<td><strong>Open an image without a disc</strong></td>
+<td>Double click an ISO, IMG, BIN and CUE, NRG, MDF and MDS or CHD and
+it mounts read-only in Cabinet</td>
+<td>Loop mount through the same handlers as a real disc</td>
+<td>our handlers; libcdio (GPL) for odd formats; chdman (MAME, BSD) for
+CHD</td>
+</tr>
+<tr class="odd">
+<td><strong>Erase and format</strong></td>
+<td><em>Erase disc</em> (quick or full), <em>Format for files</em>
+(UDF)</td>
+<td>MMC blank and format commands</td>
+<td>libburn</td>
+</tr>
+<tr class="even">
+<td><strong>DVD playback</strong></td>
+<td>Cinema opens on the disc: menus, chapters, audio tracks, subtitles;
+the Disc mode look of Gramophone</td>
+<td>libdvdnav and libdvdread on top of FFmpeg; hardware decoding through
+VA-API where the card has it (the owner's Arc B580 decodes MPEG-2 and
+H.264)</td>
+<td>libdvdnav, libdvdread (GPL), FFmpeg (LGPL and GPL)</td>
+</tr>
+<tr class="odd">
+<td><strong>Blu-ray playback</strong></td>
+<td>The same, with BD menus</td>
+<td>libbluray; BD-J (Java) menus only if a Java runtime is installed,
+otherwise <em>simple menu</em> (title list)</td>
+<td>libbluray (LGPL), optional OpenJDK</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="1b-everything-else-that-free-software-can-do-the-owner-everything-that-is-possible-17-december-2026">1b.
+Everything else that free software can do (the owner: <em>"everything
+that is possible"</em>, 17 December 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>What Neo adds</th>
+<th>Free software under it (licences to be checked)</th>
+<th>Step</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>More media as a file system</strong></td>
+<td>CD-RW (UDF with fixed packets), DVD-RAM, <strong>BD-R as a file
+system</strong> through pseudo-overwrite (UDF 2.50 and 2.60: you can
+change files on a write-once Blu-ray until it is full), BD-XL (100 and
+128 GB), DVD+R DL with the layer break set for you</td>
+<td>our <code>UDF:</code> handler, libburn</td>
+<td>869</td>
+</tr>
+<tr class="even">
+<td><strong>Long-term archives</strong></td>
+<td>M-DISC DVD and BD; <em>Protect this disc</em> adds error-correction
+data so a scratched disc can still be read (on the disc or as a file
+beside it)</td>
+<td>dvdisaster (GPL)</td>
+<td>869</td>
+</tr>
+<tr class="odd">
+<td><strong>Disc health</strong></td>
+<td><em>Check disc</em>: read speed, error rates (C1 and C2 on CD, PI
+and PO on DVD, LDC and BIS on BD where the drive reports them) and a
+picture of the surface; <em>Is this disc still safe?</em></td>
+<td>QPxTool (GPL, drive support varies), our own read test</td>
+<td>869</td>
+</tr>
+<tr class="even">
+<td><strong>Audio CDs</strong></td>
+<td>Burn audio CDs gapless with CD-Text and mixed or Enhanced CD;
+<strong>secure ripping</strong> to FLAC with AccurateRip and CUETools
+database checks, in Gramophone's Disc mode</td>
+<td>cdrdao (GPL), cyanrip or whipper (GPL), libcdio-paranoia</td>
+<td>869 (burning), 310 to 315 (ripping)</td>
+</tr>
+<tr class="odd">
+<td><strong>More image formats</strong></td>
+<td>Read ISO, IMG, BIN and CUE, CCD and SUB, NRG, MDF and MDS, CDI, CHD;
+write ISO, BIN and CUE, CHD; convert between them
+(<code>DISC CONVERT</code>)</td>
+<td>libcdio, libmirage (GPL, to be checked), chdman</td>
+<td>869</td>
+</tr>
+<tr class="even">
+<td><strong>Make a video disc</strong></td>
+<td>NeoFilm › Export › <em>Disc</em>: a DVD-Video with menus and
+chapters, or a Blu-ray or AVCHD disc from your own videos; then burn or
+save as ISO</td>
+<td>dvdauthor (GPL), tsMuxeR (Apache 2.0), FFmpeg</td>
+<td>870</td>
+</tr>
+<tr class="odd">
+<td><strong>Copy an unprotected disc to files</strong></td>
+<td><em>Save disc as video</em>: titles of your own DVDs and Blu-rays to
+MKV with chapters, all audio tracks and subtitles</td>
+<td>FFmpeg, libdvdnav, libbluray, mkvtoolnix (GPL)</td>
+<td>870</td>
+</tr>
+<tr class="even">
+<td><strong>Everything playable</strong></td>
+<td>DVD-Video, Blu-ray (BDMV), AVCHD, VCD and SVCD, the video part of
+DVD-Audio and unencrypted DVD-Audio (MLP), HD DVD without encryption (to
+be checked), HDR10 from unencrypted UHD discs you made, PGS and DVD
+subtitles, resume and bookmarks per disc</td>
+<td>FFmpeg, libdvdnav, libbluray</td>
+<td>870</td>
+</tr>
+<tr class="odd">
+<td><strong>3D Blu-ray</strong></td>
+<td>2D playback always; 3D (MVC) only if a free decoder is mature
+(question H)</td>
+<td>FFmpeg (MVC decoding to be checked)</td>
+<td>870</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-playback-what-free-software-can-and-cannot-do">2. Playback:
+what free software can and cannot do</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Disc</th>
+<th>Plays in Neo?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Your own video DVD, DVD from a camcorder, home-made Blu-ray or
+AVCHD</td>
+<td><strong>Yes, fully</strong></td>
+<td>No encryption</td>
+</tr>
+<tr class="even">
+<td>Commercial DVD with CSS</td>
+<td><strong>Not out of the box</strong> (see question A)</td>
+<td>Needs CSS descrambling (libdvdcss); the law on breaking copy
+protection differs by country</td>
+</tr>
+<tr class="odd">
+<td>Commercial Blu-ray (AACS, BD+)</td>
+<td><strong>No</strong></td>
+<td>Needs AACS keys and BD+ code that Neo will not ship (libaacs,
+libbdplus without keys)</td>
+</tr>
+<tr class="even">
+<td>4K Ultra HD Blu-ray (AACS 2.0)</td>
+<td><strong>No</strong></td>
+<td>No free way exists</td>
+</tr>
+<tr class="odd">
+<td>Audio CD, Video CD, Super Video CD</td>
+<td><strong>Yes</strong></td>
+<td>Gramophone's Disc mode and Cinema</td>
+</tr>
+<tr class="even">
+<td>Region codes</td>
+<td>We never change the drive's region</td>
+<td>RPC-2 is in the drive's firmware; changing it is limited and can
+lock the drive</td>
+</tr>
+</tbody>
+</table>
+<p>When a disc cannot play, Cinema says so honestly in one sentence
+(<em>"This disc is copy protected; Neo cannot play it"</em>) and does
+not hang.</p>
+<h2 id="3-discussion-open-questions">3. Discussion (open questions)</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Question</th>
+<th>Options</th>
+<th>Proposal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A</strong></td>
+<td>CSS on commercial DVDs</td>
+<td>1) Neo does not ship libdvdcss, honest message; 2) Neo ships it; 3)
+a separate optional package the user adds</td>
+<td><strong>1</strong> until a legal check of Serbian and EU law (the
+Serbian copyright law, the EU Copyright Directive 2001/29/EC); this
+choice is the owner's after that check</td>
+</tr>
+<tr class="even">
+<td><strong>B</strong></td>
+<td>BD-J menus need Java (about 40 to 50 MB)</td>
+<td>1) never; 2) optional package; 3) always</td>
+<td><strong>2</strong>: simple title menu by default</td>
+</tr>
+<tr class="odd">
+<td><strong>C</strong></td>
+<td>CD-RW in the <code>UDF:</code> handler</td>
+<td>CD-RW needs fixed packets and is slow</td>
+<td><strong>Decided: included</strong> (the owner, <em>"everything that
+is possible"</em>, 17 December 2026), see 1b</td>
+</tr>
+<tr class="even">
+<td><strong>D</strong></td>
+<td>Where the RAM cache flushes</td>
+<td>on Eject only, or also after 5 s quiet</td>
+<td><strong>Both</strong>, with the lamp; a power cut can lose at most
+the last 5 s</td>
+</tr>
+<tr class="odd">
+<td><strong>E</strong></td>
+<td>The owner's drive</td>
+<td>The WRX80 test PC may have no optical drive</td>
+<td><strong>Ask the owner</strong>; a USB DVD or BD writer is enough for
+the test</td>
+</tr>
+<tr class="even">
+<td><strong>G</strong></td>
+<td>AACS keys you bring yourself</td>
+<td>libaacs can read a key file the user puts there; Neo never ships or
+downloads keys</td>
+<td><strong>Open, legal</strong>: same check as A; until then Neo does
+not look for such a file</td>
+</tr>
+<tr class="odd">
+<td><strong>H</strong></td>
+<td>3D Blu-ray (MVC)</td>
+<td>wait for a free decoder, or 2D only</td>
+<td><strong>2D only</strong> until a free decoder is mature</td>
+</tr>
+<tr class="even">
+<td><strong>F</strong></td>
+<td>The Linux packet-writing driver (pktcdvd)</td>
+<td>it is deprecated in recent Linux kernels (to be checked)</td>
+<td>Our own handler, not pktcdvd; the Linux box only as a fallback</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-inspired-by">4. Inspired by</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Platform</th>
+<th>Year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DirectCD (Adaptec), packet writing</td>
+<td>Windows</td>
+<td>1990s</td>
+</tr>
+<tr class="even">
+<td>Toast (Astarte, later Roxio)</td>
+<td>Mac</td>
+<td>1990s</td>
+</tr>
+<tr class="odd">
+<td>Burn folders</td>
+<td>Mac OS X</td>
+<td>2000s (to be checked)</td>
+</tr>
+<tr class="even">
+<td>growisofs and dvd+rw-tools (Andy Polyakov)</td>
+<td>Linux</td>
+<td>2000s</td>
+</tr>
+<tr class="odd">
+<td>K3b</td>
+<td>Linux (KDE)</td>
+<td>1998 onward</td>
+</tr>
+<tr class="even">
+<td>libburnia (libburn, libisofs, xorriso)</td>
+<td>Linux and BSD</td>
+<td>2006 onward</td>
+</tr>
+<tr class="odd">
+<td>VLC (VideoLAN)</td>
+<td>many</td>
+<td>2001</td>
+</tr>
+<tr class="even">
+<td>CDTV and CD32 players (Commodore)</td>
+<td>Amiga</td>
+<td>1991, 1993</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-menus-and-commands">5. Menus and commands</h2>
+<ul>
+<li>Start menu › Discs (in Cabinet's place in the menu, no new program);
+pull-down Cabinet › Disc › <em>Burn</em>, <em>Save as image</em>,
+<em>Erase</em>, <em>Format for files</em>, <em>Eject</em>.</li>
+<li>Cinema › File › <em>Open disc</em>; Gramophone › Mode › Disc for
+audio CDs.</li>
+<li>Neo DOS: <code>DISC INFO</code>, <code>DISC BURN</code>,
+<code>DISC IMAGE</code>, <code>DISC MAKE</code>,
+<code>DISC ERASE</code>, <code>DISC FORMAT</code>,
+<code>DISC EJECT</code>.</li>
+</ul>
+<p><strong>Serbian angle:</strong> disc and file names in Cyrillic
+survive (Joliet and UDF are Unicode); <em>Save disc as image</em> is the
+quickest way to rescue family DVDs and school CDs from the 2000s before
+they fade; a guide <em>Save old discs</em> in the Neo Guide (852).</p>
+<h2
+id="6-code-what-works-today-17-december-2026-first-parts-of-steps-869-and-870">6.
+Code: what works today (17 December 2026, first parts of steps 869 and
+870)</h2>
+<p><code>neo-disc.library</code> (alias <code>cdrom.library</code>,
+<code>user/neo-disc</code>) and Neo DOS <code>DISC</code>. Nothing here
+needs a burner, so it works on every PC now. Pull-down Neo › <em>Disc
+images (DISC)</em>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DISC IMAGE &lt;folder/&gt; TO &lt;file.iso&gt; [LABEL=&lt;name&gt;]</code></td>
+<td>A folder (with its subfolders) as an ISO 9660 + Joliet image: short
+names for old systems, real names (Cyrillic, č ć š ž đ) for Windows,
+macOS and Linux; the SHA-256 is shown. Up to 4 MiB for now (the biggest
+file Neo's disk writes in one go), 128 files, 32 folders</td>
+</tr>
+<tr class="even">
+<td><code>DISC INFO &lt;image&gt;</code></td>
+<td>The format (ISO, raw 2352 BIN/IMG/MDF mode 1 or 2, 2336, Nero NRG,
+UDF only), the volume's name and size, Joliet and UDF bridge, and what
+the disc is: data, <strong>DVD-Video with its titles and
+chapters</strong>, Blu-ray (with or without AACS), VCD, AVCHD (step
+870)</td>
+</tr>
+<tr class="odd">
+<td><code>DISC LIST &lt;image&gt; [folder]</code></td>
+<td>The files inside, with their real names</td>
+</tr>
+<tr class="even">
+<td><code>DISC CHECK &lt;image&gt; [sum]</code></td>
+<td>SHA-256 of an image of any size, compared with the sum typed or with
+<code>&lt;image&gt;.sha256</code> beside it</td>
+</tr>
+<tr class="odd">
+<td><code>DISC CONVERT &lt;image&gt; TO &lt;file.iso&gt;</code></td>
+<td>BIN (also through its CUE), IMG, MDF and NRG to a plain ISO (same 4
+MiB limit)</td>
+</tr>
+<tr class="even">
+<td><code>DISC BURN</code>, <code>DISC ERASE</code>,
+<code>DISC PLAY</code></td>
+<td>Say what they wait for: the burner driver and <code>UDF:</code>
+(869), libdvdnav and libbluray in Cinema (870)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>No copy protection is broken or skipped: a CSS disc is named, an
+AACS Blu-ray gets the honest message, Neo ships no keys (open questions
+A and G above stay open).</li>
+<li>Tested: host tests of the library (an image read back through both
+trees, a raw 2352 image, a CUE sheet, 200 random images without a panic)
+and the QEMU boot test (IMAGE, INFO, LIST, CHECK); the image opens in
+xorriso.</li>
+<li>Not yet: the burner, <code>UDF:</code>, images over 4 MiB,
+playback.</li>
+</ul>
+</body>
+</html>

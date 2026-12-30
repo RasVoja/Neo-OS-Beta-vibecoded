@@ -410,16 +410,21 @@ pub fn draw(s: &Screen) {
     // In the desk's language, like the Clock and the Meter (owner's
     // Cyrillic test, 9.12.2026: it stayed in Latin).
     s.text(x + 22, y + 6, super::lang::pick("Gramofon", "Gramophone").as_str(), 1, pal().ink);
-    // The plinth.
-    s.rect(x + 6, y + 26, w - 12, 140, WOOD);
-    s.frame(x + 6, y + 26, w - 12, 140, 0x4A2E1A);
+    // The plinth, in the skin's colours (steps 312, 328, 441).
+    let sk = skin_colours();
+    s.rect(x + 6, y + 26, w - 12, 140, sk.base);
+    s.frame(x + 6, y + 26, w - 12, 140, sk.edge);
     for k in 0..6 {
-        // The wood's grain.
-        s.rect(x + 10, y + 34 + k * 22, w - 20, 1, 0x6A4226);
+        // The wood's grain, or the player's lines.
+        s.rect(x + 10, y + 34 + k * 22, w - 20, 1, sk.grain);
     }
     let (cx, cy) = centre();
     s.disc(cx, cy, R + 4, 0x2A2A2A);
-    record(s, (cx, cy), R, ANGLE.load(Ordering::Relaxed));
+    if sk.cd {
+        compact_disc(s, (cx, cy), R, ANGLE.load(Ordering::Relaxed));
+    } else {
+        record(s, (cx, cy), R, ANGLE.load(Ordering::Relaxed));
+    }
     // The tonearm: from its pivot, at rest along the right edge, playing
     // with its head on the record's grooves.
     let (pxc, pyc) = pivot();
@@ -445,6 +450,9 @@ pub fn draw(s: &Screen) {
     let playing = PLAYING.load(Ordering::Relaxed);
     let words = if playing { super::lang::pick("Svira", "Plays") } else { super::lang::pick("Stoji", "Stopped") };
     s.text(x + 68, y + h - 22, words.as_str(), 1, pal().ink);
+    if playing {
+        visualisation(s, (x + 122, y + h - 24, 62, 18));
+    }
     // The guest resident dances beside it while it plays, once it is here.
     if playing && on() {
         guest(s, (guest_x(), y + h - 52));
@@ -559,4 +567,102 @@ pub fn palm(s: &Screen, x: i32, y: i32) {
     s.line(x + 7, y + 3, x + 1, y + 4, 1, GREEN);
     s.line(x + 7, y + 3, x + 12, y + 5, 1, GREEN);
     s.line(x + 7, y + 3, x + 6, y, 1, GREEN);
+}
+
+// ------------------------------------------- skins and the visualisation
+
+/// The Gramophone's skin (steps 312 and 328; `GRAMOPHONE SKIN`): 0 follows
+/// the look (step 441), 1 palm wood, 2 Platinum CD player, 3 Silver Remote
+/// (CDTV), 4 Blue Disc (CD32), 5 Gold Lines (3DO). The CD skins play a
+/// compact disc instead of a record. All drawn by us; no maker's artwork.
+/// Inspired by: Winamp skins (1997), the CDTV (1991), the CD32 (1993), the
+/// 3DO (1993), Mac OS 8's Platinum appearance (1997).
+pub static SKIN: AtomicU64 = AtomicU64::new(0);
+
+struct Skin {
+    base: u32,
+    grain: u32,
+    edge: u32,
+    cd: bool,
+}
+
+fn skin_colours() -> Skin {
+    let sk = |base, grain, edge, cd| Skin { base, grain, edge, cd };
+    match SKIN.load(Ordering::Relaxed) {
+        1 => sk(WOOD, 0x6A4226, 0x4A2E1A, false),
+        2 => sk(0xDDDDDD, 0xC4C4C4, 0x808080, true),
+        3 => sk(0x1A1A1A, 0x2E2E2E, 0x000000, true),
+        4 => sk(0x34343E, 0x2A50A0, 0x16161C, true),
+        5 => sk(0x101010, 0x8A6A20, 0x000000, true),
+        // Follow the look (step 441): Roots and Neo Silver keep the palm
+        // wood; the others take their accent and border.
+        _ if on() || LOOK.load(Ordering::Relaxed) == 0 => sk(WOOD, 0x6A4226, 0x4A2E1A, false),
+        _ => sk(mix(pal().accent, 0x000000, 1, 2), pal().accent, pal().line, false),
+    }
+}
+
+/// A compact disc for the CD skins: silver, the rainbow of its tracks in
+/// rings, a sheen that turns with it, the clear hub.
+fn compact_disc(c: &Screen, (cx, cy): (i32, i32), r: i32, deg: i32) {
+    const HUES: [u32; 6] = [0xE0B0D0, 0xB0C8F0, 0xB0F0E0, 0xE8F0B0, 0xF0C8A0, 0xD8D8E0];
+    c.disc(cx, cy, r, 0xC8CCD2);
+    let mut k = r - 3;
+    while k > r / 3 {
+        c.disc(cx, cy, k, HUES[((k / 5) % 6) as usize]);
+        c.disc(cx, cy, k - 2, mix(HUES[((k / 5) % 6) as usize], 0xC8CCD2, 1, 2));
+        k -= 5;
+    }
+    let (sn, cs) = (sin1000(deg), sin1000(deg + 90));
+    for t in -2..=2 {
+        let (dx, dy) = (cs * (r - 4) / 1000, sn * (r - 4) / 1000);
+        c.line(cx - dx + t, cy - dy, cx + dx + t, cy + dy, 1, 0xFFFFFF);
+    }
+    c.disc(cx, cy, r / 3, 0xE8ECF0);
+    c.disc(cx, cy, r / 6, 0x9AA0A8);
+    c.disc(cx, cy, r / 12 + 1, pal().tile);
+}
+
+/// The look's own music visualisation while it plays (step 441): QL
+/// paper and ink bars in the ICE looks, copper bars in the Amiga looks,
+/// gold sparks in Gold Cabinet, and the look's accent bars elsewhere.
+/// It follows the turntable's clock, so it stands still when stopped.
+/// Inspired by: Winamp's spectrum (1997), the Amiga copper (1985).
+fn visualisation(s: &Screen, (x, y, w, h): (i32, i32, i32, i32)) {
+    let t = PLAYED_MS.load(Ordering::Relaxed) / 100;
+    let level = |k: i32| -> i32 {
+        let v = (t * 37 + k * 53 + (t / 3) * k * 11) % 97;
+        2 + v * (h - 2) / 97
+    };
+    match LOOK.load(Ordering::Relaxed) {
+        1 | 3 => {
+            s.rect(x, y, w, h, 0x000000);
+            for k in 0..8 {
+                let l = level(k);
+                s.rect(x + 1 + k * 8, y + h - l, 6, l, if k % 2 == 0 { 0x00D000 } else { 0xD00000 });
+            }
+        }
+        8..=11 => {
+            // Copper: bands of colour that slide up and down.
+            for r in 0..h {
+                let band = ((r + t) % 12) as u32;
+                let c = mix(0x2040C0, 0xF0A030, band as i32, 11);
+                s.rect(x, y + r, w, 1, c);
+            }
+        }
+        12 => {
+            s.rect(x, y, w, h, 0x000000);
+            for k in 0..14 {
+                let (px, py) = ((k * 29 + t * 7) % w, (k * 13 + t * 5) % h);
+                s.rect(x + px, y + py, 2, 2, 0xFFD34D);
+            }
+        }
+        _ => {
+            s.rect(x, y, w, h, pal().page);
+            for k in 0..8 {
+                let l = level(k);
+                s.rect(x + 1 + k * 8, y + h - l, 6, l, pal().accent);
+            }
+            s.frame(x, y, w, h, pal().line);
+        }
+    }
 }

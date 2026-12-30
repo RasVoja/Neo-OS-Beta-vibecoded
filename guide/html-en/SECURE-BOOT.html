@@ -28,11 +28,11 @@
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
 <h1 id="secure-boot">Secure Boot</h1>
 <p>The normal stick (GRUB,
-<code>neo-boing-platinum-os-lite-x86_64.iso</code>) does
-<strong>not</strong> start with Secure Boot on: GRUB's shim check cannot
-verify Fortress, which is an ELF file, not a signed PE. For PCs with
-Secure Boot there is a second image:</p>
-<pre><code>neo-boing-platinum-os-lite-x86_64-secureboot.img</code></pre>
+<code>neo-boing-platinum-os-x86_64.iso</code>) does <strong>not</strong>
+start with Secure Boot on: GRUB's shim check cannot verify Fortress,
+which is an ELF file, not a signed PE. For PCs with Secure Boot there is
+a second image:</p>
+<pre><code>neo-boing-platinum-os-x86_64-secureboot.img</code></pre>
 <p>Write it to a USB stick as a disk image (Rufus in DD mode,
 balenaEtcher, or <code>dd</code>). It starts only on UEFI PCs, with
 Secure Boot on or off.</p>

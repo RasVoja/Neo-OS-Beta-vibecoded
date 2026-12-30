@@ -2,7 +2,7 @@
 
 **English** · [Srpski](MORPHOS.sr.md) · Plan, 28 November 2026; MorphOS 3.x and BasicWorks part added 16 December 2026.
 
-**MorphOS** (first public releases from 2000, steady releases from 2002 on PowerPC Macs and Pegasos boards) is the Amiga-style system that kept the Amiga feel and made it fast and modern: the *Ambient* desktop, MUI programs, a quick start and a calm, consistent look. NBPOS already borrows much from the Amiga ([AMIGA.md](AMIGA.md)); this page lists seven everyday conveniences that MorphOS users love. Everything here is **[lite]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed.
+**MorphOS** (first public releases from 2000, steady releases from 2002 on PowerPC Macs and Pegasos boards) is the Amiga-style system that kept the Amiga feel and made it fast and modern: the *Ambient* desktop, MUI programs, a quick start and a calm, consistent look. NBPOS already borrows much from the Amiga ([AMIGA.md](AMIGA.md)); this page lists seven everyday conveniences that MorphOS users love. Everything here is **[1.0]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed.
 
 Credits are given as fairly as we can. Where a detail of the MorphOS original still needs checking on a real MorphOS machine, the line says so; corrections are welcome as issues.
 
@@ -29,18 +29,18 @@ After step 214 ([MAP.md](MAP.md)):
 | Step | Work |
 | --- | --- |
 | 215 | Mount an image by right-click: ISO 9660 and UDF reader in the Fortress (read-only), loop mounting in the Linux box, *Mount* and *Eject* in Cabinet Pro and Neo DOS (`MOUNT`, `EJECT`) |
-| 216 | Breadcrumb bar in Cabinet Pro, with drop to move and sibling menus |
+| 216 | Breadcrumb bar in Cabinet Pro, with drop to move and sibling menus; **first part coded** (round 13, 24 December 2026: `PATHBAR`, REAL-PC-TEST 4ch) |
 | 217 | Gadget menus on every Neo Kit window; the same menu on the title bar |
 | 218 | Clips: clipboard history on the Bar, pinning, Keyring exclusion, Kids' room rule |
 | 219 | Emulation in a window: windowed mode and pixel-sharp scaling for every Arcade emulator, Neo + Enter |
-| 220 | Arcade Amiga wizard: ROM finder (Amiga Forever, AROS ROM), Workbench set-up from the user's disks, WHDLoad folder import, one Arcade box |
+| 220 | Arcade Amiga wizard: ROM finder (Amiga Forever, AROS ROM), Workbench set-up from the user's disks, WHDLoad folder import, one Arcade box; **first part coded** (round 13, 24 December 2026: `AMIGA ROMS`, REAL-PC-TEST 4ch) |
 | 221 | A disk as a file: `DEVS:Disks/` raw images behind Lock, backup and restore with a named confirmation |
 
 About **9 person-months**: image mounting 1.5, breadcrumbs 0.5, gadget menus 1, Clips 1, emulation in a window 1, the Amiga wizard 2.5, a disk as a file 1.5. Each step with a boot test or a screenshot test.
 
 ## Other Amiga roads: p.OS, Amithlon and Amiga Anywhere (added 29 November 2026)
 
-MorphOS was one of several attempts around 2000 to carry the Amiga forward. Three others failed as products but left good ideas. NBPOS takes one concrete thing from each. All three are **[lite]**.
+MorphOS was one of several attempts around 2000 to carry the Amiga forward. Three others failed as products but left good ideas. NBPOS takes one concrete thing from each. All three are **[1.0]**.
 
 ### p.OS (proDAD, 1996 to 1998)
 
@@ -227,3 +227,50 @@ The owner chose (16 December 2026): *"VNC server, RDesktop: put them in 1.1."*
 | 786 | 1.1 | M25, VNC server (wayvnc-style, off by default, password, lamp, view only or control, one-time *Help me* code) and RDP/VNC client in a Neo window (FreeRDP, LibVNCClient), clipboard and file drop; x86_64 first (ARM stub) | 2 pm |
 
 See also [ATARI.md](ATARI.md), [FEATURES.md](FEATURES.md), [AMIGA.md](AMIGA.md), [GAMES.md](GAMES.md), [NETWORK-DATA.md](NETWORK-DATA.md).
+
+## Code: steps 776, 769 and 773 (17 December 2026)
+
+| Step | What works | Not yet |
+| --- | --- | --- |
+| 776 | Neo DOS `HASH <file> [SHA256|CRC32]`, `TIMEIT <command>`, `NEWER <a> <b>` (sets `newer` 1 or 0), `PATHPART DIR|FILE|BASE|EXT|VOLUME <path>`, `TEE <file> <command>` (the output on the screen and in the file, through a capture in `neo-rt`), `REQUESTSTRING "<question>" [VAR=] [DEFAULT=]`, `REQUESTCHOICE "<title>" "<text>" "<a|b|c>" [VAR=]` (a number or the first letters), `WAITFOR <file> [TIMEOUT=]`, `BATTERY`, `NETSTAT`, `QUOTE <text>` (`*"` and `**` the AmigaDOS way) | `BATTERY` reads nothing yet (ACPI battery methods need AML); `NETSTAT` has no connections to list until TCP (step 276); requesters are text in Neo DOS, the Neo Kit window comes with the desk's requester |
+| 769 | `FREEZE <task|name>` and `THAW <task|name>` (PAUSE and RESUME of steps 206 and 207 by a program's name too), `FREEZE` alone lists the frozen ones; Neo › *Freeze a program (FREEZE)* | The button in the Caretaker and on the Bar |
+| 773 | `neo:` links typed alone or with `OPEN`: `neo:prefs/<word>`, `neo:dos/<command>` (`+` and `%20` for spaces), `neo:folder/<volume:path>`, `neo:help/<topic>`; `LINK <command>`, `LINK PREFS <word>`, `LINK FOLDER <path>` make one; Neo › *Tools › Make a link (LINK)* | *Copy link* in Prefs and Cabinet (clipboard), links clicked in Quill and Letter |
+
+Inspired by: MorphOS 2.0 to 3.20 (2008 to 2025), AmigaDOS 3.1 `PATHPART`, `REQUESTSTRING`, `REQUESTCHOICE` (1994), Unix `tee` (1974) and `time` (1971), Windows `ms-settings:` links (2015).
+
+## Code: steps 762 and 764 (17 December 2026)
+
+| Step | Done | Not yet |
+| --- | --- | --- |
+| 762 | `PREFS <words>`: every word must match, in Serbian or English, with or without č ć š ž đ; 30 words of other systems (Windows *control panel*, *wallpaper*, *ease of access*, Mac *appearance*, *universal access*, AmigaOS *screenmode*, *locale*, *wbstartup*, Serbian Windows *pozadina*, *bežična* ...) say which Neo word they mean; `neo:prefs/<word>` links (step 773) are the direct links | The search field of the graphic Prefs window (Neo Kit, steps 617 to 619), *Settings for this…* in right-click menus |
+| 764 | `FILENOTE <file> "<note>"`, `FILENOTE <file>`, `FILENOTE <file> ""`, `FILENOTE LIST`, `FILENOTE FIND <word>`; `DIR` shows the note under its file; kept in `DH0:filenotes` | A real extended attribute in diskfs (the note does not follow a `COPY` or `RENAME` yet), the Note column and *Hidden files* in Cabinet Pro (not coded yet) |
+
+Inspired by: FILENOTE (AmigaDOS, 1985), Ambient's Comment column (MorphOS), the search of Windows Settings (2015) and macOS System Settings (2022). Test list: REAL-PC-TEST 4bi.
+
+## Code: steps 772, 763 and 765 (17 December 2026)
+
+| Step | Done | Not yet |
+| --- | --- | --- |
+| 772 | neo-zip.library (alias xadmaster.library): ZIP read (stored and deflate, CRC-32 checked), written (stored and deflate, step 772 second part); `ZIP LIST`, `ZIP TYPE`, `UNPACK [TO]`, `PACK <folder/ or pattern>`; names cannot leave the folder | Archives shown as folders in Cabinet Pro and the Drawer, LhA, 7z, tar.gz; archives over 2 MB |
+| 763 | `DISKHEALTH`: the NVMe health log (temperature, life used, spare, hours, power cycles, unsafe shutdowns, media errors) and a verdict in plain words; the kernel keeps the admin queue for it (HW call 41) | SATA SMART through AHCI, the Caretaker's Disks page, the Lamp, the trend over time, `IMAGE WRITE` to a stick (writing to USB sticks needs the Installer's safety checks first) |
+| 765 | *Generalka* checks in CI: host tests that feed thousands of damaged inputs to every file reader Neo has in a library (ISO 9660/Joliet, ZIP and inflate, WAV header and markers, code pages); they found and fixed a crash on a too-short ISO directory record; `VER` names the release kind | Miri and sanitizers (need a nightly toolchain in CI), DOCX/XLSX/PNG/QOI readers (not coded yet), Renewal's label |
+
+Inspired by: xadmaster.library (Amiga, 1998), SMARTDoctor (MorphOS 3.20, 2026), smartmontools (2002), MorphOS 3.22 and Snow Leopard (fixes-only releases). Test list: REAL-PC-TEST 4bj.
+
+## Code: step 770 (17 December 2026)
+
+| Step | Done | Not yet |
+| --- | --- | --- |
+| 770 | Event scripts `DH0:s/on-start`, `on-network` (the first time NTP or ROUTE find the network), `on-stick` (a stick mounted), `on-shutdown` (ENDCLI or shutting down); `EVENTS` lists them, `EVENTS TEST <event>`, `EVENTS OFF` / `ON` | Battery low (waits for the battery reading), a stick plugged in without MOUNT, the Startup Editor page in Prefs |
+
+Inspired by: WBStartup and the Startup Editor (MorphOS), udev rules (Linux), Folder Actions (Mac OS 9, 1999). Test list: REAL-PC-TEST 4bk.
+
+## Code: steps 768, 771 and 777 (17 December 2026)
+
+| Step | Done | Not yet |
+| --- | --- | --- |
+| 768 | The lock screen on **Win+Shift+L** and `LOCK` (SR `ZAKLJUCAJ`): the clock, Dijana asleep, notifications hidden; `LOCK PIN <pin>` keeps only its SHA-256 in `ENVARC:lockpin`; the kernel takes every key while locked, so no program sees the PIN; 30 s wait after five wrong tries (HW call 43) | A password per profile (profiles are 1.1), the lid and the screen saver, the Neo Kit window to set the PIN |
+| 771 | The kernel's clipboard (64 KiB, HW call 44): `CLIP`, `CLIP <text>`, `CLIP LAST` (the last command's whole output), `CLIP LATIN` / `CLIP CYRILLIC`, `CLIP SAVE` / `LOAD` (SR `OSTAVA`); in the terminal a click picks a line, a second click a range, Ctrl+V types it | Selecting in every Neo Kit field and window, *Copy the whole message* in dialogs |
+| 777 | TLSF in the Fortress (`fortress/src/mem/tlsf.rs`): O(1) allocate and free from a 2 MiB real-time pool; the sound clip buffer (HW call 40) comes from it; a self-test at boot (512 blocks x 8 rounds) compares its worst time with the kernel heap's | Drivers and the compositor on it; the timing test as its own CI job |
+
+Inspired by: the MorphOS lock screen and its clipboard.device (MorphOS 3.x), TLSF (M. Masmano and others, 2004). Test list: REAL-PC-TEST 4bq.

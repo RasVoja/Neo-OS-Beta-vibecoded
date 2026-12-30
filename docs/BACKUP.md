@@ -1,6 +1,6 @@
 # Time Traveller: easy backup, a trip through time
 
-**English** · [Srpski](BACKUP.sr.md) · Plan, 29 November 2026. Everything on this page is **[lite]**: software only, on ordinary x86_64 and ARM computers.
+**English** · [Srpski](BACKUP.sr.md) · Plan, 29 November 2026. Everything on this page is **[1.0]**: software only, on ordinary x86_64 and ARM computers.
 
 ![Time Traveller: on the left a Victorian time machine with a brass wheel and crystal levers (PAST, restore), on the right a rounded silver retro-futuristic car (FUTURE, backup)](assets/time-traveller.svg)
 
@@ -103,6 +103,10 @@ When the system **cannot start**, the normal backup cannot run. For that case th
 
 Restoring with a **preview of the past** (the Desk picture from the backup next to today's, and a plain list of what will change), **two confirmations, the second naming the date**, and an automatic **return ticket**, in a file that any system can open. See [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md), item 24.
 
+## The Time Traveller show, first part (23 December 2026, step 365)
+
+While `BACKUP` writes, a small car drives across the bottom of the screen; before `RESTORE` writes, a brass time machine turns its wheel. With reduced motion the picture stays still. End user: nothing to do. Power user: desk tag 45 (1 car, 2 machine) for scripts and other programs.
+
 ## Coding steps 361 to 365 (about 10 person-months)
 
 | Step | What |
@@ -110,5 +114,5 @@ Restoring with a **preview of the past** (the Desk picture from the backup next 
 | 361 | The `.timetrip` format: tar and zstd, manifest with the Desk picture, BLAKE3 checksums, PAR2, parts under 4 GB for FAT32, optional age password; a library and tests that open the file with plain `tar` and `zstd` on Linux |
 | 362 | Making a backup: what goes in, *Only what changed* by the change journal, verify after writing, targets USB, optical (burn and split), `SMB:`/`SSH:`/`NAS:`; schedule; Dijana's weekly reminder; `TIMETRAVEL` in Neo DOS |
 | 363 | Restore: open the file, the date and the preview (Desk side by side, list of changes), two confirmations, return ticket, single-file and per-program restore, upgrade of old settings by their `ENV:` versions, the Installer question |
-| 364 | Time Traveller Rescue: partition image and GPT backup and restore from the boot menu and the USB stick, rescue of `DOCS:`/`ENVARC:`/Desk from a system that does not start; red frame and double confirmation |
+| 364 | Time Traveller Rescue: partition image and GPT backup and restore from the boot menu and the USB stick, rescue of `DOCS:`/`ENVARC:`/Desk from a system that does not start; red frame and double confirmation **First part coded (17 December 2026):** the GPT part, Neo DOS `RESCUE GPT CHECK|SAVE|REPAIR|RESTORE` (YES and the disk name again before writing), [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bw. |
 | 365 | The drawn car and the Victorian machine as the icon, the car driving forward on backup and turning into the machine that travels back on restore, as an animation, the slogans, help pages SR and EN, an HTML demo and a video (rendered at the next milestone) |

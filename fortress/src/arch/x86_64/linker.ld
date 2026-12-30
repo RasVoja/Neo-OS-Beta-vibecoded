@@ -19,7 +19,7 @@ SECTIONS
 
     .text : ALIGN(4K) { KEEP(*(.text.boot)) *(.text .text.*) } :text
 
-    .rodata : ALIGN(4K) { *(.rodata .rodata.*) } :rodata
+    .rodata : ALIGN(4K) { __rodata_start = .; *(.rodata .rodata.*) } :rodata
 
     .data : ALIGN(4K) {
         __data_start = .;

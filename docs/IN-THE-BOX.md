@@ -8,14 +8,14 @@ The owner asked for one table of **every tool that comes in the box** with NBPOS
 
 - **Competitors, as checked on 12 December 2026:** Windows 11 version 25H2, macOS 27 Golden Gate, Ubuntu 26.04 LTS (Desktop). Only what comes with the system counts, not what you can download later.
 - **Every competitor claim has a source** in square brackets, for example [W1]; the list is at the end. Claims with no official source we could read are marked ***to be checked***. **Do not use a *to be checked* line in promo** until someone confirms it on the vendor's own page.
-- **NBPOS columns are a plan**, split by version: **1.0**, **1.1** and **1.2**. "Same" means the version keeps what the column to its left has. Today's NBPOS Lite is an early build (first desk, Neo DOS, small tools, installer, tested in QEMU and on one real PC); see [STATUS.md](STATUS.md). Where something already works today, the cell says **(works today)**.
+- **NBPOS columns are a plan**, split by version: **1.0**, **1.1** and **1.2**. "Same" means the version keeps what the column to its left has. Today's NBPOS is an early build (first desk, Neo DOS, small tools, installer, tested in QEMU and on one real PC); see [STATUS.md](STATUS.md). Where something already works today, the cell says **(works today)**.
 - No new roadmap steps come from this page. Step numbers point to [ROADMAP-1.0.md](ROADMAP-1.0.md) and [FEATURES.md](FEATURES.md).
 
 ## 1. Programs in the box
 
 | Job | NBPOS 1.0 | NBPOS 1.1 | NBPOS 1.2 | Windows 11 | macOS 27 | Ubuntu 26.04 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Web browser | Browser (WebKit), privacy, tabs that sleep, Cyrillic/Latin in one click (steps 700 to 703) | + Tor window, containers, defence at the door with Quarantine (704 to 707) | Three engines: WebKit, then Gecko, then Chromium | Microsoft Edge, Bing as default search [W7] | Safari [M1]; default search *to be checked* | Firefox *to be checked* (Ubuntu names Firefox among its apps, not as preinstalled [U3]) |
+| Web browser | Voyager, the browser (WebKit, step 894), privacy, tabs that sleep, Cyrillic/Latin in one click (steps 700 to 703) | + Tor window, containers, defence at the door with Quarantine (704 to 707) | Three engines: WebKit, then Gecko, then Chromium | Microsoft Edge, Bing as default search [W7] | Safari [M1]; default search *to be checked* | Firefox *to be checked* (Ubuntu names Firefox among its apps, not as preinstalled [U3]) |
 | Default search | Mojeek, no AI answers; DuckDuckGo NoAI one click away | Same | Same | Bing [W7] | *to be checked* | *to be checked* |
 | Mail | Letter | Same | Same | Outlook (new) [W2]; old Mail and Calendar ended 31 Dec 2024 [W1] | Mail [M1] | Thunderbird in the full desktop set [U1] |
 | Writing, spreadsheets, slides | Quill, Abacus, Canvas and Stage | + Quill reads and writes an ODT and DOCX subset; LibreOffice as an optional package (1.1 candidate list) | Same | Notepad [W2]; WordPad removed in 24H2 [W3]; Microsoft 365 Copilot app (MicrosoftOfficeHub) [W2] | Pages, Numbers, Keynote, TextEdit (some may need the App Store) [M1] | LibreOffice in the full desktop set [U1] |

@@ -148,7 +148,14 @@ pub fn sleep_test() -> (bool, alloc::string::String) {
     sched::sleep(3);
     ok &= WOKEN.load(Ordering::Relaxed) == 2;
 
-    (ok, alloc::format!("slept {} ticks, idle ran {} times", slept, idled))
+    // A timed park (the USB thread's guard against a lost interrupt)
+    // returns by itself after its ticks, with nobody calling unpark.
+    let t1 = TICKS.load(Ordering::Relaxed);
+    sched::park_for(3);
+    let parked = TICKS.load(Ordering::Relaxed) - t1;
+    ok &= (3..=6).contains(&parked);
+
+    (ok, alloc::format!("slept {} ticks, idle ran {} times, a timed wait {} ticks", slept, idled, parked))
 }
 
 pub fn sched_test() -> (bool, alloc::string::String) {

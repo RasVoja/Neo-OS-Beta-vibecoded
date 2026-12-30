@@ -11,7 +11,7 @@ use thread_tests::{fp_test, ipc_test, sched_test, sleep_test, wait_until};
 pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     arch::mark_boot_start();
     arch::init_console();
-    kprintln!("Neo Boing Platinum OS Lite: Fortress {} ({})", VERSION, arch::NAME);
+    kprintln!("Neo Boing Platinum OS: Fortress {} ({})", VERSION, arch::NAME);
     kprintln!("Release {}, test build {} ({})", crate::RELEASE, crate::BUILD_DATE, crate::COMMIT);
     arch::init_cpu();
     kprintln!("Exception handlers installed.");
@@ -42,7 +42,21 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     kprintln!("Usable RAM: {} MiB", usable / (1024 * 1024));
     init_frames(&info);
 
-    let mapped = arch::init_memory(ram_end(&info), kernel_image().1);
+    let noprotect = info.cmdline().split(' ').any(|w| w == "neo.noprotect");
+    cpufeat::set_boot_minimum(info.cmdline().split(' ').any(|w| w == "neo.level=min"));
+    // Step 1174: Bedem (Mungwall), walls around every kernel heap block.
+    // Step 1407: UAS off for every USB disk (they fall back to Bulk-Only).
+    if info.cmdline().split(' ').any(|w| w == "neo.uas=off") {
+        crate::usbstore::UAS_OFF.store(true, core::sync::atomic::Ordering::Relaxed);
+    }
+    if info.cmdline().split(' ').any(|w| w == "neo.mungwall") {
+        if mem::heap::walls_on() {
+            kprintln!("Bedem (Mungwall): walls around every kernel heap block (neo.mungwall).");
+        } else {
+            kprintln!("Bedem (Mungwall): not on, the heap was already in use.");
+        }
+    }
+    let mapped = arch::init_memory(ram_end(&info), kernel_image().1, noprotect);
     mem::frame::FRAMES_ALLOC.lock().set_limit(mapped);
     kprintln!(
         "Kernel page tables active: {} GiB identity mapped, stack guard page at {:#x}",
@@ -97,6 +111,11 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     }
 
     init_disk(info.cmdline());
+    // Step 1274: the graphics card's audio part on first (Intel Arc), so
+    // its HDMI codec answers when the HD Audio controllers are set up.
+    for line in crate::hdmiaudio::wake(info.cmdline()).lines() {
+        kprintln!("{}", line);
+    }
     // Sound (step 146): an HD Audio controller, its codecs and the way out.
     match hda::init() {
         Some(text) => {
@@ -106,6 +125,7 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
         }
         None => kprintln!("Sound: no HD Audio controller."),
     }
+    crate::hdmiaudio::settle();
     // The network (step 625): LAN and Wi-Fi controllers, the e1000 family
     // set up; the address comes by DHCP when NET first asks.
     for line in net::init().lines() {
@@ -357,8 +377,19 @@ fn self_test() {
 
     let pg = paging_test();
     kprintln!("Self-test: page tables {}", if pg { "ok" } else { "FAILED" });
+    let pp = arch::paging::protection_test();
+    kprintln!("Self-test: page protection {}", if pp { "ok" } else { "FAILED" });
+    kprintln!("{}", arch::paging::protection_line());
+    kprintln!("{}", arch::xsave_line());
 
-    let hp = heap_test();
+    // A second run when the first one fails: the USB boot's keyboard job
+    // can take a small block during the test and leave the free space in
+    // one more piece than before (round 11 and round 18, about one boot in
+    // ten). A real leak or a broken merge fails both runs.
+    let hp = heap_test() || {
+        kprintln!("Self-test: heap ran a second time (the first run found the free space in more pieces)");
+        heap_test()
+    };
     let st = mem::heap::stats();
     kprintln!(
         "Self-test: heap {} ({} KiB mapped, {} KiB free in {} blocks)",
@@ -367,6 +398,26 @@ fn self_test() {
         st.free / 1024,
         st.blocks
     );
+    // Step 1174: with the walls on, one byte written past a block on
+    // purpose must be caught when the block is freed.
+    let (walls, _, broken) = mem::heap::walls();
+    if walls {
+        let caught = unsafe {
+            let layout = core::alloc::Layout::from_size_align(24, 8).unwrap();
+            let p = core::hint::black_box(alloc::alloc::alloc(layout));
+            // SAFETY: inside the back wall of this block, which Bedem owns;
+            // volatile so the compiler keeps the block and the write.
+            p.add(32).write_volatile(0x55);
+            alloc::alloc::dealloc(core::hint::black_box(p), layout);
+            mem::heap::walls().2 == broken + 1
+        };
+        let (_, walled, _) = mem::heap::walls();
+        kprintln!(
+            "Self-test: Bedem {} ({} blocks walled, a write past a block caught)",
+            if caught { "ok" } else { "FAILED" },
+            walled
+        );
+    }
     // Step 495: the FPU/vector and MMU features and the profile they fit
     // (here, as the lines need the heap).
     for line in cpufeat::boot_lines(&cpufeat::Features::read()) {
@@ -435,6 +486,12 @@ fn self_test() {
     let (gb, report) = crate::grab::self_test();
     kprintln!("Self-test: screen grab (QOI) {} ({})", if gb { "ok" } else { "FAILED" }, report);
 
+    let (tl, report) = crate::mem::tlsf::self_test();
+    kprintln!("Self-test: TLSF real-time allocator {} ({})", if tl { "ok" } else { "FAILED" }, report);
+
+    let (hd, report) = crate::gfx::hdr_self_test();
+    kprintln!("Self-test: HDR from the EDID {} ({})", if hd { "ok" } else { "FAILED" }, report);
+
     let (ca, report) = calculator_test();
     kprintln!("Self-test: Calculator tile {} ({})", if ca { "ok" } else { "FAILED" }, report);
 
@@ -452,6 +509,14 @@ fn self_test() {
         }
     );
     let hd = hd.is_ok();
+    // Step 1389: which jack each USB sound setting reaches.
+    let ua = usbaudio::self_test();
+    kprintln!("Self-test: USB sound outputs {}", if ua { "ok" } else { "FAILED" });
+    // Step 1274: the Arc card ids, HDMI clocks and the audio InfoFrame.
+    let hm =
+        crate::hdmiaudio::self_test() && crate::hda::audio_infoframe().iter().fold(0u8, |a, &b| a.wrapping_add(b)) == 0;
+    kprintln!("Self-test: HDMI sound {}", if hm { "ok" } else { "FAILED" });
+    let hd = hd && ua && hm;
 
     arch::exit_qemu(
         bp && fr

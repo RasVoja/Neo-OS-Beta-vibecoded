@@ -2,7 +2,7 @@
 
 **English** · [Srpski](EASTER-EGGS.sr.md) · 28 November 2026
 
-The system has a sense of humour, but it never gets in the way. Every joke here is small, can be switched off in one place (*Settings → Personalization → Little jokes*), never animates on battery and respects "reduce motion". Each item says whether it is **in the ISO today** (Neo Boing Platinum OS Lite, real code that CI boots) or **planned**.
+The system has a sense of humour, but it never gets in the way. Every joke here is small, can be switched off in one place (*Settings → Personalization → Little jokes*), never animates on battery and respects "reduce motion". Each item says whether it is **in the ISO today** (Neo Boing Platinum OS, real code that CI boots) or **planned**.
 
 ## Everything hidden, at a glance
 
@@ -187,7 +187,7 @@ With the **Spectrum Look** on ([THEMES.md](THEMES.md), Z9), `CLASH` in Neo DOS t
 - `HACKTHEPLANET` in Neo DOS: a red glitch for a second, then *…responsibly. Read the Library instead.* (a nod to *Hackers*, 1995).
 - Brass Works: Shift-click the gear in About and every gear on screen turns once, with one bell. Anarcho: type `ZINE` in About and it becomes a printable one-page zine.
 - Classic anarchist eggs (added 2 December 2026): `BAKUNIN` (a big beard and a line on freedom, 1871), `MAKHNO` (a horse cart with Gramophone under a black flag, Free Territory 1918), `KROPOTKIN` (mutual aid in the Meter, and bread for all), `PROUDHON` (*Property is theft!* … *but your files are yours*), `MALATESTA` (the electrician checks the wiring), `GOLDMAN` (a waltz), `ANARCHY` (*Anarchy is order*, windows tidy themselves). Short public-domain quotes with their source, no violence.
-- Planned with step 389; details in [RETROFUTURE.md](RETROFUTURE.md).
+- Planned with step 1047; details in [RETROFUTURE.md](RETROFUTURE.md).
 
 ## Roots eggs: ONELOVE, ROOTS, DUB, SKANK, IRIE (added 30 November 2026)
 
@@ -200,6 +200,10 @@ In the **Osternostalgie** look ([OSTERNOSTALGIE.md](OSTERNOSTALGIE.md)): `ROBI` 
 ## The pushed car, the relay baton and the workers' council (added 3 December 2026)
 
 In the **Yugonostalgia** look ([YUGONOSTALGIA.md](YUGONOSTALGIA.md)): `GALAKSIJA` turns the screen into a Galaksija for ten seconds; `GURAJ` (push) sends a small car across the desk that stalls and is pushed to start; `STAFETA` runs the relay baton around the open windows; `PLAVIVOZ` sends a blue train along the bottom of the desk; `SAMOUPRAVA` lets a workers' council of tiny figures vote on your next command (always approved); a shutdown after midnight says *"End of programme. Good night."* No flags, red star, portraits or 1990s wars. **Inspired by:** Galaksija (Voja Antonić, 1983), the Relay of Youth (1945 to 1987), the Blue Train (from 1959), JRT test cards. Part of step 585.
+
+## "Millionaires" for the milestones (added 24 December 2026, step 1020)
+
+Dijana says in her bubble *"This time next year, we'll be millionaires!"* when the progress passes a round milestone (5 %, 10 %, …) and when you type `MILLIONAIRES` in Neo DOS. Credit in About: *Only Fools and Horses* (BBC, 1981), a short attributed quote; no music, pictures or characters from the series. The owner chose the text, Dijana, both triggers, the credit and the one *Jokes* switch (24 December 2026).
 
 ## Rules for every joke
 

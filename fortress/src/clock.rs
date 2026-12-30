@@ -83,7 +83,18 @@ fn read_chip() -> u64 {
 
 /// Seconds since 1 January 1970 (UTC), as the machine's clock has them.
 pub fn unix_seconds() -> u64 {
-    read_chip()
+    (read_chip() as i64 + OFFSET.load(core::sync::atomic::Ordering::Relaxed)) as u64
+}
+
+/// Seconds NTP found the chip off by (step 250); the chip itself is not
+/// written, so Windows keeps its own idea of the clock.
+static OFFSET: core::sync::atomic::AtomicI64 = core::sync::atomic::AtomicI64::new(0);
+
+/// Sets the clock to `unix` (from NTP) and returns how far off it was.
+pub fn correct(unix: u64) -> i64 {
+    let off = unix as i64 - read_chip() as i64;
+    OFFSET.store(off, core::sync::atomic::Ordering::Relaxed);
+    off
 }
 
 /// The time as text for the log: 2026-11-28 05:14:02 UTC.

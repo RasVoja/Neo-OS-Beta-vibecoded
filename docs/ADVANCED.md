@@ -2,13 +2,13 @@
 
 **English** · [Srpski](ADVANCED.sr.md) · Plan, 28 November 2026.
 
-These eleven ideas came up in the discussion and are harder than most of the plan: some go deep into the start of the system, some need a lot of compatibility work. All are **[lite]** (software only, on ordinary x86_64 and ARM computers, no Neo hardware needed). X1 is in base Lite since 10 December 2026 (it was 2.0 material; it needs the Linux box first); the others can come before 1.0 if time allows. Where a part already exists in the plan, the row says so and only the new part is counted.
+These eleven ideas came up in the discussion and are harder than most of the plan: some go deep into the start of the system, some need a lot of compatibility work. All are **[1.0]** (software only, on ordinary x86_64 and ARM computers, no Neo hardware needed). X1 is in 1.0 since 10 December 2026 (it was 2.0 material; it needs the Linux box first); the others can come before 1.0 if time allows. Where a part already exists in the plan, the row says so and only the new part is counted.
 
 Credits are given as fairly as we can; where a detail of an original still needs checking, the line says so.
 
 | # | Feature in NBPOS | What it does | Inspired by (platform, year) | Also seen in |
 | --- | --- | --- | --- | --- |
-| X1 | **AxRT: AROS programs as Neo programs** (base Lite) | AROS and AmigaOS programs **rebuilt from source** with the AxRT runtime run on Neo as ordinary programs, with no emulator: they open Neo windows and see Neo volumes. It is a faster road to the AmigaOS API layer (A1 in [AMIGA.md](AMIGA.md)); old 68k programs without source still run in FS-UAE (A8). AxRT is under the AROS Public License, so it ships as a separate program | AxRT, the AROS runtime for Linux (around 2019-2020; author and year to be checked); AROS hosted on Linux (1990s on) | Wine runs Windows programs without an emulator; Darling for macOS programs |
+| X1 | **AxRT: AROS programs as Neo programs** (1.0) | AROS and AmigaOS programs **rebuilt from source** with the AxRT runtime run on Neo as ordinary programs, with no emulator: they open Neo windows and see Neo volumes. It is a faster road to the AmigaOS API layer (A1 in [AMIGA.md](AMIGA.md)); old 68k programs without source still run in FS-UAE (A8). AxRT is under the AROS Public License, so it ships as a separate program | AxRT, the AROS runtime for Linux (around 2019-2020; author and year to be checked); AROS hosted on Linux (1990s on) | Wine runs Windows programs without an emulator; Darling for macOS programs |
 | X2 | **Boot menu by holding a key** | Hold **Esc** (or both mouse buttons, the Amiga way, or a long press on touch) while the Neo splash shows: a menu with the start device, the previous system (A or B), **Safe start** (no start items, default theme, 1920x1080), **Show every line** (verbose start), **Start as last time it worked** and the Startup Editor (X3) | Amiga Early Startup Control, both mouse buttons at power-on (Kickstart 2.0, 1990); Mac Startup Manager, hold Option (Mac OS X era) | Windows F8 safe mode (Windows 95, 1995), GRUB menu with Shift |
 | X3 | **Neo Startup Editor** | The start of the system stays one readable text file, `S:Startup-Sequence`, plus `S:User-Startup` for the user's own lines. The editor shows each line as a row: what it mounts, which service or program it starts, **how many seconds it costs**, a switch to turn it off, *Start later* (after the desk is up) and drag to reorder. Every change is kept, so the boot menu can go back to the last start that worked | AmigaOS `S:Startup-Sequence` (1985), `User-Startup` and `WBStartup` (AmigaOS 2.0, 1990) | Windows msconfig (1998) and the Task Manager *Startup* tab (2012), `systemd-analyze` (2010), macOS Login Items |
 | X4 | **Stack & Tile** | Drag a window's tab onto another window and they become one window with two tabs (**Stack**); hold Super and push two windows together by an edge and they move and resize as one (**Tile**); a group can be saved with a Project. No tiling window manager needed, and nothing changes for those who never use it. Specified as H3 in [BEOS-HAIKU.md](BEOS-HAIKU.md); this step codes it | Haiku Stack & Tile (Haiku, 2010s; it began as a student project, detail to be checked); BeOS sliding window tabs (1990s) | Windows Snap (2009) and Snap Layouts (2021), macOS window tabs (2016), Fluxbox tabs |
@@ -30,10 +30,11 @@ After step 232 ([INSTALLER.md](INSTALLER.md)):
 
 | Step | Work |
 | --- | --- |
-| 233 | AxRT as a separate program; three AROS programs rebuilt and running in Neo windows (base Lite, after the Linux box) |
+| 233 | AxRT as a separate program; three AROS programs rebuilt and running in Neo windows (1.0, after the Linux box) |
 | 234 | Boot menu: hold-key check in the splash, safe start, verbose start, the previous system, *last time it worked* |
 | 757 | The Neo loader's start menu like GRUB: a list with a bar, arrows, Enter, a count, a default entry, Windows and the UEFI settings as entries (done 16 December 2026, see below) |
-| 235 | Neo Startup Editor: `S:Startup-Sequence` and `S:User-Startup`, seconds per line, on and off, start later, history |
+| 806 | The start menu in the Neo look: Dijana's logo, Neo colours, entries in English and Serbian, the count as a bar; C switches to the classic menu (done 16 December 2026, see below) |
+| 235 | Neo Startup Editor: `S:Startup-Sequence` and `S:User-Startup`, seconds per line, on and off, start later, history **First part coded (17 December 2026), REAL-PC-TEST 4by. Seconds per line coded (18 December 2026).** |
 | 236 | Stack & Tile in the compositor and Neo Kit, groups saved with Projects |
 | 237 | Font service: FreeType and HarfBuzz settings for Neo Kit and the Linux box, Serbian `locl` forms |
 | 238 | A screen of its own: the screen request in Neo Kit, used by Arcade and NeoFilm, with screen drag |
@@ -61,6 +62,31 @@ The owner, 12 December 2026: *"Take Windows boot out of the Neo menu, it only in
 
 Inspired by: GRUB 2 menu (GNU, 2009), rEFInd (Roderick W. Smith, 2012), Amiga Early Startup Control (Kickstart 2.0, 1990). Serbian angle: the hint line under the frame is in English and Serbian. Code: `loader/src/main.rs`, `user/display/src/main.rs`; test: `scripts/test-usb-x86_64.sh` (Down, Down, Enter picks the self-test). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4at.
 
+## The start menu in the Neo look (step 806, 16 December 2026)
+
+The owner, 16 December 2026: *"Can it look a bit nicer than GRUB, a visually nicer menu in Neo style?"*
+
+![The start menu in the Neo look](img/start-menu-neo-look.png)
+
+| What | Step 757 (classic) | Step 806 (Neo look, the default) |
+| --- | --- | --- |
+| Screen | the firmware's text screen, black | drawn by the loader: a night-blue gradient (the logo's colours) |
+| Top | one yellow line | **Dijana's logo** (variant C, the boot screen's), *Neo Boing Platinum OS*, *start menu · meni za start* |
+| Entries | a frame, English only | a **rounded panel** with a platinum edge; each entry in **English** and under it in **Serbian**; a **number badge** (the key that starts it) |
+| Chosen entry | reverse colours | a **blue rounded bar** with **Dijana's red scarf dot** |
+| Default | *(default)* | *default · podrazumevano* in her coat's colour |
+| Count | *... starts in 10 s.* | a **bar that empties** with a red dot at its end, *Starts in 7 s · Kreće za 7 s* |
+| Keys | arrows, Home, End, Enter, 1 to 9 | the same, plus **C** (or **K**, *klasičan*) for the classic menu |
+
+- **C or K** switches between the two looks on the same entry and remembers the choice in the firmware (UEFI variable `NeoStartMenu`, Neo's own vendor GUID `B0C8A6E2-6E65-4F00-8A1B-4E424F534D4E`); nothing on any disk is written.
+- From Neo: `DUALBOOT MENU` says which look is set; `DUALBOOT MENU NEO`, `CLASSIC` or `SWITCH` change it (Serbian words: `MENI NEO`, `KLASICNI`, `PREBACI`). Menu bar › Neo › *Start menu look (Neo / classic)* runs `DUALBOOT MENU SWITCH`.
+- The classic menu shows by itself when the firmware gives no screen that can be drawn on (no GOP frame buffer, or smaller than 640 x 480). The Neo look draws in the mode the firmware is in (2x on 1920 x 1080 and up), and Fortress still sets Full HD after it.
+- The tests are unchanged: with `\boot\default.txt` the menu is plain lines and nothing waits.
+- AMD64 first: the loader is a UEFI x86_64 program; on ARM, `DUALBOOT MENU` answers that UEFI boot settings come later.
+- The stick's own GRUB menu (normal ISO, Secure Boot off) stays as it is: it waits 1 second only.
+
+Inspired by: rEFInd (Roderick W. Smith, UEFI, 2012), Haiku boot menu (2009), Apple Startup Manager (Intel Macs, 2006), GRUB 2 gfxmenu themes (2009), AmigaOS Early Startup Control (Kickstart 2.0, 1990), Plymouth (Linux, 2008). Serbian angle: every entry has its Serbian line, and **K** (*klasičan*) works beside C. Code: `loader/src/look.rs` (new), `loader/src/main.rs`, `fortress/src/efi.rs` (`start_menu`), `fortress/src/syscall.rs` (call 37 `menu`), `user/neodos/src/install.rs` (`DUALBOOT MENU`), `user/display/src/main.rs` (menu item).
+
 ## From OS-9 (added 29 November 2026)
 
 **OS-9** from Microware (with Motorola, for the 6809, 1979; OS-9/68000 from 1983) is a small real-time, multitasking system with Unix-like commands. It ran on the Tandy Color Computer (OS-9 Level II, 1986), in factories and in Philips CD-i players (1991), and lives on in the open NitrOS-9. Its best ideas are about **modules** and **processes**, and they fit NBPOS without a new program. Credits are given as fairly as we can; where a detail still needs checking, the line says so.
@@ -82,7 +108,7 @@ After step 269 ([THEMES.md](THEMES.md)):
 | 270 | Module header, check sum and signature for drivers, libraries and program parts; the refusal message; the Installer's hardware check reads the headers (X12) |
 | 271 | Shared modules with link counts, Caretaker *Modules* tab, Neo DOS `MDIR` (X13) |
 | 272 | Named data modules between tasks with Lock rules; the Weather, Clock and Bar example (X14) |
-| 273 | Task groups System, Yours, Background in Caretaker and `TASKS`/`PROCS`; priority aging and the sound exception (X15, X16) |
+| 273 | Task groups System, Yours, Background in Caretaker and `TASKS`/`PROCS`; priority aging and the sound exception (X15, X16) **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
 
 About **6 person-months**: module check and signatures 2, shared modules 1.5, named data 1, groups and aging 1.5.
 
@@ -139,7 +165,7 @@ About **8 person-months**: `ENV:` with isolation 1.5, versions, history and back
 
 ## I/O for modern hardware (added 29 November 2026)
 
-A computer of today is not slow at computing; it is slow at **waiting**: for the disk, for memory far away, for copies from one buffer to the next. An NVMe disk answers in about 10 microseconds and can take a million requests a second, a graphics card has gigabytes of its own memory, a Threadripper has many cores and memory in several places. NBPOS is a microkernel, so every request is a message between services; done the old way (one request, one copy, one wait) that would waste most of the hardware. The rule here: **no copy that is not needed, no wait that is not needed, no lock between processors where a ring will do**. All of it is **[lite]**: software only, on the x86_64 and ARM computers of today.
+A computer of today is not slow at computing; it is slow at **waiting**: for the disk, for memory far away, for copies from one buffer to the next. An NVMe disk answers in about 10 microseconds and can take a million requests a second, a graphics card has gigabytes of its own memory, a Threadripper has many cores and memory in several places. NBPOS is a microkernel, so every request is a message between services; done the old way (one request, one copy, one wait) that would waste most of the hardware. The rule here: **no copy that is not needed, no wait that is not needed, no lock between processors where a ring will do**. All of it is **[1.0]**: software only, on the x86_64 and ARM computers of today.
 
 | # | Feature in NBPOS | What it does | Inspired by (platform, year) | Also seen in |
 | --- | --- | --- | --- | --- |

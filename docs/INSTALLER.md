@@ -2,9 +2,9 @@
 
 **English** · [Srpski](INSTALLER.sr.md) · Plan, 28 November 2026.
 
-**Where we are today:** there is no installer yet. The ISO is a live system and writes nothing to a disk by itself ([BUILD-ISO.md](BUILD-ISO.md), section 6). The Fortress already starts a driver only when it finds its device (USB, NVMe, virtio, input), but nothing is downloaded or updated. This page plans both. Everything here is **[lite]**: software only, on ordinary x86_64 and ARM computers.
+**Where we are today:** there is no installer yet. The ISO is a live system and writes nothing to a disk by itself ([BUILD-ISO.md](BUILD-ISO.md), section 6). The Fortress already starts a driver only when it finds its device (USB, NVMe, virtio, input), but nothing is downloaded or updated. This page plans both. Everything here is **[1.0]**: software only, on ordinary x86_64 and ARM computers.
 
-## The NBPOS Installer [lite]
+## The NBPOS Installer [1.0]
 
 A graphical installer, started from the live desk (*Install on this computer*) or from the boot menu. Five screens:
 
@@ -21,7 +21,7 @@ A graphical installer, started from the live desk (*Install on this computer*) o
 
 **Inspired by (platform, year):** Enhancer PartitionWizard (AmigaOS 4, 2010s) and the MorphOS installer (2002 on) for the simple guided style (details to be checked); HDToolBox (AmigaOS, 1990) for showing a disk as named partitions; GParted (2004) for the editor; the Ubuntu Ubiquity installer (2006) and macOS Boot Camp Assistant (2006) for *beside the other system* with a slider.
 
-## Hardware check and driver offers [lite]
+## Hardware check and driver offers [1.0]
 
 At the first start (and from Settings › This computer at any time) NBPOS lists every **PCI and USB device** and every ACPI device it can read, and matches each against a local table of known devices:
 
@@ -149,7 +149,7 @@ About **4 person-months**: Renewal window and the upstream feed 2, differential 
 
 ## Neo for Retro PC: older processors and graphics (added 29 November 2026)
 
-Neo Revive already starts NBPOS from a stick on old 64-bit PCs (about 2012 on). **Neo for Retro PC** goes further back, with an honest line where it has to stop. Everything is **[lite]**.
+Neo Revive already starts NBPOS from a stick on old 64-bit PCs (about 2012 on). **Neo for Retro PC** goes further back, with an honest line where it has to stop. Everything is **[1.0]**.
 
 **Minimum (absolute, decided 29 November 2026):** an **AMD Athlon 64 X2 or Intel Core 2** (2005–2006, two cores), or an **ARMv8-A** (AArch64) board from the Pi 3 on; graphics with **OpenGL 2.1**, or none (software drawing); 4 GB of memory (2 GB only starts the desk from the stick). The full Minimum / Optimal / Maximum table, the three generations of classes and the fastest storage of each generation are in [REQUIREMENTS.md](REQUIREMENTS.md).
 
@@ -201,7 +201,7 @@ After step 336 ([GRAPHICS.md](GRAPHICS.md)):
 
 | Step | Work |
 | --- | --- |
-| 337 | Processor profiles: the x86-64 level 1 baseline build, the Core 2 tuned build and the AArch64 older-board build; detection by `cpuid` and ID registers in AutoTune; an honest message on a 32-bit processor ("this PC is 32-bit; NBPOS needs x86_64"), also for the 32-bit look-alikes (Pentium M, Core Duo, Atom N270) |
+| 337 | Processor profiles: the x86-64 level 1 baseline build, the Core 2 tuned build and the AArch64 older-board build; detection by `cpuid` and ID registers in AutoTune; an honest message on a 32-bit processor ("this PC is 32-bit; NBPOS needs x86_64"), also for the 32-bit look-alikes (Pentium M, Core Duo, Atom N270); **first part coded** (round 13, 24 December 2026: `CPU FIT`, REAL-PC-TEST 4ch) |
 | 338 | Old graphics and old boards: the OpenGL 2.1 path tested in QEMU and on a GeForce 6/7 or Radeon X1000 card when a tester has one; BIOS boot kept; device trees for Pi 3/4, H5, H6 and RK3399 marked untested; the checked-computers list in [REAL-PC-TEST.md](REAL-PC-TEST.md); the minimum, recommended and target table above kept up to date with every real-PC report. Real use of a 2005 to 2008 PC also needs the AHCI driver and USB 2 (EHCI) and USB 1 (UHCI, OHCI) keyboards, which come with the everyday drivers ([HANDOFF.md](HANDOFF.md), item 5) |
 
 About **4 person-months**: builds and detection 2, old graphics and boards 2. The *Neo Retro i686* edition is not in the estimate.

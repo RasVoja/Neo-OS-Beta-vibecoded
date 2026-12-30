@@ -120,10 +120,20 @@ fn verdict(d: &Dev) -> (Mark, &'static str, &'static str) {
             "Intel LAN: e1000, e1000e, igb, igc (NET says if this one is driven)",
         ),
         0x0200 if v == 0x1AF4 => (Mark::Needs, "virtio mreža: kasnije", "virtio network: later"),
+        0x0200 if v == 0x10EC && matches!(id, 0x8168 | 0x8161 | 0x8125 | 0x3000) => (
+            Mark::Works,
+            "Realtek LAN RTL8111/8168/8125: Fortress drajver (još neproban na pravom čipu; NET kaže da li radi)",
+            "Realtek LAN RTL8111/8168/8125: Fortress driver (not yet tried on a real chip; NET says if it works)",
+        ),
         0x0200 if v == 0x10EC => (
             Mark::Needs,
-            "Realtek LAN (r8169): drajver iz Linux kutije, deo 2 koraka 625",
-            "Realtek LAN (r8169): driver from the Linux box, step 625 part 2",
+            "Realtek LAN (ostali čipovi): kasnije",
+            "Realtek LAN (other chips): later",
+        ),
+        0x0200 if v == 0x1D6A && id & 0xFF == 0xC0 => (
+            Mark::Works,
+            "Marvell AQtion AQC113: Fortress drajver (još neproban na pravoj kartici)",
+            "Marvell AQtion AQC113: Fortress driver (not yet tried on a real card)",
         ),
         0x0200 => (Mark::Needs, "LAN: drajver dolazi u koraku 625", "LAN: driver comes with step 625"),
         0x0280 => (
@@ -275,9 +285,9 @@ const OFFERS: [Offer; 7] = [
     },
     Offer {
         when: |d| d.class >> 8 == 0x0200 && d.vendor == 0x10EC,
-        what: ("Realtek LAN drajver i firmver", "Realtek LAN driver and firmware"),
-        based: "r8169 (Linux)",
-        licence: "GPL-2.0 + redistributable rtl_nic",
+        what: ("Realtek LAN firmver za PHY (RTL8125 do 2,5 Gb/s)", "Realtek LAN PHY firmware (RTL8125 up to 2.5 Gb/s)"),
+        based: "rtl_nic",
+        licence: "redistributable (Realtek)",
         source: "Linux box (kernel.org)",
         size: "~0.3 MB",
     },
@@ -312,6 +322,54 @@ const OFFERS: [Offer; 7] = [
 pub fn drivers(shell: &Shell, arg: &str) {
     let mut devs: [Option<Dev>; MAX_DEVS] = [const { None }; MAX_DEVS];
     let n = pci_devices(&mut devs);
+    let (w, rest) = arg.trim().split_once(' ').map_or((arg.trim(), ""), |(a, b)| (a, b.trim()));
+    if ["try", "probaj", "back", "nazad"].iter().any(|x| w.eq_ignore_ascii_case(x)) {
+        driver_try(&devs[..n], w, rest);
+        return;
+    }
+    if arg.trim().eq_ignore_ascii_case("map") || arg.trim().eq_ignore_ascii_case("mapa") {
+        // DRIVERS MAP (step 1266): who drives each device: Neo's own
+        // driver, the Linux driver domain later, or nobody yet.
+        println!("{}", tr("Mapa drajvera (DRIVERS MAP):", "Driver map (DRIVERS MAP):"));
+        let (mut own, mut linux, mut none) = (0, 0, 0);
+        for d in devs[..n].iter().flatten() {
+            let (mark, sr, en) = verdict(d);
+            let class = d.class >> 8;
+            let (who_sr, who_en) = match mark {
+                Mark::Works => {
+                    own += 1;
+                    ("Neo (svoj)", "Neo (native)")
+                }
+                _ if matches!(class, 0x0280 | 0x0300 | 0x0302 | 0x0380 | 0x0d11 | 0x0403) => {
+                    linux += 1;
+                    ("Linux domen (1263)", "Linux domain (1263)")
+                }
+                _ => {
+                    none += 1;
+                    ("još niko", "none yet")
+                }
+            };
+            println!("  {:04x}:{:04x}  {:<20} {}", d.vendor, d.device, tr(who_sr, who_en).as_str(), tr(sr, en));
+            let mut key = neo_rt::lang::Txt::new();
+            let _ = core::fmt::Write::write_fmt(&mut key, format_args!("drv_{:04x}{:04x}", d.vendor, d.device));
+            let chosen = crate::looks::now_text(key.as_str().as_bytes());
+            if !chosen.is_empty() {
+                println!("              {} {}", tr("izabrano:", "chosen:"), chosen);
+            }
+        }
+
+        println!(
+            "{} {}, {} {}, {} {}.",
+            own,
+            tr("svoj drajver", "native"),
+            linux,
+            tr("čeka Linux domen", "wait for the Linux domain"),
+            none,
+            tr("još bez drajvera", "no driver yet")
+        );
+
+        return;
+    }
     let save = arg.trim().eq_ignore_ascii_case("save");
     let mut file = [0u8; 4096];
     let mut len = 0;
@@ -664,6 +722,33 @@ pub fn install(shell: &Shell, arg: &str) {
     if first.eq_ignore_ascii_case("plan") {
         first = words.next().unwrap_or("beside");
     }
+    // INSTALL GROUPS (step 878): what to install.
+    if first.eq_ignore_ascii_case("groups") || first.eq_ignore_ascii_case("grupe") {
+        let rest: neo_rt::lang::Txt = {
+            let mut t = neo_rt::lang::Txt::new();
+            for (k, w) in words.enumerate() {
+                if k > 0 {
+                    t.push(" ");
+                }
+                t.push(w);
+            }
+            t
+        };
+        crate::groups::command(rest.as_str());
+        return;
+    }
+    // INSTALL BACK [<disk>] (step 342): the kept earlier version and the
+    // installed one change places (Renewal's Go back, step 279).
+    if first.eq_ignore_ascii_case("back") || first.eq_ignore_ascii_case("nazad") {
+        let mut line = neo_rt::lang::Txt::new();
+        line.push("back");
+        if let Some(d) = words.next() {
+            line.push(" ");
+            line.push(d);
+        }
+        kernel_install(line.as_str(), "");
+        return;
+    }
     // INSTALL UNDO <disk> and INSTALL CHECK go straight to the kernel
     // (steps 680 and 681).
     if first.eq_ignore_ascii_case("undo") || first.eq_ignore_ascii_case("vrati") {
@@ -696,6 +781,8 @@ pub fn install(shell: &Shell, arg: &str) {
             );
             return;
         };
+        // Step 1194: a restore point of the settings first.
+        crate::modes::restore_point(shell);
         println!(
             "{}",
             tr(
@@ -927,6 +1014,11 @@ pub fn install(shell: &Shell, arg: &str) {
             ),
         );
     }
+    // Step 878: the groups of programs chosen on *What to install*.
+    plan.line(
+        tr("Grupe programa", "Program groups").as_str(),
+        format_args!(": {}", crate::groups::plan_line().as_str()),
+    );
     println!("{}", tr("Plan instalacije (ništa nije zapisano):", "The installation plan (nothing written):"));
     for (k, l) in plan.lines().enumerate() {
         println!("  {}. {}", k + 1, l);
@@ -1016,7 +1108,7 @@ pub fn install(shell: &Shell, arg: &str) {
 
 /// Hands `line` (and the Windows script) to the kernel's Installer and
 /// prints its answer, in Serbian too (steps 674 to 681).
-fn kernel_install(line: &str, script: &str) {
+pub(crate) fn kernel_install(line: &str, script: &str) {
     let mut buf = [0u8; 16384];
     let n = line.len().min(255);
     buf[..n].copy_from_slice(&line.as_bytes()[..n]);
@@ -1158,6 +1250,59 @@ pub fn dualboot(shell: &Shell, arg: &str) {
     }
     if a.eq_ignore_ascii_case("windows") {
         restart_into_windows();
+        return;
+    }
+    // DUALBOOT MENU [NEO|CLASSIC|SWITCH] (step 806): the look of the Neo
+    // loader's start menu, kept in the firmware (UEFI variable NeoStartMenu).
+    let mut mw = a.split_whitespace();
+    if mw.next().is_some_and(|x| x.eq_ignore_ascii_case("menu") || x.eq_ignore_ascii_case("meni")) {
+        let w = mw.next().unwrap_or("");
+        let want: &[u8] = if w.eq_ignore_ascii_case("neo") {
+            b"menu neo"
+        } else if w.eq_ignore_ascii_case("classic") || w.eq_ignore_ascii_case("klasicni") {
+            b"menu classic"
+        } else if w.eq_ignore_ascii_case("switch") || w.eq_ignore_ascii_case("prebaci") {
+            b"menu switch"
+        } else if w.is_empty() {
+            b"menu"
+        } else {
+            println!("DUALBOOT MENU NEO | CLASSIC | SWITCH  (MENI NEO | KLASICNI | PREBACI)");
+            return;
+        };
+        let mut buf = [0u8; 256];
+        buf[..want.len()].copy_from_slice(want);
+        let text = hw_text(neo_rt::HW_BOOT_WINDOWS, &mut buf);
+        match text.trim().strip_prefix("menu ") {
+            Some(look) => {
+                let neo = look == "neo";
+                println!(
+                    "{} {}",
+                    tr("Meni za start:", "Start menu:"),
+                    if neo {
+                        tr(
+                            "Neo izgled (Dijana, Neo boje; taster K u meniju daje klasičan).",
+                            "Neo look (Dijana, Neo colours; the C key in the menu gives the classic one).",
+                        )
+                    } else {
+                        tr(
+                            "klasičan, tekst kao GRUB (taster K u meniju vraća Neo izgled).",
+                            "classic, text like GRUB (the C key in the menu brings the Neo look back).",
+                        )
+                    }
+                    .as_str()
+                );
+                if w.is_empty() {
+                    println!("DUALBOOT MENU NEO | CLASSIC | SWITCH");
+                } else {
+                    println!("{}", tr("Vidi se pri sledećem startu.", "It shows at the next start."));
+                }
+            }
+            None => println!(
+                "{} {}",
+                tr("Izgled menija nije promenjen:", "The menu's look was not changed:"),
+                text.trim().strip_prefix("error ").unwrap_or(text.trim())
+            ),
+        }
         return;
     }
     // DUALBOOT KEEP [ON|OFF] (step 687): Neo stays first after Windows
@@ -1452,4 +1597,251 @@ fn restart_into_windows() {
             text.trim().strip_prefix("error ").unwrap_or(text.trim())
         ),
     }
+}
+
+/// `RENEWAL` (SR `OBNOVA`, step 279, Renewal the Grunch way): one place,
+/// one button. Without a word it shows what the update file on a stick
+/// would bring before anything is written: the installed version and the
+/// new one, *What is new* in plain words (System, Programs, Drivers), the
+/// files that change and how much travels (a differential file carries
+/// only the changes, step 280), and the earlier version kept to go back
+/// to (step 342). `RENEWAL DO` updates (as `INSTALL UPDATE FLASH`),
+/// `RENEWAL BACK` goes back (and forward again), `RENEWAL DETAILS` adds
+/// the files that stay the same.
+///
+/// Inspired by: Grunch (MorphOS, around 2012), Software Update (Mac OS X
+/// 10.0, 2001), ChromeOS A/B updates (2010s).
+pub fn renewal(arg: &str) {
+    let mut words = arg.split_whitespace();
+    let first = words.next().unwrap_or("");
+    let is = |a: &str, b: &str| first.eq_ignore_ascii_case(a) || first.eq_ignore_ascii_case(b);
+    if is("do", "uradi") || is("update", "osvezi") {
+        println!(
+            "{}",
+            tr(
+                "Obnova: osvežavam Neo sa fleša (ne gasi računar).",
+                "Renewal: updating Neo from the flash stick (do not switch off)."
+            )
+        );
+        kernel_install("update flash", "");
+        return;
+    }
+    if is("back", "nazad") {
+        let mut line = neo_rt::lang::Txt::new();
+        line.push("back");
+        if let Some(d) = words.next() {
+            line.push(" ");
+            line.push(d);
+        }
+        kernel_install(line.as_str(), "");
+        return;
+    }
+    if !first.is_empty() && !is("details", "detalji") {
+        println!(
+            "{}",
+            tr(
+                "OBNOVA [DETALJI] pokazuje šta donosi fajl za osvežavanje na flešu; OBNOVA URADI osvežava, OBNOVA NAZAD vraća raniju verziju.",
+                "RENEWAL [DETAILS] shows what the update file on a flash stick brings; RENEWAL DO updates, RENEWAL BACK returns to the earlier version."
+            )
+        );
+        return;
+    }
+    let details = !first.is_empty();
+    let mut buf = [0u8; 16384];
+    let line: &str = if matches!(crate::dos_lang(), 2 | 3) { "renewal sr" } else { "renewal en" };
+    buf[..line.len()].copy_from_slice(line.as_bytes());
+    let text = hw_text(neo_rt::HW_INSTALL, &mut buf);
+    if let Some(e) = text.lines().find_map(|l| l.strip_prefix("error ")) {
+        println!("{} {}", tr("Obnova ne može da pročita fajl:", "Renewal cannot read the file:"), e);
+        return;
+    }
+    let get =
+        |key: &str| text.lines().find_map(|l| l.strip_prefix("v ").and_then(|r| r.strip_prefix(key)).map(str::trim));
+    println!("{}", tr("Obnova (Renewal)", "Renewal"));
+    println!("{}", tr("================", "======="));
+    let disk = get("disk ").unwrap_or("-");
+    if disk == "-" {
+        println!(
+            "{}",
+            tr(
+                "Neo nije instaliran na disku ovog računara; Obnova osvežava instalirani Neo (INSTALL PLAN, pa INSTALL DO).",
+                "Neo is not installed on this PC's disk; Renewal refreshes an installed Neo (INSTALL PLAN, then INSTALL DO)."
+            )
+        );
+    } else {
+        println!("{} {}: {}", tr("Instaliran na", "Installed on"), disk, get("installed ").unwrap_or("-"));
+    }
+    println!("{} {}", tr("Sada radi:", "Running now:"), get("running ").unwrap_or("-"));
+    if let Some(k) = text.lines().find_map(|l| l.strip_prefix("k ")) {
+        println!("{} {}", tr("Ranija verzija čuvana za povratak:", "Earlier version kept to go back to:"), k);
+    }
+    let file = get("file ").unwrap_or("-");
+    if file == "-" {
+        println!(
+            "{}",
+            tr(
+                "Na flešu nema fajla za osvežavanje (neo-update.tar ili neo-update-delta.tar na FAT32 ili exFAT stiku; MOUNT ga pokazuje).",
+                "No update file on a flash stick (neo-update.tar or neo-update-delta.tar on a FAT32 or exFAT stick; MOUNT shows it)."
+            )
+        );
+        return;
+    }
+    println!("{} {}", tr("Fajl:", "File:"), file);
+    println!("{} {}", tr("Nova verzija:", "New version:"), get("new ").unwrap_or("-"));
+    let news: neo_rt::lang::Txt = {
+        let mut t = neo_rt::lang::Txt::new();
+        for l in text.lines().filter_map(|l| l.strip_prefix("n ")) {
+            t.push(l);
+            t.push("\n");
+        }
+        t
+    };
+    if !news.as_str().is_empty() {
+        println!();
+        println!("{}", tr("Šta je novo:", "What is new:"));
+        for l in news.as_str().lines() {
+            println!("  {}", l);
+        }
+    }
+    println!();
+    let (mut changes, mut travels, mut full) = (0, 0u64, 0u64);
+    for l in text.lines().filter_map(|l| l.strip_prefix("f ")) {
+        let mut w = l.split_whitespace();
+        let (Some(name), Some(state), Some(kib), Some(delta)) = (w.next(), w.next(), w.next(), w.next()) else {
+            continue;
+        };
+        let kib: u64 = kib.parse().unwrap_or(0);
+        let delta: u64 = delta.parse().unwrap_or(0);
+        let same = state == "same";
+        if !same {
+            changes += 1;
+            full += kib;
+            travels += if delta > 0 { delta } else { kib };
+        }
+        if same && !details {
+            continue;
+        }
+        let how = if same {
+            tr("isto", "same")
+        } else if delta > 0 {
+            tr("menja se, stiže samo razlika", "changes, only the difference travels")
+        } else {
+            tr("menja se", "changes")
+        };
+        if delta > 0 && !same {
+            println!("  {:<20} {:>7} KiB  {} ({} KiB)", name, kib, how, delta);
+        } else {
+            println!("  {:<20} {:>7} KiB  {}", name, kib, how);
+        }
+    }
+    if changes == 0 {
+        println!(
+            "{}",
+            tr(
+                "Instalirani Neo je već ova verzija: nema šta da se osveži.",
+                "The installed Neo is already this version: nothing to update."
+            )
+        );
+        return;
+    }
+    println!(
+        "{} {} ({} {} KiB {} {} KiB).",
+        tr("Menja se fajlova:", "Files that change:"),
+        changes,
+        tr("stiže", "travelling"),
+        travels,
+        tr("od", "of"),
+        full
+    );
+    println!(
+        "{}",
+        tr(
+            "[ Osveži ]  OBNOVA URADI (Neo › Obnova › Osveži). Tvoji fajlovi na DH0: i podešavanja u ENVARC: ostaju; ranija verzija se čuva za OBNOVA NAZAD.",
+            "[ Update ]  RENEWAL DO (Neo › Renewal › Update). Your files on DH0: and your settings in ENVARC: stay; the earlier version is kept for RENEWAL BACK."
+        )
+    );
+}
+
+/// DRIVERS TRY <vvvv:dddd> NATIVE|LINUX and DRIVERS BACK <vvvv:dddd> (step
+/// 1270, first part): the choice per device is kept in ENVARC:
+/// (`drv_<id>`, the one before in `drvold_<id>`), a test for the
+/// device's kind runs at once, and *Go back* is one command. Until the
+/// Linux driver domain (1263) is there the native driver keeps running;
+/// the kernel reads the choice when there are two to pick from.
+/// Inspired by: Ubuntu's *Additional Drivers* (2008), Windows *Roll Back
+/// Driver* (Windows XP, 2001).
+fn driver_try(devs: &[Option<Dev>], w: &str, rest: &str) {
+    let back = w.eq_ignore_ascii_case("back") || w.eq_ignore_ascii_case("nazad");
+    let (id, kind) = rest.split_once(' ').map_or((rest, ""), |(a, b)| (a, b.trim()));
+    let parse = |t: &str| u32::from_str_radix(t, 16).ok();
+    let found = id
+        .split_once(':')
+        .and_then(|(v, d)| Some((parse(v)?, parse(d)?)))
+        .and_then(|(v, dv)| devs.iter().flatten().find(|d| d.vendor == v && d.device == dv));
+    let Some(d) = found else {
+        println!(
+            "{}",
+            tr(
+                "DRIVERS TRY <vvvv:dddd> NATIVE|LINUX ili DRIVERS BACK <vvvv:dddd>; brojeve daje DRIVERS MAP.",
+                "DRIVERS TRY <vvvv:dddd> NATIVE|LINUX or DRIVERS BACK <vvvv:dddd>; DRIVERS MAP gives the numbers."
+            )
+        );
+        return;
+    };
+    let mut key = neo_rt::lang::Txt::new();
+    let mut before = neo_rt::lang::Txt::new();
+    let _ = core::fmt::Write::write_fmt(&mut key, format_args!("drv_{:04x}{:04x}", d.vendor, d.device));
+    let _ = core::fmt::Write::write_fmt(&mut before, format_args!("drvold_{:04x}{:04x}", d.vendor, d.device));
+    let now = crate::looks::now_text(key.as_str().as_bytes());
+    if back {
+        let old = crate::looks::now_text(before.as_str().as_bytes());
+        let old = if old.is_empty() || old.eq_ignore_ascii_case("none") { "native" } else { old };
+        crate::looks::keep(key.as_str(), old);
+        println!("{:04x}:{:04x}: {} {}", d.vendor, d.device, tr("nazad na", "back to"), old);
+        return;
+    }
+    let pick = if kind.eq_ignore_ascii_case("linux") {
+        "linux"
+    } else if kind.eq_ignore_ascii_case("native") || kind.eq_ignore_ascii_case("svoj") {
+        "native"
+    } else {
+        println!("DRIVERS TRY {} NATIVE|LINUX", id);
+        return;
+    };
+    let (mark, _, _) = verdict(d);
+    if pick == "native" && !matches!(mark, Mark::Works) {
+        println!(
+            "{:04x}:{:04x}: {}",
+            d.vendor,
+            d.device,
+            tr("Neo još nema svoj drajver za ovaj uređaj.", "Neo has no native driver for this device yet.")
+        );
+        return;
+    }
+    crate::looks::keep(before.as_str(), if now.is_empty() { "none" } else { now });
+    crate::looks::keep(key.as_str(), pick);
+    println!("{:04x}:{:04x}: {} {}", d.vendor, d.device, tr("izabrano:", "chosen:"), pick);
+    if pick == "linux" {
+        println!(
+            "{}",
+            tr(
+                "Linux domen (1263) još nije tu: do tada radi Neo-ov drajver, izbor je zapamćen.",
+                "The Linux domain (1263) is not there yet: until then Neo's driver runs, the choice is kept."
+            )
+        );
+    }
+    // A test for the device's kind, at once.
+    let test = match d.class >> 16 {
+        0x01 => ("mount", "MOUNT"),
+        0x02 => ("net", "NET"),
+        0x04 => ("sound", "SOUND"),
+        0x0C => ("usb", "USB"),
+        0x03 => ("gfx", "GFX"),
+        _ => ("", ""),
+    };
+    if !test.0.is_empty() {
+        crate::bridges::queue(test.0);
+        println!("{} {}", tr("Proba odmah:", "Test now:"), test.1);
+    }
+    println!("{} DRIVERS BACK {}", tr("Ne valja? Nazad:", "Not right? Back:"), id);
 }

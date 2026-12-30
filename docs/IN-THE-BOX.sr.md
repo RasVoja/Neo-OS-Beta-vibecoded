@@ -8,14 +8,14 @@ Vlasnik je tražio jednu tabelu **svih alata koji dolaze u kutiji** sa NBPOS-om,
 
 - **Konkurenti, provereno 12. decembra 2026:** Windows 11 verzija 25H2, macOS 27 Golden Gate, Ubuntu 26.04 LTS (Desktop). Računa se samo ono što dolazi sa sistemom, ne ono što se kasnije preuzima.
 - **Svaka tvrdnja o konkurentu ima izvor** u uglastim zagradama, na primer [W1]; spisak je na kraju. Tvrdnje za koje nismo mogli da pročitamo zvaničan izvor označene su ***proveriti***. **Red sa oznakom *proveriti* ne ide u promo** dok ga neko ne potvrdi na stranici samog proizvođača.
-- **NBPOS kolone su plan**, podeljen po verzijama: **1.0**, **1.1** i **1.2**. "Isto" znači da verzija zadržava ono što ima kolona levo od nje. Današnji NBPOS Lite je rana verzija (prvi sto, Neo DOS, mali alati, instaler, testiran u QEMU-u i na jednom pravom računaru); vidi [STATUS.sr.md](STATUS.sr.md). Gde nešto već radi danas, u polju piše **(radi danas)**.
+- **NBPOS kolone su plan**, podeljen po verzijama: **1.0**, **1.1** i **1.2**. "Isto" znači da verzija zadržava ono što ima kolona levo od nje. Današnji NBPOS je rana verzija (prvi sto, Neo DOS, mali alati, instaler, testiran u QEMU-u i na jednom pravom računaru); vidi [STATUS.sr.md](STATUS.sr.md). Gde nešto već radi danas, u polju piše **(radi danas)**.
 - Ova strana ne dodaje nove korake u roadmap. Brojevi koraka upućuju na [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) i [FEATURES.sr.md](FEATURES.sr.md).
 
 ## 1. Programi u kutiji
 
 | Posao | NBPOS 1.0 | NBPOS 1.1 | NBPOS 1.2 | Windows 11 | macOS 27 | Ubuntu 26.04 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Veb pregledač | Vidik, pregledač (WebKit), privatnost, kartice koje spavaju, ćirilica/latinica jednim klikom (koraci 700 do 703) | + Tor prozor, kontejneri, odbrana na ulazu sa Karantinom (704 do 707) | Tri pogona: WebKit, pa Gecko, pa Chromium | Microsoft Edge, Bing kao podrazumevana pretraga [W7] | Safari [M1]; podrazumevana pretraga *proveriti* | Firefox *proveriti* (Ubuntu navodi Firefox među aplikacijama, ne kao unapred instaliran [U3]) |
+| Veb pregledač | Putnik, pregledač (WebKit, korak 894), privatnost, kartice koje spavaju, ćirilica/latinica jednim klikom (koraci 700 do 703) | + Tor prozor, kontejneri, odbrana na ulazu sa Karantinom (704 do 707) | Tri pogona: WebKit, pa Gecko, pa Chromium | Microsoft Edge, Bing kao podrazumevana pretraga [W7] | Safari [M1]; podrazumevana pretraga *proveriti* | Firefox *proveriti* (Ubuntu navodi Firefox među aplikacijama, ne kao unapred instaliran [U3]) |
 | Podrazumevana pretraga | Mojeek, bez AI odgovora; DuckDuckGo NoAI na jedan klik | Isto | Isto | Bing [W7] | *proveriti* | *proveriti* |
 | Pošta | Pismo | Isto | Isto | Outlook (novi) [W2]; stari Mail i Calendar ugašeni 31. 12. 2024. [W1] | Mail [M1] | Thunderbird u punom skupu [U1] |
 | Pisanje, tabele, slajdovi | Pero, Abakus, Platno i Pozornica | + Pero čita i piše podskup ODT i DOCX; LibreOffice kao opcioni paket (spisak kandidata za 1.1) | Isto | Notepad [W2]; WordPad uklonjen u 24H2 [W3]; aplikacija Microsoft 365 Copilot (MicrosoftOfficeHub) [W2] | Pages, Numbers, Keynote, TextEdit (neke možda iz App Store-a) [M1] | LibreOffice u punom skupu [U1] |

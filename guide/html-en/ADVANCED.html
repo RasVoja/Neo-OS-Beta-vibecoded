@@ -32,12 +32,12 @@ features: deeper ideas, some of them for 2.0</h1>
 Plan, 28 November 2026.</p>
 <p>These eleven ideas came up in the discussion and are harder than most
 of the plan: some go deep into the start of the system, some need a lot
-of compatibility work. All are <strong>[lite]</strong> (software only,
-on ordinary x86_64 and ARM computers, no Neo hardware needed). X1 is in
-base Lite since 10 December 2026 (it was 2.0 material; it needs the
-Linux box first); the others can come before 1.0 if time allows. Where a
-part already exists in the plan, the row says so and only the new part
-is counted.</p>
+of compatibility work. All are <strong>[1.0]</strong> (software only, on
+ordinary x86_64 and ARM computers, no Neo hardware needed). X1 is in 1.0
+since 10 December 2026 (it was 2.0 material; it needs the Linux box
+first); the others can come before 1.0 if time allows. Where a part
+already exists in the plan, the row says so and only the new part is
+counted.</p>
 <p>Credits are given as fairly as we can; where a detail of an original
 still needs checking, the line says so.</p>
 <table>
@@ -53,8 +53,7 @@ still needs checking, the line says so.</p>
 <tbody>
 <tr class="odd">
 <td>X1</td>
-<td><strong>AxRT: AROS programs as Neo programs</strong> (base
-Lite)</td>
+<td><strong>AxRT: AROS programs as Neo programs</strong> (1.0)</td>
 <td>AROS and AmigaOS programs <strong>rebuilt from source</strong> with
 the AxRT runtime run on Neo as ordinary programs, with no emulator: they
 open Neo windows and see Neo volumes. It is a faster road to the AmigaOS
@@ -226,7 +225,7 @@ Ubuntu first-start setup (GNOME Initial Setup, 2010s)</td>
 <tr class="odd">
 <td>233</td>
 <td>AxRT as a separate program; three AROS programs rebuilt and running
-in Neo windows (base Lite, after the Linux box)</td>
+in Neo windows (1.0, after the Linux box)</td>
 </tr>
 <tr class="even">
 <td>234</td>
@@ -240,51 +239,58 @@ Enter, a count, a default entry, Windows and the UEFI settings as
 entries (done 16 December 2026, see below)</td>
 </tr>
 <tr class="even">
+<td>806</td>
+<td>The start menu in the Neo look: Dijana's logo, Neo colours, entries
+in English and Serbian, the count as a bar; C switches to the classic
+menu (done 16 December 2026, see below)</td>
+</tr>
+<tr class="odd">
 <td>235</td>
 <td>Neo Startup Editor: <code>S:Startup-Sequence</code> and
 <code>S:User-Startup</code>, seconds per line, on and off, start later,
-history</td>
+history <strong>First part coded (17 December 2026), REAL-PC-TEST
+4by.</strong></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>236</td>
 <td>Stack &amp; Tile in the compositor and Neo Kit, groups saved with
 Projects</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>237</td>
 <td>Font service: FreeType and HarfBuzz settings for Neo Kit and the
 Linux box, Serbian <code>locl</code> forms</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>238</td>
 <td>A screen of its own: the screen request in Neo Kit, used by Arcade
 and NeoFilm, with screen drag</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>239</td>
 <td>Scripting bridge: <code>ADDRESS</code> in Neo DOS, Lua binding to
 Lux ports, Lock prompt</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>240</td>
 <td><em>Watch me</em> recorder for Lux scripts</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>241</td>
 <td>Network printing: IPP Everywhere and AirPrint discovery,
 <code>PRT:</code> icons, sharing a USB printer, class queue</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>242</td>
 <td>Union folders in Cabinet Pro (stack badge, <em>Show layers</em>) and
 the per-program view in Lock</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>243</td>
 <td>Neo network disk: discovery on the home network, <code>p9fs</code>
 mounts as disk icons, SMB fallback</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>244</td>
 <td>Neo Starter Pack: the first-start questions, packs from Treasury,
 motto or koan</td>
@@ -354,6 +360,98 @@ the hint line under the frame is in English and Serbian. Code:
 test: <code>scripts/test-usb-x86_64.sh</code> (Down, Down, Enter picks
 the self-test). Real PC: <a href="REAL-PC-TEST.html">REAL-PC-TEST.md</a>
 4at.</p>
+<h2 id="the-start-menu-in-the-neo-look-step-806-16-december-2026">The
+start menu in the Neo look (step 806, 16 December 2026)</h2>
+<p>The owner, 16 December 2026: <em>"Can it look a bit nicer than GRUB,
+a visually nicer menu in Neo style?"</em></p>
+<p><img src="../../docs/img/start-menu-neo-look.png"
+alt="The start menu in the Neo look" /></p>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Step 757 (classic)</th>
+<th>Step 806 (Neo look, the default)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Screen</td>
+<td>the firmware's text screen, black</td>
+<td>drawn by the loader: a night-blue gradient (the logo's colours)</td>
+</tr>
+<tr class="even">
+<td>Top</td>
+<td>one yellow line</td>
+<td><strong>Dijana's logo</strong> (variant C, the boot screen's),
+<em>Neo Boing Platinum OS</em>, <em>start menu · meni za start</em></td>
+</tr>
+<tr class="odd">
+<td>Entries</td>
+<td>a frame, English only</td>
+<td>a <strong>rounded panel</strong> with a platinum edge; each entry in
+<strong>English</strong> and under it in <strong>Serbian</strong>; a
+<strong>number badge</strong> (the key that starts it)</td>
+</tr>
+<tr class="even">
+<td>Chosen entry</td>
+<td>reverse colours</td>
+<td>a <strong>blue rounded bar</strong> with <strong>Dijana's red scarf
+dot</strong></td>
+</tr>
+<tr class="odd">
+<td>Default</td>
+<td><em>(default)</em></td>
+<td><em>default · podrazumevano</em> in her coat's colour</td>
+</tr>
+<tr class="even">
+<td>Count</td>
+<td><em>... starts in 10 s.</em></td>
+<td>a <strong>bar that empties</strong> with a red dot at its end,
+<em>Starts in 7 s · Kreće za 7 s</em></td>
+</tr>
+<tr class="odd">
+<td>Keys</td>
+<td>arrows, Home, End, Enter, 1 to 9</td>
+<td>the same, plus <strong>C</strong> (or <strong>K</strong>,
+<em>klasičan</em>) for the classic menu</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>C or K</strong> switches between the two looks on the same
+entry and remembers the choice in the firmware (UEFI variable
+<code>NeoStartMenu</code>, Neo's own vendor GUID
+<code>B0C8A6E2-6E65-4F00-8A1B-4E424F534D4E</code>); nothing on any disk
+is written.</li>
+<li>From Neo: <code>DUALBOOT MENU</code> says which look is set;
+<code>DUALBOOT MENU NEO</code>, <code>CLASSIC</code> or
+<code>SWITCH</code> change it (Serbian words: <code>MENI NEO</code>,
+<code>KLASICNI</code>, <code>PREBACI</code>). Menu bar › Neo › <em>Start
+menu look (Neo / classic)</em> runs
+<code>DUALBOOT MENU SWITCH</code>.</li>
+<li>The classic menu shows by itself when the firmware gives no screen
+that can be drawn on (no GOP frame buffer, or smaller than 640 x 480).
+The Neo look draws in the mode the firmware is in (2x on 1920 x 1080 and
+up), and Fortress still sets Full HD after it.</li>
+<li>The tests are unchanged: with <code>\boot\default.txt</code> the
+menu is plain lines and nothing waits.</li>
+<li>AMD64 first: the loader is a UEFI x86_64 program; on ARM,
+<code>DUALBOOT MENU</code> answers that UEFI boot settings come
+later.</li>
+<li>The stick's own GRUB menu (normal ISO, Secure Boot off) stays as it
+is: it waits 1 second only.</li>
+</ul>
+<p>Inspired by: rEFInd (Roderick W. Smith, UEFI, 2012), Haiku boot menu
+(2009), Apple Startup Manager (Intel Macs, 2006), GRUB 2 gfxmenu themes
+(2009), AmigaOS Early Startup Control (Kickstart 2.0, 1990), Plymouth
+(Linux, 2008). Serbian angle: every entry has its Serbian line, and
+<strong>K</strong> (<em>klasičan</em>) works beside C. Code:
+<code>loader/src/look.rs</code> (new), <code>loader/src/main.rs</code>,
+<code>fortress/src/efi.rs</code> (<code>start_menu</code>),
+<code>fortress/src/syscall.rs</code> (call 37 <code>menu</code>),
+<code>user/neodos/src/install.rs</code> (<code>DUALBOOT MENU</code>),
+<code>user/display/src/main.rs</code> (menu item).</p>
 <h2 id="from-os-9-added-29-november-2026">From OS-9 (added 29 November
 2026)</h2>
 <p><strong>OS-9</strong> from Microware (with Motorola, for the 6809,
@@ -472,7 +570,8 @@ and Bar example (X14)</td>
 <td>273</td>
 <td>Task groups System, Yours, Background in Caretaker and
 <code>TASKS</code>/<code>PROCS</code>; priority aging and the sound
-exception (X15, X16)</td>
+exception (X15, X16) <strong>First part coded (17 December 2026),
+REAL-PC-TEST 4by.</strong></td>
 </tr>
 </tbody>
 </table>
@@ -690,7 +789,7 @@ message between services; done the old way (one request, one copy, one
 wait) that would waste most of the hardware. The rule here: <strong>no
 copy that is not needed, no wait that is not needed, no lock between
 processors where a ring will do</strong>. All of it is
-<strong>[lite]</strong>: software only, on the x86_64 and ARM computers
+<strong>[1.0]</strong>: software only, on the x86_64 and ARM computers
 of today.</p>
 <table>
 <thead>

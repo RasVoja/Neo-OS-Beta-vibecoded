@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo BASIC, vizuelno kodiranje i izvoz: predlog</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="neo-basic-vizuelno-kodiranje-i-izvoz-predlog">Neo BASIC,
+vizuelno kodiranje i izvoz: predlog</h1>
+<p><a href="../html-en/BASIC-EXPORT-PROPOSAL.html">English</a> ·
+<strong>Srpski</strong> · Predlog, 23. decembar 2026 · <strong>[1.0,
+1.1, 1.2]</strong> · U roadmapu od 23. decembra 2026 (koraci 976 do
+990)</p>
+<p>Vlasnik je pitao (23. decembar 2026): <em>„Uzeli smo neki web app
+export koncept od Hollywood i Amiga Anywhere. Da li on važi za BASIC ili
+ceo OS, da li je OS unique feature i kako promovisati? Da li ima nečega
+što možemo još uzeti od Visual BASIC, CanDo, AMOS, HyperCard za
+DreamCatcher i naš BASIC? Ideja je da imamo i lak i moćan BASIC, i
+njegovu vizuelnu reprezentaciju (visual coding) i upotrebu u mind maps i
+širom OS-a; idealno da BASIC i visual coding mogu da postanu Neo
+programi ali i da se izvezu za sve druge platforme (maltene platform
+independent encode).”</em></p>
+<p>Ova strana odgovara na četiri pitanja i predlaže korake <strong>976
+do 990</strong>. Vlasnik je istog dana rekao „da” (<em>„Write to
+roadmap, enable any licensing, we cannot restrict to GPL unless user
+choice is to be FLOSS”</em>), pa su koraci sada u <a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>. Prvo su predloženi kao
+972 do 986, a nose brojeve <strong>976 do 990</strong>, jer su 972 do
+975 istog dana otišli na internet sa telefona (PR #281). Nadovezuje se
+na <a href="NEO-BASIC.sr.html">NEO-BASIC.sr.md</a> (odeljci 9 do 11: H1 do
+H14, V1 do V6, M1 do M6, koraci 510 do 518), <a
+href="MORPHOS.sr.html">MORPHOS.sr.md</a> (P3 Neo Anywhere, koraci 353 i
+354), <a href="DREAMCATCHER.sr.html">DREAMCATCHER.sr.md</a> i <a
+href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a> (stavka 33).</p>
+<p>Pravila za svaki predloženi korak: sve je dostupno iz
+<strong>grafike, Neo DOS-a i Neo BASIC-a</strong>; svaka funkcija ima
+<strong>grafički izlaz</strong> (prozor, ne samo red u DOS-u); nova
+funkcija dobija <strong>stavku u start meniju ili ikonu i stavku u
+pull-down meniju</strong>; ideje se dodaju <strong>postojećim
+programima</strong>, ne novim aplikacijama; deljeni kod ide u
+<strong>LIBS:</strong>. Prečice koriste <strong>Win</strong> taster.</p>
+<h2 id="kratki-odgovori">Kratki odgovori</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Pitanje</th>
+<th>Kratak odgovor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Samo BASIC ili ceo OS?</td>
+<td>Danas je šire od BASIC-a, ali uže od OS-a:
+<code>MAKE APP FOR "web"</code> (H8, korak 513) je Neo BASIC, a
+<strong>Neo Anywhere</strong> (P3, koraci 353 i 354) već obuhvata
+pločice, igre iz Dečje sobe, čuvare ekrana i prevedene Neo BASIC
+programe. Predlog: Neo Anywhere postaje <strong>usluga OS-a</strong> sa
+jednim formatom paketa koji može da koristi svaki <em>mali</em> program.
+Sam OS (Tvrđava, drajveri, Sto) ostaje nativan i ne izvozi se</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Da li je jedinstveno, kako promovisati?</td>
+<td><strong>Sam izvoz nije jedinstven</strong>: Hollywood, AOZ Studio,
+LiveCode i Decker već izvoze. Jedinstvena je, koliko znamo,
+<strong>kombinacija unutar OS-a</strong>: jedan program sa pet lica
+(tekst, blokovi, tok, pozornica, mapa uma), sa srpskim ili engleskim
+rečima, koji na NBPOS-u radi nativnom brzinom i izlazi kao jedan fajl za
+veb i druge sisteme, uvek sa izvornim kodom unutra. Promocija: demo od
+60 sekundi i parola <em>„Napravi u Neu, igraj bilo gde”</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Šta još od Visual Basic-a, CanDo-a, AMOS-a, HyperCard-a?</td>
+<td>Petnaest ideja (tabela u odeljku 3): panel svojstava i dupli klik do
+koda (VB), biranje komandi bez kucanja i automatski port za skripte
+(CanDo), editor mapa od pločica i pregled objekata (AMOS), nivoi
+upotrebe, kartice i pozadine, poruke koje idu naviše i „Pogledaj unutra”
+(HyperCard). Za mape uma i OS: <strong>mapa koja se igra</strong> i
+<strong>blokovi za makroe i pravila u svakom programu</strong></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Neo programi i izvoz svuda?</td>
+<td>Da. <strong>Tekst je istina</strong> (običan Neo BASIC, čitljiv
+svuda), <strong>WebAssembly je prenosiv brz oblik</strong>, a mali
+<strong>Neo runtime</strong> daje grafiku, zvuk, ulaz i forme. Jedan
+<code>.neoapp</code> fajl radi nativno na NBPOS-u (x86_64 i ARM), u
+pregledaču, i na Windows-u, macOS-u i Linux-u kroz besplatni Player;
+telefoni u 1.2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-da-li-izvoz-važi-za-basic-ili-za-ceo-os">1. Da li izvoz važi
+za BASIC ili za ceo OS?</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Šta</th>
+<th>Šta docs kažu danas</th>
+<th>Predlog</th>
+<th>Izvor (platforma, godina)</th>
+<th>Srpski aspekt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Neo BASIC programi</td>
+<td><code>MAKE APP</code> za NBPOS, pa <code>FOR "linux"</code>,
+<code>"windows"</code>, <code>"web"</code>; Neo BASIC Player i
+<code>.nbas</code> apleti (H7, H8, korak 513)</td>
+<td>Ostaje, i koristi zajednički format <code>.neoapp</code> (korak
+976)</td>
+<td>Hollywood prevođenje za više sistema i <code>.hwa</code> apleti
+(Airsoft Softwair, Amiga, 2002. nadalje)</td>
+<td>Detetova igra sa srpskim rečima otvara se na engleskom kod druga u
+inostranstvu (korak 815)</td>
+</tr>
+<tr class="even">
+<td>Vizuelni pogledi (blokovi, tok, pozornica, tabela događaja)</td>
+<td>Pogledi na isti tekst (V1 do V6)</td>
+<td>Izvoze se sami, jer <em>jesu</em> tekst</td>
+<td>Scratch projekti kao HTML kroz TurboWarp Packager (2020-e, za
+proveru)</td>
+<td>Natpisi blokova latinicom i ćirilicom</td>
+</tr>
+<tr class="odd">
+<td>DreamCatcher table</td>
+<td>Tabla postaje kostur Neo BASIC programa (M1 do M6)</td>
+<td>Tabla može i da se <strong>igra</strong> kao priča, kviz ili lekcija
+i izveze na isti način (korak 985)</td>
+<td>HyperCard snopovi (Apple, Mac, 1987)</td>
+<td>Školska mapa <em>Srpskih narodnih bajki</em> postaje priča na
+klik</td>
+</tr>
+<tr class="even">
+<td>Mali Neo programi: pločice, igre iz Dečje sobe, čuvari ekrana,
+školske vežbe</td>
+<td>Neo Anywhere WebAssembly paketi (P3, koraci 353 i 354)</td>
+<td>Isti runtime, isti paket, jedan čarobnjak za izvoz (koraci 976,
+977)</td>
+<td>Tao Group VP i intent (1998); Amiga Anywhere (Amiga Inc., 2001, za
+proveru)</td>
+<td>Vežbe iz Neo škole za odeljenje koje koristi druge računare</td>
+</tr>
+<tr class="odd">
+<td>Makroi i pravila u programima</td>
+<td>Makroi kroz <code>neo-basic.library</code> (korak 865)</td>
+<td>Ostaju u svom programu; mogu da se prikažu kao blokovi (korak 984),
+ali se ne izvoze odvojeno</td>
+<td>VBA (Microsoft, 1993)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Veliki programi (Pero, NeoFilm, Ormar)</td>
+<td>Nativni</td>
+<td>Ostaju nativni; bez izvoza</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Sam OS</td>
+<td>Postoje HTML demoi Stola (<a href="../../docs/html/">html/</a>)</td>
+<td>Ne izvozi se. Demoi u pregledaču ostaju demoi; pravi NBPOS u kartici
+pregledača tražio bi x86_64 emulator u WebAssembly-ju i ostaje samo
+ideja za kasnije, bez koraka</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Odgovor:</strong> izvoz nije samo za BASIC. To je
+<strong>usluga OS-a za male programe</strong> (napravljene u Neo
+BASIC-u, u vizuelnom pogledu, iz DreamCatcher mape ili kao pločica), sa
+jednim paketom i jednim čarobnjakom. Veliki programi i OS ostaju
+nativni.</p>
+<h2 id="2-da-li-je-to-jedinstvena-funkcija-i-kako-je-promovisati">2. Da
+li je to jedinstvena funkcija i kako je promovisati?</h2>
+<p>Prvo pošteno poređenje, kako traži <a
+href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Najbliže postojeće</th>
+<th>Šta radi</th>
+<th>Šta ne radi</th>
+<th>Izvor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Hollywood</strong></td>
+<td>Jedna skripta za više od deset sistema, apleti za plejer</td>
+<td>Zatvoren kod; nema blokove ni mapu uma; nije deo OS-a</td>
+<td>hollywood-mal.com (čitano 30. novembra 2026)</td>
+</tr>
+<tr class="even">
+<td><strong>AOZ Studio</strong></td>
+<td>BASIC u stilu AMOS-a pretvara u HTML5 i JavaScript</td>
+<td>Nema nativni OS oko sebe; nema mapu uma; glavni cilj je veb</td>
+<td>François Lionet, 2019. nadalje (<a
+href="https://github.com/Francaoz/AOZ-Studio">github.com/Francaoz/AOZ-Studio</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>LiveCode</strong> (ranije Revolution)</td>
+<td>Snopovi u stilu HyperCard-a za Windows, macOS, Linux, telefone i
+HTML5</td>
+<td>Otvoreno izdanje je ugašeno (2021, za proveru); nije deo OS-a</td>
+<td>LiveCode Ltd., 2001. nadalje</td>
+</tr>
+<tr class="even">
+<td><strong>Decker</strong></td>
+<td>Špilovi u stilu HyperCard-a, snimljeni kao jedan HTML fajl koji radi
+u svakom pregledaču</td>
+<td>Nema brz nativni put, nema BASIC, nema blokove</td>
+<td>John Earnest, 1.0 2022, MIT licenca (<a
+href="https://github.com/JohnEarnest/Decker">github.com/JohnEarnest/Decker</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Scratch / MakeCode</strong></td>
+<td>Blokovi za decu, izvoz na veb</td>
+<td>Samo blokovi (ili blokovi i JavaScript); nije deo OS-a</td>
+<td>MIT 2007, Microsoft 2016</td>
+</tr>
+<tr class="even">
+<td><strong>Godot, GameMaker</strong></td>
+<td>Izvoz igara za mnogo sistema</td>
+<td>Pogoni za igre, ne prvi jezik za svakoga</td>
+<td>2014, 1999</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tvrdnja je dakle kombinacija</strong>; koliko znamo, nijedan
+sistem ne radi sve ovo:</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Deo tvrdnje</th>
+<th>Neo korak</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U1</td>
+<td>Prvi jezik <strong>dolazi sa OS-om</strong>, pokreće se u prozoru,
+na jeziku korisnika (srpske reči latinicom ili ćirilicom, ili
+engleske)</td>
+<td>258, 815</td>
+</tr>
+<tr class="even">
+<td>U2</td>
+<td><strong>Jedan program, pet lica</strong>: tekst, blokovi, tok,
+pozornica i mapa uma, uvek isti fajl</td>
+<td>515 do 517</td>
+</tr>
+<tr class="odd">
+<td>U3</td>
+<td>Isti program radi <strong>nativnom brzinom</strong> na NBPOS-u
+(preveden jednom pri instalaciji) <strong>i</strong> izlazi kao
+<strong>jedan fajl</strong> za veb, Windows, macOS i Linux</td>
+<td>353, 513, 976, 977</td>
+</tr>
+<tr class="even">
+<td>U4</td>
+<td><strong>Izvorni kod putuje sa njim</strong>: svako može da pritisne
+<em>Pogledaj unutra</em> i uči iz njega, osim ako autor to isključi</td>
+<td>976</td>
+</tr>
+<tr class="odd">
+<td>U5</td>
+<td>Ista <strong>kartica dozvola</strong> i peskovnik na NBPOS-u i u
+Player-u</td>
+<td>H9</td>
+</tr>
+<tr class="even">
+<td>U6</td>
+<td>Isti blokovi pokreću <strong>makroe i pravila u svakom
+programu</strong> OS-a</td>
+<td>865, 984</td>
+</tr>
+</tbody>
+</table>
+<p>Predlog nove stavke za <a
+href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a> (broj 36, posle
+vlasnikovog „da”): <strong>„Napravi u Neu, igraj bilo gde”</strong>:
+<em>program napravljen u tekstu, blokovima, toku, na pozornici ili u
+mapi uma je jedan fajl koji radi nativno na NBPOS-u i u svakom
+pregledaču ili drugom sistemu, sa izvornim kodom unutra</em>. Najbliže:
+Hollywood, AOZ Studio, LiveCode, Decker (svaki radi jedan deo, nijedan
+unutar OS-a).</p>
+<p><strong>Kako promovisati</strong> (uklapa se u plan promocije; ništa
+se ne objavljuje bez vlasnikovog zelenog svetla):</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Ideja</th>
+<th>Šta</th>
+<th>Srpski aspekt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td><strong>Parola</strong></td>
+<td><em>„Napravi u Neu, igraj bilo gde.”</em> / <em>„Make it in Neo,
+play it anywhere.”</em> Kratko za plakate: <em>„Napiši jednom, podeli
+kao link.”</em> Ide uz postojeće <em>3 načina za svaki posao</em> i
+<em>OS koji raste sa tobom</em></td>
+<td>Srpski prvi u srpskoj promociji</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td><strong>Video od 60 sekundi</strong></td>
+<td>Mapa male igre u DreamCatcher-u › blokovi › tekst › Izvezi › igra se
+otvara u pregledaču na telefonu preko linka</td>
+<td>Dečji glas na srpskom, titlovi na engleskom</td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td><strong>Demo u pregledaču na GitHub Pages</strong></td>
+<td>Izvezena igra je sama demo: ljudi je igraju pre nego što instaliraju
+NBPOS. Link ide u README repoa</td>
+<td>Igra u Srbija izgledu</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td><strong>„Pošalji baki”</strong></td>
+<td>Školska priča: učenik napravi kviz u Neo školi i pošalje jedan fajl
+ili link porodici koja koristi Windows ili telefon</td>
+<td><em>„Pošalji baki”</em></td>
+</tr>
+<tr class="odd">
+<td>R5</td>
+<td><strong>Listing u časopisu, kao osamdesetih</strong></td>
+<td>Izvoz kao odštampan listing sa QR kodom koji vraća program (korak
+988), omaž listinzima iz <em>Računara u vašoj kući</em> i <em>Sveta
+kompjutera</em></td>
+<td>Srpski računarski časopisi osamdesetih; Galaksija BASIC (Voja
+Antonić, 1983) samo kao istorija, nikad kao „naslednik”</td>
+</tr>
+<tr class="even">
+<td>R6</td>
+<td><strong>Amiga i retro forumi</strong></td>
+<td>„Ideje iz Hollywood-a, AMOS-a i HyperCard-a u otvorenom OS-u”: AOZ i
+Hollywood zajednice će to odmah razumeti</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2
+id="3-šta-još-uzeti-od-visual-basic-a-cando-a-amos-a-i-hypercard-a">3.
+Šta još uzeti od Visual Basic-a, CanDo-a, AMOS-a i HyperCard-a</h2>
+<p>Ideje koje su već u docs se ne ponavljaju: događaji (H4), dugmad od
+površina (H5, zasluga HyperCard-u), forme iz fajla (H10), pozornica (V3,
+zasluga CanDo-u i HyperCard-u), AMAL putanje (V5), objekti kao AMOS
+banke (H1), makroi kao VBA (865).</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Ideja</th>
+<th>U Neu</th>
+<th>Gde živi (grafika, Neo DOS, Neo BASIC)</th>
+<th>Inspirisano (platforma, godina)</th>
+<th>Srpski aspekt</th>
+<th>Korak</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VB1</td>
+<td><strong>Panel svojstava</strong></td>
+<td>Klik na bilo koji objekat na pozornici, blok ili čvor mape: panel
+pokazuje njegova svojstva (ime, tekst, boja, mesto, slika) i menjaš ih
+tu ili u kodu kao <code>dugme1.tekst</code></td>
+<td>Neo BASIC IDE › Prikaz › Svojstva; <code>PROPS dugme1</code>;
+<code>dugme1.tekst = "Pucaj"</code></td>
+<td>Prozor svojstava u Visual Basic-u 1.0 (Microsoft, Windows,
+1991)</td>
+<td>Imena svojstava na srpskom ili engleskom, uz ključne reči (815)</td>
+<td>979</td>
+</tr>
+<tr class="even">
+<td>VB2</td>
+<td><strong>Dupli klik do koda</strong></td>
+<td>Dupli klik na dugme na pozornici otvara njegovu
+<code>ON CLICK</code> proceduru, već napisanu</td>
+<td>Pogled pozornice; Uredi › Idi na događaj</td>
+<td>Procedure događaja u Visual Basic-u (1991)</td>
+<td></td>
+<td>979</td>
+</tr>
+<tr class="odd">
+<td>VB3</td>
+<td><strong>Izmena u pauzi</strong></td>
+<td>Zamrzni program koji radi (Win+Pause, B54), promeni red, nastavi bez
+ponovnog pokretanja</td>
+<td>Neo BASIC prozor; <code>CONTINUE</code></td>
+<td>Visual Basic break mode i edit and continue (1990-e, za proveru);
+HyperCard kutija za poruke (1987)</td>
+<td></td>
+<td>979</td>
+</tr>
+<tr class="even">
+<td>VB4</td>
+<td><strong>Dopunjavanje reči na dva jezika</strong></td>
+<td>Kucaš <code>ŠTA</code> i nudi se <code>ŠTAMPAJ</code>,
+<code>dugme1.</code> pokazuje njegova svojstva, sa pomoći u jednom
+redu</td>
+<td>Editor; Podešavanja › Neo BASIC › Dopunjavanje</td>
+<td>IntelliSense, Visual Basic 5 (Microsoft, 1997)</td>
+<td>Nalazi <code>čaša</code> i kad otkucaš <code>casa</code></td>
+<td>980</td>
+</tr>
+<tr class="odd">
+<td>VB5</td>
+<td><strong>Snimi makro kao Neo BASIC</strong></td>
+<td>Snimač <em>Gledaj me</em> (Lux) može da piše i Neo BASIC, koji se
+onda vidi kao blokovi</td>
+<td>Bilo koji program › Alatke › Gledaj me;
+<code>RECORD MACRO</code></td>
+<td>Excel snimač makroa sa VBA (Microsoft, 1993)</td>
+<td></td>
+<td>983</td>
+</tr>
+<tr class="even">
+<td>C1</td>
+<td><strong>Izaberi komandu, bez kucanja</strong></td>
+<td>Panel između blokova i teksta: izabereš komandu sa spiska, popuniš
+praznine u malom obrascu, pojavi se ispravan red</td>
+<td>Neo BASIC › Umetni › Komanda</td>
+<td>CanDo editor skripti sa zahtevnicima (Inovatronics, Amiga,
+1989)</td>
+<td>Spisak komandi na srpskom ili engleskom</td>
+<td>980</td>
+</tr>
+<tr class="odd">
+<td>C2</td>
+<td><strong>Svaki program dobija svoj port za skripte</strong></td>
+<td>Neo BASIC program sam dobija Lux port, pa Neo DOS i drugi programi
+mogu da razgovaraju sa njim (<code>ADDRESS MOJAIGRA "poeni"</code>)</td>
+<td>Automatski; <code>PORT "ime"</code> za drugo ime</td>
+<td>CanDo špilovi sa ARexx-om (Amiga, 1989); ARexx (1987)</td>
+<td></td>
+<td>983</td>
+</tr>
+<tr class="even">
+<td>C3</td>
+<td><strong>Kartice i špil</strong></td>
+<td>Stranice pogleda pozornice su <em>kartice</em> u <em>špilu</em>;
+svaka kartica ima objekte sa sopstvenim skriptama događaja</td>
+<td>Pogled pozornice › Kartice</td>
+<td>CanDo kartice i špilovi (1989); HyperCard (1987)</td>
+<td></td>
+<td>982</td>
+</tr>
+<tr class="odd">
+<td>A1</td>
+<td><strong>Editor mapa od pločica</strong></td>
+<td><code>MAP EDIT</code> otvara režim mape od pločica u NeoPhoto-u (ne
+nov program); mapa od pločica je objekat koji se skroluje i sudara</td>
+<td>NeoPhoto › Režim › Mapa od pločica; <code>MAP EDIT 1</code>,
+<code>SHOW MAP 1</code></td>
+<td>AMOS editor mapa TOME (Amiga, rane 1990-e, za proveru); AMOS editori
+sprajtova i ikona (1990)</td>
+<td>Komplet pločica Kalemegdana i beogradskih ulica za školske igre</td>
+<td>986</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td><strong>Pregled objekata i ekrana</strong></td>
+<td>U zamrznutom programu vidiš svaki sprajt, sloj i ekran sa brojem i
+mestom, a klik na jedan ga otvara u panelu svojstava</td>
+<td>Panel zamrzavanja › Objekti; <code>OBJECTS</code></td>
+<td>AMOS Professional monitor (Europress, 1992)</td>
+<td></td>
+<td>986</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td><strong>Lak režim</strong></td>
+<td>Manji Neo BASIC sa krupnim rečima i učiteljem, za Dečju sobu i prve
+lekcije</td>
+<td>Profil Dete › Neo BASIC se otvara u Lakom režimu</td>
+<td>Easy AMOS (Europress, 1992)</td>
+<td>Lekcije prvo na srpskom</td>
+<td>981</td>
+</tr>
+<tr class="even">
+<td>A4</td>
+<td><strong>Stari listinzi se vraćaju</strong></td>
+<td>Uvoz AMOS i STOS listinga kao teksta (česte komande prevedene,
+ostale označene), plus QBasic i BASIC-i 8-bitnih računara za učenje</td>
+<td>Neo BASIC › Fajl › Uvezi listing;
+<code>IMPORT "igra.asc"</code></td>
+<td>Objavljen izvorni kod AMOS Professional-a (2020, licenca za
+proveru); AMOS režim u AOZ Studiju (2019. nadalje)</td>
+<td>Listinzi za prekucavanje iz srpskih časopisa osamdesetih</td>
+<td>987</td>
+</tr>
+<tr class="odd">
+<td>HC1</td>
+<td><strong>Nivoi upotrebe</strong></td>
+<td>Pet nivoa: <em>Gledam</em>, <em>Pišem</em>, <em>Crtam</em>,
+<em>Slažem</em>, <em>Programiram</em>. Nivo skriva ono što ti još ne
+treba i vezan je za profile (dete, običan, pro)</td>
+<td>Neo BASIC › Prikaz › Nivo; <code>LEVEL 3</code></td>
+<td>HyperCard nivoi korisnika 1 do 5 (Apple, 1987)</td>
+<td>Imena nivoa na srpskom su prirodna i kratka</td>
+<td>981</td>
+</tr>
+<tr class="even">
+<td>HC2</td>
+<td><strong>Poruke koje idu naviše</strong></td>
+<td>Klik ide objektu, pa njegovoj kartici, špilu, programu i na kraju
+sistemu; jedno <code>ON CLICK</code> na kartici obrađuje svu njenu
+dugmad</td>
+<td>Neo BASIC događaji (H4)</td>
+<td>HyperCard prosleđivanje poruka (1987)</td>
+<td></td>
+<td>982</td>
+</tr>
+<tr class="odd">
+<td>HC3</td>
+<td><strong>Pozadine</strong></td>
+<td>Objekte na <em>pozadini</em> deli više kartica (meni, rezultat)</td>
+<td>Pogled pozornice › Pozadina</td>
+<td>HyperCard pozadine (1987)</td>
+<td></td>
+<td>982</td>
+</tr>
+<tr class="even">
+<td>HC4</td>
+<td><strong>Sinonimi običnim rečima</strong></td>
+<td><code>GO NEXT CARD</code>, <code>PUT score INTO FIELD 1</code>, i
+srpski <code>IDI NA SLEDEĆU KARTU</code>,
+<code>STAVI poeni U POLJE 1</code>, pored klasičnih oblika</td>
+<td>Jezik, uz 815</td>
+<td>HyperTalk (Dan Winkler, Apple, 1987)</td>
+<td>Cele srpske rečenice, latinica i ćirilica</td>
+<td>982</td>
+</tr>
+<tr class="odd">
+<td>HC5</td>
+<td><strong>Pogledaj unutra</strong></td>
+<td>Svaki <code>.neoapp</code> nosi svoj izvorni kod; <em>Pogledaj
+unutra</em> (Win+I na programu koji radi) ga otvara samo za čitanje.
+Autor može da isključi, a Player pokazuje da je isključeno</td>
+<td>Ormar desni klik › Pogledaj unutra;
+<code>LOOK INSIDE "igra.neoapp"</code></td>
+<td>HyperCard snopovi otvoreni svima (1987); Decker (2022)</td>
+<td></td>
+<td>976</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Za mape uma i širom OS-a:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Ideja</th>
+<th>U Neu</th>
+<th>Inspirisano (platforma, godina)</th>
+<th>Srpski aspekt</th>
+<th>Korak</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td><strong>Pusti ovu mapu</strong></td>
+<td>DreamCatcher › <em>Pusti ovu mapu</em>: svaki čvor postaje kartica,
+veze postaju dugmad; tabla se igra kao priča, kviz, lekcija ili kiosk, i
+izvozi kao svaki <code>.neoapp</code></td>
+<td>HyperCard snopovi (1987); AmigaVision (1990)</td>
+<td>Mapa iz Neo škole o <em>Nikoli Tesli</em> ili <em>Ivi Andriću</em>
+kao kviz</td>
+<td>985</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td><strong>Skripte na čvorovima</strong></td>
+<td>Čvor može da nosi malu Neo BASIC skriptu (<code>WHEN DONE</code>,
+<code>WHEN OPENED</code>), prikazanu kao blokovi: <em>kad je ovaj
+zadatak gotov, stavi belešku u Prijemno</em>. Mozak može da predloži
+skriptu, ali je nikad sam ne menja</td>
+<td>CanDo skripte objekata (1989); HyperCard (1987)</td>
+<td></td>
+<td>985</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td><strong>Blokovi za svaki makro i pravilo</strong></td>
+<td><code>neo-blocks.library</code>: pogled blokova i tabela događaja
+(V1, V4) za makroe u Peru, pravila u Ormaru i Magelanu, Startup Editor i
+skripte čvorova u DreamCatcher-u; isti blokovi koje dete zna iz Neo
+BASIC-a</td>
+<td>Scratch (2007); Blockly (Google, 2012); Apple Shortcuts (2018)</td>
+<td>Jedan skup reči za blokove na srpskom i engleskom za ceo OS</td>
+<td>984</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-neo-programi-i-izvoz-za-svaku-platformu">4. Neo programi i
+izvoz za svaku platformu</h2>
+<p><strong>Da.</strong> Plan u jednoj tabeli:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Sloj</th>
+<th>Šta</th>
+<th>Zašto</th>
+<th>Izvor (platforma, godina)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Istina: tekst</strong></td>
+<td>Običan Neo BASIC u UTF-8, čuva se na jednom jeziku ključnih reči i
+prikazuje na bilo kom (815). Blokovi, tok, pozornica i mapa su pogledi
+na njega</td>
+<td>Tekst je najnezavisniji zapis od platforme koji postoji: može da se
+čita, poredi, štampa i ponovo prekuca i za pedeset godina</td>
+<td>BASIC listinzi (1964. nadalje); Leo konture (oko 1996)</td>
+</tr>
+<tr class="even">
+<td><strong>Brz prenosiv oblik</strong></td>
+<td>Program preveden u <strong>WebAssembly</strong> sa WASI</td>
+<td>Jedan fajl za x86_64, ARM i pregledač; skoro nativna brzina;
+peskovnik</td>
+<td>WebAssembly (W3C, 2017); Tao VP (1998)</td>
+</tr>
+<tr class="odd">
+<td><strong>Neo runtime</strong></td>
+<td>Mala biblioteka za grafiku, slojeve, zvuk, ulaz, tajmere, fajlove
+koje Brava dozvoljava, i forme (lak Neo Kit, korak 978)</td>
+<td>Isti program svuda vidi isti API</td>
+<td>Hollywood Player (2002. nadalje); Java runtime (1995)</td>
+</tr>
+<tr class="even">
+<td><strong>Paket</strong></td>
+<td><code>.neoapp</code>: jedan fajl (zip) sa izvornim kodom,
+<code>.wasm</code>-om, slikama, zvucima, fontovima, katalozima (SR
+latinica, SR ćirilica, EN), ikonom i manifestom (ime, autor, licenca,
+dozvole, spisak „treba NBPOS”)</td>
+<td>Kopira se jednim prevlačenjem; u duhu RISC OS-a</td>
+<td>RISC OS <code>!Run</code> (1988); Hollywood jedan fajl (2002)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Cilj</th>
+<th>Kako radi</th>
+<th>Verzija</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NBPOS x86_64 i ARM</td>
+<td>Preveden jednom u nativni kod pri instalaciji (Wasmtime i Cranelift,
+korak 353), sve Neo usluge (Datatypes, Lux, <code>ENV:</code>,
+DreamCatcher)</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td>Veb</td>
+<td>Jedan samostalan HTML fajl (runtime, <code>.wasm</code> i podaci
+unutra), radi bez mreže u svakom savremenom pregledaču</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>Windows, macOS, Linux</td>
+<td>Besplatni <strong>Neo Player</strong>, ili jedan fajl u kome su
+Player i program spojeni</td>
+<td>1.0 (Linux, Windows), macOS za proveru (potpisivanje)</td>
+</tr>
+<tr class="even">
+<td>Android i iOS</td>
+<td>Neo Player za telefone; na iOS-u prvo kao veb aplikacija, jer
+prodavnice ograničavaju runtime-ove</td>
+<td>1.2</td>
+</tr>
+<tr class="odd">
+<td>AROS i klasična Amiga</td>
+<td>Samo ideja za 1.3: Player na AROS-u (<a
+href="../../docs/ROADMAP-1.0.sr.md">AROS paket, koraci 807 do 815</a>); bez
+koraka</td>
+<td>ideja</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Šta ne putuje:</strong> ono što traži sam OS (Lux portovi ka
+drugim Neo programima, Datatypes izvan čestih formata,
+<code>ENV:</code>, žive DreamCatcher table, Neo DOS komande). Manifest
+to navodi, čarobnjak za izvoz kaže običnim rečima <em>„Ove 2 stvari rade
+samo na NBPOS-u: ...”</em>, a program može da proveri
+<code>ON NBPOS</code> i ponudi jednostavniji put.</p>
+<p><strong>Licenca (vlasnik odlučio 23. decembra 2026):</strong> autor
+izvezenog programa bira <strong>bilo koju licencu</strong>, zatvorenu
+ili otvorenu. NBPOS, Player i runtime ostaju GPLv3, a deo runtime-a koji
+ide u izvezeni fajl nosi <strong>izuzetak za runtime</strong> (kao GCC
+Runtime Library Exception, 2009), pa GPLv3 nikad nije nametnut programu.
+Program je FLOSS samo kad njegov autor izabere FLOSS licencu; čarobnjak
+za izvoz (977) pita, sa GPLv3, MIT i „sva prava zadržana” kao brzim
+izborima.</p>
+<h2 id="koraci-976-do-990-u-roadmapu-od-23-decembra-2026">Koraci 976 do
+990 (u roadmapu od 23. decembra 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+<th>Gde (grafika, Neo DOS, Neo BASIC)</th>
+<th>Inspirisano (platforma, godina)</th>
+<th>Procena</th>
+<th>Verzija</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>976</td>
+<td><strong>Paket <code>.neoapp</code> i Neo Anywhere kao usluga
+OS-a</strong>: manifest, izvorni kod uvek unutra, <em>Pogledaj
+unutra</em> (HC5); koriste ga Neo BASIC, vizuelni pogledi, pločice, igre
+iz Dečje sobe</td>
+<td>Ormar desni klik › <em>Napravi Neo Anywhere paket</em>, Pogledaj
+unutra; <code>ANYWHERE PACK</code>, <code>ANYWHERE RUN</code>,
+<code>ANYWHERE INFO</code>, <code>LOOK INSIDE</code>;
+<code>MAKE APP</code> piše <code>.neoapp</code></td>
+<td>Tao VP (1998); RISC OS <code>!Run</code> (1988); HyperCard
+(1987)</td>
+<td>2 č-m</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td>977</td>
+<td><strong>Čarobnjak za izvoz „Podeli van Nea”</strong>: veb kao jedan
+HTML fajl, Player izdanja za Windows i Linux, spisak običnim rečima šta
+neće raditi van Nea, izuzetak za runtime</td>
+<td>Neo BASIC › Fajl › <em>Podeli van Nea</em>; start meni › Neo BASIC ›
+Podeli; <code>MAKE APP FOR "web"</code></td>
+<td>Hollywood (2002); Decker (2022); AOZ Studio (2019)</td>
+<td>2,5 č-m</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>978</td>
+<td><strong>Lak Neo Kit za izvoz</strong>: forme, dugmad i tema nacrtani
+na platnu, da Neo izgled putuje</td>
+<td>Automatski u izvozu; Podešavanja › Izvoz › Izgled</td>
+<td>RapaGUI (Hollywood); MUI (Amiga, 1993)</td>
+<td>2 č-m</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>979</td>
+<td><strong>Panel svojstava, dupli klik do koda, izmena u pauzi</strong>
+(VB1 do VB3)</td>
+<td>Neo BASIC IDE › Prikaz › Svojstva; <code>PROPS</code>,
+<code>CONTINUE</code></td>
+<td>Visual Basic (1991); HyperCard kutija za poruke (1987)</td>
+<td>2 č-m</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>980</td>
+<td><strong>Izaberi komandu i dopunjavanje reči na dva jezika</strong>
+(C1, VB4)</td>
+<td>Neo BASIC › Umetni › Komanda; Podešavanja › Neo BASIC ›
+Dopunjavanje</td>
+<td>CanDo (1989); IntelliSense (1997)</td>
+<td>1 č-m</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td>981</td>
+<td><strong>Nivoi upotrebe i Lak režim</strong> (HC1, A3), vezani za
+profile iz 1.1</td>
+<td>Neo BASIC › Prikaz › Nivo; <code>LEVEL n</code></td>
+<td>HyperCard nivoi (1987); Easy AMOS (1992)</td>
+<td>1 č-m</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>982</td>
+<td><strong>Kartice, pozadine, poruke naviše, sinonimi običnim
+rečima</strong> (C3, HC2 do HC4)</td>
+<td>Pogled pozornice › Kartice, Pozadina; jezik</td>
+<td>HyperCard i HyperTalk (1987); CanDo (1989)</td>
+<td>2 č-m</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>983</td>
+<td><strong>Port za skripte za svaki program i snimač makroa koji piše
+Neo BASIC</strong> (C2, VB5)</td>
+<td>Automatski; Alatke › Gledaj me; <code>PORT</code>,
+<code>RECORD MACRO</code></td>
+<td>CanDo sa ARexx-om (1989); VBA snimač (1993)</td>
+<td>1 č-m</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>984</td>
+<td><strong><code>neo-blocks.library</code>: blokovi i tabela događaja
+za makroe i pravila u svakom programu</strong> (D3)</td>
+<td>Pero, Ormar, Magelan, Startup Editor, DreamCatcher › <em>Prikaži kao
+blokove</em>; <code>BLOCKS "makro"</code></td>
+<td>Scratch (2007); Blockly (2012); Apple Shortcuts (2018)</td>
+<td>3 č-m</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>985</td>
+<td><strong>Pusti ovu mapu i skripte na čvorovima</strong> u
+DreamCatcher-u (D1, D2)</td>
+<td>DreamCatcher › Mapa › <em>Pusti ovu mapu</em>, čvor › Skripta;
+<code>PLAY MAP "Ideje/Kviz"</code></td>
+<td>HyperCard (1987); AmigaVision (1990)</td>
+<td>2 č-m</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>986</td>
+<td><strong>Mape od pločica u NeoPhoto-u i pregled objekata</strong>
+(A1, A2)</td>
+<td>NeoPhoto › Režim › Mapa od pločica; panel zamrzavanja › Objekti;
+<code>MAP EDIT</code>, <code>OBJECTS</code></td>
+<td>AMOS TOME i AMOS Pro monitor (1990-e)</td>
+<td>1,5 č-m</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>987</td>
+<td><strong>Uvoz starih listinga</strong>: AMOS i STOS tekst, QBasic,
+8-bitni BASIC-i za učenje (A4)</td>
+<td>Neo BASIC › Fajl › Uvezi listing; <code>IMPORT</code></td>
+<td>AOZ Studio AMOS režim (2019); AMOS Pro izvorni kod (2020)</td>
+<td>2 č-m</td>
+<td>1.2</td>
+</tr>
+<tr class="odd">
+<td>988</td>
+<td><strong>Odštampan listing sa QR kodom</strong> (R5): čitljiv listing
+koji kamera telefona ili Nea vraća u program</td>
+<td>Neo BASIC › Fajl › Štampaj listing;
+<code>LIST TO PRINTER QR</code></td>
+<td>Listinzi za prekucavanje u časopisima osamdesetih</td>
+<td>0,5 č-m</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>989</td>
+<td><strong>Neo Player za Android i iOS</strong> (na iOS-u prvo veb
+aplikacija)</td>
+<td>Podeli van Nea › Telefon</td>
+<td>Hollywood Player za Android (2010-e, za proveru)</td>
+<td>3 č-m</td>
+<td>1.2</td>
+</tr>
+<tr class="odd">
+<td>990</td>
+<td><strong>Demo i video</strong> <em>„Napravi u Neu, igraj bilo
+gde”</em> (mapa › blokovi › tekst › izvoz › pregledač), stavka 36 u
+UNIQUE-FEATURES, demo u pregledaču na GitHub Pages, na sledećem
+milestone-u</td>
+<td>docs, <code>docs/html/en/demo/neo-anywhere.html</code>,
+<code>docs/html/sr/demo/neo-svuda.html</code></td>
+<td></td>
+<td>0,5 č-m</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Zbirovi (predlog):</strong> 1.0 = 976, 977, 979, 980, 983,
+990 = <strong>9 č-m</strong>; 1.1 = 978, 981, 982, 984, 985, 986, 988 =
+<strong>12 č-m</strong>; 1.2 = 987, 989 = <strong>5 č-m</strong>; ukupno
+<strong>26 č-m</strong>. Upisano u ROADMAP-1.0 (SR i EN) sa napomenom o
+veličini i redom inspiracija 23. decembra 2026. Sledeći slobodan korak:
+<strong>1001</strong> (991 do 1000 su otišli na korake u stilu Puma
+Phone-a).</p>
+<h2 id="pitanja-za-vlasnika">Pitanja za vlasnika</h2>
+<p>Q2 je odlučeno (bilo koja licenca, izuzetak za runtime). Ostala idu
+po našem predlogu, osim ako vlasnik kaže drugačije.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Pitanje</th>
+<th>Naš predlog</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Q1</td>
+<td>Ime usluge: <em>Neo Anywhere</em> / <em>Neo svuda</em>?</td>
+<td>Da, već postoji kao P3</td>
+</tr>
+<tr class="even">
+<td>Q2</td>
+<td>Izuzetak za runtime, da izvezeni programi mogu da imaju bilo koju
+licencu?</td>
+<td><strong>Odlučeno: da</strong> (vlasnik, 23. decembar 2026)</td>
+</tr>
+<tr class="odd">
+<td>Q3</td>
+<td>Da li je <em>Pogledaj unutra</em> podrazumevano uključeno?</td>
+<td>Da, autor može da isključi</td>
+</tr>
+<tr class="even">
+<td>Q4</td>
+<td>Verzije kao gore (9 č-m u 1.0)?</td>
+<td>Da; ako je 1.0 prepuna, 979 i 980 mogu u 1.1</td>
+</tr>
+<tr class="odd">
+<td>Q5</td>
+<td>Parola <em>„Napravi u Neu, igraj bilo gde”</em> / <em>„Make it in
+Neo, play it anywhere”</em>?</td>
+<td>Da, samo za promociju</td>
+</tr>
+</tbody>
+</table>
+<h2 id="izvori">Izvori</h2>
+<ul>
+<li><a href="NEO-BASIC.sr.html">NEO-BASIC.sr.md</a> odeljci 9 do 11; <a
+href="MORPHOS.sr.html">MORPHOS.sr.md</a> P3; <a
+href="DREAMCATCHER.sr.html">DREAMCATCHER.sr.md</a>; <a
+href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a></li>
+<li>Hollywood: hollywood-mal.com (čitano 30. novembra 2026)</li>
+<li>AOZ Studio: <a
+href="https://github.com/Francaoz/AOZ-Studio">github.com/Francaoz/AOZ-Studio</a></li>
+<li>Izvorni kod AMOS Professional-a: <a
+href="https://amiga-news.de/en/news/AN-2020-12-00082-EN.html">amiga-news.de,
+decembar 2020</a>, <a
+href="https://morphos.aminet.net/dev/amos/AMOSProfessional.readme">Aminet
+AMOSProfessional</a></li>
+<li>CanDo: <a
+href="https://randocity.com/2018/03/27/cando-an-amiga-programming-language">Randocity,
+„CanDo: an Amiga programming language”</a>, <a
+href="https://ftp.fau.de/mirrors/aminet/docs/rview/CanDo3.0.txt">Aminet
+prikaz CanDo 3.0</a></li>
+<li>Decker: <a
+href="https://github.com/JohnEarnest/Decker">github.com/JohnEarnest/Decker</a>,
+<a href="https://mjtsai.com/blog/2022/11/01/decker-1-0">Michael Tsai,
+Decker 1.0 (2022)</a></li>
+<li>Visual Basic, HyperCard, HyperTalk, Scratch, Blockly: opšta
+istorija; detalji označeni „za proveru” gde nismo mogli da
+potvrdimo</li>
+</ul>
+</body>
+</html>

@@ -27,3 +27,5 @@
 ## Redosled
 
 H1 do H3 i H5 stižu uz rad na radnoj površini i Ormaru. O H9 se odlučuje dok se projektuje zvučni server, pre stavke M1 iz [MUSIC.sr.md](MUSIC.sr.md).
+
+Koraci (23. decembar 2026, vlasnik: *„Add all”*): H5 **1059**, H9 **1060**, H10 **1061** u 1.0; H8 **1062** i H11 **1063** u 1.1, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).

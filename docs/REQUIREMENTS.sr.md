@@ -4,13 +4,13 @@
 
 > **Leti na svakoj klasi.**
 
-Neo Boing Platinum OS (NBPOS) Lite radi na običnim **x86_64** računarima i **ARM (AArch64)** pločama. Ne treba mu nikakav Neo hardver. Ova strana postavlja tri nivoa, **Minimum**, **Optimalno** i **Maksimum**, kaže šta svaki nivo daje i objašnjava kako sistem sam pronalazi svoj nivo i sam se podešava prema njemu.
+Neo Boing Platinum OS (NBPOS) radi na običnim **x86_64** računarima i **ARM (AArch64)** pločama. Ne treba mu nikakav Neo hardver. Ova strana postavlja tri nivoa, **Minimum**, **Optimalno** i **Maksimum**, kaže šta svaki nivo daje i objašnjava kako sistem sam pronalazi svoj nivo i sam se podešava prema njemu.
 
-**Stanje:** ovo su ciljevi za Lite 1.0, ne merenja. Današnji ISO crta sto na framebufferu boot loadera (UEFI GOP ili VBE), još nema drajver za grafičku karticu ni za zvuk ([STATUS.sr.md](STATUS.sr.md)). Stavke označene *(treba proveriti)* još nisu potvrđene.
+**Stanje:** ovo su ciljevi za 1.0, ne merenja. Današnji ISO crta sto na framebufferu boot loadera (UEFI GOP ili VBE), još nema drajver za grafičku karticu ni za zvuk ([STATUS.sr.md](STATUS.sr.md)). Stavke označene *(treba proveriti)* još nisu potvrđene.
 
 ## 1. Tri nivoa na x86_64
 
-Svi brojevi niže su **procene** za Lite 1.0, ne merenja.
+Svi brojevi niže su **procene** za 1.0, ne merenja.
 
 | | **Minimum** | **Optimalno** | **Maksimum** |
 | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ NBPOS koristi imena Sound Blaster kartica kao laku **meru onoga što čujete**, 
 
 **Prave stare kartice.** Izvorni drajveri za ISA Sound Blaster kartice (SB16, AWE32, AWE64) **nisu u planu** za sam sistem: odgovaraju samo veoma starim pločama. U Arkadi DOSBox i 86Box/PCem **emuliraju** SB16 i AWE32 za stare igre i demoe ([GAMES.sr.md](GAMES.sr.md)). PCI Live!/Audigy kartice možda će kasnije raditi preko drajvera Linux kutije (`snd-emu10k1`, *treba proveriti*).
 
-### Izvorni ASIO [lite] (dodato 2. decembra 2026)
+### Izvorni ASIO [1.0] (dodato 2. decembra 2026)
 
 NBPOS **izvorno govori ASIO**: ASIO 2 interfejs za drajvere je deo sistema, ne samo most iz Windowsa. Muzički program napravljen za NBPOS otvara ASIO uređaj direktno, isto kao na Windowsu, i dobija bafere same kartice bez miksera između.
 
@@ -83,9 +83,9 @@ NBPOS **izvorno govori ASIO**: ASIO 2 interfejs za drajvere je deo sistema, ne s
 
 | Korak | Posao |
 | --- | --- |
-| 420 | Servis Neo ASIO: ASIO 2 interfejs iz GPLv3 SDK-a preko puta Sonic Weapona sa malim kašnjenjem; isključivi režim; jedan test program koji snima i pušta |
-| 421 | Podešavanja › Zvuk › ASIO: kartica, bafer, frekvencija, izmereno kašnjenje u oba smera, direktno praćenje; profil Maksimum nalazi najmanji stabilan bafer |
-| 422 | WineASIO most za Windows muzičke programe u Linux kutiji; izvorno učitavanje VST 3 dodataka za NBPOS muzičke programe |
+| 1048 | Servis Neo ASIO: ASIO 2 interfejs iz GPLv3 SDK-a preko puta Sonic Weapona sa malim kašnjenjem; isključivi režim; jedan test program koji snima i pušta |
+| 1049 | Podešavanja › Zvuk › ASIO: kartica, bafer, frekvencija, izmereno kašnjenje u oba smera, direktno praćenje; profil Maksimum nalazi najmanji stabilan bafer |
+| 1050 | WineASIO most za Windows muzičke programe u Linux kutiji; izvorno učitavanje VST 3 dodataka za NBPOS muzičke programe |
 
 Oko **5 čovek-meseci**: servis 2,5, podešavanja i traženje bafera 1, WineASIO i VST 3 1,5.
 
@@ -113,7 +113,7 @@ Nivo **Mira** i *smanjeno kretanje* isključuju animacije na svakom nivou. Po de
 
 Sam plan grafike (Vulkan 1.4 kao osnova, OpenGL preko Zinka, Glide kao retro režim, Neo RTG) je na posebnoj strani, [GRAPHICS.sr.md](GRAPHICS.sr.md).
 
-## 5. Prepoznavanje nivoa i samopodešavajući profili [lite]
+## 5. Prepoznavanje nivoa i samopodešavajući profili [1.0]
 
 Pri svakom paljenju NBPOS **sam pronalazi svoj nivo** i bira odgovarajući profil. Korisnik nikad ne mora da zna reči „SSE2” ili „Vulkan”.
 
@@ -153,14 +153,14 @@ Ovi koraci dolaze posle ostalih planiranih koraka; brojevi 400 do 411 su sačuva
 | Korak | Posao |
 | --- | --- |
 | 400 | Servis za prepoznavanje: CPUID / ARM ID registri, jezgra, memorija, framebuffer; rezultat u `ENV:Level` |
-| 401 | Neo DOS komanda `LEVEL` (prikaz, `SET`, po delu) i `ENVARC:Level` |
-| 402 | Strana Podešavanja › Ovaj računar › Nivo sa oznakama po delu i izborima za pregazivanje |
-| 403 | Boot meni: Shift → *Pokreni sa profilom Minimum* |
-| 404 | Profil stola: veličina ekrana, efekti uključeni/isključeni, nivo Mira, prema nivou |
+| 401 | Neo DOS komanda `LEVEL` (prikaz, `SET`, po delu) i `ENVARC:Level` **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** |
+| 402 | Strana Podešavanja › Ovaj računar › Nivo sa oznakama po delu i izborima za pregazivanje **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** |
+| 403 | Boot meni: Shift → *Pokreni sa profilom Minimum* **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** |
+| 404 | Profil stola: veličina ekrana, efekti uključeni/isključeni, nivo Mira, prema nivou **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** |
 | 405 | Profil zvuka u Sonic Weaponu: frekvencija, kanali, MIDI glasovi, veličina SoundFonta, reverb, sobe u stilu EAX-a (OpenAL Soft) |
 | 406 | Profil keša i jezgara: veličine keša, prioritet pozadinskih poslova, pravilo pokretanja Linux kutije |
 | 407 | Prepoznavanje grafike kad drajveri postoje: verzija Vulkana / OpenGL-a, Zink, rezerva llvmpipe |
-| 408 | Provera promene hardvera pri paljenju i poruka u jednom redu |
+| 408 | Provera promene hardvera pri paljenju i poruka u jednom redu **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** |
 | 409 | ARM nivoi (Pi 3/4, Pi 5, najjači ARM), neprovereno dok ARM tester ne javi |
 | 410 | IDE/PATA drajver za disk (legacy režim) za računare stare generacije, pored planiranog AHCI drajvera |
 | 411 | SCSI/SAS drajver (klasa LSI / Adaptec, *treba proveriti*) za radne stanice stare i srednje generacije |

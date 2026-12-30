@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo BASIC, visual coding and export: a proposal</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="neo-basic-visual-coding-and-export-a-proposal">Neo BASIC, visual
+coding and export: a proposal</h1>
+<p><strong>English</strong> · <a
+href="../html-sr/BASIC-EXPORT-PROPOSAL.sr.html">Srpski</a> · Proposal, 23 December
+2026 · <strong>[1.0, 1.1, 1.2]</strong> · In the roadmap since 23
+December 2026 (steps 976 to 990)</p>
+<p>The owner asked (23 December 2026): <em>"We took a web app export
+idea from Hollywood and Amiga Anywhere. Does it apply to BASIC or to the
+whole OS, is it a unique feature, and how do we promote it? Is there
+anything more we can take from Visual Basic, CanDo, AMOS and HyperCard
+for DreamCatcher and our BASIC? The idea is to have an easy and powerful
+BASIC, its visual form (visual coding) and its use in mind maps and
+across the OS; ideally BASIC and visual coding become Neo programs, but
+can also be exported to every other platform (an almost
+platform-independent encoding)."</em></p>
+<p>This page answers the four questions and proposes steps <strong>976
+to 990</strong>. The owner said yes the same day (<em>"Write to roadmap,
+enable any licensing, we cannot restrict to GPL unless user choice is to
+be FLOSS"</em>), so the steps are now in <a
+href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>. They were first proposed as
+972 to 986 and are numbered <strong>976 to 990</strong>, because 972 to
+975 went to internet from the phone (PR #281) the same day. It builds on
+<a href="NEO-BASIC.html">NEO-BASIC.md</a> (sections 9 to 11: H1 to H14, V1
+to V6, M1 to M6, steps 510 to 518), <a href="MORPHOS.html">MORPHOS.md</a>
+(P3 Neo Anywhere, steps 353 and 354), <a
+href="DREAMCATCHER.html">DREAMCATCHER.md</a> and <a
+href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a> (item 33).</p>
+<p>Rules that apply to every proposed step: everything is reachable from
+the <strong>GUI, Neo DOS and Neo BASIC</strong>; every function has a
+<strong>graphical output</strong> (a window, not only a DOS line); a new
+function gets a <strong>start menu entry or icon and a pull-down menu
+item</strong>; ideas are added to <strong>existing programs</strong>,
+not new apps; shared code goes into <strong>LIBS:</strong>. Shortcuts
+use the <strong>Win</strong> key.</p>
+<h2 id="short-answers">Short answers</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Question</th>
+<th>Short answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>BASIC only, or the whole OS?</td>
+<td>Today it is wider than BASIC but narrower than the OS:
+<code>MAKE APP FOR "web"</code> (H8, step 513) is Neo BASIC, while
+<strong>Neo Anywhere</strong> (P3, steps 353 and 354) already covers
+tiles, Kids' room games, screen savers and compiled Neo BASIC. Proposal:
+make Neo Anywhere an <strong>OS service</strong> with one package format
+that every <em>small</em> program can use. The OS itself (Fortress,
+drivers, the desk) stays native and is not exported</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Is it unique, how to promote it?</td>
+<td><strong>Export alone is not unique</strong>: Hollywood, AOZ Studio,
+LiveCode and Decker already export. What is unique, as far as we know,
+is the <strong>combination inside an OS</strong>: one program with five
+faces (text, blocks, flow, stage, mind map), in Serbian or English
+keywords, that runs at native speed on NBPOS and goes out as one file to
+the web and other systems, always with its source inside. Promote it
+with a 60-second demo and the line <em>"Make it in Neo, play it
+anywhere"</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>What more from Visual Basic, CanDo, AMOS, HyperCard?</td>
+<td>Fifteen ideas (table in section 3): the property panel and
+double-click to code (VB), pick-a-command scripting and an automatic
+script port (CanDo), the tile map editor and the debugger view (AMOS),
+user levels, cards and backgrounds, messages that bubble up and "look
+inside" (HyperCard). For mind maps and the OS: <strong>a map you can
+play</strong> and <strong>blocks for macros and rules in every
+program</strong></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Neo programs and export everywhere?</td>
+<td>Yes. The <strong>text is the truth</strong> (plain Neo BASIC,
+readable everywhere), <strong>WebAssembly is the portable fast
+form</strong>, and a small <strong>Neo runtime</strong> gives graphics,
+sound, input and forms. One <code>.neoapp</code> file runs natively on
+NBPOS (x86_64 and ARM), in a browser, and on Windows, macOS and Linux
+through the free Player; phones in 1.2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-does-the-export-idea-apply-to-basic-or-to-the-whole-os">1.
+Does the export idea apply to BASIC or to the whole OS?</h2>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>What the docs say today</th>
+<th>Proposal</th>
+<th>Source (platform, year)</th>
+<th>Serbian angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Neo BASIC programs</td>
+<td><code>MAKE APP</code> for NBPOS, then <code>FOR "linux"</code>,
+<code>"windows"</code>, <code>"web"</code>; Neo BASIC Player and
+<code>.nbas</code> applets (H7, H8, step 513)</td>
+<td>Keep, and make it use the common <code>.neoapp</code> format (step
+976)</td>
+<td>Hollywood cross-compiling and <code>.hwa</code> applets (Airsoft
+Softwair, Amiga, 2002 on)</td>
+<td>A child's game in Serbian keywords opens in English for a friend
+abroad (step 815)</td>
+</tr>
+<tr class="even">
+<td>Visual views (blocks, flow, stage, event sheet)</td>
+<td>Views over the same text (V1 to V6)</td>
+<td>They export automatically, because they <em>are</em> the text</td>
+<td>Scratch projects packed as HTML by TurboWarp Packager (2020s, to be
+checked)</td>
+<td>Block labels in Latin and Cyrillic</td>
+</tr>
+<tr class="odd">
+<td>DreamCatcher boards</td>
+<td>A board becomes a Neo BASIC skeleton (M1 to M6)</td>
+<td>A board can also be <strong>played</strong> as a story, quiz or
+lesson and exported the same way (step 985)</td>
+<td>HyperCard stacks (Apple, Mac, 1987)</td>
+<td>A school map of <em>Srpske narodne bajke</em> becomes a clickable
+story</td>
+</tr>
+<tr class="even">
+<td>Small Neo programs: tiles, Kids' room games, screen savers, school
+exercises</td>
+<td>Neo Anywhere WebAssembly packages (P3, steps 353 and 354)</td>
+<td>Same runtime, same package, one export wizard (steps 976, 977)</td>
+<td>Tao Group VP and intent (1998); Amiga Anywhere (Amiga Inc., 2001, to
+be checked)</td>
+<td>Neo School exercises shared with a class that uses other
+computers</td>
+</tr>
+<tr class="odd">
+<td>Macros and rules inside programs</td>
+<td><code>neo-basic.library</code> macros (step 865)</td>
+<td>Macros stay inside their program; they can be shown as blocks (step
+984), but are not exported apart from it</td>
+<td>VBA (Microsoft, 1993)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Large programs (Quill, NeoFilm, Cabinet)</td>
+<td>Native</td>
+<td>Stay native; no export</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>The OS itself</td>
+<td>HTML demos of the desk exist (<a href="../../docs/html/">html/</a>)</td>
+<td>Not exported. The browser demos stay demos; a real NBPOS in a
+browser tab would need an x86_64 emulator in WebAssembly and is only an
+idea for later, no step</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer:</strong> the export is not only for BASIC. It is an
+<strong>OS service for small programs</strong> (made in Neo BASIC, in a
+visual view, from a DreamCatcher map, or as a tile), with one package
+and one wizard. Big programs and the OS stay native.</p>
+<h2 id="2-is-it-a-unique-feature-and-how-to-promote-it">2. Is it a
+unique feature, and how to promote it?</h2>
+<p>Honest comparison first, as <a
+href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a> requires:</p>
+<table>
+<thead>
+<tr class="header">
+<th>What comes closest</th>
+<th>What it does</th>
+<th>What it does not do</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Hollywood</strong></td>
+<td>One script to more than ten systems, applets for a player</td>
+<td>Proprietary; no blocks or mind map; not part of an OS</td>
+<td>hollywood-mal.com (read 30 November 2026)</td>
+</tr>
+<tr class="even">
+<td><strong>AOZ Studio</strong></td>
+<td>AMOS-style BASIC turned into HTML5 and JavaScript</td>
+<td>No native OS around it; no mind map; web is the main target</td>
+<td>François Lionet, 2019 on (<a
+href="https://github.com/Francaoz/AOZ-Studio">github.com/Francaoz/AOZ-Studio</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>LiveCode</strong> (earlier Revolution)</td>
+<td>HyperCard-like stacks to Windows, macOS, Linux, phones and
+HTML5</td>
+<td>Its open source edition ended (2021, to be checked); not part of an
+OS</td>
+<td>LiveCode Ltd., 2001 on</td>
+</tr>
+<tr class="even">
+<td><strong>Decker</strong></td>
+<td>HyperCard-like decks, saved as one HTML file that runs in any
+browser</td>
+<td>No native fast path, no BASIC, no blocks</td>
+<td>John Earnest, 1.0 in 2022, MIT licence (<a
+href="https://github.com/JohnEarnest/Decker">github.com/JohnEarnest/Decker</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Scratch / MakeCode</strong></td>
+<td>Blocks for children, web export</td>
+<td>Blocks only (or blocks and JavaScript); not part of an OS</td>
+<td>MIT 2007, Microsoft 2016</td>
+</tr>
+<tr class="even">
+<td><strong>Godot, GameMaker</strong></td>
+<td>Export of games to many systems</td>
+<td>Game engines, not a first language for everyone</td>
+<td>2014, 1999</td>
+</tr>
+</tbody>
+</table>
+<p><strong>So the claim is the combination</strong>, as far as we know
+no system does all of it:</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Part of the claim</th>
+<th>Neo step</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U1</td>
+<td>The first language <strong>comes with the OS</strong>, starts in a
+window, in the user's own language (Serbian Latin, Cyrillic or English
+keywords)</td>
+<td>258, 815</td>
+</tr>
+<tr class="even">
+<td>U2</td>
+<td><strong>One program, five faces</strong>: text, blocks, flow, stage
+and a mind map, always the same file</td>
+<td>515 to 517</td>
+</tr>
+<tr class="odd">
+<td>U3</td>
+<td>The same program runs at <strong>native speed</strong> on NBPOS
+(translated once on install) <strong>and</strong> goes out as
+<strong>one file</strong> to the web, Windows, macOS and Linux</td>
+<td>353, 513, 976, 977</td>
+</tr>
+<tr class="even">
+<td>U4</td>
+<td><strong>The source travels with it</strong>: anyone can press
+<em>Look inside</em> and learn from it, unless the author turns it
+off</td>
+<td>976</td>
+</tr>
+<tr class="odd">
+<td>U5</td>
+<td>The same <strong>permission card</strong> and sandbox on NBPOS and
+in the Player</td>
+<td>H9</td>
+</tr>
+<tr class="even">
+<td>U6</td>
+<td>The same blocks drive <strong>macros and rules in every
+program</strong> of the OS</td>
+<td>865, 984</td>
+</tr>
+</tbody>
+</table>
+<p>Proposed new line for <a
+href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a> (number 36, after the
+owner's yes): <strong>"Make it in Neo, play it anywhere"</strong>: <em>a
+program made in text, blocks, a flow, a stage or a mind map is one file
+that runs natively on NBPOS and in any browser or other system, with its
+source inside</em>. Closest: Hollywood, AOZ Studio, LiveCode, Decker
+(each does one part, none inside an OS).</p>
+<p><strong>How to promote it</strong> (fits the plan in the promotion
+doc; nothing is posted without the owner's go):</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Idea</th>
+<th>What</th>
+<th>Serbian angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td><strong>Slogan</strong></td>
+<td><em>"Make it in Neo, play it anywhere."</em> / <em>"Napravi u Neu,
+igraj bilo gde."</em> Short form for posters: <em>"Write once, share as
+a link."</em> Goes with the existing lines <em>3 ways to do things</em>
+and <em>An OS that grows with you</em></td>
+<td>Serbian first in the Serbian promo</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td><strong>60-second video</strong></td>
+<td>A map of a small game in DreamCatcher › blocks › text › Export › the
+game opens in a phone browser from a link</td>
+<td>A child voice in Serbian, captions in English</td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td><strong>Browser demo on GitHub Pages</strong></td>
+<td>The exported game itself is the demo: people play it before they
+install NBPOS. The link goes on the repo README</td>
+<td>Game in the Srbija look</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td><strong>"Send it to grandma"</strong></td>
+<td>School story: a pupil makes a quiz in Neo School and sends one file
+or link to family who use Windows or a phone</td>
+<td><em>"Pošalji baki"</em></td>
+</tr>
+<tr class="odd">
+<td>R5</td>
+<td><strong>Listing in a magazine, the 1980s way</strong></td>
+<td>Export as a printed listing with a QR code that imports the program
+(step 988), a nod to the type-in listings of <em>Računari u vašoj
+kući</em> and <em>Svet kompjutera</em></td>
+<td>Serbian computer magazines of the 1980s; Galaksija BASIC (Voja
+Antonić, 1983) only as history, never as "successor"</td>
+</tr>
+<tr class="even">
+<td>R6</td>
+<td><strong>Amiga and retro forums</strong></td>
+<td>"Hollywood, AMOS and HyperCard ideas in an open OS": the AOZ and
+Hollywood communities will understand it at once</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2
+id="3-what-more-to-take-from-visual-basic-cando-amos-and-hypercard">3.
+What more to take from Visual Basic, CanDo, AMOS and HyperCard</h2>
+<p>Ideas already in the docs are not repeated: events (H4), buttons from
+areas (H5, credited to HyperCard), forms from a file (H10), the stage
+(V3, credited to CanDo and HyperCard), AMAL paths (V5), objects like
+AMOS banks (H1), macros like VBA (865).</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Idea</th>
+<th>In Neo</th>
+<th>Where it lives (GUI, Neo DOS, Neo BASIC)</th>
+<th>Inspired by (platform, year)</th>
+<th>Serbian angle</th>
+<th>Step</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VB1</td>
+<td><strong>Property panel</strong></td>
+<td>Click any object on the stage, a block or a map node: a panel shows
+its properties (name, text, colour, position, picture) and you change
+them there or in code as <code>button1.text</code></td>
+<td>Neo BASIC IDE › View › Properties; <code>PROPS button1</code>;
+<code>button1.text = "Pucaj"</code></td>
+<td>Visual Basic 1.0 properties window (Microsoft, Windows, 1991)</td>
+<td>Property names in Serbian or English with the keywords (815)</td>
+<td>979</td>
+</tr>
+<tr class="even">
+<td>VB2</td>
+<td><strong>Double-click to code</strong></td>
+<td>Double-click a button on the stage and the editor opens its
+<code>ON CLICK</code> procedure, already written</td>
+<td>Stage view; Edit › Go to event</td>
+<td>Visual Basic event procedures (1991)</td>
+<td></td>
+<td>979</td>
+</tr>
+<tr class="odd">
+<td>VB3</td>
+<td><strong>Change while paused</strong></td>
+<td>Freeze a running program (Win+Pause, B54), change a line, continue
+without starting again</td>
+<td>Neo BASIC window; <code>CONTINUE</code></td>
+<td>Visual Basic break mode and edit and continue (1990s, to be
+checked); HyperCard message box (1987)</td>
+<td></td>
+<td>979</td>
+</tr>
+<tr class="even">
+<td>VB4</td>
+<td><strong>Word completion in two languages</strong></td>
+<td>Typing <code>ŠTA</code> offers <code>ŠTAMPAJ</code>,
+<code>button1.</code> lists its properties, with a one-line help</td>
+<td>Editor; Settings › Neo BASIC › Completion</td>
+<td>IntelliSense, Visual Basic 5 (Microsoft, 1997)</td>
+<td>Finds <code>čaša</code> when you type <code>casa</code></td>
+<td>980</td>
+</tr>
+<tr class="odd">
+<td>VB5</td>
+<td><strong>Record a macro as Neo BASIC</strong></td>
+<td>The <em>Watch me</em> recorder (Lux) can also write Neo BASIC, which
+then shows as blocks</td>
+<td>Any program › Tools › Watch me; <code>RECORD MACRO</code></td>
+<td>Excel macro recorder with VBA (Microsoft, 1993)</td>
+<td></td>
+<td>983</td>
+</tr>
+<tr class="even">
+<td>C1</td>
+<td><strong>Pick a command, no typing</strong></td>
+<td>A panel between blocks and text: choose a command from a list, fill
+in its blanks in a small form, the correct line appears</td>
+<td>Neo BASIC › Insert › Command</td>
+<td>CanDo script editor with requesters (Inovatronics, Amiga, 1989)</td>
+<td>Command list in Serbian or English</td>
+<td>980</td>
+</tr>
+<tr class="odd">
+<td>C2</td>
+<td><strong>Every program gets its own script port</strong></td>
+<td>A Neo BASIC program gets a Lux port by itself, so Neo DOS and other
+programs can talk to it (<code>ADDRESS MYGAME "score"</code>)</td>
+<td>Automatic; <code>PORT "name"</code> to rename</td>
+<td>CanDo decks with ARexx (Amiga, 1989); ARexx (1987)</td>
+<td></td>
+<td>983</td>
+</tr>
+<tr class="even">
+<td>C3</td>
+<td><strong>Cards and a deck</strong></td>
+<td>The stage view's pages are <em>cards</em> in a <em>deck</em>; each
+card has objects with their own event scripts</td>
+<td>Stage view › Cards</td>
+<td>CanDo cards and decks (1989); HyperCard (1987)</td>
+<td></td>
+<td>982</td>
+</tr>
+<tr class="odd">
+<td>A1</td>
+<td><strong>Tile map editor</strong></td>
+<td><code>MAP EDIT</code> opens a tile map mode in NeoPhoto (not a new
+program); a tile map is an object you scroll and collide with</td>
+<td>NeoPhoto › Mode › Tile map; <code>MAP EDIT 1</code>,
+<code>SHOW MAP 1</code></td>
+<td>AMOS map editor TOME (Amiga, early 1990s, to be checked); AMOS
+sprite and icon editors (1990)</td>
+<td>A tile set of Kalemegdan and Belgrade streets for school games</td>
+<td>986</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td><strong>Object and screen inspector</strong></td>
+<td>While frozen, see every sprite, layer and screen with its number and
+place, and click one to open it in the property panel</td>
+<td>Freeze panel › Objects; <code>OBJECTS</code></td>
+<td>AMOS Professional monitor (Europress, 1992)</td>
+<td></td>
+<td>986</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td><strong>Easy mode</strong></td>
+<td>A smaller Neo BASIC with big words and a tutor, for the Kids' room
+and the first lessons</td>
+<td>Profile Kid › Neo BASIC opens in Easy mode</td>
+<td>Easy AMOS (Europress, 1992)</td>
+<td>Lessons in Serbian first</td>
+<td>981</td>
+</tr>
+<tr class="even">
+<td>A4</td>
+<td><strong>Old listings come back</strong></td>
+<td>Import AMOS and STOS listings as text (common commands mapped, the
+rest marked), plus QBasic and the BASICs of 8-bit machines for
+learning</td>
+<td>Neo BASIC › File › Import listing;
+<code>IMPORT "game.asc"</code></td>
+<td>AMOS Professional source published (2020, licence to be checked);
+AOZ Studio's AMOS mode (2019 on)</td>
+<td>Type-in listings from Serbian magazines of the 1980s</td>
+<td>987</td>
+</tr>
+<tr class="odd">
+<td>HC1</td>
+<td><strong>Levels of use</strong></td>
+<td>Five levels: <em>Look</em>, <em>Type</em>, <em>Draw</em>,
+<em>Build</em>, <em>Code</em>. The level hides what you do not need yet
+and ties to the profiles (kid, normal, pro)</td>
+<td>Neo BASIC › View › Level; <code>LEVEL 3</code></td>
+<td>HyperCard user levels 1 to 5 (Apple, 1987)</td>
+<td>Level names: <em>Gledam, Pišem, Crtam, Slažem, Programiram</em></td>
+<td>981</td>
+</tr>
+<tr class="even">
+<td>HC2</td>
+<td><strong>Messages that bubble up</strong></td>
+<td>A click goes to the object, then its card, the deck, the program and
+last the system; one <code>ON CLICK</code> on the card handles all its
+buttons</td>
+<td>Neo BASIC events (H4)</td>
+<td>HyperCard message passing (1987)</td>
+<td></td>
+<td>982</td>
+</tr>
+<tr class="odd">
+<td>HC3</td>
+<td><strong>Backgrounds</strong></td>
+<td>Objects on a <em>background</em> are shared by many cards (a menu, a
+score)</td>
+<td>Stage view › Background</td>
+<td>HyperCard backgrounds (1987)</td>
+<td></td>
+<td>982</td>
+</tr>
+<tr class="even">
+<td>HC4</td>
+<td><strong>Plain-word synonyms</strong></td>
+<td><code>GO NEXT CARD</code>, <code>PUT score INTO FIELD 1</code>, and
+the Serbian <code>IDI NA SLEDEĆU KARTU</code>,
+<code>STAVI poeni U POLJE 1</code>, next to the classic forms</td>
+<td>Language, with 815</td>
+<td>HyperTalk (Dan Winkler, Apple, 1987)</td>
+<td>Full Serbian sentences, Latin and Cyrillic</td>
+<td>982</td>
+</tr>
+<tr class="odd">
+<td>HC5</td>
+<td><strong>Look inside</strong></td>
+<td>Every <code>.neoapp</code> carries its source; <em>Look inside</em>
+(Win+I on a running program) opens it read-only. The author can turn it
+off, and the Player shows that it is off</td>
+<td>Cabinet right-click › Look inside;
+<code>LOOK INSIDE "game.neoapp"</code></td>
+<td>HyperCard stacks open to everyone (1987); Decker (2022)</td>
+<td></td>
+<td>976</td>
+</tr>
+</tbody>
+</table>
+<p><strong>For mind maps and across the OS:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Idea</th>
+<th>In Neo</th>
+<th>Inspired by (platform, year)</th>
+<th>Serbian angle</th>
+<th>Step</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td><strong>Play this map</strong></td>
+<td>DreamCatcher › <em>Play this map</em>: every node becomes a card,
+links become buttons; a board plays as a story, a quiz, a lesson or a
+kiosk, and exports like any <code>.neoapp</code></td>
+<td>HyperCard stacks (1987); AmigaVision (1990)</td>
+<td>A Neo School map of <em>Nikola Tesla</em> or <em>Ivo Andrić</em> as
+a quiz</td>
+<td>985</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td><strong>Node scripts</strong></td>
+<td>A node can carry a small Neo BASIC script (<code>WHEN DONE</code>,
+<code>WHEN OPENED</code>), shown as blocks: <em>when this task is done,
+put a note in the Inbox</em>. The Brain may suggest a script, but never
+changes one by itself</td>
+<td>CanDo object scripts (1989); HyperCard (1987)</td>
+<td></td>
+<td>985</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td><strong>Blocks for every macro and rule</strong></td>
+<td><code>neo-blocks.library</code>: the blocks view and the event sheet
+(V1, V4) for macros in Quill, rules in Cabinet and Magellan, the Startup
+Editor and DreamCatcher node scripts; the same blocks a child knows from
+Neo BASIC</td>
+<td>Scratch (2007); Blockly (Google, 2012); Apple Shortcuts (2018)</td>
+<td>One set of block words in Serbian and English for the whole OS</td>
+<td>984</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-neo-programs-and-export-to-every-platform">4. Neo programs,
+and export to every platform</h2>
+<p><strong>Yes.</strong> The plan in one table:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What</th>
+<th>Why</th>
+<th>Source (platform, year)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Truth: the text</strong></td>
+<td>Plain Neo BASIC in UTF-8, stored in one keyword language and shown
+in either (815). Blocks, flow, stage and map are views of it</td>
+<td>Text is the most platform-independent encoding there is: it can be
+read, diffed, printed and typed in again in fifty years</td>
+<td>BASIC listings (1964 on); Leo outlines (about 1996)</td>
+</tr>
+<tr class="even">
+<td><strong>Fast portable form</strong></td>
+<td>The program compiled to <strong>WebAssembly</strong> with WASI</td>
+<td>One file for x86_64, ARM and the browser; near-native speed; a
+sandbox</td>
+<td>WebAssembly (W3C, 2017); Tao VP (1998)</td>
+</tr>
+<tr class="odd">
+<td><strong>Neo runtime</strong></td>
+<td>A small runtime library for graphics, layers, sound, input, timers,
+files the Lock rules allow, and forms (a light Neo Kit, step 978)</td>
+<td>The same program sees the same API everywhere</td>
+<td>Hollywood Player (2002 on); Java runtime (1995)</td>
+</tr>
+<tr class="even">
+<td><strong>Package</strong></td>
+<td><code>.neoapp</code>: one file (zip) with the source, the
+<code>.wasm</code>, pictures, sounds, fonts, catalogs (SR Latin, SR
+Cyrillic, EN), an icon and a manifest (name, author, licence,
+permissions, "needs NBPOS" list)</td>
+<td>One drag to copy; RISC OS spirit</td>
+<td>RISC OS <code>!Run</code> (1988); Hollywood one file (2002)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Target</th>
+<th>How it runs</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NBPOS x86_64 and ARM</td>
+<td>Translated once into native code on install (Wasmtime and Cranelift,
+step 353), full Neo services (Datatypes, Lux, <code>ENV:</code>,
+DreamCatcher)</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td>Web</td>
+<td>One self-contained HTML file (runtime, <code>.wasm</code> and data
+inside), runs offline in any modern browser</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>Windows, macOS, Linux</td>
+<td>The free <strong>Neo Player</strong>, or a single file with the
+Player and the program joined</td>
+<td>1.0 (Linux, Windows), macOS to be checked (signing)</td>
+</tr>
+<tr class="even">
+<td>Android and iOS</td>
+<td>Neo Player for phones; iOS through a web app first, since shops
+limit runtimes</td>
+<td>1.2</td>
+</tr>
+<tr class="odd">
+<td>AROS and classic Amiga</td>
+<td>Only as an idea for 1.3: a Player on AROS (<a
+href="../../docs/ROADMAP-1.0.md">AROS pack, steps 807 to 815</a>); no step</td>
+<td>idea</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What does not travel:</strong> what needs the OS itself (Lux
+ports to other Neo programs, Datatypes beyond common formats,
+<code>ENV:</code>, live DreamCatcher boards, Neo DOS commands). The
+manifest lists it, the export wizard says in plain words <em>"These 2
+things work only on NBPOS: ..."</em>, and the program can check
+<code>ON NBPOS</code> to offer a simpler path.</p>
+<p><strong>Licence (decided by the owner, 23 December 2026):</strong>
+the author of an exported program picks <strong>any licence</strong>,
+closed or open. NBPOS, the Player and the runtime stay GPLv3, and the
+part of the runtime that goes inside an exported file carries a
+<strong>runtime exception</strong> (as the GCC Runtime Library
+Exception, 2009), so GPLv3 is never forced on a program. A program is
+FLOSS only when its author chooses a FLOSS licence; the export wizard
+(977) asks, with GPLv3, MIT and "all rights reserved" as quick
+choices.</p>
+<h2 id="steps-976-to-990-in-the-roadmap-since-23-december-2026">Steps
+976 to 990 (in the roadmap since 23 December 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+<th>Where (GUI, Neo DOS, Neo BASIC)</th>
+<th>Inspired by (platform, year)</th>
+<th>Estimate</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>976</td>
+<td><strong><code>.neoapp</code> package and Neo Anywhere as an OS
+service</strong>: manifest, source always inside, <em>Look inside</em>
+(HC5), used by Neo BASIC, visual views, tiles, Kids' room games</td>
+<td>Cabinet right-click › <em>Make a Neo Anywhere package</em>, Look
+inside; <code>ANYWHERE PACK</code>, <code>ANYWHERE RUN</code>,
+<code>ANYWHERE INFO</code>, <code>LOOK INSIDE</code>;
+<code>MAKE APP</code> writes <code>.neoapp</code></td>
+<td>Tao VP (1998); RISC OS <code>!Run</code> (1988); HyperCard
+(1987)</td>
+<td>2 pm</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td>977</td>
+<td><strong>Export wizard "Share outside Neo"</strong>: web as one HTML
+file, Windows and Linux Player builds, the plain-words list of what will
+not work outside, the runtime exception</td>
+<td>Neo BASIC › File › <em>Share outside Neo</em>; start menu › Neo
+BASIC › Share; <code>MAKE APP FOR "web"</code></td>
+<td>Hollywood (2002); Decker (2022); AOZ Studio (2019)</td>
+<td>2.5 pm</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>978</td>
+<td><strong>Light Neo Kit for exports</strong>: forms, buttons and the
+theme drawn on a canvas, so the Neo look travels</td>
+<td>Automatic in exports; Settings › Export › Look</td>
+<td>RapaGUI (Hollywood); MUI (Amiga, 1993)</td>
+<td>2 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>979</td>
+<td><strong>Property panel, double-click to code, change while
+paused</strong> (VB1 to VB3)</td>
+<td>Neo BASIC IDE › View › Properties; <code>PROPS</code>,
+<code>CONTINUE</code></td>
+<td>Visual Basic (1991); HyperCard message box (1987)</td>
+<td>2 pm</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>980</td>
+<td><strong>Pick a command and word completion in two languages</strong>
+(C1, VB4)</td>
+<td>Neo BASIC › Insert › Command; Settings › Neo BASIC › Completion</td>
+<td>CanDo (1989); IntelliSense (1997)</td>
+<td>1 pm</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td>981</td>
+<td><strong>Levels of use and Easy mode</strong> (HC1, A3), tied to the
+profiles of 1.1</td>
+<td>Neo BASIC › View › Level; <code>LEVEL n</code></td>
+<td>HyperCard user levels (1987); Easy AMOS (1992)</td>
+<td>1 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>982</td>
+<td><strong>Cards, backgrounds, bubbling messages, plain-word
+synonyms</strong> (C3, HC2 to HC4)</td>
+<td>Stage view › Cards, Background; language</td>
+<td>HyperCard and HyperTalk (1987); CanDo (1989)</td>
+<td>2 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>983</td>
+<td><strong>A script port for every program and the macro recorder
+writing Neo BASIC</strong> (C2, VB5)</td>
+<td>Automatic; Tools › Watch me; <code>PORT</code>,
+<code>RECORD MACRO</code></td>
+<td>CanDo with ARexx (1989); VBA recorder (1993)</td>
+<td>1 pm</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>984</td>
+<td><strong><code>neo-blocks.library</code>: blocks and event sheet for
+macros and rules in every program</strong> (D3)</td>
+<td>Quill, Cabinet, Magellan, Startup Editor, DreamCatcher › <em>Show as
+blocks</em>; <code>BLOCKS "macro"</code></td>
+<td>Scratch (2007); Blockly (2012); Apple Shortcuts (2018)</td>
+<td>3 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>985</td>
+<td><strong>Play this map and node scripts</strong> in DreamCatcher (D1,
+D2)</td>
+<td>DreamCatcher › Map › <em>Play this map</em>, node › Script;
+<code>PLAY MAP "Ideas/Quiz"</code></td>
+<td>HyperCard (1987); AmigaVision (1990)</td>
+<td>2 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>986</td>
+<td><strong>Tile maps in NeoPhoto and the object inspector</strong> (A1,
+A2)</td>
+<td>NeoPhoto › Mode › Tile map; freeze panel › Objects;
+<code>MAP EDIT</code>, <code>OBJECTS</code></td>
+<td>AMOS TOME and AMOS Pro monitor (1990s)</td>
+<td>1.5 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>987</td>
+<td><strong>Import of old listings</strong>: AMOS and STOS text, QBasic,
+8-bit BASICs for learning (A4)</td>
+<td>Neo BASIC › File › Import listing; <code>IMPORT</code></td>
+<td>AOZ Studio AMOS mode (2019); AMOS Pro source (2020)</td>
+<td>2 pm</td>
+<td>1.2</td>
+</tr>
+<tr class="odd">
+<td>988</td>
+<td><strong>Printed listing with a QR code</strong> (R5): a readable
+listing that a phone camera or Neo's camera brings back in</td>
+<td>Neo BASIC › File › Print listing;
+<code>LIST TO PRINTER QR</code></td>
+<td>Type-in listings in 1980s magazines</td>
+<td>0.5 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>989</td>
+<td><strong>Neo Player for Android and iOS</strong> (web app first on
+iOS)</td>
+<td>Share outside Neo › Phone</td>
+<td>Hollywood Player for Android (2010s, to be checked)</td>
+<td>3 pm</td>
+<td>1.2</td>
+</tr>
+<tr class="odd">
+<td>990</td>
+<td><strong>Demo and video</strong> <em>"Make it in Neo, play it
+anywhere"</em> (map › blocks › text › export › browser), UNIQUE-FEATURES
+item 36, browser demo on GitHub Pages, at the next milestone</td>
+<td>docs, <code>docs/html/en/demo/neo-anywhere.html</code>,
+<code>docs/html/sr/demo/neo-svuda.html</code></td>
+<td></td>
+<td>0.5 pm</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sums (proposal):</strong> 1.0 = 976, 977, 979, 980, 983, 990
+= <strong>9 pm</strong>; 1.1 = 978, 981, 982, 984, 985, 986, 988 =
+<strong>12 pm</strong>; 1.2 = 987, 989 = <strong>5 pm</strong>; total
+<strong>26 pm</strong>. Written into ROADMAP-1.0 (SR and EN) with the
+size note and the inspirations row on 23 December 2026. Next free step:
+<strong>1001</strong> (991 to 1000 went to the Puma Phone style
+steps).</p>
+<h2 id="questions-for-the-owner">Questions for the owner</h2>
+<p>Q2 is decided (any licence, runtime exception). The others follow our
+suggestion unless the owner says otherwise.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Question</th>
+<th>Our suggestion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Q1</td>
+<td>Name of the service: <em>Neo Anywhere</em> / <em>Neo
+svuda</em>?</td>
+<td>Yes, it already exists as P3</td>
+</tr>
+<tr class="even">
+<td>Q2</td>
+<td>Runtime exception so exported programs can have any licence?</td>
+<td><strong>Decided: yes</strong> (owner, 23 December 2026)</td>
+</tr>
+<tr class="odd">
+<td>Q3</td>
+<td>Should <em>Look inside</em> be on by default?</td>
+<td>Yes, the author can turn it off</td>
+</tr>
+<tr class="even">
+<td>Q4</td>
+<td>Versions as above (9 pm in 1.0)?</td>
+<td>Yes; if 1.0 is too full, 979 and 980 can move to 1.1</td>
+</tr>
+<tr class="odd">
+<td>Q5</td>
+<td>Slogan <em>"Make it in Neo, play it anywhere"</em> / <em>"Napravi u
+Neu, igraj bilo gde"</em>?</td>
+<td>Yes, promo only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="NEO-BASIC.html">NEO-BASIC.md</a> sections 9 to 11; <a
+href="MORPHOS.html">MORPHOS.md</a> P3; <a
+href="DREAMCATCHER.html">DREAMCATCHER.md</a>; <a
+href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a></li>
+<li>Hollywood: hollywood-mal.com (read 30 November 2026)</li>
+<li>AOZ Studio: <a
+href="https://github.com/Francaoz/AOZ-Studio">github.com/Francaoz/AOZ-Studio</a></li>
+<li>AMOS Professional source: <a
+href="https://amiga-news.de/en/news/AN-2020-12-00082-EN.html">amiga-news.de,
+December 2020</a>, <a
+href="https://morphos.aminet.net/dev/amos/AMOSProfessional.readme">Aminet
+AMOSProfessional</a></li>
+<li>CanDo: <a
+href="https://randocity.com/2018/03/27/cando-an-amiga-programming-language">Randocity,
+"CanDo: an Amiga programming language"</a>, <a
+href="https://ftp.fau.de/mirrors/aminet/docs/rview/CanDo3.0.txt">Aminet
+CanDo 3.0 review</a></li>
+<li>Decker: <a
+href="https://github.com/JohnEarnest/Decker">github.com/JohnEarnest/Decker</a>,
+<a href="https://mjtsai.com/blog/2022/11/01/decker-1-0">Michael Tsai,
+Decker 1.0 (2022)</a></li>
+<li>Visual Basic, HyperCard, HyperTalk, Scratch, Blockly: general
+history; details marked "to be checked" where we could not confirm
+them</li>
+</ul>
+</body>
+</html>
