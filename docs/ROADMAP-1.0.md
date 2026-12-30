@@ -2039,6 +2039,25 @@ The owner (26 December 2026): *"Can we make icon sets like MagicWB/NewIcons on t
 
 End user: picks a look and the icons follow. Customisation: mixing sets, your own pack, the editor. Serbian angle: the Galaksija 83 and Ја волим Србију sets, icon names in Latin and Cyrillic, the font icon shows *Жж*. **1.0 grows by 11.5 pm, 1.1 by 3.5 pm.** Next free step: **1442**.
 
+## Sound fonts, earcons and audio haptics (steps 1465 to 1474, 30 December 2026)
+
+The owner (27 December 2026) asked for theme sound packs changed in the theme editor, sounds for programs and games, earcons, ambient, spatial sound and audio haptics; on 30 December he adopted the steps on the card (*"Adopt as proposed"*) and set the **priority**: *"Give priority to sound fonts and haptic sound for further coding"*. So 1465 to 1469 and 1472 come **first** in the next coding round. The full proposal, rules and Inspired by: [SOUND-FONTS.md](SOUND-FONTS.md). Numbers 1442 to 1464 were taken by other threads (PR #384, #386).
+
+| Step | What | Version | About |
+| --- | --- | --- | --- |
+| 1465 | The sound font file (`.neosound`) and the `SOUNDS:` assign; today's SOUNDSET sets become the first fonts | 1.0, **priority** | 2 pm |
+| 1466 | The moments list (about 40 earcons), fallback to *Neo Silver* | 1.0, **priority** | 1.5 pm |
+| 1467 | `neo-sound.library`: `play_moment` for programs, games and Neo BASIC | 1.0, **priority** | 2 pm |
+| 1468 | A sound font for every current look (Serbian angle where it fits) | 1.0, **priority** | 2.5 pm |
+| 1469 | Theme editor › Sounds tab, save, export, import a font | 1.0, **priority** | 1 pm |
+| 1470 | Ambient sound and the state as sound (off by default) | 1.0, end | 1 pm |
+| 1471 | Spatial earcons (stereo, headphones, the 2.5D Room) | 1.0, end (with 797) | 1.5 pm |
+| 1472 | Audio haptics: soft clicks for slider edges, snaps, wheel steps, long press, game pad rumble | 1.0, **priority** | 1 pm |
+| 1473 | Sound for access: moments on screen, spoken moments, separate volumes | 1.0, end | 1 pm |
+| 1474 | Sound as input: clap to pause in Hi Fi Sound Box, microphone meter (with Sonic Catcher) | 1.1 | 1.5 pm |
+
+**1.0 grows by 13.5 pm, 1.1 by 1.5 pm.** Next free step: **1475**.
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.

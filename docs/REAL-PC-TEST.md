@@ -605,7 +605,7 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
-## 4ev. Sound to the speakers, the boot menu without Windows, Neo DOS waits in the menu, Gramophone with MP3 and Hi-Fi (30 December 2026)
+## 4ev. Sound to the speakers, the boot menu without Windows, Neo DOS waits in the menu, Hi Fi Sound Box (was Gramophone) with MP3 and Hi-Fi (30 December 2026)
 
 About 10 minutes, speakers on the line out, an MP3 or two on the stick or in `DH0:Music/`.
 
@@ -619,12 +619,12 @@ About 10 minutes, speakers on the line out, an MP3 or two on the stick or in `DH
 | 6 | With Neo DOS put away: Neo menu › Help › *Last crash (GURU)* or Menu bar › Neo › *Check the system* | Neo DOS stays away; the answer comes in a window **Neo says** (OK, Copy, Up/Down); a short answer comes as a notification instead; picture |
 | 7 | Open Neo DOS (Neo menu › Neo DOS), then the same menu item | now the command shows in Neo DOS, as before |
 | 8 | Help › Testing › *Tester's desk* | the test tasks **window** opens (not text in Neo DOS) |
-| 9 | Neo menu › Programs › Gramophone | the **Hi-Fi line**: a black and silver deck with an amber display, the level bars and a spectrum; in the Roots look the turntable stays; picture |
-| 10 | In Gramophone press **O** (or the *O folder…* button) | the folder chooser: *Play this one*, `..`, the disks, the folders with their number of tracks; Enter opens a folder, the first row plays it |
+| 9 | Neo menu › Programs › Hi Fi Sound Box | the **Hi-Fi line**: a black and silver deck with an amber display, the level bars and a spectrum; in the Roots look the turntable stays; picture |
+| 10 | In Hi Fi Sound Box press **O** (or the *O folder…* button) | the folder chooser: *Play this one*, `..`, the disks, the folders with their number of tracks; Enter opens a folder, the first row plays it |
 | 11 | Choose a folder with MP3 files, Enter on a track | the MP3 plays; the display says *PLAY MP3*, the time runs, the spectrum moves with the music; tell us if it stutters (the decoder runs on the processor alone) |
 | 12 | Press **V** twice, then once more | the spectrum, the wave (oscilloscope), back to the display; it stays after closing |
 | 13 | Right and left arrows on an MP3 | 5 seconds forward and back |
-| 14 | Neo menu › Gramophone on the desk (the tile), outside Roots | the Hi-Fi tile with the display; in Roots the record and the visualisation **under** the turntable, not over it; picture |
+| 14 | Neo menu › Hi Fi Sound Box on the desk (the tile), outside Roots | the Hi-Fi tile with the display; in Roots the record and the visualisation **under** the turntable, not over it; picture |
 
 Same as a list: 1) no freeze, HDMI off; 2) SOUND TEST on the speakers; 3) SOUND OUT HDMI is off; 4) no Windows in the start menu; 5) no Neo DOS at the start; 6) the Neo says window; 7) Neo DOS opened, then the menu; 8) the Tester's desk window; 9) Gramophone Hi-Fi; 10) the folder chooser; 11) MP3 plays; 12) V for spectrum and wave; 13) the arrows on MP3; 14) the tile.
 

@@ -605,7 +605,7 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
-## 4ev. Zvuk na zvučnike, meni za start bez Windows-a, Neo DOS čeka u meniju, Gramofon sa MP3 i Hi-Fi (30. decembar 2026)
+## 4ev. Zvuk na zvučnike, meni za start bez Windows-a, Neo DOS čeka u meniju, Hi Fi Sound Box (ranije Gramofon) sa MP3 i Hi-Fi (30. decembar 2026)
 
 Oko 10 minuta, zvučnici na line out, jedan ili dva MP3 na stiku ili u `DH0:Music/`.
 
@@ -619,12 +619,12 @@ Oko 10 minuta, zvučnici na line out, jedan ili dva MP3 na stiku ili u `DH0:Musi
 | 6 | Dok je Neo DOS sklonjen: Neo meni › Pomoć › *Poslednji pad (GURU)* ili traka menija › Neo › *Provera sistema* | Neo DOS ostaje sklonjen; odgovor dolazi u prozoru **Neo kaže** (U redu, Kopiraj, gore/dole); kratak odgovor dolazi kao obaveštenje; slika |
 | 7 | Otvori Neo DOS (Neo meni › Neo DOS), pa ista stavka menija | sada se naredba vidi u Neo DOS-u, kao ranije |
 | 8 | Pomoć › Testiranje › *Testerski sto* | otvara se **prozor** sa zadacima (ne tekst u Neo DOS-u) |
-| 9 | Neo meni › Programi › Gramofon | **Hi-Fi linija**: crno-srebrni uređaj sa ćilibarnim displejom, trakama nivoa i spektrom; u izgledu Korenje ostaje gramofon; slika |
-| 10 | U Gramofonu pritisni **O** (ili dugme *O fascikla…*) | birač fascikli: *Pusti ovu*, `..`, diskovi, fascikle sa brojem pesama; Enter otvara fasciklu, prvi red je pušta |
+| 9 | Neo meni › Programi › Hi Fi Sound Box | **Hi-Fi linija**: crno-srebrni uređaj sa ćilibarnim displejom, trakama nivoa i spektrom; u izgledu Korenje ostaje gramofon; slika |
+| 10 | U Hi Fi Sound Box-u pritisni **O** (ili dugme *O fascikla…*) | birač fascikli: *Pusti ovu*, `..`, diskovi, fascikle sa brojem pesama; Enter otvara fasciklu, prvi red je pušta |
 | 11 | Izaberi fasciklu sa MP3 fajlovima, Enter na pesmu | MP3 svira; displej kaže *SVIRA MP3*, vreme ide, spektar se miče uz muziku; javi ako secka (dekoder radi samo na procesoru) |
 | 12 | Pritisni **V** dva puta, pa još jednom | spektar, talas (osciloskop), nazad na displej; pamti se i posle zatvaranja |
 | 13 | Strelice desno i levo na MP3 pesmi | 5 sekundi napred i nazad |
-| 14 | Neo meni › Gramofon na stolu (pločica), van Korenja | Hi-Fi pločica sa displejom; u Korenju ploča i vizualizacija **ispod** gramofona, ne preko njega; slika |
+| 14 | Neo meni › Hi Fi Sound Box na stolu (pločica), van Korenja | Hi-Fi pločica sa displejom; u Korenju ploča i vizualizacija **ispod** gramofona, ne preko njega; slika |
 
 Isto kao lista: 1) nema zamrzavanja, HDMI isključen; 2) SOUND TEST na zvučnicima; 3) ZVUK IZLAZ HDMI je isključen; 4) nema Windows-a u meniju za start; 5) nema Neo DOS-a pri startu; 6) prozor Neo kaže; 7) otvoren Neo DOS, pa meni; 8) prozor Testerskog stola; 9) Gramofon Hi-Fi; 10) birač fascikli; 11) MP3 svira; 12) V za spektar i talas; 13) strelice na MP3; 14) pločica.
 

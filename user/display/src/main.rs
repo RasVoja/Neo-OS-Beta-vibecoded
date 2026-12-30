@@ -4024,7 +4024,7 @@ const MENU_ITEMS: [(&str, &str); 13] = [
     ("Izgled pri startu", "Look at start"),
     ("Jezik", "Language"),
     ("Pozadina", "Backdrop"),
-    ("Gramofon", "Gramophone"),
+    ("Hi Fi Sound Box", "Hi Fi Sound Box"),
     ("Ponovo pokreni Neo", "Restart Neo"),
     ("Laku noć", "Shut down"),
     ("Efekti", "Effects"),
@@ -4430,11 +4430,11 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
     ),
     // 13-16: Programs.
     (
-        ("Gramofon", "Gramophone"),
+        ("Hi Fi Sound Box", "Hi Fi Sound Box"),
         &[
             MAct::Neo(GRAMOPHONE_ITEM),
             // Steps 310, 311: Disc mode in its own window.
-            MAct::Dos("gramophone", ("Gramofon · Disk (prozor)", "Gramophone · Disc (window)")),
+            MAct::Dos("soundbox", ("Hi Fi Sound Box · Disk (prozor)", "Hi Fi Sound Box · Disc (window)")),
             // Steps 867, 871, 872: Gramophone's Edit mode and the synths.
             MAct::Dos("talas", ("Uredi zvuk (Talas)", "Edit sound (Wave)")),
             MAct::Dos("ritam play", ("Ritam 8", "Ritam 8")),
@@ -5071,7 +5071,7 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 4] = ["Quill", "NeoFilm", "Gramofon", "Tester"];
+const SELF_HELP: [&str; 4] = ["Quill", "NeoFilm", "SoundBox", "Tester"];
 
 /// F1 and Help › This program (step 733): Neo DOS shows the short help of
 /// the window in front (`HELP PROGRAM <its title>`); Neo DOS comes to the
@@ -6325,8 +6325,23 @@ const QUIET_LINE: u8 = 0x1D;
 fn needs_dos(cmd: &str) -> bool {
     let c = cmd.trim_start();
     [
-        "more", "edit", "lookmenu", "looks", "izgled", "wizard", "vodic", "vodič", "tester go", "tester kreni",
-        "requeststring", "requestchoice", "ttp", "macro record", "makro record", "note ", "find all",
+        "more",
+        "edit",
+        "lookmenu",
+        "looks",
+        "izgled",
+        "wizard",
+        "vodic",
+        "vodič",
+        "tester go",
+        "tester kreni",
+        "requeststring",
+        "requestchoice",
+        "ttp",
+        "macro record",
+        "makro record",
+        "note ",
+        "find all",
     ]
     .iter()
     .any(|w| c.len() >= w.len() && c.is_char_boundary(w.len()) && c[..w.len()].eq_ignore_ascii_case(w))
@@ -11996,9 +12011,9 @@ fn neo_main() -> i64 {
                                     }
                                     add(roots::area());
                                     if shown {
-                                        dog.say("Gramofon: klikni na ploču.", "Gramophone: click the record.");
+                                        dog.say("Gramofon: klikni na ploču.", "Turntable: click the record.");
                                     } else {
-                                        dog.say("Gramofon je sklonjen.", "The Gramophone is put away.");
+                                        dog.say("Gramofon je sklonjen.", "The turntable is put away.");
                                     }
                                     add(union(dog_at(), bubble_at()));
                                 }

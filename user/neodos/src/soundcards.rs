@@ -363,7 +363,7 @@ pub fn why() {
 /// The programs that make sound, for the sound map (step 887).
 const SOUNDERS: [(&str, &str, &str); 6] = [
     ("system", "Sistem i Dijana", "System and Dijana"),
-    ("gramofon", "Gramofon", "Gramophone"),
+    ("gramofon", "Hi Fi Sound Box", "Hi Fi Sound Box"),
     ("talas", "Talas", "Wave"),
     ("ritam", "Ritam 8", "Ritam 8"),
     ("kiselina", "Kiselina 3", "Kiselina 3"),

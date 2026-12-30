@@ -2039,6 +2039,25 @@ Vlasnik (26. decembar 2026): *„Da li mogu da se urade iconsetovi slično Magic
 
 Krajnji korisnik: izabere izgled i ikone same prate. Prilagođavanje: mešanje setova, svoj paket, uređivač. Srpski ugao: set Galaksija 83 i set Ја волим Србију, imena ikona na latinici i ćirilici, ikona fonta pokazuje *Жж*. **1.0 raste za 11,5 č-m, 1.1 za 3,5 č-m.** Sledeći slobodan korak: **1442**.
 
+## Zvučni fontovi, zvučne ikonice i zvučna haptika (koraci 1465 do 1474, 30. decembar 2026)
+
+Vlasnik (27. decembar 2026) je tražio zvučne pakete po temama koji se menjaju u uređivaču tema, zvukove za programe i igre, earcons, ambijent, prostorni zvuk i zvučnu haptiku; 30. decembra je usvojio korake na kartici (*„Usvoji kako je predloženo"*) i dao **prioritet**: *„Daj prioritet sound fontsu i heptic sound za dalje kodiranje"*. Zato 1465 do 1469 i 1472 idu **prvi** u sledećoj rundi kodiranja. Ceo predlog, pravila i Inspirisano: [SOUND-FONTS.sr.md](SOUND-FONTS.sr.md). Brojeve 1442 do 1464 su zauzele druge niti (PR #384, #386).
+
+| Korak | Šta | Verzija | Oko |
+| --- | --- | --- | --- |
+| 1465 | Fajl zvučnog fonta (`.neosound`) i ime `SOUNDS:`; današnji SOUNDSET setovi postaju prvi fontovi | 1.0, **prioritet** | 2 č-m |
+| 1466 | Spisak trenutaka (oko 40 zvučnih ikonica), rezerva je *Neo Silver* | 1.0, **prioritet** | 1,5 č-m |
+| 1467 | `neo-sound.library`: `play_moment` za programe, igre i Neo BASIC | 1.0, **prioritet** | 2 č-m |
+| 1468 | Zvučni font za svaki sadašnji izgled (srpski ugao gde pristaje) | 1.0, **prioritet** | 2,5 č-m |
+| 1469 | Uređivač tema › kartica Zvuci, snimi, izvezi, uvezi font | 1.0, **prioritet** | 1 č-m |
+| 1470 | Ambijentalni zvuk i stanje kao zvuk (isključeno dok ga ne uključiš) | 1.0, kraj | 1 č-m |
+| 1471 | Prostorne zvučne ikonice (stereo, slušalice, Soba 2.5D) | 1.0, kraj (uz 797) | 1,5 č-m |
+| 1472 | Zvučna haptika: meki klikovi za ivicu klizača, prijanjanje, korak točkića, dugi pritisak, vibracija džojpeda | 1.0, **prioritet** | 1 č-m |
+| 1473 | Zvuk za pristupačnost: trenuci na ekranu, izgovoreni trenuci, posebne jačine | 1.0, kraj | 1 č-m |
+| 1474 | Zvuk kao ulaz: pljesak pauzira Hi Fi Sound Box, merač mikrofona (uz Sonic Catcher) | 1.1 | 1,5 č-m |
+
+**1.0 raste za 13,5 č-m, 1.1 za 1,5 č-m.** Sledeći slobodan korak: **1475**.
+
 ## Inspiracije → koraci
 
 Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori označeni sa „treba proveriti” na tematskim stranama ostaju takvi i ovde.

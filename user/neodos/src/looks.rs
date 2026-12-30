@@ -339,14 +339,14 @@ pub fn gramophone(arg: &str) {
     if (what.eq_ignore_ascii_case("skin") || what.eq_ignore_ascii_case("koza")) && skin_number(name).is_some() {
         let i = skin_number(name).unwrap_or(0) as usize;
         keep("gramskin", SKINS[i].0);
-        println!("{} {}", tr("Gramofon:", "Gramophone:"), tr(SKINS[i].1, SKINS[i].2));
+        println!("{} {}", tr("Hi Fi Sound Box:", "Hi Fi Sound Box:"), tr(SKINS[i].1, SKINS[i].2));
         return;
     }
-    println!("{}", tr("Kože Gramofona:", "Gramophone skins:"));
+    println!("{}", tr("Kože za Hi Fi Sound Box:", "Hi Fi Sound Box skins:"));
     for (word, sr, en) in SKINS.iter() {
         println!("  {:<10} {}", word, tr(sr, en));
     }
-    println!("GRAMOPHONE SKIN <name>");
+    println!("SOUNDBOX SKIN <name>");
 }
 
 /// ERA [<year>] (SR DOBA, step 440): the look of a year, or the list and

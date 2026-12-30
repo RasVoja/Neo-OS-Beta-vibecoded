@@ -68,8 +68,8 @@ pub(crate) const GROUPS: [(&str, &str, &str, u32, bool, &str, &str); 8] = [
         "Music",
         700,
         false,
-        "Gramofon, Talas, Produkcija (LMMS, Ardour)",
-        "Gramophone, Wave, Production (LMMS, Ardour)",
+        "Hi Fi Sound Box, Talas, Produkcija (LMMS, Ardour)",
+        "Hi Fi Sound Box, Wave, Production (LMMS, Ardour)",
     ),
     ("develop", "Razvoj", "Develop", 800, false, "Neo BASIC, SDK, Rust, QEMU kutija", "Neo BASIC, SDK, Rust, QEMU box"),
 ];

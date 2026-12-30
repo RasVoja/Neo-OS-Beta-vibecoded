@@ -783,7 +783,7 @@ fn draw(c: &Canvas, v: &View, s: &Skin) {
     let mut top = Txt::new();
     let _ = core::fmt::Write::write_fmt(
         &mut top,
-        format_args!("{} · {}", tr("Gramofon · Disk", "Gramophone · Disc").as_str(), v.folder),
+        format_args!("{} · {}", tr("Hi Fi Sound Box · Disk", "Hi Fi Sound Box · Disc").as_str(), v.folder),
     );
     c.text(10, 6, top.as_str(), 1, s.accent);
     if s.hifi {
@@ -1068,7 +1068,7 @@ const PICK_ROWS: usize = 18;
 
 fn draw_help(c: &Canvas, s: &Skin) {
     let lines: [Pair; 10] = [
-        ("Gramofon: pomoć (F1)", "Gramophone: help (F1)"),
+        ("Hi Fi Sound Box: pomoć (F1)", "Hi Fi Sound Box: help (F1)"),
         ("Gore, dole biraju pesmu; Enter je pušta.", "Up, down choose a track; Enter plays it."),
         ("Razmak: pauza i dalje.", "Space: pause and go on."),
         ("N sledeća, P prethodna, S stop.", "N the next, P the previous, S stop."),
@@ -1082,7 +1082,7 @@ fn draw_help(c: &Canvas, s: &Skin) {
             "O: druga fascikla (birač). V: disk, spektar ili talas.",
             "O: another folder (the chooser). V: disc, spectrum or wave.",
         ),
-        ("Priručnik: F2 ili PRIRUCNIK GRAMOFON.", "The manual: F2 or MANUAL GRAMOPHONE."),
+        ("Priručnik: F2 ili PRIRUCNIK SOUNDBOX.", "The manual: F2 or MANUAL SOUNDBOX."),
         ("Bilo koji taster zatvara ovo.", "Any key closes this."),
     ];
     let (x, y, w, h) = (60, 50, W - 120, 24 + lines.len() as i32 * LH);
@@ -1109,8 +1109,8 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
         println!(
             "{}",
             tr(
-                "GRAMOFON [<fascikla>]: Gramofon u prozoru, režim Disk (DH0:Music/ kad nema fascikle). GRAMOFON SKIN <ime>. F1 i F2 u prozoru.",
-                "GRAMOPHONE [<folder>]: Gramophone in a window, Disc mode (DH0:Music/ when no folder is given). GRAMOPHONE SKIN <name>. F1 and F2 in the window."
+                "SOUNDBOX [<fascikla>]: Hi Fi Sound Box u prozoru, režim Disk (DH0:Music/ kad nema fascikle). SOUNDBOX SKIN <ime>. F1 i F2 u prozoru.",
+                "SOUNDBOX [<folder>]: Hi Fi Sound Box in a window, Disc mode (DH0:Music/ when no folder is given). SOUNDBOX SKIN <name>. F1 and F2 in the window."
             )
         );
         return;
@@ -1137,11 +1137,17 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
     let n = fill(shell, folder.as_str(), tracks_all);
     let tracks = &tracks_all[..n];
     crate::drawer::close_window();
-    let Ok(win) = Window::open("Gramofon", W, H) else {
-        println!("{}", tr("GRAMOFON treba radni sto.", "GRAMOPHONE needs the desk."));
+    let Ok(win) = Window::open("SoundBox", W, H) else {
+        println!("{}", tr("SOUNDBOX treba radni sto.", "SOUNDBOX needs the desk."));
         return;
     };
-    println!("{} {} ({} {}).", tr("Gramofon:", "Gramophone:"), folder.as_str(), n, tr("pesama", "tracks").as_str());
+    println!(
+        "{} {} ({} {}).",
+        tr("Hi Fi Sound Box:", "Hi Fi Sound Box:"),
+        folder.as_str(),
+        n,
+        tr("pesama", "tracks").as_str()
+    );
     let s = skin();
     let same = kf.eq_ignore_ascii_case(folder.as_str());
     let mut chosen =
@@ -1537,7 +1543,7 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
     }
     println!(
         "{} {} {}",
-        tr("Gramofon je zatvoren; mesto je pesma", "Gramophone is closed; the place is track"),
+        tr("Hi Fi Sound Box je zatvoren; mesto je pesma", "Hi Fi Sound Box is closed; the place is track"),
         idx + 1,
         tr("(čuva se).", "(kept).").as_str()
     );
@@ -1557,8 +1563,8 @@ fn parent(at: &str) -> Txt {
 // --------------------------------------------------------------- manual, lesson
 
 const MANUAL: [Pair; 11] = [
-    ("Gramofon pušta muziku; režim Disk je CD plejer na stolu: disk koji se vrti, spisak pesama, dugmad.", "Gramophone plays music; Disc mode is the CD player on the desk: a spinning disc, the list of tracks, buttons."),
-    ("Otvaranje: Neo meni › Programi › Gramofon, ili GRAMOFON [<fascikla>]. Bez fascikle uzima DH0:Music/ ili fasciklu gde si stao.", "Opening: Neo menu › Programs › Gramophone, or GRAMOPHONE [<folder>]. Without a folder it takes DH0:Music/ or the folder where you stopped."),
+    ("Hi Fi Sound Box pušta muziku; režim Disk je CD plejer na stolu: disk koji se vrti, spisak pesama, dugmad.", "Hi Fi Sound Box plays music; Disc mode is the CD player on the desk: a spinning disc, the list of tracks, buttons."),
+    ("Otvaranje: Neo meni › Programi › Hi Fi Sound Box, ili SOUNDBOX [<fascikla>]. Bez fascikle uzima DH0:Music/ ili fasciklu gde si stao.", "Opening: Neo menu › Programs › Hi Fi Sound Box, or SOUNDBOX [<folder>]. Without a folder it takes DH0:Music/ or the folder where you stopped."),
     ("Pesme su WAV i MP3 fajlovi fascikle, po imenu; levo je displej Hi-Fi linije (u izgledu Korenje gramofon sa pločom), desno spisak sa dužinama.", "The tracks are the folder's WAV and MP3 files, by name; on the left the Hi-Fi line's display (in the Roots look the turntable), on the right the list with lengths."),
     ("Druga fascikla: O ili dugme O fascikla… otvara birač: diskovi (DH0:, USB0:…), fascikle sa brojem pesama, Enter otvara, prvi red pušta.", "Another folder: O or the O folder… button opens the chooser: the disks (DH0:, USB0:…), folders with their number of tracks, Enter opens, the first row plays."),
     ("V menja levu stranu: disk ili displej, spektar (16 traka) ili talas (osciloskop); pamti se.", "V changes the left side: disc or display, spectrum (16 bands) or wave (oscilloscope); it is kept."),
@@ -1566,19 +1572,19 @@ const MANUAL: [Pair; 11] = [
     ("Levo i desno: 5 sekundi nazad i napred. Posle poslednje pesme disk staje.", "Left and right: 5 seconds back and forward. After the last track the disc stops."),
     ("Miš: klik na pesmu je bira; dugmad dole rade isto što i tasteri.", "The mouse: a click on a track chooses it; the buttons below do what the keys do."),
     ("Esc pamti fasciklu, pesmu i sekund; sledeći put Enter nastavlja odatle (knjige, duži miksevi).", "Esc keeps the folder, the track and the second; next time Enter goes on from there (books, long mixes)."),
-    ("Koža: GRAMOFON SKIN HIFI, WOOD (gramofon), PLATINUM, CDTV, CD32 ili 3DO; LOOK prati izgled.", "The skin: GRAMOPHONE SKIN HIFI, WOOD (turntable), PLATINUM, CDTV, CD32 or 3DO; LOOK follows the look."),
+    ("Koža: SOUNDBOX SKIN HIFI, WOOD (gramofon), PLATINUM, CDTV, CD32 ili 3DO; LOOK prati izgled.", "The skin: SOUNDBOX SKIN HIFI, WOOD (turntable), PLATINUM, CDTV, CD32 or 3DO; LOOK follows the look."),
     ("Ispod: WAV bilo koje brzine i 8 do 32 bita i MP3 (MPEG-1 i 2, Layer III, CBR i VBR) mešaju se u 24 kHz za zvučnu kartu (neo-wave.library, MP3 dekoder nanomp3, port minimp3-a); FLAC, Ogg i CD kasnije.", "Underneath: WAV of any rate and 8 to 32 bits and MP3 (MPEG-1 and 2, Layer III, CBR and VBR) are mixed to 24 kHz for the sound card (neo-wave.library, the MP3 decoder nanomp3, a port of minimp3); FLAC, Ogg and the CD later."),
 ];
 
 const LESSON: [Pair; 4] = [
     ("1/4: Otkucaj SAMPLES MAKE: u SAMPLES: nastaju zvuci; kopiraj dva u DH0:Music/ (COPY SAMPLES:kick.wav DH0:Music/).", "1/4: Type SAMPLES MAKE: sounds appear in SAMPLES:; copy two to DH0:Music/ (COPY SAMPLES:kick.wav DH0:Music/)."),
-    ("2/4: Otvori Gramofon (GRAMOFON). Strelicom izaberi pesmu i pritisni Enter: disk se vrti.", "2/4: Open Gramophone (GRAMOPHONE). Choose a track with the arrow and press Enter: the disc turns."),
+    ("2/4: Otvori Hi Fi Sound Box (SOUNDBOX). Strelicom izaberi pesmu i pritisni Enter: disk se vrti.", "2/4: Open Hi Fi Sound Box (SOUNDBOX). Choose a track with the arrow and press Enter: the disc turns."),
     ("3/4: Razmak pauzira; opet Razmak nastavlja. N ide na sledeću.", "3/4: Space pauses; Space again goes on. N goes to the next."),
     ("4/4: Esc zatvara i pamti mesto. Otvori opet: Enter nastavlja tamo gde si stao.", "4/4: Esc closes and keeps the place. Open it again: Enter goes on where you stopped."),
 ];
 
 pub(crate) const CHAPTER: crate::manview::Chapter = crate::manview::Chapter {
-    title: ("Gramofon · priručnik (F2)", "Gramophone · manual (F2)"),
+    title: ("Hi Fi Sound Box · priručnik (F2)", "Hi Fi Sound Box · manual (F2)"),
     sections: &[
         (("Vodič za korisnika", "User guide"), &MANUAL),
         (("Lekcija: prvi disk", "Lesson: a first disc"), &LESSON),
@@ -1586,15 +1592,15 @@ pub(crate) const CHAPTER: crate::manview::Chapter = crate::manview::Chapter {
 };
 
 pub fn manual() {
-    println!("{}", tr("Gramofon · priručnik", "Gramophone · manual"));
+    println!("{}", tr("Hi Fi Sound Box · priručnik", "Hi Fi Sound Box · manual"));
     for (k, p) in MANUAL.iter().enumerate() {
         println!("  {}. {}", k + 1, tr(p.0, p.1).as_str());
     }
     println!(
         "{}",
         tr(
-            "Lekcija: UCI GRAMOFON. Pomoć: F1 u prozoru, HELP GRAMOPHONE.",
-            "A lesson: LEARN GRAMOPHONE. Help: F1 in the window, HELP GRAMOPHONE."
+            "Lekcija: UCI SOUNDBOX. Pomoć: F1 u prozoru, HELP SOUNDBOX.",
+            "A lesson: LEARN SOUNDBOX. Help: F1 in the window, HELP SOUNDBOX."
         )
     );
 }

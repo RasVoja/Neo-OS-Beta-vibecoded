@@ -2002,7 +2002,7 @@ expect "^Neo BASIC (neo-basic.library): BASIC <file> runs a program"
 expect "^  \\[x\\] basics     Basics  *40 MB  Neo DOS, the desk"
 expect "^  \\[x\\] retro      Retro and Arcade  *350 MB"
 expect "^Choice: Small, ~390 MB."
-expect "^  \\[x\\] music      Music  *700 MB  Gramophone, Wave, Production"
+expect "^  \\[x\\] music      Music  *700 MB  Hi Fi Sound Box, Wave, Production"
 expect "^Choice: My choice, ~1340 MB."
 # Step 866: WIZARD CATALOG writes a guide's texts as three catalogs,
 # LOCALE CATALOG reads one back.
@@ -3656,7 +3656,7 @@ expect "^|Licence: GNU GPL v3 or later."
 input='sound out front
 sound out hdmi
 gramophone skin hifi
-gramophone skin look
+soundbox skin look
 endcli
 '
 boot "neo.shell"
@@ -3665,8 +3665,8 @@ input=""
 expect "^Sound output: Headphones (the front jack)"
 # HDMI sound is off for now (owner, 2026-12-27): line out is the default.
 expect "^HDMI sound is off for now, until the graphics driver is done"
-expect "^Gramophone: Hi-Fi line"
-expect "^Gramophone: Follows the look (Roots the turntable, the rest Hi-Fi)"
+expect "^Hi Fi Sound Box: Hi-Fi line"
+expect "^Hi Fi Sound Box: Follows the look (Roots the turntable, the rest Hi-Fi)"
 # Round 29 (617 to 619, the base for windows): UI WINDOW with no objects
 # says so (a real window waits for clicks, so the window itself is checked
 # on screenshots); "U redu" stays a button's text.
@@ -3739,8 +3739,8 @@ expect "^NeoFilm look: simple, dark (the Editing Room)"
 expect "^NeoFilm · manual"
 # Round 43 (Gramophone Disc mode 310, 311): the window is checked on
 # screenshots; its manual and the command's help here.
-expect "^Gramophone · manual"
-expect "^GRAMOPHONE .<folder>.: Gramophone in a window, Disc mode"
+expect "^Hi Fi Sound Box · manual"
+expect "^SOUNDBOX .<folder>.: Hi Fi Sound Box in a window, Disc mode"
 expect "^NeoFilm · short help (F1)"
 expect "^The Room (2.5D) · manual"
 expect "^The Room (2.5D) · short help (F1)"
