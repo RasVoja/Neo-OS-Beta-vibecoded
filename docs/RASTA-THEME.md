@@ -102,7 +102,7 @@ Inspired by: `fortune` (Unix, 1979), the dub echo of King Tubby and Lee "Scratch
 - **Roots sound font:** the Roots look's sound font (steps 1465 to 1469) is made of our own sounds and the owner's instrumentals: skank notification, dub echo on the Bin, start and shut-down.
 - **18+ marking:** the Legalize corner carries an **18+** mark, asks *"Are you 18 or older?"* the first time, and is hidden on children's accounts and in the Kids profile.
 - **Link:** the `LEGALIZE` egg and About › *Music* show a link to the *Legalizuj 2026* compilation (https://www.ltdfmmusic.rs/).
-- **Switch:** Prefs › Look › Roots › *Legalize corner (18+)*, off by default; one click turns it off again.
+- **Switch:** Prefs › Look › Roots › *Legalize corner (18+)*, off by default; one click turns it off again. In Neo DOS: `LEGALIZE ON` (asks the age question the first time), `LEGALIZE OFF`, `LEGALIZE` alone shows the egg when the corner is on, else says how to turn it on; Serbian `LEGALIZUJ ON|OFF`. On a children's account the command answers only *"Not on this account."* The setting is kept as `ENVARC:legalize`.
 - **Logo:** Dijana stays the OS logo; no other logo is used.
 
 ## Own music by Ras Voja (accepted 3 December 2026)
@@ -140,7 +140,7 @@ Still open: which of the owner's instrumentals go into the Roots sound font.
 | 384 | Dijana Roots variant (SVG and pixel), nodding animation, the empty guest slot |
 | 385 | Neo DOS eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` with tests in the boot script |
 | 386 | "Dub waves" screen saver and the Roots start sound |
-| 387 | Roots sounds and the 18+ Legalize corner: Roots sound font from our and the owner's own sounds, `LEGALIZE` with the link to the compilation, 18+ mark and question, switch, hidden on children's accounts |
+| 387 | Roots sounds and the 18+ Legalize corner: Roots sound font from our and the owner's own sounds, `LEGALIZE` with the link to the compilation, 18+ mark and question, switch and `LEGALIZE ON|OFF`, hidden on children's accounts |
 | 388 | Demo page (Roots look tab in the themes demo) and a short video, at the next render milestone |
 
 About **7 person-months** in all. Demo and video are planned, not made yet (render rule: only at milestones).

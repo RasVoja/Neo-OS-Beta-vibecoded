@@ -102,7 +102,7 @@ Inspirisano: `fortune` (Unix, 1979), dub eho King Tubby-ja i Lee "Scratch" Perry
 - **Zvučni font Korenja:** zvučni font izgleda Korenje (koraci 1465 do 1469) čine naši zvuci i vlasnikovi instrumentali: skank obaveštenje, dub eho na Kanti, start i gašenje.
 - **Oznaka 18+:** kutak Legalizuj nosi oznaku **18+**, prvi put pita *„Da li imaš 18 ili više godina?"*, i skriven je na dečjim nalozima i u dečjem profilu.
 - **Link:** egg `LEGALIZE` i O sistemu › *Muzika* pokazuju link ka kompilaciji *Legalizuj 2026* (https://www.ltdfmmusic.rs/).
-- **Prekidač:** Podešavanja › Izgled › Korenje › *Kutak Legalizuj (18+)*, isključen dok ga ne uključiš; jedan klik ga opet gasi.
+- **Prekidač:** Podešavanja › Izgled › Korenje › *Kutak Legalizuj (18+)*, isključen dok ga ne uključiš; jedan klik ga opet gasi. U Neo DOS-u: `LEGALIZUJ ON` (prvi put postavi pitanje o godinama), `LEGALIZUJ OFF`, samo `LEGALIZUJ` pokazuje egg kad je kutak uključen, a inače kaže kako se uključuje; engleski `LEGALIZE ON|OFF`. Na dečjem nalogu komanda odgovara samo *„Nije za ovaj nalog."* Podešavanje se čuva kao `ENVARC:legalize`.
 - **Logo:** Dijana ostaje logo OS-a; drugi logo se ne koristi.
 
 ## Sopstvena muzika Ras Voje (prihvaćeno 3. decembra 2026)
@@ -140,7 +140,7 @@ Još otvoreno: koji vlasnikovi instrumentali idu u zvučni font Korenja.
 | 384 | Varijanta Dijana Korenje (SVG i piksel), animacija klimanja, prazno mesto za gosta |
 | 385 | Neo DOS egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` sa testovima u boot skripti |
 | 386 | Čuvar ekrana "Dub talasi" i zvuk starta za Korenje |
-| 387 | Zvuci Korenja i kutak Legalizuj 18+: zvučni font Korenja od naših i vlasnikovih zvukova, `LEGALIZE` sa linkom ka kompilaciji, oznaka i pitanje 18+, prekidač, skriven na dečjim nalozima |
+| 387 | Zvuci Korenja i kutak Legalizuj 18+: zvučni font Korenja od naših i vlasnikovih zvukova, `LEGALIZE` sa linkom ka kompilaciji, oznaka i pitanje 18+, prekidač i `LEGALIZUJ ON|OFF`, skriven na dečjim nalozima |
 | 388 | Demo strana (kartica Korenje u demou tema) i kratak video, na sledećoj prekretnici za render |
 
 Ukupno oko **7 čovek-meseci**. Demo i video su planirani, još nisu napravljeni (pravilo rendera: samo na prekretnicama).
