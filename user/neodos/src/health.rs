@@ -5,7 +5,7 @@
 //! your work now.
 //!
 //! Not yet: SATA disks (ATA SMART through AHCI), the Caretaker's Disks
-//! page and the Lamp on the Bar, `IMAGE WRITE` to a stick.
+//! page and the Lamp on the Bar (`IMAGE WRITE` is in image.rs, round 78).
 //!
 //! Inspired by: SMARTDoctor (MorphOS 3.20, 2026), smartmontools (2002),
 //! CrystalDiskInfo (Windows, 2008).

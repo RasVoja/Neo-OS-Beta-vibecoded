@@ -605,6 +605,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ez. Upis slike na USB stik (30. decembar 2026, runda 78)
+
+Oko 5 minuta. **Koristi rezervni stik: sve na njemu se briše.** Dva stika: jedan sa slikom (FAT32, sa Windows-a), drugi na koji se piše.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Na Windows-u kopiraj `neo-update.tar` (ili bilo koji mali .img) i njegov `.sha256` na prvi stik; u Neu `MOUNT` | oba stika na spisku kao USB0 i USB1 |
+| 2 | `IMAGE WRITE USB0:<fajl> TO USB1` | *SHA-256 slike se slaže sa fajlom .sha256*, veličina slike, ime stika i upozorenje; još ništa nije upisano (slika) |
+| 3 | Isto sa `DA` na kraju (EN `YES`) | procenti, pa *Upisano ... svaki deo pročitan nazad i isti* |
+| 4 | `IMAGE WRITE USB0:<fajl> TO USB0 DA` | odbijeno: slika je na istom stiku koji bi se obrisao |
+| 5 | Traka menija › Diskovi › *Upiši sliku na USB stik…* | Neo DOS pokazuje kako se koristi `IMAGE WRITE` |
+
+Isto kao lista: 1) dva stika; 2) plan i upozorenje; 3) DA upisuje i proverava; 4) odbijeno sa istog stika; 5) stavka u meniju Diskovi.
+
 ## 4ey. Test vremena memorije za rad u realnom vremenu (30. decembar 2026, runda 77)
 
 Oko 1 minut; ništa se ne klikće, pokretanje sve uradi.

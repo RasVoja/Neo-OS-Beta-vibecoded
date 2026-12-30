@@ -605,6 +605,20 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ez. Writing an image to a USB stick (30 December 2026, round 78)
+
+About 5 minutes. **Use a spare stick: everything on it is erased.** Two sticks: one with the image (FAT32, from Windows), one to be written.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | On Windows, copy `neo-update.tar` (or any small .img) and its `.sha256` to the first stick; in Neo, `MOUNT` | both sticks listed as USB0 and USB1 |
+| 2 | `IMAGE WRITE USB0:<file> TO USB1` | *The image's SHA-256 matches its .sha256 file*, the image's size, the stick's name, and the warning; nothing written yet (photo) |
+| 3 | The same with `YES` at the end (SR `DA`) | the percentages, then *Written ... every piece read back and the same* |
+| 4 | `IMAGE WRITE USB0:<file> TO USB0 YES` | refused: the image is on the very stick that would be erased |
+| 5 | Menu bar › Disks › *Write image to USB stick…* | Neo DOS shows how to use `IMAGE WRITE` |
+
+Same as a list: 1) two sticks; 2) the plan and the warning; 3) YES writes and checks; 4) refused from the same stick; 5) the Disks menu item.
+
 ## 4ey. The real-time memory's timing test (30 December 2026, round 77)
 
 About 1 minute; nothing to click, the boot does it.

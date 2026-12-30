@@ -867,6 +867,32 @@ input=""
 expect "^neo:prefs/look"
 expect "^The link is in the clipboard"
 expect "^Clipboard (14 bytes):"
+# IMAGE WRITE 763 (round 78): an image to a whole stick, its .sha256
+# checked first, every piece read back; refused from the stick itself.
+if command -v mkfs.fat >/dev/null && command -v mcopy >/dev/null; then
+    iw=$(mktemp -d)
+    head -c 300000 /dev/urandom >"$iw/small.img"
+    (cd "$iw" && sha256sum small.img >small.img.sha256)
+    printf '%064d  bad.img\n' 0 >"$iw/bad.img.sha256"
+    cp "$iw/small.img" "$iw/bad.img"
+    truncate -s 16M "$iw/src.img"
+    mkfs.fat -F 16 "$iw/src.img" >/dev/null
+    mcopy -i "$iw/src.img" "$iw/small.img" "$iw/small.img.sha256" "$iw/bad.img" "$iw/bad.img.sha256" ::/
+    truncate -s 8M "$iw/dst.img"
+    extra="-drive file=$iw/src.img,format=raw,if=none,id=st0 -drive file=$iw/dst.img,format=raw,if=none,id=st1 -device qemu-xhci -device usb-storage,drive=st0 -device usb-storage,drive=st1"
+    input='image write usb0:small.img to usb1\rimage write usb0:small.img to usb0 yes\rimage write usb0:bad.img to usb1 yes\rimage write usb0:small.img to usb1 yes\rendcli\r'
+    boot "neo.shell"
+    input=""
+    extra=""
+    [ "$status" -eq 33 ] || fail "IMAGE WRITE 763: exit status $status, expected 33"
+    expect "^The image's SHA-256 matches its .sha256 file."
+    expect "^Everything on the stick now will be erased and cannot come back."
+    expect "^The image is on the very stick that would be erased."
+    expect "^The SHA-256 does not match the .sha256 file"
+    expect "^Written 292 KiB to USB1, every piece read back and the same."
+    cmp -n 300000 "$iw/small.img" "$iw/dst.img" || fail "IMAGE WRITE 763: the stick does not hold the image"
+    rm -rf "$iw"
+fi
 # WHATSNEW 765 (round 76): what this release brings, and its kind.
 input='whatsnew\rendcli\r'
 boot "neo.shell"

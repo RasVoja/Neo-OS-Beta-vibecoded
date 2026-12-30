@@ -4416,6 +4416,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 78 of 30 December 2026: an image to a USB stick, checked (763)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Write to USB stick (763) | Disks › *Write image to USB stick…*: a Neo image goes onto a stick without Rufus or another PC; nothing is written until you add YES, because the stick's old contents cannot come back | `IMAGE WRITE <image> TO <USB0|USB1> [YES]` (SR `DA`); a volume on that stick is let go first; an image on the same stick is refused |
+| Checks (763) | a damaged download is caught before the stick is touched | the image against `<image>.sha256` when it lies beside it; the kernel reads back every 32 KiB piece and compares (HW call 52, `fortress/src/mounts.rs`) |
+
+- Where: `user/neodos/src/image.rs` (new), `fortress/src/mounts.rs`, `fortress/src/syscall.rs`, `user/neo-rt/src/lib.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4ez; boot test checks the plan, the refusals and that the stick holds the image byte for byte.
+- Tested in QEMU with two USB sticks: the plan, YES and DA, the wrong .sha256, the image on the same stick, the image from RAM:; the written stick compared with `cmp`. Not tested on a real stick yet (4ez). Not done: the Caretaker's Disks page, the Lamp on the Bar, SATA SMART (the rest of 763).
+- About 60 h (code 35, docs and test 25; 0.38 person-months), counted toward 1.0. Running total about 275.24 person-months, 5.14 % of 5 350.
+
 ## Round 77 of 30 December 2026: the TLSF timing test in CI (777)
 
 Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).

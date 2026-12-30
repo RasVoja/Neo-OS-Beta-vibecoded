@@ -4271,6 +4271,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("part", ("Particije (PART)", "Partitions (PART)")),
             MAct::Dos("iostat", ("Brzina diskova", "Disk speed")),
             MAct::Dos("diskhealth", ("Zdravlje diska (DISKHEALTH)", "Disk health (DISKHEALTH)")),
+            // Step 763: an image to a whole stick, checked.
+            MAct::Dos("image", ("Upiši sliku na USB stik… (IMAGE WRITE)", "Write image to USB stick… (IMAGE WRITE)")),
             // Steps 869 and 870: disc images (neo-disc.library).
             MAct::Dos("disc", ("Slike diskova (DISC)", "Disc images (DISC)")),
             MAct::Dos("disc mount", ("Slika diska kao CD0:", "Disc image as CD0:")),
