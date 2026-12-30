@@ -2039,15 +2039,15 @@ Vlasnik (26. decembar 2026): *„Da li mogu da se urade iconsetovi slično Magic
 
 Krajnji korisnik: izabere izgled i ikone same prate. Prilagođavanje: mešanje setova, svoj paket, uređivač. Srpski ugao: set Galaksija 83 i set Ја волим Србију, imena ikona na latinici i ćirilici, ikona fonta pokazuje *Жж*. **1.0 raste za 11,5 č-m, 1.1 za 3,5 č-m.** Sledeći slobodan korak: **1442**.
 
-### Verzija 1.0: Dijana kaže zašto je opcija nedostupna (korak 1442)
+### Verzija 1.0: Dijana kaže zašto je opcija nedostupna (korak 1452)
 
 Vlasnik je odgovorio na pitanja o rečima (30. decembar 2026, [TRANSLATION-REVIEW.sr.md](TRANSLATION-REVIEW.sr.md)): opcija koja ne može da se koristi piše se **nedostupno** (ne *sivo*), i *„kad se pređe mišem iznad, Dijana kaže šta nedostaje da bi se koristilo”*. Neo DOS već ispisuje razlog pored reči (GFX PROFILE); ovaj korak to donosi u svaki prozor.
 
 | Korak | Šta | DOS / GUI / BASIC | Inspirisano (izvor, platforma, godina) | Verzija | Oko | Stanje |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1442 | **Zašto je ovo nedostupno?** Svaka nedostupna kućica, dugme ili stavka menija u `neo-ui.library` nosi kratak razlog (*treba noviji drajver*, *kartica nema HDR*, *uključi Stručno*); kad miš stane na nju, Dijana (ili izabrani stanar) to kaže u oblačiću, sa jednim linkom *Pokaži mi* do mesta gde se to rešava; isti red na dugi pritisak u režimu dodira i za čitač ekrana | Neo DOS ispisuje razlog pored *nedostupno* (GFX PROFILE to već radi), `WHY <podešavanje>`; GUI: prelaz mišem preko bilo koje nedostupne stavke; Neo BASIC `WHY$(kontrola)` | balon pomoć (Apple, System 7, 1991); MUI bubble help (Amiga, 1993); saveti na isključenim kontrolama (Windows 95, 1995) | 1.0 | 1 č-m | planirano; reč *nedostupno* je urađena (30. decembar 2026) |
+| 1452 | **Zašto je ovo nedostupno?** Svaka nedostupna kućica, dugme ili stavka menija u `neo-ui.library` nosi kratak razlog (*treba noviji drajver*, *kartica nema HDR*, *uključi Stručno*); kad miš stane na nju, Dijana (ili izabrani stanar) to kaže u oblačiću, sa jednim linkom *Pokaži mi* do mesta gde se to rešava; isti red na dugi pritisak u režimu dodira i za čitač ekrana | Neo DOS ispisuje razlog pored *nedostupno* (GFX PROFILE to već radi), `WHY <podešavanje>`; GUI: prelaz mišem preko bilo koje nedostupne stavke; Neo BASIC `WHY$(kontrola)` | balon pomoć (Apple, System 7, 1991); MUI bubble help (Amiga, 1993); saveti na isključenim kontrolama (Windows 95, 1995) | 1.0 | 1 č-m | planirano; reč *nedostupno* je urađena (30. decembar 2026) |
 
-Krajnji korisnik: nema više pogađanja zašto kućica neće da se štiklira. Prilagođavanje: saveti se gase u Prefs › Pomoć, ili se prikazuju kao običan savet bez Dijane. Srpski ugao: razlozi su prvo napisani jednostavnim srpskim, latinicom i ćirilicom. **1.0 raste za 1 č-m.** Sledeći slobodan korak: **1443**.
+Krajnji korisnik: nema više pogađanja zašto kućica neće da se štiklira. Prilagođavanje: saveti se gase u Prefs › Pomoć, ili se prikazuju kao običan savet bez Dijane. Srpski ugao: razlozi su prvo napisani jednostavnim srpskim, latinicom i ćirilicom. **1.0 raste za 1 č-m.** Sledeći slobodan korak: **1453**.
 
 ## Inspiracije → koraci
 

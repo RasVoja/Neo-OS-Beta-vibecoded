@@ -27,7 +27,7 @@ Vlasnik je tražio (12. decembar 2026) proveru svake srpske reči u programima i
 | 2 | Shift+Alt+Alt | **topli restart**: restartuje Neo bez BIOS-a (korak 616), pa nije reset do BIOS-a | obilazak, HELP, savet u Kitu, boot test (EN *warm restart*) |
 | 3 | Obilazak | **Obilazak** svuda (*tura*, *tutorijal* samo kao reči za pretragu) | Neo meni, naslov prozora, red u Pomoći, Dijana, TOUR redovi u Neo DOS-u, red u Prefs |
 | 4 | Čuvanje | **Sačuvaj** svuda umesto *snimi* kad se čuva (snimanje zvuka i ekrana ostaje *snimi*) | *Sačuvaj na DH0:*, *Sačuvano*, *nije sačuvan*, `RESTART (sačuvaj stanje…)`, `SACUVAJ` pored `SNIMI` u STATE i TALAS |
-| 5 | GFX PROFILE | **nedostupno**, a kad se pređe mišem, Dijana kaže šta fali da bi se koristilo | reč u Neo DOS-u; prelaz mišem je novi korak **1442** |
+| 5 | GFX PROFILE | **nedostupno**, a kad se pređe mišem, Dijana kaže šta fali da bi se koristilo | reč u Neo DOS-u; prelaz mišem je novi korak **1452** |
 | 6 | TOUCH | **Dodirnuto:** (to je radnja) | Neo DOS |
 | 7 | Dijanin lavež | **Vau!** i **Av!** na smenu | radni sto, klik na Dijanu |
 | 8 | INSTALL CHECK | **Neo nije u spisku firmvera.** | Neo DOS |

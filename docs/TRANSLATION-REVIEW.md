@@ -27,7 +27,7 @@ The owner asked (12 December 2026) for a check of every Serbian word in the prog
 | 2 | Shift+Alt+Alt | **topli restart** (warm restart): it restarts Neo without the BIOS (step 616), so it is not a reset to the BIOS | tour, HELP, Kit tip, boot test (EN *warm restart*) |
 | 3 | The tour | **Obilazak** everywhere (*tura*, *tutorijal* only as search words) | Neo menu, window title, Help line, Dijana, Neo DOS TOUR lines, Prefs row |
 | 4 | Save | **Sačuvaj** everywhere instead of *snimi* for saving (recording stays *snimi*) | *Sačuvaj na DH0:*, *Sačuvano*, *nije sačuvan*, `RESTART (sačuvaj stanje…)`, `SACUVAJ` next to `SNIMI` in STATE and TALAS |
-| 5 | GFX PROFILE | **nedostupno** (EN *unavailable*), and on hover Dijana says what is missing to use it | the word in Neo DOS; the hover is new step **1442** |
+| 5 | GFX PROFILE | **nedostupno** (EN *unavailable*), and on hover Dijana says what is missing to use it | the word in Neo DOS; the hover is new step **1452** |
 | 6 | TOUCH | **Dodirnuto:** (it is an action) | Neo DOS |
 | 7 | Dijana's bark | **Vau!** and **Av!** in turn | desk, click on Dijana |
 | 8 | INSTALL CHECK | **Neo nije u spisku firmvera.** | Neo DOS |

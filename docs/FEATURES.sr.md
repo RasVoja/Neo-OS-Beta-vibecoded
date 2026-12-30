@@ -328,7 +328,7 @@ Redosled je vlasnikov plan od 5 % do 10 % (blokovi, vidi [ROADMAP-1.0.sr.md](ROA
 - Mali omaž: Plan 9 čuvar ekrana sa letećim tanjirima na koncima, `PLAN9` u Neo DOS-u, zasluge u „O programu”. Oko 6 čovek-meseci ([PLAN9.sr.md](PLAN9.sr.md)).
 
 **Monitori i video zidovi** (dodato 28. novembra 2026)
-- **Zašto je ovo nedostupno? [1.0]** (1442, vlasnik, 30. decembar 2026): nedostupna opcija piše *nedostupno*, a kad miš stane na nju, Dijana kaže šta fali, sa linkom *Pokaži mi*; Neo DOS `WHY`. Inspirisano: balon pomoć (Apple, System 7, 1991), MUI bubble help (Amiga, 1993).
+- **Zašto je ovo nedostupno? [1.0]** (1452, vlasnik, 30. decembar 2026): nedostupna opcija piše *nedostupno*, a kad miš stane na nju, Dijana kaže šta fali, sa linkom *Pokaži mi*; Neo DOS `WHY`. Inspirisano: balon pomoć (Apple, System 7, 1991), MUI bubble help (Amiga, 1993).
 - **Profili monitora [1.0]:** „Rad”, „Bioskop”, „Prezentacija”, „Igre” čuvaju monitore, rezolucije, Traku i koji program ide na koji monitor; jedan klik za prebacivanje, a profil se ponudi (ne nameće se) kad se monitori utaknu.
 - **Video zid [1.0]:** mnogo monitora ili projektora kao jedna slika; kompozitor crta jednu veliku sliku podeljenu po ekranima, sa ispravkom okvira; kasnije i preko više NBPOS računara (Zadruga). **Prikaži na › Projektor** šalje živu kopiju samo jednog prozora. Programi mogu da zamole za monitor preko Neo Kit-a, a korisnikova pravila imaju prednost. Detalji i procene (oko 18 čovek-meseci povrh grafičkih drajvera): [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md).
 
