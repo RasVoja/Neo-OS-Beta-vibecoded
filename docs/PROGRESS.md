@@ -5625,3 +5625,16 @@ The owner asked: *"Add sound in the game and the 2.5D library"*. Details and wha
 - New crates `neo-25dgui` and `neo-3dsound` (13 tests), Arena 22's tests check the sounds and the click; desk message 52 `GAMESOUND`; Neo BASIC passes `GAMESOUND` and `ZVUKIGRE`.
 - Boot test: one boot records the sound into a WAV and checks that `GAMESOUND TEST` goes from the left to the right; BENCH times the mixer (10 mixes of all eight sounds in about 60 ms in QEMU).
 - REAL-PC-TEST 4da (12 rows). Not yet: the Room (798), the desk's spatial sound (earcons, Sonar), music, a measured HRTF (839), the game pad (1391, 1393, 1.1).
+
+## Quill opens and saves DOCX and ODT (30 December 2026, step 766, Quill's half, first part)
+
+The owner asked to put Quill's DOCX first (*"If it is not coded, make it the priority"*). Quill is Neo's own program, not LibreOffice (decision of 23 December 2026).
+
+| Step | What | Neo DOS | GUI |
+| --- | --- | --- | --- |
+| 766 | `neo-office.library`: DOCX (styles.xml for headings, also Serbian style names, numbering.xml for lists, links through the relationships) and ODT (automatic and named styles, nested lists, `text:s`) read into Markdown; Markdown written as DOCX (styles, numbering, A4) and ODT (mimetype first and stored, styles, list styles); pictures, notes, comments counted, the original kept once as `.orig.docx` | `QUILL OPEN <file.docx\|.odt>`, `QUILL VIEW`, `QUILL NEW <file.odt>`, `QUILL EXPORT … DOCX\|ODT [TO]`, `CONVERT <file.docx> TO MD\|TXT\|HTML\|ODT\|CYR\|LAT`, `CONVERT <file.md> TO DOCX\|ODT`, `OPEN <file.docx>` | Quill's window (*Markdown · DOCX*), F3 lists .docx and .odt, F4 saves as .docx or .odt, double click in the Drawer and the Room |
+
+- New crate `user/neo-office` (no allocation, 14 host tests: round trips through both formats, a Word document with Serbian style ids, a cut run, a deletion, a field and a picture, a LibreOffice document with nested spans, lists, a frame and a note). Checked by hand on this machine: files made by Pandoc and by LibreOffice read correctly; files made by Neo open in LibreOffice (converted to text) and in python-docx; Pandoc reads them back with the same headings, lists and table.
+- Boot test: two boots (CONVERT md → docx → md, docx → odt → txt; QUILL EXPORT DOCX, QUILL VIEW of a docx, QUILL NEW .odt, OPENWITH LIST); the files written in QEMU open in LibreOffice.
+- REAL-PC-TEST 4fi (10 rows; 4fe was taken by round 82). Not yet: RTF (the rest of Quill's half of 766), pictures inside Quill (they wait for Quill's own WYSIWYG view, 1433), footnotes, comments, page layout; files over 2 MB.
+

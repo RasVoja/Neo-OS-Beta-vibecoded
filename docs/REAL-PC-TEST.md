@@ -605,6 +605,25 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fi. Quill opens and saves Word and LibreOffice documents (30 December 2026, step 766, Quill's half)
+
+About 10 minutes. Bring on the stick (or put in `DH0:Documents/`) one real `.docx` from Word and one `.odt` from LibreOffice, best with headings, bold, a list, a table and a picture.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `QUILL OPEN USB0:yours.docx` (or a double click on it in the Drawer, or `OPEN USB0:yours.docx`) | Quill's window, the bottom line says *Markdown · DOCX*; headings with `#`, **bold** and lists as in Word; picture of the window please |
+| 2 | If the document has pictures or footnotes | Neo DOS says *N things (pictures, notes, comments, frames) Quill does not keep in the text; the original is kept as* `yours.orig.docx` |
+| 3 | Change a word, Ctrl+S, Esc | saved; on Windows Word opens `yours.docx` with your change, the headings still headings, the list still a list (the pictures are in `yours.orig.docx`) |
+| 4 | The same with your `.odt` | the bottom line says *Markdown · ODT*; LibreOffice opens it after saving |
+| 5 | `CONVERT DH0:Documents/Beleska.md` | the list now also offers *DOCX a Word document* and *ODT a LibreOffice document* |
+| 6 | `CONVERT DH0:Documents/Beleska.md TO DOCX` and `… TO ODT` | *Converted: DH0:Documents/Beleska.docx* and `.odt`; both open in Word and LibreOffice on Windows, in Serbian letters (č, ć, ž, š, đ and Cyrillic) |
+| 7 | `CONVERT USB0:yours.docx TO MD`, then `TYPE USB0:yours.md` | the text as Markdown |
+| 8 | `QUILL EXPORT DH0:Documents/Beleska.md DOCX TO USB0:test.docx` | *Quill, export: … → USB0:test.docx (docx)*; open it on Windows |
+| 9 | In Quill's window F3 (*Open*) | `.docx` and `.odt` files are in the box too |
+| 10 | `QUILL NEW DH0:Documents/nov.odt`, then `QUILL OPEN DH0:Documents/nov.odt` | a small sample document opens in the window |
+
+Same as a list: 1) a Word document in Quill; 2) pictures counted, original kept; 3) saved, Word opens it; 4) the same with ODT; 5) CONVERT lists DOCX and ODT; 6) a note to DOCX and ODT; 7) DOCX to MD; 8) QUILL EXPORT DOCX; 9) F3 shows docx and odt; 10) QUILL NEW .odt.
+
 ## 4fh. Sound fonts and the clicks you feel (30 December 2026, round 85)
 
 About 4 minutes, with the speakers on (line out).

@@ -143,6 +143,7 @@ mod morphos;
 mod neofilm;
 mod nettools;
 mod notes;
+mod office;
 mod offline;
 mod pointer;
 mod prefs;

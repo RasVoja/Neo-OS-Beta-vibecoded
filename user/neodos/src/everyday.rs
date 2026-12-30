@@ -690,9 +690,12 @@ pub fn query(shell: &Shell, arg: &str) {
 // ---------------------------------------------------- OPEN, OPENWITH
 
 /// Each type's program: extension, the command (the file goes after).
-const OPEN_WITH: [(&str, &str); 20] = [
+const OPEN_WITH: [(&str, &str); 22] = [
     ("txt", "type"),
     ("md", "type"),
+    // Step 766: Word and LibreOffice documents open in Quill's window.
+    ("docx", "quill open"),
+    ("odt", "quill open"),
     ("csv", "table"),
     ("tsv", "table"),
     ("xlsx", "sheet"),

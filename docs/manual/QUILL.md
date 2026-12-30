@@ -2,7 +2,7 @@
 
 [Srpski](QUILL.sr.md)
 
-Quill is the writing program: plain text (`.txt`), Markdown (`.md`) and HTML (`.html`). The mode comes from the file's name. Easy on top: a window to write in. Power underneath: the same file from Neo DOS, its mode, its exports.
+Quill is the writing program: plain text (`.txt`), Markdown (`.md`) and HTML (`.html`), and it opens and saves Word (`.docx`) and LibreOffice (`.odt`) documents by itself (step 766). The mode comes from the file's name. Easy on top: a window to write in. Power underneath: the same file from Neo DOS, its mode, its exports.
 
 In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the short help is F1 in the window or `HELP QUILL`.
 
@@ -15,6 +15,8 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 | Move | Arrows, Home, End; the mouse wheel scrolls |
 | See Markdown without marks | On every line except the cursor's the marks are hidden: headings in colour and underlined, items with a bullet, quotes with a bar, **bold** and links in the accent colour |
 | Save | Ctrl+S, or Esc, which saves the changes and closes the window |
+| Open a Word or LibreOffice document | Double click it, `OPEN letter.docx`, or `QUILL OPEN letter.docx` (also `.odt`). It opens as Markdown; Ctrl+S saves it back as the same kind of file, which Word and LibreOffice open |
+| Make a Word or LibreOffice file from a note | `QUILL EXPORT note.md DOCX` (or `ODT`), or `CONVERT note.md TO DOCX`; in the window F4 (*As…*) with a name ending in `.docx` or `.odt` |
 | Make a PDF, an e-book or a web page | `QUILL EXPORT letter.md PDF` (or `EPUB`, `HTML`); the PDF is A4, ready to print |
 | Write quickly without a name | `QUILL WRITE <text>`: kept in `DH0:Documents/`, named from the first line |
 | An official letter, a mail, a map link | `QUILL LETTER`, `QUILL MAIL … TO …`, `QUILL MAP <file> "<place>"` |
@@ -27,13 +29,15 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 | `QUILL NEW <file>` | a new empty document |
 | `QUILL VIEW <file>` | Markdown shown in Neo DOS |
 | `QUILL MODE <file> TEXT\|MARKDOWN\|HTML` | the document in another mode (a new file beside it) |
-| `QUILL EXPORT <file> HTML\|EPUB\|PDF [TO <out>]` | the three exports |
+| `QUILL EXPORT <file> HTML\|EPUB\|PDF\|DOCX\|ODT [TO <out>]` | the exports |
+| `CONVERT <file.docx\|file.odt> TO MD\|TXT\|HTML\|DOCX\|ODT\|CYR\|LAT` | a Word or LibreOffice document into another kind (`CONVERT <file>` lists them) |
+| `CONVERT <file.md> TO DOCX\|ODT` | a note as a Word or LibreOffice document |
 | `QUILL LETTER`, `MAIL`, `MAP`, `WRITE` | letter, `.eml`, map link, quick writing |
 | Arrows, Home, End | the cursor |
 | Backspace | deletes the letter before the cursor |
 | Ctrl+S / Esc | saves / saves and closes |
 | The buttons on top | Open, Save (lit while there is something to save), As…, B, Link, Symbol, Find, Export, Undo, Redo, ?: each does what its key does, so Quill works with the mouse alone |
-| F3 or *Open* | the documents of the file's folder (.md, .txt, .html) in a box; a click or Enter opens one in the same window (the one open now is saved first), Esc cancels |
+| F3 or *Open* | the documents of the file's folder (.md, .txt, .html, .docx, .odt) in a box; a click or Enter opens one in the same window (the one open now is saved first), Esc cancels |
 | F4 or *As…* | a name to type (offered: the name with *-copy*); Enter saves the text there (no dot gets `.md`) and goes on in the new file; the old file stays as it was |
 | F1 | the keys, in a box in the window; any key closes it |
 | Shift+arrows, Ctrl+A | select, select all (typing replaces the selection) |
@@ -56,7 +60,9 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 | `-` or `*`, `>` | list item, quote |
 | `**bold**`, `[text](address)` | bold, link |
 
-Limits now: one document up to 46 KiB in the window; the window waits like a dialog (Neo DOS goes on after it closes).
+**Word and LibreOffice documents.** Quill reads and writes them itself, in Rust (`neo-office.library`), with no LibreOffice inside. What it keeps: headings (also from styles named in Serbian, such as *Naslov 1*), paragraphs, line breaks, tabs, **bold**, *italic*, monospace, links, bullet and numbered lists with levels, quotes and tables. What it does not keep in the text: pictures, footnotes, comments, text boxes, page layout, fonts and colours. When a document has such things, Quill says how many when it opens and keeps the original beside it, once, as `<name>.orig.docx` (or `.orig.odt`), so saving never loses a picture for good. Tracked deletions are left out, insertions kept. Quill writes A4 pages with 2.5 cm margins, Serbian (Latin) as the language. Inspired by: PageBasics (BasicWorks, MorphOS 3.21, 2026), Pandoc's DOCX and ODT readers (John MacFarlane, 2006), Amiga datatypes (1992). For the full office with pictures and page layout: LibreOffice in the Linux box (steps 1026, 1090, 1338).
+
+Limits now: one document up to 46 KiB of text in the window, a Word or LibreOffice file up to 2 MB; RTF comes next; the window waits like a dialog (Neo DOS goes on after it closes).
 
 ## Lesson
 
