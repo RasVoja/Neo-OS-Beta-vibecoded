@@ -545,7 +545,7 @@ Sledeći slobodan korak: **1001**.
 | Promena jezika uživo u svakom otvorenom prozoru (korak 1029) | 1.5, najkasnije 2.0 |
 | Neo Studio, Cut, Broadcast (P2), strim kroz više Neo računara u kući (korak 1030) | 1.5 |
 | Neo Oživi za stare x86 i ARM računare (korak 1031) | 1.5 |
-| ReactOS kutija (eksperimentalno, korak 1032) | 2.0 |
+| NT kutija: ReactOS i LiberNT (eksperimentalno, koraci 1032 i 1451) | 2.0 |
 | NBPOS na telefonima (eksperimentalno, korak 1033) | 2.0 |
 | Izvoz iz Neo Studija za Android i iOS (korak 1034) | 2.0 |
 | **Steam u Linux kutiji** (stavka u meniju: korak 1036), korisnik ga instalira sam (vlasnik, 10. decembar 2026): Valve-ova licenca ne dozvoljava da Steam isporučimo na ISO-u, pa stavka menija (Neo meni › Igre › Nabavi Steam, pull-down Arkada › Nabavi Steam) samo preuzme Valve-ov instaler; igre rade kroz Proton; prvo treba GPU podrška iz koraka 333 do 336 i 634. *Inspirisano: Valve Steam za Linux (2013), Proton (Valve, 2018).* | novo, posle koraka 634 |
@@ -1125,7 +1125,7 @@ Vlasnik je 23. decembra 2026, posle provere u [ADDITIONS-MAPPING.sr.md](ADDITION
 | 1029 | **Promena jezika uživo** u svakom otvorenom prozoru | AmigaOS 3.x locale prefs (1992) | 4 č-m | planirano |
 | 1030 | **Neo Studio, Cut, Broadcast** (P2) i strim preko više Neo računara kod kuće | OBS (2012), NewTek Video Toaster (Amiga, 1990) | 30 č-m | planirano |
 | 1031 | **Neo Oživi** za stare x86 i ARM računare | Amithlon (2002), antiX (2007) | 7,5 č-m | planirano |
-| 1032 | **ReactOS kutija** (eksperimentalno) | ReactOS (1998) | 7,5 č-m | planirano |
+| 1032 | **ReactOS kutija** (eksperimentalno), od 30. decembra 2026 **NT kutija** sa ReactOS-om i LiberNT-om (1451) | ReactOS (1998); LiberNT (2026) | 7,5 č-m (+1,5 u 1451) | planirano |
 | 1033 | **NBPOS na telefonima** (eksperimentalno) | postmarketOS (2017) | 22,5 č-m | planirano |
 | 1034 | **Izvoz iz Neo Studija za Android i iOS** | Godot izvoz (2014) | 15 č-m | planirano |
 | 1035 | **Gecko i Chromium pored WebKit-a** u Putniku, tim redom | Lunascape, tri motora (Windows, 2008) | 11,5 č-m | planirano |
@@ -2000,6 +2000,8 @@ Inspirisano: futuristički HUD kompleti za interfejs (Figma zajednica, 2024) i e
 
 **Dodato 26. decembra 2026 (koraci 1436 do 1441, setovi ikona po temama, [ICON-SETS.sr.md](ICON-SETS.sr.md)):** 1.0 raste za **11,5 č-m** (1436 do 1439, sa svih 33 izgleda i uređivačem), a 1.1 za **3,5 č-m** (1440, 1441). Sledeći slobodan korak 1442.
 
+**Dodato 30. decembra 2026 (koraci 1442 do 1451, pouke iz LumaOS-a i LiberNT-a, [LUMA-LIBERNT.sr.md](LUMA-LIBERNT.sr.md)):** 1.0 raste za **5 č-m** (1442 do 1444), 1.1 za **11,5 č-m** (1445 do 1448), 1.2 za **10,5 č-m** (1449 do 1451, sa NT kutijom koja proširuje 1032). Sledeći slobodan korak 1452.
+
 | Korak | Krajnji korisnik | Napredni korisnik | Inspirisano | Verzija | Veličina |
 | --- | --- | --- | --- | --- | --- |
 | 1434 | **Tutorijali u prozoru** (novo): Pomoć › *Tutorijali* nabraja sve lekcije po programima; lekcija se otvara kao kartica pored programa sa onim što treba uraditi, dugmetom *Proveri* (ista provera kao `UCI … PROVERI`), *Ponovo* i *Dalje*; završene lekcije dobijaju kvačicu; F1 pomoć i poglavlje uputstva svakog programa završavaju se sa *Tutorijal: Pomoć › Tutorijali › <program>* | iste lekcije i provere kao u Neo DOS-u, jedan tekst za oba (SR i EN); `LEARN` ih nabraja, `LEARN <program> WINDOW` otvara karticu; nov program dodaje svoju lekciju na spisak u svojoj rundi (pravilo na vrhu) | Apple Guide trenerske oznake (System 7.5, 1994), AmigaGuide (1992), Windows 95 obilazak dobrodošlice (1995) | 1.0, blok 11 (pomoć 733/734) | 2 č-m |
@@ -2039,12 +2041,32 @@ Vlasnik (26. decembar 2026): *„Da li mogu da se urade iconsetovi slično Magic
 
 Krajnji korisnik: izabere izgled i ikone same prate. Prilagođavanje: mešanje setova, svoj paket, uređivač. Srpski ugao: set Galaksija 83 i set Ја волим Србију, imena ikona na latinici i ćirilici, ikona fonta pokazuje *Жж*. **1.0 raste za 11,5 č-m, 1.1 za 3,5 č-m.** Sledeći slobodan korak: **1442**.
 
+## Pouke iz LumaOS-a i LiberNT-a (koraci 1442 do 1451, 30. decembar 2026)
+
+Vlasnik (27. decembar 2026): *„Šta možemo da naučimo od LumaOS i LiberNT os-a kao zamene za ReactOS (ograničena Windows box kompatibilnost?)”*, pa (30. decembar 2026) *„Da, saglasan, upiši i zatvori”*. Istraživanje, licence i šta nije za Neo: [LUMA-LIBERNT.sr.md](LUMA-LIBERNT.sr.md). LiberNT ne zamenjuje ReactOS nego ide pored njega; za prave Windows programe glavni put ostaje Wine u Linux kutiji.
+
+| Korak | Šta | Gde i kako | Inspired by | Verzija | Oko |
+| --- | --- | --- | --- | --- | --- |
+| 1442 | **Ne snimaj ovaj prozor**: prozor sa lozinkom, kontrolama snimača, telepromterom ili privatnom porukom ostaje na ekranu, a u snimku i na deljenom ekranu vidi se ono iza njega; njegovi dijalozi i meniji idu sa njim; snimak samog tog prozora ga i dalje prikazuje | meni prozora › *Ne snimaj ovaj prozor* (lampica u naslovu), Prefs › Privatnost › *Polja za lozinku se nikad ne snimaju* (uključeno); `GRAB HIDE`, `GRAB SHOW`, uz Win+Shift+P/R (898) | macOS `NSWindow.sharingType` (Apple, 2010-te); Windows `WDA_EXCLUDEFROMCAPTURE` (Microsoft, 2020); LumaOS ADR-053 (SimplyLuma, 2026) | 1.0 | 1,5 č-m |
+| 1443 | **Jedan meni za ceo sistem**: desni klik na stolu, meni prozora, meni ikone na Traci, iseci-zalepi u tekstu i meniji u programima crtaju se iz jednog ugovora u neo-ui.library (razmaci, prečice, štiklirano, podmeni, opasna komanda crvenom); program dobija sve to samo time što koristi meni iz biblioteke; CI proverava da nijedan meni ne odstupa | neo-ui.library, Prefs › Izgled › Meniji (veličina, razmak, ikone u meniju da ili ne), tema menja izgled menija svuda odjednom; `MENU CHECK` | Amiga Intuition meniji (Commodore, 1985); Mac Menu Manager (Apple, 1984); LumaOS ugovor za meni (SimplyLuma, 2026) | 1.0 | 2 č-m |
+| 1444 | **Samoprovera svakog Neo programa**: `<program> /SELFTEST` pokreće testove ugrađene u program (samo u test buildu), izlazni kod je broj grešaka; Testerski sto (691) ih pokreće sve jednim dugmetom i pokazuje zeleno i crveno | Pomoć › Testiranje › *Proveri sve programe*; `SELFTEST ALL`, `SELFTEST QUILL` | LiberNT `/selftest` (LiberNT, 2026); Amiga `Version` i `TestFile` alati (1985) | 1.0 | 1,5 č-m |
+| 1445 | **Zapečaćeni paketi u Riznici**: paket koji ulazi duboko u sistem (drajver, izgled, kutija, biblioteka) prijavljuje sve što menja (fajlove u LIBS:, DEVS:, FONTS:, servise, podešavanja); ništa se ne kopira u osnovu; *Ukloni* briše tačno to i ništa ne ostaje razbacano; dva paketa se slažu bez sudara | Riznica › paket › *Šta ovaj paket menja* (običnim rečima), *Ukloni bez ostatka*; Stanje sistema (884) pokazuje pakete po generaciji; `PACKAGE SHOW`, `PACKAGE REMOVE` | NixOS generacije (2003); systemd-sysext (2021); LumaOS Mods ADR-064 (SimplyLuma, 2026); Amiga Installer log (1992) | 1.1 | 4 č-m |
+| 1446 | **Deljeni klipbord među svojim Neo uređajima**: kopiraš na jednom, zalepiš na drugom; samo tvoji uređaji u kućnoj mreži, bez naloga i bez oblaka; jedna kopija, ističe za 2 minuta; lozinke i tajna polja se nikad ne šalju | Prefs › Uređaji › *Deljeni klipbord* (isključeno dok ne uključiš), lampica na Traci kad je kopija stigla; `CLIP SHARE ON`, `CLIP SHARE OFF` | Apple Universal Clipboard (2016); KDE Connect (2013); LumaOS ADR-062 (SimplyLuma, 2026) | 1.1 | 2,5 č-m |
+| 1447 | **Štednja u pozadini na bateriji**: kad je laptop na bateriji, programi koje ne vidiš (pokriveni ili umanjeni) dobijaju manje procesora; program ispred nikad ne usporava; muzika i snimanje se ne diraju | Prefs › Energija › *Štedi u pozadini na bateriji*, po programu *Nikad ne usporavaj*; budžet po programu (Sculpt koraci); `ENERGY BACKGROUND` | Android Doze (Google, 2015); macOS App Nap (Apple, 2013); Luma Energy (SimplyLuma, 2026) | 1.1 | 2 č-m |
+| 1448 | **Srpski upstream za NT i Lumu**: srpski prevod (ćirilica i latinica) za LiberNT i ReactOS (danas oko 9 resursa) i za Lumine gettext kataloge (danas samo pl i pt_BR), kroz upstream pravilo (787, 788); isti prevod koristi NT kutija (1451) | Pomoć › O Neu › *Šta smo dali drugima*; docs/UPSTREAM | ReactOS prevodi (1998); GNU gettext (1995); Weblate (2012) | 1.1 | 3 č-m |
+| 1449 | **Nastavi na drugom svom Neu**: zatvoriš jedan računar, otvoriš drugi i dobiješ iste programe, prozore na istim mestima, isti redosled i nesnimljen tekst; jedno pitanje *Nastavi sa <ime računara>?*; samo kućna mreža ili kabl, bez naloga | snimanje stanja (697 do 699), Prefs › Uređaji › *Nastavi na drugom Neu*; `CONTINUE FROM` | Apple Handoff (2014); Windows *Restart apps* (Microsoft, 2017); LumaOS Continue ADR-055 (SimplyLuma, 2026) | 1.2 | 5 č-m |
+| 1450 | **Jedan miš i tastatura za više računara**: pređeš mišem preko ivice ekrana i radiš na drugom Neu ili Linux računaru; klipbord prelazi uz 1446; na Rust biblioteci reis (MIT, ei/eis protokol) | Prefs › Uređaji › *Miš i tastatura preko ivice*, raspored ekrana prevlačenjem; `GLIDE ON` | Synergy (2001); Barrier (2018); Logitech Flow (2017); LumaOS Glide ADR-063 (SimplyLuma, 2026) | 1.2 | 4 č-m |
+| 1451 | **NT kutija sa dva gosta** (proširuje 1032): ReactOS (klasičan, 32-bit) i LiberNT (64-bit, UEFI, eksperimentalno) u QEMU/KVM, izbor u meniju; dugme *Pokreni Windows program* bira Wine u Linux kutiji kad program tamo radi (to je glavni put), a NT kutiju samo za ostalo (redom Wine → ReactOS za stare 32-bit → LiberNT za 64-bit, pamti šta je radilo; prednosti i mane u [LUMA-LIBERNT.sr.md](LUMA-LIBERNT.sr.md)); ime i logo LiberNT-a ostaju njihovi, nikad izmenjen build pod tim imenom | Arkada/Gosti › *NT kutija*, desni klik na `.exe` › *Pokreni Windows program*; `GUEST NT REACTOS`, `GUEST NT LIBERNT` | ReactOS (1998); LiberNT (2026); Wine (1993) | 1.2 | +1,5 č-m na 1032 |
+
+Krajnji korisnik: prozor koji se ne snima, isti meniji svuda, *Pokreni Windows program* jednim klikom, kopiraj ovde i zalepi tamo. Prilagođavanje: prekidači u Prefs za svaku od tih stvari, veličina i izgled menija, šta se štedi na bateriji. Srpski ugao: srpski prevod za LiberNT, ReactOS i Lumu (1448), *NT kutija* opisana kao „Prozori od juče i od sutra”. **1.0 raste za 5 č-m (1442 do 1444), 1.1 za 11,5 č-m (1445 do 1448), 1.2 za 10,5 č-m (1449 do 1451).** Sledeći slobodan korak: **1452**.
+
 ## Inspiracije → koraci
 
 Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori označeni sa „treba proveriti” na tematskim stranama ostaju takvi i ovde.
 
 | Izvor | Platforma | Godina | Koraci | Grupa |
 | --- | --- | --- | --- | --- |
+| LumaOS (prozor koji se ne snima, ugovor za meni, Mods, Continue, deljeni klipbord, Glide, Energy), LiberNT (`/selftest`, NT 64-bit), ReactOS, Wine, Synergy, Apple Handoff | Linux, NT, macOS, Windows | 1993 do 2026 | 1442 do 1451 | 1.0, 1.1, 1.2 |
 | FilmCraft i PhotoCraft (ArtCraft), Kdenlive, GIMP, MovieShop i ImageFX (za proveru) | Linux, Windows, macOS, Amiga | 1990-e do 2026 | 1324 do 1326 | 1.3 |
 | BOOPSI, Exec biblioteke, MUI, ReAction, Zune, Genode deljene biblioteke, FreeMiNT `U:`, Plan 9 `/proc`, sysbench, SysInfo; predlozi: LibreOffice, unoserver, Pandoc, Audacity, libbluray BD-J, UserMenus, VisualPrefs, v86 | Amiga, Atari, Genode, Linux, veb | 1985 do 2020-te | 1327 do 1342 | 2, 5, 6 (1.0 do 1.3) |
 | Sente (Bento, Games, Flit, Ditty, Kino, Maps, Telly, Cally, Boffin, Spotty, Markdown), iptv-org, radio-browser.info, Ladybird, Lutris | Haiku, air/OS, veb, Linux | 2009 do 2026 | 1344 do 1352 | 2, 5, 6 (1.0 do 1.2) |

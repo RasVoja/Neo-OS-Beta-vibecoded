@@ -545,7 +545,7 @@ Next free step: **1001**.
 | Live language switching of every open window (step 1029) | 1.5, 2.0 at the latest |
 | Neo Studio, Cut, Broadcast (P2), stream across several Neo computers at home (step 1030) | 1.5 |
 | Neo Revive for old x86 and ARM computers (step 1031) | 1.5 |
-| ReactOS box (experimental, step 1032) | 2.0 |
+| NT box: ReactOS and LiberNT (experimental, steps 1032 and 1451) | 2.0 |
 | NBPOS on phones (experimental, step 1033) | 2.0 |
 | Export from Neo Studio to Android and iOS (step 1034) | 2.0 |
 | **Steam in the Linux box** (menu entry: step 1036), the user installs it on their own (the owner, 10 December 2026): Valve's licence does not allow us to ship Steam on the ISO, so a menu entry (Neo menu › Games › Get Steam, pull-down Arkada › Get Steam) only fetches Valve's own installer; games run through Proton; needs the GPU support of steps 333 to 336 and 634 first. *Inspired by: Valve Steam for Linux (2013), Proton (Valve, 2018).* | new, after step 634 |
@@ -1125,7 +1125,7 @@ The owner asked on 23 December 2026, after the check in [ADDITIONS-MAPPING.md](A
 | 1029 | **Live language switching** of every open window | AmigaOS 3.x locale prefs (1992) | 4 pm | planned |
 | 1030 | **Neo Studio, Cut, Broadcast** (P2) and streaming across several Neo computers at home | OBS (2012), NewTek Video Toaster (Amiga, 1990) | 30 pm | planned |
 | 1031 | **Neo Revive** for old x86 and ARM computers | Amithlon (2002), antiX (2007) | 7.5 pm | planned |
-| 1032 | **ReactOS box** (experimental) | ReactOS (1998) | 7.5 pm | planned |
+| 1032 | **ReactOS box** (experimental), since 30 December 2026 the **NT box** with ReactOS and LiberNT (1451) | ReactOS (1998); LiberNT (2026) | 7.5 pm (+1.5 in 1451) | planned |
 | 1033 | **NBPOS on phones** (experimental) | postmarketOS (2017) | 22.5 pm | planned |
 | 1034 | **Export from Neo Studio to Android and iOS** | Godot export (2014) | 15 pm | planned |
 | 1035 | **Gecko and Chromium next to WebKit** in Voyager, in that order | Lunascape, three engines (Windows, 2008) | 11.5 pm | planned |
@@ -2000,6 +2000,8 @@ Inspired by: the futuristic HUD interface kits (Figma community, 2024) and the f
 
 **Added on 26 December 2026 (steps 1436 to 1441, icon sets by theme, [ICON-SETS.md](ICON-SETS.md)):** 1.0 grows by **11.5 pm** (1436 to 1439, with all 33 looks and the editor), and 1.1 by **3.5 pm** (1440, 1441). Next free step 1442.
 
+**Added on 30 December 2026 (steps 1442 to 1451, lessons from LumaOS and LiberNT, [LUMA-LIBERNT.md](LUMA-LIBERNT.md)):** 1.0 grows by **5 pm** (1442 to 1444), 1.1 by **11.5 pm** (1445 to 1448), 1.2 by **10.5 pm** (1449 to 1451, with the NT box extending 1032). Next free step 1452.
+
 | Step | End user | Power user | Inspired by | Version | Size |
 | --- | --- | --- | --- | --- | --- |
 | 1434 | **Tutorials in a window** (new): Help › *Tutorials* lists every lesson by program; a lesson opens as a card beside the program with what to do, a *Check* button (the same check as `LEARN … CHECK`), *Again* and *Next*; done lessons get a tick; every program's F1 help and manual chapter end with *Tutorial: Help › Tutorials › <program>* | the same lessons and checks as the Neo DOS ones, one text for both (SR and EN); `LEARN` lists them, `LEARN <program> WINDOW` opens the card; a new program adds its lesson to the list in its own round (the rule at the top) | Apple Guide coach marks (System 7.5, 1994), AmigaGuide (1992), the Windows 95 Welcome tour (1995) | 1.0, block 11 (help 733/734) | 2 pm |
@@ -2039,12 +2041,32 @@ The owner (26 December 2026): *"Can we make icon sets like MagicWB/NewIcons on t
 
 End user: picks a look and the icons follow. Customisation: mixing sets, your own pack, the editor. Serbian angle: the Galaksija 83 and Ја волим Србију sets, icon names in Latin and Cyrillic, the font icon shows *Жж*. **1.0 grows by 11.5 pm, 1.1 by 3.5 pm.** Next free step: **1442**.
 
+## Lessons from LumaOS and LiberNT (steps 1442 to 1451, 30 December 2026)
+
+Owner (27 December 2026): *"What can we learn from LumaOS, and LiberNT as a replacement for ReactOS (limited Windows box compatibility?)"*, then (30 December 2026) *"Yes, agreed, write it in and close"*. Research, licences and what is not for Neo: [LUMA-LIBERNT.md](LUMA-LIBERNT.md). LiberNT does not replace ReactOS but goes next to it; for real Windows programs the main path stays Wine in the Linux box.
+
+| Step | What | Where and how | Inspired by | Version | About |
+| --- | --- | --- | --- | --- | --- |
+| 1442 | **Don't record this window**: a window with a password, recorder controls, a teleprompter or a private message stays on the screen, while recordings and shared screens show what is behind it; its dialogs and menus go with it; a recording of that window alone still shows it | window menu › *Don't record this window* (a lamp in the title), Prefs › Privacy › *Password fields are never recorded* (on); `GRAB HIDE`, `GRAB SHOW`, with Win+Shift+P/R (898) | macOS `NSWindow.sharingType` (Apple, 2010s); Windows `WDA_EXCLUDEFROMCAPTURE` (Microsoft, 2020); LumaOS ADR-053 (SimplyLuma, 2026) | 1.0 | 1.5 pm |
+| 1443 | **One menu for the whole system**: right-click on the desk, the window menu, the Bar icon menu, cut and paste in text and in-program menus are all drawn from one contract in neo-ui.library (spacing, shortcuts, check marks, submenus, a dangerous command in red); a program gets all of it just by using the library's menu; CI checks that no menu differs | neo-ui.library, Prefs › Look › Menus (size, spacing, icons in menus yes or no), a theme changes every menu at once; `MENU CHECK` | Amiga Intuition menus (Commodore, 1985); Mac Menu Manager (Apple, 1984); LumaOS menu contract (SimplyLuma, 2026) | 1.0 | 2 pm |
+| 1444 | **Self-test in every Neo program**: `<program> /SELFTEST` runs the tests built into the program (test builds only), the exit code is the number of failures; the Tester's desk (691) runs them all with one button and shows green and red | Help › Testing › *Check all programs*; `SELFTEST ALL`, `SELFTEST QUILL` | LiberNT `/selftest` (LiberNT, 2026); Amiga `Version` and `TestFile` tools (1985) | 1.0 | 1.5 pm |
+| 1445 | **Sealed packages in the Treasury**: a package that goes deep into the system (driver, look, box, library) declares everything it changes (files in LIBS:, DEVS:, FONTS:, services, settings); nothing is copied into the base; *Remove* deletes exactly that and nothing is left scattered; two packages stack without clashing | Treasury › package › *What this package changes* (in plain words), *Remove without a trace*; System state (884) shows packages by generation; `PACKAGE SHOW`, `PACKAGE REMOVE` | NixOS generations (2003); systemd-sysext (2021); LumaOS Mods ADR-064 (SimplyLuma, 2026); Amiga Installer log (1992) | 1.1 | 4 pm |
+| 1446 | **Shared clipboard between your own Neo devices**: copy on one, paste on the other; only your devices on the home network, no account and no cloud; one copy, it expires after 2 minutes; passwords and secret fields are never sent | Prefs › Devices › *Shared clipboard* (off until you turn it on), a lamp on the Bar when a copy arrives; `CLIP SHARE ON`, `CLIP SHARE OFF` | Apple Universal Clipboard (2016); KDE Connect (2013); LumaOS ADR-062 (SimplyLuma, 2026) | 1.1 | 2.5 pm |
+| 1447 | **Background saving on battery**: on battery, programs you cannot see (covered or minimised) get less CPU; the program in front never slows down; music and recording are left alone | Prefs › Energy › *Save in the background on battery*, per program *Never slow down*; per-program budget (Sculpt steps); `ENERGY BACKGROUND` | Android Doze (Google, 2015); macOS App Nap (Apple, 2013); Luma Energy (SimplyLuma, 2026) | 1.1 | 2 pm |
+| 1448 | **Serbian upstream for NT and Luma**: a Serbian translation (Cyrillic and Latin) for LiberNT and ReactOS (about 9 resources today) and for Luma's gettext catalogues (only pl and pt_BR today), through the upstream rule (787, 788); the NT box (1451) uses the same translation | Help › About Neo › *What we gave others*; docs/UPSTREAM | ReactOS translations (1998); GNU gettext (1995); Weblate (2012) | 1.1 | 3 pm |
+| 1449 | **Continue on your other Neo**: close one computer, open the other and get the same programs, windows in the same places, the same order and the unsaved text; one question, *Continue from <computer name>?*; home network or cable only, no account | state saving (697 to 699), Prefs › Devices › *Continue on another Neo*; `CONTINUE FROM` | Apple Handoff (2014); Windows *Restart apps* (Microsoft, 2017); LumaOS Continue ADR-055 (SimplyLuma, 2026) | 1.2 | 5 pm |
+| 1450 | **One mouse and keyboard for several computers**: move the pointer past the screen edge and work on another Neo or Linux computer; the clipboard follows with 1446; built on the Rust library reis (MIT, ei/eis protocol) | Prefs › Devices › *Mouse and keyboard across the edge*, screen layout by dragging; `GLIDE ON` | Synergy (2001); Barrier (2018); Logitech Flow (2017); LumaOS Glide ADR-063 (SimplyLuma, 2026) | 1.2 | 4 pm |
+| 1451 | **NT box with two guests** (extends 1032): ReactOS (classic, 32-bit) and LiberNT (64-bit, UEFI, experimental) in QEMU/KVM, chosen in the menu; the *Run Windows program* button picks Wine in the Linux box when the program runs there (that is the main path) and the NT box only for the rest (in order Wine → ReactOS for old 32-bit → LiberNT for 64-bit, remembering what worked; pros and cons in [LUMA-LIBERNT.md](LUMA-LIBERNT.md)); the LiberNT name and logo stay theirs, never a modified build under that name | Arcade/Guests › *NT box*, right-click on an `.exe` › *Run Windows program*; `GUEST NT REACTOS`, `GUEST NT LIBERNT` | ReactOS (1998); LiberNT (2026); Wine (1993) | 1.2 | +1.5 pm on 1032 |
+
+End user: a window that is never recorded, the same menus everywhere, *Run Windows program* in one click, copy here and paste there. Customisation: a switch in Prefs for each of these, menu size and look, what is saved on battery. Serbian angle: a Serbian translation for LiberNT, ReactOS and Luma (1448), the *NT box* described as "Windows from yesterday and tomorrow". **1.0 grows by 5 pm (1442 to 1444), 1.1 by 11.5 pm (1445 to 1448), 1.2 by 10.5 pm (1449 to 1451).** Next free step: **1452**.
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.
 
 | Source | Platform | Year | Steps | Group |
 | --- | --- | --- | --- | --- |
+| LumaOS (window hidden from recording, menu contract, Mods, Continue, shared clipboard, Glide, Energy), LiberNT (`/selftest`, 64-bit NT), ReactOS, Wine, Synergy, Apple Handoff | Linux, NT, macOS, Windows | 1993 to 2026 | 1442 to 1451 | 1.0, 1.1, 1.2 |
 | FilmCraft and PhotoCraft (ArtCraft), Kdenlive, GIMP, MovieShop and ImageFX (to be checked) | Linux, Windows, macOS, Amiga | 1990s to 2026 | 1324 to 1326 | 1.3 |
 | BOOPSI, Exec libraries, MUI, ReAction, Zune, Genode shared libraries, FreeMiNT `U:`, Plan 9 `/proc`, sysbench, SysInfo; proposals: LibreOffice, unoserver, Pandoc, Audacity, libbluray BD-J, UserMenus, VisualPrefs, v86 | Amiga, Atari, Genode, Linux, web | 1985 to 2020s | 1327 to 1342 | 2, 5, 6 (1.0 to 1.3) |
 | Sente (Bento, Games, Flit, Ditty, Kino, Maps, Telly, Cally, Boffin, Spotty, Markdown), iptv-org, radio-browser.info, Ladybird, Lutris | Haiku, air/OS, web, Linux | 2009 to 2026 | 1344 to 1352 | 2, 5, 6 (1.0 to 1.2) |
