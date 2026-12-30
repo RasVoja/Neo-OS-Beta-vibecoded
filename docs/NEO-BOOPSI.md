@@ -1,6 +1,6 @@
 # BOOPSI and LIBS: in Neo Boing Platinum OS: discussion and proposal
 
-11 December 2026. **Owner's decision (11 December 2026): C now, B after Genode, D for 1.1.** Written into ROADMAP-1.0 without a step number; no code changed yet.
+11 December 2026. **Owner's decision (11 December 2026): C now, B after Genode, D for 1.1.** Written into ROADMAP-1.0 as steps **1327** (C), **1328** (B) and **1329** (D) on 24 December 2026; no code changed yet.
 Read: repo `RasVoja/Neo-OS-Beta-vibecoded` at `35b664e` (S-160), `system/libs/README`, `user/neo-gfx` (Neo Kit), `fortress/src/elf.rs`, `user/neo-rt`, [LOOK-AND-KIT.md](LOOK-AND-KIT.md), the 1.1 candidates list, item 4 (Application SDK).
 
 ## 1. What Neo has today
@@ -72,9 +72,80 @@ Estimates are rough, in person-months (pm) on the roadmap's scale.
 3. **Goal for the 1.1 Application SDK: option D**, with accessibility and localisation from day one.
 4. Amiga names stay as aliases (`intuition`, `gadgetclass`, `OpenLibrary` in Neo BASIC), as already agreed for LIBS.
 
-**In the roadmap (no step number yet, it gets one when its turn comes):** "Neo BOOPSI: classes, attributes, notification and layout in Neo Kit", 1.0 group with 617-619, ~4-6 pm; and for 1.1 "neo-ui.library as a shared library + `.neoui` window description", in the Application SDK item.
+**In the roadmap (steps 1327 to 1329 since 24 December 2026):** "Neo BOOPSI: classes, attributes, notification and layout in Neo Kit", 1.0 group with 617-619, ~4-6 pm; and for 1.1 "neo-ui.library as a shared library + `.neoui` window description", in the Application SDK item.
 
 **Serbian angle:** the first example in the "My first program" track is a bus timetable: an hour slider linked to the list of departures with one line of notification, and the window grows by itself when switched to Cyrillic.
+
+## 6. What is coded (round 24, 24 December 2026)
+
+| Part | Where | End user | Power user |
+|---|---|---|---|
+| Neo BOOPSI (1327, first part) | `user/neo-ui` (neo-ui.library, alias intuition.library) | nothing to learn: programs use it | 12 public classes with Amiga aliases, 10 typed attributes, notes, layout in groups by weight, hit and click, drawing through `Paint`; 11 host tests |
+| From Neo DOS | `CLASSES` (SR `KLASE`), `UI NEW|TEXT|SET|GET|NOTIFY|CLICK|SHOW|LIST|CLEAR` | — | the object model from the command line and from Neo BASIC through `DOS`; `UI SHOW` draws the window with letters |
+| Real libraries (1328, first part) | `OPENLIBRARY <name> [<version>]` (SR `OTVORIBIBLIOTEKU`), `neo_ui::abi` | `LIBSTAT` shows what is opened | Amiga names accepted (`intuition`, `graphics`), the lowest version checked; the `extern "C"` calls `neoui_new`, `neoui_set`, `neoui_get`, `neoui_notify`, `neoui_set_text`, `neoui_version` stay the same when the shared `.library` comes with Genode |
+
+Not done yet: the desk drawing Neo BOOPSI windows (the Neo Kit window with 617 to 619), keyboard focus and Tab between objects, `NEWOBJECT` as Neo BASIC keywords (today through `DOS "UI NEW ..."`), the shared `.library` files themselves (after Genode).
+
+**My first program, the bus timetable (SDK example, not in the OS):**
+
+```
+UI NEW group
+UI NEW group IN 0
+UI SET 1 horiz 1
+UI NEW text IN 1 Sat
+UI NEW slider IN 1
+UI SET 3 max 23
+UI NEW text IN 0
+UI NOTIFY 3 value 4 value
+UI NEW button IN 0 Sada
+UI NOTIFY 5 pressed =1 3 value 12
+UI SET 3 value 14
+UI SHOW
+UI TEXT 2 Час
+UI SHOW
+```
+
+The hour slider writes its value into the text with one note; the button sets the hour to 12; with a longer Cyrillic label the window grows by itself.
+
+### Round 25: Neo BASIC and the keyboard
+
+| Part | End user | Power user |
+|---|---|---|
+| Neo BASIC words `NEWOBJECT(class$[, parent])`, `SETATTR id, attr$, value`, `GETATTR(id, attr$)`, `NOTIFY src, attr$, [when,] dst, attr$[, value]` | — | a program makes the same objects as `UI` (and `DOS "UI SHOW"` draws them); a text goes in with `SETATTR id, "text", t$` |
+| The keyboard: Tab, Shift+Tab, arrows, Space | Tab moves between buttons and sliders, Space presses | `UI KEY TAB|BACKTAB|LEFT|RIGHT|UP|DOWN|SPACE` (SR `UI TASTER ... NAZAD|LEVO|DESNO|GORE|DOLE|RAZMAK`); a slider moves by one, Up and Down by a tenth; the object with the focus is drawn `<--->` |
+| One call for scripts | — | `Ui::call(op, numbers, words)`, the numbers `CALL_NEW` to `CALL_TEXT`, which Neo BASIC's `Host::ui` passes on |
+
+The bus timetable in Neo BASIC:
+
+```
+g = NEWOBJECT("group")
+s = NEWOBJECT("slider", g)
+t = NEWOBJECT("text", g)
+b = NEWOBJECT("button", g)
+SETATTR s, "max", 23
+SETATTR b, "text", "Sada"
+NOTIFY s, "value", t, "value"
+NOTIFY b, "pressed", 1, s, "value", 12
+DOS "UI SHOW"
+```
+
+### Round 26: more from MUI 4 and MUI 5 (617 to 619, K33 to K39)
+
+| K | What | End user | Power user |
+|---|---|---|---|
+| K33, K40 | List rows: edit in place, add, remove, move, sort | a list sorts in Serbian order (č after c, đ after d; Cyrillic in azbuka order) and shows the sort arrow | `Ui::set_row`, `add_row`, `remove_row`, `move_row`, `sort_rows`; `UI ROW|ADD|REMOVE|MOVE|SORT` (SR `UI RED|DODAJ|UKLONI|POMERI|SLOŽI`) |
+| K34 | Tabs: add, close, move | the chosen card moves with its tab | the same row calls on tabs |
+| K35 | Lamp | a shape for every state, never colour alone: `( )` off, `(*)` on, `(~)` waiting, `(!)` error | `state` 0 to 3 |
+| K36 | Link | shows its address before it opens in Voyager | text `label|address`, `Ui::link_address`, Space or a click presses it |
+| K38 | Background work | the bar shows how far it is, `40 %` | `process` class, `value` from `min` to `max` |
+| K39 | Colour picker | the colour and its hex code; arrows walk the hue, Up and Down the brightness | `colour`, `to_hsv`, `from_hsv`, `hex`; `UI COLOUR <id> #rrggbb|KILIM <n>`, `UI KILIM` (the Pirot kilim palette) |
+| 1328 | `VERSION <library>` | `VERSION intuition.library` as on the Amiga | version, Amiga name and the programs carrying it |
+
+Not done yet: drag to reorder on the desk (needs the desk's Neo BOOPSI windows), remembered column widths, K37's one About window, K40's button sets from a theme file, the eyedropper and recent colours.
+
+### Round 27: one About window (K37)
+
+`ABOUT <program>` (SR `OPROGRAMU`) builds the same About window for every program from neo-ui.library's objects: name and version (its `$VER:`), what it is based on, the licence, where authors and translators are listed, a link to its manual and an OK button. The window grows with a longer Serbian or Cyrillic line. Power user: the program's page in `progdocs.rs` is the only place to fill in.
 
 ## Inspired by
 

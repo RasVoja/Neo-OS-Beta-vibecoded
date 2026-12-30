@@ -2,7 +2,7 @@
 
 [English](EASTER-EGGS.md) · **Srpski** · 28. novembar 2026.
 
-Sistem ima smisao za humor, ali nikad ne smeta. Svaka šala ovde je mala, gasi se na jednom mestu (*Podešavanja → Lični pečat → Male šale*), nikad se ne animira na bateriji i poštuje „smanji pokrete“. Za svaku stavku piše da li je **u ISO-u danas** (Neo Boing Platinum OS Lite, pravi kod koji CI pokreće) ili **u planu**.
+Sistem ima smisao za humor, ali nikad ne smeta. Svaka šala ovde je mala, gasi se na jednom mestu (*Podešavanja → Lični pečat → Male šale*), nikad se ne animira na bateriji i poštuje „smanji pokrete“. Za svaku stavku piše da li je **u ISO-u danas** (Neo Boing Platinum OS, pravi kod koji CI pokreće) ili **u planu**.
 
 ## Sve skriveno, na jednom mestu
 
@@ -15,7 +15,7 @@ Sistem ima smisao za humor, ali nikad ne smeta. Svaka šala ovde je mala, gasi s
 | `ULLA` | marsovski tronožac iz *Rata svetova* i „No panic“ | **u ISO-u danas** |
 | `KNIGHT` | „Ni! Ni! Ni! Bring us a shrubbery.“ | **u ISO-u danas** |
 | **5 klikova** na Dijanu u HTML demou | platinasta loptica (Boing loptica) upadne i skače | u demoima danas |
-| `SILLY` u Neo DOS-u, ili Neo taster i S, I, L, L, Y | Šašavi mod: Dijanin smešni hod, Kanta kao Sveta ručna granata, odgovori u Benderovom stilu, vogonska poezija kad nešto istekne | u planu |
+| `SILLY` u Neo DOS-u, ili Win taster i S, I, L, L, Y | Šašavi mod: Dijanin smešni hod, Kanta kao Sveta ručna granata, odgovori u Benderovom stilu, vogonska poezija kad nešto istekne | u planu |
 | pad jezgra (kernel panic) | posle pravog razloga miran okvir *Software Failure* sa Guru Meditation brojem, pa: „Don't panic: something went wrong with the universe.“ | **u ISO-u danas** |
 | `GURU` u Neo DOS-u | Grim Reaper okvir za poslednji zaustavljeni program; ako ga nema: „Nothing to meditate on.“ („Nema o čemu da se meditira.“) | **u ISO-u danas** |
 
@@ -116,7 +116,9 @@ Ponekad sistem kaže nešto kao pravi haiku, 5, 7 i 5 slogova. `HAIKU` u Neo DOS
 
 ## Šašavi mod
 
-U duhu opcije *silly walk* iz nekih komičnih igara: mod u kom sistem pravi budalu od sebe, za smeh, nikad za posao. Uključuje se u *Podešavanja → Zabava → Šašavi mod*, ili tajno: ukucaj `SILLY` u Neo DOS-u, ili na stolu pritisni Neo taster pa S, I, L, L, Y. Isključuje se isto, i sam od sebe u ponoć. *U planu* (u ISO-u je danas samo `KNIGHT`).
+U duhu opcije *silly walk* iz nekih komičnih igara: mod u kom sistem pravi budalu od sebe, za smeh, nikad za posao. Uključuje se u *Podešavanja → Zabava → Šašavi mod*, ili tajno: ukucaj `SILLY` u Neo DOS-u, ili na stolu pritisni Win taster pa S, I, L, L, Y. Isključuje se isto, i sam od sebe u ponoć. *U planu* (u ISO-u je danas samo `KNIGHT`).
+
+Rečenice Šašavog moda, i rečenice koje stanari kažu kad je *Humor* uključen, dolaze iz jednog uređivog tekstualnog fajla po jeziku, fajla humora za stanare (verzija 1.2, korak 694, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)).
 
 - Dijana pređe preko ekrana smešnim hodom, visoko dižući noge.
 - Prozori se otvaraju uz kratku fanfaru (CC0 zvuk iz zvučnog paketa).
@@ -185,7 +187,7 @@ Uz uključen **Spectrum Look** ([THEMES.sr.md](THEMES.sr.md), Z9), `CLASH` u Neo
 - `HACKTHEPLANET` u Neo DOS-u: crveni „glitch” na sekund, pa *…odgovorno. Bolje pročitaj nešto iz Biblioteke.* (omaž filmu *Hakeri*, 1995).
 - Mesingana radionica: Shift-klik na zupčanik u O sistemu i svi zupčanici na ekranu se okrenu jednom, uz jedno zvonce. Anarho: ukucaj `ZINE` u O sistemu i postane zin na jednoj strani za štampu.
 - Klasične anarhističke šale (dodato 2. decembra 2026): `BAKUNIN` (velika brada i red o slobodi, 1871), `MAKHNO` (kola sa konjem i Gramofonom pod crnom zastavom, Slobodna teritorija 1918), `KROPOTKIN` (uzajamna pomoć u Meraču, i hleba za sve), `PROUDHON` (*Svojina je krađa!* … *ali tvoji fajlovi su tvoji*), `MALATESTA` (električar proverava instalaciju), `GOLDMAN` (valcer), `ANARCHY` (*Anarhija je red*, prozori se sami slože). Kratki citati koji su javno dobro, sa izvorom, bez nasilja.
-- U planu sa korakom 389; detalji u [RETROFUTURE.sr.md](RETROFUTURE.sr.md).
+- U planu sa korakom 1047; detalji u [RETROFUTURE.sr.md](RETROFUTURE.sr.md).
 
 ## Korenje egg-ovi: ONELOVE, ROOTS, DUB, SKANK, IRIE (dodato 30. novembra 2026)
 
@@ -198,6 +200,10 @@ U izgledu **Osternostalgie** ([OSTERNOSTALGIE.sr.md](OSTERNOSTALGIE.sr.md)): `RO
 ## Auto koji se gura, štafeta i radnički savet (dodato 3. decembra 2026)
 
 U izgledu **Jugonostalgija** ([YUGONOSTALGIA.sr.md](YUGONOSTALGIA.sr.md)): `GALAKSIJA` na deset sekundi pretvori ekran u Galaksiju; `GURAJ` pošalje mali auto preko stola, koji se ugasi, pa ga neko gurne i upali; `STAFETA` provede štafetu oko otvorenih prozora; `PLAVIVOZ` pošalje plavi voz dnom stola; `SAMOUPRAVA` pusti radnički savet sićušnih figura da glasa o tvojoj sledećoj komandi (uvek usvojeno); gašenje posle ponoći kaže *„Kraj programa. Laku noć.”* Bez zastava, petokrake, portreta i ratova 1990-ih. **Inspirisano:** Galaksija (Voja Antonić, 1983), Štafeta mladosti (1945 do 1987), Plavi voz (od 1959), TV kontrolne slike JRT. Deo koraka 585.
+
+## „Milioneri” za prekretnice (dodato 24. decembra 2026, korak 1020)
+
+Dijana u oblačiću kaže *„Dogodine u ovo vreme, bićemo milioneri!”* kad napredak pređe okrugao broj (5 %, 10 %…) i kad se u Neo DOS-u otkuca `MILIONERI`. Zasluga u O programu: *Mućke* (Only Fools and Horses, BBC, 1981), kratak citat sa izvorom; bez muzike, slika i likova iz serije. Vlasnik je izabrao tekst, Dijanu, oba okidača, zaslugu i jedan prekidač *Šale* (24. decembar 2026).
 
 ## Pravila za svaku šalu
 

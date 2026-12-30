@@ -1,6 +1,6 @@
 # Retrofutura: izgledi Mesingana radionica i Anarho, deljenje, Biblioteka i slogani
 
-*U planu od 30. novembra 2026. Sve na ovoj strani je **[lite]**: radi na običnim x86_64 i ARM računarima, ne treba Neo hardver, a oba izgleda su **opciona**. Podrazumevani izgled ostaje Neo Srebro. English: [RETROFUTURE.md](RETROFUTURE.md).*
+*U planu od 30. novembra 2026. Sve na ovoj strani je **[1.0]**: radi na običnim x86_64 i ARM računarima, ne treba Neo hardver, a oba izgleda su **opciona**. Podrazumevani izgled ostaje Neo Srebro. English: [RETROFUTURE.md](RETROFUTURE.md).*
 
 **Zašto** (Vojin, 29. i 30. novembar 2026): „steampunk tema bi dobro išla uz tajno poboljšane peer2peer mogućnosti, lakše deljenje fajlova među ljudima na ovoj temi i pristup anarhističkim otvorenim bibliotekama na ENGL i SRB”, uz crveno-crnu anarhističku temu; teme koje daju skinove sistemskim programima, posebno muzičkom plejeru, i po jednu vizuelizaciju u svom stilu; i najbolji futur-retro slogani i motivi pretočeni u propagandni materijal, skrivene šale (easter eggs), animacije i efekte, i opravdanje postojanja sistema na svim nivoima. Ime sistema ostaje **Neo Boing Platinum OS**; *Retrofutura* je podcelina ispod njega.
 
@@ -23,6 +23,7 @@ Slogani drugog reda, izabrani sa vlasnikove liste (30. novembar 2026), za videe,
 - *Stari šmek, nova snaga.* · *Old charm, new power.*
 - *Korak unazad za skok unapred.* · *One step back for a leap forward.*
 - *Tamo gde juče sreće sutra.* · *Where yesterday meets tomorrow.*
+- **Retro, ali spreman za budućnost.** · *Retro but future ready.* (usvojeno 16. decembra 2026. kao moto celog sistema, [FUTURE-READY.sr.md](FUTURE-READY.sr.md))
 
 Parovi logo i moto za plakate: **NEO BOING PLATINUM OS · Napred u prošlost** (glavni); **RETROFUTURA · Nadograđena nostalgija** (plakat Mesingane radionice); **RETROFUTURA · Stari šmek, nova snaga** (plakat Anarha). Dijana ostaje logo; na plakatima Mesingane radionice nosi mesingane naočare.
 
@@ -198,14 +199,14 @@ Svaka animacija poštuje *Manje pokreta* i *Manje treptanja*, a svaka šala prav
 
 | Korak | Posao |
 | --- | --- |
-| 382 | Mesingana radionica: paleta i *Noćna smena*, okviri ploča i dugmad-ventili, traka napretka kao manometar, pokazivač-zupčanik, Merač sa manometrima i Sat kao džepni sat, efekti pare i opruge, zvuci podrazumevano isključeni, slobodni fontovi, Dijanin kostim |
-| 383 | Anarho: paleta i *Neon*, naslovi u šablon-pismu, traka napretka kao signalna linija, blok-pokazivač, efekti „glitch” i linija skeniranja sa *Manje treptanja*, pozadine-zinovi, Dijanin kostim |
-| 384 | Skinovi sistemskih programa u fajlu teme (Gramofon, Sat, Kalkulator, Merač, Neo DOS, traka alata Ormara) i jedna vizuelizacija po temi u Gramofonu; prvo Parne orgulje, Piratski signal i Platinasta loptica |
-| 385 | Dodaj dalje: kartice na lokalnoj mreži (LocalSend protokol), *Dodaj dalje šifrom* (protokol Magic Wormhole), deljeni folderi (Syncthing), opciono peer-to-peer deljenje među prijateljima, uklanjanje metapodataka, kartica za deljenje |
-| 386 | Biblioteka u Listaju: OPDS katalozi, lista biblioteka koju menjaš, čuvanje van mreže po licenci, pretraga na srpskoj ćirilici i latinici |
-| 387 | Trezor i *Zaključaj i zatamni*; panel privatnosti na Stolu |
-| 388 | Košnica (razmena preko Bluetooth-a i Wi-Fi Direct-a) i Stanica (lokalni strim sa zajedničkom tablom) |
-| 389 | Režim zina u Peru, slogani na ekranu pri paljenju i u O sistemu, šale, oba izgleda u biraču tema, strane pomoći, kartice u demou i video na sledećoj prekretnici |
+| 1040 | Mesingana radionica: paleta i *Noćna smena*, okviri ploča i dugmad-ventili, traka napretka kao manometar, pokazivač-zupčanik, Merač sa manometrima i Sat kao džepni sat, efekti pare i opruge, zvuci podrazumevano isključeni, slobodni fontovi, Dijanin kostim |
+| 1041 | Anarho: paleta i *Neon*, naslovi u šablon-pismu, traka napretka kao signalna linija, blok-pokazivač, efekti „glitch” i linija skeniranja sa *Manje treptanja*, pozadine-zinovi, Dijanin kostim |
+| 1042 | Skinovi sistemskih programa u fajlu teme (Gramofon, Sat, Kalkulator, Merač, Neo DOS, traka alata Ormara) i jedna vizuelizacija po temi u Gramofonu; prvo Parne orgulje, Piratski signal i Platinasta loptica |
+| 1043 | Dodaj dalje: kartice na lokalnoj mreži (LocalSend protokol), *Dodaj dalje šifrom* (protokol Magic Wormhole), deljeni folderi (Syncthing), opciono peer-to-peer deljenje među prijateljima, uklanjanje metapodataka, kartica za deljenje |
+| 1044 | Biblioteka u Listaju: OPDS katalozi, lista biblioteka koju menjaš, čuvanje van mreže po licenci, pretraga na srpskoj ćirilici i latinici |
+| 1045 | Trezor i *Zaključaj i zatamni*; panel privatnosti na Stolu |
+| 1046 | Košnica (razmena preko Bluetooth-a i Wi-Fi Direct-a) i Stanica (lokalni strim sa zajedničkom tablom) |
+| 1047 | Režim zina u Peru, slogani na ekranu pri paljenju i u O sistemu, šale, oba izgleda u biraču tema, strane pomoći, kartice u demou i video na sledećoj prekretnici |
 
 Oko **12 čovek-meseci**: Mesingana radionica 1, Anarho 0,75, skinovi i vizuelizacije 1,5, Dodaj dalje 2, Biblioteka 1,5, Trezor i panel privatnosti 1,5, Košnica i Stanica 2,5, režim zina, šale, birač, pomoć i demo 1,25. Potrebni su koraci 222 do 224 (Neo Kit i fajl teme), Razgovor i Listaj. Bez novih programa.
 

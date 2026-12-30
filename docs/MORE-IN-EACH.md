@@ -2,7 +2,7 @@
 
 **English** · [Srpski](MORE-IN-EACH.sr.md) · Plan, 28 November 2026.
 
-**The rule** (Vojin, 28 November 2026): NBPOS grows by giving the programs it already has more to do, not by adding new programs. We do not need two browsers, but one browser can have two web engines. A cleaning tool does not need its own icon when Caretaker can have a tab for it. Every idea below follows that rule. All of it is **[lite]**: software only, on ordinary x86_64 and ARM computers.
+**The rule** (Vojin, 28 November 2026): NBPOS grows by giving the programs it already has more to do, not by adding new programs. We do not need two browsers, but one browser can have two web engines. A cleaning tool does not need its own icon when Caretaker can have a tab for it. Every idea below follows that rule. All of it is **[1.0]**: software only, on ordinary x86_64 and ARM computers.
 
 Credits are given as fairly as we can; where a detail of an original still needs checking, the line says so.
 
@@ -34,10 +34,10 @@ After step 250 ([NEO-DOS.md](NEO-DOS.md)):
 | 251 | Browser: the second engine per tab and per site, shared bookmarks, Keyring and Lock rules |
 | 252 | Arcade: FinalBurn Neo engine from Treasury, the engine chooser by game type |
 | 253 | NeoPhoto: pixel art mode (palette, grid, brushes, colour cycling, animation strip) and RAW import through LibRaw |
-| 254 | Gramophone: Production mode with synthesizer, step sequencer and the tracker (replaces the separate M4 and M5 programs) |
-| 255 | Caretaker: the Cleaning tab, with a list before anything is removed |
+| 254 | Gramophone: Production mode with synthesizer, step sequencer and the tracker (replaces the separate M4 and M5 programs); **first part coded** (round 13, 24 December 2026: `TRACKER`, REAL-PC-TEST 4ch) |
+| 255 | Caretaker: the Cleaning tab, with a list before anything is removed **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
 | 256 | DreamCatcher: Table tab, links between tables, forms, views, CSV and ODS |
-| 257 | Lock: lock a folder (fscrypt), Keyring key, recovery key |
+| 257 | Lock: lock a folder (fscrypt), Keyring key, recovery key; **first part coded** (round 13, 24 December 2026: `VAULT`, REAL-PC-TEST 4ch) |
 
 About **16 person-months**: browser engine 4, Arcade 0.5, NeoPhoto 3, Gramophone 3 (part of the earlier M4 and M5 estimate moves here), Cleaning 1, tables 3, folder lock 1.5.
 

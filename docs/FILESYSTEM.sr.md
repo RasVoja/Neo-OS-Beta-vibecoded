@@ -2,7 +2,7 @@
 
 [English](FILESYSTEM.md) · **Srpski** · Plan, 29. novembar 2026.
 
-**Gde smo danas:** Tvrđava ima blok uređaje (virtio, i NVMe na računarima, samo za čitanje osim ako je to Neo disk) i prvi fajl sistem u koji može da se piše: fajlovi se dodaju u ustar arhivu, pa je `tar` i dalje čita ([STATUS.sr.md](STATUS.sr.md)). Nativnog Neo fajl sistema još nema, ni stranih fajl sistema, ni instalera ([INSTALLER.sr.md](INSTALLER.sr.md)). Ova strana ih planira. Sve ovde je **[lite]**: samo softver, na običnim x86_64 i ARM računarima.
+**Gde smo danas:** Tvrđava ima blok uređaje (virtio, i NVMe na računarima, samo za čitanje osim ako je to Neo disk) i prvi fajl sistem u koji može da se piše: fajlovi se dodaju u ustar arhivu, pa je `tar` i dalje čita ([STATUS.sr.md](STATUS.sr.md)). Nativnog Neo fajl sistema još nema, ni stranih fajl sistema, ni instalera ([INSTALLER.sr.md](INSTALLER.sr.md)). Ova strana ih planira. Sve ovde je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima.
 
 ## Nativni Neo fajl sistem
 

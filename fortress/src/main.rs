@@ -1,6 +1,6 @@
 //! Fortress, the Neo Boing Platinum OS microkernel. Bootstrap stage.
 //!
-//! Neo Boing Platinum OS Lite is built in small steps (see docs/PROGRESS.md). On x86_64 the
+//! Neo Boing Platinum OS is built in small steps (see docs/PROGRESS.md). On x86_64 the
 //! kernel runs a scheduler and isolated user programs (start_x86_64.rs); the
 //! AArch64 port is younger and follows step by step (start_aarch64.rs).
 
@@ -11,6 +11,8 @@ extern crate alloc;
 
 #[cfg(target_arch = "x86_64")]
 mod acpi;
+#[cfg(target_arch = "x86_64")]
+mod ahci;
 mod arch;
 #[cfg(target_arch = "x86_64")]
 mod bench;
@@ -30,6 +32,8 @@ mod grab;
 #[cfg(target_arch = "x86_64")]
 mod hda;
 #[cfg(target_arch = "x86_64")]
+mod hdmiaudio;
+#[cfg(target_arch = "x86_64")]
 mod hid;
 mod mem;
 mod memvol;
@@ -44,13 +48,20 @@ mod pci;
 mod sync;
 mod syscheck;
 
+mod clip;
+mod delta;
+#[cfg(target_arch = "x86_64")]
+mod efi;
 mod elf;
+mod energy;
 mod exfat;
 mod fat;
 mod input;
+mod install;
 mod iostat;
 mod ipc;
 mod irq;
+mod lock;
 mod pointer;
 mod process;
 mod program_tests;
@@ -71,6 +82,8 @@ mod syscall;
 mod thread_tests;
 #[cfg(target_arch = "x86_64")]
 mod usb;
+#[cfg(target_arch = "x86_64")]
+mod usbaudio;
 #[cfg(target_arch = "x86_64")]
 mod usbstore;
 mod virtio_blk;
@@ -96,7 +109,7 @@ pub const COMMIT: &str = env!("NBPOS_COMMIT");
 /// What VER shows about the system: the release and the kernel.
 pub fn version_text() -> alloc::string::String {
     alloc::format!(
-        "Neo Boing Platinum OS Lite {} (test build {}, {}, {})\nKernel: Fortress {}\n",
+        "Neo Boing Platinum OS {} (test build {}, {}, {})\nKernel: Fortress {}\n",
         RELEASE,
         BUILD_DATE,
         COMMIT,
@@ -255,8 +268,8 @@ fn heap_test() -> bool {
     }
 
     let mut s = String::from("Neo");
-    s.push_str(" Lite");
-    ok &= s == "Neo Lite";
+    s.push_str(" Boing");
+    ok &= s == "Neo Boing";
     drop(s);
 
     // Everything the test took was given back, and merged again: the free
@@ -294,8 +307,27 @@ fn init_bootfs(range: Option<(u64, u64)>) {
 }
 
 /// Looks for a disk and reports it: a virtio disk, or on a PC an NVMe disk
-/// when there is no virtio one.
-fn init_disk() {
+/// when there is no virtio one. SATA disks (step 684) are found too, read
+/// only. With `neo.root=<GUID>` (an installed Neo, steps 677 and 685)
+/// DH0: is the Neo partition of the NVMe or a SATA disk.
+#[cfg_attr(not(target_arch = "x86_64"), allow(unused_variables))]
+fn init_disk(cmdline: &str) {
+    #[cfg(target_arch = "x86_64")]
+    {
+        let n = ahci::init();
+        for line in ahci::lines() {
+            kprintln!("{}", line);
+        }
+        let (controllers, drives) = ahci::seen();
+        if controllers > 0 && n == 0 {
+            kprintln!(
+                "SATA: {} AHCI controller{}, no SATA disk{}.",
+                controllers,
+                if controllers == 1 { "" } else { "s" },
+                if drives > 0 { " (a CD or DVD drive is left alone)" } else { "" }
+            );
+        }
+    }
     match virtio_blk::init() {
         Some(Ok(sectors)) => {
             kprintln!("Disk: virtio, {} sectors ({} KiB)", sectors, sectors * virtio_blk::SECTOR as u64 / 1024)
@@ -303,41 +335,71 @@ fn init_disk() {
         Some(Err(e)) => kprintln!("Disk found but not usable: {}", e),
         None => {
             #[cfg(target_arch = "x86_64")]
-            match nvme::init() {
-                Some(Ok(sectors)) => {
-                    kprintln!(
-                        "Disk: NVMe, {} sectors ({} MiB){}",
-                        sectors,
-                        sectors * nvme::SECTOR as u64 / (1024 * 1024),
-                        if nvme::blank() {
-                            ", blank disk, used as DH0:"
-                        } else if nvme::writable() {
-                            ""
-                        } else {
-                            ", read only (not a Neo disk)"
-                        }
-                    );
-                    let q = nvme::queues().len();
-                    kprintln!(
-                        "NVMe: {} I/O queue{} (one for each processor, step 298), up to {} KiB a command.",
-                        q,
-                        if q == 1 { "" } else { "s" },
-                        nvme::max_transfer() / 1024
-                    );
-                    if !nvme::writable() {
-                        virtio_blk::enable_ram_disk();
+            {
+                let nv = nvme::init();
+                match nv {
+                    Some(Ok(sectors)) => {
                         kprintln!(
-                            "DH0: is a {} MiB memory disk (the NVMe disk is left untouched).",
-                            virtio_blk::RAM_BYTES >> 20
+                            "Disk: NVMe, {} sectors ({} MiB){}",
+                            sectors,
+                            sectors * nvme::SECTOR as u64 / (1024 * 1024),
+                            if nvme::blank() {
+                                ", blank disk, used as DH0:"
+                            } else if nvme::writable() {
+                                ""
+                            } else {
+                                ", read only (not a Neo disk)"
+                            }
                         );
+                        let q = nvme::queues().len();
+                        kprintln!(
+                            "NVMe: {} I/O queue{} (one for each processor, step 298), up to {} KiB a command.",
+                            q,
+                            if q == 1 { "" } else { "s" },
+                            nvme::max_transfer() / 1024
+                        );
+                        if nvme::writable() {
+                            return;
+                        }
                     }
+                    Some(Err(e)) => kprintln!("NVMe disk found but not usable: {}", e),
+                    None => {}
+                }
+                match install::find_root(cmdline) {
+                    Some(Ok((dev, first, count, number))) => {
+                        let name = match dev {
+                            blockdev::Dev::Sata(i) => {
+                                virtio_blk::set_window_sata(i as usize, first, count);
+                                alloc::format!("SATA{}", i)
+                            }
+                            _ => {
+                                virtio_blk::set_window(first, count);
+                                alloc::string::String::from("NVMe")
+                            }
+                        };
+                        kprintln!(
+                            "DH0: is the Neo partition (partition {} of the {} disk, {} MiB); the rest of the disk stays read only.",
+                            number,
+                            name,
+                            count * nvme::SECTOR as u64 >> 20
+                        );
+                        return;
+                    }
+                    Some(Err(e)) => kprintln!("neo.root: {}.", e),
+                    None => {}
+                }
+                if matches!(nv, Some(Ok(_))) || ahci::count() > 0 {
+                    virtio_blk::enable_ram_disk();
+                    kprintln!(
+                        "DH0: is a {} MiB memory disk (the {} left untouched).",
+                        virtio_blk::RAM_BYTES >> 20,
+                        if matches!(nv, Some(Ok(_))) { "NVMe disk is" } else { "SATA disks are" }
+                    );
                     return;
                 }
-                Some(Err(e)) => {
-                    kprintln!("NVMe disk found but not usable: {}", e);
+                if nv.is_some() {
                     return;
                 }
-                None => {}
             }
             kprintln!("No disk.");
         }
@@ -383,10 +445,14 @@ fn run_shell() {
     kprintln!("Restart keys: Shift+Alt+Alt or Ctrl+Alt+Del (soft), left Shift + right Shift + Esc (hard).");
     // Neo DOS may look ports up by name, so the programs it starts can
     // find the display service and open windows.
+    // Said just before Neo DOS starts: once it runs, its banner and prompt
+    // go out on another processor, and a kernel line printed after the
+    // start can land in the middle of the prompt (the USB typing test then
+    // finds the typed text on its own line).
+    #[cfg(target_arch = "x86_64")]
+    start_x86_64::boot_time("the desk and Neo DOS start");
     match process::spawn_elf("neodos", file, caps, true) {
         Ok(id) => {
-            #[cfg(target_arch = "x86_64")]
-            start_x86_64::boot_time("the desk and Neo DOS start");
             let code = process::wait(id);
             kprintln!(
                 "Neo DOS ended (code {}), {} input interrupts.",

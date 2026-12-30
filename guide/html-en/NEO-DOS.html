@@ -35,7 +35,7 @@ MorphOS</h1>
 28 November 2026.</p>
 <p>Neo DOS is NBPOS's command line, in the spirit of AmigaDOS: whole
 words, named arguments, errors in plain language. Everything here is
-<strong>[lite]</strong>: software only, on ordinary x86_64 and ARM
+<strong>[1.0]</strong>: software only, on ordinary x86_64 and ARM
 computers.</p>
 <h2 id="in-the-iso-today">In the ISO today</h2>
 <p><code>DIR</code> with <code>*</code> and <code>?</code> patterns,
@@ -118,7 +118,7 @@ per-program folders and Time Traveller come later. <em>Inspired by:
 <p>Since step 137 (29 November 2026): <strong><code>VER</code> tells the
 system's version</strong>, for testers and for everyone:
 <code>VER</code> shows
-<code>Neo Boing Platinum OS Lite 0.1-dev (test build 2026-11-29, 4bd0ed0, x86_64)</code>
+<code>Neo Boing Platinum OS 0.1-dev (test build 2026-11-29, 4bd0ed0, x86_64)</code>
 (the release, the date and commit it was built from, the processor),
 <code>Kernel: Fortress 0.1.0</code> and Neo DOS;
 <code>VER display</code> shows one program's own version
@@ -215,6 +215,24 @@ firmware clears memory (ECC boards).
 writes <code>RAD:</code> to <code>DH0:radkeep/</code> when it ends and
 puts it back at start if <code>RAD:</code> came back empty. See <a
 href="RAD.html">RAD.md</a>. <em>Inspired by: kexec (Linux, 2005).</em></p>
+<p>Since 12 December 2026 (steps 697 to 699, 691):
+<strong><code>RESTART</code> and the three-finger salute save the state
+first</strong> (held 2 s; ENV: variables, aliases, the prompt, the
+volume, the last lines typed and the open programs go to
+<code>DH0:state/</code>, then the OS reset; the next start says
+<em>Picking up where you left off</em>).
+<strong><code>STATE</code></strong> shows the snapshots,
+<code>STATE SAVE</code> takes one now, <code>STATE FORGET</code> starts
+clean, <code>STATE AUTO &lt;minutes&gt;|OFF</code> sets the automatic
+snapshot (5 minutes by default: <em>if the power goes out, you are 5
+minutes back where you left off</em>). Shut down and <code>ENDCLI</code>
+are a clean end. The hard reset is <code>RESTART FULL</code> or left
+Shift + right Shift + Esc, in Advanced Prefs.
+<strong><code>PREFS</code></strong>, <code>PREFS ADVANCED</code>,
+<code>PREFS FIND &lt;word&gt;</code> list the settings;
+<strong><code>TESTER</code></strong> is the tester's desk. <em>Inspired
+by: Resume (Mac OS X Lion, 2011), Word AutoRecover (1997), the Amiga
+Prefs drawer (1990), Ubuntu Apport (2007).</em></p>
 <p>Since step 373 (3 December 2026): <strong>Neo DOS speaks the desk's
 language.</strong> With <code>SETENV lang sr</code> (or the Bar's
 language button, step 615) <code>HELP</code> and the everyday answers
@@ -228,6 +246,57 @@ while commands, volumes, files and keys stay as they are
 room for one language). Not yet in Serbian: the rarer messages and the
 programs' own words. <em>Inspired by: Locale and its catalogs (AmigaOS
 2.1, 1992), <code>LANG</code> in Unix shells (POSIX, 1988).</em></p>
+<p>Since steps 245 to 247 (17 December 2026): <strong>scripts the
+AmigaDOS way.</strong> <code>COPY ?</code> (any command with
+<code>?</code>) prints its template, <code>COPY FROM/A,TO/A</code>.
+Patterns know <code>#?</code>, <code>~(...)</code>, <code>[a-z]</code>,
+<code>[~a-z]</code>, <code>%</code> (nothing) and <code>'</code> (the
+next sign as itself), in neo-dos.library.
+<code>ASSIGN WORK: DH0:work/</code> makes your own name,
+<code>ASSIGN WORK: RAM: ADD</code> puts a second place under it (the
+first place where the file is wins), <code>PREPEND</code> puts it first,
+<code>DEFER</code> checks the place only when used,
+<code>ASSIGN WORK: REMOVE</code> takes it away, <code>ASSIGN SAVE</code>
+keeps them in <code>ENVARC:assigns</code> and they come back at every
+start; the system's names (<code>C:</code>, <code>LIBS:</code> ...)
+cannot be taken. In <code>EXECUTE</code> scripts:
+<code>ASK "Go on?"</code> (yes gives WARN, 5),
+<code>IF WARN|ERROR|FAIL</code>,
+<code>IF [NOT] EXISTS &lt;file&gt;</code> and
+<code>IF &lt;a&gt; = &lt;b&gt;</code> as blocks with <code>ELSE</code>
+and <code>ENDIF</code>, <code>SKIP &lt;label&gt; [BACK]</code> to
+<code>LAB &lt;label&gt;</code>, <code>FAILAT &lt;n&gt;</code> stops the
+script when a return code reaches n, <code>QUIT [&lt;rc&gt;]</code>. A
+missing file or command gives 20 (FAIL); <code>RC</code> shows the last
+code. <em>Inspired by: AmigaDOS 1.3 to 3.1 scripts, ReadArgs templates
+and ASSIGN ADD/PATH/DEFER (Commodore, 1985 to 1994).</em> Not done:
+keyword synonyms from language packs (they need the locale catalogs of
+step 863 for every command). Since step 248 (17 December 2026):
+<strong><code>CHARSETCONVERT</code></strong> turns old texts into UTF-8
+and back:
+<code>CHARSETCONVERT AUTO UTF8 DH0:staro.txt DH0:novo.txt</code> guesses
+the set (CP1250, CP1251, ISO-8859-2, ISO-8859-5, CP852, CP855, YUSCII),
+<code>CHARSETCONVERT CP1251 UTF8 &lt;file&gt;</code> shows it on the
+screen, <code>CHARSETCONVERT GUESS &lt;file&gt;</code> only guesses,
+<code>CHARSETCONVERT LIST</code> lists the sets and their names; signs
+the target set has no place for become <code>?</code> and are counted.
+The tables live in neo-locale.library (charset part, with host tests).
+<em>Inspired by: CharsetConvert (MorphOS), iconv (Unix), YUSCII (JUS
+I.B1.002, Yugoslavia, 1980s).</em> <code>CHANGETASKPRI</code> is not
+done: Neo's scheduler has no task priorities yet. Since step 250 (17
+December 2026): <strong>the clock from the network and the time
+zone.</strong> <code>NTP</code> asks pool.ntp.org (through DNS) or
+<code>NTP &lt;server&gt;</code> for the time and corrects Neo's clock
+(the PC's clock chip is left alone, so Windows keeps its own);
+<code>TZ Europe/Belgrade</code> (or <code>TZ +1</code>,
+<code>TZ UTC</code>, <code>TZ LIST</code>) keeps the zone in ENVARC:,
+and <code>DATE</code> then shows the local time too, with the EU summer
+time (CET/CEST). <code>ROUTE</code> shows the local network, the default
+gateway and DNS; <code>TRACE &lt;host&gt;</code> the routers on the way;
+<code>NSLOOKUP &lt;name&gt; [&lt;server&gt;]</code> an address.
+<em>Inspired by: SNTP (RFC 4330), SetDST and TZ (AmigaOS), route,
+traceroute and nslookup (BSD, 1980s).</em> <code>AUTOMATE</code> comes
+later.</p>
 <h2 id="planned-from-amigados">Planned: from AmigaDOS</h2>
 <p>Credits are given as fairly as we can; where a detail of an original
 still needs checking, the line says so.</p>
@@ -396,6 +465,72 @@ network stack (detail to be checked); <code>ping</code> (Mike Muuss,
 <td>Windows <code>ping</code>, <code>route</code>,
 <code>tracert</code></td>
 </tr>
+<tr class="even">
+<td>D12</td>
+<td><strong><code>HASH</code></strong></td>
+<td><code>HASH neo.iso SHA256</code> prints the sum;
+<code>HASH CHECK SHA256SUMS</code> checks every file in the list and
+says <em>good</em> or <em>changed</em> in words; a tester checks the ISO
+stick on Neo itself</td>
+<td><code>OFHash</code> (MorphOS 3.20, 2026)</td>
+<td><code>sha256sum</code> (GNU coreutils, 2002)</td>
+</tr>
+<tr class="odd">
+<td>D13</td>
+<td><strong><code>TIMEIT</code></strong></td>
+<td>Runs a command and tells how long it took</td>
+<td><code>Time</code> (MorphOS 2.3)</td>
+<td><code>time</code> (Unix, 1970s)</td>
+</tr>
+<tr class="even">
+<td>D14</td>
+<td><strong><code>NEWER</code></strong></td>
+<td><code>IF NEWER a b</code>: is one file newer, by date or by
+<code>$VER</code></td>
+<td><code>Newer</code> (MorphOS 3.6)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>D15</td>
+<td><strong><code>PATHPART</code></strong></td>
+<td>Splits and joins file names in scripts</td>
+<td><code>PathPart</code> (MorphOS 3.2)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>D16</td>
+<td><strong><code>TEE</code></strong></td>
+<td><code>TEE RAM:log.txt BOOTLOG</code> shows the output and writes it
+to a file</td>
+<td><code>Clone</code> (MorphOS 3.4)</td>
+<td><code>tee</code> (Unix, 1970s)</td>
+</tr>
+<tr class="odd">
+<td>D17</td>
+<td><strong><code>REQUESTSTRING</code>,
+<code>REQUESTCHOICE</code></strong></td>
+<td>A script asks for text or a choice in a small window, the answer
+goes into <code>ENV:</code></td>
+<td>MorphOS 3.20</td>
+<td>AmigaOS 3.x</td>
+</tr>
+<tr class="even">
+<td>D18</td>
+<td><strong><code>WAITFOR</code></strong></td>
+<td>Waits for a volume, the network or a program, with a time limit</td>
+<td><code>WaitForLib</code>, <code>WaitForNotification</code> (MorphOS
+3.4, 3.10)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>D19</td>
+<td><strong><code>BATTERY</code>, <code>NETSTAT</code>,
+<code>QUOTE</code></strong></td>
+<td>Battery in words; network connections per program; quoting for the
+shell, URLs and JSON</td>
+<td>MorphOS 3.0, 3.2, 3.16</td>
+<td></td>
+</tr>
 </tbody>
 </table>
 <h2 id="demo-and-video">Demo and video</h2>
@@ -419,24 +554,28 @@ also in the video <code>docs/video/en/NBPOS-advanced-en.mp4</code> (SR:
 <td>245</td>
 <td><code>#?</code> and <code>~(...)</code> patterns next to
 <code>*</code> and <code>?</code>; one template per command,
-<code>COMMAND ?</code>, keyword synonyms from language packs</td>
+<code>COMMAND ?</code>, keyword synonyms from language packs (done 17
+Dec 2026, synonyms later)</td>
 </tr>
 <tr class="even">
 <td>246</td>
 <td><code>ASSIGN</code> with <code>ADD</code>, <code>PREPEND</code>,
 <code>REMOVE</code>, <code>DEFER</code>, <code>PATH</code>,
-<code>SAVE</code> and <code>LOAD</code>, on the Neo mount system</td>
+<code>SAVE</code> and <code>LOAD</code>, on the Neo mount system (done
+17 Dec 2026)</td>
 </tr>
 <tr class="odd">
 <td>247</td>
 <td><code>ASK</code>, <code>IF WARN</code>, <code>ELSE</code>,
 <code>ENDIF</code>, <code>SKIP</code>, <code>LAB</code>,
-<code>FAILAT</code> in <code>EXECUTE</code> scripts</td>
+<code>FAILAT</code> in <code>EXECUTE</code> scripts (done 17 Dec
+2026)</td>
 </tr>
 <tr class="even">
 <td>248</td>
 <td><code>CHARSETCONVERT</code> (with the Serbian code pages) and
-<code>CHANGETASKPRI</code></td>
+<code>CHANGETASKPRI</code> (CHARSETCONVERT done 17 Dec 2026;
+CHANGETASKPRI waits for task priorities in the scheduler)</td>
 </tr>
 <tr class="odd">
 <td>249</td>
@@ -446,7 +585,17 @@ also in the video <code>docs/video/en/NBPOS-advanced-en.mp4</code> (SR:
 <tr class="even">
 <td>250</td>
 <td><code>AUTOMATE</code>, <code>NTP</code> and a time zone,
-<code>PING</code>, <code>ROUTE</code>, <code>TRACE</code></td>
+<code>PING</code>, <code>ROUTE</code>, <code>TRACE</code> (NTP, TZ,
+ROUTE, TRACE, NSLOOKUP done 17 Dec 2026; AUTOMATE later)</td>
+</tr>
+<tr class="odd">
+<td>776</td>
+<td>D12 to D19: <code>HASH</code>, <code>TIMEIT</code>,
+<code>NEWER</code>, <code>PATHPART</code>, <code>TEE</code>,
+<code>REQUESTSTRING</code>, <code>REQUESTCHOICE</code>,
+<code>WAITFOR</code>, <code>BATTERY</code>, <code>NETSTAT</code>,
+<code>QUOTE</code> (16 December 2026, <a
+href="MORPHOS.html">MORPHOS.md</a>; in the next coding rounds)</td>
 </tr>
 </tbody>
 </table>

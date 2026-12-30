@@ -76,6 +76,23 @@ static LAYOUT_SINK: crate::sync::SpinLock<Option<alloc::sync::Arc<crate::ipc::Po
 /// ENVARC:kbd at start, a test).
 pub const LAYOUT_CHANGED: u64 = 9;
 
+/// Sticky keys (step 152, accessibility): Shift, Ctrl, Alt or the Win key
+/// pressed and let go alone holds for the next key, so a shortcut needs no
+/// two fingers. Every keyboard driver reads it.
+/// Inspired by: StickyKeys (Windows 95 Accessibility Options, 1995; first
+/// in Easy Access, Mac System 6, 1988).
+static STICKY: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+pub fn sticky() -> bool {
+    STICKY.load(Ordering::Relaxed)
+}
+
+pub fn set_sticky(on: bool) {
+    if STICKY.swap(on, Ordering::Relaxed) != on {
+        crate::kprintln!("Sticky keys {}.", if on { "on" } else { "off" });
+    }
+}
+
 pub fn layout() -> u64 {
     LAYOUT.load(Ordering::Relaxed)
 }
@@ -127,6 +144,11 @@ pub fn push_key(b: u8, modifiers: u64) {
     if b == 0x1B && crate::fbcon::reveal() {
         return;
     }
+    // The lock screen (step 768): every key is the lock's while it is on.
+    if crate::lock::locked() {
+        crate::lock::key(b);
+        return;
+    }
     if desk_key(b, modifiers) {
         return;
     }
@@ -142,19 +164,81 @@ pub fn push_key(b: u8, modifiers: u64) {
 /// (`DESK_KEY` in neo-rt); a0 is the key.
 pub const DESK_KEY: u64 = 11;
 
-/// The neo-keys bit for the Neo key (the one with the logo).
+/// The neo-keys bit for the Win key (the one with the logo).
 const NEO: u64 = 8;
+/// The neo-keys bit for Shift.
+const SHIFT: u64 = 1;
 
-/// Neo+Tab, Neo+H, Neo+W, Neo+F, Neo+M, Neo+N and Neo+L (the look, step
+/// A message to the display service as a desk key with a code (the lock
+/// screen, step 768): a0 = `code`, a1 = what it says.
+pub fn desk_message(code: u64, a1: u64) {
+    if let Some(port) = LAYOUT_SINK.lock().as_ref() {
+        port.try_send(crate::ipc::Message::new(DESK_KEY, [code, a1, 0]));
+    }
+}
+
+/// Win+Tab, Win+H, Win+W, Win+F, Win+M, Win+N and Win+L (the look, step
 /// 149) belong to the desk (step 130): while the display service runs they go to it, never to the
 /// window in focus or the console. True if it took the key.
 fn desk_key(b: u8, modifiers: u64) -> bool {
-    // 0x1E: the Neo key tapped alone (neo-keys' NEO_TAP), the Neo menu;
+    // 0x1E: the Win key tapped alone (neo-keys' NEO_TAP), the Neo menu;
     // 0x1F: the Menu key or Shift+F10 (MENU_TAP), the right-click menu.
     if modifiers & NEO == 0
-        || !matches!(b.to_ascii_lowercase(), b'\t' | b'h' | b'w' | b'f' | b'm' | b'n' | b'l' | b'e' | 0x1E | 0x1F)
+        || !matches!(
+            b.to_ascii_lowercase(),
+            b'\t'
+                | b'h'
+                | b'w'
+                | b'f'
+                | b'm'
+                | b'n'
+                | b'l'
+                | b'e'
+                | b'd'
+                | b'p'
+                | b'r'
+                | b'u'
+                | b'a'
+                | b' '
+                | b','
+                | 0x1C
+                | 0x1D
+                | 0x1E
+                | 0x1F
+                // Win+arrows: snap (step 1420).
+                | 0x11
+                | 0x12
+                | 0x13
+                | 0x14
+                // Alt+Tab, the quick switch, and Win+Enter in the view of
+                // all windows (step 1421).
+                | 0x15
+                | b'\r'
+                | b'\n'
+        )
     {
         return false;
+    }
+    // Win+Shift+P a picture of the screen, Win+Shift+R a take (the owner,
+    // 18 December 2026: a key, saved to the stick or where GRAB TO says).
+    if matches!(b.to_ascii_lowercase(), b'p' | b'r') {
+        // Win+P alone stays the window's; Win+R alone is redo (step 920),
+        // the desk's like Win+U undo, Win+A the Quick panel (991), Win+Space
+        // one search (921) and Win+, the program's settings (992).
+        if modifiers & SHIFT == 0 && b.eq_ignore_ascii_case(&b'p') {
+            return false;
+        }
+    }
+    if matches!(b.to_ascii_lowercase(), b'p' | b'r') && modifiers & SHIFT != 0 {
+        crate::grab::key(b.eq_ignore_ascii_case(&b'r'));
+        DESK_KEYS.fetch_add(1, Ordering::Relaxed);
+        return true;
+    }
+    // Win+Shift+L locks the desk (step 768); Win+L alone is the look.
+    if b.eq_ignore_ascii_case(&b'l') && modifiers & SHIFT != 0 && LAYOUT_SINK.lock().is_some() {
+        crate::lock::lock();
+        DESK_KEYS.fetch_add(1, Ordering::Relaxed);
+        return true;
     }
     match LAYOUT_SINK.lock().as_ref() {
         Some(port) => {
@@ -172,6 +256,18 @@ pub static DESK_KEYS: AtomicU64 = AtomicU64::new(0);
 /// Set by the Neo menu's Restart (`shut_down` with 1, step 138): when Neo
 /// DOS ends, the machine restarts instead of switching off.
 pub static RESTART: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+/// The state snapshot's beat (step 698): every this many seconds the timer
+/// puts byte 0x1F into the console input; Neo DOS counts the beats and
+/// writes its snapshot when its own interval (5 minutes by default) is
+/// up. `neo.statetick=N` on the command line changes it (tests); 0 = off.
+pub static STATE_TICK_SECS: AtomicU64 = AtomicU64::new(60);
+/// The byte of that beat.
+pub const STATE_BEAT: u8 = 0x1F;
+/// "A restart was asked for: save the state, then end" (step 697): the
+/// Neo menu's Restart and the three-finger salute put it into the console
+/// input instead of Ctrl+D, which Shut down still uses (a clean end).
+pub const STATE_RESTART: u8 = 0x1E;
 
 /// Bytes typed on any keyboard (not the serial line), for `USB` and tests.
 pub static KEYS_TYPED: AtomicU64 = AtomicU64::new(0);

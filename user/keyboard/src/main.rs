@@ -180,7 +180,10 @@ fn neo_main() -> i64 {
             // One key can type more than one byte (č is two, an arrow three).
             // The layout is the kernel's (the Bar can switch it); tell it
             // when Alt+Shift switched it here.
-            let now = neo_rt::keyboard_layout(TYPING, neo_rt::LAYOUT_ASK).unwrap_or(0);
+            // Op 7: the layout, with sticky keys in bit 8 (step 152).
+            let asked = neo_rt::keyboard_layout(TYPING, neo_rt::LAYOUT_ASK_STICKY).unwrap_or(0);
+            keys.sticky = asked & 0x100 != 0;
+            let now = asked & 0xFF;
             keys.layout = neo_keys::Layout::from_number(now);
             let mut out = [0; 4];
             let n = keys.key_bytes(key, code & 0x80 == 0, &mut out);

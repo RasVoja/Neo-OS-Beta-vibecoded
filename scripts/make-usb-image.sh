@@ -1,13 +1,13 @@
 #!/bin/sh
-# Builds a bootable Neo Boing Platinum OS Lite image for x86_64 PCs:
+# Builds a bootable Neo Boing Platinum OS image for x86_64 PCs:
 #   scripts/make-usb-image.sh [default-entry]
 # The image is a hybrid ISO made by grub-mkrescue: it boots from a CD or,
 # written to a USB stick (dd, or Raspberry Pi Imager / balenaEtcher), on
 # PCs with BIOS or UEFI. GRUB loads Fortress with Multiboot2 and the boot
 # image as its first module. Prints the image's path.
 #
-# Menu entries: 0 Neo Boing Platinum OS Lite (default), 1 text only, 2 the boot self-test,
-# 3 restarts through the BIOS only (no warm jump).
+# Menu entries: 0 Neo Boing Platinum OS (default), 1 text only, 2 the boot self-test,
+# 3 restarts through the BIOS only (no warm jump), 4 the Minimum profile (step 403).
 # Needs grub-pc-bin, grub-efi-amd64-bin, xorriso and mtools (Debian/Ubuntu).
 set -e
 cd "$(dirname "$0")/.."
@@ -19,13 +19,24 @@ rm -rf "$stage"
 mkdir -p "$stage/boot/grub"
 cp target/x86_64-unknown-none/release/fortress "$stage/boot/fortress"
 cp "$bootfs" "$stage/boot/bootfs.tar"
+# The Installer's loader (steps 675 and 678): INSTALL DO copies it to
+# \EFI\neo\grubx64.efi, beside Fortress and the boot image, and the
+# firmware's boot entry starts it. It carries their SHA-256 sums (step 657);
+# this copy is not signed (for PCs with Secure Boot off; the Secure Boot
+# image brings the signed one and the shim).
+NEO_FORTRESS_SHA256=$(sha256sum target/x86_64-unknown-none/release/fortress | cut -d' ' -f1)
+NEO_BOOTFS_SHA256=$(sha256sum "$bootfs" | cut -d' ' -f1)
+export NEO_FORTRESS_SHA256 NEO_BOOTFS_SHA256
+(cd loader && cargo build --release --quiet --target x86_64-unknown-uefi)
+mkdir -p "$stage/boot/install"
+cp loader/target/x86_64-unknown-uefi/release/neo-loader.efi "$stage/boot/install/grubx64.efi"
 # The user guide as HTML (English and Serbian), to open on any computer
 # from the stick; the Neo menu's Help points to it (guide/index.html).
 mkdir -p "$stage/guide"
 cp -r guide/html-en guide/html-sr "$stage/guide/"
 cat > "$stage/guide/index.html" <<'HTML'
 <!doctype html><meta charset="utf-8"><title>NBPOS guide</title>
-<h1>Neo Boing Platinum OS Lite</h1>
+<h1>Neo Boing Platinum OS</h1>
 <p><a href="html-en/index.html">User guide (English)</a></p>
 <p><a href="html-sr/index.html">Vodič (srpski)</a></p>
 HTML
@@ -47,32 +58,98 @@ set gfxpayload=1920x1080x32,1024x768x32,800x600x32,auto
 set timeout=1
 set default=$default
 
-menuentry "Neo Boing Platinum OS Lite" {
+menuentry "Neo Boing Platinum OS" {
     multiboot2 /boot/fortress neo.shell
     module2 /boot/bootfs.tar bootfs
+    module2 /boot/fortress install:fortress
+    module2 /boot/install/grubx64.efi install:grubx64.efi
     boot
 }
 
-menuentry "Neo Boing Platinum OS Lite: text only (no desk, shows the boot log)" {
+menuentry "Neo Boing Platinum OS: text only (no desk, shows the boot log)" {
     multiboot2 /boot/fortress neo.text
     module2 /boot/bootfs.tar bootfs
+    module2 /boot/fortress install:fortress
+    module2 /boot/install/grubx64.efi install:grubx64.efi
     boot
 }
 
-menuentry "Neo Boing Platinum OS Lite: boot self-test (for developers; restarts after)" {
+menuentry "Neo Boing Platinum OS: boot self-test (for developers; restarts after)" {
     multiboot2 /boot/fortress neo.test
     module2 /boot/bootfs.tar bootfs
+    module2 /boot/fortress install:fortress
+    module2 /boot/install/grubx64.efi install:grubx64.efi
     boot
 }
 
 # Restarts always through the BIOS (no warm jump): for a PC where Neo's
 # warm restart (kexec, docs/RAD.md) shows a black screen or freezes.
-menuentry "Neo Boing Platinum OS Lite: restart through the BIOS (if the warm restart freezes)" {
+menuentry "Neo Boing Platinum OS: restart through the BIOS (if the warm restart freezes)" {
     multiboot2 /boot/fortress neo.shell neo.restart=bios
     module2 /boot/bootfs.tar bootfs
+    module2 /boot/fortress install:fortress
+    module2 /boot/install/grubx64.efi install:grubx64.efi
     boot
 }
+
+# Step 403: every part at Minimum and the effects off, this once (an old
+# PC, a slow screen, or to see whether the effects are the trouble).
+menuentry "Neo Boing Platinum OS: Minimum profile (effects off, this once)" {
+    multiboot2 /boot/fortress neo.shell neo.level=min
+    module2 /boot/bootfs.tar bootfs
+    module2 /boot/fortress install:fortress
+    module2 /boot/install/grubx64.efi install:grubx64.efi
+    boot
+}
+
+# Step 1174: Neo (debug), Bedem's walls around every kernel heap block;
+# a block written past is said in BOOTLOG (BEDEM in Neo DOS).
+menuentry "Neo Boing Platinum OS: debug (Bedem walls in the kernel heap)" {
+    multiboot2 /boot/fortress neo.shell neo.mungwall
+    module2 /boot/bootfs.tar bootfs
+    module2 /boot/fortress install:fortress
+    module2 /boot/install/grubx64.efi install:grubx64.efi
+    boot
+}
+
+# Dual boot (step 673): the other systems on this PC's disks, found by
+# their UEFI loaders, so the firmware's boot key (F11, F8, F12) is not
+# needed. UEFI only; nothing on any disk is changed. Windows' own loader
+# is signed, so this works with Secure Boot too.
+if [ "\$grub_platform" = "efi" ]; then
+    insmod part_gpt
+    insmod part_msdos
+    insmod fat
+    insmod chain
+    if search --no-floppy --file --set=found /EFI/Microsoft/Boot/bootmgfw.efi; then
+        menuentry "Windows (on this PC's disk)" {
+            search --no-floppy --file --set=root /EFI/Microsoft/Boot/bootmgfw.efi
+            chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+        }
+    fi
+    if search --no-floppy --file --set=found /EFI/ubuntu/shimx64.efi; then
+        menuentry "Linux: Ubuntu (on this PC's disk)" {
+            search --no-floppy --file --set=root /EFI/ubuntu/shimx64.efi
+            chainloader /EFI/ubuntu/shimx64.efi
+        }
+    fi
+    if search --no-floppy --file --set=found /EFI/debian/shimx64.efi; then
+        menuentry "Linux: Debian (on this PC's disk)" {
+            search --no-floppy --file --set=root /EFI/debian/shimx64.efi
+            chainloader /EFI/debian/shimx64.efi
+        }
+    fi
+    if search --no-floppy --file --set=found /EFI/fedora/shimx64.efi; then
+        menuentry "Linux: Fedora (on this PC's disk)" {
+            search --no-floppy --file --set=root /EFI/fedora/shimx64.efi
+            chainloader /EFI/fedora/shimx64.efi
+        }
+    fi
+    menuentry "UEFI firmware settings (BIOS)" {
+        fwsetup
+    }
+fi
 CFG
-image=target/neo-lite-x86_64.iso
+image=target/neo-x86_64.iso
 grub-mkrescue -o "$image" "$stage" >/dev/null 2>&1 || { grub-mkrescue -o "$image" "$stage"; exit 1; }
 echo "$image"

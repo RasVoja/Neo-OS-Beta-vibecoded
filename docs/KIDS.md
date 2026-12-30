@@ -1,8 +1,8 @@
-# Neo Boing Platinum OS Lite for children
+# Neo Boing Platinum OS for children
 
 **English** · [Srpski](KIDS.sr.md) · Plan, 27 November 2026
 
-A version of Lite with a simplified interface and fewer functions, for children. It is **not a separate system**: it is the same Lite with the "Kids' room" profile as the default, a smaller set of programs and the adult features locked. The specification already has the pieces (Easy mode, Easy layout, Kids' room, large profile, "Delete without fear", Dijana's seven tasks); this page puts them together. The name is open ("Neo Kids" is only a working name).
+A profile of Neo Boing Platinum OS with a simplified interface and fewer functions, for children. It is **not a separate system**: it is the same system with the "Kids' room" profile as the default, a smaller set of programs and the adult features locked. The specification already has the pieces (Easy mode, Easy layout, Kids' room, large profile, "Delete without fear", Dijana's seven tasks); this page puts them together. The name is open ("Neo Kids" is only a working name).
 
 ## How it looks
 
@@ -47,3 +47,7 @@ No filter is complete, and an adult nearby is still needed. Before release, chec
 
 - The same ISO with a preset: the first-start choice "Who uses the computer: Kids' room" is stored as the default, and the program set comes from a list. In [BUILD-ISO.md](BUILD-ISO.md) terms it is a profile, for example `scripts/profiles/kids.env`.
 - It needs the desktop, the Easy layout and Lock's Keys first, so it comes after the desktop work in the [HANDOFF.md](HANDOFF.md) queue.
+
+Learning with Neo, by version, and how it is promoted: [LEARNING.md](LEARNING.md).
+
+Steps (23 December 2026): user profiles are step **1021** and the Kids' room profile is step **1022**, both 1.1; the camera parts are 741 and 743, the child's Brain 895, [ROADMAP-1.0.md](ROADMAP-1.0.md).

@@ -2,9 +2,9 @@
 
 **English** · [Srpski](MAP.sr.md) · Plan, 28 November 2026.
 
-**Map** (SR: *Mapa*) is the NBPOS map program, built on OpenStreetMap: maps that work without the internet, routes on foot, by bike and by car, and one system idea that ties it to everything else, **an address written anywhere is a place you can open**. Everything here is **[lite]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed.
+**Map** (SR: *Mapa*) is the NBPOS map program, built on OpenStreetMap: maps that work without the internet, routes on foot, by bike and by car, and one system idea that ties it to everything else, **an address written anywhere is a place you can open**. Everything here is **[1.0]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed.
 
-## What Map does [lite]
+## What Map does [1.0]
 
 - **Offline maps:** download a country or a region once (Serbia is a few hundred megabytes), then search, browse and plan with the network off. Updates are offered monthly, never forced.
 - **Routes:** walking, cycling (with hills shown) and driving, with turn-by-turn directions, also offline. Public transport where the city publishes open GTFS data, online.

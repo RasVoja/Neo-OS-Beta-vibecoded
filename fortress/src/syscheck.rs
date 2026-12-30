@@ -240,7 +240,7 @@ pub fn chain_text() -> String {
     let files = c > 0 && (c - 1) % 2 == 1;
     let _ = writeln!(s, "The chain of trust, link by link:");
     let _ = writeln!(s, "  {}  1 firmware checks the shim (Microsoft's key)", yes(sb_on));
-    let _ = writeln!(s, "  {}  2 shim checks the Neo loader (the Neo key, enrolled as a MOK)", yes(sb_on));
+    let _ = writeln!(s, "  {}  2 shim checks the Neo loader (Neo's signing key, enrolled as a MOK)", yes(sb_on));
     let _ = writeln!(s, "  {}  3 Neo loader checks Fortress (SHA-256 inside the signed loader)", yes(files));
     let _ =
         writeln!(s, "  {}  4 Neo loader checks the boot image BOOT: (SHA-256 inside the signed loader)", yes(files));
@@ -249,7 +249,7 @@ pub fn chain_text() -> String {
     if !via_loader {
         let _ = writeln!(
             s,
-            "Started by GRUB: links 1 to 4 need the Secure Boot stick (neo-boing-platinum-os-lite-x86_64-secureboot.img)."
+            "Started by GRUB: links 1 to 4 need the Secure Boot stick (neo-boing-platinum-os-x86_64-secureboot.img)."
         );
     }
     let _ = writeln!(s, "Not yet: measured start into the TPM (step 641), A and B copies of BOOT: (step 342).");

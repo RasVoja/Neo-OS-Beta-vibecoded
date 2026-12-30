@@ -37,9 +37,9 @@ ISO is a live system and writes nothing to a disk by itself (<a
 href="BUILD-ISO.html">BUILD-ISO.md</a>, section 6). The Fortress already
 starts a driver only when it finds its device (USB, NVMe, virtio,
 input), but nothing is downloaded or updated. This page plans both.
-Everything here is <strong>[lite]</strong>: software only, on ordinary
+Everything here is <strong>[1.0]</strong>: software only, on ordinary
 x86_64 and ARM computers.</p>
-<h2 id="the-nbpos-installer-lite">The NBPOS Installer [lite]</h2>
+<h2 id="the-nbpos-installer-10">The NBPOS Installer [1.0]</h2>
 <p>A graphical installer, started from the live desk (<em>Install on
 this computer</em>) or from the boot menu. Five screens:</p>
 <ol type="1">
@@ -87,8 +87,8 @@ for the simple guided style (details to be checked); HDToolBox (AmigaOS,
 1990) for showing a disk as named partitions; GParted (2004) for the
 editor; the Ubuntu Ubiquity installer (2006) and macOS Boot Camp
 Assistant (2006) for <em>beside the other system</em> with a slider.</p>
-<h2 id="hardware-check-and-driver-offers-lite">Hardware check and driver
-offers [lite]</h2>
+<h2 id="hardware-check-and-driver-offers-10">Hardware check and driver
+offers [1.0]</h2>
 <p>At the first start (and from Settings › This computer at any time)
 NBPOS lists every <strong>PCI and USB device</strong> and every ACPI
 device it can read, and matches each against a local table of known
@@ -163,10 +163,256 @@ driver, <em>Send this list</em></td>
 engine 3, installer screens and undo 3, driver offers 2. Stage 1 of <a
 href="BUILD-ISO.html">BUILD-ISO.md</a> (manual dual boot) stays as the way
 to test before step 231.</p>
+<p><strong>Done so far (11 December 2026, first slices):</strong> 229
+<code>HWCHECK</code> (Neo › <em>This computer</em>: every PCI device
+marked <em>[OK]</em>, <em>[??]</em> or <em>[NE]</em>, with a
+known-device table that names Intel VMD/RST, which hides NVMe disks, the
+Arc, Realtek LAN, Wi-Fi firmware); 230 <code>PART</code> (reads GPT and
+MBR, the disk as a bar with free space; it never writes); 231
+<code>INSTALL PLAN</code> (the plan in sentences and the undo record, a
+dry run into <code>RAM:</code>;
+<code>INSTALL PLAN WHOLE &lt;disk&gt;</code> only with the disk's name;
+Neo never shrinks the Windows partition itself); 232
+<code>DRIVERS</code> (what each device needs, based on, licence, source,
+size; <code>DRIVERS SAVE</code> is <em>Send this list</em>). The writing
+part (making the partition, <code>\EFI\neo\</code>, the UEFI entry) is
+next.</p>
 <p><strong>Unique feature 20</strong> (<a
 href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>): the installer shows
 its whole plan in plain sentences and keeps an undo record that removes
 only what it added.</p>
+<h2
+id="dual-boot-with-windows-and-linux-without-f11-step-673-11-december-2026">Dual
+boot with Windows and Linux, without F11 (step 673, 11 December
+2026)</h2>
+<p>The owner asked (11 December 2026): <em>"Maximum dual boot support
+with Windows and Linux. With Linux it is easy, GRUB usually finds it.
+Windows 11 does not allow a GRUB rewrite: can we add ourselves to its
+boot menu, so it is not Select Boot from BIOS/F11?"</em></p>
+<p><strong>Status: coded first slices, NOT YET TESTED on a real Windows
+10 or Windows 11 PC</strong> (the owner, 11 December 2026: mark it until
+it is tested). The QEMU tests only show that Neo finds Windows' boot
+manager and writes the script.</p>
+<p><strong>What is true about Windows' boot manager</strong> (checked 11
+December 2026):</p>
+<ul>
+<li>On UEFI, Windows never needs GRUB to be written over its files: each
+system keeps its own folder on the EFI system partition
+(<code>\EFI\Microsoft\</code>, <code>\EFI\ubuntu\</code>,
+<code>\EFI\neo\</code>), and the firmware keeps a list of boot entries
+and their order. Neo never touches <code>\EFI\Microsoft\</code>.</li>
+<li>The Windows Boot Manager <em>can</em> list a non-Windows loader:
+<code>bcdedit /copy {bootmgr} /d "Neo Boing Platinum OS"</code>, then
+<code>bcdedit /set {id} path \EFI\neo\grubx64.efi</code> and
+<code>bcdedit /displayorder {id} /addlast</code>. <strong>This works
+only with Secure Boot off</strong>: with Secure Boot on, the Windows
+Boot Manager starts only loaders signed for Windows, so a Linux-style
+loader (shim or GRUB) is refused (error 0xc0000428). Windows 11 PCs ship
+with Secure Boot on.</li>
+<li><code>bcdedit</code> can also edit the <strong>firmware's</strong>
+list (<code>{fwbootmgr}</code>): put an entry in it, change its order,
+and set <strong>bootsequence</strong>, a one-time choice for the next
+start only. That works with Secure Boot on.</li>
+</ul>
+<p><strong>So Neo offers three ways, and picks by itself:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Way</th>
+<th>Secure Boot</th>
+<th>What the user sees</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Neo first in the firmware's order; Neo's GRUB menu lists
+<strong>Windows</strong> (chainloads <code>bootmgfw.efi</code>, which is
+signed, so it also works with Secure Boot) and Linux</td>
+<td>on or off</td>
+<td>the Neo menu for 1 second, then Neo; <em>Windows</em> is one arrow
+key away</td>
+</tr>
+<tr class="even">
+<td>2. Neo in the <strong>Windows boot menu</strong>
+(<code>bcdedit</code>, the blue <em>Choose an operating system</em>
+screen)</td>
+<td>off only</td>
+<td>Windows' own menu, 5 seconds, with <em>Neo Boing Platinum
+OS</em></td>
+</tr>
+<tr class="odd">
+<td>3. <strong>Restart into Neo</strong> from Windows:
+<code>bcdedit /set {fwbootmgr} bootsequence {neo}</code> then a
+restart</td>
+<td>on or off</td>
+<td>one click in Windows, the PC starts Neo once, then Windows stays the
+default</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Coded now:</strong></p>
+<ul>
+<li>The normal ISO's GRUB menu has <strong>Windows (on this PC's
+disk)</strong>, <strong>Linux: Ubuntu / Debian / Fedora (on this PC's
+disk)</strong> when their loaders are found, and <strong>UEFI firmware
+settings (BIOS)</strong>, so no F11 is needed even from the stick (UEFI
+only). The Secure Boot image's chain (shim, Neo's loader) is not
+changed.</li>
+<li><code>DUALBOOT</code> lists what the EFI system partition starts
+(Windows Boot Manager, Linux loaders by folder, Neo) and the three
+ways.</li>
+<li><code>DUALBOOT SCRIPT</code> writes <code>neo-dual-boot.cmd</code>
+(to USB0: or DH0:): run as administrator in Windows, it checks Secure
+Boot (<code>Confirm-SecureBootUEFI</code>) and takes way 2 (off) or way
+1 + 3 (on); <code>neo-dual-boot.cmd restart</code> restarts into Neo
+once; <code>neo-dual-boot.cmd remove</code> takes the entry away again.
+It refuses to run before Neo's files are in <code>\EFI\neo\</code>,
+which the Installer's writing part (step 231, next) puts there.</li>
+<li><strong>It is part of the installation</strong> (the owner, 11
+December 2026): <code>INSTALL PLAN</code> has the line <em>Add Neo to
+the Windows boot menu</em> whenever Windows is on the disk, and the undo
+record removes it again; <code>DUALBOOT SCRIPT</code> is the same thing
+by hand.</li>
+<li>Linux: GRUB's os-prober finds Neo once Neo is on the disk; Neo's own
+menu lists Linux.</li>
+</ul>
+<p><strong>Next (for 1.0):</strong> the Installer's writing part (owner,
+11 December 2026: <em>put the installation into coding as soon as it is
+possible</em>): the Neo partition in free space, <code>\EFI\neo\</code>,
+the UEFI boot entry (UEFI runtime services from Fortress), and at every
+start a check that Windows did not move Neo out of first place after an
+update, with a one-click fix. Then the test on the owner's WRX80 with
+Windows 11 (REAL-PC-TEST 4ao) and a Windows 10 PC.</p>
+<p><strong>Inspired by (platform, year):</strong> EasyBCD (NeoSmart,
+2006), Windows <code>bcdedit</code> and <code>{fwbootmgr}</code>
+(Windows Vista, 2007; UEFI from Windows 8, 2012), Boot Camp's
+<em>Startup Disk</em> restart (macOS, 2006), rEFInd (2012), GRUB
+os-prober (2000s).</p>
+<h2
+id="the-writing-part-install-do-the-uefi-entry-starting-from-the-disk-install-undo-steps-674-to-683-11-december-2026">The
+writing part: <code>INSTALL DO</code>, the UEFI entry, starting from the
+disk, <code>INSTALL UNDO</code> (steps 674 to 683, 11 December
+2026)</h2>
+<p><strong>Status: coded and tested in QEMU (UEFI, with and without
+Secure Boot); NOT YET TESTED on a real PC or with a real Windows 10 or
+11</strong> (REAL-PC-TEST 4ap).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>INSTALL DO &lt;disk&gt;</code></td>
+<td>the plan of <code>INSTALL PLAN</code>, carried out once the disk's
+name is typed: the Neo partition in the free space, Neo's files in
+<code>\EFI\neo\</code>, the UEFI entry (second, after Windows, when the
+Windows Boot Manager is first: Windows stays the default; first on a
+disk without Windows), a progress bar of six steps, then everything read
+back</td>
+</tr>
+<tr class="even">
+<td><code>INSTALL CHECK</code></td>
+<td>the tables, the Neo partition, every file against this system
+(SHA-256), <code>neo.cfg</code>, the UEFI entry</td>
+</tr>
+<tr class="odd">
+<td><code>INSTALL UNDO &lt;disk&gt;</code></td>
+<td>takes away only what was added; from the stick, never from the
+installed Neo</td>
+</tr>
+<tr class="even">
+<td><code>DUALBOOT LIST</code></td>
+<td>the firmware's own boot list</td>
+</tr>
+<tr class="odd">
+<td><code>DUALBOOT WINDOWS</code></td>
+<td>restarts into Windows once (<code>BootNext</code>)</td>
+</tr>
+<tr class="even">
+<td><code>DUALBOOT FIRST NEO</code> or <code>WINDOWS</code></td>
+<td>which system the firmware starts by itself</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What lands where:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Place</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>New GPT partition <em>Neo</em>, type
+<code>B0C8A6E2-6E65-4F00-8A1B-4E424F534C54</code></td>
+<td>DH0: of the installed Neo (a Neo disk; Windows gives it no
+letter)</td>
+</tr>
+<tr class="even">
+<td><code>\EFI\neo\</code> on the EFI partition</td>
+<td><code>grubx64.efi</code> (the Neo loader), <code>fortress</code>,
+<code>bootfs.tar</code>, <code>neo.cfg</code>
+(<code>neo.root=&lt;GUID&gt;</code>), <code>undo.txt</code>,
+<code>gpt-before.bin</code>, <code>neo-dual-boot.cmd</code>; with Secure
+Boot also <code>shimx64.efi</code>, <code>mmx64.efi</code>,
+<code>neo-secure-boot.der</code></td>
+</tr>
+<tr class="odd">
+<td>The firmware's list</td>
+<td><code>Boot####</code> <em>Neo Boing Platinum OS</em>, starting
+<code>\EFI\neo\shimx64.efi</code> (Secure Boot) or
+<code>\EFI\neo\grubx64.efi</code>, first in <code>BootOrder</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Safety:</strong> the kernel checks the plan again before
+writing; the PC's disk is read only except for the byte ranges of this
+plan (the tables, the new partition, the EFI partition), so Windows'
+partitions cannot be written even by a mistake in the code; the backup
+table is written before the primary; nothing of Windows'
+(<code>\EFI\Microsoft\</code>, its partitions) is changed.</p>
+<p><strong>BitLocker:</strong> starting Windows through another loader
+(the <em>Windows</em> entry of Neo's start menu; since step 757 no
+longer in the Neo menu on the desk) changes what the TPM measures, so
+BitLocker may ask for its recovery key once. Have the key at hand, or
+keep Windows first (<code>DUALBOOT FIRST WINDOWS</code>) and start Neo
+with the firmware's key or <code>neo-dual-boot.cmd restart</code>.</p>
+<p><strong>Next:</strong> a whole disk and MBR disks, AHCI (SATA) disks,
+keeping Neo first after a Windows update with a one-click fix, the
+installer as a desk window.</p>
+<p><strong>Inspired by (platform, year):</strong> the Haiku Installer
+(2000s), Ubuntu's <em>Install alongside</em> (2009), GPT fdisk (2009),
+efibootmgr (Linux, 2001), <code>bcdedit</code> (Windows Vista, 2007),
+rEFInd (2012), Boot Camp (macOS, 2006).</p>
+<h2
+id="sata-disks-a-whole-empty-disk-dualboot-keep-and-install-update-steps-684-to-688-11-december-2026">SATA
+disks, a whole empty disk, <code>DUALBOOT KEEP</code> and
+<code>INSTALL UPDATE</code> (steps 684 to 688, 11 December 2026)</h2>
+<ul>
+<li><strong>SATA disks</strong> (684, 685): <code>PART</code> and
+<code>MOUNT</code> show <code>SATA0</code>, <code>SATA1</code>...;
+<code>INSTALL DO SATA0</code> installs there like on the NVMe disk, and
+the installed Neo finds its partition on either.</li>
+<li><strong>A whole empty disk</strong> (686):
+<code>INSTALL PLAN WHOLE &lt;disk&gt;</code>, then
+<code>INSTALL DO WHOLE &lt;disk&gt;</code>. Only a disk with no
+partitions: Neo makes a new GPT, an EFI partition (512 MiB, FAT32) and
+the Neo partition. A disk with partitions is refused; delete them
+yourself first (Windows Disk Management or gdisk).</li>
+<li><strong>Neo kept first</strong> (687):
+<code>DUALBOOT KEEP ON</code>; every start puts Neo back at the top of
+the firmware's list if Windows moved it.</li>
+<li><strong>Update in place</strong> (688): start the newer ISO or
+Secure Boot image from the stick, then <code>INSTALL UPDATE NVMe</code>
+(or <code>SATA0</code>). Only <code>\EFI\neo\</code> changes; your files
+on DH0: and the partitions stay. No new installation for every new
+ISO.</li>
+<li>Not yet tested on a real PC.</li>
+</ul>
 <h2
 id="renewal-the-grunch-way-one-window-one-button-added-29-november-2026">Renewal,
 the Grunch way: one window, one button (added 29 November 2026)</h2>
@@ -237,7 +483,7 @@ for Retro PC: older processors and graphics (added 29 November
 <p>Neo Revive already starts NBPOS from a stick on old 64-bit PCs (about
 2012 on). <strong>Neo for Retro PC</strong> goes further back, with an
 honest line where it has to stop. Everything is
-<strong>[lite]</strong>.</p>
+<strong>[1.0]</strong>.</p>
 <p><strong>Minimum (absolute, decided 29 November 2026):</strong> an
 <strong>AMD Athlon 64 X2 or Intel Core 2</strong> (2005–2006, two
 cores), or an <strong>ARMv8-A</strong> (AArch64) board from the Pi 3 on;
@@ -470,5 +716,26 @@ estimate.</p>
 href="SECURE-BOOT.html">SECURE-BOOT.md</a>, <a
 href="TEST-MACHINES.html">TEST-MACHINES.md</a>, <a
 href="FEATURES.html">FEATURES.md</a>.</p>
+<ul>
+<li><p><strong>Windows stays the default</strong> (S-162 fix): beside
+Windows, Neo's UEFI entry goes second; start Neo from the firmware's
+boot menu (F11 on ASRock and ASUS boards) or make it the default with
+<code>DUALBOOT FIRST NEO</code> (<code>DUALBOOT FIRST WINDOWS</code>
+takes it back). The Neo loader's menu: a clean screen, 10 seconds
+counted on screen, any key stops the count. Since step 757 (16 December
+2026) it is a list like GRUB's: a light bar on the chosen entry, Up,
+Down, Home and End move it, Enter starts it, the number keys still start
+an entry at once; the entries are Neo, Neo text only, the boot
+self-test, Neo with restarts through the BIOS, Windows (when it is on
+the disk) and the UEFI firmware settings.</p></li>
+<li><p><strong>Update file</strong> (step 690): copy
+<code>neo-update.tar</code> to a FAT32 or exFAT stick, start the
+installed Neo, plug the stick in and type
+<code>INSTALL UPDATE NVME FROM USB0:neo-update.tar</code>
+(<code>MOUNT</code> shows the stick). Every file is checked by SHA-256
+before anything is written. The first time, the installed Neo must
+already know this command: update once from the S-163 stick
+(<code>INSTALL UPDATE NVME</code>).</p></li>
+</ul>
 </body>
 </html>

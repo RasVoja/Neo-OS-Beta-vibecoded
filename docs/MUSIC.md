@@ -4,14 +4,14 @@
 
 Decisions of the project owner, with what each one needs first. Licences are as found on 27 November 2026 and must be read again in the project's own files before any code is merged. NBPOS is GPLv3-or-later; a program under another licence ships as a **separate program** (see the rule in [AMIGA.md](AMIGA.md)).
 
-**Scope: all eight items are [lite].** None of them needs Neo hardware; they run on generic x86_64 and ARM PCs, first through Flatpak in the Linux box, later natively where it pays off. qBittorrent is also how Gramophone and the tracker fetch large free music collections, such as Creative Commons albums and module archives, with Lock limiting it to the download folder.
+**Scope: all eight items are [1.0].** None of them needs Neo hardware; they run on generic x86_64 and ARM PCs, first through Flatpak in the Linux box, later natively where it pays off. qBittorrent is also how Gramophone and the tracker fetch large free music collections, such as Creative Commons albums and module archives, with Lock limiting it to the download folder.
 
 | # | Item | Licence (to re-check) | Plan | Needs first |
 | --- | --- | --- | --- | --- |
 | M1 | **HippoPlayer** as the audio engine of Gramophone | MIT and Apache per the Arch package; plugins such as UADE carry their own licences | Use the player core and its replay plugins for Amiga, C64 and chip formats. Neo's own front end (Gramophone) replaces its Qt window. Fits the "Paula mode" for MOD music in the specification | Audio driver and a software mixer; Linux box until the core is built natively |
 | M2 | **qBittorrent** as the torrent app | GPL, version to be checked | Qt program, so it runs in the Linux box. Lock gives it network access and one download folder (the Letterbox), nothing else | Network stack, Linux box, Lock |
 | M3 | **Hydrogen** drum machine | GPL-2.0-or-later | Separate program in the Linux box, audio through Neo's audio server | Audio server, Linux box |
-| M4 | **Beatmaker with a language model** | to be chosen | A local model (no cloud) writes drum patterns from a text prompt and hands them to Hydrogen as a song file or MIDI. Always a preview first, always undoable. On Lite it runs on the CPU with a small model | M3, local-model runtime (also needed by Ask Neo) |
+| M4 | **Beatmaker with a language model** | to be chosen | A local model (no cloud) writes drum patterns from a text prompt and hands them to Hydrogen as a song file or MIDI. Always a preview first, always undoable. On an ordinary PC it runs on the CPU with a small model | M3, local-model runtime (also needed by Ask Neo) |
 | M5 | **Tracker** (OpenMPT with features of Schism Tracker and MilkyTracker) | OpenMPT BSD-3-Clause; Schism and MilkyTracker GPL (to check) | **Decided 27 November 2026: a Neo tracker**, built on libopenmpt, that adds Schism's and MilkyTracker's keyboard workflow and features. OpenMPT itself is Windows-only; running it in the Windows box stays an optional fallback | Audio server, MIDI ports |
 | M6 | **Mutual exchange** between tracker, Hydrogen and the beatmaker | n/a | Live MIDI between programs through named Exec-N ports (`midi.*`, plus USB MIDI devices). Stems as WAV files: each program exports to one shared Stems folder, others see new files at once (a Cabinet trigger) and can import them | M3 and M5, message ports (done) |
 | M7 | **Disc mode, the Neo CD player** (a mode of Gramophone, not a new program) | libcdio GPL-3.0-or-later, GStreamer LGPL (to check) | Audio CD, files, internet radio and podcasts with the look of the 3DO and CDTV/CD32 players: spinning disc, cover art found by itself, Concert mode, rip to library; see below | Audio server, USB mass storage, Neo Kit |
@@ -21,7 +21,7 @@ Decisions of the project owner, with what each one needs first. Licences are as 
 
 ## M7: Disc mode, the Neo CD player (added 29 November 2026)
 
-**Decision of the project owner, 29 November 2026:** a CD player with the look of the 3DO and the Amiga CDTV and CD32 players, and the functions those machines never had. By the rule *grow a program before adding one* it is **not a new program**: it is Gramophone's **Disc** mode, beside Library and Production. Put a CD in and Gramophone opens on it. **[lite]**: it needs an ordinary USB or SATA optical drive, or no drive at all (disc images and files play the same way); nothing needs Neo hardware.
+**Decision of the project owner, 29 November 2026:** a CD player with the look of the 3DO and the Amiga CDTV and CD32 players, and the functions those machines never had. By the rule *grow a program before adding one* it is **not a new program**: it is Gramophone's **Disc** mode, beside Library and Production. Put a CD in and Gramophone opens on it. **[1.0]**: it needs an ordinary USB or SATA optical drive, or no drive at all (disc images and files play the same way); nothing needs Neo hardware.
 
 **Why.** The 3DO, CDTV and CD32 players were a pleasure to look at, full-screen and made for the sofa, but they could only play the disc in the drive. The CD players on the Amiga desktop systems went the other way: a small utility window with play, stop and a track number, no cover, often no track names. Disc mode keeps the looks and adds everything a music player can do today.
 
@@ -73,7 +73,7 @@ Needs first: the audio driver and audio server (step 1 of the order below), the 
 
 ## M8: Sonic Weapon, the sound system (added 29 November 2026)
 
-**Decision of the project owner, 29 November 2026.** Motto: **"Low end sound chip required, best sound given always."** Any sound chip works, from a Sound Blaster 16 to a modern pro audio interface, and NBPOS always gives the best sound that chip can make, without the user choosing drivers, sample rates or buffers. **[lite]**: it runs on ordinary PCs and the Raspberry Pi 5; no Neo hardware.
+**Decision of the project owner, 29 November 2026.** Motto: **"Low end sound chip required, best sound given always."** Any sound chip works, from a Sound Blaster 16 to a modern pro audio interface, and NBPOS always gives the best sound that chip can make, without the user choosing drivers, sample rates or buffers. **[1.0]**: it runs on ordinary PCs and the Raspberry Pi 5; no Neo hardware.
 
 **How it is built (the chain):** sound chip → driver (Intel HDA, AC'97, USB Audio Class 1, 2 and 3, Sound Blaster 16 and compatibles, HDMI and DisplayPort audio from the graphics card, Bluetooth A2DP and LE Audio, pro cards) → the ALSA layer in the Linux driver domain → **PipeWire** as the one audio server for Neo programs and Linux box programs alike (PulseAudio and JACK programs work through it) → every program. Neo programs see one small audio API on top of this, in the way the Amiga's AHI gave every program one way to every sound card.
 
@@ -104,7 +104,79 @@ This is step 1 of the order below, the audio driver and audio server everything 
 
 ## M9: skins and one visualisation per theme (added 30 November 2026)
 
-Every theme can now skin Gramophone (and the Clock, Calculator, Meter, Neo DOS and Cabinet's toolbar) and bring **one visualisation of its own** for the player view and Concert mode, next to the projectM presets: Steam Organ (Brass Works), Pirate Signal (Anarcho), Platinum Ball (Neo Silver), Copper Bars (Workbench), Border Stripes (Spectrum) and more. Gramophone also gets **Station**, a local stream for the home, school or club network. Step 384 and 388; see [RETROFUTURE.md](RETROFUTURE.md), sections 4.5 and 5.
+Every theme can now skin Gramophone (and the Clock, Calculator, Meter, Neo DOS and Cabinet's toolbar) and bring **one visualisation of its own** for the player view and Concert mode, next to the projectM presets: Steam Organ (Brass Works), Pirate Signal (Anarcho), Platinum Ball (Neo Silver), Copper Bars (Workbench), Border Stripes (Spectrum) and more. Gramophone also gets **Station**, a local stream for the home, school or club network. Step 1042 and 1046; see [RETROFUTURE.md](RETROFUTURE.md), sections 4.5 and 5.
+
+## M10: Wave (Talas), Gramophone's Edit mode (added 17 December 2026, step 867)
+
+The owner asked (17 December 2026) for a central audio editor **based on Audacity**, with *"something smart that Cool Edit, WaveLab and Sound Forge had"*. By the rule *grow a program before adding one* it is **not a new program**: it is Gramophone's **Edit** mode, beside Library, Production and Disc. The Audacity engine does the work (GPL-2.0 or later, to be checked); Neo adds the Neo Kit window, the menus and the ideas below. Step 867: the core in 1.0 (2 pm), the "smart" tools in 1.1 (1.5 pm). Today Wave runs on our own `neo-wave.library`; step **1339** (1.1, 2 pm, adopted 24 December 2026) puts the Audacity engine behind it for multitrack, long files at full rate, more formats, the whole effect library, Nyquist, LV2 and VST3, repair tools, spectral editing and unlimited undo, while `neo-wave` stays the quick native path.
+
+### What we take from the classics
+
+| Idea | What it does in Wave | Inspired by (source, platform, year) | Version |
+| --- | --- | --- | --- |
+| Live preview of an effect | Hear the effect while you turn its knobs, before *Apply*; bypass button | Sound Forge (Sonic Foundry, Windows, 1993) | 1.0 |
+| Work in the background | Long effects and saving run in the background with a progress bar; you keep listening and editing elsewhere | Cool Edit (Syntrillium, Windows, 1996, to be checked) | 1.0 |
+| Snap to zero crossing, trim silence | Cuts land on zero crossings (no clicks); *Trim silence* at the start and the end | Sound Forge (1993) | 1.0 |
+| Fades with curves | Fade in and out, crossfade, with linear, logarithmic and S curves drawn on the wave | Sound Forge (1993); Cool Edit (1996) | 1.0 |
+| Markers and regions | Markers and named regions in a list; *Save each region as a file* (cuts a long recording into tracks) | Sound Forge regions list (1990s); WaveLab (Steinberg, Windows, 1995) | 1.0 |
+| Spectral view and spectral repair | Switch the wave to a spectrogram, select a cough, a whistle or a phone ring by time and frequency and remove it | Cool Edit spectral view (Syntrillium, 1996, to be checked); Adobe Audition spectral editing (2000s, to be checked) | 1.1 |
+| Noise print | Select a few seconds of pure noise, *Learn noise*, then remove it from the whole file | Cool Edit noise reduction (1996, to be checked) | 1.0 (Audacity already has it) |
+| Restoration | Click, pop and crackle removal for records and tapes, hum filter 50 Hz (Europe) and 60 Hz | Sound Forge Noise Reduction plug-in (1990s); WaveLab restoration (to be checked) | 1.1 |
+| Smart loudness | Normalise to loudness, not only to peak: EBU R128 and LUFS targets (streaming, radio, podcast presets), true peak limit; a loudness meter | WaveLab (Steinberg, from the 2000s, to be checked); EBU R128 (2010) | 1.1 |
+| Mastering chain | A chain of effects saved as a preset (EQ, compressor, limiter, dither) and used on any file | Sound Forge Plug-in Chainer (1990s); WaveLab Master Section | 1.1 |
+| Batch processing | Run a chain, a format conversion or loudness on a whole folder; also as Neo DOS `WAVE BATCH <folder> CHAIN=<preset>` | Sound Forge Batch Converter; WaveLab Batch Processor (to be checked) | 1.1 |
+| Montage to disc | Order tracks, gaps and crossfades, then burn an audio CD or write a disc image through step 869 | WaveLab Audio Montage (Steinberg, 2000s) | 1.1, after 869 |
+| Pencil | Redraw a single click by hand at sample zoom | Cool Edit and Sound Forge (1990s) | 1.0 (Audacity already has it) |
+| Macros | Record what you did as a Neo BASIC macro (`neo-basic.library`, step 865, 1.0) | Sound Forge scripting (2000s); Cool Edit scripts (1990s, to be checked) | 1.1 |
+
+### Moving sound between Gramophone's modes (added 17 December 2026, part of step 867)
+
+Until now only Production had an exchange (M6: MIDI ports and a shared Stems folder). With Edit, all four modes share one path, so nothing is copied by hand:
+
+| From › to | How | What happens to the file |
+| --- | --- | --- |
+| Library › Edit | right click on a song › *Edit in Wave*, or drag it onto the Edit tab | Wave opens the original; *Save* writes a new version next to it (Time Traveller keeps the old one), *Save as* makes a copy |
+| Disc › Library or Edit | *Rip to Library* (secure rip, step 869), then *Edit*; or rip straight into Edit | a FLAC in the Library, with the disc's names and cover |
+| Edit › Production | *Send to Production*: the selection or the whole file goes in as a sample or a stem | a link in the project, not a copy; `SAMPLES:` and the Stems folder of M6 are the same place |
+| Production › Edit | right click on a sample or a bounced stem › *Edit in Wave*; on save, Production reloads it | one file, used by both |
+| Edit or Production › Library | *Add to Library* (export with loudness preset, step 867 smart tools) | a new song in the Library with tags |
+| Library, Edit or Production › Disc | *Add to disc montage* (WaveLab-style montage, then burn through step 869) | the montage only points to the files until the burn |
+
+Under it: one **shared clip list** (Gramophone › *Clips*, also a panel in every mode) holds the last 50 selections and files; dragging between modes and to other programs (NeoFilm, Quill, Letter) goes through the system Clips (steps 215 to 221) and Smart Drop. Files are never duplicated inside Gramophone: every mode points to the same file on disk, a copy is made only on *Save as* or on export. Neo DOS: `GRAMOPHONE SEND <file> TO EDIT|PRODUCTION|LIBRARY|DISC`.
+
+### Giving back to Audacity
+
+The same upstream rule as for GIMP, Inkscape and Kdenlive (steps 787 and 788, [UPSTREAM.md](UPSTREAM.md)): Neo add-ons for Audacity first (Nyquist plug-ins, macros, presets), what they cannot do goes to Audacity as a patch, a fork only if refused. Wave's About says *Built on Audacity (GPL), Neo add-ons: n, accepted upstream: n*.
+
+### What we skip
+
+| Idea | Why |
+| --- | --- |
+| Multitrack mixing inside the editor (Cool Edit Pro, 1997) | That is Gramophone's Production mode and Neo Studio in 1.2; Wave stays an editor for one file |
+| Video track and DVD authoring (Sound Forge) | Video belongs to NeoFilm; discs to step 869 |
+| Closed plug-in formats first | LV2 and CLAP first, LADSPA for old effects; VST3 only after its licence is checked |
+| Cloud "AI" restoration | No company cloud in Neo; a local open model could come with the Neo Assistant in 1.2 |
+
+**Menu:** pull-down Gramophone › Mode › Edit; right click on a sound file › *Edit in Wave*; start menu › Music › Wave. **Neo DOS:** `WAVE <file>` (SR `TALAS`), `WAVE BATCH`. **Serbian angle:** loudness presets for RTS and Radio Beograd (the EBU R128 standard Serbian broadcasting follows, to be checked), menus in Latin and Cyrillic, and a *Cut a cassette into songs* guide for family tapes from the Yugoslav years.
+
+**Code (17 December 2026, first part of 867 and the first code of 871 and 872, moved forward):** `user/neo-wave` (`neo-wave.library`) and Neo DOS `TALAS` (`WAVE`): open WAV (8 to 32 bits, mono or stereo, any rate) into 16-bit mono at 24 kHz, 20 seconds for now; VIEW, PLAY (through the kernel's hardware call 40), CUT, KEEP, SILENCE, FADE IN/OUT with linear, log and S curves, GAIN, NORMALIZE, REVERSE, ECHO, TRIM silence, one UNDO, SAVE; cuts snap to zero crossings. `RITAM` (Ritam 8, eight voices made from nothing) and `KISELINA` (Kiselina 3, saw through a resonant filter with accent and slide) write into the same sound; both names are working names. `SAMPLES LIST | MAKE | <name>`: twelve CC0 sounds made by these synths in `SAMPLES:` (DH0:samples/) with CREDITS.txt. Pull-down View › Gramophone › *Edit sound (Wave)* and *Ritam 8*. Not yet: the Audacity engine and the Gramophone window (with the Linux box), FLAC/OGG/MP3/AIFF/8SVX, markers, spectrum, recorded samples (people's voices, Serbian shouts).
+
+
+**Code (17 December 2026, second part of 867):** markers and regions (`TALAS MARK <name> <place>`, `TALAS REGION <name> <from> <to>`, `TALAS MARKS`, `TALAS UNMARK <name>|ALL`), kept in the WAV's `cue ` and `LIST`/`adtl` chunks so Audacity, Sound Forge, WaveLab and Reaper read them; they follow CUT, KEEP, TRIM and REVERSE, and every place can be a marker's name (`TALAS PLAY verse`, `TALAS CUT drop drop.end`). `TALAS SPLIT <folder/>` saves each region as its own file. **Live preview**: `TALAS TRY <effect> [AT from to | AT region]` plays the effect on a copy of at most five seconds and changes nothing, `TALAS BYPASS` plays the same part without it, `TALAS APPLY` puts it on the whole sound. **Work on many files**: `TALAS BATCH <pattern> <effect>` runs an effect on every WAV the pattern finds, with a progress bar, into a `talas/` folder beside them; the open sound is set aside (TALAS UNDO brings it back). Pull-down View › Gramophone › *Markers and regions (Wave)*. Not yet: true background work while you keep editing (it needs the Gramophone window and a second thread; today BATCH shows its progress and you wait), the preview while a knob turns (the window), markers in the wave view.
+
+## M11: Production as a mini DAW (added 17 December 2026, steps 885 to 888)
+
+Next to FL Studio, Production was strong in retro and smart parts (tracker, Amiga formats, beatmaker with a local model, 808/303) and weak in classic DAW parts. The owner chose *"a mini DAW"*: piano roll, arrangement with automation, a mixer with plug-ins, a sound map and open project exchange, on the LMMS core, in Gramophone, under the upstream rule. Steps and estimates: [ROADMAP-1.0.md](ROADMAP-1.0.md), 885 to 888. The larger pro parts were adopted the same day (*"Yes, write all"*): multitrack recording on Ardour (889), the instrument and effect pack (890), controllers and Ableton Link (891) in 1.1, local stem separation and tempo tools (892), notation and DJ (893) in 1.2.
+
+| | Production after 885 to 888 | FL Studio |
+| --- | --- | --- |
+| Piano roll, patterns, playlist with automation | yes (885) | yes |
+| Mixer with inserts and sends | yes (886) | yes |
+| Plug-ins | LV2, CLAP, VST3 (886) | VST, its own |
+| Tracker, MOD/XM/IT, Amiga feel | yes | no |
+| Drum patterns from a description, local model | yes (M4) | no |
+| Audio editor | Wave (867) | Edison |
+| Price and openness | free, GPL, no cloud | paid, closed |
 
 ## Order
 
@@ -116,7 +188,7 @@ Every theme can now skin Gramophone (and the Clock, Calculator, Meter, Neo DOS a
 
 ## Sound by level: SB16, AWE32, AWE64 / EAX / 5.1
 
-The sound requirements use the Sound Blaster names as a measure of what you hear: **Minimum** = SB16 level (16-bit stereo, 44.1 kHz, software MIDI), **Optimal** = AWE32 level (EMU8000-style wavetable, 32 voices, SoundFonts, reverb and chorus; the AWE32 had no EAX), **Maximum** = AWE64 / EAX / 5.1 level (64+ voices, EAX-style rooms through OpenAL Soft, 5.1/7.1, low latency). All of it goes through Sonic Weapon on any modern chip; ISA cards are only emulated in the Arcade (DOSBox, 86Box). What each card really had, and **native ASIO** (the ASIO 2 interface built into Sonic Weapon, steps 420–422), are in [REQUIREMENTS.md](REQUIREMENTS.md#3-sound-what-the-sound-blaster-names-mean-here).
+The sound requirements use the Sound Blaster names as a measure of what you hear: **Minimum** = SB16 level (16-bit stereo, 44.1 kHz, software MIDI), **Optimal** = AWE32 level (EMU8000-style wavetable, 32 voices, SoundFonts, reverb and chorus; the AWE32 had no EAX), **Maximum** = AWE64 / EAX / 5.1 level (64+ voices, EAX-style rooms through OpenAL Soft, 5.1/7.1, low latency). All of it goes through Sonic Weapon on any modern chip; ISA cards are only emulated in the Arcade (DOSBox, 86Box). What each card really had, and **native ASIO** (the ASIO 2 interface built into Sonic Weapon, steps 1048–1050), are in [REQUIREMENTS.md](REQUIREMENTS.md#3-sound-what-the-sound-blaster-names-mean-here).
 
 ## Open questions
 

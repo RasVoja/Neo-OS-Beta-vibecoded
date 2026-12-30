@@ -125,8 +125,10 @@ pub fn prepare_thread(root: Option<u64>, kstack_top: u64) {
 }
 
 /// Switches to the kernel's own page tables; returns how much is mapped.
-pub fn init_memory(ram_end: u64, kernel_end: u64) -> u64 {
-    paging::init(ram_end, kernel_end)
+/// `protect_off` (neo.noprotect on the command line) leaves NX, global
+/// pages, SMEP, UMIP and 1 GiB pages off, for a PC where they trip.
+pub fn init_memory(ram_end: u64, kernel_end: u64, protect_off: bool) -> u64 {
+    paging::init(ram_end, kernel_end, protect_off)
 }
 
 /// Where the kernel heap lives in the address space (PML4 slot 288).
@@ -240,6 +242,103 @@ thread_trampoline:
     .popsection
 "#
 );
+
+/// One thread's x87, SSE and (since step 502) AVX and AVX-512 registers,
+/// as XSAVE writes them; FXSAVE uses the first 512 bytes.
+#[repr(C, align(64))]
+pub struct FpuState([u8; FPU_AREA]);
+
+/// Room for the largest XSAVE area Neo turns on (AVX-512 needs about 2.7 KiB).
+const FPU_AREA: usize = 4096;
+
+/// The register groups XSAVE keeps (XCR0), or 0 when only FXSAVE is used.
+static XCR0: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+
+impl FpuState {
+    /// The state after reset, made straight on the heap: x87 control
+    /// 0x037F, MXCSR 0x1F80 (all exceptions masked), every register zero;
+    /// the XSAVE header is zero, so XRSTOR starts the AVX registers at
+    /// zero too. Not built on the stack: 4 KiB built on the stack
+    /// and then moved overflowed the small boot stack with some compiler
+    /// versions (CI, 25 December 2026, in the scheduler self-test).
+    pub fn boxed() -> alloc::boxed::Box<Self> {
+        let layout = core::alloc::Layout::new::<FpuState>();
+        unsafe {
+            let p = alloc::alloc::alloc_zeroed(layout) as *mut FpuState;
+            if p.is_null() {
+                alloc::alloc::handle_alloc_error(layout);
+            }
+            let b = p as *mut u8;
+            b.cast::<u16>().write(0x037F);
+            b.add(24).cast::<u32>().write(0x1F80);
+            alloc::boxed::Box::from_raw(p)
+        }
+    }
+}
+
+/// Step 502: if the processor has XSAVE, CR4.OSXSAVE is already on (paging
+/// sets it) and this tells it which registers threads own: x87, SSE, AVX,
+/// and AVX-512 when all three of its parts are there. Called on every
+/// processor; the first call decides.
+pub fn xsave_setup() {
+    let leaf1 = core::arch::x86_64::__cpuid(1);
+    if leaf1.ecx & (1 << 26) == 0 || core::arch::x86_64::__cpuid(0).eax < 0xD {
+        return;
+    }
+    let mut mask = XCR0.load(core::sync::atomic::Ordering::Relaxed);
+    if mask == 0 {
+        let d = core::arch::x86_64::__cpuid_count(0xD, 0);
+        mask = u64::from(d.eax) & 0xE7;
+        if mask & 0xE0 != 0xE0 {
+            mask &= 0x7; // AVX-512 only whole
+        }
+        if mask & 0x4 == 0 {
+            mask &= 0x3;
+        }
+    }
+    unsafe { xsetbv(mask) };
+    // The area for these registers must fit; otherwise keep x87, SSE, AVX.
+    let size = core::arch::x86_64::__cpuid_count(0xD, 0).ebx as usize;
+    if size > FPU_AREA {
+        mask &= 0x7;
+        unsafe { xsetbv(mask) };
+    }
+    XCR0.store(mask, core::sync::atomic::Ordering::Relaxed);
+}
+
+unsafe fn xsetbv(mask: u64) {
+    asm!("xsetbv", in("ecx") 0u32, in("eax") mask as u32, in("edx") (mask >> 32) as u32, options(nostack, preserves_flags));
+}
+
+/// Which register groups threads keep: for PROFILE and About (step 503).
+pub fn xsave_line() -> alloc::string::String {
+    let m = XCR0.load(core::sync::atomic::Ordering::Relaxed);
+    if m == 0 {
+        return "Registers kept per program: x87 and SSE (FXSAVE; this processor has no XSAVE).".into();
+    }
+    alloc::format!(
+        "Registers kept per program: x87, SSE{}{} (XSAVE, step 502).",
+        if m & 0x4 != 0 { ", AVX" } else { "" },
+        if m & 0xE0 == 0xE0 { ", AVX-512" } else { "" }
+    )
+}
+
+/// Keeps this thread's registers in `save` and loads the next one's.
+///
+/// # Safety
+/// Both must point to live `FpuState`s; CR4.OSFXSR must be on (and
+/// OSXSAVE when XCR0 was set).
+pub unsafe fn fpu_switch(save: *mut FpuState, load: *const FpuState) {
+    let m = XCR0.load(core::sync::atomic::Ordering::Relaxed);
+    if m == 0 {
+        asm!("fxsave64 [{}]", in(reg) save, options(nostack, preserves_flags));
+        asm!("fxrstor64 [{}]", in(reg) load, options(nostack, preserves_flags));
+    } else {
+        let (lo, hi) = (m as u32, (m >> 32) as u32);
+        asm!("xsave64 [{}]", in(reg) save, in("eax") lo, in("edx") hi, options(nostack, preserves_flags));
+        asm!("xrstor64 [{}]", in(reg) load, in("eax") lo, in("edx") hi, options(nostack, preserves_flags));
+    }
+}
 
 extern "C" {
     fn switch_context(save_rsp: *mut u64, new_rsp: u64);

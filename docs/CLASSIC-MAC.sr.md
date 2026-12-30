@@ -2,7 +2,7 @@
 
 [English](CLASSIC-MAC.md) · **Srpski** · Plan, 18. novembar 2026.
 
-Neo-ov izgled uzima što više ideja iz klasičnog Mac OS-a (vidi specifikaciju, poglavlje 8b, i retro temu „Prvi Sto”). Ova strana planira dve mogućnosti oko otvorenog projekta [Kelsidavis/System7](https://github.com/Kelsidavis/System7). To je ponovo napisan Macintosh System 7 za x86 koji se podiže preko GRUB-a i Multiboot2, kao i Neo Lite sada.
+Neo-ov izgled uzima što više ideja iz klasičnog Mac OS-a (vidi specifikaciju, poglavlje 8b, i retro temu „Prvi Sto”). Ova strana planira dve mogućnosti oko otvorenog projekta [Kelsidavis/System7](https://github.com/Kelsidavis/System7). To je ponovo napisan Macintosh System 7 za x86 koji se podiže preko GRUB-a i Multiboot2, kao i Neo Boing Platinum OS sada.
 
 ## Šta je taj projekat (provereno 18. 11. 2026.)
 
@@ -31,3 +31,7 @@ Iz toga slede dva pravila. **Ideje i ponašanje** iz njega uzimamo slobodno. **K
 
 - [Hackaday, 29. septembar 2025: Macintosh System 7 prenet na x86 uz pomoć jezičkog modela](https://hackaday.com/2025/09/29/macintosh-system-7-ported-to-x86-with-llm-help)
 - [OSS Insight: Kelsidavis/System7](https://ossinsight.io/analyze/Kelsidavis/System7)
+
+Koraci (23. decembar 2026): C1 **1012**, C2 **1013**, C3 **1014**, sve u 1.0, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).
+
+**Stanje (25. decembar 2026):** C1 ima **prioritet** (vlasnik). Prvi deo je kodiran: izgled *Prvi sto* (broj 29; `SETENV look prvisto`, Prikaz › Izgled › Prvi sto, `ERA 1984`) sa sivom tačkastom pozadinom, sedam pruga u naslovu sa imenom u sredini, kutijom za zatvaranje levo, oštrim uglovima i debelim fontom **Neo System** (korak 1397, verzija 0.1). Ostaje u C1: jednobitni klizači, polja za izbor i dugmad u Neo Kitu, kutija za zum desno, meniji u klasičnom stilu i font u prozoru svakog programa. Provera licenci fontova je u [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md).

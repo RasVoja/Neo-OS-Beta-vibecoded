@@ -8,7 +8,7 @@ echo "== 1/5 System packages =="
 sudo apt-get update
 sudo apt-get install -y build-essential git curl ca-certificates gnupg jq \
   qemu-system-x86 qemu-system-arm qemu-utils \
-  grub-pc-bin grub-efi-amd64-bin xorriso mtools ovmf \
+  grub-pc-bin grub-efi-amd64-bin xorriso mtools ovmf dosfstools gdisk \
   pandoc wkhtmltopdf python3 python3-pip
 
 echo "== 2/5 GitHub CLI =="

@@ -164,6 +164,7 @@ impl Device {
                     // The layout is kept in `input` (the Bar can switch it).
                     let now = crate::input::layout();
                     self.keys.layout = neo_keys::Layout::from_number(now);
+                    self.keys.sticky = crate::input::sticky();
                     let mut out = [0; 4];
                     let n = self.keys.key_bytes(ev.code, ev.value != 0, &mut out);
                     if self.keys.layout.number() != now {

@@ -34,7 +34,7 @@ Cilj: tvoj Threadripper PRO 3945WX (Windows) po rasporedu pokreće Claude Code, 
 | `timeout 4h` | gornja granica vremena |
 | `flock` | nikad dva pokretanja istovremeno |
 
-Pravila za sam korak su u [scripts/nightly-prompt.md](../scripts/nightly-prompt.md): jedna grana `claude/neo-lite-stepNN-…`, probe paljenja pre i posle, bez force-push, bez `main`, PROGRESS i STATUS, PR. Ako neka proba padne, korak se vraća i ništa se ne šalje.
+Pravila za sam korak su u [scripts/nightly-prompt.md](../scripts/nightly-prompt.md): jedna grana `claude/neo-stepNN-…`, probe paljenja pre i posle, bez force-push, bez `main`, PROGRESS i STATUS, PR. Ako neka proba padne, korak se vraća i ništa se ne šalje.
 
 **Ono što skripta sama ne garantuje:** obrazac `git push origin claude/*` ne zabranjuje izričito `--force`. Zato u GitHub-u uključi zaštitu grane za `main` (zabrana direktnog pisanja i force-push), a PR-ove spaja samo ti.
 

@@ -5,8 +5,11 @@
 //! 298 it has one I/O queue pair for each processor (as many as the
 //! controller gives), each with its own lock and its own 64 KiB of pages
 //! named by a PRP list, so cores do not wait for each other and one
-//! command moves up to 64 KiB (or the controller's MDTS). Completions are
-//! found by polling; MSI-X per queue and DMA straight into programs'
+//! command moves up to 64 KiB (or the controller's MDTS). Since step 1395
+//! a long transfer keeps four commands in flight on its queue (the disk
+//! works on the next while the last one's data is copied), and every NVMe
+//! drive in the PC is set up and listed (`DISKS`, `DISKS SPEED`), not only
+//! the one used. Completions are found by polling; MSI-X per queue and DMA straight into programs'
 //! memory through the IOMMU are the rest of 298 to 303. It takes the first
 //! namespace, if its sectors are 512 bytes. Since step 301 the other
 //! namespaces of the controller (Identify, active namespace list) are
@@ -48,6 +51,8 @@ const CSTS_READY: u32 = 1;
 const ADMIN_CREATE_SQ: u32 = 0x01;
 const ADMIN_CREATE_CQ: u32 = 0x05;
 const ADMIN_IDENTIFY: u32 = 0x06;
+/// Get Log Page; page 2 is SMART / Health Information (step 763).
+const ADMIN_GET_LOG: u32 = 0x02;
 const IO_WRITE: u32 = 0x01;
 const IO_READ: u32 = 0x02;
 
@@ -87,9 +92,9 @@ struct Queue {
 /// for each processor, so cores do not wait for each other).
 struct IoQueue {
     q: Queue,
-    /// Pages the data moves through, and the PRP list that names them.
-    bounce: [u64; BOUNCE_PAGES],
-    prp_list: u64,
+    /// Room for `SLOTS` commands at once (step 1395): each slot has the
+    /// pages its data moves through and the PRP list that names them.
+    slots: [Slot; SLOTS],
     next_id: u32,
     /// Commands this queue carried, for the log and tests.
     commands: u64,
@@ -106,6 +111,11 @@ pub struct Nvme {
     max_sectors: usize,
     /// Every active namespace (step 301): its id, sectors and sector size.
     namespaces: alloc::vec::Vec<(u32, u64, u32)>,
+    /// The admin queue, kept for the health log (step 763), with a page
+    /// for the answer.
+    admin: SpinLock<Option<(Queue, u32, u64)>>,
+    /// The model name from Identify Controller (bytes 24 to 63).
+    model: [u8; 40],
 }
 
 /// Registers for the controller at `regs`, before the queues exist.
@@ -145,19 +155,42 @@ impl Queue {
 
 /// Pages of data per command: 64 KiB.
 const BOUNCE_PAGES: usize = 16;
-/// Most I/O queues asked for.
-const MAX_QUEUES: usize = 64;
+/// Commands one queue keeps in flight for a long transfer (step 1395):
+/// the disk works on the next while the last one's data is copied.
+const SLOTS: usize = 4;
 
-/// Sends one command on queue `q` and waits for its completion; returns
-/// the completion's first word (Set Features answers there).
-fn run(regs: usize, q: &mut Queue, next_id: &mut u32, mut cmd: Command) -> Result<u32, &'static str> {
+#[derive(Clone, Copy)]
+struct Slot {
+    bounce: [u64; BOUNCE_PAGES],
+    prp_list: u64,
+}
+
+impl Slot {
+    fn new() -> Result<Slot, &'static str> {
+        let mut bounce = [0u64; BOUNCE_PAGES];
+        for b in bounce.iter_mut() {
+            *b = zeroed_page()?;
+        }
+        Ok(Slot { bounce, prp_list: zeroed_page()? })
+    }
+}
+
+/// Puts `cmd` on queue `q` and rings its doorbell without waiting; returns
+/// the command's number, which its completion carries.
+fn submit(regs: usize, q: &mut Queue, next_id: &mut u32, mut cmd: Command) -> u16 {
     *next_id = next_id.wrapping_add(1);
-    cmd.dw0 = cmd.dw0 & 0xFF | (*next_id & 0xFFFF) << 16;
+    let cid = (*next_id & 0xFFFF) as u16;
+    cmd.dw0 = cmd.dw0 & 0xFF | (cid as u32) << 16;
     unsafe { write_volatile((q.sq as *mut Command).add(q.sq_tail), cmd) };
     q.sq_tail = (q.sq_tail + 1) % q.depth;
     fence(Ordering::SeqCst);
     unsafe { write_volatile((regs + q.sq_bell) as *mut u32, q.sq_tail as u32) };
-    // Poll for the completion entry: its phase bit flips when it is new.
+    cid
+}
+
+/// Waits for the next completion on `q`: (command number, first word,
+/// whether it succeeded).
+fn reap(regs: usize, q: &mut Queue) -> Result<(u16, u32, bool), &'static str> {
     let entry = unsafe { (q.cq as *const [u32; 4]).add(q.cq_head) };
     let mut spins = 0u64;
     let dw3 = loop {
@@ -180,10 +213,22 @@ fn run(regs: usize, q: &mut Queue, next_id: &mut u32, mut cmd: Command) -> Resul
     fence(Ordering::SeqCst);
     unsafe { write_volatile((regs + q.cq_bell) as *mut u32, q.cq_head as u32) };
     // Status: bits 31:17 (code in the low 8 of them, then the type).
-    if dw3 >> 17 != 0 {
-        return Err("the disk reported an error");
+    Ok(((dw3 & 0xFFFF) as u16, dw0, dw3 >> 17 == 0))
+}
+/// Most I/O queues asked for.
+const MAX_QUEUES: usize = 64;
+
+/// Sends one command on queue `q` and waits for its completion; returns
+/// the completion's first word (Set Features answers there).
+fn run(regs: usize, q: &mut Queue, next_id: &mut u32, cmd: Command) -> Result<u32, &'static str> {
+    let cid = submit(regs, q, next_id, cmd);
+    loop {
+        let (got, dw0, ok) = reap(regs, q)?;
+        if got != cid {
+            continue; // a late answer to an earlier command
+        }
+        return if ok { Ok(dw0) } else { Err("the disk reported an error") };
     }
-    Ok(dw0)
 }
 
 impl Nvme {
@@ -223,6 +268,10 @@ impl Nvme {
         let identify = Command { dw0: ADMIN_IDENTIFY, prp1: page, dw10: 1, ..Default::default() };
         run(regs, &mut admin, &mut id, identify)?;
         let mdts = unsafe { read_volatile((page as *const u8).add(77)) };
+        let mut model = [0u8; 40];
+        for (k, b) in model.iter_mut().enumerate() {
+            *b = unsafe { read_volatile((page as *const u8).add(24 + k)) };
+        }
         let max_pages = if mdts == 0 { BOUNCE_PAGES } else { (1usize << mdts).min(BOUNCE_PAGES) };
 
         // A queue pair for each processor (step 298), as many as the
@@ -258,12 +307,12 @@ impl Nvme {
                 }
                 break;
             }
-            let mut bounce = [0u64; BOUNCE_PAGES];
-            for b in bounce.iter_mut() {
-                *b = zeroed_page()?;
+            let first = Slot::new()?;
+            let mut slots = [first; SLOTS];
+            for slot in slots.iter_mut().skip(1) {
+                *slot = Slot::new()?;
             }
-            let prp_list = zeroed_page()?;
-            io.push(SpinLock::new(IoQueue { q, bounce, prp_list, next_id: 0, commands: 0 }));
+            io.push(SpinLock::new(IoQueue { q, slots, next_id: 0, commands: 0 }));
         }
         let mut d = Nvme {
             regs,
@@ -273,6 +322,8 @@ impl Nvme {
             blank: false,
             max_sectors: max_pages * PAGE_SIZE as usize / SECTOR,
             namespaces: alloc::vec::Vec::new(),
+            admin: SpinLock::new(None),
+            model,
         };
 
         // Namespace 1: its size and sector size.
@@ -340,35 +391,48 @@ impl Nvme {
                 d.blank = true;
             }
         }
+        *d.admin.lock() = Some((admin, id, page));
         Ok(d)
     }
 
-    /// One command's worth on queue `io`: up to `max_sectors` sectors
-    /// through its bounce pages.
-    fn piece(&self, io: &mut IoQueue, nsid: u32, sector: u64, count: usize, write: bool) -> Result<(), &'static str> {
+    /// The SMART / Health Information log (512 bytes), read now.
+    fn health(&self) -> Result<[u8; 512], &'static str> {
+        let mut guard = self.admin.lock();
+        let (admin, id, page) = guard.as_mut().ok_or("no admin queue")?;
+        unsafe { (*page as *mut u8).write_bytes(0, 512) };
+        // 128 dwords of page 2, for the whole controller.
+        let cmd =
+            Command { dw0: ADMIN_GET_LOG, nsid: 0xFFFF_FFFF, prp1: *page, dw10: (127 << 16) | 2, ..Default::default() };
+        run(self.regs, admin, id, cmd)?;
+        let mut log = [0u8; 512];
+        unsafe { core::ptr::copy_nonoverlapping(*page as *const u8, log.as_mut_ptr(), 512) };
+        Ok(log)
+    }
+
+    /// The command for one piece in `slot`: up to `max_sectors` sectors
+    /// through the slot's pages.
+    fn piece(slot: &Slot, nsid: u32, sector: u64, count: usize, write: bool) -> Command {
         let pages = (count * SECTOR).div_ceil(PAGE_SIZE as usize);
         let prp2 = match pages {
             0 | 1 => 0,
-            2 => io.bounce[1],
+            2 => slot.bounce[1],
             _ => {
                 for k in 1..pages {
-                    unsafe { (io.prp_list as *mut u64).add(k - 1).write_volatile(io.bounce[k]) };
+                    unsafe { (slot.prp_list as *mut u64).add(k - 1).write_volatile(slot.bounce[k]) };
                 }
-                io.prp_list
+                slot.prp_list
             }
         };
-        let cmd = Command {
+        Command {
             dw0: if write { IO_WRITE } else { IO_READ },
             nsid,
-            prp1: io.bounce[0],
+            prp1: slot.bounce[0],
             prp2,
             dw10: sector as u32,
             dw11: (sector >> 32) as u32,
             dw12: count as u32 - 1,
             ..Default::default()
-        };
-        io.commands += 1;
-        run(self.regs, &mut io.q, &mut io.next_id, cmd).map(|_| ())
+        }
     }
 
     fn transfer(&self, sector: u64, output: Option<&mut [u8]>, input: Option<&[u8]>) -> Result<(), &'static str> {
@@ -395,31 +459,69 @@ impl Nvme {
             return Err("beyond the end of the disk");
         }
         // This processor's queue (step 298).
-        let mut io = self.io[crate::arch::cpu() % self.io.len()].lock();
+        let mut guard = self.io[crate::arch::cpu() % self.io.len()].lock();
+        let io = &mut *guard;
         let page = PAGE_SIZE as usize;
-        let mut done = 0;
-        while done < len {
-            let n = (len - done).min(self.max_sectors * SECTOR);
-            let at = sector + (done / SECTOR) as u64;
-            if let Some(data) = input {
-                for (k, chunk) in data[done..done + n].chunks(page).enumerate() {
-                    // Safe: the bounce pages are this queue's, a page each.
-                    unsafe { core::ptr::copy_nonoverlapping(chunk.as_ptr(), io.bounce[k] as *mut u8, chunk.len()) };
+        let piece = self.max_sectors * SECTOR;
+        let pieces = len.div_ceil(piece);
+        let in_flight = if FLIGHT.load(Ordering::Relaxed) == 1 { 1 } else { SLOTS };
+        // Up to SLOTS pieces at once (step 1395): slot k carries piece
+        // `owner[k]`; when its answer comes, the next piece takes the slot.
+        let mut owner: [Option<(u16, usize)>; SLOTS] = [None; SLOTS];
+        let (mut next, mut finished) = (0usize, 0usize);
+        let mut failed = None;
+        while finished < pieces {
+            // Fill the free slots.
+            for k in 0..in_flight {
+                if owner[k].is_some() || next >= pieces || failed.is_some() {
+                    continue;
                 }
-                self.piece(&mut io, nsid, at, n / SECTOR, true)?;
-            } else {
-                self.piece(&mut io, nsid, at, n / SECTOR, false)?;
-                if let Some(buf) = output.as_deref_mut() {
-                    for (k, chunk) in buf[done..done + n].chunks_mut(page).enumerate() {
+                let done = next * piece;
+                let n = (len - done).min(piece);
+                let slot = io.slots[k];
+                if let Some(data) = input {
+                    for (b, chunk) in data[done..done + n].chunks(page).enumerate() {
+                        // Safe: the bounce pages are this slot's, a page each.
                         unsafe {
-                            core::ptr::copy_nonoverlapping(io.bounce[k] as *const u8, chunk.as_mut_ptr(), chunk.len())
+                            core::ptr::copy_nonoverlapping(chunk.as_ptr(), slot.bounce[b] as *mut u8, chunk.len())
                         };
                     }
                 }
+                let cmd = Self::piece(&slot, nsid, sector + (done / SECTOR) as u64, n / SECTOR, input.is_some());
+                io.commands += 1;
+                let cid = submit(self.regs, &mut io.q, &mut io.next_id, cmd);
+                owner[k] = Some((cid, next));
+                next += 1;
             }
-            done += n;
+            if owner.iter().all(|o| o.is_none()) {
+                break; // an error stopped new pieces and all answers are in
+            }
+            let (cid, _, ok) = reap(self.regs, &mut io.q)?;
+            let Some(k) = owner.iter().position(|o| o.is_some_and(|(c, _)| c == cid)) else { continue };
+            let (_, which) = owner[k].take().unwrap_or((0, 0));
+            finished += 1;
+            if !ok {
+                failed = Some("the disk reported an error");
+                continue;
+            }
+            if let Some(buf) = output.as_deref_mut() {
+                let done = which * piece;
+                let n = (len - done).min(piece);
+                for (b, chunk) in buf[done..done + n].chunks_mut(page).enumerate() {
+                    unsafe {
+                        core::ptr::copy_nonoverlapping(
+                            io.slots[k].bounce[b] as *const u8,
+                            chunk.as_mut_ptr(),
+                            chunk.len(),
+                        )
+                    };
+                }
+            }
         }
-        Ok(())
+        match failed {
+            Some(e) => Err(e),
+            None => Ok(()),
+        }
     }
 
     pub fn read(&self, sector: u64, buf: &mut [u8]) -> Result<(), &'static str> {
@@ -437,6 +539,15 @@ impl Nvme {
 /// The disk in use, set up once and then shared (each queue has its own lock).
 static DISK: SpinLock<Option<&'static Nvme>> = SpinLock::new(None);
 
+/// Every NVMe drive found (step 1395), the one in use among them, and the
+/// ones that could not be set up with the reason.
+static ALL: SpinLock<alloc::vec::Vec<&'static Nvme>> = SpinLock::new(alloc::vec::Vec::new());
+static REFUSED: SpinLock<alloc::vec::Vec<&'static str>> = SpinLock::new(alloc::vec::Vec::new());
+
+/// Commands in flight per transfer: `SLOTS`, or 1 for the comparison in
+/// `DISKS SPEED`.
+static FLIGHT: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+
 /// Looks for NVMe disks and sets them up; returns the size in sectors of
 /// the one used: a Neo disk first, then a blank one, otherwise the first
 /// disk, read-only.
@@ -445,7 +556,7 @@ pub fn init() -> Option<Result<u64, &'static str>> {
     if funcs.is_empty() {
         return None;
     }
-    let mut best: Option<(u8, Nvme)> = None;
+    let mut best: Option<(u8, &'static Nvme)> = None;
     let mut error = "no usable NVMe disk";
     for f in funcs {
         match Nvme::init(f) {
@@ -457,18 +568,22 @@ pub fn init() -> Option<Result<u64, &'static str>> {
                 } else {
                     2
                 };
+                let d: &'static Nvme = alloc::boxed::Box::leak(alloc::boxed::Box::new(d));
+                ALL.lock().push(d);
                 if best.as_ref().is_none_or(|(r, _)| rank > *r) {
                     best = Some((rank, d));
                 }
             }
-            Err(e) => error = e,
+            Err(e) => {
+                error = e;
+                REFUSED.lock().push(e);
+            }
         }
     }
     Some(match best {
         Some((_, d)) => {
-            let sectors = d.sectors;
-            *DISK.lock() = Some(alloc::boxed::Box::leak(alloc::boxed::Box::new(d)));
-            Ok(sectors)
+            *DISK.lock() = Some(d);
+            Ok(d.sectors)
         }
         None => Err(error),
     })
@@ -488,6 +603,13 @@ pub fn read(sector: u64, buf: &mut [u8]) -> Option<Result<(), &'static str>> {
 
 pub fn write(sector: u64, buf: &[u8]) -> Option<Result<(), &'static str>> {
     disk().map(|d| d.write(sector, buf))
+}
+
+/// Writes even when the disk holds another system: only for the
+/// Installer's allowed ranges (blockdev) and the Neo partition that DH0:
+/// is on (`neo.root`, step 677). Callers check the range.
+pub fn write_any(sector: u64, buf: &[u8]) -> Result<(), &'static str> {
+    disk().ok_or("no NVMe disk")?.transfer(sector, None, Some(buf))
 }
 
 /// The I/O queues (one per processor) and the commands each carried.
@@ -552,4 +674,100 @@ pub fn namespace_lines() -> alloc::vec::Vec<alloc::string::String> {
             })
             .collect()
     })
+}
+
+/// DISKHEALTH (step 763): the NVMe disk's own health log, as lines
+/// `key=value` for Neo DOS: model, warning bits, temperature (°C), spare
+/// and its threshold (%), life used (%), data read and written (GB),
+/// power cycles, hours, unsafe shutdowns, media errors.
+pub fn health_text() -> alloc::string::String {
+    let Some(d) = disk() else { return alloc::string::String::from("none\n") };
+    let model = core::str::from_utf8(&d.model).unwrap_or("?").trim();
+    let log = match d.health() {
+        Ok(l) => l,
+        Err(e) => return alloc::format!("model={}\nerror={}\n", model, e),
+    };
+    let u128_at = |at: usize| {
+        let mut b = [0u8; 16];
+        b.copy_from_slice(&log[at..at + 16]);
+        u128::from_le_bytes(b)
+    };
+    let kelvin = u16::from_le_bytes([log[1], log[2]]) as i32;
+    // Data units are 1000 sectors of 512 bytes.
+    let gb = |units: u128| units * 512_000 / 1_000_000_000;
+    alloc::format!(
+        "model={}\nwarning={}\ntemp={}\nspare={}\nspare_min={}\nused={}\nread_gb={}\nwritten_gb={}\ncycles={}\nhours={}\nunsafe={}\nmedia_errors={}\n",
+        model,
+        log[0],
+        if kelvin > 0 { kelvin - 273 } else { 0 },
+        log[3],
+        log[4],
+        log[5],
+        gb(u128_at(32)),
+        gb(u128_at(48)),
+        u128_at(112),
+        u128_at(128),
+        u128_at(144),
+        u128_at(160)
+    )
+}
+
+/// DISKS (step 1395, HW 50): every NVMe drive, one line each, as
+/// `drive=<n> model=<..> mib=<..> use=<dh0|read|refused> queues=<..> max_kib=<..>`;
+/// with `speed` in the buffer, also how fast the drive in use reads 32 MiB
+/// with one command at a time and with `SLOTS` at once.
+pub fn disks_text(args: &str) -> alloc::string::String {
+    use core::fmt::Write;
+    let mut t = alloc::string::String::new();
+    let current = disk();
+    for (n, d) in ALL.lock().iter().enumerate() {
+        let model = core::str::from_utf8(&d.model).unwrap_or("?").trim();
+        let used = if current.is_some_and(|c| core::ptr::eq(c, *d)) {
+            if d.read_only {
+                "read"
+            } else {
+                "dh0"
+            }
+        } else {
+            "seen"
+        };
+        let _ = writeln!(
+            t,
+            "drive={} model={} mib={} use={} queues={} max_kib={}",
+            n + 1,
+            model,
+            d.sectors >> 11,
+            used,
+            d.io.len(),
+            d.max_sectors * SECTOR / 1024
+        );
+    }
+    for e in REFUSED.lock().iter() {
+        let _ = writeln!(t, "refused={}", e);
+    }
+    if args.trim().eq_ignore_ascii_case("speed") {
+        if let Some(d) = current {
+            const MIB: usize = 32;
+            let mut buf = alloc::vec![0u8; 1 << 20];
+            let total = (MIB as u64) << 11;
+            let span = d.sectors.saturating_sub(2048).max(1);
+            for (label, flight) in [("one", 1usize), ("many", SLOTS)] {
+                FLIGHT.store(flight, Ordering::Relaxed);
+                let t0 = crate::iostat::now();
+                let mut ok = true;
+                for k in 0..MIB as u64 {
+                    // Spread over the disk, so caches inside it matter less.
+                    let at = (k * 2048 * 97) % span;
+                    if d.transfer_ns(1, d.sectors, at, Some(&mut buf), None).is_err() {
+                        ok = false;
+                        break;
+                    }
+                }
+                let us = crate::iostat::now().saturating_sub(t0).max(1);
+                let _ = writeln!(t, "speed_{}={} us={} ok={}", label, (total * 512 / us) as u32, us, ok);
+            }
+            FLIGHT.store(0, Ordering::Relaxed);
+        }
+    }
+    t
 }

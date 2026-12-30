@@ -117,6 +117,76 @@ pub fn same_name(a: &str, b: &str) -> bool {
     a.chars().flat_map(char::to_lowercase).eq(b.chars().flat_map(char::to_lowercase))
 }
 
+/// Makes an empty FAT32 file system on `p` (step 686, the Installer's new
+/// EFI partition): 4 KiB clusters, two FATs, FSInfo and a backup boot
+/// sector, the root folder in cluster 2. Writes only inside `p`.
+pub fn format32(p: Part, label: &[u8; 11], serial: u32) -> Result<(), &'static str> {
+    let total = p.len / 512;
+    let spc: u64 = 8;
+    let reserved: u64 = 32;
+    // The FAT's size (Microsoft's FAT32 formula).
+    let fat = (total - reserved).div_ceil((256 * spc + 2) / 2);
+    let clusters = (total - reserved - 2 * fat) / spc;
+    if !(65525..0x0FFF_FFF5).contains(&clusters) {
+        return Err("the partition's size does not fit FAT32");
+    }
+    // Zeros over the reserved sectors, both FATs and the root cluster.
+    let span = (reserved + 2 * fat + spc) * 512;
+    let zeros = alloc::vec![0u8; 64 * 1024];
+    let mut at = 0;
+    while at < span {
+        let n = (span - at).min(zeros.len() as u64) as usize;
+        p.write(at, &zeros[..n])?;
+        at += n as u64;
+    }
+    let mut b = [0u8; 512];
+    b[0..3].copy_from_slice(&[0xEB, 0x58, 0x90]);
+    b[3..11].copy_from_slice(b"NEOBOING");
+    b[11..13].copy_from_slice(&512u16.to_le_bytes());
+    b[13] = spc as u8;
+    b[14..16].copy_from_slice(&(reserved as u16).to_le_bytes());
+    b[16] = 2;
+    b[21] = 0xF8;
+    b[24..26].copy_from_slice(&63u16.to_le_bytes());
+    b[26..28].copy_from_slice(&255u16.to_le_bytes());
+    b[28..32].copy_from_slice(&((p.start / 512) as u32).to_le_bytes());
+    b[32..36].copy_from_slice(&(total as u32).to_le_bytes());
+    b[36..40].copy_from_slice(&(fat as u32).to_le_bytes());
+    b[44..48].copy_from_slice(&2u32.to_le_bytes());
+    b[48..50].copy_from_slice(&1u16.to_le_bytes());
+    b[50..52].copy_from_slice(&6u16.to_le_bytes());
+    b[64] = 0x80;
+    b[66] = 0x29;
+    b[67..71].copy_from_slice(&serial.to_le_bytes());
+    b[71..82].copy_from_slice(label);
+    b[82..90].copy_from_slice(b"FAT32   ");
+    b[510] = 0x55;
+    b[511] = 0xAA;
+    let mut info = [0u8; 512];
+    info[0..4].copy_from_slice(&0x4161_5252u32.to_le_bytes());
+    info[484..488].copy_from_slice(&0x6141_7272u32.to_le_bytes());
+    info[488..492].copy_from_slice(&((clusters - 1) as u32).to_le_bytes());
+    info[492..496].copy_from_slice(&3u32.to_le_bytes());
+    info[508..512].copy_from_slice(&0xAA55_0000u32.to_le_bytes());
+    for base in [0u64, 6] {
+        p.write(base * 512, &b)?;
+        p.write((base + 1) * 512, &info)?;
+    }
+    // FAT entries 0 and 1, and cluster 2 (the root folder) ends its chain.
+    let mut first = [0u8; 12];
+    first[0..4].copy_from_slice(&0x0FFF_FFF8u32.to_le_bytes());
+    first[4..8].copy_from_slice(&0x0FFF_FFFFu32.to_le_bytes());
+    first[8..12].copy_from_slice(&0x0FFF_FFFFu32.to_le_bytes());
+    p.write(reserved * 512, &first)?;
+    p.write((reserved + fat) * 512, &first)?;
+    // The volume label as the root folder's first entry.
+    let mut l = [0u8; 32];
+    l[..11].copy_from_slice(label);
+    l[11] = 0x08;
+    p.write((reserved + 2 * fat) * 512, &l)?;
+    Ok(())
+}
+
 impl Fat {
     pub fn mount(p: Part) -> Result<Fat, &'static str> {
         let b = p.read_vec(0, 512)?;

@@ -2,7 +2,7 @@
 
 [English](NEO-DOS.md) · **Srpski** · Plan, 28. novembar 2026.
 
-Neo DOS je komandna linija NBPOS-a, u duhu AmigaDOS-a: cele reči, argumenti sa imenima, greške običnim jezikom. Sve ovde je **[lite]**: samo softver, na običnim x86_64 i ARM računarima.
+Neo DOS je komandna linija NBPOS-a, u duhu AmigaDOS-a: cele reči, argumenti sa imenima, greške običnim jezikom. Sve ovde je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima.
 
 ## U ISO-u danas
 
@@ -14,7 +14,7 @@ Od koraka 148 i 442 (3. decembar 2026): `LOOKMENU` (i `LOOKS`, `IZGLED`) je izbo
 
 Od koraka 134 do 136 (29. novembar 2026): **`ENV:` i `ENVARC:`**. `ENV:` su podešavanja u memoriji (ista tabela kao `SET` i `$ime`); `ENVARC:` je sačuvana kopija na disku (`DH0:envarc/`), i pri svakom pokretanju Neo DOS je učitava u `ENV:` („ENV: has 2 settings from ENVARC:“). `SETENV boja plava` menja samo `ENV:`, nestaje pri ponovnom pokretanju (Amigino *Use*); `SETENV SAVE boja plava` upisuje oba (Amigino *Save*); samo `SETENV SAVE` čuva sve iz `ENV:`; `GETENV boja` pokazuje jedno, `ENV` nabraja `ENV:`, `ENVARC` nabraja sačuvanu kopiju, `UNSETENV [SAVE] boja` uklanja jedno. `ENVARC:` je **zaštićen**: `DELETE`, `RENAME` i `MOVE` ga odbijaju („ENVARC: keeps your saved settings and is protected“), šablon kao `DELETE DH0:envarc/*` ga ne dira, i samo `DELETE <fajl> FORCE` ili `UNSETENV SAVE <ime>` uklanjaju podešavanje. To je prvi deo X17 ([ADVANCED.sr.md](ADVANCED.sr.md)); verzije, folderi po programu i Vremeplov dolaze kasnije. *Inspirisano sa: `ENV:` i `ENVARC:` sa Use i Save u AmigaOS-u (Amiga, 1990).*
 
-Od koraka 137 (29. novembar 2026): **`VER` kazuje verziju sistema**, za testere i za sve: `VER` pokazuje `Neo Boing Platinum OS Lite 0.1-dev (test build 2026-11-29, 4bd0ed0, x86_64)` (izdanje, datum i commit iz kog je napravljeno, procesor), `Kernel: Fortress 0.1.0` i Neo DOS; `VER display` pokazuje verziju jednog programa (`display 0.6 (29.11.2026)`), pročitanu iz niza `$VER:` u njegovom fajlu, kao na Amigi; `VER ALL` nabraja sve programe na `BOOT:`. Prijava greške sa redovima iz `VER` tačno kaže koji je to build. *Inspirisano sa: `VERSION` i niz `$VER:` u AmigaOS-u (Amiga, 1985 i 1990).*
+Od koraka 137 (29. novembar 2026): **`VER` kazuje verziju sistema**, za testere i za sve: `VER` pokazuje `Neo Boing Platinum OS 0.1-dev (test build 2026-11-29, 4bd0ed0, x86_64)` (izdanje, datum i commit iz kog je napravljeno, procesor), `Kernel: Fortress 0.1.0` i Neo DOS; `VER display` pokazuje verziju jednog programa (`display 0.6 (29.11.2026)`), pročitanu iz niza `$VER:` u njegovom fajlu, kao na Amigi; `VER ALL` nabraja sve programe na `BOOT:`. Prijava greške sa redovima iz `VER` tačno kaže koji je to build. *Inspirisano sa: `VERSION` i niz `$VER:` u AmigaOS-u (Amiga, 1985 i 1990).*
 
 Od koraka 520 do 525 (2. decembar 2026): **`TEMP:` i snimač ekrana**. `TEMP:` (ili `T:`) je `RAM:t/`: prazan posle svakog restarta, fajlovi stariji od `TEMPHOURS` (24) sati se sami brišu, `TEMP` kaže šta je u njemu, `TEMP CLEAN` ga prazni. `GRAB [DH0]` pravi sliku ekrana, `RECORD <sekunde> [slika u sekundi] [DH0]` ga snima dok radiš, `RECORD STOP` završava. Detalji: [SCREEN-RECORDER.sr.md](SCREEN-RECORDER.sr.md). *Inspirisano: `T:` u AmigaOS-u (Amiga, 1985) i Grabbit (Amiga, 1987).*
 
@@ -33,7 +33,13 @@ Od RAD: nivoa 3 (3. decembar 2026): **`RAD:` preživljava `RESTART`** i svaki dr
 
 Od 10. decembra 2026 (korak 616) `RESTART` je **topli** na x86_64: Neo skoči nazad u sebe bez BIOS-a (kexec), pa memorija i `RAD:` ostaju i na PC-jevima čiji firmver briše memoriju (ECC ploče). **`RESTART FULL`** (ili `RESTART BIOS`) restartuje kroz BIOS, kao *Ponovo (BIOS)* u Neo meniju. Kad je DH0: Neo disk, Neo DOS pri završetku upiše i `RAD:` u `DH0:radkeep/` i vrati ga pri startu ako je `RAD:` došao prazan. Vidi [RAD.sr.md](RAD.sr.md). *Inspirisano: kexec (Linux, 2005).*
 
+Od 12. decembra 2026 (koraci 697 do 699, 691): **`RESTART` i tri prsta prvo snimaju stanje** (drže se 2 s; ENV: promenljive, aliasi, prompt, volumen, poslednji otkucani redovi i otvoreni programi idu u `DH0:state/`, pa reset OS-a; sledeći start kaže *Nastavljaš gde si stao*). **`STATE`** pokazuje snimke, `STATE SAVE` pravi jedan sada, `STATE FORGET` počinje čisto, `STATE AUTO <minuta>|OFF` podešava automatski snimak (podrazumevano 5 minuta: *u slučaju nestanka struje ste 5 minuta nazad gde ste stali*). Laku noć i `ENDCLI` su čist kraj. Tvrdi reset je `RESTART FULL` ili levi Shift + desni Shift + Esc, u Naprednim podešavanjima. **`PREFS`**, `PREFS ADVANCED`, `PREFS FIND <reč>` izlistavaju podešavanja; **`TESTER`** je Testerski sto. *Inspirisano: Resume (Mac OS X Lion, 2011), Word AutoRecover (1997), Amiga fioka Prefs (1990), Ubuntu Apport (2007).*
+
 Od koraka 373 (3. decembar 2026): **Neo DOS govori jezikom radnog stola.** Uz `SETENV lang sr` (ili dugme jezika u Traci, korak 615) `HELP` i svakodnevni odgovori su na srpskom: `nema.txt: nema takvog fajla`, `Upisano 6 bajtova u ram:a.txt`, `Doviđenja.`; uz `cyr` isto na ćirilici (`нема таквог фајла`), napravljeno od latinice reč po reč, dok naredbe, volumeni, fajlovi i tasteri ostaju kakvi jesu (`DIR`, `DH0:`, `Home`). `en` i `both` ostaju na engleskom (red u terminalu ima mesta za jedan jezik). Još nije na srpskom: ređe poruke i reči samih programa. *Inspirisano: Locale i njegovi katalozi (AmigaOS 2.1, 1992), `LANG` u Unix ljuskama (POSIX, 1988).*
+Od koraka 245 do 247 (17. decembar 2026): **skripte na AmigaDOS način.** `COPY ?` (svaka naredba sa `?`) ispisuje svoj šablon, `COPY FROM/A,TO/A`. Obrasci znaju `#?`, `~(...)`, `[a-z]`, `[~a-z]`, `%` (ništa) i `'` (sledeći znak kao takav), u neo-dos.library. `ASSIGN WORK: DH0:work/` pravi tvoje ime, `ASSIGN WORK: RAM: ADD` stavlja drugo mesto pod isto ime (pobeđuje prvo mesto gde fajl postoji), `PREPEND` ga stavlja prvo, `DEFER` proverava mesto tek pri upotrebi, `ASSIGN WORK: REMOVE` ga uklanja, `ASSIGN SAVE` ih čuva u `ENVARC:assigns` i vraćaju se pri svakom startu; sistemska imena (`C:`, `LIBS:` ...) se ne mogu uzeti. U `EXECUTE` skriptama: `ASK "Dalje?"` (da daje WARN, 5), `IF WARN|ERROR|FAIL`, `IF [NOT] EXISTS <fajl>` i `IF <a> = <b>` kao blokovi sa `ELSE` i `ENDIF`, `SKIP <oznaka> [BACK]` do `LAB <oznaka>`, `FAILAT <n>` zaustavlja skriptu kad povratni kod dostigne n, `QUIT [<rc>]`. Fajl ili naredba koje nema daju 20 (FAIL); `RC` pokazuje poslednji kod. *Inspirisano: skripte AmigaDOS-a 1.3 do 3.1, šabloni ReadArgs i ASSIGN ADD/PATH/DEFER (Commodore, 1985 do 1994).* Nije urađeno: sinonimi ključnih reči iz jezičkih paketa (traže kataloge koraka 863 za svaku naredbu).
+Od koraka 248 (17. decembar 2026): **`CHARSETCONVERT`** pretvara stare tekstove u UTF-8 i nazad: `CHARSETCONVERT AUTO UTF8 DH0:staro.txt DH0:novo.txt` pogađa skup (CP1250, CP1251, ISO-8859-2, ISO-8859-5, CP852, CP855, YUSCII), `CHARSETCONVERT CP1251 UTF8 <fajl>` ga pokazuje na ekranu, `CHARSETCONVERT GUESS <fajl>` samo pogađa, `CHARSETCONVERT LIST` daje skupove i njihova imena; znaci za koje ciljni skup nema mesta postaju `?` i broje se. Tabele su u neo-locale.library (deo charset, sa testovima na hostu). *Inspirisano: CharsetConvert (MorphOS), iconv (Unix), YUSCII (JUS I.B1.002, Jugoslavija, 1980-e).* `CHANGETASKPRI` nije urađen: raspored zadataka u Neu još nema prioritete.
+Od koraka 250 (17. decembar 2026): **sat sa mreže i vremenska zona.** `NTP` pita pool.ntp.org (preko DNS-a) ili `NTP <server>` za vreme i ispravlja Neov sat (čip sata u PC-ju se ne dira, pa Windows zadržava svoje); `TZ Europe/Belgrade` (ili `TZ +1`, `TZ UTC`, `TZ LIST`) čuva zonu u ENVARC:, i `DATE` onda pokazuje i lokalno vreme, sa letnjim vremenom EU (CET/CEST). `ROUTE` pokazuje lokalnu mrežu, podrazumevani izlaz i DNS; `TRACE <adresa>` rutere na putu; `NSLOOKUP <ime> [<server>]` adresu. *Inspirisano: SNTP (RFC 4330), SetDST i TZ (AmigaOS), route, traceroute i nslookup (BSD, 1980-e).* `AUTOMATE` dolazi kasnije.
+
 ## Plan: iz AmigaDOS-a
 
 Zasluge navodimo što poštenije možemo; gde detalj originala još treba proveriti, red to i kaže.
@@ -56,6 +62,14 @@ Zasluge navodimo što poštenije možemo; gde detalj originala još treba prover
 | D9 | **`AUTOMATE`** | Upravlja otvorenim programom iz skripte: `AUTOMATE PERO OPEN "HOME:Izveštaj"`, `AUTOMATE PISMO CLICK "Pošalji"`. Neo programi odgovaraju preko svog Lux porta ([ADVANCED.sr.md](ADVANCED.sr.md) X7); programi iz Linux kutije preko stabla pristupačnosti (AT-SPI2). Brava pita prvi put | MorphOS alati za automatizaciju (detalj treba proveriti); ARexx (Amiga, 1987) | macOS Automator (2005) i AppleScript, AutoHotkey (2003) |
 | D10 | **`NTP`** | `NTP` odmah podesi sat sa mreže; `NTP AUTO` ga drži tačnim. Uz to vremenska zona za `DATE` i `TIME`, koji danas pokazuju UTC | MorphOS alati za mrežni sat (detalj treba proveriti); Amiga SNTP alati; NTP (Dejvid L. Mils, 1985) | `chrony`, Windows Time servis |
 | D11 | **`PING`, `ROUTE`, `TRACE`** | Provera mreže običnim rečima: `PING pi.local` (sa vremenom u ms i *nema odgovora* rečima), `ROUTE` za put iz ovog računara, `TRACE neo.example` za svaki skok na putu | mrežne naredbe Amiga TCP stekova (AmiTCP, 1990-te) i MorphOS mrežnog steka (detalj treba proveriti); `ping` (Majk Mus, 1983), `traceroute` (Van Džejkobson, 1987) | Windows `ping`, `route`, `tracert` |
+| D12 | **`HASH`** | `HASH neo.iso SHA256` ispisuje zbir; `HASH CHECK SHA256SUMS` proverava svaki fajl sa spiska i kaže rečima *ispravan* ili *izmenjen*; tester proverava ISO stik u samom Neu | `OFHash` (MorphOS 3.20, 2026) | `sha256sum` (GNU coreutils, 2002) |
+| D13 | **`TIMEIT`** | Pokreće komandu i kaže koliko je trajala | `Time` (MorphOS 2.3) | `time` (Unix, 1970-e) |
+| D14 | **`NEWER`** | `IF NEWER a b`: da li je jedan fajl noviji, po datumu ili po `$VER` | `Newer` (MorphOS 3.6) | |
+| D15 | **`PATHPART`** | Deli i spaja imena fajlova u skriptama | `PathPart` (MorphOS 3.2) | |
+| D16 | **`TEE`** | `TEE RAM:log.txt BOOTLOG` pokazuje izlaz i piše ga u fajl | `Clone` (MorphOS 3.4) | `tee` (Unix, 1970-e) |
+| D17 | **`REQUESTSTRING`, `REQUESTCHOICE`** | Skripta pita za tekst ili izbor u malom prozoru, odgovor ide u `ENV:` | MorphOS 3.20 | AmigaOS 3.x |
+| D18 | **`WAITFOR`** | Čeka disk, mrežu ili program, sa vremenskim ograničenjem | `WaitForLib`, `WaitForNotification` (MorphOS 3.4, 3.10) | |
+| D19 | **`BATTERY`, `NETSTAT`, `QUOTE`** | Baterija rečima; mrežne veze po programu; navodnici za ljusku, URL i JSON | MorphOS 3.0, 3.2, 3.16 | |
 
 ## Demo i video
 
@@ -67,12 +81,13 @@ Posle koraka 244 ([ADVANCED.sr.md](ADVANCED.sr.md)):
 
 | Korak | Posao |
 | --- | --- |
-| 245 | Šabloni `#?` i `~(...)` pored `*` i `?`; jedan šablon argumenata po naredbi, `NAREDBA ?`, sinonimi ključnih reči iz jezičkih paketa |
-| 246 | `ASSIGN` sa `ADD`, `PREPEND`, `REMOVE`, `DEFER`, `PATH`, `SAVE` i `LOAD`, na Neo sistemu montiranja |
-| 247 | `ASK`, `IF WARN`, `ELSE`, `ENDIF`, `SKIP`, `LAB`, `FAILAT` u `EXECUTE` skriptama |
-| 248 | `CHARSETCONVERT` (sa srpskim kodnim stranama) i `CHANGETASKPRI` |
+| 245 | Šabloni `#?` i `~(...)` pored `*` i `?`; jedan šablon argumenata po naredbi, `NAREDBA ?`, sinonimi ključnih reči iz jezičkih paketa (urađeno 17. dec 2026, sinonimi kasnije) |
+| 246 | `ASSIGN` sa `ADD`, `PREPEND`, `REMOVE`, `DEFER`, `PATH`, `SAVE` i `LOAD`, na Neo sistemu montiranja (urađeno 17. dec 2026) |
+| 247 | `ASK`, `IF WARN`, `ELSE`, `ENDIF`, `SKIP`, `LAB`, `FAILAT` u `EXECUTE` skriptama (urađeno 17. dec 2026) |
+| 248 | `CHARSETCONVERT` (sa srpskim kodnim stranama) i `CHANGETASKPRI` (CHARSETCONVERT urađen 17. dec 2026; CHANGETASKPRI čeka prioritete zadataka u rasporedu) |
 | 249 | `MOUNT SSH:`, `SMB:`, `P9:` i `MIRROR` sa planom |
-| 250 | `AUTOMATE`, `NTP` i vremenska zona, `PING`, `ROUTE`, `TRACE` |
+| 250 | `AUTOMATE`, `NTP` i vremenska zona, `PING`, `ROUTE`, `TRACE` (NTP, TZ, ROUTE, TRACE, NSLOOKUP urađeni 17. dec 2026; AUTOMATE kasnije) |
+| 776 | D12 do D19: `HASH`, `TIMEIT`, `NEWER`, `PATHPART`, `TEE`, `REQUESTSTRING`, `REQUESTCHOICE`, `WAITFOR`, `BATTERY`, `NETSTAT`, `QUOTE` (16. decembar 2026, [MORPHOS.sr.md](MORPHOS.sr.md); u sledećim rundama kodiranja) |
 
 Oko **5 čovek-meseci**: šabloni 0,5, `ASSIGN` 1, tok skripte 0,7, kodne strane i prioritet 0,5, montiranje i `MIRROR` 1,2, `AUTOMATE` i mrežne naredbe 1,1. Sami drajveri za montiranje ostaju računati u [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) i [ADVANCED.sr.md](ADVANCED.sr.md).
 

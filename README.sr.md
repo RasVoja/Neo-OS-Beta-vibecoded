@@ -5,8 +5,12 @@
 > **Lako za oko, lako za ruku, lako za rad, i prava zabava.**
 >
 > *Napred u prošlost.* · *Nadograđena nostalgija.*
+>
+> **Retro, ali spreman za budućnost.** (*Retro but future ready.*)
 
 [English](README.md) · **Srpski**
+
+**Zajednica:** [Telegram](https://t.me/neoboing) · [Reddit r/neoboing](https://www.reddit.com/r/neoboing/) · [Odysee](https://odysee.com/@RasVoja:f) · [GitHub](https://github.com/RasVoja/Neo-OS-Beta-vibecoded)
 
 Neo Boing Platinum OS (NBPOS) je operativni sistem sa ljudskim licem: jedan sistem, isti za dete, odraslog i profesionalca. Treba da bude jedini računar u kući: pošta, veb, kancelarija, fotografije, muzika, učenje, igre i retro, bez naloga i bez telemetrije.
 
@@ -14,9 +18,11 @@ Neo Boing Platinum OS (NBPOS) je operativni sistem sa ljudskim licem: jedan sist
 
 **Logo** je Dijana u platinastom pečatu sa plavom orbitom (varijante, ćirilična verzija i ekran pokretanja: [docs/LOGO.sr.md](docs/LOGO.sr.md)).
 
-**Sistem stoji sam za sebe.** Njegovo prvo izdanje, **Neo Boing Platinum OS Lite**, pravi se za obične računare koji postoje danas: opšte **x86_64 PC računare** i **ARM ploče**. Nikakav poseban hardver nije potreban. Odvojeni *konceptni računar* (konceptni hardver) ukratko je opisan na kraju ove strane kao opciona ideja za budućnost; nije potreban da bi se sistem gradio, pokretao ili koristio.
+**Sistem stoji sam za sebe.** Njegovo prvo izdanje, **Neo Boing Platinum OS**, pravi se za obične računare koji postoje danas: opšte **x86_64 PC računare** i **ARM ploče**. Nikakav poseban hardver nije potreban. Odvojeni *konceptni računar* (konceptni hardver) ukratko je opisan na kraju ove strane kao opciona ideja za budućnost; nije potreban da bi se sistem gradio, pokretao ili koristio.
 
 > **Stanje: kod je ovde i otvoren za doprinose.** Jezgro *Tvrđava* (Fortress) podiže se na x86_64 i AArch64 u QEMU-u i sa pokretačkog ISO-a (BIOS i UEFI). Pokreće programe pisane u Rustu u korisničkom režimu, sa ovlašćenjima (capabilities) i portovima za poruke, i ima tastaturu (US i srpska latinica), miša (PS/2 i USB), ekran sa prozorima, disk, terminal i Neo DOS komandnu liniju. Prvi Neo program radi i na Genode-u sa seL4 (vidi [genode/](genode/README.sr.md)). U [docs/STATUS.sr.md](docs/STATUS.sr.md) se prati šta je urađeno i planirano; [docs/FEATURES.sr.md](docs/FEATURES.sr.md) navodi sve mogućnosti po obimu; [docs/PROGRESS.md](docs/PROGRESS.md) je dnevnik razvoja korak po korak (na engleskom).
+>
+> **Napredak (25. decembar 2026):** urađeno je oko **5 %** procene za 1.0 (oko 268 od 5 350 čovek-meseci, 60 rundi kodiranja), uz test ISO S-180. Šta sada radi, po oblastima: [ROADMAP-1.0.sr.md, *Gde smo*](docs/ROADMAP-1.0.sr.md#gde-smo). Sledeći cilj: 10 %.
 
 > **O imenu.** Do 18. novembra 2026. sistem se zvao *NeoOS* (ili *Neo OS*). To ime koriste i drugi, nepovezani projekti, pa se sada zove **Neo Boing Platinum OS**. *Boing* je ovde pozdrav duhu Amige; projekat ne koristi logo Amiga Boing Ball, koji je zaštitni znak svog vlasnika. Neka imena programa u kodu još pokazuju staro ime. Video snimci su prepravljeni na novo ime 27. novembra 2026. (vidi [docs/VIDEOS.sr.md](docs/VIDEOS.sr.md)).
 
@@ -40,9 +46,9 @@ Neo Boing Platinum OS (NBPOS) je operativni sistem sa ljudskim licem: jedan sist
 
 GitHub prikazuje HTML kao izvorni kod. Preuzmi repozitorijum kao ZIP (ili samo fasciklu `guide/`) i otvori `index.html` u pregledaču; ne trebaju ni server ni mreža. `python3 scripts/build-guide.py` ponovo gradi vodič (HTML i PDF) iz Markdown fajlova u `docs/`.
 
-## Neo Boing Platinum OS Lite: na čemu radi
+## Neo Boing Platinum OS: na čemu radi
 
-Lite je deo koji se gradi i testira sada. Preuzima sve iz ranije pune i Pro verzije što softver može na današnjem hardveru, uključujući igre, kreativne i muzičke programe, Ormar Pro, Zgusni, Pločice i sistem pomoći.
+Neo Boing Platinum OS je jedan sistem koji se gradi i testira sada, a funkcije su podeljene po verzijama 1.0, 1.1, 1.2, 1.3 i kasnije. Preuzima sve iz ranije pune i Pro verzije što softver može na današnjem hardveru, uključujući igre, kreativne i muzičke programe, Ormar Pro, Zgusni, Pločice i sistem pomoći. Izdanje podešeno za Neo hardver bilo bi samo optimizovana podverzija istog OS-a, ne posebno izdanje.
 
 - **Opšti x86_64 PC**: prvi razvojni cilj, sa PC-jem na AMD Zen 2 (Ryzen 3000) kao referencom i Intel Core 10. generacije kao ekvivalentom. Radi u QEMU-u i sa USB-a ili CD-a (hibridni ISO, BIOS i UEFI).
 - **Opšti ARM (AArch64)**: sada QEMU `virt`, zatim **Raspberry Pi 5** (glavna ARM ploča; i Pi 4).
@@ -68,7 +74,7 @@ Imena Sound Blaster kartica su mera onoga što čujete, preko zvučnog sloja Son
 
 ### Šta očekivati na današnjem hardveru (procena)
 
-Ciljevi za planiranu radnu površinu Lite 1.0, još ne merenja; cela tabela i napomene su u [docs/FEATURES.sr.md](docs/FEATURES.sr.md#4-performanse-na-današnjem-hardveru-procena).
+Ciljevi za planiranu radnu površinu 1.0, još ne merenja; cela tabela i napomene su u [docs/FEATURES.sr.md](docs/FEATURES.sr.md#4-performanse-na-današnjem-hardveru-procena).
 
 | | **Raspberry Pi 5**, 8 GB (optimalni ARM) | **Intel Core 10. gen.** (npr. i5-10400), 16 GB | **AMD Zen 2** (npr. Ryzen 5 3600 sa grafičkom karticom), 16 GB (referenca) |
 | --- | --- | --- | --- |
@@ -78,9 +84,9 @@ Ciljevi za planiranu radnu površinu Lite 1.0, još ne merenja; cela tabela i na
 | Programi iz Linux kutije | kancelarija, veb, GIMP; Kdenlive 1080p uz proxy fajlove | svi; Kdenlive 4K uz proxy fajlove | svi; Kdenlive 4K |
 | Igre i Arkada | 2D igre, SuperTuxKart na niskim; emulatori do PlayStation 1 | 3D igre na srednjim; do Nintendo 64 i Dreamcast | 3D igre na visokim; do PlayStation 2 i GameCube |
 
-**Otvoreni prevod [lite].** Desni klik na bilo koji dokument, veb stranu ili označen tekst, pa *Prevedi na…*, i dobijate ga na nekom od velikih svetskih jezika. Koristi **LibreTranslate** sa modelima Argos Translate, na vašem računaru i bez mreže kad su jezički paketi preuzeti; ništa ne ide u Google Translate ni u drugi servis u oblaku. Vidi [docs/FEATURES.sr.md](docs/FEATURES.sr.md).
+**Otvoreni prevod [1.0].** Desni klik na bilo koji dokument, veb stranu ili označen tekst, pa *Prevedi na…*, i dobijate ga na nekom od velikih svetskih jezika. Koristi **LibreTranslate** sa modelima Argos Translate, na vašem računaru i bez mreže kad su jezički paketi preuzeti; ništa ne ide u Google Translate ni u drugi servis u oblaku. Vidi [docs/FEATURES.sr.md](docs/FEATURES.sr.md).
 
-**Ugrađeni mrežni servisi i podaci [lite].** U duhu Amiga tipova podataka, mreža je još jedna stvar koju sistem poznaje: prikaz veba kao sistemska usluga (WebKit), FTP, SFTP, SMB i WebDAV serveri kao imenovane ikone diskova na stolu, Flash kroz Ruffle, `.jar` programi kroz OpenJDK, SMB i NFS za kućni NAS, Syncthing i veza sa telefonom bez oblaka i SQLite ugrađen za svaki program. Pokreću se samo drajveri koji tvom hardveru trebaju. Vidi [docs/NETWORK-DATA.sr.md](docs/NETWORK-DATA.sr.md) i listu dokazanih ideja od 1982. do danas u [docs/UNIQUE-FEATURES.sr.md](docs/UNIQUE-FEATURES.sr.md#dokazane-ideje-od-1982-do-danas).
+**Ugrađeni mrežni servisi i podaci [1.0].** U duhu Amiga tipova podataka, mreža je još jedna stvar koju sistem poznaje: prikaz veba kao sistemska usluga (WebKit), FTP, SFTP, SMB i WebDAV serveri kao imenovane ikone diskova na stolu, Flash kroz Ruffle, `.jar` programi kroz OpenJDK, SMB i NFS za kućni NAS, Syncthing i veza sa telefonom bez oblaka i SQLite ugrađen za svaki program. Pokreću se samo drajveri koji tvom hardveru trebaju. Vidi [docs/NETWORK-DATA.sr.md](docs/NETWORK-DATA.sr.md) i listu dokazanih ideja od 1982. do danas u [docs/UNIQUE-FEATURES.sr.md](docs/UNIQUE-FEATURES.sr.md#dokazane-ideje-od-1982-do-danas).
 
 ## Demoi sistema
 
@@ -97,7 +103,7 @@ Simulacije u pregledaču koje pokazuju mogućnosti samog sistema. Prave se da po
 | Zgusni (kompresija i arhive) | [neo-zgusni.html](docs/html/sr/demo/neo-zgusni.html) | [neo-crunch.html](docs/html/en/demo/neo-crunch.html) |
 | Piši, pošalji, pričaj: Pero u tri režima, Pismo i Razgovor (plan, još nije kodirano) | [neo-pisi-posalji-pricaj.html](docs/html/sr/demo/neo-pisi-posalji-pricaj.html) | [neo-write-send-talk.html](docs/html/en/demo/neo-write-send-talk.html) |
 | Prvi Sto (retro tema) | [neo-prvi-sto.html](docs/html/sr/demo/neo-prvi-sto.html) | [neo-first-desk.html](docs/html/en/demo/neo-first-desk.html) |
-| Škola, jezici, vesti, veza sa telefonom, i Claude pomoć (daleka budućnost, nije garantovano) | [docs/html/sr/demo](docs/html/sr/demo) | [docs/html/en/demo](docs/html/en/demo) |
+| Škola, jezici, vesti, veza sa telefonom, i Neo asistent (otvoreni model na tvom računaru, verzija 1.2) | [docs/html/sr/demo](docs/html/sr/demo) | [docs/html/en/demo](docs/html/en/demo) |
 | Dijana, stanar (pixel i vektorski crteži) | [assets/dijana/](assets/dijana/) | [assets/dijana/](assets/dijana/) |
 
 ## Slogani
@@ -105,6 +111,8 @@ Simulacije u pregledaču koje pokazuju mogućnosti samog sistema. Prave se da po
 Lajtmotiv (zvanični od 29. novembra 2026): **Lako za oko, lako za ruku, lako za rad, i prava zabava.**
 
 > **Svaka ideja ima svoje mesto, u pravo vreme i sa pravim alatom.**
+
+> **Uči sa tobom, ne umesto tebe.** (Mozak, [docs/BRAIN.sr.md](docs/BRAIN.sr.md))
 
 - *Samo otvori kutiju s alatom i radi.*
 - *Najbolji fajlovi su tvoji: da ih gledaš, koristiš i praviš.*
@@ -120,12 +128,75 @@ Lajtmotiv (zvanični od 29. novembra 2026): **Lako za oko, lako za ruku, lako za
 - *Marsovci dolaze? Neka, imamo rezervnu kopiju.*
 - *Bez panike. To je samo operativni sistem.* (Daglas Adams)
 - *Napred u prošlost.* · *Nadograđena nostalgija.* · *Premotaj. Razvij. Ubrzaj.* (podcelina Retrofutura, [docs/RETROFUTURE.sr.md](docs/RETROFUTURE.sr.md))
+- **Retro, ali spreman za budućnost.** · *Retro but future ready.* (usvojeno 16. decembra 2026: izgled i navike klasika na osnovi koja koristi najnovije čipove kad ih ima, a radi i bez njih; plan za napredni hardver: [docs/FUTURE-READY.sr.md](docs/FUTURE-READY.sr.md))
+- **Sve najbolje od otvorenog softvera, sa novim idejama.** · *The best of open source, with new ideas.* Kratko: *Otvoren motor, Neo srce.* · *Open engine, Neo heart.* (usvojeno 23. decembra 2026: isporučujemo najbolje slobodne programe sa Neo licem, Neo vezama i novim idejama, a popravke vraćamo; [docs/FLOSS-APPS-PROPOSAL.sr.md](docs/FLOSS-APPS-PROPOSAL.sr.md))
+
+### Tri parole za promociju
+
+Vlasnik ih je usvojio 17. decembra 2026. Idu zajedno, ovim redom, u objavama, brošuri, videima i demo stranama; moto ostaje red ispod naslova.
+
+| # | Tema | Srpski | English |
+| --- | --- | --- | --- |
+| 1 | Izgled | **Retro izgled, lokalni mozak.** | **Retro look, local brain.** |
+| 2 | Asistent | **Asistent radi na tvom računaru. Offline.** | **Your assistant runs on your PC. Offline.** |
+| 3 | Cela slika | **Retro, ali spreman za budućnost.** (moto, gore) | **Retro but future ready.** |
+
+- *Lokalni mozak* je Mozak ([docs/BRAIN.sr.md](docs/BRAIN.sr.md)): uči na tvom računaru i ništa ne šalje van uređaja.
+- *Asistent* je Neo asistent, otvoreni model koji radi offline na tvom računaru. Planiran je za verziju 1.2, pa se do tada parola koristi uz „stiže u 1.2“. U proizvodu nema AI iz oblaka nijedne kompanije.
+
+### Tri načina za svaki posao
+
+Vlasnik ju je usvojio 18. decembra 2026, uz tri parole iznad (one ostaju kakve jesu).
+
+| | Srpski | English |
+| --- | --- | --- |
+| Parola | **3 načina za svaki posao.** | **3 ways to do things.** |
+| Puna izjava | **3 načina za svaki posao: grafikom, DOS komandama i u programskom jeziku BASIC.** | **3 ways to do things: with graphics, with DOS commands, and in the BASIC programming language.** |
+| Šala (samo u planu promocije, ne u imenu ni logu) | *Više je puteva do cilja.* | *More ways to compute a cat, instead of skinning it.* |
+
+- Tri načina su **Neo DOS, radni sto (GUI) i Neo BASIC**. Pravilo (vlasnik, 18. decembar 2026): sve u sistemu je dostupno iz sva tri, a svaka nova mogućnost OS-a dodaje se u sva tri.
 
 Šale u samom sistemu, rečenice dana, haiku, Šašavi mod i ime za tvoj računar su u [docs/EASTER-EGGS.sr.md](docs/EASTER-EGGS.sr.md).
 
+### OS koji raste sa tobom
+
+Vlasnik ju je usvojio 18. decembra 2026, uz tri parole za promociju i tri načina za svaki posao (oni ostaju kakvi jesu).
+
+| | Srpski | English |
+| --- | --- | --- |
+| Parola | **OS koji raste sa tobom.** | **An OS that grows with you.** |
+
+- Raste sa **tobom**: dečji, običan i pro profil (verzija 1.1), svaki sa svojim podešavanjima i dokumentima; Mozak uči tvoje navike na tvom računaru ([docs/BRAIN.sr.md](docs/BRAIN.sr.md)); programi dobijaju nove režime umesto da se menjaju novim aplikacijama.
+- Raste sa **tvojim računarom**: isti sistem od Raspberry Pi 5 ili starijeg PC-ja do radne stanice, a noviji hardver koristi kad ga ima (*Retro, ali spreman za budućnost*).
+
+### Lako na vrhu, snaga ispod
+
+Vlasnik ju je usvojio 23. decembra 2026. kao pravilo za svaku funkciju od sada (*„Ease of use, power is beneath”*).
+
+| | Srpski | English |
+| --- | --- | --- |
+| Parola | **Lako na vrhu, snaga ispod.** | **Easy on top, power underneath.** |
+| Duže | **Lako za svakoga na prvi pogled. Sva snaga klik dublje.** | **Easy for everyone at first sight. All the power one click deeper.** |
+
+- **Na vrhu**: svaka funkcija ima jedan jednostavan ulaz: tri izgleda za izbor, jedno dugme *Popravi računar*, jedno polje za pretragu, rezervna kopija koja je sama uključena, jedan tih savet Mozga, igre i videi koji počinju odmah, tri do pet izbora na strani Prefs-a.
+- **Ispod**, nad istim podacima: Theme Central, Prva pomoć, filteri pretrage i Pametne fioke, svako podešavanje rezervne kopije, svako pravilo Mozga čitljivo i izmenljivo, NeoFilm Pro, *Prikaži stručne opcije*, svako podešavanje kao tekst fajl u `ENVARC:`, Neo DOS i Neo BASIC.
+- Ništa se ne pretvara i ne gubi kad odeš dublje i vratiš se. Koraci 1211 do 1217 u [docs/ROADMAP-1.0.sr.md](docs/ROADMAP-1.0.sr.md#verzije-10-i-11-lako-na-vrhu-snaga-ispod-koraci-1211-do-1217); kako to pokazuju pomoć i tutorijali: [docs/HELP.sr.md](docs/HELP.sr.md#lako-na-vrhu-snaga-ispod).
+
+## Pregledač
+
+Program koji se najčešće otvara dobija svoj pregled: **[docs/BROWSER.sr.md](docs/BROWSER.sr.md)**. Parole: *Kraj ratova pregledača* (*End of Web Wars*) · *Mirno pregledanje, tvoja pravila.*
+
+| Verzija | Šta Pregledač dobija |
+|---|---|
+| 1.0 | WebKit sa drugim motorom po kartici kad stranica ne radi; privatnost od prvog dana (Štit po sajtu, kolačić-baneri, čisti linkovi, samo HTTPS, Zaboravi sajt); kartice sa strane, dve stranice jedna pored druge, Brzo biranje, Win+K, Čitač sa čitanjem naglas, stranica ćirilicom ili latinicom (koraci 251, 700-703) |
+| 1.1 | Zaštita od otiska pregledača, Tor prozor, kontejneri, sinhronizacija samo između tvojih računara, WireGuard VPN, odbrana od iskačućih prozora i phishing-a, Karantin za preuzimanja; bočni panel, Zaviri, video u svom prozoru (koraci 704-707) |
+| 1.2 | Tri motora: WebKit, pa Gecko, pa Chromium kao poslednja rezerva; *Sakrij AI kutije na stranicama*; Pitaj Neo pretražuje sa linkovima ka izvorima kad dozvoliš (korak 671) |
+
+Podrazumevana pretraga bez AI odgovora (Mojeek, DuckDuckGo NoAI, SearXNG), nikad Google kao podrazumevani, bez AI kompanija u Pregledaču.
+
 ## Video snimci sistema
 
-Dva kratka videa samog sistema, oba sa pravim snimcima ekrana iz QEMU-a. Prvi pokazuje paljenje preko BIOS-a i UEFI-ja, prvi prozor, Neo DOS, srpsku latinicu i šta je u planu za Lite. Drugi pokazuje šta je novo: Dijanu na Traci, njen savet posle greške i laku noć pri gašenju, pločicu Merač i posao ispod haube (bez treperenja, USB iza razdelnika, USB i PCI u Neo DOS-u). Konceptni hardver se ne pojavljuje ni u jednom.
+Dva kratka videa samog sistema, oba sa pravim snimcima ekrana iz QEMU-a. Prvi pokazuje paljenje preko BIOS-a i UEFI-ja, prvi prozor, Neo DOS, srpsku latinicu i šta je u planu za 1.0. Drugi pokazuje šta je novo: Dijanu na Traci, njen savet posle greške i laku noć pri gašenju, pločicu Merač i posao ispod haube (bez treperenja, USB iza razdelnika, USB i PCI u Neo DOS-u). Konceptni hardver se ne pojavljuje ni u jednom.
 
 | | Srpski | English |
 | --- | --- | --- |
@@ -203,18 +274,34 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 
 **Korenje, Rasta i Reggae izgled (opciono):** crvena, zlatna i zelena pruga na vinil crnoj, gramofon u Gramofonu, Dijana sa naočarima, čuvar ekrana *Dub talasi* i Neo DOS egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK` i `IRIE`. Nikad podrazumevano. Pesme Root Label / LTDFM Music Global mogu kasnije da dođu kao poseban Root Sounds paket van GPL-a, samo uz pismenu dozvolu izdavača ([docs/RASTA-THEME.sr.md](docs/RASTA-THEME.sr.md), koraci 382 do 388).
 
+## Učenje sa Neom
+
+> ***OS sa kojim učiš praveći.***
+
+Pomoć koja uči dok radiš, kratka pomoć u svakom programu i pisano uputstvo (1.0), puna uputstva (1.1) i interaktivni tutorijali u programima (1.2). Za zajedničko učenje ne treba nalog ni oblak: **Razgovor**, **DreamCatcher** table, **Pero zajedno** i **Školska klupa** rade na kućnoj ili školskoj mreži, pa rad dece ostaje u učionici. Već u sistemu (decembar 2026): Pomoć za ceo sistem sa *Nije pomoglo*, F1 u programima, obilazak pri prvom startu, Pero sa izvozom u HTML, EPUB i PDF, veći ekran i red čitača. Plan po verzijama, sa scenarijom videa i time kako se uklapaju chat, zajednički rad i deljenje fajlova: [docs/LEARNING.sr.md](docs/LEARNING.sr.md). Gde piše *Plan*, još nije kodirano.
+
+## Mozak
+
+> ***Uči sa tobom, ne umesto tebe.***
+
+**Mozak** pamti i povezuje tvoje projekte, ljude, fajlove i ono što već znaš, na tvom računaru, bez naloga i bez oblaka. Pokaže ti kako se radi sve do klika, posao uradi tek kad potvrdiš njegov plan, i uči te lestvicom pomoći (nagoveštaj, objašnjenje, primer, rešenje) umesto da deli gotove odgovore. *Šta znam o tebi* pokazuje sve što pamti, sa dugmetom **Zaboravi ovo** na svakoj stavci. Pamćenje i pravila stižu u 1.1 bez AI modela; slobodan govor u 1.2 samo preko Neo asistenta, otvorenog modela na tvom računaru. Nijedan model iz oblaka neke kompanije nije ugrađen. Plan: [docs/BRAIN.sr.md](docs/BRAIN.sr.md).
+
 ## Planovi i liste mogućnosti
 
 | Strana | Šta pokriva |
 | --- | --- |
-| [docs/FEATURES.sr.md](docs/FEATURES.sr.md) | Sve što sistem radi ili planira, sa oznakama [gotovo], [u izradi], [lite] ili [koncept] |
+| [docs/FEATURES.sr.md](docs/FEATURES.sr.md) | Sve što sistem radi ili planira, sa oznakama [gotovo], [u izradi], [1.0] ili [koncept] |
 | [docs/STATUS.sr.md](docs/STATUS.sr.md) | Etape i napredak |
-| [docs/GAMES.sr.md](docs/GAMES.sr.md) | Igre u Lite-u: naše igre, Arkada (MAME, DOSBox, ScummVM, RetroArch) i igre otvorenog koda preko Flatpaka |
+| [docs/ROADMAP-1.0.sr.md](docs/ROADMAP-1.0.sr.md), [docs/ROADMAP-1.3.sr.md](docs/ROADMAP-1.3.sr.md) | Svaki korak po prioritetu za 1.0, 1.1 i 1.2, i plan za 1.3; sledeći slobodan broj koraka **1344** (24. decembar 2026) |
+| [docs/ADDITIONS-MAPPING.sr.md](docs/ADDITIONS-MAPPING.sr.md) | Novo 23. decembra 2026: koje opisane funkcije su imale korak, a koje nisu; sada imaju korake **1001 do 1039** i **1059 do 1065** (BeOS i RISC OS ideje), a četiri sudara brojeva su pomerena na **1040 do 1058** (Retrofutura, Neo ASIO, komplet teme, Intelligent Crunch) |
+| [docs/BROWSER.sr.md](docs/BROWSER.sr.md) | Pregledač u 1.0, 1.1 i 1.2 na jednoj strani: motori, pretraga bez AI, privatnost, parole, scenario videa; dodato 12. decembra 2026 |
+| [docs/FUTURE-READY.sr.md](docs/FUTURE-READY.sr.md) | *Retro, ali spreman za budućnost*: moto i napredni hardver (3D GUI, lokalni Neural API, Mozak na tihom čipu, sistemski offload, instrukcije po poslu) uz pravilo da sve radi i bez njega; koraci 832 do 840 (u roadmapu); dodato 16. decembra 2026 |
+| [docs/GAMES.sr.md](docs/GAMES.sr.md) | Igre u 1.0 i kasnije: naše igre, Arkada (MAME, DOSBox, ScummVM, RetroArch) i igre otvorenog koda preko Flatpaka |
 | [docs/CREATIVE-APPS.sr.md](docs/CREATIVE-APPS.sr.md) | NeoFilm (Kdenlive), NeoPhoto (GIMP i Inkscape), Album (gThumb); NeoFilm za profesionalni video (FFV1 original, ProRes ili DNxHR proksi, AV1 za objavu, hardversko kodiranje, *Konvertuj u…* desnim klikom), dodato 29. novembra 2026 |
 | [docs/MUSIC.sr.md](docs/MUSIC.sr.md) | HippoPlayer, qBittorrent, Hydrogen, beatmaker, razmena sa trekerom, CD plejer, zvučni sistem Sonic Weapon |
 | [docs/WIDGETS.sr.md](docs/WIDGETS.sr.md) | Vidžet režim za svaki program, muzički vidžet, medijski tasteri i glasovne komande |
 | [docs/APP-NAMES.sr.md](docs/APP-NAMES.sr.md) | Jednostavna imena programa i na čemu je koji zasnovan |
-| [docs/KIDS.sr.md](docs/KIDS.sr.md) | Neo Boing Platinum OS Lite za decu |
+| [docs/KIDS.sr.md](docs/KIDS.sr.md) | Neo Boing Platinum OS za decu |
 | [docs/RAD.sr.md](docs/RAD.sr.md) | RAD: u osnovnoj verziji |
 | [docs/AMIGA.sr.md](docs/AMIGA.sr.md), [docs/CLASSIC-MAC.sr.md](docs/CLASSIC-MAC.sr.md), [docs/MORPHOS.sr.md](docs/MORPHOS.sr.md), [docs/ATARI.sr.md](docs/ATARI.sr.md), [docs/BEOS-HAIKU.sr.md](docs/BEOS-HAIKU.sr.md), [docs/RISC-OS.sr.md](docs/RISC-OS.sr.md), [docs/SYSTEM7-REFERENCE.sr.md](docs/SYSTEM7-REFERENCE.sr.md) | Ideje i programi preuzeti iz drugih sistema |
 | [docs/RESIDENTS.sr.md](docs/RESIDENTS.sr.md), [docs/MASCOT.sr.md](docs/MASCOT.sr.md) | Stanari: Dijana, plus Prasence mangulica, Mačka i Šimpanza za izbor u meniju |
@@ -234,6 +321,19 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 
 Sve što već postoji kao zreo otvoren projekat uzima se kao temelj, ispočetka se piše samo ono što je novo, a izmene se vraćaju izvornim projektima. Kandidati su Genode na seL4, kod Linux drajvera u izolovanim komponentama, Btrfs i EROFS, Mesa, Smithay, Haiku Interface Kit, PipeWire, Flatpak, QEMU, LLVM i Rust.
 
+**Vraćanje zajednici je standardna funkcija OS-a** (16. decembar 2026): kad god Neo dopunjuje slobodan program koji isporučuje, rad ide jednim redom: **prvo Neo dodaci i servisi** (GIMP i Inkscape u NeoPhoto-u, Kdenlive u NeoFilm-u: dodaci, ekstenzije, šabloni, palete), **posle zakrpa upstream-u**, **fork samo ako upstream odbije**. Svaka izmena je na javnom spisku za upstream, i vidi se u sistemu: Pomoć › *Neo dodaci i upstream*, kartica u Riznici, Neo DOS `UPSTREAM`. I srpski prevodi se vraćaju GNOME i KDE timovima. **Od 17. decembra 2026 na spisku je i Audacity** (Talas, režim Uredi u Gramofonu, korak 867), a od tada je put ka upstream-u **opšti i automatski** za svaki doprinos Neo-a. Gde Neo ima svoj izmenjeni program, nudi samo svoju verziju, ne čistu (NeoPhoto, ne čist GIMP; Talas, ne čist Audacity), i kaže šta je novo i zašto je lakše. Docs drže jedan spisak svih FLOSS doprinosa Neo-a: GIMP, Inkscape, Kdenlive, Audacity, AROS, alati za diskove, NetSurf i srpski prevodi ([docs/UPSTREAM.sr.md](docs/UPSTREAM.sr.md)). *Gradimo na slobodnom softveru i vraćamo.* Koraci 787 (1.0) i 788 (1.1), [docs/UPSTREAM.sr.md](docs/UPSTREAM.sr.md).
+
+## Zajednica
+
+| Gde | Za šta | Link |
+|---|---|---|
+| Telegram grupa | vesti, devlog uz svaki ISO, pitanja testera (na srpskom, sa temom na engleskom) | [t.me/neoboing](https://t.me/neoboing) |
+| Reddit | r/neoboing, objave, slike ekrana, razgovor | [r/neoboing](https://www.reddit.com/r/neoboing/) |
+| Odysee | video snimci sistema i NeoBoing plejlista | [@RasVoja](https://odysee.com/@RasVoja:f) |
+| GitHub | kod, issues, pull requests | [RasVoja/Neo-OS-Beta-vibecoded](https://github.com/RasVoja/Neo-OS-Beta-vibecoded) |
+
+Ovi linkovi i logo kanala idu na svaki promo materijal (brošure, plakate, demo strane, PDF-ove) i na kraj svakog videa o sistemu. Slike za avatar i baner ovih kanala su u [assets/logo/social/](assets/logo/social/) (vidi [docs/LOGO.sr.md](docs/LOGO.sr.md#slike-za-kanale)).
+
 ## Kako pomoći
 
 Počnite od [CONTRIBUTING.sr.md](CONTRIBUTING.sr.md): šta vam treba, kako se gradi i pokreću testovi podizanja i koja pravila izmena mora da poštuje. [docs/STARTER-TASKS.sr.md](docs/STARTER-TASKS.sr.md) navodi dvanaest početnih zadataka, svaki sa svojim testom, i svaki je i issue. Pitanja, ideje i komentari na specifikaciju takođe su dobrodošli kao issues.
@@ -244,7 +344,7 @@ Počnite od [CONTRIBUTING.sr.md](CONTRIBUTING.sr.md): šta vam treba, kako se gr
 
 > **Konceptni hardver. Nije dostupan i nije potreban.** Sve u ovom odeljku je vizija budućeg računara. Ništa od toga ne postoji, i sistem opisan gore ne zavisi od toga.
 
-Ukratko: **Neo 500, 2000 i 4000** i ručni **NeoPocket** (konceptni hardver) su ideja namenskih računara koji bi dolazili sa Neo Boing Platinum OS-om, oko brzog ARM procesora, FPGA i Neo čipova. Na njima bi unapred instaliran sistem bio **jedna mogućnost od mnogih**, a ne uslov; isti sistem radi na bilo kom PC-ju ili ARM ploči. Claude integracija je zasebna ideja za daleku budućnost, nije garantovano. Pravilo koje ih drži odvojeno je u [docs/CONCEPT-COMPUTER.sr.md](docs/CONCEPT-COMPUTER.sr.md).
+Ukratko: **Neo 500, 2000 i 4000** i ručni **NeoPocket** (konceptni hardver) su ideja namenskih računara koji bi dolazili sa Neo Boing Platinum OS-om, oko brzog ARM procesora, FPGA i Neo čipova. Na njima bi unapred instaliran sistem bio **jedna mogućnost od mnogih**, a ne uslov; isti sistem radi na bilo kom PC-ju ili ARM ploči. Nijedan model iz oblaka neke kompanije nije ugrađen; Neo asistent (verzija 1.2) je otvoreni model koji radi na tvom računaru. Pravilo koje ih drži odvojeno je u [docs/CONCEPT-COMPUTER.sr.md](docs/CONCEPT-COMPUTER.sr.md).
 
 | Konceptni dokument (konceptni hardver) | Srpski | English |
 | --- | --- | --- |

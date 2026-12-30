@@ -44,7 +44,7 @@ pub fn kit_gadgets() {
     println!(
         "{}",
         tr(
-            "Neo Kit (korak 223): traka alata, traka napretka, pita i stubići.",
+            "Neo Kit (korak 223): traka alata, traka napretka, kružni i stubičasti grafikon.",
             "Neo Kit (step 223): ToolBar, ProgressBar, PieChart and bar chart."
         )
     );
@@ -117,7 +117,7 @@ pub fn kit_gadgets() {
     ok &= pie;
     println!(
         "  {} {}.{} %, {}.{} %, {}.{} %{}",
-        tr("Pita (50, 25, 25):", "PieChart (50, 25, 25):"),
+        tr("Kružni grafikon (50, 25, 25):", "PieChart (50, 25, 25):"),
         share(0) / 10,
         share(0) % 10,
         share(1) / 10,
@@ -137,7 +137,7 @@ pub fn kit_gadgets() {
     ok &= bars;
     println!(
         "  {} {} px{}",
-        tr("Stubići: najviši", "Bar chart: the tallest"),
+        tr("Stubičasti grafikon: najviši", "Bar chart: the tallest"),
         tallest,
         if bars { "" } else { " (WRONG)" }
     );
@@ -164,9 +164,25 @@ pub fn theme(shell: &Shell, arg: &str) {
     let (first, rest) = arg.split_once(' ').map_or((arg, ""), |(a, b)| (a, b.trim()));
     let is = |w: &str| first.eq_ignore_ascii_case(w);
     let mut text = [0u8; 1024];
+    if is("central") || is("centrala") {
+        // Theme Central (step 439).
+        crate::looks::theme_central(shell, rest);
+        return;
+    }
     if arg.is_empty() || is("show") || is("pokazi") {
         let n = theme::write(&silver(), &mut text);
-        println!("{}", tr("Tema (korak 224), Neo Srebro kao JSON:", "Theme file (step 224), Neo Silver as JSON:"));
+        // The owner's S-162 report: with Roots on, this looked like the
+        // wrong theme. It is the template; say so, and which look is on.
+        let on = crate::var_text("look").unwrap_or("silver");
+        println!(
+            "{} {}). {}",
+            tr(
+                "Tema (korak 224), uzorak Neo Srebro kao JSON (sada uključen izgled:",
+                "Theme file (step 224), the Neo Silver template as JSON (the look on now:"
+            ),
+            on.trim(),
+            tr("Fajl teme za ostale izglede dolazi kasnije.", "Theme files for the other looks come later.")
+        );
         crate::print_text(&text[..n], true);
         println!(
             "{}",
@@ -386,7 +402,17 @@ pub fn thumb_cmd(shell: &Shell, arg: &str) {
         println!("THUMB {}: {} x {} {} ({} us)", label, t.w, t.h, tr("iz keša", "from the cache"), us);
         return;
     }
-    match thumb::from_qoi(&pic[..n], t) {
+    let made = if pic[..n].starts_with(b"\xFF\xD8") {
+        // A JPEG photo (step 739): made straight from its bands.
+        crate::jpeg::thumb_from(&pic[..n], t).map_err(|e| {
+            let (sr, en) = e.words();
+            println!("THUMB {}: {}", label, tr(sr, en));
+            None
+        })
+    } else {
+        thumb::from_qoi(&pic[..n], t).map_err(Some)
+    };
+    match made {
         Ok((w, h)) => {
             let ms = (ticks().0 - t0) * 1000 / hz;
             cache.put(key, t);
@@ -413,12 +439,13 @@ pub fn thumb_cmd(shell: &Shell, arg: &str) {
                 );
             }
         }
-        Err(thumb::Bad::NotQoi) => println!(
+        Err(None) => {}
+        Err(Some(thumb::Bad::NotQoi)) => println!(
             "THUMB: {} {}",
             label,
-            tr("nije QOI slika (GRAB ih pravi).", "is not a QOI picture (GRAB makes them).")
+            tr("nije QOI ni JPEG slika (GRAB pravi QOI).", "is not a QOI or JPEG picture (GRAB makes QOI).")
         ),
-        Err(thumb::Bad::Short) => {
+        Err(Some(thumb::Bad::Short)) => {
             println!("THUMB: {} {}", label, tr("je kraća nego što kaže.", "is shorter than it says."))
         }
     }
@@ -484,7 +511,13 @@ pub fn notify(arg: &str) {
         if neo_rt::tell_desk(neo_rt::NOTIFY_SHOW, neo_rt::NOTIFY_LIST, 0) {
             println!("{}", tr("Spisak obaveštenja je na radnom stolu.", "The list of notifications is on the desk."));
         } else {
-            println!("NOTIFY needs the desk, and the desk is not running.");
+            println!(
+                "{}",
+                tr(
+                    "NOTIFY traži radnu površinu, a ona nije pokrenuta.",
+                    "NOTIFY needs the desk, and the desk is not running."
+                )
+            );
         }
         return;
     }
@@ -499,7 +532,13 @@ pub fn notify(arg: &str) {
     if neo_rt::notify(text, kind) {
         println!("{} {}", tr("Obaveštenje poslato:", "Notification sent:"), text);
     } else {
-        println!("NOTIFY needs the desk, and the desk is not running.");
+        println!(
+            "{}",
+            tr(
+                "NOTIFY traži radnu površinu, a ona nije pokrenuta.",
+                "NOTIFY needs the desk, and the desk is not running."
+            )
+        );
     }
 }
 
@@ -510,6 +549,10 @@ pub fn help_topic(arg: &str) -> Option<&'static str> {
     let (word, how) = arg.rsplit_once(' ').map_or((arg, ""), |(a, b)| (a.trim(), b.trim()));
     let (word, how) = if neo_rt::help::find(word).is_some() && !how.is_empty() { (word, how) } else { (arg, "") };
     let sr = crate::dos_lang() >= 2;
+    // Step 369: HELP NOTHELPED <topic>, HELP FEEDBACK, HELP REVIEW.
+    if let Some(done) = crate::helpfb::command(arg) {
+        return done.then_some("");
+    }
     if word.eq_ignore_ascii_case("topics") || word.eq_ignore_ascii_case("teme") {
         println!(
             "{}",
@@ -719,7 +762,7 @@ const KEYS: [&[KeyRow]; 7] = [
     ],
     &[
         ("Command+Space", "Win: Neo meni", "Win: the Neo menu"),
-        ("Command+Q", "zatvori kućicu (X)", "the close box (X)"),
+        ("Command+Q", "zatvori prozor (X)", "the close box (X)"),
         ("Command+M", "Prozor › Na Traku", "Window › To the Bar"),
         ("Activity Monitor", "Domar, TASKS", "the Caretaker, TASKS"),
         ("Trash", "Dijanina Korpa", "Dijana's Bin"),
@@ -728,7 +771,7 @@ const KEYS: [&[KeyRow]; 7] = [
     ],
     &[
         ("Ctrl+Amiga+Amiga", "Shift+Alt+Alt ili Ctrl+Alt+Del", "Shift+Alt+Alt or Ctrl+Alt+Del"),
-        ("desni taster: meni", "desni klik na traku menija", "right-click the menu bar"),
+        ("right button: menus", "desni klik na traku menija", "right-click the menu bar"),
         ("Amiga+M", "Prozor › Na Traku", "Window › To the Bar"),
         ("ASSIGN, C:, S:, LIBS:", "ASSIGN, C:, S:, LIBS: (korak 655)", "ASSIGN, C:, S:, LIBS: (step 655)"),
         ("S:Startup-Sequence", "S:startup-sequence, STARTUP", "S:startup-sequence, STARTUP"),
@@ -750,7 +793,7 @@ const KEYS: [&[KeyRow]; 7] = [
         ("PRINT 2+2", "CALC 2+2", "CALC 2+2"),
         ("LOAD \"\", RUN", "RUN <program>", "RUN <program>"),
         ("CAT, DIR mdv1_", "DIR DH0:", "DIR DH0:"),
-        ("QL izgled", "SETENV look ice (Win+L)", "SETENV look ice (Win+L)"),
+        ("QL look", "SETENV look ice (Win+L)", "SETENV look ice (Win+L)"),
     ],
     &[
         ("Home", "Win taster", "the Win key"),
@@ -776,7 +819,7 @@ pub fn keys_from(arg: &str) {
         println!("KEYS FROM WINDOWS | MAC | AMIGA | LINUX | QL | CONSOLE | RARE");
         return;
     };
-    println!("{:<24} {}", tr("Tamo", "There"), tr("Ovde, na Neo-u", "Here, on Neo"));
+    println!("{:<24} {}", tr("Tamo", "There").as_str(), tr("Ovde, na Neo-u", "Here, on Neo"));
     for (there, sr, en) in KEYS[n as usize - 1].iter() {
         println!("{:<24} {}", there, tr(sr, en));
     }

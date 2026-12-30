@@ -14,6 +14,8 @@
 4. Credits are kept in one file per program (`CREDITS`), and all four places read it, so they cannot disagree.
 5. A program under a different licence is a separate program (see [AMIGA.md](AMIGA.md)); its licence text is shown in About.
 
+**Our programs, not the plain ones** (the owner, 17 December 2026): where Neo has its own modified program, the Treasury, the Installer, the start menu and the promo offer only the Neo version, never the plain upstream program beside it; the base is still named and thanked. What each one adds and why it is easier: [UPSTREAM.md](UPSTREAM.md#our-programs-not-the-plain-ones).
+
 ## Names
 
 Taken from the specification; the rows from NeoFilm down are the November 2026 additions. NeoFilm and NeoPhoto were called FilmCraft and PhotoCraft until 4 December 2026 ([CREATIVE-APPS.md](CREATIVE-APPS.md), Names).
@@ -21,10 +23,10 @@ Taken from the specification; the rows from NeoFilm down are the November 2026 a
 | Neo name | Does | Based on |
 | --- | --- | --- |
 | Cabinet | files | Haiku Tracker, libarchive, GVfs |
-| Browser | web | WPE WebKit, Epiphany parts |
+| Voyager (was Browser; name decided 17 December 2026, inspired by Voyager, Amiga, 1997) | web | WPE WebKit, Epiphany parts |
 | Letter | mail: HTML writing, templates, previews, rules (earlier working name Pigeon; inspired by YAM, Amiga 1995, and Iris, MorphOS) | Geary core, lettre, Sequoia-PGP (see [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md)) |
-| Quill | writing: plain text, Markdown and HTML modes; export HTML, PDF, EPUB; send as mail | LibreOffice Writer core, pulldown-cmark, WPE WebKit (see [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md)) |
-| Abacus | spreadsheets | LibreOffice Calc |
+| Quill | writing: plain text, Markdown and HTML modes; export HTML, PDF, EPUB; send as mail | Neo's own program (not the LibreOffice core): own DOCX, ODT and RTF reader and writer in Rust from 1.0 (step 766), pulldown-cmark, WPE WebKit; *Open in LibreOffice* for the hard cases (see [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md)) |
+| Abacus | spreadsheets | LibreOffice Calc (Neo GUI over LibreOfficeKit in 1.1; the Neo face of LibreOffice first, step 1090) |
 | Canvas, Stage | drawing, slides | LibreOffice Draw, Impress |
 | Reader | PDF, EPUB, MOBI, comics; PDF notes, merge and split; bookshelf | Poppler, Foliate, qpdf |
 | Album | photo viewer and organiser | gThumb, with a Neo Kit interface |

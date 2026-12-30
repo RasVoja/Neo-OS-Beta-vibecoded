@@ -469,6 +469,39 @@ pub const HW_TASK_ACT: u64 = 32;
 /// `which` for `hardware`: the processor's temperature, its limit and the
 /// last hour (step 208), first line `record temp=<tenths> crit= hour=`.
 pub const HW_SENSORS: u64 = 33;
+/// The disk map for the Installer and dual boot (steps 230, 231 and 673):
+/// `disk`, `part` and `esp` records, one a line; nothing is written.
+pub const HW_DISKMAP: u64 = 34;
+/// `which` for `hardware`: the Installer's writing part (steps 674 to 681).
+/// The buffer holds `do <disk> <first byte> <bytes> <EFI partition>`,
+/// `undo <disk>` or `check`, ended by a NUL; after `do` the Windows script
+/// may follow, ended by two NULs. The answer: lines of text, or `error ...`.
+pub const HW_INSTALL: u64 = 35;
+/// `which` for `hardware`: the firmware's boot list (step 682): `uefi
+/// secure=<on|off|?> next=<####|->`, then `entry <####> <place> <on|off>
+/// <name>\t<file>` lines; `none` when not started by UEFI.
+pub const HW_UEFI_LIST: u64 = 36;
+/// `which` for `hardware`: BootNext set to the Windows Boot Manager (step
+/// 683): `next <####>` or `error ...`. A full restart follows. With
+/// `first neo` or `first windows` in the buffer that entry goes first in
+/// the boot order instead: `first <####>`.
+pub const HW_BOOT_WINDOWS: u64 = 37;
+/// `which` for `hardware`: Neo's chime on the left side only, then the
+/// right (step 868, `SOUND TEST LEFT` and `SOUND TEST RIGHT`).
+pub const HW_SOUND_LEFT: u64 = 38;
+pub const HW_SOUND_RIGHT: u64 = 39;
+/// `which` for `hardware`: a program's stereo mix (step 797,
+/// `neo-3dsound`): 16-bit frames, left then right, 24 kHz, 0.9 s at most;
+/// it replaces what was playing and the call returns at once. Any handle
+/// of the program will do (a game has its pass handle).
+pub const HW_GAME_MIX: u64 = 49;
+
+/// Plays a program's stereo mix (`HW_GAME_MIX`): `frames` interleaved
+/// left, right. The answer (text) is written over them afterwards.
+pub fn play_mix(any: Handle, frames: &mut [i16]) -> Result<usize, Error> {
+    check(unsafe { syscall(28, any, frames.as_mut_ptr() as u64, (frames.len() * 2) as u64, HW_GAME_MIX) })
+        .map(|n| n as usize)
+}
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
@@ -480,6 +513,9 @@ pub fn grab(console: Handle, op: u64, plan: u64) -> Result<u64, Error> {
     check(unsafe { syscall(47, console, op, plan, 0) })
 }
 pub const GRAB_PICTURE: u64 = 0;
+/// The desk's menu (its key focus handle): as Win+Shift+P (`plan` 0) or
+/// Win+Shift+R (`plan` 1), after the menu has closed.
+pub const GRAB_FROM_MENU: u64 = 7;
 pub const GRAB_RECORD: u64 = 1;
 pub const GRAB_STOP: u64 = 2;
 pub const GRAB_STATUS: u64 = 3;
@@ -599,6 +635,11 @@ pub fn keyboard_layout(h: Handle, op: u64) -> Result<u64, Error> {
 }
 pub const LAYOUT_SWITCH: u64 = 2;
 pub const LAYOUT_ASK: u64 = 3;
+/// Sticky keys (step 152): off, on, and the layout with sticky keys in
+/// bit 8 (for keyboard drivers).
+pub const STICKY_OFF: u64 = 5;
+pub const STICKY_ON: u64 = 6;
+pub const LAYOUT_ASK_STICKY: u64 = 7;
 pub const LAYOUT_CYRILLIC: u64 = 4;
 pub fn layout_set(n: u64) -> u64 {
     if n == 2 {
@@ -615,9 +656,9 @@ pub const LAYOUT_CHANGED: u64 = 9;
 /// the specification (8c) says: she speaks up by herself only at first
 /// start, after an error and when called. `a0` is one of the `TIP_` kinds.
 pub const DIJANA_TIP: u64 = 10;
-/// A Neo key combination for the desk (step 130), from the kernel to the
+/// A Win key combination for the desk (step 130), from the kernel to the
 /// display service: `a0` is the key (Tab, h, w, f, m or n, as typed with
-/// the Neo key held). It never reaches the window in focus.
+/// the Win key held). It never reaches the window in focus.
 pub const DESK_KEY: u64 = 11;
 /// The tag of a new look for the display service (step 149): a0 is 0 for
 /// Neo Silver, 1 for the ICE Look.
@@ -686,6 +727,14 @@ pub fn set_menubar(on: bool) {
 /// The tag that starts the first-steps tour (step 142) on the desk: the
 /// Welcome window comes to the front with its first page.
 pub const TOUR: u64 = 14;
+/// TOUR's a1, bit 0: *Do not show again* is saved in ENVARC:tour.
+pub const TOUR_HIDDEN: u64 = 1;
+/// TOUR's a1, bit 1: only the saved state for the box; the tour is not
+/// opened.
+pub const TOUR_STATE_ONLY: u64 = 2;
+/// TOUR's a1, bit 2: the Welcome window does not open at the start
+/// (`TOUR WELCOME OFF`, ENVARC:welcome; the owner's S-178 test).
+pub const TOUR_WELCOME_HIDDEN: u64 = 4;
 
 /// BENCH's results for the *Neo SysInfo* window (step 422): a0 the
 /// processors, a1 four marks (times 1000, 16 bits each) against the
@@ -830,12 +879,52 @@ impl fmt::Write for ConsoleClient {
 
 pub struct Console;
 
+/// Where `print!` also copies its text while a capture runs (Neo DOS
+/// `TEE`, step 776): the buffer, its size and how much is used.
+static mut CAPTURE: (*mut u8, usize, usize) = (core::ptr::null_mut(), 0, 0);
+
+/// Starts copying everything printed into `buf` (what does not fit is
+/// left out). One capture at a time.
+pub fn capture_start(buf: &mut [u8]) {
+    unsafe { CAPTURE = (buf.as_mut_ptr(), buf.len(), 0) };
+}
+
+/// Ends the capture; returns how many bytes were copied.
+pub fn capture_end() -> usize {
+    unsafe { QUIET = false };
+    unsafe { core::mem::replace(&mut *core::ptr::addr_of_mut!(CAPTURE), (core::ptr::null_mut(), 0, 0)).2 }
+}
+
+/// While a quiet capture runs, `print!` writes only into the buffer, not
+/// on the screen (Neo DOS `>`, `>>`, `NIL:` and `|`, step 274).
+static mut QUIET: bool = false;
+
+/// Like `capture_start`, but nothing reaches the screen until
+/// `capture_end`.
+pub fn capture_quiet(buf: &mut [u8]) {
+    capture_start(buf);
+    unsafe { QUIET = true };
+}
+
 impl fmt::Write for Console {
     fn write_str(&mut self, s: &str) -> fmt::Result {
         // The kernel refuses an empty text, and one refused piece ends the
         // whole line: "{}." with an empty argument lost its full stop.
         if s.is_empty() {
             return Ok(());
+        }
+        // Safe: programs print from one thread; the buffer outlives the
+        // capture (capture_end is called before it goes).
+        unsafe {
+            let c = &mut *core::ptr::addr_of_mut!(CAPTURE);
+            if !c.0.is_null() {
+                let n = s.len().min(c.1 - c.2);
+                core::ptr::copy_nonoverlapping(s.as_ptr(), c.0.add(c.2), n);
+                c.2 += n;
+            }
+            if QUIET {
+                return Ok(());
+            }
         }
         print(s).map(|_| ()).map_err(|_| fmt::Error)
     }
@@ -913,6 +1002,88 @@ pub const CARETAKER: u64 = 33;
 /// Iconifies a program window (step 228): a0 0 the newest program window
 /// that is not Neo DOS's, 1 brings every icon back.
 pub const ICONIFY: u64 = 34;
+/// Accessibility for the desk (steps 151 and 153): a0 the pointer size
+/// (1, 2 or 3 times), a1 bit 0 the focus ring around the window in focus.
+pub const ACCESS: u64 = 35;
+/// The goodbye screens on shutting down (step 875): a0 0 off, 1 on, 2
+/// show "Dijana is sad to see you go" for two seconds now, 3 show "Good
+/// night" (GOODBYE TEST).
+pub const GOODBYE: u64 = 36;
+/// The time zone for the Bar's clock (the S-172 test: the Bar showed UTC
+/// while DATE knew the zone): a0 the seconds to add to UTC, as an i64.
+pub const CLOCK_OFFSET: u64 = 37;
+/// The Quick panel by the clock (step 991): a0 0 toggles it, 1 opens, 2
+/// closes.
+pub const QUICK_PANEL: u64 = 38;
+/// The three pages of the desk (step 993): a0 how many pages (1 or 3), a1
+/// the page shown (0 Work, 1 Favourites, 2 Play).
+pub const DESK_PAGES: u64 = 39;
+/// The Clock tile's face (step 996): a0 0 digital, 1 analogue.
+pub const CLOCK_FACE: u64 = 40;
+/// Effects of the looks (round 8, 23 December 2026): a0 1 the Spectrum's
+/// loading stripes and attribute clash for three seconds (`CLASH`, step
+/// 308), 2 the ICE stipple on the desk, a1 1 on or 0 off (step 267); 12
+/// Bright Pane's dark panels, a1 1 on or 0 off (step 1358).
+pub const LOOK_FX: u64 = 41;
+/// One row of your own pointer (step 371): a0 the row (0 to 18), a1 two
+/// bits a cell for its 12 cells (0 clear, 1 the edge, 2 the body); a0 99
+/// brings the drawn arrow back, a0 98 puts your own pointer on.
+pub const POINTER_ROW: u64 = 42;
+/// The pointer follows the look (step 370): a0 1 on, 0 always white with
+/// a black edge.
+pub const POINTER_THEME: u64 = 43;
+/// More accessibility for the desk (steps 155 to 158): a0 1 the scale in
+/// percent (a1: 100 to 300), 2 the reader line on (a1 1) or off, 3 the
+/// text size of window titles and the reader line (a1: 1 to 3).
+pub const ACCESS_MORE: u64 = 44;
+/// The Time Traveller's picture runs across the desk (step 365): a0 1 the
+/// car drives forward (a backup), 2 the machine travels back (a restore).
+pub const TIMETRIP_SHOW: u64 = 45;
+/// Help: *This page did not help* was pressed (step 369); the desk only
+/// says thanks, Neo DOS keeps the note. a0 the topic.
+pub const HELP_NOT_HELPED: u64 = 46;
+/// The resident on the Bar (steps 620 to 624): a0 0 Dijana, 1 the
+/// Mangalica piglet, 2 the Cat, 3 the Chimpanzee, 4 none (the logo
+/// follows: the NB monogram).
+pub const RESIDENT: u64 = 47;
+/// The look's animated corner (steps 600 to 608): a0 0 off, 1 on, 2 the
+/// scene a1 (0 the look's own, 1 Yugonostalgia, 2 the spit and the Kolo,
+/// 3 Roots, 4 Brass Works, 5 Retrofuture, 6 the Platinum Ball, 7 QL, 8
+/// the other looks).
+pub const ANIM: u64 = 48;
+/// Round 11 on the desk: a0 1 the screen saver (a1 0 off, 1 Stars, 2
+/// Boing, 3 Clock), 2 its wait in seconds, 3 show it now, 4 the light strip
+/// on the Bar (a1 1 on), 5 trust colours on the title bars (a1 1 on), 6
+/// Concert mode (a1 1 on), 7 a pulse of the light strip.
+pub const DESK_MORE: u64 = 49;
+/// The menus and the Prefs window (steps 1375 to 1377, 789): a0 0 opens
+/// the Prefs window (a1 0 its icons, 1 + k hub k, 9 Menus); a0 1 groups
+/// flat (a1 1), 2 expert items, 3 command names, 4 shortcuts, 5 submenus
+/// on hover, 6 favourites on top (a1 0 to 5), 7 the hidden groups (a1 a
+/// mask, bit k = group k).
+pub const MENU_PREFS: u64 = 50;
+/// Neo awards (step 1379): a0 0 the switch (a1 0 off, 1 quiet, 2 full);
+/// 1 the card of built-in award a1 (`neo_trophy::DAY_ONE[a1]`); 2 Dijana
+/// says that award's line.
+pub const TROPHY: u64 = 51;
+/// The desk is told the game sound (step 797, `GAMESOUND`): a0 0 off, 1
+/// speakers, 2 headphones; a1 the volume, 0 to 100. Prefs shows them.
+pub const GAMESOUND: u64 = 52;
+/// Eye effects the processor draws (round 44, EYE-CANDY 9b): a0 1 the
+/// night light (a1 0 off, 1 to 3 warmer), 2 the zoom lens (a1 0 off, 2 or
+/// 3 times), 3 the Neo DOS window as a Galaksija CRT (a1 1 on, 0 off).
+pub const EYE_FX: u64 = 53;
+/// Snap and layouts (step 1420, `WINDOW SNAP`): a0 1 the left half, 2 the
+/// right half, 3 the whole desk, 4 back to where it was, 5 to 8 the
+/// quarters (top left, top right, bottom left, bottom right) for the
+/// window in front; 10 two side by side, 11 three columns, 12 one large
+/// and two small, 13 four quarters for the windows in front.
+/// 20 opens the view of all windows (step 1421), 21 closes it.
+pub const SNAP: u64 = 54;
+/// The thin status strip along the top of the desk (step 1424, `LIGHTS`):
+/// a0 0 off, 1 cyan (working), 2 green (done), 3 amber (waiting for you).
+/// A click on it types `lights` into Neo DOS, which says why.
+pub const STATUS_LIGHT: u64 = 55;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.
@@ -983,12 +1154,12 @@ pub mod help {
             key: "looks",
             name: ("Izgled i teme", "Looks and themes"),
             learn: (
-                "Sedam izgleda i tvoja tema iz fajla (THEME LOAD). Win+L menja izgled odmah.",
-                "Seven looks and your own theme file (THEME LOAD). Win+L changes the look at once.",
+                "27 izgleda, Centrala tema i Vremeplov u meniju Prikaz; ANIM ugao i RESIDENT stanar. Win+L menja izgled.",
+                "27 looks, Theme Central and the time machine in View; the ANIM corner and RESIDENT. Win+L switches looks.",
             ),
             do_it: "theme",
             watch: 4,
-            open: ("Izgled > Izaberi izgled...", "View > Choose a look..."),
+            open: ("Prikaz > Izaberi izgled...", "View > Choose a look..."),
         },
         Topic {
             key: "neodos",
@@ -1025,14 +1196,14 @@ pub mod help {
         },
         Topic {
             key: "screen",
-            name: ("Ekran i karta", "Screen and card"),
+            name: ("Ekran i grafička kartica", "Screen and card"),
             learn: (
-                "GFX pokazuje kartu i monitor, GFX MODE mod i osvežavanje, GFX MODES sve modove.",
+                "GFX pokazuje grafičku karticu i monitor, GFX MODE mod i osvežavanje, GFX MODES sve modove.",
                 "GFX shows the card and monitor, GFX MODE the mode and refresh, GFX MODES every mode.",
             ),
             do_it: "gfx mode",
             watch: 0,
-            open: ("Izgled > Ekran i karta", "View > Screen and card"),
+            open: ("Prikaz > Ekran i grafička kartica", "View > Screen and card"),
         },
         Topic {
             key: "pictures",
@@ -1071,7 +1242,7 @@ pub mod help {
             key: "crash",
             name: ("Kad program padne", "When a program crashes"),
             learn: (
-                "Kosač kaže šta je stalo i nudi Nastavi, Ponovo, Detalji. GURU SAVE čuva izveštaj.",
+                "Kosač kaže šta je stalo i nudi Nastavi, Restartuj, Detalji. GURU SAVE čuva izveštaj.",
                 "The Grim Reaper says what stopped and offers Continue, Restart, Details. GURU SAVE keeps a report.",
             ),
             do_it: "guru",
@@ -1243,3 +1414,33 @@ fn panic(info: &core::panic::PanicInfo) -> ! {
     println!("panic: {}", info.message());
     exit(-1)
 }
+
+/// DISKHEALTH (step 763): the NVMe health log as `key=value` lines.
+pub const HW_DISK_HEALTH: u64 = 41;
+/// NTP, ROUTE, TRACE, DNS (step 250): the words go in the buffer, ended by 0.
+pub const HW_NET_TOOLS: u64 = 42;
+/// LOCK (step 768): `now`, `pin <sha-256 hex>`, `pin off`, `state`.
+pub const HW_LOCK: u64 = 43;
+/// The clipboard (step 771): `set\n<text>`, `add\n<text>`, `get`.
+pub const HW_CLIP: u64 = 44;
+/// PRINTERS (step 708): the USB printers, `path|vid:pid|protocol|Device ID`
+/// a line each.
+pub const HW_PRINTERS: u64 = 45;
+/// ENERGY (step 579): `rapl <source> <microjoules> <ticks>` or `none <why>`.
+pub const HW_ENERGY: u64 = 46;
+/// HW 47 (step 1353): "<USB0|USB1|DH1> <dir/>", the names in one
+/// directory of a mounted volume, one a line.
+pub const HW_LIST_UNDER: u64 = 47;
+/// HW 48 (step 1389): SOUND OUT. "auto", "line", "front", "hdmi" or ""
+/// (only asks); lines "setting <iface>.<alt> <outputs> [playing]", then
+/// "moving", "hdmi not yet" or "no usb card", then "chosen <word>".
+pub const HW_SOUND_OUT: u64 = 48;
+/// HW 50 (step 1395): DISKS. "" lists every NVMe drive, one line
+/// `drive=<n> model=<..> mib=<..> use=<dh0|read|seen> queues=<..> max_kib=<..>`
+/// (and `refused=<why>`); "speed" adds `speed_one=<MB/s> us=<..> ok=<..>`
+/// and `speed_many=...`, 32 MiB read one command at a time, then several.
+pub const HW_DISKS: u64 = 50;
+/// HW 51 (step 1407): USB SPEED. One line a stick:
+/// `stick=<n> how=<UAS|UAS3|BOT> mib=<..> ms=<..> mbs=<MB/s> name=<..>`
+/// (UAS3 is UAS with USB 3 streams), up to 16 MiB read from its start.
+pub const HW_USB_SPEED: u64 = 51;

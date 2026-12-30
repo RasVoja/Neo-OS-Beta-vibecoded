@@ -3,7 +3,7 @@
 # resulting ELF files (see fortress/build.rs).
 [workspace]
 resolver = "2"
-members = ["neo-rt", "hello-rust", "crash", "runner", "neodos", "console", "hello-console", "keyboard", "display", "hello-window", "neo-gfx", "terminal", "neo-keys", "neo-ring", "ring-send"]
+members = ["neo-rt", "hello-rust", "crash", "runner", "neodos", "console", "hello-console", "keyboard", "display", "hello-window", "neo-gfx", "terminal", "neo-keys", "neo-ring", "ring-send", "neo-guide", "neo-dos", "neo-hw", "neo-look", "neo-locale", "neo-lux", "neo-basic", "neo-wave", "neo-disc", "neo-zip", "neo-jpeg", "neo-print", "neo-zim", "neo-font", "neo-ui", "neo-trophy", "neo-arena22", "arena22", "neo-25dgui", "neo-3dsound"]
 
 [profile.dev]
 panic = "abort"
@@ -11,3 +11,6 @@ panic = "abort"
 [profile.release]
 panic = "abort"
 opt-level = "s"
+# Neo Zen (step 391): no symbol tables in BOOT:, nothing reads them; the
+# boot image stays under scripts/zen-limits.txt.
+strip = true

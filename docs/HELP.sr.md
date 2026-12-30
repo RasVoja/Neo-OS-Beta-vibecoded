@@ -49,6 +49,20 @@ Svaka strana pomoći piše se jednom, u Markdown-u, na engleskom i srpskom (`hel
 - **Korisničko uputstvo** (nekoliko strana po programu): zadaci, sa slikama.
 - **Priručnik** (tehnički): prečice, formati, Neo DOS komande. Ovo je deo za iskusne.
 
+## Lako na vrhu, snaga ispod
+
+Pravilo vlasnika od 23. decembra 2026 (*„Ease of use, power is beneath”*, koraci 1211 do 1217 u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md#verzije-10-i-11-lako-na-vrhu-snaga-ispod-koraci-1211-do-1217)) oblikuje svaku stranu pomoći i svaki tutorijal:
+
+| Gde | Na vrhu (krajnji korisnik) | Ispod (napredni korisnik) |
+| --- | --- | --- |
+| Strana pomoći programa | *Lakši put*: jedan jednostavan ulaz, u tri koraka sa slikama | Okvir *Dublje* na kraju: prozor *Stručno…*, Neo DOS komanda, Neo BASIC naredba, fajl u `ENVARC:` |
+| Brzi početak i korisničko uputstvo | Samo jednostavan put | Jedan red *Više u Priručniku* sa linkom |
+| Priručnik | | Svaka opcija, filter, komanda i fajl, sa primerima |
+| Tutorijali (prvi start, 758, 737) | Svaka lekcija prvo uradi zadatak na jednostavan način | Poslednja kartica svake lekcije, *Ispod haube*, pokazuje isti zadatak iz Neo DOS-a ili Neo BASIC-a; može da se preskoči |
+| Prefs | Tri do pet izbora po strani | *Prikaži stručne opcije* dodaje stručne redove na mestu (korak 1217), *Prikaži kao tekst* otvara fajl |
+
+Reči u pomoći: *Više…* i *Stručno…* (EN *More…* i *Expert…*), nikad „napredni režim” ili „pro režim”. Strana pomoći koja pokaže stručnu opciju pre jednostavnog puta je greška, isto kao program koji to uradi.
+
 ## Svaki program ima istu prvu stranu pomoći
 
 „Na čemu je ovaj program zasnovan”, sa istim podacima kao „O programu” ([APP-NAMES.sr.md](APP-NAMES.sr.md)), pa „Kako početi”. Igre počinju sa „Kako se igra” ([GAMES.sr.md](GAMES.sr.md)).
@@ -57,7 +71,7 @@ Svaka strana pomoći piše se jednom, u Markdown-u, na engleskom i srpskom (`hel
 
 Vlasnikov cilj: pomoć i pretraga koje su **interaktivnije, privlačnije i intuitivnije**, lake za početnike, i rade na nivou **celog OS-a**, ne samo unutar dokumentacije.
 
-- **Jedno polje za pretragu svega.** Neo+Razmak (paleta komandi) i polje za pretragu programa Pomoć traže u jednom lokalnom indeksu (Nađi): strane pomoći, **stavke menija otvorenog programa**, **strane Podešavanja**, programe, Neo DOS komande, tvoje fajlove i strane „Ako prelazite sa…”. Rezultati su grupisani po vrsti: *Uradi* (podešavanje ili komanda menija, otvara se na licu mesta), *Nauči* (strana pomoći), *Pogledaj* (kratak video), *Otvori* (fajl ili program).
+- **Jedno polje za pretragu svega.** Win+Razmak (paleta komandi) i polje za pretragu programa Pomoć traže u jednom lokalnom indeksu (Nađi): strane pomoći, **stavke menija otvorenog programa**, **strane Podešavanja**, programe, Neo DOS komande, tvoje fajlove i strane „Ako prelazite sa…”. Rezultati su grupisani po vrsti: *Uradi* (podešavanje ili komanda menija, otvara se na licu mesta), *Nauči* (strana pomoći), *Pogledaj* (kratak video), *Otvori* (fajl ili program).
 - **Pitaj svojim rečima, i rečima svog starog sistema.** Kad ukucaš *Control Panel*, *Start meni*, *Finder*, *Workbench*, *Prefs* ili *LOAD ""*, nađe se Neo stvar koja radi isti posao, uz red koji to kaže (*U NBPOS-u je to Podešavanja*). Radi bez mreže; razume greške u kucanju i reči latinicom, ćirilicom ili na engleskom.
 - **„Pokaži mi” iz svakog rezultata.** Na rezultat koji je mesto na ekranu može da se pokaže: okvir pulsira oko pravog dugmeta, korak po korak, a korisnik sam klikne. Nikad ne klikće umesto korisnika.
 - **Probaj bez straha.** Koraci tutorijala koji nešto menjaju rade u malom folderu za vežbu, pa početnik dok uči ne može da pokvari prave dokumente.
@@ -78,8 +92,8 @@ Strane koje olakšavaju prelaz: pokazuju **šta je isto, šta je drugačije i gd
 
 | Prelazite sa | Šta strana pokazuje |
 | --- | --- |
-| **Windows** | Start meni → Neo meni i Neo+Razmak; traka zadataka → Traka; Explorer → Ormar; Control Panel → Podešavanja; Ctrl+Alt+Del → Domar; slova diskova → imenovani diskovi (`DH0:`, `USB0:`); File History → Vremeplov |
-| **macOS i klasični Mac OS** | Traka menija gore ostaje; Finder → Ormar; Spotlight → Neo+Razmak; Time Machine → Vremeplov; tema Prvi Sto za ljubitelje System 7 ([CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md)) |
+| **Windows** | Start meni → Neo meni i Win+Razmak; traka zadataka → Traka; Explorer → Ormar; Control Panel → Podešavanja; Ctrl+Alt+Del → Domar; slova diskova → imenovani diskovi (`DH0:`, `USB0:`); File History → Vremeplov |
+| **macOS i klasični Mac OS** | Traka menija gore ostaje; Finder → Ormar; Spotlight → Win+Razmak; Time Machine → Vremeplov; tema Prvi Sto za ljubitelje System 7 ([CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md)) |
 | **Linux** | Linux kutija za tvoje programe (Flatpak); školjka → Neo DOS ili Linux školjka; gde je otišao `~/.config` (`ENV:`); paketi → Riznica |
 | **AmigaOS, MorphOS, AROS** | Workbench → Sto; CLI i Shell → Neo DOS sa istim komandama; Ctrl+Amiga+Amiga → **Shift+Alt+Alt** (meki reset), tvrdi reset levi Shift + desni Shift + Esc; assign-ovi, `ENV:`/`ENVARC:`, ekrani i povlačenje ekrana; izgledi Workbench i Ambient ([AMIGA.sr.md](AMIGA.sr.md), [MORPHOS.sr.md](MORPHOS.sr.md), [THEMES.sr.md](THEMES.sr.md)) |
 | **Sinclair QL, ZX Spectrum, Commodore 64 i 128** | Neo BASIC iz SuperBASIC-a i NextBASIC-a, navike `LOAD`/`SAVE`, izgledi ICE, Spectrum i GEOS, emulatori u Arkadi ([NEO-BASIC.sr.md](NEO-BASIC.sr.md), [THEMES.sr.md](THEMES.sr.md)) |
@@ -103,6 +117,23 @@ Strane koje olakšavaju prelaz: pokazuju **šta je isto, šta je drugačije i gd
 | 368 | Strane *Ako prelazite sa…* za Windows, macOS, Linux, AmigaOS/MorphOS/AROS, QL/Spectrum/Commodore, konzole i retke računare, SR i EN, sa tabelama tastera |
 | 369 | Videi iz promo sekcije u pomoći (bez mreže), paketi pomoći kroz Obnovu, spisak za pregled na svakom izdanju, *Ova strana nije pomogla* |
 
+## Uputstva po verzijama (koraci 733 do 737, dodato 12. decembra 2026)
+
+Vlasnik je rekao da (12. decembar 2026) za uputstva za svaki program, u tri faze. Koriste tri sloja odozgo i jedan izvor; koraci 366 do 369 ostaju kakvi jesu.
+
+| Verzija | Korak | Šta korisnik dobija | Gde | Oko |
+| --- | --- | --- | --- | --- |
+| 1.0 | 733 | Kratka strana pomoći u svakom programu koji ide u izdanje, SR i EN: šta je, na čemu je zasnovan, prve tri stvari, tasteri | F1, pull-down Pomoć › Ovaj program, Neo DOS `HELP <program>` | 2 č-m |
+| 1.0 | 734 | Pisano uputstvo za radnu površinu i osnovne programe, HTML i PDF, SR i EN, umesto beta priručnika | Pomoć › Uputstvo, Neo DOS `MANUAL`, `guide/`, Neo folder | 2 č-m |
+| 1.1 | 735 | Puno uputstvo za svaki program: Uputstvo i Priručnik za svaki program | Pomoć › Uputstvo za ovaj program, `MANUAL <program>` | 6 č-m |
+| 1.1 | 736 | Poglavlja za pro paket (korak 728) i osvežavanje uz svako najnovije upstream izdanje (korak 732), sa stranom *Šta je novo* | isto | 1,5 č-m, pa oko 0,2 č-m po izdanju |
+| 1.2 | 737 | Interaktivni tutorijali u programima: lekcije u pravom prozoru sa "Pokaži mi", kopija za vežbu, pauza i nastavak, nivoi za decu, svakodnevne korisnike i profesionalce, format lekcije za zajednicu i škole | Pomoć › Tutorijali, Neo DOS `LEARN <program>` | 4 č-m |
+| | | **Ukupno** | | **15,5 č-m** |
+
+Inspirisano: WinHelp (Windows 3.0, 1990), AmigaGuide po programu (AmigaOS 3.0, 1992), Apple Guide coach marks (System 7.5, 1994), Apple Help Viewer (Mac OS 8.5, 1998), ugrađeni Inkscape tutorijali (2000-te, za proveru). Srpski aspekt: latinica i ćirilica iz jednog izvora, prvo naše reči, paket lekcija za informatiku u osnovnoj školi, i ton korak po korak iz *Računari u vašoj kući* (1984). Detalji i stanje su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).
+
+Kako se promovišu pomoć, uputstva i zajedničko učenje: [LEARNING.sr.md](LEARNING.sr.md).
+
 ## Slike iz pravog sistema
 
 Proba paljenja pokreće sistem u QEMU-u, otvara svaki program u glavnim stanjima i snima sliku ekrana sa imenom sa spiska (`help/shots.list`). Program Pomoć prikazuje te fajlove, a HTML i PDF gradnja uključuju iste fajlove. Kad se interfejs promeni, slike se promene sa sledećom gradnjom. Danas repozitorijum već ima ovakve snimke ekrana u `docs/img/`.
@@ -112,6 +143,15 @@ Strelicu, okvir ili broj dodaje povrh slike mala skripta iz tekstualnog fajla (`
 ## Početak već danas
 
 Repozitorijum već ima beta priručnik (HTML) i demoe u `docs/html/`, i šest PDF dokumenata. Prvi korak je da se oni prebace u gradnju iz jednog izvora, pa da se doda program Pomoć u sistemu kad radna površina postoji.
+
+## Pomoć uči gde ne pomaže (23. decembar 2026, korak 369)
+
+| Ko | Šta |
+| --- | --- |
+| Obični korisnik | Svaka otvorena tema ima dugme *Nije pomoglo · Did not help*; Dijana se zahvaljuje |
+| Napredni korisnik | `HELP NOTHELPED <tema>`, `HELP FEEDBACK` (koje strane nisu pomogle i koliko puta), `HELP REVIEW` (spisak kroz koji prolazi svako izdanje) |
+
+Beleške ostaju u `DH0:helpnotes` na ovom računaru; ništa se ne šalje. Inspirisano: "Was this page helpful?" na sajtovima dokumentacije (Microsoft Docs 2016, MDN 2017).
 
 ## Alat za gradnju
 

@@ -30,14 +30,14 @@
 MMU</h1>
 <p><strong>English</strong> · <a href="../html-sr/CPU-PROFILES.sr.html">Srpski</a> ·
 Plan and first step, 3 December 2026 (MID priority)</p>
-<p>Neo Boing Platinum OS Lite runs on ordinary x86_64 PCs. It should use
-what a newer processor can do (the AVX2 vector unit of a Zen 2, the PCID
-of an Intel 10th generation) and still run on the minimum, an Athlon 64
-X2 or Core 2. This page splits that into three
-<strong>profiles</strong>. Each feature says whether Lite uses it, how
-it is detected with CPUID, and what happens when the processor does not
-have it. <strong>A missing feature is never a crash: Lite falls back to
-the older way.</strong></p>
+<p>Neo Boing Platinum OS runs on ordinary x86_64 PCs. It should use what
+a newer processor can do (the AVX2 vector unit of a Zen 2, the PCID of
+an Intel 10th generation) and still run on the minimum, an Athlon 64 X2
+or Core 2. This page splits that into three <strong>profiles</strong>.
+Each feature says whether NBPOS uses it, how it is detected with CPUID,
+and what happens when the processor does not have it. <strong>A missing
+feature is never a crash: NBPOS falls back to the older
+way.</strong></p>
 <h2 id="what-is-done-step-495">What is done (step 495)</h2>
 <p>At every start Fortress reads CPUID and writes three lines to the
 boot log:</p>
@@ -99,7 +99,7 @@ Intel</td>
 <p>The same as plain text:</p>
 <ul>
 <li>Base AMD64 is the minimum: x87, MMX, SSE and SSE2 for numbers; NX,
-global pages, PAT and 2 MB pages for memory. Everything in Lite must
+global pages, PAT and 2 MB pages for memory. Everything in NBPOS must
 work with only this.</li>
 <li>Middle adds SSE3 to SSE4.2, POPCNT and CMPXCHG16B; often 1 GB pages,
 and PCID on Intel.</li>
@@ -109,8 +109,8 @@ Zen 2 has none.</li>
 <li>AVX-512 (Ice Lake, the mobile 10th generation, and Zen 4) is noted
 as an extra on top, never needed.</li>
 </ul>
-<h2 id="each-feature-cpuid-use-in-lite-fallback">Each feature: CPUID,
-use in Lite, fallback</h2>
+<h2 id="each-feature-cpuid-use-in-nbpos-fallback">Each feature: CPUID,
+use in NBPOS, fallback</h2>
 <table>
 <thead>
 <tr class="header">
@@ -119,7 +119,7 @@ use in Lite, fallback</h2>
 <th>Base</th>
 <th>Zen 2</th>
 <th>Intel 10th</th>
-<th>Use in Lite</th>
+<th>Use in NBPOS</th>
 <th>Fallback</th>
 </tr>
 </thead>
@@ -288,13 +288,15 @@ only threads that used it), programs built with SSE2</td>
 <tr class="odd">
 <td>497</td>
 <td>NX on (EFER.NXE, also on every other processor): program data,
-stacks, heaps and device pages get the no-execute bit</td>
+stacks, heaps and device pages get the no-execute bit <strong>First part
+coded (17 December 2026), REAL-PC-TEST 4by.</strong></td>
 <td>CPUID 8000_0001</td>
 <td>0.2 pm</td>
 </tr>
 <tr class="even">
 <td>498</td>
-<td>Global kernel pages (CR4.PGE, G bit on kernel entries)</td>
+<td>Global kernel pages (CR4.PGE, G bit on kernel entries) <strong>First
+part coded (17 December 2026), REAL-PC-TEST 4by.</strong></td>
 <td>CPUID 1</td>
 <td>0.1 pm</td>
 </tr>
@@ -308,13 +310,15 @@ flush), INVPCID where present</td>
 <tr class="even">
 <td>500</td>
 <td>SMEP, SMAP (STAC/CLAC around every copy from or to a program) and
-UMIP</td>
+UMIP <strong>First part coded (17 December 2026), REAL-PC-TEST
+4by.</strong></td>
 <td>CPUID 7</td>
 <td>0.4 pm</td>
 </tr>
 <tr class="odd">
 <td>501</td>
-<td>1 GB pages for the kernel's identity map</td>
+<td>1 GB pages for the kernel's identity map <strong>First part coded
+(17 December 2026), REAL-PC-TEST 4by.</strong></td>
 <td>CPUID 8000_0001</td>
 <td>0.1 pm</td>
 </tr>
@@ -331,7 +335,8 @@ versions chosen at start</td>
 <td>The profile in About and Settings › This computer, and in the level
 detection of <a href="REQUIREMENTS.html">REQUIREMENTS</a> (steps 400 to
 411); <code>SETENV SAVE cpu-profile base</code> forces a lower profile
-for tests</td>
+for tests <strong>First part coded (17 December 2026), REAL-PC-TEST
+4by.</strong></td>
 <td>495</td>
 <td>0.2 pm</td>
 </tr>
@@ -452,7 +457,7 @@ gen</td>
 <tr class="even">
 <td>Windows x64 passes floats in XMM; MSVC <code>long double</code> is
 64-bit</td>
-<td>confirmed, but about Windows, not Lite</td>
+<td>confirmed, but about Windows, not NBPOS</td>
 <td>Microsoft x64 calling convention</td>
 </tr>
 <tr class="odd">
@@ -509,7 +514,7 @@ Athlon 64 X2 and the NX, CR3, PGE and INVLPG notes. Wrong is "Zen 2 has
 PCID". Doubtful or inaccurate: fast gather on Zen 2, "LOCK + INVLPG",
 CLFLUSH for DMA, and "no Spectre slowdown". Not confirmed: AMD-V in the
 QNX Hypervisor. The Windows compiler notes are true but do not matter
-for Lite. Only the parts an ordinary PC can use are kept; the QNX
+for NBPOS. Only the parts an ordinary PC can use are kept; the QNX
 context is left out.</p>
 <h2 id="serbian-angle">Serbian angle</h2>
 <p><code>PROFILE</code> and the boot lines will get Serbian text with

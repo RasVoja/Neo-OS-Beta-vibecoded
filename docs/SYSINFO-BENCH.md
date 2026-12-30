@@ -2,7 +2,7 @@
 
 **English** · [Srpski](SYSINFO-BENCH.sr.md) · Plan, 30 November 2026 · **LOW priority** (after the ISO test and QL/ICE Look)
 
-*Plan page; steps 419 to 421 are coded (4 December 2026), 422 to 424 to come ([lite]).*
+*Plan page; steps 419 to 421 are coded (4 December 2026), 422 to 424 to come ([1.0]).*
 
 Today `BENCH` in Neo DOS runs ten mixed memory tests and gives one "Neo memory score" (PR #138). The owner wants it to become what SysInfo was on the Amiga: numbers you can **compare**, words that make you **smile**, and a **nice window**.
 

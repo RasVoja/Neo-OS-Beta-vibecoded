@@ -4,7 +4,7 @@
 
 Most of NBPOS learns from the classics (AmigaOS, classic Mac, BeOS, RISC OS, Plan 9). This page looks the other way: at systems and projects that are new or still moving in 2026, and asks one question of each: *what does it do that would make the ideal OS better, and what should we not copy?* The owner asked about FlowOS, HexOS, AnyVM and "Anywhere OS"; we added the research systems that matter most for an "OS with a human face" (Redox, Theseus, Fuchsia, Qubes OS, NixOS, MINIX 3).
 
-Everything taken from here is **[lite]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed. Coding steps **355 to 360** at the end. Every idea carries its *Inspired by* credit.
+Everything taken from here is **[1.0]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed. Coding steps **355 to 360** at the end. Every idea carries its *Inspired by* credit.
 
 ## At a glance
 
@@ -87,6 +87,8 @@ Everything taken from here is **[lite]**: software only, on ordinary x86_64 and 
 **What it is:** the whole system, packages and settings, written as one file; build it again anywhere and you get the same system. Every change is a new *generation* you can boot back into (we already credit this for `ENV:` versions).
 
 **What NBPOS takes:** **Neo Recipe** (SR: *Recept*), without the programming language. Settings › *Take my Neo with me* writes one readable text file: installed programs from Treasury, theme, Bar, `ENVARC:` settings, Home Server shares, Guests. On a new PC the installer (or `RECIPE APPLY` in Neo DOS) reads it, shows the plan in sentences like the installer already does, and builds the same Neo. Documents travel with Time Traveller, not in the recipe.
+
+More from NixOS (17 December 2026): packages by group, Treasury as a shelf, generations of programs, *Try it*, steps 878 to 884, [NIXOS.md](NIXOS.md).
 
 *Inspired by: NixOS (Eelco Dolstra, 2003/2006), Fedora Kickstart (Red Hat, 1999), Apple Migration Assistant (2003).*
 

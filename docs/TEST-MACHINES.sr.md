@@ -17,7 +17,7 @@ Iz sistemskog izveštaja koji je poslao probač.
 | Grafika | Intel Arc B580 Graphics (porodica Battlemage, BMG-G21, ASRock ploča, 12 GB GDDR6, 192 bita, PCI 8086:E20B na magistrali 3, veza x8) |
 | Viđeni PCI id-ovi | AMD 1022:1480 korenski kompleks, 1481 IOMMU, 1482 host most, 1483 i 1484 mostovi; Intel 8086:E2F0 i E2FF (mostovi kartice) |
 
-Šta Neo Boing Platinum OS Lite danas radi sa njom:
+Šta Neo Boing Platinum OS danas radi sa njom:
 
 - **Ekran:** ISO traži od boot loadera 1920 x 1080 sa 32 bita (UEFI GOP,
   koji Arc kartice imaju). Koristi se bilo koji režim koji loader da, a desk ga

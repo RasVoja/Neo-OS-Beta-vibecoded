@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Pregledač: pregled za 1.0, 1.1 i 1.2</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="pregledač-pregled-za-10-11-i-12">Pregledač: pregled za 1.0, 1.1
+i 1.2</h1>
+<p>Pregledač je program koji se najčešće otvara, pa dobija jednu stranu
+koja ga pokazuje celog: šta dolazi u 1.0, šta dodaje 1.1, a šta 1.2.
+Vlasnik je tražio ovaj pregled u README-u, promo materijalu,
+dokumentaciji i videu (12. decembar 2026). Ova strana <strong>ne dodaje
+korake u plan</strong>: skuplja korake koji već postoje. <strong>Prvi
+pregledač je u 1.0</strong> (vlasnik, 17. decembar 2026: <em>„Bez
+browsera OS danas nema smisla”</em>): korak 894 u <a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a> je sam pregledač;
+ozbiljniji apdejti i retro modovi (Retro prikaz 877, 704 do 707) ostaju
+za 1.1 i 1.2. Detalji svake opcije, sa <em>Inspirisano sa</em>, stavkom
+menija i srpskim aspektom, su u <a
+href="BROWSER-OPTIONS.sr.html">BROWSER-OPTIONS.sr.md</a> (koraci 700 do
+707).</p>
+<p><strong>Ime (odlučeno 17. decembra 2026):</strong>
+<strong>Putnik</strong> na srpskom, <strong>Voyager</strong> na
+engleskom (odeljak 6). Ispod, <em>Pregledač</em> znači Putnik.</p>
+<p><strong>Parole:</strong> <em>Kraj ratova pregledača</em> (<em>End of
+Web Wars</em>) · <strong>Mirno pregledanje, tvoja pravila.</strong>
+(engleski: <em>Calm browsing, your rules</em>). Bez superlativa koji Neo
+porede sa drugim pregledačem po imenu.</p>
+<h2 id="1-pravilo-u-jednoj-tabeli">1. Pravilo u jednoj tabeli</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Načelo</th>
+<th>Šta znači</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Jedan Pregledač</td>
+<td>Nema drugog programa za veb: motori, privatnost i paneli rastu u
+jednom Pregledaču (<a
+href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a>)</td>
+</tr>
+<tr class="even">
+<td>Motor za stranicu, ne stranica za motor</td>
+<td>Pregledač bira motor po kartici i po sajtu; ti vidiš samo
+stranicu</td>
+</tr>
+<tr class="odd">
+<td>Privatnost uključena od prvog dana</td>
+<td>Bez naloga, bez oblaka kompanije, zaštita uključena čim ga prvi put
+otvoriš</td>
+</tr>
+<tr class="even">
+<td>Pretraga bez AI</td>
+<td>Mojeek podrazumevano, DuckDuckGo NoAI kao brzi izbor, sopstveni
+SearXNG kao dodatni izbor; nikad Google kao podrazumevani</td>
+</tr>
+<tr class="odd">
+<td>Bez AI kompanija</td>
+<td>Nema Opera Aria ni Brave Leo; jedini asistent je Pitaj Neo (1.2,
+offline, otvoreni model)</td>
+</tr>
+<tr class="even">
+<td>Prvo x86_64</td>
+<td>Svaka opcija prvo na x86_64, ARM stub dok ARM tester ne javi</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-po-verzijama">2. Po verzijama</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Verzija</th>
+<th>Motori i pretraga</th>
+<th>Privatnost i bezbednost</th>
+<th>Udobnost</th>
+<th>Koraci</th>
+<th>č-m (procena)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1.0</strong></td>
+<td><strong>Osnova Putnika (894, prvi pregledač u 1.0):</strong> WebKit
+veb prikaz u Neo prozoru, adresna traka sa pretragom, kartice, istorija,
+obeleživači, preuzimanja, katanac; drugi motor (Servo ili Gecko) po
+kartici kad stranica ne radi; zajednički obeleživači, Ključar, pravila
+Brave</td>
+<td>Štit po sajtu, kolačić-baneri se odbijaju sami, čisti linkovi, samo
+HTTPS, Zaboravi ovaj sajt</td>
+<td>Kartice sa strane, gomile kartica, dve stranice jedna pored druge,
+radni prostori = Neo Projekti, Brzo biranje, Win+K brze komande, pokreti
+mišem, teme prate Neo izgled, uspavane kartice i ograničenja, Čitač sa
+čitanjem naglas, stranica ćirilicom ili latinicom</td>
+<td>894, 251, 700-703, 876</td>
+<td>5 za 894, ~7 za 700-703 (251 je u 251-257)</td>
+</tr>
+<tr class="even">
+<td><strong>1.1</strong></td>
+<td>isto</td>
+<td>Zaštita od otiska pregledača, privatni prozor kroz Tor, kontejneri
+vezani za korisničke profile, sinhronizacija samo između tvojih Neo
+računara, WireGuard VPN u podešavanjima mreže (podrazumevano isključen),
+odbrana na vratima: iskačući prozori, lažna obaveštenja, liste za
+phishing, Karantin za preuzimanja sa ClamAV-om, sandbox po kartici</td>
+<td>Lanci komandi, bočni panel sa Neo programima, Zaviri u link, video
+iskače u svoj prozor, snimak cele stranice u Isečke</td>
+<td>704-707</td>
+<td>~9,4</td>
+</tr>
+<tr class="odd">
+<td><strong>1.2</strong></td>
+<td><strong>Tri motora ovim redom:</strong> prvi WebKit (najbrži), drugi
+Gecko, treći Chromium kao poslednja rezerva, prvi samo gde se pokaže da
+najbolje prikazuje</td>
+<td><em>Sakrij AI kutije na stranicama</em> (čet-oblačići i AI odgovori
+koje sajtovi guraju)</td>
+<td>Pitaj Neo može da pretražuje preko pretraživača samog Pregledača i
+odgovara sa linkovima ka izvorima, samo kad dozvoliš</td>
+<td>671; tri motora još bez broja koraka</td>
+<td>2 za 671</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-šta-ne-uzimamo">3. Šta ne uzimamo</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Šta</th>
+<th>Zašto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AI kompanija u pregledaču (Opera Aria, Brave Leo)</td>
+<td>nema AI iz oblaka kompanije u Neo-u</td>
+</tr>
+<tr class="even">
+<td>Brave Rewards, BAT, kripto novčanik</td>
+<td>reklame i kripto nisu Neo</td>
+</tr>
+<tr class="odd">
+<td>Besplatni „VPN" kompanije, Opera Turbo</td>
+<td>saobraćaj ide preko servera kompanije; umesto toga Tor i tvoj
+WireGuard</td>
+</tr>
+<tr class="even">
+<td>Google ili pretraga sa AI odgovorima kao podrazumevana</td>
+<td>Neo je DeGoogled; ostaje Mojeek</td>
+</tr>
+<tr class="odd">
+<td>Pošta, kalendar i RSS u Pregledaču</td>
+<td>to već rade Pismo, Kalendar i pločica Vesti</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-srpski-aspekt">4. Srpski aspekt</h2>
+<ul>
+<li>Stranica <strong>ćirilicom ili latinicom</strong> jednim klikom (Neo
+ideja).</li>
+<li>Početni set Brzog biranja sa eUpravom, RTS-om i Mojeek-om, imena
+ćirilicom ili latinicom.</li>
+<li>Čitanje naglas srpskim Piper glasom.</li>
+<li>Prepoznaje srpske prevarne stranice (lažne nagrade, „paket čeka") u
+1.1.</li>
+<li>WireGuard da dijaspora stigne do svog Neo računara u Srbiji.</li>
+</ul>
+<h2 id="5-promocija-video-i-demo-plan-nije-renderovano">5. Promocija,
+video i demo (plan, nije renderovano)</h2>
+<p>Videi i HTML demoi se renderuju samo na milestone (pravilo
+renderovanja), pa je ovo plan za sledeći.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Materijal</th>
+<th>Šta</th>
+<th>Gde</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>README</td>
+<td>kratak odeljak o Pregledaču sa parolama i ovom tabelom</td>
+<td><a href="../../README.sr.md">README.sr.md</a></td>
+</tr>
+<tr class="even">
+<td>Promocija</td>
+<td>par parola u listi Neo Zen parola</td>
+<td><a href="NEO-ZEN.sr.html">NEO-ZEN.sr.md</a> odeljak 2</td>
+</tr>
+<tr class="odd">
+<td>Video <em>Pregledač: mirno pregledanje, tvoja pravila</em> (60 do 90
+s, SR i EN, engleski video sa engleskim slikama)</td>
+<td>scenario ispod</td>
+<td>renderuje se na sledećem milestone-u</td>
+</tr>
+<tr class="even">
+<td>HTML demo <em>neo-pregledac</em></td>
+<td>jedna strana: brojač Štita, promena motora na stranici koja ne radi,
+prekidač ćirilica/latinica, Brzo biranje</td>
+<td>renderuje se na sledećem milestone-u</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scenario videa (SR; engleski video ima iste kadrove sa
+engleskim tekstom):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Vreme</th>
+<th>Slika</th>
+<th>Tekst na ekranu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0:00</td>
+<td>Neo radni sto, Dijana otvara Pregledač iz Neo menija</td>
+<td><em>Jedan Pregledač.</em></td>
+</tr>
+<tr class="even">
+<td>0:08</td>
+<td>Stranica koja ne izgleda dobro; Pregledač menja motor u kartici</td>
+<td><em>Motor za stranicu, ne stranica za motor.</em></td>
+</tr>
+<tr class="odd">
+<td>0:20</td>
+<td>Dugme Štit broji blokirane pratioce; kolačić-baner nestaje sam</td>
+<td><em>Privatnost od prvog dana.</em></td>
+</tr>
+<tr class="even">
+<td>0:32</td>
+<td>Meni pretrage: Mojeek, DuckDuckGo NoAI, SearXNG</td>
+<td><em>Pretraga bez AI odgovora. Nikad Google kao
+podrazumevani.</em></td>
+</tr>
+<tr class="odd">
+<td>0:42</td>
+<td>Kartice sa strane, dve stranice jedna pored druge, Brzo biranje sa
+eUpravom i RTS-om</td>
+<td><em>Tvoje kartice, po tvome.</em></td>
+</tr>
+<tr class="even">
+<td>0:54</td>
+<td>Stranica prelazi sa ćirilice na latinicu jednim klikom</td>
+<td><em>Ćirilica ili latinica, jednim klikom.</em></td>
+</tr>
+<tr class="odd">
+<td>1:02</td>
+<td>Vremenska linija 1.0 → 1.1 → 1.2 (Tor prozor, WireGuard, tri
+motora)</td>
+<td><em>1.0 je današnji plan, 1.1 i 1.2 slede.</em></td>
+</tr>
+<tr class="even">
+<td>1:12</td>
+<td>Neo logo sa Dijanom</td>
+<td><em><strong>Kraj ratova pregledača. Mirno pregledanje, tvoja
+pravila.</strong></em></td>
+</tr>
+</tbody>
+</table>
+<p>Inspirisano sa: Odyssey Web Browser (MorphOS, 2008), Microsoft Edge
+IE režim (2021), Brave (2019), Vivaldi (2016), Opera (1995), Zen Browser
+(2024), Mojeek (2004), DuckDuckGo NoAI (2025), /e/OS (2020).</p>
+<h2 id="6-odluka-ime-pregledača-17-decembar-2026">6. Odluka: ime
+Pregledača (17. decembar 2026)</h2>
+<p>Vlasnik je odlučio (17. decembar 2026): Pregledač se na engleskom
+zove <strong>Voyager</strong>, a na srpskom <strong>Putnik</strong>.
+Jedan program, dva imena, kao drugi Neo programi (Gramofon / Gramophone,
+Ormar / Cabinet). U start meniju, pull-down menijima, Pomoći i Neo DOS-u
+(<code>PUTNIK</code>, EN <code>VOYAGER</code>) ime prati jezik
+sistema.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Gde</th>
+<th>Engleski</th>
+<th>Srpski</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ime programa, start meni, naslovna traka</td>
+<td>Voyager</td>
+<td>Putnik</td>
+</tr>
+<tr class="even">
+<td>Neo DOS komanda</td>
+<td><code>VOYAGER</code></td>
+<td><code>PUTNIK</code></td>
+</tr>
+<tr class="odd">
+<td>Docs i promocija</td>
+<td>Voyager (the Neo browser)</td>
+<td>Putnik (Neo pregledač)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inspirisano:</strong> Voyager (Oliver Wagner, VaporWare,
+Amiga, 1997, proveriti). Provera imena (žigovi, drugi projekti sa imenom
+Voyager) ostaje da se uradi pre javnog izdanja; odluka važi dok ta
+provera ne kaže drugačije.</p>
+<h3 id="omaž-voyager-u">Omaž Voyager-u</h3>
+<p>Voyager je bio veb pregledač za Amigu, koji je 1995. započeo
+<strong>Oliver Wagner</strong> (VaporWare) i razvijao ga zajedno sa
+<strong>Davidom Gerberom</strong> (zapek). Voyager 3 je najavljen 1999.
+(stabilna 3.3.125 u aprilu 2000) i radio je na AmigaOS-u, MorphOS-u (gde
+je dolazio uz sistem) i CaOS-u. Prikazivao je HTML 3.2 i deo HTML 4, sa
+okvirima, JavaScript-om, SSL-om i Flash-om, a kritičari su hvalili brze
+tabele i JavaScript. Oliver Wagner je preminuo 2016; 18. oktobra 2017.
+David Gerber je objavio izvorni kod pod GPL licencom. Istorijski kod je
+na <a
+href="https://github.com/zapek/Voyager">github.com/zapek/Voyager</a>, a
+razvoj se nastavlja na <a
+href="https://github.com/amigazen/Voyager">github.com/amigazen/Voyager</a>,
+gde je izašla nova verzija (verziju i licencu proveriti). Neo te
+repozitorijume koristi <strong>samo kao referencu za ideje</strong>; kod
+se ne kopira.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Iz Voyager-a</th>
+<th>U Neo Putniku / Voyager-u</th>
+<th>Korak</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Animirani logo na traci alata koji se pokreće dok se strana učitava
+(V³ pod MUI-jem; tačan izgled proveriti)</td>
+<td>Mala <strong>platinasta kugla koja se vrti</strong> u uglu trake
+alata dok se strana učitava, mirna kad je gotovo; u Mirnim efektima samo
+menja boju</td>
+<td>876</td>
+</tr>
+<tr class="even">
+<td>Ime i ljudi</td>
+<td>Pomoć › O Putniku: <em>„Ime po Voyager-u za Amigu (VaporWare, 1995).
+U spomen na Olivera Wagnera, uz zahvalnost Davidu Gerberu.”</em></td>
+<td>876</td>
+</tr>
+<tr class="odd">
+<td>Brz na slabim mašinama, brze tabele</td>
+<td><strong>Retro prikaz</strong> za slabe PC-jeve i stare strane
+(ispod)</td>
+<td>877</td>
+</tr>
+<tr class="even">
+<td>ARexx port za skripte u pregledaču</td>
+<td>Radnje Putnika kao Lux portovi (<code>neo-lux.library</code>, korak
+864)</td>
+<td>864</td>
+</tr>
+<tr class="odd">
+<td>Podešavanja po sajtu, keš slika, lista preuzimanja</td>
+<td>već u koracima 700 do 707</td>
+<td>700 do 707</td>
+</tr>
+</tbody>
+</table>
+<h3 id="izgled-voyager-a-i-zasluge-u-o-programu">Izgled Voyager-a i
+zasluge u O programu</h3>
+<p><strong>Referenca: Voyager • Next Generation 2.10 (10. februar 1997),
+vlasnikov snimak ekrana od 17. decembra 2026.</strong> Prozor, odozgo
+nadole:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Deo</th>
+<th>Voyager 2.10</th>
+<th>U Neo Putniku / Voyager-u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Traka dugmadi</td>
+<td>Velika siva MUI dugmad sa ikonom i natpisom: Back, Forward (plavi
+trouglovi), Home, Reload, Images, Find, Print, Stop</td>
+<td>raspored trake <em>Klasični Voyager</em> (Podešavanja › Putnik ›
+Traka alata), sa našim ikonama u aktivnom Neo izgledu; podrazumevani
+raspored ostaje kao u 700 do 703</td>
+</tr>
+<tr class="even">
+<td>Logo, gore desno</td>
+<td>Trougaono „V” sa kuglom, animirano dok se strana učitava</td>
+<td>Korak 876: naše trougaono „V” sa <strong>platinastom kuglom koja se
+vrti</strong>, nacrtano u Neo-u, ne originalna grafika</td>
+</tr>
+<tr class="odd">
+<td>Red za adresu</td>
+<td>Polje <em>Location:</em>, dugme za pretragu i <em>Add</em>
+(obeleživač)</td>
+<td>isti red; <em>Dodaj</em> stavlja stranu u Brzo biranje (702)</td>
+</tr>
+<tr class="even">
+<td>Red Fastlinks</td>
+<td>Red male korisničke dugmadi sa natpisom i adresom (Vapor, AT, Amiga
+Web, Amigaworld, Alta Vista, Archie, Yahoo, News)</td>
+<td><strong>Brze veze</strong> kao opcioni red ispod adrese, popunjen iz
+Brzog biranja; srpski početni skup (eUprava, RTS, Mojeek…)</td>
+</tr>
+<tr class="odd">
+<td>Strana</td>
+<td>Siva MUI pozadina, bitmap fontovi u stilu Topaz-a</td>
+<td>Retro prikaz iz koraka 877 ima isti osećaj</td>
+</tr>
+<tr class="even">
+<td>Statusna traka</td>
+<td><em>Document done.</em> levo, naslov strane i polje napretka
+desno</td>
+<td>ista podela; polje napretka prati traku napretka teme</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Voyager 3.x:</strong> 17. decembra 2026 nije mogao da se
+proveri nijedan javni snimak verzije 3.x (Wikipedia, amiga-news.de i
+arhivirano uputstvo za Voyager opisuju funkcije i podešavanja, ne
+izgled). Voyager 3 je najavljen u maju 1999, stabilna 3.3.125 izašla je
+16. aprila 2000, a alfa 3.3 iz avgusta 2000 donela je nov engine za
+raspored. Uputstvo iz tog vremena navodi Fastlink dugmad sa natpisom i
+adresom, komande dugmadi (ARexx) i MUI podešavanja boja i fontova, pa
+pretpostavljamo da raspored iznad važi i za 3.x.
+<strong>Proveriti</strong> prema izdanju na amigazen/Voyager ili
+vlasnikovoj kopiji, i to samo kao referencu za opis; grafika se ne
+kopira.</p>
+<p><strong>Zasluge u Pomoć › O Putniku (Neo):</strong></p>
+<blockquote>
+<p>Ime po <strong>Voyager-u</strong> za Amigu, autor <strong>Oliver
+Wagner</strong> (VaporWare, od 1995), kasnije razvijan sa
+<strong>Davidom Gerberom</strong> (zapek), izvorni kod pod GPL licencom
+od 2017. U spomen na Olivera Wagnera. Voyager je stajao na
+<strong>MUI-ju</strong> <strong>Stefana Stuntza</strong>;
+<strong>Bookmarks.mcc, Listtree.mcc i Busy.mcc</strong> napravio je
+<strong>Klaus „kmel” Melchior</strong>; <strong>Textview.mcc</strong>
+<strong>E. P. Pritchard</strong>; slike dugmadi i originalnu animaciju
+<strong>Robert „Devo” Bradman</strong>. Neo Putnik je nov program i ne
+koristi njihov kod ni grafiku; ovo je naša zahvalnost.</p>
+</blockquote>
+<p>Ova imena se slažu sa onim što docs već kažu (Oliver Wagner,
+VaporWare, 1995; David Gerber za kasnije verzije i GPL izdanje 2017; MUI
+Stefana Stuntza u <a href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a> i
+stranama o Neo Kit-u). Ekran 2.10 zahvaljuje i listi testera po
+nadimcima; Neo tu listu ne ponavlja.</p>
+<h3 id="retro-prikaz-veb-od-1997-do-2003">Retro prikaz: veb od 1997. do
+2003.</h3>
+<p>Opcioni režim po kartici (Prikaz › <em>Retro prikaz</em>, Neo DOS
+<code>PUTNIK RETRO &lt;adresa&gt;</code>): strana se crta kako ju je
+crtao pregledač tog vremena, HTML 3.2 i 4 sa CSS 1 i 2, podrazumevano
+bez JavaScript-a, okviri i tabele kao tada, fontovi Topaz i Workbench,
+po želji 256 boja sa ditheringom i prozor 800 × 600. Za: stare i
+arhivirane strane (dugme <em>Wayback Machine</em> otvara stranu kakva je
+bila u izabranoj godini), lične strane iz vremena Amige i jugoslovenskog
+interneta, ljubitelje retro računara i veoma slabe PC-jeve gde je pun
+engine pretežak. Engine: jezgro <strong>NetSurf-a</strong> (HTML 4, CSS
+2.1, sopstvene male biblioteke; GPL-2.0 i MIT, proveriti), koje i danas
+radi na Amigi, kao treći, mali engine pored WebKit-a i drugog engine-a;
+bez novog programa.</p>
+<p><strong>Inspirisano:</strong> Voyager (Oliver Wagner i David Gerber,
+VaporWare, Amiga, 1995 do 2002, GPL 2017); AWeb (Yvon Rozijn, Amiga,
+1996, kasnije otvoren kod, proveriti); NetSurf (RISC OS, 2002, kasnije
+mnoge platforme); Wayback Machine (Internet Archive, 2001).</p>
+<h3 id="kod-17-decembar-2026-prvi-deo-koraka-876">Kod (17. decembar
+2026, prvi deo koraka 876)</h3>
+<p>Neo DOS <code>PUTNIK</code> (EN <code>VOYAGER</code>) i Pomoć › <em>O
+Putniku (Voyager)</em>: platinasta kugla (kugla na kvadrate, osvetljena
+odozgo levo, šesnaest okreta; <code>PUTNIK BALL</code> pokazuje četiri)
+i <em>O Putniku</em> sa poreklom imena, <em>U spomen na Olivera Wagnera.
+Hvala Davidu Gerberu.</em> i dva linka ka izvornom kodu, samo kao izvor
+ideja. Kugla na traci alata dok se strana učitava stiže sa samim
+pregledačem (koraci 251 do 257, 700 do 707).
+<code>user/neodos/src/voyager.rs</code>.</p>
+</body>
+</html>

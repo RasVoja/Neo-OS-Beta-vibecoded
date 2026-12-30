@@ -372,10 +372,15 @@ pub fn stop((id, control): (u64, Arc<ipc::Port>), good_night: bool) -> Stopped {
     crate::console::set_tee(None);
     crate::pointer::set_sink(None);
     crate::input::set_layout_sink(None);
-    crate::input::set_focus(None);
+    // Step 875: while the goodbye screen is up, any key goes to the
+    // display service and skips it; a1 1 says a restart follows (no
+    // goodbye screen then).
+    crate::input::set_focus(if good_night { Some(control.clone()) } else { None });
     ipc::withdraw(NAME);
-    control.send(ipc::Message::new(QUIT, [if good_night { GOOD_NIGHT } else { 0 }, 0, 0]));
+    let restart = crate::input::RESTART.load(core::sync::atomic::Ordering::Relaxed) as u64;
+    control.send(ipc::Message::new(QUIT, [if good_night { GOOD_NIGHT } else { 0 }, restart, 0]));
     let code = process::wait(id);
+    crate::input::set_focus(None);
     // Its back buffer goes back to the frame allocator.
     *BACK.lock() = None;
     // A program that was stopped answers with a negative code.
@@ -419,7 +424,7 @@ pub fn self_test() -> (bool, String) {
         (0, 0, 0xFFFFFFu32),            // the menu bar at the top (step 614)
         (300, 120, 0xECECEA),           // the window's title bar
         (300, 215, 0xFFFFFF),           // the window's page
-        (404 + rx, 500 + by, 0xFFFFFF), // Dijana's greeting bubble
+        (711 + rx, 500 + by, 0xFFFFFF), // Dijana's greeting bubble (its right edge stays; S-172 fix)
         (600 + rx, 290, 0xF4F6F3),      // the Clock tile
         (595 + rx, 440, 0xF4F6F3),      // the Meter tile, under it
         (740 + rx, 407, 0xFFFFFF),      // the end of the Meter's memory gauge
@@ -588,11 +593,11 @@ pub fn window_test() -> (bool, String) {
 
 /// Steps 127 to 130 on the desk, with bin/hello-window: its window is
 /// dragged (only its picture moves, the program draws nothing and the
-/// picture is not made again), made a screen of its own with Neo+F (its
+/// picture is not made again), made a screen of its own with Win+F (its
 /// pixels four times larger), the screen is pulled down by its title bar
 /// so the desk shows above it, sent behind the desk and brought back with
-/// Neo+M, made a window again, minimized with Neo+H (it slides into the
-/// Bar), brought back with Neo+Tab (it slides out) and closed with Neo+W.
+/// Win+M, made a window again, minimized with Win+H (it slides into the
+/// Bar), brought back with Win+Tab (it slides out) and closed with Win+W.
 #[cfg_attr(not(target_arch = "x86_64"), allow(dead_code))]
 pub fn desk_test() -> (bool, String) {
     let Some(fb) = find() else {
@@ -654,7 +659,7 @@ pub fn desk_test() -> (bool, String) {
         crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) == teal && px(nx + 190, ny + 112) == amber),
     );
 
-    // 128: Neo+F makes it a screen: 200 x 120 pixels scaled by k in the
+    // 128: Win+F makes it a screen: 200 x 120 pixels scaled by k in the
     // middle under the screen's title bar.
     let k = (dw / 200).min((dh - 28) / 120).max(1);
     let (sx, sy) = ((dw - 200 * k) / 2, 28 + (dh - 28 - 120 * k) / 2);
@@ -670,26 +675,46 @@ pub fn desk_test() -> (bool, String) {
     go(dw / 2, 310, 0);
     let desk_above = || px(5, 100) != black && px(5, 100) != teal && px(5, 100) == px(20, 100);
     ok &= check("pulled down", crate::thread_tests::wait_until(50, || screen(300) && desk_above()));
-    // Neo+M: behind the desk; again: in front, at the top.
+    // Win+M: behind the desk; again: in front, at the top.
     neo(b'm');
     ok &= check("behind", crate::thread_tests::wait_until(50, || !screen(300) && !screen(0) && desk_above()));
     neo(b'm');
     ok &= check("in front", crate::thread_tests::wait_until(50, || screen(0)));
-    // Neo+F again: a window where it was.
+    // Win+F again: a window where it was.
     neo(b'f');
     ok &= check("window again", crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) == teal && desk_above()));
 
-    // 129 and 130: Neo+H minimizes it (it slides into the Bar), Neo+Tab
-    // brings it back (it slides out), Neo+W closes it.
+    // 129 and 130: Win+H minimizes it (it slides into the Bar), Alt+Tab
+    // (the quick switch, 0x15 since step 1421 gave Win+Tab the view of all
+    // windows) brings it back (it slides out), Win+W closes it.
     neo(b'h');
     ok &= check("minimized", crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) != teal));
-    neo(b'\t');
+    neo(0x15);
     ok &= check("back", crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) == teal));
     neo(b'w');
     let code = process::wait(id);
     ok &= check("closed", code == 0);
     let passed = crate::input::DESK_KEYS.load(Ordering::Relaxed) - keys;
     ok &= check("keys", passed == 7);
+    // 768: Win+Shift+L locks the desk; while locked the keys are the
+    // lock's, a wrong PIN leaves it locked, the right one opens it.
+    let sum = crate::lock::sum(b"2468");
+    let hex: alloc::string::String = sum.iter().map(|b| alloc::format!("{:02x}", b)).collect();
+    crate::lock::run(&alloc::format!("pin {}", hex));
+    let opened = crate::lock::OPENED.load(Ordering::Relaxed);
+    crate::input::push_key(b'L', 8 | 1);
+    sched::sleep(5);
+    ok &= check("locked", crate::lock::locked());
+    for &k in b"1111\r" {
+        crate::input::push_key(k, 0);
+    }
+    ok &= check("wrong PIN", crate::lock::locked());
+    for &k in b"2468\r" {
+        crate::input::push_key(k, 0);
+    }
+    ok &= check("unlocked", !crate::lock::locked() && crate::lock::OPENED.load(Ordering::Relaxed) == opened + 1);
+    crate::lock::run("pin off");
+    sched::sleep(5);
     let st = stop(service, false);
     // Without its own picture, every one of the ten moves would have made
     // the window again; with it, only what the program drew (eleven

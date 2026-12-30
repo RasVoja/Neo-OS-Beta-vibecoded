@@ -74,6 +74,19 @@ const P_OUT_AMP: u32 = 0x12;
 /// The rates and sample sizes a converter takes (section 7.3.4.7).
 const P_PCM: u32 = 0x0A;
 const GET_PIN_SENSE: u32 = 0xF09;
+// Digital (HDMI and DisplayPort) verbs.
+const SET_DIGI_CONVERT_1: u32 = 0x70D;
+const SET_CVT_CHAN_COUNT: u32 = 0x72D;
+const SET_HDMI_DIP_INDEX: u32 = 0x730;
+const SET_HDMI_DIP_DATA: u32 = 0x731;
+const SET_HDMI_DIP_XMIT: u32 = 0x732;
+const SET_DEVICE_SEL: u32 = 0x735;
+/// Intel's vendor verbs: bit 0 shows the 2nd and 3rd pins and converters.
+const INTEL_GET_VENDOR: u32 = 0xF81;
+const INTEL_SET_VENDOR: u32 = 0x781;
+/// A pin's kind for HDMI or DisplayPort, with a monitor seen behind it
+/// (5) or not (6), after the analog kinds 0 to 2.
+const KIND_HDMI: u32 = 5;
 
 // Widget types (bits 20 to 23 of the widget capabilities).
 const W_OUTPUT: u32 = 0;
@@ -158,7 +171,8 @@ struct Path {
     /// node behind it, and so on).
     select: [u8; 6],
     len: usize,
-    /// The pin's kind: 0 line out, 1 speaker, 2 headphones.
+    /// The pin's kind: 0 line out, 1 speaker, 2 headphones, 5 HDMI or
+    /// DisplayPort with a monitor, 6 the same with none seen (step 1274).
     kind: u32,
 }
 
@@ -323,6 +337,9 @@ impl Hda {
             }
             hda.codecs[hda.codec_count] = vendor;
             hda.codec_count += 1;
+            if vendor >> 16 == 0x8086 {
+                hda.intel_all_pins(cad, vendor);
+            }
             hda.find_paths(cad);
         }
         if hda.codec_count == 0 {
@@ -499,9 +516,19 @@ impl Hda {
                     continue; // cannot send sound out
                 }
                 let config = self.verb(cad, nid, GET_CONFIG_DEFAULT, 0).unwrap_or(0);
-                let kind = config >> 20 & 0xF;
+                let caps = self.param(cad, nid, P_PIN_CAPS);
+                let mut kind = config >> 20 & 0xF;
                 // Connectivity 1: nothing is connected to this pin.
-                if config >> 30 == 1 || kind > 2 {
+                if config >> 30 == 1 {
+                    continue;
+                }
+                // Step 1274: an HDMI or DisplayPort pin (caps bits 7, 24);
+                // a monitor seen behind it sorts it first among them.
+                let digital = caps & (1 << 7 | 1 << 24) != 0;
+                if digital && matches!(kind, 4 | 5 | 6) {
+                    let seen = self.verb(cad, nid, GET_PIN_SENSE, 0).unwrap_or(0) & 1 << 31 != 0;
+                    kind = if seen { KIND_HDMI } else { KIND_HDMI + 1 };
+                } else if kind > 2 {
                     continue;
                 }
                 let mut path = Path { codec: cad, nodes: [0; 6], select: [0; 6], len: 1, kind };
@@ -583,11 +610,59 @@ impl Hda {
         let dac = p.nodes[p.len - 1] as u32;
         let _ = self.verb(cad, dac, SET_FORMAT, self.mode().word() as u32);
         let _ = self.verb(cad, dac, SET_STREAM_CHANNEL, STREAM << 4);
+        if p.kind >= KIND_HDMI {
+            self.open_digital(cad, pin, dac);
+        }
+    }
+
+    /// Step 1274: Intel's HDMI codecs hide their 2nd and 3rd pins and
+    /// converters until the vendor verb shows them (as Linux's
+    /// intel_haswell_enable_all_pins). The verb lives on node 2 from Ice
+    /// Lake on (Battlemage is 0x281e), 0x0b on Gemini Lake, 8 before.
+    fn intel_all_pins(&mut self, cad: u32, vendor: u32) {
+        let model = vendor & 0xFFFF;
+        let nid = match model {
+            0x280d => 0x0b,
+            m if m >= 0x280f => 0x02,
+            _ => 0x08,
+        };
+        if let Some(v) = self.verb(cad, nid, INTEL_GET_VENDOR, 0) {
+            if v != 0xFFFF_FFFF && v & 1 == 0 {
+                let _ = self.verb(cad, nid, INTEL_SET_VENDOR, (v | 1) & 0xFF);
+            }
+        }
+    }
+
+    /// An HDMI or DisplayPort way out: the converter's digital output on,
+    /// two channels, the pin's first device, and an audio InfoFrame that
+    /// says "two channels, the rest from the stream" (CEA-861).
+    fn open_digital(&mut self, cad: u32, pin: u32, dac: u32) {
+        let _ = self.verb(cad, dac, SET_CVT_CHAN_COUNT, 1);
+        let _ = self.verb(cad, dac, SET_DIGI_CONVERT_1, 0x01);
+        let _ = self.verb(cad, pin, SET_DEVICE_SEL, 0);
+        let frame = audio_infoframe();
+        let _ = self.verb(cad, pin, SET_HDMI_DIP_INDEX, 0);
+        for b in frame {
+            let _ = self.verb(cad, pin, SET_HDMI_DIP_DATA, b as u32);
+        }
+        // Send it with every frame (best effort), as Linux does.
+        let _ = self.verb(cad, pin, SET_HDMI_DIP_XMIT, 0xC0);
     }
 
     /// Plays `ms` milliseconds of what is in the buffer (it loops), then
     /// stops. Needs the timer (it sleeps), so only from a program's call.
     fn play(&mut self, ms: u64) -> Result<(), &'static str> {
+        self.start()?;
+        crate::sched::sleep(ms.div_ceil(10));
+        stop_stream(self.regs, self.out_sd);
+        Ok(())
+    }
+
+    /// Starts the stream on what is in the buffer and returns at once (it
+    /// loops until `stop_stream`).
+    fn start(&mut self) -> Result<(), &'static str> {
+        // A game's mix that was still due to stop is replaced by this.
+        STOP_AT.store(0, Ordering::Relaxed);
         if !self.has_out() {
             return Err("no way out to a speaker");
         }
@@ -625,10 +700,48 @@ impl Hda {
         // The stream number in bits 20 to 23 of the control register.
         set8(r, sd + SD_CTL + 2, (STREAM << 4) as u8);
         set8(r, sd + SD_CTL, 2);
-        crate::sched::sleep(ms.div_ceil(10));
-        set8(r, sd + SD_CTL, 0);
-        wait(10_000, || reg8(r, sd + SD_CTL) & 2 == 0);
         Ok(())
+    }
+
+    /// Step 797: writes interleaved stereo frames (left, right) at
+    /// `CLIP_RATE` into the sound buffer, stretched to the mode's rate,
+    /// silence after them; returns the milliseconds.
+    fn render_stereo(&mut self, frames_in: &[i16]) -> usize {
+        let mode = self.mode();
+        let rate = mode.rate;
+        let wide = mode.frame_bytes() == 8;
+        let n = frames_in.len() / 2;
+        let used = (n * rate / CLIP_RATE).min(rate);
+        for i in 0..rate {
+            let (l, r): (i32, i32) = if i >= used || n == 0 {
+                (0, 0)
+            } else {
+                let pos = i * CLIP_RATE * 256 / rate;
+                let (a, f) = (pos / 256, (pos % 256) as i32);
+                let a0 = a.min(n - 1);
+                let a1 = (a + 1).min(n - 1);
+                let mix = |ch: usize| {
+                    let s0 = frames_in[2 * a0 + ch] as i32;
+                    let s1 = frames_in[2 * a1 + ch] as i32;
+                    s0 + (s1 - s0) * f / 256
+                };
+                (mix(0), mix(1))
+            };
+            // Same layout as `render`; checked by BUFFER_PAGES.
+            unsafe {
+                if wide {
+                    let out = self.buffer as *mut i32;
+                    out.add(2 * i).write(l << 16);
+                    out.add(2 * i + 1).write(r << 16);
+                } else {
+                    let out = self.buffer as *mut i16;
+                    out.add(2 * i).write(l as i16);
+                    out.add(2 * i + 1).write(r as i16);
+                }
+            }
+        }
+        fence(Ordering::SeqCst);
+        used * 1000 / rate
     }
 
     /// Fills the buffer with Neo's chime: two soft notes, a fifth apart
@@ -650,6 +763,9 @@ impl Hda {
         let end = at.min(frames);
         let mut k = 0;
         let wide = mode.frame_bytes() == 8;
+        // Step 868: one side only for the channel test (0 both, 1 left,
+        // 2 right).
+        let side = SIDE.load(Ordering::Relaxed);
         for i in 0..frames {
             let v = if i >= end {
                 0
@@ -668,8 +784,44 @@ impl Hda {
                     // 20 and 24 bits sit at the top of a 32-bit container.
                     let out = self.buffer as *mut i32;
                     let w = (v as i32) << 16;
-                    out.add(2 * i).write(w);
-                    out.add(2 * i + 1).write(w);
+                    out.add(2 * i).write(if side != 2 { w } else { 0 });
+                    out.add(2 * i + 1).write(if side != 1 { w } else { 0 });
+                } else {
+                    let out = self.buffer as *mut i16;
+                    out.add(2 * i).write(if side != 2 { v as i16 } else { 0 });
+                    out.add(2 * i + 1).write(if side != 1 { v as i16 } else { 0 });
+                }
+            }
+        }
+        fence(Ordering::SeqCst);
+    }
+
+    /// Step 867: writes a clip of 16-bit mono samples at `CLIP_RATE` into
+    /// the sound buffer, stretched to the mode's rate by straight lines
+    /// between samples (no clicks from steps), silence after it.
+    fn render_pcm(&mut self, clip: &[i16]) -> usize {
+        let mode = self.mode();
+        let rate = mode.rate;
+        let wide = mode.frame_bytes() == 8;
+        let frames = rate;
+        let used = (clip.len() * rate / CLIP_RATE).min(frames);
+        for i in 0..frames {
+            let v: i32 = if i >= used || clip.is_empty() {
+                0
+            } else {
+                // Position in the clip in 1/256ths of a sample.
+                let pos = i * CLIP_RATE * 256 / rate;
+                let (a, f) = (pos / 256, (pos % 256) as i32);
+                let s0 = clip[a.min(clip.len() - 1)] as i32;
+                let s1 = clip[(a + 1).min(clip.len() - 1)] as i32;
+                s0 + (s1 - s0) * f / 256
+            };
+            // Same layout as `render`; checked by BUFFER_PAGES.
+            unsafe {
+                if wide {
+                    let out = self.buffer as *mut i32;
+                    out.add(2 * i).write(v << 16);
+                    out.add(2 * i + 1).write(v << 16);
                 } else {
                     let out = self.buffer as *mut i16;
                     out.add(2 * i).write(v as i16);
@@ -678,6 +830,7 @@ impl Hda {
             }
         }
         fence(Ordering::SeqCst);
+        used * 1000 / rate
     }
 
     /// The mode the profile plays in now.
@@ -713,10 +866,16 @@ impl Hda {
         }
         let _ = writeln!(out, " (codec mask {:#06x}).", self.present);
         if !self.has_out() {
-            let _ = writeln!(out, "Sound out: no analog output pin with a converter found (HDMI or digital only).");
+            let _ = writeln!(out, "Sound out: no output pin with a converter found.");
         }
         for p in self.paths.into_iter().flatten() {
-            let kind = ["line out (rear green)", "speaker", "headphones (front)"][p.kind as usize];
+            let kind = match p.kind {
+                0 => "line out (rear green)",
+                1 => "speaker",
+                2 => "headphones (front)",
+                KIND_HDMI => "HDMI or DisplayPort (the monitor)",
+                _ => "HDMI or DisplayPort (no monitor seen)",
+            };
             let _ = write!(out, "Sound out: {} (codec {}, pin {:#x})", kind, p.codec, p.nodes[0]);
             for &n in &p.nodes[1..p.len] {
                 let _ = write!(out, " <- {:#x}", n);
@@ -813,6 +972,26 @@ pub fn init() -> Option<String> {
     }
 }
 
+/// The audio InfoFrame (CEA-861 type 0x84, version 1, 10 bytes): two
+/// channels, coding and rate from the stream header; its checksum makes
+/// the bytes add up to 0.
+pub fn audio_infoframe() -> [u8; 14] {
+    let mut f = [0u8; 14];
+    f[0] = 0x84;
+    f[1] = 0x01;
+    f[2] = 0x0A;
+    f[4] = 0x01; // CC: two channels
+    let sum = f.iter().fold(0u8, |a, &b| a.wrapping_add(b));
+    f[3] = 0u8.wrapping_sub(sum);
+    f
+}
+
+/// Step 1274: whether the HD Audio controller in use plays to an HDMI or
+/// DisplayPort monitor (its best way out is a digital pin).
+pub fn hdmi_ready() -> bool {
+    SOUND.lock().as_ref().is_some_and(|h| h.paths[0].is_some_and(|p| p.kind >= KIND_HDMI))
+}
+
 /// A codec's maker and model in words, for the ones PCs have most.
 fn codec_name(vendor: u32) -> &'static str {
     match vendor >> 16 {
@@ -849,11 +1028,29 @@ pub fn listing() -> String {
                 let _ = writeln!(text, "Sound: the HD Audio controller is not usable: {}.", e);
             }
             None => {
-                let _ = writeln!(text, "Sound: no HD Audio controller found (USB sound comes later).");
+                let _ = writeln!(
+                    text,
+                    "Sound: no HD Audio controller found (USB sound: SOUND shows a USB card when there is one)."
+                );
             }
         },
     }
     text += &OTHERS.lock();
+    #[cfg(target_arch = "x86_64")]
+    {
+        text += &crate::hdmiaudio::state();
+        text += &crate::usbaudio::listing();
+        let usb = crate::usb::AUDIO_SEEN.load(Ordering::Relaxed);
+        if usb != 0 && SOUND.lock().as_ref().is_none_or(|h| !h.has_out()) && !crate::usbaudio::ready() {
+            let _ = writeln!(
+                text,
+                "Sound: this PC's sound chip is on USB ({:04x}:{:04x}, USB Audio Class), as on ASRock's TRX40 and WRX80 Creator boards: \
+                 the HD Audio controller has no codec behind it. Neo's USB sound driver (step 689) could not start it; the line above says why.",
+                usb >> 16,
+                usb & 0xFFFF
+            );
+        }
+    }
     text
 }
 
@@ -928,6 +1125,19 @@ impl Tune {
     }
 }
 
+/// A tune as 16-bit mono samples at `rate` (for USB sound, step 689).
+#[cfg(target_arch = "x86_64")]
+fn tune_pcm(tune: Tune, rate: usize) -> alloc::vec::Vec<i16> {
+    let mut out = alloc::vec::Vec::new();
+    for &n in tune.notes() {
+        let len = rate * n.ms as usize / 1000;
+        for i in 0..len {
+            out.push(sample(n, i, len, rate).clamp(-32768, 32767) as i16);
+        }
+    }
+    out
+}
+
 /// Sample `i` of a note `len` samples long.
 fn sample(note: Note, i: usize, len: usize, rate: usize) -> i64 {
     if note.wave == Wave::Rest || note.hz == 0 {
@@ -973,17 +1183,72 @@ pub fn set_profile(profile: Profile) -> String {
     }
 }
 
+/// Which side the next sound plays on: 0 both, 1 left, 2 right (step
+/// 868, `SOUND TEST LEFT` and `SOUND TEST RIGHT`).
+static SIDE: core::sync::atomic::AtomicU8 = core::sync::atomic::AtomicU8::new(0);
+
+/// Plays Neo's chime on one side only (step 868, the channel test in
+/// Settings › Sound › Cards): `left` true for the left speaker. Returns
+/// what happened, as text.
+/// Inspired by: speaker-test (ALSA, Linux), the Sound control panel's
+/// Test button (Windows 95, 1995).
+pub fn chime_side(left: bool) -> String {
+    SIDE.store(if left { 1 } else { 2 }, Ordering::Relaxed);
+    let said = play(Tune::Chime);
+    SIDE.store(0, Ordering::Relaxed);
+    if said.starts_with("Played") {
+        alloc::format!(
+            "Played Neo's chime on the {} side only: A, then E (0.6 s).\n",
+            if left { "left" } else { "right" }
+        )
+    } else {
+        said
+    }
+}
+
 /// Plays Neo's chime (`SOUND TEST`); returns what happened, as text.
 pub fn chime() -> String {
     play(Tune::Chime)
 }
 
+/// The game has the sound (the owner, 25 December 2026: Arena 22's sound
+/// first): until this timer tick no desk sound, tune or clip plays, so
+/// a game's mix is never refused as busy or cut by a click.
+static GAME_UNTIL: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+/// Ticks (10 ms) the game keeps the sound after its last mix: 1.5 s.
+const GAME_HOLD: u64 = 150;
+
+/// True while a game's mix played in the last 1.5 s.
+pub fn game_has_sound() -> bool {
+    crate::sched::TICKS.load(Ordering::Relaxed) < GAME_UNTIL.load(Ordering::Relaxed)
+}
+
+const GAME_FIRST: &str = "Sound: a game has the sound now; desk sounds wait (step 797).\n";
+
 /// Plays `tune`; returns what happened, as text.
 pub fn play(tune: Tune) -> String {
+    if game_has_sound() {
+        return String::from(GAME_FIRST);
+    }
     if PLAYING.swap(true, Ordering::Acquire) {
         return String::from("Sound: busy playing.\n");
     }
     let taken = SOUND.lock().take();
+    #[cfg(target_arch = "x86_64")]
+    if usb_first(&taken) {
+        // Step 689: the sound chip is on USB.
+        if let Some(h) = taken {
+            *SOUND.lock() = Some(h);
+        }
+        let pcm = tune_pcm(tune, CLIP_RATE);
+        let said = crate::usbaudio::play(&pcm, CLIP_RATE as u32, SIDE.load(Ordering::Relaxed));
+        PLAYING.store(false, Ordering::Release);
+        return if said.starts_with("Played") {
+            alloc::format!("{} (USB sound)\n", tune.said().trim_end())
+        } else {
+            said
+        };
+    }
     let Some(mut h) = taken else {
         PLAYING.store(false, Ordering::Release);
         return String::from("Sound: nothing to play on (SOUND tells why).\n");
@@ -995,6 +1260,144 @@ pub fn play(tune: Tune) -> String {
         Err(e) => alloc::format!("Sound: could not play: {}.\n", e),
     };
     *SOUND.lock() = Some(h);
+    // Step 1389: when HDMI fails, the USB card (line out, front jack)
+    // plays it instead.
+    #[cfg(target_arch = "x86_64")]
+    if said.starts_with("Sound: could not") && crate::usbaudio::ready() {
+        let pcm = tune_pcm(tune, CLIP_RATE);
+        let usb = crate::usbaudio::play(&pcm, CLIP_RATE as u32, SIDE.load(Ordering::Relaxed));
+        PLAYING.store(false, Ordering::Release);
+        return alloc::format!("{}{} (USB sound, HDMI failed)\n", said, usb.trim_end());
+    }
+    PLAYING.store(false, Ordering::Release);
+    said
+}
+
+/// Whether the USB card plays this sound: there is no HD Audio way out,
+/// or the chosen output is one of the USB card's (step 1389).
+#[cfg(target_arch = "x86_64")]
+fn usb_first(taken: &Option<Hda>) -> bool {
+    crate::usbaudio::ready() && (taken.as_ref().is_none_or(|h| !h.has_out()) || crate::usbaudio::wants_usb())
+}
+
+/// Stops an output stream (from a program's call or the timer).
+fn stop_stream(r: usize, sd: usize) {
+    set8(r, sd + SD_CTL, 0);
+    wait(10_000, || reg8(r, sd + SD_CTL) & 2 == 0);
+}
+
+/// Step 797: the stream a game started without waiting, and the timer
+/// tick at which it stops (0: none).
+static RUN_REGS: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static RUN_SD: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static STOP_AT: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+
+/// Called by the timer: stops the game's sound once it has played.
+pub fn tick(now: u64) {
+    let at = STOP_AT.load(Ordering::Relaxed);
+    if at != 0 && now >= at && STOP_AT.compare_exchange(at, 0, Ordering::AcqRel, Ordering::Relaxed).is_ok() {
+        let r = RUN_REGS.load(Ordering::Relaxed);
+        if r != 0 {
+            set8(r, RUN_SD.load(Ordering::Relaxed) + SD_CTL, 0);
+        }
+    }
+}
+
+/// Step 797 (`neo-3dsound`): plays interleaved stereo frames (16 bits,
+/// left then right, 24 kHz, 0.9 s at most) and returns at once; a new
+/// call replaces what is playing, so a game sends its whole mix from now
+/// on every time a sound starts. Returns what happened, as text.
+/// Inspired by: Paula's four DMA channels (Amiga, 1985), DirectSound's
+/// secondary buffers (Windows 95, 1995).
+pub fn play_stereo(frames: &[i16]) -> String {
+    let frames = &frames[..frames.len().min(2 * CLIP_RATE * 9 / 10) & !1];
+    GAME_UNTIL.store(crate::sched::TICKS.load(Ordering::Relaxed) + GAME_HOLD, Ordering::Relaxed);
+    if PLAYING.swap(true, Ordering::Acquire) {
+        // A desk sound still plays: on USB the game's mix replaces what
+        // waits in the queue (the queue has its own lock), so the game
+        // goes first; the sound chip is busy until the sound ends.
+        #[cfg(target_arch = "x86_64")]
+        if crate::usbaudio::ready() && (crate::usbaudio::wants_usb() || SOUND.lock().is_none()) {
+            return crate::usbaudio::play_stereo(frames, CLIP_RATE as u32);
+        }
+        return String::from("Sound: busy playing.\n");
+    }
+    let taken = SOUND.lock().take();
+    if usb_first(&taken) {
+        if let Some(h) = taken {
+            *SOUND.lock() = Some(h);
+        }
+        let said = crate::usbaudio::play_stereo(frames, CLIP_RATE as u32);
+        PLAYING.store(false, Ordering::Release);
+        return said;
+    }
+    let Some(mut h) = taken else {
+        PLAYING.store(false, Ordering::Release);
+        return String::from("Sound: nothing to play on (SOUND tells why).\n");
+    };
+    // The old mix stops, the new one starts from its beginning.
+    STOP_AT.store(0, Ordering::Relaxed);
+    if h.has_out() {
+        stop_stream(h.regs, h.out_sd);
+    }
+    let ms = h.render_stereo(frames) as u64;
+    let said = match h.start() {
+        Ok(()) => {
+            RUN_REGS.store(h.regs, Ordering::Relaxed);
+            RUN_SD.store(h.out_sd, Ordering::Relaxed);
+            let now = crate::sched::TICKS.load(Ordering::Relaxed);
+            STOP_AT.store(now + (ms + 30).div_ceil(10) + 1, Ordering::Relaxed);
+            alloc::format!("Playing a stereo mix: {} frames, {} ms.\n", frames.len() / 2, ms)
+        }
+        Err(e) => alloc::format!("Sound: could not play: {}.\n", e),
+    };
+    *SOUND.lock() = Some(h);
+    PLAYING.store(false, Ordering::Release);
+    said
+}
+
+/// The rate of the clips programs hand over (step 867, Talas): 24 kHz,
+/// 16-bit mono; one call carries up to one second.
+pub const CLIP_RATE: usize = 24_000;
+
+/// Step 867: plays a clip of 16-bit mono samples at 24 kHz (one second at
+/// most) that a program handed over; returns what happened, as text.
+/// Inspired by: Amiga audio.device (1985), the Sound Blaster's DMA play
+/// (1989).
+pub fn play_clip(clip: &[i16]) -> String {
+    let clip = &clip[..clip.len().min(CLIP_RATE)];
+    if game_has_sound() {
+        return String::from(GAME_FIRST);
+    }
+    if PLAYING.swap(true, Ordering::Acquire) {
+        return String::from("Sound: busy playing.\n");
+    }
+    let taken = SOUND.lock().take();
+    #[cfg(target_arch = "x86_64")]
+    if usb_first(&taken) {
+        if let Some(h) = taken {
+            *SOUND.lock() = Some(h);
+        }
+        let said = crate::usbaudio::play(clip, CLIP_RATE as u32, SIDE.load(Ordering::Relaxed));
+        PLAYING.store(false, Ordering::Release);
+        return said;
+    }
+    let Some(mut h) = taken else {
+        PLAYING.store(false, Ordering::Release);
+        return String::from("Sound: nothing to play on (SOUND tells why).\n");
+    };
+    let ms = h.render_pcm(clip) as u64;
+    let said = match h.play(ms + 30) {
+        Ok(()) => alloc::format!("Played a clip: {} samples, {} ms.\n", clip.len(), ms),
+        Err(e) => alloc::format!("Sound: could not play: {}.\n", e),
+    };
+    *SOUND.lock() = Some(h);
+    #[cfg(target_arch = "x86_64")]
+    if said.starts_with("Sound: could not") && crate::usbaudio::ready() {
+        let usb = crate::usbaudio::play(clip, CLIP_RATE as u32, SIDE.load(Ordering::Relaxed));
+        PLAYING.store(false, Ordering::Release);
+        return alloc::format!("{}{}", said, usb);
+    }
     PLAYING.store(false, Ordering::Release);
     said
 }

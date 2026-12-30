@@ -39,6 +39,10 @@ pub enum Dev {
     /// own, read only.
     #[cfg(target_arch = "x86_64")]
     NvmeNs(u32),
+    /// A SATA disk on an AHCI controller (step 684), by its number: read
+    /// only, like the NVMe disk.
+    #[cfg(target_arch = "x86_64")]
+    Sata(u8),
 }
 
 const PIECE: usize = 4096;
@@ -119,6 +123,8 @@ pub fn geometry(dev: Dev) -> Result<(u32, u64), &'static str> {
         Dev::Nvme => Ok((512, crate::nvme::sectors().ok_or("no NVMe disk")?)),
         #[cfg(target_arch = "x86_64")]
         Dev::NvmeNs(n) => Ok((512, crate::nvme::ns_sectors(n).ok_or("no such namespace")?)),
+        #[cfg(target_arch = "x86_64")]
+        Dev::Sata(i) => Ok((512, crate::ahci::sectors(i as usize).ok_or("no such SATA disk")?)),
     }
 }
 
@@ -128,7 +134,7 @@ pub fn writable(dev: Dev) -> bool {
         #[cfg(target_arch = "x86_64")]
         Dev::Usb(id) => crate::usbstore::find(id).and_then(crate::usbstore::info).is_some_and(|i| !i.4),
         #[cfg(target_arch = "x86_64")]
-        Dev::Nvme | Dev::NvmeNs(_) => false,
+        Dev::Nvme | Dev::NvmeNs(_) | Dev::Sata(_) => false,
     }
 }
 
@@ -147,6 +153,8 @@ fn raw_read(dev: Dev, block: u64, buf: &mut [u8]) -> Result<(), &'static str> {
         Dev::Nvme => crate::nvme::read(block, buf).unwrap_or(Err("no NVMe disk")),
         #[cfg(target_arch = "x86_64")]
         Dev::NvmeNs(n) => crate::nvme::read_ns(n, block, buf),
+        #[cfg(target_arch = "x86_64")]
+        Dev::Sata(i) => crate::ahci::read(i as usize, block, buf),
     }
 }
 
@@ -162,9 +170,39 @@ fn raw_write(dev: Dev, block: u64, buf: &[u8]) -> Result<(), &'static str> {
         Dev::Usb(id) => {
             crate::usbstore::write(crate::usbstore::find(id).ok_or("the stick was pulled out")?, block, buf)
         }
+        // The PC's own disk is written only by the Installer (steps 674
+        // to 680), and only where its plan says: the partition tables, the
+        // new Neo partition and the EFI partition.
         #[cfg(target_arch = "x86_64")]
-        Dev::Nvme | Dev::NvmeNs(_) => Err("the disk is read-only"),
+        Dev::Nvme | Dev::Sata(_) => {
+            if !allowed(dev, block * 512, block * 512 + buf.len() as u64) {
+                return Err("the disk is read-only");
+            }
+            match dev {
+                Dev::Sata(i) => crate::ahci::write_any(i as usize, block, buf),
+                _ => crate::nvme::write_any(block, buf),
+            }
+        }
+        #[cfg(target_arch = "x86_64")]
+        Dev::NvmeNs(_) => Err("the disk is read-only"),
     }
+}
+
+/// Byte ranges of the PC's own disk the Installer may write while it works
+/// (empty otherwise: the disk is read only).
+static INSTALL_ALLOW: SpinLock<Vec<(Dev, u64, u64)>> = SpinLock::new(Vec::new());
+
+/// Opens these byte ranges of one of the PC's disks (NVMe or SATA) for the
+/// Installer; an empty list closes them again.
+pub fn install_allow(dev: Dev, ranges: &[(u64, u64)]) {
+    let mut a = INSTALL_ALLOW.lock();
+    a.clear();
+    a.extend(ranges.iter().map(|&(s, e)| (dev, s, e)));
+}
+
+#[cfg(target_arch = "x86_64")]
+fn allowed(dev: Dev, a: u64, b: u64) -> bool {
+    INSTALL_ALLOW.lock().iter().any(|&(d, s, e)| d == dev && s <= a && b <= e)
 }
 
 fn micros() -> u64 {
@@ -401,6 +439,8 @@ fn gpt_kind(t: &[u8]) -> &'static str {
         0x4F68BCE3 => "Linux root (x86-64)",
         0x7C3457EF => "Apple APFS",
         0x48465300 => "Apple HFS+",
+        // Neo's own partition (step 674): B0C8A6E2-6E65-4F00-8A1B-4E424F534C54.
+        0xB0C8A6E2 => "Neo",
         _ => "other",
     }
 }

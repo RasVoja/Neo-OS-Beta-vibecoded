@@ -2,9 +2,9 @@
 
 [English](INSTALLER.md) · **Srpski** · Plan, 28. novembar 2026.
 
-**Gde smo danas:** instalera još nema. ISO je živi sistem i sam ništa ne upisuje na disk ([BUILD-ISO.sr.md](BUILD-ISO.sr.md), odeljak 6). Tvrđava već pokreće drajver tek kad nađe njegov uređaj (USB, NVMe, virtio, ulaz), ali ništa se ne preuzima niti ažurira. Ova strana planira oboje. Sve ovde je **[lite]**: samo softver, na običnim x86_64 i ARM računarima.
+**Gde smo danas:** instalera još nema. ISO je živi sistem i sam ništa ne upisuje na disk ([BUILD-ISO.sr.md](BUILD-ISO.sr.md), odeljak 6). Tvrđava već pokreće drajver tek kad nađe njegov uređaj (USB, NVMe, virtio, ulaz), ali ništa se ne preuzima niti ažurira. Ova strana planira oboje. Sve ovde je **[1.0]**: samo softver, na običnim x86_64 i ARM računarima.
 
-## NBPOS Instaler [lite]
+## NBPOS Instaler [1.0]
 
 Grafički instaler, pokreće se sa živog stola (*Instaliraj na ovaj računar*) ili iz menija pri pokretanju. Pet ekrana:
 
@@ -21,7 +21,7 @@ Grafički instaler, pokreće se sa živog stola (*Instaliraj na ovaj računar*) 
 
 **Inspirisano sa (platforma, godina):** Enhancer PartitionWizard (AmigaOS 4, 2010-te) i MorphOS instaler (od 2002) za jednostavan vođen stil (detalje treba proveriti); HDToolBox (AmigaOS, 1990) za prikaz diska kao particija sa imenima; GParted (2004) za uređivač; Ubuntu Ubiquity instaler (2006) i macOS Boot Camp Assistant (2006) za *pored drugog sistema* sa klizačem.
 
-## Pregled hardvera i ponuda drajvera [lite]
+## Pregled hardvera i ponuda drajvera [1.0]
 
 Pri prvom pokretanju (i iz Podešavanja › Ovaj računar u svako doba) NBPOS navodi svaki **PCI i USB uređaj** i svaki ACPI uređaj koji može da pročita, i poredi ih sa lokalnom tabelom poznatih uređaja:
 
@@ -52,7 +52,78 @@ Posle koraka 228 ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md)):
 
 Oko **10 čovek-meseci**: pregled hardvera 2, mašina za particije 3, ekrani instalera i vraćanje 3, ponude drajvera 2. Faza 1 iz [BUILD-ISO.sr.md](BUILD-ISO.sr.md) (ručni dual boot) ostaje način za testiranje pre koraka 231.
 
+**Urađeno do sada (11. decembar 2026, prvi delovi):** 229 `HWCHECK` (Neo › *Ovaj računar*: svaki PCI uređaj sa *[OK]*, *[??]* ili *[NE]*, sa tabelom poznatih uređaja koja imenuje Intel VMD/RST, koji krije NVMe diskove, Arc, Realtek LAN, Wi-Fi firmver); 230 `PART` (čita GPT i MBR, disk kao traka sa slobodnim prostorom; nikad ne piše); 231 `INSTALL PLAN` (plan rečenicama i zapis za vraćanje, proba u `RAM:`; `INSTALL PLAN WHOLE <disk>` samo sa imenom diska; Neo nikad sam ne smanjuje Windows particiju); 232 `DRIVERS` (šta kome treba, osnova, licenca, izvor, veličina; `DRIVERS SAVE` je *Pošalji ovaj spisak*). Deo koji piše (pravljenje particije, `\EFI\neo\`, UEFI stavka) je sledeći.
+
 **Jedinstvena funkcija 20** ([UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md)): instaler pokazuje ceo plan običnim rečenicama i čuva zapis za vraćanje koji uklanja samo ono što je dodao.
+
+## Dual boot sa Windowsom i Linuxom, bez F11 (korak 673, 11. decembar 2026)
+
+Vlasnik je pitao (11. decembar 2026): *"Maksimalna podrška dual bootu sa Windowsom i Linuxom. Sa Linuxom je lako, GRUB obično prepozna. Windows 11 ne dozvoljava GRUB rewrite, da li je moguće dodati se u njegov boot meni, da ne bude Select Boot from BIOS/F11?"*
+
+**Stanje: kodirani prvi delovi, JOŠ NIJE PROVERENO na pravom računaru sa Windowsom 10 ili Windowsom 11** (vlasnik, 11. decembar 2026: označiti dok se ne proveri). QEMU testovi pokazuju samo da Neo nalazi Windows boot menadžer i piše skriptu.
+
+**Šta važi za Windows boot menadžer** (provereno 11. decembra 2026):
+
+- Na UEFI-ju Windows nikad ne traži da GRUB piše preko njegovih fajlova: svaki sistem ima svoj folder na EFI particiji (`\EFI\Microsoft\`, `\EFI\ubuntu\`, `\EFI\neo\`), a firmver čuva spisak stavki za pokretanje i njihov red. Neo nikad ne dira `\EFI\Microsoft\`.
+- Windows Boot Manager *može* da prikaže loader koji nije Windows: `bcdedit /copy {bootmgr} /d "Neo Boing Platinum OS"`, pa `bcdedit /set {id} path \EFI\neo\grubx64.efi` i `bcdedit /displayorder {id} /addlast`. **To radi samo sa isključenim Secure Boot-om**: sa uključenim, Windows Boot Manager pokreće samo loadere potpisane za Windows, pa odbija loader kao kod Linuxa (shim ili GRUB, greška 0xc0000428). Windows 11 računari dolaze sa uključenim Secure Boot-om.
+- `bcdedit` menja i **firmverov** spisak (`{fwbootmgr}`): doda stavku, promeni red i postavi **bootsequence**, izbor samo za sledeći start. To radi i sa uključenim Secure Boot-om.
+
+**Zato Neo nudi tri načina, i sam bira:**
+
+| Način | Secure Boot | Šta korisnik vidi |
+| --- | --- | --- |
+| 1. Neo prvi u firmverovom redu; Neo GRUB meni nudi **Windows** (pokreće `bootmgfw.efi`, koji je potpisan, pa radi i sa Secure Boot-om) i Linux | uključen ili ne | Neo meni 1 sekundu, pa Neo; *Windows* je jedna strelica dalje |
+| 2. Neo u **Windows boot meniju** (`bcdedit`, plavi ekran *Choose an operating system*) | samo isključen | Windowsov meni, 5 sekundi, sa *Neo Boing Platinum OS* |
+| 3. **Restartuj u Neo** iz Windowsa: `bcdedit /set {fwbootmgr} bootsequence {neo}` pa restart | uključen ili ne | jedan klik u Windowsu, računar jednom pokrene Neo, Windows ostaje podrazumevan |
+
+**Kodirano sada:**
+
+- GRUB meni običnog ISO-a ima **Windows (on this PC's disk)**, **Linux: Ubuntu / Debian / Fedora (on this PC's disk)** kad nađe njihove loadere, i **UEFI firmware settings (BIOS)**, pa F11 ne treba ni sa stika (samo UEFI). Lanac Secure Boot slike (shim, Neo loader) nije menjan.
+- `DUALBOOT` kaže šta EFI particija pokreće (Windows Boot Manager, Linux loaderi po folderu, Neo) i tri načina.
+- `DUALBOOT SCRIPT` piše `neo-dual-boot.cmd` (na USB0: ili DH0:): pokrenuta kao administrator u Windowsu, proverava Secure Boot (`Confirm-SecureBootUEFI`) i bira način 2 (isključen) ili 1 + 3 (uključen); `neo-dual-boot.cmd restart` jednom restartuje u Neo; `neo-dual-boot.cmd remove` uklanja stavku. Odbija da radi dok Neo fajlovi nisu u `\EFI\neo\`, gde ih stavlja deo Instalera koji piše (korak 231, sledeći).
+- **Deo je instalacije** (vlasnik, 11. decembar 2026): `INSTALL PLAN` ima red *Dodaj Neo u Windows boot meni* kad god je Windows na disku, a zapis za vraćanje ga uklanja; `DUALBOOT SCRIPT` je isto to ručno.
+- Linux: GRUB-ov os-prober nalazi Neo kad je Neo na disku; Neo meni nudi Linux.
+
+**Sledeće (za 1.0):** deo Instalera koji piše (vlasnik, 11. decembar 2026: *ubaci instalaciju u kodiranje čim bude moguće*): Neo particija u slobodnom prostoru, `\EFI\neo\`, UEFI stavka za pokretanje (UEFI runtime servisi iz Tvrđave), i pri svakom startu provera da Windows posle ažuriranja nije pomerio Neo sa prvog mesta, sa popravkom jednim klikom. Zatim test na vlasnikovom WRX80 sa Windowsom 11 (REAL-PC-TEST 4ao) i na računaru sa Windowsom 10.
+
+**Inspirisano (platforma, godina):** EasyBCD (NeoSmart, 2006), Windows `bcdedit` i `{fwbootmgr}` (Windows Vista, 2007; UEFI od Windowsa 8, 2012), Boot Camp restart *Startup Disk* (macOS, 2006), rEFInd (2012), GRUB os-prober (2000-te).
+
+## Deo koji piše: `INSTALL DO`, UEFI stavka, start sa diska, `INSTALL UNDO` (koraci 674 do 683, 11. decembar 2026)
+
+**Stanje: kodirano i provereno u QEMU (UEFI, sa i bez Secure Boot-a); JOŠ NIJE PROVERENO na pravom računaru ni sa pravim Windowsom 10 ili 11** (REAL-PC-TEST 4ap).
+
+| Komanda | Šta radi |
+| --- | --- |
+| `INSTALL DO <disk>` | plan iz `INSTALL PLAN`, izvršen tek kad se otkuca ime diska: Neo particija u slobodnom prostoru, Neo fajlovi u `\EFI\neo\`, UEFI stavka (druga, posle Windows-a, kad je Windows Boot Manager prvi: Windows ostaje podrazumevan; prva na disku bez Windows-a), traka napretka u šest koraka, pa sve pročitano nazad |
+| `INSTALL CHECK` | tabele, Neo particija, svaki fajl prema ovom sistemu (SHA-256), `neo.cfg`, UEFI stavka |
+| `INSTALL UNDO <disk>` | uklanja samo ono što je dodato; sa stika, nikad iz instaliranog Nea |
+| `DUALBOOT LIST` | spisak za pokretanje samog firmvera |
+| `DUALBOOT WINDOWS` | jednom restartuje u Windows (`BootNext`) |
+| `DUALBOOT FIRST NEO` ili `WINDOWS` | koji sistem firmver sam pokreće |
+
+**Šta gde ide:**
+
+| Mesto | Šta |
+| --- | --- |
+| Nova GPT particija *Neo*, tip `B0C8A6E2-6E65-4F00-8A1B-4E424F534C54` | DH0: instaliranog Nea (Neo disk; Windows joj ne daje slovo) |
+| `\EFI\neo\` na EFI particiji | `grubx64.efi` (Neo loader), `fortress`, `bootfs.tar`, `neo.cfg` (`neo.root=<GUID>`), `undo.txt`, `gpt-before.bin`, `neo-dual-boot.cmd`; sa Secure Boot-om i `shimx64.efi`, `mmx64.efi`, `neo-secure-boot.der` |
+| Spisak firmvera | `Boot####` *Neo Boing Platinum OS*, pokreće `\EFI\neo\shimx64.efi` (Secure Boot) ili `\EFI\neo\grubx64.efi`, prvi u `BootOrder` |
+
+**Bezbednost:** kernel još jednom proverava plan pre pisanja; disk računara je samo za čitanje osim bajtova ovog plana (tabele, nova particija, EFI particija), pa se Windows particije ne mogu zapisati ni greškom u kodu; rezervna tabela se piše pre glavne; ništa od Windowsa (`\EFI\Microsoft\`, njegove particije) se ne menja.
+
+**BitLocker:** kad se Windows pokrene preko drugog loadera (stavka *Windows* menija za start; od koraka 757 više ne u Neo meniju na radnom stolu), menja se ono što TPM meri, pa BitLocker jednom može da traži ključ za oporavak. Drži ključ pri ruci, ili ostavi Windows prvi (`DUALBOOT FIRST WINDOWS`) i Neo pokreći tasterom firmvera ili sa `neo-dual-boot.cmd restart`.
+
+**Sledeće:** ceo disk i MBR diskovi, AHCI (SATA) diskovi, Neo ostaje prvi posle Windows ažuriranja uz popravku jednim klikom, instalater kao prozor na radnom stolu.
+
+**Inspirisano (platforma, godina):** Haiku Installer (2000-te), Ubuntu *Install alongside* (2009), GPT fdisk (2009), efibootmgr (Linux, 2001), `bcdedit` (Windows Vista, 2007), rEFInd (2012), Boot Camp (macOS, 2006).
+
+## SATA diskovi, ceo prazan disk, `DUALBOOT KEEP` i `INSTALL UPDATE` (koraci 684 do 688, 11. decembar 2026)
+
+- **SATA diskovi** (684, 685): `PART` i `MOUNT` pokazuju `SATA0`, `SATA1`...; `INSTALL DO SATA0` instalira tamo kao na NVMe disk, a instalirani Neo nalazi svoju particiju na bilo kom.
+- **Ceo prazan disk** (686): `INSTALL PLAN WHOLE <disk>`, pa `INSTALL DO WHOLE <disk>`. Samo disk bez particija: Neo pravi novi GPT, EFI particiju (512 MiB, FAT32) i Neo particiju. Disk sa particijama se odbija; obriši ih sam pre toga (Windows Upravljanje diskovima ili gdisk).
+- **Neo ostaje prvi** (687): `DUALBOOT KEEP ON`; svaki start vraća Neo na vrh spiska firmvera ako ga je Windows pomerio.
+- **Osvežavanje u mestu** (688): pokreni noviji ISO ili Secure Boot sliku sa stika, pa `INSTALL UPDATE NVMe` (ili `SATA0`). Menja se samo `\EFI\neo\`; tvoji fajlovi na DH0: i particije ostaju. Nema nove instalacije za svaki novi ISO.
+- Još nije provereno na pravom računaru.
 
 ## Obnova na Grunch način: jedan prozor, jedno dugme (dodato 29. novembra 2026)
 
@@ -78,7 +149,7 @@ Oko **4 čovek-meseca**: prozor Obnove i tok izvornih izdanja 2, diferencijalna 
 
 ## Neo for Retro PC: stariji procesori i grafika (dodato 29. novembra 2026)
 
-Neo Revive već pokreće NBPOS sa štapića na starim 64-bitnim računarima (otprilike od 2012). **Neo for Retro PC** ide dalje unazad, uz poštenu granicu tamo gde mora da stane. Sve je **[lite]**.
+Neo Revive već pokreće NBPOS sa štapića na starim 64-bitnim računarima (otprilike od 2012). **Neo for Retro PC** ide dalje unazad, uz poštenu granicu tamo gde mora da stane. Sve je **[1.0]**.
 
 **Minimum (apsolutni, odlučeno 29. novembra 2026):** **AMD Athlon 64 X2 ili Intel Core 2** (2005–2006, dva jezgra), ili **ARMv8-A** (AArch64) ploča od Pi 3 naviše; grafika sa **OpenGL 2.1**, ili bez nje (softversko crtanje); 4 GB memorije (sa 2 GB se samo pokreće Sto sa štapića). Cela tabela Minimum / Optimalno / Maksimum, tri generacije klasa i najbrže skladište svake generacije su u [REQUIREMENTS.sr.md](REQUIREMENTS.sr.md).
 
@@ -130,9 +201,13 @@ Posle koraka 336 ([GRAPHICS.sr.md](GRAPHICS.sr.md)):
 
 | Korak | Posao |
 | --- | --- |
-| 337 | Profili procesora: osnovni build x86-64 nivo 1, build podešen za Core 2 i AArch64 build za starije ploče; prepoznavanje kroz `cpuid` i ID registre u AutoTune-u; poštena poruka na 32-bitnom procesoru („ovaj računar je 32-bitni; NBPOS traži x86_64“), i za 32-bitne dvojnike (Pentium M, Core Duo, Atom N270) |
+| 337 | Profili procesora: osnovni build x86-64 nivo 1, build podešen za Core 2 i AArch64 build za starije ploče; prepoznavanje kroz `cpuid` i ID registre u AutoTune-u; poštena poruka na 32-bitnom procesoru („ovaj računar je 32-bitni; NBPOS traži x86_64“), i za 32-bitne dvojnike (Pentium M, Core Duo, Atom N270); **prvi deo kodiran** (runda 13, 24. decembar 2026: `CPU FIT`, REAL-PC-TEST 4ch) |
 | 338 | Stara grafika i stare ploče: put OpenGL 2.1 testiran u QEMU-u i na GeForce 6/7 ili Radeon X1000 kartici kad je tester ima; BIOS pokretanje zadržano; device tree za Pi 3/4, H5, H6 i RK3399 označen kao netestiran; lista proverenih računara u [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md); tabela minimum, preporučeno i cilj gore ažurirana posle svakog izveštaja sa pravog računara. Prava upotreba računara iz 2005. do 2008. traži i AHCI drajver i USB 2 (EHCI) i USB 1 (UHCI, OHCI) tastature, koji dolaze sa drajverima za svakodnevnu upotrebu ([HANDOFF.sr.md](HANDOFF.sr.md), stavka 5) |
 
 Oko **4 čovek-meseca**: buildovi i prepoznavanje 2, stara grafika i ploče 2. Izdanje *Neo Retro i686* nije u proceni.
 
 Vidi i [BUILD-ISO.sr.md](BUILD-ISO.sr.md), [SECURE-BOOT.sr.md](SECURE-BOOT.sr.md), [TEST-MACHINES.sr.md](TEST-MACHINES.sr.md), [FEATURES.sr.md](FEATURES.sr.md).
+
+- **Windows ostaje podrazumevan** (popravka iz S-162): pored Windows-a Neo UEFI stavka ide druga; Neo pokrećeš iz menija firmvera (F11 na ASRock i ASUS pločama) ili ga činiš podrazumevanim sa `DUALBOOT FIRST NEO` (`DUALBOOT FIRST WINDOWS` vraća). Meni Neo loader-a: čist ekran, 10 sekundi odbrojavanja na ekranu, bilo koji taster ga zaustavlja. Od koraka 757 (16. decembar 2026) to je spisak kao u GRUB-u: svetla traka na izabranoj stavci, strelice gore i dole, Home i End je pomeraju, Enter pokreće, tasteri sa brojevima i dalje odmah pokreću stavku; stavke su Neo, Neo samo tekst, samoprovera pri startu, Neo sa restartom kroz BIOS, Windows (kad je na disku) i UEFI podešavanja firmvera.
+
+- **Fajl za osvežavanje** (korak 690): kopiraj `neo-update.tar` na FAT32 ili exFAT fleš, pokreni instalirani Neo, utakni fleš i otkucaj `INSTALL UPDATE NVME FROM USB0:neo-update.tar` (`MOUNT` pokazuje fleš). Svaki fajl se proverava po SHA-256 pre bilo kakvog upisa. Prvi put instalirani Neo mora već da zna ovu komandu: osveži ga jednom sa S-163 stika (`INSTALL UPDATE NVME`).

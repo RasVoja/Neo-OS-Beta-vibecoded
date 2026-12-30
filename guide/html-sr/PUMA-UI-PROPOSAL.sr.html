@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Jednostavni, brzi programi na Puma Phone način: šta Neo može da
+uzme</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="jednostavni-brzi-programi-na-puma-phone-način-šta-neo-može-da-uzme">Jednostavni,
+brzi programi na Puma Phone način: šta Neo može da uzme</h1>
+<p><a href="../html-en/PUMA-UI-PROPOSAL.html">English</a> · <strong>Srpski</strong> ·
+Predlog od 23. decembra 2026, <strong>usvojen istog dana</strong>
+(<em>„Ugradi u 1.0"</em>): koraci <strong>991 do 1000</strong> u <a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>. Samo dokumentacija, još
+ništa nije kodirano</p>
+<p>Vlasnik je pitao (23. decembar 2026): <em>„Kod Puma Phonea mi se
+dopada UI i aplikacije kao i settings dostupni ispod. Da li je moguće
+težiti ovako jednostavnim a efikasnim aplikacijama i u osnovnom, a
+posebno u 2.5D i 3D Neou?"</em></p>
+<p><strong>Kratak odgovor: da.</strong> Većina ideja sa Puma Phonea se
+već slaže sa Neo Zen principom, Prefs čvorištima (789), pravilom menija
+(790) i pravilom <em>prvo uvećaj program, pa tek onda dodaj novi</em>.
+Nedostaju četiri stvari i one su predložene ispod: brzi panel koji se
+povlači odozgo, stalan ugao za podešavanja u svakom programu, tri
+početne strane sa stranom Omiljeno u sredini i raspored „jedan posao po
+ekranu". U 2.5D i 3D jednostavan izgled nije trošak nego ušteda: manje,
+većih i ravnih objekata je najjeftinije za crtanje u svakoj GPU
+klasi.</p>
+<h2 id="ukratko">Ukratko</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Pitanje</th>
+<th>Odgovor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Može li Neo biti ovako jednostavan?</td>
+<td>Da; otprilike pola je već u planu (789, 790, 579, Neo Zen, dečji
+profil)</td>
+</tr>
+<tr class="even">
+<td>Šta je novo?</td>
+<td>10 predloženih stavki P1-P10, ukupno oko <strong>10 č-m</strong>
+(1.0: 1,5 č-m, 1.1: 6,25 č-m, 1.2: 2 č-m)</td>
+</tr>
+<tr class="odd">
+<td>2.5D i 3D?</td>
+<td>Tri početne strane postaju tri zida Sobe (798) i vrteška od tri
+panela u Prostoru (800); Soba radi i na klasi 0</td>
+</tr>
+<tr class="even">
+<td>Šta ne uzimamo?</td>
+<td>Brend, video pume, kašnjenje otpornog ekrana, dugmad bez natpisa,
+galeriju bez sličica</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-šta-smo-mogli-a-šta-nismo-mogli-da-proverimo">1. Šta smo
+mogli, a šta nismo mogli da proverimo</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Izvor</th>
+<th>Šta je</th>
+<th>Šta smo dobili</th>
+<th>Provereno?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://www.youtube.com/watch?v=sa1m9dDWF2M">YouTube
+sa1m9dDWF2M</a></td>
+<td>IntoMobile, <em>„Sagem PUMA Phone and the witty UI"</em>, prvi
+utisci sa MWC 2010, 4:44</td>
+<td>Naslov, opis i ceo automatski engleski transkript; jedan kadar na
+0:14 (strana Omiljeno sa nekoliko velikih ikona)</td>
+<td><strong>Da</strong> (transkript je mašinski, imena pogrešno čuta:
+„Seam" = Sagem)</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.youtube.com/watch?v=-WelKulkaEA">YouTube
+-WelKulkaEA</a></td>
+<td><em>„Sagem Puma Phone Commercial"</em>, 1:44, kanal „The Phone
+Commercials Classic"</td>
+<td>Nema opisa; transkript je samo muzika. Pogledana tri kadra: 0:20
+kompas, 0:40 crveni ekran <em>„Look on the bright side"</em> sa ikonom
+sunca i oblaka, 1:02 crveni ekran <em>„Wait till you see this…"</em>;
+statusna linija „P-CELL · vreme · FULL"</td>
+<td><strong>Delimično</strong>: samo 3 kadra, ne cela reklama kadar po
+kadar</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://www.engadget.com/2010/10/17/puma-phone-review/">Engadget
+recenzija, 17. okt 2010</a></td>
+<td>Puna recenzija</td>
+<td>Tri strane Sport / Omiljeno / Lifestyle, prevlačenje levo-desno;
+povlačenje odozgo za statusni jezičak (režim leta, Bluetooth, alarm,
+muzika, tiho); <strong>podešavanja povlačenjem nagore iz donjeg desnog
+ugla</strong>; reči za bateriju Full / Happy / Hungry / Feeding; video
+pume „Dylan" u mirovanju; spisak programa; kritike</td>
+<td><strong>Da</strong> (pročitano)</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://techradar.com/news/phone-and-communications/mobile-phones/hands-on-sagem-puma-phone-review-682585">TechRadar
+prvi utisci, 2010</a></td>
+<td>Prvi utisci</td>
+<td>Srednja strana = tvoje prečice, leva = sport, desna = multimedija i
+pregledač; <strong>mali trougao u donjem desnom uglu otvara kontekstni
+meni</strong>; povlačenje odozgo za kartu, muziku, Bluetooth; „prilično
+glatko", malo kašnjenje zbog otpornog ekrana</td>
+<td><strong>Da</strong> (pročitano)</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://www.gsmarena.com/sagem_puma_phone-reviews-3140p2.php">GSMArena</a></td>
+<td>Mišljenja korisnika + specifikacija</td>
+<td>2,8" 240x320, 880 mAh, feature phone; žalbe na zamrzavanje i
+crno-crvenu pozadinu</td>
+<td><strong>Da</strong>, ali bez detalja o UI-ju</td>
+</tr>
+<tr class="even">
+<td>Zvanično Sagem uputstvo</td>
+<td>—</td>
+<td>Nismo ga našli na mreži u obliku koji možemo da otvorimo</td>
+<td><strong>Ne</strong></td>
+</tr>
+<tr class="odd">
+<td>Tačan broj programa</td>
+<td>—</td>
+<td>Nigde nije naveden; prebrojano iz Engadgeta: ~6 sport + ~12
+lifestyle + Puma World</td>
+<td><strong>Procena</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Sam telefon: Sagem Wireless sa Pumom, Sagemov zatvoreni sistem na
+ARM-u, 2,8" QVGA otporni ekran na dodir, solarna ćelija na poleđini, u
+Evropi od proleća 2010 (video, 3:07-3:51).</p>
+<hr />
+<h2 id="2-principi-korisničkog-interfejsa">2. Principi korisničkog
+interfejsa</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Princip</th>
+<th>Šta Puma Phone radi</th>
+<th>Izvor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U1</td>
+<td><strong>Tri početne strane, Omiljeno u sredini</strong></td>
+<td>Po uključenju si na Omiljenom; levo prevuci za Sport, desno za
+Lifestyle</td>
+<td>Video 0:09-0:45; Engadget; TechRadar</td>
+</tr>
+<tr class="even">
+<td>U2</td>
+<td><strong>Malo programa, velike ikone</strong></td>
+<td>Nekoliko velikih ikona po strani; ukupno oko 18-20 programa, svaki
+za jedan posao</td>
+<td>Kadar 0:14; spisak iz Engadgeta (procena)</td>
+</tr>
+<tr class="odd">
+<td>U3</td>
+<td><strong>Brzi prekidači odozgo</strong></td>
+<td>Statusni jezičak: režim leta, Bluetooth, alarm, muzika, tiho</td>
+<td>Engadget; TechRadar</td>
+</tr>
+<tr class="even">
+<td>U4</td>
+<td><strong>Podešavanja uvek u istom uglu</strong></td>
+<td>Povlačenje nagore iz donjeg desnog ugla (mali trougao) za
+podešavanja ili kontekstni meni ekrana na kom si</td>
+<td>Engadget; TechRadar</td>
+</tr>
+<tr class="odd">
+<td>U5</td>
+<td><strong>Jedan posao po ekranu, krupne reči</strong></td>
+<td>Crvene kartice preko celog ekrana sa jednom rečenicom i jednom
+ikonom</td>
+<td>Reklama, kadrovi 0:40, 1:02</td>
+</tr>
+<tr class="even">
+<td>U6</td>
+<td><strong>Analogni instrumenti</strong></td>
+<td>Štoperica, kompas, pedometar sa teškim „analognim" izgledom i
+velikim dugmadima</td>
+<td>Video 0:53-1:26; reklama 0:20</td>
+</tr>
+<tr class="odd">
+<td>U7</td>
+<td><strong>Karakter i humor</strong></td>
+<td>Baterija kaže Full / Happy / Hungry / Feeding; „skreč" muzike kao
+DJ; mačka u mirovanju; „Look on the bright side"</td>
+<td>Engadget; video 1:59; reklama 0:40</td>
+</tr>
+<tr class="even">
+<td>U8</td>
+<td><strong>Energija uvek vidljiva</strong></td>
+<td>Program solarni merač, „P-CELL" u statusnoj liniji</td>
+<td>Video 0:17-0:35; reklama; Engadget</td>
+</tr>
+<tr class="odd">
+<td>U9</td>
+<td><strong>Jezik piktograma</strong></td>
+<td>Piktogrami brenda dodaju se porukama da prenesu osećaj</td>
+<td>Video 2:41-2:50</td>
+</tr>
+<tr class="even">
+<td>U10</td>
+<td><strong>Hardverski Početak i Nazad</strong></td>
+<td>Taster Početak, taster Kraj je i Nazad</td>
+<td>Engadget</td>
+</tr>
+<tr class="odd">
+<td>—</td>
+<td><strong>Pouke (šta nije valjalo)</strong></td>
+<td>Kašnjenje otpornog ekrana, dugmad bez natpisa, galerija bez sličica,
+muzika staje na poruku, pregledač pada, nema reseta</td>
+<td>Engadget; TechRadar; GSMArena</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-šta-neo-već-ima-i-šta-bi-ga-dodalo">3. Šta Neo već ima i šta
+bi ga dodalo</h2>
+<p><strong>Usvojeno 23. decembra 2026:</strong> P3 = 991, P4 = 992, P1 =
+993, P2 = 994, P5 = 995, P6 = 996, P7 = 997, P10 = 998 (sve 1.0), P8 =
+999 (1.1, uz Sobu 798), P9 = 1000 (1.2, uz Prostor 800); reči
+raspoloženja idu u 579 (1.0). Verzije u tabeli ispod su prvi predlog;
+odlukom vlasnika sve što može ide u 1.0. P8 i P9 ne mogu pre režima
+stola u kom žive.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>U Neou danas</th>
+<th>Ocena</th>
+<th>Šta bi ga dodalo</th>
+<th>Verzija, procena</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U1</td>
+<td>Više radnih stolova sa klizanjem između njih (E23, kodirano na klasi
+0); nema podešavanja „početnih strana"</td>
+<td><strong>Delimično</strong></td>
+<td><strong>P1 Tri strane</strong>: gotov raspored stolova <em>Rad ·
+Omiljeno · Zabava</em>, Omiljeno u sredini, Win+Levo/Desno i prevlačenje
+sa tri prsta (693) prelaze između njih; dečji profil ga koristi
+podrazumevano</td>
+<td>1.1, 1 č-m</td>
+</tr>
+<tr class="even">
+<td>U2</td>
+<td>Pravilo <em>prvo uvećaj program</em>; dečji profil sa manje programa
+(<a href="KIDS.sr.html">KIDS.sr.md</a>); Prefs početak sa 8 pločica
+(789)</td>
+<td><strong>Uglavnom da</strong></td>
+<td><strong>P2 Strana Omiljeno</strong>: najviše 8 velikih pločica
+programa (lica Pločica, <a href="WIDGETS.sr.html">WIDGETS.sr.md</a>), bez
+fascikli, uređuje se prevlačenjem</td>
+<td>1.1, 0,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>U3</td>
+<td>Na Traci: jezik, dugme izgleda, sat, temperatura; Kontrolna tabla
+Win+Shift+Esc (782) je za procese, ne za prekidače</td>
+<td><strong>Ne</strong></td>
+<td><strong>P3 Brzi panel</strong>: klik na novo malo dugme pored sata
+na Traci (klik na sat i dalje pokazuje datum), Win+A ili povlačenje sa
+gornje ivice na dodir otvara jedan panel: Wi-Fi, Bluetooth, zvuk/tiho,
+Ne uznemiravaj, izgled, jezik, efekti (Win+E), red za energiju
+(579)</td>
+<td><strong>1.0</strong>, 1 č-m</td>
+</tr>
+<tr class="even">
+<td>U4</td>
+<td>Pravilo menija: „Podešavanja…" vodi u pravo čvorište (790)</td>
+<td><strong>Pola</strong> (postoji, ali ne uvek na istom mestu)</td>
+<td><strong>P4 Ugao za podešavanja</strong>: svaki Neo Kit prozor ima
+mali jezičak sa zupčanikom u donjem desnom uglu i Win+, (zarez; isti
+taster na US i srpskom rasporedu, nije Z/Y); otvara podešavanja tog
+programa <strong>na licu mesta</strong> (<em>Još…</em> iz 789), ne u
+novom prozoru</td>
+<td><strong>1.0</strong>, 0,5 č-m (uz 790)</td>
+</tr>
+<tr class="odd">
+<td>U5</td>
+<td>Neo Zen princip (jedna stvar odjednom, tiho); Lak režim i Lak
+raspored u specifikaciji</td>
+<td><strong>Delimično</strong></td>
+<td><strong>P5 Raspored „Jedan posao"</strong> u Neo Kit-u: jedan krupan
+naslov, jedno glavno dugme, krupna slova; koriste ga čarobnjaci (852),
+strana Energija, prvi start (899) i deca</td>
+<td>1.1, 1,5 č-m</td>
+</tr>
+<tr class="even">
+<td>U6</td>
+<td>Pločice Sat, Merač i Kalkulator; skinovi muzičkog vidžeta (Deck,
+Pocket)</td>
+<td><strong>Delimično</strong></td>
+<td><strong>P6 Analogni elementi</strong> u Neo Kit-u: brojčanik,
+kazaljka, VU metar, preklopni brojač; koriste ih Sat (štoperica,
+tajmer), Merač, Gramofon, strana Energija</td>
+<td>1.1, 1 č-m</td>
+</tr>
+<tr class="odd">
+<td>U7</td>
+<td>Dijana reaguje, saveti i laku noć; slogan dana (576); humor fajl
+(694)</td>
+<td><strong>Da</strong></td>
+<td>Nema novog koraka. Dodati u 579: energija i baterija <strong>rečima
+raspoloženja</strong> (<em>Pun, Srećan, Gladan, Jede</em>), sa izborom
+običnog %</td>
+<td>u 579, +0,25 č-m</td>
+</tr>
+<tr class="even">
+<td>U8</td>
+<td>Strana Energija u Meraču (579, u planu, nadahnuta baš ovim
+telefonom)</td>
+<td><strong>U planu</strong></td>
+<td>Nema novog koraka. Dodati u 579: jedan red za energiju u Brzom
+panelu (P3)</td>
+<td>u 579</td>
+</tr>
+<tr class="odd">
+<td>U9</td>
+<td>Emodžiji samo kroz fontove; nema sopstvenih piktograma</td>
+<td><strong>Ne</strong></td>
+<td><strong>P7 Neo piktogrami</strong>: naš nacrtan set (FONTS:, imena
+SR i EN) za Pričaj, Pismo, Beleške i Neo BASIC</td>
+<td>1.2, 1,5 č-m</td>
+</tr>
+<tr class="even">
+<td>U10</td>
+<td>Win taster otvara Neo meni, Esc zatvara, F1 pomoć</td>
+<td><strong>Da</strong></td>
+<td>Nema šta da se doda</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Pouke</td>
+<td>Neo Kit već daje natpis svakom elementu (AT-SPI2)</td>
+<td>—</td>
+<td>Zadržati: svaka ikona ima natpis pri prelazu mišem, sličice u
+NeoPhoto-u, muzika nikad ne staje bez znaka</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Takođe predloženo, da se izgled vidi kao celina:</p>
+<table>
+<thead>
+<tr class="header">
+<th>P</th>
+<th>Šta</th>
+<th>Verzija, procena</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>P8 Soba: tri zida</strong></td>
+<td>U 2.5D Sobi (798): levi zid = polica Rad, sto = Omiljeno, desni zid
+= kutak Zabava; isti tasteri okreću kameru za 90°; Brzi panel = prekidač
+za svetlo i radio na zidu</td>
+<td>1.1, 1 č-m (uz 798)</td>
+</tr>
+<tr class="even">
+<td><strong>P9 Prostor: vrteška</strong></td>
+<td>U 3D Prostoru (800): tri strane kao tri velika panela na vrtešci;
+prozor u kom radiš ostaje ravan i oštar</td>
+<td>1.2, 0,5 č-m (uz 800)</td>
+</tr>
+<tr class="odd">
+<td><strong>P10 Izgled „Starke"</strong></td>
+<td>Naš sportski izgled: jedna jaka boja (crvena, plava ili zelena po
+izboru) na beloj ili crnoj, podebljana slova bez serifa, ravne kartice,
+bez stakla; <strong>bez Puma imena, logotipa i piktograma</strong></td>
+<td>1.1, 1 č-m</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ukupno:</strong> 1.0 = P3 + P4 = <strong>1,5 č-m</strong>;
+1.1 = P1, P2, P5, P6, P8, P10 + dodatak 579 = <strong>6,25 č-m</strong>;
+1.2 = P7, P9 = <strong>2 č-m</strong>; oko <strong>10 č-m</strong>. Ako
+se usvoji, tabela veličina u ROADMAP-1.0 i spisak planiranih updatea
+dobijaju ove brojeve.</p>
+<hr />
+<h2 id="4-isti-izgled-u-25d-i-3d-i-koliko-košta">4. Isti izgled u 2.5D i
+3D, i koliko košta</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Ravno 2D</th>
+<th>Soba 2.5D (798)</th>
+<th>Prostor 3D (800)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tri strane (P1)</td>
+<td>Tri stola, klizanje</td>
+<td>Tri zida jedne sobe, okret za 90°</td>
+<td>Tri panela na vrtešci</td>
+</tr>
+<tr class="even">
+<td>Omiljeno (P2)</td>
+<td>8 velikih pločica</td>
+<td>8 predmeta na stolu (ploča, sveska, ram…)</td>
+<td>8 predmeta koji lebde ispred tebe</td>
+</tr>
+<tr class="odd">
+<td>Brzi panel (P3)</td>
+<td>Panel odozgo</td>
+<td>Prekidač za svetlo + radio na zidu</td>
+<td>Mali prsten oko ruke ili pokazivača</td>
+</tr>
+<tr class="even">
+<td>Ugao za podešavanja (P4)</td>
+<td>Jezičak sa zupčanikom, otvara na licu mesta</td>
+<td>Predmet se okrene, podešavanja su mu na poleđini</td>
+<td>Isto kao Soba</td>
+</tr>
+<tr class="odd">
+<td>Jedan posao (P5)</td>
+<td>Velika kartica</td>
+<td>Predmet izađe napred, soba se zatamni</td>
+<td>Isto, ostalo se zamuti (klasa 2+)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>GPU klasa</th>
+<th>Ravno 2D, Puma jednostavno</th>
+<th>Soba 2.5D</th>
+<th>Prostor 3D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>0</strong> (bez drajvera, CPU, današnji ISO)</td>
+<td>Da, jeftinije od Platinum-a: ravna boja, bez senki</td>
+<td><strong>Da, 60 fps</strong> sa atlasom sprajtova i crtanjem samo
+promenjenih delova; okret za 90° koristi 4 unapred nacrtana ugla i
+pretapanje od 0,3 s umesto pravog okreta</td>
+<td>Jednostavno samo na jakom CPU-u (Threadripper ~30-60 fps, procena);
+ne na slabim PC-jevima</td>
+</tr>
+<tr class="even">
+<td><strong>1</strong> (integrisana: UHD 630, Vega, Pi 5
+netestirano)</td>
+<td>Da, sa Mirnim pretapanjima</td>
+<td>Da, glatko, pravi okret</td>
+<td>Da, jednostavno, 1080p</td>
+</tr>
+<tr class="odd">
+<td><strong>2</strong> (starije zasebne kartice)</td>
+<td>Da, blago zamućenje u Brzom panelu</td>
+<td>Da, meke senke</td>
+<td>Da, meke senke i zamućenje dubine</td>
+</tr>
+<tr class="even">
+<td><strong>3</strong> (klasa Arc B580)</td>
+<td>Da, sve</td>
+<td>Trivijalno, 4K</td>
+<td>4K 120 Hz, VR kroz OpenXR (663)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Zašto je jednostavno jeftino:</strong> Puma stil ima velike
+ravne površine, jednu boju i malo predmeta. Baš to putanja klase 0 crta
+najbrže (popunjavanje i kopiranje, bez zamućenja, bez slojeva
+providnosti). Soba Omiljeno sa 8 predmeta umesto punog stola ikona traži
+manje sprajtova i manje sortiranja po dubini. Zato je najjednostavniji
+izgled i onaj koji radi svuda, a bogatije klase dodaju samo svetlo, ne
+nova pravila.</p>
+<hr />
+<h2 id="5-srpski-ugao">5. Srpski ugao</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Srpski / jugoslovenski ugao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1 Tri strane</td>
+<td>Imena strana <em>Rad · Omiljeno · Zabava</em> (ćirilicom <em>Рад ·
+Омиљено · Забава</em>); podešavanje „Kao kod kuće" stavlja TV program,
+vreme za tvoj grad i kurs dinara na Omiljeno</td>
+</tr>
+<tr class="even">
+<td>P2 Omiljeno</td>
+<td>Podrazumevanih 8 za Srbiju: Pismo, Putnik, Gramofon, NeoPhoto,
+Kalendar, Beleške, Biblioteka znanja, Neo DOS</td>
+</tr>
+<tr class="odd">
+<td>P3 Brzi panel</td>
+<td>Prekidač <strong>ćirilica / latinica</strong> jednim dodirom u
+panelu, pored jezika</td>
+</tr>
+<tr class="even">
+<td>P4 Ugao za podešavanja</td>
+<td>Natpis kaže <em>Podešavanja ovog programa</em>; Win+, je na istom
+tasteru i na srpskom rasporedu</td>
+</tr>
+<tr class="odd">
+<td>P5 Jedan posao</td>
+<td>Tekstovi krupnim slovima na jednostavnom srpskom za bake i deke (set
+„Za baku i deku")</td>
+</tr>
+<tr class="even">
+<td>P6 Analogni elementi</td>
+<td>Lice štoperice po starim jugoslovenskim školskim štopericama i VU
+metar po kućnim hi-fi dekovima iz osamdesetih (naši crteži)</td>
+</tr>
+<tr class="odd">
+<td>U7 Reči raspoloženja</td>
+<td><em>Pun, Srećan, Gladan, Jede</em> na srpskom, i Dijanina rečenica:
+<em>„Gladna sam, daj mi struje"</em></td>
+</tr>
+<tr class="even">
+<td>P7 Piktogrami</td>
+<td>Crtani u duhu jugoslovenskih saobraćajnih znakova i bukvara, naši
+crteži, sa znakom „kafa?" i „idemo na pljeskavicu"</td>
+</tr>
+<tr class="odd">
+<td>P8 Soba</td>
+<td>Tri zida se uklapaju u temu „Soba iz '85": polica sa Galaksijom, sto
+sa Dijanom, kutak sa kasetofonom</td>
+</tr>
+<tr class="even">
+<td>P9 Prostor</td>
+<td>Vrteška se okreće kao prsten restorana na Avalskom tornju (polako,
+mirno)</td>
+</tr>
+<tr class="odd">
+<td>P10 Starke</td>
+<td>„Starke" je srpski žargon za patike; setovi boja nazvani po bojama
+jugoslovenske sportske opreme, bez imena klubova i brendova</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-nadahnuto-inspired-by">6. Nadahnuto (Inspired by)</h2>
+<ul>
+<li>Puma Phone UI (Sagem Wireless i Puma, Sagemov zatvoreni sistem na
+ARM-u, 2010): tri strane, statusni jezičak odozgo, ugao za podešavanja,
+reči raspoloženja, solarni merač.</li>
+<li>Android traka obaveštenja i brza podešavanja (Google, Android 1.0,
+2008; brzi prekidači Android 4.2, 2012).</li>
+<li>Windows Phone 7 „Metro" krupna slova i ekrani sa jednim poslom
+(Microsoft, Windows Phone, 2010).</li>
+<li>AmigaOS Prefs fioka (Commodore, Amiga, 1985) i MUI podešavanja
+(Stefan Stuntz, Amiga, 1993), već iza 789.</li>
+<li>Magic Cap sobe (General Magic, 1994), već iza Sobe (798).</li>
+<li>Upozorenje iz istorije: Microsoft Bob (Microsoft, Windows 3.1/95,
+1995): karakter nikad ne sme da smeta poslu.</li>
+</ul>
+<h2 id="7-odluke-za-vlasnika">7. Odluke za vlasnika</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Pitanje</th>
+<th>Predlog</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td>Uzeti P3 Brzi panel i P4 Ugao za podešavanja u 1.0?</td>
+<td>Da, oba su mala (1,5 č-m) i pomažu svakom programu</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td>Uzeti P1, P2, P5, P6, P8, P10 u 1.1?</td>
+<td>Da</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td>Uzeti P7 piktograme i P9 vrtešku u 1.2?</td>
+<td>Da</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td>Taster za Brzi panel: Win+A? (A je isto na US i srpskom
+rasporedu)</td>
+<td>Da, posle provere da je slobodan u main-u</td>
+</tr>
+<tr class="odd">
+<td>D5</td>
+<td>Ime sportskog izgleda: „Starke"?</td>
+<td>Da, ili vlasnik bira</td>
+</tr>
+</tbody>
+</table>
+<h2 id="povezane-strane">Povezane strane</h2>
+<p><a href="TASK-3D.sr.html">TASK-3D.sr.md</a> (Prefs čvorišta 789,
+pravilo menija 790, Soba 798, Prostor 800) · <a
+href="EYE-CANDY.sr.html">EYE-CANDY.sr.md</a> (GPU klase) · <a
+href="WIDGETS.sr.html">WIDGETS.sr.md</a> (lica Pločica) · <a
+href="NEO-ZEN.sr.html">NEO-ZEN.sr.md</a> · <a
+href="KIDS.sr.html">KIDS.sr.md</a> · <a
+href="ADDITIONS-REVIEW.sr.html">ADDITIONS-REVIEW.sr.md</a> (raniji pregled
+Puma Phonea, strana Energija 579)</p>
+</body>
+</html>

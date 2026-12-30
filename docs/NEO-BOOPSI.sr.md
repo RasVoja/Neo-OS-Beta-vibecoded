@@ -1,6 +1,6 @@
 # BOOPSI i LIBS: u Neo Boing Platinum OS-u: rasprava i predlog
 
-11. decembar 2026. **Odluka vlasnika (11. decembar 2026): C sada, B posle Genode-a, D za 1.1.** Upisano u ROADMAP-1.0 bez broja koraka; kod još nije menjan.
+11. decembar 2026. **Odluka vlasnika (11. decembar 2026): C sada, B posle Genode-a, D za 1.1.** Upisano u ROADMAP-1.0 kao koraci **1327** (C), **1328** (B) i **1329** (D) 24. decembra 2026; kod još nije menjan.
 Pročitano: repo `RasVoja/Neo-OS-Beta-vibecoded` na `35b664e` (S-160), `system/libs/README`, `user/neo-gfx` (Neo Kit), `fortress/src/elf.rs`, `user/neo-rt`, [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), spisak kandidata za 1.1, stavka 4 (Application SDK).
 
 ## 1. Šta Neo danas ima
@@ -72,9 +72,49 @@ Procene su grube, u čovek-mesecima (č-m) iste skale kao roadmap.
 3. **Cilj za 1.1 Application SDK: opcija D**, sa pristupačnošću i lokalizacijom od prvog dana.
 4. Amiga imena kao aliasi ostaju (`intuition`, `gadgetclass`, `OpenLibrary` u Neo BASIC-u), kako je već dogovoreno za LIBS.
 
-**U roadmapu (bez broja koraka, broj dobija kad dođe red):** "Neo BOOPSI: klase, atributi, notifikacija i layout u Neo Kit-u", grupa 1.0 uz 617-619, ~4-6 č-m; i za 1.1 "neo-ui.library kao deljena biblioteka + `.neoui` opis prozora", u Application SDK stavci.
+**U roadmapu (koraci 1327 do 1329 od 24. decembra 2026):** "Neo BOOPSI: klase, atributi, notifikacija i layout u Neo Kit-u", grupa 1.0 uz 617-619, ~4-6 č-m; i za 1.1 "neo-ui.library kao deljena biblioteka + `.neoui` opis prozora", u Application SDK stavci.
 
 **Srpski aspekt:** prvi primer u stazi "Moj prvi program" je red vožnje: klizač za sat povezan sa listom polazaka jednim redom notifikacije, prozor sam raste kad se prebaci na ćirilicu.
+
+## 6. Šta je kodirano (runda 24, 24. decembar 2026)
+
+| Deo | Gde | Običan korisnik | Napredni korisnik |
+|---|---|---|---|
+| Neo BOOPSI (1327, prvi deo) | `user/neo-ui` (neo-ui.library, i kao intuition.library) | nema šta da uči: programi je koriste | 12 javnih klasa sa Amiga imenima, 10 atributa sa tipom, beleške, raspored u grupama po težini, pogodak i klik, crtanje kroz `Paint`; 11 testova na hostu |
+| Iz Neo DOS-a | `KLASE` (EN `CLASSES`), `UI NEW|TEXT|SET|GET|NOTIFY|CLICK|SHOW|LIST|CLEAR` | — | model objekata iz komandne linije i iz Neo BASIC-a kroz `DOS`; `UI SHOW` crta prozor slovima |
+| Prave biblioteke (1328, prvi deo) | `OTVORIBIBLIOTEKU <ime> [<verzija>]` (EN `OPENLIBRARY`), `neo_ui::abi` | `LIBSTAT` pokazuje šta je otvoreno | prima Amiga imena (`intuition`, `graphics`), proverava najmanju verziju; `extern "C"` pozivi `neoui_new`, `neoui_set`, `neoui_get`, `neoui_notify`, `neoui_set_text`, `neoui_version` ostaju isti kad deljeni `.library` stigne sa Genode-om |
+
+Još nije urađeno: radni sto koji crta Neo BOOPSI prozore (Neo Kit prozor sa 617 do 619), fokus tastature i Tab između objekata, `NEWOBJECT` kao reči Neo BASIC-a (danas kroz `DOS "UI NEW ..."`), sami deljeni `.library` fajlovi (posle Genode-a).
+
+**Moj prvi program, red vožnje (primer za SDK, nije u OS-u):** isti niz naredbi kao u engleskom dokumentu (`UI NEW group` ... `UI SHOW`). Klizač za sat jednom beleškom upisuje vrednost u tekst, dugme *Sada* vraća sat na 12, a sa dužim ćiriličnim natpisom prozor sam raste.
+
+### Runda 25: Neo BASIC i tastatura
+
+| Deo | Običan korisnik | Napredni korisnik |
+|---|---|---|
+| Reči Neo BASIC-a `NEWOBJECT(klasa$[, roditelj])`, `SETATTR id, atribut$, vrednost`, `GETATTR(id, atribut$)`, `NOTIFY izvor, atribut$, [kada,] cilj, atribut$[, vrednost]` | — | program pravi iste objekte kao `UI` (i `DOS "UI SHOW"` ih crta); tekst ide sa `SETATTR id, "text", t$` |
+| Tastatura: Tab, Shift+Tab, strelice, razmak | Tab ide između dugmadi i klizača, razmak pritiska | `UI TASTER TAB|NAZAD|LEVO|DESNO|GORE|DOLE|RAZMAK` (EN `UI KEY ...`); klizač ide za jedan, gore i dole za desetinu; objekat sa fokusom se crta `<--->` |
+| Jedan poziv za skripte | — | `Ui::call(op, brojevi, reči)`, brojevi `CALL_NEW` do `CALL_TEXT`, koje Neo BASIC-ov `Host::ui` prosleđuje |
+
+Red vožnje u Neo BASIC-u je isti program kao u engleskom dokumentu (`g = NEWOBJECT("group")` ... `DOS "UI SHOW"`).
+
+### Runda 26: još iz MUI 4 i MUI 5 (617 do 619, K33 do K39)
+
+| K | Šta | Običan korisnik | Napredni korisnik |
+|---|---|---|---|
+| K33, K40 | Redovi spiska: uredi na mestu, dodaj, ukloni, pomeri, složi | spisak se slaže srpskim redom (č posle c, đ posle d; ćirilica po azbuci) i pokazuje strelicu | `Ui::set_row`, `add_row`, `remove_row`, `move_row`, `sort_rows`; `UI RED|DODAJ|UKLONI|POMERI|SLOŽI` (EN `UI ROW|ADD|REMOVE|MOVE|SORT`) |
+| K34 | Kartice: dodaj, zatvori, pomeri | izabrana kartica ide sa svojim jezičkom | isti pozivi za redove, nad karticama |
+| K35 | Lampica | oblik za svako stanje, nikad samo boja: `( )` isključeno, `(*)` uključeno, `(~)` čeka, `(!)` greška | `state` od 0 do 3 |
+| K36 | Veza | pokaže adresu pre nego što se otvori u Putniku | tekst `natpis|adresa`, `Ui::link_address`, razmak ili klik je pritiska |
+| K38 | Rad u pozadini | traka pokazuje dokle je stigao, `40 %` | klasa `process`, `value` od `min` do `max` |
+| K39 | Birač boja | boja i njen hex kod; strelice menjaju nijansu, gore i dole svetlinu | `colour`, `to_hsv`, `from_hsv`, `hex`; `UI BOJA <id> #rrggbb|KILIM <n>`, `UI KILIM` (paleta Pirotskog ćilima) |
+| 1328 | `VERSION <biblioteka>` | `VERSION intuition.library` kao na Amigi | verzija, Amiga ime i programi koji je nose |
+
+Još nije urađeno: prevlačenje za novi redosled na stolu (traži Neo BOOPSI prozore na stolu), zapamćene širine kolona, K37 jedan prozor O programu, K40 setovi dugmadi iz fajla teme, pipeta i skorašnje boje.
+
+### Runda 27: jedan prozor O programu (K37)
+
+`OPROGRAMU <program>` (EN `ABOUT`) pravi isti prozor O programu za svaki program od objekata neo-ui.library: ime i verzija (njen `$VER:`), na čemu je, licenca, gde su autori i prevodioci, veza do uputstva i dugme U redu. Prozor raste sa dužim srpskim ili ćiriličnim redom. Napredni korisnik: stranica programa u `progdocs.rs` je jedino mesto koje se popunjava.
 
 ## Inspired by
 

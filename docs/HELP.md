@@ -49,6 +49,20 @@ Every help page is written once, in Markdown, in English and in Serbian (`help/e
 - **User guide** (a few pages per program): the tasks, with pictures.
 - **Reference** (technical): shortcuts, formats, Neo DOS commands. This is the part for experts.
 
+## Easy on top, power underneath
+
+The owner's rule of 23 December 2026 (*"Ease of use, power is beneath."*, steps 1211 to 1217 in [ROADMAP-1.0.md](ROADMAP-1.0.md#versions-10-and-11-easy-on-top-power-underneath-steps-1211-to-1217)) shapes every help page and every tutorial:
+
+| Where | On top (end user) | Underneath (power user) |
+| --- | --- | --- |
+| Help page of a program | *The easy way*: the one simple way in, in three steps with pictures | A box *Going deeper* at the end: the *Expert…* window, the Neo DOS command, the Neo BASIC statement, the `ENVARC:` file |
+| Quick start and user guide | Only the simple way | One line *More in the Reference* with a link |
+| Reference | | Every option, filter, command and file, with examples |
+| Tutorials (first start, 758, 737) | Every lesson does the task the simple way first | The last card of each lesson, *Under the hood*, shows the same task from Neo DOS or Neo BASIC; it can be skipped |
+| Prefs | Three to five choices per page | *Show expert options* adds the expert rows in place (step 1217), *Show as text* opens the file |
+
+Words in help: *More…* and *Expert…* (SR *Više…* and *Stručno…*), never "advanced mode" or "pro mode". A help page that shows an expert option before the simple way is a bug, the same as a program that does it.
+
 ## Every program has the same first help page
 
 "What this program is based on", with the same facts as About ([APP-NAMES.md](APP-NAMES.md)), then "How to start". Games begin with "How to play" ([GAMES.md](GAMES.md)).
@@ -57,7 +71,7 @@ Every help page is written once, in Markdown, in English and in Serbian (`help/e
 
 The owner's goal: help and search that are **more interactive, more attractive and more intuitive**, easy for beginners, and work at the level of the **whole OS**, not only inside the documentation.
 
-- **One search box for everything.** Neo+Space (the command palette) and the search field of the Help program look in one local index (Find): help pages, **menu items of the open program**, **Settings pages**, programs, Neo DOS commands, your files and the "If you are coming from…" pages. Results are grouped by kind: *Do it* (a setting or menu command, opened in place), *Learn it* (a help page), *Watch it* (a short video), *Open it* (a file or program).
+- **One search box for everything.** Win+Space (the command palette) and the search field of the Help program look in one local index (Find): help pages, **menu items of the open program**, **Settings pages**, programs, Neo DOS commands, your files and the "If you are coming from…" pages. Results are grouped by kind: *Do it* (a setting or menu command, opened in place), *Learn it* (a help page), *Watch it* (a short video), *Open it* (a file or program).
 - **Ask in your own words, in your own system's words.** Typing *Control Panel*, *Start menu*, *Finder*, *Workbench*, *Prefs* or *LOAD ""* finds the Neo thing that does the same job, with a line that says so (*In NBPOS this is Settings*). Works offline; spelling mistakes and Latin, Cyrillic or English words are all understood.
 - **"Show me" from every result.** A result that is a place on screen can be pointed at: a frame pulses around the real control, one step at a time, and the user clicks it themselves. It never clicks for the user.
 - **Try it safely.** Tutorial steps that change something run in a small practice folder, so a beginner cannot spoil real documents while learning.
@@ -78,8 +92,8 @@ Pages that make the move easier: they show **what is the same, what is different
 
 | Coming from | What the page shows |
 | --- | --- |
-| **Windows** | Start menu → Neo menu and Neo+Space; taskbar → the Bar; Explorer → Cabinet; Control Panel → Settings; Ctrl+Alt+Del → Caretaker; drive letters → named volumes (`DH0:`, `USB0:`); File History → Time Traveller |
-| **macOS and classic Mac OS** | The menu bar at the top stays; Finder → Cabinet; Spotlight → Neo+Space; Time Machine → Time Traveller; First Desk theme for System 7 fans ([CLASSIC-MAC.md](CLASSIC-MAC.md)) |
+| **Windows** | Start menu → Neo menu and Win+Space; taskbar → the Bar; Explorer → Cabinet; Control Panel → Settings; Ctrl+Alt+Del → Caretaker; drive letters → named volumes (`DH0:`, `USB0:`); File History → Time Traveller |
+| **macOS and classic Mac OS** | The menu bar at the top stays; Finder → Cabinet; Spotlight → Win+Space; Time Machine → Time Traveller; First Desk theme for System 7 fans ([CLASSIC-MAC.md](CLASSIC-MAC.md)) |
 | **Linux** | The Linux box for your programs (Flatpak); the shell → Neo DOS or the Linux shell; where `~/.config` went (`ENV:`); packages → Treasury |
 | **AmigaOS, MorphOS, AROS** | Workbench → the Desk; CLI and Shell → Neo DOS with the same commands; Ctrl+Amiga+Amiga → **Shift+Alt+Alt** (soft reset), hard reset left Shift + right Shift + Esc; assigns, `ENV:`/`ENVARC:`, screens and screen drag; the Workbench and Ambient looks ([AMIGA.md](AMIGA.md), [MORPHOS.md](MORPHOS.md), [THEMES.md](THEMES.md)) |
 | **Sinclair QL, ZX Spectrum, Commodore 64 and 128** | Neo BASIC from SuperBASIC and NextBASIC, `LOAD`/`SAVE` habits, the ICE, Spectrum and GEOS looks, emulators in Arcade ([NEO-BASIC.md](NEO-BASIC.md), [THEMES.md](THEMES.md)) |
@@ -103,6 +117,23 @@ Pages that make the move easier: they show **what is the same, what is different
 | 368 | The *If you are coming from…* pages for Windows, macOS, Linux, AmigaOS/MorphOS/AROS, QL/Spectrum/Commodore, consoles and rare computers, SR and EN, with key tables |
 | 369 | Videos from the promo section inside help (offline), help packs through Renewal, the review checklist for every release, *This page did not help* |
 
+## Manuals by version (steps 733 to 737, added 12 December 2026)
+
+The owner said yes (12 December 2026) to manuals for every program, in three stages. They use the three layers above and the one source; steps 366 to 369 stay as they are.
+
+| Version | Step | What the user gets | Where | About |
+| --- | --- | --- | --- | --- |
+| 1.0 | 733 | A short Help page in every shipped program, SR and EN: what it is, what it is based on, the first three things, the keys | F1, pull-down Help › This program, Neo DOS `HELP <program>` | 2 pm |
+| 1.0 | 734 | The written manual for the desk and the basic programs, HTML and PDF, SR and EN, replacing the beta manual | Help › Manual, Neo DOS `MANUAL`, `guide/`, the Neo folder | 2 pm |
+| 1.1 | 735 | The full manual per program: User guide and Reference for every program | Help › Manual for this program, `MANUAL <program>` | 6 pm |
+| 1.1 | 736 | Manual chapters for the pro package (step 728) and a refresh at every newest upstream release (step 732), with a *What changed* page | the same | 1.5 pm, then about 0.2 pm per release |
+| 1.2 | 737 | Interactive tutorials inside programs: lessons in the real window with "Show me", a practice copy, pause and resume, levels for children, everyday users and pros, a lesson format for the community and schools | Help › Tutorials, Neo DOS `LEARN <program>` | 4 pm |
+| | | **Total** | | **15.5 pm** |
+
+Inspired by: WinHelp (Windows 3.0, 1990), AmigaGuide per program (AmigaOS 3.0, 1992), Apple Guide coach marks (System 7.5, 1994), Apple Help Viewer (Mac OS 8.5, 1998), the built-in Inkscape tutorials (2000s, to be checked). Serbian angle: Latin and Cyrillic from one source, plain Serbian words first, a lesson pack for primary-school informatics, and the step-by-step tone of *Računari u vašoj kući* (1984). Details and the state are in [ROADMAP-1.0.md](ROADMAP-1.0.md).
+
+How Help, the manuals and learning together are promoted: [LEARNING.md](LEARNING.md).
+
 ## Pictures from the real system
 
 A boot test runs the system in QEMU, opens each program in its main states and saves a screenshot with a name from a list (`help/shots.list`). The Help program shows these files, and the HTML and PDF builds include the same files. When the interface changes, the pictures change with the next build. Today the repository already has screenshots of this kind in `docs/img/`.
@@ -112,6 +143,15 @@ An arrow, frame or number is added on top by a small script from a text file (`h
 ## Beginning today
 
 The repository already has a beta manual (HTML) and demos in `docs/html/`, and six PDF documents. The first step is to move these into the one-source build, then add the in-system Help program once the desktop exists.
+
+## Help learns where it falls short (23 December 2026, step 369)
+
+| Who | What |
+| --- | --- |
+| End user | Every open topic has a *Nije pomoglo · Did not help* button; Dijana thanks you |
+| Power user | `HELP NOTHELPED <topic>`, `HELP FEEDBACK` (which pages did not help, how often), `HELP REVIEW` (the list every release goes through) |
+
+The notes stay in `DH0:helpnotes` on this computer; nothing is sent. Inspired by: "Was this page helpful?" on documentation sites (Microsoft Docs 2016, MDN 2017).
 
 ## Build tool
 

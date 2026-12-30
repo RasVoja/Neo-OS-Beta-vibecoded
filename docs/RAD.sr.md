@@ -2,7 +2,7 @@
 
 [English](RAD.md) · **Srpski** · Plan, 27. novembar 2026.
 
-`RAD:` je brzi disk u memoriji koji čuva sadržaj preko restarta („Radni sto” u Lako režimu). Vlasnik je odlučio da pripada **osnovnoj Lite verziji**, ne concept artu. Ova strana ga deli na nivoe koje softver može da isporuči na običnom x86_64 PC-ju ili ARM ploči.
+`RAD:` je brzi disk u memoriji koji čuva sadržaj preko restarta („Radni sto” u Lako režimu). Vlasnik je odlučio da pripada **verziji 1.0**, ne concept artu. Ova strana ga deli na nivoe koje softver može da isporuči na običnom x86_64 PC-ju ili ARM ploči.
 
 | Nivo | Šta | Traži | Stanje |
 | --- | --- | --- | --- |
@@ -48,6 +48,21 @@ Vlasnikov WRX80 (registrovana ECC memorija) briše memoriju pri svakom resetu kr
 - Probano u QEMU-u: BIOS (PVH) i UEFI (ISO, GRUB, OVMF, GOP 1920x1080), četiri procesora, USB tastatura i tablet, HD audio, dva topla restarta zaredom; RAD:, radni sto i svi uređaji su se vratili. Pravi PC je vlasnikov test (REAL-PC-TEST 4ai).
 - Inspirisano: kexec (Linux 2.6.13, 2005); Amigin topli reset koji je čuvao RAD: (AmigaOS 1.3, 1988); Windows 8 „brzo pokretanje” (2012) za kopiju na disku pri gašenju.
 - Kod: `fortress/src/arch/x86_64/warm.rs`, `warm_jump` u `boot.S`, `.kexec` u `linker.ld`; `apic::quiet_for_jump`, `apic::init_others`, `pci::stop_dma`; Neo DOS `rad_to_disk`, `rad_from_disk`.
+
+## Novi pravac: snimanje stanja na disk je glavni način, RAD: je eksperiment (12. decembar 2026)
+
+Posle testa S-164 vlasnik je odlučio: *„Tri prsta ostaju, ali su u suštini takođe soft reset OS-a sa snimanjem stanja. Prijatno sam iznenađen koliko je brzo, deluje skoro kao RAD: disk.”* Obe izmene su skoro jednako korisne, sigurnije za izradu i ne menjaju bitno filozofiju rada.
+
+| Šta | Kako | Korak |
+| --- | --- | --- |
+| **Restart i tri prsta snimaju stanje** | Oba rade isto: prvo **zahtev za snimanje stanja** (`ENV:` u `ENVARC:`, otvoreni programi i dokumenti u `DH0:state/`); tek kad snimanje **javi da je uspelo** dolazi reset OS-a (topli restart, ne ceo PC). Sve se vraća pri sledećem startu. Ako snimanje ne uspe, Neo pita umesto da restartuje. Tri prsta (Ctrl+Alt+Del, Shift+Alt+Alt) se drže oko 2 sekunde, pa nikad ne okidaju slučajno | 697 |
+| **Snimak na svakih 5 minuta** | *U slučaju nestanka struje ste 5 minuta nazad gde ste stali.* Dva snimka naizmenično, svaki sa kontrolnim zbirom | 698 |
+| **RAD: u memoriji postaje eksperiment** | opcija u **Naprednim podešavanjima**, ne glavni mehanizam; topli restart (616) ostaje kakav je | 699 |
+| **Tvrdi reset (pun reset PC-ja kroz BIOS)** | izlaz u nuždi za zamrznut PC, bez snimanja: levi Shift + desni Shift + Esc, i skrivena opcija u **Naprednim podešavanjima** (više nije u Neo meniju) | 697, 699 |
+
+Gašenje struje bez snimanja i dalje gubi ono što nije sačuvano od poslednjeg snimka. Ceo opis u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), grupa 3.
+
+**Urađeno (12. decembar 2026):** tri prsta se drže 2 s, prvo zahtev za snimanje pa reset OS-a, snimak na svakih 5 minuta u dva mesta, `STATE`; testirano u QEMU, pravi PC u [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md) 4as.
 
 ## Proba
 

@@ -126,8 +126,12 @@ fn look_for_dh1() {
     if MOUNTS.lock()[2].is_some() {
         return;
     }
-    let Some(dev) = other_system_disk() else { return };
-    if let Some(mut mt) = first_handled(dev, true) {
+    let mut devs: Vec<Dev> = other_system_disk().into_iter().collect();
+    // Then the SATA disks (step 684), when the first disk has nothing to read.
+    #[cfg(target_arch = "x86_64")]
+    devs.extend((0..crate::ahci::count()).map(|i| Dev::Sata(i as u8)));
+    let Some((dev, mut mt)) = devs.into_iter().find_map(|d| first_handled(d, true).map(|m| (d, m))) else { return };
+    {
         crate::kprintln!("DH1: mounted ({}, partition {} of {}, read only).", kind(&mt.fs), mt.number, dev_name(dev));
         mt.read_only = true;
         MOUNTS.lock()[2] = Some(mt);
@@ -138,8 +142,10 @@ fn look_for_dh1() {
 /// memory disk beside it, otherwise DH0: itself.
 fn other_system_disk() -> Option<Dev> {
     #[cfg(target_arch = "x86_64")]
-    if crate::virtio_blk::ram_disk() && crate::nvme::sectors().is_some() {
-        return Some(Dev::Nvme);
+    if crate::virtio_blk::ram_disk() || crate::virtio_blk::window().is_some() {
+        // DH0: is in memory or on Neo's partition: the PC's own disk is the
+        // NVMe one; SATA disks (step 684) are listed by themselves.
+        return crate::nvme::sectors().map(|_| Dev::Nvme);
     }
     crate::virtio_blk::sectors().map(|_| Dev::Dh0)
 }
@@ -174,6 +180,41 @@ fn listing_of(mt: &mut Mount) -> Result<&Vec<(String, u64, u64)>, &'static str> 
         mt.list = Some(l);
     }
     mt.list.as_ref().ok_or("no listing")
+}
+
+/// HW 47 (step 1353): "<USB0|USB1|DH1> <dir/>": the names in one
+/// directory, one a line, directories ending in "/". NTFS walks to the
+/// directory itself; FAT and exFAT take the names from their listing.
+pub fn list_under(args: &str) -> String {
+    let (vol, dir) = args.trim().split_once(' ').unwrap_or((args.trim(), ""));
+    let Some(i) = NAMES.iter().position(|n| n.eq_ignore_ascii_case(vol.trim_end_matches(':'))) else {
+        return String::from("error no such volume\n");
+    };
+    let dir = dir.trim().trim_start_matches('/');
+    let r = with_mount(i, |mt| {
+        if let Handler::Ntfs(n) = &mt.fs {
+            return n.list_dir(dir);
+        }
+        Ok(listing_of(mt)?
+            .iter()
+            .filter_map(|e| {
+                let rest = e.0.strip_prefix(dir)?;
+                let inner = rest.trim_end_matches('/');
+                (!inner.is_empty() && !inner.contains('/')).then(|| String::from(rest))
+            })
+            .collect())
+    });
+    match r {
+        Ok(names) => {
+            let mut t = String::new();
+            for n in names {
+                t.push_str(&n);
+                t.push('\n');
+            }
+            t
+        }
+        Err(e) => alloc::format!("error {}\n", e),
+    }
 }
 
 /// Whether volume `i` has something mounted.
@@ -271,6 +312,8 @@ fn dev_name(dev: Dev) -> String {
         #[cfg(target_arch = "x86_64")]
         Dev::NvmeNs(n) => alloc::format!("NVME{}", n),
         #[cfg(target_arch = "x86_64")]
+        Dev::Sata(i) => alloc::format!("SATA{}", i),
+        #[cfg(target_arch = "x86_64")]
         Dev::Usb(id) => {
             let i = crate::usbstore::find(id).unwrap_or(99);
             alloc::format!("USB stick {}", i)
@@ -299,6 +342,25 @@ pub fn listing() -> String {
         let size = crate::nvme::ns_sectors(n).unwrap_or(0) * 512;
         disks
             .push((Dev::NvmeNs(n), alloc::format!("NVME{} (NVMe namespace {}, {}, read only)", n, n, size_text(size))));
+    }
+    // SATA disks (step 684), read only.
+    #[cfg(target_arch = "x86_64")]
+    for i in 0..crate::ahci::count() {
+        if let Some(d) = crate::ahci::info(i) {
+            let size = size_text(d.sectors * 512);
+            disks.push((
+                Dev::Sata(i as u8),
+                alloc::format!(
+                    "SATA{} \"{}\" on port {}, {}, {}, read only{}",
+                    i,
+                    d.model,
+                    d.port,
+                    size,
+                    crate::ahci::ncq_text(d.ncq),
+                    if d.gone { ", pulled out" } else { "" }
+                ),
+            ));
+        }
     }
     #[cfg(target_arch = "x86_64")]
     for i in 0..crate::usbstore::count() {
@@ -386,17 +448,39 @@ fn size_text(bytes: u64) -> String {
 
 /// MOUNT <vol> <disk> <partition>: "DH1 DH0 3" or "USB0 USB1 1".
 pub fn mount(args: &str) -> String {
+    // Step 1265: MOUNT RESCAN looks at every SATA port again.
+    if args.trim().eq_ignore_ascii_case("rescan") {
+        #[cfg(target_arch = "x86_64")]
+        {
+            let (new, gone) = crate::ahci::rescan();
+            return alloc::format!(
+                "SATA ports looked at again: {} new disk(s), {} pulled out. MOUNT lists them.\n",
+                new,
+                gone
+            );
+        }
+        #[cfg(not(target_arch = "x86_64"))]
+        return String::from("No SATA disks on this computer.\n");
+    }
     refresh();
     let w: Vec<&str> = args.split_whitespace().map(|w| w.trim_end_matches(':')).collect();
     let (Some(vol), Some(disk), Some(num)) = (w.first(), w.get(1), w.get(2).and_then(|n| n.parse::<u32>().ok())) else {
-        return String::from("MOUNT <USB0|USB1|DH1> <DH0|NVME|NVME2..|USB0|USB1> <partition number>\n");
+        return String::from("MOUNT <USB0|USB1|DH1> <DH0|NVME|NVME2..|SATA0..|USB0|USB1> <partition number>\n");
     };
     let Some(k) = NAMES.iter().position(|n| n.eq_ignore_ascii_case(vol)) else {
         return alloc::format!("{}: not a volume MOUNT can fill (USB0, USB1 or DH1)\n", vol);
     };
     let ns = disk.to_ascii_uppercase().strip_prefix("NVME").and_then(|n| n.parse::<u32>().ok()).filter(|&n| n >= 2);
+    let sata = disk.to_ascii_uppercase().strip_prefix("SATA").and_then(|n| n.parse::<u8>().ok());
     let dev = if disk.eq_ignore_ascii_case("DH0") || disk.eq_ignore_ascii_case("NVME") {
         other_system_disk()
+    } else if let Some(_i) = sata {
+        #[cfg(target_arch = "x86_64")]
+        {
+            ((_i as usize) < crate::ahci::count()).then_some(Dev::Sata(_i))
+        }
+        #[cfg(not(target_arch = "x86_64"))]
+        None
     } else if let Some(_n) = ns {
         #[cfg(target_arch = "x86_64")]
         {
@@ -471,4 +555,106 @@ pub fn dismount(args: &str) -> String {
         }
         None => alloc::format!("{}: nothing is mounted there.\n", NAMES[k]),
     }
+}
+
+/// The disks for the installer (steps 230, 231 and 673): the disk another
+/// system lives on and the other NVMe namespaces (USB sticks are not
+/// install targets).
+fn install_disks() -> Vec<(Dev, String)> {
+    let mut disks = Vec::new();
+    match other_system_disk() {
+        #[cfg(target_arch = "x86_64")]
+        Some(Dev::Nvme) => disks.push((Dev::Nvme, String::from("NVMe"))),
+        Some(d) => disks.push((d, String::from("DH0"))),
+        None => {}
+    }
+    #[cfg(target_arch = "x86_64")]
+    for n in crate::nvme::extra_namespaces() {
+        disks.push((Dev::NvmeNs(n), alloc::format!("NVME{}", n)));
+    }
+    // SATA disks (steps 684 and 685): install targets like the NVMe disk.
+    #[cfg(target_arch = "x86_64")]
+    for i in 0..crate::ahci::count() {
+        disks.push((Dev::Sata(i as u8), alloc::format!("SATA{}", i)));
+    }
+    disks
+}
+
+/// Which table a disk has: "gpt", "mbr" or "none".
+fn table_of(dev: Dev) -> &'static str {
+    let mut mbr = [0u8; 512];
+    if blockdev::read_bytes(dev, 0, &mut mbr).is_err() || mbr[510] != 0x55 || mbr[511] != 0xAA {
+        return "none";
+    }
+    if (0..4).any(|i| mbr[446 + 16 * i + 4] == 0xEE) {
+        "gpt"
+    } else if (0..4).any(|i| mbr[446 + 16 * i + 4] != 0) {
+        "mbr"
+    } else {
+        "none"
+    }
+}
+
+/// What an EFI system partition starts: the Windows Boot Manager, a
+/// Linux loader (by its folder's name), Neo's own folder. Read with the
+/// FAT handler, never written.
+fn esp_systems(part: blockdev::Part) -> Vec<String> {
+    let mut out = Vec::new();
+    let Ok(fat) = Fat::mount(part) else { return out };
+    let Ok(list) = fat.list(MAX_LIST) else { return out };
+    for (name, _, _) in &list {
+        let low = name.to_ascii_lowercase();
+        let Some(rest) = low.strip_prefix("efi/") else { continue };
+        let Some((folder, file)) = rest.split_once('/') else { continue };
+        let what = if folder == "microsoft" && file == "boot/bootmgfw.efi" {
+            String::from("windows")
+        } else if folder == "neo" && file.ends_with(".efi") {
+            String::from("neo")
+        } else if folder != "boot"
+            && folder != "microsoft"
+            && folder != "neo"
+            && matches!(file, "shimx64.efi" | "grubx64.efi" | "systemd-bootx64.efi" | "shimaa64.efi" | "grubaa64.efi")
+        {
+            alloc::format!("linux:{}", folder)
+        } else {
+            continue;
+        };
+        if !out.contains(&what) {
+            out.push(what);
+        }
+    }
+    out
+}
+
+/// The disk map for the installer (HW 34, steps 230, 231 and 673), one
+/// record a line, for programs to read:
+///   disk <name> <bytes> <table> <sector size>
+///   part <number> <first byte> <bytes> <file system> <kind>
+///   esp <number> <what>   (windows, neo, linux:<folder>)
+/// Nothing here writes to a disk.
+pub fn disk_map() -> String {
+    use core::fmt::Write;
+    let mut s = String::new();
+    for (dev, name) in install_disks() {
+        let Ok((bs, blocks)) = blockdev::geometry(dev) else { continue };
+        let _ = writeln!(s, "disk {} {} {} {}", name, blocks * bs as u64, table_of(dev), bs);
+        let Ok(parts) = blockdev::partitions(dev) else { continue };
+        for p in &parts {
+            let _ = writeln!(
+                s,
+                "part {} {} {} {} {}",
+                p.number,
+                p.part.start,
+                p.part.len,
+                p.fs.name().replace(' ', "_"),
+                p.kind
+            );
+        }
+        for p in parts.iter().filter(|p| p.kind == "EFI system" && p.fs == Fs::Fat) {
+            for what in esp_systems(p.part) {
+                let _ = writeln!(s, "esp {} {}", p.number, what);
+            }
+        }
+    }
+    s
 }

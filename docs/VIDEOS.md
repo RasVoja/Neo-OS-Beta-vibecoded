@@ -4,16 +4,18 @@
 
 Every Neo video belongs to one of two sides, the same way the documents do (see [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)):
 
-- **System**: Neo Boing Platinum OS Lite on ordinary x86_64 PCs and ARM boards. It works today or is planned for Lite.
+- **System**: Neo Boing Platinum OS on ordinary x86_64 PCs and ARM boards. It works today or is planned for 1.0 and later.
 - **Concept hardware**: the Neo 500, 2000 and 4000 computers. They do not exist; they are an idea for the future, and the system does not depend on them.
 
 Dijana, the system's logo for now, opens and closes the system videos and sits in the corner of the feature videos. The concept video carries the label *Concept hardware · does not exist* on every slide that shows Neo hardware.
+
+**Channel links in videos and promo.** The same links also go on every promo material (brochure, poster, demo page, PDF) when it is next made or refreshed. From the next milestone render on, every system video ends with the channel card: [Telegram](https://t.me/neoboing), [Reddit r/neoboing](https://www.reddit.com/r/neoboing/), [Odysee](https://odysee.com/@RasVoja:f) and GitHub, with the Odysee address in a corner of the frame. Videos already rendered get the card when they are rendered again; they are not re-rendered only for the links. The videos are published on Odysee, in the NeoBoing playlist.
 
 ## System
 
 | Video | English | Srpski | What it shows |
 | --- | --- | --- | --- |
-| Neo Boing Platinum OS: the system (1:16) | [NBPOS-system-en.mp4](video/en/NBPOS-system-en.mp4) | [NBPOS-sistem-sr.mp4](video/sr/NBPOS-sistem-sr.mp4) | Real screenshots from QEMU: ISO boot through BIOS and UEFI, the first window, Neo DOS, keyboard layouts, drivers; the road to Genode on seL4; then what is planned for Lite (Tiles and the Bar, First Desk, the AmigaOS plan, Cabinet Pro, everything that needs no special hardware) |
+| Neo Boing Platinum OS: the system (1:16) | [NBPOS-system-en.mp4](video/en/NBPOS-system-en.mp4) | [NBPOS-sistem-sr.mp4](video/sr/NBPOS-sistem-sr.mp4) | Real screenshots from QEMU: ISO boot through BIOS and UEFI, the first window, Neo DOS, keyboard layouts, drivers; the road to Genode on seL4; then what is planned for 1.0 (Tiles and the Bar, First Desk, the AmigaOS plan, Cabinet Pro, everything that needs no special hardware) |
 | What's new in the system (0:46) | [NBPOS-whats-new-en.mp4](video/en/NBPOS-whats-new-en.mp4) | [NBPOS-sta-je-novo-sr.mp4](video/sr/NBPOS-sta-je-novo-sr.mp4) | Real screenshots from QEMU of the newest steps: Dijana on the Bar (greets, sniffs, naps), her tip after an error, her good night at shutdown, the Meter tile, the keyboard layout on the Bar; under the hood: no flicker (back buffer), USB behind hubs, USB and PCI in Neo DOS |
 | Neo DOS 0.4 (0:53) | [Neo-DOS-0.4-en.mp4](video/en/Neo-DOS-0.4-en.mp4) | [Neo-DOS-0.4-sr.mp4](video/sr/Neo-DOS-0.4-sr.mp4) | Steps 65 to 92, real QEMU screenshots: scripts (ECHO >, EXECUTE, startup-sequence), RENAME, SEARCH, FIND, DIR with a pattern, DATE and dates in DIR, TOUCH, HEAD, TAIL, WC, SORT, TAC, CMP, NUMBER, CALC, HEXDUMP, ALIAS, REPEAT, WAIT, VERSION |
 | The desk grows (0:40) | [NBPOS-the-desk-en.mp4](video/en/NBPOS-the-desk-en.mp4) | [NBPOS-radni-sto-sr.mp4](video/sr/NBPOS-radni-sto-sr.mp4) | Steps 67 to 73: the Neo menu from Dijana's head, her good night, closing windows and the window list on the Bar, minimizing to the Bar, the desk on a 1920 x 1080 screen |
@@ -34,6 +36,10 @@ The next system feature video will show, with real screenshots where the code ex
 - **screen drag**, the Amiga way (see [AMIGA.md](AMIGA.md)), once it is coded.
 
 The ball opens and closes the video, falling onto the platinum piece. See [EASTER-EGGS.md](EASTER-EGGS.md).
+
+### Planned: *Learn with Neo* (about 0:50)
+
+Help with *Show me*, a short Help page in a program, the written manual, a DreamCatcher board shared by two computers, Talk handing out a task, SchoolDesk, the Kids' room and Neo BASIC; message *The OS you learn with by making things*. Script in [LEARNING.md](LEARNING.md); first version January 2027 (step 756), refreshed every month (step 754), with *Plan, not yet coded* on every slide of a feature that is not coded yet.
 
 ## Concept hardware
 

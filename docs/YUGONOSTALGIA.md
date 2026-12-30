@@ -1,6 +1,6 @@
 # Yugonostalgia: the look of Yugoslav computers and everyday life
 
-*Planned 3 December 2026. Everything on this page is **[lite]**: it runs on ordinary x86_64 and ARM computers, needs no Neo hardware, and the look is **optional**. The default look stays Neo Silver. Priority: **low** (owner's decision, 30 November 2026). Srpski: [YUGONOSTALGIA.sr.md](YUGONOSTALGIA.sr.md).*
+*Planned 3 December 2026. Everything on this page is **[1.0]**: it runs on ordinary x86_64 and ARM computers, needs no Neo hardware, and the look is **optional**. The default look stays Neo Silver. Priority: **low** (owner's decision, 30 November 2026). Srpski: [YUGONOSTALGIA.sr.md](YUGONOSTALGIA.sr.md).*
 
 **Why** (Vojin, 30 November 2026): the Galaksija, the Yugo, Tito and the self-management slogans did not belong in [Osternostalgie](OSTERNOSTALGIE.md), because Yugoslavia was **not** in the Warsaw Pact or the Eastern Bloc: it was non-aligned, took Western loans and had its own mixed economy with workers' self-management. So it gets a look of its own, with the home computers of the 1980s, the cars, the television and the jokes everyone from the Vardar to Triglav still remembers.
 
@@ -46,7 +46,7 @@ More lines for backdrops, dialogs and promo material:
 | J6 | **The relay baton:** when files are copied, a baton passes from window to window; on 25 May a small *Day of Youth* card appears once (one switch turns it off). |
 | J7 | **TV test card:** a test-card screensaver of our own design, and at shutdown *"End of programme. Good night."* with the card and a short tone. |
 | J8 | **Gramophone with a 1980s record label:** a skin with a label in the style of the big Yugoslav record houses (our own design), the sleeve on the left; one visualisation of its own, *VU needles*. Uses the theme skins of the Retrofuture plan (K32 in [LOOK-AND-KIT.md](LOOK-AND-KIT.md)). |
-| J9 | **The non-aligned window:** with this look, Neo+C (or Alt with a double click on the title bar) sends a window to the middle of the screen, never to the left or right half, with *"Non-aligned, and proud of it."* A real, useful centre snap with a joke on top. |
+| J9 | **The non-aligned window:** with this look, Win+C (or Alt with a double click on the title bar) sends a window to the middle of the screen, never to the left or right half, with *"Non-aligned, and proud of it."* A real, useful centre snap with a joke on top. |
 | J10 | **Dijana on the Adriatic:** Dijana in a sun hat with a beach ball and an inflatable ring (a costume in her asset set, [MASCOT.md](MASCOT.md)). |
 | J11 | **All our languages:** this look puts the language and keyboard choice for every language of the former Yugoslavia up front: Serbian (Latin and Cyrillic), Croatian, Bosnian, Montenegrin, Slovenian, Macedonian (Cyrillic), with Albanian and Hungarian. Keyboard layouts for each. The real work is shared with steps 372 to 374 (languages and Cyrillic) and works in every look. |
 
@@ -86,7 +86,7 @@ Dates and makers are from general sources and are marked *to be checked* before 
 | 582 | Push-to-start busy pointer, the self-management progress bar, the relay baton when copying (J4 to J6) |
 | 583 | TV test card screensaver and the end-of-programme shutdown, the record-label Gramophone skin and *VU needles* (J7, J8; needs the theme skins of step 384) |
 | 584 | The non-aligned centre snap in the window manager (J9), Dijana on the Adriatic (J10) |
-| 585 | The eggs `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA`, the midnight shutdown line |
+| 585 | The eggs `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA`, the midnight shutdown line **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
 | 586 | The look in the theme picker, the language and keyboard choice up front (J11, with steps 372 to 374), the tone and brand check, help pages SR and EN, the demo tab and the video at the next milestone |
 
 About **3 person-months** (look 0.75, Galaksija mode 0.5, pointer, plan bar and baton 0.5, test card and record skin 0.5, centre snap and Dijana 0.25, eggs 0.25, picker, languages, help and demo 0.25). They need steps 222 to 224 (Neo Kit gadget classes and the theme file); J11 rests on steps 372 to 374. No new programs. Not yet in the 5 350 person-month estimate.

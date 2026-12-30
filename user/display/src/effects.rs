@@ -25,9 +25,10 @@
 //!   frame) and the screen sliding to and from the desk (E23, the depth
 //!   box and Win+M on a program's screen, step 128).
 //!
-//! The effects that need a graphics driver (fade, blur, shadows with alpha,
-//! overview, wobbly windows, steps 429 to 434) wait for Neo RTG on the GPU
-//! (steps 333 and on).
+//! Round 44 (the end of this file) adds what the processor can draw now:
+//! shadows with alpha, dim inactive, night light, zoom and the Galaksija
+//! CRT. The effects that need 3D on the graphics card (Magic Lamp, wobbly
+//! windows, full blur, the desk cube, moving wallpaper) wait for it.
 //! Inspired by: KWin effects (KDE 4.0, 2008), MUI (Amiga, 1993), Aero Snap
 //! (Windows 7, 2009), the Copper (Amiga, 1985), the Boing Ball (Amiga, 1984).
 
@@ -53,6 +54,13 @@ pub const ALL_EXTRAS: u64 = 0x1F;
 static PROFILE: AtomicU64 = AtomicU64::new(CALM);
 static REDUCED: AtomicBool = AtomicBool::new(false);
 static EXTRAS: AtomicU64 = AtomicU64::new(0);
+/// Step 922: *Animations: More* (bit 9 of Neo DOS's word). Off by
+/// default: Calm keeps only motion that says where something went (a
+/// window into the Bar and back, out of its icon), at most 150 ms, and
+/// nothing decorative (the Meter's lightning stays still).
+/// Inspired by: Neo Zen line 9 *Quiet by default*; Reduce Motion (Apple,
+/// iOS 7, 2013); Dieter Rams, *Less, but better* (1980s).
+static MORE: AtomicBool = AtomicBool::new(false);
 /// The profile before Win+E switched everything off.
 static BEFORE_OFF: AtomicU64 = AtomicU64::new(CALM);
 
@@ -76,6 +84,7 @@ pub fn set(a0: u64, extras: u64) -> bool {
     let p = (a0 & 0xFF).min(CUSTOM);
     PROFILE.store(p, Ordering::Relaxed);
     REDUCED.store(a0 >> 8 & 1 != 0, Ordering::Relaxed);
+    MORE.store(a0 >> 9 & 1 != 0, Ordering::Relaxed);
     EXTRAS.store(extras & ALL_EXTRAS, Ordering::Relaxed);
     if p != OFF {
         BEFORE_OFF.store(p, Ordering::Relaxed);
@@ -120,7 +129,7 @@ pub fn word(p: u64) -> &'static str {
 pub fn name(p: u64) -> (&'static str, &'static str) {
     match p {
         OFF => ("Isključeno", "Off"),
-        FULL => ("Puno (na klasi 0 kao Mirno)", "Full (Calm on class 0)"),
+        FULL => ("Puno (dublje senke, zatamnjeni prozori iza)", "Full (deeper shadows, windows behind dimmed)"),
         CUSTOM => ("Po meri", "Custom"),
         _ => ("Mirno", "Calm"),
     }
@@ -129,6 +138,22 @@ pub fn name(p: u64) -> (&'static str, &'static str) {
 /// Whether things may move at all: not Off, not *reduced motion*.
 pub fn motion() -> bool {
     profile() != OFF && !REDUCED.load(Ordering::Relaxed)
+}
+
+/// Calm with *Animations: Fewer* (step 922, the default).
+pub fn fewer() -> bool {
+    profile() == CALM && !MORE.load(Ordering::Relaxed)
+}
+
+/// Motion that is only for the eye (the Meter's lightning blinking): not
+/// with Fewer.
+pub fn lively() -> bool {
+    motion() && !fewer()
+}
+
+/// The *more* bit for `set`, as it is now.
+pub fn more_bit() -> u64 {
+    (MORE.load(Ordering::Relaxed) as u64) << 9
 }
 
 /// A Custom extra is on (only in the Custom profile, rule Z2).
@@ -146,6 +171,8 @@ pub fn frames(calm: i32) -> i32 {
     }
     match profile() {
         FULL if class() > 0 => (calm * 3 / 2).min(17),
+        // Step 922: at most 150 ms (7 frames of about 20 ms).
+        CALM if fewer() => calm.min(7),
         _ => calm.min(10),
     }
 }
@@ -201,6 +228,12 @@ pub fn snap_rect(side: u64, (dw, dh, top): (i32, i32, i32)) -> Option<Rect> {
         1 => Some((0, top, dw / 2, h)),
         2 => Some((dw / 2, top, dw - dw / 2, h)),
         3 => Some((0, top, dw, h)),
+        // The quarters (step 1420): top left, top right, bottom left,
+        // bottom right.
+        5 => Some((0, top, dw / 2, h / 2)),
+        6 => Some((dw / 2, top, dw - dw / 2, h / 2)),
+        7 => Some((0, top + h / 2, dw / 2, h - h / 2)),
+        8 => Some((dw / 2, top + h / 2, dw - dw / 2, h - h / 2)),
         _ => None,
     }
 }
@@ -489,6 +522,21 @@ pub fn corner_edge(s: &Screen, (x, y, w, h): Rect, line: u32) {
     }
 }
 
+/// The inner edge of a window in a round look (step 696, second part): a
+/// light line just inside the top and the left, a dark one inside the
+/// right and the bottom, so the window reads as a soft raised panel (MUI's
+/// frames, Amiga, 1993). It stays clear of the rounded corners.
+pub fn inner_edge(s: &Screen, (x, y, w, h): Rect, light: u32, dark: u32) {
+    let r = ROUND.len() as i32 + 1;
+    if w < 2 * r + 2 || h < 2 * r + 2 {
+        return;
+    }
+    s.rect(x + r, y + 1, w - 2 * r, 1, light);
+    s.rect(x + 1, y + r, 1, h - 2 * r, light);
+    s.rect(x + r, y + h - 2, w - 2 * r, 1, dark);
+    s.rect(x + w - 2, y + r, 1, h - 2 * r, dark);
+}
+
 // --- MUI backgrounds (E18) ---
 
 /// A colour made darker: `keep` thousandths of each channel.
@@ -592,4 +640,168 @@ pub fn wheel_step(left: i64) -> i64 {
     }
     let n = (left.abs() / 4).max(1).min(left.abs());
     n * left.signum()
+}
+
+// --- Round 44: effects the processor draws without a 3D driver ---
+//
+// The owner (25 December 2026): *"Shadows, effects and eye candy elements
+// that can work without the ARC 3D driver right away, the rest as soon as
+// possible."* These are the (a) parts of steps 429 to 434 (EYE-CANDY 9b):
+//
+// - E13 soft shadows with alpha (430a): the shadow darkens what is under
+//   it, more near the window and less outward, instead of flat bands; only
+//   the strip outside the window is touched, so it costs a thin L of
+//   pixels. Calm a short soft one, Full a deeper and wider one.
+// - E9 dim inactive (429a): with Full, the windows you are not working in
+//   are a little darker.
+// - E30 night light (432): warmer colours on the whole screen, three
+//   strengths, off until you turn it on (`NIGHT`).
+// - E29 zoom (432): a lens beside the pointer shows the place under it two
+//   or three times larger (`ZOOM`).
+// - E33 Galaksija CRT (433a): scan lines and a soft green glow on the Neo
+//   DOS window only (`CRT`).
+//
+// Inspired by: Aqua shadows (Mac OS X, 2001), KWin Dim Inactive (KDE 4),
+// f.lux (2009), Zoom in Universal Access (Mac OS X 10.2, 2002), the
+// Galaksija (Voja Antonić, Yugoslavia, 1983).
+
+/// Night light: 0 off, 1 soft, 2 warm, 3 warmest (E30).
+static NIGHT: AtomicU32 = AtomicU32::new(0);
+/// Zoom: 0 off, else how many times larger (2 or 3) (E29).
+static ZOOM: AtomicU32 = AtomicU32::new(0);
+/// The Neo DOS window as a Galaksija screen (E33).
+static CRT: AtomicBool = AtomicBool::new(false);
+
+/// What the eye effects tag (neo_rt::EYE_FX) says: `which` 1 night light,
+/// 2 zoom, 3 CRT; `value` its strength (0 off). Returns true when windows
+/// must be drawn again (CRT), false when only the screen copy changes.
+pub fn set_eye(which: u64, value: u64) -> bool {
+    match which {
+        1 => NIGHT.store(value.min(3) as u32, Ordering::Relaxed),
+        2 => ZOOM.store(if value == 0 { 0 } else { value.clamp(2, 3) as u32 }, Ordering::Relaxed),
+        3 => {
+            CRT.store(value != 0, Ordering::Relaxed);
+            return true;
+        }
+        _ => {}
+    }
+    false
+}
+
+pub fn night() -> u32 {
+    NIGHT.load(Ordering::Relaxed)
+}
+pub fn zoom() -> i32 {
+    ZOOM.load(Ordering::Relaxed) as i32
+}
+pub fn crt() -> bool {
+    CRT.load(Ordering::Relaxed)
+}
+
+/// A pixel with the night light: green a little lower, blue much lower.
+pub fn night_px(c: u32, level: u32) -> u32 {
+    if level == 0 {
+        return c;
+    }
+    let (r, g, b) = ((c >> 16) & 0xFF, (c >> 8) & 0xFF, c & 0xFF);
+    let (gk, bk) = [(256, 256), (240, 200), (224, 150), (208, 104)][level.min(3) as usize];
+    (r << 16) | ((g * gk >> 8) << 8) | (b * bk >> 8)
+}
+
+/// Darkens a pixel: `keep` of 256 stays.
+pub fn darker(c: u32, keep: u32) -> u32 {
+    let k = keep.min(256);
+    ((((c >> 16) & 0xFF) * k >> 8) << 16) | ((((c >> 8) & 0xFF) * k >> 8) << 8) | ((c & 0xFF) * k >> 8)
+}
+
+/// Darkens every pixel of `rect` that is inside the clip.
+pub fn shade_area(s: &Screen, (x, y, w, h): Rect, keep: u32) {
+    let (x0, y0, x1, y1) = s.clip();
+    for yy in y.max(y0)..(y + h).min(y1) {
+        for xx in x.max(x0)..(x + w).min(x1) {
+            s.put(xx, yy, darker(s.get(xx, yy), keep));
+        }
+    }
+}
+
+/// Whether the shadows darken what is under them (E13): any profile but
+/// Off (Off keeps the flat bands, which cost nothing to read).
+pub fn alpha_shadows() -> bool {
+    profile() != OFF
+}
+
+/// Whether the windows not in front are dimmed (E9): Full only.
+pub fn dim_inactive() -> bool {
+    profile() == FULL
+}
+
+/// The soft shadow with alpha (E13) for the window at `(x, y, w, h)`: an L
+/// right of and under it, offset (2, 3), darker near the window. Calm is
+/// 5 pixels wide and light, Full 8 and deeper. Returns how far it reaches
+/// right and down, so the window's area can hold it.
+pub fn soft_shadow(s: &Screen, (x, y, w, h): Rect) -> (i32, i32) {
+    let full = profile() == FULL;
+    let (reach, depth) = if full { (8, 110) } else { (5, 80) };
+    let (x0, y0, x1, y1) = s.clip();
+    // The part right of the window, then the part under it.
+    for yy in (y + 3).max(y0)..(y + h + reach).min(y1) {
+        let dy = (yy - (y + h)).max(0);
+        for xx in (x + w).max(x0)..(x + w + reach).min(x1) {
+            let d = (xx - (x + w)).max(dy);
+            let a = depth * (reach - d).max(0) as u32 / reach as u32;
+            s.put(xx, yy, darker(s.get(xx, yy), 256 - a));
+        }
+    }
+    for yy in (y + h).max(y0)..(y + h + reach).min(y1) {
+        let d = yy - (y + h);
+        for xx in (x + 2).max(x0)..(x + w).min(x1) {
+            let a = depth * (reach - d).max(0) as u32 / reach as u32;
+            s.put(xx, yy, darker(s.get(xx, yy), 256 - a));
+        }
+    }
+    (reach, reach)
+}
+
+/// The Galaksija look over a window's contents (E33): every other line
+/// darker, the rest with a soft green glow.
+pub fn crt_lines(s: &Screen, (x, y, w, h): Rect) {
+    let (x0, y0, x1, y1) = s.clip();
+    for yy in y.max(y0)..(y + h).min(y1) {
+        let scan = (yy - y) % 2 == 1;
+        for xx in x.max(x0)..(x + w).min(x1) {
+            let c = s.get(xx, yy);
+            let c = if scan {
+                darker(c, 150)
+            } else {
+                let g = ((c >> 8) & 0xFF).saturating_add(14).min(0xFF);
+                (c & 0xFF_00FF) | (g << 8)
+            };
+            s.put(xx, yy, c);
+        }
+    }
+}
+
+/// The zoom lens beside the pointer at `p` (E29): its place on the desk,
+/// kept inside the desk.
+pub fn lens_at((px, py): (i32, i32), (dw, dh): (i32, i32)) -> Rect {
+    let (lw, lh) = (240, 150);
+    let mut x = px + 24;
+    let mut y = py + 24;
+    if x + lw > dw {
+        x = px - 24 - lw;
+    }
+    if y + lh > dh {
+        y = py - 24 - lh;
+    }
+    (x.max(0), y.max(0), lw, lh)
+}
+
+/// The desk pixel a lens pixel shows: the place around the pointer,
+/// `zoom` times larger. `None` on the lens's frame.
+pub fn lens_source((xx, yy): (i32, i32), lens: Rect, (px, py): (i32, i32), zoom: i32) -> Option<(i32, i32)> {
+    let (lx, ly, lw, lh) = lens;
+    if xx == lx || yy == ly || xx == lx + lw - 1 || yy == ly + lh - 1 {
+        return None;
+    }
+    Some((px + (xx - lx - lw / 2) / zoom, py + (yy - ly - lh / 2) / zoom))
 }
