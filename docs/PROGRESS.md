@@ -4425,7 +4425,7 @@ Owner's rule (26 December): every theme has its own icon set.
 
 - Where: `user/neo-gfx/src/icons.rs`, `user/neodos/src/iconsets.rs` (new), `kitmore.rs`, `drawer.rs`, `main.rs`, `whatsnew.txt`, `user/display/src/main.rs`; `docs/img/icon-sets/look-sets-33.png`; REAL-PC-TEST 4ff.
 - Tested in QEMU: `ICONS` (*33 look sets, each draws all 34 icons: 2244*, *ICONS: all good.*), `ICONS SETS`, `ICONS SET geos|neon|LOOK`; the desk and the Drawer in Night Neon and GEOS (screen pictures r83-*). Not tested: the Prefs entries by mouse, Win+L through all 33 looks. Not done: a few icons of its own per look, hand-tuned 16 and 24 px pixels, the size slider and mixing sets by group, View › Icons (1437 rest); the editor is 1438.
-- About 60 h (code 35, docs and test 25; 0.38 person-months), counted toward 1.0. Running total about 276.81 person-months, 5.17 % of 5 350.
+- About 60 h (code 35, docs and test 25; 0.38 person-months), counted toward 1.0. Running total about 279.16 person-months, 5.22 % of 5 350.
 
 ## Round 82 of 30 December 2026: the base set of icons (1436, first part)
 
@@ -4440,7 +4440,7 @@ Owner's order (30 December): icon sets first, then sound fonts and haptics, then
 - Fixed: the MagicWB credit in `icons.rs` now names Martin Huttenloher (as FEATURES does).
 - Where: `user/neo-gfx/src/icons.rs`, `datatypes.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4fe.
 - Tested in QEMU: `ICONS` listed all 34 and said *ICONS: all good.*; the desk and the Drawer showed the new icons (screen pictures r82-*). Not tested: high contrast on the desk, the Neo Kit tab (same render path). Not done: the other ~26 icons, the 64 grid, the status lamp, `ICONS LIST`, a set per look (1437) and the editor (1438).
-- About 50 h (code 30, docs and test 20; 0.31 person-months), counted toward 1.0. Running total about 276.43 person-months, 5.17 % of 5 350.
+- About 50 h (code 30, docs and test 20; 0.31 person-months), counted toward 1.0. Running total about 278.79 person-months, 5.21 % of 5 350 (with the Hi Fi Sound Box work of PR #388 merged from main).
 
 ## Round 81 of 30 December 2026: the lessons in a window (1434)
 
