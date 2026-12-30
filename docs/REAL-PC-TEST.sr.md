@@ -605,6 +605,18 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ex. Šta je novo u ovom izdanju i oznaka Generalka (30. decembar 2026, runda 76)
+
+Oko 1 minut.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pomoć › O… › *Šta je novo u ovom izdanju* (ili `NOVO` / `WHATSNEW`) | spisak novina ovog izdanja na srpskom, prvi red kaže da je svako četvrto izdanje Generalka (slika) |
+| 2 | `VER` | red *Izdanje: nove funkcije (svako četvrto je Generalka, samo popravke)* |
+| 3 | Posle nadogradnje sa stika (`RENEWAL`) | *Šta je novo* pokazuje iste redove kao `NOVO`, prvi je vrsta izdanja |
+
+Isto kao lista: 1) Šta je novo; 2) VER; 3) Obnova pokazuje iste novine.
+
 ## 4ew. Podešavanja ovog programa iz Gramofona, Pera, NeoFilm-a i Fioke (30. decembar 2026, runda 75)
 
 Oko 3 minuta sa mišem.

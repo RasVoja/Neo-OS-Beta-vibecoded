@@ -4416,6 +4416,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 76 of 30 December 2026: what is new, and the Generalka label (765)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| What is new (765) | Help › About… › *What is new in this release*: this release's news in plain words, in Serbian or English | `WHATSNEW` (SR `NOVO`); the lines are `user/neodos/src/whatsnew.txt`, one per line, Serbian and English |
+| The Generalka label (765) | the list and `VER` say whether this release brings new features or is a Generalka, only fixes | built with `NEO_GENERALKA=1` |
+| Renewal's news (279, 765) | an update from a stick shows the same news | `make-update-package.sh` makes NEWS.sr and NEWS.en from whatsnew.txt, the release's kind first (the old hand-written NEWS files were stale) |
+
+- Where: `user/neodos/src/whatsnew.rs`, `whatsnew.txt`, `main.rs`, `user/display/src/main.rs`, `scripts/make-update-package.sh`; REAL-PC-TEST 4ex; boot test checks `WHATSNEW`.
+- Tested in QEMU: Help › About… › *What is new in this release* typed `WHATSNEW` and showed the list in Serbian (screen pictures); the NEWS-making part of the update script was run on its own. Not done: Miri and sanitizers in CI (they need a nightly Rust in CI); a whole update package was not built this round.
+- About 35 h (code 20, docs and test 15; 0.22 person-months), counted toward 1.0. Running total about 274.7 person-months, 5.13 % of 5 350.
+
 ## Round 75 of 30 December 2026: *Settings of this program* from every program (762)
 
 Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).

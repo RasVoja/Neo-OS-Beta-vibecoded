@@ -865,6 +865,13 @@ input=""
 expect "^neo:prefs/look"
 expect "^The link is in the clipboard"
 expect "^Clipboard (14 bytes):"
+# WHATSNEW 765 (round 76): what this release brings, and its kind.
+input='whatsnew\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "WHATSNEW 765: exit status $status, expected 33"
+expect "^What is new in this release (every fourth release is a Generalka, only fixes):"
+expect "^  - The Drawer with keys and mouse: DRAWER DH0: GO"
 # DRAWER 764 (round 71): hidden files switch, the link needs an open drawer.
 input='drawer link\rdrawer hidden on\rdrawer hidden off\rendcli\r'
 boot "neo.shell"

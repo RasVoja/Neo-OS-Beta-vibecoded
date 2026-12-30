@@ -1,0 +1,9 @@
+# What is new in this release (step 765): one line each, Serbian|English, newest first.
+# Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Oznaka Generalka u VER i ovde: svako četvrto izdanje donosi samo popravke|The Generalka label in VER and here: every fourth release brings only fixes
+Podešavanja ovog programa iz Gramofona, Pera, NeoFilm-a i Fioke (desni klik, Win+,)|Settings of this program from the Gramophone, Quill, NeoFilm and the Drawer (right click, Win+,)
+Skripte događaja u Podešavanjima › Ekran i napajanje, EVENTS EDIT, skripta kad krene čuvar ekrana|Event scripts in Prefs › Screen and power, EVENTS EDIT, a script when the screen saver starts
+Zaključan ekran: poruke čekaju skrivene, vidi se samo njihov broj|The lock screen: messages wait hidden, only their count shows
+Neo DOS desni klik: Kopiraj celu poruku, ostava u ćirilicu ili latinicu|Neo DOS right click: Copy the whole message, the clipboard in Cyrillic or Latin
+Fioka sa tasterima i mišem: DRAWER DH0: GO|The Drawer with keys and mouse: DRAWER DH0: GO
+Popravke: LOCK više ne zatvara prozor; Gramofon svira sa ugrađenom zvučnom kartom; Soba se zove Soba; naslov u NeoFilm-u se vidi na traci|Fixes: LOCK no longer closes a window; the Gramophone plays on built-in sound; the Room is called Soba in Serbian; a NeoFilm title shows on its track

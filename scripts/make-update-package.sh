@@ -11,7 +11,7 @@
 #                                                         a differential file (step 280): a changed file
 #                                                         travels as <name>.delta when that is smaller
 #                                                         than 80 % of it; it applies only to that version
-# What is new (step 279, Renewal): scripts/renewal/NEWS.sr and NEWS.en go in.
+# What is new (steps 279 and 765): NEWS.sr and NEWS.en are made from user/neodos/src/whatsnew.txt.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 out=${1:?usage: make-update-package.sh <out.tar> [secureboot]}
@@ -46,7 +46,21 @@ for f in fortress bootfs.tar; do
         || { echo "the loader was not built with this $f: build again" >&2; exit 1; }
 done
 commit=$(git rev-parse --short HEAD)
-cp scripts/renewal/NEWS.sr scripts/renewal/NEWS.en "$dir/" 2>/dev/null || true
+# What is new comes from the same lines as WHATSNEW (step 765), with the
+# release's kind first: new features, or a Generalka (fixes only).
+python3 -I - "$dir" "${NEO_GENERALKA:-}" <<'PY'
+import sys
+out, gen = sys.argv[1], sys.argv[2]
+lines = [l.rstrip("\n").split("|", 1) for l in open("user/neodos/src/whatsnew.txt", encoding="utf-8")
+         if l.strip() and not l.startswith("#")]
+heads = {"sr": ("Izdanje", "Generalka: samo popravke" if gen else "nove funkcije"),
+         "en": ("Release", "Generalka: fixes only" if gen else "new features")}
+for k, lang in enumerate(("sr", "en")):
+    with open(f"{out}/NEWS.{lang}", "w", encoding="utf-8") as f:
+        f.write(f"System\n- {heads[lang][0]}: {heads[lang][1]}.\n")
+        for pair in lines:
+            f.write("- " + pair[min(k, len(pair) - 1)] + "\n")
+PY
 (cd "$dir" && sha256sum -- grubx64.efi fortress bootfs.tar) > "$dir/TARGETSUMS"
 delta=""
 if [ -n "${NEO_UPDATE_BASE:-}" ]; then

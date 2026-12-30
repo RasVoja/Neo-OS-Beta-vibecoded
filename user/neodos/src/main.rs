@@ -175,6 +175,7 @@ mod trophy;
 mod ui;
 mod usable;
 mod voyager;
+mod whatsnew;
 mod wifi;
 mod zip;
 use neo_rt::lang::{cyr, Txt};
@@ -2401,6 +2402,7 @@ const COMMANDS: &[&str] = &[
     "usb",
     "ver",
     "version",
+    "whatsnew",
     "wait",
     "wc",
     "write",
@@ -7122,6 +7124,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         hardware(neo_rt::HW_TASKS, "TASKS");
     } else if (is("version") || is("ver")) && libstat::version(arg) {
         // VERSION <library> (step 1328).
+    } else if is("whatsnew") || is("novo") {
+        // Step 765: what this release brings, and whether it is a Generalka.
+        whatsnew::command();
     } else if is("version") || is("ver") {
         ver(arg);
     } else if is("guru") || is("reaper") {

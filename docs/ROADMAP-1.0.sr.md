@@ -148,7 +148,7 @@ Zajedno 1066 do 1070 i 1078 su 6 č-m (1.1), a 1074 do 1077 su 6,5 č-m (1.3). O
 | 762 | direktne veze *Podešavanja za ovo…* iz svakog programa (runda 75: u menijima Gramofona, Pera, NeoFilm-a i Fioke, i Win+, dok rade) | da | 1.0 | 0,3 č-m |
 | 763 | `IMAGE WRITE` na stik sa SHA-256 proverom, strana Diskovi u Domaru, Lampica na Traci | da | 1.0 | 0,8 č-m |
 | 764 | kolona Beleška i *Skriveni fajlovi* u Ormaru, F-tasteri (runda 71 u Fioci: beleške ispod ikona, skriveni fajlovi se ne prikazuju, `DRAWER HIDDEN`, `DRAWER NOTES`; runda 72: sopstvena petlja Fioke, `DRAWER <disk:> GO` sa strelicama, H/F3, N/F4, L, klikovima i menijem na desni klik) | većim delom (prozor Fioke) | 1.0 | 0,4 č-m |
-| 765 | Miri i sanitajzeri u CI, oznaka Generalka u `VER` | da | 1.0 | 0,3 č-m |
+| 765 | Miri i sanitajzeri u CI, oznaka Generalka u `VER` (runda 76: `NOVO`, Pomoć › O… › *Šta je novo*, novine Obnove iz istih redova; Miri čeka noćni Rust u CI) | da | 1.0 | 0,3 č-m |
 | 768 | lozinka ili PIN po profilu, skrivena obaveštenja na zaključanom ekranu (runda 73: poruke čekaju skrivene, ekran pokazuje koliko ih je) | da | 1.0 | 0,5 č-m |
 | 769 | zamrznut prozor sa pahuljicom dok je pauziran, *Pauza* na dugmetu Trake (urađeno u rundi 69: desni klik na dugme na Traci ili naslovnu traku › *Pauza ili nastavak*, inje i pahulja, pahuljica na dugmetu Trake; runda 70: Domarovo Stani i Kreni, `FREEZE`, `THAW`, `PAUSE` i `RESUME` takođe zaleđuju i odleđuju prozor) | da | 1.0 | 0,2 č-m |
 | 770 | strana Uređivača starta za skripte događaja, događaji slaba baterija i prazan ekran (runda 74: strana u Podešavanja › Ekran i napajanje, `EVENTS EDIT`, događaj praznog ekrana; slaba baterija čeka ACPI) | da | 1.0 | 0,3 č-m |

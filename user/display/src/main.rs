@@ -4516,7 +4516,14 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
         ],
     ),
     // Step 876: About Voyager, the homage.
-    (("O…", "About…"), &[MAct::Dos("voyager", ("O Putniku (Voyager)", "About Voyager (Putnik)"))]),
+    // Step 765: what this release brings (WHATSNEW), and the Generalka.
+    (
+        ("O…", "About…"),
+        &[
+            MAct::Dos("whatsnew", ("Šta je novo u ovom izdanju", "What is new in this release")),
+            MAct::Dos("voyager", ("O Putniku (Voyager)", "About Voyager (Putnik)")),
+        ],
+    ),
     // 21: Programs (steps 1378 and 1379): the first Neo game and the awards.
     (
         ("Igre i odličja", "Games and awards"),
