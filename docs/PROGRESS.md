@@ -4413,6 +4413,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 83 of 30 December 2026: a set of icons for every look (1437, first part)
+
+Owner's rule (26 December): every theme has its own icon set.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| A set per look (1437) | change the look and the icons change with it: 33 sets, from Neo Retrofuture to Kids Soft; GEOS in black and white, Spectrum and SymbOS in their machines' colours, Night Neon dark with bright edges | `icons::LOOK_SETS`: palette plus style (gradient, flat, pixel, neon) over the same 34 shapes; the eight-colour and computer looks take their machines' palettes; `scripts/icon-look-sets.py` makes the palettes, `icon-look-sets-preview.py` the picture |
+| Choose a set (1437) | Prefs › Look › *Icons › Follow the look* and *Icons › All sets* | `ICONS SETS` (SR `IKONE SETOVI`), `ICONS SET <set>|LOOK` (SR `IKONE POSTAVI`), kept in ENVARC:iconset; the desk hears it at once (LOOK_FX 13) |
+| Check (1437) | — | `ICONS` draws every icon in every set (2 244 pictures): at least a fifth of the square at 48 px, whole pixels in the pixel sets; the boot test checks it, so no look is left without a set |
+
+- Where: `user/neo-gfx/src/icons.rs`, `user/neodos/src/iconsets.rs` (new), `kitmore.rs`, `drawer.rs`, `main.rs`, `whatsnew.txt`, `user/display/src/main.rs`; `docs/img/icon-sets/look-sets-33.png`; REAL-PC-TEST 4ff.
+- Tested in QEMU: `ICONS` (*33 look sets, each draws all 34 icons: 2244*, *ICONS: all good.*), `ICONS SETS`, `ICONS SET geos|neon|LOOK`; the desk and the Drawer in Night Neon and GEOS (screen pictures r83-*). Not tested: the Prefs entries by mouse, Win+L through all 33 looks. Not done: a few icons of its own per look, hand-tuned 16 and 24 px pixels, the size slider and mixing sets by group, View › Icons (1437 rest); the editor is 1438.
+- About 60 h (code 35, docs and test 25; 0.38 person-months), counted toward 1.0. Running total about 276.81 person-months, 5.17 % of 5 350.
+
 ## Round 82 of 30 December 2026: the base set of icons (1436, first part)
 
 Owner's order (30 December): icon sets first, then sound fonts and haptics, then update S-182.

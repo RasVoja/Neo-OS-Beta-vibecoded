@@ -605,6 +605,21 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ff. Set ikona za svaki izgled (30. decembar 2026, runda 83)
+
+Oko 3 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ICONS SETS` | 33 seta, po jedan za svaki izgled, sa stilom (prelaz, ravno, pikseli, neon) i *<- sada* pored onog koji se koristi |
+| 2 | Win+L nekoliko puta (ili Podešavanja › Izgled › drugi izgled) | ikone stola (DH0:, RAM:, Kanta) menjaju boju sa izgledom; GEOS crno-belo, Spectrum u ZX bojama, Noćni neon taman sa tirkiznim ivicama (fotografija) |
+| 3 | `ICONS SET neon`, pa `DRAWER DH0: GO` | ikone Fioke u Noćnom neonu, bez obzira na izgled |
+| 4 | `ICONS SET LOOK` | ikone opet prate izgled |
+| 5 | Podešavanja › Izgled: *Ikone › Prate izgled* i *Ikone › Svi setovi* | isto kao 4 i 1 |
+| 6 | `ICONS` | *33 look sets, each draws all 34 icons: 2244* i *ICONS: all good.* |
+
+Isto kao spisak: 1) ICONS SETS; 2) ikone prate izgled; 3) ICONS SET neon; 4) ICONS SET LOOK; 5) Podešavanja › Izgled › Ikone; 6) provera ICONS.
+
 ## 4fe. Osnovni set ikona (30. decembar 2026, runda 82)
 
 Oko 2 minuta.

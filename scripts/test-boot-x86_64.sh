@@ -932,6 +932,17 @@ expect "^  Found \"Voj\": place [0-9]* (Vojin "
 expect "^  Found \"mil\": place [0-9]* (Mil"
 expect "^  End: place 100000 chosen"
 [ "$(grep -c '^KIT: all good.' "$log")" -eq 2 ] || fail "KIT is not all good"
+# ICON SETS 1437 (round 83): every look has its own set; ICONS SET picks
+# one by hand, LOOK follows the look again.
+input='icons set geos\ricons sets\ricons set look\ricons set nema\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ICON SETS 1437: exit status $status, expected 33"
+expect "^Icon set: GEOS (pixel)"
+expect "^  13 geos  *GEOS  *pixel  *GEOS  <- now"
+expect "^  31 neon  *Night Neon  *neon  *Night Neon$"
+expect "^The icons follow the look: Neo Retrofuture"
+expect "^No icon set called nema"
 # Steps 223, 224, 225, 302, 333 to 336, 366, 367 and 227 (11 December
 # 2026): Neo Kit gadgets, the theme file, Neo icons, thumbnails and their
 # cache, GFX MODE, Help for the whole system, TOUR FROM, NOTIFY.
@@ -947,6 +958,7 @@ expect "^  A bad colour found at byte 12.$"
 expect "^THEME: all good."
 expect "^  Help         16:"
 expect "^ICONS: all good."
+expect "^  33 look sets, each draws all 34 icons: 2244$"
 expect "^THUMB test 640x360: 640 x 360 -> 96 x 54 in [0-9]* ms; in the cache 1 thumbnails"
 expect "^  The gradient is kept in the thumbnail.$"
 expect "^THUMB test 640x360: 96 x 54 from the cache"

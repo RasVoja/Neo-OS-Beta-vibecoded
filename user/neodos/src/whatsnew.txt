@@ -1,5 +1,7 @@
 # What is new in this release (step 765): one line each, Serbian|English, newest first.
 # Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Set ikona za svaki od 33 izgleda: Podešavanja › Izgled › Ikone, ICONS SETS, ICONS SET <set> ili LOOK|An icon set for each of the 33 looks: Prefs › Look › Icons, ICONS SETS, ICONS SET <set> or LOOK
+Osnovni set od 34 ikone: svaka vrsta fajla u Fioci ima svoju, DH0:, RAM: i Kanta na stolu iz seta|A base set of 34 icons: each kind of file in the Drawer has its own, DH0:, RAM: and the Bin on the desk from the set
 Lekcije u prozoru: Pomoć › Učenje › Lekcije… (LEKCIJE), P otvara program za probu|Lessons in a window: Help › Learning › Lessons… (LESSONS), P opens the program to try them
 Zdravlje diska na traci stanja: žuto kad je disk star, vruć ili se kvari|The disk's health on the status strip: amber when the disk is old, hot or failing
 Fioka: F2 preimenuje fajl na licu mesta|The Drawer: F2 renames a file in place

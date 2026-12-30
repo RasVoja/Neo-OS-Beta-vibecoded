@@ -10,6 +10,8 @@ Vlasnik je pitao (26. decembar 2026): *„Da li mogu da se urade iconsetovi sli�
 
 Pregled iznad je pravi crtež: isti 29 oblika, šest paleta. Pravi ga `scripts/make-icon-preview.py sr <izlaz.html>`.
 
+**Do sada kodirano (30. decembar 2026):** runda 82 je proširila osnovni set na 34 ikone (mreža 48) i dala svakoj vrsti fajla ikonu u Fioci; runda 83 je dala svih 33 izgleda set (paleta i stil), `ICONS SETS`, `ICONS SET <set>|LOOK` i Podešavanja › Izgled › Ikone. Slika 33 seta: [look-sets-33.png](img/icon-sets/look-sets-33.png).
+
 ## 1. Šta već imamo, a šta fali
 
 | Šta | Danas | Fali |

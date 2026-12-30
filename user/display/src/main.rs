@@ -4371,6 +4371,9 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("setenv save look candy", ("Izgled › Ratluk", "Look › Candy")),
             MAct::Dos("setenv save look neon", ("Izgled › Noćni neon", "Look › Night Neon")),
             MAct::Dos("setenv save look kidsoft", ("Izgled › Meko za decu", "Look › Kids Soft")),
+            // Step 1437: every look has its own icon set.
+            MAct::Dos("icons set look", ("Ikone › Prate izgled", "Icons › Follow the look")),
+            MAct::Dos("icons sets", ("Ikone › Svi setovi (ICONS SETS)", "Icons › All sets (ICONS SETS)")),
             MAct::X(&MAct::Dos("look", ("Izgledi i njihove boje (LOOK)", "Looks and their colours (LOOK)"))),
             MAct::X(&MAct::Dos("theme show", ("Tema iz fajla", "Theme file"))),
             MAct::X(&MAct::Dos("pointer edit", ("Uređivač pokazivača", "Pointer editor"))),
@@ -6804,8 +6807,14 @@ fn thing_hit((px, py): (i32, i32)) -> Option<usize> {
         (x..x + w).contains(&px) && (y..y + h).contains(&py)
     })
 }
-fn icons_hc() -> [u32; 16] {
-    neo_gfx::icons::HIGH_CONTRAST
+/// The icon set (step 1437): 0 follows the look, k + 1 is set k
+/// (`ICONS SET`, ENVARC:iconset, sent by Neo DOS as LOOK_FX 13).
+static ICON_SET: AtomicU64 = AtomicU64::new(0);
+fn icon_set() -> &'static neo_gfx::icons::LookSet {
+    match ICON_SET.load(Ordering::Relaxed) {
+        0 => neo_gfx::icons::set_for_look(LOOK.load(Ordering::Relaxed)),
+        k => neo_gfx::icons::LOOK_SETS.get(k as usize - 1).unwrap_or(&neo_gfx::icons::LOOK_SETS[0]),
+    }
 }
 fn draw_desk_things(s: &Screen, lit: Option<usize>) {
     if !DESK_ICONS_ON.load(Ordering::Relaxed) {
@@ -6815,13 +6824,12 @@ fn draw_desk_things(s: &Screen, lit: Option<usize>) {
         let (x, y, w, _) = thing_at(k);
         let (bx, by) = (x + (w - 48) / 2, y + 4);
         let on = lit == Some(k);
-        // Step 1436: the base set's Disk, RAM: and Bin; high contrast in
-        // the high-contrast look (each look's own set is step 1437).
+        // Step 1436: the base set's Disk, RAM: and Bin, in the look's own
+        // set (step 1437).
         static mut BUF: [u32; 48 * 48] = [0; 48 * 48];
         // Only the display service's one thread draws.
         let buf = unsafe { &mut *core::ptr::addr_of_mut!(BUF) };
-        let palette = if LOOK.load(Ordering::Relaxed) == 7 { &icons_hc() } else { &neo_gfx::icons::PALETTE };
-        neo_gfx::icons::render(&neo_gfx::icons::SET[[0, 10, 6][k]], 48, palette, buf);
+        neo_gfx::icons::render_set(&neo_gfx::icons::SET[[0, 10, 6][k]], 48, icon_set(), buf);
         neo_gfx::icons::draw(s, bx, by, 48, buf, on.then_some(pal().accent));
         let t = lang::pick_one(sr, en);
         let n = t.as_str().chars().count() as i32;
@@ -7604,7 +7612,7 @@ fn kit_icons_tab(s: &Screen, (x, y, w, h): Rect) {
     for (k, icon) in icons::SET.iter().enumerate() {
         let mut iy = y + 8;
         for &size in icons::SIZES.iter().rev() {
-            icons::render(icon, size, &icons::PALETTE, buf);
+            icons::render_set(icon, size, icon_set(), buf);
             let glow = (k == 0 && size == 48).then_some(pal().accent);
             icons::draw(s, ix + (48 - size) / 2, iy, size, buf, glow);
             iy += size + 6;
@@ -11248,6 +11256,12 @@ fn neo_main() -> i64 {
                             anim::SCENE.store(m.a1.min(8), Ordering::Relaxed);
                         }
                     }
+                    add(full_at());
+                }
+                neo_rt::LOOK_FX if m.a0 == 13 => {
+                    // Step 1437: ICONS SET, the desk icons redrawn.
+                    ICON_SET.store(m.a1, Ordering::Relaxed);
+                    paint_wall();
                     add(full_at());
                 }
                 neo_rt::LOOK_FX if m.a0 == 2 => {
