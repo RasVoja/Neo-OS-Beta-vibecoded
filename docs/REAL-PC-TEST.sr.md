@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fc. Lekcije u prozoru (30. decembar 2026, runda 81)
+
+Oko 3 minuta sa mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Traka menija › Pomoć › Učenje › *Lekcije…* (ili `LEKCIJE`, EN `LESSONS`) | prozor *Lekcije* sa četiri lekcije: Pero, NeoFilm, Gramofon, Soba (slika) |
+| 2 | Strelica dole, Enter (ili dva klika na lekciju) | koraci lekcije, iste reči kao `UCI FILM` |
+| 3 | P | prozor se zatvara i otvara se NeoFilm, da probaš korake |
+| 4 | Opet `LEKCIJE`, otvori lekciju, Esc, Esc | prvi Esc vraća na listu, drugi zatvara prozor |
+
+Isto kao lista: 1) Pomoć › Lekcije; 2) koraci lekcije; 3) P za probu; 4) Esc nazad i zatvaranje.
+
 ## 4fb. Zdravlje diska na traci stanja (30. decembar 2026, runda 80)
 
 Oko 1 minut.

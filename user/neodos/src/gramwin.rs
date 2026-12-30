@@ -957,7 +957,7 @@ const MANUAL: [Pair; 9] = [
     ("Ispod: WAV bilo koje brzine i 8 do 32 bita meša se u 24 kHz za zvučnu kartu (neo-wave.library); FLAC, MP3, Ogg i CD dolaze sa Linux kutijom.", "Underneath: WAV of any rate and 8 to 32 bits is mixed to 24 kHz for the sound card (neo-wave.library); FLAC, MP3, Ogg and the CD come with the Linux box."),
 ];
 
-const LESSON: [Pair; 4] = [
+pub(crate) const LESSON: [Pair; 4] = [
     ("1/4: Otkucaj SAMPLES MAKE: u SAMPLES: nastaju zvuci; kopiraj dva u DH0:Music/ (COPY SAMPLES:kick.wav DH0:Music/).", "1/4: Type SAMPLES MAKE: sounds appear in SAMPLES:; copy two to DH0:Music/ (COPY SAMPLES:kick.wav DH0:Music/)."),
     ("2/4: Otvori Gramofon (GRAMOFON). Strelicom izaberi pesmu i pritisni Enter: disk se vrti.", "2/4: Open Gramophone (GRAMOPHONE). Choose a track with the arrow and press Enter: the disc turns."),
     ("3/4: Razmak pauzira; opet Razmak nastavlja. N ide na sledeću.", "3/4: Space pauses; Space again goes on. N goes to the next."),

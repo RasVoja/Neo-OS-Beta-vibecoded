@@ -4416,6 +4416,18 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 81 of 30 December 2026: the lessons in a window (1434)
+
+Block 6 of the plan from 5 % to 10 % (Quill and NeoFilm; 1434 the lessons in a window).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Lessons window (1434) | Help › Learning › *Lessons…*: the lessons of Quill, NeoFilm, Gramophone and the Room in one window, step by step; P opens the program to try them | `LESSONS` (SR `LEKCIJE`); the steps are the very same text as `LEARN <program>` (the lesson tables are shared), shown by the manual viewer of step 734 |
+
+- Where: `user/neodos/src/tutwin.rs` (new), `quillhelp.rs`, `neofilm.rs`, `gramwin.rs`, `room.rs`, `main.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4fc.
+- Tested in QEMU: `LEKCIJE`, the list, down arrow and Enter showed the NeoFilm lesson, P opened NeoFilm (screen pictures r81-*). Not tested: clicks in the list and the wheel (same code paths as other windows). Not done: the First steps tour in the window, a check mark when a step is done, references in each program's F1 (1434 rest).
+- About 70 h (code 40, docs and test 30; 0.44 person-months), counted toward 1.0. Running total about 276.12 person-months, 5.16 % of 5 350.
+
 ## Round 80 of 30 December 2026: the disk's health on the status strip (763)
 
 Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).

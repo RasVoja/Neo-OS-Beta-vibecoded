@@ -4508,7 +4508,16 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("find all", ("Traži svuda… (Win+Space)", "Search everywhere… (Win+Space)")),
         ],
     ),
-    (("Učenje", "Learning"), &[MAct::Neo(TOUR_ITEM), MAct::Recnik, MAct::Dos("thumb", ("Sličice", "Thumbnails"))]),
+    // Step 1434: every lesson in a window too (Help › Lessons).
+    (
+        ("Učenje", "Learning"),
+        &[
+            MAct::Dos("lessons", ("Lekcije…", "Lessons…")),
+            MAct::Neo(TOUR_ITEM),
+            MAct::Recnik,
+            MAct::Dos("thumb", ("Sličice", "Thumbnails")),
+        ],
+    ),
     (
         ("Kad nešto ne radi", "When something goes wrong"),
         &[

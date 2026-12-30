@@ -1852,7 +1852,7 @@ const MANUAL: [Pair; 17] = [
     ("Ispod: FILM LOOK SIMPLE ON|OFF (taman ili boje stola), FILM LEVEL QUICK|FULL|GUIDED (bez trake naslova, sa njom, sa vodičem), FILM ENGINE CPU|AUTO.", "Underneath: FILM LOOK SIMPLE ON|OFF (dark or the desk's colours), FILM LEVEL QUICK|FULL|GUIDED (without the title track, with it, with a guide), FILM ENGINE CPU|AUTO."),
 ];
 
-const LESSON: [Pair; 5] = [
+pub(crate) const LESSON: [Pair; 5] = [
     ("1/5: Otkucaj VIDEO TITLE SLAVA Srećna slava, pa FILM prvi. Levo su klipovi.", "1/5: Type VIDEO TITLE SLAVA Happy slava, then FILM first. The clips are on the left."),
     ("2/5: Izaberi video i pritisni Enter; isto za muziku (WAV). Tab vodi na traku.", "2/5: Choose a video and press Enter; the same for music (WAV). Tab goes to the timeline."),
     ("3/5: Desnom strelicom idi na peti sekund i pritisni S: klip je isečen. Del izbacuje deo pod glavom.", "3/5: Go to the fifth second with the right arrow and press S: the clip is cut. Del takes out the piece under the playhead."),
