@@ -1,6 +1,6 @@
 # Igra po Domanoviću, Nušiću i Rajsu za 1.3: predlog
 
-[English](SATIRE-GAME-1.3-PROPOSAL.md) · **Srpski** · Predlog, 30. decembar 2026 · **Čeka odluku vlasnika**
+[English](SATIRE-GAME-1.3-PROPOSAL.md) · **Srpski** · Predlog, 30. decembar 2026, dopunjen istog dana (Zaludija, avantura, okvir *Neka čudna zemlja*, omaži) · **Čeka odluku vlasnika**
 
 Vlasnik je napisao (30. decembar 2026): *„Za 1.3 i dalje: predlog igre. Razradi koristeći pripovetke Domanovića i Nušića kao i Čujte Srbi A. Rajsa.”* Ova strana je **predlog**: ne menja [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md) i nijedan korak još nema broj. Brojevi dolaze tek kad vlasnik izabere opciju, od prvog slobodnog broja na main-u i u otvorenim PR-ovima. Svaki broj rada je **procena** (1 č-m = 160 sati).
 
@@ -93,6 +93,150 @@ Sa 8,5 č-m, verzija 1.3 bi išla sa oko 193,25 na oko 201,75 č-m.
 
 **Za krajnjeg korisnika:** jedno dugme za sve odluke (režim sa jednim dugmetom iz 933), stalno automatsko snimanje, objašnjenje svake stare reči jednim klikom, sat koji može da se isključi. **Za prilagođavanje:** sopstveni špil kartica i sopstvena palanka u uređivaču (928), nivo humora (blago, oštro), izbor pisma ćirilica/latinica nezavisno od jezika sistema, veličina slova u papirima.
 
+## 7a. Zaludija, čudna zemlja (dopuna, 30. decembar 2026)
+
+Vlasnik je dopisao: *„Treba mi i kao čudna neka zemlja, kao ovaj razrađen predlog, ali i kao razrađenija originalna avantura.”* Zato obe igre (opcija D i avantura E) žive u **istoj izmišljenoj zemlji**, sa istim mestima, ustanovama i likovima. Zemlja je naša; ime *Zaludija* (EN *Futilia*) dolazi od reči *zalud*. Nije Srbija, nije nijedna stvarna država, ali svako će prepoznati ponešto.
+
+### Mesta
+
+| Mesto (EN) | Šta je | Odakle ideja |
+| --- | --- | --- |
+| **Donja Čekalica** (*Lower Waitsby*) | Palanka gde igra počinje: načelstvo, pošta, škola, pijaca, crkva i kafana *Kod tri ukaza* | palanka iz Nušićevih komedija |
+| **Glavograd** (*Headburgh*) | Prestonica: ministarstva, *Hodnik bez kraja* sa šalterima od 1 do 99 i tajnim šalterom 0 | *Stradija* |
+| **Žigovo** (*Brandwick*) | Grad u kome se ljudi ponose pečatom na čelu; ko nema pečat, ne postoji | *Danga* |
+| **Mrtvo jezero** (*Stillwater*) | Mirna voda u kojoj tonu svi započeti poslovi; skela koja nikad ne isplovi | *Mrtvo more* |
+| **Poštenjak** (*Plainfield*) | Selo vrednih ljudi koji rade, ugoste i ne traže ništa; vrline iz Rajsove knjige | *Čujte Srbi* |
+| **Granični prelaz Tamoamo** (*Thereandback*) | Carinarnica gde stižu stranci, među njima i Doktor iz Lozane | Rajsov dolazak spolja |
+
+### Ustanove i običaji
+
+| Ustanova ili običaj | Kako radi u igri |
+| --- | --- |
+| **Ministarstvo za ministarstva** | Osniva nova ministarstva; svako ima svoj pečat i svoj obrazac |
+| **Ministarstvo strasti** | Sprovodi ukaz o ukidanju strasti; inspektori beleže ko se smejao |
+| **Zavod za preporuke** | Izdaje pisma s preporukom za pisma s preporukom |
+| **Komisija za osnivanje komisije** | Sastaje se svakog dana; zapisnik je uvek isti |
+| **Smena ministara utorkom** | Svakog utorka novi ministar; prvi ukaz uvek glasi: „Svi raniji ukazi važe dok ih se neko seća” |
+| **Novac: obećanica** | Novčanica koja vredi koliko i obećanje na njoj; kad se obećanja ne isplate, cene rastu |
+| **Veliki pečat Zaludije** | Bez njega nijedan papir ne važi; baš on nestaje u avanturi |
+
+### Likovi (svi naši)
+
+| Lik (EN) | Uloga |
+| --- | --- |
+| **Mladen Pisarević** (*Mladen Clerkson*), može drugo ime | Ti: novi pisar, pošten i zbunjen |
+| **Načelnik Sreten Odložić** (*Chief Sreten Postpone*) | Šef koji sve odlaže za posle praznika; kandidat na izborima |
+| **Gospođa Persa Odložić** | Ima rođaka za svako radno mesto |
+| **Jova Glasina** (*Jova Rumour*) | Kafedžija; zna sve pre nego što se desi |
+| **Učiteljica Milica Ravnić** | Jedina čita zakone do kraja; saveznica |
+| **Kmet Radovan iz Poštenjaka** | Glas zdravog razuma sa sela |
+| **Vo Belko** (*Whitey the Ox*) | Misli jasnije od svih; daje savete (sistem pomoći) |
+| **Dijana**, basetka načelstva | Njuši tragove, glasine i sumnjiva lica; Dijanu crtamo mi |
+| **Čika Bre** | Gost iz izgleda *Ja volim Srbiju*, komentator u kafani |
+| **Doktor iz Lozane** | Izmišljeni stranac koji piše svesku o vrlinama i manama Zaludije |
+| **Putnik sa koferom** | Svi misle da je tajni inspektor |
+| **Marko** | Gost iz Epskih junaka, dojaše u Glavograd i ne razume ništa (po Domanoviću) |
+
+## 7b. Avantura: *Zaludija: Pisar i pečat* (opcija E, razrađeno)
+
+Klikni-i-istraži avantura na istom Neo BASIC kompletu za avanture kao korak 968, u Zaludiji. Igra traje oko 4 do 6 sati, sedam poglavlja, oko 30 scena.
+
+**Priča.** Na dan kad se po palanci pronese glas da stiže tajni inspektor, iz načelstva nestaje **Veliki pečat Zaludije**. Bez pečata nijedan papir ne važi, a u utorak dolazi novi ministar koji će sve što nije opečaćeno proglasiti nevažećim. Ti, novi pisar, i Dijana imate do utorka da nađete pečat. Problem: da bi te primili na posao, treba ti papir sa pečatom.
+
+### Okvir priče: *Neka čudna zemlja* (dopuna)
+
+Vlasnik je predložio i *„Bila jednom jedna čudna zemlja”*. To je Domanovićev okvir iz *Stradije*: pripovedač putuje po svetu tražeći zemlju svojih predaka, za koju je slušao da je zemlja hrabrih i poštenih ljudi, a kad je najzad nađe, sve u njoj je naopako. Po *Stradiji* i *Dangi* snimljen je i TV film *Neka čudna zemlja* (Dragan Marinković, RTB, 1988).
+
+| Šta uzimamo | Kako |
+| --- | --- |
+| Okvir iz *Stradije* (javni domen) | Avantura počinje **prologom**: stiže pismo od dede iz tuđine: „Vrati se u moju zemlju, tamo su ljudi hrabri i pošteni.” Ti putuješ, prelaziš granicu Tamoamo i stižeš u Zaludiju, gde se jezik poklapa, a ništa drugo ne |
+| Kraj okvira | U kraju *Bez pečata* nađeš i dedinu zemlju: ljude iz Poštenjaka. Deda nije lagao, samo ih nisi tražio na pravom mestu |
+| TV film iz 1988. | Samo u *Inspired by*. Ništa iz filma: ni scenario, ni kadar, ni muzika, ni izgled likova (prava ima autor i RTS kao naslednik RTB-a) |
+
+Prolog je mala scena od oko 0,25 č-m, ulazi u korak E3 (E3 = 1,5 č-m, avantura E = 8,5 č-m, F = 15 č-m).
+
+### Omaži britanskoj komediji: *Mućke*, *Leteći cirkus Montija Pajtona*, *'Alo 'Alo!*
+
+Vlasnik je napisao: *„Nije loše imati reference na Mućke i Monti Pajtona, kako i koliko je dozvoljeno. Može i 'Alo 'Alo.”*
+
+| Serija | Omaž u Zaludiji (sve naše reči i crteži) | Gde |
+| --- | --- | --- |
+| *Mućke* (Only Fools and Horses, BBC, 1981) | Pijačar sa trotočkašem koji prodaje obećanice „po fabričkoj ceni” i uvek kaže da će *sledeće godine sigurno*; kapa i kaput po našem crtežu, ne po glumcu | pijaca u Donjoj Čekalici, poglavlje 1 |
+| *Leteći cirkus Montija Pajtona* (BBC, 1969) | U Ministarstvu strasti radi *Odeljenje za smešan hod* (prijavi hod, dobij dozvolu); inspektor upada kad ga niko ne očekuje; džinovsko stopalo kao prelaz između scena | Glavograd, poglavlja 3 i 4 |
+| *'Alo 'Alo!* (BBC, 1982) | Jova Glasina u kafani krije Veliki pečat u kobasici, a poruke stižu od kurira koji kaže „reći ću ovo samo dvaput, za svaki slučaj” | kafana *Kod tri ukaza*, poglavlja 2 i 7 |
+
+**Koliko je dozvoljeno (nije pravni savet, proveriti pre izdanja):**
+
+| Smemo | Ne smemo |
+| --- | --- |
+| Situaciju i šalu u **našim** rečima, kao omaž ili parodiju (EU direktiva 2001/29, čl. 5(3)(k) dozvoljava parodiju) | Isečke, kadrove, zvuk, muziku (ni najavnu špicu), fotografije i likove glumaca |
+| Naslove serija u zaslugama i *Inspired by*, sa godinom i BBC-jem | Imena likova (Del Boy, Rodni, René, gospođa Edit...) i doslovne rečenice iz scenarija |
+| Jedan kratak citat sa izvorom, kao u već usvojenom jajetu *Milioneri* (1020), samo u OS-u | Ime *Monty Python* ni logo kao deo imena igre, menija ili promocije (to je zaštićen znak); samo u zaslugama |
+| Prekidač *Šale* uključuje i isključuje omaže (isti prekidač kao 1020) | Da se igra predstavlja kao zvaničan proizvod ili da je BBC odobrio |
+
+Omaži ne menjaju procenu: deo su scena u E3 i E4.
+
+### Poglavlja
+
+| # | Poglavlje (EN) | Mesto | Glavna zagonetka | Vrlina ili mana u igri |
+| --- | --- | --- | --- | --- |
+| 1 | **Papir bez pečata** (*A Paper Without a Stamp*) | Donja Čekalica | Začarani krug: posao traži pečat, pečat traži posao; rešenje kroz lanac usluga po palanci | protekcija ili poštenje |
+| 2 | **Sumnjivo lice** (*The Suspicious Person*) | Donja Čekalica, kafana | Otkrij ko je pravi inspektor; Dijana njuši kofer, razgovori se ukrštaju; putnik je u stvari putujući prodavac kišobrana | glasine |
+| 3 | **Hodnik bez kraja** (*The Endless Corridor*) | Glavograd | Lavirint šaltera: svaki obrazac traži drugi obrazac; nađi šalter 0 | strpljenje |
+| 4 | **Ministarstvo strasti** (*The Ministry of Passions*) | Glavograd | Prokrijumčari smeh kroz ministarstvo u kome je smeh zabranjen; Marko kao gost pravi metež | sloboda |
+| 5 | **Žigovo** (*Brandwick*) | Žigovo | Gradonačelnik zna gde je pečat, ali priča samo sa onima koji nose žig; biraš da li ćeš ga staviti | dostojanstvo |
+| 6 | **Mrtvo jezero** (*Stillwater*) | Mrtvo jezero, Poštenjak | Pečat je potonuo sa jednim „projektom”; popravi skelu tako da se tri ministarstva slože; seljaci iz Poštenjaka pomažu bez pitanja | rad i sloga |
+| 7 | **Vođa i izbori** (*The Leader and the Vote*) | Donja Čekalica | Načelnik Odložić tvrdi da je on našao pečat i ide na izbore; rasprava na trgu, gomila ide za maskiranim vođom; otkrivaš ko je pod maskom | istina |
+
+### Kako se igra
+
+| Deo | Šta |
+| --- | --- |
+| Glagoli | *Gledaj*, *Uzmi*, *Pričaj*, *Daj*, *Opečati* i *Dijana, njuši* |
+| Razgovor | Svaki odgovor ima ton: *po zakonu*, *preko veze*, *za narod*; ton menja ko će ti dalje pomoći |
+| Papiri | Inventar ima fasciklu: obrasci se kombinuju (molba + taksa + potpis = rešenje) |
+| Sveska Doktora iz Lozane | Beleži vrline i mane koje si pokazao; menja kraj |
+| Pomoć | Vo Belko daje savet u tri stepena (nagoveštaj, jasnije, rešenje) |
+| Pravila dobre avanture | Nema smrti i nema slepe ulice: igra se uvek može završiti; snimanje bilo kad |
+
+### Krajevi
+
+| Kraj | Kada | Šta Doktor napiše |
+| --- | --- | --- |
+| **Pečat narodu** | pošteno kroz većinu poglavlja | da Zaludija ima nade |
+| **Pečat vezi** | preko veza | šaljivo pismo o rođacima na svim položajima |
+| **Pečat u fioci** | najviše odlaganja | da se u Zaludiji opet ništa nije promenilo |
+| **Bez pečata** (skriven) | ako ubediš palanku da veruje jedni drugima i bez pečata | najlepše pismo u igri |
+
+### Predlog koraka za avanturu E (bez brojeva)
+
+| Korak | Šta | Oko |
+| --- | --- | --- |
+| E1 | Dopuna kompleta za avanture iz 968: fascikla papira, glagol *Opečati*, ton razgovora, Sveska, Neo DOS `IGRA RUN ZALUDIJA`, Neo BASIC `SCENE`, `TALK`, `FORM` | 1 č-m |
+| E2 | Zaludija kao zajednički svet: mapa, mesta, likovi, rečnik zemlje (deli se sa opcijom D) | 0,75 č-m |
+| E3 | Prolog (dedino pismo, granica Tamoamo), poglavlja 1 i 2 (Donja Čekalica) | 1,5 č-m |
+| E4 | Poglavlja 3 i 4 (Glavograd) | 1,25 č-m |
+| E5 | Poglavlja 5 i 6 (Žigovo, Mrtvo jezero, Poštenjak) | 1,25 č-m |
+| E6 | Poglavlje 7, četiri kraja, pisma Doktora iz Lozane | 0,75 č-m |
+| E7 | Crteži oko 30 scena (naši, uz CC0 delove), zvuk, SR ćir/lat + EN tekst, glas Neo za čitanje teksta kao opcija | 1,5 č-m |
+| E8 | Pomoć Vola Belka, blagi i dečji režim, *Neo škola* lektira, test cele igre u CI-ju (`IGRA TEST`) | 0,5 č-m |
+| | **Ukupno** | **8,5 č-m** |
+
+**Mreža:** avantura je za jednog igrača; preko LAN-a ili interneta (1373) mogu se samo uporediti Sveske i krajevi sa prijateljem.
+
+**Za krajnjeg korisnika:** jedno dugme za sve radnje, isticanje predmeta tasterom Space, stalno automatsko snimanje, pomoć u tri stepena. **Za prilagođavanje:** svoje ime i izgled pisara, nivo humora, pismo ćirilica/latinica, veličina slova, *Napravi svoje poglavlje* u Neo BASIC IDE-u.
+
+### Opcije sa avanturom
+
+| Opcija | Šta | Oko |
+| --- | --- | --- |
+| **E. Zaludija: Pisar i pečat** | Samo avantura | 8,5 č-m |
+| **F. Zaludija, obe igre** (nova preporuka) | Opcija D (zemlja kao igra odluka u tri čina) i avantura E u istom svetu; deljeni svet, crteži i motor štede oko 2 č-m | 15 č-m |
+
+**Nova preporuka: F**, jer je vlasnik tražio i čudnu zemlju i razrađenu avanturu. Prvo avantura poglavlja 1 i 2, jer postavljaju svet koji igra odluka posle koristi. Sa F, verzija 1.3 bi išla sa oko 193,25 na oko 208,25 č-m.
+
+**Dodatni Inspired by za avanturu:** The Secret of Monkey Island (Lucasfilm Games, Amiga i PC, 1990), Day of the Tentacle (LucasArts, PC, 1993), Discworld (Perfect Entertainment, PC, 1995), The Hitchhiker's Guide to the Galaxy (Infocom, više platformi, 1984), Disco Elysium (ZA/UM, PC, 2019).
+
 ## 8. Prava i tekstovi
 
 | Pitanje | Stanje | Šta radimo |
@@ -103,7 +247,7 @@ Sa 8,5 č-m, verzija 1.3 bi išla sa oko 193,25 na oko 201,75 č-m.
 | Imena likova iz drama | Slobodna, ali vezana za poznate adaptacije | Svi likovi su naši i imaju naša imena |
 | Rajs kao stvarna osoba | Istorijska ličnost, poštovan u Srbiji | Ne pojavljuje se kao lik ni karikatura; u igri je izmišljeni „Doktor iz Lozane”, a Rajs i njegovo delo stoje u zaslugama |
 | Osetljivost | Satira o vlasti i manama društva | Bez stvarnih živih političara, stranaka i današnjih događaja; bez podsmeha drugim narodima; zemlja i palanka su izmišljene |
-| *Mućke* | Uskršnje jaje *Milioneri* (1020) pripada OS-u, zasluga BBC 1981 | U ovoj igri nema rečenica, likova ni muzike iz *Mućki* |
+| *Mućke*, *Monti Pajton*, *'Alo 'Alo!* | Vlasnik želi omaže (30. decembar 2026); *Milioneri* (1020) ostaje u OS-u | Samo omaži u našim rečima, vidi odeljak 7b, *Omaži britanskoj komediji* |
 | Dijana | Logo, crtamo je mi | Ista Dijana kao u ostalim igrama; nijedan spoljni crtež |
 
 ## 9. Inspired by
@@ -119,11 +263,15 @@ Sa 8,5 č-m, verzija 1.3 bi išla sa oko 193,25 na oko 201,75 č-m.
 | Tropico (PopTop Software) | PC | 2001 |
 | Suzerain (Torpor Games) | PC | 2020 |
 | The Oregon Trail (MECC), za epilog na putu | Apple II | 1985 |
+| *Neka čudna zemlja* (Dragan Marinković, po Domanoviću), samo kao podsticaj za okvir | TV film, RTB | 1988 |
+| *Mućke* (Only Fools and Horses, John Sullivan) | TV, BBC | 1981 |
+| *Leteći cirkus Montija Pajtona* (Monty Python's Flying Circus) | TV, BBC | 1969 |
+| *'Alo 'Alo!* (David Croft, Jeremy Lloyd) | TV, BBC | 1982 |
 
 ## 10. Šta treba od vlasnika
 
 | Pitanje | Predlog |
 | --- | --- |
-| Koja opcija | D, sa činom 1 kao prvim buildom |
-| Ime | *Čuvajte se sebe* (EN *Beware of Yourselves*); druga mogućnost *Stradija* |
+| Koja opcija | F (zemlja i avantura), počev od poglavlja 1 i 2 avanture; D ili E ako treba manje |
+| Ime | Zemlja *Zaludija*; avantura *Zaludija: Pisar i pečat*; igra odluka *Čuvajte se sebe* (EN *Futilia*, *Futilia: The Clerk and the Stamp*, *Beware of Yourselves*) |
 | Gde u roadmapu | Nova tema u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md), posle teme 8, sa brojevima od prvog slobodnog |
