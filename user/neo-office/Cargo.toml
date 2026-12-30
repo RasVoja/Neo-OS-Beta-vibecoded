@@ -1,0 +1,12 @@
+[package]
+name = "neo-office"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-office.library: Quill's own DOCX and ODT, read into Markdown and written from it, no LibreOffice (step 766, Quill half)"
+
+[lib]
+bench = false
+
+[dependencies]
+neo-zip = { path = "../neo-zip" }

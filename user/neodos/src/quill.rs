@@ -81,7 +81,7 @@ enum Mode {
 
 fn mode_of(name: &str) -> Mode {
     let lower = |e: &str| name.len() > e.len() && name[name.len() - e.len()..].eq_ignore_ascii_case(e);
-    if lower(".md") || lower(".markdown") {
+    if lower(".md") || lower(".markdown") || crate::office::kind(name).is_some() {
         Mode::Markdown
     } else if lower(".html") || lower(".htm") || lower(".xhtml") {
         Mode::Html
@@ -663,14 +663,15 @@ pub fn command(shell: &mut Shell, arg: &str) {
         println!(
             "{}",
             tr(
-                "Pero (QUILL): piši u tri režima, izvezi u HTML, EPUB i PDF.",
-                "Quill (QUILL): write in three modes, export to HTML, EPUB and PDF."
+                "Pero (QUILL): piši u tri režima, otvori i sačuvaj DOCX i ODT, izvezi u HTML, EPUB i PDF.",
+                "Quill (QUILL): write in three modes, open and save DOCX and ODT, export to HTML, EPUB and PDF."
             )
         );
         println!(
             "  QUILL NEW <{}>           {}",
             tr("fajl", "file").as_str(),
-            tr("nov dokument (.txt, .md, .html)", "a new document (.txt, .md, .html)").as_str()
+            tr("nov dokument (.txt, .md, .html, .docx, .odt)", "a new document (.txt, .md, .html, .docx, .odt)")
+                .as_str()
         );
         println!(
             "  QUILL OPEN <{}>          {}",
@@ -692,7 +693,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
             tr("u drugi režim", "into another mode").as_str()
         );
         println!(
-            "  QUILL EXPORT <{}> HTML|EPUB|PDF [TO <{}>]",
+            "  QUILL EXPORT <{}> HTML|EPUB|PDF|DOCX|ODT [TO <{}>]",
             tr("fajl", "file").as_str(),
             tr("izlaz", "out").as_str()
         );
@@ -741,7 +742,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
     }
     if is("new", "nov") {
         let Some(file) = w.next() else {
-            println!("QUILL NEW <file.txt|file.md|file.html>");
+            println!("QUILL NEW <file.txt|file.md|file.html|file.docx|file.odt>");
             return;
         };
         let text: &str = match mode_of(file) {
@@ -749,7 +750,12 @@ pub fn command(shell: &mut Shell, arg: &str) {
             Mode::Html => "<!DOCTYPE html>\n<html lang=\"sr\"><head><meta charset=\"utf-8\"><title>Naslov</title></head>\n<body><h1>Naslov · Title</h1><p>Prvi pasus.</p></body></html>\n",
             Mode::Text => "Naslov · Title\n\nPrvi pasus.\n",
         };
-        if shell.put(file, text.as_bytes()) {
+        let ok = if crate::office::kind(file).is_some() {
+            crate::office::write_md(shell, file, text.as_bytes())
+        } else {
+            shell.put(file, text.as_bytes())
+        };
+        if ok {
             println!("{} {} ({})", tr("Nov dokument:", "New document:"), file, mode_word(mode_of(file)).as_str());
         }
         return;
@@ -808,7 +814,12 @@ pub fn command(shell: &mut Shell, arg: &str) {
             }
         }
         let n = t.n;
-        if shell.put(file, &out[..n]) {
+        let ok = if crate::office::kind(file).is_some() {
+            crate::office::write_md(shell, file, &out[..n])
+        } else {
+            shell.put(file, &out[..n])
+        };
+        if ok {
             println!(
                 "{} {} ({})",
                 tr("Službeni dopis:", "Official letter:"),
@@ -823,9 +834,16 @@ pub fn command(shell: &mut Shell, arg: &str) {
         return;
     };
     let inbuf = unsafe { &mut *core::ptr::addr_of_mut!(IN) };
-    let Some(n) = shell.read_all(file, inbuf) else {
-        crate::no_file(file);
-        return;
+    // Step 766: DOCX and ODT are read as Markdown first.
+    let n = if crate::office::kind(file).is_some() {
+        let Some(n) = crate::office::read_md(shell, file, inbuf) else { return };
+        n
+    } else {
+        let Some(n) = shell.read_all(file, inbuf) else {
+            crate::no_file(file);
+            return;
+        };
+        n
     };
     let text = core::str::from_utf8(&inbuf[..n]).unwrap_or("");
     let out = unsafe { &mut *core::ptr::addr_of_mut!(OUT) };
@@ -1001,6 +1019,36 @@ pub fn command(shell: &mut Shell, arg: &str) {
                 let _ = pages;
                 (".pdf", b.n, "PDF")
             }
+            b'd' | b'o' => {
+                // Step 766: Word's DOCX or LibreOffice's ODT, written by
+                // neo-office.library.
+                let ext = if kindw.to_ascii_lowercase_first() == b'd' { ".docx" } else { ".odt" };
+                let mut name = [0u8; 128];
+                let name = match target {
+                    Some(t) => t,
+                    None => {
+                        let k = renamed(file, ext, &mut name);
+                        core::str::from_utf8(&name[..k]).unwrap_or("out")
+                    }
+                };
+                let name = if crate::office::kind(name).is_none() {
+                    if ext == ".docx" {
+                        "out.docx"
+                    } else {
+                        "out.odt"
+                    }
+                } else {
+                    name
+                };
+                if crate::office::write_md(shell, name, md.as_bytes()) {
+                    println!("{} {} → {} ({})", tr("Pero, izvoz:", "Quill, export:"), file, name, &ext[1..]);
+                    let mut note = neo_rt::lang::Txt::new();
+                    note.push(tr("Pero: izvezeno ", "Quill: exported ").as_str());
+                    note.push(name);
+                    let _ = neo_rt::notify(note.as_str(), 0);
+                }
+                return;
+            }
             b'e' => {
                 let zip = unsafe { &mut *core::ptr::addr_of_mut!(ZIP) };
                 // The pages are made in OUT, the book in ZIP; copy back.
@@ -1012,7 +1060,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
                 (".epub", z, "EPUB")
             }
             _ => {
-                println!("QUILL EXPORT <file> HTML|EPUB|PDF [TO <out>]");
+                println!("QUILL EXPORT <file> HTML|EPUB|PDF|DOCX|ODT [TO <out>]");
                 return;
             }
         };

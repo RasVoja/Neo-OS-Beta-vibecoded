@@ -605,6 +605,25 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fe. Pero otvara i čuva Word i LibreOffice dokumente (30. decembar 2026, korak 766, Perova polovina)
+
+Oko 10 minuta. Ponesi na stiku (ili stavi u `DH0:Documents/`) jedan pravi `.docx` iz Word-a i jedan `.odt` iz LibreOffice-a, najbolje sa naslovima, jakim slovima, listom, tabelom i slikom.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PERO OTVORI USB0:tvoj.docx` (ili dupli klik na njega u Fioci, ili `OTVORI USB0:tvoj.docx`) | Perov prozor, donji red kaže *Markdown · DOCX*; naslovi sa `#`, **jako** i liste kao u Word-u; slika prozora, molim |
+| 2 | Ako dokument ima slike ili fusnote | Neo DOS kaže *N stvari (slike, fusnote, komentari, okviri) Pero ne čuva u tekstu; original je sačuvan kao* `tvoj.orig.docx` |
+| 3 | Promeni reč, Ctrl+S, Esc | sačuvano; na Windows-u Word otvara `tvoj.docx` sa tvojom izmenom, naslovi su i dalje naslovi, lista i dalje lista (slike su u `tvoj.orig.docx`) |
+| 4 | Isto sa tvojim `.odt` | donji red kaže *Markdown · ODT*; LibreOffice ga otvara posle čuvanja |
+| 5 | `PRETVORI DH0:Documents/Beleska.md` | spisak sada nudi i *DOCX Word dokument* i *ODT LibreOffice dokument* |
+| 6 | `PRETVORI DH0:Documents/Beleska.md U DOCX` i `… U ODT` | *Pretvoreno: DH0:Documents/Beleska.docx* i `.odt`; oba se otvaraju u Word-u i LibreOffice-u na Windows-u, sa srpskim slovima (č, ć, ž, š, đ i ćirilica) |
+| 7 | `PRETVORI USB0:tvoj.docx U MD`, pa `TYPE USB0:tvoj.md` | tekst kao Markdown |
+| 8 | `PERO IZVEZI DH0:Documents/Beleska.md DOCX TO USB0:test.docx` | *Pero, izvoz: … → USB0:test.docx (docx)*; otvori ga na Windows-u |
+| 9 | U Perovom prozoru F3 (*Otvori*) | i `.docx` i `.odt` fajlovi su u okviru |
+| 10 | `PERO NEW DH0:Documents/nov.odt`, pa `PERO OTVORI DH0:Documents/nov.odt` | mali primer dokumenta otvara se u prozoru |
+
+Isto kao lista: 1) Word dokument u Peru; 2) slike prebrojane, original sačuvan; 3) sačuvano, Word ga otvara; 4) isto sa ODT; 5) PRETVORI nudi DOCX i ODT; 6) beleška u DOCX i ODT; 7) DOCX u MD; 8) PERO IZVEZI DOCX; 9) F3 pokazuje docx i odt; 10) PERO NEW .odt.
+
 ## 4ev. Zvuk na zvučnike, meni za start bez Windows-a, Neo DOS čeka u meniju, Hi Fi Sound Box (ranije Gramofon) sa MP3 i Hi-Fi (30. decembar 2026)
 
 Oko 10 minuta, zvučnici na line out, jedan ili dva MP3 na stiku ili u `DH0:Music/`.
