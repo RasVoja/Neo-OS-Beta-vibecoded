@@ -1341,6 +1341,19 @@ pub fn convert(shell: &Shell, arg: &str) {
                 ("LAT", "latinica", "Latin"),
                 ("TXT", "bez Markdown-a", "without Markdown"),
                 ("HTML", "veb strana", "a web page"),
+                ("DOCX", "Word dokument", "a Word document"),
+                ("ODT", "LibreOffice dokument", "a LibreOffice document"),
+            ]
+        } else if word_is(ext, &["docx", "odt"]) {
+            // Step 766: through Quill's own neo-office.library.
+            &[
+                ("MD", "Markdown za Pero", "Markdown for Quill"),
+                ("TXT", "običan tekst", "plain text"),
+                ("HTML", "veb strana", "a web page"),
+                ("DOCX", "Word dokument", "a Word document"),
+                ("ODT", "LibreOffice dokument", "a LibreOffice document"),
+                ("CYR", "ćirilica", "Cyrillic"),
+                ("LAT", "latinica", "Latin"),
             ]
         } else if word_is(ext, &["csv"]) {
             &[("TSV", "tabovi", "tabs"), ("CYR", "ćirilica", "Cyrillic"), ("LAT", "latinica", "Latin")]
@@ -1354,7 +1367,7 @@ pub fn convert(shell: &Shell, arg: &str) {
                 "{} .{}; {}",
                 tr("Još nema pretvaranja za", "No conversion yet for"),
                 ext,
-                tr("DOCX, ODT i PDF dolaze sa Perom (1338).", "DOCX, ODT and PDF come with Quill (1338).")
+                tr("PDF i ostalo stiže sa LibreOffice-om (1338).", "PDF and the rest come with LibreOffice (1338).")
             );
         } else {
             println!("{} {}:", tr("Pretvori", "Convert"), file);
@@ -1365,7 +1378,7 @@ pub fn convert(shell: &Shell, arg: &str) {
         return;
     }
     let (Some(file), Some(kind)) = (file, kind) else {
-        println!("CONVERT <{}> TO CYR|LAT|TSV|CSV|TXT|HTML", tr("fajl", "file"));
+        println!("CONVERT <{}> TO CYR|LAT|TSV|CSV|TXT|HTML|MD|DOCX|ODT", tr("fajl", "file"));
         println!(
             "{}",
             tr(
@@ -1375,11 +1388,36 @@ pub fn convert(shell: &Shell, arg: &str) {
         );
         return;
     };
-    let Some(n) = shell.read_all(file, big()) else {
-        crate::no_file(file);
-        return;
+    // Step 766: a DOCX or ODT is Markdown from here on.
+    let office = crate::office::kind(file).is_some();
+    let n = if office {
+        let Some(n) = crate::office::read_md(shell, file, big()) else { return };
+        n
+    } else {
+        let Some(n) = shell.read_all(file, big()) else {
+            crate::no_file(file);
+            return;
+        };
+        n
     };
     let src = core::str::from_utf8(&big()[..n]).unwrap_or("");
+    if word_is(kind, &["docx", "odt", "word", "libreoffice"]) {
+        let ext = if word_is(kind, &["odt", "libreoffice"]) { "odt" } else { "docx" };
+        let mut name = crate::Txt::new();
+        with_ext(&mut name, file, ext);
+        if name.as_str().eq_ignore_ascii_case(file) {
+            println!("CONVERT: {} {}", file, tr("je već te vrste.", "is that kind already."));
+            return;
+        }
+        if crate::office::write_md(shell, name.as_str(), src.as_bytes()) {
+            println!("{} {}", tr("Pretvoreno:", "Converted:"), name.as_str());
+            let mut note = crate::Txt::new();
+            note.push(tr("Pretvoreno: ", "Converted: ").as_str());
+            note.push(name.as_str());
+            let _ = neo_rt::notify(note.as_str(), 1);
+        }
+        return;
+    }
     static mut OUT: [u8; 98304] = [0; 98304];
     let out = unsafe { &mut *core::ptr::addr_of_mut!(OUT) };
     let mut name = crate::Txt::new();
@@ -1406,6 +1444,11 @@ pub fn convert(shell: &Shell, arg: &str) {
         // paragraphs, bold, italic, code and links), UTF-8 kept.
         with_ext(&mut name, file, "html");
         md_to_html(src, out)
+    } else if word_is(kind, &["md", "markdown"]) && office {
+        with_ext(&mut name, file, "md");
+        let m = src.len().min(out.len());
+        out[..m].copy_from_slice(&src.as_bytes()[..m]);
+        m
     } else if word_is(kind, &["txt", "tekst"]) {
         // Markdown to plain text: marks off, words stay.
         with_ext(&mut name, file, "txt");
@@ -1429,8 +1472,8 @@ pub fn convert(shell: &Shell, arg: &str) {
             "CONVERT: {} {}",
             kind,
             tr(
-                "nije vrsta koju znam (CYR, LAT, TSV, CSV, TXT, HTML).",
-                "is not a kind I know (CYR, LAT, TSV, CSV, TXT, HTML)."
+                "nije vrsta koju znam (CYR, LAT, TSV, CSV, TXT, HTML, MD, DOCX, ODT).",
+                "is not a kind I know (CYR, LAT, TSV, CSV, TXT, HTML, MD, DOCX, ODT)."
             )
         );
         return;

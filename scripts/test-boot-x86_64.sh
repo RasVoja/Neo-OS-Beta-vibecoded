@@ -3883,6 +3883,48 @@ assert loud[-1] - a < 1.0 * rate, ("the test is longer than its 0.9 s", loud[-1]
 PY
 rm -f "$wav"
 
+# Step 766 (Quill half): Quill's own DOCX and ODT. Markdown to DOCX and
+# ODT, back to Markdown, DOCX to ODT, QUILL NEW and EXPORT, OPEN's choice.
+fresh_disk
+input='cd dh0:
+echo # Pismo > p.md
+echo Ovo je **debelo** i *kurziv*. >> p.md
+echo - jabuke >> p.md
+echo - kruške >> p.md
+convert p.md to docx
+convert p.docx
+convert p.docx to md
+type p.md
+convert p.docx to odt
+convert p.odt to txt
+type p.txt
+endcli
+'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "step 766 (CONVERT DOCX, ODT): exit status $status, expected 33"
+expect "^Converted: p.docx"
+expect "^  CONVERT p.docx TO MD   Markdown for Quill"
+expect "^Converted: p.md"
+expect "^Ovo je \*\*debelo\*\* i \*kurziv\*\."
+expect "^- kruške"
+expect "^Converted: p.odt"
+expect "^Ovo je debelo i kurziv\."
+input='cd dh0:
+echo # Pismo > p.md
+quill export p.md docx to q.docx
+quill view q.docx
+quill new n.odt
+quill view n.odt
+openwith list
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "step 766 (QUILL DOCX, ODT): exit status $status, expected 33"
+expect "^Quill, export: p.md → q.docx (docx)"
+expect "^New document: n.odt (Markdown)"
+expect "^  .docx      quill open"
+
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as
 # pages), as a tester would read them on a real PC's screen.

@@ -879,7 +879,10 @@ impl FilePick {
         let folder = if folder.is_empty() { "DH0:" } else { folder };
         let mut found = |name: &str| {
             let low = |e: &str| name.len() > e.len() && name[name.len() - e.len()..].eq_ignore_ascii_case(e);
-            if self.n < 16 && name.len() <= 48 && (low(".md") || low(".txt") || low(".html")) {
+            if self.n < 16
+                && name.len() <= 48
+                && (low(".md") || low(".txt") || low(".html") || low(".docx") || low(".odt"))
+            {
                 self.names[self.n][..name.len()].copy_from_slice(name.as_bytes());
                 self.lens[self.n] = name.len();
                 self.n += 1;
@@ -1043,7 +1046,19 @@ pub fn open(shell: &mut Shell, file: &str) {
 fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::Txt> {
     // Safe: Neo DOS runs one command at a time; only Quill's window uses it.
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(TEXT) };
-    let n = shell.read_all(file, &mut buf[..]).unwrap_or(0);
+    // Step 766: a Word or LibreOffice document opens as Markdown.
+    let office = crate::office::kind(file);
+    let n = if office.is_some() {
+        match crate::office::read_md(shell, file, &mut buf[..]) {
+            Some(n) => n,
+            // A new name, or a file Quill cannot read: start empty, but never
+            // write over a file that is there and could not be read.
+            None if shell.open(file).is_some() => return None,
+            None => 0,
+        }
+    } else {
+        shell.read_all(file, &mut buf[..]).unwrap_or(0)
+    };
     // Step 1418: unsaved text kept beside the file comes back first.
     let keep = crate::session::keep_name(file);
     let (n, kept) = match shell.read_all(keep.as_str(), &mut buf[..]) {
@@ -1054,9 +1069,13 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
     let at = crate::session::cursor(shell, file).unwrap_or(0).min(n);
     let mut doc = Doc { b: &mut buf[..], n, at, changed: kept };
     crate::session::opened(shell, file, at);
-    let lower_md = file.len() > 3 && file[file.len() - 3..].eq_ignore_ascii_case(".md");
+    let lower_md = office.is_some() || (file.len() > 3 && file[file.len() - 3..].eq_ignore_ascii_case(".md"));
     let is_html = file.len() >= 5 && file[file.len() - 5..].eq_ignore_ascii_case(".html");
-    let mode = if lower_md {
+    let mode = if office == Some(neo_office::Kind::Docx) {
+        "Markdown · DOCX"
+    } else if office == Some(neo_office::Kind::Odt) {
+        "Markdown · ODT"
+    } else if lower_md {
         "Markdown"
     } else if is_html {
         "HTML"
@@ -1189,7 +1208,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                     pick = None;
                     if saving {
                         // Save as: the text goes to the new name, the old file stays as it was.
-                        if shell.put_quiet(t.as_str(), &doc.b[..doc.n]) {
+                        if write_doc(shell, t.as_str(), &doc.b[..doc.n]) {
                             crate::session::kept_done(shell, file);
                             doc.changed = false;
                             println!("{} {}", tr("Sačuvano kao:", "Saved as:"), t.as_str());
@@ -1742,8 +1761,18 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
     None
 }
 
+/// Writes the text as `file`: as it is, or as DOCX or ODT by the name
+/// (step 766).
+fn write_doc(shell: &Shell, file: &str, text: &[u8]) -> bool {
+    if crate::office::kind(file).is_some() {
+        crate::office::write_md(shell, file, text)
+    } else {
+        shell.put_quiet(file, text)
+    }
+}
+
 fn save(shell: &Shell, file: &str, doc: &mut Doc) -> bool {
-    let ok = shell.put_quiet(file, &doc.b[..doc.n]);
+    let ok = write_doc(shell, file, &doc.b[..doc.n]);
     if ok {
         doc.changed = false;
         crate::session::kept_done(shell, file);
