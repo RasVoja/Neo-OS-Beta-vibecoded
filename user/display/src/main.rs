@@ -5560,7 +5560,7 @@ fn hub_of(name: &str) -> Option<u64> {
         Some(1)
     } else if has("neofilm") {
         Some(4)
-    } else if has("quill") || has("pero") || has("neo dos") {
+    } else if has("quill") || has("pero") {
         Some(3)
     } else if has("fioka") || has("drawer") || has("soba") || has("room") {
         Some(0)
