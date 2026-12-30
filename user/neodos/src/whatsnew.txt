@@ -1,7 +1,13 @@
 # What is new in this release (step 765): one line each, Serbian|English, newest first.
 # Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Lekcije u prozoru: Pomoć › Učenje › Lekcije… (LEKCIJE), P otvara program za probu|Lessons in a window: Help › Learning › Lessons… (LESSONS), P opens the program to try them
+Zdravlje diska na traci stanja: žuto kad je disk star, vruć ili se kvari|The disk's health on the status strip: amber when the disk is old, hot or failing
+Fioka: F2 preimenuje fajl na licu mesta|The Drawer: F2 renames a file in place
+IMAGE WRITE: slika na ceo USB stik, provera po .sha256 i čitanjem nazad (Diskovi › Upiši sliku na USB stik…)|IMAGE WRITE: an image to a whole USB stick, checked by its .sha256 and by reading back (Disks › Write image to USB stick…)
+Test vremena memorije za zvuk: najviše 3 koraka po dodeli, pri svakom pokretanju sa samoproverom|The sound memory's timing test: at most 3 steps per allocation, on every self-test boot
+Hi Fi Sound Box (ranije Gramofon) sa MP3; zvuk ide na zvučnike; meni za start bez Windows-a|Hi Fi Sound Box (was the Gramophone) with MP3; sound goes to the speakers; the start menu without Windows
 Oznaka Generalka u VER i ovde: svako četvrto izdanje donosi samo popravke|The Generalka label in VER and here: every fourth release brings only fixes
-Podešavanja ovog programa iz Gramofona, Pera, NeoFilm-a i Fioke (desni klik, Win+,)|Settings of this program from the Gramophone, Quill, NeoFilm and the Drawer (right click, Win+,)
+Podešavanja ovog programa iz Hi Fi Sound Box-a, Pera, NeoFilm-a i Fioke (desni klik, Win+,)|Settings of this program from Hi Fi Sound Box, Quill, NeoFilm and the Drawer (right click, Win+,)
 Skripte događaja u Podešavanjima › Ekran i napajanje, EVENTS EDIT, skripta kad krene čuvar ekrana|Event scripts in Prefs › Screen and power, EVENTS EDIT, a script when the screen saver starts
 Zaključan ekran: poruke čekaju skrivene, vidi se samo njihov broj|The lock screen: messages wait hidden, only their count shows
 Neo DOS desni klik: Kopiraj celu poruku, ostava u ćirilicu ili latinicu|Neo DOS right click: Copy the whole message, the clipboard in Cyrillic or Latin
