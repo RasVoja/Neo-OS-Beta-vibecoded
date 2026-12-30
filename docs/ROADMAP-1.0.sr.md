@@ -2068,7 +2068,7 @@ Vlasnik (27. decembar 2026) je tražio zvučne pakete po temama koji se menjaju 
 
 | Korak | Šta | Verzija | Oko |
 | --- | --- | --- | --- |
-| 1466 | Fajl zvučnog fonta (`.neosound`) i ime `SOUNDS:`; današnji SOUNDSET setovi postaju prvi fontovi | 1.0, **prioritet** | 2 č-m |
+| 1466 | (**prvi deo kodiran**, runda 85: `SOUNDFONT`, 33 fonta, 40 trenutaka, fontovi u `SOUNDS:` sa synth redovima ili WAV-om, `SOUNDFONT MAKE`, `KLIKOVI` za 1473; REAL-PC-TEST 4fh) Fajl zvučnog fonta (`.neosound`) i ime `SOUNDS:`; današnji SOUNDSET setovi postaju prvi fontovi | 1.0, **prioritet** | 2 č-m |
 | 1467 | Spisak trenutaka (oko 40 zvučnih ikonica), rezerva je *Neo Silver* | 1.0, **prioritet** | 1,5 č-m |
 | 1468 | `neo-sound.library`: `play_moment` za programe, igre i Neo BASIC | 1.0, **prioritet** | 2 č-m |
 | 1469 | Zvučni font za svaki sadašnji izgled (srpski ugao gde pristaje) | 1.0, **prioritet** | 2,5 č-m |

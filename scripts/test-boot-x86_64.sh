@@ -932,6 +932,23 @@ expect "^  Found \"Voj\": place [0-9]* (Vojin "
 expect "^  Found \"mil\": place [0-9]* (Mil"
 expect "^  End: place 100000 chosen"
 [ "$(grep -c '^KIT: all good.' "$log")" -eq 2 ] || fail "KIT is not all good"
+# SOUND FONTS 1466-1469 (round 85): 33 made fonts, 40 moments, a font of
+# your own in SOUNDS: made from Candy, read back and used.
+fresh_disk
+input='soundfont\rsoundfont moments\rsoundfont use neon\rsoundfont play done\rsoundfont make moj from candy\rsoundfont info moj\rsoundfont use moj\rsoundfont play mail\rsoundfont use nema\rendcli\r'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "SOUND FONTS 1466: exit status $status, expected 33"
+expect "^    31 neon        Night Neon: a synth$"
+expect "^    battery    the battery is low$"
+expect "^Sound font: Night Neon: a synth"
+expect "^Playing: Done · Night Neon: a synth"
+expect "^Made: SOUNDS:moj.neosound/font.txt (from Candy: sugar bells); SOUNDFONT USE moj"
+expect "^Font: moj · author - · licence CC0 · moments 40/40"
+expect "^Sound font: your font moj"
+expect "^Playing: Mail · moj"
+expect "^No sound font called nema"
 # ICON SETS 1437 (round 83): every look has its own set; ICONS SET picks
 # one by hand, LOOK follows the look again.
 input='icons set geos\ricons sets\ricons set look\ricons set nema\rendcli\r'

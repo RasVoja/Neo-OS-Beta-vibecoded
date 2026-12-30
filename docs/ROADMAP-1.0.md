@@ -2068,7 +2068,7 @@ The owner (27 December 2026) asked for theme sound packs changed in the theme ed
 
 | Step | What | Version | About |
 | --- | --- | --- | --- |
-| 1466 | The sound font file (`.neosound`) and the `SOUNDS:` assign; today's SOUNDSET sets become the first fonts | 1.0, **priority** | 2 pm |
+| 1466 | (**first part coded**, round 85: `SOUNDFONT`, 33 fonts, 40 moments, `SOUNDS:` fonts with synth lines or WAV, `SOUNDFONT MAKE`, `CLICKS` for 1473; REAL-PC-TEST 4fh) The sound font file (`.neosound`) and the `SOUNDS:` assign; today's SOUNDSET sets become the first fonts | 1.0, **priority** | 2 pm |
 | 1467 | The moments list (about 40 earcons), fallback to *Neo Silver* | 1.0, **priority** | 1.5 pm |
 | 1468 | `neo-sound.library`: `play_moment` for programs, games and Neo BASIC | 1.0, **priority** | 2 pm |
 | 1469 | A sound font for every current look (Serbian angle where it fits) | 1.0, **priority** | 2.5 pm |

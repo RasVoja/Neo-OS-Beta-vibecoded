@@ -167,8 +167,18 @@ pub fn open() -> Option<Txt> {
                 Event::Key(k) if esc == 2 => {
                     esc = 0;
                     match (k, open) {
-                        (b'A', None) => sel = sel.saturating_sub(1),
-                        (b'B', None) => sel = (sel + 1).min(LESSONS.len() - 1),
+                        (b'A', None) => {
+                            if sel == 0 {
+                                crate::soundfont::haptic();
+                            }
+                            sel = sel.saturating_sub(1)
+                        }
+                        (b'B', None) => {
+                            if sel + 1 == LESSONS.len() {
+                                crate::soundfont::haptic();
+                            }
+                            sel = (sel + 1).min(LESSONS.len() - 1)
+                        }
                         (b'A', Some(_)) => top = top.saturating_sub(1),
                         (b'B', Some(_)) => top += 1,
                         _ => {}

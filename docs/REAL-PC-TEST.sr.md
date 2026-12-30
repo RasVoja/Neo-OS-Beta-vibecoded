@@ -605,6 +605,23 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fh. Zvučni fontovi i klikovi koje osećaš (30. decembar 2026, runda 85)
+
+Oko 4 minuta, sa uključenim zvučnicima (line out).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SOUNDFONT` (ili `ZVUCNIFONT`) | 33 fonta, po jedan za svaki izgled, i *Now: no font*; zvuci su tihi dok ne izabereš jedan |
+| 2 | `SOUNDFONT USE AUTO`, pa nekoliko puta Win+L i posle svakog `SOUNDFONT PLAY done` | isti trenutak glasom svakog izgleda (zvonce, bipovi QL-a, marimba, frula, čip melodije…) |
+| 3 | `SOUNDFONT MOMENTS` | 40 trenutaka u sedam grupa, svaki sa redom kad se čuje |
+| 4 | `SOUNDFONT PLAY error frula`, `SOUNDFONT PLAY mail neon` | greška na fruli, pošta na sintisajzeru Noćnog neona |
+| 5 | `SOUNDFONT MAKE moj FROM candy`, `SOUNDFONT INFO moj`, `SOUNDFONT USE moj` | *Made: SOUNDS:moj.neosound/font.txt*, *moments 40/40*, *your font moj*; promeni red u `DH0:sounds/moj.neosound/font.txt` u Peru i čuj ga |
+| 6 | `ASSIGN` | `SOUNDS:` je DH0:sounds/ |
+| 7 | `KLIKOVI ON`, pa `DRAWER DH0: GO` i strelica gore na prvoj ikoni | vrlo kratak tih klik na ivici (i u TESTER WINDOW i LEKCIJE) |
+| 8 | `ZVUKPROFIL SASTANAK` | nijedan trenutak se ne čuje |
+
+Isto kao spisak: 1) SOUNDFONT; 2) fontovi prate izgled; 3) MOMENTS; 4) PLAY u drugom fontu; 5) tvoj font; 6) SOUNDS:; 7) KLIKOVI; 8) tišina na sastanku.
+
 ## 4fg. Uređivač boja ikona (30. decembar 2026, runda 84)
 
 Oko 3 minuta mišem.

@@ -140,7 +140,7 @@ pub fn give(id: &str) -> bool {
             }
         }
         if m == Mode::Full {
-            crate::soundset::moment("done");
+            crate::soundfont::moment("done");
         }
     }
     // Champion of Day One comes by itself when the rest is in.

@@ -605,6 +605,23 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fh. Sound fonts and the clicks you feel (30 December 2026, round 85)
+
+About 4 minutes, with the speakers on (line out).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SOUNDFONT` | 33 fonts, one per look, and *Now: no font*; the sounds are quiet until you pick one |
+| 2 | `SOUNDFONT USE AUTO`, then Win+L a few times and `SOUNDFONT PLAY done` after each | the same moment in the voice of each look (chime, QL beeps, marimba, frula, chip tunes…) |
+| 3 | `SOUNDFONT MOMENTS` | 40 moments in seven groups, each with a line saying when it sounds |
+| 4 | `SOUNDFONT PLAY error frula`, `SOUNDFONT PLAY mail neon` | an error on the frula, mail in Night Neon's synth |
+| 5 | `SOUNDFONT MAKE moj FROM candy`, `SOUNDFONT INFO moj`, `SOUNDFONT USE moj` | *Made: SOUNDS:moj.neosound/font.txt*, *moments 40/40*, *your font moj*; change a line in `DH0:sounds/moj.neosound/font.txt` with Quill and hear it |
+| 6 | `ASSIGN` | `SOUNDS:` is DH0:sounds/ |
+| 7 | `CLICKS ON`, then `DRAWER DH0: GO` and the up arrow at the first icon | a very short soft click at the edge (also in TESTER WINDOW and LESSONS) |
+| 8 | `SOUNDPROFILE MEETING` | no moments sound |
+
+Same as a list: 1) SOUNDFONT; 2) fonts follow the look; 3) MOMENTS; 4) PLAY in another font; 5) a font of your own; 6) SOUNDS:; 7) CLICKS; 8) quiet in a meeting.
+
 ## 4fg. The icon colour editor (30 December 2026, round 84)
 
 About 3 minutes with the mouse.

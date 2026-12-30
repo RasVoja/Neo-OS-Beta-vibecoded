@@ -1,5 +1,6 @@
 # What is new in this release (step 765): one line each, Serbian|English, newest first.
 # Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Zvučni fontovi: 33 fonta (po jedan za izgled), 40 trenutaka, tvoji u SOUNDS: (ZVUCNIFONT); klikovi koje osećaš (KLIKOVI)|Sound fonts: 33 fonts (one per look), 40 moments, yours in SOUNDS: (SOUNDFONT); clicks you feel (CLICKS)
 Uređivač boja ikona: Podešavanja › Izgled › Ikone › Uredi boje… (ICONS EDIT), moj set|The icon colour editor: Prefs › Look › Icons › Edit colours… (ICONS EDIT), my set
 Set ikona za svaki od 33 izgleda: Podešavanja › Izgled › Ikone, ICONS SETS, ICONS SET <set> ili LOOK|An icon set for each of the 33 looks: Prefs › Look › Icons, ICONS SETS, ICONS SET <set> or LOOK
 Osnovni set od 34 ikone: svaka vrsta fajla u Fioci ima svoju, DH0:, RAM: i Kanta na stolu iz seta|A base set of 34 icons: each kind of file in the Drawer has its own, DH0:, RAM: and the Bin on the desk from the set

@@ -1,6 +1,6 @@
 # Sound Fonts: sound packs for every theme, earcons, ambient and spatial sound
 
-**English** · [Srpski](SOUND-FONTS.sr.md) · Adopted on 30 December 2026 (the owner on the card: *"Adopt as proposed"*), steps 1466 to 1475; **priority for the next coding** (the owner: *"Give priority to sound fonts and haptic sound for further coding"*). Nothing here is coded yet.
+**English** · [Srpski](SOUND-FONTS.sr.md) · Adopted on 30 December 2026 (the owner on the card: *"Adopt as proposed"*), steps 1466 to 1475; **priority for the next coding** (the owner: *"Give priority to sound fonts and haptic sound for further coding"*). First parts coded in round 85 (30 December 2026): `SOUNDFONT`, the 40 moments, a font for every look, fonts of your own in `SOUNDS:`, `CLICKS`; see PROGRESS.
 
 *The owner asked (27 December 2026): "For 1.0, Sound Fonts: themes have their own sounds, and these can be changed in the theme editor. Design sound packs for all current themes, and for the future. Can a concept of sounds for programs and games, 'sound fonts', make sense? How can sound be used (as the user's input and the OS's output), as a signal of the user's actions and as a way to use the OS better and make the experience better? Earcons, ambient audio, spatial audio, audio haptics and the like."*
 

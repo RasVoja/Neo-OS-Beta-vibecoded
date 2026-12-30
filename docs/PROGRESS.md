@@ -4413,6 +4413,22 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 85 of 30 December 2026: sound fonts and the clicks you feel (1466 to 1469, 1473, first parts)
+
+Owner's order (30 December): icon sets, then sound fonts and haptics, then update S-182.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The sound font and SOUNDS: (1466) | pick a font, or let it follow the look; every program's moments then sound in that voice | `SOUNDFONT LIST|USE <font>|AUTO|OFF|PLAY <moment> [<font>]|INFO <name>` (SR `ZVUCNIFONT`); fonts of your own in `SOUNDS:` (DH0:sounds/) as `<name>.neosound/font.txt`: `name=`, `author=`, `licence=`, `base=`, `voice=`, one line per moment (`synth hertz:ms …` or a 24 kHz mono 16-bit WAV beside it); missing moments come from the base font; `SOUNDFONT MAKE <name> [FROM <font>]` writes one to start from |
+| The 40 moments (1467) | system, windows, files, messages, input, time and devices, each with a line saying when it sounds | `SOUNDFONT MOMENTS`; a moment is a shape (scale steps and lengths) that each font plays in its own root, scale, voice and pace |
+| One call for programs (1468) | — | `soundfont::moment("done")` in Neo DOS (errors, awards); `SOUNDFONT MOMENT <m>` from scripts and Neo BASIC (`DOS "SOUNDFONT MOMENT done"`); quiet while SOUNDSET is OFF, so the Quiet, Meeting and Focus profiles silence it |
+| A font for every look (1469) | 33 fonts: Neo Silver's chime, ICE's QL beeps, Roots' marimba, the frula on a Balkan scale for Ja volim Srbiju, chip tunes, a low horn, glass bells, the ZX speaker, a Night Neon synth, a xylophone for Kids Soft… | the six SOUNDSET sets keep their six moments exactly as before; the other 34 moments of each are made in the same voice |
+| Clicks you feel (1473) | `CLICKS ON` (SR `KLIKOVI`): a very short soft click when a list is at its edge (the Drawer, TESTER WINDOW, LESSONS) | `soundfont::haptic()`, ENVARC:clicks, off by default |
+
+- Where: `user/neodos/src/soundfont.rs` (new), `soundset.rs`, `main.rs` (SOUNDS: assign, commands, help), `drawer.rs`, `testwin.rs`, `tutwin.rs`, `trophy.rs`; REAL-PC-TEST 4fh.
+- Tested in QEMU (serial, no speakers): `SOUNDFONT`, `MOMENTS`, `USE neon`, `PLAY done`, `PLAY error frula`, `MAKE moj FROM candy` on a writable disk, `INFO moj` (*moments 40/40*), `USE moj`, `PLAY mail` from the file, `ASSIGN` with SOUNDS:; the boot test checks it. Not heard: no sound in this test, so how the fonts sound is for the real PC (4fh). Not tested: a WAV in a font, the clicks (no speakers here). Not done: the Prefs › Sound page with a list and Play, the theme editor's Sounds tab (1470), window open and close sounds from the desk, spatial earcons (1472), a game pad's rumble.
+- About 110 h (code 70, docs and test 40; 0.69 person-months), counted toward 1.0. Running total about 280.19 person-months, 5.24 % of 5 350.
+
 ## Round 84 of 30 December 2026: the icon colour editor (1438, first part)
 
 | Part | End user | Power user |

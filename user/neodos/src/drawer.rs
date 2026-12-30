@@ -352,6 +352,7 @@ fn go(shell: &Shell) -> Option<Txt> {
                 Event::Key(b'O') if esc == 1 => esc = 3,
                 Event::Key(k) if esc == 2 => {
                     esc = 0;
+                    let before = unsafe { SKIP };
                     let to = match k {
                         b'A' => step(-(COLS as i64)),
                         b'B' => step(COLS as i64),
@@ -359,6 +360,10 @@ fn go(shell: &Shell) -> Option<Txt> {
                         b'D' => step(-1),
                         _ => sel,
                     };
+                    if to == sel && unsafe { SKIP } == before && matches!(k, b'A'..=b'D') {
+                        // Step 1473: at the edge, a click you feel.
+                        crate::soundfont::haptic();
+                    }
                     unsafe { SEL = to };
                     redraw = true;
                 }
