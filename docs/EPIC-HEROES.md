@@ -133,6 +133,20 @@ A stack holds up to **eight** units on the map.
 | Music | Our own music in Gramophone's Production (CC0 samples of step 872); sound of the frula, gusle, tamburica and kaval; old public-domain folk melodies in new arrangements |
 | Language | Serbian Cyrillic and Latin and English from the first build; charm names in the folk style |
 
+### Guests from Futilia: tributes (the owner, 30 December 2026, step 1465)
+
+The owner: *"We can put the same characters, as a tribute, into our Heroes too."* The same characters as in the Futilia games ([SATIRE-GAME-1.3-PROPOSAL.md](SATIRE-GAME-1.3-PROPOSAL.md)), in medieval dress, as random events and guests on the map.
+
+| Guest | Tribute | In the game |
+| --- | --- | --- |
+| A travelling trader with a three-wheeled cart | *Only Fools and Horses* (BBC, 1981) | Sells Prince Marko's "real" sword, and then another one; the item is sometimes useful, more often not |
+| An innkeeper who hides a holy relic in a sausage, and a messenger who says everything twice | *'Allo 'Allo!* (BBC, 1982) | A town event: a hidden relic, a message you must hear twice |
+| A court clerk of the *Department of Funny Walks* | *Monty Python's Flying Circus* (BBC, 1969) | A unit passes through the town only if it registers its walk; gives a movement bonus |
+| A knight who will not admit a wound | *Monty Python and the Holy Grail* (film, 1975) | Guards a bridge; the more he is hurt, the more stubbornly he says it is nothing (our own words) |
+| Jova Rumour and Whitey the Ox | Futilia (our characters) | Jova sells rumours about the neighbours, Whitey gives advice |
+
+The same rule as in Futilia: only our own words and drawings, no character names, lines, music or images from the series and the film, *Monty Python* only in the credits, everything under the *Jokes* switch; in the children's profile only gentle events.
+
 ## 5. In the Neo system
 
 | Part | How |
@@ -171,10 +185,12 @@ A stack holds up to **eight** units on the map.
 | 9 Multiplayer | 1372 | **Multiplayer in Epic Heroes**: 2 to 6 people, computer rivals fill the free seats, turns one after another or **at the same time** with a turn timer, diplomacy and the Council between people, battles watched by both sides, a long game saved and continued another evening, turns sent through BBBS or mail as files (*play by mail*) | New game › *With people*; `GAME HOST epicheroes` | Play-by-mail in Civilization II (MicroProse, 1996); Master of Orion II simultaneous turns (MicroProse, 1996) | 1.5 pm |
 | 9 Multiplayer | 1373 | **Multiplayer for all of Neo's games** (the owner's rule, 24 December 2026): each game of steps 924 to 971 gets the mode that fits it, for example two players in Sputnik 89 and Forest Bane, duels in Arena 22 and Block 70, Grandmaster, Preferans and Remi at one table, Kolo dance-offs, Potjera as a quiz night, trading in Orbit, fleets in Uskoks; Midnight Poker only between adult profiles; a *Play together* button on the Neo games shelf (932); every new Neo game from now on is planned with its multiplayer mode | Arcade › *Play together*; `GAME LIST NET` | Battle.net-style lobby, but with no account (1996); Steam Remote Play Together (Valve, 2019) | 3.5 pm |
 | 10 Arcade | 1374 | **Bring your own original** (the owner's yes, 24 December 2026): Arcade › *Bring your game files* finds the files of the user's own copy of Master of Magic (GOG, Steam or the old disks), checks them only by size and checksum, and starts them in DOSBox in a Neo frame with Neo keys, the CRT look as an option, saves in `DOCS:Games/`, a Serbian and English help page; Neo ships and downloads nothing of the game, and the decompilation is never used | Arcade › *Bring your game files* › *Master of Magic*; `ARCADE ADD mom folder`; `ARCADE "mom", folder$` | OpenXcom data import (free, 2010); GOG DOSBox packs (2008); DOSBox (free, 2002) | 0.5 pm |
+| 11 Tributes | 1465 | **Guests from Futilia**: trader, innkeeper and messenger, funny-walk clerk, stubborn knight, Jova Rumour and Whitey the Ox as random events (see section 4) | `EVENT` in Neo BASIC; the *Jokes* switch | Only Fools and Horses (BBC, 1981); 'Allo 'Allo! (BBC, 1982); Monty Python's Flying Circus (BBC, 1969); Monty Python and the Holy Grail (1975) | 0.25 pm |
 | | | **Epic Heroes in all** (1359 to 1369 and 1372) | | | **28 pm** |
 | | | **Multiplayer for all games** (1370, 1371, 1373) | | | **9 pm** |
 | | | **Your own original in Arcade** (1374) | | | **0.5 pm** |
-| | | **Theme 7 in all** | | | **37.5 pm** |
+| | | **Guests from Futilia** (1465) | | | **0.25 pm** |
+| | | **Theme 7 in all** | | | **37.75 pm** |
 
 The order of work: 1359, then 1360 to 1362 (a playable map with towns and weather), 1363 and 1364, 1365 (the first full game against one rival), 1366, 1367, 1368, 1369. Phases 6 and 7 can run next to phases 4 and 5. Multiplayer: 1370 and 1371 come first, because every game uses them, then 1372 and 1373.
 
