@@ -160,7 +160,7 @@ Koraci 279 i 280 su prozor Obnove ([INSTALLER.sr.md](INSTALLER.sr.md)), pa onda:
 | 281 | AutoTune 1: verzije za više nivoa procesora u Riznici i Obnovi, instaler bira jednu; prepoznavanje mogućnosti procesora u toku rada u Neo bibliotekama |
 | 282 | AutoTune 2 i 3: lokalni profil upotrebe, PGO ponovna gradnja u pozadini sa ključem ovog računara i povratkom; GPU računanje za sličice, skaliranje i video |
 
-Oko **8 čovek-meseci**: `ENV:` sa izolacijom 1,5, verzije, istorija i bekap 2, AutoTune verzije i prepoznavanje 1,5, PGO i GPU računanje 3. Amithlon i Umilator su beleška o dizajnu, bez svog koraka.
+Oko **8 čovek-meseci**: `ENV:` sa izolacijom 1,5, verzije, istorija i bekap 2, AutoTune verzije i prepoznavanje 1,5, PGO i GPU računanje 3. Amithlon i Umilator su bili beleška o dizajnu; od 25. decembra 2026 *Amithlon start* je korak **1399** (1.2) u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).
 
 
 ## U/I za moderni hardver (dodato 29. novembra 2026)

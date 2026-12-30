@@ -156,7 +156,7 @@ Every step follows the project rules: a menu entry and a Prefs item, Neo DOS and
 | 1.3 | 953 to 959 | 8 pm |
 | **In all** | **950 to 959** | **12 pm** |
 
-Next free step after these: **972** (960 to 971 are taken by the games plan).
+Next free step after these was 972 on 23 December 2026; numbers up to 1441 have been taken since. The current next free step is always the last *Next free step* line of [ROADMAP-1.0.md](ROADMAP-1.0.md): **1442** on 30 December 2026.
 
 ## Inspired by
 
