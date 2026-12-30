@@ -525,6 +525,9 @@ impl Hda {
                 // Step 1274: an HDMI or DisplayPort pin (caps bits 7, 24);
                 // a monitor seen behind it sorts it first among them.
                 let digital = caps & (1 << 7 | 1 << 24) != 0;
+                if digital && !crate::hdmiaudio::allowed() {
+                    continue; // HDMI sound is off for now (owner, 2026-12-27)
+                }
                 if digital && matches!(kind, 4 | 5 | 6) {
                     let seen = self.verb(cad, nid, GET_PIN_SENSE, 0).unwrap_or(0) & 1 << 31 != 0;
                     kind = if seen { KIND_HDMI } else { KIND_HDMI + 1 };
@@ -927,6 +930,17 @@ pub fn init() -> Option<String> {
     let mut others = String::new();
     for f in funcs {
         let id = f.id;
+        // HDMI sound is off for now (owner, 2026-12-27): the graphics
+        // card's own HD Audio controller is not touched at all.
+        if !crate::hdmiaudio::allowed() && on_graphics_card(&f) {
+            let _ = writeln!(
+                others,
+                "Sound: controller {:04x}:{:04x} is the graphics card's HDMI sound, off for now.",
+                id & 0xFFFF,
+                id >> 16
+            );
+            continue;
+        }
         let got = Hda::init(f, 1).or_else(|_| Hda::init(f, 5));
         match got {
             Ok(h) => {
@@ -970,6 +984,13 @@ pub fn init() -> Option<String> {
             Some(alloc::format!("Sound: HD Audio controller found but not usable: {}.\n{}", error, others))
         }
     }
+}
+
+/// Whether an HD Audio controller sits on a graphics card: function 0 of
+/// its slot is a display device (Intel Arc, AMD and NVIDIA cards all put
+/// their HDMI sound there).
+fn on_graphics_card(f: &pci::Function) -> bool {
+    pci::find(|g| g.bus == f.bus && g.dev == f.dev && g.func == 0 && g.class >> 16 == 0x03).is_some()
 }
 
 /// The audio InfoFrame (CEA-861 type 0x84, version 1, 10 bytes): two

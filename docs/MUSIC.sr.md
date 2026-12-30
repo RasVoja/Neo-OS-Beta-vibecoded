@@ -178,6 +178,19 @@ U poređenju sa FL Studiom, Produkcija je bila jaka u retro i pametnom delu (tre
 | Audio urednik | Talas (867) | Edison |
 | Cena i otvorenost | besplatno, GPL, bez oblaka | plaćeno, zatvoreno |
 
+## M12: Hi-Fi linija, MP3, vizualizeri i birač fascikli (dodato 30. decembra 2026)
+
+Vlasnik (27. decembar 2026): *"Gde je selektor fajlova? Sada pušta WAV; kada se očekuje MP3 i vizualizeri? Ponuditi alt skin gramofona kao hi-fi linije, gramofon da ostane samo za Roots."*
+
+| Šta | Kako | Neo DOS |
+| --- | --- | --- |
+| **Hi-Fi linija** | podrazumevana koža u svakom izgledu osim Korenja: crno-srebrni prednji panel, ćilibarni displej sa pesmom i vremenom, dve trake nivoa, vizualizer u svom prozoru; pločica na stolu prati (mali uređaj sa displejom) | `GRAMOFON SKIN HIFI`, `GRAMOFON SKIN LOOK` (Korenje: gramofon, ostali Hi-Fi) |
+| **MP3** | MPEG-1 i 2 Layer III, CBR i VBR (Xing/Info), ID3 oznake se preskaču, meša se u 24 kHz kao WAV; 5 sekundi napred i nazad, pamti mesto | `neo-wave.library` `mp3` (dekoder: nanomp3-core, bezbedan Rust port minimp3-a, u stablu) |
+| **Vizualizeri** | **V** menja: disk (Hi-Fi: displej), spektar (16 traka, 60 Hz do 9,6 kHz, LED boje), talas (osciloskop) onoga što se sada čuje; pamti se u `ENVARC:gramvis` | — |
+| **Birač fascikli** | **O** ili dugme *O fascikla…*: *Pusti ovu*, gore, diskovi, fascikle sa brojem pesama | `GRAMOFON <fascikla>` kao ranije |
+
+Još ne: FLAC i Ogg, CD uređaj, liste pesama preko više fascikli. Inspirisano: Winamp (1997), AmigaAMP (1999), ASL birač (1990), hi-fi linije 1980-ih (i Gorenjeva hi-fi linija).
+
 ## Redosled
 
 1. Zvučni drajver i zvučni server: Sonic Weapon, M8, koraci 331 i 332 (sve ispod traži zvuk).

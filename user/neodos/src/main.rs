@@ -88,6 +88,7 @@
 #![no_main]
 
 mod access;
+mod deskmsg;
 mod appspeed;
 mod archives;
 mod arena22;
@@ -298,6 +299,12 @@ fn read_line<'a>(keys: &mut Keyboard, line: &'a mut [u8; LINE_MAX], hist: &mut H
             (_, 0x05) => _ = ed.end(),
             // Ctrl+X (AmigaDOS) and Ctrl+U: clear the line.
             (_, 0x18 | 0x15) => _ = ed.replace(b""),
+            // Ctrl+] from the desk (owner, 2026-12-27): a menu's line while
+            // Neo DOS is put away; its answer goes to a message window.
+            (_, 0x1D) => {
+                _ = ed.replace(b"");
+                deskmsg::QUIET.store(true, core::sync::atomic::Ordering::Relaxed);
+            }
             // Ctrl+C: the AmigaDOS break; the line is dropped.
             (_, 0x03) => {
                 ed.end();
@@ -7855,6 +7862,12 @@ fn neo_main() -> i64 {
         // Steps 403 and 408: the boot menu's Minimum profile, and one line
         // when the hardware changed since LEVEL CHECK.
         level::start_check();
+        // Owner, 2026-12-27: Neo DOS shows only when you open it (Neo menu
+        // › Neo DOS); the boot menu's normal entries ask for it, and
+        // `SETENV SAVE dosatstart on` keeps it on the desk instead.
+        if level::dos_in_menu() && !var_value(b"dosatstart").is_some_and(|t| t.eq_ignore_ascii_case(b"on")) {
+            neo_rt::tell_desk(neo_rt::DESK_MORE, 11, 1);
+        }
         // Step 1194: once after an update, how to go back.
         modes::start_note();
         // The look chooser at start (step 148), only when asked for.
@@ -8015,7 +8028,15 @@ fn neo_main() -> i64 {
             guide::wizard(&mut shell, &hist, Some(&mut *keys), rest);
             continue;
         }
-        if let Some(code) = command(&mut shell, &hist, text, 0) {
+        // A menu's line while Neo DOS is put away: out of sight, the
+        // answer in a message window (owner, 2026-12-27).
+        let quiet = deskmsg::QUIET.swap(false, core::sync::atomic::Ordering::Relaxed);
+        let windows = neo_gfx::windows_opened();
+        let code = command(&mut shell, &hist, text, 0);
+        if quiet && code.is_none() && neo_gfx::windows_opened() == windows {
+            deskmsg::show(text, clip::last_text());
+        }
+        if let Some(code) = code {
             state::at_end();
             rad_to_disk();
             return code;

@@ -552,6 +552,18 @@ pub fn output(arg: &str) {
     };
     let mut buf = [0u8; 1024];
     let text = sound_out_hw(word, &mut buf);
+    // Owner, 2026-12-27: HDMI sound is off until the graphics driver is
+    // done (the test PC froze after it); line out is the default.
+    if text.starts_with("error hdmi") {
+        println!(
+            "{}",
+            tr(
+                "HDMI zvuk je za sada isključen, dok grafički drajver ne bude gotov; zvuk ide na zvučnike (line out).",
+                "HDMI sound is off for now, until the graphics driver is done; the sound goes to the speakers (line out)."
+            )
+        );
+        return;
+    }
     if !word.is_empty() {
         crate::looks::keep("soundout", word);
     }

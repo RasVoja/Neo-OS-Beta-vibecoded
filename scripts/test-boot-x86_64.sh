@@ -3655,13 +3655,18 @@ expect "^|Neo DOS · About"
 expect "^|Licence: GNU GPL v3 or later."
 input='sound out front
 sound out hdmi
+gramophone skin hifi
+gramophone skin look
 endcli
 '
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "round 28 (SOUND OUT): exit status $status, expected 33"
 expect "^Sound output: Headphones (the front jack)"
-expect "^No HDMI sound found on the graphics card (SOUND says why)"
+# HDMI sound is off for now (owner, 2026-12-27): line out is the default.
+expect "^HDMI sound is off for now, until the graphics driver is done"
+expect "^Gramophone: Hi-Fi line"
+expect "^Gramophone: Follows the look (Roots the turntable, the rest Hi-Fi)"
 # Round 29 (617 to 619, the base for windows): UI WINDOW with no objects
 # says so (a real window waits for clicks, so the window itself is checked
 # on screenshots); "U redu" stays a button's text.

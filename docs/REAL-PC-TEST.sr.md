@@ -605,6 +605,29 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ev. Zvuk na zvučnike, meni za start bez Windows-a, Neo DOS čeka u meniju, Gramofon sa MP3 i Hi-Fi (30. decembar 2026)
+
+Oko 10 minuta, zvučnici na line out, jedan ili dva MP3 na stiku ili u `DH0:Music/`.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pokreni Neo sa diska (ili stika) i sačekaj 10 minuta, sa muzikom ili bez | **nema zamrzavanja**: HDMI zvuk je za sada isključen; `BOOTLOG sound` kaže *HDMI sound: off for now, sound goes to line out* i *controller ...:e2f7 is the graphics card's HDMI sound, off for now* |
+| 2 | `SOUND TEST` | zvonce iz **zvučnika** (line out), ne iz monitora |
+| 3 | `ZVUK IZLAZ HDMI` | *HDMI zvuk je za sada isključen, dok grafički drajver ne bude gotov; zvuk ide na zvučnike (line out).* |
+| 4 | Restartuj i pogledaj Neo meni za start | redovi: Neo, samo tekst, samoprovera, restart kroz BIOS, Minimum, **UEFI podešavanja firmvera (BIOS)**; **nema reda za Windows**, pa ni pitanja za BitLocker. Windows: F11 pri startu, ili *UEFI podešavanja firmvera* |
+| 5 | Radni sto posle starta | **nema Neo DOS prozora**; Neo meni › *Neo DOS* ga otvara (i onda ostaje kao ranije) |
+| 6 | Dok je Neo DOS sklonjen: Neo meni › Pomoć › *Poslednji pad (GURU)* ili traka menija › Neo › *Provera sistema* | Neo DOS ostaje sklonjen; odgovor dolazi u prozoru **Neo kaže** (U redu, Kopiraj, gore/dole); kratak odgovor dolazi kao obaveštenje; slika |
+| 7 | Otvori Neo DOS (Neo meni › Neo DOS), pa ista stavka menija | sada se naredba vidi u Neo DOS-u, kao ranije |
+| 8 | Pomoć › Testiranje › *Testerski sto* | otvara se **prozor** sa zadacima (ne tekst u Neo DOS-u) |
+| 9 | Neo meni › Programi › Gramofon | **Hi-Fi linija**: crno-srebrni uređaj sa ćilibarnim displejom, trakama nivoa i spektrom; u izgledu Korenje ostaje gramofon; slika |
+| 10 | U Gramofonu pritisni **O** (ili dugme *O fascikla…*) | birač fascikli: *Pusti ovu*, `..`, diskovi, fascikle sa brojem pesama; Enter otvara fasciklu, prvi red je pušta |
+| 11 | Izaberi fasciklu sa MP3 fajlovima, Enter na pesmu | MP3 svira; displej kaže *SVIRA MP3*, vreme ide, spektar se miče uz muziku; javi ako secka (dekoder radi samo na procesoru) |
+| 12 | Pritisni **V** dva puta, pa još jednom | spektar, talas (osciloskop), nazad na displej; pamti se i posle zatvaranja |
+| 13 | Strelice desno i levo na MP3 pesmi | 5 sekundi napred i nazad |
+| 14 | Neo meni › Gramofon na stolu (pločica), van Korenja | Hi-Fi pločica sa displejom; u Korenju ploča i vizualizacija **ispod** gramofona, ne preko njega; slika |
+
+Isto kao lista: 1) nema zamrzavanja, HDMI isključen; 2) SOUND TEST na zvučnicima; 3) ZVUK IZLAZ HDMI je isključen; 4) nema Windows-a u meniju za start; 5) nema Neo DOS-a pri startu; 6) prozor Neo kaže; 7) otvoren Neo DOS, pa meni; 8) prozor Testerskog stola; 9) Gramofon Hi-Fi; 10) birač fascikli; 11) MP3 svira; 12) V za spektar i talas; 13) strelice na MP3; 14) pločica.
+
 ## 4eu. Zaključan ekran sa skrivenim porukama, cela poruka u ostavu (26. decembar 2026, runda 73)
 
 Oko 2 minuta.

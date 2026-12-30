@@ -178,6 +178,19 @@ Next to FL Studio, Production was strong in retro and smart parts (tracker, Amig
 | Audio editor | Wave (867) | Edison |
 | Price and openness | free, GPL, no cloud | paid, closed |
 
+## M12: Hi-Fi line, MP3, visualisers and the folder chooser (added 30 December 2026)
+
+The owner (27 December 2026): *"Where is the file selector? It plays WAV now; when do MP3 and the visualisers come? Offer an alternative Gramophone skin as a hi-fi line; the turntable stays only for Roots."*
+
+| What | How | Neo DOS |
+| --- | --- | --- |
+| **Hi-Fi line** | the default skin in every look but Roots: a black and silver deck front, an amber display with the track and the time, two level bars, the visualiser in its own window; the desk tile follows (a small deck with the display) | `GRAMOPHONE SKIN HIFI`, `GRAMOPHONE SKIN LOOK` (Roots: the turntable, the rest Hi-Fi) |
+| **MP3** | MPEG-1 and 2 Layer III, CBR and VBR (Xing/Info), ID3 tags skipped, mixed to 24 kHz like WAV; 5 seconds forward and back, the kept place | `neo-wave.library` `mp3` (the decoder: nanomp3-core, a safe Rust port of minimp3, vendored) |
+| **Visualisers** | **V** switches: the disc (Hi-Fi: the display), the spectrum (16 bands, 60 Hz to 9.6 kHz, LED colours), the wave (oscilloscope) of what is heard now; kept in `ENVARC:gramvis` | — |
+| **Folder chooser** | **O** or the *O folder…* button: *Play this one*, up, the disks, the folders with their number of tracks | `GRAMOPHONE <folder>` as before |
+
+Not yet: FLAC and Ogg, the CD drive, playlists across folders. Inspired by: Winamp (1997), AmigaAMP (1999), the ASL requester (1990), 1980s hi-fi stacks (and Gorenje's own hi-fi line).
+
 ## Order
 
 1. Audio driver and audio server: Sonic Weapon, M8, steps 331 and 332 (everything below needs sound).

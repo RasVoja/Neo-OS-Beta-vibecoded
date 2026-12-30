@@ -18,7 +18,13 @@
 //! | 6 | AUD_PIN_ELD_CP_VLD 0x650c0 | presence on each lit HDMI or DP output |
 //!
 //! Only cards whose display engine Neo knows (Battlemage, display 14.1)
-//! are touched; `neo.hdmi=off` on the boot line leaves the card alone.
+//! are touched.
+//!
+//! OFF FOR NOW (owner, 2026-12-27): sound over HDMI stays off until the
+//! graphics driver (steps 1260, 1267) is done, because the test PC froze
+//! some time after HDMI sound was tried. The default way out is line out
+//! (the speakers). `neo.hdmi=on` on the boot line turns it back on for a
+//! test; nothing else touches the card's audio part or its HDMI codec.
 //! Nothing here changes the picture: the pipes, planes and clocks the
 //! firmware set stay as they are.
 //!
@@ -47,6 +53,20 @@ const TRANS_VTOTAL: usize = 0x6000c;
 const PW_2: u32 = 1;
 /// Fuse power gate 2 (ICL_PW_CTL_IDX_TO_PG(1) = 2): bit 27 - 2.
 const PG2_DIST: u32 = 1 << 25;
+
+/// Whether sound over HDMI is allowed: only with `neo.hdmi=on` on the
+/// boot line, while the graphics driver is not done (owner, 2026-12-27).
+static ON: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+/// Whether HDMI sound was turned on for this boot (`neo.hdmi=on`).
+pub fn allowed() -> bool {
+    ON.load(Ordering::Relaxed)
+}
+
+/// Reads the boot line's choice; HDMI sound is off unless it says on.
+pub fn choose(cmdline: &str) {
+    ON.store(cmdline.split_whitespace().any(|w| w == "neo.hdmi=on"), Ordering::Relaxed);
+}
 
 /// Where the card's registers are mapped (0 until `wake` found a card).
 static REGS: AtomicUsize = AtomicUsize::new(0);
@@ -129,11 +149,12 @@ static SAID: crate::sync::SpinLock<String> = crate::sync::SpinLock::new(String::
 /// Returns the boot log's lines (empty when there is no such card).
 pub fn wake(cmdline: &str) -> String {
     let mut out = String::new();
+    choose(cmdline);
     let Some(f) = pci::find(|f| f.class >> 16 == 0x03 && known_card(f.id)) else {
         return out;
     };
-    if cmdline.split_whitespace().any(|w| w == "neo.hdmi=off") {
-        let _ = writeln!(out, "HDMI sound: left off (neo.hdmi=off on the boot line).");
+    if !allowed() {
+        let _ = writeln!(out, "HDMI sound: off for now, sound goes to line out (neo.hdmi=on tries HDMI).");
         *SAID.lock() = out.clone();
         return out;
     }

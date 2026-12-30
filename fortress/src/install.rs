@@ -499,7 +499,7 @@ fn install_do(words: &[&str], script: &str) -> Result<String, String> {
     if second {
         let _ = writeln!(out, "Neo is installed. Windows still starts by itself, as before. To start Neo: the firmware's boot menu (F11 on ASRock and ASUS, F12 or F8 elsewhere) and \"Neo Boing Platinum OS\", or in Neo DUALBOOT FIRST NEO to make Neo the default (DUALBOOT FIRST WINDOWS takes it back).");
     } else {
-        let _ = writeln!(out, "Neo is installed. Take the stick out and restart; the firmware starts Neo first, and Neo's menu offers Windows (10 seconds to choose).");
+        let _ = writeln!(out, "Neo is installed. Take the stick out and restart; the firmware starts Neo first. Windows: the firmware's boot menu (F11), or DUALBOOT WINDOWS from Neo.");
     }
     if !script.is_empty() {
         let _ = writeln!(

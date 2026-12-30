@@ -20,6 +20,7 @@
 #![cfg_attr(not(test), no_std)]
 
 pub mod marks;
+pub mod mp3;
 
 /// The rate of the working form: 24 kHz, the same as the kernel's clips
 /// (hardware call 40), so a second of sound is one call.
