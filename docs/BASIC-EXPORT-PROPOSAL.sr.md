@@ -27,7 +27,7 @@ Pravila za svaki predloženi korak: sve je dostupno iz **grafike, Neo DOS-a i Ne
 | Mali Neo programi: pločice, igre iz Dečje sobe, čuvari ekrana, školske vežbe | Neo Anywhere WebAssembly paketi (P3, koraci 353 i 354) | Isti runtime, isti paket, jedan čarobnjak za izvoz (koraci 976, 977) | Tao Group VP i intent (1998); Amiga Anywhere (Amiga Inc., 2001, za proveru) | Vežbe iz Neo škole za odeljenje koje koristi druge računare |
 | Makroi i pravila u programima | Makroi kroz `neo-basic.library` (korak 865) | Ostaju u svom programu; mogu da se prikažu kao blokovi (korak 984), ali se ne izvoze odvojeno | VBA (Microsoft, 1993) | |
 | Veliki programi (Pero, NeoFilm, Ormar) | Nativni | Ostaju nativni; bez izvoza | | |
-| Sam OS | Postoje HTML demoi Stola ([html/](html/)) | Ne izvozi se. Demoi u pregledaču ostaju demoi; pravi NBPOS u kartici pregledača tražio bi x86_64 emulator u WebAssembly-ju i ostaje samo ideja za kasnije, bez koraka | | |
+| Sam OS | Postoje HTML demoi Stola ([html/](html/)) | Ne izvozi se. Demoi u pregledaču ostaju demoi; pravi NBPOS u kartici pregledača tražio bi x86_64 emulator u WebAssembly-ju i sada je korak **1400** (1.3, od 25. decembra 2026) | | |
 
 **Odgovor:** izvoz nije samo za BASIC. To je **usluga OS-a za male programe** (napravljene u Neo BASIC-u, u vizuelnom pogledu, iz DreamCatcher mape ili kao pločica), sa jednim paketom i jednim čarobnjakom. Veliki programi i OS ostaju nativni.
 
@@ -117,7 +117,7 @@ Ideje koje su već u docs se ne ponavljaju: događaji (H4), dugmad od površina 
 | Veb | Jedan samostalan HTML fajl (runtime, `.wasm` i podaci unutra), radi bez mreže u svakom savremenom pregledaču | 1.0 |
 | Windows, macOS, Linux | Besplatni **Neo Player**, ili jedan fajl u kome su Player i program spojeni | 1.0 (Linux, Windows), macOS za proveru (potpisivanje) |
 | Android i iOS | Neo Player za telefone; na iOS-u prvo kao veb aplikacija, jer prodavnice ograničavaju runtime-ove | 1.2 |
-| AROS i klasična Amiga | Samo ideja za 1.3: Player na AROS-u ([AROS paket, koraci 807 do 815](ROADMAP-1.0.sr.md)); bez koraka | ideja |
+| AROS i klasična Amiga | Samo ideja za 1.3: Player na AROS-u ([AROS paket, koraci 807 do 815](ROADMAP-1.0.sr.md)); sada korak **1401** (od 25. decembra 2026) | planirano |
 
 **Šta ne putuje:** ono što traži sam OS (Lux portovi ka drugim Neo programima, Datatypes izvan čestih formata, `ENV:`, žive DreamCatcher table, Neo DOS komande). Manifest to navodi, čarobnjak za izvoz kaže običnim rečima *„Ove 2 stvari rade samo na NBPOS-u: ...”*, a program može da proveri `ON NBPOS` i ponudi jednostavniji put.
 
