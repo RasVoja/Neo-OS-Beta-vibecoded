@@ -37,7 +37,7 @@ const W: i32 = 640;
 const H: i32 = 400;
 const LH: i32 = 16;
 const MAX: usize = 40;
-const PATH: usize = 64;
+const PATH: usize = crate::radio::URL;
 
 /// The colours of a skin: back, panel, disc, label, ink, muted, accent;
 /// `hifi` draws the front of a hi-fi deck instead of the disc.
@@ -151,14 +151,22 @@ struct Track {
     n: usize,
     ms: u64,
     mp3: bool,
+    /// A radio station (step 1346): `path` is its address, `ms` 0.
+    radio: bool,
+    title: [u8; crate::radio::NAME],
+    tn: usize,
 }
 
 impl Track {
-    const NONE: Track = Track { path: [0; PATH], n: 0, ms: 0, mp3: false };
+    const NONE: Track =
+        Track { path: [0; PATH], n: 0, ms: 0, mp3: false, radio: false, title: [0; crate::radio::NAME], tn: 0 };
     fn path(&self) -> &str {
         core::str::from_utf8(&self.path[..self.n]).unwrap_or("")
     }
     fn name(&self) -> &str {
+        if self.radio {
+            return core::str::from_utf8(&self.title[..self.tn]).unwrap_or("Radio");
+        }
         let p = self.path();
         let p = p.rsplit_once('/').map_or(p, |x| x.1);
         let p = p.rsplit_once(':').map_or(p, |x| x.1);
@@ -169,7 +177,35 @@ impl Track {
 static mut TRACKS: [Track; MAX] = [Track::NONE; MAX];
 
 /// The WAV and MP3 files of `folder`, sorted by name, with their lengths.
+/// The stations as tracks.
+fn fill_radio(shell: &Shell, tracks: &mut [Track; MAX]) -> usize {
+    let mut n = 0;
+    crate::radio::stations(shell, |name, url| {
+        if n < MAX {
+            tracks[n] = station(name, url);
+            n += 1;
+        }
+    });
+    n
+}
+
+fn station(name: &str, url: &str) -> Track {
+    let mut t = Track { radio: true, mp3: true, ..Track::NONE };
+    t.n = url.len().min(PATH);
+    t.path[..t.n].copy_from_slice(&url.as_bytes()[..t.n]);
+    let mut k = name.len().min(t.title.len());
+    while !name.is_char_boundary(k) {
+        k -= 1;
+    }
+    t.title[..k].copy_from_slice(&name.as_bytes()[..k]);
+    t.tn = k;
+    t
+}
+
 fn fill(shell: &Shell, folder: &str, tracks: &mut [Track; MAX]) -> usize {
+    if folder == crate::radio::PLACE {
+        return fill_radio(shell, tracks);
+    }
     let Some((v, pre)) = shell.resolve(folder) else { return 0 };
     let (vol, dir) = crate::VOLUMES[v];
     let mut name = [0u8; 100];
@@ -253,7 +289,7 @@ fn format_of(shell: &Shell, path: &str) -> Option<(neo_wave::Format, neo_rt::Han
     }
 }
 
-fn now_ms() -> u64 {
+pub fn now_ms() -> u64 {
     neo_rt::stats().map_or(0, |s| s.ticks * 1000 / s.hz.max(1))
 }
 
@@ -265,6 +301,9 @@ struct Player {
     /// An MP3 track: its start, the file's end (its frames go through
     /// the MP3 stream instead of `reader`).
     mp3: Option<neo_wave::mp3::Head>,
+    /// A radio station (step 1346), and why the last one did not play.
+    radio: Option<crate::radio::Tuned>,
+    why: Option<Txt>,
     /// The next byte to read, from the file's start.
     off: usize,
     /// Milliseconds sent to the sound card, from the track's start.
@@ -283,6 +322,72 @@ struct Player {
     waits: bool,
 }
 
+/// The music's own volume (step 1347, `+` and `-`, the wheel over the mini
+/// player), ENVARC:soundboxvolume; other sounds keep theirs.
+static VOLUME: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(100);
+fn volume() -> u32 {
+    VOLUME.load(core::sync::atomic::Ordering::Relaxed)
+}
+fn loud(v: i16) -> i16 {
+    (v as i32 * volume() as i32 / 100) as i16
+}
+
+/// Tells the desk's mini player the track's name.
+fn tell_name(name: &str) {
+    let b = name.as_bytes();
+    for k in 0..b.len().div_ceil(7).clamp(1, 8) {
+        let mut piece = [0u8; 8];
+        let part = &b[(7 * k).min(b.len())..(7 * k + 7).min(b.len())];
+        piece[..part.len()].copy_from_slice(part);
+        piece[7] = k as u8;
+        neo_rt::tell_desk(neo_rt::LOOK_FX, 23, u64::from_le_bytes(piece));
+    }
+}
+
+/// Tells it what plays now: the bars of what is heard.
+fn tell_state(player: &Player) {
+    let mut bars = [0u8; 8];
+    if player.playing {
+        let b = bands(heard_window(player.at()));
+        for (k, v) in bars.iter_mut().enumerate() {
+            *v = (b[2 * k].max(b[2 * k + 1]) * 15 / 100) as u8;
+        }
+    }
+    neo_rt::tell_desk(neo_rt::LOOK_FX, 22, neo_rt::mini_state(player.playing, &bars));
+}
+
+/// SETENV: `barmini on|off`, at start too.
+pub fn apply_env(name: &str, text: &str) {
+    if name.eq_ignore_ascii_case("barmini") {
+        neo_rt::tell_desk(neo_rt::LOOK_FX, 24, !text.trim().eq_ignore_ascii_case("off") as u64);
+    }
+}
+
+/// `SOUNDBOX MINI [ON|OFF]`.
+fn mini(arg: &str) {
+    let off = crate::var_text("barmini").is_some_and(|t| t.trim().eq_ignore_ascii_case("off"));
+    let is = |w: &[&str]| w.iter().any(|w| arg.eq_ignore_ascii_case(w));
+    let on = match () {
+        _ if is(&["on", "da", "uklj"]) => true,
+        _ if is(&["off", "ne", "isklj"]) => false,
+        _ if is(&["toggle", "promeni"]) => off,
+        _ => {
+            println!(
+                "{} {}. SOUNDBOX MINI ON|OFF",
+                tr("Mini plejer na Traci:", "Mini player on the Bar:"),
+                if off { tr("isključen", "off") } else { tr("uključen", "on") }
+            );
+            return;
+        }
+    };
+    crate::looks::keep("barmini", if on { "on" } else { "off" });
+    println!(
+        "{} {}.",
+        tr("Mini plejer na Traci:", "Mini player on the Bar:"),
+        if on { tr("uključen", "on") } else { tr("isključen", "off") }
+    );
+}
+
 impl Player {
     const fn new() -> Player {
         Player {
@@ -290,6 +395,8 @@ impl Player {
             format: None,
             reader: None,
             mp3: None,
+            radio: None,
+            why: None,
             off: 0,
             fed: 0,
             start: 0,
@@ -308,6 +415,7 @@ impl Player {
         self.format = None;
         self.reader = None;
         self.mp3 = None;
+        self.radio = None;
         self.playing = false;
     }
 
@@ -323,6 +431,24 @@ impl Player {
     /// Opens `t` at `ms` and plays from there.
     fn open(&mut self, shell: &Shell, t: &Track, ms: u64) -> bool {
         self.stop();
+        if t.radio {
+            match crate::radio::Tuned::tune(t.path()) {
+                Ok(r) => {
+                    // Safe: one command at a time; the stream is the window's.
+                    unsafe { (*core::ptr::addr_of_mut!(MP3)).reset() };
+                    self.radio = Some(r);
+                    self.base = 0;
+                    self.fed = 0;
+                    self.start = now_ms();
+                    self.playing = true;
+                    return true;
+                }
+                Err(why) => {
+                    self.why = Some(why);
+                    return false;
+                }
+            }
+        }
         if t.mp3 {
             let Some((m, f)) = mp3_of(shell, t.path()) else { return false };
             // Safe: one command at a time; the stream is the window's.
@@ -358,6 +484,11 @@ impl Player {
     }
 
     fn go_on(&mut self, shell: &Shell, t: &Track) {
+        if t.radio {
+            // A station goes on with what it sends now.
+            self.open(shell, t, 0);
+            return;
+        }
         // The card may still hold what was sent ahead: start again from
         // the clock's place, so nothing is heard twice or lost.
         let at = self.base;
@@ -369,6 +500,9 @@ impl Player {
     /// Sends the next quarter seconds while the card is less than 0.6 s
     /// ahead of the clock. Returns false at the end of the file.
     fn feed(&mut self) -> bool {
+        if self.radio.is_some() {
+            return self.feed_radio();
+        }
         if self.mp3.is_some() {
             return self.feed_mp3();
         }
@@ -397,7 +531,7 @@ impl Player {
             let (used, n) = r.push(&raw[..got], &mut pcm[..]);
             self.off += used.max(fb);
             for (k, v) in pcm[..n].iter().enumerate() {
-                bytes[2 * k..2 * k + 2].copy_from_slice(&v.to_le_bytes());
+                bytes[2 * k..2 * k + 2].copy_from_slice(&loud(*v).to_le_bytes());
             }
             let asked = now_ms();
             let got = neo_rt::hardware(KEYBOARD, 40, &mut bytes[..2 * n]).unwrap_or(0);
@@ -451,7 +585,61 @@ impl Player {
                 continue;
             }
             for (k, v) in pcm[..n].iter().enumerate() {
-                bytes[2 * k..2 * k + 2].copy_from_slice(&v.to_le_bytes());
+                bytes[2 * k..2 * k + 2].copy_from_slice(&loud(*v).to_le_bytes());
+            }
+            let asked = now_ms();
+            let got = neo_rt::hardware(KEYBOARD, 40, &mut bytes[..2 * n]).unwrap_or(0);
+            self.heard = bytes[..got.min(6)].starts_with(b"Played");
+            let peak = pcm[..n].iter().map(|v| v.unsigned_abs() as u32).max().unwrap_or(0);
+            self.level = peak * 100 / 32768;
+            keep_last(&pcm[..n], self.fed);
+            self.fed += neo_wave::ms(n);
+            self.waits = now_ms().saturating_sub(asked) >= neo_wave::ms(n) / 2;
+            if self.waits {
+                break;
+            }
+        }
+        true
+    }
+
+    /// A station's side of `feed`: what came goes through the decoder. The
+    /// clock stands still while the network is behind.
+    fn feed_radio(&mut self) -> bool {
+        let Some(r) = self.radio.as_mut() else { return false };
+        r.fill();
+        // Safe: one command at a time; the buffers are the window's.
+        let (pcm, bytes, st) = unsafe {
+            (
+                &mut *core::ptr::addr_of_mut!(PCM),
+                &mut *core::ptr::addr_of_mut!(BYTES),
+                &mut *core::ptr::addr_of_mut!(MP3),
+            )
+        };
+        let at = self.base + now_ms().saturating_sub(self.start);
+        // About a second is gathered before the first sound and after a
+        // pause of the network.
+        let behind = self.fed <= at;
+        if behind && r.waiting().len() < 16_000 && !r.ended() {
+            self.base = self.fed;
+            self.start = now_ms();
+            self.level = 0;
+            return true;
+        }
+        if behind {
+            self.base = self.fed;
+            self.start = now_ms();
+        }
+        while self.fed < self.base + now_ms().saturating_sub(self.start) + 600 {
+            let (used, n) = st.push(&r.waiting()[..r.waiting().len().min(16384)], &mut pcm[..], r.ended());
+            r.used(used);
+            if n == 0 {
+                if used > 0 && !r.waiting().is_empty() {
+                    continue;
+                }
+                return !r.ended() || self.fed > self.base + now_ms().saturating_sub(self.start);
+            }
+            for (k, v) in pcm[..n].iter().enumerate() {
+                bytes[2 * k..2 * k + 2].copy_from_slice(&loud(*v).to_le_bytes());
             }
             let asked = now_ms();
             let got = neo_rt::hardware(KEYBOARD, 40, &mut bytes[..2 * n]).unwrap_or(0);
@@ -612,6 +800,8 @@ const PICK_MAX: usize = 24;
 const ROW_PLAY: u16 = 0xFFFF;
 const ROW_UP: u16 = 0xFFFE;
 const ROW_DISK: u16 = 0xFFFD;
+/// The radio (step 1346).
+const ROW_RADIO: u16 = 0xFFFC;
 
 impl Picker {
     fn row_text(&self, k: usize) -> &str {
@@ -637,6 +827,7 @@ impl Picker {
         if at.len() > colon {
             p.push("..", ROW_UP);
         }
+        p.push(crate::radio::PLACE, ROW_RADIO);
         for (vol, _) in crate::VOLUMES.iter() {
             if *vol != "BOOT" {
                 let mut d = Txt::new();
@@ -745,7 +936,7 @@ fn buttons(playing: bool) -> [(i32, i32, Pair, u8); 5] {
 
 /// Step 1412: Gramophone's right-click menu, for the place clicked: on
 /// a track of the list it plays that track; the keys each entry types.
-fn menu(playing: bool, tracks: bool) -> ([Entry<'static>; 9], [&'static [u8]; 9]) {
+fn menu(playing: bool, tracks: bool) -> ([Entry<'static>; 12], [&'static [u8]; 12]) {
     let t = |sr: &'static str, en: &'static str| -> &'static str {
         if crate::dos_lang() >= 2 {
             sr
@@ -761,12 +952,16 @@ fn menu(playing: bool, tracks: bool) -> ([Entry<'static>; 9], [&'static [u8]; 9]
             Entry::new(t("Prethodna", "Previous"), "P").when(tracks),
             Entry::new(t("Stop", "Stop"), "S").then_line(),
             Entry::new(t("5 sekundi napred", "5 seconds forward"), t("Desno", "Right")).when(playing),
+            Entry::new(t("Sledeća koža", "The next skin"), "K"),
+            Entry::new(t("Mini plejer na Traci (uklj/isklj)", "Mini player on the Bar (on/off)"), "M"),
+            Entry::new(t("Radio stanice (opet R: novi spisak)", "Radio stations (R again: a new list)"), "R")
+                .then_line(),
             Entry::new(t("Tasteri", "The keys"), "F1"),
             Entry::new(t("Priručnik", "The manual"), "F2").then_line(),
             // Step 762: Prefs › Sound.
             Entry::new(t("Podešavanja ovog programa", "Settings of this program"), "Win+,"),
         ],
-        [b"\r", b" ", b"n", b"p", b"s", b"\x1b[C", b"\x1bOP", b"\x1bOQ", b"\0\x01"],
+        [b"\r", b" ", b"n", b"p", b"s", b"\x1b[C", b"k", b"m", b"r", b"\x1bOP", b"\x1bOQ", b"\0\x01"],
     )
 }
 
@@ -849,7 +1044,15 @@ fn hifi_front(c: &Canvas, v: &View, s: &Skin) {
     let mut t = Txt::new();
     clock(v.at, &mut t);
     c.text(120, 44, t.as_str(), 3, s.accent);
-    let kind = v.playing_index.and_then(|i| v.tracks.get(i)).map(|t| if t.mp3 { "MP3" } else { "WAV" });
+    let kind = v.playing_index.and_then(|i| v.tracks.get(i)).map(|t| {
+        if t.radio {
+            "RADIO"
+        } else if t.mp3 {
+            "MP3"
+        } else {
+            "WAV"
+        }
+    });
     let state = if v.playing {
         tr("SVIRA", "PLAY")
     } else if v.playing_index.is_some() {
@@ -949,8 +1152,14 @@ fn visualiser(c: &Canvas, s: &Skin, v: &View, (x, y, w, h): (i32, i32, i32, i32)
 fn list_side(c: &Canvas, v: &View, s: &Skin) {
     // The tracks.
     c.rect(LIST_X - 8, 26, W - LIST_X, 262, s.panel);
-    c.text(LIST_X, 32, tr("Pesme", "Tracks").as_str(), 1, s.accent);
-    if v.tracks.is_empty() {
+    let radio = v.folder == crate::radio::PLACE;
+    let head = if radio { tr("Radio stanice", "Radio stations") } else { tr("Pesme", "Tracks") };
+    c.text(LIST_X, 32, head.as_str(), 1, s.accent);
+    if v.tracks.is_empty() && radio {
+        c.text(LIST_X, 56, tr("Još nema stanica.", "No stations yet.").as_str(), 1, s.muted);
+        c.text(LIST_X, 72, tr("RADIO LIST srb u Neo DOS-u", "RADIO LIST srb in Neo DOS").as_str(), 1, s.muted);
+        c.text(LIST_X, 88, tr("traži srpske stanice", "looks for Serbian ones").as_str(), 1, s.muted);
+    } else if v.tracks.is_empty() {
         c.text(LIST_X, 56, tr("Nema WAV ni MP3 fajlova u", "No WAV or MP3 files in").as_str(), 1, s.muted);
         c.text(LIST_X, 72, v.folder, 1, s.muted);
         c.text(LIST_X, 96, tr("Stavi muziku u DH0:Music/", "Put music in DH0:Music/").as_str(), 1, s.muted);
@@ -976,8 +1185,12 @@ fn list_side(c: &Canvas, v: &View, s: &Skin) {
         let _ = core::fmt::Write::write_fmt(&mut line, format_args!("{}{:2} {}", mark, k + 1, short));
         c.text(LIST_X, y, line.as_str(), 1, ink);
         let mut len = Txt::new();
-        clock(t.ms, &mut len);
-        c.text(W - 16 - len.as_str().len() as i32 * 8, y, len.as_str(), 1, ink);
+        if t.radio {
+            len.push(tr("uživo", "live").as_str());
+        } else {
+            clock(t.ms, &mut len);
+        }
+        c.text(W - 16 - len.as_str().chars().count() as i32 * 8, y, len.as_str(), 1, ink);
     }
     // The progress bar and the time.
     let total = v.playing_index.and_then(|i| v.tracks.get(i)).map_or(0, |t| t.ms);
@@ -990,7 +1203,11 @@ fn list_side(c: &Canvas, v: &View, s: &Skin) {
     let mut t = Txt::new();
     clock(v.at, &mut t);
     t.push(" / ");
-    clock(total, &mut t);
+    if v.playing_index.and_then(|i| v.tracks.get(i)).is_some_and(|t| t.radio) {
+        t.push(tr("uživo", "live").as_str());
+    } else {
+        clock(total, &mut t);
+    }
     c.text(16, BAR_Y + 14, t.as_str(), 1, s.ink);
     if !v.heard && v.playing {
         c.text(
@@ -1069,20 +1286,28 @@ fn draw_pick(c: &Canvas, s: &Skin, p: &Picker) {
 const PICK_ROWS: usize = 18;
 
 fn draw_help(c: &Canvas, s: &Skin) {
-    let lines: [Pair; 10] = [
+    let lines: [Pair; 12] = [
         ("Hi Fi Sound Box: pomoć (F1)", "Hi Fi Sound Box: help (F1)"),
         ("Gore, dole biraju pesmu; Enter je pušta.", "Up, down choose a track; Enter plays it."),
         ("Razmak: pauza i dalje.", "Space: pause and go on."),
         ("N sledeća, P prethodna, S stop.", "N the next, P the previous, S stop."),
         ("Levo, desno: 5 sekundi nazad i napred.", "Left, right: 5 seconds back and forward."),
         (
-            "Dugmad dole rade isto; klik bira pesmu, desni klik: meni.",
-            "The buttons below do the same; a click chooses, a right click: the menu.",
+            "Dugmad dole rade isto; klik bira, desni klik: meni.",
+            "The buttons do the same; a click chooses, right click: menu.",
         ),
         ("Esc pamti mesto i zatvara; sledeći put ide odatle.", "Esc keeps the place and closes; next time it goes on."),
         (
             "O: druga fascikla (birač). V: disk, spektar ili talas.",
             "O: another folder (the chooser). V: disc, spectrum or wave.",
+        ),
+        (
+            "+ i -: jačina. K: druga koža. M: mini plejer na Traci.",
+            "+ and -: volume. K: another skin. M: mini player on the Bar.",
+        ),
+        (
+            "R: radio, prvo srpske stanice; opet R: novi spisak.",
+            "R: the radio, Serbian stations first; R again: a new list.",
         ),
         ("Priručnik: F2 ili PRIRUCNIK SOUNDBOX.", "The manual: F2 or MANUAL SOUNDBOX."),
         ("Bilo koji taster zatvara ovo.", "Any key closes this."),
@@ -1101,21 +1326,44 @@ fn draw_help(c: &Canvas, s: &Skin) {
 /// `GRAMOPHONE [<folder>]` and `GRAMOPHONE HELP`; `GRAMOPHONE SKIN` stays
 /// with the looks.
 pub fn gramophone(shell: &mut Shell, arg: &str) {
+    run(shell, arg, None);
+}
+
+/// Opens the Sound Box on `folder` and plays track `k`, or `address`, a
+/// station that is in no list (step 1346).
+pub fn play(shell: &mut Shell, folder: &str, address: Option<&str>, k: usize) {
+    run(shell, folder, Some((address, k)));
+}
+
+/// The window, opened again as long as another folder is chosen.
+fn run(shell: &mut Shell, arg: &str, start: Option<(Option<&str>, usize)>) {
+    let mut to = once(shell, arg, start);
+    while let Some(t) = to {
+        to = once(shell, t.as_str(), None);
+    }
+}
+
+/// One folder; the answer is the one chosen next.
+fn once(shell: &mut Shell, arg: &str, start: Option<(Option<&str>, usize)>) -> Option<Txt> {
     let arg = arg.trim();
     let first = arg.split_whitespace().next().unwrap_or("");
     if first.eq_ignore_ascii_case("skin") || first.eq_ignore_ascii_case("koza") {
         crate::looks::gramophone(arg);
-        return;
+        return None;
+    }
+    if first.eq_ignore_ascii_case("mini") {
+        mini(arg.split_whitespace().nth(1).unwrap_or(""));
+        return None;
     }
     if first.eq_ignore_ascii_case("help") || first == "?" {
         println!(
             "{}",
             tr(
-                "SOUNDBOX [<fascikla>]: Hi Fi Sound Box u prozoru, režim Disk (DH0:Music/ kad nema fascikle). SOUNDBOX SKIN <ime>. F1 i F2 u prozoru.",
-                "SOUNDBOX [<folder>]: Hi Fi Sound Box in a window, Disc mode (DH0:Music/ when no folder is given). SOUNDBOX SKIN <name>. F1 and F2 in the window."
+                "SOUNDBOX [<fascikla>]: Hi Fi Sound Box u prozoru, režim Disk (DH0:Music/ kad nema fascikle). SOUNDBOX SKIN <ime>. SOUNDBOX MINI ON|OFF: mini plejer na Traci. F1 i F2 u prozoru.",
+                "SOUNDBOX [<folder>]: Hi Fi Sound Box in a window, Disc mode (DH0:Music/ when no folder is given). SOUNDBOX SKIN <name>. SOUNDBOX MINI ON|OFF: the mini player on the Bar. F1 and F2 in the window."
             )
         );
-        return;
+        return None;
     }
     // The folder: the one given, else the kept place's, else DH0:Music/.
     let kept = crate::var_text("gramplace").unwrap_or("");
@@ -1132,16 +1380,29 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
         arg
     };
     folder.push(given);
+    if given.eq_ignore_ascii_case("radio") || given.eq_ignore_ascii_case(crate::radio::PLACE) {
+        folder = Txt::new();
+        folder.push(crate::radio::PLACE);
+        if start.is_none() {
+            crate::radio::first_time(shell);
+        }
+    }
     if !folder.as_str().ends_with('/') && !folder.as_str().ends_with(':') {
         folder.push("/");
     }
     let tracks_all = unsafe { &mut *core::ptr::addr_of_mut!(TRACKS) };
-    let n = fill(shell, folder.as_str(), tracks_all);
+    let mut n = fill(shell, folder.as_str(), tracks_all);
+    if let Some((Some(address), _)) = start {
+        // It stands first, the others after it.
+        tracks_all.copy_within(..MAX - 1, 1);
+        tracks_all[0] = station(address, address);
+        n = (n + 1).min(MAX);
+    }
     let tracks = &tracks_all[..n];
     crate::drawer::close_window();
     let Ok(win) = Window::open("SoundBox", W, H) else {
         println!("{}", tr("SOUNDBOX treba radni sto.", "SOUNDBOX needs the desk."));
-        return;
+        return None;
     };
     println!(
         "{} {} ({} {}).",
@@ -1150,13 +1411,21 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
         n,
         tr("pesama", "tracks").as_str()
     );
-    let s = skin();
+    let skin_now = core::cell::Cell::new(skin());
+    let kept_volume = crate::var_text("soundboxvolume").and_then(|v| v.trim().parse::<u32>().ok()).unwrap_or(100);
+    VOLUME.store(kept_volume.min(100), core::sync::atomic::Ordering::Relaxed);
+    let mut named: Option<usize> = Some(usize::MAX);
     let same = kf.eq_ignore_ascii_case(folder.as_str());
     let mut chosen =
         if same { ki.and_then(|k| k.parse::<usize>().ok()).unwrap_or(0).min(n.saturating_sub(1)) } else { 0 };
     let mut resume_ms = if same { kms.and_then(|m| m.parse::<u64>().ok()).unwrap_or(0) } else { 0 };
     let mut player = Player::new();
     let mut playing_index: Option<usize> = None;
+    let mut song = Txt::new();
+    if let Some((_, k)) = start {
+        chosen = k.min(n.saturating_sub(1));
+        resume_ms = 0;
+    }
     let mut note = Txt::new();
     if resume_ms > 0 {
         let mut t = Txt::new();
@@ -1204,6 +1473,7 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
             vis: ui.0,
             pick: ui.1,
         };
+        let s = skin_now.get();
         draw(&win.canvas, &v, s);
         let m = manual.map(|top| {
             crate::manview::draw(&win.canvas, W, H, &CHAPTER, top, (s.back, s.panel, s.accent, s.ink, s.muted))
@@ -1216,10 +1486,15 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
     // A folder chosen in the chooser: the window opens again on it.
     let mut reopen: Option<Txt> = None;
     show(chosen, playing_index, &player, turn, note.as_str(), help, manual, (vis, None));
+    tell_state(&player);
     let mut ctx = crate::ctxrun::Ctx::new();
-    let colors = Colors { page: s.panel, ink: s.ink, muted: s.muted, accent: s.accent, line: s.muted };
+    let mut begin = start.is_some() && n > 0;
     'run: loop {
         let mut redraw = false;
+        if core::mem::take(&mut begin) && player.open(shell, &tracks[chosen], 0) {
+            playing_index = Some(chosen);
+            redraw = true;
+        }
         while let Some(e) = ctx.next(&win) {
             let (entries, keys) = menu(player.playing, n > 0);
             if ctx.take(&e, &entries, &keys) {
@@ -1327,7 +1602,7 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
                         let (_, _, kind) = p.rows[p.chosen];
                         let row = p.row_text(p.chosen);
                         let mut to = Txt::new();
-                        if kind == ROW_PLAY {
+                        if kind == ROW_PLAY || kind == ROW_RADIO {
                             to.push(row);
                             reopen = Some(to);
                             break 'run;
@@ -1408,7 +1683,10 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
                         note.push(" ");
                         note.push(tracks[chosen].name());
                     } else {
-                        note.push(tr("Ovu pesmu ne mogu da pročitam.", "This track cannot be read.").as_str());
+                        playing_index = None;
+                        if !tracks[chosen].radio {
+                            note.push(tr("Ovu pesmu ne mogu da pročitam.", "This track cannot be read.").as_str());
+                        }
                     }
                 }
                 (_, b' ') => match playing_index {
@@ -1435,6 +1713,52 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
                     player.stop();
                     player.base = 0;
                     playing_index = None;
+                }
+                // Step 1347: the volume, the skin, the mini player.
+                (_, k @ (b'+' | b'=' | b'-')) => {
+                    let v = if k == b'-' { volume().saturating_sub(5) } else { (volume() + 5).min(100) };
+                    VOLUME.store(v, core::sync::atomic::Ordering::Relaxed);
+                    note = Txt::new();
+                    let _ = core::fmt::Write::write_fmt(
+                        &mut note,
+                        format_args!("{} {} %", tr("Jačina muzike:", "Music volume:").as_str(), v),
+                    );
+                }
+                (_, b'k' | b'K') => {
+                    let (word, name) = crate::looks::next_skin();
+                    crate::looks::keep("gramskin", word);
+                    skin_now.set(skin());
+                    note = Txt::new();
+                    note.push(tr("Koža:", "Skin:").as_str());
+                    note.push(" ");
+                    note.push(tr(name.0, name.1).as_str());
+                }
+                (_, b'm' | b'M') => {
+                    let off = crate::var_text("barmini").is_some_and(|t| t.trim().eq_ignore_ascii_case("off"));
+                    crate::looks::keep("barmini", if off { "on" } else { "off" });
+                    note = Txt::new();
+                    note.push(
+                        if off {
+                            tr("Mini plejer je na Traci.", "The mini player is on the Bar.")
+                        } else {
+                            tr(
+                                "Mini plejer je sklonjen sa Trake (M ga vraća).",
+                                "The mini player left the Bar (M brings it back).",
+                            )
+                        }
+                        .as_str(),
+                    );
+                }
+                (_, b'r' | b'R') => {
+                    // Step 1346: the radio; in it, the list anew.
+                    let mut to = Txt::new();
+                    to.push(crate::radio::PLACE);
+                    if folder.as_str() == crate::radio::PLACE {
+                        player.stop();
+                        crate::radio::again(shell);
+                    }
+                    reopen = Some(to);
+                    break 'run;
                 }
                 (_, b'o' | b'O') => pick = Some(Picker::open(shell, folder.as_str())),
                 (_, b'v' | b'V') => {
@@ -1474,7 +1798,19 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
             }
         }
         if player.playing {
-            if !player.feed() || player.at() >= playing_index.map_or(0, |i| tracks[i].ms) {
+            let more = player.feed();
+            if playing_index.is_some_and(|i| tracks[i].radio) {
+                if !more {
+                    player.stop();
+                    playing_index = None;
+                    note = Txt::new();
+                    note.push(
+                        tr("Stanica je stala; Enter je zove opet.", "The station stopped; Enter calls it again.")
+                            .as_str(),
+                    );
+                    redraw = true;
+                }
+            } else if !more || player.at() >= playing_index.map_or(0, |i| tracks[i].ms) {
                 // The end of the track: the next one, or stop after the last.
                 match playing_index {
                     Some(i) if i + 1 < n => {
@@ -1503,13 +1839,53 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
         if ctx.settle() {
             redraw = true;
         }
+        if let Some(why) = player.why.take() {
+            note = Txt::new();
+            note.push("Radio: ");
+            note.push(why.as_str());
+            redraw = true;
+        }
+        // The song's name, as the station says it, in the window and on
+        // the Bar.
+        if let Some(r) = player.radio.as_ref().filter(|r| !r.title.as_str().is_empty()) {
+            if r.title.as_str() != song.as_str() {
+                song = Txt::new();
+                song.push(r.title.as_str());
+                note = Txt::new();
+                note.push(song.as_str());
+                let mut both = Txt::new();
+                let own = r.name.as_str();
+                both.push(if own.is_empty() { tracks[playing_index.unwrap_or(chosen)].name() } else { own });
+                both.push(": ");
+                both.push(song.as_str());
+                named = playing_index;
+                tell_name(both.as_str());
+                redraw = true;
+            }
+        } else if !song.as_str().is_empty() {
+            song = Txt::new();
+        }
         if redraw {
+            if named != playing_index.or(Some(chosen)) {
+                named = playing_index.or(Some(chosen));
+                if let Some(t) = playing_index.and_then(|i| tracks.get(i)).filter(|_| player.playing) {
+                    // The next track started by itself: the line says so too.
+                    note = Txt::new();
+                    note.push(tr("Svira:", "Playing:").as_str());
+                    note.push(" ");
+                    note.push(t.name());
+                }
+                tell_name(tracks.get(named.unwrap_or(0)).map_or("", |t| t.name()));
+            }
+            tell_state(&player);
             if let Some(m) =
                 show(chosen, playing_index, &player, turn, note.as_str(), help, manual, (vis, pick.as_ref()))
             {
                 manual = Some(m);
             }
             if ctx.at.is_some() {
+                let s = skin_now.get();
+                let colors = Colors { page: s.panel, ink: s.ink, muted: s.muted, accent: s.accent, line: s.muted };
                 ctx.draw(&win, &menu(player.playing, n > 0).0, &colors);
                 let _ = win.drawn();
             }
@@ -1527,6 +1903,11 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
     let idx = playing_index.unwrap_or(chosen);
     player.stop();
     let _ = win.close();
+    neo_rt::tell_desk(neo_rt::LOOK_FX, 22, 0);
+    if volume() != kept_volume {
+        let mut d = [0u8; 20];
+        crate::looks::keep("soundboxvolume", crate::bridges::num(volume() as u64, &mut d));
+    }
     let mut line = Txt::new();
     match reopen.as_ref() {
         Some(to) => {
@@ -1540,8 +1921,8 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
         }
     }
     crate::setenv(line.as_str());
-    if let Some(to) = reopen {
-        return gramophone(shell, to.as_str());
+    if reopen.is_some() {
+        return reopen;
     }
     println!(
         "{} {} {}",
@@ -1549,6 +1930,7 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
         idx + 1,
         tr("(čuva se).", "(kept).").as_str()
     );
+    None
 }
 
 /// The folder above `at` ("DH0:Music/Rock/" -> "DH0:Music/"; a disk stays).
@@ -1564,7 +1946,7 @@ fn parent(at: &str) -> Txt {
 
 // --------------------------------------------------------------- manual, lesson
 
-const MANUAL: [Pair; 11] = [
+const MANUAL: [Pair; 14] = [
     ("Hi Fi Sound Box pušta muziku; režim Disk je CD plejer na stolu: disk koji se vrti, spisak pesama, dugmad.", "Hi Fi Sound Box plays music; Disc mode is the CD player on the desk: a spinning disc, the list of tracks, buttons."),
     ("Otvaranje: Neo meni › Programi › Hi Fi Sound Box, ili SOUNDBOX [<fascikla>]. Bez fascikle uzima DH0:Music/ ili fasciklu gde si stao.", "Opening: Neo menu › Programs › Hi Fi Sound Box, or SOUNDBOX [<folder>]. Without a folder it takes DH0:Music/ or the folder where you stopped."),
     ("Pesme su WAV i MP3 fajlovi fascikle, po imenu; levo je displej Hi-Fi linije (u izgledu Korenje gramofon sa pločom), desno spisak sa dužinama.", "The tracks are the folder's WAV and MP3 files, by name; on the left the Hi-Fi line's display (in the Roots look the turntable), on the right the list with lengths."),
@@ -1575,6 +1957,9 @@ const MANUAL: [Pair; 11] = [
     ("Miš: klik na pesmu je bira; dugmad dole rade isto što i tasteri.", "The mouse: a click on a track chooses it; the buttons below do what the keys do."),
     ("Esc pamti fasciklu, pesmu i sekund; sledeći put Enter nastavlja odatle (knjige, duži miksevi).", "Esc keeps the folder, the track and the second; next time Enter goes on from there (books, long mixes)."),
     ("Koža: SOUNDBOX SKIN HIFI, WOOD (gramofon), PLATINUM, CDTV, CD32 ili 3DO; LOOK prati izgled.", "The skin: SOUNDBOX SKIN HIFI, WOOD (turntable), PLATINUM, CDTV, CD32 or 3DO; LOOK follows the look."),
+    ("Mini plejer na Traci: dok je Hi Fi Sound Box otvoren, i kad je prozor na Traci. Prethodna, pauza, sledeća, stubići zvuka i ime pesme; točkić menja jačinu muzike, klik na ime otvara prozor, desni klik menja kožu. SOUNDBOX MINI ON|OFF, M u prozoru, Podešavanja › Meniji.", "The mini player on the Bar: while Hi Fi Sound Box is open, also with its window on the Bar. Previous, pause, next, the sound as bars and the track's name; the wheel sets the music's volume, a click on the name opens the window, a right click changes the skin. SOUNDBOX MINI ON|OFF, M in the window, Prefs › Menus."),
+    ("Radio: taster R, Programi › Hi Fi Sound Box › Radio, ili RADIO. Prvi put Neo pita otvoreni katalog radio-browser.info za srpske stanice (šalje samo zemlju ili reč koju tražiš) i spisak čuva u DH0:radio/. Enter pušta; ime pesme je dole i na Traci. Opet R: novi spisak.", "The radio: the R key, Programs › Hi Fi Sound Box › Radio, or RADIO. The first time Neo asks the open directory radio-browser.info for Serbian stations (it sends only the country or the word you look for) and keeps the list in DH0:radio/. Enter plays; the song's name is below and on the Bar. R again: a new list."),
+    ("Još stanica: RADIO LIST bih, RADIO GENRE narodna, RADIO FIND <reč>; svoja stanica: RADIO ADD http://… <ime> (DH0:radio/mine.m3u). Sviraju MP3 stanice preko http; https i AAC Neo još ne ume i kaže to. Radio se ne snima.", "More stations: RADIO LIST bih, RADIO GENRE jazz, RADIO FIND <word>; your own: RADIO ADD http://… <name> (DH0:radio/mine.m3u). MP3 stations over http play; https and AAC Neo cannot do yet, and says so. The radio is not recorded."),
     ("Ispod: WAV bilo koje brzine i 8 do 32 bita i MP3 (MPEG-1 i 2, Layer III, CBR i VBR) mešaju se u 24 kHz za zvučnu kartu (neo-wave.library, MP3 dekoder nanomp3, port minimp3-a); FLAC, Ogg i CD kasnije.", "Underneath: WAV of any rate and 8 to 32 bits and MP3 (MPEG-1 and 2, Layer III, CBR and VBR) are mixed to 24 kHz for the sound card (neo-wave.library, the MP3 decoder nanomp3, a port of minimp3); FLAC, Ogg and the CD later."),
 ];
 
@@ -1585,11 +1970,31 @@ pub(crate) const LESSON: [Pair; 4] = [
     ("4/4: Esc zatvara i pamti mesto. Otvori opet: Enter nastavlja tamo gde si stao.", "4/4: Esc closes and keeps the place. Open it again: Enter goes on where you stopped."),
 ];
 
+const RADIO_LESSON: [Pair; 4] = [
+    (
+        "1/4: Proveri mrežu: NET. Pa otkucaj RADIO, ili Programi › Hi Fi Sound Box › Radio.",
+        "1/4: Check the network: NET. Then type RADIO, or Programs › Hi Fi Sound Box › Radio.",
+    ),
+    (
+        "2/4: Izaberi stanicu strelicom i pritisni Enter. Pesma piše dole, uživo umesto dužine.",
+        "2/4: Choose a station with the arrow and press Enter. The song is written below, live in place of the length.",
+    ),
+    (
+        "3/4: Klikni ime na Traci: prozor nestaje, radio svira dalje. Točkić menja jačinu.",
+        "3/4: Click the name on the Bar: the window goes, the radio plays on. The wheel sets the volume.",
+    ),
+    (
+        "4/4: Nađi još: RADIO FIND <reč>, pa RADIO PLAY 1. Svoju dodaj sa RADIO ADD http://… <ime>.",
+        "4/4: Find more: RADIO FIND <word>, then RADIO PLAY 1. Add your own with RADIO ADD http://… <name>.",
+    ),
+];
+
 pub(crate) const CHAPTER: crate::manview::Chapter = crate::manview::Chapter {
     title: ("Hi Fi Sound Box · priručnik (F2)", "Hi Fi Sound Box · manual (F2)"),
     sections: &[
         (("Vodič za korisnika", "User guide"), &MANUAL),
         (("Lekcija: prvi disk", "Lesson: a first disc"), &LESSON),
+        (("Lekcija: radio", "Lesson: the radio"), &RADIO_LESSON),
     ],
 };
 
@@ -1609,7 +2014,7 @@ pub fn manual() {
 
 pub fn learn() {
     println!("{}", tr("Lekcija: prvi disk.", "Lesson: a first disc."));
-    for p in LESSON.iter() {
+    for p in LESSON.iter().chain(&RADIO_LESSON) {
         println!("  {}", tr(p.0, p.1).as_str());
     }
     println!(

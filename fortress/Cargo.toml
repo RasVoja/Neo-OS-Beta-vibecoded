@@ -14,4 +14,5 @@ bench = false
 neo-keys = { path = "../user/neo-keys" }
 neo-ring = { path = "../user/neo-ring" }
 neo-sound = { path = "../user/neo-sound" }
+neo-net = { path = "../user/neo-net" }
 neo-zip = { path = "../user/neo-zip" }

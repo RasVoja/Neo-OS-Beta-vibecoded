@@ -7,6 +7,7 @@ name = "fortress"
 version = "0.1.0"
 dependencies = [
  "neo-keys",
+ "neo-net",
  "neo-ring",
  "neo-sound",
  "neo-zip",
@@ -15,6 +16,10 @@ dependencies = [
 [[package]]
 name = "neo-keys"
 version = "0.0.1"
+
+[[package]]
+name = "neo-net"
+version = "0.1.0"
 
 [[package]]
 name = "neo-ring"

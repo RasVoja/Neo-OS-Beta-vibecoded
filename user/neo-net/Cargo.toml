@@ -1,0 +1,9 @@
+[package]
+name = "neo-net"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-net.library (step 1346): one small TCP client connection, HTTP answers and internet radio streams (ICY names and titles), and the station list of radio-browser.info"
+
+[lib]
+bench = false

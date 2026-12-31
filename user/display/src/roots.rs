@@ -297,7 +297,11 @@ pub fn at() -> Rect {
     let (cx, cy) = (cx - cdx, cy - cdy);
     let (ox, oy) = super::tile_off(3);
     let under = cy + ch + 16;
-    let (x, y) = if under + GH <= super::desk_h() - 50 && cx > GW { (cx + cw - GW, under) } else { (8, 8) };
+    let (x, y) = if under + GH <= super::desk_h() - 50 && cx > GW {
+        (cx + cw - GW, under)
+    } else {
+        (100, super::desk_top() + 8)
+    };
     (x + ox, y + oy, GW, GH)
 }
 /// What to draw again when it changes: the tile, its shadow and the

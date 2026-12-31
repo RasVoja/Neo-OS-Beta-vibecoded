@@ -1105,6 +1105,52 @@ sys.exit(0 if len(hz) > 5 and hz[-1] > 1.5 * hz[0] and hz[0] < 400 else 1)
 PY
 rm -f "$wav"
 fi
+# MINI PLAYER 1347 (round 89): the switch, kept.
+input='soundbox mini\rsoundbox mini off\rsoundbox mini\rsoundbox mini on\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "SOUNDBOX MINI 1347: exit status $status, expected 33"
+expect "^Mini player on the Bar: on. SOUNDBOX MINI ON|OFF"
+expect "^Mini player on the Bar: off. SOUNDBOX MINI ON|OFF"
+# RADIO 1346 (round 90): a station and a directory on this computer; the
+# list, a station of one's own, then five seconds heard without a hole.
+wav=$(mktemp --suffix=.wav)
+radiolog=$(mktemp)
+sock=$(mktemp -u)
+port=18093
+python3 scripts/radio-test-server.py docs/html/en/sound/Neo-theme.mp3 $port >"$radiolog" 2>&1 &
+station=$!
+# A disk of its own: later tests still need what the first one holds.
+kept=$(mktemp)
+cp "$rwdisk" "$kept"
+olddiskfile=$diskfile
+olddiskopt=$diskopt
+fresh_disk
+extra="-netdev user,id=n0 -device e1000,netdev=n0 -audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0 -monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "setenv radioserver 10.0.2.2:$port\\rradio list srb\\r{sleep 2}radio add http://10.0.2.2:$port/list Moja\\rradio stations\\rradio play moja\\r{sleep 9}{sendkey esc}{sleep 1}endcli\\r" &
+boot "neo.shell"
+kill $station
+extra=""
+[ "$status" -eq 33 ] || fail "RADIO 1346: exit status $status, expected 33"
+expect "^Stations: 2"
+expect "1 Moja"
+expect "2 Radio Proba, Beograd"
+expect "3 Čačak uživo"
+grep -q "asked /csv/stations/search.*countrycode=RS" "$radiolog" || fail "RADIO 1346: the directory was not asked for Serbia"
+python3 - "$wav" <<'PY' || fail "RADIO 1346: the station was not heard for five seconds without a hole"
+import struct, sys
+d = open(sys.argv[1], "rb").read()
+ch, rate = struct.unpack("<HI", d[22:28])
+s = struct.unpack("<%dh" % ((len(d) - 44) // 2), d[44:44 + (len(d) - 44) // 2 * 2])[::ch]
+n = rate // 10
+loud = "".join("x" if max(map(abs, s[a:a + n])) > 200 else "." for a in range(0, len(s) - n, n))
+print("radio, tenths of a second:", loud)
+sys.exit(0 if "x" * 50 in loud else 1)
+PY
+rm -f "$wav" "$radiolog"
+mv "$kept" "$rwdisk"
+diskfile=$olddiskfile
+diskopt=$olddiskopt
 # ICON SETS 1437 (round 83): every look has its own set; ICONS SET picks
 # one by hand, LOOK follows the look again.
 input='icons set geos\ricons sets\ricons set look\ricons set nema\rendcli\r'
@@ -1476,7 +1522,8 @@ assert r + g + b < 60, ("the desk is not the ICE black", r, g, b)
 ' || fail "a click on the look button did not switch to the ICE Look"
 rm -f "$lookdisk"
 # Steps 382 to 384: in the Roots look the Gramophone tile is on the desk
-# (palm-wood plinth at the top left) over the Roots backdrop (no Neo
+# (palm-wood plinth at the top left, beside the desk icons and under the
+# menu bar since round 89) over the Roots backdrop (no Neo
 # Silver blue-grey at the top of the desk). Step 143: the pointer is white
 # with a black edge in every look, also on the Roots sand.
 lookdisk=$(mktemp)
@@ -1515,7 +1562,7 @@ while len(px) < w * 310:
         run = (op & 63) + 1
     idx[(r * 3 + g * 5 + b * 7 + 255 * 11) % 64] = (r, g, b)
     px += [(r, g, b)] * run
-assert px[40 * w + 18] == (0x7A, 0x4E, 0x2D), ("no Gramophone plinth", px[40 * w + 18])
+assert px[65 * w + 110] == (0x7A, 0x4E, 0x2D), ("no Gramophone plinth", px[65 * w + 110])
 r, g, b = px[2 * w + w // 2]
 assert not (b > r and b > 0x40), ("the desk is not the Roots backdrop", r, g, b)
 assert px[301 * w + 401] == (0, 0, 0), ("the pointer has no black edge", px[301 * w + 401])

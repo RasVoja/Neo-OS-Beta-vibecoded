@@ -349,6 +349,13 @@ pub fn gramophone(arg: &str) {
     println!("SOUNDBOX SKIN <name>");
 }
 
+/// The skin after the one in use (step 1347), and its names.
+pub fn next_skin() -> (&'static str, (&'static str, &'static str)) {
+    let now = crate::var_text("gramskin").and_then(|t| skin_number(t.trim())).unwrap_or(0) as usize;
+    let (word, sr, en) = SKINS[(now + 1) % SKINS.len()];
+    (word, (sr, en))
+}
+
 /// ERA [<year>] (SR DOBA, step 440): the look of a year, or the list and
 /// the time machine page.
 pub fn era(arg: &str) {

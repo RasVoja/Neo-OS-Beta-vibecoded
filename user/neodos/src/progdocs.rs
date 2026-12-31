@@ -291,7 +291,7 @@ pub const PAGES: [Page; 15] = [
         ),
     },
     Page {
-        keys: &["soundbox", "gramophone", "gramofon"],
+        keys: &["soundbox", "gramophone", "gramofon", "radio"],
         name: ("Hi Fi Sound Box · Disk", "Hi Fi Sound Box · Disc"),
         what: (
             "CD plejer na stolu: disk koji se vrti, spisak pesama, velika dugmad; pamti gde si stao.",
@@ -307,8 +307,8 @@ pub const PAGES: [Page; 15] = [
             ("Esc pamti mesto; sledeći put Enter nastavlja.", "Esc keeps the place; next time Enter goes on."),
         ],
         keys_help: (
-            "Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik, O fascikla, V vizuelizator; SOUNDBOX SKIN; PRIRUCNIK SOUNDBOX, UCI SOUNDBOX.",
-            "Up, down, Enter, Space, N, P, S, left, right (5 s), the mouse; F1 help, F2 manual, O folder, V visualiser; SOUNDBOX SKIN; MANUAL SOUNDBOX, LEARN SOUNDBOX.",
+            "Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik, O fascikla, V vizuelizator, R radio; SOUNDBOX SKIN; PRIRUCNIK SOUNDBOX, UCI SOUNDBOX.",
+            "Up, down, Enter, Space, N, P, S, left, right (5 s), the mouse; F1 help, F2 manual, O folder, V visualiser, R radio; SOUNDBOX SKIN; MANUAL SOUNDBOX, LEARN SOUNDBOX.",
         ),
     },
     Page {

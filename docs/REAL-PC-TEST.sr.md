@@ -605,6 +605,41 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fo. Radio u Hi Fi Sound Box-u (31. decembar 2026, runda 90)
+
+Oko 10 minuta, sa uključenim LAN kablom (`NET` pokazuje adresu). Spisak dolazi sa radio-browser.info; Neo mu šalje samo zemlju ili reč koju tražiš. Do sada je probano samo sa probnom stanicom u virtuelnoj mašini, pa su prave stanice ovde prvi put.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Neo meni › Programi › Hi Fi Sound Box › *Radio · srpske stanice* (ili `RADIO`) | *Tražim srpske stanice…*, pa prozor sa imenima i *uživo* umesto dužine; slika spiska, molim |
+| 2 | Enter na stanici | svira za nekoliko sekundi, stubići i VU se kreću, ime pesme piše dole (ako ga stanica šalje) |
+| 3 | Pusti da svira 10 minuta | bez rupa i skokova; zapiši stanicu ako ih ima |
+| 4 | Razmak, sačekaj, Razmak | tišina, pa opet stanica, uživo |
+| 5 | Klik na ime na Traci | prozor ide na Traku, radio svira dalje; ime pesme klizi tamo |
+| 6 | Probaj sve stanice sa spiska | svaka svira, ili rečenica dole kaže zašto ne (https, AAC, ne odgovara); zapiši koje ne sviraju |
+| 7 | `RADIO LIST bih`, `RADIO GENRE narodna`, `RADIO FIND beograd` | svaki put nov spisak; `RADIO PLAY 1` pušta prvu |
+| 8 | `RADIO ADD http://… Moja stanica` sa adresom koju znaš, pa `RADIO STATIONS` | tvoja stanica stoji prva i ostaje posle restarta |
+| 9 | R u prozoru, desetak puta | svaki put opet spisak, ništa ne pada |
+| 10 | Izvuci LAN kabl dok svira, pa ga vrati | *Stanica je stala* posle nekog vremena, sto radi; Enter je zove opet |
+
+Isto kao lista: 1) otvori; 2) pusti; 3) 10 minuta; 4) pauza; 5) Traka; 6) sve stanice; 7) drugi spiskovi; 8) svoja; 9) R; 10) kabl.
+
+## 4fn. Mini plejer na Traci (31. decembar 2026, runda 89)
+
+Oko 5 minuta, sa nekoliko MP3 ili WAV fajlova u `DH0:Music/` (ili `SAMPLES MAKE`, pa `SOUNDBOX SAMPLES:`).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Neo meni › Programi › Hi Fi Sound Box, Enter na pesmi | pored dugmeta Brzog panela: prethodna, pauza, sledeća, mali pokretni stubići i ime pesme; dugačko ime klizi |
+| 2 | Klikni pauzu, nastavak, sledeću, prethodnu na Traci | muzika to uradi odmah |
+| 3 | Klikni ime | prozor ide na Traku, muzika svira dalje; opet: prozor se vraća |
+| 4 | Okreći točkić iznad mini plejera | muzika je glasnija i tiša (*Jačina muzike* u prozoru); ostali zvuci ostaju isti |
+| 5 | Desni klik na njega | sledeća koža prozora |
+| 6 | Podešavanja › Meniji › *Mini plejer na Traci* isključi, pa uključi (ili M u prozoru) | nestaje, vraća se obično dugme prozora; pa se opet pojavi |
+| 7 | Esc u prozoru | mini plejer nestaje |
+
+Isto kao lista: 1) vidi se; 2) dugmad; 3) ime; 4) točkić; 5) koža; 6) isključi i uključi; 7) zatvoreno.
+
 ## 4fm. Tiha zvučna podloga i stanje kao zvuk (31. decembar 2026, runda 88)
 
 Oko 8 minuta, sa uključenim zvučnicima (line out). Sve je isključeno dok ga ne uključiš.
