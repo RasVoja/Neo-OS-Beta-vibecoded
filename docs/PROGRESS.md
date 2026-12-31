@@ -4440,6 +4440,47 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 110 of 31 December 2026: Arena 22, new droids and weapons (1639, 1640)
+
+The owner after S-188: *more opponents and weapons*.
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1639 | four more droids: the *Wasp* (a swarm of five), the *Tortoise* (a shield in front), the *Mole* (out of the floor, cracks show where), the *Spider* (walks the walls, throws mines); a card the first time you see each; each with its shape, colour, sounds and place on the radar | `ARENA22 DROIDS FEW\|USUAL\|MANY\|<name> ON\|OFF` (`DROIDI MALO\|OBICNO\|MNOGO\|<ime> DA\|NE`), Prefs › Devices |
+| 1640 | *Scatter* after round 1, *Homing rockets* and the *Beam* after round 2; the wheel or 1 to 5 changes them, five places over the cockpit show what you have; T on the upgrade screen gives five seconds with the new one | `ARENA22 WEAPON CHANGE WHEEL\|NUMBERS\|BOTH`, `ORDER NUMBER\|REACH`, `SWAP ON\|OFF`, `RIGHT <name>` (`ORUZJE MENJANJE\|RED\|ZAMENA\|DESNI`), Prefs › Devices |
+
+- Differences from the plan: the Spider walks on the arena's three high walls, not yet on pillars (they come with 1641); the Loader card loads shells and rockets faster and marks sooner, so no separate cards for them; the order of the wheel is one of two, by number or by reach.
+- 50 sounds now (29 before): each new droid and weapon brings its own.
+- Fixed on the way: a droid pushed by another could stand a little outside the wall; when a round ended while the player was still firing, the click could land in another window and the keys went with it (the game now lets the mouse go half a second later, and a pointer outside its window waits in its middle); Prefs pages with many rows ran out of the window (Look, Sound, User, Devices) and are now in parts, `< 1 / 3 >`, also with the wheel.
+- Checked: 32 tests of the rules, 60 rounds of each kind played by the demo's driver on both levels, and Arena 22 in QEMU at 160 to 180 frames a second there. How hard it feels, and how it looks and sounds on the WRX80, only a person can say (REAL-PC-TEST 4gj).
+- About 640 h (4 person-months). Running total about 344.1 person-months, 6.43 % of 5 350.
+
+## Round 109 of 31 December 2026: Arena 22, the upgrade screen and the sounds (1644, 1645)
+
+The owner after S-188: *the upgrade screen should stay longer, not only until a click*, and *better sound*.
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1644 | after a round the screen waits as long as you like; a click or a key marks a card, only *Next round* or Enter takes it; three cards of twelve, each with a picture, a line and the change in numbers; R draws again once a day | `ARENA22 UPGRADE [ONE\|SAME\|ALL]` (`NADOGRADNJA JEDNA\|ISTE\|SVE`), Prefs › Devices; what each robot had the last time is in `ENVARC:arena22build` |
+| 1645 | 29 sounds in place of 8: every droid its engine, a warning half a second before it fires, its own shot and fall; glass, stone, sheet metal and lamps break each in their own way; C shows the names and sides on the screen | `GAMESOUND DROIDS\|WEAPONS\|WORLD\|SIGNS 0-100`, `MODERN\|RETRO`, `ONSCREEN ON\|OFF\|AUTO`, `LIST`, `PLAY <name>`; kept in `ENVARC:gamemix`; Prefs › User |
+
+- Differences from the plan: *Faster rocket lock* and *Ammo* need the weapons of step 1640, so today their places hold the *Jammer* and the *Loader*; the try-out of the new weapon comes with 1640 too. The Mole and the other new droids get their sounds with 1639.
+- Fixed on the way: the *round won* sound ended with a click; every sound now fades out in 10 ms.
+- Checked: 23 tests of the rules and 7 of the sounds; in QEMU the recorded sound of a round has the engines and no jump that would be heard as a click. Not yet heard by a person (REAL-PC-TEST 4gi).
+- About 400 h (2.5 person-months). Running total about 340.1 person-months, 6.36 % of 5 350.
+
+## Round 108 of 31 December 2026: the Arc's display engine, first part (1260)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| A try of flips | Screen › *Picture without tearing: the try, 5 seconds*: a white bar crosses the desk, first drawn as today, then with two whole pictures in turn; Neo says whether it works | `GFX FLIP`, `GFX FLIP GO`: the refresh, pictures a second, the longest wait, the line buffer's parts |
+
+- New crate `neo-xe` (no heap, the card behind a trait): it reads what the plane shows and refuses anything it does not know, finds room for a second picture in card memory and in the card's page table, writes the entries, flips at the frame's start and puts all of it back. The only register written is the plane's place.
+- Four host tests on a pretend card: 100 flips at 144 Hz, one a frame; seven refusals; the room keeps away from what is used; a card that does not answer. In QEMU there is no Arc card, so only the refusal runs there. **Not tried on a real card yet** (REAL-PC-TEST 4gh); the desk uses flips only after that answer.
+- Sources: Intel's programmer's manuals, volume 12, and the MIT-licensed register lists of Linux's Intel display driver.
+- Left of 1260: the desk itself on flips, the pointer drawn by the card, a faster refresh (the display's clock), a second output.
+- About 100 h (0.6 person-months). Running total about 337.6 person-months, 6.31 % of 5 350.
+
 ## Round 107 of 31 December 2026: what the owner found in S-188
 
 | What he saw | Why | Now |
@@ -4450,7 +4491,7 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 
 - The Drawer draws `.docx`, `.odt` and `.doc` as pages, and shows the chosen file's whole name at the bottom.
 - Tried in QEMU: a FAT32 stick with Serbian names, a long name, a damaged and an old document; OVMF opens its setup after `RESTART BIOS`. Not tried on a real PC (REAL-PC-TEST 4gg).
-- Arena 22 wishes from the same test are steps 1639 to 1641 (3 pm).
+- Arena 22 wishes from the same test are steps 1639 to 1646 (PR 412, 10 pm of it in 1.0).
 - USB: an event from the controller could be read half old and half new when it was written at that very moment, and the transfer was then waited for 20 seconds (*the stick did not answer*); seen once in an automatic test, found in the machine code. The driver now looks at the mark first and reads the rest after it. The link between two laps of a ring also carries the chain bit, as xHCI asks. A block that got no proper answer is asked for once more, and COPY no longer says *bad file name* when it was the disk that failed.
 - About 40 hours; **337.0 pm of 5 350, 6.30 %**.
 

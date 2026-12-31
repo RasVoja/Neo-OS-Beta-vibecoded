@@ -10,6 +10,7 @@ dependencies = [
  "neo-net",
  "neo-ring",
  "neo-sound",
+ "neo-xe",
  "neo-zip",
 ]
 
@@ -27,6 +28,10 @@ version = "0.0.1"
 
 [[package]]
 name = "neo-sound"
+version = "0.1.0"
+
+[[package]]
+name = "neo-xe"
 version = "0.1.0"
 
 [[package]]

@@ -630,6 +630,59 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gj. Arena 22: four new droids and three new weapons (31 December 2026, round 110)
+
+About 15 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `ARENA22`, round 1 | a swarm of small green *Wasps* beside the Bumblebees; a card says who they are the first time |
+| 2 | Win it, look at the top of the upgrade screen | *New: Scatter*; T gives five seconds with it against three droids that stand still, then the cards are back as they were |
+| 3 | Round 2: shoot the *Tortoise* from the front, then drive round it | the shield turns the shots with a clear ring; from behind it falls after three hits |
+| 4 | Wait where the floor cracks, then another time drive off | the *Mole* comes up there and throws you; the second time it misses |
+| 5 | Round 3: look at the walls | *Spiders* walk on them and throw mines; a mine blinks and beeps, and bursts when shot |
+| 6 | The mouse wheel, then 1 to 5 | the weapon changes; its name and place light up over the cockpit |
+| 7 | 4, hold the button on several droids, let go | red brackets on up to three; the rockets fly to them, also to a Tortoise from the front |
+| 8 | 5, hold it on an Ironclad, and through the glass by the river | a steady beam; it heats fast and stops; the glass stays whole |
+| 9 | Prefs › Devices › *Arena 22*: how many droids, one kind off, the right button | the next round is so |
+| 10 | Win a round while still firing and moving the mouse | the upgrade screen waits; keys and mouse work in it at once |
+| 11 | Prefs › Look, Sound, User: the wheel or the buttons *< 1 / 3 >* | every row fits in the window, part by part |
+
+Please write for each new droid and weapon: too easy, right or too hard.
+
+## 4gi. Arena 22: the upgrade screen waits, and every droid has its sound (31 December 2026, round 109)
+
+About 10 minutes. Tried so far only in tests and in QEMU, where sound can be measured but not judged by ear. **Write down your BitLocker recovery key before testing.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `ARENA22`, win round 1 while holding the fire button | the upgrade screen stays; nothing is chosen by itself |
+| 2 | Click a card, then another | a click only marks; name, what it does, the change in numbers, Dijana's tip below |
+| 3 | R once, then R again | three other cards; the second time it says *used today* |
+| 4 | *Next round* or Enter | round 2 begins; at the next screen *Your robot* shows what you took |
+| 5 | `ARENA22 UPGRADE ALL`, play again | all twelve cards; arrows, 1 to 9 or a click mark |
+| 6 | Listen in round 2 and 3 | the Bumblebee buzzes, the Hornet's blades beat, the Ironclad rumbles, each from its side; three beeps before a rocket, a rising hum before the Ironclad fires |
+| 7 | Break glass, a barrier, a container, a lamp | four different sounds |
+| 8 | C in a round | *Sound on screen*: the name and an arrow to the side it comes from |
+| 9 | `GAMESOUND RETRO`, `GAMESOUND PLAY LOCK`, then `GAMESOUND MODERN` | the same sound as from an old chip, then clean |
+| 10 | Prefs › User › *Games: droids* and the three below | each slider changes only its group |
+
+Please write which sound is too loud, too quiet or unpleasant: that is what a test cannot tell.
+
+## 4gh. The Arc B580 shows whole pictures: the first try (31 December 2026, round 108)
+
+About 3 minutes, on the PC with the Arc B580. Tried only on a pretend card in tests so far, so **save your work first**. **Write down your BitLocker recovery key before testing.** Neo puts the card back by itself after five seconds; if the picture is not right after that, hold Shift+Alt+Alt for two seconds, and if that does not help, the Reset button.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `GFX MODE` | the pipe, the size and the measured Hz (photo) |
+| 2 | `GFX FLIP` | what the try does; nothing happens yet |
+| 3 | `GFX FLIP GO`, watch the white bar | 2 seconds it may break into steps, then 3 seconds with straight edges; the desk is back; photo of all the lines |
+| 4 | Once more | the same |
+| 5 | Move windows, play Arena 22 for a minute | everything as before |
+
+If it says *Neo did not touch the card*, the reason stands there: a photo is all that is needed.
+
 ## 4gg. The BIOS from the menu, and Word documents from a stick (31 December 2026, round 107)
 
 About 5 minutes. What you reported about S-188. Tried only in a virtual machine so far. **Write down your BitLocker recovery key before testing.**

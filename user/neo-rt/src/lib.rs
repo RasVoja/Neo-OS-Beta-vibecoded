@@ -523,6 +523,9 @@ pub const HW_CAMERA: u64 = 61;
 /// Bluetooth (step 627): `l` the service's state, `q <words>` words for it;
 /// the service itself sends and reads packets (see `usbblue.rs`).
 pub const HW_BLUETOOTH: u64 = 62;
+/// GFX FLIP (step 1260): a try of picture flips on an Intel Arc card, as
+/// records (`fortress/src/xe.rs`).
+pub const HW_GFX_FLIP: u64 = 63;
 
 /// `which` for `hardware`: a moment (step 1468, `neo-sound.library`): 16-bit
 /// mono samples at 24 kHz, one second at most, mixed into whatever plays
@@ -717,6 +720,11 @@ pub fn focus_keys(focus: Handle, port: Option<Handle>) -> Result<(), Error> {
 /// (step 1632; the display service's call).
 pub fn hold_keys(focus: Handle, port: Handle, on: bool) -> Result<(), Error> {
     check(unsafe { syscall(25, focus, port, if on { 1 } else { 2 }, 0) }).map(|_| ())
+}
+/// Holds them, and puts the pointer at a place (in the screen's pixels),
+/// where it shows again after the hold.
+pub fn hold_keys_at(focus: Handle, port: Handle, x: u16, y: u16) -> Result<(), Error> {
+    check(unsafe { syscall(25, focus, port, 1 | (x as u64) << 16 | (y as u64) << 32, 0) }).map(|_| ())
 }
 
 /// The keyboard layout (0 US, 1 Serbian Latin, 2 Serbian Cyrillic), shared

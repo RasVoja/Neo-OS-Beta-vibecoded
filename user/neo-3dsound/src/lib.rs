@@ -22,8 +22,8 @@
 //! `hardware` call 49: stereo, it replaces what was playing and does not
 //! wait); the tails of the older sounds are in it, so nothing is cut off.
 //!
-//! The sounds of Neo games are made here from a few lines of numbers
-//! (square, triangle, noise, a sweep and a fall), so they cost no disk
+//! The sounds of Neo games are made here (`sfx.rs`) from a few lines of
+//! numbers (square, triangle, noise, a sweep and a fall), so they cost no disk
 //! space and sound the same on every computer.
 //!
 //! No allocation, no floating point. Library-shaped (option C): a static
@@ -36,14 +36,18 @@
 
 #![no_std]
 
-pub const VERSION: &str = "0.1";
+mod sfx;
+use sfx::Osc;
+pub use sfx::{Group, Sfx};
+
+pub const VERSION: &str = "0.2";
 
 /// Samples a second, the same as Neo's sound clips (`neo-wave`).
 pub const RATE: u32 = 24_000;
 /// The most frames sent at once (0.9 s; the system's buffer holds 1 s).
 pub const MAX_FRAMES: usize = RATE as usize * 9 / 10;
 /// Sounds at once.
-pub const VOICES: usize = 16;
+pub const VOICES: usize = 24;
 /// The far ear's delay at most, in samples (0.625 ms at 24 kHz).
 pub const ITD_MAX: usize = 15;
 
@@ -100,64 +104,6 @@ impl Place {
     }
 }
 
-/// The sounds of Neo games.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Sfx {
-    /// Your shot: a quick falling zap.
-    Zap,
-    /// A drone's shot: lower and slower.
-    EnemyZap,
-    /// Something hit: a short low knock.
-    Thud,
-    /// Something broke: glass and metal.
-    Crash,
-    /// A drone went down: a soft low boom.
-    Boom,
-    /// You were hit: a buzz that wobbles.
-    Hurt,
-    /// A round won: four notes up.
-    Win,
-    /// An award: two bright notes (A, then E, like Neo's chime).
-    Award,
-}
-
-impl Sfx {
-    pub const ALL: [Sfx; 8] =
-        [Sfx::Zap, Sfx::EnemyZap, Sfx::Thud, Sfx::Crash, Sfx::Boom, Sfx::Hurt, Sfx::Win, Sfx::Award];
-
-    /// How long, in samples.
-    pub const fn samples(self) -> usize {
-        let ms = match self {
-            Sfx::Zap => 120,
-            Sfx::EnemyZap => 150,
-            Sfx::Thud => 110,
-            Sfx::Crash => 380,
-            Sfx::Boom => 620,
-            Sfx::Hurt => 220,
-            Sfx::Win => 480,
-            Sfx::Award => 320,
-        };
-        RATE as usize * ms / 1000
-    }
-
-    pub fn word(self) -> &'static str {
-        match self {
-            Sfx::Zap => "zap",
-            Sfx::EnemyZap => "enemyzap",
-            Sfx::Thud => "thud",
-            Sfx::Crash => "crash",
-            Sfx::Boom => "boom",
-            Sfx::Hurt => "hurt",
-            Sfx::Win => "win",
-            Sfx::Award => "award",
-        }
-    }
-
-    pub fn parse(w: &str) -> Option<Sfx> {
-        Sfx::ALL.into_iter().find(|s| s.word().eq_ignore_ascii_case(w))
-    }
-}
-
 /// A turn is 65536; a triangle wave from -1024 to 1024.
 const fn tri(ph: u32) -> i32 {
     let p = (ph & 0xFFFF) as i32;
@@ -188,74 +134,31 @@ struct Voice {
     at: Place,
     /// Samples played so far.
     age: usize,
-    ph: u32,
-    rng: u32,
-    lp: i32,
+    osc: Osc,
+    /// The sample held in the Retro sound.
+    held: i32,
 }
 
 impl Voice {
     /// The next sample of the sound alone, about -8000 to 8000.
-    fn next(&mut self) -> i32 {
-        let n = self.sfx.samples();
+    fn next(&mut self, retro: bool) -> i32 {
         let i = self.age;
         self.age += 1;
-        if i >= n {
+        if i >= self.sfx.samples() {
             return 0;
         }
-        // How far into the sound, 0 to 1024; the fall to silence.
-        let t = (i * 1024 / n) as i32;
-        let fall = 1024 - t;
-        // Ten samples of fade in, so no sound clicks.
-        let rise = (i as i32 * 100).min(1024);
-        self.rng ^= self.rng << 13;
-        self.rng ^= self.rng >> 17;
-        self.rng ^= self.rng << 5;
-        let noise = (self.rng & 0x7FF) as i32 - 1024;
-        let v = match self.sfx {
-            Sfx::Zap => {
-                self.ph = self.ph.wrapping_add(step(1500 - (1100 * t as u32) / 1024));
-                square(self.ph) * fall / 1024 * 5
-            }
-            Sfx::EnemyZap => {
-                self.ph = self.ph.wrapping_add(step(720 - (460 * t as u32) / 1024));
-                (square(self.ph) + tri(self.ph)) / 2 * fall / 1024 * 5
-            }
-            Sfx::Thud => {
-                self.ph = self.ph.wrapping_add(step(130 - (70 * t as u32) / 1024));
-                let n = if i < 240 { noise / 2 } else { 0 };
-                (tri(self.ph) + n) * fall / 1024 * 7
-            }
-            Sfx::Crash => {
-                // Noise, a little dulled, falling fast.
-                self.lp += (noise - self.lp) * 3 / 4;
-                self.lp * fall / 1024 * fall / 1024 * 7
-            }
-            Sfx::Boom => {
-                self.lp += (noise - self.lp) / 6;
-                self.ph = self.ph.wrapping_add(step(55));
-                (self.lp * 3 + tri(self.ph)) * fall / 1024 * fall / 1024 * 3
-            }
-            Sfx::Hurt => {
-                let wob = if (i / 600) % 2 == 0 { 180 } else { 150 };
-                self.ph = self.ph.wrapping_add(step(wob));
-                square(self.ph) * fall / 1024 * 4
-            }
-            Sfx::Win => {
-                // C, E, G, then the high C.
-                const NOTES: [u32; 4] = [523, 659, 784, 1047];
-                let k = (i * 4 / n).min(3);
-                self.ph = self.ph.wrapping_add(step(NOTES[k]));
-                let inside = (i % (n / 4)) as i32 * 1024 / (n / 4) as i32;
-                tri(self.ph) * (1024 - inside / 2) / 1024 * 6
-            }
-            Sfx::Award => {
-                let hz = if i < n / 2 { 880 } else { 1319 };
-                self.ph = self.ph.wrapping_add(step(hz));
-                let inside = (i % (n / 2)) as i32 * 1024 / (n / 2) as i32;
-                tri(self.ph) * (1024 - inside * 3 / 4) / 1024 * 6
-            }
-        };
-        v * rise / 1024
+        // Ten samples of fade in and 10 ms of fade out, so no sound clicks.
+        let left = (self.sfx.samples() - i) as i32;
+        let rise = (i as i32 * 100).min(left * 4).min(1024);
+        let v = sfx::sample(self.sfx, i, &mut self.osc) * rise / 1024;
+        if !retro {
+            return v;
+        }
+        // An old sound chip: 8000 samples a second in 32 steps.
+        if i % 3 == 0 {
+            self.held = (v + 256).div_euclid(512) * 512;
+        }
+        self.held
     }
 
     fn done(&self) -> bool {
@@ -312,6 +215,10 @@ pub struct Mixer {
     pub volume: u8,
     /// Inside this distance nothing gets quieter.
     pub near: i32,
+    /// How loud each `Group` is, 0 to 100.
+    pub groups: [u8; 4],
+    /// The Retro sound: as from an old sound chip (step 1645).
+    pub retro: bool,
     seed: u32,
 }
 
@@ -324,6 +231,8 @@ impl Mixer {
             out,
             volume: volume.min(100),
             near: 256,
+            groups: [100; 4],
+            retro: false,
             seed: 0x2126_0001,
         }
     }
@@ -373,11 +282,12 @@ impl Mixer {
     /// Starts a sound; false when sound is off. When every voice is busy
     /// the oldest one gives way.
     pub fn play(&mut self, sfx: Sfx, at: Place) -> bool {
-        if self.out == Out::Off || self.volume == 0 {
+        if self.out == Out::Off || self.volume == 0 || self.groups[sfx.group() as usize] == 0 {
             return false;
         }
         self.seed = self.seed.wrapping_mul(1_103_515_245).wrapping_add(12_345);
-        let v = Voice { sfx, at, age: 0, ph: 0, rng: self.seed | 1, lp: 0 };
+        let osc = Osc { rng: self.seed | 1, ..Osc::default() };
+        let v = Voice { sfx, at, age: 0, osc, held: 0 };
         let slot = match self.voices.iter().position(|v| v.is_none()) {
             Some(k) => k,
             None => {
@@ -432,16 +342,17 @@ impl Mixer {
             let skip = v.age;
             v.age = 0;
             for _ in 0..skip {
-                v.next();
+                v.next(self.retro);
             }
             let e = self.ears(v.at);
+            let loud = self.groups[v.sfx.group() as usize].min(100) as i32;
             let (dl, dr) = if e.delay > 0 { (e.delay as usize, 0) } else { (0, (-e.delay) as usize) };
             let mut lp = 0i32;
             for i in 0..frames {
                 if v.done() {
                     break;
                 }
-                let s = v.next();
+                let s = v.next(self.retro) * loud / 100;
                 // The far ear's dull copy (one-pole low-pass).
                 lp += (s - lp) * e.dull / 1024;
                 let (sl, sr) = if e.delay > 0 {
@@ -569,9 +480,42 @@ mod tests {
             let peak = buf[..2 * n].iter().map(|v| v.unsigned_abs()).max().unwrap_or(0);
             assert!(peak > 1500, "{s:?} peak {peak}");
             assert_eq!(Sfx::parse(s.word()), Some(s));
+            // No click at the end, and none too loud.
+            assert!(peak < 14_000, "{s:?} peak {peak}");
+            let last = buf[2 * (n - ITD_MAX) - 2].unsigned_abs();
+            assert!(last < 700, "{s:?} ends at {last}");
         }
         assert_eq!(Out::parse("slusalice"), Some(Out::Headphones));
         assert_eq!(Out::parse("OFF"), Some(Out::Off));
+    }
+
+    #[test]
+    fn every_sound_is_its_own_and_groups_have_their_volume() {
+        // How much of the sound crosses zero and where its strength is: no
+        // two are alike.
+        let mut seen: [(usize, i64); Sfx::ALL.len()] = [(0, 0); Sfx::ALL.len()];
+        for (k, s) in Sfx::ALL.into_iter().enumerate() {
+            let mut m = Mixer::new(Out::Speakers, 100);
+            m.play(s, Place::new(0, -100, 0));
+            let mut buf = [0i16; 2 * MAX_FRAMES];
+            let n = m.render(&mut buf);
+            let turns = (1..n).filter(|&i| (buf[2 * i] < 0) != (buf[2 * i - 2] < 0)).count();
+            seen[k] = (turns * 1000 / n, energy(&buf, 0, 0, n) / 1000 + n as i64);
+            assert!(!seen[..k].contains(&seen[k]), "{s:?}");
+            // Half as loud in its group, silent with the group off.
+            let full = energy(&buf, 0, 0, n);
+            m.groups[s.group() as usize] = 50;
+            m.render(&mut buf);
+            let half = energy(&buf, 0, 0, n);
+            assert!((half * 2 - full).abs() * 20 < full, "{s:?} {half} {full}");
+            m.groups[s.group() as usize] = 0;
+            assert!(!m.play(s, Place::default()));
+            // The Retro sound: few steps, each held for three samples.
+            m.groups = [100; 4];
+            m.retro = true;
+            m.render(&mut buf);
+            assert!((0..n / 3 - ITD_MAX).all(|i| buf[6 * i] == buf[6 * i + 4]), "{s:?}");
+        }
     }
 
     #[test]

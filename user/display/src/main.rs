@@ -409,8 +409,11 @@ fn contrast_mode() -> u64 {
 }
 /// `EASIER` 1 to 5 as Neo DOS last said (step 1500), for Prefs.
 static EASIER: AtomicU64 = AtomicU64::new(1);
+/// The games' sound (step 1645): the four groups a byte each, bit 32
+/// Retro, bits 40 and 41 sound on screen (off, on, as the captions).
+static GAME_MIX: AtomicU64 = AtomicU64::new(0x200_6464_6464);
 /// How Arena 22 is played (`neo_arena22::Options::number`), for Prefs.
-static ARENA22: AtomicU64 = AtomicU64::new(0x1010);
+static ARENA22: AtomicU64 = AtomicU64::new(0x14_0010_1010);
 /// The window in front when the magnifier last looked (step 1503).
 static FOCUS_SEQ: AtomicU64 = AtomicU64::new(0);
 /// The pointer chosen in `ACCESS POINTER` (step 1502): 0 as the look has
@@ -4835,6 +4838,15 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("gfx mode", ("Mod ekrana", "Screen mode")),
             // Step 1396: the desk at 100, 125, 150, 175 or 200 %.
             MAct::Dos("scale", ("Veličina (100, 125, 150 %)", "Size (100, 125, 150 %)")),
+            // Step 1260: the Arc card shows pictures by flips, a try.
+            MAct::X(&MAct::Dos(
+                "gfx flip",
+                ("Slika bez cepanja: o probi (Intel Arc)", "Picture without tearing: about the try (Intel Arc)"),
+            )),
+            MAct::X(&MAct::Dos(
+                "gfx flip go",
+                ("Slika bez cepanja: proba, 5 sekundi", "Picture without tearing: the try, 5 seconds"),
+            )),
             MAct::X(&MAct::Dos("gfx card", ("Profil grafičke kartice", "Graphics card profile"))),
         ],
     ),
@@ -4978,11 +4990,16 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
         &[
             MAct::Dos("arena22", ("Arena 22: Prvi dan", "Arena 22: Day One")),
             MAct::Dos("trophy list", ("Moja odličja (TROPHY)", "My awards (TROPHY)")),
+            MAct::X(&MAct::Dos("arena22 upgrade", ("Arena 22: dvanaest nadogradnji", "Arena 22: the twelve upgrades"))),
+            MAct::X(&MAct::Dos("arena22 droids", ("Arena 22: droidi", "Arena 22: the droids"))),
+            MAct::X(&MAct::Dos("arena22 weapon", ("Arena 22: oružje", "Arena 22: the weapons"))),
             MAct::X(&MAct::Dos("arena22 bench", ("Arena 22: proba brzine (BENCH)", "Arena 22: speed test (BENCH)"))),
             // Step 797: the games' sound.
             MAct::Dos("gamesound test", ("Proba zvuka igara (GAMESOUND)", "Game sound test (GAMESOUND)")),
             MAct::Dos("gamesound headphones", ("Zvuk igara: slušalice", "Game sound: headphones")),
             MAct::Dos("gamesound speakers", ("Zvuk igara: zvučnici", "Game sound: speakers")),
+            MAct::X(&MAct::Dos("gamesound list", ("Zvuci igara: spisak", "Game sounds: the list"))),
+            MAct::X(&MAct::Dos("gamesound onscreen on", ("Zvuk igara i na ekranu", "Game sound on the screen too"))),
             MAct::X(&MAct::Dos("gamesound off", ("Zvuk igara: isključen", "Game sound: off"))),
         ],
     ),
@@ -5717,6 +5734,7 @@ static PREFS_MORE: AtomicBool = AtomicBool::new(false);
 static PREFS_DROP: AtomicU64 = AtomicU64::new(0);
 /// The menu whose groups the Menus hub shows (0 Neo .. 4 Help).
 static PREFS_MENU: AtomicU64 = AtomicU64::new(0);
+const DEVICES_HUB: usize = 5;
 const MENUS_HUB: usize = 8;
 /// The hubs: their names and the word PREFS knows them by.
 const PREFS_HUBS: [((&str, &str), &str); 9] = [
@@ -5985,6 +6003,107 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             "arena22 physics full",
             "arena22 physics simple",
         ),
+        // Step 1644.
+        Ctl::Drop(
+            ("Arena 22: nadogradnje", "Arena 22: upgrades"),
+            &[
+                ("Jedna od tri", "One of three"),
+                ("Uvek iste tri", "Always the same three"),
+                ("Biram od svih", "Let me pick from all"),
+            ],
+            58,
+            &["arena22 upgrade one", "arena22 upgrade same", "arena22 upgrade all"],
+        ),
+        // Step 1639: how many droids and which.
+        Ctl::Choice(
+            ("Arena 22: koliko droida", "Arena 22: how many droids"),
+            &[("Malo", "Fewer"), ("Obično", "Normal"), ("Mnogo", "More")],
+            65,
+            &["arena22 droids few", "arena22 droids usual", "arena22 droids many"],
+        ),
+        Ctl::Switch(
+            ("Arena 22: dolazi Bumbar", "Arena 22: the Bumblebee comes"),
+            66,
+            "arena22 droids bumblebee on",
+            "arena22 droids bumblebee off",
+        ),
+        Ctl::Switch(
+            ("Arena 22: dolazi Stršljen", "Arena 22: the Hornet comes"),
+            67,
+            "arena22 droids hornet on",
+            "arena22 droids hornet off",
+        ),
+        Ctl::Switch(
+            ("Arena 22: dolazi Oklopnik", "Arena 22: the Ironclad comes"),
+            68,
+            "arena22 droids ironclad on",
+            "arena22 droids ironclad off",
+        ),
+        Ctl::Switch(
+            ("Arena 22: dolazi Osa", "Arena 22: the Wasp comes"),
+            69,
+            "arena22 droids wasp on",
+            "arena22 droids wasp off",
+        ),
+        Ctl::Switch(
+            ("Arena 22: dolazi Kornjača", "Arena 22: the Tortoise comes"),
+            70,
+            "arena22 droids tortoise on",
+            "arena22 droids tortoise off",
+        ),
+        Ctl::Switch(
+            ("Arena 22: dolazi Krtica", "Arena 22: the Mole comes"),
+            71,
+            "arena22 droids mole on",
+            "arena22 droids mole off",
+        ),
+        Ctl::Switch(
+            ("Arena 22: dolazi Pauk", "Arena 22: the Spider comes"),
+            72,
+            "arena22 droids spider on",
+            "arena22 droids spider off",
+        ),
+        // Step 1640: the weapons.
+        Ctl::Drop(
+            ("Arena 22: menjanje oružja", "Arena 22: changing weapons"),
+            &[
+                ("Točkić i brojevi", "Wheel and numbers"),
+                ("Samo točkić", "Wheel only"),
+                ("Samo brojevi", "Numbers only"),
+            ],
+            73,
+            &["arena22 weapon change both", "arena22 weapon change wheel", "arena22 weapon change numbers"],
+        ),
+        Ctl::Choice(
+            ("Arena 22: red točkića", "Arena 22: order of the wheel"),
+            &[("Po broju", "By number"), ("Po dometu", "By reach")],
+            74,
+            &["arena22 weapon order number", "arena22 weapon order reach"],
+        ),
+        Ctl::Drop(
+            ("Arena 22: desni taster", "Arena 22: right button"),
+            &[
+                ("Top", "Gun"),
+                ("Talas", "Wave"),
+                ("Sačmara", "Scatter"),
+                ("Navođene rakete", "Homing rockets"),
+                ("Zrak", "Beam"),
+            ],
+            75,
+            &[
+                "arena22 weapon right gun",
+                "arena22 weapon right wave",
+                "arena22 weapon right scatter",
+                "arena22 weapon right rockets",
+                "arena22 weapon right beam",
+            ],
+        ),
+        Ctl::Switch(
+            ("Arena 22: prazno oružje se zameni", "Arena 22: change an empty weapon"),
+            76,
+            "arena22 weapon swap on",
+            "arena22 weapon swap off",
+        ),
     ],
     &[
         Ctl::Open(("Pristupačnost", "Accessibility"), "access"),
@@ -6066,6 +6185,23 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             &["gamesound off", "gamesound speakers", "gamesound headphones"],
         ),
         Ctl::Slider(("Glasnoća igara", "Game volume"), 19, 0, 100, "gamesound volume ", ("%", "%")),
+        // Step 1645: the groups, how the sounds are made, sound on screen.
+        Ctl::Slider(("Igre: droidi", "Games: droids"), 59, 0, 100, "gamesound droids ", ("%", "%")),
+        Ctl::Slider(("Igre: oružje", "Games: weapons"), 60, 0, 100, "gamesound weapons ", ("%", "%")),
+        Ctl::Slider(("Igre: svet", "Games: world"), 61, 0, 100, "gamesound world ", ("%", "%")),
+        Ctl::Slider(("Igre: znaci", "Games: signs"), 62, 0, 100, "gamesound signs ", ("%", "%")),
+        Ctl::Choice(
+            ("Igre: izrada zvuka", "Games: sound made"),
+            &[("Modern", "Modern"), ("Retro", "Retro")],
+            63,
+            &["gamesound modern", "gamesound retro"],
+        ),
+        Ctl::Choice(
+            ("Igre: zvuk na ekranu", "Games: sound on screen"),
+            &[("Isključen", "Off"), ("Uključen", "On"), ("Kao titlovi", "As captions")],
+            64,
+            &["gamesound onscreen off", "gamesound onscreen on", "gamesound onscreen auto"],
+        ),
     ],
     &[
         Ctl::Choice(
@@ -6158,6 +6294,16 @@ fn prefs_now(id: u8) -> Option<u64> {
         36 => Some(EASIER.load(Ordering::Relaxed).clamp(1, 5)),
         // Steps 1632 and 1633.
         40..=43 => Some(ARENA22.load(Ordering::Relaxed) >> ((id - 40) * 4) & 15),
+        58 => Some(ARENA22.load(Ordering::Relaxed) >> 16 & 15),
+        65 => Some(ARENA22.load(Ordering::Relaxed) >> 20 & 15),
+        66..=72 => Some(!(ARENA22.load(Ordering::Relaxed) >> (24 + id - 66)) & 1),
+        73 => Some(ARENA22.load(Ordering::Relaxed) >> 32 & 3),
+        74 => Some(ARENA22.load(Ordering::Relaxed) >> 35 & 1),
+        75 => Some(ARENA22.load(Ordering::Relaxed) >> 36 & 7),
+        76 => Some(ARENA22.load(Ordering::Relaxed) >> 34 & 1),
+        59..=62 => Some(GAME_MIX.load(Ordering::Relaxed) >> ((id - 59) * 8) & 0xFF),
+        63 => Some(GAME_MIX.load(Ordering::Relaxed) >> 32 & 1),
+        64 => Some(GAME_MIX.load(Ordering::Relaxed) >> 40 & 3),
         37 => Some([0, 2, 1][contrast_mode().min(2) as usize]),
         49 => Some(EYE.load(Ordering::Relaxed) & 0xFF),
         50 => Some(EYE.load(Ordering::Relaxed) >> 8 & 1),
@@ -6200,6 +6346,7 @@ fn menu_setting(key: u64, v: u64) {
     match key {
         19 => EASIER.store(v, Ordering::Relaxed),
         20 => ARENA22.store(v, Ordering::Relaxed),
+        25 => GAME_MIX.store(v, Ordering::Relaxed),
         21 => QUILL.store(v, Ordering::Relaxed),
         22 => HANDS.store(v, Ordering::Relaxed),
         23 => MUSIC_QUALITY.store(v.min(2), Ordering::Relaxed),
@@ -6278,13 +6425,62 @@ fn hub_of(name: &str) -> Option<u64> {
 /// The settings of the program called `name`, in place (step 762): its
 /// Prefs hub straight in the Prefs window, else `PREFS HERE <name>`.
 fn settings_here(desk: &mut Desk, name: &str) -> Option<Rect> {
+    if name.len() >= 5 && name.as_bytes()[..5].eq_ignore_ascii_case(b"arena") {
+        // Its rows are far down among the devices.
+        let r = prefs_open(2 + DEVICES_HUB as u64);
+        let first = HUB_CTLS[DEVICES_HUB].iter().position(|c| ctl_name(c).0.starts_with("Arena"));
+        PREFS_PART.store((first.unwrap_or(0) / prefs_parts(DEVICES_HUB).0) as u64, Ordering::Relaxed);
+        return r;
+    }
     match hub_of(name) {
         Some(h) => prefs_open(2 + h),
         None => run_dos(desk, &["prefs here ", name]),
     }
 }
 
+/// The part of a long hub on show: a page with more rows than the window
+/// has room for is shown a windowful at a time (the wheel or < and >).
+static PREFS_PART: AtomicU64 = AtomicU64::new(0);
+/// Rows of a hub that fit, the two of *Advanced* kept together.
+fn prefs_fit() -> usize {
+    ((prefs_at().3 - TITLE_H - 46) / prefs_row_h()).max(3) as usize
+}
+/// Rows in one part, and how many parts the hub has.
+fn prefs_parts(hub: usize) -> (usize, usize) {
+    let (rows, fit) = (HUB_CTLS[hub].len() + 2, prefs_fit());
+    if rows <= fit {
+        return (rows, 1);
+    }
+    // One row less, so that *Every option* fits under a last *Advanced*.
+    let one = fit - 1;
+    (one, (rows - 1).div_ceil(one))
+}
+fn prefs_part(hub: usize) -> usize {
+    (PREFS_PART.load(Ordering::Relaxed) as usize).min(prefs_parts(hub).1 - 1)
+}
+/// Whether row `i` is in the part on show; *Advanced* is row `len`.
+fn prefs_shown(hub: usize, i: usize) -> bool {
+    i / prefs_parts(hub).0 == prefs_part(hub)
+}
+/// The other part, `by` parts on; what to draw, None at the ends.
+fn prefs_turn(by: i32) -> Option<Rect> {
+    let hub = (PREFS_OPEN.load(Ordering::Relaxed) as usize).checked_sub(2)?;
+    let to = (prefs_part(hub) as i32 + by).clamp(0, prefs_parts(hub).1 as i32 - 1) as usize;
+    if to == prefs_part(hub) {
+        return None;
+    }
+    PREFS_PART.store(to as u64, Ordering::Relaxed);
+    PREFS_DROP.store(0, Ordering::Relaxed);
+    Some(prefs_at())
+}
+/// The < and > of a long hub, in the middle of its head.
+fn prefs_turn_at(k: i32) -> Rect {
+    let (x, y, w, _) = prefs_at();
+    (x + w / 2 - 74 + k * 100, y + TITLE_H + 6, 34, 24)
+}
+
 fn prefs_open(to: u64) -> Option<Rect> {
+    PREFS_PART.store(0, Ordering::Relaxed);
     PREFS_OPEN.store(to, Ordering::Relaxed);
     PREFS_MORE.store(false, Ordering::Relaxed);
     PREFS_DROP.store(0, Ordering::Relaxed);
@@ -6330,7 +6526,11 @@ fn prefs_col_r(hub: usize) -> i32 {
     }
 }
 fn prefs_row_y(i: usize) -> i32 {
-    prefs_at().1 + TITLE_H + 40 + i as i32 * prefs_row_h()
+    let first = match (PREFS_OPEN.load(Ordering::Relaxed) as usize).checked_sub(2) {
+        Some(hub) => prefs_part(hub) * prefs_parts(hub).0,
+        None => 0,
+    };
+    prefs_at().1 + TITLE_H + 40 + (i as i32 - first as i32) * prefs_row_h()
 }
 /// A control's own part of its row (the switch, the buttons, the list,
 /// the track, the button): x, width.
@@ -6418,19 +6618,37 @@ fn prefs_window(s: &Screen) {
     let label = if copied { ("Veza kopirana", "Link copied") } else { ("Kopiraj vezu", "Copy link") };
     button(s, prefs_link_at(), label, copied);
     let right = prefs_col_r(hub);
-    for (i, c) in HUB_CTLS[hub].iter().enumerate() {
+    for (i, c) in HUB_CTLS[hub].iter().enumerate().filter(|(i, _)| prefs_shown(hub, *i)) {
         draw_ctl(s, c, prefs_row_y(i), right);
     }
     // Advanced (step 789: Advanced Prefs as a switch in the same window).
     let mr = prefs_more_row(hub);
-    let my = prefs_row_y(mr) + 6;
-    s.rect(x + 16, my - 4, right - x - 16, 1, pal().line);
-    let more = PREFS_MORE.load(Ordering::Relaxed);
-    draw_ctl(s, &Ctl::Switch(("Napredno", "Advanced"), 0, "", ""), my, right);
-    draw_switch(s, (right - 44, my + 4), more);
-    if more {
-        let open_all = Ctl::Open(("Sve opcije (u Neo DOS-u)", "Every option (in Neo DOS)"), "");
-        draw_ctl(s, &open_all, my + prefs_row_h(), right);
+    if prefs_shown(hub, mr) {
+        let my = prefs_row_y(mr) + 6;
+        s.rect(x + 16, my - 4, right - x - 16, 1, pal().line);
+        let more = PREFS_MORE.load(Ordering::Relaxed);
+        draw_ctl(s, &Ctl::Switch(("Napredno", "Advanced"), 0, "", ""), my, right);
+        draw_switch(s, (right - 44, my + 4), more);
+        if more {
+            let open_all = Ctl::Open(("Sve opcije (u Neo DOS-u)", "Every option (in Neo DOS)"), "");
+            draw_ctl(s, &open_all, my + prefs_row_h(), right);
+        }
+    }
+    let parts = prefs_parts(hub).1;
+    if parts > 1 {
+        // Which part of how many, and the way to the others.
+        let at = prefs_part(hub);
+        button(s, prefs_turn_at(0), ("<", "<"), at > 0);
+        button(s, prefs_turn_at(1), (">", ">"), at + 1 < parts);
+        let mut t = lang::Txt::new();
+        for (k, n) in [at + 1, parts].into_iter().enumerate() {
+            if k == 1 {
+                t.push(" / ");
+            }
+            t.push(core::str::from_utf8(&[b'0' + n.min(9) as u8]).unwrap_or(""));
+        }
+        let (tx, ty, tw, th) = prefs_turn_at(0);
+        s.text(tx + tw + 13, ty + (th - 12) / 2, t.as_str(), 1, pal().ink);
     }
     if hub == MENUS_HUB {
         // The groups of the chosen menu: a tick shows it in its menu.
@@ -6545,11 +6763,15 @@ fn draw_switch(s: &Screen, (x, y): (i32, i32), on: bool) {
     s.rect(kx, y + 3, 15, 14, pal().page);
 }
 
+fn ctl_name(c: &Ctl) -> Pair {
+    match c {
+        Ctl::Switch(l, ..) | Ctl::Choice(l, ..) | Ctl::Drop(l, ..) | Ctl::Slider(l, ..) | Ctl::Open(l, _) => *l,
+    }
+}
+
 fn draw_ctl(s: &Screen, c: &Ctl, y: i32, right: i32) {
     let x = prefs_at().0 + 16;
-    let label = match c {
-        Ctl::Switch(l, ..) | Ctl::Choice(l, ..) | Ctl::Drop(l, ..) | Ctl::Slider(l, ..) | Ctl::Open(l, _) => *l,
-    };
+    let label = ctl_name(c);
     let (cx, cw) = prefs_ctl_x(c, right);
     draw_pair_cut(s, (x, y + 8), label, ((cx - x - 12) / 8).max(4) as usize);
     match *c {
@@ -6771,6 +6993,7 @@ fn prefs_click(p: (i32, i32)) -> (bool, PrefsDo, Option<Rect>) {
         for k in 0..PREFS_HUBS.len() {
             if inside(prefs_tile_at(k)) {
                 PREFS_OPEN.store(2 + k as u64, Ordering::Relaxed);
+                PREFS_PART.store(0, Ordering::Relaxed);
                 PREFS_MORE.store(false, Ordering::Relaxed);
                 return (true, PrefsDo::Nothing, all);
             }
@@ -6791,7 +7014,12 @@ fn prefs_click(p: (i32, i32)) -> (bool, PrefsDo, Option<Rect>) {
     let right = prefs_col_r(hub);
     let row_hit =
         |ry: i32, (cx, cw): (i32, i32)| (cx..cx + cw).contains(&p.0) && (ry..ry + prefs_row_h()).contains(&p.1);
-    for (i, c) in HUB_CTLS[hub].iter().enumerate() {
+    for k in 0..2 {
+        if prefs_parts(hub).1 > 1 && inside(prefs_turn_at(k)) {
+            return (true, PrefsDo::Nothing, prefs_turn(k * 2 - 1));
+        }
+    }
+    for (i, c) in HUB_CTLS[hub].iter().enumerate().filter(|(i, _)| prefs_shown(hub, *i)) {
         let ry = prefs_row_y(i);
         let (cx, cw) = prefs_ctl_x(c, right);
         if !row_hit(ry, (cx, cw)) {
@@ -6836,11 +7064,12 @@ fn prefs_click(p: (i32, i32)) -> (bool, PrefsDo, Option<Rect>) {
     }
     // Advanced, and Every option under it.
     let my = prefs_row_y(prefs_more_row(hub)) + 6;
-    if row_hit(my, (right - 44, 44)) {
+    let last = prefs_shown(hub, prefs_more_row(hub));
+    if last && row_hit(my, (right - 44, 44)) {
         PREFS_MORE.store(!PREFS_MORE.load(Ordering::Relaxed), Ordering::Relaxed);
         return (true, PrefsDo::Nothing, all);
     }
-    if PREFS_MORE.load(Ordering::Relaxed) && row_hit(my + prefs_row_h(), (right - 90, 90)) {
+    if last && PREFS_MORE.load(Ordering::Relaxed) && row_hit(my + prefs_row_h(), (right - 90, 90)) {
         return (true, PrefsDo::PrefsMore(PREFS_HUBS[hub].1), all);
     }
     if hub == MENUS_HUB {
@@ -12551,11 +12780,27 @@ fn neo_main() -> i64 {
                 // While locked the pointer does nothing on the desk.
                 neo_rt::POINTER_WHEEL | neo_rt::POINTER_MOVED if LOCK_ON.load(Ordering::Relaxed) => {}
                 neo_rt::POINTER_WHEEL => {
+                    // A game holds the mouse: the wheel is its own (1640).
+                    if held {
+                        if let Some(p) = desk.focus {
+                            let _ = neo_rt::try_send(p, neo_rt::EVENT_WHEEL, m.a0, 0);
+                        }
+                        continue;
+                    }
                     // Step 1473: a wheel step, as a detent.
                     sound::click(3);
                     // Over the mini player: the music's volume (step 1347).
                     if pointer.and_then(mini::hit).is_some() {
                         mini::key(&desk.windows, if (m.a0 as i64) < 0 { b'+' } else { b'-' });
+                        continue;
+                    }
+                    // A long page of Prefs: its next or last part.
+                    let (px, py, pw, ph) = prefs_at();
+                    let on = |p: &(i32, i32)| (px..px + pw).contains(&p.0) && (py..py + ph).contains(&p.1);
+                    if PREFS_OPEN.load(Ordering::Relaxed) >= 2 && pointer.as_ref().is_some_and(on) {
+                        if let Some(r) = prefs_turn((m.a0 as i64).signum() as i32) {
+                            add(r);
+                        }
                         continue;
                     }
                     // The Neo Kit's list scrolls itself (step 222).
@@ -14423,12 +14668,22 @@ fn neo_main() -> i64 {
                         .windows
                         .iter()
                         .flatten()
-                        .filter_map(|w| w.content)
-                        .find(|c| c.owner == m.sender)
-                        .and_then(|c| c.events);
-                    if let Some(p) = port.filter(|p| desk.focus == Some(*p)) {
+                        .find(|w| w.content.is_some_and(|c| c.owner == m.sender))
+                        .and_then(|w| Some((w.content?.events?, w.at, w.size())));
+                    if let Some((p, at, size)) = port.filter(|p| desk.focus == Some(p.0)) {
                         let on = m.a0 != 0;
-                        if neo_rt::hold_keys(FOCUS, p, on).is_ok() && on {
+                        // A pointer outside the window would click another
+                        // one when the game lets the mouse go.
+                        let out = pointer
+                            .is_some_and(|(x, y)| x < at.0 || y < at.1 || x >= at.0 + size.0 || y >= at.1 + size.1);
+                        let done = if on && out {
+                            let sc = SCALE.load(Ordering::Relaxed).max(100);
+                            let mid = |a: i32, s: i32| ((a + s / 2) * sc / 100).max(0) as u16;
+                            neo_rt::hold_keys_at(FOCUS, p, mid(at.0, size.0), mid(at.1, size.1))
+                        } else {
+                            neo_rt::hold_keys(FOCUS, p, on)
+                        };
+                        if done.is_ok() && on {
                             pointer = None;
                             held = true;
                         }

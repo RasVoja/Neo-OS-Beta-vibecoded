@@ -15,9 +15,15 @@
 //!   to `100` (`GAMESOUND`, step 797): the sounds are placed in the arena
 //!   by `neo-3dsound` and played with `neo_rt::play_mix`, which does not
 //!   wait; M changes the sound while playing;
+//! - `mix <droids> <weapons> <world> <signs> modern|retro on|off` (step
+//!   1645): how loud each group of sounds is, how they are made, and
+//!   whether they are also shown on the screen (C while playing);
 //! - `opts <words>` (steps 1632 and 1633): mouse, keys or both, the
 //!   mouse's speed, the physics (`neo_arena22::Options`); changed while
 //!   playing (K, F), they go back in `arena22.out` and Neo DOS keeps them;
+//! - `builds <n> <n> <n> <n>` (steps 1644 and 1639): the upgrades each robot
+//!   had the last time and the droids you have met, a bit each; they go back
+//!   the same way;
 //! - `moments <font|off> [<volume>]` (step 1468): the sound font of the
 //!   desk, so a round won, lost or begun sounds in its voice, mixed with
 //!   the arena and never louder than it (`neo-sound.library`).
@@ -70,6 +76,14 @@ struct Settings {
     volume: u8,
     moments: Sound,
     opts: Options,
+    /// The last upgrades of each robot (step 1644).
+    builds: [u16; 3],
+    /// The droids seen before, a bit each (step 1639).
+    met: u8,
+    /// Step 1645: how loud each group is, the Retro sound, sound on screen.
+    groups: [u8; 4],
+    retro: bool,
+    captions: bool,
 }
 
 /// The mix handed to the system (0.9 s, stereo).
@@ -151,8 +165,19 @@ fn settings() -> Settings {
         Err(_) => 0,
     };
     let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
-    let mut st =
-        Settings { sr: true, bench: false, out: Out::Speakers, volume: 70, moments: Sound::QUIET, opts: Options::NEW };
+    let mut st = Settings {
+        sr: true,
+        bench: false,
+        out: Out::Speakers,
+        volume: 70,
+        moments: Sound::QUIET,
+        opts: Options::NEW,
+        builds: [0; 3],
+        met: 0,
+        groups: [100; 4],
+        retro: false,
+        captions: false,
+    };
     for line in text.lines() {
         if let Some(s) = Sound::parse(line) {
             st.moments = s;
@@ -160,6 +185,23 @@ fn settings() -> Settings {
         }
         if let Some(o) = line.strip_prefix("opts ") {
             st.opts = Options::parse(o);
+            continue;
+        }
+        if let Some(b) = line.strip_prefix("builds ") {
+            let mut w = b.split(' ').map(|w| w.parse::<u16>().unwrap_or(0));
+            for to in &mut st.builds {
+                *to = w.next().unwrap_or(0);
+            }
+            st.met = w.next().unwrap_or(0) as u8;
+            continue;
+        }
+        if let Some(m) = line.strip_prefix("mix ") {
+            let mut w = m.split(' ');
+            for g in &mut st.groups {
+                *g = w.next().and_then(|v| v.parse().ok()).unwrap_or(100).min(100);
+            }
+            st.retro = w.next() == Some("retro");
+            st.captions = w.next() == Some("on");
             continue;
         }
         let mut w = line.split_whitespace();
@@ -272,6 +314,11 @@ mod code {
     pub const DOWN: usize = 108;
 }
 
+/// A round or a try-out runs: the hands drive.
+fn driving(g: &Game) -> bool {
+    matches!(g.phase, Phase::Round(_) | Phase::Trial(_)) && !g.paused
+}
+
 /// What the hands do.
 struct Hands {
     opts: Options,
@@ -290,10 +337,12 @@ struct Hands {
     /// it a typed letter counts for a few ticks, as before step 1632.
     heard: bool,
     typed: [u32; 8],
-    /// M, K or F was typed.
+    /// C, M, K or F was typed.
     change: u8,
 }
 
+/// Lines in one step of the wheel.
+const LINES: i64 = 3;
 /// Ticks a typed key counts as held (longer than the repeat's first wait).
 const TYPED: u32 = 16;
 
@@ -365,8 +414,10 @@ impl Hands {
             b'l' | b'L' => g.key(Key::Level),
             // P pauses and goes on; only Esc on the pause leaves the day.
             b'p' | b'P' => g.key(if g.paused { Key::Enter } else { Key::Esc }),
-            b'1'..=b'3' => g.key(Key::Num(b - b'0')),
-            b'm' | b'M' | b'k' | b'K' | b'f' | b'F' => {
+            b'1'..=b'9' => g.key(Key::Num(b - b'0')),
+            b'r' | b'R' => g.key(Key::Again),
+            b't' | b'T' => g.key(Key::Try),
+            b'c' | b'C' | b'm' | b'M' | b'k' | b'K' | b'f' | b'F' => {
                 self.change = b.to_ascii_lowercase();
                 true
             }
@@ -376,7 +427,7 @@ impl Hands {
 
     fn way(&mut self, k: usize, key: Key, g: &mut Game) -> bool {
         self.typed[k] = TYPED;
-        if matches!(g.phase, Phase::Round(_)) && !g.paused {
+        if driving(g) {
             // Held keys steer; a typed one says nothing more here.
             return true;
         }
@@ -441,7 +492,13 @@ fn run() -> Result<i64, Error> {
     }
     let (now, hz) = clock();
     let mut g = Game::with(now as u32 ^ 0x2126, st.sr, st.opts.full);
+    st.opts.give(&mut g);
+    g.last = st.builds;
+    g.met = st.met;
     let mut mixer = Mixer::new(st.out, st.volume);
+    mixer.groups = st.groups;
+    mixer.retro = st.retro;
+    g.captions = st.captions;
     // The square is twice as wide as a room: two tiles are near.
     mixer.near = 512;
     let mut hands = Hands::new(st.opts);
@@ -453,6 +510,9 @@ fn run() -> Result<i64, Error> {
     let mut phase = g.phase;
     // Whether a round ran, and whether held keys were ever heard.
     let (mut ever, mut heard) = (false, false);
+    let mut lines = 0i64;
+    // Ticks the hold still lasts after a round.
+    let mut linger = 0u32;
     'game: loop {
         while let Some(e) = win.poll()? {
             quiet = 0;
@@ -474,16 +534,30 @@ fn run() -> Result<i64, Error> {
                     hands.moved = (hands.moved.0 + dx, hands.moved.1 + dy);
                     hands.buttons = buttons;
                 }
+                // Up: the weapon before, down: the next (step 1640).
+                Event::Wheel(n) => g.wheel(n.signum() as i32),
+                Event::WheelLines(n) => {
+                    // A smooth desk sends a step as three lines.
+                    if n.signum() != lines.signum() {
+                        lines = 0;
+                    }
+                    lines += n;
+                    while lines.abs() >= LINES {
+                        g.wheel(lines.signum() as i32);
+                        lines -= LINES * lines.signum();
+                    }
+                }
                 Event::HoldEnded => {
                     // The Win key or another window: the round waits.
-                    if hands.held && matches!(g.phase, Phase::Round(_)) && !g.paused {
+                    if hands.held && driving(&g) {
                         g.key(Key::Esc);
                     }
                     hands.held = false;
+                    linger = 0;
                     hands.free();
                 }
                 Event::Click { x, y, buttons } if buttons & 1 != 0 => {
-                    if matches!(g.phase, Phase::Round(_)) && !g.paused {
+                    if driving(&g) {
                         // Not held after all: ask again.
                         hands.held = false;
                     }
@@ -511,6 +585,14 @@ fn run() -> Result<i64, Error> {
                     ];
                     SAID[mixer.out as usize]
                 }
+                b'c' => {
+                    g.captions = !g.captions;
+                    if g.captions {
+                        ("Zvuk na ekranu: uključen (C)", "Sound on screen: on (C)")
+                    } else {
+                        ("Zvuk na ekranu: isključen (C)", "Sound on screen: off (C)")
+                    }
+                }
                 b'k' => {
                     hands.opts.controls = (hands.opts.controls + 1) % 3;
                     hands.push = 0;
@@ -536,8 +618,16 @@ fn run() -> Result<i64, Error> {
         }
         g.step(input);
         // In a running round the window holds the mouse and the keys.
-        let want = matches!(g.phase, Phase::Round(_)) && !g.paused;
-        ever |= want;
+        // It keeps them half a second longer, so a player still firing
+        // does not click another window when the round ends.
+        let drives = driving(&g);
+        linger = match (drives, g.paused) {
+            (true, _) => HZ as u32 / 2,
+            (false, true) => 0,
+            _ => linger.saturating_sub(1),
+        };
+        let want = drives || linger > 0;
+        ever |= drives;
         if want != hands.held {
             hands.held = want;
             hands.heard = false;
@@ -545,8 +635,9 @@ fn run() -> Result<i64, Error> {
             let _ = win.hold(want);
         }
         if g.phase != phase {
+            let tried = matches!(phase, Phase::Trial(_));
             phase = g.phase;
-            if let Some(w) = word_of(phase) {
+            if let Some(w) = word_of(phase).filter(|_| !tried) {
                 moments.play(w);
             }
         }
@@ -562,7 +653,7 @@ fn run() -> Result<i64, Error> {
     }
     // How it went, and what was changed: Neo DOS says the one and keeps
     // the other (ENVARC:arena22).
-    let mut out = [0u8; 160];
+    let mut out = [0u8; 400];
     let mut n = 0;
     let mut put = |s: &str| {
         out[n..n + s.len()].copy_from_slice(s.as_bytes());
@@ -581,10 +672,18 @@ fn run() -> Result<i64, Error> {
         put("typed 1\n");
     }
     if hands.opts != st.opts {
-        put("opts");
-        for w in hands.opts.words() {
+        put("opts ");
+        hands.opts.line(&mut put);
+        put("\n");
+    }
+    if g.captions != st.captions {
+        put(if g.captions { "captions on\n" } else { "captions off\n" });
+    }
+    if g.builds() != st.builds || g.met != st.met {
+        put("builds");
+        for b in g.builds().into_iter().chain([g.met as u16]) {
             put(" ");
-            put(w);
+            put(fmt(b as u64, &mut [0u8; 20]));
         }
         put("\n");
     }
@@ -593,7 +692,7 @@ fn run() -> Result<i64, Error> {
     Ok(g.awards as i64 | if g.stats.day_done { 1 << 16 } else { 0 })
 }
 
-neo_rt::version!("arena22 0.2 (31.12.2026)");
+neo_rt::version!("arena22 0.4 (31.12.2026)");
 
 #[no_mangle]
 fn neo_main() -> i64 {

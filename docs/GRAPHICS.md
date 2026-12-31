@@ -68,3 +68,4 @@ See also [FEATURES.md](FEATURES.md), [MULTI-MONITOR.md](MULTI-MONITOR.md), [THEM
 | 334 | `GFX MODES`: the monitor's modes and the three fallbacks; GRUB asks for 1920 x 1080, then 1024 x 768, 800 x 600 |
 | 335 | `GFX PROFILE EFFICIENT|PRO|HDR`: every option *available* or *greyed* with its reason |
 | 336 | first slice: the Intel Xe display's pipes read (never written) on an Arc card |
+| 1260 | first part: `GFX FLIP GO`, a try of tear-free flips between two pictures on an Arc B card (`neo-xe`) |

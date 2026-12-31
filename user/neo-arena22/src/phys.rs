@@ -81,6 +81,14 @@ impl Body {
         hit
     }
 
+    /// Back inside, when another body pushed it over the edge.
+    pub fn keep_in(&mut self, (x0, y0, x1, y1): (i32, i32, i32, i32)) {
+        for (q, (lo, hi)) in self.q.iter_mut().zip([(x0, x1), (y0, y1)]) {
+            let (lo, hi) = ((lo + self.r) << FINE, (hi - self.r) << FINE);
+            *q = (*q).clamp(lo, hi.max(lo));
+        }
+    }
+
     /// Sliding on the floor: `keep` sixteenths of the speed stay.
     pub fn rub(&mut self, keep: i32) {
         if self.on_floor() {

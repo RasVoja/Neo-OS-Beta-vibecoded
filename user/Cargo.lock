@@ -254,6 +254,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "neo-xe"
+version = "0.1.0"
+
+[[package]]
 name = "neo-zim"
 version = "0.1.0"
 
