@@ -735,6 +735,13 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         let end = b.iter().position(|&c| c == 0).unwrap_or(b.len());
         alloc::string::String::from(core::str::from_utf8(&b[..end]).unwrap_or(""))
     };
+    // One TCP connection (step 1346): the answer may be any bytes.
+    #[cfg(target_arch = "x86_64")]
+    if which == 55 {
+        // Checked above: mapped, writable and the program's own.
+        let b = unsafe { core::slice::from_raw_parts_mut(buf as *mut u8, len as usize) };
+        return Ok(crate::net::tcp::call(b) as u64);
+    }
     let text = match which {
         22 => Some(crate::mounts::listing()),
         // The volumes there now, for the desk's disk icons (S-184).
@@ -789,6 +796,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         // AMBIENT (step 1471): `rain 30`, `off`, or nothing for what plays.
         #[cfg(target_arch = "x86_64")]
         54 => Some(crate::hda::ambient(&args())),
+        #[cfg(not(target_arch = "x86_64"))]
+        55 => Some(alloc::string::String::from("error the network on ARM comes later (AMD64 first)")),
         #[cfg(not(target_arch = "x86_64"))]
         54 => Some(alloc::string::String::from("Ambient: off.\n")),
         // NTP, ROUTE, TRACE, DNS (step 250): the words in the buffer.

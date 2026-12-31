@@ -22,6 +22,9 @@ U Neo DOS-u isto poglavlje je `PRIRUCNIK GRAMOFON`. Lekcija je `UCI GRAMOFON`, a
 | Miš | Klik na pesmu je bira; dugmad (P pret., Razmak, N sled., S stop, Enter pusti) pritiskaju svoj taster |
 | Meni na desni klik | Desni klik na pesmu je bira i otvara meni: Pusti izabranu, Pauza ili Nastavi, Sledeća, Prethodna, Stop, 5 sekundi napred, Tasteri (F1), Priručnik (F2). Otvara ga i taster Menu ili Shift+F10; strelice i Enter biraju, Esc zatvara |
 | Zatvori i vrati se | Esc pamti fasciklu, pesmu i sekund, i zatvara. Sledeći put Enter nastavlja odatle: dobro za audio knjige i duge mikseve |
+| Slušaj radio | Taster R, Programi › Hi Fi Sound Box › *Radio · srpske stanice*, ili `RADIO`. Prvi put Neo pita otvoreni katalog radio-browser.info za srpske stanice. Enter pušta; ime pesme je dole i na Traci. Opet R: novi spisak |
+| Nađi druge stanice | `RADIO LIST bih` (zemlja), `RADIO GENRE narodna`, `RADIO FIND beograd`; pa `RADIO PLAY 1` |
+| Dodaj svoju stanicu | `RADIO ADD http://… Moja stanica`; stoji prva |
 | Promeni boje | `GRAMOFON SKIN PLATINUM`, `CDTV`, `CD32`, `3DO` ili `WOOD` |
 
 ## Pregled
@@ -30,6 +33,10 @@ U Neo DOS-u isto poglavlje je `PRIRUCNIK GRAMOFON`. Lekcija je `UCI GRAMOFON`, a
 | --- | --- |
 | `GRAMOFON [<fascikla>]` | prozor Disk sa WAV fajlovima fascikle, po imenu |
 | `GRAMOFON SKIN <ime>` | koža (look, wood, platinum, cdtv, cd32, 3do) |
+| `RADIO` | radio u istom prozoru |
+| `RADIO LIST [<zemlja>]`, `FIND <reč>`, `GENRE <žanr>` | nov spisak stanica, najviše 30 |
+| `RADIO STATIONS`, `RADIO PLAY <broj, reči ili http://…>`, `RADIO ADD http://… <ime>` | spisak, puštanje, svoja stanica |
+| R | radio; u radiju nov spisak |
 | `GRAMOFON HELP` | jedan red o naredbi |
 | `PRIRUCNIK GRAMOFON`, `UCI GRAMOFON`, `HELP GRAMOPHONE` | ovo poglavlje, lekcija, kratka pomoć |
 | Gore, dole, Enter | biranje, puštanje |
@@ -46,6 +53,7 @@ U Neo DOS-u isto poglavlje je `PRIRUCNIK GRAMOFON`. Lekcija je `UCI GRAMOFON`, a
 | Bez zvučne karte | Sat i dalje ide, a prozor kaže *bez zvučne karte: vreme ide, zvuka nema* |
 | Mesto | `ENVARC:gramplace`, kao `fascikla\|pesma\|milisekunde`; `TYPE ENVARC:gramplace` ga pokazuje |
 | Kože | Čuva ih `GRAMOFON SKIN` u `ENVARC:gramskin`; *look* uzima boje Platinum |
-| Još ne | FLAC, MP3, Ogg i pravi CD uređaj (dolaze sa Linux kutijom i drajverom za diskove), radio, mini plejer na Traci, sobe za produkciju |
+| Radio | MP3 preko http, sa imenima pesama koja stanice šalju (ICY); spiskovi su obični M3U fajlovi u `DH0:radio/` (`mine.m3u`, `found.m3u`); `SETENV SAVE radioserver <ime>` uzima drugi katalog. Neo katalogu šalje zemlju ili reč koju tražiš, ništa drugo. https i AAC stanice odbija i kaže zašto; ništa se ne snima |
+| Još ne | FLAC, Ogg i pravi CD uređaj (dolaze sa Linux kutijom i drajverom za diskove), https i AAC radio, sobe za produkciju |
 
 Ugledano na: 3DO CD Player (The 3DO Company, 1993), CDTV plejer (Commodore, 1991), CD32 plejer (Commodore, 1993), Winamp (Nullsoft, 1997).

@@ -22,6 +22,9 @@ In Neo DOS the same chapter is `MANUAL GRAMOPHONE`. The lesson is `LEARN GRAMOPH
 | Use the mouse | A click on a track chooses it; the buttons (P prev, Space, N next, S stop, Enter play) press their key |
 | The right-click menu | A right click on a track chooses it and opens the menu: Play the chosen one, Pause or Go on, Next, Previous, Stop, 5 seconds forward, The keys (F1), The manual (F2). The Menu key or Shift+F10 opens it too; the arrows and Enter pick, Esc closes |
 | Close and come back | Esc keeps the folder, the track and the second, and closes. Next time Enter goes on from there: good for audio books and long mixes |
+| Listen to the radio | The R key, Programs › Hi Fi Sound Box › *Radio · Serbian stations*, or `RADIO`. The first time Neo asks the open directory radio-browser.info for Serbian stations. Enter plays; the song's name is below and on the Bar. R again: a new list |
+| Find other stations | `RADIO LIST bih` (a country), `RADIO GENRE jazz`, `RADIO FIND beograd`; then `RADIO PLAY 1` |
+| Add your own station | `RADIO ADD http://… My station`; it stands first |
 | Change the colours | `GRAMOPHONE SKIN PLATINUM`, `CDTV`, `CD32`, `3DO` or `WOOD` |
 
 ## Reference
@@ -30,6 +33,10 @@ In Neo DOS the same chapter is `MANUAL GRAMOPHONE`. The lesson is `LEARN GRAMOPH
 | --- | --- |
 | `GRAMOPHONE [<folder>]` | the Disc window with the WAV files of the folder, by name |
 | `GRAMOPHONE SKIN <name>` | the skin (look, wood, platinum, cdtv, cd32, 3do) |
+| `RADIO` | the radio in the same window |
+| `RADIO LIST [<country>]`, `FIND <word>`, `GENRE <kind>` | a new list of stations, 30 at most |
+| `RADIO STATIONS`, `RADIO PLAY <number, words or http://…>`, `RADIO ADD http://… <name>` | the list, playing, a station of your own |
+| R | the radio; in the radio, a new list |
 | `GRAMOPHONE HELP` | one line on the command |
 | `MANUAL GRAMOPHONE`, `LEARN GRAMOPHONE`, `HELP GRAMOPHONE` | this chapter, the lesson, the short help |
 | Up, down, Enter | choose, play |
@@ -46,6 +53,7 @@ In Neo DOS the same chapter is `MANUAL GRAMOPHONE`. The lesson is `LEARN GRAMOPH
 | No sound card | The clock still runs and the window says *no sound card: the time runs, no sound* |
 | The place | `ENVARC:gramplace`, as `folder\|track\|milliseconds`; `TYPE ENVARC:gramplace` shows it |
 | The skins | Kept in `ENVARC:gramskin` by `GRAMOPHONE SKIN`; *look* takes the Platinum colours |
-| Not yet | FLAC, MP3, Ogg and a real CD drive (they come with the Linux box and the disc driver), the radio, the mini player on the Bar, the production rooms |
+| The radio | MP3 over http, with the song titles stations send (ICY); lists are plain M3U files in `DH0:radio/` (`mine.m3u`, `found.m3u`); `SETENV SAVE radioserver <name>` takes another directory. Neo sends the directory the country or the word you look for, nothing else. https and AAC stations are refused with a reason; nothing is recorded |
+| Not yet | FLAC, Ogg and a real CD drive (they come with the Linux box and the disc driver), https and AAC radio, the production rooms |
 
 Inspired by: the 3DO CD Player (The 3DO Company, 1993), the CDTV player (Commodore, 1991), the CD32 player (Commodore, 1993), Winamp (Nullsoft, 1997).
