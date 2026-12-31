@@ -646,6 +646,7 @@ The official leitmotiv, since 29 November 2026:
 - **The Task** in DreamCatcher (1.1, 791): open, park and finish a task with its windows and files; `TASK` in Neo DOS and Neo BASIC.
 - **"What do you want to do?"** with a plan and *Undo* (792), **Step into the file** (793), "this/here" by voice and pointer (794, 1.2), ambient triggers off by default (795).
 - **Room (2.5D)** desk mode for ordinary PCs (798, 1.1) and **Space (3D)** with VR (800, 1.2); libraries `neo-25dgui`, `neo-3dsound`, `neo-3dgui` (796, 797, 799); games Crystal: Jewels, Atoms, Arena 22, Orbit (801 to 804). Details: [TASK-3D.md](TASK-3D.md).
+- **Arena 22 grows** (31 December 2026, steps 1639 to 1646, planned): four more droids (*Wasp*, *Tortoise*, *Mole*, *Spider*), five weapons with one new each round, walls, pillars and windows of Belgrade Waterfront that break, more physics (weight, blast chains, wrecks as cover; water, wind and cloth in 1.2), an upgrade screen that waits for you and offers one of three cards, its own sound for every droid and weapon with *Sound on screen*, and in 1.1 an Arena workshop for your own rounds; every part can be switched or set in Prefs › Games. Details: [ROADMAP-1.0.md](ROADMAP-1.0.md), [ACHIEVEMENTS.md](ACHIEVEMENTS.md) 11.3.
 
 ## Plan pages
 
