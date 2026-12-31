@@ -437,7 +437,7 @@ pub fn room(shell: &mut Shell, arg: &str) {
                 }
                 match e {
                     // The help page went away.
-                    Event::Release { .. } => whole = true,
+                    Event::Release { .. } | Event::Look => whole = true,
                     Event::Quit => break 'run,
                     Event::Click { x, y, .. } => {
                         if let Some(i) = picks.at(x, y) {

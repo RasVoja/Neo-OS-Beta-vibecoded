@@ -421,6 +421,9 @@ pub fn open() {
     'run: loop {
         while let Some(e) = ctx.next(&win) {
             redraw = true;
+            if matches!(e, Event::Look) {
+                continue;
+            }
             if st.help {
                 // Any key or click closes the help.
                 if !matches!(e, Event::Wheel(_) | Event::WheelLines(_)) {

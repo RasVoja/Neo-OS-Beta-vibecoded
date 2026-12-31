@@ -201,6 +201,11 @@ fn desk_key(b: u8, modifiers: u64) -> bool {
                 | b'a'
                 | b' '
                 | b','
+                // Win+plus, Win+minus and Win+Esc: the magnifier (1503).
+                | b'+'
+                | b'='
+                | b'-'
+                | 0x1B
                 | 0x1C
                 | 0x1D
                 | 0x1E
@@ -242,6 +247,9 @@ fn desk_key(b: u8, modifiers: u64) -> bool {
     }
     match LAYOUT_SINK.lock().as_ref() {
         Some(port) => {
+            // 0x1B is a message of the desk's own (`desk_message`), so
+            // Win+Esc goes as 0x16.
+            let b = if b == 0x1B { 0x16 } else { b };
             port.try_send(crate::ipc::Message::new(DESK_KEY, [b as u64, 0, 0]));
             DESK_KEYS.fetch_add(1, Ordering::Relaxed);
             true

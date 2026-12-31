@@ -605,6 +605,22 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fx. Large letters, strong contrast, magnifier (31 December 2026, round 98)
+
+About 8 minutes. So far tried only in a virtual machine.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Win+A, *Large and clear* | the desk larger, white on black, Neo DOS text larger; the same again brings it back |
+| 2 | Prefs › User and profiles › *Strong contrast* › White on black; then open Quill, NeoFilm, Hi Fi Sound Box, `TESTER WINDOW` | every one white on black, the chosen row blue with an outline; a picture of anything hard to read |
+| 3 | *Black on white*, with one of those windows open | the window changes at once |
+| 4 | The pointer on black and on a light picture | black with a clear white edge; is it easy to find? |
+| 5 | *Pointer* › Black, white edge, in your usual look | the same pointer there too |
+| 6 | Win+plus three times, move the pointer | a lens beside the pointer, larger each time; Win+minus less, Win+Esc off |
+| 7 | `ZOOM 2 FULL`, move to the edges, then Alt+Tab | the whole screen larger and smooth; the chosen window comes into view; is it quick enough? |
+| 8 | `ZOOM LENS INVERT` | the colours in the lens turned over; the same again turns them back; `ZOOM OFF` |
+| 9 | `ACCESS LARGE ON`, then `ACCESS LARGE OFF` | everything large and white on black; then your own look and sizes back |
+
 ## 4fw. Tuned for this PC (31 December 2026, round 97)
 
 About 10 minutes. **This is the measurement before and after.** So far tried only in a virtual machine, whose numbers say nothing about your PC.

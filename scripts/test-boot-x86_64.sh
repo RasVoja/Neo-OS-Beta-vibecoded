@@ -3581,10 +3581,33 @@ expect "^Sticky keys on."
 expect "^Xy"
 expect "^Saved access=\"pointer=3 sticky focus\" to ENVARC:"
 expect "^Look: High contrast"
-expect "^  High contrast  *on"
+expect "^  High contrast  *white on black"
 expect "^  Pointer size  *3x"
 expect "^Look: Neo Silver"
 expect "^  Win+Tab  *all windows at a glance"
+
+# Steps 1500 to 1503 (round 98): white on black in every program, checked
+# on pictures of four of them (every colour at least 7 to 1 with the page),
+# the black pointer, the magnifier and its keys.
+extra="-monitor unix:$sock,server,nowait"
+shots=$(mktemp -d)
+longest=90
+python3 scripts/sendkeys.py "$sock" 4 "easier toggle\\r{sleep 1}access\\r{sleep 1}access pointer white\\raccess pointer black\\raccess text 1\\r{sleep 1}tester window\\r{sleep 3}{screendump $shots/tester.ppm}{sleep 1}{sendkey esc}{sleep 1}film\\r{sleep 3}{screendump $shots/film.ppm}{sleep 1}{sendkey esc}{sleep 1}soundbox\\r{sleep 3}{screendump $shots/soundbox.ppm}{sleep 1}{sendkey esc}{sleep 1}quill open Documents/a.md\\r{sleep 3}{screendump $shots/quill.ppm}{sleep 1}{sendkey esc}{sleep 1}zoom 1.5 full\\rzoom lens invert\\rzoom 9\\rzoom off\\r{sendkey meta_l-shift-equal}{sleep 1}{sendkey meta_l-esc}{sleep 1}access contrast light\\r{sleep 1}easier toggle\\r{sleep 1}endcli\\r" &
+boot "neo.shell"
+extra=""
+longest=
+[ "$status" -eq 33 ] || fail "contrast in programs: exit status $status, expected 33"
+expect "^  High contrast  *white on black"
+expect "^Pointer: [123]x, white with a black edge"
+expect "^Pointer: [123]x, black with a white edge"
+expect "^Zoom: 1.5x, the whole screen, following the pointer."
+expect "^Zoom: the lens's colours are turned over."
+expect "^Zoom: 1.5x, beside the pointer."
+expect "^Not understood; try ON, OFF or 1.5 to 8."
+expect "^Zoom: off."
+expect "^Easier to read: 1/5"
+python3 scripts/contrast-check.py "$shots"/*.ppm || fail "a program is under 7 to 1 in high contrast"
+rm -r "$shots"
 
 # Round 6 (steps 274, 218, 215, 689, 691, 898, 899, 900, 578, 579, 263,
 # 260, 264, 265, 759, 761, 577).
@@ -4327,7 +4350,7 @@ boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "round 44 (eye effects): exit status $status, expected 33"
 expect "^Night light: warm."
-expect "^Zoom: three times as large, beside the pointer."
+expect "^Zoom: 3.0x, beside the pointer."
 expect "^CRT: Neo DOS as a Galaksija screen"
 expect "^Night light: off."
 expect "^Zoom: off."

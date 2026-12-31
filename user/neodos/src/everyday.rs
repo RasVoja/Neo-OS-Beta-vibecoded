@@ -94,7 +94,11 @@ const EASIER: [(u64, u64, bool, bool); 5] = [
 ];
 
 pub fn easier(arg: &str) {
-    let a = arg.trim();
+    let mut a = arg.trim();
+    // Step 1500: one switch in the Quick panel, 4 of 5 and back.
+    if a.eq_ignore_ascii_case("toggle") {
+        a = if matches!(now_text(b"easier"), "" | "1") { "4" } else { "1" };
+    }
     let Some(k) = a.parse::<usize>().ok().filter(|k| (1..=5).contains(k)) else {
         let now = now_text(b"easier");
         println!(

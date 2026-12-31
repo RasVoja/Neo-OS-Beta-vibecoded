@@ -10,7 +10,10 @@ The owner (31 December 2026): *"Write it in, stress it in the docs and the promo
 
 | What | How | Step |
 | --- | --- | --- |
-| High-contrast look (light) | `ACCESS CONTRAST ON`, View › Choose a look | 150 |
+| **Strong contrast in every Neo program**: white on black, or black on white; at least 7 to 1, checked by the build | `ACCESS CONTRAST DARK`, `LIGHT`, Prefs › User and profiles | 150, 1500, 1501 |
+| **One slider for size and contrast** | `EASIER 1..5`, Win+A › *Large and clear* | 1224, 1500 |
+| **Black pointer with a clear white edge** in every look | `ACCESS POINTER BLACK` | 1502 |
+| **Magnifier**, a lens or the whole screen, 1.5x to 8x | Win+plus, Win+minus, Win+Esc, `ZOOM 2 FULL` | 1503 |
 | Focus ring and the keyboard-only list | `ACCESS FOCUS`, `ACCESS KEYS` | 151 |
 | Sticky keys | `ACCESS STICKY ON` | 152 |
 | Pointer 1x, 2x, 3x and reduced motion | `ACCESS POINTER 3`, `ACCESS MOTION` | 153 |
@@ -22,7 +25,9 @@ The owner (31 December 2026): *"Write it in, stress it in the docs and the promo
 | Sounds shown in words (captions) | `ACCESS CAPTIONS ON` | 159 |
 | Pointer per look and a pointer editor | `POINTER THEME`, `POINTER EDIT` | 370, 371 |
 
-## 2. What comes first (priority of the next coding round)
+## 2. What came first (coded 31 December 2026, round 98)
+
+Still to do from it: the start menu and boot screens in white on black, Linux box programs (with the box), the magnifier following the text cursor. Not tried on a real PC yet.
 
 | Step | What | About |
 | --- | --- | --- |
@@ -40,8 +45,8 @@ Only lines we can stand behind. Lines marked *(after step N)* may be used in pro
 | # | Neo | Windows 11, macOS, GNOME | Promo use |
 | --- | --- | --- | --- |
 | A1 | **One switch makes everything large, and one switch brings your own settings back** (`ACCESS LARGE`, 158) | Windows and macOS spread it over several pages (text size, contrast, pointer, zoom); GNOME has a *Large text* switch with one fixed factor (1.25) | yes, today |
-| A2 | **The same contrast and size in the text shell, the start menu and the boot screens**, not only on the desk (Neo DOS today; start menu and boot screens after 1501) | the Windows Boot Manager and the macOS startup picker do not follow the contrast theme *(to be checked per version)* | Neo DOS today; the rest *(after 1501)* |
-| A3 | **Every own program is checked in CI** at 200 % and 7:1 contrast; a program that fails is not shipped (1500) | no public rule of this kind for the programs in the box *(to be checked)* | *(after 1500)* |
+| A2 | **The same contrast and size in the text shell, the start menu and the boot screens**, not only on the desk (Neo DOS today; start menu and boot screens with the rest of 1501) | the Windows Boot Manager and the macOS startup picker do not follow the contrast theme *(to be checked per version)* | Neo DOS today; the rest *(after the rest of 1501)* |
+| A3 | **Words in every own program are at least 7:1** in strong contrast: the rule is in the library they draw with, a test tries all its colours, and pictures of four programs are checked in CI (1500) | no public rule of this kind for the programs in the box *(to be checked)* | yes, after a test on a real PC |
 | A4 | **Linux programs follow the same slider** (GTK and Qt, 1500) | on GNOME, Qt programs and older GTK 2 programs often ignore the contrast theme | *(after 1500)* |
 | A5 | **Three ways for every option**: graphics, Neo DOS `ACCESS`, Neo BASIC; your settings are a short text file you can copy to another PC | Windows and macOS: graphics only for most options, settings in the registry or property lists | yes, today |
 | A6 | **Runs on older PCs** (from Athlon 64 X2 and Core 2, [REQUIREMENTS.md](REQUIREMENTS.md)): older people often have older computers | Windows 11 needs a newer processor and TPM 2.0 | yes, today |
@@ -56,7 +61,7 @@ Only lines we can stand behind. Lines marked *(after step N)* may be used in pro
 | A mature, full screen reader | Narrator (Windows), VoiceOver (macOS, since 2005), Orca (GNOME) | reader line only; Orca after 1504 |
 | Braille displays | all three | 1.1 (1509) |
 | Voice control of the whole PC | Voice access (Windows 11), Voice Control (macOS) | not planned for 1.0 |
-| Pointer colours and sizes up to 15 | Windows 11 (white, black, inverted, any colour); macOS (outline and fill colour) | 1x to 3x today, black with white edge after 1502 |
+| Pointer colours and sizes up to 15 | Windows 11 (white, black, inverted, any colour); macOS (outline and fill colour) | 1x to 3x, white or black with a clear edge |
 | Years of tests with real users and public conformance reports | Microsoft, Apple | not tested yet (1510) |
 
 So the honest claim is not "the most accessible OS", but: **simpler to set, the same everywhere, and it works on the PC you already have.**

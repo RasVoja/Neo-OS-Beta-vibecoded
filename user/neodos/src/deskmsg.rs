@@ -139,6 +139,10 @@ pub fn show(cmd: &str, text: &str) {
         while let Some(e) = win.poll().ok().flatten() {
             let key = match e {
                 Event::Quit => return close(&win),
+                Event::Look => {
+                    changed = true;
+                    continue;
+                }
                 Event::Key(b) => b,
                 Event::WheelLines(l) => {
                     top = if l > 0 { top.saturating_sub(l as usize) } else { top + (-l) as usize };

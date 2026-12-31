@@ -57,6 +57,11 @@ impl Ctx {
         }
         loop {
             let e = win.poll().ok().flatten()?;
+            if matches!(e, Event::Look) {
+                // Another contrast (step 1500): the window draws itself.
+                self.shown = false;
+                return Some(e);
+            }
             if self.shown {
                 match e {
                     Event::Quit => return Some(e),
@@ -135,7 +140,7 @@ impl Ctx {
                 self.at = None;
                 return false;
             }
-            Event::Release { .. } | Event::Colour(_) => {}
+            Event::Release { .. } | Event::Colour(_) | Event::Look => {}
             _ => {
                 // Any other key or a click outside closes it.
                 self.at = None;

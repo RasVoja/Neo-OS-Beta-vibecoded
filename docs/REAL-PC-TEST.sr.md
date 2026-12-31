@@ -605,6 +605,22 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fx. Krupno slovo, jak kontrast, lupa (31. decembar 2026, runda 98)
+
+Oko 8 minuta. Do sada probano samo u virtuelnoj mašini.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Win+A, *Krupno, kontrastno* | sto veći, belo na crnom, tekst u Neo DOS-u veći; isto još jednom vraća kako je bilo |
+| 2 | Podešavanja › Korisnik i profili › *Jak kontrast* › Belo na crnom; zatim otvori Pero, NeoFilm, Hi Fi Sound Box, `TESTER PROZOR` | svaki je belo na crnom, izabrani red plav sa okvirom; slika svega što se teško čita |
+| 3 | *Crno na belom*, dok je jedan od tih prozora otvoren | prozor se menja odmah |
+| 4 | Pokazivač na crnom i na svetloj slici | crn sa jasnom belom ivicom; da li se lako nalazi? |
+| 5 | *Pokazivač* › Crn, bela ivica, u tvom uobičajenom izgledu | isti pokazivač i tamo |
+| 6 | Win i plus tri puta, pomeraj pokazivač | sočivo pored pokazivača, svaki put veće; Win i minus smanjuje, Win i Esc gasi |
+| 7 | `LUPA 2 CEO`, pomeraj do ivica, zatim Alt+Tab | ceo ekran veći i gladak; izabrani prozor dolazi u vidik; da li je dovoljno brzo? |
+| 8 | `LUPA SOCIVA OBRNI` | boje u sočivu obrnute; isto još jednom ih vraća; `LUPA OFF` |
+| 9 | `ACCESS LARGE ON`, pa `ACCESS LARGE OFF` | sve krupno i belo na crnom; zatim nazad tvoj izgled i veličine |
+
 ## 4fw. Podešeno za ovaj PC (31. decembar 2026, runda 97)
 
 Oko 10 minuta. **Ovo je merenje pre i posle.** Do sada probano samo u virtuelnoj mašini, čiji brojevi ne govore ništa o tvom računaru.
