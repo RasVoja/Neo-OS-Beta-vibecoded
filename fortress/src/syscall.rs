@@ -377,7 +377,7 @@ fn open(handle: u64, ptr: u64, len: u64) -> Result<u64, u64> {
 }
 
 /// Most a single `put` takes: the name and the contents together.
-const MAX_PUT: u64 = 4 * 1024 * 1024 + 512;
+const MAX_PUT: u64 = 16 * 1024 * 1024;
 
 /// The disk has no room for it, or the file is too large.
 pub const ERR_FULL: u64 = ERR_BASE + 5;

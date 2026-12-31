@@ -4470,6 +4470,7 @@ The owner: *"Start coding 187, because the anti freeze matters to me"*.
 - Checked in QEMU: the desk ended by a panic and by a loop, with Neo DOS and Quill open; a boot block does both.
 - `scripts/monkey.py` clicks and types at random on the desk in QEMU: three runs of 150 seconds with three looks, no crash.
 - Fixed: the boot test expected the plan's old share (4.2 %); it reads it from the source now.
+- Fixed: `COPY` refused files over 4 MiB, so a long song or a big photo could not go to a USB stick; now up to 16 MiB in one go. Larger ones come with copying in parts.
 - Not yet: windows come back in their usual place, not where you dragged them; the desk's own windows start anew. A freeze of the kernel itself still needs Reset.
 - Not tried on a real PC yet. About 60 h.
 
