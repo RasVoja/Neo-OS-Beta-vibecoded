@@ -9318,6 +9318,14 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
         }
         return;
     }
+    if prog.eq_ignore_ascii_case("soundfont") || prog.eq_ignore_ascii_case("zvucnifont") {
+        if learn {
+            soundedit::learn();
+        } else {
+            soundedit::manual();
+        }
+        return;
+    }
     if prog.eq_ignore_ascii_case("room") || prog.eq_ignore_ascii_case("soba") {
         if learn {
             room::learn();
@@ -9331,13 +9339,13 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
             "{}",
             if learn {
                 tr(
-                    "UCI <program>: lekcija. Imaju je: PERO, SOBA, FILM, SOUNDBOX.",
-                    "LEARN <program>: a lesson. Have one: QUILL, ROOM, FILM, SOUNDBOX.",
+                    "UCI <program>: lekcija. Imaju je: PERO, SOBA, FILM, SOUNDBOX, ZVUCNIFONT.",
+                    "LEARN <program>: a lesson. Have one: QUILL, ROOM, FILM, SOUNDBOX, SOUNDFONT.",
                 )
             } else {
                 tr(
-                    "PRIRUCNIK <program>: poglavlje. Imaju ga: PERO, SOBA, FILM, SOUNDBOX.",
-                    "MANUAL <program>: the chapter. Have one: QUILL, ROOM, FILM, SOUNDBOX.",
+                    "PRIRUCNIK <program>: poglavlje. Imaju ga: PERO, SOBA, FILM, SOUNDBOX, ZVUCNIFONT.",
+                    "MANUAL <program>: the chapter. Have one: QUILL, ROOM, FILM, SOUNDBOX, SOUNDFONT.",
                 )
             }
         );

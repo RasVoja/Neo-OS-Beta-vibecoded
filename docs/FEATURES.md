@@ -618,6 +618,7 @@ Kept on a page of its own, [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md), with what c
 24. Time Traveller: a restore that shows the past before you go there (the Desk then and now, a list of changes), two confirmations and a return ticket, in a file any system can open
 25. Help that knows where you came from: one search for help, menus, Settings and files, and *If you are coming from…* pages for Windows, Mac, Linux, Amiga and the 8-bit classics
 26. Sharing between people with no cloud and no account, near or far, even with no internet (Pass it on and Beehive), with photo data removed before anything leaves
+27. Tuned for this PC, with proof: whole jobs measured on your own PC, only what helps is kept, bars before and after, and it goes back by itself (planned for 1.0, step 1477)
 
 ## 6. Leitmotiv and slogans (marketing)
 

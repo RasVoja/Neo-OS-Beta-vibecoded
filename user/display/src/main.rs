@@ -4407,6 +4407,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("effects more", ("Animacije: više", "Animations: more")),
             MAct::Dos("anim", ("Animacija izgleda", "The look's animation")),
             MAct::Dos("soundset auto", ("Zvuci izgleda", "The look's sounds")),
+            // Step 1470: the sound font's own window.
+            MAct::Dos("soundfont edit", ("Uredi zvučni font…", "Edit the sound font…")),
             MAct::Dos("saver test", ("Čuvar ekrana (proba)", "Screen saver (try)")),
             // Step 875: the goodbye screens on shutting down.
             MAct::Dos("goodbye", ("Ekrani za rastanak", "Goodbye screens")),
@@ -5100,7 +5102,7 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 4] = ["Quill", "NeoFilm", "SoundBox", "Tester"];
+const SELF_HELP: [&str; 6] = ["Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci"];
 
 /// F1 and Help › This program (step 733): Neo DOS shows the short help of
 /// the window in front (`HELP PROGRAM <its title>`); Neo DOS comes to the
@@ -5352,9 +5354,9 @@ const HUB_CTLS: [&[Ctl]; 9] = [
         // Steps 1466 to 1474: the font, its editor, volume and clicks.
         Ctl::Choice(
             ("Zvučni font", "Sound font"),
-            &[("Bez", "None"), ("Prati izgled", "Follows the look")],
+            &[("Bez", "None"), ("Prati izgled", "Follows the look"), ("Moj", "Mine")],
             27,
-            &["soundfont use off", "soundfont use auto"],
+            &["soundfont use off", "soundfont use auto", "soundfont use mine"],
         ),
         Ctl::Slider(("Glasnoća trenutaka", "Moments' volume"), 29, 0, 100, "soundfont volume ", ("%", "%")),
         Ctl::Switch(("Klikovi koje osećaš", "Clicks you feel"), 28, "clicks on", "clicks off"),

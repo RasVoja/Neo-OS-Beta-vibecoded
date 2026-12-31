@@ -605,6 +605,27 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fl. Your own sounds: the sound font editor, sounds of windows, clicks and spoken moments (31 December 2026, round 87)
+
+About 10 minutes, with the speakers on (line out).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Neo menu › Prefs › Sound › *Sound font › Follows the look*, then open, minimise, restore and close a window | a short sound for each, never louder than the music |
+| 2 | *Moments' volume* to 40 %, then open a window | the same sound, quieter; the music keeps its volume |
+| 3 | *Edit the sound font* (or `SOUNDFONT EDIT`), click *Done*, click higher in the first bar, N, U | you hear the moment; the pitch rises; a note more; the note is gone again |
+| 4 | F1, then F2, then Esc | the short help, the manual, back to the editor |
+| 5 | W with a WAV on `DH0:` or a stick (`TALAS NEW 300`, `TALAS SAVE DH0:hit.wav` makes one) | the list of WAV files; Enter puts it in the moment |
+| 6 | S, then Prefs › Sound | *Saved and in use: SOUNDS:mine.neosound*; *Mine* is lit; *Follows the look* brings the look's sounds back |
+| 7 | E, then `SOUNDFONT IMPORT DH0:mine.neosound.zip` | one ZIP with the font, taken back in |
+| 8 | Play music in Hi Fi Sound Box, then `SOUNDFONT MOMENT done` in Neo DOS | the moment sounds over the music, the music does not stop |
+| 9 | *Clicks you feel* on; pull a slider to its end, snap a window (Win+left), hold the mouse button on the desk, turn the wheel | a very short soft click each time |
+| 10 | `ACCESS CAPTIONS ON`, `SOUNDFONT SAY ON`, `SOUNDFONT MOMENT save` | words on the desk, and the small voice says them |
+| 11 | Arena 22 with the sound font on: finish a round, lose a game | *done* and *error* of your font among the game's sounds |
+| 12 | `BASIC SOUND MOMENT "done"` (SR `ZVUK TRENUTAK "done"`) | the moment sounds |
+
+Same as a list: 1) windows are heard; 2) volume; 3) the editor; 4) F1 and F2; 5) a WAV; 6) save and Mine; 7) ZIP out and in; 8) over music; 9) clicks; 10) words and voice; 11) Arena 22; 12) Neo BASIC.
+
 ## 4fk. A crash with an NVMe disk fixed: the disk's health report (31 December 2026, update S-183)
 
 About 10 minutes, on the installed Neo (NVMe disk) after the update to S-183. Until now Neo asked the NVMe disk for its health report into memory it had already given back, so the disk wrote over another program's memory: Neo could stop with a Guru Meditation soon after the start, or a window could jump.

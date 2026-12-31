@@ -567,11 +567,17 @@ pub fn mix_stereo(music: &mut [i16], clip: &[i16]) -> usize {
 pub struct Desk {
     pub sound: Sound,
     pub clicks: bool,
+    /// Who chose the font: 0 nobody (off), 1 the look, 2 a font of your
+    /// own, 3 another made font.
+    pub kind: u8,
 }
 
 impl Desk {
     pub fn pack(self) -> u64 {
-        self.clicks as u64 | (self.sound.volume as u64) << 8 | self.sound.font.map_or(0, |f| f as u64 + 1) << 16
+        self.clicks as u64
+            | (self.kind as u64 & 3) << 1
+            | (self.sound.volume as u64) << 8
+            | self.sound.font.map_or(0, |f| f as u64 + 1) << 16
     }
 
     pub fn unpack(v: u64) -> Desk {
@@ -582,6 +588,7 @@ impl Desk {
                 volume: (v >> 8 & 0xFF).min(100) as u8,
             },
             clicks: v & 1 != 0,
+            kind: (v >> 1 & 3) as u8,
         }
     }
 }
@@ -685,7 +692,7 @@ mod tests {
     #[test]
     fn the_desk_reads_what_it_is_told() {
         for font in [None, Some(0), Some(32)] {
-            let d = Desk { sound: Sound { font, volume: 40 }, clicks: true };
+            let d = Desk { sound: Sound { font, volume: 40 }, clicks: true, kind: 2 };
             assert_eq!(Desk::unpack(d.pack()), d);
         }
         assert_eq!(unpack_note(pack_note(39, 7, Voice::Triangle, 1319, 260)), (39, 7, Voice::Triangle, 1319, 260));

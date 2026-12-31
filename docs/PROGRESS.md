@@ -4413,6 +4413,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 87 of 31 December 2026: your own sounds (1468, 1470, 1473, 1474)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| One sound for every program (1468) | windows, menus, notes and the timer are heard in the font you chose; a moment never stops the music and is never louder than it | `neo-sound.library` (new, no allocation, 9 host tests): the 40 moments, the 33 fonts, `play_moment`; `hardware` call 53 mixes a clip of one second at most into what is playing (HD Audio: with the next piece; USB sound: into the queue); Arena 22 uses it for attention, error and done; Neo BASIC `SOUND MOMENT "done"` (SR `ZVUK TRENUTAK`) |
+| The editor (1470) | Prefs › Sound › *Edit the sound font*, or Look › Motion and sound: click a moment, click the bars, or take a WAV of yours; S keeps, E makes one ZIP; F1 help, F2 manual, a lesson in Help › Lessons | `SOUNDFONT EDIT`, `SET <moment> <synth 880:90 …\|file.wav>`, `RESET`, `SAVE AS`, `EXPORT`, `IMPORT` (SR `UREDI`, `POSTAVI`, `VRATI`, `SACUVAJ KAO`, `IZVEZI`, `UVEZI`); made fonts never change; `SOUNDFONT USE MINE` |
+| Clicks you feel (1473) | a switch in Prefs › Sound: the end of a slider, a snapped window, a wheel step, a long press, a look tried on | `CLICKS ON\|OFF`, desk message `LOOK_FX` 19 |
+| Sound for access (1474) | every moment can be written on the desk or spoken; its own volume | `ACCESS CAPTIONS ON`, `SOUNDFONT SAY ON`, `SOUNDFONT VOLUME`, `SPEAK VOLUME`, `GAMESOUND VOLUME` |
+
+- Where: `user/neo-sound` (new), `user/neodos/src/soundfont.rs`, `soundedit.rs` (new), `prefs.rs`, `tutwin.rs`, `progdocs.rs`, `moderns.rs`, `arena22.rs`; `user/display/src/sound.rs` (new); `user/arena22`; `user/neo-basic`; `fortress/src/hda.rs`, `usbaudio.rs`, `syscall.rs`; REAL-PC-TEST 4fl.
+- Tested in QEMU: SET, SAVE AS, EXPORT and IMPORT, volumes and spoken moments on a writable disk; a recording of USB sound in which the moment is heard inside a 440 Hz tone; one moment on HD Audio; the editor with F1, F2, a WAV from the list and S (screen pictures), Prefs › Sound, the Lessons window. Not heard by a person yet: how the sounds and the clicks are is for the real PC. Not tested: Arena 22's moments, spoken moments by ear, the Serbian texts on screen.
+- Not done: a game pad's rumble (1473, waits for the pad driver), cutting a recording inside the editor (use Wave), ambient sound (1471), sounds from the window's side (1472).
+- About 230 h (library and kernel 80, editor 60, desk clicks and Prefs 40, access 15, docs and tests 35; 1.44 person-months), counted toward 1.0. Running total about 281.7 person-months, 5.27 % of 5 350.
+
 ## Round 85 of 30 December 2026: sound fonts and the clicks you feel (1466 to 1469, 1473, first parts)
 
 Owner's order (30 December): icon sets, then sound fonts and haptics, then update S-182.

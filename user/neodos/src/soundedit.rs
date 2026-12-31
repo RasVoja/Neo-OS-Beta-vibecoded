@@ -494,6 +494,8 @@ struct Ed {
     before: Option<(usize, Line)>,
     said: Txt,
     help: bool,
+    /// The manual over the window (F2): its first line.
+    manual: Option<usize>,
     files: Option<Files>,
 }
 
@@ -616,7 +618,8 @@ fn draw(win: &Window, w: &Work, e: &Ed) {
     let _ = win.drawn();
 }
 
-const HELP: [(&str, &str); 15] = [
+type Pair = (&'static str, &'static str);
+const HELP: [Pair; 15] = [
     ("Uređivač zvučnog fonta", "The sound font editor"),
     (
         "Levo su 40 trenutaka; plavi su tvoji, crni iz polaznog fonta.",
@@ -655,7 +658,7 @@ const HELP: [(&str, &str); 15] = [
     ),
     ("IZVEZI, UVEZI. Neo BASIC: ZVUK TRENUTAK \"done\".", "EXPORT, IMPORT. Neo BASIC: SOUND MOMENT \"done\"."),
     ("", ""),
-    ("Bilo koji taster zatvara pomoć.", "Any key closes the help."),
+    ("F2: priručnik. Bilo koji taster zatvara pomoć.", "F2: the manual. Any key closes the help."),
 ];
 
 /// The WAVs on DH0:, RAM: and the first stick (not those inside fonts).
@@ -844,6 +847,7 @@ pub fn open(shell: &Shell, arg: &str) {
         before: None,
         said: Txt::new(),
         help: false,
+        manual: None,
         files: None,
     };
     println!(
@@ -868,9 +872,17 @@ pub fn open(shell: &Shell, arg: &str) {
                 Event::Key(b'[') if esc == 1 => esc = 2,
                 Event::Key(b'O') if esc == 1 => esc = 3,
                 Event::Key(k) if esc >= 2 => {
-                    let f1 = esc == 3 && k == b'P';
+                    let (f1, f2) = (esc == 3 && k == b'P', esc == 3 && k == b'Q');
                     esc = 0;
-                    if f1 {
+                    if f2 {
+                        e.manual = if e.manual.is_some() { None } else { Some(0) };
+                    } else if let Some(top) = e.manual {
+                        e.manual = match k {
+                            b'A' => Some(top.saturating_sub(1)),
+                            b'B' => Some(top + 1),
+                            _ => e.manual,
+                        };
+                    } else if f1 {
                         e.help = !e.help;
                     } else if let Some(f) = e.files.as_mut() {
                         match k {
@@ -888,6 +900,8 @@ pub fn open(shell: &Shell, arg: &str) {
                         }
                     }
                 }
+                Event::Key(b' ') if e.manual.is_some() => e.manual = e.manual.map(|t| t + crate::manview::page(H)),
+                Event::Key(_) | Event::Click { .. } if e.manual.is_some() => e.manual = None,
                 Event::Key(_) if e.help => e.help = false,
                 Event::Key(b'\r' | b'\n') if e.files.is_some() => e.take_file(w),
                 Event::Key(_) if e.files.is_some() => {}
@@ -938,7 +952,8 @@ pub fn open(shell: &Shell, arg: &str) {
         }
         if esc == 1 {
             esc = 0;
-            if e.help || e.files.is_some() {
+            if e.manual.is_some() || e.help || e.files.is_some() {
+                e.manual = None;
                 e.help = false;
                 e.files = None;
                 redraw = true;
@@ -957,8 +972,68 @@ pub fn open(shell: &Shell, arg: &str) {
             }
         }
         if redraw {
+            if let Some(top) = e.manual {
+                e.manual =
+                    Some(crate::manview::draw(&win.canvas, W, H, &CHAPTER, top, (BACK, PANEL, ACCENT, INK, MUTED)));
+                let _ = win.drawn();
+                neo_rt::sleep(1);
+                continue;
+            }
             draw(&win, w, &e);
         }
         neo_rt::sleep(1);
     }
+}
+
+// --------------------------------------------------------------- manual, lesson
+
+const MANUAL: [Pair; 9] = [
+    ("Zvučni font daje svakom trenutku sistema zvuk, kao što font slova daje svakom slovu oblik. Trenutaka je 40: otvaranje, greška, gotovo, pošta i drugi.", "A sound font gives every moment of the system a sound, the way a type font gives every letter a shape. There are 40 moments: open, error, done, mail and others."),
+    ("Uključivanje: Podešavanja › Zvuk › Zvučni font › Prati izgled, ili SOUNDFONT USE AUTO. Dok ne izabereš font, sve je tiho.", "Turning it on: Prefs › Sound › Sound font › Follows the look, or SOUNDFONT USE AUTO. Until you pick a font everything is quiet."),
+    ("Uređivač: Podešavanja › Zvuk › Uredi zvučni font, Izgled › Pokret i zvuk, ili ZVUCNIFONT UREDI. Levo su trenuci, desno note izabranog.", "The editor: Prefs › Sound › Edit the sound font, Look › Motion and sound, or SOUNDFONT EDIT. Moments on the left, the notes of the chosen one on the right."),
+    ("Umesto nota može tvoj WAV do jedne sekunde (W). Bilo koja brzina i dubina; Neo ga pretvara u 24 kHz mono.", "Instead of notes it can be a WAV of yours, one second at most (W). Any rate and depth; Neo turns it into 24 kHz mono."),
+    ("S čuva tvoj font u SOUNDS: i pali ga. Gotovi fontovi se nikad ne menjaju; R vraća zvuk polaznog fonta.", "S keeps your font in SOUNDS: and turns it on. The made fonts never change; R brings the base font's sound back."),
+    ("E pravi jedan ZIP na DH0: za drugi računar; tamo ZVUCNIFONT UVEZI <fajl>.", "E makes one ZIP on DH0: for another computer; there SOUNDFONT IMPORT <file>."),
+    ("Jačina: trenuci (SOUNDFONT VOLUME), glas (SPEAK VOLUME) i igre (GAMESOUND VOLUME) imaju svoju jačinu.", "Volume: moments (SOUNDFONT VOLUME), the voice (SPEAK VOLUME) and games (GAMESOUND VOLUME) each have their own."),
+    ("Bez sluha ili bez zvučnika: ACCESS CAPTIONS ON piše trenutak na stolu. Bez gledanja: SOUNDFONT SAY ON ga izgovara.", "Without hearing or speakers: ACCESS CAPTIONS ON writes the moment on the desk. Without looking: SOUNDFONT SAY ON speaks it."),
+    ("Klikovi koje osećaš (KLIKOVI ON): kratak mek klik na ivici klizača, pri prijanjanju prozora, na korak točkića i dug pritisak.", "Clicks you feel (CLICKS ON): a short soft click at a slider's edge, when a window snaps, on a wheel step and a long press."),
+];
+
+pub(crate) const LESSON: [Pair; 4] = [
+    ("1/4: Otvori Podešavanja › Zvuk i kod Zvučni font izaberi Prati izgled. Otvori i zatvori Fioku: čuješ dva trenutka.", "1/4: Open Prefs › Sound and at Sound font choose Follows the look. Open and close the Drawer: you hear two moments."),
+    ("2/4: Klikni Uredi zvučni font. Klikni trenutak Gotovo (done): čuješ ga, a desno su njegove note.", "2/4: Click Edit the sound font. Click the moment Done: you hear it, and its notes are on the right."),
+    ("3/4: Klikni viši deo prvog stubića: ton raste. N dodaje notu, U poništava.", "3/4: Click higher in the first bar: the pitch rises. N adds a note, U undoes."),
+    ("4/4: Pritisni S. Tvoj font je sačuvan i radi; vraćanje: Podešavanja › Zvuk › Prati izgled.", "4/4: Press S. Your font is saved and in use; the way back: Prefs › Sound › Follows the look."),
+];
+
+pub(crate) const CHAPTER: crate::manview::Chapter = crate::manview::Chapter {
+    title: ("Zvučni fontovi · priručnik (F2)", "Sound fonts · manual (F2)"),
+    sections: &[
+        (("Vodič za korisnika", "User guide"), &MANUAL),
+        (("Lekcija: moj prvi zvuk", "Lesson: my first sound"), &LESSON),
+    ],
+};
+
+/// MANUAL SOUNDFONT (SR PRIRUCNIK ZVUCNIFONT).
+pub fn manual() {
+    println!("{}", tr("Zvučni fontovi · priručnik", "Sound fonts · manual"));
+    for (k, p) in MANUAL.iter().enumerate() {
+        println!("  {}. {}", k + 1, tr(p.0, p.1).as_str());
+    }
+    println!("{}", tr("Lekcija: UCI ZVUCNIFONT.", "A lesson: LEARN SOUNDFONT."));
+}
+
+/// LEARN SOUNDFONT (SR UCI ZVUCNIFONT).
+pub fn learn() {
+    println!("{}", tr("Lekcija: moj prvi zvuk.", "Lesson: my first sound."));
+    for p in LESSON.iter() {
+        println!("  {}", tr(p.0, p.1).as_str());
+    }
+    println!(
+        "{}",
+        tr(
+            "Ispod haube: ZVUCNIFONT POSTAVI done synth 880:90 1109:90; TYPE SOUNDS:moj.neosound/font.txt.",
+            "Under the hood: SOUNDFONT SET done synth 880:90 1109:90; TYPE SOUNDS:mine.neosound/font.txt."
+        )
+    );
 }

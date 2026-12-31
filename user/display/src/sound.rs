@@ -37,9 +37,9 @@ pub fn note(v: u64) {
     OWN[m * 8 + place].store(v, Ordering::Relaxed);
 }
 
-/// For Prefs: 0 no font, 1 a font.
+/// For Prefs: 0 no font, 1 the look's, 2 your own, 3 another one.
 pub fn font_on() -> u64 {
-    Desk::unpack(TOLD.load(Ordering::Relaxed)).sound.font.is_some() as u64
+    Desk::unpack(TOLD.load(Ordering::Relaxed)).kind as u64
 }
 
 pub fn clicks_on() -> u64 {

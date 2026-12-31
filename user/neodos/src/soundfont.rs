@@ -279,7 +279,15 @@ pub fn apply_env(name: &str, _text: &str) {
 /// Tells the desk; also after a font in SOUNDS: changed.
 pub fn tell_desk() {
     let clicks = var_text("clicks").is_some_and(|t| t.trim().eq_ignore_ascii_case("on"));
-    neo_rt::tell_desk(neo_rt::LOOK_FX, 19, neo_sound::Desk { sound: for_programs(), clicks }.pack());
+    let auto = var_text("soundfont").is_none_or(|t| t.trim().eq_ignore_ascii_case("auto"));
+    let kind = match chosen() {
+        _ if !sound_on() => 0,
+        None => 0,
+        Some(Which::File) => 2,
+        Some(Which::Made(_)) if auto => 1,
+        Some(Which::Made(_)) => 3,
+    };
+    neo_rt::tell_desk(neo_rt::LOOK_FX, 19, neo_sound::Desk { sound: for_programs(), clicks, kind }.pack());
     if !sound_on() || !matches!(chosen(), Some(Which::File)) {
         return;
     }
@@ -373,7 +381,25 @@ fn moments_list() {
 }
 
 pub(crate) fn use_font(word: &str) {
-    let w = word.trim();
+    let mut w = word.trim();
+    // MINE (SR MOJ): the font in use when it is yours, else the one the
+    // editor saves, in either language.
+    if ["mine", "moj"].iter().any(|m| w.eq_ignore_ascii_case(m)) {
+        let now = if matches!(chosen(), Some(Which::File)) { var_text("soundfont").unwrap_or("").trim() } else { "" };
+        match [now, "moj", "mine"].into_iter().find(|n| !n.is_empty() && font_txt(n).is_some()) {
+            Some(n) => w = n,
+            None => {
+                println!(
+                    "{}",
+                    tr(
+                        "Još nemaš svoj zvučni font: ZVUCNIFONT UREDI ga pravi (S čuva).",
+                        "You have no sound font of your own yet: SOUNDFONT EDIT makes one (S keeps it)."
+                    )
+                );
+                return;
+            }
+        }
+    }
     let pick: Txt = if w.eq_ignore_ascii_case("auto") || w.eq_ignore_ascii_case("prati") {
         txt("auto")
     } else if w.eq_ignore_ascii_case("off") {

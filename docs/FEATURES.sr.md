@@ -618,6 +618,7 @@ Na posebnoj strani, [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md), uz svaku sta
 24. Vremeplov: vraćanje koje pokaže prošlost pre nego što odeš tamo (Sto tada i sada, spisak promena), dve potvrde i povratna karta, u fajlu koji svaki sistem može da otvori
 25. Pomoć koja zna odakle dolaziš: jedna pretraga za pomoć, menije, Podešavanja i fajlove, i strane *Ako prelazite sa…* za Windows, Mac, Linux, Amigu i 8-bitne klasike
 26. Deljenje među ljudima bez oblaka i bez naloga, blizu ili daleko, čak i bez interneta (Dodaj dalje i Košnica), uz uklanjanje podataka sa slika pre nego što išta ode
+27. Podešeno za ovaj PC, sa dokazom: celi poslovi izmereni na tvom računaru, ostaje samo ono što pomaže, stubići pre i posle, a vraća se samo (planirano za 1.0, korak 1477)
 
 ## 6. Lajtmotiv i slogani (marketing)
 

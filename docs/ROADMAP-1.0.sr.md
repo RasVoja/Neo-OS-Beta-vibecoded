@@ -2070,13 +2070,13 @@ Vlasnik (27. decembar 2026) je tražio zvučne pakete po temama koji se menjaju 
 | --- | --- | --- | --- |
 | 1466 | (**prvi deo kodiran**, runda 85: `SOUNDFONT`, 33 fonta, 40 trenutaka, fontovi u `SOUNDS:` sa synth redovima ili WAV-om, `SOUNDFONT MAKE`, `KLIKOVI` za 1473; REAL-PC-TEST 4fh) Fajl zvučnog fonta (`.neosound`) i ime `SOUNDS:`; današnji SOUNDSET setovi postaju prvi fontovi | 1.0, **prioritet** | 2 č-m |
 | 1467 | Spisak trenutaka (oko 40 zvučnih ikonica), rezerva je *Neo Silver* | 1.0, **prioritet** | 1,5 č-m |
-| 1468 | `neo-sound.library`: `play_moment` za programe, igre i Neo BASIC | 1.0, **prioritet** | 2 č-m |
+| 1468 | (**kodirano**, runda 87: `user/neo-sound`, `hardware` poziv 53, Arena 22, Neo BASIC `ZVUK TRENUTAK`; REAL-PC-TEST 4fl) `neo-sound.library`: `play_moment` za programe, igre i Neo BASIC | 1.0, **prioritet** | 2 č-m |
 | 1469 | Zvučni font za svaki sadašnji izgled (srpski ugao gde pristaje) | 1.0, **prioritet** | 2,5 č-m |
-| 1470 | Uređivač tema › kartica Zvuci, snimi, izvezi, uvezi font | 1.0, **prioritet** | 1 č-m |
+| 1470 | (**kodirano**, runda 87: `ZVUCNIFONT UREDI` sa F1, F2 i lekcijom, `POSTAVI`, `SACUVAJ KAO`, `IZVEZI`, `UVEZI`; REAL-PC-TEST 4fl) Uređivač tema › kartica Zvuci, snimi, izvezi, uvezi font | 1.0, **prioritet** | 1 č-m |
 | 1471 | Ambijentalni zvuk i stanje kao zvuk (isključeno dok ga ne uključiš) | 1.0, kraj | 1 č-m |
 | 1472 | Prostorne zvučne ikonice (stereo, slušalice, Soba 2.5D) | 1.0, kraj (uz 797) | 1,5 č-m |
-| 1473 | Zvučna haptika: meki klikovi za ivicu klizača, prijanjanje, korak točkića, dugi pritisak, vibracija džojpeda | 1.0, **prioritet** | 1 č-m |
-| 1474 | Zvuk za pristupačnost: trenuci na ekranu, izgovoreni trenuci, posebne jačine | 1.0, kraj | 1 č-m |
+| 1473 | (**kodirano** osim vibracije džojpeda, runda 87: `KLIKOVI`; REAL-PC-TEST 4fl) Zvučna haptika: meki klikovi za ivicu klizača, prijanjanje, korak točkića, dugi pritisak, vibracija džojpeda | 1.0, **prioritet** | 1 č-m |
+| 1474 | (**kodirano**, runda 87: reči na stolu, `SOUNDFONT SAY ON`, posebne jačine; REAL-PC-TEST 4fl) Zvuk za pristupačnost: trenuci na ekranu, izgovoreni trenuci, posebne jačine | 1.0, kraj | 1 č-m |
 | 1475 | Zvuk kao ulaz: pljesak pauzira Hi Fi Sound Box, merač mikrofona (uz Sonic Catcher) | 1.1 | 1,5 č-m |
 
 **1.0 raste za 13,5 č-m, 1.1 za 1,5 č-m.** Sledeći slobodan korak posle ovih bio je 1476.
@@ -2089,7 +2089,7 @@ Vlasnik (31. decembar 2026): *„Idealna optimizacija bi bila za CPU/GPU/ i I/O 
 
 | Korak | Šta | GUI / Neo DOS | Inspirisano (izvor, platforma, godina) | Verzija | Oko |
 | --- | --- | --- | --- | --- | --- |
-| 1477 | **Podešeno za ovaj PC**: Neo izmeri nekoliko celih poslova (crtanje, providnost, pakovanje, memorija, disk), za svaki izabere najbrži gotov put i pamti izbor za ovaj hardver; novi procesor, kartica ili disk ga pokreće ponovo. Prvi gotov profil je test računar: Threadripper PRO 3945WX (Zen 2), 64 GB, WRX80, Arc B580, NVMe | Prefs › Napredno › *Podešeno za ovaj PC*: stubići pre i posle, *Vrati*; `PODESI [PROBA\|KORISTI\|ISKLJUCI\|POKAZI]` (EN `TUNE`) | SetPatch (AmigaOS, 1980-te i 1990-te); ATLAS (Univerzitet Tenesi, 1990-te) | **1.0** | 1,5 č-m |
+| 1477 | **Podešeno za ovaj PC**: Neo izmeri nekoliko celih poslova (crtanje, providnost, pakovanje, memorija, disk), za svaki izabere najbrži gotov put i pamti izbor za ovaj hardver; novi procesor, kartica ili disk ga pokreće ponovo. Prvi gotov profil je test računar: Threadripper PRO 3945WX (Zen 2), 64 GB, WRX80, Arc B580, NVMe | Prefs › Napredno › *Podešeno za ovaj PC*: stubići pre i posle, vraća se samo kad ne pomaže, *Vrati* ručno; `PODESI [PROBA\|KORISTI\|ISKLJUCI\|POKAZI]` (EN `TUNE`) | SetPatch (AmigaOS, 1980-te i 1990-te); ATLAS (Univerzitet Tenesi, 1990-te) | **1.0** | 1,5 č-m |
 | 1478 | **AVX2 u Neo programima**: Fortress čuva široke registre svake niti (XSAVE), zatim AVX2 putevi za providnost, popunjavanje, promenu veličine slike i boje, uz današnje SSE2 kopiranje sprajtova | ništa se ne podešava; `BENCH 25D` pokazuje svaki put | MMX (Intel, 1997); Pixman (2007) | **1.0** | 1,5 č-m |
 | 1479 | **Prevedeno na brzinu gde vredi**: nekoliko vrućih biblioteka (ZIP, Crunch, slike, crtanje) prevodi se na brzinu, sve ostalo ostaje malo | ništa se ne podešava; `BENCH` | MorphOS i Amiga kruncheri (1990-te), obrnuto | **1.0** | 0,5 č-m |
 | 1480 | **Ulaz i izlaz za disk i mrežnu karticu koje imaš**: veličina zahteva i dubina reda iz merenja, čitanje unapred, prekid na jezgru koje ga čeka; prvo za NVMe disk i LAN test računara | Merač › Diskovi; `PODESI PROBA DISK`, `IOSTAT` | BeOS (1995); io_uring (Linux, 2019) | **1.0** | 1 č-m |

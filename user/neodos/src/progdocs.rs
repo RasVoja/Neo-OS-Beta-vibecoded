@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 14] = [
+pub const PAGES: [Page; 15] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -309,6 +309,27 @@ pub const PAGES: [Page; 14] = [
         keys_help: (
             "Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik, O fascikla, V vizuelizator; SOUNDBOX SKIN; PRIRUCNIK SOUNDBOX, UCI SOUNDBOX.",
             "Up, down, Enter, Space, N, P, S, left, right (5 s), the mouse; F1 help, F2 manual, O folder, V visualiser; SOUNDBOX SKIN; MANUAL SOUNDBOX, LEARN SOUNDBOX.",
+        ),
+    },
+    Page {
+        keys: &["soundfont", "zvucnifont", "sounds", "zvuci"],
+        name: ("Zvučni fontovi", "Sound fonts"),
+        what: (
+            "Zvuk za svaki od 40 trenutaka sistema: font po izgledu, ili tvoj iz uređivača.",
+            "A sound for each of the system's 40 moments: a font per look, or your own from the editor.",
+        ),
+        based: (
+            "Neo kod, neo-sound.library; ugledano na earcons (1989) i SonicFinder (Apple Macintosh, 1989).",
+            "Neo's own code, neo-sound.library; modelled on earcons (1989) and SonicFinder (Apple Macintosh, 1989).",
+        ),
+        first: [
+            ("SOUNDFONT USE AUTO, ili Podešavanja › Zvuk › Prati izgled.", "SOUNDFONT USE AUTO, or Prefs › Sound › Follows the look."),
+            ("ZVUCNIFONT UREDI otvara prozor sa svim trenucima.", "SOUNDFONT EDIT opens the window with all the moments."),
+            ("S čuva tvoj font u SOUNDS: i pali ga.", "S keeps your font in SOUNDS: and turns it on."),
+        ],
+        keys_help: (
+            "Strelice, P, N, X, V, W, R, U, S, E, miš; F1 pomoć, F2 priručnik; PRIRUCNIK ZVUCNIFONT, UCI ZVUCNIFONT.",
+            "Arrows, P, N, X, V, W, R, U, S, E, the mouse; F1 help, F2 manual; MANUAL SOUNDFONT, LEARN SOUNDFONT.",
         ),
     },
 ];
