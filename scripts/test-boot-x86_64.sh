@@ -1198,6 +1198,9 @@ Send the list of programs for the school by Friday, please. It rained all day.
 TXT
 echo "Computers and programs of the school." > "$texts/school/b.txt"
 echo "A pie with cheese and eggs." > "$texts/school/c.txt"
+kept=$(mktemp)
+cp "$rwdisk" "$kept"
+keptdisk="$diskfile $diskopt"
 fresh_disk
 tar --format=ustar --owner=0 --group=0 --numeric-owner -rf "$rwdisk" -C "$texts" school
 rm -r "$texts"
@@ -1216,6 +1219,9 @@ expect "^The next step: Look at a related text: DH0:school/b.txt"
 expect "^It names a date: ASSIST NOTES ADD"
 expect "^  today:\|^  this week:"
 expect "^No file ram:none.md"
+mv "$kept" "$rwdisk"
+diskfile=${keptdisk%% *}
+diskopt=${keptdisk#* }
 # CATCH 889 (round 92): a tone into the line input comes back out of the
 # WAV with its pitch, without a jump, over two files. SDL's disk driver
 # feeds the tone; where QEMU has no SDL the input is silence and only the
