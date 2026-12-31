@@ -93,6 +93,10 @@ What NBPOS plans that neither Windows 11 nor a usual Linux desktop does out of t
 - Widgets as a screen behind the programs
 - Neo Zen: size, start time and memory checked on every change (step 391)
 
+## 9. Accessibility
+
+Full comparison in [ACCESSIBILITY.md](ACCESSIBILITY.md). Short: Windows 11 and macOS are ahead today (mature screen readers, Braille, voice control, years of tests); Neo is ahead on **one switch for everything and back** (`ACCESS LARGE`), **three ways** for every option, **older PCs** and **no account**; the same contrast in Neo DOS, the start menu and every program comes with steps 1500 to 1503.
+
 ## Where NBPOS is not proven
 
 Said plainly, so the table above is not read as a promise:
