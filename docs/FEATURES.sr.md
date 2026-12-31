@@ -646,6 +646,7 @@ Zvanični lajtmotiv, od 29. novembra 2026:
 - **Zadatak** u DreamCatcher-u (1.1, 791): otvori, odloži i završi zadatak sa prozorima i fajlovima; `TASK` u Neo DOS-u i Neo BASIC-u.
 - **„Šta želiš da uradiš?”** sa planom i *Poništi* (792), **Uđi u fajl** (793), „ovo/ovde” glasom i mišem (794, 1.2), ambijentalni okidači isključeni podrazumevano (795).
 - **Soba (2.5D)** mod radnog stola za obične računare (798, 1.1) i **Prostor (3D)** sa VR-om (800, 1.2); biblioteke `neo-25dgui`, `neo-3dsound`, `neo-3dgui` (796, 797, 799); igre Kristal: Dragulji, Atomi, Arena 22, Orbita (801 do 804). Detalji: [TASK-3D.sr.md](TASK-3D.sr.md).
+- **Arena 22 raste** (31. decembar 2026, koraci 1639 do 1646, planirano): još četiri droida (*Osa*, *Kornjača*, *Krtica*, *Pauk*), pet oružja i jedno novo svake runde, zidovi, stubovi i prozori Beograda na vodi koji se ruše, više fizike (težina, lanci eksplozija, olupine kao zaklon; voda, vetar i tkanina u 1.2), ekran nadogradnje koji čeka tebe i nudi jednu od tri kartice, svoj zvuk za svakog droida i svako oružje uz *Zvuk na ekranu*, a u 1.1 Radionica arene za tvoje runde; svaki deo se uključuje ili podešava u Podešavanja › Igre. Detalji: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md) 11.3.
 
 ## Strane plana
 
