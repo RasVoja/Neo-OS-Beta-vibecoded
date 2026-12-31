@@ -172,7 +172,7 @@ const PRACTICE: &str = "RAM:vezba.md";
 /// Which step of the lesson is next (0 = not started).
 static STEP: AtomicU8 = AtomicU8::new(0);
 
-const STEPS: [Pair; 4] = [
+pub(crate) const STEPS: [Pair; 4] = [
     (
         "1/4: Otvori vežbu: PERO OTVORI RAM:vezba.md. Napiši naslov u prvom redu, sa # ispred (# Moj dan). Esc čuva i zatvara.",
         "1/4: Open the practice copy: QUILL OPEN RAM:vezba.md. Write a heading on the first line, with # in front (# My day). Esc saves and closes.",

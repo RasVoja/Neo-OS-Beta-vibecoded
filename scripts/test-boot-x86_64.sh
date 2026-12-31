@@ -81,6 +81,8 @@ expect "Self-test: HDR from the EDID ok (PQ true, HLG true, 603 nits, BT.2020 tr
 expect "Self-test: page protection ok"
 expect "^Page protection: NX on, global kernel pages on, SMEP .*SMAP not yet; 1 GiB pages: not used (steps 497 to 501)."
 expect "Self-test: TLSF real-time allocator ok (512 blocks x 8 rounds, pool whole again"
+# Step 777 (round 77): the TLSF timing test, counted in steps, not cycles.
+expect "Self-test: TLSF.* [0-3] steps per allocation and [0-3] per free at most (constant time)"
 expect "Self-test: jobs on every processor ok (256 jobs on 4 of 4 processors)"
 expect "Self-test: a block per processor ok (4 blocks"
 expect "ACPI [0-9.+]*: 4 CPUs, I/O APIC at 0xfec00000, [0-9]* interrupt overrides, power off ready."
@@ -865,6 +867,50 @@ input=""
 expect "^neo:prefs/look"
 expect "^The link is in the clipboard"
 expect "^Clipboard (14 bytes):"
+# IMAGE WRITE 763 (round 78): an image to a whole stick, its .sha256
+# checked first, every piece read back; refused from the stick itself.
+if command -v mkfs.fat >/dev/null && command -v mcopy >/dev/null; then
+    iw=$(mktemp -d)
+    head -c 300000 /dev/urandom >"$iw/small.img"
+    (cd "$iw" && sha256sum small.img >small.img.sha256)
+    printf '%064d  bad.img\n' 0 >"$iw/bad.img.sha256"
+    cp "$iw/small.img" "$iw/bad.img"
+    truncate -s 16M "$iw/src.img"
+    mkfs.fat -F 16 "$iw/src.img" >/dev/null
+    mcopy -i "$iw/src.img" "$iw/small.img" "$iw/small.img.sha256" "$iw/bad.img" "$iw/bad.img.sha256" ::/
+    truncate -s 8M "$iw/dst.img"
+    extra="-drive file=$iw/src.img,format=raw,if=none,id=st0 -drive file=$iw/dst.img,format=raw,if=none,id=st1 -device qemu-xhci -device usb-storage,drive=st0 -device usb-storage,drive=st1"
+    input='image write usb0:small.img to usb1\rimage write usb0:small.img to usb0 yes\rimage write usb0:bad.img to usb1 yes\rimage write usb0:small.img to usb1 yes\rendcli\r'
+    boot "neo.shell"
+    input=""
+    extra=""
+    [ "$status" -eq 33 ] || fail "IMAGE WRITE 763: exit status $status, expected 33"
+    expect "^The image's SHA-256 matches its .sha256 file."
+    expect "^Everything on the stick now will be erased and cannot come back."
+    expect "^The image is on the very stick that would be erased."
+    expect "^The SHA-256 does not match the .sha256 file"
+    expect "^Written 292 KiB to USB1, every piece read back and the same."
+    cmp -n 300000 "$iw/small.img" "$iw/dst.img" || fail "IMAGE WRITE 763: the stick does not hold the image"
+    rm -rf "$iw"
+fi
+# LIGHTS and DISKHEALTH 763 (round 80): a failing NVMe disk (QEMU's
+# critical warning) lights the status strip amber, the Lamp on the Bar.
+olddev=$diskdev
+diskdev="-device nvme,drive=d0,serial=neo0002,smart_critical_warning=4"
+input='diskhealth\rlights\rendcli\r'
+boot "neo.shell"
+input=""
+diskdev=$olddev
+[ "$status" -eq 33 ] || fail "LIGHTS 763: exit status $status, expected 33"
+expect "^Verdict: the disk is failing. Copy your work now (BACKUP DH0:)."
+expect "The disk is failing: copy your work now (BACKUP DH0:); DISKHEALTH says why."
+# WHATSNEW 765 (round 76): what this release brings, and its kind.
+input='whatsnew\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "WHATSNEW 765: exit status $status, expected 33"
+expect "^What is new in this release (every fourth release is a Generalka, only fixes):"
+expect "^  - The Drawer with keys and mouse: DRAWER DH0: GO"
 # DRAWER 764 (round 71): hidden files switch, the link needs an open drawer.
 input='drawer link\rdrawer hidden on\rdrawer hidden off\rendcli\r'
 boot "neo.shell"
@@ -886,6 +932,49 @@ expect "^  Found \"Voj\": place [0-9]* (Vojin "
 expect "^  Found \"mil\": place [0-9]* (Mil"
 expect "^  End: place 100000 chosen"
 [ "$(grep -c '^KIT: all good.' "$log")" -eq 2 ] || fail "KIT is not all good"
+# SOUND FONTS 1466-1469 (round 85): 33 made fonts, 40 moments, a font of
+# your own in SOUNDS: made from Candy, read back and used. On a disk of
+# its own, so the writable DH0: the next blocks use stays as it was.
+sfdisk=$(mktemp)
+cp "$disk" "$sfdisk"
+olddiskfile=$diskfile
+olddiskopt=$diskopt
+diskfile="$sfdisk"
+diskopt="cache=writethrough"
+input='soundfont\rsoundfont moments\rsoundfont use neon\rsoundfont play done\rsoundfont make moj from candy\rsoundfont info moj\rsoundfont use moj\rsoundfont play mail\rsoundfont use nema\rendcli\r'
+boot "neo.shell"
+input=""
+diskfile=$olddiskfile
+diskopt=$olddiskopt
+rm -f "$sfdisk"
+[ "$status" -eq 33 ] || fail "SOUND FONTS 1466: exit status $status, expected 33"
+expect "^    31 neon        Night Neon: a synth$"
+expect "^    battery    the battery is low$"
+expect "^Sound font: Night Neon: a synth"
+expect "^Playing: Done · Night Neon: a synth"
+expect "^Made: SOUNDS:moj.neosound/font.txt (from Candy: sugar bells); SOUNDFONT USE moj"
+expect "^Font: moj · author - · licence CC0 · moments 40/40"
+expect "^Sound font: your font moj"
+expect "^Playing: Mail · moj"
+expect "^No sound font called nema"
+# ICON SETS 1437 (round 83): every look has its own set; ICONS SET picks
+# one by hand, LOOK follows the look again.
+input='icons set geos\ricons sets\ricons set look\ricons set nema\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ICON SETS 1437: exit status $status, expected 33"
+expect "^Icon set: GEOS (pixel)"
+expect "^  13 geos  *GEOS  *pixel  *GEOS  <- now"
+expect "^  31 neon  *Night Neon  *neon  *Night Neon$"
+expect "^The icons follow the look: Neo Retrofuture"
+expect "^No icon set called nema"
+# ICON EDITOR 1438 (round 84): my set needs the editor's colours first.
+input='icons set mine\rsetenv iconbase classic\rsetenv iconmine FF0000,959595,FFFFFF,3B67A2,7B7B7B,AFAFAF,AA907C,FFA997\rsetenv iconmine2 C86F00,0D6F78,2E8B3A,C0302A,E8C547,6B4A2B,9FC6E8,3A3A50\ricons set mine\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ICON EDITOR 1438: exit status $status, expected 33"
+expect "^No set of your own yet: ICONS EDIT makes one (S keeps it)."
+expect "^Icon set: my set"
 # Steps 223, 224, 225, 302, 333 to 336, 366, 367 and 227 (11 December
 # 2026): Neo Kit gadgets, the theme file, Neo icons, thumbnails and their
 # cache, GFX MODE, Help for the whole system, TOUR FROM, NOTIFY.
@@ -901,6 +990,7 @@ expect "^  A bad colour found at byte 12.$"
 expect "^THEME: all good."
 expect "^  Help         16:"
 expect "^ICONS: all good."
+expect "^  33 look sets, each draws all 34 icons: 2244$"
 expect "^THUMB test 640x360: 640 x 360 -> 96 x 54 in [0-9]* ms; in the cache 1 thumbnails"
 expect "^  The gradient is kept in the thumbnail.$"
 expect "^THUMB test 640x360: 96 x 54 from the cache"
@@ -2416,7 +2506,9 @@ tz Europe/Belgrade
 date
 echo echo Zdravo od starta >dh0:s/on-start
 echo echo Laku noc >dh0:s/on-shutdown
+echo echo Cuvar krenuo >dh0:s/on-blank
 events
+events fire blank
 endcli
 '
 boot "neo.shell"
@@ -2426,6 +2518,10 @@ expect "^default  *10.0.2.2  *lan0"
 expect "^Saved tz=Europe/Belgrade to ENVARC:"
 expect "^20[0-9-]* [0-9:]* CES*T (local)"
 expect "^  start     DH0:s/on-start     has a script"
+# Round 74 (step 770): the blank event, as the desk calls it when the saver starts.
+expect "^  blank     DH0:s/on-blank     has a script"
+expect "^Event blank (DH0:s/on-blank)"
+expect "^Cuvar krenuo$"
 expect "^Event shutdown (DH0:s/on-shutdown)"
 expect "^Laku noc$"
 input='endcli

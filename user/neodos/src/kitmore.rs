@@ -350,6 +350,8 @@ pub fn icons_cmd() {
         tr("Sjaj pod mišem: oko ikone.", "Hover glow: round the icon."),
         if glow { "" } else { " (WRONG)" }
     );
+    // Step 1437: every look's set.
+    ok &= crate::iconsets::check(buf);
     verdict(ok, "ICONS");
 }
 

@@ -33,6 +33,12 @@ pub const BOING: u64 = 2;
 pub const CLOCK: u64 = 3;
 pub const GLANCE: u64 = 4;
 
+/// The saver has just started (once per start; the blank event).
+static STARTED: AtomicBool = AtomicBool::new(false);
+pub fn started() -> bool {
+    STARTED.swap(false, Ordering::Relaxed)
+}
+
 pub fn showing() -> bool {
     let kind = KIND.load(Ordering::Relaxed);
     if kind == 0 || super::srbija::kolo_showing() {
@@ -69,6 +75,9 @@ pub fn tick(ms: i32) -> bool {
         return false;
     }
     let before = RUN_MS.fetch_add(ms, Ordering::Relaxed);
+    if before == 0 {
+        STARTED.store(true, Ordering::Relaxed);
+    }
     before / 50 != (before + ms) / 50
 }
 

@@ -220,7 +220,8 @@ grep -a "^Renewal\|^File:\|^  bootfs\|built from\|earlier version\|Installer did
 [ "$status" -eq 33 ] || { tail -40 "$log"; fail "differential update: exit status $status, expected 33"; }
 expect "^File: USB0:neo-update-delta.tar"
 expect "^New version: Neo update .*differential)"
-expect "^  - Renewal: one place shows what an update brings"
+# The news come from whatsnew.txt (step 765), its first line says the kind.
+expect "^  - Release: new features."
 expect "^  bootfs.tar .*changes, only the difference travels"
 expect "^  bootfs.tar built from the installed one: [0-9]* KiB carried instead of [0-9]* KiB (differential update, step 280)."
 expect "^  bootfs.tar ([0-9]* KiB) updated"

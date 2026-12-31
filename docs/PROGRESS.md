@@ -4413,6 +4413,165 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 85 of 30 December 2026: sound fonts and the clicks you feel (1466 to 1469, 1473, first parts)
+
+Owner's order (30 December): icon sets, then sound fonts and haptics, then update S-182.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The sound font and SOUNDS: (1466) | pick a font, or let it follow the look; every program's moments then sound in that voice | `SOUNDFONT LIST|USE <font>|AUTO|OFF|PLAY <moment> [<font>]|INFO <name>` (SR `ZVUCNIFONT`); fonts of your own in `SOUNDS:` (DH0:sounds/) as `<name>.neosound/font.txt`: `name=`, `author=`, `licence=`, `base=`, `voice=`, one line per moment (`synth hertz:ms …` or a 24 kHz mono 16-bit WAV beside it); missing moments come from the base font; `SOUNDFONT MAKE <name> [FROM <font>]` writes one to start from |
+| The 40 moments (1467) | system, windows, files, messages, input, time and devices, each with a line saying when it sounds | `SOUNDFONT MOMENTS`; a moment is a shape (scale steps and lengths) that each font plays in its own root, scale, voice and pace |
+| One call for programs (1468) | — | `soundfont::moment("done")` in Neo DOS (errors, awards); `SOUNDFONT MOMENT <m>` from scripts and Neo BASIC (`DOS "SOUNDFONT MOMENT done"`); quiet while SOUNDSET is OFF, so the Quiet, Meeting and Focus profiles silence it |
+| A font for every look (1469) | 33 fonts: Neo Silver's chime, ICE's QL beeps, Roots' marimba, the frula on a Balkan scale for Ja volim Srbiju, chip tunes, a low horn, glass bells, the ZX speaker, a Night Neon synth, a xylophone for Kids Soft… | the six SOUNDSET sets keep their six moments exactly as before; the other 34 moments of each are made in the same voice |
+| Clicks you feel (1473) | `CLICKS ON` (SR `KLIKOVI`): a very short soft click when a list is at its edge (the Drawer, TESTER WINDOW, LESSONS) | `soundfont::haptic()`, ENVARC:clicks, off by default |
+
+- Where: `user/neodos/src/soundfont.rs` (new), `soundset.rs`, `main.rs` (SOUNDS: assign, commands, help), `drawer.rs`, `testwin.rs`, `tutwin.rs`, `trophy.rs`; REAL-PC-TEST 4fh.
+- Tested in QEMU (serial, no speakers): `SOUNDFONT`, `MOMENTS`, `USE neon`, `PLAY done`, `PLAY error frula`, `MAKE moj FROM candy` on a writable disk, `INFO moj` (*moments 40/40*), `USE moj`, `PLAY mail` from the file, `ASSIGN` with SOUNDS:; the boot test checks it. Not heard: no sound in this test, so how the fonts sound is for the real PC (4fh). Not tested: a WAV in a font, the clicks (no speakers here). Not done: the Prefs › Sound page with a list and Play, the theme editor's Sounds tab (1470), window open and close sounds from the desk, spatial earcons (1472), a game pad's rumble.
+- About 110 h (code 70, docs and test 40; 0.69 person-months), counted toward 1.0. Running total about 280.19 person-months, 5.24 % of 5 350.
+
+## Round 84 of 30 December 2026: the icon colour editor (1438, first part)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Icon editor (1438) | Prefs › Look › *Icons › Edit colours…*: click a colour of the set, then a new one, and every icon changes at once; S keeps it as *my set*, F brings the factory colours back; the original set is never changed | `ICONS EDIT [<icon number>]` (SR `IKONE UREDI`); my set is ENVARC:iconbase (the set it started from, which gives the style) plus iconmine and iconmine2 (eight colours each, as a variable holds 64 letters) |
+| My set (1438) | `ICONS SET MINE` puts your set back after another one | the desk gets the colours as LOOK_FX 14 (place and colour) and the base set as LOOK_FX 15, and redraws after each eight |
+
+- Where: `user/neodos/src/iconedit.rs` (new), `iconsets.rs`, `main.rs`, `whatsnew.txt`, `user/display/src/main.rs`; REAL-PC-TEST 4fg.
+- Tested in QEMU: `ICONS EDIT 9` showed the USB stick; a click on blue and on red made it red, S saved the three variables and `iconset mine`; with a red outline the desk icons were framed in red (screen pictures r84-*). Not tested: F, Tab, up and down arrows (simple code). Not done: changing an icon's shapes and pixels, taking an icon from another set, importing a picture, the size slider, parts of the look beyond icons (1438 rest).
+- About 55 h (code 35, docs and test 20; 0.34 person-months), counted toward 1.0. Running total about 279.50 person-months, 5.22 % of 5 350.
+
+## Round 83 of 30 December 2026: a set of icons for every look (1437, first part)
+
+Owner's rule (26 December): every theme has its own icon set.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| A set per look (1437) | change the look and the icons change with it: 33 sets, from Neo Retrofuture to Kids Soft; GEOS in black and white, Spectrum and SymbOS in their machines' colours, Night Neon dark with bright edges | `icons::LOOK_SETS`: palette plus style (gradient, flat, pixel, neon) over the same 34 shapes; the eight-colour and computer looks take their machines' palettes; `scripts/icon-look-sets.py` makes the palettes, `icon-look-sets-preview.py` the picture |
+| Choose a set (1437) | Prefs › Look › *Icons › Follow the look* and *Icons › All sets* | `ICONS SETS` (SR `IKONE SETOVI`), `ICONS SET <set>|LOOK` (SR `IKONE POSTAVI`), kept in ENVARC:iconset; the desk hears it at once (LOOK_FX 13) |
+| Check (1437) | — | `ICONS` draws every icon in every set (2 244 pictures): at least a fifth of the square at 48 px, whole pixels in the pixel sets; the boot test checks it, so no look is left without a set |
+
+- Where: `user/neo-gfx/src/icons.rs`, `user/neodos/src/iconsets.rs` (new), `kitmore.rs`, `drawer.rs`, `main.rs`, `whatsnew.txt`, `user/display/src/main.rs`; `docs/img/icon-sets/look-sets-33.png`; REAL-PC-TEST 4ff.
+- Tested in QEMU: `ICONS` (*33 look sets, each draws all 34 icons: 2244*, *ICONS: all good.*), `ICONS SETS`, `ICONS SET geos|neon|LOOK`; the desk and the Drawer in Night Neon and GEOS (screen pictures r83-*). Not tested: the Prefs entries by mouse, Win+L through all 33 looks. Not done: a few icons of its own per look, hand-tuned 16 and 24 px pixels, the size slider and mixing sets by group, View › Icons (1437 rest); the editor is 1438.
+- About 60 h (code 35, docs and test 25; 0.38 person-months), counted toward 1.0. Running total about 279.16 person-months, 5.22 % of 5 350.
+
+## Round 82 of 30 December 2026: the base set of icons (1436, first part)
+
+Owner's order (30 December): icon sets first, then sound fonts and haptics, then update S-182.
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Base set (1436) | 26 new icons beside the first eight: USB stick, CD/DVD, RAM:, network, floppy, printer, picture, sound, video, archive, script, Neo BASIC, program, font, look, PDF, spreadsheet, unknown, open drawer, Documents, Pictures, Music, full Bin, phone, camera, disk image | the same vector shapes on a 48 grid in the 16 colours of step 225, four sizes; `ICONS` checks every one (the cover share steady across sizes, at least a fifth at 48 px) |
+| File type → icon (1436, 226) | in the Drawer each kind of file has its own picture: a rocket for programs, notes for sound, a red band for PDF | `datatypes::Kind::icon()` points each kind at its icon; the numbers of the first eight stay, so older programs keep working |
+| Desk icons (1436, 1411) | DH0:, RAM: and the Bin on the desk are drawn from the same set; in the high-contrast look only black, white and yellow | `draw_desk_things` renders `icons::SET` 0, 10 and 6 at 48 px with the hover glow |
+
+- Fixed: the MagicWB credit in `icons.rs` now names Martin Huttenloher (as FEATURES does).
+- Where: `user/neo-gfx/src/icons.rs`, `datatypes.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4fe.
+- Tested in QEMU: `ICONS` listed all 34 and said *ICONS: all good.*; the desk and the Drawer showed the new icons (screen pictures r82-*). Not tested: high contrast on the desk, the Neo Kit tab (same render path). Not done: the other ~26 icons, the 64 grid, the status lamp, `ICONS LIST`, a set per look (1437) and the editor (1438).
+- About 50 h (code 30, docs and test 20; 0.31 person-months), counted toward 1.0. Running total about 278.79 person-months, 5.21 % of 5 350 (with the Hi Fi Sound Box work of PR #388 merged from main).
+
+## Round 81 of 30 December 2026: the lessons in a window (1434)
+
+Block 6 of the plan from 5 % to 10 % (Quill and NeoFilm; 1434 the lessons in a window).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Lessons window (1434) | Help › Learning › *Lessons…*: the lessons of Quill, NeoFilm, Gramophone and the Room in one window, step by step; P opens the program to try them | `LESSONS` (SR `LEKCIJE`); the steps are the very same text as `LEARN <program>` (the lesson tables are shared), shown by the manual viewer of step 734 |
+
+- Where: `user/neodos/src/tutwin.rs` (new), `quillhelp.rs`, `neofilm.rs`, `gramwin.rs`, `room.rs`, `main.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4fd.
+- Tested in QEMU: `LEKCIJE`, the list, down arrow and Enter showed the NeoFilm lesson, P opened NeoFilm (screen pictures r81-*). Not tested: clicks in the list and the wheel (same code paths as other windows). Not done: the First steps tour in the window, a check mark when a step is done, references in each program's F1 (1434 rest).
+- About 70 h (code 40, docs and test 30; 0.44 person-months), counted toward 1.0. Running total about 276.12 person-months, 5.16 % of 5 350.
+
+## Round 80 of 30 December 2026: the disk's health on the status strip (763)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The Lamp on the Bar (763) | when the disk is old, hot or failing, the thin strip under the menu bar turns amber; a click or `LIGHTS` says what to do (a backup) | the NVMe health verdict is asked at most every ten minutes and joins the strip's reasons; the same rules as `DISKHEALTH` |
+
+- Where: `user/neodos/src/health.rs`, `lights.rs`; REAL-PC-TEST 4fc; boot test with QEMU's NVMe critical warning.
+- Tested in QEMU: with `smart_critical_warning=4` DISKHEALTH said *failing* and LIGHTS showed the amber disk line. Not tested on a real disk (4fc). Not done: the Caretaker's Disks page and SATA SMART (763 rest).
+- About 30 h (code 12, docs and test 18; 0.19 person-months), counted toward 1.0. Running total about 275.68 person-months, 5.15 % of 5 350.
+
+## Round 79 of 30 December 2026: renaming in the Drawer with F2 (617, K33)
+
+Block 5 of the plan from 5 % to 10 % (window base, 617 to 619 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Edit in place (617, K33) | in the Drawer, F2 (or the right-click menu's *Rename*) lets you type a new name right there; Enter renames, Esc keeps the old one, UNDO brings it back | the same RENAME as Neo DOS (same volume, never over a file that is there); the folder stays, only the name changes; space, `/` and `:` are not taken |
+
+- Where: `user/neodos/src/drawer.rs`; REAL-PC-TEST 4fb.
+- Tested in QEMU: F2 on *pismo.txt*, Backspace, `md`, Enter renamed it to *pismomd* and the Drawer showed the new name (screen pictures r79-*). Not tested: Esc, the menu entry, UNDO after it (they use code that was tested). Not done: F2 in Cabinet Pro and DreamCatcher lists, column widths, tabs and ToolBar by drag (617 rest).
+- About 40 h (code 20, docs and test 20; 0.25 person-months), counted toward 1.0. Running total about 275.49 person-months, 5.15 % of 5 350.
+
+## Round 78 of 30 December 2026: an image to a USB stick, checked (763)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Write to USB stick (763) | Disks › *Write image to USB stick…*: a Neo image goes onto a stick without Rufus or another PC; nothing is written until you add YES, because the stick's old contents cannot come back | `IMAGE WRITE <image> TO <USB0|USB1> [YES]` (SR `DA`); a volume on that stick is let go first; an image on the same stick is refused |
+| Checks (763) | a damaged download is caught before the stick is touched | the image against `<image>.sha256` when it lies beside it; the kernel reads back every 32 KiB piece and compares (HW call 52, `fortress/src/mounts.rs`) |
+
+- Where: `user/neodos/src/image.rs` (new), `fortress/src/mounts.rs`, `fortress/src/syscall.rs`, `user/neo-rt/src/lib.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4fa; boot test checks the plan, the refusals and that the stick holds the image byte for byte.
+- Tested in QEMU with two USB sticks: the plan, YES and DA, the wrong .sha256, the image on the same stick, the image from RAM:; the written stick compared with `cmp`. Not tested on a real stick yet (4fa). Not done: the Caretaker's Disks page, the Lamp on the Bar, SATA SMART (the rest of 763).
+- About 60 h (code 35, docs and test 25; 0.38 person-months), counted toward 1.0. Running total about 275.24 person-months, 5.14 % of 5 350.
+
+## Round 77 of 30 December 2026: the TLSF timing test in CI (777)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| Timing test (777) | sound and other real-time work never wait longer for memory, however full it is; the self-test boot proves it on every build | the TLSF pool counts its list steps (inserts, removes, a second bitmap look); the self-test asserts at most 3 per allocation and 3 per free over 512 blocks x 8 rounds, and prints them |
+| Why steps, not cycles | the same check passes in an emulator and on a real PC | cycles in QEMU (TCG) say little and change from run to run, so CI checks the count; cycles are still printed for real hardware |
+
+- Where: `fortress/src/mem/tlsf.rs`, `scripts/test-boot-x86_64.sh`; REAL-PC-TEST 4ez.
+- Tested in QEMU: the self-test boot printed *3 steps per allocation and 3 per free at most (constant time)*. Not tested on real hardware yet (4ez).
+- About 25 h (code 10, docs and test 15; 0.16 person-months), counted toward 1.0. Running total about 274.86 person-months, 5.14 % of 5 350.
+
+## Round 76 of 30 December 2026: what is new, and the Generalka label (765)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| What is new (765) | Help › About… › *What is new in this release*: this release's news in plain words, in Serbian or English | `WHATSNEW` (SR `NOVO`); the lines are `user/neodos/src/whatsnew.txt`, one per line, Serbian and English |
+| The Generalka label (765) | the list and `VER` say whether this release brings new features or is a Generalka, only fixes | built with `NEO_GENERALKA=1` |
+| Renewal's news (279, 765) | an update from a stick shows the same news | `make-update-package.sh` makes NEWS.sr and NEWS.en from whatsnew.txt, the release's kind first (the old hand-written NEWS files were stale) |
+
+- Where: `user/neodos/src/whatsnew.rs`, `whatsnew.txt`, `main.rs`, `user/display/src/main.rs`, `scripts/make-update-package.sh`; REAL-PC-TEST 4ey; boot test checks `WHATSNEW`.
+- Tested in QEMU: Help › About… › *What is new in this release* typed `WHATSNEW` and showed the list in Serbian (screen pictures); the NEWS-making part of the update script was run on its own. Not done: Miri and sanitizers in CI (they need a nightly Rust in CI); a whole update package was not built this round.
+- About 35 h (code 20, docs and test 15; 0.22 person-months), counted toward 1.0. Running total about 274.7 person-months, 5.13 % of 5 350.
+
+## Round 75 of 30 December 2026: *Settings of this program* from every program (762)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| In the programs' own menus (762) | the right-click menus of the Gramophone, Quill, NeoFilm and the Drawer end with *Settings of this program* (Win+,) | the entry opens the program's Prefs hub straight in the desk's Prefs window: Sound, Language and keyboard, Screen and power, Look |
+| From the desk (762) | Win+, the gear tab and the title's right-click menu work while such a program runs | those programs run inside Neo DOS, so typing `PREFS HERE` waited until they closed; the desk now opens their hub itself, other programs still get `PREFS HERE <name>` |
+
+- Where: `user/neodos/src/ctxrun.rs`, `gramwin.rs`, `quillwin.rs`, `neofilm.rs`, `drawer.rs`, `user/display/src/main.rs`; REAL-PC-TEST 4ex.
+- Tested in QEMU: the Gramophone's right-click menu › *Settings of this program* opened Prefs › Sound with the Gramophone still open (screen pictures). Not tested: the same entry in Quill, NeoFilm and the Drawer, Win+, and the gear tab (they share the code that was tested).
+- About 40 h (code 25, docs and test 15; 0.25 person-months), counted toward 1.0. Running total about 274.45 person-months, 5.13 % of 5 350.
+
+## Round 74 of 30 December 2026: the event scripts' page and the blank event (770)
+
+Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The Startup Editor's page (770) | Prefs › Screen and power: a switch for event scripts, their list, and *Script when the saver starts* | the controls type `EVENTS ON|OFF`, `EVENTS`, `EVENTS EDIT blank`; also in `PREFS screen` |
+| Edit a script (770) | the script opens in Quill, with a short example the first time | `EVENTS EDIT <event>` (SR `UREDI`) |
+| The blank event (770) | a script of yours runs when the screen saver starts | `DH0:s/on-blank`; Neo DOS tells the desk whether it exists (`MENU_PREFS` key 15), the desk types `EVENTS FIRE blank` only then |
+
+- Where: `user/neodos/src/events.rs`, `prefs.rs`, `main.rs`, `user/display/src/main.rs`, `savers.rs`; REAL-PC-TEST 4ew; boot test fires the blank event.
+- Tested in QEMU: `SAVER STARS` and `SAVER TEST` ran DH0:s/on-blank and the saver stayed on; the Prefs page with the three rows; `EVENTS EDIT blank` opened Quill with the example (screen pictures). Not done: the battery-low event (it needs ACPI's battery methods, which Neo does not run yet); the switch's Off was not clicked in QEMU.
+- About 50 h (code 30, docs and test 20; 0.31 person-months), counted toward 1.0. Running total about 274.2 person-months, 5.13 % of 5 350.
+
 ## Round 73 of 26 December 2026: hidden messages on the lock screen (768), the whole message (771), the lock fixed
 
 Block 4 of the plan from 5 % to 10 % (MorphOS 1.0 rest).
@@ -5477,5 +5636,5 @@ The owner asked to put Quill's DOCX first (*"If it is not coded, make it the pri
 
 - New crate `user/neo-office` (no allocation, 14 host tests: round trips through both formats, a Word document with Serbian style ids, a cut run, a deletion, a field and a picture, a LibreOffice document with nested spans, lists, a frame and a note). Checked by hand on this machine: files made by Pandoc and by LibreOffice read correctly; files made by Neo open in LibreOffice (converted to text) and in python-docx; Pandoc reads them back with the same headings, lists and table.
 - Boot test: two boots (CONVERT md → docx → md, docx → odt → txt; QUILL EXPORT DOCX, QUILL VIEW of a docx, QUILL NEW .odt, OPENWITH LIST); the files written in QEMU open in LibreOffice.
-- REAL-PC-TEST 4fe (10 rows). Not yet: RTF (the rest of Quill's half of 766), pictures inside Quill (they wait for Quill's own WYSIWYG view, 1433), footnotes, comments, page layout; files over 2 MB.
+- REAL-PC-TEST 4fi (10 rows; 4fe was taken by round 82). Not yet: RTF (the rest of Quill's half of 766), pictures inside Quill (they wait for Quill's own WYSIWYG view, 1433), footnotes, comments, page layout; files over 2 MB.
 

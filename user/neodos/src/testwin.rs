@@ -479,9 +479,15 @@ pub fn open() {
                 }
                 Event::Key(k @ (b'A' | b'B')) if esc == 2 => {
                     if k == b'A' {
+                        if st.sel == 0 {
+                            crate::soundfont::haptic();
+                        }
                         st.sel = st.sel.saturating_sub(1);
                     } else if st.sel + 1 < st.shown_n {
                         st.sel += 1;
+                    } else {
+                        // Step 1473: the end of the list, a click you feel.
+                        crate::soundfont::haptic();
                     }
                     st.scroll();
                     esc = 0;

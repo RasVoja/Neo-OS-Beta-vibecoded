@@ -605,7 +605,7 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
-## 4fe. Pero otvara i čuva Word i LibreOffice dokumente (30. decembar 2026, korak 766, Perova polovina)
+## 4fi. Pero otvara i čuva Word i LibreOffice dokumente (30. decembar 2026, korak 766, Perova polovina)
 
 Oko 10 minuta. Ponesi na stiku (ili stavi u `DH0:Documents/`) jedan pravi `.docx` iz Word-a i jedan `.odt` iz LibreOffice-a, najbolje sa naslovima, jakim slovima, listom, tabelom i slikom.
 
@@ -624,6 +624,171 @@ Oko 10 minuta. Ponesi na stiku (ili stavi u `DH0:Documents/`) jedan pravi `.docx
 
 Isto kao lista: 1) Word dokument u Peru; 2) slike prebrojane, original sačuvan; 3) sačuvano, Word ga otvara; 4) isto sa ODT; 5) PRETVORI nudi DOCX i ODT; 6) beleška u DOCX i ODT; 7) DOCX u MD; 8) PERO IZVEZI DOCX; 9) F3 pokazuje docx i odt; 10) PERO NEW .odt.
 
+## 4fh. Zvučni fontovi i klikovi koje osećaš (30. decembar 2026, runda 85)
+
+Oko 4 minuta, sa uključenim zvučnicima (line out).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SOUNDFONT` (ili `ZVUCNIFONT`) | 33 fonta, po jedan za svaki izgled, i *Now: no font*; zvuci su tihi dok ne izabereš jedan |
+| 2 | `SOUNDFONT USE AUTO`, pa nekoliko puta Win+L i posle svakog `SOUNDFONT PLAY done` | isti trenutak glasom svakog izgleda (zvonce, bipovi QL-a, marimba, frula, čip melodije…) |
+| 3 | `SOUNDFONT MOMENTS` | 40 trenutaka u sedam grupa, svaki sa redom kad se čuje |
+| 4 | `SOUNDFONT PLAY error frula`, `SOUNDFONT PLAY mail neon` | greška na fruli, pošta na sintisajzeru Noćnog neona |
+| 5 | `SOUNDFONT MAKE moj FROM candy`, `SOUNDFONT INFO moj`, `SOUNDFONT USE moj` | *Made: SOUNDS:moj.neosound/font.txt*, *moments 40/40*, *your font moj*; promeni red u `DH0:sounds/moj.neosound/font.txt` u Peru i čuj ga |
+| 6 | `ASSIGN` | `SOUNDS:` je DH0:sounds/ |
+| 7 | `KLIKOVI ON`, pa `DRAWER DH0: GO` i strelica gore na prvoj ikoni | vrlo kratak tih klik na ivici (i u TESTER WINDOW i LEKCIJE) |
+| 8 | `ZVUKPROFIL SASTANAK` | nijedan trenutak se ne čuje |
+
+Isto kao spisak: 1) SOUNDFONT; 2) fontovi prate izgled; 3) MOMENTS; 4) PLAY u drugom fontu; 5) tvoj font; 6) SOUNDS:; 7) KLIKOVI; 8) tišina na sastanku.
+
+## 4fg. Uređivač boja ikona (30. decembar 2026, runda 84)
+
+Oko 3 minuta mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Podešavanja › Izgled › *Ikone › Uredi boje…* (ili `ICONS EDIT`) | prozor *Ikone*: ikona velika levo, 16 boja seta gore desno, kutija novih boja ispod njih (slika) |
+| 2 | Strelice levo i desno, ili klik na malu ikonu ispod velike | ikona se menja |
+| 3 | Klik na plavu boju (četvrtu), pa na crvenu u kutiji | USB stik i svaki plavi deo odmah postaju crveni; red kaže *nije sačuvano* |
+| 4 | S, pa Esc | *Saved iconset=mine*; ikone stola koriste tvoje boje |
+| 5 | Opet `ICONS EDIT`, F, S | vraćaju se fabričke boje seta od kog si krenuo |
+| 6 | `ICONS SET LOOK`, pa `ICONS SET MINE` | set izgleda, pa opet tvoj set |
+
+Isto kao spisak: 1) uređivač; 2) izbor ikone; 3) promena boje; 4) S čuva; 5) F fabričke; 6) ICONS SET MINE.
+
+## 4ff. Set ikona za svaki izgled (30. decembar 2026, runda 83)
+
+Oko 3 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ICONS SETS` | 33 seta, po jedan za svaki izgled, sa stilom (prelaz, ravno, pikseli, neon) i *<- sada* pored onog koji se koristi |
+| 2 | Win+L nekoliko puta (ili Podešavanja › Izgled › drugi izgled) | ikone stola (DH0:, RAM:, Kanta) menjaju boju sa izgledom; GEOS crno-belo, Spectrum u ZX bojama, Noćni neon taman sa tirkiznim ivicama (fotografija) |
+| 3 | `ICONS SET neon`, pa `DRAWER DH0: GO` | ikone Fioke u Noćnom neonu, bez obzira na izgled |
+| 4 | `ICONS SET LOOK` | ikone opet prate izgled |
+| 5 | Podešavanja › Izgled: *Ikone › Prate izgled* i *Ikone › Svi setovi* | isto kao 4 i 1 |
+| 6 | `ICONS` | *33 look sets, each draws all 34 icons: 2244* i *ICONS: all good.* |
+
+Isto kao spisak: 1) ICONS SETS; 2) ikone prate izgled; 3) ICONS SET neon; 4) ICONS SET LOOK; 5) Podešavanja › Izgled › Ikone; 6) provera ICONS.
+
+## 4fe. Osnovni set ikona (30. decembar 2026, runda 82)
+
+Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pogledaj levu kolonu stola | DH0: kao siv disk sa zelenim svetlom, RAM: kao zelena memorijska pločica sa zlatnim nožicama, Kanta kao siva kofa (slika) |
+| 2 | `ICONS` u Neo DOS-u | 34 ikone (od Diska do Slike diska), svaka u četiri veličine, pa *ICONS: all good.* (fotografija) |
+| 3 | `DRAWER DH0: GO` | programi kao raketa, PDF sa crvenom trakom, slika kao brda i sunce, zvuk kao dve note, ZIP kao kutija sa rajsferšlusom, nepoznat fajl sa upitnikom |
+| 4 | Traka menija › Prikaz › Izgled › Visok kontrast, pa opet pogledaj sto | tri ikone stola samo u crnoj, beloj i žutoj |
+| 5 | Pomoć › Neo Kit › kartica *Ikone* | onoliko ikona koliko staje u karticu, sve oštre |
+
+Isto kao spisak: 1) ikone stola; 2) ICONS; 3) ikone u Fioci po vrsti fajla; 4) visok kontrast; 5) kartica Ikone u Neo Kit-u.
+
+## 4fd. Lekcije u prozoru (30. decembar 2026, runda 81)
+
+Oko 3 minuta sa mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Traka menija › Pomoć › Učenje › *Lekcije…* (ili `LEKCIJE`, EN `LESSONS`) | prozor *Lekcije* sa četiri lekcije: Pero, NeoFilm, Gramofon, Soba (slika) |
+| 2 | Strelica dole, Enter (ili dva klika na lekciju) | koraci lekcije, iste reči kao `UCI FILM` |
+| 3 | P | prozor se zatvara i otvara se NeoFilm, da probaš korake |
+| 4 | Opet `LEKCIJE`, otvori lekciju, Esc, Esc | prvi Esc vraća na listu, drugi zatvara prozor |
+
+Isto kao lista: 1) Pomoć › Lekcije; 2) koraci lekcije; 3) P za probu; 4) Esc nazad i zatvaranje.
+
+## 4fc. Zdravlje diska na traci stanja (30. decembar 2026, runda 80)
+
+Oko 1 minut.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `DISKHEALTH` | brojevi NVMe diska i presuda (slika) |
+| 2 | `LIGHTS` (`SVETLA`) | sa zdravim diskom nema reda o disku; ako je presuda bila *pazi na njega* ili *disk se kvari*, žuti red o disku |
+| 3 | Pogledaj tanku traku ispod trake menija | žuta samo kad te disk (ili nešto drugo) čeka |
+
+Isto kao lista: 1) DISKHEALTH; 2) SVETLA; 3) traka.
+
+## 4fb. Preimenovanje u Fioci tasterom F2 (30. decembar 2026, runda 79)
+
+Oko 2 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `WRITE DH0:pismo.txt zdravo`, pa `DRAWER DH0: GO` | Fioka sa *pismo.txt* među ikonama |
+| 2 | Klikni jednom na *pismo.txt*, pritisni F2 | red stanja kaže *Novo ime: pismo.txt* i ime je uokvireno (slika) |
+| 3 | Četiri puta Backspace, ukucaj `md`, Enter | Neo DOS pokazuje *Renamed DH0:pismo.txt to DH0:pismomd*; ikona ima novo ime |
+| 4 | Opet F2, pa Esc | staro ime ostaje |
+| 5 | Desni klik na ikonu › *Preimenuj (F2)* | isto kao 2 |
+| 6 | `UNDO` u Neo DOS-u | staro ime se vraća |
+
+Isto kao lista: 1) Fioka; 2) F2; 3) Enter preimenuje; 4) Esc ostavlja; 5) stavka menija; 6) UNDO.
+
+## 4fa. Upis slike na USB stik (30. decembar 2026, runda 78)
+
+Oko 5 minuta. **Koristi rezervni stik: sve na njemu se briše.** Dva stika: jedan sa slikom (FAT32, sa Windows-a), drugi na koji se piše.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Na Windows-u kopiraj `neo-update.tar` (ili bilo koji mali .img) i njegov `.sha256` na prvi stik; u Neu `MOUNT` | oba stika na spisku kao USB0 i USB1 |
+| 2 | `IMAGE WRITE USB0:<fajl> TO USB1` | *SHA-256 slike se slaže sa fajlom .sha256*, veličina slike, ime stika i upozorenje; još ništa nije upisano (slika) |
+| 3 | Isto sa `DA` na kraju (EN `YES`) | procenti, pa *Upisano ... svaki deo pročitan nazad i isti* |
+| 4 | `IMAGE WRITE USB0:<fajl> TO USB0 DA` | odbijeno: slika je na istom stiku koji bi se obrisao |
+| 5 | Traka menija › Diskovi › *Upiši sliku na USB stik…* | Neo DOS pokazuje kako se koristi `IMAGE WRITE` |
+
+Isto kao lista: 1) dva stika; 2) plan i upozorenje; 3) DA upisuje i proverava; 4) odbijeno sa istog stika; 5) stavka u meniju Diskovi.
+
+## 4ez. Test vremena memorije za rad u realnom vremenu (30. decembar 2026, runda 77)
+
+Oko 1 minut; ništa se ne klikće, pokretanje sve uradi.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pokreni sa `neo.test` (u meniju za start pritisni E i dodaj ga u red za pokretanje) | *Self-test: TLSF real-time allocator ok (... 3 steps per allocation and 3 per free at most (constant time) ...)*; slika |
+| 2 | Uporedi broj *worst allocation ... cycles* sa onim iz QEMU-a (oko 670 000) | na Threadripper-u je mnogo manji; koraci ostaju 3 i 3 |
+
+Isto kao lista: 1) red za TLSF kaže constant time; 2) broj ciklusa na pravom računaru.
+
+## 4ey. Šta je novo u ovom izdanju i oznaka Generalka (30. decembar 2026, runda 76)
+
+Oko 1 minut.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pomoć › O… › *Šta je novo u ovom izdanju* (ili `NOVO` / `WHATSNEW`) | spisak novina ovog izdanja na srpskom, prvi red kaže da je svako četvrto izdanje Generalka (slika) |
+| 2 | `VER` | red *Izdanje: nove funkcije (svako četvrto je Generalka, samo popravke)* |
+| 3 | Posle nadogradnje sa stika (`RENEWAL`) | *Šta je novo* pokazuje iste redove kao `NOVO`, prvi je vrsta izdanja |
+
+Isto kao lista: 1) Šta je novo; 2) VER; 3) Obnova pokazuje iste novine.
+
+## 4ex. Podešavanja ovog programa iz Hi Fi Sound Box-a, Pera, NeoFilm-a i Fioke (30. decembar 2026, runda 75)
+
+Oko 3 minuta sa mišem.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SOUNDBOX`, desni klik u prozoru › *Podešavanja ovog programa* | odmah se otvori prozor Podešavanja › Zvuk, dok Hi Fi Sound Box i dalje radi (slika) |
+| 2 | Isto u Peru (`QUILL OPEN DH0:pismo.txt`) | Podešavanja › Jezik i tastatura |
+| 3 | Isto u NeoFilm-u (`FILM`) | Podešavanja › Ekran i napajanje |
+| 4 | Isto u Fioci (`DRAWER DH0: GO`) | Podešavanja › Izgled |
+| 5 | Win+, (zarez) ili desni klik na naslov prozora › *Podešavanja ovog programa*, sa Hi Fi Sound Boxom napred | isto kao 1 (ranije je Neo DOS čekao da se Hi Fi Sound Box zatvori) |
+
+Isto kao lista: 1) Hi Fi Sound Box › Zvuk; 2) Pero › Jezik; 3) NeoFilm › Ekran; 4) Fioka › Izgled; 5) Win+, i naslov prozora.
+
+## 4ew. Skripte događaja u Podešavanjima i događaj čuvara ekrana (30. decembar 2026, runda 74)
+
+Oko 3 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PREFS WINDOW screen` (ili Podešavanja › Ekran i napajanje) | redovi *Skripte događaja* (prekidač), *Skripte događaja: spisak* i *Skripta kad krene čuvar* (slika) |
+| 2 | *Skripta kad krene čuvar* › Otvori (ili `EVENTS EDIT blank`) | Pero otvara DH0:s/on-blank sa kratkim primerom u komentarima |
+| 3 | Dopiši red `ECHO čuvar je krenuo`, Esc, pa `SAVER STARS` i `SAVER TEST` | čuvar ekrana krene, a u Neo DOS-u piše *Događaj blank* i *čuvar je krenuo* |
+| 4 | Prekidač *Skripte događaja* na Isključeno, pa opet `SAVER TEST` | čuvar krene, skripta se ne pokreće |
+| 5 | `EVENTS` | pet redova: start, network, stick, shutdown, blank |
+
+Isto kao lista: 1) strana u Podešavanjima; 2) EVENTS EDIT; 3) događaj čuvara; 4) prekidač gasi; 5) EVENTS.
 ## 4ev. Zvuk na zvučnike, meni za start bez Windows-a, Neo DOS čeka u meniju, Hi Fi Sound Box (ranije Gramofon) sa MP3 i Hi-Fi (30. decembar 2026)
 
 Oko 10 minuta, zvučnici na line out, jedan ili dva MP3 na stiku ili u `DH0:Music/`.

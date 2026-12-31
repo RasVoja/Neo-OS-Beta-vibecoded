@@ -72,9 +72,8 @@ pub mod __private {
     }
 }
 
-
 /// The minimum length of the PCM output buffer, in samples.
-pub const MAX_SAMPLES_PER_FRAME: usize = 1152*2;
+pub const MAX_SAMPLES_PER_FRAME: usize = 1152 * 2;
 
 /// The core MP3 decoder, with no internal buffering.
 ///
@@ -86,12 +85,11 @@ pub struct Decoder {
     minimp3_compat: bool,
 }
 
-
 /// The channel formats that may be encoded in an MP3 frame.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Channels {
     Mono = 1,
-    Stereo
+    Stereo,
 }
 
 impl Channels {

@@ -741,7 +741,7 @@ fn buttons(in_bin: bool) -> impl Iterator<Item = (i32, i32, Txt, u8)> {
 /// clip of the bin it offers putting it on the track; on the timeline
 /// cutting, taking out and playing at the place clicked. The second list
 /// is the keys each entry types (the same as the buttons and keys).
-fn menu(in_bin: bool, have_clips: bool, quick: bool) -> ([Entry<'static>; 11], [&'static [u8]; 11]) {
+fn menu(in_bin: bool, have_clips: bool, quick: bool) -> ([Entry<'static>; 12], [&'static [u8]; 12]) {
     let t = |sr: &'static str, en: &'static str| -> &'static str {
         if crate::dos_lang() >= 2 {
             sr
@@ -762,9 +762,24 @@ fn menu(in_bin: bool, have_clips: bool, quick: bool) -> ([Entry<'static>; 11], [
                 Entry::new(t("Izvezi", "Export"), "Ctrl+E").then_line(),
                 Entry::new(t("Tasteri", "The keys"), "F1"),
                 Entry::new(t("Priručnik", "The manual"), "F2"),
+                // Step 762: Prefs › Screen and power.
+                Entry::new(t("Podešavanja ovog programa", "Settings of this program"), "Win+,"),
                 Entry::new(t("Zatvori", "Close"), "Esc"),
             ],
-            [b"\r", b"t", b"g", b"\t", b"\x15", b"\x12", b"\x13", b"\x05", b"\x1bOP", b"\x1bOQ", b"\x1b\x1b"],
+            [
+                b"\r",
+                b"t",
+                b"g",
+                b"\t",
+                b"\x15",
+                b"\x12",
+                b"\x13",
+                b"\x05",
+                b"\x1bOP",
+                b"\x1bOQ",
+                b"\0\x04",
+                b"\x1b\x1b",
+            ],
         )
     } else {
         (
@@ -780,8 +795,9 @@ fn menu(in_bin: bool, have_clips: bool, quick: bool) -> ([Entry<'static>; 11], [
                 Entry::new(t("U korpu sa snimcima", "To the bin"), "Tab").then_line(),
                 Entry::new(t("Tasteri", "The keys"), "F1"),
                 Entry::new(t("Priručnik", "The manual"), "F2"),
+                Entry::new(t("Podešavanja ovog programa", "Settings of this program"), "Win+,"),
             ],
-            [b"s", b"\x7f", b" ", b"t", b"m", b"\x15", b"\x13", b"\x05", b"\t", b"\x1bOP", b"\x1bOQ"],
+            [b"s", b"\x7f", b" ", b"t", b"m", b"\x15", b"\x13", b"\x05", b"\t", b"\x1bOP", b"\x1bOQ", b"\0\x04"],
         )
     }
 }
@@ -1836,7 +1852,7 @@ const MANUAL: [Pair; 17] = [
     ("Ispod: FILM LOOK SIMPLE ON|OFF (taman ili boje stola), FILM LEVEL QUICK|FULL|GUIDED (bez trake naslova, sa njom, sa vodičem), FILM ENGINE CPU|AUTO.", "Underneath: FILM LOOK SIMPLE ON|OFF (dark or the desk's colours), FILM LEVEL QUICK|FULL|GUIDED (without the title track, with it, with a guide), FILM ENGINE CPU|AUTO."),
 ];
 
-const LESSON: [Pair; 5] = [
+pub(crate) const LESSON: [Pair; 5] = [
     ("1/5: Otkucaj VIDEO TITLE SLAVA Srećna slava, pa FILM prvi. Levo su klipovi.", "1/5: Type VIDEO TITLE SLAVA Happy slava, then FILM first. The clips are on the left."),
     ("2/5: Izaberi video i pritisni Enter; isto za muziku (WAV). Tab vodi na traku.", "2/5: Choose a video and press Enter; the same for music (WAV). Tab goes to the timeline."),
     ("3/5: Desnom strelicom idi na peti sekund i pritisni S: klip je isečen. Del izbacuje deo pod glavom.", "3/5: Go to the fifth second with the right arrow and press S: the clip is cut. Del takes out the piece under the playhead."),

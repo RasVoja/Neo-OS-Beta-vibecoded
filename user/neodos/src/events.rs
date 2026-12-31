@@ -7,11 +7,14 @@
 //! | network | `DH0:s/on-network` | the first time NTP or ROUTE find the network |
 //! | stick | `DH0:s/on-stick` | a stick is mounted (MOUNT, or plugged in) |
 //! | shutdown | `DH0:s/on-shutdown` | on ENDCLI or shutting down, before goodbye |
+//! | blank | `DH0:s/on-blank` | the screen saver starts (round 74) |
 //!
 //! `EVENTS` lists them and which have a script, `EVENTS TEST <event>` runs
-//! one now, `EVENTS OFF` / `ON` stops or allows them all (`events` in
-//! ENVARC:). A battery-low event waits for the battery reading (ACPI
-//! AML); the Startup Editor page waits for the Prefs window.
+//! one now, `EVENTS EDIT <event>` opens its script in Quill (made from a
+//! short pattern the first time), `EVENTS OFF` / `ON` stops or allows
+//! them all (`events` in ENVARC:). The Startup Editor page is Prefs ›
+//! Screen and power › *Event scripts* (round 74). A battery-low event
+//! waits for the battery reading (ACPI AML).
 //!
 //! Inspired by: WBStartup and the Startup Editor (MorphOS), udev rules
 //! and systemd units (Linux), Folder Actions (Mac OS 9, 1999).
@@ -19,7 +22,7 @@
 use crate::{tr, var_value, History, Shell, VOLUMES};
 use neo_rt::println;
 
-const EVENTS: [(&str, &str, (&str, &str)); 4] = [
+const EVENTS: [(&str, &str, (&str, &str)); 5] = [
     ("start", "s/on-start", ("posle startnih skripti", "after the start scripts")),
     (
         "network",
@@ -32,7 +35,15 @@ const EVENTS: [(&str, &str, (&str, &str)); 4] = [
         "s/on-shutdown",
         ("pri ENDCLI ili gašenju, pre pozdrava", "on ENDCLI or shutting down, before goodbye"),
     ),
+    ("blank", "s/on-blank", ("kad krene čuvar ekrana", "the screen saver starts")),
 ];
+
+/// Tells the desk whether events are on (bit 0) and whether a blank
+/// script waits for the screen saver (bit 1): `MENU_PREFS` key 15.
+pub fn announce() {
+    let v = allowed() as u64 | ((allowed() && has("s/on-blank")) as u64) << 1;
+    neo_rt::tell_desk(neo_rt::MENU_PREFS, 15, v);
+}
 
 static mut NETWORK_DONE: bool = false;
 /// The network came up; the shell runs `on-network` at the next prompt.
@@ -92,9 +103,50 @@ pub fn pending(shell: &mut Shell, hist: &History) {
 /// EVENTS [TEST <event> | ON | OFF].
 pub fn command(shell: &mut Shell, hist: &History, arg: &str) {
     let (first, rest) = arg.trim().split_once(' ').map(|(a, b)| (a, b.trim())).unwrap_or((arg.trim(), ""));
+    if first.eq_ignore_ascii_case("fire") {
+        // The desk's own call when the saver starts: quiet without a script.
+        if let Some(e) = EVENTS.iter().find(|e| e.0.eq_ignore_ascii_case(rest)) {
+            fire(shell, hist, e.0);
+        }
+        return;
+    }
+    if first.eq_ignore_ascii_case("edit") || first.eq_ignore_ascii_case("uredi") {
+        let Some(&(name, file, when)) = EVENTS.iter().find(|e| e.0.eq_ignore_ascii_case(rest)) else {
+            return println!("EVENTS EDIT start|network|stick|shutdown|blank");
+        };
+        if !has(file) {
+            // A short pattern to start from: comments only, nothing runs.
+            let mut t = neo_rt::lang::Txt::new();
+            t.push("; ");
+            t.push(tr("Skripta događaja", "Event script").as_str());
+            t.push(" ");
+            t.push(name);
+            t.push(": ");
+            t.push(tr(when.0, when.1).as_str());
+            t.push("\n; ");
+            t.push(
+                tr("Svaki red je Neo DOS naredba, na primer:", "Each line is a Neo DOS command, for example:").as_str(),
+            );
+            t.push("\n; ECHO ");
+            t.push(tr("Zdravo", "Hello").as_str());
+            t.push("\n");
+            let mut path = neo_rt::lang::Txt::new();
+            path.push("DH0:");
+            path.push(file);
+            if !shell.put(path.as_str(), t.as_str().as_bytes()) {
+                return;
+            }
+        }
+        let mut cmd = neo_rt::lang::Txt::new();
+        cmd.push("quill open dh0:");
+        cmd.push(file);
+        crate::command(shell, hist, cmd.as_str(), 1);
+        announce();
+        return;
+    }
     if first.eq_ignore_ascii_case("test") {
         if !EVENTS.iter().any(|e| e.0.eq_ignore_ascii_case(rest)) {
-            return println!("EVENTS TEST start|network|stick|shutdown");
+            return println!("EVENTS TEST start|network|stick|shutdown|blank");
         }
         let lower = EVENTS.iter().find(|e| e.0.eq_ignore_ascii_case(rest)).map(|e| e.0).unwrap_or("");
         let file = EVENTS.iter().find(|e| e.0 == lower).map(|e| e.1).unwrap_or("");
@@ -111,6 +163,7 @@ pub fn command(shell: &mut Shell, hist: &History, arg: &str) {
     if first.eq_ignore_ascii_case("off") || first.eq_ignore_ascii_case("on") {
         let line = if first.eq_ignore_ascii_case("off") { "SAVE events off" } else { "SAVE events on" };
         crate::setenv(line);
+        announce();
         return;
     }
     println!(

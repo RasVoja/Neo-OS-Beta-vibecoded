@@ -34,6 +34,10 @@ pub struct Tlsf {
     sl_bits: [u32; FL],
     heads: [[u32; SL]; FL],
     pub used: usize,
+    /// List steps (inserts, removes, a second bitmap look) since the
+    /// last reset: the CI timing test checks that an allocation and a
+    /// free take a fixed few, whatever the pool holds (step 777).
+    pub steps: u32,
 }
 
 unsafe impl Send for Tlsf {}
@@ -61,7 +65,15 @@ fn round_up(size: usize) -> usize {
 
 impl Tlsf {
     pub const fn empty() -> Tlsf {
-        Tlsf { base: core::ptr::null_mut(), len: 0, fl_bits: 0, sl_bits: [0; FL], heads: [[NONE; SL]; FL], used: 0 }
+        Tlsf {
+            base: core::ptr::null_mut(),
+            len: 0,
+            fl_bits: 0,
+            sl_bits: [0; FL],
+            heads: [[NONE; SL]; FL],
+            used: 0,
+            steps: 0,
+        }
     }
 
     /// Makes a pool of `len` bytes at `base` (16-byte aligned).
@@ -120,6 +132,7 @@ impl Tlsf {
     }
 
     fn insert(&mut self, b: u32) {
+        self.steps += 1;
         let (f, s) = mapping(self.size(b));
         let head = self.heads[f][s];
         self.set_word(b, 4, head);
@@ -133,6 +146,7 @@ impl Tlsf {
     }
 
     fn remove(&mut self, b: u32) {
+        self.steps += 1;
         let (f, s) = mapping(self.size(b));
         let (n, p) = (self.next_free(b), self.prev_free(b));
         if n != NONE {
@@ -152,13 +166,14 @@ impl Tlsf {
     }
 
     /// A free block of at least `size` bytes, found with two bitmaps.
-    fn find(&self, size: usize) -> Option<u32> {
+    fn find(&mut self, size: usize) -> Option<u32> {
         let (mut f, s) = mapping(round_up(size));
         if f >= FL {
             return None;
         }
         let mut sl = self.sl_bits[f] & (!0u32 << s);
         if sl == 0 {
+            self.steps += 1;
             let fl = self.fl_bits & (!0u32).checked_shl(f as u32 + 1).unwrap_or(0);
             if fl == 0 {
                 return None;
@@ -323,13 +338,18 @@ pub fn self_test() -> (bool, alloc::string::String) {
     };
     let mut blocks = alloc::vec![(0usize, 0usize); N];
     let mut worst_tlsf = 0u64;
+    // Step 777, the timing test that runs in CI: cycles mean little in an
+    // emulator, so the steps are counted; TLSF's promise is a fixed few.
+    let (mut worst_alloc, mut worst_free) = (0u32, 0u32);
     let mut ok = true;
     for round in 0..8 {
         for (k, slot) in blocks.iter_mut().enumerate() {
             let size = 1 + (rnd() as usize % if k % 16 == 0 { 8192 } else { 512 });
             let t0 = cycles();
+            t.steps = 0;
             let p = t.alloc(size);
             worst_tlsf = worst_tlsf.max(cycles().wrapping_sub(t0));
+            worst_alloc = worst_alloc.max(t.steps);
             let Some(p) = p else {
                 ok = false;
                 break;
@@ -350,13 +370,19 @@ pub fn self_test() -> (bool, alloc::string::String) {
             let j = (i * 197 + round * 31) % N;
             let (p, _) = blocks[j];
             if p != 0 {
+                t.steps = 0;
                 unsafe { t.free(p as *mut u8) };
+                worst_free = worst_free.max(t.steps);
                 blocks[j] = (0, 0);
             }
         }
         let _ = blocks.iter().all(|b| b.0 == 0);
     }
     ok &= t.used == 0 && t.largest_free() == whole;
+    // An allocation: at most a second bitmap look, a remove, an insert;
+    // a free: two removes (both neighbours merged) and an insert.
+    let fixed = worst_alloc <= 3 && worst_free <= 3;
+    ok &= fixed;
     // The kernel heap, the same sizes once, for comparison.
     let mut worst_heap = 0u64;
     let mut keep = alloc::vec::Vec::with_capacity(N);
@@ -377,10 +403,13 @@ pub fn self_test() -> (bool, alloc::string::String) {
     (
         ok,
         alloc::format!(
-            "{} blocks x 8 rounds, pool whole again, worst allocation {} cycles (kernel heap {}), 2 MiB real-time pool",
+            "{} blocks x 8 rounds, pool whole again, worst allocation {} cycles (kernel heap {}), {} steps per allocation and {} per free at most ({}), 2 MiB real-time pool",
             N,
             worst_tlsf,
-            worst_heap
+            worst_heap,
+            worst_alloc,
+            worst_free,
+            if fixed { "constant time" } else { "NOT constant time" }
         ),
     )
 }

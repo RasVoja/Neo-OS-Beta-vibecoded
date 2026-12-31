@@ -1444,3 +1444,8 @@ pub const HW_DISKS: u64 = 50;
 /// `stick=<n> how=<UAS|UAS3|BOT> mib=<..> ms=<..> mbs=<MB/s> name=<..>`
 /// (UAS3 is UAS with USB 3 streams), up to 16 MiB read from its start.
 pub const HW_USB_SPEED: u64 = 51;
+/// `which` for `hardware`: IMAGE WRITE (step 763). The buffer holds
+/// `w <stick> <block>`, a newline and whole blocks (read back and compared
+/// by the kernel), or `f <stick>` at the end; the answer `ok ...` or
+/// `error ...`; `error mounted` means DISMOUNT first.
+pub const HW_IMAGE_WRITE: u64 = 52;

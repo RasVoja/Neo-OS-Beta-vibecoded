@@ -212,13 +212,7 @@ pub(super) fn decode_frame<S: Sample>(
     nch: usize,
     compat: bool,
 ) -> usize {
-    let mut sci = ScaleInfo {
-        scf: [0.; 3 * 64],
-        total_bands: 0,
-        stereo_bands: 0,
-        bitalloc: [0; 64],
-        scfcod: [0; 64],
-    };
+    let mut sci = ScaleInfo { scf: [0.; 3 * 64], total_bands: 0, stereo_bands: 0, bitalloc: [0; 64], scfcod: [0; 64] };
     l12_read_scale_info(hdr, bs, &mut sci);
 
     let group_size = if hdr.is_layer_1() { 1 } else { 3 };
@@ -231,7 +225,15 @@ pub(super) fn decode_frame<S: Sample>(
         if i == 12 {
             i = 0;
             l12_apply_scf_384(&sci, igr, grbuf);
-            mp3d_synth_granule(&mut st.qmf_state, &mut scratch.grbuf, 12, nch, &mut pcm[out..], &mut scratch.syn, compat);
+            mp3d_synth_granule(
+                &mut st.qmf_state,
+                &mut scratch.grbuf,
+                12,
+                nch,
+                &mut pcm[out..],
+                &mut scratch.syn,
+                compat,
+            );
             scratch.grbuf = [[0.; 576]; 2];
             out += 384 * nch;
         }

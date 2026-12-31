@@ -764,6 +764,15 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         50 => Some(crate::nvme::disks_text(&args())),
         #[cfg(not(target_arch = "x86_64"))]
         50 => Some(alloc::string::String::new()),
+        // IMAGE WRITE (step 763): a header line and whole blocks.
+        #[cfg(target_arch = "x86_64")]
+        52 => {
+            // Checked above: mapped and the program's own.
+            let b = unsafe { core::slice::from_raw_parts(buf as *const u8, len as usize) };
+            Some(crate::mounts::image_write(b))
+        }
+        #[cfg(not(target_arch = "x86_64"))]
+        52 => Some(alloc::string::String::from("error no USB sticks on this build\n")),
         // USB SPEED (step 1407): every stick timed, and how it is driven.
         #[cfg(target_arch = "x86_64")]
         51 => Some(crate::usbstore::speed_text()),

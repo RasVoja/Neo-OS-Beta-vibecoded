@@ -605,7 +605,7 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
-## 4fe. Quill opens and saves Word and LibreOffice documents (30 December 2026, step 766, Quill's half)
+## 4fi. Quill opens and saves Word and LibreOffice documents (30 December 2026, step 766, Quill's half)
 
 About 10 minutes. Bring on the stick (or put in `DH0:Documents/`) one real `.docx` from Word and one `.odt` from LibreOffice, best with headings, bold, a list, a table and a picture.
 
@@ -624,6 +624,171 @@ About 10 minutes. Bring on the stick (or put in `DH0:Documents/`) one real `.doc
 
 Same as a list: 1) a Word document in Quill; 2) pictures counted, original kept; 3) saved, Word opens it; 4) the same with ODT; 5) CONVERT lists DOCX and ODT; 6) a note to DOCX and ODT; 7) DOCX to MD; 8) QUILL EXPORT DOCX; 9) F3 shows docx and odt; 10) QUILL NEW .odt.
 
+## 4fh. Sound fonts and the clicks you feel (30 December 2026, round 85)
+
+About 4 minutes, with the speakers on (line out).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SOUNDFONT` | 33 fonts, one per look, and *Now: no font*; the sounds are quiet until you pick one |
+| 2 | `SOUNDFONT USE AUTO`, then Win+L a few times and `SOUNDFONT PLAY done` after each | the same moment in the voice of each look (chime, QL beeps, marimba, frula, chip tunes…) |
+| 3 | `SOUNDFONT MOMENTS` | 40 moments in seven groups, each with a line saying when it sounds |
+| 4 | `SOUNDFONT PLAY error frula`, `SOUNDFONT PLAY mail neon` | an error on the frula, mail in Night Neon's synth |
+| 5 | `SOUNDFONT MAKE moj FROM candy`, `SOUNDFONT INFO moj`, `SOUNDFONT USE moj` | *Made: SOUNDS:moj.neosound/font.txt*, *moments 40/40*, *your font moj*; change a line in `DH0:sounds/moj.neosound/font.txt` with Quill and hear it |
+| 6 | `ASSIGN` | `SOUNDS:` is DH0:sounds/ |
+| 7 | `CLICKS ON`, then `DRAWER DH0: GO` and the up arrow at the first icon | a very short soft click at the edge (also in TESTER WINDOW and LESSONS) |
+| 8 | `SOUNDPROFILE MEETING` | no moments sound |
+
+Same as a list: 1) SOUNDFONT; 2) fonts follow the look; 3) MOMENTS; 4) PLAY in another font; 5) a font of your own; 6) SOUNDS:; 7) CLICKS; 8) quiet in a meeting.
+
+## 4fg. The icon colour editor (30 December 2026, round 84)
+
+About 3 minutes with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Prefs › Look › *Icons › Edit colours…* (or `ICONS EDIT`) | a window *Icons*: the icon big on the left, the set's 16 colours top right, a box of new colours under them (picture) |
+| 2 | Left and right arrows, or a click on a small icon under the big one | the icon changes |
+| 3 | Click the blue colour (the fourth), then red in the box | the USB stick and every blue part turn red at once; the line says *not saved* |
+| 4 | S, then Esc | *Saved iconset=mine*; the desk icons use your colours |
+| 5 | `ICONS EDIT` again, F, S | the factory colours of the set you started from come back |
+| 6 | `ICONS SET LOOK`, then `ICONS SET MINE` | the look's set, then your set again |
+
+Same as a list: 1) the editor; 2) choose an icon; 3) change a colour; 4) S keeps it; 5) F factory; 6) ICONS SET MINE.
+
+## 4ff. A set of icons for every look (30 December 2026, round 83)
+
+About 3 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `ICONS SETS` | 33 sets, one per look, with the style (gradient, flat, pixel, neon) and *<- now* beside the one in use |
+| 2 | Win+L a few times (or Prefs › Look › another look) | the desk icons (DH0:, RAM:, Bin) change colour with the look; GEOS black and white, Spectrum in ZX colours, Night Neon dark with cyan edges (photo) |
+| 3 | `ICONS SET neon`, then `DRAWER DH0: GO` | the Drawer's icons in Night Neon, whatever the look |
+| 4 | `ICONS SET LOOK` | the icons follow the look again |
+| 5 | Prefs › Look: *Icons › Follow the look* and *Icons › All sets* | the same as 4 and 1 |
+| 6 | `ICONS` | *33 look sets, each draws all 34 icons: 2244* and *ICONS: all good.* |
+
+Same as a list: 1) ICONS SETS; 2) icons follow the look; 3) ICONS SET neon; 4) ICONS SET LOOK; 5) Prefs › Look › Icons; 6) ICONS check.
+
+## 4fe. The base set of icons (30 December 2026, round 82)
+
+About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Look at the desk's left column | DH0: as a grey disk with a green light, RAM: as a green memory bar with gold pins, the Bin as a grey pail (picture) |
+| 2 | `ICONS` in Neo DOS | 34 icons (Disk to Disk image), each in four sizes, then *ICONS: all good.* (photo) |
+| 3 | `DRAWER DH0: GO` | programs as a rocket, a PDF with a red band, a picture as hills and a sun, a sound as two notes, a ZIP as a box with a zip, an unknown file with a question mark |
+| 4 | Menu bar › View › Look › High contrast, look at the desk again | the three desk icons only in black, white and yellow |
+| 5 | Help › Neo Kit › the *Icons* tab | as many icons as fit the tab, all sharp |
+
+Same as a list: 1) desk icons; 2) ICONS; 3) Drawer icons by file type; 4) high contrast; 5) Neo Kit Icons tab.
+
+## 4fd. The lessons in a window (30 December 2026, round 81)
+
+About 3 minutes with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Menu bar › Help › Learning › *Lessons…* (or `LESSONS`, SR `LEKCIJE`) | a window *Lessons* with four lessons: Quill, NeoFilm, Gramophone, the Room (picture) |
+| 2 | Down arrow, Enter (or click a lesson twice) | the lesson's steps, the same words as `LEARN FILM` |
+| 3 | P | the window closes and NeoFilm opens, to try the steps |
+| 4 | `LESSONS` again, open a lesson, Esc, Esc | the first Esc goes back to the list, the second closes the window |
+
+Same as a list: 1) Help › Lessons; 2) a lesson's steps; 3) P tries it; 4) Esc back and close.
+
+## 4fc. The disk's health on the status strip (30 December 2026, round 80)
+
+About 1 minute.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `DISKHEALTH` | the NVMe disk's numbers and a verdict (photo) |
+| 2 | `LIGHTS` | with a healthy disk no disk line; if the verdict was *keep an eye on it* or *failing*, an amber line about the disk |
+| 3 | Look at the thin strip under the menu bar | amber only when the disk (or something else) waits for you |
+
+Same as a list: 1) DISKHEALTH; 2) LIGHTS; 3) the strip.
+
+## 4fb. Renaming in the Drawer with F2 (30 December 2026, round 79)
+
+About 2 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `WRITE DH0:pismo.txt zdravo`, then `DRAWER DH0: GO` | the Drawer with *pismo.txt* among the icons |
+| 2 | Click *pismo.txt* once, press F2 | the status line says *New name: pismo.txt* and the name is framed (picture) |
+| 3 | Backspace four times, type `md`, Enter | Neo DOS shows *Renamed DH0:pismo.txt to DH0:pismomd*; the icon has the new name |
+| 4 | F2 again, then Esc | the old name stays |
+| 5 | Right click on an icon › *Rename (F2)* | the same as 2 |
+| 6 | `UNDO` in Neo DOS | the old name comes back |
+
+Same as a list: 1) the Drawer; 2) F2; 3) Enter renames; 4) Esc keeps it; 5) the menu entry; 6) UNDO.
+
+## 4fa. Writing an image to a USB stick (30 December 2026, round 78)
+
+About 5 minutes. **Use a spare stick: everything on it is erased.** Two sticks: one with the image (FAT32, from Windows), one to be written.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | On Windows, copy `neo-update.tar` (or any small .img) and its `.sha256` to the first stick; in Neo, `MOUNT` | both sticks listed as USB0 and USB1 |
+| 2 | `IMAGE WRITE USB0:<file> TO USB1` | *The image's SHA-256 matches its .sha256 file*, the image's size, the stick's name, and the warning; nothing written yet (photo) |
+| 3 | The same with `YES` at the end (SR `DA`) | the percentages, then *Written ... every piece read back and the same* |
+| 4 | `IMAGE WRITE USB0:<file> TO USB0 YES` | refused: the image is on the very stick that would be erased |
+| 5 | Menu bar › Disks › *Write image to USB stick…* | Neo DOS shows how to use `IMAGE WRITE` |
+
+Same as a list: 1) two sticks; 2) the plan and the warning; 3) YES writes and checks; 4) refused from the same stick; 5) the Disks menu item.
+
+## 4ez. The real-time memory's timing test (30 December 2026, round 77)
+
+About 1 minute; nothing to click, the boot does it.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Boot with `neo.test` (in the start menu press E and add it to the boot line) | *Self-test: TLSF real-time allocator ok (... 3 steps per allocation and 3 per free at most (constant time) ...)*; photo |
+| 2 | Compare the *worst allocation ... cycles* number with the QEMU one (about 670 000) | on the Threadripper it is far lower; the steps stay 3 and 3 |
+
+Same as a list: 1) the TLSF line says constant time; 2) the cycles number on real hardware.
+
+## 4ey. What is new in this release and the Generalka label (30 December 2026, round 76)
+
+About 1 minute.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Help › About… › *What is new in this release* (or `WHATSNEW` / `NOVO`) | this release's news in English, the first line says every fourth release is a Generalka (picture) |
+| 2 | `VER` | the line *Release: new features (every fourth one is a Generalka, fixes only)* |
+| 3 | After an update from a stick (`RENEWAL`) | *What is new* shows the same lines as `WHATSNEW`, the release's kind first |
+
+Same as a list: 1) What is new; 2) VER; 3) Renewal shows the same news.
+
+## 4ex. Settings of this program from Hi Fi Sound Box, Quill, NeoFilm and the Drawer (30 December 2026, round 75)
+
+About 3 minutes with the mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SOUNDBOX`, right click in the window › *Settings of this program* | the Prefs window opens at once on Sound, while Hi Fi Sound Box keeps running (picture) |
+| 2 | The same in Quill (`QUILL OPEN DH0:letter.txt`) | Prefs › Language and keyboard |
+| 3 | The same in NeoFilm (`FILM`) | Prefs › Screen and power |
+| 4 | The same in the Drawer (`DRAWER DH0: GO`) | Prefs › Look |
+| 5 | Win+, (comma) or right click on the window's title › *Settings of this program*, with Hi Fi Sound Box in front | the same as 1 (before, Neo DOS waited for Hi Fi Sound Box to close) |
+
+Same as a list: 1) Hi Fi Sound Box › Sound; 2) Quill › Language; 3) NeoFilm › Screen; 4) Drawer › Look; 5) Win+, and the window's title.
+
+## 4ew. Event scripts in Prefs and the screen saver's event (30 December 2026, round 74)
+
+About 3 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `PREFS WINDOW screen` (or Prefs › Screen and power) | the rows *Event scripts* (a switch), *Event scripts: the list* and *Script when the saver starts* (picture) |
+| 2 | *Script when the saver starts* › Open (or `EVENTS EDIT blank`) | Quill opens DH0:s/on-blank with a short example in comments |
+| 3 | Add the line `ECHO the saver started`, Esc, then `SAVER STARS` and `SAVER TEST` | the saver starts, and Neo DOS shows *Event blank* and *the saver started* |
+| 4 | The *Event scripts* switch to Off, then `SAVER TEST` again | the saver starts, the script does not run |
+| 5 | `EVENTS` | five rows: start, network, stick, shutdown, blank |
+
+Same as a list: 1) the page in Prefs; 2) EVENTS EDIT; 3) the saver's event; 4) the switch stops it; 5) EVENTS.
 ## 4ev. Sound to the speakers, the boot menu without Windows, Neo DOS waits in the menu, Hi Fi Sound Box (was Gramophone) with MP3 and Hi-Fi (30 December 2026)
 
 About 10 minutes, speakers on the line out, an MP3 or two on the stick or in `DH0:Music/`.

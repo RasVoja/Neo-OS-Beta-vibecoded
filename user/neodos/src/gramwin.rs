@@ -745,7 +745,7 @@ fn buttons(playing: bool) -> [(i32, i32, Pair, u8); 5] {
 
 /// Step 1412: Gramophone's right-click menu, for the place clicked: on
 /// a track of the list it plays that track; the keys each entry types.
-fn menu(playing: bool, tracks: bool) -> ([Entry<'static>; 8], [&'static [u8]; 8]) {
+fn menu(playing: bool, tracks: bool) -> ([Entry<'static>; 9], [&'static [u8]; 9]) {
     let t = |sr: &'static str, en: &'static str| -> &'static str {
         if crate::dos_lang() >= 2 {
             sr
@@ -762,9 +762,11 @@ fn menu(playing: bool, tracks: bool) -> ([Entry<'static>; 8], [&'static [u8]; 8]
             Entry::new(t("Stop", "Stop"), "S").then_line(),
             Entry::new(t("5 sekundi napred", "5 seconds forward"), t("Desno", "Right")).when(playing),
             Entry::new(t("Tasteri", "The keys"), "F1"),
-            Entry::new(t("Priručnik", "The manual"), "F2"),
+            Entry::new(t("Priručnik", "The manual"), "F2").then_line(),
+            // Step 762: Prefs › Sound.
+            Entry::new(t("Podešavanja ovog programa", "Settings of this program"), "Win+,"),
         ],
-        [b"\r", b" ", b"n", b"p", b"s", b"\x1b[C", b"\x1bOP", b"\x1bOQ"],
+        [b"\r", b" ", b"n", b"p", b"s", b"\x1b[C", b"\x1bOP", b"\x1bOQ", b"\0\x01"],
     )
 }
 
@@ -1576,7 +1578,7 @@ const MANUAL: [Pair; 11] = [
     ("Ispod: WAV bilo koje brzine i 8 do 32 bita i MP3 (MPEG-1 i 2, Layer III, CBR i VBR) mešaju se u 24 kHz za zvučnu kartu (neo-wave.library, MP3 dekoder nanomp3, port minimp3-a); FLAC, Ogg i CD kasnije.", "Underneath: WAV of any rate and 8 to 32 bits and MP3 (MPEG-1 and 2, Layer III, CBR and VBR) are mixed to 24 kHz for the sound card (neo-wave.library, the MP3 decoder nanomp3, a port of minimp3); FLAC, Ogg and the CD later."),
 ];
 
-const LESSON: [Pair; 4] = [
+pub(crate) const LESSON: [Pair; 4] = [
     ("1/4: Otkucaj SAMPLES MAKE: u SAMPLES: nastaju zvuci; kopiraj dva u DH0:Music/ (COPY SAMPLES:kick.wav DH0:Music/).", "1/4: Type SAMPLES MAKE: sounds appear in SAMPLES:; copy two to DH0:Music/ (COPY SAMPLES:kick.wav DH0:Music/)."),
     ("2/4: Otvori Hi Fi Sound Box (SOUNDBOX). Strelicom izaberi pesmu i pritisni Enter: disk se vrti.", "2/4: Open Hi Fi Sound Box (SOUNDBOX). Choose a track with the arrow and press Enter: the disc turns."),
     ("3/4: Razmak pauzira; opet Razmak nastavlja. N ide na sledeću.", "3/4: Space pauses; Space again goes on. N goes to the next."),

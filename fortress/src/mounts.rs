@@ -535,6 +535,58 @@ pub fn mount(args: &str) -> String {
 }
 
 /// DISMOUNT <vol>: the volume goes; a stick can be pulled out then.
+/// IMAGE WRITE (step 763): the buffer holds `w <stick> <block>`, a newline
+/// and whole blocks of the image; each piece is read back and compared.
+/// `f <stick>` asks the stick to put its cache on the flash at the end.
+/// A stick that is mounted as a volume is refused: DISMOUNT it first.
+#[cfg(target_arch = "x86_64")]
+pub fn image_write(b: &[u8]) -> String {
+    let nl = b.iter().position(|&c| c == b'\n').unwrap_or(b.len());
+    let head = core::str::from_utf8(&b[..nl]).unwrap_or("");
+    let mut w = head.split_whitespace();
+    let kind = w.next().unwrap_or("");
+    let Some(i) = w.next().and_then(|x| x.parse::<usize>().ok()) else {
+        return String::from("error w <stick> <block>\n");
+    };
+    let Some((id, _, blocks, block, ro, _)) = crate::usbstore::info(i) else {
+        return String::from("error no such stick\n");
+    };
+    if kind == "f" {
+        crate::usbstore::flush(i);
+        blockdev::forget(Dev::Usb(id));
+        return String::from("ok flushed\n");
+    }
+    let Some(lba) = w.next().and_then(|x| x.parse::<u64>().ok()) else {
+        return String::from("error w <stick> <block>\n");
+    };
+    if ro {
+        return String::from("error the stick is write-protected\n");
+    }
+    refresh();
+    if MOUNTS.lock().iter().any(|m| m.as_ref().is_some_and(|m| m.dev == Dev::Usb(id))) {
+        return String::from("error mounted\n");
+    }
+    let data = if nl < b.len() { &b[nl + 1..] } else { &[][..] };
+    let block = block as usize;
+    if data.is_empty() || data.len() % block != 0 {
+        return String::from("error not whole blocks\n");
+    }
+    if lba + (data.len() / block) as u64 > blocks {
+        return String::from("error the image is larger than the stick\n");
+    }
+    if let Err(e) = crate::usbstore::write(i, lba, data) {
+        return alloc::format!("error {}\n", e);
+    }
+    let mut back = alloc::vec![0u8; data.len()];
+    if let Err(e) = crate::usbstore::read(i, lba, &mut back) {
+        return alloc::format!("error reading back: {}\n", e);
+    }
+    if back != data {
+        return alloc::format!("error block {} reads back different\n", lba);
+    }
+    alloc::format!("ok {}\n", data.len() / block)
+}
+
 pub fn dismount(args: &str) -> String {
     let vol = args.trim().trim_end_matches(':');
     let Some(k) = NAMES.iter().position(|n| n.eq_ignore_ascii_case(vol)) else {

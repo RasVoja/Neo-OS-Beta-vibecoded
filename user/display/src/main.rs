@@ -4096,6 +4096,10 @@ fn menu_item((px, py): (i32, i32)) -> Option<usize> {
 /// ends (also on an early return) the corners are put back and the arc's
 /// edge is drawn.
 /// `MENU SET ROUND OFF` keeps the menus square in every look.
+/// Event scripts allowed (`EVENTS ON`), and a script for the screen
+/// saver's start in DH0:s/on-blank (round 74, step 770).
+static EVENTS_ON: AtomicBool = AtomicBool::new(true);
+static BLANK_EVENT: AtomicBool = AtomicBool::new(false);
 static MENU_ROUND: AtomicBool = AtomicBool::new(true);
 struct Rounded<'a> {
     s: &'a Screen,
@@ -4269,6 +4273,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("part", ("Particije (PART)", "Partitions (PART)")),
             MAct::Dos("iostat", ("Brzina diskova", "Disk speed")),
             MAct::Dos("diskhealth", ("Zdravlje diska (DISKHEALTH)", "Disk health (DISKHEALTH)")),
+            // Step 763: an image to a whole stick, checked.
+            MAct::Dos("image", ("Upiši sliku na USB stik… (IMAGE WRITE)", "Write image to USB stick… (IMAGE WRITE)")),
             // Steps 869 and 870: disc images (neo-disc.library).
             MAct::Dos("disc", ("Slike diskova (DISC)", "Disc images (DISC)")),
             MAct::Dos("disc mount", ("Slika diska kao CD0:", "Disc image as CD0:")),
@@ -4367,6 +4373,10 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("setenv save look candy", ("Izgled › Ratluk", "Look › Candy")),
             MAct::Dos("setenv save look neon", ("Izgled › Noćni neon", "Look › Night Neon")),
             MAct::Dos("setenv save look kidsoft", ("Izgled › Meko za decu", "Look › Kids Soft")),
+            // Step 1437: every look has its own icon set.
+            MAct::Dos("icons set look", ("Ikone › Prate izgled", "Icons › Follow the look")),
+            MAct::Dos("icons sets", ("Ikone › Svi setovi (ICONS SETS)", "Icons › All sets (ICONS SETS)")),
+            MAct::Dos("icons edit", ("Ikone › Uredi boje… (ICONS EDIT)", "Icons › Edit colours… (ICONS EDIT)")),
             MAct::X(&MAct::Dos("look", ("Izgledi i njihove boje (LOOK)", "Looks and their colours (LOOK)"))),
             MAct::X(&MAct::Dos("theme show", ("Tema iz fajla", "Theme file"))),
             MAct::X(&MAct::Dos("pointer edit", ("Uređivač pokazivača", "Pointer editor"))),
@@ -4504,7 +4514,16 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("find all", ("Traži svuda… (Win+Space)", "Search everywhere… (Win+Space)")),
         ],
     ),
-    (("Učenje", "Learning"), &[MAct::Neo(TOUR_ITEM), MAct::Recnik, MAct::Dos("thumb", ("Sličice", "Thumbnails"))]),
+    // Step 1434: every lesson in a window too (Help › Lessons).
+    (
+        ("Učenje", "Learning"),
+        &[
+            MAct::Neo(TOUR_ITEM),
+            MAct::Recnik,
+            MAct::Dos("thumb", ("Sličice", "Thumbnails")),
+            MAct::Dos("lessons", ("Lekcije…", "Lessons…")),
+        ],
+    ),
     (
         ("Kad nešto ne radi", "When something goes wrong"),
         &[
@@ -4514,7 +4533,14 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
         ],
     ),
     // Step 876: About Voyager, the homage.
-    (("O…", "About…"), &[MAct::Dos("voyager", ("O Putniku (Voyager)", "About Voyager (Putnik)"))]),
+    // Step 765: what this release brings (WHATSNEW), and the Generalka.
+    (
+        ("O…", "About…"),
+        &[
+            MAct::Dos("whatsnew", ("Šta je novo u ovom izdanju", "What is new in this release")),
+            MAct::Dos("voyager", ("O Putniku (Voyager)", "About Voyager (Putnik)")),
+        ],
+    ),
     // 21: Programs (steps 1378 and 1379): the first Neo game and the awards.
     (
         ("Igre i odličja", "Games and awards"),
@@ -5359,6 +5385,10 @@ const HUB_CTLS: [&[Ctl]; 9] = [
         Ctl::Slider(("Čuvar ekrana posle", "Screen saver after"), 6, 1, 30, "setenv save saverwait ", ("min", "min")),
         Ctl::Open(("Energija", "Energy"), "energy"),
         Ctl::Open(("Brzina starta", "Start speed"), "speed budget"),
+        // Round 74, step 770: the Startup Editor's page for event scripts.
+        Ctl::Switch(("Skripte događaja", "Event scripts"), 26, "events on", "events off"),
+        Ctl::Open(("Skripte događaja: spisak", "Event scripts: the list"), "events"),
+        Ctl::Open(("Skripta kad krene čuvar", "Script when the saver starts"), "events edit blank"),
     ],
     &[
         Ctl::Open(("Uređaji", "Devices"), "hw"),
@@ -5473,6 +5503,7 @@ fn prefs_now(id: u8) -> Option<u64> {
         23 => b(&DESK_ICONS_ON),
         24 => Some(BAR_SEE.load(Ordering::Relaxed)),
         25 => b(&MENU_ROUND),
+        26 => b(&EVENTS_ON),
         _ => None,
     }
 }
@@ -5509,6 +5540,12 @@ fn menu_setting(key: u64, v: u64) {
         13 => BAR_SEE.store(v.min(80), Ordering::Relaxed),
         // Step 696 (the rest): rounded menus, on or square.
         14 => MENU_ROUND.store(v != 0, Ordering::Relaxed),
+        // Round 74 (step 770): Neo DOS says whether event scripts are on
+        // (bit 0) and whether DH0:s/on-blank waits for the saver (bit 1).
+        15 => {
+            EVENTS_ON.store(v & 1 != 0, Ordering::Relaxed);
+            BLANK_EVENT.store(v & 2 != 0, Ordering::Relaxed);
+        }
         _ => {}
     }
     MBAR_SUB.store(0, Ordering::Relaxed);
@@ -5521,6 +5558,35 @@ fn prefs_at() -> Rect {
 }
 
 /// Opens the Prefs window on its icons (1) or a hub (2 + k); what to draw.
+/// Step 762, *Settings for this…*: the Prefs hub of a program that runs
+/// inside Neo DOS (Neo DOS is busy with it, so typing PREFS HERE would
+/// wait until it closes): the hub's number, or None.
+fn hub_of(name: &str) -> Option<u64> {
+    let has = |w: &str| {
+        name.len() >= w.len() && name.as_bytes().windows(w.len()).any(|x| x.eq_ignore_ascii_case(w.as_bytes()))
+    };
+    if has("gramof") || has("soundbox") || has("talas") || has("ritam") {
+        Some(1)
+    } else if has("neofilm") {
+        Some(4)
+    } else if has("quill") || has("pero") {
+        Some(3)
+    } else if has("fioka") || has("drawer") || has("soba") || has("room") {
+        Some(0)
+    } else {
+        None
+    }
+}
+
+/// The settings of the program called `name`, in place (step 762): its
+/// Prefs hub straight in the Prefs window, else `PREFS HERE <name>`.
+fn settings_here(desk: &mut Desk, name: &str) -> Option<Rect> {
+    match hub_of(name) {
+        Some(h) => prefs_open(2 + h),
+        None => run_dos(desk, &["prefs here ", name]),
+    }
+}
+
 fn prefs_open(to: u64) -> Option<Rect> {
     PREFS_OPEN.store(to, Ordering::Relaxed);
     PREFS_MORE.store(false, Ordering::Relaxed);
@@ -6744,6 +6810,26 @@ fn thing_hit((px, py): (i32, i32)) -> Option<usize> {
         (x..x + w).contains(&px) && (y..y + h).contains(&py)
     })
 }
+/// The icon set (step 1437): 0 follows the look, k + 1 is set k
+/// (`ICONS SET`, ENVARC:iconset, sent by Neo DOS as LOOK_FX 13).
+static ICON_SET: AtomicU64 = AtomicU64::new(0);
+/// My set from the icon editor (step 1438): colours and base set sent by
+/// Neo DOS as LOOK_FX 14 and 15; used when ICON_SET is 100.
+static mut MINE_SET: neo_gfx::icons::LookSet = neo_gfx::icons::LookSet {
+    word: "mine",
+    sr: "Moj set",
+    en: "My set",
+    style: neo_gfx::icons::Style::Gradient,
+    palette: neo_gfx::icons::PALETTE,
+};
+fn icon_set() -> &'static neo_gfx::icons::LookSet {
+    match ICON_SET.load(Ordering::Relaxed) {
+        0 => neo_gfx::icons::set_for_look(LOOK.load(Ordering::Relaxed)),
+        // Only the display service's one thread writes it.
+        100 => unsafe { &*core::ptr::addr_of!(MINE_SET) },
+        k => neo_gfx::icons::LOOK_SETS.get(k as usize - 1).unwrap_or(&neo_gfx::icons::LOOK_SETS[0]),
+    }
+}
 fn draw_desk_things(s: &Screen, lit: Option<usize>) {
     if !DESK_ICONS_ON.load(Ordering::Relaxed) {
         return;
@@ -6752,23 +6838,13 @@ fn draw_desk_things(s: &Screen, lit: Option<usize>) {
         let (x, y, w, _) = thing_at(k);
         let (bx, by) = (x + (w - 48) / 2, y + 4);
         let on = lit == Some(k);
-        let edge = if on { pal().accent } else { pal().ink };
-        if k < 2 {
-            // A disk: a flat box with a slot and a light.
-            s.rect(bx, by + 12, 48, 28, pal().tile);
-            s.frame(bx, by + 12, 48, 28, edge);
-            s.rect(bx + 6, by + 30, 24, 3, pal().muted);
-            s.rect(bx + 38, by + 30, 4, 3, if k == 0 { 0x2EB82E } else { 0x3399FF });
-        } else {
-            // The Bin: a pail with a lid and three ribs.
-            s.rect(bx + 6, by + 2, 36, 5, edge);
-            s.rect(bx + 20, by - 1, 8, 3, edge);
-            s.rect(bx + 9, by + 9, 30, 34, pal().tile);
-            s.frame(bx + 9, by + 9, 30, 34, edge);
-            for r in 0..3 {
-                s.rect(bx + 15 + 7 * r, by + 13, 2, 26, pal().muted);
-            }
-        }
+        // Step 1436: the base set's Disk, RAM: and Bin, in the look's own
+        // set (step 1437).
+        static mut BUF: [u32; 48 * 48] = [0; 48 * 48];
+        // Only the display service's one thread draws.
+        let buf = unsafe { &mut *core::ptr::addr_of_mut!(BUF) };
+        neo_gfx::icons::render_set(&neo_gfx::icons::SET[[0, 10, 6][k]], 48, icon_set(), buf);
+        neo_gfx::icons::draw(s, bx, by, 48, buf, on.then_some(pal().accent));
         let t = lang::pick_one(sr, en);
         let n = t.as_str().chars().count() as i32;
         let tx = x + (w - n * 8) / 2;
@@ -7550,7 +7626,7 @@ fn kit_icons_tab(s: &Screen, (x, y, w, h): Rect) {
     for (k, icon) in icons::SET.iter().enumerate() {
         let mut iy = y + 8;
         for &size in icons::SIZES.iter().rev() {
-            icons::render(icon, size, &icons::PALETTE, buf);
+            icons::render_set(icon, size, icon_set(), buf);
             let glow = (k == 0 && size == 48).then_some(pal().accent);
             icons::draw(s, ix + (48 - size) / 2, iy, size, buf, glow);
             iy += size + 6;
@@ -10303,7 +10379,7 @@ impl Desk {
                 {
                     let mut name = lang::Txt::new();
                     name.push(task_name(&w));
-                    let r = run_dos(self, &["prefs here ", name.as_str()]);
+                    let r = settings_here(self, name.as_str());
                     return match (r, dirty) {
                         (Some(a), Some(b)) => Some(union(a, b)),
                         (a, b) => a.or(b),
@@ -11202,6 +11278,27 @@ fn neo_main() -> i64 {
                     }
                     add(full_at());
                 }
+                neo_rt::LOOK_FX if m.a0 == 14 || m.a0 == 15 => {
+                    // Step 1438: my set's colour (place << 24 | colour) or
+                    // its base set; redrawn after the last of each eight.
+                    // Only this thread writes MINE_SET.
+                    let mine = unsafe { &mut *core::ptr::addr_of_mut!(MINE_SET) };
+                    if m.a0 == 14 {
+                        mine.palette[(m.a1 >> 24) as usize & 15] = (m.a1 & 0xFF_FFFF) as u32;
+                    } else if let Some(b) = neo_gfx::icons::LOOK_SETS.get(m.a1 as usize) {
+                        mine.style = b.style;
+                    }
+                    if ICON_SET.load(Ordering::Relaxed) == 100 && (m.a0 == 15 || m.a1 >> 24 & 7 == 7) {
+                        paint_wall();
+                        add(full_at());
+                    }
+                }
+                neo_rt::LOOK_FX if m.a0 == 13 => {
+                    // Step 1437: ICONS SET, the desk icons redrawn.
+                    ICON_SET.store(m.a1, Ordering::Relaxed);
+                    paint_wall();
+                    add(full_at());
+                }
                 neo_rt::LOOK_FX if m.a0 == 2 => {
                     // The ICE stipple (step 267, Q3).
                     ICE_STIPPLE.store(m.a1 == 1, Ordering::Relaxed);
@@ -11286,7 +11383,7 @@ fn neo_main() -> i64 {
                 }
                 neo_rt::DESK_KEY if m.a0 == b',' as u64 => {
                     let name = front_name(&desk);
-                    if let Some(r) = run_dos(&mut desk, &["prefs here ", name.as_str()]) {
+                    if let Some(r) = settings_here(&mut desk, name.as_str()) {
                         add(r);
                     }
                 }
@@ -11526,7 +11623,7 @@ fn neo_main() -> i64 {
                                 if let Some(w) = desk.windows.iter().flatten().find(|w| w.seq == seq) {
                                     name.push(task_name(w));
                                 }
-                                if let Some(r) = run_dos(&mut desk, &["prefs here ", name.as_str()]) {
+                                if let Some(r) = settings_here(&mut desk, name.as_str()) {
                                     add(r);
                                 }
                                 desk.buttons = buttons;
@@ -13156,6 +13253,11 @@ fn neo_main() -> i64 {
         // Коло after the desk rests (step 595).
         if srbija::kolo_tick(20) | savers::tick(20) | savers::concert_tick(20) {
             add(full_at());
+        }
+        // The blank event (step 770): Neo DOS runs DH0:s/on-blank when
+        // the saver starts, only if that script is there.
+        if savers::started() && BLANK_EVENT.load(Ordering::Relaxed) {
+            let _ = desk.run_dos("events fire blank");
         }
         if savers::strip_tick(20) {
             add((0, desk_h() - 41, desk_w(), 4));

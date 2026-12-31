@@ -177,7 +177,7 @@ fn current() -> Option<usize> {
 static mut CLIP: [u8; 2 * 24 * 1200] = [0; 2 * 24 * 1200];
 
 /// A rough sine from a phase in thousandths of a turn (no floats needed).
-fn sine(p: u32) -> i32 {
+pub(crate) fn sine(p: u32) -> i32 {
     // Bhaskara's approximation on a half turn, mirrored for the other half.
     let h = p % 500;
     let q = (h * (500 - h)) as i64;
@@ -229,6 +229,12 @@ fn render(set: &Set, notes: &[(u32, u32)]) -> usize {
         at += n;
     }
     2 * at
+}
+
+/// One of a set's six moments, as it always sounded (the sound fonts
+/// of step 1466 keep these).
+pub(crate) fn play_legacy(set: usize, moment: usize) {
+    play_one(set.min(SETS.len() - 1), moment.min(5));
 }
 
 fn play_one(set: usize, moment: usize) {

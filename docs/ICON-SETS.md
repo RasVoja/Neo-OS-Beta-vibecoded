@@ -10,6 +10,8 @@ The owner asked (26 December 2026): *"Can we make icon sets like MagicWB/NewIcon
 
 The preview above is a real drawing: the same 29 shapes, six palettes. Made by `scripts/make-icon-preview.py en <out.html>`.
 
+**Coded so far (30 December 2026):** round 82 grew the base set to 34 icons (48 grid) and gave each file kind its icon in the Drawer; round 83 gave all 33 looks a set (palette plus style), `ICONS SETS`, `ICONS SET <set>|LOOK` and Prefs › Look › Icons. Picture of the 33 sets: [look-sets-33.png](img/icon-sets/look-sets-33.png).
+
 ## 1. What we have and what is missing
 
 | What | Today | Missing |
@@ -163,4 +165,4 @@ Total: **1.0 = 11.5 pm**, **1.1 = 3.5 pm**. Written into ROADMAP-1.0 (SR+EN), th
 | Candy Icons | Linux | 2019 |
 | The Galaksija screen (Voja Antonić) | Galaksija | 1983 |
 
-Note: the comment in `user/neo-gfx/src/icons.rs` credits the MagicWB palette to Roman Patzner, FEATURES to Martin Huttenloher; check and fix with step 1436.
+Note: the MagicWB credit in `user/neo-gfx/src/icons.rs` now names Martin Huttenloher, as FEATURES does (fixed in round 82, step 1436).

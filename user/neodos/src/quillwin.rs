@@ -403,7 +403,7 @@ fn mistake_at_cursor(doc: &Doc) -> bool {
 /// and Copy only with a selection, *Fix this word* only on a word with red
 /// dots. Each entry does what its key does, so the menu also teaches the
 /// keys; the second list is the keys each entry types.
-fn menu(sel: bool, mistake: bool) -> ([Entry<'static>; 13], [&'static [u8]; 13]) {
+fn menu(sel: bool, mistake: bool) -> ([Entry<'static>; 14], [&'static [u8]; 14]) {
     let t = tr_static;
     (
         [
@@ -420,10 +420,12 @@ fn menu(sel: bool, mistake: bool) -> ([Entry<'static>; 13], [&'static [u8]; 13])
             Entry::new(t("Nađi…", "Find…"), "Ctrl+F"),
             Entry::new(t("Vrati", "Undo"), "Ctrl+U").then_line(),
             Entry::new(t("Pomoć", "Help"), "F1"),
+            // Step 762: Prefs › Language and keyboard (spelling, keys).
+            Entry::new(t("Podešavanja ovog programa", "Settings of this program"), "Win+,"),
         ],
         [
             b"\x1bOV", b"\x18", b"\x03", b"\x16", b"\x01", b"\x02", b"\x0b", b"\x10", b"\x0e", b"\x14", b"\x06",
-            b"\x15", b"\x1bOP",
+            b"\x15", b"\x1bOP", b"\0\x03",
         ],
     )
 }

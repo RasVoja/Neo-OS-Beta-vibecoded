@@ -1,6 +1,6 @@
 # Zvučni fontovi: zvučni paketi za svaku temu, zvučne ikonice, ambijentalni i prostorni zvuk
 
-[English](SOUND-FONTS.md) · **Srpski** · Usvojeno 30. decembra 2026 (vlasnik na kartici: *„Usvoji kako je predloženo"*), koraci 1466 do 1475; **prioritet za dalje kodiranje** (vlasnik: *„Daj prioritet sound fontsu i heptic sound za dalje kodiranje"*). Ništa ovde još nije kodirano.
+[English](SOUND-FONTS.md) · **Srpski** · Usvojeno 30. decembra 2026 (vlasnik na kartici: *„Usvoji kako je predloženo"*), koraci 1466 do 1475; **prioritet za dalje kodiranje** (vlasnik: *„Daj prioritet sound fontsu i heptic sound za dalje kodiranje"*). Prvi delovi kodirani u rundi 85 (30. decembar 2026): `ZVUCNIFONT`, 40 trenutaka, font za svaki izgled, tvoji fontovi u `SOUNDS:`, `KLIKOVI`; vidi PROGRESS.
 
 *Vlasnik je pitao (27. decembar 2026): "Za 1.0: Sound Fonts: teme imaju i svoje zvukove, i oni se mogu menjati u theme editoru. Osmisliti zvučne pakete za sve trenutne teme, kao i ubuduće. Da li neki koncept zvukova za aplikacije i igre, 'zvučni fontovi', može imati smisla? Kako iskoristiti zvuk (kao input korisnika i output OS-a), kao signal akcija korisnika i kao način da se bolje iskoriste mogućnosti OS-a i iskustvo bude bolje? Earcons, ambient audio, spatial audio, audio haptics i sl."*
 

@@ -1,0 +1,20 @@
+# What is new in this release (step 765): one line each, Serbian|English, newest first.
+# Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Pero otvara i čuva Word (DOCX) i LibreOffice (ODT) dokumente: PERO OTVORI <fajl.docx>, Ctrl+S ga čuva u istom obliku|Quill opens and saves Word (DOCX) and LibreOffice (ODT) documents: QUILL OPEN <file.docx>, Ctrl+S keeps the same kind
+Zvučni fontovi: 33 fonta (po jedan za izgled), 40 trenutaka, tvoji u SOUNDS: (ZVUCNIFONT); klikovi koje osećaš (KLIKOVI)|Sound fonts: 33 fonts (one per look), 40 moments, yours in SOUNDS: (SOUNDFONT); clicks you feel (CLICKS)
+Uređivač boja ikona: Podešavanja › Izgled › Ikone › Uredi boje… (ICONS EDIT), moj set|The icon colour editor: Prefs › Look › Icons › Edit colours… (ICONS EDIT), my set
+Set ikona za svaki od 33 izgleda: Podešavanja › Izgled › Ikone, ICONS SETS, ICONS SET <set> ili LOOK|An icon set for each of the 33 looks: Prefs › Look › Icons, ICONS SETS, ICONS SET <set> or LOOK
+Osnovni set od 34 ikone: svaka vrsta fajla u Fioci ima svoju, DH0:, RAM: i Kanta na stolu iz seta|A base set of 34 icons: each kind of file in the Drawer has its own, DH0:, RAM: and the Bin on the desk from the set
+Lekcije u prozoru: Pomoć › Učenje › Lekcije… (LEKCIJE), P otvara program za probu|Lessons in a window: Help › Learning › Lessons… (LESSONS), P opens the program to try them
+Zdravlje diska na traci stanja: žuto kad je disk star, vruć ili se kvari|The disk's health on the status strip: amber when the disk is old, hot or failing
+Fioka: F2 preimenuje fajl na licu mesta|The Drawer: F2 renames a file in place
+IMAGE WRITE: slika na ceo USB stik, provera po .sha256 i čitanjem nazad (Diskovi › Upiši sliku na USB stik…)|IMAGE WRITE: an image to a whole USB stick, checked by its .sha256 and by reading back (Disks › Write image to USB stick…)
+Test vremena memorije za zvuk: najviše 3 koraka po dodeli, pri svakom pokretanju sa samoproverom|The sound memory's timing test: at most 3 steps per allocation, on every self-test boot
+Hi Fi Sound Box (ranije Gramofon) sa MP3; zvuk ide na zvučnike; meni za start bez Windows-a|Hi Fi Sound Box (was the Gramophone) with MP3; sound goes to the speakers; the start menu without Windows
+Oznaka Generalka u VER i ovde: svako četvrto izdanje donosi samo popravke|The Generalka label in VER and here: every fourth release brings only fixes
+Podešavanja ovog programa iz Hi Fi Sound Box-a, Pera, NeoFilm-a i Fioke (desni klik, Win+,)|Settings of this program from Hi Fi Sound Box, Quill, NeoFilm and the Drawer (right click, Win+,)
+Skripte događaja u Podešavanjima › Ekran i napajanje, EVENTS EDIT, skripta kad krene čuvar ekrana|Event scripts in Prefs › Screen and power, EVENTS EDIT, a script when the screen saver starts
+Zaključan ekran: poruke čekaju skrivene, vidi se samo njihov broj|The lock screen: messages wait hidden, only their count shows
+Neo DOS desni klik: Kopiraj celu poruku, ostava u ćirilicu ili latinicu|Neo DOS right click: Copy the whole message, the clipboard in Cyrillic or Latin
+Fioka sa tasterima i mišem: DRAWER DH0: GO|The Drawer with keys and mouse: DRAWER DH0: GO
+Popravke: LOCK više ne zatvara prozor; Gramofon svira sa ugrađenom zvučnom kartom; Soba se zove Soba; naslov u NeoFilm-u se vidi na traci|Fixes: LOCK no longer closes a window; the Gramophone plays on built-in sound; the Room is called Soba in Serbian; a NeoFilm title shows on its track

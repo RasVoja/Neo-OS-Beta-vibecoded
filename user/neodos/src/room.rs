@@ -965,13 +965,16 @@ pub fn manual() {
     println!("{}", tr("Lekcija: UCI SOBA. Pomoć: HELP ROOM.", "A lesson: LEARN ROOM. Help: HELP ROOM."));
 }
 
+/// The lesson's steps (also the Lessons window, step 1434).
+pub(crate) const LESSON: [Pair; 3] = [
+    ("1/3: Otkucaj SOBA. Strelicama idi od predmeta do predmeta; dole piše šta je koji.", "1/3: Type ROOM. Go from object to object with the arrows; the bottom line says what each is."),
+    ("2/3: Izaberi svesku i pritisni Enter: tekst se otvara u Peru. Esc ga zatvara i vraća te u sobu.", "2/3: Choose a notebook and press Enter: the text opens in Quill. Esc closes it and brings you back to the room."),
+    ("3/3: Pritisni F: opet si na ravnom stolu, sa istim fajlovima.", "3/3: Press F: you are on the flat desk again, with the same files."),
+];
+
 pub fn learn() {
     println!("{}", tr("Lekcija: Soba za dva minuta.", "Lesson: the Room in two minutes."));
-    let steps: [Pair; 3] = [
-        ("1/3: Otkucaj SOBA. Strelicama idi od predmeta do predmeta; dole piše šta je koji.", "1/3: Type ROOM. Go from object to object with the arrows; the bottom line says what each is."),
-        ("2/3: Izaberi svesku i pritisni Enter: tekst se otvara u Peru. Esc ga zatvara i vraća te u sobu.", "2/3: Choose a notebook and press Enter: the text opens in Quill. Esc closes it and brings you back to the room."),
-        ("3/3: Pritisni F: opet si na ravnom stolu, sa istim fajlovima.", "3/3: Press F: you are on the flat desk again, with the same files."),
-    ];
+    let steps = &LESSON;
     for s in steps.iter() {
         println!("  {}", tr(s.0, s.1).as_str());
     }

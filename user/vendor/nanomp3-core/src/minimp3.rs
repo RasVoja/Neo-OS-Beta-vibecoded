@@ -220,12 +220,7 @@ impl Mp3Dec {
     pub const fn new() -> Self {
         Self {
             st: State::new(),
-            scratch: Scratch {
-                grbuf: [[0.; 576]; 2],
-                scf: [0.; 40],
-                syn: [[0.; 4]; SYN_ROWS],
-                ist_pos: [[0; 39]; 2],
-            },
+            scratch: Scratch { grbuf: [[0.; 576]; 2], scf: [0.; 40], syn: [[0.; 4]; SYN_ROWS], ist_pos: [[0; 39]; 2] },
             maindata: [0; MAX_BITRESERVOIR_BYTES + MAX_L3_FRAME_PAYLOAD_BYTES],
         }
     }
@@ -386,8 +381,7 @@ impl Header {
     }
 
     pub fn frame_bytes(self, free_format_size: usize) -> usize {
-        let mut frame_bytes =
-            (self.frame_samples() * self.bitrate_kbps() * 125 / self.sample_rate_hz()) as usize;
+        let mut frame_bytes = (self.frame_samples() * self.bitrate_kbps() * 125 / self.sample_rate_hz()) as usize;
         if self.is_layer_1() {
             frame_bytes &= !3; // slot align
         }
@@ -478,11 +472,7 @@ fn l3_read_side_info(bs: &mut Bs, gr: &mut [GrInfo; 4], hdr: Header) -> i32 {
         gr.table_select[0] = (tables >> 10) as u8;
         gr.table_select[1] = ((tables >> 5) & 31) as u8;
         gr.table_select[2] = (tables & 31) as u8;
-        gr.preflag = if hdr.test_mpeg1() {
-            bs.get_bits(1) as u8
-        } else {
-            (gr.scalefac_compress >= 500) as u8
-        };
+        gr.preflag = if hdr.test_mpeg1() { bs.get_bits(1) as u8 } else { (gr.scalefac_compress >= 500) as u8 };
         gr.scalefac_scale = bs.get_bits(1) as u8;
         gr.count1_table = bs.get_bits(1) as u8;
         gr.scfsi = ((scfsi >> 12) & 15) as u8;
@@ -552,8 +542,8 @@ fn l3_decode_scalefactors(
     scf: &mut [f32; 40],
     ch: usize,
 ) {
-    let mut scf_partition: &[u8] = &L3_DECODE_SCALEFACTORS_G_SCM_PARTITIONS
-        [(gr.n_short_sfb != 0) as usize + (gr.n_long_sfb == 0) as usize];
+    let mut scf_partition: &[u8] =
+        &L3_DECODE_SCALEFACTORS_G_SCM_PARTITIONS[(gr.n_short_sfb != 0) as usize + (gr.n_long_sfb == 0) as usize];
     let mut scf_size = [0u8; 4];
     let mut iscf = [0u8; 40];
     let scf_shift = u32::from(gr.scalefac_scale) + 1;
@@ -618,9 +608,7 @@ fn l3_pow_43(mut x: i32) -> f32 {
     }
     let sign = (2 * x) & 64;
     let frac = ((x & 63) - sign) as f32 / ((x & !63) + sign) as f32;
-    G_POW43[(16 + ((x + sign) >> 6)) as usize]
-        * (1.0 + frac * ((4.0 / 3.0) + frac * (2.0 / 9.0)))
-        * mult as f32
+    G_POW43[(16 + ((x + sign) >> 6)) as usize] * (1.0 + frac * ((4.0 / 3.0) + frac * (2.0 / 9.0))) * mult as f32
 }
 
 /// The Huffman decoder's 32-bit look-ahead cache. Bytes past the end of the
@@ -667,13 +655,7 @@ impl BitCache<'_> {
 
 /// Decodes Huffman pairs for one scalefactor band of the big-values region.
 #[inline(always)]
-fn l3_huffman_pairs<const LINBITS: bool>(
-    out: &mut [f32],
-    br: &mut BitCache,
-    codebook: &[i16],
-    linbits: i32,
-    one: f32,
-) {
+fn l3_huffman_pairs<const LINBITS: bool>(out: &mut [f32], br: &mut BitCache, codebook: &[i16], linbits: i32, one: f32) {
     for pair in out.as_chunks_mut::<2>().0 {
         let mut w = 5;
         let mut leaf = i32::from(codebook[br.peek(w) as usize]);
@@ -712,8 +694,7 @@ fn l3_huffman(dst: &mut [f32; 576], bs: &mut Bs, gr_info: &GrInfo, scf: &[f32; 4
 
     let start = (bs.pos / 8) as usize;
     let mut br = BitCache { buf: bs.buf, next: start + 4, cache: 0, sh: (bs.pos & 7) - 8 };
-    br.cache = (((br.byte(start) * 256 + br.byte(start + 1)) * 256 + br.byte(start + 2)) * 256
-        + br.byte(start + 3))
+    br.cache = (((br.byte(start) * 256 + br.byte(start + 1)) * 256 + br.byte(start + 2)) * 256 + br.byte(start + 3))
         << (bs.pos & 7);
 
     while big_val_cnt > 0 {
@@ -748,15 +729,12 @@ fn l3_huffman(dst: &mut [f32; 576], bs: &mut Bs, gr_info: &GrInfo, scf: &[f32; 4
         }
     }
 
-    let codebook_count1: &[u8] =
-        if gr_info.count1_table != 0 { &L3_HUFFMAN_TAB33 } else { &L3_HUFFMAN_TAB32 };
+    let codebook_count1: &[u8] = if gr_info.count1_table != 0 { &L3_HUFFMAN_TAB33 } else { &L3_HUFFMAN_TAB32 };
     let mut np = 1 - big_val_cnt;
     'count1: loop {
         let mut leaf = i32::from(codebook_count1[br.peek(4) as usize]);
         if leaf & 8 == 0 {
-            leaf = i32::from(
-                codebook_count1[(leaf >> 3) as usize + (br.cache << 4 >> (32 - (leaf & 3))) as usize],
-            );
+            leaf = i32::from(codebook_count1[(leaf >> 3) as usize + (br.cache << 4 >> (32 - (leaf & 3))) as usize]);
         }
         br.flush(leaf & 7);
         if br.pos() > layer3gr_limit {
@@ -1069,8 +1047,7 @@ fn l3_restore_reservoir<'a>(
     let reserv_off = (h.reserv - main_data_begin).max(0) as usize;
     maindata[..bytes_have].copy_from_slice(&h.reserv_buf[reserv_off..reserv_off + bytes_have]);
     let frame_start = (bs.pos / 8) as usize;
-    maindata[bytes_have..bytes_have + frame_bytes]
-        .copy_from_slice(&bs.buf[frame_start..frame_start + frame_bytes]);
+    maindata[bytes_have..bytes_have + frame_bytes].copy_from_slice(&bs.buf[frame_start..frame_start + frame_bytes]);
     // Bounding the reader to the valid bytes makes Huffman over-reads on corrupt
     // streams see zeros without having to clear the buffer.
     let len = bytes_have + frame_bytes;
