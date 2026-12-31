@@ -605,6 +605,58 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fm. A quiet bed of sound, and the state as sound (31 December 2026, round 88)
+
+About 8 minutes, with the speakers on (line out). Everything here is off until you turn it on.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Neo menu › Prefs › Sound › *Ambient sound › Rain* | soft rain, coming in slowly, without breaks or clicks; let it run for a minute |
+| 2 | *Ambient volume* to 60 %, then to 10 % | louder, then hardly there |
+| 3 | The sea, A café, A kafana at night, A radio, Follows the look | each one is different; write down which sounds wrong to you |
+| 4 | With the rain on, play music in Hi Fi Sound Box, then stop it | on USB sound the rain lies under the music; on a sound chip it waits and comes back after |
+| 5 | `FOCUS WORK`, `AMBIENT`, `FOCUS OFF` | silence in Focus, *quiet for now: Focus is on*; the rain comes back |
+| 6 | Quick panel (Win+A) › *Ambient sound*, twice | off, then the last one again |
+| 7 | *State as sound* on, `AMBIENT STATE TEST`, then `COPY` a folder with more than ten files | eight tones going up and a low one; the copy rises to its end |
+| 8 | Restart Neo | what you chose sounds again |
+| 9 | *Ambient sound › Off* | silence |
+
+Same as a list: 1) rain; 2) volume; 3) the others; 4) under music; 5) Focus; 6) Quick panel; 7) copying as sound; 8) after a restart; 9) off.
+
+## 4fl. Your own sounds: the sound font editor, sounds of windows, clicks and spoken moments (31 December 2026, round 87)
+
+About 10 minutes, with the speakers on (line out).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Neo menu › Prefs › Sound › *Sound font › Follows the look*, then open, minimise, restore and close a window | a short sound for each, never louder than the music |
+| 2 | *Moments' volume* to 40 %, then open a window | the same sound, quieter; the music keeps its volume |
+| 3 | *Edit the sound font* (or `SOUNDFONT EDIT`), click *Done*, click higher in the first bar, N, U | you hear the moment; the pitch rises; a note more; the note is gone again |
+| 4 | F1, then F2, then Esc | the short help, the manual, back to the editor |
+| 5 | W with a WAV on `DH0:` or a stick (`TALAS NEW 300`, `TALAS SAVE DH0:hit.wav` makes one) | the list of WAV files; Enter puts it in the moment |
+| 6 | S, then Prefs › Sound | *Saved and in use: SOUNDS:mine.neosound*; *Mine* is lit; *Follows the look* brings the look's sounds back |
+| 7 | E, then `SOUNDFONT IMPORT DH0:mine.neosound.zip` | one ZIP with the font, taken back in |
+| 8 | Play music in Hi Fi Sound Box, then `SOUNDFONT MOMENT done` in Neo DOS | the moment sounds over the music, the music does not stop |
+| 9 | *Clicks you feel* on; pull a slider to its end, snap a window (Win+left), hold the mouse button on the desk, turn the wheel | a very short soft click each time |
+| 10 | `ACCESS CAPTIONS ON`, `SOUNDFONT SAY ON`, `SOUNDFONT MOMENT save` | words on the desk, and the small voice says them |
+| 11 | Arena 22 with the sound font on: finish a round, lose a game | *done* and *error* of your font among the game's sounds |
+| 12 | `BASIC SOUND MOMENT "done"` (SR `ZVUK TRENUTAK "done"`) | the moment sounds |
+
+Same as a list: 1) windows are heard; 2) volume; 3) the editor; 4) F1 and F2; 5) a WAV; 6) save and Mine; 7) ZIP out and in; 8) over music; 9) clicks; 10) words and voice; 11) Arena 22; 12) Neo BASIC.
+
+## 4fk. A crash with an NVMe disk fixed: the disk's health report (31 December 2026, update S-183)
+
+About 10 minutes, on the installed Neo (NVMe disk) after the update to S-183. Until now Neo asked the NVMe disk for its health report into memory it had already given back, so the disk wrote over another program's memory: Neo could stop with a Guru Meditation soon after the start, or a window could jump.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Start Neo from the NVMe disk and leave it at the desk for 10 minutes | **no Guru Meditation**, no window jumping by itself; photo if it happens (write down the number) |
+| 2 | `DISKHEALTH` (SR `ZDRAVLJEDISKA`) | your disk's model, temperature, life used and a verdict; ask it three times in a row, still no crash |
+| 3 | Look at the thin status strip under the menu bar | no amber line about the disk if the disk is healthy; a click says why |
+| 4 | Open and close Quill, Hi Fi Sound Box and the Drawer a few times | all open and close as before |
+
+Same as a list: 1) 10 minutes on the desk, no crash; 2) DISKHEALTH three times; 3) the status strip; 4) programs open and close.
+
 ## 4fi. Quill opens and saves Word and LibreOffice documents (30 December 2026, step 766, Quill's half)
 
 About 10 minutes. Bring on the stick (or put in `DH0:Documents/`) one real `.docx` from Word and one `.odt` from LibreOffice, best with headings, bold, a list, a table and a picture.

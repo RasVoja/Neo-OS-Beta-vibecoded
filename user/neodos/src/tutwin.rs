@@ -60,9 +60,16 @@ const ROOM: Chapter = Chapter {
         (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI SOBA.", "LEARN ROOM.")]),
     ],
 };
+const SOUNDS: Chapter = Chapter {
+    title: ("Lekcija: moj prvi zvuk", "Lesson: my first sound"),
+    sections: &[
+        (("Koraci", "Steps"), &crate::soundedit::LESSON),
+        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI ZVUCNIFONT.", "LEARN SOUNDFONT.")]),
+    ],
+};
 
 /// The lessons: their chapter, the line in the list and what P starts.
-const LESSONS: [(&Chapter, Pair, &str); 4] = [
+const LESSONS: [(&Chapter, Pair, &str); 5] = [
     (
         &QUILL,
         ("Pero: naslov, lista, istaknuta reč, link", "Quill: a heading, a list, a strong word, a link"),
@@ -78,6 +85,11 @@ const LESSONS: [(&Chapter, Pair, &str); 4] = [
         &ROOM,
         ("Soba 2.5D: predmeti, sveska, nazad na sto", "The 2.5D Room: objects, a notebook, back to the desk"),
         "room",
+    ),
+    (
+        &SOUNDS,
+        ("Zvučni font: trenutak, nota, moj zvuk", "Sound font: a moment, a note, my own sound"),
+        "soundfont edit",
     ),
 ];
 

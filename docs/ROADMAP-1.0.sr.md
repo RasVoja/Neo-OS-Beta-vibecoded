@@ -1920,6 +1920,8 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 24. decembra 2026 (koraci 1327 do 1342, koraci nađeni u docs-u koji nisu imali broj):** 1.0 raste za **8,5 č-m** (1327: 5, 1328: 3,5), a 1.1 za **6 č-m** (1329: 4, 1334: 1, 1335: 0,5, 1336: 0,5). Zaključne runde pomoći 1330 do 1333 (10, 5, 5 i 3 č-m) već su uračunate u tabeli pomoći ispod, pa njihovi brojevi ništa ne dodaju. Vlasnik je istog dana odgovorio na predloge: 1337 otpada; 1338 usvojen (1.0: 1 č-m, 1.1: 0,5 č-m), 1339 usvojen (1.1: 2 č-m), 1340 (1.1: 0,5 č-m) i 1341 (1.3: 1,5 č-m) usvojeni, pa **1.0 +1 č-m, 1.1 +3 č-m, 1.3 +1,5 č-m** više; usvojen je i 1342, kao veb demo za promociju 1.3 (**1.3 +3 č-m**). Korak 1343 (diskovi u okviru zakona) dodaje **0,5 č-m** u 1.1. Koraci 1344 do 1352 (pouke iz Sente) dodaju **4 č-m** u 1.0, **8,5 č-m** u 1.1 i **0,5 č-m** u 1.2. Tabela gore ih još ne sadrži; procenti se jedva pomeraju. Sledeći slobodan korak: **1353**.
 
+**Dodato 31. decembra 2026 (koraci 1484 do 1493, lakše korišćenje spajanjem onoga što Neo već ima, vlasnik: *„Saglasan, primeni”*):** 1.0 raste za **6,5 č-m** (1484: 0,75, 1485: 1, 1486: 1, 1488: 0,5, 1489: 0,5, 1490: 1, 1491: 0,25, 1492: 0,5, 1493: 1), a 1.1 za **1,5 č-m** (1487, uz 786); 1.2 i 1.3 se ne menjaju. Tabela iznad ih još ne uključuje; procenti se jedva pomeraju. Sledeći slobodan korak: 1494.
+
 ### Pomoć i uputstva na kraju verzije (pravilo od 23. decembra 2026)
 
 Zaključna runda pomoći za svaku verziju (pravilo na vrhu strane). Brojevi su **procena**, dodatak na korake koji već grade pomoć; od 24. decembra 2026 to su koraci **1330** (1.0), **1331** (1.1), **1332** (1.2) i **1333** (1.3). 1 č-m = 160 sati.
@@ -2070,16 +2072,39 @@ Vlasnik (27. decembar 2026) je tražio zvučne pakete po temama koji se menjaju 
 | --- | --- | --- | --- |
 | 1466 | (**prvi deo kodiran**, runda 85: `SOUNDFONT`, 33 fonta, 40 trenutaka, fontovi u `SOUNDS:` sa synth redovima ili WAV-om, `SOUNDFONT MAKE`, `KLIKOVI` za 1473; REAL-PC-TEST 4fh) Fajl zvučnog fonta (`.neosound`) i ime `SOUNDS:`; današnji SOUNDSET setovi postaju prvi fontovi | 1.0, **prioritet** | 2 č-m |
 | 1467 | Spisak trenutaka (oko 40 zvučnih ikonica), rezerva je *Neo Silver* | 1.0, **prioritet** | 1,5 č-m |
-| 1468 | `neo-sound.library`: `play_moment` za programe, igre i Neo BASIC | 1.0, **prioritet** | 2 č-m |
+| 1468 | (**kodirano**, runda 87: `user/neo-sound`, `hardware` poziv 53, Arena 22, Neo BASIC `ZVUK TRENUTAK`; REAL-PC-TEST 4fl) `neo-sound.library`: `play_moment` za programe, igre i Neo BASIC | 1.0, **prioritet** | 2 č-m |
 | 1469 | Zvučni font za svaki sadašnji izgled (srpski ugao gde pristaje) | 1.0, **prioritet** | 2,5 č-m |
-| 1470 | Uređivač tema › kartica Zvuci, snimi, izvezi, uvezi font | 1.0, **prioritet** | 1 č-m |
-| 1471 | Ambijentalni zvuk i stanje kao zvuk (isključeno dok ga ne uključiš) | 1.0, kraj | 1 č-m |
+| 1470 | (**kodirano**, runda 87: `ZVUCNIFONT UREDI` sa F1, F2 i lekcijom, `POSTAVI`, `SACUVAJ KAO`, `IZVEZI`, `UVEZI`; REAL-PC-TEST 4fl) Uređivač tema › kartica Zvuci, snimi, izvezi, uvezi font | 1.0, **prioritet** | 1 č-m |
+| 1471 | (**kodirano**, runda 88: `AMBIJENT`, `hardware` poziv 54, Podešavanja, Brzi panel; REAL-PC-TEST 4fm) Ambijentalni zvuk i stanje kao zvuk (isključeno dok ga ne uključiš) | 1.0, kraj | 1 č-m |
 | 1472 | Prostorne zvučne ikonice (stereo, slušalice, Soba 2.5D) | 1.0, kraj (uz 797) | 1,5 č-m |
-| 1473 | Zvučna haptika: meki klikovi za ivicu klizača, prijanjanje, korak točkića, dugi pritisak, vibracija džojpeda | 1.0, **prioritet** | 1 č-m |
-| 1474 | Zvuk za pristupačnost: trenuci na ekranu, izgovoreni trenuci, posebne jačine | 1.0, kraj | 1 č-m |
+| 1473 | (**kodirano** osim vibracije džojpeda, runda 87: `KLIKOVI`; REAL-PC-TEST 4fl) Zvučna haptika: meki klikovi za ivicu klizača, prijanjanje, korak točkića, dugi pritisak, vibracija džojpeda | 1.0, **prioritet** | 1 č-m |
+| 1474 | (**kodirano**, runda 87: reči na stolu, `SOUNDFONT SAY ON`, posebne jačine; REAL-PC-TEST 4fl) Zvuk za pristupačnost: trenuci na ekranu, izgovoreni trenuci, posebne jačine | 1.0, kraj | 1 č-m |
 | 1475 | Zvuk kao ulaz: pljesak pauzira Hi Fi Sound Box, merač mikrofona (uz Sonic Catcher) | 1.1 | 1,5 č-m |
 
-**1.0 raste za 13,5 č-m, 1.1 za 1,5 č-m.** Sledeći slobodan korak: **1476**.
+**1.0 raste za 13,5 č-m, 1.1 za 1,5 č-m.** Sledeći slobodan korak posle ovih bio je 1476.
+
+## Podešeno za računar koji imaš (koraci 1476 do 1483, 31. decembar 2026)
+
+Vlasnik (31. decembar 2026): *„Idealna optimizacija bi bila za CPU/GPU/ i I/O koji korisnik ima… Uvedi neophodne optimizacije i korake za 1.1. Uvedi optimizacije za moj hardver pre kraja 1.0… kao i kod crunchovanja, optimizacije idu samo tamo gde daju stvarne efekte.”*
+
+**Pravilo (kao kod Inteligentnog crunch-a):** optimizacija ostaje samo kad ceo posao na stvarnom računaru bude bar 10 % brži (ili troši 10 % manje memorije), a nijedan drugi izmereni posao ne uspori; inače se vadi. Svaki brzi put ima običnu rezervu, bira se po onome što procesor kaže da ima, daje isti rezultat do poslednjeg bita i može da se isključi. Ništa se ne tvrdi za računar na kome nije izmereno.
+
+| Korak | Šta | GUI / Neo DOS | Inspirisano (izvor, platforma, godina) | Verzija | Oko |
+| --- | --- | --- | --- | --- | --- |
+| 1477 | **Podešeno za ovaj PC**: Neo izmeri nekoliko celih poslova (crtanje, providnost, pakovanje, memorija, disk), za svaki izabere najbrži gotov put i pamti izbor za ovaj hardver; novi procesor, kartica ili disk ga pokreće ponovo. Prvi gotov profil je test računar: Threadripper PRO 3945WX (Zen 2), 64 GB, WRX80, Arc B580, NVMe | Prefs › Napredno › *Podešeno za ovaj PC*: stubići pre i posle, vraća se samo kad ne pomaže, *Vrati* ručno; `PODESI [PROBA\|KORISTI\|ISKLJUCI\|POKAZI]` (EN `TUNE`) | SetPatch (AmigaOS, 1980-te i 1990-te); ATLAS (Univerzitet Tenesi, 1990-te) | **1.0** | 1,5 č-m |
+| 1478 | **AVX2 u Neo programima**: Fortress čuva široke registre svake niti (XSAVE), zatim AVX2 putevi za providnost, popunjavanje, promenu veličine slike i boje, uz današnje SSE2 kopiranje sprajtova | ništa se ne podešava; `BENCH 25D` pokazuje svaki put | MMX (Intel, 1997); Pixman (2007) | **1.0** | 1,5 č-m |
+| 1479 | **Prevedeno na brzinu gde vredi**: nekoliko vrućih biblioteka (ZIP, Crunch, slike, crtanje) prevodi se na brzinu, sve ostalo ostaje malo | ništa se ne podešava; `BENCH` | MorphOS i Amiga kruncheri (1990-te), obrnuto | **1.0** | 0,5 č-m |
+| 1480 | **Ulaz i izlaz za disk i mrežnu karticu koje imaš**: veličina zahteva i dubina reda iz merenja, čitanje unapred, prekid na jezgru koje ga čeka; prvo za NVMe disk i LAN test računara | Merač › Diskovi; `PODESI PROBA DISK`, `IOSTAT` | BeOS (1995); io_uring (Linux, 2019) | **1.0** | 1 č-m |
+| 1481 | **Jezgra i memorija test računara** (prvi deo 658): niti koje razgovaraju ostaju na jednom L3 ostrvu Zen 2 čipa, velike strane za velike bafere | Merač › Procesori; `PODESI POKAZI` | domeni Linux raspoređivača (2000-te) | **1.0** | 1 č-m |
+| 1476 | **Prevedi za ovaj PC** (stručno): izabrani vrući delovi prevode se ponovo baš za ovaj procesor, proveravaju prema gotovoj verziji i potpisuju ključem ovog računara; original ostaje, a *Vrati* je jedan klik. Posle 785 (Neo pravi Neo) | Prefs › Napredno › *Prevedi za ovaj PC*; `PODESI PREVEDI` (EN `TUNE BUILD`) | Gentoo Linux (2002); Android ART (Google, 2014) | 1.1 | 3 č-m |
+| 1482 | **Bez koraka unazad**: svaki build radi iste cele poslove; posao sporiji više od 10 % nego u prošlom buildu zaustavlja izdanje dok se ne objasni | Pomoć › Testiranje › *Brzina od prošle verzije*; `BENCH UPOREDI` (EN `BENCH COMPARE`) | Phoronix Test Suite (2008) | 1.1 | 1 č-m |
+| 1483 | **Podešeno za svaki PC**: 1477 i 1480 za sve podržane procesore, diskove i kartice; profil se deli kao fajl, ručno i bez ličnih podataka | Prefs › Napredno › *Podešeno za ovaj PC › Izvezi, Uvezi*; `PODESI IZVEZI\|UVEZI` | profili podešavanja igara (PC igre, 2000-te) | 1.1 | 1,5 č-m |
+
+**Grafička kartica** ne traži novi broj: Arc drajver su 1260 i 1267, izbor između procesora i kartice je 833, jake kartice su 661. 1477 meri i bira karticu tek kad taj drajver radi. **Već u 1.1 i koristi se ovde:** 658 (mnogo jezgara), 659 (AVX-512, Neon), 661, 662 (kartica Brzina), 832, 833 i 836.
+
+Krajnji korisnik: jedno dugme, stubići pre i posle, *Vrati*. Napredni: svaki put po imenu, uključen ili isključen na silu. Srpski ugao: rezultati se prvo pišu jednostavnim srpskim (*pakovanje je brže 40 %*).
+
+**1.0 raste za 5,5 č-m, 1.1 za 5,5 č-m.** Sledeći slobodan korak: **1484**.
 
 ### Verzija 1.0: Dijana kaže zašto je opcija nedostupna (korak 1452)
 
@@ -2118,6 +2143,41 @@ Krajnji korisnik: jedan prekidač daje krupno belo slovo na crnom u svakom progr
 **Šta smemo da kažemo javno:** *„Neo se prilagođava čoveku: visok kontrast, krupno slovo i veliki pokazivač već rade i idu prvi.“* Čitač ekrana i Brajev red ne obećavamo dok 1504 i 1509 ne prorade i dok 1510 ne prođe.
 
 **1.0 raste za 10,25 č-m** (1500 do 1508, 1510), **1.1 za 1,25 č-m** (1509: 2, minus deo 1224 za Linux prebačen u 1.0: 0,75). Koraci 1494 do 1499 ostaju slobodni za planove drugih niti istog dana. Sledeći slobodan korak: **1511**.
+
+## Lakše korišćenje spajanjem onoga što Neo već ima (koraci 1484 do 1493, 31. decembar 2026)
+
+Vlasnik je pitao (31. decembar 2026): *„Da li postoji još sinergija features OS-a radi lakše upotrebljivosti OS-a? Šta nam nedostaje za što lakše i jednostavnije korisničko iskustvo?”* i usvojio svih deset odgovora (*„Saglasan, primeni”*). Samo dokumentacija, ništa nije kodirano. Glavni nalaz: najveći dobitak više ne dolazi od novih funkcija, nego od **spajanja onih koje Neo već ima**. Plan ima pet odvojenih „tihih” prekidača (991, 1225, 1185, 1187, 922) i bar šest načina za vraćanje (920 i 1202, Vremeplov, 1194, 880, 1212, 1356, `INSTALL UNDO`); svaki je dobar sam za sebe, ali korisnik vidi previše prekidača. Bez novog programa: sve ide u Brzi panel (991), listu poništavanja (920), server obaveštenja (222 do 228), Razgovor, prvo pokretanje (1200, 1222), Neo meni, Pismo, Obnovu (279, 280) i Testerski sto (691). Svaki korak je dostupan iz **Neo DOS-a, GUI-ja i Neo BASIC-a** i ima grafički izlaz.
+
+| Korak | Šta | DOS / GUI / BASIC | Inspirisano (izvor, platforma, godina) | Verzija | Oko | Stanje |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1484 | **Jedna lestvica Mirno: Obično, Mirno, Fokus, Igra**: Ne uznemiravaj (991), Mirno (1225), Fokus (1185, 1186), režim Igra (1187) i Manje animacija (922) postaju četiri stepena jedne kontrole, sa jednim zajedničkim stanjem, jednom listom dozvoljenih (ljudi i programi koji uvek smeju da te dobiju) i jednim znakom na Traci; viši stepen pobeđuje, a pri izlasku jedan red kaže šta je čekalo. Stare komande ostaju kao aliasi | `REZIM obicno/mirno/fokus/igra` (EN `MODE normal/quiet/focus/game`), `QUIET`, `FOCUS`, `GAMEMODE` kao aliasi / jedan klizač sa četiri stepena u Brzom panelu, znak na Traci / `MODE$()`, `MODE "focus"` | Focus (Apple, iOS 15, 2021); Focus assist (Microsoft, Windows 10, 2018) | 1.0 | 0,75 č-m | planirano |
+| 1485 | **Jedna vremenska linija Povratak**: jedan prozor *Povratak* sa četiri reda od malog ka velikom: *poslednja radnja* (920, 1202), *danas* (fajlovi i podešavanja, Vremeplov), *pre ažuriranja* (tačka vraćanja 1194, generacije 880) i *poslednji start koji je radio* (1212, `INSTALL UNDO`, 1356 u 1.1); svaki red običnim rečima kaže šta se vraća, a šta ostaje (pregled 1231). Jedna reč svuda: *Povratak* (EN *Go back*); Win+U ostaje poništavanje poslednje radnje | `POVRATAK`, `POVRATAK LISTA`, `POVRATAK DANAS` (EN `GOBACK`) / Neo meni › *Povratak…*, Win+Shift+U, Pomoć › *Šta je pošlo naopako?* / `GOBACK "today"` | Time Machine (Apple, Mac OS X 10.5, 2007); System Restore (Microsoft, Windows ME, 2000) | 1.0 | 1 č-m | planirano |
+| 1486 | **Obaveštenja sa istorijom i dugmadima**: server obaveštenja (222 do 228) čuva listu *Šta sam propustio*, grupisanu po programu; svako obaveštenje može da nosi do dva dugmeta (*Odgovori*, *Otvori*, *Povratak*); kad se Fokus ili Mirno ugasi (1484), jedna kartica sa sažetkom pokaže šta je čekalo; zaključan ekran (768) pokazuje samo koliko ih ima | `PROPUSTENO`, `PROPUSTENO OBRISI` (EN `MISSED`) / klik na sat › *Šta sam propustio*, Win+N / `MISSED$()` | Notification Center (Apple, OS X 10.8, 2012); akcije u obaveštenjima (Google, Android 4.1, 2012) | 1.0 | 1 č-m | planirano |
+| 1487 | **Pozovi pomoć**: jedno dugme *Pozovi pomoć* (EN *Someone help me*) na VNC serveru iz 786: Neo pokaže kratak kod za čitanje preko telefona ili ga pošalje kroz Razgovor; pomagač prvo samo gleda, a miš dobija tek posle drugog *Dozvoli*; sesija se sama završi posle 30 minuta; znak *Neko gleda* stoji na Traci sa *Prekini*; sve što pomagač uradi ide u listu poništavanja (920), pa korisnik može da vrati | `POMOZIMI`, `POMOZIMI STOP` (EN `HELPME`) / Neo meni › Pomoć › *Pozovi pomoć*, prozor *Šta sad?* (923) › *Pitaj nekoga* / `HELPME` | Remote Assistance (Microsoft, Windows XP, 2001); Quick Assist (Microsoft, Windows 10, 2016) | 1.1 (uz 786) | 1,5 č-m | planirano |
+| 1488 | **„Za koga je ovaj računar?”**: jedan opcioni red na *Šta je Neo izabrao za tebe* (1222) sa četiri gotova paketa: *Dete* (dečji profil, Omiljeno 994, Mirno, Stručno zaključano), *Odrasli* (današnje podrazumevano), *Stariji* (slova 150 % iz 1224, Jednostavan izgled 1118, raspored Jedan posao 995, manje obaveštenja, *Pozovi pomoć* napred), *Stručnjak* (Stručno uključeno 1217, Neo DOS na stranici Omiljeno); svaki izbor je izlistan sa *Promeni*, ništa nije sakriveno | `ZAKOGA dete/odrasli/stariji/strucnjak` (EN `WHOFOR child/adult/senior/expert`) / prvo pokretanje, Prefs › *Šta je Neo izabrao za tebe* / `WHOFOR "senior"` | Simple Finder (Apple, Mac OS X 10.2, 2002); Easy mode (Samsung, Galaxy S III, 2012) | 1.0 | 0,5 č-m | planirano |
+| 1489 | **Ime i posao**: svaki program se prikazuje sa onim što radi pored imena, u Neo meniju, Omiljenom, savetu na Traci, obilasku (1204) i Windows rasporedu (1357): *Gramofon · muzika*, *Ormar · fajlovi*, *Domar · brzina i red*, *Putnik · veb*; pretraga (921, 1228) nalazi program po poslu (*muzika*, *pdf*, *slike*), latinicom i ćirilicom; reči za posao žive u jednom katalogu na oba jezika | `IMEIPOSAO DA/NE` (EN `NAMEJOB ON/OFF`) / Prefs › Izgled › *Pokaži šta programi rade* / `JOB$("Gramophone")` | GenericName u desktop fajlovima (freedesktop.org, 2000-te); opisi u Start meniju (Microsoft, Windows 95, 1995) | 1.0 | 0,5 č-m | planirano |
+| 1490 | **Jedna osoba, svuda**: mali spisak *Ljudi* već u 1.0, popunjen iz Pisma i Razgovora (ljudi kojima si pisao ili sa kojima si pričao, ništa se ne šalje van); ista osoba se pojavljuje kao cilj u *Pošalji…* (1234), u Pismu, Razgovoru i Rokovniku, sa slikom i nadimkom; puni kontakti (767), sinhronizacija (823, 1306) i spajanje pisama (1068) u 1.1 čitaju isti spisak | `LJUDI`, `LJUDI DODAJ` (EN `PEOPLE`) / *Pošalji…* › red ljudi, Pismo › *Za*, Neo meni › *Ljudi* / `PEOPLE$()` | Direct Share (Google, Android 6, 2015); People bar (Microsoft, Windows 10, 2017) | 1.0 | 1 č-m | planirano |
+| 1491 | **Nastavi posle restarta, na jednoj kartici**: posle restarta ili nestanka struje, snimak stanja (697, 698) i *Nastavi* (1233) pokažu jednu karticu: prozore koji su bili otvoreni, dokument sa kursorom na mestu (1232), film na svom minutu (1241) i knjigu na svom mestu (1239); *Otvori sve*, *Izaberi* ili *Ne sada* | `NASTAVI POSLE RESTARTA` (EN `CONTINUE AFTER RESTART`) / kartica kad se pojavi sto, Neo meni › *Nastavi* / `CONTINUE "all"` | Resume (Apple, OS X 10.7, 2011); vraćanje sesije (Mozilla, Firefox 2, 2006) | 1.0 | 0,25 č-m | planirano |
+| 1492 | **Ažuriranje bez razmišljanja**: Obnova (279, 280) sama proveri jednom dnevno (samo na mreži koja se ne naplaćuje po potrošnji), tiho preuzme, napravi tačku vraćanja (1194) i primeni pri gašenju; posle starta jedna kartica *Šta je novo* (765 `WHATSNEW`) običnim rečima, koju čita Dijana, sa *Povratak* (1485); ažuriranje nikad samo ne restartuje računar | `OSVEZI PLAN dnevno/nedeljno/ne` (EN `UPDATE PLAN`) / Prefs › Ovaj računar › *Ažuriranja*, kartica posle starta / `UPDATE PLAN "daily"` | ChromeOS ažuriranja u pozadini (Google, 2009); unattended-upgrades (Debian, 2009) | 1.0 | 0,5 č-m | planirano |
+| 1493 | **Test lakoće sa pravim ljudima**: REAL-PC-TEST dobija odeljak *Lako svaki dan* sa deset svakodnevnih poslova (napiši pismo i nađi ga sutra, prebaci slike sa telefona, odštampaj PDF sa eUprave, nađi fajl, uključi ćirilicu, poveži se na Wi-Fi, pusti folder muzike, pošalji sliku ekrana, povećaj slova, vrati obrisan fajl), koje rade tri do pet ljudi (dete, starija osoba, korisnik Windowsa) na svakom ISO-u za milestone; Testerski sto (691) broji vreme, klikove i gde je osoba zastala; **budžet klikova** u CI-ju pored budžeta brzine (919) obara pull request koji jednom od deset poslova doda klik bez razloga | `LAKOTEST`, `CLICKS BUDGET` (EN `EASYTEST`) / Testerski sto › *Test lakoće*, Pomoć › Testiranje / `EASYTEST$()` | Testiranje sa pet korisnika (Jakob Nielsen, 2000); System Usability Scale (John Brooke, 1986) | 1.0 | 1 č-m | planirano |
+| | **Koraci 1484 do 1493** | | | | **8 č-m**: 1.0 = 6,5; 1.1 = 1,5 (1487) | |
+
+**Šta korisnik primeti, a šta može da promeni:**
+
+| Korak | Krajnji korisnik (na vrhu) | Prilagođavanje (ispod) |
+| --- | --- | --- |
+| 1484 | Jedan klizač umesto pet prekidača | Svoja lista dozvoljenih, raspored po stepenu, stare komande |
+| 1485 | Jedno mesto za vraćanje, običnim rečima | Svaki red posebno, `POVRATAK LISTA`, koliko dana se čuva |
+| 1486 | Ništa se ne gubi dok je Mirno ili Fokus | Koji programi smeju da javljaju, dugmad da ili ne, dužina istorije |
+| 1487 | Unuk može da pomogne sa daljine, bezbedno | Samo gledanje, vremensko ograničenje, koga smeš da pitaš, isključeno |
+| 1488 | Jedan izbor prilagodi računar osobi | Svaki izbor menja se pojedinačno; paketi po profilu u 1.1 |
+| 1489 | Nova imena se lako uče | Samo imena, svoje reči za posao |
+| 1490 | Osoba izabrana jednom je svuda | Nadimci, sakrij osobu, nikad ne pamti ljude |
+| 1491 | Posao se vraća posle restarta | Kartica da ili ne, otvori sve bez pitanja |
+| 1492 | Neo ostaje svež bez pitanja | Dnevno, nedeljno ili ne, pravilo za mrežu na potrošnju, vreme primene |
+| 1493 | OS proveravaju ljudi kao ti | Svoji poslovi u testu, granice klikova u `scripts/click-budget.txt` |
+
+Redosled: 1493 prvi (on meri sve ostalo), zatim 1484 i 1485 (delovi oba su već kodirani), pa 1488 i 1489 sa prvim pokretanjem u grupi 2, 1486 sa serverom obaveštenja, 1490 sa *Pošalji…*, 1491 i 1492 sa snimkom stanja i Obnovom, 1487 u 1.1 uz 786. Srpski ugao: *Pozovi pomoć* je pravljen za porodicu u kojoj unuk pomaže baki; *Za koga je ovaj računar?* i reči za posao pišu se prvo na srpskom, latinicom i ćirilicom; deset poslova u testu su naši (PDF sa eUprave, pismo opštini, slike sa telefona). **1.0 raste za 6,5 č-m, 1.1 za 1,5 č-m.** Sledeći slobodan korak: **1494**.
 
 ## Inspiracije → koraci
 

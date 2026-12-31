@@ -10,6 +10,7 @@ neo-rt = { path = "../neo-rt" }
 neo-gfx = { path = "../neo-gfx" }
 neo-arena22 = { path = "../neo-arena22" }
 neo-3dsound = { path = "../neo-3dsound" }
+neo-sound = { path = "../neo-sound" }
 
 [[bin]]
 name = "arena22"

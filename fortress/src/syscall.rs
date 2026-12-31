@@ -701,7 +701,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         Some(Kind::Typing) if which == 44 => {}
         // A program's own sound (step 797, a game's stereo mix): any
         // program may play, as any program may open a window.
-        Some(_) if which == 49 => {}
+        Some(_) if which == 49 || which == 53 => {}
         // Pause and go on from a window's Bar button (step 769): the desk
         // may hold and free a program, never stop it.
         Some(Kind::KeyFocus) if which == 32 => {
@@ -778,6 +778,11 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         51 => Some(crate::usbstore::speed_text()),
         #[cfg(not(target_arch = "x86_64"))]
         51 => Some(alloc::string::String::new()),
+        // AMBIENT (step 1471): `rain 30`, `off`, or nothing for what plays.
+        #[cfg(target_arch = "x86_64")]
+        54 => Some(crate::hda::ambient(&args())),
+        #[cfg(not(target_arch = "x86_64"))]
+        54 => Some(alloc::string::String::from("Ambient: off.\n")),
         // NTP, ROUTE, TRACE, DNS (step 250): the words in the buffer.
         #[cfg(target_arch = "x86_64")]
         42 => Some(crate::net::tools(&args())),
@@ -906,6 +911,14 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
                 unsafe { core::ptr::copy_nonoverlapping(buf as *const u8, mix.as_mut_ptr() as *mut u8, 2 * n) };
                 crate::hda::play_stereo(&mix)
             }
+            // Step 1468: a moment (16-bit mono, 24 kHz, 1 s at most) over
+            // what plays now; returns at once.
+            53 => {
+                let n = (len as usize / 2).min(crate::hda::CLIP_RATE);
+                let mut clip = alloc::vec![0i16; n];
+                unsafe { core::ptr::copy_nonoverlapping(buf as *const u8, clip.as_mut_ptr() as *mut u8, 2 * n) };
+                crate::hda::play_moment(clip)
+            }
             _ => return Err(ERR_NOT_FOUND),
         }
     };
@@ -925,7 +938,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
                 alloc::format!("aperture=0 screen={} mode={}x{}\n", h * pitch, w, h)
             }
             13 | 14 => alloc::string::String::from("cores=0 one=0 all=0\n"),
-            8..=12 | 17 | 18 | 38..=40 | 49 => {
+            8..=12 | 17 | 18 | 38..=40 | 49 | 53 => {
                 alloc::string::String::from("Sound on ARM comes later (step 146 is HD Audio on PCs).\n")
             }
             15 | 16 => {

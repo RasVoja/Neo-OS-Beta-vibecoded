@@ -83,3 +83,22 @@ Not found to be a gap, because a step already covers it: clipboard history (Clip
 | 1247 | The day on one tile | Which sources, what counts as today, the tile's size |
 
 Serbian angle: dates in mails are understood in Serbian (*u petak u 10*, *23. decembra*), subtitles follow the chosen script, file names keep *č, ć, š, ž, đ*, and *Pošalji…* is written first in Serbian.
+
+## 5. Joining what Neo already has (steps 1484 to 1493, 31 December 2026)
+
+The owner asked (31 December 2026) whether there is more synergy between the features for easier use, and adopted all ten answers (*"Saglasan, primeni"*). The finding: the biggest gain now comes from **joining** features, not adding them. The steps are in [ROADMAP-1.0.md](ROADMAP-1.0.md).
+
+| Step | What it joins | New or a join | Version |
+| --- | --- | --- | --- |
+| 1484 | One Quiet ladder: Normal, Quiet, Focus, Game (991, 1225, 1185 to 1187, 922) | join | 1.0 |
+| 1485 | One *Go back* timeline (920, 1202, Time Traveller, 1194, 880, 1212, 1356) | join | 1.0 |
+| 1486 | Notifications with a history *What I missed* and buttons | new | 1.0 |
+| 1487 | *Someone help me*: remote help for the family, watch first (786) | new | 1.1 |
+| 1488 | *Who is this computer for?* Child, Adult, Older person, Expert (1222) | new | 1.0 |
+| 1489 | Name and job: *Gramophone · music*, search by job | new | 1.0 |
+| 1490 | One person everywhere: a small *People* list for *Send to…*, Letter, Talk | partly new | 1.0 |
+| 1491 | Continue after a restart on one card (697, 698, 1233) | small join | 1.0 |
+| 1492 | Updates without thinking: daily check, apply at shutdown, *What is new* (279, 280, 1194, 765) | small join | 1.0 |
+| 1493 | The ease test with real people: ten everyday jobs and a click budget in CI | new | 1.0 |
+
+Point 11 of the checklist (from now on): **one concept, one place**. A new feature that does something an existing control already does (be quiet, go back, search, settings) joins that control instead of adding a second switch. **1.0 grows by 6.5 pm, 1.1 by 1.5 pm.**

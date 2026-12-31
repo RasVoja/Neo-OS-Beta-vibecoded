@@ -57,6 +57,7 @@ mod lang;
 mod notes;
 mod roots;
 mod savers;
+mod sound;
 mod srbija;
 mod thumb;
 
@@ -4420,6 +4421,10 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("effects more", ("Animacije: više", "Animations: more")),
             MAct::Dos("anim", ("Animacija izgleda", "The look's animation")),
             MAct::Dos("soundset auto", ("Zvuci izgleda", "The look's sounds")),
+            // Step 1471: a quiet bed of sound.
+            MAct::Dos("ambient toggle", ("Ambijentalni zvuk (uklj/isklj)", "Ambient sound (on/off)")),
+            // Step 1470: the sound font's own window.
+            MAct::Dos("soundfont edit", ("Uredi zvučni font…", "Edit the sound font…")),
             MAct::Dos("saver test", ("Čuvar ekrana (proba)", "Screen saver (try)")),
             // Step 875: the goodbye screens on shutting down.
             MAct::Dos("goodbye", ("Ekrani za rastanak", "Goodbye screens")),
@@ -5113,7 +5118,13 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 4] = ["Quill", "NeoFilm", "SoundBox", "Tester"];
+const SELF_HELP: [&str; 6] = ["Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci"];
+
+/// Where a dragged window `ww` wide may go: its title bar stays on the
+/// desk, above the Bar.
+fn drag_to(ww: i32, (x, y): (i32, i32)) -> (i32, i32) {
+    (x.clamp(40 - ww, desk_w() - 40), y.clamp(desk_top(), desk_h() - 41 - TITLE_H))
+}
 
 /// F1 and Help › This program (step 733): Neo DOS shows the short help of
 /// the window in front (`HELP PROGRAM <its title>`); Neo DOS comes to the
@@ -5362,6 +5373,41 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             &["sound everyday", "sound studio"],
         ),
         Ctl::Choice(("Tišina", "Quiet"), ON_OFF, 0, &["quiet on", "quiet off"]),
+        // Steps 1466 to 1474: the font, its editor, volume and clicks.
+        Ctl::Choice(
+            ("Zvučni font", "Sound font"),
+            &[("Bez", "None"), ("Prati izgled", "Follows the look"), ("Moj", "Mine")],
+            27,
+            &["soundfont use off", "soundfont use auto", "soundfont use mine"],
+        ),
+        Ctl::Slider(("Glasnoća trenutaka", "Moments' volume"), 29, 0, 100, "soundfont volume ", ("%", "%")),
+        Ctl::Switch(("Klikovi koje osećaš", "Clicks you feel"), 28, "clicks on", "clicks off"),
+        Ctl::Open(("Uredi zvučni font", "Edit the sound font"), "soundfont edit"),
+        // Step 1471: the quiet bed of sound and the state as sound.
+        Ctl::Drop(
+            ("Ambijentalni zvuk", "Ambient sound"),
+            &[
+                ("Isključen", "Off"),
+                ("Kiša", "Rain"),
+                ("More", "The sea"),
+                ("Kafe", "A café"),
+                ("Kafana noću", "A kafana at night"),
+                ("Radio", "A radio"),
+                ("Prati izgled", "Follows the look"),
+            ],
+            30,
+            &[
+                "ambient off",
+                "ambient rain",
+                "ambient sea",
+                "ambient cafe",
+                "ambient kafana",
+                "ambient radio",
+                "ambient look",
+            ],
+        ),
+        Ctl::Slider(("Glasnoća ambijenta", "Ambient volume"), 31, 0, 100, "ambient volume ", ("%", "%")),
+        Ctl::Switch(("Stanje kao zvuk", "State as sound"), 32, "ambient state on", "ambient state off"),
         Ctl::Open(("Zvučne karte", "Sound cards"), "sound cards"),
         Ctl::Open(("Proba zvuka", "Sound test"), "sound test"),
     ],
@@ -5518,6 +5564,14 @@ fn prefs_now(id: u8) -> Option<u64> {
         24 => Some(BAR_SEE.load(Ordering::Relaxed)),
         25 => b(&MENU_ROUND),
         26 => b(&EVENTS_ON),
+        // Steps 1466 to 1474: the sound font, the clicks, the moments' volume.
+        27 => Some(sound::font_on()),
+        28 => Some(sound::clicks_on()),
+        29 => Some(sound::volume()),
+        // Step 1471: the bed, its volume, the state as sound.
+        30 => Some(sound::AMBIENT.load(Ordering::Relaxed) & 0xFF),
+        31 => Some(sound::AMBIENT.load(Ordering::Relaxed) >> 8 & 0xFF),
+        32 => Some(sound::AMBIENT.load(Ordering::Relaxed) >> 16 & 1),
         _ => None,
     }
 }
@@ -5616,6 +5670,14 @@ fn prefs_open(to: u64) -> Option<Rect> {
 static PREFS_MENU_FROM: AtomicU64 = AtomicU64::new(0);
 
 const PREFS_ROW: i32 = 32;
+/// The height of a row: a page with more than nine controls draws them
+/// closer, so all of them and *Advanced* fit.
+fn prefs_row_h() -> i32 {
+    match PREFS_OPEN.load(Ordering::Relaxed) as usize {
+        h if h >= 2 && HUB_CTLS[h - 2].len() > 9 => 27,
+        _ => PREFS_ROW,
+    }
+}
 /// The close box in the title bar.
 fn prefs_close_at() -> Rect {
     let (x, y, w, _) = prefs_at();
@@ -5639,7 +5701,7 @@ fn prefs_col_r(hub: usize) -> i32 {
     }
 }
 fn prefs_row_y(i: usize) -> i32 {
-    prefs_at().1 + TITLE_H + 40 + i as i32 * PREFS_ROW
+    prefs_at().1 + TITLE_H + 40 + i as i32 * prefs_row_h()
 }
 /// A control's own part of its row (the switch, the buttons, the list,
 /// the track, the button): x, width.
@@ -5733,7 +5795,7 @@ fn prefs_window(s: &Screen) {
     draw_switch(s, (right - 44, my + 4), more);
     if more {
         let open_all = Ctl::Open(("Sve opcije (u Neo DOS-u)", "Every option (in Neo DOS)"), "");
-        draw_ctl(s, &open_all, my + PREFS_ROW, right);
+        draw_ctl(s, &open_all, my + prefs_row_h(), right);
     }
     if hub == MENUS_HUB {
         // The groups of the chosen menu: a tick shows it in its menu.
@@ -5793,7 +5855,12 @@ fn drop_list_at(hub: usize) -> Rect {
     let c = HUB_CTLS[hub][r.min(HUB_CTLS[hub].len() - 1)];
     let n = if let Ctl::Drop(_, opts, ..) = c { opts.len() } else { 1 };
     let (cx, cw) = prefs_ctl_x(&c, prefs_col_r(hub));
-    (cx, prefs_row_y(r) + 28, cw, n as i32 * 24 + 4)
+    let lh = n as i32 * 24 + 4;
+    let under = prefs_row_y(r) + 28;
+    // Low on the page the list opens upwards: only the window is redrawn.
+    let (_, py, _, ph) = prefs_at();
+    let ly = if under + lh > py + ph { (prefs_row_y(r) - lh).max(py + TITLE_H) } else { under };
+    (cx, ly, cw, lh)
 }
 
 fn button(s: &Screen, (x, y, w, h): Rect, (sr, en): Pair, lit: bool) {
@@ -6044,7 +6111,8 @@ fn prefs_click(p: (i32, i32)) -> (bool, PrefsDo, Option<Rect>) {
         return (true, PrefsDo::CopyLink(PREFS_HUBS[hub].1), all);
     }
     let right = prefs_col_r(hub);
-    let row_hit = |ry: i32, (cx, cw): (i32, i32)| (cx..cx + cw).contains(&p.0) && (ry..ry + PREFS_ROW).contains(&p.1);
+    let row_hit =
+        |ry: i32, (cx, cw): (i32, i32)| (cx..cx + cw).contains(&p.0) && (ry..ry + prefs_row_h()).contains(&p.1);
     for (i, c) in HUB_CTLS[hub].iter().enumerate() {
         let ry = prefs_row_y(i);
         let (cx, cw) = prefs_ctl_x(c, right);
@@ -6079,6 +6147,8 @@ fn prefs_click(p: (i32, i32)) -> (bool, PrefsDo, Option<Rect>) {
                 let tw = cw - 50;
                 let v = min + (((p.0 - cx).clamp(0, tw) as u64 * (max - min) + tw as u64 / 2) / tw.max(1) as u64);
                 prefs_local(id, v);
+                // Step 1473: the end of a slider, as a detent under a finger.
+                sound::click(if v == min || v == max { 0 } else { 2 });
                 PrefsDo::QuietNum(cmd, v)
             }
             Ctl::Open(_, "#looks") => PrefsDo::Looks,
@@ -6092,7 +6162,7 @@ fn prefs_click(p: (i32, i32)) -> (bool, PrefsDo, Option<Rect>) {
         PREFS_MORE.store(!PREFS_MORE.load(Ordering::Relaxed), Ordering::Relaxed);
         return (true, PrefsDo::Nothing, all);
     }
-    if PREFS_MORE.load(Ordering::Relaxed) && row_hit(my + PREFS_ROW, (right - 90, 90)) {
+    if PREFS_MORE.load(Ordering::Relaxed) && row_hit(my + prefs_row_h(), (right - 90, 90)) {
         return (true, PrefsDo::PrefsMore(PREFS_HUBS[hub].1), all);
     }
     if hub == MENUS_HUB {
@@ -6123,6 +6193,8 @@ fn prefs_local(id: u8, v: u64) {
         17 => awards::MODE.store(v.min(2), Ordering::Relaxed),
         18 => GAME_SOUND.store(v.min(2), Ordering::Relaxed),
         19 => GAME_VOLUME.store(v.min(100), Ordering::Relaxed),
+        29 => sound::set_volume(v),
+        31 => sound::ambient_volume(v),
         _ => {}
     }
 }
@@ -6316,7 +6388,7 @@ fn ctx_menu(s: &Screen) {
 // says the date. Inspired by: the Puma Phone status tab (Sagem and Puma,
 // 2010) and Android quick settings (Google, 2012).
 static QUICK_OPEN: AtomicBool = AtomicBool::new(false);
-const QUICK_ITEMS: [((&str, &str), &str); 14] = [
+const QUICK_ITEMS: [((&str, &str), &str); 15] = [
     (("Wi-Fi", "Wi-Fi"), "quick wifi"),
     (("Bluetooth", "Bluetooth"), "quick bluetooth"),
     (("Zvuk ili tišina", "Sound or mute"), "quick mute"),
@@ -6328,6 +6400,8 @@ const QUICK_ITEMS: [((&str, &str), &str); 14] = [
     (("Energija", "Energy"), "energy"),
     // Step 1225: sounds, motion and notifications in one switch.
     (("Tišina", "Quiet"), "quiet toggle"),
+    // Step 1471: the last ambient sound on and off.
+    (("Ambijentalni zvuk", "Ambient sound"), "ambient toggle"),
     // Step 1314: no camera, screen pictures or recordings.
     (("Privatnost", "Privacy"), "quick privacy"),
     // Step 1389: the sound output switch, its three places.
@@ -10103,6 +10177,7 @@ impl Desk {
     /// One Snap step for window `f`: 1 to 3 and 5 to 8 as `snap`, 4 back.
     fn snap_key(&mut self, f: usize, side: u64) -> Option<Rect> {
         SNAPS.fetch_add(1, Ordering::Relaxed);
+        sound::moment("snap");
         match side {
             4 => {
                 self.windows[f]?.restore?;
@@ -10207,6 +10282,9 @@ impl Desk {
         self.set_focus(w.content.and_then(|c| c.events));
         if self.is_screen(&w) {
             return self.screen_to(Some(true));
+        }
+        if w.hidden {
+            sound::moment("restore");
         }
         if w.hidden && self.slide.is_none() {
             let (x, y) = w.at;
@@ -10464,7 +10542,20 @@ impl Desk {
             // Let go at an edge: the window takes the half or the whole
             // desk the preview showed (E10, step 428).
             let side = effects::take_snap();
-            if let Some((i, _, _)) = self.grab.take() {
+            if let Some((i, _, (gx, gy))) = self.grab.take() {
+                // The last position counts too: a fast hand's (or a slow
+                // desk's) last move and the release come in one turn, and
+                // the window stopped short of the pointer.
+                if let Some(w) = self.windows[i].as_mut() {
+                    let to = drag_to(w.size().0, (px - gx, py - gy));
+                    if w.at != to {
+                        let old = w.area();
+                        w.at = to;
+                        MOVES.fetch_add(1, Ordering::Relaxed);
+                        let r = union(old, w.area());
+                        dirty = Some(dirty.map_or(r, |d| union(d, r)));
+                    }
+                }
                 // Step 1418: the window's place is kept for its name.
                 if let Some(w) = self.windows[i] {
                     if side == 0 && w.content.is_some() {
@@ -10523,7 +10614,7 @@ impl Desk {
         if let Some((i, _, (gx, gy))) = self.grab {
             let (ww, _) = self.windows[i].map(|w| w.size()).unwrap_or((0, 0));
             // Keep the title bar on the desk, above the Bar.
-            let to = ((px - gx).clamp(40 - ww, desk_w() - 40), (py - gy).clamp(desk_top(), desk_h() - 41 - TITLE_H));
+            let to = drag_to(ww, (px - gx, py - gy));
             self.grab = Some((i, to, (gx, gy)));
         }
         dirty
@@ -10809,6 +10900,7 @@ impl Desk {
     /// the memory goes back to the system (step 123). Returns the area.
     fn close_at(&mut self, i: usize) -> Rect {
         let Some(w) = self.windows[i] else { return bar_area_at() };
+        sound::moment("close");
         if let Some(c) = w.content {
             if let Some(port) = c.events {
                 if self.focus == Some(port) {
@@ -10829,6 +10921,7 @@ impl Desk {
         let button = task_button(&self.windows, i);
         let Some(w) = self.windows[i].as_mut() else { return bar_area_at() };
         w.hidden = true;
+        sound::moment("minimize");
         let area = w.area();
         let (x, y) = w.at;
         let (ww, wh) = w.size();
@@ -10985,6 +11078,7 @@ impl Desk {
         self.windows[slot] = Some(win);
         // A new window comes up in front and gets the keys.
         self.set_focus(events);
+        sound::moment("open");
         Some(union(win.area(), bar_area_at()))
     }
 
@@ -11339,6 +11433,11 @@ fn neo_main() -> i64 {
                         add(full_at());
                     }
                 }
+                // Steps 1468 and 1473: the sound font, clicks and volume,
+                // then the notes of a font of your own.
+                neo_rt::LOOK_FX if m.a0 == 19 => sound::set(m.a1),
+                neo_rt::LOOK_FX if m.a0 == 20 => sound::note(m.a1),
+                neo_rt::LOOK_FX if m.a0 == 21 => sound::AMBIENT.store(m.a1, Ordering::Relaxed),
                 neo_rt::LOOK_FX if (16..=18).contains(&m.a0) => {
                     // Round 86: ICONS MIX (16, group << 8 | set code), ICONS
                     // SIZE (17, px) and ICONS TAKE (18, icon << 8 | set
@@ -11502,6 +11601,8 @@ fn neo_main() -> i64 {
                 // While locked the pointer does nothing on the desk.
                 neo_rt::POINTER_WHEEL | neo_rt::POINTER_MOVED if LOCK_ON.load(Ordering::Relaxed) => {}
                 neo_rt::POINTER_WHEEL => {
+                    // Step 1473: a wheel step, as a detent.
+                    sound::click(3);
                     // The Neo Kit's list scrolls itself (step 222).
                     let kit = pointer.is_some_and(|p| desk.kit_wheel(p, m.a0 as i64));
                     if kit {
@@ -11593,6 +11694,7 @@ fn neo_main() -> i64 {
                             kept_preview = LOOK_FROM.swap(0, Ordering::Relaxed) != 0;
                         } else if buttons & 1 == 0 {
                             if let Some(r) = desk.preview_look(want) {
+                                sound::click(1);
                                 add(r);
                             }
                         }
@@ -11603,7 +11705,9 @@ fn neo_main() -> i64 {
                         add(r);
                     }
                     if desk.grab.is_some() {
+                        // Step 1473: the edge the window will lie along.
                         if let Some(r) = effects::snap_at(p, (desk_w(), desk_h(), desk_top())) {
+                            sound::click(0);
                             add(r);
                         }
                     }
@@ -12050,6 +12154,9 @@ fn neo_main() -> i64 {
                     if (clicked && (open || on_button)) || chosen.is_some() {
                         if chosen.is_none() {
                             MENU_OPEN.store(!open && on_button, Ordering::Relaxed);
+                            if !open && on_button {
+                                sound::moment("menu");
+                            }
                             add(union(menu_at(), neo_box_at()));
                         }
                         let picked = chosen.or(if open { menu_item(p) } else { None });
@@ -13044,6 +13151,7 @@ fn neo_main() -> i64 {
                 }
                 neo_rt::NOTIFY_SHOW => {
                     notes::show(m.a0);
+                    sound::moment("notify");
                     add(note_at());
                     // The light strip pulses with a note (step 574).
                     savers::pulse();
@@ -13434,6 +13542,7 @@ fn neo_main() -> i64 {
         if let Some((t0, q)) = hold {
             if ticks().wrapping_sub(t0) >= 60 {
                 hold = None;
+                sound::click(0);
                 if desk.buttons & 1 != 0 && !CTX_OPEN.load(Ordering::Relaxed) {
                     if let Some(target) = desk.ctx_target(q) {
                         ctx_open(q, target);
@@ -13486,6 +13595,7 @@ fn neo_main() -> i64 {
                 let _ = core::fmt::Write::write_fmt(&mut line, format_args!("TIMER {} s: Tajmer / Timer", secs));
             }
             notes::own(line.as_str(), 1);
+            sound::moment("timer");
             line.push("\n");
             let _ = neo_rt::print(line.as_str());
             dog.say("Vreme je isteklo!", "Time is up!");

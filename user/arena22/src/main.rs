@@ -14,7 +14,10 @@
 //! - `sound off`, `sound speakers` or `sound headphones` and `volume 0`
 //!   to `100` (`GAMESOUND`, step 797): the sounds are placed in the arena
 //!   by `neo-3dsound` and played with `neo_rt::play_mix`, which does not
-//!   wait; M changes the sound while playing.
+//!   wait; M changes the sound while playing;
+//! - `moments <font|off> [<volume>]` (step 1468): the sound font of the
+//!   desk, so a round won, lost or begun sounds in its voice, mixed with
+//!   the arena and never louder than it (`neo-sound.library`).
 //!
 //! It returns the awards the day earned (bit k = `neo_trophy::DAY_ONE[k]`)
 //! plus 1 << 16 when the day was finished; Neo DOS gives the awards
@@ -27,6 +30,7 @@ use neo_3dsound::{Mixer, Out, Place, Sfx, MAX_FRAMES, RATE};
 use neo_arena22::{draw, Game, Input, Key, Paint, H, HZ, W};
 use neo_gfx::{Event, Window};
 use neo_rt::Error;
+use neo_sound::Sound;
 
 const DIR: u64 = 0;
 const BENCH_FRAMES: u64 = 300;
@@ -56,6 +60,7 @@ struct Settings {
     bench: bool,
     out: Out,
     volume: u8,
+    moments: Sound,
 }
 
 /// The mix handed to the system (0.9 s, stereo).
@@ -66,22 +71,64 @@ fn mix_buf() -> &'static mut [i16; 2 * MAX_FRAMES] {
     unsafe { &mut *core::ptr::addr_of_mut!(MIX) }
 }
 
+/// The moment playing now (step 1468): its samples and how far it is.
+struct Moments {
+    sound: Sound,
+    len: usize,
+    at: usize,
+}
+
+static mut MOMENT: [i16; neo_sound::MAX_SAMPLES] = [0; neo_sound::MAX_SAMPLES];
+
+fn moment_buf() -> &'static mut [i16; neo_sound::MAX_SAMPLES] {
+    // One thread; read only between two calls of `play`.
+    unsafe { &mut *core::ptr::addr_of_mut!(MOMENT) }
+}
+
+impl Moments {
+    /// `play_moment` of neo-sound.library: the word in the desk's font.
+    fn play(&mut self, word: &str) {
+        self.len = self.sound.play_moment(word, moment_buf()).len();
+        self.at = 0;
+    }
+}
+
+/// What the game's new phase sounds like.
+fn word_of(p: neo_arena22::Phase) -> Option<&'static str> {
+    use neo_arena22::Phase;
+    match p {
+        Phase::Round(_) => Some("attention"),
+        Phase::Lost(_) => Some("error"),
+        Phase::Upgrade(_) | Phase::Story => Some("done"),
+        _ => None,
+    }
+}
+
 /// The sounds of this tick into the mixer; when any started, the mix from
 /// now on goes to the system (it replaces what was playing).
-fn hear(g: &mut Game, m: &mut Mixer) {
-    let mut fresh = false;
+fn hear(g: &mut Game, m: &mut Mixer, mo: &mut Moments) {
+    let mut fresh = mo.at == 0 && mo.len > 0;
     for &(s, x, y) in g.take_sounds() {
         fresh |= m.play(s, Place::new(x, y, 0));
     }
     m.listener = Place::new(g.px, g.py, 0);
     if fresh {
         let buf = mix_buf();
-        let n = m.render(buf);
+        let mut n = m.render(buf);
+        let left = &moment_buf()[mo.at..mo.len];
+        if m.out != Out::Off && !left.is_empty() {
+            // Silence behind the mix, as long as the moment still lasts.
+            let to = left.len().clamp(n, MAX_FRAMES);
+            buf[2 * n..2 * to].fill(0);
+            n = to;
+            neo_sound::mix_stereo(&mut buf[..2 * n], left);
+        }
         if n > 0 {
             let _ = neo_rt::play_mix(DIR, &mut buf[..2 * n]);
         }
     }
     m.advance(RATE as usize / HZ as usize);
+    mo.at = (mo.at + RATE as usize / HZ as usize).min(mo.len);
 }
 
 fn settings() -> Settings {
@@ -95,8 +142,12 @@ fn settings() -> Settings {
         Err(_) => 0,
     };
     let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
-    let mut st = Settings { sr: true, bench: false, out: Out::Speakers, volume: 70 };
+    let mut st = Settings { sr: true, bench: false, out: Out::Speakers, volume: 70, moments: Sound::QUIET };
     for line in text.lines() {
+        if let Some(s) = Sound::parse(line) {
+            st.moments = s;
+            continue;
+        }
         let mut w = line.split_whitespace();
         match (w.next(), w.next()) {
             (Some("lang"), Some(l)) => st.sr = !l.eq_ignore_ascii_case("en"),
@@ -327,6 +378,9 @@ fn run() -> Result<i64, Error> {
     // One game tick every 1/50 s, in the system's timer ticks.
     let per = (hz / HZ as u64).max(1);
     let mut quiet = 0u32;
+    let mut moments = Moments { sound: st.moments, len: 0, at: 0 };
+    moments.sound.volume = moments.sound.volume.min(st.volume);
+    let mut phase = g.phase;
     'game: loop {
         while let Some(e) = win.poll()? {
             quiet = 0;
@@ -361,7 +415,13 @@ fn run() -> Result<i64, Error> {
             g.hint_ticks = 2 * HZ as i32;
         }
         g.step(input);
-        hear(&mut g, &mut mixer);
+        if g.phase != phase {
+            phase = g.phase;
+            if let Some(w) = word_of(phase) {
+                moments.play(w);
+            }
+        }
+        hear(&mut g, &mut mixer, &mut moments);
         draw(&g, &mut Pen(&win.canvas));
         win.drawn()?;
         quiet = quiet.saturating_add(1);
