@@ -4725,7 +4725,12 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             ),
             // Step 757: a full restart through the BIOS, so the PC comes
             // to the start menu, where Windows is one entry.
-            MAct::Dos("restart full", ("Restartuj računar (kroz BIOS)", "Restart the PC (through the BIOS)")),
+            MAct::Dos(
+                "restart full",
+                ("Restartuj računar (ceo, pa start meni)", "Restart the PC (all of it, to the start menu)"),
+            ),
+            // Round 107: into the firmware's own settings.
+            MAct::Dos("restart bios", ("Otvori BIOS podešavanja (restart)", "Open the BIOS settings (restart)")),
             MAct::X(&MAct::Dos("startup", ("Start skripte (STARTUP)", "Start scripts (STARTUP)"))),
             MAct::X(&MAct::Dos("dualboot list", ("UEFI spisak za pokretanje", "UEFI boot list"))),
         ],
@@ -4875,6 +4880,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
         &[
             MAct::Dos("quill open DH0:Documents/Beleska.md", ("Pero (piši)", "Quill (write)")),
             MAct::Dos("quill new template dopis", ("Pero: dopis iz šablona", "Quill: official letter from a template")),
+            // Round 107: the file requester, on any disk.
+            MAct::Dos("quill open", ("Pero: otvori dokument…", "Quill: open a document…")),
             MAct::Dos("quill", ("Pero (tekst, Markdown, izvoz)", "Quill (text, Markdown, export)")),
             MAct::Dos("sheet", ("Tablica (CSV sa formulama)", "Sheet (CSV with formulas)")),
             MAct::Dos("calendar", ("Kalendar i praznici", "Calendar and holidays")),

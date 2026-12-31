@@ -2351,6 +2351,19 @@ Vlasnik je testirao S-184 (31. decembar 2026): *„Arena 22 je daleko od uzora, 
 
 Redosled: koraci za 1.0 idu prvi među koracima za igre, 1630 pa 1631 sa 1632 i 1633 u jednoj rundi; *Moderan* izgled (1634, 1635, vlasnik: fizika u 1.0, ostalo u 1.2) čeka Vulkan put, uz stavku u REAL-PC-TEST. Rapier dolazi kasnije (vlasnik, 31. decembar 2026: *„planiraj primenu rapier fizike za kasnije“*): 1636 u 1.1, pa 829, pa 1637 u 1.2; u 1.0 ostaje naš proračun. 803 (1.2) i 971 (1.3) rastu iz 3D igre. Izometrijsko crtanje ostaje u `neo-25dgui.library` za Sobu (798).
 
+## Arena 22 posle vlasnikovog testa S-188 (koraci 1639 do 1641, 31. decembar 2026)
+
+Vlasnik je testirao S-188: *„Igra lepo radi, igriva je. Ekran za apgrejd bih zadržao duže, ne samo na klik, proširio broj protivnika, oružja, uništivih objekata i poboljšao grafiku i zvuk.”* Ovi koraci idu posle već otvorenih (1260).
+
+| Korak | Šta | DOS / GUI / BASIC | Inspirisano (izvor, platforma, godina) | Verzija | Oko |
+| --- | --- | --- | --- | --- | --- |
+| 1639 | **Ekran za apgrejd ostaje**: čeka dok ne izabereš i ne pritisneš *Sledeća runda*; klik samo označava, na ekranu piše šta svaki apgrejd donosi i šta već imaš, tasteri 1 do 9 i Enter; odbrojavanje po želji (isključeno, 15, 30 sekundi) | `ARENA22 SHOP WAIT/15/30`; Podešavanja › Igre | prodavnica u Xenon 2 (The Bitmap Brothers, Amiga, 1989) | 1.0 | 0,25 č-m |
+| 1640 | **Više protivnika, oružja i stvari koje se lome**: najmanje šest novih droida sa svojim ponašanjem (skakač, minopolagač, droid sa štitom napred, letač, majstor koji popravlja druge, šampion svake pete runde), još pet oružja sa svojom ravnotežom, i zidovi, stubovi, burad, automobili i kiosci koji se lome u delove | `ARENA22 BENCH`; knjiga droida u Pomoći igre | Trex Warrior (Amiga, 1991); Red Faction (Volition, 2001) | 1.0 | 1,5 č-m |
+| 1641 | **Bolja grafika i zvuk**: više detalja na droidima i areni, senke, dim, varnice i svetlo od pucnja, dan, sumrak i noć; slojeviti zvuk motora i pucnja, svoj zvuk za svako oružje i droida, odjek arene, muzika koja prati borbu | Podešavanja › Igre (*Detalji*, *Zvuk*); `ARENA22 DETAIL 1..3` | Starglider 2 (Argonaut, Amiga, 1988); muzika iz Turrican II (Amiga, 1991) | 1.0 | 1,25 č-m |
+| | **Koraci 1639 do 1641** | | | | **3 č-m** |
+
+1.0 raste za **3 č-m**. Pre kodiranja grafike ide slika za pregled. Sledeći slobodan korak: 1642.
+
 ## Anti freeze: radna površina se sama vraća (korak 1638, 31. decembar 2026)
 
 Vlasnik: *„Pocni da kodiras 187 jer mi je bitan "anti freeze"“*. Nastavak čuvara zamrzavanja (S-184), [FREEZE-FINDER.sr.md](FREEZE-FINDER.sr.md).

@@ -29,7 +29,7 @@ use neo_rt::println;
 const ROOM: usize = 60 << 10;
 
 /// Words of a line; "..." is one word.
-struct Words<'a>(&'a str);
+pub struct Words<'a>(pub &'a str);
 
 impl<'a> Iterator for Words<'a> {
     type Item = &'a str;

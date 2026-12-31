@@ -4939,4 +4939,33 @@ if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-redir"' && ${BUMB
     rm -rf "$blue" "$blue.n" "$blue.log" "$blue.d"
 fi
 
+# Round 107: a Word document with spaces in its name on a stick opens from
+# OPEN and in the file requester (F3, Tab to the stick); one that cannot be
+# read says why and the window waits.
+if command -v mkfs.fat >/dev/null && command -v mcopy >/dev/null; then
+    fresh_disk
+    wd=$(mktemp -d)
+    python3 - "$wd/Moj rad.docx" <<'PY'
+import sys, zipfile
+z = zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED)
+z.writestr("word/document.xml", '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>Jedan dva tri</w:t></w:r></w:p></w:body></w:document>')
+z.close()
+PY
+    head -c 900 /dev/zero >"$wd/Los rad.docx"
+    truncate -s 40M "$wd/s.img"
+    mkfs.fat -F 32 -n FLES "$wd/s.img" >/dev/null
+    mcopy -i "$wd/s.img" "$wd/Moj rad.docx" "$wd/Los rad.docx" ::/
+    extra="-drive file=$wd/s.img,format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0 -monitor unix:$sock,server,nowait"
+    python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\r{sleep 1}open usb0:Moj rad.docx\\r{sleep 3}{sendkey esc}{sleep 2}open usb0:Los rad.docx\\r{sleep 2}{sendkey esc}{sleep 1}quill open\\r{sleep 2}{sendkey tab}{sendkey tab}{sendkey tab}{sleep 1}{sendkey down}{sleep 1}{sendkey ret}{sleep 3}{sendkey esc}{sleep 2}endcli\\r" &
+    longest=70
+    boot "neo.shell"
+    extra=""
+    [ "$status" -eq 33 ] || fail "Quill from a stick: exit status $status, expected 33"
+    expect '^> quill open "usb0:Moj rad.docx"'
+    expect "^Quill: usb0:Moj rad.docx (Markdown"
+    expect "^usb0:Los rad.docx: neither DOCX nor ODT"
+    expect "^Quill: USB0:Moj rad.docx (Markdown"
+    rm -rf "$wd"
+fi
+
 echo "BOOT TEST PASSED"

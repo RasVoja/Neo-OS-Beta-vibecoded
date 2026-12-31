@@ -4440,6 +4440,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 107 of 31 December 2026: what the owner found in S-188
+
+| What he saw | Why | Now |
+| --- | --- | --- |
+| A Word document on a stick does not open on a double click | Quill cut a file's name at its first space; when a document could not be read its window closed without a word | names with spaces and up to 200 letters open from the Drawer, `OPEN` and `QUILL OPEN`; when Quill cannot, its window says why and offers another file; an old `.doc` or `.rtf` says to save it as `.docx` |
+| Quill takes documents only from Documents | Open listed 16 files of the document's folder | a file requester (`pickfile.rs`): all disks with their names, folders, a name to type, *All files*, a question before a file is replaced; Quill's Open and Save as, `QUILL OPEN` alone, Programs › *Quill: open a document…*, and Bluetooth's *Send* use it |
+| *Restart to the BIOS* in the menu did not | the menu's restart went through the BIOS, but never asked it to open its settings | *Open the BIOS settings (restart)* and `RESTART BIOS`: UEFI's OsIndications, read back; where the firmware cannot, Neo says which key to press |
+
+- The Drawer draws `.docx`, `.odt` and `.doc` as pages, and shows the chosen file's whole name at the bottom.
+- Tried in QEMU: a FAT32 stick with Serbian names, a long name, a damaged and an old document; OVMF opens its setup after `RESTART BIOS`. Not tried on a real PC (REAL-PC-TEST 4gg).
+- Arena 22 wishes from the same test are steps 1639 to 1641 (3 pm).
+- About 40 hours; **337.0 pm of 5 350, 6.30 %**.
+
 ## Round 106 of 31 December 2026: Bluetooth headphones and files from a telephone (628, first part)
 
 The owner: *"All right, go on coding"*.

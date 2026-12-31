@@ -382,6 +382,33 @@ pub fn set_boot_next(number: u16) -> Result<(), &'static str> {
     set("BootNext", &GLOBAL, &number.to_le_bytes())
 }
 
+/// Asks the firmware to open its own setup ("the BIOS") at the next start,
+/// once: OsIndications, bit 0 (EFI_OS_INDICATIONS_BOOT_TO_FW_UI, UEFI 2.3.1),
+/// as `systemctl reboot --firmware-setup` does. Read back, so a firmware
+/// that only says yes is caught.
+pub fn ask_setup() -> Result<(), &'static str> {
+    let number = |v: Option<Vec<u8>>| {
+        let mut b = [0u8; 8];
+        for (x, y) in b.iter_mut().zip(v.unwrap_or_default()) {
+            *x = y;
+        }
+        u64::from_le_bytes(b)
+    };
+    if number(get("OsIndicationsSupported", &GLOBAL)?) & 1 == 0 {
+        return Err("this firmware cannot open its setup by itself");
+    }
+    let now = number(get("OsIndications", &GLOBAL)?);
+    set("OsIndications", &GLOBAL, &(now | 1).to_le_bytes())?;
+    if number(get("OsIndications", &GLOBAL)?) & 1 == 0 {
+        return Err("the firmware did not keep the request");
+    }
+    crate::kprintln!(
+        "UEFI: the firmware was asked to open its setup at the next start (OsIndications = {:#x}).",
+        now | 1
+    );
+    Ok(())
+}
+
 /// The UEFI boot list as text, for DUALBOOT LIST (step 682), one record a line:
 ///   uefi secure=<on|off|?> next=<####|->
 ///   entry <####> <first|-> <on|off> <name>\t<file>

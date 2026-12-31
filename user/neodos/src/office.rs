@@ -35,7 +35,21 @@ pub fn kind(name: &str) -> Option<Kind> {
     neo_office::kind_of(name)
 }
 
+/// Why the last document could not be opened, for Quill's window.
+static mut WHY: crate::Txt = crate::Txt::new();
+
+pub fn why_not() -> crate::Txt {
+    // Safe: Neo DOS runs one command at a time.
+    unsafe { *core::ptr::addr_of!(WHY) }
+}
+
 fn why(e: Error) -> crate::Txt {
+    let t = reason(e);
+    unsafe { *core::ptr::addr_of_mut!(WHY) = t };
+    t
+}
+
+fn reason(e: Error) -> crate::Txt {
     match e {
         Error::Zip(neo_zip::Error::NotZip) => tr("nije ni DOCX ni ODT (nije ZIP)", "neither DOCX nor ODT (not a ZIP)"),
         Error::Zip(neo_zip::Error::Unsupported) => tr(

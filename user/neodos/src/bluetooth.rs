@@ -694,146 +694,15 @@ fn draw(c: &Canvas, s: &State, sel: usize, top: usize, told: &Txt) {
     );
 }
 
-const PICK_MAX: usize = 60;
-const PATH: usize = 100;
-
-/// Which file? A list in the window: up, the disks, the folders, the files.
+/// Which file goes to the telephone: any, from any disk.
 fn choose(shell: &Shell, win: &Window) -> Option<Txt> {
-    let mut at = Txt::new();
-    at.push("DH0:Documents/");
-    let mut esc = 0u8;
-    loop {
-        let mut rows = [([0u8; PATH], 0usize); PICK_MAX];
-        let mut n = 0;
-        let mut push = |t: &str| {
-            let there = rows[..n].iter().any(|(b, k)| &b[..*k] == t.as_bytes());
-            if n < PICK_MAX && t.len() <= PATH && !there {
-                rows[n].0[..t.len()].copy_from_slice(t.as_bytes());
-                rows[n].1 = t.len();
-                n += 1;
-            }
-        };
-        let folder = at.as_str().split_once(':').map_or("", |p| p.1);
-        if folder.is_empty() {
-            for (vol, handle) in crate::VOLUMES.iter() {
-                let mut t = Txt::new();
-                let _ = write!(t, "{}:", vol);
-                if *vol != "BOOT" && !at.as_str().starts_with(t.as_str()) && crate::present(*handle) {
-                    push(t.as_str());
-                }
-            }
-        } else {
-            push("..");
-        }
-        // Folders first, then files.
-        if let Some((v, pre)) = shell.resolve(at.as_str()) {
-            for folders in [true, false] {
-                let mut name = [0u8; 160];
-                let mut i = 0u64;
-                while let Ok(k) = neo_rt::list(crate::VOLUMES[v].1, i, &mut name) {
-                    i += 1;
-                    let f = core::str::from_utf8(&name[..k.min(name.len())]).unwrap_or("");
-                    let Some(rest) = f.strip_prefix(pre).filter(|r| !r.is_empty()) else { continue };
-                    match rest.split_once('/') {
-                        Some((sub, _)) if folders => {
-                            let mut t = Txt::new();
-                            let _ = write!(t, "{}/", sub);
-                            push(t.as_str());
-                        }
-                        None if !folders => push(rest),
-                        _ => {}
-                    }
-                }
-            }
-        }
-        let row = |k: usize| core::str::from_utf8(&rows[k].0[..rows[k].1]).unwrap_or("");
-        let (mut sel, mut top, mut redraw) = (0usize, 0usize, true);
-        const LINES: usize = 14;
-        let picked = 'folder: loop {
-            if core::mem::take(&mut redraw) {
-                top = top.min(sel).max((sel + 1).saturating_sub(LINES));
-                let c = &win.canvas;
-                c.rect(0, 0, W, H, BACK);
-                let mut t = tr("Koji fajl? ", "Which file? ");
-                t.push(at.as_str());
-                c.text(10, 14, cut(t.as_str(), 77), 1, ACCENT);
-                c.rect(8, TY - 4, W - 16, LINES as i32 * RH + 8, PANEL);
-                c.frame(8, TY - 4, W - 16, LINES as i32 * RH + 8, LINE);
-                for k in top..n.min(top + LINES) {
-                    let y = TY + (k - top) as i32 * RH;
-                    if k == sel {
-                        c.rect(10, y, W - 20, RH, PICK);
-                    }
-                    let opens = row(k).ends_with(['/', ':']) || row(k) == "..";
-                    c.text(24, y + 3, cut(row(k), 74), 1, if opens { ACCENT } else { INK });
-                }
-                let t = tr(
-                    "Enter otvara ili šalje, Backspace nazad, Esc odustaje.",
-                    "Enter opens or sends, Backspace goes up, Esc gives up.",
-                );
-                c.text(8, H - 22, t.as_str(), 1, MUTED);
-                let _ = win.drawn();
-            }
-            while let Ok(Some(ev)) = win.poll() {
-                redraw = true;
-                let last = n.saturating_sub(1);
-                match ev {
-                    Event::Quit => return None,
-                    Event::Key(0x1B) if esc == 0 => esc = 1,
-                    Event::Key(b'[') if esc == 1 => esc = 2,
-                    Event::Key(k) if esc == 2 => {
-                        esc = 0;
-                        match k {
-                            b'A' => sel = sel.saturating_sub(1),
-                            b'B' => sel = (sel + 1).min(last),
-                            _ => {}
-                        }
-                    }
-                    Event::Key(b'\r' | b'\n') if n > 0 => break 'folder Some(sel),
-                    Event::Key(8 | 0x7F) => break 'folder None,
-                    Event::Wheel(d) | Event::WheelLines(d) => {
-                        sel = if d > 0 { sel.saturating_sub(1) } else { (sel + 1).min(last) }
-                    }
-                    Event::Click { y, buttons, .. } if buttons & 1 != 0 => {
-                        let r = (y - TY).div_euclid(RH);
-                        if (0..LINES as i32).contains(&r) && top + (r as usize) < n {
-                            let k = top + r as usize;
-                            if k == sel {
-                                break 'folder Some(sel);
-                            }
-                            sel = k;
-                        }
-                    }
-                    _ => {}
-                }
-            }
-            if core::mem::take(&mut esc) == 1 {
-                return None;
-            }
-            neo_rt::sleep(3);
-        };
-        let up = |at: &mut Txt| {
-            let t = *at;
-            let t = t.as_str().trim_end_matches('/');
-            let end = t.rfind(['/', ':']).map_or(t.len(), |k| k + 1);
-            *at = Txt::new();
-            at.push(&t[..end]);
-        };
-        match picked.map(row) {
-            None | Some("..") => up(&mut at),
-            Some(r) if r.ends_with(':') => {
-                at = Txt::new();
-                at.push(r);
-            }
-            Some(r) => {
-                let opens = r.ends_with('/');
-                at.push(r);
-                if !opens {
-                    return Some(at);
-                }
-            }
-        }
-    }
+    let ask = crate::pickfile::Ask {
+        title: ("Koji fajl?", "Which file?"),
+        button: ("Pošalji", "Send"),
+        kinds: |_| true,
+        name: None,
+    };
+    crate::pickfile::choose(shell, win, "DH0:Documents/", &ask, (0, 0))
 }
 
 fn window(shell: &Shell) {

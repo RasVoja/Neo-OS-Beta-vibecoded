@@ -702,12 +702,15 @@ pub fn query(shell: &Shell, arg: &str) {
 // ---------------------------------------------------- OPEN, OPENWITH
 
 /// Each type's program: extension, the command (the file goes after).
-const OPEN_WITH: [(&str, &str); 27] = [
+const OPEN_WITH: [(&str, &str); 29] = [
     ("txt", "type"),
     ("md", "type"),
     // Step 766: Word and LibreOffice documents open in Quill's window.
     ("docx", "quill open"),
     ("odt", "quill open"),
+    // Old formats: Quill says what to do with them.
+    ("doc", "quill open"),
+    ("rtf", "quill open"),
     ("csv", "table"),
     ("tsv", "table"),
     ("xlsx", "sheet"),
@@ -755,6 +758,8 @@ pub fn open_file(shell: &Shell, file: &str) -> Option<Txt> {
     let ext = ext_of(file);
     let cmd = own_choice(ext).or_else(|| OPEN_WITH.iter().find(|o| o.0.eq_ignore_ascii_case(ext)).map(|o| o.1));
     match cmd {
+        // Quill takes a name with spaces in quotes.
+        Some(c) if c.starts_with("quill") && file.contains(' ') => Some(line_of(&[c, " \"", file, "\""])),
         Some(c) => Some(line_of(&[c, " ", file])),
         None => {
             println!(

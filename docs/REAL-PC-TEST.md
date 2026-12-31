@@ -630,6 +630,21 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gg. The BIOS from the menu, and Word documents from a stick (31 December 2026, round 107)
+
+About 5 minutes. What you reported about S-188. Tried only in a virtual machine so far. **Write down your BitLocker recovery key before testing.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | A stick with Word documents; double-click the stick on the desk, then a `.docx` with spaces in its name | Quill opens it, with its text |
+| 2 | Quill › *Open* (F3) | a window with all the disks on the left; click the stick, a folder, a document: it opens |
+| 3 | Quill › *As…* (F4), click the stick, type a name, Enter | the document is on the stick; Windows opens it |
+| 4 | F4 again with the same name | a red line says it is there; Enter once more replaces it |
+| 5 | An old `.doc`, double-click | Quill says it cannot read it yet and what to do |
+| 6 | Programs menu › *Quill: open a document…* | the same window as in 2 |
+| 7 | Neo › Starting the PC › *Open the BIOS settings (restart)* | the PC restarts straight into the ASRock settings; if not, send a photo of what Neo said before the restart |
+| 8 | In Neo's start menu, *UEFI firmware settings (BIOS)* | the same; say whether 7 or 8 works, or both |
+
 ## 4gf. Bluetooth headphones and files from a telephone (31 December 2026, round 106)
 
 About 10 minutes, after 4ge works (the adapter must be on). Tried only in a virtual machine so far. **Write down your BitLocker recovery key before testing.**

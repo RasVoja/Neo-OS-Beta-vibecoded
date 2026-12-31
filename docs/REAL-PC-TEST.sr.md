@@ -630,6 +630,21 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gg. BIOS iz menija i Word dokumenti sa fleša (31. decembar 2026, runda 107)
+
+Oko 5 minuta. Ono što si javio za S-188. Do sada probano samo u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Fleš sa Word dokumentima; dvoklik na fleš na stolu, pa na `.docx` sa razmacima u imenu | Pero ga otvara, sa tekstom |
+| 2 | Pero › *Otvori* (F3) | prozor sa svim diskovima levo; klikni fleš, fasciklu, dokument: otvara se |
+| 3 | Pero › *Kao…* (F4), klikni fleš, upiši ime, Enter | dokument je na flešu; Windows ga otvara |
+| 4 | Opet F4 sa istim imenom | crveni red kaže da već postoji; još jedan Enter ga zamenjuje |
+| 5 | Stari `.doc`, dvoklik | Pero kaže da ga još ne čita i šta da uradiš |
+| 6 | Meni Programi › *Pero: otvori dokument…* | isti prozor kao u 2 |
+| 7 | Neo › Pokretanje računara › *Otvori BIOS podešavanja (restart)* | računar se pokreće pravo u ASRock podešavanja; ako ne, pošalji sliku onoga što je Neo rekao pre restarta |
+| 8 | U Neo meniju za start, *UEFI podešavanja firmvera (BIOS)* | isto; javi da li radi 7 ili 8, ili oba |
+
 ## 4gf. Bluetooth slušalice i fajlovi sa telefona (31. decembar 2026, runda 106)
 
 Oko 10 minuta, kad 4ge radi (adapter mora da bude uključen). Do sada probano samo u virtuelnoj mašini. **Pre testa zapiši svoj BitLocker ključ za oporavak.**

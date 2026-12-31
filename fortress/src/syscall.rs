@@ -914,6 +914,12 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
             Ok(look) => alloc::format!("menu {}\n", look),
             Err(e) => alloc::format!("error {}\n", e),
         }),
+        // The BIOS setup at the next start (round 107).
+        #[cfg(target_arch = "x86_64")]
+        37 if args().starts_with("setup") => Some(match crate::efi::ask_setup() {
+            Ok(()) => alloc::string::String::from("setup\n"),
+            Err(e) => alloc::format!("error {}\n", e),
+        }),
         #[cfg(target_arch = "x86_64")]
         37 if args().starts_with("first ") => Some(match crate::efi::put_first(args().ends_with("neo")) {
             Ok(n) => alloc::format!("first {:04X}\n", n),

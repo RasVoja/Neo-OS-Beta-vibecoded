@@ -1577,6 +1577,31 @@ pub fn keep_neo_first(say: bool) {
 /// The firmware entry's name (the kernel's `ENTRY_NAME`).
 const NEO_ENTRY: &str = "Neo Boing Platinum OS";
 
+/// RESTART BIOS: asks the firmware to open its settings at the next start.
+/// Where it cannot, the key to hold is said; the restart comes either way.
+pub fn ask_bios_setup() {
+    let mut buf = [0u8; 256];
+    buf[..5].copy_from_slice(b"setup");
+    let text = hw_text(neo_rt::HW_BOOT_WINDOWS, &mut buf);
+    if text.trim() == "setup" {
+        println!("{}", tr("Sledeći start otvara BIOS podešavanja.", "The next start opens the BIOS settings."));
+    } else {
+        println!(
+            "{} {}",
+            tr("BIOS se ne otvara sam:", "The BIOS does not open by itself:"),
+            text.trim().strip_prefix("error ").unwrap_or(text.trim())
+        );
+        println!(
+            "{}",
+            tr(
+                "Pritiskaj F2 ili Del čim se ekran zacrni.",
+                "Press F2 or Del again and again as soon as the screen goes black."
+            )
+        );
+        neo_rt::sleep(400);
+    }
+}
+
 /// DUALBOOT WINDOWS (step 683): restart into Windows once (BootNext), the
 /// way Windows' "Restart into Neo" works the other way round.
 fn restart_into_windows() {

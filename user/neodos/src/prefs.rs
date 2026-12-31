@@ -73,7 +73,7 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 66] = [
+const PREFS: [Pref; 67] = [
     // Step 1563.
     p(
         LOOK,
@@ -379,6 +379,14 @@ const PREFS: [Pref; 66] = [
         "",
         "RESTART FULL, Shift+Shift+Esc",
         "reset bios hard tvrdi restart",
+        true,
+    ),
+    p(
+        START,
+        ("Otvori BIOS podešavanja (restart)", "Open the BIOS settings (restart)"),
+        "",
+        "RESTART BIOS",
+        "bios uefi setup firmware podesavanja restart",
         true,
     ),
     p(
