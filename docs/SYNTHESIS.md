@@ -1,8 +1,8 @@
-# Features, UX and synergy: one picture of 1.0, 1.1 and 1.2, and what to do next (draft)
+# Features, UX and synergy: one picture of 1.0, 1.1 and 1.2, and what to do next
 
 **English** · [Srpski](SYNTHESIS.sr.md) · 31 December 2026
 
-**Status: draft for the owner.** Nothing here is in [ROADMAP-1.0.md](ROADMAP-1.0.md) yet. The step numbers 1726 to 1738 are reserved for this proposal only and are written into the roadmap if the owner adopts them (decisions in section 9). Every number of person-months (pm, 1 pm = 160 hours) and every comparison with other systems is an **estimate**, not a measurement.
+**Status: adopted** (the owner, 31 December 2026: *"Usvoji sve, kako je predloženo"*, adopt all as proposed; D1 to D4 as recommended). Steps 1726 to 1738 are written into [ROADMAP-1.0.md](ROADMAP-1.0.md) and [FEATURES.md](FEATURES.md). Every number of person-months (pm, 1 pm = 160 hours) and every comparison with other systems is an **estimate**, not a measurement.
 
 The owner asked (31 December 2026): *"Do a synthetic analysis of features, UX and the synergy of programs, now and later (full 1.0, 1.1, 1.2 …), and work out further improvements and the competitiveness of the OS in responsiveness, ease of use, the GUI for beginners and professionals, capabilities and ease of learning programs."*
 

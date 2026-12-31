@@ -1,8 +1,8 @@
-# Funkcije, UX i sinergija: jedna slika 1.0, 1.1 i 1.2, i šta dalje (nacrt)
+# Funkcije, UX i sinergija: jedna slika 1.0, 1.1 i 1.2, i šta dalje
 
 [English](SYNTHESIS.md) · **Srpski** · 31. decembar 2026.
 
-**Stanje: nacrt za vlasnika.** Ništa sa ove strane još nije u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Brojevi koraka 1726 do 1738 su rezervisani samo za ovaj predlog i upisuju se u plan ako ih vlasnik usvoji (odluke u odeljku 9). Svaki broj čovek-meseci (č-m, 1 č-m = 160 sati) i svako poređenje sa drugim sistemima je **procena**, ne merenje.
+**Stanje: usvojeno** (vlasnik, 31. decembar 2026: *„Usvoji sve, kako je predloženo“*; D1 do D4 kako je preporučeno). Koraci 1726 do 1738 su upisani u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) i [FEATURES.sr.md](FEATURES.sr.md). Svaki broj čovek-meseci (č-m, 1 č-m = 160 sati) i svako poređenje sa drugim sistemima je **procena**, ne merenje.
 
 Vlasnik je tražio (31. decembar 2026): *„Uradi sintetičku analizu features, UX i sinergije programa i trenutno i kasnije (full 1.0, 1.1, 1.2 …) i osmisli dalja poboljšanja i konkurentnost OS-a u responsivnosti, lakoći korišćenja, GUI-ju i za početnika i profesionalca i mogućnostima i lakoći učenja programa.“*
 
