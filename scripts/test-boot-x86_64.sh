@@ -3833,6 +3833,43 @@ PY
     expect "^Snaps · short help (F1)"
 fi
 
+# Step 1578 (round 104): old Serbian texts in YUSCII, DOS and Windows
+# letters are found and become UTF-8; a name in an old ZIP.
+fresh_disk
+old=$(mktemp -d)
+mkdir "$old/old"
+python3 - "$old/old" <<'PY'
+import sys, zipfile
+def put(name, data): open(sys.argv[1] + "/" + name, "wb").write(data)
+lat = "Dragi Đorđe, šta će žaba u čaši? Živela kuća, Šabac i šećer!\n"
+yu = dict(zip("ŽŠĐĆČžšđćč", "@[\\]^`{|}~"))
+put("win.txt", lat.encode("cp1250"))
+put("dos.txt", lat.encode("cp852"))
+put("cir.txt", "Љубав и његова кућа; Ђорђе и жаба.\n".encode("cp1251"))
+put("yuscii.txt", "".join(yu.get(c, c) for c in lat).encode())
+put("dvaput.txt", "šta će žaba\n".encode().decode("cp1252").encode())
+put("dobar.txt", lat.encode())
+z = zipfile.ZipFile(sys.argv[1] + "/stari.zip", "w")
+z.writestr("xkola za Yaka.txt", b"zdravo")
+z.close()
+b = open(sys.argv[1] + "/stari.zip", "rb").read()
+put("stari.zip", b.replace(b"xkola za Yaka", b"\xe6kola za \xd0aka"))
+PY
+tar --format=ustar --owner=0 --group=0 --numeric-owner -rf "$rwdisk" -C "$old" old
+truncate -s 32M "$rwdisk"
+input='zip list dh0:old/stari.zip\rcharset guess dh0:old/dos.txt\rcharset fix all dh0:old/\rtype dh0:old/yuscii.txt\rtype dh0:old/cir.txt\rtype dh0:old/dvaput.txt\rcharset fix dh0:old/dobar.txt\rdir dh0:old\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "CHARSET: exit status $status, expected 33"
+expect "^  Škola za đaka.txt "
+expect "^  9[0-9] %  CP852 (DOS Latin 2) .*Dragi Đorđe, šta će žaba"
+expect "^CHARSET: mended 5, left as they were 0"
+expect "^Dragi Đorđe, šta će žaba u čaši? Živela kuća, Šabac i šećer!"
+expect "^Љубав и његова кућа; Ђорђе и жаба."
+expect "^šta će žaba"
+expect "^CHARSET: dh0:old/dobar.txt: it is right already"
+rm -r "$old"
+
 # Round 6 (steps 274, 218, 215, 689, 691, 898, 899, 900, 578, 579, 263,
 # 260, 264, 265, 759, 761, 577).
 

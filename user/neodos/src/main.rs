@@ -154,6 +154,7 @@ mod nettools;
 mod notes;
 mod office;
 mod offline;
+mod oldtext;
 mod pointer;
 mod prefs;
 mod printing;
@@ -2474,6 +2475,8 @@ const COMMANDS: &[&str] = &[
     "ambient",
     "radio",
     "production",
+    "charset",
+    "starapisma",
     "snaps",
     "snimke",
     "snimci",
@@ -6212,6 +6215,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         disks::command(arg);
     } else if is("filenote") || is("beleska") {
         notes::filenote(shell, arg);
+    } else if is("charset") || is("starapisma") {
+        // CHARSET [GUESS|FIX|LIST] (step 1578).
+        oldtext::command(shell, arg);
     } else if is("charsetconvert") || is("kodnastrana") {
         notes::charsetconvert(shell, arg);
     } else if is("rc") {

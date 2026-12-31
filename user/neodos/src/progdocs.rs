@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 31] = [
+pub const PAGES: [Page; 32] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -330,6 +330,27 @@ pub const PAGES: [Page; 31] = [
         keys_help: (
             "1 2 3, Razmak, Tab, strelice, Enter, , . + -, N B D X, I T M K L G, V, Q W, U, O S E, miš; F1 pomoć, F2 priručnik; PRODUKCIJA NEW, SET, EXPORT, IMPORT; UCI PRODUKCIJA.",
             "1 2 3, Space, Tab, arrows, Enter, , . + -, N B D X, I T M K L G, V, Q W, U, O S E, the mouse; F1 help, F2 manual; PRODUCTION NEW, SET, EXPORT, IMPORT; LEARN PRODUCTION.",
+        ),
+    },
+    Page {
+        keys: &["charset", "starapisma"],
+        name: ("Stara pisma (CHARSET)", "Old letters (CHARSET)"),
+        what: (
+            "Nalazi tekstove u starim kodnim stranama (YUSCII, DOS, Windows, Mac) i pravi od njih UTF-8.",
+            "Finds texts in the old code pages (YUSCII, DOS, Windows, Mac) and makes them UTF-8.",
+        ),
+        based: (
+            "Neo kod, neo-locale.library; ugledano na uchardet (freedesktop.org, 2015) i CharsetConvert (MorphOS).",
+            "Neo's own code, neo-locale.library; modelled on uchardet (freedesktop.org, 2015) and CharsetConvert (MorphOS).",
+        ),
+        first: [
+            ("CHARSET otvara prozor sa spiskom starih tekstova.", "CHARSET opens the window with the list of old texts."),
+            ("Čitaj uzorak: ako su č, ć, š i ž dobri, Enter.", "Read the sample: if č, ć, š and ž are right, Enter."),
+            ("Stari fajl ostaje pored novog, kao .old.", "The old file stays beside the new one, as .old."),
+        ],
+        keys_help: (
+            "Strelice, Enter, A, K, F, miš, desni klik; F1 pomoć; CHARSET GUESS, FIX … AS, FIX ALL, LIST; CHARSETCONVERT.",
+            "Arrows, Enter, A, K, F, the mouse, right click; F1 help; CHARSET GUESS, FIX … AS, FIX ALL, LIST; CHARSETCONVERT.",
         ),
     },
     Page {

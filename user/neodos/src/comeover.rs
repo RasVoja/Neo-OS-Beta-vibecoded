@@ -7,8 +7,8 @@
 //!   `DH0:work/windows/<folder>/`. It copies, never moves: Windows keeps
 //!   everything. A file already there is left alone, so a second run only
 //!   brings what is new.
-//! - Old `.txt` and `.srt` files in CP1250, CP1251 or YUSCII become UTF-8
-//!   (CHARSETCONVERT), so č, ć, š, ž and Cyrillic show right.
+//! - Old `.txt` and `.srt` files in any old set become UTF-8
+//!   (CHARSET), so č, ć, š, ž and Cyrillic show right.
 //! - Chrome and Edge bookmarks go into BOOKMARKS (BOOKMARKS IMPORT).
 //! - At the end: a report (`DH0:work/windows/comeover.txt`) and the INSTEAD
 //!   tip for the Windows programs.
@@ -21,7 +21,7 @@
 //! Assistant (macOS, 2003), Zorin OS's Windows app support notes (2020s).
 
 use crate::{tr, Shell};
-use neo_locale::charset::{self, Charset};
+use neo_locale::charset;
 use neo_rt::println;
 
 /// The folders brought over, with their Serbian names for the report.
@@ -429,9 +429,8 @@ fn to_utf8(shell: &Shell, file: &str) -> bool {
         // Too long to be sure it was read whole: left as it came.
         return false;
     }
-    let Some(from) = charset::guess(&inb[..n]).filter(|c| *c != Charset::Utf8) else { return false };
-    let d = charset::convert(from, Charset::Utf8, &inb[..n], out);
-    d.written > 0 && !d.cut && shell.put_quiet(file, &out[..d.written])
+    let Some((n, _)) = charset::to_utf8(&inb[..n], out) else { return false };
+    shell.put_quiet(file, &out[..n])
 }
 
 // ------------------------------------------------ KEYMAP FROM WINDOWS

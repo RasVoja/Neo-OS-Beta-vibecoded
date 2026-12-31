@@ -89,7 +89,8 @@ fn list(shell: &Shell, file: &str) {
     let (mut size, mut packed) = (0u64, 0u64);
     for e in a.entries() {
         let (y, mo, d, h, mi) = e.time();
-        let name = core::str::from_utf8(e.name).unwrap_or("?");
+        let mut own = [0u8; 300];
+        let name = neo_locale::charset::zip_name(e.name, &mut own).unwrap_or("?");
         if e.is_dir() {
             println!("  {:<32} {:>9}  {:04}-{:02}-{:02} {:02}:{:02}", name, "<dir>", y, mo, d, h, mi);
         } else {
@@ -160,7 +161,8 @@ fn unpack(shell: &Shell, arg: &str) {
     };
     let (mut ok, mut bad) = (0, 0);
     for e in a.entries().filter(|e| !e.is_dir()) {
-        let name = core::str::from_utf8(e.name).unwrap_or("?");
+        let mut own = [0u8; 300];
+        let name = neo_locale::charset::zip_name(e.name, &mut own).unwrap_or("?");
         // No way out of the folder: no "..", no leading "/".
         if name.contains("..") || name.starts_with('/') || base.len() + name.len() > 180 {
             println!("  {} {}", name, tr("preskočen (ime izlazi iz fascikle)", "skipped (the name leaves the folder)"));
@@ -316,7 +318,8 @@ pub fn as_folder(shell: &Shell, path: &str, type_it: bool) -> bool {
     let mut count = 0;
     let (mut files, mut dirs) = (0, 0);
     for e in a.entries() {
-        let name = core::str::from_utf8(e.name).unwrap_or("?");
+        let mut own = [0u8; 300];
+        let name = neo_locale::charset::zip_name(e.name, &mut own).unwrap_or("?");
         let rest = if prefix.is_empty() {
             name
         } else {

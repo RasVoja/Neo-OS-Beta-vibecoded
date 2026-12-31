@@ -1250,6 +1250,29 @@ pub enum Show {
     Marks,
 }
 
+/// A text in an old set (step 1578) opens right: what Quill saves is UTF-8.
+fn old_letters(buf: &mut [u8], n: usize, file: &str) -> usize {
+    if n == buf.len() {
+        return n;
+    }
+    let Some(out) = crate::production::Big::new(3 * n + 16) else { return n };
+    match neo_locale::charset::to_utf8(&buf[..n], out.0) {
+        Some((m, g)) if m <= buf.len() && g.sure >= 60 => {
+            buf[..m].copy_from_slice(&out.0[..m]);
+            println!(
+                "{} {}: {} ({}). {}",
+                tr("Pero:", "Quill:"),
+                file,
+                tr("staro pismo pročitano kako treba", "the old letters read as they should"),
+                neo_locale::charset::name(g.set),
+                tr("Ctrl+S ga čuva kao UTF-8.", "Ctrl+S keeps it as UTF-8.")
+            );
+            m
+        }
+        _ => n,
+    }
+}
+
 /// Quill's window on `file`; Some(other file) when Open or Save as moved
 /// to another one (this one is saved first).
 fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, fonts: bool) -> Option<neo_rt::lang::Txt> {
@@ -1266,7 +1289,8 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             None => 0,
         }
     } else {
-        shell.read_all(file, &mut buf[..]).unwrap_or(0)
+        let n = shell.read_all(file, &mut buf[..]).unwrap_or(0);
+        old_letters(buf, n, file)
     };
     // Step 1418: unsaved text kept beside the file comes back first.
     let keep = crate::session::keep_name(file);

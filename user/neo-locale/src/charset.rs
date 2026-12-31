@@ -18,10 +18,33 @@ pub enum Charset {
     Cp855,
     /// YUSCII Latin (7-bit, JUS I.B1.002).
     Yuscii,
+    /// YUSCII Cyrillic (7-bit, JUS I.B1.003).
+    YusciiCyr,
+    /// The Mac's Central European (no đ in it) and Cyrillic sets.
+    MacCe,
+    MacCyr,
+    /// Windows' West European set; Neo meets it as a wrong reading.
+    Cp1252,
 }
 
+/// Every set, UTF-8 first.
+pub const SETS: [Charset; 12] = [
+    Charset::Utf8,
+    Charset::Cp1250,
+    Charset::Cp1251,
+    Charset::Iso8859_2,
+    Charset::Iso8859_5,
+    Charset::Cp852,
+    Charset::Cp855,
+    Charset::MacCe,
+    Charset::MacCyr,
+    Charset::Yuscii,
+    Charset::YusciiCyr,
+    Charset::Cp1252,
+];
+
 /// Names, as typed, for every set.
-pub const NAMES: [(&str, Charset); 16] = [
+pub const NAMES: [(&str, Charset); 22] = [
     ("utf8", Charset::Utf8),
     ("utf-8", Charset::Utf8),
     ("cp1250", Charset::Cp1250),
@@ -38,6 +61,12 @@ pub const NAMES: [(&str, Charset); 16] = [
     ("yuscii", Charset::Yuscii),
     ("yu", Charset::Yuscii),
     ("jus", Charset::Yuscii),
+    ("yuscii-cyr", Charset::YusciiCyr),
+    ("yuscii-cir", Charset::YusciiCyr),
+    ("macce", Charset::MacCe),
+    ("mac-latin2", Charset::MacCe),
+    ("maccyrillic", Charset::MacCyr),
+    ("cp1252", Charset::Cp1252),
 ];
 
 /// The set a name stands for (case and `_` do not matter).
@@ -64,6 +93,10 @@ pub fn name(c: Charset) -> &'static str {
         Charset::Cp852 => "CP852 (DOS Latin 2)",
         Charset::Cp855 => "CP855 (DOS Cyrillic)",
         Charset::Yuscii => "YUSCII (7-bit)",
+        Charset::YusciiCyr => "YUSCII Cyrillic (7-bit)",
+        Charset::MacCe => "Mac Central European",
+        Charset::MacCyr => "Mac Cyrillic",
+        Charset::Cp1252 => "CP1252 (Windows West)",
     }
 }
 
@@ -81,6 +114,24 @@ const YU: [(u8, char); 10] = [
     (b'~', 'č'),
 ];
 
+/// YUSCII Cyrillic: the letters of the places 0x40 to 0x5E; 0x60 to 0x7E
+/// are the same letters, small.
+const YU_CYR: [char; 31] = [
+    'Ж', 'А', 'Б', 'Ц', 'Д', 'Е', 'Ф', 'Г', 'Х', 'И', 'Ј', 'К', 'Л', 'М', 'Н', 'О', 'П', 'Љ', 'Р', 'С', 'Т', 'У', 'В',
+    'Њ', 'Џ', 'Ѕ', 'З', 'Ш', 'Ђ', 'Ћ', 'Ч',
+];
+
+/// A Cyrillic capital as its small letter.
+fn cyr_small(c: char) -> char {
+    let u = c as u32;
+    let small = match u {
+        0x400..=0x40F => u + 0x50,
+        0x410..=0x42F => u + 0x20,
+        _ => u,
+    };
+    char::from_u32(small).unwrap_or(c)
+}
+
 fn table(c: Charset) -> Option<&'static [u16; 128]> {
     match c {
         Charset::Cp1250 => Some(&CP1250),
@@ -89,6 +140,9 @@ fn table(c: Charset) -> Option<&'static [u16; 128]> {
         Charset::Iso8859_5 => Some(&ISO8859_5),
         Charset::Cp852 => Some(&CP852),
         Charset::Cp855 => Some(&CP855),
+        Charset::MacCe => Some(&MACCE),
+        Charset::MacCyr => Some(&MACCYR),
+        Charset::Cp1252 => Some(&CP1252),
         _ => None,
     }
 }
@@ -97,6 +151,13 @@ fn table(c: Charset) -> Option<&'static [u16; 128]> {
 fn decode_byte(c: Charset, b: u8) -> char {
     if c == Charset::Yuscii {
         return YU.iter().find(|(k, _)| *k == b).map(|(_, ch)| *ch).unwrap_or(b as char);
+    }
+    if c == Charset::YusciiCyr {
+        return match YU_CYR.get((b & 0x1F) as usize) {
+            Some(&big) if (0x40..0x60).contains(&b) => big,
+            Some(&big) if (0x60..0x80).contains(&b) => cyr_small(big),
+            _ => b as char,
+        };
     }
     if b < 0x80 {
         return b as char;
@@ -113,6 +174,14 @@ fn encode_char(c: Charset, ch: char) -> Option<u8> {
         // The ASCII signs YUSCII took are gone.
         let a = ch as u32;
         return (a < 0x80 && !YU.iter().any(|(b, _)| *b as u32 == a)).then_some(a as u8);
+    }
+    if c == Charset::YusciiCyr {
+        if let Some(i) = YU_CYR.iter().position(|&k| k == ch || cyr_small(k) == ch) {
+            return Some(0x40 + i as u8 + if YU_CYR[i] == ch { 0 } else { 0x20 });
+        }
+        // The Latin letters are gone.
+        let a = ch as u32;
+        return (a < 0x40 || a == 0x5F || a == 0x7F).then_some(a as u8);
     }
     let u = ch as u32;
     if u < 0x80 {
@@ -185,40 +254,233 @@ fn utf8_char(b: &[u8]) -> (char, usize) {
     }
 }
 
-/// A guess at a text's set: UTF-8 if it reads as UTF-8 with a letter past
-/// ASCII; else the single-byte set whose decoding gives the most Serbian
-/// letters (č ć š ž đ, or Cyrillic); YUSCII if all is 7-bit with its signs
-/// between letters. None for plain ASCII.
-pub fn guess(text: &[u8]) -> Option<Charset> {
-    if text.iter().all(|b| *b < 0x80) {
-        let yu = text
-            .windows(3)
-            .filter(|w| w[0].is_ascii_alphabetic() && YU.iter().any(|(k, _)| *k == w[1]) && w[2].is_ascii_alphabetic())
-            .count();
-        return (yu > 0).then_some(Charset::Yuscii);
+/// How well one character past ASCII fits a Serbian text at its place:
+/// `before` and `after` are its neighbours.
+fn fits(ch: char, before: char, after: char) -> i32 {
+    let letter = |c: char| c.is_alphabetic();
+    let cyr = |c: char| ('\u{400}'..='\u{45F}').contains(&c);
+    let latin = |c: char| letter(c) && !cyr(c);
+    let u = ch as u32;
+    if cyr(ch) {
+        // Both scripts in one word: not Serbian.
+        if latin(before) || latin(after) {
+            return -8;
+        }
+        // A capital after a small letter.
+        if (0x400..0x430).contains(&u) && (0x430..0x460).contains(&(before as u32)) {
+            return -8;
+        }
+        return match ch {
+            'щ' | 'ъ' | 'ы' | 'ь' | 'э' | 'ю' | 'я' | 'й' | 'ё' => 2,
+            'Щ' | 'Ъ' | 'Ы' | 'Ь' | 'Э' | 'Ю' | 'Я' | 'Й' | 'Ё' => 0,
+            'а'..='я' | 'ђ' | 'ј' | 'љ' | 'њ' | 'ћ' | 'џ' => 10,
+            'А'..='Я' | 'Ђ' | 'Ј' | 'Љ' | 'Њ' | 'Ћ' | 'Џ' => 7,
+            _ => -4,
+        };
     }
-    if core::str::from_utf8(text).is_ok() {
-        return Some(Charset::Utf8);
-    }
-    let mut best = (0usize, Charset::Cp1250);
-    for c in [Charset::Cp1250, Charset::Cp1251, Charset::Iso8859_2, Charset::Iso8859_5, Charset::Cp852, Charset::Cp855]
-    {
-        let mut score = 0;
-        for &b in text.iter().filter(|b| **b >= 0x80) {
-            let ch = decode_byte(c, b);
-            if "čćšžđČĆŠŽĐ".contains(ch)
-                || ('а'..='я').contains(&ch)
-                || ('А'..='Я').contains(&ch)
-                || "ђјљњћџЂЈЉЊЋЏ".contains(ch)
-            {
-                score += 1;
+    match ch {
+        'č' | 'ć' | 'š' | 'ž' | 'đ' => 10,
+        'Č' | 'Ć' | 'Š' | 'Ž' | 'Đ' if before.is_lowercase() => -8,
+        'Č' | 'Ć' | 'Š' | 'Ž' | 'Đ' => 8,
+        'á' | 'é' | 'í' | 'ó' | 'ö' | 'ü' | 'ä' | 'ř' | 'ě' | 'ł' | 'ő' | 'ű' => 1,
+        '„' | '“' | '”' | '’' | '‘' | '–' | '—' | '…' | '«' | '»' | '°' | '€' | '§' | '\u{A0}' => {
+            // Quotes and dashes stand beside a word, not inside it.
+            if letter(before) && letter(after) {
+                -3
+            } else {
+                4
             }
         }
-        if score > best.0 {
-            best = (score, c);
+        // Frames of a DOS table go together.
+        '\u{2500}'..='\u{25FF}' if !letter(before) && !letter(after) => 2,
+        '\u{2500}'..='\u{25FF}' => -10,
+        '\u{80}'..='\u{9F}' | '\u{FFFD}' => -12,
+        _ if letter(ch) => -3,
+        _ if letter(before) && letter(after) => -6,
+        _ => -1,
+    }
+}
+
+/// A set and how sure it is, 0 to 100.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Guess {
+    pub set: Charset,
+    pub sure: u8,
+}
+
+/// How well a text reads in a set, and its bytes past ASCII.
+fn reads(c: Charset, text: &[u8]) -> (i32, i32) {
+    let (mut score, mut n, mut before) = (0, 0, ' ');
+    for (i, &b) in text.iter().enumerate() {
+        let ch = decode_byte(c, b);
+        if b >= 0x80 {
+            let after = text.get(i + 1).map_or(' ', |&b| decode_byte(c, b));
+            score += fits(ch, before, after);
+            n += 1;
+        }
+        before = ch;
+    }
+    (score, n)
+}
+
+/// The name of a file in an old ZIP as UTF-8 into `out`: Windows and DOS
+/// packed names in the DOS set, so CP852 comes first when it reads well.
+pub fn zip_name<'a>(raw: &[u8], out: &'a mut [u8]) -> Option<&'a str> {
+    let set = if core::str::from_utf8(raw).is_ok() {
+        Charset::Utf8
+    } else {
+        let (score, n) = reads(Charset::Cp852, raw);
+        if score >= 7 * n {
+            Charset::Cp852
+        } else {
+            guess(raw)?
+        }
+    };
+    let d = convert(set, Charset::Utf8, raw, out);
+    if d.cut {
+        return None;
+    }
+    core::str::from_utf8(&out[..d.written]).ok()
+}
+
+/// The sets a text may be in, the best first (step 1578). None for plain
+/// ASCII; UTF-8 only when it reads as UTF-8.
+pub fn rank(text: &[u8]) -> [Option<Guess>; 3] {
+    let one = |set, sure| [Some(Guess { set, sure }), None, None];
+    if text.iter().all(|b| *b < 0x80) {
+        let (mut yu, mut foreign) = (0, 0);
+        for w in text.windows(3) {
+            let sign = |b: u8| YU.iter().any(|(k, _)| *k == b);
+            let inside = |b: u8| b.is_ascii_alphabetic() || sign(b);
+            if inside(w[0]) && inside(w[2]) && sign(w[1]) {
+                yu += 1;
+            }
+            // Serbian Latin has no q, w and x; in the Cyrillic set they
+            // are љ, њ, џ.
+            if w.iter().any(|b| matches!(b | 0x20, b'q' | b'w' | b'x')) {
+                foreign += 1;
+            }
+        }
+        if yu == 0 {
+            return [None; 3];
+        }
+        let (a, b) = (Charset::Yuscii, Charset::YusciiCyr);
+        let (a, b) = if foreign > 0 { (b, a) } else { (a, b) };
+        let sure = (50 + 10 * yu).min(90) as u8;
+        return [Some(Guess { set: a, sure }), Some(Guess { set: b, sure: 100 - sure }), None];
+    }
+    // A text cut in the middle of a letter is still UTF-8.
+    match core::str::from_utf8(text) {
+        Ok(_) => return one(Charset::Utf8, 100),
+        Err(e) if e.error_len().is_none() && text[..e.valid_up_to()].iter().any(|b| *b >= 0x80) => {
+            return one(Charset::Utf8, 95);
+        }
+        _ => {}
+    }
+    let mut all = [(i32::MIN, Charset::Utf8); 8];
+    let sets = SETS.iter().filter(|c| table(**c).is_some() && **c != Charset::Cp1252);
+    let mut seen = 1;
+    for (slot, &c) in all.iter_mut().zip(sets) {
+        let (score, n) = reads(c, text);
+        (*slot, seen) = ((score, c), n.max(1));
+    }
+    // Equal ones stay in the order of `SETS`: Windows before the others.
+    all.sort_unstable_by_key(|x| (core::cmp::Reverse(x.0), SETS.iter().position(|c| *c == x.1)));
+    let share = |s: i32| (s.saturating_mul(10) / seen).clamp(0, 100);
+    // A set that reads every letter the same casts no doubt.
+    let same = |c: Charset| text.iter().all(|&b| decode_byte(c, b) == decode_byte(all[0].1, b));
+    let rival = all[1..].iter().find(|x| !same(x.1)).map_or(0, |x| share(x.0));
+    let gap = share(all[0].0) - rival;
+    core::array::from_fn(|k| {
+        let own = share(all[k].0);
+        // Two that read alike share the doubt.
+        let sure = if k == 0 { own.min(55 + gap) } else { own.min(50) - gap.max(0) / 2 };
+        Some(Guess { set: all[k].1, sure: sure.clamp(1, 99) as u8 })
+    })
+}
+
+/// The best guess at a text's set (`rank`).
+pub fn guess(text: &[u8]) -> Option<Charset> {
+    rank(text)[0].map(|g| g.set)
+}
+
+/// Text that is UTF-8 but was read wrongly once: `Å¡` for š, `Ð‰` for Љ, `è`
+/// for č (step 1578). Writes it as it should be; None when it is right.
+pub fn mend(text: &[u8], out: &mut [u8]) -> Option<usize> {
+    let words = core::str::from_utf8(text).ok()?;
+    if words.is_ascii() {
+        return None;
+    }
+    // UTF-8 taken for a Windows set and written as UTF-8 again: every
+    // character is one byte of the first UTF-8.
+    for via in [Charset::Cp1252, Charset::Cp1250, Charset::Cp1251] {
+        let mut n = 0;
+        let mut good = true;
+        for ch in words.chars() {
+            // A place the set leaves empty came through as its number.
+            let b = encode_char(via, ch).or(((ch as u32) < 0x100).then_some(ch as u32 as u8));
+            match (b, out.get_mut(n)) {
+                (Some(b), Some(o)) => (*o, n) = (b, n + 1),
+                _ => {
+                    good = false;
+                    break;
+                }
+            }
+        }
+        if good && !out[..n].is_ascii() && core::str::from_utf8(&out[..n]).is_ok() {
+            return Some(n);
         }
     }
-    Some(best.1)
+    // CP1250 or ISO-8859-2 taken for West European: è, æ and the like, two
+    // kinds of them at least, and none of the right ones.
+    const WEST: [(char, char); 10] = [
+        ('è', 'č'),
+        ('æ', 'ć'),
+        ('ð', 'đ'),
+        ('¹', 'š'),
+        ('¾', 'ž'),
+        ('È', 'Č'),
+        ('Æ', 'Ć'),
+        ('Ð', 'Đ'),
+        ('©', 'Š'),
+        ('®', 'Ž'),
+    ];
+    let mut kinds = 0u32;
+    let mut before = ' ';
+    let mut chars = words.chars().peekable();
+    while let Some(ch) = chars.next() {
+        if "čćđČĆĐ".contains(ch) {
+            return None;
+        }
+        let next = chars.peek().copied().unwrap_or(' ');
+        if let Some(k) = WEST.iter().position(|w| w.0 == ch) {
+            if before.is_alphabetic() || next.is_alphabetic() {
+                kinds |= 1 << (k % 5);
+            }
+        }
+        before = ch;
+    }
+    if kinds.count_ones() < 2 {
+        return None;
+    }
+    let mut n = 0;
+    for ch in words.chars() {
+        let ch = WEST.iter().find(|w| w.0 == ch).map_or(ch, |w| w.1);
+        ch.encode_utf8(out.get_mut(n..n + ch.len_utf8())?);
+        n += ch.len_utf8();
+    }
+    Some(n)
+}
+
+/// Any old text as right UTF-8, for every import: None when it is right
+/// already. The set is what it was (UTF-8: read wrongly once).
+pub fn to_utf8(text: &[u8], out: &mut [u8]) -> Option<(usize, Guess)> {
+    let g = rank(text)[0]?;
+    if g.set == Charset::Utf8 {
+        return mend(text, out).map(|n| (n, g));
+    }
+    let d = convert(g.set, Charset::Utf8, text, out);
+    (!d.cut).then_some((d.written, g))
 }
 
 /// cp1250 bytes 0x80 to 0xFF (generated from Python's codec tables).
@@ -305,6 +567,48 @@ const CP855: [u16; 128] = [
     0x25A0, 0x00A0,
 ];
 
+/// mac_latin2 bytes 0x80 to 0xFF (generated from Python's codec tables).
+const MACCE: [u16; 128] = [
+    0x00C4, 0x0100, 0x0101, 0x00C9, 0x0104, 0x00D6, 0x00DC, 0x00E1, 0x0105, 0x010C, 0x00E4, 0x010D, 0x0106, 0x0107,
+    0x00E9, 0x0179, 0x017A, 0x010E, 0x00ED, 0x010F, 0x0112, 0x0113, 0x0116, 0x00F3, 0x0117, 0x00F4, 0x00F6, 0x00F5,
+    0x00FA, 0x011A, 0x011B, 0x00FC, 0x2020, 0x00B0, 0x0118, 0x00A3, 0x00A7, 0x2022, 0x00B6, 0x00DF, 0x00AE, 0x00A9,
+    0x2122, 0x0119, 0x00A8, 0x2260, 0x0123, 0x012E, 0x012F, 0x012A, 0x2264, 0x2265, 0x012B, 0x0136, 0x2202, 0x2211,
+    0x0142, 0x013B, 0x013C, 0x013D, 0x013E, 0x0139, 0x013A, 0x0145, 0x0146, 0x0143, 0x00AC, 0x221A, 0x0144, 0x0147,
+    0x2206, 0x00AB, 0x00BB, 0x2026, 0x00A0, 0x0148, 0x0150, 0x00D5, 0x0151, 0x014C, 0x2013, 0x2014, 0x201C, 0x201D,
+    0x2018, 0x2019, 0x00F7, 0x25CA, 0x014D, 0x0154, 0x0155, 0x0158, 0x2039, 0x203A, 0x0159, 0x0156, 0x0157, 0x0160,
+    0x201A, 0x201E, 0x0161, 0x015A, 0x015B, 0x00C1, 0x0164, 0x0165, 0x00CD, 0x017D, 0x017E, 0x016A, 0x00D3, 0x00D4,
+    0x016B, 0x016E, 0x00DA, 0x016F, 0x0170, 0x0171, 0x0172, 0x0173, 0x00DD, 0x00FD, 0x0137, 0x017B, 0x0141, 0x017C,
+    0x0122, 0x02C7,
+];
+
+/// mac_cyrillic bytes 0x80 to 0xFF (generated from Python's codec tables).
+const MACCYR: [u16; 128] = [
+    0x0410, 0x0411, 0x0412, 0x0413, 0x0414, 0x0415, 0x0416, 0x0417, 0x0418, 0x0419, 0x041A, 0x041B, 0x041C, 0x041D,
+    0x041E, 0x041F, 0x0420, 0x0421, 0x0422, 0x0423, 0x0424, 0x0425, 0x0426, 0x0427, 0x0428, 0x0429, 0x042A, 0x042B,
+    0x042C, 0x042D, 0x042E, 0x042F, 0x2020, 0x00B0, 0x0490, 0x00A3, 0x00A7, 0x2022, 0x00B6, 0x0406, 0x00AE, 0x00A9,
+    0x2122, 0x0402, 0x0452, 0x2260, 0x0403, 0x0453, 0x221E, 0x00B1, 0x2264, 0x2265, 0x0456, 0x00B5, 0x0491, 0x0408,
+    0x0404, 0x0454, 0x0407, 0x0457, 0x0409, 0x0459, 0x040A, 0x045A, 0x0458, 0x0405, 0x00AC, 0x221A, 0x0192, 0x2248,
+    0x2206, 0x00AB, 0x00BB, 0x2026, 0x00A0, 0x040B, 0x045B, 0x040C, 0x045C, 0x0455, 0x2013, 0x2014, 0x201C, 0x201D,
+    0x2018, 0x2019, 0x00F7, 0x201E, 0x040E, 0x045E, 0x040F, 0x045F, 0x2116, 0x0401, 0x0451, 0x044F, 0x0430, 0x0431,
+    0x0432, 0x0433, 0x0434, 0x0435, 0x0436, 0x0437, 0x0438, 0x0439, 0x043A, 0x043B, 0x043C, 0x043D, 0x043E, 0x043F,
+    0x0440, 0x0441, 0x0442, 0x0443, 0x0444, 0x0445, 0x0446, 0x0447, 0x0448, 0x0449, 0x044A, 0x044B, 0x044C, 0x044D,
+    0x044E, 0x20AC,
+];
+
+/// cp1252 bytes 0x80 to 0xFF (generated from Python's codec tables).
+const CP1252: [u16; 128] = [
+    0x20AC, 0x0081, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021, 0x02C6, 0x2030, 0x0160, 0x2039, 0x0152, 0x008D,
+    0x017D, 0x008F, 0x0090, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x02DC, 0x2122, 0x0161, 0x203A,
+    0x0153, 0x009D, 0x017E, 0x0178, 0x00A0, 0x00A1, 0x00A2, 0x00A3, 0x00A4, 0x00A5, 0x00A6, 0x00A7, 0x00A8, 0x00A9,
+    0x00AA, 0x00AB, 0x00AC, 0x00AD, 0x00AE, 0x00AF, 0x00B0, 0x00B1, 0x00B2, 0x00B3, 0x00B4, 0x00B5, 0x00B6, 0x00B7,
+    0x00B8, 0x00B9, 0x00BA, 0x00BB, 0x00BC, 0x00BD, 0x00BE, 0x00BF, 0x00C0, 0x00C1, 0x00C2, 0x00C3, 0x00C4, 0x00C5,
+    0x00C6, 0x00C7, 0x00C8, 0x00C9, 0x00CA, 0x00CB, 0x00CC, 0x00CD, 0x00CE, 0x00CF, 0x00D0, 0x00D1, 0x00D2, 0x00D3,
+    0x00D4, 0x00D5, 0x00D6, 0x00D7, 0x00D8, 0x00D9, 0x00DA, 0x00DB, 0x00DC, 0x00DD, 0x00DE, 0x00DF, 0x00E0, 0x00E1,
+    0x00E2, 0x00E3, 0x00E4, 0x00E5, 0x00E6, 0x00E7, 0x00E8, 0x00E9, 0x00EA, 0x00EB, 0x00EC, 0x00ED, 0x00EE, 0x00EF,
+    0x00F0, 0x00F1, 0x00F2, 0x00F3, 0x00F4, 0x00F5, 0x00F6, 0x00F7, 0x00F8, 0x00F9, 0x00FA, 0x00FB, 0x00FC, 0x00FD,
+    0x00FE, 0x00FF,
+];
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -344,7 +648,73 @@ mod tests {
         assert_eq!(guess("čaša".as_bytes()), Some(Charset::Utf8));
         assert_eq!(guess(b"^a{a"), Some(Charset::Yuscii));
         assert_eq!(guess(b"plain"), None);
+        // CP1250 and ISO-8859-2 read it the same.
+        assert!(rank(b"Gde je moja ku\xE6a?")[0].is_some_and(|g| g.sure >= 60));
+        assert_eq!(guess(b"qubav i wegova ku}a"), Some(Charset::YusciiCyr));
         assert_eq!(by_name("Windows_1250"), Some(Charset::Cp1250));
+    }
+
+    /// Every set, on ordinary sentences.
+    #[test]
+    fn guesses_every_set() {
+        extern crate std;
+        let latin = "Đorđe je rođen u Čačku; šta će žaba u čaši? Živeo Šabac, šećer i kuća.";
+        let mac = "Šta će žaba u čaši? Živeo Šabac, šećer i kuća.";
+        let cyr = "Ђорђе је рођен у Чачку; шта ће жаба у чаши? Живео Шабац, шећер и кућа. Њива, џак и Љиг.";
+        let short = ["Kuća", "Škola", "čaša", "Ljubičica i žaba", "Pesma o đaku"];
+        use Charset::*;
+        let mut out = [0u8; 400];
+        let all: [(&[&str], &[Charset]); 5] = [
+            (&[latin], &[Cp1250, Iso8859_2, Cp852, Yuscii]),
+            (&[cyr], &[Cp1251, Iso8859_5, Cp855, MacCyr, YusciiCyr]),
+            (&[mac], &[MacCe]),
+            (&short, &[Cp1250]),
+            // One capital alone reads as another letter elsewhere (Š as ć).
+            (&["Kuća", "čaša", "Ljubičica i žaba", "Pesma o đaku"], &[Cp852]),
+        ];
+        for (texts, sets) in all {
+            for t in texts {
+                for &c in sets {
+                    let d = convert(Utf8, c, t.as_bytes(), &mut out);
+                    let raw = out[..d.written].to_vec();
+                    let (n, _) = to_utf8(&raw, &mut out).unwrap();
+                    assert_eq!(core::str::from_utf8(&out[..n]), Ok(*t), "{c:?} {:?}", rank(&raw));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn names_in_old_zips() {
+        let mut raw = [0u8; 60];
+        for (name, set) in [
+            ("Škola/čas 1.txt", Charset::Cp852),
+            ("Žurka.jpg", Charset::Cp852),
+            ("Ћирилица/шта.txt", Charset::Cp855),
+            ("Љубав.txt", Charset::Cp1251),
+            ("Kuća.txt", Charset::Utf8),
+        ] {
+            let d = convert(Charset::Utf8, set, name.as_bytes(), &mut raw);
+            assert_eq!(zip_name(&raw[..d.written], &mut [0u8; 90]), Some(name), "{set:?}");
+        }
+    }
+
+    #[test]
+    fn mends_what_was_read_wrongly() {
+        let mut out = [0u8; 200];
+        for (bad, good) in [
+            ("Å¡ta Ä‡e Å¾aba", "šta će žaba"),
+            ("Ĺˇta Ä‡e Ĺľaba", "šta će žaba"),
+            ("Ð‰ÑƒÐ±Ð°Ð² Ñ’Ð°Ðº", "Љубав ђак"),
+            ("Kuæa i è¹æ", "Kuća i čšć"),
+        ] {
+            let n = mend(bad.as_bytes(), &mut out).unwrap_or(0);
+            assert_eq!(core::str::from_utf8(&out[..n]), Ok(good));
+        }
+        for right in ["Kuća i žaba", "Très bien, voilà", "Љубав", "© 2026 Neo", "smørrebrød på æbler", "50 m²"]
+        {
+            assert_eq!(mend(right.as_bytes(), &mut out), None, "{right}");
+        }
     }
 
     #[test]
@@ -385,7 +755,7 @@ mod tests {
             let (from, to) = (sets[next() as usize % 8], sets[next() as usize % 8]);
             let d = convert(from, to, &input[..n], &mut out[..(next() % 300) as usize]);
             assert!(d.read <= n);
-            let _ = guess(&input[..n]);
+            let _ = to_utf8(&input[..n], &mut out);
         }
     }
 }

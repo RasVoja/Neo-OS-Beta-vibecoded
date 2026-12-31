@@ -4678,10 +4678,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             // Steps 245 to 247: assigns (the menu had ASSIGN twice).
             MAct::X(&MAct::Dos("assign", ("Dodele i fascikle (ASSIGN)", "Assigns and folders (ASSIGN)"))),
             MAct::X(&MAct::Dos("filenote list", ("Beleške fajlova (FILENOTE)", "File notes (FILENOTE)"))),
-            MAct::X(&MAct::Dos(
-                "charsetconvert list",
-                ("Kodne strane (CHARSETCONVERT)", "Code pages (CHARSETCONVERT)"),
-            )),
+            MAct::X(&MAct::Dos("charset", ("Kodne strane (CHARSETCONVERT)", "Code pages (CHARSETCONVERT)"))),
             MAct::X(&MAct::Dos("events", ("Skripte događaja (EVENTS)", "Event scripts (EVENTS)"))),
         ],
     ),
@@ -5457,9 +5454,9 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 21] = [
-    "Snaps", "Catcher", "NeoMusic", "Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci", "Icons", "Ikone",
-    "Lessons", "Lekcije", "Room", "Soba", "Colour", "Boja", "Tuning", "Merenje", "Hands", "Ruke",
+const SELF_HELP: [&str; 22] = [
+    "Charset", "Snaps", "Catcher", "NeoMusic", "Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci", "Icons",
+    "Ikone", "Lessons", "Lekcije", "Room", "Soba", "Colour", "Boja", "Tuning", "Merenje", "Hands", "Ruke",
 ];
 
 /// Where a dragged window `ww` wide may go: its title bar stays on the
