@@ -66,6 +66,7 @@ const TRB_LINK: u32 = 6;
 pub const TRB_NOOP_CMD: u32 = 23;
 pub const TRB_COMMAND_DONE: u32 = 33;
 const LINK_TOGGLE: u32 = 1 << 1;
+const CHAIN: u32 = 1 << 4;
 pub const COMPLETION_SUCCESS: u32 = 1;
 
 /// TRBs in each ring (one page of 16-byte TRBs).
@@ -122,11 +123,13 @@ impl ProducerRing {
         unsafe { write_volatile(at as *mut Trb, trb) };
         self.index += 1;
         if self.index == RING - 1 {
-            // Hand the link TRB over with the current cycle, then wrap.
+            // Hand the link TRB over with the current cycle, then wrap. In
+            // the middle of a transfer it carries the chain bit too (xHCI
+            // 4.11.5.1).
             let link = (self.base + 16 * (RING as u64 - 1)) as *mut Trb;
             unsafe {
                 let mut l = read_volatile(link);
-                l.control = (l.control & !1) | self.cycle;
+                l.control = (l.control & !(1 | CHAIN)) | self.cycle | trb.control & CHAIN;
                 write_volatile(link, l);
             }
             self.index = 0;
@@ -219,11 +222,16 @@ impl Controller {
     /// The next event, if the controller has written one.
     pub fn next_event(&mut self) -> Option<Trb> {
         let at = self.events + 16 * self.event_index as u64;
-        let trb = unsafe { read_volatile(at as *const Trb) };
-        if trb.control & 1 != self.event_cycle {
+        // The cycle bit first, the rest after it: an event read whole could
+        // be half the old one (its address) and half the new one when the
+        // controller writes it at that moment, and the transfer it told
+        // about would then be waited for until the time ran out.
+        let control = unsafe { read_volatile((at + 12) as *const u32) };
+        if control & 1 != self.event_cycle {
             return None;
         }
         fence(Ordering::SeqCst);
+        let trb = unsafe { read_volatile(at as *const Trb) };
         self.event_index += 1;
         if self.event_index == RING {
             self.event_index = 0;

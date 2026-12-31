@@ -4463,6 +4463,7 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - The Drawer draws `.docx`, `.odt` and `.doc` as pages, and shows the chosen file's whole name at the bottom.
 - Tried in QEMU: a FAT32 stick with Serbian names, a long name, a damaged and an old document; OVMF opens its setup after `RESTART BIOS`. Not tried on a real PC (REAL-PC-TEST 4gg).
 - Arena 22 wishes from the same test are steps 1639 to 1646 (PR 412, 10 pm of it in 1.0).
+- USB: an event from the controller could be read half old and half new when it was written at that very moment, and the transfer was then waited for 20 seconds (*the stick did not answer*); seen once in an automatic test, found in the machine code. The driver now looks at the mark first and reads the rest after it. The link between two laps of a ring also carries the chain bit, as xHCI asks.
 - About 40 hours; **337.0 pm of 5 350, 6.30 %**.
 
 ## Round 106 of 31 December 2026: Bluetooth headphones and files from a telephone (628, first part)
