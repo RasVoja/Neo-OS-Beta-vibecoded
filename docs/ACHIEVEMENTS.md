@@ -256,6 +256,23 @@ Together **12 pm**: 1630 to 1633 in 1.0 (**6 pm**), 1636 in 1.1 (**1 pm**) and 1
 
 **End user:** the game looks and plays like the model, with the mouse or the keys, whichever is easier. **Customization:** mouse speed and direction, the three control choices, sound on speakers or headphones. **Serbian angle:** the Sava and Kalemegdan at sunset seen from the cockpit, droids with Serbian names (*Bumbar*, *Stršljen*, *Oklopnik*).
 
+### 11.3 Arena 22 grows: droids, weapons, destruction, physics, upgrades, sound (31 December 2026, steps 1639 to 1646, planned)
+
+The owner: *"Upiši sve"* (write it all in). Documentation only; the full table with end-user and customization lines is in [ROADMAP-1.0.md](ROADMAP-1.0.md), section *Arena 22: more droids and weapons*.
+
+| Step | What | DOS / GUI / BASIC | Version | Size |
+| --- | --- | --- | --- | --- |
+| 1639 | Four more droids: *Wasp* (swarm), *Tortoise* (shield in front), *Mole* (under the floor), *Spider* (walls, mines); one new kind each round | `ARENA22 DROIDS`; Prefs › Games › Arena 22 › Droids; BASIC the same | 1.0 | 2 pm |
+| 1640 | Five weapons (Gun, Wave, Scatter, Homing rockets, Beam), one new each round; keys 1 to 5 and the mouse wheel | `ARENA22 WEAPON`; Prefs › Games › Arena 22 › Weapons | 1.0 | 2 pm |
+| 1641 | Walls, pillars and windows break; what is broken stays for the round; *Destruction Off / Some / All* | Prefs › Games › Arena 22; `ARENA22 SIM` gives the same result | 1.0 | 2 pm |
+| 1642 | More of our own physics: weight and sliding, blast falloff and chains, wrecks as cover, splash in the Sava | Prefs › Games › Physics | 1.0 | 1.5 pm |
+| 1643 | 1.2 physics beyond Rapier: water, wind, cloth, soft parts, craters | Advanced Prefs; `ARENA22 BENCH` | 1.2 | 2 pm |
+| 1644 | Upgrade screen waits for you, one of three cards from twelve, a try-out of the new weapon, one *Draw again* per day | `ARENA22 UPGRADE`; keys 1 / 2 / 3, mouse | 1.0 | 1 pm |
+| 1645 | Own sound for every droid and weapon, placed in 3D, *Sound on screen* for those who do not hear, volume per group | `GAMESOUND` groups; Prefs › Games › Sound | 1.0 | 1.5 pm |
+| 1646 | Arena workshop: your own rounds as a small text file, shared through Talk | `ARENA22 LOAD`; BASIC the same | 1.1 | 1.5 pm |
+
+Together **13.5 pm**: 1.0 = 10, 1.1 = 1.5, 1.2 = 2. Order: 1644 and 1645 first, then 1639 with 1640, then 1641 with 1642.
+
 ## Inspired by
 
 Balloon Help (Apple, System 7, 1991); the SCUMM object name line (LucasArts, 1987); Xbox 360 achievements and gamerscore (Microsoft, 2005); PlayStation trophies with bronze, silver, gold and platinum (Sony, PS3, 2008); Steam achievements and the profile showcase (Valve, 2007 and later); RetroAchievements (community, PC emulators, 2012); Game Center (Apple, iOS, 2010); Activision patches for high scores (Atari 2600, early 1980s, *to be checked*); Trex Warrior: 22nd Century Gladiator (Thalion, Amiga and Atari ST, 1991). **Warning examples, not copied:** daily streaks that make you feel guilty, loot boxes and paid unlocks.

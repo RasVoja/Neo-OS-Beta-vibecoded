@@ -256,6 +256,23 @@ Ukupno **12 č-m**: 1630 do 1633 u 1.0 (**6 č-m**), 1636 u 1.1 (**1 č-m**) i 1
 
 **Krajnji korisnik:** igra izgleda i igra se kao uzor, mišem ili tasterima, kako je lakše. **Prilagođavanje:** brzina i smer miša, tri izbora upravljanja, zvuk na zvučnicima ili slušalicama. **Srpski ugao:** Sava i Kalemegdan u zalasku viđeni iz kabine, droidi sa srpskim imenima (*Bumbar*, *Stršljen*, *Oklopnik*).
 
+### 11.3 Arena 22 raste: droidi, oružja, rušenje, fizika, nadogradnje, zvuk (31. decembar 2026, koraci 1639 do 1646, planirano)
+
+Vlasnik: *„Upiši sve“*. Samo dokumentacija; puna tabela sa redovima za krajnjeg korisnika i prilagođavanje je u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), odeljak *Arena 22: više droida i oružja*.
+
+| Korak | Šta | DOS / GUI / BASIC | Verzija | Veličina |
+| --- | --- | --- | --- | --- |
+| 1639 | Još četiri droida: *Osa* (roj), *Kornjača* (štit spreda), *Krtica* (ispod poda), *Pauk* (zidovi, mine); jedna nova vrsta svake runde | `ARENA22 DROIDI`; Podešavanja › Igre › Arena 22 › Droidi; BASIC isto | 1.0 | 2 č-m |
+| 1640 | Pet oružja (Top, Talas, Sačmara, Navođene rakete, Zrak), jedno novo svake runde; tasteri 1 do 5 i točkić miša | `ARENA22 ORUZJE`; Podešavanja › Igre › Arena 22 › Oružja | 1.0 | 2 č-m |
+| 1641 | Ruše se zidovi, stubovi i prozori; srušeno ostaje do kraja runde; *Rušenje Isključeno / Malo / Sve* | Podešavanja › Igre › Arena 22; `ARENA22 SIM` daje isti ishod | 1.0 | 2 č-m |
+| 1642 | Više našeg proračuna fizike: težina i proklizavanje, eksplozija koja slabi sa daljinom i lanci, olupine kao zaklon, pljusak u Savi | Podešavanja › Igre › Fizika | 1.0 | 1,5 č-m |
+| 1643 | Fizika u 1.2 posle Rapier-a: voda, vetar, tkanina, meki delovi, krateri | Napredna podešavanja; `ARENA22 BENCH` | 1.2 | 2 č-m |
+| 1644 | Ekran nadogradnje čeka tebe, jedna od tri kartice iz dvanaest, proba novog oružja, jedno *Izvuci ponovo* po danu | `ARENA22 NADOGRADNJA`; tasteri 1 / 2 / 3, miš | 1.0 | 1 č-m |
+| 1645 | Svoj zvuk za svakog droida i svako oružje, u prostoru, *Zvuk na ekranu* za one koji ne čuju, jačina po grupi | grupe u `ZVUKIGRE`; Podešavanja › Igre › Zvuk | 1.0 | 1,5 č-m |
+| 1646 | Radionica arene: tvoje runde kao mali tekst fajl, deljenje preko Razgovora | `ARENA22 UCITAJ`; BASIC isto | 1.1 | 1,5 č-m |
+
+Ukupno **13,5 č-m**: 1.0 = 10, 1.1 = 1,5, 1.2 = 2. Redosled: prvo 1644 i 1645, pa 1639 sa 1640, pa 1641 sa 1642.
+
 ## Inspirisano
 
 Balloon Help (Apple, System 7, 1991); SCUMM linija sa imenom predmeta (LucasArts, 1987); Xbox 360 dostignuća i gamerscore (Microsoft, 2005); PlayStation trofeji sa bronzom, srebrom, zlatom i platinom (Sony, PS3, 2008); Steam dostignuća i izlog na profilu (Valve, 2007 i kasnije); RetroAchievements (zajednica, PC emulatori, 2012); Game Center (Apple, iOS, 2010); Activision zakrpe za rekorde (Atari 2600, rane 1980-e, *treba proveriti*); Trex Warrior: 22nd Century Gladiator (Thalion, Amiga i Atari ST, 1991). **Primeri upozorenja, ne kopiramo:** dnevni nizovi koji teraju na osećaj krivice, kutije sa iznenađenjem i plaćena otključavanja.
