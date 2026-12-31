@@ -1560,7 +1560,7 @@ expect "^Notification sent: Zdravo"
 # AmigaOS-like layout, the start scripts, the Secure Boot chain, tasks with
 # BREAK, PAUSE and RESUME, the Caretaker and the sensors (a made-up sensor:
 # QEMU has none), the Drawer and datatypes, iconify, KEYS FROM.
-input='assign\rtype boot:s/startup-sequence\rstartup\rsecureboot\rrun hello-window &\rpause 7\rtasks\rresume 7\rbreak 7\rbreak 6\rsensors\rcaretaker\rdatatype BOOT:s/startup-sequence\rdrawer boot:\rdrawer close\riconify back\rkeys from amiga\rtour from ql\rendcli\r'
+input='assign\rtype boot:s/startup-sequence\rstartup\rsecureboot\rrun hello-window &\rpause 8\rtasks\rresume 8\rbreak 8\rbreak 7\rsensors\rcaretaker\rdatatype BOOT:s/startup-sequence\rdrawer boot:\rdrawer close\riconify back\rkeys from amiga\rtour from ql\rendcli\r'
 boot "neo.shell neo.temptest"
 input=""
 [ "$status" -eq 33 ] || fail "layout and tasks: exit status $status, expected 33"
@@ -1571,12 +1571,12 @@ expect "^; S:Startup-Sequence, the system's start script (step 656)."
 expect "^  1 BOOT:s/startup-sequence   ran"
 expect "^Secure Boot: not used (started by GRUB, the normal stick)."
 expect "^  yes  5 Fortress checks every file of BOOT: against SYSTEM.sha256"
-expect "^\\[Task 7\\] hello-window (runs in the background"
-expect "^Task 7 (hello-window) is paused."
-expect "^   7  hello-window   paused    program"
-expect "^Task 7 (hello-window) runs again."
-expect "^BREAK sent to task 7 (hello-window)"
-expect "^Task 6 (neodos) keeps the system going"
+expect "^\\[Task 8\\] hello-window (runs in the background"
+expect "^Task 8 (hello-window) is paused."
+expect "^   8  hello-window   paused    program"
+expect "^Task 8 (hello-window) runs again."
+expect "^BREAK sent to task 8 (hello-window)"
+expect "^Task 7 (neodos) keeps the system going"
 # The line may land after another one without a line break (two tasks write at once).
 expect "Program hello-window ended by BREAK."
 expect "^Processor: 52.5 °C (made up for the test (neo.temptest)), limit 95.0 °C"
@@ -3695,6 +3695,86 @@ expect "^Easier to read: 1/5"
 python3 scripts/contrast-check.py "$shots"/*.ppm || fail "a program is under 7 to 1 in high contrast"
 rm -r "$shots"
 
+# Steps 1505 to 1508 (round 102): keys and the mouse for every hand, colours
+# for the eye, the readable font, the on-screen keyboard.
+fresh_disk
+input='access slow 300\raccess bounce 200\raccess mousekeys on\raccess slow off\raccess bounce off\raccess mousekeys off\rkeyrepeat 500 20\rmouse speed 7\rmouse left on\rmouse double 700\rmouse\rmouse reset\rendcli\r'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "keys and mouse: exit status $status, expected 33"
+expect "^  A key counts after  *300 ms"
+expect "^  A second press left out  *200 ms"
+expect "^  Mouse from the keypad  *on"
+expect "^Saved hands=\"0 0 0 500 20 7 0 1 700 3 0 0\" to ENVARC:"
+expect "^Saved hands=\"0 0 0 500 20 5 0 0 500 3 0 0\" to ENVARC:"
+input='access colours deutan screen\raccess colours same programs\raccess colours pink\raccess font readable\raccess large on\raccess sticky on\raccess focus on\raccess captions on\raccess reader on\raccess large off\rosk dwell 100\rosk dwell 900\rosk top\rosk\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "colours and the board: exit status $status, expected 33"
+expect "^Colours: deutan (green is weaker), the whole screen"
+expect "^Colours: deutan (green is weaker), programs only"
+expect "^ACCESS COLOURS PROTAN|DEUTAN|TRITAN|GREY \[SCREEN|PROGRAMS\] | OFF"
+expect "^Font: Atkinson Hyperlegible"
+expect "^Saved access=\"pointer=1 colours=2 readable\" to ENVARC:"
+expect "^Saved access=\"p=2 st fo ca s=[0-9]* re t=2 la c=2 rf\" to ENVARC:"
+expect "^OSK DWELL 300..5000 | OFF"
+expect "^On-screen keyboard: off, at the top, by resting on a key"
+
+# Step 1508: a word begun and finished with the mouse alone, in Neo DOS.
+fresh_disk
+extra="-monitor unix:$sock,server,nowait"
+home="$(printf '{mouse_move -100 -100}%.0s' 1 2 3 4 5 6 7 8 9)"
+click="{sleep 1}{mouse_button 1}{sleep 0.1}{mouse_button 0}{sleep 1}"
+# To (650, 300), Neo DOS in front; h (388, 458); the first word (146, 354).
+python3 scripts/sendkeys.py "$sock" 4 "osk on\\r{sleep 1}$home{mouse_move 100 100}{mouse_move 100 100}{mouse_move 100 100}{mouse_move 100 0}{mouse_move 100 0}{mouse_move 100 0}{mouse_move 50 0}${click}echo {mouse_move -100 100}{mouse_move -100 58}{mouse_move -62 0}${click}{mouse_move -100 -100}{mouse_move -100 -4}{mouse_move -42 0}${click}\\r{sleep 1}endcli\\r" &
+boot "neo.shell"
+extra=""
+[ "$status" -eq 33 ] || fail "on-screen keyboard: exit status $status, expected 33"
+expect "^he$"
+
+# Steps 1530 and 1531 (round 103): FLAC with a cue sheet, OGG and Opus in the
+# Sound Box, in stereo at their own rates, on HD Audio; what the card got is
+# looked at.
+fresh_disk
+wav=$(mktemp -u).wav
+music=$(mktemp -d)
+mkdir "$music/Music"
+cp user/neo-wave/tests/disc.flac user/neo-wave/tests/tone.ogg user/neo-wave/tests/tone.opus "$music/Music"
+tar --format=ustar --owner=0 --group=0 --numeric-owner -rf "$rwdisk" -C "$music" Music
+rm -r "$music"
+extra="-monitor unix:$sock,server,nowait -audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0"
+python3 scripts/sendkeys.py "$sock" 4 "soundbox quality save\\r{sleep 1}soundbox quality full\\r{sleep 1}open dh0:Music/disc.flac\\r{sleep 8}{sendkey esc}{sleep 1}soundbox dh0:music/none.opus\\r{sleep 1}endcli\\r" &
+boot "neo.shell"
+extra=""
+[ "$status" -eq 33 ] || fail "FLAC, OGG and Opus: exit status $status, expected 33"
+expect "^Hi Fi Sound Box: [Dd][Hh]0:Music/ (4 tracks)."
+expect "^There is no file dh0:music/none.opus"
+python3 - "$wav" <<'PY' || fail "FLAC, OGG and Opus did not sound as they should"
+import math, struct, sys, wave
+w = wave.open(sys.argv[1])
+rate, ch = w.getframerate(), w.getnchannels()
+b = w.readframes(w.getnframes())
+s = struct.unpack("<%dh" % (len(b) // 2), b)
+step = rate // 10
+def tone(at, side, hz):
+    x = y = 0.0
+    for i in range(0, step, 2):
+        v, a = s[(at + i) * ch + side], 2 * math.pi * hz * i / rate
+        x += v * math.cos(a); y += v * math.sin(a)
+    return 4 * math.hypot(x, y) / step
+found = {}
+for at in range(0, len(s) // ch - step, step):
+    if max(map(abs, s[at * ch:(at + step) * ch:7])) < 2000:
+        continue
+    left = max((440, 660, 880, 1320), key=lambda h: tone(at, 0, h))
+    right = max((440, 660, 880, 1320), key=lambda h: tone(at, 1, h))
+    found[left, right] = found.get((left, right), 0) + 1
+print(rate, found)
+# Mono FLAC: 440 then 660 on both sides; the other two in stereo, twice.
+ok = all(found.get(k, 0) >= n for k, n in (((440, 440), 3), ((660, 660), 2), ((440, 880), 6), ((660, 1320), 10)))
+sys.exit(not ok)
+PY
+rm -f "$wav"
+
 # Round 6 (steps 274, 218, 215, 689, 691, 898, 899, 900, 578, 579, 263,
 # 260, 264, 265, 759, 761, 577).
 
@@ -4418,7 +4498,7 @@ expect "^NeoFilm · manual"
 # Round 43 (Gramophone Disc mode 310, 311): the window is checked on
 # screenshots; its manual and the command's help here.
 expect "^Hi Fi Sound Box · manual"
-expect "^SOUNDBOX .<folder>.: Hi Fi Sound Box in a window, Disc mode"
+expect "^SOUNDBOX .<folder> | <song>.: Hi Fi Sound Box in a window, Disc mode"
 expect "^NeoFilm · short help (F1)"
 expect "^The Room (2.5D) · manual"
 expect "^The Room (2.5D) · short help (F1)"

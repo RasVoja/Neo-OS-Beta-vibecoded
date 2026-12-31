@@ -61,7 +61,11 @@ mod install;
 mod iostat;
 mod ipc;
 mod irq;
+#[cfg(target_arch = "x86_64")]
+mod keys;
 mod lock;
+#[cfg(target_arch = "x86_64")]
+mod music;
 mod pointer;
 mod process;
 mod program_tests;

@@ -131,15 +131,17 @@ impl Mode {
     fn word(self) -> u16 {
         let mult: u16 = match self.rate {
             192_000 => 3,
-            96_000 => 1,
+            96_000 | 88_200 => 1,
             _ => 0,
         };
+        // Bit 14: the 44.1 kHz family (step 1530).
+        let base: u16 = u16::from(self.rate % 44_100 == 0);
         let bits: u16 = match self.bits {
             24 => 3,
             20 => 2,
             _ => 1,
         };
-        mult << 11 | bits << 4 | 1
+        base << 14 | mult << 11 | bits << 4 | 1
     }
 
     /// Bytes a frame: two 16-bit samples, or two 32-bit containers.
@@ -162,6 +164,15 @@ fn best_mode(pcm: u32, max_rate: usize) -> Mode {
     let bits = [(19, 24), (18, 20), (17, 16)].iter().find(|&&(bit, _)| pcm & 1 << bit != 0).map_or(16, |&(_, b)| b);
     Mode { rate, bits }
 }
+/// Step 1530: the mode for music at `rate` with `bits`: the file's own
+/// when the converters play it, else 48 kHz.
+fn music_mode(pcm: u32, rate: u32, bits: u32) -> Mode {
+    let has = |bit: u32| pcm & 1 << bit != 0;
+    let own = [(5, 44_100), (6, 48_000), (7, 88_200), (8, 96_000)].iter().any(|&(b, r)| r == rate && has(b));
+    let rate = if own { rate as usize } else { 48_000 };
+    Mode { rate, bits: if bits > 16 && has(19) { 24 } else { 16 } }
+}
+
 /// The stream number the output stream and the converter share.
 const STREAM: u32 = 1;
 /// The stream number of a recording (step 889).
@@ -230,6 +241,8 @@ pub struct Hda {
     /// they share), step 331.
     pcm: u32,
     profile: Profile,
+    /// The mode while music plays (step 1530).
+    music: Option<Mode>,
 }
 
 fn reg8(regs: usize, off: usize) -> u8 {
@@ -354,6 +367,7 @@ impl Hda {
             in_ring: 0,
             pcm: u32::MAX,
             profile: Profile::Everyday,
+            music: None,
         };
         hda.start_rings()?;
         // The codecs the controller saw; if it saw none (some boards clear
@@ -1025,27 +1039,54 @@ impl Hda {
         used * 1000 / rate
     }
 
-    /// One frame of the buffer, the same in both ears.
-    fn put_frame(&mut self, i: usize, v: i32) {
+    /// One frame of the buffer, 32 bits a side.
+    fn put_frame(&mut self, i: usize, [l, r]: [i32; 2]) {
+        use neo_sound::stream::{to16, to24};
         // Same layout as `render`; `i` is below the mode's rate.
         unsafe {
             if self.mode().frame_bytes() == 8 {
                 let out = self.buffer as *mut i32;
-                out.add(2 * i).write_volatile(v << 16);
-                out.add(2 * i + 1).write_volatile(v << 16);
+                out.add(2 * i).write_volatile(to24(l));
+                out.add(2 * i + 1).write_volatile(to24(r));
             } else {
                 let out = self.buffer as *mut i16;
-                out.add(2 * i).write_volatile(v as i16);
-                out.add(2 * i + 1).write_volatile(v as i16);
+                out.add(2 * i).write_volatile(to16(l));
+                out.add(2 * i + 1).write_volatile(to16(r));
             }
         }
     }
 
     /// The mode the profile plays in now.
     fn mode(&self) -> Mode {
-        match self.profile {
-            Profile::Everyday => Mode::EVERYDAY,
-            Profile::Studio => best_mode(self.pcm, STUDIO_MAX_RATE),
+        match (self.music, self.profile) {
+            (Some(m), _) => m,
+            (_, Profile::Everyday) => Mode::EVERYDAY,
+            (_, Profile::Studio) => best_mode(self.pcm, STUDIO_MAX_RATE),
+        }
+    }
+
+    /// Step 1530: the converters go to the music's mode, or back. Digital
+    /// ways out (HDMI) stay as they are.
+    fn set_music(&mut self, want: Option<Mode>) {
+        let digital = self.paths.iter().flatten().any(|p| p.kind >= KIND_HDMI);
+        let want = want.filter(|_| !digital);
+        let same = |a: Option<Mode>, b: Option<Mode>| a.map(|m| m.word()) == b.map(|m| m.word());
+        if same(self.music, want) {
+            return;
+        }
+        let old = self.mode().word();
+        self.music = want;
+        let word = self.mode().word();
+        if word == old {
+            return;
+        }
+        if self.has_out() {
+            stop_stream(self.regs, self.out_sd);
+        }
+        BED_RUNS.store(false, Ordering::Relaxed);
+        for p in self.paths.into_iter().flatten() {
+            let dac = p.nodes[p.len - 1] as u32;
+            let _ = self.verb(p.codec, dac, SET_FORMAT, word as u32);
         }
     }
 
@@ -1457,6 +1498,13 @@ pub fn play(tune: Tune) -> String {
     if game_has_sound() {
         return String::from(GAME_FIRST);
     }
+    if SIDE.load(Ordering::Relaxed) == 0 && crate::music::on(false) {
+        let pcm = tune_pcm(tune, CLIP_RATE);
+        if crate::music::over(&pcm) {
+            crate::sched::sleep((pcm.len() * 100 / CLIP_RATE) as u64);
+            return String::from(tune.said());
+        }
+    }
     if PLAYING.swap(true, Ordering::Acquire) {
         return String::from("Sound: busy playing.\n");
     }
@@ -1653,6 +1701,9 @@ pub fn play_moment(clip: alloc::vec::Vec<i16>) -> String {
         return String::from(GAME_FIRST);
     }
     let n = clip.len();
+    if crate::music::over(&clip) {
+        return alloc::format!("Played a moment over the music: {} samples.\n", n);
+    }
     let later = |clip| {
         *MOMENT.lock() = Some((clip, crate::sched::TICKS.load(Ordering::Relaxed) + MOMENT_WAIT));
         alloc::format!("A moment goes with the next piece of music: {} samples.\n", n)
@@ -1762,9 +1813,7 @@ pub fn ambient(line: &str) -> String {
         if want.is_some() {
             #[cfg(target_arch = "x86_64")]
             crate::usbaudio::wake();
-            if !BED_THREAD.swap(true, Ordering::AcqRel) {
-                crate::sched::spawn("ambient", bed_thread);
-            }
+            keep_ring();
         }
     }
     let way = {
@@ -1786,39 +1835,81 @@ pub fn ambient(line: &str) -> String {
     }
 }
 
-/// Keeps a third of a second of the bed ahead in the sound chip's
-/// buffer, which goes round; steps aside for every other sound.
-fn bed_thread() {
+/// Starts the thread that keeps the sound chip's ring filled.
+pub fn keep_ring() {
+    if !BED_THREAD.swap(true, Ordering::AcqRel) {
+        crate::sched::spawn("ambient", ring_thread);
+    }
+}
+
+/// Step 1530: where music goes: `Some(true)` the USB card, `Some(false)`
+/// the sound chip, None nowhere.
+pub fn music_on_usb() -> Option<bool> {
+    let usb = crate::usbaudio::ready();
+    // While a clip plays, the chip is in the player's hands.
+    let chip = PLAYING.load(Ordering::Relaxed) || SOUND.lock().as_ref().is_some_and(|h| h.has_out());
+    if usb && (!chip || crate::usbaudio::wants_usb()) {
+        return Some(true);
+    }
+    chip.then_some(false)
+}
+
+/// Music stopped by its player: the ring goes quiet at once.
+pub fn hush() {
+    if let Some(h) = SOUND.lock().as_mut() {
+        if h.music.is_some() && BED_RUNS.swap(false, Ordering::Relaxed) {
+            stop_stream(h.regs, h.out_sd);
+        }
+    }
+}
+
+/// Keeps a third of a second of the music (step 1530) or the quiet bed
+/// ahead in the sound chip's buffer, which goes round; steps aside for
+/// every other sound.
+fn ring_thread() {
     let mut at = 0usize;
+    // After the last frame of music.
+    let mut tail = 0usize;
     loop {
-        crate::sched::sleep(if BED.lock().is_some() || BED_RUNS.load(Ordering::Relaxed) { 8 } else { 50 });
-        #[cfg(target_arch = "x86_64")]
+        let busy = BED.lock().is_some() || crate::music::on(false) || BED_RUNS.load(Ordering::Relaxed);
+        crate::sched::sleep(if busy { 5 } else { 10 });
+        crate::music::tidy();
         let usb = crate::usbaudio::ready();
-        #[cfg(not(target_arch = "x86_64"))]
-        let usb = false;
         if PLAYING.load(Ordering::Acquire) || STOP_AT.load(Ordering::Relaxed) != 0 || game_has_sound() {
             continue;
         }
+        let music = crate::music::on(false);
         let mut g = SOUND.lock();
         let Some(h) = g.as_mut() else { continue };
         let mut bed = BED.lock();
-        let Some(b) = bed.as_mut().filter(|_| !usb && h.has_out()) else {
+        let bed_here = bed.is_some() && !usb;
+        if !(music || bed_here) || !h.has_out() {
             if BED_RUNS.swap(false, Ordering::Relaxed) {
                 stop_stream(h.regs, h.out_sd);
             }
+            h.set_music(None);
             continue;
-        };
-        let rate = h.mode().rate;
+        }
+        let want =
+            if music { crate::music::MUSIC.lock().as_ref().map(|m| music_mode(h.pcm, m.rate, m.bits)) } else { None };
+        h.set_music(want);
+        let mode = h.mode();
+        let rate = mode.rate;
         let ahead = rate / 3;
         if !BED_RUNS.load(Ordering::Relaxed) {
+            // Nothing to start for yet.
+            if !bed_here && !crate::music::MUSIC.lock().as_ref().is_some_and(|m| m.waits()) {
+                continue;
+            }
             h.render_pcm(&[]);
             if h.start().is_err() {
                 continue;
             }
             BED_RUNS.store(true, Ordering::Relaxed);
             at = rate / 50;
+            tail = at;
         }
-        let read = reg32(h.regs, h.out_sd + SD_LPIB) as usize / h.mode().frame_bytes() % rate;
+        let read = reg32(h.regs, h.out_sd + SD_LPIB) as usize / mode.frame_bytes() % rate;
         // How far ahead the filled part goes; more than the aim by a lot
         // means that the chip has passed it.
         let mut filled = (at + rate - read) % rate;
@@ -1826,9 +1917,31 @@ fn bed_thread() {
             at = (read + rate / 50) % rate;
             filled = rate / 50;
         }
-        for _ in filled..ahead {
-            h.put_frame(at, b.frame(rate as u32) as i32);
+        let mut m = crate::music::MUSIC.lock();
+        let mut m = m.as_mut().filter(|_| music);
+        for k in filled..ahead {
+            // The next piece is on its way: no silence while there is
+            // time (a twentieth of a second).
+            if k > rate / 20 && m.as_ref().is_some_and(|m| m.soon() && !m.waits()) {
+                break;
+            }
+            let f = m.as_mut().and_then(|m| m.frame(rate as u32));
+            if f.is_some() {
+                tail = (at + 1) % rate;
+            }
+            let mut f = f.unwrap_or([0; 2]);
+            if let Some(b) = bed.as_mut().filter(|_| bed_here && !m.as_ref().is_some_and(|m| m.exact)) {
+                let v = (b.frame(rate as u32) as i32) << 16;
+                f = f.map(|s| s.saturating_add(v));
+            }
+            h.put_frame(at, f);
             at = (at + 1) % rate;
+        }
+        if m.is_some() {
+            // From where the chip reads to the last frame of music.
+            let left = (tail + rate - read) % rate;
+            let left = if left > ahead + rate / 4 { 0 } else { left };
+            crate::music::card(rate as u32, mode.bits, (left * 1000 / rate) as u32);
         }
         fence(Ordering::SeqCst);
     }
@@ -1846,6 +1959,11 @@ pub fn play_clip(clip: &[i16]) -> String {
     let clip = &clip[..clip.len().min(CLIP_RATE)];
     if game_has_sound() {
         return String::from(GAME_FIRST);
+    }
+    if crate::music::over(clip) {
+        let ms = clip.len() * 1000 / CLIP_RATE;
+        crate::sched::sleep(ms as u64 / 10);
+        return alloc::format!("Played a clip over the music: {} samples, {} ms.\n", clip.len(), ms);
     }
     if PLAYING.swap(true, Ordering::Acquire) {
         return String::from("Sound: busy playing.\n");

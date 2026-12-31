@@ -4440,6 +4440,39 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 103 of 31 December 2026: full sound, FLAC, OGG and Opus (1530, 1531)
+
+The owner: *"All right, go on coding"*.
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1530 | music in stereo as it was recorded, 44.1 to 96 kHz and up to 24 bits, without gaps; the window says what the file is and what the card plays; clicks and chimes play over it | `SOUNDBOX QUALITY FULL\|SAVE\|EXACT`, Q in the window, Prefs › Sound; `SOUND$("rate"\|"bits"\|"quality"\|"card")` in Neo BASIC; hardware call 60, `fortress/src/music.rs`; the rate changer is a 32-point filter in `neo-sound.library` |
+| 1531 | FLAC, OGG and Opus just play, forward and back 5 seconds too; a whole disc in one FLAC file shows its tracks; a double click on a song plays it | `SOUNDBOX <song>`, `PLAY <song>`, `OPEN <song>`; `neo-wave.library` `flac`, `vorbis`, `opus`, `ogg`; FLAC and Vorbis are our own code, Opus is the vendored `opuscule` (MPL-2.0) |
+
+- Host tests next to ffmpeg: FLAC bit for bit (16 and 24 bits, mono, 5.1, a damaged file); Vorbis within half of a 16-bit step; Opus within a few 16-bit steps, because this decoder counts in whole numbers. A jump lands on the exact sample in all three.
+- In QEMU, on built-in and on USB sound: tones of 440 and 1000 Hz in both sides clean, no gaps inside a track. QEMU's USB card has only 48 kHz, so a USB card that changes its rate is not tried yet.
+- Fixed: `PLAY` on a folder with MP3 said that there was no music.
+- Not yet: about 0.2 s of silence between two tracks, surround Opus and Vorbis, tags and covers from the file (1533).
+- Not tried on a real PC yet. About 560 h (3.5 person-months). Running total about 327.5 person-months, 6.12 % of 5 350.
+
+## Round 102 of 31 December 2026: keys, mouse, colours and letters for everyone (1505 to 1508)
+
+The owner: *"All right, go on coding"* (the table of the next twenty steps).
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1505 | a window *Keyboard and mouse* (Tools menu, Prefs › Devices) with a place to try: a key counts only after you hold it, a double press is left out, the keypad moves the pointer, how fast a held key repeats | `HANDS` (SR `RUKE`), `ACCESS SLOW 300`, `ACCESS BOUNCE 200`, `ACCESS MOUSEKEYS ON`, `KEYREPEAT 400 30`; in the kernel (`fortress/src/keys.rs`), so it holds in every program |
+| 1506 | pointer speed, a quick move that goes farther, left hand, double click with a test, lines of the wheel, the wheel turned over, a slower pointer while a key is held | `MOUSE SPEED 5`, `ACCEL`, `LEFT`, `DOUBLE 500`, `WHEEL 3`, `NATURAL`, `SLOW CTRL`, `RESET`; `ENVARC:hands` |
+| 1507 | colours that a colour-blind eye can tell apart, in programs only or on the whole screen with pictures and films; shades of grey; a clearer font in every program | `ACCESS COLOURS PROTAN\|DEUTAN\|TRITAN\|GREY [SCREEN\|PROGRAMS]`, `ACCESS FONT READABLE`; library `neo-look`, module `colours`; the font is drawn from Atkinson Hyperlegible Mono (SIL OFL 1.1) |
+| 1508 | a keyboard on the screen: a click, or just resting on a key; US, Serbian Latin and Cyrillic; up to three words that finish the one begun; works on the lock screen too | `OSK ON\|OFF\|TOP\|BOTTOM\|DWELL 900` (SR `EKRANTASTATURA`), the Quick panel; module `neo_keys::board`, 3 host tests |
+
+- Nothing typed on the on-screen keyboard is kept; its words are a fixed list of common Serbian and English ones. On the lock screen it suggests nothing.
+- The keys of a USB keyboard repeat now when held; before, only a PS/2 keyboard did.
+- Fixed: a window that the desk could not open made its program wait for ever; it says so now. The Neo menu's shadow stayed when the menu was opened with the Win key and closed by a click. With many accessibility settings on, `ENVARC:access` was too long and was not saved.
+- Every program in the boot image is packed now.
+- Not yet: Cyrillic letters in the clearer font (the font has none; the usual ones are used), F keys on the on-screen keyboard, dwelling anywhere but on it (1388), the Linux box (with the box).
+- Tried in QEMU only, not on a real PC yet, and not yet with people who need these settings (1510). About 560 h (3.5 person-months). Running total about 324.0 person-months, 6.06 % of 5 350.
+
 ## Round 101 of 31 December 2026: anti freeze (step 1638)
 
 The owner: *"Start coding 187, because the anti freeze matters to me"*.

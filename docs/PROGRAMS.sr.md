@@ -26,14 +26,16 @@ Pisano uputstvo za Neo radni sto i osnovne programe (korak 734). Svaka strana ov
 | 18 | Uređivač ikona | Menja boje seta ikona i uzima pojedine ikone iz drugih setova; sto i Fioka se menjaju odmah. |
 | 19 | Lekcije | Kratke lekcije za programe, sa karticom koja stoji pored programa i proverava korak. |
 | 20 | Birač boja | Jedan birač boja za ceo Neo: klizači, pirotski ćilim, boje ikona, skorašnje boje i pipeta. |
-| 21 | Podešeno za ovaj PC | Meri devet poslova na tvom računaru i čuva najbrži način za svaki; ostaje samo ono što je bar 10 % brže. |
-| 22 | DreamCatcher beleške | Brza beleška sa bilo kog mesta; beleške su običan tekst na tvom disku. |
-| 23 | Danas | Zadaci za danas i fajlovi na kojima si radio, na jednom mestu. |
-| 24 | Neo BASIC | Programski jezik ugrađen u Neo: naredbe na srpskom i engleskom, a Neo DOS i programi su mu na dohvat ruke. |
-| 25 | Podešavanja | Sva podešavanja na jednom mestu, po grupama; pretraga razume i reči iz Windowsa, Mac-a i Amige. |
-| 26 | Tablica | Male tabele sa formulama iz fajlova .csv i .xlsx. |
-| 27 | Arena 22 | Borba robota iz kokpita: Beograd na vodi 2126, tri runde, miš i tasteri. |
-| 28 | Putnik | Neov pregledač. Danas otvara prozor O Putniku i pamti linkove; veb strane dolaze uz Linux kutiju. |
+| 21 | Tastatura na ekranu | Kucanje samo mišem, prekidačem ili pokazivačem glavom, u bilo koji program: US, srpska latinica i ćirilica, sa predlozima reči. |
+| 22 | Tastatura i miš | Tasteri i miš po tvojoj ruci: spori i odbojni tasteri, ponavljanje, miš sa brojčane tastature, brzina, leva ruka, dupli klik, točkić. |
+| 23 | Podešeno za ovaj PC | Meri devet poslova na tvom računaru i čuva najbrži način za svaki; ostaje samo ono što je bar 10 % brže. |
+| 24 | DreamCatcher beleške | Brza beleška sa bilo kog mesta; beleške su običan tekst na tvom disku. |
+| 25 | Danas | Zadaci za danas i fajlovi na kojima si radio, na jednom mestu. |
+| 26 | Neo BASIC | Programski jezik ugrađen u Neo: naredbe na srpskom i engleskom, a Neo DOS i programi su mu na dohvat ruke. |
+| 27 | Podešavanja | Sva podešavanja na jednom mestu, po grupama; pretraga razume i reči iz Windowsa, Mac-a i Amige. |
+| 28 | Tablica | Male tabele sa formulama iz fajlova .csv i .xlsx. |
+| 29 | Arena 22 | Borba robota iz kokpita: Beograd na vodi 2126, tri runde, miš i tasteri. |
+| 30 | Putnik | Neov pregledač. Danas otvara prozor O Putniku i pamti linkove; veb strane dolaze uz Linux kutiju. |
 
 ## 1. Neo DOS
 
@@ -222,12 +224,12 @@ Prve tri stvari:
 CD plejer na stolu: disk koji se vrti, spisak pesama, velika dugmad; pamti gde si stao.
 
 - **Zasnovano na:** Neo kod (Rust), neo-wave.library; ugledano na 3DO CD Player (1993), CDTV (1991) i CD32 (1993).
-- **Tasteri:** Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik, O fascikla, V vizuelizator, R radio; SOUNDBOX SKIN; PRIRUCNIK SOUNDBOX, UCI SOUNDBOX.
+- **Tasteri:** Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik, O fascikla, V vizuelizator, Q kvalitet, R radio; SOUNDBOX SKIN; PRIRUCNIK SOUNDBOX, UCI SOUNDBOX.
 - **Nalazi se sa:** F1, `HELP SOUNDBOX`
 
 Prve tri stvari:
 
-1. SOUNDBOX (i GRAMOFON) otvara prozor sa WAV i MP3 fajlovima iz DH0:Music/.
+1. SOUNDBOX (i GRAMOFON) otvara prozor sa muzikom iz DH0:Music/: WAV, FLAC, MP3, OGG i Opus; SOUNDBOX <pesma> odmah pušta.
 2. Strelice biraju, Enter pušta, Razmak pauzira.
 3. Esc pamti mesto; sledeći put Enter nastavlja.
 
@@ -315,7 +317,35 @@ Prve tri stvari:
 2. P, pa klik bilo gde na stolu: uzima tu boju.
 3. Enter uzima boju; kod je u ostavi, Ctrl+V ga kuca.
 
-## 21. Podešeno za ovaj PC
+## 21. Tastatura na ekranu
+
+Kucanje samo mišem, prekidačem ili pokazivačem glavom, u bilo koji program: US, srpska latinica i ćirilica, sa predlozima reči.
+
+- **Zasnovano na:** Neo kod; ugledano na GOK (GNOME, 2003) i On-Screen Keyboard (Windows 2000).
+- **Tasteri:** OSK ON, OFF, TOP, BOTTOM, DWELL 900; Shift, Ctrl, Alt i Win važe za sledeći taster; taster US/SR/СР menja raspored.
+- **Nalazi se sa:** F1, `HELP OSK`
+
+Prve tri stvari:
+
+1. Otvori Brzi panel (Win+A) i klikni Tastatura na ekranu.
+2. Klikni nekoliko slova, pa predloženu reč iznad njih.
+3. Bez klika: Podešavanja › Pristupačnost › Taster se kuca zadržavanjem.
+
+## 22. Tastatura i miš
+
+Tasteri i miš po tvojoj ruci: spori i odbojni tasteri, ponavljanje, miš sa brojčane tastature, brzina, leva ruka, dupli klik, točkić.
+
+- **Zasnovano na:** Neo kod; ugledano na Easy Access (Mac System 6, 1988), AccessDOS (IBM i Trace Center, 1990-ih) i Input Preferences (Amiga, 1985).
+- **Tasteri:** Strelice: izbor i vrednost; ACCESS SLOW 300, ACCESS BOUNCE 200, ACCESS MOUSEKEYS ON, KEYREPEAT 400 30, MOUSE SPEED 5; Esc zatvara.
+- **Nalazi se sa:** F1, `HELP HANDS`
+
+Prve tri stvari:
+
+1. Klikni + ili - pored onoga što ti smeta.
+2. Probaj odmah dole: kucaj, pa dupli klik.
+3. F8 vraća sve kako je bilo na početku.
+
+## 23. Podešeno za ovaj PC
 
 Meri devet poslova na tvom računaru i čuva najbrži način za svaki; ostaje samo ono što je bar 10 % brže.
 
@@ -329,7 +359,7 @@ Prve tri stvari:
 2. Koristi: čuva najbrže načine za ovaj računar.
 3. Vrati: svuda običan način.
 
-## 22. DreamCatcher beleške
+## 24. DreamCatcher beleške
 
 Brza beleška sa bilo kog mesta; beleške su običan tekst na tvom disku.
 
@@ -343,7 +373,7 @@ Prve tri stvari:
 2. ZABELEZI bez reči pokazuje beleške.
 3. POMOZI BELESKE DODAJ stavlja one sa datumom u Danas.
 
-## 23. Danas
+## 25. Danas
 
 Zadaci za danas i fajlovi na kojima si radio, na jednom mestu.
 
@@ -357,7 +387,7 @@ Prve tri stvari:
 2. DANAS DODAJ predaj izveštaj do petka
 3. DANAS GOTOVO 1 skida prvi zadatak.
 
-## 24. Neo BASIC
+## 26. Neo BASIC
 
 Programski jezik ugrađen u Neo: naredbe na srpskom i engleskom, a Neo DOS i programi su mu na dohvat ruke.
 
@@ -371,7 +401,7 @@ Prve tri stvari:
 2. BASIC <fajl.bas> pokreće program.
 3. Posle greške otkucaj HELP: objasni je.
 
-## 25. Podešavanja
+## 27. Podešavanja
 
 Sva podešavanja na jednom mestu, po grupama; pretraga razume i reči iz Windowsa, Mac-a i Amige.
 
@@ -385,7 +415,7 @@ Prve tri stvari:
 2. Klikni grupu, pa prekidač: važi odmah.
 3. PREFS FIND <reč> nalazi podešavanje.
 
-## 26. Tablica
+## 28. Tablica
 
 Male tabele sa formulama iz fajlova .csv i .xlsx.
 
@@ -399,7 +429,7 @@ Prve tri stvari:
 2. SHEET <fajl> CELL B2 pokazuje ćeliju i njenu formulu.
 3. SHEET <fajl> SAVE <novi.xlsx> čuva u drugom obliku.
 
-## 27. Arena 22
+## 29. Arena 22
 
 Borba robota iz kokpita: Beograd na vodi 2126, tri runde, miš i tasteri.
 
@@ -413,7 +443,7 @@ Prve tri stvari:
 2. W A S D vozi, miš okreće, levi taster puca.
 3. Esc pauzira i vraća pokazivač; Esc još jednom izlazi.
 
-## 28. Putnik
+## 30. Putnik
 
 Neov pregledač. Danas otvara prozor O Putniku i pamti linkove; veb strane dolaze uz Linux kutiju.
 

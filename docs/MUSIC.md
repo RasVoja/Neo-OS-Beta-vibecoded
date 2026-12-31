@@ -195,7 +195,7 @@ The owner (27 December 2026): *"Where is the file selector? It plays WAV now; wh
 | **Visualisers** | **V** switches: the disc (Hi-Fi: the display), the spectrum (16 bands, 60 Hz to 9.6 kHz, LED colours), the wave (oscilloscope) of what is heard now; kept in `ENVARC:gramvis` | — |
 | **Folder chooser** | **O** or the *O folder…* button: *Play this one*, up, the disks, the folders with their number of tracks | `GRAMOPHONE <folder>` as before |
 
-Not yet: FLAC and Ogg, the CD drive, playlists across folders. Inspired by: Winamp (1997), AmigaAMP (1999), the ASL requester (1990), 1980s hi-fi stacks (and Gorenje's own hi-fi line).
+FLAC, OGG and Opus came with step 1531 (round 103). Not yet: the CD drive, playlists across folders. Inspired by: Winamp (1997), AmigaAMP (1999), the ASL requester (1990), 1980s hi-fi stacks (and Gorenje's own hi-fi line).
 
 ## M13: your music from everywhere, and the holes in local playback (adopted 31 December 2026, steps 1530 to 1551)
 
@@ -203,8 +203,8 @@ The owner (31 December 2026) asked how Hi Fi Sound Box can work better with the 
 
 | Hole or source | Today on main | Step | Version | About |
 | --- | --- | --- | --- | --- |
-| Sound quality | WAV and MP3 mixed to 16-bit mono, 24 kHz | 1530 full stereo at the file's rate | 1.0 | 1.5 pm |
-| FLAC, Ogg, Opus | not yet | 1531 | 1.0 | 2 pm |
+| Sound quality | **done, first part (round 103)**; before: 16-bit mono, 24 kHz | 1530 full stereo at the file's rate | 1.0 | 1.5 pm |
+| FLAC, Ogg, Opus | **done, first part (round 103)** | 1531 | 1.0 | 2 pm |
 | AAC, ALAC, AIFF, WavPack, DSD | not yet (AAC patents to check) | 1532 | 1.1 | 1 pm |
 | Tags and covers | ID3 skipped | 1533 (with old Serbian encodings fixed), 1535 editor and lookup by sound | 1.0, 1.1 | 3 pm |
 | Library | one folder, up to 40 tracks | 1534 | 1.0 | 2 pm |

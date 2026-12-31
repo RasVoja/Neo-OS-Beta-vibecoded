@@ -104,7 +104,7 @@ pub fn ink(c: u32) -> u32 {
         DARK => 0xFF_FFFF,
         LIGHT if vivid(c) => deep(c),
         LIGHT => 0,
-        _ => c,
+        _ => crate::colours::drawn(c),
     }
 }
 
@@ -112,7 +112,7 @@ pub fn ink(c: u32) -> u32 {
 pub fn fill(c: u32, w: i32, h: i32) -> u32 {
     let m = mode();
     if m == OFF {
-        return c;
+        return crate::colours::drawn(c);
     }
     let least = w.min(h);
     if vivid(c) {

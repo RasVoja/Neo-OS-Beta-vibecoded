@@ -371,4 +371,4 @@ Ovi dokumenti su pisani pre nego što su sistem i koncept razdvojeni, pa mešaju
 
 Neo Boing Platinum OS je slobodan softver pod GNU opštom javnom licencom (GPL), verzija 3 ili (po tvom izboru) bilo koja kasnija. Vidi [LICENSE](LICENSE).
 
-Kod trećih strana koji stoji u stablu pod svojom licencom: `user/vendor/nanomp3-core` (MP3 dekoder u Gramofonu, Rust port minimp3-a, autor Robert B. Langer, MIT ili Apache-2.0); fontovi u `system/fonts/` (vidi `LICENCES.txt` tamo).
+Kod trećih strana koji stoji u stablu pod svojom licencom: `user/vendor/nanomp3-core` (MP3 dekoder u Gramofonu, Rust port minimp3-a, autor Robert B. Langer, MIT ili Apache-2.0); `user/vendor/opuscule` (Opus dekoder u Hi Fi Sound Box-u, Rust port libopus-a, MPL-2.0, uz BSD licencu Xiph.Org-a za original); fontovi u `system/fonts/` (vidi `LICENCES.txt` tamo).

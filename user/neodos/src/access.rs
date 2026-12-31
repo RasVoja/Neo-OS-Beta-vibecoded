@@ -45,7 +45,41 @@ struct Access {
     ink: u64,
     /// Step 1503: the lens's colours turned over.
     invert: bool,
+    /// Step 1507: colours for the eye, 0 off, 1 protan, 2 deutan, 3
+    /// tritan, 4 grey; and whether pictures change too.
+    colours: u64,
+    whole: bool,
+    /// Step 1507: the readable font.
+    readable: bool,
+    /// Step 1508: the on-screen keyboard, at the top, and how long the
+    /// pointer rests on a key to type it (ms, 0 only by a click).
+    osk: bool,
+    top: bool,
+    dwell: u64,
 }
+
+/// The words of ENVARC:access, whole and short. A variable holds 64
+/// letters, so with many of them on the short ones are saved.
+const WORDS: [(&str, &str); 18] = [
+    ("pointer=", "p="),
+    ("sticky", "st"),
+    ("focus", "fo"),
+    ("captions", "ca"),
+    ("scale=", "s="),
+    ("reader", "re"),
+    ("text=", "t="),
+    ("large", "la"),
+    ("light", "li"),
+    ("black", "bl"),
+    ("white", "wh"),
+    ("invert", "in"),
+    ("colours=", "c="),
+    ("screen", "sc"),
+    ("readable", "rf"),
+    ("keyboard", "kb"),
+    ("top", "tp"),
+    ("dwell=", "d="),
+];
 
 fn parse(text: &str) -> Access {
     let mut a = Access {
@@ -60,32 +94,41 @@ fn parse(text: &str) -> Access {
         light: false,
         ink: 0,
         invert: false,
+        colours: 0,
+        whole: false,
+        readable: false,
+        osk: false,
+        top: false,
+        dwell: 0,
     };
     for w in text.split_whitespace() {
-        if let Some(n) = w.strip_prefix("pointer=") {
-            a.pointer = n.parse::<u64>().unwrap_or(1).clamp(1, 3);
-        } else if w.eq_ignore_ascii_case("sticky") {
-            a.sticky = true;
-        } else if w.eq_ignore_ascii_case("focus") {
-            a.focus = true;
-        } else if w.eq_ignore_ascii_case("captions") {
-            a.captions = true;
-        } else if let Some(n) = w.strip_prefix("scale=") {
-            a.scale = n.parse::<u64>().unwrap_or(100).clamp(100, 300);
-        } else if w.eq_ignore_ascii_case("reader") {
-            a.reader = true;
-        } else if let Some(n) = w.strip_prefix("text=") {
-            a.text = n.parse::<u64>().unwrap_or(1).clamp(1, 3);
-        } else if w.eq_ignore_ascii_case("large") {
-            a.large = true;
-        } else if w.eq_ignore_ascii_case("light") {
-            a.light = true;
-        } else if w.eq_ignore_ascii_case("black") {
-            a.ink = 1;
-        } else if w.eq_ignore_ascii_case("white") {
-            a.ink = 2;
-        } else if w.eq_ignore_ascii_case("invert") {
-            a.invert = true;
+        let (word, n) = w.split_once('=').unwrap_or((w, ""));
+        let n = n.parse::<u64>();
+        let Some(k) = WORDS.iter().position(|(long, short)| {
+            long.trim_end_matches('=').eq_ignore_ascii_case(word)
+                || short.trim_end_matches('=').eq_ignore_ascii_case(word)
+        }) else {
+            continue;
+        };
+        match k {
+            0 => a.pointer = n.unwrap_or(1).clamp(1, 3),
+            1 => a.sticky = true,
+            2 => a.focus = true,
+            3 => a.captions = true,
+            4 => a.scale = n.unwrap_or(100).clamp(100, 300),
+            5 => a.reader = true,
+            6 => a.text = n.unwrap_or(1).clamp(1, 3),
+            7 => a.large = true,
+            8 => a.light = true,
+            9 => a.ink = 1,
+            10 => a.ink = 2,
+            11 => a.invert = true,
+            12 => a.colours = n.unwrap_or(0).min(4),
+            13 => a.whole = true,
+            14 => a.readable = true,
+            15 => a.osk = true,
+            16 => a.top = true,
+            _ => a.dwell = n.unwrap_or(0).min(5_000),
         }
     }
     a
@@ -111,6 +154,9 @@ pub fn apply(text: &str) {
     neo_rt::tell_desk(neo_rt::ACCESS_MORE, 4, !a.light as u64);
     neo_rt::tell_desk(neo_rt::ACCESS_MORE, 5, a.ink);
     neo_rt::tell_desk(neo_rt::ACCESS_MORE, 6, a.invert as u64);
+    neo_rt::tell_desk(neo_rt::ACCESS_MORE, 7, a.colours | (a.whole as u64) << 8);
+    neo_rt::tell_desk(neo_rt::ACCESS_MORE, 8, a.readable as u64);
+    neo_rt::tell_desk(neo_rt::ACCESS_MORE, 9, a.osk as u64 | (a.top as u64) << 1 | a.dwell << 8);
     // The text of Neo DOS's window (the terminal reads ESC # n), only when
     // it changes, so the serial console sees nothing new otherwise.
     if TEXT_NOW.swap(a.text, core::sync::atomic::Ordering::Relaxed) != a.text {
@@ -124,37 +170,43 @@ static SCALE_NOW: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64:
 static TEXT_NOW: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(1);
 
 fn save(a: &Access) {
-    let mut line = neo_rt::lang::Txt::new();
-    let _ = core::fmt::Write::write_fmt(&mut line, format_args!("save access pointer={}", a.pointer));
-    if a.sticky {
-        line.push(" sticky");
-    }
-    if a.focus {
-        line.push(" focus");
-    }
-    if a.captions {
-        line.push(" captions");
-    }
-    if a.scale != 100 {
-        let _ = core::fmt::Write::write_fmt(&mut line, format_args!(" scale={}", a.scale));
-    }
-    if a.reader {
-        line.push(" reader");
-    }
-    if a.text != 1 {
-        let _ = core::fmt::Write::write_fmt(&mut line, format_args!(" text={}", a.text));
-    }
-    if a.large {
-        line.push(" large");
-    }
-    if a.light {
-        line.push(" light");
-    }
-    line.push(["", " black", " white"][a.ink.min(2) as usize]);
-    if a.invert {
-        line.push(" invert");
-    }
-    setenv(line.as_str());
+    let line = |short: bool| {
+        let mut line = neo_rt::lang::Txt::new();
+        line.push("save access");
+        let words = [
+            (true, a.pointer),
+            (a.sticky, 0),
+            (a.focus, 0),
+            (a.captions, 0),
+            (a.scale != 100, a.scale),
+            (a.reader, 0),
+            (a.text != 1, a.text),
+            (a.large, 0),
+            (a.light, 0),
+            (a.ink == 1, 0),
+            (a.ink == 2, 0),
+            (a.invert, 0),
+            (a.colours != 0, a.colours),
+            (a.whole, 0),
+            (a.readable, 0),
+            (a.osk, 0),
+            (a.top, 0),
+            (a.dwell != 0, a.dwell),
+        ];
+        for ((on, n), (long, brief)) in words.into_iter().zip(WORDS) {
+            if on {
+                line.push(" ");
+                line.push(if short { brief } else { long });
+                if long.ends_with('=') {
+                    let _ = core::fmt::Write::write_fmt(&mut line, format_args!("{n}"));
+                }
+            }
+        }
+        line
+    };
+    let whole = line(false);
+    let fits = whole.as_str().len() <= "save access ".len() + crate::VAR_TEXT;
+    setenv(if fits { whole } else { line(true) }.as_str());
 }
 
 fn on_off(b: bool) -> neo_rt::lang::Txt {
@@ -174,6 +226,22 @@ fn ink(k: u64) -> neo_rt::lang::Txt {
     }
 }
 
+/// The colours of step 1507 in words.
+fn eye(a: &Access) -> neo_rt::lang::Txt {
+    let mut t = match a.colours {
+        1 => tr("protan (crvena slabija)", "protan (red is weaker)"),
+        2 => tr("deutan (zelena slabija)", "deutan (green is weaker)"),
+        3 => tr("tritan (plava slabija)", "tritan (blue is weaker)"),
+        4 => tr("nijanse sive", "shades of grey"),
+        _ => return on_off(false),
+    };
+    t.push(
+        if a.whole { tr(", ceo ekran", ", the whole screen") } else { tr(", samo programi", ", programs only") }
+            .as_str(),
+    );
+    t
+}
+
 /// `ZOOM INVERT` (step 1503): the lens's colours turned over, or back.
 pub fn invert() -> bool {
     let mut a = now();
@@ -190,6 +258,54 @@ fn yes(w: &str) -> Option<bool> {
     } else {
         None
     }
+}
+
+/// `OSK [ON|OFF|TOGGLE|TOP|BOTTOM|DWELL <ms>|OFF]` / `EKRANTASTATURA`
+/// (step 1508): the on-screen keyboard.
+pub fn osk(arg: &str) {
+    let mut w = arg.split_whitespace();
+    let (what, value) = (w.next().unwrap_or(""), w.next().unwrap_or(""));
+    let is = |list: &[&str]| list.iter().any(|x| x.eq_ignore_ascii_case(what));
+    let mut a = now();
+    if is(&["toggle", "promeni"]) {
+        a.osk = !a.osk;
+    } else if is(&["top", "gore"]) {
+        a.top = true;
+    } else if is(&["bottom", "dole"]) {
+        a.top = false;
+    } else if is(&["dwell", "zadrzi", "zadrži"]) {
+        a.dwell = match value.parse::<u64>() {
+            Ok(n @ 300..=5_000) => n,
+            _ if yes(value) == Some(false) => 0,
+            _ => {
+                println!(
+                    "OSK DWELL 300..5000 | OFF ({})",
+                    tr("milisekunde, npr. 900", "milliseconds, for example 900")
+                );
+                return;
+            }
+        };
+    } else if let Some(on) = yes(what) {
+        a.osk = on;
+    } else {
+        println!(
+            "{} {}, {}, {}",
+            tr("Tastatura na ekranu:", "On-screen keyboard:"),
+            on_off(a.osk),
+            if a.top { tr("gore", "at the top") } else { tr("dole", "at the bottom") },
+            if a.dwell == 0 { tr("na klik", "by a click") } else { tr("zadržavanjem", "by resting on a key") }
+        );
+        println!("  OSK ON | OFF | TOP | BOTTOM | DWELL 900 | DWELL OFF");
+        println!(
+            "  {}",
+            tr(
+                "Kuca u program ispred, po rasporedu sa Trake. Shift, Ctrl, Alt i Win važe za sledeći taster.",
+                "Types into the program in front, in the Bar's layout. Shift, Ctrl, Alt and Win hold for the next key."
+            )
+        );
+        return;
+    }
+    save(&a);
 }
 
 /// ACCESS [CONTRAST|MOTION|POINTER|STICKY|FOCUS <value>|KEYS].
@@ -225,6 +341,16 @@ pub fn access(arg: &str) {
             ink(a.ink)
         );
         println!(
+            "  {:<24} {}   ACCESS COLOURS DEUTAN [SCREEN]",
+            tr("Boje za tvoje oko", "Colours for your eye").as_str(),
+            eye(&a)
+        );
+        println!(
+            "  {:<24} {}   ACCESS FONT READABLE|USUAL",
+            tr("Čitljiviji font", "Readable font").as_str(),
+            on_off(a.readable)
+        );
+        println!(
             "  {:<24} {}   ACCESS STICKY ON|OFF",
             tr("Lepljivi tasteri", "Sticky keys").as_str(),
             on_off(a.sticky)
@@ -242,10 +368,14 @@ pub fn access(arg: &str) {
         println!(
             "{}",
             tr(
-                "ACCESS KEYS: sve što se radi samo tastaturom. Sve se čuva u ENVARC:access i vraća pri startu.",
-                "ACCESS KEYS: everything the keyboard alone can do. Everything is kept in ENVARC:access and comes back at start."
+                "ACCESS SLOW, BOUNCE, MOUSEKEYS, KEYREPEAT, MOUSE, HANDS: tasteri i miš po tvojoj ruci.\nACCESS KEYS: sve što se radi samo tastaturom. Sve se čuva u ENVARC:access i vraća pri startu.",
+                "ACCESS SLOW, BOUNCE, MOUSEKEYS, KEYREPEAT, MOUSE, HANDS: keys and the mouse for your hand.\nACCESS KEYS: everything the keyboard alone can do. Everything is kept in ENVARC:access and comes back at start."
             )
         );
+        return;
+    }
+    // Step 1505: slow, bounce and mouse keys, kept with the mouse's settings.
+    if crate::hands::access(what, value) {
         return;
     }
     if is("keys", "tasteri") {
@@ -333,6 +463,66 @@ pub fn access(arg: &str) {
             }
         }
         println!("{} {}x, {}", tr("Pokazivač:", "Pointer:"), a.pointer, ink(a.ink));
+    } else if is("colours", "boje") || is("colors", "boja") {
+        // Step 1507. The second word says how far: programs or the screen.
+        let kinds: [&[&str]; 5] = [
+            &["off", "iskljuci", "ne", "0"],
+            &["protan", "red", "crvena"],
+            &["deutan", "green", "zelena"],
+            &["tritan", "blue", "plava"],
+            &["grey", "gray", "siva", "sivo"],
+        ];
+        let same = ["same", "isto"].iter().any(|x| x.eq_ignore_ascii_case(value)).then_some(a.colours as usize);
+        let Some(k) = same.or_else(|| kinds.iter().position(|l| l.iter().any(|x| x.eq_ignore_ascii_case(value))))
+        else {
+            println!("ACCESS COLOURS PROTAN|DEUTAN|TRITAN|GREY [SCREEN|PROGRAMS] | OFF");
+            println!(
+                "  {}",
+                tr(
+                    "PROTAN: crvena slabija. DEUTAN: zelena slabija (najčešće). TRITAN: plava slabija.",
+                    "PROTAN: red is weaker. DEUTAN: green is weaker (the most common). TRITAN: blue is weaker."
+                )
+            );
+            println!(
+                "  {}",
+                tr(
+                    "PROGRAMS menja dugmad, lampice i grafikone; SCREEN menja i slike i filmove.",
+                    "PROGRAMS changes buttons, lamps and charts; SCREEN changes pictures and films too."
+                )
+            );
+            return;
+        };
+        a.colours = k as u64;
+        // With no second word the reach stays as it was (grey: the screen).
+        match w.next() {
+            Some(x) if ["screen", "ekran", "all", "sve"].iter().any(|y| y.eq_ignore_ascii_case(x)) => a.whole = true,
+            Some(x) if ["programs", "programi"].iter().any(|y| y.eq_ignore_ascii_case(x)) => a.whole = false,
+            _ if k == 4 => a.whole = true,
+            _ => {}
+        }
+        println!("{} {}", tr("Boje:", "Colours:"), eye(&a));
+    } else if is("font", "slova") {
+        let word = |l: &[&str]| l.iter().any(|x| x.eq_ignore_ascii_case(value));
+        a.readable = if word(&["readable", "citljiv", "čitljiv", "on", "da"]) {
+            true
+        } else if word(&["usual", "obican", "običan", "off", "ne"]) {
+            false
+        } else {
+            println!("ACCESS FONT READABLE|USUAL");
+            return;
+        };
+        println!(
+            "{} {}",
+            tr("Font:", "Font:"),
+            if a.readable {
+                tr(
+                    "Atkinson Hyperlegible (ćirilica ostaje u običnom fontu)",
+                    "Atkinson Hyperlegible (Cyrillic stays in the usual font)",
+                )
+            } else {
+                tr("običan", "the usual one")
+            }
+        );
     } else if is("sticky", "lepljivi") {
         let Some(on) = yes(value) else {
             println!("ACCESS STICKY ON|OFF");
@@ -443,7 +633,7 @@ pub fn access(arg: &str) {
             on_off(on)
         );
     } else {
-        println!("ACCESS [CONTRAST|MOTION|POINTER|STICKY|FOCUS|CAPTIONS|SCALE|READER|TEXT|LARGE <value>|KEYS]");
+        println!("ACCESS [CONTRAST|MOTION|POINTER|COLOURS|FONT|STICKY|FOCUS|CAPTIONS|SCALE|READER|TEXT|LARGE|SLOW|BOUNCE|MOUSEKEYS <value>|KEYS]");
         return;
     }
     save(&a);

@@ -2253,8 +2253,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 }
                 Event::Click { x, y, .. } if y < h() - LH - 6 => {
                     // A click puts the cursor there; with Shift it marks up to it.
-                    let now = neo_rt::clock();
-                    let twice = now <= tapped.0 + 1 && (x - tapped.1).abs() < 4 && (y - tapped.2).abs() < 4;
+                    let now = crate::ticks().0;
+                    let twice = tapped.0 != 0
+                        && now <= tapped.0 + crate::hands::double_ticks()
+                        && (x - tapped.1).abs() < 4
+                        && (y - tapped.2).abs() < 4;
                     tapped = if twice { (0, 0, 0) } else { (now, x, y) };
                     if page.paged() && kind == neo_page::Kind::Md {
                         let env = Env { shell: &*shell, folder };

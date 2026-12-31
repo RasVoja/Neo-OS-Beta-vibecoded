@@ -13,6 +13,7 @@
 
 #![no_std]
 
+pub mod colours;
 pub mod contrast;
 
 pub const NAME: &str = "neo-look.library";

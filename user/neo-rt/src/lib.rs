@@ -508,6 +508,14 @@ pub fn play_mix(any: Handle, frames: &mut [i16]) -> Result<usize, Error> {
         .map(|n| n as usize)
 }
 
+/// `which` for `hardware`: the music queue (step 1530). Four words of 32
+/// bits: what (0 frames follow, 1 stop and forget, 2 only ask), the rate,
+/// the bits (bit 8: exact, nothing mixed in), how many frames; then the
+/// frames, left and right, 32 bits each. The answer in the same place:
+/// 0 no card or 1 with the card's bits from bit 8, the card's rate, the
+/// milliseconds that wait, the frames taken.
+pub const HW_MUSIC: u64 = 60;
+
 /// `which` for `hardware`: a moment (step 1468, `neo-sound.library`): 16-bit
 /// mono samples at 24 kHz, one second at most, mixed into whatever plays
 /// and never louder than it; the call returns at once. Any handle of the
@@ -668,7 +676,9 @@ pub const EVENT_RELEASE: u64 = 21;
 pub const EVENT_COLOUR: u64 = 22;
 /// Display service to a window's program, first after `WINDOW_OPEN` and
 /// when it changes (step 1500): a0 the contrast, 0 as drawn, 1 black on
-/// white, 2 white on black.
+/// white, 2 white on black; a1 (step 1507) the colours for the eye in the
+/// low byte (0 when the whole screen is filtered) and 0x100 the readable
+/// font.
 pub const EVENT_LOOK: u64 = 23;
 /// Events for a window that holds the mouse and the keys (`WINDOW_HOLD`,
 /// step 1632): `a0` = dx | dy << 32 (as i32), `a1` the buttons held (bit 0
@@ -717,6 +727,23 @@ pub const STICKY_OFF: u64 = 5;
 pub const STICKY_ON: u64 = 6;
 pub const LAYOUT_ASK_STICKY: u64 = 7;
 pub const LAYOUT_CYRILLIC: u64 = 4;
+/// Steps 1505 and 1506: one setting of the keys or the mouse (Neo DOS's
+/// console handle). Times in milliseconds.
+pub fn key_set(h: Handle, what: u64, value: u64) -> Result<(), Error> {
+    check(unsafe { syscall(26, h, what << 32 | value & 0xFFFF_FFFF, 0, 0) }).map(|_| ())
+}
+pub const KEYS_SLOW: u64 = 1;
+pub const KEYS_BOUNCE: u64 = 2;
+pub const KEYS_MOUSE: u64 = 3;
+pub const KEYS_DELAY: u64 = 4;
+pub const KEYS_RATE: u64 = 5;
+pub const MOUSE_SPEED: u64 = 6;
+pub const MOUSE_ACCEL: u64 = 7;
+pub const MOUSE_LEFT: u64 = 8;
+pub const MOUSE_LINES: u64 = 9;
+/// 0 none, 1 Shift, 2 Ctrl, 4 Alt.
+pub const MOUSE_SLOW_KEY: u64 = 10;
+pub const MOUSE_NATURAL: u64 = 11;
 pub fn layout_set(n: u64) -> u64 {
     if n == 2 {
         LAYOUT_CYRILLIC
@@ -922,8 +949,10 @@ pub fn type_key(typing: Handle, b: u8, modifiers: u64) -> Result<(), Error> {
 /// Tells the kernel a key went down or up (key codes as in neo-keys), so
 /// the reset keys (Shift+Alt+Alt, Ctrl+Alt+Del, Shift+Shift+Esc) work on
 /// a PS/2 keyboard as they do on USB.
-pub fn key_event(typing: Handle, code: u16, down: bool) -> Result<(), Error> {
-    check(unsafe { syscall(18, typing, code as u64 | (down as u64) << 16, 2, 0) }).map(|_| ())
+/// Returns true when the kernel also types it (step 1505: slow keys, mouse
+/// keys and the like are on), so the driver must not.
+pub fn key_event(typing: Handle, code: u16, down: bool) -> Result<bool, Error> {
+    check(unsafe { syscall(18, typing, code as u64 | (down as u64) << 16, 2, 0) }).map(|n| n == 1)
 }
 
 /// The console service's protocol: tag `CONSOLE_TEXT | len << 8` carries up
@@ -1127,7 +1156,11 @@ pub const POINTER_THEME: u64 = 43;
 /// text size of window titles and the reader line (a1: 1 to 3), 4 the
 /// high-contrast look white on black (a1 1) or black on white (0), 5 the
 /// pointer (a1 0 as the look has it, 1 black with a white edge, 2 white
-/// with a black one), 6 colours inverted in the zoom lens (a1 1).
+/// with a black one), 6 colours inverted in the zoom lens (a1 1), 7 the
+/// colours for the eye (step 1507; a1 0 off, 1 protan, 2 deutan, 3 tritan,
+/// 4 grey, and 0x100 for pictures too), 8 the readable font (a1 1), 9 the
+/// on-screen keyboard (step 1508; a1 1 on, 2 at the top, from bit 8 the
+/// dwell in ms).
 pub const ACCESS_MORE: u64 = 44;
 /// The Time Traveller's picture runs across the desk (step 365): a0 1 the
 /// car drives forward (a backup), 2 the machine travels back (a restore).

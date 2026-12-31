@@ -56,6 +56,7 @@ mod effects;
 mod lang;
 mod mini;
 mod notes;
+mod osk;
 mod roots;
 mod savers;
 mod sound;
@@ -383,6 +384,21 @@ const CONTRAST_LOOK: u64 = 7;
 /// White on black (true, step 1501) or black on white.
 static CONTRAST_IS_DARK: AtomicBool = AtomicBool::new(true);
 /// The contrast programs draw with: `neo_look::contrast`'s numbers.
+/// `ACCESS COLOURS` (step 1507): the kind of eye, 0x100 the whole screen.
+static EYE: AtomicU64 = AtomicU64::new(0);
+/// What the programs are told of step 1507 (`EVENT_LOOK`, a1).
+fn eye_now() -> u64 {
+    let e = EYE.load(Ordering::Relaxed);
+    let kind = if e & 0x100 == 0 { e } else { 0 };
+    kind | (neo_gfx::readable_font() as u64) << 8
+}
+/// The filter of the whole screen, 0 none.
+fn screen_eye() -> u8 {
+    match EYE.load(Ordering::Relaxed) {
+        e if e & 0x100 != 0 => e as u8,
+        _ => 0,
+    }
+}
 fn contrast_mode() -> u64 {
     match (LOOK.load(Ordering::Relaxed), CONTRAST_IS_DARK.load(Ordering::Relaxed)) {
         (CONTRAST_LOOK, true) => neo_gfx::contrast::DARK as u64,
@@ -1783,12 +1799,13 @@ impl Compositor {
         // Round 44: the night light (E30) changes every pixel; the zoom
         // lens (E29) shows the place around the pointer larger.
         let night = effects::night();
+        let eye = screen_eye();
         let lens = self.lens();
         let lens_rows = lens.map_or(0..0, |(_, (_, ly, _, lh))| ly..ly + lh);
         for yy in y0..y1 {
             let row = (yy * desk_w()) as usize;
             let out = (yy * self.pitch) as isize;
-            if !arrow_rows.contains(&yy) && FAST_ROWS && night == 0 && !lens_rows.contains(&yy) {
+            if !arrow_rows.contains(&yy) && FAST_ROWS && night == 0 && eye == 0 && !lens_rows.contains(&yy) {
                 // A whole row at once (step 125): the framebuffer is mapped
                 // write-combining on x86_64, so the CPU sends it in bursts
                 // instead of one 4-byte write after the other.
@@ -1812,6 +1829,7 @@ impl Compositor {
                 core::slice::from_raw_parts(self.back.add(row + x0 as usize), (x1 - x0) as usize)
             });
             self.lens_row(line, x0, yy, lens);
+            neo_gfx::colours::row(eye, line);
             if night > 0 {
                 neo_fast::tint(line, effects::night_rgb(night));
             }
@@ -1929,6 +1947,7 @@ impl Compositor {
             return;
         }
         let night = effects::night();
+        let eye = screen_eye();
         // Safe: only the compositor uses LINES, and it is one thread.
         let l = unsafe { &mut *core::ptr::addr_of_mut!(LINES) };
         if l.made != (sc, dw, ox0) {
@@ -1958,6 +1977,7 @@ impl Compositor {
                 (&l.cover[part.clone()], &l.share[part.clone()]),
             );
             self.lens_row(line, sx0 - ox0, oy - oy0, lens);
+            neo_gfx::colours::row(eye, line);
             if night > 0 {
                 neo_fast::tint(line, effects::night_rgb(night));
             }
@@ -2404,6 +2424,19 @@ const MIN_H: i32 = 40;
 /// are a double click. The clock, not the turns of the loop: on a real PC
 /// a turn can be much shorter or longer (the owner's report, 2.12.2026).
 const DOUBLE_CLICK_TICKS: u32 = 50;
+/// Neo DOS's HANDS (steps 1505 and 1506), packed: the double click in
+/// milliseconds, the pointer's speed << 16, left hand << 24, mouse keys
+/// Step 1530: 0 full, 1 saving, 2 exact.
+static MUSIC_QUALITY: AtomicU64 = AtomicU64::new(0);
+/// << 25.
+static HANDS: AtomicU64 = AtomicU64::new(500 | 5 << 16);
+/// How far apart the two clicks may be, in ticks.
+fn double_ticks() -> u32 {
+    match (HANDS.load(Ordering::Relaxed) & 0xFFFF) as u32 / 10 {
+        0 => DOUBLE_CLICK_TICKS,
+        t => t,
+    }
+}
 
 /// The clock in ticks (100 a second).
 fn ticks() -> u32 {
@@ -2812,6 +2845,8 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     }
     goodbye(s);
     lock_screen(s, now);
+    // Step 1508: over everything, the lock screen and full screens too.
+    osk::draw(s);
     s.set_clip(full_at());
 }
 
@@ -4330,6 +4365,13 @@ fn menu_at() -> Rect {
     (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), menu_w(), ITEM_H * MENU_ITEMS.len() as i32 + 8)
 }
 
+/// What is drawn again when the menu opens or closes: it, its shadow and
+/// its button.
+fn menu_area() -> Rect {
+    let (x, y, w, h) = menu_at();
+    union((x, y, w + 4, h + 5), neo_box_at())
+}
+
 /// The Neo menu as wide as its longest item (the owner's S-162 report:
 /// in both languages the items were cut off), at least 300 pixels.
 fn menu_w() -> i32 {
@@ -4622,6 +4664,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
         &[
             // Steps 1067, 1066 (GEOS G2, G1): desk accessories, scrap albums.
             MAct::Dos("accessory", ("Pomoćni programi", "Desk accessories")),
+            // Steps 1505 and 1506.
+            MAct::Dos("hands", ("Tastatura i miš…", "Keyboard and mouse…")),
             MAct::Dos("clips album", ("Albumi isečaka", "Scrap albums")),
             // Step 852: Guides (neo-guide.library); step 821: Notes.
             MAct::Dos("wizard", ("Vodiči…", "Guides…")),
@@ -5405,9 +5449,9 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 18] = [
+const SELF_HELP: [&str; 20] = [
     "Catcher", "NeoMusic", "Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci", "Icons", "Ikone", "Lessons",
-    "Lekcije", "Room", "Soba", "Colour", "Boja", "Tuning", "Merenje",
+    "Lekcije", "Room", "Soba", "Colour", "Boja", "Tuning", "Merenje", "Hands", "Ruke",
 ];
 
 /// Where a dragged window `ww` wide may go: its title bar stays on the
@@ -5663,6 +5707,13 @@ const HUB_CTLS: [&[Ctl]; 9] = [
     ],
     &[
         Ctl::Choice(("Zvuk sistema", "System sound"), ON_OFF, 0, &["setenv save zvuk on", "setenv save zvuk off"]),
+        // Step 1530.
+        Ctl::Choice(
+            ("Kvalitet muzike", "Music quality"),
+            &[("Pun", "Full"), ("Štednja", "Saving"), ("Tačan", "Exact")],
+            55,
+            &["soundbox quality full", "soundbox quality save", "soundbox quality exact"],
+        ),
         Ctl::Choice(
             ("Profil zvuka", "Sound profile"),
             &[("Svaki dan", "Everyday"), ("Studio", "Studio")],
@@ -5783,6 +5834,16 @@ const HUB_CTLS: [&[Ctl]; 9] = [
     ],
     &[
         Ctl::Open(("Uređaji", "Devices"), "hw"),
+        // Steps 1505 and 1506.
+        Ctl::Open(("Tastatura i miš po tvojoj ruci", "Keyboard and mouse for your hand"), "hands"),
+        Ctl::Slider(("Brzina pokazivača", "Pointer speed"), 46, 1, 10, "mouse speed ", ("/10", "/10")),
+        Ctl::Switch(("Miš za levu ruku", "Mouse for the left hand"), 47, "mouse left on", "mouse left off"),
+        Ctl::Switch(
+            ("Miš sa brojčane tastature", "Mouse from the keypad"),
+            48,
+            "access mousekeys on",
+            "access mousekeys off",
+        ),
         Ctl::Open(("Diskovi i stikovi", "Disks and sticks"), "mount"),
         Ctl::Open(("Štampači", "Printers"), "printers"),
         Ctl::Open(("Skener", "Scanner"), "scan"),
@@ -5833,6 +5894,36 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             38,
             &["access pointer look", "access pointer black", "access pointer white"],
         ),
+        // Step 1507.
+        Ctl::Drop(
+            ("Boje za tvoje oko", "Colours for your eye"),
+            &[
+                ("Kakve jesu", "As they are"),
+                ("Crvena slabija", "Red is weaker"),
+                ("Zelena slabija", "Green is weaker"),
+                ("Plava slabija", "Blue is weaker"),
+                ("Nijanse sive", "Shades of grey"),
+            ],
+            49,
+            &[
+                "access colours off",
+                "access colours protan",
+                "access colours deutan",
+                "access colours tritan",
+                "access colours grey",
+            ],
+        ),
+        Ctl::Switch(
+            ("Boje menjaju i slike i filmove", "Colours change pictures and films too"),
+            50,
+            "access colours same screen",
+            "access colours same programs",
+        ),
+        Ctl::Switch(("Čitljiviji font", "Readable font"), 51, "access font readable", "access font usual"),
+        // Step 1508.
+        Ctl::Switch(("Tastatura na ekranu", "On-screen keyboard"), 52, "osk on", "osk off"),
+        Ctl::Switch(("Tastatura gore, ne dole", "Keyboard at the top"), 53, "osk top", "osk bottom"),
+        Ctl::Switch(("Taster se kuca zadržavanjem", "Resting on a key types it"), 54, "osk dwell 900", "osk dwell off"),
         Ctl::Drop(
             ("Lupa (Win i plus)", "Magnifier (Win+plus)"),
             &[
@@ -5956,6 +6047,11 @@ fn prefs_now(id: u8) -> Option<u64> {
         // Steps 1632 and 1633.
         40..=43 => Some(ARENA22.load(Ordering::Relaxed) >> ((id - 40) * 4) & 15),
         37 => Some([0, 2, 1][contrast_mode().min(2) as usize]),
+        49 => Some(EYE.load(Ordering::Relaxed) & 0xFF),
+        50 => Some(EYE.load(Ordering::Relaxed) >> 8 & 1),
+        51 => Some(neo_gfx::readable_font() as u64),
+        // Step 1508.
+        52..=54 => Some(osk::now() >> (id - 52) & 1),
         38 => Some(POINTER_INK.load(Ordering::Relaxed)),
         39 => Some(match effects::zoom() {
             (0, _) => 0,
@@ -5966,6 +6062,10 @@ fn prefs_now(id: u8) -> Option<u64> {
         35 => Some(BUTTON_SET.load(Ordering::Relaxed)),
         34 => Some(QUILL.load(Ordering::Relaxed) & 15),
         44 | 45 => Some(QUILL.load(Ordering::Relaxed) >> ((id - 43) * 4) & 15),
+        55 => Some(MUSIC_QUALITY.load(Ordering::Relaxed)),
+        // Steps 1505 and 1506.
+        46 => Some(HANDS.load(Ordering::Relaxed) >> 16 & 0xFF),
+        47 | 48 => Some(HANDS.load(Ordering::Relaxed) >> (id - 23) & 1),
         26 => b(&EVENTS_ON),
         // Steps 1466 to 1474: the sound font, the clicks, the moments' volume.
         27 => Some(sound::font_on()),
@@ -5987,6 +6087,8 @@ fn menu_setting(key: u64, v: u64) {
         19 => EASIER.store(v, Ordering::Relaxed),
         20 => ARENA22.store(v, Ordering::Relaxed),
         21 => QUILL.store(v, Ordering::Relaxed),
+        22 => HANDS.store(v, Ordering::Relaxed),
+        23 => MUSIC_QUALITY.store(v.min(2), Ordering::Relaxed),
         1 => MENU_FLAT.store(v != 0, Ordering::Relaxed),
         2 => MENU_EXPERT.store(v != 0, Ordering::Relaxed),
         3 => MENU_NAMES.store(v != 0, Ordering::Relaxed),
@@ -6846,10 +6948,20 @@ fn ctx_menu(s: &Screen) {
 // which keeps the setting and tells the desk. A click on the clock still
 // says the date. Inspired by: the Puma Phone status tab (Sagem and Puma,
 // 2010) and Android quick settings (Google, 2012).
+/// Whether a menu is open: the on-screen keyboard steps aside for it.
+fn menu_is_open() -> bool {
+    MENU_OPEN.load(Ordering::Relaxed)
+        || CTX_OPEN.load(Ordering::Relaxed)
+        || QUICK_OPEN.load(Ordering::Relaxed)
+        || MBAR_OPEN.load(Ordering::Relaxed) != 0
+        || GOODBYE.load(Ordering::Relaxed) != 0
+}
 static QUICK_OPEN: AtomicBool = AtomicBool::new(false);
-const QUICK_ITEMS: [((&str, &str), &str); 16] = [
+const QUICK_ITEMS: [((&str, &str), &str); 17] = [
     // Step 1500: large text and strong contrast in every program.
     (("Krupno, kontrastno", "Large and clear"), "easier toggle"),
+    // Step 1508.
+    (("Tastatura na ekranu", "On-screen keyboard"), "osk toggle"),
     (("Wi-Fi", "Wi-Fi"), "quick wifi"),
     (("Bluetooth", "Bluetooth"), "quick bluetooth"),
     (("Zvuk ili tišina", "Sound or mute"), "quick mute"),
@@ -10563,7 +10675,7 @@ impl Desk {
     /// Every program draws in the desk's contrast (step 1500).
     fn tell_contrast(&self) {
         for port in self.windows.iter().flatten().filter_map(|w| w.content?.events) {
-            let _ = neo_rt::try_send(port, neo_rt::EVENT_LOOK, contrast_mode(), 0);
+            let _ = neo_rt::try_send(port, neo_rt::EVENT_LOOK, contrast_mode(), eye_now());
         }
     }
 
@@ -10974,7 +11086,7 @@ impl Desk {
                 let now = ticks();
                 let seq = self.windows[i].map(|w| w.seq);
                 let double = seq.is_some()
-                    && self.last_bar.is_some_and(|(s, t)| Some(s) == seq && now.wrapping_sub(t) <= DOUBLE_CLICK_TICKS);
+                    && self.last_bar.is_some_and(|(s, t)| Some(s) == seq && now.wrapping_sub(t) <= double_ticks());
                 if double {
                     self.last_bar = None;
                     if self.slide.is_some_and(|sl| Some(sl.seq) == seq) {
@@ -11013,7 +11125,7 @@ impl Desk {
             if let Some(i) = self.icon_hit((px, py)) {
                 let now = ticks();
                 let seq = self.windows[i].map(|w| w.seq).unwrap_or(0);
-                let double = self.last_icon.is_some_and(|(s, t)| s == seq && now.wrapping_sub(t) < DOUBLE_CLICK_TICKS);
+                let double = self.last_icon.is_some_and(|(s, t)| s == seq && now.wrapping_sub(t) < double_ticks());
                 if double {
                     self.last_icon = None;
                     return self.bring_back(i).map(|r| union(r, icons_area()));
@@ -11025,7 +11137,7 @@ impl Desk {
             // double click opens it through Neo DOS.
             if let Some(k) = thing_hit((px, py)) {
                 let now = ticks();
-                if self.last_thing.is_some_and(|(t, at)| t == k && now.wrapping_sub(at) < DOUBLE_CLICK_TICKS) {
+                if self.last_thing.is_some_and(|(t, at)| t == k && now.wrapping_sub(at) < double_ticks()) {
                     self.last_thing = None;
                     let r = self.run_dos(thing_cmd(k));
                     return Some(r.map_or(things_area(), |r| union(r, things_area())));
@@ -11059,7 +11171,7 @@ impl Desk {
                         let now = ticks();
                         let double = self
                             .last_title
-                            .is_some_and(|(seq, t)| seq == w.seq && now.wrapping_sub(t) <= DOUBLE_CLICK_TICKS);
+                            .is_some_and(|(seq, t)| seq == w.seq && now.wrapping_sub(t) <= double_ticks());
                         if double {
                             self.last_title = None;
                             let r = self.toggle_widget(i).unwrap_or(w.area());
@@ -11113,7 +11225,7 @@ impl Desk {
                         let now = ticks();
                         let double = self
                             .last_title
-                            .is_some_and(|(seq, t)| seq == w.seq && now.wrapping_sub(t) <= DOUBLE_CLICK_TICKS);
+                            .is_some_and(|(seq, t)| seq == w.seq && now.wrapping_sub(t) <= double_ticks());
                         if double && w.content.is_some() {
                             self.last_title = None;
                             return Some(union(dirty.unwrap_or(w.area()), self.zoom(i)));
@@ -11633,7 +11745,15 @@ impl Desk {
         let pixels = if ok { neo_rt::map_device(handle).ok() } else { None };
         // The mapping keeps the memory; the handle is not needed any more.
         let _ = neo_rt::close(handle);
-        let (slot, pixels) = (slot?, pixels?);
+        // A window that cannot be shown says so, or its program would wait
+        // for keys that never come (round 102).
+        let (Some(slot), Some(pixels)) = (slot, pixels) else {
+            if let Some((_, port)) = self.events.take() {
+                let _ = neo_rt::try_send(port, neo_rt::EVENT_QUIT, 0, 0);
+                let _ = neo_rt::close(port);
+            }
+            return None;
+        };
         let title = match self.title.take() {
             Some((from, t)) if from == owner => t,
             _ => *b"Program\0",
@@ -11664,7 +11784,7 @@ impl Desk {
         };
         // Step 1500: what the program draws in, before its first picture.
         if let Some(port) = events {
-            let _ = neo_rt::try_send(port, neo_rt::EVENT_LOOK, contrast_mode(), 0);
+            let _ = neo_rt::try_send(port, neo_rt::EVENT_LOOK, contrast_mode(), eye_now());
         }
         self.seq += 1;
         let content =
@@ -11815,6 +11935,8 @@ fn neo_main() -> i64 {
     out.present(full_at());
     let mut redraws = 1; // the first drawing counts
     let mut pointer = None;
+    // The button went down on the on-screen keyboard (step 1508).
+    let mut osk_down = false;
     // A game holds the mouse (step 1632): moves still waiting are old.
     let mut held = false;
     let mut tips: i64 = 0;
@@ -12241,6 +12363,38 @@ fn neo_main() -> i64 {
                         add(full_at());
                     }
                 }
+                // Step 1508: the on-screen keyboard takes the pointer first,
+                // on the lock screen too.
+                neo_rt::POINTER_MOVED
+                    if osk::visible() && !held && {
+                        let sc = SCALE.load(Ordering::Relaxed).max(100) as i32;
+                        let p = (
+                            (m.a0 as i32 * 100 / sc).min(desk_w() - 1),
+                            ((m.a1 & 0xFFFF) as i32 * 100 / sc).min(desk_h() - 1),
+                        );
+                        let buttons = m.a1 >> 16;
+                        // A button that went down elsewhere (a drag) stays there.
+                        let taken = if desk.buttons & 7 != 0 && !osk_down {
+                            None
+                        } else {
+                            osk::pointer(p, buttons & 1 != 0 && !osk_down, buttons & 1 != 0)
+                        };
+                        if taken == Some(true) {
+                            add(osk::at());
+                        }
+                        // Until the button is let go, the press is the board's.
+                        let on_it = osk::describe(p).is_some() && taken.is_some() || osk_down && buttons & 1 != 0;
+                        osk_down = on_it && buttons & 1 != 0;
+                        if on_it {
+                            pointer = Some(p);
+                            if READER_ON.load(Ordering::Relaxed)
+                                && osk::describe(p).is_some_and(|t| set_reader(t.as_str()))
+                            {
+                                add(reader_at());
+                            }
+                        }
+                        on_it
+                    } => {}
                 // While locked the pointer does nothing on the desk.
                 neo_rt::POINTER_WHEEL | neo_rt::POINTER_MOVED if LOCK_ON.load(Ordering::Relaxed) => {}
                 neo_rt::POINTER_WHEEL => {
@@ -12818,7 +12972,7 @@ fn neo_main() -> i64 {
                             add(ctx_at());
                         }
                         if MENU_OPEN.swap(false, Ordering::Relaxed) {
-                            add(union(menu_at(), neo_box_at()));
+                            add(menu_area());
                         }
                         ctx_open(p, None);
                         CTX_TILE.store(ctx_tile_at(p), Ordering::Relaxed);
@@ -12832,7 +12986,7 @@ fn neo_main() -> i64 {
                                 add(ctx_at());
                             }
                             if MENU_OPEN.swap(false, Ordering::Relaxed) {
-                                add(union(menu_at(), neo_box_at()));
+                                add(menu_area());
                             }
                             ctx_open(p, target);
                             add(ctx_at());
@@ -12852,7 +13006,7 @@ fn neo_main() -> i64 {
                             if !open && on_button {
                                 sound::moment("menu");
                             }
-                            add(union(menu_at(), neo_box_at()));
+                            add(menu_area());
                         }
                         let picked = chosen.or(if open { menu_item(p) } else { None });
                         if open || chosen.is_some() {
@@ -13280,7 +13434,7 @@ fn neo_main() -> i64 {
                                 }
                                 2 => {
                                     MENU_OPEN.store(true, Ordering::Relaxed);
-                                    add(union(menu_at(), neo_box_at()));
+                                    add(menu_area());
                                     dog.say("Ovo je Neo meni.", "This is the Neo menu.");
                                 }
                                 3 => {
@@ -13926,6 +14080,28 @@ fn neo_main() -> i64 {
                         }
                         5 => POINTER_INK.store(m.a1.min(2), Ordering::Relaxed),
                         6 => effects::set_invert(m.a1 != 0),
+                        // Step 1508: the on-screen keyboard.
+                        9 => {
+                            let was = osk::at();
+                            osk::set(m.a1);
+                            add(union(was, osk::at()));
+                        }
+                        // Step 1507: colours and the readable font.
+                        7 | 8 => {
+                            let was = (eye_now(), screen_eye());
+                            if m.a0 == 8 {
+                                neo_gfx::set_readable_font(m.a1 != 0);
+                            } else {
+                                let kind = (m.a1 & 0xFF).min(neo_gfx::colours::GREY as u64);
+                                EYE.store(kind | m.a1 & 0x100, Ordering::Relaxed);
+                            }
+                            if was != (eye_now(), screen_eye()) {
+                                neo_gfx::colours::set(eye_now() as u8);
+                                paint_wall();
+                                desk.restyle();
+                                desk.tell_contrast();
+                            }
+                        }
                         1 => {
                             // The interface scale (step 155): a smaller desk,
                             // drawn larger; windows kept inside it.
@@ -14030,7 +14206,7 @@ fn neo_main() -> i64 {
                             .ctx_target(p)
                             .unwrap_or_else(|| desk.hit(p).and_then(|i| desk.windows[i]).map(|w| w.seq));
                         if MENU_OPEN.swap(false, Ordering::Relaxed) {
-                            add(union(menu_at(), neo_box_at()));
+                            add(menu_area());
                         }
                         ctx_open(p, target);
                         add(ctx_at());
@@ -14304,6 +14480,13 @@ fn neo_main() -> i64 {
                 }
             }
             answer_from = 0;
+        }
+        // Step 1508: the on-screen keyboard's repeat and dwell.
+        let osk_was = osk::at();
+        if osk::tick() {
+            let r = union(osk_was, osk::at());
+            repaint(&screen, r, &desk, now, &dog, &calc);
+            out.present(r);
         }
         // Step 1413: held still long enough (0.6 s): the right-click menu.
         if let Some((t0, q)) = hold {

@@ -689,7 +689,7 @@ fn filters(arg: &str, rest: &mut crate::Txt) -> Filters<'static> {
 const KINDS: [(&str, &str, &[&str]); 5] = [
     ("picture", "slika", &["jpg", "jpeg", "png", "bmp", "gif", "iff"]),
     ("text", "tekst", &["txt", "md", "eml", "csv", "docx", "odt"]),
-    ("sound", "zvuk", &["wav", "mod", "mp3", "ogg", "flac"]),
+    ("sound", "zvuk", &["wav", "mod", "mp3", "ogg", "oga", "opus", "flac"]),
     ("video", "video", &["mp4", "mkv", "mov", "webm", "avi"]),
     ("archive", "arhiva", &["zip", "iso", "neoapp", "timetrip"]),
 ];

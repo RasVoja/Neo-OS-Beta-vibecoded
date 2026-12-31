@@ -200,34 +200,82 @@ impl Stream {
                 }
                 self.used = self.have;
             }
-            let rest = &mp3[used..];
-            if rest.is_empty() || !last && rest.len() < 4096 {
-                return (used, n);
+            match self.next(&mp3[used..], last) {
+                Next::More(k) => used += k,
+                Next::Out => return (if last { mp3.len() } else { used }, n),
+                Next::Hungry => return (used, n),
             }
-            let (took, got) = self.dec.decode(rest, &mut self.pcm);
-            if took == 0 {
-                // Nothing more can be found in what is here.
-                return (if last { mp3.len() } else { used }, n);
-            }
-            used += took;
-            let Ok(info) = got else { continue };
-            let ch = info.channels.num() as usize;
-            let count = info.samples_produced * ch;
-            if count == 0 {
-                continue;
-            }
-            let fm =
-                Format { channels: ch as u16, rate: info.sample_rate, bits: 16, data: 0, data_len: usize::MAX / 2 };
-            if self.reader.as_ref().is_none_or(|r| r.format.channels != fm.channels || r.format.rate != fm.rate) {
-                self.reader = Some(Reader::new(fm));
-            }
-            for (k, v) in self.pcm[..count].iter().enumerate() {
-                self.bytes[2 * k..2 * k + 2].copy_from_slice(&v.to_le_bytes());
-            }
-            self.have = 2 * count;
-            self.used = 0;
         }
     }
+
+    /// The next frame of the file into `pcm`.
+    fn next(&mut self, rest: &[u8], last: bool) -> Next {
+        if rest.is_empty() || !last && rest.len() < 4096 {
+            return Next::Hungry;
+        }
+        let (took, got) = self.dec.decode(rest, &mut self.pcm);
+        if took == 0 {
+            // Nothing more can be found in what is here.
+            return Next::Out;
+        }
+        let Ok(info) = got else { return Next::More(took) };
+        let ch = info.channels.num() as usize;
+        let count = info.samples_produced * ch;
+        if count == 0 {
+            return Next::More(took);
+        }
+        let fm = Format { channels: ch as u16, rate: info.sample_rate, bits: 16, data: 0, data_len: usize::MAX / 2 };
+        if self.reader.as_ref().is_none_or(|r| r.format.channels != fm.channels || r.format.rate != fm.rate) {
+            self.reader = Some(Reader::new(fm));
+        }
+        for (k, v) in self.pcm[..count].iter().enumerate() {
+            self.bytes[2 * k..2 * k + 2].copy_from_slice(&v.to_le_bytes());
+        }
+        self.have = 2 * count;
+        self.used = 0;
+        Next::More(took)
+    }
+
+    /// Step 1530: as `push`, but the frames as they are in the file:
+    /// stereo, at `rate`. Stops where the rate changes.
+    pub fn frames(&mut self, mp3: &[u8], out: &mut [[i32; 2]], last: bool) -> (usize, usize) {
+        let (mut used, mut n) = (0, 0);
+        let mut rate = 0;
+        loop {
+            if self.used < self.have {
+                let Some(fm) = self.reader.as_ref().map(|r| r.format) else { return (used, n) };
+                if rate != 0 && fm.rate != rate {
+                    return (used, n);
+                }
+                rate = fm.rate;
+                let (u, k) = crate::full::wav(&fm, &self.bytes[self.used..self.have], &mut out[n..]);
+                self.used = if u == 0 && n < out.len() { self.have } else { self.used + u };
+                n += k;
+                if n == out.len() {
+                    return (used, n);
+                }
+                continue;
+            }
+            match self.next(&mp3[used..], last) {
+                Next::More(k) => used += k,
+                Next::Out => return (if last { mp3.len() } else { used }, n),
+                Next::Hungry => return (used, n),
+            }
+        }
+    }
+
+    /// The rate of the last frame, 0 before the first.
+    pub fn rate(&self) -> u32 {
+        self.reader.as_ref().map_or(0, |r| r.format.rate)
+    }
+}
+
+/// What came of asking the decoder for one frame.
+enum Next {
+    /// So many bytes went; a frame may be there.
+    More(usize),
+    Out,
+    Hungry,
 }
 
 /// How many working-form samples a second of sound is (for callers that

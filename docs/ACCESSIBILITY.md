@@ -36,7 +36,7 @@ Still to do from it: the start menu and boot screens in white on black, Linux bo
 | 1502 | **Black pointer with a clear white edge** in every look | 0.25 pm |
 | 1503 | Magnifier, Win+plus, follows pointer, text cursor and focus | 1 pm |
 
-Then in 1.0: screen reader Orca over AT-SPI2 (1504), slow, bounce and mouse keys (1505), mouse settings (1506), colour-blind palettes and a readable font (1507), on-screen keyboard (1508), a test with real users (1510); in 1.1 Braille displays (1509) and accessibility memory on every Neo you move to (904).
+Coded after that (round 102, first parts, tried in QEMU only): slow, bounce and mouse keys (1505), mouse settings (1506), colours for colour-blind eyes and a readable font (1507), an on-screen keyboard (1508). Then in 1.0: screen reader Orca over AT-SPI2 (1504), a test with real users (1510); in 1.1 Braille displays (1509) and accessibility memory on every Neo you move to (904).
 
 ## 3. Where Neo is better than the competition
 

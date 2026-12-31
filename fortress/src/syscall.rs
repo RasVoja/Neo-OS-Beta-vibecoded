@@ -238,7 +238,15 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
                     // 2 December 2026): the reset keys are the kernel's, as
                     // they are for USB keyboards.
                     #[cfg(target_arch = "x86_64")]
-                    crate::reset::key(a1 as u16, a1 >> 16 & 1 != 0);
+                    {
+                        let (code, down) = (a1 as u16, a1 >> 16 & 1 != 0);
+                        crate::reset::key(code, down);
+                        // Step 1505: 1 says the kernel does the rest.
+                        if crate::keys::active() {
+                            crate::keys::event(code, down);
+                            return 1;
+                        }
+                    }
                 } else {
                     crate::input::push_key(a1 as u8, a1 >> 8 & 0xF);
                 }
@@ -248,6 +256,11 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
             // only: a click on a line of the Help page runs it in Neo DOS.
             Some(Kind::KeyFocus) if a2 == 1 => {
                 crate::input::push_console(a1 as u8);
+                Ok(0)
+            }
+            // Its on-screen keyboard (step 1508) types as a real one does.
+            Some(Kind::KeyFocus) if a2 == 0 => {
+                crate::input::push_key(a1 as u8, a1 >> 8 & 0xF);
                 Ok(0)
             }
             Some(_) => Err(ERR_DENIED),
@@ -742,6 +755,19 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         let b = unsafe { core::slice::from_raw_parts_mut(buf as *mut u8, len as usize) };
         return Ok(crate::net::tcp::call(b) as u64);
     }
+    // The music queue (step 1530): four words, then the frames.
+    if which == 60 {
+        // Checked above: mapped, writable and the program's own.
+        let b = unsafe { core::slice::from_raw_parts_mut(buf as *mut u8, len as usize) };
+        #[cfg(target_arch = "x86_64")]
+        return Ok(crate::music::call(b) as u64);
+        #[cfg(not(target_arch = "x86_64"))]
+        {
+            // Sound on ARM comes later: "no card".
+            b.iter_mut().take(16).for_each(|x| *x = 0);
+            return Ok(16);
+        }
+    }
     // Sound coming in (step 889): text, or the samples themselves.
     #[cfg(target_arch = "x86_64")]
     if which == 56 {
@@ -1087,6 +1113,12 @@ fn keyboard_layout(handle: u64, op: u64) -> Result<u64, u64> {
         // Sticky keys (step 152): 5 off, 6 on; 7 asks the layout with
         // sticky keys in bit 8 (the PS/2 keyboard service, every key).
         5 | 6 => crate::input::set_sticky(op == 6),
+        // Steps 1505 and 1506: a setting of the keys or the mouse, which
+        // one in the high half, from Neo DOS only.
+        #[cfg(target_arch = "x86_64")]
+        _ if op >> 32 != 0 && !by_user => {
+            return if crate::keys::set(op >> 32, op & 0xFFFF_FFFF) { Ok(0) } else { Err(ERR_DENIED) };
+        }
         7 => return Ok(crate::input::layout() | (crate::input::sticky() as u64) << 8),
         _ => return Err(ERR_DENIED),
     }

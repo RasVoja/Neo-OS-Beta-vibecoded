@@ -435,7 +435,7 @@ const PLUMBING: &str = "DH0:plumbing";
 
 /// The rules everyone starts with: kind, then the command (`{}` is the
 /// text). DH0:plumbing's own lines come first.
-const RULES: [(&str, &str); 13] = [
+const RULES: [(&str, &str); 17] = [
     ("url", "voyager {}"),
     ("mail", "quill mail note.md TO {}"),
     ("address", "streets \"{}\""),
@@ -447,6 +447,10 @@ const RULES: [(&str, &str); 13] = [
     (".zip", "dir {}/"),
     (".iso", "disc mount {}"),
     (".wav", "wave play {}"),
+    (".mp3", "soundbox {}"),
+    (".flac", "soundbox {}"),
+    (".ogg", "soundbox {}"),
+    (".opus", "soundbox {}"),
     (".xlsx", "sheet {}"),
     ("word", "search {}"),
 ];

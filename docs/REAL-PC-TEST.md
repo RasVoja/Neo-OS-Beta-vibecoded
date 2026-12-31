@@ -630,6 +630,35 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gc. Full sound, FLAC, OGG and Opus (31 December 2026, round 103)
+
+About 10 minutes. So far tried only in the virtual machine. Copy a few songs of yours to `DH0:Music/`: one FLAC, one MP3, and an OGG or Opus if you have one.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SOUNDBOX`, play an MP3 you know well, on your 2.0 speakers | stereo, clear highs, bass on the woofer; no crackle and no gaps |
+| 2 | Read the grey line under the bar | the file's rate and what the card plays, for example *44.1 kHz, 16 bit; the card plays 44.1 kHz*; send a photo |
+| 3 | Play a FLAC; better still one of 24 bits and 96 kHz | it plays; the line says 24 bit and 96 kHz, or that the card plays 48 |
+| 4 | Left and right arrow a few times, then Space twice | 5 seconds back and forward, pause and on, without a click |
+| 5 | Q three times | Saving (duller, mono), Exact, Full; the music goes on |
+| 6 | While music plays, open and close windows and drag one | the music does not stop or crackle; system sounds are heard over it |
+| 7 | Double click on a song in the Drawer | Sound Box opens and plays it |
+| 8 | If you have a whole album in one FLAC file with a cue sheet inside | its tracks are in the list, with a number |
+
+## 4gb. Keys, mouse, colours and letters for everyone (31 December 2026, round 102)
+
+About 10 minutes. So far tried only in the virtual machine.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Hold a letter in Quill or Neo DOS on your USB keyboard | it repeats after about half a second |
+| 2 | Tools › *Keyboard and mouse…* (or `HANDS`): change *Pointer speed* and *Double click within*, try them in the two boxes, F1, then Esc | the change is felt at once and stays after a restart; F8 puts everything back |
+| 3 | In the same window *Mouse from the keypad* on, then 4, 6, 8, 2 and 5 on the keypad | the pointer moves, 5 clicks; turn it off again |
+| 4 | Prefs › Access › *Colours for your eye* › *Green is weaker*, then *Colours change pictures and films too* | first only buttons and charts change, then the whole screen; *As they are* brings the old colours back |
+| 5 | Prefs › Access › *Readable font* | text in every open program changes at once; say which one you like more |
+| 6 | Quick panel (Win+A) › *On-screen keyboard*; type *hvala* in Quill with the mouse only, use a suggested word | letters go into Quill; the SR key changes the layout to Cyrillic and back |
+| 7 | `OSK DWELL 900`, rest the pointer on a key without a click | the key types itself after about a second; `OSK DWELL OFF`, `OSK OFF` |
+
 ## 4ga. Anti freeze: the desk comes back by itself (31 December 2026, round 101)
 
 About 5 minutes. So far tried only in the virtual machine.

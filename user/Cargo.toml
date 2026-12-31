@@ -16,6 +16,12 @@ opt-level = "s"
 # Neo Zen (step 391): no symbol tables in BOOT:, nothing reads them; the
 # boot image stays under scripts/zen-limits.txt.
 strip = true
+# One unit a crate: 100 KiB less of Neo DOS in BOOT: (round 103), for a
+# build a few seconds longer. The desk comes out smaller with the usual 16.
+codegen-units = 1
+
+[profile.release.package.display]
+codegen-units = 16
 
 # Step 1479: the few hot libraries are built for speed, everything else
 # stays small. Measured (host tests `speed`): photos 1.7 to 2.2 times faster,

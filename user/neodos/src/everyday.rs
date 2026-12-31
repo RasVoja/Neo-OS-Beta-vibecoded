@@ -356,7 +356,7 @@ fn kind(file: &str) -> usize {
         1
     } else if word_is(e, &["csv", "tsv", "xlsx"]) {
         2
-    } else if word_is(e, &["wav", "mod", "mp3", "ogg", "flac"]) {
+    } else if word_is(e, &["wav", "mod", "mp3", "ogg", "oga", "opus", "flac"]) {
         3
     } else {
         4
@@ -694,7 +694,7 @@ pub fn query(shell: &Shell, arg: &str) {
 // ---------------------------------------------------- OPEN, OPENWITH
 
 /// Each type's program: extension, the command (the file goes after).
-const OPEN_WITH: [(&str, &str); 22] = [
+const OPEN_WITH: [(&str, &str); 27] = [
     ("txt", "type"),
     ("md", "type"),
     // Step 766: Word and LibreOffice documents open in Quill's window.
@@ -704,6 +704,12 @@ const OPEN_WITH: [(&str, &str); 22] = [
     ("tsv", "table"),
     ("xlsx", "sheet"),
     ("wav", "talas open"),
+    // Step 1531: music plays in the Hi Fi Sound Box.
+    ("mp3", "soundbox"),
+    ("flac", "soundbox"),
+    ("ogg", "soundbox"),
+    ("oga", "soundbox"),
+    ("opus", "soundbox"),
     ("mp4", "video info"),
     ("mkv", "video info"),
     ("mov", "video info"),
@@ -731,7 +737,11 @@ fn own_choice(ext: &str) -> Option<&'static str> {
 /// OPEN <file>: the command that opens it, by its type.
 pub fn open_file(shell: &Shell, file: &str) -> Option<Txt> {
     let file = file.trim();
-    if file.is_empty() || shell.open(file).map(neo_rt::close).is_none() {
+    if file.is_empty() {
+        return None;
+    }
+    if shell.open(file).map(neo_rt::close).is_none() {
+        println!("{} {}", tr("Nema fajla", "There is no file"), file);
         return None;
     }
     let ext = ext_of(file);

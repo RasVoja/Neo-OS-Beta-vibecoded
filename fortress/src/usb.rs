@@ -919,7 +919,6 @@ fn reset_hub_port(
 
 use crate::sync::SpinLock;
 use core::sync::atomic::{AtomicU64, Ordering};
-use neo_keys::Keys;
 
 const TRB_NORMAL: u32 = 1;
 const TRB_CONFIGURE_ENDPOINT: u32 = 12;
@@ -945,7 +944,6 @@ struct Reader {
     ring: ProducerRing,
     size: u16,
     previous: [u8; 8],
-    keys: Keys,
     /// A mouse in report protocol: its layout (None: the boot layout).
     pointer: Option<crate::hid::Pointer>,
 }
@@ -1019,18 +1017,8 @@ fn configure(c: &mut Controller, d: &Device, address: u8, size: u16, b_interval:
     }
     let buffers = buffers.unwrap_or_default();
     let pages = [ring.base, input, buffers];
-    let mut r = Reader {
-        ctl: c.id,
-        slot: d.slot,
-        pages,
-        dci,
-        kind: d.kind,
-        ring,
-        size,
-        previous: [0; 8],
-        keys: Keys::default(),
-        pointer: d.pointer,
-    };
+    let mut r =
+        Reader { ctl: c.id, slot: d.slot, pages, dci, kind: d.kind, ring, size, previous: [0; 8], pointer: d.pointer };
     for i in 0..QUEUED as u64 {
         r.queue(buffers + 64 * i);
     }
@@ -1102,17 +1090,8 @@ impl Reader {
     /// One key event through neo-keys, as the other keyboard drivers do.
     fn key(&mut self, code: u16, down: bool) {
         crate::reset::key(code, down);
-        let now = crate::input::layout();
-        self.keys.layout = neo_keys::Layout::from_number(now);
-        self.keys.sticky = crate::input::sticky();
-        let mut out = [0; 4];
-        let n = self.keys.key_bytes(code, down, &mut out);
-        if self.keys.layout.number() != now {
-            crate::input::user_layout(self.keys.layout.number());
-        }
-        for &b in &out[..n] {
-            crate::input::push_key(b, self.keys.modifiers());
-        }
+        // The user's settings for keys, the repeat and the translation.
+        crate::keys::event(code, down);
     }
 }
 
@@ -1436,6 +1415,9 @@ fn forget(c: &mut Controller, path: &str) {
     }
     // The controller has let go of the slots: their memory is free.
     c.drop_events_for(&gone.iter().map(|d| d.slot).collect::<alloc::vec::Vec<_>>());
+    if !readers.is_empty() {
+        crate::keys::pulled_out();
+    }
     for r in &readers {
         r.pages.iter().copied().for_each(frame::free);
     }

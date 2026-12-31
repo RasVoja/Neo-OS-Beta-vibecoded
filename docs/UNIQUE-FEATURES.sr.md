@@ -100,7 +100,7 @@ Nisu nove, i u tome je poenta: svaka je olakšala život na sistemu koji su ljud
 
 ## Pristupačnost (obećanje, ne tvrdnja o jedinstvenosti)
 
-Većinu ovoga imaju i drugi sistemi; ovde je zato što ga je vlasnik tražio kao čvrst deo plana, a ne kao dodatak. Koraci kodiranja 150 do 159 u [PROGRESS.md](PROGRESS.md). Sve je **[1.0]**. Stanje 31. decembra 2026: visok kontrast (svetao), okvir fokusa, lepljivi tasteri, pokazivač 1x do 3x, veličina stola, krupan režim i titlovi su kodirani; veličina slova u svakom programu, *Visok kontrast taman* (belo na crnom), crn pokazivač sa belom ivicom i lupa idu prvi (koraci 1500 do 1503); pun čitač ekrana, spori, odbojni tasteri i miš sa tastature, palete za daltoniste i čitljiv font su koraci 1504 do 1507, Brajev red 1509 (1.1). Detalji u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).
+Većinu ovoga imaju i drugi sistemi; ovde je zato što ga je vlasnik tražio kao čvrst deo plana, a ne kao dodatak. Koraci kodiranja 150 do 159 u [PROGRESS.md](PROGRESS.md). Sve je **[1.0]**. Stanje 31. decembra 2026: visok kontrast (svetao), okvir fokusa, lepljivi tasteri, pokazivač 1x do 3x, veličina stola, krupan režim i titlovi su kodirani; veličina slova u svakom programu, *Visok kontrast taman* (belo na crnom), crn pokazivač sa belom ivicom i lupa idu prvi (koraci 1500 do 1503); spori, odbojni tasteri i miš sa tastature, podešavanja miša, boje za daltoniste, čitljiviji font i tastatura na ekranu su kodirani u prvim delovima (koraci 1505 do 1508); pun čitač ekrana je korak 1504, Brajev red 1509 (1.1). Detalji u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).
 
 | Funkcija | Šta NBPOS radi | Stanje |
 | --- | --- | --- |
