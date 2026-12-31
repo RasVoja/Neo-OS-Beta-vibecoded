@@ -320,8 +320,18 @@ fn read_line<'a>(keys: &mut Keyboard, line: &'a mut [u8; LINE_MAX], hist: &mut H
     r
 }
 
+/// A half-typed line put aside for a line from the desk (its bytes, how
+/// many, and whether it waits).
+static mut KEPT: ([u8; LINE_MAX], usize, bool) = ([0; LINE_MAX], 0, false);
+
 fn read_line_keys<'a>(keys: &mut Keyboard, line: &'a mut [u8; LINE_MAX], hist: &mut History) -> Option<&'a str> {
     let mut ed = Editor { line, len: 0, cur: 0 };
+    // What was being typed when the desk kept a setting comes back.
+    // Safe: Neo DOS reads its lines in one thread.
+    let kept = unsafe { &mut *core::ptr::addr_of_mut!(KEPT) };
+    if core::mem::take(&mut kept.2) {
+        ed.replace(&kept.0[..kept.1]);
+    }
     // How far back in the history the line shown is (0: the one being
     // typed, kept in `draft` while an older one is shown).
     let mut back = 0;
@@ -380,6 +390,14 @@ fn read_line_keys<'a>(keys: &mut Keyboard, line: &'a mut [u8; LINE_MAX], hist: &
             (_, 0x05) => _ = ed.end(),
             // Ctrl+X (AmigaDOS) and Ctrl+U: clear the line.
             (_, 0x18 | 0x15) => _ = ed.replace(b""),
+            // From the desk (Ctrl+Y): the language or the keyboard was
+            // switched, and a line that keeps it follows. The half-typed
+            // line waits and is shown again after it.
+            (_, 0x19) => {
+                kept.0[..ed.len].copy_from_slice(&ed.line[..ed.len]);
+                (kept.1, kept.2) = (ed.len, ed.len > 0);
+                _ = ed.replace(b"");
+            }
             // Ctrl+] from the desk (owner, 2026-12-27): a menu's line while
             // Neo DOS is put away; its answer goes to a message window.
             (_, 0x1D) => {
@@ -838,7 +856,7 @@ impl Shell {
             // TEMP: and T: were turned into RAM:t/ before the command ran;
             // say so, so that T:name and TEMP:name read as the same place
             // (the owner's test of S-151b, 3.12.2026).
-            if name.len() >= 6 && name[..6].eq_ignore_ascii_case("ram:t/") {
+            if name.len() >= 6 && name.as_bytes()[..6].eq_ignore_ascii_case(b"ram:t/") {
                 println!("  (TEMP: and T: are both RAM:t/; TEMP lists what is there)");
             }
             neo_rt::dijana_tip(neo_rt::TIP_NO_FILE);
@@ -965,7 +983,7 @@ impl Shell {
             Error::Denied => {
                 usable::happened("readonly");
                 println!("{}: that volume is read only (or bin/ is kept)", what);
-                if what.len() >= 5 && what[..5].eq_ignore_ascii_case("boot:") {
+                if what.len() >= 5 && what.as_bytes()[..5].eq_ignore_ascii_case(b"boot:") {
                     println!("  BOOT: is the boot image. Write to the disk: WRITE DH0:name.txt text");
                 }
             }
@@ -2101,7 +2119,7 @@ impl Shell {
             // TEMP: and T: were turned into RAM:t/ before the command ran;
             // say so, so that T:name and TEMP:name read as the same place
             // (the owner's test of S-151b, 3.12.2026).
-            if name.len() >= 6 && name[..6].eq_ignore_ascii_case("ram:t/") {
+            if name.len() >= 6 && name.as_bytes()[..6].eq_ignore_ascii_case(b"ram:t/") {
                 println!("  (TEMP: and T: are both RAM:t/; TEMP lists what is there)");
             }
             neo_rt::dijana_tip(neo_rt::TIP_NO_FILE);
@@ -8342,7 +8360,9 @@ fn neo_main() -> i64 {
         };
         // EDIT needs the keyboard, so only the typed line can start it.
         let text = text.trim();
-        if text.len() >= 4 && text[..4].eq_ignore_ascii_case("more") && (text.len() == 4 || text.as_bytes()[4] == b' ')
+        if text.len() >= 4
+            && text.as_bytes()[..4].eq_ignore_ascii_case(b"more")
+            && (text.len() == 4 || text.as_bytes()[4] == b' ')
         {
             let mut name = [0u8; LINE_MAX];
             let n = text[4..].trim().len();
@@ -8355,7 +8375,9 @@ fn neo_main() -> i64 {
             look_menu(&mut *keys, &mut hist, false);
             continue;
         }
-        if text.len() >= 4 && text[..4].eq_ignore_ascii_case("edit") && (text.len() == 4 || text.as_bytes()[4] == b' ')
+        if text.len() >= 4
+            && text.as_bytes()[..4].eq_ignore_ascii_case(b"edit")
+            && (text.len() == 4 || text.as_bytes()[4] == b' ')
         {
             let mut name = [0u8; LINE_MAX];
             let n = text[4..].trim().len();

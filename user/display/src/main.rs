@@ -4344,7 +4344,7 @@ fn next_language(desk: &mut Desk, dog: &mut Dijana) {
     let (sr, en) = lang::name(lang::get());
     dog.say(lang_say(sr), en);
     dog.wake();
-    let keys = [0x18].iter().chain(b"setenv save lang ".iter());
+    let keys = [0x19].iter().chain(b"setenv save lang ".iter());
     for b in keys.chain(lang::word(lang::get()).as_bytes()).chain(b"\r") {
         let _ = neo_rt::type_to_console(FOCUS, *b);
     }
@@ -4354,7 +4354,7 @@ fn next_language(desk: &mut Desk, dog: &mut Dijana) {
 /// again at the next start (the owner's Cyrillic test, 9.12.2026).
 fn keep_layout(layout: u64) {
     let word = ["us", "sr", "cyr"][layout.min(2) as usize];
-    let keys = [0x18].iter().chain(b"setenv save kbd ".iter());
+    let keys = [0x19].iter().chain(b"setenv save kbd ".iter());
     for b in keys.chain(word.as_bytes()).chain(b"\r") {
         let _ = neo_rt::type_to_console(FOCUS, *b);
     }

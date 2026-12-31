@@ -433,7 +433,7 @@ pub fn freeze(arg: &str, thaw: bool) {
 
 /// Whether a line is a `neo:` link.
 pub fn is_link(text: &str) -> bool {
-    text.len() > 4 && text[..4].eq_ignore_ascii_case("neo:")
+    text.len() > 4 && text.as_bytes()[..4].eq_ignore_ascii_case(b"neo:")
 }
 
 /// `%20` and `+` as spaces.
