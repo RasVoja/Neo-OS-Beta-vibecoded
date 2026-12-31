@@ -45,7 +45,7 @@ Indie-level games made in Neo itself, in **Neo BASIC** (small games and the lear
 | **Forest Bane** (SR *Šumski Bane*) | 2D action platformer to explore (metroidvania), the game already named in [GAMES.md](GAMES.md) without a step; it gets its steps here | Rust on `neo-game.library` | Worlds in Fruška Gora, Tara, the Đerdap gorge and Stara planina, with local animals as friends and foes | **models: Hollow Knight** (Team Cherry, PC, 2017) **and Hollow Knight: Silksong** (Team Cherry, PC, 2025), owner, 31 December 2026; also Giana Sisters (Time Warp, Amiga, 1987) |
 | **Sputnik 89** (working name) | Fixed-screen shoot 'em up in the Osternostalgie look: waves of enemies swoop in formation, power-ups and a shop between levels, as in its model | Rust on `neo-game.library` | East European space-age style, a Galaksija-style boot screen, the SPUTNIK egg of step 417 grows into the game | **model: Warblade** (Edgar M. Vigdal, Amiga, 1997; PC 2002), owner, 31 December 2026; also Chromium B.S.U. (free, Linux, 2000) |
 
-Warblade Neo stays out until its licence exists ([GAMES.md](GAMES.md)). Crystal and its Jewels mode (step 801) keep their own plan.
+Sputnik 89 is **our own clone of Warblade** (owner, 31 December 2026): the same kind of play, our own code, art, names, music and text; the licensed Warblade Neo port (1038) is dropped. Crystal and its Jewels mode (step 801) keep their own plan.
 
 ### Steps
 
@@ -108,7 +108,7 @@ The demos of Orbit and Arena 22 already exist as steps 804 and 803 (1.2, our own
 | 971 | **Arena 22, the full game**: a campaign of days in Belgrade in 2126 from the home arena at Belgrade Waterfront (as in Day One, 1378) to Ušće, Terazije and other Belgrade places, then real arenas in cities that have one (Pula, the Colosseum in Rome, Verona, Nîmes, Viminacium near Kostolac), all drawn by us; arena and background destructible in the fight (the owner, 24 December 2026); build and upgrade your fighting robot between days, a story, LAN co-op and duels, mod files | Arena combat | 803 | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga and Atari ST, 1991) | 6 pm |
 | | **Theme 2 in all** | | | | **67.25 pm** (demos 5.25, games 62) |
 
-Items moved from 1.2 if 1.2 overflows (Neo Studio 1030, NBPOS on phones 1033, export to Android and iOS 1034) keep their numbers when they move. Warblade Neo (1038) belongs here once its licence exists ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1001 to 1058).
+Items moved from 1.2 if 1.2 overflows (Neo Studio 1030, NBPOS on phones 1033, export to Android and iOS 1034) keep their numbers when they move. Warblade Neo (1038) is dropped; Sputnik 89 takes its place.
 
 ## Theme 3: menus from the Amiga world (steps 953 to 959)
 

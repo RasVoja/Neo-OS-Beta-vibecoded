@@ -1138,7 +1138,7 @@ Vlasnik je 23. decembra 2026, posle provere u [ADDITIONS-MAPPING.sr.md](ADDITION
 
 | Korak | Šta | Inspirisano | Oko | Stanje |
 | --- | --- | --- | --- | --- |
-| 1038 | **Warblade Neo**, tek kad licenca postoji ([GAMES.sr.md](GAMES.sr.md)) | Warblade (Edgar M. Vigdal, Amiga, 1990-te) | 3 č-m (procena) | čeka licencu, 1.3 |
+| 1038 | ~~Warblade Neo~~ | Warblade (Edgar M. Vigdal, Amiga, 1997) | 0 č-m (njegova 3 č-m se brišu; Sputnik 89 zadržava svojih 2,5 č-m) | **otpada (vlasnik, 31. decembar 2026): bez licence; Sputnik 89 (931) je naša igra u stilu Warblade-a** |
 | 1039 | **Neo Retro i686** za 32-bitne PC-jeve | | nije procenjeno | ideja, verzija nije odlučena |
 
 **Četiri razrešena sudara.** Dva plana su koristila iste brojeve koraka. Strana koja je već kodirana ili se pominje u kodu zadržava broj; druga strana se pomera (vlasnik, 23. decembar 2026). Školsko zvono je bilo navedeno i u 168 do 189 i kao 960; sada je samo 960.

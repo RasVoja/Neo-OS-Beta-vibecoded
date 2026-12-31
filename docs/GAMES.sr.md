@@ -19,7 +19,7 @@ Preuzeto sa strane Neo igre iz pregleda. „Originalno” znači originalna igra
 | Uskoci | Pomorska avantura, Jadran, 16. vek | Originalno | **1.3.** Najveća igra; početi od trgovine i plovidbe |
 | Ponoćni poker | Karte, 18+ | Originalno | **1.3, samo odrasli profil.** Skriven na dečjim profilima ([KIDS.sr.md](KIDS.sr.md)); traži profil sa proverenim uzrastom |
 | Školsko zvono | Školska avantura, pogled sa strane, u stilu ZX Spectruma | **Originalno**, omaž igri *Skool Daze* (Microsphere, 1984, ZX Spectrum) | **1.3.** Svoj đak u školi punoj nastavnika i drugara koji idu po rasporedu časova; umesto praćke, pobeđuje se odgovorima na pitanja iz Neo Škole (matematika, jezici, istorija) i pomaganjem drugarima. Izgled Spectruma (8 boja, „sudar atributa” kao filter po želji), zvuk u stilu Spectrum zvučnika. Namerno edukativna: pitanja dolaze iz paketa Neo Škole, nastavnici mogu dodati svoja |
-| Warblade Neo | Pucačina | **Licencirano**, nosilac prava imenovan u specifikaciji | **Ne dok licenca ne postoji.** Original je radio u 68030 jezgru; softverski remake je moguć kad se licenca dobije |
+| ~~Warblade Neo~~ | Pucačina | **Otpalo** (vlasnik, 31. decembar 2026): bez licence | Zamenio ga je **Sputnik 89** (korak 931, 1.3), naša igra u stilu Warblade-a sa našim kodom, izgledom i imenima |
 
 ## Šta je izloga značila i šta se menja
 
@@ -217,7 +217,7 @@ Inspirisano: SDL portovi za AmigaOS 4 i MorphOS (2000-te), domaći portovi igara
 2. Pasijans i Minolovac (traže Neo Kit i radnu površinu).
 3. Velemajstor, Kristal, Fliper Kosmos, Šumski Bane.
 4. Blok 70, Uskoci, Ponoćni poker, pa Potjera.
-5. Warblade Neo samo uz licencu.
+5. Sputnik 89 (naša igra u stilu Warblade-a) u 1.3; licencirani Warblade Neo otpada.
 6. Polica strategija: Freeciv i OpenTTD, pa UFO: Alien Invasion, FreeOrion i Widelands, pa OpenXcom („Branioci”) sa *Donesi fajlove svoje igre*.
 7. Verzija 1.1: domaći Neo portovi Open Games Pack-a (koraci 566 do 571).
 8. Verzija 1.3: Neo igre napravljene u Neo BASIC-u i Rust-u (Dijanin trag, Šumski Bane, Sputnik 89, koraci 924 do 940), demoi motora koji rastu u igre i ostale igre iznad sa Orbitom i Arenom 22 u punoj verziji (koraci 941 do 949 i 960 do 971) ([ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)).
@@ -229,4 +229,4 @@ Igre koriste ista pravila pomoći kao ostali programi ([HELP.sr.md](HELP.sr.md))
 
 > Na konceptnim računarima (Neo 500, 2000, 4000 i ručni NeoPocket; konceptni hardver, nije potreban) svaka igra bi pokazivala i neki Neo čip ili FPGA jezgro, a Arkada bi dobila FPGA jezgra. Ništa od toga nije potrebno za NBPOS; izdanje podešeno za taj hardver bilo bi samo optimizovana podverzija ([CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)).
 
-Koraci (23. decembar 2026): paket klasika (Pasijans, FreeCell, Srca, Minolovac) i osnovna igra Kristal su korak **1019** u 1.0; Warblade Neo je korak **1038**, 1.3, tek kad licenca postoji, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).
+Koraci (23. decembar 2026): paket klasika (Pasijans, FreeCell, Srca, Minolovac) i osnovna igra Kristal su korak **1019** u 1.0; Warblade Neo (korak **1038**) otpada (31. decembar 2026), Sputnik 89 je na njegovom mestu, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).

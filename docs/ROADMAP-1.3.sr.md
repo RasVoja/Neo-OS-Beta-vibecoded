@@ -45,7 +45,7 @@ Igre na nivou nezavisnih (indie) studija, napravljene u samom Neu, u **Neo BASIC
 | **Šumski Bane** (EN *Forest Bane*) | 2D akcioni platformer za istraživanje (metroidvanija), igra koja već postoji u [GAMES.sr.md](GAMES.sr.md) bez koraka; ovde dobija korake | Rust na `neo-game.library` | Svetovi na Fruškoj gori, Tari, u Đerdapskoj klisuri i na Staroj planini, domaće životinje kao prijatelji i protivnici | **uzori: Hollow Knight** (Team Cherry, PC, 2017) **i Hollow Knight: Silksong** (Team Cherry, PC, 2025), vlasnik, 31. decembar 2026; i Giana Sisters (Time Warp, Amiga, 1987) |
 | **Sputnik 89** (radno ime) | Pucačina na jednom ekranu u Osternostalgie izgledu: talasi neprijatelja uleću u formacijama, pojačanja i prodavnica između nivoa, kao kod uzora | Rust na `neo-game.library` | Istočnoevropski svemirski stil, ekran za start kao na Galaksiji, uskršnje jaje SPUTNIK iz koraka 417 raste u igru | **uzor: Warblade** (Edgar M. Vigdal, Amiga, 1997; PC 2002), vlasnik, 31. decembar 2026; i Chromium B.S.U. (slobodna, Linux, 2000) |
 
-Warblade Neo ostaje van dok licenca ne postoji ([GAMES.sr.md](GAMES.sr.md)). Kristal i njegov režim Dragulji (korak 801) imaju svoj plan.
+Sputnik 89 je **naš klon Warblade-a** (vlasnik, 31. decembar 2026): ista vrsta igre, naš kod, izgled, imena, muzika i tekst; licencirani port Warblade Neo (1038) otpada. Kristal i njegov režim Dragulji (korak 801) imaju svoj plan.
 
 ### Koraci
 
@@ -108,7 +108,7 @@ Demoi Orbite i Arene 22 već postoje kao koraci 804 i 803 (1.2, naš motor); 970
 | 971 | **Arena 22, puna igra**: kampanja kroz dane u Beogradu 2126. od domaće arene u Beogradu na vodi (kao u Prvom danu, 1378) do Ušća, Terazija i drugih beogradskih mesta, pa prave arene u gradovima koji ih imaju (Pula, Koloseum u Rimu, Verona, Nim, Viminacijum kod Kostolca), sve crtamo mi; arena i pozadina uništive u borbi (vlasnik, 24. decembar 2026); pravljenje i nadogradnja borbenog robota između dana, priča, LAN saradnja i dueli, mod fajlovi | Borba u areni | 803 | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga i Atari ST, 1991) | 6 č-m |
 | | **Tema 2 ukupno** | | | | **67,25 č-m** (demoi 5,25, igre 62) |
 
-Stavke koje prelaze iz 1.2 ako se prepuni (Neo Studio 1030, NBPOS na telefonima 1033, izvoz za Android i iOS 1034) zadržavaju svoje brojeve kad pređu. Warblade Neo (1038) ide ovde kad licenca postoji ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1001 do 1058).
+Stavke koje prelaze iz 1.2 ako se prepuni (Neo Studio 1030, NBPOS na telefonima 1033, izvoz za Android i iOS 1034) zadržavaju svoje brojeve kad pređu. Warblade Neo (1038) otpada; Sputnik 89 je na njegovom mestu.
 
 ## Tema 3: meniji iz Amiga sveta (koraci 953 do 959)
 

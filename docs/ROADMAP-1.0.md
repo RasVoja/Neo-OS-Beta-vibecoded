@@ -1138,7 +1138,7 @@ The owner asked on 23 December 2026, after the check in [ADDITIONS-MAPPING.md](A
 
 | Step | What | Inspired by | About | State |
 | --- | --- | --- | --- | --- |
-| 1038 | **Warblade Neo**, only once the licence exists ([GAMES.md](GAMES.md)) | Warblade (Edgar M. Vigdal, Amiga, 1990s) | 3 pm (estimate) | waits for the licence, 1.3 |
+| 1038 | ~~Warblade Neo~~ | Warblade (Edgar M. Vigdal, Amiga, 1997) | 0 pm (its 3 pm go to nobody; Sputnik 89 keeps its own 2.5 pm) | **dropped (owner, 31 December 2026): no licence; Sputnik 89 (931) is our own Warblade-style game** |
 | 1039 | **Neo Retro i686** for 32-bit PCs | | not estimated | idea, version undecided |
 
 **Four clashes resolved.** Two plans had used the same step numbers. The side already coded or referenced in the code keeps its number; the other side moves (the owner, 23 December 2026). School Bell was also named in 168 to 189 and as 960; it is 960 only.
