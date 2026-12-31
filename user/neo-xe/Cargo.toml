@@ -1,0 +1,6 @@
+[package]
+name = "neo-xe"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "The display engine of Intel Arc cards for Neo RTG (step 1260): which picture a pipe shows, a second picture in the card's memory and flips between the two without tearing. No heap; the card is behind a trait."

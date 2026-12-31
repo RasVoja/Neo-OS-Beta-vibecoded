@@ -1,6 +1,6 @@
 # Pero: priručnik
 
-[English](QUILL.md)
+[English](QUILL.md) · U čemu je Quill dobar, uz DreamCatcher i LibreOffice: [QUILL-GUIDE.sr.md](../QUILL-GUIDE.sr.md)
 
 Pero je program za pisanje, mali Word: običan tekst (`.txt`), Markdown (`.md`), HTML (`.html`), LibreOffice (`.odt`) i Word (`.docx`). Vrsta dolazi od imena fajla. Lako na vrhu: papir na kome pišeš. Moć ispod: isti fajl iz Neo DOS-a, njegovi stilovi, njegovi izvozi.
 

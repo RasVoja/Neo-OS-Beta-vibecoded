@@ -630,6 +630,78 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gk. Arena 22: zidovi, kolonada, burad i olupine (31. decembar 2026, runda 111)
+
+Oko 15 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ARENA22`, gađaj jedno mesto zadnjeg zida | pukotine, pa rupa kroz koju se vidi, pa taj deo pada; kroz otvor možeš da prođeš |
+| 2 | Gađaj stub pored reke | škripi i trese se, pa pada, a sa njim i krov; ako si ispod, gurne te u stranu, ne povredi te |
+| 3 | Pređi preko gomile, pa se sakrij iza nje | penješ se i silaziš; niski hici staju na njoj |
+| 4 | Pogledaj gore, u kule iza zadnjeg zida, i pucaj | prozori se gase jedan po jedan, staklo pada |
+| 5 | Priđi buretu, odmakni se, pogodi ga | krug pokazuje dokle doseže; droidi u njemu padaju, a drugo bure u krugu gori i ono |
+| 6 | Runda 3: obori *Oklopnika* | olupina se dimi, zaustavlja hice i možeš da je guraš |
+| 7 | Sruši zid pored reke i baci droida tamo (talas, bure) | pada u Savu uz pljusak |
+| 8 | Skreni naglo u punoj brzini | robot malo proklizava; Podešavanja › Uređaji › *proklizavanje* isključeno: ne proklizava |
+| 9 | Pobedi u rundi | sledeća počinje sa svim popravljenim; *popravka između rundi* isključena: ostaje srušeno |
+| 10 | Podešavanja › Uređaji › *Arena 22: ruši se* | *Samo predmeti*: zidovi i stubovi ostaju celi |
+
+Napiši da li igra ostaje glatka kad se mnogo toga ruši odjednom i da li proklizavanje pomaže ili smeta.
+
+## 4gj. Arena 22: četiri nova droida i tri nova oružja (31. decembar 2026, runda 110)
+
+Oko 15 minuta. Do sada probano samo u testovima i u QEMU. **Zapiši BitLocker ključ za oporavak pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ARENA22`, runda 1 | roj malih zelenih *Osa* pored Bumbara; kartica prvi put kaže ko su |
+| 2 | Pobedi i pogledaj vrh ekrana nadogradnje | *Novo: Sačmara*; T daje pet sekundi sa njom protiv tri droida koji stoje, pa se kartice vraćaju kakve su bile |
+| 3 | Runda 2: gađaj *Kornjaču* spreda, pa je obiđi | štit odbija hice uz jasan zvuk; otpozadi pada posle tri pogotka |
+| 4 | Sačekaj na mestu gde pod puca, a drugi put se skloni | *Krtica* tu izlazi i baca te; drugi put promaši |
+| 5 | Runda 3: pogledaj zidove | *Pauci* hodaju po njima i bacaju mine; mina treperi i pišti, a pogođena puca |
+| 6 | Točkić miša, pa 1 do 5 | oružje se menja; njegovo ime i mesto svetle iznad kokpita |
+| 7 | 4, drži taster na više droida, pa pusti | crvene zagrade na najviše tri; rakete lete do njih, i do Kornjače spreda |
+| 8 | 5, drži na Oklopniku, i kroz staklo pored reke | stalan zrak; brzo se greje i stane; staklo ostaje celo |
+| 9 | Podešavanja › Uređaji › *Arena 22*: koliko droida, jedna vrsta isključena, desni taster | sledeća runda je takva |
+| 10 | Pobedi u rundi dok i dalje pucaš i mrdaš mišem | ekran za nadogradnju čeka; tasteri i miš odmah rade u njemu |
+| 11 | Podešavanja › Izgled, Zvuk, Korisnik: točkić ili dugmad *< 1 / 3 >* | svi redovi stanu u prozor, deo po deo |
+
+Napiši za svakog novog droida i oružje: prelako, taman ili preteško.
+
+## 4gi. Arena 22: ekran nadogradnje čeka, i svaki droid ima svoj zvuk (31. decembar 2026, runda 109)
+
+Oko 10 minuta. Do sada probano samo u testovima i u QEMU, gde zvuk može da se izmeri, ali ne i da se oceni sluhom. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ARENA22`, dobij rundu 1 dok držiš taster za paljbu | ekran nadogradnje ostaje; ništa se ne izabere samo |
+| 2 | Klikni jednu karticu, pa drugu | klik samo označava; ime, šta radi, promena u brojevima, Dijanin savet ispod |
+| 3 | R jednom, pa opet R | tri druge kartice; drugi put piše *iskorišćeno danas* |
+| 4 | *Sledeća runda* ili Enter | počinje runda 2; na sledećem ekranu *Tvoj robot* pokazuje šta si uzeo |
+| 5 | `ARENA22 NADOGRADNJA SVE`, igraj ponovo | svih dvanaest kartica; strelice, 1 do 9 ili klik označavaju |
+| 6 | Slušaj u rundi 2 i 3 | Bumbar zuji, Stršljenu lupaju elise, Oklopnik tutnji, svako sa svoje strane; tri kratka tona pre rakete, zvuk koji raste pre nego što Oklopnik puca |
+| 7 | Razbij staklo, barijeru, kontejner, lampu | četiri različita zvuka |
+| 8 | C u rundi | *Zvuk na ekranu*: ime i strelica ka strani sa koje dolazi |
+| 9 | `ZVUKIGRE RETRO`, `ZVUKIGRE PUSTI LOCK`, pa `ZVUKIGRE MODERN` | isti zvuk kao iz starog čipa, pa čist |
+| 10 | Podešavanja › Korisnik › *Igre: droidi* i tri ispod | svaki klizač menja samo svoju grupu |
+
+Napiši koji zvuk je preglasan, pretih ili neprijatan: to test ne može da kaže.
+
+## 4gh. Arc B580 prikazuje cele slike: prva proba (31. decembar 2026, runda 108)
+
+Oko 3 minuta, na računaru sa Arc B580. Do sada probano samo na zamišljenoj kartici u testovima, zato **prvo sačuvaj ono na čemu radiš**. **Zapiši BitLocker ključ pre testa.** Neo sam vraća karticu posle pet sekundi; ako slika posle toga nije dobra, drži Shift+Alt+Alt dve sekunde, a ako ni to ne pomogne, dugme Reset.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `GFX MODE` | izlaz, veličina i izmereni Hz (slika) |
+| 2 | `GFX FLIP` | šta proba radi; još se ništa ne dešava |
+| 3 | `GFX FLIP GO`, gledaj beli stub | 2 sekunde može da se lomi u stepenike, pa 3 sekunde sa pravim ivicama; sto je opet tu; slika svih redova |
+| 4 | Još jednom | isto |
+| 5 | Pomeraj prozore, igraj Arenu 22 minut | sve kao pre |
+
+Ako piše *Neo nije dirao karticu*, razlog stoji pored: slika tog reda je dovoljna.
+
 ## 4gg. BIOS iz menija i Word dokumenti sa fleša (31. decembar 2026, runda 107)
 
 Oko 5 minuta. Ono što si javio za S-188. Do sada probano samo u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**

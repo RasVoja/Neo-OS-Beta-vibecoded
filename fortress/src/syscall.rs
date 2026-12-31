@@ -874,6 +874,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         #[cfg(not(target_arch = "x86_64"))]
         62 => Some(alloc::string::String::from("adapter absent")),
         #[cfg(not(target_arch = "x86_64"))]
+        63 => Some(alloc::string::String::from("card none\n")),
+        #[cfg(not(target_arch = "x86_64"))]
         55 => Some(alloc::string::String::from("error the network on ARM comes later (AMD64 first)")),
         #[cfg(not(target_arch = "x86_64"))]
         54 => Some(alloc::string::String::from("Ambient: off.\n")),
@@ -979,6 +981,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
             25 => crate::gfx::edid_over_cable(),
             27 => crate::acpi::numa_text(),
             30 => crate::gfx::mode_text(),
+            // GFX FLIP (step 1260): about five seconds, all put back.
+            63 => crate::xe::test(),
             38 => crate::hda::chime_side(true),
             39 => crate::hda::chime_side(false),
             // Step 867: a clip the program put in the buffer (16-bit mono
@@ -1122,6 +1126,11 @@ fn focus_keys(handle: u64, target: u64, hold: u64) -> Result<u64, u64> {
     let port = if target == NO_HANDLE { None } else { Some(port(target, RIGHT_SEND)?) };
     match (hold, port) {
         (1, Some(p)) => crate::input::hold(p),
+        // The same, and the pointer waits at this place meanwhile.
+        (h, Some(p)) if h & 0xFFFF == 1 => {
+            crate::pointer::place((h >> 16 & 0xFFFF) as i64, (h >> 32 & 0xFFFF) as i64);
+            crate::input::hold(p);
+        }
         (2, _) => crate::input::let_go(),
         (_, port) => crate::input::set_focus(port),
     }

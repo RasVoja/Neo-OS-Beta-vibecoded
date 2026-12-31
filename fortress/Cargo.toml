@@ -16,3 +16,4 @@ neo-ring = { path = "../user/neo-ring" }
 neo-sound = { path = "../user/neo-sound" }
 neo-net = { path = "../user/neo-net" }
 neo-zip = { path = "../user/neo-zip" }
+neo-xe = { path = "../user/neo-xe" }

@@ -494,7 +494,7 @@ The first three things:
 Robots fighting, seen from the cockpit: Belgrade Waterfront 2126, three rounds, mouse and keys.
 
 - **Based on:** Neo's own code on neo-3dgui.library, its own physics; modelled on Trex Warrior (Amiga, 1991).
-- **Keys:** K controls, F physics, H a hint, M sound. ARENA22 OPTIONS says how it is set.
+- **Keys:** The wheel or 1 to 5 changes the weapon; rockets: hold, then let go. K controls, F physics, H a hint, M sound. After a round: arrows or a click mark, Enter takes, R draws again, T tries the new weapon. Walls, the colonnade and windows break; a barrel burns as far as its ring. ARENA22 OPTIONS says how it is set.
 - **Found by:** F1, `HELP ARENA`
 
 The first three things:

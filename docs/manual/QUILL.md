@@ -1,6 +1,6 @@
 # Quill: manual
 
-[Srpski](QUILL.sr.md)
+[Srpski](QUILL.sr.md) · What Quill is good at, with DreamCatcher and LibreOffice: [QUILL-GUIDE.md](../QUILL-GUIDE.md)
 
 Quill is the writing program, a small word processor: plain text (`.txt`), Markdown (`.md`), HTML (`.html`), LibreOffice (`.odt`) and Word (`.docx`). The kind comes from the file's name. Easy on top: paper to write on. Power underneath: the same file from Neo DOS, its styles, its exports.
 

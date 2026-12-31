@@ -1534,10 +1534,12 @@ expect "^  files    file types  *(the set in use)"
 # Steps 223, 224, 225, 302, 333 to 336, 366, 367 and 227 (11 December
 # 2026): Neo Kit gadgets, the theme file, Neo icons, thumbnails and their
 # cache, GFX MODE, Help for the whole system, TOUR FROM, NOTIFY.
-input='kit gadgets\rtheme test\ricons\rthumb\rthumb\rgfx mode\rhelp topics\rhelp disks\rhelp disks do\rtour from amiga\rnotify Zdravo\rendcli\r'
+input='kit gadgets\rtheme test\ricons\rthumb\rthumb\rgfx mode\rgfx flip go\rhelp topics\rhelp disks\rhelp disks do\rtour from amiga\rnotify Zdravo\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "gadgets: exit status $status, expected 33"
+# Step 1260: no Arc card in QEMU, so the try of flips says so.
+expect "^This try is for an Intel Arc B card\|^Ova proba je za Intel Arc B"
 expect "^  ProgressBar: 37/100 = 74 px of 200"
 expect "^  Unknown time: the block walks, and stands still with reduced motion.$"
 expect "^  PieChart (50, 25, 25): "
@@ -4742,7 +4744,7 @@ wait $keys || true
 extra=""
 [ "$status" -eq 33 ] || fail "Arena 22 in its window: exit status $status, expected 33"
 expect "^Arena 22: Day One. W A S D drives, the mouse or the arrows turn"
-expect "arena22 0.2 (31.12.2026)"
+expect "arena22 0.5 (31.12.2026)"
 
 # Steps 1630 to 1633: Arena 22 from the cockpit. The options are kept, and
 # in a round the window holds the mouse and the keys: W held drives, the
@@ -4753,7 +4755,7 @@ input='arena22 options\rarena22 controls keys\rarena22 mouse fast\rarena22 mouse
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "Arena 22 options: exit status $status, expected 33"
-expect "^Arena 22: controls mouse and keys, mouse normal, physics full. The same in Prefs"
+expect "^Arena 22: controls mouse and keys, mouse normal, physics full, upgrades one of three. The same in Prefs"
 expect "^Arena 22: controls keys only, mouse fast, inverted, physics simple."
 expect "^Arena 22: controls mouse and keys, mouse fast, physics full."
 expect "keys fast invert simple"
@@ -4767,9 +4769,47 @@ boot "neo.shell"
 wait $keys || true
 extra=""
 [ "$status" -eq 33 ] || fail "Arena 22 from the cockpit: exit status $status, expected 33"
-expect "^Saved arena22=.mouse fast straight full. to ENVARC:"
+expect "^Saved arena22=.mouse fast straight full one usual. to ENVARC:"
 expect "^The day: [0-9]* points, [0-9]* droids down, [1-9][0-9]* m driven, [1-9][0-9]* shots."
 expect "^Arena 22: controls mouse only, mouse fast, physics full."
+
+# Step 1644: the twelve upgrades and how they are offered.
+fresh_disk
+input='arena22 nadogradnja sve\rarena22 upgrade\rarena22 upgrade five\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Arena 22 upgrades: exit status $status, expected 33"
+expect "physics full, upgrades pick from all. The same in Prefs"
+expect "^  Cooling  *The gun cools faster. (100 -> 120 %)"
+expect "^  Loader  *The gun fires faster, shells and rockets load faster. (5.0 -> 6.2 shots a s)"
+expect "^Now: pick from all. ARENA22 UPGRADE ONE | SAME | ALL"
+expect "PHYSICS SIMPLE|FULL | UPGRADE ONE|SAME|ALL"
+
+# Steps 1639 and 1640: which droids come, and the five weapons.
+fresh_disk
+input='arena22 droids few\rarena22 droids mole off\rarena22 oruzje change wheel\rarena22 weapon right beam\rarena22 weapon right hammer\rgetenv arena22\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Arena 22 droids and weapons: exit status $status, expected 33"
+expect "^The droids of Arena 22, how many: few."
+expect "^  .x. Tortoise   Its shield is in front. Hit it from behind."
+expect "^  . . Mole       Where the floor cracks, it comes up. Move."
+expect "^  4 Homing rockets   Hold, then let go: up to three marks."
+expect "^Changed by: wheel only, order by number. Right button: Beam. An empty one gives way by itself: yes"
+expect "DROIDS .FEW|USUAL|MANY|name ON|OFF"
+expect "one few wheel right:beam droids:bhiwts"
+
+# Steps 1641 and 1642: what breaks, and what the full physics does.
+fresh_disk
+input='arena22 breaks some\rarena22 rusenje popravka ne\rarena22 physics wrecks off\rarena22 fizika klizanje ne\rarena22 breaks nothing\rgetenv arena22\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Arena 22 walls and wrecks: exit status $status, expected 33"
+expect "^What breaks in Arena 22: pillars and windows too. Mended between the rounds: no"
+expect "^Physics: full, wrecks stay: no, fast turns slide: no"
+expect "BREAKS .OBJECTS|SOME|ALL|REPAIR ON|OFF"
+expect "^x011400101010"
+expect "^Physics: full, wrecks stay: no, fast turns slide: no"
 
 # Steps 796 and 797: the 2.5D library under Arena 22 and its sound.
 # GAMESOUND keeps where the games' sound goes and how loud; its TEST
@@ -4787,7 +4827,7 @@ extra=""
 expect "^Game sound: headphones, volume 90 %."
 expect "^The game comes first: while it plays"
 expect "^Game sound test: a zap on the left, in front, then on the right. (Playing a stereo mix: 21600 frames, 900 ms.)"
-expect "^  Sound: 10 mixes of all 8 sounds in [0-9]* ms ([0-9]* frames a mix, neo-3dsound)."
+expect "^  Sound: 10 mixes of 24 sounds at once in [0-9]* ms ([0-9]* frames a mix, neo-3dsound)."
 expect "^Game sound: speakers, volume 90 %."
 python3 - "$wav" <<'PY' || fail "GAMESOUND TEST did not go from left to right"
 import struct, sys, wave
@@ -4805,6 +4845,38 @@ assert e(0, 0, 0.12) > 2 * e(1, 0, 0.12), ("the first zap is not on the left", e
 assert e(1, 0.5, 0.62) > 2 * e(0, 0.5, 0.62), ("the last zap is not on the right", e(0, 0.5, 0.62), e(1, 0.5, 0.62))
 assert loud[-1] - a < 1.0 * rate, ("the test is longer than its 0.9 s", loud[-1] - a)
 PY
+rm -f "$wav"
+# Step 1645: the groups, the Retro sound, sound on screen, the list. In a
+# round the nearest droids are heard: the WAV is not silent while nobody
+# fires, and C shows their names.
+wav=$(mktemp --suffix=.wav)
+fresh_disk
+input='gamesound droids 80\rgamesound retro\rgamesound naekranu da\rgamesound list\rgamesound play lock\rgamesound modern\rgetenv gamemix\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "GAMESOUND groups: exit status $status, expected 33"
+expect "^  droids 80 %, weapons 100 %, world 100 %, signs 100 %, made Retro, shown on the screen too"
+expect "^  lock  *Hornet aims (340 ms)"
+expect "^lock: Hornet aims"
+expect "80 100 100 100 modern on"
+extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0 -monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 5 "arena22\r{sleep 3}{sendkey ret}{sleep 6}{sendkey c}{sleep 1}{sendkey esc}{sleep 1}{sendkey esc}{sleep 2}\rgetenv gamemix\rendcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "Arena 22 heard: exit status $status, expected 33"
+expect "80 100 100 100 modern off"
+python3 - "$wav" <<'PY' || fail "Arena 22: the droids are not heard"
+import array, sys, wave
+w = wave.open(sys.argv[1])
+d = array.array("h", w.readframes(w.getnframes()))[::2]
+rate = w.getframerate()
+# Tenths of a second in which something sounds.
+loud = [k for k in range(len(d) * 10 // rate) if max(map(abs, d[k * rate // 10 : (k + 1) * rate // 10]), default=0) > 60]
+assert len(loud) >= 15, loud
+PY
+cp "$wav" "${KEEP_WAV:-/dev/null}"
 rm -f "$wav"
 
 # Step 766 (Quill half): Quill's own DOCX and ODT. Markdown to DOCX and

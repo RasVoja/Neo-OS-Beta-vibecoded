@@ -27,12 +27,14 @@ pub struct Body {
     pub r: i32,
     pub tall: i32,
     pub mass: i32,
+    /// How high the floor is under it (a heap of rubble, step 1641).
+    pub ground: i32,
 }
 
 impl Body {
-    pub const ZERO: Body = Body { q: [0; 3], v: [0; 3], r: 0, tall: 0, mass: 0 };
+    pub const ZERO: Body = Body { q: [0; 3], v: [0; 3], r: 0, tall: 0, mass: 0, ground: 0 };
     pub fn new(x: i32, y: i32, r: i32, tall: i32, mass: i32) -> Body {
-        Body { q: [x << FINE, y << FINE, 0], v: [0; 3], r, tall, mass }
+        Body { q: [x << FINE, y << FINE, 0], v: [0; 3], r, tall, mass, ground: 0 }
     }
     pub fn x(&self) -> i32 {
         self.q[0] >> FINE
@@ -50,7 +52,7 @@ impl Body {
         self.q[2] = z << FINE;
     }
     pub fn on_floor(&self) -> bool {
-        self.q[2] <= 0 && self.v[2] <= 0
+        self.q[2] <= self.ground << FINE && self.v[2] <= 0
     }
 
     /// Moves by its speed, inside x0 .. x1 and y0 .. y1. Returns how hard
@@ -67,18 +69,27 @@ impl Body {
             }
         }
         self.q[2] += self.v[2];
-        if self.q[2] <= 0 {
-            self.q[2] = 0;
+        let ground = self.ground << FINE;
+        if self.q[2] <= ground {
+            self.q[2] = ground;
             if self.v[2] < 0 {
                 hit = hit.max(-self.v[2]);
                 let up = -self.v[2] * bounce / 16;
                 self.v[2] = if up > 2 * GRAVITY { up } else { 0 };
             }
         }
-        if self.q[2] > 0 || self.v[2] > 0 {
+        if self.q[2] > ground || self.v[2] > 0 {
             self.v[2] -= GRAVITY;
         }
         hit
+    }
+
+    /// Back inside, when another body pushed it over the edge.
+    pub fn keep_in(&mut self, (x0, y0, x1, y1): (i32, i32, i32, i32)) {
+        for (q, (lo, hi)) in self.q.iter_mut().zip([(x0, x1), (y0, y1)]) {
+            let (lo, hi) = ((lo + self.r) << FINE, (hi - self.r) << FINE);
+            *q = (*q).clamp(lo, hi.max(lo));
+        }
     }
 
     /// Sliding on the floor: `keep` sixteenths of the speed stay.

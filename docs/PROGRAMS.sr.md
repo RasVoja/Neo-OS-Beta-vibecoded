@@ -494,7 +494,7 @@ Prve tri stvari:
 Borba robota iz kokpita: Beograd na vodi 2126, tri runde, miš i tasteri.
 
 - **Zasnovano na:** Neo kod na neo-3dgui.library, sopstvena fizika; ugledano na Trex Warrior (Amiga, 1991).
-- **Tasteri:** K upravljanje, F fizika, H savet, M zvuk. ARENA22 OPTIONS pokazuje kako je podešeno.
+- **Tasteri:** Točkić ili 1 do 5 menja oružje; rakete: drži pa pusti. K upravljanje, F fizika, H savet, M zvuk. Posle runde: strelice ili klik označe, Enter uzima, R izvlači ponovo, T proba novo oružje. Zidovi, kolonada i prozori se ruše; bure gori koliko pokazuje krug. ARENA22 OPTIONS pokazuje kako je podešeno.
 - **Nalazi se sa:** F1, `HELP ARENA`
 
 Prve tri stvari:
