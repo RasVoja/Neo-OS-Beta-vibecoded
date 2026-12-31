@@ -76,6 +76,8 @@ The owner said (25 December 2026, 00:10): *"Quill and Shotcut, to the maximum, c
 
 **Priority for Quill as a small Word** (owner, 31 December 2026, 04:11 Belgrade: *"Dodaj korake kao prioritet posle Arene 22"*, add the steps as a priority after Arena 22): steps **1600 to 1611** (section *Quill as a small Word*, 21 pm) are coded **right after the Arena 22 rewrite** (steps 1630 to 1633, the full 3D vector game after Trex Warrior), before the other rows below; 1612 and 1613 stay in 1.1.
 
+**Priority for Quill in the word-processor tradition** (owner, 31 December 2026, 21:18 Belgrade: *"Ubaci kao prioritet u raspored za kodiranje"*, put it into the coding order as a priority): steps **1660 to 1668** (section *Quill in the tradition of word processors*, 11 pm) are coded **right after the rows now being coded** (the table of 31 December 13:25 and 1260, already begun), before the Arena 22 rows 1641 and 1642 and before the other rows below; 1660 (big documents) first, then 1661 and 1662. 1669 to 1673 stay in 1.1 and 1674 in 1.2.
+
 | Phase | What | Steps | When |
 | --- | --- | --- | --- |
 | Arc 1 | `neo-25dgui.library` draws on the Arc B580 through Mesa (OpenGL ES 3, Vulkan through Zink) in the Linux driver domain, and `BENCH 25D` (1394) measures the same room state with software drawing (SIMD 1255) and with the Arc, the result in the Meter and in the test list | 1394, 1256, the Arc part of 1259 (about 6 pm), 1255 | after Quill; in the 2.5D Room the software drawing is tested first (owner, 00:32: *"It can come after Quill, and first we test the software renderer"*) |
@@ -1934,6 +1936,8 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 31 December 2026 (steps 1636 and 1637, Rapier physics for later, the owner's words):** 1.0 does not grow; 1.1 grows by **1 pm** (1636, decimals and memory for programs, which 829 needs as well), 1.2 by **1.5 pm** (1637, Rapier under Arena 22).
 
+**Added on 31 December 2026 (steps 1660 to 1674, Quill in the tradition of word processors, [QUILL-TRADITION.md](QUILL-TRADITION.md), the owner: *"Ubaci kao prioritet u raspored za kodiranje"*):** 1.0 grows by **11 pm** (1660: 2, 1661: 1.5, 1662: 1, 1663: 1, 1664: 1, 1665: 1, 1666: 1, 1667: 1, 1668: 1.5), 1.1 by **12 pm** (Serbian thesaurus of 1664: 1.5, 1669: 1.5, 1670: 1.5, 1671: 3, 1672: 2.5, 1673: 2) and 1.2 by **3 pm** (1674). The table above does not include them yet. Next free step: 1675.
+
 **Added on 31 December 2026 (steps 1639 to 1646, Arena 22: more droids, weapons, destruction, physics, a patient upgrade screen and its own sounds, the owner: *"Upiši sve"*):** 1.0 grows by **10 pm** (1639: 2, 1640: 2, 1641: 2, 1642: 1.5, 1644: 1, 1645: 1.5), 1.1 by **1.5 pm** (1646) and 1.2 by **2 pm** (1643); 1.3 does not change. The table above does not include them yet. Next free step: 1647.
 
 **Added on 31 December 2026 (steps 1530 to 1551, your music from everywhere and the holes in local playback, [MUSIC.md](MUSIC.md) M13, the owner: *"Adopt all, as proposed"*):** 1.0 grows by **12 pm**, 1.1 by **14 pm** and 1.2 by **1.5 pm** (still under its 250 pm line); 1.3 does not change. The table above does not include them yet; the percentages barely move.
@@ -2332,6 +2336,30 @@ The owner, after testing S-184: *"Quill is at the level of Notepad. Will it get 
 | | **Steps 1600 to 1613** | | | | **25 pm**: 1.0 = 21; 1.1 = 4 |
 
 Order inside block 2 (*Quill to the maximum*), after 1433: 1600 (the model), 1601 and 1602 (page and fonts; 1602 brings step 631 with it if it is not coded yet), 1603 to 1605, then 1606 to 1611. Every step has a menu item, a button or a window; the Neo DOS and Neo BASIC commands are the same function underneath.
+
+## Quill in the tradition of word processors (steps 1660 to 1674, 31 December 2026)
+
+The owner asked how Quill can grow in the tradition of QL Quill, WordPerfect, AmigaWriter, Wordworth and today's AbiWord and other FLOSS word processors, then: *"Ubaci kao prioritet u raspored za kodiranje"* (put it into the coding order as a priority). The analysis is in [QUILL-TRADITION.md](QUILL-TRADITION.md). The small Word (1600 to 1611) gives the page and the formats; these steps give Quill its character.
+
+| Step | What | DOS / GUI / BASIC | Inspired by (source, platform, year) | Version | About | State |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1660 | **Big documents, still fast**: 300 pages open in under a second; the 64 KB text limit (about 30 pages) goes away; piece table in `neo-page`, a row in the speed budget (919) | `QUILL STATS` / File › Properties / `QUILLSTATS` | QL Quill in 128 KB (1984); AbiWord (1998) | 1.0 | 2 pm | planned, **priority** |
+| 1661 | **Show codes**: a strip under the clean page with every format as a coloured tag (`[Bold]`, `[Centre]`); delete a tag and the format is gone | `QUILL CODES ON\|OFF` / View › Show codes (Alt+F3) / `QUILLCODES 1` | WordPerfect 5.1 Reveal Codes (DOS, 1989) | 1.0 | 1.5 pm | planned, **priority** |
+| 1662 | **Command line and key sets**: F9 one-letter command menu with prompts; key sets Neo, Word, WordPerfect, QL Quill (F3 and F2 as on the QL) chosen once; own map | `QUILL KEYS NEO\|WORD\|WP\|QL` / Tools › Keys… / `QUILLKEYS "WP"` | Psion Quill (Sinclair QL, 1984); WordPerfect F-key template (1986) | 1.0 | 1 pm | planned, **priority** |
+| 1663 | **Quick correct**: Serbian quotes „…“, dashes, ©, capitals, common slips (`nebi` → `ne bi`); each fix undone with Win+U; own list, shares My words (905) | `QUILL FIX LIST\|ADD\|OFF` / Tools › Quick correct… / `QUILLFIX` | Wordworth AutoCorrect (Amiga, 1990s); WordPerfect QuickCorrect (1996) | 1.0 | 1 pm | planned, **priority** |
+| 1664 | **Phrases and synonyms**: stock text on a click or `;;name`; right click › Synonyms (English from MyThes/WordNet; a new free Serbian thesaurus in 1.1, offered upstream) | `QUILL PHRASE`, `SYNONYM` / right click › Synonyms, Insert › Phrase / `SYNONYM$()` | Wordworth Librarian and Collins thesaurus (Amiga, 1990s) | 1.0 + 1.1 | 1 + 1.5 pm | planned, **priority** |
+| 1665 | **Writing mode**: full-screen page, the line in the middle, other paragraphs fade, optional typewriter sound from the look's sound font, a quiet goal with no streaks; turns on Focus (1484) | `QUILL WRITE MODE [SOUND]` / View › Writing mode (F11) / `QUILLWRITE 1` | FocusWriter (2008); Ghostwriter (2014) | 1.0 | 1 pm | planned, **priority** |
+| 1666 | **Macros in Quill**: record, put on a button or key, saved as a readable Neo BASIC program; `ADDRESS quill` port | `QUILL MACRO RECORD\|STOP\|PLAY` / Tools › Record macro / the program itself | WordPerfect macros (1986); Wordworth ARexx (Amiga, 1991) | 1.0 | 1 pm | planned, **priority** |
+| 1667 | **Formats as add-ons**: every format a filter in `LIBS:filters/` on `neo-office.library`; RTF the first add-on (the open part of 766); Settings › Document formats | `FILTERS` / File › Open, Save as; Settings / `FILTERS$()` | AmigaWriter filters, Amiga datatypes (1992); AbiWord plugins (1998) | 1.0 | 1 pm | planned, **priority** |
+| 1668 | **Old documents, ours**: QL Quill `_doc`, WordStar, IFF FTXT, ProWrite and Wordworth text, YUSCII texts open with headings and bold; what is lost is listed, the original kept | `QUILL OPEN old.doc` / double click / `QUILLOPEN` | the programs themselves; YUSCII (1980s) | 1.0 | 1.5 pm | planned, **priority** |
+| 1669 | **Old documents, theirs**: WordPerfect, MS Works, MacWrite, ClarisWorks through libwpd, libwps, libmwaw in the Linux box (`neo-bridge.library`, 1080) | `CONVERT old.wpd TO ODT` / double click / `CONVERT` | Document Liberation Project (2002 to today) | 1.1 | 1.5 pm | planned |
+| 1670 | **Live table**: a Sheet range in the letter, *Refresh* when the numbers change | `QUILL LINK table.csv A1:D9` / Insert › Table from Sheet / `QUILLLINK` | Psion Xchange (QL, 1984); OLE (1990) | 1.1 | 1.5 pm | planned |
+| 1671 | **Grammar and style**: blue underline, Serbian and English, offline; English through LanguageTool (optional pack), Serbian own rules in `neo-locale.library`, offered upstream (LanguageTool has no Serbian) | `GRAMMAR file [FIX]` / Tools › Grammar / `GRAMMAR$()` | Link Grammar in AbiWord (2000s); LanguageTool (2003) | 1.1 | 3 pm | planned |
+| 1672 | **Formulas**: buttons for fractions, roots, powers; `$x^2$`, MathML in ODT, OMML in DOCX | `QUILL FORMULA` / Insert › Formula / `QUILLFORMULA` | WordPerfect Equation Editor (1989); LibreOffice Math (2000) | 1.1 | 2.5 pm | planned |
+| 1673 | **Sources and bibliography**: list made by itself, CSL styles, Serbian SRPS ISO 690 | `QUILL CITE`, `QUILL BIB STYLE` / Insert › Source / `QUILLCITE` | Zotero (2006); Zettlr (2017) | 1.1 | 2 pm | planned |
+| 1674 | **Write together** on one network, a colour per person, only with a yes on both sides | `QUILL SHARE ON` / File › Share / `QUILLSHARE` | AbiCollab (2007); Gobby (2005) | 1.2 | 3 pm | planned |
+
+End user: codes you can see, the keys you already know, Serbian corrections, old documents that open. Customisation: key maps, rule lists, phrases, filters, macros as Neo BASIC. Serbian angle: WordPerfect 5.1 was the office program of 1990s Yugoslavia; YUSCII; a Serbian thesaurus and grammar rules as a gift upstream; SRPS ISO 690. **1.0 grows by 11 pm, 1.1 by 12 pm, 1.2 by 3 pm.**
 
 ## Priority: Arena 22 as a full 3D vector game, with the mouse and the keyboard (steps 1630 to 1637, 31 December 2026)
 

@@ -76,6 +76,8 @@ Vlasnik je rekao (25. decembar 2026, 00:10): *„Quill i Shotcut, do maksimuma d
 
 **Prioritet za Pero kao mali Word** (vlasnik, 31. decembar 2026, 04:11 po beogradskom vremenu: *„Dodaj korake kao prioritet posle Arene 22”*): koraci **1600 do 1611** (odeljak *Pero kao mali Word*, 21 č-m) kodiraju se **odmah posle prepravke Arene 22** (koraci 1630 do 1633, puna 3D vektorska igra po uzoru na Trex Warrior), pre ostalih redova ispod; 1612 i 1613 ostaju u 1.1.
 
+**Prioritet za Pero u tradiciji procesora teksta** (vlasnik, 31. decembar 2026, 21:18 po beogradskom vremenu: *„Ubaci kao prioritet u raspored za kodiranje”*): koraci **1660 do 1668** (odeljak *Pero i tradicija procesora teksta*, 11 č-m) kodiraju se **odmah posle redova koji se sada kodiraju** (tabela od 31. decembra u 13:25 i 1260, već započet), pre redova Arene 22 1641 i 1642 i pre ostalih redova ispod; prvo 1660 (veliki dokumenti), pa 1661 i 1662. 1669 do 1673 ostaju u 1.1, a 1674 u 1.2.
+
 | Faza | Šta | Koraci | Kada |
 | --- | --- | --- | --- |
 | Arc 1 | `neo-25dgui.library` crta na Arc B580 kroz Mesa (OpenGL ES 3, Vulkan kroz Zink) u Linux domenu drajvera, a `BENCH 25D` (1394) meri isto stanje sobe sa softverskim crtanjem (SIMD 1255) i sa Arc-om, rezultat u Meraču i u test listi | 1394, 1256, Arc deo 1259 (oko 6 č-m), 1255 | posle Pera; u Sobi 2.5D se prvo testira softversko crtanje (vlasnik, 00:32: *„Može posle Quill-a, pa prvo ćemo testirati softverski render”*) |
@@ -1934,6 +1936,8 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 31. decembra 2026 (koraci 1636 i 1637, Rapier fizika za kasnije, reč vlasnika):** 1.0 ne raste; 1.1 raste za **1 č-m** (1636, decimalni brojevi i memorija za programe, što treba i koraku 829), 1.2 za **1,5 č-m** (1637, Rapier ispod Arene 22).
 
+**Dodato 31. decembra 2026 (koraci 1660 do 1674, Pero i tradicija procesora teksta, [QUILL-TRADITION.sr.md](QUILL-TRADITION.sr.md), vlasnik: *„Ubaci kao prioritet u raspored za kodiranje”*):** 1.0 raste za **11 č-m** (1660: 2, 1661: 1,5, 1662: 1, 1663: 1, 1664: 1, 1665: 1, 1666: 1, 1667: 1, 1668: 1,5), 1.1 za **12 č-m** (srpski sinonimi iz 1664: 1,5, 1669: 1,5, 1670: 1,5, 1671: 3, 1672: 2,5, 1673: 2), a 1.2 za **3 č-m** (1674). Tabela iznad ih još ne uključuje. Sledeći slobodan korak: 1675.
+
 **Dodato 31. decembra 2026 (koraci 1639 do 1646, Arena 22: više droida, oružja, rušenja, fizike, ekran nadogradnje koji čeka i sopstveni zvuci, vlasnik: *„Upiši sve“*):** 1.0 raste za **10 č-m** (1639: 2, 1640: 2, 1641: 2, 1642: 1,5, 1644: 1, 1645: 1,5), 1.1 za **1,5 č-m** (1646), a 1.2 za **2 č-m** (1643); 1.3 se ne menja. Tabela iznad ih još ne uključuje. Sledeći slobodan korak: 1647.
 
 **Dodato 31. decembra 2026 (koraci 1530 do 1551, tvoja muzika sa svih strana i rupe u lokalnom puštanju, [MUSIC.sr.md](MUSIC.sr.md) M13, vlasnik: *„Usvoji sve, kako je predloženo”*):** 1.0 raste za **12 č-m**, 1.1 za **14 č-m**, a 1.2 za **1,5 č-m** (i dalje ispod granice od 250 č-m); 1.3 se ne menja. Tabela iznad ih još ne uključuje; procenti se jedva pomeraju.
@@ -2332,6 +2336,30 @@ Vlasnik, posle testa S-184: *„Quill je u nivou Notepada, da li će dobiti napr
 | | **Koraci 1600 do 1613** | | | | **25 č-m**: 1.0 = 21; 1.1 = 4 |
 
 Redosled u bloku 2 (*Pero do maksimuma*), posle 1433: 1600 (model), 1601 i 1602 (strana i fontovi; 1602 sa sobom donosi korak 631 ako još nije kodiran), 1603 do 1605, pa 1606 do 1611. Svaki korak ima stavku menija, dugme ili prozor; komande Neo DOS-a i Neo BASIC-a su ista funkcija ispod.
+
+## Pero i tradicija procesora teksta (koraci 1660 do 1674, 31. decembar 2026)
+
+Vlasnik je pitao kako Pero može da raste u tradiciji QL Quill-a, WordPerfect-a, AmigaWriter-a, Wordworth-a i današnjeg AbiWord-a i drugih FLOSS procesora teksta, pa: *„Ubaci kao prioritet u raspored za kodiranje”*. Analiza je u [QUILL-TRADITION.sr.md](QUILL-TRADITION.sr.md). Mali Word (1600 do 1611) daje stranu i formate; ovi koraci daju Peru karakter.
+
+| Korak | Šta | DOS / GUI / BASIC | Inspirisano (izvor, platforma, godina) | Verzija | Oko | Stanje |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1660 | **Veliki dokumenti, i dalje brzo**: 300 strana se otvara za manje od sekunde; granica od 64 KB teksta (oko 30 strana) nestaje; piece table u `neo-page`, red u budžetu brzine (919) | `QUILL STATS` / Datoteka › Osobine / `QUILLSTATS` | QL Quill u 128 KB (1984); AbiWord (1998) | 1.0 | 2 č-m | planirano, **prioritet** |
+| 1661 | **Pokaži kodove**: traka ispod čiste strane, svaki format kao obojena oznaka (`[Masno]`, `[Centar]`); obrišeš oznaku i formata nema | `QUILL CODES ON\|OFF` / Prikaz › Pokaži kodove (Alt+F3) / `QUILLCODES 1` | WordPerfect 5.1 Reveal Codes (DOS, 1989) | 1.0 | 1,5 č-m | planirano, **prioritet** |
+| 1662 | **Komandna linija i setovi tastera**: F9 meni komandi na jedno slovo sa uputstvima; setovi Neo, Word, WordPerfect, QL Quill (F3 i F2 kao na QL-u) bira se jednom; svoja mapa | `QUILL KEYS NEO\|WORD\|WP\|QL` / Alati › Tasteri… / `QUILLKEYS "WP"` | Psion Quill (Sinclair QL, 1984); WordPerfect šablon F-tastera (1986) | 1.0 | 1 č-m | planirano, **prioritet** |
+| 1663 | **Brzi ispravljač**: srpski navodnici „…“, crte, ©, velika slova, česte greške (`nebi` → `ne bi`); svaka ispravka se poništava sa Win+U; svoj spisak, deli Moje reči (905) | `QUILL FIX LIST\|ADD\|OFF` / Alati › Brzi ispravljač… / `QUILLFIX` | Wordworth AutoCorrect (Amiga, 1990-e); WordPerfect QuickCorrect (1996) | 1.0 | 1 č-m | planirano, **prioritet** |
+| 1664 | **Fraze i sinonimi**: gotov tekst na klik ili `;;ime`; desni klik › Sinonimi (engleski iz MyThes/WordNet; nov slobodan srpski rečnik sinonima u 1.1, ponuđen upstream) | `QUILL PHRASE`, `SYNONYM` / desni klik › Sinonimi, Ubaci › Fraza / `SYNONYM$()` | Wordworth Librarian i Collins sinonimi (Amiga, 1990-e) | 1.0 + 1.1 | 1 + 1,5 č-m | planirano, **prioritet** |
+| 1665 | **Za pisaćom mašinom**: strana preko celog ekrana, red u sredini, ostali pasusi blede, po želji zvuk pisaće mašine iz zvučnog fonta izgleda, tih cilj bez nizova; uključuje Fokus (1484) | `QUILL WRITE MODE [SOUND]` / Prikaz › Režim pisanja (F11) / `QUILLWRITE 1` | FocusWriter (2008); Ghostwriter (2014) | 1.0 | 1 č-m | planirano, **prioritet** |
+| 1666 | **Makroi u Peru**: snimi, stavi na dugme ili taster, čuva se kao čitljiv Neo BASIC program; port `ADDRESS quill` | `QUILL MACRO RECORD\|STOP\|PLAY` / Alati › Snimi makro / sam program | WordPerfect makroi (1986); Wordworth ARexx (Amiga, 1991) | 1.0 | 1 č-m | planirano, **prioritet** |
+| 1667 | **Formati kao dodaci**: svaki format je filter u `LIBS:filters/` nad `neo-office.library`; RTF prvi dodatak (otvoreni deo 766); Podešavanja › Formati dokumenata | `FILTERS` / Datoteka › Otvori, Sačuvaj kao; Podešavanja / `FILTERS$()` | AmigaWriter filteri, Amiga datatypes (1992); AbiWord dodaci (1998) | 1.0 | 1 č-m | planirano, **prioritet** |
+| 1668 | **Stari dokumenti, naši**: QL Quill `_doc`, WordStar, IFF FTXT, ProWrite i Wordworth tekst, YUSCII tekstovi otvaraju se sa naslovima i masnim slovima; izgubljeno se navodi, original se čuva | `QUILL OPEN star.doc` / dupli klik / `QUILLOPEN` | sami ti programi; YUSCII (1980-e) | 1.0 | 1,5 č-m | planirano, **prioritet** |
+| 1669 | **Stari dokumenti, njihovi**: WordPerfect, MS Works, MacWrite, ClarisWorks preko libwpd, libwps, libmwaw u Linux kutiji (`neo-bridge.library`, 1080) | `CONVERT star.wpd TO ODT` / dupli klik / `CONVERT` | Document Liberation Project (2002 do danas) | 1.1 | 1,5 č-m | planirano |
+| 1670 | **Živa tabela**: opseg iz Tablice u pismu, *Osveži* kad se brojevi promene | `QUILL LINK tabela.csv A1:D9` / Ubaci › Tabela iz Tablice / `QUILLLINK` | Psion Xchange (QL, 1984); OLE (1990) | 1.1 | 1,5 č-m | planirano |
+| 1671 | **Gramatika i stil**: plava podvlaka, srpski i engleski, bez mreže; engleski preko LanguageTool-a (opcioni paket), srpski sopstvena pravila u `neo-locale.library`, ponuđena upstream (LanguageTool nema srpski) | `GRAMMAR fajl [FIX]` / Alati › Gramatika / `GRAMMAR$()` | Link Grammar u AbiWord-u (2000-e); LanguageTool (2003) | 1.1 | 3 č-m | planirano |
+| 1672 | **Formule**: dugmad za razlomke, korene, stepene; `$x^2$`, MathML u ODT-u, OMML u DOCX-u | `QUILL FORMULA` / Ubaci › Formula / `QUILLFORMULA` | WordPerfect Equation Editor (1989); LibreOffice Math (2000) | 1.1 | 2,5 č-m | planirano |
+| 1673 | **Izvori i literatura**: spisak se pravi sam, CSL stilovi, srpski SRPS ISO 690 | `QUILL CITE`, `QUILL BIB STYLE` / Ubaci › Izvor / `QUILLCITE` | Zotero (2006); Zettlr (2017) | 1.1 | 2 č-m | planirano |
+| 1674 | **Pišemo zajedno** na istoj mreži, boja po osobi, samo uz „da“ na obe strane | `QUILL SHARE ON` / Datoteka › Podeli / `QUILLSHARE` | AbiCollab (2007); Gobby (2005) | 1.2 | 3 č-m | planirano |
+
+Krajnji korisnik: kodovi koji se vide, tasteri koje već znaš, srpske ispravke, stari dokumenti koji se otvaraju. Prilagođavanje: mape tastera, spiskovi pravila, fraze, filteri, makroi kao Neo BASIC. Srpski aspekt: WordPerfect 5.1 je bio kancelarijski program Jugoslavije devedesetih; YUSCII; srpski rečnik sinonima i pravila gramatike kao poklon upstream; SRPS ISO 690. **1.0 raste za 11 č-m, 1.1 za 12 č-m, 1.2 za 3 č-m.**
 
 ## Prioritet: Arena 22 kao puna 3D vektorska igra, sa mišem i tastaturom (koraci 1630 do 1637, 31. decembar 2026)
 
