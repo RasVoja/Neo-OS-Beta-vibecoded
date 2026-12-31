@@ -11,6 +11,9 @@ use std::time::{Duration, Instant};
 struct Wire {
     s: UnixStream,
     save: bool,
+    /// Frames of the test tone still to play, and played.
+    tone: usize,
+    at: usize,
 }
 
 impl Air for Wire {
@@ -21,6 +24,9 @@ impl Air for Wire {
         let _ = self.s.write_all(&[&[1], p].concat());
     }
     fn data(&mut self, p: &[u8]) {
+        if std::env::var("PACKETS").is_ok() {
+            println!("> {} {:02x?}", p.len(), &p[..p.len().min(28)]);
+        }
         let _ = self.s.write_all(&[&[2], p].concat());
     }
     fn random(&mut self, out: &mut [u8]) {
@@ -32,13 +38,33 @@ impl Air for Wire {
     fn save(&mut self) {
         self.save = true;
     }
+    fn headphones(&mut self, rate: u32) {
+        println!("headphones {rate}");
+        self.tone = 4 * rate as usize;
+    }
+    fn waits(&mut self) -> bool {
+        self.tone > 0
+    }
+    // 440 Hz left, 1000 Hz right.
+    fn sound(&mut self, out: &mut [i16]) -> bool {
+        if self.tone == 0 {
+            return false;
+        }
+        for f in out.chunks_exact_mut(2) {
+            let t = self.at as f64 / 44_100.0 * std::f64::consts::TAU;
+            f.copy_from_slice(&[(8000.0 * (440.0 * t).sin()) as i16, (8000.0 * (1000.0 * t).sin()) as i16]);
+            self.at += 1;
+        }
+        self.tone = self.tone.saturating_sub(out.len() / 2);
+        true
+    }
 }
 
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let s = UnixStream::connect(&a[1]).unwrap();
-    s.set_read_timeout(Some(Duration::from_millis(20))).unwrap();
-    let mut air = Wire { s, save: false };
+    s.set_read_timeout(Some(Duration::from_millis(8))).unwrap();
+    let mut air = Wire { s, save: false, tone: 0, at: 0 };
     let mut h = Host::new();
     let kept = std::env::var("KEPT").ok();
     if let Some(t) = kept.as_ref().and_then(|k| std::fs::read_to_string(k).ok()) {

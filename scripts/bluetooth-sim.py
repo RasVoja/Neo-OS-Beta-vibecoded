@@ -9,11 +9,12 @@ keyboards and a mouse around it.
     -chardev socket,id=bt,path=<socket> -device usb-redir,chardev=bt
 --h4: the same adapter as plain H4 packets, for `--example room`.
 
-The devices (all when none is named):
+The devices (the first four when none is named):
     mouse      Low Energy, Secure Connections, nothing to type
     keyboard   Low Energy, the number shown by Neo is typed on it
     old        Low Energy, the first way of pairing (4.0), with a number
     classic    classic Bluetooth, Secure Simple Pairing, with a number
+    headphones classic Bluetooth, SBC sound (kept in the file $HEARD), buttons
 
 A keyboard takes the number from <number file>, which the test writes when
 Neo shows it. Once connected, a keyboard types the words in $TYPE (default
@@ -124,14 +125,16 @@ class Adapter(Controller):
         for c in self.link.controllers:
             if c is not self and getattr(c, "classic", False):
                 a = bytes(c.public_address)
-                self.host.on_packet(bytes([4, 0x22, 15, 1]) + a + bytes([1, 0, 0x40, 0x25, 0, 0x34, 0x12, 0xC4]))
+                self.host.on_packet(bytes([4, 0x22, 15, 1]) + a + b"\1\0" + c.kind.to_bytes(3, "little") + bytes([0x34, 0x12, 0xC4]))
         await asyncio.sleep(0.5)
         self.host.on_packet(bytes([4, 1, 1, 0]))
 
 
-def device(link, name, address, classic=False):
+def device(link, name, address, classic=0):
+    """`classic`: its class, or 0 for Low Energy."""
     controller = Controller(name, link=link, public_address=address)
-    controller.classic = classic
+    controller.classic, controller.kind = bool(classic), classic
+    classic = bool(classic)
     config = DeviceConfiguration(name=name, address=hci.Address(address), classic_enabled=classic, le_enabled=not classic)
     config.keystore = None
     host = Host()
@@ -219,9 +222,8 @@ MOVES = [bytes([0, 40, 24, 0])] * 3 + [bytes([CLICK, 0, 0, 0]), bytes(4), bytes(
 
 
 async def classic(link, name, address):
-    d = device(link, name, address, True)
+    d = device(link, name, address, 0x002540)
     d.pairing_config_factory = lambda _: PairingConfig(sc=True, mitm=True, bonding=True, delegate=Typist(True))
-    d.class_of_device = 0x002540
     k = hid.Device(d)
     uuid, seq, u8, text = DataElement.uuid, DataElement.sequence, DataElement.unsigned_integer_8, DataElement.text_string
     d.sdp_service_records = {
@@ -263,11 +265,82 @@ async def classic(link, name, address):
     return asyncio.create_task(work())
 
 
+async def headphones(link, name, address):
+    """Headphones: what they hear goes to the file $HEARD (plain SBC); a
+    second after the sound begins, their Pause button is pressed."""
+    from bumble import a2dp, avc, avdtp, avrcp
+
+    d = device(link, name, address, 0x240418)
+    d.pairing_config_factory = lambda _: PairingConfig(sc=True, mitm=False, bonding=True, delegate=Typist(False))
+    d.sdp_service_records = {
+        0x00010001: a2dp.make_audio_sink_service_sdp_records(0x00010001),
+        0x00010002: avrcp.ControllerServiceSdpRecord(0x00010002).to_service_attributes(),
+    }
+    heard = open(os.environ.get("HEARD", "/dev/null"), "wb")
+    sbc = a2dp.SbcMediaCodecInformation
+    can = avdtp.MediaCodecCapabilities(
+        media_type=avdtp.AVDTP_AUDIO_MEDIA_TYPE,
+        media_codec_type=a2dp.A2DP_SBC_CODEC_TYPE,
+        media_codec_information=sbc(
+            sampling_frequency=sbc.SamplingFrequency.SF_44100 | sbc.SamplingFrequency.SF_48000,
+            channel_mode=sbc.ChannelMode(15),
+            block_length=sbc.BlockLength(15),
+            subbands=sbc.Subbands(3),
+            allocation_method=sbc.AllocationMethod(3),
+            minimum_bitpool_value=2,
+            maximum_bitpool_value=int(os.environ.get("POOL", "53")),
+        ),
+    )
+    buttons = avrcp.Protocol()
+    pressed = []
+
+    async def press():
+        await asyncio.sleep(1)
+        for key in (avc.PassThroughFrame.OperationId.PAUSE, avc.PassThroughFrame.OperationId.PLAY):
+            try:
+                await buttons.send_key_event(key, True)
+                await buttons.send_key_event(key, False)
+                say(name, "pressed", key.name)
+            except Exception as e:
+                say(name, "button:", repr(e))
+            await asyncio.sleep(0.3)
+
+    def packet(p):
+        if not pressed:
+            pressed.append(asyncio.create_task(press()))
+        heard.write(p.payload[1:])
+        heard.flush()
+
+    def server(s):
+        say(name, "stream")
+        seat = s.add_sink(can)
+        seat.on("rtp_packet", packet)
+        for word in ("configuration", "open", "start", "suspend", "stop", "close"):
+            seat.on(word, lambda *_, w=word: say(name, w))
+
+    ears = avdtp.Listener.for_device(d)
+    ears.on("connection", server)
+    buttons.listen(d)
+    d.on("connection", lambda c: (say(name, "connected"), c.on("disconnection", lambda r: say(name, "let go", r))))
+    await d.power_on()
+    await d.set_discoverable(True)
+    await d.set_connectable(True)
+
+    async def work():
+        while True:
+            await asyncio.sleep(1)
+
+    return asyncio.create_task(work())
+
+
 async def room(adapter_to):
     """The radio and everything in reach; returns the adapter."""
     link = LocalLink()
     adapter = Adapter("adapter", host_sink=adapter_to, link=link, public_address="C0:1D:6C:00:00:01")
     adapter.classic = False
+    # Classic packets as long as a real adapter's (Bumble: 27).
+    adapter.acl_data_packet_length = int(os.environ.get("ACL", "1021"))
+    adapter.total_num_acl_data_packets = 8
     adapter.known = set()
     adapter.lmp_features |= hci.LmpFeatureMask.LE_SUPPORTED_CONTROLLER
     adapter.lmp_features &= ~hci.LmpFeatureMask.BR_EDR_NOT_SUPPORTED
@@ -284,6 +357,8 @@ async def room(adapter_to):
         tasks.append(await low_energy(link, "Neo test old", "F0:00:00:00:00:04", True, False))
     if "classic" in wanted:
         tasks.append(await classic(link, "Neo test classic", "00:11:22:33:44:55"))
+    if "headphones" in wanted:
+        tasks.append(await headphones(link, "Neo test headphones", "00:11:22:33:44:66"))
     adapter.tasks = tasks
     for t in tasks:
         t.add_done_callback(failed)

@@ -16,6 +16,9 @@ use crate::hid::{Held, Input, Map};
 use crate::p256;
 use core::fmt::Write;
 
+mod sound;
+use sound::{Sound, AVCTP, AVDTP};
+
 /// The adapter and the rest of the machine, as the host sees them.
 pub trait Air {
     /// Sends a command (operation, length, parameters).
@@ -27,6 +30,17 @@ pub trait Air {
     fn input(&mut self, input: Input);
     /// The list of paired devices changed: keep it.
     fn save(&mut self);
+    /// Headphones are ready to play at `rate` frames a second, or gone (0).
+    fn headphones(&mut self, _rate: u32) {}
+    /// Whether some sound waits to be played.
+    fn waits(&mut self) -> bool {
+        false
+    }
+    /// The next stereo frames for the headphones (left and right in turn);
+    /// false when there is only silence.
+    fn sound(&mut self, _out: &mut [i16]) -> bool {
+        false
+    }
 }
 
 pub const FOUND: usize = 24;
@@ -146,7 +160,7 @@ impl Kind {
 
     /// Whether this version can use it.
     pub fn driven(self) -> bool {
-        matches!(self, Kind::Keyboard | Kind::Mouse | Kind::Both | Kind::Pad)
+        !matches!(self, Kind::Other | Kind::Phone | Kind::Computer)
     }
 }
 
@@ -207,6 +221,12 @@ struct Channel {
     psm: u16,
     here: u16,
     there: u16,
+    /// The longest message they take.
+    mtu: u16,
+    /// The second one for the same thing (the sound, after the words).
+    second: bool,
+    /// They opened it to ask us (SDP).
+    asks: bool,
     /// Their settings answered; ours accepted.
     theirs: bool,
     ours: bool,
@@ -238,6 +258,7 @@ struct Report {
 }
 
 const REPORTS: usize = 16;
+const CHANNELS: usize = 6;
 
 /// Pairing over Low Energy.
 #[derive(Clone, Copy)]
@@ -306,7 +327,7 @@ struct Link {
     rx: [u8; ROOM],
     rx_n: usize,
     rx_all: usize,
-    channels: [Channel; 4],
+    channels: [Channel; CHANNELS],
     smp: Smp,
     gatt: Gatt,
     /// The attribute asked for last (its opcode), for the answer.
@@ -369,7 +390,7 @@ struct Wish {
 
 const COMMANDS: usize = 12;
 const PACKETS: usize = 12;
-const PIECE: usize = 251;
+const PIECE: usize = 679;
 
 pub struct Host {
     pub phase: Phase,
@@ -400,6 +421,8 @@ pub struct Host {
     /// A Low Energy connection is being made (since when).
     calling: Option<u64>,
     wish: Option<Wish>,
+    /// Headphones or speakers that are connected.
+    sound: Option<Sound>,
     id: u8,
     /// The last thing worth a line, as a word for the window.
     said: &'static str,
@@ -506,13 +529,13 @@ fn full(addr: &Addr, random: bool) -> [u8; 7] {
 
 /// Bytes being put together for a packet.
 struct Out {
-    b: [u8; 128],
+    b: [u8; 544],
     n: usize,
 }
 
 impl Out {
     fn new() -> Out {
-        Out { b: [0; 128], n: 0 }
+        Out { b: [0; 544], n: 0 }
     }
 
     fn put(mut self, bytes: &[u8]) -> Out {
@@ -583,6 +606,7 @@ impl Host {
             listening: 0,
             calling: None,
             wish: None,
+            sound: None,
             id: 0,
             said: "",
             news: 0,
@@ -614,6 +638,7 @@ impl Host {
             }
             *l = None;
         }
+        self.sound_gone(air);
         self.phase = Phase::Absent;
         (self.commands_n, self.packets_n, self.may_send) = (0, 0, true);
         (self.look, self.inquiring, self.naming) = (None, false, None);
@@ -692,6 +717,7 @@ impl Host {
     /// Time goes on: call it a few times a second.
     pub fn tick(&mut self, now: u64, air: &mut dyn Air) {
         self.now = now;
+        self.sound_tick(air);
         if !self.may_send && now.saturating_sub(self.sent_at) > 4 * S {
             // The adapter forgot a command.
             self.may_send = true;
@@ -911,8 +937,12 @@ impl Host {
         let head = [m.len() as u8, (m.len() >> 8) as u8, channel as u8, (channel >> 8) as u8];
         let total = 4 + m.len();
         let at = |k: usize| if k < 4 { head[k] } else { m[k - 4] };
+        // Half a message is worse than none.
+        if self.packets_n + total.div_ceil(piece) > PACKETS {
+            return;
+        }
         let mut done = 0;
-        while done < total && self.packets_n < PACKETS {
+        while done < total {
             let n = piece.min(total - done);
             let p = &mut self.packets[self.packets_n];
             // The first piece (not to be flushed), or one that goes on.
@@ -1246,7 +1276,7 @@ impl Host {
             rx: [0; ROOM],
             rx_n: 0,
             rx_all: 0,
-            channels: [Channel::default(); 4],
+            channels: [Channel::default(); CHANNELS],
             smp: SMP,
             gatt: Gatt::Mtu,
             asked: 0,
@@ -1286,6 +1316,9 @@ impl Host {
     fn dropped(&mut self, i: usize, why: u8, air: &mut dyn Air) {
         let Some(mut l) = self.links[i].take() else { return };
         l.held.let_go(|i| air.input(i));
+        if self.sound.as_ref().is_some_and(|s| s.link == i) {
+            self.sound_gone(air);
+        }
         self.room[l.le as usize] += l.unsent as u16;
         if self.wish.is_some_and(|w| w.addr == l.addr) {
             self.wish = None;
@@ -1500,7 +1533,7 @@ impl Host {
                     self.command(air, NO_PIN, &addr);
                     return None;
                 }
-                let typed = self.kind_of(&addr) != Kind::Mouse;
+                let typed = !matches!(self.kind_of(&addr), Kind::Mouse | Kind::Sound);
                 let mut pin = *b"0000\0\0";
                 if typed {
                     let n = self.number(air);
@@ -1516,7 +1549,7 @@ impl Host {
                 if self.wished(&addr) {
                     // A screen and yes or no; a keyboard's number is asked
                     // for (bonding, 5 with protection, 4 without).
-                    let need = if matches!(self.kind_of(&addr), Kind::Mouse | Kind::Pad) { 4 } else { 5 };
+                    let need = if matches!(self.kind_of(&addr), Kind::Mouse | Kind::Pad | Kind::Sound) { 4 } else { 5 };
                     self.command(air, IO_REPLY, Out::new().put(&addr).put(&[1, 0, need]).all());
                 } else {
                     self.command(air, NO_IO, Out::new().put(&addr).put(&[0x18]).all());
@@ -1699,8 +1732,9 @@ impl Host {
         self.step(i, Step::Ready);
         let Some(l) = self.links[i].as_mut() else { return };
         l.map = Map::parse(&l.desc[..l.desc_n]);
-        let (addr, kind) = (l.addr, Kind::of(&l.map));
         let bond = l.bond;
+        let ears = bond.and_then(|b| self.bonds[b].as_ref()).is_some_and(|b| b.kind == Kind::Sound);
+        let (addr, kind) = (l.addr, if ears { Kind::Sound } else { Kind::of(&l.map) });
         if let Some(b) = bond.and_then(|b| self.bonds[b].as_mut()) {
             let mut new = false;
             if !b.le && b.desc[..b.desc_n as usize] != l.desc[..l.desc_n] {
@@ -1811,8 +1845,11 @@ impl Host {
             (true, 6) => self.smp(i, m, air)?,
             (false, 1) => self.signal(i, m, air)?,
             (false, _) => {
-                let psm = l.channels.iter().find(|c| c.here == channel && c.psm != 0)?.psm;
-                match psm {
+                let c = *l.channels.iter().find(|c| c.here == channel && c.psm != 0)?;
+                match c.psm {
+                    SDP if c.asks => self.sdp_serve(i, c.there, m, air)?,
+                    AVDTP if !c.second => self.ear_heard(i, m, air)?,
+                    AVCTP => self.button(i, c.there, m, air)?,
                     SDP => self.sdp_answer(i, m, air)?,
                     INTERRUPT if l.encrypted && m.first() == Some(&0xA1) => self.report(i, None, &m[1..], air),
                     // The device ends the friendship.
@@ -1853,6 +1890,10 @@ impl Host {
     fn classic_next(&mut self, i: usize, air: &mut dyn Air) {
         let Some(l) = self.links[i].as_mut().filter(|l| l.step == Step::Ask) else { return };
         let bond = l.bond.and_then(|b| self.bonds[b].as_ref());
+        if bond.is_some_and(|b| b.kind == Kind::Sound) {
+            self.sound_next(i, air);
+            return;
+        }
         if l.desc_n == 0 {
             if let Some(b) = bond.filter(|b| b.desc_n > 0) {
                 l.desc_n = b.desc_n as usize;
@@ -1860,7 +1901,7 @@ impl Host {
             }
         }
         let open = |l: &Link, psm| l.channels.iter().any(|c| c.psm == psm && c.theirs && c.ours);
-        let there = |l: &Link, psm| l.channels.iter().any(|c| c.psm == psm);
+        let there = |l: &Link, psm| l.channels.iter().any(|c| c.psm == psm && !c.asks);
         if l.desc_n == 0 {
             if !there(l, SDP) {
                 self.open(i, SDP, air);
@@ -1890,7 +1931,8 @@ impl Host {
         let Some(l) = self.links[i].as_mut() else { return };
         let Some(k) = l.channels.iter().position(|c| c.psm == 0) else { return };
         let here = 0x40 + k as u16;
-        l.channels[k] = Channel { psm, here, ..Channel::default() };
+        let second = l.channels.iter().any(|c| c.psm == psm && psm == AVDTP);
+        l.channels[k] = Channel { psm, here, second, mtu: 672, ..Channel::default() };
         let id = self.next_id();
         self.signal_out(i, 2, id, &[psm, here], air);
     }
@@ -1920,6 +1962,7 @@ impl Host {
             2 => {
                 let (psm, there) = (u16_at(p, 0)?, u16_at(p, 2)?);
                 let allowed = l.encrypted && l.bond.is_some();
+                let ears = l.bond.is_some_and(|b| self.bonds[b].is_some_and(|b| b.kind == Kind::Sound));
                 let free = l.channels.iter().position(|c| c.psm == 0);
                 let (here, result) = match (psm, allowed, free) {
                     (CONTROL | INTERRUPT, true, Some(k)) => {
@@ -1929,6 +1972,25 @@ impl Host {
                         }
                         l.channels[k] = Channel { psm, here: 0x40 + k as u16, there, ..Channel::default() };
                         (0x40 + k as u16, 0)
+                    }
+                    // Who we are may be asked before the keys are there.
+                    (SDP, _, Some(k)) => {
+                        let mtu = 672;
+                        l.channels[k] =
+                            Channel { psm, here: 0x40 + k as u16, there, mtu, asks: true, ..Channel::default() };
+                        (0x40 + k as u16, 0)
+                    }
+                    // Headphones: their words, the sound, the buttons.
+                    (AVDTP | AVCTP, true, Some(k)) if ears => {
+                        let have = l.channels.iter().filter(|c| c.psm == psm).count();
+                        if have > (psm == AVDTP) as usize {
+                            (0, 4)
+                        } else {
+                            let second = have == 1;
+                            let here = 0x40 + k as u16;
+                            l.channels[k] = Channel { psm, here, there, second, mtu: 672, ..Channel::default() };
+                            (here, 0)
+                        }
                     }
                     (CONTROL | INTERRUPT, true, None) => (0, 4),
                     (CONTROL | INTERRUPT, ..) => (0, 3),
@@ -1954,7 +2016,8 @@ impl Host {
                         *c = Channel::default();
                         if psm == SDP {
                             self.no_descriptor(i, air);
-                        } else {
+                        } else if psm != AVCTP {
+                            // (Without buttons there is still sound.)
                             self.say("not-driven");
                             self.hang_up(i, 0x13, air);
                         }
@@ -1966,6 +2029,14 @@ impl Host {
                 let (here, flags) = (u16_at(p, 0)?, u16_at(p, 2)?);
                 let c = l.channels.iter_mut().find(|c| c.here == here && c.psm != 0)?;
                 let there = c.there;
+                // The one that matters: how long a message may be.
+                let mut o = p.get(4..)?;
+                while let [kind, n, rest @ ..] = o {
+                    if kind & 0x7F == 1 && *n == 2 {
+                        c.mtu = u16_at(rest, 0)?.max(48);
+                    }
+                    o = rest.get(*n as usize..).unwrap_or(&[]);
+                }
                 if flags & 1 == 0 {
                     c.theirs = true;
                 }
@@ -1985,8 +2056,14 @@ impl Host {
                 let known = l.channels.iter_mut().find(|c| c.here == here && c.psm != 0);
                 let psm = known.map(|c| core::mem::take(c).psm);
                 self.signal_out(i, 7, id, &[here, there], air);
-                if psm == Some(INTERRUPT) {
-                    self.hang_up(i, 0x13, air);
+                match psm {
+                    Some(INTERRUPT) => self.hang_up(i, 0x13, air),
+                    // The stream is over: they open a new one, or we do.
+                    Some(AVDTP) if self.sound.as_ref().is_some_and(|s| s.link == i) => {
+                        self.sound_gone(air);
+                        self.sound_next(i, air);
+                    }
+                    _ => {}
                 }
             }
             7 => {
@@ -2014,6 +2091,13 @@ impl Host {
         if !(c.theirs && c.ours) {
             return;
         }
+        if c.asks || c.psm == AVCTP {
+            return;
+        }
+        if c.psm == AVDTP {
+            self.sound_next(i, air);
+            return;
+        }
         if c.psm == SDP {
             self.sdp_ask(i, &[0], air);
         } else {
@@ -2025,7 +2109,7 @@ impl Host {
     /// on.
     fn sdp_ask(&mut self, i: usize, more: &[u8], air: &mut dyn Air) {
         let Some(there) =
-            self.links[i].as_ref().and_then(|l| l.channels.iter().find(|c| c.psm == SDP)).map(|c| c.there)
+            self.links[i].as_ref().and_then(|l| l.channels.iter().find(|c| c.psm == SDP && !c.asks)).map(|c| c.there)
         else {
             return;
         };
@@ -2075,7 +2159,8 @@ impl Host {
     }
 
     fn close_sdp(&mut self, i: usize, air: &mut dyn Air) {
-        let Some(c) = self.links[i].as_ref().and_then(|l| l.channels.iter().find(|c| c.psm == SDP)).copied() else {
+        let Some(c) = self.links[i].as_ref().and_then(|l| l.channels.iter().find(|c| c.psm == SDP && !c.asks)).copied()
+        else {
             self.classic_next(i, air);
             return;
         };

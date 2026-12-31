@@ -4,3 +4,4 @@ pub mod hid;
 pub mod host;
 pub mod intel;
 pub mod p256;
+pub mod sbc;
