@@ -1,5 +1,6 @@
 # What is new in this release (step 765): one line each, Serbian|English, newest first.
 # Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Ambijentalni zvuk (AMBIJENT): tiha kiša, more, kafe, kafana noću ili radio dok radiš; kopiranje i pun disk kao zvuk|Ambient sound (AMBIENT): quiet rain, the sea, a café, a kafana at night or a radio while you work; copying and a full disk as sound
 Uređivač zvučnog fonta (ZVUCNIFONT UREDI): svoj zvuk za svaki trenutak; prozori se čuju, Arena 22 i Neo BASIC koriste iste zvuke, klikovi na klizačima, izgovoreni trenuci|The sound font editor (SOUNDFONT EDIT): your own sound for every moment; windows are heard, Arena 22 and Neo BASIC use the same sounds, clicks on sliders, spoken moments
 Pero otvara i čuva Word (DOCX) i LibreOffice (ODT) dokumente: PERO OTVORI <fajl.docx>, Ctrl+S ga čuva u istom obliku|Quill opens and saves Word (DOCX) and LibreOffice (ODT) documents: QUILL OPEN <file.docx>, Ctrl+S keeps the same kind
 Zvučni fontovi: 33 fonta (po jedan za izgled), 40 trenutaka, tvoji u SOUNDS: (ZVUCNIFONT); klikovi koje osećaš (KLIKOVI)|Sound fonts: 33 fonts (one per look), 40 moments, yours in SOUNDS: (SOUNDFONT); clicks you feel (CLICKS)

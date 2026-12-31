@@ -26,6 +26,8 @@
 #[cfg(test)]
 extern crate std;
 
+pub mod bed;
+
 pub const VERSION: &str = "0.1";
 /// Samples a second.
 pub const RATE: usize = 24_000;

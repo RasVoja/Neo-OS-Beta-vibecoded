@@ -2073,7 +2073,7 @@ The owner (27 December 2026) asked for theme sound packs changed in the theme ed
 | 1468 | (**coded**, round 87: `user/neo-sound`, `hardware` call 53, Arena 22, Neo BASIC `SOUND MOMENT`; REAL-PC-TEST 4fl) `neo-sound.library`: `play_moment` for programs, games and Neo BASIC | 1.0, **priority** | 2 pm |
 | 1469 | A sound font for every current look (Serbian angle where it fits) | 1.0, **priority** | 2.5 pm |
 | 1470 | (**coded**, round 87: `SOUNDFONT EDIT` with F1, F2 and a lesson, `SET`, `SAVE AS`, `EXPORT`, `IMPORT`; REAL-PC-TEST 4fl) Theme editor › Sounds tab, save, export, import a font | 1.0, **priority** | 1 pm |
-| 1471 | Ambient sound and the state as sound (off by default) | 1.0, end | 1 pm |
+| 1471 | (**coded**, round 88: `AMBIENT`, `hardware` call 54, Prefs, Quick panel; REAL-PC-TEST 4fm) Ambient sound and the state as sound (off by default) | 1.0, end | 1 pm |
 | 1472 | Spatial earcons (stereo, headphones, the 2.5D Room) | 1.0, end (with 797) | 1.5 pm |
 | 1473 | (**coded** except the game pad's rumble, round 87: `CLICKS`; REAL-PC-TEST 4fl) Audio haptics: soft clicks for slider edges, snaps, wheel steps, long press, game pad rumble | 1.0, **priority** | 1 pm |
 | 1474 | (**coded**, round 87: captions, `SOUNDFONT SAY ON`, separate volumes; REAL-PC-TEST 4fl) Sound for access: moments on screen, spoken moments, separate volumes | 1.0, end | 1 pm |

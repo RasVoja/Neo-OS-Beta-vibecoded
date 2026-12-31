@@ -1041,6 +1041,70 @@ print("sounds heard:", starts, "tenths of a second:", sum(loud))
 sys.exit(0 if starts >= 1 and sum(loud) < 14 else 1)
 PY
 rm -f "$wav"
+# AMBIENT 1471 (round 88): the quiet bed runs without holes on USB sound
+# (a moment over it) and on HD Audio, Focus keeps it quiet, OFF ends it;
+# copying five files is a rising tone.
+bed_check() {
+    python3 - "$1" "$2" <<'PY'
+import math, struct, sys, wave
+w = wave.open(sys.argv[1])
+rate, ch = w.getframerate(), w.getnchannels()
+d = w.readframes(w.getnframes())
+s = struct.unpack("<%dh" % (len(d) // 2), d)[::ch]
+n = rate // 10
+loud = [math.sqrt(sum(v * v for v in s[a:a + n]) / n) for a in range(0, len(s) - n, n)]
+on = [v > 25 for v in loud]
+best = run = 0
+for v in on:
+    run = run + 1 if v else 0
+    best = max(best, run)
+print(sys.argv[2], "bed without a hole:", best / 10, "s; tenths:", " ".join("%d" % v for v in loud))
+sys.exit(0 if best >= 15 and max(loud) < 6000 else 1)
+PY
+}
+for card in "usb -device qemu-xhci,id=xhci -device usb-audio,audiodev=snd0,bus=xhci.0" "hda -device intel-hda -device hda-output,audiodev=snd0"; do
+kind=${card%% *}
+[ "$kind" = usb ] && ! qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-audio"' && continue
+wav=$(mktemp -u).wav
+extra="${card#* } -audiodev wav,id=snd0,path=$wav"
+input='ambient volume 80\rambient rain\rwait 3\rfocus work\rambient\rfocus off\rambient state on\rambient off\rendcli\r'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "AMBIENT 1471 on $kind: exit status $status, expected 33"
+expect "^Ambient sound: Rain, volume 80 %"
+expect "^  quiet for now: Focus is on"
+expect "^State as sound: on"
+expect "^Ambient sound: off."
+bed_check "$wav" "$kind" || fail "AMBIENT 1471: the bed had holes on $kind"
+rm -f "$wav"
+done
+# The state as sound: copying eight files or more rises from 220 Hz.
+if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-audio"'; then
+wav=$(mktemp -u).wav
+extra="-audiodev wav,id=snd0,path=$wav -device qemu-xhci,id=xhci -device usb-audio,audiodev=snd0,bus=xhci.0"
+input='ambient state on\rcopy BOOT:*.* RAM:\rwait 1\rendcli\r'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "AMBIENT STATE 1471: exit status $status, expected 33"
+python3 - "$wav" <<'PY' || fail "copying many files was not a rising tone"
+import struct, sys, wave
+w = wave.open(sys.argv[1])
+rate, ch = w.getframerate(), w.getnchannels()
+d = w.readframes(w.getnframes())
+s = struct.unpack("<%dh" % (len(d) // 2), d)[::ch]
+n = rate // 20
+hz = []
+for a in range(0, len(s) - n, n):
+    p = s[a:a + n]
+    if max(map(abs, p)) > 100:
+        hz.append(sum(1 for x, y in zip(p, p[1:]) if x < 0 <= y) * 20)
+print("copy tones, Hz:", hz)
+sys.exit(0 if len(hz) > 5 and hz[-1] > 1.5 * hz[0] and hz[0] < 400 else 1)
+PY
+rm -f "$wav"
+fi
 # ICON SETS 1437 (round 83): every look has its own set; ICONS SET picks
 # one by hand, LOOK follows the look again.
 input='icons set geos\ricons sets\ricons set look\ricons set nema\rendcli\r'

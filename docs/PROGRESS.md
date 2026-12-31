@@ -4413,6 +4413,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 88 of 31 December 2026: ambient sound and the state as sound (1471)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| A quiet bed of sound | Prefs › Sound › *Ambient sound*: rain, the sea, a café, a kafana at night, a radio, or the one that goes with the look; its own volume; one click in the Quick panel; quiet by itself in Focus, Quiet and a meeting | `AMBIENT RAIN\|SEA\|CAFE\|KAFANA\|RADIO\|LOOK\|OFF\|TOGGLE`, `VOLUME 0-100` (SR `AMBIJENT KISA\|MORE\|KAFE…`, `GLASNOCA`); `ENVARC:ambient`, `ambientvolume`; made as it plays by `neo_sound::bed` (no recordings); `hardware` call 54 |
+| The state as sound | a switch: copying many files is a tone that rises to the end, a nearly full disk a low one | `AMBIENT STATE ON\|OFF\|TEST`, `ENVARC:statesound`; nearly full is under 64 MiB free |
+
+- Where: `user/neo-sound/src/bed.rs` (new), `user/neodos/src/ambient.rs` (new), `main.rs`, `prefs.rs`; `user/display/src/main.rs`, `sound.rs`; `fortress/src/hda.rs`, `usbaudio.rs`, `syscall.rs`; REAL-PC-TEST 4fm.
+- On USB sound the bed lies under everything; on a sound chip (HD Audio) it plays while nothing else does.
+- Fixed on the way: a drop-down list low in Prefs opens upwards, and a page with many settings draws its rows closer.
+- Tested in QEMU: recordings of USB sound and HD Audio without a hole, Focus keeps it quiet, the page in Prefs with the mouse (screen pictures). Not heard by a person yet, and not tested: the copy tone and the full-disk tone by ear, a real sound card.
+- About 130 h (0.81 person-months), counted toward 1.0. Running total about 282.5 person-months, 5.28 % of 5 350.
+
 ## Round 87 of 31 December 2026: your own sounds (1468, 1470, 1473, 1474)
 
 | Part | End user | Power user |

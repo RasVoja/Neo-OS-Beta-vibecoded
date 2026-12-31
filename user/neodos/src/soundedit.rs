@@ -987,7 +987,7 @@ pub fn open(shell: &Shell, arg: &str) {
 
 // --------------------------------------------------------------- manual, lesson
 
-const MANUAL: [Pair; 9] = [
+const MANUAL: [Pair; 11] = [
     ("Zvučni font daje svakom trenutku sistema zvuk, kao što font slova daje svakom slovu oblik. Trenutaka je 40: otvaranje, greška, gotovo, pošta i drugi.", "A sound font gives every moment of the system a sound, the way a type font gives every letter a shape. There are 40 moments: open, error, done, mail and others."),
     ("Uključivanje: Podešavanja › Zvuk › Zvučni font › Prati izgled, ili SOUNDFONT USE AUTO. Dok ne izabereš font, sve je tiho.", "Turning it on: Prefs › Sound › Sound font › Follows the look, or SOUNDFONT USE AUTO. Until you pick a font everything is quiet."),
     ("Uređivač: Podešavanja › Zvuk › Uredi zvučni font, Izgled › Pokret i zvuk, ili ZVUCNIFONT UREDI. Levo su trenuci, desno note izabranog.", "The editor: Prefs › Sound › Edit the sound font, Look › Motion and sound, or SOUNDFONT EDIT. Moments on the left, the notes of the chosen one on the right."),
@@ -997,6 +997,8 @@ const MANUAL: [Pair; 9] = [
     ("Jačina: trenuci (SOUNDFONT VOLUME), glas (SPEAK VOLUME) i igre (GAMESOUND VOLUME) imaju svoju jačinu.", "Volume: moments (SOUNDFONT VOLUME), the voice (SPEAK VOLUME) and games (GAMESOUND VOLUME) each have their own."),
     ("Bez sluha ili bez zvučnika: ACCESS CAPTIONS ON piše trenutak na stolu. Bez gledanja: SOUNDFONT SAY ON ga izgovara.", "Without hearing or speakers: ACCESS CAPTIONS ON writes the moment on the desk. Without looking: SOUNDFONT SAY ON speaks it."),
     ("Klikovi koje osećaš (KLIKOVI ON): kratak mek klik na ivici klizača, pri prijanjanju prozora, na korak točkića i dug pritisak.", "Clicks you feel (CLICKS ON): a short soft click at a slider's edge, when a window snaps, on a wheel step and a long press."),
+    ("Ambijentalni zvuk: Podešavanja › Zvuk, ili AMBIJENT KISA, MORE, KAFE, KAFANA, RADIO, IZGLED, ISKLJUCENO; GLASNOCA 0-100. U Fokusu, Tišini i na sastanku ćuti.", "Ambient sound: Prefs › Sound, or AMBIENT RAIN, SEA, CAFE, KAFANA, RADIO, LOOK, OFF; VOLUME 0-100. It is quiet in Focus, in Quiet and in a meeting."),
+    ("Stanje kao zvuk (AMBIJENT STANJE ON): kopiranje mnogo fajlova je ton koji raste do kraja, skoro pun disk dubok ton. AMBIJENT STANJE PROBA pušta oba.", "State as sound (AMBIENT STATE ON): copying many files is a tone that rises to the end, a nearly full disk a low one. AMBIENT STATE TEST plays both."),
 ];
 
 pub(crate) const LESSON: [Pair; 4] = [

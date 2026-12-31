@@ -605,6 +605,24 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fm. A quiet bed of sound, and the state as sound (31 December 2026, round 88)
+
+About 8 minutes, with the speakers on (line out). Everything here is off until you turn it on.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Neo menu › Prefs › Sound › *Ambient sound › Rain* | soft rain, coming in slowly, without breaks or clicks; let it run for a minute |
+| 2 | *Ambient volume* to 60 %, then to 10 % | louder, then hardly there |
+| 3 | The sea, A café, A kafana at night, A radio, Follows the look | each one is different; write down which sounds wrong to you |
+| 4 | With the rain on, play music in Hi Fi Sound Box, then stop it | on USB sound the rain lies under the music; on a sound chip it waits and comes back after |
+| 5 | `FOCUS WORK`, `AMBIENT`, `FOCUS OFF` | silence in Focus, *quiet for now: Focus is on*; the rain comes back |
+| 6 | Quick panel (Win+A) › *Ambient sound*, twice | off, then the last one again |
+| 7 | *State as sound* on, `AMBIENT STATE TEST`, then `COPY` a folder with more than ten files | eight tones going up and a low one; the copy rises to its end |
+| 8 | Restart Neo | what you chose sounds again |
+| 9 | *Ambient sound › Off* | silence |
+
+Same as a list: 1) rain; 2) volume; 3) the others; 4) under music; 5) Focus; 6) Quick panel; 7) copying as sound; 8) after a restart; 9) off.
+
 ## 4fl. Your own sounds: the sound font editor, sounds of windows, clicks and spoken moments (31 December 2026, round 87)
 
 About 10 minutes, with the speakers on (line out).

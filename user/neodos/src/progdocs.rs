@@ -312,7 +312,7 @@ pub const PAGES: [Page; 15] = [
         ),
     },
     Page {
-        keys: &["soundfont", "zvucnifont", "sounds", "zvuci"],
+        keys: &["soundfont", "zvucnifont", "sounds", "zvuci", "ambient", "ambijent"],
         name: ("Zvučni fontovi", "Sound fonts"),
         what: (
             "Zvuk za svaki od 40 trenutaka sistema: font po izgledu, ili tvoj iz uređivača.",

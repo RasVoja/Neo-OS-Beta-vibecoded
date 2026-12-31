@@ -45,6 +45,8 @@ const SD_SIZE: usize = 0x20;
 // A stream descriptor's registers.
 const SD_CTL: usize = 0x00;
 const SD_STS: usize = 0x03;
+/// Where in the buffer the chip reads now (bytes).
+const SD_LPIB: usize = 0x04;
 const SD_CBL: usize = 0x08;
 const SD_LVI: usize = 0x0C;
 const SD_FMT: usize = 0x12;
@@ -664,6 +666,7 @@ impl Hda {
     /// Starts the stream on what is in the buffer and returns at once (it
     /// loops until `stop_stream`).
     fn start(&mut self) -> Result<(), &'static str> {
+        BED_RUNS.store(false, Ordering::Relaxed);
         // A game's mix that was still due to stop is replaced by this.
         STOP_AT.store(0, Ordering::Relaxed);
         if !self.has_out() {
@@ -834,6 +837,22 @@ impl Hda {
         }
         fence(Ordering::SeqCst);
         used * 1000 / rate
+    }
+
+    /// One frame of the buffer, the same in both ears.
+    fn put_frame(&mut self, i: usize, v: i32) {
+        // Same layout as `render`; `i` is below the mode's rate.
+        unsafe {
+            if self.mode().frame_bytes() == 8 {
+                let out = self.buffer as *mut i32;
+                out.add(2 * i).write_volatile(v << 16);
+                out.add(2 * i + 1).write_volatile(v << 16);
+            } else {
+                let out = self.buffer as *mut i16;
+                out.add(2 * i).write_volatile(v as i16);
+                out.add(2 * i + 1).write_volatile(v as i16);
+            }
+        }
     }
 
     /// The mode the profile plays in now.
@@ -1451,6 +1470,127 @@ fn take_moment(music: &mut [i16]) {
     if used < clip.len() {
         clip.drain(..used);
         *g = Some((clip, now + MOMENT_WAIT));
+    }
+}
+
+/// Step 1471: the quiet bed of sound (rain, the sea, a café…), made here
+/// sample by sample. On USB sound it lies under everything; on the sound
+/// chip it plays when nothing else does.
+/// Inspired by: Calm Technology (Weiser and Brown, Xerox PARC, 1995).
+pub static BED: SpinLock<Option<BedAt>> = SpinLock::new(None);
+/// The stream that runs on the sound chip is the bed's.
+static BED_RUNS: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+/// The thread that keeps the sound chip's buffer filled is there.
+static BED_THREAD: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+/// A bed (24 kHz) read at the card's rate.
+pub struct BedAt {
+    bed: neo_sound::bed::Bed,
+    now: i16,
+    next: i16,
+    acc: u32,
+}
+
+impl BedAt {
+    pub fn frame(&mut self, rate: u32) -> i16 {
+        self.acc += CLIP_RATE as u32;
+        while self.acc >= rate {
+            self.acc -= rate;
+            self.now = self.next;
+            self.next = self.bed.next();
+        }
+        (self.now as i32 + (self.next as i32 - self.now as i32) * (self.acc * 256 / rate) as i32 / 256) as i16
+    }
+}
+
+/// `rain 30`, `off` or nothing (what plays now); returns it as text.
+pub fn ambient(line: &str) -> String {
+    use neo_sound::bed::{parse, Bed, BEDS};
+    if !line.trim().is_empty() {
+        let Some(want) = parse(line) else {
+            return String::from("Ambient: rain, sea, cafe, kafana or radio and a volume, or off.\n");
+        };
+        {
+            let mut g = BED.lock();
+            match (want, g.as_mut()) {
+                (None, _) => *g = None,
+                // The same bed only gets louder or quieter.
+                (Some((k, v)), Some(b)) if b.bed.kind() == k => b.bed.volume = v,
+                (Some((k, v)), _) => *g = Some(BedAt { bed: Bed::new(k, v), now: 0, next: 0, acc: 0 }),
+            }
+        }
+        if want.is_some() {
+            #[cfg(target_arch = "x86_64")]
+            crate::usbaudio::wake();
+            if !BED_THREAD.swap(true, Ordering::AcqRel) {
+                crate::sched::spawn("ambient", bed_thread);
+            }
+        }
+    }
+    let way = {
+        #[cfg(target_arch = "x86_64")]
+        let usb = crate::usbaudio::ready();
+        #[cfg(not(target_arch = "x86_64"))]
+        let usb = false;
+        if usb {
+            "USB sound, under the music"
+        } else if SOUND.lock().is_some() || PLAYING.load(Ordering::Relaxed) {
+            "sound chip, while nothing else plays"
+        } else {
+            "no sound card"
+        }
+    };
+    match BED.lock().as_ref() {
+        Some(b) => alloc::format!("Ambient: {} {} % ({}).\n", BEDS[b.bed.kind()].0, b.bed.volume, way),
+        None => String::from("Ambient: off.\n"),
+    }
+}
+
+/// Keeps a third of a second of the bed ahead in the sound chip's
+/// buffer, which goes round; steps aside for every other sound.
+fn bed_thread() {
+    let mut at = 0usize;
+    loop {
+        crate::sched::sleep(if BED.lock().is_some() || BED_RUNS.load(Ordering::Relaxed) { 8 } else { 50 });
+        #[cfg(target_arch = "x86_64")]
+        let usb = crate::usbaudio::ready();
+        #[cfg(not(target_arch = "x86_64"))]
+        let usb = false;
+        if PLAYING.load(Ordering::Acquire) || STOP_AT.load(Ordering::Relaxed) != 0 || game_has_sound() {
+            continue;
+        }
+        let mut g = SOUND.lock();
+        let Some(h) = g.as_mut() else { continue };
+        let mut bed = BED.lock();
+        let Some(b) = bed.as_mut().filter(|_| !usb && h.has_out()) else {
+            if BED_RUNS.swap(false, Ordering::Relaxed) {
+                stop_stream(h.regs, h.out_sd);
+            }
+            continue;
+        };
+        let rate = h.mode().rate;
+        let ahead = rate / 3;
+        if !BED_RUNS.load(Ordering::Relaxed) {
+            h.render_pcm(&[]);
+            if h.start().is_err() {
+                continue;
+            }
+            BED_RUNS.store(true, Ordering::Relaxed);
+            at = rate / 50;
+        }
+        let read = reg32(h.regs, h.out_sd + SD_LPIB) as usize / h.mode().frame_bytes() % rate;
+        // How far ahead the filled part goes; more than the aim by a lot
+        // means that the chip has passed it.
+        let mut filled = (at + rate - read) % rate;
+        if filled > ahead + rate / 4 {
+            at = (read + rate / 50) % rate;
+            filled = rate / 50;
+        }
+        for _ in filled..ahead {
+            h.put_frame(at, b.frame(rate as u32) as i32);
+            at = (at + 1) % rate;
+        }
+        fence(Ordering::SeqCst);
     }
 }
 

@@ -2073,7 +2073,7 @@ Vlasnik (27. decembar 2026) je tražio zvučne pakete po temama koji se menjaju 
 | 1468 | (**kodirano**, runda 87: `user/neo-sound`, `hardware` poziv 53, Arena 22, Neo BASIC `ZVUK TRENUTAK`; REAL-PC-TEST 4fl) `neo-sound.library`: `play_moment` za programe, igre i Neo BASIC | 1.0, **prioritet** | 2 č-m |
 | 1469 | Zvučni font za svaki sadašnji izgled (srpski ugao gde pristaje) | 1.0, **prioritet** | 2,5 č-m |
 | 1470 | (**kodirano**, runda 87: `ZVUCNIFONT UREDI` sa F1, F2 i lekcijom, `POSTAVI`, `SACUVAJ KAO`, `IZVEZI`, `UVEZI`; REAL-PC-TEST 4fl) Uređivač tema › kartica Zvuci, snimi, izvezi, uvezi font | 1.0, **prioritet** | 1 č-m |
-| 1471 | Ambijentalni zvuk i stanje kao zvuk (isključeno dok ga ne uključiš) | 1.0, kraj | 1 č-m |
+| 1471 | (**kodirano**, runda 88: `AMBIJENT`, `hardware` poziv 54, Podešavanja, Brzi panel; REAL-PC-TEST 4fm) Ambijentalni zvuk i stanje kao zvuk (isključeno dok ga ne uključiš) | 1.0, kraj | 1 č-m |
 | 1472 | Prostorne zvučne ikonice (stereo, slušalice, Soba 2.5D) | 1.0, kraj (uz 797) | 1,5 č-m |
 | 1473 | (**kodirano** osim vibracije džojpeda, runda 87: `KLIKOVI`; REAL-PC-TEST 4fl) Zvučna haptika: meki klikovi za ivicu klizača, prijanjanje, korak točkića, dugi pritisak, vibracija džojpeda | 1.0, **prioritet** | 1 č-m |
 | 1474 | (**kodirano**, runda 87: reči na stolu, `SOUNDFONT SAY ON`, posebne jačine; REAL-PC-TEST 4fl) Zvuk za pristupačnost: trenuci na ekranu, izgovoreni trenuci, posebne jačine | 1.0, kraj | 1 č-m |

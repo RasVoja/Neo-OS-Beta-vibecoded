@@ -4407,6 +4407,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("effects more", ("Animacije: više", "Animations: more")),
             MAct::Dos("anim", ("Animacija izgleda", "The look's animation")),
             MAct::Dos("soundset auto", ("Zvuci izgleda", "The look's sounds")),
+            // Step 1471: a quiet bed of sound.
+            MAct::Dos("ambient toggle", ("Ambijentalni zvuk (uklj/isklj)", "Ambient sound (on/off)")),
             // Step 1470: the sound font's own window.
             MAct::Dos("soundfont edit", ("Uredi zvučni font…", "Edit the sound font…")),
             MAct::Dos("saver test", ("Čuvar ekrana (proba)", "Screen saver (try)")),
@@ -5367,6 +5369,31 @@ const HUB_CTLS: [&[Ctl]; 9] = [
         Ctl::Slider(("Glasnoća trenutaka", "Moments' volume"), 29, 0, 100, "soundfont volume ", ("%", "%")),
         Ctl::Switch(("Klikovi koje osećaš", "Clicks you feel"), 28, "clicks on", "clicks off"),
         Ctl::Open(("Uredi zvučni font", "Edit the sound font"), "soundfont edit"),
+        // Step 1471: the quiet bed of sound and the state as sound.
+        Ctl::Drop(
+            ("Ambijentalni zvuk", "Ambient sound"),
+            &[
+                ("Isključen", "Off"),
+                ("Kiša", "Rain"),
+                ("More", "The sea"),
+                ("Kafe", "A café"),
+                ("Kafana noću", "A kafana at night"),
+                ("Radio", "A radio"),
+                ("Prati izgled", "Follows the look"),
+            ],
+            30,
+            &[
+                "ambient off",
+                "ambient rain",
+                "ambient sea",
+                "ambient cafe",
+                "ambient kafana",
+                "ambient radio",
+                "ambient look",
+            ],
+        ),
+        Ctl::Slider(("Glasnoća ambijenta", "Ambient volume"), 31, 0, 100, "ambient volume ", ("%", "%")),
+        Ctl::Switch(("Stanje kao zvuk", "State as sound"), 32, "ambient state on", "ambient state off"),
         Ctl::Open(("Zvučne karte", "Sound cards"), "sound cards"),
         Ctl::Open(("Proba zvuka", "Sound test"), "sound test"),
     ],
@@ -5527,6 +5554,10 @@ fn prefs_now(id: u8) -> Option<u64> {
         27 => Some(sound::font_on()),
         28 => Some(sound::clicks_on()),
         29 => Some(sound::volume()),
+        // Step 1471: the bed, its volume, the state as sound.
+        30 => Some(sound::AMBIENT.load(Ordering::Relaxed) & 0xFF),
+        31 => Some(sound::AMBIENT.load(Ordering::Relaxed) >> 8 & 0xFF),
+        32 => Some(sound::AMBIENT.load(Ordering::Relaxed) >> 16 & 1),
         _ => None,
     }
 }
@@ -5625,6 +5656,14 @@ fn prefs_open(to: u64) -> Option<Rect> {
 static PREFS_MENU_FROM: AtomicU64 = AtomicU64::new(0);
 
 const PREFS_ROW: i32 = 32;
+/// The height of a row: a page with more than nine controls draws them
+/// closer, so all of them and *Advanced* fit.
+fn prefs_row_h() -> i32 {
+    match PREFS_OPEN.load(Ordering::Relaxed) as usize {
+        h if h >= 2 && HUB_CTLS[h - 2].len() > 9 => 27,
+        _ => PREFS_ROW,
+    }
+}
 /// The close box in the title bar.
 fn prefs_close_at() -> Rect {
     let (x, y, w, _) = prefs_at();
@@ -5648,7 +5687,7 @@ fn prefs_col_r(hub: usize) -> i32 {
     }
 }
 fn prefs_row_y(i: usize) -> i32 {
-    prefs_at().1 + TITLE_H + 40 + i as i32 * PREFS_ROW
+    prefs_at().1 + TITLE_H + 40 + i as i32 * prefs_row_h()
 }
 /// A control's own part of its row (the switch, the buttons, the list,
 /// the track, the button): x, width.
@@ -5742,7 +5781,7 @@ fn prefs_window(s: &Screen) {
     draw_switch(s, (right - 44, my + 4), more);
     if more {
         let open_all = Ctl::Open(("Sve opcije (u Neo DOS-u)", "Every option (in Neo DOS)"), "");
-        draw_ctl(s, &open_all, my + PREFS_ROW, right);
+        draw_ctl(s, &open_all, my + prefs_row_h(), right);
     }
     if hub == MENUS_HUB {
         // The groups of the chosen menu: a tick shows it in its menu.
@@ -5802,7 +5841,12 @@ fn drop_list_at(hub: usize) -> Rect {
     let c = HUB_CTLS[hub][r.min(HUB_CTLS[hub].len() - 1)];
     let n = if let Ctl::Drop(_, opts, ..) = c { opts.len() } else { 1 };
     let (cx, cw) = prefs_ctl_x(&c, prefs_col_r(hub));
-    (cx, prefs_row_y(r) + 28, cw, n as i32 * 24 + 4)
+    let lh = n as i32 * 24 + 4;
+    let under = prefs_row_y(r) + 28;
+    // Low on the page the list opens upwards: only the window is redrawn.
+    let (_, py, _, ph) = prefs_at();
+    let ly = if under + lh > py + ph { (prefs_row_y(r) - lh).max(py + TITLE_H) } else { under };
+    (cx, ly, cw, lh)
 }
 
 fn button(s: &Screen, (x, y, w, h): Rect, (sr, en): Pair, lit: bool) {
@@ -6053,7 +6097,8 @@ fn prefs_click(p: (i32, i32)) -> (bool, PrefsDo, Option<Rect>) {
         return (true, PrefsDo::CopyLink(PREFS_HUBS[hub].1), all);
     }
     let right = prefs_col_r(hub);
-    let row_hit = |ry: i32, (cx, cw): (i32, i32)| (cx..cx + cw).contains(&p.0) && (ry..ry + PREFS_ROW).contains(&p.1);
+    let row_hit =
+        |ry: i32, (cx, cw): (i32, i32)| (cx..cx + cw).contains(&p.0) && (ry..ry + prefs_row_h()).contains(&p.1);
     for (i, c) in HUB_CTLS[hub].iter().enumerate() {
         let ry = prefs_row_y(i);
         let (cx, cw) = prefs_ctl_x(c, right);
@@ -6103,7 +6148,7 @@ fn prefs_click(p: (i32, i32)) -> (bool, PrefsDo, Option<Rect>) {
         PREFS_MORE.store(!PREFS_MORE.load(Ordering::Relaxed), Ordering::Relaxed);
         return (true, PrefsDo::Nothing, all);
     }
-    if PREFS_MORE.load(Ordering::Relaxed) && row_hit(my + PREFS_ROW, (right - 90, 90)) {
+    if PREFS_MORE.load(Ordering::Relaxed) && row_hit(my + prefs_row_h(), (right - 90, 90)) {
         return (true, PrefsDo::PrefsMore(PREFS_HUBS[hub].1), all);
     }
     if hub == MENUS_HUB {
@@ -6135,6 +6180,7 @@ fn prefs_local(id: u8, v: u64) {
         18 => GAME_SOUND.store(v.min(2), Ordering::Relaxed),
         19 => GAME_VOLUME.store(v.min(100), Ordering::Relaxed),
         29 => sound::set_volume(v),
+        31 => sound::ambient_volume(v),
         _ => {}
     }
 }
@@ -6328,7 +6374,7 @@ fn ctx_menu(s: &Screen) {
 // says the date. Inspired by: the Puma Phone status tab (Sagem and Puma,
 // 2010) and Android quick settings (Google, 2012).
 static QUICK_OPEN: AtomicBool = AtomicBool::new(false);
-const QUICK_ITEMS: [((&str, &str), &str); 14] = [
+const QUICK_ITEMS: [((&str, &str), &str); 15] = [
     (("Wi-Fi", "Wi-Fi"), "quick wifi"),
     (("Bluetooth", "Bluetooth"), "quick bluetooth"),
     (("Zvuk ili tišina", "Sound or mute"), "quick mute"),
@@ -6340,6 +6386,8 @@ const QUICK_ITEMS: [((&str, &str), &str); 14] = [
     (("Energija", "Energy"), "energy"),
     // Step 1225: sounds, motion and notifications in one switch.
     (("Tišina", "Quiet"), "quiet toggle"),
+    // Step 1471: the last ambient sound on and off.
+    (("Ambijentalni zvuk", "Ambient sound"), "ambient toggle"),
     // Step 1314: no camera, screen pictures or recordings.
     (("Privatnost", "Privacy"), "quick privacy"),
     // Step 1389: the sound output switch, its three places.
@@ -11343,6 +11391,7 @@ fn neo_main() -> i64 {
                 // then the notes of a font of your own.
                 neo_rt::LOOK_FX if m.a0 == 19 => sound::set(m.a1),
                 neo_rt::LOOK_FX if m.a0 == 20 => sound::note(m.a1),
+                neo_rt::LOOK_FX if m.a0 == 21 => sound::AMBIENT.store(m.a1, Ordering::Relaxed),
                 neo_rt::LOOK_FX if m.a0 == 13 => {
                     // Step 1437: ICONS SET, the desk icons redrawn.
                     ICON_SET.store(m.a1, Ordering::Relaxed);

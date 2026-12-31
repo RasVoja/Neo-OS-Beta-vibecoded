@@ -778,6 +778,11 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         51 => Some(crate::usbstore::speed_text()),
         #[cfg(not(target_arch = "x86_64"))]
         51 => Some(alloc::string::String::new()),
+        // AMBIENT (step 1471): `rain 30`, `off`, or nothing for what plays.
+        #[cfg(target_arch = "x86_64")]
+        54 => Some(crate::hda::ambient(&args())),
+        #[cfg(not(target_arch = "x86_64"))]
+        54 => Some(alloc::string::String::from("Ambient: off.\n")),
         // NTP, ROUTE, TRACE, DNS (step 250): the words in the buffer.
         #[cfg(target_arch = "x86_64")]
         42 => Some(crate::net::tools(&args())),

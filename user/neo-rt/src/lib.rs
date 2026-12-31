@@ -516,6 +516,11 @@ pub fn play_moment(any: Handle, samples: &mut [i16]) -> Result<usize, Error> {
         .map(|n| n as usize)
 }
 
+/// `which` for `hardware`: the quiet bed of sound (step 1471): `rain 30`
+/// (a bed of `neo_sound::bed` and its volume), `off`, or nothing to ask;
+/// the answer is one line, `Ambient: rain 30 % (<where it plays>).`
+pub const HW_AMBIENT: u64 = 54;
+
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
 /// 1: on the disk), `GRAB_RECORD` starts a take (`plan` = fps | seconds << 8

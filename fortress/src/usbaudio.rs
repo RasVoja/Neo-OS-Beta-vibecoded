@@ -640,6 +640,9 @@ pub fn event(ctl: usize, slot: u32, dci: u32, ev: &Trb) -> bool {
 /// after each round of events, and `play` after adding samples).
 pub fn feed(c: &mut Controller) {
     let mut g = PLAYER.lock();
+    // Step 1471: the quiet bed plays under everything, and keeps the
+    // stream going when nothing else waits.
+    let mut bed = crate::hda::BED.lock();
     let Some(p) = g.as_mut().filter(|p| p.ctl == c.id) else { return };
     // Lost interrupts must not stop the sound: what is older than the
     // ring's length is done for sure.
@@ -648,7 +651,7 @@ pub fn feed(c: &mut Controller) {
     }
     let frame_bytes = p.alt.channels as usize * p.alt.subslot as usize;
     let mut rang = false;
-    while ((p.pushed - p.done) as usize) < IN_FLIGHT && !p.queue.is_empty() {
+    while ((p.pushed - p.done) as usize) < IN_FLIGHT && (bed.is_some() || !p.queue.is_empty()) {
         p.acc += p.rate as u64 * p.interval_us as u64;
         let frames = (p.acc / 1_000_000) as usize;
         p.acc %= 1_000_000;
@@ -656,7 +659,11 @@ pub fn feed(c: &mut Controller) {
         let at = p.pages[(k * SLOT / PAGE_SIZE) as usize] + k * SLOT % PAGE_SIZE;
         let out = unsafe { core::slice::from_raw_parts_mut(at as *mut u8, SLOT as usize) };
         for f in 0..frames {
-            let (l, r) = p.queue.pop_front().unwrap_or((0, 0));
+            let (mut l, mut r) = p.queue.pop_front().unwrap_or((0, 0));
+            if let Some(b) = bed.as_mut() {
+                let v = b.frame(p.rate);
+                (l, r) = (l.saturating_add(v), r.saturating_add(v));
+            }
             for ch in 0..p.alt.channels as usize {
                 let v = if ch % 2 == 0 { l as i32 } else { r as i32 };
                 let o = f * frame_bytes + ch * p.alt.subslot as usize;
@@ -668,7 +675,7 @@ pub fn feed(c: &mut Controller) {
                 }
             }
         }
-        let last = p.queue.is_empty();
+        let last = p.queue.is_empty() && bed.is_none();
         let ioc = p.pushed % 8 == 7 || last;
         let bytes = (frames * frame_bytes) as u32;
         let trb =
@@ -794,6 +801,13 @@ pub fn mix(clip: &[i16], rate: u32) -> String {
     }
     crate::xhci::with_id(ctl, feed);
     alloc::format!("Played a moment on USB sound: {} samples, {} frames over the music.\n", clip.len(), over)
+}
+
+/// Starts the stream for the quiet bed (step 1471), when a card is there.
+pub fn wake() -> bool {
+    let Some(ctl) = PLAYER.lock().as_ref().map(|p| p.ctl) else { return false };
+    crate::xhci::with_id(ctl, feed);
+    true
 }
 
 /// SOUND's lines about the USB card.

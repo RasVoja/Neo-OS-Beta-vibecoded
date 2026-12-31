@@ -19,6 +19,9 @@ static TOLD: AtomicU64 = AtomicU64::new(0);
 /// The notes of a font of your own: moment by moment, eight each, packed
 /// (`neo_sound::pack_note`); 0 for none.
 static OWN: [AtomicU64; MOMENTS.len() * 8] = [const { AtomicU64::new(0) }; MOMENTS.len() * 8];
+/// Step 1471 (`LOOK_FX` 21): the bed (0 off, 1 to 5, 6 follows the look),
+/// its volume from bit 8, the state as sound in bit 16.
+pub static AMBIENT: AtomicU64 = AtomicU64::new(30 << 8);
 /// The last click, in timer ticks: a fast wheel is one soft purr.
 static LAST: AtomicU32 = AtomicU32::new(0);
 
@@ -99,4 +102,10 @@ pub fn click(soft: u32) {
     let n = neo_sound::render_click(soft, b);
     neo_sound::level(&mut b[..n], d.sound.volume);
     let _ = neo_rt::play_moment(super::FOCUS, &mut b[..n]);
+}
+
+/// The slider in Prefs: shown at once, Neo DOS then keeps it.
+pub fn ambient_volume(v: u64) {
+    let now = AMBIENT.load(Ordering::Relaxed);
+    AMBIENT.store(now & !0xFF00 | v.min(100) << 8, Ordering::Relaxed);
 }

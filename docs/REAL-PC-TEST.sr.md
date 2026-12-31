@@ -605,6 +605,24 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fm. Tiha zvučna podloga i stanje kao zvuk (31. decembar 2026, runda 88)
+
+Oko 8 minuta, sa uključenim zvučnicima (line out). Sve je isključeno dok ga ne uključiš.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Neo meni › Podešavanja › Zvuk › *Ambijentalni zvuk › Kiša* | meka kiša koja polako ulazi, bez prekida i pucketanja; pusti je minut |
+| 2 | *Glasnoća ambijenta* na 60 %, pa na 10 % | glasnije, pa jedva čujno |
+| 3 | More, Kafe, Kafana noću, Radio, Prati izgled | svaki je drugačiji; zapiši koji ti ne zvuči dobro |
+| 4 | Dok kiša traje, pusti muziku u Hi Fi Sound Box-u, pa je zaustavi | na USB zvuku kiša je ispod muzike; na zvučnom čipu čeka i vraća se posle |
+| 5 | `FOCUS WORK`, `AMBIJENT`, `FOCUS OFF` | tišina u Fokusu, *sada ćuti: Fokus je uključen*; kiša se vraća |
+| 6 | Brzi panel (Win+A) › *Ambijentalni zvuk*, dva puta | isključeno, pa opet poslednji |
+| 7 | Uključi *Stanje kao zvuk*, `AMBIJENT STANJE PROBA`, pa `COPY` fascikle sa više od deset fajlova | osam tonova naviše i jedan dubok; kopiranje raste do kraja |
+| 8 | Ponovo pokreni Neo | opet se čuje ono što je izabrano |
+| 9 | *Ambijentalni zvuk › Isključen* | tišina |
+
+Isto kao lista: 1) kiša; 2) glasnoća; 3) ostali; 4) ispod muzike; 5) Fokus; 6) Brzi panel; 7) kopiranje kao zvuk; 8) posle ponovnog pokretanja; 9) isključeno.
+
 ## 4fl. Tvoji zvuci: uređivač zvučnog fonta, zvuci prozora, klikovi i izgovoreni trenuci (31. decembar 2026, runda 87)
 
 Oko 10 minuta, sa uključenim zvučnicima (line out).
