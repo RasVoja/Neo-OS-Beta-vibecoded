@@ -73,3 +73,16 @@ See also [FEATURES.md](FEATURES.md), [INSTALLER.md](INSTALLER.md), [ADVANCED.md]
 | --- | --- |
 | 339 | on the disk's log (already copy-on-write): a CRC-32 in every new file's header, checked on reading; `FSCHECK` checks the whole disk |
 | 340 | the name index: a B-tree by name, read once, made again after a write |
+
+## Disks on the desk and names of partitions (S-184, 31 December 2026)
+
+The owner's S-184 test: "I have no USB flash icon", "when will I see the Windows disks as icons?", "I also need my DATA disk", "when a disk has a name, like DATA, show the partition's name; the system names stay, but on the Amiga the device names worked too".
+
+| What | Now |
+| --- | --- |
+| Icons on the desk | Under DH0:, RAM: and the Bin come the volumes that are mounted: `USB0:` and `USB1:` (sticks, mounted by themselves when plugged in), `DH1:` (Windows) and `DH2:` (the DATA disk). An icon comes when the volume is there and goes when the stick is pulled out (checked every two seconds); a double click opens its drawer |
+| Name under the icon | The partition's own name (`DATA`, `Windows`, the stick's name); without one, the system name (`USB0:`) |
+| `DH2:` | The next disk with files, read only: another NVMe drive (`DISK2` in `MOUNT`), an NVMe namespace or a SATA disk that is not DH1:'s; failing that, a second partition of the first disk beside Windows. `MOUNT DH2: DISK2 1` takes another one, `DISMOUNT DH2:` lets it go |
+| Names as volumes | `DIR DATA:`, `CD DATA:`, `COPY DATA:file RAM:` work like `DH2:` when DH2:'s partition is called DATA, as AmigaDOS volume names (1985). The system names come first |
+| Labels readable | The names under the icons have a one-pixel outline in the colour that stands out from the letters, so they read on any wallpaper before they are selected |
+| Icons and the look | The icons follow the look (33 sets, one per look) unless a set was chosen by hand: `ICONS SET LOOK` makes them follow again |

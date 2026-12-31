@@ -1213,6 +1213,78 @@ fn isqrt(n: i32) -> i32 {
     }
     k
 }
+/// How far in row `i` of a rounded box `h` high starts (corners of
+/// radius `r`): 0 in the middle rows.
+/// The radius of the Bar's small buttons.
+const BAR_R: i32 = 9;
+fn round_inset(i: i32, h: i32, r: i32) -> i32 {
+    if r <= 0 {
+        return 0;
+    }
+    // Doubled, so the corner circle's centre sits between two rows.
+    let dy = if i < r {
+        2 * r - 1 - 2 * i
+    } else if i >= h - r {
+        2 * (i - (h - r)) + 1
+    } else {
+        return 0;
+    };
+    r - isqrt((4 * r * r - dy * dy).max(0)) / 2
+}
+/// A soft control (S-184: the owner found the Bar's buttons and the
+/// choice buttons "rough for today's round, styled UX"): rounded corners
+/// of radius `r` and a one-pixel edge, in the look's own colours.
+/// The square looks (ICE, the bevelled and square ones) keep square boxes,
+/// as their machines had. Inspired by: the rounded controls of Mac OS X
+/// Aqua (2001), KDE Breeze (2014) and MUI 5 (MorphOS, 2015).
+fn soft_box(s: &Screen, (x, y, w, h): Rect, fill: u32, edge: u32, r: i32) {
+    if square_look() || w < 4 || h < 4 {
+        s.rect(x, y, w, h, fill);
+        s.frame(x, y, w, h, edge);
+        return;
+    }
+    let r = r.min(h / 2).min(w / 2);
+    for i in 0..h {
+        let d = round_inset(i, h, r);
+        if i == 0 || i == h - 1 {
+            s.rect(x + d, y + i, w - 2 * d, 1, edge);
+            continue;
+        }
+        let di = round_inset(i - 1, h - 2, r - 1) + 1;
+        s.rect(x + d, y + i, (di - d).max(1), 1, edge);
+        s.rect(x + w - di, y + i, (di - d).max(1), 1, edge);
+        s.rect(x + di, y + i, w - 2 * di, 1, fill);
+    }
+}
+/// The colour that stands out around `ink`: light around dark letters,
+/// dark around light ones.
+fn halo_of(ink: u32) -> u32 {
+    let l = ((ink >> 16 & 0xFF) * 3 + (ink >> 8 & 0xFF) * 6 + (ink & 0xFF)) / 10;
+    if l < 128 {
+        mix(pal().page, 0xFFFFFF, 1, 2)
+    } else {
+        0x101010
+    }
+}
+/// A name under an icon on the desk (S-184: "the text under the icons is
+/// not readable until selected"): lit, on a rounded accent plate; else in
+/// the look's ink with a one-pixel outline in the colour that stands out
+/// from it, so it reads on any wallpaper.
+/// Inspired by: the outlined icon labels of the Amiga Workbench 3.5
+/// (1999) and of Windows' desktop (Windows XP, 2001).
+fn icon_label(s: &Screen, (x, y): (i32, i32), t: &str, lit: bool) {
+    let n = t.chars().count() as i32;
+    if lit {
+        soft_box(s, (x - 4, y - 1, n * 8 + 8, 16), pal().accent, pal().accent, 7);
+        s.text(x, y, t, 1, pal().page);
+        return;
+    }
+    let halo = halo_of(pal().ink);
+    for (dx, dy) in [(-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (1, -1), (-1, 1), (1, 1)] {
+        s.text(x + dx, y + dy, t, 1, halo);
+    }
+    s.text(x, y, t, 1, pal().ink);
+}
 /// Whether First Desk is the look now (its title bar, its close box on the
 /// left, its font).
 fn first_desk() -> bool {
@@ -5872,6 +5944,20 @@ fn drop_list_at(hub: usize) -> Rect {
 }
 
 fn button(s: &Screen, (x, y, w, h): Rect, (sr, en): Pair, lit: bool) {
+    if !candy() && !neon() && !square_look() {
+        // S-184: a soft, rounded button in the look's colours.
+        soft_box(
+            s,
+            (x, y, w, h),
+            if lit { pal().accent } else { pal().window },
+            if lit { pal().accent } else { pal().line },
+            h / 2,
+        );
+        let t = lang::pick_one(sr, en);
+        let n = t.as_str().chars().count() as i32;
+        s.text(x + (w - n * 8) / 2, y + (h - 12) / 2, t.as_str(), 1, if lit { pal().page } else { pal().ink });
+        return;
+    }
     s.rect(x, y, w, h, if lit { pal().accent } else { pal().window });
     if candy() {
         // Candy (step 1408): a gel button, rose when lit, pistachio else.
@@ -5889,6 +5975,15 @@ fn button(s: &Screen, (x, y, w, h): Rect, (sr, en): Pair, lit: bool) {
 }
 
 fn draw_switch(s: &Screen, (x, y): (i32, i32), on: bool) {
+    if !square_look() {
+        // S-184: a round track and a round knob, as switches look today.
+        let track = if on { pal().accent } else { pal().muted };
+        soft_box(s, (x, y, 44, 20), track, if on { pal().accent } else { pal().line }, 10);
+        let kx = if on { x + 34 } else { x + 10 };
+        s.disc(kx, y + 11, 8, mix(track, 0, 1, 4));
+        s.disc(kx, y + 10, 8, pal().page);
+        return;
+    }
     s.rect(x, y, 44, 20, if on { pal().accent } else { pal().line });
     s.rect(x + 1, y + 1, 42, 18, if on { pal().accent } else { pal().muted });
     let kx = if on { x + 26 } else { x + 3 };
@@ -5908,6 +6003,27 @@ fn draw_ctl(s: &Screen, c: &Ctl, y: i32, right: i32) {
                 draw_switch(s, (cx, y + 4), prefs_now(id) == Some(1));
             }
         }
+        Ctl::Choice(_, opts, id, _) if !square_look() && !candy() && !neon() => {
+            // S-184: one rounded track, the chosen part a pill inside it
+            // (a segmented control); the parts stay where clicks find them.
+            let now = prefs_now(id);
+            let total: i32 = opts.iter().map(|o| choice_w(*o) - 1).sum::<i32>() + 1;
+            soft_box(s, (cx, y + 2, total, 24), pal().window, pal().line, 12);
+            let mut bx = cx;
+            for (j, o) in opts.iter().enumerate() {
+                let bw = choice_w(*o);
+                let lit = now == Some(j as u64);
+                if lit {
+                    soft_box(s, (bx + 2, y + 4, bw - 4, 20), pal().accent, pal().accent, 10);
+                } else if j > 0 && now != Some(j as u64 - 1) {
+                    s.rect(bx, y + 8, 1, 12, pal().line);
+                }
+                let t = lang::pick_one(o.0, o.1);
+                let n = t.as_str().chars().count() as i32;
+                s.text(bx + (bw - n * 8) / 2, y + 8, t.as_str(), 1, if lit { pal().page } else { pal().ink });
+                bx += bw - 1;
+            }
+        }
         Ctl::Choice(_, opts, id, _) => {
             let now = prefs_now(id);
             let mut bx = cx;
@@ -5919,8 +6035,7 @@ fn draw_ctl(s: &Screen, c: &Ctl, y: i32, right: i32) {
         }
         Ctl::Drop(_, opts, id, _) => {
             let now = prefs_now(id).map_or(("…", "…"), |j| opts[j as usize % opts.len()]);
-            s.rect(cx, y + 2, cw, 24, pal().page);
-            s.frame(cx, y + 2, cw, 24, pal().ink);
+            soft_box(s, (cx, y + 2, cw, 24), pal().page, pal().ink, 8);
             s.text(cx + 8, y + 8, cut(lang::pick_one(now.0, now.1).as_str(), ((cw - 30) / 8) as usize), 1, pal().ink);
             s.text(cx + cw - 16, y + 8, "v", 1, pal().ink);
         }
@@ -6450,19 +6565,29 @@ fn quick_menu(s: &Screen) {
     lang::draw(s, x + 10, y + 5, ("Brzi panel (Win+A)", "Quick panel (Win+A)"), pal().ink, pal().muted);
     for (k, (words, _)) in QUICK_ITEMS.iter().enumerate() {
         let iy = y + 28 + k as i32 * ITEM_H;
-        s.rect(x + 10, iy + 6, 8, 8, pal().accent);
+        if square_look() {
+            s.rect(x + 10, iy + 6, 8, 8, pal().accent);
+        } else {
+            s.disc(x + 14, iy + 10, 4, pal().accent);
+        }
         lang::draw(s, x + 26, iy + 5, *words, pal().ink, pal().muted);
     }
 }
 /// The Quick panel's button: three small sliders.
 fn quick_button(s: &Screen) {
     let (x, y, w, h) = quick_box_at();
-    s.rect(x, y, w, h, if QUICK_OPEN.load(Ordering::Relaxed) { pal().window } else { pal().page });
-    s.frame(x, y, w, h, pal().line);
+    let open = QUICK_OPEN.load(Ordering::Relaxed);
+    soft_box(s, (x, y, w, h), if open { pal().accent } else { pal().page }, pal().line, BAR_R);
+    let (ink, knob) = if open { (pal().page, pal().page) } else { (pal().ink, pal().accent) };
     for k in 0..3 {
         let ly = y + 6 + 6 * k;
-        s.rect(x + 6, ly, w - 12, 1, pal().ink);
-        s.rect(x + 8 + 6 * ((k + 1) % 3), ly - 2, 4, 5, pal().accent);
+        s.rect(x + 7, ly, w - 14, 1, ink);
+        if square_look() {
+            s.rect(x + 8 + 6 * ((k + 1) % 3), ly - 2, 4, 5, knob);
+        } else {
+            // Round knobs on the three small sliders (S-184).
+            s.disc(x + 10 + 6 * ((k + 1) % 3), ly, 2, knob);
+        }
     }
 }
 
@@ -6781,8 +6906,7 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
             (_, true) => (pal().window, pal().muted),
             _ => (pal().page, pal().ink),
         };
-        s.rect(x, task_y_at(), TASK_W, TASK_H, fill);
-        s.frame(x, task_y_at(), TASK_W, TASK_H, pal().line);
+        soft_box(s, (x, task_y_at(), TASK_W, TASK_H), fill, pal().line, 6);
         if w.frozen {
             // Paused (step 769): a small snowflake at the button's right.
             snowflake(s, (x + TASK_W - 10, task_y_at() + TASK_H / 2), 5, 0x0046_82B4);
@@ -6800,10 +6924,14 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     let digits = [hm[0][0], hm[0][1], b':', hm[1][0], hm[1][1]];
     s.text(desk_w() - 56, desk_h() - 28, core::str::from_utf8(&digits).unwrap_or(""), 1, pal().ink);
     let (x, y, w, bh) = look_box_at();
-    s.rect(x, y, w, bh, pal().page);
-    s.frame(x, y, w, bh, pal().line);
+    soft_box(s, (x, y, w, bh), pal().page, pal().line, BAR_R);
     for (k, c) in look_swatch(next_look()).iter().enumerate() {
-        s.rect(x + 4 + 7 * k as i32, y + 5, 6, bh - 10, *c);
+        if square_look() {
+            s.rect(x + 4 + 7 * k as i32, y + 5, 6, bh - 10, *c);
+        } else {
+            // Round dots of the next look's colours (S-184).
+            s.disc(x + 7 + 7 * k as i32, y + bh / 2, 3, *c);
+        }
     }
     if ice() {
         // RESET (step 149, Q12): a small square in the strip colour.
@@ -6817,8 +6945,7 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     if temp > 0 {
         let (x, y, w, bh) = temp_box_at();
         let h = caretaker::heat(temp, caretaker::CRIT.load(Ordering::Relaxed));
-        s.rect(x, y, w, bh, pal().page);
-        s.frame(x, y, w, bh, pal().line);
+        soft_box(s, (x, y, w, bh), pal().page, pal().line, BAR_R);
         let mut t = lang::Txt::new();
         let _ = core::fmt::Write::write_fmt(&mut t, format_args!("{}", temp / 10));
         let end = s.text(x + 6, y + 4, t.as_str(), 1, heat_colour(h));
@@ -6836,8 +6963,7 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     let (x, y, w, bh) = layout_box_at();
     let layout = LAYOUT.load(Ordering::Relaxed);
     let serbian = layout != 0;
-    s.rect(x, y, w, bh, if serbian { pal().accent } else { pal().page });
-    s.frame(x, y, w, bh, pal().line);
+    soft_box(s, (x, y, w, bh), if serbian { pal().accent } else { pal().page }, pal().line, BAR_R);
     // US, SR (Latin), СР (Cyrillic): both scripts alike.
     let name = ["US", "SR", "СР"][layout.min(2) as usize];
     s.text(x + 10, y + 4, name, 1, if serbian { pal().page } else { pal().ink });
@@ -6845,8 +6971,7 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
 
 fn draw_lang_box(s: &Screen) {
     let (x, y, w, bh) = lang_box_at();
-    s.rect(x, y, w, bh, pal().page);
-    s.frame(x, y, w, bh, pal().line);
+    soft_box(s, (x, y, w, bh), pal().page, pal().line, BAR_R);
     s.text(x + (w - 24) / 2, y + (bh - 16) / 2, lang_short(lang::get()), 1, pal().ink);
 }
 
@@ -6892,6 +7017,71 @@ static DESK_ICONS_ON: AtomicBool = AtomicBool::new(true);
 /// double click runs.
 const DESK_THINGS: [(Pair, &str); 3] =
     [(("DH0:", "DH0:"), "drawer DH0: go"), (("RAM:", "RAM:"), "drawer RAM: go"), (("Kanta", "Bin"), "bin")];
+/// The volumes that come and go (S-184: "I have no USB flash icon", "when
+/// will I see the Windows disks as icons", "I also need my DATA disk"):
+/// USB0:, USB1: (sticks), DH1: (Windows) and DH2: (a DATA disk), shown
+/// under DH0: while mounted, with the partition's own name under the icon
+/// when it has one (DATA, Windows), the system name otherwise, as the
+/// Workbench shows volume names. Their icon numbers in the base set and the
+/// command a double click runs.
+const VOL_THINGS: [(&str, &str, usize); 4] = [
+    ("USB0:", "drawer USB0: go", 8),
+    ("USB1:", "drawer USB1: go", 8),
+    ("DH1:", "drawer DH1: go", 34),
+    ("DH2:", "drawer DH2: go", 34),
+];
+/// Bit k: VOL_THINGS k is mounted (from HW 55, every two seconds).
+static VOL_ON: AtomicU64 = AtomicU64::new(0);
+/// The partitions' own names (up to 11 bytes), "" for none.
+static mut VOL_LABEL: [([u8; 12], usize); 4] = [([0; 12], 0); 4];
+/// Asks the kernel which volumes are there; true if the icons changed.
+fn poll_volumes() -> bool {
+    let mut buf = [0u8; 512];
+    let Ok(n) = neo_rt::hardware(FOCUS, neo_rt::HW_VOLUMES, &mut buf) else { return false };
+    let text = core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("");
+    let mut on = 0u64;
+    let mut labels = [([0u8; 12], 0usize); 4];
+    for l in text.lines() {
+        let name = l.split(' ').next().unwrap_or("");
+        let Some(k) = VOL_THINGS.iter().position(|v| v.0.trim_end_matches(':') == name) else { continue };
+        on |= 1 << k;
+        // `USB0 FAT32 "LABEL" ro`: the words between the quotes.
+        if let Some((_, rest)) = l.split_once('"') {
+            let label = rest.split('"').next().unwrap_or("").trim();
+            // Whole letters only, at most 11 bytes.
+            let mut end = 0;
+            for (i, c) in label.char_indices() {
+                if i + c.len_utf8() > 11 {
+                    break;
+                }
+                end = i + c.len_utf8();
+            }
+            labels[k].0[..end].copy_from_slice(&label.as_bytes()[..end]);
+            labels[k].1 = end;
+        }
+    }
+    // Only the display service's one thread writes and reads them.
+    let old = unsafe { *core::ptr::addr_of!(VOL_LABEL) };
+    let changed = VOL_ON.swap(on, Ordering::Relaxed) != on || old != labels;
+    unsafe { *core::ptr::addr_of_mut!(VOL_LABEL) = labels };
+    changed
+}
+/// How many things are on the desk now: the three, then the volumes there.
+fn things_n() -> usize {
+    DESK_THINGS.len() + VOL_ON.load(Ordering::Relaxed).count_ones() as usize
+}
+/// Thing `k` past the three: its place in VOL_THINGS.
+fn thing_vol(k: usize) -> Option<usize> {
+    let on = VOL_ON.load(Ordering::Relaxed);
+    (0..VOL_THINGS.len()).filter(|v| on >> v & 1 == 1).nth(k.checked_sub(DESK_THINGS.len())?)
+}
+/// The command a double click on thing `k` runs.
+fn thing_cmd(k: usize) -> &'static str {
+    match thing_vol(k) {
+        Some(v) => VOL_THINGS[v].1,
+        None => DESK_THINGS.get(k).map_or("", |t| t.1),
+    }
+}
 /// Thing `k`'s place: the top of the desk's left column, as the disks on
 /// the Workbench; iconified windows (step 228) come under them.
 fn thing_at(k: usize) -> Rect {
@@ -6905,20 +7095,20 @@ fn thing_cell() -> i32 {
 /// How far down the iconified windows start (the things above them).
 fn things_h() -> i32 {
     if DESK_ICONS_ON.load(Ordering::Relaxed) {
-        thing_cell() * DESK_THINGS.len() as i32
+        thing_cell() * things_n() as i32
     } else {
         0
     }
 }
 fn things_area() -> Rect {
-    (0, desk_top(), 92.max(desk_icon_size() + 28), 12 + thing_cell() * DESK_THINGS.len() as i32)
+    (0, desk_top(), 92.max(desk_icon_size() + 28), 12 + thing_cell() * things_n() as i32)
 }
 /// The thing under the point, if the things are on the desk.
 fn thing_hit((px, py): (i32, i32)) -> Option<usize> {
     if !DESK_ICONS_ON.load(Ordering::Relaxed) {
         return None;
     }
-    (0..DESK_THINGS.len()).find(|&k| {
+    (0..things_n()).find(|&k| {
         let (x, y, w, h) = thing_at(k);
         (x..x + w).contains(&px) && (y..y + h).contains(&py)
     })
@@ -6969,7 +7159,7 @@ fn draw_desk_things(s: &Screen, lit: Option<usize>) {
     if !DESK_ICONS_ON.load(Ordering::Relaxed) {
         return;
     }
-    for (k, ((sr, en), _)) in DESK_THINGS.iter().enumerate() {
+    for k in 0..things_n() {
         let (x, y, w, _) = thing_at(k);
         let size = desk_icon_size();
         let (bx, by) = (x + (w - size) / 2, y + 4);
@@ -6981,17 +7171,32 @@ fn draw_desk_things(s: &Screen, lit: Option<usize>) {
         static mut BUF: [u32; MAX * MAX] = [0; MAX * MAX];
         // Only the display service's one thread draws.
         let buf = unsafe { &mut *core::ptr::addr_of_mut!(BUF) };
-        let n = [0, 10, 6][k];
+        let n = match thing_vol(k) {
+            Some(v) => VOL_THINGS[v].2,
+            None => [0, 10, 6][k],
+        };
         let set = icon_set_for(n);
         neo_gfx::icons::render_set(neo_gfx::icons::icon_in(set, n), size, set, buf);
         neo_gfx::icons::draw(s, bx, by, size, buf, on.then_some(pal().accent));
-        let t = lang::pick_one(sr, en);
+        let t = match thing_vol(k) {
+            Some(v) => {
+                // The partition's own name, else the system name.
+                let (b, len) = unsafe { (*core::ptr::addr_of!(VOL_LABEL))[v] };
+                let mut t = lang::Txt::new();
+                t.push(match core::str::from_utf8(&b[..len]) {
+                    Ok(l) if !l.is_empty() => l,
+                    _ => VOL_THINGS[v].0,
+                });
+                t
+            }
+            None => {
+                let ((sr, en), _) = DESK_THINGS[k];
+                lang::pick_one(sr, en)
+            }
+        };
         let n = t.as_str().chars().count() as i32;
         let tx = x + (w - n * 8) / 2;
-        if on {
-            s.rect(tx - 2, by + size, n * 8 + 4, 14, pal().accent);
-        }
-        s.text(tx, by + size + 1, t.as_str(), 1, if on { pal().page } else { pal().ink });
+        icon_label(s, (tx, by + size + 2), t.as_str(), on);
     }
 }
 
@@ -7025,10 +7230,7 @@ fn draw_icons(s: &Screen, windows: &[Option<Window>], lit: Option<u32>) {
         let name = task_name(&w);
         let cut = name.char_indices().nth(9).map_or(name.len(), |(k, _)| k);
         let tx = x + (iw - name[..cut].chars().count() as i32 * 8) / 2;
-        if on {
-            s.rect(tx - 2, by + side + 3, name[..cut].chars().count() as i32 * 8 + 4, 14, pal().accent);
-        }
-        s.text(tx, by + side + 4, &name[..cut], 1, if on { pal().page } else { pal().ink });
+        icon_label(s, (tx, by + side + 4), &name[..cut], on);
     }
 }
 
@@ -10468,7 +10670,7 @@ impl Desk {
                 let now = ticks();
                 if self.last_thing.is_some_and(|(t, at)| t == k && now.wrapping_sub(at) < DOUBLE_CLICK_TICKS) {
                     self.last_thing = None;
-                    let r = self.run_dos(DESK_THINGS[k].1);
+                    let r = self.run_dos(thing_cmd(k));
                     return Some(r.map_or(things_area(), |r| union(r, things_area())));
                 }
                 self.last_thing = Some((k, now));
@@ -13483,6 +13685,16 @@ fn neo_main() -> i64 {
             }
         }
         if DIRTY_ICONS.swap(false, Ordering::Relaxed) {
+            add(icons_area());
+        }
+        // The freeze finder's beat (S-184), once a second: the kernel
+        // writes down a desk that stops drawing for ten seconds.
+        if desk.turns % 50 == 7 {
+            let mut beat = *b"beat\0";
+            let _ = neo_rt::hardware(FOCUS, neo_rt::HW_HANGS, &mut beat);
+        }
+        // The sticks and disks on the desk (S-184), every two seconds.
+        if desk.turns % 100 == 3 && poll_volumes() {
             add(icons_area());
         }
         if caretaker::PAGE.load(Ordering::Relaxed) != 0 && desk.turns % 100 == 50 {

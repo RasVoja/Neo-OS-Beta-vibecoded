@@ -369,6 +369,8 @@ pub struct Stopped {
 /// Stops the display service, after Dijana's good night when the system
 /// is shutting down (`good_night`).
 pub fn stop((id, control): (u64, Arc<ipc::Port>), good_night: bool) -> Stopped {
+    // The desk ends on purpose: the freeze finder stops listening.
+    crate::watchdog::desk_stopped();
     crate::console::set_tee(None);
     crate::pointer::set_sink(None);
     crate::input::set_layout_sink(None);
@@ -495,7 +497,8 @@ pub fn layout_test() -> (bool, String) {
         return (false, String::from("refused"));
     };
     let (dw, dh) = desk();
-    let px = || pixel(view(fb), 698 + dw - WIDTH, 570 + dh - HEIGHT);
+    // Inside the box's left end, below its rounded corner (S-184).
+    let px = || pixel(view(fb), 700 + dw - WIDTH, 580 + dh - HEIGHT);
     let (white, teal) = (0xFFFFFF, 0x0D6F78);
     let wait = |c: u32| crate::thread_tests::wait_until(100, || px() == c);
     let mut ok = wait(white);
