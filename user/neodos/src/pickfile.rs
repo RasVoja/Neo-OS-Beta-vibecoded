@@ -492,7 +492,7 @@ fn push_byte(t: &mut Txt, b: u8) {
     static mut PART: ([u8; 4], usize) = ([0; 4], 0);
     // Safe: Neo DOS runs one command at a time.
     let p = unsafe { &mut *core::ptr::addr_of_mut!(PART) };
-    if b < 0x80 || b >= 0xC0 || p.1 >= 4 {
+    if !(0x80..0xC0).contains(&b) || p.1 >= 4 {
         p.1 = 0;
     }
     p.0[p.1] = b;

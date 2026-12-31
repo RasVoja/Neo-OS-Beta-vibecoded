@@ -4881,9 +4881,10 @@ if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-redir"' && ${BUMB
 ' LATE=1 DROP=1 CLICK=0 ${BUMBLE:-python3} scripts/bluetooth-sim.py --usb "$blue" "$blue.n" mouse keyboard >"$blue.log" 2>&1 &
     simpid=$!
     for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do [ -S "$blue" ] && break; sleep 0.3; done
-    # The person who reads the number on the screen.
+    # The person who reads the number on the screen: all six digits, for
+    # the log can be read while the line is still being written.
     (for i in $(seq 1 120); do
-        n=$(sed -n 's/^Type the number on the device, then Enter: \([0-9]*\).*/\1/p' "$log" 2>/dev/null | tail -1)
+        n=$(sed -n 's/^Type the number on the device, then Enter: \([0-9][0-9][0-9][0-9][0-9][0-9]\).*/\1/p' "$log" 2>/dev/null | tail -1)
         [ -n "$n" ] && { echo "$n" >"$blue.n"; break; }
         sleep 0.5
     done) &
