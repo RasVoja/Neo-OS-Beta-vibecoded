@@ -138,6 +138,16 @@ fn update(f: impl FnOnce(&mut State)) {
     }
 }
 
+/// The pointer goes to a place of the desk's choice: into the window of a
+/// game that takes the mouse, so the first click after the game does not
+/// land in another window.
+pub fn place(x: i64, y: i64) {
+    let (dw, dh) = desk();
+    let mut s = STATE.lock();
+    s.x = x.clamp(0, dw as i64 - 1);
+    s.y = y.clamp(0, dh as i64 - 1);
+}
+
 /// Where the pointer is, said again (a game let the mouse go, step 1632):
 /// the 1 at the end tells the desk so.
 pub fn again() {

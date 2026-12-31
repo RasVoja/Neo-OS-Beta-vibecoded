@@ -160,7 +160,7 @@ impl Game {
 
     /// One click of the wheel: the next one you have, that way.
     pub fn wheel(&mut self, way: i32) {
-        if self.arms.by == 2 || !matches!(self.phase, Phase::Round(_)) || self.paused {
+        if self.arms.by == 2 || !matches!(self.phase, Phase::Round(_) | Phase::Trial(_)) || self.paused {
             return;
         }
         let order = &ORDER[self.arms.order as usize % 2];

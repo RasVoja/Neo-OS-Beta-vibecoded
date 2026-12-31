@@ -140,7 +140,7 @@ impl Game {
             MENDER => (both(&|l| 3 * l), ("u minutu", "a minute"), false),
             RADAR => (both(&|l| radar_tiles(l) * 2), ("m", "m"), false),
             JUMP => (both(&|l| jump(l) * jump(l) / (jump(0) * jump(0) / 100)), ("%", "%"), false),
-            JAMMER => (both(&|l| rocket_turn(l) * 100 / rocket_turn(0)), ("% skretanja", "% of the turn"), false),
+            JAMMER => (both(&|l| rocket_turn(l) * 100 / rocket_turn(0)), ("% skretanja", "% of turn"), false),
             PADS_BETTER => (both(&|l| pad_wait(l) / HZ as i32), ("s čekanja", "s to wait"), false),
             _ => (both(&|l| magnet_tiles(l) * 2), ("m", "m"), false),
         };

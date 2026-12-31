@@ -218,7 +218,7 @@ fn show_droids(o: Options) {
     println!("{} {}.", tr("Droidi u Areni 22, koliko:", "The droids of Arena 22, how many:"), t(o.amount_name()));
     for f in Foe::ALL {
         let on = o.comes(f);
-        println!("  {} {:<10} {}", if on { "[x]" } else { "[ ]" }, t(f.name()), t(f.card()));
+        println!("  {} {:<10} {}", if on { "[x]" } else { "[ ]" }, t(f.name()).as_str(), t(f.card()));
     }
 }
 
@@ -228,7 +228,7 @@ fn show_weapons(o: Options) {
     let t = |(sr, en): (&'static str, &'static str)| tr(sr, en);
     println!("{}", tr("Oružje u Areni 22:", "The weapons of Arena 22:"));
     for (k, text) in TEXT.iter().enumerate() {
-        println!("  {} {:<16} {}", k + 1, t(text[0]), t(text[1]));
+        println!("  {} {:<16} {}", k + 1, t(text[0]).as_str(), t(text[1]));
     }
     println!(
         "{} {}, {} {}. {} {}. {} {}.",

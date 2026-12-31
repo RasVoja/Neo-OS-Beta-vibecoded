@@ -630,6 +630,26 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gj. Arena 22: četiri nova droida i tri nova oružja (31. decembar 2026, runda 110)
+
+Oko 15 minuta. Do sada probano samo u testovima i u QEMU. **Zapiši BitLocker ključ za oporavak pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ARENA22`, runda 1 | roj malih zelenih *Osa* pored Bumbara; kartica prvi put kaže ko su |
+| 2 | Pobedi i pogledaj vrh ekrana nadogradnje | *Novo: Sačmara*; T daje pet sekundi sa njom protiv tri droida koji stoje, pa se kartice vraćaju kakve su bile |
+| 3 | Runda 2: gađaj *Kornjaču* spreda, pa je obiđi | štit odbija hice uz jasan zvuk; otpozadi pada posle tri pogotka |
+| 4 | Sačekaj na mestu gde pod puca, a drugi put se skloni | *Krtica* tu izlazi i baca te; drugi put promaši |
+| 5 | Runda 3: pogledaj zidove | *Pauci* hodaju po njima i bacaju mine; mina treperi i pišti, a pogođena puca |
+| 6 | Točkić miša, pa 1 do 5 | oružje se menja; njegovo ime i mesto svetle iznad kokpita |
+| 7 | 4, drži taster na više droida, pa pusti | crvene zagrade na najviše tri; rakete lete do njih, i do Kornjače spreda |
+| 8 | 5, drži na Oklopniku, i kroz staklo pored reke | stalan zrak; brzo se greje i stane; staklo ostaje celo |
+| 9 | Podešavanja › Uređaji › *Arena 22*: koliko droida, jedna vrsta isključena, desni taster | sledeća runda je takva |
+| 10 | Pobedi u rundi dok i dalje pucaš i mrdaš mišem | ekran za nadogradnju čeka; tasteri i miš odmah rade u njemu |
+| 11 | Podešavanja › Izgled, Zvuk, Korisnik: točkić ili dugmad *< 1 / 3 >* | svi redovi stanu u prozor, deo po deo |
+
+Napiši za svakog novog droida i oružje: prelako, taman ili preteško.
+
 ## 4gi. Arena 22: ekran nadogradnje čeka, i svaki droid ima svoj zvuk (31. decembar 2026, runda 109)
 
 Oko 10 minuta. Do sada probano samo u testovima i u QEMU, gde zvuk može da se izmeri, ali ne i da se oceni sluhom. **Zapiši BitLocker ključ pre testa.**

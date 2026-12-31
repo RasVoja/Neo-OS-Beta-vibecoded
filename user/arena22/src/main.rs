@@ -341,6 +341,8 @@ struct Hands {
     change: u8,
 }
 
+/// Lines in one step of the wheel.
+const LINES: i64 = 3;
 /// Ticks a typed key counts as held (longer than the repeat's first wait).
 const TYPED: u32 = 16;
 
@@ -508,6 +510,9 @@ fn run() -> Result<i64, Error> {
     let mut phase = g.phase;
     // Whether a round ran, and whether held keys were ever heard.
     let (mut ever, mut heard) = (false, false);
+    let mut lines = 0i64;
+    // Ticks the hold still lasts after a round.
+    let mut linger = 0u32;
     'game: loop {
         while let Some(e) = win.poll()? {
             quiet = 0;
@@ -530,13 +535,25 @@ fn run() -> Result<i64, Error> {
                     hands.buttons = buttons;
                 }
                 // Up: the weapon before, down: the next (step 1640).
-                Event::Wheel(n) | Event::WheelLines(n) => g.wheel(-n.signum() as i32),
+                Event::Wheel(n) => g.wheel(n.signum() as i32),
+                Event::WheelLines(n) => {
+                    // A smooth desk sends a step as three lines.
+                    if n.signum() != lines.signum() {
+                        lines = 0;
+                    }
+                    lines += n;
+                    while lines.abs() >= LINES {
+                        g.wheel(lines.signum() as i32);
+                        lines -= LINES * lines.signum();
+                    }
+                }
                 Event::HoldEnded => {
                     // The Win key or another window: the round waits.
                     if hands.held && driving(&g) {
                         g.key(Key::Esc);
                     }
                     hands.held = false;
+                    linger = 0;
                     hands.free();
                 }
                 Event::Click { x, y, buttons } if buttons & 1 != 0 => {
@@ -601,8 +618,16 @@ fn run() -> Result<i64, Error> {
         }
         g.step(input);
         // In a running round the window holds the mouse and the keys.
-        let want = driving(&g);
-        ever |= want;
+        // It keeps them half a second longer, so a player still firing
+        // does not click another window when the round ends.
+        let drives = driving(&g);
+        linger = match (drives, g.paused) {
+            (true, _) => HZ as u32 / 2,
+            (false, true) => 0,
+            _ => linger.saturating_sub(1),
+        };
+        let want = drives || linger > 0;
+        ever |= drives;
         if want != hands.held {
             hands.held = want;
             hands.heard = false;

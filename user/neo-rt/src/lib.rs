@@ -721,6 +721,11 @@ pub fn focus_keys(focus: Handle, port: Option<Handle>) -> Result<(), Error> {
 pub fn hold_keys(focus: Handle, port: Handle, on: bool) -> Result<(), Error> {
     check(unsafe { syscall(25, focus, port, if on { 1 } else { 2 }, 0) }).map(|_| ())
 }
+/// Holds them, and puts the pointer at a place (in the screen's pixels),
+/// where it shows again after the hold.
+pub fn hold_keys_at(focus: Handle, port: Handle, x: u16, y: u16) -> Result<(), Error> {
+    check(unsafe { syscall(25, focus, port, 1 | (x as u64) << 16 | (y as u64) << 32, 0) }).map(|_| ())
+}
 
 /// The keyboard layout (0 US, 1 Serbian Latin, 2 Serbian Cyrillic), shared
 /// by the keyboard drivers and the Bar. `op` is 0 or 1 to set it,

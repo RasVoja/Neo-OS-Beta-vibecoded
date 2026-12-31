@@ -1126,6 +1126,11 @@ fn focus_keys(handle: u64, target: u64, hold: u64) -> Result<u64, u64> {
     let port = if target == NO_HANDLE { None } else { Some(port(target, RIGHT_SEND)?) };
     match (hold, port) {
         (1, Some(p)) => crate::input::hold(p),
+        // The same, and the pointer waits at this place meanwhile.
+        (h, Some(p)) if h & 0xFFFF == 1 => {
+            crate::pointer::place((h >> 16 & 0xFFFF) as i64, (h >> 32 & 0xFFFF) as i64);
+            crate::input::hold(p);
+        }
         (2, _) => crate::input::let_go(),
         (_, port) => crate::input::set_focus(port),
     }

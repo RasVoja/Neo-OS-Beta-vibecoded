@@ -741,11 +741,11 @@ impl Game {
                 Key::Enter | Key::Fire => self.start_round(n),
                 _ => {}
             },
-            Phase::Trial(n) => {
-                if matches!(k, Key::Esc | Key::Enter | Key::Try) {
-                    self.end_trial(n);
-                }
-            }
+            Phase::Trial(n) => match k {
+                Key::Esc | Key::Enter | Key::Try => self.end_trial(n),
+                Key::Num(m) if self.arms.by != 1 => self.arm((m as usize).wrapping_sub(1)),
+                _ => {}
+            },
             Phase::Upgrade(n) => match k {
                 Key::Try => self.try_arm(n),
                 // A key marks, only Enter takes: whoever still holds the

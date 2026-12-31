@@ -4440,6 +4440,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 110 of 31 December 2026: Arena 22, new droids and weapons (1639, 1640)
+
+The owner after S-188: *more opponents and weapons*.
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1639 | four more droids: the *Wasp* (a swarm of five), the *Tortoise* (a shield in front), the *Mole* (out of the floor, cracks show where), the *Spider* (walks the walls, throws mines); a card the first time you see each; each with its shape, colour, sounds and place on the radar | `ARENA22 DROIDS FEW\|USUAL\|MANY\|<name> ON\|OFF` (`DROIDI MALO\|OBICNO\|MNOGO\|<ime> DA\|NE`), Prefs › Devices |
+| 1640 | *Scatter* after round 1, *Homing rockets* and the *Beam* after round 2; the wheel or 1 to 5 changes them, five places over the cockpit show what you have; T on the upgrade screen gives five seconds with the new one | `ARENA22 WEAPON CHANGE WHEEL\|NUMBERS\|BOTH`, `ORDER NUMBER\|REACH`, `SWAP ON\|OFF`, `RIGHT <name>` (`ORUZJE MENJANJE\|RED\|ZAMENA\|DESNI`), Prefs › Devices |
+
+- Differences from the plan: the Spider walks on the arena's three high walls, not yet on pillars (they come with 1641); the Loader card loads shells and rockets faster and marks sooner, so no separate cards for them; the order of the wheel is one of two, by number or by reach.
+- 50 sounds now (29 before): each new droid and weapon brings its own.
+- Fixed on the way: a droid pushed by another could stand a little outside the wall; when a round ended while the player was still firing, the click could land in another window and the keys went with it (the game now lets the mouse go half a second later, and a pointer outside its window waits in its middle); Prefs pages with many rows ran out of the window (Look, Sound, User, Devices) and are now in parts, `< 1 / 3 >`, also with the wheel.
+- Checked: 32 tests of the rules, 60 rounds of each kind played by the demo's driver on both levels, and Arena 22 in QEMU at 160 to 180 frames a second there. How hard it feels, and how it looks and sounds on the WRX80, only a person can say (REAL-PC-TEST 4gj).
+- About 640 h (4 person-months). Running total about 344.1 person-months, 6.43 % of 5 350.
+
 ## Round 109 of 31 December 2026: Arena 22, the upgrade screen and the sounds (1644, 1645)
 
 The owner after S-188: *the upgrade screen should stay longer, not only until a click*, and *better sound*.
