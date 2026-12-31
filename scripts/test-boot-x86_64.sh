@@ -4498,7 +4498,7 @@ expect "^NeoFilm · manual"
 # Round 43 (Gramophone Disc mode 310, 311): the window is checked on
 # screenshots; its manual and the command's help here.
 expect "^Hi Fi Sound Box · manual"
-expect "^SOUNDBOX .<folder>.: Hi Fi Sound Box in a window, Disc mode"
+expect "^SOUNDBOX .<folder> | <song>.: Hi Fi Sound Box in a window, Disc mode"
 expect "^NeoFilm · short help (F1)"
 expect "^The Room (2.5D) · manual"
 expect "^The Room (2.5D) · short help (F1)"
