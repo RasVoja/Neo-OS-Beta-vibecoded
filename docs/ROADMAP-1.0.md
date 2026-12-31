@@ -1928,6 +1928,8 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 31 December 2026 (steps 1560 to 1578, import from other platforms, Neo Suitcase, [SUITCASE.md](SUITCASE.md), the owner: *"Upiši sve, kako je predloženo"*, write all as proposed):** 1.0 grows by **17 pm** (1560: 1.5, 1563: 2, 1564: 1, 1565: 1.5, 1566: 1.5, 1567: 1, 1568: 1.5, 1570: 1.5, 1571: 2, 1572: 1, 1577: 1.5, 1578: 1), and 1.1 by **10.5 pm** (1561: 1.5, 1562: 1, 1569: 1, 1573: 1.5, 1574: 2.5, 1575: 2, 1576: 1); 1.2 and 1.3 do not change. Next free step after this block: 1579.
 
+**Added on 31 December 2026 (steps 1714 to 1725, Neo in the background, [BACKGROUND-ASSIST.md](BACKGROUND-ASSIST.md), the owner: *"Usvoji sve, kako je predloženo"*, adopt all as proposed):** 1.0 grows by **9 pm** (1714: 1.5, 1715: 1, 1716: 1.25, 1717: 1.5, 1719: 0.75, 1720: 1, 1721: 0.5, 1722: 1, 1725: 0.5) and 1.1 by **4.75 pm** (1716: 0.75, 1718: 1, 1721: 0.5, 1723: 1.5, 1724: 1); 1.2 and 1.3 do not change. Next free step: 1726.
+
 **Added on 31 December 2026 (steps 1600 to 1613, Quill as a small Word, [QUILL-WORD.md](QUILL-WORD.md), the owner chose *"Usvoji, ODT kad ima formata"*, adopt, ODT when formatted):** 1.0 grows by **21 pm** (1600: 2, 1601: 2.5, 1602: 3, 1603: 2, 1604: 1.5, 1605: 2, 1606: 2, 1607: 2, 1608: 1.5, 1609: 1, 1610: 0.5, 1611: 1), 1.1 by **4 pm** (1612: 2.5, 1613: 1.5). 1579 to 1599 are left for other threads. Next free step after this block: 1614.
 
 **Added on 31 December 2026 (steps 1630 to 1635, Arena 22 as a full 3D vector game with the mouse and the keyboard, [ACHIEVEMENTS.md](ACHIEVEMENTS.md) 11.2, the owner: *"Add these steps as a priority"*):** 1.0 grows by **6 pm** (1630: 1.5, 1631: 2, 1632: 1, 1633: 1.5) and 1.2 by **3.5 pm** (1634: 1.5, 1635: 2, the *Modern* look); 1.1 and 1.3 do not change. Next free step after this block: 1636.
@@ -2460,6 +2462,45 @@ The owner (31 December 2026): *"Think about how to enable better integration of 
 | 1550, 1551 | Spotify and the others with Neo's keys, the phone plays through the PC | MPRIS bridge, AirPlay and A2DP receivers |
 
 **Sums (estimate):** 1.0 grows by **12 pm** (1530, 1531, 1533, 1534, 1536 to 1538, 1540, 1541, 1545), 1.1 by **14 pm** (1532, 1535, 1539, 1542 to 1544, 1546 to 1550) and 1.2 by **1.5 pm** (1551); together **27.5 pm**. 1.3 does not change. **Order:** 1530 and 1531 first (they need only what is coded), then 1533, 1534, 1536, 1537, the rest of 1.0 with the CD drive (310) and Sonic Weapon (332). Next free step: **1552** (1511 to 1518 are the news reader; 1552 to 1559 are kept free for this topic; 1560 to 1578 are held by the import proposal).
+
+## Neo in the background: works quietly, asks first, says why (steps 1714 to 1725, 31 December 2026)
+
+The owner asked (31 December 2026) how to make tasks easier, the OS more intuitive for beginners and professionals, faster and more efficient, working more "in the background" to follow what the user wants; adopted the same evening (*"Usvoji sve, kako je predloženo"*, adopt all as proposed, decisions D1 to D4 as recommended). Analysis and comparison with macOS Shortcuts and Focus, Windows Copilot, Recall and Click to Do, SuperFetch, ChromeOS, Haiku, AmigaOS Commodities, Sculpt and KDE Activities: [BACKGROUND-ASSIST.md](BACKGROUND-ASSIST.md). Motto: **"Works quietly, asks first, says why."** Everything is local; no cloud AI, no screenshots as memory.
+
+| Step | What | DOS / GUI / BASIC | Inspired by (source, platform, year) | Version | About | State |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1714 | **Background helpers**: one window with everything Neo does by itself (index, Brain, backup, automations, automatic Focus, preloading, updates); per helper a switch, last run, cost and *What it did today* | Prefs › *In the background*; Neo menu › *In the background*; a dot on the Bar; `HELPERS` / `POMOĆNICI`; BASIC `HELPERS()` | Commodities Exchange (AmigaOS 2.0, 1990); Sculpt OS (Genode, 2018); Activity Monitor (macOS, 2001) | 1.0 | 1.5 pm | planned |
+| 1715 | **One set of rules for suggestions** through `neo-hint.library`: Brain 1215, automatic Focus 1186, automations 795, Dijana's tips and 1582 all at most **3 a day** (1 on a child's profile), each with *Why?*, *Not this again*, *Adjust*, and a log; none in Focus or Game | Prefs › In the background › Suggestions; `HINTS LOG`, `HINTS OFF`; BASIC `HINT` | Siri Suggestions on the device (iOS 9, 2015); Clippy as the counter-example (Office 97) | 1.0 | 1 pm | planned |
+| 1716 | **Do with this** (SR *Uradi sa ovim*): select or right-click (Win+.) and Neo recognises a date, phone, address (Map), amount (Calculator), bank account and reference number (payment slip with the **IPS QR** code), e-mail, link, path; plus *Translate* (local LibreTranslate), *Read aloud*, *Cyrillic ⇄ Latin* | context menu in every program (Neo Kit), Win+.; `DO WITH "<text>"`; BASIC `DETECT$()` | Apple Data Detectors (Mac OS 8, 1997); Click to Do (Windows 11, 2025); Plan 9 plumber (1992) | 1.0 basic (1.25), 1.1 more kinds (0.75) | 2 pm | planned |
+| 1717 | **Ready jobs**: a gallery of 20 automations in Serbian and English, *Add* in one click after a plan in sentences and *Try* (stick › Album, Friday backup, morning card, EPS and Infostan with 906, PDF to the accountant) | Prefs › Automations › Ready jobs; Treasury shelf *Jobs*; `AUTOMATE GALLERY`; recipes are Neo BASIC files | Shortcuts Gallery (Apple, 2018); IFTTT (2010); ARexx scripts (Amiga, 1987) | 1.0 | 1.5 pm | planned |
+| 1718 | **You do this often**: the Brain counts the same chain of actions 3 times in a week and offers a ready job or a shortcut, under 1715 | Brain › Habits; `BRAIN HABITS` | Power Automate suggestions (Microsoft, 2016); Shortcuts suggestions (iOS 12, 2018) | 1.1 | 1 pm | planned |
+| 1719 | **The faster way**: after three mouse picks of the same menu row, a quiet key tip once a week, and a weekly *fewer clicks* total; tied to Apprentice › Journeyman › Master (853, 897) | Prefs › In the background › Tips; `TIPS`, `KEYS` | KeyCue (Mac, 2000s); Key Promoter (JetBrains IntelliJ IDEA, 2000s) | 1.0 | 0.75 pm | planned |
+| 1720 | **Commands of this program**: in an open program Win+Space first lists its menu rows with path and key, Linux programs too through the global menu (725); joins 921 and 1702 | Win+Space, Help › Search menus; `MENU FIND <word>` | menu search (Mac OS X 10.5, 2007); command palette (VS Code, 2015) | 1.0 | 1 pm | planned |
+| 1721 | **Ready before you click**: preloads at low priority the programs usually opened first; **on by default**, budget 10 % of RAM, never in Game, off below 8 GB | Prefs › In the background › Ready before you click; `PRELOAD LIST`, `PRELOAD OFF` | SuperFetch (Windows Vista, 2007); preload (Linux, 2005) | 1.0 from last week's list (0.5), 1.1 learned by the Brain (0.5) | 1 pm | planned |
+| 1722 | **Chores while idle**: index, thumbnails, Crunch, backup check, Brain jobs and TRIM only after 3 idle minutes, on mains, not in Focus or Game; the first key pauses them; with 835 and 698 | Prefs › In the background › While idle; `IDLEJOBS` | Power Nap (OS X 10.8, 2012); idle maintenance (Windows Vista, 2007) | 1.0 | 1 pm | planned |
+| 1723 | **The Task carries its own**: a Task (791) keeps its recent files, clips, Voyager tabs, Focus level and *Do…* ranking; no separate desktops | Bar and Win+Tab; `TASK SWITCH <name>` | KDE Activities (Plasma 4.3, 2009; simplified in Plasma 6.5, 2025) | 1.1 | 1.5 pm | planned |
+| 1724 | **Focus filters per program**: in *Work*, Letter shows the work account, Calendar the work calendar, Voyager the *Work* tabs; declared over neo-lux | Prefs › Focus › What I see in Focus; `FOCUS FILTER` | Focus filters (Apple, iOS 16, 2022) | 1.1 | 1 pm | planned |
+| 1725 | **Rule 13 "On the list" and a CI check**: every background helper registers in 1714 with name, why and cost, or CI fails; the speed budget (919) measures helper cost | CONTRIBUTING, scripts; `HELPERS CHECK` | Sculpt OS (2018); speed budget 919 | 1.0 | 0.5 pm | planned |
+| | **Steps 1714 to 1725** | | | | **13.75 pm**: 1.0 = 9; 1.1 = 4.75 (1718, 1723, 1724, parts of 1716 and 1721) | |
+
+**What the user notices, and what they can change:**
+
+| Step | End user (on top) | Customisation (underneath) |
+| --- | --- | --- |
+| 1714 | One window "what Neo does by itself" | Turn a helper off, its time and budget |
+| 1715 | At most 3 suggestions a day, never in Focus | 0, 1, 3 or 10 a day, per source, the log |
+| 1716 | Right-click knows dates, accounts and addresses | Kinds, order, own actions in Neo BASIC |
+| 1717 | Automation without programming | Open a job as blocks or Neo BASIC |
+| 1718 | Neo notices repetition | Threshold, off per program |
+| 1719 | Learns keys along the way | How often, off, all keys |
+| 1720 | Types instead of hunting through menus | This program or all, own abbreviations |
+| 1721 | Programs open at once | RAM budget, own list, off |
+| 1722 | Never slowed down while working | Idle minutes, on battery too |
+| 1723 | Each job has its own recent items | What a Task keeps |
+| 1724 | Only the work is visible in Focus | Filter per program and Focus |
+| 1725 | The system stays fast and honest | The `HELPERS CHECK` report |
+
+Serbian angle: Serbian formats in 1716 (date *31. 12. 2026.*, "sutra u 5", +381, account 3-13-2 and reference number, PIB, the NBS IPS QR code, dinars and euros, Cyrillic ⇄ Latin); ready jobs from Serbian life (EPS, Infostan, slava with 907, school timetable, property tax); key tips for the Serbian layout (Win+U for Undo); menu search with Serbian cases in both scripts; a *School* Focus. Order: 1714 with 1725 first, then 1715, 1720 and 1719, 1716 basic and 1717, 1722 and 1721 after the 919 budget; in 1.1: 1718, 1723, 1724 and the rest. Next free step: **1726**.
 
 ## Inspirations → steps
 

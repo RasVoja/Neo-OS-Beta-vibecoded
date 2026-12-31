@@ -1,6 +1,6 @@
 # Neo in the background: easier for beginners, faster for professionals
 
-**DRAFT, 31 December 2026.** Analysis and proposal, no code. Steps 1714 to 1725 are **not in the ROADMAP** until the owner decides (decisions D1 to D4 at the end). Serbian: [BACKGROUND-ASSIST.sr.md](BACKGROUND-ASSIST.sr.md).
+**ADOPTED, 31 December 2026** (the owner: *"Usvoji sve, kako je predloženo"*, adopt all as proposed; D1 to D4 as recommended). Steps 1714 to 1725 are in ROADMAP-1.0, FEATURES and EASY-EVERY-DAY (point 13). Serbian: [BACKGROUND-ASSIST.sr.md](BACKGROUND-ASSIST.sr.md).
 
 The owner's question: *how do we make tasks easier, make the OS more intuitive and easier for both beginners and professionals, faster and more efficient, working more "in the background" to follow what the user wants?*
 

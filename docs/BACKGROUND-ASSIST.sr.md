@@ -1,6 +1,6 @@
 # Neo u pozadini: lakše za početnika, brže za profesionalca
 
-**NACRT, 31. decembar 2026.** Analiza i predlog, bez koda. Koraci 1714 do 1725 **nisu upisani u ROADMAP** dok vlasnik ne odluči (odluke D1 do D4 na kraju). English: [BACKGROUND-ASSIST.md](BACKGROUND-ASSIST.md).
+**USVOJENO, 31. decembar 2026** (vlasnik: *"Usvoji sve, kako je predloženo"*; D1 do D4 kako je preporučeno). Koraci 1714 do 1725 su u ROADMAP-1.0, FEATURES i EASY-EVERY-DAY (tačka 13). English: [BACKGROUND-ASSIST.md](BACKGROUND-ASSIST.md).
 
 Pitanje vlasnika: *kako olakšati obavljanje zadataka, učiniti OS intuitivnijim i lakšim i za početnika i za profesionalca, a bržim i efikasnijim, više "u pozadini" da prati želje korisnika?*
 
