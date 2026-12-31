@@ -44,7 +44,11 @@ const F5: u16 = 63;
 const F6: u16 = 64;
 const F7: u16 = 65;
 const F8: u16 = 66;
+const F9: u16 = 67;
 const F10: u16 = 68;
+const F11: u16 = 87;
+const F12: u16 = 88;
+const BACKSPACE: u16 = 14;
 const TAB: u16 = 15;
 /// The Menu key, right of the right Win key (KEY_COMPOSE in Linux).
 const MENU: u16 = 127;
@@ -402,6 +406,8 @@ impl Keys {
                 self.neo_tap = true;
                 return Some(HELP_TAP as char);
             }
+            // Alt+Backspace: undo, as in Windows (Quill's Word keys).
+            BACKSPACE if down && self.alt => return Some('\x08'),
             _ if !down || self.alt => {}
             k if self.ctrls != 0 => {
                 // Ctrl + a letter, [, backslash, ] or space: control characters.
@@ -488,6 +494,11 @@ impl Keys {
             F7 => b"\x1bOV",
             // F8: help with the text (step 1428, Quill).
             F8 => b"\x1bOW",
+            // F9 to F12: a program's own (step 1662, Quill's commands).
+            F9 => b"\x1bOX",
+            F10 if !self.shift => b"\x1bOY",
+            F11 => b"\x1bOZ",
+            F12 => b"\x1bO[",
             _ => b"",
         };
         if !seq.is_empty() {
@@ -557,6 +568,23 @@ mod tests {
         assert!(k.modifiers() & NEO != 0);
         press(&mut k, &[(LALT, false)]);
         assert!(k.modifiers() & NEO == 0);
+    }
+
+    #[test]
+    fn f9_to_f12_and_alt_backspace_reach_programs() {
+        // Step 1662.
+        let mut k = Keys::default();
+        let mut out = [0u8; 4];
+        for (code, last) in [(F9, b'X'), (F10, b'Y'), (F11, b'Z'), (F12, b'[')] {
+            assert_eq!(k.key_bytes(code, true, &mut out), 3);
+            assert_eq!(out[..3], [0x1B, b'O', last]);
+        }
+        press(&mut k, &[(LALT, true)]);
+        assert_eq!(k.key_bytes(BACKSPACE, true, &mut out), 1);
+        assert_eq!((out[0], k.modifiers()), (8, ALT));
+        press(&mut k, &[(LALT, false), (LSHIFT, true)]);
+        assert_eq!(k.key_bytes(F10, true, &mut out), 1);
+        assert_eq!(out[0], MENU_TAP);
     }
 
     #[test]

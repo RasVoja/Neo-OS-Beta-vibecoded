@@ -408,7 +408,7 @@ pub fn name(st: Style) -> neo_rt::lang::Txt {
 
 /// Tells the desk (from SETENV, so at start too): Prefs shows it.
 pub fn apply_env(name: &str) {
-    if ["quillview", "quillset", "quillunit", "quillcodes"].iter().any(|n| name.eq_ignore_ascii_case(n)) {
+    if ["quillview", "quillset", "quillunit", "quillcodes", "quillkeys"].iter().any(|n| name.eq_ignore_ascii_case(n)) {
         use crate::quillwin::Show;
         let show = match crate::menus::quill_view() {
             Show::Page => 0,
@@ -418,7 +418,10 @@ pub fn apply_env(name: &str) {
         neo_rt::tell_desk(
             neo_rt::MENU_PREFS,
             21,
-            show | (usual() as u64) << 4 | (inches() as u64) << 8 | (crate::quillcodes::wanted() as u64) << 12,
+            show | (usual() as u64) << 4
+                | (inches() as u64) << 8
+                | (crate::quillcodes::wanted() as u64) << 12
+                | (crate::quillkeys::chosen() as u64) << 16,
         );
     }
 }

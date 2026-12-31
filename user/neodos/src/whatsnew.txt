@@ -1,5 +1,6 @@
 # What is new in this release (step 765): one line each, Serbian|English, newest first.
 # Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Pero: F9 otvara sve komande po slovu, a tasteri mogu biti kao u Wordu, WordPerfectu ili QL Quillu (QUILL KEYS WORD)|Quill: F9 opens every command by a letter, and the keys can be those of Word, WordPerfect or QL Quill (QUILL KEYS WORD)
 Pero: Alt+F3 otvara oznake ispod strane; obriši oznaku i formata nema, reči ostaju (QUILL CODES ON)|Quill: Alt+F3 opens the codes under the page; delete a code and its look is gone, the words stay (QUILL CODES ON)
 Pero: knjiga od 300 strana otvara se za tren, tekst do 4 MB (desni klik › Svojstva, QUILL STATS); Ctrl+Home i Ctrl+End|Quill: a book of 300 pages opens at once, text up to 4 MB (right click › Properties, QUILL STATS); Ctrl+Home and Ctrl+End
 Arena 22: ruše se zidovi, kolonada pored Save i prozori kula; burad gori u lancu, olupine su zaklon (ARENA22 RUSENJE)|Arena 22: walls, the colonnade by the Sava and the towers' windows break; barrels burn in a chain, wrecks are cover (ARENA22 BREAKS)

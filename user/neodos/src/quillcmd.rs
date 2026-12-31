@@ -219,6 +219,9 @@ pub fn command(shell: &mut Shell, first: &str, rest: &str) -> bool {
         });
     } else if is("stats", "stanje") {
         stats(shell, w.next());
+    } else if is("keys", "tasteri") {
+        // Step 1662.
+        crate::quillkeys::dos(shell, rest);
     } else if is("codes", "oznake") {
         // Step 1661.
         let word = w.next().unwrap_or("");

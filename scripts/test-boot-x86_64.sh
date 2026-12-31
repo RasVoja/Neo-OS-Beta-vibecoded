@@ -1232,6 +1232,9 @@ quill templates
 quill new template skola u.odt
 quill view u.odt
 quill codes u.odt
+basic quillkeys "wp"
+quill keys set ctrl+d=footnote
+quill keys neo
 endcli
 '
 boot "neo.shell"
@@ -1240,14 +1243,17 @@ input=""
 expect "^Printer job: s.pcl (pages 1,"
 expect "^Template: DH0:Templates/skola.odt"
 expect "^New document: u.odt"
-# Show codes (step 1661).
+# Show codes (step 1661), the keys (step 1662).
 expect "^  \[Cell 1, 1\]"
+expect "^Keys in Quill: WordPerfect"
+expect "^  footnote .*Ctrl+D  (Footnote)  yours"
 # The window on the page: words marked, a size picked from the strip, a
 # note with fonts is kept as an ODT beside it; Ctrl and the wheel, undo.
-# Italics on, and off again by deleting their code (Alt+F3, step 1661).
+# Italics on, and off again by deleting their code (Alt+F3, step 1661);
+# closed from the command line (F9 and Q, step 1662).
 sock=$(mktemp -u)
 extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\recho Prvi red > ram:w.md\\rquill open ram:w.md page\\r{sleep 2}{sendkey ctrl-a}{sendkey f6}{sleep 0.3}{sendkey right}{sendkey right}{sendkey ret}{sleep 0.3}{sendkey down}{sendkey ret}{sleep 0.3}{sendkey ctrl-i}{sleep 0.3}{sendkey alt-f3}{sleep 0.5}{sendkey left}{sleep 0.2}{sendkey delete}{sleep 0.3}{sendkey esc}{sleep 0.3}{sendkey ctrl-a}{sendkey ctrl-b}{sleep 0.3}{sendkey ctrl-s}{sleep 2}{sendkey esc}{sleep 1}quill save ram:w.odt as md ram:x.md\\rtype ram:x.md\\rtype ram:w.md\\rendcli\\r" &
+python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\recho Prvi red > ram:w.md\\rquill open ram:w.md page\\r{sleep 2}{sendkey ctrl-a}{sendkey f6}{sleep 0.3}{sendkey right}{sendkey right}{sendkey ret}{sleep 0.3}{sendkey down}{sendkey ret}{sleep 0.3}{sendkey ctrl-i}{sleep 0.3}{sendkey alt-f3}{sleep 0.5}{sendkey left}{sleep 0.2}{sendkey delete}{sleep 0.3}{sendkey esc}{sleep 0.3}{sendkey ctrl-a}{sendkey ctrl-b}{sleep 0.3}{sendkey ctrl-s}{sleep 2}{sendkey f9}{sleep 0.4}q{sleep 1}quill save ram:w.odt as md ram:x.md\\rtype ram:x.md\\rtype ram:w.md\\rendcli\\r" &
 boot "neo.shell"
 extra=""
 [ "$status" -eq 33 ] || fail "Quill's page: exit status $status, expected 33"

@@ -16,6 +16,8 @@ pub struct Ctx {
     pub at: Option<(i32, i32)>,
     hover: Option<usize>,
     typed: [u8; 8],
+    /// The last key came from `feed`, not from the keyboard.
+    pub fed: bool,
     typed_n: usize,
     /// The menu's own Esc state, apart from the window's.
     esc: u8,
@@ -35,6 +37,7 @@ impl Ctx {
             at: None,
             hover: None,
             typed: [0; 8],
+            fed: false,
             typed_n: 0,
             esc: 0,
             rows: None,
@@ -86,8 +89,10 @@ impl Ctx {
             let b = self.typed[0];
             self.typed.copy_within(1..self.typed_n, 0);
             self.typed_n -= 1;
+            self.fed = true;
             return Some(Event::Key(b));
         }
+        self.fed = false;
         loop {
             let e = win.poll().ok().flatten()?;
             if matches!(e, Event::Look) {

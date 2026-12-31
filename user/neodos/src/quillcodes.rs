@@ -252,6 +252,7 @@ fn lay(doc: &Doc, f: &mut dyn FnMut(i32, i32, i32, &Block, Item)) {
     });
 }
 
+#[allow(clippy::too_many_arguments)]
 fn tag(c: &Canvas, x: i32, y: i32, wide: i32, words: &str, shade: Option<u32>, k: i32, back: u32) {
     // One that begins points to its words, one that ends points back.
     let (a, z) = (if k < 0 { 7 } else { 1 }, if k > 0 { 7 } else { 1 });

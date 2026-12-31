@@ -630,6 +630,24 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gn. Quill: the command line and your keys (1 January 2027, round 114)
+
+About 10 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Open a document for the first time | a row at the bottom: *Which keys do you know?*; you can write all the same |
+| 2 | F9, then the arrows | 24 commands, the row below says what each does |
+| 3 | F9, F; type a word, Enter | it finds the word |
+| 4 | F9, K, then 2 | Word is lit, the list shows Word's keys |
+| 5 | Esc; mark a word, Ctrl+U, Ctrl+E, Alt+Backspace | underlined, centred, the last one undone |
+| 6 | F9, K, 3; Esc; F6, Shift+F7, Alt+F3 | WordPerfect: bold, printing, codes |
+| 7 | F9, K, 4; Esc; F3, F2 | QL Quill: the commands, then without the prompts |
+| 8 | F9, K; the row *Footnote*, Enter, Ctrl+D; Esc; Ctrl+D | a footnote; the row says *(yours)* |
+| 9 | Right click in the smallest window | the whole menu is seen, *Settings of this program* last |
+
+The same as a list: 1) the question; 2) F9; 3) find; 4) choose Word; 5) try its keys; 6) WordPerfect; 7) QL; 8) a key of your own; 9) the right-click menu.
+
 ## 4gm. Quill: codes under the page (1 January 2027, round 113)
 
 About 10 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**

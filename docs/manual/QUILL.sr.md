@@ -45,6 +45,10 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 | `PERO TABELA <fajl> 3x4` | tabela na kraju |
 | `PERO BROJI <fajl>` | strane, reči, znakovi, pasusi |
 | `QUILL STATS [<fajl>]` (`PERO STANJE`), Neo BASIC `QUILLSTATS "<fajl>"` | koliki je dokument i koliko Peru treba da ga otvori; bez fajla, knjiga od 300 strana napravljena za merenje |
+| F9, ili desni klik › *Sve komande…* | komandna linija: 24 komande, svaka po slovu; rade i strelice i Enter, a red ispod kaže šta komanda radi i šta se dalje kuca. F2 sklanja taj red, Esc zatvara |
+| F9, C (*Prečice*) | tasteri koje znaš: 1 *Neo*, 2 *Word*, 3 *WordPerfect*, 4 *QL Quill*. Enter na redu, pa taster koji pritisneš radi tu radnju; Delete skida tvoj taster. Pero pita za skup jednom, u redu na dnu |
+| `QUILL KEYS NEO\|WORD\|WP\|QL` (`PERO TASTERI`), Neo BASIC `QUILLKEYS "WP"`, Prefs › Jezik i tastatura › *Pero: tasteri kao u* | isti izbor |
+| `QUILL KEYS LIST`, `QUILL KEYS SET ctrl+d=footnote`, `QUILL KEYS CLEAR` | svi tasteri i radnje; jedan tvoj taster (čuva se u `DH0:quillkeys.txt`); bez tvojih |
 | Alt+F3, ili desni klik › *Prikaži oznake ispod strane* | traka ispod strane sa obojenom oznakom za svaki format, `Podebljano`, `Sredina`, `Veličina 16`. Klikni oznaku ili idi do nje strelicama (gore i dole: drugi pasus): Delete je briše a reči ostaju, Enter ili drugi klik otvara listu koja je menja, Esc vraća u tekst. Još jednom Alt+F3, ili ×, zatvara traku |
 | `QUILL CODES ON\|OFF` (`PERO OZNAKE`), Neo BASIC `QUILLCODES 1`, Prefs › Jezik i tastatura › *Pero: oznake ispod* | Pero se otvara sa trakom ili bez nje |
 | `QUILL CODES <fajl>` | ispisuje tekst sa oznakama |

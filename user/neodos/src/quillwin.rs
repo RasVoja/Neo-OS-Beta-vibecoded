@@ -26,6 +26,7 @@
 use crate::quillbig::{Big, MAX};
 use crate::quillcodes::Reveal;
 use crate::quilldress::{self, Answer, Panel};
+use crate::quillkeys::{Did, Keys};
 use crate::quillpage::{Ask, Env, Page};
 use crate::quillpaper::Set;
 use crate::quillpics::Moment;
@@ -466,7 +467,7 @@ fn mistake_at_cursor(doc: &Doc) -> bool {
 /// and Copy only with a selection, *Fix this word* only on a word with red
 /// dots. Each entry does what its key does, so the menu also teaches the
 /// keys; the second list is the keys each entry types.
-fn menu(sel: bool, mistake: bool, page: &Page, doc: &Doc) -> ([Entry<'static>; 20], [&'static [u8]; 20]) {
+fn menu(sel: bool, mistake: bool, page: &Page, doc: &Doc) -> ([Entry<'static>; 17], [&'static [u8]; 17]) {
     let t = tr_static;
     let styled = STRIP.load(Relaxed);
     let on_picture = page.on && page.block(doc).what == neo_page::What::Picture;
@@ -481,10 +482,10 @@ fn menu(sel: bool, mistake: bool, page: &Page, doc: &Doc) -> ([Entry<'static>; 2
             Entry::new(t("Kurziv", "Italics"), "Ctrl+I").when(styled),
             Entry::new(t("Link", "Link"), "Ctrl+K"),
             Entry::new(if on_picture { t("Slika…", "Picture…") } else { t("Tabela…", "Table…") }, "").when(styled),
-            Entry::new(t("Znak…", "Symbol…"), "Ctrl+P"),
-            Entry::new(t("Fusnota", "Footnote"), "Ctrl+N"),
-            Entry::new(t("Sadržaj", "Contents"), "Ctrl+T").then_line(),
-            Entry::new(t("Nađi…", "Find…"), "Ctrl+F"),
+            // Step 1662: symbols, footnotes, contents, find, keys and the
+            // rest, one letter each; with them here the menu was taller
+            // than the smallest window.
+            Entry::new(t("Sve komande…", "All commands…"), "F9").then_line(),
             Entry::new(t("Vrati", "Undo"), "Ctrl+U").then_line(),
             Entry::new(
                 if page.paged() {
@@ -525,10 +526,7 @@ fn menu(sel: bool, mistake: bool, page: &Page, doc: &Doc) -> ([Entry<'static>; 2
             b"\x1bOe",
             b"\x0b",
             if on_picture { b"\x1b{p" } else { b"\x1b{m" },
-            b"\x10",
-            b"\x0e",
-            b"\x14",
-            b"\x06",
+            b"\x1bOX",
             b"\x15",
             b"\x1bOT",
             b"\x1b{K",
@@ -905,8 +903,14 @@ fn draw_help(c: &Canvas) {
             "Alt+F3: codes under the page; arrow to a code, Del or Enter.",
         ),
         ("Shift+strelice označavaju; Ctrl+A sve; Ctrl+C, X, V.", "Shift+arrows select; Ctrl+A all; Ctrl+C, X, V."),
-        ("Ctrl+U poništi, Ctrl+R vrati.", "Ctrl+U undoes, Ctrl+R redoes."),
-        ("Ctrl+F traži, Ctrl+G sledeće; Tab: zameni sa.", "Ctrl+F finds, Ctrl+G the next; Tab: replace with."),
+        (
+            "F9: sve komande po slovu; tamo je i izbor tastera (Word, WordPerfect…).",
+            "F9: every command by a letter; the choice of keys too (Word, WordPerfect…).",
+        ),
+        (
+            "Ctrl+U poništi, Ctrl+R vrati; Ctrl+F traži, G sledeće, Tab: zameni sa.",
+            "Ctrl+U undoes, Ctrl+R redoes; Ctrl+F finds, G the next, Tab: replace.",
+        ),
         ("Ctrl+E izvoz i štampa; Ctrl+O naslovi.", "Ctrl+E export and print; Ctrl+O headings."),
         ("Ctrl+B jako, Ctrl+I kurziv, Ctrl+K link.", "Ctrl+B bold, Ctrl+I italics, Ctrl+K link."),
         (
@@ -1469,12 +1473,14 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     let mut panel: Option<Panel> = None;
     let mut drag: Option<Drag> = None;
     let mut tapped = (0u64, 0i32, 0i32);
+    // Step 1662: the command line and the key sets.
+    let mut keys = Keys::new(shell);
     // Step 1661: Enter on a code; it is done when the events are read.
     let mut change_code = false;
     // Whether the document came with fonts and colours (step 1600): a note
     // that gets them here is saved as ODT, and that is said once.
     let came = !lower_md || office.is_some() || crate::quillcmd::formatted(doc.text());
-    let mut again = false;
+    let mut again = keys.asks;
     'run: loop {
         let mut redraw = core::mem::take(&mut again);
         // Step 1428: a click in the card beside the text.
@@ -1502,6 +1508,24 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 resized(nw, nh);
                 let c = &win.canvas;
                 c.rect(0, 0, c.w, c.h, PAGE);
+                redraw = true;
+                continue;
+            }
+            if keys.open() {
+                // Step 1662: the command line or the *Keys* window.
+                let did = match e {
+                    Event::Quit => break 'run,
+                    Event::Key(b) => keys.key(shell, b),
+                    Event::Click { x, y, .. } => keys.click(x, y),
+                    Event::Wheel(s) | Event::WheelLines(s) => {
+                        keys.wheel(s as i32);
+                        Did::Draw
+                    }
+                    _ => Did::Draw,
+                };
+                if let Did::Type(b) = did {
+                    ctx.feed(b);
+                }
                 redraw = true;
                 continue;
             }
@@ -1581,6 +1605,15 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 Event::Quit => break 'run,
                 Event::Key(b) => {
                     redraw = true;
+                    // Step 1662: a key of the chosen set, or the person's own.
+                    let writing = !finding && !exporting && !picking && !help;
+                    if writing && !ctx.fed && page.ask.is_none() && outline.is_none() && manual.is_none() {
+                        if let Some(k) = keys.take(esc, b) {
+                            esc = 0;
+                            ctx.feed(k);
+                            continue;
+                        }
+                    }
                     typed_since = true;
                     page.follow = true;
                     if esc == 0 {
@@ -1819,6 +1852,12 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             esc = 7;
                             continue;
                         }
+                        (3, b'X') => keys.menu = Some(0),
+                        (7, b'L') => keys.window = Some((0, false)),
+                        (7, b'P') => {
+                            keys.switch_prompts();
+                            keys.menu = Some(0);
+                        }
                         (7, b'K') if styled => {
                             // The menu's entry: open, or closed.
                             if page.on && page.codes.open {
@@ -1854,7 +1893,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                         (7, _) => {}
                         (3, b'P') => help = !help,
                         (3, b'Q') => manual = Some(0),
-                        (3, b'R') if styled && neo_gfx::modifiers() & neo_keys::ALT != 0 => {
+                        (3, b'R') if styled && !ctx.fed && neo_gfx::modifiers() & neo_keys::ALT != 0 => {
                             // Alt+F3 (step 1661).
                             if !page.on {
                                 page.switch();
@@ -2295,6 +2334,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     }
                     redraw = true;
                 }
+                Event::Click { x, y, .. } if keys.answer(x, y) => redraw = true,
                 Event::Click { x, y, .. } if styled && y >= h() - LH - 6 => {
                     // The status bar (step 1610): the zoom, or counting.
                     if page.paged() && x > w() - 114 {
@@ -2446,6 +2486,9 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 _ => {}
             }
         }
+        if keys.open() && keys.escape() {
+            redraw = true;
+        }
         if core::mem::take(&mut change_code) {
             let env = Env { shell: &*shell, folder };
             let mut codes = core::mem::replace(&mut page.codes, Reveal::NONE);
@@ -2549,6 +2592,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             if let Some(p) = panel.as_ref() {
                 p.draw(&win.canvas, &Set::of(&doc, kind, shell, folder));
             }
+            keys.draw(&win.canvas);
             if ctx.at.is_some() {
                 let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page, &doc);
                 ctx.draw(win, &entries, &MENU_COLORS);
