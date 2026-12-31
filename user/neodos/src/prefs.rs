@@ -73,7 +73,7 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 61] = [
+const PREFS: [Pref; 62] = [
     // Step 1379: the awards' one switch (Prefs › User and profiles › Awards).
     p(
         PROFILE,
@@ -98,6 +98,15 @@ const PREFS: [Pref; 61] = [
         "gamevolume",
         "GAMESOUND VOLUME 0-100",
         "glasnoca volume igre game zvuk sound",
+        false,
+    ),
+    // Steps 1632 and 1633.
+    p(
+        DEVICES,
+        ("Arena 22: upravljanje i fizika", "Arena 22: controls and physics"),
+        "arena22",
+        "ARENA22 CONTROLS BOTH|MOUSE|KEYS, MOUSE SLOW|NORMAL|FAST, PHYSICS SIMPLE|FULL",
+        "igre games arena mis miš mouse tasteri keys fizika physics upravljanje controls",
         false,
     ),
     p(

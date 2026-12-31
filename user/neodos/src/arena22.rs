@@ -1,5 +1,5 @@
 //! `ARENA22` (step 1378, docs/ACHIEVEMENTS.md section 6): Arena 22: Day
-//! One, the first Neo game and the system test after the 2.5D Room.
+//! One, the first Neo game, seen from the cockpit (step 1631).
 //!
 //! - `ARENA22`: the game in its window (Programs › Games and awards ›
 //!   Arena 22: Day One). Game mode comes on by itself with GAMEMODE
@@ -10,12 +10,98 @@
 //! - `ARENA22 SIM [seconds]`: the demo played without a screen (90 s of
 //!   game time by default): drones down, objects broken, the most things
 //!   moving at once, and how long it took.
+//! - `ARENA22 CONTROLS BOTH | MOUSE | KEYS` (SR `UPRAVLJANJE OBA | MIS |
+//!   TASTERI`), `ARENA22 MOUSE SLOW | NORMAL | FAST | INVERT ON|OFF` (SR
+//!   `MIS SPORO | NORMALNO | BRZO | OBRNUTO DA|NE`), `ARENA22 PHYSICS
+//!   SIMPLE | FULL` (SR `FIZIKA PROSTA | PUNA`): steps 1632 and 1633, kept
+//!   in `ENVARC:arena22`; K and F in the game change them too.
+//! - `ARENA22 OPTIONS` (SR `OPCIJE`): how it is set, and where in Prefs.
 //! - `ARENA22 AWARDS`: the ten awards of Day One (as `TROPHY LIST`).
 //!
 //! Neo BASIC: `ARENA22`, `ARENA22 BENCH`.
 
 use crate::{tr, Shell, RAM, VOLUMES};
+use neo_arena22::Options;
 use neo_rt::println;
+
+fn options() -> Options {
+    crate::var_text("arena22").map_or(Options::NEW, Options::parse)
+}
+
+fn keep(o: Options) {
+    let mut line = crate::Txt::new();
+    line.push("save arena22");
+    for w in o.words() {
+        line.push(" ");
+        line.push(w);
+    }
+    crate::setenv(line.as_str());
+}
+
+/// Tells the desk (from SETENV, so at start too): Prefs shows it.
+pub fn apply_env(name: &str, text: &str) {
+    if name.eq_ignore_ascii_case("arena22") {
+        neo_rt::tell_desk(neo_rt::MENU_PREFS, 20, Options::parse(text).number());
+    }
+}
+
+fn show_options() {
+    let o = options();
+    let t = |(sr, en): (&'static str, &'static str)| tr(sr, en);
+    println!(
+        "Arena 22: {} {}, {} {}{}, {} {}. {}",
+        tr("upravljanje", "controls"),
+        t(o.controls_name()),
+        tr("miš", "mouse"),
+        t(o.speed_name()),
+        if o.invert { tr(", obrnut", ", inverted") } else { tr("", "") },
+        tr("fizika", "physics"),
+        t(o.physics_name()),
+        tr("Isto u Podešavanja › Uređaji.", "The same in Prefs › Devices.")
+    );
+}
+
+/// CONTROLS, MOUSE and PHYSICS; false when `first` is none of them.
+fn set_option(first: &str, rest: &str) -> bool {
+    let any = |names: &[&str]| names.iter().any(|n| first.eq_ignore_ascii_case(n));
+    let (w, more) = rest.split_once(' ').map(|(a, b)| (a, b.trim())).unwrap_or((rest, ""));
+    let one = |names: &[&str]| names.iter().any(|n| w.eq_ignore_ascii_case(n));
+    let mut o = options();
+    let ok = if any(&["controls", "upravljanje"]) {
+        one(&["both", "oba", "mouse", "mis", "miš", "keys", "tasteri"]) && o.word(w)
+    } else if any(&["physics", "fizika"]) {
+        one(&["simple", "prosta", "full", "puna"]) && o.word(w)
+    } else if any(&["mouse", "mis", "miš"]) {
+        if one(&["invert", "obrnuto"]) {
+            let on = ["on", "da", ""].iter().any(|n| more.eq_ignore_ascii_case(n));
+            let off = ["off", "ne"].iter().any(|n| more.eq_ignore_ascii_case(n));
+            o.invert = on;
+            on || off
+        } else {
+            one(&["slow", "sporo", "normal", "normalno", "fast", "brzo"]) && o.word(w)
+        }
+    } else {
+        return false;
+    };
+    if ok {
+        keep(o);
+        show_options();
+    } else {
+        usage();
+    }
+    true
+}
+
+fn usage() {
+    println!(
+        "ARENA22 [PLAY | BENCH | SIM [{}] | AWARDS | OPTIONS | {}]",
+        tr("sekunde", "seconds"),
+        tr(
+            "UPRAVLJANJE OBA|MIS|TASTERI | MIS SPORO|NORMALNO|BRZO|OBRNUTO DA|NE | FIZIKA PROSTA|PUNA",
+            "CONTROLS BOTH|MOUSE|KEYS | MOUSE SLOW|NORMAL|FAST|INVERT ON|OFF | PHYSICS SIMPLE|FULL"
+        )
+    );
+}
 
 fn write_cfg(bench: bool) -> bool {
     let sr = tr("sr", "en").as_str() == "sr";
@@ -23,6 +109,13 @@ fn write_cfg(bench: bool) -> bool {
     t.push("arena22.cfg");
     t.push(if sr { "lang sr\n" } else { "lang en\n" });
     t.push(if bench { "mode bench\n" } else { "mode play\n" });
+    // Steps 1632 and 1633: the mouse, the keys, the physics.
+    t.push("opts");
+    for w in options().words() {
+        t.push(" ");
+        t.push(w);
+    }
+    t.push("\n");
     // Step 797: where the game's sound goes and how loud (GAMESOUND).
     crate::gamesound::cfg_lines(&mut t);
     // Step 1468: the sound font the game plays its moments in.
@@ -136,8 +229,15 @@ pub fn command(shell: &mut Shell, arg: &str) {
         crate::trophy::command(shell, "list");
         return;
     }
+    if is("options", "opcije") {
+        show_options();
+        return;
+    }
+    if set_option(first, rest) {
+        return;
+    }
     if !arg.is_empty() && !is("play", "igraj") {
-        println!("ARENA22 [PLAY | BENCH | SIM [{}] | AWARDS]", tr("sekunde", "seconds"));
+        usage();
         return;
     }
     if !write_cfg(false) {
@@ -147,11 +247,42 @@ pub fn command(shell: &mut Shell, arg: &str) {
     println!(
         "{}",
         tr(
-            "Arena 22: Prvi dan. Strelice ili W A S D, Space puca, Ctrl+Space ili X drugo oružje, klik nišani i puca, H savet, M zvuk, Esc pauza.",
-            "Arena 22: Day One. Arrows or W A S D, Space fires, Ctrl+Space or X the second weapon, a click aims and fires, H a hint, M sound, Esc pauses."
+            "Arena 22: Prvi dan. W A S D vozi, miš ili strelice okreću, levi taster miša ili Space puca, desni ili X talas, H savet, K upravljanje, F fizika, M zvuk, Esc pauza.",
+            "Arena 22: Day One. W A S D drives, the mouse or the arrows turn, the left button or Space fires, the right one or X the wave, H a hint, K controls, F physics, M sound, Esc pauses."
         )
     );
+    // An old answer is not this day's.
+    let _ = neo_rt::put(VOLUMES[RAM].1, b"arena22.out\n", "arena22.out".len());
     let Some(code) = start(shell) else { return };
+    // What was changed while playing is kept.
+    let mut buf = [0u8; 256];
+    let out = read_out(&mut buf);
+    if value(out, "metres") > 0 {
+        println!(
+            "{} {} {}, {} {}, {} m {}, {} {}.",
+            tr("Dan:", "The day:"),
+            value(out, "points"),
+            tr("poena", "points"),
+            value(out, "down"),
+            tr("droida oboreno", "droids down"),
+            value(out, "metres"),
+            tr("pređeno", "driven"),
+            value(out, "shots"),
+            tr("hitaca", "shots")
+        );
+        if value(out, "typed") > 0 {
+            println!(
+                "{}",
+                tr(
+                    "Sto nije dao tastere na držanje: brojala su se otkucana slova.",
+                    "The desk did not hand over the keys: typed letters were counted."
+                )
+            );
+        }
+    }
+    if let Some(o) = out.lines().find_map(|l| l.strip_prefix("opts ")) {
+        keep(Options::parse(o));
+    }
     if code < 0 {
         println!("ARENA22: {} {}", tr("završen sa", "ended with"), code);
         return;

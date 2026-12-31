@@ -605,6 +605,27 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fy. Arena 22 from the cockpit (31 December 2026, round 99)
+
+About 12 minutes. So far tried only in the virtual machine.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Programs › Games and awards › Arena 22, Enter | the view from the cockpit over the square by the Sava at sunset; below it Enemies, the radar, TEMP, SHIELD, SPEED; photo |
+| 2 | Move the mouse, hold the left button | the robot turns smoothly, the pointer is hidden, the gun fires; the crosshair turns green when a droid is near it |
+| 3 | Hold W and D together, then Q and E, then the left and right arrows | it drives and steps aside at the same time; the arrows turn |
+| 4 | Esc, then Enter; then the Win key in the middle of a round | a pause, the pointer comes back; Enter goes on; the Win key pauses too and opens the menu |
+| 5 | Fire without stopping | TEMP turns red, the gun stops, and works again after two to three seconds |
+| 6 | Drive over a blue, a green and a red pad | the blue one throws you up, the green one mends the shield, the red one hurts |
+| 7 | Push a red and white barrier, shoot a lamp down, land on a Bumblebee | the barrier slides, the lamp tips over away from you, the droid is gone |
+| 8 | Round 2: wait for a Hornet's rocket | it follows you with smoke; a shot brings it down |
+| 9 | K in the game three times, F twice | mouse only (push it ahead to drive), keys only, both; simple and full physics; kept after you leave |
+| 10 | Prefs › Devices, the four *Arena 22* rows | the same as you chose in the game; *Fast* and *mouse inverted* work in the next game |
+| 11 | `ARENA22 BENCH` | frames a second on your PC; send the line |
+| 12 | Play the whole day | three rounds, two upgrades, the story, the awards; is it too hard, too easy, or right? |
+
+The same as a list: 1) the view from the cockpit; 2) the mouse and the left button; 3) two keys at once; 4) Esc and Win; 5) the heat; 6) the pads; 7) the physics; 8) the rocket; 9) K and F; 10) Prefs; 11) BENCH; 12) the whole day.
+
 ## 4fx. Large letters, strong contrast, magnifier (31 December 2026, round 98)
 
 About 8 minutes. So far tried only in a virtual machine.

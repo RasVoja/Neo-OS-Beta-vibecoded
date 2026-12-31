@@ -4413,6 +4413,22 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 99 of 31 December 2026: Arena 22 from the cockpit (1630 to 1633)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1630 | games can show a real 3D scene, without a graphics card | `neo-3dgui.library` (`user/neo-3dgui`): an eye, polygons cut near you and filled by rows, boxes turned and tipped, gems, balls, light from the sun, haze, far things first; whole numbers only, no allocator; 6 host tests; `LIBSTAT NEO-3DGUI` |
+| 1631 | Arena 22 is seen from inside the robot: the square by the Sava at sunset, Bumblebees that ram, Hornets with rockets, Ironclads, pads that throw, mend or sting, a gun that gets hot, a radar | the same day, upgrades and ten awards; `ARENA22 SIM` and `BENCH` as before; the same seed plays the same day everywhere |
+| 1632 | the mouse turns, two and three keys work at once; Esc or the Win key gives the pointer back and pauses; K in the game: both, mouse only, keys only | a window can hold the mouse and the keys (`Window::hold`, desk tag 57, `EVENT_MOUSE` 24, `EVENT_HELD` 25), only while it is in focus; `ARENA22 CONTROLS BOTH\|MOUSE\|KEYS`, `ARENA22 MOUSE SLOW\|NORMAL\|FAST\|INVERT ON\|OFF`; Prefs › Devices; kept in `ENVARC:arena22` |
+| 1633 | barriers slide, lamps tip over, a blast throws droids and you, a landing shakes what stands near; F in the game: full or simple | `ARENA22 PHYSICS SIMPLE\|FULL`; our own solver (`neo_arena22::phys`), 50 steps a second |
+
+- **Not Rapier, said openly:** the plan named Rapier; it needs a floating-point unit and a memory allocator, and Neo's programs run without both. Our own small solver does what the plan asked for: bounce, push, fall, throw, land. A tower of stacked boxes it does not do.
+- 19 host tests of the game (driving, the gun, rockets, pads, both physics, eight whole days played by the demo's driver, nothing ever leaves the square), 6 of the library, one boot block that holds W and D, turns with the mouse, fires and changes the controls.
+- Fixed: P on the pause left the day; now P pauses and goes on, only Esc leaves.
+- Not yet: the game pad (1391, 1393), music, the *Modern* look (1634, 1635).
+- Not tried on a real PC yet.
+- About 880 h (1630 240, 1631 320, 1632 160, 1633 160; 5.5 person-months). Running total about 302.0 person-months, 5.64 % of 5 350.
+
 ## Round 98 of 31 December 2026: large letters and strong contrast everywhere (1500 to 1503)
 
 | Step | End user | Power user |

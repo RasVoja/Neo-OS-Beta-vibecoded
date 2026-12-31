@@ -4436,8 +4436,35 @@ boot "neo.shell"
 wait $keys || true
 extra=""
 [ "$status" -eq 33 ] || fail "Arena 22 in its window: exit status $status, expected 33"
-expect "^Arena 22: Day One. Arrows or W A S D, Space fires"
-expect "arena22 0.1 (24.12.2026)"
+expect "^Arena 22: Day One. W A S D drives, the mouse or the arrows turn"
+expect "arena22 0.2 (31.12.2026)"
+
+# Steps 1630 to 1633: Arena 22 from the cockpit. The options are kept, and
+# in a round the window holds the mouse and the keys: W held drives, the
+# mouse turns, Esc gives the pointer back and pauses; K, changed while
+# playing, is kept too.
+fresh_disk
+input='arena22 options\rarena22 controls keys\rarena22 mouse fast\rarena22 mouse invert on\rarena22 physics simple\rgetenv arena22\rarena22 controls tank\rarena22 sim 20\rarena22 controls both\rarena22 mis obrnuto ne\rarena22 fizika puna\rlibstat neo-3dgui\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Arena 22 options: exit status $status, expected 33"
+expect "^Arena 22: controls mouse and keys, mouse normal, physics full. The same in Prefs"
+expect "^Arena 22: controls keys only, mouse fast, inverted, physics simple."
+expect "^Arena 22: controls mouse and keys, mouse fast, physics full."
+expect "keys fast invert simple"
+expect "CONTROLS BOTH|MOUSE|KEYS | MOUSE SLOW|NORMAL|FAST|INVERT ON|OFF"
+expect "^Arena 22 SIM: 20 s of game"
+expect "^neo-3dgui.library 0.1.0 (also as: 3dgui.library)"
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 5 "arena22\r{sleep 3}{sendkey ret}{sleep 2}{sendkey w-d 2500}{mouse_move 60 0}{mouse_button 1}{sleep 3}{mouse_button 0}{sendkey k}{sleep 1}{sendkey esc}{sleep 1}{sendkey esc}{sleep 5}\rarena22 options\rendcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "Arena 22 from the cockpit: exit status $status, expected 33"
+expect "^Saved arena22=.mouse fast straight full. to ENVARC:"
+expect "^The day: [0-9]* points, [0-9]* droids down, [1-9][0-9]* m driven, [1-9][0-9]* shots."
+expect "^Arena 22: controls mouse only, mouse fast, physics full."
 
 # Steps 796 and 797: the 2.5D library under Arena 22 and its sound.
 # GAMESOUND keeps where the games' sound goes and how loud; its TEST

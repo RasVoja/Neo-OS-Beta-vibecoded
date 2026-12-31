@@ -3,7 +3,7 @@ name = "neo-arena22"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Arena 22: Day One, the game's rules and its isometric drawing (step 1378): a robot, three rounds of drones at Belgrade Waterfront in 2126, a destructible arena, and the system test of the 2.5D drawing path"
+description = "Arena 22: Day One (steps 1378, 1631, 1633): a robot seen from its cockpit, three rounds of droids at Belgrade Waterfront in 2126, a destructible arena with its own whole-number physics, and the system test of the 3D drawing path"
 
 [lib]
 bench = false
@@ -11,4 +11,5 @@ bench = false
 [dependencies]
 neo-trophy = { path = "../neo-trophy" }
 neo-25dgui = { path = "../neo-25dgui" }
+neo-3dgui = { path = "../neo-3dgui" }
 neo-3dsound = { path = "../neo-3dsound" }

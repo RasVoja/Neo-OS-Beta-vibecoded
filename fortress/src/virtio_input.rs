@@ -160,6 +160,10 @@ impl Device {
                     if ev.value != 2 {
                         crate::reset::key(ev.code, ev.value != 0);
                     }
+                    #[cfg(not(target_arch = "x86_64"))]
+                    if ev.value != 2 {
+                        crate::input::raw_key(ev.code, ev.value != 0);
+                    }
                     // One key can type more than one byte (č is two, an arrow three).
                     // The layout is kept in `input` (the Bar can switch it).
                     let now = crate::input::layout();

@@ -1,0 +1,12 @@
+[package]
+name = "neo-3dgui"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-3dgui.library (alias 3dgui.library), the first software part (step 1630): a camera, filled flat polygons lit by the sun, near cutting, depth sort, haze; whole numbers only, GPU class 0"
+
+[lib]
+bench = false
+
+[dependencies]
+neo-25dgui = { path = "../neo-25dgui" }

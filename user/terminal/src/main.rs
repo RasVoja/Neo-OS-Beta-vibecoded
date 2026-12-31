@@ -480,7 +480,11 @@ fn run() -> Result<i64, Error> {
                 continue;
             }
             match event {
-                Event::Release { .. } | Event::Colour(_) => {}
+                Event::Release { .. }
+                | Event::Colour(_)
+                | Event::Mouse { .. }
+                | Event::Held { .. }
+                | Event::HoldEnded => {}
                 Event::Look => {
                     // Another contrast (step 1500): the whole screen again.
                     let c = &t.win.canvas;

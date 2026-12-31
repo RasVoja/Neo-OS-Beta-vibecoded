@@ -605,6 +605,27 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fy. Arena 22 iz kokpita (31. decembar 2026, runda 99)
+
+Oko 12 minuta. Do sada probano samo u virtuelnoj mašini.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Programi › Igre i odličja › Arena 22, Enter | pogled iz kabine na trg uz Savu u zalasku; dole Neprijatelji, radar, TEMP, ŠTIT, BRZINA; slika |
+| 2 | Pomeraj miš, drži levi taster | robot se okreće glatko, pokazivač se ne vidi, top puca; nišan pozeleni kad je droid blizu |
+| 3 | Drži W i D zajedno, pa Q i E, pa strelice levo i desno | vozi i ide bočno istovremeno; strelice okreću |
+| 4 | Esc, pa Enter; zatim taster Win usred runde | pauza, pokazivač se vraća; Enter nastavlja; taster Win isto pauzira i otvara meni |
+| 5 | Pucaj bez prestanka | TEMP pocrveni, top stane, pa posle dve do tri sekunde opet radi |
+| 6 | Pređi preko plavog, zelenog i crvenog jastučića | plavi te baci uvis, zeleni popravi štit, crveni boli |
+| 7 | Gurni crveno-belu barijeru, obori lampu, skoči na Bumbara | barijera klizi, lampa se prevrne od tebe, droid je gotov |
+| 8 | Runda 2: sačekaj raketu Stršljena | raketa te prati sa dimom; može da se obori hicem |
+| 9 | K u igri tri puta, F dva puta | samo miš (guraj napred da voziš), samo tasteri, oba; fizika prosta i puna; ostaje i posle izlaska |
+| 10 | Podešavanja › Uređaji, četiri reda *Arena 22* | isto što si izabrao u igri; *Brz* i *obrnut miš* rade u sledećoj igri |
+| 11 | `ARENA22 BENCH` | slika u sekundi na tvom PC-ju; pošalji red |
+| 12 | Odigraj ceo dan do kraja | tri runde, dve nadogradnje, priča, odličja; da li je preteško, prelako, ili kako treba? |
+
+Isto kao lista: 1) pogled iz kabine; 2) miš i levi taster; 3) dva tastera zajedno; 4) Esc i Win; 5) pregrevanje; 6) jastučići; 7) fizika; 8) raketa; 9) K i F; 10) Podešavanja; 11) BENCH; 12) ceo dan.
+
 ## 4fx. Krupno slovo, jak kontrast, lupa (31. decembar 2026, runda 98)
 
 Oko 8 minuta. Do sada probano samo u virtuelnoj mašini.

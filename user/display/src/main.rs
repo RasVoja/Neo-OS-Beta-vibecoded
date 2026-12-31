@@ -392,6 +392,8 @@ fn contrast_mode() -> u64 {
 }
 /// `EASIER` 1 to 5 as Neo DOS last said (step 1500), for Prefs.
 static EASIER: AtomicU64 = AtomicU64::new(1);
+/// How Arena 22 is played (`neo_arena22::Options::number`), for Prefs.
+static ARENA22: AtomicU64 = AtomicU64::new(0x1010);
 /// The window in front when the magnifier last looked (step 1503).
 static FOCUS_SEQ: AtomicU64 = AtomicU64::new(0);
 /// The pointer chosen in `ACCESS POINTER` (step 1502): 0 as the look has
@@ -5757,6 +5759,31 @@ const HUB_CTLS: [&[Ctl]; 9] = [
         Ctl::Open(("Štampači", "Printers"), "printers"),
         Ctl::Open(("Skener", "Scanner"), "scan"),
         Ctl::Open(("Kamera", "Camera"), "camera"),
+        // Steps 1632 and 1633: how Arena 22 is played.
+        Ctl::Drop(
+            ("Arena 22: upravljanje", "Arena 22: controls"),
+            &[("Miš i tasteri", "Mouse and keys"), ("Samo miš", "Mouse only"), ("Samo tasteri", "Keys only")],
+            40,
+            &["arena22 controls both", "arena22 controls mouse", "arena22 controls keys"],
+        ),
+        Ctl::Choice(
+            ("Arena 22: miš", "Arena 22: mouse"),
+            &[("Spor", "Slow"), ("Normalan", "Normal"), ("Brz", "Fast")],
+            41,
+            &["arena22 mouse slow", "arena22 mouse normal", "arena22 mouse fast"],
+        ),
+        Ctl::Switch(
+            ("Arena 22: obrnut miš", "Arena 22: mouse inverted"),
+            42,
+            "arena22 mouse invert on",
+            "arena22 mouse invert off",
+        ),
+        Ctl::Switch(
+            ("Arena 22: puna fizika", "Arena 22: full physics"),
+            43,
+            "arena22 physics full",
+            "arena22 physics simple",
+        ),
     ],
     &[
         Ctl::Open(("Pristupačnost", "Accessibility"), "access"),
@@ -5898,6 +5925,8 @@ fn prefs_now(id: u8) -> Option<u64> {
         33 => b(&mini::ON),
         // Steps 1500 to 1503.
         36 => Some(EASIER.load(Ordering::Relaxed).clamp(1, 5)),
+        // Steps 1632 and 1633.
+        40..=43 => Some(ARENA22.load(Ordering::Relaxed) >> ((id - 40) * 4) & 15),
         37 => Some([0, 2, 1][contrast_mode().min(2) as usize]),
         38 => Some(POINTER_INK.load(Ordering::Relaxed)),
         39 => Some(match effects::zoom() {
@@ -5927,6 +5956,7 @@ fn prefs_now(id: u8) -> Option<u64> {
 fn menu_setting(key: u64, v: u64) {
     match key {
         19 => EASIER.store(v, Ordering::Relaxed),
+        20 => ARENA22.store(v, Ordering::Relaxed),
         1 => MENU_FLAT.store(v != 0, Ordering::Relaxed),
         2 => MENU_EXPERT.store(v != 0, Ordering::Relaxed),
         3 => MENU_NAMES.store(v != 0, Ordering::Relaxed),
@@ -11753,6 +11783,8 @@ fn neo_main() -> i64 {
     out.present(full_at());
     let mut redraws = 1; // the first drawing counts
     let mut pointer = None;
+    // A game holds the mouse (step 1632): moves still waiting are old.
+    let mut held = false;
     let mut tips: i64 = 0;
     // Time left before the desk goes, once Dijana has said good night.
     let mut closing: Option<i32> = None;
@@ -12211,7 +12243,9 @@ fn neo_main() -> i64 {
                         }
                     }
                 }
+                neo_rt::POINTER_MOVED if held && m.sender != 1 => {}
                 neo_rt::POINTER_MOVED => {
+                    held = false;
                     if srbija::activity() | savers::activity() | savers::concert_activity() {
                         add(full_at());
                     }
@@ -13982,6 +14016,24 @@ fn neo_main() -> i64 {
                     }
                 }
                 neo_rt::WINDOW_PICK => desk.pick = Some(m.sender),
+                neo_rt::WINDOW_HOLD => {
+                    // Step 1632: a game holds the mouse while its window is
+                    // in focus; the arrow is put away meanwhile.
+                    let port = desk
+                        .windows
+                        .iter()
+                        .flatten()
+                        .filter_map(|w| w.content)
+                        .find(|c| c.owner == m.sender)
+                        .and_then(|c| c.events);
+                    if let Some(p) = port.filter(|p| desk.focus == Some(*p)) {
+                        let on = m.a0 != 0;
+                        if neo_rt::hold_keys(FOCUS, p, on).is_ok() && on {
+                            pointer = None;
+                            held = true;
+                        }
+                    }
+                }
                 neo_rt::WINDOW_CLOSE => {
                     if desk.pick == Some(m.sender) {
                         desk.pick = None;
