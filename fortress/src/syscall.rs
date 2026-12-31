@@ -715,7 +715,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
                 return Err(ERR_DENIED);
             }
         }
-        Some(Kind::KeyFocus) if matches!(which, 3 | 4 | 5 | 7 | 29 | 33 | 55 | 56) => {
+        Some(Kind::KeyFocus) if matches!(which, 3 | 4 | 5 | 7 | 29 | 33 | 58 | 59) => {
             if which == 29 {
                 crate::kprintln!("Grim Reaper window: the desk shows the report.");
             }
