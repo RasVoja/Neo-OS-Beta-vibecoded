@@ -386,7 +386,7 @@ pub fn current_name() -> &'static str {
 }
 
 /// Programs that keep the system going: BREAK and PAUSE leave them alone.
-const SYSTEM_TASKS: [&str; 6] = ["neodos", "display", "keyboard", "console", "terminal", "runner"];
+const SYSTEM_TASKS: [&str; 7] = ["neodos", "display", "keyboard", "console", "terminal", "runner", "bluetooth"];
 
 /// One line per task, for `TASKS` in Neo DOS (steps 133 and 206): its
 /// number, name, what it is doing, whether it runs a program in user mode,

@@ -630,6 +630,24 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4ge. Bluetooth miševi i tastature (31. decembar 2026, runda 105)
+
+Oko 10 minuta, sa jednim Bluetooth mišem ili tastaturom. Do sada probano samo u virtuelnoj mašini. **Pre testa zapiši svoj BitLocker ključ za oporavak.** Neka ti je žična tastatura pri ruci.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `USB` | red sa *Bluetooth adapter* i njegovim brojem (tvoj bi trebalo da bude 8087:0032 ili 8087:0029); pošalji sliku |
+| 2 | Kopiraj `ibt-0041-0041.sfi` (ili fajl koji prozor navede) na USB stik; `BLUETOOTH`, pritisni W | fajl ide u `DH0:devs/firmware/`, teku procenti, pa *Bluetooth radi*; ako ne, slika tog reda |
+| 3 | Drži taster za uparivanje na mišu, u prozoru pritisni S | za desetak sekundi pojavi se ime, *miš* i crtice |
+| 4 | Enter na njemu | *Povezano*; pokazivač se pomera, tasteri i točkić rade |
+| 5 | Isto sa tastaturom; na njoj otkucaj prikazan broj, pa Enter na njoj | *Povezano*; kuca u Neo DOS-u, sa č, ć, š, ž i đ na srpskom rasporedu |
+| 6 | Ugasi miš, sačekaj deset sekundi, upali ga | javi se sam za nekoliko sekundi |
+| 7 | Restartuj Neo | oba se jave sama, bez broja |
+| 8 | O u prozoru, pa restart; opet O | Bluetooth ostaje isključen posle restarta, a posle O opet radi |
+| 9 | F na mišu | nema ga na spisku i ne vraća se dok ga opet ne upariš |
+
+Uređaj uparen sa Neo-om treba ponovo upariti u Windows-u ako pamti samo jedan računar.
+
 ## 4gd. Kofer, slika na stolu, kamera i stara pisma (31. decembar 2026, runda 104)
 
 Oko 15 minuta. Do sada probano samo u virtuelnoj mašini, sa zamišljenom kamerom i probnim Windows podacima; na pravom Windows-u i pravoj kameri još ne. **Zapiši BitLocker ključ za oporavak pre testa.**

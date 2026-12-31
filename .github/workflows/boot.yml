@@ -31,13 +31,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rustup show
-      - run: cd user && cargo test -p neo-disc -p neo-dos -p neo-locale -p neo-zip -p neo-png -p neo-office -p neo-wave -p neo-jpeg -p neo-print -p neo-zim -p neo-font -p neo-basic -p neo-keys -p neo-look -p neo-ui -p neo-trophy -p neo-arena22 -p neo-25dgui -p neo-3dgui -p neo-3dsound -p neo-sound -p neo-net -p neo-studio -p neo-page -p neo-assist -p neo-snaps -p neo-suitcase --target x86_64-unknown-linux-gnu
+      - run: cd user && cargo test -p neo-bluetooth -p neo-disc -p neo-dos -p neo-locale -p neo-zip -p neo-png -p neo-office -p neo-wave -p neo-jpeg -p neo-print -p neo-zim -p neo-font -p neo-basic -p neo-keys -p neo-look -p neo-ui -p neo-trophy -p neo-arena22 -p neo-25dgui -p neo-3dgui -p neo-3dsound -p neo-sound -p neo-net -p neo-studio -p neo-page -p neo-assist -p neo-snaps -p neo-suitcase --target x86_64-unknown-linux-gnu
   x86_64:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - run: (sudo apt-get update || echo "apt-get update failed for a third-party source, using the Ubuntu lists") && sudo apt-get install -y qemu-system-x86 dosfstools mtools exfatprogs ntfs-3g
       - run: rustup show
+      # A pretend Bluetooth adapter (step 627), from Google's Bumble (Apache 2.0).
+      - run: sudo pip install --break-system-packages bumble==0.0.236
       - run: ./scripts/test-boot-x86_64.sh
       # Step 391: Neo Zen size limits (scripts/zen-limits.txt).
       - run: ./scripts/zen-check.sh

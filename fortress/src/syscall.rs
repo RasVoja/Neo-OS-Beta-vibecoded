@@ -712,6 +712,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         // and the temperature (33) are the Caretaker's (steps 207 to 209).
         // The clipboard (step 771): the terminal copies and pastes.
         Some(Kind::Typing) if which == 44 => {}
+        // The Bluetooth program (step 627) has this call and no other.
+        Some(Kind::Radio) if which == 62 => {}
         // A program's own sound (step 797, a game's stereo mix): any
         // program may play, as any program may open a window.
         Some(_) if which == 49 || which == 53 => {}
@@ -728,7 +730,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
                 return Err(ERR_DENIED);
             }
         }
-        Some(Kind::KeyFocus) if matches!(which, 3 | 4 | 5 | 7 | 29 | 33 | 58 | 59) => {
+        Some(Kind::KeyFocus) if matches!(which, 3 | 4 | 5 | 7 | 29 | 33 | 58 | 59 | 62) => {
             if which == 29 {
                 crate::kprintln!("Grim Reaper window: the desk shows the report.");
             }
@@ -774,6 +776,14 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         // Checked above: mapped, writable and the program's own.
         let b = unsafe { core::slice::from_raw_parts_mut(buf as *mut u8, len as usize) };
         return Ok(crate::usbvideo::call(b) as u64);
+    }
+    // Bluetooth (step 627): packets for its program, words for the others.
+    #[cfg(target_arch = "x86_64")]
+    if which == 62 {
+        let radio = sched::with_current_process(|p| p.kind(handle)).flatten() == Some(Kind::Radio);
+        // Checked above: mapped, writable and the program's own.
+        let b = unsafe { core::slice::from_raw_parts_mut(buf as *mut u8, len as usize) };
+        return Ok(crate::usbblue::call(b, radio) as u64);
     }
     // Sound coming in (step 889): text, or the samples themselves.
     #[cfg(target_arch = "x86_64")]
@@ -847,6 +857,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         56 => Some(alloc::string::String::from("error recording on ARM comes later (AMD64 first)")),
         #[cfg(not(target_arch = "x86_64"))]
         61 => Some(alloc::string::String::from("error cameras on ARM come later (AMD64 first)")),
+        #[cfg(not(target_arch = "x86_64"))]
+        62 => Some(alloc::string::String::from("adapter absent")),
         #[cfg(not(target_arch = "x86_64"))]
         55 => Some(alloc::string::String::from("error the network on ARM comes later (AMD64 first)")),
         #[cfg(not(target_arch = "x86_64"))]

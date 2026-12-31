@@ -94,6 +94,7 @@ mod archives;
 mod arena22;
 mod assist;
 mod basic;
+mod bluetooth;
 mod bridges;
 mod bugreport;
 mod calendar;
@@ -2445,6 +2446,7 @@ const COMMANDS: &[&str] = &[
     "megabit",
     "sputnik",
     "printstatus",
+    "bluetooth",
     "camera",
     "kamera",
     "know",
@@ -7374,6 +7376,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("clips") || is("isecci") || is("isečci") {
         // CLIPS [n | PIN | UNPIN | CLEAR] (step 218): the clipboard's history.
         clip::clips(arg);
+    } else if is("bluetooth") || is("plavizub") {
+        // BLUETOOTH [LIST | SCAN | PAIR …] (step 627).
+        bluetooth::command(shell, arg);
     } else if is("wifi") || is("wi-fi") {
         // WIFI [LIST | AIRPLANE ON|OFF] (step 626): the Wi-Fi box in words.
         wifi::command(arg);

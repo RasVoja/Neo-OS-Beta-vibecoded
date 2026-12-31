@@ -98,12 +98,16 @@ pub struct ProducerRing {
 
 impl ProducerRing {
     pub fn new() -> Option<Self> {
-        let base = frame::alloc()?;
+        Some(Self::at(frame::alloc()?))
+    }
+
+    /// A ring in a page of the caller's.
+    pub fn at(base: u64) -> Self {
         unsafe { (base as *mut u8).write_bytes(0, PAGE_SIZE as usize) };
         // The last TRB links back to the start and flips the cycle bit.
         let link = Trb { param: base, status: 0, control: TRB_LINK << 10 | LINK_TOGGLE };
         unsafe { write_volatile((base as *mut Trb).add(RING - 1), link) };
-        Some(ProducerRing { base, index: 0, cycle: 1 })
+        ProducerRing { base, index: 0, cycle: 1 }
     }
 
     /// Queues one TRB; returns its physical address.

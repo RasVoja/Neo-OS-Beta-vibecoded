@@ -73,7 +73,7 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 65] = [
+const PREFS: [Pref; 66] = [
     // Step 1563.
     p(
         LOOK,
@@ -503,6 +503,14 @@ const PREFS: [Pref; 65] = [
         "airplane",
         "WIFI, WIFI AIRPLANE ON|OFF",
         "wifi wlan bezicna wireless avion airplane",
+        false,
+    ),
+    p(
+        DEVICES,
+        ("Bluetooth: miš i tastatura", "Bluetooth: mouse and keyboard"),
+        "",
+        "BLUETOOTH, BLUETOOTH ON|OFF",
+        "bluetooth plavi zub bezicni mis tastatura wireless mouse keyboard pair upari",
         false,
     ),
     p(

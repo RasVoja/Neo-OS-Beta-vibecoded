@@ -630,6 +630,24 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4ge. Bluetooth mice and keyboards (31 December 2026, round 105)
+
+About 10 minutes, with one Bluetooth mouse or keyboard. Tried only in a virtual machine so far. **Write down your BitLocker recovery key before testing.** Keep a wired keyboard at hand.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `USB` | a line with *Bluetooth adapter* and its number (yours should be 8087:0032 or 8087:0029); send a photo |
+| 2 | Copy `ibt-0041-0041.sfi` (or the file the window names) to a USB stick; `BLUETOOTH`, press W | the file goes to `DH0:devs/firmware/`, a percentage runs, then *Bluetooth is on*; if not, a photo of the line |
+| 3 | Hold the pairing button of the mouse, press S in the window | its name, *mouse* and the bars appear within some ten seconds |
+| 4 | Enter on it | *Connected*; the pointer moves, the buttons and the wheel work |
+| 5 | The same with a keyboard; type the number shown on it, then Enter on it | *Connected*; it types in Neo DOS, with č, ć, š, ž and đ on the Serbian layout |
+| 6 | Switch the mouse off, wait ten seconds, switch it on | it comes back by itself within a few seconds |
+| 7 | Restart Neo | both come back by themselves, no number |
+| 8 | O in the window, then restart; O again | Bluetooth stays off after the restart, and works again after O |
+| 9 | F on the mouse | it is gone from the list and does not come back until paired again |
+
+A device paired with Neo must be paired again in Windows if it remembers only one computer.
+
 ## 4gd. The suitcase, a picture on the desk, the camera and old letters (31 December 2026, round 104)
 
 About 15 minutes. Tried only in a virtual machine so far, with a pretend camera and made-up Windows data; not yet on a real Windows or with a real camera. **Write down your BitLocker recovery key before testing.**

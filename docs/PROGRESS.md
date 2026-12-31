@@ -4440,6 +4440,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 105 of 31 December 2026: Bluetooth mice and keyboards (627)
+
+The owner: *"All right, go on coding"*.
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 627 | wireless mice and keyboards: search, Enter, type the number shown; afterwards they come back by themselves; Neo menu › Network, Prefs › Devices, the Quick panel | `BLUETOOTH LIST\|SCAN\|PAIR\|FORGET\|ON\|OFF\|FIRMWARE`; `neo-bluetooth.library`, the program `bluetooth`, the kernel's pipe `usbblue.rs`, hardware call 62 |
+
+- The radio's program has only the adapter and the disk. The kernel hands packets over and reads none of them.
+- Checked: host tests with the specification's own sample numbers and 300 seeds of noise; the library against Google's Bumble with four pretend devices (Low Energy new and old pairing, classic); in QEMU a mouse and a keyboard pair with a number, type, go away and come back (a new boot block); Intel's two real firmware files read to the last byte.
+- Not tried on a real PC yet: no real adapter, no real device. Intel adapters need a file ([BLUETOOTH.md](BLUETOOTH.md)).
+- About 400 h (2.5 person-months). Running total about 335.0 person-months, 6.26 % of 5 350.
+
 ## Round 104 of 31 December 2026: the suitcase, the camera and old letters (738, 740, 742, 1560, 1563, 1578)
 
 The owner: *"All right, go on coding"*.

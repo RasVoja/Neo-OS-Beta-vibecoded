@@ -12,9 +12,12 @@ use core::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 /// Lines 0-15: the ISA interrupts of a PC; line 16, the USB controller's
 /// message-signalled interrupt (MSI), which the kernel's own USB driver
 /// waits on.
-pub const LINES: usize = 17;
+pub const LINES: usize = 18;
 #[cfg_attr(not(target_arch = "x86_64"), allow(dead_code))]
 pub const USB: usize = 16;
+/// Line 17: packets for the Bluetooth program (usbblue.rs), no real wire.
+#[cfg_attr(not(target_arch = "x86_64"), allow(dead_code))]
+pub const BLUETOOTH: usize = 17;
 const NOBODY: u64 = u64::MAX;
 
 static PENDING: [AtomicU64; LINES] = [const { AtomicU64::new(0) }; LINES];

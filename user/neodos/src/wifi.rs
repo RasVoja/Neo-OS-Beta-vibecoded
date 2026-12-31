@@ -41,6 +41,7 @@ pub fn command(arg: &str) {
     let is = |a: &str, b: &str| op.eq_ignore_ascii_case(a) || op.eq_ignore_ascii_case(b);
     if is("airplane", "avion") {
         let on = w.next().is_some_and(|v| v.eq_ignore_ascii_case("on") || v.eq_ignore_ascii_case("da"));
+        crate::bluetooth::switch(!on);
         setenv(if on { "save airplane on" } else { "save airplane off" });
         println!(
             "{}",

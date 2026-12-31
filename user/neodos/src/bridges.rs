@@ -147,7 +147,7 @@ fn unquote(t: &str) -> &str {
 // ------------------------------------------------------------ ADDRESS
 
 /// The ports: English name, Serbian name, the Neo DOS command behind it.
-const PORTS: [(&str, &str, &str); 17] = [
+const PORTS: [(&str, &str, &str); 18] = [
     ("SUITCASE", "KOFER", "suitcase"),
     ("DESKPIC", "SLIKASTOLA", "deskpic"),
     ("QUILL", "PERO", "quill"),
@@ -162,6 +162,7 @@ const PORTS: [(&str, &str, &str); 17] = [
     ("NOTES", "BELESKE", "notes"),
     ("SOUNDBOX", "GRAMOFON", "gramophone"),
     ("DISC", "DISK", "disc"),
+    ("BLUETOOTH", "PLAVIZUB", "bluetooth"),
     ("CAMERA", "KAMERA", "camera"),
     ("SNAPS", "SNIMKE", "snaps"),
     ("DESK", "STO", "desk"),

@@ -64,6 +64,9 @@ pub enum Cap {
     /// map into its address space. `wc`: a framebuffer, mapped
     /// write-combining where the CPU has it (x86_64 PAT, step 125).
     Mem { phys: u64, pages: u64, wc: bool },
+    /// The Bluetooth adapter's packets, and the keys and movement of what
+    /// is paired (step 627).
+    Radio,
     /// May say which port keyboard bytes go to (the window in focus), as
     /// the display service does.
     KeyFocus,
@@ -178,6 +181,7 @@ pub enum Kind {
     Mem,
     Shared,
     KeyFocus,
+    Radio,
 }
 
 impl Cap {
@@ -246,6 +250,7 @@ impl Process {
             Some(Cap::Mem { .. }) => Some(Kind::Mem),
             Some(Cap::Shared(_)) => Some(Kind::Shared),
             Some(Cap::KeyFocus) => Some(Kind::KeyFocus),
+            Some(Cap::Radio) => Some(Kind::Radio),
             None => None,
         }
     }

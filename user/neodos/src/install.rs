@@ -164,7 +164,7 @@ fn verdict(d: &Dev) -> (Mark, &'static str, &'static str) {
             (Mark::Works, "deo ploče: ne treba drajver", "part of the board: needs no driver")
         }
         0x0806 => (Mark::Works, "IOMMU: Fortress ga zna", "IOMMU: Fortress knows it"),
-        0x0C80 | 0x0D11 => (Mark::Needs, "Bluetooth ili serijski: kasnije", "Bluetooth or serial: later"),
+        0x0C80 | 0x0D11 => (Mark::Needs, "Bluetooth na PCIe ili serijski: kasnije (na USB-u radi)", "Bluetooth on PCIe or serial: later (on USB it works)"),
         0x1080 | 0x1000 => (Mark::Needs, "šifrovanje (PSP/ME): ne treba za start", "encryption (PSP/ME): not needed to start"),
         0x0700 => (Mark::Works, "serijski port", "serial port"),
         0x0C08 | 0x0C04 => (Mark::Needs, "brzi interfejs: kasnije", "fast interface: later"),

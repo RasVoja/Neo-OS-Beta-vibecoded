@@ -2490,7 +2490,7 @@ impl Window {
         s.rect(x + 4, y + 5, tw, th, mix(pal().wall_bottom, 0, 1, 2));
         s.rect(x, y, tw, th, pal().page);
         s.rect(x + 1, y + 1, tw - 2, WIDGET_BAR, pal().title);
-        let name = core::str::from_utf8(&self.title).unwrap_or("?").trim_end_matches('\0');
+        let name = title_words(&self.title);
         s.text(x + 6, y + 2, lang::pick_joined(name).as_str(), 1, pal().ink);
         s.frame(x, y, tw, th, pal().line);
         let (ww, wh) = self.size();
@@ -2571,7 +2571,7 @@ impl Window {
         };
         let (w, wh) = self.size();
         FRAME_TRUST.store(1, Ordering::Relaxed);
-        frame(s, (x, y), (w, wh), core::str::from_utf8(&self.title).unwrap_or("?").trim_end_matches('\0'));
+        frame(s, (x, y), (w, wh), title_words(&self.title));
         // Only rows and columns inside the clip are copied.
         let (cx0, cy0, cx1, cy1) = s.clip();
         let (ox, oy) = (x + 1, y + TITLE_H + 1);
@@ -4678,6 +4678,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
         &[
             MAct::Dos("net", ("Mreža", "Network")),
             MAct::Dos("wifi", ("Wi-Fi (WIFI)", "Wi-Fi (WIFI)")),
+            MAct::Dos("bluetooth", ("Bluetooth (BLUETOOTH)", "Bluetooth (BLUETOOTH)")),
             MAct::Dos("offline", ("Dan bez mreže", "Offline day")),
             MAct::X(&MAct::Dos("ntp", ("Sat sa mreže (NTP)", "Clock from the network (NTP)"))),
         ],
@@ -5521,9 +5522,31 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 23] = [
-    "Suitcase", "Charset", "Snaps", "Catcher", "NeoMusic", "Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci",
-    "Icons", "Ikone", "Lessons", "Lekcije", "Room", "Soba", "Colour", "Boja", "Tuning", "Merenje", "Hands", "Ruke",
+const SELF_HELP: [&str; 24] = [
+    "Bluetooth",
+    "Suitcase",
+    "Charset",
+    "Snaps",
+    "Catcher",
+    "NeoMusic",
+    "Quill",
+    "NeoFilm",
+    "SoundBox",
+    "Tester",
+    "Sounds",
+    "Zvuci",
+    "Icons",
+    "Ikone",
+    "Lessons",
+    "Lekcije",
+    "Room",
+    "Soba",
+    "Colour",
+    "Boja",
+    "Tuning",
+    "Merenje",
+    "Hands",
+    "Ruke",
 ];
 
 /// Where a dragged window `ww` wide may go: its title bar stays on the
@@ -5927,6 +5950,7 @@ const HUB_CTLS: [&[Ctl]; 9] = [
         Ctl::Open(("Diskovi i stikovi", "Disks and sticks"), "mount"),
         Ctl::Open(("Štampači", "Printers"), "printers"),
         Ctl::Open(("Skener", "Scanner"), "scan"),
+        Ctl::Open(("Bluetooth", "Bluetooth"), "bluetooth"),
         Ctl::Open(("Kamera", "Camera"), "camera"),
         // Steps 1632 and 1633: how Arena 22 is played.
         Ctl::Drop(
@@ -7371,7 +7395,15 @@ fn front(windows: &[Option<Window>]) -> Option<usize> {
 fn task_name(w: &Window) -> &str {
     match w.content {
         None => "Dobrodošli",
-        Some(_) => core::str::from_utf8(&w.title).unwrap_or("?").trim_end_matches('\0'),
+        Some(_) => title_words(&w.title),
+    }
+}
+
+/// A window's title: a program sends eight letters, one name needs nine.
+fn title_words(t: &[u8; 8]) -> &str {
+    match t {
+        b"Bluetoot" => "Bluetooth",
+        _ => core::str::from_utf8(t).unwrap_or("?").trim_end_matches('\0'),
     }
 }
 

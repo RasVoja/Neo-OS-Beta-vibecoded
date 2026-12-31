@@ -200,10 +200,7 @@ pub fn cards() {
         println!("  {}", tr("Nijedna zvučna karta nije nađena.", "No sound card was found."));
     }
     if f.usb.contains("Bluetooth adapter") {
-        println!(
-            "  {}",
-            tr("Bluetooth zvuk: koraci 627 i 628 (još ne).", "Bluetooth sound: steps 627 and 628 (not yet).")
-        );
+        println!("  {}", tr("Bluetooth slušalice: korak 628 (još ne).", "Bluetooth headphones: step 628 (not yet)."));
     }
     if f.pci.lines().filter_map(pci_fields).any(|(_, _, c)| c.starts_with("0c00")) {
         println!(

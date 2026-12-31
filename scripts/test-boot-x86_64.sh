@@ -118,11 +118,11 @@ expect "fib(50) = 12586269025"
 expect "Self-test: Rust programs ok"
 expect "Program crash stopped: general protection fault\|Program crash stopped: page fault"
 expect "Grim Reaper: Guru Meditation #0000000[DE]\.[0-9A-F]\{8\}; the system carries on."
-expect "Boot image at 0x[0-9a-f]*: 44 files"
+expect "Boot image at 0x[0-9a-f]*: 45 files"
 expect "bin/hello-rust ("
-expect "Self-test: boot image ok (44 files"
+expect "Self-test: boot image ok (45 files"
 # Step 342: the system volume checked against its SHA-256 list.
-expect "^System volume: 43 files whole (SHA-256), read only."
+expect "^System volume: 44 files whole (SHA-256), read only."
 expect "runner: README says: Neo Boing Platinum OS boot image"
 expect "runner: bin/crash was stopped, as it should be"
 expect "Disk: virtio, [0-9]* sectors"
@@ -201,10 +201,10 @@ input=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo DOS 0.7. Type HELP for the commands."
 expect "Files: DIR .vol:. .pattern., TYPE <file>, MORE <file>"
-expect "  BOOT:  *44 files"
+expect "  BOOT:  *45 files"
 expect "  DH0:  *12 files"
 expect "  bin/neodos "
-expect "44 files on BOOT:"
+expect "45 files on BOOT:"
 expect "Neo Boing Platinum OS boot image"
 expect "Neo Boing Platinum OS disk DH0:"
 expect "DH0:> crash"
@@ -1990,7 +1990,7 @@ input=""
 expect "^Изглед: Ja volim Srbiju (I love Serbia) (Win+L"
 expect "^BOOT: Бре> recnik komsibut"
 expect "^комшибут: Покретање толико гласно да комшија зна да си будан."
-expect "^Фајлова на BOOT: 42"
+expect "^Фајлова на BOOT: 45"
 expect "^Look: Neo Silver"
 expect "^Bye."
 # Steps 592 and 593: the feast, the backdrop and Čika Bre, set from Neo DOS
@@ -3487,8 +3487,8 @@ PY
     dd if="$sticks/two.img" of="$sticks/p1.img" bs=512 skip=2048 count=131072 status=none
     fsck.fat -n "$sticks/p1.img" >"$sticks/fsck.txt" 2>&1 || { cat "$sticks/fsck.txt"; fail "FAT32 written by Neo does not pass fsck.fat"; }
     mtype -i "$sticks/p1.img" ::/novi-fajl-sa-dugim-imenom.txt | grep -q "zdravo sa Nea" || fail "FAT32: the long name file is not there for Linux"
-    # BOOT: keeps Neo DOS packed (bin/neodos.z: a length, then raw deflate).
-    tar xf "$bootfs" -O bin/neodos.z | python3 -c 'import sys, zlib; sys.stdout.buffer.write(zlib.decompress(sys.stdin.buffer.read()[4:], -15))' >"$sticks/ref.elf"
+    # BOOT: keeps Neo DOS packed (bin/neodos.z: a length, then raw LZMA).
+    tar xf "$bootfs" -O bin/neodos.z | python3 -c 'import sys, lzma; sys.stdout.buffer.write(lzma.decompress(sys.stdin.buffer.read()[4:], lzma.FORMAT_RAW, filters=[{"id": lzma.FILTER_LZMA1, "dict_size": 1 << 23}]))' >"$sticks/ref.elf"
     mtype -i "$sticks/p1.img" ::/programi/neodos.elf >"$sticks/got.elf"
     cmp -s "$sticks/got.elf" "$sticks/ref.elf" || fail "FAT32: neodos.elf differs from the original"
     fsck.exfat -n "$sticks/ex.img" >"$sticks/fsck.txt" 2>&1 || { cat "$sticks/fsck.txt"; fail "exFAT written by Neo does not pass fsck.exfat"; }
@@ -3557,7 +3557,7 @@ PY
     expect "^NVMe namespace 2: 128 MiB, 512-byte sectors, a disk of its own, read only."
     expect "^IOSTAT BATCH: [0-9]* files of BOOT: ([0-9]* KiB), sizes in 1 call, first 512 bytes of each ([0-9]* bytes) in 1 call: 2 calls instead of [0-9]*."
     expect "^I/O batches (step 299): 2 calls carried [0-9]* requests"
-    expect "^SYSCHECK: the system is whole: 43 files on BOOT: match their SHA-256 sums."
+    expect "^SYSCHECK: the system is whole: 44 files on BOOT: match their SHA-256 sums."
     expect "^2 NUMA nodes (ACPI SRAT):"
     expect "^  Node 0: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 0 1)"
     expect "^  Node 1: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 2 3)"
@@ -4869,5 +4869,46 @@ expect "^00:[0-9a-f.]*  1af4:1001  010000  SCSI storage"
 expect "^[0-9]* PCI devices."
 expect "Neo DOS ended (code 0)"
 expect "Switching off."
+
+# Step 627 (round 105): a pretend Bluetooth adapter with a mouse and a
+# keyboard near it (bluetooth-sim.py: the radio and both devices are Google's
+# Bumble). Neo looks for them, pairs both, the number is typed on the
+# keyboard; it types a line, goes away, comes back by itself and types again.
+if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-redir"' && ${BUMBLE:-python3} -c 'import bumble' 2>/dev/null; then
+    fresh_disk
+    blue=$(mktemp -u).bt
+    TYPE='echo typed by radio
+' DROP=1 CLICK=0 ${BUMBLE:-python3} scripts/bluetooth-sim.py --usb "$blue" "$blue.n" mouse keyboard >"$blue.log" 2>&1 &
+    simpid=$!
+    for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do [ -S "$blue" ] && break; sleep 0.3; done
+    # The person who reads the number on the screen.
+    (for i in $(seq 1 120); do
+        n=$(sed -n 's/^Type the number on the device, then Enter: \([0-9]*\).*/\1/p' "$log" 2>/dev/null | tail -1)
+        [ -n "$n" ] && { echo "$n" >"$blue.n"; break; }
+        sleep 0.5
+    done) &
+    extra="-device qemu-xhci,id=xhci -chardev socket,id=bt,path=$blue -device usb-redir,chardev=bt,bus=xhci.0"
+    extra="$extra -monitor unix:$sock,server,nowait"
+    python3 scripts/sendkeys.py "$sock" 4 "bluetooth scan\\r{sleep 9}bluetooth pair F0:00:00:00:00:02\\r{sleep 6}bluetooth pair F0:00:00:00:00:03\\r{sleep 22}bluetooth list\\rquick bluetooth off\\r{sleep 1}bluetooth list\\rendcli\\r" &
+    longest=90
+    boot "neo.shell"
+    extra=""
+    input=""
+    kill "$simpid" 2>/dev/null || true
+    [ "$status" -eq 33 ] || { cat "$blue.log"; fail "Bluetooth: exit status $status, expected 33"; }
+    expect "Bluetooth adapter (BLUETOOTH shows what is near"
+    expect "^  *[12]  Neo test mouse  *mouse  *near "
+    expect "^Connected. From now on it comes back by itself."
+    expect "^  *[12]  Neo test mouse  *mouse  *connected, 87 %"
+    expect "^  *[12]  Neo test keyboard  *keyboard  *connected, 87 %"
+    [ "$(grep -c '^typed by radio' "$log")" -eq 2 ] || { cat "$blue.log"; fail "Bluetooth: the keyboard did not type before and after it came back"; }
+    expect "^Pointer: [0-9]* moves, at (640, 444)."
+    expect "^Bluetooth is off."
+    # The keys are kept on DH0:, the keyboard's as checked by a number.
+    paired=$(tar -xOf "$rwdisk" bluetooth/paired.txt)
+    echo "$paired" | grep -q "^# off" || fail "Bluetooth: OFF is not kept"
+    echo "$paired" | grep -q "^F0:00:00:00:00:03 le keyboard checked " || fail "Bluetooth: the keyboard's key is not kept"
+    rm -f "$blue" "$blue.n" "$blue.log"
+fi
 
 echo "BOOT TEST PASSED"

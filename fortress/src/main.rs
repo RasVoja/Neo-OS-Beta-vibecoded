@@ -92,6 +92,8 @@ mod usb;
 #[cfg(target_arch = "x86_64")]
 mod usbaudio;
 #[cfg(target_arch = "x86_64")]
+mod usbblue;
+#[cfg(target_arch = "x86_64")]
 mod usbstore;
 #[cfg(target_arch = "x86_64")]
 mod usbvideo;
@@ -451,6 +453,8 @@ fn run_shell() {
             kprintln!("Keyboard service refused: {}", e);
         }
     }
+    #[cfg(target_arch = "x86_64")]
+    usbblue::desk_starts();
     // The reset keys, in the boot log too (the owner's choice, 2 December
     // 2026: Shift+Alt+Alt said in more than one place).
     kprintln!("Restart keys: Shift+Alt+Alt or Ctrl+Alt+Del (soft), left Shift + right Shift + Esc (hard).");
