@@ -1,6 +1,6 @@
-# Pero i tradicija procesora teksta (koraci 1660 do 1674, predlog 1675 do 1691)
+# Pero i tradicija procesora teksta (koraci 1660 do 1674 i 1675 do 1691)
 
-*English: [QUILL-TRADITION.md](QUILL-TRADITION.md). Stanje: koraci 1660 do 1674 **usvojeni 31. decembra 2026 kao prioritet za kodiranje** (vlasnik: *„Ubaci kao prioritet u raspored za kodiranje”*), upisani u ROADMAP-1.0; odeljci 5 do 7 (koraci 1675 do 1691) su **predlog** koji čeka vlasnika. Nastavlja [QUILL-WORD.sr.md](QUILL-WORD.sr.md) (koraci 1600 do 1613, „Pero kao mali Word“, 1600 do 1611 kodirani u rundi 100).*
+*English: [QUILL-TRADITION.md](QUILL-TRADITION.md). Stanje: koraci 1660 do 1674 **usvojeni 31. decembra 2026 kao prioritet za kodiranje** (vlasnik: *„Ubaci kao prioritet u raspored za kodiranje”*), upisani u ROADMAP-1.0; odeljci 5 do 7 (koraci 1675 do 1691) **usvojeni sa istim prioritetom** iste večeri (*„Usvoji sve, isti prioritet”*). Nastavlja [QUILL-WORD.sr.md](QUILL-WORD.sr.md) (koraci 1600 do 1613, „Pero kao mali Word“, 1600 do 1611 kodirani u rundi 100).*
 
 Vlasnik je pitao (31. decembar 2026): *„Kako Quill možemo da poboljšamo na tradiciji procesora teksta od QL Quill, preko WordPerfect, AmigaWriter, WordWorth do savremenih AbiWorda i drugih modernih WYSIWYG text editora koji su FLOSS?“*
 
@@ -67,7 +67,7 @@ Predloženi redosled: 1660 prvi (veliki dokumenti su danas stvarna granica), pa 
 
 Brojevi 1660 do 1674 bili su slobodni u main-u i u otvorenim PR-ovima 31. decembra 2026 (1579 do 1629 drže druge niti, 1630 do 1646 Arena 22); proveriti ponovo pre upisa u roadmap.
 
-## 5. Moderan izgled, kao današnji procesori teksta (predlog, koraci 1675 do 1682)
+## 5. Moderan izgled, kao današnji procesori teksta (koraci 1675 do 1682)
 
 Vlasnik (31. decembar 2026, 21:18): *„Kako da poboljšamo izgled da bude sličan modernijim Word processorima?“* Danas Pero ima padajući meni, traku dugmadi i, od runde 100, belu stranu na sivom stolu. Moderni programi dodaju miran izgled **po poslu**: komande grupisane po onome što radiš, formatiranje sa strane, pomoć pored izbora. Amiga padajući meni ostaje (pravilo vlasnika od 3. decembra 2026); sve ispod je dodatni put, i svaki deo prati izgled OS-a, njegove boje i set ikona (pravila od 26. decembra 2026).
 
@@ -84,7 +84,7 @@ Vlasnik (31. decembar 2026, 21:18): *„Kako da poboljšamo izgled da bude slič
 
 **Krajnji korisnik**: manje skrivenih komandi, promena se odmah vidi, početak je slika onoga što možeš da napraviš. **Prilagođavanje**: kartice, panel, trake i pregled se svaki posebno isključuju; klasična traka i padajući meni ostaju. **Srpski aspekt**: Alt+Q razume srpske reči latinicom i ćirilicom (*margine*, *маргине*); šabloni na početnom ekranu počinju sa *dopis*, *seminarski* i *faktura*.
 
-## 6. Fontovi: kako stojimo i šta da poboljšamo (predlog, koraci 1683 do 1688)
+## 6. Fontovi: kako stojimo i šta da poboljšamo (koraci 1683 do 1688)
 
 **Kako stojimo (main, 31. decembar 2026):**
 
@@ -107,7 +107,7 @@ Vlasnik (31. decembar 2026, 21:18): *„Kako da poboljšamo izgled da bude slič
 
 **Krajnji korisnik**: oštra, glatka slova u svakom prozoru, čitljiva imena ikona, Word pismo izgleda kao u Word-u. **Prilagođavanje**: četiri reda fontova, set fontova po izgledu, veličina teksta jednim klizačem. **Srpski aspekt**: srpski ćirilični kurzivni oblici (б, г, д, п, т) ispravni u svakom programu, što malo sistema radi podrazumevano; tekst probe je srpski pangram u oba pisma (*Gojazni đačić s biciklom drži hmelj i finu vatu u džepu nošnje*; *Фијуче ветар у шибљу, леди пасаже и куће иза њих и гунђа у оџацима*).
 
-## 7. Poslovni grafikoni i jednostavni slajdovi (predlog, koraci 1689 do 1691)
+## 7. Poslovni grafikoni i jednostavni slajdovi (koraci 1689 do 1691)
 
 Vlasnik je pitao može li Pero da dobije brze poslovne grafikone, recimo pitu (po uzoru na QL Easel i novije programe), i jednostavne slajdove kao PowerPoint, i ima li to smisla.
 
@@ -121,7 +121,7 @@ Vlasnik je pitao može li Pero da dobije brze poslovne grafikone, recimo pitu (p
 
 **Krajnji korisnik**: pita za kućni budžet ili izveštaj uz fakturu za minut, školsko izlaganje iz seminarskog koji si već napisao. **Prilagođavanje**: boje grafikona iz izgleda ili svoje, veličina slajda, prelazi, beleške. **Srpski aspekt**: dinari i srpski format brojeva (1.234,56) u grafikonima podrazumevano; šablon *Školska prezentacija*.
 
-## 8. Veličine predloga (koraci 1675 do 1691)
+## 8. Veličine (koraci 1675 do 1691)
 
 | Deo | Koraci | 1.0 | 1.1 |
 | --- | --- | --- | --- |

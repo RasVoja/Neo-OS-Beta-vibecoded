@@ -1,6 +1,6 @@
-# Quill and the tradition of word processors (steps 1660 to 1674, proposal 1675 to 1691)
+# Quill and the tradition of word processors (steps 1660 to 1674 and 1675 to 1691)
 
-*Serbian: [QUILL-TRADITION.sr.md](QUILL-TRADITION.sr.md). Status: steps 1660 to 1674 **adopted on 31 December 2026 as a coding priority** (the owner: *"Ubaci kao prioritet u raspored za kodiranje"*), written into ROADMAP-1.0; sections 5 to 7 (steps 1675 to 1691) are a **proposal** waiting for the owner. Follows [QUILL-WORD.md](QUILL-WORD.md) (steps 1600 to 1613, "Quill as a small Word", 1600 to 1611 coded in round 100).*
+*Serbian: [QUILL-TRADITION.sr.md](QUILL-TRADITION.sr.md). Status: steps 1660 to 1674 **adopted on 31 December 2026 as a coding priority** (the owner: *"Ubaci kao prioritet u raspored za kodiranje"*), written into ROADMAP-1.0; sections 5 to 7 (steps 1675 to 1691) **adopted with the same priority** the same evening (*"Usvoji sve, isti prioritet"*). Follows [QUILL-WORD.md](QUILL-WORD.md) (steps 1600 to 1613, "Quill as a small Word", 1600 to 1611 coded in round 100).*
 
 The owner asked (31 December 2026): *"How can we improve Quill in the tradition of word processors, from QL Quill through WordPerfect, AmigaWriter and Wordworth to today's AbiWord and other modern FLOSS WYSIWYG editors?"*
 
@@ -67,7 +67,7 @@ Order proposed: 1660 first (big documents are a real limit today), then 1661 and
 
 Numbers 1660 to 1674 were free on main and in the open pull requests on 31 December 2026 (1579 to 1629 are held by other threads, 1630 to 1646 by Arena 22); check again before writing them into the roadmap.
 
-## 5. A modern look, like today's word processors (proposal, steps 1675 to 1682)
+## 5. A modern look, like today's word processors (steps 1675 to 1682)
 
 The owner (31 December 2026, 21:18): *"How do we make the look closer to modern word processors?"* Today Quill has a pull-down menu, a strip of buttons and, since round 100, a white page on a grey desk. What modern programs add is a calm, **task-shaped** surface: commands grouped by what you are doing, formatting at the side, help appearing next to the selection. The Amiga pull-down menu stays (owner rule of 3 December 2026); everything below is an extra way in, and every part follows the OS look, its colours and its icon set (rules of 26 December 2026).
 
@@ -84,7 +84,7 @@ The owner (31 December 2026, 21:18): *"How do we make the look closer to modern 
 
 **End user**: fewer hidden commands, what you change is seen at once, the start is a picture of what you can make. **Customisation**: tabs, panel, bars and preview can each be turned off; the classic strip and the pull-down menu stay. **Serbian angle**: Alt+Q understands Serbian words in Latin and Cyrillic (*margine*, *маргине*); the templates on the start screen begin with *dopis*, *seminarski* and *faktura*.
 
-## 6. Fonts: where we stand and what to improve (proposal, steps 1683 to 1688)
+## 6. Fonts: where we stand and what to improve (steps 1683 to 1688)
 
 **Where we stand (main, 31 December 2026):**
 
@@ -107,7 +107,7 @@ The owner (31 December 2026, 21:18): *"How do we make the look closer to modern 
 
 **End user**: sharp, smooth letters in every window, readable icon names, a Word letter that looks like it did in Word. **Customisation**: four font rows, a font set per look, text size in one slider. **Serbian angle**: the Serbian Cyrillic italic shapes (б, г, д, п, т) right in every program, which few systems do by default; the preview text is a Serbian pangram in both scripts (*Gojazni đačić s biciklom drži hmelj i finu vatu u džepu nošnje*; *Фијуче ветар у шибљу, леди пасаже и куће иза њих и гунђа у оџацима*).
 
-## 7. Business charts and simple slides (proposal, steps 1689 to 1691)
+## 7. Business charts and simple slides (steps 1689 to 1691)
 
 The owner asked whether Quill could gain quick business charts, such as pie charts (after QL Easel and newer programs), and simple slides like PowerPoint, and whether that makes sense.
 
@@ -121,7 +121,7 @@ The owner asked whether Quill could gain quick business charts, such as pie char
 
 **End user**: a pie chart for the house budget or an invoice report in a minute, a school talk from the paper you already wrote. **Customisation**: chart colours from the look or your own, slide sizes, transitions, notes. **Serbian angle**: dinars and the Serbian number format (1.234,56) in charts by default; a *Školska prezentacija* template.
 
-## 8. Sizes of the proposal (steps 1675 to 1691)
+## 8. Sizes (steps 1675 to 1691)
 
 | Part | Steps | 1.0 | 1.1 |
 | --- | --- | --- | --- |
