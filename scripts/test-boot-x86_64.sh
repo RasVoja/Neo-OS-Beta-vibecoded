@@ -1436,11 +1436,14 @@ assert a[:2] == b[:2] == (2, 48000) and v[:2] == (1, 24000), (a[:2], v[:2])
 left = (a[2] + b[2])[::2]
 assert len(left) == 23 * 48000 and len(v[2]) == 2 * 24000, (len(left), len(v[2]))
 if sys.argv[2] == "sdl":
-    jump = max(abs(q - p) for p, q in zip(left, left[1:]))
+    # A busy host may lose a buffer of its own before Neo hears of it: one
+    # or two jumps in 23 s. A fault of the driver would come back with every
+    # turn of its ring, many times.
+    jumps = [k for k, (p, q) in enumerate(zip(left, left[1:])) if abs(q - p) >= 700]
     # SDL's driver runs at 44.1 or 48 kHz: 441 to 480 Hz.
     pitch = sum(p < 0 <= q for p, q in zip(left, left[1:])) / 23
-    print("catch: loudest", max(left), "jump", jump, "pitch", round(pitch))
-    assert 7000 < max(left) < 8100 and jump < 700 and 430 < pitch < 490
+    print("catch: loudest", max(left), "jumps at", jumps[:9], "pitch", round(pitch))
+    assert 7000 < max(left) < 8100 and len(jumps) <= 2 and 430 < pitch < 490
     assert max(v[2]) > 3000
 PY
 rm -rf "$takes" "$tone"

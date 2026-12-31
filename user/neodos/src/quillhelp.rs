@@ -141,7 +141,10 @@ const REFERENCE: [Pair; 41] = [
         "QUILL LETTER, MAIL, MAP, WRITE   dopis, .eml, mapa, brzo pisanje",
         "QUILL LETTER, MAIL, MAP, WRITE   letter, .eml, map, quick writing",
     ),
-    ("Strelice, Home, End     kursor (uz Ctrl: početak, kraj)", "Arrows, Home, End       the cursor (Ctrl: start, end)"),
+    (
+        "Strelice, Home, End     kursor (uz Ctrl: početak, kraj)",
+        "Arrows, Home, End       the cursor (Ctrl: start, end)",
+    ),
     ("Backspace               briše slovo pre kursora", "Backspace               deletes the letter before the cursor"),
     (
         "Tab                     sledeće polje, dublja stavka, 4 razmaka",
