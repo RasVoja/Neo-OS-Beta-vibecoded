@@ -4424,7 +4424,7 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - On USB sound the bed lies under everything; on a sound chip (HD Audio) it plays while nothing else does.
 - Fixed on the way: a drop-down list low in Prefs opens upwards, and a page with many settings draws its rows closer.
 - Tested in QEMU: recordings of USB sound and HD Audio without a hole, Focus keeps it quiet, the page in Prefs with the mouse (screen pictures). Not heard by a person yet, and not tested: the copy tone and the full-disk tone by ear, a real sound card.
-- About 130 h (0.81 person-months), counted toward 1.0. Running total about 282.5 person-months, 5.28 % of 5 350.
+- About 130 h (0.81 person-months), counted toward 1.0. Running total about 282.9 person-months, 5.29 % of 5 350.
 
 ## Round 87 of 31 December 2026: your own sounds (1468, 1470, 1473, 1474)
 
@@ -4438,7 +4438,26 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Where: `user/neo-sound` (new), `user/neodos/src/soundfont.rs`, `soundedit.rs` (new), `prefs.rs`, `tutwin.rs`, `progdocs.rs`, `moderns.rs`, `arena22.rs`; `user/display/src/sound.rs` (new); `user/arena22`; `user/neo-basic`; `fortress/src/hda.rs`, `usbaudio.rs`, `syscall.rs`; REAL-PC-TEST 4fl.
 - Tested in QEMU: SET, SAVE AS, EXPORT and IMPORT, volumes and spoken moments on a writable disk; a recording of USB sound in which the moment is heard inside a 440 Hz tone; one moment on HD Audio; the editor with F1, F2, a WAV from the list and S (screen pictures), Prefs › Sound, the Lessons window. Not heard by a person yet: how the sounds and the clicks are is for the real PC. Not tested: Arena 22's moments, spoken moments by ear, the Serbian texts on screen.
 - Not done: a game pad's rumble (1473, waits for the pad driver), cutting a recording inside the editor (use Wave), ambient sound (1471), sounds from the window's side (1472).
-- About 230 h (library and kernel 80, editor 60, desk clicks and Prefs 40, access 15, docs and tests 35; 1.44 person-months), counted toward 1.0. Running total about 281.7 person-months, 5.27 % of 5 350.
+- About 230 h (library and kernel 80, editor 60, desk clicks and Prefs 40, access 15, docs and tests 35; 1.44 person-months), counted toward 1.0. Running total about 282.1 person-months, 5.27 % of 5 350.
+
+## Round 86 of 30 December 2026: 60 icons, a look's own icons, mixing sets, back to factory (1436 to 1438, second parts)
+
+Coded beside round 85 in a thread of its own, on top of rounds 82 to 84 (PR 385).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| 60 icons (1436) | 26 more: NVMe/SSD, network drive, the drawers Videos, Downloads, Received, Games and System, Quill document, Markdown, HTML page, e-book, icon pack, Caretaker, Treasury, Time Traveller, Tester's desk, Mail, Voyager, Calendar, Notes, Gramophone, keyboard, mouse, screen, headphones, Library (LIBS:) | `ICONS LIST` (SR `IKONE SPISAK`): the 60 by group with their numbers; `ICONS SETS` lists the sets (LIST no longer does); a shape can cut a hole (`CLEAR`) |
+| A look's own icons (1437) | nine icons drawn the look's own way: Roots' record and speaker box, the woven basket and kilim drawer of Ja volim Srbiju, Spectrum's cassette, the QL Microdrive in both ICE looks, Gold Cabinet's cartridge, a smiling Help for Kids Soft | `icons::OWN`, `icons::icon_in(set, k)`; desk, Drawer, Neo Kit and the editor all draw through it; `ICONS` checks them (*9 icons of a look's own*) |
+| Mixing sets by group (1437) | drives from one set, files from another | `ICONS MIX [<drives|drawers|files|system> <set>|OFF]` (SR `IKONE MEŠAJ`), ENVARC:iconmix; the desk hears LOOK_FX 16 |
+| Desk icon size (1437) | View › Look › *Icons › Bigger on the desk*: 48, 64, 96, 16, 24, 32 px and round | `ICONS SIZE <16..96>|NEXT` (SR `IKONE VELIČINA`), ENVARC:iconsize, LOOK_FX 17; the column widens with the icons |
+| An icon from another set (1438) | in the icon editor T takes the shown icon from the next set, O gives it back; the line under it says which set it is drawn in | `ICONS TAKE <icon> <set>|OFF` (SR `IKONE UZMI`), ENVARC:iconpick (about six icons, as a variable holds 64 letters), LOOK_FX 18 |
+| Back to factory (1438) | View › Look › *Icons › Back to factory* (expert item) | `THEME RESET [ICONS|LOOK|ALL]` (SR `TEMA VRATI`): icons follow the look, 48 px, no mixing, no icon taken; my set stays kept; `THEME EDIT` opens Theme Central and says how to change icons |
+
+- Where: `user/neo-gfx/src/icons.rs` (26 icons, `CLEAR`, `OWN`, `icon_in`, `GROUPS`, `group_of`, `icon_by_word`), `user/neodos/src/iconsets.rs` (LIST, MIX, TAKE, SIZE, THEME RESET, `for_icon`), `iconedit.rs` (T and O), `drawer.rs`, `kitmore.rs` (THEME EDIT, RESET), `whatsnew.txt`, `user/display/src/main.rs` (`icon_set_for`, the size, LOOK_FX 16 to 18, View menu); REAL-PC-TEST 4fj.
+- Tested in QEMU (serial): `ICONS` (*9 icons of a look's own*, *33 look sets, each draws all 60 icons: 3960*), `ICONS LIST`, `ICONS MIX files neon` and the list, `ICONS TAKE 20 geos`, `ICONS TAKE 99 geos` refused, `ICONS SIZE 64` and `NEXT`, `THEME RESET`; the boot test checks it. Not tested: the desk at 96 px and the editor's T and O by mouse (for the real PC, 4fj).
+- Decided on the way: the grid stays 48 (every shape already on it; the size slider draws 16 to 96 from it), not the 64 of the proposal; the size is a menu item that steps through six sizes, because the Prefs › Look page has no room for another row.
+- Not done: the status lamp that changes (1439), pixel tuning at 16 and 24 px, changing an icon's shapes, importing a picture, parts of the look beyond icons in one editor, device icons that come and go on the desk (USB, CD, phone), the Drawer at other sizes, a slider in Prefs.
+- About 80 h (code 55, docs and test 25; 0.50 person-months), counted toward 1.0. Running total about 280.69 person-months, 5.25 % of 5 350.
 
 ## Round 85 of 30 December 2026: sound fonts and the clicks you feel (1466 to 1469, 1473, first parts)
 

@@ -42,7 +42,11 @@ pub const HIGH_CONTRAST: [u32; 16] = [
     0xFFFF00, 0xFFFF00, 0x000000, 0xFFFFFF, 0x000000,
 ];
 
-/// One shape on the 48 x 48 grid, with its palette colour.
+/// The colour that cuts a hole: what is under it stays clear (the round
+/// of the headphones' band, round 86).
+pub const CLEAR: u8 = 255;
+
+/// One shape on the 48 x 48 grid, with its palette colour (or `CLEAR`).
 #[derive(Clone, Copy)]
 pub enum Shape {
     Rect(i32, i32, i32, i32, u8),
@@ -61,10 +65,12 @@ pub struct Icon {
 
 use Shape::*;
 
-/// The base set (step 225's first eight, step 1436 the next 26): the
+/// The base set (step 225's first eight, step 1436 the next 52): the
 /// desk, the Bar and Help first, then drives, devices, file types and
-/// drawers by purpose. The numbers stay: programs keep using them.
-pub const SET: [Icon; 34] = [
+/// drawers by purpose, then (round 86) SSD, network drive, more drawers,
+/// more file types, the system's own programs and the devices on the
+/// desk. The numbers stay: programs keep using them.
+pub const SET: [Icon; 60] = [
     Icon {
         sr: "Disk",
         en: "Disk",
@@ -534,6 +540,417 @@ pub const SET: [Icon; 34] = [
             Rect(32, 39, 10, 2, 2),
         ],
     },
+    // Step 1436, second part (round 86): the next 26, to 60.
+    // 34
+    Icon {
+        sr: "NVMe/SSD",
+        en: "NVMe/SSD",
+        shapes: &[
+            Rect(2, 17, 44, 14, 0),
+            Rect(3, 18, 42, 12, 9),
+            Rect(7, 20, 10, 8, 15),
+            Rect(20, 20, 10, 8, 15),
+            Rect(34, 20, 1, 8, 12),
+            Rect(37, 20, 1, 8, 12),
+            Rect(40, 20, 1, 8, 12),
+            Disc(5, 24, 1, 10),
+        ],
+    },
+    // 35
+    Icon {
+        sr: "Mrežni disk",
+        en: "Network drive",
+        shapes: &[
+            Rect(6, 6, 36, 22, 0),
+            Rect(7, 7, 34, 20, 5),
+            Rect(10, 20, 22, 4, 4),
+            Rect(35, 21, 3, 3, 10),
+            Rect(23, 28, 2, 8, 0),
+            Rect(6, 36, 36, 3, 0),
+            Disc(24, 38, 5, 0),
+            Disc(24, 38, 3, 14),
+        ],
+    },
+    // 36
+    Icon {
+        sr: "Video fioka",
+        en: "Videos",
+        shapes: &[
+            Rect(4, 14, 18, 6, 0),
+            Rect(4, 18, 40, 22, 0),
+            Rect(5, 19, 38, 20, 6),
+            Rect(5, 15, 16, 4, 6),
+            Rect(5, 23, 38, 1, 13),
+            Rect(25, 25, 17, 13, 0),
+            Rect(26, 26, 15, 11, 15),
+            Tri([(31, 28), (31, 35), (37, 31)], 8),
+        ],
+    },
+    // 37
+    Icon {
+        sr: "Preuzimanja",
+        en: "Downloads",
+        shapes: &[
+            Rect(4, 14, 18, 6, 0),
+            Rect(4, 18, 40, 22, 0),
+            Rect(5, 19, 38, 20, 6),
+            Rect(5, 15, 16, 4, 6),
+            Rect(5, 23, 38, 1, 13),
+            Rect(30, 4, 8, 18, 0),
+            Rect(31, 5, 6, 17, 9),
+            Tri([(25, 21), (43, 21), (34, 32)], 0),
+            Tri([(27, 22), (41, 22), (34, 30)], 9),
+        ],
+    },
+    // 38
+    Icon {
+        sr: "Primljeno",
+        en: "Received",
+        shapes: &[
+            Rect(4, 14, 18, 6, 0),
+            Rect(4, 18, 40, 22, 0),
+            Rect(5, 19, 38, 20, 6),
+            Rect(5, 15, 16, 4, 6),
+            Rect(5, 23, 38, 1, 13),
+            Rect(24, 25, 19, 13, 0),
+            Rect(25, 26, 17, 11, 2),
+            Line((25, 26), (33, 32), 2, 4),
+            Line((33, 32), (41, 26), 2, 4),
+        ],
+    },
+    // 39
+    Icon {
+        sr: "Igre",
+        en: "Games",
+        shapes: &[
+            Rect(4, 14, 18, 6, 0),
+            Rect(4, 18, 40, 22, 0),
+            Rect(5, 19, 38, 20, 6),
+            Rect(5, 15, 16, 4, 6),
+            Rect(5, 23, 38, 1, 13),
+            Rect(22, 26, 21, 11, 0),
+            Rect(23, 27, 19, 9, 15),
+            Rect(25, 30, 6, 2, 2),
+            Rect(27, 28, 2, 6, 2),
+            Disc(36, 30, 1, 11),
+            Disc(39, 33, 1, 12),
+        ],
+    },
+    // 40
+    Icon {
+        sr: "Sistem (SYS:)",
+        en: "System (SYS:)",
+        shapes: &[
+            Rect(4, 14, 18, 6, 0),
+            Rect(4, 18, 40, 22, 0),
+            Rect(5, 19, 38, 20, 4),
+            Rect(5, 15, 16, 4, 4),
+            Rect(5, 23, 38, 1, 15),
+            Disc(33, 31, 7, 0),
+            Disc(33, 31, 5, 5),
+            Disc(33, 31, 2, 0),
+        ],
+    },
+    // 41
+    Icon {
+        sr: "Quill dokument",
+        en: "Quill document",
+        shapes: &[
+            Rect(10, 4, 28, 40, 0),
+            Rect(11, 5, 26, 38, 2),
+            Tri([(29, 5), (37, 5), (37, 13)], 1),
+            Rect(15, 18, 12, 2, 4),
+            Rect(15, 24, 10, 2, 4),
+            Rect(15, 30, 14, 2, 4),
+            Tri([(44, 8), (28, 34), (33, 36)], 0),
+            Tri([(43, 10), (30, 33), (33, 34)], 9),
+            Line((30, 35), (27, 41), 2, 0),
+        ],
+    },
+    // 42
+    Icon {
+        sr: "Markdown",
+        en: "Markdown",
+        shapes: &[
+            Rect(4, 10, 40, 28, 0),
+            Rect(5, 11, 38, 26, 2),
+            Rect(9, 17, 3, 14, 15),
+            Line((10, 17), (15, 24), 3, 15),
+            Line((15, 24), (20, 17), 3, 15),
+            Rect(19, 17, 3, 14, 15),
+            Rect(32, 16, 3, 10, 9),
+            Tri([(27, 25), (40, 25), (33, 32)], 9),
+        ],
+    },
+    // 43
+    Icon {
+        sr: "HTML strana",
+        en: "HTML page",
+        shapes: &[
+            Rect(10, 4, 28, 40, 0),
+            Rect(11, 5, 26, 38, 2),
+            Tri([(29, 5), (37, 5), (37, 13)], 1),
+            Line((20, 18), (14, 24), 3, 8),
+            Line((14, 24), (20, 30), 3, 8),
+            Line((28, 18), (34, 24), 3, 8),
+            Line((34, 24), (28, 30), 3, 8),
+            Line((26, 16), (22, 32), 2, 9),
+            Rect(15, 36, 18, 2, 4),
+        ],
+    },
+    // 44
+    Icon {
+        sr: "E-knjiga",
+        en: "E-book",
+        shapes: &[
+            Rect(4, 8, 40, 32, 0),
+            Rect(5, 9, 18, 30, 2),
+            Rect(25, 9, 18, 30, 2),
+            Rect(23, 8, 2, 32, 13),
+            Rect(8, 14, 12, 1, 4),
+            Rect(8, 19, 12, 1, 4),
+            Rect(8, 24, 10, 1, 4),
+            Rect(28, 14, 12, 1, 4),
+            Rect(28, 19, 12, 1, 4),
+            Rect(28, 24, 9, 1, 4),
+            Tri([(34, 8), (38, 8), (36, 18)], 11),
+        ],
+    },
+    // 45
+    Icon {
+        sr: "Paket ikona",
+        en: "Icon pack",
+        shapes: &[
+            Rect(4, 12, 40, 30, 0),
+            Rect(5, 13, 38, 28, 6),
+            Rect(5, 13, 38, 6, 13),
+            Rect(9, 23, 9, 7, 3),
+            Rect(20, 23, 9, 7, 8),
+            Rect(31, 23, 9, 7, 10),
+            Rect(9, 32, 9, 6, 11),
+            Rect(20, 32, 9, 6, 12),
+            Rect(31, 32, 9, 6, 9),
+        ],
+    },
+    // 46
+    Icon {
+        sr: "Domar",
+        en: "Caretaker",
+        shapes: &[
+            Rect(4, 8, 40, 32, 0),
+            Rect(5, 9, 38, 30, 15),
+            Line((9, 30), (16, 22), 2, 10),
+            Line((16, 22), (22, 27), 2, 10),
+            Line((22, 27), (30, 16), 2, 10),
+            Line((30, 16), (39, 20), 2, 10),
+            Line((34, 24), (40, 36), 4, 1),
+            Disc(33, 23, 4, 1),
+            Disc(33, 23, 2, 15),
+        ],
+    },
+    // 47
+    Icon {
+        sr: "Riznica",
+        en: "Treasury",
+        shapes: &[
+            Rect(4, 18, 40, 24, 0),
+            Rect(5, 19, 38, 22, 13),
+            Rect(4, 10, 40, 10, 0),
+            Rect(5, 11, 38, 8, 8),
+            Rect(5, 23, 38, 2, 12),
+            Rect(20, 20, 8, 10, 0),
+            Rect(21, 21, 6, 8, 12),
+            Rect(23, 24, 2, 3, 0),
+        ],
+    },
+    // 48
+    Icon {
+        sr: "Vremeplov",
+        en: "Time Traveller",
+        shapes: &[
+            Disc(24, 24, 20, 0),
+            Disc(24, 24, 18, 2),
+            Rect(23, 10, 2, 15, 0),
+            Line((24, 24), (33, 30), 2, 0),
+            Disc(24, 24, 2, 11),
+            Tri([(2, 16), (12, 14), (6, 24)], 9),
+            Line((6, 30), (8, 18), 3, 9),
+        ],
+    },
+    // 49
+    Icon {
+        sr: "Testerski sto",
+        en: "Tester's desk",
+        shapes: &[
+            Rect(8, 6, 32, 38, 0),
+            Rect(9, 7, 30, 36, 6),
+            Rect(16, 3, 16, 7, 0),
+            Rect(17, 4, 14, 5, 5),
+            Rect(12, 14, 24, 26, 2),
+            Line((14, 20), (16, 23), 2, 10),
+            Line((16, 23), (20, 17), 2, 10),
+            Rect(22, 19, 11, 2, 4),
+            Line((14, 30), (16, 33), 2, 10),
+            Line((16, 33), (20, 27), 2, 10),
+            Rect(22, 29, 11, 2, 4),
+        ],
+    },
+    // 50
+    Icon {
+        sr: "Pismo",
+        en: "Mail",
+        shapes: &[
+            Rect(4, 10, 40, 28, 0),
+            Rect(5, 11, 38, 26, 2),
+            Line((5, 11), (24, 26), 3, 4),
+            Line((24, 26), (43, 11), 3, 4),
+            Rect(33, 14, 7, 8, 11),
+        ],
+    },
+    // 51
+    Icon {
+        sr: "Putnik",
+        en: "Voyager",
+        shapes: &[
+            Disc(24, 24, 20, 0),
+            Disc(24, 24, 18, 14),
+            Disc(24, 24, 12, 3),
+            Tri([(24, 8), (20, 24), (28, 24)], 11),
+            Tri([(24, 40), (20, 24), (28, 24)], 2),
+            Disc(24, 24, 2, 0),
+        ],
+    },
+    // 52
+    Icon {
+        sr: "Kalendar",
+        en: "Calendar",
+        shapes: &[
+            Rect(6, 6, 36, 36, 0),
+            Rect(7, 14, 34, 27, 2),
+            Rect(7, 7, 34, 7, 11),
+            Rect(13, 3, 3, 7, 0),
+            Rect(32, 3, 3, 7, 0),
+            Rect(11, 18, 5, 4, 4),
+            Rect(19, 18, 5, 4, 4),
+            Rect(27, 18, 5, 4, 4),
+            Rect(11, 25, 5, 4, 4),
+            Rect(19, 25, 5, 4, 11),
+            Rect(27, 25, 5, 4, 4),
+            Rect(11, 32, 5, 4, 4),
+            Rect(19, 32, 5, 4, 4),
+        ],
+    },
+    // 53
+    Icon {
+        sr: "Beleške",
+        en: "Notes",
+        shapes: &[
+            Rect(8, 6, 32, 36, 0),
+            Rect(9, 7, 30, 34, 12),
+            Rect(9, 7, 30, 5, 8),
+            Rect(13, 17, 22, 1, 13),
+            Rect(13, 23, 22, 1, 13),
+            Rect(13, 29, 22, 1, 13),
+            Rect(13, 35, 14, 1, 13),
+        ],
+    },
+    // 54
+    Icon {
+        sr: "Gramofon",
+        en: "Gramophone",
+        shapes: &[
+            Rect(3, 10, 42, 32, 0),
+            Rect(4, 11, 40, 30, 13),
+            Disc(21, 26, 13, 0),
+            Disc(21, 26, 9, 15),
+            Disc(21, 26, 3, 11),
+            Line((40, 14), (34, 32), 2, 5),
+            Disc(40, 14, 2, 5),
+        ],
+    },
+    // 55
+    Icon {
+        sr: "Tastatura",
+        en: "Keyboard",
+        shapes: &[
+            Rect(2, 14, 44, 22, 0),
+            Rect(3, 15, 42, 20, 5),
+            Rect(6, 18, 4, 4, 2),
+            Rect(12, 18, 4, 4, 2),
+            Rect(18, 18, 4, 4, 2),
+            Rect(24, 18, 4, 4, 2),
+            Rect(30, 18, 4, 4, 2),
+            Rect(36, 18, 6, 4, 2),
+            Rect(6, 24, 6, 4, 2),
+            Rect(14, 24, 4, 4, 2),
+            Rect(20, 24, 4, 4, 2),
+            Rect(26, 24, 4, 4, 2),
+            Rect(32, 24, 10, 4, 2),
+            Rect(12, 30, 24, 3, 2),
+        ],
+    },
+    // 56
+    Icon {
+        sr: "Miš",
+        en: "Mouse",
+        shapes: &[
+            Disc(24, 20, 12, 0),
+            Rect(12, 20, 24, 18, 0),
+            Disc(24, 38, 12, 0),
+            Disc(24, 20, 11, 5),
+            Rect(13, 20, 22, 18, 5),
+            Disc(24, 38, 11, 5),
+            Rect(23, 9, 2, 14, 4),
+            Rect(13, 22, 22, 1, 4),
+            Line((24, 2), (24, 9), 2, 0),
+        ],
+    },
+    // 57
+    Icon {
+        sr: "Ekran",
+        en: "Screen",
+        shapes: &[
+            Rect(3, 5, 42, 30, 0),
+            Rect(4, 6, 40, 28, 5),
+            Rect(7, 9, 34, 22, 15),
+            Rect(10, 12, 12, 2, 9),
+            Rect(10, 17, 18, 2, 14),
+            Rect(20, 35, 8, 6, 0),
+            Rect(12, 40, 24, 4, 0),
+            Rect(13, 41, 22, 2, 1),
+        ],
+    },
+    // 58
+    Icon {
+        sr: "Slušalice",
+        en: "Headphones",
+        shapes: &[
+            Disc(24, 24, 18, 0),
+            Disc(24, 24, 14, CLEAR),
+            Rect(4, 24, 40, 20, CLEAR),
+            Rect(4, 26, 12, 16, 0),
+            Rect(5, 27, 10, 14, 3),
+            Rect(32, 26, 12, 16, 0),
+            Rect(33, 27, 10, 14, 3),
+            Disc(10, 34, 2, 9),
+        ],
+    },
+    // 59
+    Icon {
+        sr: "Biblioteka (LIBS:)",
+        en: "Library (LIBS:)",
+        shapes: &[
+            Rect(4, 6, 10, 36, 0),
+            Rect(5, 7, 8, 34, 3),
+            Rect(15, 10, 9, 32, 0),
+            Rect(16, 11, 7, 30, 11),
+            Rect(25, 4, 9, 38, 0),
+            Rect(26, 5, 7, 36, 10),
+            Line((36, 12), (44, 40), 9, 0),
+            Line((36, 12), (44, 40), 7, 8),
+            Rect(2, 41, 44, 3, 0),
+        ],
+    },
 ];
 
 /// The four sizes every icon comes in.
@@ -590,7 +1007,9 @@ pub fn render(icon: &Icon, size: i32, palette: &[u32; 16], out: &mut [u32]) -> u
                     // The sample's centre on the grid, in 1/16 units.
                     let gx = ((px * 4 + sx) * 2 + 1) * 48 * 16 / (size * 8);
                     let gy = ((py * 4 + sy) * 2 + 1) * 48 * 16 / (size * 8);
-                    if let Some(s) = icon.shapes.iter().rev().find(|s| inside(s, gx, gy)) {
+                    if let Some(s) =
+                        icon.shapes.iter().rev().find(|s| inside(s, gx, gy)).filter(|s| colour_of(s) != CLEAR)
+                    {
                         let c = palette[colour_of(s) as usize & 15];
                         r += c >> 16 & 255;
                         g += c >> 8 & 255;
@@ -1127,3 +1546,218 @@ fn shade(c: u32, pct: i32) -> u32 {
     };
     f(16) << 16 | f(8) << 8 | f(0)
 }
+
+// ------------------------------- round 86: a look's own icons and groups
+
+/// The Microdrive cartridge of the QL looks (ICE and ICE 8).
+const MICRODRIVE: &[Shape] = &[
+    Rect(6, 10, 36, 28, 0),
+    Rect(7, 11, 34, 26, 15),
+    Rect(10, 14, 28, 10, 2),
+    Rect(12, 17, 24, 2, 4),
+    Rect(14, 28, 20, 9, 0),
+    Rect(15, 29, 18, 8, 4),
+    Rect(30, 11, 8, 3, 11),
+];
+
+/// A few icons a look draws its own way (docs/ICON-SETS, step 1437:
+/// "palette + style + a few icons of its own per look"): the set's word,
+/// the icon's number in `SET`, and the icon. Every other icon comes from
+/// the base set in the look's palette and style.
+pub static OWN: [(&str, usize, Icon); 9] = [
+    // Roots: Music is a record in red, gold and green.
+    (
+        "roots",
+        29,
+        Icon {
+            sr: "Muzika",
+            en: "Music",
+            shapes: &[
+                Disc(24, 24, 21, 0),
+                Disc(24, 24, 19, 15),
+                Disc(24, 24, 15, 4),
+                Disc(24, 24, 14, 15),
+                Disc(24, 24, 8, 11),
+                Rect(16, 21, 16, 3, 12),
+                Rect(16, 24, 16, 4, 10),
+                Disc(24, 24, 2, 0),
+            ],
+        },
+    ),
+    // Roots: Sound is a speaker box.
+    (
+        "roots",
+        15,
+        Icon {
+            sr: "Zvuk",
+            en: "Sound",
+            shapes: &[
+                Rect(10, 3, 28, 42, 0),
+                Rect(11, 4, 26, 40, 13),
+                Disc(24, 13, 6, 0),
+                Disc(24, 13, 4, 4),
+                Disc(24, 31, 10, 0),
+                Disc(24, 31, 8, 4),
+                Disc(24, 31, 3, 15),
+                Rect(11, 42, 26, 2, 10),
+            ],
+        },
+    ),
+    // I love Serbia: the Bin is a woven basket.
+    (
+        "srbija",
+        6,
+        Icon {
+            sr: "Pletena korpa",
+            en: "Woven basket",
+            shapes: &[
+                Rect(8, 14, 32, 6, 0),
+                Tri([(9, 18), (39, 18), (24, 45)], 0),
+                Rect(12, 18, 24, 26, 0),
+                Rect(13, 19, 22, 24, 13),
+                Rect(9, 15, 30, 4, 6),
+                Rect(13, 24, 22, 2, 6),
+                Rect(13, 30, 22, 2, 6),
+                Rect(13, 36, 22, 2, 6),
+                Line((14, 14), (24, 4), 2, 13),
+                Line((24, 4), (34, 14), 2, 13),
+            ],
+        },
+    ),
+    // I love Serbia: Documents has a kilim band.
+    (
+        "srbija",
+        27,
+        Icon {
+            sr: "Dokumenti",
+            en: "Documents",
+            shapes: &[
+                Rect(4, 14, 18, 6, 0),
+                Rect(4, 18, 40, 22, 0),
+                Rect(5, 19, 38, 20, 6),
+                Rect(5, 15, 16, 4, 6),
+                Rect(5, 26, 38, 7, 11),
+                Tri([(5, 33), (11, 26), (17, 33)], 3),
+                Tri([(17, 33), (23, 26), (29, 33)], 2),
+                Tri([(29, 33), (35, 26), (41, 33)], 3),
+            ],
+        },
+    ),
+    // Spectrum: the disk is a cassette.
+    (
+        "spectrum",
+        0,
+        Icon {
+            sr: "Kaseta",
+            en: "Cassette",
+            shapes: &[
+                Rect(3, 10, 42, 28, 0),
+                Rect(4, 11, 40, 26, 15),
+                Rect(8, 14, 32, 12, 2),
+                Rect(8, 14, 32, 3, 11),
+                Rect(8, 17, 32, 2, 12),
+                Rect(8, 19, 32, 2, 10),
+                Disc(16, 23, 3, 0),
+                Disc(32, 23, 3, 0),
+                Rect(14, 30, 20, 7, 4),
+            ],
+        },
+    ),
+    // ICE: the disk is a Microdrive cartridge.
+    ("ice", 0, Icon { sr: "Mikrodrajv", en: "Microdrive", shapes: MICRODRIVE }),
+    ("ice8", 0, Icon { sr: "Mikrodrajv", en: "Microdrive", shapes: MICRODRIVE }),
+    // Gold Cabinet: the disk is a gold game cartridge.
+    (
+        "gold",
+        0,
+        Icon {
+            sr: "Kertridž",
+            en: "Cartridge",
+            shapes: &[
+                Rect(8, 4, 32, 40, 0),
+                Rect(9, 5, 30, 38, 12),
+                Rect(13, 9, 22, 20, 15),
+                Rect(15, 11, 18, 3, 8),
+                Rect(15, 16, 12, 2, 5),
+                Rect(12, 34, 24, 9, 8),
+                Rect(14, 38, 2, 5, 0),
+                Rect(19, 38, 2, 5, 0),
+                Rect(24, 38, 2, 5, 0),
+                Rect(29, 38, 2, 5, 0),
+            ],
+        },
+    ),
+    // Kids Soft: Help is a smiling face.
+    (
+        "kids",
+        4,
+        Icon {
+            sr: "Pomoć",
+            en: "Help",
+            shapes: &[
+                Disc(24, 24, 21, 0),
+                Disc(24, 24, 19, 12),
+                Disc(17, 19, 3, 0),
+                Disc(31, 19, 3, 0),
+                Disc(24, 29, 10, 0),
+                Disc(24, 29, 8, 7),
+                Rect(13, 18, 22, 11, 12),
+                Disc(17, 19, 3, 0),
+                Disc(31, 19, 3, 0),
+            ],
+        },
+    ),
+];
+
+/// Icon `k` as `set` draws it: the look's own if it has one, otherwise
+/// the base set's.
+pub fn icon_in(set: &LookSet, k: usize) -> &'static Icon {
+    OWN.iter().find(|o| o.1 == k && o.0.eq_ignore_ascii_case(set.word)).map_or(&SET[k.min(SET.len() - 1)], |o| &o.2)
+}
+
+/// Whether `set` draws icon `k` its own way.
+pub fn has_own(set: &LookSet, k: usize) -> bool {
+    OWN.iter().any(|o| o.1 == k && o.0.eq_ignore_ascii_case(set.word))
+}
+
+/// The four groups of the base set, for mixing sets (Prefs › Look ›
+/// Icons › Advanced, `ICONS MIX`): the word, Serbian, English.
+pub const GROUPS: [(&str, &str, &str); 4] = [
+    ("drives", "diskovi i uređaji", "drives and devices"),
+    ("drawers", "fioke", "drawers"),
+    ("files", "vrste fajlova", "file types"),
+    ("system", "sistem i programi", "system and programs"),
+];
+
+/// The group of icon `k` (0 drives and devices, 1 drawers, 2 file types,
+/// 3 system and programs).
+pub fn group_of(k: usize) -> usize {
+    match k {
+        0 | 8..=13 | 31..=35 | 55..=58 => 0,
+        1 | 26..=29 | 36..=40 => 1,
+        2 | 14..=25 | 41..=45 => 2,
+        _ => 3,
+    }
+}
+
+/// The group whose word (Serbian or English) this is.
+pub fn group_by_word(w: &str) -> Option<usize> {
+    let w = w.trim();
+    GROUPS.iter().position(|g| {
+        g.0.eq_ignore_ascii_case(w)
+            || g.2.eq_ignore_ascii_case(w)
+            || g.1.split(' ').next().is_some_and(|f| f.eq_ignore_ascii_case(w))
+    })
+}
+
+/// The icon whose number or name (Serbian or English) this is.
+pub fn icon_by_word(w: &str) -> Option<usize> {
+    let w = w.trim();
+    if let Ok(n) = w.parse::<usize>() {
+        return (n < SET.len()).then_some(n);
+    }
+    SET.iter().position(|i| i.en.eq_ignore_ascii_case(w) || i.sr.eq_ignore_ascii_case(w))
+}
+
+/// The biggest size an icon is drawn at (the desk's slider, 16 to 96).
+pub const MAX_SIZE: i32 = 96;

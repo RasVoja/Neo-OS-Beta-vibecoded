@@ -676,6 +676,23 @@ Oko 10 minuta. Ponesi na stiku (ili stavi u `DH0:Documents/`) jedan pravi `.docx
 
 Isto kao lista: 1) Word dokument u Peru; 2) slike prebrojane, original sačuvan; 3) sačuvano, Word ga otvara; 4) isto sa ODT; 5) PRETVORI nudi DOCX i ODT; 6) beleška u DOCX i ODT; 7) DOCX u MD; 8) PERO IZVEZI DOCX; 9) F3 pokazuje docx i odt; 10) PERO NEW .odt.
 
+## 4fj. 60 ikona, svoje ikone izgleda, mešanje setova (30. decembar 2026, runda 86)
+
+Oko 4 minuta, tastatura i miš.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ICONS LIST` | 60 ikona u četiri grupe (diskovi i uređaji, fioke, vrste fajlova, sistem i programi), svaka sa brojem |
+| 2 | `DRAWER DH0: GO` | Markdown, HTML i Pero fajlovi imaju svoje ikone |
+| 3 | Win+L na Korenje, pa na Spectrum, pa na Dečji meki | DH0: na stolu je kaseta u Spectrum-u; u Fioci je Muzika ploča u Korenju; Pomoć je nasmejano lice u Dečjem mekom |
+| 4 | Izgled › Izgled › *Ikone › Veće na stolu* tri puta | DH0:, RAM: i Kanta na 64, pa 96, pa 16 px; kolona se širi i ništa se ne preklapa |
+| 5 | `ICONS MIX drives neon`, pa `ICONS MIX` | diskovi na stolu u Noćnom neonu, ostalo u setu izgleda; spisak to kaže |
+| 6 | `ICONS TAKE 6 geos` | Kanta na stolu u crno-belim GEOS pikselima |
+| 7 | `ICONS EDIT 1`, nekoliko puta T, pa O, Esc | red *Na stolu i u Fioci iz seta: …* se menja sa svakim T; O je vraća |
+| 8 | `THEME RESET` | *Icons back to factory*: ikone prate izgled, 48 px, bez mešanja |
+
+Isto kao spisak: 1) ICONS LIST; 2) nove ikone fajlova u Fioci; 3) svoje ikone izgleda; 4) veće ikone na stolu; 5) ICONS MIX; 6) ICONS TAKE; 7) T i O u uređivaču; 8) THEME RESET.
+
 ## 4fh. Zvučni fontovi i klikovi koje osećaš (30. decembar 2026, runda 85)
 
 Oko 4 minuta, sa uključenim zvučnicima (line out).

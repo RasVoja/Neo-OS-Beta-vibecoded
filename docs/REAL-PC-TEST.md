@@ -676,6 +676,23 @@ About 10 minutes. Bring on the stick (or put in `DH0:Documents/`) one real `.doc
 
 Same as a list: 1) a Word document in Quill; 2) pictures counted, original kept; 3) saved, Word opens it; 4) the same with ODT; 5) CONVERT lists DOCX and ODT; 6) a note to DOCX and ODT; 7) DOCX to MD; 8) QUILL EXPORT DOCX; 9) F3 shows docx and odt; 10) QUILL NEW .odt.
 
+## 4fj. 60 icons, a look's own icons, mixing sets (30 December 2026, round 86)
+
+About 4 minutes, keyboard and mouse.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `ICONS LIST` | 60 icons in four groups (drives and devices, drawers, file types, system and programs), each with its number |
+| 2 | `DRAWER DH0: GO` | Markdown, HTML and Quill files have their own icons |
+| 3 | Win+L to Roots, then to Spectrum, then to Kids Soft | the desk's DH0: is a cassette in Spectrum; in the Drawer Music is a record in Roots; Help is a smiling face in Kids Soft |
+| 4 | View › Look › *Icons › Bigger on the desk* three times | DH0:, RAM: and the Bin at 64, then 96, then 16 px; the column widens and nothing overlaps |
+| 5 | `ICONS MIX drives neon`, then `ICONS MIX` | the disks on the desk in Night Neon, the rest in the look's set; the list says so |
+| 6 | `ICONS TAKE 6 geos` | the Bin on the desk in black and white GEOS pixels |
+| 7 | `ICONS EDIT 1`, T a few times, then O, Esc | the line *On the desk and in the Drawer from the set: …* changes with each T; O gives it back |
+| 8 | `THEME RESET` | *Icons back to factory*: icons follow the look, 48 px, no mixing |
+
+Same as a list: 1) ICONS LIST; 2) new file icons in the Drawer; 3) a look's own icons; 4) bigger desk icons; 5) ICONS MIX; 6) ICONS TAKE; 7) T and O in the editor; 8) THEME RESET.
+
 ## 4fh. Sound fonts and the clicks you feel (30 December 2026, round 85)
 
 About 4 minutes, with the speakers on (line out).

@@ -10,7 +10,7 @@ Vlasnik je pitao (26. decembar 2026): *„Da li mogu da se urade iconsetovi sli�
 
 Pregled iznad je pravi crtež: isti 29 oblika, šest paleta. Pravi ga `scripts/make-icon-preview.py sr <izlaz.html>`.
 
-**Do sada kodirano (30. decembar 2026):** runda 82 je proširila osnovni set na 34 ikone (mreža 48) i dala svakoj vrsti fajla ikonu u Fioci; runda 83 je dala svih 33 izgleda set (paleta i stil), `ICONS SETS`, `ICONS SET <set>|LOOK` i Podešavanja › Izgled › Ikone. Slika 33 seta: [look-sets-33.png](img/icon-sets/look-sets-33.png).
+**Do sada kodirano (30. decembar 2026):** runda 82 je proširila osnovni set na 34 ikone (mreža 48) i dala svakoj vrsti fajla ikonu u Fioci; runda 83 je dala svih 33 izgleda set (paleta i stil), `ICONS SETS`, `ICONS SET <set>|LOOK` i Podešavanja › Izgled › Ikone. Slika 33 seta: [look-sets-33.png](img/icon-sets/look-sets-33.png). Runda 84 je dodala uređivač boja `ICONS EDIT` i *moj set*. Runda 86 je proširila osnovni set na **60 ikona**, dala devet izgleda njihove ikone (ploča u Korenju, kaseta u Spectrum-u, QL Mikrodrajv, pletena korpa u Ja volim Srbiju…) i dodala `ICONS LIST`, `ICONS MIX` (grupa iz drugog seta), `ICONS TAKE` (jedna ikona iz drugog seta, T u uređivaču), `ICONS SIZE` (16 do 96 px na stolu) i `THEME RESET`. Mreža ostaje 48, ne 64: svi oblici su na njoj i sve veličine se crtaju iz nje. Ostaje: lampica koja pokazuje stanje (1439), dorada piksela na 16 i 24 px, izmena oblika, uvoz slike, paketi `.neoicons` (1440).
 
 ## 1. Šta već imamo, a šta fali
 

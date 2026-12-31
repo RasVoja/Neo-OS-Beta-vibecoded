@@ -1123,6 +1123,24 @@ input=""
 [ "$status" -eq 33 ] || fail "ICON EDITOR 1438: exit status $status, expected 33"
 expect "^No set of your own yet: ICONS EDIT makes one (S keeps it)."
 expect "^Icon set: my set"
+# ICONS 1436 to 1438, second part (round 86): 60 icons by group, a group
+# from another set, one icon taken from another set, the desk size, and
+# back to factory.
+input='icons list\ricons mix files neon\ricons mix\ricons take 20 geos\ricons take 99 geos\ricons size 64\ricons size next\rtheme reset\ricons mix\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ICONS 1436-1438 round 86: exit status $status, expected 33"
+expect "^The base set of icons (step 1436): 60 icons in four groups."
+expect "34 NVMe/SSD    35 Network drive$"
+expect "56 Mouse    57 Screen    58 Headphones$"
+expect "^file types from the set Night Neon"
+expect "^  files    file types  *Night Neon"
+expect "^Program from the set GEOS"
+expect "^ICONS TAKE <icon> <set>|OFF"
+expect "^Desk icons: 64 px"
+expect "^Desk icons: 96 px"
+expect "^Icons back to factory: they follow the look, 48 px, no mixing."
+expect "^  files    file types  *(the set in use)"
 # Steps 223, 224, 225, 302, 333 to 336, 366, 367 and 227 (11 December
 # 2026): Neo Kit gadgets, the theme file, Neo icons, thumbnails and their
 # cache, GFX MODE, Help for the whole system, TOUR FROM, NOTIFY.
@@ -1138,7 +1156,8 @@ expect "^  A bad colour found at byte 12.$"
 expect "^THEME: all good."
 expect "^  Help         16:"
 expect "^ICONS: all good."
-expect "^  33 look sets, each draws all 34 icons: 2244$"
+expect "^  9 icons of a look's own, each in its look's set$"
+expect "^  33 look sets, each draws all 60 icons: 3960$"
 expect "^THUMB test 640x360: 640 x 360 -> 96 x 54 in [0-9]* ms; in the cache 1 thumbnails"
 expect "^  The gradient is kept in the thumbnail.$"
 expect "^THUMB test 640x360: 96 x 54 from the cache"
