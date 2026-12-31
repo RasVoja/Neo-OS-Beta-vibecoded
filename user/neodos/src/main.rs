@@ -996,6 +996,14 @@ impl Shell {
                 usable::happened("full");
                 println!("{}: no room on the disk, or too large", what)
             }
+            Error::Other(neo_rt::ERR_DISK) => println!(
+                "{}: {}",
+                what,
+                tr(
+                    "disk nije odgovorio kako treba; fajl nije sačuvan. Probaj još jednom (BOOTLOG disk kaže zašto).",
+                    "the disk did not answer as it should; the file is not saved. Try once more (BOOTLOG disk says why)."
+                )
+            ),
             e => println!("{}: cannot write ({:?})", what, e),
         }
     }

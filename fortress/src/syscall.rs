@@ -382,13 +382,22 @@ const MAX_PUT: u64 = 16 * 1024 * 1024;
 /// The disk has no room for it, or the file is too large.
 pub const ERR_FULL: u64 = ERR_BASE + 5;
 
+/// The disk or stick itself failed: no answer, an error of its own, a
+/// damaged file system.
+pub const ERR_DISK: u64 = ERR_BASE + 6;
+
 fn disk_error(e: &str) -> u64 {
     match e {
         "no such file" => ERR_NOT_FOUND,
         "bin/ is kept as it is" | "the disk is read-only" => ERR_DENIED,
         "the disk is full" | "file too large" | "the root directory is full" | "the directory is full" => ERR_FULL,
         "the stick is write-protected" => ERR_DENIED,
-        _ => ERR_BAD_POINTER,
+        // "bad file name", "this name cannot be used on a FAT disk", ...
+        e if e.contains("name") => ERR_BAD_POINTER,
+        e => {
+            crate::kprintln!("Disk: a file was not written: {}", e);
+            ERR_DISK
+        }
     }
 }
 

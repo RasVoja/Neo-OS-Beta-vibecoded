@@ -363,8 +363,10 @@ expect "^sata"
 sgdisk -v "$sata" | grep -q "No problems found" || { sgdisk -v "$sata"; fail "sgdisk finds problems on the SATA disk"; }
 rm -f "$sata"
 # Round 107: RESTART BIOS asks the firmware to open its setup (last, for
-# the variable stays in $vars).
+# the variable stays in $vars). Fresh variables: the old ones still start
+# the disk that is gone, then the network, before the ISO.
 nvme=""
+cp "$template" "$vars"
 typed 15 'restart bios\r' -cdrom "$image"
 expect "^UEFI: the firmware was asked to open its setup"
 echo "USB IMAGE TEST PASSED"
