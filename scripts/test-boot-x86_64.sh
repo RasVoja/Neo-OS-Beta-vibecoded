@@ -341,7 +341,7 @@ expect "^USB port [0-9]*\.1: 0627:0001, .*, keyboard (boot protocol)"
 expect "^3 USB devices."
 # CPU: both processors run (step 124).
 expect "^2 processors running of 2 listed"
-expect "^CPU  1 (APIC   1): "
+expect "^CPU  1 (APIC   1, L3 0): "
 expect "USB: [1-9][0-9]* keys, [1-9][0-9]* mouse reports, [1-9][0-9]* interrupts."
 
 # 10. A USB keyboard plugged in while Neo DOS runs, used, then pulled out.
