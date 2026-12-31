@@ -18,6 +18,7 @@
 //! Inspired by: IconEdit's click-and-see (Amiga, 1985), Theme Central
 //! (CTRL Computer Systems, 1996), Winamp's one-file skins (1997).
 
+use crate::ctxrun::{row, Ctx, Row};
 use crate::soundfont::{chosen, font_txt, look_number, name_ok, parse_notes, value, Which};
 use crate::{setenv, tr, var_text, Shell, Txt, VOLUMES};
 use neo_gfx::{Event, Window};
@@ -824,6 +825,20 @@ impl Ed {
     }
 }
 
+const MENU: [Row; 11] = [
+    row("Pusti", "Play", ("P", "P"), b"p"),
+    row("Viši ton note", "Note higher", ("+", "+"), b"+"),
+    row("Niži ton note", "Note lower", ("-", "-"), b"-"),
+    row("Dodaj notu", "Add a note", ("N", "N"), b"n"),
+    row("Izbaci notu", "Take the note out", ("X", "X"), b"x"),
+    row("Glas: sinus, četvrtka, trougao", "Voice: sine, square, triangle", ("V", "V"), b"v"),
+    row("Moj WAV umesto nota", "My WAV instead of notes", ("W", "W"), b"w").under(),
+    row("Poništi", "Undo", ("U", "U"), b"u"),
+    row("Vrati polazni zvuk", "Bring the base sound back", ("R", "R"), b"r"),
+    row("Sačuvaj i uključi", "Save and use", ("S", "S"), b"s").under(),
+    row("Podešavanja zvuka", "Sound settings", ("Win+,", "Win+,"), &[0, 2]),
+];
+
 /// SOUNDFONT EDIT [<moment>]: the window.
 pub fn open(shell: &Shell, arg: &str) {
     crate::drawer::close_window();
@@ -858,11 +873,45 @@ pub fn open(shell: &Shell, arg: &str) {
         )
     );
     let mut esc = 0u8;
+    let mut ctx = Ctx::new();
     draw(&win, w, &e);
     loop {
         let mut redraw = false;
-        while let Some(ev) = win.poll().ok().flatten() {
+        while let Some(ev) = ctx.next(&win) {
             redraw = true;
+            if e.manual.is_none() && !e.help && e.files.is_none() {
+                let took = ctx.table(&ev, (W, H), |x, y| {
+                    let (col, row) = ((x - LX).div_euclid(LW), (y - LY).div_euclid(LH));
+                    let slot = (x - NX).div_euclid(NW);
+                    let mut ns = [(0u32, 0u32); 8];
+                    if (0..2).contains(&col) && (0..20).contains(&row) {
+                        e.m = (col * 20 + row) as usize;
+                        e.note = 0;
+                    }
+                    let n = w.notes(e.m, &mut ns);
+                    if (NY..NY + NH).contains(&y) && (0..n.unwrap_or(0) as i32).contains(&slot) {
+                        e.note = slot as usize;
+                    }
+                    let mut off = 0u32;
+                    if n.is_none() {
+                        // A WAV has no notes to change.
+                        off |= 0b10110;
+                    }
+                    if n == Some(8) {
+                        off |= 1 << 3;
+                    }
+                    if n == Some(1) {
+                        off |= 1 << 4;
+                    }
+                    if e.before.is_none() {
+                        off |= 1 << 7;
+                    }
+                    (&MENU, !off)
+                });
+                if took {
+                    continue;
+                }
+            }
             match ev {
                 Event::Quit => {
                     let _ = win.close();
@@ -950,6 +999,7 @@ pub fn open(shell: &Shell, arg: &str) {
                 _ => {}
             }
         }
+        redraw |= ctx.settle();
         if esc == 1 {
             esc = 0;
             if e.manual.is_some() || e.help || e.files.is_some() {
@@ -980,6 +1030,13 @@ pub fn open(shell: &Shell, arg: &str) {
                 continue;
             }
             draw(&win, w, &e);
+            if ctx.at.is_some() {
+                ctx.paint(
+                    &win,
+                    &neo_gfx::ctxmenu::Colors { page: PANEL, ink: INK, muted: MUTED, accent: ACCENT, line: 0xC4CCD4 },
+                );
+                let _ = win.drawn();
+            }
         }
         neo_rt::sleep(1);
     }

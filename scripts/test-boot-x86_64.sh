@@ -1187,6 +1187,32 @@ expect "^The card is closed."
 expect "^The card ROOM: step 3/3, the lesson is done"
 expect "^  \[x\] ROOM "
 expect "^  \[ \] QUILL "
+# MENU 1412 (round 96): the right-click menu in the windows that had none.
+# Lessons: a right click on a lesson, down twice, Enter starts it in its
+# program; the Room: down twice (a greyed row is stepped over) goes back
+# to the flat desk; Esc closes only the menu.
+fresh_disk
+extra="-monitor unix:$sock,server,nowait"
+right='{sleep 0.3}{mouse_button 2}{sleep 0.2}{mouse_button 0}{sleep 0.6}'
+down='{sendkey down}{sleep 0.2}'
+python3 scripts/sendkeys.py "$sock" 5 "room dh0:\r{sleep 2}$right{sendkey esc}{sleep 0.6}$right$down$down{sendkey ret}{sleep 1}icons edit\r{sleep 1}$right{sendkey esc}{sleep 0.6}{sendkey esc}{sleep 1}endcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+read_only_disk
+[ "$status" -eq 33 ] || fail "Menus 1412, Room: exit status $status, expected 33"
+expect "^Back to the flat desk."
+expect "^Icon editor: click a colour"
+fresh_disk
+python3 scripts/sendkeys.py "$sock" 5 "lessons\r{sleep 2}$right$down$down{sendkey ret}{sleep 3}{sendkey esc}{sleep 1}learn card close\rendcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+read_only_disk
+[ "$status" -eq 33 ] || fail "Menus 1412, Lessons: exit status $status, expected 33"
+extra=""
+expect "^The card is closed."
+expect "^Lessons in a window"
 # ASSIST 1428 (round 95): key sentences, dates, related texts and the
 # next step, by rules; a date goes into Today once.
 texts=$(mktemp -d)

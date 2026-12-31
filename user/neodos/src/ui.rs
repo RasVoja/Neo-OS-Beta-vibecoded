@@ -17,7 +17,9 @@
 //! Inspired by: BOOPSI (AmigaOS 2.0, 1990), MUI's notification (1993),
 //! ARexx ports driving MUI programs (1990s).
 
+use crate::ctxrun::{row, Ctx, Row};
 use crate::tr;
+use neo_gfx::ctxmenu::Colors;
 use neo_gfx::{Canvas, Event, Window};
 use neo_rt::{print, println};
 use neo_ui::{Class, Id, Key, Paint, Put, Role, Ui, LETTERS, NONE, PIXELS};
@@ -556,6 +558,14 @@ fn roots(u: &Ui<64, 32>, m: &neo_ui::Metrics) -> ([Id; 16], usize, i32, i32) {
     (roots, k, w, h)
 }
 
+/// The right-click menu of a window made of objects (1412).
+const MENU: [Row; 4] = [
+    row("Pritisni izabrano", "Press the chosen one", ("Enter", "Enter"), b"\r"),
+    row("Sledeće polje", "Next field", ("Tab", "Tab"), b"\t"),
+    row("Prethodno polje", "Previous field", ("Shift+Tab", "Shift+Tab"), b"\x1b[Z").under(),
+    row("Zatvori", "Close", ("Esc", "Esc"), b"\x1b"),
+];
+
 /// `UI WINDOW [<title>]` (SR `UI PROZOR`, step 617, the window base): the
 /// objects made with UI, NEWOBJECT or a program, in a real window on the
 /// desk. A click presses buttons, turns checks over, picks a list's row
@@ -593,16 +603,18 @@ fn window_on(u: &mut Ui<64, 32>, title: &str) {
         u.layout(id, (pad, y, w - 2 * pad, rh), &m);
         y += rh + m.spacing;
     }
-    let draw = |u: &Ui<64, 32>| {
+    let draw = |u: &Ui<64, 32>, ctx: &Ctx| {
         let c = &win.canvas;
         c.rect(0, 0, w, h, PAGE);
         let mut p = Pixels(c);
         for &id in &ids[..k] {
             u.paint(id, &mut p);
         }
+        ctx.paint(&win, &Colors { page: PAGE, ink: 0x1E1E1E, muted: 0x7A7A7A, accent: 0x2F6FD0, line: 0xC4CCD4 });
         let _ = win.drawn();
     };
-    draw(u);
+    let mut ctx = Ctx::new();
+    draw(u, &ctx);
     println!(
         "{}",
         tr(
@@ -613,7 +625,11 @@ fn window_on(u: &mut Ui<64, 32>, title: &str) {
     let mut esc = 0u8;
     'run: loop {
         let mut changed = false;
-        while let Ok(Some(e)) = win.poll() {
+        while let Some(e) = ctx.next(&win) {
+            if ctx.table(&e, (w, h), |_, _| (&MENU, !0)) {
+                changed = true;
+                continue;
+            }
             let key = match e {
                 Event::Quit => break 'run,
                 Event::Click { x, y, .. } => {
@@ -662,12 +678,13 @@ fn window_on(u: &mut Ui<64, 32>, title: &str) {
                 changed = true;
             }
         }
+        changed |= ctx.settle();
         // Esc alone (no arrow after it): the window closes.
         if esc == 1 {
             break;
         }
         if changed {
-            draw(u);
+            draw(u, &ctx);
         }
         neo_rt::sleep(1);
     }

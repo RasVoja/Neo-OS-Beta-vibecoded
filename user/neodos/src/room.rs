@@ -25,8 +25,10 @@
 //! Filmation (ZX Spectrum, 1984); warning taken from Microsoft Bob (1995):
 //! a room for looking over things, never for editing them.
 
+use crate::ctxrun::{row, Ctx, Row};
 use crate::{tr, Shell};
 use neo_25dgui::{diamond, Depth, Iso, Paint, Picks, Rect};
+use neo_gfx::ctxmenu::Colors;
 use neo_gfx::{Canvas, Event, Window};
 use neo_rt::println;
 
@@ -37,6 +39,12 @@ const SIDE: i32 = 8;
 /// Units a tile.
 const T: i32 = 16;
 const MAX: usize = 32;
+
+const MENU: [Row; 3] = [
+    row("Otvori", "Open", ("Enter", "Enter"), b"\r"),
+    row("Fascikla iznad", "The folder above", ("Backspace", "Backspace"), b"\x08").under(),
+    row("Nazad na ravan sto", "Back to the flat desk", ("F", "F"), b"f"),
+];
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Kind {
@@ -373,40 +381,60 @@ pub fn room(shell: &mut Shell, arg: &str) {
             prepare(&iso, simd);
         }
         // `was`: the choice on the window now, to copy only what changed.
-        let draw = |chosen: usize, was: Option<usize>, picks: &mut Picks<MAX>, things: &Things, here: &str| {
-            if mode == Draw::Soft {
-                let mut pen = Pen(&win.canvas);
-                scene(&mut pen, &iso, things, chosen, picks);
-            } else {
-                compose(&iso, things, chosen, picks, simd);
-                // Safe: FRAME is W x H pixels and nothing else writes it now.
-                let frame = unsafe { &*core::ptr::addr_of!(FRAME) };
-                let (x, y, w, h) = match was {
-                    Some(old) if old != chosen => {
-                        let (ax, ay, aw, ah) = spot(&iso, old);
-                        let (bx, by, bw, bh) = spot(&iso, chosen);
-                        let (x0, y0) = (ax.min(bx).max(0), ay.min(by).max(0));
-                        let (x1, y1) = ((ax + aw).max(bx + bw).min(W), (ay + ah).max(by + bh).min(H));
-                        (x0, y0, x1 - x0, y1 - y0)
+        let draw =
+            |chosen: usize, was: Option<usize>, picks: &mut Picks<MAX>, things: &Things, here: &str, ctx: &Ctx| {
+                if mode == Draw::Soft {
+                    let mut pen = Pen(&win.canvas);
+                    scene(&mut pen, &iso, things, chosen, picks);
+                } else {
+                    compose(&iso, things, chosen, picks, simd);
+                    // Safe: FRAME is W x H pixels and nothing else writes it now.
+                    let frame = unsafe { &*core::ptr::addr_of!(FRAME) };
+                    let (x, y, w, h) = match was {
+                        Some(old) if old != chosen => {
+                            let (ax, ay, aw, ah) = spot(&iso, old);
+                            let (bx, by, bw, bh) = spot(&iso, chosen);
+                            let (x0, y0) = (ax.min(bx).max(0), ay.min(by).max(0));
+                            let (x1, y1) = ((ax + aw).max(bx + bw).min(W), (ay + ah).max(by + bh).min(H));
+                            (x0, y0, x1 - x0, y1 - y0)
+                        }
+                        _ => (0, 0, W, H),
+                    };
+                    if w > 0 && h > 0 {
+                        // SAFETY: (x, y, w, h) lies inside FRAME, rows W apart.
+                        unsafe { win.canvas.blit(x, y, frame.as_ptr().add((y * W + x) as usize), w, h, W) };
                     }
-                    _ => (0, 0, W, H),
-                };
-                if w > 0 && h > 0 {
-                    // SAFETY: (x, y, w, h) lies inside FRAME, rows W apart.
-                    unsafe { win.canvas.blit(x, y, frame.as_ptr().add((y * W + x) as usize), w, h, W) };
                 }
-            }
-            status(&win.canvas, things, chosen, here);
-            let _ = win.drawn();
-        };
-        draw(chosen, None, &mut picks, things, here.as_str());
+                status(&win.canvas, things, chosen, here);
+                ctx.paint(
+                    &win,
+                    &Colors { page: 0xFBFAF6, ink: 0x1E1E1E, muted: 0x7A7A7A, accent: 0x2F6FD0, line: 0xD8D5CC },
+                );
+                let _ = win.drawn();
+            };
+        let mut ctx = Ctx::new();
+        draw(chosen, None, &mut picks, things, here.as_str(), &ctx);
         let mut shown = chosen;
         // What to do once the window is closed.
         let mut then: Option<usize> = None;
         let mut up = false;
         'run: loop {
             let mut redraw = false;
-            while let Ok(Some(e)) = win.poll() {
+            // The menu lies over the picture: opening, moving in it and
+            // closing it draw the whole window.
+            let mut whole = false;
+            while let Some(e) = ctx.next(&win) {
+                let took = ctx.table(&e, (W, H), |x, y| {
+                    if let Some(i) = picks.at(x, y) {
+                        chosen = i as usize;
+                    }
+                    let top = here.as_str().trim_end_matches('/').ends_with(':');
+                    (&MENU, !(u32::from(things.n == 0) | u32::from(top) << 1))
+                });
+                if took {
+                    whole = true;
+                    continue;
+                }
                 match e {
                     Event::Quit => break 'run,
                     Event::Click { x, y, .. } => {
@@ -454,11 +482,12 @@ pub fn room(shell: &mut Shell, arg: &str) {
                     _ => {}
                 }
             }
+            whole |= ctx.settle();
             if esc == 1 {
                 break;
             }
-            if redraw {
-                draw(chosen, Some(shown), &mut picks, things, here.as_str());
+            if redraw || whole {
+                draw(chosen, if whole { None } else { Some(shown) }, &mut picks, things, here.as_str(), &ctx);
                 shown = chosen;
             }
             neo_rt::sleep(1);

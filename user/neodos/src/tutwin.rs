@@ -13,6 +13,7 @@
 //! Inspired by: the Amiga's *Workbench tutorial* disks (Commodore, 1985),
 //! Apple Guide's coach marks (System 7.5, 1994), GNOME Tour (2021).
 
+use crate::ctxrun::{row, Ctx, Row};
 use crate::manview::{Chapter, Pair};
 use crate::{tr, Txt};
 use neo_gfx::{Event, Window};
@@ -315,6 +316,17 @@ fn draw_lesson(win: &Window, k: usize, top: usize) -> usize {
     top
 }
 
+const LIST_MENU: [Row; 3] = [
+    row("Otvori lekciju", "Open the lesson", ("Enter", "Enter"), b"\r"),
+    row("Probaj odmah u programu", "Try it in the program", ("P", "P"), b"\rp").under(),
+    row("Zatvori", "Close", ("Esc", "Esc"), b"\x1b"),
+];
+const LESSON_MENU: [Row; 3] = [
+    row("Probaj u programu", "Try it in the program", ("P", "P"), b"p"),
+    row("Sledeća strana", "Next page", ("Razmak", "Space"), b" ").under(),
+    row("Nazad na listu", "Back to the list", ("Esc", "Esc"), b"\x1b"),
+];
+
 /// LESSONS (LEKCIJE): the window. Returns the program to start when P
 /// was pressed, for Neo DOS to run.
 pub fn open() -> Option<Txt> {
@@ -340,12 +352,26 @@ pub fn open() -> Option<Txt> {
     );
     let (mut sel, mut open, mut top) = (0usize, None::<usize>, 0usize);
     let mut esc = 0u8;
+    let mut ctx = Ctx::new();
     draw_list(&win, sel);
     loop {
         let mut redraw = false;
         let mut start = None;
-        while let Some(e) = win.poll().ok().flatten() {
+        while let Some(e) = ctx.next(&win) {
             redraw = true;
+            let took = ctx.table(&e, (W, H), |_, y| {
+                if open.is_some() {
+                    return (&LESSON_MENU, !0);
+                }
+                let k = (y - 56).div_euclid(28);
+                if (0..LESSONS.len() as i32).contains(&k) {
+                    sel = k as usize;
+                }
+                (&LIST_MENU, !0)
+            });
+            if took {
+                continue;
+            }
             match e {
                 Event::Quit => {
                     let _ = win.close();
@@ -401,6 +427,7 @@ pub fn open() -> Option<Txt> {
                 _ => esc = 0,
             }
         }
+        redraw |= ctx.settle();
         if esc == 1 {
             // A lone Esc: back to the list, or close.
             esc = 0;
@@ -417,6 +444,13 @@ pub fn open() -> Option<Txt> {
             match open {
                 Some(k) => top = draw_lesson(&win, k, top),
                 None => draw_list(&win, sel),
+            }
+            if ctx.at.is_some() {
+                ctx.paint(
+                    &win,
+                    &neo_gfx::ctxmenu::Colors { page: PANEL, ink: INK, muted: MUTED, accent: ACCENT, line: 0xC4CCD4 },
+                );
+                let _ = win.drawn();
             }
         }
         neo_rt::sleep(1);
