@@ -1560,7 +1560,7 @@ expect "^Notification sent: Zdravo"
 # AmigaOS-like layout, the start scripts, the Secure Boot chain, tasks with
 # BREAK, PAUSE and RESUME, the Caretaker and the sensors (a made-up sensor:
 # QEMU has none), the Drawer and datatypes, iconify, KEYS FROM.
-input='assign\rtype boot:s/startup-sequence\rstartup\rsecureboot\rrun hello-window &\rpause 6\rtasks\rresume 6\rbreak 6\rbreak 5\rsensors\rcaretaker\rdatatype BOOT:s/startup-sequence\rdrawer boot:\rdrawer close\riconify back\rkeys from amiga\rtour from ql\rendcli\r'
+input='assign\rtype boot:s/startup-sequence\rstartup\rsecureboot\rrun hello-window &\rpause 7\rtasks\rresume 7\rbreak 7\rbreak 6\rsensors\rcaretaker\rdatatype BOOT:s/startup-sequence\rdrawer boot:\rdrawer close\riconify back\rkeys from amiga\rtour from ql\rendcli\r'
 boot "neo.shell neo.temptest"
 input=""
 [ "$status" -eq 33 ] || fail "layout and tasks: exit status $status, expected 33"
@@ -1571,12 +1571,12 @@ expect "^; S:Startup-Sequence, the system's start script (step 656)."
 expect "^  1 BOOT:s/startup-sequence   ran"
 expect "^Secure Boot: not used (started by GRUB, the normal stick)."
 expect "^  yes  5 Fortress checks every file of BOOT: against SYSTEM.sha256"
-expect "^\\[Task 6\\] hello-window (runs in the background"
-expect "^Task 6 (hello-window) is paused."
-expect "^   6  hello-window   paused    program"
-expect "^Task 6 (hello-window) runs again."
-expect "^BREAK sent to task 6 (hello-window)"
-expect "^Task 5 (neodos) keeps the system going"
+expect "^\\[Task 7\\] hello-window (runs in the background"
+expect "^Task 7 (hello-window) is paused."
+expect "^   7  hello-window   paused    program"
+expect "^Task 7 (hello-window) runs again."
+expect "^BREAK sent to task 7 (hello-window)"
+expect "^Task 6 (neodos) keeps the system going"
 # The line may land after another one without a line break (two tasks write at once).
 expect "Program hello-window ended by BREAK."
 expect "^Processor: 52.5 °C (made up for the test (neo.temptest)), limit 95.0 °C"
