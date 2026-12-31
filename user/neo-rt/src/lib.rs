@@ -503,6 +503,24 @@ pub fn play_mix(any: Handle, frames: &mut [i16]) -> Result<usize, Error> {
         .map(|n| n as usize)
 }
 
+/// `which` for `hardware`: a moment (step 1468, `neo-sound.library`): 16-bit
+/// mono samples at 24 kHz, one second at most, mixed into whatever plays
+/// and never louder than it; the call returns at once. Any handle of the
+/// program will do. While a game has the sound the moment is left out.
+pub const HW_MOMENT: u64 = 53;
+
+/// Plays a moment (`HW_MOMENT`) over the music; the answer (text) is
+/// written over the samples afterwards.
+pub fn play_moment(any: Handle, samples: &mut [i16]) -> Result<usize, Error> {
+    check(unsafe { syscall(28, any, samples.as_mut_ptr() as u64, (samples.len() * 2) as u64, HW_MOMENT) })
+        .map(|n| n as usize)
+}
+
+/// `which` for `hardware`: the quiet bed of sound (step 1471): `rain 30`
+/// (a bed of `neo_sound::bed` and its volume), `off`, or nothing to ask;
+/// the answer is one line, `Ambient: rain 30 % (<where it plays>).`
+pub const HW_AMBIENT: u64 = 54;
+
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
 /// 1: on the disk), `GRAB_RECORD` starts a take (`plan` = fps | seconds << 8

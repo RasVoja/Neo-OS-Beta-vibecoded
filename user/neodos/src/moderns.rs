@@ -493,11 +493,25 @@ fn tone(p: u32) -> i32 {
 pub fn speak(arg: &str) {
     let text = arg.trim();
     if text.is_empty() {
-        println!("SPEAK <{}>", tr("tekst", "text"));
+        println!("SPEAK <{0}>, SPEAK VOLUME 0-100", tr("tekst", "text"));
+        return;
+    }
+    // Step 1474: the voice has its own volume.
+    let (first, rest) = text.split_once(' ').unwrap_or((text, ""));
+    if (first.eq_ignore_ascii_case("volume") || first.eq_ignore_ascii_case("glasnoca"))
+        && (rest.is_empty() || rest.trim().trim_end_matches('%').parse::<u32>().is_ok())
+    {
+        crate::soundfont::volumes("voicevolume", rest);
         return;
     }
     crate::access::caption(text, text);
     println!("{} {}", tr("Govori:", "Says:"), text);
+    say(text);
+}
+
+/// The small voice alone (`SPEAK`, and the spoken moments of step 1474).
+pub fn say(text: &str) {
+    let loud = crate::var_text("voicevolume").and_then(|t| t.trim().parse::<i32>().ok()).unwrap_or(100).clamp(0, 100);
     let v = unsafe { &mut *core::ptr::addr_of_mut!(VOICE) };
     let mut at = 0usize;
     let mut seed: u32 = 12_345;
@@ -528,7 +542,7 @@ pub fn speak(arg: &str) {
                 }
                 _ => 0,
             };
-            let val = (s * 6 * edge / 1000).clamp(-7000, 7000) as i16;
+            let val = ((s * 6 * edge / 1000).clamp(-7000, 7000) * loud / 100) as i16;
             v[2 * (at + k)..2 * (at + k) + 2].copy_from_slice(&val.to_le_bytes());
         }
         at += len;

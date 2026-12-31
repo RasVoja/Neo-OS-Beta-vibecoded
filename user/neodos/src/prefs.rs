@@ -73,7 +73,7 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 56] = [
+const PREFS: [Pref; 59] = [
     // Step 1379: the awards' one switch (Prefs › User and profiles › Awards).
     p(
         PROFILE,
@@ -127,6 +127,25 @@ const PREFS: [Pref; 56] = [
     ),
     p(SOUND, ("Zvuk sistema", "System sound"), "zvuk", "SETENV SAVE zvuk on|off", "sound zvuk frula", false),
     p(SOUND, ("Profil zvuka", "Sound profile"), "sound", "SOUND STUDIO | SOUND EVERYDAY", "audio studio", false),
+    // Step 1471.
+    p(
+        SOUND,
+        ("Ambijentalni zvuk", "Ambient sound"),
+        "ambient",
+        "AMBIENT RAIN|SEA|CAFE|KAFANA|RADIO|LOOK|OFF, AMBIENT VOLUME 0-100, AMBIENT STATE ON|OFF",
+        "ambijent kisa more kafe kafana radio rain sea pozadina background stanje state",
+        false,
+    ),
+    // Steps 1466 to 1474.
+    p(
+        SOUND,
+        ("Zvučni font", "Sound font"),
+        "soundfont",
+        "SOUNDFONT USE AUTO|OFF|<font>, SOUNDFONT EDIT, SOUNDFONT VOLUME 0-100",
+        "zvucni font trenuci moments earcons zvuci sounds uredi edit",
+        false,
+    ),
+    p(SOUND, ("Klikovi koje osećaš", "Clicks you feel"), "clicks", "CLICKS ON|OFF", "klikovi haptika haptic", false),
     p(
         SOUND,
         ("Zvučne karte", "Sound cards"),

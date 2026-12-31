@@ -2070,16 +2070,39 @@ The owner (27 December 2026) asked for theme sound packs changed in the theme ed
 | --- | --- | --- | --- |
 | 1466 | (**first part coded**, round 85: `SOUNDFONT`, 33 fonts, 40 moments, `SOUNDS:` fonts with synth lines or WAV, `SOUNDFONT MAKE`, `CLICKS` for 1473; REAL-PC-TEST 4fh) The sound font file (`.neosound`) and the `SOUNDS:` assign; today's SOUNDSET sets become the first fonts | 1.0, **priority** | 2 pm |
 | 1467 | The moments list (about 40 earcons), fallback to *Neo Silver* | 1.0, **priority** | 1.5 pm |
-| 1468 | `neo-sound.library`: `play_moment` for programs, games and Neo BASIC | 1.0, **priority** | 2 pm |
+| 1468 | (**coded**, round 87: `user/neo-sound`, `hardware` call 53, Arena 22, Neo BASIC `SOUND MOMENT`; REAL-PC-TEST 4fl) `neo-sound.library`: `play_moment` for programs, games and Neo BASIC | 1.0, **priority** | 2 pm |
 | 1469 | A sound font for every current look (Serbian angle where it fits) | 1.0, **priority** | 2.5 pm |
-| 1470 | Theme editor › Sounds tab, save, export, import a font | 1.0, **priority** | 1 pm |
-| 1471 | Ambient sound and the state as sound (off by default) | 1.0, end | 1 pm |
+| 1470 | (**coded**, round 87: `SOUNDFONT EDIT` with F1, F2 and a lesson, `SET`, `SAVE AS`, `EXPORT`, `IMPORT`; REAL-PC-TEST 4fl) Theme editor › Sounds tab, save, export, import a font | 1.0, **priority** | 1 pm |
+| 1471 | (**coded**, round 88: `AMBIENT`, `hardware` call 54, Prefs, Quick panel; REAL-PC-TEST 4fm) Ambient sound and the state as sound (off by default) | 1.0, end | 1 pm |
 | 1472 | Spatial earcons (stereo, headphones, the 2.5D Room) | 1.0, end (with 797) | 1.5 pm |
-| 1473 | Audio haptics: soft clicks for slider edges, snaps, wheel steps, long press, game pad rumble | 1.0, **priority** | 1 pm |
-| 1474 | Sound for access: moments on screen, spoken moments, separate volumes | 1.0, end | 1 pm |
+| 1473 | (**coded** except the game pad's rumble, round 87: `CLICKS`; REAL-PC-TEST 4fl) Audio haptics: soft clicks for slider edges, snaps, wheel steps, long press, game pad rumble | 1.0, **priority** | 1 pm |
+| 1474 | (**coded**, round 87: captions, `SOUNDFONT SAY ON`, separate volumes; REAL-PC-TEST 4fl) Sound for access: moments on screen, spoken moments, separate volumes | 1.0, end | 1 pm |
 | 1475 | Sound as input: clap to pause in Hi Fi Sound Box, microphone meter (with Sonic Catcher) | 1.1 | 1.5 pm |
 
-**1.0 grows by 13.5 pm, 1.1 by 1.5 pm.** Next free step: **1476**.
+**1.0 grows by 13.5 pm, 1.1 by 1.5 pm.** Next free step after these was 1476.
+
+## Tuned for the PC you have (steps 1476 to 1483, 31 December 2026)
+
+The owner (31 December 2026): *"The ideal optimisation would be for the CPU, GPU and I/O the user has… Bring in the optimisations and steps needed for 1.1. Bring in the optimisations for my hardware before the end of 1.0… as with crunching, optimisations go only where they give real effects."*
+
+**The rule (as with Intelligent crunch):** an optimisation stays only when a whole job on the real PC gets at least 10 % faster (or uses 10 % less memory) and no other measured job gets slower; otherwise it is taken out. Every fast path has a plain fallback, is chosen from what the processor says it has, gives the same result to the last bit, and can be turned off. Nothing is claimed for a PC on which it was not measured.
+
+| Step | What | GUI / Neo DOS | Inspired by | Version | About |
+| --- | --- | --- | --- | --- | --- |
+| 1477 | **Tuned for this PC**: Neo measures a few whole jobs (drawing, blending, packing, memory, disk), picks the fastest ready path for each and keeps the choice for this hardware; a changed processor, card or disk starts it again. The first ready profile is the test machine: Threadripper PRO 3945WX (Zen 2), 64 GB, WRX80, Arc B580, NVMe | Prefs › Advanced › *Tuned for this PC*: bars before and after, goes back by itself when it does not help, *Go back* by hand; `TUNE [TEST\|USE\|OFF\|SHOW]` | SetPatch (AmigaOS, 1980s and 1990s); ATLAS (University of Tennessee, 1990s) | **1.0** | 1.5 pm |
+| 1478 | **AVX2 in Neo's own programs**: Fortress keeps the wide registers of every thread (XSAVE), then AVX2 paths for blending, fills, image scaling and colour conversion, beside today's SSE2 sprite copy | nothing to set; `BENCH 25D` shows each path | MMX (Intel, 1997); Pixman (2007) | **1.0** | 1.5 pm |
+| 1479 | **Built for speed where it counts**: the few hot libraries (ZIP, Crunch, pictures, drawing) are built for speed, everything else stays small | nothing to set; `BENCH` | MorphOS and Amiga crunchers (1990s), turned around | **1.0** | 0.5 pm |
+| 1480 | **Input and output for the disk and network card you have**: request size and queue depth from a measurement, read ahead, the interrupt on the core that waits for it; first for the test machine's NVMe disk and LAN | Meter › Disks; `TUNE TEST DISK`, `IOSTAT` | BeOS (1995); io_uring (Linux, 2019) | **1.0** | 1 pm |
+| 1481 | **Cores and memory of the test machine** (first part of 658): threads that talk stay on one L3 island of the Zen 2 chip, large pages for big buffers | Meter › Processors; `TUNE SHOW` | Linux scheduler domains (2000s) | **1.0** | 1 pm |
+| 1476 | **Compile for this PC** (expert): chosen hot parts are compiled again for exactly this processor, tested against the ready version, signed with a key of this PC; the original stays and *Go back* is one click. After 785 (Neo builds Neo) | Prefs › Advanced › *Compile for this PC*; `TUNE BUILD` | Gentoo Linux (2002); Android ART (Google, 2014) | 1.1 | 3 pm |
+| 1482 | **No step backwards**: every build runs the same whole jobs; a job more than 10 % slower than in the last build stops the release until it is explained | Help › Testing › *Speed since the last version*; `BENCH COMPARE` | Phoronix Test Suite (2008) | 1.1 | 1 pm |
+| 1483 | **Tuned for every PC**: 1477 and 1480 for all supported processors, disks and cards; profiles can be shared as a file, by hand and without personal data | Prefs › Advanced › *Tuned for this PC › Export, Import*; `TUNE EXPORT\|IMPORT` | game settings profiles (PC games, 2000s) | 1.1 | 1.5 pm |
+
+**The graphics card** needs no new number: the native Arc driver is 1260 and 1267, the choice between processor and card is 833, strong cards are 661. 1477 measures and picks the card only when that driver works. **Already in 1.1 and used here:** 658 (many cores), 659 (AVX-512, Neon), 661, 662 (the Speed tab), 832, 833 and 836.
+
+End user: one button, bars before and after, *Go back*. Power user: every path by name, forced on or off. Serbian angle: the profile's results are written in plain Serbian first (*pakovanje je brže 40 %*).
+
+**1.0 grows by 5.5 pm, 1.1 by 5.5 pm.** Next free step: **1484**.
 
 ### Version 1.0: Dijana says why an option is unavailable (step 1452)
 
