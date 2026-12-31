@@ -2351,19 +2351,6 @@ The owner tested S-184 (31 December 2026): *"Arena 22 is far from its model, Tre
 
 Order: the 1.0 steps come first among the game steps, 1630 and then 1631 with 1632 and 1633 in one round; the *Modern* look (1634, 1635, owner: physics in 1.0, the rest in 1.2) waits for the Vulkan path, with a REAL-PC-TEST item. Rapier comes later (owner, 31 December 2026: *"plan the use of Rapier physics for later"*): 1636 in 1.1, then 829, then 1637 in 1.2; 1.0 keeps our own solver. 803 (1.2) and 971 (1.3) grow from the 3D game. The isometric drawing stays in `neo-25dgui.library` for the Room (798).
 
-## Arena 22 after the owner's S-188 test (steps 1639 to 1641, 31 December 2026)
-
-The owner tested S-188: *"The game works well, it is playable. I would keep the upgrade screen longer, not only on a click, widen the number of enemies, weapons and destructible objects, and improve the graphics and the sound."* These steps come after the steps already open (1260).
-
-| Step | What | DOS / GUI / BASIC | Inspired by (source, platform, year) | Version | About |
-| --- | --- | --- | --- | --- | --- |
-| 1639 | **The upgrade screen stays**: it waits until you choose and press *Next round*; a click only marks, what each upgrade does and what you have is on the screen, keys 1 to 9 and Enter; an optional count (off, 15, 30 seconds) | `ARENA22 SHOP WAIT/15/30`; Prefs › Games | Xenon 2's shop (The Bitmap Brothers, Amiga, 1989) | 1.0 | 0.25 pm |
-| 1640 | **More enemies, weapons and things that break**: at least six new droids with ways of their own (one that jumps, one that lays mines, one with a shield in front, a flier, a mender, a champion every fifth round), five more weapons with their own balance, and walls, columns, barrels, cars and kiosks that break into parts | `ARENA22 BENCH`; the book of droids in the game's Help | Trex Warrior (Amiga, 1991); Red Faction (Volition, 2001) | 1.0 | 1.5 pm |
-| 1641 | **Better graphics and sound**: more detail on the droids and the arena, shadows, smoke, sparks and light from shots, day, dusk and night; layered engine and shot sounds, a different sound for each weapon and droid, echo of the arena, music that follows the fight | Prefs › Games (*Detail*, *Sound*); `ARENA22 DETAIL 1..3` | Starglider 2 (Argonaut, Amiga, 1988); Turrican II's music (Amiga, 1991) | 1.0 | 1.25 pm |
-| | **Steps 1639 to 1641** | | | | **3 pm** |
-
-1.0 grows by **3 pm**. A preview is shown before the graphics are coded. Next free step: 1642.
-
 ## Anti freeze: the desk comes back by itself (step 1638, 31 December 2026)
 
 The owner: *"Start coding 187, because the anti freeze matters to me"*. It continues the freeze finder (S-184), [FREEZE-FINDER.md](FREEZE-FINDER.md).
