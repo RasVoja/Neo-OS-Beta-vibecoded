@@ -765,6 +765,37 @@ pub fn play_stereo(frames: &[i16], rate: u32) -> String {
     )
 }
 
+/// Step 1468: a moment (mono, `rate` Hz) over the frames that wait, never
+/// louder than they are; what is longer than them follows. Returns at
+/// once.
+pub fn mix(clip: &[i16], rate: u32) -> String {
+    let ctl;
+    let over;
+    {
+        let mut g = PLAYER.lock();
+        let Some(p) = g.as_mut() else { return String::from("Sound: nothing to play on (SOUND tells why).\n") };
+        ctl = p.ctl;
+        let n = (clip.len() as u64 * p.rate as u64 / rate.max(1) as u64) as usize;
+        over = n.min(p.queue.len());
+        let loud = |v: i16| (v as i32).abs();
+        let music = p.queue.iter().take(over).map(|f| loud(f.0).max(loud(f.1))).max().unwrap_or(0);
+        let keep = neo_sound::keep(music, clip.iter().map(|v| loud(*v)).max().unwrap_or(0));
+        for i in 0..n {
+            let pos = i as u64 * rate as u64 * 1024 / p.rate as u64;
+            let (k, frac) = ((pos / 1024) as usize, (pos % 1024) as i32);
+            let a = clip.get(k).copied().unwrap_or(0) as i32;
+            let b = clip.get(k + 1).copied().unwrap_or(a as i16) as i32;
+            let v = ((a + (b - a) * frac / 1024) * keep / 1024) as i16;
+            match p.queue.get_mut(i) {
+                Some(f) => *f = (f.0.saturating_add(v), f.1.saturating_add(v)),
+                None => p.queue.push_back((v, v)),
+            }
+        }
+    }
+    crate::xhci::with_id(ctl, feed);
+    alloc::format!("Played a moment on USB sound: {} samples, {} frames over the music.\n", clip.len(), over)
+}
+
 /// SOUND's lines about the USB card.
 pub fn listing() -> String {
     // KEPT before PLAYER, as SOUND OUT takes them.

@@ -13,4 +13,5 @@ bench = false
 [dependencies]
 neo-keys = { path = "../user/neo-keys" }
 neo-ring = { path = "../user/neo-ring" }
+neo-sound = { path = "../user/neo-sound" }
 neo-zip = { path = "../user/neo-zip" }

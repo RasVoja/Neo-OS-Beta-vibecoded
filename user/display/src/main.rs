@@ -57,6 +57,7 @@ mod lang;
 mod notes;
 mod roots;
 mod savers;
+mod sound;
 mod srbija;
 mod thumb;
 
@@ -5348,6 +5349,16 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             &["sound everyday", "sound studio"],
         ),
         Ctl::Choice(("Tišina", "Quiet"), ON_OFF, 0, &["quiet on", "quiet off"]),
+        // Steps 1466 to 1474: the font, its editor, volume and clicks.
+        Ctl::Choice(
+            ("Zvučni font", "Sound font"),
+            &[("Bez", "None"), ("Prati izgled", "Follows the look")],
+            27,
+            &["soundfont use off", "soundfont use auto"],
+        ),
+        Ctl::Slider(("Glasnoća trenutaka", "Moments' volume"), 29, 0, 100, "soundfont volume ", ("%", "%")),
+        Ctl::Switch(("Klikovi koje osećaš", "Clicks you feel"), 28, "clicks on", "clicks off"),
+        Ctl::Open(("Uredi zvučni font", "Edit the sound font"), "soundfont edit"),
         Ctl::Open(("Zvučne karte", "Sound cards"), "sound cards"),
         Ctl::Open(("Proba zvuka", "Sound test"), "sound test"),
     ],
@@ -5504,6 +5515,10 @@ fn prefs_now(id: u8) -> Option<u64> {
         24 => Some(BAR_SEE.load(Ordering::Relaxed)),
         25 => b(&MENU_ROUND),
         26 => b(&EVENTS_ON),
+        // Steps 1466 to 1474: the sound font, the clicks, the moments' volume.
+        27 => Some(sound::font_on()),
+        28 => Some(sound::clicks_on()),
+        29 => Some(sound::volume()),
         _ => None,
     }
 }
@@ -6065,6 +6080,8 @@ fn prefs_click(p: (i32, i32)) -> (bool, PrefsDo, Option<Rect>) {
                 let tw = cw - 50;
                 let v = min + (((p.0 - cx).clamp(0, tw) as u64 * (max - min) + tw as u64 / 2) / tw.max(1) as u64);
                 prefs_local(id, v);
+                // Step 1473: the end of a slider, as a detent under a finger.
+                sound::click(if v == min || v == max { 0 } else { 2 });
                 PrefsDo::QuietNum(cmd, v)
             }
             Ctl::Open(_, "#looks") => PrefsDo::Looks,
@@ -6109,6 +6126,7 @@ fn prefs_local(id: u8, v: u64) {
         17 => awards::MODE.store(v.min(2), Ordering::Relaxed),
         18 => GAME_SOUND.store(v.min(2), Ordering::Relaxed),
         19 => GAME_VOLUME.store(v.min(100), Ordering::Relaxed),
+        29 => sound::set_volume(v),
         _ => {}
     }
 }
@@ -10057,6 +10075,7 @@ impl Desk {
     /// One Snap step for window `f`: 1 to 3 and 5 to 8 as `snap`, 4 back.
     fn snap_key(&mut self, f: usize, side: u64) -> Option<Rect> {
         SNAPS.fetch_add(1, Ordering::Relaxed);
+        sound::moment("snap");
         match side {
             4 => {
                 self.windows[f]?.restore?;
@@ -10161,6 +10180,9 @@ impl Desk {
         self.set_focus(w.content.and_then(|c| c.events));
         if self.is_screen(&w) {
             return self.screen_to(Some(true));
+        }
+        if w.hidden {
+            sound::moment("restore");
         }
         if w.hidden && self.slide.is_none() {
             let (x, y) = w.at;
@@ -10763,6 +10785,7 @@ impl Desk {
     /// the memory goes back to the system (step 123). Returns the area.
     fn close_at(&mut self, i: usize) -> Rect {
         let Some(w) = self.windows[i] else { return bar_area_at() };
+        sound::moment("close");
         if let Some(c) = w.content {
             if let Some(port) = c.events {
                 if self.focus == Some(port) {
@@ -10783,6 +10806,7 @@ impl Desk {
         let button = task_button(&self.windows, i);
         let Some(w) = self.windows[i].as_mut() else { return bar_area_at() };
         w.hidden = true;
+        sound::moment("minimize");
         let area = w.area();
         let (x, y) = w.at;
         let (ww, wh) = w.size();
@@ -10939,6 +10963,7 @@ impl Desk {
         self.windows[slot] = Some(win);
         // A new window comes up in front and gets the keys.
         self.set_focus(events);
+        sound::moment("open");
         Some(union(win.area(), bar_area_at()))
     }
 
@@ -11293,6 +11318,10 @@ fn neo_main() -> i64 {
                         add(full_at());
                     }
                 }
+                // Steps 1468 and 1473: the sound font, clicks and volume,
+                // then the notes of a font of your own.
+                neo_rt::LOOK_FX if m.a0 == 19 => sound::set(m.a1),
+                neo_rt::LOOK_FX if m.a0 == 20 => sound::note(m.a1),
                 neo_rt::LOOK_FX if m.a0 == 13 => {
                     // Step 1437: ICONS SET, the desk icons redrawn.
                     ICON_SET.store(m.a1, Ordering::Relaxed);
@@ -11427,6 +11456,8 @@ fn neo_main() -> i64 {
                 // While locked the pointer does nothing on the desk.
                 neo_rt::POINTER_WHEEL | neo_rt::POINTER_MOVED if LOCK_ON.load(Ordering::Relaxed) => {}
                 neo_rt::POINTER_WHEEL => {
+                    // Step 1473: a wheel step, as a detent.
+                    sound::click(3);
                     // The Neo Kit's list scrolls itself (step 222).
                     let kit = pointer.is_some_and(|p| desk.kit_wheel(p, m.a0 as i64));
                     if kit {
@@ -11518,6 +11549,7 @@ fn neo_main() -> i64 {
                             kept_preview = LOOK_FROM.swap(0, Ordering::Relaxed) != 0;
                         } else if buttons & 1 == 0 {
                             if let Some(r) = desk.preview_look(want) {
+                                sound::click(1);
                                 add(r);
                             }
                         }
@@ -11528,7 +11560,9 @@ fn neo_main() -> i64 {
                         add(r);
                     }
                     if desk.grab.is_some() {
+                        // Step 1473: the edge the window will lie along.
                         if let Some(r) = effects::snap_at(p, (desk_w(), desk_h(), desk_top())) {
+                            sound::click(0);
                             add(r);
                         }
                     }
@@ -11975,6 +12009,9 @@ fn neo_main() -> i64 {
                     if (clicked && (open || on_button)) || chosen.is_some() {
                         if chosen.is_none() {
                             MENU_OPEN.store(!open && on_button, Ordering::Relaxed);
+                            if !open && on_button {
+                                sound::moment("menu");
+                            }
                             add(union(menu_at(), neo_box_at()));
                         }
                         let picked = chosen.or(if open { menu_item(p) } else { None });
@@ -12969,6 +13006,7 @@ fn neo_main() -> i64 {
                 }
                 neo_rt::NOTIFY_SHOW => {
                     notes::show(m.a0);
+                    sound::moment("notify");
                     add(note_at());
                     // The light strip pulses with a note (step 574).
                     savers::pulse();
@@ -13359,6 +13397,7 @@ fn neo_main() -> i64 {
         if let Some((t0, q)) = hold {
             if ticks().wrapping_sub(t0) >= 60 {
                 hold = None;
+                sound::click(0);
                 if desk.buttons & 1 != 0 && !CTX_OPEN.load(Ordering::Relaxed) {
                     if let Some(target) = desk.ctx_target(q) {
                         ctx_open(q, target);
@@ -13411,6 +13450,7 @@ fn neo_main() -> i64 {
                 let _ = core::fmt::Write::write_fmt(&mut line, format_args!("TIMER {} s: Tajmer / Timer", secs));
             }
             notes::own(line.as_str(), 1);
+            sound::moment("timer");
             line.push("\n");
             let _ = neo_rt::print(line.as_str());
             dog.say("Vreme je isteklo!", "Time is up!");

@@ -1,0 +1,9 @@
+[package]
+name = "neo-sound"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-sound.library (step 1468): play_moment for programs, games and Neo BASIC: the 40 named moments, the 33 sound fonts, their notes and samples, and mixing a moment into music without ever being louder than it"
+
+[lib]
+bench = false

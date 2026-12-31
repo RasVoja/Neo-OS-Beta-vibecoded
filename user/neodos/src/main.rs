@@ -163,6 +163,7 @@ mod session;
 mod sheet;
 mod simpler;
 mod soundcards;
+mod soundedit;
 mod soundfont;
 mod soundset;
 mod spell;
@@ -4801,6 +4802,8 @@ fn set_var(arg: &str) {
     // Step 1389: the sound output switch stays where it was left.
     soundcards::apply_env(name, text);
     gamesound::apply_env(name, text);
+    // Steps 1468 and 1473: the desk's moments and clicks.
+    soundfont::apply_env(name, text);
     // Round 44: the night light, the zoom lens and the CRT come back.
     eyefx::apply_env(name, text);
     // Step 1437: the icon set the desk draws with.

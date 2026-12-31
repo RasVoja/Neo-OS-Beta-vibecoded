@@ -25,6 +25,8 @@ fn write_cfg(bench: bool) -> bool {
     t.push(if bench { "mode bench\n" } else { "mode play\n" });
     // Step 797: where the game's sound goes and how loud (GAMESOUND).
     crate::gamesound::cfg_lines(&mut t);
+    // Step 1468: the sound font the game plays its moments in.
+    crate::soundfont::for_programs().line(&mut |s| t.push(s));
     neo_rt::put(VOLUMES[RAM].1, t.as_str().as_bytes(), "arena22.cfg".len()).is_ok()
 }
 

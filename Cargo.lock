@@ -8,6 +8,7 @@ version = "0.1.0"
 dependencies = [
  "neo-keys",
  "neo-ring",
+ "neo-sound",
  "neo-zip",
 ]
 
@@ -18,6 +19,10 @@ version = "0.0.1"
 [[package]]
 name = "neo-ring"
 version = "0.0.1"
+
+[[package]]
+name = "neo-sound"
+version = "0.1.0"
 
 [[package]]
 name = "neo-zip"

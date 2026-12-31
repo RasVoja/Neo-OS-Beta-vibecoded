@@ -1377,6 +1377,83 @@ pub fn play_stereo(frames: &[i16]) -> String {
     said
 }
 
+/// Step 1468: a moment that came while the sound chip was playing a
+/// clip, and the timer tick after which it is too late for it; the next
+/// clip (a piece of music) takes it along.
+static MOMENT: SpinLock<Option<(alloc::vec::Vec<i16>, u64)>> = SpinLock::new(None);
+/// A moment may wait this long (ticks of 10 ms).
+const MOMENT_WAIT: u64 = 100;
+
+/// Step 1468 (`neo-sound.library`): plays a moment (24 kHz, mono, one
+/// second at most) over what plays now and returns at once: on USB into
+/// the frames that wait, on the sound chip with the next piece of music,
+/// or on its own when nothing plays. A game's mix goes first (step 797).
+/// Inspired by: AHI's mixing (Amiga, 1996).
+pub fn play_moment(clip: alloc::vec::Vec<i16>) -> String {
+    if game_has_sound() {
+        return String::from(GAME_FIRST);
+    }
+    let n = clip.len();
+    let later = |clip| {
+        *MOMENT.lock() = Some((clip, crate::sched::TICKS.load(Ordering::Relaxed) + MOMENT_WAIT));
+        alloc::format!("A moment goes with the next piece of music: {} samples.\n", n)
+    };
+    if PLAYING.swap(true, Ordering::Acquire) {
+        #[cfg(target_arch = "x86_64")]
+        if crate::usbaudio::ready() && (crate::usbaudio::wants_usb() || SOUND.lock().is_none()) {
+            return crate::usbaudio::mix(&clip, CLIP_RATE as u32);
+        }
+        return later(clip);
+    }
+    let taken = SOUND.lock().take();
+    if usb_first(&taken) {
+        if let Some(h) = taken {
+            *SOUND.lock() = Some(h);
+        }
+        let said = crate::usbaudio::mix(&clip, CLIP_RATE as u32);
+        PLAYING.store(false, Ordering::Release);
+        return said;
+    }
+    let Some(mut h) = taken else {
+        PLAYING.store(false, Ordering::Release);
+        return String::from("Sound: nothing to play on (SOUND tells why).\n");
+    };
+    STOP_AT.store(0, Ordering::Relaxed);
+    if h.has_out() {
+        stop_stream(h.regs, h.out_sd);
+    }
+    let ms = h.render_pcm(&clip) as u64;
+    let said = match h.start() {
+        Ok(()) => {
+            RUN_REGS.store(h.regs, Ordering::Relaxed);
+            RUN_SD.store(h.out_sd, Ordering::Relaxed);
+            let now = crate::sched::TICKS.load(Ordering::Relaxed);
+            STOP_AT.store(now + (ms + 30).div_ceil(10) + 1, Ordering::Relaxed);
+            alloc::format!("Played a moment: {} samples, {} ms.\n", n, ms)
+        }
+        Err(e) => alloc::format!("Sound: could not play: {}.\n", e),
+    };
+    *SOUND.lock() = Some(h);
+    PLAYING.store(false, Ordering::Release);
+    said
+}
+
+/// The moment that waits, into this piece of music; what does not fit
+/// waits for the next one.
+fn take_moment(music: &mut [i16]) {
+    let mut g = MOMENT.lock();
+    let Some((mut clip, late)) = g.take() else { return };
+    let now = crate::sched::TICKS.load(Ordering::Relaxed);
+    if now > late {
+        return;
+    }
+    let used = neo_sound::mix_mono(music, &clip);
+    if used < clip.len() {
+        clip.drain(..used);
+        *g = Some((clip, now + MOMENT_WAIT));
+    }
+}
+
 /// The rate of the clips programs hand over (step 867, Talas): 24 kHz,
 /// 16-bit mono; one call carries up to one second.
 pub const CLIP_RATE: usize = 24_000;
@@ -1406,6 +1483,14 @@ pub fn play_clip(clip: &[i16]) -> String {
     let Some(mut h) = taken else {
         PLAYING.store(false, Ordering::Release);
         return String::from("Sound: nothing to play on (SOUND tells why).\n");
+    };
+    let mut with = alloc::vec::Vec::new();
+    let clip = if MOMENT.lock().is_some() {
+        with.extend_from_slice(clip);
+        take_moment(&mut with);
+        &with[..]
+    } else {
+        clip
     };
     let ms = h.render_pcm(clip) as u64;
     let said = match h.play(ms + 30) {

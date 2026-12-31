@@ -865,6 +865,24 @@ impl<'p> Basic<'p> {
                 return Ok(Flow::Next(stop));
             }
         }
+        // Step 1468: `SOUND MOMENT "done"` (SR `ZVUK TRENUTAK "done"`):
+        // the word may be any string expression.
+        // SOUND alone stays free for a variable or a procedure.
+        let q = self.kw(p, end, "SOUND").or_else(|| self.kw(p, end, "ZVUK")).map(|q| self.ws(q, end));
+        if let Some(q) = q.and_then(|q| self.kw(q, end, "MOMENT").or_else(|| self.kw(q, end, "TRENUTAK"))) {
+            let (v, q) = self.expr(host, q, end)?;
+            let Val::Str(t) = v else { return Err("type mismatch") };
+            let mut line = [0u8; 64];
+            let mut n = 0;
+            for &b in b"SOUNDFONT MOMENT ".iter().chain(t.as_str().as_bytes()) {
+                if n < line.len() {
+                    line[n] = b;
+                    n += 1;
+                }
+            }
+            host.dos(core::str::from_utf8(&line[..n]).unwrap_or(""));
+            return Ok(Flow::Next(q));
+        }
         if let Some(p) = self.kw(p, end, "DOS") {
             let (v, p) = self.expr(host, p, end)?;
             let Val::Str(t) = v else { return Err("type mismatch") };
@@ -4752,6 +4770,15 @@ mod tests {
         let p = "TROPHY UNLOCK \"moja.prva\": arena22 bench\nODLICJA LIST\nGAMESOUND HEADPHONES: ZVUKIGRE GLASNOCA 50";
         Basic::new(p).unwrap().run(&mut Asked(&mut d, std::vec::Vec::new())).unwrap();
         assert_eq!(d.1, "[dos TROPHY UNLOCK moja.prva][dos ARENA22 bench][dos ODLICJA LIST][dos GAMESOUND HEADPHONES][dos ZVUKIGRE GLASNOCA 50]");
+    }
+
+    #[test]
+    fn sound_moment_goes_to_neo_dos() {
+        // Step 1468: the moment is any string; SOUND stays a variable.
+        let mut d = Disk(Default::default(), String::new());
+        let p = "A$ = \"done\"\nSOUND MOMENT A$: ZVUK TRENUTAK \"error\"\nSOUND = 5\nPRINT SOUND";
+        Basic::new(p).unwrap().run(&mut Asked(&mut d, std::vec::Vec::new())).unwrap();
+        assert_eq!(d.1, "[dos SOUNDFONT MOMENT done][dos SOUNDFONT MOMENT error]5\n");
     }
 
     #[test]

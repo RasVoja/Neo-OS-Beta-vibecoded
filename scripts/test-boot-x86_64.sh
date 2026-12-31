@@ -957,6 +957,90 @@ expect "^Font: moj · author - · licence CC0 · moments 40/40"
 expect "^Sound font: your font moj"
 expect "^Playing: Mail · moj"
 expect "^No sound font called nema"
+# SOUND LIBRARY 1468, 1470, 1473, 1474 (round 87): change a moment, put a
+# WAV in, save as, one ZIP out and in again, volumes, spoken moments, and
+# SOUND MOMENT in Neo BASIC, on a disk of its own.
+sfdisk=$(mktemp)
+cp "$disk" "$sfdisk"
+olddiskfile=$diskfile
+olddiskopt=$diskopt
+diskfile="$sfdisk"
+diskopt="cache=writethrough"
+input='talas new 300\rtalas save dh0:udar.wav\rsoundfont use silver\rsoundfont set done synth 440:100 880:200\rsoundfont set nema synth 440:1\rsoundfont set open dh0:udar.wav\rsoundfont info mine\rsoundfont save as drugi\rsoundfont reset done\rendcli\r'
+boot "neo.shell"
+mid=$status
+cat "$log" > "$sfdisk.log"
+input='soundfont export drugi\rsoundfont import dh0:drugi.neosound.zip\rsoundfont import dh0:udar.wav\rsoundfont use drugi\rsoundfont volume 60\rspeak volume 40\rsoundfont say on\rsoundfont moment save\rclicks on\rbasic SOUND MOMENT "done"\rendcli\r'
+boot "neo.shell"
+input=""
+diskfile=$olddiskfile
+diskopt=$olddiskopt
+cat "$sfdisk.log" >> "$log"
+rm -f "$sfdisk" "$sfdisk.log"
+[ "$status" -eq 33 ] && [ "$mid" -eq 33 ] || fail "SOUND LIBRARY 1468: exit status $status, expected 33"
+expect "^Done · done=synth 440:100 880:200  (SOUNDS:mine.neosound)"
+expect "^SOUNDFONT SET <moment>"
+expect "^Open · open=open.wav  (SOUNDS:mine.neosound)"
+expect "^Font: mine · author - · licence CC0 · moments 40/40"
+expect "^Saved: SOUNDS:drugi.neosound (WAV: 1); SOUNDFONT USE drugi"
+expect "^PACK: DH0:drugi.neosound.zip 2 files"
+expect "^  font.txt .*CRC ok"
+expect "^Sound font: your font drugi"
+expect "^  Moments  *60 %  <-"
+expect "^  Voice  *40 %  <-"
+expect "^Spoken moments: on"
+expect "^Clicks you feel: on"
+# A moment over the music: BEEP holds 440 Hz for a second on USB sound and
+# the moment (Neo Silver's done: 880, 1109, 1319 Hz) comes inside it.
+if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-audio"'; then
+wav=$(mktemp -u).wav
+extra="-device qemu-xhci,id=xhci -device usb-audio,audiodev=snd0,bus=xhci.0 -audiodev wav,id=snd0,path=$wav"
+input='soundfont use silver\rbasic BEEP 1000,440: SOUND MOMENT "done"\rendcli\r'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "MOMENT over music: exit status $status, expected 33"
+python3 - "$wav" <<'PY' || fail "SOUND MOMENT did not sound over the music"
+import math, struct, sys, wave
+w = wave.open(sys.argv[1])
+rate, ch = w.getframerate(), w.getnchannels()
+d = w.readframes(w.getnframes())
+s = struct.unpack("<%dh" % (len(d) // 2), d)[::ch]
+def power(a, hz):
+    n = rate // 20
+    x = s[a:a + n]
+    k = 2 * math.cos(2 * math.pi * hz / rate)
+    p = q = 0.0
+    for v in x:
+        p, q = v + k * p - q, p
+    return math.sqrt(max(0, p * p + q * q - k * p * q)) * 2 / n
+both = [a for a in range(0, len(s) - rate // 20, rate // 20) if power(a, 440) > 500 and power(a, 880) + power(a, 1109) > 500]
+print("pieces of 50 ms with the music and the moment:", len(both))
+sys.exit(0 if both else 1)
+PY
+rm -f "$wav"
+fi
+# The same on HD Audio, where a clip plays to its end first: the moment on
+# its own (the call does not wait) ends by itself.
+wav=$(mktemp -u).wav
+extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0"
+input='soundfont use silver\rsoundfont moment done\rendcli\r'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "MOMENT on HD Audio: exit status $status, expected 33"
+python3 - "$wav" <<'PY' || fail "the moments did not sound on HD Audio"
+import struct, sys, wave
+w = wave.open(sys.argv[1])
+d = w.readframes(w.getnframes())
+s = struct.unpack("<%dh" % (len(d) // 2), d)[::w.getnchannels()]
+n = w.getframerate() // 10
+loud = [max(map(abs, s[a:a + n])) > 800 for a in range(0, len(s) - n, n)]
+starts = sum(1 for a, b in zip([False] + loud, loud) if b and not a)
+print("sounds heard:", starts, "tenths of a second:", sum(loud))
+sys.exit(0 if starts >= 1 and sum(loud) < 14 else 1)
+PY
+rm -f "$wav"
 # ICON SETS 1437 (round 83): every look has its own set; ICONS SET picks
 # one by hand, LOOK follows the look again.
 input='icons set geos\ricons sets\ricons set look\ricons set nema\rendcli\r'

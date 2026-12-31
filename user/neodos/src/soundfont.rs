@@ -30,248 +30,20 @@
 
 use crate::{setenv, tr, var_text, Shell, Txt, VOLUMES};
 use neo_rt::println;
-
-/// How a note sounds.
-#[derive(Clone, Copy, PartialEq)]
-pub enum Voice {
-    Sine,
-    Square,
-    Triangle,
-}
-
-/// A moment: its word, names, group and shape. The shape is notes as
-/// (scale step from the font's root, length in eighths); `REST` a rest.
-pub struct Moment {
-    pub word: &'static str,
-    pub sr: &'static str,
-    pub en: &'static str,
-    pub group: usize,
-    pub about: (&'static str, &'static str),
-    shape: &'static [(i8, u8)],
-}
-
-const REST: i8 = i8::MIN;
-
-pub const GROUPS: [(&str, &str); 7] = [
-    ("sistem", "system"),
-    ("prozori", "windows"),
-    ("fajlovi", "files"),
-    ("poruke", "messages"),
-    ("unos", "input"),
-    ("vreme", "time"),
-    ("uređaji", "devices"),
-];
-
-macro_rules! m {
-    ($w:expr, $sr:expr, $en:expr, $g:expr, $asr:expr, $aen:expr, $s:expr) => {
-        Moment { word: $w, sr: $sr, en: $en, group: $g, about: ($asr, $aen), shape: $s }
-    };
-}
-
-/// The 40 moments (step 1467). A font may fill only some.
-pub const MOMENTS: [Moment; 40] = [
-    m!("start", "Početak", "Start", 0, "sistem je spreman", "the system is ready", &[(0, 2), (2, 2), (4, 2), (7, 4)]),
-    m!("shutdown", "Gašenje", "Shut down", 0, "laku noć", "good night", &[(7, 2), (4, 2), (2, 2), (0, 4)]),
-    m!("login", "Prijava", "Log in", 0, "dobrodošao nazad", "welcome back", &[(2, 2), (4, 3)]),
-    m!("lock", "Zaključavanje", "Lock", 0, "ekran je zaključan", "the screen is locked", &[(4, 1), (0, 2)]),
-    m!("unlock", "Otključavanje", "Unlock", 0, "ekran je otključan", "the screen is open", &[(0, 1), (4, 2)]),
-    m!("wake", "Buđenje", "Wake", 0, "posle spavanja", "after sleep", &[(0, 1), (2, 1), (4, 2)]),
-    m!("open", "Otvaranje", "Open", 1, "prozor se otvara", "a window opens", &[(4, 1), (6, 2)]),
-    m!("close", "Zatvaranje", "Close", 1, "prozor se zatvara", "a window closes", &[(6, 1), (4, 2)]),
-    m!("minimize", "Spuštanje", "Minimise", 1, "prozor ide na Traku", "a window goes to the Bar", &[(4, 1), (1, 2)]),
-    m!("restore", "Vraćanje", "Restore", 1, "prozor se vraća", "a window comes back", &[(1, 1), (4, 2)]),
-    m!("snap", "Uz ivicu", "Snap", 1, "prozor legne uz ivicu", "a window snaps to an edge", &[(7, 1)]),
-    m!("switch", "Promena", "Switch", 1, "drugi prozor napred", "another window in front", &[(5, 1), (5, 1)]),
-    m!("menu", "Meni", "Menu", 1, "meni se otvara", "a menu opens", &[(9, 1)]),
-    m!("copy", "Kopija", "Copy", 2, "kopiranje gotovo", "a copy is done", &[(2, 1), (4, 1), (2, 1)]),
-    m!("move", "Premeštanje", "Move", 2, "fajl je premešten", "a file moved", &[(4, 1), (2, 1)]),
-    m!("bin", "U kantu", "To the Bin", 2, "fajl ide u kantu", "a file goes to the Bin", &[(2, 1), (-1, 2)]),
-    m!(
-        "emptybin",
-        "Prazna kanta",
-        "Empty Bin",
-        2,
-        "kanta je ispražnjena",
-        "the Bin is emptied",
-        &[(2, 1), (0, 1), (-3, 3)]
-    ),
-    m!("save", "Čuvanje", "Save", 2, "sačuvano", "saved", &[(0, 1), (4, 2)]),
-    m!("rename", "Novo ime", "Rename", 2, "fajl ima novo ime", "a file has a new name", &[(3, 1), (4, 1)]),
-    m!("newfolder", "Nova fioka", "New drawer", 2, "nova fioka", "a new drawer", &[(0, 1), (2, 1), (4, 1)]),
-    m!("info", "Obaveštenje", "Info", 3, "nešto za znanje", "something to know", &[(4, 2)]),
-    m!(
-        "attention",
-        "Pažnja",
-        "Attention",
-        3,
-        "nešto čeka tebe",
-        "something waits for you",
-        &[(7, 1), (REST, 1), (7, 1)]
-    ),
-    m!("error", "Greška", "Error", 3, "nešto nije uspelo", "something went wrong", &[(-3, 3), (REST, 1), (-4, 4)]),
-    m!("done", "Gotovo", "Done", 3, "posao je gotov", "a job is done", &[(0, 2), (2, 2), (4, 4)]),
-    m!("mail", "Pošta", "Mail", 3, "stiglo je pismo", "a letter came", &[(7, 2), (REST, 1), (7, 2), (9, 3)]),
-    m!("chat", "Poruka", "Chat", 3, "nova poruka", "a new message", &[(4, 1), (7, 2)]),
-    m!("question", "Pitanje", "Question", 3, "Neo te nešto pita", "Neo asks you something", &[(2, 2), (5, 3)]),
-    m!("notify", "Napomena", "Notify", 3, "nova napomena na stolu", "a new note on the desk", &[(9, 1), (7, 2)]),
-    m!("key", "Taster", "Key", 4, "kucanje (tiho)", "typing (soft)", &[(14, 1)]),
-    m!("click", "Klik", "Click", 4, "klik mišem", "a mouse click", &[(11, 1)]),
-    m!("drag", "Vučenje", "Drag", 4, "počinje vučenje", "a drag starts", &[(4, 1), (5, 1)]),
-    m!("drop", "Spuštanje", "Drop", 4, "nešto je spušteno", "something is dropped", &[(5, 1), (0, 2)]),
-    m!("scrollend", "Kraj liste", "End of list", 4, "lista je na kraju", "the list is at its end", &[(0, 1)]),
-    m!(
-        "edge",
-        "Ivica",
-        "Edge",
-        4,
-        "klizač je na ivici (dodir zvukom)",
-        "a slider is at its edge (a touch by sound)",
-        &[(14, 1)]
-    ),
-    m!("timer", "Tajmer", "Timer", 5, "tajmer je istekao", "the timer ran out", &[(7, 1), (4, 1), (7, 1), (4, 1)]),
-    m!("alarm", "Alarm", "Alarm", 5, "vreme je", "it is time", &[(7, 2), (9, 2), (7, 2), (9, 2)]),
-    m!("chime", "Sat", "Hour chime", 5, "pun sat", "the full hour", &[(4, 3), (0, 5)]),
-    m!(
-        "plug",
-        "Priključeno",
-        "Plugged in",
-        6,
-        "uređaj je priključen",
-        "a device is plugged in",
-        &[(0, 1), (4, 1), (7, 2)]
-    ),
-    m!("unplug", "Izvučeno", "Pulled out", 6, "uređaj je izvučen", "a device is pulled out", &[(7, 1), (4, 1), (0, 2)]),
-    m!("battery", "Baterija", "Battery", 6, "baterija je slaba", "the battery is low", &[(2, 2), (0, 2), (-3, 4)]),
-];
-
-/// A font made here: its voice, how fast a note falls (0 holds, 3
-/// quick), its root in hertz, its scale and the length of an eighth in
-/// ms; `legacy` is the SOUNDSET set whose six moments it keeps.
-pub struct Font {
-    pub word: &'static str,
-    pub sr: &'static str,
-    pub en: &'static str,
-    voice: Voice,
-    fall: u32,
-    root: u32,
-    scale: &'static [u32; 7],
-    eighth: u32,
-    legacy: Option<usize>,
-}
-
-const MAJOR: [u32; 7] = [0, 2, 4, 5, 7, 9, 11];
-const MINOR: [u32; 7] = [0, 2, 3, 5, 7, 8, 10];
-const DORIAN: [u32; 7] = [0, 2, 3, 5, 7, 9, 10];
-const MIXO: [u32; 7] = [0, 2, 4, 5, 7, 9, 10];
-/// The scale of Serbian and Balkan songs (a raised third over a low second).
-const BALKAN: [u32; 7] = [0, 1, 4, 5, 7, 8, 10];
-const LYDIAN: [u32; 7] = [0, 2, 4, 6, 7, 9, 11];
-
-macro_rules! f {
-    ($w:expr, $sr:expr, $en:expr, $v:ident, $fall:expr, $root:expr, $sc:expr, $e:expr, $l:expr) => {
-        Font {
-            word: $w,
-            sr: $sr,
-            en: $en,
-            voice: Voice::$v,
-            fall: $fall,
-            root: $root,
-            scale: &$sc,
-            eighth: $e,
-            legacy: $l,
-        }
-    };
-}
-
-/// The 33 fonts, by the look's number (step 1469 first part).
-pub const FONTS: [Font; 33] = [
-    f!("silver", "Neo srebro: tiho zvonce", "Neo Silver: a soft chime", Sine, 2, 659, MAJOR, 60, Some(0)),
-    f!("ql", "ICE: bipovi QL-a", "ICE: the QL's beeps", Square, 0, 1000, MAJOR, 45, Some(1)),
-    f!("roots", "Roots: marimba", "Roots: marimba", Sine, 3, 392, MIXO, 70, Some(2)),
-    f!("ice8", "ICE 8: oštri bipovi", "ICE 8: sharp beeps", Square, 0, 1200, MAJOR, 40, None),
-    f!("office", "Siva kancelarija: tihi klik", "Grey Office: a quiet click", Triangle, 2, 523, MAJOR, 50, None),
-    f!("cleargrey", "Čisto sivo: jedan ton", "Clear Grey: one tone", Sine, 2, 587, MAJOR, 55, None),
-    f!("frula", "Ja volim Srbiju: frula", "Ja volim Srbiju: the frula", Sine, 1, 587, BALKAN, 70, Some(3)),
-    f!("contrast", "Visok kontrast: jasni tonovi", "High contrast: clear tones", Square, 0, 880, MAJOR, 70, None),
-    f!("ambient", "Ambient: meki talas", "Ambient: a soft wave", Sine, 1, 440, LYDIAN, 90, None),
-    f!("glow", "AmigaOS 4: staklena zvona", "AmigaOS 4: glass bells", Sine, 3, 784, LYDIAN, 55, None),
-    f!("chip", "Workbench: čip melodije", "Workbench: chip tunes", Square, 1, 523, MAJOR, 40, Some(4)),
-    f!("aros", "AROS: plavi čip", "AROS: a blue chip", Square, 2, 494, DORIAN, 45, None),
-    f!("gold", "Zlatni ormar: mesing", "Gold Cabinet: brass", Triangle, 1, 330, MAJOR, 80, None),
-    f!("geos", "GEOS: jedan bip", "GEOS: one beep", Square, 0, 1047, MAJOR, 50, None),
-    f!("spectrum", "Spectrum: zvučnik ZX-a", "Spectrum: the ZX's speaker", Square, 0, 880, MIXO, 35, None),
-    f!("symbos", "SymbOS: CPC tonovi", "SymbOS: CPC tones", Square, 1, 698, MAJOR, 45, None),
-    f!("office2000", "Kancelarija 2000: meki gong", "Grey Office 2000: a soft gong", Triangle, 2, 440, MAJOR, 70, None),
-    f!("glass", "Staklo: čaše", "Glass: glasses", Sine, 3, 1175, LYDIAN, 50, None),
-    f!("retrowindow", "Retro prozor: PC zvučnik", "Retro Window: the PC speaker", Square, 0, 784, MAJOR, 45, None),
-    f!("softdock", "Meki dok: kapi", "Soft Dock: drops", Sine, 3, 880, MAJOR, 50, None),
-    f!("frost", "Inje: kristali", "Frost: crystals", Sine, 3, 1319, LYDIAN, 45, None),
-    f!("gem", "GEM: Atari bip", "GEM: the Atari beep", Square, 0, 659, MAJOR, 50, None),
-    f!("mint", "MiNT: čip u boji", "MiNT: chip in colour", Square, 1, 587, MIXO, 45, None),
-    f!("brass", "Štamparija: duboki rog", "Press Desk: a low horn", Triangle, 0, 147, MAJOR, 90, Some(5)),
-    f!("lilac", "Lila blok: muzička kutija", "Lilac Pad: a music box", Sine, 3, 1047, MAJOR, 55, None),
-    f!("turbo", "Turbo crni: motor", "Turbo Black: an engine", Square, 1, 196, MINOR, 50, None),
-    f!("nightcat", "Noćna mačka: noćni bas", "Night Cat: a night bass", Triangle, 1, 220, MINOR, 60, None),
-    f!("starke", "Jaka boja: jedan udarac", "One strong colour: one strike", Triangle, 2, 392, MINOR, 60, None),
-    f!("brightpane", "Svetlo okno: tiho zvonce", "Bright Pane: a light bell", Sine, 2, 988, MAJOR, 50, None),
-    f!("firstdesk", "Prvi sto: prvi bip", "First Desk: the first beep", Square, 0, 1000, MAJOR, 50, None),
-    f!("candy", "Ratluk: šećerna zvona", "Candy: sugar bells", Sine, 3, 1047, MAJOR, 50, None),
-    f!("neon", "Noćni neon: sintisajzer", "Night Neon: a synth", Square, 2, 440, MINOR, 55, None),
-    f!("kids", "Dečji meki: ksilofon", "Kids Soft: a xylophone", Sine, 3, 784, MAJOR, 60, None),
-];
-
-/// The six moments SOUNDSET has, in its order.
-const LEGACY: [&str; 6] = ["start", "open", "close", "error", "mail", "done"];
-
-/// The ratio of each semitone, in thousandths.
-const SEMI: [u32; 12] = [1000, 1059, 1122, 1189, 1260, 1335, 1414, 1498, 1587, 1682, 1782, 1888];
-
-fn hz_of(font: &Font, step: i8) -> u32 {
-    let s = step as i32;
-    let oct = s.div_euclid(7);
-    let semi = font.scale[s.rem_euclid(7) as usize];
-    let mut hz = font.root * SEMI[semi as usize] / 1000;
-    if oct >= 0 {
-        hz <<= oct.min(3);
-    } else {
-        hz >>= (-oct).min(3);
-    }
-    hz
-}
-
-/// A moment's notes in a font: (hertz, ms), into `out`; how many.
-fn notes(font: &Font, m: &Moment, out: &mut [(u32, u32); 8]) -> usize {
-    let mut n = 0;
-    for &(step, len) in m.shape.iter().take(8) {
-        out[n] = (if step == REST { 0 } else { hz_of(font, step) }, font.eighth * len as u32);
-        n += 1;
-    }
-    n
-}
-
-pub fn moment_number(w: &str) -> Option<usize> {
-    MOMENTS
-        .iter()
-        .position(|m| m.word.eq_ignore_ascii_case(w) || m.en.eq_ignore_ascii_case(w) || m.sr.eq_ignore_ascii_case(w))
-}
-
-fn font_number(w: &str) -> Option<usize> {
-    FONTS.iter().position(|f| f.word.eq_ignore_ascii_case(w))
-}
-
-fn look_number() -> usize {
+use neo_sound::{font_number, moment_number, Font, Voice, FONTS, GROUPS, LEGACY, MOMENTS};
+pub(crate) fn look_number() -> usize {
     (var_text("look").map_or(0, neo_look::number) as usize).min(FONTS.len() - 1)
 }
 
 /// Which font: a made one, or one of yours in SOUNDS:.
-enum Which {
+pub(crate) enum Which {
     Made(usize),
     File,
 }
 
 /// The font chosen now (ENVARC:soundfont); None when unset (SOUNDSET's
 /// six moments only, as before).
-fn chosen() -> Option<Which> {
+pub(crate) fn chosen() -> Option<Which> {
     let t = var_text("soundfont")?.trim();
     if t.is_empty() || t.eq_ignore_ascii_case("off") {
         return None;
@@ -290,71 +62,60 @@ fn sound_on() -> bool {
 // ------------------------------------------------------------ the sound
 
 /// 1.2 s at 24 kHz, mono, 16-bit.
-static mut CLIP: [u8; 2 * 24 * 1200] = [0; 2 * 24 * 1200];
-
-fn render(voice: Voice, fall: u32, notes: &[(u32, u32)]) -> usize {
-    // One thread of Neo DOS uses the clip.
-    let clip = unsafe { &mut *core::ptr::addr_of_mut!(CLIP) };
-    let mut at = 0usize;
-    for &(hz, ms) in notes {
-        let n = (24 * ms as usize).min(clip.len() / 2 - at);
-        for k in 0..n {
-            let v = if hz == 0 {
-                0
-            } else {
-                let p = ((k as u64 * hz as u64 * 1000 / 24_000) % 1000) as u32;
-                let wave = match voice {
-                    Voice::Sine => crate::soundset::sine(p),
-                    Voice::Square => {
-                        if p < 500 {
-                            700
-                        } else {
-                            -700
-                        }
-                    }
-                    Voice::Triangle => {
-                        if p < 500 {
-                            p as i32 * 4 - 1000
-                        } else {
-                            3000 - p as i32 * 4
-                        }
-                    }
-                };
-                let edge = (k.min(n - k) as i32 * 1000 / 120).min(1000);
-                let left = 1000 - (k as i32 * 1000 / n.max(1) as i32) * fall as i32 / 4;
-                wave * 6 * edge / 1000 * left / 1000
-            };
-            let v = v.clamp(-8000, 8000) as i16;
-            clip[2 * (at + k)..2 * (at + k) + 2].copy_from_slice(&v.to_le_bytes());
-        }
-        at += n;
-    }
-    2 * at
+static mut CLIP: [i16; neo_sound::MAX_SAMPLES] = [0; neo_sound::MAX_SAMPLES];
+/// The clip; one thread of Neo DOS uses it.
+fn clip() -> &'static mut [i16; neo_sound::MAX_SAMPLES] {
+    unsafe { &mut *core::ptr::addr_of_mut!(CLIP) }
 }
 
-fn out(bytes: usize) {
-    let clip = unsafe { &mut *core::ptr::addr_of_mut!(CLIP) };
-    let _ = neo_rt::hardware(crate::KEYBOARD, 40, &mut clip[..bytes]);
+/// The clip as the bytes the sound call takes.
+fn clip_bytes() -> &'static mut [u8] {
+    let c = clip();
+    unsafe { core::slice::from_raw_parts_mut(c.as_mut_ptr() as *mut u8, 2 * c.len()) }
 }
 
-/// Plays moment `m` in made font `f`; the six SOUNDSET moments of a font
-/// with a legacy set sound as they always did.
+/// How loud the moments are (step 1474), 0 to 100; music and voice have
+/// their own.
+fn volume() -> u8 {
+    var_text("momentvolume").and_then(|t| t.trim().parse::<u8>().ok()).unwrap_or(100).min(100)
+}
+
+/// Sends `n` samples of the clip out, over whatever plays and never
+/// louder than it (kernel call 53, step 1468).
+fn out(n: usize) {
+    let c = &mut clip()[..n.min(neo_sound::RATE)];
+    neo_sound::level(c, volume());
+    let _ = neo_rt::play_moment(crate::KEYBOARD, c);
+}
+
+/// Plays moment `m` in made font `f`.
 fn play_made(f: usize, m: usize) {
-    let font = &FONTS[f];
-    if let (Some(set), Some(k)) = (font.legacy, LEGACY.iter().position(|w| *w == MOMENTS[m].word)) {
-        crate::soundset::play_legacy(set, k);
-        return;
-    }
-    let mut ns = [(0u32, 0u32); 8];
-    let n = notes(font, &MOMENTS[m], &mut ns);
-    crate::access::caption("Zvuk: zvučni font", "Sound: a sound font");
-    out(render(font.voice, font.fall, &ns[..n]));
+    out(neo_sound::render_moment(f, m, clip()));
+}
+
+/// Notes of a SOUNDSET set, as they always sounded.
+pub(crate) fn play_notes(voice: Voice, fall: u32, notes: &[(u32, u32)]) {
+    out(neo_sound::render(voice, fall, notes, clip()));
+}
+
+/// What a program or a game is told (step 1468): the made font it plays
+/// its moments in; a font of your own gives its base font.
+pub fn for_programs() -> neo_sound::Sound {
+    let font = match (sound_on(), chosen()) {
+        (false, _) | (_, None) => None,
+        (_, Some(Which::Made(f))) => Some(f),
+        (_, Some(Which::File)) => {
+            let name = var_text("soundfont").unwrap_or("").trim();
+            Some(font_txt(name).and_then(|t| value(t, "base")).and_then(font_number).unwrap_or(0))
+        }
+    };
+    neo_sound::Sound { font, volume: volume() }
 }
 
 // ------------------------------------------------- fonts of your own
 
 /// Reads `SOUNDS:<name>.neosound/<file>` (DH0:sounds/) into `buf`.
-fn read_font_file(name: &str, file: &str, buf: &mut [u8]) -> Option<usize> {
+pub(crate) fn read_font_file(name: &str, file: &str, buf: &mut [u8]) -> Option<usize> {
     let mut path = Txt::new();
     path.push("sounds/");
     path.push(name);
@@ -375,14 +136,14 @@ fn read_font_file(name: &str, file: &str, buf: &mut [u8]) -> Option<usize> {
 static mut TEXT: [u8; 4096] = [0; 4096];
 
 /// font.txt of the font in use (or `name`); the text, if there is one.
-fn font_txt(name: &str) -> Option<&'static str> {
+pub(crate) fn font_txt(name: &str) -> Option<&'static str> {
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(TEXT) };
     let n = read_font_file(name, "font.txt", buf)?;
     core::str::from_utf8(&buf[..n]).ok()
 }
 
 /// A key's value in font.txt.
-fn value<'a>(text: &'a str, key: &str) -> Option<&'a str> {
+pub(crate) fn value<'a>(text: &'a str, key: &str) -> Option<&'a str> {
     text.lines()
         .filter_map(|l| l.split_once('='))
         .find(|(k, _)| k.trim().eq_ignore_ascii_case(key))
@@ -392,23 +153,20 @@ fn value<'a>(text: &'a str, key: &str) -> Option<&'a str> {
 /// Plays a moment from font.txt; false when the file has no line for it
 /// (or the line cannot be played), so the base font answers.
 fn play_file(name: &str, text: &str, m: usize) -> bool {
-    let Some(line) = value(text, MOMENTS[m].word) else { return false };
+    value(text, MOMENTS[m].word).is_some_and(|line| play_line(name, voice_of(text), line))
+}
+
+/// Plays one line of a font: `synth 880:90 ...` in `voice`, or the WAV
+/// beside its font.txt; false when it cannot be played.
+pub(crate) fn play_line(name: &str, voice: Voice, line: &str) -> bool {
     if let Some(rest) = line.strip_prefix("synth") {
         let mut ns = [(0u32, 0u32); 16];
         let mut n = 0;
-        for part in rest.split_whitespace().take(16) {
-            let Some((h, ms)) = part.split_once(':') else { continue };
-            let (Ok(h), Ok(ms)) = (h.parse::<u32>(), ms.parse::<u32>()) else { continue };
-            ns[n] = (h.min(8000), ms.min(1000));
+        for note in parse_notes(rest).take(16) {
+            ns[n] = note;
             n += 1;
         }
-        let voice = match value(text, "voice").unwrap_or("sine") {
-            v if v.eq_ignore_ascii_case("square") => Voice::Square,
-            v if v.eq_ignore_ascii_case("triangle") => Voice::Triangle,
-            _ => Voice::Sine,
-        };
-        crate::access::caption("Zvuk: zvučni font", "Sound: a sound font");
-        out(render(voice, 2, &ns[..n]));
+        out(neo_sound::render(voice, 2, &ns[..n], clip()));
         return n > 0;
     }
     play_wav(name, line)
@@ -417,7 +175,7 @@ fn play_file(name: &str, text: &str, m: usize) -> bool {
 /// A WAV beside font.txt: 24 kHz, mono, 16-bit PCM; the data is played
 /// as it is (up to 1.2 s).
 fn play_wav(name: &str, file: &str) -> bool {
-    let clip = unsafe { &mut *core::ptr::addr_of_mut!(CLIP) };
+    let clip = clip_bytes();
     let Some(n) = read_font_file(name, file, clip) else { return false };
     let b = &clip[..n];
     let u16at = |i: usize| b.get(i..i + 2).map_or(0, |x| u16::from_le_bytes([x[0], x[1]]) as u32);
@@ -441,14 +199,13 @@ fn play_wav(name: &str, file: &str) -> bool {
     }
     let Some((from, len)) = data.filter(|_| good) else { return false };
     clip.copy_within(from..from + len, 0);
-    crate::access::caption("Zvuk: zvučni font", "Sound: a sound font");
-    out(len & !1);
+    out(len / 2);
     true
 }
 
 /// The font in use answers moment `m`: yours from SOUNDS: (or its base,
 /// or Neo Silver), or a made one.
-fn play_in(which: Which, m: usize) {
+pub(crate) fn play_in(which: Which, m: usize) {
     match which {
         Which::Made(f) => play_made(f, m),
         Which::File => {
@@ -474,10 +231,12 @@ fn play_in(which: Which, m: usize) {
 /// while SOUNDSET is OFF. Without a font, the six SOUNDSET moments sound
 /// as before and the others are quiet.
 pub fn moment(word: &str) {
+    let Some(m) = moment_number(word) else { return };
+    // Step 1474: the words come even when the sounds are quiet.
+    show_and_say(m);
     if !sound_on() {
         return;
     }
-    let Some(m) = moment_number(word) else { return };
     match chosen() {
         Some(which) => play_in(which, m),
         None => {
@@ -485,6 +244,69 @@ pub fn moment(word: &str) {
                 crate::soundset::moment(word);
             }
         }
+    }
+}
+
+/// Step 1474: with ACCESS CAPTIONS the moment stands on the desk as words
+/// ("(( )) Done: a job is done"), with `SOUNDFONT SAY ON` the small voice
+/// reads it, for people who cannot hear the tone or do not know it yet.
+/// Inspired by: `say` (Amiga, 1985), ShowSounds (Windows 95, 1995),
+/// Narrator (Windows 2000).
+fn show_and_say(m: usize) {
+    let m = &MOMENTS[m];
+    let mut both = (Txt::new(), Txt::new());
+    let _ = core::fmt::Write::write_fmt(&mut both.0, format_args!("{}: {}", m.sr, m.about.0));
+    let _ = core::fmt::Write::write_fmt(&mut both.1, format_args!("{}: {}", m.en, m.about.1));
+    crate::access::caption(both.0.as_str(), both.1.as_str());
+    if says() {
+        crate::moderns::say(tr(m.sr, m.en).as_str());
+    }
+}
+
+fn says() -> bool {
+    var_text("momentsay").is_some_and(|t| t.trim().eq_ignore_ascii_case("on"))
+}
+
+/// The desk's own moments and clicks follow these settings: told at every
+/// start and at each change (`LOOK_FX` 19, then 20 for every note of a
+/// font of your own).
+pub fn apply_env(name: &str, _text: &str) {
+    if ["soundfont", "soundset", "look", "clicks", "momentvolume"].iter().any(|n| name.eq_ignore_ascii_case(n)) {
+        tell_desk();
+    }
+}
+
+/// Tells the desk; also after a font in SOUNDS: changed.
+pub fn tell_desk() {
+    let clicks = var_text("clicks").is_some_and(|t| t.trim().eq_ignore_ascii_case("on"));
+    neo_rt::tell_desk(neo_rt::LOOK_FX, 19, neo_sound::Desk { sound: for_programs(), clicks }.pack());
+    if !sound_on() || !matches!(chosen(), Some(Which::File)) {
+        return;
+    }
+    let Some(text) = font_txt(var_text("soundfont").unwrap_or("").trim()) else { return };
+    // The moments the desk plays itself (user/display/src/sound.rs).
+    for w in ["open", "close", "minimize", "restore", "snap", "menu", "notify", "timer"] {
+        let (Some(m), Some(line)) = (moment_number(w), value(text, w)) else { continue };
+        let Some(rest) = line.strip_prefix("synth") else { continue };
+        for (k, (hz, ms)) in parse_notes(rest).take(8).enumerate() {
+            neo_rt::tell_desk(neo_rt::LOOK_FX, 20, neo_sound::pack_note(m, k, voice_of(text), hz, ms));
+        }
+    }
+}
+
+/// `1319:90 0:30 ...`: the notes of a synth line.
+pub(crate) fn parse_notes(rest: &str) -> impl Iterator<Item = (u32, u32)> + '_ {
+    rest.split_whitespace().filter_map(|p| {
+        let (h, ms) = p.split_once(':')?;
+        Some((h.parse::<u32>().ok()?.min(8000), ms.parse::<u32>().ok()?.min(1000)))
+    })
+}
+
+pub(crate) fn voice_of(text: &str) -> Voice {
+    match value(text, "voice").unwrap_or("sine") {
+        v if v.eq_ignore_ascii_case("square") => Voice::Square,
+        v if v.eq_ignore_ascii_case("triangle") => Voice::Triangle,
+        _ => Voice::Sine,
     }
 }
 
@@ -537,6 +359,7 @@ fn list() {
     println!(
         "SOUNDFONT USE <font>|AUTO|OFF, PLAY <moment> [<font>], MOMENTS, MAKE <name> [FROM <font>], INFO <name>, CLICKS ON|OFF"
     );
+    println!("  EDIT, SET <moment> <synth 880:90 ...|file.wav>, RESET <moment>, SAVE AS <name>, EXPORT <name> [TO <file.zip>], IMPORT <file.zip>, VOLUME 0-100, SAY ON|OFF");
 }
 
 fn moments_list() {
@@ -549,7 +372,7 @@ fn moments_list() {
     }
 }
 
-fn use_font(word: &str) {
+pub(crate) fn use_font(word: &str) {
     let w = word.trim();
     let pick: Txt = if w.eq_ignore_ascii_case("auto") || w.eq_ignore_ascii_case("prati") {
         txt("auto")
@@ -592,6 +415,11 @@ fn use_font(word: &str) {
     moment("start");
 }
 
+/// A font's folder name: letters, digits and `-`, 24 at most.
+pub(crate) fn name_ok(n: &str) -> bool {
+    !n.is_empty() && n.len() <= 24 && n.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
+}
+
 /// SOUNDFONT MAKE <name> [FROM <font>]: SOUNDS:<name>.neosound/font.txt
 /// with every moment as a synth line of the font, to change by hand.
 fn make(name: &str) {
@@ -604,67 +432,20 @@ fn make(name: &str) {
             _ => Some(look_number()),
         },
     };
-    let (Some(from), false) = (from, n.is_empty() || !n.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')) else {
+    let (Some(from), false) = (from, !name_ok(n)) else {
         println!("SOUNDFONT MAKE <{}> [FROM <font>]", tr("ime", "name"));
         return;
     };
-    let font = &FONTS[from];
-    static mut OUT: [u8; 6144] = [0; 6144];
-    let buf = unsafe { &mut *core::ptr::addr_of_mut!(OUT) };
-    struct W<'a> {
-        buf: &'a mut [u8],
-        len: usize,
-    }
-    impl W<'_> {
-        fn put(&mut self, s: &str) {
-            let b = s.as_bytes();
-            let k = b.len().min(self.buf.len() - self.len);
-            self.buf[self.len..self.len + k].copy_from_slice(&b[..k]);
-            self.len += k;
-        }
-    }
-    let mut o = W { buf, len: 0 };
-    let mut put = |s: &str| o.put(s);
-    put("sounds/");
-    put(n);
-    put(".neosound/font.txt");
-    drop(put);
-    let name_len = o.len;
-    let mut put = |s: &str| o.put(s);
-    put("# Neo sound font (step 1466). One line per moment: synth hertz:ms ... or a WAV beside this file.\n");
-    put("name=");
-    put(n);
-    put("\nauthor=\nlicence=CC0\nbase=");
-    put(font.word);
-    put("\nvoice=");
-    put(match font.voice {
-        Voice::Sine => "sine",
-        Voice::Square => "square",
-        Voice::Triangle => "triangle",
-    });
-    put("\n");
-    for m in MOMENTS.iter() {
-        let mut ns = [(0u32, 0u32); 8];
-        let k = notes(font, m, &mut ns);
-        let mut t = Txt::new();
-        let _ = core::fmt::Write::write_fmt(&mut t, format_args!("{}=synth", m.word));
-        for (h, ms) in &ns[..k] {
-            let _ = core::fmt::Write::write_fmt(&mut t, format_args!(" {}:{}", h, ms));
-        }
-        t.push("\n");
-        put(t.as_str());
-    }
-    drop(put);
-    match neo_rt::put(VOLUMES[crate::DH0].1, &o.buf[..o.len], name_len) {
-        Ok(_) => println!(
+    match crate::soundedit::write_made(n, from) {
+        true => println!(
             "{} SOUNDS:{}.neosound/font.txt ({} {}); SOUNDFONT USE {}",
             tr("Napravljeno:", "Made:"),
             n,
             tr("od", "from"),
-            name_of(font).as_str(),
+            name_of(&FONTS[from]).as_str(),
             n
         ),
-        Err(_) => println!(
+        false => println!(
             "{}",
             tr("SOUNDFONT MAKE: nema diska za pisanje (DH0:).", "SOUNDFONT MAKE: no disk to write to (DH0:).")
         ),
@@ -702,16 +483,7 @@ pub fn haptic() {
     if !var_text("clicks").is_some_and(|t| t.trim().eq_ignore_ascii_case("on")) {
         return;
     }
-    let clip = unsafe { &mut *core::ptr::addr_of_mut!(CLIP) };
-    // 12 ms: a 2.4 kHz tick that dies away at once.
-    let n = 24 * 12;
-    for k in 0..n {
-        let p = ((k as u64 * 2400 * 1000 / 24_000) % 1000) as u32;
-        let left = (n - k) as i32 * 1000 / n as i32;
-        let v = (crate::soundset::sine(p) * 5 * left / 1000 * left / 1000).clamp(-6000, 6000) as i16;
-        clip[2 * k..2 * k + 2].copy_from_slice(&v.to_le_bytes());
-    }
-    out(2 * n);
+    out(neo_sound::render_click(0, clip()));
 }
 
 /// CLICKS [ON|OFF] (SR KLIKOVI): the clicks you feel.
@@ -741,8 +513,44 @@ pub fn clicks(arg: &str) {
     }
 }
 
+/// SOUNDFONT VOLUME [0-100] (step 1474): the moments' own volume, beside
+/// the games' (GAMESOUND VOLUME) and the voice's (SPEAK VOLUME).
+pub fn volumes(name: &str, arg: &str) {
+    if let Ok(v) = arg.trim().trim_end_matches('%').parse::<u32>() {
+        let mut line = Txt::new();
+        let _ = core::fmt::Write::write_fmt(&mut line, format_args!("save {} {}", name, v.min(100)));
+        setenv(line.as_str());
+    }
+    for (n, sr, en) in
+        [("momentvolume", "Trenuci", "Moments"), ("voicevolume", "Glas", "Voice"), ("gamevolume", "Igre", "Games")]
+    {
+        let now = var_text(n).map_or(if n == "gamevolume" { "70" } else { "100" }, |t| t.trim());
+        println!("  {:<10} {:>3} %{}", tr(sr, en).as_str(), now, if n == name { "  <-" } else { "" });
+    }
+    println!("SOUNDFONT VOLUME 0-100, SPEAK VOLUME 0-100, GAMESOUND VOLUME 0-100");
+    if name == "momentvolume" {
+        moment("info");
+    }
+}
+
+/// SOUNDFONT SAY ON|OFF (step 1474): the small voice reads the moments.
+fn say_command(arg: &str) {
+    let a = arg.trim();
+    if a.eq_ignore_ascii_case("on") || a.eq_ignore_ascii_case("da") {
+        setenv("save momentsay on");
+    } else if a.eq_ignore_ascii_case("off") || a.eq_ignore_ascii_case("ne") {
+        setenv("save momentsay off");
+    }
+    println!(
+        "{} {}",
+        tr("Izgovoreni trenuci:", "Spoken moments:"),
+        if says() { tr("uključeni", "on") } else { tr("isključeni", "off") }.as_str()
+    );
+    println!("SOUNDFONT SAY ON|OFF; ACCESS CAPTIONS ON|OFF ({})", tr("reči na stolu", "words on the desk").as_str());
+}
+
 /// SOUNDFONT (SR ZVUCNIFONT, step 1466).
-pub fn command(_shell: &Shell, arg: &str) {
+pub fn command(shell: &Shell, arg: &str) {
     let mut w = arg.split_whitespace();
     let first = w.next().unwrap_or("");
     let rest = arg.trim()[first.len()..].trim();
@@ -773,6 +581,22 @@ pub fn command(_shell: &Shell, arg: &str) {
         make(rest);
     } else if is("info") {
         info(rest);
+    } else if is("edit") || is("uredi") {
+        crate::soundedit::open(shell, rest);
+    } else if is("set") || is("postavi") {
+        crate::soundedit::set(shell, rest);
+    } else if is("reset") || is("vrati") {
+        crate::soundedit::reset(rest);
+    } else if is("save") || is("sacuvaj") {
+        crate::soundedit::save_as(rest);
+    } else if is("export") || is("izvezi") {
+        crate::soundedit::export(shell, rest);
+    } else if is("import") || is("uvezi") {
+        crate::soundedit::import(shell, rest);
+    } else if is("volume") || is("glasnoca") {
+        volumes("momentvolume", rest);
+    } else if is("say") || is("izgovori") {
+        say_command(rest);
     } else if is("clicks") || is("klikovi") {
         clicks(rest);
     } else {
