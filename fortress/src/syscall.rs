@@ -742,6 +742,13 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         let b = unsafe { core::slice::from_raw_parts_mut(buf as *mut u8, len as usize) };
         return Ok(crate::net::tcp::call(b) as u64);
     }
+    // Sound coming in (step 889): text, or the samples themselves.
+    #[cfg(target_arch = "x86_64")]
+    if which == 56 {
+        // Checked above: mapped, writable and the program's own.
+        let b = unsafe { core::slice::from_raw_parts_mut(buf as *mut u8, len as usize) };
+        return Ok(crate::soundin::call(b) as u64);
+    }
     let text = match which {
         22 => Some(crate::mounts::listing()),
         // The volumes there now, for the desk's disk icons (S-184).
@@ -796,6 +803,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         // AMBIENT (step 1471): `rain 30`, `off`, or nothing for what plays.
         #[cfg(target_arch = "x86_64")]
         54 => Some(crate::hda::ambient(&args())),
+        #[cfg(not(target_arch = "x86_64"))]
+        56 => Some(alloc::string::String::from("error recording on ARM comes later (AMD64 first)")),
         #[cfg(not(target_arch = "x86_64"))]
         55 => Some(alloc::string::String::from("error the network on ARM comes later (AMD64 first)")),
         #[cfg(not(target_arch = "x86_64"))]

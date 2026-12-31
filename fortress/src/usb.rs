@@ -645,11 +645,10 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
     if interface.is_none() && !audio.alts.is_empty() && !audio.plays() {
         // A webcam's or a headset's microphone only (the WRX80 test on
         // 24 December 2026: the webcam 1d6c:a586 was taken for the board's
-        // sound and hid it). Recording comes later; the search goes on.
-        crate::kprintln!(
-            "  USB port {}: a microphone only (USB Audio Class, recording comes later), not a sound card",
-            d.path
-        );
+        // sound and hid it). Sonic Catcher records from it (step 889).
+        crate::kprintln!("  USB port {}: a microphone only (USB Audio Class), not a sound card", d.path);
+        let vendor = (d.vendor as u32) << 16 | d.product as u32;
+        crate::usbaudio::keep_mic(c.id, slot, d.slot_ctx, d.speed, audio, ring, &d.path, vendor, buf);
         return Ok(());
     }
     // A sound card with a HID interface for its volume buttons (the WRX80's
@@ -1246,6 +1245,7 @@ fn poll_one(id: usize) -> usize {
         }
         crate::usbaudio::switch_if_asked(c);
         crate::usbaudio::feed(c);
+        crate::usbaudio::record_if_asked(c);
         c.interrupt_done();
     });
     if changed.is_empty() && hubs.is_empty() {

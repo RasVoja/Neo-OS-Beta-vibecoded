@@ -605,6 +605,28 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fq. Sonic Catcher: snimi zvuk (31. decembar 2026, runda 92)
+
+Oko 10 minuta, sa mikrofonom (ili telefonom na kablu u plavom ulazu). Snimanje sa ugrađenog zvučnog čipa je probano u virtuelnoj mašini; **snimanje preko USB-a, kao na WRX80 ploči i sa veb kamere, nije nikad probano na pravom uređaju**, pa je ova lista važna.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `UHVATI SPISAK` | ulazi zvučne karte i USB mikrofona; slika, molim |
+| 2 | `UHVATI PROBA 5` dok pričaš | stubić skače sa glasom, *izgubljeno 0* |
+| 3 | Ako je tišina: `UHVATI SA 2`, `3`…, pa opet `UHVATI PROBA 5` | zapiši koji broj je koji ulaz |
+| 4 | Neo meni › Programi › Hi Fi Sound Box › *Snimi zvuk*, pričaj | zeleni merači i talas se kreću; piše da se još ništa ne čuva |
+| 5 | R, nekoliko rečenica, R, pa Razmak | snimak je u spisku i čuješ sebe pravom brzinom i visinom, bez pucketanja |
+| 6 | + nekoliko puta, glasno i tiho | žuto pri vrhu, PREK kad je preglasno |
+| 7 | W, R, sačekaj tri sekunde, pa progovori | snimak počinje od tvog glasa |
+| 8 | K (24 kHz mono), jedan snimak, L | snimak i glasnija kopija pored njega |
+| 9 | Snimi minut muzike sa linijskog ulaza | `snimak-…`, `_2`, `_3`: Hi Fi Sound Box ih pušta redom, bez rupe |
+| 10 | Pusti pesmu u Hi Fi Sound Box-u, zatvori, snimi, pa opet pusti | puštanje i dalje radi posle snimanja |
+| 11 | Kopiraj snimak na stik i pusti ga u Windows-u | zvuči isto |
+| 12 | `PRIVACY ON`, `UHVATI`, pa `PRIVACY OFF` | snimanje je odbijeno dok je prekidač za privatnost uključen |
+| 13 | F1, F2, desni klik, *Lekcije* › Sonic Catcher | pomoć, priručnik, meni i lekcija na srpskom |
+
+Isto kao lista: 1) ulazi; 2) proba; 3) pravi ulaz; 4) prozor; 5) snimi i poslušaj; 6) jačina; 7) čekaj zvuk; 8) glas i glasnije; 9) dug snimak; 10) puštanje posle snimanja; 11) u Windows-u; 12) privatnost; 13) pomoć.
+
 ## 4fp. Produkcija: pravi svoju muziku (31. decembar 2026, runda 91)
 
 Oko 15 minuta. Do sada je probano u virtuelnoj mašini; po sluhu i na pravom računaru još ne.

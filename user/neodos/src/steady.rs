@@ -533,8 +533,8 @@ pub fn privacy(arg: &str) {
         tr("Privatnost:", "Privacy:"),
         if privacy_on() {
             tr(
-                "uključena: bez kamere, slika i snimaka ekrana iz Neo DOS-a",
-                "on: no camera, screen pictures or recordings from Neo DOS",
+                "uključena: bez kamere, mikrofona, slika i snimaka ekrana iz Neo DOS-a",
+                "on: no camera, microphone, screen pictures or recordings from Neo DOS",
             )
         } else {
             tr("isključena", "off")
@@ -542,10 +542,7 @@ pub fn privacy(arg: &str) {
     );
     println!(
         "{}",
-        tr(
-            "PRIVACY ON|OFF. Mikrofon i lokacija dolaze sa svojim drajverima.",
-            "PRIVACY ON|OFF. The microphone and location come with their drivers."
-        )
+        tr("PRIVACY ON|OFF. Lokacija dolazi sa svojim drajverom.", "PRIVACY ON|OFF. Location comes with its driver.")
     );
 }
 

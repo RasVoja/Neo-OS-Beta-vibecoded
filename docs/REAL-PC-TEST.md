@@ -605,6 +605,28 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fq. Sonic Catcher: record sound (31 December 2026, round 92)
+
+About 10 minutes, with a microphone (or a phone on a cable into the blue jack). Recording from the built-in sound chip was tested in a virtual machine; **recording over USB, as on the WRX80 board and from a webcam, was never tried on a real device**, so this list matters.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `CATCH LIST` | the inputs of the sound card and of USB microphones; a photo, please |
+| 2 | `CATCH TEST 5` while you talk | the bar jumps with your voice, *lost 0* |
+| 3 | If it is silent: `CATCH FROM 2`, `3`…, then `CATCH TEST 5` again | write down which number is which jack |
+| 4 | Neo menu › Programs › Hi Fi Sound Box › *Record sound*, talk | green meters and the wave move; it says that nothing is kept yet |
+| 5 | R, a few sentences, R, then Space | the take is in the list and you hear yourself at the right speed and pitch, without clicks |
+| 6 | + a few times, loud and quiet | amber near the top, CLIP when it is too loud |
+| 7 | W, R, wait three seconds, then speak | the take begins with your voice |
+| 8 | K (24 kHz mono), a take, L | a take and a louder copy beside it |
+| 9 | Record music for a minute from the line input | `take-…`, `_2`, `_3`: Hi Fi Sound Box plays them in order without a gap |
+| 10 | Play a song in Hi Fi Sound Box, close it, record, then play again | playing still works after recording |
+| 11 | Copy a take to a stick and play it on Windows | sounds the same |
+| 12 | `PRIVACY ON`, `CATCH`, then `PRIVACY OFF` | recording is refused while the privacy switch is on |
+| 13 | F1, F2, right click, *Lessons* › Sonic Catcher | the help, the manual, the menu and the lesson |
+
+Same as a list: 1) inputs; 2) test; 3) the right jack; 4) window; 5) record and hear; 6) level; 7) wait for sound; 8) voice and louder; 9) a long take; 10) playing after recording; 11) on Windows; 12) privacy; 13) help.
+
 ## 4fp. Production: make your own music (31 December 2026, round 91)
 
 About 15 minutes. Tested so far in a virtual machine; not by ear and not on a real PC.

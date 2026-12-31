@@ -15,7 +15,12 @@
 //!
 //! Not yet: the feedback endpoint of asynchronous devices (the device's
 //! clock and ours drift apart a little; a click every few minutes is
-//! possible), recording, volume from Neo, 5.1 and 7.1, SuperSpeed audio.
+//! possible), volume from Neo, 5.1 and 7.1, SuperSpeed audio.
+//!
+//! Recording (step 889, Sonic Catcher): the settings with an isochronous
+//! IN endpoint, one TRB a service interval, each with its own event (the
+//! device says how much came); the USB thread hands the samples to
+//! `soundin`.
 //!
 //! Inspired by: AHI (Martin Blom, Amiga, 1996), the Linux snd-usb-audio
 //! driver (2000s), the USB Audio Class 1.0 (1998) and 2.0 (2006)
@@ -33,6 +38,7 @@ const TRB_ISOCH: u32 = 5;
 const TRB_CONFIGURE_ENDPOINT: u32 = 12;
 const TRB_STOP_ENDPOINT: u32 = 15;
 const IOC: u32 = 1 << 5;
+const COMPLETION_SHORT: u32 = 13;
 const SIA: u32 = 1 << 31;
 /// Bytes kept for each TRB's samples (8 in a page).
 const SLOT: u64 = 512;
@@ -63,6 +69,8 @@ pub struct Alt {
     pub pcm: bool,
     /// The input terminal this setting feeds (AS General's bTerminalLink).
     pub link: u8,
+    /// The IN endpoint of a setting that records (step 889).
+    pub ep_in: u8,
 }
 
 /// Where a setting's sound comes out (step 1389), as bits: the line out
@@ -94,6 +102,17 @@ fn out_kind(t: u16) -> u8 {
     }
 }
 
+/// One jack to record from (step 889).
+#[derive(Clone, Copy, Debug)]
+pub struct Input {
+    pub alt: Alt,
+    pub term: u8,
+    /// The input terminal's wTerminalType.
+    pub kind: u16,
+    /// The selector unit on the way, and the pin (from 1) it must take.
+    pub pick: Option<(u8, u8)>,
+}
+
 /// What `usb::setup` reads from the configuration for this driver.
 #[derive(Debug, Default)]
 pub struct Found {
@@ -106,6 +125,9 @@ pub struct Found {
     /// Units between: id and up to four sources (feature, selector, mixer,
     /// processing), so an output terminal leads back to its input terminal.
     pub units: Vec<(u8, [u8; 4])>,
+    /// Input terminals (id, wTerminalType) and the selector units.
+    pub terms: Vec<(u8, u16)>,
+    pub selectors: Vec<u8>,
     /// Parsing state: the interface being read.
     cur: Option<(u8, u8, u8, u8)>,
 }
@@ -139,6 +161,7 @@ impl Found {
                             self.units.push((d[3], [d[4], 0, 0, 0]));
                         }
                     }
+                    0x02 if d.len() >= 8 => self.terms.push((d[3], u16::from_le_bytes([d[4], d[5]]))),
                     // Output terminal: id, type, (assoc,) source in byte 7.
                     0x03 if d.len() >= 8 => self.outs.push((d[3], u16::from_le_bytes([d[4], d[5]]), d[7])),
                     // Mixer (4) and selector (5): a count, then the sources.
@@ -147,6 +170,9 @@ impl Found {
                         let mut src = [0u8; 4];
                         src[..n].copy_from_slice(&d[5..5 + n]);
                         self.units.push((d[3], src));
+                        if d[2] == 5 {
+                            self.selectors.push(d[3]);
+                        }
                     }
                     // Processing (UAC 1: 7, UAC 2: 8) and extension units.
                     0x07 | 0x08 if d.len() >= 8 => {
@@ -212,8 +238,67 @@ impl Found {
                     }
                 }
             }
+            // An isochronous IN endpoint that brings samples: not the
+            // feedback (usage 1) of a setting that plays.
+            5 if d.len() >= 7 && d[3] & 3 == 1 && d[2] & 0x80 != 0 && d[3] >> 4 & 3 != 1 => {
+                if let (Some((_, alt, 2, _)), Some(a)) = (self.cur, self.alts.last_mut()) {
+                    if alt == a.alt && a.ep == 0 && a.ep_in == 0 {
+                        a.ep_in = d[2];
+                        a.maxp = u16::from_le_bytes([d[4], d[5]]);
+                        a.b_interval = d[6];
+                    }
+                }
+            }
             _ => {}
         }
+    }
+
+    /// The inputs (step 889): for each jack a setting records from, the
+    /// best setting. A jack is found by following the setting's output
+    /// terminal back to an input terminal that is not USB itself.
+    pub fn inputs(&self) -> Vec<Input> {
+        let mut all: Vec<Input> = Vec::new();
+        let good = |a: &&Alt| {
+            a.pcm
+                && a.ep_in != 0
+                && a.ep == 0
+                && matches!(a.subslot, 2..=4)
+                && a.channels != 0
+                && (a.has_48k || a.has_44k)
+        };
+        let score =
+            |a: &Alt| (if a.has_48k { 0 } else { 20 }) + (a.channels as u32).abs_diff(2) * 4 + (a.subslot as u32 - 2);
+        for a in self.alts.iter().filter(good) {
+            // (unit, the selector passed and its pin), a few deep at most.
+            let first = self.outs.iter().find(|o| o.0 == a.link).map_or(0, |o| o.2);
+            let mut todo = alloc::vec![(first, None)];
+            let mut steps = 0;
+            while let Some((id, pick)) = todo.pop() {
+                steps += 1;
+                if steps > 24 || id == 0 {
+                    continue;
+                }
+                if let Some(&(term, kind)) = self.terms.iter().find(|t| t.0 == id) {
+                    if kind >> 8 == 1 {
+                        continue; // what the PC itself plays
+                    }
+                    let new = Input { alt: *a, term, kind, pick };
+                    match all.iter_mut().find(|i| i.term == term) {
+                        Some(old) if score(a) < score(&old.alt) => *old = new,
+                        Some(_) => {}
+                        None => all.push(new),
+                    }
+                    continue;
+                }
+                if let Some((_, srcs)) = self.units.iter().find(|u| u.0 == id) {
+                    let selector = self.selectors.contains(&id);
+                    for (k, &s) in srcs.iter().enumerate().rev().filter(|x| *x.1 != 0) {
+                        todo.push((s, if selector { Some((id, k as u8 + 1)) } else { pick }));
+                    }
+                }
+            }
+        }
+        all
     }
 
     /// Whether any setting plays out (an isochronous OUT endpoint); a
@@ -299,6 +384,25 @@ struct Player {
 unsafe impl Send for Player {}
 
 static PLAYER: SpinLock<Option<Player>> = SpinLock::new(None);
+
+/// USB microphones that play nothing (a webcam's), step 889.
+static MICS: SpinLock<Vec<Kept>> = SpinLock::new(Vec::new());
+
+/// `usb::setup` hands over a device that only records.
+#[allow(clippy::too_many_arguments)]
+pub fn keep_mic(
+    ctl: usize,
+    slot: u32,
+    slot_ctx: [u32; 3],
+    speed: u32,
+    found: Found,
+    ring0: ProducerRing,
+    path: &str,
+    vendor: u32,
+    buf: u64,
+) {
+    MICS.lock().push(Kept { ctl, slot, slot_ctx, speed, found, ring0, path: String::from(path), vendor, buf });
+}
 
 /// What it takes to move the card to another setting later (step 1389):
 /// its endpoint 0 ring and buffer (pages its device owns) and what the
@@ -611,6 +715,16 @@ pub fn forget(ctl: usize, slots: &[u32]) {
         *k = None;
     }
     drop(k);
+    let gone = |k: &Kept| k.ctl == ctl && slots.contains(&k.slot);
+    MICS.lock().retain(|k| !gone(k));
+    let mut r = RECORDER.lock();
+    if r.as_ref().is_some_and(|r| r.ctl == ctl && slots.contains(&r.slot)) {
+        if let Some(old) = r.take() {
+            old.pages.iter().copied().for_each(frame::free);
+            crate::soundin::gone();
+        }
+    }
+    drop(r);
     let mut p = PLAYER.lock();
     if p.as_ref().is_some_and(|p| p.ctl == ctl && slots.contains(&p.slot)) {
         if let Some(old) = p.take() {
@@ -621,6 +735,9 @@ pub fn forget(ctl: usize, slots: &[u32]) {
 
 /// An event of the card's endpoint (true: it was ours).
 pub fn event(ctl: usize, slot: u32, dci: u32, ev: &Trb) -> bool {
+    if recorded(ctl, slot, dci, ev) {
+        return true;
+    }
     let mut g = PLAYER.lock();
     let Some(p) = g.as_mut().filter(|p| p.ctl == ctl && p.slot == slot && p.dci == dci) else { return false };
     while let Some(&(at, count)) = p.marks.front() {
@@ -852,6 +969,293 @@ pub fn trouble(path: &str, e: &str) {
     *NOTE.lock() = Some(alloc::format!("port {}: {}", path, e));
 }
 
+/// The endpoint a recording comes from (step 889).
+struct Recorder {
+    ctl: usize,
+    slot: u32,
+    dci: u32,
+    ring: ProducerRing,
+    /// One page a TRB's samples, then the ring's page.
+    pages: Vec<u64>,
+    alt: Alt,
+    per_trb: u32,
+    /// TRBs on their way: (address, which page).
+    waits: VecDeque<(u64, usize)>,
+    next: usize,
+    /// When something last came (timer ticks).
+    last: u64,
+}
+
+// The ring and pages belong to the driver; access goes through the lock.
+unsafe impl Send for Recorder {}
+
+static RECORDER: SpinLock<Option<Recorder>> = SpinLock::new(None);
+/// What a program asked the USB thread for: 0 nothing, `STOP`, or an input
+/// (from 1); and what came of it.
+static ASKED: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(0);
+const STOP: u32 = u32::MAX;
+static ANSWER: SpinLock<Option<Result<u32, &'static str>>> = SpinLock::new(None);
+/// TRBs waiting for samples; the ring's page holds 255.
+const REC_AHEAD: usize = 200;
+const TRB_ISOCH_BEI: u32 = 1 << 9;
+
+/// The USB inputs: the card's, then the microphones': (wTerminalType, the
+/// port, whether it is the sound card).
+pub fn inputs() -> Vec<(u16, String, bool)> {
+    let mut all = Vec::new();
+    if let Some(k) = KEPT.lock().as_ref() {
+        all.extend(k.found.inputs().iter().map(|i| (i.kind, k.path.clone(), true)));
+    }
+    for k in MICS.lock().iter() {
+        all.extend(k.found.inputs().iter().map(|i| (i.kind, k.path.clone(), false)));
+    }
+    all
+}
+
+/// Starts recording from USB input `k`; the rate. The USB thread does the
+/// work (endpoint 0 is its own).
+pub fn record(k: usize) -> Result<u32, &'static str> {
+    // A recording that is just stopping goes first.
+    for _ in 0..100 {
+        if ASKED.load(Ordering::Acquire) == 0 {
+            break;
+        }
+        crate::sched::sleep(1);
+    }
+    ANSWER.lock().take();
+    ASKED.store(k as u32 + 1, Ordering::Release);
+    for _ in 0..300 {
+        crate::sched::sleep(1);
+        if let Some(said) = ANSWER.lock().take() {
+            return said;
+        }
+    }
+    ASKED.store(0, Ordering::Release);
+    Err("the USB device did not answer")
+}
+
+pub fn stop_recording() {
+    ASKED.store(STOP, Ordering::Release);
+}
+
+/// The USB thread's part: starts or stops what was asked for, and gives
+/// the device room for the samples to come.
+pub fn record_if_asked(c: &mut Controller) {
+    let asked = ASKED.load(Ordering::Acquire);
+    if asked != 0 {
+        // KEPT before MICS, as `inputs` counts them.
+        let mut kept = KEPT.lock();
+        let mut mics = MICS.lock();
+        let mut all = kept.iter_mut().chain(mics.iter_mut());
+        if asked == STOP {
+            let on = RECORDER.lock().as_ref().map(|r| (r.ctl, r.slot));
+            match on {
+                Some((ctl, slot)) if ctl == c.id => {
+                    if let Some(k) = all.find(|k| k.ctl == ctl && k.slot == slot) {
+                        end_recording(c, k);
+                    }
+                    ASKED.store(0, Ordering::Release);
+                }
+                Some(_) => {}
+                None => ASKED.store(0, Ordering::Release),
+            }
+        } else {
+            let mut n = asked as usize - 1;
+            let mut found = None;
+            for k in all {
+                let ins = k.found.inputs();
+                if n < ins.len() {
+                    found = Some((k, ins[n]));
+                    break;
+                }
+                n -= ins.len();
+            }
+            match found {
+                Some((k, _)) if k.ctl != c.id => {}
+                Some((k, input)) => {
+                    ASKED.store(0, Ordering::Release);
+                    end_recording(c, k);
+                    let said = begin_recording(c, k, input);
+                    *ANSWER.lock() = Some(said);
+                }
+                None => {
+                    ASKED.store(0, Ordering::Release);
+                    *ANSWER.lock() = Some(Err("no such input"));
+                }
+            }
+        }
+    }
+    let mut g = RECORDER.lock();
+    let Some(r) = g.as_mut().filter(|r| r.ctl == c.id) else { return };
+    let mut rang = false;
+    while r.waits.len() < REC_AHEAD {
+        let k = r.next % (r.pages.len() - 1);
+        // Every interval has its event (how much came), but only each
+        // eighth wakes the processor.
+        let quiet = if r.next % 8 == 7 { 0 } else { TRB_ISOCH_BEI };
+        let burst = (r.alt.maxp >> 11 & 3) as u32;
+        let at = r.ring.push(Trb {
+            param: r.pages[k],
+            status: r.per_trb,
+            control: TRB_ISOCH << 10 | SIA | IOC | quiet | burst << 16,
+        });
+        r.waits.push_back((at, k));
+        r.next += 1;
+        rang = true;
+    }
+    if rang {
+        c.doorbell(r.slot, r.dci);
+    }
+}
+
+fn begin_recording(c: &mut Controller, k: &mut Kept, input: Input) -> Result<u32, &'static str> {
+    let a = input.alt;
+    if k.speed >= 4 {
+        return Err("SuperSpeed audio comes later");
+    }
+    if RECORDER.lock().is_some() {
+        return Err("the other USB input has not stopped yet");
+    }
+    let rate = if a.has_48k { RATE } else { 44_100 };
+    let (slot, buf, ac) = (k.slot, k.buf, k.found.ac_iface as u16);
+    let put = |v: u32| unsafe { (buf as *mut u32).write_volatile(v) };
+    crate::usb::control(c, &mut k.ring0, slot, (0x01, 11, a.alt as u16, a.iface as u16, 0), buf)?;
+    if a.uac2 {
+        for n in 0..k.found.clocks.len() {
+            put(rate);
+            let index = (k.found.clocks[n] as u16) << 8 | ac;
+            let _ = crate::usb::control(c, &mut k.ring0, slot, (0x21, 1, 0x0100, index, 4), buf);
+        }
+    } else {
+        put(rate);
+        let _ = crate::usb::control(c, &mut k.ring0, slot, (0x22, 1, 0x0100, a.ep_in as u16, 3), buf);
+    }
+    if let Some((unit, pin)) = input.pick {
+        put(pin as u32);
+        let value = if a.uac2 { 0x0100 } else { 0 };
+        let _ = crate::usb::control(c, &mut k.ring0, slot, (0x21, 1, value, (unit as u16) << 8 | ac, 1), buf);
+    }
+    // Unmuted, at 0 dB, as the way out is (a refusal is skipped).
+    for n in 0..k.found.features.len() {
+        let index = (k.found.features[n] as u16) << 8 | ac;
+        for ch in 0..3u16 {
+            for (value, len) in [(0x0100, 1), (0x0200, 2)] {
+                put(0);
+                let _ = crate::usb::control(c, &mut k.ring0, slot, (0x21, 1, value | ch, index, len), buf);
+            }
+        }
+    }
+    let dci = (a.ep_in & 0xF) as u32 * 2 + 1;
+    let interval = (a.b_interval.clamp(1, 16) - 1) as u32 + if k.speed == 3 { 0 } else { 3 };
+    let maxp = (a.maxp & 0x7FF) as u32;
+    let burst = (a.maxp >> 11 & 3) as u32;
+    let per_trb = maxp * (burst + 1);
+    if per_trb == 0 || per_trb as u64 > PAGE_SIZE {
+        return Err("the input's packets have a size this driver does not know");
+    }
+    let ring = ProducerRing::new().ok_or("no memory")?;
+    let mut pages = Vec::new();
+    // The samples' pages, then the ring's, then one for the input context.
+    for _ in 0..REC_AHEAD + 8 {
+        match zeroed_page() {
+            Some(p) => pages.push(p),
+            None => {
+                pages.iter().copied().for_each(frame::free);
+                frame::free(ring.base);
+                return Err("no memory");
+            }
+        }
+    }
+    let context = pages.pop().unwrap_or(0);
+    pages.push(ring.base);
+    let cs = c.ctx_size;
+    unsafe {
+        let w = |ctx: u64, dword: u64, v: u32| ((context + ctx * cs + 4 * dword) as *mut u32).write_volatile(v);
+        w(0, 1, 1 | 1 << dci);
+        w(1, 0, k.slot_ctx[0] | 31 << 27);
+        w(1, 1, k.slot_ctx[1]);
+        w(1, 2, k.slot_ctx[2]);
+        let ep = 1 + dci as u64;
+        w(ep, 0, interval << 16);
+        // No retries for isochronous; type 5 = Isoch IN; burst and size.
+        w(ep, 1, 5 << 3 | burst << 8 | maxp << 16);
+        w(ep, 2, ring.base as u32 | 1);
+        w(ep, 3, (ring.base >> 32) as u32);
+        w(ep, 4, per_trb | per_trb << 16);
+    }
+    let ok = c
+        .command(Trb { param: context, status: 0, control: TRB_CONFIGURE_ENDPOINT << 10 | slot << 24 })
+        .is_some_and(|ev| ev.code() == crate::xhci::COMPLETION_SUCCESS);
+    frame::free(context);
+    if !ok {
+        pages.iter().copied().for_each(frame::free);
+        return Err("the USB controller refused the input's endpoint");
+    }
+    let last = crate::sched::TICKS.load(Ordering::Relaxed);
+    *RECORDER.lock() =
+        Some(Recorder { ctl: k.ctl, slot, dci, ring, pages, alt: a, per_trb, waits: VecDeque::new(), next: 0, last });
+    Ok(rate)
+}
+
+/// Stops the endpoint, sets its interface back to the quiet setting and
+/// lets the controller drop it; the pages go back.
+fn end_recording(c: &mut Controller, k: &mut Kept) {
+    let old = {
+        let mut g = RECORDER.lock();
+        if g.as_ref().is_some_and(|r| r.ctl == k.ctl && r.slot == k.slot) {
+            g.take()
+        } else {
+            None
+        }
+    };
+    let Some(r) = old else { return };
+    let _ = c.command(Trb { param: 0, status: 0, control: TRB_STOP_ENDPOINT << 10 | r.dci << 16 | r.slot << 24 });
+    let _ = crate::usb::control(c, &mut k.ring0, k.slot, (0x01, 11, 0, r.alt.iface as u16, 0), k.buf);
+    if let Some(input) = zeroed_page() {
+        unsafe {
+            let w = |dword: u64, v: u32| ((input + 4 * dword) as *mut u32).write_volatile(v);
+            w(0, 1 << r.dci);
+            w(1, 1);
+            let slot = (input + c.ctx_size) as *mut u32;
+            slot.write_volatile(k.slot_ctx[0] | 31 << 27);
+            slot.add(1).write_volatile(k.slot_ctx[1]);
+            slot.add(2).write_volatile(k.slot_ctx[2]);
+        }
+        let _ = c.command(Trb { param: input, status: 0, control: TRB_CONFIGURE_ENDPOINT << 10 | k.slot << 24 });
+        frame::free(input);
+    }
+    r.pages.iter().copied().for_each(frame::free);
+}
+
+/// A TRB of the recording is done: its samples go to `soundin`.
+fn recorded(ctl: usize, slot: u32, dci: u32, ev: &Trb) -> bool {
+    let mut g = RECORDER.lock();
+    let Some(r) = g.as_mut().filter(|r| r.ctl == ctl && r.slot == slot && r.dci == dci) else { return false };
+    let Some(at) = r.waits.iter().position(|w| w.0 == ev.param) else { return true };
+    // Intervals the controller skipped have no event of their own.
+    r.waits.drain(..at);
+    let Some((_, page)) = r.waits.pop_front() else { return true };
+    r.last = crate::sched::TICKS.load(Ordering::Relaxed);
+    let got = (r.per_trb as usize).saturating_sub((ev.status & 0xFF_FFFF) as usize);
+    if matches!(ev.code(), crate::xhci::COMPLETION_SUCCESS | COMPLETION_SHORT) {
+        let bytes = unsafe { core::slice::from_raw_parts(r.pages[page] as *const u8, got) };
+        crate::soundin::came(&r.alt, bytes);
+    }
+    true
+}
+
+/// Whether the recording's device went quiet (nothing for a second).
+pub fn record_stalled(now: u64) -> bool {
+    RECORDER.lock().as_ref().is_some_and(|r| now.saturating_sub(r.last) > 100)
+}
+
+/// A frame of `a`'s samples as 16-bit left and right (one channel is both).
+pub fn frame16(a: &Alt, f: &[u8]) -> [i16; 2] {
+    let s = a.subslot as usize;
+    let one = |ch: usize| i16::from_le_bytes([f[(ch + 1) * s - 2], f[(ch + 1) * s - 1]]);
+    [one(0), one((a.channels as usize - 1).min(1))]
+}
+
 /// Step 1389: a board's sound the way the Realtek USB bridges describe it
 /// (two streaming interfaces, one to the back's line out through a feature
 /// unit, one to the front's headphones), as descriptors; each setting must
@@ -891,5 +1295,28 @@ pub fn self_test() -> bool {
     PREF.store(OUT_LINE, Ordering::Relaxed);
     ok &= f.best().is_some_and(|a| a.iface == 1);
     PREF.store(before, Ordering::Relaxed);
-    ok
+    // Recording: a line in (10) and a microphone (11) on one selector
+    // (12), one setting with an IN endpoint; a feedback endpoint is not one.
+    let descs: [&[u8]; 9] = [
+        &[9, 4, 0, 0, 0, 1, 1, 0x20, 0],
+        &[17, 0x24, 2, 10, 3, 6, 0, 9, 2, 3, 0, 0, 0, 0, 0, 0, 0],
+        &[17, 0x24, 2, 11, 1, 2, 0, 9, 2, 3, 0, 0, 0, 0, 0, 0, 0],
+        &[8, 0x24, 5, 12, 2, 10, 11, 0],
+        &[12, 0x24, 3, 13, 1, 1, 0, 12, 9, 0, 0, 0],
+        &[9, 4, 3, 1, 1, 1, 2, 0x20, 0],
+        &[16, 0x24, 1, 13, 0, 1, 1, 0, 0, 0, 2, 3, 0, 0, 0, 0],
+        &[6, 0x24, 2, 1, 3, 24],
+        &[7, 5, 0x83, 5, 0x38, 1, 4],
+    ];
+    let mut f = Found::default();
+    descs.iter().for_each(|d| f.descriptor(d));
+    let ins = f.inputs();
+    ok &= !f.plays()
+        && ins.len() == 2
+        && ins[0].kind == 0x0603
+        && ins[0].pick == Some((12, 1))
+        && ins[1].kind == 0x0201
+        && ins[1].pick == Some((12, 2))
+        && ins[0].alt.ep_in == 0x83;
+    ok && ins.first().is_some_and(|i| frame16(&i.alt, &[9, 1, 2, 9, 3, 4]) == [0x0201, 0x0403])
 }

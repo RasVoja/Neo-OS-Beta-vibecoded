@@ -180,6 +180,8 @@ U poređenju sa FL Studiom, Produkcija je bila jaka u retro i pametnom delu (tre
 
 **Kodirano, prvi deo (runda 91, 31. decembar 2026):** Produkcija je Neo program sa svojim zvukom (`neo-studio.library`), ne LMMS; četiri trake, paterni, pesma do 64 takta, automatizacija jačine, mikser, izvoz WAV, traka i MIDI, uvoz MIDI. Dodaci i audio klipovi čekaju Linux kutiju. Uputstvo: [manual/PRODUCTION.sr.md](manual/PRODUCTION.sr.md).
 
+**Sonic Catcher, prvi deo (runda 92, 31. decembar 2026):** `UHVATI` snima sa mikrofona i linijskog ulaza zvučne karte i sa USB mikrofona, 48 kHz stereo ili 24 kHz mono, 16 bita. Neo sluša samo dok je prozor otvoren ili dok komanda snima. Uputstvo: [manual/CATCHER.sr.md](manual/CATCHER.sr.md).
+
 ## M12: Hi-Fi linija, MP3, vizualizeri i birač fascikli (dodato 30. decembra 2026)
 
 **Novo ime** (vlasnik na kartici, 30. decembar 2026: *„Hi Fi Sound Box + Sonic Catcher"*): program za muziku se sada zove **Hi Fi Sound Box** (`SOUNDBOX`; `GRAMOFON` ostaje kao staro ime), a deo za snimanje, snimanje više traka i mikrofon (889, 1475), biće **Sonic Catcher**. Talas ostaje režim za uređivanje. Stariji delovi ovog fajla još kažu Gramofon.

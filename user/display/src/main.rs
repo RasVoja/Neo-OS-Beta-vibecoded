@@ -4543,6 +4543,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("radio", ("Radio · srpske stanice", "Radio · Serbian stations")),
             // Steps 885, 886, 888.
             MAct::Dos("production", ("Napravi muziku (Produkcija)", "Make music (Production)")),
+            // Step 889.
+            MAct::Dos("catch", ("Snimi zvuk (Sonic Catcher)", "Record sound (Sonic Catcher)")),
             // Steps 867, 871, 872: Gramophone's Edit mode and the synths.
             MAct::Dos("talas", ("Uredi zvuk (Talas)", "Edit sound (Wave)")),
             MAct::Dos("ritam play", ("Ritam 8", "Ritam 8")),
@@ -5195,7 +5197,7 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 7] = ["NeoMusic", "Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci"];
+const SELF_HELP: [&str; 8] = ["Catcher", "NeoMusic", "Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci"];
 
 /// Where a dragged window `ww` wide may go: its title bar stays on the
 /// desk, above the Bar.
@@ -5713,7 +5715,7 @@ fn hub_of(name: &str) -> Option<u64> {
     let has = |w: &str| {
         name.len() >= w.len() && name.as_bytes().windows(w.len()).any(|x| x.eq_ignore_ascii_case(w.as_bytes()))
     };
-    if has("gramof") || has("soundbox") || has("talas") || has("ritam") || has("produkc") {
+    if has("gramof") || has("soundbox") || has("talas") || has("ritam") || has("produkc") || has("catcher") {
         Some(1)
     } else if has("neofilm") {
         Some(4)

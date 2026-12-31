@@ -97,6 +97,7 @@ mod bridges;
 mod bugreport;
 mod calendar;
 mod camera;
+mod catcher;
 mod clip;
 mod comeover;
 mod ctxrun;
@@ -2373,6 +2374,9 @@ const COMMANDS: &[&str] = &[
     "ambient",
     "radio",
     "production",
+    "catch",
+    "catcher",
+    "uhvati",
     "produkcija",
     "zvukigre",
     "night",
@@ -7332,6 +7336,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("production") || is("produkcija") {
         // PRODUCTION [<file>|NEW|DEMO|SET|EXPORT|IMPORT] (steps 885, 886, 888).
         production::command(shell, arg);
+    } else if is("catch") || is("catcher") || is("uhvati") {
+        // CATCH [LIST|FROM|TEST|TO|QUALITY|GAIN|WAIT] (step 889).
+        catcher::command(shell, arg);
     } else if is("radio") {
         // RADIO [LIST|FIND|GENRE|PLAY|ADD] (step 1346).
         radio::command(shell, arg);
@@ -9410,6 +9417,14 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
         }
         return;
     }
+    if ["catch", "catcher", "uhvati"].iter().any(|w| prog.eq_ignore_ascii_case(w)) {
+        if learn {
+            catcher::learn();
+        } else {
+            catcher::manual();
+        }
+        return;
+    }
     if prog.eq_ignore_ascii_case("soundfont") || prog.eq_ignore_ascii_case("zvucnifont") {
         if learn {
             soundedit::learn();
@@ -9431,13 +9446,13 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
             "{}",
             if learn {
                 tr(
-                    "UCI <program>: lekcija. Imaju je: PERO, SOBA, FILM, SOUNDBOX, PRODUKCIJA, ZVUCNIFONT.",
-                    "LEARN <program>: a lesson. Have one: QUILL, ROOM, FILM, SOUNDBOX, PRODUCTION, SOUNDFONT.",
+                    "UCI <program>: lekcija. Imaju je: PERO, SOBA, FILM, SOUNDBOX, PRODUKCIJA, CATCHER, ZVUCNIFONT.",
+                    "LEARN <program>: a lesson. Have one: QUILL, ROOM, FILM, SOUNDBOX, PRODUCTION, CATCHER, SOUNDFONT.",
                 )
             } else {
                 tr(
-                    "PRIRUCNIK <program>: poglavlje. Imaju ga: PERO, SOBA, FILM, SOUNDBOX, PRODUKCIJA, ZVUCNIFONT.",
-                    "MANUAL <program>: the chapter. Have one: QUILL, ROOM, FILM, SOUNDBOX, PRODUCTION, SOUNDFONT.",
+                    "PRIRUCNIK <program>: poglavlje. Imaju ga: PERO, SOBA, FILM, SOUNDBOX, PRODUKCIJA, CATCHER, ZVUCNIFONT.",
+                    "MANUAL <program>: the chapter. Have one: QUILL, ROOM, FILM, SOUNDBOX, PRODUCTION, CATCHER, SOUNDFONT.",
                 )
             }
         );

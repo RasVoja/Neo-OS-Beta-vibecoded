@@ -4413,6 +4413,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 92 of 31 December 2026: Sonic Catcher, recording sound (889, first part)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The window | Programs › Hi Fi Sound Box › *Record sound*: meters, the wave, R records, Space plays | input, quality and gain by keys, waiting for the first sound with half a second before it, a louder copy, Wave and the Sound Box one key away |
+| Without the window | `CATCH TEST 5` says whether the microphone is good | `CATCH LIST, FROM, TEST, TO <name> <s>, QUALITY, GAIN, WAIT`; Neo BASIC passes `CATCH` |
+| The driver | microphones and line inputs of HD Audio and USB | `hardware` call 56 (`HW_SOUND_IN`): the card's own ring of 1.36 s, isochronous IN over USB with selector units, lost frames counted |
+
+- Privacy: only Neo DOS may ask for sound; nothing listens until it does; an unread recording stops in the kernel after three seconds; `PRIVACY ON` refuses it.
+- Tested in QEMU with a known tone into HD Audio: 25 s of 48 kHz stereo in two files with no gap and no lost frame, voice in 24 kHz mono, waiting for sound, the window, a take recorded and played.
+- **Not tested: USB recording (QEMU's USB sound has no input; only the descriptors were checked), a real PC, by ear.** Not yet: several tracks, punch-in, comping, latency compensation.
+- About 110 h (0.69 person-months). Running total about 286.3 person-months, 5.35 % of 5 350.
+
 ## Round 91 of 31 December 2026: Production, make your own music (885, 886, 888, first parts)
 
 | Part | End user | Power user |
