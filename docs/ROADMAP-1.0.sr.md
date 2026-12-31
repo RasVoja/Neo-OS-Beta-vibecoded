@@ -1140,7 +1140,7 @@ Vlasnik je 23. decembra 2026, posle provere u [ADDITIONS-MAPPING.sr.md](ADDITION
 
 | Korak | Šta | Inspirisano | Oko | Stanje |
 | --- | --- | --- | --- | --- |
-| 1038 | **Warblade Neo**, tek kad licenca postoji ([GAMES.sr.md](GAMES.sr.md)) | Warblade (Edgar M. Vigdal, Amiga, 1990-te) | 3 č-m (procena) | čeka licencu, 1.3 |
+| 1038 | ~~Warblade Neo~~ | Warblade (Edgar M. Vigdal, Amiga, 1997) | 0 č-m (njegova 3 č-m se brišu; Sputnik 89 zadržava svojih 2,5 č-m) | **otpada (vlasnik, 31. decembar 2026): bez licence; Sputnik 89 (931) je naša igra u stilu Warblade-a** |
 | 1039 | **Neo Retro i686** za 32-bitne PC-jeve | | nije procenjeno | ideja, verzija nije odlučena |
 
 **Četiri razrešena sudara.** Dva plana su koristila iste brojeve koraka. Strana koja je već kodirana ili se pominje u kodu zadržava broj; druga strana se pomera (vlasnik, 23. decembar 2026). Školsko zvono je bilo navedeno i u 168 do 189 i kao 960; sada je samo 960.
@@ -1928,6 +1928,8 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 31. decembra 2026 (koraci 1600 do 1613, Pero kao mali Word, [QUILL-WORD.sr.md](QUILL-WORD.sr.md), vlasnik izabrao *„Usvoji, ODT kad ima formata”*):** 1.0 raste za **21 č-m** (1600: 2, 1601: 2,5, 1602: 3, 1603: 2, 1604: 1,5, 1605: 2, 1606: 2, 1607: 2, 1608: 1,5, 1609: 1, 1610: 0,5, 1611: 1), 1.1 za **4 č-m** (1612: 2,5, 1613: 1,5). 1579 do 1599 ostaju drugim nitima. Sledeći slobodan korak posle ovog bloka: 1614.
 
+**Dodato 31. decembra 2026 (koraci 1630 do 1635, Arena 22 kao puna 3D vektorska igra sa mišem i tastaturom, [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md) 11.2, vlasnik: *„Dodaj ove korake kao prioritet”*):** 1.0 raste za **6 č-m** (1630: 1,5, 1631: 2, 1632: 1, 1633: 1,5), a 1.2 za **3,5 č-m** (1634: 1,5, 1635: 2, *Moderan* izgled); 1.1 i 1.3 se ne menjaju. Sledeći slobodan korak posle ovog bloka: 1636.
+
 ### Pomoć i uputstva na kraju verzije (pravilo od 23. decembra 2026)
 
 Zaključna runda pomoći za svaku verziju (pravilo na vrhu strane). Brojevi su **procena**, dodatak na korake koji već grade pomoć; od 24. decembra 2026 to su koraci **1330** (1.0), **1331** (1.1), **1332** (1.2) i **1333** (1.3). 1 č-m = 160 sati.
@@ -2261,6 +2263,24 @@ Vlasnik, posle testa S-184: *„Quill je u nivou Notepada, da li će dobiti napr
 | | **Koraci 1600 do 1613** | | | | **25 č-m**: 1.0 = 21; 1.1 = 4 |
 
 Redosled u bloku 2 (*Pero do maksimuma*), posle 1433: 1600 (model), 1601 i 1602 (strana i fontovi; 1602 sa sobom donosi korak 631 ako još nije kodiran), 1603 do 1605, pa 1606 do 1611. Svaki korak ima stavku menija, dugme ili prozor; komande Neo DOS-a i Neo BASIC-a su ista funkcija ispod.
+
+## Prioritet: Arena 22 kao puna 3D vektorska igra, sa mišem i tastaturom (koraci 1630 do 1635, 31. decembar 2026)
+
+Vlasnik je testirao S-184 (31. decembar 2026): *„Arena 22 je daleko od uzora, Trexx Warriora, igra treba da bude droid full 3D vektorska igra a ne izometrijska pucačina“*, pa onda: *„Originalna igra se igrala mišem, ja bih zadržao i miš i tastaturu. Dodaj ove korake kao prioritet u roadmap.“* Za sada samo dokumentacija; plan, slika i puna tabela sa kolonom DOS / GUI / BASIC su u [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md), odeljak 11.2. Brojeve 1579 do 1629 drže druge niti istog dana, pa ovi počinju od 1630.
+
+![Arena 22 u 3D, prikaz plana](img/arena22/arena22-3d-prikaz-sr.png)
+
+| Korak | Šta | Inspirisano | Verzija | Veličina | Stanje |
+| --- | --- | --- | --- | --- | --- |
+| 1630 | **`neo-3dgui.library`, prvi softverski deo** (početak 799, pomeren u 1.0): kamera, puni ravni poligoni osvetljeni suncem, sečenje kod kamere, sortiranje po dubini, okrenute strane se ne crtaju, lopte kao diskovi, nebo i mreža poda; kroz `Paint`, GPU klasa 0 | Trex Warrior (Thalion, Amiga, 1991); Elite (BBC Micro, 1984); Starglider 2 (Argonaut, Amiga, 1988) | 1.0, **prioritet** | 1,5 č-m | planirano |
+| 1631 | **Arena 22 u prvom licu**: pogled iz kabine na Beogradu na vodi 2126, spisak Neprijatelji, radar, TEMP / ŠTIT / BRZINA, droidi *Bumbar*, *Stršljen* (rakete), *Oklopnik*, jastučići Skok / Štit / Šiljci, rušivi 3D predmeti; runde, nadogradnje, odličja, zvuk, SIM i BENCH ostaju | Trex Warrior (Thalion, Amiga i Atari ST, 1991); Battlezone (Atari, arkada, 1980) | 1.0, **prioritet** | 2 č-m | planirano |
+| 1632 | **I miš i tastatura**: pomeranje miša u prozoru (novi događaj, pokazivač ostaje u igri, Esc ga pušta), miš okreće, levo dugme puca, desno drugo oružje; puna tastatura (strelice ili W / S, A / D, Q / E, Space, X; ništa na Z ni Y); Podešavanja › Igre: brzina miša, obrnut, *Samo miš / Samo tastatura / Oba*; `ARENA22 MIS` | Trex Warrior (upravljanje mišem, 1991); Marathon (Bungie, Macintosh, 1994) | 1.0, **prioritet** | 1 č-m | planirano |
+| 1633 | **Prava fizika** (Rapier, Rust, MIT / Apache-2.0): krhotine koje se odbijaju, predmeti koji padaju i guraju se, barijere koje odlete, droidi koje eksplozija odbaci, doskok sa jastučića za skok; samo procesor, stalni korak, isto u oba izgleda; Podešavanja › Igre › *Fizika Jednostavna / Puna* | Rapier (Dimforge, 2020); Havok u Half-Life 2 (Valve, 2004) | 1.0, uz 1631 | 1,5 č-m | planirano |
+| 1634 | **Moderan izgled: teksture**: prekidač *Klasično / Moderno* (Klasično, verno uzoru, ostaje podrazumevano), naše CC0 teksture, prvo softverski, pa na GPU-u | Quake (id Software, 1996); Descent (Parallax, 1995) | 1.2, posle 1255 do 1257 | 1,5 č-m | planirano |
+| 1635 | **Moderan izgled: Vulkan efekti**: senke, Sava koja odražava zalazak, hici koji sijaju, dim, bloom, izmaglica, preko Vulkana na Mesa-i kad postoji GPU drajver (prvo Arc); na GPU klasi 0 i 1 sam se vraća na Klasično | Doom 3 (id Software, 2004); vkQuake (2016) | 1.2, posle 1255 do 1257 i Arc drajvera | 2 č-m | planirano |
+| | **Koraci 1630 do 1635** | | | **8 č-m**: 1.0 = 6 (1630 do 1633); 1.2 = 3,5 (1634, 1635) | |
+
+Redosled: koraci za 1.0 idu prvi među koracima za igre, 1630 pa 1631 sa 1632 i 1633 u jednoj rundi; *Moderan* izgled (1634, 1635, vlasnik: fizika u 1.0, ostalo u 1.2) čeka Vulkan put, uz stavku u REAL-PC-TEST. 803 (1.2) i 971 (1.3) rastu iz 3D igre. Izometrijsko crtanje ostaje u `neo-25dgui.library` za Sobu (798).
 
 ## Inspiracije → koraci
 

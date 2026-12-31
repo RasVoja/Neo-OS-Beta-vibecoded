@@ -41,7 +41,7 @@ These were planned on 27 and 29 November 2026 but never got a version. Proposal:
 | **Potjera** (Pursuit) | Combat racer | 1.3 (last, the largest) | `neo-3dgui.library`, see demo D; pixel-art mode for older PCs | 14 pm (estimate of 29 November 2026) |
 | | **In all** | 1.2: 2 pm, 1.3: 35.5 pm | | **37.5 pm** |
 
-Warblade Neo stays out until its licence exists.
+Warblade Neo is dropped (owner, 31 December 2026); Sputnik 89 is our own Warblade-style game.
 
 ## 3. New full games (indie range)
 

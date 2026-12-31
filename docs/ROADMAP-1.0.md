@@ -1140,7 +1140,7 @@ The owner asked on 23 December 2026, after the check in [ADDITIONS-MAPPING.md](A
 
 | Step | What | Inspired by | About | State |
 | --- | --- | --- | --- | --- |
-| 1038 | **Warblade Neo**, only once the licence exists ([GAMES.md](GAMES.md)) | Warblade (Edgar M. Vigdal, Amiga, 1990s) | 3 pm (estimate) | waits for the licence, 1.3 |
+| 1038 | ~~Warblade Neo~~ | Warblade (Edgar M. Vigdal, Amiga, 1997) | 0 pm (its 3 pm go to nobody; Sputnik 89 keeps its own 2.5 pm) | **dropped (owner, 31 December 2026): no licence; Sputnik 89 (931) is our own Warblade-style game** |
 | 1039 | **Neo Retro i686** for 32-bit PCs | | not estimated | idea, version undecided |
 
 **Four clashes resolved.** Two plans had used the same step numbers. The side already coded or referenced in the code keeps its number; the other side moves (the owner, 23 December 2026). School Bell was also named in 168 to 189 and as 960; it is 960 only.
@@ -1928,6 +1928,8 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 31 December 2026 (steps 1600 to 1613, Quill as a small Word, [QUILL-WORD.md](QUILL-WORD.md), the owner chose *"Usvoji, ODT kad ima formata"*, adopt, ODT when formatted):** 1.0 grows by **21 pm** (1600: 2, 1601: 2.5, 1602: 3, 1603: 2, 1604: 1.5, 1605: 2, 1606: 2, 1607: 2, 1608: 1.5, 1609: 1, 1610: 0.5, 1611: 1), 1.1 by **4 pm** (1612: 2.5, 1613: 1.5). 1579 to 1599 are left for other threads. Next free step after this block: 1614.
 
+**Added on 31 December 2026 (steps 1630 to 1635, Arena 22 as a full 3D vector game with the mouse and the keyboard, [ACHIEVEMENTS.md](ACHIEVEMENTS.md) 11.2, the owner: *"Add these steps as a priority"*):** 1.0 grows by **6 pm** (1630: 1.5, 1631: 2, 1632: 1, 1633: 1.5) and 1.2 by **3.5 pm** (1634: 1.5, 1635: 2, the *Modern* look); 1.1 and 1.3 do not change. Next free step after this block: 1636.
+
 ### Help and manuals at the end of a version (rule of 23 December 2026)
 
 The closing help round for each version (rule at the top of this page). The numbers are **estimates**, added on top of the steps that already build help; since 24 December 2026 they are steps **1330** (1.0), **1331** (1.1), **1332** (1.2) and **1333** (1.3). 1 pm = 160 hours.
@@ -2261,6 +2263,24 @@ The owner, after testing S-184: *"Quill is at the level of Notepad. Will it get 
 | | **Steps 1600 to 1613** | | | | **25 pm**: 1.0 = 21; 1.1 = 4 |
 
 Order inside block 2 (*Quill to the maximum*), after 1433: 1600 (the model), 1601 and 1602 (page and fonts; 1602 brings step 631 with it if it is not coded yet), 1603 to 1605, then 1606 to 1611. Every step has a menu item, a button or a window; the Neo DOS and Neo BASIC commands are the same function underneath.
+
+## Priority: Arena 22 as a full 3D vector game, with the mouse and the keyboard (steps 1630 to 1635, 31 December 2026)
+
+The owner tested S-184 (31 December 2026): *"Arena 22 is far from its model, Trex Warrior; the game should be a droid, full 3D vector game, not an isometric shooter"*, and then: *"The original was played with the mouse, I would keep both the mouse and the keyboard. Add these steps as a priority in the roadmap."* Documentation only today; the plan, the picture and the full table with the DOS / GUI / BASIC column are in [ACHIEVEMENTS.md](ACHIEVEMENTS.md) section 11.2. Numbers 1579 to 1629 are held by other threads of the same day, so these start at 1630.
+
+![Arena 22 in 3D, a picture of the plan](img/arena22/arena22-3d-preview-en.png)
+
+| Step | What | Inspired by | Version | Size | Status |
+| --- | --- | --- | --- | --- | --- |
+| 1630 | **`neo-3dgui.library`, first software part** (the start of 799, moved into 1.0): camera, filled flat polygons lit by the sun, near-plane cutting, depth sort, back faces left out, balls as discs, sky and floor grid; through `Paint`, GPU class 0 | Trex Warrior (Thalion, Amiga, 1991); Elite (BBC Micro, 1984); Starglider 2 (Argonaut, Amiga, 1988) | 1.0, **priority** | 1.5 pm | planned |
+| 1631 | **Arena 22 in the first person**: cockpit view at Belgrade Waterfront in 2126, Enemies list, radar, TEMP / SHIELD / SPEED, droids *Bumblebee*, *Hornet* (missiles), *Ironclad*, pads Jump / Shield / Spikes, 3D destructible objects; rounds, upgrades, awards, sound, SIM and BENCH stay | Trex Warrior (Thalion, Amiga and Atari ST, 1991); Battlezone (Atari, arcade, 1980) | 1.0, **priority** | 2 pm | planned |
+| 1632 | **Both mouse and keyboard**: mouse movement in a window (new event, pointer held while playing, Esc frees it), mouse turns, left button fires, right button the second weapon; full keyboard (arrows or W / S, A / D, Q / E, Space, X; nothing on Z or Y); Prefs › Games: mouse speed, inverted, *Mouse only / Keyboard only / Both*; `ARENA22 MOUSE` | Trex Warrior (mouse control, 1991); Marathon (Bungie, Macintosh, 1994) | 1.0, **priority** | 1 pm | planned |
+| 1633 | **Real physics** (Rapier, Rust, MIT / Apache-2.0): bouncing debris, objects that fall and push, barriers knocked aside, droids thrown by blasts, landing from a Jump pad; CPU only, fixed step, same in both looks; Prefs › Games › *Physics Simple / Full* | Rapier (Dimforge, 2020); Havok in Half-Life 2 (Valve, 2004) | 1.0, with 1631 | 1.5 pm | planned |
+| 1634 | **Modern look: textures**: *Classic / Modern* switch (Classic, faithful to the model, stays the default), our own CC0 textures, software first, then GPU | Quake (id Software, 1996); Descent (Parallax, 1995) | 1.2, after 1255 to 1257 | 1.5 pm | planned |
+| 1635 | **Modern look: Vulkan effects**: shadows, the Sava reflecting the sunset, glowing shots, smoke, bloom, haze, through Vulkan on Mesa when the GPU driver exists (Arc first); back to Classic by itself on GPU class 0 and 1 | Doom 3 (id Software, 2004); vkQuake (2016) | 1.2, after 1255 to 1257 and the Arc driver | 2 pm | planned |
+| | **Steps 1630 to 1635** | | | **8 pm**: 1.0 = 6 (1630 to 1633); 1.2 = 3.5 (1634, 1635) | |
+
+Order: the 1.0 steps come first among the game steps, 1630 and then 1631 with 1632 and 1633 in one round; the *Modern* look (1634, 1635, owner: physics in 1.0, the rest in 1.2) waits for the Vulkan path, with a REAL-PC-TEST item. 803 (1.2) and 971 (1.3) grow from the 3D game. The isometric drawing stays in `neo-25dgui.library` for the Room (798).
 
 ## Inspirations → steps
 
