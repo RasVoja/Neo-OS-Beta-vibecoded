@@ -53,7 +53,7 @@ enum Thing {
 /// Draws the whole frame. Returns how many objects it sorted and drew
 /// (the speed test logs it).
 pub fn draw(g: &Game, p: &mut dyn Paint) -> usize {
-    let cockpit = matches!(g.phase, Phase::Round(_) | Phase::Lost(_) | Phase::Attract);
+    let cockpit = matches!(g.phase, Phase::Round(_) | Phase::Trial(_) | Phase::Lost(_) | Phase::Attract);
     let (at, look, h) = if cockpit {
         let [x, y, z] = g.me.at();
         // The cockpit sways with its steps and shakes when hit.
@@ -79,7 +79,9 @@ pub fn draw(g: &Game, p: &mut dyn Paint) -> usize {
     ground(&eye, p, g);
     let n = things(&eye, p, g);
     if cockpit {
+        aimed(&eye, p, g);
         flashes(p, g);
+        slots(p, g);
         dash(p, g);
     }
     hud(g, p);
@@ -330,14 +332,16 @@ fn things(e: &Eye, p: &mut dyn Paint, g: &Game) -> usize {
             Thing::Bolt(k) => {
                 let b = &g.bolts[k];
                 match b.kind {
-                    Shot::Rocket => {
-                        let s = Solid { at: b.at, half: [34, 10, 10], heading: b.heading, tip: 0, colour: 0xE04030 };
+                    Shot::Rocket | Shot::Homer => {
+                        let c = if b.kind == Shot::Homer { 0x40B0E0 } else { 0xE04030 };
+                        let s = Solid { at: b.at, half: [34, 10, 10], heading: b.heading, tip: 0, colour: c };
                         e.solid(p, &s);
                         let tail = [b.at[0] - b.v[0] * 3, b.at[1] - b.v[1] * 3, b.at[2]];
                         let fire = if g.ticks % 4 < 2 { 0xFFE080 } else { 0xFF9030 };
                         e.ball(p, tail, 16, fire);
                     }
                     Shot::Trap => droids::mine(e, p, b, g.ticks),
+                    Shot::Pellet => e.ball(p, b.at, 9, 0xFFE070),
                     kind => {
                         let tail = [b.at[0] - b.v[0], b.at[1] - b.v[1], b.at[2] - b.v[2]];
                         let c = if kind == Shot::Mine { 0x18E0F0 } else { 0xFF9020 };
@@ -460,6 +464,99 @@ fn draw_prop(e: &Eye, p: &mut dyn Paint, q: &Prop, g: &Game) {
     }
 }
 
+/// The Beam, and the brackets round the droids the rockets have marked.
+fn aimed(e: &Eye, p: &mut dyn Paint, g: &Game) {
+    if let Some(to) = g.arms.light {
+        let (c, s) = (cos(g.heading), sin(g.heading));
+        let [x, y, z] = g.me.at();
+        let from = [x + (c * 70 - s * 34) / ONE, y + (s * 70 + c * 34) / ONE, z + 105];
+        e.line(p, from, to, 14, 0x2080C0);
+        e.line(p, from, to, 8, 0x50E0FF);
+        e.line(p, from, to, 3, WHITE);
+        e.ball(p, to, if g.ticks % 4 < 2 { 24 } else { 15 }, 0xB0F4FF);
+    }
+    for &k in &g.arms.locks[..g.arms.n_locks] {
+        let d = &g.drones[k as usize % DRONES];
+        let [x, y, z] = d.b.at();
+        let Some((x, y, size)) = e.project([x, y, z + d.kind.middle()]) else { continue };
+        let r = ((d.b.r + 30) * size / 256).clamp(12, 90);
+        let part = r / 2;
+        for (sx, sy) in [(-1, -1), (1, -1), (-1, 1), (1, 1)] {
+            let (cx, cy) = (x + sx * r, y + sy * r);
+            bar(p, cx.min(cx - sx * part), cy - 1, cx.max(cx - sx * part), (cy + 1).min(VIEW_H), RED);
+            bar(p, cx - 1, cy.min(cy - sy * part), cx + 1, cy.max(cy - sy * part).min(VIEW_H), RED);
+        }
+    }
+}
+
+/// The five weapons over the cockpit: which one you hold, which you have.
+fn slots(p: &mut dyn Paint, g: &Game) {
+    const SW: i32 = 38;
+    let (x0, y) = (W / 2 - SW * 5 / 2, VIEW_H - 32);
+    for k in 0..arms::ARMS {
+        let x = x0 + k as i32 * SW;
+        let (has, now) = (g.has(k), g.arms.now == k);
+        let edge = if now {
+            AMBER
+        } else if has {
+            0x5A6488
+        } else {
+            0x303848
+        };
+        plate(p, x, y, SW - 2, 28, edge);
+        if now {
+            p.rect(x, y + 26, SW - 2, 2, AMBER);
+        }
+        arm_icon(p, k, x + 12, y + 3, if has { None } else { Some(0x3A4458) });
+        let num = [b'1' + k as u8];
+        p.text(x + 2, y + 1, core::str::from_utf8(&num).unwrap_or(""), 1, if has { 0xD8DCE8 } else { 0x4A5468 });
+        if has && !g.ready(k) {
+            p.rect(x + 3, y + 22, SW - 8, 2, RED);
+        }
+    }
+    if g.arms.said > 0 {
+        let name = g.t(arms::TEXT[g.arms.now][0]);
+        let w = name.chars().count() as i32 * 8;
+        plate(p, (W - w) / 2 - 8, y - 22, w + 16, 20, AMBER);
+        p.text((W - w) / 2, y - 20, name, 1, WHITE);
+    }
+}
+
+/// A weapon's picture, 22 dots; `one`: all of it in one colour.
+fn arm_icon(p: &mut dyn Paint, k: usize, x: i32, y: i32, one: Option<u32>) {
+    let c = |c: u32| one.unwrap_or(c);
+    match k {
+        arms::GUN => {
+            p.rect(x + 1, y + 8, 12, 7, c(0x8A90A0));
+            p.rect(x + 13, y + 10, 8, 3, c(0xD8DCE8));
+            p.rect(x + 4, y + 15, 4, 5, c(0x5A6488));
+        }
+        arms::WAVE => {
+            for (r, col) in [(10, 0x2A6480), (8, PLATE), (7, TEAL), (5, PLATE), (3, WHITE)] {
+                p.disc(x + 11, y + 11, r, if col == PLATE { PLATE } else { c(col) });
+            }
+        }
+        arms::SCATTER => {
+            for d in -2..=2 {
+                p.line(x + 3, y + 11, x + 14, y + 11 + d * 3, 1, c(0x8A6A30));
+                p.disc(x + 18, y + 11 + d * 4, 2, c(0xFFE070));
+            }
+        }
+        arms::ROCKETS => {
+            for d in 0..3 {
+                p.rect(x + 2 + d * 2, y + 4 + d * 6, 12, 3, c(0x40B0E0));
+                p.rect(x + 14 + d * 2, y + 5 + d * 6, 2, 1, c(WHITE));
+                p.rect(x + d * 2, y + 5 + d * 6, 2, 1, c(AMBER));
+            }
+        }
+        _ => {
+            p.rect(x + 1, y + 6, 5, 10, c(0x8A90A0));
+            p.rect(x + 6, y + 9, 15, 5, c(0x2080C0));
+            p.rect(x + 6, y + 10, 15, 3, c(0x90F0FF));
+        }
+    }
+}
+
 /// Over the view: the wave, a hit, the crosshair, the line of the round.
 fn flashes(p: &mut dyn Paint, g: &Game) {
     if g.blast > 0 {
@@ -476,7 +573,7 @@ fn flashes(p: &mut dyn Paint, g: &Game) {
             p.rect(x, y, w, h, c);
         }
     }
-    let c = if g.hot {
+    let c = if !g.ready(g.arms.now) {
         RED
     } else if g.target().is_some() {
         0x60FF60
@@ -490,8 +587,8 @@ fn flashes(p: &mut dyn Paint, g: &Game) {
     if let (Some(n), None) = (g.note, g.hint) {
         let s = g.t(n);
         let x = (W - s.chars().count() as i32 * 8) / 2;
-        p.text(x + 1, 233, s, 1, INK);
-        p.text(x, 232, s, 1, WHITE);
+        p.text(x + 1, 221, s, 1, INK);
+        p.text(x, 220, s, 1, WHITE);
     }
 }
 
@@ -528,15 +625,29 @@ fn dash(p: &mut dyn Paint, g: &Game) {
     // The bars.
     let part = |v: i32, of: i32| (v.max(0) * 100 / of.max(1)).min(100);
     let fast = isqrt(dist2(g.me.v[0], g.me.v[1]) as u32) as i32;
-    let blink = g.hot && g.ticks / 6 % 2 == 0;
+    let now = g.arms.now;
+    let (heat, hot) = if now == arms::BEAM { (g.arms.beam, g.arms.beam_hot) } else { (g.heat, g.hot) };
+    let blink = hot && g.ticks / 6 % 2 == 0;
     let shield = part(g.hp, g.max_hp);
     for (k, (name, v, c)) in [
         (
-            ("TEMP", "TEMP"),
-            part(g.heat, 200),
+            // The heat of the Gun and the Beam, or what is loaded.
+            match now {
+                arms::GUN | arms::BEAM => ("TEMP", "TEMP"),
+                arms::WAVE => ("TALAS", "WAVE"),
+                _ => ("MUNICIJA", "AMMO"),
+            },
+            match now {
+                arms::GUN | arms::BEAM => part(heat, 200),
+                arms::WAVE => 100 - part(g.cool2, boosts::wave_wait(g.level(boosts::WAVE))),
+                arms::SCATTER => part(g.arms.shells, arms::SHELLS),
+                _ => part(g.arms.rockets, arms::RACK),
+            },
             if blink {
                 WHITE
-            } else if g.heat > 130 {
+            } else if !matches!(now, arms::GUN | arms::BEAM) {
+                TEAL
+            } else if heat > 130 {
                 RED
             } else {
                 AMBER
@@ -553,6 +664,13 @@ fn dash(p: &mut dyn Paint, g: &Game) {
         p.text(W - 192, y + 5, g.t(name), 1, 0xD8DCE8);
         p.rect(W - 122, y + 8, 100, 9, 0x20283C);
         p.rect(W - 122, y + 8, v, 9, c);
+        // Shells and rockets one by one.
+        let many = [0, 0, arms::SHELLS, arms::RACK, 0][now];
+        if k == 0 {
+            for i in 1..many {
+                p.rect(W - 123 + i * 100 / many, y + 8, 2, 9, 0x141A2A);
+            }
+        }
     }
     // The plates over the view.
     let n = match g.phase {
@@ -747,6 +865,16 @@ fn hud(g: &Game, p: &mut dyn Paint) {
             }
         }
         Phase::Attract => {}
+        Phase::Trial(_) => {
+            let mut b = [0u8; 64];
+            let mut w = Buf { b: &mut b, n: 0 };
+            w.put(t(("Proba, još ", "Try-out, ")));
+            w.num(g.trial as u64 / HZ as u64 + 1);
+            w.put(t((" s. Esc vraća na nadogradnje.", " s left. Esc goes back to the upgrades.")));
+            let len = w.str().chars().count() as i32 * 8;
+            plate(p, (W - len) / 2 - 10, 5, len + 20, 20, AMBER);
+            p.text((W - len) / 2, 7, w.str(), 1, WHITE);
+        }
     }
     if g.phase == Phase::Attract {
         p.rect(0, 0, W, 22, 0x10182A);
@@ -823,9 +951,22 @@ fn upgrades(g: &Game, p: &mut dyn Paint, n: u8) {
     let mut w = Buf { b: &mut b, n: 0 };
     w.put(t(("Runda ", "Round ")));
     w.num(n as u64);
-    w.put(t((" je tvoja. Izaberi nadogradnju", " is yours. Pick an upgrade")));
-    centre(p, 50, w.str(), 1, 0xB8C4D8);
-    centre(p, 72, t(("Bez žurbe: igra čeka tebe.", "No hurry: the game waits for you.")), 1, WHITE);
+    w.put(t((" je tvoja. Bez žurbe izaberi nadogradnju.", " is yours. No hurry: pick an upgrade.")));
+    centre(p, 48, w.str(), 1, 0xB8C4D8);
+    // The weapons of the next round (step 1640).
+    let mut x = 44;
+    p.text(x, 72, t(("Novo:", "New:")), 1, AMBER);
+    x += 48;
+    for &k in arms::new_after(n) {
+        arm_icon(p, k, x, 69, None);
+        let name = t(arms::TEXT[k][0]);
+        p.text(x + 27, 72, name, 1, WHITE);
+        x += 27 + name.chars().count() as i32 * 8 + 14;
+    }
+    let (bx, by, bw, bh) = boosts::TRY;
+    p.rect(bx, by, bw, bh, 0x3A4A60);
+    p.rect(bx + 1, by + 1, bw - 2, bh - 2, 0x18223A);
+    p.text(bx + 10, by + 4, t(("Probaj 5 s (T)", "Try it, 5 s (T)")), 1, if g.wait == 0 { WHITE } else { DIM });
     for i in 0..g.n_cards {
         let k = g.cards[i] as usize % boosts::BOOSTS;
         let (x, y, cw, ch) = card(g.n_cards, i);

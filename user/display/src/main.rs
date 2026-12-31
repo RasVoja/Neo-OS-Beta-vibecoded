@@ -4991,6 +4991,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("arena22", ("Arena 22: Prvi dan", "Arena 22: Day One")),
             MAct::Dos("trophy list", ("Moja odličja (TROPHY)", "My awards (TROPHY)")),
             MAct::X(&MAct::Dos("arena22 upgrade", ("Arena 22: dvanaest nadogradnji", "Arena 22: the twelve upgrades"))),
+            MAct::X(&MAct::Dos("arena22 droids", ("Arena 22: droidi", "Arena 22: the droids"))),
+            MAct::X(&MAct::Dos("arena22 weapon", ("Arena 22: oružje", "Arena 22: the weapons"))),
             MAct::X(&MAct::Dos("arena22 bench", ("Arena 22: proba brzine (BENCH)", "Arena 22: speed test (BENCH)"))),
             // Step 797: the games' sound.
             MAct::Dos("gamesound test", ("Proba zvuka igara (GAMESOUND)", "Game sound test (GAMESOUND)")),
@@ -6011,6 +6013,96 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             58,
             &["arena22 upgrade one", "arena22 upgrade same", "arena22 upgrade all"],
         ),
+        // Step 1639: how many droids and which.
+        Ctl::Choice(
+            ("Arena 22: koliko droida", "Arena 22: how many droids"),
+            &[("Malo", "Fewer"), ("Obično", "Normal"), ("Mnogo", "More")],
+            65,
+            &["arena22 droids few", "arena22 droids usual", "arena22 droids many"],
+        ),
+        Ctl::Switch(
+            ("Arena 22: dolazi Bumbar", "Arena 22: the Bumblebee comes"),
+            66,
+            "arena22 droids bumblebee on",
+            "arena22 droids bumblebee off",
+        ),
+        Ctl::Switch(
+            ("Arena 22: dolazi Stršljen", "Arena 22: the Hornet comes"),
+            67,
+            "arena22 droids hornet on",
+            "arena22 droids hornet off",
+        ),
+        Ctl::Switch(
+            ("Arena 22: dolazi Oklopnik", "Arena 22: the Ironclad comes"),
+            68,
+            "arena22 droids ironclad on",
+            "arena22 droids ironclad off",
+        ),
+        Ctl::Switch(
+            ("Arena 22: dolazi Osa", "Arena 22: the Wasp comes"),
+            69,
+            "arena22 droids wasp on",
+            "arena22 droids wasp off",
+        ),
+        Ctl::Switch(
+            ("Arena 22: dolazi Kornjača", "Arena 22: the Tortoise comes"),
+            70,
+            "arena22 droids tortoise on",
+            "arena22 droids tortoise off",
+        ),
+        Ctl::Switch(
+            ("Arena 22: dolazi Krtica", "Arena 22: the Mole comes"),
+            71,
+            "arena22 droids mole on",
+            "arena22 droids mole off",
+        ),
+        Ctl::Switch(
+            ("Arena 22: dolazi Pauk", "Arena 22: the Spider comes"),
+            72,
+            "arena22 droids spider on",
+            "arena22 droids spider off",
+        ),
+        // Step 1640: the weapons.
+        Ctl::Drop(
+            ("Arena 22: menjanje oružja", "Arena 22: changing weapons"),
+            &[
+                ("Točkić i brojevi", "Wheel and numbers"),
+                ("Samo točkić", "Wheel only"),
+                ("Samo brojevi", "Numbers only"),
+            ],
+            73,
+            &["arena22 weapon change both", "arena22 weapon change wheel", "arena22 weapon change numbers"],
+        ),
+        Ctl::Choice(
+            ("Arena 22: red točkića", "Arena 22: order of the wheel"),
+            &[("Po broju", "By number"), ("Po dometu", "By reach")],
+            74,
+            &["arena22 weapon order number", "arena22 weapon order reach"],
+        ),
+        Ctl::Drop(
+            ("Arena 22: desni taster", "Arena 22: right button"),
+            &[
+                ("Top", "Gun"),
+                ("Talas", "Wave"),
+                ("Sačmara", "Scatter"),
+                ("Navođene rakete", "Homing rockets"),
+                ("Zrak", "Beam"),
+            ],
+            75,
+            &[
+                "arena22 weapon right gun",
+                "arena22 weapon right wave",
+                "arena22 weapon right scatter",
+                "arena22 weapon right rockets",
+                "arena22 weapon right beam",
+            ],
+        ),
+        Ctl::Switch(
+            ("Arena 22: prazno oružje se zameni", "Arena 22: change an empty weapon"),
+            76,
+            "arena22 weapon swap on",
+            "arena22 weapon swap off",
+        ),
     ],
     &[
         Ctl::Open(("Pristupačnost", "Accessibility"), "access"),
@@ -6202,6 +6294,12 @@ fn prefs_now(id: u8) -> Option<u64> {
         // Steps 1632 and 1633.
         40..=43 => Some(ARENA22.load(Ordering::Relaxed) >> ((id - 40) * 4) & 15),
         58 => Some(ARENA22.load(Ordering::Relaxed) >> 16 & 15),
+        65 => Some(ARENA22.load(Ordering::Relaxed) >> 20 & 15),
+        66..=72 => Some(!(ARENA22.load(Ordering::Relaxed) >> (24 + id - 66)) & 1),
+        73 => Some(ARENA22.load(Ordering::Relaxed) >> 32 & 3),
+        74 => Some(ARENA22.load(Ordering::Relaxed) >> 35 & 1),
+        75 => Some(ARENA22.load(Ordering::Relaxed) >> 36 & 7),
+        76 => Some(ARENA22.load(Ordering::Relaxed) >> 34 & 1),
         59..=62 => Some(GAME_MIX.load(Ordering::Relaxed) >> ((id - 59) * 8) & 0xFF),
         63 => Some(GAME_MIX.load(Ordering::Relaxed) >> 32 & 1),
         64 => Some(GAME_MIX.load(Ordering::Relaxed) >> 40 & 3),

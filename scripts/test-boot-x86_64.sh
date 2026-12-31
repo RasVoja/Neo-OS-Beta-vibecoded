@@ -4744,7 +4744,7 @@ wait $keys || true
 extra=""
 [ "$status" -eq 33 ] || fail "Arena 22 in its window: exit status $status, expected 33"
 expect "^Arena 22: Day One. W A S D drives, the mouse or the arrows turn"
-expect "arena22 0.3 (31.12.2026)"
+expect "arena22 0.4 (31.12.2026)"
 
 # Steps 1630 to 1633: Arena 22 from the cockpit. The options are kept, and
 # in a round the window holds the mouse and the keys: W held drives, the
@@ -4769,7 +4769,7 @@ boot "neo.shell"
 wait $keys || true
 extra=""
 [ "$status" -eq 33 ] || fail "Arena 22 from the cockpit: exit status $status, expected 33"
-expect "^Saved arena22=.mouse fast straight full one. to ENVARC:"
+expect "^Saved arena22=.mouse fast straight full one usual. to ENVARC:"
 expect "^The day: [0-9]* points, [0-9]* droids down, [1-9][0-9]* m driven, [1-9][0-9]* shots."
 expect "^Arena 22: controls mouse only, mouse fast, physics full."
 
@@ -4781,9 +4781,23 @@ input=""
 [ "$status" -eq 33 ] || fail "Arena 22 upgrades: exit status $status, expected 33"
 expect "physics full, upgrades pick from all. The same in Prefs"
 expect "^  Cooling  *The gun cools faster. (100 -> 120 %)"
-expect "^  Loader  *The gun fires faster, and heats faster too. (5.0 -> 6.2 shots a s)"
+expect "^  Loader  *The gun fires faster, shells and rockets load faster. (5.0 -> 6.2 shots a s)"
 expect "^Now: pick from all. ARENA22 UPGRADE ONE | SAME | ALL"
 expect "PHYSICS SIMPLE|FULL | UPGRADE ONE|SAME|ALL"
+
+# Steps 1639 and 1640: which droids come, and the five weapons.
+fresh_disk
+input='arena22 droids few\rarena22 droids mole off\rarena22 oruzje change wheel\rarena22 weapon right beam\rarena22 weapon right hammer\rgetenv arena22\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Arena 22 droids and weapons: exit status $status, expected 33"
+expect "^The droids of Arena 22, how many: few."
+expect "^  .x. Tortoise   Its shield is in front. Hit it from behind."
+expect "^  . . Mole       Where the floor cracks, it comes up. Move."
+expect "^  4 Homing rockets   Hold, then let go: up to three marks."
+expect "^Changed by: wheel only, order by number. Right button: Beam. An empty one gives way by itself: yes"
+expect "DROIDS .FEW|USUAL|MANY|name ON|OFF"
+expect "one few wheel right:beam droids:bhiwts"
 
 # Steps 796 and 797: the 2.5D library under Arena 22 and its sound.
 # GAMESOUND keeps where the games' sound goes and how loud; its TEST

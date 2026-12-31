@@ -182,9 +182,24 @@ fn a_whole_day_and_its_awards() {
     assert!(!ids.contains(&"a22.most"), "not on the hard level");
     // Every kind of moment was heard (`neo-3dsound`, step 797).
     let heard = HEARD.with(|h| h.borrow().clone());
-    for want in
-        [Sfx::Zap, Sfx::Boom, Sfx::Win, Sfx::Award, Sfx::Bee, Sfx::BeeDown, Sfx::RotorDown, Sfx::TracksDown, Sfx::Clang, Sfx::SwarmDown, Sfx::ShellDown, Sfx::DigDown, Sfx::SkitterDown, Sfx::Plink, Sfx::Rumble, Sfx::Drop]
-    {
+    for want in [
+        Sfx::Zap,
+        Sfx::Boom,
+        Sfx::Win,
+        Sfx::Award,
+        Sfx::Bee,
+        Sfx::BeeDown,
+        Sfx::RotorDown,
+        Sfx::TracksDown,
+        Sfx::Clang,
+        Sfx::SwarmDown,
+        Sfx::ShellDown,
+        Sfx::DigDown,
+        Sfx::SkitterDown,
+        Sfx::Plink,
+        Sfx::Rumble,
+        Sfx::Drop,
+    ] {
         assert!(heard.contains(&want), "{want:?} not in {heard:?}");
     }
     assert!(!ids.contains(&"a22.daljinski"), "no game pad");
@@ -266,16 +281,14 @@ fn alone(kind: Foe, x: i32, y: i32) -> Game {
     let mut g = Game::new(5, false);
     g.key(Key::Enter);
     g.start_round(3);
-    g.amount = 1;
-    let mut one = None;
-    for d in g.drones.iter_mut() {
-        if d.kind == kind && d.alive && one.is_none() {
-            one = Some(*d);
-        }
-        d.alive = false;
+    g.drones = [Drone::default(); DRONES];
+    let (r, tall, mass, hp) = kind.body();
+    let b = Body::new(x, y, r, tall, mass);
+    let mut d = Drone { kind, b, hp, heading: 1024, alive: true, ..Drone::default() };
+    if kind == Foe::Mole {
+        (d.deep, d.plan) = (foes::UNDER, -1);
     }
-    let mut d = one.unwrap();
-    d.b = Body::new(x, y, d.b.r, d.b.tall, d.b.mass);
+    d.plan = if kind == Foe::Wasp { 100 } else { d.plan };
     d.reload = 10_000;
     d.b.lift(kind.hover());
     g.drones[0] = d;
@@ -319,6 +332,7 @@ fn the_gun_helps_heats_and_stops() {
     assert!(!g.drones[0].alive && g.score >= 250, "{:?}", g.drones[0]);
     // Fired without a stop, it gets too hot, and works again later.
     let mut g = alone(Foe::Ironclad, 2 * T, 2 * T);
+    g.arms.swap = false;
     let fire = Input { fire: true, ..Input::default() };
     let mut t = 0;
     while !g.hot {
@@ -744,7 +758,170 @@ fn balance() {
         }
         for k in 0..3 {
             let n = won[k].max(1);
-            println!("hard {hard} round {}: won {} of 60, {} s, {} shield left", k + 1, won[k], time[k] / n as u32, left[k] / n);
+            println!(
+                "hard {hard} round {}: won {} of 60, {} s, {} shield left",
+                k + 1,
+                won[k],
+                time[k] / n as u32,
+                left[k] / n
+            );
         }
     }
+}
+
+/// `alone`, and no objects in the way.
+fn open_square(kind: Foe, x: i32, y: i32) -> Game {
+    let mut g = alone(kind, x, y);
+    g.props.iter_mut().for_each(|p| p.hp = 0);
+    g
+}
+
+#[test]
+fn a_new_weapon_each_round_and_the_wheel() {
+    use arms::*;
+    let mut g = Game::new(5, false);
+    g.key(Key::Enter);
+    assert_eq!((0..ARMS).filter(|&k| g.has(k)).collect::<Vec<_>>(), [GUN]);
+    g.wheel(1);
+    g.key(Key::Num(3));
+    assert_eq!(g.arms.now, GUN, "nothing else yet");
+    g.start_round(2);
+    g.key(Key::Num(3));
+    assert_eq!(g.arms.now, SCATTER);
+    g.start_round(3);
+    assert_eq!(g.arms.now, SCATTER, "it stays in your hand");
+    g.wheel(1);
+    assert_eq!(g.arms.now, ROCKETS);
+    g.wheel(-1);
+    g.wheel(-1);
+    assert_eq!(g.arms.now, GUN, "past the wave you do not have");
+    g.second = true;
+    g.wheel(1);
+    assert_eq!(g.arms.now, WAVE);
+    // Near to far: the Scatter is next to the wave.
+    g.arms.order = 1;
+    g.wheel(1);
+    assert_eq!(g.arms.now, SCATTER);
+    // Only the wheel, only the keys.
+    g.arms.by = 1;
+    g.key(Key::Num(5));
+    assert_eq!(g.arms.now, SCATTER);
+    g.arms.by = 2;
+    g.wheel(1);
+    assert_eq!(g.arms.now, SCATTER);
+}
+
+#[test]
+fn the_scatter_fells_wasps_and_loads() {
+    let mut g = open_square(Foe::Wasp, 14 * T, 15 * T);
+    g.arms.swap = false;
+    g.arm(arms::SCATTER);
+    g.step(Input { fire: true, ..Input::default() });
+    assert_eq!(g.bolts.iter().filter(|b| b.life > 0).count(), 5);
+    for _ in 0..12 {
+        g.step(Input::default());
+    }
+    assert!(!g.drones[0].alive);
+    let mut g = open_square(Foe::Ironclad, 2 * T, 2 * T);
+    g.arms.swap = false;
+    g.arm(arms::SCATTER);
+    for _ in 0..200 {
+        g.step(Input { fire: true, ..Input::default() });
+    }
+    assert_eq!(g.arms.shells, 0);
+    for _ in 0..320 {
+        g.step(Input::default());
+    }
+    assert_eq!(g.arms.shells, arms::SHELLS);
+    // Empty, it gives way by itself.
+    g.arms.shells = 0;
+    g.arms.swap = true;
+    g.step(Input { fire: true, ..Input::default() });
+    assert_eq!(g.arms.now, arms::GUN);
+}
+
+#[test]
+fn rockets_mark_and_go_round_the_shield() {
+    let mut g = open_square(Foe::Tortoise, 14 * T, 11 * T);
+    g.arm(arms::ROCKETS);
+    let hold = Input { fire: true, ..Input::default() };
+    for _ in 0..30 {
+        g.step(hold);
+    }
+    assert_eq!((g.arms.n_locks, g.arms.rockets), (1, 3));
+    g.step(Input::default());
+    assert_eq!((g.arms.n_locks, g.arms.rockets), (0, 2));
+    let whole = g.drones[0].hp;
+    for _ in 0..60 {
+        g.hp = 9;
+        g.step(Input::default());
+    }
+    assert_eq!(g.drones[0].hp, whole - 2, "its shield was towards you");
+    // One off to the side, under its way: it turns after the mark.
+    let mut g = open_square(Foe::Ironclad, 17 * T, 9 * T);
+    g.arm(arms::ROCKETS);
+    for _ in 0..30 {
+        g.step(hold);
+    }
+    let whole = g.drones[0].hp;
+    for _ in 0..90 {
+        g.step(Input::default());
+    }
+    assert_eq!(g.drones[0].hp, whole - 2);
+}
+
+#[test]
+fn the_beam_goes_through_glass_and_gets_hot() {
+    let mut g = open_square(Foe::Ironclad, 14 * T, 9 * T);
+    let glass = g.props.iter().position(|p| p.kind == PropKind::Glass).unwrap();
+    g.props[glass].hp = 1;
+    g.props[glass].b = Body::new(14 * T, 13 * T, 100, 230, 40);
+    g.arms.swap = false;
+    g.arm(arms::BEAM);
+    g.drones[0].hp = 99;
+    let whole = g.drones[0].hp;
+    let hold = Input { fire: true, ..Input::default() };
+    for _ in 0..20 {
+        g.step(hold);
+    }
+    assert!(g.drones[0].hp < whole && g.props[glass].hp == 1 && g.arms.light.is_some());
+    let mut t = 20;
+    while !g.arms.beam_hot && t < 500 {
+        g.step(hold);
+        t += 1;
+    }
+    assert!((50..90).contains(&t), "{t}");
+    g.step(hold);
+    assert!(g.arms.light.is_none());
+}
+
+#[test]
+fn a_try_out_changes_nothing() {
+    let mut g = at_upgrades(0);
+    g.wait = 0;
+    let before = (g.score, g.stats.shots, g.hp, g.awards, g.pick, g.cards);
+    let whole = g.props.iter().filter(|p| p.hp > 0).count();
+    g.key(Key::Try);
+    assert_eq!((g.phase, g.arms.now), (Phase::Trial(1), arms::SCATTER));
+    let mut t = 0;
+    while g.phase == Phase::Trial(1) && t < 1000 {
+        g.step(Input { fire: true, ..Input::default() });
+        t += 1;
+    }
+    assert_eq!(t, arms::TRIAL);
+    assert_eq!(g.phase, Phase::Upgrade(1));
+    assert_eq!((g.score, g.stats.shots, g.hp, g.awards, g.pick, g.cards), before);
+    assert_eq!(g.props.iter().filter(|p| p.hp > 0).count(), whole);
+    assert_eq!((g.arms.now, g.arms.have), (arms::GUN, 1));
+    // After round 2 there are two to try, one after the other; Esc ends.
+    g.phase = Phase::Upgrade(2);
+    let mut seen = vec![];
+    for _ in 0..2 {
+        g.wait = 0;
+        g.click(boosts::TRY.0 + 5, boosts::TRY.1 + 5);
+        seen.push(g.arms.now);
+        assert!(g.key(Key::Esc));
+    }
+    seen.sort();
+    assert_eq!(seen, [arms::ROCKETS, arms::BEAM]);
 }

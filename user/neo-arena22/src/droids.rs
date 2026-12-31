@@ -100,7 +100,8 @@ pub(super) fn draw(e: &Eye, p: &mut dyn Paint, d: &Drone, ticks: u64) {
             }
         }
         Foe::Tortoise => {
-            let low = Solid { at: [x, y, z + 34], half: [104, 88, 22], heading: d.heading, tip: 0, colour: lit(c, 150) };
+            let low =
+                Solid { at: [x, y, z + 34], half: [104, 88, 22], heading: d.heading, tip: 0, colour: lit(c, 150) };
             let shield = Solid { at: off(122, 0, 8), half: [7, 112, 84], colour: 0x88C8E0, ..low };
             let front = |p: &mut dyn Paint| {
                 e.solid(p, &shield);
@@ -220,11 +221,8 @@ fn earth(e: &Eye, p: &mut dyn Paint, d: &Drone, ticks: u64) {
         let a = d.heading + 2048;
         let far = if d.reload > 0 { 0 } else { k * 46 };
         let side = [0, 24, -22, 16, -10][k as usize] * if d.reload > 0 { 3 } else { 1 };
-        let at = [
-            x + (cos(a) * far - sin(a) * side) / ONE,
-            y + (sin(a) * far + cos(a) * side) / ONE,
-            14 - k * 2 + shake(k),
-        ];
+        let at =
+            [x + (cos(a) * far - sin(a) * side) / ONE, y + (sin(a) * far + cos(a) * side) / ONE, 14 - k * 2 + shake(k)];
         let half = [44 - k * 5, 36 - k * 4, 16 - k * 2];
         e.solid(p, &Solid { at, half, heading: k * 500 + d.heading, tip: 90, colour: EARTH });
     }

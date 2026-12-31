@@ -28,12 +28,14 @@
 
 #![cfg_attr(not(test), no_std)]
 
+pub mod arms;
 pub mod boosts;
 pub mod foes;
 mod options;
 pub mod phys;
 mod view;
 
+pub use arms::Arms;
 pub use foes::{Drone, Foe, FOES};
 pub use neo_3dgui::Paint;
 use neo_3dgui::{cos, heading, isqrt, sin, turn_to, ONE};
@@ -43,7 +45,7 @@ pub use options::Options;
 use phys::{meet, Body, FINE, FIXED};
 pub use view::{draw, PenOf};
 
-pub const VERSION: &str = "0.2";
+pub const VERSION: &str = "0.3";
 
 /// The window's inside.
 pub const W: i32 = 640;
@@ -226,6 +228,10 @@ pub enum Shot {
     Rocket,
     /// A Spider's mine: lies on the floor, and can be shot.
     Trap,
+    /// One of the Scatter's five.
+    Pellet,
+    /// Your own rocket: turns after its mark.
+    Homer,
 }
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -237,6 +243,8 @@ pub struct Bolt {
     /// Ticks left; 0 is a free slot.
     pub life: i32,
     pub kind: Shot,
+    /// Your rocket's droid.
+    pub mark: u8,
 }
 
 /// A piece of something broken, or smoke.
@@ -303,6 +311,8 @@ pub enum Phase {
     Lost(u8),
     /// Pick an upgrade after this round.
     Upgrade(u8),
+    /// Trying the new weapon, then back to the upgrades.
+    Trial(u8),
     /// The story card at the end of the day.
     Story,
     /// The awards of the day.
@@ -327,6 +337,8 @@ pub enum Key {
     Level,
     /// Other upgrade cards, once a day (step 1644).
     Again,
+    /// Five seconds with the new weapon (step 1640).
+    Try,
     Num(u8),
 }
 
@@ -342,6 +354,8 @@ pub struct Input {
     pub up: i32,
     pub fire: bool,
     pub fire2: bool,
+    /// 1 to 5: this weapon from now on.
+    pub arm: u8,
 }
 
 /// What one game day counted, for the awards.
@@ -420,6 +434,8 @@ pub struct Game {
     pub card_ticks: i32,
     /// Ticks left of trying a new weapon (step 1640).
     pub trial: i32,
+    pub arms: Arms,
+    kept: arms::Kept,
     built: u16,
     mend: i32,
     /// Ticks until each pad works again.
@@ -495,6 +511,8 @@ impl Game {
             card: Foe::Bumblebee,
             card_ticks: 0,
             trial: 0,
+            arms: Arms::NEW,
+            kept: arms::Kept::NONE,
             built: 0,
             mend: 0,
             pads: [0; PADS.len()],
@@ -550,6 +568,8 @@ impl Game {
         self.hp = self.max_hp;
         self.speed = self.robot.speed();
         self.second = false;
+        self.arms.now = arms::GUN;
+        self.arms.round(1);
         self.boosts = [0; boosts::BOOSTS];
         self.built = 0;
         self.redrawn = false;
@@ -591,12 +611,15 @@ impl Game {
         self.pads = [0; PADS.len()];
         self.stats.hit_this_round = false;
         self.send(n);
+        self.arms.round(n);
         let r = (n - 1) as usize;
         self.stats.tries[r] = self.stats.tries[r].saturating_add(1);
         self.phase = Phase::Round(n);
         self.say(match n {
             1 => ("Bumbari i roj Osa dolaze.", "Bumblebees and a swarm of Wasps are coming."),
-            2 => ("Stršljeni, Kornjača i Krtica. Pazi i ispod sebe.", "Hornets, a Tortoise and a Mole. Mind the floor."),
+            2 => {
+                ("Stršljeni, Kornjača i Krtica. Pazi i ispod sebe.", "Hornets, a Tortoise and a Mole. Mind the floor.")
+            }
             _ => ("Oklopnici na trgu, Pauci na zidovima.", "Ironclads on the square, Spiders on the walls."),
         });
     }
@@ -708,17 +731,23 @@ impl Game {
                 Key::Enter | Key::Fire => self.paused = false,
                 _ => {}
             },
-            Phase::Round(_) => {
-                if k == Key::Esc {
-                    self.paused = true;
-                }
-            }
+            Phase::Round(_) => match k {
+                Key::Esc => self.paused = true,
+                Key::Num(n) if self.arms.by != 1 => self.arm((n as usize).wrapping_sub(1)),
+                _ => {}
+            },
             Phase::Lost(n) => match k {
                 Key::Esc => return false,
                 Key::Enter | Key::Fire => self.start_round(n),
                 _ => {}
             },
+            Phase::Trial(n) => {
+                if matches!(k, Key::Esc | Key::Enter | Key::Try) {
+                    self.end_trial(n);
+                }
+            }
             Phase::Upgrade(n) => match k {
+                Key::Try => self.try_arm(n),
                 // A key marks, only Enter takes: whoever still holds the
                 // fire key has taken nothing.
                 Key::Left | Key::Right | Key::Up | Key::Down => {
@@ -764,6 +793,8 @@ impl Game {
                 if self.wait > 0 {
                 } else if boosts::inside(boosts::NEXT, x, y) {
                     self.take(n);
+                } else if boosts::inside(boosts::TRY, x, y) {
+                    self.try_arm(n);
                 } else if boosts::inside(boosts::AGAIN, x, y) {
                     self.draw_again();
                 } else if let Some(i) = (0..self.n_cards).find(|&i| boosts::inside(boosts::card(self.n_cards, i), x, y))
@@ -785,6 +816,7 @@ impl Game {
                 }
             }
             Phase::Round(_) if !self.paused => {}
+            Phase::Trial(_) => {}
             _ => {
                 self.key(Key::Enter);
             }
@@ -838,6 +870,25 @@ impl Game {
         let n = match self.phase {
             Phase::Round(n) => n,
             Phase::Attract => 0,
+            Phase::Trial(n) => {
+                self.move_robot(input);
+                self.fire(input);
+                for d in self.drones.iter_mut().filter(|d| d.alive) {
+                    d.b.go(FIELD, 6);
+                    d.b.rub(12);
+                    if d.kind == Foe::Wasp {
+                        d.hold(d.kind.hover());
+                    }
+                }
+                self.move_props();
+                self.touch();
+                self.move_bolts();
+                self.trial -= 1;
+                if self.trial <= 0 {
+                    self.end_trial(n);
+                }
+                return;
+            }
             _ => return,
         };
         let input = if self.autopilot { self.auto_input() } else { input };
@@ -920,6 +971,16 @@ impl Game {
         // Always the same way round a Tortoise, to its side.
         let round = if d.kind == Foe::Tortoise { 400 } else { 60 };
         let aside = if self.ticks / round % 2 == 0 { 1 } else { -1 };
+        let has = |k: usize| self.ready(k);
+        // What fits: a swarm, a shield, a wall far off, a tank.
+        let arm = match d.kind {
+            Foe::Tortoise | Foe::Ironclad if has(arms::ROCKETS) => arms::ROCKETS,
+            Foe::Wasp if has(arms::SCATTER) && far < (4 * T).pow(2) => arms::SCATTER,
+            Foe::Spider | Foe::Ironclad if has(arms::BEAM) => arms::BEAM,
+            _ if self.hot && has(arms::SCATTER) => arms::SCATTER,
+            _ => arms::GUN,
+        };
+        let marking = arm == arms::ROCKETS && self.arms.n_locks > 0;
         let slow = self.me.v[0].abs() + self.me.v[1].abs() < 40;
         Input {
             ahead: if far > (6 * T).pow(2) {
@@ -931,7 +992,8 @@ impl Game {
             },
             side: if slow || far < (8 * T).pow(2) { aside } else { 0 },
             look: off.clamp(-50, 50),
-            fire: off.abs() < 100 && far < (12 * T).pow(2) && self.heat < 160,
+            fire: off.abs() < 100 && far < (12 * T).pow(2) && (arm != arms::GUN || self.heat < 160) && !marking,
+            arm: arm as u8 + 1,
             fire2: self.second && far < (2 * T).pow(2),
             ..Input::default()
         }
@@ -985,7 +1047,7 @@ impl Game {
             .min_by_key(|&k| near(&self.drones[k]))
     }
 
-    fn fire(&mut self, i: Input) {
+    fn gun(&mut self, held: bool) {
         // The cooling: a fifth more for each.
         let more = if self.ticks % 5 == 0 { self.level(boosts::COOLING) } else { 0 };
         self.heat = (self.heat - 1 - more).max(0);
@@ -994,10 +1056,10 @@ impl Game {
             self.hot = false;
             self.sound(Sfx::Ready, me[0], me[1]);
         }
-        if i.fire && self.hot && self.ticks % 20 == 0 {
+        if held && self.hot && self.ticks % 20 == 0 {
             self.sound(Sfx::Click, me[0], me[1]);
         }
-        if i.fire && self.cool == 0 && !self.hot {
+        if held && self.cool == 0 && !self.hot {
             self.cool = boosts::gun_wait(self.level(boosts::LOADER));
             self.heat += 19;
             if self.heat >= 200 {
@@ -1006,59 +1068,50 @@ impl Game {
                 self.sound(Sfx::Steam, me[0], me[1]);
                 self.say(("Top je pregrejan. Sačekaj da se ohladi.", "The gun is too hot. Wait for it to cool."));
             }
-            const FAST: i32 = 96;
-            let (c, s) = (cos(self.heading), sin(self.heading));
-            let from = [me[0] + c * 60 / ONE, me[1] + s * 60 / ONE, me[2] + GUN_Z];
-            // Where you look, or at the droid by the crosshair.
-            let to = match self.target() {
-                Some(k) => {
-                    let d = &self.drones[k];
-                    let far = isqrt(dist2(d.b.x() - from[0], d.b.y() - from[1]) as u32) as i32;
-                    // Where it will be when the shot is there.
-                    let on = |v: i32| v * (far / FAST) >> FINE;
-                    [
-                        d.b.x() + on(d.b.v[0]) - from[0],
-                        d.b.y() + on(d.b.v[1]) - from[1],
-                        d.b.z() + d.kind.middle() - from[2],
-                    ]
-                }
-                None => [c, s, self.pitch * ONE / FOCAL],
-            };
-            self.shoot(from, long(to, FAST), Shot::Mine);
+            let (from, to) = self.aim(96);
+            self.shoot(from, long(to, 96), Shot::Mine);
             self.stats.shots += 1;
             self.sound(Sfx::Zap, me[0], me[1]);
         }
-        if i.fire2 && self.second && self.cool2 == 0 {
-            // The wave: everything near goes down, droids and objects.
-            self.cool2 = boosts::wave_wait(self.level(boosts::WAVE));
-            self.blast = 16;
-            self.sound(Sfx::Wave, me[0], me[1]);
-            let reach = (T * 5 / 2).pow(2);
-            for k in 0..DRONES {
-                let d = self.drones[k];
-                if d.here() && dist2(d.b.x() - me[0], d.b.y() - me[1]) < reach {
-                    self.hit_drone(k, 2);
-                }
-            }
-            for k in 0..self.props.len() {
-                let p = self.props[k];
-                if p.hp > 0 && dist2(p.b.x() - me[0], p.b.y() - me[1]) < reach {
-                    self.hit_prop(k, 2);
-                }
-            }
-            self.throw_all(me, T * 5 / 2, 2600, false);
-        }
     }
 
-    fn shoot(&mut self, at: [i32; 3], v: [i32; 3], kind: Shot) {
-        if let Some(b) = self.bolts.iter_mut().find(|b| b.life == 0) {
-            let life = match kind {
-                Shot::Rocket => 6,
-                Shot::Trap => 20,
-                _ => 2,
-            } * HZ as i32;
-            *b = Bolt { at, v, heading: heading(v[0], v[1]), life, kind };
+    fn wave(&mut self, held: bool) {
+        if !held || self.cool2 > 0 {
+            return;
         }
+        // Everything near goes down, droids and objects.
+        let me = self.me.at();
+        self.cool2 = boosts::wave_wait(self.level(boosts::WAVE));
+        self.blast = 16;
+        self.sound(Sfx::Wave, me[0], me[1]);
+        let reach = (T * 5 / 2).pow(2);
+        for k in 0..DRONES {
+            let d = self.drones[k];
+            if d.here() && dist2(d.b.x() - me[0], d.b.y() - me[1]) < reach {
+                self.hit_drone(k, 2);
+            }
+        }
+        for k in 0..self.props.len() {
+            let p = self.props[k];
+            if p.hp > 0 && dist2(p.b.x() - me[0], p.b.y() - me[1]) < reach {
+                self.hit_prop(k, 2);
+            }
+        }
+        self.throw_all(me, T * 5 / 2, 2600, false);
+    }
+
+    /// The slot it took, if there was one.
+    fn shoot(&mut self, at: [i32; 3], v: [i32; 3], kind: Shot) -> Option<usize> {
+        let k = self.bolts.iter().position(|b| b.life == 0)?;
+        let life = match kind {
+            Shot::Rocket => 6 * HZ as i32,
+            Shot::Trap => 20 * HZ as i32,
+            Shot::Homer => 4 * HZ as i32,
+            Shot::Pellet => 14,
+            _ => 2 * HZ as i32,
+        };
+        self.bolts[k] = Bolt { at, v, heading: heading(v[0], v[1]), life, kind, mark: 0 };
+        Some(k)
     }
 
     /// Pushed things slide, broken lamps fall over.
@@ -1182,7 +1235,7 @@ impl Game {
     }
 
     fn hurt_robot(&mut self, n: i32) {
-        if self.hurt > 0 {
+        if self.hurt > 0 || self.trial > 0 {
             return;
         }
         self.hp -= n;
@@ -1219,6 +1272,12 @@ impl Game {
                     self.smoke(b.at);
                 }
             }
+            if b.kind == Shot::Homer {
+                self.home(&mut b);
+                if b.life % 2 == 0 {
+                    self.smoke(b.at);
+                }
+            }
             // Fast ones in small steps, so nothing is jumped over.
             let long = b.v[0].abs().max(b.v[1].abs());
             let steps = long / 32 + 1;
@@ -1228,8 +1287,10 @@ impl Game {
                     b.at[i] += part(b.v[i]);
                 }
                 if self.lands(k, &b) {
-                    if b.kind == Shot::Rocket {
-                        self.boom(b.at, T * 3 / 2);
+                    match b.kind {
+                        Shot::Rocket => self.boom(b.at, T * 3 / 2),
+                        Shot::Homer => self.burst_at(b.at),
+                        _ => {}
                     }
                     b.life = 0;
                     break;
@@ -1253,7 +1314,8 @@ impl Game {
         let into = |c: &Body, more: i32| {
             z >= c.z() - more && z <= c.z() + c.tall + more && dist2(c.x() - x, c.y() - y) < (c.r + more).pow(2)
         };
-        if b.kind != Shot::Mine {
+        let mine = matches!(b.kind, Shot::Mine | Shot::Pellet | Shot::Homer);
+        if !mine {
             if into(&self.me, if b.kind == Shot::Rocket { 45 } else { 10 }) {
                 self.hurt_robot(1);
                 if self.full {
@@ -1263,6 +1325,10 @@ impl Game {
             }
         } else {
             if let Some(d) = (0..DRONES).find(|&d| self.drones[d].here() && into(&self.drones[d].b, 14)) {
+                if b.kind == Shot::Homer {
+                    // Its burst does the rest.
+                    return true;
+                }
                 if self.drones[d].shielded(b.v) {
                     self.burst(b.at, 1, 0xA0E0F0);
                     self.sound(Sfx::Plink, x, y);
@@ -1295,7 +1361,7 @@ impl Game {
                 self.props[p].b.throw((b.v[0], b.v[1]), 700, 0);
             }
             // Only your own shots are harder.
-            let more = if b.kind == Shot::Mine { self.level(boosts::DAMAGE) } else { 0 };
+            let more = if mine { self.level(boosts::DAMAGE) } else { 0 };
             self.hit_prop(p, 1 + more);
             return true;
         }

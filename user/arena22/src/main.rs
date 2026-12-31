@@ -21,8 +21,9 @@
 //! - `opts <words>` (steps 1632 and 1633): mouse, keys or both, the
 //!   mouse's speed, the physics (`neo_arena22::Options`); changed while
 //!   playing (K, F), they go back in `arena22.out` and Neo DOS keeps them;
-//! - `builds <n> <n> <n>` (step 1644): the upgrades each robot had the last
-//!   time, a bit each; they go back the same way;
+//! - `builds <n> <n> <n> <n>` (steps 1644 and 1639): the upgrades each robot
+//!   had the last time and the droids you have met, a bit each; they go back
+//!   the same way;
 //! - `moments <font|off> [<volume>]` (step 1468): the sound font of the
 //!   desk, so a round won, lost or begun sounds in its voice, mixed with
 //!   the arena and never louder than it (`neo-sound.library`).
@@ -77,6 +78,8 @@ struct Settings {
     opts: Options,
     /// The last upgrades of each robot (step 1644).
     builds: [u16; 3],
+    /// The droids seen before, a bit each (step 1639).
+    met: u8,
     /// Step 1645: how loud each group is, the Retro sound, sound on screen.
     groups: [u8; 4],
     retro: bool,
@@ -170,6 +173,7 @@ fn settings() -> Settings {
         moments: Sound::QUIET,
         opts: Options::NEW,
         builds: [0; 3],
+        met: 0,
         groups: [100; 4],
         retro: false,
         captions: false,
@@ -184,9 +188,11 @@ fn settings() -> Settings {
             continue;
         }
         if let Some(b) = line.strip_prefix("builds ") {
-            for (to, w) in st.builds.iter_mut().zip(b.split(' ')) {
-                *to = w.parse().unwrap_or(0);
+            let mut w = b.split(' ').map(|w| w.parse::<u16>().unwrap_or(0));
+            for to in &mut st.builds {
+                *to = w.next().unwrap_or(0);
             }
+            st.met = w.next().unwrap_or(0) as u8;
             continue;
         }
         if let Some(m) = line.strip_prefix("mix ") {
@@ -308,6 +314,11 @@ mod code {
     pub const DOWN: usize = 108;
 }
 
+/// A round or a try-out runs: the hands drive.
+fn driving(g: &Game) -> bool {
+    matches!(g.phase, Phase::Round(_) | Phase::Trial(_)) && !g.paused
+}
+
 /// What the hands do.
 struct Hands {
     opts: Options,
@@ -403,6 +414,7 @@ impl Hands {
             b'p' | b'P' => g.key(if g.paused { Key::Enter } else { Key::Esc }),
             b'1'..=b'9' => g.key(Key::Num(b - b'0')),
             b'r' | b'R' => g.key(Key::Again),
+            b't' | b'T' => g.key(Key::Try),
             b'c' | b'C' | b'm' | b'M' | b'k' | b'K' | b'f' | b'F' => {
                 self.change = b.to_ascii_lowercase();
                 true
@@ -413,7 +425,7 @@ impl Hands {
 
     fn way(&mut self, k: usize, key: Key, g: &mut Game) -> bool {
         self.typed[k] = TYPED;
-        if matches!(g.phase, Phase::Round(_)) && !g.paused {
+        if driving(g) {
             // Held keys steer; a typed one says nothing more here.
             return true;
         }
@@ -478,8 +490,9 @@ fn run() -> Result<i64, Error> {
     }
     let (now, hz) = clock();
     let mut g = Game::with(now as u32 ^ 0x2126, st.sr, st.opts.full);
-    g.offer = st.opts.offer;
+    st.opts.give(&mut g);
     g.last = st.builds;
+    g.met = st.met;
     let mut mixer = Mixer::new(st.out, st.volume);
     mixer.groups = st.groups;
     mixer.retro = st.retro;
@@ -516,16 +529,18 @@ fn run() -> Result<i64, Error> {
                     hands.moved = (hands.moved.0 + dx, hands.moved.1 + dy);
                     hands.buttons = buttons;
                 }
+                // Up: the weapon before, down: the next (step 1640).
+                Event::Wheel(n) | Event::WheelLines(n) => g.wheel(-n.signum() as i32),
                 Event::HoldEnded => {
                     // The Win key or another window: the round waits.
-                    if hands.held && matches!(g.phase, Phase::Round(_)) && !g.paused {
+                    if hands.held && driving(&g) {
                         g.key(Key::Esc);
                     }
                     hands.held = false;
                     hands.free();
                 }
                 Event::Click { x, y, buttons } if buttons & 1 != 0 => {
-                    if matches!(g.phase, Phase::Round(_)) && !g.paused {
+                    if driving(&g) {
                         // Not held after all: ask again.
                         hands.held = false;
                     }
@@ -586,7 +601,7 @@ fn run() -> Result<i64, Error> {
         }
         g.step(input);
         // In a running round the window holds the mouse and the keys.
-        let want = matches!(g.phase, Phase::Round(_)) && !g.paused;
+        let want = driving(&g);
         ever |= want;
         if want != hands.held {
             hands.held = want;
@@ -595,8 +610,9 @@ fn run() -> Result<i64, Error> {
             let _ = win.hold(want);
         }
         if g.phase != phase {
+            let tried = matches!(phase, Phase::Trial(_));
             phase = g.phase;
-            if let Some(w) = word_of(phase) {
+            if let Some(w) = word_of(phase).filter(|_| !tried) {
                 moments.play(w);
             }
         }
@@ -612,7 +628,7 @@ fn run() -> Result<i64, Error> {
     }
     // How it went, and what was changed: Neo DOS says the one and keeps
     // the other (ENVARC:arena22).
-    let mut out = [0u8; 240];
+    let mut out = [0u8; 400];
     let mut n = 0;
     let mut put = |s: &str| {
         out[n..n + s.len()].copy_from_slice(s.as_bytes());
@@ -631,19 +647,16 @@ fn run() -> Result<i64, Error> {
         put("typed 1\n");
     }
     if hands.opts != st.opts {
-        put("opts");
-        for w in hands.opts.words() {
-            put(" ");
-            put(w);
-        }
+        put("opts ");
+        hands.opts.line(&mut put);
         put("\n");
     }
     if g.captions != st.captions {
         put(if g.captions { "captions on\n" } else { "captions off\n" });
     }
-    if g.builds() != st.builds {
+    if g.builds() != st.builds || g.met != st.met {
         put("builds");
-        for b in g.builds() {
+        for b in g.builds().into_iter().chain([g.met as u16]) {
             put(" ");
             put(fmt(b as u64, &mut [0u8; 20]));
         }
@@ -654,7 +667,7 @@ fn run() -> Result<i64, Error> {
     Ok(g.awards as i64 | if g.stats.day_done { 1 << 16 } else { 0 })
 }
 
-neo_rt::version!("arena22 0.3 (31.12.2026)");
+neo_rt::version!("arena22 0.4 (31.12.2026)");
 
 #[no_mangle]
 fn neo_main() -> i64 {

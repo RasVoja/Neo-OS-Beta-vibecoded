@@ -563,8 +563,8 @@ pub const PAGES: [Page; 34] = [
             ("Esc pauzira i vraća pokazivač; Esc još jednom izlazi.", "Esc pauses and gives the pointer back; Esc again leaves."),
         ],
         keys_help: (
-            "K upravljanje, F fizika, H savet, M zvuk. Posle runde igra čeka: strelice ili klik označe, Enter uzima, R izvlači ponovo. ARENA22 OPTIONS pokazuje kako je podešeno.",
-            "K controls, F physics, H a hint, M sound. After a round the game waits: arrows or a click mark, Enter takes, R draws again. ARENA22 OPTIONS says how it is set.",
+            "Točkić ili 1 do 5 menja oružje; rakete: drži pa pusti. K upravljanje, F fizika, H savet, M zvuk. Posle runde: strelice ili klik označe, Enter uzima, R izvlači ponovo, T proba novo oružje. ARENA22 OPTIONS pokazuje kako je podešeno.",
+            "The wheel or 1 to 5 changes the weapon; rockets: hold, then let go. K controls, F physics, H a hint, M sound. After a round: arrows or a click mark, Enter takes, R draws again, T tries the new weapon. ARENA22 OPTIONS says how it is set.",
         ),
     },
     Page {

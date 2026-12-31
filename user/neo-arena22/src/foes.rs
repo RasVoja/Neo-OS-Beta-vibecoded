@@ -68,7 +68,9 @@ impl Foe {
             Foe::Wasp => ("Dolazi u roju. Jedan pogodak je dosta.", "It comes in a swarm. One hit is enough."),
             Foe::Tortoise => ("Štit joj je napred. Gađaj je otpozadi.", "Its shield is in front. Hit it from behind."),
             Foe::Mole => ("Gde pod puca, tu izlazi. Skloni se.", "Where the floor cracks, it comes up. Move."),
-            Foe::Spider => ("Hoda po zidu i baca mine. Pucaj i u mine.", "It walks on walls and throws mines. Shoot them."),
+            Foe::Spider => {
+                ("Hoda po zidu i baca mine. Pucaj i u mine.", "It walks on walls and throws mines. Shoot them.")
+            }
         }
     }
 
@@ -305,7 +307,7 @@ impl Game {
                     _ => (110, 70, Shot::Droid, 44, Sfx::Cannon),
                 };
                 d.reload = if self.hard { hard } else { wait };
-                self.shoot(from, long(at, fast), shot);
+                let _ = self.shoot(from, long(at, fast), shot);
                 self.sound(s, from[0], from[1]);
             }
         }
@@ -379,8 +381,7 @@ impl Game {
         if up {
             // Along the wall, and back before the corner and away from you.
             let (x, y) = (d.b.x(), d.b.y());
-            let (along, end, you) =
-                if wall[0] != 0 { (y, ROWS * T, me[1]) } else { (x, COLS * T, me[0]) };
+            let (along, end, you) = if wall[0] != 0 { (y, ROWS * T, me[1]) } else { (x, COLS * T, me[0]) };
             if along < 3 * T {
                 d.plan = 1;
             } else if along > end - 3 * T / 2 {
@@ -412,7 +413,7 @@ impl Game {
             let part = (far - T * 5 / 4).clamp(T, 6 * T);
             let z = d.b.z() + 40;
             let v = [dx * part / far.max(1) / 40, dy * part / far.max(1) / 40, 20 - z / 40];
-            self.shoot([d.b.x() + wall[0] * 40, d.b.y() + wall[1] * 40, z], v, Shot::Trap);
+            let _ = self.shoot([d.b.x() + wall[0] * 40, d.b.y() + wall[1] * 40, z], v, Shot::Trap);
             self.sound(Sfx::Drop, d.b.x(), d.b.y());
         }
         self.drones[k] = d;
@@ -476,7 +477,7 @@ impl Drone {
         }
     }
     /// Towards the height `z`, against its weight.
-    fn hold(&mut self, z: i32) {
+    pub(crate) fn hold(&mut self, z: i32) {
         self.b.v[2] += ((z - self.b.z()) / 2).clamp(-20, 20) + 10 - self.b.v[2] / 6;
     }
     /// The nearest wall it can walk on: which way it looks into the arena

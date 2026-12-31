@@ -125,6 +125,18 @@ sounds! {
     Clang "clang" 240 Droids "pogodak u oklop" "armour hit";
     /// The wave leaves you.
     Wave "wave" 520 Weapons "talas" "wave";
+    /// The Scatter: five pellets at once.
+    Scatter "scatter" 260 Weapons "sačmara" "scatter";
+    /// A shell or a rocket is loaded.
+    Shells "shells" 110 Weapons "punjenje" "loaded";
+    /// The rockets have a mark.
+    Mark "mark" 90 Weapons "meta uhvaćena" "marked";
+    /// Your rockets leave.
+    Away "away" 460 Weapons "tvoje rakete" "your rockets";
+    /// The Beam: a bright hum, again and again while it shines.
+    Ray "ray" 280 Weapons "zrak" "beam";
+    /// Another weapon in your hand.
+    Swap "swap" 120 Weapons "drugo oružje" "other weapon";
     /// The gun is too hot: steam.
     Steam "steam" 460 Weapons "top je vreo" "gun too hot";
     /// The gun is ready again.
@@ -303,6 +315,19 @@ pub(crate) fn sample(s: Sfx, i: usize, o: &mut Osc) -> i32 {
             let plate = ring * (1024 - 3 * t).max(0) / 1024;
             plate * 2 + (o.soft(8) * 4 + tri(o.ph / 6)) * fall2 / 1024 * 3
         }
+        // Step 1640: the new weapons.
+        Sfx::Scatter => (o.soft(44) * 2 + tri(o.go(150 - 90 * t / 1024))) * fall2 / 1024 * 5,
+        Sfx::Shells => {
+            let (k, inside) = part(2);
+            (o.soft(50) + tri(o.go(500 + 260 * k as i32))) * (1024 - 2 * inside).max(0) / 1024 * 4
+        }
+        Sfx::Mark => tri(o.go(if t < 400 { 1320 } else { 1760 })) * fall.min(256) / 256 * 4,
+        Sfx::Away => (o.soft(12 + 36 * t / 1024) * 2 + tri(o.go(180 + 420 * t / 1024))) * fall / 1024 * 4,
+        Sfx::Ray => {
+            let wob = tri(o.go2(31)) * 18 / 1024;
+            (square(o.go(660 + wob)) / 2 + tri(o.ph / 2)) * swell(t) / 1024 * 3
+        }
+        Sfx::Swap => (o.soft(36) + square(o.go(if t < 512 { 260 } else { 390 })) / 2) * fall / 1024 * 5,
         // Step 1639: the four that came later.
         Sfx::Swarm => {
             let wob = tri(o.go2(23)) * 40 / 1024;
@@ -346,7 +371,7 @@ pub(crate) fn sample(s: Sfx, i: usize, o: &mut Osc) -> i32 {
             (o.noise() - o.soft(16)) * (1024 - 6 * inside).max(0) / 1024 * swell(t) / 1024 * 3
         }
         Sfx::SkitterDown => {
-            let (_, inside) = part(6 );
+            let (_, inside) = part(6);
             (o.soft(40) + square(o.go(150 - 80 * t / 1024)) / 3) * (1024 - inside) / 1024 * fall / 1024 * 6
         }
         Sfx::Drop => tri(o.go(620 - 400 * t / 1024)) * fall / 1024 * 5,

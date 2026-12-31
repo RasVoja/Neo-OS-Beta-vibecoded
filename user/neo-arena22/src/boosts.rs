@@ -57,7 +57,7 @@ pub const TEXT: [[Pair; 3]; BOOSTS] = [
     ],
     [
         ("Punjač", "Loader"),
-        ("Top puca brže, ali se i brže greje.", "The gun fires faster, and heats faster too."),
+        ("Top puca brže, sačma i rakete se brže pune.", "The gun fires faster, shells and rockets load faster."),
         ("Punjač i hlađenje idu zajedno.", "The loader and the cooling go together."),
     ],
     [
@@ -98,6 +98,7 @@ pub const FIRST_WAIT: i32 = HZ as i32 / 2;
 /// The places on the screen: x, y, width, height.
 pub type Box4 = (i32, i32, i32, i32);
 pub const NEXT: Box4 = (360, 346, 236, 26);
+pub const TRY: Box4 = (416, 68, 180, 24);
 pub const AGAIN: Box4 = (44, 346, 300, 26);
 
 /// Card `i` of `n`: three large ones, or twelve small.

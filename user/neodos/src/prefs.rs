@@ -131,8 +131,8 @@ const PREFS: [Pref; 68] = [
         DEVICES,
         ("Arena 22: upravljanje i fizika", "Arena 22: controls and physics"),
         "arena22",
-        "ARENA22 CONTROLS BOTH|MOUSE|KEYS, MOUSE SLOW|NORMAL|FAST, PHYSICS SIMPLE|FULL, UPGRADE ONE|SAME|ALL",
-        "igre games arena mis miš mouse tasteri keys fizika physics upravljanje controls nadogradnje upgrades",
+        "ARENA22 CONTROLS BOTH|MOUSE|KEYS, MOUSE SLOW|NORMAL|FAST, PHYSICS SIMPLE|FULL, UPGRADE ONE|SAME|ALL, DROIDS FEW|USUAL|MANY|<name> ON|OFF, WEAPON CHANGE|ORDER|SWAP|RIGHT",
+        "igre games arena mis miš mouse tasteri keys fizika physics upravljanje controls nadogradnje upgrades droidi droids oruzje oružje weapons tocak točkić wheel",
         false,
     ),
     p(
