@@ -59,7 +59,7 @@ Two old references in ADDITIONS-REVIEW are out of date: "Theme Central 382 to 38
 | Pro editions on ArtCraft (FilmCraft and PhotoCraft by ArtCraft) | ROADMAP-1.0, ROADMAP-1.3 | 1.1, Neo GUI in 1.3 | 1027, 1324 to 1326 (names decided 24 December 2026) |
 | Open Translation by right-click | FEATURES.md 3 | 1.0 | **1018 (1.1)** (was: NONE (only the NPU part in 642)) |
 | Solitaire and Minesweeper, Crystal base game | GAMES.md | 1.0 (Lite) | **1019** (was: NONE) |
-| Warblade Neo | GAMES.md | when licensed | **1038** (was: NONE) |
+| Warblade Neo | GAMES.md | dropped 31 Dec 2026 | ~~1038~~, replaced by Sputnik 89 (931) |
 | Live language switching, Neo Studio, Neo Revive, ReactOS box, Lite on phones, export to Android and iOS, Gecko and Chromium, Steam entry | ROADMAP-1.0 group 6, ROADMAP-1.3 | 1.2 | **1029 to 1036** (was: NONE (64 to 131 pm)) |
 | Neo Retro i686 | ROADMAP-1.0 group 6, INSTALLER.md | idea | **1039** (was: NONE) |
 | BeOS: live queries (H5), vector icons HVIF (H8), Media Kit graph (H9), MIME with preferred apps (H10), mail as queries (H11) | BEOS-HAIKU.md | 1.0 | **1059 to 1063** (was: NONE) |

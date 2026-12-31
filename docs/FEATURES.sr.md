@@ -466,7 +466,7 @@ Iz [ADDITIONS-REVIEW.sr.md](ADDITIONS-REVIEW.sr.md) i [ADDITIONS-MAPPING.sr.md](
 - **Više monitora [1.0]:** jedan neprekidan sto preko svih monitora (prozori prirodno nastavljaju preko ivice u pravoj veličini, i kad su rezolucije različite); svaki prozor pamti svoj monitor po identitetu monitora i vraća se na njega kad se monitor ponovo utakne; desni klik na naslovnu traku za **Pomeri na › Monitor 2**, ili Neo + Shift + strelica; pravila „uvek otvaraj ovde” po programu; jedna Traka ili Traka na svakom monitoru.
 - **1.1:** profili korisnika dečji, običan i pro (1021), profil Dečja soba (1022), Language, Application i Theme SDK (1023 do 1025), pun nativni office nad LibreOfficeKit-om (1026), Pro izdanja na ArtCraft-u (1027), most ka školskom serveru (1028).
 - **1.2:** promena jezika uživo (1029), Neo Studio, Cut i Broadcast (1030), Neo Oživi (1031), NT kutija sa ReactOS-om i LiberNT-om (1032, 1451), NBPOS na telefonima (1033), izvoz za Android i iOS (1034), Gecko i Chromium u Putniku (1035), stavka za Steam (1036), lični adapter za Neo asistenta (1037).
-- **1.3 i kasnije:** Warblade Neo kad bude licence (1038); Neo Retro i686 ostaje ideja (1039).
+- **1.3 i kasnije:** Sputnik 89 kao naša igra u stilu Warblade-a (931; licencirani Warblade Neo, 1038, otpada); Neo Retro i686 ostaje ideja (1039).
 - **Novi brojevi, ništa drugo se ne menja:** Retrofutura je sada 1040 do 1047, Neo ASIO 1048 do 1050, komplet teme 1051 do 1053, Intelligent Crunch 508, 509 i 1054 do 1058. Sledeći slobodan korak: 1344 (1324 do 1326: pravi FilmCraft i PhotoCraft sa Neo GUI-jem u 1.3; 1066 do 1323 su zauzeli druge strane i PR-ovi; 1327 do 1342 su koraci nađeni u docs-u koji nisu imali broj, 24. decembar 2026: Neo BOOPSI i biblioteke 1327 do 1329, zaključne runde pomoći 1330 do 1333, `U:` 1334, dozvola za slike ekrana 1335, standardni deo SysInfo-a 1336, predlozi 1337 do 1342; 1343 diskovi u okviru zakona).
 - **Iz BeOS-a i RISC OS-a [1.0]** (1059 do 1065): atributi i žive pretrage u Ormaru (1059), medijski graf za audio server (1060), tipovi fajlova sa omiljenim programom (1061), sve 1.0; vektorske ikone (1062), pošta kao pretrage u Pismu (1063), program kao fascikla (1064), sve 1.1; RISC OS u Arkadi preko RPCEmu-a (1065), 1.2. Inspirisano BFS-om i Tracker-om (BeOS, 1997), Media Kit-om (BeOS R4, 1998), HVIF-om (Haiku, 2006) i RISC OS `!App` fasciklama (Acorn, 1988).
 
@@ -476,7 +476,7 @@ Sve što ne čeka potpuni hardver sada je u planu (1.0, osim gde piše kasnija v
 
 | Pro ideja | U NBPOS-u |
 | --- | --- |
-| Sve igre ([GAMES.sr.md](GAMES.sr.md)) | Softverske verzije; Warblade Neo čeka licencu |
+| Sve igre ([GAMES.sr.md](GAMES.sr.md)) | Softverske verzije; Sputnik 89 je naša igra u stilu Warblade-a |
 | Arkada | Emulatori: MAME, DOSBox, ScummVM, RetroArch, FS-UAE, Classic Mac; plus igre otvorenog koda preko Flatpaka |
 | Paket Radionica (video, foto, crtanje) | NeoFilm (Kdenlive), NeoPhoto (GIMP i Inkscape), Album (gThumb) |
 | Studijske zvučne mogućnosti | HippoPlayer, qBittorrent, Hydrogen, treker, beatmaker ([MUSIC.sr.md](MUSIC.sr.md)) |

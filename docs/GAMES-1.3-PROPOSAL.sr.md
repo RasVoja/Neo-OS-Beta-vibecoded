@@ -41,7 +41,7 @@ Planirane su 27. i 29. novembra 2026, ali nikad nisu dobile verziju. Predlog: da
 | **Potjera** | Trka sa poterom | 1.3 (poslednja, najveća) | `neo-3dgui.library`, vidi demo D; piksel režim za starije PC-jeve | 14 č-m (procena od 29. novembra 2026) |
 | | **Ukupno** | 1.2: 2 č-m, 1.3: 35,5 č-m | | **37,5 č-m** |
 
-Warblade Neo ostaje van dok licenca ne postoji.
+Warblade Neo otpada (vlasnik, 31. decembar 2026); Sputnik 89 je naša igra u stilu Warblade-a.
 
 ## 3. Nove pune igre (nivo nezavisnih studija)
 

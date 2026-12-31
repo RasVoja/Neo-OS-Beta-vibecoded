@@ -19,7 +19,7 @@ Taken from the Neo games page of the overview. "Original" means an original game
 | Uskoks | Naval adventure, Adriatic, 16th century | Original | **1.3.** Largest game; start with trade and sailing |
 | Midnight Poker | Cards, 18+ | Original | **1.3, adult profile only.** Hidden from children's profiles ([KIDS.md](KIDS.md)); needs an age-checked profile |
 | School Bell | School adventure, side view, ZX Spectrum style | **Original**, a homage to *Skool Daze* (Microsphere, 1984, ZX Spectrum) | **1.3.** Your own pupil in a school full of teachers and classmates who follow a timetable; instead of a catapult, you win by answering questions from Neo School (maths, languages, history) and by helping classmates. Spectrum look (8 colours, attribute clash as an optional filter), Spectrum-style beeper sound. Educational on purpose: the questions come from Neo School packs, teachers can add their own |
-| Warblade Neo | Shoot 'em up | **Licensed**, rights holder named in the spec | **Not until the licence exists.** Original ran in a 68030 core; a software remake is possible once licensed |
+| ~~Warblade Neo~~ | Shoot 'em up | **Dropped** (owner, 31 December 2026): no licence | Replaced by **Sputnik 89** (step 931, 1.3), our own Warblade-style game with our own code, art and names |
 
 ## What the showcase meant, and what changes
 
@@ -217,7 +217,7 @@ Inspired by: the SDL ports to AmigaOS 4 and MorphOS (2000s), Haiku's native game
 2. Solitaire and Minesweeper (needs Neo Kit and the desktop).
 3. Grandmaster, Crystal, Cosmos Pinball, Forest Bane.
 4. Block 70, Uskoks, Midnight Poker, then Potjera (Pursuit).
-5. Warblade Neo only with a licence.
+5. Sputnik 89 (our own Warblade-style game) in 1.3; the licensed Warblade Neo is dropped.
 6. Strategy shelf: Freeciv and OpenTTD, then UFO: Alien Invasion, FreeOrion and Widelands, then OpenXcom ("Defenders") with *Bring your game files*.
 7. Version 1.1: native Neo ports of the Open Games Pack (steps 566 to 571).
 8. Version 1.3: Neo's own games made in Neo BASIC and Rust (Dijana's Trail, Forest Bane, Sputnik 89, steps 924 to 940), engine demos that grow into games and the rest of the games above with Orbit and Arena 22 in full (steps 941 to 949 and 960 to 971) ([ROADMAP-1.3.md](ROADMAP-1.3.md)).
@@ -229,4 +229,4 @@ Games use the same help rules as other programs ([HELP.md](HELP.md)): the simple
 
 > On the concept computers (Neo 500, 2000, 4000 and the NeoPocket handheld; concept hardware, not needed) each game would also show off a Neo chip or an FPGA core, and Arcade would get FPGA cores. None of this is needed for NBPOS; a build tuned for that hardware would only be an optimisation sub-version ([CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).
 
-Steps (23 December 2026): the classic pack (Solitaire, FreeCell, Hearts, Minesweeper) and the Crystal base game are step **1019** in 1.0; Warblade Neo is step **1038**, 1.3, only once the licence exists, [ROADMAP-1.0.md](ROADMAP-1.0.md).
+Steps (23 December 2026): the classic pack (Solitaire, FreeCell, Hearts, Minesweeper) and the Crystal base game are step **1019** in 1.0; Warblade Neo (step **1038**) is dropped (31 December 2026), Sputnik 89 takes its place, [ROADMAP-1.0.md](ROADMAP-1.0.md).
