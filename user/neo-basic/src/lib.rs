@@ -844,7 +844,7 @@ impl<'p> Basic<'p> {
         // Steps 1378 and 1379: `TROPHY UNLOCK "id"`, `TROPHY LIST`,
         // `ARENA22`, `ARENA22 BENCH`, and step 797's `GAMESOUND
         // HEADPHONES` / `ZVUKIGRE`: the words go to Neo DOS as typed.
-        for word in ["TROPHY", "ODLICJA", "ARENA22", "GAMESOUND", "ZVUKIGRE", "AMBIENT", "AMBIJENT"] {
+        for word in ["TROPHY", "ODLICJA", "ARENA22", "GAMESOUND", "ZVUKIGRE", "AMBIENT", "AMBIJENT", "RADIO"] {
             if let Some(q) = self.kw(p, end, word) {
                 let q = self.ws(q, end);
                 let mut stop = q;
@@ -3616,7 +3616,7 @@ const SHORT: [(&str, usize); 7] =
 
 /// Step 258 (B10): the other words Neo BASIC knows, shown in capitals by
 /// `show_keywords`.
-const WORDS: [&str; 74] = [
+const WORDS: [&str; 75] = [
     "NEWOBJECT",
     "SETATTR",
     "GETATTR",
@@ -3686,6 +3686,7 @@ const WORDS: [&str; 74] = [
     "ARENA22",
     "GAMESOUND",
     "AMBIENT",
+    "RADIO",
     "ZVUKIGRE",
     "CHANNELS",
     "BGET",

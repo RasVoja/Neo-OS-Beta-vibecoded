@@ -24,6 +24,7 @@
 
 mod aq2;
 mod rtl;
+pub mod tcp;
 
 use crate::mem::{frame, PAGE_SIZE};
 use crate::pci;

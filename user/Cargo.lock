@@ -148,6 +148,10 @@ name = "neo-lux"
 version = "0.1.0"
 
 [[package]]
+name = "neo-net"
+version = "0.1.0"
+
+[[package]]
 name = "neo-office"
 version = "0.1.0"
 dependencies = [
@@ -212,6 +216,7 @@ dependencies = [
  "neo-locale",
  "neo-look",
  "neo-lux",
+ "neo-net",
  "neo-office",
  "neo-print",
  "neo-rt",

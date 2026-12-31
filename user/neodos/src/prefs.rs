@@ -73,7 +73,7 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 60] = [
+const PREFS: [Pref; 61] = [
     // Step 1379: the awards' one switch (Prefs › User and profiles › Awards).
     p(
         PROFILE,
@@ -134,6 +134,15 @@ const PREFS: [Pref; 60] = [
         "barmini",
         "SOUNDBOX MINI ON|OFF",
         "mini plejer player bar traka muzika music soundbox gramofon winamp jacina volume",
+        false,
+    ),
+    // Step 1346.
+    p(
+        SOUND,
+        ("Radio: server spiska", "Radio: the list's server"),
+        "radioserver",
+        "SETENV SAVE radioserver <ime>; RADIO LIST srb",
+        "radio stanice stations internet server browser katalog directory",
         false,
     ),
     // Step 1471.

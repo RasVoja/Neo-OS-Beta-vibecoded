@@ -4413,6 +4413,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 90 of 31 December 2026: internet radio, Serbian stations first (1346)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The radio | R in Hi Fi Sound Box, or Programs › Hi Fi Sound Box › *Radio · Serbian stations*: the list, Enter plays, the song's name in the window and on the Bar | `RADIO`, `RADIO PLAY <words\|number\|http://…>`; Neo BASIC passes `RADIO` too |
+| Finding stations | Serbian ones the first time, R again for a new list | `RADIO LIST <country>`, `FIND <word>`, `GENRE <kind>`, `STATIONS`; `ENVARC:radioserver` for another directory |
+| Your own stations | they stand first | `RADIO ADD http://… <name>`; plain M3U files `DH0:radio/mine.m3u` and `found.m3u` |
+
+- New crate `neo-net` (7 host tests): one TCP connection's numbers, HTTP answers, playlists, ICY song titles, the directory's CSV. Fortress keeps the connection (`hardware` call 55, one at a time, no server side).
+- The directory is radio-browser.info, open and free. Neo sends it the country or the word, nothing about the PC or the user, and only when the radio is opened the first time or a list is asked for.
+- Plays MP3 over http. https and AAC stations are refused with a sentence that says why. Nothing is recorded.
+- Fixed on the way: another folder chosen about nine times in a row ran Neo DOS out of its stack (the window opened itself from inside itself); it is a loop now. A full receive buffer told the station to stop and never told it to go on, so the sound stood for four seconds at a time.
+- Boot test: a station and a directory on the test computer; the list, a station of one's own through a playlist, more than five seconds of sound without a hole in the recorded WAV. By hand in QEMU: USB sound 25 s without a hole, pause, refusals, a station that stops, 16 openings in a row. **Not tested: real stations and the real directory** (this computer's network does not reach them), by ear, a real PC.
+- REAL-PC-TEST 4fo. About 130 h (0.81 person-months), counted toward 1.0. Running total about 284.3 person-months, 5.31 % of 5 350.
+
 ## Round 89 of 31 December 2026: the mini player on the Bar (1347)
 
 | Part | End user | Power user |

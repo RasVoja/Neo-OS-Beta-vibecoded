@@ -521,6 +521,12 @@ pub fn play_moment(any: Handle, samples: &mut [i16]) -> Result<usize, Error> {
 /// the answer is one line, `Ambient: rain 30 % (<where it plays>).`
 pub const HW_AMBIENT: u64 = 54;
 
+/// `which` for `hardware`: one TCP connection (step 1346). The buffer's
+/// first byte says what: `O` open (`host port`), `S` send (two bytes of
+/// length, the data), `R` read (the answer: a byte, 1 more may come, 2 the
+/// end, 3 no connection, then the data), `C` close.
+pub const HW_TCP: u64 = 55;
+
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
 /// 1: on the disk), `GRAB_RECORD` starts a take (`plan` = fps | seconds << 8

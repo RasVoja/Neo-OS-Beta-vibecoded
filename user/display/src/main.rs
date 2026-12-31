@@ -4467,6 +4467,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Neo(GRAMOPHONE_ITEM),
             // Steps 310, 311: Disc mode in its own window.
             MAct::Dos("soundbox", ("Hi Fi Sound Box · Disk (prozor)", "Hi Fi Sound Box · Disc (window)")),
+            // Step 1346.
+            MAct::Dos("radio", ("Radio · srpske stanice", "Radio · Serbian stations")),
             // Steps 867, 871, 872: Gramophone's Edit mode and the synths.
             MAct::Dos("talas", ("Uredi zvuk (Talas)", "Edit sound (Wave)")),
             MAct::Dos("ritam play", ("Ritam 8", "Ritam 8")),
