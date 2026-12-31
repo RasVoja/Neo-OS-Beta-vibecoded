@@ -31,6 +31,12 @@ Cela procena, sa programima, igrama, emulatorima i lokalnim modelima, je u [FEAT
 | 1 | **HP LaserJet MFP M139-M142** (vlasnikov štampač, štampa, kopira, skenira) | štampa preko Wi-Fi-ja i USB-a, ručno obostrano, nivo tonera na Traci, skeniranje preko Wi-Fi-ja (eSCL), kopiranje iz Neo-a | koraci 708 do 711, 751 do 753, 721 (1.0, još nije kodirano) |
 | 2 | Drugi HP LaserJet modeli (testeri ovde dopisuju svoj) | štampa srpske probne strane | koraci 708 do 711 |
 
+## Dva monitora koja prvo testiramo
+
+| # | Postavka | Šta da probaš | Od kad |
+| --- | --- | --- | --- |
+| 1 | **Glavni monitor** 1920 x 1080 položen plus **drugi Full HD monitor** (Realtek RTK, javlja HDR) na **DisplayPort** izlazu Intel Arc kartice, okrenut **uspravno (portret)**, pa radi kao 1080 x 1920 | drugi monitor kao čuvar ekrana i kao ekran za video: slika okrenuta za 90° (i 270°) da prati monitor, uvećana da ga popuni, oštra i nerazvučena; HDR pročitan i prikazan u `GFX EDID`; glavni sto ostaje kakav je | plan za više monitora ([MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md)), još nije kodirano; danas se koristi samo jedan monitor |
+
 ## Imena test buildova
 
 Ime fajla test builda je kratko; iste podatke, ispisane cele, pokazuju O sistemu (About) i `VER`.

@@ -31,6 +31,12 @@ The full estimate, with programs, games, emulators and local models, is in [FEAT
 | 1 | **HP LaserJet MFP M139-M142** (the owner's printer, print, copy, scan) | print over Wi-Fi and USB, manual duplex, toner level on the Bar, scan over Wi-Fi (eSCL), copy from Neo | steps 708 to 711, 751 to 753, 721 (1.0, not coded yet) |
 | 2 | Other HP LaserJet models (testers add theirs here) | print a Serbian test page | steps 708 to 711 |
 
+## Two monitors to test first
+
+| # | Setup | What to try | Since |
+| --- | --- | --- | --- |
+| 1 | **Main monitor** 1920 x 1080 landscape plus a **second Full HD monitor** (Realtek RTK, reports HDR) on **DisplayPort** of the Intel Arc card, turned **upright (portrait)**, so it runs as 1080 x 1920 | the second monitor as a screen blanker and as a video screen: the picture turned 90° (and 270°) to match the monitor, scaled to fill it, sharp and not stretched; HDR read and shown in `GFX EDID`; the main desk stays as it is | multi-monitor plan ([MULTI-MONITOR.md](MULTI-MONITOR.md)), not coded yet; today only one monitor is used |
+
 ## Test build names
 
 A test build's file name is short; the same facts, spelled out, are in About and in `VER`.

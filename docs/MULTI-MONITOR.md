@@ -19,6 +19,8 @@ Most systems give you two choices: **clone** (every monitor shows the same thing
 
 All monitors make one desk. You drag a window from one monitor to the next, and it carries on naturally across the edge, at the right size even when the monitors have different resolutions or scaling (a 4K monitor next to a 1080p one: the window keeps its size in centimetres, not in pixels). The pointer does not get stuck on corners where the screens do not line up; it slides along the edge.
 
+**Rotation and scaling per monitor.** Each monitor can be turned 0°, 90°, 180° or 270°. An upright (portrait) monitor gets the reversed resolution (a Full HD monitor becomes 1080 x 1920), and the compositor rotates and scales its output so a screen blanker, a film or a window fills it sharply and without stretching, while the other monitors stay as they are. HDR is read per monitor from its EDID, so an HDR second monitor next to an SDR main one keeps its own colours.
+
 ### 2. Every window remembers its monitor
 
 Each window remembers the monitor it was on, by that monitor's identity (maker, model and serial number from the monitor's own data, EDID), not by "monitor 1" or "monitor 2". Unplug the laptop from the desk monitor and the windows move to the laptop screen; plug it back in and they go back where they were. Close a program and open it again, and it opens on the same monitor, in the same place.
@@ -83,7 +85,7 @@ With screen drag ([AMIGA.md](AMIGA.md), A10) each monitor has its own stack of s
 | Piece | Depends on | Estimate |
 | --- | --- | --- |
 | Finding monitors, reading EDID, modes and hot-plug | native display drivers or the Linux driver domain (DRM/KMS) | part of the graphics driver work |
-| One desk across monitors, mixed resolution and scaling, pointer across edges | the compositor (a buffer per window) | about 6 person-months |
+| One desk across monitors, mixed resolution and scaling, pointer across edges; rotation per monitor (0°, 90°, 180°, 270°, portrait with reversed resolution) with the output rotated and scaled to fill it, e.g. a Full HD second monitor upright as a screen blanker or video screen | the compositor (a buffer per window) | about 6 person-months |
 | Windows remember their monitor, "Move to", keys, rules | the above | about 1.5 person-months |
 | The Bar on one or every monitor | the Bar | about 1 person-month |
 | Monitor profiles | the above | about 1 person-month |
@@ -99,6 +101,18 @@ About **18 person-months** in all, on top of the graphics drivers. These are est
 Fortress uses only the one screen the boot loader sets up (UEFI GOP or VBE); there is no native graphics driver yet, so only one monitor is used even when several are connected. Multi-monitor work starts when the compositor has a buffer per window and the first native or Linux-domain display driver can list the monitors.
 
 Yardsticks: a Raspberry Pi 5 has two micro HDMI outputs (two 4K monitors at 60 Hz). An Intel Arc B580 card, as on the reference test machine ([TEST-MACHINES.md](TEST-MACHINES.md)), has four outputs, enough for a small video wall from one computer.
+
+### Test setup: a second monitor upright
+
+The first multi-monitor test on the reference machine, listed in [REAL-PC-TEST.md](REAL-PC-TEST.md#two-monitors-to-test-first):
+
+| What | Value |
+| --- | --- |
+| Main monitor | 1920 x 1080, landscape |
+| Second monitor | Full HD, Realtek RTK, reports HDR, on DisplayPort of the Intel Arc card |
+| Position | upright (portrait), runs as 1080 x 1920 |
+| Use | screen blanker and video screen |
+| Must work | output rotated 90° (and 270°) and scaled to fill it, sharp, not stretched; HDR read per monitor; the main desk unchanged |
 
 ## Honest comparison
 
