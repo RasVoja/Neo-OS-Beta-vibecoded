@@ -272,7 +272,7 @@ The owner tests every ISO on the Threadripper with the Arc B580. Anything that m
 
 | Step | What | Version | About |
 | --- | --- | --- | --- |
-| **1260** | **Neo RTG: native Intel Xe display engine (Arc B580 first)**, priority | 1.0, group 1 | 8 pm (out of the 20 pm of 333 to 336) |
+| **1260** | (first part coded, round 108, REAL-PC-TEST 4gh: a try of tear-free flips) **Neo RTG: native Intel Xe display engine (Arc B580 first)**, priority | 1.0, group 1 | 8 pm (out of the 20 pm of 333 to 336) |
 | 1261 | Test effects and the GUI now, without 3D (`FX TEST`, tearing meter, CI screenshots) | 1.0 | 1 pm; **first part coded** (round 18: `FX TEST`, ms per frame for Off, Calm and Full) |
 | 1262 | The move to Genode on seL4 as a step with milestones G1 to G4 | 1.0 | in the base |
 | 1263 | The Linux driver domain (Wi-Fi, Bluetooth, laptop sound, printers, VR, GPU kernel driver) | 1.0 | in the base |

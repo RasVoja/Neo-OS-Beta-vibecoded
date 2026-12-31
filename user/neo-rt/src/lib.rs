@@ -521,6 +521,9 @@ pub const HW_CAMERA: u64 = 61;
 /// Bluetooth (step 627): `l` the service's state, `q <words>` words for it;
 /// the service itself sends and reads packets (see `usbblue.rs`).
 pub const HW_BLUETOOTH: u64 = 62;
+/// GFX FLIP (step 1260): a try of picture flips on an Intel Arc card, as
+/// records (`fortress/src/xe.rs`).
+pub const HW_GFX_FLIP: u64 = 63;
 
 /// `which` for `hardware`: a moment (step 1468, `neo-sound.library`): 16-bit
 /// mono samples at 24 kHz, one second at most, mixed into whatever plays

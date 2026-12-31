@@ -272,7 +272,7 @@ Vlasnik svaki ISO testira na Threadripper-u sa Arc B580. Sve što otežava testi
 
 | Korak | Šta | Verzija | Oko |
 | --- | --- | --- | --- |
-| **1260** | **Neo RTG: native Intel Xe display engine (prvo Arc B580)**, prioritet | 1.0, grupa 1 | 8 č-m (iz 20 č-m za 333 do 336) |
+| **1260** | (prvi deo kodiran, runda 108, REAL-PC-TEST 4gh: proba smene slike bez cepanja) **Neo RTG: native Intel Xe display engine (prvo Arc B580)**, prioritet | 1.0, grupa 1 | 8 č-m (iz 20 č-m za 333 do 336) |
 | 1261 | Test efekata i GUI-ja odmah, bez 3D (`FX TEST`, merač cepanja, CI snimci) | 1.0 | 1 č-m; **prvi deo kodiran** (runda 18: `FX TEST`, ms po slici za Isključeno, Mirno i Puno) |
 | 1262 | Prelazak na Genode na seL4 kao korak sa etapama G1 do G4 | 1.0 | u osnovi |
 | 1263 | Linux domen drajvera (Wi-Fi, Bluetooth, zvuk laptopova, štampači, VR, GPU drajver jezgra) | 1.0 | u osnovi |

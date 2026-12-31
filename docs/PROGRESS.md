@@ -4440,6 +4440,18 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 108 of 31 December 2026: the Arc's display engine, first part (1260)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| A try of flips | Screen › *Picture without tearing: the try, 5 seconds*: a white bar crosses the desk, first drawn as today, then with two whole pictures in turn; Neo says whether it works | `GFX FLIP`, `GFX FLIP GO`: the refresh, pictures a second, the longest wait, the line buffer's parts |
+
+- New crate `neo-xe` (no heap, the card behind a trait): it reads what the plane shows and refuses anything it does not know, finds room for a second picture in card memory and in the card's page table, writes the entries, flips at the frame's start and puts all of it back. The only register written is the plane's place.
+- Four host tests on a pretend card: 100 flips at 144 Hz, one a frame; seven refusals; the room keeps away from what is used; a card that does not answer. In QEMU there is no Arc card, so only the refusal runs there. **Not tried on a real card yet** (REAL-PC-TEST 4gh); the desk uses flips only after that answer.
+- Sources: Intel's programmer's manuals, volume 12, and the MIT-licensed register lists of Linux's Intel display driver.
+- Left of 1260: the desk itself on flips, the pointer drawn by the card, a faster refresh (the display's clock), a second output.
+- About 100 h (0.6 person-months). Running total about 337.6 person-months, 6.31 % of 5 350.
+
 ## Round 107 of 31 December 2026: what the owner found in S-188
 
 | What he saw | Why | Now |

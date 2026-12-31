@@ -630,6 +630,20 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gh. The Arc B580 shows whole pictures: the first try (31 December 2026, round 108)
+
+About 3 minutes, on the PC with the Arc B580. Tried only on a pretend card in tests so far, so **save your work first**. **Write down your BitLocker recovery key before testing.** Neo puts the card back by itself after five seconds; if the picture is not right after that, hold Shift+Alt+Alt for two seconds, and if that does not help, the Reset button.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `GFX MODE` | the pipe, the size and the measured Hz (photo) |
+| 2 | `GFX FLIP` | what the try does; nothing happens yet |
+| 3 | `GFX FLIP GO`, watch the white bar | 2 seconds it may break into steps, then 3 seconds with straight edges; the desk is back; photo of all the lines |
+| 4 | Once more | the same |
+| 5 | Move windows, play Arena 22 for a minute | everything as before |
+
+If it says *Neo did not touch the card*, the reason stands there: a photo is all that is needed.
+
 ## 4gg. The BIOS from the menu, and Word documents from a stick (31 December 2026, round 107)
 
 About 5 minutes. What you reported about S-188. Tried only in a virtual machine so far. **Write down your BitLocker recovery key before testing.**

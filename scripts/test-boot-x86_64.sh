@@ -1534,10 +1534,12 @@ expect "^  files    file types  *(the set in use)"
 # Steps 223, 224, 225, 302, 333 to 336, 366, 367 and 227 (11 December
 # 2026): Neo Kit gadgets, the theme file, Neo icons, thumbnails and their
 # cache, GFX MODE, Help for the whole system, TOUR FROM, NOTIFY.
-input='kit gadgets\rtheme test\ricons\rthumb\rthumb\rgfx mode\rhelp topics\rhelp disks\rhelp disks do\rtour from amiga\rnotify Zdravo\rendcli\r'
+input='kit gadgets\rtheme test\ricons\rthumb\rthumb\rgfx mode\rgfx flip go\rhelp topics\rhelp disks\rhelp disks do\rtour from amiga\rnotify Zdravo\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "gadgets: exit status $status, expected 33"
+# Step 1260: no Arc card in QEMU, so the try of flips says so.
+expect "^This try is for an Intel Arc B card\|^Ova proba je za Intel Arc B"
 expect "^  ProgressBar: 37/100 = 74 px of 200"
 expect "^  Unknown time: the block walks, and stands still with reduced motion.$"
 expect "^  PieChart (50, 25, 25): "

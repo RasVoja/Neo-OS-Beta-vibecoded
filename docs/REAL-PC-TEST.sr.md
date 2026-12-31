@@ -630,6 +630,20 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gh. Arc B580 prikazuje cele slike: prva proba (31. decembar 2026, runda 108)
+
+Oko 3 minuta, na računaru sa Arc B580. Do sada probano samo na zamišljenoj kartici u testovima, zato **prvo sačuvaj ono na čemu radiš**. **Zapiši BitLocker ključ pre testa.** Neo sam vraća karticu posle pet sekundi; ako slika posle toga nije dobra, drži Shift+Alt+Alt dve sekunde, a ako ni to ne pomogne, dugme Reset.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `GFX MODE` | izlaz, veličina i izmereni Hz (slika) |
+| 2 | `GFX FLIP` | šta proba radi; još se ništa ne dešava |
+| 3 | `GFX FLIP GO`, gledaj beli stub | 2 sekunde može da se lomi u stepenike, pa 3 sekunde sa pravim ivicama; sto je opet tu; slika svih redova |
+| 4 | Još jednom | isto |
+| 5 | Pomeraj prozore, igraj Arenu 22 minut | sve kao pre |
+
+Ako piše *Neo nije dirao karticu*, razlog stoji pored: slika tog reda je dovoljna.
+
 ## 4gg. BIOS iz menija i Word dokumenti sa fleša (31. decembar 2026, runda 107)
 
 Oko 5 minuta. Ono što si javio za S-188. Do sada probano samo u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**

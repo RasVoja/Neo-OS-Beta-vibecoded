@@ -68,3 +68,4 @@ Vidi i [FEATURES.sr.md](FEATURES.sr.md), [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.
 | 334 | `GFX MODES`: režimi monitora i tri rezervna; GRUB traži 1920 x 1080, pa 1024 x 768, 800 x 600 |
 | 335 | `GFX PROFILE EFFICIENT|PRO|HDR`: svaka opcija *može* ili *sivo* sa razlogom |
 | 336 | prvi deo: pipe-ovi Intel Xe ekrana pročitani (nikad upisani) na Arc karti |
+| 1260 | prvi deo: `GFX FLIP GO`, proba smene dve slike bez cepanja na Arc B kartici (`neo-xe`) |

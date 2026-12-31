@@ -122,6 +122,7 @@ mod fonts;
 mod gamesound;
 mod geos;
 mod gestures;
+mod gfxflip;
 mod gramwin;
 mod groups;
 mod guide;
@@ -3100,9 +3101,11 @@ fn gfx(arg: &str) {
         print_hw(neo_rt::HW_GFX_EDID);
     } else if is(&["mode", "mod"]) {
         print_hw(neo_rt::HW_GFX_MODE);
+    } else if is(&["flip", "smena"]) {
+        gfxflip::command(rest);
     } else {
         println!(
-            "GFX [MODE | MODES | EDID | PROFILE [EFFICIENT | PRO | HDR] | CARD]  (the graphics card and the screen)"
+            "GFX [MODE | MODES | EDID | FLIP [GO] | PROFILE [EFFICIENT | PRO | HDR] | CARD]  (the graphics card and the screen)"
         );
     }
 }

@@ -47,6 +47,8 @@ mod nvme;
 mod pci;
 mod sync;
 mod syscheck;
+#[cfg(target_arch = "x86_64")]
+mod xe;
 
 mod clip;
 mod delta;

@@ -4835,6 +4835,15 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("gfx mode", ("Mod ekrana", "Screen mode")),
             // Step 1396: the desk at 100, 125, 150, 175 or 200 %.
             MAct::Dos("scale", ("Veličina (100, 125, 150 %)", "Size (100, 125, 150 %)")),
+            // Step 1260: the Arc card shows pictures by flips, a try.
+            MAct::X(&MAct::Dos(
+                "gfx flip",
+                ("Slika bez cepanja: o probi (Intel Arc)", "Picture without tearing: about the try (Intel Arc)"),
+            )),
+            MAct::X(&MAct::Dos(
+                "gfx flip go",
+                ("Slika bez cepanja: proba, 5 sekundi", "Picture without tearing: the try, 5 seconds"),
+            )),
             MAct::X(&MAct::Dos("gfx card", ("Profil grafičke kartice", "Graphics card profile"))),
         ],
     ),
