@@ -182,6 +182,16 @@ Vlasnik ju je usvojio 23. decembra 2026. kao pravilo za svaku funkciju od sada (
 - **Ispod**, nad istim podacima: Theme Central, Prva pomoć, filteri pretrage i Pametne fioke, svako podešavanje rezervne kopije, svako pravilo Mozga čitljivo i izmenljivo, NeoFilm Pro, *Prikaži stručne opcije*, svako podešavanje kao tekst fajl u `ENVARC:`, Neo DOS i Neo BASIC.
 - Ništa se ne pretvara i ne gubi kad odeš dublje i vratiš se. Koraci 1211 do 1217 u [docs/ROADMAP-1.0.sr.md](docs/ROADMAP-1.0.sr.md#verzije-10-i-11-lako-na-vrhu-snaga-ispod-koraci-1211-do-1217); kako to pokazuju pomoć i tutorijali: [docs/HELP.sr.md](docs/HELP.sr.md#lako-na-vrhu-snaga-ispod).
 
+## Pristupačnost: Neo se prilagođava tebi
+
+**Krupno slovo, jak kontrast, jedan prekidač.** Pregled, pošteno poređenje i parole za promo: **[docs/ACCESSIBILITY.sr.md](docs/ACCESSIBILITY.sr.md)**.
+
+| Danas (kodirano) | Prvo u sledećoj rundi | Zatim |
+|---|---|---|
+| `ACCESS LARGE ON` čini sve krupnim, OFF vraća tvoja podešavanja; visok kontrast, sto 100 do 300 %, pokazivač 1x do 3x, lepljivi tasteri, titlovi, krupnije slovo u Neo DOS-u | krupno slovo i kontrast u svakom programu (1500), **belo na crnom** (1501), **crn pokazivač sa belom ivicom** (1502), lupa Win+plus (1503) | čitač ekrana Orca, spori tasteri i miš sa tastature, podešavanja miša, palete za daltoniste, tastatura na ekranu, test sa stvarnim korisnicima (1.0); Brajev red (1.1) |
+
+Gde je Neo ispred: jedan prekidač za sve i nazad; isto na stolu, u Neo DOS-u i (posle 1501) u meniju za start; tri načina za svaku opciju; radi na starijim računarima; bez naloga, bez oblaka.
+
 ## Pregledač
 
 Program koji se najčešće otvara dobija svoj pregled: **[docs/BROWSER.sr.md](docs/BROWSER.sr.md)**. Parole: *Kraj ratova pregledača* (*End of Web Wars*) · *Mirno pregledanje, tvoja pravila.*

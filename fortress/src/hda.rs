@@ -45,6 +45,8 @@ const SD_SIZE: usize = 0x20;
 // A stream descriptor's registers.
 const SD_CTL: usize = 0x00;
 const SD_STS: usize = 0x03;
+/// Where in the buffer the chip reads now (bytes).
+const SD_LPIB: usize = 0x04;
 const SD_CBL: usize = 0x08;
 const SD_LVI: usize = 0x0C;
 const SD_FMT: usize = 0x12;
@@ -664,6 +666,7 @@ impl Hda {
     /// Starts the stream on what is in the buffer and returns at once (it
     /// loops until `stop_stream`).
     fn start(&mut self) -> Result<(), &'static str> {
+        BED_RUNS.store(false, Ordering::Relaxed);
         // A game's mix that was still due to stop is replaced by this.
         STOP_AT.store(0, Ordering::Relaxed);
         if !self.has_out() {
@@ -834,6 +837,22 @@ impl Hda {
         }
         fence(Ordering::SeqCst);
         used * 1000 / rate
+    }
+
+    /// One frame of the buffer, the same in both ears.
+    fn put_frame(&mut self, i: usize, v: i32) {
+        // Same layout as `render`; `i` is below the mode's rate.
+        unsafe {
+            if self.mode().frame_bytes() == 8 {
+                let out = self.buffer as *mut i32;
+                out.add(2 * i).write_volatile(v << 16);
+                out.add(2 * i + 1).write_volatile(v << 16);
+            } else {
+                let out = self.buffer as *mut i16;
+                out.add(2 * i).write_volatile(v as i16);
+                out.add(2 * i + 1).write_volatile(v as i16);
+            }
+        }
     }
 
     /// The mode the profile plays in now.
@@ -1377,6 +1396,204 @@ pub fn play_stereo(frames: &[i16]) -> String {
     said
 }
 
+/// Step 1468: a moment that came while the sound chip was playing a
+/// clip, and the timer tick after which it is too late for it; the next
+/// clip (a piece of music) takes it along.
+static MOMENT: SpinLock<Option<(alloc::vec::Vec<i16>, u64)>> = SpinLock::new(None);
+/// A moment may wait this long (ticks of 10 ms).
+const MOMENT_WAIT: u64 = 100;
+
+/// Step 1468 (`neo-sound.library`): plays a moment (24 kHz, mono, one
+/// second at most) over what plays now and returns at once: on USB into
+/// the frames that wait, on the sound chip with the next piece of music,
+/// or on its own when nothing plays. A game's mix goes first (step 797).
+/// Inspired by: AHI's mixing (Amiga, 1996).
+pub fn play_moment(clip: alloc::vec::Vec<i16>) -> String {
+    if game_has_sound() {
+        return String::from(GAME_FIRST);
+    }
+    let n = clip.len();
+    let later = |clip| {
+        *MOMENT.lock() = Some((clip, crate::sched::TICKS.load(Ordering::Relaxed) + MOMENT_WAIT));
+        alloc::format!("A moment goes with the next piece of music: {} samples.\n", n)
+    };
+    if PLAYING.swap(true, Ordering::Acquire) {
+        #[cfg(target_arch = "x86_64")]
+        if crate::usbaudio::ready() && (crate::usbaudio::wants_usb() || SOUND.lock().is_none()) {
+            return crate::usbaudio::mix(&clip, CLIP_RATE as u32);
+        }
+        return later(clip);
+    }
+    let taken = SOUND.lock().take();
+    if usb_first(&taken) {
+        if let Some(h) = taken {
+            *SOUND.lock() = Some(h);
+        }
+        let said = crate::usbaudio::mix(&clip, CLIP_RATE as u32);
+        PLAYING.store(false, Ordering::Release);
+        return said;
+    }
+    let Some(mut h) = taken else {
+        PLAYING.store(false, Ordering::Release);
+        return String::from("Sound: nothing to play on (SOUND tells why).\n");
+    };
+    STOP_AT.store(0, Ordering::Relaxed);
+    if h.has_out() {
+        stop_stream(h.regs, h.out_sd);
+    }
+    let ms = h.render_pcm(&clip) as u64;
+    let said = match h.start() {
+        Ok(()) => {
+            RUN_REGS.store(h.regs, Ordering::Relaxed);
+            RUN_SD.store(h.out_sd, Ordering::Relaxed);
+            let now = crate::sched::TICKS.load(Ordering::Relaxed);
+            STOP_AT.store(now + (ms + 30).div_ceil(10) + 1, Ordering::Relaxed);
+            alloc::format!("Played a moment: {} samples, {} ms.\n", n, ms)
+        }
+        Err(e) => alloc::format!("Sound: could not play: {}.\n", e),
+    };
+    *SOUND.lock() = Some(h);
+    PLAYING.store(false, Ordering::Release);
+    said
+}
+
+/// The moment that waits, into this piece of music; what does not fit
+/// waits for the next one.
+fn take_moment(music: &mut [i16]) {
+    let mut g = MOMENT.lock();
+    let Some((mut clip, late)) = g.take() else { return };
+    let now = crate::sched::TICKS.load(Ordering::Relaxed);
+    if now > late {
+        return;
+    }
+    let used = neo_sound::mix_mono(music, &clip);
+    if used < clip.len() {
+        clip.drain(..used);
+        *g = Some((clip, now + MOMENT_WAIT));
+    }
+}
+
+/// Step 1471: the quiet bed of sound (rain, the sea, a café…), made here
+/// sample by sample. On USB sound it lies under everything; on the sound
+/// chip it plays when nothing else does.
+/// Inspired by: Calm Technology (Weiser and Brown, Xerox PARC, 1995).
+pub static BED: SpinLock<Option<BedAt>> = SpinLock::new(None);
+/// The stream that runs on the sound chip is the bed's.
+static BED_RUNS: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+/// The thread that keeps the sound chip's buffer filled is there.
+static BED_THREAD: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+/// A bed (24 kHz) read at the card's rate.
+pub struct BedAt {
+    bed: neo_sound::bed::Bed,
+    now: i16,
+    next: i16,
+    acc: u32,
+}
+
+impl BedAt {
+    pub fn frame(&mut self, rate: u32) -> i16 {
+        self.acc += CLIP_RATE as u32;
+        while self.acc >= rate {
+            self.acc -= rate;
+            self.now = self.next;
+            self.next = self.bed.next();
+        }
+        (self.now as i32 + (self.next as i32 - self.now as i32) * (self.acc * 256 / rate) as i32 / 256) as i16
+    }
+}
+
+/// `rain 30`, `off` or nothing (what plays now); returns it as text.
+pub fn ambient(line: &str) -> String {
+    use neo_sound::bed::{parse, Bed, BEDS};
+    if !line.trim().is_empty() {
+        let Some(want) = parse(line) else {
+            return String::from("Ambient: rain, sea, cafe, kafana or radio and a volume, or off.\n");
+        };
+        {
+            let mut g = BED.lock();
+            match (want, g.as_mut()) {
+                (None, _) => *g = None,
+                // The same bed only gets louder or quieter.
+                (Some((k, v)), Some(b)) if b.bed.kind() == k => b.bed.volume = v,
+                (Some((k, v)), _) => *g = Some(BedAt { bed: Bed::new(k, v), now: 0, next: 0, acc: 0 }),
+            }
+        }
+        if want.is_some() {
+            #[cfg(target_arch = "x86_64")]
+            crate::usbaudio::wake();
+            if !BED_THREAD.swap(true, Ordering::AcqRel) {
+                crate::sched::spawn("ambient", bed_thread);
+            }
+        }
+    }
+    let way = {
+        #[cfg(target_arch = "x86_64")]
+        let usb = crate::usbaudio::ready();
+        #[cfg(not(target_arch = "x86_64"))]
+        let usb = false;
+        if usb {
+            "USB sound, under the music"
+        } else if SOUND.lock().is_some() || PLAYING.load(Ordering::Relaxed) {
+            "sound chip, while nothing else plays"
+        } else {
+            "no sound card"
+        }
+    };
+    match BED.lock().as_ref() {
+        Some(b) => alloc::format!("Ambient: {} {} % ({}).\n", BEDS[b.bed.kind()].0, b.bed.volume, way),
+        None => String::from("Ambient: off.\n"),
+    }
+}
+
+/// Keeps a third of a second of the bed ahead in the sound chip's
+/// buffer, which goes round; steps aside for every other sound.
+fn bed_thread() {
+    let mut at = 0usize;
+    loop {
+        crate::sched::sleep(if BED.lock().is_some() || BED_RUNS.load(Ordering::Relaxed) { 8 } else { 50 });
+        #[cfg(target_arch = "x86_64")]
+        let usb = crate::usbaudio::ready();
+        #[cfg(not(target_arch = "x86_64"))]
+        let usb = false;
+        if PLAYING.load(Ordering::Acquire) || STOP_AT.load(Ordering::Relaxed) != 0 || game_has_sound() {
+            continue;
+        }
+        let mut g = SOUND.lock();
+        let Some(h) = g.as_mut() else { continue };
+        let mut bed = BED.lock();
+        let Some(b) = bed.as_mut().filter(|_| !usb && h.has_out()) else {
+            if BED_RUNS.swap(false, Ordering::Relaxed) {
+                stop_stream(h.regs, h.out_sd);
+            }
+            continue;
+        };
+        let rate = h.mode().rate;
+        let ahead = rate / 3;
+        if !BED_RUNS.load(Ordering::Relaxed) {
+            h.render_pcm(&[]);
+            if h.start().is_err() {
+                continue;
+            }
+            BED_RUNS.store(true, Ordering::Relaxed);
+            at = rate / 50;
+        }
+        let read = reg32(h.regs, h.out_sd + SD_LPIB) as usize / h.mode().frame_bytes() % rate;
+        // How far ahead the filled part goes; more than the aim by a lot
+        // means that the chip has passed it.
+        let mut filled = (at + rate - read) % rate;
+        if filled > ahead + rate / 4 {
+            at = (read + rate / 50) % rate;
+            filled = rate / 50;
+        }
+        for _ in filled..ahead {
+            h.put_frame(at, b.frame(rate as u32) as i32);
+            at = (at + 1) % rate;
+        }
+        fence(Ordering::SeqCst);
+    }
+}
+
 /// The rate of the clips programs hand over (step 867, Talas): 24 kHz,
 /// 16-bit mono; one call carries up to one second.
 pub const CLIP_RATE: usize = 24_000;
@@ -1406,6 +1623,14 @@ pub fn play_clip(clip: &[i16]) -> String {
     let Some(mut h) = taken else {
         PLAYING.store(false, Ordering::Release);
         return String::from("Sound: nothing to play on (SOUND tells why).\n");
+    };
+    let mut with = alloc::vec::Vec::new();
+    let clip = if MOMENT.lock().is_some() {
+        with.extend_from_slice(clip);
+        take_moment(&mut with);
+        &with[..]
+    } else {
+        clip
     };
     let ms = h.render_pcm(clip) as u64;
     let said = match h.play(ms + 30) {

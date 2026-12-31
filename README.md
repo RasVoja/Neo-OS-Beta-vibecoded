@@ -182,6 +182,16 @@ Adopted by the owner on 23 December 2026 as a rule for every feature from now on
 - **Underneath**, on the same data: Theme Central, First Aid, search filters and Smart drawers, every backup setting, every Brain rule readable and editable, NeoFilm Pro, *Show expert options*, every setting as an `ENVARC:` text file, Neo DOS and Neo BASIC.
 - Nothing is converted or lost when you go deeper and come back. Steps 1211 to 1217 in [docs/ROADMAP-1.0.md](docs/ROADMAP-1.0.md#versions-10-and-11-easy-on-top-power-underneath-steps-1211-to-1217); how help and tutorials show it: [docs/HELP.md](docs/HELP.md#easy-on-top-power-underneath).
 
+## Accessibility: Neo adapts to you
+
+**Large letters, strong contrast, one switch.** Overview, honest comparison and promo lines: **[docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md)**.
+
+| Today (coded) | First in the next round | Then |
+|---|---|---|
+| `ACCESS LARGE ON` makes everything large, OFF brings your settings back; high contrast, desk 100 to 300 %, pointer 1x to 3x, sticky keys, captions, larger Neo DOS text | large text and contrast in every program (1500), **white on black** (1501), **black pointer with a white edge** (1502), magnifier Win+plus (1503) | screen reader Orca, slow and mouse keys, mouse settings, colour-blind palettes, on-screen keyboard, test with real users (1.0); Braille (1.1) |
+
+Where Neo is ahead: one switch for all of it and back; the same in the desk, Neo DOS and (after 1501) the start menu; three ways for every option; runs on older PCs; no account, no cloud.
+
 ## The Browser
 
 The program people open most gets its own overview: **[docs/BROWSER.md](docs/BROWSER.md)**. Slogans: *End of Web Wars* · *Calm browsing, your rules.*

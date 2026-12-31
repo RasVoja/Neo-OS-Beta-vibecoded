@@ -605,6 +605,58 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fm. Tiha zvučna podloga i stanje kao zvuk (31. decembar 2026, runda 88)
+
+Oko 8 minuta, sa uključenim zvučnicima (line out). Sve je isključeno dok ga ne uključiš.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Neo meni › Podešavanja › Zvuk › *Ambijentalni zvuk › Kiša* | meka kiša koja polako ulazi, bez prekida i pucketanja; pusti je minut |
+| 2 | *Glasnoća ambijenta* na 60 %, pa na 10 % | glasnije, pa jedva čujno |
+| 3 | More, Kafe, Kafana noću, Radio, Prati izgled | svaki je drugačiji; zapiši koji ti ne zvuči dobro |
+| 4 | Dok kiša traje, pusti muziku u Hi Fi Sound Box-u, pa je zaustavi | na USB zvuku kiša je ispod muzike; na zvučnom čipu čeka i vraća se posle |
+| 5 | `FOCUS WORK`, `AMBIJENT`, `FOCUS OFF` | tišina u Fokusu, *sada ćuti: Fokus je uključen*; kiša se vraća |
+| 6 | Brzi panel (Win+A) › *Ambijentalni zvuk*, dva puta | isključeno, pa opet poslednji |
+| 7 | Uključi *Stanje kao zvuk*, `AMBIJENT STANJE PROBA`, pa `COPY` fascikle sa više od deset fajlova | osam tonova naviše i jedan dubok; kopiranje raste do kraja |
+| 8 | Ponovo pokreni Neo | opet se čuje ono što je izabrano |
+| 9 | *Ambijentalni zvuk › Isključen* | tišina |
+
+Isto kao lista: 1) kiša; 2) glasnoća; 3) ostali; 4) ispod muzike; 5) Fokus; 6) Brzi panel; 7) kopiranje kao zvuk; 8) posle ponovnog pokretanja; 9) isključeno.
+
+## 4fl. Tvoji zvuci: uređivač zvučnog fonta, zvuci prozora, klikovi i izgovoreni trenuci (31. decembar 2026, runda 87)
+
+Oko 10 minuta, sa uključenim zvučnicima (line out).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Neo meni › Podešavanja › Zvuk › *Zvučni font › Prati izgled*, pa otvori, umanji, vrati i zatvori prozor | kratak zvuk za svaku radnju, nikad glasniji od muzike |
+| 2 | *Glasnoća trenutaka* na 40 %, pa otvori prozor | isti zvuk, tiši; muzika zadržava jačinu |
+| 3 | *Uredi zvučni font* (ili `ZVUCNIFONT UREDI`), klikni *Gotovo*, klikni više u prvom stubiću, N, U | čuješ trenutak; ton raste; jedna nota više; nota opet nestaje |
+| 4 | F1, pa F2, pa Esc | kratka pomoć, priručnik, nazad u uređivač |
+| 5 | W kad na `DH0:` ili stiku ima WAV (`TALAS NEW 300`, `TALAS SAVE DH0:udar.wav` ga pravi) | spisak WAV fajlova; Enter ga stavlja u trenutak |
+| 6 | S, pa Podešavanja › Zvuk | *Sačuvano i u upotrebi: SOUNDS:moj.neosound*; svetli *Moj*; *Prati izgled* vraća zvuke izgleda |
+| 7 | E, pa `ZVUCNIFONT UVEZI DH0:moj.neosound.zip` | jedan ZIP sa fontom, i vraćen nazad |
+| 8 | Pusti muziku u Hi Fi Sound Box-u, pa `SOUNDFONT MOMENT done` u Neo DOS-u | trenutak se čuje preko muzike, muzika ne staje |
+| 9 | Uključi *Klikovi koje osećaš*; povuci klizač do kraja, prisloni prozor (Win+levo), drži dugme miša na stolu, okreni točkić | svaki put vrlo kratak mek klik |
+| 10 | `ACCESS CAPTIONS ON`, `SOUNDFONT SAY ON`, `SOUNDFONT MOMENT save` | reči na stolu, i mali glas ih kaže |
+| 11 | Arena 22 sa uključenim zvučnim fontom: završi rundu, izgubi igru | *gotovo* i *greška* tvog fonta među zvucima igre |
+| 12 | `BASIC ZVUK TRENUTAK "done"` (EN `SOUND MOMENT "done"`) | trenutak se čuje |
+
+Isto kao lista: 1) prozori se čuju; 2) jačina; 3) uređivač; 4) F1 i F2; 5) WAV; 6) čuvanje i Moj; 7) ZIP tamo i nazad; 8) preko muzike; 9) klikovi; 10) reči i glas; 11) Arena 22; 12) Neo BASIC.
+
+## 4fk. Popravljen pad sa NVMe diskom: izveštaj o zdravlju diska (31. decembar 2026, update S-183)
+
+Oko 10 minuta, na instaliranom Neo-u (NVMe disk), posle osvežavanja na S-183. Do sada je Neo tražio od NVMe diska izveštaj o zdravlju u memoriju koju je već vratio sistemu, pa je disk pisao preko memorije drugog programa: Neo je mogao da stane sa Guru Meditation ubrzo posle starta, ili da prozor skoči.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pokreni Neo sa NVMe diska i ostavi ga na radnom stolu 10 minuta | **nema Guru Meditation**, nijedan prozor ne skače sam; slika ako se desi (zapiši broj) |
+| 2 | `DISKHEALTH` (ili `ZDRAVLJEDISKA`) | model tvog diska, temperatura, potrošen vek i ocena; pitaj tri puta zaredom, i dalje bez pada |
+| 3 | Pogledaj tanku traku stanja ispod trake menija | nema žutog reda o disku ako je disk zdrav; klik kaže zašto |
+| 4 | Nekoliko puta otvori i zatvori Pero, Hi Fi Sound Box i Fioku | sve se otvara i zatvara kao ranije |
+
+Isto kao lista: 1) 10 minuta na stolu, bez pada; 2) DISKHEALTH tri puta; 3) traka stanja; 4) programi se otvaraju i zatvaraju.
+
 ## 4fi. Pero otvara i čuva Word i LibreOffice dokumente (30. decembar 2026, korak 766, Perova polovina)
 
 Oko 10 minuta. Ponesi na stiku (ili stavi u `DH0:Documents/`) jedan pravi `.docx` iz Word-a i jedan `.odt` iz LibreOffice-a, najbolje sa naslovima, jakim slovima, listom, tabelom i slikom.

@@ -93,6 +93,10 @@ Ocene: ●●●●● najbolji od tri · ●○○○○ najslabiji. Ocena za *
 - Vidžeti kao ekran iza programa
 - Neo Zen: veličina, vreme starta i memorija provereni pri svakoj promeni (korak 391)
 
+## 9. Pristupačnost
+
+Puno poređenje u [ACCESSIBILITY.sr.md](ACCESSIBILITY.sr.md). Ukratko: Windows 11 i macOS su danas ispred (zreli čitači ekrana, Brajev red, upravljanje glasom, godine testova); Neo je ispred po **jednom prekidaču za sve i nazad** (`ACCESS LARGE`), **tri načina** za svaku opciju, **starijim računarima** i **bez naloga**; isti kontrast u Neo DOS-u, meniju za start i svakom programu stiže sa koracima 1500 do 1503.
+
 ## Gde NBPOS nije dokazan
 
 Rečeno jasno, da se gornja tabela ne čita kao obećanje:

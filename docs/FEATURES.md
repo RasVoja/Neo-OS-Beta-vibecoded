@@ -133,7 +133,7 @@ The order is the owner's plan from 5 % to 10 % (blocks, see [ROADMAP-1.0.md](ROA
 - **Meeting** (Jitsi Meet, video calls without accounts), **Broadcast** (OBS Studio, recording and streaming), **Decks** (Mixxx, DJ mixing), **PeerTube** inside Channel.
 - **Quill Together and DreamCatcher Together:** one document or one mind map edited by several people on the local network at once, "Google Docs without Google", with no server on the internet.
 - **Everyday apps after programs people love** (Keep, Obsidian, Shortcut, Classroom, Dub, Sonique, AccuWeather, Discogs and IMDb, PDFGear, Icecream Ebook Reader, HandBrake): DreamCatcher notes, graph mode and tasks, **SchoolDesk**, **Weather**, **Collection**, Reader with PDF tools and a bookshelf, **VideoCraft**, Gramophone with genre bins and visualisations; offline-first and without accounts, about 20 person-months ([EVERYDAY-APPS.md](EVERYDAY-APPS.md)).
-- **Accessibility** (high contrast, keyboard-only use, screen reader over AT-SPI2, scalable interface) and **what Gen Z gets**: [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md); coding steps 150 to 159.
+- **Accessibility** (high contrast, keyboard-only use, screen reader over AT-SPI2, scalable interface) and **what Gen Z gets**: [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md); coding steps 150 to 159. **First priority of the next coding round (31 December 2026): large text and strong contrast in every program, white text on black (*High contrast dark*), a black pointer with a white edge and a magnifier, steps 1500 to 1503**; then screen reader, keyboard and mouse settings, colour-blind palettes, on-screen keyboard and a test with real users (1504 to 1510, Braille 1509 in 1.1), [ROADMAP-1.0.md](ROADMAP-1.0.md). Overview, comparison and promo: [ACCESSIBILITY.md](ACCESSIBILITY.md).
 - What does the most for healthy fun and learning with other people, and the Kids' room limits for all of these: [TOGETHER.md](TOGETHER.md).
 
 **Write, send, talk** (added 28 November 2026; details, inspirations and steps in [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md))
@@ -618,6 +618,7 @@ Kept on a page of its own, [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md), with what c
 24. Time Traveller: a restore that shows the past before you go there (the Desk then and now, a list of changes), two confirmations and a return ticket, in a file any system can open
 25. Help that knows where you came from: one search for help, menus, Settings and files, and *If you are coming from…* pages for Windows, Mac, Linux, Amiga and the 8-bit classics
 26. Sharing between people with no cloud and no account, near or far, even with no internet (Pass it on and Beehive), with photo data removed before anything leaves
+27. Tuned for this PC, with proof: whole jobs measured on your own PC, only what helps is kept, bars before and after, and it goes back by itself (planned for 1.0, step 1477)
 
 ## 6. Leitmotiv and slogans (marketing)
 

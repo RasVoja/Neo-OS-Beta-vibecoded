@@ -133,7 +133,7 @@ Redosled je vlasnikov plan od 5 % do 10 % (blokovi, vidi [ROADMAP-1.0.sr.md](ROA
 - **Sastanak** (Jitsi Meet, video pozivi bez naloga), **Emisija** (OBS Studio, snimanje i strimovanje), **DJ pult** (Mixxx, DJ miksovanje), **PeerTube** u Kanalu.
 - **Pero zajedno i DreamCatcher zajedno:** jedan dokument ili jednu mapu uma menja više ljudi na lokalnoj mreži u isto vreme, „Google Docs bez Google-a”, bez servera na internetu.
 - **Svakodnevni programi po uzoru na omiljene** (Keep, Obsidian, Shortcut, Classroom, Dub, Sonique, AccuWeather, Discogs i IMDb, PDFGear, Icecream Ebook Reader, HandBrake): DreamCatcher beleške, režim grafa i zadaci, **Školska klupa**, **Vreme**, **Kolekcija**, Listaj sa PDF alatima i policom, **VideoCraft**, Gramofon sa žanrovskim kantama i vizualizacijama; prvo bez interneta i bez naloga, oko 20 čovek-meseci ([EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md)).
-- **Pristupačnost** (visok kontrast, rad samo tastaturom, čitač ekrana preko AT-SPI2, skalabilan interfejs) i **šta dobija generacija Z**: [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md); koraci kodiranja 150 do 159.
+- **Pristupačnost** (visok kontrast, rad samo tastaturom, čitač ekrana preko AT-SPI2, skalabilan interfejs) i **šta dobija generacija Z**: [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md); koraci kodiranja 150 do 159. **Prvi prioritet sledeće runde kodiranja (31. decembar 2026): krupno slovo i jak kontrast u svakom programu, belo slovo na crnom (*Visok kontrast taman*), crn pokazivač sa belom ivicom i lupa, koraci 1500 do 1503**; zatim čitač ekrana, podešavanja tastature i miša, palete za daltoniste, tastatura na ekranu i test sa stvarnim korisnicima (1504 do 1510, Brajev red 1509 u 1.1), [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Pregled, poređenje i promo: [ACCESSIBILITY.sr.md](ACCESSIBILITY.sr.md).
 - Šta najviše doprinosi zdravoj zabavi i učenju sa drugima i ograničenja Dečje sobe za sve ovo: [TOGETHER.sr.md](TOGETHER.sr.md).
 
 **Piši, pošalji, pričaj** (dodato 28. novembra 2026; detalji, uzori i koraci u [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md))
@@ -618,6 +618,7 @@ Na posebnoj strani, [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md), uz svaku sta
 24. Vremeplov: vraćanje koje pokaže prošlost pre nego što odeš tamo (Sto tada i sada, spisak promena), dve potvrde i povratna karta, u fajlu koji svaki sistem može da otvori
 25. Pomoć koja zna odakle dolaziš: jedna pretraga za pomoć, menije, Podešavanja i fajlove, i strane *Ako prelazite sa…* za Windows, Mac, Linux, Amigu i 8-bitne klasike
 26. Deljenje među ljudima bez oblaka i bez naloga, blizu ili daleko, čak i bez interneta (Dodaj dalje i Košnica), uz uklanjanje podataka sa slika pre nego što išta ode
+27. Podešeno za ovaj PC, sa dokazom: celi poslovi izmereni na tvom računaru, ostaje samo ono što pomaže, stubići pre i posle, a vraća se samo (planirano za 1.0, korak 1477)
 
 ## 6. Lajtmotiv i slogani (marketing)
 
