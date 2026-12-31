@@ -605,6 +605,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fu. Pomoć uz tekst, bez modela (31. decembar 2026, runda 95)
+
+Oko 7 minuta. Uzmi neki svoj duži tekst (.md, .txt, .html, .docx) sa bar jednim datumom koji tek dolazi. Do sada je probano samo u virtuelnoj mašini.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otvori tekst u Peru, pa F8 (ili desni klik › *Pomoć uz ovaj tekst…*) | kartica uz desnu ivicu: sledeći korak, ključne rečenice, datumi, srodni tekstovi; slika, molim |
+| 2 | Klik na ključnu rečenicu | Pero je označi u tekstu; rečenica je ista reč po reč |
+| 3 | Pročitaj izabrane rečenice | da li kažu o čemu je tekst? Ako ne, pošalji tekst ili ga opiši |
+| 4 | Klik na datum, pa `DANAS` u Neo DOS-u | [x] pored datuma, zadatak je u Danas sa fajlom |
+| 5 | Klik na srodan tekst | otvara se u istom prozoru, a tvoj je sačuvan |
+| 6 | Win+D, `ZABELEZI zovi banku u petak`, pa `POMOZI BELESKE DODAJ` | beleška je u Danas sa pravim datumom petka |
+| 7 | `POMOZI` | jedna do tri stvari koje čekaju |
+
 ## 4ft. Lekcija kao kartica pored programa (31. decembar 2026, runda 94)
 
 Oko 5 minuta. Do sada je probano samo u virtuelnoj mašini, na malom ekranu.

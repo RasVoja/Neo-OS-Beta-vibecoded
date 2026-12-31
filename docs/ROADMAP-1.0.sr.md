@@ -1985,7 +1985,7 @@ Italijanski (koraci 1315 do 1320, 7,75 č-m) radi se u završnoj rundi 1.0, kad 
 
 | Korak | Šta | Verzija | Veličina |
 | --- | --- | --- | --- |
-| 1428 | **Asistencija bez modela** u Mozgu i DreamCatcher-u (novo): predlog sledećeg koraka, rokovi iz teksta i Kalendara, povezani fajlovi, rezime od sopstvenih ključnih rečenica teksta (označen *izvučeno, ne prepričano*); sve pravila, ništa ne napušta računar; promo rečenica *Neo ti pomaže, a ništa ne šalje nikome* | 1.0 | 2 č-m |
+| 1428 | **Asistencija bez modela** u Mozgu i DreamCatcher-u (novo): predlog sledećeg koraka, rokovi iz teksta i Kalendara, povezani fajlovi, rezime od sopstvenih ključnih rečenica teksta (označen *izvučeno, ne prepričano*); sve pravila, ništa ne napušta računar; promo rečenica *Neo ti pomaže, a ništa ne šalje nikome*; **kodirano** (runda 95: `POMOZI`, F8 u Peru, `neo-assist.library`; deo u DreamCatcher-u stiže sa njegovim prozorom; REAL-PC-TEST 4fu) | 1.0 | 2 č-m |
 | 1429 | **Diktiranje i titlovi uživo, offline** (novo): Vosk ili whisper.cpp small, srpski i engleski, u Peru i kao titlovi za svaki zvuk (uz 155); isključeno dok se ne uključi | 1.1 | 2 č-m |
 | 722 | Tekst sa slike (OCR, Tesseract) prelazi iz 1.2 u **1.1** | 1.1 | 1 č-m |
 | 1018 | Prevod na desni klik (LibreTranslate ili Argos, offline) ide u **1.1** | 1.1 | 3 č-m |

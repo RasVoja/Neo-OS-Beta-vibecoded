@@ -17,7 +17,6 @@
 use crate::tutwin::{Check, Lesson, LESSONS};
 use crate::{tr, Shell, Txt};
 use core::fmt::Write;
-use core::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use neo_gfx::{Event, Window};
 use neo_rt::println;
 
@@ -58,35 +57,22 @@ struct Card {
 
 /// The one card. Only the one thread of Neo DOS uses it.
 static mut CARD: Option<Card> = None;
-/// Bytes waiting to be typed at the prompt (the *Open* button).
-static mut TYPED: Option<(Txt, usize)> = None;
-static OPEN: AtomicBool = AtomicBool::new(false);
-static BUSY: AtomicBool = AtomicBool::new(false);
-/// 1: Neo DOS waits at its prompt, so *Open* can start the program.
-static FREE: AtomicU64 = AtomicU64::new(0);
-
 fn card() -> &'static mut Option<Card> {
-    // Safe: one thread, and `tick` never runs inside itself (BUSY).
+    // Safe: one thread, and `side::tick` never runs inside itself.
     unsafe { &mut *core::ptr::addr_of_mut!(CARD) }
 }
 
-fn typed() -> &'static mut Option<(Txt, usize)> {
-    // Safe: as above.
-    unsafe { &mut *core::ptr::addr_of_mut!(TYPED) }
-}
-
 pub fn is_open() -> bool {
-    OPEN.load(Ordering::Relaxed)
+    card().is_some()
 }
 
 /// Opens the card for lesson `k` at its first step. False without a desk.
 pub fn open(k: usize) -> bool {
-    close();
+    crate::side::close();
     let name = if crate::dos_lang() >= 2 { "Lekcija" } else { "Lesson" };
     let Ok(win) = Window::open_second(name, W, H) else { return false };
     *card() = Some(Card { win, lesson: k, step: 0, from: neo_rt::clock(), say: Say::Nothing, drawn_free: false });
-    OPEN.store(true, Ordering::Relaxed);
-    neo_gfx::set_idle(Some(in_program));
+    crate::side::changed();
     if let Some(c) = card() {
         draw(c);
     }
@@ -96,47 +82,17 @@ pub fn open(k: usize) -> bool {
 pub fn close() {
     if let Some(c) = card().take() {
         let _ = c.win.close();
+        crate::side::changed();
     }
-    OPEN.store(false, Ordering::Relaxed);
-    neo_gfx::set_idle(None);
 }
 
 fn lesson(c: &Card) -> &'static Lesson {
     &LESSONS[c.lesson]
 }
 
-/// While a program of Neo DOS runs its window: its loop asks for events,
-/// and between them the card gets its turn.
-fn in_program() {
-    FREE.store(0, Ordering::Relaxed);
-    tick();
-}
-
-/// While Neo DOS waits at the prompt. Gives a byte to type, if any.
-pub fn at_prompt() -> Option<u8> {
-    if let Some((t, at)) = typed() {
-        if let Some(&b) = t.as_str().as_bytes().get(*at) {
-            *at += 1;
-            return Some(b);
-        }
-        *typed() = None;
-    }
-    FREE.store(1, Ordering::Relaxed);
-    tick();
-    None
-}
-
-fn tick() {
-    if BUSY.swap(true, Ordering::Relaxed) {
-        return;
-    }
-    turn();
-    BUSY.store(false, Ordering::Relaxed);
-}
-
-fn turn() {
+pub fn turn() {
     let Some(c) = card() else { return };
-    let free = FREE.load(Ordering::Relaxed) == 1;
+    let free = crate::side::free();
     let mut act = None;
     let mut redraw = c.drawn_free != free;
     while let Some(e) = c.win.poll().ok().flatten() {
@@ -166,12 +122,7 @@ fn turn() {
         Some(1) => again(c),
         Some(2) if c.say != Say::End => next(c),
         Some(3) if free => {
-            let mut t = Txt::new();
-            // Ctrl+X clears a line somebody began to type.
-            t.push("\x18");
-            t.push(lesson(c).cmd);
-            t.push("\r");
-            *typed() = Some((t, 0));
+            crate::side::type_line(lesson(c).cmd);
         }
         _ => {}
     }
@@ -374,6 +325,6 @@ fn draw(c: &Card) {
     button(c, 1, tr("Ponovo", "Again").as_str(), false, true);
     button(c, 2, tr("Dalje", "Next").as_str(), false, c.say != Say::End);
     // Greyed while the program is open: it is there already.
-    button(c, 3, tr("Otvori", "Open").as_str(), false, FREE.load(Ordering::Relaxed) == 1);
+    button(c, 3, tr("Otvori", "Open").as_str(), false, crate::side::free());
     let _ = c.win.drawn();
 }

@@ -413,7 +413,7 @@ fn mistake_at_cursor(doc: &Doc) -> bool {
 /// and Copy only with a selection, *Fix this word* only on a word with red
 /// dots. Each entry does what its key does, so the menu also teaches the
 /// keys; the second list is the keys each entry types.
-fn menu(sel: bool, mistake: bool, page: &Page) -> ([Entry<'static>; 17], [&'static [u8]; 17]) {
+fn menu(sel: bool, mistake: bool, page: &Page) -> ([Entry<'static>; 18], [&'static [u8]; 18]) {
     let t = tr_static;
     let styled = STRIP.load(Relaxed);
     (
@@ -437,13 +437,15 @@ fn menu(sel: bool, mistake: bool, page: &Page) -> ([Entry<'static>; 17], [&'stat
                 "F5",
             )
             .when(styled),
+            // Step 1428: key sentences, dates, related texts beside it.
+            Entry::new(t("Pomoć uz ovaj tekst…", "Help with this text…"), "F8").then_line(),
             Entry::new(t("Pomoć", "Help"), "F1"),
             // Step 762: Prefs › Language and keyboard (spelling, keys).
             Entry::new(t("Podešavanja ovog programa", "Settings of this program"), "Win+,"),
         ],
         [
             b"\x1bOV", b"\x18", b"\x03", b"\x16", b"\x01", b"\x02", b"\x1bOe", b"\x0b", b"\x1bOm", b"\x10", b"\x0e",
-            b"\x14", b"\x06", b"\x15", b"\x1bOT", b"\x1bOP", b"\0\x03",
+            b"\x14", b"\x06", b"\x15", b"\x1bOT", b"\x1bOW", b"\x1bOP", b"\0\x03",
         ],
     )
 }
@@ -735,7 +737,7 @@ fn draw_frame(c: &Canvas, doc: &Doc, name: &str, mode: &str, printed: Option<&st
 /// F1 in Quill's window (step 733): the keys, in a box over the text; any
 /// key closes it. The whole chapter is in the manual (step 734).
 fn draw_help(c: &Canvas) {
-    let lines: [(&str, &str); 17] = [
+    let lines: [(&str, &str); 18] = [
         ("Pero: pomoć (F1)", "Quill: help (F1)"),
         (
             "Piši kao na papiru; Enter je nov pasus. F5: oznake i nazad.",
@@ -775,6 +777,10 @@ fn draw_help(c: &Canvas) {
         (
             "Priručnik: F2 ili PRIRUCNIK PERO; lekcija: Pomoć › Lekcije.",
             "The manual: F2 or MANUAL QUILL; lesson: Help › Lessons.",
+        ),
+        (
+            "F8: ključne rečenice, datumi i srodni tekstovi, bez modela.",
+            "F8: key sentences, dates and related texts, without a model.",
         ),
         ("Bilo koji taster zatvara ovo.", "Any key closes this."),
     ];
@@ -1212,6 +1218,22 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
     let mut next: Option<neo_rt::lang::Txt> = None;
     'run: loop {
         let mut redraw = false;
+        // Step 1428: a click in the card beside the text.
+        match crate::assist::wanted() {
+            Some(crate::assist::Want::Go((a, b))) if b <= doc.n => {
+                (anchor, doc.at) = (Some(a), b);
+                page.follow = true;
+                redraw = true;
+            }
+            Some(crate::assist::Want::Open(t)) if t.as_str() != file => {
+                next = Some(t);
+                break 'run;
+            }
+            Some(crate::assist::Want::Again) => {
+                crate::assist::beside(shell, file, &doc.b[..doc.n]);
+            }
+            _ => {}
+        }
         while let Some(e) = ctx.next(win) {
             if let Some(p) = pick.as_mut() {
                 // The file box takes every key and click while it is open.
@@ -1518,6 +1540,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                             } else {
                                 tr_static("Oznake (F5: kao odštampano).", "Marks (F5: as printed).")
                             };
+                        }
+                        (3, b'W') => {
+                            if !crate::assist::beside(shell, file, &doc.b[..doc.n]) {
+                                note = tr_static("Kartica nije otvorena.", "The card did not open.");
+                            }
                         }
                         (3, b'U') if styled => page.strip = if page.strip.is_some() { None } else { Some(0) },
                         (3, b'n') if styled => page.ask(&doc, Ask::Picture),
@@ -2016,6 +2043,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
     if next.is_some() {
         return next;
     }
+    crate::assist::alone();
     println!("{} {} {}", tr("Pero je zatvoren;", "Quill is closed;"), doc.words(), tr("reči.", "words."));
     None
 }

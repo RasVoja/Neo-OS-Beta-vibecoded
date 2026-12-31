@@ -6,6 +6,7 @@
 //! keys (Win+L) and files.
 
 /// A short text, built in place (the desk has no heap for words).
+#[derive(Clone, Copy)]
 pub struct Txt {
     buf: [u8; 240],
     len: usize,

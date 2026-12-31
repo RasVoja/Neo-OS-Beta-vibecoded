@@ -2,6 +2,8 @@
 
 **English** · [Srpski](BRAIN.sr.md) · Adopted 16 December 2026 (owner: *"Excellent, build it into the OS"*). Docs only, nothing is coded. Steps 816 to 831 are in [ROADMAP-1.0.md](ROADMAP-1.0.md). Motto: **"Learns with you, not for you."**
 
+> **Coded on 31 December 2026 (step 1428):** the first help without a model: `ASSIST <file>`, F8 in Quill and `ASSIST NOTES` (key sentences picked from the text, dates and deadlines, related files, the next step). Rules only; nothing leaves the computer.
+
 ## 0. Short answer: what is possible
 
 | Question | Answer | When |

@@ -1985,7 +1985,7 @@ Italian (steps 1315 to 1320, 7.75 pm) is done in the 1.0 closing round, after th
 
 | Step | What | Version | Size |
 | --- | --- | --- | --- |
-| 1428 | **Assistance without a model** in the Brain and DreamCatcher (new): the next step suggested, deadlines from text and the Calendar, related files, a summary made of the text's own key sentences (marked *picked, not rewritten*); all rules, nothing leaves the computer; promo line *Neo helps you, and sends nothing to anyone* | 1.0 | 2 pm |
+| 1428 | **Assistance without a model** in the Brain and DreamCatcher (new): the next step suggested, deadlines from text and the Calendar, related files, a summary made of the text's own key sentences (marked *picked, not rewritten*); all rules, nothing leaves the computer; promo line *Neo helps you, and sends nothing to anyone*; **coded** (round 95: `ASSIST`, F8 in Quill, `neo-assist.library`; the part inside DreamCatcher comes with its window; REAL-PC-TEST 4fu) | 1.0 | 2 pm |
 | 1429 | **Dictation and live captions offline** (new): Vosk or whisper.cpp small, Serbian and English, in Quill and as captions for any sound (with 155); off until turned on | 1.1 | 2 pm |
 | 722 | Text from a picture (OCR, Tesseract) moves from 1.2 to **1.1** | 1.1 | 1 pm |
 | 1018 | Translate by right-click (LibreTranslate or Argos, offline) goes to **1.1** | 1.1 | 3 pm |

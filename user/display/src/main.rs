@@ -4494,6 +4494,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("clips", ("Isečci (CLIPS)", "Clips (CLIPS)")),
             // Steps 1423-1426: the day, sums and the status strip.
             MAct::Dos("today", ("Danas (zadaci i rad)", "Today (tasks and work)")),
+            MAct::Dos("assist", ("Šta čeka (POMOZI, bez modela)", "What waits (ASSIST, no model)")),
             MAct::Dos("rate", ("Kursevi (KURS, upisani rukom)", "Rates (RATE, typed by hand)")),
             MAct::Dos("lights", ("Traka stanja (SVETLA)", "Status strip (LIGHTS)")),
         ],

@@ -31,6 +31,7 @@ neo-sound = { path = "../neo-sound" }
 neo-net = { path = "../neo-net" }
 neo-studio = { path = "../neo-studio" }
 neo-page = { path = "../neo-page" }
+neo-assist = { path = "../neo-assist" }
 neo-25dgui = { path = "../neo-25dgui" }
 neo-keys = { path = "../neo-keys" }
 

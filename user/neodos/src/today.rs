@@ -131,6 +131,12 @@ fn today_days() -> i64 {
 /// The date a task names, as days since 1970: `28.12.`, `28.12.2026`,
 /// `2026-12-28`, *today* / *danas*, *tomorrow* / *sutra*.
 fn deadline(text: &str, today: i64) -> Option<i64> {
+    // Step 1428: the library knows more ways to write a date (`5. marta`,
+    // *do petka*, `March 5`); what it does not take is looked at below.
+    let mut found = [neo_assist::Found::default(); 1];
+    if neo_assist::dates(text, today, &mut found) == 1 {
+        return Some(found[0].day);
+    }
     let (ty, _, _, _, _, _) = crate::from_unix(neo_rt::clock());
     for w in text.split(|c: char| c.is_whitespace() || c == ',') {
         let lw = w.trim_end_matches(['!', '?']);
@@ -227,6 +233,50 @@ fn rules(arg: &str) {
         println!("  {}. [{}] {}", i + 1, if on { "ON " } else { "OFF" }, tr(sr, en).as_str());
     }
     println!("  TODAY RULES <1|2> ON|OFF");
+}
+
+/// Is a task with this text there, done or not (step 1428)?
+pub fn has(shell: &Shell, text: &str) -> bool {
+    let n = load(shell);
+    tasks()[..n].iter().any(|t| t.text() == text)
+}
+
+/// Adds a task with its file, without a word. False when the list is full.
+pub fn add(shell: &Shell, text: &str, file: &str) -> bool {
+    let n = load(shell);
+    let len = text.len() + if file.is_empty() { 0 } else { 3 + file.len() };
+    if n >= MOST || text.len() > 160 {
+        return false;
+    }
+    let t = &mut tasks()[n];
+    t.flag = b'-';
+    t.line[..text.len()].copy_from_slice(text.as_bytes());
+    t.len = text.len();
+    // A long path is left out rather than the end of the task.
+    if !file.is_empty() && len <= 160 && !file.contains(' ') {
+        t.line[text.len()..text.len() + 3].copy_from_slice(b" | ");
+        t.line[text.len() + 3..len].copy_from_slice(file.as_bytes());
+        t.len = len;
+    }
+    save(shell, n + 1);
+    true
+}
+
+/// The open task on top and how many days it still has, if it names a date.
+pub fn nearest(shell: &Shell) -> Option<(Txt, Option<i64>)> {
+    let n = load(shell);
+    let now = today_days();
+    let open = |i: &&usize| tasks()[**i].flag != b'x';
+    let (o, len) = order(n);
+    // The nearest date first, also before a pinned task without one.
+    let dated = o[..len].iter().filter(open).filter_map(|&i| deadline(tasks()[i].text(), now).map(|d| (d, i))).min();
+    let (day, i) = match dated {
+        Some((d, i)) => (Some(d - now), i),
+        None => (None, *o[..len].iter().find(open)?),
+    };
+    let mut t = Txt::new();
+    t.push(tasks()[i].text());
+    Some((t, day))
 }
 
 /// For LIGHTS (step 1424): the open and the done tasks.

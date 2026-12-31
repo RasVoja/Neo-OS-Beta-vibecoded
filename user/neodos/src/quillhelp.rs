@@ -58,7 +58,7 @@ const GUIDE: [Pair; 8] = [
     ),
 ];
 
-const REFERENCE: [Pair; 30] = [
+const REFERENCE: [Pair; 31] = [
     ("QUILL OPEN <fajl> [WYSIWYG|MARKS]  prozor za pisanje", "QUILL OPEN <file> [WYSIWYG|MARKS]  the writing window"),
     (
         "QUILL PRINTED <fajl>    šta je na strani, i sivi okviri",
@@ -112,6 +112,10 @@ const REFERENCE: [Pair; 30] = [
         "Ctrl+T, Ctrl+N, Ctrl+P  contents, footnote, symbols („ ” – …)",
     ),
     ("F7                      ispravi reč sa crvenim tačkama", "F7                      fixes a word with red dots"),
+    (
+        "F8                      ključne rečenice, rokovi, srodni fajlovi",
+        "F8                      key sentences, deadlines, related files",
+    ),
     ("Desni klik, Shift+F10   meni za mesto klika", "Right click, Shift+F10  the menu for the place clicked"),
     ("# , ## , ###            naslov, podnaslov", "# , ## , ###            heading, sub-heading"),
     ("- ili *, >              stavka, citat", "- or *, >               item, quote"),

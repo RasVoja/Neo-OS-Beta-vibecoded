@@ -9,6 +9,7 @@
 //!   task), `NOTE DONE <n>`, `NOTE DEL <n>`, `NOTE FIND <word>`.
 //! - FIND ignores case, Serbian marks and the script: *casa* finds *čaša*
 //!   and *Чаша*.
+//! - `ASSIST NOTES [ADD]` (step 1428): the notes that name a date, into Today.
 //!
 //! Inspired by: Stickies (Apple, Mac, 1994), Google Keep (2013), Markdown
 //! task lists (GitHub, 2014), Post-it notes on the Amiga Workbench (1990s).
@@ -223,6 +224,87 @@ pub fn command(arg: &str) {
                     "is in the Inbox (NOTE TASK <number> makes it a task)."
                 )
             );
+            let mut dated = false;
+            with_dates(|k, _, _| dated |= k == n + 1);
+            if dated {
+                println!(
+                    "{}",
+                    tr(
+                        "U njoj je datum: POMOZI BELESKE DODAJ je stavlja u Danas.",
+                        "It names a date: ASSIST NOTES ADD puts it into Today."
+                    )
+                );
+            }
         }
     }
+}
+
+/// The open notes that name a day still to come (step 1428): calls `f`
+/// with the note's number, its text and the date.
+fn with_dates(mut f: impl FnMut(usize, &'static str, neo_assist::Found)) {
+    let (y, m, d, _, _, _) = crate::from_unix(neo_rt::clock());
+    let today = neo_assist::days(y as i64, m as i64, d as i64);
+    for (i, l) in lines(load()).enumerate() {
+        let (k, text) = split(l);
+        let mut found = [neo_assist::Found::default(); 1];
+        if k != Kind::Done && neo_assist::dates(text, today, &mut found) == 1 && found[0].day >= today {
+            f(i + 1, text, found[0]);
+        }
+    }
+}
+
+/// The note as a task of Today: the date first, so *tomorrow* stays the
+/// day it was.
+fn as_task(text: &str, day: i64) -> crate::Txt {
+    let (y, m, d) = neo_assist::civil(day);
+    let mut t = crate::Txt::new();
+    let _ = core::fmt::Write::write_fmt(&mut t, format_args!("{d}.{m}.{y}. "));
+    for (k, c) in text.chars().filter(|c| *c != '|').enumerate() {
+        if k == 70 {
+            t.push("…");
+            break;
+        }
+        let mut b = [0u8; 4];
+        t.push(c.encode_utf8(&mut b));
+    }
+    t
+}
+
+/// ASSIST NOTES [ADD] (SR POMOZI BELESKE [DODAJ]): the notes with a date,
+/// and into Today with them.
+pub fn dated(shell: &Shell, add: bool) {
+    println!("{}", tr("Beleške sa datumom koji tek dolazi:", "Notes with a date still to come:"));
+    let (mut n, mut added) = (0, 0);
+    with_dates(|k, text, f| {
+        n += 1;
+        let task = as_task(text, f.day);
+        let there = crate::today::has(shell, task.as_str());
+        if add && !there {
+            added += crate::today::add(shell, task.as_str(), "") as usize;
+        }
+        println!("  {} {:>2}. {}", if there || add { "[x]" } else { "[ ]" }, k, task);
+    });
+    if n == 0 {
+        println!("  {}", tr("nijedna.", "none."));
+    } else if add {
+        println!("{} {}", tr("Dodato u Danas:", "Added to Today:"), added);
+    } else {
+        println!(
+            "{}",
+            tr(
+                "[x] je već u Danas; POMOZI BELESKE DODAJ stavlja sve.",
+                "[x] is in Today; ASSIST NOTES ADD puts them all there."
+            )
+        );
+    }
+}
+
+/// One line for ASSIST: how many notes name a day still to come.
+pub fn dated_line() -> bool {
+    let mut n = 0;
+    with_dates(|_, _, _| n += 1);
+    if n > 0 {
+        println!("  {} {}   (ASSIST NOTES)", tr("beleške sa datumom:", "notes with a date:"), n);
+    }
+    n > 0
 }

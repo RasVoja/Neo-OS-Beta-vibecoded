@@ -1,0 +1,9 @@
+[package]
+name = "neo-assist"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-assist.library (step 1428): help without a model: key sentences, dates and deadlines, related texts; rules only, nothing leaves the computer"
+
+[lib]
+bench = false

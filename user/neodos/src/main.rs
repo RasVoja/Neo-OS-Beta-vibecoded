@@ -92,6 +92,7 @@ mod ambient;
 mod appspeed;
 mod archives;
 mod arena22;
+mod assist;
 mod basic;
 mod bridges;
 mod bugreport;
@@ -167,6 +168,7 @@ mod room;
 mod scripts;
 mod session;
 mod sheet;
+mod side;
 mod simpler;
 mod soundcards;
 mod soundedit;
@@ -231,10 +233,10 @@ impl Keyboard {
     fn next(&mut self) -> Option<u8> {
         loop {
             if self.at == self.end {
-                // Step 1434: with a lesson's card open the prompt does not
+                // Steps 1434, 1428: with a card beside it the prompt does not
                 // sleep, so the card's buttons answer.
-                while lessoncard::is_open() {
-                    if let Some(b) = lessoncard::at_prompt() {
+                while side::is_open() {
+                    if let Some(b) = side::at_prompt() {
                         return Some(b);
                     }
                     let n = neo_rt::input_waiting(KEYBOARD, &mut self.buf).ok()?;
@@ -2372,6 +2374,8 @@ const COMMANDS: &[&str] = &[
     "windows",
     "rate",
     "today",
+    "assist",
+    "pomozi",
     "lights",
     "trophy",
     "odlicja",
@@ -3702,7 +3706,7 @@ fn help() {
         "Help and the desk: HELP TOPICS (Help for the whole system), HELP <topic> [DO | OPEN | WATCH]; TOUR FROM WINDOWS|MAC|AMIGA|LINUX (tips for switching); THEME [SHOW | TEST | SAVE <file> | LOAD <file>] (a theme file, put in use at once); ICONS (the Neo icons), SOUNDFONT the sound fonts (LIST, USE <font>|AUTO|OFF, PLAY <moment>, MOMENTS, MAKE <name>, INFO; yours in SOUNDS:), CLICKS ON|OFF the clicks you feel, ICONS SETS (a set for every look), ICONS SET <set>|LOOK|MINE, ICONS EDIT (the icon editor); THUMB [picture] (a thumbnail, kept in the cache); NOTIFY [DONE|WARN] <text> (a notification on the desk; NOTIFY alone lists them); GFX MODE (the mode, the refresh and the 1920 x 1080 plan).",
         "Files: DIR [vol:] [pattern], TYPE <file>, MORE <file>, CD <vol:>, INFO, WRITE <file> <text>, ECHO <text> [> or >> <file>], COPY <from> <to> (or <pattern> <place>), MOVE, RENAME <from> <to>, DELETE <file or pattern>, TOUCH <file>, TREE [vol:], EDIT <file> (a line editor), HISTORY. Patterns take * and ?.",
         "Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n], SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.",
-        "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, IF WARN|ERROR|FAIL <cmd>; in a script IF ... ELSE ... ENDIF blocks, ASK \"<question>\" (yes = WARN), SKIP <label> [BACK] and LAB <label>, FAILAT <n>, QUIT [<rc>]; RC the last return code; <COMMAND> ? its template (AmigaDOS style); patterns #?, ~(...), [a-z], [~a-z], % and 'x; FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum> with decimals, % (15 % of 2400), ^ and units (CALC 72 F in C; SR RACUNAJ), CONVERT <number> <unit> TO <unit> (inches, feet, miles, pounds, F, gallons, mph, GB, hectares and more; SR PRETVORI ... U ...), RATE [<code> <dinars>] currency rates you type yourself, never fetched (SR KURS; CONVERT 10 EUR TO RSD), DO and Win+Space answer a sum or a conversion at once, TODAY the day's tasks and recent work (TODAY ADD <task> [WITH <file>], DONE|PIN|UNPIN|OPEN <n>, WITH <n> <file>, CLEAR, RULES the sorting rules you can see and switch, no AI; SR DANAS DODAJ, GOTOVO, ZAKAČI, OTVORI, OČISTI, PRAVILA), LIGHTS [OFF|ON] the thin status strip under the menu bar: amber waits for you, cyan tasks open, green all done; a click on it says why (SR SVETLA).",
+        "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, IF WARN|ERROR|FAIL <cmd>; in a script IF ... ELSE ... ENDIF blocks, ASK \"<question>\" (yes = WARN), SKIP <label> [BACK] and LAB <label>, FAILAT <n>, QUIT [<rc>]; RC the last return code; <COMMAND> ? its template (AmigaDOS style); patterns #?, ~(...), [a-z], [~a-z], % and 'x; FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum> with decimals, % (15 % of 2400), ^ and units (CALC 72 F in C; SR RACUNAJ), CONVERT <number> <unit> TO <unit> (inches, feet, miles, pounds, F, gallons, mph, GB, hectares and more; SR PRETVORI ... U ...), RATE [<code> <dinars>] currency rates you type yourself, never fetched (SR KURS; CONVERT 10 EUR TO RSD), DO and Win+Space answer a sum or a conversion at once, TODAY the day's tasks and recent work (TODAY ADD <task> [WITH <file>], DONE|PIN|UNPIN|OPEN <n>, WITH <n> <file>, CLEAR, RULES the sorting rules you can see and switch, no AI; SR DANAS DODAJ, GOTOVO, ZAKAČI, OTVORI, OČISTI, PRAVILA), ASSIST <file> help with a text without a model: key sentences picked from it, dates and deadlines (DATES ADD puts them into Today), related files, the next step; F8 in Quill (ASSIST alone what waits, ASSIST NOTES [ADD] the notes with a date; SR POMOZI), LIGHTS [OFF|ON] the thin status strip under the menu bar: amber waits for you, cyan tasks open, green all done; a click on it says why (SR SVETLA).",
         "Settings: SETENV [SAVE] <name> <text> (SAVE keeps it in ENVARC: on DH0:; SETENV SAVE alone keeps all of ENV:), GETENV <name>, UNSETENV [SAVE] <name>, ENV (what is set), ENVARC (what is kept). ENVARC: is loaded at start and is protected: DELETE <file> FORCE if you mean it. Keyboard: SETENV SAVE kbd us|sr|cyr (Alt+Shift and the Bar do it themselves).",
         "Looks: LOOKMENU (or LOOKS, IZGLED) picks Neo Silver, ICE Look, ICE 8 or Roots and keeps it in ENVARC:look; A there asks at every start, N never. SETENV look ice8 does it by hand; Win+L switches at once. SETENV look srbija is Ja volim Srbiju (I love Serbia): everything in Cyrillic, the prompt Бре>, RECNIK (the joke dictionary; RECNIK DODAJ word = meaning adds yours, RECNIK LISTA, RECNIK DANA), BRE, and Cyrillic names such as ДИР and ПОМОЋ.",
         "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
@@ -6889,6 +6893,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
                 command(shell, hist, line, depth + 1);
             }
         }
+    } else if is("assist") || is("pomozi") {
+        // ASSIST [<file>] (step 1428): help with a text, without a model.
+        assist::command(shell, arg);
     } else if is("continue") || is("nastavi") {
         // CONTINUE [n] (step 1233): the recent work.
         if let Some(line) = everyday::continue_work(shell, arg) {

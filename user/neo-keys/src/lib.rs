@@ -43,6 +43,7 @@ const F4: u16 = 62;
 const F5: u16 = 63;
 const F6: u16 = 64;
 const F7: u16 = 65;
+const F8: u16 = 66;
 const F10: u16 = 68;
 const TAB: u16 = 15;
 /// The Menu key, right of the right Win key (KEY_COMPOSE in Linux).
@@ -466,6 +467,8 @@ impl Keys {
             F5 => b"\x1bOT",
             F6 => b"\x1bOU",
             F7 => b"\x1bOV",
+            // F8: help with the text (step 1428, Quill).
+            F8 => b"\x1bOW",
             _ => b"",
         };
         if !seq.is_empty() {

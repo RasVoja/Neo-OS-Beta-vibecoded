@@ -1178,6 +1178,35 @@ expect "^The card is closed."
 expect "^The card ROOM: step 3/3, the lesson is done"
 expect "^  \[x\] ROOM "
 expect "^  \[ \] QUILL "
+# ASSIST 1428 (round 95): key sentences, dates, related texts and the
+# next step, by rules; a date goes into Today once.
+texts=$(mktemp -d)
+mkdir "$texts/school"
+cat > "$texts/school/a.txt" <<'TXT'
+The school gets ten computers in March. Lunch was at one and the coffee was cold.
+The computers for the school need programs. The walls are blue and the door is new.
+Send the list of programs for the school by Friday, please. It rained all day.
+TXT
+echo "Computers and programs of the school." > "$texts/school/b.txt"
+echo "A pie with cheese and eggs." > "$texts/school/c.txt"
+fresh_disk
+tar --format=ustar --owner=0 --group=0 --numeric-owner -rf "$rwdisk" -C "$texts" school
+rm -r "$texts"
+input='setenv lang en\rassist dh0:school/a.txt summary\rassist dh0:school/a.txt dates add\rassist dh0:school/a.txt dates add\rassist dh0:school/a.txt related\rassist dh0:school/a.txt next\rnote call the bank tomorrow\rassist notes add\rassist\rassist ram:none.md\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ASSIST: exit status $status, expected 33"
+expect "^  - The school gets ten computers in March.$"
+grep -q "^  - Lunch was" "$log" && fail "ASSIST picked the lunch"
+expect "a deadline: Send the list of programs for the school by Friday, please.$"
+expect "^Added to Today: 1"
+expect "^Added to Today: 0"
+expect "^Related texts: 1"
+expect " %  DH0:school/b.txt"
+expect "^The next step: Look at a related text: DH0:school/b.txt"
+expect "^It names a date: ASSIST NOTES ADD"
+expect "^  today:\|^  this week:"
+expect "^No file ram:none.md"
 # CATCH 889 (round 92): a tone into the line input comes back out of the
 # WAV with its pitch, without a jump, over two files. SDL's disk driver
 # feeds the tone; where QEMU has no SDL the input is silence and only the
