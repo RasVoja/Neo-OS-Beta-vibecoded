@@ -1151,6 +1151,17 @@ rm -f "$wav" "$radiolog"
 mv "$kept" "$rwdisk"
 diskfile=$olddiskfile
 diskopt=$olddiskopt
+# Quill as printed 1433 (round 93): what is on the page of a Markdown
+# document and of the web page made from it, and the setting.
+input='setenv lang en\rquill new ram:n.md\rquill printed ram:n.md\rquill mode ram:n.md html\rquill printed ram:n.html\rtype ram:n.html\rmenu set quillview off\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Quill as printed: exit status $status, expected 33"
+expect "^As printed: ram:n.md"
+expect "^As printed: ram:n.html"
+[ "$(grep -c "headings 1, paragraphs 1, items 2, tables 0, pictures 0" "$log")" -eq 2 ] || fail "the web page has another content than its Markdown"
+expect "^<p>Prvi pasus. <strong>Podebljano</strong>, <em>iskošeno</em>, <a href=\"https://example.org\">link</a>."
+expect "Quill as printed (QUILLVIEW): off"
 # CATCH 889 (round 92): a tone into the line input comes back out of the
 # WAV with its pitch, without a jump, over two files. SDL's disk driver
 # feeds the tone; where QEMU has no SDL the input is silence and only the

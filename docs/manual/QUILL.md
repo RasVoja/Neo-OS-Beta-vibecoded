@@ -11,9 +11,13 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 | Task | How |
 | --- | --- |
 | Start a document | `QUILL OPEN DH0:Documents/letter.md`; a file that does not exist is made when it is saved |
-| Write | Type; Enter starts a new line, Tab is four spaces. Serbian letters work with the Serbian keyboard layout |
+| Write | Markdown and HTML open *as printed*: bold is bold, italics lean, headings are bigger, lists, tables and pictures look as on paper. Type right there; Enter starts a paragraph (or the next item). Serbian letters work with the Serbian keyboard layout |
+| Style | Mark words and click *B*, *I*, *S* (struck) or *<>* (code) on the style strip; with nothing marked, the style is for what you type next. *Text*, *H1* to *H3*, *·*, *1.*, *[x]*, *„”* and *{}* change the whole paragraph, or every marked one; a second click makes it plain text again |
+| Tables | *Table* puts in three by three cells; Tab goes to the next one, and from the last one makes a new row |
+| Pictures | *Picture* asks for the file (JPEG or QOI, by its name beside the document or in full, `DH0:Pictures/cat.jpg`); it is shown small, with its words below |
+| Links | Mark the words, Ctrl+K, type the address, Enter. On a link the status line shows its address, and Ctrl+K changes it (an empty address takes the link off) |
 | Move | Arrows, Home, End; the mouse wheel scrolls |
-| See Markdown without marks | On every line except the cursor's the marks are hidden: headings in colour and underlined, items with a bullet, quotes with a bar, **bold** and links in the accent colour |
+| See the marks | F5 (or *Marks* on the strip) shows the file's own text; F5 again goes back. There, on every line except the cursor's the marks are hidden: headings in colour and underlined, items with a bullet, quotes with a bar, **bold** and links in the accent colour |
 | Save | Ctrl+S, or Esc, which saves the changes and closes the window |
 | Open a Word or LibreOffice document | Double click it, `OPEN letter.docx`, or `QUILL OPEN letter.docx` (also `.odt`). It opens as Markdown; Ctrl+S saves it back as the same kind of file, which Word and LibreOffice open |
 | Make a Word or LibreOffice file from a note | `QUILL EXPORT note.md DOCX` (or `ODT`), or `CONVERT note.md TO DOCX`; in the window F4 (*As…*) with a name ending in `.docx` or `.odt` |
@@ -25,7 +29,9 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 
 | Command or key | What it does |
 | --- | --- |
-| `QUILL OPEN <file>` (SR `PERO OTVORI`) | the writing window |
+| `QUILL OPEN <file> [WYSIWYG\|MARKS]` (SR `PERO OTVORI`) | the writing window, as printed or with the marks |
+| `MENU SET QUILLVIEW ON\|OFF` | how Quill opens documents: as printed (ON) or with the marks; also Prefs › Language and keyboard › *Quill shows* |
+| `QUILL PRINTED <file>` (SR `PERO ODSTAMPANO`) | what is on the page: headings, paragraphs, items, tables, pictures, its height, and how many parts Quill does not know |
 | `QUILL NEW <file>` | a new empty document |
 | `QUILL VIEW <file>` | Markdown shown in Neo DOS |
 | `QUILL MODE <file> TEXT\|MARKDOWN\|HTML` | the document in another mode (a new file beside it) |
@@ -34,7 +40,12 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 | `CONVERT <file.md> TO DOCX\|ODT` | a note as a Word or LibreOffice document |
 | `QUILL LETTER`, `MAIL`, `MAP`, `WRITE` | letter, `.eml`, map link, quick writing |
 | Arrows, Home, End | the cursor |
-| Backspace | deletes the letter before the cursor |
+| Backspace, Delete | delete the letter before and after the cursor; at the start of an item or heading Backspace first makes it plain text, then joins it with the one above |
+| Page Up, Page Down | a page up, a page down |
+| F5 | as printed or the marks |
+| F6, then Left and Right, Enter | walks the style strip without a mouse; Esc leaves it |
+| Tab, Shift+Tab | the next and previous cell of a table; an item deeper and back; elsewhere four spaces |
+| HTML Quill does not know | scripts, videos, forms and comments stay in the file as they are and are shown as a grey box |
 | Ctrl+S / Esc | saves / saves and closes |
 | The buttons on top | Open, Save (lit while there is something to save), As…, B, Link, Symbol, Find, Export, Undo, Redo, ?: each does what its key does, so Quill works with the mouse alone |
 | F3 or *Open* | the documents of the file's folder (.md, .txt, .html, .docx, .odt) in a box; a click or Enter opens one in the same window (the one open now is saved first), Esc cancels |
@@ -55,7 +66,7 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 | Neo menu › Programs › *Quill (write)* | opens `DH0:Documents/Beleska.md` in the window |
 | Ctrl+E, then P, E or H | saves, then exports to PDF, EPUB or HTML beside the file |
 | Ctrl+O | the headings in a box; arrows choose, Enter goes there |
-| Ctrl+B, Ctrl+K | puts `**` around the selection (bold), or `[` `]()` (a link, the cursor in the brackets for the address) |
+| Ctrl+B, Ctrl+I, Ctrl+K | bold, italics, a link (in the marks view Ctrl+K puts `[` `]()` with the cursor where the address goes) |
 | `#`, `##`, `###` | heading, sub-heading |
 | `-` or `*`, `>` | list item, quote |
 | `**bold**`, `[text](address)` | bold, link |

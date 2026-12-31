@@ -605,6 +605,27 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fr. Quill as printed (31 December 2026, round 93)
+
+About 10 minutes, with your own `.md` and `.html` files. Tested so far in a virtual machine only.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `QUILL OPEN DH0:Documents/proba.md`, click *H1*, write a title, Enter, a few words | a white sheet; the title is big, Enter goes back to plain text |
+| 2 | Mark a word (Shift and the arrows, or Shift and a click), *B*, then *I* | it is bold and leans; the buttons are lit when the cursor is on it |
+| 3 | *·*, three items with Enter, then Enter on an empty one | a list with bullets, and the empty item ends it |
+| 4 | *Table*, write, Tab through the cells to the end | cells grow with the words; Tab in the last one makes a new row |
+| 5 | *Picture*, the name of a JPEG on your disk | the photo is small, with its name below |
+| 6 | Mark words, Ctrl+K, an address, Enter | a blue underlined link; the address is in the status line |
+| 7 | F5, look, F5 | the file's own marks, then the page again, the cursor in the same place |
+| 8 | Delete, Backspace, Ctrl+U a few times | deletes ahead and back; undo brings it back |
+| 9 | Open a web page saved from the Internet (`.html`), change a word, Ctrl+S | text, tables and links are there; scripts and forms are grey boxes; only your word has changed in the file |
+| 10 | `QUILL PRINTED` and the file, then `QUILL EXPORT` … `HTML`, open it on Windows | the same headings, lists and table |
+| 11 | Prefs › Language and keyboard › *Quill shows* › *The marks*, then open a document; put it back | it opens with the marks; F5 still changes it |
+| 12 | F1, F2, a right click, F6 and the arrows | the help, the manual, the menu, and the strip without a mouse |
+
+Same as a list: 1) heading; 2) bold, italics; 3) list; 4) table; 5) picture; 6) link; 7) F5; 8) Delete and undo; 9) a web page; 10) export; 11) Prefs; 12) help and keys.
+
 ## 4fq. Sonic Catcher: record sound (31 December 2026, round 92)
 
 About 10 minutes, with a microphone (or a phone on a cable into the blue jack). Recording from the built-in sound chip was tested in a virtual machine; **recording over USB, as on the WRX80 board and from a webcam, was never tried on a real device**, so this list matters.

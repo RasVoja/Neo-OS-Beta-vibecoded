@@ -382,18 +382,23 @@ pub(crate) fn tokens(t: &str, bl: &Block, base: Look, f: &mut dyn FnMut(Token)) 
                 _ => {}
             }
         }
-        if c == b'\n' {
+        // Two spaces at a line's end make a real new line; they are part
+        // of it.
+        let pad = b[i..].iter().take_while(|&&x| x == b' ').count();
+        let hard = pad >= 2 && b.get(i + pad) == Some(&b'\n');
+        if c == b'\n' || hard {
             // A line that goes on: one space, with the marks of the next
-            // line's start; two spaces before it make a real new line.
+            // line's start.
+            let from = i;
+            i += if hard { pad } else { 0 };
             let e = line_end(t, i + 1).min(end);
             let l = &t[i + 1..e];
             let skip = match (bl.what, start(l)) {
                 (What::Quote, Some((What::Quote, k))) => k,
                 _ => l.len() - l.trim_start().len(),
             };
-            let hard = i >= 2 && &b[i - 2..i] == b"  ";
-            f(one(i, 1 + skip, if hard { '\n' } else { ' ' }, look));
             i += 1 + skip;
+            f(one(from, i - from, if hard { '\n' } else { ' ' }, look));
             continue;
         }
         let ch = t[i..].chars().next().unwrap_or(' ');

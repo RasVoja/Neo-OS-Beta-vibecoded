@@ -2008,7 +2008,7 @@ Inspirisano: futuristički HUD kompleti za interfejs (Figma zajednica, 2024) i e
 
 | Korak | Krajnji korisnik | Napredni korisnik | Inspirisano | Verzija | Veličina |
 | --- | --- | --- | --- | --- | --- |
-| 1433 | **Pero kako će biti odštampano** (novo): u prozoru je jako zaista jako, kurziv nakošen, naslovi veći, liste, citati, tabele i slike izgledaju kao na papiru ili na veb strani; pišeš i menjaš tekst odmah tu, traka sa dugmadima stavlja jako, naslov, listu, link i tabelu, bez oznaka za učenje; isto za `.md` i `.html` | fajl ispod ostaje običan Markdown ili HTML; F5 menja *Kao odštampano* i *Oznake*, `PERO OTVORI <fajl> WYSIWYG`, `MENU SET QUILLVIEW`; nepoznat HTML ostaje kakav jeste i vidi se u sivom okviru | WordPerfect Reveal Codes (1980-e), Typora (2016), Dreamweaver prikaz dizajna (1997), Final Writer (Amiga, 1993) | 1.0, blok 6 (Pero do maksimuma) | 3 č-m |
+| 1433 | **Pero kako će biti odštampano** (**kodirano, runda 93, 31. decembar 2026**; pravi fontovi i strane su 1600 do 1611): u prozoru je jako zaista jako, kurziv nakošen, naslovi veći, liste, citati, tabele i slike izgledaju kao na papiru ili na veb strani; pišeš i menjaš tekst odmah tu, traka sa dugmadima stavlja jako, naslov, listu, link i tabelu, bez oznaka za učenje; isto za `.md` i `.html` | fajl ispod ostaje običan Markdown ili HTML; F5 menja *Kao odštampano* i *Oznake*, `PERO OTVORI <fajl> WYSIWYG`, `MENU SET QUILLVIEW`; nepoznat HTML ostaje kakav jeste i vidi se u sivom okviru | WordPerfect Reveal Codes (1980-e), Typora (2016), Dreamweaver prikaz dizajna (1997), Final Writer (Amiga, 1993) | 1.0, blok 6 (Pero do maksimuma) | 3 č-m |
 
 196 (WebKit prikaz) ostaje za strane sa skriptama i stilovima sa veba. 1.0 raste za **3 č-m**. Sledeći slobodan korak 1434.
 

@@ -205,12 +205,12 @@ impl Page {
                 let on = key == b'C';
                 let mut at = step(doc.at, on);
                 // By words: past this one, or to its start.
-                while ctrl {
+                loop {
                     let near = if on { t[..at].chars().next_back() } else { t[at..].chars().next() };
                     let far = if on { t[at..].chars().next() } else { t[..at].chars().next_back() };
                     let word = |c: Option<char>| c.is_some_and(char::is_alphanumeric);
                     let next = step(at, on);
-                    if next == at || (word(near) && !word(far)) {
+                    if !ctrl || next == at || (word(near) && !word(far)) {
                         break;
                     }
                     at = next;
@@ -475,8 +475,7 @@ impl Page {
     /// The sheet with the text. `folder` is the document's, for pictures.
     pub fn draw(&mut self, c: &Canvas, doc: &Doc, sel: Option<(usize, usize)>, shell: &crate::Shell, folder: &str) {
         let (text, kind) = (view(doc), self.kind);
-        let cur = self.caret(doc);
-        let tall = neo_page::height(text, kind, WIDE, &width);
+        let (cur, tall) = neo_page::caret_and_height(text, kind, WIDE, &width, doc.at);
         if self.follow {
             // The cursor's row stays on the screen, a row from its edge.
             if cur.y + MARGIN - 8 < self.top {
@@ -663,7 +662,7 @@ impl Page {
     }
 }
 
-/// `QUILL PAGE <file>` (SR `PERO STRANA`): what is on the printed page and
+/// `QUILL PRINTED <file>` (SR `PERO ODSTAMPANO`): what is on the printed page and
 /// how high it is, and what Quill keeps in a grey box as it is.
 pub fn describe(file: &str, text: &str, kind: Kind) {
     let (mut heads, mut paras, mut items, mut tables, mut pictures, mut boxes) = (0, 0, 0, 0, 0, 0);

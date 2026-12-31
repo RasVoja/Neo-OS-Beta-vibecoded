@@ -11,9 +11,13 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 | Zadatak | Kako |
 | --- | --- |
 | Nov dokument | `PERO OTVORI DH0:Documents/pismo.md`; fajl koji ne postoji nastaje pri čuvanju |
-| Pisanje | Kucaj; Enter je nov red, Tab četiri razmaka. Srpska slova rade sa srpskim rasporedom tastature |
+| Pisanje | Markdown i HTML se otvaraju *kao odštampani*: jako je jako, kurziv je nakošen, naslovi su veći, liste, tabele i slike su kao na papiru. Kucaj tu; Enter je nov pasus (ili sledeća stavka). Srpska slova rade sa srpskim rasporedom tastature |
+| Stil | Obeleži reči i klikni *B*, *I*, *S* (precrtano) ili *<>* (kod) na traci stilova; bez oznake stil važi za ono što sledeće kucaš. *Tekst*, *H1* do *H3*, *·*, *1.*, *[x]*, *„”* i *{}* menjaju ceo pasus, ili sve obeležene; drugi klik ga vraća u običan tekst |
+| Tabele | *Tabela* stavlja tri puta tri polja; Tab ide u sledeće, a iz poslednjeg pravi nov red |
+| Slike | *Slika* pita za fajl (JPEG ili QOI, imenom pored dokumenta ili punim, `DH0:Pictures/macka.jpg`); vidi se umanjena, sa rečima ispod |
+| Linkovi | Obeleži reči, Ctrl+K, upiši adresu, Enter. Na linku statusni red pokazuje adresu, a Ctrl+K je menja (prazna adresa skida link) |
 | Kretanje | Strelice, Home, End; točkić miša pomera tekst |
-| Markdown bez oznaka | U svakom redu osim onog sa kursorom oznake se ne vide: naslovi u boji i podvučeni, stavke sa tačkom, citati sa crtom, **jako** i linkovi u boji isticanja |
+| Vidi oznake | F5 (ili *Oznake* na traci) pokazuje sam tekst fajla; opet F5 vraća. Tamo se u svakom redu osim onog sa kursorom oznake ne vide: naslovi u boji i podvučeni, stavke sa tačkom, citati sa crtom, **jako** i linkovi u boji isticanja |
 | Čuvanje | Ctrl+S, ili Esc, koji čuva izmene i zatvara prozor |
 | Otvori Word ili LibreOffice dokument | Dupli klik na njega, `OTVORI pismo.docx` ili `PERO OTVORI pismo.docx` (i `.odt`). Otvara se kao Markdown; Ctrl+S ga vraća u istu vrstu fajla, koju Word i LibreOffice otvaraju |
 | Napravi Word ili LibreOffice fajl od beleške | `PERO IZVEZI beleska.md DOCX` (ili `ODT`), ili `PRETVORI beleska.md U DOCX`; u prozoru F4 (*Kao…*) sa imenom koje se završava na `.docx` ili `.odt` |
@@ -25,7 +29,9 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 
 | Naredba ili taster | Šta radi |
 | --- | --- |
-| `PERO OTVORI <fajl>` (EN `QUILL OPEN`) | prozor za pisanje |
+| `PERO OTVORI <fajl> [WYSIWYG\|OZNAKE]` (EN `QUILL OPEN`) | prozor za pisanje, kao odštampano ili sa oznakama |
+| `MENU SET QUILLVIEW ON\|OFF` | kako Pero otvara dokumente: kao odštampane (ON) ili sa oznakama; i Podešavanja › Jezik i tastatura › *Pero prikazuje* |
+| `PERO ODSTAMPANO <fajl>` (EN `QUILL PRINTED`) | šta je na strani: naslovi, pasusi, stavke, tabele, slike, visina, i koliko delova Pero ne poznaje |
 | `PERO NEW <fajl>` | nov prazan dokument |
 | `PERO VIEW <fajl>` | Markdown prikazan u Neo DOS-u |
 | `PERO MODE <fajl> TEXT\|MARKDOWN\|HTML` | dokument u drugom režimu (nov fajl pored) |
@@ -34,7 +40,12 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 | `PRETVORI <fajl.md> U DOCX\|ODT` | beleška kao Word ili LibreOffice dokument |
 | `PERO DOPIS`, `MAIL`, `MAP`, `PIŠI` | dopis, `.eml`, link za mapu, brzo pisanje |
 | Strelice, Home, End | kursor |
-| Backspace | briše slovo pre kursora |
+| Backspace, Delete | brišu slovo pre i posle kursora; na početku stavke ili naslova Backspace prvo pravi običan tekst, pa ga spaja sa onim iznad |
+| Page Up, Page Down | strana gore, strana dole |
+| F5 | kao odštampano ili oznake |
+| F6, pa levo i desno, Enter | hoda po traci stilova bez miša; Esc izlazi |
+| Tab, Shift+Tab | sledeće i prethodno polje tabele; stavka dublje i nazad; drugde četiri razmaka |
+| HTML koji Pero ne poznaje | skripte, video, obrasci i komentari ostaju u fajlu kakvi jesu i vide se kao siv okvir |
 | Ctrl+S / Esc | čuva / čuva i zatvara |
 | Dugmad gore | Otvori, Sačuvaj (svetli dok ima šta da se sačuva), Kao…, B, Link, Znak, Nađi, Izvoz, Vrati, Ponovi, ?: svako radi isto što i njegov taster, pa Pero radi i samo mišem |
 | F3 ili *Otvori* | dokumenti iz fascikle fajla (.md, .txt, .html, .docx, .odt) u okviru; klik ili Enter otvara jedan u istom prozoru (otvoreni se prvo sačuva), Esc odustaje |
@@ -55,7 +66,7 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 | Neo meni › Programi › *Pero (piši)* | otvara `DH0:Documents/Beleska.md` u prozoru |
 | Ctrl+E, pa P, E ili H | čuva, pa izvozi u PDF, EPUB ili HTML pored fajla |
 | Ctrl+O | naslovi u okviru; strelice biraju, Enter ide tamo |
-| Ctrl+B, Ctrl+K | stavlja `**` oko označenog (jako), ili `[` `]()` (link, kursor u zagradi za adresu) |
+| Ctrl+B, Ctrl+I, Ctrl+K | jako, kurziv, link (u prikazu oznaka Ctrl+K stavlja `[` `]()` sa kursorom gde ide adresa) |
 | `#`, `##`, `###` | naslov, podnaslov |
 | `-` ili `*`, `>` | stavka, citat |
 | `**jako**`, `[tekst](adresa)` | jako, link |

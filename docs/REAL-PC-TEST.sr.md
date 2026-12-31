@@ -605,6 +605,27 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fr. Pero kao na papiru (31. decembar 2026, runda 93)
+
+Oko 10 minuta, sa tvojim `.md` i `.html` fajlovima. Zasad provereno samo u virtuelnoj mašini.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PERO OTVORI DH0:Documents/proba.md`, klikni *H1*, napiši naslov, Enter, nekoliko reči | beo list; naslov je velik, Enter vraća na običan tekst |
+| 2 | Obeleži reč (Shift i strelice, ili Shift i klik), *B*, pa *I* | jaka je i nakošena; dugmad svetle kad je kursor na njoj |
+| 3 | *·*, tri stavke sa Enter, pa Enter na praznoj | lista sa tačkama, a prazna stavka je završava |
+| 4 | *Tabela*, piši, Tab kroz polja do kraja | polja rastu sa rečima; Tab u poslednjem pravi nov red |
+| 5 | *Slika*, ime JPEG-a sa tvog diska | fotografija je umanjena, sa imenom ispod |
+| 6 | Obeleži reči, Ctrl+K, adresa, Enter | plav podvučen link; adresa je u statusnom redu |
+| 7 | F5, pogledaj, F5 | oznake iz fajla, pa opet strana, kursor na istom mestu |
+| 8 | Delete, Backspace, nekoliko puta Ctrl+U | briše napred i nazad; poništavanje vraća |
+| 9 | Otvori veb stranu sačuvanu sa interneta (`.html`), promeni reč, Ctrl+S | tekst, tabele i linkovi su tu; skripte i obrasci su sivi okviri; u fajlu je promenjena samo tvoja reč |
+| 10 | `PERO ODSTAMPANO` i fajl, pa `PERO IZVEZI` … `HTML`, otvori na Windows-u | isti naslovi, liste i tabela |
+| 11 | Podešavanja › Jezik i tastatura › *Pero prikazuje* › *Oznake*, pa otvori dokument; vrati | otvara se sa oznakama; F5 i dalje menja |
+| 12 | F1, F2, desni klik, F6 i strelice | pomoć, priručnik, meni, i traka bez miša |
+
+Isto kao lista: 1) naslov; 2) jako i kurziv; 3) lista; 4) tabela; 5) slika; 6) link; 7) F5; 8) Delete i poništavanje; 9) veb strana; 10) izvoz; 11) Podešavanja; 12) pomoć i tasteri.
+
 ## 4fq. Sonic Catcher: snimi zvuk (31. decembar 2026, runda 92)
 
 Oko 10 minuta, sa mikrofonom (ili telefonom na kablu u plavom ulazu). Snimanje sa ugrađenog zvučnog čipa je probano u virtuelnoj mašini; **snimanje preko USB-a, kao na WRX80 ploči i sa veb kamere, nije nikad probano na pravom uređaju**, pa je ova lista važna.

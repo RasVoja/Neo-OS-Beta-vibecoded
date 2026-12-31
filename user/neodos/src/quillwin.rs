@@ -1581,6 +1581,12 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                             continue;
                         }
                         (4 | 5 | 6, _) => {}
+                        // Esc here may begin F1 again: it closes the help
+                        // when nothing follows it.
+                        (0, 0x1B) if help => {
+                            esc = 1;
+                            continue;
+                        }
                         _ if help => help = false,
                         (2, k @ (b'C' | b'D')) if page.strip.is_some() => page.strip_key(k == b'C'),
                         (2, k @ (b'A' | b'B' | b'C' | b'D' | b'H' | b'F')) => {
@@ -1917,6 +1923,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
             picking = false;
             outline = None;
             manual = None;
+            esc = 0;
+            redraw = true;
+        }
+        if esc == 1 && help {
+            help = false;
             esc = 0;
             redraw = true;
         }

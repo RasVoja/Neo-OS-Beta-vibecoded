@@ -99,79 +99,7 @@ fn mode_word(m: Mode) -> neo_rt::lang::Txt {
 }
 
 fn escape(out: &mut Buf, t: &str) {
-    for c in t.chars() {
-        match c {
-            '&' => out.push("&amp;"),
-            '<' => out.push("&lt;"),
-            '>' => out.push("&gt;"),
-            '"' => out.push("&quot;"),
-            c => {
-                let mut e = [0u8; 4];
-                out.push(c.encode_utf8(&mut e));
-            }
-        }
-    }
-}
-
-/// Bold, italic, code and links inside one line, as XHTML.
-fn inline(out: &mut Buf, t: &str) {
-    let b = t.as_bytes();
-    let mut i = 0;
-    let mut start = 0;
-    let mut bold = false;
-    let mut ital = false;
-    while i < b.len() {
-        let rest = &t[i..];
-        let flush = |out: &mut Buf, from: usize, to: usize| escape(out, &t[from..to]);
-        if rest.starts_with("**") {
-            flush(out, start, i);
-            out.push(if bold { "</strong>" } else { "<strong>" });
-            bold = !bold;
-            i += 2;
-            start = i;
-        } else if b[i] == b'*' || b[i] == b'_' && (i == 0 || b[i - 1] == b' ' || ital) {
-            flush(out, start, i);
-            out.push(if ital { "</em>" } else { "<em>" });
-            ital = !ital;
-            i += 1;
-            start = i;
-        } else if b[i] == b'`' {
-            if let Some(end) = rest[1..].find('`') {
-                flush(out, start, i);
-                out.push("<code>");
-                escape(out, &rest[1..1 + end]);
-                out.push("</code>");
-                i += end + 2;
-                start = i;
-            } else {
-                i += 1;
-            }
-        } else if b[i] == b'[' {
-            let link = rest.find("](").and_then(|m| rest[m..].find(')').map(|e| (m, m + e)));
-            if let Some((m, e)) = link {
-                flush(out, start, i);
-                out.push("<a href=\"");
-                escape(out, &rest[m + 2..e]);
-                out.push("\">");
-                escape(out, &rest[1..m]);
-                out.push("</a>");
-                i += e + 1;
-                start = i;
-            } else {
-                i += 1;
-            }
-        } else {
-            // Whole letters: Serbian and Cyrillic take two bytes.
-            i += rest.chars().next().map_or(1, char::len_utf8);
-        }
-    }
-    escape(out, &t[start..]);
-    if ital {
-        out.push("</em>");
-    }
-    if bold {
-        out.push("</strong>");
-    }
+    neo_page::escape(t, &mut |s| out.push(s));
 }
 
 /// The marks gone from one line (for text, VIEW and PDF): `**b**` → b,
@@ -256,78 +184,13 @@ fn title(md: &str) -> &str {
     md.lines().find_map(|l| l.trim_start().strip_prefix("# ")).map_or("Quill", str::trim)
 }
 
-/// Markdown to the body of an XHTML page.
-fn md_to_html(md: &str, out: &mut Buf) {
-    let mut open: Option<Kind> = None;
-    let mut code = false;
-    let close = |out: &mut Buf, open: &mut Option<Kind>| match open.take() {
-        Some(Kind::Para) => out.push("</p>\n"),
-        Some(Kind::Bullet) => out.push("</ul>\n"),
-        Some(Kind::Number) => out.push("</ol>\n"),
-        Some(Kind::Quote) => out.push("</blockquote>\n"),
-        _ => {}
-    };
-    for line in md.lines() {
-        if line.trim_start().starts_with("```") {
-            close(out, &mut open);
-            out.push(if code { "</pre>\n" } else { "<pre>" });
-            code = !code;
-            continue;
-        }
-        let (k, text) = kind(line, code);
-        match k {
-            Kind::Code => {
-                escape(out, text);
-                out.push("\n");
-            }
-            Kind::Blank => close(out, &mut open),
-            Kind::Rule => {
-                close(out, &mut open);
-                out.push("<hr />\n");
-            }
-            Kind::Heading(n) => {
-                close(out, &mut open);
-                let tag = [b'h', b'0' + n];
-                out.push("<");
-                out.bytes(&tag);
-                out.push(">");
-                inline(out, text);
-                out.push("</");
-                out.bytes(&tag);
-                out.push(">\n");
-            }
-            Kind::Para | Kind::Quote => {
-                if open != Some(k) {
-                    close(out, &mut open);
-                    out.push(if k == Kind::Para { "<p>" } else { "<blockquote>" });
-                    open = Some(k);
-                } else {
-                    out.push(if k == Kind::Para { "\n" } else { "<br />" });
-                }
-                inline(out, text);
-            }
-            Kind::Bullet | Kind::Number => {
-                if open != Some(k) {
-                    close(out, &mut open);
-                    out.push(if k == Kind::Bullet { "<ul>\n" } else { "<ol>\n" });
-                    open = Some(k);
-                }
-                out.push("<li>");
-                inline(out, text);
-                out.push("</li>\n");
-            }
-        }
-    }
-    close(out, &mut open);
-    if code {
-        out.push("</pre>\n");
-    }
-}
-
 const STYLE: &str = "body{font-family:sans-serif;max-width:42em;margin:2em auto;line-height:1.5;padding:0 1em}\
-code,pre{font-family:monospace;background:#f2f2f2}pre{padding:.6em}blockquote{border-left:3px solid #0d6f78;margin-left:0;padding-left:1em;color:#444}";
+code,pre{font-family:monospace;background:#f2f2f2}pre{padding:.6em}blockquote{border-left:3px solid #0d6f78;margin-left:0;padding-left:1em;color:#444}\
+table{border-collapse:collapse}td,th{border:1px solid #aaa;padding:.2em .6em;text-align:left}img{max-width:100%}";
 
-fn html_page(md: &str, lang: &str, out: &mut Buf) {
+/// `pictures`: they stay beside the page (not in an e-book, which has no
+/// place for them yet).
+fn html_page(md: &str, lang: &str, pictures: bool, out: &mut Buf) {
     out.push("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"");
     out.push(lang);
     out.push("\" xml:lang=\"");
@@ -337,7 +200,8 @@ fn html_page(md: &str, lang: &str, out: &mut Buf) {
     out.push("</title>\n<style>");
     out.push(STYLE);
     out.push("</style>\n</head>\n<body>\n");
-    md_to_html(md, out);
+    // Step 1433: by the same page the window shows.
+    neo_page::to_html(md, pictures, &mut |s| out.push(s));
     out.push("</body>\n</html>\n");
 }
 
@@ -628,7 +492,7 @@ fn epub(md: &str, lang: &str, zip: &mut [u8], scratch: &mut [u8]) -> Option<usiz
     let n = b.n;
     w.add_packed("OEBPS/nav.xhtml", &scratch[..n], date, time).ok()?;
     let mut b = Buf::new(scratch);
-    html_page(md, lang, &mut b);
+    html_page(md, lang, false, &mut b);
     if b.full {
         return None;
     }
@@ -859,7 +723,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
     };
     let text = core::str::from_utf8(&inbuf[..n]).unwrap_or("");
     let out = unsafe { &mut *core::ptr::addr_of_mut!(OUT) };
-    if is("page", "strana") {
+    if is("printed", "odstampano") {
         // Step 1433: what the printed page has.
         let kind = if mode_of(file) == Mode::Html { neo_page::Kind::Html } else { neo_page::Kind::Md };
         crate::quillpage::describe(file, text, kind);
@@ -902,7 +766,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
         let from = mode_of(file);
         let mut b = Buf::new(out);
         match (from, mode) {
-            (Mode::Markdown, Mode::Html) => html_page(text, doc_lang(), &mut b),
+            (Mode::Markdown, Mode::Html) => html_page(text, doc_lang(), true, &mut b),
             (Mode::Markdown, Mode::Text) => text_lines(text, 76, |_, l| {
                 b.push(l);
                 b.push("\n");
@@ -926,7 +790,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
                 }
                 let m = md.n;
                 let esc = core::str::from_utf8(&unsafe { &*core::ptr::addr_of!(ZIP) }[..m]).unwrap_or("");
-                html_page(esc, doc_lang(), &mut b);
+                html_page(esc, doc_lang(), true, &mut b);
             }
             _ => b.push(text),
         }
@@ -975,7 +839,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
             (html_to_text(text, zip), text.as_bytes())
         } else {
             let mut h = Buf::new(zip);
-            html_page(text, doc_lang(), &mut h);
+            html_page(text, doc_lang(), false, &mut h);
             let hn = h.n;
             (text, &zip[..hn])
         };
@@ -1028,7 +892,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
         let (ext, bytes, what): (&str, usize, &str) = match kindw.to_ascii_lowercase_first() {
             b'h' => {
                 let mut b = Buf::new(out);
-                html_page(md, doc_lang(), &mut b);
+                html_page(md, doc_lang(), true, &mut b);
                 (".html", b.n, "HTML")
             }
             b'p' => {
@@ -1107,7 +971,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
         }
         return;
     }
-    println!("QUILL [NEW|LETTER|VIEW|PAGE|MODE|EXPORT|MAIL] <file> …");
+    println!("QUILL [NEW|LETTER|VIEW|PRINTED|MODE|EXPORT|MAIL] <file> …");
 }
 
 /// The words of an HTML page, without its tags (for VIEW and MODE).

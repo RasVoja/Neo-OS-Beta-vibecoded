@@ -108,6 +108,7 @@ fn markdown_that_is_not_marks() {
     assert_eq!(show("2 * 3 * 4 and snake_case_name, a ** b", Md), ["p 2 * 3 * 4 and snake_case_name, a ** b"]);
     assert_eq!(show("\\*not\\* **open", Md), ["p *not* **open"]);
     assert_eq!(show("***both*** &amp; ~~old~~", Md), ["p {B}{I}both{/B}{/I} & {S}old"]);
+    assert_eq!(show("one  \n> two\nthree   \n  four  ", Md), ["p one  ", "q two", "p three\nfour  "]);
     assert_eq!(show("Đura č ž **ш**", Md), ["p Đura č ž {B}ш"]);
 }
 
@@ -543,4 +544,33 @@ fn nested(t: &str) -> bool {
         }
     }
     open.is_empty()
+}
+
+#[test]
+fn web_page() {
+    let web = |t: &str, p| {
+        let mut s = String::new();
+        to_html(t, p, &mut |x| s.push_str(x));
+        s
+    };
+    assert_eq!(
+        web("# T & co\n\nTekst sa *kurzivom*", true),
+        "<h1>T &amp; co</h1>\n<p>Tekst sa <em>kurzivom</em></p>\n"
+    );
+    assert_eq!(
+        web("a **b *c** d* [x](u?a&b)", true),
+        "<p>a <strong>b <em>c</em></strong><em> d</em> <a href=\"u?a&amp;b\">x</a></p>\n"
+    );
+    assert_eq!(
+        web("- a\n  - b\n- c\n1. d\n\n> q\n\n---", true),
+        "<ul>\n<li>a\n<ul>\n<li>b</li>\n</ul>\n</li>\n<li>c</li>\n</ul>\n<ol>\n<li>d</li>\n</ol>\n<blockquote>\n<p>q</p>\n</blockquote>\n<hr />\n"
+    );
+    assert_eq!(
+        web("| a | b |\n|--|--|\n| 1 |  |\n\n![w](f.png)\n\n```\nx < y\n```", true),
+        "<table>\n<tr><th>a</th><th>b</th></tr>\n<tr><td>1</td><td></td></tr>\n</table>\n<p><img src=\"f.png\" alt=\"w\" /></p>\n<pre>x &lt; y\n</pre>\n"
+    );
+    assert_eq!(web("![w](f.png)\n\n<b>x</b>", false), "<p>w</p>\n");
+    // What the export writes, the page reads back the same.
+    let t = "# T\n\na **b** *c* `d`\n\n- x\n- y\n\n| a | b |\n|--|--|\n| 1 | 2 |\n";
+    assert_eq!(show(&web(t, true), Html), show(t, Md));
 }

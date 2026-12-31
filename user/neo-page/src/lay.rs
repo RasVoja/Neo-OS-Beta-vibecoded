@@ -163,18 +163,21 @@ pub fn lay(text: &str, kind: Kind, page: i32, width: Width, f: &mut dyn FnMut(&R
     let mut cols = [0i32; COLS];
     let mut count = 0usize;
     let (mut row_y, mut row_h) = (0, 0);
+    let mut table = (0, text.len());
     blocks(text, kind, &mut |b| {
         if let What::Cell { row, col, .. } = b.what {
             if col == 0 {
                 if row == 0 {
                     y += above(before, b.what);
                     // The table starts: its columns by their longest words.
-                    (cols, count) = columns(text, kind, b.outer.0, page, width);
+                    table = around(text, kind, b.outer.0);
+                    let t = &text[table.0..table.1];
+                    (cols, count) = columns(t, kind, b.outer.0 - table.0, page, width);
                 } else {
                     y = row_y + row_h;
                 }
                 row_y = y;
-                row_h = row_height(text, kind, b.outer.0, row, &cols, width);
+                row_h = row_height(&text[table.0..table.1], kind, b.outer.0 - table.0, row, &cols, width);
             }
             let k = (col as usize).min(COLS - 1);
             if k < count {
@@ -201,6 +204,31 @@ pub fn lay(text: &str, kind: Kind, page: i32, width: Width, f: &mut dyn FnMut(&R
         index += 1;
     });
     y
+}
+
+/// The part of the text that holds the table whose first cell begins at
+/// `from`, so its sizes need not read the whole document.
+fn around(t: &str, kind: Kind, from: usize) -> (usize, usize) {
+    let all = (0, t.len());
+    match kind {
+        Kind::Md => {
+            let start = t[..from].rfind('\n').map_or(0, |k| k + 1);
+            let mut end = start;
+            while end < t.len() && t[end..].trim_start_matches(' ').starts_with('|') {
+                end = t[end..].find('\n').map_or(t.len(), |k| end + k + 1);
+            }
+            (start, end)
+        }
+        Kind::Html => {
+            let start = t[..from].rfind("<table");
+            let end = t[from..].find("</table>").map(|k| from + k + 8);
+            match (start, end) {
+                // A table inside a table: the whole text says which row.
+                (Some(a), Some(e)) if !t[from..e].contains("<table") && !t[a..from].contains("</table") => (a, e),
+                _ => all,
+            }
+        }
+    }
 }
 
 /// The table that begins at `from`: how wide each column is.
@@ -282,15 +310,20 @@ fn stops(r: &Row, f: &mut dyn FnMut(Caret)) {
 
 /// Where the cursor at `at` is drawn: the last place not after it.
 pub fn caret(text: &str, kind: Kind, page: i32, width: Width, at: usize) -> Caret {
+    caret_and_height(text, kind, page, width, at).0
+}
+
+/// The same, and the whole height.
+pub fn caret_and_height(text: &str, kind: Kind, page: i32, width: Width, at: usize) -> (Caret, i32) {
     let mut found: Option<Caret> = None;
-    lay(text, kind, page, width, &mut |r| {
+    let tall = lay(text, kind, page, width, &mut |r| {
         stops(r, &mut |c| {
             if found.is_none() || c.at <= at {
                 found = Some(c);
             }
         });
     });
-    found.unwrap_or_default()
+    (found.unwrap_or_default(), tall)
 }
 
 /// The place in the text nearest to a click at `x`, `y`.

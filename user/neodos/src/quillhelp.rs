@@ -61,8 +61,8 @@ const GUIDE: [Pair; 8] = [
 const REFERENCE: [Pair; 30] = [
     ("QUILL OPEN <fajl> [WYSIWYG|MARKS]  prozor za pisanje", "QUILL OPEN <file> [WYSIWYG|MARKS]  the writing window"),
     (
-        "QUILL PAGE <fajl>       šta je na strani, i sivi okviri",
-        "QUILL PAGE <file>       what is on the page, and grey boxes",
+        "QUILL PRINTED <fajl>    šta je na strani, i sivi okviri",
+        "QUILL PRINTED <file>    what is on the page, and grey boxes",
     ),
     ("MENU SET QUILLVIEW OFF  Pero otvara sa oznakama", "MENU SET QUILLVIEW OFF  Quill opens with the marks"),
     ("QUILL NEW <fajl>        nov prazan dokument", "QUILL NEW <file>        a new empty document"),

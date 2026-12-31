@@ -12,6 +12,8 @@
 //! - `edit` changes the text: typing, Enter, Backspace, bold, headings,
 //!   lists, links and tables, in Markdown marks or HTML tags.
 //!
+//! - `to_html` writes the same page as XHTML (`QUILL EXPORT`).
+//!
 //! No memory of its own, no I/O; the host tests run it on a PC.
 //!
 //! Inspired by: WordPerfect's Reveal Codes (1980s), Final Writer (Amiga,
@@ -20,12 +22,14 @@
 
 pub mod edit;
 mod html;
+mod html_out;
 mod lay;
 mod md;
 #[cfg(test)]
 mod tests;
 
-pub use lay::{caret, height, hit, lay, left, right, up_down, Caret, Placed, Row};
+pub use html_out::{escape, to_html};
+pub use lay::{caret, caret_and_height, height, hit, lay, left, right, up_down, Caret, Placed, Row};
 
 pub const VERSION: &str = "0.1";
 
