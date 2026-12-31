@@ -145,7 +145,9 @@ fn a_whole_day_and_its_awards() {
     assert!(!ids.contains(&"a22.most"), "not on the hard level");
     // Every kind of moment was heard (`neo-3dsound`, step 797).
     let heard = HEARD.with(|h| h.borrow().clone());
-    for want in [Sfx::Zap, Sfx::Boom, Sfx::Thud, Sfx::Win, Sfx::Award] {
+    for want in
+        [Sfx::Zap, Sfx::Boom, Sfx::Win, Sfx::Award, Sfx::Bee, Sfx::BeeDown, Sfx::RotorDown, Sfx::TracksDown, Sfx::Clang]
+    {
         assert!(heard.contains(&want), "{want:?} not in {heard:?}");
     }
     assert!(!ids.contains(&"a22.daljinski"), "no game pad");
@@ -529,4 +531,42 @@ fn every_upgrade_does_what_its_card_says() {
         n += 1;
     }
     assert!(g.score == 15 && g.heat < 100, "{} {}", g.score, g.heat);
+}
+
+#[test]
+fn droids_and_things_have_their_own_sound() {
+    // A Hornet: its blades, a warning, half a second later the rocket.
+    for (kind, engine, warns, fires) in
+        [(Foe::Hornet, Sfx::Rotor, Sfx::Lock, Sfx::Launch), (Foe::Ironclad, Sfx::Tracks, Sfx::Charge, Sfx::Cannon)]
+    {
+        let mut g = alone(kind, COLS * T / 2, 10 * T);
+        g.props.iter_mut().for_each(|p| p.hp = 0);
+        g.drones[0].reload = 60;
+        g.drones[0].heading = 1024;
+        let mut log = Vec::new();
+        for t in 0..70 {
+            g.step(Input::default());
+            log.extend(g.take_sounds().iter().map(|&(s, _, _)| (t, s)));
+        }
+        let when = |s| log.iter().find(|l| l.1 == s).unwrap_or_else(|| panic!("{s:?}: {log:?}")).0;
+        assert!(when(engine) < 30 && when(fires) - when(warns) == 24, "{log:?}");
+        // On the screen too, one row for each kind.
+        assert!(g.shown.iter().any(|s| s.0 == fires && s.3 > 0));
+        g.captions = true;
+        draw(&g, &mut Counter::default());
+    }
+    // Glass, stone and metal break each in its own way.
+    let mut g = Game::new(1, true);
+    g.key(Key::Enter);
+    for (kind, want) in [
+        (PropKind::Glass, Sfx::Glass),
+        (PropKind::Barrier, Sfx::Stone),
+        (PropKind::Container, Sfx::Metal),
+        (PropKind::Lamp, Sfx::Spark),
+    ] {
+        g.take_sounds();
+        let k = g.props.iter().position(|p| p.kind == kind && p.hp > 0).unwrap();
+        g.hit_prop(k, 9);
+        assert_eq!(g.take_sounds()[0].0, want);
+    }
 }

@@ -630,6 +630,25 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gi. Arena 22: the upgrade screen waits, and every droid has its sound (31 December 2026, round 109)
+
+About 10 minutes. Tried so far only in tests and in QEMU, where sound can be measured but not judged by ear. **Write down your BitLocker recovery key before testing.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `ARENA22`, win round 1 while holding the fire button | the upgrade screen stays; nothing is chosen by itself |
+| 2 | Click a card, then another | a click only marks; name, what it does, the change in numbers, Dijana's tip below |
+| 3 | R once, then R again | three other cards; the second time it says *used today* |
+| 4 | *Next round* or Enter | round 2 begins; at the next screen *Your robot* shows what you took |
+| 5 | `ARENA22 UPGRADE ALL`, play again | all twelve cards; arrows, 1 to 9 or a click mark |
+| 6 | Listen in round 2 and 3 | the Bumblebee buzzes, the Hornet's blades beat, the Ironclad rumbles, each from its side; three beeps before a rocket, a rising hum before the Ironclad fires |
+| 7 | Break glass, a barrier, a container, a lamp | four different sounds |
+| 8 | C in a round | *Sound on screen*: the name and an arrow to the side it comes from |
+| 9 | `GAMESOUND RETRO`, `GAMESOUND PLAY LOCK`, then `GAMESOUND MODERN` | the same sound as from an old chip, then clean |
+| 10 | Prefs › User › *Games: droids* and the three below | each slider changes only its group |
+
+Please write which sound is too loud, too quiet or unpleasant: that is what a test cannot tell.
+
 ## 4gh. The Arc B580 shows whole pictures: the first try (31 December 2026, round 108)
 
 About 3 minutes, on the PC with the Arc B580. Tried only on a pretend card in tests so far, so **save your work first**. **Write down your BitLocker recovery key before testing.** Neo puts the card back by itself after five seconds; if the picture is not right after that, hold Shift+Alt+Alt for two seconds, and if that does not help, the Reset button.

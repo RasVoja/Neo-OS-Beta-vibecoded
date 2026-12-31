@@ -4440,6 +4440,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 109 of 31 December 2026: Arena 22, the upgrade screen and the sounds (1644, 1645)
+
+The owner after S-188: *the upgrade screen should stay longer, not only until a click*, and *better sound*.
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1644 | after a round the screen waits as long as you like; a click or a key marks a card, only *Next round* or Enter takes it; three cards of twelve, each with a picture, a line and the change in numbers; R draws again once a day | `ARENA22 UPGRADE [ONE\|SAME\|ALL]` (`NADOGRADNJA JEDNA\|ISTE\|SVE`), Prefs › Devices; what each robot had the last time is in `ENVARC:arena22build` |
+| 1645 | 29 sounds in place of 8: every droid its engine, a warning half a second before it fires, its own shot and fall; glass, stone, sheet metal and lamps break each in their own way; C shows the names and sides on the screen | `GAMESOUND DROIDS\|WEAPONS\|WORLD\|SIGNS 0-100`, `MODERN\|RETRO`, `ONSCREEN ON\|OFF\|AUTO`, `LIST`, `PLAY <name>`; kept in `ENVARC:gamemix`; Prefs › User |
+
+- Differences from the plan: *Faster rocket lock* and *Ammo* need the weapons of step 1640, so today their places hold the *Jammer* and the *Loader*; the try-out of the new weapon comes with 1640 too. The Mole and the other new droids get their sounds with 1639.
+- Fixed on the way: the *round won* sound ended with a click; every sound now fades out in 10 ms.
+- Checked: 23 tests of the rules and 7 of the sounds; in QEMU the recorded sound of a round has the engines and no jump that would be heard as a click. Not yet heard by a person (REAL-PC-TEST 4gi).
+- About 400 h (2.5 person-months). Running total about 340.1 person-months, 6.36 % of 5 350.
+
 ## Round 108 of 31 December 2026: the Arc's display engine, first part (1260)
 
 | Part | End user | Power user |

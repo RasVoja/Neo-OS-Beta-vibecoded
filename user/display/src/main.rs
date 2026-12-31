@@ -409,6 +409,9 @@ fn contrast_mode() -> u64 {
 }
 /// `EASIER` 1 to 5 as Neo DOS last said (step 1500), for Prefs.
 static EASIER: AtomicU64 = AtomicU64::new(1);
+/// The games' sound (step 1645): the four groups a byte each, bit 32
+/// Retro, bits 40 and 41 sound on screen (off, on, as the captions).
+static GAME_MIX: AtomicU64 = AtomicU64::new(0x200_6464_6464);
 /// How Arena 22 is played (`neo_arena22::Options::number`), for Prefs.
 static ARENA22: AtomicU64 = AtomicU64::new(0x1010);
 /// The window in front when the magnifier last looked (step 1503).
@@ -4993,6 +4996,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("gamesound test", ("Proba zvuka igara (GAMESOUND)", "Game sound test (GAMESOUND)")),
             MAct::Dos("gamesound headphones", ("Zvuk igara: slušalice", "Game sound: headphones")),
             MAct::Dos("gamesound speakers", ("Zvuk igara: zvučnici", "Game sound: speakers")),
+            MAct::X(&MAct::Dos("gamesound list", ("Zvuci igara: spisak", "Game sounds: the list"))),
+            MAct::X(&MAct::Dos("gamesound onscreen on", ("Zvuk igara i na ekranu", "Game sound on the screen too"))),
             MAct::X(&MAct::Dos("gamesound off", ("Zvuk igara: isključen", "Game sound: off"))),
         ],
     ),
@@ -6087,6 +6092,23 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             &["gamesound off", "gamesound speakers", "gamesound headphones"],
         ),
         Ctl::Slider(("Glasnoća igara", "Game volume"), 19, 0, 100, "gamesound volume ", ("%", "%")),
+        // Step 1645: the groups, how the sounds are made, sound on screen.
+        Ctl::Slider(("Igre: droidi", "Games: droids"), 59, 0, 100, "gamesound droids ", ("%", "%")),
+        Ctl::Slider(("Igre: oružje", "Games: weapons"), 60, 0, 100, "gamesound weapons ", ("%", "%")),
+        Ctl::Slider(("Igre: svet", "Games: world"), 61, 0, 100, "gamesound world ", ("%", "%")),
+        Ctl::Slider(("Igre: znaci", "Games: signs"), 62, 0, 100, "gamesound signs ", ("%", "%")),
+        Ctl::Choice(
+            ("Igre: izrada zvuka", "Games: sound made"),
+            &[("Modern", "Modern"), ("Retro", "Retro")],
+            63,
+            &["gamesound modern", "gamesound retro"],
+        ),
+        Ctl::Choice(
+            ("Igre: zvuk na ekranu", "Games: sound on screen"),
+            &[("Isključen", "Off"), ("Uključen", "On"), ("Kao titlovi", "As captions")],
+            64,
+            &["gamesound onscreen off", "gamesound onscreen on", "gamesound onscreen auto"],
+        ),
     ],
     &[
         Ctl::Choice(
@@ -6180,6 +6202,9 @@ fn prefs_now(id: u8) -> Option<u64> {
         // Steps 1632 and 1633.
         40..=43 => Some(ARENA22.load(Ordering::Relaxed) >> ((id - 40) * 4) & 15),
         58 => Some(ARENA22.load(Ordering::Relaxed) >> 16 & 15),
+        59..=62 => Some(GAME_MIX.load(Ordering::Relaxed) >> ((id - 59) * 8) & 0xFF),
+        63 => Some(GAME_MIX.load(Ordering::Relaxed) >> 32 & 1),
+        64 => Some(GAME_MIX.load(Ordering::Relaxed) >> 40 & 3),
         37 => Some([0, 2, 1][contrast_mode().min(2) as usize]),
         49 => Some(EYE.load(Ordering::Relaxed) & 0xFF),
         50 => Some(EYE.load(Ordering::Relaxed) >> 8 & 1),
@@ -6222,6 +6247,7 @@ fn menu_setting(key: u64, v: u64) {
     match key {
         19 => EASIER.store(v, Ordering::Relaxed),
         20 => ARENA22.store(v, Ordering::Relaxed),
+        25 => GAME_MIX.store(v, Ordering::Relaxed),
         21 => QUILL.store(v, Ordering::Relaxed),
         22 => HANDS.store(v, Ordering::Relaxed),
         23 => MUSIC_QUALITY.store(v.min(2), Ordering::Relaxed),

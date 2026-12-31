@@ -690,3 +690,8 @@ pub fn caption(sr: &str, en: &str) {
         let _ = neo_rt::notify(t.as_str(), 0);
     }
 }
+
+/// Whether sounds are shown as words (`ACCESS CAPTIONS`).
+pub fn captions_on() -> bool {
+    now().captions
+}

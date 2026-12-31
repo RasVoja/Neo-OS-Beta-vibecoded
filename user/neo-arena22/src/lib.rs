@@ -70,7 +70,7 @@ const HELP: i32 = 68;
 const COOL: i32 = 40;
 
 /// Sounds waiting for the program, at most this many a tick.
-pub const SOUNDS: usize = 8;
+pub const SOUNDS: usize = 16;
 
 // ---------------------------------------------------------------------
 // A small random number source (xorshift), the same on every computer.
@@ -442,6 +442,8 @@ pub struct Game {
     pub n_cards: usize,
     /// 0 three drawn, 1 always the same three, 2 all.
     pub offer: u8,
+    /// Sound on screen: names and arrows for whoever does not hear.
+    pub captions: bool,
     pub redrawn: bool,
     /// Ticks in which the new screen takes nothing.
     pub wait: i32,
@@ -464,6 +466,9 @@ pub struct Game {
     pub idle: u32,
     /// The demo's driver plays (the attract mode, the tests).
     pub autopilot: bool,
+    /// Sound on screen (step 1645): the last sounds you act on, where they
+    /// were and how long they still show.
+    pub shown: [(Sfx, i32, i32, i32); 3],
     /// The sounds of this tick and where they are (`take_sounds`).
     pub sounds: [(Sfx, i32, i32); SOUNDS],
     pub n_sounds: usize,
@@ -509,6 +514,7 @@ impl Game {
             cards: [0; boosts::BOOSTS],
             n_cards: 0,
             offer: 0,
+            captions: false,
             redrawn: false,
             wait: 0,
             last: [0; 3],
@@ -524,6 +530,7 @@ impl Game {
             ticks: 0,
             idle: 0,
             autopilot: false,
+            shown: [(Sfx::Zap, 0, 0, 0); 3],
             sounds: [(Sfx::Zap, 0, 0); SOUNDS],
             n_sounds: 0,
             rng: Rng::new(seed),
@@ -667,6 +674,41 @@ impl Game {
         if self.phase != Phase::Attract && self.n_sounds < SOUNDS {
             self.sounds[self.n_sounds] = (s, x, y);
             self.n_sounds += 1;
+            if s.told() {
+                // The same kind takes its old row, a new one the oldest.
+                let k = (0..3).find(|&k| self.shown[k].0 == s && self.shown[k].3 > 0);
+                let k = k.unwrap_or_else(|| (0..3).min_by_key(|&k| self.shown[k].3).unwrap_or(0));
+                self.shown[k] = (s, x, y, 45);
+            }
+        }
+    }
+
+    /// The engines of the three nearest droids, a breath each (step 1645).
+    fn engines(&mut self) {
+        const EVERY: u64 = 28;
+        let me = self.me;
+        let mut near = [None::<(i32, usize)>; 3];
+        for (k, d) in self.drones.iter().enumerate().filter(|(_, d)| d.alive) {
+            let far = dist2(d.b.x() - me.x(), d.b.y() - me.y());
+            if far < (11 * T).pow(2) {
+                let last = near[2];
+                if last.is_none_or(|(f, _)| far < f) {
+                    near[2] = Some((far, k));
+                    near.sort_unstable_by_key(|n| n.map_or(i32::MAX, |n| n.0));
+                }
+            }
+        }
+        for (_, k) in near.into_iter().flatten() {
+            // Not all in the same moment.
+            if (self.ticks + k as u64 * 9) % EVERY == 0 {
+                let d = self.drones[k];
+                let s = match d.kind {
+                    Foe::Bumblebee => Sfx::Bee,
+                    Foe::Hornet => Sfx::Rotor,
+                    Foe::Ironclad => Sfx::Tracks,
+                };
+                self.sound(s, d.b.x(), d.b.y());
+            }
         }
     }
 
@@ -838,7 +880,10 @@ impl Game {
             &mut self.cool,
             &mut self.cool2,
             &mut self.wait,
-        ] {
+        ]
+        .into_iter()
+        .chain(self.shown.iter_mut().map(|s| &mut s.3))
+        {
             *t = (*t - 1).max(0);
         }
         if self.hint_ticks == 0 {
@@ -861,6 +906,7 @@ impl Game {
         self.use_pads();
         self.move_bolts();
         self.boosts_work();
+        self.engines();
         if n == 0 {
             // The demo starts over when it ends.
             if self.hp <= 0 || self.drones.iter().all(|d| !d.alive) {
@@ -997,16 +1043,21 @@ impl Game {
         // The cooling: a fifth more for each.
         let more = if self.ticks % 5 == 0 { self.level(boosts::COOLING) } else { 0 };
         self.heat = (self.heat - 1 - more).max(0);
+        let me = self.me.at();
         if self.hot && self.heat < COOL * 2 {
             self.hot = false;
+            self.sound(Sfx::Ready, me[0], me[1]);
         }
-        let me = self.me.at();
+        if i.fire && self.hot && self.ticks % 20 == 0 {
+            self.sound(Sfx::Click, me[0], me[1]);
+        }
         if i.fire && self.cool == 0 && !self.hot {
             self.cool = boosts::gun_wait(self.level(boosts::LOADER));
             self.heat += 19;
             if self.heat >= 200 {
                 self.heat = 200;
                 self.hot = true;
+                self.sound(Sfx::Steam, me[0], me[1]);
                 self.say(("Top je pregrejan. Sačekaj da se ohladi.", "The gun is too hot. Wait for it to cool."));
             }
             const FAST: i32 = 96;
@@ -1035,7 +1086,7 @@ impl Game {
             // The wave: everything near goes down, droids and objects.
             self.cool2 = boosts::wave_wait(self.level(boosts::WAVE));
             self.blast = 16;
-            self.sound(Sfx::Boom, me[0], me[1]);
+            self.sound(Sfx::Wave, me[0], me[1]);
             let reach = (T * 5 / 2).pow(2);
             for k in 0..DRONES {
                 let d = self.drones[k];
@@ -1111,17 +1162,26 @@ impl Game {
                 d.heading = (d.heading + 1500) & (neo_3dgui::TURN - 1);
             }
             d.reload -= 1;
+            // It tells you half a second before (step 1645).
+            if d.reload == 24 && far < 14 * T {
+                match d.kind {
+                    Foe::Hornet => self.sound(Sfx::Lock, d.b.x(), d.b.y()),
+                    Foe::Ironclad => self.sound(Sfx::Charge, d.b.x(), d.b.y()),
+                    Foe::Bumblebee => {}
+                }
+            }
             if d.reload <= 0 && far < 14 * T && d.kind != Foe::Bumblebee {
                 let from = [d.b.x(), d.b.y(), d.b.z() + d.kind.middle()];
                 let at = [me[0] - from[0], me[1] - from[1], me[2] + 90 - from[2]];
                 if d.kind == Foe::Hornet {
                     d.reload = if self.hard { 130 } else { 190 };
                     self.shoot(from, long(at, 17), Shot::Rocket);
+                    self.sound(Sfx::Launch, from[0], from[1]);
                 } else if turn_to(d.heading, to).abs() < 100 {
                     d.reload = if self.hard { 70 } else { 110 };
                     self.shoot(from, long(at, 44), Shot::Droid);
+                    self.sound(Sfx::Cannon, from[0], from[1]);
                 }
-                self.sound(Sfx::EnemyZap, d.b.x(), d.b.y());
             }
             self.drones[k] = d;
         }
@@ -1219,13 +1279,13 @@ impl Game {
                     PadKind::Jump => {
                         self.me.v[2] = boosts::jump(self.level(boosts::JUMP));
                         self.pads[k] = 20;
-                        self.sound(Sfx::Thud, x, y);
+                        self.sound(Sfx::Spring, x, y);
                     }
                     PadKind::Shield if self.hp < self.max_hp => {
                         let l = self.level(boosts::PADS_BETTER);
                         self.hp = (self.hp + 3 + l).min(self.max_hp);
                         self.pads[k] = boosts::pad_wait(l);
-                        self.sound(Sfx::Win, x, y);
+                        self.sound(Sfx::Mend, x, y);
                         self.say(("Štit je popravljen.", "The shield is mended."));
                     }
                     PadKind::Shield => {}
@@ -1397,10 +1457,19 @@ impl Game {
             self.stats.drones_down += 1;
             self.score += kind.score();
             self.burst(at, 7, view::foe_colour(kind));
+            self.sound(
+                match kind {
+                    Foe::Bumblebee => Sfx::BeeDown,
+                    Foe::Hornet => Sfx::RotorDown,
+                    Foe::Ironclad => Sfx::TracksDown,
+                },
+                at[0],
+                at[1],
+            );
             self.boom(at, T * 3 / 2);
         } else {
             self.burst(at, 2, 0xE8A040);
-            self.sound(Sfx::Thud, at[0], at[1]);
+            self.sound(Sfx::Clang, at[0], at[1]);
         }
     }
 
@@ -1420,8 +1489,19 @@ impl Game {
             }
             self.stats.props_broken += 1;
             self.score += 10;
+            let kind = p.kind;
             self.burst(at, 8, c);
-            self.sound(Sfx::Crash, at[0], at[1]);
+            self.sound(
+                match kind {
+                    PropKind::Barrier => Sfx::Stone,
+                    PropKind::Lamp => Sfx::Spark,
+                    PropKind::Kiosk | PropKind::Container => Sfx::Metal,
+                    PropKind::Glass => Sfx::Glass,
+                    PropKind::Boat => Sfx::Crash,
+                },
+                at[0],
+                at[1],
+            );
         } else {
             self.burst(at, 3, c);
             self.sound(Sfx::Thud, at[0], at[1]);

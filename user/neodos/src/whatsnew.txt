@@ -1,5 +1,6 @@
 # What is new in this release (step 765): one line each, Serbian|English, newest first.
 # Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Arena 22: ekran nadogradnje čeka tebe, 12 kartica; svaki droid i oružje imaju svoj zvuk; C ih pokazuje i na ekranu|Arena 22: the upgrade screen waits for you, 12 cards; every droid and weapon has its own sound; C shows them on the screen too
 Intel Arc B: proba slike bez cepanja, 5 sekundi (GFX FLIP); Neo sam vraća karticu|Intel Arc B: a try of the picture without tearing, 5 seconds (GFX FLIP); Neo puts the card back by itself
 Pero otvara dokumente sa svakog diska: prozor za izbor fajla (F3, F4), imena sa razmacima, jasna poruka kad ne može; Otvori BIOS podešavanja u meniju (RESTART BIOS)|Quill opens documents from every disk: a file window (F3, F4), names with spaces, a clear word when it cannot; Open the BIOS settings in the menu (RESTART BIOS)
 Bluetooth slušalice za sav zvuk, i fajlovi sa telefona i na njega: dugme BT na Traci pita pre svakog fajla (BLUETOOTH, SOUND OUT BLUETOOTH)|Bluetooth headphones for all the sound, and files from a telephone and to it: the BT button on the Bar asks before each file (BLUETOOTH, SOUND OUT BLUETOOTH)

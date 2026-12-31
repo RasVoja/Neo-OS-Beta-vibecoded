@@ -790,6 +790,7 @@ fn hud(g: &Game, p: &mut dyn Paint) {
             centre(p, 166, t(("Robot je pao.", "Your robot fell.")), 2, WHITE);
             centre(p, 210, t(("Enter: pokušaj ponovo, Esc: izlaz", "Enter: try again, Esc: leave")), 1, AMBER);
         }
+        Phase::Round(_) if g.captions => heard(g, p),
         Phase::Round(_) | Phase::Attract => {}
     }
     if g.phase == Phase::Attract {
@@ -811,6 +812,36 @@ fn hud(g: &Game, p: &mut dyn Paint) {
         panel(p, 20, 26, W - 40, 30);
         p.text(30, 33, t(("Dijana:", "Dijana:")), 1, AMBER);
         p.text(100, 33, t(h), 1, WHITE);
+    }
+}
+
+/// Sound on screen (step 1645): the side it comes from and its name.
+fn heard(g: &Game, p: &mut dyn Paint) {
+    let (s, c) = (sin(g.heading), cos(g.heading));
+    let mut rows = [0; 3];
+    for &(what, x, y, left) in g.shown.iter().filter(|h| h.3 > 0) {
+        let (dx, dy) = (x - g.me.x(), y - g.me.y());
+        let (side, ahead) = ((dy * c - dx * s) / ONE, (dx * c + dy * s) / ONE);
+        // 0 left, 1 in front or behind, 2 right.
+        let at = if side.abs() < ahead.abs() / 2 { 1 } else { 1 + side.signum() };
+        let name = g.t(what.name());
+        let w = name.chars().count() as i32 * 8 + 34;
+        let col = [8, (W - w) / 2, W - w - 8][at as usize];
+        let row = 34 + 24 * rows[at as usize];
+        rows[at as usize] += 1;
+        let ink = if left > 12 { WHITE } else { 0x90A0B0 };
+        plate(p, col, row, w, 20, if matches!(what, Sfx::Lock | Sfx::Charge | Sfx::Launch) { RED } else { EDGE });
+        let (ax, ay) = (if at == 2 { col + w - 18 } else { col + 8 }, row + 10);
+        for k in 0..6 {
+            match at {
+                0 => p.rect(ax + k, ay - k, 1, 2 * k + 1, AMBER),
+                2 => p.rect(ax + 5 - k, ay - k, 1, 2 * k + 1, AMBER),
+                // Up: in front. Down: behind you.
+                _ if ahead > 0 => p.rect(ax + 5 - k, ay - 3 + k, 2 * k + 1, 1, AMBER),
+                _ => p.rect(ax + 5 - k, ay + 3 - k, 2 * k + 1, 1, AMBER),
+            }
+        }
+        p.text(if at == 2 { col + 8 } else { col + 24 }, row + 2, name, 1, ink);
     }
 }
 

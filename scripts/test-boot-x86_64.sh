@@ -4801,7 +4801,7 @@ extra=""
 expect "^Game sound: headphones, volume 90 %."
 expect "^The game comes first: while it plays"
 expect "^Game sound test: a zap on the left, in front, then on the right. (Playing a stereo mix: 21600 frames, 900 ms.)"
-expect "^  Sound: 10 mixes of all 8 sounds in [0-9]* ms ([0-9]* frames a mix, neo-3dsound)."
+expect "^  Sound: 10 mixes of 24 sounds at once in [0-9]* ms ([0-9]* frames a mix, neo-3dsound)."
 expect "^Game sound: speakers, volume 90 %."
 python3 - "$wav" <<'PY' || fail "GAMESOUND TEST did not go from left to right"
 import struct, sys, wave
@@ -4819,6 +4819,38 @@ assert e(0, 0, 0.12) > 2 * e(1, 0, 0.12), ("the first zap is not on the left", e
 assert e(1, 0.5, 0.62) > 2 * e(0, 0.5, 0.62), ("the last zap is not on the right", e(0, 0.5, 0.62), e(1, 0.5, 0.62))
 assert loud[-1] - a < 1.0 * rate, ("the test is longer than its 0.9 s", loud[-1] - a)
 PY
+rm -f "$wav"
+# Step 1645: the groups, the Retro sound, sound on screen, the list. In a
+# round the nearest droids are heard: the WAV is not silent while nobody
+# fires, and C shows their names.
+wav=$(mktemp --suffix=.wav)
+fresh_disk
+input='gamesound droids 80\rgamesound retro\rgamesound naekranu da\rgamesound list\rgamesound play lock\rgamesound modern\rgetenv gamemix\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "GAMESOUND groups: exit status $status, expected 33"
+expect "^  droids 80 %, weapons 100 %, world 100 %, signs 100 %, made Retro, shown on the screen too"
+expect "^  lock  *Hornet aims (340 ms)"
+expect "^lock: Hornet aims"
+expect "80 100 100 100 modern on"
+extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0 -monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 5 "arena22\r{sleep 3}{sendkey ret}{sleep 6}{sendkey c}{sleep 1}{sendkey esc}{sleep 1}{sendkey esc}{sleep 2}\rgetenv gamemix\rendcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "Arena 22 heard: exit status $status, expected 33"
+expect "80 100 100 100 modern off"
+python3 - "$wav" <<'PY' || fail "Arena 22: the droids are not heard"
+import array, sys, wave
+w = wave.open(sys.argv[1])
+d = array.array("h", w.readframes(w.getnframes()))[::2]
+rate = w.getframerate()
+# Tenths of a second in which something sounds.
+loud = [k for k in range(len(d) * 10 // rate) if max(map(abs, d[k * rate // 10 : (k + 1) * rate // 10]), default=0) > 60]
+assert len(loud) >= 15, loud
+PY
+cp "$wav" "${KEEP_WAV:-/dev/null}"
 rm -f "$wav"
 
 # Step 766 (Quill half): Quill's own DOCX and ODT. Markdown to DOCX and

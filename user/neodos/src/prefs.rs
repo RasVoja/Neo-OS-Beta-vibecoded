@@ -73,7 +73,7 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 67] = [
+const PREFS: [Pref; 68] = [
     // Step 1563.
     p(
         LOOK,
@@ -115,6 +115,15 @@ const PREFS: [Pref; 67] = [
         "gamevolume",
         "GAMESOUND VOLUME 0-100",
         "glasnoca volume igre game zvuk sound",
+        false,
+    ),
+    // Step 1645.
+    p(
+        PROFILE,
+        ("Zvuk igara: grupe, izrada i na ekranu", "Game sound: groups, style and on screen"),
+        "gamemix",
+        "GAMESOUND DROIDS|WEAPONS|WORLD|SIGNS 0-100, MODERN|RETRO, ONSCREEN ON|OFF|AUTO",
+        "zvuk igre droidi oruzje svet znaci droids weapons world signs retro modern titlovi captions gluvi deaf ekran",
         false,
     ),
     // Steps 1632 and 1633.

@@ -630,6 +630,25 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gi. Arena 22: ekran nadogradnje čeka, i svaki droid ima svoj zvuk (31. decembar 2026, runda 109)
+
+Oko 10 minuta. Do sada probano samo u testovima i u QEMU, gde zvuk može da se izmeri, ali ne i da se oceni sluhom. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ARENA22`, dobij rundu 1 dok držiš taster za paljbu | ekran nadogradnje ostaje; ništa se ne izabere samo |
+| 2 | Klikni jednu karticu, pa drugu | klik samo označava; ime, šta radi, promena u brojevima, Dijanin savet ispod |
+| 3 | R jednom, pa opet R | tri druge kartice; drugi put piše *iskorišćeno danas* |
+| 4 | *Sledeća runda* ili Enter | počinje runda 2; na sledećem ekranu *Tvoj robot* pokazuje šta si uzeo |
+| 5 | `ARENA22 NADOGRADNJA SVE`, igraj ponovo | svih dvanaest kartica; strelice, 1 do 9 ili klik označavaju |
+| 6 | Slušaj u rundi 2 i 3 | Bumbar zuji, Stršljenu lupaju elise, Oklopnik tutnji, svako sa svoje strane; tri kratka tona pre rakete, zvuk koji raste pre nego što Oklopnik puca |
+| 7 | Razbij staklo, barijeru, kontejner, lampu | četiri različita zvuka |
+| 8 | C u rundi | *Zvuk na ekranu*: ime i strelica ka strani sa koje dolazi |
+| 9 | `ZVUKIGRE RETRO`, `ZVUKIGRE PUSTI LOCK`, pa `ZVUKIGRE MODERN` | isti zvuk kao iz starog čipa, pa čist |
+| 10 | Podešavanja › Korisnik › *Igre: droidi* i tri ispod | svaki klizač menja samo svoju grupu |
+
+Napiši koji zvuk je preglasan, pretih ili neprijatan: to test ne može da kaže.
+
 ## 4gh. Arc B580 prikazuje cele slike: prva proba (31. decembar 2026, runda 108)
 
 Oko 3 minuta, na računaru sa Arc B580. Do sada probano samo na zamišljenoj kartici u testovima, zato **prvo sačuvaj ono na čemu radiš**. **Zapiši BitLocker ključ pre testa.** Neo sam vraća karticu posle pet sekundi; ako slika posle toga nije dobra, drži Shift+Alt+Alt dve sekunde, a ako ni to ne pomogne, dugme Reset.

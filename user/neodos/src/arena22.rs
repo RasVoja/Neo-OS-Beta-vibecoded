@@ -270,7 +270,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
         );
         println!(
             "  {} {} ms ({} {}, neo-3dsound).",
-            tr("Zvuk: 10 miksova svih 8 zvukova za", "Sound: 10 mixes of all 8 sounds in"),
+            tr("Zvuk: 10 miksova 24 zvuka odjednom za", "Sound: 10 mixes of 24 sounds at once in"),
             value(out, "mix10_ms"),
             value(out, "mix_frames"),
             tr("okvira po miksu", "frames a mix")
@@ -306,8 +306,8 @@ pub fn command(shell: &mut Shell, arg: &str) {
     println!(
         "{}",
         tr(
-            "Arena 22: Prvi dan. W A S D vozi, miš ili strelice okreću, levi taster miša ili Space puca, desni ili X talas, H savet, K upravljanje, F fizika, M zvuk, Esc pauza.",
-            "Arena 22: Day One. W A S D drives, the mouse or the arrows turn, the left button or Space fires, the right one or X the wave, H a hint, K controls, F physics, M sound, Esc pauses."
+            "Arena 22: Prvi dan. W A S D vozi, miš ili strelice okreću, levi taster miša ili Space puca, desni ili X talas, H savet, K upravljanje, F fizika, M zvuk, C zvuk na ekranu, Esc pauza.",
+            "Arena 22: Day One. W A S D drives, the mouse or the arrows turn, the left button or Space fires, the right one or X the wave, H a hint, K controls, F physics, M sound, C sound on screen, Esc pauses."
         )
     );
     // An old answer is not this day's.
@@ -341,6 +341,9 @@ pub fn command(shell: &mut Shell, arg: &str) {
     }
     if let Some(o) = out.lines().find_map(|l| l.strip_prefix("opts ")) {
         keep(Options::parse(o));
+    }
+    if let Some(c) = out.lines().find_map(|l| l.strip_prefix("captions ")) {
+        crate::gamesound::keep_captions(c == "on");
     }
     if let Some(b) = out.lines().find_map(|l| l.strip_prefix("builds ")) {
         let mut line = crate::Txt::new();

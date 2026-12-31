@@ -15,6 +15,9 @@
 //!   to `100` (`GAMESOUND`, step 797): the sounds are placed in the arena
 //!   by `neo-3dsound` and played with `neo_rt::play_mix`, which does not
 //!   wait; M changes the sound while playing;
+//! - `mix <droids> <weapons> <world> <signs> modern|retro on|off` (step
+//!   1645): how loud each group of sounds is, how they are made, and
+//!   whether they are also shown on the screen (C while playing);
 //! - `opts <words>` (steps 1632 and 1633): mouse, keys or both, the
 //!   mouse's speed, the physics (`neo_arena22::Options`); changed while
 //!   playing (K, F), they go back in `arena22.out` and Neo DOS keeps them;
@@ -74,6 +77,10 @@ struct Settings {
     opts: Options,
     /// The last upgrades of each robot (step 1644).
     builds: [u16; 3],
+    /// Step 1645: how loud each group is, the Retro sound, sound on screen.
+    groups: [u8; 4],
+    retro: bool,
+    captions: bool,
 }
 
 /// The mix handed to the system (0.9 s, stereo).
@@ -163,6 +170,9 @@ fn settings() -> Settings {
         moments: Sound::QUIET,
         opts: Options::NEW,
         builds: [0; 3],
+        groups: [100; 4],
+        retro: false,
+        captions: false,
     };
     for line in text.lines() {
         if let Some(s) = Sound::parse(line) {
@@ -177,6 +187,15 @@ fn settings() -> Settings {
             for (to, w) in st.builds.iter_mut().zip(b.split(' ')) {
                 *to = w.parse().unwrap_or(0);
             }
+            continue;
+        }
+        if let Some(m) = line.strip_prefix("mix ") {
+            let mut w = m.split(' ');
+            for g in &mut st.groups {
+                *g = w.next().and_then(|v| v.parse().ok()).unwrap_or(100).min(100);
+            }
+            st.retro = w.next() == Some("retro");
+            st.captions = w.next() == Some("on");
             continue;
         }
         let mut w = line.split_whitespace();
@@ -307,7 +326,7 @@ struct Hands {
     /// it a typed letter counts for a few ticks, as before step 1632.
     heard: bool,
     typed: [u32; 8],
-    /// M, K or F was typed.
+    /// C, M, K or F was typed.
     change: u8,
 }
 
@@ -384,7 +403,7 @@ impl Hands {
             b'p' | b'P' => g.key(if g.paused { Key::Enter } else { Key::Esc }),
             b'1'..=b'9' => g.key(Key::Num(b - b'0')),
             b'r' | b'R' => g.key(Key::Again),
-            b'm' | b'M' | b'k' | b'K' | b'f' | b'F' => {
+            b'c' | b'C' | b'm' | b'M' | b'k' | b'K' | b'f' | b'F' => {
                 self.change = b.to_ascii_lowercase();
                 true
             }
@@ -462,6 +481,9 @@ fn run() -> Result<i64, Error> {
     g.offer = st.opts.offer;
     g.last = st.builds;
     let mut mixer = Mixer::new(st.out, st.volume);
+    mixer.groups = st.groups;
+    mixer.retro = st.retro;
+    g.captions = st.captions;
     // The square is twice as wide as a room: two tiles are near.
     mixer.near = 512;
     let mut hands = Hands::new(st.opts);
@@ -530,6 +552,14 @@ fn run() -> Result<i64, Error> {
                         ("Zvuk: slušalice (M)", "Sound: headphones (M)"),
                     ];
                     SAID[mixer.out as usize]
+                }
+                b'c' => {
+                    g.captions = !g.captions;
+                    if g.captions {
+                        ("Zvuk na ekranu: uključen (C)", "Sound on screen: on (C)")
+                    } else {
+                        ("Zvuk na ekranu: isključen (C)", "Sound on screen: off (C)")
+                    }
                 }
                 b'k' => {
                     hands.opts.controls = (hands.opts.controls + 1) % 3;
@@ -607,6 +637,9 @@ fn run() -> Result<i64, Error> {
             put(w);
         }
         put("\n");
+    }
+    if g.captions != st.captions {
+        put(if g.captions { "captions on\n" } else { "captions off\n" });
     }
     if g.builds() != st.builds {
         put("builds");
