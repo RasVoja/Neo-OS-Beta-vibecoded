@@ -5353,7 +5353,7 @@ fn mbar_sub_at(t: usize, k: usize) -> Rect {
         })
         .max()
         .unwrap_or(0) as i32;
-    let w = (longest * 8 + 24).max(MBAR_MENU_W).min(desk_w() / 2);
+    let w = (longest * 8 + 24).max(MBAR_MENU_W).min(desk_w() - 16);
     let h = ITEM_H * n + 8;
     let (_, cw, _, _) = mbar_layout(t);
     let (cx, cy) = mbar_group_row(t, k).unwrap_or((0, MBAR_H));
@@ -5729,6 +5729,9 @@ fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
 // Settings (2008).
 /// 0 closed, 1 the icons, 2 + k hub k.
 static PREFS_OPEN: AtomicU64 = AtomicU64::new(0);
+/// Prefs was closed by something other than its own box: its place is
+/// drawn again (UX review B3).
+static PREFS_SHUT: AtomicBool = AtomicBool::new(false);
 /// *Advanced* unfolded in the hub shown.
 static PREFS_MORE: AtomicBool = AtomicBool::new(false);
 /// The drop-down list open: its row + 1, or 0.
@@ -6441,6 +6444,14 @@ fn menu_setting(key: u64, v: u64) {
     MBAR_SUB.store(0, Ordering::Relaxed);
 }
 
+/// What Prefs may have drawn on: the window, its shadow and a long page's
+/// last row below it, down to the Bar (UX review B4: black lines and the
+/// word *Advanced* stayed on the desk after Prefs closed).
+fn prefs_area() -> Rect {
+    let (x, y, w, _) = prefs_at();
+    (x, y, w + 6, (desk_h() - 41 - y).max(1))
+}
+
 fn prefs_at() -> Rect {
     let w = 680.min(desk_w() - 24);
     let h = 440.min(desk_h() - desk_top() - 60);
@@ -7011,7 +7022,7 @@ fn prefs_click(p: (i32, i32)) -> (bool, PrefsDo, Option<Rect>) {
     let open = PREFS_OPEN.load(Ordering::Relaxed);
     let (x, y, w, h) = prefs_at();
     let inside = |(rx, ry, rw, rh): Rect| (rx..rx + rw).contains(&p.0) && (ry..ry + rh).contains(&p.1);
-    let all = Some(prefs_at());
+    let all = Some(prefs_area());
     if inside(prefs_close_at()) {
         PREFS_OPEN.store(0, Ordering::Relaxed);
         return (true, PrefsDo::Nothing, all);
@@ -11499,6 +11510,16 @@ impl Desk {
             // A window's button on the Bar: that window comes to the front
             // and gets the keys.
             if let Some(i) = task_at(&self.windows, (px, py)) {
+                // UX review B3: Prefs is drawn over every window, so a
+                // window called from the Bar stayed behind it; Prefs
+                // closes and the window really comes to the front.
+                // A window that was behind Prefs only comes up: it is not
+                // minimised, even when its button was lit.
+                let was_covered = PREFS_OPEN.swap(0, Ordering::Relaxed) != 0;
+                if was_covered {
+                    PREFS_DROP.store(0, Ordering::Relaxed);
+                    PREFS_SHUT.store(true, Ordering::Relaxed);
+                }
                 // A double click on a window's button works as one on its
                 // title bar: the window is shown in front and fills the
                 // desk, or goes back to its size. Before, the first click
@@ -11530,7 +11551,7 @@ impl Desk {
                 self.last_bar = seq.map(|s| (s, now));
                 let screen_behind = self.windows[i].is_some_and(|w| self.is_screen(&w))
                     && self.screen.is_some_and(|sc| sc.y >= desk_h());
-                if front(&self.windows) == Some(i) && !screen_behind {
+                if front(&self.windows) == Some(i) && !screen_behind && !was_covered {
                     if self.windows[i].is_some_and(|w| self.is_screen(&w)) {
                         return self.screen_to(Some(false));
                     }
@@ -12372,6 +12393,9 @@ fn neo_main() -> i64 {
     let mut answer_from: u32 = 0;
     // A tile being moved: which, where the pointer took it, its offset then.
     let mut tile_grab: Option<(usize, (i32, i32), (i32, i32))> = None;
+    // The window whose name the menu bar shows (UX review B2): its seq + 1,
+    // 0 for none.
+    let mut named_front: u64 = 0;
     loop {
         // Orders, windows and pointer moves; what needs drawing is
         // gathered into one rectangle.
@@ -12912,6 +12936,16 @@ fn neo_main() -> i64 {
                         continue;
                     }
                     let clicked = buttons & !desk.buttons & 1 != 0;
+                    // UX review B8: a click anywhere but on Dijana or her
+                    // bubble puts the bubble away, so it never stays over
+                    // a status line or the text being read.
+                    if clicked && dog.says.is_some() {
+                        let inside = |(x, y, w, h): Rect| (x..x + w).contains(&p.0) && (y..y + h).contains(&p.1);
+                        if !inside(bubble_at()) && !inside(dog_at()) {
+                            dog.says = None;
+                            add(union(dog_at(), bubble_at()));
+                        }
+                    }
                     // Step 1415: a press or a let go starts the clock until
                     // the desk has drawn its answer.
                     if buttons != desk.buttons && answer_from == 0 {
@@ -14261,7 +14295,7 @@ fn neo_main() -> i64 {
                             add(icons_area());
                         }
                         if PREFS_OPEN.load(Ordering::Relaxed) != 0 {
-                            add(prefs_at());
+                            add(prefs_area());
                         }
                     }
                 }
@@ -14269,7 +14303,7 @@ fn neo_main() -> i64 {
                     GAME_SOUND.store(m.a0.min(2), Ordering::Relaxed);
                     GAME_VOLUME.store(m.a1.min(100), Ordering::Relaxed);
                     if PREFS_OPEN.load(Ordering::Relaxed) != 0 {
-                        add(prefs_at());
+                        add(prefs_area());
                     }
                 }
                 neo_rt::TROPHY => {
@@ -14279,7 +14313,7 @@ fn neo_main() -> i64 {
                         0 => {
                             awards::MODE.store(m.a1.min(2), Ordering::Relaxed);
                             if PREFS_OPEN.load(Ordering::Relaxed) != 0 {
-                                add(prefs_at());
+                                add(prefs_area());
                             }
                         }
                         1 => {
@@ -14967,11 +15001,27 @@ fn neo_main() -> i64 {
         }
         let now = local(time().unwrap_or((12, 0, 0)));
         let clock_due = now != shown;
+        if PREFS_SHUT.swap(false, Ordering::Relaxed) {
+            let r = prefs_area();
+            dirty = Some(dirty.map_or(r, |d| union(d, r)));
+        }
         // Draw in the back buffer, then copy what changed to the screen.
         desk.refresh();
         if let Some(r) = dirty {
             repaint(&screen, r, &desk, now, &dog, &calc);
             out.present(r);
+        }
+        // UX review B2: the program name at the right of the menu bar
+        // follows the front window (it showed Neo DOS while Quill was in
+        // front, and Quill after Quill had closed).
+        let front_now = crate::front(&desk.windows).and_then(|i| desk.windows[i]).map_or(0, |w| w.seq as u64 + 1);
+        if front_now != named_front {
+            named_front = front_now;
+            if mbar_on() {
+                let r = (desk_w() / 3, 0, desk_w() - desk_w() / 3, MBAR_H);
+                repaint(&screen, r, &desk, now, &dog, &calc);
+                out.present(r);
+            }
         }
         // Step 1415: the click's answer is on the screen; how long it took.
         if answer_from != 0 {

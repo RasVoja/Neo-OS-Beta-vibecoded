@@ -2345,11 +2345,11 @@ input='prefs\rprefs advanced\rprefs find zvuk\rtester\rtester tasks\rtester pass
 boot "neo.shell"
 [ "$status" -eq 33 ] || fail "PREFS and TESTER: exit status $status, expected 33"
 expect "^Prefs (the everyday ones; PREFS ADVANCED for the rest, PREFS FIND <word> searches both):"
-expect "^  Effects: Off, Calm, Full: -  (EFFECTS OFF|CALM|FULL)"
+expect "^  Effects: Off, Calm, Full: default  (EFFECTS OFF|CALM|FULL)"
 expect "^Advanced Prefs (everything that is not everyday; PREFS for the everyday ones):"
 expect "^  Hard reset (full PC reset through the BIOS)  (RESTART FULL, Shift+Shift+Esc)"
 expect "^  RAD: in memory (experiment)"
-expect "^  System sound: -  (SETENV SAVE zvuk on|off) \[Prefs\]"
+expect "^  System sound: default  (SETENV SAVE zvuk on|off) \[Prefs\]"
 expect "^Tester's desk"
 # The count and the first task come from the ISO's own list, which
 # changes every round.
@@ -3025,7 +3025,7 @@ input=""
 expect "^Prefs: eight hubs (PREFS <hub>):"
 expect "^  8. Privacy and security  (PREFS privacy; 2 easy, 1 more)"
 expect "^  Goodbye screens: "
-expect "^  Lock screen and PIN: -  (LOCK PIN <pin>"
+expect "^  Lock screen and PIN: default  (LOCK PIN <pin>"
 expect "^  More… (1 advanced): PREFS privacy MORE"
 expect "^  Secure Boot  (SECUREBOOT)"
 
