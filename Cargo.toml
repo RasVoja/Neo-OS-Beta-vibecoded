@@ -9,7 +9,9 @@ panic = "abort"
 [profile.release]
 panic = "abort"
 opt-level = "s"
-debug = true
+# Line tables only (file and line for an address); the full type
+# information was nine tenths of the kernel file.
+debug = "line-tables-only"
 
 # Step 1479: what unpacks the programs at start is built for speed.
 [profile.release.package.neo-zip]

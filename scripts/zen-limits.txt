@@ -1,2 +1,2 @@
-kernel 14336
+kernel 6144
 bootfs 4608
