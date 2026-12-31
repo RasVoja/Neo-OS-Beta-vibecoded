@@ -4449,6 +4449,7 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - A key of a set types what the button or the menu entry types, so it does exactly the same.
 - In the QL set F3 opens the commands, F2 switches the prompts, Ctrl+Left and Ctrl+Right delete a letter, as on the QL.
 - F1 stays the desk's help and Shift+F10 its menu in every set. No set has undo on Ctrl+Z or redo on Ctrl+Y, because Z and Y change places between keyboards; in the Word set undo is Alt+Backspace. `QUILL KEYS SET ctrl+z=undo` puts it there.
+- The right-click menu still shows Neo's keys in every set; the *Keys* window shows those of the chosen one.
 - F9, F10, F11, F12 and Alt+Backspace now reach programs (`neo-keys`).
 - The right-click menu was 40 pixels taller than Quill's smallest window, so its last rows could not be reached; symbols, footnotes, contents and find are now in *All commands…*.
 - Checked: `neo-keys` and `neo-basic` tests, the boot test's Quill part, and by hand in QEMU. Not tried on a real PC yet (REAL-PC-TEST 4gn).
