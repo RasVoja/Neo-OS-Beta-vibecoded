@@ -708,6 +708,9 @@ static mut OLD_BUF: [u8; ECHO_OLD] = [0; ECHO_OLD];
 const COPY_LEN: usize = 32 * 1024;
 /// Largest file COPY handles at all (screen recordings to a stick).
 const BIG_LEN: usize = 4 * 1024 * 1024;
+/// The largest file COPY takes: the system writes 16 MiB in one go, the
+/// name with it.
+const COPY_MOST: usize = 16 * 1024 * 1024 - 4096;
 static mut BIG_BUF: [u8; BIG_LEN + 256] = [0; BIG_LEN + 256];
 /// The prompt text set by PROMPT (empty: the plain `VOL:> `).
 const PROMPT_LEN: usize = 40;
@@ -1311,11 +1314,15 @@ impl Shell {
         let size = neo_rt::file_size(f).unwrap_or(0);
         if size > n as u64 {
             // Larger files (screen recordings for a USB stick, step 527) go
-            // through the big buffer, up to 4 MiB.
+            // through the big buffer, and over 4 MiB (round 101) through
+            // memory of their own.
             let ok = self.copy_big(f, size as usize, to, quiet);
+            if size as usize > BIG_LEN {
+                printing::let_go(3);
+            }
             close_after(f, ());
-            if !ok && !quiet && size as usize > BIG_LEN {
-                println!("{}: too large for COPY ({} bytes at most)", from, BIG_LEN);
+            if !ok && !quiet && size as usize > COPY_MOST {
+                println!("{}: too large for COPY ({} bytes at most)", from, COPY_MOST);
             }
             return ok;
         }
@@ -1336,11 +1343,19 @@ impl Shell {
             println!("{}: no such volume", to);
             return false;
         };
-        if size > BIG_LEN {
+        if size > COPY_MOST {
             return false;
         }
-        // Safe: the one big buffer of this program, used only here.
-        let all = unsafe { &mut (&mut *core::ptr::addr_of_mut!(BIG_BUF))[..path.len() + size] };
+        let all = if size <= BIG_LEN {
+            // Safe: the one big buffer of this program, used only here.
+            unsafe { &mut (&mut *core::ptr::addr_of_mut!(BIG_BUF))[..path.len() + size] }
+        } else {
+            let Some(own) = printing::block(3, path.len() + size) else {
+                println!("{}: {}", to, tr("nema dovoljno slobodne memorije", "not enough free memory"));
+                return false;
+            };
+            &mut own[..path.len() + size]
+        };
         all[..path.len()].copy_from_slice(path.as_bytes());
         let mut n = 0;
         while n < size {
