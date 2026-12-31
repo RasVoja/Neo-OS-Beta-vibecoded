@@ -103,6 +103,7 @@ mod clip;
 mod colours;
 mod comeover;
 mod ctxrun;
+mod deck;
 mod deskmsg;
 mod disc;
 mod disks;

@@ -66,7 +66,7 @@ fn kind_of(name: &str) -> Kind {
         Kind::Text
     } else if is(&["jpg", "jpeg", "png", "bmp", "gif", "webp", "ppm"]) {
         Kind::Picture
-    } else if is(&["wav", "mp3", "ogg", "flac", "mod", "aiff", "8svx"]) {
+    } else if is(&["wav", "mp3", "ogg", "oga", "opus", "flac", "mod", "aiff", "8svx"]) {
         Kind::Sound
     } else if is(&["mp4", "mkv", "avi", "webm", "mov", "ass", "srt"]) {
         Kind::Video

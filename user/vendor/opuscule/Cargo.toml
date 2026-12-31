@@ -1,0 +1,22 @@
+# Vendored copy of opuscule 0.2.2 (crates.io), MPL-2.0, by Jojo
+# (https://github.com/bryal/opuscule), a safe Rust translation of libopus
+# (Xiph.Org, BSD: LICENSE-XIPH). Neo uses its whole-number decoder for
+# Opus in Hi Fi Sound Box (neo-wave.library, step 1531). The source is
+# unchanged; left out: the command line tools, benches, tests, examples,
+# and the features this file does not name.
+[package]
+name = "opuscule"
+version = "0.2.2"
+edition = "2024"
+license = "MPL-2.0"
+description = "Opus audio decoder, vendored for Neo"
+
+[features]
+default = ["fixed-point"]
+fixed-point = []
+std = []
+libm = []
+
+[lib]
+path = "src/lib.rs"
+bench = false

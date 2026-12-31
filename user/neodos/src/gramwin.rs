@@ -27,6 +27,7 @@
 //! CDTV player (Commodore, 1991), the CD32 player (Commodore, 1993),
 //! Winamp (Nullsoft, 1997).
 
+use crate::deck::{self, Kind, Tape};
 use crate::hifi::{self, Out};
 use crate::{tr, Shell};
 use neo_gfx::ctxmenu::{Colors, Entry};
@@ -37,7 +38,7 @@ use neo_rt::println;
 const W: i32 = 640;
 const H: i32 = 400;
 const LH: i32 = 16;
-const MAX: usize = 40;
+const MAX: usize = 100;
 const PATH: usize = crate::radio::URL;
 
 /// The colours of a skin: back, panel, disc, label, ink, muted, accent;
@@ -145,13 +146,17 @@ fn vis_mode() -> u8 {
     }
 }
 
-/// One track: its path and length; MP3 or WAV.
+/// One track: its path, its length and what it is.
 #[derive(Clone, Copy)]
 struct Track {
     path: [u8; PATH],
     n: usize,
     ms: u64,
-    mp3: bool,
+    kind: Kind,
+    /// Step 1531: a track of a FLAC file's cue sheet: its number (0: the
+    /// whole file) and where in the file it starts.
+    cue: u8,
+    from: u64,
     /// A radio station (step 1346): `path` is its address, `ms` 0.
     radio: bool,
     title: [u8; crate::radio::NAME],
@@ -159,13 +164,22 @@ struct Track {
 }
 
 impl Track {
-    const NONE: Track =
-        Track { path: [0; PATH], n: 0, ms: 0, mp3: false, radio: false, title: [0; crate::radio::NAME], tn: 0 };
+    const NONE: Track = Track {
+        path: [0; PATH],
+        n: 0,
+        ms: 0,
+        kind: Kind::Wav,
+        cue: 0,
+        from: 0,
+        radio: false,
+        title: [0; crate::radio::NAME],
+        tn: 0,
+    };
     fn path(&self) -> &str {
         core::str::from_utf8(&self.path[..self.n]).unwrap_or("")
     }
     fn name(&self) -> &str {
-        if self.radio {
+        if self.tn > 0 || self.radio {
             return core::str::from_utf8(&self.title[..self.tn]).unwrap_or("Radio");
         }
         let p = self.path();
@@ -177,7 +191,6 @@ impl Track {
 
 static mut TRACKS: [Track; MAX] = [Track::NONE; MAX];
 
-/// The WAV and MP3 files of `folder`, sorted by name, with their lengths.
 /// The stations as tracks.
 fn fill_radio(shell: &Shell, tracks: &mut [Track; MAX]) -> usize {
     let mut n = 0;
@@ -191,7 +204,7 @@ fn fill_radio(shell: &Shell, tracks: &mut [Track; MAX]) -> usize {
 }
 
 fn station(name: &str, url: &str) -> Track {
-    let mut t = Track { radio: true, mp3: true, ..Track::NONE };
+    let mut t = Track { radio: true, kind: Kind::Mp3, ..Track::NONE };
     t.n = url.len().min(PATH);
     t.path[..t.n].copy_from_slice(&url.as_bytes()[..t.n]);
     let mut k = name.len().min(t.title.len());
@@ -203,6 +216,8 @@ fn station(name: &str, url: &str) -> Track {
     t
 }
 
+/// The music files of `folder`, sorted by name, with their lengths; a FLAC
+/// file with a cue sheet is all of its tracks.
 fn fill(shell: &Shell, folder: &str, tracks: &mut [Track; MAX]) -> usize {
     if folder == crate::radio::PLACE {
         return fill_radio(shell, tracks);
@@ -218,35 +233,91 @@ fn fill(shell: &Shell, folder: &str, tracks: &mut [Track; MAX]) -> usize {
         if !inside || f[pre.len()..].contains('/') {
             continue;
         }
-        let wav = f.rsplit_once('.').is_some_and(|(_, e)| e.eq_ignore_ascii_case("wav"));
-        let mp3 = neo_wave::mp3::is_mp3(f);
+        let Some(kind) = deck::kind_of(f) else { continue };
         let len = vol.len() + 1 + f.len();
-        if (wav || mp3) && n < MAX && len <= PATH {
+        if n < MAX && len <= PATH {
             let mut t = Track::NONE;
             t.path[..vol.len()].copy_from_slice(vol.as_bytes());
             t.path[vol.len()] = b':';
             t.path[vol.len() + 1..len].copy_from_slice(f.as_bytes());
             t.n = len;
-            t.mp3 = mp3;
+            t.kind = kind;
             tracks[n] = t;
             n += 1;
         }
     }
     tracks[..n].sort_unstable_by(|a, b| a.path().cmp(b.path()));
-    for t in tracks[..n].iter_mut() {
-        t.ms = if t.mp3 {
-            mp3_of(shell, t.path()).map_or(0, |(m, h)| {
+    let mut k = 0;
+    while k < n {
+        n += measure(shell, tracks, k, n);
+        // Past the file's own tracks.
+        let path = tracks[k];
+        while k < n && tracks[k].path() == path.path() {
+            k += 1;
+        }
+    }
+    n
+}
+
+/// The length of track `k` of `n`, and what its file really is; a cue
+/// sheet's tracks take its place. How many more tracks there are.
+fn measure(shell: &Shell, tracks: &mut [Track; MAX], k: usize, n: usize) -> usize {
+    let file = tracks[k];
+    match file.kind {
+        Kind::Mp3 => {
+            tracks[k].ms = mp3_of(shell, file.path()).map_or(0, |(m, h)| {
                 let _ = neo_rt::close(h);
                 m.ms
             })
-        } else {
-            format_of(shell, t.path()).map_or(0, |(f, h)| {
+        }
+        Kind::Wav => {
+            tracks[k].ms = format_of(shell, file.path()).map_or(0, |(f, h)| {
                 let _ = neo_rt::close(h);
                 f.ms()
             })
-        };
+        }
+        _ => {
+            let Some(f) = handle_of(shell, file.path()) else { return 0 };
+            let mut cues = [(0u8, 0u64); 99];
+            let mut m = 0;
+            let found = deck::look(file.kind, f, |number, at| {
+                if m < cues.len() {
+                    cues[m] = (number, at);
+                    m += 1;
+                }
+            });
+            let _ = neo_rt::close(f);
+            let Some((kind, i)) = found else { return 0 };
+            (tracks[k].kind, tracks[k].ms) = (kind, i.ms());
+            let m = m.min(MAX - n + 1);
+            if m < 2 {
+                return 0;
+            }
+            tracks.copy_within(k + 1..n, k + m);
+            let ms = |at: u64| at * 1000 / i.rate.max(1) as u64;
+            for (j, &(number, at)) in cues[..m].iter().enumerate() {
+                let to = if j + 1 < m { ms(cues[j + 1].1) } else { i.ms() };
+                let mut t = Track { kind, cue: number, from: ms(at), ms: to.saturating_sub(ms(at)), ..file };
+                let mut title = Txt::new();
+                let _ = core::fmt::Write::write_fmt(&mut title, format_args!("{:02} {}", number, file.name()));
+                let b = title.as_str().as_bytes();
+                let mut c = b.len().min(t.title.len());
+                while !title.as_str().is_char_boundary(c) {
+                    c -= 1;
+                }
+                t.title[..c].copy_from_slice(&b[..c]);
+                t.tn = c;
+                tracks[k + j] = t;
+            }
+            return m - 1;
+        }
     }
-    n
+    0
+}
+
+fn handle_of(shell: &Shell, path: &str) -> Option<neo_rt::Handle> {
+    let (v, p) = shell.resolve(path)?;
+    neo_rt::open(crate::VOLUMES[v].1, p).ok()
 }
 
 /// An MP3 file's start (rate, length, where the frames begin) and its
@@ -301,6 +372,8 @@ struct Player {
     /// An MP3 track: its start, the file's end (its frames go through
     /// the MP3 stream).
     mp3: Option<neo_wave::mp3::Head>,
+    /// A FLAC, Vorbis or Opus file (step 1531).
+    tape: Option<Tape>,
     /// A radio station (step 1346), and why the last one did not play.
     radio: Option<crate::radio::Tuned>,
     why: Option<Txt>,
@@ -387,6 +460,7 @@ impl Player {
             file: None,
             format: None,
             mp3: None,
+            tape: None,
             radio: None,
             why: None,
             off: 0,
@@ -405,6 +479,7 @@ impl Player {
         }
         self.format = None;
         self.mp3 = None;
+        self.tape = None;
         self.radio = None;
         self.playing = false;
         self.out.clear();
@@ -440,7 +515,19 @@ impl Player {
                 }
             }
         }
-        if t.mp3 {
+        if !matches!(t.kind, Kind::Wav | Kind::Mp3) {
+            let Some(f) = handle_of(shell, t.path()) else { return false };
+            let most = if t.cue > 0 { t.ms.saturating_sub(ms).max(1) } else { 0 };
+            let Some(tape) = Tape::open(t.kind, f, t.from + ms, most) else {
+                let _ = neo_rt::close(f);
+                return false;
+            };
+            self.file = Some(f);
+            self.tape = Some(tape);
+            (self.base, self.fed, self.start, self.playing) = (ms, ms, now_ms(), true);
+            return true;
+        }
+        if t.kind == Kind::Mp3 {
             let Some((m, f)) = mp3_of(shell, t.path()) else { return false };
             // Safe: one command at a time; the stream is the window's.
             unsafe { (*core::ptr::addr_of_mut!(MP3)).reset() };
@@ -483,7 +570,7 @@ impl Player {
         // The card may still hold what was sent ahead: start again from
         // the clock's place, so nothing is heard twice or lost.
         let at = self.base;
-        if self.format.is_some() || self.mp3.is_some() {
+        if self.format.is_some() || self.mp3.is_some() || self.tape.is_some() {
             self.open(shell, t, at);
         }
     }
@@ -550,6 +637,14 @@ impl Player {
             }
         }
         let f = self.file?;
+        if let Some(t) = self.tape.as_mut() {
+            let n = t.frames(f, room);
+            if n == 0 {
+                return None;
+            }
+            self.out.load(n, t.info.rate, t.info.bits, volume(), self.fed);
+            return Some(n);
+        }
         if let Some(m) = self.mp3 {
             let end = m.start + m.len;
             while self.off < end {
@@ -739,8 +834,7 @@ impl Picker {
                     continue;
                 }
                 let rest = &f[pre.len()..];
-                let music = neo_wave::mp3::is_mp3(rest)
-                    || rest.rsplit_once('.').is_some_and(|(_, e)| e.eq_ignore_ascii_case("wav"));
+                let music = deck::kind_of(rest).is_some();
                 let Some((sub, _)) = rest.split_once('/') else { continue };
                 let mut full = Txt::new();
                 full.push(at);
@@ -934,15 +1028,7 @@ fn hifi_front(c: &Canvas, v: &View, s: &Skin) {
     let mut t = Txt::new();
     clock(v.at, &mut t);
     c.text(120, 44, t.as_str(), 3, s.accent);
-    let kind = v.playing_index.and_then(|i| v.tracks.get(i)).map(|t| {
-        if t.radio {
-            "RADIO"
-        } else if t.mp3 {
-            "MP3"
-        } else {
-            "WAV"
-        }
-    });
+    let kind = v.playing_index.and_then(|i| v.tracks.get(i)).map(|t| if t.radio { "RADIO" } else { t.kind.name() });
     let state = if v.playing {
         tr("SVIRA", "PLAY")
     } else if v.playing_index.is_some() {
@@ -1054,7 +1140,7 @@ fn list_side(c: &Canvas, v: &View, s: &Skin) {
         c.text(LIST_X, 72, tr("RADIO LIST srb u Neo DOS-u", "RADIO LIST srb in Neo DOS").as_str(), 1, s.muted);
         c.text(LIST_X, 88, tr("traži srpske stanice", "looks for Serbian ones").as_str(), 1, s.muted);
     } else if v.tracks.is_empty() {
-        c.text(LIST_X, 56, tr("Nema WAV ni MP3 fajlova u", "No WAV or MP3 files in").as_str(), 1, s.muted);
+        c.text(LIST_X, 56, tr("Nema muzike u", "No music in").as_str(), 1, s.muted);
         c.text(LIST_X, 72, v.folder, 1, s.muted);
         c.text(LIST_X, 96, tr("Stavi muziku u DH0:Music/", "Put music in DH0:Music/").as_str(), 1, s.muted);
         c.text(LIST_X, 112, tr("ili O: izaberi fasciklu", "or O: choose a folder").as_str(), 1, s.muted);
@@ -1283,6 +1369,23 @@ fn once(shell: &mut Shell, arg: &str, start: Option<(Option<&str>, usize)>) -> O
         arg
     };
     folder.push(given);
+    // Step 1531: one file: its folder, and the file plays at once.
+    let mut file = Txt::new();
+    if deck::kind_of(given).is_some() {
+        let whole = given.trim_matches('"');
+        match shell.resolve(whole).filter(|&(v, p)| neo_rt::open(crate::VOLUMES[v].1, p).map(neo_rt::close).is_ok()) {
+            Some((v, p)) => {
+                file.push(crate::VOLUMES[v].0);
+                file.push(":");
+                file.push(p);
+                folder = parent(file.as_str());
+            }
+            None => {
+                println!("{} {}", tr("Nema fajla", "There is no file"), whole);
+                return None;
+            }
+        }
+    }
     if given.eq_ignore_ascii_case("radio") || given.eq_ignore_ascii_case(crate::radio::PLACE) {
         folder = Txt::new();
         folder.push(crate::radio::PLACE);
@@ -1328,6 +1431,10 @@ fn once(shell: &mut Shell, arg: &str, start: Option<(Option<&str>, usize)>) -> O
     if let Some((_, k)) = start {
         chosen = k.min(n.saturating_sub(1));
         resume_ms = 0;
+    }
+    let one = tracks.iter().position(|t| !t.radio && t.path().eq_ignore_ascii_case(file.as_str()));
+    if let Some(k) = one {
+        (chosen, resume_ms) = (k, 0);
     }
     let mut note = Txt::new();
     if resume_ms > 0 {
@@ -1393,7 +1500,7 @@ fn once(shell: &mut Shell, arg: &str, start: Option<(Option<&str>, usize)>) -> O
     show(chosen, playing_index, &player, turn, note.as_str(), help, manual, (vis, None));
     tell_state(&player);
     let mut ctx = crate::ctxrun::Ctx::new();
-    let mut begin = start.is_some() && n > 0;
+    let mut begin = (start.is_some() || one.is_some()) && n > 0;
     'run: loop {
         let mut redraw = false;
         if core::mem::take(&mut begin) && player.open(shell, &tracks[chosen], 0) {

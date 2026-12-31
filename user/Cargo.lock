@@ -230,6 +230,7 @@ name = "neo-wave"
 version = "0.1.0"
 dependencies = [
  "nanomp3-core",
+ "opuscule",
 ]
 
 [[package]]
@@ -275,6 +276,10 @@ dependencies = [
  "neo-zim",
  "neo-zip",
 ]
+
+[[package]]
+name = "opuscule"
+version = "0.2.2"
 
 [[package]]
 name = "ring-send"

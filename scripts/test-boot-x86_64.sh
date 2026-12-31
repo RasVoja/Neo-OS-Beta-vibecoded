@@ -3697,6 +3697,7 @@ rm -r "$shots"
 
 # Steps 1505 to 1508 (round 102): keys and the mouse for every hand, colours
 # for the eye, the readable font, the on-screen keyboard.
+fresh_disk
 input='access slow 300\raccess bounce 200\raccess mousekeys on\raccess slow off\raccess bounce off\raccess mousekeys off\rkeyrepeat 500 20\rmouse speed 7\rmouse left on\rmouse double 700\rmouse\rmouse reset\rendcli\r'
 boot "neo.shell"
 [ "$status" -eq 33 ] || fail "keys and mouse: exit status $status, expected 33"

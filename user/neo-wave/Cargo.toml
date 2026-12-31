@@ -11,3 +11,5 @@ bench = false
 [dependencies]
 # MP3 for Gramophone (owner, 2026-12-27): minimp3 ported to safe Rust.
 nanomp3-core = { path = "../vendor/nanomp3-core", default-features = false }
+# Opus (step 1531): the reference decoder in safe Rust, whole numbers.
+opuscule = { path = "../vendor/opuscule" }

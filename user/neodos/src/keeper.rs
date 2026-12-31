@@ -368,6 +368,10 @@ pub fn findhit(shell: &Shell, arg: &str) {
 /// its file list stays out of Neo DOS's command frame.
 #[inline(never)]
 pub fn play_folder(shell: &mut Shell, arg: &str) {
+    // One song (step 1531): the Hi Fi Sound Box plays it.
+    if crate::deck::kind_of(arg).is_some() {
+        return crate::gramwin::gramophone(shell, arg);
+    }
     let (folder, rest) = first(arg);
     if folder.is_empty() {
         println!("PLAY <{}/> [FROM <n>]", tr("fascikla", "folder"));
@@ -377,20 +381,21 @@ pub fn play_folder(shell: &mut Shell, arg: &str) {
         if folder.ends_with('/') || folder.ends_with(':') { line_of(&[folder]) } else { line_of(&[folder, "/"]) };
     let mut names: [Txt; 20] = core::array::from_fn(|_| Txt::new());
     let mut count = 0;
+    let mut other = false;
     crate::bridges::each_file(shell, folder.as_str(), &mut |n| {
+        other |= !n.contains('/') && crate::deck::kind_of(n).is_some();
         let wav = n.rsplit_once('.').is_some_and(|(_, e)| e.eq_ignore_ascii_case("wav"));
         if wav && count < names.len() && !n.contains('/') {
             names[count] = line_of(&[folder.as_str(), n]);
             count += 1;
         }
     });
+    if count == 0 && other {
+        // MP3, FLAC, OGG and Opus: the window has the decoders.
+        return crate::gramwin::gramophone(shell, folder.as_str());
+    }
     if count == 0 {
-        println!(
-            "{} {} {}",
-            tr("U", "No WAV files in"),
-            folder.as_str(),
-            tr("nema WAV fajlova (MP3, OGG i FLAC dolaze kasnije).", "(MP3, OGG and FLAC come later).")
-        );
+        println!("{} {}", tr("Nema muzike u", "No music in"), folder.as_str());
         return;
     }
     // Sorted by name: chapters in order.
@@ -587,7 +592,7 @@ pub fn localecheck(shell: &Shell, arg: &str) {
 const PLACES: [(&str, &[&str]); 5] = [
     ("Documents/", &["pdf", "txt", "md", "doc", "docx", "odt", "csv", "xlsx", "epub"]),
     ("Pictures/", &["jpg", "jpeg", "png", "gif", "bmp", "webp", "svg"]),
-    ("Music/", &["wav", "mp3", "ogg", "flac", "mod"]),
+    ("Music/", &["wav", "mp3", "ogg", "oga", "opus", "flac", "mod"]),
     ("Videos/", &["mp4", "mkv", "mov", "webm", "avi"]),
     ("Archives/", &["zip", "iso", "neoapp", "timetrip"]),
 ];
