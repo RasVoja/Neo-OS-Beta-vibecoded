@@ -5104,6 +5104,12 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 /// Windows that show their own F1 help inside the window.
 const SELF_HELP: [&str; 6] = ["Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci"];
 
+/// Where a dragged window `ww` wide may go: its title bar stays on the
+/// desk, above the Bar.
+fn drag_to(ww: i32, (x, y): (i32, i32)) -> (i32, i32) {
+    (x.clamp(40 - ww, desk_w() - 40), y.clamp(desk_top(), desk_h() - 41 - TITLE_H))
+}
+
 /// F1 and Help › This program (step 733): Neo DOS shows the short help of
 /// the window in front (`HELP PROGRAM <its title>`); Neo DOS comes to the
 /// front to show it. Returns what must be drawn again.
@@ -10442,7 +10448,20 @@ impl Desk {
             // Let go at an edge: the window takes the half or the whole
             // desk the preview showed (E10, step 428).
             let side = effects::take_snap();
-            if let Some((i, _, _)) = self.grab.take() {
+            if let Some((i, _, (gx, gy))) = self.grab.take() {
+                // The last position counts too: a fast hand's (or a slow
+                // desk's) last move and the release come in one turn, and
+                // the window stopped short of the pointer.
+                if let Some(w) = self.windows[i].as_mut() {
+                    let to = drag_to(w.size().0, (px - gx, py - gy));
+                    if w.at != to {
+                        let old = w.area();
+                        w.at = to;
+                        MOVES.fetch_add(1, Ordering::Relaxed);
+                        let r = union(old, w.area());
+                        dirty = Some(dirty.map_or(r, |d| union(d, r)));
+                    }
+                }
                 // Step 1418: the window's place is kept for its name.
                 if let Some(w) = self.windows[i] {
                     if side == 0 && w.content.is_some() {
@@ -10501,7 +10520,7 @@ impl Desk {
         if let Some((i, _, (gx, gy))) = self.grab {
             let (ww, _) = self.windows[i].map(|w| w.size()).unwrap_or((0, 0));
             // Keep the title bar on the desk, above the Bar.
-            let to = ((px - gx).clamp(40 - ww, desk_w() - 40), (py - gy).clamp(desk_top(), desk_h() - 41 - TITLE_H));
+            let to = drag_to(ww, (px - gx, py - gy));
             self.grab = Some((i, to, (gx, gy)));
         }
         dirty
