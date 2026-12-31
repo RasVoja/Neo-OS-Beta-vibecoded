@@ -649,7 +649,8 @@ pub const EVENT_QUIT: u64 = 17;
 /// byte.
 pub const EVENT_KEY: u64 = 18;
 /// The wheel turned over the window: `a0` is the steps as an i64
-/// (positive: scroll up).
+/// (positive: scroll up). `a1` from bit 8: the modifier keys held, only
+/// with Ctrl (step 1601).
 pub const EVENT_WHEEL: u64 = 20;
 /// `a1` of `EVENT_WHEEL` when `a0` is lines, not wheel steps: the desk's
 /// smooth scrolling (E20) sends a line or a few a frame.

@@ -55,3 +55,55 @@ fn fonts_assign_extras_parse() {
     assert!(f.glyph('A') != 0);
     assert!(missing_serbian(&f, &mut miss) > 0, "ChiKareGo2 has no Serbian letters");
 }
+
+/// Letters from the fonts that ship, drawn, looked at and made smaller.
+#[test]
+fn letters_are_drawn_and_a_small_font_has_them() {
+    extern crate std;
+    use crate::draw::*;
+    use std::{println, vec, vec::Vec};
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../system/fonts/");
+    for name in ["PTF55F.ttf", "NotoSans-Regular.ttf", "Caladea-Regular.ttf", "JetBrainsMono-Regular.ttf"] {
+        let d = std::fs::read(std::format!("{dir}{name}")).unwrap();
+        let face = Face::new(Font::parse(&d).unwrap()).unwrap();
+        let mut room = vec![0i32; 64 * 1024];
+        let mut out = vec![0u8; 64 * 1024];
+        let cut = Cut { size: 32 * 64, ..Cut::default() };
+        let ink = |b: &[u8]| b.iter().map(|x| *x as u32).sum::<u32>() / 255;
+        for ch in ['H', 'o', 'š', 'g'] {
+            let s = face.draw(face.font.glyph(ch), cut, &mut room, &mut out).unwrap();
+            let all = &out[..(s.w * s.h) as usize];
+            println!("{name} {ch} {s:?} ink {}", ink(all));
+            for r in all.chunks(s.w as usize) {
+                println!(
+                    "{}",
+                    r.iter().map(|v| b" .:+*#@@"[(*v / 32) as usize] as char).collect::<std::string::String>()
+                );
+            }
+            assert!(ink(all) > 40, "{name} {ch}");
+            // Something white is left in the box, and its edge is empty.
+            assert!(all.iter().any(|v| *v == 0) && all.iter().any(|v| *v == 255));
+            let (n, y) = (ink(all), s.y);
+            let s = face.draw(face.font.glyph(ch), Cut { bold: true, ..cut }, &mut room, &mut out).unwrap();
+            assert!(ink(&out[..(s.w * s.h) as usize]) > n && s.y == y);
+            assert!(face.draw(face.font.glyph(ch), Cut { slant: true, ..cut }, &mut room, &mut out).is_some());
+        }
+        let mut used = std::boxed::Box::new(Used::NEW);
+        let text = "Šćepan";
+        text.chars().for_each(|c| used.add(face.font.glyph(c)));
+        let mut small = vec![0u8; d.len()];
+        let n = subset(&face, &mut used, &mut small).unwrap();
+        assert!(n < d.len() / 3, "{name} {n} of {}", d.len());
+        std::fs::write(std::format!("{}/small-{name}", std::env::temp_dir().display()), &small[..n]).unwrap();
+        // The copy has no cmap, so it is read by its tables alone.
+        let t = |tag: &[u8; 4], d: &[u8]| -> Vec<u8> {
+            let k = (0..9).find(|k| d.get(12 + 16 * k..16 + 16 * k) == Some(tag)).unwrap();
+            let a = be32(d, 12 + 16 * k + 8).unwrap() as usize;
+            d[a..a + be32(d, 12 + 16 * k + 12).unwrap() as usize].to_vec()
+        };
+        let (loca, glyf) = (t(b"loca", &small), t(b"glyf", &small));
+        let g = face.font.glyph('S') as usize;
+        let at = be32(&loca, 4 * g).unwrap() as usize;
+        assert!(be32(&loca, 4 * g + 4).unwrap() as usize <= glyf.len() && at < glyf.len());
+    }
+}

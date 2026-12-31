@@ -158,9 +158,19 @@ mod progdata;
 mod progdocs;
 mod puma;
 mod quill;
+mod quillcmd;
+mod quilldo;
+mod quilldress;
+mod quillfont;
 mod quillhelp;
 mod quillnow;
+mod quillout;
 mod quillpage;
+mod quillpaper;
+mod quillpics;
+mod quillstrip;
+mod quillstyle;
+mod quilltemplates;
 mod quillwin;
 mod radio;
 mod redirect;
@@ -4921,6 +4931,7 @@ fn set_var(arg: &str) {
     gamesound::apply_env(name, text);
     // Steps 1632 and 1633: how Arena 22 is played.
     arena22::apply_env(name, text);
+    quillstyle::apply_env(name);
     // Step 1471: the quiet bed of sound, and what keeps it quiet.
     ambient::apply_env(name, text);
     gramwin::apply_env(name, text);

@@ -574,3 +574,19 @@ fn web_page() {
     let t = "# T\n\na **b** *c* `d`\n\n- x\n- y\n\n| a | b |\n|--|--|\n| 1 | 2 |\n";
     assert_eq!(show(&web(t, true), Html), show(t, Md));
 }
+
+/// Step 1600: a web page keeps the fonts, colours and merged cells; plain
+/// text keeps only the words.
+#[test]
+fn html_and_words_of_a_dressed_text() {
+    let md = "---\npage: A4\n---\n{.center before=12pt}\nMoj [crveni]{color=#c00000 size=14} tekst\n\n{.noborder}\n| A || C |\n|---|---|--:|\n| x | y | 1 |\n| ^^ | z | 2 |\n";
+    let mut h = String::new();
+    to_html(md, true, &mut |s| h.push_str(s));
+    assert_eq!(
+        h,
+        "<p style=\"text-align:center;margin-top:12pt;\">Moj <span style=\"font-size:14pt;color:#c00000;\">crveni</span> tekst</p>\n<table class=\"plain\">\n<tr><th colspan=\"2\">A</th><th style=\"text-align:right\">C</th></tr>\n<tr><td rowspan=\"2\">x</td><td>y</td><td style=\"text-align:right\">1</td></tr>\n<tr><td>z</td><td style=\"text-align:right\">2</td></tr>\n</table>\n"
+    );
+    let mut w = String::new();
+    crate::rich::words_only("Moj [**crveni** [link](a)]{.u} \\[tekst] [x](y)", &mut |s| w.push_str(s));
+    assert_eq!(w, "Moj **crveni** [link](a) \\[tekst] [x](y)");
+}

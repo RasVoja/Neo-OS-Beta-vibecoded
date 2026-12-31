@@ -23,22 +23,43 @@
 //! Inspired by: Typora's live Markdown (2016), Bear's hidden marks (2016),
 //! the Amiga's Ed and CygnusEd (1987), Mac Write (1984).
 
-use crate::quillpage::{Ask, Page};
+use crate::quilldress::{self, Answer, Panel};
+use crate::quillpage::{Ask, Env, Page};
+use crate::quillpaper::Set;
+use crate::quillstyle::{self, Hold};
 use crate::{tr, Shell};
-use core::sync::atomic::{AtomicBool, Ordering::Relaxed};
+use core::sync::atomic::{AtomicBool, AtomicU32, Ordering::Relaxed};
 use neo_gfx::ctxmenu::{Colors, Entry};
 use neo_gfx::{Canvas, Event, Window};
 use neo_rt::println;
 
-pub const W: i32 = 640;
-pub const H: i32 = 400;
 const CW: i32 = 8;
 pub const LH: i32 = 16;
+/// The window's inside: 640x400 when it opens, as large as it is pulled
+/// after that (step 1601).
+static SIZE: AtomicU32 = AtomicU32::new(LEAST);
+const LEAST: u32 = 640 << 16 | 400;
+const LARGEST: (i32, i32) = (1920, 1040);
+pub fn w() -> i32 {
+    (SIZE.load(Relaxed) >> 16) as i32
+}
+pub fn h() -> i32 {
+    (SIZE.load(Relaxed) & 0xFFFF) as i32
+}
+fn resized(w: i32, h: i32) {
+    SIZE.store((w.clamp(640, LARGEST.0) as u32) << 16 | h.clamp(400, LARGEST.1) as u32, Relaxed);
+}
+/// Boxes 640 wide stand in the middle of a wider window.
+fn mid() -> i32 {
+    (w() - 640) / 2
+}
 /// Letters on a line (a longer line wraps).
-const COLS: usize = ((W - 16) / CW) as usize;
+fn cols() -> usize {
+    ((w() - 16) / CW) as usize
+}
 /// Lines of text in the window, above the status line.
 fn shown() -> usize {
-    ((H - y0() - 4 - LH - 6) / LH) as usize
+    ((h() - y0() - 4 - LH - 6) / LH) as usize
 }
 /// The button strip on top (round 56, the owner: Quill usable without
 /// shortcuts): its height, and where the text starts below it.
@@ -237,6 +258,19 @@ fn find_next(doc: &mut Doc, what: &[u8], anchor: &mut Option<usize>) -> &'static
 const STEPS: usize = 6;
 static mut UNDO_BUF: [[u8; MAX]; STEPS] = [[0; MAX]; STEPS];
 
+/// After a mark is put on or taken off, the words stay marked: what is
+/// after them did not change, so their end is as far from the text's end.
+fn still(doc: &mut Doc, sel: Option<(usize, usize)>, was: usize) -> Option<usize> {
+    let (s, e) = sel?;
+    let e = (doc.n + e).checked_sub(was)?;
+    let t = doc.text();
+    if e <= s || !t.is_char_boundary(s) || !t.is_char_boundary(e) {
+        return None;
+    }
+    doc.at = e;
+    Some(s)
+}
+
 /// Undo and redo: whole copies of the document in a ring of six, so each
 /// step back is exact (the documents in the window are small).
 struct Undo {
@@ -272,6 +306,10 @@ impl Undo {
         if self.kept <= self.ahead {
             return false;
         }
+        while self.kept > self.ahead + 1 && self.same((self.head + STEPS - 1) % STEPS, doc) {
+            self.head = (self.head + STEPS - 1) % STEPS;
+            self.kept -= 1;
+        }
         // The document and the copy before the last edit change places,
         // so the copy now holds what redo brings back.
         let prev = (self.head + STEPS - 1) % STEPS;
@@ -288,6 +326,11 @@ impl Undo {
         self.head = (self.head + 1) % STEPS;
         self.ahead -= 1;
         true
+    }
+    /// Whether copy `i` is the document as it is: picking a font for the
+    /// next letter keeps a copy, but there is nothing to undo.
+    fn same(&self, i: usize, doc: &Doc) -> bool {
+        self.len[i] == doc.n && Self::slot(i)[..doc.n] == doc.b[..doc.n]
     }
     /// The document and copy `i` change places.
     fn swap(&mut self, i: usize, doc: &mut Doc) {
@@ -312,6 +355,10 @@ struct View<'a> {
     /// The *Replace with* text and whether typing goes there.
     repl: Option<(&'a str, bool)>,
     note: &'a str,
+}
+
+impl View<'_> {
+    const EMPTY: View<'static> = View { sel: None, find: None, repl: None, note: "" };
 }
 
 /// How a Markdown line is shown when the cursor is not on it (step 195):
@@ -374,7 +421,7 @@ fn underline_mistakes(c: &Canvas, x0: i32, y: i32, text: &str) {
         if let Some((sc, sb)) = start {
             if crate::spell::wrong(&text[sb..upto]).is_some() {
                 let mut x = x0 + sc * CW;
-                while x < x0 + col * CW && x < W - 8 {
+                while x < x0 + col * CW && x < w() - 8 {
                     c.rect(x, y + LH - 2, 2, 1, MISTAKE);
                     x += 3;
                 }
@@ -413,9 +460,10 @@ fn mistake_at_cursor(doc: &Doc) -> bool {
 /// and Copy only with a selection, *Fix this word* only on a word with red
 /// dots. Each entry does what its key does, so the menu also teaches the
 /// keys; the second list is the keys each entry types.
-fn menu(sel: bool, mistake: bool, page: &Page) -> ([Entry<'static>; 18], [&'static [u8]; 18]) {
+fn menu(sel: bool, mistake: bool, page: &Page, doc: &Doc) -> ([Entry<'static>; 18], [&'static [u8]; 18]) {
     let t = tr_static;
     let styled = STRIP.load(Relaxed);
+    let on_picture = page.on && page.block(doc).what == neo_page::What::Picture;
     (
         [
             Entry::new(t("Ispravi ovu reč", "Fix this word"), "F7").when(mistake).then_line(),
@@ -426,14 +474,20 @@ fn menu(sel: bool, mistake: bool, page: &Page) -> ([Entry<'static>; 18], [&'stat
             Entry::new(t("Podebljano", "Bold"), "Ctrl+B"),
             Entry::new(t("Kurziv", "Italics"), "Ctrl+I").when(styled),
             Entry::new(t("Link", "Link"), "Ctrl+K"),
-            Entry::new(t("Tabela", "Table"), "").when(styled),
+            Entry::new(if on_picture { t("Slika…", "Picture…") } else { t("Tabela…", "Table…") }, "").when(styled),
             Entry::new(t("Znak…", "Symbol…"), "Ctrl+P"),
             Entry::new(t("Fusnota", "Footnote"), "Ctrl+N"),
             Entry::new(t("Sadržaj", "Contents"), "Ctrl+T").then_line(),
             Entry::new(t("Nađi…", "Find…"), "Ctrl+F"),
             Entry::new(t("Vrati", "Undo"), "Ctrl+U").then_line(),
             Entry::new(
-                if page.on { t("Pokaži oznake", "Show the marks") } else { t("Kao odštampano", "As printed") },
+                if page.paged() {
+                    t("Nacrt (jedan font)", "Draft (one font)")
+                } else if page.on {
+                    t("Pokaži oznake", "Show the marks")
+                } else {
+                    t("Prikaz stranice", "Page view")
+                },
                 "F5",
             )
             .when(styled),
@@ -444,8 +498,24 @@ fn menu(sel: bool, mistake: bool, page: &Page) -> ([Entry<'static>; 18], [&'stat
             Entry::new(t("Podešavanja ovog programa", "Settings of this program"), "Win+,"),
         ],
         [
-            b"\x1bOV", b"\x18", b"\x03", b"\x16", b"\x01", b"\x02", b"\x1bOe", b"\x0b", b"\x1bOm", b"\x10", b"\x0e",
-            b"\x14", b"\x06", b"\x15", b"\x1bOT", b"\x1bOW", b"\x1bOP", b"\0\x03",
+            b"\x1bOV",
+            b"\x18",
+            b"\x03",
+            b"\x16",
+            b"\x01",
+            b"\x02",
+            b"\x1bOe",
+            b"\x0b",
+            if on_picture { b"\x1b{p" } else { b"\x1b{m" },
+            b"\x10",
+            b"\x0e",
+            b"\x14",
+            b"\x06",
+            b"\x15",
+            b"\x1bOT",
+            b"\x1bOW",
+            b"\x1bOP",
+            b"\0\x03",
         ],
     )
 }
@@ -552,7 +622,7 @@ fn next_footnote(doc: &Doc) -> usize {
 }
 
 fn draw_symbols(c: &Canvas) {
-    let (x, y, w) = (60, 60, W - 120);
+    let (x, y, w) = (60 + mid(), 60, 640 - 120);
     let h = 24 + (SYMBOLS.len() as i32 + 1) * LH;
     c.rect(x + 4, y + 4, w, h, 0xC8C6C0);
     c.rect(x, y, w, h, 0xFFFFFF);
@@ -572,7 +642,7 @@ fn draw_symbols(c: &Canvas) {
 }
 
 fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, view: &View) {
-    c.rect(0, 0, W, H, PAGE);
+    c.rect(0, 0, w(), h(), PAGE);
     // With a selection every line is shown as it is, so the marked letters
     // stay where they are typed.
     let md = md && view.sel.is_none();
@@ -583,13 +653,13 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, view: &View) {
     let mut row = 0usize;
     let mut cursor_xy = (8, y0());
     for (k, line) in text.split('\n').enumerate() {
-        // Each line takes one row or more (it wraps at COLS letters).
+        // Each line takes one row or more (it wraps at the edge).
         let letters = line.chars().count();
-        let rows = letters.div_ceil(COLS).max(1);
+        let rows = letters.div_ceil(cols()).max(1);
         if k == cursor_line {
-            let r = row + cursor_col / COLS;
+            let r = row + cursor_col / cols();
             if r >= top && r < top + shown() {
-                cursor_xy = (8 + (cursor_col % COLS) as i32 * CW, y0() + (r - top) as i32 * LH);
+                cursor_xy = (8 + (cursor_col % cols()) as i32 * CW, y0() + (r - top) as i32 * LH);
             }
         }
         if row + rows > top && row < top + shown() {
@@ -614,24 +684,24 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, view: &View) {
                 }
                 if scale == 2 {
                     // A heading: in the accent and underlined, so it stands out.
-                    let cut = body.char_indices().nth(COLS / 2).map_or(body.len(), |x| x.0);
+                    let cut = body.char_indices().nth(cols() / 2).map_or(body.len(), |x| x.0);
                     c.text(x0, row_y - 4, &body[..cut], 1, colour);
-                    c.rect(x0, row_y + LH - 2, (body[..cut].chars().count() as i32 * CW).min(W - 16), 1, colour);
+                    c.rect(x0, row_y + LH - 2, (body[..cut].chars().count() as i32 * CW).min(w() - 16), 1, colour);
                 } else {
                     let mut x = x0;
                     md_inline(body, |part, strong| {
-                        if x < W - 8 {
+                        if x < w() - 8 {
                             x = c.text(x, row_y, part, 1, if strong { ACCENT } else { colour });
                         }
                     });
                 }
             } else {
-                // As it is: wrapped at COLS letters.
+                // As it is: wrapped at the edge.
                 let mut y = row_y;
                 let mut rest = line;
                 let mut off = line_off;
                 loop {
-                    let cut = rest.char_indices().nth(COLS).map_or(rest.len(), |x| x.0);
+                    let cut = rest.char_indices().nth(cols()).map_or(rest.len(), |x| x.0);
                     if y >= y0() && y < y0() + shown() as i32 * LH {
                         if let Some((s0, e0)) = view.sel {
                             for (k, (bi, _)) in rest[..cut].char_indices().enumerate() {
@@ -661,23 +731,61 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, view: &View) {
 
 /// What is around the text in both views: the buttons, the status line,
 /// the find line and the note.
-fn draw_frame(c: &Canvas, doc: &Doc, name: &str, mode: &str, printed: Option<&str>, view: &View) {
+#[allow(clippy::too_many_arguments)]
+fn draw_frame(
+    c: &Canvas,
+    doc: &Doc,
+    name: &str,
+    mode: &str,
+    printed: Option<&str>,
+    view: &View,
+    page: &Page,
+    (words, marked): (usize, usize),
+) {
     draw_buttons(c, doc.changed);
     // The status line; in the printed view the link's address in it.
-    let y = H - LH - 6;
-    c.rect(0, y, W, LH + 6, BAR);
+    let y = h() - LH - 6;
+    c.rect(0, y, w(), LH + 6, BAR);
     let changed = if doc.changed { tr("  (izmenjeno)", "  (changed)") } else { neo_rt::lang::Txt::new() };
     let mut s = neo_rt::lang::Txt::new();
-    let _ = if let Some(to) = printed {
+    let mut count = neo_rt::lang::Txt::new();
+    let _ = core::fmt::Write::write_fmt(&mut count, format_args!("{} {}", tr("reči", "words").as_str(), words));
+    if marked > 0 {
+        let _ = core::fmt::Write::write_fmt(
+            &mut count,
+            format_args!(" ({} {})", tr("označeno", "marked").as_str(), marked),
+        );
+    }
+    let _ = if let Some(to) = printed.filter(|_| page.paged()) {
+        // The page view (steps 1601 and 1610): the page, words and zoom.
+        let mut z = neo_rt::lang::Txt::new();
+        let _ = core::fmt::Write::write_fmt(&mut z, format_args!("{} %", page.place.z));
+        let x = c.text(w() - 104, y + 3, z.as_str(), 1, INK);
+        (0..4).for_each(|r| c.rect(x + 6 + r, y + 9 + r, 7 - 2 * r, 1, INK));
+        c.rect(w() - 114, y + 4, 1, LH - 2, 0xB8B4AA);
         core::fmt::Write::write_fmt(
             &mut s,
             format_args!(
-                "{}  {}  {}  {} {}{}   {}",
+                "{} {} {} {}   {}   {}{}   {}",
+                tr("Strana", "Page").as_str(),
+                page.place.page + 1,
+                tr("od", "of").as_str(),
+                page.place.pages,
+                count.as_str(),
+                name,
+                changed.as_str(),
+                if to.is_empty() { mode } else { to }
+            ),
+        )
+    } else if let Some(to) = printed {
+        core::fmt::Write::write_fmt(
+            &mut s,
+            format_args!(
+                "{}  {}  {}  {}{}   {}",
                 name,
                 mode,
-                tr("kao odštampano", "as printed").as_str(),
-                tr("reči", "words").as_str(),
-                doc.words(),
+                tr("nacrt", "draft").as_str(),
+                count.as_str(),
                 changed.as_str(),
                 if to.is_empty() { "F5  Ctrl+S  Esc" } else { to }
             ),
@@ -698,11 +806,12 @@ fn draw_frame(c: &Canvas, doc: &Doc, name: &str, mode: &str, printed: Option<&st
         )
     };
     let line = s.as_str();
-    let cut = line.char_indices().nth(COLS).map_or(line.len(), |x| x.0);
+    let room = if page.paged() { cols() - 14 } else { cols() };
+    let cut = line.char_indices().nth(room).map_or(line.len(), |x| x.0);
     c.text(8, y + 3, &line[..cut], 1, MUTED);
     if let Some(f) = view.find {
         // The find line over the status line.
-        c.rect(0, y, W, LH + 6, 0xFFF4C8);
+        c.rect(0, y, w(), LH + 6, 0xFFF4C8);
         let mut t = neo_rt::lang::Txt::new();
         t.push(tr("Traži: ", "Find: ").as_str());
         t.push(f);
@@ -725,66 +834,76 @@ fn draw_frame(c: &Canvas, doc: &Doc, name: &str, mode: &str, printed: Option<&st
         } else {
             tr("Enter sledeće · Tab zameni", "Enter next · Tab replace")
         };
-        c.text(W - 40 - hint.as_str().chars().count() as i32 * CW, y + 3, hint.as_str(), 1, MUTED);
+        c.text(w() - 40 - hint.as_str().chars().count() as i32 * CW, y + 3, hint.as_str(), 1, MUTED);
     }
     if !view.note.is_empty() {
-        let w = view.note.chars().count() as i32 * CW + 12;
-        c.rect(W - w - 8, y - LH - 6, w, LH + 4, 0xFFF4C8);
-        c.text(W - w - 2, y - LH - 4, view.note, 1, INK);
+        let long = view.note.chars().count() as i32 * CW + 12;
+        c.rect(w() - long - 8, y - LH - 6, long, LH + 4, 0xFFF4C8);
+        c.text(w() - long - 2, y - LH - 4, view.note, 1, INK);
     }
 }
 
 /// F1 in Quill's window (step 733): the keys, in a box over the text; any
 /// key closes it. The whole chapter is in the manual (step 734).
 fn draw_help(c: &Canvas) {
-    let lines: [(&str, &str); 18] = [
+    let lines: [(&str, &str); 19] = [
         ("Pero: pomoć (F1)", "Quill: help (F1)"),
         (
-            "Piši kao na papiru; Enter je nov pasus. F5: oznake i nazad.",
-            "Write as on paper; Enter starts a paragraph. F5: the marks and back.",
+            "Piši kao na papiru; Enter je nov pasus. F5: stranica, nacrt, oznake.",
+            "Write as on paper; Enter is a new paragraph. F5: page, draft, marks.",
         ),
         (
-            "Traka stilova: Tekst, H1-H3, B, I, S, liste, tabela; F6 i strelice.",
-            "The style strip: Text, H1-H3, B, I, S, lists, table; F6 and the arrows.",
+            "Traka: stil, font, veličina, B I U, boja, marker, poravnanje, liste,",
+            "The strip: style, font, size, B I U, colour, marker, alignment, lists,",
+        ),
+        (
+            "tabela, slika, pasus, strana, + šabloni; F6 i strelice bez miša.",
+            "table, picture, paragraph, page, + templates; F6 and arrows: no mouse.",
+        ),
+        (
+            "Lenjir: vuci uvlake i margine, klik stavlja tabulator.",
+            "The ruler: pull indents and margins, a click sets a tab.",
+        ),
+        (
+            "Slika: vuci ugao. Tabela: vuci crtu; Tab je sledeće polje.",
+            "A picture: pull a corner. A table: pull a line; Tab is the next cell.",
+        ),
+        (
+            "Dupli klik: reč; na zaglavlju: Strana. Ctrl+točkić: uvećanje.",
+            "Double click: a word; on the header: Page. Ctrl+wheel: zoom.",
         ),
         (
             "Ctrl+S čuva; Esc čuva i zatvara; F3 otvori, F4 kao.",
             "Ctrl+S saves; Esc saves and closes; F3 open, F4 save as.",
         ),
+        (
+            "Beleška sa fontovima i bojama čuva se kao .odt, .docx ostaje .docx.",
+            "A note with fonts and colours is kept as .odt, a .docx stays a .docx.",
+        ),
         ("Shift+strelice označavaju; Ctrl+A sve; Ctrl+C, X, V.", "Shift+arrows select; Ctrl+A all; Ctrl+C, X, V."),
         ("Ctrl+U poništi, Ctrl+R vrati.", "Ctrl+U undoes, Ctrl+R redoes."),
         ("Ctrl+F traži, Ctrl+G sledeće; Tab: zameni sa.", "Ctrl+F finds, Ctrl+G the next; Tab: replace with."),
-        (
-            "Ctrl+strelice: po rečima; klik: kursor; desni klik: meni.",
-            "Ctrl+arrows: by words; a click: the cursor; a right click: the menu.",
-        ),
-        ("Ctrl+E izvoz (PDF, EPUB, HTML); Ctrl+O naslovi.", "Ctrl+E export (PDF, EPUB, HTML); Ctrl+O headings."),
+        ("Ctrl+E izvoz i štampa; Ctrl+O naslovi.", "Ctrl+E export and print; Ctrl+O headings."),
         ("Ctrl+B jako, Ctrl+I kurziv, Ctrl+K link.", "Ctrl+B bold, Ctrl+I italics, Ctrl+K link."),
-        ("Crveno tačkasto: greška; F7 je ispravlja.", "Red dots: a mistake; F7 fixes it."),
         (
             "Ctrl+T sadržaj, Ctrl+N fusnota, Ctrl+P znakovi („ ” – …).",
             "Ctrl+T contents, Ctrl+N footnote, Ctrl+P symbols („ ” – …).",
         ),
         (
-            "Markdown: # naslov, - stavka, **jako**, [tekst](adresa).",
-            "Markdown: # heading, - item, **bold**, [text](address).",
+            "Crveno tačkasto: greška, F7 je ispravlja; F8: ključne rečenice.",
+            "Red dots: a mistake, F7 fixes it; F8: key sentences.",
         ),
         (
-            "U tabeli Tab ide u sledeće polje, a iz poslednjeg pravi red.",
-            "In a table Tab goes to the next cell, and from the last makes a row.",
+            "Ispod: QUILL FONT, STYLE, PAGE, PRINT … u Neo DOS-u (HELP QUILL).",
+            "Underneath: QUILL FONT, STYLE, PAGE, PRINT … in Neo DOS (HELP QUILL).",
         ),
-        ("Ispod: QUILL EXPORT … HTML|EPUB|PDF u Neo DOS-u.", "Underneath: QUILL EXPORT … HTML|EPUB|PDF in Neo DOS."),
         (
             "Priručnik: F2 ili PRIRUCNIK PERO; lekcija: Pomoć › Lekcije.",
             "The manual: F2 or MANUAL QUILL; lesson: Help › Lessons.",
         ),
-        (
-            "F8: ključne rečenice, datumi i srodni tekstovi, bez modela.",
-            "F8: key sentences, dates and related texts, without a model.",
-        ),
         ("Bilo koji taster zatvara ovo.", "Any key closes this."),
     ];
-    let (x, y, w, h) = (40, 40, W - 80, 24 + lines.len() as i32 * LH);
+    let (x, y, w, h) = (12 + mid(), 40, 640 - 24, 24 + lines.len() as i32 * LH);
     c.rect(x + 4, y + 4, w, h, 0xC8C6C0);
     c.rect(x, y, w, h, 0xFFFFFF);
     c.frame(x, y, w, h, ACCENT);
@@ -828,7 +947,7 @@ impl<'a> HeadList<'a> {
 /// Ctrl+O: the headings in a box; arrows choose, Enter goes there.
 fn draw_outline(c: &Canvas, doc: &Doc, sel: usize) {
     let heads = headings(doc);
-    let (x, y, w) = (80, 40, W - 160);
+    let (x, y, w) = (80 + mid(), 40, 640 - 160);
     let h = 32 + heads.len() as i32 * LH;
     c.rect(x + 4, y + 4, w, h, 0xC8C6C0);
     c.rect(x, y, w, h, 0xFFFFFF);
@@ -893,8 +1012,8 @@ fn button_hit(x: i32) -> Option<usize> {
 }
 
 fn draw_buttons(c: &Canvas, changed: bool) {
-    c.rect(0, 0, W, TB, BAR);
-    c.rect(0, TB - 1, W, 1, 0xC8C4BA);
+    c.rect(0, 0, w(), TB, BAR);
+    c.rect(0, TB - 1, w(), 1, 0xC8C4BA);
     for (k, b) in BUTTONS.iter().enumerate() {
         let (x, w) = button_at(k);
         // Save is lit while there is something to save.
@@ -955,7 +1074,7 @@ impl FilePick {
 
     fn draw(&self, c: &Canvas, folder: &str) {
         let rows = if self.saving { 2 } else { self.n.max(1) as i32 };
-        let (x, y, w, h) = (100, 50, W - 200, (rows + 2) * LH + 24);
+        let (x, y, w, h) = (100 + mid(), 50, 640 - 200, (rows + 2) * LH + 24);
         c.rect(x + 4, y + 4, w, h, 0xC8C6C0);
         c.rect(x, y, w, h, 0xFFFFFF);
         c.frame(x, y, w, h, ACCENT);
@@ -1007,9 +1126,23 @@ impl FilePick {
     }
 }
 
-/// Ctrl+E: which export.
+/// Ctrl+E: the exports and print, each with its key; a click does the same.
+const EXPORTS: [(&str, &str, &[u8]); 7] = [
+    ("P  PDF, sa svojim fontovima", "P  PDF, with its fonts in it", b"p"),
+    ("W  Word (DOCX)", "W  Word (DOCX)", b"w"),
+    ("O  LibreOffice (ODT)", "O  LibreOffice (ODT)", b"o"),
+    ("E  EPUB e-knjiga", "E  EPUB e-book", b"e"),
+    ("H  HTML veb strana", "H  HTML web page", b"h"),
+    ("S  Štampa sa pregledom…", "S  Print, with a preview…", b"s"),
+    ("Esc  odustani", "Esc  cancel", b"-"),
+];
+
+fn export_box() -> (i32, i32, i32, i32) {
+    (120 + mid(), 120, 640 - 240, (EXPORTS.len() as i32 + 1) * (LH + 2) + 22)
+}
+
 fn draw_export(c: &Canvas) {
-    let (x, y, w, h) = (120, 120, W - 240, 4 * LH + 24);
+    let (x, y, w, h) = export_box();
     c.rect(x + 4, y + 4, w, h, 0xC8C6C0);
     c.rect(x, y, w, h, 0xFFFFFF);
     c.frame(x, y, w, h, ACCENT);
@@ -1020,23 +1153,27 @@ fn draw_export(c: &Canvas) {
         1,
         ACCENT,
     );
-    c.text(x + 12, y + 10 + LH, tr("P  PDF za štampu (A4)", "P  PDF to print (A4)").as_str(), 1, INK);
-    c.text(x + 12, y + 10 + 2 * LH, tr("E  EPUB e-knjiga", "E  EPUB e-book").as_str(), 1, INK);
-    c.text(
-        x + 12,
-        y + 10 + 3 * LH,
-        tr("H  HTML veb strana   ·   Esc odustani", "H  HTML web page   ·   Esc cancel").as_str(),
-        1,
-        INK,
-    );
+    for (k, e) in EXPORTS.iter().enumerate() {
+        c.text(x + 12, y + 14 + (k as i32 + 1) * (LH + 2), tr(e.0, e.1).as_str(), 1, INK);
+    }
+}
+
+/// The key of the row under a click in that box; a click beside it closes.
+fn export_hit(px: i32, py: i32) -> &'static [u8] {
+    let (x, y, w, h) = export_box();
+    let row = (py - y - 14).div_euclid(LH + 2) - 1;
+    if px < x || px >= x + w || py < y || py >= y + h {
+        return b"-";
+    }
+    EXPORTS.get(row.max(-1) as usize).map_or(b"", |e| e.2)
 }
 
 /// The row the cursor is on, counting wrapped rows, so the view can follow.
 fn cursor_row(doc: &Doc) -> usize {
     let text = doc.text();
     let cl = doc.line_no() - 1;
-    let rows: usize = text.split('\n').take(cl).map(|l| l.chars().count().div_ceil(COLS).max(1)).sum();
-    rows + doc.column() / COLS
+    let rows: usize = text.split('\n').take(cl).map(|l| l.chars().count().div_ceil(cols()).max(1)).sum();
+    rows + doc.column() / cols()
 }
 
 /// The byte under a click: `row` counts wrapped rows from the top of the
@@ -1046,9 +1183,9 @@ fn offset_at(doc: &Doc, row: usize, col: usize) -> usize {
     let mut off = 0usize;
     for line in doc.text().split('\n') {
         let letters = line.chars().count();
-        let rows = letters.div_ceil(COLS).max(1);
+        let rows = letters.div_ceil(cols()).max(1);
         if row < r + rows {
-            let k = ((row - r) * COLS + col).min(letters);
+            let k = ((row - r) * cols() + col).min(letters);
             return off + line.char_indices().nth(k).map_or(line.len(), |x| x.0);
         }
         r += rows;
@@ -1080,28 +1217,42 @@ fn replace_all(doc: &mut Doc, what: &[u8], with: &[u8]) -> usize {
 }
 
 /// `QUILL OPEN <file>` (SR `PERO OTVORI`): the document in Quill's window.
-pub fn open(shell: &mut Shell, file: &str, printed: Option<bool>) {
+pub fn open(shell: &mut Shell, file: &str, show: Option<Show>) {
     crate::drawer::close_window();
-    let Ok(win) = Window::open("Quill", W, H) else {
+    let Ok(win) = Window::open_sized("Quill", 640, 400, LARGEST.0, LARGEST.1) else {
         println!("{}", tr("PERO OTVORI treba radni sto.", "QUILL OPEN needs the desk."));
         return;
     };
+    SIZE.store(LEAST, Relaxed);
+    // The real fonts (step 1602); without them the draft.
+    let fonts = crate::quillfont::ready(shell);
     // Open and Save as (round 56) go on in the same window with another file.
     let mut now = neo_rt::lang::Txt::new();
     now.push(file);
     loop {
         let this = now;
-        match open_in(shell, &win, this.as_str(), printed) {
+        match open_in(shell, &win, this.as_str(), show, fonts) {
             Some(next) => now = next,
             None => break,
         }
     }
+    crate::quillpics::forget();
+    crate::quillfont::closed();
     let _ = win.close();
+}
+
+/// The views (step 1601): paper with real fonts, the draft of step 1433
+/// with one font, and the marks.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Show {
+    Page,
+    Draft,
+    Marks,
 }
 
 /// Quill's window on `file`; Some(other file) when Open or Save as moved
 /// to another one (this one is saved first).
-fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -> Option<neo_rt::lang::Txt> {
+fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, fonts: bool) -> Option<neo_rt::lang::Txt> {
     // Safe: Neo DOS runs one command at a time; only Quill's window uses it.
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(TEXT) };
     // Step 766: a Word or LibreOffice document opens as Markdown.
@@ -1149,18 +1300,12 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
     let styled = lower_md || is_html;
     STRIP.store(styled, Relaxed);
     let kind = if is_html { neo_page::Kind::Html } else { neo_page::Kind::Md };
-    let mut page = Page::new(kind, styled && printed.unwrap_or_else(crate::menus::quill_printed));
-    if page.on {
-        page.draw(&win.canvas, &doc, None, shell, folder);
-    } else {
-        draw(&win.canvas, &doc, lower_md, top, &View { sel: None, find: None, repl: None, note: "" });
-    }
-    if styled {
-        page.draw_strip(&win.canvas, &doc);
-    }
-    let first = View { sel: None, find: None, repl: None, note: "" };
-    draw_frame(&win.canvas, &doc, name, mode, page.on.then_some(""), &first);
-    let _ = win.drawn();
+    let show = show.unwrap_or_else(crate::menus::quill_view);
+    let mut page = Page::new(kind, styled && show != Show::Marks, show == Show::Page, fonts);
+    win.want_release();
+    let words = crate::quilldo::count(doc.text(), styled, None)[1] as usize;
+    draw_all(shell, win, &mut page, &doc, (name, mode, folder), lower_md, top, &View::EMPTY, (words, 0));
+    let _ = win.drawn_at(w(), h());
     println!(
         "{} {} ({}): {}",
         tr("Pero:", "Quill:"),
@@ -1216,6 +1361,15 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
     // Round 56: Open (F3) and Save as (F4), with the mouse or the keys.
     let mut pick: Option<FilePick> = None;
     let mut next: Option<neo_rt::lang::Txt> = None;
+    // Steps 1602 to 1611: the lists and forms of the page view, what the
+    // mouse pulls, the click before (for a double one), what Counting says.
+    let mut panel: Option<Panel> = None;
+    let mut drag: Option<Drag> = None;
+    let mut tapped = (0u64, 0i32, 0i32);
+    let mut tally = Tally::default();
+    // Whether the document came with fonts and colours (step 1600): a note
+    // that gets them here is saved as ODT, and that is said once.
+    let came = !lower_md || office.is_some() || crate::quillcmd::formatted(doc.text());
     'run: loop {
         let mut redraw = false;
         // Step 1428: a click in the card beside the text.
@@ -1261,7 +1415,8 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                             if !typed.is_empty() {
                                 t.push(typed);
                                 if !typed.contains('.') {
-                                    t.push(".md");
+                                    let rich = crate::quillcmd::formatted(doc.text());
+                                    t.push(if rich { ".odt" } else { ".md" });
                                 }
                                 chosen = Some(t);
                             }
@@ -1319,8 +1474,80 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                 redraw = true;
                 continue;
             }
+            if let Event::Resize(nw, nh) = e {
+                resized(nw, nh);
+                let c = &win.canvas;
+                c.rect(0, 0, c.w, c.h, PAGE);
+                redraw = true;
+                continue;
+            }
+            if let Some(p) = panel.as_mut() {
+                // A list or a form takes the keys and the clicks.
+                redraw = true;
+                let mut ans = Answer::Stay;
+                match e {
+                    Event::Quit => break 'run,
+                    Event::Key(0x1B) if esc == 0 => esc = 1,
+                    Event::Key(b'[') if esc == 1 => esc = 2,
+                    Event::Key(b'O' | b'{') if esc == 1 => esc = 3,
+                    Event::Key(k @ b'A'..=b'D') if esc == 2 => {
+                        p.arrow(k);
+                        esc = 0;
+                    }
+                    Event::Key(_) if esc != 0 => esc = 0,
+                    Event::Key(b) => ans = p.key(b),
+                    Event::Click { x, y, .. } => ans = p.click(x, y),
+                    Event::Wheel(s) | Event::WheelLines(s) => p.wheel(s as i32),
+                    _ => {}
+                }
+                let done = match ans {
+                    Answer::Stay => continue,
+                    Answer::Close => None,
+                    Answer::Pick(k) => Some(Some(k)),
+                    Answer::Form => Some(None),
+                };
+                let Some(p) = panel.take() else { continue };
+                if let Some(k) = done {
+                    if !matches!(p.what, quilldress::What::Zoom | quilldress::What::Print | quilldress::What::Templates)
+                    {
+                        undo.push(&doc);
+                        typed_since = true;
+                    }
+                    last_kind = 0;
+                    let sel = range(anchor, doc.at);
+                    let env = Env { shell: &*shell, folder };
+                    match crate::quilldo::panel(&mut page, &mut doc, env, &p, k, sel) {
+                        crate::quilldo::Did::Text(sel) => {
+                            anchor = sel.map(|s| s.0);
+                            if let Some((_, e)) = sel {
+                                doc.at = e;
+                            }
+                        }
+                        crate::quilldo::Did::Ask(a) => page.ask(&doc, a),
+                        crate::quilldo::Did::New(k) => {
+                            let own = k.wrapping_sub(crate::quilltemplates::ALL.len());
+                            if k < crate::quilltemplates::ALL.len() {
+                                next = crate::quill::from_template(shell, k, folder);
+                            } else if own < p.mine_n {
+                                next = crate::quillcmd::from_mine(shell, p.mine[own].as_str(), folder, None);
+                            } else {
+                                count_note = crate::quillcmd::save_template(shell, file, &doc.b[..doc.n], None);
+                                continue;
+                            }
+                            if next.is_some() {
+                                break 'run;
+                            }
+                            note = tr_static("Fajl nije napravljen.", "The file was not made.");
+                        }
+                        crate::quilldo::Did::Print(from, to, job) => {
+                            count_note = crate::quillcmd::from_window(shell, file, &doc.b[..doc.n], (from, to, job));
+                        }
+                    }
+                }
+                continue;
+            }
             if ctx.at.is_some() {
-                let (entries, keys) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page);
+                let (entries, keys) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page, &doc);
                 if ctx.take(&e, &entries, &keys) {
                     redraw = true;
                     continue;
@@ -1338,23 +1565,43 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                     }
                     let shift = neo_gfx::modifiers() & neo_keys::SHIFT != 0;
                     if exporting && esc == 0 {
-                        exporting = false;
+                        // Esc is waited for below: arrows begin with it too.
+                        exporting = b == 0x1B;
                         let kind = match b | 0x20 {
+                            b's' => {
+                                ctx.feed(b"\x1b{q");
+                                None
+                            }
+                            b'w' => Some("DOCX"),
+                            b'o' => Some("ODT"),
                             b'p' => Some("PDF"),
                             b'e' => Some("EPUB"),
                             b'h' => Some("HTML"),
                             _ => None,
                         };
                         if let Some(k) = kind {
-                            if doc.changed {
+                            // A note with fonts goes on as an ODT, and it is
+                            // that one that is exported.
+                            let odt = if doc.changed && !came && crate::quillcmd::formatted(doc.text()) {
+                                save_odt(shell, file, &doc)
+                            } else {
+                                None
+                            };
+                            if odt.is_some() {
+                                doc.changed = false;
+                            } else if doc.changed {
                                 save(shell, file, &mut doc);
                             }
                             let mut cmd = neo_rt::lang::Txt::new();
                             cmd.push("export ");
-                            cmd.push(file);
+                            cmd.push(odt.as_ref().map_or(file, |t| t.as_str()));
                             cmd.push(" ");
                             cmd.push(k);
                             crate::quill::command(shell, cmd.as_str());
+                            if odt.is_some() {
+                                next = odt;
+                                break 'run;
+                            }
                             count_note = neo_rt::lang::Txt::new();
                             count_note.push(tr_static("Izvezeno: ", "Exported: "));
                             count_note.push(k);
@@ -1382,7 +1629,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                                 manual = None;
                                 esc = 0;
                             }
-                            (0, b' ') => manual = Some(top + crate::manview::page(H)),
+                            (0, b' ') => manual = Some(top + crate::manview::page(h())),
                             _ => esc = 0,
                         }
                         redraw = true;
@@ -1515,6 +1762,31 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                                 note = tr_static("Ovde nema poznate greške.", "No known mistake here.");
                             }
                         }
+                        (1, b'{') => {
+                            esc = 7;
+                            continue;
+                        }
+                        (7, c) if styled => {
+                            // The page view's own keys (steps 1602 to 1611).
+                            let sel = range(anchor, doc.at);
+                            let env = Env { shell: &*shell, folder };
+                            if kind != neo_page::Kind::Md
+                                && !matches!(c, b'n' | b'o' | b'q' | b'r' | b's' | b't' | b'y' | b'z')
+                            {
+                                note = tr_static("U HTML-u toga nema: sačuvaj kao .odt.", "Not in HTML: save as .odt.");
+                            } else if crate::quilldo::silent(c) {
+                                undo.push(&doc);
+                                last_kind = 0;
+                                if let Some((s, e)) = crate::quilldo::key(&mut page, &mut doc, c, sel) {
+                                    (anchor, doc.at) = (Some(s), e);
+                                }
+                            } else if matches!(c, b'r' | b's') {
+                                page.place.step(c == b'r');
+                            } else {
+                                panel = crate::quilldo::open(&page, &doc, env, c, sel);
+                            }
+                        }
+                        (7, _) => {}
                         (3, b'P') => help = !help,
                         (3, b'Q') => manual = Some(0),
                         (3, b'R') | (3, b'S') => {
@@ -1539,10 +1811,14 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                             page.switch();
                             anchor = None;
                             last_kind = 0;
-                            note = if page.on {
-                                tr_static("Kao odštampano (F5: oznake).", "As printed (F5: marks).")
+                            note = if page.paged() {
+                                tr_static("Stranica (F5: nacrt).", "Page (F5: draft).")
+                            } else if page.on {
+                                tr_static("Nacrt (F5: oznake).", "Draft (F5: marks).")
+                            } else if page.fonts {
+                                tr_static("Oznake (F5: stranica).", "Marks (F5: page).")
                             } else {
-                                tr_static("Oznake (F5: kao odštampano).", "Marks (F5: as printed).")
+                                tr_static("Oznake (F5: nacrt).", "Marks (F5: draft).")
                             };
                         }
                         (3, b'W') => {
@@ -1556,8 +1832,9 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                             // The style strip (step 1433), in both views.
                             undo.push(&doc);
                             let sel = range(anchor, doc.at);
+                            let was = doc.n;
                             page.style(&mut doc, k, sel);
-                            anchor = None;
+                            anchor = still(&mut doc, sel.filter(|_| matches!(k, b'e' | b'f' | b'g')), was);
                             last_kind = 0;
                         }
                         (3, _) => {}
@@ -1589,7 +1866,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                                 anchor = None;
                             }
                             if page.on {
-                                page.arrow(&mut doc, b'0' + esc - 10, false);
+                                page.arrow(&mut doc, Env { shell: &*shell, folder }, b'0' + esc - 10, false);
                             } else {
                                 (0..shown() - 1).for_each(|_| doc.vertical(esc == 15));
                             }
@@ -1628,7 +1905,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                             }
                             let ctrl = neo_gfx::modifiers() & neo_keys::CTRL != 0;
                             match k {
-                                _ if page.on => page.arrow(&mut doc, k, ctrl),
+                                _ if page.on => page.arrow(&mut doc, Env { shell: &*shell, folder }, k, ctrl),
                                 b'A' => doc.vertical(true),
                                 b'B' => doc.vertical(false),
                                 b'C' if ctrl => doc.word_right(),
@@ -1646,6 +1923,15 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                             continue;
                         }
                         (1, _) => break 'run,
+                        (_, 0x13) if !came && crate::quillcmd::formatted(doc.text()) => {
+                            // Fonts and pages do not belong in a plain note.
+                            next = save_odt(shell, file, &doc);
+                            if next.is_some() {
+                                doc.changed = false;
+                                break 'run;
+                            }
+                            note = tr_static("Nije sačuvano.", "Not saved.");
+                        }
                         (_, 0x13) => {
                             if save(shell, file, &mut doc) {
                                 println!("{} {}", tr("Sačuvano:", "Saved:"), file);
@@ -1711,6 +1997,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                             } else {
                                 tr_static("Nema više za poništavanje.", "Nothing more to undo.")
                             };
+                            page.moved();
                             anchor = None;
                             last_kind = 0;
                         }
@@ -1720,6 +2007,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                             } else {
                                 tr_static("Nema za vraćanje.", "Nothing to redo.")
                             };
+                            page.moved();
                             anchor = None;
                             last_kind = 0;
                         }
@@ -1742,16 +2030,18 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                         (_, 0x02) if page.on || is_html => {
                             undo.push(&doc);
                             let sel = range(anchor, doc.at);
+                            let was = doc.n;
                             page.mark(&mut doc, neo_page::Mark::Bold, sel);
-                            anchor = None;
+                            anchor = still(&mut doc, sel, was);
                             last_kind = 0;
                         }
                         (_, b'\t') if styled && neo_gfx::modifiers() & neo_keys::CTRL != 0 => {
                             // Ctrl+I comes as Tab with Ctrl held.
                             undo.push(&doc);
                             let sel = range(anchor, doc.at);
+                            let was = doc.n;
                             page.mark(&mut doc, neo_page::Mark::Italic, sel);
-                            anchor = None;
+                            anchor = still(&mut doc, sel, was);
                             last_kind = 0;
                         }
                         (_, 0x02 | 0x0B) => {
@@ -1872,6 +2162,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                     }
                     esc = 0;
                 }
+                Event::Click { x, y, .. } if exporting => ctx.feed(export_hit(x, y)),
                 Event::Click { x, y, .. } if y < TB => {
                     // A button on the strip types its keys (round 56).
                     if let Some(k) = button_hit(x) {
@@ -1880,36 +2171,105 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                     help = false;
                     redraw = true;
                 }
-                Event::Click { x, y, .. } if styled && y < y0() - 4 => {
-                    // The style strip (step 1433).
-                    if let Some(keys) = crate::quillpage::style_hit(x) {
+                Event::Click { x, y, buttons } if styled && y < y0() - 4 => {
+                    // The style strip (step 1433). The right button says
+                    // what a button of the page view is.
+                    if buttons & 2 != 0 && page.paged() {
+                        if let Some(k) = crate::quillstrip::hit(x) {
+                            let b = &crate::quillstrip::ALL[k];
+                            note = tr_static(b.sr, b.en);
+                        }
+                    } else if let Some(keys) = crate::quillpage::style_hit(x, page.paged()) {
                         ctx.feed(keys);
                     }
                     page.ask = None;
                     help = false;
                     redraw = true;
                 }
+                Event::Click { x, y, .. } if page.paged() && y < crate::quillpaper::top(page.place.ruler) => {
+                    // The ruler (step 1604): a mark is taken hold of.
+                    let s = Set::new(doc.text(), kind, shell, folder);
+                    match quillstyle::grab(&page.place, &s, doc.at, x, y - crate::quillpaper::top(false)) {
+                        Hold::Unit => {
+                            crate::looks::keep("quillunit", if quillstyle::inches() { "cm" } else { "inch" });
+                        }
+                        h if kind == neo_page::Kind::Md => drag = Some(Drag::Ruler(h, x)),
+                        _ => {}
+                    }
+                    redraw = true;
+                }
+                Event::Click { x, y, .. } if styled && y >= h() - LH - 6 => {
+                    // The status bar (step 1610): the zoom, or counting.
+                    if page.paged() && x > w() - 114 {
+                        ctx.feed(b"\x1b{n");
+                    } else {
+                        ctx.feed(b"\x1b{o");
+                    }
+                }
+                Event::Release { x, y } => {
+                    if let Some(d) = drag.take() {
+                        let sel = range(anchor, doc.at);
+                        let env = Env { shell: &*shell, folder };
+                        if matches!(d, Drag::Words(..)) || d.moved(x, y) {
+                            if !matches!(d, Drag::Words(..)) {
+                                undo.push(&doc);
+                                last_kind = 0;
+                                typed_since = true;
+                            }
+                            if let Some(to) = d.done(&mut page, &mut doc, env, (x, y), sel) {
+                                anchor = to;
+                            }
+                            redraw = true;
+                        } else if matches!(d, Drag::Ruler(Hold::New, _)) {
+                            undo.push(&doc);
+                            typed_since = true;
+                            d.done(&mut page, &mut doc, env, (x, y), sel);
+                            redraw = true;
+                        }
+                    }
+                }
                 Event::Click { x, y, buttons } if buttons & 2 != 0 => {
                     // Step 1412: a right click opens the menu there; the
                     // cursor goes to the word clicked, unless it is inside
                     // the selection (then Cut and Copy work on it).
-                    if y < H - LH - 6 {
+                    if y < h() - LH - 6 {
                         let row = top + ((y - y0()).max(0) / LH) as usize;
                         let col = ((x - 8).max(0) / CW) as usize;
-                        let at = if page.on { page.hit(&doc, x, y) } else { offset_at(&doc, row, col) };
+                        let at = if page.on {
+                            page.hit(&doc, Env { shell: &*shell, folder }, x, y)
+                        } else {
+                            offset_at(&doc, row, col)
+                        };
                         if !range(anchor, doc.at).is_some_and(|(s0, e0)| (s0..e0).contains(&at)) {
                             anchor = None;
                             doc.at = at;
                         }
                     }
-                    let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page);
-                    ctx.open((x, y), &entries, (W, H));
+                    let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page, &doc);
+                    ctx.open((x, y), &entries, (w(), h()));
                     help = false;
                     picking = false;
                     redraw = true;
                 }
-                Event::Click { x, y, .. } if y < H - LH - 6 => {
+                Event::Click { x, y, .. } if y < h() - LH - 6 => {
                     // A click puts the cursor there; with Shift it marks up to it.
+                    let now = neo_rt::clock();
+                    let twice = now <= tapped.0 + 1 && (x - tapped.1).abs() < 4 && (y - tapped.2).abs() < 4;
+                    tapped = if twice { (0, 0, 0) } else { (now, x, y) };
+                    if page.paged() && kind == neo_page::Kind::Md {
+                        let env = Env { shell: &*shell, folder };
+                        if let Some(k) = crate::quilldo::margin(&page, &doc, env, x, y).filter(|_| twice) {
+                            // Two clicks over or under the words: the header
+                            // or the footer (step 1608).
+                            panel = crate::quilldo::open(&page, &doc, env, b'l', None).map(|p| p.at(6 + k));
+                            redraw = true;
+                            continue;
+                        }
+                        drag = crate::quilldo::hold(&page, &doc, env, x, y);
+                        if matches!(drag, Some(Drag::Column(..))) {
+                            continue;
+                        }
+                    }
                     let row = top + ((y - y0()).max(0) / LH) as usize;
                     let col = ((x - 8).max(0) / CW) as usize;
                     let shift = neo_gfx::modifiers() & neo_keys::SHIFT != 0;
@@ -1918,16 +2278,34 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                     } else {
                         anchor = None;
                     }
-                    doc.at = if page.on { page.hit(&doc, x, y) } else { offset_at(&doc, row, col) };
+                    doc.at = if page.on {
+                        page.hit(&doc, Env { shell: &*shell, folder }, x, y)
+                    } else {
+                        offset_at(&doc, row, col)
+                    };
                     if page.on {
                         page.moved();
                         let at = doc.at;
-                        if !shift && page.tick(&mut doc, at, x) {
+                        if !shift && page.tick(&mut doc, Env { shell: &*shell, folder }, at, x) {
                             typed_since = true;
+                        }
+                        if twice && !shift {
+                            // Two clicks mark the word.
+                            if let Some((s, e)) = page.change(&mut doc, |t| t.word()) {
+                                (anchor, doc.at) = (Some(s), e);
+                            }
+                            drag = None;
+                        } else if !shift && drag.is_none() {
+                            drag = Some(Drag::Words(at));
                         }
                     }
                     last_kind = 0;
                     note = "";
+                    redraw = true;
+                }
+                Event::Wheel(s) if page.paged() && neo_gfx::modifiers() & neo_keys::CTRL != 0 => {
+                    // Ctrl with the wheel: the zoom (step 1601).
+                    page.place.step(s > 0);
                     redraw = true;
                 }
                 Event::Wheel(s) | Event::WheelLines(s) if page.on => {
@@ -1946,6 +2324,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
         }
         if esc == 1 && pick.is_some() {
             pick = None;
+            esc = 0;
+            redraw = true;
+        }
+        if esc == 1 && panel.is_some() {
+            panel = None;
             esc = 0;
             redraw = true;
         }
@@ -1994,16 +2377,18 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
                 repl: if finding && (in_repl || repl_n > 0) { Some((r, in_repl)) } else { None },
                 note: shown_note,
             };
-            if page.on {
-                page.draw(&win.canvas, &doc, view.sel, shell, folder);
-            } else {
-                draw(&win.canvas, &doc, lower_md, top, &view);
-            }
-            if styled {
-                page.draw_strip(&win.canvas, &doc);
-            }
-            let to = page.address(&doc).unwrap_or("");
-            draw_frame(&win.canvas, &doc, name, mode, page.on.then_some(to), &view);
+            tally.now(&doc);
+            draw_all(
+                shell,
+                win,
+                &mut page,
+                &doc,
+                (name, mode, folder),
+                lower_md,
+                top,
+                &view,
+                (tally.words, tally.sel(&doc, view.sel)),
+            );
             page.draw_ask(&win.canvas);
             if help {
                 draw_help(&win.canvas);
@@ -2020,15 +2405,18 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
             if let Some(p) = pick.as_ref() {
                 p.draw(&win.canvas, folder);
             }
+            if let Some(p) = panel.as_ref() {
+                p.draw(&win.canvas, &Set::new(doc.text(), kind, shell, folder));
+            }
             if ctx.at.is_some() {
-                let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page);
+                let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page, &doc);
                 ctx.draw(win, &entries, &MENU_COLORS);
             }
             if let Some(top) = manual {
                 let col = (BAR, PAGE, ACCENT, INK, MUTED);
-                manual = Some(crate::manview::draw(&win.canvas, W, H, &crate::quillhelp::CHAPTER, top, col));
+                manual = Some(crate::manview::draw(&win.canvas, w(), h(), &crate::quillhelp::CHAPTER, top, col));
             }
-            let _ = win.drawn();
+            let _ = win.drawn_at(w(), h());
         }
         if typed_since && doc.changed && neo_rt::clock() >= kept_at + 5 {
             crate::session::keep(shell, file, &doc.b[..doc.n]);
@@ -2037,6 +2425,13 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
             typed_since = false;
         }
         neo_rt::sleep(1);
+    }
+    if doc.changed && !came && next.is_none() && crate::quillcmd::formatted(doc.text()) {
+        // Closing: the ODT beside the note, the note as it was.
+        if save_odt(shell, file, &doc).is_some() {
+            doc.changed = false;
+            crate::session::kept_done(shell, file);
+        }
     }
     if doc.changed && save(shell, file, &mut doc) {
         println!("{} {}", tr("Sačuvano:", "Saved:"), file);
@@ -2048,8 +2443,91 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
         return next;
     }
     crate::assist::alone();
-    println!("{} {} {}", tr("Pero je zatvoren;", "Quill is closed;"), doc.words(), tr("reči.", "words."));
+    let words = crate::quilldo::count(doc.text(), styled, None)[1];
+    println!("{} {} {}", tr("Pero je zatvoren;", "Quill is closed;"), words, tr("reči.", "words."));
     None
+}
+
+/// What the mouse pulls until it lets go.
+pub enum Drag {
+    /// Words being marked, from this place.
+    Words(usize),
+    /// A mark of the ruler, from this `x`.
+    Ruler(Hold, i32),
+    /// A picture's corner: the block, the side it grows to (1 or -1), its
+    /// width in twips and where it was taken.
+    Picture(usize, i32, i32, i32),
+    /// The right edge of a table's column.
+    Column(usize, usize, i32),
+}
+
+impl Drag {
+    fn moved(&self, x: i32, _y: i32) -> bool {
+        match self {
+            Drag::Words(_) => true,
+            Drag::Ruler(_, from) | Drag::Picture(.., from) | Drag::Column(.., from) => (x - from).abs() > 2,
+        }
+    }
+
+    /// The button let go at `at`; Some(the new other end of the marked
+    /// part) when that changed.
+    fn done(
+        self,
+        page: &mut Page,
+        doc: &mut Doc,
+        env: Env,
+        (x, y): (i32, i32),
+        sel: Option<(usize, usize)>,
+    ) -> Option<Option<usize>> {
+        crate::quilldo::release(page, doc, env, self, (x, y), sel)
+    }
+}
+
+/// Words counted once for each change of the text.
+#[derive(Default)]
+struct Tally {
+    of: (usize, u32),
+    words: usize,
+}
+
+impl Tally {
+    fn now(&mut self, doc: &Doc) {
+        let sum = doc.b[..doc.n].iter().fold(5381u32, |a, &b| a.wrapping_mul(33) ^ b as u32);
+        if self.of != (doc.n, sum) {
+            self.of = (doc.n, sum);
+            self.words = crate::quilldo::count(doc.text(), STRIP.load(Relaxed), None)[1] as usize;
+        }
+    }
+    fn sel(&self, doc: &Doc, sel: Option<(usize, usize)>) -> usize {
+        sel.map_or(0, |s| crate::quilldo::count(doc.text(), STRIP.load(Relaxed), Some(s))[1] as usize)
+    }
+}
+
+/// The whole window but for the boxes over it.
+#[allow(clippy::too_many_arguments)]
+fn draw_all(
+    shell: &Shell,
+    win: &Window,
+    page: &mut Page,
+    doc: &Doc,
+    (name, mode, folder): (&str, &str, &str),
+    md: bool,
+    top: usize,
+    view: &View,
+    words: (usize, usize),
+) {
+    let c = &win.canvas;
+    let env = Env { shell, folder };
+    if page.on {
+        page.draw(c, doc, view.sel, env);
+    } else {
+        draw(c, doc, md, top, view);
+    }
+    if STRIP.load(Relaxed) {
+        page.draw_strip(c, doc, env);
+    }
+    let to = page.address(doc).unwrap_or("");
+    draw_frame(c, doc, name, mode, page.on.then_some(to), view, page, words);
 }
 
 /// Writes the text as `file`: as it is, or as DOCX or ODT by the name
@@ -2060,6 +2538,38 @@ fn write_doc(shell: &Shell, file: &str, text: &[u8]) -> bool {
     } else {
         shell.put_quiet(file, text)
     }
+}
+
+/// A note that got fonts, colours or a page of its own goes on as an ODT
+/// beside it (the owner's choice, step 1600); the new file's name.
+fn save_odt(shell: &Shell, file: &str, doc: &Doc) -> Option<neo_rt::lang::Txt> {
+    for i in 1..100 {
+        let mut ext = neo_rt::lang::Txt::new();
+        let _ = if i == 1 {
+            core::fmt::Write::write_str(&mut ext, ".odt")
+        } else {
+            core::fmt::Write::write_fmt(&mut ext, format_args!("-{}.odt", i))
+        };
+        let name = crate::quillcmd::renamed(file, ext.as_str());
+        if shell.open(name.as_str()).map(|h| crate::close_after(h, ())).is_some() {
+            continue;
+        }
+        if !crate::office::write_md(shell, name.as_str(), &doc.b[..doc.n]) {
+            return None;
+        }
+        crate::session::kept_done(shell, file);
+        println!(
+            "{} {} ({})",
+            tr("Sačuvano kao", "Saved as"),
+            name.as_str(),
+            tr(
+                "fontovi i boje ne staju u .md, beleška je ostala kakva je bila",
+                "fonts and colours do not fit in .md, the note stays as it was"
+            )
+        );
+        return Some(name);
+    }
+    None
 }
 
 fn save(shell: &Shell, file: &str, doc: &mut Doc) -> bool {

@@ -605,6 +605,31 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fz. Quill as a small Word (31 December 2026, round 100)
+
+About 25 minutes. So far tried only in the virtual machine.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Neo menu open, then a click on the desk above it; open it again and click *Neo* once more | the menu closes, the desk goes on (**this used to stop the whole desk**); is this the freeze you saw? |
+| 2 | Programs › Quill, write two sentences, mark a word, pick a font, a size, a colour, the marker, B, I, U | a white page with real letters; the word changes, the marking stays |
+| 3 | The centre button, then the *Title* style; at the bottom of the style list the *Serbia* set, then *Classic* | the paragraph moves; the whole document changes at once |
+| 4 | Type a long paragraph, justify it, pull the triangles on the ruler, click the ruler, press Tab | even edges, words divided by Serbian rules; the indent and the tab stop follow |
+| 5 | The table button, 3 by 3, type with Tab, pull a line between columns, merge two cells | the table is as you made it |
+| 6 | The picture button with a photo of yours (`.jpg`), pull a corner, put it on the right | the text goes beside it; is it quick enough? |
+| 7 | Double click on the top of the page: a header `School \| \| {page}`, landscape, margins 2 | the header on every page, the page turned |
+| 8 | Ctrl and the wheel; then the window to full size (double click the title) | larger and smaller at the pointer; the page has its grey desk around it |
+| 9 | Esc on a note `.md` that has fonts | *Saved as … .odt*, and the note is as it was |
+| 10 | The **+** button: *Official letter*, then *CV*; save one as your own template | the letters are ready to fill in; yours is at the bottom of the list next time |
+| 11 | Export › PDF, open the PDF in Windows | the same page, Serbian letters, a word can be searched |
+| 12 | Export › Word; open it in Word or LibreOffice; change it there, bring it back and open it in Quill | fonts, colours, table and picture are there in both directions; photo of anything that moved |
+| 13 | Open an old Word document of yours, with pictures (a copy) | it opens as in Word, or nearly; say what is missing |
+| 14 | Export › Print: look at the preview, make a `.pcl` file | pages as on the screen; if you have a LaserJet, copy the file to it and say what came out |
+| 15 | Prefs › Language and keyboard: *Quill shows*, *Quill: styles*, *Quill: ruler* | the next document opens that way |
+| 16 | `QUILL COUNT`, `QUILL FONTS`, F1 and F2 in the window, `LEARN QUILL` | the counts, the fonts, the help, a lesson in five steps |
+
+The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
+
 ## 4fy. Arena 22 from the cockpit (31 December 2026, round 99)
 
 About 12 minutes. So far tried only in the virtual machine.

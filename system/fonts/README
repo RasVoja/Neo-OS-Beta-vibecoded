@@ -2,9 +2,10 @@ FONTS: (BOOT:fonts/) - fonts that ship with Neo Boing Platinum OS
 
 Step 1398 (docs/SYSTEM7-REFERENCE.md, licence table of 25 December 2026).
 FONTS <file> in Neo DOS says what a font is and whether it has every
-Serbian letter. The desk itself draws with its built-in bitmap fonts
-(the everyday 8x16 font and Neo System, step 1397) until the outline
-renderer of step 631 is done.
+Serbian letter. Quill's page view, its PDFs and its print jobs use these
+fonts (step 1602); add your own .ttf files to DH0:Fonts/. The desk itself
+draws with its built-in bitmap fonts (the everyday 8x16 font and Neo
+System, step 1397).
 
 Sysfont.otf
   A scalable revival of the 1984 system font, by Arne Ekberg

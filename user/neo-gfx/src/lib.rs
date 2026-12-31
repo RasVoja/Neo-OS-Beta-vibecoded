@@ -350,7 +350,8 @@ pub fn system_font() -> bool {
 /// (`neo_keys::SHIFT`, `CTRL`, `ALT`, `NEO` bits).
 static MODIFIERS: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
 
-/// Shift, Ctrl, Alt and Neo as they were for the last `Event::Key`.
+/// Shift, Ctrl, Alt and Neo as they were for the last `Event::Key` or
+/// turn of the wheel.
 pub fn modifiers() -> u64 {
     MODIFIERS.load(core::sync::atomic::Ordering::Relaxed)
 }
@@ -528,8 +529,14 @@ impl Window {
                     contrast::set(m.a0 as u8);
                     Event::Look
                 }
-                neo_rt::EVENT_WHEEL if m.a1 == neo_rt::WHEEL_IN_LINES => Event::WheelLines(m.a0 as i64),
-                neo_rt::EVENT_WHEEL => Event::Wheel(m.a0 as i64),
+                neo_rt::EVENT_WHEEL => {
+                    MODIFIERS.store(m.a1 >> 8, core::sync::atomic::Ordering::Relaxed);
+                    if m.a1 & 0xFF == neo_rt::WHEEL_IN_LINES {
+                        Event::WheelLines(m.a0 as i64)
+                    } else {
+                        Event::Wheel(m.a0 as i64)
+                    }
+                }
                 neo_rt::EVENT_RESIZE => Event::Resize((m.a0 >> 16) as i32 & 0xFFFF, m.a0 as i32 & 0xFFFF),
                 _ => continue,
             }));

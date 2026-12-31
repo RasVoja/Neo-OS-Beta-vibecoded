@@ -29,6 +29,22 @@ pub struct Row<'a> {
     pub letters: &'a [Placed],
 }
 
+pub(crate) const PLAIN: crate::Look = crate::Look {
+    bold: false,
+    italic: false,
+    code: false,
+    link: false,
+    strike: false,
+    note: false,
+    size: 0,
+    under: false,
+    raise: 0,
+    half: 0,
+    color: 0,
+    mark: 0,
+    font: (0, 0),
+};
+
 /// Letters in a row, at most; a longer one breaks here.
 const LONG: usize = 256;
 const COLS: usize = 12;
@@ -55,24 +71,7 @@ fn rows(
         What::Box => 24,
         _ => 20,
     };
-    const NONE: Placed = Placed {
-        l: Letter {
-            at: 0,
-            len: 0,
-            ch: ' ',
-            look: crate::Look {
-                bold: false,
-                italic: false,
-                code: false,
-                link: false,
-                strike: false,
-                note: false,
-                size: 0,
-            },
-        },
-        x: 0,
-        w: 0,
-    };
+    const NONE: Placed = Placed { l: Letter { at: 0, len: 0, ch: ' ', look: PLAIN }, x: 0, w: 0 };
     let mut row = [NONE; LONG];
     let (mut n, mut at_x, mut at_y) = (0usize, 0, y);
     // Where the row may break: letters before it, and their width.
@@ -208,7 +207,7 @@ pub fn lay(text: &str, kind: Kind, page: i32, width: Width, f: &mut dyn FnMut(&R
 
 /// The part of the text that holds the table whose first cell begins at
 /// `from`, so its sizes need not read the whole document.
-fn around(t: &str, kind: Kind, from: usize) -> (usize, usize) {
+pub(crate) fn around(t: &str, kind: Kind, from: usize) -> (usize, usize) {
     let all = (0, t.len());
     match kind {
         Kind::Md => {

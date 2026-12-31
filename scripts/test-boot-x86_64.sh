@@ -1171,6 +1171,75 @@ expect "^As printed: ram:n.html"
 [ "$(grep -c "headings 1, paragraphs 1, items 2, tables 0, pictures 0" "$log")" -eq 2 ] || fail "the web page has another content than its Markdown"
 expect "^<p>Prvi pasus. <strong>Podebljano</strong>, <em>iskošeno</em>, <a href=\"https://example.org\">link</a>."
 expect "Quill as printed (QUILLVIEW): off"
+# Quill as a small Word 1600 to 1611 (round 100): a template, the font,
+# the styles, the page, a table, the count, a PDF with its fonts, a print
+# job, DOCX and back with everything, the owner's own template.
+input='cd dh0:
+quill new template paper s.odt
+quill font s.odt "Open Sans" 13
+quill style s.odt h1 size=22 color=#2040a0
+quill page s.odt a4 landscape margins 2 header "Neo | | {page}"
+quill table s.odt 2x3
+quill count s.odt
+endcli
+'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "Quill as a small Word: exit status $status, expected 33"
+expect "^New document: s.odt"
+expect "^s.odt: Heading 1 · size=22 color=#2040a0"
+expect "^s.odt: A4 landscape, margins 2 / 2 / 2 / 2 cm, pages 3"
+expect "^A table of 2 x 3 at the end of s.odt"
+expect "^  pages 3"
+input='cd dh0:
+quill save s.odt as docx
+quill save s.docx as md t.md
+type t.md
+quill export s.docx pdf
+endcli
+'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "Quill, DOCX and PDF: exit status $status, expected 33"
+expect "^Saved as s.docx"
+expect "^page: A4 landscape"
+expect "^header: Neo |  | {page}"
+expect "^style.normal: .*font=\"Open Sans\" size=13"
+expect "^style.h1: .*size=22 color=#2040a0"
+expect "^Quill, export: s.docx → s.pdf (PDF, 3 pages"
+input='cd dh0:
+quill print s.docx pages 1 to s.pcl
+quill save s.odt as template skola
+quill templates
+quill new template skola u.odt
+quill view u.odt
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Quill, print and own templates: exit status $status, expected 33"
+expect "^Printer job: s.pcl (pages 1,"
+expect "^Template: DH0:Templates/skola.odt"
+expect "^New document: u.odt"
+# The window on the page: words marked, a size picked from the strip, a
+# note with fonts is kept as an ODT beside it; Ctrl and the wheel, undo.
+sock=$(mktemp -u)
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\recho Prvi red > ram:w.md\\rquill open ram:w.md page\\r{sleep 2}{sendkey ctrl-a}{sendkey f6}{sleep 0.3}{sendkey right}{sendkey right}{sendkey ret}{sleep 0.3}{sendkey down}{sendkey ret}{sleep 0.3}{sendkey ctrl-b}{sleep 0.3}{sendkey ctrl-s}{sleep 2}{sendkey esc}{sleep 1}quill save ram:w.odt as md ram:x.md\\rtype ram:x.md\\rtype ram:w.md\\rendcli\\r" &
+boot "neo.shell"
+extra=""
+[ "$status" -eq 33 ] || fail "Quill's page: exit status $status, expected 33"
+expect "^Saved as ram:w.odt (fonts and colours do not fit in .md"
+expect "^\[\*\*Prvi red\*\*\]{size=13}"
+expect "^Prvi red"
+# The Neo menu open and a click above it and below it (round 100): the desk
+# used to end there ("index out of bounds"), which looked like a freeze.
+sock=$(mktemp -u)
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\r{mouse_move -100 -100}{mouse_move -100 -100}{mouse_move -100 -100}{mouse_move -100 -100}{mouse_move -100 -100}{mouse_move 35 100}{mouse_move 0 100}{mouse_move 0 100}{mouse_move 0 100}{mouse_move 0 100}{mouse_move 0 80}{sleep 0.3}{mouse_button 1}{mouse_button 0}{sleep 0.6}{mouse_move 100 -100}{mouse_move 0 -100}{mouse_move 0 -100}{mouse_move 0 -100}{mouse_move 0 -100}{sleep 0.3}{mouse_button 1}{mouse_button 0}{sleep 0.6}{mouse_move -100 100}{mouse_move 0 100}{mouse_move 0 100}{mouse_move 0 100}{mouse_move 0 100}{sleep 0.3}{mouse_button 1}{mouse_button 0}{sleep 0.6}{mouse_button 1}{mouse_button 0}{sleep 0.6}hangs\\rendcli\\r" &
+boot "neo.shell"
+extra=""
+[ "$status" -eq 33 ] || fail "Neo menu, a click beside it: exit status $status, expected 33"
+! grep -q "panic:" "$log" || fail "Neo menu, a click beside it: the desk ended"
+expect "^Display service stopped after"
 # A lesson as a card 1434 (round 94): the card stands beside Quill, its
 # check sees the heading in the file, a finished lesson gets its tick.
 sock=$(mktemp -u)
@@ -1180,9 +1249,9 @@ boot "neo.shell"
 extra=""
 [ "$status" -eq 33 ] || fail "lesson card: exit status $status, expected 33"
 expect "^No lesson's card is open"
-expect "^The card QUILL: step 1/4, done"
-expect "^The card QUILL: step 2/4, to do"
-expect "^The card QUILL: step 2/4, not yet"
+expect "^The card QUILL: step 1/5, done"
+expect "^The card QUILL: step 2/5, to do"
+expect "^The card QUILL: step 2/5, not yet"
 expect "^The card is closed."
 expect "^The card ROOM: step 3/3, the lesson is done"
 expect "^  \[x\] ROOM "

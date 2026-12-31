@@ -1,6 +1,10 @@
 # Quill as a small Word (steps 1600 to 1613)
 
-*Serbian: [QUILL-WORD.sr.md](QUILL-WORD.sr.md). Status: **adopted by the owner on 31 December 2026** (option A for saving), written into [ROADMAP-1.0.md](ROADMAP-1.0.md). Nothing here is coded yet.*
+*Serbian: [QUILL-WORD.sr.md](QUILL-WORD.sr.md). Status: **adopted by the owner on 31 December 2026** (option A for saving). **Steps 1600 to 1611 are coded** (round 100, tried in the virtual machine, REAL-PC-TEST 4fz); 1612 and 1613 wait for 1.1.*
+
+![Quill on the page](img/quill/quill-page-en.png)
+
+**What came out otherwise than planned:** the fonts are the free ones already in the system (PT Serif, PT Sans, Noto, Open Sans, Roboto, IBM Plex, Inter, Carlito, Caladea and two for code) instead of DejaVu and Liberation, because every one of them is already on the disk; bold and italics are made from the regular letters; a formatted note goes into an ODT beside it, without a question; `QUILL PRINT` makes a PDF or a LaserJet file, the printer itself waits for the print steps; footnotes go out to Word as text at the end with a raised number; a picture is put in by its button, not yet by dragging it from Cabinet.
 
 The owner, after testing S-184 (31 December 2026): *"Quill is at the level of Notepad. Will it get a more advanced view? It was planned as a mini Word until LibreOffice arrives."*
 
