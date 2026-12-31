@@ -91,6 +91,7 @@ mod usbstore;
 mod virtio_blk;
 #[cfg(target_arch = "aarch64")]
 mod virtio_input;
+mod watchdog;
 #[cfg(target_arch = "x86_64")]
 mod xhci;
 
@@ -424,9 +425,9 @@ fn run_shell() {
     caps.push(Cap::Dir(if virtio_blk::sectors().is_some() { Volume::Disk } else { Volume::Absent }));
     caps.push(Cap::Dir(Volume::Ram));
     caps.push(Cap::Dir(Volume::Rad));
-    // USB0:, USB1: and DH1: are 5, 6 and 7 (steps 526 and 344): there
-    // when a stick or a foreign partition is mounted.
-    for k in 0..3 {
+    // USB0:, USB1:, DH1: and DH2: are 5, 6, 7 and 8 (steps 526 and 344,
+    // DH2: the DATA disk): there when a stick or a partition is mounted.
+    for k in 0..4 {
         caps.push(Cap::Dir(Volume::Mounted(k)));
     }
     // The display service draws the desk and keeps running beside Neo DOS;

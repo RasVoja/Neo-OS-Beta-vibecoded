@@ -9,6 +9,11 @@
 //! they hold; `MOUNT DH1: DH0 3` takes partition 3 instead; `DISMOUNT
 //! USB0:` lets a stick go (pull it out after that).
 //!
+//! `DH2:` (S-184 test: "I also need my DATA disk") is the next disk with
+//! files on it: another NVMe drive, an NVMe namespace or a SATA disk that
+//! is not DH1:'s, its largest NTFS, exFAT or FAT partition, read only, the
+//! first time it is asked for. `MOUNT DH2: DISK2 1` takes another one.
+//!
 //! The handlers (FAT, exFAT, NTFS) are in the kernel for now, like the
 //! other bootstrap drivers; the Amiga way (a handler per file system in
 //! `L:`, one task each, docs/FILESYSTEM.md 344) comes with the move to
@@ -26,7 +31,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use core::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 
-pub const NAMES: [&str; 3] = ["USB0", "USB1", "DH1"];
+pub const NAMES: [&str; 4] = ["USB0", "USB1", "DH1", "DH2"];
 /// Most files a volume lists (a stick with more still reads them by name).
 const MAX_LIST: usize = 4000;
 /// Largest file read or written in one go.
@@ -50,11 +55,13 @@ struct Mount {
     read_only: bool,
 }
 
-static MOUNTS: SpinLock<[Option<Mount>; 3]> = SpinLock::new([None, None, None]);
+static MOUNTS: SpinLock<[Option<Mount>; 4]> = SpinLock::new([None, None, None, None]);
 /// The stick generation the USB mounts were made for.
 static SEEN: AtomicU64 = AtomicU64::new(u64::MAX);
 /// DH1: was looked for (once; MOUNT can change it).
 static DH1_LOOKED: AtomicBool = AtomicBool::new(false);
+/// DH2: (the DATA disk) was looked for.
+static DH2_LOOKED: AtomicBool = AtomicBool::new(false);
 /// DISMOUNT of a stick: not mounted again until it is pulled out.
 static HELD_BACK: SpinLock<Vec<u64>> = SpinLock::new(Vec::new());
 
@@ -138,6 +145,71 @@ fn look_for_dh1() {
     }
 }
 
+/// DH2: from the next disk with files (a DATA disk), the first time it is
+/// asked for: the other NVMe drives, the namespaces, then the SATA disks,
+/// leaving out DH1:'s disk.
+fn look_for_dh2() {
+    look_for_dh1();
+    if DH2_LOOKED.swap(true, Ordering::Relaxed) {
+        return;
+    }
+    let taken: Vec<Dev> = MOUNTS.lock().iter().flatten().map(|m| m.dev).collect();
+    if MOUNTS.lock()[3].is_some() {
+        return;
+    }
+    #[allow(unused_mut)]
+    let mut devs: Vec<Dev> = Vec::new();
+    #[cfg(target_arch = "x86_64")]
+    {
+        devs.extend(crate::nvme::other_drives().into_iter().map(Dev::NvmeDrive));
+        devs.extend(crate::nvme::extra_namespaces().into_iter().map(Dev::NvmeNs));
+        devs.extend((0..crate::ahci::count()).map(|i| Dev::Sata(i as u8)));
+    }
+    devs.retain(|d| !taken.contains(d) && Some(*d) != other_system_disk());
+    let found = devs.into_iter().find_map(|d| first_handled(d, true).map(|m| (d, m))).or_else(|| {
+        // No other disk: a second partition of the first disk (a DATA
+        // partition beside Windows), not the one DH1: holds.
+        let dev = other_system_disk()?;
+        let dh1 = MOUNTS.lock()[2].as_ref().filter(|m| m.dev == dev).map(|m| m.number);
+        let mut parts = blockdev::partitions(dev).ok()?;
+        parts.retain(|p| p.fs.handled() && Some(p.number) != dh1 && p.number != 0);
+        parts.sort_by_key(|p| core::cmp::Reverse((p.fs == Fs::Ntfs, p.part.len)));
+        parts.iter().find_map(|p| mount_part(dev, p).ok()).map(|m| (dev, m))
+    });
+    let Some((dev, mut mt)) = found else { return };
+    crate::kprintln!("DH2: mounted ({}, partition {} of {}, read only).", kind(&mt.fs), mt.number, dev_name(dev));
+    mt.read_only = true;
+    MOUNTS.lock()[3] = Some(mt);
+}
+
+/// The volumes there now, one a line, for the desk's icons (HW 55):
+/// `USB0 FAT32 "LABEL"` or `DH1 NTFS "Windows" ro`. Mounts the sticks
+/// plugged in and looks for DH1: and DH2: once, as MOUNT does.
+pub fn volumes() -> String {
+    use core::fmt::Write;
+    refresh();
+    look_for_dh2();
+    let mut s = String::new();
+    for (k, mt) in MOUNTS.lock().iter().enumerate() {
+        if let Some(mt) = mt {
+            let label = match &mt.fs {
+                Handler::Fat(f) => f.label.clone(),
+                Handler::Exfat(x) => x.label.clone(),
+                Handler::Ntfs(n) => n.label.clone(),
+            };
+            let _ = writeln!(
+                s,
+                "{} {} \"{}\"{}",
+                NAMES[k],
+                kind(&mt.fs),
+                label.trim(),
+                if mt.read_only { " ro" } else { "" }
+            );
+        }
+    }
+    s
+}
+
 /// The disk another system lives on: the PC's NVMe disk when DH0: is a
 /// memory disk beside it, otherwise DH0: itself.
 fn other_system_disk() -> Option<Dev> {
@@ -164,6 +236,9 @@ fn with_mount<R>(i: usize, f: impl FnOnce(&mut Mount) -> Result<R, &'static str>
     refresh();
     if i == 2 {
         look_for_dh1();
+    }
+    if i == 3 {
+        look_for_dh2();
     }
     let mut m = MOUNTS.lock();
     let mt = m.get_mut(i).and_then(|s| s.as_mut()).ok_or("nothing mounted there")?;
@@ -314,6 +389,8 @@ fn dev_name(dev: Dev) -> String {
         #[cfg(target_arch = "x86_64")]
         Dev::Sata(i) => alloc::format!("SATA{}", i),
         #[cfg(target_arch = "x86_64")]
+        Dev::NvmeDrive(n) => alloc::format!("DISK{}", n),
+        #[cfg(target_arch = "x86_64")]
         Dev::Usb(id) => {
             let i = crate::usbstore::find(id).unwrap_or(99);
             alloc::format!("USB stick {}", i)
@@ -342,6 +419,12 @@ pub fn listing() -> String {
         let size = crate::nvme::ns_sectors(n).unwrap_or(0) * 512;
         disks
             .push((Dev::NvmeNs(n), alloc::format!("NVME{} (NVMe namespace {}, {}, read only)", n, n, size_text(size))));
+    }
+    // The other NVMe drives (a DATA disk), read only.
+    #[cfg(target_arch = "x86_64")]
+    for n in crate::nvme::other_drives() {
+        let size = size_text(crate::nvme::drive_sectors(n).unwrap_or(0) * 512);
+        disks.push((Dev::NvmeDrive(n), alloc::format!("DISK{} (another NVMe drive, {}, read only)", n, size)));
     }
     // SATA disks (step 684), read only.
     #[cfg(target_arch = "x86_64")]
@@ -465,19 +548,29 @@ pub fn mount(args: &str) -> String {
     refresh();
     let w: Vec<&str> = args.split_whitespace().map(|w| w.trim_end_matches(':')).collect();
     let (Some(vol), Some(disk), Some(num)) = (w.first(), w.get(1), w.get(2).and_then(|n| n.parse::<u32>().ok())) else {
-        return String::from("MOUNT <USB0|USB1|DH1> <DH0|NVME|NVME2..|SATA0..|USB0|USB1> <partition number>\n");
+        return String::from(
+            "MOUNT <USB0|USB1|DH1|DH2> <DH0|NVME|NVME2..|DISK2..|SATA0..|USB0|USB1> <partition number>\n",
+        );
     };
     let Some(k) = NAMES.iter().position(|n| n.eq_ignore_ascii_case(vol)) else {
-        return alloc::format!("{}: not a volume MOUNT can fill (USB0, USB1 or DH1)\n", vol);
+        return alloc::format!("{}: not a volume MOUNT can fill (USB0, USB1, DH1 or DH2)\n", vol);
     };
     let ns = disk.to_ascii_uppercase().strip_prefix("NVME").and_then(|n| n.parse::<u32>().ok()).filter(|&n| n >= 2);
     let sata = disk.to_ascii_uppercase().strip_prefix("SATA").and_then(|n| n.parse::<u8>().ok());
+    let drive = disk.to_ascii_uppercase().strip_prefix("DISK").and_then(|n| n.parse::<u8>().ok());
     let dev = if disk.eq_ignore_ascii_case("DH0") || disk.eq_ignore_ascii_case("NVME") {
         other_system_disk()
     } else if let Some(_i) = sata {
         #[cfg(target_arch = "x86_64")]
         {
             ((_i as usize) < crate::ahci::count()).then_some(Dev::Sata(_i))
+        }
+        #[cfg(not(target_arch = "x86_64"))]
+        None
+    } else if let Some(_d) = drive {
+        #[cfg(target_arch = "x86_64")]
+        {
+            crate::nvme::other_drives().contains(&_d).then_some(Dev::NvmeDrive(_d))
         }
         #[cfg(not(target_arch = "x86_64"))]
         None
@@ -526,6 +619,9 @@ pub fn mount(args: &str) -> String {
             );
             if k == 2 {
                 DH1_LOOKED.store(true, Ordering::Relaxed);
+            }
+            if k == 3 {
+                DH2_LOOKED.store(true, Ordering::Relaxed);
             }
             MOUNTS.lock()[k] = Some(mt);
             text
@@ -590,7 +686,7 @@ pub fn image_write(b: &[u8]) -> String {
 pub fn dismount(args: &str) -> String {
     let vol = args.trim().trim_end_matches(':');
     let Some(k) = NAMES.iter().position(|n| n.eq_ignore_ascii_case(vol)) else {
-        return String::from("DISMOUNT <USB0|USB1|DH1>\n");
+        return String::from("DISMOUNT <USB0|USB1|DH1|DH2>\n");
     };
     refresh();
     let gone = MOUNTS.lock()[k].take();

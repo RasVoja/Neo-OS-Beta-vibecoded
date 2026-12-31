@@ -296,6 +296,10 @@ pub fn timer_tick() {
             None => false,
         }
     };
+    // The freeze finder (S-184): is the desk still drawing?
+    if now % crate::arch::HZ as u64 == 0 {
+        crate::watchdog::each_second(now);
+    }
     // A game's sound that has played stops (step 797).
     #[cfg(target_arch = "x86_64")]
     crate::hda::tick(now);
@@ -498,4 +502,30 @@ pub fn end_if_broken() {
     if broken {
         crate::process::end_by_break();
     }
+}
+
+/// The threads now, without waiting for the scheduler's lock (the freeze
+/// finder calls it from the timer): number, name, ticks used, state, at
+/// most `out.len()`. None when the lock is taken.
+pub fn snapshot(out: &mut [(u64, &'static str, u64, &'static str)]) -> Option<usize> {
+    let guard = SCHED.try_lock()?;
+    let s = guard.as_ref()?;
+    let mut n = 0;
+    for (k, t) in s.threads.iter().enumerate() {
+        if n == out.len() {
+            break;
+        }
+        let state = match t.state {
+            _ if k == s.current => "running",
+            State::Ready => "ready",
+            State::Running => "running",
+            State::Sleeping(_) => "sleeping",
+            State::Blocked => "waiting",
+            State::BlockedUntil(_) => "waiting",
+            State::Dead => "ended",
+        };
+        out[n] = (t.id, t.name, t.ticks, state);
+        n += 1;
+    }
+    Some(n)
 }

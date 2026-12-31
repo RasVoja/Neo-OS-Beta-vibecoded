@@ -660,6 +660,37 @@ pub fn read_ns(nsid: u32, sector: u64, buf: &mut [u8]) -> Result<(), &'static st
     r
 }
 
+/// The other NVMe drives (a DATA disk beside the system disk): their
+/// numbers as `DISKS` shows them (1 is the first drive), the one in use
+/// left out. Read only.
+pub fn other_drives() -> alloc::vec::Vec<u8> {
+    let current = disk();
+    ALL.lock()
+        .iter()
+        .enumerate()
+        .filter(|(_, d)| !current.is_some_and(|c| core::ptr::eq(c, **d)))
+        .map(|(n, _)| (n + 1) as u8)
+        .collect()
+}
+
+fn drive(n: u8) -> Option<&'static Nvme> {
+    ALL.lock().get((n as usize).checked_sub(1)?).copied()
+}
+
+/// Sectors of drive `n` (as in `DISKS`).
+pub fn drive_sectors(n: u8) -> Option<u64> {
+    drive(n).map(|d| d.sectors)
+}
+
+/// Reads from drive `n` (another NVMe drive, never written).
+pub fn read_drive(n: u8, sector: u64, buf: &mut [u8]) -> Result<(), &'static str> {
+    let d = drive(n).ok_or("no such NVMe drive")?;
+    let t = crate::iostat::now();
+    let r = d.read(sector, buf);
+    crate::iostat::record(crate::iostat::Kind::Nvme, false, buf.len(), t);
+    r
+}
+
 /// One line per namespace, for IOSTAT and MOUNT.
 pub fn namespace_lines() -> alloc::vec::Vec<alloc::string::String> {
     disk().map_or(alloc::vec::Vec::new(), |d| {

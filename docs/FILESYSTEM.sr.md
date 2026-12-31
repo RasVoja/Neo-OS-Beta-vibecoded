@@ -73,3 +73,16 @@ Vidi i [FEATURES.sr.md](FEATURES.sr.md), [INSTALLER.sr.md](INSTALLER.sr.md), [AD
 | --- | --- |
 | 339 | na dnevniku diska (već copy-on-write): CRC-32 u zaglavlju svakog novog fajla, proverava se pri čitanju; `FSCHECK` proverava ceo disk |
 | 340 | indeks imena: B-stablo po imenu, čita se jednom, pravi se ponovo posle pisanja |
+
+## Diskovi na radnom stolu i imena particija (S-184, 31. decembar 2026)
+
+Vlasnikov test S-184: "nemam USB ikonu", "kada ću videti Windows diskove kao ikone?", "trebaće mi i DATA hard disk", "kada disk ima naziv, kao DATA, lepo bi bilo da se prikaže ime particije; sistemski nazivi ostaju, ali na Amigi su radila i imena uređaja".
+
+| Šta | Sada |
+| --- | --- |
+| Ikone na stolu | Ispod DH0:, RAM: i Kante dolaze montirani volumeni: `USB0:` i `USB1:` (stikovi, montiraju se sami kad se utaknu), `DH1:` (Windows) i `DH2:` (DATA disk). Ikona dođe kad je volumen tu i ode kad se stik izvuče (provera na dve sekunde); dupli klik otvara fioku |
+| Ime ispod ikone | Sopstveno ime particije (`DATA`, `Windows`, ime stika); bez njega, sistemsko ime (`USB0:`) |
+| `DH2:` | Sledeći disk sa fajlovima, samo za čitanje: drugi NVMe disk (`DISK2` u `MOUNT`), NVMe namespace ili SATA disk koji nije DH1:-ov; ako ga nema, druga particija prvog diska pored Windows-a. `MOUNT DH2: DISK2 1` uzima drugi, `DISMOUNT DH2:` ga pušta |
+| Imena kao volumeni | `DIR DATA:`, `CD DATA:`, `COPY DATA:fajl RAM:` rade kao `DH2:` kad se DH2: particija zove DATA, kao imena volumena u AmigaDOS-u (1985). Sistemska imena imaju prednost |
+| Čitljivi natpisi | Imena ispod ikona imaju obris od jednog piksela u boji koja se ističe od slova, pa se čitaju na svakoj pozadini i pre nego što se izaberu |
+| Ikone i izgled | Ikone prate izgled (33 seta, po jedan za svaki izgled), osim ako je set izabran ručno: `ICONS SET LOOK` ih ponovo vezuje za izgled |

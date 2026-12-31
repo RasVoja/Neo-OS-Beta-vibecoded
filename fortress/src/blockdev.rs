@@ -43,6 +43,10 @@ pub enum Dev {
     /// only, like the NVMe disk.
     #[cfg(target_arch = "x86_64")]
     Sata(u8),
+    /// Another NVMe drive (a DATA disk), by its number in `DISKS`: read
+    /// only, for DH2:.
+    #[cfg(target_arch = "x86_64")]
+    NvmeDrive(u8),
 }
 
 const PIECE: usize = 4096;
@@ -125,6 +129,8 @@ pub fn geometry(dev: Dev) -> Result<(u32, u64), &'static str> {
         Dev::NvmeNs(n) => Ok((512, crate::nvme::ns_sectors(n).ok_or("no such namespace")?)),
         #[cfg(target_arch = "x86_64")]
         Dev::Sata(i) => Ok((512, crate::ahci::sectors(i as usize).ok_or("no such SATA disk")?)),
+        #[cfg(target_arch = "x86_64")]
+        Dev::NvmeDrive(n) => Ok((512, crate::nvme::drive_sectors(n).ok_or("no such NVMe drive")?)),
     }
 }
 
@@ -134,7 +140,7 @@ pub fn writable(dev: Dev) -> bool {
         #[cfg(target_arch = "x86_64")]
         Dev::Usb(id) => crate::usbstore::find(id).and_then(crate::usbstore::info).is_some_and(|i| !i.4),
         #[cfg(target_arch = "x86_64")]
-        Dev::Nvme | Dev::NvmeNs(_) | Dev::Sata(_) => false,
+        Dev::Nvme | Dev::NvmeNs(_) | Dev::Sata(_) | Dev::NvmeDrive(_) => false,
     }
 }
 
@@ -155,6 +161,8 @@ fn raw_read(dev: Dev, block: u64, buf: &mut [u8]) -> Result<(), &'static str> {
         Dev::NvmeNs(n) => crate::nvme::read_ns(n, block, buf),
         #[cfg(target_arch = "x86_64")]
         Dev::Sata(i) => crate::ahci::read(i as usize, block, buf),
+        #[cfg(target_arch = "x86_64")]
+        Dev::NvmeDrive(n) => crate::nvme::read_drive(n, block, buf),
     }
 }
 
@@ -184,7 +192,7 @@ fn raw_write(dev: Dev, block: u64, buf: &[u8]) -> Result<(), &'static str> {
             }
         }
         #[cfg(target_arch = "x86_64")]
-        Dev::NvmeNs(_) => Err("the disk is read-only"),
+        Dev::NvmeNs(_) | Dev::NvmeDrive(_) => Err("the disk is read-only"),
     }
 }
 
