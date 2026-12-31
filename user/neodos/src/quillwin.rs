@@ -1235,6 +1235,10 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -
             _ => {}
         }
         while let Some(e) = ctx.next(win) {
+            if matches!(e, Event::Look) {
+                redraw = true;
+                continue;
+            }
             if let Some(p) = pick.as_mut() {
                 // The file box takes every key and click while it is open.
                 let mut chosen: Option<neo_rt::lang::Txt> = None;

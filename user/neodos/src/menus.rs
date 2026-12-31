@@ -113,6 +113,10 @@ pub fn apply_env(name: &str, text: &str) {
     if name.eq_ignore_ascii_case("buttonset") {
         neo_rt::tell_desk(neo_rt::MENU_PREFS, 17, crate::ui::button_choice() as u64);
     }
+    // Step 1500: where Prefs' slider stands.
+    if name.eq_ignore_ascii_case("easier") {
+        neo_rt::tell_desk(neo_rt::MENU_PREFS, 19, text.trim().parse().unwrap_or(1));
+    }
     if let Some(k) = KEYS.iter().position(|key| name.eq_ignore_ascii_case(key.2)) {
         let _ = text;
         neo_rt::tell_desk(neo_rt::MENU_PREFS, KEYS[k].3, value(k));

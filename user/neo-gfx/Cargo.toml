@@ -6,6 +6,7 @@ license = "GPL-3.0-or-later"
 description = "Drawing for Neo programs: rectangles, discs, lines and text in the Neo font"
 
 [dependencies]
+neo-look = { path = "../neo-look" }
 neo-rt = { path = "../neo-rt" }
 neo-fast = { path = "../neo-fast" }
 

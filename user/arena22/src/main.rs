@@ -365,6 +365,8 @@ const fn neo_keys_ctrl() -> u64 {
 
 fn run() -> Result<i64, Error> {
     let st = settings();
+    // A game keeps its own colours in the high-contrast look (step 1500).
+    neo_gfx::contrast::keep_own();
     let win = Window::open("Arena 22", W, H)?;
     if st.bench {
         return bench(&win, st.sr);

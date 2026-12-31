@@ -357,8 +357,54 @@ const CONTRAST: Palette = Palette {
     title_pattern: false,
     rulers: false,
 };
+/// High contrast, dark (step 1501, the owner's choice): white words on
+/// pure black, yellow for what has the focus or can be followed, cyan for
+/// what is chosen, thick white edges.
+/// Inspired by: High Contrast Black (Windows 95 Plus!, 1995), Workbench
+/// 1.x (Commodore, 1985).
+const CONTRAST_DARK: Palette = Palette {
+    wall_top: 0x000000,
+    wall_bottom: 0x000000,
+    window: 0x000000,
+    page: 0x000000,
+    ink: 0xFFFFFF,
+    muted: 0xFFFFFF,
+    line: 0xFFFFFF,
+    accent: 0x00E5FF,
+    amber: 0xFFE600,
+    tile: 0x000000,
+    bar: 0x000000,
+    title: 0x000000,
+    title_ink: 0xFFE600,
+    ..CONTRAST
+};
 /// Its number (step 150).
 const CONTRAST_LOOK: u64 = 7;
+/// White on black (true, step 1501) or black on white.
+static CONTRAST_IS_DARK: AtomicBool = AtomicBool::new(true);
+/// The contrast programs draw with: `neo_look::contrast`'s numbers.
+fn contrast_mode() -> u64 {
+    match (LOOK.load(Ordering::Relaxed), CONTRAST_IS_DARK.load(Ordering::Relaxed)) {
+        (CONTRAST_LOOK, true) => neo_gfx::contrast::DARK as u64,
+        (CONTRAST_LOOK, false) => neo_gfx::contrast::LIGHT as u64,
+        _ => 0,
+    }
+}
+/// `EASIER` 1 to 5 as Neo DOS last said (step 1500), for Prefs.
+static EASIER: AtomicU64 = AtomicU64::new(1);
+/// The window in front when the magnifier last looked (step 1503).
+static FOCUS_SEQ: AtomicU64 = AtomicU64::new(0);
+/// The pointer chosen in `ACCESS POINTER` (step 1502): 0 as the look has
+/// it, 1 black with a clear white edge, 2 white with a black edge.
+static POINTER_INK: AtomicU64 = AtomicU64::new(0);
+/// Black with a wide white edge now: chosen, or the dark contrast's own.
+fn pointer_black() -> bool {
+    match POINTER_INK.load(Ordering::Relaxed) {
+        1 => true,
+        2 => false,
+        _ => contrast_mode() == neo_gfx::contrast::DARK as u64,
+    }
+}
 
 /// Ambient (step 304, docs/THEMES.md): MorphOS's blue desk, light
 /// windows with soft corners and a blue title bar that fades from left to
@@ -1434,6 +1480,7 @@ fn palette_of(look: u64) -> &'static Palette {
         4 => &GREY_OFFICE,
         5 => &CLEAR_GREY,
         SRBIJA_LOOK => &SRBIJA,
+        CONTRAST_LOOK if CONTRAST_IS_DARK.load(Ordering::Relaxed) => &CONTRAST_DARK,
         CONTRAST_LOOK => &CONTRAST,
         STARKE_LOOK => &STARKE,
         BRIGHT_LOOK if BRIGHT_DARK_ON.load(Ordering::Relaxed) => &BRIGHT_DARK,
@@ -1494,6 +1541,13 @@ static POINTER_THEMED: AtomicBool = AtomicBool::new(true);
 /// The pointer's (body, edge) in the look now on. Each pair keeps a light
 /// and a dark side, so the arrow shows on any desk and any page.
 fn pointer_colours() -> (u32, u32) {
+    // Step 1502: the owner of the PC chooses, in every look.
+    if pointer_black() {
+        return (0x000000, 0xFFFFFF);
+    }
+    if POINTER_INK.load(Ordering::Relaxed) == 2 {
+        return (POINTER_BODY, POINTER_EDGE);
+    }
     if !POINTER_THEMED.load(Ordering::Relaxed) {
         return (POINTER_BODY, POINTER_EDGE);
     }
@@ -1547,6 +1601,29 @@ fn arrow_cell(size_shape: bool, row: usize, col: usize) -> u8 {
         ARROW[row][col]
     }
 }
+/// One pixel of the arrow drawn `k` times larger, `(dx, dy)` from its tip:
+/// `(body, edge)` or None where the desk shows. The black pointer (step
+/// 1502) has its white edge one pixel wider, outside the drawn arrow, so
+/// it is seen on black too; that reaches `ARROW_MARGIN` out of its box.
+fn arrow_px(size_shape: bool, dx: i32, dy: i32, k: i32, (body, edge): (u32, u32)) -> Option<u32> {
+    let cell = |dx: i32, dy: i32| {
+        if (0..ARROW_W * k).contains(&dx) && (0..ARROW_H * k).contains(&dy) {
+            arrow_cell(size_shape, (dy / k) as usize, (dx / k) as usize)
+        } else {
+            b' '
+        }
+    };
+    match cell(dx, dy) {
+        b'#' => Some(edge),
+        b'o' => Some(body),
+        _ if pointer_black() => {
+            let near = (-1..=1).any(|y| (-1..=1).any(|x| cell(dx + x, dy + y) == b'#'));
+            near.then_some(edge)
+        }
+        _ => None,
+    }
+}
+const ARROW_MARGIN: i32 = 1;
 /// The arrow: `#` the black edge, `o` white, blank shows what is under it.
 const ARROW: [&[u8; 12]; 19] = [
     b"#           ",
@@ -1635,6 +1712,9 @@ struct Compositor {
     /// The interface scale in percent (step 155): 100 copies pixel for
     /// pixel; more draws each desk pixel larger.
     scale: i32,
+    /// The whole screen magnified (step 1503): what lies left of and above
+    /// the screen, in screen pixels at the magnified scale.
+    off: (i32, i32),
 }
 
 /// The longest row the screen can take at any scale.
@@ -1645,8 +1725,9 @@ const LINE: usize = 3 * MAX_DESK_W as usize;
 /// already made as wide as the screen (two screen rows out of three use the
 /// same ones again).
 struct Lines {
-    /// The scale and the desk's width `cover` was made for.
-    made: (i32, i32),
+    /// The scale, the desk's width and the first screen pixel `cover` was
+    /// made for.
+    made: (i32, i32, i32),
     cover: [neo_fast::Cover; LINE],
     share: [u32; LINE],
     /// The row being put together.
@@ -1656,7 +1737,7 @@ struct Lines {
 }
 
 static mut LINES: Lines = Lines {
-    made: (0, 0),
+    made: (0, 0, 0),
     cover: [neo_fast::Cover { a: 0, b: 0 }; LINE],
     share: [0; LINE],
     out: [0; LINE],
@@ -1692,16 +1773,15 @@ impl Compositor {
         if x1 <= x0 || y1 <= y0 {
             return;
         }
-        if self.scale != 100 {
+        if self.percent() != 100 {
             return self.present_scaled((x0, y0, x1, y1));
         }
         let k = arrow_scale();
-        let arrow_rows = self.arrow.map_or(0..0, |(_, ay)| ay..ay + ARROW_H * k);
+        let arrow_rows = self.arrow.map_or(0..0, |(_, ay)| ay - ARROW_MARGIN..ay + ARROW_H * k + ARROW_MARGIN);
         // Round 44: the night light (E30) changes every pixel; the zoom
         // lens (E29) shows the place around the pointer larger.
         let night = effects::night();
-        let zoom = effects::zoom();
-        let lens = self.arrow.filter(|_| zoom > 0).map(|p| (p, effects::lens_at(p, (desk_w(), desk_h()))));
+        let lens = self.lens();
         let lens_rows = lens.map_or(0..0, |(_, (_, ly, _, lh))| ly..ly + lh);
         for yy in y0..y1 {
             let row = (yy * desk_w()) as usize;
@@ -1720,56 +1800,22 @@ impl Compositor {
                 };
                 continue;
             }
-            if !lens_rows.contains(&yy) {
-                // The row put together in memory (the night light by the
-                // widest path, the arrow over it), then sent whole.
-                // Safe: only the compositor uses LINES, one row at a time.
-                let l = unsafe { &mut *core::ptr::addr_of_mut!(LINES) };
-                let line = &mut l.out[..(x1 - x0) as usize];
-                // The back buffer holds the row; the range is clipped above.
-                line.copy_from_slice(unsafe {
-                    core::slice::from_raw_parts(self.back.add(row + x0 as usize), (x1 - x0) as usize)
-                });
-                if night > 0 {
-                    neo_fast::tint(line, effects::night_rgb(night));
-                }
-                self.arrow_row(line, x0, yy, k);
-                // The framebuffer holds the row (clipped above).
-                unsafe { send_row(self.front.offset(out + x0 as isize), line) };
-                continue;
+            // The row put together in memory (the lens, the night light by
+            // the widest path, the arrow over it), then sent whole.
+            // Safe: only the compositor uses LINES, one row at a time.
+            let l = unsafe { &mut *core::ptr::addr_of_mut!(LINES) };
+            let line = &mut l.out[..(x1 - x0) as usize];
+            // The back buffer holds the row; the range is clipped above.
+            line.copy_from_slice(unsafe {
+                core::slice::from_raw_parts(self.back.add(row + x0 as usize), (x1 - x0) as usize)
+            });
+            self.lens_row(line, x0, yy, lens);
+            if night > 0 {
+                neo_fast::tint(line, effects::night_rgb(night));
             }
-            for xx in x0..x1 {
-                // Both buffers hold desk_w() x desk_h() pixels; the point is inside.
-                let mut c = unsafe { self.back.add(row + xx as usize).read() };
-                if let Some((p, l)) = lens {
-                    let (lx, ly, lw, lh) = l;
-                    if (lx..lx + lw).contains(&xx) && (ly..ly + lh).contains(&yy) {
-                        c = match effects::lens_source((xx, yy), l, p, zoom) {
-                            Some((sx, sy)) if (0..desk_w()).contains(&sx) && (0..desk_h()).contains(&sy) => {
-                                // Checked inside the back buffer just above.
-                                unsafe { self.back.add((sy * desk_w() + sx) as usize).read() }
-                            }
-                            Some(_) => 0,
-                            None => pointer_colours().1,
-                        };
-                    }
-                }
-                c = effects::night_px(c, night);
-                if let Some((ax, ay)) = self.arrow {
-                    let (dx, dy) = (xx - ax, yy - ay);
-                    if (0..ARROW_W * k).contains(&dx) && (0..ARROW_H * k).contains(&dy) {
-                        let (body, edge) = pointer_colours();
-                        match arrow_cell(self.size_shape, (dy / k) as usize, (dx / k) as usize) {
-                            b'#' => c = edge,
-                            b'o' => c = body,
-                            _ => {}
-                        }
-                    }
-                }
-                // One aligned 32-bit write per pixel: device memory (the
-                // framebuffer on AArch64) faults on wider unaligned ones.
-                unsafe { self.front.offset(out + xx as isize).write_volatile(c) };
-            }
+            self.arrow_row(line, x0, yy, k);
+            // The framebuffer holds the row (clipped above).
+            unsafe { send_row(self.front.offset(out + x0 as isize), line) };
         }
         // Empty the write-combining buffers, so the picture is whole now.
         #[cfg(target_arch = "x86_64")]
@@ -1784,21 +1830,77 @@ impl Compositor {
     fn arrow_row(&self, line: &mut [u32], x0: i32, y: i32, k: i32) {
         let Some((ax, ay)) = self.arrow else { return };
         let dy = y - ay;
-        if !(0..ARROW_H * k).contains(&dy) {
+        if !(-ARROW_MARGIN..ARROW_H * k + ARROW_MARGIN).contains(&dy) {
             return;
         }
-        let (body, edge) = pointer_colours();
-        for dx in 0..ARROW_W * k {
+        let colours = pointer_colours();
+        for dx in -ARROW_MARGIN..ARROW_W * k + ARROW_MARGIN {
             let at = ax + dx - x0;
             if at < 0 || at as usize >= line.len() {
                 continue;
             }
-            match arrow_cell(self.size_shape, (dy / k) as usize, (dx / k) as usize) {
-                b'#' => line[at as usize] = edge,
-                b'o' => line[at as usize] = body,
-                _ => {}
+            if let Some(c) = arrow_px(self.size_shape, dx, dy, k, colours) {
+                line[at as usize] = c;
             }
         }
+    }
+
+    /// The zoom lens now: the pointer and the lens's place, both in pixels
+    /// of the screen's own part (the desk times the scale).
+    fn lens(&self) -> Option<((i32, i32), Rect)> {
+        let (zoom, whole) = effects::zoom();
+        if zoom == 0 || whole {
+            return None;
+        }
+        let up = |v: i32| v * self.scale / 100;
+        let (x, y) = self.arrow?;
+        let p = (up(x), up(y));
+        Some((p, effects::lens_at(p, (up(desk_w()), up(desk_h())))))
+    }
+
+    /// The lens's part of one finished row (step 1503): the desk around
+    /// the pointer, larger, its colours inverted if asked.
+    fn lens_row(&self, line: &mut [u32], x0: i32, y: i32, lens: Option<((i32, i32), Rect)>) {
+        let Some((p, area)) = lens else { return };
+        let (lx, ly, lw, lh) = area;
+        if !(ly..ly + lh).contains(&y) {
+            return;
+        }
+        let (zoom, _) = effects::zoom();
+        let edge = pointer_colours().1;
+        for x in lx.max(x0)..(lx + lw).min(x0 + line.len() as i32) {
+            line[(x - x0) as usize] = match effects::lens_source((x, y), area, p, zoom) {
+                Some((sx, sy)) => {
+                    let (sx, sy) = (sx * 100 / self.scale, sy * 100 / self.scale);
+                    if (0..desk_w()).contains(&sx) && (0..desk_h()).contains(&sy) {
+                        // Checked inside the back buffer just above.
+                        effects::lens_ink(unsafe { self.back.add((sy * desk_w() + sx) as usize).read() })
+                    } else {
+                        0
+                    }
+                }
+                None => edge,
+            };
+        }
+    }
+
+    /// Percent of a desk pixel on the screen: the scale times the
+    /// magnifier of the whole screen (step 1503).
+    fn percent(&self) -> i32 {
+        match effects::zoom() {
+            (z, true) if z > 0 => self.scale * z / 10,
+            _ => self.scale,
+        }
+    }
+
+    /// Moves the magnified part so that desk point `(x, y)` is where it
+    /// would be on the screen without the magnifier: at the left edge of
+    /// the desk the left edge shows, at the right the right. True if it
+    /// moved.
+    fn follow(&mut self, (x, y): (i32, i32)) -> bool {
+        let more = self.percent() - self.scale;
+        let to = (x.clamp(0, desk_w()) * more / 100, y.clamp(0, desk_h()) * more / 100);
+        core::mem::replace(&mut self.off, to) != to
     }
 
     /// `present` at a scale other than 100 % (step 155): at 200 and 300 %
@@ -1814,26 +1916,29 @@ impl Compositor {
     /// the finished row is sent whole. The pixels are the same as before.
     fn present_scaled(&mut self, (x0, y0, x1, y1): (i32, i32, i32, i32)) {
         let k = arrow_scale();
-        let sc = self.scale;
+        let sc = self.percent();
         let (dw, dh) = (desk_w(), desk_h());
-        let (sw, sh) = ((dw * sc / 100).min(LINE as i32), dh * sc / 100);
-        let (sx0, sy0) = (x0 * sc / 100, y0 * sc / 100);
-        let (sx1, sy1) = (((x1 * sc + 99) / 100).min(sw), ((y1 * sc + 99) / 100).min(sh));
+        // The part of the magnified desk that is on the screen.
+        let (ox0, oy0) = if sc == self.scale { (0, 0) } else { self.off };
+        let (sw, sh) = ((dw * self.scale / 100).min(LINE as i32), dh * self.scale / 100);
+        let (sx0, sy0) = ((x0 * sc / 100).max(ox0), (y0 * sc / 100).max(oy0));
+        let (sx1, sy1) = (((x1 * sc + 99) / 100).min(ox0 + sw), ((y1 * sc + 99) / 100).min(oy0 + sh));
         if sx1 <= sx0 {
             return;
         }
         let night = effects::night();
         // Safe: only the compositor uses LINES, and it is one thread.
         let l = unsafe { &mut *core::ptr::addr_of_mut!(LINES) };
-        if l.made != (sc, dw) {
+        if l.made != (sc, dw, ox0) {
             for ox in 0..sw {
-                let (a, b, w) = neo_fast::cover(ox, sc, dw);
+                let (a, b, w) = neo_fast::cover(ox + ox0, sc, dw);
                 l.cover[ox as usize] = neo_fast::Cover { a: a as u32, b: b as u32 };
                 l.share[ox as usize] = neo_fast::share_of(w);
             }
-            l.made = (sc, dw);
+            l.made = (sc, dw, ox0);
         }
-        let part = sx0 as usize..sx1 as usize;
+        let part = (sx0 - ox0) as usize..(sx1 - ox0) as usize;
+        let lens = self.lens();
         let n = part.len();
         let mut held = neo_fast::NO_ROWS;
         let [w0, w1] = &mut l.wide;
@@ -1850,30 +1955,26 @@ impl Compositor {
                 &row,
                 (&l.cover[part.clone()], &l.share[part.clone()]),
             );
+            self.lens_row(line, sx0 - ox0, oy - oy0, lens);
             if night > 0 {
                 neo_fast::tint(line, effects::night_rgb(night));
             }
             // The arrow by nearest: the desk pixel under each screen pixel.
             if let Some((ax, ay)) = self.arrow {
-                let dy = oy * 100 / sc - ay;
-                if (0..ARROW_H * k).contains(&dy) {
-                    let (body, edge) = pointer_colours();
-                    let from = (ax * sc / 100 - 1).max(sx0);
-                    let to = ((ax + ARROW_W * k) * sc / 100 + 2).min(sx1);
+                let dy = (oy * 100).div_euclid(sc) - ay;
+                if (-ARROW_MARGIN..ARROW_H * k + ARROW_MARGIN).contains(&dy) {
+                    let colours = pointer_colours();
+                    let from = ((ax - ARROW_MARGIN) * sc / 100 - 1).max(sx0);
+                    let to = ((ax + ARROW_W * k + ARROW_MARGIN) * sc / 100 + 2).min(sx1);
                     for ox in from..to {
-                        let dx = ox * 100 / sc - ax;
-                        if (0..ARROW_W * k).contains(&dx) {
-                            match arrow_cell(self.size_shape, (dy / k) as usize, (dx / k) as usize) {
-                                b'#' => line[(ox - sx0) as usize] = edge,
-                                b'o' => line[(ox - sx0) as usize] = body,
-                                _ => {}
-                            }
+                        if let Some(c) = arrow_px(self.size_shape, ox * 100 / sc - ax, dy, k, colours) {
+                            line[(ox - sx0) as usize] = c;
                         }
                     }
                 }
             }
             // The scaled desk fits the screen (set_scale).
-            unsafe { send_row(self.front.offset((oy * self.pitch + sx0) as isize), line) };
+            unsafe { send_row(self.front.offset(((oy - oy0) * self.pitch + sx0 - ox0) as isize), line) };
         }
         #[cfg(target_arch = "x86_64")]
         unsafe {
@@ -1924,14 +2025,26 @@ impl Compositor {
         self.size_shape = size_shape;
         let old = self.arrow;
         self.arrow = to;
+        // The whole screen magnified follows it (step 1503).
+        if let (Some(p), (1.., true)) = (to, effects::zoom()) {
+            if self.follow(p) {
+                self.present(full_at());
+                return;
+            }
+        }
         // The old place at the largest size, in case the size just changed.
         for (x, y) in [old, to].into_iter().flatten() {
-            self.present((x, y, ARROW_W * 3, ARROW_H * 3));
+            let m = ARROW_MARGIN;
+            self.present((x - m, y - m, ARROW_W * 3 + 2 * m, ARROW_H * 3 + 2 * m));
         }
         // The zoom lens follows the pointer (E29): where it was, where it is.
-        if effects::zoom() > 0 {
-            for p in [old, to].into_iter().flatten() {
-                self.present(effects::lens_at(p, (desk_w(), desk_h())));
+        for p in [old, to] {
+            self.arrow = p;
+            let at = self.lens();
+            self.arrow = to;
+            if let Some((_, (x, y, w, h))) = at {
+                let down = |v: i32| v * 100 / self.scale;
+                self.present((down(x) - 1, down(y) - 1, down(w) + 3, down(h) + 3));
             }
         }
     }
@@ -3926,6 +4039,9 @@ fn say_look(dog: &mut Dijana) {
         4 => dog.say("Siva kancelarija, kao NT 4.0.", "Grey Office, as NT 4.0 and 2000."),
         5 => dog.say("Čisto sivo, kao MATE.", "Clear Grey, as MATE."),
         SRBIJA_LOOK => dog.say("Ja volim Srbiju. Sve je na ćirilici, bre.", "I love Serbia: all in Cyrillic."),
+        CONTRAST_LOOK if CONTRAST_IS_DARK.load(Ordering::Relaxed) => {
+            dog.say("Visok kontrast: belo na crnom.", "High contrast: white on black.")
+        }
         CONTRAST_LOOK => dog.say("Visok kontrast: crno na belom.", "High contrast: black on white."),
         8 => dog.say("Ambient, kao MorphOS.", "Ambient, as on MorphOS."),
         9 => dog.say("AmigaOS 4, srebro i čelik.", "AmigaOS 4: silver and steel."),
@@ -5644,6 +5760,35 @@ const HUB_CTLS: [&[Ctl]; 9] = [
     ],
     &[
         Ctl::Open(("Pristupačnost", "Accessibility"), "access"),
+        // Steps 1500 to 1503.
+        Ctl::Slider(("Lakše za čitanje", "Easier to read"), 36, 1, 5, "easier ", ("/5", "/5")),
+        Ctl::Drop(
+            ("Jak kontrast", "Strong contrast"),
+            &[("Isključen", "Off"), ("Belo na crnom", "White on black"), ("Crno na belom", "Black on white")],
+            37,
+            &["access contrast off", "access contrast dark", "access contrast light"],
+        ),
+        Ctl::Drop(
+            ("Pokazivač", "Pointer"),
+            &[
+                ("Prati izgled", "Follows the look"),
+                ("Crn, bela ivica", "Black, white edge"),
+                ("Beo, crna ivica", "White, black edge"),
+            ],
+            38,
+            &["access pointer look", "access pointer black", "access pointer white"],
+        ),
+        Ctl::Drop(
+            ("Lupa (Win i plus)", "Magnifier (Win+plus)"),
+            &[
+                ("Isključena", "Off"),
+                ("Sočivo 2x", "Lens 2x"),
+                ("Sočivo 3x", "Lens 3x"),
+                ("Ceo ekran 2x", "Whole screen 2x"),
+            ],
+            39,
+            &["zoom off", "zoom 2 lens", "zoom 3 lens", "zoom 2 full"],
+        ),
         Ctl::Open(("Obaveštenja", "Notifications"), "notify"),
         Ctl::Choice(("Ne uznemiravaj", "Do not disturb"), ON_OFF, 0, &["quick dnd on", "quick dnd off"]),
         Ctl::Open(("Rezervna kopija", "Backup"), "backup status"),
@@ -5751,6 +5896,16 @@ fn prefs_now(id: u8) -> Option<u64> {
         24 => Some(BAR_SEE.load(Ordering::Relaxed)),
         25 => b(&MENU_ROUND),
         33 => b(&mini::ON),
+        // Steps 1500 to 1503.
+        36 => Some(EASIER.load(Ordering::Relaxed).clamp(1, 5)),
+        37 => Some([0, 2, 1][contrast_mode().min(2) as usize]),
+        38 => Some(POINTER_INK.load(Ordering::Relaxed)),
+        39 => Some(match effects::zoom() {
+            (0, _) => 0,
+            (_, true) => 3,
+            (..=20, _) => 1,
+            _ => 2,
+        }),
         35 => Some(BUTTON_SET.load(Ordering::Relaxed)),
         34 => Some(QUILL_MARKS.load(Ordering::Relaxed) as u64),
         26 => b(&EVENTS_ON),
@@ -5771,6 +5926,7 @@ fn prefs_now(id: u8) -> Option<u64> {
 /// 6 favourites, 7 the hidden groups.
 fn menu_setting(key: u64, v: u64) {
     match key {
+        19 => EASIER.store(v, Ordering::Relaxed),
         1 => MENU_FLAT.store(v != 0, Ordering::Relaxed),
         2 => MENU_EXPERT.store(v != 0, Ordering::Relaxed),
         3 => MENU_NAMES.store(v != 0, Ordering::Relaxed),
@@ -5962,10 +6118,16 @@ fn prefs_window(s: &Screen) {
             hub_icon(s, k, (tx + tw / 2, ty + th / 2 - 12));
             let name = lang::pick_one(sr, en);
             let n = name.as_str().chars().count() as i32;
-            s.text(tx + (tw - n * 8) / 2, ty + th - 30, name.as_str(), 1, pal().ink);
+            s.text(
+                tx + (tw - n * 8) / 2,
+                ty + th - if lang::get() == lang::BOTH { 42 } else { 30 },
+                name.as_str(),
+                1,
+                pal().ink,
+            );
             if lang::get() == lang::BOTH {
                 let m = en.chars().count() as i32;
-                s.text(tx + (tw - m * 8) / 2, ty + th - 18, en, 1, pal().muted);
+                s.text(tx + (tw - m * 8) / 2, ty + th - 25, en, 1, pal().muted);
             }
         }
         return;
@@ -6626,7 +6788,9 @@ fn ctx_menu(s: &Screen) {
 // says the date. Inspired by: the Puma Phone status tab (Sagem and Puma,
 // 2010) and Android quick settings (Google, 2012).
 static QUICK_OPEN: AtomicBool = AtomicBool::new(false);
-const QUICK_ITEMS: [((&str, &str), &str); 15] = [
+const QUICK_ITEMS: [((&str, &str), &str); 16] = [
+    // Step 1500: large text and strong contrast in every program.
+    (("Krupno, kontrastno", "Large and clear"), "easier toggle"),
     (("Wi-Fi", "Wi-Fi"), "quick wifi"),
     (("Bluetooth", "Bluetooth"), "quick bluetooth"),
     (("Zvuk ili tišina", "Sound or mute"), "quick mute"),
@@ -10330,7 +10494,15 @@ impl Desk {
         for w in self.windows.iter_mut().flatten() {
             w.stale = true;
         }
+        self.tell_contrast();
         true
+    }
+
+    /// Every program draws in the desk's contrast (step 1500).
+    fn tell_contrast(&self) {
+        for port in self.windows.iter().flatten().filter_map(|w| w.content?.events) {
+            let _ = neo_rt::try_send(port, neo_rt::EVENT_LOOK, contrast_mode(), 0);
+        }
     }
 
     /// Every window's frame is drawn again (copper title bars on or off).
@@ -11428,6 +11600,10 @@ impl Desk {
             }
             None => None,
         };
+        // Step 1500: what the program draws in, before its first picture.
+        if let Some(port) = events {
+            let _ = neo_rt::try_send(port, neo_rt::EVENT_LOOK, contrast_mode(), 0);
+        }
         self.seq += 1;
         let content =
             Some(Content { pixels: pixels as *const u32, w, h, stride: bw, cap_h: bh, owner, events, asked: false });
@@ -11527,6 +11703,7 @@ fn neo_main() -> i64 {
         fb: fb as *mut u32,
         mode: (mw as i32, mh as i32),
         scale: 100,
+        off: (0, 0),
     };
     let welcome_pic = picture_memory(WIN_W, WIN_H);
     let welcome = Window {
@@ -13447,10 +13624,37 @@ fn neo_main() -> i64 {
                     }
                     add(full_at());
                 }
+                neo_rt::DESK_KEY if matches!(m.a0 as u8, b'+' | b'=' | b'-' | 0x16) => {
+                    // Win+plus, Win+minus and Win+Esc: the magnifier (step
+                    // 1503), the lens or the whole screen as last chosen.
+                    let was = effects::zoom().0;
+                    let z = match m.a0 as u8 {
+                        0x16 => {
+                            effects::zoom_off();
+                            0
+                        }
+                        k => effects::zoom_step(k != b'-'),
+                    };
+                    if let Some(p) = pointer {
+                        out.follow(p);
+                    }
+                    if z == 0 && was != 0 {
+                        dog.say("Lupa je isključena.", "The magnifier is off.");
+                    } else if was == 0 && z != 0 {
+                        dog.say(
+                            "Lupa: Win i minus smanjuje, Win i Esc gasi.",
+                            "Magnifier: Win+minus is less, Win+Esc is off.",
+                        );
+                    }
+                    add(full_at());
+                }
                 neo_rt::EYE_FX => {
                     // Round 44: NIGHT, ZOOM and CRT from Neo DOS.
                     if effects::set_eye(m.a0, m.a1) {
                         desk.restyle();
+                    }
+                    if let Some(p) = pointer {
+                        out.follow(p);
                     }
                     add(full_at());
                 }
@@ -13633,6 +13837,19 @@ fn neo_main() -> i64 {
                 }
                 neo_rt::ACCESS_MORE => {
                     match m.a0 {
+                        // Steps 1501 to 1503.
+                        4 => {
+                            if CONTRAST_IS_DARK.swap(m.a1 != 0, Ordering::Relaxed) != (m.a1 != 0)
+                                && LOOK.load(Ordering::Relaxed) == CONTRAST_LOOK
+                            {
+                                paint_wall();
+                                desk.restyle();
+                                desk.tell_contrast();
+                                say_look(&mut dog);
+                            }
+                        }
+                        5 => POINTER_INK.store(m.a1.min(2), Ordering::Relaxed),
+                        6 => effects::set_invert(m.a1 != 0),
                         1 => {
                             // The interface scale (step 155): a smaller desk,
                             // drawn larger; windows kept inside it.
@@ -14090,6 +14307,18 @@ fn neo_main() -> i64 {
             out.present(full_at());
         }
         out.move_arrow(pointer);
+        // Step 1503: with the whole screen magnified, a window chosen with
+        // the keyboard comes into view; the next move of the pointer takes
+        // the view back to it.
+        let seq = desk.windows.iter().rev().flatten().find(|w| !w.hidden).map_or(0, |w| w.seq);
+        if FOCUS_SEQ.swap(seq as u64, Ordering::Relaxed) != seq as u64 && desk.buttons == 0 {
+            if let (Some(w), (1.., true)) = (desk.windows.iter().flatten().find(|w| w.seq == seq), effects::zoom()) {
+                let (ww, wh) = w.shown();
+                if out.follow((w.at.0 + ww / 2, w.at.1 + wh / 2)) {
+                    out.present(full_at());
+                }
+            }
+        }
         neo_rt::sleep(2);
     }
 }

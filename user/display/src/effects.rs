@@ -657,7 +657,7 @@ pub fn wheel_step(left: i64) -> i64 {
 // - E30 night light (432): warmer colours on the whole screen, three
 //   strengths, off until you turn it on (`NIGHT`).
 // - E29 zoom (432): a lens beside the pointer shows the place under it two
-//   or three times larger (`ZOOM`).
+//   to eight times larger, or the whole screen does (`ZOOM`, step 1503).
 // - E33 Galaksija CRT (433a): scan lines and a soft green glow on the Neo
 //   DOS window only (`CRT`).
 //
@@ -667,8 +667,12 @@ pub fn wheel_step(left: i64) -> i64 {
 
 /// Night light: 0 off, 1 soft, 2 warm, 3 warmest (E30).
 static NIGHT: AtomicU32 = AtomicU32::new(0);
-/// Zoom: 0 off, else how many times larger (2 or 3) (E29).
+/// Zoom: 0 off, else how many times larger, in tenths (15 to 80: E29,
+/// step 1503).
 static ZOOM: AtomicU32 = AtomicU32::new(0);
+/// The whole screen larger, not only a lens.
+static WHOLE: AtomicBool = AtomicBool::new(false);
+static INVERT: AtomicBool = AtomicBool::new(false);
 /// The Neo DOS window as a Galaksija screen (E33).
 static CRT: AtomicBool = AtomicBool::new(false);
 
@@ -678,7 +682,11 @@ static CRT: AtomicBool = AtomicBool::new(false);
 pub fn set_eye(which: u64, value: u64) -> bool {
     match which {
         1 => NIGHT.store(value.min(3) as u32, Ordering::Relaxed),
-        2 => ZOOM.store(if value == 0 { 0 } else { value.clamp(2, 3) as u32 }, Ordering::Relaxed),
+        2 => {
+            let (z, whole) = (value & 0xFF, value & 0x100 != 0);
+            WHOLE.store(whole, Ordering::Relaxed);
+            ZOOM.store(if z == 0 { 0 } else { z.clamp(15, 80) as u32 }, Ordering::Relaxed);
+        }
         3 => {
             CRT.store(value != 0, Ordering::Relaxed);
             return true;
@@ -691,21 +699,41 @@ pub fn set_eye(which: u64, value: u64) -> bool {
 pub fn night() -> u32 {
     NIGHT.load(Ordering::Relaxed)
 }
-pub fn zoom() -> i32 {
-    ZOOM.load(Ordering::Relaxed) as i32
+/// The magnifier (step 1503): how many times larger, in tenths (0 off),
+/// and whether the whole screen is, not only a lens.
+pub fn zoom() -> (i32, bool) {
+    (ZOOM.load(Ordering::Relaxed) as i32, WHOLE.load(Ordering::Relaxed))
+}
+/// Win+plus (`more`) and Win+minus: the next size, in tenths; under the
+/// smallest it is off.
+pub fn zoom_step(more: bool) -> i32 {
+    let now = zoom().0;
+    let to = if more {
+        ZOOMS.iter().copied().find(|&z| z > now).unwrap_or(now)
+    } else {
+        ZOOMS.iter().rev().copied().find(|&z| z < now).unwrap_or(0)
+    };
+    ZOOM.store(to as u32, Ordering::Relaxed);
+    to
+}
+/// Win+Esc: no magnifier.
+pub fn zoom_off() {
+    ZOOM.store(0, Ordering::Relaxed);
+}
+const ZOOMS: [i32; 7] = [15, 20, 30, 40, 50, 60, 80];
+/// The lens's colours turned over (`ZOOM INVERT`).
+pub fn set_invert(on: bool) {
+    INVERT.store(on, Ordering::Relaxed);
+}
+pub fn lens_ink(c: u32) -> u32 {
+    if INVERT.load(Ordering::Relaxed) {
+        c ^ 0xFF_FFFF
+    } else {
+        c
+    }
 }
 pub fn crt() -> bool {
     CRT.load(Ordering::Relaxed)
-}
-
-/// A pixel with the night light: green a little lower, blue much lower.
-pub fn night_px(c: u32, level: u32) -> u32 {
-    if level == 0 {
-        return c;
-    }
-    let (r, g, b) = ((c >> 16) & 0xFF, (c >> 8) & 0xFF, c & 0xFF);
-    let (_, gk, bk) = night_rgb(level);
-    (r << 16) | ((g * gk >> 8) << 8) | (b * bk >> 8)
 }
 
 /// What the night light keeps of red, green and blue, in 256ths.
@@ -794,11 +822,11 @@ pub fn lens_at((px, py): (i32, i32), (dw, dh): (i32, i32)) -> Rect {
 }
 
 /// The desk pixel a lens pixel shows: the place around the pointer,
-/// `zoom` times larger. `None` on the lens's frame.
+/// `zoom` tenths larger. `None` on the lens's frame.
 pub fn lens_source((xx, yy): (i32, i32), lens: Rect, (px, py): (i32, i32), zoom: i32) -> Option<(i32, i32)> {
     let (lx, ly, lw, lh) = lens;
     if xx == lx || yy == ly || xx == lx + lw - 1 || yy == ly + lh - 1 {
         return None;
     }
-    Some((px + (xx - lx - lw / 2) / zoom, py + (yy - ly - lh / 2) / zoom))
+    Some((px + ((xx - lx - lw / 2) * 10).div_euclid(zoom), py + ((yy - ly - lh / 2) * 10).div_euclid(zoom)))
 }

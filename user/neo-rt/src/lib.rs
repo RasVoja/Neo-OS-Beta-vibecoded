@@ -665,6 +665,10 @@ pub const EVENT_RELEASE: u64 = 21;
 /// An event for a window that asked with `WINDOW_PICK` (619, K39): `a0` is
 /// the colour under the pointer, 0xRRGGBB, at the next click anywhere.
 pub const EVENT_COLOUR: u64 = 22;
+/// Display service to a window's program, first after `WINDOW_OPEN` and
+/// when it changes (step 1500): a0 the contrast, 0 as drawn, 1 black on
+/// white, 2 white on black.
+pub const EVENT_LOOK: u64 = 23;
 /// To the display: the next click anywhere gives its colour to the
 /// window of the sender instead of clicking.
 pub const WINDOW_PICK: u64 = 56;
@@ -1097,7 +1101,10 @@ pub const POINTER_ROW: u64 = 42;
 pub const POINTER_THEME: u64 = 43;
 /// More accessibility for the desk (steps 155 to 158): a0 1 the scale in
 /// percent (a1: 100 to 300), 2 the reader line on (a1 1) or off, 3 the
-/// text size of window titles and the reader line (a1: 1 to 3).
+/// text size of window titles and the reader line (a1: 1 to 3), 4 the
+/// high-contrast look white on black (a1 1) or black on white (0), 5 the
+/// pointer (a1 0 as the look has it, 1 black with a white edge, 2 white
+/// with a black one), 6 colours inverted in the zoom lens (a1 1).
 pub const ACCESS_MORE: u64 = 44;
 /// The Time Traveller's picture runs across the desk (step 365): a0 1 the
 /// car drives forward (a backup), 2 the machine travels back (a restore).
@@ -1133,8 +1140,8 @@ pub const TROPHY: u64 = 51;
 /// speakers, 2 headphones; a1 the volume, 0 to 100. Prefs shows them.
 pub const GAMESOUND: u64 = 52;
 /// Eye effects the processor draws (round 44, EYE-CANDY 9b): a0 1 the
-/// night light (a1 0 off, 1 to 3 warmer), 2 the zoom lens (a1 0 off, 2 or
-/// 3 times), 3 the Neo DOS window as a Galaksija CRT (a1 1 on, 0 off).
+/// night light (a1 0 off, 1 to 3 warmer), 2 the magnifier (a1 0 off, 15
+/// to 80 tenths; plus 0x100 the whole screen), 3 the Neo DOS window as a Galaksija CRT (a1 1 on, 0 off).
 pub const EYE_FX: u64 = 53;
 /// Snap and layouts (step 1420, `WINDOW SNAP`): a0 1 the left half, 2 the
 /// right half, 3 the whole desk, 4 back to where it was, 5 to 8 the

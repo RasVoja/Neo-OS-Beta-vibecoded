@@ -120,7 +120,7 @@ fn draw(win: &Window, e: &Ed) {
     c.text(SW_X, 28, tr("Boje seta (klik bira)", "The set's colours (click picks)").as_str(), 1, ACCENT);
     for (k, &col) in e.palette.iter().enumerate() {
         let (x, y) = (SW_X + (k as i32 % 4) * (SW + 4), SW_Y + (k as i32 / 4) * (SW + 4));
-        c.rect(x, y, SW, SW, col);
+        c.paint(x, y, SW, SW, col);
         c.frame(x, y, SW, SW, INK);
         if k == e.place {
             c.frame(x - 3, y - 3, SW + 6, SW + 6, ACCENT);
@@ -138,7 +138,7 @@ fn draw(win: &Window, e: &Ed) {
     c.text(CH_X, CH_Y - 18, tr("Nova boja (klik menja)", "New colour (click changes)").as_str(), 1, ACCENT);
     for (k, &col) in CHOICES.iter().enumerate() {
         let (x, y) = (CH_X + (k as i32 % 8) * (CH + 4), CH_Y + (k as i32 / 8) * (CH + 4));
-        c.rect(x, y, CH, CH, col);
+        c.paint(x, y, CH, CH, col);
         c.frame(x, y, CH, CH, MUTED);
     }
     let base = &icons::LOOK_SETS[e.base];

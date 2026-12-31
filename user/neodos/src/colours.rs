@@ -183,8 +183,8 @@ fn draw(c: &Canvas, p: &Pick) {
     let mut b = [0u8; 7];
     c.rect(0, 0, W, H, PAGE);
     // The colour, and the one it began from.
-    c.rect(PX, SY, 200, 112, p.rgb);
-    c.rect(PX, SY + 112, 200, 26, p.from);
+    c.paint(PX, SY, 200, 112, p.rgb);
+    c.paint(PX, SY + 112, 200, 26, p.from);
     c.frame(PX - 1, SY - 1, 202, 140, INK);
     let code = match p.typing {
         Some((t, n)) => {
@@ -224,7 +224,7 @@ fn draw(c: &Canvas, p: &Pick) {
         let (v, most) = p.value(k);
         // The track shows what each place would give.
         for i in 0..SW / 2 {
-            c.rect(SX + 2 * i, y, 2, 18, p.at(k, i * most / (SW / 2 - 1)));
+            c.paint(SX + 2 * i, y, 2, 18, p.at(k, i * most / (SW / 2 - 1)));
         }
         let edge = if k == p.slider { ACCENT } else { MUTED };
         c.frame(SX - 1, y - 1, SW + 2, 20, edge);
@@ -243,7 +243,7 @@ fn draw(c: &Canvas, p: &Pick) {
         for i in 0..16 {
             let x = PX + 96 + i * PS;
             if let Some(rgb) = p.ready(x + 1, y + 1) {
-                c.rect(x, y, PS - 4, PS - 4, rgb);
+                c.paint(x, y, PS - 4, PS - 4, rgb);
                 c.frame(x, y, PS - 4, PS - 4, if rgb == p.rgb { ACCENT } else { MUTED });
             }
         }

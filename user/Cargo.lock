@@ -126,6 +126,7 @@ name = "neo-gfx"
 version = "0.0.1"
 dependencies = [
  "neo-fast",
+ "neo-look",
  "neo-rt",
 ]
 

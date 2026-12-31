@@ -4413,6 +4413,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 98 of 31 December 2026: large letters and strong contrast everywhere (1500 to 1503)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1500 | one slider, *Easier to read* 1 to 5 (Prefs › User and profiles), and *Large and clear* on top of the Quick panel (Win+A): text, scale and contrast in every Neo program at once, open windows too | `EASIER 1..5\|TOGGLE` (also `READABLE`); library `neo-look`, module `contrast`: colours are mapped where a program draws, so none had to be changed; the desk tells each window with `EVENT_LOOK`; pictures, colour samples and games keep their colours |
+| 1501 | strong contrast is white on black now, yellow titles, cyan for what is chosen; black on white stays | `ACCESS CONTRAST DARK\|LIGHT\|OFF`; ON and `ACCESS LARGE ON` mean dark; LARGE OFF brings the old look back |
+| 1502 | a black pointer with a clear white edge, by itself in white on black or chosen for every look | `ACCESS POINTER BLACK\|WHITE\|LOOK`; the edge is one pixel wider, outside the arrow |
+| 1503 | a magnifier: Win+plus, Win+minus, Win+Esc; a lens beside the pointer or the whole screen | `ZOOM 1.5..8 [LENS\|FULL] [INVERT]` (SR `LUPA`); the whole screen follows the pointer and a window chosen with the keyboard; it is kept with ZOOM, not with the keys |
+
+- The rule: any word on any page is at least 7 to 1 (WCAG AAA). A host test tries 729 by 729 colours in both directions, and the boot test looks at pictures of the Tester, NeoFilm, Hi Fi Sound Box and Quill.
+- Fixed: the lens did not show while the desk was scaled (`SCALE 125` and more); in Prefs the second line of the names touched the frame.
+- Not yet: the start menu and boot screens in white on black, the magnifier following the text cursor, Ctrl to show the pointer, programs of the Linux box (there is no box yet).
+- Not tried on a real PC yet.
+- About 350 h (1500 130, 1501 50, 1502 40, 1503 130; 2.2 person-months). Running total about 296.5 person-months, 5.54 % of 5 350.
+
 ## Round 97 of 31 December 2026: tuned for this PC (1477 to 1481)
 
 | Step | End user | Power user |

@@ -831,6 +831,10 @@ fn window_on(u: &mut Ui<64, 32>, title: &str) {
             }
             let key = match e {
                 Event::Quit => break 'run,
+                Event::Look => {
+                    changed = true;
+                    None
+                }
                 Event::Release { x, y } => {
                     changed |= u.release(x, y).is_some();
                     None

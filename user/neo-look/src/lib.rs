@@ -13,6 +13,8 @@
 
 #![no_std]
 
+pub mod contrast;
+
 pub const NAME: &str = "neo-look.library";
 pub const ALIAS: &str = "theme.library";
 pub const VERSION: &str = "0.1";

@@ -59,6 +59,13 @@ fn run() -> Result<i64, Error> {
         };
         idle = 0;
         match event {
+            Event::Look => {
+                // Another contrast (step 1500): everything again.
+                c.rect(0, 0, W, H, TEAL);
+                c.text(8, 4, "Zdravo, Neo!", 1, WHITE);
+                disc(if amber { AMBER } else { WHITE });
+                show(&line[..len]);
+            }
             Event::Quit => {
                 // The desk asked (its close box, or it is going): the window
                 // goes with the program.

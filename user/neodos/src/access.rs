@@ -38,6 +38,13 @@ struct Access {
     text: u64,
     /// Step 158: the large profile is on.
     large: bool,
+    /// Step 1501: high contrast is black on white, not white on black.
+    light: bool,
+    /// Step 1502: the pointer, 0 as the look has it, 1 black with a white
+    /// edge, 2 white with a black edge.
+    ink: u64,
+    /// Step 1503: the lens's colours turned over.
+    invert: bool,
 }
 
 fn parse(text: &str) -> Access {
@@ -50,6 +57,9 @@ fn parse(text: &str) -> Access {
         reader: false,
         text: 1,
         large: false,
+        light: false,
+        ink: 0,
+        invert: false,
     };
     for w in text.split_whitespace() {
         if let Some(n) = w.strip_prefix("pointer=") {
@@ -68,6 +78,14 @@ fn parse(text: &str) -> Access {
             a.text = n.parse::<u64>().unwrap_or(1).clamp(1, 3);
         } else if w.eq_ignore_ascii_case("large") {
             a.large = true;
+        } else if w.eq_ignore_ascii_case("light") {
+            a.light = true;
+        } else if w.eq_ignore_ascii_case("black") {
+            a.ink = 1;
+        } else if w.eq_ignore_ascii_case("white") {
+            a.ink = 2;
+        } else if w.eq_ignore_ascii_case("invert") {
+            a.invert = true;
         }
     }
     a
@@ -90,6 +108,9 @@ pub fn apply(text: &str) {
     }
     neo_rt::tell_desk(neo_rt::ACCESS_MORE, 2, a.reader as u64);
     neo_rt::tell_desk(neo_rt::ACCESS_MORE, 3, a.text);
+    neo_rt::tell_desk(neo_rt::ACCESS_MORE, 4, !a.light as u64);
+    neo_rt::tell_desk(neo_rt::ACCESS_MORE, 5, a.ink);
+    neo_rt::tell_desk(neo_rt::ACCESS_MORE, 6, a.invert as u64);
     // The text of Neo DOS's window (the terminal reads ESC # n), only when
     // it changes, so the serial console sees nothing new otherwise.
     if TEXT_NOW.swap(a.text, core::sync::atomic::Ordering::Relaxed) != a.text {
@@ -126,6 +147,13 @@ fn save(a: &Access) {
     if a.large {
         line.push(" large");
     }
+    if a.light {
+        line.push(" light");
+    }
+    line.push(["", " black", " white"][a.ink.min(2) as usize]);
+    if a.invert {
+        line.push(" invert");
+    }
     setenv(line.as_str());
 }
 
@@ -135,6 +163,23 @@ fn on_off(b: bool) -> neo_rt::lang::Txt {
     } else {
         tr("isključeno", "off")
     }
+}
+
+/// The pointer's colour in words (step 1502).
+fn ink(k: u64) -> neo_rt::lang::Txt {
+    match k {
+        1 => tr("crn sa belom ivicom", "black with a white edge"),
+        2 => tr("beo sa crnom ivicom", "white with a black edge"),
+        _ => tr("kako izgled kaže", "as the look has it"),
+    }
+}
+
+/// `ZOOM INVERT` (step 1503): the lens's colours turned over, or back.
+pub fn invert() -> bool {
+    let mut a = now();
+    a.invert = !a.invert;
+    save(&a);
+    a.invert
 }
 
 fn yes(w: &str) -> Option<bool> {
@@ -160,9 +205,13 @@ pub fn access(arg: &str) {
         let reduced = effects_now.split_whitespace().any(|w| w.eq_ignore_ascii_case("reduced"));
         println!("{}", tr("Pristupačnost (ACCESS):", "Accessibility (ACCESS):"));
         println!(
-            "  {:<24} {}   ACCESS CONTRAST ON|OFF",
+            "  {:<24} {}   ACCESS CONTRAST DARK|LIGHT|OFF",
             tr("Visok kontrast", "High contrast").as_str(),
-            on_off(look_number(look) == crate::CONTRAST_LOOK)
+            match (look_number(look) == crate::CONTRAST_LOOK, a.light) {
+                (false, _) => on_off(false),
+                (true, false) => tr("belo na crnom", "white on black"),
+                (true, true) => tr("crno na belom", "black on white"),
+            }
         );
         println!(
             "  {:<24} {}   ACCESS MOTION OFF|ON",
@@ -170,6 +219,11 @@ pub fn access(arg: &str) {
             on_off(reduced)
         );
         println!("  {:<24} {}x   ACCESS POINTER 1|2|3", tr("Veličina pokazivača", "Pointer size").as_str(), a.pointer);
+        println!(
+            "  {:<24} {}   ACCESS POINTER BLACK|WHITE|LOOK",
+            tr("Boja pokazivača", "Pointer colour").as_str(),
+            ink(a.ink)
+        );
         println!(
             "  {:<24} {}   ACCESS STICKY ON|OFF",
             tr("Lepljivi tasteri", "Sticky keys").as_str(),
@@ -196,7 +250,7 @@ pub fn access(arg: &str) {
     }
     if is("keys", "tasteri") {
         println!("{}", tr("Samo tastatura (korak 151):", "The keyboard alone (step 151):"));
-        let keys: [(&str, &str, &str); 10] = [
+        let keys: [(&str, &str, &str); 11] = [
             ("Win", "otvara Neo meni", "opens the Neo menu"),
             ("Win+Tab", "svi prozori odjednom (Alt+Tab: sledeći)", "all windows at a glance (Alt+Tab: the next)"),
             ("Win+H", "skloni prozor u Traku", "hides the window into the Bar"),
@@ -204,6 +258,7 @@ pub fn access(arg: &str) {
             ("Win+F", "prozor preko celog ekrana", "the window full screen"),
             ("Win+L", "sledeći izgled", "the next look"),
             ("Win+E", "efekti isključeni i nazad", "effects off and back"),
+            ("Win+plus", "lupa, veća (Win+minus manja, Win+Esc gasi)", "magnifier, more (Win+minus less, Win+Esc off)"),
             ("Shift+F10", "meni desnog klika", "the right-click menu"),
             ("Alt+Shift", "raspored tastature", "the keyboard layout"),
             ("Shift+Alt+Alt", "topli restart", "the warm restart"),
@@ -221,10 +276,17 @@ pub fn access(arg: &str) {
         return;
     }
     if is("contrast", "kontrast") {
-        let Some(on) = yes(value) else {
-            println!("ACCESS CONTRAST ON|OFF");
+        // Step 1501: white on black is what ON means.
+        let light = ["light", "svetli", "svetlo"].iter().any(|x| x.eq_ignore_ascii_case(value));
+        let dark = ["dark", "tamni", "tamno"].iter().any(|x| x.eq_ignore_ascii_case(value));
+        let Some(on) = yes(if light || dark { "on" } else { value }) else {
+            println!("ACCESS CONTRAST DARK|LIGHT|OFF");
             return;
         };
+        if on && a.light != light {
+            a.light = light;
+            save(&a);
+        }
         // The look before high contrast comes back with OFF.
         if on {
             let before = var_value(b"look").and_then(|t| core::str::from_utf8(t).ok()).unwrap_or("silver");
@@ -257,11 +319,20 @@ pub fn access(arg: &str) {
         match value.parse::<u64>() {
             Ok(n @ 1..=3) => a.pointer = n,
             _ => {
-                println!("ACCESS POINTER 1|2|3");
-                return;
+                let word = |list: &[&str]| list.iter().any(|x| x.eq_ignore_ascii_case(value));
+                a.ink = if word(&["black", "crni", "crno"]) {
+                    1
+                } else if word(&["white", "beli", "belo"]) {
+                    2
+                } else if word(&["look", "izgled"]) {
+                    0
+                } else {
+                    println!("ACCESS POINTER 1|2|3|BLACK|WHITE|LOOK");
+                    return;
+                };
             }
         }
-        println!("{} {}x", tr("Pokazivač:", "Pointer:"), a.pointer);
+        println!("{} {}x, {}", tr("Pokazivač:", "Pointer:"), a.pointer, ink(a.ink));
     } else if is("sticky", "lepljivi") {
         let Some(on) = yes(value) else {
             println!("ACCESS STICKY ON|OFF");
@@ -335,26 +406,39 @@ pub fn access(arg: &str) {
         if on && !a.large {
             // What was before is kept, so OFF can put it back.
             let mut l = neo_rt::lang::Txt::new();
+            let look = var_value(b"look").and_then(|t| core::str::from_utf8(t).ok()).unwrap_or("silver");
+            let contrast = look_number(look) == crate::CONTRAST_LOOK;
             let _ = core::fmt::Write::write_fmt(
                 &mut l,
-                format_args!("save accessbefore {} {} {} {}", a.scale, a.pointer, a.text, a.focus as u8),
+                format_args!(
+                    "save accessbefore {} {} {} {} {}",
+                    a.scale, a.pointer, a.text, a.focus as u8, contrast as u8
+                ),
             );
             setenv(l.as_str());
+            // Step 1501: the strong contrast comes with it, white on black.
+            if !contrast {
+                access("contrast dark");
+                a.light = false;
+            }
             (a.scale, a.pointer, a.text, a.focus, a.large) = (200, 2, 2, true, true);
         } else if !on && a.large {
-            let before = var_value(b"accessbefore").and_then(|t| core::str::from_utf8(t).ok()).unwrap_or("100 1 1 0");
+            let before = var_value(b"accessbefore").and_then(|t| core::str::from_utf8(t).ok()).unwrap_or("100 1 1 0 1");
             let mut n = before.split_whitespace().map(|v| v.parse::<u64>().unwrap_or(0));
             a.scale = n.next().unwrap_or(100).clamp(100, 300);
             a.pointer = n.next().unwrap_or(1).clamp(1, 3);
             a.text = n.next().unwrap_or(1).clamp(1, 3);
             a.focus = n.next().unwrap_or(0) == 1;
+            if n.next() == Some(0) {
+                access("contrast off");
+            }
             a.large = false;
         }
         println!(
             "{} {}",
             tr(
-                "Krupan profil (uvećanje, pokazivač 2x, tekst 2x, okvir fokusa):",
-                "Large profile (scale, pointer 2x, text 2x, focus ring):"
+                "Krupan profil (uvećanje, belo na crnom, pokazivač 2x, tekst 2x, okvir fokusa):",
+                "Large profile (scale, white on black, pointer 2x, text 2x, focus ring):"
             ),
             on_off(on)
         );

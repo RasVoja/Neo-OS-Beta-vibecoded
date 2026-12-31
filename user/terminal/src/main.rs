@@ -428,6 +428,7 @@ fn run() -> Result<i64, Error> {
                 let mut pick = None;
                 let mut keep = true;
                 match event {
+                    Event::Look => t.redraw(),
                     Event::Key(0x1B) if menu_esc == 0 => menu_esc = 1,
                     Event::Key(b'[') if menu_esc == 1 => menu_esc = 2,
                     Event::Key(k @ (b'A' | b'B')) if menu_esc == 2 => {
@@ -480,6 +481,14 @@ fn run() -> Result<i64, Error> {
             }
             match event {
                 Event::Release { .. } | Event::Colour(_) => {}
+                Event::Look => {
+                    // Another contrast (step 1500): the whole screen again.
+                    let c = &t.win.canvas;
+                    c.rect(0, 0, c.w, c.h, PAGE);
+                    t.redraw();
+                    t.draw_cursor(t.back == 0);
+                    t.show()?;
+                }
                 Event::Quit => {
                     // The window goes with the program.
                     let _ = t.win.close();

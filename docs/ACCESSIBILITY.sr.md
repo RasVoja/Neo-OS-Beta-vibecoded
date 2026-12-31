@@ -10,7 +10,10 @@ Vlasnik (31. decembar 2026): *„Upiši, istakni posebno u docs i promo, posebno
 
 | Šta | Kako | Korak |
 | --- | --- | --- |
-| Izgled visokog kontrasta (svetao) | `ACCESS CONTRAST ON`, Prikaz › Izaberi izgled | 150 |
+| **Jak kontrast u svakom Neo programu**: belo na crnom ili crno na belom; najmanje 7 prema 1, što proverava i izgradnja | `ACCESS CONTRAST DARK`, `LIGHT`, Podešavanja › Korisnik i profili | 150, 1500, 1501 |
+| **Jedan klizač za veličinu i kontrast** | `LAKSE 1..5`, Win+A › *Krupno, kontrastno* | 1224, 1500 |
+| **Crn pokazivač sa jasnom belom ivicom** u svakom izgledu | `ACCESS POINTER BLACK` | 1502 |
+| **Lupa**, sočivo ili ceo ekran, 1,5x do 8x | Win i plus, Win i minus, Win i Esc, `LUPA 2 CEO` | 1503 |
 | Okvir fokusa i spisak za rad samo tastaturom | `ACCESS FOCUS`, `ACCESS KEYS` | 151 |
 | Lepljivi tasteri | `ACCESS STICKY ON` | 152 |
 | Pokazivač 1x, 2x, 3x i manje pokreta | `ACCESS POINTER 3`, `ACCESS MOTION` | 153 |
@@ -22,7 +25,9 @@ Vlasnik (31. decembar 2026): *„Upiši, istakni posebno u docs i promo, posebno
 | Zvuci prikazani rečima (titlovi) | `ACCESS CAPTIONS ON` | 159 |
 | Pokazivač po izgledu i uređivač pokazivača | `POINTER THEME`, `POINTER EDIT` | 370, 371 |
 
-## 2. Šta ide prvo (prioritet sledeće runde kodiranja)
+## 2. Šta je išlo prvo (kodirano 31. decembra 2026, runda 98)
+
+Od toga još ostaje: meni za start i ekrani pri dizanju belo na crnom, programi Linux kutije (kad bude kutije), lupa koja prati tekst kursor. Još nije probano na pravom računaru.
 
 | Korak | Šta | Oko |
 | --- | --- | --- |
@@ -40,8 +45,8 @@ Samo rečenice iza kojih možemo da stanemo. Redovi označeni *(posle koraka N)*
 | # | Neo | Windows 11, macOS, GNOME | Za promo |
 | --- | --- | --- | --- |
 | A1 | **Jedan prekidač čini sve krupnim, i jedan vraća tvoja podešavanja** (`ACCESS LARGE`, 158) | Windows i macOS to dele na više strana (veličina slova, kontrast, pokazivač, uvećanje); GNOME ima prekidač *Veliki tekst* sa jednim fiksnim faktorom (1,25) | da, danas |
-| A2 | **Isti kontrast i veličina u tekstualnoj ljusci, meniju za start i ekranima pri pokretanju**, ne samo na stolu (Neo DOS danas; meni za start i ekrani posle 1501) | Windows Boot Manager i macOS izbor diska pri startu ne prate temu kontrasta *(proveriti po verziji)* | Neo DOS danas; ostalo *(posle 1501)* |
-| A3 | **Svaki naš program se proverava u CI-ju** na 200 % i kontrastu 7:1; program koji padne ne ide u izdanje (1500) | nema takvog javnog pravila za programe u kutiji *(proveriti)* | *(posle 1500)* |
+| A2 | **Isti kontrast i veličina u tekstualnoj ljusci, meniju za start i ekranima pri pokretanju**, ne samo na stolu (Neo DOS danas; meni za start i ekrani sa ostatkom 1501) | Windows Boot Manager i macOS izbor diska pri startu ne prate temu kontrasta *(proveriti po verziji)* | Neo DOS danas; ostalo *(posle ostatka 1501)* |
+| A3 | **Reči u svakom našem programu su najmanje 7:1** u jakom kontrastu: pravilo je u biblioteci kojom crtaju, test prolazi sve njihove boje, a slike četiri programa proverava CI (1500) | nema takvog javnog pravila za programe u kutiji *(proveriti)* | da, posle probe na pravom računaru |
 | A4 | **Linux programi prate isti klizač** (GTK i Qt, 1500) | na GNOME-u Qt programi i stariji GTK 2 programi često ne prate temu kontrasta | *(posle 1500)* |
 | A5 | **Tri načina za svaku opciju**: grafika, Neo DOS `ACCESS`, Neo BASIC; tvoja podešavanja su kratak tekstualni fajl koji prekopiraš na drugi računar | Windows i macOS: za većinu opcija samo grafika, podešavanja u registru ili property listama | da, danas |
 | A6 | **Radi na starijim računarima** (od Athlon 64 X2 i Core 2, [REQUIREMENTS.sr.md](REQUIREMENTS.sr.md)): stariji ljudi često imaju starije računare | Windows 11 traži noviji procesor i TPM 2.0 | da, danas |
@@ -56,7 +61,7 @@ Samo rečenice iza kojih možemo da stanemo. Redovi označeni *(posle koraka N)*
 | Zreo, pun čitač ekrana | Narrator (Windows), VoiceOver (macOS, od 2005), Orca (GNOME) | samo linija čitača; Orca posle 1504 |
 | Brajevi redovi | sva tri | 1.1 (1509) |
 | Upravljanje celim računarom glasom | Voice access (Windows 11), Voice Control (macOS) | nije u planu za 1.0 |
-| Boje pokazivača i veličine do 15 | Windows 11 (beo, crn, obrnut, bilo koja boja); macOS (boja ivice i ispune) | danas 1x do 3x, crn sa belom ivicom posle 1502 |
+| Boje pokazivača i veličine do 15 | Windows 11 (beo, crn, obrnut, bilo koja boja); macOS (boja ivice i ispune) | 1x do 3x, beo ili crn sa jasnom ivicom |
 | Godine testova sa stvarnim korisnicima i javni izveštaji o usklađenosti | Microsoft, Apple | još nije testirano (1510) |
 
 Zato poštena tvrdnja nije „najpristupačniji OS“, nego: **jednostavnije za podešavanje, isto svuda, i radi na računaru koji već imaš.**

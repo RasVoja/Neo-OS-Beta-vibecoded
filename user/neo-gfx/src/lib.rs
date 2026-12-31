@@ -9,6 +9,7 @@
 
 #![no_std]
 
+pub use neo_look::contrast;
 pub mod ctxmenu;
 pub mod datatypes;
 pub mod dijana;
@@ -80,6 +81,16 @@ impl Canvas {
     }
 
     pub fn rect(&self, x: i32, y: i32, w: i32, h: i32, c: u32) {
+        // Steps 1500 and 1501: the high-contrast look reaches every program.
+        self.paint(x, y, w, h, contrast::fill(c, w, h));
+        if let Some(edge) = contrast::outline(c, w, h) {
+            self.frame(x, y, w, h, edge);
+        }
+    }
+
+    /// `rect` with the colour as it is, in every contrast: a sample of a
+    /// colour, a picture.
+    pub fn paint(&self, x: i32, y: i32, w: i32, h: i32, c: u32) {
         let (x0, y0, x1, y1) = self.clip.get();
         let (xa, xb) = (x.max(x0), (x + w).min(x1));
         if xb <= xa {
@@ -162,13 +173,15 @@ impl Canvas {
 
     /// A one-pixel outline.
     pub fn frame(&self, x: i32, y: i32, w: i32, h: i32, c: u32) {
-        self.rect(x, y, w, 1, c);
-        self.rect(x, y + h - 1, w, 1, c);
-        self.rect(x, y, 1, h, c);
-        self.rect(x + w - 1, y, 1, h, c);
+        let c = contrast::ink(c);
+        self.paint(x, y, w, 1, c);
+        self.paint(x, y + h - 1, w, 1, c);
+        self.paint(x, y, 1, h, c);
+        self.paint(x + w - 1, y, 1, h, c);
     }
 
     pub fn disc(&self, cx: i32, cy: i32, r: i32, c: u32) {
+        let c = contrast::ink(c);
         for y in -r..=r {
             for x in -r..=r {
                 if x * x + y * y <= r * r {
@@ -180,6 +193,7 @@ impl Canvas {
 
     /// A circle two pixels wide.
     pub fn ring(&self, cx: i32, cy: i32, r: i32, c: u32) {
+        let c = contrast::ink(c);
         for y in -r..=r {
             for x in -r..=r {
                 let d = x * x + y * y;
@@ -192,11 +206,12 @@ impl Canvas {
 
     /// A line `thick` pixels wide (Bresenham, stamped with small squares).
     pub fn line(&self, x0: i32, y0: i32, x1: i32, y1: i32, thick: i32, c: u32) {
+        let c = contrast::ink(c);
         let (dx, dy) = ((x1 - x0).abs(), -(y1 - y0).abs());
         let (sx, sy) = (if x0 < x1 { 1 } else { -1 }, if y0 < y1 { 1 } else { -1 });
         let (mut x, mut y, mut err) = (x0, y0, dx + dy);
         loop {
-            self.rect(x - thick / 2, y - thick / 2, thick, thick, c);
+            self.paint(x - thick / 2, y - thick / 2, thick, thick, c);
             if x == x1 && y == y1 {
                 break;
             }
@@ -220,7 +235,7 @@ impl Canvas {
             if p != 0 {
                 let (col, row) = (i as i32 % w, i as i32 / w);
                 let c = palette.get(p as usize).copied().unwrap_or(0);
-                self.rect(x + col * scale, y + row * scale, scale, scale, c);
+                self.paint(x + col * scale, y + row * scale, scale, scale, c);
             }
         }
     }
@@ -229,13 +244,14 @@ impl Canvas {
     /// next character would go. Characters the font lacks leave a gap.
     /// With `set_system_font(true)` the heavy "Neo System" font is used.
     pub fn text(&self, mut x: i32, y: i32, s: &str, scale: i32, c: u32) -> i32 {
+        let c = contrast::ink(c);
         let glyphs = if system_font() { &font_system::GLYPHS } else { &font::GLYPHS };
         for ch in s.chars() {
             if let Some(i) = font::CHARS.chars().position(|f| f == ch) {
                 for (row, bits) in glyphs[i].iter().enumerate() {
                     for col in 0..8 {
                         if bits >> (7 - col) & 1 != 0 {
-                            self.rect(x + col * scale, y + row as i32 * scale, scale, scale, c);
+                            self.paint(x + col * scale, y + row as i32 * scale, scale, scale, c);
                         }
                     }
                 }
@@ -269,6 +285,7 @@ impl Canvas {
         }
         let glyphs = if system_font() { &font_system::GLYPHS } else { &font::GLYPHS };
         let Some(i) = font::CHARS.chars().position(|f| f == ch) else { return next };
+        let c = contrast::ink(c);
         let bits = &glyphs[i];
         let on = |col: i32, row: i32| {
             (0..8).contains(&col) && (0..16).contains(&row) && bits[row as usize] >> (7 - col) & 1 != 0
@@ -277,7 +294,7 @@ impl Canvas {
             for row in 0..16 {
                 for col in 0..9 {
                     if on(col, row) || pen.bold && on(col - 1, row) && !on(col + 1, row) {
-                        self.rect(x + col, y + row, 1, 1, c);
+                        self.paint(x + col, y + row, 1, 1, c);
                     }
                 }
             }
@@ -302,11 +319,11 @@ impl Canvas {
                     }
                 }
                 if hits == 16 {
-                    self.rect(x + dx, y + dy, 1, 1, c);
+                    self.paint(x + dx, y + dy, 1, 1, c);
                 } else if hits > 0 {
                     let under = self.get(x + dx, y + dy);
                     let part = |s: u32| ((c >> s & 0xFF) * hits + (under >> s & 0xFF) * (16 - hits)) / 16 << s;
-                    self.rect(x + dx, y + dy, 1, 1, part(16) | part(8) | part(0));
+                    self.paint(x + dx, y + dy, 1, 1, part(16) | part(8) | part(0));
                 }
             }
         }
@@ -358,6 +375,8 @@ pub enum Event {
     Release { x: i32, y: i32 },
     /// The colour picked with `pick_colour`.
     Colour(u32),
+    /// The desk's contrast changed (step 1500): draw again.
+    Look,
 }
 
 /// Windows this program asked for since it started (Neo DOS: did a
@@ -426,7 +445,21 @@ impl Window {
         neo_rt::send_handle(display, neo_rt::WINDOW_EVENTS | second, 0, events)?;
         let block = if (max_w, max_h) == (w, h) { 0 } else { (max_w as u64) << 48 | (max_h as u64) << 32 };
         neo_rt::send_handle(display, neo_rt::WINDOW_OPEN | second, block | (w as u64) << 16 | h as u64, shared)?;
-        Ok(Window { canvas, display, events, second, releases: core::cell::Cell::new(false) })
+        let win = Window { canvas, display, events, second, releases: core::cell::Cell::new(false) };
+        // The desk answers with its contrast first, so the first picture is
+        // already in it (step 1500); a desk that says nothing is not waited
+        // for long.
+        for _ in 0..12 {
+            match neo_rt::try_recv(win.events)? {
+                Some(m) if m.tag == neo_rt::EVENT_LOOK => {
+                    contrast::set(m.a0 as u8);
+                    break;
+                }
+                Some(_) => {}
+                None => neo_rt::sleep(1),
+            }
+        }
+        Ok(win)
     }
 
     /// Asks the display service to show what was drawn.
@@ -463,6 +496,13 @@ impl Window {
                     Event::Release { x: (m.a0 >> 16) as i32 - 0x4000, y: (m.a0 & 0xFFFF) as i32 - 0x4000 }
                 }
                 neo_rt::EVENT_COLOUR => Event::Colour(m.a0 as u32),
+                neo_rt::EVENT_LOOK => {
+                    if contrast::mode() == m.a0 as u8 {
+                        continue;
+                    }
+                    contrast::set(m.a0 as u8);
+                    Event::Look
+                }
                 neo_rt::EVENT_WHEEL if m.a1 == neo_rt::WHEEL_IN_LINES => Event::WheelLines(m.a0 as i64),
                 neo_rt::EVENT_WHEEL => Event::Wheel(m.a0 as i64),
                 neo_rt::EVENT_RESIZE => Event::Resize((m.a0 >> 16) as i32 & 0xFFFF, m.a0 as i32 & 0xFFFF),

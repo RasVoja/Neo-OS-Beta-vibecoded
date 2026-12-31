@@ -1496,6 +1496,10 @@ fn once(shell: &mut Shell, arg: &str, start: Option<(Option<&str>, usize)>) -> O
             redraw = true;
         }
         while let Some(e) = ctx.next(&win) {
+            if matches!(e, Event::Look) {
+                redraw = true;
+                continue;
+            }
             let (entries, keys) = menu(player.playing, n > 0);
             if ctx.take(&e, &entries, &keys) {
                 redraw = true;

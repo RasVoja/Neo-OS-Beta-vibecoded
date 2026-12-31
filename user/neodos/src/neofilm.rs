@@ -1443,6 +1443,10 @@ pub fn film(shell: &mut Shell, arg: &str) {
         let mut redraw = false;
         let bin = &bin_all[..n_bin];
         while let Some(e) = ctx.next(&win) {
+            if matches!(e, Event::Look) {
+                redraw = true;
+                continue;
+            }
             let (entries, keys) = menu(in_bin, !bin.is_empty(), quick);
             if ctx.take(&e, &entries, &keys) {
                 redraw = true;
