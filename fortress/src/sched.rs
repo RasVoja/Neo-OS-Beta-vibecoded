@@ -21,12 +21,7 @@ use alloc::boxed::Box;
 use alloc::vec::Vec;
 use core::sync::atomic::{AtomicU64, Ordering};
 
-/// Each thread's kernel stack (its system calls and interrupts run on it).
-/// 16 KiB was too little: on a first start with a blank NVMe disk a deep
-/// call ran past the end of one stack into the next thread's, and that
-/// thread came back to a broken return address (round 85's boot test, the
-/// same on GitHub). The stacks sit side by side on the heap, so 64 KiB.
-const STACK_SIZE: usize = 64 * 1024;
+const STACK_SIZE: usize = 16 * 1024;
 /// Timer ticks a thread may run before it is preempted.
 const SLICE_TICKS: u64 = 2;
 

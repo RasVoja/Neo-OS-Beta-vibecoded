@@ -367,8 +367,12 @@ impl Nvme {
                 d.namespaces.push((nsid, n_size, 1 << ((lbaf >> 16) & 0xFF)));
             }
         }
-        frame::free(page);
+        // The page stays: the health log (step 763) is read into it later.
+        // It was freed here once, so the disk wrote its 512 bytes into
+        // memory that by then held a thread's stack (a crash on the first
+        // start with an NVMe disk, round 85's boot test and GitHub).
         if sector_bits != 9 {
+            frame::free(page);
             return Err("only disks with 512-byte sectors are supported");
         }
         if size == 0 {
