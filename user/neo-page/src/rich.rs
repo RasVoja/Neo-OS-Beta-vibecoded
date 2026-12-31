@@ -213,7 +213,7 @@ pub fn colour(s: &str) -> Option<u32> {
 }
 
 /// Splits `a "b c" d=e` at its spaces, quotes kept together.
-fn words<'a>(s: &'a str, f: &mut dyn FnMut(&'a str) -> bool) -> bool {
+pub(crate) fn words<'a>(s: &'a str, f: &mut dyn FnMut(&'a str) -> bool) -> bool {
     let b = s.as_bytes();
     let mut i = 0;
     while i < b.len() {

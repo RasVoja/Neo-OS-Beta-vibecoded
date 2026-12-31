@@ -630,6 +630,24 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gm. Pero: oznake ispod strane (1. januar 2027, runda 113)
+
+Oko 10 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otvori Word fajl sa naslovom, podebljanim i bojama; Alt+F3 | traka ispod strane, obojena oznaka za svaki format |
+| 2 | Klikni oznaku *Podebljano*, pritisni Delete | reči ostaju i nisu više podebljane; nema nijedne od dve oznake |
+| 3 | Ctrl+U | opet podebljano |
+| 4 | Klikni *Veličina …* ili *Boja*, pa još jednom | otvara se lista; izbor menja samo te reči |
+| 5 | Strelice levo, desno, gore, dole; Enter na *Sredina* | tamna oznaka se pomera i strana je prati; otvara se obrazac za pasus |
+| 6 | Esc, pa piši | opet pišeš u tekstu, traka prati kursor |
+| 7 | Zatvori sa × ili Alt+F3, otvori fajl ponovo | traka ostaje zatvorena |
+| 8 | Prefs › Jezik i tastatura › *Pero: oznake ispod* › Uključeno, otvori Pero | traka je odmah tu |
+| 9 | Markdown fajl sa linkom, bez naših slova | slova ostaju latinična |
+
+Isto kao lista: 1) Alt+F3 na Word fajlu; 2) skini podebljano; 3) poništi; 4) promeni veličinu ili boju; 5) strelice i Enter; 6) nazad na pisanje; 7) zatvori; 8) Prefs; 9) Markdown sa linkom.
+
 ## 4gl. Pero: veliki dokumenti (31. decembar 2026, runda 112)
 
 Oko 10 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**

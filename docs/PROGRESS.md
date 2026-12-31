@@ -4440,6 +4440,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 113 of 1 January 2027: Quill shows its codes (1661)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1661 | Alt+F3 or right click › *Show codes*: a strip under the page with a coloured tag for every format among the words; Delete takes the tag and its look away and leaves the words, Enter or a second click opens the list that changes it | `QUILL CODES ON\|OFF`, `QUILL CODES <file>` prints them, Neo BASIC `QUILLCODES 1`, Prefs › Language and keyboard › *Quill: codes under* (id 81), `ENVARC:quillcodes` |
+
+- The tags are the document's extended Markdown; `neo-page.library` has them in `codes`. It also works for HTML (a tag goes, but the lists that change it are only for Markdown, DOCX and ODT).
+- A bold, italic or underlined tag has no list: Enter marks its words, and a button of the strip changes them. A table's cell goes only with its table.
+- The tags' colours are Quill's own and follow the desk's contrast, not yet each look: a program does not know the look's colours.
+- Found and fixed: a short Markdown file in plain English letters with `[words]{…}`, `{.center}` or a link was taken for old 7-bit Cyrillic and opened in Cyrillic letters.
+- Checked: 2 new tests of `neo-page` (every code by itself taken away, the words stay), `neo-locale` and `neo-basic` tests, the boot test's Quill part, and by hand in QEMU with keys and mouse. Not tried on a real PC yet (REAL-PC-TEST 4gm).
+- About 240 h (1.5 person-months). Running total about 351.1 person-months, 6.56 % of 5 350.
+
 ## Round 112 of 31 December 2026: Quill and big documents (1660)
 
 The owner asked for Quill in the tradition of word processors, first in the coding order.

@@ -24,6 +24,7 @@
 //! the Amiga's Ed and CygnusEd (1987), Mac Write (1984).
 
 use crate::quillbig::{Big, MAX};
+use crate::quillcodes::Reveal;
 use crate::quilldress::{self, Answer, Panel};
 use crate::quillpage::{Ask, Env, Page};
 use crate::quillpaper::Set;
@@ -62,7 +63,7 @@ fn cols() -> usize {
 }
 /// Lines of text in the window, above the status line.
 fn shown() -> usize {
-    ((h() - y0() - 4 - LH - 6) / LH) as usize
+    ((h() - y0() - 4 - LH - 6 - crate::quillcodes::tall()) / LH) as usize
 }
 /// The button strip on top (round 56, the owner: Quill usable without
 /// shortcuts): its height, and where the text starts below it.
@@ -306,7 +307,7 @@ fn range(anchor: Option<usize>, at: usize) -> Option<(usize, usize)> {
 }
 
 /// A short word for the status line, in the system's language.
-fn tr_static(sr: &'static str, en: &'static str) -> &'static str {
+pub fn tr_static(sr: &'static str, en: &'static str) -> &'static str {
     if crate::dos_lang() >= 2 {
         sr
     } else {
@@ -465,7 +466,7 @@ fn mistake_at_cursor(doc: &Doc) -> bool {
 /// and Copy only with a selection, *Fix this word* only on a word with red
 /// dots. Each entry does what its key does, so the menu also teaches the
 /// keys; the second list is the keys each entry types.
-fn menu(sel: bool, mistake: bool, page: &Page, doc: &Doc) -> ([Entry<'static>; 19], [&'static [u8]; 19]) {
+fn menu(sel: bool, mistake: bool, page: &Page, doc: &Doc) -> ([Entry<'static>; 20], [&'static [u8]; 20]) {
     let t = tr_static;
     let styled = STRIP.load(Relaxed);
     let on_picture = page.on && page.block(doc).what == neo_page::What::Picture;
@@ -496,6 +497,16 @@ fn menu(sel: bool, mistake: bool, page: &Page, doc: &Doc) -> ([Entry<'static>; 1
                 "F5",
             )
             .when(styled),
+            // Step 1661: the codes in a strip under the page.
+            Entry::new(
+                if page.codes.open {
+                    t("Sakrij oznake ispod strane", "Hide the codes")
+                } else {
+                    t("Prikaži oznake ispod strane", "Show codes")
+                },
+                "Alt+F3",
+            )
+            .when(styled),
             // Step 1428: key sentences, dates, related texts beside it.
             Entry::new(t("Pomoć uz ovaj tekst…", "Help with this text…"), "F8").then_line(),
             // Step 1660: pages, words, size, how long opening took.
@@ -520,6 +531,7 @@ fn menu(sel: bool, mistake: bool, page: &Page, doc: &Doc) -> ([Entry<'static>; 1
             b"\x06",
             b"\x15",
             b"\x1bOT",
+            b"\x1b{K",
             b"\x1bOW",
             b"\x1b{o",
             b"\x1bOP",
@@ -854,7 +866,7 @@ fn draw_frame(
 /// F1 in Quill's window (step 733): the keys, in a box over the text; any
 /// key closes it. The whole chapter is in the manual (step 734).
 fn draw_help(c: &Canvas) {
-    let lines: [(&str, &str); 19] = [
+    let lines: [(&str, &str); 20] = [
         ("Pero: pomoć (F1)", "Quill: help (F1)"),
         (
             "Piši kao na papiru; Enter je nov pasus. F5: stranica, nacrt, oznake.",
@@ -887,6 +899,10 @@ fn draw_help(c: &Canvas) {
         (
             "Beleška sa fontovima i bojama čuva se kao .odt, .docx ostaje .docx.",
             "A note with fonts and colours is kept as .odt, a .docx stays a .docx.",
+        ),
+        (
+            "Alt+F3: oznake ispod strane; strelicom na oznaku, Del ili Enter.",
+            "Alt+F3: codes under the page; arrow to a code, Del or Enter.",
         ),
         ("Shift+strelice označavaju; Ctrl+A sve; Ctrl+C, X, V.", "Shift+arrows select; Ctrl+A all; Ctrl+C, X, V."),
         ("Ctrl+U poništi, Ctrl+R vrati.", "Ctrl+U undoes, Ctrl+R redoes."),
@@ -1453,6 +1469,8 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     let mut panel: Option<Panel> = None;
     let mut drag: Option<Drag> = None;
     let mut tapped = (0u64, 0i32, 0i32);
+    // Step 1661: Enter on a code; it is done when the events are read.
+    let mut change_code = false;
     // Whether the document came with fonts and colours (step 1600): a note
     // that gets them here is saved as ODT, and that is said once.
     let came = !lower_md || office.is_some() || crate::quillcmd::formatted(doc.text());
@@ -1751,6 +1769,35 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                         page.strip = None;
                         continue;
                     }
+                    if page.codes.focus && page.on && page.strip.is_none() && !help {
+                        // Step 1661: the arrows walk the codes.
+                        match (esc, b) {
+                            (2, b'A'..=b'D') => {
+                                esc = 0;
+                                anchor = None;
+                                page.codes.go(&mut doc, b);
+                                page.moved();
+                                continue;
+                            }
+                            (13, b'~') | (0, 0x08 | 0x7F) => {
+                                esc = 0;
+                                anchor = None;
+                                last_kind = 0;
+                                let mut codes = core::mem::replace(&mut page.codes, Reveal::NONE);
+                                note = codes.take(&mut page, &mut doc);
+                                page.codes = codes;
+                                continue;
+                            }
+                            (0, b'\r' | b'\n') => {
+                                change_code = true;
+                                continue;
+                            }
+                            (0, 0x1B) => {}
+                            // Writing goes on in the text; undo and the like stay here.
+                            (0, 0x20.. | b'\t') => page.codes.focus = false,
+                            _ => {}
+                        }
+                    }
                     match (esc, b) {
                         (1, b'[') => {
                             esc = 2;
@@ -1771,6 +1818,18 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                         (1, b'{') => {
                             esc = 7;
                             continue;
+                        }
+                        (7, b'K') if styled => {
+                            // The menu's entry: open, or closed.
+                            if page.on && page.codes.open {
+                                page.codes.close();
+                            } else {
+                                if !page.on {
+                                    page.switch();
+                                }
+                                page.codes.focus = false;
+                                page.codes.switch(&mut doc);
+                            }
                         }
                         (7, c) if styled => {
                             // The page view's own keys (steps 1602 to 1611).
@@ -1795,6 +1854,15 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                         (7, _) => {}
                         (3, b'P') => help = !help,
                         (3, b'Q') => manual = Some(0),
+                        (3, b'R') if styled && neo_gfx::modifiers() & neo_keys::ALT != 0 => {
+                            // Alt+F3 (step 1661).
+                            if !page.on {
+                                page.switch();
+                                (page.codes.open, page.codes.focus) = (false, false);
+                            }
+                            page.codes.switch(&mut doc);
+                            anchor = None;
+                        }
                         (3, b'R') | (3, b'S') => {
                             // F3 Open, F4 Save as (rounds 56 and 107).
                             redraw = true;
@@ -2257,6 +2325,32 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                         }
                     }
                 }
+                Event::Click { x, y, .. }
+                    if crate::quillcodes::tall() > 0 && y >= h() - LH - 6 - crate::quillcodes::tall() =>
+                {
+                    // The codes under the page (step 1661).
+                    use crate::quillcodes::Hit;
+                    match page.codes.hit(&doc, x, y) {
+                        Hit::Close => page.codes.close(),
+                        Hit::Code(c) if page.codes.is_on(&doc, &c) => change_code = true,
+                        Hit::Code(c) => {
+                            page.codes.choose(&mut doc, c);
+                            anchor = None;
+                            page.moved();
+                        }
+                        Hit::At(at) => {
+                            doc.at = at;
+                            anchor = None;
+                            page.codes.focus = false;
+                            page.moved();
+                        }
+                        Hit::Nothing => {}
+                    }
+                    last_kind = 0;
+                    note = "";
+                    help = false;
+                    redraw = true;
+                }
                 Event::Click { x, y, buttons } if buttons & 2 != 0 => {
                     // Step 1412: a right click opens the menu there; the
                     // cursor goes to the word clicked, unless it is inside
@@ -2281,6 +2375,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     redraw = true;
                 }
                 Event::Click { x, y, .. } if y < h() - LH - 6 => {
+                    page.codes.focus = false;
                     // A click puts the cursor there; with Shift it marks up to it.
                     let now = crate::ticks().0;
                     let twice = tapped.0 != 0
@@ -2351,6 +2446,17 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 _ => {}
             }
         }
+        if core::mem::take(&mut change_code) {
+            let env = Env { shell: &*shell, folder };
+            let mut codes = core::mem::replace(&mut page.codes, Reveal::NONE);
+            match codes.change(&mut page, &mut doc, env, &mut anchor) {
+                Ok(p) => panel = p,
+                Err(n) => note = n,
+            }
+            page.codes = codes;
+            last_kind = 0;
+            redraw = true;
+        }
         if ctx.settle() {
             redraw = true;
         }
@@ -2369,6 +2475,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
         }
         if esc == 1 && help {
             help = false;
+            esc = 0;
+            redraw = true;
+        }
+        if esc == 1 && page.on && page.codes.focus && page.ask.is_none() && page.strip.is_none() && !finding {
+            page.codes.focus = false;
             esc = 0;
             redraw = true;
         }
@@ -2546,8 +2657,11 @@ fn draw_all(
     let c = &win.canvas;
     let env = Env { shell, folder };
     if page.on {
+        page.codes.fit(true);
         page.draw(c, doc, view.sel, env);
+        page.codes.draw(c, doc);
     } else {
+        page.codes.fit(false);
         draw(c, doc, md, top, view);
     }
     if STRIP.load(Relaxed) {

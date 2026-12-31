@@ -219,6 +219,12 @@ pub fn command(shell: &mut Shell, first: &str, rest: &str) -> bool {
         });
     } else if is("stats", "stanje") {
         stats(shell, w.next());
+    } else if is("codes", "oznake") {
+        // Step 1661.
+        let word = w.next().unwrap_or("");
+        if !crate::quillcodes::setting(word) {
+            laid(shell, word, |s| crate::quillcodes::print(s.t, s.kind));
+        }
     } else if is("print", "stampaj") {
         print(shell, rest);
     } else if is("templates", "sabloni") {

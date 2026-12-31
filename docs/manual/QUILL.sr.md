@@ -45,6 +45,9 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 | `PERO TABELA <fajl> 3x4` | tabela na kraju |
 | `PERO BROJI <fajl>` | strane, reči, znakovi, pasusi |
 | `QUILL STATS [<fajl>]` (`PERO STANJE`), Neo BASIC `QUILLSTATS "<fajl>"` | koliki je dokument i koliko Peru treba da ga otvori; bez fajla, knjiga od 300 strana napravljena za merenje |
+| Alt+F3, ili desni klik › *Prikaži oznake ispod strane* | traka ispod strane sa obojenom oznakom za svaki format, `Podebljano`, `Sredina`, `Veličina 16`. Klikni oznaku ili idi do nje strelicama (gore i dole: drugi pasus): Delete je briše a reči ostaju, Enter ili drugi klik otvara listu koja je menja, Esc vraća u tekst. Još jednom Alt+F3, ili ×, zatvara traku |
+| `QUILL CODES ON\|OFF` (`PERO OZNAKE`), Neo BASIC `QUILLCODES 1`, Prefs › Jezik i tastatura › *Pero: oznake ispod* | Pero se otvara sa trakom ili bez nje |
+| `QUILL CODES <fajl>` | ispisuje tekst sa oznakama |
 | Desni klik › *Svojstva…*, ili klik na broj reči | strane, reči, znakovi, pasusi, vreme čitanja, veličina i koliko je trajalo otvaranje |
 | `PERO STAMPAJ <fajl> [STRANE 1-3] [600] [U <f.pcl>]` | posao za PCL štampač |
 | `PERO SABLONI`, `QUILL NEW TEMPLATE dopis [<fajl>]` | šabloni, i dokument iz šablona |

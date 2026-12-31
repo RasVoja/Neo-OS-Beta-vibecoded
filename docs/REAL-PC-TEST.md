@@ -630,6 +630,24 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gm. Quill: codes under the page (1 January 2027, round 113)
+
+About 10 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Open a Word file with a heading, bold and colours; Alt+F3 | a strip under the page, a coloured tag for every format |
+| 2 | Click the tag *Bold*, press Delete | the words stay and are not bold any more; both tags are gone |
+| 3 | Ctrl+U | bold again |
+| 4 | Click *Size …* or *Colour*, click it again | the list opens; what you pick changes only those words |
+| 5 | Arrows left, right, up, down; Enter on *Centre* | the dark tag moves and the page follows; the paragraph form opens |
+| 6 | Esc, then write | you write in the text again, the strip follows the cursor |
+| 7 | Close with × or Alt+F3, open the file again | the strip stays closed |
+| 8 | Prefs › Language and keyboard › *Quill: codes under* › On, open Quill | the strip is there at once |
+| 9 | A Markdown file with a link, in English letters | the letters stay Latin |
+
+The same as a list: 1) Alt+F3 on a Word file; 2) take bold away; 3) undo; 4) change a size or a colour; 5) the arrows and Enter; 6) back to writing; 7) close; 8) Prefs; 9) Markdown with a link.
+
 ## 4gl. Quill: big documents (31 December 2026, round 112)
 
 About 10 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**

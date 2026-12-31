@@ -13,6 +13,7 @@
 //! 1993), Dreamweaver's design view (1997), Typora (2016).
 
 use crate::quillbig::{Near, SLICE};
+use crate::quillcodes::Reveal;
 use crate::quillpaper::{Place, Set};
 use crate::quillwin::{h, w, Doc, ACCENT, BAR, INK, LH, MUTED, SELECT, TB};
 use crate::tr;
@@ -30,7 +31,7 @@ pub const SB: i32 = 24;
 /// The part of the window the sheet is seen in.
 const TOP: i32 = TB + SB;
 fn seen() -> i32 {
-    h() - LH - 6 - TOP
+    h() - LH - 6 - TOP - crate::quillcodes::tall()
 }
 /// The sheet and the text on it.
 fn sheet_at() -> (i32, i32) {
@@ -123,6 +124,8 @@ pub struct Page {
     /// F6: the strip's button the arrows are on.
     pub strip: Option<usize>,
     pub ask: Option<Ask>,
+    /// The strip of codes under it (step 1661).
+    pub codes: Reveal,
     field: [u8; 120],
     field_n: usize,
 }
@@ -282,6 +285,7 @@ impl Page {
             pending: 0,
             strip: None,
             ask: None,
+            codes: Reveal::new(),
             field: [0; 120],
             field_n: 0,
         }

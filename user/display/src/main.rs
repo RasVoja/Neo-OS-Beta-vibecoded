@@ -5942,6 +5942,13 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             45,
             &["setenv save quillunit cm", "setenv save quillunit inch"],
         ),
+        // Step 1661.
+        Ctl::Choice(
+            ("Pero: oznake ispod", "Quill: codes under"),
+            &[("Isključeno", "Off"), ("Uključeno", "On")],
+            81,
+            &["quill codes off", "quill codes on"],
+        ),
     ],
     &[
         Ctl::Open(("Ekran i grafička kartica", "Screen and card"), "gfx"),
@@ -6351,6 +6358,7 @@ fn prefs_now(id: u8) -> Option<u64> {
         }),
         35 => Some(BUTTON_SET.load(Ordering::Relaxed)),
         34 => Some(QUILL.load(Ordering::Relaxed) & 15),
+        81 => Some(QUILL.load(Ordering::Relaxed) >> 12 & 1),
         44 | 45 => Some(QUILL.load(Ordering::Relaxed) >> ((id - 43) * 4) & 15),
         55 => Some(MUSIC_QUALITY.load(Ordering::Relaxed)),
         56 => b(&HOURS12),

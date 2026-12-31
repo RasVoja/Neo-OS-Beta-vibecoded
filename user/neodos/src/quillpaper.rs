@@ -224,7 +224,7 @@ impl Place {
     }
 
     fn seen(&self) -> i32 {
-        h() - LH - 6 - self.y0()
+        h() - LH - 6 - self.y0() - crate::quillcodes::tall()
     }
 
     /// Twips to pixels at this zoom (96 dots to the inch at 100 %).

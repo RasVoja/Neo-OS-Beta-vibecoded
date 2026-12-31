@@ -169,6 +169,7 @@ mod puma;
 mod quill;
 mod quillbig;
 mod quillcmd;
+mod quillcodes;
 mod quilldo;
 mod quilldress;
 mod quillfont;

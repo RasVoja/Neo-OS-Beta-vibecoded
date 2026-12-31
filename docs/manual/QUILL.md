@@ -45,6 +45,9 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 | `QUILL TABLE <file> 3x4` | a table at the end |
 | `QUILL COUNT <file>` | pages, words, characters, paragraphs |
 | `QUILL STATS [<file>]` (SR `PERO STANJE`), Neo BASIC `QUILLSTATS "<file>"` | how big the document is and how long Quill needs to open it; with no file, a book of 300 pages made for the measurement |
+| Alt+F3, or right click › *Show codes* | a strip under the page with a coloured tag for every format, `Bold`, `Centre`, `Size 16`. Click a tag or go to it with the arrows (up and down: another paragraph): Delete removes it and the words stay, Enter or a second click opens the list that changes it, Esc goes back to the text. Alt+F3 again, or ×, closes the strip |
+| `QUILL CODES ON\|OFF` (SR `PERO OZNAKE`), Neo BASIC `QUILLCODES 1`, Prefs › Language and keyboard › *Quill: codes under* | Quill opens with the strip, or without it |
+| `QUILL CODES <file>` | prints the text with its codes |
 | Right click › *Properties…*, or a click on the word count | pages, words, letters, paragraphs, reading time, size and how long opening took |
 | `QUILL PRINT <file> [PAGES 1-3] [600] [TO <f.pcl>]` | a job for a PCL printer |
 | `QUILL TEMPLATES`, `QUILL NEW TEMPLATE cv [<file>]` | the templates, and a document from one |

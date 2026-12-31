@@ -23,6 +23,7 @@
 pub mod big;
 #[cfg(test)]
 mod big_tests;
+pub mod codes;
 mod dress;
 #[cfg(test)]
 mod dress_tests;
