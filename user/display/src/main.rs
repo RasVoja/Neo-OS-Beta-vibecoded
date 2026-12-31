@@ -4175,6 +4175,9 @@ fn menu_item((px, py): (i32, i32)) -> Option<usize> {
 static EVENTS_ON: AtomicBool = AtomicBool::new(true);
 static BLANK_EVENT: AtomicBool = AtomicBool::new(false);
 static MENU_ROUND: AtomicBool = AtomicBool::new(true);
+/// Step 1433: Quill opens documents with the marks (Prefs › Language and
+/// keyboard, `MENU SET QUILLVIEW OFF`), not as printed.
+static QUILL_MARKS: AtomicBool = AtomicBool::new(false);
 struct Rounded<'a> {
     s: &'a Screen,
     r: Rect,
@@ -4563,6 +4566,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("clips", ("Isečci (CLIPS)", "Clips (CLIPS)")),
             // Steps 1423-1426: the day, sums and the status strip.
             MAct::Dos("today", ("Danas (zadaci i rad)", "Today (tasks and work)")),
+            MAct::Dos("assist", ("Šta čeka (POMOZI, bez modela)", "What waits (ASSIST, no model)")),
             MAct::Dos("rate", ("Kursevi (KURS, upisani rukom)", "Rates (RATE, typed by hand)")),
             MAct::Dos("lights", ("Traka stanja (SVETLA)", "Status strip (LIGHTS)")),
         ],
@@ -5511,6 +5515,13 @@ const HUB_CTLS: [&[Ctl]; 9] = [
         ),
         Ctl::Open(("Jezik i datumi", "Language and dates"), "locale"),
         Ctl::Open(("Fontovi", "Fonts"), "fonts"),
+        // Step 1433.
+        Ctl::Choice(
+            ("Pero prikazuje", "Quill shows"),
+            &[("Kao odštampano", "As printed"), ("Oznake", "The marks")],
+            34,
+            &["menu set quillview on", "menu set quillview off"],
+        ),
     ],
     &[
         Ctl::Open(("Ekran i grafička kartica", "Screen and card"), "gfx"),
@@ -5645,6 +5656,7 @@ fn prefs_now(id: u8) -> Option<u64> {
         24 => Some(BAR_SEE.load(Ordering::Relaxed)),
         25 => b(&MENU_ROUND),
         33 => b(&mini::ON),
+        34 => Some(QUILL_MARKS.load(Ordering::Relaxed) as u64),
         26 => b(&EVENTS_ON),
         // Steps 1466 to 1474: the sound font, the clicks, the moments' volume.
         27 => Some(sound::font_on()),
@@ -5690,6 +5702,8 @@ fn menu_setting(key: u64, v: u64) {
         13 => BAR_SEE.store(v.min(80), Ordering::Relaxed),
         // Step 696 (the rest): rounded menus, on or square.
         14 => MENU_ROUND.store(v != 0, Ordering::Relaxed),
+        // Step 1433: Quill opens as printed (1) or with the marks (0).
+        16 => QUILL_MARKS.store(v == 0, Ordering::Relaxed),
         // Round 74 (step 770): Neo DOS says whether event scripts are on
         // (bit 0) and whether DH0:s/on-blank waits for the saver (bit 1).
         15 => {
@@ -9618,6 +9632,9 @@ impl Dijana {
     }
 }
 
+/// Set in the owner of a program's second window (a card).
+const CARD_OWNER: u64 = 1 << 62;
+
 /// The windows, and dragging them: which one the pointer holds and where.
 struct Desk {
     windows: [Option<Window>; MAX_WINDOWS],
@@ -11038,7 +11055,7 @@ impl Desk {
     /// from here, since it is where THAW is typed.
     fn freeze(&mut self, i: usize) -> Option<Rect> {
         let w = self.windows[i].as_mut().filter(|w| w.content.is_some())?;
-        let owner = w.content?.owner;
+        let owner = w.content?.owner & !CARD_OWNER;
         let mut buf = [0u8; 256];
         let word: &[u8] = if w.frozen { b"resume " } else { b"pause " };
         let mut n = word.len();
@@ -11281,6 +11298,8 @@ impl Desk {
             (570 - 24 * (slot as i32 - 1)).min(800 - ow - 8).max(8),
             (340 - 24 * (slot as i32 - 1)).min(600 - 41 - oh - 8).max(8),
         );
+        // Step 1434: a card stands at the right edge, beside the program.
+        let at = if owner & CARD_OWNER != 0 { ((desk_w() - ow - 16).max(8), desk_top() + 12) } else { at };
         // Step 1418: a program opens where its window was last put, if it
         // still fits on the desk.
         let at = kept_place(title)
@@ -11458,7 +11477,13 @@ fn neo_main() -> i64 {
         // gathered into one rectangle.
         let mut dirty: Option<Rect> = None;
         let mut add = |r: Rect| dirty = Some(dirty.map_or(r, |d| union(d, r)));
-        while let Ok(Some(m)) = neo_rt::try_recv(CONTROL) {
+        while let Ok(Some(mut m)) = neo_rt::try_recv(CONTROL) {
+            // Step 1434: a program's second window, a card, is kept under
+            // an owner of its own.
+            if m.tag & neo_rt::WINDOW_SECOND != 0 {
+                m.tag &= !neo_rt::WINDOW_SECOND;
+                m.sender |= CARD_OWNER;
+            }
             match m.tag {
                 QUIT if m.a0 == neo_rt::QUIT_GOOD_NIGHT && closing.is_none() => {
                     // Shutting down: a moment for her good night first.

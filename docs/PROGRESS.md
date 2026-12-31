@@ -4413,6 +4413,48 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 95 of 31 December 2026: assistance without a model (1428)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The card | F8 or a right click in Quill: beside the text stand the next step, key sentences, dates and related files; a click goes there, puts a date into Today or opens the file | `ASSIST <file> [SUMMARY\|DATES [ADD]\|RELATED\|NEXT]` (SR `POMOZI`), text for `>` and `\|` |
+| Key sentences | whole sentences of the text, marked *picked, not rewritten*; Copy puts them on the clipboard | how often a word comes back, without endings, marks and script; what is said once counts less after that (Luhn 1958, SumBasic 2005) |
+| Dates | *15.1.2027.*, *15. januara*, *March 5*, *sutra*, *do petka*, *in 3 days*; deadlines in red | Today reads the same dates now; not taken for dates: versions, addresses, prices, hours |
+| Notes and the day | a note with a date says so; `ASSIST` alone: what waits | `ASSIST NOTES [ADD]` |
+
+- New crate `neo-assist` (`neo-assist.library`): 10 host tests, among them 11 texts that only look like dates and 4 000 random texts. F8 reaches programs as `ESC O W`. One module (`side.rs`) gives both cards their turn.
+- Rules only: nothing is written by a machine, nothing leaves the computer, nothing happens by itself.
+- **Not tested on a real PC.** Not yet: a card inside DreamCatcher's own window (it is not coded), sentences from PDF, the Calendar keeps no entries of its own, so dates go to Today.
+- About 170 h (1.06 person-months). Running total about 289.5 person-months, 5.41 % of 5 350.
+
+## Round 94 of 31 December 2026: a lesson beside the program (1434, the rest)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The card | P in Help › Learning › *Lessons…* opens the program and a small window beside it: one step, *Check*, *Again*, *Next*, *Open* | `LEARN <program> WINDOW`, `LEARN CARD CHECK\|NEXT\|AGAIN\|CLOSE` |
+| The check | a step that makes a file is looked up in the file (Quill, NeoFilm, Sound Box, Production, Sonic Catcher, the sound font); any other step has *Did it* | the card reads files only, never the program's insides |
+| The list | nine lessons (new: First steps, Radio), finished ones have a tick | `LEARN` lists them, the ticks are in `ENVARC:lessons` |
+
+- Underneath: a program may have a second small window (`WINDOW_SECOND`, `Window::open_second`), which gets its turn whenever the program asks for events; the prompt no longer sleeps while a card is open.
+- Fixed on the way: a bold *m* on Quill's page was a black block; the window's list opened only lessons 1 to 4 by number.
+- Every manual (F2) ends with the way to its lesson.
+- In QEMU: the card with Quill in both languages, the checks, the tick. **Not tested on a real PC, nor on a wide screen, where the card should stand beside the program instead of over its corner.**
+- About 80 h (0.5 person-months). Running total about 288.4 person-months, 5.39 % of 5 350.
+
+## Round 93 of 31 December 2026: Quill as printed (1433)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The page | Markdown and HTML open as on paper: bold, italics, headings in three sizes, lists, to-do boxes, quotes, code, tables, pictures, links; you write and change them right there | `QUILL OPEN <file> WYSIWYG\|MARKS`, `MENU SET QUILLVIEW`, F5 between the page and the marks |
+| The style strip | Text, H1 to H3, B, I, S, code, three lists, quote, code block, table, picture, line; what is on is lit | F6 and the arrows without a mouse; the same buttons work in the marks view |
+| Underneath | the file stays plain Markdown or HTML; what Quill does not know is a grey box and is not touched | `neo-page.library`: every letter on the page knows its bytes in the file, edits are written as marks or tags; `QUILL PRINTED <file>` says what is on the page; the HTML export is written by the same page |
+
+- Fixed on the way: the Delete key typed `~` in Quill; F1 pressed twice typed `OP`; two spaces at a line's end (a new line in Markdown) and tables were lost in the HTML export.
+- New keys everywhere: F5 and F6 reach a program as `ESC O T` and `ESC O U`.
+- Host tests: 16, among them 2 400 random keys on five texts (never half a letter, tags always in pairs) and the export read back as the same page. In QEMU: the window in Serbian and English, writing, a table, a photo, a link, marking, the right-click menu.
+- **Not tested on a real PC.** Not yet: the PDF still prints tables as plain rows; real fonts, a ruler, resizing pictures and page breaks are steps 1600 to 1611; HTML styles (CSS) are kept but not shown.
+- About 260 h (1.63 person-months). Running total about 287.9 person-months, 5.38 % of 5 350.
+
 ## Round 92 of 31 December 2026: Sonic Catcher, recording sound (889, first part)
 
 | Part | End user | Power user |

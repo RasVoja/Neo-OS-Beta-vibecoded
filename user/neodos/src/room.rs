@@ -492,7 +492,7 @@ pub fn room(shell: &mut Shell, arg: &str) {
             }
             Kind::Text => {
                 // The window you work in stays flat: Quill, then the Room again.
-                crate::quillwin::open(shell, path.as_str());
+                crate::quillwin::open(shell, path.as_str(), None);
             }
             _ => {
                 println!(

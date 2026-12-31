@@ -605,6 +605,68 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fu. Pomoć uz tekst, bez modela (31. decembar 2026, runda 95)
+
+Oko 7 minuta. Uzmi neki svoj duži tekst (.md, .txt, .html, .docx) sa bar jednim datumom koji tek dolazi. Do sada je probano samo u virtuelnoj mašini.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otvori tekst u Peru, pa F8 (ili desni klik › *Pomoć uz ovaj tekst…*) | kartica uz desnu ivicu: sledeći korak, ključne rečenice, datumi, srodni tekstovi; slika, molim |
+| 2 | Klik na ključnu rečenicu | Pero je označi u tekstu; rečenica je ista reč po reč |
+| 3 | Pročitaj izabrane rečenice | da li kažu o čemu je tekst? Ako ne, pošalji tekst ili ga opiši |
+| 4 | Klik na datum, pa `DANAS` u Neo DOS-u | [x] pored datuma, zadatak je u Danas sa fajlom |
+| 5 | Klik na srodan tekst | otvara se u istom prozoru, a tvoj je sačuvan |
+| 6 | Win+D, `ZABELEZI zovi banku u petak`, pa `POMOZI BELESKE DODAJ` | beleška je u Danas sa pravim datumom petka |
+| 7 | `POMOZI` | jedna do tri stvari koje čekaju |
+
+## 4ft. Lekcija kao kartica pored programa (31. decembar 2026, runda 94)
+
+Oko 5 minuta. Do sada je probano samo u virtuelnoj mašini, na malom ekranu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pomoć › Učenje › *Lekcije…* | devet lekcija, prva je Prvi koraci |
+| 2 | Izaberi Pero (Enter), pa P | otvara se Pero, a uz desnu ivicu ekrana mala kartica sa prvim korakom; ne pokriva Pero; slika, molim |
+| 3 | Klikni H1, napiši naslov, Ctrl+S, pa *Proveri* na kartici | *Odlično, urađeno*, prva crtica zelena |
+| 4 | *Dalje*, pa odmah *Proveri* | *Još nije: ne vidim to u fajlu* |
+| 5 | Zatvori Pero sa Esc, pa *Otvori* na kartici | Pero se opet otvara sa tvojim tekstom |
+| 6 | Završi lekciju, pa opet Pomoć › Učenje › *Lekcije…* | kvačica pored Pera; ostaje i posle restarta |
+| 7 | Bilo koji priručnik (F2), na kraj | red *Lekcija uz program: Pomoć › Učenje › Lekcije…* |
+
+## 4fs. Popravke iz S-184: čuvar zamrzavanja, diskovi na stolu, meke kontrole (31. decembar 2026, update S-185)
+
+Oko 10 minuta, sa jednim USB stikom. Do sada je probano samo u virtuelnoj mašini.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otkucaj `ZASTOJ` odmah posle pokretanja | kaže da od starta nije bilo zastoja |
+| 2 | Radi normalno; ako se Neo zamrzne, sačekaj do 30 sekundi | crvena kutija gore na ekranu sa razlogom; **slikaj je telefonom** (redovi *Waits at:* i *Taken at:* su najvažniji), pa Reset. Ako kutija ne dođe, javi i to |
+| 3 | Pogledaj radni sto, pa utakni USB stik | ikone `DH1:` (Windows) i `DH2:` (DATA) sa imenima particija; ikona stika dođe za oko dve sekunde i ode kad ga izvučeš |
+| 4 | Dupli klik na ikonu DATA, pa u Neo DOS-u `DIR DATA:` | otvara se fioka sa tvojim fajlovima; isti spisak u Neo DOS-u (disk se samo čita, ništa se ne upisuje) |
+| 5 | Imena ispod ikona na svetloj i na tamnoj pozadini | čitaju se i pre nego što ih izabereš |
+| 6 | Dugmad na Traci (Brzi panel, izgled, jezik), prekidači u Podešavanjima | zaobljena u mekim izgledima, četvrtasta u Classic, AROS i GEM izgledu; slika, molim |
+
+## 4fr. Pero kao na papiru (31. decembar 2026, runda 93)
+
+Oko 10 minuta, sa tvojim `.md` i `.html` fajlovima. Zasad provereno samo u virtuelnoj mašini.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PERO OTVORI DH0:Documents/proba.md`, klikni *H1*, napiši naslov, Enter, nekoliko reči | beo list; naslov je velik, Enter vraća na običan tekst |
+| 2 | Obeleži reč (Shift i strelice, ili Shift i klik), *B*, pa *I* | jaka je i nakošena; dugmad svetle kad je kursor na njoj |
+| 3 | *·*, tri stavke sa Enter, pa Enter na praznoj | lista sa tačkama, a prazna stavka je završava |
+| 4 | *Tabela*, piši, Tab kroz polja do kraja | polja rastu sa rečima; Tab u poslednjem pravi nov red |
+| 5 | *Slika*, ime JPEG-a sa tvog diska | fotografija je umanjena, sa imenom ispod |
+| 6 | Obeleži reči, Ctrl+K, adresa, Enter | plav podvučen link; adresa je u statusnom redu |
+| 7 | F5, pogledaj, F5 | oznake iz fajla, pa opet strana, kursor na istom mestu |
+| 8 | Delete, Backspace, nekoliko puta Ctrl+U | briše napred i nazad; poništavanje vraća |
+| 9 | Otvori veb stranu sačuvanu sa interneta (`.html`), promeni reč, Ctrl+S | tekst, tabele i linkovi su tu; skripte i obrasci su sivi okviri; u fajlu je promenjena samo tvoja reč |
+| 10 | `PERO ODSTAMPANO` i fajl, pa `PERO IZVEZI` … `HTML`, otvori na Windows-u | isti naslovi, liste i tabela |
+| 11 | Podešavanja › Jezik i tastatura › *Pero prikazuje* › *Oznake*, pa otvori dokument; vrati | otvara se sa oznakama; F5 i dalje menja |
+| 12 | F1, F2, desni klik, F6 i strelice | pomoć, priručnik, meni, i traka bez miša |
+
+Isto kao lista: 1) naslov; 2) jako i kurziv; 3) lista; 4) tabela; 5) slika; 6) link; 7) F5; 8) Delete i poništavanje; 9) veb strana; 10) izvoz; 11) Podešavanja; 12) pomoć i tasteri.
+
 ## 4fq. Sonic Catcher: snimi zvuk (31. decembar 2026, runda 92)
 
 Oko 10 minuta, sa mikrofonom (ili telefonom na kablu u plavom ulazu). Snimanje sa ugrađenog zvučnog čipa je probano u virtuelnoj mašini; **snimanje preko USB-a, kao na WRX80 ploči i sa veb kamere, nije nikad probano na pravom uređaju**, pa je ova lista važna.

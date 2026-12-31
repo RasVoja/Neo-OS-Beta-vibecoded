@@ -1,0 +1,9 @@
+[package]
+name = "neo-page"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-page.library (step 1433): a Markdown or HTML text laid out as a printed page and edited there, with the text as the only truth"
+
+[lib]
+bench = false

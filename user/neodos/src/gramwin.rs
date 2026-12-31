@@ -1970,7 +1970,7 @@ pub(crate) const LESSON: [Pair; 4] = [
     ("4/4: Esc zatvara i pamti mesto. Otvori opet: Enter nastavlja tamo gde si stao.", "4/4: Esc closes and keeps the place. Open it again: Enter goes on where you stopped."),
 ];
 
-const RADIO_LESSON: [Pair; 4] = [
+pub(crate) const RADIO_LESSON: [Pair; 4] = [
     (
         "1/4: Proveri mrežu: NET. Pa otkucaj RADIO, ili Programi › Hi Fi Sound Box › Radio.",
         "1/4: Check the network: NET. Then type RADIO, or Programs › Hi Fi Sound Box › Radio.",

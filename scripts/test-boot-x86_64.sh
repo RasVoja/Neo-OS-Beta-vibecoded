@@ -1160,6 +1160,68 @@ rm -f "$wav" "$radiolog"
 mv "$kept" "$rwdisk"
 diskfile=$olddiskfile
 diskopt=$olddiskopt
+# Quill as printed 1433 (round 93): what is on the page of a Markdown
+# document and of the web page made from it, and the setting.
+input='setenv lang en\rquill new ram:n.md\rquill printed ram:n.md\rquill mode ram:n.md html\rquill printed ram:n.html\rtype ram:n.html\rmenu set quillview off\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Quill as printed: exit status $status, expected 33"
+expect "^As printed: ram:n.md"
+expect "^As printed: ram:n.html"
+[ "$(grep -c "headings 1, paragraphs 1, items 2, tables 0, pictures 0" "$log")" -eq 2 ] || fail "the web page has another content than its Markdown"
+expect "^<p>Prvi pasus. <strong>Podebljano</strong>, <em>iskošeno</em>, <a href=\"https://example.org\">link</a>."
+expect "Quill as printed (QUILLVIEW): off"
+# A lesson as a card 1434 (round 94): the card stands beside Quill, its
+# check sees the heading in the file, a finished lesson gets its tick.
+sock=$(mktemp -u)
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\rlearn card\\rlearn quill window\\r{sleep 2}# Naslov{sleep 1}{sendkey esc}{sleep 1}learn card check\\rlearn card next\\rlearn card check\\rlearn card close\\rlearn room window\\r{sleep 2}{sendkey esc}{sleep 1}learn card next\\rlearn card next\\rlearn card next\\rlearn\\rendcli\\r" &
+boot "neo.shell"
+extra=""
+[ "$status" -eq 33 ] || fail "lesson card: exit status $status, expected 33"
+expect "^No lesson's card is open"
+expect "^The card QUILL: step 1/4, done"
+expect "^The card QUILL: step 2/4, to do"
+expect "^The card QUILL: step 2/4, not yet"
+expect "^The card is closed."
+expect "^The card ROOM: step 3/3, the lesson is done"
+expect "^  \[x\] ROOM "
+expect "^  \[ \] QUILL "
+# ASSIST 1428 (round 95): key sentences, dates, related texts and the
+# next step, by rules; a date goes into Today once.
+texts=$(mktemp -d)
+mkdir "$texts/school"
+cat > "$texts/school/a.txt" <<'TXT'
+The school gets ten computers in March. Lunch was at one and the coffee was cold.
+The computers for the school need programs. The walls are blue and the door is new.
+Send the list of programs for the school by Friday, please. It rained all day.
+TXT
+echo "Computers and programs of the school." > "$texts/school/b.txt"
+echo "A pie with cheese and eggs." > "$texts/school/c.txt"
+kept=$(mktemp)
+cp "$rwdisk" "$kept"
+keptdisk="$diskfile $diskopt"
+fresh_disk
+tar --format=ustar --owner=0 --group=0 --numeric-owner -rf "$rwdisk" -C "$texts" school
+rm -r "$texts"
+input='setenv lang en\rassist dh0:school/a.txt summary\rassist dh0:school/a.txt dates add\rassist dh0:school/a.txt dates add\rassist dh0:school/a.txt related\rassist dh0:school/a.txt next\rnote call the bank tomorrow\rassist notes add\rassist\rassist ram:none.md\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ASSIST: exit status $status, expected 33"
+expect "^  - The school gets ten computers in March.$"
+grep -q "^  - Lunch was" "$log" && fail "ASSIST picked the lunch"
+expect "a deadline: Send the list of programs for the school by Friday, please.$"
+expect "^Added to Today: 1"
+expect "^Added to Today: 0"
+expect "^Related texts: 1"
+expect " %  DH0:school/b.txt"
+expect "^The next step: Look at a related text: DH0:school/b.txt"
+expect "^It names a date: ASSIST NOTES ADD"
+expect "^  today:\|^  this week:"
+expect "^No file ram:none.md"
+mv "$kept" "$rwdisk"
+diskfile=${keptdisk%% *}
+diskopt=${keptdisk#* }
 # CATCH 889 (round 92): a tone into the line input comes back out of the
 # WAV with its pitch, without a jump, over two files. SDL's disk driver
 # feeds the tone; where QEMU has no SDL the input is silence and only the
@@ -1249,7 +1311,7 @@ assert not loud(13), "the drum does not stop"
 wav=$(mktemp --suffix=.wav)
 sock=$(mktemp -u)
 extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0 -monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 4 "production demo\\r{sleep 2}{sendkey spc}{sleep 6}{sendkey esc}{sleep 1}endcli\\r" &
+python3 scripts/sendkeys.py "$sock" 4 "production demo\\r{sleep 2}{sendkey spc}{sleep 8}{sendkey esc}{sleep 1}endcli\\r" &
 boot "neo.shell"
 extra=""
 [ "$status" -eq 33 ] || fail "PRODUCTION DEMO: exit status $status, expected 33"

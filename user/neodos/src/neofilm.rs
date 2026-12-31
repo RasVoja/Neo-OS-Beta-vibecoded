@@ -989,8 +989,8 @@ fn draw_help(c: &Canvas, look: &Look) {
         ),
         ("FILM ENGINE: ko dekodira i kodira (kartica ili CPU).", "FILM ENGINE: who decodes and encodes (card or CPU)."),
         (
-            "Priručnik: F2 ili PRIRUCNIK FILM; lekcija: UCI FILM.",
-            "The manual: F2 or MANUAL FILM; a lesson: LEARN FILM.",
+            "Priručnik: F2 ili PRIRUCNIK FILM; lekcija: Pomoć › Lekcije.",
+            "The manual: F2 or MANUAL FILM; lesson: Help › Lessons.",
         ),
         ("Bilo koji taster zatvara ovo.", "Any key closes this."),
     ];

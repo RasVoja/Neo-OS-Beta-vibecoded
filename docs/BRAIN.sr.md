@@ -2,6 +2,8 @@
 
 [English](BRAIN.md) · **Srpski** · Usvojeno 16. decembra 2026 (vlasnik: *„Odlično, ugradi u OS”*). Samo dokumentacija, ništa nije kodirano. Koraci 816 do 831 su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Moto: **„Uči sa tobom, ne umesto tebe.”**
 
+> **Kodirano 31. decembra 2026 (korak 1428):** prva pomoć bez modela: `POMOZI <fajl>`, F8 u Peru i `POMOZI BELESKE` (ključne rečenice izabrane iz teksta, datumi i rokovi, srodni fajlovi, sledeći korak). Samo pravila; ništa ne napušta računar.
+
 ## 0. Kratak odgovor: šta je moguće
 
 | Pitanje | Odgovor | Kada |
