@@ -136,6 +136,7 @@ mod jpeg;
 mod keeper;
 mod kitmore;
 mod know;
+mod lens;
 mod lessoncard;
 mod level;
 mod libapis;

@@ -19,6 +19,7 @@
 
 #![cfg_attr(not(test), no_std)]
 
+pub mod enc;
 pub mod qoi;
 
 pub const NAME: &str = "neo-jpeg.library";
@@ -367,6 +368,20 @@ pub fn decode(data: &[u8], band: &mut [u32], mut on_band: impl FnMut(usize, usiz
     let mut qt = [[0u16; 64]; 4];
     let mut dc = [EMPTY_HUFF; 4];
     let mut ac = [EMPTY_HUFF; 4];
+    // A camera's MJPEG leaves the standard's tables out (step 738);
+    // a file's own take their place.
+    {
+        let mut s = &enc::STANDARD[..];
+        while s.len() >= 17 {
+            let mut counts = [0u8; 16];
+            counts.copy_from_slice(&s[1..17]);
+            let total: usize = counts.iter().map(|&c| c as usize).sum();
+            let table = Huff::build(&counts, &s[17..17 + total])?;
+            let to = if s[0] >> 4 == 0 { &mut dc } else { &mut ac };
+            to[(s[0] & 15) as usize] = table;
+            s = &s[17 + total..];
+        }
+    }
     let mut comps = [Comp::default(); 3];
     let mut ncomp = 0usize;
     let (mut w, mut h) = (0usize, 0usize);

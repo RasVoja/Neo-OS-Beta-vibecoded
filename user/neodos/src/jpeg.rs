@@ -25,8 +25,8 @@ const MAX_IN: usize = 16 << 20;
 
 /// A block of memory from the kernel (pages shared with nobody), kept for
 /// as long as Neo DOS runs.
-fn block(slot: usize, bytes: usize) -> Option<&'static mut [u8]> {
-    static mut AT: [(usize, usize); 3] = [(0, 0); 3];
+pub(crate) fn block(slot: usize, bytes: usize) -> Option<&'static mut [u8]> {
+    static mut AT: [(usize, usize); 8] = [(0, 0); 8];
     let at = unsafe { &mut (*core::ptr::addr_of_mut!(AT))[slot] };
     if at.1 < bytes {
         if at.0 != 0 {
@@ -39,7 +39,7 @@ fn block(slot: usize, bytes: usize) -> Option<&'static mut [u8]> {
     Some(unsafe { core::slice::from_raw_parts_mut(at.0 as *mut u8, at.1) })
 }
 
-fn band_buf(w: usize) -> Option<&'static mut [u32]> {
+pub(crate) fn band_buf(w: usize) -> Option<&'static mut [u32]> {
     let b = block(1, w * 16 * 4)?;
     Some(unsafe { core::slice::from_raw_parts_mut(b.as_mut_ptr() as *mut u32, w * 16) })
 }

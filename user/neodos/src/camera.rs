@@ -2,12 +2,13 @@
 //! found on USB (USB Video Class, class 0e) and which programs may use
 //! the camera. The camera stays off for every program until you allow it
 //! for that one (`CAMERA ALLOW <program>`); the list is kept in
-//! `ENVARC:camera`. The picture itself comes with the UVC driver.
+//! `ENVARC:camera`. `CAMERA TEST` looks through it for two seconds; Snaps
+//! (step 740) is the program for it.
 //!
 //! Inspired by: the camera permission of iOS (Apple, 2012) and Android 6
 //! (Google, 2015), macOS's green camera light (2006), Video4Linux (1998).
 
-use crate::{setenv, tr, var_value, KEYBOARD};
+use crate::{setenv, tr, var_value};
 use neo_rt::println;
 
 fn allowed() -> &'static str {
@@ -31,24 +32,23 @@ pub fn command(arg: &str) {
     let op = w.next().unwrap_or("");
     let is = |a: &str, b: &str| op.eq_ignore_ascii_case(a) || op.eq_ignore_ascii_case(b);
     if op.is_empty() || is("list", "spisak") {
-        let mut buf = [0u8; 4096];
-        let n = neo_rt::hardware(KEYBOARD, neo_rt::HW_USB, &mut buf).unwrap_or(0).min(buf.len());
-        let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
         let mut found = 0;
-        for l in text.lines().filter(|l| l.contains("webcam")) {
-            println!("{}", l);
-            found += 1;
-        }
+        crate::lens::list(|l| match l {
+            Err(name) => {
+                found += 1;
+                println!("{} {}: {}", tr("Kamera", "Camera"), found, name);
+            }
+            Ok(m) => println!(
+                "  {:>4} x {:<4}  {}  {} {}",
+                m.w,
+                m.h,
+                if m.mjpeg { "MJPEG" } else { "YUY2 " },
+                m.fps,
+                tr("slika u sekundi", "pictures a second")
+            ),
+        });
         if found == 0 {
             println!("{}", tr("Nema veb kamere na USB-u (USB Video Class).", "No webcam on USB (USB Video Class)."));
-        } else {
-            println!(
-                "{}",
-                tr(
-                    "Slika stiže sa UVC drajverom (korak 738, sledeći deo).",
-                    "The picture comes with the UVC driver (step 738, next part)."
-                )
-            );
         }
         let list = allowed();
         if list.is_empty() || list == "-" {
@@ -58,8 +58,11 @@ pub fn command(arg: &str) {
         }
         return;
     }
+    if is("test", "proba") {
+        return test();
+    }
     let Some(program) = w.next() else {
-        println!("CAMERA [LIST | ALLOW <{0}> | DENY <{0}> | OFF]", tr("program", "program"));
+        println!("CAMERA [LIST | TEST | ALLOW <{0}> | DENY <{0}> | OFF]", tr("program", "program"));
         return;
     };
     let mut out = neo_rt::lang::Txt::new();
@@ -88,6 +91,56 @@ pub fn command(arg: &str) {
         save("");
         println!("{}", tr("Kamera je isključena za sve programe.", "The camera is off for every program."));
     } else {
-        println!("CAMERA [LIST | ALLOW <program> | DENY <program> | OFF]");
+        println!("CAMERA [LIST | TEST | ALLOW <program> | DENY <program> | OFF]");
+    }
+}
+
+/// `CAMERA TEST`: starts the camera, counts its pictures for two seconds,
+/// reads one, and stops it.
+fn test() {
+    let Some(m) = crate::lens::best(1280, 720) else {
+        println!("{}", tr("Nema veb kamere na USB-u (USB Video Class).", "No webcam on USB (USB Video Class)."));
+        return;
+    };
+    println!("{} {} x {}, {}…", tr("Kamera se pali:", "The camera starts:"), m.w, m.h, m.fps);
+    let mut buf = [0u8; 160];
+    if let Err(e) = crate::lens::start(m, &mut buf) {
+        println!("{} {}", tr("Kamera ne radi:", "The camera does not work:"), e);
+        return;
+    }
+    use crate::jpeg::{band_buf, block};
+    let (raw, px) = (block(4, m.w * m.h * 2), block(5, m.w * m.h * 4));
+    let (Some(raw), Some(px), Some(band)) = (raw, px, band_buf(m.w)) else {
+        crate::lens::stop();
+        println!("{}", tr("Nema dovoljno memorije.", "There is not enough memory."));
+        return;
+    };
+    // Pages from the kernel, aligned for pixels.
+    let px = unsafe { core::slice::from_raw_parts_mut(px.as_mut_ptr() as *mut u32, m.w * m.h) };
+    let from = crate::gramwin::now_ms();
+    let (mut got, mut good, mut light, mut bytes) = (0u32, 0u32, 0u64, 0usize);
+    while crate::gramwin::now_ms() - from < 2000 {
+        match crate::lens::take(raw) {
+            Err(()) => break,
+            Ok(None) => neo_rt::sleep(1),
+            Ok(Some(s)) => {
+                got += 1;
+                bytes += s.len;
+                if crate::lens::pixels(&s, raw, px, band) {
+                    good += 1;
+                    light = px.iter().step_by(97).map(|p| (p >> 8 & 255) as u64).sum::<u64>()
+                        / (px.len() as u64).div_ceil(97);
+                }
+            }
+        }
+    }
+    crate::lens::stop();
+    let word = tr("slika za 2 sekunde", "pictures in 2 seconds");
+    println!("{} {}, {} {}, {} KiB", got, word, good, tr("ispravnih", "good"), bytes / 1024 / got.max(1) as usize);
+    if good > 0 {
+        println!("{} {} %", tr("Svetlo na slici:", "Light in the picture:"), light * 100 / 255);
+        println!("{}", tr("Kamera radi i opet je ugašena.", "The camera works and is off again."));
+    } else {
+        println!("{}", tr("Kamera se javlja, ali slika ne stiže.", "The camera answers, but no picture comes."));
     }
 }

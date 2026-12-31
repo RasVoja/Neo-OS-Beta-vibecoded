@@ -523,11 +523,14 @@ fn self_test() {
     // Step 1389: which jack each USB sound setting reaches.
     let ua = usbaudio::self_test();
     kprintln!("Self-test: USB sound outputs {}", if ua { "ok" } else { "FAILED" });
+    // Step 738: a webcam's descriptors and pictures.
+    let uv = crate::usbvideo::self_test();
+    kprintln!("Self-test: webcam {}", if uv { "ok" } else { "FAILED" });
     // Step 1274: the Arc card ids, HDMI clocks and the audio InfoFrame.
     let hm =
         crate::hdmiaudio::self_test() && crate::hda::audio_infoframe().iter().fold(0u8, |a, &b| a.wrapping_add(b)) == 0;
     kprintln!("Self-test: HDMI sound {}", if hm { "ok" } else { "FAILED" });
-    let hd = hd && ua && hm;
+    let hd = hd && ua && uv && hm;
 
     arch::exit_qemu(
         bp && fr

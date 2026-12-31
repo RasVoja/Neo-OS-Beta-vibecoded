@@ -221,12 +221,9 @@ impl Device {
                 // USB, not to HD Audio (S-162 test: "no codec").
                 // Class 07: a printer (step 708); its Device ID is in PRINTERS.
                 // Class 0e: USB Video Class, a webcam (step 738): found and
-                // named; CAMERA shows it, the picture comes with its driver.
+                // CAMERA lists its pictures, Snaps shows them.
                 Kind::Other if self.interfaces.contains(" 0e.01.") => {
-                    alloc::format!(
-                        "webcam (USB Video Class; CAMERA shows it, the picture comes next; interfaces{})",
-                        self.interfaces
-                    )
+                    alloc::format!("webcam (USB Video Class; CAMERA and Snaps show it; interfaces{})", self.interfaces)
                 }
                 // 07.01.04: IPP over USB (step 721), driverless printers such as
                 // the HP LaserJet MFP M139-M142.
@@ -523,12 +520,14 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
     let mut printer: Option<(u8, u8, u8)> = None;
     // Step 689: USB Audio interfaces, settings and units.
     let mut audio = crate::usbaudio::Found::default();
+    let mut video = crate::usbvideo::Found::default();
     while i + 2 <= cfg.len() && cfg[i] >= 2 {
         let (len, kind) = (cfg[i] as usize, cfg[i + 1]);
         if i + len > cfg.len() {
             break;
         }
         audio.descriptor(&cfg[i..i + len]);
+        video.descriptor(&cfg[i..i + len]);
         if kind == 4 && len >= 9 {
             use core::fmt::Write;
             let _ = write!(d.interfaces, " {:02x}.{:02x}.{:02x}", cfg[i + 5], cfg[i + 6], cfg[i + 7]);
@@ -648,6 +647,11 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
         // sound and hid it). Sonic Catcher records from it (step 889).
         crate::kprintln!("  USB port {}: a microphone only (USB Audio Class), not a sound card", d.path);
         let vendor = (d.vendor as u32) << 16 | d.product as u32;
+        let ring: crate::usbvideo::Ring0 = alloc::sync::Arc::new(crate::sync::SpinLock::new(ring));
+        if video.is_camera() {
+            let ring = ring.clone();
+            crate::usbvideo::keep(c.id, slot, d.slot_ctx, d.speed, video, ring, &d.path, vendor, buf);
+        }
         crate::usbaudio::keep_mic(c.id, slot, d.slot_ctx, d.speed, audio, ring, &d.path, vendor, buf);
         return Ok(());
     }
@@ -668,6 +672,7 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
                 crate::kprintln!("  USB port {}: {}", path, said);
                 out[at].audio = true;
                 // Step 1389: SOUND OUT moves it to another setting later.
+                let ring = alloc::sync::Arc::new(crate::sync::SpinLock::new(ring));
                 crate::usbaudio::keep(c.id, slot, slot_ctx, speed, audio, ring, &path, vendor, buf);
             }
             Err(e) => {
@@ -675,6 +680,13 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
                 crate::usbaudio::trouble(&path, e);
             }
         }
+        return Ok(());
+    }
+    if interface.is_none() && video.is_camera() {
+        // A camera without a microphone (step 738).
+        let vendor = (d.vendor as u32) << 16 | d.product as u32;
+        let ring = alloc::sync::Arc::new(crate::sync::SpinLock::new(ring));
+        crate::usbvideo::keep(c.id, slot, d.slot_ctx, d.speed, video, ring, &d.path, vendor, buf);
         return Ok(());
     }
     let uas = match uas {
@@ -1185,7 +1197,7 @@ fn poll_one(id: usize) -> usize {
                 continue;
             }
             let (slot, dci) = (ev.control >> 24, (ev.control >> 16) & 0x1F);
-            if crate::usbaudio::event(id, slot, dci, &ev) {
+            if crate::usbvideo::event(id, slot, dci, &ev) || crate::usbaudio::event(id, slot, dci, &ev) {
                 continue;
             }
             let Some(r) = readers.iter_mut().find(|r| r.ctl == id && r.slot == slot && r.dci == dci) else { continue };
@@ -1225,6 +1237,7 @@ fn poll_one(id: usize) -> usize {
         crate::usbaudio::switch_if_asked(c);
         crate::usbaudio::feed(c);
         crate::usbaudio::record_if_asked(c);
+        crate::usbvideo::work(c);
         c.interrupt_done();
     });
     if changed.is_empty() && hubs.is_empty() {
@@ -1407,7 +1420,9 @@ fn forget(c: &mut Controller, path: &str) {
             }
         }
     }
-    crate::usbaudio::forget(c.id, &gone.iter().map(|d| d.slot).collect::<alloc::vec::Vec<_>>());
+    let slots = gone.iter().map(|d| d.slot).collect::<alloc::vec::Vec<_>>();
+    crate::usbaudio::forget(c.id, &slots);
+    crate::usbvideo::forget(c.id, &slots);
     let sticks = crate::usbstore::forget(c.id, &gone.iter().map(|d| d.slot).collect::<alloc::vec::Vec<_>>());
     for d in gone.iter().filter(|d| d.slot != 0) {
         let _ = c.command(Trb { param: 0, status: 0, control: TRB_DISABLE_SLOT << 10 | d.slot << 24 });

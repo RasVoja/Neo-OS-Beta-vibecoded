@@ -93,6 +93,8 @@ mod usb;
 mod usbaudio;
 #[cfg(target_arch = "x86_64")]
 mod usbstore;
+#[cfg(target_arch = "x86_64")]
+mod usbvideo;
 mod virtio_blk;
 #[cfg(target_arch = "aarch64")]
 mod virtio_input;
