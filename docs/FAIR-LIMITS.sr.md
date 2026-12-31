@@ -1,6 +1,6 @@
 # Fer ograničenja: gde Neo ne može da pobedi u 1.0 i kako ih slobodan softver ublažava
 
-**Nacrt, 31. decembar 2026. Samo analiza: ništa ovde nije kodirano i ništa još nije korak u roadmapu.** Predlozi se zovu FL-1 do FL-16; vlasnik odlučuje koji postaju koraci. English: [FAIR-LIMITS.md](FAIR-LIMITS.md).
+**31. decembar 2026. Ništa ovde još nije kodirano.** Predlozi FL-1 do FL-16 usvojeni su iste večeri (vlasnik: *„Ubaciti sve što možemo u OS, pošteno navesti ograničenja“*) kao **koraci 1768 do 1783**, zajedno sa spiskom šta ne radi i prijavama iz sistema (koraci 1761 do 1767) u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Sam spisak: **[WHAT-DOES-NOT-WORK.sr.md](WHAT-DOES-NOT-WORK.sr.md)**. English: [FAIR-LIMITS.md](FAIR-LIMITS.md).
 
 Vlasnik je pitao (31. decembar 2026): *„Šta možemo uz pomoć FLOSS softvera još da uradimo da ova mana bude što manje izražena, ako već ne možemo da je uklonimo? Upisati fer ograničenja u readme, docs i promo.“*
 
@@ -120,7 +120,7 @@ Pravila za svaku rečenicu ispod (pravilo vlasnika: bez obećanja i bez superlat
 
 **Kratak tekst (README, poslednja strana brošure, dno sajta):**
 
-> **Fer ograničenja.** Neo 1.0 je mlad sistem. U Linux kutiji pokreće hiljade slobodnih Linux programa, ali ne svaki Windows program. Igre čiji proizvođači blokiraju anti-cheat na Linuxu traže Windows, koji Neo boot meni pokreće jednim tasterom. Najnovijem hardveru može da zatreba ažuriranje pre nego što proradi do kraja. Putnik koristi WebKit, sa drugim motorom za sajtove kojima treba. Svaki program i uređaj ima oznaku: Radi, Radi uz napomenu, Ne radi ili Neprovereno.
+> **Fer ograničenja.** Neo je mlad sistem i veći deo 1.0 je još u planu; ono što danas ne radi navedeno je prvo, u [Šta ne radi](WHAT-DOES-NOT-WORK.sr.md). U 1.0 je planirano da Linux kutija pokreće slobodne Linux programe, ali neće svaki Windows program raditi. Igre čiji proizvođači blokiraju anti-cheat na Linuxu traže Windows, koji Neo boot meni pokreće jednim tasterom. Najnovijem hardveru može da zatreba ažuriranje pre nego što proradi do kraja. Putnik je planiran na WebKit-u, sa drugim motorom za sajtove kojima treba. Planirano je da svaki program i uređaj ima oznaku: Radi, Radi uz napomenu, Ne radi ili Neprovereno.
 
 **Jedna rečenica (objave, kraj videa):**
 
@@ -149,7 +149,7 @@ Pravila za svaku rečenicu ispod (pravilo vlasnika: bez obećanja i bez superlat
 | FL-15 | Widevine uz jedno pitanje | 1.1 | 0,5 č-m |
 | FL-16 | Pokvareni sajtovi se prijavljuju WebKit-u | 1.0 | unutar 787 |
 
-Ukupno oko **13,5 č-m** (1.0 oko 4, 1.1 oko 8,5, 1.2 oko 0,75), sve procene. **Ništa od ovoga nije u ROADMAP-1.0** dok vlasnik ne izabere.
+Ukupno oko **12,5 č-m** (1.0 oko 3,75, 1.1 oko 8, 1.2 oko 0,75), sve procene. U ROADMAP-1.0 to su koraci **1768 (FL-1) do 1783 (FL-16)**, istim redom.
 
 Inspired by: ProtonDB (zajednica, Linux, 2018); WineHQ AppDB (Wine, Linux, 2002); Are We Anti-Cheat Yet (zajednica, Linux, 2021); linux-hardware.org (Linux, 2014); fwupd i LVFS (Richard Hughes, Linux, 2015); webcompat.com (Mozilla, veb, 2014); Flathub (Linux, 2017).
 

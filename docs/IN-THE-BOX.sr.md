@@ -76,7 +76,7 @@ Vlasnik je tražio jednu tabelu **svih alata koji dolaze u kutiji** sa NBPOS-om,
 
 **Izbačeno iz promoa 12. decembra 2026:** rečenica o srpskom u macOS-u, jer vlasnik vidi srpski na iOS-u; vraća se tek kad neko proveri na pravom Mac-u.
 
-**Fer ograničenja idu uz prednosti** (31. decembar 2026): gde god promo nabraja šta Neo radi, kratak tekst *Fer ograničenja* iz [FAIR-LIMITS.sr.md](FAIR-LIMITS.sr.md) ide na istu stranu ili na kraj videa. Bez superlativa o drugim proizvodima.
+**Fer ograničenja idu uz prednosti** (31. decembar 2026): gde god promo nabraja šta Neo radi, kratak tekst *Fer ograničenja* iz [FAIR-LIMITS.sr.md](FAIR-LIMITS.sr.md) ide na istu stranu ili na kraj videa, uz vezu na [WHAT-DOES-NOT-WORK.sr.md](WHAT-DOES-NOT-WORK.sr.md). Bez superlativa o drugim proizvodima.
 
 **Još ne za promo:** svako polje *proveriti* i svako NBPOS polje koje je plan. Uz svaku NBPOS funkciju koja nema oznaku **(radi danas)** napisati "planirano za 1.0" (ili 1.1, 1.2).
 

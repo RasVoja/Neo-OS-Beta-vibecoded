@@ -206,7 +206,7 @@ Search without AI answers by default (Mojeek, DuckDuckGo NoAI, SearXNG), never G
 
 ## Fair limits
 
-Where Neo cannot win in 1.0, said plainly, and how free software makes each limit smaller. Draft, not yet roadmap steps: **[docs/FAIR-LIMITS.md](docs/FAIR-LIMITS.md)**.
+Where Neo cannot win in 1.0, said plainly, and how free software makes each limit smaller. **What is known not to work today, and what can never work: [docs/WHAT-DOES-NOT-WORK.md](docs/WHAT-DOES-NOT-WORK.md).** The free paths for each limit: [docs/FAIR-LIMITS.md](docs/FAIR-LIMITS.md); reports from the system, the list and the fix priority are steps 1761 to 1783.
 
 | Limit in 1.0 | What makes it smaller |
 | --- | --- |
@@ -215,7 +215,7 @@ Where Neo cannot win in 1.0, said plainly, and how free software makes each limi
 | Newest hardware on day one | Linux driver domain, Mesa and Vulkan, firmware updates, a safe basic screen |
 | A browser equal to Chrome | WebKit with a second engine per tab, Firefox from the Linux box; Chromium only as the last resort |
 
-> **Fair limits.** Neo 1.0 is a young system. It runs thousands of free Linux programs in the Linux box, but not every Windows program. Games whose makers block Linux anti-cheat need Windows, which Neo's boot menu starts with one key. The newest hardware can need an update before it works fully. Voyager uses WebKit, with a second engine for the sites that need one. Every program and device carries a label: Works, Works with a note, Does not work or Not checked.
+> **Fair limits.** Neo is a young system, and much of 1.0 is still planned; what does not work today is listed first, in [What does not work](docs/WHAT-DOES-NOT-WORK.md). In 1.0 the Linux box is planned to run free Linux programs, but not every Windows program will run. Games whose makers block Linux anti-cheat need Windows, which Neo's boot menu starts with one key. The newest hardware can need an update before it works fully. Voyager is planned on WebKit, with a second engine for the sites that need one. Every program and device is planned to carry a label: Works, Works with a note, Does not work or Not checked.
 
 ## System videos
 
@@ -317,7 +317,8 @@ The **Brain** remembers and connects your projects, people, files and what you a
 | [docs/STATUS.md](docs/STATUS.md) | Milestones and progress |
 | [docs/ROADMAP-1.0.md](docs/ROADMAP-1.0.md), [docs/ROADMAP-1.3.md](docs/ROADMAP-1.3.md) | Every step in order of priority for 1.0, 1.1 and 1.2, and the 1.3 plan; next free step number **1344** (24 December 2026) |
 | [docs/ADDITIONS-MAPPING.md](docs/ADDITIONS-MAPPING.md) | New on 23 December 2026: which documented features had a step and which did not; they now have steps **1001 to 1039** and **1059 to 1065** (BeOS and RISC OS ideas), and four number clashes moved to **1040 to 1058** (Retrofuture, Neo ASIO, the theme kit, Intelligent Crunch) |
-| [docs/FAIR-LIMITS.md](docs/FAIR-LIMITS.md) | Fair limits of 1.0 (programs, anti-cheat games, newest hardware, browser), the free paths that make them smaller, five honest labels, promo text; draft, 31 December 2026 |
+| [docs/WHAT-DOES-NOT-WORK.md](docs/WHAT-DOES-NOT-WORK.md) | What does not work today, what can never work and why, what waits for upstream, how to report; 31 December 2026 |
+| [docs/FAIR-LIMITS.md](docs/FAIR-LIMITS.md) | Fair limits of 1.0 (programs, anti-cheat games, newest hardware, browser), the free paths that make them smaller, five honest labels, promo text; steps 1761 to 1783, 31 December 2026 |
 | [docs/BROWSER.md](docs/BROWSER.md) | The Browser in 1.0, 1.1 and 1.2 on one page: engines, search without AI, privacy, slogans, video script; added 12 December 2026 |
 | [docs/FUTURE-READY.md](docs/FUTURE-READY.md) | *Retro but future ready*: the motto, and advanced hardware (3D GUI, local Neural API, the Brain on a quiet chip, system offload, instructions per job) with the rule that everything works without it; steps 832 to 840 (in the roadmap); added 16 December 2026 |
 | [docs/GAMES.md](docs/GAMES.md) | Games in 1.0 and later: own games, Arcade (MAME, DOSBox, ScummVM, RetroArch) and open-source games through Flatpak |

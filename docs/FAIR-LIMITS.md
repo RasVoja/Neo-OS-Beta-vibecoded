@@ -1,6 +1,6 @@
 # Fair limits: where Neo cannot win in 1.0, and how free software softens it
 
-**Draft, 31 December 2026. Analysis only: nothing here is coded and nothing here is a roadmap step yet.** The proposals are named FL-1 to FL-16; the owner decides which of them become steps. Serbian: [FAIR-LIMITS.sr.md](FAIR-LIMITS.sr.md).
+**31 December 2026. Nothing here is coded yet.** The proposals FL-1 to FL-16 were adopted the same evening (the owner: *"Ubaciti sve što možemo u OS, pošteno navesti ograničenja"*, put in everything we can, state the limits honestly) as **steps 1768 to 1783**, together with the list of what does not work and reports from the system (steps 1761 to 1767) in [ROADMAP-1.0.md](ROADMAP-1.0.md). The list itself: **[WHAT-DOES-NOT-WORK.md](WHAT-DOES-NOT-WORK.md)**. Serbian: [FAIR-LIMITS.sr.md](FAIR-LIMITS.sr.md).
 
 The owner asked (31 December 2026): *"What more can we do with FLOSS software so this weakness shows as little as possible, if we cannot remove it? Write the fair limits into the README, the docs and the promo."*
 
@@ -120,7 +120,7 @@ Rules for every sentence below (the owner's rule: no promises, no superlatives a
 
 **Short text (README, brochure back page, site footer):**
 
-> **Fair limits.** Neo 1.0 is a young system. It runs thousands of free Linux programs in the Linux box, but not every Windows program. Games whose makers block Linux anti-cheat need Windows, which Neo's boot menu starts with one key. The newest hardware can need an update before it works fully. Voyager uses WebKit, with a second engine for the sites that need one. Every program and device carries a label: Works, Works with a note, Does not work or Not checked.
+> **Fair limits.** Neo is a young system, and much of 1.0 is still planned; what does not work today is listed first, in [What does not work](WHAT-DOES-NOT-WORK.md). In 1.0 the Linux box is planned to run free Linux programs, but not every Windows program will run. Games whose makers block Linux anti-cheat need Windows, which Neo's boot menu starts with one key. The newest hardware can need an update before it works fully. Voyager is planned on WebKit, with a second engine for the sites that need one. Every program and device is planned to carry a label: Works, Works with a note, Does not work or Not checked.
 
 **One line (posts, video end card):**
 
@@ -149,7 +149,7 @@ Rules for every sentence below (the owner's rule: no promises, no superlatives a
 | FL-15 | Ask-once Widevine fetch | 1.1 | 0.5 pm |
 | FL-16 | Broken sites reported to WebKit | 1.0 | inside 787 |
 
-About **13.5 pm** in all (1.0 about 4, 1.1 about 8.5, 1.2 about 0.75), all estimates. **None of these is in ROADMAP-1.0** until the owner chooses.
+About **12.5 pm** in all (1.0 about 3.75, 1.1 about 8, 1.2 about 0.75), all estimates. In ROADMAP-1.0 they are steps **1768 (FL-1) to 1783 (FL-16)**, in the same order.
 
 Inspired by: ProtonDB (community, Linux, 2018); WineHQ AppDB (Wine, Linux, 2002); Are We Anti-Cheat Yet (community, Linux, 2021); linux-hardware.org (Linux, 2014); fwupd and LVFS (Richard Hughes, Linux, 2015); webcompat.com (Mozilla, web, 2014); Flathub (Linux, 2017).
 

@@ -1932,6 +1932,8 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 31 December 2026 (steps 1580 to 1593, fewer distractions, more work and learning, the owner: *"Upiši u roadmap i features"*, write it into the roadmap and features):** 1.0 grows by **10.75 pm** (1580: 2, 1581: 1, 1582: 1.5, 1583: 0.5, 1585: 1, 1586: 1, 1587: 1.5, 1590: 0.75, 1591: 1, 1593: 0.5) and 1.1 by **4.5 pm** (1584: 1, 1588: 1, 1589: 1.5, 1592: 1); 1.2 and 1.3 do not change. The table above does not include them yet. Next free step: 1594.
 
+**Added on 31 December 2026 (steps 1761 to 1783, what does not work and the fair limits, [WHAT-DOES-NOT-WORK.md](WHAT-DOES-NOT-WORK.md), [FAIR-LIMITS.md](FAIR-LIMITS.md), the owner: *"Ubaciti sve što možemo u OS, pošteno navesti ograničenja"*, put in everything we can, state the limits honestly):** 1.0 grows by **8.5 pm** (1761: 1, 1762: 0.5, 1763: 1, 1764: 1, 1765: 0.75, 1766: 0.5, 1768: 1, 1770: 0.5, 1771: 0.25, 1772: 0.5, 1776: 0.25, 1779: 0.25, 1781: 1), 1.1 by **8.5 pm** (1767: 0.5, 1769: 2, 1775: 1, 1777: 2, 1778: 1, 1780: 1.5, 1782: 0.5) and 1.2 by **0.75 pm** (1773: 0.5, 1774: 0.25); 1.3 does not change. Next free step: 1784.
+
 **Added on 31 December 2026 (steps 1560 to 1578, import from other platforms, Neo Suitcase, [SUITCASE.md](SUITCASE.md), the owner: *"Upiši sve, kako je predloženo"*, write all as proposed):** 1.0 grows by **17 pm** (1560: 1.5, 1563: 2, 1564: 1, 1565: 1.5, 1566: 1.5, 1567: 1, 1568: 1.5, 1570: 1.5, 1571: 2, 1572: 1, 1577: 1.5, 1578: 1), and 1.1 by **10.5 pm** (1561: 1.5, 1562: 1, 1569: 1, 1573: 1.5, 1574: 2.5, 1575: 2, 1576: 1); 1.2 and 1.3 do not change. Next free step after this block: 1579.
 
 **Added on 31 December 2026 (steps 1600 to 1613, Quill as a small Word, [QUILL-WORD.md](QUILL-WORD.md), the owner chose *"Usvoji, ODT kad ima formata"*, adopt, ODT when formatted):** 1.0 grows by **21 pm** (1600: 2, 1601: 2.5, 1602: 3, 1603: 2, 1604: 1.5, 1605: 2, 1606: 2, 1607: 2, 1608: 1.5, 1609: 1, 1610: 0.5, 1611: 1), 1.1 by **4 pm** (1612: 2.5, 1613: 1.5). 1579 to 1599 are left for other threads. Next free step after this block: 1614.
@@ -2634,6 +2636,59 @@ The owner asked for proposals to improve the look and functionality of today's N
 | 1713 | underlined letters chosen per language (SR *D*atoteka, EN *F*ile) and correct on the Serbian Cyrillic keyboard |
 
 **1.0 grows by 15.75 pm** (1700-1713 = 15.25, the addition to 1200 = 0.5). The size table under *How big are 1.1 and 1.2 next to 1.0* does not include them yet. Next free step: **1714** (1692-1699 free).
+
+## What does not work, said first: reports from the system and the users, one list, a fix priority, and the fair limits (steps 1761 to 1783, 31 December 2026)
+
+The owner (31 December 2026): *"Put into the OS everything we can, and state the limits honestly. Name at once what is known not to work, stress it in the promo, the docs and a separate file on what it cannot do. Let the system and the users report what does not work, and keep a list of what can never work, what gets priority in fixing, and so on."* Analysis and the free paths: [FAIR-LIMITS.md](FAIR-LIMITS.md); the list itself: [WHAT-DOES-NOT-WORK.md](WHAT-DOES-NOT-WORK.md). Steps 1768 to 1783 are the proposals FL-1 to FL-16 of FAIR-LIMITS, read as adopted by *"everything we can"*. (1739 to 1760 are held by the Hi Fi Sound Box thread.)
+
+**Part A: the list, the reports and the priority (1761 to 1767)**
+
+| Step | What | DOS / GUI / BASIC | Inspired by (source, platform, year) | Version | About | State |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1761 | **What does not work**: one data file `SYS:Known/known.list` shipped with every ISO and update, the same text as [WHAT-DOES-NOT-WORK.md](WHAT-DOES-NOT-WORK.md); every entry has what, since which build, a workaround and a link; the five labels (Native, Works, Works with a note, Does not work, Not checked) are read from it | Help › **What does not work**; Neo menu › About › *Known limits*; `KNOWN` / `NERADI`; BASIC `KNOWN$()` | Known issues in release notes (Debian, 1990s); Haiku *Known issues* (Haiku, 2009, to be checked) | 1.0 | 1 pm | planned |
+| 1762 | **Four kinds in the list**: *Never* (cannot work, with the reason: the maker blocks it, a closed licence, no free driver), *Waiting for upstream* (with the project and the link), *We are on it* (with its priority from 1765) and *Fixed in S-xxx*; *Never* entries can only be added or removed by the owner | the four tabs in the same window; `KNOWN NEVER`, `KNOWN FIXED`; BASIC `KNOWN$("never")` | WineHQ AppDB ratings (Wine, 2002); ProtonDB tiers (community, 2018) | 1.0 | 0.5 pm | planned |
+| 1763 | **Report: this does not work**, in one click from every program (Help › *This does not work…*), from the Treasury (program), the Arcade (game), Voyager (page), Prefs › This computer (device) and the Tester's desk (691); builds on 813: it shows everything that would go out, removes private data and **never sends alone**; *Save to USB* and *Open on GitHub* as in 813, and a queue for when there is no network | Help menu in every program, right-click on an icon › *Does not work*; `REPORT` / `PRIJAVI`; BASIC `REPORT` | Ubuntu Apport (Linux, 2007); Firefox *Report broken site* (Mozilla, 2019); 813 | 1.0 | 1 pm | planned |
+| 1764 | **The system notices by itself** and writes a draft report: a crash in the Grim Reaper (490), a freeze the freeze finder caught (1638, `HANGS`), a device with no driver (1779), a page that needed the second engine (251), a Linux box or Wine program that would not start; the draft waits in *Reports waiting*, a quiet dot on the Bar, and goes nowhere without a yes | Bar dot › *Reports waiting*; `REPORT WAITING`; Prefs › Reports › *Notice by itself* (on) | Windows Error Reporting (Microsoft, 2001); macOS Crash Reporter (Apple, 2002); Grim Reaper (AmigaOS 4, 2006) | 1.0 | 1 pm | planned |
+| 1765 | **Fix priority, in the open**: each *We are on it* entry gets a score from the number of reports, the weight (loses data 5, does not start 4, wrong result 3, slow 2, looks wrong 1) and the owner's TOP or HIGH; Help shows *What we fix next* (the first ten) and the same order becomes GitHub labels `priority:top`, `priority:high`; the BUGFIX rule (fix in the same PR when you can) stays above it | Help › What does not work › *What we fix next*; `KNOWN NEXT`; `scripts/known-priority.sh` | Bugzilla severity and priority (Mozilla, 1998); Launchpad *affects me too* (Ubuntu, 2007) | 1.0 | 0.75 pm | planned |
+| 1766 | **The list in the docs and the promo, checked by CI**: `docs/WHAT-DOES-NOT-WORK(.sr).md` is made from `known.list`; CI fails if the README, the brochure or a demo page lacks the fair limits text, or if a *Never* entry appears as a feature; every ISO's release notes list what moved between the four kinds | `scripts/check-fair-limits.sh` in the format job; `KNOWN DIFF S-189 S-190` | Release notes with known issues (Fedora, 2003); our check-name.sh (2026) | 1.0 | 0.5 pm | planned |
+| 1767 | **Told when it is fixed**: whoever reported an entry gets one note after the update that fixes it, *Fixed in S-xxx, try it again?*, with a button to the Tester's desk; no account, the note is matched on the device by the report's number | update notes; `REPORT MINE` | Launchpad bug mail (Ubuntu, 2004); Steam *This game was updated* (Valve, 2010s) | 1.1 | 0.5 pm | planned |
+| | **Steps 1761 to 1767** | | | | **5.25 pm**: 1.0 = 4.75; 1.1 = 0.5 | |
+
+**Part B: the fair limits made smaller with free software (1768 to 1783, FL-1 to FL-16 in [FAIR-LIMITS.md](FAIR-LIMITS.md))**
+
+| Step | FL | What | DOS / GUI / BASIC | Version | About | State |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1768 | FL-1 | Five labels on every Treasury program, from 1763 reports and the Tester's desk | Treasury badges; `TREASURY LABEL` | 1.0 | 1 pm | planned |
+| 1769 | FL-2 | *Windows program* profile in the Linux box: Wine, one prefix per program, Neo window and title bar, honest label | Treasury › *Windows programs*; `WINE START` | 1.1 | 2 pm | planned |
+| 1770 | FL-3 | *Keep as a program*: a site gets its own icon and window in Voyager, with Voyager's privacy | Voyager › Page › *Keep as a program*; `WEBAPP ADD` | 1.0 end | 0.5 pm | planned |
+| 1771 | FL-4 | *Instead of* (1195) gets the Serbian list (eUprava, ePorezi, banks, eID) | Treasury › *Instead of*; `INSTEAD` | 1.0 | 0.25 pm | planned |
+| 1772 | FL-5 | Public *Works in Serbia* list kept by testers, in the Treasury and on the site, refreshed monthly | Treasury shelf; `KNOWN SERBIA` | 1.0 | 0.5 pm | planned |
+| 1773 | FL-6 | Anti-cheat label on the games shelf before you buy, from the community lists | Games shelf badge; `GAME CHECK` | 1.2 (with Steam) | 0.5 pm | planned |
+| 1774 | FL-7 | Heroic (GOG, Epic) as a Flatpak on the games shelf | Games shelf; `GAMES ADD HEROIC` | 1.2 | 0.25 pm | planned |
+| 1775 | FL-8 | *LAN evening* (SR *Igraonica*): one switch starts a local server for an open game | Arcade › *LAN evening*; `LAN GAME` | 1.1 | 1 pm | planned |
+| 1776 | FL-9 | *Start Windows for this game* when a game is red (on 673) | Games shelf › red game; `DUALBOOT GAME` | 1.0 | 0.25 pm | planned |
+| 1777 | FL-10 | Driver channels *Stable* (default) and *Newest* (newer kernel and Mesa), back with one switch | Prefs › This computer › Drivers; `DRIVERS CHANNEL` | 1.1 | 2 pm | planned |
+| 1778 | FL-11 | Firmware updates through fwupd and LVFS, read-only until the user turns them on | Prefs › This computer › Firmware; `FIRMWARE` | 1.1 | 1 pm | planned |
+| 1779 | FL-12 | Calm note for a card with no driver yet: *works in basic mode, full support comes with an update*, with a link to the hardware list | the note at start; `SYSINFO GPU` | 1.0 | 0.25 pm | planned |
+| 1780 | FL-13 | *Neo hardware list*: anonymous report in one click (opt-in), searched before buying | Prefs › This computer › *Report this PC*; `HWLIST` | 1.1 | 1.5 pm | planned |
+| 1781 | FL-14 | Firefox (Gecko) and ungoogled Chromium from the Linux box as Voyager's second engine in 1.0, Chromium never the default | Voyager › *Open in the second engine*; `VOYAGER ENGINE` | 1.0 | 1 pm | planned |
+| 1782 | FL-15 | Widevine only after one question, never on the ISO, off until yes | Voyager asks once; Prefs › Voyager › Closed modules | 1.1 | 0.5 pm | planned |
+| 1783 | FL-16 | Every broken page reported to WebKit (webcompat) with a test case, inside the upstream rule | through 1763 and 787 | 1.0 | inside 787 | planned |
+| | | **Steps 1768 to 1783** | | | **12.5 pm**: 1.0 = 3.75; 1.1 = 8; 1.2 = 0.75 | |
+
+**What the user notices, and what they can change:**
+
+| Step | End user (on top) | Customisation (underneath) |
+| --- | --- | --- |
+| 1761, 1762 | One window that says plainly what does not work, and why | Filter by kind, by program, by version |
+| 1763 | *This does not work* in every Help menu | What goes out, USB or GitHub, the queue |
+| 1764 | Neo notices a crash or a freeze and offers a report | Off, or only for crashes |
+| 1765 | Sees what is fixed next | Weights and the order, through the script |
+| 1766 | Promo and docs never hide a limit | The check's rules in the repo |
+| 1767 | Hears back when it is fixed | Off |
+| 1768 to 1783 | Labels, ready ways around each limit | Switches named in FAIR-LIMITS |
+
+Serbian angle: the *Works in Serbia* list (1772) and the Serbian sites first in 1771 and 1781; reports and the list written in Serbian Latin and Cyrillic and in English; *Igraonica* evenings (1775). Order: 1761 and 1762 first (the list must exist before anything reads it), then 1766 (the check), 1763, 1764 on 813 and 1638, 1765; the FL steps go with the parts they build on (Treasury, Voyager 894, Linux box, 673, Steam in 1.2). Next free step: **1784**.
 
 ## Inspirations → steps
 

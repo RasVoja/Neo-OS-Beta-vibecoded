@@ -206,7 +206,7 @@ Podrazumevana pretraga bez AI odgovora (Mojeek, DuckDuckGo NoAI, SearXNG), nikad
 
 ## Fer ograničenja
 
-Gde Neo ne može da pobedi u 1.0, rečeno otvoreno, i kako slobodan softver smanjuje svako ograničenje. Nacrt, još nisu koraci u roadmapu: **[docs/FAIR-LIMITS.sr.md](docs/FAIR-LIMITS.sr.md)**.
+Gde Neo ne može da pobedi u 1.0, rečeno otvoreno, i kako slobodan softver smanjuje svako ograničenje. **Šta je poznato da danas ne radi i šta nikad ne može da radi: [docs/WHAT-DOES-NOT-WORK.sr.md](docs/WHAT-DOES-NOT-WORK.sr.md).** Slobodni putevi za svako ograničenje: [docs/FAIR-LIMITS.sr.md](docs/FAIR-LIMITS.sr.md); prijave iz sistema, spisak i prioritet popravki su koraci 1761 do 1783.
 
 | Ograničenje u 1.0 | Šta ga smanjuje |
 | --- | --- |
@@ -215,7 +215,7 @@ Gde Neo ne može da pobedi u 1.0, rečeno otvoreno, i kako slobodan softver sman
 | Najnoviji hardver od prvog dana | Linux domen drajvera, Mesa i Vulkan, ažuriranje firmvera, siguran osnovni ekran |
 | Pregledač ravan Chrome-u | WebKit sa drugim motorom po kartici, Firefox iz Linux kutije; Chromium samo kao poslednja rezerva |
 
-> **Fer ograničenja.** Neo 1.0 je mlad sistem. U Linux kutiji pokreće hiljade slobodnih Linux programa, ali ne svaki Windows program. Igre čiji proizvođači blokiraju anti-cheat na Linuxu traže Windows, koji Neo boot meni pokreće jednim tasterom. Najnovijem hardveru može da zatreba ažuriranje pre nego što proradi do kraja. Putnik koristi WebKit, sa drugim motorom za sajtove kojima treba. Svaki program i uređaj ima oznaku: Radi, Radi uz napomenu, Ne radi ili Neprovereno.
+> **Fer ograničenja.** Neo je mlad sistem i veći deo 1.0 je još u planu; ono što danas ne radi navedeno je prvo, u [Šta ne radi](docs/WHAT-DOES-NOT-WORK.sr.md). U 1.0 je planirano da Linux kutija pokreće slobodne Linux programe, ali neće svaki Windows program raditi. Igre čiji proizvođači blokiraju anti-cheat na Linuxu traže Windows, koji Neo boot meni pokreće jednim tasterom. Najnovijem hardveru može da zatreba ažuriranje pre nego što proradi do kraja. Putnik je planiran na WebKit-u, sa drugim motorom za sajtove kojima treba. Planirano je da svaki program i uređaj ima oznaku: Radi, Radi uz napomenu, Ne radi ili Neprovereno.
 
 ## Video snimci sistema
 
@@ -317,7 +317,8 @@ Pomoć koja uči dok radiš, kratka pomoć u svakom programu i pisano uputstvo (
 | [docs/STATUS.sr.md](docs/STATUS.sr.md) | Etape i napredak |
 | [docs/ROADMAP-1.0.sr.md](docs/ROADMAP-1.0.sr.md), [docs/ROADMAP-1.3.sr.md](docs/ROADMAP-1.3.sr.md) | Svaki korak po prioritetu za 1.0, 1.1 i 1.2, i plan za 1.3; sledeći slobodan broj koraka **1344** (24. decembar 2026) |
 | [docs/ADDITIONS-MAPPING.sr.md](docs/ADDITIONS-MAPPING.sr.md) | Novo 23. decembra 2026: koje opisane funkcije su imale korak, a koje nisu; sada imaju korake **1001 do 1039** i **1059 do 1065** (BeOS i RISC OS ideje), a četiri sudara brojeva su pomerena na **1040 do 1058** (Retrofutura, Neo ASIO, komplet teme, Intelligent Crunch) |
-| [docs/FAIR-LIMITS.sr.md](docs/FAIR-LIMITS.sr.md) | Fer ograničenja 1.0 (programi, igre sa anti-cheat-om, najnoviji hardver, pregledač), slobodni putevi koji ih smanjuju, pet poštenih oznaka, tekst za promo; nacrt, 31. decembar 2026 |
+| [docs/WHAT-DOES-NOT-WORK.sr.md](docs/WHAT-DOES-NOT-WORK.sr.md) | Šta danas ne radi, šta nikad ne može da radi i zašto, šta čeka upstream, kako prijaviti; 31. decembar 2026 |
+| [docs/FAIR-LIMITS.sr.md](docs/FAIR-LIMITS.sr.md) | Fer ograničenja 1.0 (programi, igre sa anti-cheat-om, najnoviji hardver, pregledač), slobodni putevi koji ih smanjuju, pet poštenih oznaka, tekst za promo; koraci 1761 do 1783, 31. decembar 2026 |
 | [docs/BROWSER.sr.md](docs/BROWSER.sr.md) | Pregledač u 1.0, 1.1 i 1.2 na jednoj strani: motori, pretraga bez AI, privatnost, parole, scenario videa; dodato 12. decembra 2026 |
 | [docs/FUTURE-READY.sr.md](docs/FUTURE-READY.sr.md) | *Retro, ali spreman za budućnost*: moto i napredni hardver (3D GUI, lokalni Neural API, Mozak na tihom čipu, sistemski offload, instrukcije po poslu) uz pravilo da sve radi i bez njega; koraci 832 do 840 (u roadmapu); dodato 16. decembra 2026 |
 | [docs/GAMES.sr.md](docs/GAMES.sr.md) | Igre u 1.0 i kasnije: naše igre, Arkada (MAME, DOSBox, ScummVM, RetroArch) i igre otvorenog koda preko Flatpaka |
