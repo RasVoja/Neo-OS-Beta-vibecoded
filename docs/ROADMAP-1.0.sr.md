@@ -1934,6 +1934,8 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 31. decembra 2026 (koraci 1560 do 1578, uvoz sa drugih platformi, Neo Kofer, [SUITCASE.sr.md](SUITCASE.sr.md), vlasnik: *„Upiši sve, kako je predloženo”*):** 1.0 raste za **17 č-m** (1560: 1,5, 1563: 2, 1564: 1, 1565: 1,5, 1566: 1,5, 1567: 1, 1568: 1,5, 1570: 1,5, 1571: 2, 1572: 1, 1577: 1,5, 1578: 1), a 1.1 za **10,5 č-m** (1561: 1,5, 1562: 1, 1569: 1, 1573: 1,5, 1574: 2,5, 1575: 2, 1576: 1); 1.2 i 1.3 se ne menjaju. Sledeći slobodan korak posle ovog bloka: 1579.
 
+**Dodato 31. decembra 2026 (koraci 1714 do 1725, Neo u pozadini, [BACKGROUND-ASSIST.sr.md](BACKGROUND-ASSIST.sr.md), vlasnik: *"Usvoji sve, kako je predloženo"*):** 1.0 raste za **9 č-m** (1714: 1,5, 1715: 1, 1716: 1,25, 1717: 1,5, 1719: 0,75, 1720: 1, 1721: 0,5, 1722: 1, 1725: 0,5), a 1.1 za **4,75 č-m** (1716: 0,75, 1718: 1, 1721: 0,5, 1723: 1,5, 1724: 1); 1.2 i 1.3 se ne menjaju. Koraci od 1726 zauzeti su u kasnijim odeljcima.
+
 **Dodato 31. decembra 2026 (koraci 1600 do 1613, Pero kao mali Word, [QUILL-WORD.sr.md](QUILL-WORD.sr.md), vlasnik izabrao *„Usvoji, ODT kad ima formata”*):** 1.0 raste za **21 č-m** (1600: 2, 1601: 2,5, 1602: 3, 1603: 2, 1604: 1,5, 1605: 2, 1606: 2, 1607: 2, 1608: 1,5, 1609: 1, 1610: 0,5, 1611: 1), 1.1 za **4 č-m** (1612: 2,5, 1613: 1,5). 1579 do 1599 ostaju drugim nitima. Sledeći slobodan korak posle ovog bloka: 1614.
 
 **Dodato 31. decembra 2026 (koraci 1630 do 1635, Arena 22 kao puna 3D vektorska igra sa mišem i tastaturom, [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md) 11.2, vlasnik: *„Dodaj ove korake kao prioritet”*):** 1.0 raste za **6 č-m** (1630: 1,5, 1631: 2, 1632: 1, 1633: 1,5), a 1.2 za **3,5 č-m** (1634: 1,5, 1635: 2, *Moderan* izgled); 1.1 i 1.3 se ne menjaju. Sledeći slobodan korak posle ovog bloka: 1636.
@@ -2578,6 +2580,44 @@ Vlasnik (31. decembar 2026): *„Razmisli kako da omogućimo bolju integraciju o
 
 **Zbirovi (procena):** 1.0 raste za **12 č-m** (1530, 1531, 1533, 1534, 1536 do 1538, 1540, 1541, 1545), 1.1 za **14 č-m** (1532, 1535, 1539, 1542 do 1544, 1546 do 1550), a 1.2 za **1,5 č-m** (1551); ukupno **27,5 č-m**. 1.3 se ne menja. **Redosled:** prvo 1530 i 1531 (traže samo ono što je kodirano), pa 1533, 1534, 1536, 1537, ostatak 1.0 sa CD uređajem (310) i Sonic Weapon-om (332). Sledeći slobodan korak: **1552** (1511 do 1518 su čitač vesti; 1552 do 1559 ostaju slobodni za ovu temu; 1560 do 1578 drži predlog uvoza).
 
+## Neo u pozadini: radi tiho, pita pre, kaže zašto (koraci 1714 do 1725, 31. decembar 2026)
+
+Vlasnik je pitao (31. decembra 2026) kako olakšati obavljanje zadataka, učiniti OS intuitivnijim za početnika i profesionalca, bržim i efikasnijim, više "u pozadini" da prati želje korisnika; usvojeno iste večeri (*"Usvoji sve, kako je predloženo"*, odluke D1 do D4 kako je preporučeno). Analiza i poređenje sa macOS Shortcuts i Fokusom, Windows Copilot-om, Recall-om i Click to Do, SuperFetch-om, ChromeOS-om, Haiku-om, AmigaOS Commodities, Sculpt-om i KDE Activities: [BACKGROUND-ASSIST.sr.md](BACKGROUND-ASSIST.sr.md). Moto: **"Radi tiho, pita pre, kaže zašto."** Sve je lokalno; nema AI iz oblaka ni slika ekrana kao memorije.
+
+| Korak | Šta | DOS / GUI / BASIC | Inspirisano (izvor, platforma, godina) | Verzija | Oko | Stanje |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1714 | **Pomoćnici u pozadini**: jedan prozor sa svim što Neo radi sam (indeks, Mozak, rezervna kopija, automatizacije, Fokus sam, priprema programa, nadogradnje); za svakog prekidač, poslednji rad, cena i *Šta je danas uradio* | Prefs › *U pozadini*; Neo meni › *U pozadini*; tačkica na Traci; `HELPERS` / `POMOĆNICI`; BASIC `HELPERS()` | Commodities Exchange (AmigaOS 2.0, 1990); Sculpt OS (Genode, 2018); Activity Monitor (macOS, 2001) | 1.0 | 1,5 č-m | planirano |
+| 1715 | **Jedna pravila za predloge** kroz `neo-hint.library`: Mozak 1215, Fokus sam 1186, automatizacije 795, Dijanini saveti i 1582 najviše **3 dnevno** (1 na dečjem profilu), uz svaki *Zašto?*, *Ne više ovo*, *Podesi* i dnevnik; ništa u Fokusu i Igri | Prefs › U pozadini › Predlozi; `HINTS LOG`, `HINTS OFF`; BASIC `HINT` | Siri Suggestions na uređaju (iOS 9, 2015); Clippy kao primer šta ne raditi (Office 97) | 1.0 | 1 č-m | planirano |
+| 1716 | **Uradi sa ovim**: označiš ili desni klik (Win+.) i Neo prepozna datum, telefon, adresu (Mapa), iznos (Digitron), tekući račun i poziv na broj (uplatnica sa **IPS QR** kodom), e-poštu, vezu, putanju; plus *Prevedi* (lokalni LibreTranslate), *Čitaj naglas*, *Ćirilica ⇄ latinica* | kontekstni meni u svakom programu (Neo Kit), Win+.; `DO WITH "<tekst>"`; BASIC `DETECT$()` | Apple Data Detectors (Mac OS 8, 1997); Click to Do (Windows 11, 2025); Plan 9 plumber (1992) | 1.0 osnovno (1,25), 1.1 ostale vrste (0,75) | 2 č-m | planirano |
+| 1717 | **Gotovi poslovi**: galerija od 20 automatizacija na srpskom i engleskom, *Dodaj* jednim klikom posle plana u rečenicama i *Probaj* (fleš › Album, petak rezervna kopija, jutarnja kartica, EPS i Infostan sa 906, PDF knjigovođi) | Prefs › Automatizacije › Gotovi poslovi; Riznica polica *Poslovi*; `AUTOMATE GALLERY`; recepti su Neo BASIC fajlovi | Shortcuts Gallery (Apple, 2018); IFTTT (2010); ARexx skripte (Amiga, 1987) | 1.0 | 1,5 č-m | planirano |
+| 1718 | **Ovo radiš često**: Mozak izbroji isti niz radnji 3 puta u nedelji i ponudi gotov posao ili prečicu, po pravilima 1715 | Mozak › Navike; `BRAIN HABITS` | Power Automate predlozi (Microsoft, 2016); Shortcuts predlozi (iOS 12, 2018) | 1.1 | 1 č-m | planirano |
+| 1719 | **Brži put**: posle tri izbora iste stavke menija mišem, jednom nedeljno tih savet sa tasterom i nedeljni zbir *manje klikova*; vezano za Šegrt › Kalfa › Majstor (853, 897) | Prefs › U pozadini › Saveti; `TIPS`, `KEYS` | KeyCue (Mac, 2000-e); Key Promoter (JetBrains IntelliJ IDEA, 2000-e) | 1.0 | 0,75 č-m | planirano |
+| 1720 | **Komande ovog programa**: u otvorenom programu Win+Space prvo daje njegove stavke menija sa putanjom i tasterom, i za Linux programe preko globalnog menija (725); spaja se sa 921 i 1702 | Win+Space, Pomoć › Pretraži menije; `MENU FIND <reč>` | pretraga menija (Mac OS X 10.5, 2007); paleta komandi (VS Code, 2015) | 1.0 | 1 č-m | planirano |
+| 1721 | **Spremno pre klika**: unapred učita (niski prioritet) programe koji se obično prvi otvaraju; **uključeno podrazumevano**, budžet 10 % RAM-a, nikad u Igri, isključeno ispod 8 GB | Prefs › U pozadini › Spremno pre klika; `PRELOAD LIST`, `PRELOAD OFF` | SuperFetch (Windows Vista, 2007); preload (Linux, 2005) | 1.0 po spisku prošle nedelje (0,5), 1.1 uči Mozak (0,5) | 1 č-m | planirano |
+| 1722 | **Posao dok miruješ**: indeks, sličice, Crunch, provera rezervne kopije, poslovi Mozga i TRIM tek posle 3 minuta mirovanja, na struji, ne u Fokusu i Igri; prvi taster ih pauzira; sa 835 i 698 | Prefs › U pozadini › Kad miruješ; `IDLEJOBS` | Power Nap (OS X 10.8, 2012); održavanje u mirovanju (Windows Vista, 2007) | 1.0 | 1 č-m | planirano |
+| 1723 | **Zadatak nosi svoje**: Zadatak (791) čuva svoje nedavne fajlove, isečke, kartice u Putniku, nivo Fokusa i redosled u *Uradi…*; bez posebnih radnih stolova | Traka i Win+Tab; `TASK SWITCH <ime>` | KDE Activities (Plasma 4.3, 2009; uprošćeno u Plasma 6.5, 2025) | 1.1 | 1,5 č-m | planirano |
+| 1724 | **Fokus filteri po programu**: u *Poslu* Pismo pokazuje poslovni nalog, Rokovnik poslovni kalendar, Putnik kartice *Posao*; prijava preko neo-lux | Prefs › Fokus › Šta vidim u Fokusu; `FOCUS FILTER` | Focus filters (Apple, iOS 16, 2022) | 1.1 | 1 č-m | planirano |
+| 1725 | **Pravilo 13 "Na spisku" i provera u CI-ju**: svaki pomoćnik u pozadini se upisuje u 1714 sa imenom, svrhom i cenom, inače CI pada; budžet brzine (919) meri i cenu pomoćnika | CONTRIBUTING, skripte; `HELPERS CHECK` | Sculpt OS (2018); budžet brzine 919 | 1.0 | 0,5 č-m | planirano |
+| | **Koraci 1714 do 1725** | | | | **13,75 č-m**: 1.0 = 9; 1.1 = 4,75 (1718, 1723, 1724, delovi 1716 i 1721) | |
+
+**Šta korisnik primeti i šta može da promeni:**
+
+| Korak | Krajnji korisnik (na vrhu) | Prilagođavanje (ispod) |
+| --- | --- | --- |
+| 1714 | Jedan prozor "šta Neo radi sam" | Ugasi pomoćnika, vreme i budžet |
+| 1715 | Najviše 3 predloga dnevno, nikad u Fokusu | 0, 1, 3 ili 10 dnevno, po izvoru, dnevnik |
+| 1716 | Desni klik zna datum, račun i adresu | Vrste, redosled, svoje radnje u Neo BASIC-u |
+| 1717 | Automatizacija bez programiranja | Otvori posao kao blokove ili Neo BASIC |
+| 1718 | Neo primeti ponavljanje | Prag, isključi po programu |
+| 1719 | Uči tastere usput | Učestalost, isključi, svi tasteri |
+| 1720 | Kuca umesto traženja po menijima | Ovaj program ili svi, svoje skraćenice |
+| 1721 | Programi se otvaraju odmah | Budžet RAM-a, svoj spisak, isključi |
+| 1722 | Nikad ne koči dok radiš | Minuti mirovanja, i na bateriji |
+| 1723 | Svaki posao ima svoje nedavno | Šta Zadatak čuva |
+| 1724 | U Fokusu se vidi samo posao | Filter po programu i Fokusu |
+| 1725 | Sistem ostaje brz i pošten | Izveštaj `HELPERS CHECK` |
+
+Srpski ugao: srpski formati u 1716 (datum *31. 12. 2026.*, "sutra u 5", +381, tekući račun 3-13-2 i poziv na broj, PIB, IPS QR kod NBS, dinari i evri, ćirilica ⇄ latinica); gotovi poslovi iz srpskog života (EPS, Infostan, slava sa 907, školski raspored, porez na imovinu); saveti za srpski raspored tastature (Win+U za Poništi); pretraga menija sa padežima u oba pisma; Fokus *Škola*. Redosled: prvo 1714 sa 1725, pa 1715, 1720 i 1719, 1716 osnovno i 1717, 1722 i 1721 posle budžeta 919; u 1.1: 1718, 1723, 1724 i ostatak. Koraci od 1726 pripadaju odeljcima posle ovog.
 ## Neo UX danas: popravke i jasniji sto (koraci 1700 do 1713, 31. decembar 2026)
 
 Vlasnik je tražio predloge za poboljšanje izgleda i funkcionalnosti današnjeg Neo UX-a, pa je posle pregleda u QEMU-u izabrao *„Upiši sve i popravi greške“* (31. decembar 2026). Pregled, slike ekrana i greške B1 do B8 (popravljaju se bez novog koraka, pravilo BUGFIX) su u [UX-REVIEW.sr.md](UX-REVIEW.sr.md). Odluke D1-D5 po preporuci: jedan jezik na ekranu sa balončićima (S·E ostaje kao opcija), Neo DOS se na prvom startu ne otvara za običan profil, Neo meni na Traci postaje start meni sa pretragom, prvo idu 1705, 1707, 1709 i 1700. Brojevi 1692 do 1699 ostaju slobodni.

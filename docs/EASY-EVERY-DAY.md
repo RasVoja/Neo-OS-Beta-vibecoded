@@ -125,3 +125,24 @@ Second synergy pass (the owner: *"Upiši u roadmap i features"*, write it into t
 | 1593 | Rule 12 *"No bait"* and a CI check | 1493 | 1.0 |
 
 Point 12 of the checklist (from now on): **no bait**. No program has an endless feed, content that starts by itself, red counters or rewards for coming back every day; fun is allowed and welcome, but it has an end. **1.0 grows by 10.75 pm, 1.1 by 4.5 pm.**
+
+## 7. Neo in the background (steps 1714 to 1725, 31 December 2026)
+
+Adopted as proposed; details in [BACKGROUND-ASSIST.md](BACKGROUND-ASSIST.md) and the ROADMAP-1.0 section of the same name.
+
+| Step | What | Joins | Version |
+|---|---|---|---|
+| 1714 | Background helpers window | 779, 206-209 | 1.0 |
+| 1715 | One set of rules for suggestions, 3 a day | 1215, 1186, 795, 1582 | 1.0 |
+| 1716 | Do with this on any selection | Map addresses, 792 | 1.0 / 1.1 |
+| 1717 | Ready jobs gallery | 795, 983, 984 | 1.0 |
+| 1718 | You do this often | 816 | 1.1 |
+| 1719 | The faster way, key tips | 853, 897, 1244 | 1.0 |
+| 1720 | Commands of this program | 921, 1702, 725 | 1.0 |
+| 1721 | Ready before you click | 919 | 1.0 / 1.1 |
+| 1722 | Chores while idle | 835, 698 | 1.0 |
+| 1723 | The Task carries its own | 791 | 1.1 |
+| 1724 | Focus filters per program | 1185, 1484 | 1.1 |
+| 1725 | Rule 13 and a CI check | 919, 1593 | 1.0 |
+
+Point 13 of the checklist (from now on): **on the list**. Anything that runs in the background registers in *Background helpers* (1714) with a name, a purpose and a cost, can be switched off, and every suggestion it makes says *why*.

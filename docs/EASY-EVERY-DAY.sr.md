@@ -125,3 +125,24 @@ Drugi prolaz sinergije (vlasnik: *„Upiši u roadmap i features”*). Uzori: ob
 | 1593 | Pravilo 12 *„Bez mamaca”* i provera u CI-ju | 1493 | 1.0 |
 
 Tačka 12 liste (od sada): **bez mamaca**. Nijedan program nema beskonačan niz, sadržaj koji kreće sam, crvene brojače ni nagrade za svakodnevni dolazak; zabava je dozvoljena i dobrodošla, ali ima kraj. **1.0 raste za 10,75 č-m, 1.1 za 4,5 č-m.**
+
+## 7. Neo u pozadini (koraci 1714 do 1725, 31. decembar 2026)
+
+Usvojeno kako je predloženo; detalji u [BACKGROUND-ASSIST.sr.md](BACKGROUND-ASSIST.sr.md) i u istoimenom odeljku ROADMAP-1.0.
+
+| Korak | Šta | Spaja | Verzija |
+|---|---|---|---|
+| 1714 | Prozor Pomoćnici u pozadini | 779, 206-209 | 1.0 |
+| 1715 | Jedna pravila za predloge, 3 dnevno | 1215, 1186, 795, 1582 | 1.0 |
+| 1716 | Uradi sa ovim nad označenim | adrese u Mapi, 792 | 1.0 / 1.1 |
+| 1717 | Galerija gotovih poslova | 795, 983, 984 | 1.0 |
+| 1718 | Ovo radiš često | 816 | 1.1 |
+| 1719 | Brži put, saveti za tastere | 853, 897, 1244 | 1.0 |
+| 1720 | Komande ovog programa | 921, 1702, 725 | 1.0 |
+| 1721 | Spremno pre klika | 919 | 1.0 / 1.1 |
+| 1722 | Posao dok miruješ | 835, 698 | 1.0 |
+| 1723 | Zadatak nosi svoje | 791 | 1.1 |
+| 1724 | Fokus filteri po programu | 1185, 1484 | 1.1 |
+| 1725 | Pravilo 13 i provera u CI-ju | 919, 1593 | 1.0 |
+
+Tačka 13 liste (od sada): **na spisku**. Sve što radi u pozadini upisuje se u *Pomoćnike u pozadini* (1714) sa imenom, svrhom i cenom, može da se isključi, i svaki njegov predlog kaže *zašto*.
