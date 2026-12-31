@@ -42,7 +42,7 @@ Igre na nivou nezavisnih (indie) studija, napravljene u samom Neu, u **Neo BASIC
 | Igra (radno ime) | Žanr | Pravi se u | Srpski ugao | Inspired by |
 | --- | --- | --- | --- | --- |
 | **Dijanin trag** (EN *Dijana's Trail*) | Zagonetka: okreći pločice da trag mirisa dovede baseta Dijanu do kosti; u kasnijim nivoima još pasa, mostovi i jednosmerne pločice | Neo BASIC (i primer za učenje) | Nivoi nose imena beogradskih ulica i parkova; saveti ćirilicom i latinicom | Pipe Mania (The Assembly Line, Amiga, 1989), Lemmings (DMA Design, Amiga, 1991) |
-| **Šumski Bane** (EN *Forest Bane*) | 2D platformer, igra koja već postoji u [GAMES.sr.md](GAMES.sr.md) bez koraka; ovde dobija korake | Rust na `neo-game.library` | Svetovi na Fruškoj gori, Tari, u Đerdapskoj klisuri i na Staroj planini, domaće životinje kao prijatelji i protivnici | Giana Sisters (Time Warp, Amiga i C64, 1987), SuperTux (slobodna, Linux, 2003) |
+| **Šumski Bane** (EN *Forest Bane*) | 2D akcioni platformer za istraživanje (metroidvanija), igra koja već postoji u [GAMES.sr.md](GAMES.sr.md) bez koraka; ovde dobija korake | Rust na `neo-game.library` | Svetovi na Fruškoj gori, Tari, u Đerdapskoj klisuri i na Staroj planini, domaće životinje kao prijatelji i protivnici | **uzori: Hollow Knight** (Team Cherry, PC, 2017) **i Hollow Knight: Silksong** (Team Cherry, PC, 2025), vlasnik, 31. decembar 2026; i Giana Sisters (Time Warp, Amiga, 1987) |
 | **Sputnik 89** (radno ime) | Pucačina na jednom ekranu u Osternostalgie izgledu: talasi neprijatelja uleću u formacijama, pojačanja i prodavnica između nivoa, kao kod uzora | Rust na `neo-game.library` | Istočnoevropski svemirski stil, ekran za start kao na Galaksiji, uskršnje jaje SPUTNIK iz koraka 417 raste u igru | **uzor: Warblade** (Edgar M. Vigdal, Amiga, 1997; PC 2002), vlasnik, 31. decembar 2026; i Chromium B.S.U. (slobodna, Linux, 2000) |
 
 Warblade Neo ostaje van dok licenca ne postoji ([GAMES.sr.md](GAMES.sr.md)). Kristal i njegov režim Dragulji (korak 801) imaju svoj plan.
@@ -57,7 +57,7 @@ Warblade Neo ostaje van dok licenca ne postoji ([GAMES.sr.md](GAMES.sr.md)). Kri
 | 927 | **Provera licenci i zasluge**: `ASSETS IMPORT` i `ASSETS CHECK` primaju samo CC0, CC-BY, CC-BY-SA, OFL i fajlove spojive sa GPL-om, čuvaju adresu izvora, autora i licencu svakog fajla, same pišu stranu *Zasluge* u igri; provera radi u CI-ju. Izvori: Kenney (CC0), OpenGameArt (filteri CC0 i CC-BY), Quaternius (CC0), Freesound (CC0), Liberated Pixel Cup (CC-BY-SA, GPL) | Debian smernice za slobodan softver (1997), REUSE (FSFE, 2017) | 0,5 č-m |
 | 928 | **Uređivač pločica i nivoa** u Neo BASIC IDE-u (pored uređivača prozora iz koraka 866): crtaj pločice, postavljaj predmete, probaj nivo jednim tasterom (F5) | Tiled (2008), AMOS TOME (1990) | 2 č-m |
 | 929 | **Dijanin trag**, zagonetka (vidi tabelu gore): 60 nivoa, dugme za savet, dečji režim bez sata | Pipe Mania (1989) | 2 č-m |
-| 930 | **Šumski Bane**, platformer: četiri sveta, glavni protivnik u svakom, kontrolne tačke, blagi režim | Giana Sisters (1987) | 3 č-m |
+| 930 | **Šumski Bane**, platformer: četiri povezana sveta za istraživanje (metroidvanija), brza borba, novi pokreti otvaraju nove puteve, glavni protivnik u svakom svetu, klupe kao kontrolne tačke, ručno crtan izgled, blagi režim | Hollow Knight (2017) i Hollow Knight: Silksong (2025), uzori | 3 č-m |
 | 931 | **Sputnik 89**, pucačina: pet etapa, oružja za skupljanje, režim za dva igrača na jednoj tastaturi, CRT izgled kao opcija | Warblade (Amiga, 1997), uzor | 2,5 č-m |
 | 932 | **Polica Neo igre** u Arkadi i **najbolji rezultati** po profilu (`ENVARC:` svakog profila; dečji profil ima svoju listu i nema rezultata preko mreže) | ekrani Hall of Fame (arkadne mašine, 1980-ih) | 0,5 č-m |
 | 933 | **Kontrole za svakoga**: svaki taster ili dugme džojpeda može da se premesti (podrazumevano nikad na Z ili Y), spori režim, palete za daltoniste, režim sa jednim dugmetom, režim bez bleskanja | Xbox Adaptive Controller (Microsoft, 2018), režim pomoći u igri Celeste (2018) | 1 č-m |
@@ -98,7 +98,7 @@ Demoi Orbite i Arene 22 već postoje kao koraci 804 i 803 (1.2, naš motor); 970
 | 961 | **Ponoćni poker** (EN *Midnight Poker*) | Karte, 18+, samo odrasli profil | | automati za video poker (1970-e) | 1,5 č-m |
 | 962 | **Blok 70** (EN *Block 70*) | Pucačina iz prvog lica u beogradskom bloku, lak raycaster režim za stare PC-jeve | 943, 945 | **uzor: HROT** (Spytihněv, PC, 2023: retro pucačina u Pragu osamdesetih), vlasnik, 31. decembar 2026; i Quake (id Software, 1996) | 6 č-m |
 | 963 | **Uskoci** (EN *Uskoks*) | Pomorska avantura, Jadran, 16. vek: prvo trgovina i plovidba | 941 | Pirates! (MicroProse, 1987) | 8 č-m |
-| 964 | **Potjera** (EN *Pursuit*) | Trka sa poterom | 944 | Chase H.Q. (Taito, 1988), Road Blasters (Atari Games, 1987) | 14 č-m |
+| 964 | **Potjera** (EN *Pursuit*) | Trka sa poterom | 944 | **uzori** (vlasnik, 31. decembar 2026): Chase H.Q. (Taito, arkada, 1988), **Chase H.Q. II: Special Criminal Investigation** (Taito, arkada, 1989), rani **Need for Speed** (EA, 3DO i PC, 1994) i **Carmageddon** (Stainless Games, PC, 1997); i Road Blasters (1987) | 14 č-m |
 | 965 | **Kolo** | Ritam igra na taktu Gramofona | | Frequency (Harmonix, 2001), StepMania (2001) | 2 č-m |
 | 966 | **Preferans i Remi** | Tradicionalne igre kartama, LAN | | KDE igre kartama (Linux, 1990-e) | 1,5 č-m |
 | 967 | **Kalemegdan** | Odbrana kulama kroz istoriju tvrđave | | Mindustry (2017), Kingdom Rush (2011) | 2,5 č-m |
@@ -221,6 +221,8 @@ Vlasnik je izabrao (24. decembar 2026, opcija A): *našu igru inspirisanu igrom 
 
 Inspirisano: Master of Magic (SimTex, izdavač MicroProse, MS-DOS, 1994); Master of Orion (SimTex, MS-DOS, 1993); Civilization (MicroProse, 1991); Heroes of Might and Magic (New World Computing, 1995); Populous (Bullfrog, Amiga, 1989); The Battle for Wesnoth (slobodna, 2005); Kali (DOS, 1995); srpsko narodno verovanje o zduhaču (folklor); srpske epske pesme (sakupio Vuk Karadžić, 1814 do 1862). **Odgovoreno** (vlasnik, 24. decembar 2026, *„Sva tri da”*): dekompilacija `ankrh/mom-matching-decomp` ostaje potpuno podalje; original u Arkadi sa korisnikovim fajlovima je korak 1374; dečji profil ima samo blagi način ([EPIC-HEROES.sr.md](EPIC-HEROES.sr.md), odeljak 8).
 
+**Uzori koje gledamo pre kodiranja** (vlasnik, 31. decembar 2026, pravilo *Verno uzoru*): Master of Magic (SimTex, MS-DOS, 1994) i njegov **rimejk** Master of Magic (MuHa Games, izdavač Slitherine, PC, 2022), i srodni **Master of Orion** (SimTex, MS-DOS, 1993; rimejk NGD Studios, PC, 2016) za ritam poteza, ekrane carstva i stablo istraživanja. Epski junaci se igraju kao oni: potezna mapa dva sveta, gradovi, istraživanje čini, junaci i taktičke bitke; naša pravila, izgled, imena i tekst.
+
 ## Tema 8: Neo odličja u svakoj igri (koraci 1385 i 1386)
 
 Sistem odličja iz [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md) (usvojen 24. decembra 2026) počinje u 1.0 sa `neo-trophy.library`, Vitrinom i Arenom 22: Prvi dan (1378 do 1382, 1388). U 1.3:
@@ -233,6 +235,8 @@ Sistem odličja iz [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md) (usvojen 24. decembr
 ## Tema 9: Zaludija, čudna zemlja: igra odluka i avantura po Domanoviću, Nušiću i Rajsu (koraci 1453 do 1464)
 
 Usvojeno 30. decembra 2026 (vlasnik je izabrao opciju **F, obe igre**). Ceo predlog, svet, poglavlja, krajevi, prava i *Inspired by*: [SATIRE-GAME-1.3-PROPOSAL.sr.md](SATIRE-GAME-1.3-PROPOSAL.sr.md). Obe igre žive u istoj izmišljenoj zemlji **Zaludiji** (EN *Futilia*); sve scene i rečenice su naše, dela se prepričavaju, ne citiraju; omaži *Mućkama*, *Letećem cirkusu Montija Pajtona* i *'Alo 'Alo!* samo našim rečima i pod prekidačem *Šale*.
+
+**Izgled** (vlasnik, 31. decembar 2026): Zaludija treba da izgleda kao **Dark Seed** (Cyberdreams, MS-DOS i Amiga, 1992) i mračne moderne avanture kao Sanitarium (DreamForge, PC, 1998), The Last Door (The Game Kitchen, PC, 2013) i Kentucky Route Zero (Cardboard Computer, PC, 2013 do 2020): mračne, nadrealne, biomehaničke kancelarije i ulice, teške senke i nelagoda kao u snu ispod satire. Naša grafika u tom raspoloženju; ništa od H. R. Gigera ni iz tih igara.
 
 | Korak | Šta | Inspired by | Oko |
 | --- | --- | --- | --- |

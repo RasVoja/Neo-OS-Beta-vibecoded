@@ -42,7 +42,7 @@ Indie-level games made in Neo itself, in **Neo BASIC** (small games and the lear
 | Game (working name) | Genre | Made in | Serbian angle | Inspired by |
 | --- | --- | --- | --- | --- |
 | **Dijana's Trail** (SR *Dijanin trag*) | Puzzle: turn tiles so the scent trail leads Dijana the basset to her bone; more dogs, bridges and one-way tiles in later levels | Neo BASIC (also the learning example) | Levels named after Belgrade streets and parks; Cyrillic and Latin hints | Pipe Mania (The Assembly Line, Amiga, 1989), Lemmings (DMA Design, Amiga, 1991) |
-| **Forest Bane** (SR *Šumski Bane*) | 2D platformer, the game already named in [GAMES.md](GAMES.md) without a step; it gets its steps here | Rust on `neo-game.library` | Worlds in Fruška Gora, Tara, the Đerdap gorge and Stara planina, with local animals as friends and foes | Giana Sisters (Time Warp, Amiga and C64, 1987), SuperTux (free, Linux, 2003) |
+| **Forest Bane** (SR *Šumski Bane*) | 2D action platformer to explore (metroidvania), the game already named in [GAMES.md](GAMES.md) without a step; it gets its steps here | Rust on `neo-game.library` | Worlds in Fruška Gora, Tara, the Đerdap gorge and Stara planina, with local animals as friends and foes | **models: Hollow Knight** (Team Cherry, PC, 2017) **and Hollow Knight: Silksong** (Team Cherry, PC, 2025), owner, 31 December 2026; also Giana Sisters (Time Warp, Amiga, 1987) |
 | **Sputnik 89** (working name) | Fixed-screen shoot 'em up in the Osternostalgie look: waves of enemies swoop in formation, power-ups and a shop between levels, as in its model | Rust on `neo-game.library` | East European space-age style, a Galaksija-style boot screen, the SPUTNIK egg of step 417 grows into the game | **model: Warblade** (Edgar M. Vigdal, Amiga, 1997; PC 2002), owner, 31 December 2026; also Chromium B.S.U. (free, Linux, 2000) |
 
 Warblade Neo stays out until its licence exists ([GAMES.md](GAMES.md)). Crystal and its Jewels mode (step 801) keep their own plan.
@@ -57,7 +57,7 @@ Warblade Neo stays out until its licence exists ([GAMES.md](GAMES.md)). Crystal 
 | 927 | **Licence check and credits**: `ASSETS IMPORT` and `ASSETS CHECK` accept only CC0, CC-BY, CC-BY-SA, OFL and GPL-compatible files, keep the source address, author and licence of every file, write the game's *Credits* page by itself; the check runs in CI. Sources: Kenney (CC0), OpenGameArt (CC0 and CC-BY filters), Quaternius (CC0), Freesound (CC0), Liberated Pixel Cup (CC-BY-SA, GPL) | the Debian free software guidelines (1997), REUSE (FSFE, 2017) | 0.5 pm |
 | 928 | **Tile and level editor** in the Neo BASIC IDE (next to the window editor of step 866): paint tiles, place objects, test the level with one key (F5) | Tiled (2008), AMOS TOME (1990) | 2 pm |
 | 929 | **Dijana's Trail**, the puzzle (see the table above): 60 levels, a hint button, a kids' mode with no timer | Pipe Mania (1989) | 2 pm |
-| 930 | **Forest Bane**, the platformer: four worlds, a boss per world, checkpoints, a gentle mode | Giana Sisters (1987) | 3 pm |
+| 930 | **Forest Bane**, the platformer: four connected worlds to explore (a metroidvania), fast combat, new moves that open new paths, a boss per world, benches as checkpoints, hand-drawn look, a gentle mode | Hollow Knight (2017) and Hollow Knight: Silksong (2025), the models | 3 pm |
 | 931 | **Sputnik 89**, the shooter: five stages, weapons to collect, a two-player mode on one keyboard, a CRT look as an option | Warblade (Amiga, 1997), the model | 2.5 pm |
 | 932 | **Neo games shelf** in Arcade and **high scores** per profile (`ENVARC:` of each profile; the kids' profile has its own list and no online scores) | Hall of Fame screens (1980s arcades) | 0.5 pm |
 | 933 | **Controls for everyone**: any key or gamepad button can be moved (never to Z or Y by default), slow mode, colour-blind palettes, one-button mode, no flashing light mode | Xbox Adaptive Controller (Microsoft, 2018), Celeste assist mode (2018) | 1 pm |
@@ -98,7 +98,7 @@ The demos of Orbit and Arena 22 already exist as steps 804 and 803 (1.2, our own
 | 961 | **Midnight Poker** (SR *Ponoćni poker*) | Cards, 18+, adult profile only | | Video poker machines (1970s) | 1.5 pm |
 | 962 | **Block 70** (SR *Blok 70*) | First-person shooter in a Belgrade block, light raycaster mode for old PCs | 943, 945 | **model: HROT** (Spytihněv, PC, 2023: a retro shooter in 1980s Prague), owner, 31 December 2026; also Quake (id Software, 1996) | 6 pm |
 | 963 | **Uskoks** (SR *Uskoci*) | Naval adventure, Adriatic, 16th century: trade and sailing first | 941 | Pirates! (MicroProse, 1987) | 8 pm |
-| 964 | **Potjera** (Pursuit) | Combat racer | 944 | Chase H.Q. (Taito, 1988), Road Blasters (Atari Games, 1987) | 14 pm |
+| 964 | **Potjera** (Pursuit) | Combat racer | 944 | **models** (owner, 31 December 2026): Chase H.Q. (Taito, arcade, 1988), **Chase H.Q. II: Special Criminal Investigation** (Taito, arcade, 1989), the early **Need for Speed** (EA, 3DO and PC, 1994) and **Carmageddon** (Stainless Games, PC, 1997); also Road Blasters (1987) | 14 pm |
 | 965 | **Kolo** | Rhythm game on Gramophone's beat | | Frequency (Harmonix, 2001), StepMania (2001) | 2 pm |
 | 966 | **Preferans and Remi** | Traditional card games, LAN | | KDE card games (Linux, 1990s) | 1.5 pm |
 | 967 | **Kalemegdan** | Tower defence through the fortress's history | | Mindustry (2017), Kingdom Rush (2011) | 2.5 pm |
@@ -221,6 +221,8 @@ The owner chose (24 December 2026, option A): *our own game inspired by Master o
 
 Inspired by: Master of Magic (SimTex, published by MicroProse, MS-DOS, 1994); Master of Orion (SimTex, MS-DOS, 1993); Civilization (MicroProse, 1991); Heroes of Might and Magic (New World Computing, 1995); Populous (Bullfrog, Amiga, 1989); The Battle for Wesnoth (free, 2005); Kali (DOS, 1995); the Serbian folk belief about the *zduhač* (folklore); the Serbian epic poems (collected by Vuk Karadžić, 1814 to 1862). **Answered** (the owner, 24 December 2026, *"All three yes"*): the decompilation `ankrh/mom-matching-decomp` stays fully out; the original in Arcade with the user's own files is step 1374; the Kids' profile has only the gentle mode ([EPIC-HEROES.md](EPIC-HEROES.md), section 8).
 
+**Models to watch before coding** (the owner, 31 December 2026, rule *Faithful to the model*): Master of Magic (SimTex, MS-DOS, 1994) and its **remake** Master of Magic (MuHa Games, published by Slitherine, PC, 2022), and the related **Master of Orion** (SimTex, MS-DOS, 1993; remake by NGD Studios, PC, 2016) for the turn rhythm, the empire screens and the research tree. Epic Heroes plays like them: a turn-based map of two worlds, cities, research of charms, heroes and tactical battles; our own rules, art, names and text.
+
 ## Theme 8: Neo awards in every game (steps 1385 and 1386)
 
 The awards system of [ACHIEVEMENTS.md](ACHIEVEMENTS.md) (adopted 24 December 2026) starts in 1.0 with `neo-trophy.library`, the Trophy cabinet and Arena 22: Day One (1378 to 1382, 1388). In 1.3:
@@ -233,6 +235,8 @@ The awards system of [ACHIEVEMENTS.md](ACHIEVEMENTS.md) (adopted 24 December 202
 ## Theme 9: Futilia, a strange country: a decision game and an adventure after Domanović, Nušić and Reiss (steps 1453 to 1464)
 
 Adopted on 30 December 2026 (the owner chose option **F, both games**). The whole proposal, world, chapters, endings, rights and *Inspired by*: [SATIRE-GAME-1.3-PROPOSAL.md](SATIRE-GAME-1.3-PROPOSAL.md). Both games live in the same made-up country, **Futilia** (SR *Zaludija*); every scene and line is ours, the works are retold, not quoted; tributes to *Only Fools and Horses*, *Monty Python's Flying Circus* and *'Allo 'Allo!* only in our own words and under the *Jokes* switch.
+
+**The look** (the owner, 31 December 2026): Futilia should look like **Dark Seed** (Cyberdreams, MS-DOS and Amiga, 1992) and dark modern adventures such as Sanitarium (DreamForge, PC, 1998), The Last Door (The Game Kitchen, PC, 2013) and Kentucky Route Zero (Cardboard Computer, PC, 2013 to 2020): dark, surreal, biomechanical offices and streets, heavy shadows and a dreamlike unease under the satire. Our own art in that mood; nothing from H. R. Giger or from those games.
 
 | Step | What | Inspired by | About |
 | --- | --- | --- | --- |
