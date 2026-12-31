@@ -33,6 +33,7 @@ pub mod boosts;
 pub mod foes;
 mod options;
 pub mod phys;
+pub mod ruin;
 mod view;
 
 pub use arms::Arms;
@@ -43,9 +44,10 @@ pub use neo_3dsound::Sfx;
 use neo_trophy::{Pair, DAY_ONE};
 pub use options::Options;
 use phys::{meet, Body, FINE, FIXED};
+use ruin::{Ruins, PROPS};
 pub use view::{draw, PenOf};
 
-pub const VERSION: &str = "0.3";
+pub const VERSION: &str = "0.5";
 
 /// The window's inside.
 pub const W: i32 = 640;
@@ -110,6 +112,14 @@ pub enum PropKind {
     Container,
     Glass,
     Boat,
+    /// Of the colonnade by the river; it carries the roof.
+    Pillar,
+    /// A barrel: it burns, and what is near with it.
+    Fuel,
+    /// The fallen roof: a cover and a ramp.
+    Rubble,
+    /// What is left of a heavy droid.
+    Wreck,
 }
 
 impl PropKind {
@@ -121,6 +131,10 @@ impl PropKind {
             PropKind::Kiosk => 4,
             PropKind::Boat => 5,
             PropKind::Container => 6,
+            PropKind::Pillar => 5,
+            PropKind::Fuel => 1,
+            PropKind::Rubble => 9,
+            PropKind::Wreck => 4,
         }
     }
     /// Its radius, how high it is, how heavy with the full physics.
@@ -132,6 +146,10 @@ impl PropKind {
             PropKind::Container => (150, 200, 90),
             PropKind::Glass => (100, 230, FIXED),
             PropKind::Boat => (170, 170, FIXED),
+            PropKind::Pillar => (40, 330, FIXED),
+            PropKind::Fuel => (55, 125, 26),
+            PropKind::Rubble => (230, 130, FIXED),
+            PropKind::Wreck => (90, 100, 70),
         }
     }
 }
@@ -155,7 +173,7 @@ pub struct Prop {
     pub tipping: i32,
 }
 
-const NO_PROP: Prop = Prop { kind: PropKind::Barrier, b: Body::ZERO, hp: 0, heading: 0, tip: 0, tipping: 0 };
+const NO_PROP: Prop = Prop { kind: PropKind::Wreck, b: Body::ZERO, hp: 0, heading: 0, tip: 0, tipping: 0 };
 
 impl Prop {
     pub fn look(&self) -> Look {
@@ -408,7 +426,16 @@ pub struct Game {
     /// The walk of the cockpit, for its sway.
     pub walked: i32,
     pub score: u32,
-    pub props: [Prop; 24],
+    pub props: [Prop; PROPS],
+    /// Step 1641: the walls, the roof, the windows; how much breaks (0
+    /// only the objects, 1 pillars and windows too, 2 the walls too), and
+    /// whether it is mended between the rounds.
+    pub ruins: Ruins,
+    pub breaks: u8,
+    pub repair: bool,
+    /// Step 1642: wrecks stay, and the robot slides in a fast turn.
+    pub wrecks: bool,
+    pub slide: bool,
     pub drones: [Drone; DRONES],
     pub bolts: [Bolt; BOLTS],
     pub debris: [Debris; DEBRIS],
@@ -493,7 +520,12 @@ impl Game {
             hurt: 0,
             walked: 0,
             score: 0,
-            props: [NO_PROP; 24],
+            props: [NO_PROP; PROPS],
+            ruins: Ruins::NONE,
+            breaks: 2,
+            repair: true,
+            wrecks: true,
+            slide: true,
             drones: [Drone::default(); DRONES],
             bolts: [Bolt::default(); BOLTS],
             debris: [Debris::default(); DEBRIS],
@@ -558,12 +590,7 @@ impl Game {
 
     /// The arena whole again, the robot as picked.
     fn new_day(&mut self) {
-        for (p, &(kind, x, y, heading)) in self.props.iter_mut().zip(LAYOUT.iter()) {
-            let (r, tall, mass) = kind.body();
-            let mass = if self.full { mass } else { FIXED };
-            let b = Body::new(x * T / 2, y * T / 2, r, tall, mass);
-            *p = Prop { kind, b, hp: kind.hp(), heading, tip: 0, tipping: 0 };
-        }
+        self.mend_arena();
         self.max_hp = self.robot.hp();
         self.hp = self.max_hp;
         self.speed = self.robot.speed();
@@ -610,6 +637,13 @@ impl Game {
         self.bolts = [Bolt::default(); BOLTS];
         self.pads = [0; PADS.len()];
         self.stats.hit_this_round = false;
+        if self.repair {
+            if self.ruins.any {
+                self.hint = Some(("Ekipa arene je sve popravila.", "The arena's crew has mended it all."));
+                self.hint_ticks = 4 * HZ as i32;
+            }
+            self.mend_arena();
+        }
         self.send(n);
         self.arms.round(n);
         let r = (n - 1) as usize;
@@ -881,7 +915,9 @@ impl Game {
                     }
                 }
                 self.move_props();
+                self.move_ruins();
                 self.touch();
+                self.sink();
                 self.move_bolts();
                 self.trial -= 1;
                 if self.trial <= 0 {
@@ -896,7 +932,9 @@ impl Game {
         self.fire(input);
         self.move_drones();
         self.move_props();
+        self.move_ruins();
         self.touch();
+        self.sink();
         self.use_pads();
         self.move_bolts();
         self.boosts_work();
@@ -1012,13 +1050,31 @@ impl Game {
         let side = i.side.clamp(-1, 1) * self.speed * part / 256 * 13 / 16;
         let go = [(c * ahead - s * side) / ONE, (s * ahead + c * side) / ONE];
         // Its weight: on the floor it takes a moment, in the air hardly any.
-        let slow = if self.me.on_floor() { 7 } else { 40 };
-        for (v, go) in self.me.v.iter_mut().zip(go) {
-            let d = go - *v;
-            *v += if d.abs() < slow { d.signum() } else { d / slow };
+        self.me.ground = self.floor_at(self.me.x(), self.me.y());
+        let floor = self.me.on_floor();
+        if self.slide && self.full && floor {
+            // Its tracks hold less to the side than ahead: a fast turn
+            // slides (step 1642).
+            let off = [go[0] - self.me.v[0], go[1] - self.me.v[1]];
+            let to = |a: i32, b: i32| (off[0] * a + off[1] * b) / ONE;
+            let (along, side) = (to(c, s), to(-s, c));
+            let soft = |d: i32, n: i32| if d.abs() < n { d.signum() } else { d / n };
+            let (along, side) = (soft(along, 8), soft(side, if i.side != 0 { 9 } else { 18 }));
+            self.me.v[0] += (c * along - s * side) / ONE;
+            self.me.v[1] += (s * along + c * side) / ONE;
+            let skids = ((self.me.v[1] * c - self.me.v[0] * s) / ONE).abs() > 170 && i.side == 0;
+            if skids && self.ticks % 22 == 0 {
+                self.sound(Sfx::Skid, self.me.x(), self.me.y());
+            }
+        } else {
+            let slow = if floor { 7 } else { 40 };
+            for (v, go) in self.me.v.iter_mut().zip(go) {
+                let d = go - *v;
+                *v += if d.abs() < slow { d.signum() } else { d / slow };
+            }
         }
         let falling = -self.me.v[2];
-        let hit = self.me.go(FIELD, 4);
+        let hit = self.me.go(self.ruins.room(&self.me, false), 4);
         if hit > 150 {
             self.sound(Sfx::Thud, self.me.x(), self.me.y());
         }
@@ -1118,12 +1174,14 @@ impl Game {
     fn move_props(&mut self) {
         for p in self.props.iter_mut().filter(|p| p.kind != PropKind::Boat) {
             if p.b.mass < FIXED && p.b.v != [0; 3] {
-                p.b.go(FIELD, 5);
+                p.b.go(self.ruins.room(&p.b, true), 5);
                 p.b.rub(13);
                 // A slide turns it.
                 p.heading += (p.b.v[0] - p.b.v[1]) / 24;
             }
-            if p.tipping > 0 {
+            if matches!(p.kind, PropKind::Fuel) {
+                // Its fuse burns there.
+            } else if p.tipping > 0 {
                 p.tip += p.tipping;
                 p.tipping += 1 + p.tip / 60;
                 if p.tip >= 1000 {
@@ -1174,20 +1232,30 @@ impl Game {
         // Everything and the objects.
         for k in 0..self.props.len() {
             let mut p = self.props[k];
-            if p.hp <= 0 || p.kind == PropKind::Boat {
+            if p.hp <= 0 || matches!(p.kind, PropKind::Boat | PropKind::Rubble) {
                 continue;
             }
             let hard = meet(&mut self.me, &mut p.b, 3).unwrap_or(0);
             if hard > 120 {
                 self.sound(Sfx::Thud, p.b.x(), p.b.y());
             }
-            for d in self.drones.iter_mut().filter(|d| d.here()) {
-                if meet(&mut d.b, &mut p.b, 6).is_some() && !matches!(d.kind, Foe::Ironclad | Foe::Tortoise) {
+            let mut thrown = None;
+            for (n, d) in self.drones.iter_mut().enumerate().filter(|(_, d)| d.here()) {
+                let Some(hard) = meet(&mut d.b, &mut p.b, 6) else { continue };
+                if !matches!(d.kind, Foe::Ironclad | Foe::Tortoise) {
                     // It goes round.
                     d.heading += 40;
                 }
+                if d.stun > 0 && hard > 230 && self.full {
+                    thrown = Some(n);
+                }
             }
             self.props[k] = p;
+            if let Some(n) = thrown {
+                // Thrown against it: both feel it.
+                self.hit_drone(n, 1);
+                self.hit_prop(k, 1);
+            }
             for j in k + 1..self.props.len() {
                 let (a, b) = self.props.split_at_mut(j);
                 if b[0].hp > 0 && (a[k].b.v != [0; 3] || b[0].b.v != [0; 3]) {
@@ -1195,9 +1263,9 @@ impl Game {
                 }
             }
         }
-        self.me.keep_in(FIELD);
+        self.me.keep_in(self.ruins.room(&self.me, false));
         for d in self.drones.iter_mut().filter(|d| d.alive) {
-            d.b.keep_in(FIELD);
+            d.b.keep_in(self.ruins.room(&d.b, d.wet()));
         }
     }
 
@@ -1307,9 +1375,27 @@ impl Game {
     /// Whether the shot `k`, now `b`, hit something, and what that does.
     fn lands(&mut self, k: usize, b: &Bolt) -> bool {
         let [x, y, z] = b.at;
-        let high = if y < 0 { LOW_WALL } else { 3 * T };
-        if z < 0 || x < 0 || x > COLS * T || y > ROWS * T || y < -5 * T || (y < 0 && y > -100 && z < high) {
+        if z < 0 {
             return true;
+        }
+        match self.wall_stops(b.at) {
+            Some(Some(wall)) => {
+                let n = match b.kind {
+                    Shot::Mine => 1 + self.level(boosts::DAMAGE),
+                    // The blast does the rest.
+                    Shot::Rocket | Shot::Homer | Shot::Trap => 0,
+                    _ => 1,
+                };
+                if n > 0 {
+                    self.hit_wall(wall, n, b.at);
+                }
+                return true;
+            }
+            Some(None) => {
+                self.hit_tower(b);
+                return true;
+            }
+            None => {}
         }
         let into = |c: &Body, more: i32| {
             z >= c.z() - more && z <= c.z() + c.tall + more && dist2(c.x() - x, c.y() - y) < (c.r + more).pow(2)
@@ -1356,7 +1442,15 @@ impl Game {
                 return true;
             }
         }
-        if let Some(p) = (0..self.props.len()).find(|&p| self.props[p].hp > 0 && into(&self.props[p].b, 0)) {
+        let meets = |p: &Prop| {
+            p.hp > 0
+                && if p.kind == PropKind::Rubble {
+                    z <= p.heap(isqrt(dist2(p.b.x() - x, p.b.y() - y) as u32) as i32)
+                } else {
+                    into(&p.b, 0)
+                }
+        };
+        if let Some(p) = self.props.iter().position(meets) {
             if self.full {
                 self.props[p].b.throw((b.v[0], b.v[1]), 700, 0);
             }
@@ -1374,6 +1468,7 @@ impl Game {
         self.smoke(at);
         self.sound(Sfx::Boom, at[0], at[1]);
         self.throw_all(at, reach, 1500, true);
+        self.shake_walls(at, T, 3);
     }
 
     /// The full physics: everything within `reach` of `at` is thrown away
@@ -1416,6 +1511,8 @@ impl Game {
             self.score += kind.score();
             self.burst(at, 7, view::foe_colour(kind));
             self.sound(kind.sounds().2, at[0], at[1]);
+            let was = self.drones[k];
+            self.leave_wreck(&was);
             self.boom(at, T * 3 / 2);
         } else {
             self.burst(at, 2, 0xE8A040);
@@ -1426,6 +1523,11 @@ impl Game {
     fn hit_prop(&mut self, k: usize, n: i32) {
         let full = self.full;
         let from = self.me;
+        if self.breaks == 0 && self.props[k].kind == PropKind::Pillar {
+            let at = self.props[k].b.at();
+            self.sound(Sfx::Thud, at[0], at[1]);
+            return;
+        }
         let p = &mut self.props[k];
         let before = p.hp;
         p.hp = (p.hp - n).max(0);
@@ -1437,15 +1539,26 @@ impl Game {
                 p.heading = heading(at[0] - from.x(), at[1] - from.y());
                 p.tipping = 4;
             }
+            if p.kind == PropKind::Pillar {
+                p.heading = heading(at[0] - from.x(), at[1] - from.y());
+            }
+            if p.kind == PropKind::Fuel {
+                // Each a moment after the one that lit it.
+                p.tipping = 9;
+            }
             self.stats.props_broken += 1;
             self.score += 10;
+            self.ruins.any = true;
             let kind = p.kind;
+            if kind == PropKind::Pillar {
+                self.pillar_cracks(k);
+            }
             self.burst(at, 8, c);
             self.sound(
                 match kind {
-                    PropKind::Barrier => Sfx::Stone,
+                    PropKind::Barrier | PropKind::Pillar | PropKind::Rubble => Sfx::Stone,
                     PropKind::Lamp => Sfx::Spark,
-                    PropKind::Kiosk | PropKind::Container => Sfx::Metal,
+                    PropKind::Kiosk | PropKind::Container | PropKind::Wreck | PropKind::Fuel => Sfx::Metal,
                     PropKind::Glass => Sfx::Glass,
                     PropKind::Boat => Sfx::Crash,
                 },

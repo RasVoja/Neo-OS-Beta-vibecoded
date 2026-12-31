@@ -24,6 +24,11 @@
 //! - `ARENA22 WEAPON [CHANGE WHEEL|NUMBERS|BOTH | ORDER NUMBER|REACH | SWAP
 //!   ON|OFF | RIGHT <name>]` (SR `ORUZJE [TOCAK|BROJEVI ...]`, step 1640):
 //!   the five weapons, how you change them and what the right button does.
+//! - `ARENA22 BREAKS [OBJECTS | SOME | ALL | REPAIR ON|OFF]` (SR `RUSENJE
+//!   [PREDMETI | DELIMICNO | SVE | POPRAVKA DA|NE]`, step 1641): what
+//!   falls down, and whether the crew mends it between the rounds.
+//! - `ARENA22 PHYSICS WRECKS | SLIDE ON|OFF` (SR `FIZIKA OLUPINE |
+//!   KLIZANJE DA|NE`, step 1642).
 //! - `ARENA22 OPTIONS` (SR `OPCIJE`): how it is set, and where in Prefs.
 //! - `ARENA22 AWARDS`: the ten awards of Day One (as `TROPHY LIST`).
 //!
@@ -152,6 +157,42 @@ fn set_option(first: &str, rest: &str) -> bool {
         show_weapons(o);
         return true;
     }
+    if any(&["breaks", "destruction", "rusenje", "rušenje"]) {
+        let on = ["on", "da"].iter().any(|n| more.eq_ignore_ascii_case(n));
+        let off = ["off", "ne"].iter().any(|n| more.eq_ignore_ascii_case(n));
+        if one(&["objects", "predmeti"]) {
+            o.breaks = 0;
+        } else if one(&["some", "delimicno", "delimično"]) {
+            o.breaks = 1;
+        } else if one(&["all", "sve"]) {
+            o.breaks = 2;
+        } else if one(&["repair", "popravka"]) && (on || off) {
+            o.repair = on;
+        } else if !rest.is_empty() {
+            usage();
+            return true;
+        }
+        if !rest.is_empty() {
+            keep(o);
+        }
+        show_breaks(o);
+        return true;
+    }
+    if any(&["physics", "fizika"]) && one(&["wrecks", "olupine", "slide", "klizanje"]) {
+        let on = ["on", "da"].iter().any(|n| more.eq_ignore_ascii_case(n));
+        if !on && !["off", "ne"].iter().any(|n| more.eq_ignore_ascii_case(n)) {
+            usage();
+            return true;
+        }
+        if one(&["wrecks", "olupine"]) {
+            o.wrecks = on;
+        } else {
+            o.slide = on;
+        }
+        keep(o);
+        show_breaks(o);
+        return true;
+    }
     let ok = if any(&["controls", "upravljanje"]) {
         one(&["both", "oba", "mouse", "mis", "miš", "keys", "tasteri"]) && o.word(w)
     } else if any(&["physics", "fizika"]) {
@@ -243,12 +284,50 @@ fn show_weapons(o: Options) {
     );
 }
 
+/// What falls down, and what the full physics does with it.
+fn show_breaks(o: Options) {
+    let t = |(sr, en): (&'static str, &'static str)| tr(sr, en);
+    let yes = |b: bool| if b { tr("da", "yes") } else { tr("ne", "no") };
+    println!(
+        "{} {}. {} {}.",
+        tr("U Areni 22 se ruši:", "What breaks in Arena 22:"),
+        t(o.breaks_name()),
+        tr("Popravka između rundi:", "Mended between the rounds:"),
+        yes(o.repair)
+    );
+    println!(
+        "{} {}, {} {}, {} {}.",
+        tr("Fizika:", "Physics:"),
+        t(o.physics_name()),
+        tr("olupine ostaju:", "wrecks stay:"),
+        yes(o.wrecks),
+        tr("proklizavanje:", "fast turns slide:"),
+        yes(o.slide)
+    );
+    if !o.full {
+        println!(
+            "{}",
+            tr(
+                "Olupine i proklizavanje rade uz punu fiziku: ARENA22 FIZIKA PUNA.",
+                "Wrecks and sliding need the full physics: ARENA22 PHYSICS FULL."
+            )
+        );
+    }
+}
+
 fn usage() {
     println!(
         "ARENA22 {}",
         tr(
             "DROIDI [MALO|OBICNO|MNOGO|ime DA|NE] | ORUZJE [MENJANJE TOCAK|BROJEVI|OBA|RED BROJ|DOMET|ZAMENA DA|NE|DESNI ime]",
             "DROIDS [FEW|USUAL|MANY|name ON|OFF] | WEAPON [CHANGE WHEEL|NUMBERS|BOTH|ORDER NUMBER|REACH|SWAP ON|OFF|RIGHT name]"
+        )
+    );
+    println!(
+        "ARENA22 {}",
+        tr(
+            "RUSENJE [PREDMETI|DELIMICNO|SVE|POPRAVKA DA|NE] | FIZIKA OLUPINE|KLIZANJE DA|NE",
+            "BREAKS [OBJECTS|SOME|ALL|REPAIR ON|OFF] | PHYSICS WRECKS|SLIDE ON|OFF"
         )
     );
     println!(

@@ -413,7 +413,7 @@ static EASIER: AtomicU64 = AtomicU64::new(1);
 /// Retro, bits 40 and 41 sound on screen (off, on, as the captions).
 static GAME_MIX: AtomicU64 = AtomicU64::new(0x200_6464_6464);
 /// How Arena 22 is played (`neo_arena22::Options::number`), for Prefs.
-static ARENA22: AtomicU64 = AtomicU64::new(0x14_0010_1010);
+static ARENA22: AtomicU64 = AtomicU64::new(0x7214_0010_1010);
 /// The window in front when the magnifier last looked (step 1503).
 static FOCUS_SEQ: AtomicU64 = AtomicU64::new(0);
 /// The pointer chosen in `ACCESS POINTER` (step 1502): 0 as the look has
@@ -4993,6 +4993,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::X(&MAct::Dos("arena22 upgrade", ("Arena 22: dvanaest nadogradnji", "Arena 22: the twelve upgrades"))),
             MAct::X(&MAct::Dos("arena22 droids", ("Arena 22: droidi", "Arena 22: the droids"))),
             MAct::X(&MAct::Dos("arena22 weapon", ("Arena 22: oružje", "Arena 22: the weapons"))),
+            MAct::X(&MAct::Dos("arena22 breaks", ("Arena 22: šta se ruši", "Arena 22: what breaks"))),
             MAct::X(&MAct::Dos("arena22 bench", ("Arena 22: proba brzine (BENCH)", "Arena 22: speed test (BENCH)"))),
             // Step 797: the games' sound.
             MAct::Dos("gamesound test", ("Proba zvuka igara (GAMESOUND)", "Game sound test (GAMESOUND)")),
@@ -6104,6 +6105,35 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             "arena22 weapon swap on",
             "arena22 weapon swap off",
         ),
+        // Steps 1641 and 1642: what breaks, and the wrecks.
+        Ctl::Drop(
+            ("Arena 22: ruši se", "Arena 22: what breaks"),
+            &[
+                ("Samo predmeti", "Only the objects"),
+                ("I stubovi i prozori", "Pillars and windows too"),
+                ("Sve, i zidovi", "Everything, walls too"),
+            ],
+            77,
+            &["arena22 breaks objects", "arena22 breaks some", "arena22 breaks all"],
+        ),
+        Ctl::Switch(
+            ("Arena 22: popravka između rundi", "Arena 22: mended between rounds"),
+            78,
+            "arena22 breaks repair on",
+            "arena22 breaks repair off",
+        ),
+        Ctl::Switch(
+            ("Arena 22: olupine ostaju (puna fizika)", "Arena 22: wrecks stay (full physics)"),
+            79,
+            "arena22 physics wrecks on",
+            "arena22 physics wrecks off",
+        ),
+        Ctl::Switch(
+            ("Arena 22: proklizavanje (puna fizika)", "Arena 22: fast turns slide (full physics)"),
+            80,
+            "arena22 physics slide on",
+            "arena22 physics slide off",
+        ),
     ],
     &[
         Ctl::Open(("Pristupačnost", "Accessibility"), "access"),
@@ -6301,6 +6331,8 @@ fn prefs_now(id: u8) -> Option<u64> {
         74 => Some(ARENA22.load(Ordering::Relaxed) >> 35 & 1),
         75 => Some(ARENA22.load(Ordering::Relaxed) >> 36 & 7),
         76 => Some(ARENA22.load(Ordering::Relaxed) >> 34 & 1),
+        77 => Some(ARENA22.load(Ordering::Relaxed) >> 40 & 3),
+        78..=80 => Some(ARENA22.load(Ordering::Relaxed) >> (44 + id - 78) & 1),
         59..=62 => Some(GAME_MIX.load(Ordering::Relaxed) >> ((id - 59) * 8) & 0xFF),
         63 => Some(GAME_MIX.load(Ordering::Relaxed) >> 32 & 1),
         64 => Some(GAME_MIX.load(Ordering::Relaxed) >> 40 & 3),
