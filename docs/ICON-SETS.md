@@ -10,7 +10,7 @@ The owner asked (26 December 2026): *"Can we make icon sets like MagicWB/NewIcon
 
 The preview above is a real drawing: the same 29 shapes, six palettes. Made by `scripts/make-icon-preview.py en <out.html>`.
 
-**Coded so far (30 December 2026):** round 82 grew the base set to 34 icons (48 grid) and gave each file kind its icon in the Drawer; round 83 gave all 33 looks a set (palette plus style), `ICONS SETS`, `ICONS SET <set>|LOOK` and Prefs › Look › Icons. Picture of the 33 sets: [look-sets-33.png](img/icon-sets/look-sets-33.png).
+**Coded so far (30 December 2026):** round 82 grew the base set to 34 icons (48 grid) and gave each file kind its icon in the Drawer; round 83 gave all 33 looks a set (palette plus style), `ICONS SETS`, `ICONS SET <set>|LOOK` and Prefs › Look › Icons. Picture of the 33 sets: [look-sets-33.png](img/icon-sets/look-sets-33.png). Round 84 added the colour editor `ICONS EDIT` and *my set*. Round 86 grew the base set to **60 icons**, gave nine looks icons of their own (Roots' record, Spectrum's cassette, the QL Microdrive, Ja volim Srbiju's woven basket…), and added `ICONS LIST`, `ICONS MIX` (a group from another set), `ICONS TAKE` (one icon from another set, T in the editor), `ICONS SIZE` (16 to 96 px on the desk) and `THEME RESET`. The grid stays 48, not 64: every shape is on it and every size is drawn from it. Still to do: the lamp that shows state (1439), pixel tuning at 16 and 24 px, editing shapes, importing a picture, `.neoicons` packs (1440).
 
 ## 1. What we have and what is missing
 

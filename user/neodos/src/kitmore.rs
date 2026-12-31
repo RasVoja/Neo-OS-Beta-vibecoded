@@ -169,6 +169,23 @@ pub fn theme(shell: &Shell, arg: &str) {
         crate::looks::theme_central(shell, rest);
         return;
     }
+    if is("edit") || is("uredi") {
+        // Step 1438: the theme editor is Theme Central for the look's
+        // colours and ICONS EDIT for its icons.
+        crate::looks::theme_central(shell, "");
+        println!(
+            "{}",
+            tr(
+                "Ikone menja ICONS EDIT (boje, T uzima ikonu iz drugog seta); THEME RESET vraća fabričko.",
+                "ICONS EDIT changes the icons (colours, T takes an icon from another set); THEME RESET goes back to factory."
+            )
+        );
+        return;
+    }
+    if is("reset") || is("vrati") {
+        crate::iconsets::theme_reset(rest);
+        return;
+    }
     if arg.is_empty() || is("show") || is("pokazi") {
         let n = theme::write(&silver(), &mut text);
         // The owner's S-162 report: with Roots on, this looked like the
