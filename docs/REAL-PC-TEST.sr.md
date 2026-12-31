@@ -605,6 +605,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ft. Lekcija kao kartica pored programa (31. decembar 2026, runda 94)
+
+Oko 5 minuta. Do sada je probano samo u virtuelnoj mašini, na malom ekranu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pomoć › Učenje › *Lekcije…* | devet lekcija, prva je Prvi koraci |
+| 2 | Izaberi Pero (Enter), pa P | otvara se Pero, a uz desnu ivicu ekrana mala kartica sa prvim korakom; ne pokriva Pero; slika, molim |
+| 3 | Klikni H1, napiši naslov, Ctrl+S, pa *Proveri* na kartici | *Odlično, urađeno*, prva crtica zelena |
+| 4 | *Dalje*, pa odmah *Proveri* | *Još nije: ne vidim to u fajlu* |
+| 5 | Zatvori Pero sa Esc, pa *Otvori* na kartici | Pero se opet otvara sa tvojim tekstom |
+| 6 | Završi lekciju, pa opet Pomoć › Učenje › *Lekcije…* | kvačica pored Pera; ostaje i posle restarta |
+| 7 | Bilo koji priručnik (F2), na kraj | red *Lekcija uz program: Pomoć › Učenje › Lekcije…* |
+
 ## 4fs. Popravke iz S-184: čuvar zamrzavanja, diskovi na stolu, meke kontrole (31. decembar 2026, update S-185)
 
 Oko 10 minuta, sa jednim USB stikom. Do sada je probano samo u virtuelnoj mašini.

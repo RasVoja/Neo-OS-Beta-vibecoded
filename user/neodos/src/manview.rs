@@ -52,26 +52,40 @@ fn lines(ch: &Chapter, cols: usize, mut f: impl FnMut(Line<'static>)) {
         for p in paras.iter() {
             let text = pick(p);
             let mut first = true;
-            let mut rest = text;
-            while !rest.is_empty() {
-                // Cut at the last space that fits, by letters, not bytes.
-                let mut cut = rest.len();
-                let mut last_space = None;
-                for (n, (i, c)) in rest.char_indices().enumerate() {
-                    if n == cols {
-                        cut = last_space.unwrap_or(i);
-                        break;
-                    }
-                    if c == ' ' {
-                        last_space = Some(i);
-                    }
-                }
-                f(Line::Text(&rest[..cut], first));
+            wrapped(text, cols, |l| {
+                f(Line::Text(l, first));
                 first = false;
-                rest = rest[cut..].trim_start();
-            }
+            });
         }
         f(Line::Gap);
+    }
+    // Step 1434: every program's manual ends with the way to its lesson.
+    if !ch.title.1.starts_with("Lesson") {
+        f(Line::Text(pick(&LESSON), true));
+    }
+}
+
+const LESSON: Pair =
+    ("Lekcija uz program: Pomoć › Učenje › Lekcije….", "A lesson beside the program: Help › Learning › Lessons….");
+
+/// Cuts `text` into lines of at most `cols` letters, at spaces.
+pub fn wrapped(text: &'static str, cols: usize, mut f: impl FnMut(&'static str)) {
+    let mut rest = text;
+    while !rest.is_empty() {
+        // Cut at the last space that fits, by letters, not bytes.
+        let mut cut = rest.len();
+        let mut last_space = None;
+        for (n, (i, c)) in rest.char_indices().enumerate() {
+            if n == cols {
+                cut = last_space.unwrap_or(i);
+                break;
+            }
+            if c == ' ' {
+                last_space = Some(i);
+            }
+        }
+        f(&rest[..cut]);
+        rest = rest[cut..].trim_start();
     }
 }
 

@@ -199,7 +199,7 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
             Some(bytes) => Ok(bytes),
             None => file(a0).map(|(_, data)| data.bytes().len() as u64),
         },
-        16 => read_input(a0, a1, a2),
+        16 => read_input(a0, a1, a2, a3 == 1),
         17 => irq_wait(a0, a1),
         30 => sched::with_current_process(|p| p.unmap(a0)).flatten().ok_or(ERR_BAD_HANDLE),
         19 => match sched::with_current_process(|p| (p.kind(a0), p.map_device(a0))) {
@@ -992,7 +992,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
     Ok(text.len() as u64)
 }
 
-fn read_input(handle: u64, buf: u64, len: u64) -> Result<u64, u64> {
+/// With `now` it does not wait: 0 when nothing was typed (step 1434).
+fn read_input(handle: u64, buf: u64, len: u64, now: bool) -> Result<u64, u64> {
     match sched::with_current_process(|p| p.kind(handle)).flatten() {
         Some(Kind::Console) => {}
         Some(_) => return Err(ERR_DENIED),
@@ -1005,7 +1006,8 @@ fn read_input(handle: u64, buf: u64, len: u64) -> Result<u64, u64> {
     // Checked above: mapped, writable and the program's own. The kernel
     // buffer keeps the program's memory out of the interrupt path.
     let mut tmp = [0u8; 256];
-    let n = crate::input::read(&mut tmp[..len.min(256) as usize]);
+    let tmp_part = &mut tmp[..len.min(256) as usize];
+    let n = if now { crate::input::take(tmp_part) } else { crate::input::read(tmp_part) };
     unsafe { core::ptr::copy_nonoverlapping(tmp.as_ptr(), buf as *mut u8, n) };
     Ok(n as u64)
 }

@@ -605,6 +605,20 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ft. A lesson as a card beside the program (31 December 2026, round 94)
+
+About 5 minutes. So far tried only in a virtual machine, on a small screen.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Help › Learning › *Lessons…* | nine lessons, First steps is the first |
+| 2 | Choose Quill (Enter), then P | Quill opens, and at the right edge of the screen a small card with the first step; it does not cover Quill; a picture, please |
+| 3 | Click H1, write a heading, Ctrl+S, then *Check* on the card | *Well done, that's it*, the first mark is green |
+| 4 | *Next*, then *Check* at once | *Not yet: I do not see it in the file* |
+| 5 | Close Quill with Esc, then *Open* on the card | Quill opens again with your text |
+| 6 | Finish the lesson, then Help › Learning › *Lessons…* again | a tick beside Quill; it stays after a restart |
+| 7 | Any manual (F2), to its end | the line *A lesson beside the program: Help › Learning › Lessons…* |
+
 ## 4fs. Fixes from S-184: the freeze finder, disks on the desk, soft controls (31 December 2026, update S-185)
 
 About 10 minutes, with one USB stick. So far tried only in a virtual machine.

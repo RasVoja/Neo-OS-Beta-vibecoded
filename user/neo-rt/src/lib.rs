@@ -344,6 +344,11 @@ pub fn read_input(console: Handle, buf: &mut [u8]) -> Result<usize, Error> {
     check(unsafe { syscall(16, console, buf.as_mut_ptr() as u64, buf.len() as u64, 0) }).map(|n| n as usize)
 }
 
+/// The same without waiting: 0 when nothing was typed.
+pub fn input_waiting(console: Handle, buf: &mut [u8]) -> Result<usize, Error> {
+    check(unsafe { syscall(16, console, buf.as_mut_ptr() as u64, buf.len() as u64, 1) }).map(|n| n as usize)
+}
+
 /// Reads the kernel's log (its boot messages and what came after), from
 /// `offset`; needs the console handle. Returns 0 at the end.
 pub fn read_log(console: Handle, buf: &mut [u8], offset: u64) -> Result<usize, Error> {
@@ -620,7 +625,8 @@ pub fn try_send(h: Handle, tag: u64, a0: u64, a1: u64) -> Result<bool, Error> {
 /// `a0` = width << 16 | height and the title's first 8 bytes packed in a
 /// second message `WINDOW_TITLE` before it. `WINDOW_DRAWN` asks for the
 /// window to be shown again after the program drew into it. A program has
-/// one window; the display knows it by the sender.
+/// one window (and one card, `WINDOW_SECOND`); the display knows it by the
+/// sender.
 pub const WINDOW_TITLE: u64 = 4;
 pub const WINDOW_OPEN: u64 = 5;
 pub const WINDOW_DRAWN: u64 = 6;
@@ -629,6 +635,10 @@ pub const WINDOW_DRAWN: u64 = 6;
 pub const WINDOW_EVENTS: u64 = 7;
 /// The program closes its window.
 pub const WINDOW_CLOSE: u64 = 8;
+/// Added to the five window tags above: the message is about the program's
+/// second window (step 1434: a lesson's card beside the program). A
+/// program has one window and at most one such card.
+pub const WINDOW_SECOND: u64 = 1 << 32;
 /// An event for a window: a click in it. `a0` is x << 16 | y inside the
 /// window's pixels, `a1` the buttons just pressed (bit 0 left, 1 right).
 pub const EVENT_CLICK: u64 = 16;

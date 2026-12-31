@@ -1162,6 +1162,22 @@ expect "^As printed: ram:n.html"
 [ "$(grep -c "headings 1, paragraphs 1, items 2, tables 0, pictures 0" "$log")" -eq 2 ] || fail "the web page has another content than its Markdown"
 expect "^<p>Prvi pasus. <strong>Podebljano</strong>, <em>iskošeno</em>, <a href=\"https://example.org\">link</a>."
 expect "Quill as printed (QUILLVIEW): off"
+# A lesson as a card 1434 (round 94): the card stands beside Quill, its
+# check sees the heading in the file, a finished lesson gets its tick.
+sock=$(mktemp -u)
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\rlearn card\\rlearn quill window\\r{sleep 2}# Naslov{sleep 1}{sendkey esc}{sleep 1}learn card check\\rlearn card next\\rlearn card check\\rlearn card close\\rlearn room window\\r{sleep 2}{sendkey esc}{sleep 1}learn card next\\rlearn card next\\rlearn card next\\rlearn\\rendcli\\r" &
+boot "neo.shell"
+extra=""
+[ "$status" -eq 33 ] || fail "lesson card: exit status $status, expected 33"
+expect "^No lesson's card is open"
+expect "^The card QUILL: step 1/4, done"
+expect "^The card QUILL: step 2/4, to do"
+expect "^The card QUILL: step 2/4, not yet"
+expect "^The card is closed."
+expect "^The card ROOM: step 3/3, the lesson is done"
+expect "^  \[x\] ROOM "
+expect "^  \[ \] QUILL "
 # CATCH 889 (round 92): a tone into the line input comes back out of the
 # WAV with its pitch, without a jump, over two files. SDL's disk driver
 # feeds the tone; where QEMU has no SDL the input is silence and only the
@@ -1251,7 +1267,7 @@ assert not loud(13), "the drum does not stop"
 wav=$(mktemp --suffix=.wav)
 sock=$(mktemp -u)
 extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0 -monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 4 "production demo\\r{sleep 2}{sendkey spc}{sleep 6}{sendkey esc}{sleep 1}endcli\\r" &
+python3 scripts/sendkeys.py "$sock" 4 "production demo\\r{sleep 2}{sendkey spc}{sleep 8}{sendkey esc}{sleep 1}endcli\\r" &
 boot "neo.shell"
 extra=""
 [ "$status" -eq 33 ] || fail "PRODUCTION DEMO: exit status $status, expected 33"

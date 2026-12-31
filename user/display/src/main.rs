@@ -9429,6 +9429,9 @@ impl Dijana {
     }
 }
 
+/// Set in the owner of a program's second window (a card).
+const CARD_OWNER: u64 = 1 << 62;
+
 /// The windows, and dragging them: which one the pointer holds and where.
 struct Desk {
     windows: [Option<Window>; MAX_WINDOWS],
@@ -10849,7 +10852,7 @@ impl Desk {
     /// from here, since it is where THAW is typed.
     fn freeze(&mut self, i: usize) -> Option<Rect> {
         let w = self.windows[i].as_mut().filter(|w| w.content.is_some())?;
-        let owner = w.content?.owner;
+        let owner = w.content?.owner & !CARD_OWNER;
         let mut buf = [0u8; 256];
         let word: &[u8] = if w.frozen { b"resume " } else { b"pause " };
         let mut n = word.len();
@@ -11092,6 +11095,8 @@ impl Desk {
             (570 - 24 * (slot as i32 - 1)).min(800 - ow - 8).max(8),
             (340 - 24 * (slot as i32 - 1)).min(600 - 41 - oh - 8).max(8),
         );
+        // Step 1434: a card stands at the right edge, beside the program.
+        let at = if owner & CARD_OWNER != 0 { ((desk_w() - ow - 16).max(8), desk_top() + 12) } else { at };
         // Step 1418: a program opens where its window was last put, if it
         // still fits on the desk.
         let at = kept_place(title)
@@ -11269,7 +11274,13 @@ fn neo_main() -> i64 {
         // gathered into one rectangle.
         let mut dirty: Option<Rect> = None;
         let mut add = |r: Rect| dirty = Some(dirty.map_or(r, |d| union(d, r)));
-        while let Ok(Some(m)) = neo_rt::try_recv(CONTROL) {
+        while let Ok(Some(mut m)) = neo_rt::try_recv(CONTROL) {
+            // Step 1434: a program's second window, a card, is kept under
+            // an owner of its own.
+            if m.tag & neo_rt::WINDOW_SECOND != 0 {
+                m.tag &= !neo_rt::WINDOW_SECOND;
+                m.sender |= CARD_OWNER;
+            }
             match m.tag {
                 QUIT if m.a0 == neo_rt::QUIT_GOOD_NIGHT && closing.is_none() => {
                     // Shutting down: a moment for her good night first.

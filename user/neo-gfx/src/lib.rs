@@ -229,7 +229,8 @@ pub struct Pen {
 
 impl Canvas {
     /// One letter of the 8x16 font at any height (step 1433, Quill's
-    /// printed page): bold is a second stroke beside the first, italics
+    /// printed page): bold is a second stroke beside the first (never
+    /// closing the gap to the next one), italics
     /// lean by a fifth, and edges are smoothed with what is under them.
     /// Returns where the next letter would go.
     pub fn glyph(&self, x: i32, y: i32, ch: char, pen: Pen, c: u32) -> i32 {
@@ -247,7 +248,7 @@ impl Canvas {
         if pen.size == 16 && !pen.italic {
             for row in 0..16 {
                 for col in 0..9 {
-                    if on(col, row) || pen.bold && on(col - 1, row) {
+                    if on(col, row) || pen.bold && on(col - 1, row) && !on(col + 1, row) {
                         self.rect(x + col, y + row, 1, 1, c);
                     }
                 }
@@ -265,7 +266,10 @@ impl Canvas {
                     let shift = if pen.italic { (16 * 64 - v) / 5 - 64 } else { 0 };
                     let u = dx * step + (sub % 4 * 2 + 1) * step / 8 - shift;
                     let (col, row) = (u.div_euclid(64), v / 64);
-                    if on(col, row) || pen.bold && on((u - 64).div_euclid(64), row) {
+                    // Bold does not close the gap to the next stroke (an m
+                    // stays an m); it takes half of it.
+                    let gap = on(col + 1, row) && u.rem_euclid(64) >= 32;
+                    if on(col, row) || pen.bold && !gap && on(col - 1, row) {
                         hits += 1;
                     }
                 }
@@ -337,6 +341,18 @@ pub struct Window {
     pub canvas: Canvas,
     display: Handle,
     events: Handle,
+    /// `WINDOW_SECOND` for a card beside the program's window, else 0.
+    second: u64,
+}
+
+/// What runs when a window has no event waiting (a lesson's card).
+static IDLE: core::sync::atomic::AtomicPtr<()> = core::sync::atomic::AtomicPtr::new(core::ptr::null_mut());
+
+/// Sets a function that gets a turn whenever a window of this program is
+/// asked for events and has none (step 1434), or none again.
+pub fn set_idle(f: Option<fn()>) {
+    let p = f.map_or(core::ptr::null_mut(), |f| f as *mut ());
+    IDLE.store(p, core::sync::atomic::Ordering::Relaxed);
 }
 
 impl Window {
@@ -346,11 +362,20 @@ impl Window {
         Window::open_sized(title, w, h, w, h)
     }
 
+    /// Opens a card: a second, small window beside the program's own.
+    pub fn open_second(title: &str, w: i32, h: i32) -> Result<Window, Error> {
+        Window::open_as(title, (w, h), (w, h), neo_rt::WINDOW_SECOND)
+    }
+
     /// Opens a window that shows `w` x `h` at first but can follow its
     /// size up to `max_w` x `max_h` (step 139): the canvas is that large,
     /// and after `Event::Resize` the program draws again and calls
     /// `drawn_at` with the size it drew.
     pub fn open_sized(title: &str, w: i32, h: i32, max_w: i32, max_h: i32) -> Result<Window, Error> {
+        Window::open_as(title, (w, h), (max_w, max_h), 0)
+    }
+
+    fn open_as(title: &str, (w, h): (i32, i32), (max_w, max_h): (i32, i32), second: u64) -> Result<Window, Error> {
         OPENED.fetch_add(1, core::sync::atomic::Ordering::Relaxed);
         let display = neo_rt::find_port("display")?;
         let (max_w, max_h) = (max_w.max(w), max_h.max(h));
@@ -363,27 +388,34 @@ impl Window {
         let n = title.len().min(8);
         t[..n].copy_from_slice(&title.as_bytes()[..n]);
         let events = neo_rt::new_port(16)?;
-        neo_rt::send(display, neo_rt::WINDOW_TITLE, u64::from_le_bytes(t), 0)?;
-        neo_rt::send_handle(display, neo_rt::WINDOW_EVENTS, 0, events)?;
+        neo_rt::send(display, neo_rt::WINDOW_TITLE | second, u64::from_le_bytes(t), 0)?;
+        neo_rt::send_handle(display, neo_rt::WINDOW_EVENTS | second, 0, events)?;
         let block = if (max_w, max_h) == (w, h) { 0 } else { (max_w as u64) << 48 | (max_h as u64) << 32 };
-        neo_rt::send_handle(display, neo_rt::WINDOW_OPEN, block | (w as u64) << 16 | h as u64, shared)?;
-        Ok(Window { canvas, display, events })
+        neo_rt::send_handle(display, neo_rt::WINDOW_OPEN | second, block | (w as u64) << 16 | h as u64, shared)?;
+        Ok(Window { canvas, display, events, second })
     }
 
     /// Asks the display service to show what was drawn.
     pub fn drawn(&self) -> Result<(), Error> {
-        neo_rt::send(self.display, neo_rt::WINDOW_DRAWN, 0, 0)
+        neo_rt::send(self.display, neo_rt::WINDOW_DRAWN | self.second, 0, 0)
     }
 
     /// Shows what was drawn, now `w` x `h` (after `Event::Resize`).
     pub fn drawn_at(&self, w: i32, h: i32) -> Result<(), Error> {
-        neo_rt::send(self.display, neo_rt::WINDOW_DRAWN, (w.max(1) as u64) << 16 | h.max(1) as u64, 0)
+        neo_rt::send(self.display, neo_rt::WINDOW_DRAWN | self.second, (w.max(1) as u64) << 16 | h.max(1) as u64, 0)
     }
 
     /// The next event, if one is waiting.
     pub fn poll(&self) -> Result<Option<Event>, Error> {
         loop {
-            let Some(m) = neo_rt::try_recv(self.events)? else { return Ok(None) };
+            let Some(m) = neo_rt::try_recv(self.events)? else {
+                let idle = IDLE.load(core::sync::atomic::Ordering::Relaxed);
+                if self.second == 0 && !idle.is_null() {
+                    // Safe: only `set_idle` stores here, and it takes a `fn()`.
+                    unsafe { core::mem::transmute::<*mut (), fn()>(idle)() };
+                }
+                return Ok(None);
+            };
             return Ok(Some(match m.tag {
                 neo_rt::EVENT_CLICK => {
                     Event::Click { x: (m.a0 >> 16) as i32, y: (m.a0 & 0xFFFF) as i32, buttons: m.a1 }
@@ -403,6 +435,6 @@ impl Window {
 
     /// Takes the window off the screen.
     pub fn close(&self) -> Result<(), Error> {
-        neo_rt::send(self.display, neo_rt::WINDOW_CLOSE, 0, 0)
+        neo_rt::send(self.display, neo_rt::WINDOW_CLOSE | self.second, 0, 0)
     }
 }

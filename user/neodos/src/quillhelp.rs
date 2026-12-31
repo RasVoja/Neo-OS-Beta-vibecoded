@@ -212,7 +212,7 @@ pub(crate) const STEPS: [Pair; 4] = [
 ];
 
 /// Is step `k` (0-based) done, looking at the practice file?
-fn done(shell: &Shell, k: usize) -> bool {
+pub(crate) fn done(shell: &Shell, k: usize) -> bool {
     let mut buf = [0u8; 4096];
     if k == 3 {
         return shell.read_all("RAM:vezba.pdf", &mut buf).is_some_and(|n| n > 0);

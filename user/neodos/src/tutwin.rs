@@ -82,32 +82,179 @@ const SOUNDS: Chapter = Chapter {
     ],
 };
 
-/// The lessons: their chapter, the line in the list and what P starts.
-const LESSONS: [(&Chapter, Pair, &str); 7] = [
-    (
-        &QUILL,
-        ("Pero: naslov, lista, istaknuta reč, link", "Quill: a heading, a list, a strong word, a link"),
-        "quill open ram:vezba.md",
-    ),
-    (&FILM, ("NeoFilm: prvi film sa naslovom i muzikom", "NeoFilm: a first film with a title and music"), "film"),
-    (
-        &GRAM,
-        ("Hi Fi Sound Box: zvuci, pesma, pauza, mesto", "Hi Fi Sound Box: sounds, a track, pause, the place"),
-        "soundbox",
-    ),
-    (&MUSIC, ("Produkcija: moj prvi čoček", "Production: my first čoček"), "production demo"),
-    (&CATCH, ("Sonic Catcher: moj prvi snimak", "Sonic Catcher: my first recording"), "catch"),
-    (
-        &ROOM,
-        ("Soba 2.5D: predmeti, sveska, nazad na sto", "The 2.5D Room: objects, a notebook, back to the desk"),
-        "room",
-    ),
-    (
-        &SOUNDS,
-        ("Zvučni font: trenutak, nota, moj zvuk", "Sound font: a moment, a note, my own sound"),
-        "soundfont edit",
-    ),
+const RADIO: Chapter = Chapter {
+    title: ("Lekcija: radio", "Lesson: the radio"),
+    sections: &[
+        (("Koraci", "Steps"), &crate::gramwin::RADIO_LESSON),
+        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI SOUNDBOX.", "LEARN SOUNDBOX.")]),
+    ],
+};
+const FIRST: Chapter = Chapter {
+    title: ("Lekcija: prvi koraci", "Lesson: first steps"),
+    sections: &[
+        (
+            ("Koraci", "Steps"),
+            &[
+                (
+                    "1/2: Dijana pokazuje sto na šest strana; Dalje ide na sledeću. Isto: Neo meni › Prvi koraci.",
+                    "1/2: Dijana shows the desk in six pages; Next goes on. The same: Neo menu › First steps.",
+                ),
+                (
+                    "2/2: Na poslednjoj strani izaberi odakle dolaziš (Windows, Mac, Linux): tri saveta za tebe.",
+                    "2/2: On the last page choose where you come from (Windows, Mac, Linux): three tips for you.",
+                ),
+            ],
+        ),
+        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("TOUR.", "TOUR.")]),
+    ],
+};
+
+/// How the card sees that a step is done (step 1434).
+#[derive(Clone, Copy, PartialEq)]
+pub enum Check {
+    /// It leaves no file: the person says so.
+    See,
+    /// Quill's own check of step n (`LEARN QUILL CHECK`).
+    Quill(usize),
+    /// A file with this ending in this folder, written during the step.
+    New(&'static str, &'static str),
+    /// A file with this ending in this folder.
+    There(&'static str, &'static str),
+}
+
+pub struct Lesson {
+    /// The word after LEARN (SR UCI), and the tick's name in ENVARC:lessons.
+    pub key: Pair,
+    pub chapter: &'static Chapter,
+    pub line: Pair,
+    /// What P and the card's *Open* start.
+    pub cmd: &'static str,
+    /// One for each step; none is `See`.
+    pub checks: &'static [Check],
+}
+
+use Check::{New, Quill, See, There};
+
+/// The lessons, in the order of the list.
+pub static LESSONS: [Lesson; 9] = [
+    Lesson {
+        key: ("PRVI", "FIRST"),
+        chapter: &FIRST,
+        line: ("Prvi koraci: sto, meni, Traka", "First steps: the desk, the menu, the Bar"),
+        cmd: "tour",
+        checks: &[],
+    },
+    Lesson {
+        key: ("PERO", "QUILL"),
+        chapter: &QUILL,
+        line: ("Pero: naslov, lista, istaknuta reč, link", "Quill: a heading, a list, a strong word, a link"),
+        cmd: "quill open ram:vezba.md",
+        checks: &[Quill(0), Quill(1), Quill(2), Quill(3)],
+    },
+    Lesson {
+        key: ("FILM", "FILM"),
+        chapter: &FILM,
+        line: ("NeoFilm: prvi film sa naslovom i muzikom", "NeoFilm: a first film with a title and music"),
+        cmd: "film",
+        checks: &[There("DH0:Videos/titles/", ".ass"), See, See, See, New("DH0:Videos/", ".mlt")],
+    },
+    Lesson {
+        key: ("SOUNDBOX", "SOUNDBOX"),
+        chapter: &GRAM,
+        line: ("Hi Fi Sound Box: zvuci, pesma, pauza, mesto", "Hi Fi Sound Box: sounds, a track, pause, the place"),
+        cmd: "soundbox",
+        checks: &[There("DH0:Music/", ".wav"), See, See, See],
+    },
+    Lesson {
+        key: ("RADIO", "RADIO"),
+        chapter: &RADIO,
+        line: ("Radio: stanica, jačina, moje stanice", "Radio: a station, the volume, my stations"),
+        cmd: "radio",
+        checks: &[],
+    },
+    Lesson {
+        key: ("PRODUKCIJA", "PRODUCTION"),
+        chapter: &MUSIC,
+        line: ("Produkcija: moj prvi čoček", "Production: my first čoček"),
+        cmd: "production demo",
+        checks: &[See, See, See, See, New("DH0:Music/", ".mid")],
+    },
+    Lesson {
+        key: ("CATCHER", "CATCHER"),
+        chapter: &CATCH,
+        line: ("Sonic Catcher: moj prvi snimak", "Sonic Catcher: my first recording"),
+        cmd: "catch",
+        checks: &[See, See, New("DH0:Music/", ".wav"), New("DH0:Music/", ".wav"), See],
+    },
+    Lesson {
+        key: ("SOBA", "ROOM"),
+        chapter: &ROOM,
+        line: ("Soba 2.5D: predmeti, sveska, nazad na sto", "The 2.5D Room: objects, a notebook, back to the desk"),
+        cmd: "room",
+        checks: &[],
+    },
+    Lesson {
+        key: ("ZVUCNIFONT", "SOUNDFONT"),
+        chapter: &SOUNDS,
+        line: ("Zvučni font: trenutak, nota, moj zvuk", "Sound font: a moment, a note, my own sound"),
+        cmd: "soundfont edit",
+        checks: &[See, See, See, New("DH0:sounds/", "font.txt")],
+    },
 ];
+
+/// The lesson of a word after LEARN, in both languages.
+pub fn find(word: &str) -> Option<usize> {
+    let other = [
+        ("neofilm", "FILM"),
+        ("gramophone", "SOUNDBOX"),
+        ("gramofon", "SOUNDBOX"),
+        ("catch", "CATCHER"),
+        ("uhvati", "CATCHER"),
+        ("tour", "FIRST"),
+    ];
+    let w = other.iter().find(|(a, _)| word.eq_ignore_ascii_case(a)).map_or(word, |(_, b)| b);
+    LESSONS.iter().position(|l| w.eq_ignore_ascii_case(l.key.0) || w.eq_ignore_ascii_case(l.key.1))
+}
+
+/// LEARN with nothing after it: the list, with the finished ones ticked.
+pub fn list() {
+    println!(
+        "{}",
+        tr(
+            "UCI <program>: lekcija; UCI <program> PROZOR: kartica pored programa; LEKCIJE: spisak u prozoru.",
+            "LEARN <program>: a lesson; LEARN <program> WINDOW: a card beside the program; LESSONS: the list in a window."
+        )
+    );
+    for l in &LESSONS {
+        let tick = if crate::lessoncard::ticked(l.key.1) { "[x]" } else { "[ ]" };
+        println!("  {} {:<11} {}", tick, tr(l.key.0, l.key.1).as_str(), tr(l.line.0, l.line.1).as_str());
+    }
+}
+
+/// Opens the card for lesson `k`; gives the program to start, for Neo DOS
+/// to run. Without a desk it says how to go on.
+pub fn with_card(k: usize) -> Option<Txt> {
+    if !crate::lessoncard::open(k) {
+        println!(
+            "{}",
+            tr(
+                "Kartica lekcije treba radni sto; bez njega: UCI <program>.",
+                "The lesson card needs the desk; without it: LEARN <program>."
+            )
+        );
+        return None;
+    }
+    println!(
+        "{}",
+        tr(
+            "Lekcija je u kartici desno; program se otvara.",
+            "The lesson is in the card on the right; the program opens."
+        )
+    );
+    let mut cmd = Txt::new();
+    cmd.push(LESSONS[k].cmd);
+    Some(cmd)
+}
 
 fn draw_list(win: &Window, sel: usize) {
     let c = &win.canvas;
@@ -115,15 +262,24 @@ fn draw_list(win: &Window, sel: usize) {
     c.rect(24, 20, W - 48, H - 40, PANEL);
     c.frame(24, 20, W - 48, H - 40, ACCENT);
     c.text(36, 30, tr("Lekcije: izaberi jednu", "Lessons: choose one").as_str(), 1, ACCENT);
-    for (k, (_, line, _)) in LESSONS.iter().enumerate() {
+    for (k, l) in LESSONS.iter().enumerate() {
         let y = 60 + k as i32 * 28;
         if k == sel {
             c.rect(32, y - 4, W - 64, 24, 0xC8DAEE);
         }
         let mut t = Txt::new();
         let _ = core::fmt::Write::write_fmt(&mut t, format_args!("{}. ", k + 1));
-        t.push(tr(line.0, line.1).as_str());
+        t.push(tr(l.line.0, l.line.1).as_str());
         c.text(40, y, t.as_str(), 1, INK);
+        if crate::lessoncard::ticked(l.key.1) {
+            // A tick for a lesson finished once.
+            for i in 0..4 {
+                c.rect(W - 64 + i, y + 7 + i, 2, 3, 0x1E7A34);
+            }
+            for i in 0..8 {
+                c.rect(W - 60 + i, y + 10 - i, 2, 3, 0x1E7A34);
+            }
+        }
     }
     c.text(
         36,
@@ -142,12 +298,16 @@ fn draw_list(win: &Window, sel: usize) {
 fn draw_lesson(win: &Window, k: usize, top: usize) -> usize {
     let c = &win.canvas;
     c.rect(0, 0, W, H, BACK);
-    let top = crate::manview::draw(c, W, H, LESSONS[k].0, top, (BACK, PANEL, ACCENT, INK, MUTED));
+    let top = crate::manview::draw(c, W, H, LESSONS[k].chapter, top, (BACK, PANEL, ACCENT, INK, MUTED));
     c.rect(36, H - 58, W - 72, 16, PANEL);
     c.text(
         36,
         H - 58,
-        tr("P: probaj u programu · Esc: nazad na listu", "P: try it in the program · Esc: back to the list").as_str(),
+        tr(
+            "P: probaj, kartica stoji pored programa · Esc: nazad na listu",
+            "P: try it, a card stands beside the program · Esc: back to the list",
+        )
+        .as_str(),
         1,
         ACCENT,
     );
@@ -159,6 +319,7 @@ fn draw_lesson(win: &Window, k: usize, top: usize) -> usize {
 /// was pressed, for Neo DOS to run.
 pub fn open() -> Option<Txt> {
     crate::drawer::close_window();
+    crate::lessoncard::close();
     let name = if crate::dos_lang() >= 2 { "Lekcije" } else { "Lessons" };
     let Ok(win) = Window::open(name, W, H) else {
         println!(
@@ -216,7 +377,7 @@ pub fn open() -> Option<Txt> {
                     open = Some(sel);
                     top = 0;
                 }
-                Event::Key(k @ b'1'..=b'4') if open.is_none() => {
+                Event::Key(k @ b'1'..=b'9') if open.is_none() => {
                     sel = (k - b'1') as usize;
                     open = Some(sel);
                     top = 0;
@@ -250,9 +411,7 @@ pub fn open() -> Option<Txt> {
         }
         if let Some(k) = start {
             let _ = win.close();
-            let mut cmd = Txt::new();
-            cmd.push(LESSONS[k].2);
-            return Some(cmd);
+            return with_card(k);
         }
         if redraw {
             match open {

@@ -773,8 +773,8 @@ fn draw_help(c: &Canvas) {
         ),
         ("Ispod: QUILL EXPORT … HTML|EPUB|PDF u Neo DOS-u.", "Underneath: QUILL EXPORT … HTML|EPUB|PDF in Neo DOS."),
         (
-            "Priručnik: F2 ili PRIRUCNIK PERO; lekcija: UCI PERO.",
-            "The manual: F2 or MANUAL QUILL; a lesson: LEARN QUILL.",
+            "Priručnik: F2 ili PRIRUCNIK PERO; lekcija: Pomoć › Lekcije.",
+            "The manual: F2 or MANUAL QUILL; lesson: Help › Lessons.",
         ),
         ("Bilo koji taster zatvara ovo.", "Any key closes this."),
     ];
