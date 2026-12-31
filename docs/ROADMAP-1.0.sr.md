@@ -2502,6 +2502,63 @@ Vlasnik (31. decembar 2026): *„Razmisli kako da omogućimo bolju integraciju o
 
 **Zbirovi (procena):** 1.0 raste za **12 č-m** (1530, 1531, 1533, 1534, 1536 do 1538, 1540, 1541, 1545), 1.1 za **14 č-m** (1532, 1535, 1539, 1542 do 1544, 1546 do 1550), a 1.2 za **1,5 č-m** (1551); ukupno **27,5 č-m**. 1.3 se ne menja. **Redosled:** prvo 1530 i 1531 (traže samo ono što je kodirano), pa 1533, 1534, 1536, 1537, ostatak 1.0 sa CD uređajem (310) i Sonic Weapon-om (332). Sledeći slobodan korak: **1552** (1511 do 1518 su čitač vesti; 1552 do 1559 ostaju slobodni za ovu temu; 1560 do 1578 drži predlog uvoza).
 
+## Neo UX danas: popravke i jasniji sto (koraci 1700 do 1713, 31. decembar 2026)
+
+Vlasnik je tražio predloge za poboljšanje izgleda i funkcionalnosti današnjeg Neo UX-a, pa je posle pregleda u QEMU-u izabrao *„Upiši sve i popravi greške“* (31. decembar 2026). Pregled, slike ekrana i greške B1 do B8 (popravljaju se bez novog koraka, pravilo BUGFIX) su u [UX-REVIEW.sr.md](UX-REVIEW.sr.md). Odluke D1-D5 po preporuci: jedan jezik na ekranu sa balončićima (S·E ostaje kao opcija), Neo DOS se na prvom startu ne otvara za običan profil, Neo meni na Traci postaje start meni sa pretragom, prvo idu 1705, 1707, 1709 i 1700. Brojevi 1692 do 1699 ostaju slobodni.
+
+| Korak | Šta | DOS / GUI / BASIC | Inspirisano (izvor, platforma, godina) | Verzija | Oko | Stanje |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1700 | **Jedan jezik na ekranu, drugi na zahtev**: podrazumevano se vidi samo jezik izabran na prvom startu (SR latinica, SR ćirilica ili EN); pokazivač na reči 0,8 s ili držanje Alt pokazuje drugi jezik u malom balončiću; *oba odjednom* (S·E) ostaje kao režim *Učim jezik* i za testere | `LANG SR\|SRCYR\|EN\|BOTH`, `LANG HINT ON\|OFF` / dugme jezika, Podešavanja › Jezik / `LANG$` | Balloon Help (Apple, System 7, 1991); Locale prefs (Commodore, AmigaOS 2.1, 1992) | 1.0 | 1 č-m | planirano |
+| 1701 | **Svaki program i Neo DOS govore izabranim jezikom**: Pero (naslov *Pero*, traka alata, statusna linija), spisak `PREFS`, poruke i greške Neo DOS-a, svaki meni; CI provera izlista svaku oznaku u `neo-ui.library` bez prevoda (uz proveru prostih reči iz 1227) | `LANG` / svaki prozor / — | locale.library katalozi (Commodore, AmigaOS 2.1, 1992); GNU gettext (GNU, Unix, 1995) | 1.0 | 2 č-m | planirano |
+| 1702 | **Jedan Neo meni**: Neo meni na Traci i padajući Neo meni imaju iste redove; onaj na Traci se otvara sa poljem za pretragu na vrhu (921), pa zakačeni i skorašnji programi sa ikonama (1233), pa sistemski redovi; *Efekti* prelaze u Prikaz i Brzi panel | `MENU` / Neo meni / `MENU$` | Apple meni (Apple, Mac OS, 1984); Start meni (Microsoft, Windows 95, 1995) | 1.0 | 1,5 č-m | planirano |
+| 1703 | **Programi po imenu i ikoni**: meni Programi ima jedan red po programu sa ikonom i *ime · posao* (1489); varijante (dopis iz šablona, otvori…) idu u meni Datoteka samog programa; tehničke reči (CSV, eSCL, PCL XL, GAMESOUND) samo pod *Stručno*; *Testiranje* samo uz `TESTER ON` | `MENU SET EXPERT`, `TESTER ON\|OFF` / meni Programi / — | fascikla Apple Menu Items (Apple, System 7, 1991); Deskbar (Be Inc., BeOS, 1998) | 1.0 | 1 č-m | planirano |
+| 1704 | **Redovi menija jasno kažu stanje**: prekidači sa kvačicom, izbori sa tačkom, sadašnja vrednost napisana kao *Izgled: Neo Silver › Promeni…*, nikad gola sledeća vrednost; ikona levo u svakom redu iz seta ikona teme (1436) | — / svaki meni / — | meniji sa kvačicom (Apple, Mac OS, 1984); MagicMenu (Martin Korndörfer, Amiga, 1993) | 1.0 | 0,75 č-m | planirano |
+| 1705 | **Programi iz menija rade sami**: meni, ikona ili rezultat pretrage pokreću program kao poseban zadatak (kao `RUN`), pa Neo DOS ostaje slobodan; korisniku se ništa ne govori o Neo DOS-u; ime u traci menija prati prozor u prvom planu (B2) | `RUN <program>` / meniji, ikone / `RUN` | AmigaDOS `RUN` (Commodore, AmigaOS 1.0, 1985) | 1.0 | 1,5 č-m | planirano |
+| 1706 | **Pametno postavljanje prozora**: nov prozor se otvara gde najmanje pokriva (prvo prazan prostor, pa mala kaskada); pločice (Sat, Kalkulator, Merač) imaju svoj sloj i ne pokrivaju se osim kad je prozor raširen; pamti se poslednje mesto i veličina svakog programa | `WINDOW PLACE SMART\|CASCADE\|CENTRE` / Podešavanja › Prozori / `WINDOW` | Smart placement (KDE, KWin, 1999); Snapshot (Commodore, Workbench 1.0, 1985) | 1.0 | 1 č-m | planirano |
+| 1707 | **Čitljiv Neo DOS**: unutrašnja margina 8 px, redovi se lome između reči, boja za naslove, greške i komande, veličine kao *12,6 KB* (`DIR BYTES` za bajtove), dug ispis staje na punom prozoru uz *-- Još (razmak) --*, tasteri otkucani tokom ispisa čekaju u redu (B5) | `DIR`, `SETENV SAVE more on\|off` / prozor Neo DOS / `PRINT` | `MORE` (Microsoft, MS-DOS 2.0, 1983); KingCON (David Larsson, Amiga, 1994) | 1.0 | 1,5 č-m | planirano |
+| 1708 | **Neo DOS za došljake**: reči iz MS-DOS-a, cmd-a i Linuksa se razumeju i jednom objasne (`CLS` → *u Neo-u je to CLEAR*; `DEL`, `RM`, `MD`, `TYPE`, `CAT`, `CD..`); predlozi stavljaju česte komande napred (B6); savet *What now?* jednom po sesiji, posle samo na zahtev | `ALIAS`, `WHATNOW ON\|OFF` / Podešavanja › Neo DOS / — | 4DOS aliasi (JP Software, MS-DOS, 1989); command-not-found (Canonical, Ubuntu, 2008) | 1.0 | 0,75 č-m | planirano |
+| 1709 | **Podešavanja sa poljem za pretragu i Pristupačnošću na vrhu**: polje za pretragu na vrhu prozora (GUI lice komande `PREFS FIND`), deseta pločica *Pristupačnost* u prvom redu (isti panel kao `ACCESS`), red *Nedavno menjano* sa poništavanjem (1202), vidljiva traka za pomeranje kad je strana duža od prozora | `PREFS FIND`, `ACCESS` / Podešavanja / `PREFS$` | pretraga u System Settings (KDE, KDE 4, 2008); fioka Prefs (Commodore, Workbench 2.0, 1990) | 1.0 | 1 č-m | planirano |
+| 1710 | **Svaki red Podešavanja: prava vrednost, pregled i Podrazumevano**: red pokazuje vrednost u upotrebi i kad nikad nije menjana (B7), malo *↺ Podrazumevano* po redu i po strani, pokazivač na izboru ga prikaže unapred (1229 za svaki red) | `PREFS`, `PREFS RESET <ime>` / Podešavanja / `PREFS RESET` | reset u `about:config` (Mozilla, Firefox, 2004); reset u GNOME Tweaks (GNOME, 2011) | 1.0 | 0,75 č-m | planirano |
+| 1711 | **Balončići svuda i datum na Traci**: svaki deo Trake i dugme trake alata dobija balončić posle 0,6 s sa imenom, prečicom i stanjem: tri lampice, *US* (tastatura, klik menja), dugmad Pera; sat pokazuje datum kad se pokazivač zadrži, a klik otvara Kalendar; isti mehanizam kao 1452 u `neo-ui.library` | `CLOCK DATE ON\|OFF` / Traka, trake alata / — | Balloon Help (Apple, System 7, 1991); tooltips (Microsoft, Windows 95, 1995) | 1.0 | 1 č-m | planirano |
+| 1712 | **Dijana zna kad da ćuti i gde da stane**: balončić nikad ne pokriva kursor, statusnu liniju ni poslednje redove prozora u prvom planu (prelazi na slobodnu stranu), nestaje posle 5 s osim kad je pokazivač na njemu, govori o tome šta korisnik može, ne o unutrašnjosti sistema; *Ne ponavljaj* po savetu | `DIJANA QUIET`, `DIJANA TIPS ON\|OFF` / Podešavanja › Pomoć / — | Office Assistant (Microsoft, Office 97, 1997, kao pouka šta ne raditi); Dogz (PF.Magic, Windows, 1995) | 1.0 | 0,5 č-m | planirano |
+| 1713 | **Tastatura stiže do svakog dela**: F10 ili samo Alt otvara traku menija, strelice idu kroz nju, podvučeno slovo skače na red; Win taster otvara Neo meni sa kursorom u pretrazi; Tab ide kroz redove Podešavanja sa okvirom fokusa (151) | `KEYS` / meniji, Podešavanja / — | pristupni tasteri menija (Microsoft, Windows 3.0, 1990); prečice desnog Amiga tastera (Commodore, 1985) | 1.0 | 1 č-m | planirano |
+| (1200) | **Dopuna koraka 1200, miran prvi start**: na prvom startu samo Dijanina dobrodošlica i obilazak; Neo DOS i Kalkulator se ne otvaraju (Neo DOS se sam otvara samo za Pro i testerski profil); obilazak je u sredini i ništa ga ne pokriva | `TOUR` / prvi start / — | (kao 1200) | 1.0 | +0,5 č-m | planirano |
+
+**Šta korisnik primeti, i šta može da promeni:**
+
+| Korak | Krajnji korisnik dobija | Prilagođavanje |
+| --- | --- | --- |
+| 1700 | upola manje reči na ekranu, meniji staju | jezik po korisniku, kašnjenje balončića, S·E režim za učenje |
+| 1701 | jedan jezik u svakom prozoru | jezik po programu (Stručno) |
+| 1702 | jedan meni za učenje; skorašnje na jedan klik | zakačeni programi, broj skorašnjih redova, pretraga da/ne |
+| 1703 | programi se nalaze po imenu, bez žargona | Stručno pokazuje tehničke redove; skrivanje grupe (`MENU HIDE`) |
+| 1704 | odmah vidi šta je uključeno i šta će se promeniti | ikone da/ne, zbijeni redovi |
+| 1705 | Neo DOS nikad „ne zamrzne“ zbog programa | stari način: `SETENV SAVE menurun dos` |
+| 1706 | novi prozori ne skrivaju druge ni pločice | Pametno, Kaskada ili Sredina; pamćenje mesta da/ne |
+| 1707 | Neo DOS čitljiv kao strana | margina, boje, *Još* da/ne, bajtovi ili KB |
+| 1708 | stare navike rade od prvog dana | sopstveni aliasi (`ALIAS`), saveti isključeni |
+| 1709 | podešavanje se nađe kucanjem; Pristupačnost na vidnom mestu | redosled pločica, skrivanje pločica (Stručno) |
+| 1710 | nema straha da se podešavanje proba | pregled da/ne |
+| 1711 | svako dugme samo sebe objašnjava | kašnjenje, balončići isključeni, format datuma |
+| 1712 | Dijana pomaže a ne smeta | saveti isključeni, tihi sati, drugi stanar |
+| 1713 | ceo sto bez miša | sopstvene prečice u Podešavanja › Tasteri |
+| (1200) | miran prvi minut | profil određuje šta se otvara na startu |
+
+**Srpski ugao:**
+
+| Korak | Srpski / jugoslovenski ugao |
+| --- | --- |
+| 1700 | SR latinica, SR ćirilica i engleski ravnopravni; režim S·E pomaže deci iz dijaspore da uče srpski, a gostima da nauče reči |
+| 1701 | *Pero*, *Tablica*, *Rokovnik* svuda; CI provera hvata i latiničnu reč zaostalu u ćiriličnom meniju |
+| 1703 | reči posla na prostom srpskom (*Pero · pisanje*, *Gramofon · muzika*), bez amerikanizama (jezičko pravilo od 11. decembra) |
+| 1707 | veličine sa decimalnim zarezom (*12,6 KB*), datumi *31. 12. 2026.* |
+| 1708 | srpska imena komandi (`OČISTI`, `SPISAK`) kao aliasi uz `CLS` i `DIR`, kao što su korisnici Galaksije kucali BASIC reči |
+| 1711 | datum kao *sreda, 31. decembar 2026.*, Kalendar sa državnim i pravoslavnim praznicima (po julijanskom kalendaru) |
+| 1712 | Dijanine rečenice prirodnim srpskim tonom, ne prevedeni engleski |
+| 1713 | podvučena slova po jeziku (SR *D*atoteka, EN *F*ile), tačna i na srpskoj ćiriličnoj tastaturi |
+
+**1.0 raste za 15,75 č-m** (1700-1713 = 15,25, dopuna 1200 = 0,5). Tabela pod *Koliko su veliki 1.1 i 1.2* ih još ne uključuje. Sledeći slobodan korak: **1714** (1692-1699 slobodni).
+
 ## Inspiracije → koraci
 
 Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori označeni sa „treba proveriti” na tematskim stranama ostaju takvi i ovde.
