@@ -419,7 +419,7 @@ pub fn keep_mic(
     slot_ctx: [u32; 3],
     speed: u32,
     found: Found,
-    ring0: ProducerRing,
+    ring0: crate::usbvideo::Ring0,
     path: &str,
     vendor: u32,
     buf: u64,
@@ -436,7 +436,7 @@ struct Kept {
     slot_ctx: [u32; 3],
     speed: u32,
     found: Found,
-    ring0: ProducerRing,
+    ring0: crate::usbvideo::Ring0,
     path: String,
     vendor: u32,
     buf: u64,
@@ -455,7 +455,7 @@ pub fn keep(
     slot_ctx: [u32; 3],
     speed: u32,
     found: Found,
-    ring0: ProducerRing,
+    ring0: crate::usbvideo::Ring0,
     path: &str,
     vendor: u32,
     buf: u64,
@@ -561,7 +561,7 @@ pub fn switch_if_asked(c: &mut Controller) {
     if let Some(p) = old {
         // Stop Endpoint, so the controller lets go of the sample pages.
         let _ = c.command(Trb { param: 0, status: 0, control: TRB_STOP_ENDPOINT << 10 | p.dci << 16 | p.slot << 24 });
-        let _ = crate::usb::control(c, &mut k.ring0, k.slot, (0x01, 11, 0, p.alt.iface as u16, 0), k.buf);
+        let _ = crate::usb::control(c, &mut k.ring0.lock(), k.slot, (0x01, 11, 0, p.alt.iface as u16, 0), k.buf);
         // Configure Endpoint with only the drop flag of the old endpoint.
         if let Some(input) = zeroed_page() {
             unsafe {
@@ -580,13 +580,13 @@ pub fn switch_if_asked(c: &mut Controller) {
         free(p);
     }
     let path = k.path.clone();
-    let mut got = start(c, &mut k.ring0, k.slot, k.slot_ctx, k.speed, &k.found, &path, k.vendor, k.buf);
+    let mut got = start(c, &mut k.ring0.lock(), k.slot, k.slot_ctx, k.speed, &k.found, &path, k.vendor, k.buf);
     if let Err(e) = got {
         // The music's rate was refused: back to the usual one, for good.
         let asked = WANT_RATE.load(Ordering::Relaxed);
         if rate_bit(asked) != 0 && REFUSED.fetch_or(rate_bit(asked), Ordering::Relaxed) & rate_bit(asked) == 0 {
             crate::kprintln!("  USB port {}: {} Hz refused: {}", path, asked, e);
-            got = start(c, &mut k.ring0, k.slot, k.slot_ctx, k.speed, &k.found, &path, k.vendor, k.buf);
+            got = start(c, &mut k.ring0.lock(), k.slot, k.slot_ctx, k.speed, &k.found, &path, k.vendor, k.buf);
         }
     }
     SWITCH.store(false, Ordering::Relaxed);
@@ -609,7 +609,7 @@ fn clock_rates(c: &mut Controller, k: &mut Kept) {
     for &clock in &k.found.clocks {
         unsafe { (k.buf as *mut u8).write_bytes(0, 256) };
         let setup = (0xA1, 2, 0x0100, (clock as u16) << 8 | k.found.ac_iface as u16, 2 + 12 * 16);
-        let Ok(n) = crate::usb::control(c, &mut k.ring0, k.slot, setup, k.buf) else { continue };
+        let Ok(n) = crate::usb::control(c, &mut k.ring0.lock(), k.slot, setup, k.buf) else { continue };
         let b = unsafe { core::slice::from_raw_parts(k.buf as *const u8, n.min(2 + 12 * 16)) };
         rates |= range_rates(b);
     }
@@ -1274,21 +1274,21 @@ fn begin_recording(c: &mut Controller, k: &mut Kept, input: Input) -> Result<u32
     let rate = if a.has_48k { RATE } else { 44_100 };
     let (slot, buf, ac) = (k.slot, k.buf, k.found.ac_iface as u16);
     let put = |v: u32| unsafe { (buf as *mut u32).write_volatile(v) };
-    crate::usb::control(c, &mut k.ring0, slot, (0x01, 11, a.alt as u16, a.iface as u16, 0), buf)?;
+    crate::usb::control(c, &mut k.ring0.lock(), slot, (0x01, 11, a.alt as u16, a.iface as u16, 0), buf)?;
     if a.uac2 {
         for n in 0..k.found.clocks.len() {
             put(rate);
             let index = (k.found.clocks[n] as u16) << 8 | ac;
-            let _ = crate::usb::control(c, &mut k.ring0, slot, (0x21, 1, 0x0100, index, 4), buf);
+            let _ = crate::usb::control(c, &mut k.ring0.lock(), slot, (0x21, 1, 0x0100, index, 4), buf);
         }
     } else {
         put(rate);
-        let _ = crate::usb::control(c, &mut k.ring0, slot, (0x22, 1, 0x0100, a.ep_in as u16, 3), buf);
+        let _ = crate::usb::control(c, &mut k.ring0.lock(), slot, (0x22, 1, 0x0100, a.ep_in as u16, 3), buf);
     }
     if let Some((unit, pin)) = input.pick {
         put(pin as u32);
         let value = if a.uac2 { 0x0100 } else { 0 };
-        let _ = crate::usb::control(c, &mut k.ring0, slot, (0x21, 1, value, (unit as u16) << 8 | ac, 1), buf);
+        let _ = crate::usb::control(c, &mut k.ring0.lock(), slot, (0x21, 1, value, (unit as u16) << 8 | ac, 1), buf);
     }
     // Unmuted, at 0 dB, as the way out is (a refusal is skipped).
     for n in 0..k.found.features.len() {
@@ -1296,7 +1296,7 @@ fn begin_recording(c: &mut Controller, k: &mut Kept, input: Input) -> Result<u32
         for ch in 0..3u16 {
             for (value, len) in [(0x0100, 1), (0x0200, 2)] {
                 put(0);
-                let _ = crate::usb::control(c, &mut k.ring0, slot, (0x21, 1, value | ch, index, len), buf);
+                let _ = crate::usb::control(c, &mut k.ring0.lock(), slot, (0x21, 1, value | ch, index, len), buf);
             }
         }
     }
@@ -1365,7 +1365,7 @@ fn end_recording(c: &mut Controller, k: &mut Kept) {
     };
     let Some(r) = old else { return };
     let _ = c.command(Trb { param: 0, status: 0, control: TRB_STOP_ENDPOINT << 10 | r.dci << 16 | r.slot << 24 });
-    let _ = crate::usb::control(c, &mut k.ring0, k.slot, (0x01, 11, 0, r.alt.iface as u16, 0), k.buf);
+    let _ = crate::usb::control(c, &mut k.ring0.lock(), k.slot, (0x01, 11, 0, r.alt.iface as u16, 0), k.buf);
     if let Some(input) = zeroed_page() {
         unsafe {
             let w = |dword: u64, v: u32| ((input + 4 * dword) as *mut u32).write_volatile(v);

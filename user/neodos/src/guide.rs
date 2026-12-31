@@ -106,6 +106,7 @@ PLAN Obeleživači iz Chrome-a i Edge-a idu u OBELEZIVACI, stari tekstovi postaj
 DO [first=yes] COMEOVER WINDOWS PRETEND USER {user}
 DO [first=no] COMEOVER WINDOWS USER {user}
 DO [first=no] KEYMAP FROM WINDOWS USER {user}
+DO [first=no] SUITCASE UNPACK
 DO [first=no] INSTEAD
 ",
     ),

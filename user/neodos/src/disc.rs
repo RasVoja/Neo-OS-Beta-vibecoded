@@ -728,7 +728,7 @@ fn read_file(f: &mut FileSrc, l: &Layout, e: &image::Entry, out: &mut [u8]) -> u
 }
 
 fn cd0_copy(shell: &Shell, src: &str, dst: &str) {
-    if src.len() < 4 || !src[..4].eq_ignore_ascii_case("cd0:") || dst.is_empty() {
+    if src.len() < 4 || !src.as_bytes()[..4].eq_ignore_ascii_case(b"cd0:") || dst.is_empty() {
         println!("COPY CD0:<{}> TO <{}>", tr("fajl", "file"), tr("mesto", "place"));
         return;
     }

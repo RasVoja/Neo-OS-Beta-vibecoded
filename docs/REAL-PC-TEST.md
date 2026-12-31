@@ -630,6 +630,23 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gd. The suitcase, a picture on the desk, the camera and old letters (31 December 2026, round 104)
+
+About 15 minutes. Tried only in a virtual machine so far, with a pretend camera and made-up Windows data; not yet on a real Windows or with a real camera. **Write down your BitLocker recovery key before testing.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Neo menu › *I'm coming from…* (or `SUITCASE`), put a USB stick in, press S | the folder `NEO-SUITCASE` with `Pack.cmd` and `pack.ps1` is on the stick |
+| 2 | On Windows double-click `Pack.cmd` on the stick; Enter (no) to both questions | the script says what it packed; if Windows shows a warning, send its exact words |
+| 3 | The stick back in Neo, `SUITCASE`, F; read the table *how it was, how it is in Neo* | the numbers match your Windows; nothing has changed yet |
+| 4 | Enter | the picture from Windows is on the desk, the mouse and the keys are as on Windows; send a picture |
+| 5 | U | everything is as it was before Enter |
+| 6 | Prefs › Look: *Hours* 12 and 24, *Picture on the desk* Whole and None; restart with a picture | it changes at once; the picture is there after the restart |
+| 7 | Switch the keyboard to Cyrillic and type `дир` in Neo DOS | it works as `dir` |
+| 8 | If you have a USB camera: Win+Shift+C, allow it, Space, then 2 and Space twice | a photo and a film in `DH0:Documents/Snaps/`; a red dot by the clock while the camera works |
+| 9 | Snaps: 3 (stop motion), a few pictures, S; then 5 (notebook) and a sheet of paper | a small film; the sheet comes out straight and white |
+| 10 | If you have an old text or subtitles with broken č and ć: `CHARSET`, read the sample, Enter | the letters are right, the old file stays as `.old` |
+
 ## 4gc. Full sound, FLAC, OGG and Opus (31 December 2026, round 103)
 
 About 10 minutes. So far tried only in the virtual machine. Copy a few songs of yours to `DH0:Music/`: one FLAC, one MP3, and an OGG or Opus if you have one.

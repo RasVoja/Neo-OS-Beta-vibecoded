@@ -515,6 +515,9 @@ pub fn play_mix(any: Handle, frames: &mut [i16]) -> Result<usize, Error> {
 /// 0 no card or 1 with the card's bits from bit 8, the card's rate, the
 /// milliseconds that wait, the frames taken.
 pub const HW_MUSIC: u64 = 60;
+/// A webcam's pictures (step 738): `list`, `start <n>`, `take`, `read <byte>`,
+/// `stop`, as words in the buffer.
+pub const HW_CAMERA: u64 = 61;
 
 /// `which` for `hardware`: a moment (step 1468, `neo-sound.library`): 16-bit
 /// mono samples at 24 kHz, one second at most, mixed into whatever plays
@@ -1210,6 +1213,11 @@ pub const SNAP: u64 = 54;
 /// a0 0 off, 1 cyan (working), 2 green (done), 3 amber (waiting for you).
 /// A click on it types `lights` into Neo DOS, which says why.
 pub const STATUS_LIGHT: u64 = 55;
+
+/// A picture for the desk (step 1563, `DESKPIC`): the handle shares its
+/// pixels, 0xRRGGBB, a0 `w << 16 | h`, plus 1 << 32 to show it whole.
+/// Without a handle the look's own background comes back.
+pub const DESK_PICTURE: u64 = 58;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.

@@ -1,0 +1,55 @@
+Windows Registry Editor Version 5.00
+
+[HKCU\Control Panel]
+
+[HKCU\Control Panel\Mouse]
+"DoubleClickSpeed"="380"
+"MouseSensitivity"="14"
+"MouseSpeed"="0"
+"SwapMouseButtons"="0"
+
+[HKCU\Control Panel\Desktop]
+"WheelScrollLines"="5"
+"WallPaper"=hex(1):43,00,3a,00,5c,00,55,00,73,00,65,00,72,00,73,00,5c,00,4a,00,6f,00,76,00,61,00,6e,00,5c,00,53,00,6c,00,69,00,6b,00,65,00,5c,00,10,01,65,00,72,00,64,00,61,00,70,00,2e,00,6a,00,70,00,67,00,00,00
+
+[HKCU\Control Panel\Keyboard]
+"KeyboardDelay"="1"
+"KeyboardSpeed"="31"
+
+[HKCU\Control Panel\International]
+"sTimeFormat"="HH:mm:ss"
+"sShortDate"="d.M.yyyy."
+
+[HKCU\Keyboard Layout]
+
+[HKCU\Keyboard Layout\Preload]
+"1"="d0010409"
+"2"="00000409"
+
+[HKCU\Keyboard Layout\Substitutes]
+"d0010409"="0000281a"
+
+[HKCU\Software]
+
+[HKCU\Software\Microsoft]
+
+[HKCU\Software\Microsoft\Windows]
+
+[HKCU\Software\Microsoft\Windows\DWM]
+"AccentColor"=dword:ffd47800
+
+[HKCU\Software\Microsoft\Windows\Shell]
+
+[HKCU\Software\Microsoft\Windows\Shell\Associations]
+
+[HKCU\Software\Microsoft\Windows\Shell\Associations\UrlAssociations]
+
+[HKCU\Software\Microsoft\Windows\Shell\Associations\UrlAssociations\https]
+
+[HKCU\Software\Microsoft\Windows\Shell\Associations\UrlAssociations\https\UserChoice]
+"ProgId"="FirefoxURL-308046B0AF4A39CB"
+
+[HKCU\Software\Microsoft\Windows\Shell\Associations\UrlAssociations\mailto]
+
+[HKCU\Software\Microsoft\Windows\Shell\Associations\UrlAssociations\mailto\UserChoice]
+"ProgId"="Thunderbird.Url.mailto"

@@ -93,16 +93,16 @@ else
     # shellcheck disable=SC2086
     (cd "$stage" && find README bin $layout -type f | sort | xargs sha256sum >SYSTEM.sha256)
     # Neo Zen (step 401): the programs go into BOOT: packed
-    # (bin/<name>.z: a 4-byte length, then raw deflate). Fortress shows
+    # (bin/<name>.z: a 4-byte length, then raw LZMA). Fortress shows
     # them under their own names and unpacks them on first use; the sums
     # above are of the unpacked files, so SYSCHECK sees no change.
     for big in $(ls "$stage/bin"); do
         python3 -I - "$stage/bin/$big" <<'PY'
-import struct, sys, zlib
+import lzma, struct, sys
 p = sys.argv[1]
 d = open(p, "rb").read()
-c = zlib.compressobj(9, zlib.DEFLATED, -15)
-open(p + ".z", "wb").write(struct.pack("<I", len(d)) + c.compress(d) + c.flush())
+how = {"id": lzma.FILTER_LZMA1, "preset": 9 | lzma.PRESET_EXTREME, "dict_size": 1 << 23, "lc": 3, "lp": 0, "pb": 2}
+open(p + ".z", "wb").write(struct.pack("<I", len(d)) + lzma.compress(d, format=lzma.FORMAT_RAW, filters=[how]))
 PY
         rm "$stage/bin/$big"
     done

@@ -210,11 +210,19 @@ name = "neo-rt"
 version = "0.0.1"
 
 [[package]]
+name = "neo-snaps"
+version = "0.1.0"
+
+[[package]]
 name = "neo-sound"
 version = "0.1.0"
 
 [[package]]
 name = "neo-studio"
+version = "0.1.0"
+
+[[package]]
+name = "neo-suitcase"
 version = "0.1.0"
 
 [[package]]
@@ -268,8 +276,10 @@ dependencies = [
  "neo-png",
  "neo-print",
  "neo-rt",
+ "neo-snaps",
  "neo-sound",
  "neo-studio",
+ "neo-suitcase",
  "neo-trophy",
  "neo-ui",
  "neo-wave",

@@ -285,7 +285,9 @@ fn go(shell: &Shell) -> Option<Txt> {
     let t = |sr: &'static str, en: &'static str| if crate::dos_lang() >= 2 { sr } else { en };
     let entries = [
         Entry::new(t("Otvori", "Open"), "Enter"),
-        Entry::new(t("Preimenuj", "Rename"), "F2").then_line(),
+        Entry::new(t("Preimenuj", "Rename"), "F2"),
+        // Step 1563: a picture goes on the desk.
+        Entry::new(t("Sliku na radni sto", "Picture onto the desk"), "P").then_line(),
         Entry::new(t("Skriveni fajlovi", "Hidden files"), "H"),
         Entry::new(t("Beleške", "Notes"), "N"),
         Entry::new(t("Kopiraj vezu", "Copy link"), "L").then_line(),
@@ -293,13 +295,14 @@ fn go(shell: &Shell) -> Option<Txt> {
         Entry::new(t("Podešavanja ovog programa", "Settings of this program"), "Win+,"),
         Entry::new(t("Nazad u Neo DOS", "Back to Neo DOS"), "Esc"),
     ];
-    let keys: [&[u8]; 7] = [b"\r", b"\x1bOQ", b"h", b"n", b"l", b"\0\x00", b"q"];
+    let keys: [&[u8]; 8] = [b"\r", b"\x1bOQ", b"p", b"h", b"n", b"l", b"\0\x00", b"q"];
     let colors = Colors { page: PAGE, ink: INK, muted: 0x707070, accent: 0x2F6FB0, line: 0xA0A0A0 };
     let mut ctx = crate::ctxrun::Ctx::new();
     let mut esc = 0u8;
     loop {
         let mut redraw = false;
         let mut open: Option<usize> = None;
+        let mut paper: Option<usize> = None;
         let mut leave = false;
         loop {
             let e = {
@@ -401,6 +404,7 @@ fn go(shell: &Shell) -> Option<Txt> {
                     redraw = true;
                 }
                 Event::Key(b'\r' | b'\n') if sel < shown => open = Some(sel),
+                Event::Key(b'p' | b'P') if sel < shown => paper = Some(sel),
                 Event::Key(b'h' | b'H') => {
                     toggle("drawerhidden", false);
                     redraw = true;
@@ -464,9 +468,9 @@ fn go(shell: &Shell) -> Option<Txt> {
             );
             return None;
         }
-        if let Some(k) = open {
+        if let Some(k) = open.or(paper) {
             let mut cmd = Txt::new();
-            cmd.push("open ");
+            cmd.push(if paper.is_some() { "deskpic " } else { "open " });
             cmd.push(VOLUMES[unsafe { VOL }].0);
             cmd.push(":");
             let name = unsafe { &(&*core::ptr::addr_of!(NAMES))[k][..NLEN[k]] };

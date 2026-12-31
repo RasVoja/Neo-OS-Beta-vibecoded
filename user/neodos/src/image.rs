@@ -139,7 +139,7 @@ pub fn command(shell: &Shell, arg: &str) {
     };
     // The image cannot come from the stick it would erase.
     for (bit, v) in [(1u8, "usb0:"), (2, "usb1:")] {
-        if vols & bit != 0 && file.len() >= 5 && file[..5].eq_ignore_ascii_case(v) {
+        if vols & bit != 0 && file.len() >= 5 && file.as_bytes()[..5].eq_ignore_ascii_case(v.as_bytes()) {
             close_after(f, ());
             println!(
                 "{}",

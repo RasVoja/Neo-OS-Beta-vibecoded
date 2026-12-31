@@ -76,6 +76,7 @@ expect "Release 0.1-dev, test build "
 # Four processors and the power registers, from the ACPI tables; all four
 # are started and share the jobs of the self-test (step 124).
 expect "SMP: 4 processors listed, 4 running (local APIC IDs 0,1,2,3)."
+expect "Self-test: webcam ok"
 expect "Self-test: HDR from the EDID ok (PQ true, HLG true, 603 nits, BT.2020 true)"
 # Steps 497 to 501: NX, global kernel pages, SMEP and UMIP where the
 # processor has them; the entries carry the right bits.
@@ -117,11 +118,11 @@ expect "fib(50) = 12586269025"
 expect "Self-test: Rust programs ok"
 expect "Program crash stopped: general protection fault\|Program crash stopped: page fault"
 expect "Grim Reaper: Guru Meditation #0000000[DE]\.[0-9A-F]\{8\}; the system carries on."
-expect "Boot image at 0x[0-9a-f]*: 42 files"
+expect "Boot image at 0x[0-9a-f]*: 44 files"
 expect "bin/hello-rust ("
-expect "Self-test: boot image ok (42 files"
+expect "Self-test: boot image ok (44 files"
 # Step 342: the system volume checked against its SHA-256 list.
-expect "^System volume: 41 files whole (SHA-256), read only."
+expect "^System volume: 43 files whole (SHA-256), read only."
 expect "runner: README says: Neo Boing Platinum OS boot image"
 expect "runner: bin/crash was stopped, as it should be"
 expect "Disk: virtio, [0-9]* sectors"
@@ -200,10 +201,10 @@ input=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo DOS 0.7. Type HELP for the commands."
 expect "Files: DIR .vol:. .pattern., TYPE <file>, MORE <file>"
-expect "  BOOT:  *42 files"
+expect "  BOOT:  *44 files"
 expect "  DH0:  *12 files"
 expect "  bin/neodos "
-expect "42 files on BOOT:"
+expect "44 files on BOOT:"
 expect "Neo Boing Platinum OS boot image"
 expect "Neo Boing Platinum OS disk DH0:"
 expect "DH0:> crash"
@@ -1989,7 +1990,7 @@ input=""
 expect "^Изглед: Ja volim Srbiju (I love Serbia) (Win+L"
 expect "^BOOT: Бре> recnik komsibut"
 expect "^комшибут: Покретање толико гласно да комшија зна да си будан."
-expect "^Фајлова на BOOT: 42"
+expect "^Фајлова на BOOT: 44"
 expect "^Look: Neo Silver"
 expect "^Bye."
 # Steps 592 and 593: the feast, the backdrop and Čika Bre, set from Neo DOS
@@ -2966,8 +2967,8 @@ expect "^Converted dh0:u.txt UTF-8 -> CP1250 (Windows Latin 2): 12 bytes, 0 sign
 expect "^dh0:w.txt: looks like CP1250"
 expect "^Čačak Šabac$"
 expect "^    : moj tekst"
-expect '^  "wallpaper" (Windows) = look'
-expect "^  Desk look: "
+expect '^  "wallpaper" (Windows) = deskpic'
+expect "^  Picture on the desk: "
 expect '^  "ease of access" (Windows 10) = accessibility'
 
 # Step 821: DreamCatcher Notes (the Inbox in Markdown on DH0:), a note
@@ -3486,8 +3487,8 @@ PY
     dd if="$sticks/two.img" of="$sticks/p1.img" bs=512 skip=2048 count=131072 status=none
     fsck.fat -n "$sticks/p1.img" >"$sticks/fsck.txt" 2>&1 || { cat "$sticks/fsck.txt"; fail "FAT32 written by Neo does not pass fsck.fat"; }
     mtype -i "$sticks/p1.img" ::/novi-fajl-sa-dugim-imenom.txt | grep -q "zdravo sa Nea" || fail "FAT32: the long name file is not there for Linux"
-    # BOOT: keeps Neo DOS packed (bin/neodos.z: a length, then raw deflate).
-    tar xf "$bootfs" -O bin/neodos.z | python3 -c 'import sys, zlib; sys.stdout.buffer.write(zlib.decompress(sys.stdin.buffer.read()[4:], -15))' >"$sticks/ref.elf"
+    # BOOT: keeps Neo DOS packed (bin/neodos.z: a length, then raw LZMA).
+    tar xf "$bootfs" -O bin/neodos.z | python3 -c 'import sys, lzma; sys.stdout.buffer.write(lzma.decompress(sys.stdin.buffer.read()[4:], lzma.FORMAT_RAW, filters=[{"id": lzma.FILTER_LZMA1, "dict_size": 1 << 23}]))' >"$sticks/ref.elf"
     mtype -i "$sticks/p1.img" ::/programi/neodos.elf >"$sticks/got.elf"
     cmp -s "$sticks/got.elf" "$sticks/ref.elf" || fail "FAT32: neodos.elf differs from the original"
     fsck.exfat -n "$sticks/ex.img" >"$sticks/fsck.txt" 2>&1 || { cat "$sticks/fsck.txt"; fail "exFAT written by Neo does not pass fsck.exfat"; }
@@ -3556,7 +3557,7 @@ PY
     expect "^NVMe namespace 2: 128 MiB, 512-byte sectors, a disk of its own, read only."
     expect "^IOSTAT BATCH: [0-9]* files of BOOT: ([0-9]* KiB), sizes in 1 call, first 512 bytes of each ([0-9]* bytes) in 1 call: 2 calls instead of [0-9]*."
     expect "^I/O batches (step 299): 2 calls carried [0-9]* requests"
-    expect "^SYSCHECK: the system is whole: 41 files on BOOT: match their SHA-256 sums."
+    expect "^SYSCHECK: the system is whole: 43 files on BOOT: match their SHA-256 sums."
     expect "^2 NUMA nodes (ACPI SRAT):"
     expect "^  Node 0: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 0 1)"
     expect "^  Node 1: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 2 3)"
@@ -3774,6 +3775,144 @@ ok = all(found.get(k, 0) >= n for k, n in (((440, 440), 3), ((660, 660), 2), ((4
 sys.exit(not ok)
 PY
 rm -f "$wav"
+
+# Steps 738, 740 and 742 (round 104): a pretend webcam (webcam-sim.py over
+# usb-redir), looked at by CAMERA TEST and by Snaps without its window; then
+# a sheet of paper that lies askew. QEMU without usb-redir skips it.
+if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-redir"'; then
+    look() { # $@ = the pictures the camera sees
+        cam=$(mktemp -u).cam
+        python3 scripts/webcam-sim.py "$cam" "$@" >/dev/null 2>&1 &
+        simpid=$!
+        for i in 1 2 3 4 5 6 7 8 9; do [ -S "$cam" ] && break; sleep 0.3; done
+        extra="-device qemu-xhci,id=xhci -chardev socket,id=cam,path=$cam -device usb-redir,chardev=cam,bus=xhci.0"
+        boot "neo.shell"
+        extra=""
+        input=""
+        kill "$simpid" 2>/dev/null || true
+        rm -f "$cam"
+    }
+    fresh_disk
+    input='camera\rcamera test\rsnaps take\rcamera allow snaps\rsnaps take proba\rsnaps film 2\rsnaps lapse 1 3\rsnaps list\rjpeg dh0:Documents/Snaps/proba.jpg\rprivacy on\rsnaps take\rendcli\r'
+    longest=60
+    look scripts/webcam/view-1.jpg scripts/webcam/view-2.jpg
+    [ "$status" -eq 33 ] || fail "Snaps: exit status $status, expected 33"
+    expect "^   320 x 240   MJPEG  30 pictures a second"
+    expect "^The camera works and is off again."
+    expect "^Snaps may not use the camera yet: CAMERA ALLOW SNAPS."
+    expect "^SNAPS: Kept: DH0:Documents/Snaps/proba.jpg"
+    expect "^SNAPS: Kept: DH0:Documents/Snaps/film-01.avi ([0-9]* pictures, [12].[0-9] s)"
+    expect "^SNAPS: Kept: DH0:Documents/Snaps/lapse-01.avi (3 pictures, 0.2 s)"
+    expect "^JPEG dh0:Documents/Snaps/proba.jpg: 320 x 240, "
+    expect "^  The whole picture reads"
+    expect "^SNAPS .*PRIVACY OFF"
+    snaps=$(mktemp -d)
+    tar -xf "$rwdisk" -C "$snaps" Documents/Snaps
+    python3 - "$snaps/Documents/Snaps" <<'PY' || fail "Snaps: the films are not as they should be"
+import struct, sys
+for name, least in (("film-01.avi", 10), ("lapse-01.avi", 3)):
+    d = open(sys.argv[1] + "/" + name, "rb").read()
+    size, frames = struct.unpack("<I", d[4:8])[0], struct.unpack("<I", d[48:52])[0]
+    idx = d.index(b"idx1", len(d) - 8 - 16 * frames - 8)
+    first = struct.unpack("<II", d[idx + 16:idx + 24])
+    print(name, len(d), frames)
+    assert d[:4] == b"RIFF" and size == len(d) - 8 and frames >= least
+    assert len(d) - idx - 8 == 16 * frames and d[220 + first[0] + 8:][:2] == b"\xff\xd8"
+PY
+    rm -r "$snaps"
+    fresh_disk
+    input='camera allow snaps\rsnaps scan list\rjpeg dh0:Documents/Snaps/list.jpg\rmanual snaps\rlearn snaps\rhelp program snaps\rendcli\r'
+    look scripts/webcam/sheet.jpg
+    longest=30
+    [ "$status" -eq 33 ] || fail "Snaps, a sheet: exit status $status, expected 33"
+    expect "^The sheet is found. Enter makes it straight and keeps it."
+    expect "^SNAPS: Kept: DH0:Documents/Snaps/list.jpg"
+    expect "^JPEG dh0:Documents/Snaps/list.jpg: 2[34][0-9] x 1[45][0-9], "
+    expect "^Snaps: the camera"
+    expect "^Lesson: my first cartoon."
+    expect "^Snaps · short help (F1)"
+fi
+
+# Step 1578 (round 104): old Serbian texts in YUSCII, DOS and Windows
+# letters are found and become UTF-8; a name in an old ZIP.
+fresh_disk
+old=$(mktemp -d)
+mkdir "$old/old"
+python3 - "$old/old" <<'PY'
+import sys, zipfile
+def put(name, data): open(sys.argv[1] + "/" + name, "wb").write(data)
+lat = "Dragi Đorđe, šta će žaba u čaši? Živela kuća, Šabac i šećer!\n"
+yu = dict(zip("ŽŠĐĆČžšđćč", "@[\\]^`{|}~"))
+put("win.txt", lat.encode("cp1250"))
+put("dos.txt", lat.encode("cp852"))
+put("cir.txt", "Љубав и његова кућа; Ђорђе и жаба.\n".encode("cp1251"))
+put("yuscii.txt", "".join(yu.get(c, c) for c in lat).encode())
+put("dvaput.txt", "šta će žaba\n".encode().decode("cp1252").encode())
+put("dobar.txt", lat.encode())
+z = zipfile.ZipFile(sys.argv[1] + "/stari.zip", "w")
+z.writestr("xkola za Yaka.txt", b"zdravo")
+z.close()
+b = open(sys.argv[1] + "/stari.zip", "rb").read()
+put("stari.zip", b.replace(b"xkola za Yaka", b"\xe6kola za \xd0aka"))
+PY
+tar --format=ustar --owner=0 --group=0 --numeric-owner -rf "$rwdisk" -C "$old" old
+truncate -s 32M "$rwdisk"
+input='zip list dh0:old/stari.zip\rcharset guess dh0:old/dos.txt\rcharset fix all dh0:old/\rtype dh0:old/yuscii.txt\rtype dh0:old/cir.txt\rtype dh0:old/dvaput.txt\rcharset fix dh0:old/dobar.txt\rdir dh0:old\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "CHARSET: exit status $status, expected 33"
+expect "^  Škola za đaka.txt "
+expect "^  9[0-9] %  CP852 (DOS Latin 2) .*Dragi Đorđe, šta će žaba"
+expect "^CHARSET: mended 5, left as they were 0"
+expect "^Dragi Đorđe, šta će žaba u čaši? Živela kuća, Šabac i šećer!"
+expect "^Љубав и његова кућа; Ђорђе и жаба."
+expect "^šta će žaba"
+expect "^CHARSET: dh0:old/dobar.txt: it is right already"
+rm -r "$old"
+
+# Steps 1560 and 1563 (round 104): the suitcase. A stick with a small
+# Windows of a pretend person gets the packing script; the habits come from
+# the suitcase on DH0: and from the registry file on the stick.
+if command -v mkfs.fat >/dev/null && command -v mcopy >/dev/null; then
+    fresh_disk
+    old=$(mktemp -d)
+    mkdir -p "$old/NEO-SUITCASE" "$old/win/Users/Jovan/AppData/Roaming/Microsoft/Windows/Themes" "$old/win/Users/Public"
+    cat > "$old/NEO-SUITCASE/suitcase.json" <<'J'
+{ "suitcase": "1", "computer": "PROBA", "wheel_flip": "1", "wheel_lines": "4", "double_click": "420",
+  "time_format": "h:mm tt", "date_format": "d.M.yyyy.", "keyboards": ["0000081a", "00000409"],
+  "accent": "B22222", "pinned": ["Word", "VLC media player", "\u010cita\u010d"], "programs": ["7-Zip"] }
+J
+    tar --format=ustar --owner=0 --group=0 --numeric-owner -rf "$rwdisk" -C "$old" NEO-SUITCASE
+    truncate -s 32M "$rwdisk"
+    cp user/neo-suitcase/test/ntuser.dat "$old/win/Users/Jovan/NTUSER.DAT"
+    cp scripts/webcam/view-1.jpg "$old/win/Users/Jovan/AppData/Roaming/Microsoft/Windows/Themes/TranscodedWallpaper"
+    stick="$old/stick.img"
+    truncate -s 40M "$stick"
+    mkfs.fat -F 32 -n WINPROBA "$stick" >/dev/null
+    mcopy -s -i "$stick" "$old/win/Users" ::/
+    input='suitcase unpack pretend\rsuitcase unpack all\rsetenv\rsuitcase undo\rsuitcase unpack only double,picture,letters from usb0\rsuitcase packer\rsetenv kbd\rdeskpic\r\320\264\320\270\321\200 dh0:deskpic/\rendcli\r'
+    extra="-drive file=$stick,format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0"
+    boot "neo.shell"
+    extra=""
+    input=""
+    [ "$status" -eq 33 ] || fail "SUITCASE: exit status $status, expected 33"
+    expect "^\[x\] The wheel's way  *the page follows -> the page follows"
+    expect "^\[x\] Pinned programs  *Word, VLC media player, Čitač -> Quill, SoundBox"
+    expect "^\[ \] Colour  *#B22222 -> the look "
+    expect "^Only a try: nothing was changed."
+    expect "^Unpacked: 6. SUITCASE UNDO"
+    expect "^Back as it was."
+    expect "^\[x\] Double click  *380 ms -> 380 ms"
+    expect "^\[x\] Desk picture  *Đerdap.jpg -> the same picture"
+    expect "^\[x\] Keyboard  *SR ћир, US -> Serbian Cyrillic"
+    expect "^On the stick: USB0:NEO-SUITCASE/"
+    expect "^The picture on the desk: fills the desk"
+    expect "^= dir dh0:deskpic/"
+    expect "^  deskpic/picture.jpg "
+    mcopy -i "$stick" ::/NEO-SUITCASE/pack.ps1 "$old/pack.ps1"
+    cmp "$old/pack.ps1" system/tools/suitcase/pack.ps1 || fail "the packing script on the stick differs"
+    rm -r "$old"
+fi
 
 # Round 6 (steps 274, 218, 215, 689, 691, 898, 899, 900, 578, 579, 263,
 # 260, 264, 265, 759, 761, 577).

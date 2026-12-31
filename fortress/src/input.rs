@@ -256,10 +256,13 @@ pub fn desk_message(code: u64, a1: u64) {
 fn desk_key(b: u8, modifiers: u64) -> bool {
     // 0x1E: the Win key tapped alone (neo-keys' NEO_TAP), the Neo menu;
     // 0x1F: the Menu key or Shift+F10 (MENU_TAP), the right-click menu.
+    // Win+Shift+C is the camera (step 740); Win+C alone stays the window's.
+    let camera = b.eq_ignore_ascii_case(&b'c') && modifiers & SHIFT != 0;
     if modifiers & NEO == 0
-        || !matches!(
-            b.to_ascii_lowercase(),
-            b'\t'
+        || !camera
+            && !matches!(
+                b.to_ascii_lowercase(),
+                b'\t'
                 | b'h'
                 | b'w'
                 | b'f'
@@ -293,7 +296,7 @@ fn desk_key(b: u8, modifiers: u64) -> bool {
                 | 0x15
                 | b'\r'
                 | b'\n'
-        )
+            )
     {
         return false;
     }
@@ -322,7 +325,13 @@ fn desk_key(b: u8, modifiers: u64) -> bool {
         Some(port) => {
             // 0x1B is a message of the desk's own (`desk_message`), so
             // Win+Esc goes as 0x16.
-            let b = if b == 0x1B { 0x16 } else { b };
+            let b = if b == 0x1B {
+                0x16
+            } else if camera {
+                b'c'
+            } else {
+                b
+            };
             port.try_send(crate::ipc::Message::new(DESK_KEY, [b as u64, 0, 0]));
             DESK_KEYS.fetch_add(1, Ordering::Relaxed);
             true

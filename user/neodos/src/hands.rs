@@ -90,7 +90,7 @@ const ROWS: [Item; N] = [
 const DOUBLE: usize = 8;
 
 /// The settings now.
-fn now() -> [u32; N] {
+pub(crate) fn now() -> [u32; N] {
     parse(crate::var_text("hands").unwrap_or(""))
 }
 
@@ -123,7 +123,7 @@ pub fn apply_env(name: &str, text: &str) {
     }
 }
 
-fn save(v: &[u32; N]) {
+pub(crate) fn save(v: &[u32; N]) {
     crate::setenv(line_of("save hands", v).as_str());
 }
 
@@ -141,7 +141,7 @@ pub fn double_ticks() -> u64 {
     now()[DOUBLE] as u64 / 10
 }
 
-fn shown(k: usize, v: u32) -> Txt {
+pub(crate) fn shown(k: usize, v: u32) -> Txt {
     let mut t = Txt::new();
     let mut put = |sr: &str, en: &str| {
         let _ = core::fmt::Write::write_fmt(&mut t, format_args!("{} {}", v, tr(sr, en).as_str()));

@@ -54,6 +54,27 @@ const CATCH: Chapter = Chapter {
         (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI CATCHER.", "LEARN CATCHER.")]),
     ],
 };
+const SNAPS: Chapter = Chapter {
+    title: ("Lekcija: moj prvi crtani", "Lesson: my first cartoon"),
+    sections: &[
+        (("Koraci", "Steps"), &crate::snapwin::LESSON),
+        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI SNAPS.", "LEARN SNAPS.")]),
+    ],
+};
+const CASE: Chapter = Chapter {
+    title: ("Lekcija: kofer sa starog računara", "Lesson: a suitcase from the old computer"),
+    sections: &[
+        (("Koraci", "Steps"), &crate::suitcase::LESSON),
+        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI KOFER.", "LEARN SUITCASE.")]),
+    ],
+};
+const OLD: Chapter = Chapter {
+    title: ("Lekcija: stari tekst opet čitljiv", "Lesson: an old text readable again"),
+    sections: &[
+        (("Koraci", "Steps"), &crate::oldtext::LESSON),
+        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI STARAPISMA.", "LEARN CHARSET.")]),
+    ],
+};
 const FILM: Chapter = Chapter {
     title: ("Lekcija: prvi film za tri minuta", "Lesson: a first film in three minutes"),
     sections: &[
@@ -137,7 +158,7 @@ pub struct Lesson {
 use Check::{New, Quill, See, There};
 
 /// The lessons, in the order of the list.
-pub static LESSONS: [Lesson; 9] = [
+pub static LESSONS: [Lesson; 12] = [
     Lesson {
         key: ("PRVI", "FIRST"),
         chapter: &FIRST,
@@ -188,6 +209,34 @@ pub static LESSONS: [Lesson; 9] = [
         checks: &[See, See, New("DH0:Music/", ".wav"), New("DH0:Music/", ".wav"), See],
     },
     Lesson {
+        key: ("SNAPS", "SNAPS"),
+        chapter: &SNAPS,
+        line: ("Snaps: moj prvi crtani", "Snaps: my first cartoon"),
+        cmd: "snaps",
+        checks: &[
+            See,
+            New("DH0:Documents/Snaps/", ".jpg"),
+            See,
+            See,
+            New("DH0:Documents/Snaps/", ".avi"),
+            New("DH0:Documents/Snaps/", ".jpg"),
+        ],
+    },
+    Lesson {
+        key: ("KOFER", "SUITCASE"),
+        chapter: &CASE,
+        line: ("Kofer: navike sa starog računara", "Suitcase: habits from the old computer"),
+        cmd: "suitcase",
+        checks: &[See, See, See, See],
+    },
+    Lesson {
+        key: ("STARAPISMA", "CHARSET"),
+        chapter: &OLD,
+        line: ("Stara pisma: tekst opet čitljiv", "Old letters: a text readable again"),
+        cmd: "charset",
+        checks: &[See, See, See],
+    },
+    Lesson {
         key: ("SOBA", "ROOM"),
         chapter: &ROOM,
         line: ("Soba 2.5D: predmeti, sveska, nazad na sto", "The 2.5D Room: objects, a notebook, back to the desk"),
@@ -211,6 +260,8 @@ pub fn find(word: &str) -> Option<usize> {
         ("gramofon", "SOUNDBOX"),
         ("catch", "CATCHER"),
         ("uhvati", "CATCHER"),
+        ("snimke", "SNAPS"),
+        ("snimci", "SNAPS"),
         ("tour", "FIRST"),
     ];
     let w = other.iter().find(|(a, _)| word.eq_ignore_ascii_case(a)).map_or(word, |(_, b)| b);
@@ -264,9 +315,9 @@ fn draw_list(win: &Window, sel: usize) {
     c.frame(24, 20, W - 48, H - 40, ACCENT);
     c.text(36, 30, tr("Lekcije: izaberi jednu", "Lessons: choose one").as_str(), 1, ACCENT);
     for (k, l) in LESSONS.iter().enumerate() {
-        let y = 60 + k as i32 * 28;
+        let y = 60 + k as i32 * ROW;
         if k == sel {
-            c.rect(32, y - 4, W - 64, 24, 0xC8DAEE);
+            c.rect(32, y - 4, W - 64, ROW - 1, 0xC8DAEE);
         }
         let mut t = Txt::new();
         let _ = core::fmt::Write::write_fmt(&mut t, format_args!("{}. ", k + 1));
@@ -327,6 +378,18 @@ const LESSON_MENU: [Row; 3] = [
     row("Nazad na listu", "Back to the list", ("Esc", "Esc"), b"\x1b"),
 ];
 
+/// One lesson's line in the list: as many as there are must fit above the
+/// last line of the window.
+const ROW: i32 = {
+    let r = (H - 100) / LESSONS.len() as i32;
+    if r < 28 {
+        r
+    } else {
+        28
+    }
+};
+const _: () = assert!(ROW >= 18);
+
 /// LESSONS (LEKCIJE): the window. Returns the program to start when P
 /// was pressed, for Neo DOS to run.
 pub fn open() -> Option<Txt> {
@@ -363,7 +426,7 @@ pub fn open() -> Option<Txt> {
                 if open.is_some() {
                     return (&LESSON_MENU, !0);
                 }
-                let k = (y - 56).div_euclid(28);
+                let k = (y - 56).div_euclid(ROW);
                 if (0..LESSONS.len() as i32).contains(&k) {
                     sel = k as usize;
                 }
@@ -411,7 +474,7 @@ pub fn open() -> Option<Txt> {
                 Event::Key(b' ') if open.is_some() => top += crate::manview::page(H),
                 Event::Key(b'p' | b'P') if open.is_some() => start = open,
                 Event::Click { x, y, .. } if open.is_none() => {
-                    let k = (y - 56).div_euclid(28);
+                    let k = (y - 56).div_euclid(ROW);
                     if (0..LESSONS.len() as i32).contains(&k) && (32..W - 32).contains(&x) {
                         if k as usize == sel {
                             open = Some(sel);

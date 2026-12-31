@@ -202,16 +202,54 @@ pub fn pixels(shell: &Shell, path: &str) -> Option<(&'static [u32], usize, usize
     Some((unsafe { core::slice::from_raw_parts(px, w * h) }, w, h))
 }
 
-fn read(shell: &Shell, path: &str, (w, h): (usize, usize)) -> Option<(*mut u32, usize, usize)> {
+fn read(shell: &Shell, path: &str, size: (usize, usize)) -> Option<(*mut u32, usize, usize)> {
     let (d, n) = file(shell, path)?;
-    let d = &d[..n];
+    let (px, w, h, handle) = shrunk(&d[..n], size, SIDE)?;
+    let _ = neo_rt::close(handle);
+    Some((px, w, h))
+}
+
+/// A picture that can be given away: its pixels and the handle that shares
+/// them; both go when it is dropped.
+pub struct Sized {
+    at: *mut u32,
+    pub w: usize,
+    pub h: usize,
+    pub handle: neo_rt::Handle,
+}
+
+impl Sized {
+    pub fn px(&self) -> &[u32] {
+        // Safe: `shrunk` mapped w * h pixels; unmapped only in `drop`.
+        unsafe { core::slice::from_raw_parts(self.at, self.w * self.h) }
+    }
+}
+
+impl Drop for Sized {
+    fn drop(&mut self) {
+        let _ = neo_rt::unmap(self.at as *const u8);
+        let _ = neo_rt::close(self.handle);
+    }
+}
+
+/// The picture in `path`, at most `side` dots wide and high.
+pub fn sized(shell: &Shell, path: &str, side: usize) -> Option<Sized> {
+    let (d, n) = file(shell, path)?;
+    let (at, w, h, handle) = shrunk(&d[..n], dims(&d[..n])?, side)?;
+    Some(Sized { at, w, h, handle })
+}
+
+fn shrunk(d: &[u8], (w, h): (usize, usize), side: usize) -> Option<(*mut u32, usize, usize, neo_rt::Handle)> {
+    let n = d.len();
     let long = w.max(h);
-    let to = if long <= SIDE { (w, h) } else { ((w * SIDE / long).max(1), (h * SIDE / long).max(1)) };
+    let to = if long <= side { (w, h) } else { ((w * side / long).max(1), (h * side / long).max(1)) };
     let pages = (to.0 * to.1 * 4).div_ceil(4096) as u64;
     let handle = neo_rt::share(pages).ok()?;
-    let px = neo_rt::map_device(handle).ok();
-    let _ = neo_rt::close(handle);
-    let px = px? as *mut u32;
+    let Ok(px) = neo_rt::map_device(handle) else {
+        let _ = neo_rt::close(handle);
+        return None;
+    };
+    let px = px as *mut u32;
     // Safe: just mapped, zeroed, long enough and page aligned.
     let out = unsafe { core::slice::from_raw_parts_mut(px, to.0 * to.1) };
     out.fill(0xE9E7E2);
@@ -237,9 +275,10 @@ fn read(shell: &Shell, path: &str, (w, h): (usize, usize)) -> Option<(*mut u32, 
     s.flush();
     if !good {
         let _ = neo_rt::unmap(px as *const u8);
+        let _ = neo_rt::close(handle);
         return None;
     }
-    Some((px, to.0, to.1))
+    Some((px, to.0, to.1, handle))
 }
 
 /// QOI (Dominic Szablewski, 2021), row by row.

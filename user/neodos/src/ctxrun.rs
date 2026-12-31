@@ -25,11 +25,23 @@ pub struct Ctx {
     page: Option<(&'static str, (i32, i32))>,
     /// The page is on the window now.
     shown: bool,
+    /// The first byte of a Cyrillic letter, while its second is awaited.
+    half: Option<u8>,
 }
 
 impl Ctx {
     pub const fn new() -> Self {
-        Ctx { at: None, hover: None, typed: [0; 8], typed_n: 0, esc: 0, rows: None, page: None, shown: false }
+        Ctx {
+            at: None,
+            hover: None,
+            typed: [0; 8],
+            typed_n: 0,
+            esc: 0,
+            rows: None,
+            page: None,
+            shown: false,
+            half: None,
+        }
     }
 
     /// A window whose F1 shows the short help of `word` (733) over it.
@@ -44,6 +56,27 @@ impl Ctx {
         if let Some((word, size)) = self.page {
             crate::progdocs::draw_over(win, size, word);
             self.shown = true;
+        }
+    }
+
+    /// As `next`, for a window whose letters are commands and never text:
+    /// a letter typed with the Cyrillic layout on counts as its Latin one.
+    pub fn next_key(&mut self, win: &Window) -> Option<Event> {
+        loop {
+            let e = self.next(win)?;
+            let Event::Key(b) = e else { return Some(e) };
+            match self.half.take() {
+                Some(a) if b & 0xC0 == 0x80 => {
+                    let two = [a, b];
+                    let c = core::str::from_utf8(&two).ok().and_then(|t| t.chars().next());
+                    match c.and_then(neo_keys::latin_key).filter(char::is_ascii) {
+                        Some(l) => return Some(Event::Key(l as u8)),
+                        None => continue,
+                    }
+                }
+                _ if (0xD0..=0xD3).contains(&b) => self.half = Some(b),
+                _ => return Some(e),
+            }
         }
     }
 

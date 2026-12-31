@@ -21,21 +21,24 @@ The written manual of Neo's desk and basic programs (step 734). Every page here 
 | 13 | NeoFilm | A small cutting room: clips in a row, a cut, a title and music, an export for Shotcut. |
 | 14 | Hi Fi Sound Box · Disc | The CD player on the desk: a spinning disc, the list of tracks, big buttons; it keeps where you stopped. |
 | 15 | Production | Makes music: four tracks of patterns, a song of up to 64 bars and a mixer; exports WAV, tracks and MIDI. |
-| 16 | Sonic Catcher | Records sound: a microphone, line in or a USB microphone, to WAV; meters, the wave and the takes. |
-| 17 | Sound fonts | A sound for each of the system's 40 moments: a font per look, or your own from the editor. |
-| 18 | The icon editor | Changes an icon set's colours and takes single icons from other sets; the desk and the Drawer change at once. |
-| 19 | Lessons | Short lessons for the programs, with a card that stands beside the program and checks the step. |
-| 20 | Colour picker | One colour picker for all of Neo: sliders, the Pirot kilim, the icons' colours, recent colours and a pipette. |
-| 21 | On-screen keyboard | Typing with only a mouse, a switch or a head pointer, in any program: US, Serbian Latin and Cyrillic, with word suggestions. |
-| 22 | Keyboard and mouse | Keys and the mouse for your hand: slow and bounce keys, the repeat, the mouse from the keypad, speed, the left hand, the double click, the wheel. |
-| 23 | Tuned for this PC | Measures nine jobs on your PC and keeps the fastest way for each; only what is at least 10 % faster stays. |
-| 24 | DreamCatcher notes | A quick note from anywhere; the notes are plain text on your disk. |
-| 25 | Today | Today's tasks and the files you worked on, in one place. |
-| 26 | Neo BASIC | The programming language built into Neo: words in Serbian and English, with Neo DOS and the programs within reach. |
-| 27 | Prefs | Every setting in one place, in groups; the search knows the words of Windows, the Mac and the Amiga too. |
-| 28 | Sheet | Small tables with formulas from .csv and .xlsx files. |
-| 29 | Arena 22 | Robots fighting, seen from the cockpit: Belgrade Waterfront 2126, three rounds, mouse and keys. |
-| 30 | Voyager | Neo's web browser. Today it shows About Voyager and keeps links; web pages come with the Linux box. |
+| 16 | Suitcase (SUITCASE) | The old computer's habits in Neo: mouse, keys, clock, desk picture, pinned programs, bookmarks. |
+| 17 | Old letters (CHARSET) | Finds texts in the old code pages (YUSCII, DOS, Windows, Mac) and makes them UTF-8. |
+| 18 | Snaps | The USB camera: a photo, a short film, stop motion, time-lapse and a notebook sheet made straight as a JPEG. |
+| 19 | Sonic Catcher | Records sound: a microphone, line in or a USB microphone, to WAV; meters, the wave and the takes. |
+| 20 | Sound fonts | A sound for each of the system's 40 moments: a font per look, or your own from the editor. |
+| 21 | The icon editor | Changes an icon set's colours and takes single icons from other sets; the desk and the Drawer change at once. |
+| 22 | Lessons | Short lessons for the programs, with a card that stands beside the program and checks the step. |
+| 23 | Colour picker | One colour picker for all of Neo: sliders, the Pirot kilim, the icons' colours, recent colours and a pipette. |
+| 24 | On-screen keyboard | Typing with only a mouse, a switch or a head pointer, in any program: US, Serbian Latin and Cyrillic, with word suggestions. |
+| 25 | Keyboard and mouse | Keys and the mouse for your hand: slow and bounce keys, the repeat, the mouse from the keypad, speed, the left hand, the double click, the wheel. |
+| 26 | Tuned for this PC | Measures nine jobs on your PC and keeps the fastest way for each; only what is at least 10 % faster stays. |
+| 27 | DreamCatcher notes | A quick note from anywhere; the notes are plain text on your disk. |
+| 28 | Today | Today's tasks and the files you worked on, in one place. |
+| 29 | Neo BASIC | The programming language built into Neo: words in Serbian and English, with Neo DOS and the programs within reach. |
+| 30 | Prefs | Every setting in one place, in groups; the search knows the words of Windows, the Mac and the Amiga too. |
+| 31 | Sheet | Small tables with formulas from .csv and .xlsx files. |
+| 32 | Arena 22 | Robots fighting, seen from the cockpit: Belgrade Waterfront 2126, three rounds, mouse and keys. |
+| 33 | Voyager | Neo's web browser. Today it shows About Voyager and keeps links; web pages come with the Linux box. |
 
 ## 1. Neo DOS
 
@@ -247,7 +250,49 @@ The first three things:
 2. Space plays, a click puts or takes a note, Tab changes the track.
 3. 1 the notes, 2 the song, 3 the mixer; S saves, E exports.
 
-## 16. Sonic Catcher
+## 16. Suitcase (SUITCASE)
+
+The old computer's habits in Neo: mouse, keys, clock, desk picture, pinned programs, bookmarks.
+
+- **Based on:** Neo's own code, neo-suitcase.library; modelled on Windows Easy Transfer (Microsoft, 2007) and Migration Assistant (Apple, 2003).
+- **Keys:** Arrows, Space, Enter, A, U, O, F, S, the mouse, right click; F1 help; SUITCASE UNPACK PRETEND, ALL, ONLY; DESKPIC <file>.
+- **Found by:** F1, `HELP SUITCASE`
+
+The first three things:
+
+1. S puts the script on a stick; on the old Windows double-click Pack.cmd.
+2. F finds the suitcase; Space chooses what you want.
+3. Enter starts, U puts it back.
+
+## 17. Old letters (CHARSET)
+
+Finds texts in the old code pages (YUSCII, DOS, Windows, Mac) and makes them UTF-8.
+
+- **Based on:** Neo's own code, neo-locale.library; modelled on uchardet (freedesktop.org, 2015) and CharsetConvert (MorphOS).
+- **Keys:** Arrows, Enter, A, K, F, the mouse, right click; F1 help; CHARSET GUESS, FIX … AS, FIX ALL, LIST; CHARSETCONVERT.
+- **Found by:** F1, `HELP CHARSET`
+
+The first three things:
+
+1. CHARSET opens the window with the list of old texts.
+2. Read the sample: if č, ć, š and ž are right, Enter.
+3. The old file stays beside the new one, as .old.
+
+## 18. Snaps
+
+The USB camera: a photo, a short film, stop motion, time-lapse and a notebook sheet made straight as a JPEG.
+
+- **Based on:** Neo's own code, neo-snaps.library; modelled on Photo Booth (Apple, 2005) and Cheese (GNOME, 2007).
+- **Keys:** 1-5, Space, T M O Q, G U P S N R A, E, W F Tab Enter, arrows, V X C, the mouse; F1 help, F2 manual; SNAPS TAKE, FILM, LAPSE, SCAN, LIST; LEARN SNAPS.
+- **Found by:** F1, `HELP SNAPS`
+
+The first three things:
+
+1. SNAPS (Win+Shift+C) opens the window; allow the camera with Y.
+2. 1 to 5 choose what you do, Space is the shutter.
+3. All is in DH0:Documents/Snaps/ and goes nowhere else.
+
+## 19. Sonic Catcher
 
 Records sound: a microphone, line in or a USB microphone, to WAV; meters, the wave and the takes.
 
@@ -261,7 +306,7 @@ The first three things:
 2. R starts and ends a take, Space plays it.
 3. L makes a louder copy, E opens the take in Wave.
 
-## 17. Sound fonts
+## 20. Sound fonts
 
 A sound for each of the system's 40 moments: a font per look, or your own from the editor.
 
@@ -275,7 +320,7 @@ The first three things:
 2. SOUNDFONT EDIT opens the window with all the moments.
 3. S keeps your font in SOUNDS: and turns it on.
 
-## 18. The icon editor
+## 21. The icon editor
 
 Changes an icon set's colours and takes single icons from other sets; the desk and the Drawer change at once.
 
@@ -289,7 +334,7 @@ The first three things:
 2. C opens the colour picker with a pipette.
 3. S keeps it as your set; F brings the factory colours back.
 
-## 19. Lessons
+## 22. Lessons
 
 Short lessons for the programs, with a card that stands beside the program and checks the step.
 
@@ -303,7 +348,7 @@ The first three things:
 2. P tries it in the program itself.
 3. On the card: Check, then Next.
 
-## 20. Colour picker
+## 23. Colour picker
 
 One colour picker for all of Neo: sliders, the Pirot kilim, the icons' colours, recent colours and a pipette.
 
@@ -317,7 +362,7 @@ The first three things:
 2. P, then a click anywhere on the desk: takes that colour.
 3. Enter takes the colour; its code is in the clipboard, Ctrl+V types it.
 
-## 21. On-screen keyboard
+## 24. On-screen keyboard
 
 Typing with only a mouse, a switch or a head pointer, in any program: US, Serbian Latin and Cyrillic, with word suggestions.
 
@@ -331,7 +376,7 @@ The first three things:
 2. Click a few letters, then a suggested word above them.
 3. Without clicking: Prefs › Access › Resting on a key types it.
 
-## 22. Keyboard and mouse
+## 25. Keyboard and mouse
 
 Keys and the mouse for your hand: slow and bounce keys, the repeat, the mouse from the keypad, speed, the left hand, the double click, the wheel.
 
@@ -345,7 +390,7 @@ The first three things:
 2. Try it at once below: type, then double click.
 3. F8 puts everything back as it came.
 
-## 23. Tuned for this PC
+## 26. Tuned for this PC
 
 Measures nine jobs on your PC and keeps the fastest way for each; only what is at least 10 % faster stays.
 
@@ -359,7 +404,7 @@ The first three things:
 2. Use: keeps the fastest ways for this PC.
 3. Go back: the plain way everywhere.
 
-## 24. DreamCatcher notes
+## 27. DreamCatcher notes
 
 A quick note from anywhere; the notes are plain text on your disk.
 
@@ -373,7 +418,7 @@ The first three things:
 2. NOTE without words shows the notes.
 3. ASSIST NOTES ADD puts the ones with a date into Today.
 
-## 25. Today
+## 28. Today
 
 Today's tasks and the files you worked on, in one place.
 
@@ -387,7 +432,7 @@ The first three things:
 2. TODAY ADD hand in the report by Friday
 3. TODAY DONE 1 takes the first task off.
 
-## 26. Neo BASIC
+## 29. Neo BASIC
 
 The programming language built into Neo: words in Serbian and English, with Neo DOS and the programs within reach.
 
@@ -401,7 +446,7 @@ The first three things:
 2. BASIC <file.bas> runs a program.
 3. After an error type HELP: it explains it.
 
-## 27. Prefs
+## 30. Prefs
 
 Every setting in one place, in groups; the search knows the words of Windows, the Mac and the Amiga too.
 
@@ -415,7 +460,7 @@ The first three things:
 2. Click a group, then a switch: it works at once.
 3. PREFS FIND <word> finds a setting.
 
-## 28. Sheet
+## 31. Sheet
 
 Small tables with formulas from .csv and .xlsx files.
 
@@ -429,7 +474,7 @@ The first three things:
 2. SHEET <file> CELL B2 shows a cell and its formula.
 3. SHEET <file> SAVE <new.xlsx> keeps it in the other form.
 
-## 29. Arena 22
+## 32. Arena 22
 
 Robots fighting, seen from the cockpit: Belgrade Waterfront 2126, three rounds, mouse and keys.
 
@@ -443,7 +488,7 @@ The first three things:
 2. W A S D drives, the mouse turns, the left button fires.
 3. Esc pauses and gives the pointer back; Esc again leaves.
 
-## 30. Voyager
+## 33. Voyager
 
 Neo's web browser. Today it shows About Voyager and keeps links; web pages come with the Linux box.
 

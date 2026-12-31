@@ -105,6 +105,7 @@ mod comeover;
 mod ctxrun;
 mod deck;
 mod deskmsg;
+mod deskpic;
 mod disc;
 mod disks;
 mod drawer;
@@ -136,6 +137,7 @@ mod jpeg;
 mod keeper;
 mod kitmore;
 mod know;
+mod lens;
 mod lessoncard;
 mod level;
 mod libapis;
@@ -153,6 +155,7 @@ mod nettools;
 mod notes;
 mod office;
 mod offline;
+mod oldtext;
 mod pointer;
 mod prefs;
 mod printing;
@@ -184,6 +187,8 @@ mod session;
 mod sheet;
 mod side;
 mod simpler;
+mod snaps;
+mod snapwin;
 mod soundcards;
 mod soundedit;
 mod soundfont;
@@ -192,6 +197,7 @@ mod spell;
 mod srdos;
 mod state;
 mod steady;
+mod suitcase;
 mod sums;
 mod sysmore;
 mod talas;
@@ -314,8 +320,18 @@ fn read_line<'a>(keys: &mut Keyboard, line: &'a mut [u8; LINE_MAX], hist: &mut H
     r
 }
 
+/// A half-typed line put aside for a line from the desk (its bytes, how
+/// many, and whether it waits).
+static mut KEPT: ([u8; LINE_MAX], usize, bool) = ([0; LINE_MAX], 0, false);
+
 fn read_line_keys<'a>(keys: &mut Keyboard, line: &'a mut [u8; LINE_MAX], hist: &mut History) -> Option<&'a str> {
     let mut ed = Editor { line, len: 0, cur: 0 };
+    // What was being typed when the desk kept a setting comes back.
+    // Safe: Neo DOS reads its lines in one thread.
+    let kept = unsafe { &mut *core::ptr::addr_of_mut!(KEPT) };
+    if core::mem::take(&mut kept.2) {
+        ed.replace(&kept.0[..kept.1]);
+    }
     // How far back in the history the line shown is (0: the one being
     // typed, kept in `draft` while an older one is shown).
     let mut back = 0;
@@ -374,6 +390,14 @@ fn read_line_keys<'a>(keys: &mut Keyboard, line: &'a mut [u8; LINE_MAX], hist: &
             (_, 0x05) => _ = ed.end(),
             // Ctrl+X (AmigaDOS) and Ctrl+U: clear the line.
             (_, 0x18 | 0x15) => _ = ed.replace(b""),
+            // From the desk (Ctrl+Y): the language or the keyboard was
+            // switched, and a line that keeps it follows. The half-typed
+            // line waits and is shown again after it.
+            (_, 0x19) => {
+                kept.0[..ed.len].copy_from_slice(&ed.line[..ed.len]);
+                (kept.1, kept.2) = (ed.len, ed.len > 0);
+                _ = ed.replace(b"");
+            }
             // Ctrl+] from the desk (owner, 2026-12-27): a menu's line while
             // Neo DOS is put away; its answer goes to a message window.
             (_, 0x1D) => {
@@ -832,7 +856,7 @@ impl Shell {
             // TEMP: and T: were turned into RAM:t/ before the command ran;
             // say so, so that T:name and TEMP:name read as the same place
             // (the owner's test of S-151b, 3.12.2026).
-            if name.len() >= 6 && name[..6].eq_ignore_ascii_case("ram:t/") {
+            if name.len() >= 6 && name.as_bytes()[..6].eq_ignore_ascii_case(b"ram:t/") {
                 println!("  (TEMP: and T: are both RAM:t/; TEMP lists what is there)");
             }
             neo_rt::dijana_tip(neo_rt::TIP_NO_FILE);
@@ -959,7 +983,7 @@ impl Shell {
             Error::Denied => {
                 usable::happened("readonly");
                 println!("{}: that volume is read only (or bin/ is kept)", what);
-                if what.len() >= 5 && what[..5].eq_ignore_ascii_case("boot:") {
+                if what.len() >= 5 && what.as_bytes()[..5].eq_ignore_ascii_case(b"boot:") {
                     println!("  BOOT: is the boot image. Write to the disk: WRITE DH0:name.txt text");
                 }
             }
@@ -2095,7 +2119,7 @@ impl Shell {
             // TEMP: and T: were turned into RAM:t/ before the command ran;
             // say so, so that T:name and TEMP:name read as the same place
             // (the owner's test of S-151b, 3.12.2026).
-            if name.len() >= 6 && name[..6].eq_ignore_ascii_case("ram:t/") {
+            if name.len() >= 6 && name.as_bytes()[..6].eq_ignore_ascii_case(b"ram:t/") {
                 println!("  (TEMP: and T: are both RAM:t/; TEMP lists what is there)");
             }
             neo_rt::dijana_tip(neo_rt::TIP_NO_FILE);
@@ -2471,6 +2495,13 @@ const COMMANDS: &[&str] = &[
     "ambient",
     "radio",
     "production",
+    "charset",
+    "deskpic",
+    "suitcase",
+    "starapisma",
+    "snaps",
+    "snimke",
+    "snimci",
     "catch",
     "catcher",
     "uhvati",
@@ -4971,7 +5002,10 @@ fn set_var(arg: &str) {
     if name.eq_ignore_ascii_case("deskpages") || name.eq_ignore_ascii_case("deskpage") {
         puma::tell_pages();
     }
-    if name.eq_ignore_ascii_case("clockface") || name.eq_ignore_ascii_case("metergauge") {
+    if name.eq_ignore_ascii_case("clockface")
+        || name.eq_ignore_ascii_case("clockhours")
+        || name.eq_ignore_ascii_case("metergauge")
+    {
         puma::tell_faces();
     }
     // Where screen pictures go (GRAB TO, Win+Shift+P), back at start.
@@ -4997,6 +5031,7 @@ fn set_var(arg: &str) {
     soundcards::apply_env(name, text);
     gamesound::apply_env(name, text);
     hands::apply_env(name, text);
+    deskpic::apply_env(name);
     // Steps 1632 and 1633: how Arena 22 is played.
     arena22::apply_env(name, text);
     quillstyle::apply_env(name);
@@ -6002,6 +6037,25 @@ fn guide_words(text: &str) -> Option<&str> {
 fn command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Option<i64> {
     // The Drawer's window (step 226): its close box is seen here.
     drawer::poll();
+    // Typed with the Cyrillic layout on: no command or program is called
+    // so, and the same keys in Latin are what was meant.
+    let mut latin = [0u8; LINE_MAX];
+    let typed = text.trim_start().split(' ').next().unwrap_or("");
+    let text = match typed.chars().next().and_then(neo_keys::latin_key) {
+        Some(_) if depth == 0 && shell.find_program(typed).is_none() => {
+            let mut n = 0;
+            for c in text.chars() {
+                let c = neo_keys::latin_key(c).unwrap_or(c);
+                if n + c.len_utf8() <= latin.len() {
+                    n += c.encode_utf8(&mut latin[n..]).len();
+                }
+            }
+            let l = core::str::from_utf8(&latin[..n]).unwrap_or(text);
+            println!("= {}", l);
+            l
+        }
+        _ => text,
+    };
     // Every command starts with a good return code; IF and RC look at the
     // one before (step 247).
     let first = text.trim_start().split(' ').next().unwrap_or("");
@@ -6206,6 +6260,15 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         disks::command(arg);
     } else if is("filenote") || is("beleska") {
         notes::filenote(shell, arg);
+    } else if is("suitcase") || is("kofer") {
+        // SUITCASE [UNPACK|PACKER|UNDO] (step 1563).
+        suitcase::command(shell, arg);
+    } else if is("deskpic") || is("slikastola") {
+        // DESKPIC <file>|FILL|WHOLE|OFF (step 1563).
+        deskpic::command(shell, arg);
+    } else if is("charset") || is("starapisma") {
+        // CHARSET [GUESS|FIX|LIST] (step 1578).
+        oldtext::command(shell, arg);
     } else if is("charsetconvert") || is("kodnastrana") {
         notes::charsetconvert(shell, arg);
     } else if is("rc") {
@@ -7498,6 +7561,10 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("production") || is("produkcija") {
         // PRODUCTION [<file>|NEW|DEMO|SET|EXPORT|IMPORT] (steps 885, 886, 888).
         production::command(shell, arg);
+    } else if is("snaps") || is("snimke") || is("snimci") {
+        // SNAPS [PHOTO|FILM|STOPMOTION|LAPSE|NOTEBOOK|TAKE|SCAN|LIST]
+        // (steps 740 and 742).
+        snaps::command(shell, arg);
     } else if is("catch") || is("catcher") || is("uhvati") {
         // CATCH [LIST|FROM|TEST|TO|QUALITY|GAIN|WAIT] (step 889).
         catcher::command(shell, arg);
@@ -8282,6 +8349,8 @@ fn neo_main() -> i64 {
         events::pending(&mut shell, &hist);
         // The desk's Meter shows how full DH0: is (step 443).
         disk_use();
+        // Step 1563: the person's own picture on the desk.
+        deskpic::pending(&shell);
         state::CURRENT.store(shell.current, core::sync::atomic::Ordering::Relaxed);
         show_prompt(shell.current);
         let Some(text) = read_line(&mut *keys, &mut line, &mut hist) else {
@@ -8291,7 +8360,9 @@ fn neo_main() -> i64 {
         };
         // EDIT needs the keyboard, so only the typed line can start it.
         let text = text.trim();
-        if text.len() >= 4 && text[..4].eq_ignore_ascii_case("more") && (text.len() == 4 || text.as_bytes()[4] == b' ')
+        if text.len() >= 4
+            && text.as_bytes()[..4].eq_ignore_ascii_case(b"more")
+            && (text.len() == 4 || text.as_bytes()[4] == b' ')
         {
             let mut name = [0u8; LINE_MAX];
             let n = text[4..].trim().len();
@@ -8304,7 +8375,9 @@ fn neo_main() -> i64 {
             look_menu(&mut *keys, &mut hist, false);
             continue;
         }
-        if text.len() >= 4 && text[..4].eq_ignore_ascii_case("edit") && (text.len() == 4 || text.as_bytes()[4] == b' ')
+        if text.len() >= 4
+            && text.as_bytes()[..4].eq_ignore_ascii_case(b"edit")
+            && (text.len() == 4 || text.as_bytes()[4] == b' ')
         {
             let mut name = [0u8; LINE_MAX];
             let n = text[4..].trim().len();
@@ -9622,6 +9695,14 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
         }
         return;
     }
+    if ["snaps", "snimke", "snimci"].iter().any(|w| prog.eq_ignore_ascii_case(w)) {
+        if learn {
+            snapwin::learn();
+        } else {
+            snapwin::manual();
+        }
+        return;
+    }
     if ["catch", "catcher", "uhvati"].iter().any(|w| prog.eq_ignore_ascii_case(w)) {
         if learn {
             catcher::learn();
@@ -9654,8 +9735,8 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
         println!(
             "{}",
                 tr(
-                    "PRIRUCNIK <program>: poglavlje. Imaju ga: PERO, SOBA, FILM, SOUNDBOX, PRODUKCIJA, CATCHER, ZVUCNIFONT.",
-                    "MANUAL <program>: the chapter. Have one: QUILL, ROOM, FILM, SOUNDBOX, PRODUCTION, CATCHER, SOUNDFONT.",
+                    "PRIRUCNIK <program>: poglavlje. Imaju ga: PERO, SOBA, FILM, SOUNDBOX, PRODUKCIJA, CATCHER, SNAPS, ZVUCNIFONT.",
+                    "MANUAL <program>: the chapter. Have one: QUILL, ROOM, FILM, SOUNDBOX, PRODUCTION, CATCHER, SNAPS, SOUNDFONT.",
                 )
         );
         return;

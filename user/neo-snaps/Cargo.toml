@@ -1,0 +1,9 @@
+[package]
+name = "neo-snaps"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-snaps.library: films of JPEG pictures (AVI) and a sheet of paper made straight (steps 740 and 742)"
+
+[lib]
+bench = false

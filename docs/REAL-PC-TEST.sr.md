@@ -630,6 +630,23 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gd. Kofer, slika na stolu, kamera i stara pisma (31. decembar 2026, runda 104)
+
+Oko 15 minuta. Do sada probano samo u virtuelnoj mašini, sa zamišljenom kamerom i probnim Windows podacima; na pravom Windows-u i pravoj kameri još ne. **Zapiši BitLocker ključ za oporavak pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Neo meni › *Dolazim sa…* (ili `KOFER`), ubaci USB stik, pritisni S | na stiku je fascikla `NEO-SUITCASE` sa `Pack.cmd` i `pack.ps1` |
+| 2 | Na Windows-u dupli klik na `Pack.cmd` sa stika; na oba pitanja Enter (ne) | skript kaže šta je spakovao; ako Windows prikaže upozorenje, javi tačan tekst |
+| 3 | Stik nazad u Neo, `KOFER`, F; pročitaj tabelu *kako je bilo, kako je u Neo-u* | brojevi odgovaraju tvom Windows-u; ništa se još nije promenilo |
+| 4 | Enter | slika sa Windows-a je na stolu, miš i tasteri su kao na Windows-u; pošalji sliku |
+| 5 | U | sve je kako je bilo pre Entera |
+| 6 | Podešavanja › Izgled: *Sati* 12 i 24, *Slika na stolu* Cela i Bez; restart sa slikom | menja se odmah; slika ostaje posle restarta |
+| 7 | Prebaci tastaturu na ćirilicu i otkucaj `дир` u Neo DOS-u | radi kao `dir` |
+| 8 | Ako imaš USB kameru: Win+Shift+C, dozvoli, Razmak, pa 2 i Razmak dvaput | slika i film u `DH0:Documents/Snaps/`; crvena tačka pored sata dok kamera radi |
+| 9 | Snaps: 3 (stop-motion), nekoliko kadrova, S; pa 5 (sveska) i list papira | mali film; list izlazi prav i beo |
+| 10 | Ako imaš stari tekst ili titl sa pokvarenim č i ć: `STARAPISMA`, pročitaj uzorak, Enter | slova su dobra, stari fajl ostaje kao `.old` |
+
 ## 4gc. Pun zvuk, FLAC, OGG i Opus (31. decembar 2026, runda 103)
 
 Oko 10 minuta. Do sada probano samo u virtuelnoj mašini. Kopiraj nekoliko svojih pesama u `DH0:Music/`: jedan FLAC, jedan MP3, i OGG ili Opus ako imaš.

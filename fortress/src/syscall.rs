@@ -768,6 +768,13 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
             return Ok(16);
         }
     }
+    // A webcam's pictures (step 738): text, or a picture's bytes.
+    #[cfg(target_arch = "x86_64")]
+    if which == 61 {
+        // Checked above: mapped, writable and the program's own.
+        let b = unsafe { core::slice::from_raw_parts_mut(buf as *mut u8, len as usize) };
+        return Ok(crate::usbvideo::call(b) as u64);
+    }
     // Sound coming in (step 889): text, or the samples themselves.
     #[cfg(target_arch = "x86_64")]
     if which == 56 {
@@ -782,7 +789,12 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         // HANGS (S-184): the freeze finder's record of the last stall.
         59 if args().trim() == "beat" => {
             crate::watchdog::desk_beat();
-            Some(alloc::string::String::new())
+            // The desk shows a dot while a camera looks (step 741).
+            #[cfg(target_arch = "x86_64")]
+            let on = crate::usbvideo::on();
+            #[cfg(not(target_arch = "x86_64"))]
+            let on = false;
+            Some(alloc::string::String::from(if on { "camera" } else { "" }))
         }
         59 => Some(crate::watchdog::text()),
         // TUNE (steps 1477, 1480, 1481).
@@ -833,6 +845,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         54 => Some(crate::hda::ambient(&args())),
         #[cfg(not(target_arch = "x86_64"))]
         56 => Some(alloc::string::String::from("error recording on ARM comes later (AMD64 first)")),
+        #[cfg(not(target_arch = "x86_64"))]
+        61 => Some(alloc::string::String::from("error cameras on ARM come later (AMD64 first)")),
         #[cfg(not(target_arch = "x86_64"))]
         55 => Some(alloc::string::String::from("error the network on ARM comes later (AMD64 first)")),
         #[cfg(not(target_arch = "x86_64"))]
