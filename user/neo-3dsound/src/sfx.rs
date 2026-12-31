@@ -91,6 +91,36 @@ sounds! {
     RotorDown "rotordown" 560 Droids "Stršljen pada" "Hornet falls";
     /// An Ironclad down: plates and a long rumble.
     TracksDown "tracksdown" 760 Droids "Oklopnik pada" "Ironclad falls";
+    /// The Wasps: many thin wings.
+    Swarm "swarm" 360 Droids "Ose" "Wasps";
+    /// A Wasp down: a thin squeak and a tick.
+    SwarmDown "swarmdown" 200 Droids "Osa pada" "Wasp falls";
+    /// The Tortoise: a heavy step, and another.
+    Shell "shell" 540 Droids "Kornjača" "Tortoise";
+    /// The Tortoise loads: two bolts slide home.
+    Load "load" 380 Droids "Kornjača puni top" "Tortoise loads";
+    /// The Tortoise's gun: short and round.
+    ShellShot "shellshot" 280 Droids "Kornjača puca" "Tortoise fires";
+    /// A Tortoise down: the shield falls and rings.
+    ShellDown "shelldown" 700 Droids "Kornjača pada" "Tortoise falls";
+    /// Your shot off its shield: a high clean note.
+    Plink "plink" 160 Droids "štit odbija hitac" "shield turns the shot";
+    /// The Mole under the floor: scraping, far down.
+    Dig "dig" 480 Droids "Krtica" "Mole";
+    /// The floor cracks: a rumble that grows.
+    Rumble "rumble" 880 Droids "pod puca" "the floor cracks";
+    /// The Mole comes up: slabs fly.
+    Burst "burst" 460 Droids "Krtica izlazi" "Mole comes up";
+    /// A Mole down: its drill runs out.
+    DigDown "digdown" 620 Droids "Krtica pada" "Mole falls";
+    /// The Spider: eight quick feet on stone.
+    Skitter "skitter" 380 Droids "Pauk" "Spider";
+    /// A Spider down: a rattle of legs.
+    SkitterDown "skitterdown" 480 Droids "Pauk pada" "Spider falls";
+    /// The Spider throws a mine.
+    Drop "drop" 260 Droids "Pauk baca minu" "Spider throws a mine";
+    /// A mine blinks near you.
+    Beep "beep" 70 Droids "mina" "mine";
     /// Your shot on armour: a short ring.
     Clang "clang" 240 Droids "pogodak u oklop" "armour hit";
     /// The wave leaves you.
@@ -123,7 +153,27 @@ impl Sfx {
     /// Whether it says something you act on: these are shown on the screen
     /// for whoever does not hear them.
     pub fn told(self) -> bool {
-        matches!(self, Sfx::Bee | Sfx::Rotor | Sfx::Tracks | Sfx::Lock | Sfx::Charge | Sfx::Launch | Sfx::Cannon)
+        matches!(
+            self,
+            Sfx::Bee
+                | Sfx::Rotor
+                | Sfx::Tracks
+                | Sfx::Lock
+                | Sfx::Charge
+                | Sfx::Launch
+                | Sfx::Cannon
+                | Sfx::Swarm
+                | Sfx::Shell
+                | Sfx::Load
+                | Sfx::ShellShot
+                | Sfx::Plink
+                | Sfx::Dig
+                | Sfx::Rumble
+                | Sfx::Burst
+                | Sfx::Skitter
+                | Sfx::Drop
+                | Sfx::Beep
+        )
     }
 }
 
@@ -253,6 +303,54 @@ pub(crate) fn sample(s: Sfx, i: usize, o: &mut Osc) -> i32 {
             let plate = ring * (1024 - 3 * t).max(0) / 1024;
             plate * 2 + (o.soft(8) * 4 + tri(o.ph / 6)) * fall2 / 1024 * 3
         }
+        // Step 1639: the four that came later.
+        Sfx::Swarm => {
+            let wob = tri(o.go2(23)) * 40 / 1024;
+            (square(o.go(430 + wob)) + tri(o.ph.wrapping_mul(3) / 2)) / 2 * swell(t) / 1024 * 3
+        }
+        Sfx::SwarmDown => tri(o.go(900 - 700 * t / 1024)) * fall / 1024 * 5,
+        Sfx::Shell => {
+            // Two steps, the second softer.
+            let (k, inside) = part(2);
+            let step = (1024 - 3 * inside).max(0);
+            let p = o.go(64 - 14 * k as i32);
+            (tri(p) * 2 + o.soft(12) * 2) * step / 1024 * fall.min(128) / 128 * 3
+        }
+        Sfx::Load => {
+            let (k, inside) = part(2);
+            let p = o.go(240 + 130 * k as i32);
+            (square(p) / 2 + o.soft(40)) * (1024 - 4 * inside).max(0) / 1024 * 6
+        }
+        Sfx::ShellShot => {
+            let p = o.go(130 - 70 * t / 1024);
+            (tri(p) * 2 + square(p) / 4) * fall2 / 1024 * 5
+        }
+        Sfx::ShellDown => {
+            let ring = tri(o.go(523)) + tri(o.go2(785));
+            (ring * fall2 / 1024 + o.soft(9) * 3 * swell(t) / 1024) * 3
+        }
+        Sfx::Plink => (tri(o.go(1760)) + tri(o.go2(2637)) / 2) * fall2 / 1024 * 5,
+        Sfx::Dig => {
+            let scrape = 1024 - (o.go2(7) & 0xFFFF) as i32 / 64;
+            (o.soft(7) * 5 * scrape / 1024 + tri(o.go(38))) * swell(t) / 1024 * 3
+        }
+        Sfx::Rumble => (o.soft(6) * 6 + tri(o.go(34 + 20 * t / 1024))) * t / 1024 * fall.min(96) / 96 * 4,
+        Sfx::Burst => (o.soft(30) * 3 + tri(o.go(95 - 50 * t / 1024))) * fall2 / 1024 * 5,
+        Sfx::DigDown => {
+            let p = o.go(260 - 220 * t / 1024);
+            (square(p) / 2 + o.soft(20) * 2) * fall / 1024 * 4
+        }
+        Sfx::Skitter => {
+            // Sixteen feet a second, each a little tick.
+            let (_, inside) = part(8);
+            (o.noise() - o.soft(16)) * (1024 - 6 * inside).max(0) / 1024 * swell(t) / 1024 * 3
+        }
+        Sfx::SkitterDown => {
+            let (_, inside) = part(6 );
+            (o.soft(40) + square(o.go(150 - 80 * t / 1024)) / 3) * (1024 - inside) / 1024 * fall / 1024 * 6
+        }
+        Sfx::Drop => tri(o.go(620 - 400 * t / 1024)) * fall / 1024 * 5,
+        Sfx::Beep => square(o.go(1560)) * fall.min(200) / 200 * 3,
         Sfx::Clang => (tri(o.go(880)) + tri(o.go2(1337)) + square(o.ph / 2) / 4) * fall2 / 1024 * 4,
         Sfx::Wave => {
             let p = o.go(70 + 500 * swell(t) / 1024);

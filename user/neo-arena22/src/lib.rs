@@ -5,9 +5,9 @@
 //!
 //! **Belgrade Waterfront, 2126, seen from the cockpit.** You drive a
 //! fighting robot on the square by the Sava at sunset, through three
-//! rounds: the Bumblebees ram you, the Hornets fly and send slow rockets
-//! that turn after you (shoot them down), the Ironclads are slow, take
-//! three hits and shoot straight. A gun that fires too long gets too hot.
+//! rounds, against seven kinds of droids (`foes`): some ram, some fly and
+//! send rockets, one hides behind a shield, one comes from under the
+//! floor, one walks on the walls. A gun that fires too long gets too hot.
 //! Blue pads throw you over things (land on a droid and it is gone), a
 //! green one mends the shield, red ones have spikes. Between the rounds
 //! you pick an upgrade (`boosts`), and the day ends with a short story card. The
@@ -29,10 +29,12 @@
 #![cfg_attr(not(test), no_std)]
 
 pub mod boosts;
+pub mod foes;
 mod options;
 pub mod phys;
 mod view;
 
+pub use foes::{Drone, Foe, FOES};
 pub use neo_3dgui::Paint;
 use neo_3dgui::{cos, heading, isqrt, sin, turn_to, ONE};
 pub use neo_3dsound::Sfx;
@@ -222,6 +224,8 @@ pub enum Shot {
     Droid,
     /// It turns after you, and can be shot.
     Rocket,
+    /// A Spider's mine: lies on the floor, and can be shot.
+    Trap,
 }
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -233,48 +237,6 @@ pub struct Bolt {
     /// Ticks left; 0 is a free slot.
     pub life: i32,
     pub kind: Shot,
-}
-
-/// The droids.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum Foe {
-    #[default]
-    Bumblebee,
-    Hornet,
-    Ironclad,
-}
-impl Foe {
-    pub const ALL: [Foe; 3] = [Foe::Bumblebee, Foe::Hornet, Foe::Ironclad];
-    pub fn name(self) -> Pair {
-        match self {
-            Foe::Bumblebee => ("Bumbar", "Bumblebee"),
-            Foe::Hornet => ("Stršljen", "Hornet"),
-            Foe::Ironclad => ("Oklopnik", "Ironclad"),
-        }
-    }
-    /// The height of its middle.
-    pub fn middle(self) -> i32 {
-        match self {
-            Foe::Bumblebee => 90,
-            Foe::Hornet => 90,
-            Foe::Ironclad => 80,
-        }
-    }
-    fn score(self) -> u32 {
-        [100, 250, 400][self as usize]
-    }
-}
-
-#[derive(Clone, Copy, Debug, Default)]
-pub struct Drone {
-    pub kind: Foe,
-    pub b: Body,
-    pub hp: i32,
-    pub heading: i32,
-    pub reload: i32,
-    pub alive: bool,
-    /// Thrown or rammed: it does not steer for so long.
-    pub stun: i32,
 }
 
 /// A piece of something broken, or smoke.
@@ -398,7 +360,7 @@ pub struct Stats {
 }
 
 pub const BOLTS: usize = 32;
-pub const DRONES: usize = 12;
+pub const DRONES: usize = 20;
 pub const DEBRIS: usize = 48;
 
 pub struct Game {
@@ -449,6 +411,15 @@ pub struct Game {
     pub wait: i32,
     /// What each robot had the last time, a bit each.
     pub last: [u16; 3],
+    /// Step 1639: 0 fewer droids, 1 as usual, 2 more; a bit for each kind
+    /// that stays at home, for each one met, and the card showing now.
+    pub amount: u8,
+    pub stay: u8,
+    pub met: u8,
+    pub card: Foe,
+    pub card_ticks: i32,
+    /// Ticks left of trying a new weapon (step 1640).
+    pub trial: i32,
     built: u16,
     mend: i32,
     /// Ticks until each pad works again.
@@ -518,6 +489,12 @@ impl Game {
             redrawn: false,
             wait: 0,
             last: [0; 3],
+            amount: 1,
+            stay: 0,
+            met: 0,
+            card: Foe::Bumblebee,
+            card_ticks: 0,
+            trial: 0,
             built: 0,
             mend: 0,
             pads: [0; PADS.len()],
@@ -611,45 +588,16 @@ impl Game {
         self.blast = 0;
         self.hurt = 0;
         self.bolts = [Bolt::default(); BOLTS];
-        self.drones = [Drone::default(); DRONES];
         self.pads = [0; PADS.len()];
         self.stats.hit_this_round = false;
-        let (bees, hornets, tanks) = match n {
-            1 => (4, 0, 0),
-            2 => (4, 2, 0),
-            _ => (4, 2, 2),
-        };
-        let more = if self.hard { 2 } else { 0 };
-        for i in 0..(bees + hornets + tanks + more).min(DRONES) {
-            let kind = match i {
-                i if i < tanks => Foe::Ironclad,
-                i if i < tanks + hornets => Foe::Hornet,
-                _ => Foe::Bumblebee,
-            };
-            // From the far half, left and right.
-            let left = i % 2 == 0;
-            let x = if left { 2 * T } else { (COLS - 2) * T } + self.rng.below(3) as i32 * T;
-            let y = 2 * T + self.rng.below(8) as i32 * T;
-            let (r, tall, mass, hp) = match kind {
-                Foe::Bumblebee => (62, 150, 10, 1),
-                Foe::Hornet => (80, 180, 12, 1),
-                Foe::Ironclad => (130, 170, 70, 3),
-            };
-            let mut b = Body::new(x.min((COLS - 1) * T), y, r, tall, mass);
-            if kind == Foe::Hornet {
-                b.lift(HOVER);
-            }
-            let hp = hp + if self.hard { 1 } else { 0 };
-            let reload = 100 + self.rng.below(90) as i32;
-            self.drones[i] = Drone { kind, b, hp, heading: 1024, reload, alive: true, stun: 0 };
-        }
+        self.send(n);
         let r = (n - 1) as usize;
         self.stats.tries[r] = self.stats.tries[r].saturating_add(1);
         self.phase = Phase::Round(n);
         self.say(match n {
-            1 => ("Bumbari dolaze. Ne daj da te udare.", "Bumblebees ahead. Do not let them ram you."),
-            2 => ("Stršljen se pojavio. Pazi na rakete.", "A Hornet has come. Watch for its rockets."),
-            _ => ("Oklopnici na trgu. Tri pogotka za svakog.", "Ironclads on the square. Three hits each."),
+            1 => ("Bumbari i roj Osa dolaze.", "Bumblebees and a swarm of Wasps are coming."),
+            2 => ("Stršljeni, Kornjača i Krtica. Pazi i ispod sebe.", "Hornets, a Tortoise and a Mole. Mind the floor."),
+            _ => ("Oklopnici na trgu, Pauci na zidovima.", "Ironclads on the square, Spiders on the walls."),
         });
     }
 
@@ -702,12 +650,7 @@ impl Game {
             // Not all in the same moment.
             if (self.ticks + k as u64 * 9) % EVERY == 0 {
                 let d = self.drones[k];
-                let s = match d.kind {
-                    Foe::Bumblebee => Sfx::Bee,
-                    Foe::Hornet => Sfx::Rotor,
-                    Foe::Ironclad => Sfx::Tracks,
-                };
-                self.sound(s, d.b.x(), d.b.y());
+                self.sound(d.kind.sounds().0, d.b.x(), d.b.y());
             }
         }
     }
@@ -963,17 +906,20 @@ impl Game {
 
     fn nearest(&self) -> Option<&Drone> {
         let (x, y) = (self.me.x(), self.me.y());
-        self.drones.iter().filter(|d| d.alive).min_by_key(|d| dist2(d.b.x() - x, d.b.y() - y))
+        self.drones.iter().filter(|d| d.here()).min_by_key(|d| dist2(d.b.x() - x, d.b.y() - y))
     }
 
     /// The demo's driver: turns to the nearest droid, keeps its distance,
     /// steps aside, and lets the gun cool.
     pub fn auto_input(&self) -> Input {
-        let Some(d) = self.nearest() else { return Input::default() };
+        // Nobody to be seen: on, so that the Mole has to look for you.
+        let Some(d) = self.nearest() else { return Input { ahead: 1, turn: 1, ..Input::default() } };
         let (dx, dy) = (d.b.x() - self.me.x(), d.b.y() - self.me.y());
         let off = turn_to(self.heading, heading(dx, dy));
         let far = dist2(dx, dy);
-        let aside = if self.ticks / 60 % 2 == 0 { 1 } else { -1 };
+        // Always the same way round a Tortoise, to its side.
+        let round = if d.kind == Foe::Tortoise { 400 } else { 60 };
+        let aside = if self.ticks / round % 2 == 0 { 1 } else { -1 };
         let slow = self.me.v[0].abs() + self.me.v[1].abs() < 40;
         Input {
             ahead: if far > (6 * T).pow(2) {
@@ -1034,7 +980,7 @@ impl Game {
                 let off = turn_to(self.heading, heading(d.b.x() - x, d.b.y() - y)).abs();
                 // A near one is wider than the cone.
                 let wide = d.b.r * 652 / (isqrt(near(d) as u32) as i32).max(1);
-                d.alive && off < HELP.max(wide) && near(d) < (16 * T).pow(2)
+                d.here() && off < HELP.max(wide) && near(d) < (16 * T).pow(2)
             })
             .min_by_key(|&k| near(&self.drones[k]))
     }
@@ -1090,7 +1036,7 @@ impl Game {
             let reach = (T * 5 / 2).pow(2);
             for k in 0..DRONES {
                 let d = self.drones[k];
-                if d.alive && dist2(d.b.x() - me[0], d.b.y() - me[1]) < reach {
+                if d.here() && dist2(d.b.x() - me[0], d.b.y() - me[1]) < reach {
                     self.hit_drone(k, 2);
                 }
             }
@@ -1106,84 +1052,12 @@ impl Game {
 
     fn shoot(&mut self, at: [i32; 3], v: [i32; 3], kind: Shot) {
         if let Some(b) = self.bolts.iter_mut().find(|b| b.life == 0) {
-            let life = if kind == Shot::Rocket { 6 } else { 2 } * HZ as i32;
+            let life = match kind {
+                Shot::Rocket => 6,
+                Shot::Trap => 20,
+                _ => 2,
+            } * HZ as i32;
             *b = Bolt { at, v, heading: heading(v[0], v[1]), life, kind };
-        }
-    }
-
-    fn move_drones(&mut self) {
-        let me = self.me.at();
-        for k in 0..DRONES {
-            let mut d = self.drones[k];
-            if !d.alive {
-                continue;
-            }
-            let (dx, dy) = (me[0] - d.b.x(), me[1] - d.b.y());
-            let to = heading(dx, dy);
-            let far = isqrt(dist2(dx, dy) as u32) as i32;
-            // Which way each goes round you.
-            let round = if k % 2 == 0 { 1 } else { -1 };
-            let (way, speed, turn) = match d.kind {
-                // Straight at you, weaving.
-                Foe::Bumblebee => {
-                    let weave = sin((self.ticks as i32 * 40 + k as i32 * 700) & 4095) * 500 / ONE;
-                    (to + if far > 2 * T { weave } else { 0 }, if self.hard { 17 } else { 13 }, 60)
-                }
-                // Round you, five to eight tiles away.
-                Foe::Hornet => {
-                    let out = if far < 5 * T {
-                        1700
-                    } else if far > 8 * T {
-                        300
-                    } else {
-                        1024
-                    };
-                    (to + out * round, 11, 40)
-                }
-                Foe::Ironclad => (to, if far > 4 * T { 6 } else { 0 }, 14),
-            };
-            if d.stun > 0 {
-                d.stun -= 1;
-            } else {
-                d.heading += turn_to(d.heading, way).clamp(-turn, turn);
-                d.heading &= neo_3dgui::TURN - 1;
-                let go = [cos(d.heading) * speed / (ONE >> FINE), sin(d.heading) * speed / (ONE >> FINE)];
-                for (v, go) in d.b.v.iter_mut().zip(go) {
-                    *v += (go - *v) / 10;
-                }
-            }
-            if d.kind == Foe::Hornet {
-                // It holds its height on its wings.
-                let z = HOVER + sin((self.ticks as i32 * 30 + k as i32 * 900) & 4095) * 30 / ONE;
-                d.b.v[2] += ((z - d.b.z()) / 2).clamp(-20, 20) + 10 - d.b.v[2] / 6;
-            }
-            if d.b.go(FIELD, 8) > 40 {
-                // Off the wall: it looks for another way.
-                d.heading = (d.heading + 1500) & (neo_3dgui::TURN - 1);
-            }
-            d.reload -= 1;
-            // It tells you half a second before (step 1645).
-            if d.reload == 24 && far < 14 * T {
-                match d.kind {
-                    Foe::Hornet => self.sound(Sfx::Lock, d.b.x(), d.b.y()),
-                    Foe::Ironclad => self.sound(Sfx::Charge, d.b.x(), d.b.y()),
-                    Foe::Bumblebee => {}
-                }
-            }
-            if d.reload <= 0 && far < 14 * T && d.kind != Foe::Bumblebee {
-                let from = [d.b.x(), d.b.y(), d.b.z() + d.kind.middle()];
-                let at = [me[0] - from[0], me[1] - from[1], me[2] + 90 - from[2]];
-                if d.kind == Foe::Hornet {
-                    d.reload = if self.hard { 130 } else { 190 };
-                    self.shoot(from, long(at, 17), Shot::Rocket);
-                    self.sound(Sfx::Launch, from[0], from[1]);
-                } else if turn_to(d.heading, to).abs() < 100 {
-                    d.reload = if self.hard { 70 } else { 110 };
-                    self.shoot(from, long(at, 44), Shot::Droid);
-                    self.sound(Sfx::Cannon, from[0], from[1]);
-                }
-            }
-            self.drones[k] = d;
         }
     }
 
@@ -1217,7 +1091,7 @@ impl Game {
         // You and the droids.
         for k in 0..DRONES {
             let mut d = self.drones[k];
-            if !d.alive {
+            if !d.here() {
                 continue;
             }
             let (dx, dy) = (d.b.x() - self.me.x(), d.b.y() - self.me.y());
@@ -1230,16 +1104,16 @@ impl Game {
                 continue;
             }
             if meet(&mut self.me, &mut d.b, 6).is_some() {
-                if d.kind == Foe::Bumblebee {
+                if matches!(d.kind, Foe::Bumblebee | Foe::Wasp) {
                     self.hurt_robot(1);
-                    d.b.throw((dx, dy), 1600, 600);
+                    d.b.throw((dx, dy), 160 * d.b.mass, 60 * d.b.mass);
                     d.stun = 25;
                 }
                 self.drones[k] = d;
             }
             for j in k + 1..DRONES {
                 let (a, b) = self.drones.split_at_mut(j);
-                if b[0].alive {
+                if b[0].here() {
                     meet(&mut a[k].b, &mut b[0].b, 8);
                 }
             }
@@ -1254,8 +1128,8 @@ impl Game {
             if hard > 120 {
                 self.sound(Sfx::Thud, p.b.x(), p.b.y());
             }
-            for d in self.drones.iter_mut().filter(|d| d.alive) {
-                if meet(&mut d.b, &mut p.b, 6).is_some() && d.kind != Foe::Ironclad {
+            for d in self.drones.iter_mut().filter(|d| d.here()) {
+                if meet(&mut d.b, &mut p.b, 6).is_some() && !matches!(d.kind, Foe::Ironclad | Foe::Tortoise) {
                     // It goes round.
                     d.heading += 40;
                 }
@@ -1267,6 +1141,10 @@ impl Game {
                     meet(&mut a[k].b, &mut b[0].b, 6);
                 }
             }
+        }
+        self.me.keep_in(FIELD);
+        for d in self.drones.iter_mut().filter(|d| d.alive) {
+            d.b.keep_in(FIELD);
         }
     }
 
@@ -1322,6 +1200,14 @@ impl Game {
                 continue;
             }
             b.life -= 1;
+            if b.kind == Shot::Trap {
+                if self.trap(&mut b) {
+                    b.life = 0;
+                }
+                b.life = b.life.min(self.bolts[k].life);
+                self.bolts[k] = b;
+                continue;
+            }
             if b.kind == Shot::Rocket {
                 // It turns after you, a little at a time.
                 let to = heading(me[0] - b.at[0], me[1] - b.at[1]);
@@ -1376,21 +1262,27 @@ impl Game {
                 return true;
             }
         } else {
-            if let Some(d) = (0..DRONES).find(|&d| self.drones[d].alive && into(&self.drones[d].b, 14)) {
+            if let Some(d) = (0..DRONES).find(|&d| self.drones[d].here() && into(&self.drones[d].b, 14)) {
+                if self.drones[d].shielded(b.v) {
+                    self.burst(b.at, 1, 0xA0E0F0);
+                    self.sound(Sfx::Plink, x, y);
+                    return true;
+                }
                 if self.full {
                     self.drones[d].b.throw((b.v[0], b.v[1]), 900, 0);
                 }
                 self.hit_drone(d, 1 + self.level(boosts::DAMAGE));
                 return true;
             }
-            // A rocket in the way.
+            // A rocket or a mine in the way (the mine lies low: the shot
+            // that passes just over it counts).
             if let Some(r) = (0..BOLTS).find(|&r| {
                 let o = &self.bolts[r];
                 r != k
                     && o.life > 0
-                    && o.kind == Shot::Rocket
+                    && matches!(o.kind, Shot::Rocket | Shot::Trap)
                     && dist2(o.at[0] - x, o.at[1] - y) < 70 * 70
-                    && (o.at[2] - z).abs() < 80
+                    && (o.at[2] - z).abs() < if o.kind == Shot::Trap { 150 } else { 80 }
             }) {
                 self.bolts[r].life = 0;
                 self.score += 50;
@@ -1437,7 +1329,7 @@ impl Game {
         if you {
             go(&mut self.me, at);
         }
-        for d in self.drones.iter_mut().filter(|d| d.alive) {
+        for d in self.drones.iter_mut().filter(|d| d.here()) {
             if go(&mut d.b, at) {
                 d.stun = 20;
             }
@@ -1457,15 +1349,7 @@ impl Game {
             self.stats.drones_down += 1;
             self.score += kind.score();
             self.burst(at, 7, view::foe_colour(kind));
-            self.sound(
-                match kind {
-                    Foe::Bumblebee => Sfx::BeeDown,
-                    Foe::Hornet => Sfx::RotorDown,
-                    Foe::Ironclad => Sfx::TracksDown,
-                },
-                at[0],
-                at[1],
-            );
+            self.sound(kind.sounds().2, at[0], at[1]);
             self.boom(at, T * 3 / 2);
         } else {
             self.burst(at, 2, 0xE8A040);
@@ -1540,9 +1424,6 @@ impl Game {
             + self.debris.iter().filter(|d| d.life > 0).count()
     }
 }
-
-/// How high the Hornets fly.
-const HOVER: i32 = 300;
 
 pub fn dist2(dx: i32, dy: i32) -> i32 {
     let (dx, dy) = (dx.clamp(-32_000, 32_000), dy.clamp(-32_000, 32_000));

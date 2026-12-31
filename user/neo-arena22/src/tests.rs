@@ -73,12 +73,49 @@ fn pictures() {
         d.b = Body::new((12 + k as i32) * T, 14 * T, d.b.r, d.b.tall, d.b.mass);
         d.alive = [1, 2, 5].contains(&k);
         d.heading = 1400;
-        if d.kind == Foe::Hornet {
-            d.b.lift(HOVER);
-        }
+        d.b.lift(d.kind.hover());
     }
     draw(&g, &mut p);
     p.save("row");
+    // The four of step 1639, from their faces and from behind.
+    let mut g = Game::new(5, false);
+    g.key(Key::Enter);
+    g.start_round(3);
+    g.props.iter_mut().for_each(|p| p.b = Body::new(T, T, 1, 1, 1));
+    for (shot, turn) in [("new", 1024), ("newback", 3300)] {
+        for (k, d) in g.drones.iter_mut().enumerate() {
+            *d = Drone::default();
+            let Some(&(kind, x, y)) = [
+                (Foe::Wasp, 11 * T, 15 * T),
+                (Foe::Tortoise, 13 * T, 14 * T),
+                (Foe::Mole, 15 * T, 14 * T),
+                (Foe::Spider, 17 * T, 14 * T),
+                (Foe::Mole, 14 * T, 16 * T),
+            ]
+            .get(k) else {
+                continue;
+            };
+            let (r, tall, mass, hp) = kind.body();
+            *d = Drone { kind, b: Body::new(x, y, r, tall, mass), hp, heading: turn, alive: true, ..Drone::default() };
+            d.b.lift(kind.hover());
+            if k == 4 {
+                (d.deep, d.reload) = (foes::UNDER, 12);
+            }
+        }
+        g.bolts[0] = Bolt { at: [15 * T, 16 * T, 8], life: 9, kind: Shot::Trap, ..Bolt::default() };
+        g.card = Foe::Tortoise;
+        g.card_ticks = 100;
+        draw(&g, &mut p);
+        p.save(shot);
+    }
+    // A Spider on the east wall.
+    g.me = Body::new(24 * T, 10 * T, 80, 170, 40);
+    g.heading = 0;
+    g.drones[3].b = Body::new(COLS * T - 70, 10 * T, 70, 80, 8);
+    g.drones[3].b.lift(110);
+    g.drones[3].heading = 1024;
+    draw(&g, &mut p);
+    p.save("wall");
 }
 
 fn play_round(g: &mut Game) {
@@ -146,7 +183,7 @@ fn a_whole_day_and_its_awards() {
     // Every kind of moment was heard (`neo-3dsound`, step 797).
     let heard = HEARD.with(|h| h.borrow().clone());
     for want in
-        [Sfx::Zap, Sfx::Boom, Sfx::Win, Sfx::Award, Sfx::Bee, Sfx::BeeDown, Sfx::RotorDown, Sfx::TracksDown, Sfx::Clang]
+        [Sfx::Zap, Sfx::Boom, Sfx::Win, Sfx::Award, Sfx::Bee, Sfx::BeeDown, Sfx::RotorDown, Sfx::TracksDown, Sfx::Clang, Sfx::SwarmDown, Sfx::ShellDown, Sfx::DigDown, Sfx::SkitterDown, Sfx::Plink, Sfx::Rumble, Sfx::Drop]
     {
         assert!(heard.contains(&want), "{want:?} not in {heard:?}");
     }
@@ -229,6 +266,7 @@ fn alone(kind: Foe, x: i32, y: i32) -> Game {
     let mut g = Game::new(5, false);
     g.key(Key::Enter);
     g.start_round(3);
+    g.amount = 1;
     let mut one = None;
     for d in g.drones.iter_mut() {
         if d.kind == kind && d.alive && one.is_none() {
@@ -239,9 +277,7 @@ fn alone(kind: Foe, x: i32, y: i32) -> Game {
     let mut d = one.unwrap();
     d.b = Body::new(x, y, d.b.r, d.b.tall, d.b.mass);
     d.reload = 10_000;
-    if kind == Foe::Hornet {
-        d.b.lift(HOVER);
-    }
+    d.b.lift(kind.hover());
     g.drones[0] = d;
     g
 }
@@ -568,5 +604,147 @@ fn droids_and_things_have_their_own_sound() {
         let k = g.props.iter().position(|p| p.kind == kind && p.hp > 0).unwrap();
         g.hit_prop(k, 9);
         assert_eq!(g.take_sounds()[0].0, want);
+    }
+}
+
+#[test]
+fn a_table_says_who_comes() {
+    use foes::round;
+    assert_eq!(round(1, 1, 0, false), [2, 0, 0, 5, 0, 0, 0]);
+    assert_eq!(round(3, 0, 0, false), [1, 1, 1, 0, 1, 1, 1]);
+    // Without the Wasps, with more of the rest, on the hard level.
+    assert_eq!(round(1, 2, 1 << Foe::Wasp as u32, true), [5, 0, 0, 0, 0, 0, 0]);
+    // Somebody always comes, and there is room for everyone.
+    for n in 1..=3 {
+        for amount in 0..3 {
+            for out in 0..127 {
+                let all: usize = round(n, amount, out, true).iter().sum();
+                assert!((1..=DRONES).contains(&all), "{n} {amount} {out} {all}");
+            }
+        }
+    }
+    // Every kind has its card, once.
+    let mut g = alone(Foe::Tortoise, 14 * T, 12 * T);
+    g.step(Input::default());
+    assert_eq!((g.card, g.card_ticks > 0), (Foe::Tortoise, true));
+    let met = g.met;
+    g.card_ticks = 0;
+    g.step(Input::default());
+    assert_eq!((g.met, g.card_ticks), (met, 0));
+}
+
+#[test]
+fn the_tortoise_only_falls_from_behind() {
+    // It looks at you, and turns slowly.
+    let mut g = alone(Foe::Tortoise, 14 * T, 12 * T);
+    g.props.iter_mut().for_each(|p| p.hp = 0);
+    let shot = |g: &mut Game, from: i32| {
+        let at = [g.drones[0].b.x(), g.drones[0].b.y() + from, 100];
+        g.shoot(at, [0, -96 * from.signum(), 0], Shot::Mine);
+        for _ in 0..12 {
+            g.hp = 9;
+            g.step(Input::default());
+        }
+        g.drones[0].hp
+    };
+    let whole = g.drones[0].hp;
+    assert_eq!(shot(&mut g, 4 * T), whole);
+    assert!(g.take_sounds().iter().any(|s| s.0 == Sfx::Plink));
+    assert_eq!(shot(&mut g, -4 * T), whole - 1);
+    // The wave reaches it from any side.
+    g.second = true;
+    g.me = Body::new(14 * T, 14 * T, 80, 170, 40);
+    g.step(Input { fire2: true, ..Input::default() });
+    assert!(!g.drones[0].alive);
+}
+
+#[test]
+fn the_mole_cracks_the_floor_and_then_comes() {
+    let mut g = alone(Foe::Mole, 14 * T, 10 * T);
+    g.drones[0].reload = 0;
+    assert!(!g.drones[0].here() && g.target().is_none(), "nothing to shoot at");
+    let (mut first, mut up) = (0, 0);
+    for t in 1..600 {
+        g.step(Input::default());
+        if g.drones[0].cracks() && first == 0 {
+            first = t;
+        }
+        if g.drones[0].here() {
+            up = t;
+            break;
+        }
+    }
+    assert!(first > 0 && up - first > 40, "{first} {up}");
+    assert!(g.hurt > 0 && !g.me.on_floor(), "whoever stands there is thrown");
+    // Up it can be hit, and whoever drives off is not thrown.
+    g.hit_drone(0, 9);
+    assert!(!g.drones[0].alive);
+    let mut g = alone(Foe::Mole, 14 * T, 15 * T);
+    g.drones[0].reload = 0;
+    let hp = g.hp;
+    while !g.drones[0].here() {
+        let side = i32::from(g.drones[0].cracks());
+        g.step(Input { side, ..Input::default() });
+    }
+    assert_eq!(g.hp, hp);
+}
+
+#[test]
+fn the_spider_climbs_and_throws_mines() {
+    let mut g = alone(Foe::Spider, 3 * T, 12 * T);
+    g.drones[0].reload = 150;
+    for _ in 0..150 {
+        g.step(Input::default());
+    }
+    let d = g.drones[0];
+    assert!(d.wall().1 < 30 && d.b.z() > 70, "{d:?}");
+    for _ in 0..60 {
+        g.step(Input::default());
+    }
+    let mine = *g.bolts.iter().find(|b| b.life > 0 && b.kind == Shot::Trap).unwrap();
+    assert_eq!(mine.at[2], 8, "it lies on the floor");
+    // A shot over it ends it; driving on it hurts.
+    let mut h = Game { drones: g.drones, bolts: g.bolts, ..alone(Foe::Spider, 3 * T, 12 * T) };
+    h.shoot([mine.at[0], mine.at[1] + 2 * T, 120], [0, -90, 0], Shot::Mine);
+    for _ in 0..10 {
+        h.step(Input::default());
+    }
+    assert!(h.score >= 50 && h.bolts.iter().all(|b| b.kind != Shot::Trap || b.life == 0));
+    let hp = g.hp;
+    g.me = Body::new(mine.at[0], mine.at[1], 80, 170, 40);
+    g.step(Input::default());
+    assert_eq!(g.hp, hp - 1);
+}
+
+/// How the demo's driver does, for the balance: `cargo test balance -- --ignored --nocapture`.
+#[test]
+#[ignore]
+fn balance() {
+    for hard in [false, true] {
+        let (mut won, mut time, mut left) = ([0; 3], [0; 3], [0; 3]);
+        for seed in 1..=60 {
+            for n in 1..=3u8 {
+                let mut g = Game::with(seed * 7919, false, true);
+                g.hard = hard;
+                g.key(Key::Enter);
+                g.start_round(n);
+                g.autopilot = true;
+                let mut t = 0;
+                while matches!(g.phase, Phase::Round(_)) && t < 180 * HZ {
+                    g.step(Input::default());
+                    t += 1;
+                }
+                let k = n as usize - 1;
+                if g.phase != Phase::Lost(n) && t < 180 * HZ {
+                    won[k] += 1;
+                    time[k] += t / HZ;
+                    left[k] += g.hp;
+                }
+            }
+        }
+        for k in 0..3 {
+            let n = won[k].max(1);
+            println!("hard {hard} round {}: won {} of 60, {} s, {} shield left", k + 1, won[k], time[k] / n as u32, left[k] / n);
+        }
     }
 }

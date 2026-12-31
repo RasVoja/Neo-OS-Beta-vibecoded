@@ -4,6 +4,9 @@
 use crate::*;
 use neo_3dgui::{lit, mix, Depth3, Eye, Solid, TURN};
 
+#[path = "droids.rs"]
+mod droids;
+
 const INK: u32 = 0x10141A;
 const WHITE: u32 = 0xF4F1EA;
 const TEAL: u32 = 0x3CC8E8;
@@ -34,12 +37,8 @@ pub(crate) fn prop_colour(k: PropKind) -> u32 {
     }
 }
 
-pub(crate) fn foe_colour(k: Foe) -> u32 {
-    match k {
-        Foe::Bumblebee => 0xE8C828,
-        Foe::Hornet => 0xE88A1C,
-        Foe::Ironclad => 0x5E7452,
-    }
+pub fn foe_colour(k: Foe) -> u32 {
+    [0xE8C828, 0xE88A1C, 0x5E7452, 0xC4E048, 0x3AA090, 0xA8744C, 0x9A5CD0][k as usize]
 }
 
 /// One thing to draw, in depth order.
@@ -327,7 +326,7 @@ fn things(e: &Eye, p: &mut dyn Paint, g: &Game) -> usize {
     for t in list.items() {
         match t {
             Thing::Prop(k) => draw_prop(e, p, &g.props[k], g),
-            Thing::Drone(k) => draw_drone(e, p, &g.drones[k], g.ticks),
+            Thing::Drone(k) => droids::draw(e, p, &g.drones[k], g.ticks),
             Thing::Bolt(k) => {
                 let b = &g.bolts[k];
                 match b.kind {
@@ -338,6 +337,7 @@ fn things(e: &Eye, p: &mut dyn Paint, g: &Game) -> usize {
                         let fire = if g.ticks % 4 < 2 { 0xFFE080 } else { 0xFF9030 };
                         e.ball(p, tail, 16, fire);
                     }
+                    Shot::Trap => droids::mine(e, p, b, g.ticks),
                     kind => {
                         let tail = [b.at[0] - b.v[0], b.at[1] - b.v[1], b.at[2] - b.v[2]];
                         let c = if kind == Shot::Mine { 0x18E0F0 } else { 0xFF9020 };
@@ -460,63 +460,6 @@ fn draw_prop(e: &Eye, p: &mut dyn Paint, q: &Prop, g: &Game) {
     }
 }
 
-fn draw_drone(e: &Eye, p: &mut dyn Paint, d: &Drone, ticks: u64) {
-    let [x, y, z] = d.b.at();
-    e.patch(p, [x, y, 0], d.b.r * 3 / 4, 0x5A5248);
-    let c = foe_colour(d.kind);
-    let mid = [x, y, z + d.kind.middle()];
-    let (ch, sh) = (cos(d.heading), sin(d.heading));
-    let off = |ahead: i32, side: i32, up: i32| {
-        [mid[0] + (ch * ahead - sh * side) / ONE, mid[1] + (sh * ahead + ch * side) / ONE, mid[2] + up]
-    };
-    match d.kind {
-        Foe::Bumblebee => {
-            let bob = sin((ticks as i32 * 90) & (TURN - 1)) * 6 / ONE;
-            // Wings beat, a dark band round it, a red eye ahead.
-            let wing = if ticks % 4 < 2 { 46 } else { 20 };
-            for s in [-1, 1] {
-                let w = [off(-20, 30 * s, 40 + bob), off(20, 30 * s, 40 + bob), off(0, 105 * s, 40 + wing + bob)];
-                e.poly(p, &w, 0xD8E4F0);
-            }
-            e.ball(p, off(0, 0, bob), 62, c);
-            e.line(p, off(0, -64, bob), off(0, 64, bob), 18, 0x181818);
-            if e.ahead(off(60, 0, 0)) < e.ahead(mid) {
-                e.ball(p, off(52, 0, 18 + bob), 15, RED);
-            }
-        }
-        Foe::Hornet => {
-            e.gem(p, mid, (95, 100), (ticks as i32 * 22) & (TURN - 1), c);
-            e.ball(p, off(0, 0, -104), 13, if ticks % 20 < 10 { 0xFFF0A0 } else { RED });
-        }
-        Foe::Ironclad => {
-            let s = Solid { at: [x, y, z + 46], half: [140, 96, 40], heading: d.heading, tip: 0, colour: c };
-            let turret = Solid { at: off(-14, 0, 40), half: [66, 58, 32], ..s };
-            // The near end last.
-            let tracks = |p: &mut dyn Paint| {
-                e.solid(p, &s);
-                for side in [(1, 1), (1, -1)] {
-                    e.decal(p, &s, side, (-16, -16, 16, 0), 0x2A2E28);
-                    for k in 0..4 {
-                        e.decal(p, &s, side, (-14 + k * 8, -13, -9 + k * 8, -4), 0x50564C);
-                    }
-                }
-            };
-            tracks(p);
-            let ahead = e.ahead(off(150, 0, 0)) < e.ahead(mid);
-            let gun = |p: &mut dyn Paint| e.line(p, off(40, 0, 44), off(210, 0, 44), 22, 0x22281E);
-            if !ahead {
-                gun(p);
-            }
-            e.solid(p, &turret);
-            e.decal(p, &turret, (0, 1), (-10, 2, 10, 9), RED);
-            if ahead {
-                gun(p);
-            }
-        }
-    }
-    let _ = INK;
-}
-
 /// Over the view: the wave, a hit, the crosshair, the line of the round.
 fn flashes(p: &mut dyn Paint, g: &Game) {
     if g.blast > 0 {
@@ -563,21 +506,23 @@ fn dash(p: &mut dyn Paint, g: &Game) {
     p.rect(0, y, W, H - y, DASH);
     p.rect(0, y, W, 2, 0x707CA8);
     // Who is left.
-    plate(p, 10, y + 8, 190, 84, 0x566C68);
+    plate(p, 8, y + 8, 246, 84, 0x566C68);
     p.text(20, y + 12, g.t(("NEPRIJATELJI", "ENEMIES")), 1, 0xF0C848);
-    for (k, f) in Foe::ALL.into_iter().enumerate() {
-        let y = y + 31 + k as i32 * 19;
+    // Up to three kinds one under the other, six in two columns.
+    let kinds = || Foe::ALL.into_iter().filter(|&f| g.drones.iter().any(|d| d.kind == f && d.b.r > 0));
+    let two = kinds().count() > 3;
+    for (k, f) in kinds().enumerate() {
+        let (x, y) = (if k > 2 { 125 } else { 0 }, y + 31 + k as i32 % 3 * 19);
         let n = g.drones.iter().filter(|d| d.alive && d.kind == f).count() as u64;
-        let c = if n > 0 { foe_colour(f) } else { 0x404848 };
-        p.disc(27, y + 8, 5, c);
+        p.disc(x + 21, y + 8, 5, if n > 0 { foe_colour(f) } else { 0x404848 });
+        let ink = if n > 0 { 0xA8E4B0 } else { 0x566860 };
         let mut b = [0u8; 64];
         let mut w = Buf { b: &mut b, n: 0 };
         w.put(g.t(f.name()));
-        p.text(42, y, w.str(), 1, if n > 0 { 0xA8E4B0 } else { 0x566860 });
+        p.text(x + 31, y, w.str(), 1, ink);
         w.n = 0;
-        w.put("x");
         w.num(n);
-        p.text(160, y, w.str(), 1, if n > 0 { 0xA8E4B0 } else { 0x566860 });
+        p.text(if two { x + 112 } else { 170 }, y, w.str(), 1, ink);
     }
     radar(p, g, W / 2, y + 51, 44);
     // The bars.
@@ -657,11 +602,14 @@ fn radar(p: &mut dyn Paint, g: &Game, cx: i32, cy: i32, r: i32) {
             dot(x, y, 1, 0x34B858);
         }
     }
-    for b in g.bolts.iter().filter(|b| b.life > 0 && b.kind == Shot::Rocket) {
+    for b in g.bolts.iter().filter(|b| b.life > 0 && matches!(b.kind, Shot::Rocket | Shot::Trap)) {
         dot(b.at[0], b.at[1], 1, 0xFF5040);
     }
     for d in g.drones.iter().filter(|d| d.alive) {
-        dot(d.b.x(), d.b.y(), 3, foe_colour(d.kind));
+        // Under the floor: a small dot that comes and goes.
+        if d.here() || g.ticks / 12 % 3 == 0 {
+            dot(d.b.x(), d.b.y(), if d.here() { 3 } else { 1 }, foe_colour(d.kind));
+        }
     }
     for k in 0..6 {
         p.rect(cx - k / 2 - 1, cy - 4 + k, k / 2 * 2 + 2, 1, 0x80FFA0);
@@ -790,8 +738,15 @@ fn hud(g: &Game, p: &mut dyn Paint) {
             centre(p, 166, t(("Robot je pao.", "Your robot fell.")), 2, WHITE);
             centre(p, 210, t(("Enter: pokušaj ponovo, Esc: izlaz", "Enter: try again, Esc: leave")), 1, AMBER);
         }
-        Phase::Round(_) if g.captions => heard(g, p),
-        Phase::Round(_) | Phase::Attract => {}
+        Phase::Round(_) => {
+            if g.captions {
+                heard(g, p);
+            }
+            if g.card_ticks > 0 && g.hint.is_none() {
+                met(g, p);
+            }
+        }
+        Phase::Attract => {}
     }
     if g.phase == Phase::Attract {
         p.rect(0, 0, W, 22, 0x10182A);
@@ -815,6 +770,19 @@ fn hud(g: &Game, p: &mut dyn Paint) {
     }
 }
 
+/// The card of a droid seen for the first time (step 1639).
+fn met(g: &Game, p: &mut dyn Paint) {
+    let (name, line) = (g.t(g.card.name()), g.t(g.card.card()));
+    let w = (line.chars().count().max(12) as i32 + 4) * 8 + 34;
+    // It slides down, and away again.
+    let y = 32 - (g.card_ticks - 190).max(0) * 4 - (10 - g.card_ticks).max(0) * 6;
+    let x = (W - w) / 2;
+    plate(p, x, y, w, 42, foe_colour(g.card));
+    p.disc(x + 22, y + 21, 10, foe_colour(g.card));
+    p.text(x + 44, y + 4, name, 1, foe_colour(g.card));
+    p.text(x + 44, y + 21, line, 1, WHITE);
+}
+
 /// Sound on screen (step 1645): the side it comes from and its name.
 fn heard(g: &Game, p: &mut dyn Paint) {
     let (s, c) = (sin(g.heading), cos(g.heading));
@@ -827,7 +795,7 @@ fn heard(g: &Game, p: &mut dyn Paint) {
         let name = g.t(what.name());
         let w = name.chars().count() as i32 * 8 + 34;
         let col = [8, (W - w) / 2, W - w - 8][at as usize];
-        let row = 34 + 24 * rows[at as usize];
+        let row = if at == 1 && g.card_ticks > 0 { 78 } else { 34 } + 24 * rows[at as usize];
         rows[at as usize] += 1;
         let ink = if left > 12 { WHITE } else { 0x90A0B0 };
         plate(p, col, row, w, 20, if matches!(what, Sfx::Lock | Sfx::Charge | Sfx::Launch) { RED } else { EDGE });
