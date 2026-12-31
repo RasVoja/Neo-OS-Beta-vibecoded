@@ -1151,6 +1151,57 @@ rm -f "$wav" "$radiolog"
 mv "$kept" "$rwdisk"
 diskfile=$olddiskfile
 diskopt=$olddiskopt
+# PRODUCTION 885, 886, 888 (round 91): a song made, changed, written out as
+# MIDI and WAV and read back, without the window; then the demo plays.
+kept=$(mktemp)
+cp "$rwdisk" "$kept"
+olddiskfile=$diskfile
+olddiskopt=$diskopt
+fresh_disk
+input='production new kolo 160 7/8 a hijaz\rproduction set kolo DRUMS pattern A 0:1:0:120 4:1:0:100\rproduction set kolo drums order AAAA\rproduction set kolo drums sub\rproduction export kolo all\rproduction import kolo.mid\rproduction show kolo-2\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "PRODUCTION: exit status $status, expected 33"
+expect "^New song: DH0:Music/kolo.neosong"
+expect "^I do not understand: drums sub"
+expect "^  DH0:Music/kolo-drums.wav"
+expect "^Done: 5.2 s of music"
+expect "^Notes taken: 8$"
+expect "^  160 BPM, 7/8, .* 4 bars, 0:05"
+tar -xOf "$rwdisk" Music/kolo.wav | python3 -c '
+import struct, sys
+d = sys.stdin.buffer.read()
+assert d[:4] == b"RIFF" and struct.unpack("<HI", d[22:28]) == (2, 24000), d[:44]
+s = struct.unpack("<%dh" % ((len(d) - 44) // 2), d[44:])[::2]
+# 7/8 at 160: a bar is 14 sixteenths, the drum on 0 and on 4.
+six = 24000 * 15 // 160
+loud = lambda k: max(map(abs, s[k * six : k * six + six // 2])) > 2000
+assert [loud(k) for k in (0, 4, 14, 18, 28, 42)] == [True] * 6, "the drum is not on its steps"
+assert not loud(13), "the drum does not stop"
+' || fail "PRODUCTION: the WAV is not the song"
+wav=$(mktemp --suffix=.wav)
+sock=$(mktemp -u)
+extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0 -monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "production demo\\r{sleep 2}{sendkey spc}{sleep 6}{sendkey esc}{sleep 1}endcli\\r" &
+boot "neo.shell"
+extra=""
+[ "$status" -eq 33 ] || fail "PRODUCTION DEMO: exit status $status, expected 33"
+expect "^Production: DH0:Music/cocek.neosong"
+python3 - "$wav" <<'PY' || fail "PRODUCTION: four seconds of the demo were not heard without a hole"
+import struct, sys
+d = open(sys.argv[1], "rb").read()
+ch, rate = struct.unpack("<HI", d[22:28])
+s = struct.unpack("<%dh" % ((len(d) - 44) // 2), d[44:44 + (len(d) - 44) // 2 * 2])[::ch]
+# Half seconds: a drum pattern has quiet moments between its hits.
+n = rate // 2
+loud = "".join("x" if max(map(abs, s[a:a + n])) > 200 else "." for a in range(0, len(s) - n, n))
+print("production, halves of a second:", loud)
+sys.exit(0 if "x" * 8 in loud else 1)
+PY
+rm -f "$wav"
+mv "$kept" "$rwdisk"
+diskfile=$olddiskfile
+diskopt=$olddiskopt
 # ICON SETS 1437 (round 83): every look has its own set; ICONS SET picks
 # one by hand, LOOK follows the look again.
 input='icons set geos\ricons sets\ricons set look\ricons set nema\rendcli\r'

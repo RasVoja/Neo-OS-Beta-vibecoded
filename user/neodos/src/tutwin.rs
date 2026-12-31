@@ -39,6 +39,13 @@ const QUILL: Chapter = Chapter {
         ),
     ],
 };
+const MUSIC: Chapter = Chapter {
+    title: ("Lekcija: moj prvi čoček", "Lesson: my first čoček"),
+    sections: &[
+        (("Koraci", "Steps"), &crate::production::LESSON),
+        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI PRODUKCIJA.", "LEARN PRODUCTION.")]),
+    ],
+};
 const FILM: Chapter = Chapter {
     title: ("Lekcija: prvi film za tri minuta", "Lesson: a first film in three minutes"),
     sections: &[
@@ -69,7 +76,7 @@ const SOUNDS: Chapter = Chapter {
 };
 
 /// The lessons: their chapter, the line in the list and what P starts.
-const LESSONS: [(&Chapter, Pair, &str); 5] = [
+const LESSONS: [(&Chapter, Pair, &str); 6] = [
     (
         &QUILL,
         ("Pero: naslov, lista, istaknuta reč, link", "Quill: a heading, a list, a strong word, a link"),
@@ -81,6 +88,7 @@ const LESSONS: [(&Chapter, Pair, &str); 5] = [
         ("Hi Fi Sound Box: zvuci, pesma, pauza, mesto", "Hi Fi Sound Box: sounds, a track, pause, the place"),
         "soundbox",
     ),
+    (&MUSIC, ("Produkcija: moj prvi čoček", "Production: my first čoček"), "production demo"),
     (
         &ROOM,
         ("Soba 2.5D: predmeti, sveska, nazad na sto", "The 2.5D Room: objects, a notebook, back to the desk"),

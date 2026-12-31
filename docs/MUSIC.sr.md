@@ -178,6 +178,8 @@ U poređenju sa FL Studiom, Produkcija je bila jaka u retro i pametnom delu (tre
 | Audio urednik | Talas (867) | Edison |
 | Cena i otvorenost | besplatno, GPL, bez oblaka | plaćeno, zatvoreno |
 
+**Kodirano, prvi deo (runda 91, 31. decembar 2026):** Produkcija je Neo program sa svojim zvukom (`neo-studio.library`), ne LMMS; četiri trake, paterni, pesma do 64 takta, automatizacija jačine, mikser, izvoz WAV, traka i MIDI, uvoz MIDI. Dodaci i audio klipovi čekaju Linux kutiju. Uputstvo: [manual/PRODUCTION.sr.md](manual/PRODUCTION.sr.md).
+
 ## M12: Hi-Fi linija, MP3, vizualizeri i birač fascikli (dodato 30. decembra 2026)
 
 **Novo ime** (vlasnik na kartici, 30. decembar 2026: *„Hi Fi Sound Box + Sonic Catcher"*): program za muziku se sada zove **Hi Fi Sound Box** (`SOUNDBOX`; `GRAMOFON` ostaje kao staro ime), a deo za snimanje, snimanje više traka i mikrofon (889, 1475), biće **Sonic Catcher**. Talas ostaje režim za uređivanje. Stariji delovi ovog fajla još kažu Gramofon.

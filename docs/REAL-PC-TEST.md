@@ -605,6 +605,28 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fp. Production: make your own music (31 December 2026, round 91)
+
+About 15 minutes. Tested so far in a virtual machine; not by ear and not on a real PC.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Neo menu › Programs › Hi Fi Sound Box › *Make music*, close with Esc, then `PRODUCTION DEMO` | first an empty song, then the window with a ready čoček in 9/8; a photo, please |
+| 2 | Space | the drums go round without a hole, an orange column shows the step |
+| 3 | While it plays, click an empty square in the *Bell* row, then again | heard within about half a second, then gone |
+| 4 | Tab twice (melody), click a note, then the square above | the note goes, the new one is heard; grey squares are outside the scale |
+| 5 | The 2 key, Space | the whole song; a line crosses the bars, the chords grow louder |
+| 6 | The 3 key, click the sliders, Q and W | volume, place, echo and tone change; the window is mono, so *Place* is heard only in the WAV |
+| 7 | T, Shift+T, M, K, L, G, then U a few times | tempo, meter, key, scale and swing change; U goes back |
+| 8 | I on the bass, then on the melody | the next sound is heard at once; note which one sounds bad |
+| 9 | E | *Done: 6 files*; `SOUNDBOX` plays `cocek.wav` in stereo; note how long the export took |
+| 10 | Copy `cocek.mid` to a stick and open it on Windows | the same čoček in other sounds |
+| 11 | A MIDI file from a stick: O, Enter | it says how many notes it took; you recognise the tune |
+| 12 | Change something and close with Esc without S, then `PRODUCTION` | you are where you stopped, with the change and a star |
+| 13 | F1, F2, right click, *Lessons* › Production | the help, the manual, the menu and the lesson |
+
+Same as a list: 1) open; 2) play; 3) change while it plays; 4) melody; 5) song; 6) mixer; 7) tempo and meter; 8) sounds; 9) export; 10) MIDI on Windows; 11) import; 12) go on; 13) help.
+
 ## 4fo. The radio in Hi Fi Sound Box (31 December 2026, round 90)
 
 About 10 minutes, with the LAN cable in (`NET` shows an address). The list comes from radio-browser.info; Neo sends it only the country or the word you look for. Tested so far only against a test station in a virtual machine, so real stations are new here.
