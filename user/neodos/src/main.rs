@@ -2669,13 +2669,23 @@ fn did_you_mean(cmd: &str) -> Option<&'static str> {
         return Some(c);
     }
     let reach = if n <= 4 { 1 } else { 2 };
+    // Equally close: the everyday commands first, then one with the same
+    // first letter (UX review B6: `dr` offered DO instead of DIR).
+    let rank = |c: &str| {
+        let common = EVERYDAY.iter().position(|&e| e == c).unwrap_or(EVERYDAY.len());
+        let first = (c.as_bytes().first() != plain.first()) as usize;
+        (common, first)
+    };
     COMMANDS
         .iter()
         .map(|c| (distance(plain, c.as_bytes()), *c))
         .filter(|&(d, _)| d <= reach)
-        .min_by_key(|&(d, _)| d)
+        .min_by_key(|&(d, c)| (d, rank(c)))
         .map(|(_, c)| c)
 }
+
+/// The commands typed most, preferred when a typo is equally close to two.
+const EVERYDAY: [&str; 11] = ["dir", "cd", "copy", "type", "delete", "rename", "help", "run", "echo", "info", "prefs"];
 
 /// "VOL:path" in `buf`.
 fn vol_path<'a>(buf: &'a mut [u8; 100], vol: &str, path: &str) -> &'a str {

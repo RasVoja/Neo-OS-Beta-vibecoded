@@ -175,10 +175,15 @@ pub fn set_tee(port: Option<alloc::sync::Arc<crate::ipc::Port>>) {
     *TEE.lock() = port;
 }
 
-/// Passes printed bytes on to the terminal, 16 at a time. A terminal that
-/// falls behind loses text rather than stopping the program.
+/// Passes printed bytes on to the terminal, 16 at a time. When the
+/// terminal falls behind, the program printing gives it the processor a
+/// few hundred times before a piece is lost (UX review B5: a long `PREFS`
+/// and then `DIR` lost the end of the listing and the prompt in the Neo
+/// DOS window, while the serial line had it all). The terminal and the
+/// desk never wait on themselves.
 pub fn tee(bytes: &[u8]) {
     let Some(port) = TEE.lock().clone() else { return };
+    let may_wait = !matches!(crate::sched::current_name(), "terminal" | "display");
     for chunk in bytes.chunks(16) {
         let mut w = [0u8; 16];
         w[..chunk.len()].copy_from_slice(chunk);
@@ -186,6 +191,16 @@ pub fn tee(bytes: &[u8]) {
             u64::from_le_bytes(w[..8].try_into().unwrap_or([0; 8])),
             u64::from_le_bytes(w[8..].try_into().unwrap_or([0; 8])),
         );
-        port.try_send(crate::ipc::Message::new(TEXT + chunk.len() as u64, [a, b, 0]));
+        let mut tries = 0;
+        while !port.try_send(crate::ipc::Message::new(TEXT + chunk.len() as u64, [a, b, 0])) {
+            if !may_wait || tries >= TEE_TRIES {
+                break;
+            }
+            tries += 1;
+            crate::sched::yield_now();
+        }
     }
 }
+
+/// How many times a program printing yields to a terminal that is behind.
+const TEE_TRIES: u32 = 400;

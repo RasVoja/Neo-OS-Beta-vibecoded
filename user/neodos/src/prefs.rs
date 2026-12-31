@@ -699,13 +699,16 @@ fn show(advanced: bool, only: Option<&str>) -> usize {
 
 fn show_one(p: &Pref, search: bool) {
     let yes_no = if var_text("tour").is_some() { tr("da", "yes") } else { tr("ne", "no") };
+    // UX review B7: a setting never changed shows that it is at its
+    // default, not a bare "-".
+    let default = tr("podrazumevano", "default");
     let now = if p.env == "tour" {
         // Yes or no, not the word kept in ENVARC:.
         Some(yes_no.as_str())
     } else if p.env.is_empty() {
         None
     } else {
-        Some(var_text(p.env).unwrap_or("-"))
+        Some(var_text(p.env).unwrap_or(default.as_str()))
     };
     let place = if search {
         if p.advanced {
