@@ -204,6 +204,19 @@ The program people open most gets its own overview: **[docs/BROWSER.md](docs/BRO
 
 Search without AI answers by default (Mojeek, DuckDuckGo NoAI, SearXNG), never Google by default, no company AI in the Browser.
 
+## Fair limits
+
+Where Neo cannot win in 1.0, said plainly, and how free software makes each limit smaller. Draft, not yet roadmap steps: **[docs/FAIR-LIMITS.md](docs/FAIR-LIMITS.md)**.
+
+| Limit in 1.0 | What makes it smaller |
+| --- | --- |
+| Number of programs | Linux box with Flatpak, Wine for Windows programs, Android room (1.1), web programs in Voyager, *Instead of* page |
+| Games with anti-cheat | Proton through Steam (1.2), open online games; Windows on a second disk for games whose makers block Linux |
+| Newest hardware on day one | Linux driver domain, Mesa and Vulkan, firmware updates, a safe basic screen |
+| A browser equal to Chrome | WebKit with a second engine per tab, Firefox from the Linux box; Chromium only as the last resort |
+
+> **Fair limits.** Neo 1.0 is a young system. It runs thousands of free Linux programs in the Linux box, but not every Windows program. Games whose makers block Linux anti-cheat need Windows, which Neo's boot menu starts with one key. The newest hardware can need an update before it works fully. Voyager uses WebKit, with a second engine for the sites that need one. Every program and device carries a label: Works, Works with a note, Does not work or Not checked.
+
 ## System videos
 
 Two short videos of the system itself, and both use real screenshots from QEMU. The first shows BIOS and UEFI boot, the first window, Neo DOS, keyboard layouts and what is planned for 1.0. The second shows what is new: Dijana on the Bar, her tip after an error and her good night at shutdown, the Meter tile, and the work under the hood (no flicker, USB behind hubs, USB and PCI in Neo DOS). No concept hardware appears in either.
@@ -304,6 +317,7 @@ The **Brain** remembers and connects your projects, people, files and what you a
 | [docs/STATUS.md](docs/STATUS.md) | Milestones and progress |
 | [docs/ROADMAP-1.0.md](docs/ROADMAP-1.0.md), [docs/ROADMAP-1.3.md](docs/ROADMAP-1.3.md) | Every step in order of priority for 1.0, 1.1 and 1.2, and the 1.3 plan; next free step number **1344** (24 December 2026) |
 | [docs/ADDITIONS-MAPPING.md](docs/ADDITIONS-MAPPING.md) | New on 23 December 2026: which documented features had a step and which did not; they now have steps **1001 to 1039** and **1059 to 1065** (BeOS and RISC OS ideas), and four number clashes moved to **1040 to 1058** (Retrofuture, Neo ASIO, the theme kit, Intelligent Crunch) |
+| [docs/FAIR-LIMITS.md](docs/FAIR-LIMITS.md) | Fair limits of 1.0 (programs, anti-cheat games, newest hardware, browser), the free paths that make them smaller, five honest labels, promo text; draft, 31 December 2026 |
 | [docs/BROWSER.md](docs/BROWSER.md) | The Browser in 1.0, 1.1 and 1.2 on one page: engines, search without AI, privacy, slogans, video script; added 12 December 2026 |
 | [docs/FUTURE-READY.md](docs/FUTURE-READY.md) | *Retro but future ready*: the motto, and advanced hardware (3D GUI, local Neural API, the Brain on a quiet chip, system offload, instructions per job) with the rule that everything works without it; steps 832 to 840 (in the roadmap); added 16 December 2026 |
 | [docs/GAMES.md](docs/GAMES.md) | Games in 1.0 and later: own games, Arcade (MAME, DOSBox, ScummVM, RetroArch) and open-source games through Flatpak |
