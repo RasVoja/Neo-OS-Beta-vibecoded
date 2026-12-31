@@ -53,7 +53,7 @@ impl<'a> File<'a> {
 
     /// The file's contents. The large programs are kept packed in the
     /// image as `bin/<name>.z` (Neo Zen, step 401: BOOT: stays small): a
-    /// 4-byte little-endian length, then raw deflate. They show under
+    /// 4-byte little-endian length, then raw LZMA (round 104). They show under
     /// their own names and are unpacked once, on first use, into memory
     /// kept for as long as the system runs.
     pub fn bytes(&self) -> &'a [u8] {
@@ -81,12 +81,11 @@ fn unpacked(name: &str, packed: &[u8]) -> Option<&'static [u8]> {
     }
     let len = u32::from_le_bytes(packed.get(..4)?.try_into().ok()?) as usize;
     let mut out = alloc::vec![0u8; len];
-    match neo_zip::inflate::inflate(&packed[4..], &mut out) {
-        Ok(n) if n == len => {}
-        _ => {
-            crate::kprintln!("BOOT: {} is damaged (it does not unpack)", name);
-            return None;
-        }
+    let mut room = alloc::vec![0u16; neo_zip::lzma::ROOM];
+    let model = neo_zip::lzma::Model::within(room.as_mut_slice().try_into().ok()?);
+    if neo_zip::lzma::unlzma(&packed[4..], &mut out, model).is_err() {
+        crate::kprintln!("BOOT: {} is damaged (it does not unpack)", name);
+        return None;
     }
     let d: &'static [u8] = alloc::vec::Vec::leak(out);
     UNPACKED.lock().push((alloc::string::String::from(name), d));

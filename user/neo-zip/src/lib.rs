@@ -15,6 +15,7 @@
 
 pub mod deflate;
 pub mod inflate;
+pub mod lzma;
 #[cfg(test)]
 mod slow;
 
