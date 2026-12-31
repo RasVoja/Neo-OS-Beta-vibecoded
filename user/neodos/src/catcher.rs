@@ -1185,7 +1185,7 @@ fn menu(e: &Win) -> ([Entry<'static>; 10], [&'static [u8]; 10]) {
             Entry::new(w("Obriši", "Delete"), "X").when(some).then_line(),
             Entry::new(w("Podešavanja zvuka", "Sound settings"), "Win+,"),
         ],
-        [b"r", b" ", b"i", b"k", b"w", b"l", b"e", b"b", b"x", &[0, 2]],
+        [b"r", b" ", b"i", b"k", b"w", b"l", b"e", b"b", b"x", &[0, 1]],
     )
 }
 

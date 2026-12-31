@@ -15,6 +15,7 @@
 //! Amiga's MultiView over a list (Commodore, 1992), Feedback Hub (Windows,
 //! 2015).
 
+use crate::ctxrun::{row, Ctx, Row};
 use crate::tester::{self, MOST};
 use crate::tr;
 use neo_gfx::{Canvas, Event, Window};
@@ -53,6 +54,18 @@ const BUTTONS: [(&str, &str, &[u8]); 8] = [
     ("Izvezi", "Export", b"e"),
     ("Prijavi grešku", "Report a bug", b"r"),
     ("?", "?", b"\x1bOP"),
+];
+
+const MENU: [Row; 9] = [
+    row("Prošao", "Passed", ("P", "P"), b"p"),
+    row("Pao", "Failed", ("F", "F"), b"f"),
+    row("Preskoči", "Skip", ("S", "S"), b"s"),
+    row("Ponovo otvoren", "Open again", ("Razmak", "Space"), b" ").under(),
+    row("Komentar…", "Comment…", ("C", "C"), b"c").under(),
+    row("Samo otvoreni zadaci", "Only open tasks", ("O", "O"), b"o"),
+    row("Izvezi rezultate", "Export the results", ("E", "E"), b"e"),
+    row("Prijavi grešku…", "Report a bug…", ("R", "R"), b"r").under(),
+    row("Pomoć", "Help", ("F1", "F1"), b"\x1bOP"),
 ];
 
 fn button_at(k: usize) -> (i32, i32) {
@@ -402,7 +415,7 @@ pub fn open() {
         st.sel = k;
         st.scroll();
     }
-    let mut ctx = crate::ctxrun::Ctx::new();
+    let mut ctx = Ctx::new();
     let mut esc = 0u8;
     let mut redraw = true;
     'run: loop {
@@ -464,6 +477,27 @@ pub fn open() {
                     }
                     _ => {}
                 }
+                continue;
+            }
+            let took = ctx.table(&e, (W, H), |_, y| {
+                let k = st.top + ((y - Y0).max(0) / LH) as usize;
+                if y >= Y0 && y < Y0 + ROWS as i32 * LH && k < st.shown_n {
+                    st.sel = k;
+                }
+                // No task to mark when the list is empty.
+                let open = st.task().is_some_and(|t| marks[t.n as usize - 1] == b' ');
+                (
+                    &MENU,
+                    if st.shown_n == 0 {
+                        !0b11111
+                    } else if open {
+                        !(1 << 3)
+                    } else {
+                        !0
+                    },
+                )
+            });
+            if took {
                 continue;
             }
             let mut key: Option<u8> = None;
@@ -597,11 +631,16 @@ pub fn open() {
                 _ => {}
             }
         }
+        redraw |= ctx.settle();
         if esc == 1 {
             break;
         }
         if redraw {
             draw(&win.canvas, &st, text, &marks, tester::notes());
+            ctx.paint(
+                &win,
+                &neo_gfx::ctxmenu::Colors { page: PAGE, ink: INK, muted: MUTED, accent: ACCENT, line: BAR },
+            );
             let _ = win.drawn();
             redraw = false;
         }

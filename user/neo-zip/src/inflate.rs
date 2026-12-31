@@ -13,49 +13,70 @@ pub enum Error {
     Full,
 }
 
+/// Bits from a 64-bit store, filled eight bytes at a time (step 1479).
 struct Bits<'a> {
     data: &'a [u8],
     at: usize,
-    bit: u32,
+    bit: u64,
     bits: u32,
 }
 
 impl Bits<'_> {
-    fn need(&mut self, n: u32) -> Result<(), Error> {
-        while self.bits < n {
-            let b = *self.data.get(self.at).ok_or(Error::Short)?;
-            self.at += 1;
-            self.bit |= (b as u32) << self.bits;
-            self.bits += 8;
+    /// Fills the store to at least 56 bits, or with all there is.
+    #[inline(always)]
+    fn refill(&mut self) {
+        if let Some(b) = self.data.get(self.at..self.at + 8) {
+            let v = u64::from_le_bytes([b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7]]);
+            self.bit |= v << self.bits;
+            let n = (63 - self.bits) / 8;
+            self.at += n as usize;
+            self.bits += n * 8;
+            // Only whole bytes that were counted stay in the store.
+            self.bit &= (1u64 << self.bits) - 1;
+        } else {
+            while self.bits <= 48 && self.at < self.data.len() {
+                self.bit |= (self.data[self.at] as u64) << self.bits;
+                self.at += 1;
+                self.bits += 8;
+            }
         }
-        Ok(())
     }
+    #[inline(always)]
     fn take(&mut self, n: u32) -> Result<u32, Error> {
-        if n == 0 {
-            return Ok(0);
+        if self.bits < n {
+            self.refill();
+            if self.bits < n {
+                return Err(Error::Short);
+            }
         }
-        self.need(n)?;
-        let v = self.bit & ((1u32 << n) - 1);
+        let v = self.bit & ((1u64 << n) - 1);
         self.bit >>= n;
         self.bits -= n;
-        Ok(v)
+        Ok(v as u32)
     }
+    /// To a byte's edge, with the whole bytes in the store given back.
     fn byte_align(&mut self) {
-        let drop = self.bits % 8;
-        self.bit >>= drop;
-        self.bits -= drop;
+        self.at -= (self.bits / 8) as usize;
+        self.bit = 0;
+        self.bits = 0;
     }
 }
 
-/// A canonical Huffman table: counts per length and symbols in order.
+/// Codes up to this long come from the table in one look.
+const FAST: u32 = 9;
+
+/// A canonical Huffman table: counts per length and symbols in order, and
+/// for the short codes a table by the next nine bits (length in the top
+/// four bits, 0 = a longer code).
 struct Huffman {
     count: [u16; 16],
     symbol: [u16; 288],
+    fast: [u16; 1 << FAST],
 }
 
 impl Huffman {
     fn new(lengths: &[u8]) -> Result<Huffman, Error> {
-        let mut h = Huffman { count: [0; 16], symbol: [0; 288] };
+        let mut h = Huffman { count: [0; 16], symbol: [0; 288], fast: [0; 1 << FAST] };
         for &l in lengths {
             h.count[l as usize] += 1;
         }
@@ -69,19 +90,48 @@ impl Huffman {
             }
         }
         let mut offs = [0u16; 16];
+        let mut next = [0u16; 16];
         for len in 1..15 {
             offs[len + 1] = offs[len] + h.count[len];
+            next[len + 1] = (next[len] + h.count[len]) << 1;
         }
         for (sym, &l) in lengths.iter().enumerate() {
             if l != 0 {
                 h.symbol[offs[l as usize] as usize] = sym as u16;
                 offs[l as usize] += 1;
+                let code = next[l as usize];
+                next[l as usize] += 1;
+                if l as u32 <= FAST {
+                    // The code comes most significant bit first.
+                    let mut k = (code.reverse_bits() >> (16 - l)) as usize;
+                    while k < 1 << FAST {
+                        h.fast[k] = (l as u16) << 12 | sym as u16;
+                        k += 1 << l;
+                    }
+                }
             }
         }
         Ok(h)
     }
 
+    #[inline(always)]
     fn decode(&self, b: &mut Bits) -> Result<u16, Error> {
+        if b.bits < 15 {
+            b.refill();
+        }
+        let e = self.fast[(b.bit & ((1 << FAST) - 1)) as usize];
+        let l = (e >> 12) as u32;
+        if l > 0 && l <= b.bits {
+            b.bit >>= l;
+            b.bits -= l;
+            return Ok(e & 0xFFF);
+        }
+        self.long(b)
+    }
+
+    /// A code longer than the table, or the end of the data.
+    #[cold]
+    fn long(&self, b: &mut Bits) -> Result<u16, Error> {
         let (mut code, mut first, mut index) = (0i32, 0i32, 0i32);
         for len in 1..16 {
             code |= b.take(1)? as i32;
@@ -122,10 +172,17 @@ pub fn inflate(data: &[u8], out: &mut [u8]) -> Result<usize, Error> {
                 if len != !nlen & 0xFFFF {
                     return Err(Error::Bad);
                 }
-                for _ in 0..len {
-                    let byte = b.take(8)? as u8;
-                    *out.get_mut(n).ok_or(Error::Full)? = byte;
-                    n += 1;
+                // The four bytes just read may have filled the store again.
+                b.byte_align();
+                let have = len.min(data.len() - b.at);
+                if have > out.len() - n {
+                    return Err(Error::Full);
+                }
+                out[n..n + have].copy_from_slice(&data[b.at..b.at + have]);
+                b.at += have;
+                n += have;
+                if have < len {
+                    return Err(Error::Short);
                 }
             }
             1 => {
@@ -209,8 +266,15 @@ fn codes(b: &mut Bits, lit: &Huffman, dist: &Huffman, out: &mut [u8], mut n: usi
             if n + len > out.len() {
                 return Err(Error::Full);
             }
-            for k in 0..len {
-                out[n + k] = out[n + k - back];
+            if back >= len {
+                out.copy_within(n - back..n - back + len, n);
+            } else if back == 1 {
+                let v = out[n - 1];
+                out[n..n + len].fill(v);
+            } else {
+                for k in n..n + len {
+                    out[k] = out[k - back];
+                }
             }
             n += len;
         }

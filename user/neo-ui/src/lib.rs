@@ -117,9 +117,17 @@ pub const A_COLOUR: u32 = 9;
 pub const A_STATE: u32 = 10;
 /// A list's sort arrow (K40): 0 none, 1 up (A to Ž), 2 down.
 pub const A_SORT: u32 = 11;
+/// Rows a person may change (K33, K34): F2 or a click on the chosen row
+/// edits it; tabs get a + and a close mark; rows and tabs move by drag.
+pub const A_EDIT: u32 = 12;
+/// A list's columns (K33): cells stand between `;`, the first row holds
+/// the titles; a click on a title sorts by it, a drag moves the column.
+pub const A_COLUMNS: u32 = 13;
+/// The column the list is sorted by, from 0.
+pub const A_SORT_COLUMN: u32 = 14;
 
 /// Every attribute: number, name, Amiga alias, kind.
-pub const ATTRS: [(u32, &str, &str, Kind); 11] = [
+pub const ATTRS: [(u32, &str, &str, Kind); 14] = [
     (A_VALUE, "value", "MUIA_Numeric_Value", Kind::Number),
     (A_MIN, "min", "MUIA_Numeric_Min", Kind::Number),
     (A_MAX, "max", "MUIA_Numeric_Max", Kind::Number),
@@ -131,6 +139,9 @@ pub const ATTRS: [(u32, &str, &str, Kind); 11] = [
     (A_COLOUR, "colour", "MUIA_Coloradjust_RGB", Kind::Colour),
     (A_STATE, "state", "MUIA_Lamp_Color", Kind::Number),
     (A_SORT, "sort", "MUIA_List_SortColumn", Kind::Number),
+    (A_EDIT, "edit", "MUIA_List_DragSortable", Kind::YesNo),
+    (A_COLUMNS, "columns", "MUIA_List_Format", Kind::Number),
+    (A_SORT_COLUMN, "sortcolumn", "MUIA_List_SortColumn2", Kind::Number),
 ];
 
 pub fn attr_by_name(name: &str) -> Option<u32> {
@@ -174,7 +185,7 @@ struct Note {
 const ATTR_SLOTS: usize = 10;
 /// Room for an object's text; a list's or the tabs' rows share it,
 /// with `|` between them.
-const TEXT_MAX: usize = 192;
+const TEXT_MAX: usize = 512;
 /// The most rows a list or tabs keep.
 pub const ROWS_MAX: usize = 32;
 
@@ -225,6 +236,31 @@ pub enum Role {
     Accent,
 }
 
+/// A part of a list or of tabs under a point.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Part {
+    /// A row, or a tab.
+    Row(usize),
+    /// A column's title.
+    Title(usize),
+    /// A tab's close mark.
+    Close(usize),
+    /// The + after the last tab.
+    Add,
+}
+
+/// The longest text edited in place.
+pub const EDIT_MAX: usize = 48;
+
+#[derive(Clone, Copy)]
+struct Edit {
+    id: Id,
+    row: usize,
+    cell: usize,
+    buf: [u8; EDIT_MAX],
+    n: usize,
+}
+
 /// What draws the objects: Neo Kit's canvas on the desk, letters in Neo DOS.
 pub trait Paint {
     fn fill(&mut self, r: (i32, i32, i32, i32), role: Role);
@@ -234,6 +270,16 @@ pub trait Paint {
         self.fill(r, Role::Accent);
     }
     fn frame(&mut self, r: (i32, i32, i32, i32), role: Role);
+    /// A button's body in the look's button set (K40); false: a plain
+    /// frame is drawn.
+    fn button(&mut self, _r: (i32, i32, i32, i32), _focus: bool, _on: bool) -> bool {
+        false
+    }
+    /// A lamp's picture, `state` as `A_STATE` (K35); false: the shape is
+    /// written with letters.
+    fn lamp(&mut self, _r: (i32, i32, i32, i32), _state: i64) -> bool {
+        false
+    }
     fn text(&mut self, x: i32, y: i32, s: &str, role: Role);
 }
 
@@ -245,6 +291,10 @@ pub struct Ui<const N: usize, const M: usize> {
     depth: u8,
     /// The object the keyboard works on (Tab moves it), or NONE.
     focus: Id,
+    /// The row edited in place, if any.
+    edit: Option<Edit>,
+    /// Where the button went down: the object and its part.
+    held: Option<(Id, Part)>,
 }
 
 /// The keys an object answers when it has the focus (step 1327).
@@ -284,14 +334,19 @@ fn chars(s: &str) -> i32 {
 
 impl<const N: usize, const M: usize> Ui<N, M> {
     pub const fn new() -> Self {
-        Ui { objs: [EMPTY; N], notes: [None; M], depth: 0, focus: NONE }
+        Ui { objs: [EMPTY; N], notes: [None; M], depth: 0, focus: NONE, edit: None, held: None }
     }
 
     /// Takes every object and note away.
     pub fn clear(&mut self) {
-        self.objs = [EMPTY; N];
+        // One by one: a whole array would first stand on the stack.
+        for o in self.objs.iter_mut() {
+            *o = EMPTY;
+        }
         self.notes = [None; M];
         self.focus = NONE;
+        self.edit = None;
+        self.held = None;
     }
 
     /// Does this object take keys (and so the focus)?
@@ -735,12 +790,23 @@ impl<const N: usize, const M: usize> Ui<N, M> {
         let (rows, k) = self.rows(id);
         let (mut order, _) = self.row_order(id);
         let t = self.objs[id as usize].text;
-        let text = |i: usize| core::str::from_utf8(&t[rows[i].0..rows[i].1]).unwrap_or("");
+        // With columns the titles stay first and the chosen column counts.
+        let cols = self.columns(id);
+        let by = self.get(id, A_SORT_COLUMN).unwrap_or(0).max(0) as usize;
+        let from = (cols > 1) as usize;
+        let text = |i: usize| {
+            let row = core::str::from_utf8(&t[rows[i].0..rows[i].1]).unwrap_or("");
+            if cols > 1 {
+                row.split(';').nth(by).unwrap_or("")
+            } else {
+                row
+            }
+        };
         // Insertion sort: lists are short and there is no allocation.
-        for i in 1..k {
+        for i in from + 1..k {
             let mut j = i;
-            while j > 0 && {
-                let c = serbian_cmp(text(order[j - 1]), text(order[j]));
+            while j > from && {
+                let c = cell_cmp(text(order[j - 1]), text(order[j]));
                 if down {
                     c == core::cmp::Ordering::Less
                 } else {
@@ -754,6 +820,267 @@ impl<const N: usize, const M: usize> Ui<N, M> {
         self.rebuild(id, &order[..k], None, None)?;
         self.put(id, A_SORT, if down { 2 } else { 1 });
         Ok(())
+    }
+
+    fn live(&self, id: Id) -> bool {
+        self.get(id, A_EDIT) == Some(1) && self.get(id, A_DISABLED) != Some(1)
+    }
+
+    /// A list's columns, at least 1.
+    fn columns(&self, id: Id) -> usize {
+        match self.class(id) {
+            Some(Class::List) => self.get(id, A_COLUMNS).unwrap_or(1).clamp(1, 8) as usize,
+            _ => 1,
+        }
+    }
+
+    /// Each column's width in letters, with two between columns.
+    fn widths(&self, id: Id) -> ([i32; 8], usize) {
+        let k = self.columns(id);
+        let mut w = [0i32; 8];
+        for r in self.text(id).split('|') {
+            for (c, cell) in r.split(';').take(k).enumerate() {
+                w[c] = w[c].max(chars(cell) + 2);
+            }
+        }
+        (w, k)
+    }
+
+    /// The part of a list or of tabs under a point, as painted.
+    pub fn part(&self, id: Id, x: i32, y: i32) -> Option<Part> {
+        let r = self.rect(id);
+        let unit = cw(r, self.min_size(id, &LETTERS));
+        match self.class(id)? {
+            Class::List => {
+                let lh = if unit > 1 { 16 } else { 1 };
+                let (_, k) = self.rows(id);
+                if y <= r.1 {
+                    return None;
+                }
+                let line = ((y - r.1 - 1) / lh) as usize;
+                let titles = self.columns(id) > 1;
+                if titles && line == 0 {
+                    let (w, cols) = self.widths(id);
+                    let mut at = r.0 + 2 * unit;
+                    for (c, wide) in w[..cols].iter().enumerate() {
+                        if x < at + wide * unit {
+                            return Some(Part::Title(c));
+                        }
+                        at += wide * unit;
+                    }
+                    return Some(Part::Title(cols - 1));
+                }
+                let n = self.top(id, r, lh) + line;
+                (n < k).then_some(Part::Row(n))
+            }
+            Class::Tabs => {
+                let live = self.live(id);
+                let pick = self.get(id, A_VALUE).unwrap_or(0) as usize;
+                let mut at = r.0;
+                for (i, s) in self.text(id).split('|').enumerate() {
+                    let close = live && i == pick;
+                    let w = (chars(s) + 2 + 2 * close as i32) * unit;
+                    if x >= at && x < at + w {
+                        return Some(if close && x >= at + w - 3 * unit { Part::Close(i) } else { Part::Row(i) });
+                    }
+                    at += w;
+                }
+                (live && x >= at && x < at + 3 * unit).then_some(Part::Add)
+            }
+            _ => None,
+        }
+    }
+
+    /// The column under `x` in a list.
+    fn cell_at(&self, id: Id, x: i32) -> usize {
+        let r = self.rect(id);
+        let unit = cw(r, self.min_size(id, &LETTERS));
+        let (w, cols) = self.widths(id);
+        let mut at = r.0 + 2 * unit;
+        for (c, wide) in w[..cols].iter().enumerate() {
+            at += wide * unit;
+            if x < at {
+                return c;
+            }
+        }
+        cols - 1
+    }
+
+    /// The first row a list shows, so that the chosen one is in sight (with
+    /// titles, the titles stay on top).
+    fn top(&self, id: Id, r: (i32, i32, i32, i32), lh: i32) -> usize {
+        let pick = self.get(id, A_VALUE).unwrap_or(0) as usize;
+        let room = ((r.3 - 2) / lh).max(1) as usize;
+        pick.saturating_sub(room - 1)
+    }
+
+    /// The button let go at a point (K33, K34): on another row or tab the
+    /// held one moves there, on another title the column does; on the same
+    /// title the list is sorted by it, and turned over the second time.
+    pub fn release(&mut self, x: i32, y: i32) -> Option<Id> {
+        let (id, from) = self.held.take()?;
+        let to = self.part(id, x, y)?;
+        match (from, to) {
+            (Part::Row(a), Part::Row(b)) if a != b && self.live(id) => {
+                self.move_row(id, a, b).ok()?;
+                let _ = self.set(id, A_VALUE, b as i64);
+            }
+            (Part::Title(a), Part::Title(b)) if a == b => {
+                let again = self.get(id, A_SORT) == Some(1) && self.get(id, A_SORT_COLUMN).unwrap_or(0) == a as i64;
+                self.put(id, A_SORT_COLUMN, a as i64);
+                self.sort_rows(id, again).ok()?;
+            }
+            (Part::Title(a), Part::Title(b)) => self.move_column(id, a, b).ok()?,
+            _ => return None,
+        }
+        Some(id)
+    }
+
+    /// K33: column `from` to place `to`, in the titles and in every row.
+    pub fn move_column(&mut self, id: Id, from: usize, to: usize) -> Result<(), Error> {
+        let k = self.columns(id);
+        if from >= k || to >= k {
+            return Err(Error::NoSuchObject);
+        }
+        let mut out = [0u8; TEXT_MAX];
+        let mut n = 0;
+        let mut push = |s: &str| {
+            let m = s.len().min(TEXT_MAX - n);
+            out[n..n + m].copy_from_slice(&s.as_bytes()[..m]);
+            n += m;
+        };
+        for (i, row) in self.text(id).split('|').enumerate() {
+            if i > 0 {
+                push("|");
+            }
+            for place in 0..k {
+                if place > 0 {
+                    push(";");
+                }
+                // Which old column stands at this place now.
+                let old = match place {
+                    p if p == to => from,
+                    p if from < to && (from..to).contains(&p) => p + 1,
+                    p if to < from && p > to && p <= from => p - 1,
+                    p => p,
+                };
+                push(row.split(';').nth(old).unwrap_or(""));
+            }
+        }
+        if n == TEXT_MAX {
+            return Err(Error::Full);
+        }
+        let sorted = self.get(id, A_SORT_COLUMN).unwrap_or(0) as usize;
+        let now = match sorted {
+            s if s == from => to,
+            s if from < to && s > from && s <= to => s - 1,
+            s if to < from && s >= to && s < from => s + 1,
+            s => s,
+        };
+        self.put(id, A_SORT_COLUMN, now as i64);
+        self.set_text(id, core::str::from_utf8(&out[..n]).unwrap_or(""))
+    }
+
+    /// K33: begins editing the chosen row (or tab) in place; false when
+    /// it may not be changed. With columns, `cell` is the one edited.
+    pub fn edit(&mut self, id: Id, cell: usize) -> bool {
+        let row = self.get(id, A_VALUE).unwrap_or(0) as usize;
+        let (_, k) = self.rows(id);
+        if !self.live(id) || row >= k {
+            return false;
+        }
+        let mut e = Edit { id, row, cell, buf: [0; EDIT_MAX], n: 0 };
+        let whole = self.row(id, row);
+        let old = if self.columns(id) > 1 { whole.split(';').nth(cell).unwrap_or("") } else { whole };
+        if old.len() > EDIT_MAX {
+            return false;
+        }
+        e.buf[..old.len()].copy_from_slice(old.as_bytes());
+        e.n = old.len();
+        self.edit = Some(e);
+        true
+    }
+
+    /// The object edited now, if any.
+    pub fn editing(&self) -> Option<Id> {
+        self.edit.map(|e| e.id)
+    }
+
+    /// A typed byte while editing: Enter keeps, Esc leaves it as it was,
+    /// Tab keeps and goes to the next cell, Backspace takes a letter.
+    /// Returns true when the row was changed.
+    pub fn edit_key(&mut self, b: u8) -> bool {
+        let Some(mut e) = self.edit else { return false };
+        match b {
+            0x1B => self.edit = None,
+            b'\r' | b'\n' | b'\t' => {
+                self.edit = None;
+                let text = core::str::from_utf8(&e.buf[..e.n]).unwrap_or("");
+                let cols = self.columns(e.id);
+                let mut line = [0u8; TEXT_MAX];
+                let mut n = 0;
+                let mut push = |s: &str| {
+                    let m = s.len().min(TEXT_MAX - n);
+                    line[n..n + m].copy_from_slice(&s.as_bytes()[..m]);
+                    n += m;
+                };
+                if cols > 1 {
+                    let old = self.row(e.id, e.row);
+                    for c in 0..cols {
+                        if c > 0 {
+                            push(";");
+                        }
+                        push(if c == e.cell { text } else { old.split(';').nth(c).unwrap_or("") });
+                    }
+                } else {
+                    push(text);
+                }
+                let done = self.set_row(e.id, e.row, core::str::from_utf8(&line[..n]).unwrap_or("")).is_ok();
+                if b == b'\t' && cols > 1 {
+                    self.edit(e.id, (e.cell + 1) % cols);
+                }
+                return done;
+            }
+            8 | 0x7F => {
+                while e.n > 0 {
+                    e.n -= 1;
+                    if e.buf[e.n] & 0xC0 != 0x80 {
+                        break;
+                    }
+                }
+                self.edit = Some(e);
+            }
+            b'|' | b';' => {}
+            b if b >= 0x20 && e.n < EDIT_MAX => {
+                e.buf[e.n] = b;
+                e.n += 1;
+                self.edit = Some(e);
+            }
+            _ => {}
+        }
+        false
+    }
+
+    /// K34: a new tab (or row) after the chosen one, chosen and edited.
+    pub fn open_row(&mut self, id: Id, text: &str) -> bool {
+        let (_, k) = self.rows(id);
+        let at = if k == 0 { 0 } else { (self.get(id, A_VALUE).unwrap_or(0) as usize + 1).min(k) };
+        if !self.live(id) || self.add_row(id, at, text).is_err() {
+            return false;
+        }
+        let _ = self.set(id, A_VALUE, at as i64);
+        self.edit(id, 0)
+    }
+
+    /// K34: closes tab (or row) `n`; the last tab stays.
+    pub fn close_row(&mut self, id: Id, n: usize) -> bool {
+        let (_, k) = self.rows(id);
+        if !self.live(id) || k < 2 || self.columns(id) > 1 && n == 0 || self.remove_row(id, n).is_err() {
+            return false;
+        }
+        let v = self.get(id, A_VALUE).unwrap_or(0);
+        let _ = self.set(id, A_VALUE, if v > n as i64 { v - 1 } else { v.min(k as i64 - 2) });
+        true
     }
 
     /// K36: a link's address, the part of its text after `|` (the label
@@ -821,13 +1148,18 @@ impl<const N: usize, const M: usize> Ui<N, M> {
             Class::List => {
                 let (rows, k) = self.rows(id);
                 let t = self.text(id);
+                let (wide, cols) = self.widths(id);
+                let table: i32 = if cols > 1 { wide[..cols].iter().sum() } else { 0 };
                 let widest = rows[..k].iter().map(|r| chars(&t[r.0..r.1]) + 2).max().unwrap_or(0).max(12);
+                let widest = if cols > 1 { table + 2 } else { widest };
                 let shown = (k as i32).clamp(3, 8);
                 (widest * m.char_w + 2 * m.pad, shown * line + 2 * m.pad)
             }
             Class::Tabs => {
                 let t = self.text(id);
                 let w: i32 = t.split('|').map(|s| chars(s) + 2).sum();
+                // Tabs a person may change: a close mark and a +.
+                let w = w + if self.live(id) { 5 } else { 0 };
                 (w * m.char_w, line + vp)
             }
             Class::ColorPicker => (12 * m.char_w, 2 * line + 2 * m.pad.max(1)),
@@ -911,6 +1243,11 @@ impl<const N: usize, const M: usize> Ui<N, M> {
     /// A click at a point: a button is pressed, a check turns over, a
     /// slider jumps to the place, tabs pick the card. Returns the object.
     pub fn click(&mut self, x: i32, y: i32) -> Option<Id> {
+        self.held = None;
+        // A press while a row is edited keeps what is typed.
+        if self.edit.is_some() {
+            self.edit_key(b'\r');
+        }
         let id = self.hit(x, y)?;
         if self.get(id, A_DISABLED) == Some(1) {
             return Some(id);
@@ -927,18 +1264,27 @@ impl<const N: usize, const M: usize> Ui<N, M> {
             Class::Link => {
                 let _ = self.set(id, A_PRESSED, 1);
             }
-            Class::List => {
-                // The row under the point (one line per row, inside the
-                // frame), as painted.
-                let unit = cw(r, self.min_size(id, &LETTERS));
-                let lh = if unit > 1 { 16 } else { 1 };
-                let rows = self.get(id, A_ENTRIES).unwrap_or(0);
-                let pick = self.get(id, A_VALUE).unwrap_or(0) as usize;
-                let room = ((r.3 - 2) / lh).max(1) as usize;
-                let top = pick.saturating_sub(room - 1) as i64;
-                let n = top + ((y - r.1 - 1) / lh) as i64;
-                if (0..rows).contains(&n) && y > r.1 {
-                    let _ = self.set(id, A_VALUE, n);
+            Class::List | Class::Tabs => {
+                let part = self.part(id, x, y);
+                self.held = part.map(|p| (id, p));
+                match part {
+                    Some(Part::Row(n)) => {
+                        let same = self.get(id, A_VALUE) == Some(n as i64);
+                        let _ = self.set(id, A_VALUE, n as i64);
+                        // A second click on the chosen row of a list edits
+                        // it in place (K33), the cell under the pointer.
+                        if same && self.class(id) == Some(Class::List) && self.live(id) {
+                            let cell = self.cell_at(id, x);
+                            self.edit(id, cell);
+                        }
+                    }
+                    Some(Part::Close(n)) => {
+                        self.close_row(id, n);
+                    }
+                    Some(Part::Add) => {
+                        self.open_row(id, "");
+                    }
+                    _ => {}
                 }
             }
             Class::Slider => {
@@ -946,21 +1292,6 @@ impl<const N: usize, const M: usize> Ui<N, M> {
                 let span = (r.2 - 1).max(1) as i64;
                 let v = lo + (hi - lo) * (x - r.0).clamp(0, r.2 - 1) as i64 / span;
                 let _ = self.set(id, A_VALUE, v);
-            }
-            Class::Tabs => {
-                let t = self.text(id);
-                let mut at = r.0;
-                let mut pick = None;
-                for (i, s) in t.split('|').enumerate() {
-                    let w = (chars(s) + 2) * (r.2 / self.min_size(id, &LETTERS).0.max(1)).max(1);
-                    if x >= at && x < at + w {
-                        pick = Some(i as i64);
-                    }
-                    at += w;
-                }
-                if let Some(p) = pick {
-                    let _ = self.set(id, A_VALUE, p);
-                }
             }
             _ => {}
         }
@@ -985,7 +1316,10 @@ impl<const N: usize, const M: usize> Ui<N, M> {
             Class::Text | Class::About => p.text(r.0, r.1, self.shown(id, &mut buf), ink),
             Class::Link => p.text(r.0, r.1, self.label(id), Role::Accent),
             Class::Button => {
-                p.frame(r, line);
+                let on = self.get(id, A_PRESSED) == Some(1);
+                if !p.button(r, self.focus() == Some(id), on) {
+                    p.frame(r, line);
+                }
                 let unit = cw(r, self.min_size(id, &LETTERS));
                 // On the desk the label sits in the middle of the taller button.
                 let lh = if unit > 1 { 16 } else { 1 };
@@ -1023,7 +1357,10 @@ impl<const N: usize, const M: usize> Ui<N, M> {
                     _ => ("( )", Role::Muted),
                 };
                 let unit = cw(r, self.min_size(id, &LETTERS));
-                p.text(r.0, r.1, shape, role);
+                let state = self.get(id, A_STATE).unwrap_or(0);
+                if !p.lamp((r.0, r.1, 3 * unit, r.3), state) {
+                    p.text(r.0, r.1, shape, role);
+                }
                 p.text(r.0 + 4 * unit, r.1, self.text(id), ink);
             }
             Class::List => {
@@ -1032,31 +1369,84 @@ impl<const N: usize, const M: usize> Ui<N, M> {
                 let lh = if unit > 1 { 16 } else { 1 };
                 let pick = self.get(id, A_VALUE).unwrap_or(0) as usize;
                 let room = ((r.3 - 2) / lh).max(1) as usize;
-                // The chosen row stays in sight.
-                let top = pick.saturating_sub(room - 1);
+                let top = self.top(id, r, lh);
                 let (rows, k) = self.rows(id);
                 let t = self.text(id);
-                for (n, row) in rows[..k].iter().enumerate().skip(top).take(room) {
-                    let y = r.1 + 1 + (n - top) as i32 * lh;
-                    let chosen = n == pick;
+                let (wide, cols) = self.widths(id);
+                let edit = self.edit.filter(|e| e.id == id);
+                for (line, n) in (top..k.min(top + room)).enumerate() {
+                    // The titles stay on the first line.
+                    let n = if cols > 1 && line == 0 { 0 } else { n };
+                    let y = r.1 + 1 + line as i32 * lh;
+                    let chosen = n == pick && !(cols > 1 && n == 0);
                     if chosen {
                         p.text(r.0 + unit, y, ">", Role::Accent);
                     }
-                    p.text(r.0 + 2 * unit, y, &t[row.0..row.1], if chosen { Role::Accent } else { ink });
+                    let role = match () {
+                        _ if chosen => Role::Accent,
+                        _ if cols > 1 && n == 0 => Role::Muted,
+                        _ => ink,
+                    };
+                    let row = &t[rows[n].0..rows[n].1];
+                    let mut at = r.0 + 2 * unit;
+                    let cells = if cols > 1 { cols } else { 1 };
+                    for c in 0..cells {
+                        let cell = if cols > 1 { row.split(';').nth(c).unwrap_or("") } else { row };
+                        match edit {
+                            Some(e) if e.row == n && e.cell.min(cells - 1) == c => {
+                                let s = core::str::from_utf8(&e.buf[..e.n]).unwrap_or("");
+                                p.text(at, y, s, Role::Ink);
+                                p.text(at + chars(s) * unit, y, "_", Role::Accent);
+                            }
+                            _ => p.text(at, y, cell, role),
+                        }
+                        if cols > 1 && n == 0 && self.get(id, A_SORT_COLUMN).unwrap_or(0) == c as i64 {
+                            let arrow = match self.get(id, A_SORT).unwrap_or(0) {
+                                1 => "^",
+                                2 => "v",
+                                _ => "",
+                            };
+                            p.text(at + chars(cell) * unit, y, arrow, Role::Accent);
+                        }
+                        at += wide[c] * unit;
+                    }
                 }
-                match self.get(id, A_SORT).unwrap_or(0) {
-                    1 => p.text(r.0 + r.2 - 2 * unit, r.1, "^", Role::Muted),
-                    2 => p.text(r.0 + r.2 - 2 * unit, r.1, "v", Role::Muted),
-                    _ => {}
+                if cols == 1 {
+                    match self.get(id, A_SORT).unwrap_or(0) {
+                        1 => p.text(r.0 + r.2 - 2 * unit, r.1, "^", Role::Muted),
+                        2 => p.text(r.0 + r.2 - 2 * unit, r.1, "v", Role::Muted),
+                        _ => {}
+                    }
                 }
             }
             Class::Tabs => {
                 let pick = self.get(id, A_VALUE).unwrap_or(0) as usize;
                 let unit = cw(r, self.min_size(id, &LETTERS));
+                let live = self.live(id);
+                let edit = self.edit.filter(|e| e.id == id);
                 let mut at = r.0;
                 for (i, s) in self.text(id).split('|').enumerate() {
+                    let mut buf = [0u8; EDIT_MAX];
+                    let s = match edit {
+                        Some(e) if e.row == i => {
+                            buf = e.buf;
+                            core::str::from_utf8(&buf[..e.n]).unwrap_or("")
+                        }
+                        _ => s,
+                    };
+                    let _ = &buf;
                     p.text(at + unit, r.1, s, if i == pick { Role::Accent } else { Role::Muted });
                     at += (chars(s) + 2) * unit;
+                    if edit.is_some_and(|e| e.row == i) {
+                        p.text(at - unit, r.1, "_", Role::Accent);
+                    }
+                    if live && i == pick {
+                        p.text(at, r.1, "x", Role::Muted);
+                        at += 2 * unit;
+                    }
+                }
+                if live {
+                    p.text(at + unit, r.1, "+", Role::Ink);
                 }
             }
             Class::ColorPicker => {
@@ -1161,6 +1551,14 @@ fn rank(c: char) -> u32 {
         'ћ' => 'т' as u32 * 4 + 2,
         'џ' => 'ч' as u32 * 4 + 2,
         c => c as u32 * 4,
+    }
+}
+
+/// Two cells: numbers by their size, the rest in Serbian order.
+fn cell_cmp(a: &str, b: &str) -> core::cmp::Ordering {
+    match (a.trim().parse::<i64>(), b.trim().parse::<i64>()) {
+        (Ok(x), Ok(y)) => x.cmp(&y),
+        _ => serbian_cmp(a, b),
     }
 }
 
@@ -1591,5 +1989,107 @@ mod tests {
         ui.paint(g, &mut p);
         let row = core::str::from_utf8(&p.grid[1]).unwrap();
         assert!(row.starts_with(" Sat =========== "), "{row}");
+    }
+
+    #[test]
+    fn columns_sort_by_a_title_and_move_by_a_drag() {
+        let mut u: Ui<4, 4> = Ui::new();
+        let l = u.new_object(Class::List, NONE).unwrap();
+        u.set_text(l, "Ime;Str|Žaba;9|Čaj;100|Ada;20").unwrap();
+        u.set(l, A_COLUMNS, 2).unwrap();
+        let (w, h) = u.min_size(l, &LETTERS);
+        u.layout(l, (0, 0, w, h), &LETTERS);
+        // The titles are the first line; Ime begins at 2, Str at 2 + 6.
+        assert_eq!(u.part(l, 3, 1), Some(Part::Title(0)));
+        assert_eq!(u.part(l, 9, 1), Some(Part::Title(1)));
+        assert_eq!(u.part(l, 3, 2), Some(Part::Row(1)));
+        u.click(3, 1);
+        assert_eq!(u.release(3, 1), Some(l));
+        assert_eq!(u.text(l), "Ime;Str|Ada;20|Čaj;100|Žaba;9");
+        // Numbers by size, and the second time turned over.
+        u.click(9, 1);
+        u.release(9, 1);
+        assert_eq!(u.text(l), "Ime;Str|Žaba;9|Ada;20|Čaj;100");
+        u.click(9, 1);
+        u.release(9, 1);
+        assert_eq!(u.text(l), "Ime;Str|Čaj;100|Ada;20|Žaba;9");
+        // A title dragged onto the other: the columns change places, and
+        // the arrow goes along.
+        u.click(3, 1);
+        u.release(9, 1);
+        assert_eq!(u.text(l), "Str;Ime|100;Čaj|20;Ada|9;Žaba");
+        assert_eq!(u.get(l, A_SORT_COLUMN), Some(0));
+        // The list may not be changed: no edit, rows do not move.
+        u.click(3, 2);
+        assert!(u.release(3, 3).is_none() && !u.edit(l, 0));
+    }
+
+    #[test]
+    fn columns_of_three_move_both_ways() {
+        let mut u: Ui<2, 2> = Ui::new();
+        let l = u.new_object(Class::List, NONE).unwrap();
+        u.set_text(l, "a;b;c|1;2;3").unwrap();
+        u.set(l, A_COLUMNS, 3).unwrap();
+        u.move_column(l, 0, 2).unwrap();
+        assert_eq!(u.text(l), "b;c;a|2;3;1");
+        u.move_column(l, 2, 0).unwrap();
+        assert_eq!(u.text(l), "a;b;c|1;2;3");
+        assert!(u.move_column(l, 0, 3).is_err());
+    }
+
+    #[test]
+    fn a_row_is_edited_in_place() {
+        let mut u: Ui<4, 4> = Ui::new();
+        let l = u.new_object(Class::List, NONE).unwrap();
+        u.set_text(l, "mleko|hleb").unwrap();
+        assert!(!u.edit(l, 0));
+        u.set(l, A_EDIT, 1).unwrap();
+        u.layout(l, (0, 0, 14, 5), &LETTERS);
+        u.click(4, 2);
+        assert_eq!((u.get(l, A_VALUE), u.editing()), (Some(1), None));
+        // The second click on the chosen row edits it.
+        u.click(4, 2);
+        assert_eq!(u.editing(), Some(l));
+        u.edit_key(8);
+        for b in "č|;".bytes() {
+            u.edit_key(b);
+        }
+        assert!(u.edit_key(b'\r'));
+        assert_eq!(u.text(l), "mleko|hleč");
+        // Backspace takes a whole letter; Esc keeps the old text.
+        u.edit(l, 0);
+        u.edit_key(8);
+        u.edit_key(0x1B);
+        assert_eq!((u.text(l), u.editing()), ("mleko|hleč", None));
+        // Dragged onto the first row.
+        u.click(4, 2);
+        u.edit_key(0x1B);
+        assert_eq!(u.release(4, 1), Some(l));
+        assert_eq!((u.text(l), u.get(l, A_VALUE)), ("hleč|mleko", Some(0)));
+    }
+
+    #[test]
+    fn tabs_open_and_close() {
+        let mut u: Ui<4, 4> = Ui::new();
+        let g = u.new_object(Class::Tabs, NONE).unwrap();
+        u.set_text(g, "Ada|Beo").unwrap();
+        u.set(g, A_EDIT, 1).unwrap();
+        let (w, h) = u.min_size(g, &LETTERS);
+        u.layout(g, (0, 0, w, h), &LETTERS);
+        // " Ada x  Beo  +": the mark at 5, Beo at 8, + at 13.
+        assert_eq!(u.part(g, 5, 0), Some(Part::Close(0)));
+        assert_eq!(u.part(g, 8, 0), Some(Part::Row(1)));
+        assert_eq!(u.part(g, 13, 0), Some(Part::Add));
+        u.click(13, 0);
+        for b in b"Novi" {
+            u.edit_key(*b);
+        }
+        assert!(u.edit_key(b'\r'));
+        assert_eq!((u.text(g), u.get(g, A_VALUE)), ("Ada|Novi|Beo", Some(1)));
+        assert!(u.close_row(g, 1));
+        assert!(u.close_row(g, 1));
+        assert_eq!((u.text(g), u.get(g, A_VALUE)), ("Ada", Some(0)));
+        // The last one stays.
+        assert!(!u.close_row(g, 0));
     }
 }

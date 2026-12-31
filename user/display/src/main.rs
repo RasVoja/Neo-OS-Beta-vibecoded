@@ -1637,29 +1637,46 @@ struct Compositor {
     scale: i32,
 }
 
-/// Step 1396: the desk pixels a screen pixel `o` covers at `sc` percent
-/// (more than 100): the first, the second (the same when it covers only
-/// one) and the second's share in 256ths.
-fn cover(o: i32, sc: i32, len: i32) -> (i32, i32, u32) {
-    let s0 = o * 25_600 / sc;
-    let s1 = (o + 1) * 25_600 / sc;
-    let a = (s0 >> 8).min(len - 1);
-    let edge = (a + 1) << 8;
-    if s1 <= edge || a + 1 >= len {
-        return (a, a, 0);
-    }
-    (a, a + 1, ((s1 - edge) * 256 / (s1 - s0).max(1)) as u32)
+/// The longest row the screen can take at any scale.
+const LINE: usize = 3 * MAX_DESK_W as usize;
+
+/// What drawing a row at another scale needs (step 1478): which desk pixels
+/// each screen pixel covers, worked out once for a scale, and the desk rows
+/// already made as wide as the screen (two screen rows out of three use the
+/// same ones again).
+struct Lines {
+    /// The scale and the desk's width `cover` was made for.
+    made: (i32, i32),
+    cover: [neo_fast::Cover; LINE],
+    share: [u32; LINE],
+    /// The row being put together.
+    out: [u32; LINE],
+    /// Two desk rows made wide.
+    wide: [[u32; LINE]; 2],
 }
 
-/// Two colours mixed, `w` 256ths of the second.
-fn mix256(c0: u32, c1: u32, w: u32) -> u32 {
-    if w == 0 || c0 == c1 {
-        return c0;
+static mut LINES: Lines = Lines {
+    made: (0, 0),
+    cover: [neo_fast::Cover { a: 0, b: 0 }; LINE],
+    share: [0; LINE],
+    out: [0; LINE],
+    wide: [[0; LINE]; 2],
+};
+
+/// Sends one finished row to the screen.
+///
+/// # Safety
+/// `to` must point to `row.len()` pixels of the mapped framebuffer.
+unsafe fn send_row(to: *mut u32, row: &[u32]) {
+    if FAST_ROWS {
+        // Write-combining memory (step 125) takes the row in bursts.
+        core::ptr::copy_nonoverlapping(row.as_ptr(), to, row.len());
+        return;
     }
-    let v = 256 - w;
-    let rb = ((c0 & 0x00FF_00FF) * v + (c1 & 0x00FF_00FF) * w) >> 8 & 0x00FF_00FF;
-    let g = ((c0 & 0x0000_FF00) * v + (c1 & 0x0000_FF00) * w) >> 8 & 0x0000_FF00;
-    rb | g | c0 & 0xFF00_0000
+    for (k, &c) in row.iter().enumerate() {
+        // Device memory (AArch64) wants one aligned write per pixel.
+        to.add(k).write_volatile(c);
+    }
 }
 
 /// Rows are copied whole where the framebuffer takes wide writes
@@ -1703,6 +1720,24 @@ impl Compositor {
                 };
                 continue;
             }
+            if !lens_rows.contains(&yy) {
+                // The row put together in memory (the night light by the
+                // widest path, the arrow over it), then sent whole.
+                // Safe: only the compositor uses LINES, one row at a time.
+                let l = unsafe { &mut *core::ptr::addr_of_mut!(LINES) };
+                let line = &mut l.out[..(x1 - x0) as usize];
+                // The back buffer holds the row; the range is clipped above.
+                line.copy_from_slice(unsafe {
+                    core::slice::from_raw_parts(self.back.add(row + x0 as usize), (x1 - x0) as usize)
+                });
+                if night > 0 {
+                    neo_fast::tint(line, effects::night_rgb(night));
+                }
+                self.arrow_row(line, x0, yy, k);
+                // The framebuffer holds the row (clipped above).
+                unsafe { send_row(self.front.offset(out + x0 as isize), line) };
+                continue;
+            }
             for xx in x0..x1 {
                 // Both buffers hold desk_w() x desk_h() pixels; the point is inside.
                 let mut c = unsafe { self.back.add(row + xx as usize).read() };
@@ -1744,6 +1779,28 @@ impl Compositor {
         self.copied += ((x1 - x0) * (y1 - y0)) as u64;
     }
 
+    /// The arrow's pixels over one finished row that starts at `x0`, row
+    /// `y` of the screen; `k` screen pixels to one of the arrow's.
+    fn arrow_row(&self, line: &mut [u32], x0: i32, y: i32, k: i32) {
+        let Some((ax, ay)) = self.arrow else { return };
+        let dy = y - ay;
+        if !(0..ARROW_H * k).contains(&dy) {
+            return;
+        }
+        let (body, edge) = pointer_colours();
+        for dx in 0..ARROW_W * k {
+            let at = ax + dx - x0;
+            if at < 0 || at as usize >= line.len() {
+                continue;
+            }
+            match arrow_cell(self.size_shape, (dy / k) as usize, (dx / k) as usize) {
+                b'#' => line[at as usize] = edge,
+                b'o' => line[at as usize] = body,
+                _ => {}
+            }
+        }
+    }
+
     /// `present` at a scale other than 100 % (step 155): at 200 and 300 %
     /// every screen pixel takes the desk pixel under it (nearest, no
     /// blur). At 125, 150 and 175 % (step 1396) nearest would make some
@@ -1751,49 +1808,72 @@ impl Compositor {
     /// the desk pixels it covers by how much of each it covers: every
     /// stroke keeps the same width and text stays even. The arrow is
     /// always drawn by nearest, so it stays crisp.
+    ///
+    /// Since step 1478 it goes a row at a time: a desk row is made wide
+    /// once and kept for the next screen row, two such rows are mixed, and
+    /// the finished row is sent whole. The pixels are the same as before.
     fn present_scaled(&mut self, (x0, y0, x1, y1): (i32, i32, i32, i32)) {
         let k = arrow_scale();
         let sc = self.scale;
-        let smooth = sc % 100 != 0;
-        let (sw, sh) = (desk_w() * sc / 100, desk_h() * sc / 100);
+        let (dw, dh) = (desk_w(), desk_h());
+        let (sw, sh) = ((dw * sc / 100).min(LINE as i32), dh * sc / 100);
         let (sx0, sy0) = (x0 * sc / 100, y0 * sc / 100);
         let (sx1, sy1) = (((x1 * sc + 99) / 100).min(sw), ((y1 * sc + 99) / 100).min(sh));
-        let (body, edge) = pointer_colours();
+        if sx1 <= sx0 {
+            return;
+        }
         let night = effects::night();
+        // Safe: only the compositor uses LINES, and it is one thread.
+        let l = unsafe { &mut *core::ptr::addr_of_mut!(LINES) };
+        if l.made != (sc, dw) {
+            for ox in 0..sw {
+                let (a, b, w) = neo_fast::cover(ox, sc, dw);
+                l.cover[ox as usize] = neo_fast::Cover { a: a as u32, b: b as u32 };
+                l.share[ox as usize] = neo_fast::share_of(w);
+            }
+            l.made = (sc, dw);
+        }
+        let part = sx0 as usize..sx1 as usize;
+        let n = part.len();
+        let mut held = neo_fast::NO_ROWS;
+        let [w0, w1] = &mut l.wide;
+        let back = self.back;
         for oy in sy0..sy1 {
-            let yy = (oy * 100 / sc).min(desk_h() - 1);
-            let row = (yy * desk_w()) as usize;
-            let out = (oy * self.pitch) as isize;
-            let (ya, yb, wy) = cover(oy, sc, desk_h());
-            for ox in sx0..sx1 {
-                let xx = (ox * 100 / sc).min(desk_w() - 1);
-                let px = |x: i32, y: i32| {
-                    // x and y come from cover(), inside the desk_w() x desk_h() back buffer.
-                    unsafe { self.back.add((y * desk_w() + x) as usize).read() }
-                };
-                let c = if smooth {
-                    let (xa, xb, wx) = cover(ox, sc, desk_w());
-                    let top = mix256(px(xa, ya), px(xb, ya), wx);
-                    let bottom = if yb == ya { top } else { mix256(px(xa, yb), px(xb, yb), wx) };
-                    mix256(top, bottom, wy)
-                } else {
-                    // The back buffer holds desk_w() x desk_h() pixels; xx, yy are inside.
-                    unsafe { self.back.add(row + xx as usize).read() }
-                };
-                let mut c = effects::night_px(c, night);
-                if let Some((ax, ay)) = self.arrow {
-                    let (dx, dy) = (xx - ax, yy - ay);
-                    if (0..ARROW_W * k).contains(&dx) && (0..ARROW_H * k).contains(&dy) {
-                        match arrow_cell(self.size_shape, (dy / k) as usize, (dx / k) as usize) {
-                            b'#' => c = edge,
-                            b'o' => c = body,
-                            _ => {}
+            let line = &mut l.out[..n];
+            // scaled_row asks only for rows 0 to dh - 1 of the back buffer.
+            let row = |y: i32| unsafe { core::slice::from_raw_parts(back.add((y * dw) as usize), dw as usize) };
+            neo_fast::scaled_row(
+                line,
+                (&mut w0[..n], &mut w1[..n]),
+                &mut held,
+                (oy, sc, dh),
+                &row,
+                (&l.cover[part.clone()], &l.share[part.clone()]),
+            );
+            if night > 0 {
+                neo_fast::tint(line, effects::night_rgb(night));
+            }
+            // The arrow by nearest: the desk pixel under each screen pixel.
+            if let Some((ax, ay)) = self.arrow {
+                let dy = oy * 100 / sc - ay;
+                if (0..ARROW_H * k).contains(&dy) {
+                    let (body, edge) = pointer_colours();
+                    let from = (ax * sc / 100 - 1).max(sx0);
+                    let to = ((ax + ARROW_W * k) * sc / 100 + 2).min(sx1);
+                    for ox in from..to {
+                        let dx = ox * 100 / sc - ax;
+                        if (0..ARROW_W * k).contains(&dx) {
+                            match arrow_cell(self.size_shape, (dy / k) as usize, (dx / k) as usize) {
+                                b'#' => line[(ox - sx0) as usize] = edge,
+                                b'o' => line[(ox - sx0) as usize] = body,
+                                _ => {}
+                            }
                         }
                     }
                 }
-                // The scaled desk fits the screen (set_scale); one aligned write.
-                unsafe { self.front.offset(out + ox as isize).write_volatile(c) };
             }
+            // The scaled desk fits the screen (set_scale).
+            unsafe { send_row(self.front.offset((oy * self.pitch + sx0) as isize), line) };
         }
         #[cfg(target_arch = "x86_64")]
         unsafe {
@@ -4178,6 +4258,8 @@ static MENU_ROUND: AtomicBool = AtomicBool::new(true);
 /// Step 1433: Quill opens documents with the marks (Prefs › Language and
 /// keyboard, `MENU SET QUILLVIEW OFF`), not as printed.
 static QUILL_MARKS: AtomicBool = AtomicBool::new(false);
+/// Step 617: the button set of Neo Kit programs (Prefs › Look shows it).
+static BUTTON_SET: AtomicU64 = AtomicU64::new(0);
 struct Rounded<'a> {
     s: &'a Screen,
     r: Rect,
@@ -4567,6 +4649,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             // Steps 1423-1426: the day, sums and the status strip.
             MAct::Dos("today", ("Danas (zadaci i rad)", "Today (tasks and work)")),
             MAct::Dos("assist", ("Šta čeka (POMOZI, bez modela)", "What waits (ASSIST, no model)")),
+            MAct::Dos("colour", ("Birač boja i pipeta (BOJA)", "Colour picker and pipette (COLOUR)")),
             MAct::Dos("rate", ("Kursevi (KURS, upisani rukom)", "Rates (RATE, typed by hand)")),
             MAct::Dos("lights", ("Traka stanja (SVETLA)", "Status strip (LIGHTS)")),
         ],
@@ -5201,7 +5284,10 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 8] = ["Catcher", "NeoMusic", "Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci"];
+const SELF_HELP: [&str; 18] = [
+    "Catcher", "NeoMusic", "Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci", "Icons", "Ikone", "Lessons",
+    "Lekcije", "Room", "Soba", "Colour", "Boja", "Tuning", "Merenje",
+];
 
 /// Where a dragged window `ww` wide may go: its title bar stays on the
 /// desk, above the Bar.
@@ -5435,6 +5521,13 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             "menu set deskicons off",
         ),
         // Step 430a: the see-through Bar and menu bar.
+        // Step 617 (K40): the button sets of programs built with Neo Kit.
+        Ctl::Drop(
+            ("Dugmad u programima", "Buttons in programs"),
+            &[("Prate izgled", "Follow the look"), ("Ravna", "Flat"), ("Zaobljena", "Rounded"), ("Iskra", "Iskra")],
+            35,
+            &["ui buttons look", "ui buttons flat", "ui buttons soft", "ui buttons iskra"],
+        ),
         Ctl::Slider(
             ("Providna Traka i meni", "See-through Bar and menu"),
             24,
@@ -5535,6 +5628,8 @@ const HUB_CTLS: [&[Ctl]; 9] = [
         Ctl::Slider(("Čuvar ekrana posle", "Screen saver after"), 6, 1, 30, "setenv save saverwait ", ("min", "min")),
         Ctl::Open(("Energija", "Energy"), "energy"),
         Ctl::Open(("Brzina starta", "Start speed"), "speed budget"),
+        // Step 1477.
+        Ctl::Open(("Podešeno za ovaj PC", "Tuned for this PC"), "tune window"),
         // Round 74, step 770: the Startup Editor's page for event scripts.
         Ctl::Switch(("Skripte događaja", "Event scripts"), 26, "events on", "events off"),
         Ctl::Open(("Skripte događaja: spisak", "Event scripts: the list"), "events"),
@@ -5656,6 +5751,7 @@ fn prefs_now(id: u8) -> Option<u64> {
         24 => Some(BAR_SEE.load(Ordering::Relaxed)),
         25 => b(&MENU_ROUND),
         33 => b(&mini::ON),
+        35 => Some(BUTTON_SET.load(Ordering::Relaxed)),
         34 => Some(QUILL_MARKS.load(Ordering::Relaxed) as u64),
         26 => b(&EVENTS_ON),
         // Steps 1466 to 1474: the sound font, the clicks, the moments' volume.
@@ -5703,6 +5799,9 @@ fn menu_setting(key: u64, v: u64) {
         // Step 696 (the rest): rounded menus, on or square.
         14 => MENU_ROUND.store(v != 0, Ordering::Relaxed),
         // Step 1433: Quill opens as printed (1) or with the marks (0).
+        // Step 1477: the paths chosen for the desk's own drawing.
+        18 => neo_fast::unpack(v),
+        17 => BUTTON_SET.store(v.min(3), Ordering::Relaxed),
         16 => QUILL_MARKS.store(v == 0, Ordering::Relaxed),
         // Round 74 (step 770): Neo DOS says whether event scripts are on
         // (bit 0) and whether DH0:s/on-blank waits for the saver (bit 1).
@@ -7046,7 +7145,7 @@ const VOL_THINGS: [(&str, &str, usize); 4] = [
     ("DH1:", "drawer DH1: go", 34),
     ("DH2:", "drawer DH2: go", 34),
 ];
-/// Bit k: VOL_THINGS k is mounted (from HW 55, every two seconds).
+/// Bit k: VOL_THINGS k is mounted (from HW 58, every two seconds).
 static VOL_ON: AtomicU64 = AtomicU64::new(0);
 /// The partitions' own names (up to 11 bytes), "" for none.
 static mut VOL_LABEL: [([u8; 12], usize); 4] = [([0; 12], 0); 4];
@@ -9641,6 +9740,11 @@ struct Desk {
     /// The window being dragged, where it is going, and where the pointer
     /// grabbed it.
     grab: Option<(usize, (i32, i32), (i32, i32))>,
+    /// The program whose window the left button went down in, and where
+    /// its inside begins (step 617).
+    inside: Option<(Handle, (i32, i32))>,
+    /// The window that asked for the colour of the next click (K39).
+    pick: Option<u64>,
     buttons: u64,
     /// A title and an event port waiting for their window, and who sent
     /// them.
@@ -10788,11 +10892,22 @@ impl Desk {
                     if (0..cw).contains(&cx) && (0..ch).contains(&cy) {
                         // Never wait for a slow program.
                         let _ = neo_rt::try_send(port, neo_rt::EVENT_CLICK, (cx as u64) << 16 | cy as u64, pressed);
+                        if pressed & 1 != 0 {
+                            self.inside = Some((port, (x + 1, y + TITLE_H + 1)));
+                        }
                     }
                 }
             }
         }
         if buttons & 1 == 0 {
+            // Step 617: the program hears where its press ended (a drag);
+            // only a window still on the desk.
+            if let Some((port, (x, y))) = self.inside.take() {
+                if self.windows.iter().flatten().any(|w| w.content.and_then(|c| c.events) == Some(port)) {
+                    let at = |v: i32| (v + 0x4000).clamp(0, 0x7FFF) as u64;
+                    let _ = neo_rt::try_send(port, neo_rt::EVENT_RELEASE, at(px - x) << 16 | at(py - y), 0);
+                }
+            }
             // Let go at an edge: the window takes the half or the whole
             // desk the preview showed (E10, step 428).
             let side = effects::take_snap();
@@ -11431,6 +11546,8 @@ fn neo_main() -> i64 {
     let mut desk = Desk {
         windows: [Some(welcome), None, None, None],
         grab: None,
+        inside: None,
+        pick: None,
         buttons: 0,
         title: None,
         events: None,
@@ -11994,6 +12111,24 @@ fn neo_main() -> i64 {
                             sound::click(0);
                             add(r);
                         }
+                    }
+                    // K39: a window waits for a colour from anywhere; the
+                    // back buffer has no pointer drawn on it.
+                    if let Some(owner) = desk.pick.filter(|_| clicked) {
+                        desk.pick = None;
+                        let c = screen.get(p.0, p.1) & 0xFF_FFFF;
+                        let port = desk
+                            .windows
+                            .iter()
+                            .flatten()
+                            .filter_map(|w| w.content)
+                            .find(|c| c.owner == owner)
+                            .and_then(|c| c.events);
+                        if let Some(port) = port {
+                            let _ = neo_rt::try_send(port, neo_rt::EVENT_COLOUR, c as u64, 0);
+                        }
+                        desk.buttons = buttons;
+                        continue;
                     }
                     // The RESET question (step 149, Q12) takes the click
                     // first while it is open; the RESET square opens it.
@@ -13629,7 +13764,11 @@ fn neo_main() -> i64 {
                         }
                     }
                 }
+                neo_rt::WINDOW_PICK => desk.pick = Some(m.sender),
                 neo_rt::WINDOW_CLOSE => {
+                    if desk.pick == Some(m.sender) {
+                        desk.pick = None;
+                    }
                     if let Some(r) = desk.close(m.sender) {
                         add(r);
                     }

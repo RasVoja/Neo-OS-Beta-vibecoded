@@ -1482,7 +1482,7 @@ fn menu(e: &Ed) -> ([Entry<'static>; 12], [&'static [u8]; 12]) {
     )
 }
 /// Prefs › Sound.
-const SETTINGS: &[u8] = &[0, 2];
+const SETTINGS: &[u8] = &[0, 1];
 
 fn window(shell: &mut Shell, path: Txt, dirty: bool, said: Txt, play: bool) {
     let s = song();

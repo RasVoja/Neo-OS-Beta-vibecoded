@@ -658,6 +658,17 @@ pub const WHEEL_IN_LINES: u64 = 1;
 /// height. A program that can draw at any size draws again at it.
 pub const EVENT_RESIZE: u64 = 19;
 
+/// An event for a window: the left button was let go after a press inside
+/// it (617, drags): `a0` is x << 16 | y, each with 0x4000 added, so a point
+/// left of or above the window stays readable.
+pub const EVENT_RELEASE: u64 = 21;
+/// An event for a window that asked with `WINDOW_PICK` (619, K39): `a0` is
+/// the colour under the pointer, 0xRRGGBB, at the next click anywhere.
+pub const EVENT_COLOUR: u64 = 22;
+/// To the display: the next click anywhere gives its colour to the
+/// window of the sender instead of clicking.
+pub const WINDOW_PICK: u64 = 56;
+
 /// Sends what the keyboards type to `port` (a window's event port), or back
 /// to the console with `None`. Needs the key focus handle the display
 /// service gets.
@@ -1503,8 +1514,12 @@ pub const HW_USB_SPEED: u64 = 51;
 pub const HW_IMAGE_WRITE: u64 = 52;
 /// `which` for `hardware`: the volumes mounted now (S-184, the desk's
 /// disk icons), one a line: `USB0 FAT32 "LABEL"`, `DH1 NTFS "Windows" ro`.
-pub const HW_VOLUMES: u64 = 55;
+pub const HW_VOLUMES: u64 = 58;
 /// `which` for `hardware`: HANGS (S-184 freeze finder), the last record of
 /// a stuck lock or a desk that stopped drawing, or `none`. The desk sends
 /// `beat` in the buffer once a second.
-pub const HW_HANGS: u64 = 56;
+pub const HW_HANGS: u64 = 59;
+/// `which` for `hardware`: TUNE (steps 1477, 1480, 1481). The buffer holds
+/// nothing, `test disk`, `test cores` or `set ahead=.. flight=.. large=..
+/// near=..`; the answer is lines of `name=value` (fortress/src/tune.rs).
+pub const HW_TUNE: u64 = 57;

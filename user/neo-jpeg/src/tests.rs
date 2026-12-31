@@ -102,3 +102,50 @@ fn cut_short_is_refused() {
     // The whole file still decodes.
     assert!(decode(&jpg, &mut band, |_, _, _| {}).is_ok());
 }
+
+/// `cargo test --release -p neo-jpeg -- --ignored --nocapture speed`
+#[test]
+#[ignore]
+fn speed() {
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/");
+    for name in ["c420", "c444"] {
+        let jpg = std::fs::read(format!("{}{}.jpg", dir, name)).unwrap();
+        let i = info(&jpg).unwrap();
+        let mut band = vec![0u32; i.width * 16];
+        let t = std::time::Instant::now();
+        let mut n = 0;
+        while t.elapsed().as_millis() < 300 {
+            decode(std::hint::black_box(&jpg), &mut band, |_, _, px| {
+                std::hint::black_box(px);
+            })
+            .unwrap();
+            n += 1;
+        }
+        println!("{name}: {:.1} Mpx/s", (n * i.width * i.height) as f64 / t.elapsed().as_secs_f64() / 1e6);
+    }
+}
+
+/// The pictures stay the same to the last bit as before step 1479 (a sum
+/// over the pixels, taken with the code of round 96).
+#[test]
+fn the_same_pixels_as_before() {
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/");
+    let mut sums = std::vec::Vec::new();
+    for name in ["c420", "c422", "c444", "grey", "odd", "restart"] {
+        let jpg = std::fs::read(format!("{}{}.jpg", dir, name)).unwrap();
+        let mut band = vec![0u32; info(&jpg).unwrap().width * 16];
+        let mut s = 0xCBF2_9CE4_8422_2325u64;
+        decode(&jpg, &mut band, |_, _, px| px.iter().for_each(|&p| s = (s ^ p as u64).wrapping_mul(0x100_0000_01B3)))
+            .unwrap();
+        sums.push(s);
+    }
+    assert_eq!(sums, WAS);
+}
+const WAS: [u64; 6] = [
+    14372932504985686104,
+    2713463030717265973,
+    4807025715391313147,
+    8056096077003986062,
+    4488130895717646503,
+    4549158821630233690,
+];

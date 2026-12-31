@@ -82,11 +82,39 @@ impl Canvas {
     pub fn rect(&self, x: i32, y: i32, w: i32, h: i32, c: u32) {
         let (x0, y0, x1, y1) = self.clip.get();
         let (xa, xb) = (x.max(x0), (x + w).min(x1));
+        if xb <= xa {
+            return;
+        }
         for yy in y.max(y0)..(y + h).min(y1) {
-            for xx in xa..xb {
-                // Inside the clip, which is inside the canvas.
-                unsafe { self.px.add((yy * self.w + xx) as usize).write_volatile(c) };
+            if xb - xa < 16 {
+                for xx in xa..xb {
+                    // Inside the clip, which is inside the canvas.
+                    unsafe { self.px.add((yy * self.w + xx) as usize).write_volatile(c) };
+                }
+                continue;
             }
+            // The same for a longer row: by the widest path (step 1478).
+            let row = unsafe {
+                core::slice::from_raw_parts_mut(self.px.add((yy * self.w + xa) as usize), (xb - xa) as usize)
+            };
+            neo_fast::fill(row, c);
+        }
+    }
+
+    /// Multiplies each channel of the pixels in a rectangle (inside the
+    /// clip) by its 256ths: shadows and dimmed windows (step 1478).
+    pub fn tint(&self, (x, y, w, h): Rect, rgb: (u32, u32, u32)) {
+        let (x0, y0, x1, y1) = self.clip.get();
+        let (xa, xb) = (x.max(x0), (x + w).min(x1));
+        if xb <= xa {
+            return;
+        }
+        for yy in y.max(y0)..(y + h).min(y1) {
+            // Inside the clip, which is inside the canvas.
+            let row = unsafe {
+                core::slice::from_raw_parts_mut(self.px.add((yy * self.w + xa) as usize), (xb - xa) as usize)
+            };
+            neo_fast::tint(row, rgb);
         }
     }
 
@@ -325,6 +353,11 @@ pub enum Event {
     WheelLines(i64),
     /// The window's inside got a new size (step 139): width, height.
     Resize(i32, i32),
+    /// The left button let go after a press in the window; only for a
+    /// window that asked with `want_release` (617).
+    Release { x: i32, y: i32 },
+    /// The colour picked with `pick_colour`.
+    Colour(u32),
 }
 
 /// Windows this program asked for since it started (Neo DOS: did a
@@ -343,6 +376,7 @@ pub struct Window {
     events: Handle,
     /// `WINDOW_SECOND` for a card beside the program's window, else 0.
     second: u64,
+    releases: core::cell::Cell<bool>,
 }
 
 /// What runs when a window has no event waiting (a lesson's card).
@@ -392,7 +426,7 @@ impl Window {
         neo_rt::send_handle(display, neo_rt::WINDOW_EVENTS | second, 0, events)?;
         let block = if (max_w, max_h) == (w, h) { 0 } else { (max_w as u64) << 48 | (max_h as u64) << 32 };
         neo_rt::send_handle(display, neo_rt::WINDOW_OPEN | second, block | (w as u64) << 16 | h as u64, shared)?;
-        Ok(Window { canvas, display, events, second })
+        Ok(Window { canvas, display, events, second, releases: core::cell::Cell::new(false) })
     }
 
     /// Asks the display service to show what was drawn.
@@ -425,12 +459,27 @@ impl Window {
                     Event::Key(m.a0 as u8)
                 }
                 neo_rt::EVENT_QUIT => Event::Quit,
+                neo_rt::EVENT_RELEASE if self.releases.get() => {
+                    Event::Release { x: (m.a0 >> 16) as i32 - 0x4000, y: (m.a0 & 0xFFFF) as i32 - 0x4000 }
+                }
+                neo_rt::EVENT_COLOUR => Event::Colour(m.a0 as u32),
                 neo_rt::EVENT_WHEEL if m.a1 == neo_rt::WHEEL_IN_LINES => Event::WheelLines(m.a0 as i64),
                 neo_rt::EVENT_WHEEL => Event::Wheel(m.a0 as i64),
                 neo_rt::EVENT_RESIZE => Event::Resize((m.a0 >> 16) as i32 & 0xFFFF, m.a0 as i32 & 0xFFFF),
                 _ => continue,
             }));
         }
+    }
+
+    /// From now on the window also hears when the left button is let go.
+    pub fn want_release(&self) {
+        self.releases.set(true);
+    }
+
+    /// The next click anywhere on the desk gives its colour
+    /// (`Event::Colour`) and does nothing else.
+    pub fn pick_colour(&self) -> Result<(), Error> {
+        neo_rt::send(self.display, neo_rt::WINDOW_PICK | self.second, 0, 0)
     }
 
     /// Takes the window off the screen.

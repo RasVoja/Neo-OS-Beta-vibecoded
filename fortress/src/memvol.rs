@@ -33,14 +33,7 @@ const CAP_BYTES: u64 = 64 * 1024 * 1024;
 const MAX_FILES: usize = 512;
 
 pub fn crc32(data: &[u8]) -> u32 {
-    let mut crc = !0u32;
-    for &b in data {
-        crc ^= b as u32;
-        for _ in 0..8 {
-            crc = (crc >> 1) ^ (0xEDB8_8320 & (crc & 1).wrapping_neg());
-        }
-    }
-    !crc
+    neo_zip::crc32(data)
 }
 
 pub fn used(v: usize) -> u64 {

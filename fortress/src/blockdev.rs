@@ -21,7 +21,7 @@ use crate::sync::SpinLock;
 use alloc::collections::BTreeMap;
 use alloc::string::String;
 use alloc::vec::Vec;
-use core::sync::atomic::{AtomicU64, Ordering};
+use core::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 
 /// A disk.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -50,8 +50,12 @@ pub enum Dev {
 }
 
 const PIECE: usize = 4096;
-/// Pieces read at once when the next ones are not in the cache.
-const AHEAD: usize = 16;
+/// Pieces read at once when the next ones are not in the cache: 16 unless
+/// `TUNE` measured something better for this disk (step 1480).
+pub static AHEAD: AtomicUsize = AtomicUsize::new(PLAIN_AHEAD);
+pub const PLAIN_AHEAD: usize = 16;
+/// Most pieces in one read (1 MiB).
+const MOST: usize = 256;
 
 pub static HITS: AtomicU64 = AtomicU64::new(0);
 pub static MISSES: AtomicU64 = AtomicU64::new(0);
@@ -61,6 +65,9 @@ pub static AHEAD_US: AtomicU64 = AtomicU64::new(0);
 struct Cache {
     /// (disk, piece number) -> (bytes, last used).
     pieces: BTreeMap<(Dev, u64), (alloc::boxed::Box<[u8; PIECE]>, u64)>,
+    /// When each piece was last used -> which one, so the oldest is found at
+    /// once (step 1480; before, every new piece looked through them all).
+    order: BTreeMap<u64, (Dev, u64)>,
     clock: u64,
     max: usize,
 }
@@ -75,7 +82,8 @@ fn cache_max() -> usize {
 
 fn with_cache<R>(f: impl FnOnce(&mut Cache) -> R) -> R {
     let mut c = CACHE.lock();
-    let c = c.get_or_insert_with(|| Cache { pieces: BTreeMap::new(), clock: 0, max: cache_max() });
+    let c =
+        c.get_or_insert_with(|| Cache { pieces: BTreeMap::new(), order: BTreeMap::new(), clock: 0, max: cache_max() });
     f(c)
 }
 
@@ -83,28 +91,37 @@ impl Cache {
     fn get(&mut self, key: (Dev, u64)) -> Option<&[u8; PIECE]> {
         self.clock += 1;
         let now = self.clock;
+        let order = &mut self.order;
         self.pieces.get_mut(&key).map(|(b, used)| {
+            order.remove(used);
+            order.insert(now, key);
             *used = now;
             &**b
         })
     }
     fn put(&mut self, key: (Dev, u64), data: &[u8]) {
         self.clock += 1;
-        if !self.pieces.contains_key(&key) && self.pieces.len() >= self.max {
+        if let Some((_, used)) = self.pieces.get(&key) {
+            self.order.remove(used);
+        } else if self.pieces.len() >= self.max {
             // Drop the one used longest ago.
-            if let Some(old) = self.pieces.iter().min_by_key(|(_, (_, u))| *u).map(|(k, _)| *k) {
+            if let Some((_, old)) = self.order.pop_first() {
                 self.pieces.remove(&old);
             }
         }
         let mut b = alloc::boxed::Box::new([0u8; PIECE]);
         b[..data.len()].copy_from_slice(data);
         self.pieces.insert(key, (b, self.clock));
+        self.order.insert(self.clock, key);
     }
 }
 
 /// Forgets what the cache holds of `dev` (it went away or changed).
 pub fn forget(dev: Dev) {
-    with_cache(|c| c.pieces.retain(|k, _| k.0 != dev));
+    with_cache(|c| {
+        c.pieces.retain(|k, _| k.0 != dev);
+        c.order.retain(|_, k| k.0 != dev);
+    });
 }
 
 /// The cache: (pieces held, most pieces, hits, misses).
@@ -146,13 +163,9 @@ pub fn writable(dev: Dev) -> bool {
 
 fn raw_read(dev: Dev, block: u64, buf: &mut [u8]) -> Result<(), &'static str> {
     match dev {
-        Dev::Dh0 => {
-            // Eight sectors a request (virtio's limit here).
-            for (i, chunk) in buf.chunks_mut(4096).enumerate() {
-                crate::virtio_blk::read(block + (i * 8) as u64, chunk)?;
-            }
-            Ok(())
-        }
+        // The whole transfer in one call (step 1480): an NVMe disk then works
+        // on several pieces at once.
+        Dev::Dh0 => crate::virtio_blk::read(block, buf),
         #[cfg(target_arch = "x86_64")]
         Dev::Usb(id) => crate::usbstore::read(crate::usbstore::find(id).ok_or("the stick was pulled out")?, block, buf),
         #[cfg(target_arch = "x86_64")]
@@ -168,12 +181,7 @@ fn raw_read(dev: Dev, block: u64, buf: &mut [u8]) -> Result<(), &'static str> {
 
 fn raw_write(dev: Dev, block: u64, buf: &[u8]) -> Result<(), &'static str> {
     match dev {
-        Dev::Dh0 => {
-            for (i, chunk) in buf.chunks(4096).enumerate() {
-                crate::virtio_blk::write(block + (i * 8) as u64, chunk)?;
-            }
-            Ok(())
-        }
+        Dev::Dh0 => crate::virtio_blk::write(block, buf),
         #[cfg(target_arch = "x86_64")]
         Dev::Usb(id) => {
             crate::usbstore::write(crate::usbstore::find(id).ok_or("the stick was pulled out")?, block, buf)
@@ -234,7 +242,7 @@ fn fill(dev: Dev, first: u64, n: usize) -> Result<(), &'static str> {
     let mut buf = alloc::vec![0u8; (count * bs) as usize];
     let t0 = micros();
     raw_read(dev, start, &mut buf)?;
-    if n == AHEAD {
+    if n == PLAIN_AHEAD {
         AHEAD_US.store(micros().saturating_sub(t0).max(1), Ordering::Relaxed);
     }
     with_cache(|c| {
@@ -263,10 +271,11 @@ pub fn read_bytes(dev: Dev, offset: u64, buf: &mut [u8]) -> Result<(), &'static 
         }
         MISSES.fetch_add(1, Ordering::Relaxed);
         // Read ahead while the following pieces are not cached (and the
-        // reader wants them, or at most AHEAD pieces).
+        // reader wants them, up to 1 MiB, or AHEAD pieces).
         let wanted = (buf.len() - done + within).div_ceil(PIECE);
+        let most = AHEAD.load(Ordering::Relaxed).max(wanted).clamp(1, MOST);
         let mut k = 1;
-        while k < AHEAD.max(wanted.min(256)) && with_cache(|c| !c.pieces.contains_key(&(dev, piece + k as u64))) {
+        while k < most && with_cache(|c| !c.pieces.contains_key(&(dev, piece + k as u64))) {
             k += 1;
         }
         fill(dev, piece, k)?;
@@ -314,6 +323,24 @@ pub fn write_bytes(dev: Dev, offset: u64, data: &[u8]) -> Result<(), &'static st
         }
     });
     Ok(())
+}
+
+/// `TUNE TEST DISK` (step 1480): MB/s of `total` bytes read from `dev`,
+/// past the cache, `pieces` at a time, spread over the disk.
+pub fn time_reads(dev: Dev, pieces: usize, total: usize) -> Result<u64, &'static str> {
+    let (bs, blocks) = geometry(dev)?;
+    let len = pieces * PIECE;
+    let mut buf = alloc::vec![0u8; len];
+    let step = (len / bs as usize) as u64;
+    let places = (blocks / step).max(1);
+    let n = (total / len).max(1) as u64;
+    let t0 = micros();
+    for k in 0..n {
+        // In runs of eight, as a file lies, then somewhere else.
+        let at = (k / 8 * 7919 * 8 + k % 8) % places;
+        raw_read(dev, at * step, &mut buf)?;
+    }
+    Ok(n * len as u64 / micros().saturating_sub(t0).max(1))
 }
 
 /// A partition (or a whole disk): bytes `start..start+len` of `dev`.

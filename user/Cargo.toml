@@ -5,7 +5,7 @@
 resolver = "2"
 # Vendored third-party crates (their own licences, see each folder).
 exclude = ["vendor"]
-members = ["neo-rt", "hello-rust", "crash", "runner", "neodos", "console", "hello-console", "keyboard", "display", "hello-window", "neo-gfx", "terminal", "neo-keys", "neo-ring", "ring-send", "neo-guide", "neo-dos", "neo-hw", "neo-look", "neo-locale", "neo-lux", "neo-basic", "neo-wave", "neo-disc", "neo-zip", "neo-office", "neo-jpeg", "neo-print", "neo-zim", "neo-font", "neo-ui", "neo-trophy", "neo-arena22", "arena22", "neo-25dgui", "neo-3dsound", "neo-sound", "neo-net", "neo-studio", "neo-page", "neo-assist"]
+members = ["neo-rt", "hello-rust", "crash", "runner", "neodos", "console", "hello-console", "keyboard", "display", "hello-window", "neo-gfx", "terminal", "neo-keys", "neo-ring", "ring-send", "neo-guide", "neo-dos", "neo-hw", "neo-look", "neo-locale", "neo-lux", "neo-basic", "neo-wave", "neo-disc", "neo-zip", "neo-office", "neo-jpeg", "neo-print", "neo-zim", "neo-font", "neo-ui", "neo-trophy", "neo-arena22", "arena22", "neo-25dgui", "neo-3dsound", "neo-sound", "neo-net", "neo-studio", "neo-page", "neo-assist", "neo-fast"]
 
 [profile.dev]
 panic = "abort"
@@ -16,3 +16,18 @@ opt-level = "s"
 # Neo Zen (step 391): no symbol tables in BOOT:, nothing reads them; the
 # boot image stays under scripts/zen-limits.txt.
 strip = true
+
+# Step 1479: the few hot libraries are built for speed, everything else
+# stays small. Measured (host tests `speed`): photos 1.7 to 2.2 times faster,
+# packing 1.3 times.
+[profile.release.package.neo-jpeg]
+opt-level = 3
+
+[profile.release.package.neo-zip]
+opt-level = 3
+
+[profile.release.package.neo-fast]
+opt-level = 3
+
+[profile.release.package.neo-25dgui]
+opt-level = 3

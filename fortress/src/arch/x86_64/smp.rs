@@ -143,6 +143,31 @@ pub fn unavailable() -> Option<&'static str> {
     None
 }
 
+/// How many low bits of the APIC ID tell apart the threads of one L3
+/// cache (step 1481): CPUID 4 on Intel, 0x8000001D on AMD, subleaf by
+/// subleaf until the level 3 cache. 32 (one island) when neither says.
+pub fn l3_bits() -> usize {
+    use core::arch::x86_64::{__cpuid, __cpuid_count};
+    let ext = __cpuid(0x8000_0000).eax;
+    // AMD: TopologyExtensions, ECX bit 22 of 0x80000001.
+    let amd = ext >= 0x8000_001D && __cpuid(0x8000_0001).ecx & (1 << 22) != 0;
+    let leaf = if amd { 0x8000_001D } else { 4 };
+    if !amd && __cpuid(0).eax < 4 {
+        return 32;
+    }
+    for sub in 0..8 {
+        let r = __cpuid_count(leaf, sub).eax;
+        if r & 0x1F == 0 {
+            break;
+        }
+        if r >> 5 & 7 == 3 {
+            let threads = (r >> 14 & 0xFFF) + 1;
+            return threads.next_power_of_two().trailing_zeros() as usize;
+        }
+    }
+    32
+}
+
 /// This processor's local APIC ID.
 pub fn apic_id() -> u32 {
     apic::id()

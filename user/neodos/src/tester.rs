@@ -38,7 +38,7 @@ static mut NOTE_OUT: [u8; NOTES_LEN] = [0; NOTES_LEN];
 /// Marks kept for this many tasks: the whole Word list of untested tasks
 /// (633 at S-174) comes into Neo from the 5 % ISO on (the owner, 24
 /// December 2026), with the same numbers as in Word.
-pub(crate) const MOST: usize = 1024;
+pub(crate) const MOST: usize = 1536;
 const TEXT_LEN: usize = 256 * 1024;
 static mut TASKS: [u8; TEXT_LEN] = [0; TEXT_LEN];
 /// The list with marks and notes, as written out (TXT, MD).

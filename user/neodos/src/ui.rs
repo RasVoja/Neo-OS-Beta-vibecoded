@@ -17,7 +17,9 @@
 //! Inspired by: BOOPSI (AmigaOS 2.0, 1990), MUI's notification (1993),
 //! ARexx ports driving MUI programs (1990s).
 
+use crate::ctxrun::{row, Ctx, Row};
 use crate::tr;
+use neo_gfx::ctxmenu::Colors;
 use neo_gfx::{Canvas, Event, Window};
 use neo_rt::{print, println};
 use neo_ui::{Class, Id, Key, Paint, Put, Role, Ui, LETTERS, NONE, PIXELS};
@@ -143,7 +145,7 @@ pub fn classes(arg: &str) {
         println!("  {:<12} {:<16} {}", name, alias, tr(sr, en));
     }
     println!(
-        "UI NEW|TEXT|SET|GET|NOTIFY|CLICK|KEY|ROW|ADD|REMOVE|MOVE|SORT|COLOUR|KILIM|SHOW|LIST|CLEAR; CLASSES <class>"
+        "UI NEW|TEXT|SET|GET|NOTIFY|CLICK|KEY|ROW|ADD|REMOVE|MOVE|SORT|COLOUR|KILIM|BUTTONS|DRAG|EDIT|SHOW|LIST|CLEAR; CLASSES <class>"
     );
 }
 
@@ -255,6 +257,45 @@ pub fn command(arg: &str) {
             let mut b = [0u8; 7];
             println!("  {} {} {}", i + 1, neo_ui::hex(*rgb, &mut b), tr(sr, en));
         }
+    } else if is(&["buttons", "dugmad"]) {
+        buttons(rest);
+    } else if is(&["drag", "vuci"]) {
+        // As on the desk: down at the first point, let go at the second.
+        let mut p = rest.split_whitespace().filter_map(|v| v.parse::<i32>().ok());
+        let (Some(x), Some(y), Some(x2), Some(y2)) = (p.next(), p.next(), p.next(), p.next()) else {
+            println!("UI DRAG <x> <y> <x2> <y2>   (UI SHOW)");
+            return;
+        };
+        u.click(x, y);
+        match u.release(x2, y2) {
+            Some(id) => println!("#{}: {}", id, u.text(id)),
+            None => println!("{}", tr("Ništa se nije pomerilo.", "Nothing moved.")),
+        }
+    } else if is(&["edit", "uredi"]) {
+        // UI EDIT <id> [<cell>] <text>: the chosen row, as F2 does.
+        let (i, text) = first(rest);
+        let (cell, text) = match first(text) {
+            (n, rest) if !rest.is_empty() && n.parse::<usize>().is_ok() => (n.parse().unwrap_or(1), rest),
+            _ => (1usize, text),
+        };
+        let Some(id) = id_of(i).filter(|&id| u.edit(id, cell.max(1) - 1)) else {
+            println!(
+                "{}",
+                tr(
+                    "UI: taj red ne može da se menja (UI SET <id> edit 1).",
+                    "UI: that row may not be changed (UI SET <id> edit 1)."
+                )
+            );
+            return;
+        };
+        for _ in 0..neo_ui::EDIT_MAX {
+            u.edit_key(8);
+        }
+        for b in text.bytes() {
+            u.edit_key(b);
+        }
+        u.edit_key(b'\r');
+        println!("#{}: {}", id, u.text(id));
     } else if is(&["show", "pokazi", "pokaži"]) {
         show(rest.trim().parse::<i32>().unwrap_or(0));
     } else if is(&["window", "prozor"]) {
@@ -508,7 +549,108 @@ const ACCENT: u32 = 0x2F6FD0;
 
 /// Neo BOOPSI's painter for a real window: the objects in pixels, with the
 /// Neo 8x16 font (step 617, the window base).
-struct Pixels<'a>(&'a Canvas);
+pub(crate) struct Pixels<'a>(pub &'a Canvas);
+
+/// K40: the button sets. FLAT a plain frame, SOFT rounded with a light
+/// top, ISKRA the round-ended keys of Yugoslav radio and TV sets with a
+/// lamp in them; LOOK follows the look on the desk.
+const BUTTON_SETS: [(&str, &str, &str); 4] = [
+    ("LOOK", "prati izgled", "follows the look"),
+    ("FLAT", "ravna, tanak okvir", "flat, a thin frame"),
+    ("SOFT", "zaobljena, meka", "rounded, soft"),
+    ("ISKRA", "tasteri radija i TV-a sa lampicom", "radio and TV keys with a lamp"),
+];
+
+/// The looks with square windows (the desk's `square_look`).
+const SQUARE: [&str; 17] = [
+    "ice",
+    "ice8",
+    "office",
+    "workbench",
+    "aros",
+    "geos",
+    "spectrum",
+    "symbos",
+    "office2000",
+    "retro",
+    "gem",
+    "mint",
+    "pressdesk",
+    "turbo",
+    "nightcat",
+    "starke",
+    "firstdesk",
+];
+
+/// What was chosen: 0 follow the look, 1 FLAT, 2 SOFT, 3 ISKRA.
+pub fn button_choice() -> usize {
+    let word = crate::var_text("buttonset").unwrap_or("LOOK").trim();
+    BUTTON_SETS.iter().position(|b| b.0.eq_ignore_ascii_case(word)).unwrap_or(0)
+}
+
+/// The set in use: 1 FLAT, 2 SOFT, 3 ISKRA.
+fn button_set() -> usize {
+    let word = crate::var_text("buttonset").unwrap_or("LOOK").trim();
+    match BUTTON_SETS.iter().position(|b| b.0.eq_ignore_ascii_case(word)) {
+        Some(k) if k > 0 => k,
+        // The square looks keep the plain frame.
+        _ if SQUARE.contains(&neo_look::by_number(crate::iconsets::look_now()).word) => 1,
+        _ => 2,
+    }
+}
+
+/// UI BUTTONS [LOOK|FLAT|SOFT|ISKRA] (SR UI DUGMAD).
+fn buttons(arg: &str) {
+    let w = arg.trim();
+    if let Some(b) = BUTTON_SETS.iter().find(|b| b.0.eq_ignore_ascii_case(w)) {
+        let mut line = neo_rt::lang::Txt::new();
+        line.push("save buttonset ");
+        line.push(b.0);
+        crate::setenv(line.as_str());
+    } else if !w.is_empty() {
+        println!("UI BUTTONS LOOK|FLAT|SOFT|ISKRA");
+        return;
+    }
+    let now = crate::var_text("buttonset").unwrap_or("LOOK").trim();
+    for (word, sr, en) in BUTTON_SETS {
+        println!("{} {:<6} {}", if word.eq_ignore_ascii_case(now) { ">" } else { " " }, word, tr(sr, en));
+    }
+}
+
+/// A button's body with rounded ends of radius `r`, one colour.
+fn pill(c: &Canvas, (x, y, w, h): (i32, i32, i32, i32), r: i32, col: u32) {
+    let r = r.min(h / 2).min(w / 2);
+    for j in 0..h {
+        let d = if j < r { r - j } else { (j - (h - 1 - r)).max(0) };
+        let mut cut = 0;
+        while cut < r && (r - cut) * (r - cut) + d * d > r * r + r {
+            cut += 1;
+        }
+        c.rect(x + cut, y + j, w - 2 * cut, 1, col);
+    }
+}
+
+/// A round panel lamp (K35): a dark ring, the light, a spark of white;
+/// each state also has its own mark inside, never the colour alone.
+fn lamp_at(c: &Canvas, cx: i32, cy: i32, state: i64) {
+    let light = match state {
+        1 => 0x3AA655,
+        2 => 0xE0A030,
+        3 => 0xC8402E,
+        _ => 0xB4B4AC,
+    };
+    c.disc(cx, cy, 7, 0x5A5A54);
+    c.disc(cx, cy, 5, light);
+    match state {
+        1 => c.rect(cx - 2, cy - 2, 5, 5, 0xE8FFE8),
+        2 => c.rect(cx - 3, cy, 7, 2, 0x3A2A00),
+        3 => {
+            c.line(cx - 2, cy - 2, cx + 2, cy + 2, 1, 0xFFFFFF);
+            c.line(cx + 2, cy - 2, cx - 2, cy + 2, 1, 0xFFFFFF);
+        }
+        _ => {}
+    }
+}
 
 fn role_rgb(role: Role) -> u32 {
     match role {
@@ -534,6 +676,30 @@ impl Paint for Pixels<'_> {
             self.0.frame(r.0 + 1, r.1 + 1, r.2 - 2, r.3 - 2, ACCENT);
         }
     }
+    fn button(&mut self, r: (i32, i32, i32, i32), focus: bool, on: bool) -> bool {
+        let edge = if focus { ACCENT } else { LINE };
+        let inner = (r.0 + 1, r.1 + 1, r.2 - 2, r.3 - 2);
+        match button_set() {
+            2 => {
+                pill(self.0, r, 6, edge);
+                pill(self.0, inner, 5, if on { 0xCFDDF2 } else { 0xFAFAFA });
+                self.0.rect(r.0 + 6, r.1 + r.3 / 2, r.2 - 12, r.3 / 2 - 2, if on { 0xC2D3EC } else { 0xF0F0EE });
+            }
+            3 => {
+                // Cream plastic with a dark edge, the lamp at the left end.
+                pill(self.0, r, 12, if focus { ACCENT } else { 0x4A3B2C });
+                pill(self.0, inner, 11, if on { 0xE2CFA4 } else { 0xF1E6CC });
+                let y = r.1 + r.3 / 2;
+                self.0.disc(r.0 + 7, y, 3, if on || focus { 0xD8452E } else { 0x8A7A66 });
+            }
+            _ => return false,
+        }
+        true
+    }
+    fn lamp(&mut self, r: (i32, i32, i32, i32), state: i64) -> bool {
+        lamp_at(self.0, r.0 + 10, r.1 + r.3.min(16) / 2, state);
+        true
+    }
     fn text(&mut self, x: i32, y: i32, s: &str, role: Role) {
         self.0.text(x, y, s, 1, role_rgb(role));
     }
@@ -554,6 +720,24 @@ fn roots(u: &Ui<64, 32>, m: &neo_ui::Metrics) -> ([Id; 16], usize, i32, i32) {
         }
     }
     (roots, k, w, h)
+}
+
+/// The right-click menu of a window made of objects (1412).
+const MENU: [Row; 9] = [
+    row("Pritisni izabrano", "Press the chosen one", ("Enter", "Enter"), b"\r"),
+    row("Sledeće polje", "Next field", ("Tab", "Tab"), b"\t"),
+    row("Prethodno polje", "Previous field", ("Shift+Tab", "Shift+Tab"), b"\x1b[Z").under(),
+    row("Izmeni red ili karticu", "Edit the row or tab", ("F2", "F2"), b"\x1bOQ"),
+    row("Novi red ili kartica", "A new row or tab", ("Ctrl+T", "Ctrl+T"), b"\x14"),
+    row("Zatvori red ili karticu", "Close the row or tab", ("Ctrl+W", "Ctrl+W"), b"\x17"),
+    row("Pomeri levo ili gore", "Move left or up", ("Ctrl+P", "Ctrl+P"), b"\x10"),
+    row("Pomeri desno ili dole", "Move right or down", ("Ctrl+N", "Ctrl+N"), b"\x0e").under(),
+    row("Zatvori", "Close", ("Esc", "Esc"), b"\x1b"),
+];
+
+/// The list or tabs with the focus that a person may change.
+fn live(u: &Ui<64, 32>) -> Option<Id> {
+    u.focus().filter(|&i| matches!(u.class(i), Some(Class::List | Class::Tabs)) && u.get(i, neo_ui::A_EDIT) == Some(1))
 }
 
 /// `UI WINDOW [<title>]` (SR `UI PROZOR`, step 617, the window base): the
@@ -593,16 +777,18 @@ fn window_on(u: &mut Ui<64, 32>, title: &str) {
         u.layout(id, (pad, y, w - 2 * pad, rh), &m);
         y += rh + m.spacing;
     }
-    let draw = |u: &Ui<64, 32>| {
+    let draw = |u: &Ui<64, 32>, ctx: &Ctx| {
         let c = &win.canvas;
         c.rect(0, 0, w, h, PAGE);
         let mut p = Pixels(c);
         for &id in &ids[..k] {
             u.paint(id, &mut p);
         }
+        ctx.paint(&win, &Colors { page: PAGE, ink: 0x1E1E1E, muted: 0x7A7A7A, accent: 0x2F6FD0, line: 0xC4CCD4 });
         let _ = win.drawn();
     };
-    draw(u);
+    let mut ctx = Ctx::new();
+    draw(u, &ctx);
     println!(
         "{}",
         tr(
@@ -611,11 +797,44 @@ fn window_on(u: &mut Ui<64, 32>, title: &str) {
         )
     );
     let mut esc = 0u8;
+    win.want_release();
     'run: loop {
         let mut changed = false;
-        while let Ok(Some(e)) = win.poll() {
+        while let Some(e) = ctx.next(&win) {
+            if ctx.table(&e, (w, h), |x, y| {
+                // The object under the pointer gets the focus; rows and
+                // tabs that may be changed have their lines.
+                if let Some(id) = u.hit(x, y).filter(|&i| u.takes_keys(i)) {
+                    u.set_focus(id);
+                }
+                (&MENU, if live(u).is_some() { !0 } else { !(0b11111 << 3) })
+            }) {
+                changed = true;
+                continue;
+            }
+            if let (Event::Key(b), Some(_)) = (&e, u.editing()) {
+                // A row is edited: the keys are its text; an arrow or
+                // another long key keeps it as typed.
+                match (esc, *b) {
+                    (0, 0x1B) => esc = 1,
+                    (1, b'[' | b'O') => {
+                        u.edit_key(b'\r');
+                        esc = 2;
+                    }
+                    (_, b) => {
+                        esc = 0;
+                        u.edit_key(b);
+                    }
+                }
+                changed = true;
+                continue;
+            }
             let key = match e {
                 Event::Quit => break 'run,
+                Event::Release { x, y } => {
+                    changed |= u.release(x, y).is_some();
+                    None
+                }
                 Event::Click { x, y, .. } => {
                     if let Some(id) = u.click(x, y) {
                         if u.class(id) == Some(Class::Link) {
@@ -633,6 +852,36 @@ fn window_on(u: &mut Ui<64, 32>, title: &str) {
                         (1, b'[') => {
                             esc = 2;
                             continue;
+                        }
+                        (1, b'O') => {
+                            esc = 3;
+                            continue;
+                        }
+                        (3, b'Q') => {
+                            if let Some(id) = live(u) {
+                                u.edit(id, 0);
+                            }
+                            changed = true;
+                            None
+                        }
+                        (0, 0x14 | 0x17 | 0x10 | 0x0E) => {
+                            if let Some(id) = live(u) {
+                                let at = u.get(id, neo_ui::A_VALUE).unwrap_or(0) as usize;
+                                match b {
+                                    0x14 => {
+                                        u.open_row(id, "");
+                                    }
+                                    0x17 => {
+                                        u.close_row(id, at);
+                                    }
+                                    b => {
+                                        let to = if b == 0x10 { at.wrapping_sub(1) } else { at + 1 };
+                                        let _ = u.move_row(id, at, to);
+                                    }
+                                }
+                            }
+                            changed = true;
+                            None
                         }
                         (2, b'A') => Some(Key::Up),
                         (2, b'B') => Some(Key::Down),
@@ -662,12 +911,19 @@ fn window_on(u: &mut Ui<64, 32>, title: &str) {
                 changed = true;
             }
         }
+        changed |= ctx.settle();
+        if esc == 1 && u.editing().is_some() {
+            // A lone Esc leaves the row as it was.
+            u.edit_key(0x1B);
+            esc = 0;
+            changed = true;
+        }
         // Esc alone (no arrow after it): the window closes.
         if esc == 1 {
             break;
         }
         if changed {
-            draw(u);
+            draw(u, &ctx);
         }
         neo_rt::sleep(1);
     }

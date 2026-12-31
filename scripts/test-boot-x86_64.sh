@@ -341,7 +341,7 @@ expect "^USB port [0-9]*\.1: 0627:0001, .*, keyboard (boot protocol)"
 expect "^3 USB devices."
 # CPU: both processors run (step 124).
 expect "^2 processors running of 2 listed"
-expect "^CPU  1 (APIC   1): "
+expect "^CPU  1 (APIC   1, L3 0): "
 expect "USB: [1-9][0-9]* keys, [1-9][0-9]* mouse reports, [1-9][0-9]* interrupts."
 
 # 10. A USB keyboard plugged in while Neo DOS runs, used, then pulled out.
@@ -1187,6 +1187,85 @@ expect "^The card is closed."
 expect "^The card ROOM: step 3/3, the lesson is done"
 expect "^  \[x\] ROOM "
 expect "^  \[ \] QUILL "
+# NEO KIT 617 to 619 (round 96): columns sorted by a title and moved by a
+# drag, a cell edited, a tab closed by its mark, the button sets, colours.
+input='setenv lang en\rui new list\rui text 0 Ime;Str|Zeka;9|Caki;100\rui set 0 columns 2\rui set 0 edit 1\rui show 30\rui drag 9 1 9 1\rui drag 3 1 9 1\rui set 0 value 1\rui edit 0 2 Maja\rui buttons iskra\rcolour #C0302A\rcolour last\rclip\rhelp colour\rhelp programs\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Neo Kit lists: exit status $status, expected 33"
+expect "^#0: Ime;Str|Zeka;9|Caki;100"
+expect "^#0: Str;Ime|9;Zeka|100;Caki"
+expect "^#0: Str;Ime|9;Maja|100;Caki"
+expect "^> ISKRA "
+expect "^#C0302A  RGB 192 48 42  HSV 2 78 75"
+expect "^Colour picker · short help (F1)"
+expect "^  notes        DreamCatcher notes"
+[ "$(grep -c "^#C0302A" "$log")" -ge 2 ] || fail "COLOUR LAST or the clipboard lost the colour"
+# MENU 1412 (round 96): the right-click menu in the windows that had none.
+# Lessons: a right click on a lesson, down twice, Enter starts it in its
+# program; the Room: down twice (a greyed row is stepped over) goes back
+# to the flat desk; Esc closes only the menu.
+kept=$(mktemp)
+cp "$rwdisk" "$kept"
+keptdisk="$diskfile $diskopt"
+fresh_disk
+extra="-monitor unix:$sock,server,nowait"
+right='{sleep 0.3}{mouse_button 2}{sleep 0.2}{mouse_button 0}{sleep 0.6}'
+down='{sendkey down}{sleep 0.2}'
+python3 scripts/sendkeys.py "$sock" 5 "room dh0:\r{sleep 2}$right{sendkey esc}{sleep 0.6}$right$down$down{sendkey ret}{sleep 1}icons edit\r{sleep 1}$right{sendkey esc}{sleep 0.6}{sendkey esc}{sleep 1}endcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+read_only_disk
+[ "$status" -eq 33 ] || fail "Menus 1412, Room: exit status $status, expected 33"
+expect "^Back to the flat desk."
+expect "^Icon editor: click a colour"
+fresh_disk
+python3 scripts/sendkeys.py "$sock" 5 "lessons\r{sleep 2}$right$down$down{sendkey ret}{sleep 3}{sendkey esc}{sleep 1}learn card close\rendcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+read_only_disk
+[ "$status" -eq 33 ] || fail "Menus 1412, Lessons: exit status $status, expected 33"
+extra=""
+expect "^The card is closed."
+expect "^Lessons in a window"
+mv "$kept" "$rwdisk"
+diskfile=${keptdisk%% *}
+diskopt=${keptdisk#* }
+# TUNE 1477 to 1481 (round 97): measured on an NVMe disk and two
+# processors, kept, seen by the next start; another processor is measured
+# again by itself. HANGS answers on its own call number (it did not).
+kept=$(mktemp)
+cp "$rwdisk" "$kept"
+keptdisk="$diskfile $diskopt"
+keptdev=$diskdev
+fresh_disk
+diskdev="-device nvme,drive=d0,serial=neo0003"
+extra="-smp 2 -cpu max"
+longest=90
+input='hangs\rtune test disk\rtune use\rtune show\rendcli\r'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "TUNE 1477: exit status $status, expected 33"
+expect "^Hangs: none since the start"
+expect "1024 KiB × 8: .* MB/s"
+expect "^Best: "
+expect "^Tuned for this PC"
+expect "^In use: measured for this PC"
+extra="-smp 2"
+input='tune off\rtune show\rendcli\r'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "TUNE 1477, another processor: exit status $status, expected 33"
+expect "^This PC has changed"
+expect "^The plain ways, as before tuning"
+expect "keyed    PLAIN"
+extra=""
+input=""
+longest=
+diskdev=$keptdev
+mv "$kept" "$rwdisk"
+diskfile=${keptdisk%% *}
+diskopt=${keptdisk#* }
 # ASSIST 1428 (round 95): key sentences, dates, related texts and the
 # next step, by rules; a date goes into Today once.
 texts=$(mktemp -d)

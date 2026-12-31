@@ -7,3 +7,6 @@ description = "neo-jpeg.library (alias jpeg.datatype): baseline JPEG and MJPEG f
 
 [lib]
 bench = false
+
+[dependencies]
+neo-fast = { path = "../neo-fast" }

@@ -14,6 +14,7 @@
 //! Inspired by: Amiga IconEdit (Commodore, 1985), the Mac's ResEdit icon
 //! editor (Apple, 1985), NewIcons' palette (Amiga, 1997).
 
+use crate::ctxrun::{row, Ctx, Row};
 use crate::iconsets;
 use crate::{tr, Txt};
 use neo_gfx::icons;
@@ -145,33 +146,22 @@ fn draw(win: &Window, e: &Ed) {
     t.push(tr("Polazi od seta: ", "Starts from the set: ").as_str());
     t.push(if crate::dos_lang() >= 2 { base.sr } else { base.en });
     t.push(if e.saved { tr("  · sačuvano", "  · saved") } else { tr("  · nije sačuvano", "  · not saved") }.as_str());
-    c.text(16, 310, t.as_str(), 1, MUTED);
+    c.text(56, 382, t.as_str(), 1, MUTED);
     // Round 86 (1438): the icon as it is drawn now, in its own set (T
     // takes it from the next set, O gives it back to its own).
     let now = iconsets::for_icon(e.icon);
     icons::render_set(icons::icon_in(now, e.icon), 32, now, small);
-    icons::draw(c, 16, 326, 32, small, None);
+    icons::draw(c, 16, 366, 32, small, None);
     let mut t = Txt::new();
     t.push(tr("Na stolu i u Fioci iz seta: ", "On the desk and in the Drawer from the set: ").as_str());
     t.push(if crate::dos_lang() >= 2 { now.sr } else { now.en });
-    c.text(56, 336, t.as_str(), 1, MUTED);
+    c.text(56, 366, t.as_str(), 1, MUTED);
     c.text(
         16,
-        H - 58,
+        350,
         tr(
-            "Strelice levo/desno: ikona · Tab: sledeća boja · T: ikona iz drugog seta · O: iz svog",
-            "Left/right arrows: icon · Tab: next colour · T: icon from another set · O: from its own",
-        )
-        .as_str(),
-        1,
-        INK,
-    );
-    c.text(
-        16,
-        H - 40,
-        tr(
-            "S čuva kao moj set · F fabričke boje · Esc zatvara",
-            "S keeps it as my set · F factory colours · Esc closes",
+            "Desni klik: sve radnje · Strelice: ikona · Tab, C: boja · S čuva · Esc zatvara",
+            "Right click: every action · Arrows: icon · Tab, C: colour · S keeps · Esc closes",
         )
         .as_str(),
         1,
@@ -180,11 +170,23 @@ fn draw(win: &Window, e: &Ed) {
     let _ = win.drawn();
 }
 
+const MENU: [Row; 9] = [
+    row("Prethodna ikona", "Previous icon", ("Levo", "Left"), b"\x1b[D"),
+    row("Sledeća ikona", "Next icon", ("Desno", "Right"), b"\x1b[C"),
+    row("Sledeća boja seta", "Next colour of the set", ("Tab", "Tab"), b"\t"),
+    row("Bilo koja boja…", "Any colour…", ("C", "C"), b"c").under(),
+    row("Ova ikona iz drugog seta", "This icon from another set", ("T", "T"), b"t"),
+    row("Ova ikona iz svog seta", "This icon from its own set", ("O", "O"), b"o").under(),
+    row("Sačuvaj kao moj set", "Keep as my set", ("S", "S"), b"s"),
+    row("Fabričke boje", "Factory colours", ("F", "F"), b"f").under(),
+    row("Podešavanja izgleda", "Look settings", ("Win+,", "Win+,"), &[0, 0]),
+];
+
 /// ICONS EDIT [<icon number>]: the window.
 pub fn open(arg: &str) {
     crate::drawer::close_window();
     let name = if crate::dos_lang() >= 2 { "Ikone" } else { "Icons" };
-    let Ok(win) = Window::open(name, W, H) else {
+    let Ok(mut win) = Window::open(name, W, H) else {
         println!(
             "{}",
             tr(
@@ -205,11 +207,26 @@ pub fn open(arg: &str) {
         )
     );
     let mut esc = 0u8;
+    let mut ctx = Ctx::with_help("icons", (W, H));
     draw(&win, &e);
     loop {
         let mut redraw = false;
-        while let Some(ev) = win.poll().ok().flatten() {
+        while let Some(ev) = ctx.next(&win) {
             redraw = true;
+            let took = ctx.table(&ev, (W, H), |x, y| {
+                let (sx, sy) = ((x - SW_X).div_euclid(SW + 4), (y - SW_Y).div_euclid(SW + 4));
+                if (0..4).contains(&sx) && (0..4).contains(&sy) {
+                    e.place = (sy * 4 + sx) as usize;
+                } else if (16..16 + 6 * 36).contains(&x) && (256..292).contains(&y) {
+                    let n = icons::SET.len();
+                    e.icon = (e.icon + ((x - 16) / 36) as usize + n - 2) % n;
+                }
+                // Keeping and going back need a change.
+                (&MENU, if e.saved { !(1 << 6) } else { !0 })
+            });
+            if took {
+                continue;
+            }
             match ev {
                 Event::Quit => {
                     let _ = win.close();
@@ -229,6 +246,16 @@ pub fn open(arg: &str) {
                     }
                 }
                 Event::Key(b'\t') => e.place = (e.place + 1) % 16,
+                Event::Key(b'c' | b'C') => {
+                    // K39: the one colour picker, then this window again.
+                    let _ = win.close();
+                    if let Some(c) = crate::colours::pick(e.palette[e.place]) {
+                        e.palette[e.place] = c;
+                        e.saved = false;
+                    }
+                    let Ok(again) = Window::open(name, W, H) else { return };
+                    win = again;
+                }
                 Event::Key(b's' | b'S') => {
                     iconsets::save_mine(e.base, &e.palette);
                     e.saved = true;
@@ -262,6 +289,7 @@ pub fn open(arg: &str) {
                 _ => esc = 0,
             }
         }
+        redraw |= ctx.settle();
         if esc == 1 {
             let _ = win.close();
             if !e.saved {
@@ -277,6 +305,13 @@ pub fn open(arg: &str) {
         }
         if redraw {
             draw(&win, &e);
+            if ctx.at.is_some() {
+                ctx.paint(
+                    &win,
+                    &neo_gfx::ctxmenu::Colors { page: PANEL, ink: INK, muted: MUTED, accent: ACCENT, line: 0xC4CCD4 },
+                );
+                let _ = win.drawn();
+            }
         }
         neo_rt::sleep(1);
     }

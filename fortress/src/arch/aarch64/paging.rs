@@ -148,6 +148,13 @@ impl AddressSpace {
         self.map_4k(virt, phys, attrs);
     }
 
+    /// Large pages (step 1481) come to ARM later: never asked for here.
+    pub fn map_user_shared_2m(&mut self, _virt: u64, _phys: u64) {}
+
+    pub fn large_fits(&self, _virt: u64) -> bool {
+        false
+    }
+
     /// True if `[virt, virt + len)` is mapped for EL0 in this space (and
     /// writable by the program, when `write` is set).
     pub fn user_range_ok(&self, virt: u64, len: u64, write: bool) -> bool {

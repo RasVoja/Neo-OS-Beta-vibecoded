@@ -12,7 +12,7 @@
 //!    to the serial port and in a red box at the top of the screen,
 //!    without the heap and without another lock.
 //! 2. **A desk that stops drawing.** The display service beats once a
-//!    second (HW 56 "beat"). When ten seconds pass with no beat, the timer
+//!    second (HW 59 "beat"). When ten seconds pass with no beat, the timer
 //!    writes down which threads used the processor in that time and in what
 //!    state the desk is (waiting for something, or busy in a loop), the
 //!    free memory, and shows the same box. When the desk beats again the
@@ -152,7 +152,7 @@ pub fn lock_stuck(waits_at: &'static Location<'static>, taken_at: Option<&'stati
     keep(&lines);
 }
 
-/// HW 56 "beat": the desk drew a frame (about once a second).
+/// HW 59 "beat": the desk drew a frame (about once a second).
 pub fn desk_beat() {
     let now = crate::sched::TICKS.load(Ordering::Relaxed);
     let was_quiet = DESK_QUIET_FROM.swap(0, Ordering::Relaxed);

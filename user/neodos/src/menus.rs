@@ -110,6 +110,9 @@ fn value(k: usize) -> u64 {
 
 /// Tells the desk one setting (from SETENV, so at start too).
 pub fn apply_env(name: &str, text: &str) {
+    if name.eq_ignore_ascii_case("buttonset") {
+        neo_rt::tell_desk(neo_rt::MENU_PREFS, 17, crate::ui::button_choice() as u64);
+    }
     if let Some(k) = KEYS.iter().position(|key| name.eq_ignore_ascii_case(key.2)) {
         let _ = text;
         neo_rt::tell_desk(neo_rt::MENU_PREFS, KEYS[k].3, value(k));

@@ -605,6 +605,36 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fw. Podešeno za ovaj PC (31. decembar 2026, runda 97)
+
+Oko 10 minuta. **Ovo je merenje pre i posle.** Do sada probano samo u virtuelnoj mašini, čiji brojevi ne govore ništa o tvom računaru.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | **Pre updatea**, još na S-185: `BENCH`, slika | brojevi za poređenje |
+| 2 | Posle updatea: `BENCH`, slika | nijedan broj ne sme biti više od desetine lošiji |
+| 3 | `UGODI` | tvoj procesor, grafičke kartice, disk, broj L3 ostrva (3945WX treba da pokaže više od jednog); slika |
+| 4 | `UGODI TEST DISK` | MB/s za svaku veličinu zahteva i najbolja; slika |
+| 5 | Podešavanja › Ekran i napajanje › *Podešeno za ovaj PC*, pa Izmeri (T) | devet stubića posle nekoliko sekundi; slika |
+| 6 | Koristi (U), pa malo radi: prozori, Soba, fotografije | brže ili isto; sve što je pogrešno nacrtano je greška, pošalji sliku |
+| 7 | Vrati (V), opet pomeraj prozore; pa Koristi | vidiš li razliku golim okom? |
+| 8 | Restart, `UGODI` | *U upotrebi: izmereno za ovaj računar* |
+| 9 | Ubaci USB stik i sačekaj nekoliko sekundi | njegova ikona na stolu (u S-185 nije radilo); `HANGS` kaže da zastoja nije bilo |
+
+## 4fv. Meniji, spiskovi, boje i F1 (31. decembar 2026, runda 96)
+
+Oko 8 minuta. Do sada je probano samo u virtuelnoj mašini.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `LEKCIJE`, desni klik na lekciju; isto u `SOBA`, `IKONE UREDI`, `ZVUCNIFONT UREDI` i `TESTER PROZOR` | meni za ono na šta si kliknuo; siva stavka ne može sada; Esc zatvara samo meni |
+| 2 | `BOJA`, povuci klizač, pa P i klik bilo gde na stolu | boja je sa tog mesta; Enter, pa Ctrl+V u Peru kuca njen kod; slika, molim |
+| 3 | U `IKONE UREDI` pritisni C | isti birač; Enter vraća boju u set |
+| 4 | `UI NOVI list`, `UI TEXT 0 Ime;God\|Ana;9\|Marko;41`, `UI SET 0 columns 2`, `UI SET 0 edit 1`, `UI PROZOR` | klik na naslov slaže, naslov se prevlači, drugi klik na red ga menja |
+| 5 | Podešavanja › Izgled › *Dugmad u programima* › Iskra, pa `BOJA` | dugmad kao tasteri starog radija; da li ti se dopadaju? |
+| 6 | F1 u prozorima Ikone, Lekcije, Boja i Soba | kratka pomoć preko prozora; bilo koji taster je sklanja |
+| 7 | Sonic Catcher i Produkcija: desni klik › *Podešavanja zvuka* | otvara se Zvuk (do sada je greškom otvarao Mrežu) |
+
 ## 4fu. Pomoć uz tekst, bez modela (31. decembar 2026, runda 95)
 
 Oko 7 minuta. Uzmi neki svoj duži tekst (.md, .txt, .html, .docx) sa bar jednim datumom koji tek dolazi. Do sada je probano samo u virtuelnoj mašini.
