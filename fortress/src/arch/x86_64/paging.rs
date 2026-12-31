@@ -189,6 +189,9 @@ fn idx(virt: u64, level: u32) -> usize {
     ((virt >> (12 + 9 * level)) & 0x1FF) as usize
 }
 
+/// A large page: 2 MiB.
+pub const LARGE: u64 = 2 << 20;
+
 pub struct AddressSpace {
     pml4: u64,
 }
@@ -243,6 +246,30 @@ impl AddressSpace {
         self.map_user_device_4k(virt, phys);
     }
 
+    /// Shared memory with one 2 MiB page (step 1481): fewer entries for the
+    /// processor to look up. Both addresses are 2 MiB aligned, and
+    /// `large_fits` said yes.
+    pub fn map_user_shared_2m(&mut self, virt: u64, phys: u64) {
+        assert!(is_user(virt) && (virt | phys) % LARGE == 0, "{:#x} is not a large user address", virt);
+        let pdpt = next_with(&mut table(self.pml4)[idx(virt, 3)], USER);
+        let pd = next_with(&mut pdpt[idx(virt, 2)], USER);
+        pd[idx(virt, 1)] = phys | DEVICE | WRITABLE | USER | PRESENT | HUGE | unsafe { NX };
+    }
+
+    /// True if nothing, not even a table of small pages, is at `virt`'s
+    /// 2 MiB.
+    pub fn large_fits(&self, virt: u64) -> bool {
+        let mut t = table(self.pml4);
+        for level in (2..=3).rev() {
+            let e = t[idx(virt, level)];
+            if e & PRESENT == 0 {
+                return true;
+            }
+            t = table(e & ADDR_MASK);
+        }
+        t[idx(virt, 1)] & PRESENT == 0
+    }
+
     /// True if `[virt, virt + len)` is mapped for user mode in this space
     /// (and writable by the program, when `write` is set).
     pub fn user_range_ok(&self, virt: u64, len: u64, write: bool) -> bool {
@@ -270,7 +297,16 @@ impl AddressSpace {
         }
         let mut t = table(self.pml4);
         for level in (1..=3).rev() {
-            t = table(t[idx(virt, level)] & ADDR_MASK);
+            let e = t[idx(virt, level)];
+            if e & HUGE != 0 {
+                // A large page goes whole, with its first small one.
+                if virt % LARGE == 0 {
+                    t[idx(virt, level)] = 0;
+                    unsafe { asm!("invlpg [{}]", in(reg) virt, options(nostack, preserves_flags)) };
+                }
+                return true;
+            }
+            t = table(e & ADDR_MASK);
         }
         t[idx(virt, 0)] = 0;
         unsafe { asm!("invlpg [{}]", in(reg) virt, options(nostack, preserves_flags)) };
@@ -281,8 +317,11 @@ impl AddressSpace {
         let mut t = table(self.pml4);
         for level in (1..=3).rev() {
             let e = t[idx(virt, level)];
-            if e & PRESENT == 0 || e & USER == 0 || e & HUGE != 0 {
+            if e & PRESENT == 0 || e & USER == 0 {
                 return None;
+            }
+            if e & HUGE != 0 {
+                return Some(e); // 2 MiB of shared memory (step 1481)
             }
             t = table(e & ADDR_MASK);
         }
@@ -339,6 +378,9 @@ impl AddressSpace {
             for &e in table(t).iter() {
                 if e & PRESENT == 0 {
                     continue;
+                }
+                if level > 1 && e & HUGE != 0 {
+                    continue; // shared memory: its owner frees it
                 }
                 if level > 1 {
                     free_level(e & ADDR_MASK, level - 1);

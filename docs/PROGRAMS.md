@@ -26,13 +26,14 @@ The written manual of Neo's desk and basic programs (step 734). Every page here 
 | 18 | The icon editor | Changes an icon set's colours and takes single icons from other sets; the desk and the Drawer change at once. |
 | 19 | Lessons | Short lessons for the programs, with a card that stands beside the program and checks the step. |
 | 20 | Colour picker | One colour picker for all of Neo: sliders, the Pirot kilim, the icons' colours, recent colours and a pipette. |
-| 21 | DreamCatcher notes | A quick note from anywhere; the notes are plain text on your disk. |
-| 22 | Today | Today's tasks and the files you worked on, in one place. |
-| 23 | Neo BASIC | The programming language built into Neo: words in Serbian and English, with Neo DOS and the programs within reach. |
-| 24 | Prefs | Every setting in one place, in groups; the search knows the words of Windows, the Mac and the Amiga too. |
-| 25 | Sheet | Small tables with formulas from .csv and .xlsx files. |
-| 26 | Arena 22 | A 2.5D game: get through the arena, with sound from the right place. |
-| 27 | Voyager | Neo's web browser. Today it shows About Voyager and keeps links; web pages come with the Linux box. |
+| 21 | Tuned for this PC | Measures nine jobs on your PC and keeps the fastest way for each; only what is at least 10 % faster stays. |
+| 22 | DreamCatcher notes | A quick note from anywhere; the notes are plain text on your disk. |
+| 23 | Today | Today's tasks and the files you worked on, in one place. |
+| 24 | Neo BASIC | The programming language built into Neo: words in Serbian and English, with Neo DOS and the programs within reach. |
+| 25 | Prefs | Every setting in one place, in groups; the search knows the words of Windows, the Mac and the Amiga too. |
+| 26 | Sheet | Small tables with formulas from .csv and .xlsx files. |
+| 27 | Arena 22 | A 2.5D game: get through the arena, with sound from the right place. |
+| 28 | Voyager | Neo's web browser. Today it shows About Voyager and keeps links; web pages come with the Linux box. |
 
 ## 1. Neo DOS
 
@@ -314,7 +315,21 @@ The first three things:
 2. P, then a click anywhere on the desk: takes that colour.
 3. Enter takes the colour; its code is in the clipboard, Ctrl+V types it.
 
-## 21. DreamCatcher notes
+## 21. Tuned for this PC
+
+Measures nine jobs on your PC and keeps the fastest way for each; only what is at least 10 % faster stays.
+
+- **Based on:** Neo's own code; modelled on SetPatch (AmigaOS, 1980s) and ATLAS (University of Tennessee, 1990s).
+- **Keys:** T, U, V, Esc; TUNE SHOW, TUNE TEST DISK, TUNE PATH.
+- **Found by:** F1, `HELP TUNE`
+
+The first three things:
+
+1. Measure: takes a few seconds.
+2. Use: keeps the fastest ways for this PC.
+3. Go back: the plain way everywhere.
+
+## 22. DreamCatcher notes
 
 A quick note from anywhere; the notes are plain text on your disk.
 
@@ -328,7 +343,7 @@ The first three things:
 2. NOTE without words shows the notes.
 3. ASSIST NOTES ADD puts the ones with a date into Today.
 
-## 22. Today
+## 23. Today
 
 Today's tasks and the files you worked on, in one place.
 
@@ -342,7 +357,7 @@ The first three things:
 2. TODAY ADD hand in the report by Friday
 3. TODAY DONE 1 takes the first task off.
 
-## 23. Neo BASIC
+## 24. Neo BASIC
 
 The programming language built into Neo: words in Serbian and English, with Neo DOS and the programs within reach.
 
@@ -356,7 +371,7 @@ The first three things:
 2. BASIC <file.bas> runs a program.
 3. After an error type HELP: it explains it.
 
-## 24. Prefs
+## 25. Prefs
 
 Every setting in one place, in groups; the search knows the words of Windows, the Mac and the Amiga too.
 
@@ -370,7 +385,7 @@ The first three things:
 2. Click a group, then a switch: it works at once.
 3. PREFS FIND <word> finds a setting.
 
-## 25. Sheet
+## 26. Sheet
 
 Small tables with formulas from .csv and .xlsx files.
 
@@ -384,7 +399,7 @@ The first three things:
 2. SHEET <file> CELL B2 shows a cell and its formula.
 3. SHEET <file> SAVE <new.xlsx> keeps it in the other form.
 
-## 26. Arena 22
+## 27. Arena 22
 
 A 2.5D game: get through the arena, with sound from the right place.
 
@@ -398,7 +413,7 @@ The first three things:
 2. The arrows move you.
 3. Esc leaves the game.
 
-## 27. Voyager
+## 28. Voyager
 
 Neo's web browser. Today it shows About Voyager and keeps links; web pages come with the Linux box.
 

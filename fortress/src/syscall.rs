@@ -752,13 +752,15 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
     let text = match which {
         22 => Some(crate::mounts::listing()),
         // The volumes there now, for the desk's disk icons (S-184).
-        55 => Some(crate::mounts::volumes()),
+        58 => Some(crate::mounts::volumes()),
         // HANGS (S-184): the freeze finder's record of the last stall.
-        56 if args().trim() == "beat" => {
+        59 if args().trim() == "beat" => {
             crate::watchdog::desk_beat();
             Some(alloc::string::String::new())
         }
-        56 => Some(crate::watchdog::text()),
+        59 => Some(crate::watchdog::text()),
+        // TUNE (steps 1477, 1480, 1481).
+        57 => Some(crate::tune::call(&args())),
         23 => Some(crate::mounts::mount(&args())),
         24 => Some(crate::mounts::dismount(&args())),
         26 => Some(crate::iostat::listing()),

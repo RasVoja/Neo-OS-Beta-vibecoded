@@ -25,7 +25,7 @@ Test S-184 na Threadripper računaru: "još uvek postoji zamrzavanje sistema pos
 ## Kako radi
 
 - Svaka brava kernela (`fortress/src/sync.rs`) pamti fajl i red gde je poslednji put uzeta (`#[track_caller]`, jedan upis po uzimanju). Čekanje od 2^28 okretaja znači zastoj: programi rade na prvom procesoru, a uzeta brava drži prekide isključenim, pa onaj ko je drži nikad ne može da nastavi. Izveštaj ide pravo na serijski port i u framebuffer, **bez heap-a i bez druge brave**, jer baš one mogu biti zaglavljene (`fortress/src/watchdog.rs`).
-- Sto šalje `beat` (hardverski poziv 56) jednom u sekundi iz glavne petlje; tajmer proverava jednom u sekundi. Kernel pamti vreme procesora svakog zadatka pri svakom kucanju, pa zapis kaže ko je trošio procesor dok je sto ćutao. Čuvar ne pazi dok se sto namerno gasi (gašenje, restart).
+- Sto šalje `beat` (hardverski poziv 59) jednom u sekundi iz glavne petlje; tajmer proverava jednom u sekundi. Kernel pamti vreme procesora svakog zadatka pri svakom kucanju, pa zapis kaže ko je trošio procesor dok je sto ćutao. Čuvar ne pazi dok se sto namerno gasi (gašenje, restart).
 - Test pokretanja (`scripts/test-boot-x86_64.sh`, 2c, `neo.test=deadlock`) uzima bravu dvaput i proverava da su oba mesta imenovana.
 
 Inspired by: lockdep (2006) i soft-lockup watchdog (2008) Linux kernela, izveštaji Enforcer-a na Amigi (1992).

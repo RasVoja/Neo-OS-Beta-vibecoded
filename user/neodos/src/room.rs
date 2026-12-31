@@ -575,6 +575,7 @@ fn room_draw(arg: &str) {
         println!("  {:<7} {}", name, tr(p.0, p.1).as_str());
     }
     println!("{} {}", tr("SIMD na ovom procesoru:", "SIMD on this processor:"), neo_25dgui::simd().name());
+    crate::tune::bench_paths();
 }
 
 fn status(c: &Canvas, things: &Things, chosen: usize, here: &str) {

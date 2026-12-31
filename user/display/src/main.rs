@@ -5284,9 +5284,9 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 16] = [
+const SELF_HELP: [&str; 18] = [
     "Catcher", "NeoMusic", "Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci", "Icons", "Ikone", "Lessons",
-    "Lekcije", "Room", "Soba", "Colour", "Boja",
+    "Lekcije", "Room", "Soba", "Colour", "Boja", "Tuning", "Merenje",
 ];
 
 /// Where a dragged window `ww` wide may go: its title bar stays on the
@@ -5628,6 +5628,8 @@ const HUB_CTLS: [&[Ctl]; 9] = [
         Ctl::Slider(("Čuvar ekrana posle", "Screen saver after"), 6, 1, 30, "setenv save saverwait ", ("min", "min")),
         Ctl::Open(("Energija", "Energy"), "energy"),
         Ctl::Open(("Brzina starta", "Start speed"), "speed budget"),
+        // Step 1477.
+        Ctl::Open(("Podešeno za ovaj PC", "Tuned for this PC"), "tune window"),
         // Round 74, step 770: the Startup Editor's page for event scripts.
         Ctl::Switch(("Skripte događaja", "Event scripts"), 26, "events on", "events off"),
         Ctl::Open(("Skripte događaja: spisak", "Event scripts: the list"), "events"),
@@ -5797,6 +5799,8 @@ fn menu_setting(key: u64, v: u64) {
         // Step 696 (the rest): rounded menus, on or square.
         14 => MENU_ROUND.store(v != 0, Ordering::Relaxed),
         // Step 1433: Quill opens as printed (1) or with the marks (0).
+        // Step 1477: the paths chosen for the desk's own drawing.
+        18 => neo_fast::unpack(v),
         17 => BUTTON_SET.store(v.min(3), Ordering::Relaxed),
         16 => QUILL_MARKS.store(v == 0, Ordering::Relaxed),
         // Round 74 (step 770): Neo DOS says whether event scripts are on
@@ -7141,7 +7145,7 @@ const VOL_THINGS: [(&str, &str, usize); 4] = [
     ("DH1:", "drawer DH1: go", 34),
     ("DH2:", "drawer DH2: go", 34),
 ];
-/// Bit k: VOL_THINGS k is mounted (from HW 55, every two seconds).
+/// Bit k: VOL_THINGS k is mounted (from HW 58, every two seconds).
 static VOL_ON: AtomicU64 = AtomicU64::new(0);
 /// The partitions' own names (up to 11 bytes), "" for none.
 static mut VOL_LABEL: [([u8; 12], usize); 4] = [([0; 12], 0); 4];

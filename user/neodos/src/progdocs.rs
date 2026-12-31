@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 27] = [
+pub const PAGES: [Page; 28] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -397,6 +397,14 @@ pub const PAGES: [Page; 27] = [
         based: ("Neo kod; ugledano na birač boja iz MUI 4 (MorphOS, 2005) i pipetu Deluxe Paint-a (1985).", "Neo's own code; modelled on MUI 4's colour requester (MorphOS, 2005) and Deluxe Paint's pipette (1985)."),
         first: [("Klikni boju ili pomeri klizač.", "Click a colour or move a slider."), ("P, pa klik bilo gde na stolu: uzima tu boju.", "P, then a click anywhere on the desk: takes that colour."), ("Enter uzima boju; kod je u ostavi, Ctrl+V ga kuca.", "Enter takes the colour; its code is in the clipboard, Ctrl+V types it.")],
         keys_help: ("Gore i dole: klizač; levo i desno: vrednost; K: upiši kod; U: prethodna; O: suprotna; Esc zatvara.", "Up and Down: the slider; Left and Right: the value; K: type a code; U: the one before; O: the opposite; Esc closes."),
+    },
+    Page {
+        keys: &["tune", "ugodi", "tuned"],
+        name: ("Podešeno za ovaj PC", "Tuned for this PC"),
+        what: ("Meri devet poslova na tvom računaru i čuva najbrži način za svaki; ostaje samo ono što je bar 10 % brže.", "Measures nine jobs on your PC and keeps the fastest way for each; only what is at least 10 % faster stays."),
+        based: ("Neo kod; ugledano na SetPatch (AmigaOS, 1980-ih) i ATLAS (Univerzitet Tenesi, 1990-ih).", "Neo's own code; modelled on SetPatch (AmigaOS, 1980s) and ATLAS (University of Tennessee, 1990s)."),
+        first: [("Izmeri: traje nekoliko sekundi.", "Measure: takes a few seconds."), ("Koristi: čuva najbrže načine za ovaj računar.", "Use: keeps the fastest ways for this PC."), ("Vrati: svuda običan način.", "Go back: the plain way everywhere.")],
+        keys_help: ("T, U, V, Esc; UGODI SHOW, UGODI TEST DISK, UGODI PATH.", "T, U, V, Esc; TUNE SHOW, TUNE TEST DISK, TUNE PATH."),
     },
     Page {
         keys: &["notes", "note", "beleske", "beleške", "zabelezi", "dreamcatcher", "dream catcher"],

@@ -605,6 +605,22 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fw. Tuned for this PC (31 December 2026, round 97)
+
+About 10 minutes. **This is the measurement before and after.** So far tried only in a virtual machine, whose numbers say nothing about your PC.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | **Before the update**, still on S-185: `BENCH`, a picture | the numbers to compare with |
+| 2 | After the update: `BENCH`, a picture | no number should be more than a tenth worse |
+| 3 | `TUNE` | your processor, the cards, the disk, the number of L3 islands (the 3945WX should show more than one); a picture |
+| 4 | `TUNE TEST DISK` | MB/s for each request size and the best one; a picture |
+| 5 | Prefs › Screen and power › *Tuned for this PC*, then Measure (T) | nine bars after a few seconds; a picture |
+| 6 | Use (U), then work a little: windows, the Room, photos | faster or the same; anything drawn wrong is a fault, send a picture |
+| 7 | Go back (V), move windows again; then Use | can you see the difference with your own eyes? |
+| 8 | Restart, `TUNE` | *In use: measured for this PC* |
+| 9 | Put in a USB stick and wait a few seconds | its icon on the desk (did not work in S-185); `HANGS` says there were none |
+
 ## 4fv. Menus, lists, colours and F1 (31 December 2026, round 96)
 
 About 8 minutes. So far tried only in a virtual machine.

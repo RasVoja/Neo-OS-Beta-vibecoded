@@ -1233,6 +1233,39 @@ expect "^Lessons in a window"
 mv "$kept" "$rwdisk"
 diskfile=${keptdisk%% *}
 diskopt=${keptdisk#* }
+# TUNE 1477 to 1481 (round 97): measured on an NVMe disk and two
+# processors, kept, seen by the next start; another processor is measured
+# again by itself. HANGS answers on its own call number (it did not).
+kept=$(mktemp)
+cp "$rwdisk" "$kept"
+keptdisk="$diskfile $diskopt"
+keptdev=$diskdev
+fresh_disk
+diskdev="-device nvme,drive=d0,serial=neo0003"
+extra="-smp 2 -cpu max"
+longest=90
+input='hangs\rtune test disk\rtune use\rtune show\rendcli\r'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "TUNE 1477: exit status $status, expected 33"
+expect "^Hangs: none since the start"
+expect "1024 KiB × 8: .* MB/s"
+expect "^Best: "
+expect "^Tuned for this PC"
+expect "^In use: measured for this PC"
+extra="-smp 2"
+input='tune off\rtune show\rendcli\r'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "TUNE 1477, another processor: exit status $status, expected 33"
+expect "^This PC has changed"
+expect "^The plain ways, as before tuning"
+expect "keyed    PLAIN"
+extra=""
+input=""
+longest=
+diskdev=$keptdev
+mv "$kept" "$rwdisk"
+diskfile=${keptdisk%% *}
+diskopt=${keptdisk#* }
 # ASSIST 1428 (round 95): key sentences, dates, related texts and the
 # next step, by rules; a date goes into Today once.
 texts=$(mktemp -d)

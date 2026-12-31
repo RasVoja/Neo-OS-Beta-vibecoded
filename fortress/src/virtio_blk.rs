@@ -395,7 +395,12 @@ fn ram_range(sector: u64, len: usize, total: usize) -> Result<core::ops::Range<u
 pub fn read(sector: u64, buf: &mut [u8]) -> Result<(), &'static str> {
     let t = crate::iostat::now();
     if let Some(d) = DISK.lock().as_mut() {
-        let r = d.read(sector, buf);
+        // Eight sectors a request (this driver's limit); every other disk
+        // gets the whole transfer at once (step 1480).
+        let r = buf
+            .chunks_mut(MAX_SECTORS * SECTOR)
+            .enumerate()
+            .try_for_each(|(i, c)| d.read(sector + (i * MAX_SECTORS) as u64, c));
         crate::iostat::record(crate::iostat::Kind::Virtio, false, buf.len(), t);
         return r;
     }
@@ -423,7 +428,10 @@ pub fn read(sector: u64, buf: &mut [u8]) -> Result<(), &'static str> {
 pub fn write(sector: u64, buf: &[u8]) -> Result<(), &'static str> {
     let t = crate::iostat::now();
     if let Some(d) = DISK.lock().as_mut() {
-        let r = d.write(sector, buf);
+        let r = buf
+            .chunks(MAX_SECTORS * SECTOR)
+            .enumerate()
+            .try_for_each(|(i, c)| d.write(sector + (i * MAX_SECTORS) as u64, c));
         crate::iostat::record(crate::iostat::Kind::Virtio, true, buf.len(), t);
         return r;
     }

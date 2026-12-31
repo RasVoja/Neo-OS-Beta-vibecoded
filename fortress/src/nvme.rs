@@ -157,7 +157,9 @@ impl Queue {
 const BOUNCE_PAGES: usize = 16;
 /// Commands one queue keeps in flight for a long transfer (step 1395):
 /// the disk works on the next while the last one's data is copied.
-const SLOTS: usize = 4;
+const SLOTS: usize = 8;
+/// How many of them are used until `TUNE` measured the disk (step 1480).
+pub const PLAIN_FLIGHT: usize = 4;
 
 #[derive(Clone, Copy)]
 struct Slot {
@@ -468,7 +470,10 @@ impl Nvme {
         let page = PAGE_SIZE as usize;
         let piece = self.max_sectors * SECTOR;
         let pieces = len.div_ceil(piece);
-        let in_flight = if FLIGHT.load(Ordering::Relaxed) == 1 { 1 } else { SLOTS };
+        let in_flight = match FLIGHT.load(Ordering::Relaxed) {
+            0 => TUNED.load(Ordering::Relaxed).clamp(1, SLOTS),
+            n => n.min(SLOTS),
+        };
         // Up to SLOTS pieces at once (step 1395): slot k carries piece
         // `owner[k]`; when its answer comes, the next piece takes the slot.
         let mut owner: [Option<(u16, usize)>; SLOTS] = [None; SLOTS];
@@ -550,7 +555,15 @@ static REFUSED: SpinLock<alloc::vec::Vec<&'static str>> = SpinLock::new(alloc::v
 
 /// Commands in flight per transfer: `SLOTS`, or 1 for the comparison in
 /// `DISKS SPEED`.
-static FLIGHT: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+pub static FLIGHT: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+
+/// The number `TUNE` chose for this disk (step 1480).
+pub static TUNED: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(PLAIN_FLIGHT);
+
+/// The model of the drive in use, for `TUNE`.
+pub fn model() -> Option<alloc::string::String> {
+    disk().map(|d| alloc::string::String::from(core::str::from_utf8(&d.model).unwrap_or("?").trim()))
+}
 
 /// Looks for NVMe disks and sets them up; returns the size in sectors of
 /// the one used: a Neo disk first, then a blank one, otherwise the first
@@ -786,7 +799,7 @@ pub fn disks_text(args: &str) -> alloc::string::String {
             let mut buf = alloc::vec![0u8; 1 << 20];
             let total = (MIB as u64) << 11;
             let span = d.sectors.saturating_sub(2048).max(1);
-            for (label, flight) in [("one", 1usize), ("many", SLOTS)] {
+            for (label, flight) in [("one", 1usize), ("many", PLAIN_FLIGHT)] {
                 FLIGHT.store(flight, Ordering::Relaxed);
                 let t0 = crate::iostat::now();
                 let mut ok = true;

@@ -1514,8 +1514,12 @@ pub const HW_USB_SPEED: u64 = 51;
 pub const HW_IMAGE_WRITE: u64 = 52;
 /// `which` for `hardware`: the volumes mounted now (S-184, the desk's
 /// disk icons), one a line: `USB0 FAT32 "LABEL"`, `DH1 NTFS "Windows" ro`.
-pub const HW_VOLUMES: u64 = 55;
+pub const HW_VOLUMES: u64 = 58;
 /// `which` for `hardware`: HANGS (S-184 freeze finder), the last record of
 /// a stuck lock or a desk that stopped drawing, or `none`. The desk sends
 /// `beat` in the buffer once a second.
-pub const HW_HANGS: u64 = 56;
+pub const HW_HANGS: u64 = 59;
+/// `which` for `hardware`: TUNE (steps 1477, 1480, 1481). The buffer holds
+/// nothing, `test disk`, `test cores` or `set ahead=.. flight=.. large=..
+/// near=..`; the answer is lines of `name=value` (fortress/src/tune.rs).
+pub const HW_TUNE: u64 = 57;

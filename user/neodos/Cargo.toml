@@ -8,6 +8,7 @@ description = "Neo DOS: the first, minimal Neo command line"
 [dependencies]
 neo-rt = { path = "../neo-rt" }
 neo-gfx = { path = "../neo-gfx" }
+neo-fast = { path = "../neo-fast" }
 neo-guide = { path = "../neo-guide" }
 neo-dos = { path = "../neo-dos" }
 neo-hw = { path = "../neo-hw" }

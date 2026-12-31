@@ -25,7 +25,7 @@ The S-184 test on the Threadripper PC: "the system still freezes after a while, 
 ## How it works
 
 - Every kernel lock (`fortress/src/sync.rs`) remembers the file and line where it was last taken (`#[track_caller]`, one store per take). A wait of 2^28 spins means a deadlock: programs run on the first processor and a held lock keeps interrupts off, so the holder can never go on. The report goes straight to the serial port and into the framebuffer, **without the heap and without another lock**, since either may be the stuck one (`fortress/src/watchdog.rs`).
-- The desk sends `beat` (hardware call 56) once a second from its main loop; the timer checks once a second. The kernel keeps every task's processor ticks at each beat, so the record says who used the processor while the desk was silent. The watch stops while the desk ends on purpose (shut down, restart).
+- The desk sends `beat` (hardware call 59) once a second from its main loop; the timer checks once a second. The kernel keeps every task's processor ticks at each beat, so the record says who used the processor while the desk was silent. The watch stops while the desk ends on purpose (shut down, restart).
 - A boot test (`scripts/test-boot-x86_64.sh`, 2c, `neo.test=deadlock`) takes a lock twice and checks that both places are named.
 
 Inspired by: the Linux kernel's lockdep (2006) and soft-lockup watchdog (2008), the Amiga's Enforcer reports (1992).

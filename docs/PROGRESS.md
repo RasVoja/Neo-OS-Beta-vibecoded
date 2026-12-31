@@ -4413,6 +4413,23 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 97 of 31 December 2026: tuned for this PC (1477 to 1481)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1477 | Prefs › Screen and power › *Tuned for this PC*: Measure, Use, Go back; nine bars, grey for the plain way and green for the fastest one here. A changed processor, card or disk is measured again at the start | `TUNE [TEST [DISK]\|USE\|OFF\|SHOW\|WINDOW\|PATH <job> <path>]` (SR `UGODI`, `PODESI`), `ENVARC:tune` with this PC's number |
+| 1478 | windows, shadows, night light, the desk at 125 to 175 %, sprites and photo colours are drawn with wider steps of the processor | library `neo-fast`: plain, SSE2 and AVX2 paths that give the same picture to the last bit; `BENCH 25D` shows each path |
+| 1479 | archives open and photos show sooner | neo-zip, neo-jpeg, neo-fast and neo-25dgui are built for speed; unzip about 3.4 times, CRC about 16 times and JPEG about 3 to 4 times faster on the build server's Xeon (not the owner's PC) |
+| 1480 | files are read in larger pieces, several at once | `TUNE TEST DISK`; pieces of 64 KiB to 1 MiB, 1 to 8 requests, the least that comes within a tenth of the fastest |
+| 1481 | the check of the system uses every processor | jobs stay on one island of L3 cache, 2 MiB pages for big shared blocks (only when measured faster); `hardware` call 57 |
+
+- The rule: a faster way is used only when the job gets at least a tenth faster; else the plainer one stays. The ready profile for the Threadripper PRO 3945WX is a starting point by its number, not a measurement.
+- **Fixed: two pairs of kernel calls had the same number** (55 and 56) since the radio and Sonic Catcher rounds, so in S-185 the icons of mounted disks, `HANGS` and the watch over a frozen desk did not work. They are 58 and 59 now, and a boot test looks at `HANGS`.
+- **Fixed:** the kernel's file had grown past its limit because of debug information for every variable; line tables stay.
+- Host tests: neo-fast 5 (every path against the plain one), neo-zip 6 (against the old unpacker), neo-jpeg 11 (the same pixels as before). In QEMU: the window, an NVMe disk, four processors. **Not measured on a real PC yet**: the numbers from QEMU say nothing about the gain.
+- Not yet: the network card (the test machine's Marvell chip has no Neo driver), an interrupt for NVMe answers (the processor that asked waits for them), the graphics card (1260, 1267), the same on ARM (plain ways there).
+- About 530 h (1477 140, 1478 150, 1479 60, 1480 90, 1481 80, fixes 10; 3.3 person-months). Running total about 294.3 person-months, 5.50 % of 5 350.
+
 ## Round 96 of 31 December 2026: the rest of the menus, Neo Kit's lists and colours, F1 everywhere (1412, 617 to 619, 733)
 
 | Step | End user | Power user |

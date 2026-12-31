@@ -232,6 +232,7 @@ dependencies = [
  "neo-basic",
  "neo-disc",
  "neo-dos",
+ "neo-fast",
  "neo-font",
  "neo-gfx",
  "neo-guide",

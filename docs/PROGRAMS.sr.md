@@ -26,13 +26,14 @@ Pisano uputstvo za Neo radni sto i osnovne programe (korak 734). Svaka strana ov
 | 18 | Uređivač ikona | Menja boje seta ikona i uzima pojedine ikone iz drugih setova; sto i Fioka se menjaju odmah. |
 | 19 | Lekcije | Kratke lekcije za programe, sa karticom koja stoji pored programa i proverava korak. |
 | 20 | Birač boja | Jedan birač boja za ceo Neo: klizači, pirotski ćilim, boje ikona, skorašnje boje i pipeta. |
-| 21 | DreamCatcher beleške | Brza beleška sa bilo kog mesta; beleške su običan tekst na tvom disku. |
-| 22 | Danas | Zadaci za danas i fajlovi na kojima si radio, na jednom mestu. |
-| 23 | Neo BASIC | Programski jezik ugrađen u Neo: naredbe na srpskom i engleskom, a Neo DOS i programi su mu na dohvat ruke. |
-| 24 | Podešavanja | Sva podešavanja na jednom mestu, po grupama; pretraga razume i reči iz Windowsa, Mac-a i Amige. |
-| 25 | Tablica | Male tabele sa formulama iz fajlova .csv i .xlsx. |
-| 26 | Arena 22 | Igra u 2.5D: prođi arenu, sa zvukom sa pravog mesta. |
-| 27 | Putnik | Neov pregledač. Danas otvara prozor O Putniku i pamti linkove; veb strane dolaze uz Linux kutiju. |
+| 21 | Podešeno za ovaj PC | Meri devet poslova na tvom računaru i čuva najbrži način za svaki; ostaje samo ono što je bar 10 % brže. |
+| 22 | DreamCatcher beleške | Brza beleška sa bilo kog mesta; beleške su običan tekst na tvom disku. |
+| 23 | Danas | Zadaci za danas i fajlovi na kojima si radio, na jednom mestu. |
+| 24 | Neo BASIC | Programski jezik ugrađen u Neo: naredbe na srpskom i engleskom, a Neo DOS i programi su mu na dohvat ruke. |
+| 25 | Podešavanja | Sva podešavanja na jednom mestu, po grupama; pretraga razume i reči iz Windowsa, Mac-a i Amige. |
+| 26 | Tablica | Male tabele sa formulama iz fajlova .csv i .xlsx. |
+| 27 | Arena 22 | Igra u 2.5D: prođi arenu, sa zvukom sa pravog mesta. |
+| 28 | Putnik | Neov pregledač. Danas otvara prozor O Putniku i pamti linkove; veb strane dolaze uz Linux kutiju. |
 
 ## 1. Neo DOS
 
@@ -314,7 +315,21 @@ Prve tri stvari:
 2. P, pa klik bilo gde na stolu: uzima tu boju.
 3. Enter uzima boju; kod je u ostavi, Ctrl+V ga kuca.
 
-## 21. DreamCatcher beleške
+## 21. Podešeno za ovaj PC
+
+Meri devet poslova na tvom računaru i čuva najbrži način za svaki; ostaje samo ono što je bar 10 % brže.
+
+- **Zasnovano na:** Neo kod; ugledano na SetPatch (AmigaOS, 1980-ih) i ATLAS (Univerzitet Tenesi, 1990-ih).
+- **Tasteri:** T, U, V, Esc; UGODI SHOW, UGODI TEST DISK, UGODI PATH.
+- **Nalazi se sa:** F1, `HELP TUNE`
+
+Prve tri stvari:
+
+1. Izmeri: traje nekoliko sekundi.
+2. Koristi: čuva najbrže načine za ovaj računar.
+3. Vrati: svuda običan način.
+
+## 22. DreamCatcher beleške
 
 Brza beleška sa bilo kog mesta; beleške su običan tekst na tvom disku.
 
@@ -328,7 +343,7 @@ Prve tri stvari:
 2. ZABELEZI bez reči pokazuje beleške.
 3. POMOZI BELESKE DODAJ stavlja one sa datumom u Danas.
 
-## 22. Danas
+## 23. Danas
 
 Zadaci za danas i fajlovi na kojima si radio, na jednom mestu.
 
@@ -342,7 +357,7 @@ Prve tri stvari:
 2. DANAS DODAJ predaj izveštaj do petka
 3. DANAS GOTOVO 1 skida prvi zadatak.
 
-## 23. Neo BASIC
+## 24. Neo BASIC
 
 Programski jezik ugrađen u Neo: naredbe na srpskom i engleskom, a Neo DOS i programi su mu na dohvat ruke.
 
@@ -356,7 +371,7 @@ Prve tri stvari:
 2. BASIC <fajl.bas> pokreće program.
 3. Posle greške otkucaj HELP: objasni je.
 
-## 24. Podešavanja
+## 25. Podešavanja
 
 Sva podešavanja na jednom mestu, po grupama; pretraga razume i reči iz Windowsa, Mac-a i Amige.
 
@@ -370,7 +385,7 @@ Prve tri stvari:
 2. Klikni grupu, pa prekidač: važi odmah.
 3. PREFS FIND <reč> nalazi podešavanje.
 
-## 25. Tablica
+## 26. Tablica
 
 Male tabele sa formulama iz fajlova .csv i .xlsx.
 
@@ -384,7 +399,7 @@ Prve tri stvari:
 2. SHEET <fajl> CELL B2 pokazuje ćeliju i njenu formulu.
 3. SHEET <fajl> SAVE <novi.xlsx> čuva u drugom obliku.
 
-## 26. Arena 22
+## 27. Arena 22
 
 Igra u 2.5D: prođi arenu, sa zvukom sa pravog mesta.
 
@@ -398,7 +413,7 @@ Prve tri stvari:
 2. Strelice te pomeraju.
 3. Esc izlazi iz igre.
 
-## 27. Putnik
+## 28. Putnik
 
 Neov pregledač. Danas otvara prozor O Putniku i pamti linkove; veb strane dolaze uz Linux kutiju.
 

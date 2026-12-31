@@ -82,6 +82,7 @@ mod soundin;
 mod start_x86_64;
 mod syscall;
 mod thread_tests;
+mod tune;
 #[cfg(target_arch = "x86_64")]
 mod usb;
 #[cfg(target_arch = "x86_64")]

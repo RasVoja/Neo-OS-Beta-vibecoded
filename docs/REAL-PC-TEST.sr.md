@@ -605,6 +605,22 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fw. Podešeno za ovaj PC (31. decembar 2026, runda 97)
+
+Oko 10 minuta. **Ovo je merenje pre i posle.** Do sada probano samo u virtuelnoj mašini, čiji brojevi ne govore ništa o tvom računaru.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | **Pre updatea**, još na S-185: `BENCH`, slika | brojevi za poređenje |
+| 2 | Posle updatea: `BENCH`, slika | nijedan broj ne sme biti više od desetine lošiji |
+| 3 | `UGODI` | tvoj procesor, grafičke kartice, disk, broj L3 ostrva (3945WX treba da pokaže više od jednog); slika |
+| 4 | `UGODI TEST DISK` | MB/s za svaku veličinu zahteva i najbolja; slika |
+| 5 | Podešavanja › Ekran i napajanje › *Podešeno za ovaj PC*, pa Izmeri (T) | devet stubića posle nekoliko sekundi; slika |
+| 6 | Koristi (U), pa malo radi: prozori, Soba, fotografije | brže ili isto; sve što je pogrešno nacrtano je greška, pošalji sliku |
+| 7 | Vrati (V), opet pomeraj prozore; pa Koristi | vidiš li razliku golim okom? |
+| 8 | Restart, `UGODI` | *U upotrebi: izmereno za ovaj računar* |
+| 9 | Ubaci USB stik i sačekaj nekoliko sekundi | njegova ikona na stolu (u S-185 nije radilo); `HANGS` kaže da zastoja nije bilo |
+
 ## 4fv. Meniji, spiskovi, boje i F1 (31. decembar 2026, runda 96)
 
 Oko 8 minuta. Do sada je probano samo u virtuelnoj mašini.

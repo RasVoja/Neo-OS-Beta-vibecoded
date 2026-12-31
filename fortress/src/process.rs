@@ -82,7 +82,7 @@ pub struct Shared {
 /// Pages programs have unmapped (call 30), for the boot log and tests.
 pub static UNMAPPED_PAGES: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
 
-/// The largest shared block a program may make (4 MiB).
+/// The largest shared block a program may make (16 MiB).
 pub const MAX_SHARED_PAGES: u64 = 4096;
 
 impl Shared {
@@ -91,10 +91,35 @@ impl Shared {
         if pages == 0 || pages > MAX_SHARED_PAGES {
             return None;
         }
-        let phys = crate::mem::frame::alloc_contiguous(pages as usize)?;
+        let phys = Self::frames(pages)?;
         // RAM is identity mapped for the kernel.
         unsafe { core::ptr::write_bytes(phys as *mut u8, 0, (pages * PAGE_SIZE) as usize) };
         Some(Arc::new(Shared { phys, pages }))
+    }
+}
+
+/// Step 1481: blocks of 2 MiB and more get large pages. Off until `TUNE`
+/// measured that they help on this PC.
+pub static LARGE_PAGES: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+/// Pages in a large page.
+const LARGE: u64 = 512;
+
+impl Shared {
+    /// `pages` frames in a row, from a 2 MiB edge when large pages are on.
+    fn frames(pages: u64) -> Option<u64> {
+        use crate::mem::frame;
+        if pages >= LARGE && LARGE_PAGES.load(core::sync::atomic::Ordering::Relaxed) {
+            if let Some(all) = frame::alloc_contiguous((pages + LARGE - 1) as usize) {
+                let at = all.next_multiple_of(LARGE * PAGE_SIZE);
+                let end = all + (pages + LARGE - 1) * PAGE_SIZE;
+                // What is before and after goes back.
+                let before = (all..at).step_by(PAGE_SIZE as usize);
+                let after = (at + pages * PAGE_SIZE..end).step_by(PAGE_SIZE as usize);
+                before.chain(after).for_each(frame::free);
+                return Some(at);
+            }
+        }
+        frame::alloc_contiguous(pages as usize)
     }
 }
 
@@ -243,17 +268,39 @@ impl Process {
             Some(Some(Cap::Shared(sh))) => (sh.phys, sh.pages, Some(sh), false),
             _ => return None,
         };
+        // Large pages (step 1481) need a 2 MiB edge with no small pages
+        // under it; small ones take the places that had small ones first.
+        const EDGE: u64 = LARGE * PAGE_SIZE;
+        let large = shared.is_some()
+            && pages >= LARGE
+            && phys % EDGE == 0
+            && LARGE_PAGES.load(core::sync::atomic::Ordering::Relaxed);
+        let space = self.space.as_mut()?;
+        let fits = |space: &AddressSpace, at: u64| {
+            at % EDGE == 0 && (0..pages / LARGE).all(|k| space.large_fits(at + k * EDGE))
+        };
         // A range given back earlier, if one is large enough; else new.
-        let reuse = self.free_ranges.iter().position(|&(_, n)| n >= pages);
+        let room = |r: &(u64, u64)| r.1 >= pages;
+        let ranges = &self.free_ranges;
+        let reuse = if large {
+            ranges.iter().position(|r| room(r) && fits(space, r.0))
+        } else {
+            let small = ranges.iter().position(|r| room(r) && !fits(space, r.0));
+            small.or_else(|| ranges.iter().position(room))
+        };
         let at = match reuse {
             Some(i) => self.free_ranges[i].0,
+            None if large => self.device_next.next_multiple_of(EDGE),
             None => self.device_next,
         };
         if reuse.is_none() && at + pages * PAGE_SIZE > DEVICE_END {
             return None;
         }
-        let space = self.space.as_mut()?;
-        for i in 0..pages {
+        let big = if large { pages / LARGE * LARGE } else { 0 };
+        for i in (0..big).step_by(LARGE as usize) {
+            space.map_user_shared_2m(at + i * PAGE_SIZE, phys + i * PAGE_SIZE);
+        }
+        for i in big..pages {
             let (v, f) = (at + i * PAGE_SIZE, phys + i * PAGE_SIZE);
             if shared.is_some() {
                 space.map_user_shared_4k(v, f);

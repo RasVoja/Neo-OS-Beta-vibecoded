@@ -104,20 +104,41 @@ impl Report {
 
 /// Checks every file of `BOOT:` against the list.
 pub fn check() -> Report {
+    check_on(true)
+}
+
+/// `check` on every processor (`spread`) or on this one, for `TUNE TEST`.
+pub fn check_on(spread: bool) -> Report {
     let mut r = Report { whole: 0, changed: Vec::new(), missing: Vec::new(), extra: Vec::new(), has_list: false };
     let Some(fs) = crate::bootfs::image() else { return r };
     let Some(list) = fs.find(MANIFEST).and_then(|d| core::str::from_utf8(d).ok()) else { return r };
     r.has_list = true;
     let mut listed: Vec<&str> = Vec::new();
+    let mut work: Vec<(&str, &str, Option<&[u8]>)> = Vec::new();
     for line in list.lines() {
         let mut w = line.split_whitespace();
         let (Some(sum), Some(name)) = (w.next(), w.next()) else { continue };
         let name = name.trim_start_matches('*').trim_start_matches("./");
         listed.push(name);
-        match fs.find(name) {
-            Some(data) if hex(&sha256(data)).eq_ignore_ascii_case(sum) => r.whole += 1,
-            Some(_) => r.changed.push(String::from(name)),
-            None => r.missing.push(String::from(name)),
+        work.push((name, sum, fs.find(name)));
+    }
+    // The sums on every processor at once, a file each (step 1481).
+    let sums: Vec<crate::sync::SpinLock<[u8; 32]>> = work.iter().map(|_| crate::sync::SpinLock::new([0; 32])).collect();
+    let job = |i: usize, _cpu: usize| {
+        if let Some(data) = work[i].2 {
+            *sums[i].lock() = sha256(data);
+        }
+    };
+    if spread {
+        crate::smp::parallel(work.len(), &job);
+    } else {
+        (0..work.len()).for_each(|i| job(i, 0));
+    }
+    for ((name, sum, data), got) in work.iter().zip(&sums) {
+        match data {
+            Some(_) if hex(&got.lock()).eq_ignore_ascii_case(sum) => r.whole += 1,
+            Some(_) => r.changed.push(String::from(*name)),
+            None => r.missing.push(String::from(*name)),
         }
     }
     for f in fs.files() {
