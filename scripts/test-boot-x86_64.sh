@@ -3890,7 +3890,7 @@ J
     truncate -s 40M "$stick"
     mkfs.fat -F 32 -n WINPROBA "$stick" >/dev/null
     mcopy -s -i "$stick" "$old/win/Users" ::/
-    input='suitcase unpack pretend\rsuitcase unpack all\rsetenv\rsuitcase undo\rsuitcase unpack only double,picture,letters from usb0\rsuitcase packer\rsetenv kbd\rdeskpic\r\xd0\xb4\xd0\xb8\xd1\x80 dh0:deskpic/\rendcli\r'
+    input='suitcase unpack pretend\rsuitcase unpack all\rsetenv\rsuitcase undo\rsuitcase unpack only double,picture,letters from usb0\rsuitcase packer\rsetenv kbd\rdeskpic\r\320\264\320\270\321\200 dh0:deskpic/\rendcli\r'
     extra="-drive file=$stick,format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0"
     boot "neo.shell"
     extra=""
