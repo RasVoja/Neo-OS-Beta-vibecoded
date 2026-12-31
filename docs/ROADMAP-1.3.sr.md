@@ -43,7 +43,7 @@ Igre na nivou nezavisnih (indie) studija, napravljene u samom Neu, u **Neo BASIC
 | --- | --- | --- | --- | --- |
 | **Dijanin trag** (EN *Dijana's Trail*) | Zagonetka: okreći pločice da trag mirisa dovede baseta Dijanu do kosti; u kasnijim nivoima još pasa, mostovi i jednosmerne pločice | Neo BASIC (i primer za učenje) | Nivoi nose imena beogradskih ulica i parkova; saveti ćirilicom i latinicom | Pipe Mania (The Assembly Line, Amiga, 1989), Lemmings (DMA Design, Amiga, 1991) |
 | **Šumski Bane** (EN *Forest Bane*) | 2D platformer, igra koja već postoji u [GAMES.sr.md](GAMES.sr.md) bez koraka; ovde dobija korake | Rust na `neo-game.library` | Svetovi na Fruškoj gori, Tari, u Đerdapskoj klisuri i na Staroj planini, domaće životinje kao prijatelji i protivnici | Giana Sisters (Time Warp, Amiga i C64, 1987), SuperTux (slobodna, Linux, 2003) |
-| **Sputnik 89** (radno ime) | Pucačina sa bočnim pomeranjem u Osternostalgie izgledu | Rust na `neo-game.library` | Istočnoevropski svemirski stil, ekran za start kao na Galaksiji, uskršnje jaje SPUTNIK iz koraka 417 raste u igru | Project-X (Team17, Amiga, 1992), Chromium B.S.U. (slobodna, Linux, 2000) |
+| **Sputnik 89** (radno ime) | Pucačina na jednom ekranu u Osternostalgie izgledu: talasi neprijatelja uleću u formacijama, pojačanja i prodavnica između nivoa, kao kod uzora | Rust na `neo-game.library` | Istočnoevropski svemirski stil, ekran za start kao na Galaksiji, uskršnje jaje SPUTNIK iz koraka 417 raste u igru | **uzor: Warblade** (Edgar M. Vigdal, Amiga, 1997; PC 2002), vlasnik, 31. decembar 2026; i Chromium B.S.U. (slobodna, Linux, 2000) |
 
 Warblade Neo ostaje van dok licenca ne postoji ([GAMES.sr.md](GAMES.sr.md)). Kristal i njegov režim Dragulji (korak 801) imaju svoj plan.
 
@@ -58,7 +58,7 @@ Warblade Neo ostaje van dok licenca ne postoji ([GAMES.sr.md](GAMES.sr.md)). Kri
 | 928 | **Uređivač pločica i nivoa** u Neo BASIC IDE-u (pored uređivača prozora iz koraka 866): crtaj pločice, postavljaj predmete, probaj nivo jednim tasterom (F5) | Tiled (2008), AMOS TOME (1990) | 2 č-m |
 | 929 | **Dijanin trag**, zagonetka (vidi tabelu gore): 60 nivoa, dugme za savet, dečji režim bez sata | Pipe Mania (1989) | 2 č-m |
 | 930 | **Šumski Bane**, platformer: četiri sveta, glavni protivnik u svakom, kontrolne tačke, blagi režim | Giana Sisters (1987) | 3 č-m |
-| 931 | **Sputnik 89**, pucačina: pet etapa, oružja za skupljanje, režim za dva igrača na jednoj tastaturi, CRT izgled kao opcija | Project-X (1992) | 2,5 č-m |
+| 931 | **Sputnik 89**, pucačina: pet etapa, oružja za skupljanje, režim za dva igrača na jednoj tastaturi, CRT izgled kao opcija | Warblade (Amiga, 1997), uzor | 2,5 č-m |
 | 932 | **Polica Neo igre** u Arkadi i **najbolji rezultati** po profilu (`ENVARC:` svakog profila; dečji profil ima svoju listu i nema rezultata preko mreže) | ekrani Hall of Fame (arkadne mašine, 1980-ih) | 0,5 č-m |
 | 933 | **Kontrole za svakoga**: svaki taster ili dugme džojpeda može da se premesti (podrazumevano nikad na Z ili Y), spori režim, palete za daltoniste, režim sa jednim dugmetom, režim bez bleskanja | Xbox Adaptive Controller (Microsoft, 2018), režim pomoći u igri Celeste (2018) | 1 č-m |
 | 934 | **Zvuk i muzika**: CC0 efekti; muzika napravljena u Produkciji Gramofona sa CC0 semplovima iz koraka 872; vlasnikova muzika | Protracker (Amiga, 1990), SFXR (2007) | 1 č-m |
@@ -96,7 +96,7 @@ Demoi Orbite i Arene 22 već postoje kao koraci 804 i 803 (1.2, naš motor); 970
 | 949 | **Fliper Kosmos** (EN *Cosmos Pinball*) | Fliper, više stolova | 946 | Pinball Dreams (Digital Illusions, Amiga, 1992) | 3 č-m |
 | 960 | **Školsko zvono** (EN *School Bell*) | Školska avantura u stilu ZX Spectruma, pitanja iz Neo škole | | Skool Daze (Microsphere, ZX Spectrum, 1984) | 3 č-m |
 | 961 | **Ponoćni poker** (EN *Midnight Poker*) | Karte, 18+, samo odrasli profil | | automati za video poker (1970-e) | 1,5 č-m |
-| 962 | **Blok 70** (EN *Block 70*) | Pucačina iz prvog lica u beogradskom bloku, lak raycaster režim za stare PC-jeve | 943, 945 | Quake (id Software, 1996), Wolfenstein 3D (1992) | 6 č-m |
+| 962 | **Blok 70** (EN *Block 70*) | Pucačina iz prvog lica u beogradskom bloku, lak raycaster režim za stare PC-jeve | 943, 945 | **uzor: HROT** (Spytihněv, PC, 2023: retro pucačina u Pragu osamdesetih), vlasnik, 31. decembar 2026; i Quake (id Software, 1996) | 6 č-m |
 | 963 | **Uskoci** (EN *Uskoks*) | Pomorska avantura, Jadran, 16. vek: prvo trgovina i plovidba | 941 | Pirates! (MicroProse, 1987) | 8 č-m |
 | 964 | **Potjera** (EN *Pursuit*) | Trka sa poterom | 944 | Chase H.Q. (Taito, 1988), Road Blasters (Atari Games, 1987) | 14 č-m |
 | 965 | **Kolo** | Ritam igra na taktu Gramofona | | Frequency (Harmonix, 2001), StepMania (2001) | 2 č-m |
