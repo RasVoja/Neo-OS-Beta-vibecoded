@@ -15,12 +15,15 @@ pub struct Options {
     pub invert: bool,
     /// The full physics.
     pub full: bool,
+    /// The upgrades (step 1644): 0 three drawn, 1 the same three, 2 all.
+    pub offer: u8,
 }
 
 /// The words, English and Serbian; the first of each is what is written.
 const CONTROLS: [&[&str]; 3] = [&["both", "oba"], &["mouse", "mis", "miš"], &["keys", "tasteri"]];
 const SPEEDS: [&[&str]; 3] = [&["slow", "sporo"], &["normal", "normalno"], &["fast", "brzo"]];
 const INVERT: [&[&str]; 2] = [&["straight", "pravo"], &["invert", "obrnuto"]];
+const OFFER: [&[&str]; 3] = [&["one", "jedna"], &["same", "iste"], &["all", "sve"]];
 const PHYSICS: [&[&str]; 2] = [&["simple", "prosta"], &["full", "puna"]];
 
 fn which(list: &[&[&str]], w: &str) -> Option<u8> {
@@ -28,7 +31,7 @@ fn which(list: &[&[&str]], w: &str) -> Option<u8> {
 }
 
 impl Options {
-    pub const NEW: Options = Options { controls: 0, speed: 1, invert: false, full: true };
+    pub const NEW: Options = Options { controls: 0, speed: 1, invert: false, full: true, offer: 0 };
 
     /// Takes one word; false when it is none of them.
     pub fn word(&mut self, w: &str) -> bool {
@@ -40,6 +43,8 @@ impl Options {
             self.invert = k == 1;
         } else if let Some(k) = which(&PHYSICS, w) {
             self.full = k == 1;
+        } else if let Some(k) = which(&OFFER, w) {
+            self.offer = k;
         } else {
             return false;
         }
@@ -54,19 +59,24 @@ impl Options {
         o
     }
 
-    /// The four words, for the file.
-    pub fn words(&self) -> [&'static str; 4] {
+    /// The five words, for the file.
+    pub fn words(&self) -> [&'static str; 5] {
         [
             CONTROLS[self.controls as usize % 3][0],
             SPEEDS[self.speed as usize % 3][0],
             INVERT[self.invert as usize][0],
             PHYSICS[self.full as usize][0],
+            OFFER[self.offer as usize % 3][0],
         ]
     }
 
     /// As one number, for the desk's Prefs.
     pub fn number(&self) -> u64 {
-        self.controls as u64 | (self.speed as u64) << 4 | (self.invert as u64) << 8 | (self.full as u64) << 12
+        self.controls as u64
+            | (self.speed as u64) << 4
+            | (self.invert as u64) << 8
+            | (self.full as u64) << 12
+            | (self.offer as u64) << 16
     }
 
     pub fn controls_name(&self) -> Pair {
@@ -75,6 +85,13 @@ impl Options {
     }
     pub fn speed_name(&self) -> Pair {
         [("spor", "slow"), ("normalan", "normal"), ("brz", "fast")][self.speed as usize % 3]
+    }
+    pub fn offer_name(&self) -> Pair {
+        [
+            ("jedna od tri", "one of three"),
+            ("uvek iste tri", "always the same three"),
+            ("biram od svih", "pick from all"),
+        ][self.offer as usize % 3]
     }
     pub fn physics_name(&self) -> Pair {
         if self.full {
@@ -100,14 +117,14 @@ mod tests {
     #[test]
     fn words_there_and_back() {
         let mut o = Options::NEW;
-        assert_eq!(o.words(), ["both", "normal", "straight", "full"]);
-        for w in ["TASTERI", "brzo", "invert", "Prosta"] {
+        assert_eq!(o.words(), ["both", "normal", "straight", "full", "one"]);
+        for w in ["TASTERI", "brzo", "invert", "Prosta", "sve"] {
             assert!(o.word(w));
         }
         assert!(!o.word("tank"));
         assert_eq!(Options::parse(&o.words().join(" ")), o);
         assert_eq!(Options::parse("nonsense keys"), Options { controls: 2, ..Options::NEW });
-        assert_eq!(o.number(), 0x122);
+        assert_eq!(o.number(), 0x20122);
         assert_eq!(Options::NEW.number(), 0x1010);
     }
 

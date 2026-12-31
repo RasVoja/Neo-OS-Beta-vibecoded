@@ -10,7 +10,7 @@
 //! three hits and shoot straight. A gun that fires too long gets too hot.
 //! Blue pads throw you over things (land on a droid and it is gone), a
 //! green one mends the shield, red ones have spikes. Between the rounds
-//! you pick an upgrade, and the day ends with a short story card. The
+//! you pick an upgrade (`boosts`), and the day ends with a short story card. The
 //! barriers, lamps, kiosks, containers, the glass and the boats can all
 //! be destroyed: each has three looks and throws pieces; with the full
 //! physics they are also pushed, thrown by a blast and tip over.
@@ -28,6 +28,7 @@
 
 #![cfg_attr(not(test), no_std)]
 
+pub mod boosts;
 mod options;
 pub mod phys;
 mod view;
@@ -319,19 +320,6 @@ impl Robot {
     }
 }
 
-/// The upgrades between rounds.
-pub const UPGRADES: [(Pair, Pair); 3] = [
-    (("Oklop", "Armour"), ("Oklop pomaže kad su Bumbari brzi.", "Armour helps when the Bumblebees are fast.")),
-    (
-        ("Drugo oružje", "Second weapon"),
-        (
-            "Talas (X ili desni taster miša) ruši sve oko tebe.",
-            "The wave (X or the right button) fells all around you.",
-        ),
-    ),
-    (("Brzina", "Speed"), ("Brzina pomaže protiv raketa.", "Speed helps against the rockets.")),
-];
-
 /// Dijana's hints (H); each one used counts.
 const HINTS: [Pair; 6] = [
     ("Stani iza kioska: hici ne prolaze kroz njega.", "Stand behind a kiosk: shots do not go through it."),
@@ -375,6 +363,8 @@ pub enum Key {
     Hint,
     Lang,
     Level,
+    /// Other upgrade cards, once a day (step 1644).
+    Again,
     Num(u8),
 }
 
@@ -446,6 +436,19 @@ pub struct Game {
     pub drones: [Drone; DRONES],
     pub bolts: [Bolt; BOLTS],
     pub debris: [Debris; DEBRIS],
+    /// The upgrades taken this day, the cards on the table (step 1644).
+    pub boosts: [u8; boosts::BOOSTS],
+    pub cards: [u8; boosts::BOOSTS],
+    pub n_cards: usize,
+    /// 0 three drawn, 1 always the same three, 2 all.
+    pub offer: u8,
+    pub redrawn: bool,
+    /// Ticks in which the new screen takes nothing.
+    pub wait: i32,
+    /// What each robot had the last time, a bit each.
+    pub last: [u16; 3],
+    built: u16,
+    mend: i32,
     /// Ticks until each pad works again.
     pub pads: [i32; PADS.len()],
     pub stats: Stats,
@@ -502,6 +505,15 @@ impl Game {
             drones: [Drone::default(); DRONES],
             bolts: [Bolt::default(); BOLTS],
             debris: [Debris::default(); DEBRIS],
+            boosts: [0; boosts::BOOSTS],
+            cards: [0; boosts::BOOSTS],
+            n_cards: 0,
+            offer: 0,
+            redrawn: false,
+            wait: 0,
+            last: [0; 3],
+            built: 0,
+            mend: 0,
             pads: [0; PADS.len()],
             stats: Stats::default(),
             awards: 0,
@@ -554,6 +566,10 @@ impl Game {
         self.hp = self.max_hp;
         self.speed = self.robot.speed();
         self.second = false;
+        self.boosts = [0; boosts::BOOSTS];
+        self.built = 0;
+        self.redrawn = false;
+        self.mend = 0;
         self.stats = Stats::default();
         self.awards = 0;
         self.score = 0;
@@ -689,7 +705,8 @@ impl Game {
                 Key::Num(n @ 1..=3) => self.pick = n as usize - 1,
                 Key::Level => self.hard = !self.hard,
                 Key::Enter | Key::Fire => {
-                    self.robot = Robot::ALL[self.pick];
+                    self.last = self.builds();
+                    self.robot = Robot::ALL[self.pick % 3];
                     self.new_day();
                     self.start_round(1);
                 }
@@ -717,13 +734,22 @@ impl Game {
                 _ => {}
             },
             Phase::Upgrade(n) => match k {
-                Key::Left | Key::Up => self.pick = (self.pick + 2) % 3,
-                Key::Right | Key::Down => self.pick = (self.pick + 1) % 3,
-                Key::Num(m @ 1..=3) => {
-                    self.pick = m as usize - 1;
-                    self.upgrade(n);
+                // A key marks, only Enter takes: whoever still holds the
+                // fire key has taken nothing.
+                Key::Left | Key::Right | Key::Up | Key::Down => {
+                    let n = self.n_cards.max(1);
+                    let row = if n > 3 { 4 } else { 1 };
+                    let by = match k {
+                        Key::Left => n - 1,
+                        Key::Right => 1,
+                        Key::Up => n - row,
+                        _ => row,
+                    };
+                    self.pick = (self.pick + by) % n;
                 }
-                Key::Enter | Key::Fire => self.upgrade(n),
+                Key::Num(m) if (1..=self.n_cards).contains(&(m as usize)) => self.pick = m as usize - 1,
+                Key::Again => self.draw_again(),
+                Key::Enter => self.take(n),
                 _ => {}
             },
             Phase::Story => {
@@ -749,13 +775,24 @@ impl Game {
         self.idle = 0;
         let row = |i: usize| (W / 2 - 220 + i as i32 * 150, 200, 140, 90);
         match self.phase {
-            Phase::Title | Phase::Upgrade(_) => {
+            Phase::Upgrade(n) => {
+                if self.wait > 0 {
+                } else if boosts::inside(boosts::NEXT, x, y) {
+                    self.take(n);
+                } else if boosts::inside(boosts::AGAIN, x, y) {
+                    self.draw_again();
+                } else if let Some(i) = (0..self.n_cards).find(|&i| boosts::inside(boosts::card(self.n_cards, i), x, y))
+                {
+                    self.pick = i;
+                }
+            }
+            Phase::Title => {
                 for i in 0..3 {
                     let (bx, by, bw, bh) = row(i);
                     if (bx..bx + bw).contains(&x) && (by..by + bh).contains(&y) {
                         let again = self.pick == i;
                         self.pick = i;
-                        if again || matches!(self.phase, Phase::Upgrade(_)) {
+                        if again {
                             self.key(Key::Enter);
                         }
                         return;
@@ -767,24 +804,6 @@ impl Game {
                 self.key(Key::Enter);
             }
         }
-    }
-
-    fn upgrade(&mut self, n: u8) {
-        match self.pick {
-            0 => self.max_hp += 4,
-            1 => self.second = true,
-            _ => self.speed += 5 << FINE,
-        }
-        self.stats.upgrades += 1;
-        if self.stats.upgrades == 1 {
-            self.earn(1);
-        }
-        self.start_round(n + 1);
-    }
-
-    /// The tip for the upgrade under the cursor (Dijana, link L7).
-    pub fn upgrade_tip(&self) -> Pair {
-        UPGRADES[self.pick % 3].1
     }
 
     /// One tick (1/50 s) of the game with `input` held.
@@ -818,6 +837,7 @@ impl Game {
             &mut self.blast,
             &mut self.cool,
             &mut self.cool2,
+            &mut self.wait,
         ] {
             *t = (*t - 1).max(0);
         }
@@ -840,6 +860,7 @@ impl Game {
         self.touch();
         self.use_pads();
         self.move_bolts();
+        self.boosts_work();
         if n == 0 {
             // The demo starts over when it ends.
             if self.hp <= 0 || self.drones.iter().all(|d| !d.alive) {
@@ -876,7 +897,8 @@ impl Game {
         }
         if n < 3 {
             self.phase = Phase::Upgrade(n);
-            self.pick = 0;
+            self.wait = boosts::FIRST_WAIT;
+            self.deal(false);
             return;
         }
         self.stats.day_done = true;
@@ -972,13 +994,15 @@ impl Game {
     }
 
     fn fire(&mut self, i: Input) {
-        self.heat = (self.heat - 1).max(0);
+        // The cooling: a fifth more for each.
+        let more = if self.ticks % 5 == 0 { self.level(boosts::COOLING) } else { 0 };
+        self.heat = (self.heat - 1 - more).max(0);
         if self.hot && self.heat < COOL * 2 {
             self.hot = false;
         }
         let me = self.me.at();
         if i.fire && self.cool == 0 && !self.hot {
-            self.cool = 10;
+            self.cool = boosts::gun_wait(self.level(boosts::LOADER));
             self.heat += 19;
             if self.heat >= 200 {
                 self.heat = 200;
@@ -1009,7 +1033,7 @@ impl Game {
         }
         if i.fire2 && self.second && self.cool2 == 0 {
             // The wave: everything near goes down, droids and objects.
-            self.cool2 = 90;
+            self.cool2 = boosts::wave_wait(self.level(boosts::WAVE));
             self.blast = 16;
             self.sound(Sfx::Boom, me[0], me[1]);
             let reach = (T * 5 / 2).pow(2);
@@ -1193,13 +1217,14 @@ impl Game {
             if on(&self.me, x, y) && self.pads[k] == 0 {
                 match kind {
                     PadKind::Jump => {
-                        self.me.v[2] = 310;
+                        self.me.v[2] = boosts::jump(self.level(boosts::JUMP));
                         self.pads[k] = 20;
                         self.sound(Sfx::Thud, x, y);
                     }
                     PadKind::Shield if self.hp < self.max_hp => {
-                        self.hp = (self.hp + 3).min(self.max_hp);
-                        self.pads[k] = 15 * HZ as i32;
+                        let l = self.level(boosts::PADS_BETTER);
+                        self.hp = (self.hp + 3 + l).min(self.max_hp);
+                        self.pads[k] = boosts::pad_wait(l);
                         self.sound(Sfx::Win, x, y);
                         self.say(("Štit je popravljen.", "The shield is mended."));
                     }
@@ -1229,6 +1254,7 @@ impl Game {
     }
 
     fn move_bolts(&mut self) {
+        let turn = boosts::rocket_turn(self.level(boosts::JAMMER));
         let me = self.me.at();
         for k in 0..BOLTS {
             let mut b = self.bolts[k];
@@ -1239,7 +1265,7 @@ impl Game {
             if b.kind == Shot::Rocket {
                 // It turns after you, a little at a time.
                 let to = heading(me[0] - b.at[0], me[1] - b.at[1]);
-                b.heading += turn_to(b.heading, to).clamp(-24, 24);
+                b.heading += turn_to(b.heading, to).clamp(-turn, turn);
                 let h = b.heading;
                 let up = (me[2] + 90 - b.at[2]).clamp(-4, 4);
                 b.v = [cos(h) * 17 / ONE, sin(h) * 17 / ONE, up];
@@ -1294,7 +1320,7 @@ impl Game {
                 if self.full {
                     self.drones[d].b.throw((b.v[0], b.v[1]), 900, 0);
                 }
-                self.hit_drone(d, 1);
+                self.hit_drone(d, 1 + self.level(boosts::DAMAGE));
                 return true;
             }
             // A rocket in the way.
@@ -1316,7 +1342,9 @@ impl Game {
             if self.full {
                 self.props[p].b.throw((b.v[0], b.v[1]), 700, 0);
             }
-            self.hit_prop(p, 1);
+            // Only your own shots are harder.
+            let more = if b.kind == Shot::Mine { self.level(boosts::DAMAGE) } else { 0 };
+            self.hit_prop(p, 1 + more);
             return true;
         }
         false

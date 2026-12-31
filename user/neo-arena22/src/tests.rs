@@ -126,7 +126,8 @@ fn a_whole_day_and_its_awards() {
         rounds += 1;
         match g.phase {
             Phase::Upgrade(_) => {
-                g.key(Key::Num(1));
+                g.wait = 0;
+                g.key(Key::Enter);
                 g.max_hp = 500;
             }
             Phase::Lost(_) => {
@@ -399,7 +400,9 @@ fn every_day_ends_and_nothing_leaves_the_square() {
             g.hp = g.hp.max(5);
             g.step(Input::default());
             if let Phase::Upgrade(_) = g.phase {
+                g.wait = 0;
                 g.key(Key::Num(2));
+                g.key(Key::Enter);
             }
             for b in g.drones.iter().filter(|d| d.alive).map(|d| &d.b).chain([&g.me]) {
                 assert!(b.x() >= b.r && b.x() <= COLS * T - b.r && b.y() >= b.r && b.y() <= ROWS * T - b.r);
@@ -409,4 +412,121 @@ fn every_day_ends_and_nothing_leaves_the_square() {
         let left: Vec<_> = g.drones.iter().filter(|d| d.alive).collect();
         assert_eq!(g.phase, Phase::Story, "seed {seed}: {left:?} {:?} {} heat {}", g.me, g.heading, g.heat);
     }
+}
+
+/// A game on the upgrade screen after round 1.
+fn at_upgrades(offer: u8) -> Game {
+    let mut g = Game::new(11, false);
+    g.offer = offer;
+    g.key(Key::Enter);
+    g.drones.iter_mut().for_each(|d| d.alive = false);
+    g.step(Input::default());
+    assert_eq!(g.phase, Phase::Upgrade(1));
+    g
+}
+
+#[test]
+fn the_upgrade_screen_waits_for_you() {
+    let mut g = at_upgrades(0);
+    let (x, y, _, _) = boosts::NEXT;
+    // The first half second takes nothing, and the fire key never does.
+    g.key(Key::Enter);
+    g.click(x + 5, y + 5);
+    for _ in 0..600 * HZ {
+        g.step(Input { fire: true, ..Input::default() });
+    }
+    g.key(Key::Fire);
+    assert_eq!((g.phase, g.stats.upgrades), (Phase::Upgrade(1), 0));
+    // A click on a card marks it, twice as well; the button takes it.
+    let (cx, cy, _, _) = boosts::card(3, 2);
+    g.click(cx + 9, cy + 9);
+    g.click(cx + 9, cy + 9);
+    assert_eq!((g.pick, g.phase), (2, Phase::Upgrade(1)));
+    let k = g.marked();
+    g.click(x + 5, y + 5);
+    assert_eq!((g.phase, g.level(k), g.stats.upgrades), (Phase::Round(2), 1, 1));
+    assert_eq!(g.builds()[Robot::Medium as usize], 1 << k);
+}
+
+#[test]
+fn cards_are_drawn_once_again_a_day() {
+    let mut g = at_upgrades(0);
+    g.wait = 0;
+    let set = |g: &Game| g.cards[..3].iter().fold(0u32, |a, &c| a | 1 << c);
+    let first = set(&g);
+    assert_eq!(first.count_ones(), 3);
+    g.key(Key::Again);
+    let then = set(&g);
+    assert_eq!((then.count_ones(), then & first), (3, 0), "three others");
+    g.key(Key::Again);
+    assert_eq!(set(&g), then, "once a day");
+    // Every card comes up some day.
+    let mut seen = 0;
+    for seed in 0..60 {
+        let mut g = Game::new(seed, false);
+        g.deal(false);
+        seen |= set(&g);
+    }
+    assert_eq!(seen, (1 << boosts::BOOSTS) - 1);
+    // The same three, and all twelve with the arrows.
+    let mut g = at_upgrades(1);
+    assert_eq!(g.cards[..g.n_cards], [0, 2, 1]);
+    g.key(Key::Again);
+    assert!(!g.redrawn);
+    let mut g = at_upgrades(2);
+    assert_eq!(g.n_cards, 12);
+    for (k, want) in [(Key::Down, 4), (Key::Left, 3), (Key::Up, 11), (Key::Right, 0), (Key::Num(9), 8)] {
+        g.key(k);
+        assert_eq!(g.pick, want);
+    }
+}
+
+#[test]
+fn every_upgrade_does_what_its_card_says() {
+    for k in 0..boosts::BOOSTS {
+        for offer in 0..3 {
+            let mut g = at_upgrades(offer);
+            g.wait = 0;
+            // Every screen can be drawn, in both languages.
+            for sr in [false, true] {
+                g.sr = sr;
+                draw(&g, &mut Counter::default());
+            }
+        }
+        let mut g = at_upgrades(2);
+        g.wait = 0;
+        g.pick = k;
+        let (now, after, _, _) = g.change(k);
+        assert!(now != after || k == boosts::WAVE, "{k}: {now} {after}");
+        g.key(Key::Enter);
+        assert_eq!(g.change(k).0, after, "{k}");
+    }
+    // A harder shot: an Ironclad after two hits.
+    let mut g = alone(Foe::Ironclad, COLS * T / 2, 10 * T);
+    g.boosts[boosts::DAMAGE] = 1;
+    let v = [0, -96, 0];
+    for left in [1, -1] {
+        let d = g.drones[0].b;
+        g.shoot([d.x(), d.y() + 300, 90], v, Shot::Mine);
+        (0..4).for_each(|_| g.move_bolts());
+        assert_eq!(g.drones[0].hp, left);
+    }
+    // The mender: one in twenty seconds.
+    let mut g = alone(Foe::Ironclad, 2 * T, 2 * T);
+    g.boosts[boosts::MENDER] = 1;
+    g.hp = 3;
+    (0..20 * HZ).for_each(|_| g.boosts_work());
+    assert_eq!(g.hp, 4);
+    // The magnet brings a piece in, and it cools the gun.
+    let mut g = alone(Foe::Ironclad, 2 * T, 2 * T);
+    g.boosts[boosts::MAGNET] = 1;
+    g.heat = 100;
+    let at = [g.me.x() + 3 * T, g.me.y(), 100];
+    g.burst(at, 3, 0xFFFFFF);
+    let mut n = 0;
+    while g.score < 15 && n < 200 {
+        g.step(Input::default());
+        n += 1;
+    }
+    assert!(g.score == 15 && g.heat < 100, "{} {}", g.score, g.heat);
 }

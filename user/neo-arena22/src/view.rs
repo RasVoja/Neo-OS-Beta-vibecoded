@@ -631,7 +631,7 @@ fn dash(p: &mut dyn Paint, g: &Game) {
     p.text(W - 20 - long, 7, w.str(), 1, 0x90E8F0);
 }
 
-/// Round, ahead is up; 12 tiles to its edge.
+/// Round, ahead is up; 12 tiles to its edge, more with the upgrade.
 fn radar(p: &mut dyn Paint, g: &Game, cx: i32, cy: i32, r: i32) {
     p.rect(cx - 62, cy - 48, 124, 96, 0x16191E);
     p.disc(cx, cy, r, 0x3C9C50);
@@ -643,7 +643,7 @@ fn radar(p: &mut dyn Paint, g: &Game, cx: i32, cy: i32, r: i32) {
         let (dx, dy) = (x - g.me.x(), y - g.me.y());
         let (mut side, mut ahead) = ((dy * c - dx * s) / ONE, (dx * c + dy * s) / ONE);
         let far = isqrt(dist2(side, ahead) as u32) as i32;
-        let edge = 12 * T;
+        let edge = boosts::radar_tiles(g.level(boosts::RADAR)) * T;
         if far > edge {
             // At the edge: it is farther than that.
             side = side * edge / far;
@@ -710,26 +710,21 @@ fn wrapped(p: &mut dyn Paint, x: i32, mut y: i32, text: &str, max: usize, c: u32
 fn hud(g: &Game, p: &mut dyn Paint) {
     let t = |pair: Pair| g.t(pair);
     match g.phase {
-        Phase::Title | Phase::Upgrade(_) => {
+        Phase::Title => {
             panel(p, 40, 120, W - 80, 220);
-            let head = if g.phase == Phase::Title {
-                t(("ARENA 22: PRVI DAN", "ARENA 22: DAY ONE"))
-            } else {
-                t(("Izaberi nadogradnju", "Pick an upgrade"))
-            };
-            centre(p, 132, head, 2, WHITE);
+            centre(p, 132, t(("ARENA 22: PRVI DAN", "ARENA 22: DAY ONE")), 2, WHITE);
             for i in 0..3 {
                 let (bx, by) = (W / 2 - 220 + i as i32 * 150, 200);
                 let lit = g.pick == i;
                 p.rect(bx, by, 140, 90, if lit { 0x24406A } else { 0x18223A });
                 p.rect(bx, by, 140, 2, if lit { AMBER } else { 0x3A4A60 });
-                let name = if g.phase == Phase::Title { Robot::ALL[i].name() } else { UPGRADES[i].0 };
+                let name = Robot::ALL[i].name();
                 let num = [b'1' + i as u8, b'.'];
                 let n = core::str::from_utf8(&num).unwrap_or("");
                 p.text(bx + 8, by + 10, n, 1, AMBER);
                 wrapped(p, bx + 8, by + 34, t(name), 15, WHITE);
             }
-            if g.phase == Phase::Title {
+            {
                 let level = if g.hard {
                     t(("Nivo: težak (L)", "Level: hard (L)"))
                 } else {
@@ -747,12 +742,9 @@ fn hud(g: &Game, p: &mut dyn Paint) {
                     1,
                     0xB8C4D8,
                 );
-            } else {
-                // Dijana's tip for the choice in front (link L7).
-                p.text(60, 300, t(("Dijana:", "Dijana:")), 1, AMBER);
-                wrapped(p, 130, 300, t(g.upgrade_tip()), 56, WHITE);
             }
         }
+        Phase::Upgrade(n) => upgrades(g, p, n),
         Phase::Story => {
             panel(p, 40, 110, W - 80, 200);
             centre(p, 124, t(("Kraj Prvog dana", "End of Day One")), 2, WHITE);
@@ -822,11 +814,222 @@ fn hud(g: &Game, p: &mut dyn Paint) {
     }
 }
 
+/// The upgrade screen (step 1644): it waits for you.
+fn upgrades(g: &Game, p: &mut dyn Paint, n: u8) {
+    use boosts::{card, AGAIN, NEXT, TEXT};
+    const DIM: u32 = 0x7C889C;
+    let t = |pair: Pair| g.t(pair);
+    panel(p, 28, 40, W - 56, 356);
+    let mut b = [0u8; 64];
+    let mut w = Buf { b: &mut b, n: 0 };
+    w.put(t(("Runda ", "Round ")));
+    w.num(n as u64);
+    w.put(t((" je tvoja. Izaberi nadogradnju", " is yours. Pick an upgrade")));
+    centre(p, 50, w.str(), 1, 0xB8C4D8);
+    centre(p, 72, t(("Bez žurbe: igra čeka tebe.", "No hurry: the game waits for you.")), 1, WHITE);
+    for i in 0..g.n_cards {
+        let k = g.cards[i] as usize % boosts::BOOSTS;
+        let (x, y, cw, ch) = card(g.n_cards, i);
+        let lit = g.pick == i;
+        p.rect(x, y, cw, ch, if lit { AMBER } else { 0x3A4A60 });
+        p.rect(x + 2, y + 2, cw - 4, ch - 4, if lit { 0x24406A } else { 0x18223A });
+        w.n = 0;
+        w.num(i as u64 + 1);
+        let large = g.n_cards <= 3;
+        let ink = if lit { WHITE } else { 0xD8DCE8 };
+        if large {
+            p.text(x + 10, y + 8, w.str(), 1, AMBER);
+            icon(p, k, x + cw / 2 - 24, y + 12, 48);
+            let name = t(TEXT[k][0]);
+            p.text(x + (cw - name.chars().count() as i32 * 8) / 2, y + 70, name, 1, ink);
+            wrapped(p, x + 10, y + 96, t(TEXT[k][1]), 19, 0xB8C4D8);
+        } else {
+            icon(p, k, x + 8, y + 7, 24);
+            wrapped(p, x + 40, y + 5, t(TEXT[k][0]), 11, ink);
+            if i < 9 {
+                p.text(x + cw - 14, y + ch - 21, w.str(), 1, AMBER);
+            }
+        }
+        // What changes: from, an arrow, to.
+        let (from, to, unit, tenths) = g.change(k);
+        let (mut at, row) = (x + 10, y + ch - if large { 24 } else { 21 });
+        if k == boosts::WAVE && g.level(k) == 0 {
+            p.text(at, row, t(("novo oružje", "a new weapon")), 1, 0x90E8F0);
+            continue;
+        }
+        w.n = 0;
+        w.amount(from, tenths, g.sr);
+        at += p_text(p, at, row, &w, 0xB8C4D8) + 6;
+        p.rect(at, row + 7, 10, 2, AMBER);
+        for d in 0..4 {
+            p.rect(at + 9 - d, row + 7 - d, 2, 2 * d + 2, AMBER);
+        }
+        at += 18;
+        w.n = 0;
+        w.amount(to, tenths, g.sr);
+        w.put(" ");
+        // The small cards have room for the short ones only.
+        if large || t(unit).chars().count() <= 6 {
+            w.put(t(unit));
+        } else if t(unit).starts_with('%') {
+            w.put("%");
+        }
+        p.text(at, row, w.str(), 1, 0x90E8F0);
+    }
+    // Dijana's tip for the marked one (link L7).
+    let k = g.marked();
+    p.text(44, 306, "Dijana:", 1, AMBER);
+    let y = wrapped(p, 110, 306, t(TEXT[k][2]), 60, WHITE);
+    if g.n_cards > 3 {
+        // The small cards have no room for what it does.
+        p.text(110, y, t(TEXT[k][1]), 1, 0xB8C4D8);
+    } else if g.had(k) {
+        let s = t(("Prošli put je ovo bilo na ovom robotu.", "This robot had this one last time."));
+        p.text(110, y, s, 1, DIM);
+    }
+    let ready = g.wait == 0;
+    let (x, y, bw, bh) = NEXT;
+    p.rect(x, y, bw, bh, if ready { AMBER } else { 0x3A4A60 });
+    let s = t(("Sledeća runda (Enter)", "Next round (Enter)"));
+    p.text(x + (bw - s.chars().count() as i32 * 8) / 2, y + 5, s, 1, if ready { INK } else { DIM });
+    let (x, y, bw, bh) = AGAIN;
+    p.rect(x, y, bw, bh, 0x3A4A60);
+    p.rect(x + 1, y + 1, bw - 2, bh - 2, 0x18223A);
+    let (more, ink) = match g.again() {
+        Ok(()) => (t(("jednom na dan", "once a day")), if ready { WHITE } else { DIM }),
+        Err(why) => (t(why), DIM),
+    };
+    let s = t(("Izvuci ponovo (R): ", "Draw again (R): "));
+    p.text(x + 8, y + 5, s, 1, ink);
+    p.text(x + 8 + s.chars().count() as i32 * 8, y + 5, more, 1, ink);
+    // Your robot so far.
+    let mut x = 44;
+    let s = t(("Tvoj robot:", "Your robot:"));
+    p.text(x, 376, s, 1, 0xB8C4D8);
+    x += s.chars().count() as i32 * 8 + 10;
+    if g.boosts.iter().all(|&l| l == 0) {
+        p.text(x, 376, t(("još bez nadogradnji", "no upgrades yet")), 1, DIM);
+    }
+    for k in (0..boosts::BOOSTS).filter(|&k| g.level(k) > 0) {
+        icon(p, k, x, 374, 18);
+        let s = t(TEXT[k][0]);
+        p.text(x + 23, 376, s, 1, WHITE);
+        x += 23 + s.chars().count() as i32 * 8 + 14;
+    }
+}
+
+fn p_text(p: &mut dyn Paint, x: i32, y: i32, w: &Buf, c: u32) -> i32 {
+    p.text(x, y, w.str(), 1, c);
+    w.str().chars().count() as i32 * 8
+}
+
+/// The picture of an upgrade, `s` dots wide (drawn on a grid of 24).
+fn icon(p: &mut dyn Paint, k: usize, x: i32, y: i32, s: i32) {
+    let g = |v: i32| v * s / 24;
+    let thick = (s / 12).max(1);
+    let mut rect = |a: i32, b: i32, w: i32, h: i32, c: u32| {
+        p.rect(x + g(a), y + g(b), (g(a + w) - g(a)).max(1), (g(b + h) - g(b)).max(1), c)
+    };
+    match k {
+        boosts::ARMOUR => {
+            // A shield, a row at a time.
+            for r in 0..20 {
+                let half = if r < 10 { 9 } else { 9 - (r - 10) * (r - 10) / 11 };
+                rect(12 - half, 2 + r, 2 * half, 1, TEAL);
+                rect(12, 2 + r, half, 1, 0x2A94B4);
+            }
+        }
+        boosts::SPEED => {
+            for d in 0..3 {
+                for r in 0..8 {
+                    rect(3 + 6 * d + r, 4 + r, 4, 1, GREEN);
+                    rect(3 + 6 * d + r, 19 - r, 4, 1, GREEN);
+                }
+            }
+        }
+        boosts::WAVE => {
+            for (r, c) in [(11, 0x2A6480), (9, 0x18223A), (8, TEAL), (6, 0x18223A), (5, 0x90E8F0), (3, WHITE)] {
+                p.disc(x + g(12), y + g(12), g(r), c);
+            }
+        }
+        boosts::COOLING => {
+            // A snowflake.
+            for (dx, dy) in [(0, 10), (9, 5), (9, -5)] {
+                p.line(x + g(12 - dx), y + g(12 - dy), x + g(12 + dx), y + g(12 + dy), thick, 0xA8E4F8);
+            }
+            p.disc(x + g(12), y + g(12), g(3), WHITE);
+        }
+        boosts::DAMAGE => {
+            for (dx, dy) in [(0, 10), (10, 0), (7, 7), (7, -7)] {
+                p.line(x + g(12 - dx), y + g(12 - dy), x + g(12 + dx), y + g(12 + dy), thick, AMBER);
+            }
+            p.disc(x + g(12), y + g(12), g(6), RED);
+            p.disc(x + g(12), y + g(12), g(3), 0xF8E070);
+        }
+        boosts::LOADER => {
+            for d in 0..3 {
+                rect(3 + 7 * d, 9, 5, 11, 0xC8A040);
+                rect(4 + 7 * d, 4, 3, 5, 0xB06030);
+            }
+            rect(2, 20, 20, 2, 0x5A6488);
+        }
+        boosts::MENDER => {
+            rect(3, 3, 18, 18, 0xD8DCE8);
+            rect(10, 6, 4, 12, 0x34B858);
+            rect(6, 10, 12, 4, 0x34B858);
+        }
+        boosts::RADAR => {
+            p.disc(x + g(12), y + g(12), g(10), 0x3C9C50);
+            p.disc(x + g(12), y + g(12), g(9), 0x102818);
+            p.line(x + g(12), y + g(12), x + g(18), y + g(6), thick, 0x80FFA0);
+            p.disc(x + g(8), y + g(9), g(2), AMBER);
+        }
+        boosts::JUMP => {
+            for r in 0..8 {
+                rect(12 - r, 3 + r, 2 * r + 1, 1, 0x4C8CF0);
+            }
+            rect(9, 11, 6, 6, 0x4C8CF0);
+            rect(3, 19, 18, 3, 0x2A4C90);
+        }
+        boosts::JAMMER => {
+            // A rocket with a line through it.
+            rect(6, 9, 12, 6, 0xD8DCE8);
+            rect(18, 10, 3, 4, RED);
+            rect(3, 7, 4, 10, 0x8A90A0);
+            p.line(x + g(4), y + g(21), x + g(20), y + g(3), thick + 1, RED);
+        }
+        boosts::PADS_BETTER => {
+            rect(3, 15, 18, 5, 0x34B858);
+            rect(3, 20, 18, 2, 0x1C6830);
+            rect(11, 3, 3, 9, GREEN);
+            rect(8, 6, 9, 3, GREEN);
+        }
+        _ => {
+            // A horseshoe.
+            rect(4, 4, 16, 6, RED);
+            rect(4, 10, 6, 7, RED);
+            rect(14, 10, 6, 7, RED);
+            rect(4, 17, 6, 4, 0xD8DCE8);
+            rect(14, 17, 6, 4, 0xD8DCE8);
+        }
+    }
+}
+
 struct Buf<'a> {
     b: &'a mut [u8; 64],
     n: usize,
 }
 impl Buf<'_> {
+    /// A number, or tenths of one.
+    fn amount(&mut self, v: i32, tenths: bool, sr: bool) {
+        if tenths {
+            self.num(v as u64 / 10);
+            self.put(if sr { "," } else { "." });
+            self.num(v as u64 % 10);
+        } else {
+            self.num(v as u64);
+        }
+    }
     fn put(&mut self, s: &str) {
         let k = s.len().min(64 - self.n);
         self.b[self.n..self.n + k].copy_from_slice(&s.as_bytes()[..k]);

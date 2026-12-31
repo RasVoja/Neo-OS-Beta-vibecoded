@@ -18,6 +18,8 @@
 //! - `opts <words>` (steps 1632 and 1633): mouse, keys or both, the
 //!   mouse's speed, the physics (`neo_arena22::Options`); changed while
 //!   playing (K, F), they go back in `arena22.out` and Neo DOS keeps them;
+//! - `builds <n> <n> <n>` (step 1644): the upgrades each robot had the last
+//!   time, a bit each; they go back the same way;
 //! - `moments <font|off> [<volume>]` (step 1468): the sound font of the
 //!   desk, so a round won, lost or begun sounds in its voice, mixed with
 //!   the arena and never louder than it (`neo-sound.library`).
@@ -70,6 +72,8 @@ struct Settings {
     volume: u8,
     moments: Sound,
     opts: Options,
+    /// The last upgrades of each robot (step 1644).
+    builds: [u16; 3],
 }
 
 /// The mix handed to the system (0.9 s, stereo).
@@ -151,8 +155,15 @@ fn settings() -> Settings {
         Err(_) => 0,
     };
     let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
-    let mut st =
-        Settings { sr: true, bench: false, out: Out::Speakers, volume: 70, moments: Sound::QUIET, opts: Options::NEW };
+    let mut st = Settings {
+        sr: true,
+        bench: false,
+        out: Out::Speakers,
+        volume: 70,
+        moments: Sound::QUIET,
+        opts: Options::NEW,
+        builds: [0; 3],
+    };
     for line in text.lines() {
         if let Some(s) = Sound::parse(line) {
             st.moments = s;
@@ -160,6 +171,12 @@ fn settings() -> Settings {
         }
         if let Some(o) = line.strip_prefix("opts ") {
             st.opts = Options::parse(o);
+            continue;
+        }
+        if let Some(b) = line.strip_prefix("builds ") {
+            for (to, w) in st.builds.iter_mut().zip(b.split(' ')) {
+                *to = w.parse().unwrap_or(0);
+            }
             continue;
         }
         let mut w = line.split_whitespace();
@@ -365,7 +382,8 @@ impl Hands {
             b'l' | b'L' => g.key(Key::Level),
             // P pauses and goes on; only Esc on the pause leaves the day.
             b'p' | b'P' => g.key(if g.paused { Key::Enter } else { Key::Esc }),
-            b'1'..=b'3' => g.key(Key::Num(b - b'0')),
+            b'1'..=b'9' => g.key(Key::Num(b - b'0')),
+            b'r' | b'R' => g.key(Key::Again),
             b'm' | b'M' | b'k' | b'K' | b'f' | b'F' => {
                 self.change = b.to_ascii_lowercase();
                 true
@@ -441,6 +459,8 @@ fn run() -> Result<i64, Error> {
     }
     let (now, hz) = clock();
     let mut g = Game::with(now as u32 ^ 0x2126, st.sr, st.opts.full);
+    g.offer = st.opts.offer;
+    g.last = st.builds;
     let mut mixer = Mixer::new(st.out, st.volume);
     // The square is twice as wide as a room: two tiles are near.
     mixer.near = 512;
@@ -562,7 +582,7 @@ fn run() -> Result<i64, Error> {
     }
     // How it went, and what was changed: Neo DOS says the one and keeps
     // the other (ENVARC:arena22).
-    let mut out = [0u8; 160];
+    let mut out = [0u8; 240];
     let mut n = 0;
     let mut put = |s: &str| {
         out[n..n + s.len()].copy_from_slice(s.as_bytes());
@@ -588,12 +608,20 @@ fn run() -> Result<i64, Error> {
         }
         put("\n");
     }
+    if g.builds() != st.builds {
+        put("builds");
+        for b in g.builds() {
+            put(" ");
+            put(fmt(b as u64, &mut [0u8; 20]));
+        }
+        put("\n");
+    }
     let _ = neo_rt::put(DIR, &out[..n], "arena22.out".len());
     let _ = win.close();
     Ok(g.awards as i64 | if g.stats.day_done { 1 << 16 } else { 0 })
 }
 
-neo_rt::version!("arena22 0.2 (31.12.2026)");
+neo_rt::version!("arena22 0.3 (31.12.2026)");
 
 #[no_mangle]
 fn neo_main() -> i64 {

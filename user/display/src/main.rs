@@ -4987,6 +4987,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
         &[
             MAct::Dos("arena22", ("Arena 22: Prvi dan", "Arena 22: Day One")),
             MAct::Dos("trophy list", ("Moja odličja (TROPHY)", "My awards (TROPHY)")),
+            MAct::X(&MAct::Dos("arena22 upgrade", ("Arena 22: dvanaest nadogradnji", "Arena 22: the twelve upgrades"))),
             MAct::X(&MAct::Dos("arena22 bench", ("Arena 22: proba brzine (BENCH)", "Arena 22: speed test (BENCH)"))),
             // Step 797: the games' sound.
             MAct::Dos("gamesound test", ("Proba zvuka igara (GAMESOUND)", "Game sound test (GAMESOUND)")),
@@ -5994,6 +5995,17 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             "arena22 physics full",
             "arena22 physics simple",
         ),
+        // Step 1644.
+        Ctl::Drop(
+            ("Arena 22: nadogradnje", "Arena 22: upgrades"),
+            &[
+                ("Jedna od tri", "One of three"),
+                ("Uvek iste tri", "Always the same three"),
+                ("Biram od svih", "Let me pick from all"),
+            ],
+            58,
+            &["arena22 upgrade one", "arena22 upgrade same", "arena22 upgrade all"],
+        ),
     ],
     &[
         Ctl::Open(("Pristupačnost", "Accessibility"), "access"),
@@ -6167,6 +6179,7 @@ fn prefs_now(id: u8) -> Option<u64> {
         36 => Some(EASIER.load(Ordering::Relaxed).clamp(1, 5)),
         // Steps 1632 and 1633.
         40..=43 => Some(ARENA22.load(Ordering::Relaxed) >> ((id - 40) * 4) & 15),
+        58 => Some(ARENA22.load(Ordering::Relaxed) >> 16 & 15),
         37 => Some([0, 2, 1][contrast_mode().min(2) as usize]),
         49 => Some(EYE.load(Ordering::Relaxed) & 0xFF),
         50 => Some(EYE.load(Ordering::Relaxed) >> 8 & 1),

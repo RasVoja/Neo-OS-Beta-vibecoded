@@ -15,6 +15,9 @@
 //!   `MIS SPORO | NORMALNO | BRZO | OBRNUTO DA|NE`), `ARENA22 PHYSICS
 //!   SIMPLE | FULL` (SR `FIZIKA PROSTA | PUNA`): steps 1632 and 1633, kept
 //!   in `ENVARC:arena22`; K and F in the game change them too.
+//! - `ARENA22 UPGRADE [ONE | SAME | ALL]` (SR `NADOGRADNJA [JEDNA | ISTE |
+//!   SVE]`, step 1644): the twelve upgrades, and whether the game offers
+//!   three drawn ones, always the same three, or all of them.
 //! - `ARENA22 OPTIONS` (SR `OPCIJE`): how it is set, and where in Prefs.
 //! - `ARENA22 AWARDS`: the ten awards of Day One (as `TROPHY LIST`).
 //!
@@ -49,7 +52,7 @@ fn show_options() {
     let o = options();
     let t = |(sr, en): (&'static str, &'static str)| tr(sr, en);
     println!(
-        "Arena 22: {} {}, {} {}{}, {} {}. {}",
+        "Arena 22: {} {}, {} {}{}, {} {}, {} {}. {}",
         tr("upravljanje", "controls"),
         t(o.controls_name()),
         tr("miš", "mouse"),
@@ -57,6 +60,8 @@ fn show_options() {
         if o.invert { tr(", obrnut", ", inverted") } else { tr("", "") },
         tr("fizika", "physics"),
         t(o.physics_name()),
+        tr("nadogradnja", "upgrades"),
+        t(o.offer_name()),
         tr("Isto u Podešavanja › Uređaji.", "The same in Prefs › Devices.")
     );
 }
@@ -67,6 +72,19 @@ fn set_option(first: &str, rest: &str) -> bool {
     let (w, more) = rest.split_once(' ').map(|(a, b)| (a, b.trim())).unwrap_or((rest, ""));
     let one = |names: &[&str]| names.iter().any(|n| w.eq_ignore_ascii_case(n));
     let mut o = options();
+    if any(&["upgrade", "upgrades", "nadogradnja", "nadogradnje"]) {
+        if rest.is_empty() {
+            show_upgrades();
+            return true;
+        }
+        if one(&["one", "jedna", "same", "iste", "all", "sve"]) && o.word(w) {
+            keep(o);
+            show_options();
+        } else {
+            usage();
+        }
+        return true;
+    }
     let ok = if any(&["controls", "upravljanje"]) {
         one(&["both", "oba", "mouse", "mis", "miš", "keys", "tasteri"]) && o.word(w)
     } else if any(&["physics", "fizika"]) {
@@ -92,13 +110,48 @@ fn set_option(first: &str, rest: &str) -> bool {
     true
 }
 
+/// The twelve upgrades, what each does and changes.
+fn show_upgrades() {
+    let sr = tr("sr", "en").as_str() == "sr";
+    let g = neo_arena22::Game::new(1, sr);
+    println!("{}", tr("Nadogradnje između rundi:", "The upgrades between rounds:"));
+    for (k, text) in neo_arena22::boosts::TEXT.iter().enumerate() {
+        let (a, b, unit, tenths) = g.change(k);
+        let mut n = crate::Txt::new();
+        for (i, v) in [a, b].into_iter().enumerate() {
+            if i == 1 {
+                n.push(" -> ");
+            }
+            let _ = if tenths {
+                core::fmt::Write::write_fmt(&mut n, format_args!("{}{}{}", v / 10, if sr { ',' } else { '.' }, v % 10))
+            } else {
+                core::fmt::Write::write_fmt(&mut n, format_args!("{}", v))
+            };
+        }
+        if k == neo_arena22::boosts::WAVE {
+            n = tr("novo oružje", "a new weapon");
+        } else {
+            n.push(" ");
+            n.push(g.t(unit));
+        }
+        println!("  {:<16} {} ({})", g.t(text[0]), g.t(text[1]), n.as_str());
+    }
+    let offer = options().offer_name();
+    println!(
+        "{} {}. ARENA22 {}",
+        tr("Sada:", "Now:"),
+        tr(offer.0, offer.1),
+        tr("NADOGRADNJA JEDNA | ISTE | SVE", "UPGRADE ONE | SAME | ALL")
+    );
+}
+
 fn usage() {
     println!(
         "ARENA22 [PLAY | BENCH | SIM [{}] | AWARDS | OPTIONS | {}]",
         tr("sekunde", "seconds"),
         tr(
-            "UPRAVLJANJE OBA|MIS|TASTERI | MIS SPORO|NORMALNO|BRZO|OBRNUTO DA|NE | FIZIKA PROSTA|PUNA",
-            "CONTROLS BOTH|MOUSE|KEYS | MOUSE SLOW|NORMAL|FAST|INVERT ON|OFF | PHYSICS SIMPLE|FULL"
+            "UPRAVLJANJE OBA|MIS|TASTERI | MIS SPORO|NORMALNO|BRZO|OBRNUTO DA|NE | FIZIKA PROSTA|PUNA | NADOGRADNJA JEDNA|ISTE|SVE",
+            "CONTROLS BOTH|MOUSE|KEYS | MOUSE SLOW|NORMAL|FAST|INVERT ON|OFF | PHYSICS SIMPLE|FULL | UPGRADE ONE|SAME|ALL"
         )
     );
 }
@@ -116,6 +169,12 @@ fn write_cfg(bench: bool) -> bool {
         t.push(w);
     }
     t.push("\n");
+    // Step 1644: what each robot had the last time.
+    if let Some(b) = crate::var_text("arena22build") {
+        t.push("builds ");
+        t.push(b);
+        t.push("\n");
+    }
     // Step 797: where the game's sound goes and how loud (GAMESOUND).
     crate::gamesound::cfg_lines(&mut t);
     // Step 1468: the sound font the game plays its moments in.
@@ -282,6 +341,12 @@ pub fn command(shell: &mut Shell, arg: &str) {
     }
     if let Some(o) = out.lines().find_map(|l| l.strip_prefix("opts ")) {
         keep(Options::parse(o));
+    }
+    if let Some(b) = out.lines().find_map(|l| l.strip_prefix("builds ")) {
+        let mut line = crate::Txt::new();
+        line.push("save arena22build ");
+        line.push(b);
+        crate::setenv(line.as_str());
     }
     if code < 0 {
         println!("ARENA22: {} {}", tr("završen sa", "ended with"), code);

@@ -4744,7 +4744,7 @@ wait $keys || true
 extra=""
 [ "$status" -eq 33 ] || fail "Arena 22 in its window: exit status $status, expected 33"
 expect "^Arena 22: Day One. W A S D drives, the mouse or the arrows turn"
-expect "arena22 0.2 (31.12.2026)"
+expect "arena22 0.3 (31.12.2026)"
 
 # Steps 1630 to 1633: Arena 22 from the cockpit. The options are kept, and
 # in a round the window holds the mouse and the keys: W held drives, the
@@ -4755,7 +4755,7 @@ input='arena22 options\rarena22 controls keys\rarena22 mouse fast\rarena22 mouse
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "Arena 22 options: exit status $status, expected 33"
-expect "^Arena 22: controls mouse and keys, mouse normal, physics full. The same in Prefs"
+expect "^Arena 22: controls mouse and keys, mouse normal, physics full, upgrades one of three. The same in Prefs"
 expect "^Arena 22: controls keys only, mouse fast, inverted, physics simple."
 expect "^Arena 22: controls mouse and keys, mouse fast, physics full."
 expect "keys fast invert simple"
@@ -4769,9 +4769,21 @@ boot "neo.shell"
 wait $keys || true
 extra=""
 [ "$status" -eq 33 ] || fail "Arena 22 from the cockpit: exit status $status, expected 33"
-expect "^Saved arena22=.mouse fast straight full. to ENVARC:"
+expect "^Saved arena22=.mouse fast straight full one. to ENVARC:"
 expect "^The day: [0-9]* points, [0-9]* droids down, [1-9][0-9]* m driven, [1-9][0-9]* shots."
 expect "^Arena 22: controls mouse only, mouse fast, physics full."
+
+# Step 1644: the twelve upgrades and how they are offered.
+fresh_disk
+input='arena22 nadogradnja sve\rarena22 upgrade\rarena22 upgrade five\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Arena 22 upgrades: exit status $status, expected 33"
+expect "physics full, upgrades pick from all. The same in Prefs"
+expect "^  Cooling  *The gun cools faster. (100 -> 120 %)"
+expect "^  Loader  *The gun fires faster, and heats faster too. (5.0 -> 6.2 shots a s)"
+expect "^Now: pick from all. ARENA22 UPGRADE ONE | SAME | ALL"
+expect "PHYSICS SIMPLE|FULL | UPGRADE ONE|SAME|ALL"
 
 # Steps 796 and 797: the 2.5D library under Arena 22 and its sound.
 # GAMESOUND keeps where the games' sound goes and how loud; its TEST
