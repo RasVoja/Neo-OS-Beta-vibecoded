@@ -630,6 +630,23 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gf. Bluetooth slušalice i fajlovi sa telefona (31. decembar 2026, runda 106)
+
+Oko 10 minuta, kad 4ge radi (adapter mora da bude uključen). Do sada probano samo u virtuelnoj mašini. **Pre testa zapiši svoj BitLocker ključ za oporavak.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Drži taster za uparivanje na slušalicama; S u prozoru *Bluetooth*, Enter na njima | *povezan*; zvuci Neo-a se čuju u njima |
+| 2 | Pusti pesmu u Hi Fi Sound Box-u na nekoliko minuta, pomeraj prozore za to vreme | ravan zvuk, bez prekida i krčanja |
+| 3 | Taster za pauzu na slušalicama, dvaput | muzika stane i nastavi |
+| 4 | U u prozoru, dvaput | zvuk ode na tvoje zvučnike i vrati se |
+| 5 | Pusti film ili Arenu 22 sa njima | reci koliko zvuk kasni |
+| 6 | Ugasi slušalice dok muzika svira | zvuk prelazi na karticu, ništa se ne zamrzava |
+| 7 | Upari Android telefon; isti broj na oba, Y | *telefon*, *povezan* |
+| 8 | Na njemu: Podeli › Bluetooth › Neo, jedna fotografija | BT na Traci postaje narandžast; klik, Y, teku procenti; R otvara fasciklu sa fotografijom; ona se otvara |
+| 9 | Još jednom, N | telefon kaže da je odbijeno |
+| 10 | T, izaberi sliku, Enter; prihvati na telefonu | slika je na telefonu |
+
 ## 4ge. Bluetooth miševi i tastature (31. decembar 2026, runda 105)
 
 Oko 10 minuta, sa jednim Bluetooth mišem ili tastaturom. Do sada probano samo u virtuelnoj mašini. **Pre testa zapiši svoj BitLocker ključ za oporavak.** Neka ti je žična tastatura pri ruci.

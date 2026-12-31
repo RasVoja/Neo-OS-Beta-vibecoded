@@ -2,7 +2,7 @@
 
 **English** · [Srpski](BLUETOOTH.sr.md) · Updated 31 December 2026
 
-Wireless mice, keyboards and game pads without a dongle of their own (step 627, round 105). Headphones, the Bar's icon and file sending are step 628.
+Wireless mice, keyboards and game pads without a dongle of their own (step 627, round 105); headphones, and files to and from a telephone (step 628, round 106).
 
 ## Pairing a device
 
@@ -16,6 +16,32 @@ Wireless mice, keyboards and game pads without a dongle of their own (step 627, 
 
 F forgets a device, D disconnects it, O switches Bluetooth off (that is kept), F1 helps, `LEARN BLUETOOTH` shows the steps beside the window.
 
+## Headphones
+
+| What you do | What Neo does |
+| --- | --- |
+| Pair them as above (hold their pairing button, S, Enter) | all of Neo's sound goes to them: system sounds, music, games; when they go away, back to the PC's card |
+| U in the window, or `SOUND OUT BLUETOOTH` and `SOUND OUT AUTO` | chooses between them and the card; the Quick panel's *Sound* shows it |
+| The buttons on the headphones | pause and go on in Hi Fi Sound Box |
+
+The sound is SBC, 44.1 kHz stereo, which every pair of Bluetooth headphones knows.
+
+## Files to and from a telephone
+
+| What you do | What Neo does |
+| --- | --- |
+| Pair the telephone; both show the same number: Y | it is on the list as *phone* |
+| On the telephone: Share › Bluetooth › Neo | the **BT** button on the Bar turns amber and Dijana says a file is coming; click it: the name, the size, who sends it |
+| Y or N | Y keeps it in `DH0:Documents/Received/` (a second one of the same name gets `-2`); without an answer for a minute it is refused |
+| T in the window, or *Send to…* › Phone | choose a file; the telephone asks its owner |
+| R in the window | opens the folder with what came |
+
+A file may be up to 16 MB. An iPhone does not take files over Bluetooth (Apple allows only AirDrop).
+
+## The BT button on the Bar
+
+It is there only when there is an adapter: grey when switched off, coloured while something is connected, amber when a file asks. A click opens the window.
+
 ## The same in Neo DOS
 
 | Command | What it does |
@@ -24,9 +50,10 @@ F forgets a device, D disconnects it, O switches Bluetooth off (that is kept), F
 | `BLUETOOTH LIST` | adapter, devices, addresses, signal in dBm, battery |
 | `BLUETOOTH SCAN` | looks for eight seconds, then lists |
 | `BLUETOOTH PAIR 2` | pairs number 2 of the list; an address or the start of a name does too |
-| `BLUETOOTH YES`, `NO` | the device shows the same number, or another |
+| `BLUETOOTH YES`, `NO` | the device shows the same number, or another; also takes or refuses a file |
 | `BLUETOOTH CONNECT`, `DISCONNECT`, `FORGET 2` | the same for a paired one |
 | `BLUETOOTH ON`, `OFF` | also `QUICK BLUETOOTH` and *Bluetooth* in the Quick panel; `WIFI AIRPLANE ON` switches it off too |
+| `BLUETOOTH SEND <file> [<n>]` | sends a file to a paired telephone or PC; also `SENDTO <file> PHONE` |
 | `BLUETOOTH FIRMWARE [<file>]` | gives an Intel adapter its file (below) |
 
 The Serbian name is `PLAVIZUB`. Neo BASIC runs the same commands.
@@ -68,8 +95,9 @@ Security:
 | --- | --- |
 | a mouse and a keyboard over Low Energy, with a number; typing, moving, the battery; both go away and come back by themselves; Off is kept | a real adapter and real devices, any of them |
 | the older way of pairing and a classic keyboard (the library with Bumble, outside Neo) | those two inside Neo |
+| sound to headphones, clean at 440 and 1000 Hz, with pause and play from their button; 200 KB from a telephone and files back to it, the same to the last byte | real headphones and a real telephone; how late the sound is (Neo reckons 190 ms, a guess) |
 | Intel's loader with a pretend adapter, and reading Intel's two real files to the last byte | a real Intel adapter |
 
-Not yet: headphones, files and the Bar's icon (628); game pads are paired and read, but games hear them only with steps 1391 to 1393; volume keys of a keyboard; Bluetooth on the Raspberry Pi 5 (UART); adapters of other makers that need a file (Realtek, MediaTek, Broadcom).
+Not yet: the microphone of a headset and calls (HFP); the AAC and LDAC sound formats; volume keys of headphones and keyboards; the Beehive exchange over Bluetooth; game pads are paired and read, but games hear them only with steps 1391 to 1393; Bluetooth on the Raspberry Pi 5 (UART); adapters of other makers that need a file (Realtek, MediaTek, Broadcom).
 
 Inspired by: the Bluetooth Setup Assistant (Mac OS X 10.2, Apple, 2002), BlueZ (Linux, 2001), Blueman (Linux, 2008), Swift Pair (Windows 10, Microsoft, 2018).

@@ -630,6 +630,23 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gf. Bluetooth headphones and files from a telephone (31 December 2026, round 106)
+
+About 10 minutes, after 4ge works (the adapter must be on). Tried only in a virtual machine so far. **Write down your BitLocker recovery key before testing.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Hold the headphones' pairing button; S in the *Bluetooth* window, Enter on them | *connected*; Neo's sounds are heard in them |
+| 2 | Play a song in Hi Fi Sound Box for a few minutes, move windows meanwhile | even sound without gaps or crackling |
+| 3 | The headphones' button for pause, twice | the music stops and goes on |
+| 4 | U in the window, twice | the sound goes to your speakers and back |
+| 5 | Watch a film or play Arena 22 with them | say how late the sound is |
+| 6 | Switch the headphones off while music plays | the sound goes to the card, nothing freezes |
+| 7 | Pair an Android telephone; the same number on both, Y | *phone*, *connected* |
+| 8 | On it: Share › Bluetooth › Neo, a photo | BT on the Bar turns amber; click, Y, a percentage runs; R opens the folder with the photo; it opens |
+| 9 | Once more, N | the telephone says it was refused |
+| 10 | T, choose a picture, Enter; accept on the telephone | the picture is on the telephone |
+
 ## 4ge. Bluetooth mice and keyboards (31 December 2026, round 105)
 
 About 10 minutes, with one Bluetooth mouse or keyboard. Tried only in a virtual machine so far. **Write down your BitLocker recovery key before testing.** Keep a wired keyboard at hand.

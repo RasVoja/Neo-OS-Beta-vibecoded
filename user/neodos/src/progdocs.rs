@@ -357,8 +357,8 @@ pub const PAGES: [Page; 34] = [
         keys: &["bluetooth", "plavizub"],
         name: ("Bluetooth (BLUETOOTH)", "Bluetooth (BLUETOOTH)"),
         what: (
-            "Bežični miševi, tastature i džojpedi: traženje, uparivanje sa brojem, sami se vraćaju posle gašenja.",
-            "Wireless mice, keyboards and game pads: looking for them, pairing with a number, they come back by themselves.",
+            "Bežični miševi, tastature, slušalice i telefoni: uparivanje sa brojem, zvuk, fajlovi u oba smera uz pitanje.",
+            "Wireless mice, keyboards, headphones and telephones: pairing with a number, sound, files both ways with a question.",
         ),
         based: (
             "Neo kod, neo-bluetooth.library, po javnoj Bluetooth Core specifikaciji (Bluetooth SIG).",
@@ -370,8 +370,8 @@ pub const PAGES: [Page; 34] = [
             ("Intel adapteru treba fajl: ime piše u prozoru, stavi ga na stik, W.", "An Intel adapter needs a file: the window says its name, put it on a stick, W."),
         ],
         keys_help: (
-            "Strelice, Enter, S, D, F, O, W, Y, N, miš, desni klik; F1 pomoć; BLUETOOTH LIST, SCAN, PAIR 1, FORGET 1, FIRMWARE; UCI BLUETOOTH.",
-            "Arrows, Enter, S, D, F, O, W, Y, N, the mouse, right click; F1 help; BLUETOOTH LIST, SCAN, PAIR 1, FORGET 1, FIRMWARE; LEARN BLUETOOTH.",
+            "Strelice, Enter, S, D, F, O, T, R, U, W, Y, N, desni klik; BLUETOOTH LIST, SCAN, PAIR 1, SEND <fajl>; SOUND OUT BLUETOOTH; UCI TELEFON.",
+            "Arrows, Enter, S, D, F, O, T, R, U, W, Y, N, right click; BLUETOOTH LIST, SCAN, PAIR 1, SEND <file>; SOUND OUT BLUETOOTH; LEARN PHONE.",
         ),
     },
     Page {

@@ -2,7 +2,7 @@
 
 [English](BLUETOOTH.md) · **Srpski** · Ažurirano 31. decembra 2026
 
-Bežični miševi, tastature i džojpedi bez svog ključića (korak 627, runda 105). Slušalice, ikona na Traci i slanje fajlova su korak 628.
+Bežični miševi, tastature i džojpedi bez svog ključića (korak 627, runda 105); slušalice, i fajlovi na telefon i sa njega (korak 628, runda 106).
 
 ## Uparivanje uređaja
 
@@ -16,6 +16,32 @@ Bežični miševi, tastature i džojpedi bez svog ključića (korak 627, runda 1
 
 F zaboravlja uređaj, D prekida vezu, O isključuje Bluetooth (to se pamti), F1 pomaže, `UCI BLUETOOTH` pokazuje korake pored prozora.
 
+## Slušalice
+
+| Šta radiš | Šta radi Neo |
+| --- | --- |
+| Upariš ih kao gore (drži njihov taster za uparivanje, S, Enter) | sav zvuk Neo-a ide na njih: sistemski zvuci, muzika, igre; kad odu, vraća se na karticu računara |
+| U u prozoru, ili `ZVUK IZLAZ BLUETOOTH` i `ZVUK IZLAZ AUTO` | biraš između njih i kartice; pokazuje ga i *Zvuk* u Brzom panelu |
+| Tasteri na slušalicama | pauza i nastavak u Hi Fi Sound Box-u |
+
+Zvuk je SBC, 44,1 kHz stereo, koji znaju sve Bluetooth slušalice.
+
+## Fajlovi na telefon i sa njega
+
+| Šta radiš | Šta radi Neo |
+| --- | --- |
+| Upariš telefon; oba pokazuju isti broj: Y | na spisku je kao *telefon* |
+| Na telefonu: Podeli › Bluetooth › Neo | dugme **BT** na Traci postaje narandžasto, a Dijana kaže da stiže fajl; klikni ga: ime, veličina i ko ga šalje |
+| Y ili N | Y ga čuva u `DH0:Documents/Received/` (drugi sa istim imenom dobija `-2`); bez odgovora se posle jednog minuta odbija |
+| T u prozoru, ili *Pošalji u…* › Telefon | izabereš fajl; telefon pita svog vlasnika |
+| R u prozoru | otvara fasciklu sa onim što je stiglo |
+
+Fajl može da ima do 16 MB. iPhone ne prima fajlove preko Bluetooth-a (Apple dozvoljava samo AirDrop).
+
+## Dugme BT na Traci
+
+Vidi se samo kad postoji adapter: sivo kad je isključen, obojeno dok je nešto povezano, narandžasto kad fajl čeka odgovor. Klik otvara prozor.
+
 ## Isto u Neo DOS-u
 
 | Naredba | Šta radi |
@@ -24,9 +50,10 @@ F zaboravlja uređaj, D prekida vezu, O isključuje Bluetooth (to se pamti), F1 
 | `BLUETOOTH LIST` | adapter, uređaji, adrese, jačina signala u dBm, baterija |
 | `BLUETOOTH SCAN` | traži osam sekundi, pa ispiše |
 | `BLUETOOTH PAIR 2` | uparuje broj 2 sa spiska; može i adresa ili početak imena |
-| `BLUETOOTH YES`, `NO` | uređaj pokazuje isti broj, ili drugi |
+| `BLUETOOTH YES`, `NO` | uređaj pokazuje isti broj, ili drugi; prima i odbija i fajl |
 | `BLUETOOTH CONNECT`, `DISCONNECT`, `FORGET 2` | isto za uparen uređaj |
 | `BLUETOOTH ON`, `OFF` | i `QUICK BLUETOOTH` i *Bluetooth* u Brzom panelu; gasi ga i `WIFI AIRPLANE ON` |
+| `BLUETOOTH SEND <fajl> [<n>]` | šalje fajl uparenom telefonu ili računaru; isto i `SENDTO <fajl> TELEFON` |
 | `BLUETOOTH FIRMWARE [<fajl>]` | daje Intelovom adapteru njegov fajl (dole) |
 
 Srpsko ime je `PLAVIZUB` (`TRAZI`, `UPARI`, `ZABORAVI`). Neo BASIC pokreće iste naredbe.
@@ -68,8 +95,9 @@ Bezbednost:
 | --- | --- |
 | miš i tastatura preko Low Energy, sa brojem; kucanje, pomeranje, baterija; oba odu i sama se vrate; Isključeno se pamti | pravi adapter i pravi uređaji, nijedan |
 | stariji način uparivanja i klasična tastatura (biblioteka sa Bumble-om, van Neo-a) | to dvoje u samom Neo-u |
+| zvuk na slušalicama, čist na 440 i 1000 Hz, sa pauzom i nastavkom sa njihovog tastera; 200 KB sa telefona i fajlovi nazad na njega, isti do poslednjeg bajta | prave slušalice i pravi telefon; koliko zvuk kasni (Neo računa 190 ms, to je procena) |
 | Intelov punjač sa probnim adapterom, i čitanje dva prava Intelova fajla do poslednjeg bajta | pravi Intelov adapter |
 
-Još ne: slušalice, fajlovi i ikona na Traci (628); džojpedi se uparuju i čitaju, ali ih igre čuju tek sa koracima 1391 do 1393; tasteri za jačinu zvuka na tastaturi; Bluetooth na Raspberry Pi 5 (UART); adapteri drugih proizvođača kojima treba fajl (Realtek, MediaTek, Broadcom).
+Još ne: mikrofon na slušalicama i razgovori (HFP); zvučni formati AAC i LDAC; tasteri za jačinu na slušalicama i tastaturama; razmena u Košnici preko Bluetooth-a; džojpedi se uparuju i čitaju, ali ih igre čuju tek sa koracima 1391 do 1393; Bluetooth na Raspberry Pi 5 (UART); adapteri drugih proizvođača kojima treba fajl (Realtek, MediaTek, Broadcom).
 
 Inspirisano: Bluetooth Setup Assistant (Mac OS X 10.2, Apple, 2002), BlueZ (Linux, 2001), Blueman (Linux, 2008), Swift Pair (Windows 10, Microsoft, 2018).

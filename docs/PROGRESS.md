@@ -4440,6 +4440,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 106 of 31 December 2026: Bluetooth headphones and files from a telephone (628, first part)
+
+The owner: *"All right, go on coding"*.
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 628, sound | pair headphones and all of Neo's sound goes to them; their button pauses the music; U in the Bluetooth window goes between them and the card | `SOUND OUT BLUETOOTH\|AUTO` (`ZVUK IZLAZ`); SBC and A2DP in `neo-bluetooth`, a player for them in the kernel's mixer (`usbaudio.rs`) |
+| 628, files | a telephone sends a file, the BT button on the Bar turns amber, Y keeps it in `DH0:Documents/Received/`; T sends one | `BLUETOOTH SEND <file> [<n>]`, `SENDTO <file> PHONE`; RFCOMM and OBEX Object Push |
+
+- A question comes before every file, and silence is a no. One file at a time, up to 16 MB.
+- Checked: 440 and 1000 Hz tones on pretend headphones (Bumble) come out clean; files of 200 KB and 150 KB go both ways the same to the last byte, also through an adapter with 27-byte packets; the whole of it in QEMU.
+- Fixed on the way: a file stopped half way when the adapter's queue was full at the moment Neo had to answer.
+- Not tried on a real PC yet: no real adapter, headphones or telephone. Left of 628: the microphone and calls (HFP), AAC and LDAC, volume keys, the Beehive exchange ([BLUETOOTH.md](BLUETOOTH.md)).
+- About 280 h (1.75 person-months). Running total about 336.8 person-months, 6.29 % of 5 350.
+
 ## Round 105 of 31 December 2026: Bluetooth mice and keyboards (627)
 
 The owner: *"All right, go on coding"*.

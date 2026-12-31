@@ -4911,4 +4911,32 @@ if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-redir"' && ${BUMB
     rm -f "$blue" "$blue.n" "$blue.log"
 fi
 
+# Step 628 (round 106): a telephone and headphones, pretend ones. The
+# telephone is paired, sends a file with a Serbian name, Neo asks first and
+# keeps it, and sends one back; then the sound goes to the headphones.
+if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-redir"' && ${BUMBLE:-python3} -c 'import bumble' 2>/dev/null; then
+    fresh_disk
+    blue=$(mktemp -u).bt
+    mkdir -p "$blue.d/got"
+    SR=$(printf 'spisak \304\215.bin')
+    head -c 60000 /dev/urandom >"$blue.d/$SR"
+    GOT="$blue.d/got" GIFT="$blue.d/$SR" HEARD="$blue.d/heard" ${BUMBLE:-python3} scripts/bluetooth-sim.py --usb "$blue" "$blue.n" phone headphones >"$blue.log" 2>&1 &
+    simpid=$!
+    for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do [ -S "$blue" ] && break; sleep 0.3; done
+    extra="-device qemu-xhci,id=xhci -chardev socket,id=bt,path=$blue -device usb-redir,chardev=bt,bus=xhci.0"
+    extra="$extra -monitor unix:$sock,server,nowait"
+    python3 scripts/sendkeys.py "$sock" 4 "bluetooth scan\\r{sleep 12}bluetooth pair 00:11:22:33:44:77\\r{sleep 5}bluetooth yes\\r{sleep 10}bluetooth yes\\r{sleep 10}bluetooth send BOOT:README\\r{sleep 8}bluetooth pair 00:11:22:33:44:66\\r{sleep 8}sound out bluetooth\\rsound test\\r{sleep 4}endcli\\r" &
+    longest=110
+    boot "neo.shell"
+    extra=""
+    input=""
+    kill "$simpid" 2>/dev/null || true
+    [ "$status" -eq 33 ] || { cat "$blue.log"; fail "Bluetooth phone: exit status $status, expected 33"; }
+    expect "^The file is here: DH0:Documents/Received/"
+    tar -xOf "$rwdisk" "Documents/Received/$SR" | cmp - "$blue.d/$SR" || fail "Bluetooth: the file from the phone is not the same"
+    tar xf "$bootfs" -O README | cmp - "$blue.d/got/README" || { cat "$blue.log"; fail "Bluetooth: the file to the phone is not the same"; }
+    [ "$(wc -c <"$blue.d/heard")" -gt 5000 ] || { cat "$blue.log"; fail "Bluetooth: the headphones heard nothing"; }
+    rm -rf "$blue" "$blue.n" "$blue.log" "$blue.d"
+fi
+
 echo "BOOT TEST PASSED"

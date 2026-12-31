@@ -22,7 +22,7 @@ The written manual of Neo's desk and basic programs (step 734). Every page here 
 | 14 | Hi Fi Sound Box · Disc | The CD player on the desk: a spinning disc, the list of tracks, big buttons; it keeps where you stopped. |
 | 15 | Production | Makes music: four tracks of patterns, a song of up to 64 bars and a mixer; exports WAV, tracks and MIDI. |
 | 16 | Suitcase (SUITCASE) | The old computer's habits in Neo: mouse, keys, clock, desk picture, pinned programs, bookmarks. |
-| 17 | Bluetooth (BLUETOOTH) | Wireless mice, keyboards and game pads: looking for them, pairing with a number, they come back by themselves. |
+| 17 | Bluetooth (BLUETOOTH) | Wireless mice, keyboards, headphones and telephones: pairing with a number, sound, files both ways with a question. |
 | 18 | Old letters (CHARSET) | Finds texts in the old code pages (YUSCII, DOS, Windows, Mac) and makes them UTF-8. |
 | 19 | Snaps | The USB camera: a photo, a short film, stop motion, time-lapse and a notebook sheet made straight as a JPEG. |
 | 20 | Sonic Catcher | Records sound: a microphone, line in or a USB microphone, to WAV; meters, the wave and the takes. |
@@ -267,10 +267,10 @@ The first three things:
 
 ## 17. Bluetooth (BLUETOOTH)
 
-Wireless mice, keyboards and game pads: looking for them, pairing with a number, they come back by themselves.
+Wireless mice, keyboards, headphones and telephones: pairing with a number, sound, files both ways with a question.
 
 - **Based on:** Neo's own code, neo-bluetooth.library, from the public Bluetooth Core Specification (Bluetooth SIG).
-- **Keys:** Arrows, Enter, S, D, F, O, W, Y, N, the mouse, right click; F1 help; BLUETOOTH LIST, SCAN, PAIR 1, FORGET 1, FIRMWARE; LEARN BLUETOOTH.
+- **Keys:** Arrows, Enter, S, D, F, O, T, R, U, W, Y, N, right click; BLUETOOTH LIST, SCAN, PAIR 1, SEND <file>; SOUND OUT BLUETOOTH; LEARN PHONE.
 - **Found by:** F1, `HELP BLUETOOTH`
 
 The first three things:

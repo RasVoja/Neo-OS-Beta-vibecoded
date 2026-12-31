@@ -1016,3 +1016,23 @@ pub(crate) const LESSON: [(&str, &str); 4] = [
         "4/4: Switch the device off and on: it comes back by itself, without a number. F forgets it before you give it away.",
     ),
 ];
+
+/// `LEARN PHONE` (step 628).
+pub(crate) const PHONE_LESSON: [(&str, &str); 4] = [
+    (
+        "1. Na Android telefonu otvori Bluetooth podešavanja, da se vidi. U prozoru Bluetooth pritisni S, pa Enter na telefonu.",
+        "1. On an Android phone open the Bluetooth settings, so that it is seen. In the Bluetooth window press S, then Enter on it.",
+    ),
+    (
+        "2. Oba pokazuju broj. Ako je isti, Y u Neo-u i potvrdi na telefonu.",
+        "2. Both show a number. When it is the same, Y in Neo and confirm it on the phone.",
+    ),
+    (
+        "3. Na telefonu izaberi sliku: Podeli, Bluetooth, Neo. Dugme BT na Traci postane narandžasto: klikni ga, pa Y.",
+        "3. On the phone choose a picture: Share, Bluetooth, Neo. The BT button on the Bar turns amber: click it, then Y.",
+    ),
+    (
+        "4/4: R otvara fasciklu sa onim što je stiglo. T šalje fajl na telefon; tamo ga prihvati.",
+        "4/4: R opens the folder with what came. T sends a file to the phone; take it there.",
+    ),
+];

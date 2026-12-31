@@ -22,7 +22,7 @@ Pisano uputstvo za Neo radni sto i osnovne programe (korak 734). Svaka strana ov
 | 14 | Hi Fi Sound Box · Disk | CD plejer na stolu: disk koji se vrti, spisak pesama, velika dugmad; pamti gde si stao. |
 | 15 | Produkcija | Pravi muziku: četiri trake sa paternima, pesma do 64 takta i mikser; izvozi WAV, trake i MIDI. |
 | 16 | Kofer (SUITCASE) | Navike sa starog računara u Neo-u: miš, tasteri, sat, slika na stolu, prikačeni programi, obeleživači. |
-| 17 | Bluetooth (BLUETOOTH) | Bežični miševi, tastature i džojpedi: traženje, uparivanje sa brojem, sami se vraćaju posle gašenja. |
+| 17 | Bluetooth (BLUETOOTH) | Bežični miševi, tastature, slušalice i telefoni: uparivanje sa brojem, zvuk, fajlovi u oba smera uz pitanje. |
 | 18 | Stara pisma (CHARSET) | Nalazi tekstove u starim kodnim stranama (YUSCII, DOS, Windows, Mac) i pravi od njih UTF-8. |
 | 19 | Snaps | USB kamera: fotografija, kratak film, stop-motion, ubrzani snimak i list sveske ispravljen u JPEG. |
 | 20 | Sonic Catcher | Snima zvuk: mikrofon, linijski ulaz ili USB mikrofon, u WAV; merači, talas i spisak snimaka. |
@@ -267,10 +267,10 @@ Prve tri stvari:
 
 ## 17. Bluetooth (BLUETOOTH)
 
-Bežični miševi, tastature i džojpedi: traženje, uparivanje sa brojem, sami se vraćaju posle gašenja.
+Bežični miševi, tastature, slušalice i telefoni: uparivanje sa brojem, zvuk, fajlovi u oba smera uz pitanje.
 
 - **Zasnovano na:** Neo kod, neo-bluetooth.library, po javnoj Bluetooth Core specifikaciji (Bluetooth SIG).
-- **Tasteri:** Strelice, Enter, S, D, F, O, W, Y, N, miš, desni klik; F1 pomoć; BLUETOOTH LIST, SCAN, PAIR 1, FORGET 1, FIRMWARE; UCI BLUETOOTH.
+- **Tasteri:** Strelice, Enter, S, D, F, O, T, R, U, W, Y, N, desni klik; BLUETOOTH LIST, SCAN, PAIR 1, SEND <fajl>; SOUND OUT BLUETOOTH; UCI TELEFON.
 - **Nalazi se sa:** F1, `HELP BLUETOOTH`
 
 Prve tri stvari:
