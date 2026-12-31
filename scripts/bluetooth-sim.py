@@ -15,6 +15,7 @@ The devices (the first four when none is named):
     old        Low Energy, the first way of pairing (4.0), with a number
     classic    classic Bluetooth, Secure Simple Pairing, with a number
     headphones classic Bluetooth, SBC sound (kept in the file $HEARD), buttons
+    phone      classic Bluetooth, takes files (into $GOT) and sends $GIFT
 
 A keyboard takes the number from <number file>, which the test writes when
 Neo shows it. Once connected, a keyboard types the words in $TYPE (default
@@ -73,8 +74,10 @@ def keys(text):
 class Typist(PairingDelegate):
     """Someone at the device, who reads the number off Neo's screen."""
 
-    def __init__(self, typing):
+    def __init__(self, typing, same=False):
         io = PairingDelegate.KEYBOARD_INPUT_ONLY if typing else PairingDelegate.NO_OUTPUT_NO_INPUT
+        if same:
+            io = PairingDelegate.DISPLAY_OUTPUT_AND_YES_NO_INPUT
         super().__init__(io)
 
     async def get_number(self):
@@ -333,6 +336,112 @@ async def headphones(link, name, address):
     return asyncio.create_task(work())
 
 
+async def phone(link, name, address):
+    """A telephone: takes files (into the folder $GOT; with $REFUSE=1 it
+    says no) and sends the file $GIFT three seconds after it is paired."""
+    from bumble import rfcomm
+
+    d = device(link, name, address, 0x5A020C)
+    d.pairing_config_factory = lambda _: PairingConfig(sc=True, mitm=True, bonding=True, delegate=Typist(False, same=True))
+    uuid = UUID("1105")
+    got, gift = os.environ.get("GOT"), os.environ.get("GIFT")
+    server = rfcomm.Server(d)
+    header = lambda h, b: bytes([h]) + struct.pack(">H", len(b) + 3) + b
+    packet = lambda what, b=b"": bytes([what]) + struct.pack(">H", len(b) + 3) + b
+
+    def parts(b):
+        while b:
+            n = {0: 0, 1: 0, 2: 2, 3: 5}[b[0] >> 6] or struct.unpack(">H", b[1:3])[0]
+            yield b[0], b[1 if b[0] >> 7 else 3 : n]
+            b = b[n:]
+
+    def take(dlc):
+        say(name, "talk")
+        rx, file = bytearray(), {"name": "", "body": b"", "size": 0}
+
+        def sink(data):
+            rx.extend(data)
+            while len(rx) >= 3 and len(rx) >= (n := struct.unpack(">H", rx[1:3])[0]):
+                p = bytes(rx[:n])
+                del rx[:n]
+                if p[0] == 0x80:
+                    dlc.write(bytes([0xA0, 0, 12, 0x10, 0, 0x20, 0, 0xCB, 0, 0, 0, 7]))
+                elif p[0] in (2, 0x82):
+                    for h, v in parts(p[3:]):
+                        if h == 1:
+                            file["name"] = v.decode("utf-16-be").rstrip("\0")
+                        elif h == 0xC3:
+                            file["size"] = struct.unpack(">I", v)[0]
+                        elif h in (0x48, 0x49):
+                            file["body"] += v
+                    if os.environ.get("REFUSE"):
+                        dlc.write(packet(0xC3))
+                        continue
+                    if p[0] == 0x82:
+                        whole = len(file["body"]) == file["size"]
+                        say(name, "got", file["name"], len(file["body"]), "whole" if whole else "NOT WHOLE")
+                        if got:
+                            with open(os.path.join(got, file["name"]), "wb") as f:
+                                f.write(file["body"])
+                    dlc.write(packet(0xA0 if p[0] == 0x82 else 0x90))
+                else:
+                    dlc.write(packet(0xA0))
+
+        dlc.sink = sink
+
+    channel = server.listen(take)
+    d.sdp_service_records = {0x00010005: rfcomm.make_service_sdp_records(0x00010005, channel, uuid)}
+
+    async def give(c):
+        await asyncio.sleep(3)
+        there = await rfcomm.find_rfcomm_channel_with_uuid(c, uuid)
+        say(name, "gives to channel", there)
+        mux = await rfcomm.Client(c).start()
+        dlc = await mux.open_dlc(there)
+        answers = asyncio.Queue()
+        dlc.sink = answers.put_nowait
+        dlc.write(bytes([0x80, 0, 7, 0x10, 0, 0x10, 0]))
+        a = await answers.get()
+        most = struct.unpack(">H", a[5:7])[0]
+        with open(gift, "rb") as f:
+            body = f.read()
+        words = header(1, os.path.basename(gift).encode("utf-16-be") + b"\0\0") + b"\xc3" + struct.pack(">I", len(body))
+        began = asyncio.get_running_loop().time()
+        while True:
+            n = most - len(words) - 6
+            piece, body = body[:n], body[n:]
+            dlc.write(packet(2 if body else 0x82, words + header(0x48 if body else 0x49, piece)))
+            words = b""
+            a = await answers.get()
+            if a[0] != 0x90:
+                break
+        took = asyncio.get_running_loop().time() - began
+        say(name, "gave: %02x in %.1f s" % (a[0], took))
+        dlc.write(packet(0x81))
+        await answers.get()
+        await dlc.disconnect()
+        await mux.disconnect()
+
+    given = []
+
+    def connected(c):
+        say(name, "connected")
+        c.on("disconnection", lambda r: say(name, "let go", r))
+        if gift and not given:
+            c.on("connection_encryption_change", lambda: given or given.append(asyncio.create_task(give(c))))
+
+    d.on("connection", connected)
+    await d.power_on()
+    await d.set_discoverable(True)
+    await d.set_connectable(True)
+
+    async def work():
+        while True:
+            await asyncio.sleep(1)
+
+    return asyncio.create_task(work())
+
+
 async def room(adapter_to):
     """The radio and everything in reach; returns the adapter."""
     link = LocalLink()
@@ -359,6 +468,8 @@ async def room(adapter_to):
         tasks.append(await classic(link, "Neo test classic", "00:11:22:33:44:55"))
     if "headphones" in wanted:
         tasks.append(await headphones(link, "Neo test headphones", "00:11:22:33:44:66"))
+    if "phone" in wanted:
+        tasks.append(await phone(link, "Neo test phone", "00:11:22:33:44:77"))
     adapter.tasks = tasks
     for t in tasks:
         t.add_done_callback(failed)

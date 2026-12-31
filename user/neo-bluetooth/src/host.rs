@@ -16,7 +16,9 @@ use crate::hid::{Held, Input, Map};
 use crate::p256;
 use core::fmt::Write;
 
+mod files;
 mod sound;
+use files::{Files, RFCOMM};
 use sound::{Sound, AVCTP, AVDTP};
 
 /// The adapter and the rest of the machine, as the host sees them.
@@ -33,6 +35,27 @@ pub trait Air {
     /// Headphones are ready to play at `rate` frames a second, or gone (0).
     fn headphones(&mut self, _rate: u32) {}
     /// Whether some sound waits to be played.
+    fn file_new(&mut self, _name: &str, _size: u32) -> bool {
+        false
+    }
+    /// Files (step 628): above, one that comes begins, with its length (0
+    /// when they do not say); false when there is no room. Its next bytes.
+    fn file_write(&mut self, _d: &[u8]) -> bool {
+        false
+    }
+    /// It is whole (true) or it broke off; also when one of ours ends.
+    /// Says whether it is kept.
+    fn file_end(&mut self, _whole: bool) -> bool {
+        false
+    }
+    /// One of ours to send: its length.
+    fn file_open(&mut self, _path: &str) -> Option<u32> {
+        None
+    }
+    /// Its bytes from `at`; fewer are the end of it.
+    fn file_part(&mut self, _at: u32, _out: &mut [u8]) -> usize {
+        0
+    }
     fn waits(&mut self) -> bool {
         false
     }
@@ -423,6 +446,8 @@ pub struct Host {
     wish: Option<Wish>,
     /// Headphones or speakers that are connected.
     sound: Option<Sound>,
+    /// A file on its way.
+    files: Option<Files>,
     id: u8,
     /// The last thing worth a line, as a word for the window.
     said: &'static str,
@@ -607,6 +632,7 @@ impl Host {
             calling: None,
             wish: None,
             sound: None,
+            files: None,
             id: 0,
             said: "",
             news: 0,
@@ -639,6 +665,10 @@ impl Host {
             *l = None;
         }
         self.sound_gone(air);
+        if let Some(i) = self.files.as_ref().and_then(|f| f.link()) {
+            self.files_gone(i, air);
+        }
+        self.files = None;
         self.phase = Phase::Absent;
         (self.commands_n, self.packets_n, self.may_send) = (0, 0, true);
         (self.look, self.inquiring, self.naming) = (None, false, None);
@@ -708,7 +738,12 @@ impl Host {
                     }
                 }
             }
-            ("yes" | "no", _) => return self.answer(verb == "yes", air),
+            ("yes" | "no", _) => return self.answer(verb == "yes", air) || self.files_answer(verb == "yes", air),
+            // The path is the rest of the line, spaces and all.
+            ("send", Some(a)) => {
+                let path = words.trim().splitn(3, ' ').nth(2).unwrap_or("").trim();
+                return self.send_file(a, path, air);
+            }
             _ => return false,
         }
         true
@@ -718,6 +753,7 @@ impl Host {
     pub fn tick(&mut self, now: u64, air: &mut dyn Air) {
         self.now = now;
         self.sound_tick(air);
+        self.files_tick(air);
         if !self.may_send && now.saturating_sub(self.sent_at) > 4 * S {
             // The adapter forgot a command.
             self.may_send = true;
@@ -836,6 +872,7 @@ impl Host {
                 Stage::Reading => writeln!(w, "reading")?,
             }
         }
+        self.files_tell(w)?;
         if !self.said.is_empty() {
             writeln!(w, "said {}", self.said)?;
         }
@@ -1319,6 +1356,8 @@ impl Host {
         if self.sound.as_ref().is_some_and(|s| s.link == i) {
             self.sound_gone(air);
         }
+        self.files_gone(i, air);
+        self.files_failed(&l.addr, air);
         self.room[l.le as usize] += l.unsent as u16;
         if self.wish.is_some_and(|w| w.addr == l.addr) {
             self.wish = None;
@@ -1335,6 +1374,7 @@ impl Host {
     fn fail(&mut self, addr: Addr, word: &'static str, air: &mut dyn Air) {
         if self.wish.is_some_and(|w| w.addr == addr) {
             self.wish = None;
+            self.files_failed(&addr, air);
             self.say(word);
         }
         if let Some(i) = self.links.iter().position(|l| l.as_ref().is_some_and(|l| l.addr == addr)) {
@@ -1733,8 +1773,9 @@ impl Host {
         let Some(l) = self.links[i].as_mut() else { return };
         l.map = Map::parse(&l.desc[..l.desc_n]);
         let bond = l.bond;
-        let ears = bond.and_then(|b| self.bonds[b].as_ref()).is_some_and(|b| b.kind == Kind::Sound);
-        let (addr, kind) = (l.addr, if ears { Kind::Sound } else { Kind::of(&l.map) });
+        let known = bond.and_then(|b| self.bonds[b].as_ref()).map_or(Kind::Other, |b| b.kind);
+        let keep = matches!(known, Kind::Sound | Kind::Phone | Kind::Computer);
+        let (addr, kind) = (l.addr, if keep { known } else { Kind::of(&l.map) });
         if let Some(b) = bond.and_then(|b| self.bonds[b].as_mut()) {
             let mut new = false;
             if !b.le && b.desc[..b.desc_n as usize] != l.desc[..l.desc_n] {
@@ -1753,7 +1794,7 @@ impl Host {
         if self.wish.is_some_and(|w| w.addr == addr) {
             self.wish = None;
         }
-        self.say(if kind.driven() { "connected" } else { "not-driven" });
+        self.say(if keep || kind.driven() { "connected" } else { "not-driven" });
         self.settle(air);
     }
 
@@ -1849,6 +1890,7 @@ impl Host {
                 match c.psm {
                     SDP if c.asks => self.sdp_serve(i, c.there, m, air)?,
                     AVDTP if !c.second => self.ear_heard(i, m, air)?,
+                    RFCOMM => self.frame_in(i, c, m, air)?,
                     AVCTP => self.button(i, c.there, m, air)?,
                     SDP => self.sdp_answer(i, m, air)?,
                     INTERRUPT if l.encrypted && m.first() == Some(&0xA1) => self.report(i, None, &m[1..], air),
@@ -1892,6 +1934,10 @@ impl Host {
         let bond = l.bond.and_then(|b| self.bonds[b].as_ref());
         if bond.is_some_and(|b| b.kind == Kind::Sound) {
             self.sound_next(i, air);
+            return;
+        }
+        if bond.is_some_and(|b| matches!(b.kind, Kind::Phone | Kind::Computer)) {
+            self.files_next(i, air);
             return;
         }
         if l.desc_n == 0 {
@@ -1991,6 +2037,12 @@ impl Host {
                             l.channels[k] = Channel { psm, here, there, second, mtu: 672, ..Channel::default() };
                             (here, 0)
                         }
+                    }
+                    // Files.
+                    (RFCOMM, true, Some(k)) if !l.channels.iter().any(|c| c.psm == RFCOMM && c.asks) => {
+                        let here = 0x40 + k as u16;
+                        l.channels[k] = Channel { psm, here, there, mtu: 672, asks: true, ..Channel::default() };
+                        (here, 0)
                     }
                     (CONTROL | INTERRUPT, true, None) => (0, 4),
                     (CONTROL | INTERRUPT, ..) => (0, 3),
@@ -2098,6 +2150,10 @@ impl Host {
             self.sound_next(i, air);
             return;
         }
+        if c.psm == RFCOMM || c.psm == SDP && self.links[i].as_ref().is_some_and(|l| l.step == Step::Ready) {
+            self.files_next(i, air);
+            return;
+        }
         if c.psm == SDP {
             self.sdp_ask(i, &[0], air);
         } else {
@@ -2121,6 +2177,9 @@ impl Host {
     }
 
     fn sdp_answer(&mut self, i: usize, m: &[u8], air: &mut dyn Air) -> Option<()> {
+        if self.files_found(i, m, air) {
+            return Some(());
+        }
         let l = self.links[i].as_mut()?;
         if l.step != Step::Ask || l.desc_n > 0 {
             return None;

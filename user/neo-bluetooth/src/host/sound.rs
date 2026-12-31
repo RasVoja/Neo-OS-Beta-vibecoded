@@ -67,7 +67,10 @@ struct Record {
     has: &'static [(u16, &'static [u8])],
 }
 
-const RECORDS: [Record; 2] = [
+/// Where files are sent to us.
+pub(super) const SEND_CHANNEL: u8 = 9;
+
+const RECORDS: [Record; 3] = [
     // A source of sound.
     Record {
         handle: 0x10001,
@@ -92,6 +95,20 @@ const RECORDS: [Record; 2] = [
             (5, &[0x35, 3, 0x19, 0x10, 2]),
             (9, &[0x35, 8, 0x35, 6, 0x19, 0x11, 0x0E, 9, 1, 3]),
             (0x311, &[9, 0, 1]),
+        ],
+    },
+    // It takes files, of any kind.
+    Record {
+        handle: 0x10003,
+        is: &[0x1105, 0x0100, 0x0003, 0x0008, 0x1002],
+        has: &[
+            (0, &[0x0A, 0, 1, 0, 3]),
+            (1, &[0x35, 3, 0x19, 0x11, 5]),
+            (4, &[0x35, 17, 0x35, 3, 0x19, 1, 0, 0x35, 5, 0x19, 0, 3, 8, SEND_CHANNEL, 0x35, 3, 0x19, 0, 8]),
+            (5, &[0x35, 3, 0x19, 0x10, 2]),
+            (9, &[0x35, 8, 0x35, 6, 0x19, 0x11, 5, 9, 1, 0]),
+            (0x100, &[0x25, 8, b'N', b'e', b'o', b' ', b'f', b'i', b'l', b'e']),
+            (0x303, &[0x35, 2, 8, 0xFF]),
         ],
     },
 ];

@@ -14,6 +14,7 @@ struct Wire {
     /// Frames of the test tone still to play, and played.
     tone: usize,
     at: usize,
+    file: (String, Vec<u8>),
 }
 
 impl Air for Wire {
@@ -42,6 +43,32 @@ impl Air for Wire {
         println!("headphones {rate}");
         self.tone = 4 * rate as usize;
     }
+    fn file_new(&mut self, name: &str, size: u32) -> bool {
+        println!("comes {name:?} {size}");
+        self.file = (name.into(), Vec::new());
+        true
+    }
+    fn file_write(&mut self, d: &[u8]) -> bool {
+        self.file.1.extend_from_slice(d);
+        true
+    }
+    fn file_end(&mut self, whole: bool) -> bool {
+        println!("file ends {whole} {} bytes", self.file.1.len());
+        if whole {
+            std::fs::write(format!("/tmp/got-{}", self.file.0), &self.file.1).unwrap();
+        }
+        true
+    }
+    fn file_open(&mut self, path: &str) -> Option<u32> {
+        self.file.1 = std::fs::read(path).ok()?;
+        Some(self.file.1.len() as u32)
+    }
+    fn file_part(&mut self, at: u32, out: &mut [u8]) -> usize {
+        let d = &self.file.1[at as usize..];
+        let n = d.len().min(out.len());
+        out[..n].copy_from_slice(&d[..n]);
+        n
+    }
     fn waits(&mut self) -> bool {
         self.tone > 0
     }
@@ -64,7 +91,7 @@ fn main() {
     let a: Vec<String> = std::env::args().collect();
     let s = UnixStream::connect(&a[1]).unwrap();
     s.set_read_timeout(Some(Duration::from_millis(8))).unwrap();
-    let mut air = Wire { s, save: false, tone: 0, at: 0 };
+    let mut air = Wire { s, save: false, tone: 0, at: 0, file: Default::default() };
     let mut h = Host::new();
     let kept = std::env::var("KEPT").ok();
     if let Some(t) = kept.as_ref().and_then(|k| std::fs::read_to_string(k).ok()) {
@@ -74,6 +101,7 @@ fn main() {
     h.start(&mut air);
     let (mut rx, mut b) = (Vec::new(), [0; 4096]);
     let (mut news, mut wishes, mut asked) = (0, a[4..].to_vec(), false);
+    let mut give: Option<String> = None;
     while began.elapsed().as_secs() < a[3].parse().unwrap() {
         if let Ok(n) = air.s.read(&mut b) {
             rx.extend_from_slice(&b[..n]);
@@ -101,6 +129,12 @@ fn main() {
         if h.phase == Phase::Ready && !asked && !wishes.is_empty() {
             asked = h.ask("scan", &mut air);
         }
+        if let Some(f) = give.as_ref().filter(|_| began.elapsed().as_millis() % 200 < 10) {
+            if h.ask(&format!("send {} {}", a[4], f), &mut air) {
+                println!("sends");
+                give = None;
+            }
+        }
         if h.news != news {
             news = h.news;
             let mut t = String::new();
@@ -111,6 +145,12 @@ fn main() {
             }
             if t.contains(" same ") {
                 h.ask("yes", &mut air);
+            }
+            if t.contains(" ask ") {
+                h.ask(&std::env::var("ANSWER").unwrap_or("yes".into()), &mut air);
+            }
+            if t.contains("said file-came") || t.contains("said file-refused\n") {
+                give = std::env::var("SEND").ok();
             }
             if !t.contains("pairing ") {
                 if let Some(k) = wishes.iter().position(|w| t.contains(w.as_str()) && t.contains("Neo test")) {
