@@ -1522,7 +1522,8 @@ assert r + g + b < 60, ("the desk is not the ICE black", r, g, b)
 ' || fail "a click on the look button did not switch to the ICE Look"
 rm -f "$lookdisk"
 # Steps 382 to 384: in the Roots look the Gramophone tile is on the desk
-# (palm-wood plinth at the top left) over the Roots backdrop (no Neo
+# (palm-wood plinth at the top left, beside the desk icons and under the
+# menu bar since round 89) over the Roots backdrop (no Neo
 # Silver blue-grey at the top of the desk). Step 143: the pointer is white
 # with a black edge in every look, also on the Roots sand.
 lookdisk=$(mktemp)
@@ -1561,7 +1562,7 @@ while len(px) < w * 310:
         run = (op & 63) + 1
     idx[(r * 3 + g * 5 + b * 7 + 255 * 11) % 64] = (r, g, b)
     px += [(r, g, b)] * run
-assert px[40 * w + 18] == (0x7A, 0x4E, 0x2D), ("no Gramophone plinth", px[40 * w + 18])
+assert px[65 * w + 110] == (0x7A, 0x4E, 0x2D), ("no Gramophone plinth", px[65 * w + 110])
 r, g, b = px[2 * w + w // 2]
 assert not (b > r and b > 0x40), ("the desk is not the Roots backdrop", r, g, b)
 assert px[301 * w + 401] == (0, 0, 0), ("the pointer has no black edge", px[301 * w + 401])
