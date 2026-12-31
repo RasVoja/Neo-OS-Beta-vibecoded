@@ -1120,6 +1120,11 @@ sock=$(mktemp -u)
 port=18093
 python3 scripts/radio-test-server.py docs/html/en/sound/Neo-theme.mp3 $port >"$radiolog" 2>&1 &
 station=$!
+# A disk of its own: later tests still need what the first one holds.
+kept=$(mktemp)
+cp "$rwdisk" "$kept"
+olddiskfile=$diskfile
+olddiskopt=$diskopt
 fresh_disk
 extra="-netdev user,id=n0 -device e1000,netdev=n0 -audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0 -monitor unix:$sock,server,nowait"
 python3 scripts/sendkeys.py "$sock" 4 "setenv radioserver 10.0.2.2:$port\\rradio list srb\\r{sleep 2}radio add http://10.0.2.2:$port/list Moja\\rradio stations\\rradio play moja\\r{sleep 9}{sendkey esc}{sleep 1}endcli\\r" &
@@ -1143,6 +1148,9 @@ print("radio, tenths of a second:", loud)
 sys.exit(0 if "x" * 50 in loud else 1)
 PY
 rm -f "$wav" "$radiolog"
+mv "$kept" "$rwdisk"
+diskfile=$olddiskfile
+diskopt=$olddiskopt
 # ICON SETS 1437 (round 83): every look has its own set; ICONS SET picks
 # one by hand, LOOK follows the look again.
 input='icons set geos\ricons sets\ricons set look\ricons set nema\rendcli\r'
