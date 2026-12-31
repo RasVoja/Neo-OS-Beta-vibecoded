@@ -4413,6 +4413,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 89 of 31 December 2026: the mini player on the Bar (1347)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The mini player | while Hi Fi Sound Box is open: previous, pause, next, the sound as bars and the track's name on the Bar; the wheel is the music's volume, a click on the name brings the window or puts it away, a right click changes the skin; on a narrow screen the name is left out and the buttons stay | `SOUNDBOX MINI ON\|OFF\|TOGGLE`, `ENVARC:barmini`; desk messages `LOOK_FX` 22 (state), 23 (name), 24 (on or off) |
+| The music's own volume | + and - in the window, kept | `ENVARC:soundboxvolume` |
+
+- Where: `user/display/src/mini.rs` (new), `main.rs`, `roots.rs`; `user/neodos/src/gramwin.rs`, `looks.rs`, `prefs.rs`; REAL-PC-TEST 4fn.
+- On by default: it takes no room until the Sound Box is open, and stands for that window's own button on the Bar.
+- Fixed on the way: choosing a skin showed the old desk turntable in every look (now only in Roots), and *Playing:* kept the first track's name when the next one started by itself.
+- Tested in QEMU (screen pictures at 800 x 600 and 1920 x 1080): the buttons, the window to the Bar and back, the gliding name, the skin and the volume by key. Not tested: the wheel and Prefs by mouse, by ear, a real PC.
+- About 90 h (0.56 person-months), counted toward 1.0. Running total about 283.5 person-months, 5.30 % of 5 350.
+
 ## Round 88 of 31 December 2026: ambient sound and the state as sound (1471)
 
 | Part | End user | Power user |

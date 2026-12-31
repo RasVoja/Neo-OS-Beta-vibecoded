@@ -605,6 +605,22 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fn. Mini plejer na Traci (31. decembar 2026, runda 89)
+
+Oko 5 minuta, sa nekoliko MP3 ili WAV fajlova u `DH0:Music/` (ili `SAMPLES MAKE`, pa `SOUNDBOX SAMPLES:`).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Neo meni › Programi › Hi Fi Sound Box, Enter na pesmi | pored dugmeta Brzog panela: prethodna, pauza, sledeća, mali pokretni stubići i ime pesme; dugačko ime klizi |
+| 2 | Klikni pauzu, nastavak, sledeću, prethodnu na Traci | muzika to uradi odmah |
+| 3 | Klikni ime | prozor ide na Traku, muzika svira dalje; opet: prozor se vraća |
+| 4 | Okreći točkić iznad mini plejera | muzika je glasnija i tiša (*Jačina muzike* u prozoru); ostali zvuci ostaju isti |
+| 5 | Desni klik na njega | sledeća koža prozora |
+| 6 | Podešavanja › Meniji › *Mini plejer na Traci* isključi, pa uključi (ili M u prozoru) | nestaje, vraća se obično dugme prozora; pa se opet pojavi |
+| 7 | Esc u prozoru | mini plejer nestaje |
+
+Isto kao lista: 1) vidi se; 2) dugmad; 3) ime; 4) točkić; 5) koža; 6) isključi i uključi; 7) zatvoreno.
+
 ## 4fm. Tiha zvučna podloga i stanje kao zvuk (31. decembar 2026, runda 88)
 
 Oko 8 minuta, sa uključenim zvučnicima (line out). Sve je isključeno dok ga ne uključiš.

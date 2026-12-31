@@ -54,6 +54,7 @@ mod awards;
 mod caretaker;
 mod effects;
 mod lang;
+mod mini;
 mod notes;
 mod roots;
 mod savers;
@@ -5520,6 +5521,8 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             14,
             &["menu set hover off", "menu set hover on"],
         ),
+        // Step 1347.
+        Ctl::Switch(("Mini plejer na Traci", "Mini player on the Bar"), 33, "soundbox mini on", "soundbox mini off"),
         Ctl::Slider(("Omiljeno na vrhu", "Favourites on top"), 15, 0, 5, "menu set favs ", ("", "")),
         Ctl::Drop(
             ("Grupe menija", "Groups of the menu"),
@@ -5563,6 +5566,7 @@ fn prefs_now(id: u8) -> Option<u64> {
         23 => b(&DESK_ICONS_ON),
         24 => Some(BAR_SEE.load(Ordering::Relaxed)),
         25 => b(&MENU_ROUND),
+        33 => b(&mini::ON),
         26 => b(&EVENTS_ON),
         // Steps 1466 to 1474: the sound font, the clicks, the moments' volume.
         27 => Some(sound::font_on()),
@@ -6635,6 +6639,18 @@ fn tasks(windows: &[Option<Window>]) -> ([usize; MAX_WINDOWS], usize) {
     (order, n)
 }
 
+/// The windows with a button on the Bar: the mini player stands for the
+/// Sound Box's own (step 1347).
+fn bar_tasks(windows: &[Option<Window>]) -> ([usize; MAX_WINDOWS], usize) {
+    let (mut order, mut n) = tasks(windows);
+    let its = mini::window(windows).filter(|_| mini::at().is_some());
+    if let Some(k) = its.and_then(|i| order[..n].iter().position(|&o| o == i)) {
+        order.copy_within(k + 1..n, k);
+        n -= 1;
+    }
+    (order, n)
+}
+
 /// The last Pause was refused: the window belongs to Neo DOS itself.
 static FREEZE_SAID_NO: AtomicBool = AtomicBool::new(false);
 
@@ -6675,7 +6691,7 @@ fn snowflake(s: &Screen, (cx, cy): (i32, i32), r: i32, c: u32) {
 
 /// The window whose Bar button is at a point, if any.
 fn task_at(windows: &[Option<Window>], (px, py): (i32, i32)) -> Option<usize> {
-    let (order, n) = tasks(windows);
+    let (order, n) = bar_tasks(windows);
     let k = (px - TASK_X).div_euclid(TASK_STEP);
     let inside =
         (task_y_at()..task_y_at() + TASK_H).contains(&py) && px >= TASK_X && (px - TASK_X) % TASK_STEP < TASK_W;
@@ -6751,7 +6767,7 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     }
     s.text(36, desk_h() - 28, lang::pick_one("Neo", "Neo").as_str(), 1, pal().ink);
     s.rect(70, desk_h() - 32, 1, 24, pal().line);
-    let (order, n) = tasks(windows);
+    let (order, n) = bar_tasks(windows);
     let front = front(windows);
     for (k, &i) in order[..n].iter().enumerate() {
         let Some(w) = windows[i] else { continue };
@@ -6805,7 +6821,8 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
         degree(s, end + 1, y + 4, 1, heat_colour(h));
         s.text(end + 6, y + 4, "C", 1, heat_colour(h));
     }
-    // The Quick panel's button (step 991).
+    // The mini player (step 1347), then the Quick panel's button (991).
+    mini::draw(s, windows);
     quick_button(s);
     // The language button (step 615): the desk's language in three letters
     // (in the menu bar when it is on).
@@ -9672,6 +9689,13 @@ impl Desk {
             pair(&mut t, "Raspored tastature", "Keyboard layout", "");
         } else if inside(lang_box_at()) {
             pair(&mut t, "Jezik", "Language", "");
+        } else if mini::hit(p).is_some() {
+            pair(
+                &mut t,
+                "Mini plejer: točkić menja jačinu, desni klik kožu",
+                "Mini player: the wheel sets the volume, a right click the skin",
+                "",
+            );
         } else if let Some(i) = task_at(&self.windows, p) {
             let name = self.windows[i].map_or_else(lang::Txt::new, |w| lang::pick_joined(task_name(&w)));
             pair(&mut t, "Dugme na Traci", "Bar button", name.as_str());
@@ -10265,6 +10289,11 @@ impl Desk {
         }
         SNAPS.fetch_add(1, Ordering::Relaxed);
         area
+    }
+
+    /// Window `i` is the front one.
+    fn in_front(&self, i: usize) -> bool {
+        front(&self.windows) == Some(i)
     }
 
     /// Window `i` to the front with the keys; a minimized one slides out
@@ -11319,11 +11348,14 @@ fn neo_main() -> i64 {
                     add(full_at());
                 }
                 neo_rt::LOOK_FX if m.a0 == 8 => {
-                    // GRAMOPHONE SKIN (steps 312, 328, 441); it shows the
-                    // Gramophone too.
+                    // GRAMOPHONE SKIN (steps 312, 328, 441); in Roots it
+                    // shows the turntable on the desk too. Elsewhere the
+                    // skin is the Sound Box window's alone (round 89).
                     roots::SKIN.store(m.a1.min(6), Ordering::Relaxed);
-                    roots::SHOWN.store(true, Ordering::Relaxed);
-                    roots::PICKED.store(true, Ordering::Relaxed);
+                    if roots::on() {
+                        roots::SHOWN.store(true, Ordering::Relaxed);
+                        roots::PICKED.store(true, Ordering::Relaxed);
+                    }
                     add(full_at());
                 }
                 neo_rt::LOOK_FX if m.a0 == 11 => {
@@ -11437,6 +11469,20 @@ fn neo_main() -> i64 {
                 // then the notes of a font of your own.
                 neo_rt::LOOK_FX if m.a0 == 19 => sound::set(m.a1),
                 neo_rt::LOOK_FX if m.a0 == 20 => sound::note(m.a1),
+                // Step 1347: the mini player on the Bar.
+                neo_rt::LOOK_FX if (22..=24).contains(&m.a0) => {
+                    let was = mini::at();
+                    match m.a0 {
+                        22 => mini::state(m.a1),
+                        23 => mini::name(m.a1),
+                        _ => mini::ON.store(m.a1 != 0, Ordering::Relaxed),
+                    }
+                    if mini::at() != was {
+                        add(bar_area_at());
+                    } else if let Some(r) = was {
+                        add(r);
+                    }
+                }
                 neo_rt::LOOK_FX if m.a0 == 21 => sound::AMBIENT.store(m.a1, Ordering::Relaxed),
                 neo_rt::LOOK_FX if (16..=18).contains(&m.a0) => {
                     // Round 86: ICONS MIX (16, group << 8 | set code), ICONS
@@ -11603,6 +11649,11 @@ fn neo_main() -> i64 {
                 neo_rt::POINTER_WHEEL => {
                     // Step 1473: a wheel step, as a detent.
                     sound::click(3);
+                    // Over the mini player: the music's volume (step 1347).
+                    if pointer.and_then(mini::hit).is_some() {
+                        mini::key(&desk.windows, if (m.a0 as i64) < 0 { b'+' } else { b'-' });
+                        continue;
+                    }
                     // The Neo Kit's list scrolls itself (step 222).
                     let kit = pointer.is_some_and(|p| desk.kit_wheel(p, m.a0 as i64));
                     if kit {
@@ -11761,6 +11812,29 @@ fn neo_main() -> i64 {
                         QUICK_OPEN.store(true, Ordering::Relaxed);
                         add(quick_at());
                         add(quick_box_at());
+                        desk.buttons = buttons;
+                        continue;
+                    }
+                    // The mini player (step 1347): its buttons, the Sound
+                    // Box behind the rest, a right click for its next skin.
+                    let right = buttons & !desk.buttons & 2 != 0;
+                    if let Some(k) = mini::hit(p).filter(|_| clicked || right) {
+                        match (right, k) {
+                            (true, _) => mini::key(&desk.windows, b'k'),
+                            (_, 0) => {
+                                // As a window's button: to the front, or to the Bar.
+                                let i = mini::window(&desk.windows);
+                                let r = match i {
+                                    Some(i) if desk.in_front(i) => Some(desk.minimize(i)),
+                                    Some(i) => desk.bring_back(i),
+                                    None => None,
+                                };
+                                if let Some(r) = r {
+                                    add(r);
+                                }
+                            }
+                            (_, k) => mini::key(&desk.windows, k),
+                        }
                         desk.buttons = buttons;
                         continue;
                     }

@@ -73,7 +73,7 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 59] = [
+const PREFS: [Pref; 60] = [
     // Step 1379: the awards' one switch (Prefs › User and profiles › Awards).
     p(
         PROFILE,
@@ -127,6 +127,15 @@ const PREFS: [Pref; 59] = [
     ),
     p(SOUND, ("Zvuk sistema", "System sound"), "zvuk", "SETENV SAVE zvuk on|off", "sound zvuk frula", false),
     p(SOUND, ("Profil zvuka", "Sound profile"), "sound", "SOUND STUDIO | SOUND EVERYDAY", "audio studio", false),
+    // Step 1347.
+    p(
+        SOUND,
+        ("Mini plejer na Traci", "Mini player on the Bar"),
+        "barmini",
+        "SOUNDBOX MINI ON|OFF",
+        "mini plejer player bar traka muzika music soundbox gramofon winamp jacina volume",
+        false,
+    ),
     // Step 1471.
     p(
         SOUND,

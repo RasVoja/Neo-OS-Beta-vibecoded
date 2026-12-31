@@ -1041,8 +1041,20 @@ pub const CLOCK_FACE: u64 = 40;
 /// Effects of the looks (round 8, 23 December 2026): a0 1 the Spectrum's
 /// loading stripes and attribute clash for three seconds (`CLASH`, step
 /// 308), 2 the ICE stipple on the desk, a1 1 on or 0 off (step 267); 12
-/// Bright Pane's dark panels, a1 1 on or 0 off (step 1358).
+/// Bright Pane's dark panels, a1 1 on or 0 off (step 1358). The mini
+/// player (step 1347): 22 what plays (`mini_state`, 0 closed), 23 the
+/// name, seven bytes a piece with the piece's number on top, 24 a1 1 on
+/// or 0 off.
 pub const LOOK_FX: u64 = 41;
+
+/// `LOOK_FX` 22: open, playing, and eight bars of 0 to 15.
+pub fn mini_state(playing: bool, bars: &[u8; 8]) -> u64 {
+    let mut v = 1 | (playing as u64) << 1;
+    for (k, b) in bars.iter().enumerate() {
+        v |= ((*b).min(15) as u64) << (8 + 4 * k);
+    }
+    v
+}
 /// One row of your own pointer (step 371): a0 the row (0 to 18), a1 two
 /// bits a cell for its 12 cells (0 clear, 1 the edge, 2 the body); a0 99
 /// brings the drawn arrow back, a0 98 puts your own pointer on.

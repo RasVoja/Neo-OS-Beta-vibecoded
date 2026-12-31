@@ -1105,6 +1105,13 @@ sys.exit(0 if len(hz) > 5 and hz[-1] > 1.5 * hz[0] and hz[0] < 400 else 1)
 PY
 rm -f "$wav"
 fi
+# MINI PLAYER 1347 (round 89): the switch, kept.
+input='soundbox mini\rsoundbox mini off\rsoundbox mini\rsoundbox mini on\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "SOUNDBOX MINI 1347: exit status $status, expected 33"
+expect "^Mini player on the Bar: on. SOUNDBOX MINI ON|OFF"
+expect "^Mini player on the Bar: off. SOUNDBOX MINI ON|OFF"
 # ICON SETS 1437 (round 83): every look has its own set; ICONS SET picks
 # one by hand, LOOK follows the look again.
 input='icons set geos\ricons sets\ricons set look\ricons set nema\rendcli\r'

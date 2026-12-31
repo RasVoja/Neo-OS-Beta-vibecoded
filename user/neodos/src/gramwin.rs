@@ -283,6 +283,72 @@ struct Player {
     waits: bool,
 }
 
+/// The music's own volume (step 1347, `+` and `-`, the wheel over the mini
+/// player), ENVARC:soundboxvolume; other sounds keep theirs.
+static VOLUME: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(100);
+fn volume() -> u32 {
+    VOLUME.load(core::sync::atomic::Ordering::Relaxed)
+}
+fn loud(v: i16) -> i16 {
+    (v as i32 * volume() as i32 / 100) as i16
+}
+
+/// Tells the desk's mini player the track's name.
+fn tell_name(name: &str) {
+    let b = name.as_bytes();
+    for k in 0..b.len().div_ceil(7).clamp(1, 8) {
+        let mut piece = [0u8; 8];
+        let part = &b[(7 * k).min(b.len())..(7 * k + 7).min(b.len())];
+        piece[..part.len()].copy_from_slice(part);
+        piece[7] = k as u8;
+        neo_rt::tell_desk(neo_rt::LOOK_FX, 23, u64::from_le_bytes(piece));
+    }
+}
+
+/// Tells it what plays now: the bars of what is heard.
+fn tell_state(player: &Player) {
+    let mut bars = [0u8; 8];
+    if player.playing {
+        let b = bands(heard_window(player.at()));
+        for (k, v) in bars.iter_mut().enumerate() {
+            *v = (b[2 * k].max(b[2 * k + 1]) * 15 / 100) as u8;
+        }
+    }
+    neo_rt::tell_desk(neo_rt::LOOK_FX, 22, neo_rt::mini_state(player.playing, &bars));
+}
+
+/// SETENV: `barmini on|off`, at start too.
+pub fn apply_env(name: &str, text: &str) {
+    if name.eq_ignore_ascii_case("barmini") {
+        neo_rt::tell_desk(neo_rt::LOOK_FX, 24, !text.trim().eq_ignore_ascii_case("off") as u64);
+    }
+}
+
+/// `SOUNDBOX MINI [ON|OFF]`.
+fn mini(arg: &str) {
+    let off = crate::var_text("barmini").is_some_and(|t| t.trim().eq_ignore_ascii_case("off"));
+    let is = |w: &[&str]| w.iter().any(|w| arg.eq_ignore_ascii_case(w));
+    let on = match () {
+        _ if is(&["on", "da", "uklj"]) => true,
+        _ if is(&["off", "ne", "isklj"]) => false,
+        _ if is(&["toggle", "promeni"]) => off,
+        _ => {
+            println!(
+                "{} {}. SOUNDBOX MINI ON|OFF",
+                tr("Mini plejer na Traci:", "Mini player on the Bar:"),
+                if off { tr("isključen", "off") } else { tr("uključen", "on") }
+            );
+            return;
+        }
+    };
+    crate::looks::keep("barmini", if on { "on" } else { "off" });
+    println!(
+        "{} {}.",
+        tr("Mini plejer na Traci:", "Mini player on the Bar:"),
+        if on { tr("uključen", "on") } else { tr("isključen", "off") }
+    );
+}
+
 impl Player {
     const fn new() -> Player {
         Player {
@@ -397,7 +463,7 @@ impl Player {
             let (used, n) = r.push(&raw[..got], &mut pcm[..]);
             self.off += used.max(fb);
             for (k, v) in pcm[..n].iter().enumerate() {
-                bytes[2 * k..2 * k + 2].copy_from_slice(&v.to_le_bytes());
+                bytes[2 * k..2 * k + 2].copy_from_slice(&loud(*v).to_le_bytes());
             }
             let asked = now_ms();
             let got = neo_rt::hardware(KEYBOARD, 40, &mut bytes[..2 * n]).unwrap_or(0);
@@ -451,7 +517,7 @@ impl Player {
                 continue;
             }
             for (k, v) in pcm[..n].iter().enumerate() {
-                bytes[2 * k..2 * k + 2].copy_from_slice(&v.to_le_bytes());
+                bytes[2 * k..2 * k + 2].copy_from_slice(&loud(*v).to_le_bytes());
             }
             let asked = now_ms();
             let got = neo_rt::hardware(KEYBOARD, 40, &mut bytes[..2 * n]).unwrap_or(0);
@@ -745,7 +811,7 @@ fn buttons(playing: bool) -> [(i32, i32, Pair, u8); 5] {
 
 /// Step 1412: Gramophone's right-click menu, for the place clicked: on
 /// a track of the list it plays that track; the keys each entry types.
-fn menu(playing: bool, tracks: bool) -> ([Entry<'static>; 9], [&'static [u8]; 9]) {
+fn menu(playing: bool, tracks: bool) -> ([Entry<'static>; 11], [&'static [u8]; 11]) {
     let t = |sr: &'static str, en: &'static str| -> &'static str {
         if crate::dos_lang() >= 2 {
             sr
@@ -761,12 +827,14 @@ fn menu(playing: bool, tracks: bool) -> ([Entry<'static>; 9], [&'static [u8]; 9]
             Entry::new(t("Prethodna", "Previous"), "P").when(tracks),
             Entry::new(t("Stop", "Stop"), "S").then_line(),
             Entry::new(t("5 sekundi napred", "5 seconds forward"), t("Desno", "Right")).when(playing),
+            Entry::new(t("Sledeća koža", "The next skin"), "K"),
+            Entry::new(t("Mini plejer na Traci (uklj/isklj)", "Mini player on the Bar (on/off)"), "M").then_line(),
             Entry::new(t("Tasteri", "The keys"), "F1"),
             Entry::new(t("Priručnik", "The manual"), "F2").then_line(),
             // Step 762: Prefs › Sound.
             Entry::new(t("Podešavanja ovog programa", "Settings of this program"), "Win+,"),
         ],
-        [b"\r", b" ", b"n", b"p", b"s", b"\x1b[C", b"\x1bOP", b"\x1bOQ", b"\0\x01"],
+        [b"\r", b" ", b"n", b"p", b"s", b"\x1b[C", b"k", b"m", b"\x1bOP", b"\x1bOQ", b"\0\x01"],
     )
 }
 
@@ -1069,7 +1137,7 @@ fn draw_pick(c: &Canvas, s: &Skin, p: &Picker) {
 const PICK_ROWS: usize = 18;
 
 fn draw_help(c: &Canvas, s: &Skin) {
-    let lines: [Pair; 10] = [
+    let lines: [Pair; 11] = [
         ("Hi Fi Sound Box: pomoć (F1)", "Hi Fi Sound Box: help (F1)"),
         ("Gore, dole biraju pesmu; Enter je pušta.", "Up, down choose a track; Enter plays it."),
         ("Razmak: pauza i dalje.", "Space: pause and go on."),
@@ -1083,6 +1151,10 @@ fn draw_help(c: &Canvas, s: &Skin) {
         (
             "O: druga fascikla (birač). V: disk, spektar ili talas.",
             "O: another folder (the chooser). V: disc, spectrum or wave.",
+        ),
+        (
+            "+ i -: jačina muzike. K: druga koža. M: mini plejer na Traci.",
+            "+ and -: the music's volume. K: another skin. M: the mini player on the Bar.",
         ),
         ("Priručnik: F2 ili PRIRUCNIK SOUNDBOX.", "The manual: F2 or MANUAL SOUNDBOX."),
         ("Bilo koji taster zatvara ovo.", "Any key closes this."),
@@ -1107,12 +1179,15 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
         crate::looks::gramophone(arg);
         return;
     }
+    if first.eq_ignore_ascii_case("mini") {
+        return mini(arg.split_whitespace().nth(1).unwrap_or(""));
+    }
     if first.eq_ignore_ascii_case("help") || first == "?" {
         println!(
             "{}",
             tr(
-                "SOUNDBOX [<fascikla>]: Hi Fi Sound Box u prozoru, režim Disk (DH0:Music/ kad nema fascikle). SOUNDBOX SKIN <ime>. F1 i F2 u prozoru.",
-                "SOUNDBOX [<folder>]: Hi Fi Sound Box in a window, Disc mode (DH0:Music/ when no folder is given). SOUNDBOX SKIN <name>. F1 and F2 in the window."
+                "SOUNDBOX [<fascikla>]: Hi Fi Sound Box u prozoru, režim Disk (DH0:Music/ kad nema fascikle). SOUNDBOX SKIN <ime>. SOUNDBOX MINI ON|OFF: mini plejer na Traci. F1 i F2 u prozoru.",
+                "SOUNDBOX [<folder>]: Hi Fi Sound Box in a window, Disc mode (DH0:Music/ when no folder is given). SOUNDBOX SKIN <name>. SOUNDBOX MINI ON|OFF: the mini player on the Bar. F1 and F2 in the window."
             )
         );
         return;
@@ -1150,7 +1225,10 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
         n,
         tr("pesama", "tracks").as_str()
     );
-    let s = skin();
+    let skin_now = core::cell::Cell::new(skin());
+    let kept_volume = crate::var_text("soundboxvolume").and_then(|v| v.trim().parse::<u32>().ok()).unwrap_or(100);
+    VOLUME.store(kept_volume.min(100), core::sync::atomic::Ordering::Relaxed);
+    let mut named: Option<usize> = Some(usize::MAX);
     let same = kf.eq_ignore_ascii_case(folder.as_str());
     let mut chosen =
         if same { ki.and_then(|k| k.parse::<usize>().ok()).unwrap_or(0).min(n.saturating_sub(1)) } else { 0 };
@@ -1204,6 +1282,7 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
             vis: ui.0,
             pick: ui.1,
         };
+        let s = skin_now.get();
         draw(&win.canvas, &v, s);
         let m = manual.map(|top| {
             crate::manview::draw(&win.canvas, W, H, &CHAPTER, top, (s.back, s.panel, s.accent, s.ink, s.muted))
@@ -1216,8 +1295,8 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
     // A folder chosen in the chooser: the window opens again on it.
     let mut reopen: Option<Txt> = None;
     show(chosen, playing_index, &player, turn, note.as_str(), help, manual, (vis, None));
+    tell_state(&player);
     let mut ctx = crate::ctxrun::Ctx::new();
-    let colors = Colors { page: s.panel, ink: s.ink, muted: s.muted, accent: s.accent, line: s.muted };
     'run: loop {
         let mut redraw = false;
         while let Some(e) = ctx.next(&win) {
@@ -1436,6 +1515,41 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
                     player.base = 0;
                     playing_index = None;
                 }
+                // Step 1347: the volume, the skin, the mini player.
+                (_, k @ (b'+' | b'=' | b'-')) => {
+                    let v = if k == b'-' { volume().saturating_sub(5) } else { (volume() + 5).min(100) };
+                    VOLUME.store(v, core::sync::atomic::Ordering::Relaxed);
+                    note = Txt::new();
+                    let _ = core::fmt::Write::write_fmt(
+                        &mut note,
+                        format_args!("{} {} %", tr("Jačina muzike:", "Music volume:").as_str(), v),
+                    );
+                }
+                (_, b'k' | b'K') => {
+                    let (word, name) = crate::looks::next_skin();
+                    crate::looks::keep("gramskin", word);
+                    skin_now.set(skin());
+                    note = Txt::new();
+                    note.push(tr("Koža:", "Skin:").as_str());
+                    note.push(" ");
+                    note.push(tr(name.0, name.1).as_str());
+                }
+                (_, b'm' | b'M') => {
+                    let off = crate::var_text("barmini").is_some_and(|t| t.trim().eq_ignore_ascii_case("off"));
+                    crate::looks::keep("barmini", if off { "on" } else { "off" });
+                    note = Txt::new();
+                    note.push(
+                        if off {
+                            tr("Mini plejer je na Traci.", "The mini player is on the Bar.")
+                        } else {
+                            tr(
+                                "Mini plejer je sklonjen sa Trake (M ga vraća).",
+                                "The mini player left the Bar (M brings it back).",
+                            )
+                        }
+                        .as_str(),
+                    );
+                }
                 (_, b'o' | b'O') => pick = Some(Picker::open(shell, folder.as_str())),
                 (_, b'v' | b'V') => {
                     vis = (vis + 1) % 3;
@@ -1504,12 +1618,26 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
             redraw = true;
         }
         if redraw {
+            if named != playing_index.or(Some(chosen)) {
+                named = playing_index.or(Some(chosen));
+                if let Some(t) = playing_index.and_then(|i| tracks.get(i)).filter(|_| player.playing) {
+                    // The next track started by itself: the line says so too.
+                    note = Txt::new();
+                    note.push(tr("Svira:", "Playing:").as_str());
+                    note.push(" ");
+                    note.push(t.name());
+                }
+                tell_name(tracks.get(named.unwrap_or(0)).map_or("", |t| t.name()));
+            }
+            tell_state(&player);
             if let Some(m) =
                 show(chosen, playing_index, &player, turn, note.as_str(), help, manual, (vis, pick.as_ref()))
             {
                 manual = Some(m);
             }
             if ctx.at.is_some() {
+                let s = skin_now.get();
+                let colors = Colors { page: s.panel, ink: s.ink, muted: s.muted, accent: s.accent, line: s.muted };
                 ctx.draw(&win, &menu(player.playing, n > 0).0, &colors);
                 let _ = win.drawn();
             }
@@ -1527,6 +1655,11 @@ pub fn gramophone(shell: &mut Shell, arg: &str) {
     let idx = playing_index.unwrap_or(chosen);
     player.stop();
     let _ = win.close();
+    neo_rt::tell_desk(neo_rt::LOOK_FX, 22, 0);
+    if volume() != kept_volume {
+        let mut d = [0u8; 20];
+        crate::looks::keep("soundboxvolume", crate::bridges::num(volume() as u64, &mut d));
+    }
     let mut line = Txt::new();
     match reopen.as_ref() {
         Some(to) => {
@@ -1564,7 +1697,7 @@ fn parent(at: &str) -> Txt {
 
 // --------------------------------------------------------------- manual, lesson
 
-const MANUAL: [Pair; 11] = [
+const MANUAL: [Pair; 12] = [
     ("Hi Fi Sound Box pušta muziku; režim Disk je CD plejer na stolu: disk koji se vrti, spisak pesama, dugmad.", "Hi Fi Sound Box plays music; Disc mode is the CD player on the desk: a spinning disc, the list of tracks, buttons."),
     ("Otvaranje: Neo meni › Programi › Hi Fi Sound Box, ili SOUNDBOX [<fascikla>]. Bez fascikle uzima DH0:Music/ ili fasciklu gde si stao.", "Opening: Neo menu › Programs › Hi Fi Sound Box, or SOUNDBOX [<folder>]. Without a folder it takes DH0:Music/ or the folder where you stopped."),
     ("Pesme su WAV i MP3 fajlovi fascikle, po imenu; levo je displej Hi-Fi linije (u izgledu Korenje gramofon sa pločom), desno spisak sa dužinama.", "The tracks are the folder's WAV and MP3 files, by name; on the left the Hi-Fi line's display (in the Roots look the turntable), on the right the list with lengths."),
@@ -1575,6 +1708,7 @@ const MANUAL: [Pair; 11] = [
     ("Miš: klik na pesmu je bira; dugmad dole rade isto što i tasteri.", "The mouse: a click on a track chooses it; the buttons below do what the keys do."),
     ("Esc pamti fasciklu, pesmu i sekund; sledeći put Enter nastavlja odatle (knjige, duži miksevi).", "Esc keeps the folder, the track and the second; next time Enter goes on from there (books, long mixes)."),
     ("Koža: SOUNDBOX SKIN HIFI, WOOD (gramofon), PLATINUM, CDTV, CD32 ili 3DO; LOOK prati izgled.", "The skin: SOUNDBOX SKIN HIFI, WOOD (turntable), PLATINUM, CDTV, CD32 or 3DO; LOOK follows the look."),
+    ("Mini plejer na Traci: dok je Hi Fi Sound Box otvoren, i kad je prozor na Traci. Prethodna, pauza, sledeća, stubići zvuka i ime pesme; točkić menja jačinu muzike, klik na ime otvara prozor, desni klik menja kožu. SOUNDBOX MINI ON|OFF, M u prozoru, Podešavanja › Meniji.", "The mini player on the Bar: while Hi Fi Sound Box is open, also with its window on the Bar. Previous, pause, next, the sound as bars and the track's name; the wheel sets the music's volume, a click on the name opens the window, a right click changes the skin. SOUNDBOX MINI ON|OFF, M in the window, Prefs › Menus."),
     ("Ispod: WAV bilo koje brzine i 8 do 32 bita i MP3 (MPEG-1 i 2, Layer III, CBR i VBR) mešaju se u 24 kHz za zvučnu kartu (neo-wave.library, MP3 dekoder nanomp3, port minimp3-a); FLAC, Ogg i CD kasnije.", "Underneath: WAV of any rate and 8 to 32 bits and MP3 (MPEG-1 and 2, Layer III, CBR and VBR) are mixed to 24 kHz for the sound card (neo-wave.library, the MP3 decoder nanomp3, a port of minimp3); FLAC, Ogg and the CD later."),
 ];
 

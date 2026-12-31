@@ -605,6 +605,22 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fn. The mini player on the Bar (31 December 2026, round 89)
+
+About 5 minutes, with a few MP3 or WAV files in `DH0:Music/` (or `SAMPLES MAKE`, then `SOUNDBOX SAMPLES:`).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Neo menu › Programs › Hi Fi Sound Box, Enter on a track | beside the Quick panel's button: previous, pause, next, small moving bars and the track's name; a long name glides |
+| 2 | Click pause, play, next, previous on the Bar | the music does it at once |
+| 3 | Click the name | the window goes to the Bar, the music plays on; again: the window is back |
+| 4 | Turn the wheel over the mini player | the music gets louder and softer (*Music volume* in the window); other sounds stay as they were |
+| 5 | Right click on it | the next skin of the window |
+| 6 | Prefs › Menus › *Mini player on the Bar* off, then on (or M in the window) | it goes away, the window's own button is back; then it returns |
+| 7 | Esc in the window | the mini player goes away |
+
+Same as a list: 1) it shows; 2) the buttons; 3) the name; 4) the wheel; 5) the skin; 6) off and on; 7) closed.
+
 ## 4fm. A quiet bed of sound, and the state as sound (31 December 2026, round 88)
 
 About 8 minutes, with the speakers on (line out). Everything here is off until you turn it on.

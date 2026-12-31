@@ -1,5 +1,6 @@
 # What is new in this release (step 765): one line each, Serbian|English, newest first.
 # Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Mini plejer na Traci dok svira Hi Fi Sound Box: prethodna, pauza, sledeća, stubići zvuka i ime pesme; točkić menja jačinu muzike|A mini player on the Bar while Hi Fi Sound Box is open: previous, pause, next, the sound as bars and the track's name; the wheel sets the music's volume
 Ambijentalni zvuk (AMBIJENT): tiha kiša, more, kafe, kafana noću ili radio dok radiš; kopiranje i pun disk kao zvuk|Ambient sound (AMBIENT): quiet rain, the sea, a café, a kafana at night or a radio while you work; copying and a full disk as sound
 Uređivač zvučnog fonta (ZVUCNIFONT UREDI): svoj zvuk za svaki trenutak; prozori se čuju, Arena 22 i Neo BASIC koriste iste zvuke, klikovi na klizačima, izgovoreni trenuci|The sound font editor (SOUNDFONT EDIT): your own sound for every moment; windows are heard, Arena 22 and Neo BASIC use the same sounds, clicks on sliders, spoken moments
 Ikone: 60 u osnovnom setu, devet izgleda crta neke na svoj način, grupa ili jedna ikona iz drugog seta (ICONS MIX, ICONS TAKE), veće ikone na stolu, THEME RESET|Icons: 60 in the base set, nine looks draw some their own way, a group or one icon from another set (ICONS MIX, ICONS TAKE), bigger desk icons, THEME RESET
