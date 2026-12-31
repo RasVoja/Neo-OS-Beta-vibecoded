@@ -3487,8 +3487,8 @@ PY
     dd if="$sticks/two.img" of="$sticks/p1.img" bs=512 skip=2048 count=131072 status=none
     fsck.fat -n "$sticks/p1.img" >"$sticks/fsck.txt" 2>&1 || { cat "$sticks/fsck.txt"; fail "FAT32 written by Neo does not pass fsck.fat"; }
     mtype -i "$sticks/p1.img" ::/novi-fajl-sa-dugim-imenom.txt | grep -q "zdravo sa Nea" || fail "FAT32: the long name file is not there for Linux"
-    # BOOT: keeps Neo DOS packed (bin/neodos.z: a length, then raw deflate).
-    tar xf "$bootfs" -O bin/neodos.z | python3 -c 'import sys, zlib; sys.stdout.buffer.write(zlib.decompress(sys.stdin.buffer.read()[4:], -15))' >"$sticks/ref.elf"
+    # BOOT: keeps Neo DOS packed (bin/neodos.z: a length, then raw LZMA).
+    tar xf "$bootfs" -O bin/neodos.z | python3 -c 'import sys, lzma; sys.stdout.buffer.write(lzma.decompress(sys.stdin.buffer.read()[4:], lzma.FORMAT_RAW, filters=[{"id": lzma.FILTER_LZMA1, "dict_size": 1 << 23}]))' >"$sticks/ref.elf"
     mtype -i "$sticks/p1.img" ::/programi/neodos.elf >"$sticks/got.elf"
     cmp -s "$sticks/got.elf" "$sticks/ref.elf" || fail "FAT32: neodos.elf differs from the original"
     fsck.exfat -n "$sticks/ex.img" >"$sticks/fsck.txt" 2>&1 || { cat "$sticks/fsck.txt"; fail "exFAT written by Neo does not pass fsck.exfat"; }
