@@ -149,6 +149,7 @@ mod offline;
 mod pointer;
 mod prefs;
 mod printing;
+mod production;
 mod progdata;
 mod progdocs;
 mod puma;
@@ -2349,6 +2350,8 @@ const COMMANDS: &[&str] = &[
     "gamesound",
     "ambient",
     "radio",
+    "production",
+    "produkcija",
     "zvukigre",
     "night",
     "nocno",
@@ -7273,6 +7276,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("crt") {
         // Round 44 (E33): Neo DOS as a Galaksija screen.
         eyefx::crt(arg);
+    } else if is("production") || is("produkcija") {
+        // PRODUCTION [<file>|NEW|DEMO|SET|EXPORT|IMPORT] (steps 885, 886, 888).
+        production::command(shell, arg);
     } else if is("radio") {
         // RADIO [LIST|FIND|GENRE|PLAY|ADD] (step 1346).
         radio::command(shell, arg);
@@ -9343,6 +9349,14 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
         }
         return;
     }
+    if prog.eq_ignore_ascii_case("production") || prog.eq_ignore_ascii_case("produkcija") {
+        if learn {
+            production::learn();
+        } else {
+            production::manual();
+        }
+        return;
+    }
     if prog.eq_ignore_ascii_case("soundfont") || prog.eq_ignore_ascii_case("zvucnifont") {
         if learn {
             soundedit::learn();
@@ -9364,13 +9378,13 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
             "{}",
             if learn {
                 tr(
-                    "UCI <program>: lekcija. Imaju je: PERO, SOBA, FILM, SOUNDBOX, ZVUCNIFONT.",
-                    "LEARN <program>: a lesson. Have one: QUILL, ROOM, FILM, SOUNDBOX, SOUNDFONT.",
+                    "UCI <program>: lekcija. Imaju je: PERO, SOBA, FILM, SOUNDBOX, PRODUKCIJA, ZVUCNIFONT.",
+                    "LEARN <program>: a lesson. Have one: QUILL, ROOM, FILM, SOUNDBOX, PRODUCTION, SOUNDFONT.",
                 )
             } else {
                 tr(
-                    "PRIRUCNIK <program>: poglavlje. Imaju ga: PERO, SOBA, FILM, SOUNDBOX, ZVUCNIFONT.",
-                    "MANUAL <program>: the chapter. Have one: QUILL, ROOM, FILM, SOUNDBOX, SOUNDFONT.",
+                    "PRIRUCNIK <program>: poglavlje. Imaju ga: PERO, SOBA, FILM, SOUNDBOX, PRODUKCIJA, ZVUCNIFONT.",
+                    "MANUAL <program>: the chapter. Have one: QUILL, ROOM, FILM, SOUNDBOX, PRODUCTION, SOUNDFONT.",
                 )
             }
         );

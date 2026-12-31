@@ -605,6 +605,28 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fp. Produkcija: pravi svoju muziku (31. decembar 2026, runda 91)
+
+Oko 15 minuta. Do sada je probano u virtuelnoj mašini; po sluhu i na pravom računaru još ne.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Neo meni › Programi › Hi Fi Sound Box › *Napravi muziku*, zatvori sa Esc, pa `PRODUKCIJA DEMO` | prvo prazna pesma, pa prozor sa gotovim čočekom u 9/8; slika, molim |
+| 2 | Razmak | bubnjevi idu u krug bez rupa, narandžasti stub pokazuje korak |
+| 3 | Dok svira, klikni prazan kvadratić u redu *Zvono*, pa opet | čuje se posle oko pola sekunde, pa nestane |
+| 4 | Tab dvaput (melodija), klikni jednu notu, pa polje iznad | nota nestane, nova se čuje; siva polja su van lestvice |
+| 5 | Taster 2, Razmak | cela pesma; linija prelazi preko taktova, akordi postaju jači |
+| 6 | Taster 3, povuci klizače klikom, Q i W | jačina, mesto, odjek i ton se menjaju; prozor je mono pa se *Mesto* čuje samo u WAV-u |
+| 7 | T, Shift+T, M, K, L, G, pa U nekoliko puta | tempo, takt, ton, lestvica i sving se menjaju; U vraća unazad |
+| 8 | I na basu, pa na melodiji | sledeći zvuk se odmah čuje; napiši koji zvuči loše |
+| 9 | E | *Gotovo: 6 fajlova*; `SOUNDBOX` pušta `cocek.wav`, stereo; zapiši koliko je trajao izvoz |
+| 10 | Kopiraj `cocek.mid` na stik i otvori ga u Windows-u | isti čoček, u drugim zvucima |
+| 11 | Neki MIDI fajl sa stika: O, Enter | piše koliko nota je uzeto; svira prepoznatljivo |
+| 12 | Promeni nešto i zatvori sa Esc bez S, pa `PRODUKCIJA` | tu si gde si stao, sa izmenom i zvezdicom |
+| 13 | F1, F2, desni klik, *Lekcije* › Produkcija | pomoć, priručnik, meni i lekcija na srpskom |
+
+Isto kao lista: 1) otvori; 2) pusti; 3) menjaj dok svira; 4) melodija; 5) pesma; 6) mikser; 7) tempo i takt; 8) zvuci; 9) izvoz; 10) MIDI u Windows-u; 11) uvoz; 12) nastavi; 13) pomoć.
+
 ## 4fo. Radio u Hi Fi Sound Box-u (31. decembar 2026, runda 90)
 
 Oko 10 minuta, sa uključenim LAN kablom (`NET` pokazuje adresu). Spisak dolazi sa radio-browser.info; Neo mu šalje samo zemlju ili reč koju tražiš. Do sada je probano samo sa probnom stanicom u virtuelnoj mašini, pa su prave stanice ovde prvi put.

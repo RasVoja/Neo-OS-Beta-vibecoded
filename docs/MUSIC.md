@@ -178,6 +178,8 @@ Next to FL Studio, Production was strong in retro and smart parts (tracker, Amig
 | Audio editor | Wave (867) | Edison |
 | Price and openness | free, GPL, no cloud | paid, closed |
 
+**Coded, first part (round 91, 31 December 2026):** Production is Neo's own program with its own sound (`neo-studio.library`), not LMMS; four tracks, patterns, a song of up to 64 bars, automation of loudness, a mixer, WAV, tracks and MIDI out, MIDI in. Plug-ins and audio clips wait for the Linux box. The manual: [manual/PRODUCTION.md](manual/PRODUCTION.md).
+
 ## M12: Hi-Fi line, MP3, visualisers and the folder chooser (added 30 December 2026)
 
 **The new name** (the owner on the card, 30 December 2026: *"Hi Fi Sound Box + Sonic Catcher"*): the music program is now **Hi Fi Sound Box** (`SOUNDBOX`; `GRAMOPHONE` stays as an old name), and its recording part, multitrack recording and the microphone (889, 1475), will be **Sonic Catcher**. Wave (Talas) stays the editing mode. Older parts of this file still say Gramophone.

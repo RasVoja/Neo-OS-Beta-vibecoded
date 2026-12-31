@@ -4413,6 +4413,22 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 91 of 31 December 2026: Production, make your own music (885, 886, 888, first parts)
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| The notes (885) | Programs › Hi Fi Sound Box › *Make music*: squares for the drums, a piano roll for the rest; it plays while you change it | patterns A to P, copy, length and loudness by keys; 4/4, 2/4, 3/4, 7/8, 9/8, 11/8 with their groups, 8 scales from major to hijaz, swing |
+| The song (885) | a pattern in a bar with a click, up to 64 bars; the bar's loudness as a line | automation points, `PRODUCTION SET <file> melody points 0=20 4=100` |
+| The mixer (886) | volume, place, echo, tone, mute, solo for each track | the same in the file: `bass volume=70 pan=-20 echo=30 tone=60 mute` |
+| In and out (888) | E: WAV, each track on its own and MIDI beside the song; O opens MIDI too | `PRODUCTION NEW, SHOW, SET, EXPORT WAV\|STEMS\|MIDI\|ALL, IMPORT`; the song is text (`.neosong`); Neo BASIC passes `PRODUCTION` |
+
+- New crate `neo-studio` (`neo-studio.library`, 14 host tests): the song, the sound (32 voices, eight sounds, a filter and an echo per track), the text file, MIDI type 1 out, type 0 and 1 in. 3 000 damaged MIDI files do it no harm.
+- Nothing is lost: undo of 12 steps, unsaved work waits in `DH0:Music/unsaved.neosong`, an imported tune never takes an existing song's name.
+- The window plays in mono (the sound card call takes one channel at a time); the WAV is stereo, 24 kHz, in parts of 40 seconds since a file on DH0: holds 4 MB. In QEMU without acceleration 5.2 s of music were made in 1.0 s.
+- F1, F2, right click, a lesson (`LEARN PRODUCTION`, Help › Lessons), docs/manual/PRODUCTION(.sr).md, REAL-PC-TEST 4fp.
+- **Not tested: by ear, a real PC, MIDI files from other programs.** Not yet: audio clips, groups and plug-ins, DAWproject, MOD import, recording (889).
+- About 200 h (885 120, 886 45, 888 35; 1.25 person-months), counted since the plan's row 6 pulled these steps forward from 1.1. Running total about 285.6 person-months, 5.34 % of 5 350.
+
 ## Round 90 of 31 December 2026: internet radio, Serbian stations first (1346)
 
 | Part | End user | Power user |

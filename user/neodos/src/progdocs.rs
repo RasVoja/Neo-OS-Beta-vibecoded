@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 15] = [
+pub const PAGES: [Page; 16] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -309,6 +309,27 @@ pub const PAGES: [Page; 15] = [
         keys_help: (
             "Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik, O fascikla, V vizuelizator, R radio; SOUNDBOX SKIN; PRIRUCNIK SOUNDBOX, UCI SOUNDBOX.",
             "Up, down, Enter, Space, N, P, S, left, right (5 s), the mouse; F1 help, F2 manual, O folder, V visualiser, R radio; SOUNDBOX SKIN; MANUAL SOUNDBOX, LEARN SOUNDBOX.",
+        ),
+    },
+    Page {
+        keys: &["production", "produkcija"],
+        name: ("Produkcija", "Production"),
+        what: (
+            "Pravi muziku: četiri trake sa paternima, pesma do 64 takta i mikser; izvozi WAV, trake i MIDI.",
+            "Makes music: four tracks of patterns, a song of up to 64 bars and a mixer; exports WAV, tracks and MIDI.",
+        ),
+        based: (
+            "Neo kod (Rust), neo-studio.library; ugledano na FL Studio (1997), LMMS (2004) i Amiga trekere (1987).",
+            "Neo's own code (Rust), neo-studio.library; modelled on FL Studio (1997), LMMS (2004) and Amiga trackers (1987).",
+        ),
+        first: [
+            ("PRODUKCIJA DEMO otvara gotov čoček u 9/8.", "PRODUCTION DEMO opens a ready čoček in 9/8."),
+            ("Razmak pušta, klik stavlja ili skida notu, Tab menja traku.", "Space plays, a click puts or takes a note, Tab changes the track."),
+            ("1 note, 2 pesma, 3 mikser; S čuva, E izvozi.", "1 the notes, 2 the song, 3 the mixer; S saves, E exports."),
+        ],
+        keys_help: (
+            "1 2 3, Razmak, Tab, strelice, Enter, , . + -, N B D X, I T M K L G, V, Q W, U, O S E, miš; F1 pomoć, F2 priručnik; PRODUKCIJA NEW, SET, EXPORT, IMPORT; UCI PRODUKCIJA.",
+            "1 2 3, Space, Tab, arrows, Enter, , . + -, N B D X, I T M K L G, V, Q W, U, O S E, the mouse; F1 help, F2 manual; PRODUCTION NEW, SET, EXPORT, IMPORT; LEARN PRODUCTION.",
         ),
     },
     Page {

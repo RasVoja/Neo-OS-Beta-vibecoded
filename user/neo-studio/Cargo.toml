@@ -1,0 +1,9 @@
+[package]
+name = "neo-studio"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-studio.library (steps 885, 886, 888): a song of patterns and bars with scales and the metres of the kolo, its sounds, mixer and automation, and its text and MIDI files"
+
+[lib]
+bench = false
