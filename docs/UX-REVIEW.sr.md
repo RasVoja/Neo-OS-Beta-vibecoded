@@ -1,6 +1,6 @@
 # Neo UX danas: šta sam video i predlozi (nacrt)
 
-[English](UX-REVIEW.md) · **Srpski** · 31. decembar 2026. · **NACRT, nije u ROADMAP-u**: ništa odavde ne ulazi u ROADMAP-1.0 dok vlasnik ne odluči.
+[English](UX-REVIEW.md) · **Srpski** · 31. decembar 2026. · **USVOJENO** (vlasnik: „Upiši sve i popravi greške“, 31. decembar 2026): koraci 1700 do 1713 su u ROADMAP-1.0; greške B1 do B8 se popravljaju u kodu.
 
 Vlasnik je tražio *„predloge za poboljšanje izgleda i funkcionalnosti trenutnog Neo UX-a“*. Ova strana pregleda ono što radi **danas** (ne ono što je u planu), navodi greške nađene usput i predlaže korake 1700 do 1713. Svaki korak ima red za krajnjeg korisnika, red za prilagođavanje i srpski ugao (pravila projekta od 23. decembra i 30. novembra 2026).
 

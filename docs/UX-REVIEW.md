@@ -1,6 +1,6 @@
 # Neo UX today: what I saw, and proposals (draft)
 
-**English** · [Srpski](UX-REVIEW.sr.md) · 31 December 2026 · **DRAFT, not in the ROADMAP**: nothing here is written into ROADMAP-1.0 until the owner decides.
+**English** · [Srpski](UX-REVIEW.sr.md) · 31 December 2026 · **ADOPTED** (the owner: "Write all in and fix the bugs", 31 December 2026): steps 1700 to 1713 are in ROADMAP-1.0; bugs B1 to B8 are fixed in code.
 
 The owner asked for *"proposals to improve the look and the functionality of today's Neo UX"*. This page reviews what runs **today** (not what is planned), lists the bugs found on the way, and proposes steps 1700 to 1713. Each step has an end-user line, a customisation line and a Serbian angle (the project's rules of 23 December 2026 and 30 November 2026).
 

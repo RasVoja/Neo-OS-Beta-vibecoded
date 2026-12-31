@@ -2461,6 +2461,63 @@ The owner (31 December 2026): *"Think about how to enable better integration of 
 
 **Sums (estimate):** 1.0 grows by **12 pm** (1530, 1531, 1533, 1534, 1536 to 1538, 1540, 1541, 1545), 1.1 by **14 pm** (1532, 1535, 1539, 1542 to 1544, 1546 to 1550) and 1.2 by **1.5 pm** (1551); together **27.5 pm**. 1.3 does not change. **Order:** 1530 and 1531 first (they need only what is coded), then 1533, 1534, 1536, 1537, the rest of 1.0 with the CD drive (310) and Sonic Weapon (332). Next free step: **1552** (1511 to 1518 are the news reader; 1552 to 1559 are kept free for this topic; 1560 to 1578 are held by the import proposal).
 
+## Neo UX today: fixes and a clearer desk (steps 1700 to 1713, 31 December 2026)
+
+The owner asked for proposals to improve the look and functionality of today's Neo UX and, after the review in QEMU, chose *"Write all in and fix the bugs"* (31 December 2026). The review, the screenshots and bugs B1 to B8 (fixed without a new step, BUGFIX rule) are in [UX-REVIEW.md](UX-REVIEW.md). Decisions D1-D5 as recommended: one language on screen with balloons (S·E stays as an option), Neo DOS does not open at first start for the normal profile, the Neo menu on the Bar becomes a start menu with search, 1705, 1707, 1709 and 1700 go first. Numbers 1692 to 1699 stay free.
+
+| Step | What | DOS / GUI / BASIC | Inspired by (source, platform, year) | Version | About | State |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1700 | **One language on screen, the other on demand**: the default shows only the language picked at first start (SR Latin, SR Cyrillic or EN); resting the pointer on a word for 0.8 s, or holding Alt, shows the other language in a small balloon; *both at once* (S·E) stays as the *Learning a language* mode and for testers | `LANG SR\|SRCYR\|EN\|BOTH`, `LANG HINT ON\|OFF` / the language button, Prefs › Language / `LANG$` | Balloon Help (Apple, System 7, 1991); Locale prefs (Commodore, AmigaOS 2.1, 1992) | 1.0 | 1 pm | planned |
+| 1701 | **Every program and Neo DOS speak the chosen language**: Quill (title *Pero*, toolbar, status line), the `PREFS` list, Neo DOS messages and errors, every menu; a CI check lists any `neo-ui.library` label with no translation (next to the plain words check of 1227) | `LANG` / every window / — | locale.library catalogs (Commodore, AmigaOS 2.1, 1992); GNU gettext (GNU, Unix, 1995) | 1.0 | 2 pm | planned |
+| 1702 | **One Neo menu**: the Neo menu on the Bar and the pull-down Neo menu hold the same rows; the Bar's one opens with the search field on top (921), then pinned and recent programs with icons (1233), then the system rows; *Effects* moves to View and the Quick panel | `MENU` / Neo menu / `MENU$` | Apple menu (Apple, Mac OS, 1984); Start menu (Microsoft, Windows 95, 1995) | 1.0 | 1.5 pm | planned |
+| 1703 | **Programs by name and icon**: the Programs menu shows one row per program with its icon and *name · job* (1489); variants (letter from a template, open…) go into the program's own File menu; technical words (CSV, eSCL, PCL XL, GAMESOUND) only under *Expert*; *Testing* only when `TESTER ON` | `MENU SET EXPERT`, `TESTER ON\|OFF` / Programs menu / — | Apple Menu Items folder (Apple, System 7, 1991); Deskbar (Be Inc., BeOS, 1998) | 1.0 | 1 pm | planned |
+| 1704 | **Menu rows say their state plainly**: switches with a check mark, choices with a dot, the current value written as *Look: Neo Silver › Change…*, never a bare next value; an icon on the left of every row from the theme's icon set (1436) | — / every menu / — | Mac OS check-mark menus (Apple, 1984); MagicMenu (Martin Korndörfer, Amiga, 1993) | 1.0 | 0.75 pm | planned |
+| 1705 | **Programs from menus run on their own**: a menu, icon or search result starts the program as its own task (as `RUN` does), so Neo DOS stays free; nothing about Neo DOS is said to the user; the menu bar's name follows the front window (B2) | `RUN <program>` / menus, icons / `RUN` | AmigaDOS `RUN` (Commodore, AmigaOS 1.0, 1985) | 1.0 | 1.5 pm | planned |
+| 1706 | **Smart window placement**: a new window opens where it covers the least (free space first, then a small cascade); tiles (Clock, Calculator, Meter) have their own layer and are not covered unless a window is maximised; each program's last place and size are remembered | `WINDOW PLACE SMART\|CASCADE\|CENTRE` / Prefs › Windows / `WINDOW` | Smart placement (KDE, KWin, 1999); Snapshot (Commodore, Workbench 1.0, 1985) | 1.0 | 1 pm | planned |
+| 1707 | **Readable Neo DOS**: an 8 px inner margin, lines broken between words, colour for headings, errors and commands, sizes as *12,6 KB* (`DIR BYTES` for bytes), long output stops at a full window with *-- More (Space) --*, keys typed during output wait in a queue (B5) | `DIR`, `SETENV SAVE more on\|off` / Neo DOS window / `PRINT` | `MORE` (Microsoft, MS-DOS 2.0, 1983); KingCON (David Larsson, Amiga, 1994) | 1.0 | 1.5 pm | planned |
+| 1708 | **Neo DOS for newcomers**: words from MS-DOS, cmd and Linux are understood and explained once (`CLS` → *in Neo this is CLEAR*; `DEL`, `RM`, `MD`, `TYPE`, `CAT`, `CD..`); suggestions rank common commands first (B6); the *What now?* hint shows once per session, then only on request | `ALIAS`, `WHATNOW ON\|OFF` / Prefs › Neo DOS / — | 4DOS aliases (JP Software, MS-DOS, 1989); command-not-found (Canonical, Ubuntu, 2008) | 1.0 | 0.75 pm | planned |
+| 1709 | **Prefs with a search field and Accessibility on top**: a search field at the top of the Prefs window (the GUI face of `PREFS FIND`), a tenth tile *Accessibility* in the first row (the same panel as `ACCESS`), a *Recently changed* row with undo (1202), a visible scroll bar when a page is longer than the window | `PREFS FIND`, `ACCESS` / Prefs / `PREFS$` | System Settings search (KDE, KDE 4, 2008); Prefs drawer (Commodore, Workbench 2.0, 1990) | 1.0 | 1 pm | planned |
+| 1710 | **Every Prefs row: its real value, a preview and Default**: a row shows the value in use even if never set (B7), a small *↺ Default* per row and per page, resting on a choice previews it (1229 for every row) | `PREFS`, `PREFS RESET <name>` / Prefs / `PREFS RESET` | `about:config` reset (Mozilla, Firefox, 2004); GNOME Tweaks reset (GNOME, 2011) | 1.0 | 0.75 pm | planned |
+| 1711 | **Balloons everywhere and the date on the Bar**: every Bar part and toolbar button gets a balloon after 0.6 s with name, shortcut and state: the three lights, *US* (keyboard, click to change), Quill's buttons; the clock shows the date on hover and opens Calendar on click; same mechanism as 1452 in `neo-ui.library` | `CLOCK DATE ON\|OFF` / the Bar, toolbars / — | Balloon Help (Apple, System 7, 1991); tooltips (Microsoft, Windows 95, 1995) | 1.0 | 1 pm | planned |
+| 1712 | **Dijana knows when to be quiet and where to stand**: her bubble never covers the text cursor, a status line or the last lines of the front window (it moves to the free side), fades after 5 s unless the pointer is on it, speaks about what the user can do, not about internals; *Do not repeat* per tip | `DIJANA QUIET`, `DIJANA TIPS ON\|OFF` / Prefs › Help / — | Office Assistant (Microsoft, Office 97, 1997, as the lesson of what not to do); Dogz (PF.Magic, Windows, 1995) | 1.0 | 0.5 pm | planned |
+| 1713 | **The keyboard reaches every part**: F10 or a single Alt opens the menu bar, arrows walk it, an underlined letter jumps to a row; the Win key opens the Neo menu with the cursor in search; Tab walks Prefs rows with the focus ring (151) | `KEYS` / menus, Prefs / — | menu access keys (Microsoft, Windows 3.0, 1990); Amiga right-Amiga shortcuts (Commodore, 1985) | 1.0 | 1 pm | planned |
+| (1200) | **Addition to 1200, calm first start**: only Dijana's welcome and the tour at first start; Neo DOS and Calculator do not open (Neo DOS opens by itself only for the Pro and tester profiles); the tour is centred and nothing covers it | `TOUR` / first start / — | (as 1200) | 1.0 | +0.5 pm | planned |
+
+**What the person notices, and what they can change:**
+
+| Step | End user gets | Customisation |
+| --- | --- | --- |
+| 1700 | half the words on screen, menus that fit | per-user language, balloon delay, S·E mode for learning |
+| 1701 | one language in every window | per-program language (Expert) |
+| 1702 | one menu to learn; recent things one click away | pins, how many recent rows, search on or off |
+| 1703 | programs found by name, no jargon | Expert shows the technical rows; hide any group (`MENU HIDE`) |
+| 1704 | sees at once what is on and what will change | icons on or off, compact rows |
+| 1705 | Neo DOS never "freezes" because of a program | keep the old way: `SETENV SAVE menurun dos` |
+| 1706 | new windows do not hide the others or the tiles | Smart, Cascade or Centre; remember place on or off |
+| 1707 | Neo DOS readable like a page | margin, colours, *More* on or off, bytes or KB |
+| 1708 | old habits work from day one | own aliases (`ALIAS`), hints off |
+| 1709 | finds a setting by typing; Accessibility in plain sight | tile order, hide tiles (Expert) |
+| 1710 | never afraid to try a setting | preview on or off |
+| 1711 | every button explains itself | balloon delay, balloons off, date format |
+| 1712 | Dijana helps without getting in the way | tips off, quiet hours, other resident |
+| 1713 | the whole desk without a mouse | own shortcuts in Prefs › Keys |
+| (1200) | a calm first minute | profile decides what opens at start |
+
+**Serbian angle:**
+
+| Step | Serbian / Yugoslav angle |
+| --- | --- |
+| 1700 | SR Latin, SR Cyrillic and English as equals; the S·E mode helps children of the diaspora learn Serbian and visitors learn the words |
+| 1701 | *Pero*, *Tablica*, *Rokovnik* everywhere; the CI check also catches a Latin word left in a Cyrillic menu |
+| 1703 | job words in plain Serbian (*Pero · pisanje*, *Gramofon · muzika*), no anglicisms (the language rule of 11 December) |
+| 1707 | sizes with a decimal comma (*12,6 KB*), dates *31. 12. 2026.* |
+| 1708 | Serbian command names (`OČISTI`, `SPISAK`) as aliases next to `CLS` and `DIR`, the way Galaksija users typed BASIC words |
+| 1711 | the date as *sreda, 31. decembar 2026.*, Calendar with state and Orthodox holidays (Julian dates) |
+| 1712 | Dijana's lines in a natural Serbian tone, not translated English |
+| 1713 | underlined letters chosen per language (SR *D*atoteka, EN *F*ile) and correct on the Serbian Cyrillic keyboard |
+
+**1.0 grows by 15.75 pm** (1700-1713 = 15.25, the addition to 1200 = 0.5). The size table under *How big are 1.1 and 1.2 next to 1.0* does not include them yet. Next free step: **1714** (1692-1699 free).
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.
