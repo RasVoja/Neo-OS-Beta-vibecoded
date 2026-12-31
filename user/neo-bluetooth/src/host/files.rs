@@ -372,10 +372,11 @@ impl Host {
 
     pub(super) fn files_tick(&mut self, air: &mut dyn Air) {
         let now = self.now;
+        // An answer too waits when the adapter's queue is full.
+        self.files_send(air);
         let Some(f) = self.files.as_mut() else { return };
         let past = now.saturating_sub(f.since);
         match f.way {
-            Way::Put => self.files_send(air),
             Way::Ask if past > 60 * S => {
                 self.files_answer(false, air);
             }
@@ -551,7 +552,8 @@ impl Host {
                 let flow = *p.get(1)? == 0xF0;
                 (f.credits, f.given) = if flow { (*p.get(7)? as u16, CREDITS) } else { (u16::MAX / 2, CREDITS) };
                 let b = n.to_le_bytes();
-                let answer = [p[0], if flow { 0xE0 } else { 0 }, p[2], 0, b[0], b[1], 0, if flow { CREDITS } else { 0 }];
+                let answer =
+                    [p[0], if flow { 0xE0 } else { 0 }, p[2], 0, b[0], b[1], 0, if flow { CREDITS } else { 0 }];
                 self.mux(i, 0x81, &answer, air);
             }
             0x81 => {

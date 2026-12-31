@@ -51,6 +51,7 @@ use neo_rt::{Error, Handle};
 
 mod anim;
 mod awards;
+mod bluebar;
 mod caretaker;
 mod effects;
 mod lang;
@@ -7538,6 +7539,7 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     }
     // The mini player (step 1347), then the Quick panel's button (991).
     mini::draw(s, windows);
+    bluebar::draw(s);
     quick_button(s);
     // The language button (step 615): the desk's language in three letters
     // (in the menu bar when it is on).
@@ -12734,6 +12736,24 @@ fn neo_main() -> i64 {
                         desk.buttons = buttons;
                         continue;
                     }
+                    // Step 628: Bluetooth's button, its window.
+                    let blue = bluebar::at()
+                        .is_some_and(|(x, y, w, h)| (x..x + w).contains(&p.0) && (y..y + h).contains(&p.1));
+                    if clicked && blue {
+                        let open = desk
+                            .windows
+                            .iter()
+                            .position(|w| w.is_some_and(|w| w.content.is_some() && w.title.starts_with(b"Bluetoot")));
+                        let r = match open {
+                            Some(i) => desk.bring_back(i),
+                            None => run_dos(&mut desk, &["bluetooth"]),
+                        };
+                        if let Some(r) = r {
+                            add(r);
+                        }
+                        desk.buttons = buttons;
+                        continue;
+                    }
                     // The mini player (step 1347): its buttons, the Sound
                     // Box behind the rest, a right click for its next skin.
                     let right = buttons & !desk.buttons & 2 != 0;
@@ -14501,7 +14521,16 @@ fn neo_main() -> i64 {
             let mut beat = *b"beat\0   ";
             let n = neo_rt::hardware(FOCUS, neo_rt::HW_HANGS, &mut beat).unwrap_or(0).min(beat.len());
             // Its answer: whether a camera looks (step 741).
-            let on = beat[..n].starts_with(b"camera");
+            let on = beat[..n].starts_with(b"c");
+            // Step 628: Bluetooth on the Bar, and a file that waits for a yes.
+            let was = bluebar::asked();
+            if bluebar::heard(beat[..n].get(1).map_or(0, |c| c.saturating_sub(b'0') as u64)) {
+                add(bar_area_at());
+                if bluebar::asked() && !was {
+                    dog.say("Stiže fajl: klikni BT na Traci.", "A file is coming: click BT on the Bar.");
+                    add(union(dog_at(), bubble_at()));
+                }
+            }
             if CAMERA_ON.swap(on, Ordering::Relaxed) != on {
                 add(bar_area_at());
                 // Said once a start; the dot is there each time.

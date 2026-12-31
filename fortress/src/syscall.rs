@@ -804,7 +804,12 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
             let on = crate::usbvideo::on();
             #[cfg(not(target_arch = "x86_64"))]
             let on = false;
-            Some(alloc::string::String::from(if on { "camera" } else { "" }))
+            // And the Bar shows Bluetooth (step 628).
+            #[cfg(target_arch = "x86_64")]
+            let blue = crate::usbblue::for_the_bar();
+            #[cfg(not(target_arch = "x86_64"))]
+            let blue = 0;
+            Some(alloc::format!("{}{}", if on { 'c' } else { '-' }, blue))
         }
         59 => Some(crate::watchdog::text()),
         // TUNE (steps 1477, 1480, 1481).

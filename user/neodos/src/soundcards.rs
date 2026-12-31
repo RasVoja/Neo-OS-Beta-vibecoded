@@ -508,6 +508,19 @@ pub fn on_headphones() -> bool {
     sound_out_hw("", &mut buf).lines().any(|l| l == "chosen bluetooth")
 }
 
+/// The Bluetooth window's switch: from the headphones to the card, or to
+/// them (step 628).
+pub fn other_way() -> crate::Txt {
+    let mut buf = [0u8; 1024];
+    let to = if on_headphones() { "auto" } else { "bluetooth" };
+    let text = sound_out_hw(to, &mut buf);
+    if text.lines().any(|l| l == "chosen bluetooth") {
+        tr("Zvuk ide na Bluetooth slušalice.", "The sound goes to the Bluetooth headphones.")
+    } else {
+        tr("Zvuk ide na karticu računara.", "The sound goes to the PC's own card.")
+    }
+}
+
 /// The word for each of the switch's places, the owner's three (step 1389).
 fn out_word(arg: &str) -> Option<&'static str> {
     let a = arg.trim();

@@ -7377,8 +7377,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         // CLIPS [n | PIN | UNPIN | CLEAR] (step 218): the clipboard's history.
         clip::clips(arg);
     } else if is("bluetooth") || is("plavizub") {
-        // BLUETOOTH [LIST | SCAN | PAIR …] (step 627).
+        // BLUETOOTH [LIST | SCAN | PAIR | SEND …] (steps 627, 628).
         bluetooth::command(shell, arg);
+        run_queued(shell, hist, depth);
     } else if is("wifi") || is("wi-fi") {
         // WIFI [LIST | AIRPLANE ON|OFF] (step 626): the Wi-Fi box in words.
         wifi::command(arg);

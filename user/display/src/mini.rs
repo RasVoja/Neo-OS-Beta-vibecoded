@@ -53,7 +53,11 @@ pub fn at() -> Option<Rect> {
         return None;
     }
     let w = 3 * BTN + BARS * 4 + 8 + if wide() { LETTERS as i32 * 8 + 8 } else { 0 };
-    let (qx, qy, ..) = quick_box_at();
+    let (mut qx, qy, ..) = quick_box_at();
+    // Bluetooth stands between (step 628).
+    if let Some(b) = bluebar::at() {
+        qx = b.0;
+    }
     Some((qx - 8 - w, qy, w, 24))
 }
 

@@ -21,8 +21,9 @@ const TRB_NORMAL: u32 = 1;
 const IOC: u32 = 1 << 5;
 const ISP: u32 = 1 << 2;
 const COMPLETION_SHORT: u32 = 13;
-/// Packets kept for the program; a slow one loses the oldest.
-const WAITING: usize = 128;
+/// Packets kept for the program; a slow one loses the oldest. A telephone
+/// may send a file in packets of 27 bytes, 150 of them at a time.
+const WAITING: usize = 1024;
 
 /// The endpoints of the adapter's first interface, while the descriptors
 /// are read: (address, packet size, interval).
@@ -344,6 +345,24 @@ pub fn work(c: &mut Controller) {
     }
 }
 
+/// For the Bar: 0 no adapter, 1 off, 2 on, 3 something is connected, 4 a
+/// file waits for the person's yes.
+pub fn for_the_bar() -> u8 {
+    if ADAPTER.lock().is_none() {
+        return 0;
+    }
+    let s = STATE.lock();
+    if s.lines().any(|l| l.starts_with("file in ") && l.contains(" ask ")) {
+        4
+    } else if s.contains(" paired on ") {
+        3
+    } else if s.starts_with("adapter off") {
+        1
+    } else {
+        2
+    }
+}
+
 /// Sends a command or data; the program waits until it is on its way.
 fn send(data: bool, bytes: &[u8]) -> bool {
     if bytes.is_empty() || bytes.len() > PAGE_SIZE as usize {
@@ -463,7 +482,7 @@ pub fn call(b: &mut [u8], radio: bool) -> usize {
             if ADAPTER.lock().is_none() {
                 return 0;
             }
-            let end = rest.iter().take(64).position(|&c| c == 0).unwrap_or(rest.len().min(64));
+            let end = rest.iter().take(300).position(|&c| c == 0).unwrap_or(rest.len().min(300));
             tell(b'a', &rest[..end]);
             // Five seconds without a question: it has stopped.
             if DESK.load(Ordering::Acquire) && silent() {

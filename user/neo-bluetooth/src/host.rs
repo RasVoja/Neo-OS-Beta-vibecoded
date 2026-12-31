@@ -34,12 +34,12 @@ pub trait Air {
     fn save(&mut self);
     /// Headphones are ready to play at `rate` frames a second, or gone (0).
     fn headphones(&mut self, _rate: u32) {}
-    /// Whether some sound waits to be played.
+    /// Files (step 628): one that comes begins, with its length (0 when
+    /// they do not say); false when there is no room.
     fn file_new(&mut self, _name: &str, _size: u32) -> bool {
         false
     }
-    /// Files (step 628): above, one that comes begins, with its length (0
-    /// when they do not say); false when there is no room. Its next bytes.
+    /// Its next bytes.
     fn file_write(&mut self, _d: &[u8]) -> bool {
         false
     }
@@ -56,6 +56,7 @@ pub trait Air {
     fn file_part(&mut self, _at: u32, _out: &mut [u8]) -> usize {
         0
     }
+    /// Whether some sound waits to be played.
     fn waits(&mut self) -> bool {
         false
     }

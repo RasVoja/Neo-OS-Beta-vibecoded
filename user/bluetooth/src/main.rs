@@ -4,7 +4,8 @@
 //! (`usbblue.rs`), and keys and movement of the devices that are paired.
 //! Handle 1 is DH0:, where the paired devices are kept with their keys
 //! (`bluetooth/paired.txt`) and an adapter's firmware may lie
-//! (`devs/firmware/`); handle 2 is BOOT:. It has nothing else: no screen,
+//! (`devs/firmware/`), and where files that come are put
+//! (`Documents/Received/`); handle 2 is BOOT:. It has nothing else: no screen,
 //! no network, no other files' handles.
 //!
 //! `BLUETOOTH` in Neo DOS (and its window, and the Quick panel) sends it
@@ -33,7 +34,30 @@ static mut TEXT: [u8; 24 * 1024] = [0; 24 * 1024];
 struct Radio {
     save: bool,
     x: u64,
+    coming: Option<Coming>,
+    /// One of ours on its way, and its path.
+    going: Option<Handle>,
+    path: [u8; 200],
+    path_n: usize,
 }
+
+/// A file on its way in: its path and its bytes, one after the other, in
+/// memory of its own until it is whole.
+struct Coming {
+    share: Handle,
+    b: &'static mut [u8],
+    path: usize,
+    n: usize,
+}
+
+/// Where files that come are kept.
+const RECEIVED: &str = "Documents/Received/";
+/// Files to send that were not on DH0: wait here; they go when sent.
+const OUTGOING: &str = "bluetooth/out/";
+/// The longest file DH0: takes, with its path.
+const LONGEST: usize = 16 * 1024 * 1024 - 8192;
+/// When they do not say how long the file is.
+const UNKNOWN: usize = 4 * 1024 * 1024;
 
 fn call(b: &mut [u8]) -> usize {
     neo_rt::hardware(RADIO, HW_BLUETOOTH, b).unwrap_or(0)
@@ -129,6 +153,81 @@ impl Air for Radio {
         self.save = true;
     }
 
+    fn file_new(&mut self, name: &str, size: u32) -> bool {
+        self.file_end(false);
+        let size = if size == 0 { UNKNOWN } else { size as usize };
+        if size > LONGEST {
+            return false;
+        }
+        // A name that is there gets a number: `a.jpg`, `a-2.jpg`.
+        let (stem, end) = name.rfind('.').filter(|&k| k > 0).map_or((name, ""), |k| name.split_at(k));
+        let mut b = [0u8; 200];
+        let mut path = Text { b: &mut b, n: 0 };
+        for k in 1..1000 {
+            path.n = 0;
+            let _ = match k {
+                1 => write!(path, "{}{}", RECEIVED, name),
+                _ => write!(path, "{}{}-{}{}", RECEIVED, stem, k, end),
+            };
+            match core::str::from_utf8(&path.b[..path.n]).map(|p| neo_rt::open(DISK, p)) {
+                Ok(Ok(h)) => {
+                    let _ = neo_rt::close(h);
+                }
+                _ => break,
+            }
+        }
+        let path = &path.b[..path.n];
+        let all = path.len() + size;
+        let Ok(share) = neo_rt::share(all.div_ceil(4096) as u64) else { return false };
+        let Ok(at) = neo_rt::map_device(share) else {
+            let _ = neo_rt::close(share);
+            return false;
+        };
+        // Safe: ours alone, until `file_end` gives it back.
+        let b = unsafe { core::slice::from_raw_parts_mut(at, all) };
+        b[..path.len()].copy_from_slice(path);
+        self.coming = Some(Coming { share, b, path: path.len(), n: path.len() });
+        true
+    }
+
+    fn file_write(&mut self, d: &[u8]) -> bool {
+        let Some(c) = self.coming.as_mut() else { return false };
+        let Some(to) = c.b.get_mut(c.n..c.n + d.len()) else { return false };
+        to.copy_from_slice(d);
+        c.n += d.len();
+        true
+    }
+
+    fn file_end(&mut self, whole: bool) -> bool {
+        if let Some(h) = self.going.take() {
+            let _ = neo_rt::close(h);
+            if let Ok(p) = core::str::from_utf8(&self.path[..self.path_n]) {
+                if p.starts_with(OUTGOING) {
+                    let _ = neo_rt::remove(DISK, p);
+                }
+            }
+        }
+        let Some(c) = self.coming.take() else { return false };
+        let kept = whole && neo_rt::put(DISK, &c.b[..c.n], c.path).is_ok();
+        let _ = neo_rt::unmap(c.b.as_ptr());
+        let _ = neo_rt::close(c.share);
+        kept
+    }
+
+    fn file_open(&mut self, path: &str) -> Option<u32> {
+        self.file_end(false);
+        let to = self.path.get_mut(..path.len())?;
+        to.copy_from_slice(path.as_bytes());
+        self.path_n = path.len();
+        let h = neo_rt::open(DISK, path).ok()?;
+        self.going = Some(h);
+        neo_rt::file_size(h).ok().and_then(|n| u32::try_from(n).ok())
+    }
+
+    fn file_part(&mut self, at: u32, out: &mut [u8]) -> usize {
+        self.going.map_or(0, |h| neo_rt::read(h, out, at as u64).unwrap_or(0))
+    }
+
     fn headphones(&mut self, rate: u32) {
         let r = (rate as u16).to_le_bytes();
         call(&mut [b'h', r[0], r[1]]);
@@ -218,7 +317,7 @@ fn neo_main() -> i64 {
             &mut *core::ptr::addr_of_mut!(TEXT),
         )
     };
-    let mut air = Radio { save: false, x: fine_clock() };
+    let mut air = Radio { save: false, x: fine_clock(), coming: None, going: None, path: [0; 200], path_n: 0 };
     if let Ok(h) = neo_rt::open(DISK, PAIRED) {
         let n = neo_rt::read(h, text, 0).unwrap_or(0);
         let _ = neo_rt::close(h);
@@ -231,7 +330,7 @@ fn neo_main() -> i64 {
     loop {
         // The next packet, or a fifth of a second; while headphones play,
         // their next frames are due every tick.
-        b[..3].copy_from_slice(&[b'r', if host.playing() { 1 } else { 20 }, 0]);
+        b[..3].copy_from_slice(&[b'r', if host.playing() || host.sending() { 1 } else { 20 }, 0]);
         let n = call(&mut b);
         let now = neo_rt::stats().map_or(0, |s| s.ticks * 1000 / s.hz.max(1));
         let was = loader.state;
