@@ -630,6 +630,25 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gk. Arena 22: walls, the colonnade, barrels and wrecks (31 December 2026, round 111)
+
+About 15 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `ARENA22`, shoot one place of the back wall | cracks, then a hole you see through, then the part falls; you can drive through the gap |
+| 2 | Shoot a pillar by the river | it creaks and shakes, then falls, and the roof with it; under it you are pushed aside, not hurt |
+| 3 | Drive over the heap, then hide behind it | you go up and down; low shots stop at it |
+| 4 | Look up at the towers behind the back wall and shoot | single windows go dark, glass falls |
+| 5 | Drive near a barrel, step back, shoot it | the ring shows how far it reaches; droids inside fall, another barrel in the ring burns too |
+| 6 | Round 3: fell an *Ironclad* | its wreck smokes, stops shots, and you can push it |
+| 7 | Break the river's wall, throw a droid there (the wave, a barrel) | it falls into the Sava with a splash |
+| 8 | Turn fast at full speed | the robot slides a little; Prefs › Devices › *fast turns slide* off: it does not |
+| 9 | Win the round | the next one starts with everything mended; *mended between rounds* off: it stays broken |
+| 10 | Prefs › Devices › *Arena 22: what breaks* | *Only the objects*: walls and pillars stay whole |
+
+Please write whether the game stays smooth when much falls at once, and whether the sliding helps or annoys.
+
 ## 4gj. Arena 22: four new droids and three new weapons (31 December 2026, round 110)
 
 About 15 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**

@@ -29,6 +29,13 @@ pub struct Options {
     pub swap: bool,
     pub right: u8,
     pub order: u8,
+    /// What breaks (step 1641): 0 only the objects, 1 pillars and windows
+    /// too, 2 walls too; mended between the rounds.
+    pub breaks: u8,
+    pub repair: bool,
+    /// Step 1642, with the full physics: wrecks stay, fast turns slide.
+    pub wrecks: bool,
+    pub slide: bool,
 }
 
 /// The words, English and Serbian; the first of each is what is written.
@@ -47,12 +54,19 @@ const RIGHT: [&[&str]; 5] = [
     &["right:rockets", "desni:rakete"],
     &["right:beam", "desni:zrak"],
 ];
+const BREAKS: [&[&str]; 3] =
+    [&["nowalls", "bezrusenja"], &["somefalls", "delimicno", "delimično"], &["allfalls", "svepada"]];
+const REPAIR: [&[&str]; 2] = [&["leave", "ostavi"], &["mend", "popravi"]];
+const WRECKS: [&[&str]; 2] = [&["nowrecks", "bezolupina"], &["wrecks", "olupine"]];
+const SLIDE: [&[&str]; 2] = [&["grip", "drzi", "drži"], &["slide", "klizi"]];
 const PHYSICS: [&[&str]; 2] = [&["simple", "prosta"], &["full", "puna"]];
 
 fn which(list: &[&[&str]], w: &str) -> Option<u8> {
     list.iter().position(|names| names.iter().any(|n| n.eq_ignore_ascii_case(w))).map(|k| k as u8)
 }
 
+/// What a variable of Neo DOS holds.
+const LONGEST: usize = 64;
 /// Somebody has to come.
 const EVERYONE: u8 = (1 << FOES) - 1;
 
@@ -69,6 +83,10 @@ impl Options {
         swap: true,
         right: 1,
         order: 0,
+        breaks: 2,
+        repair: true,
+        wrecks: true,
+        slide: true,
     };
 
     /// Takes one word; false when it is none of them.
@@ -93,6 +111,14 @@ impl Options {
             self.order = k;
         } else if let Some(k) = which(&RIGHT, w) {
             self.right = k;
+        } else if let Some(k) = which(&BREAKS, w) {
+            self.breaks = k;
+        } else if let Some(k) = which(&REPAIR, w) {
+            self.repair = k == 1;
+        } else if let Some(k) = which(&WRECKS, w) {
+            self.wrecks = k == 1;
+        } else if let Some(k) = which(&SLIDE, w) {
+            self.slide = k == 1;
         } else if let Some(who) = w.strip_prefix("droids:") {
             self.stay = 0;
             for f in Foe::ALL {
@@ -101,6 +127,9 @@ impl Options {
             if self.stay == EVERYONE {
                 self.stay = 0;
             }
+        } else if let Some(n) = w.strip_prefix('x').filter(|n| n.len() == 12) {
+            let Ok(n) = u64::from_str_radix(n, 16) else { return false };
+            *self = Options::from_number(n);
         } else {
             return false;
         }
@@ -115,8 +144,23 @@ impl Options {
         o
     }
 
-    /// The words, a space between them, for the file.
+    /// The words, a space between them, for the file. A variable of Neo
+    /// DOS holds 64 letters: when they are more, one word says it all, `x`
+    /// and the number of `number()`.
     pub fn line(&self, put: &mut dyn FnMut(&str)) {
+        let mut long = 0;
+        self.words(&mut |w| long += w.len());
+        if long <= LONGEST {
+            return self.words(put);
+        }
+        put("x");
+        let n = self.number();
+        for k in (0..12).rev() {
+            put(char::from_digit((n >> (k * 4)) as u32 & 15, 16).unwrap_or('0').encode_utf8(&mut [0; 4]));
+        }
+    }
+
+    fn words(&self, put: &mut dyn FnMut(&str)) {
         for (k, w) in [
             CONTROLS[self.controls as usize % 3][0],
             SPEEDS[self.speed as usize % 3][0],
@@ -140,6 +184,10 @@ impl Options {
             (self.swap != n.swap, SWAP[self.swap as usize][0]),
             (self.order != n.order, ORDER[self.order as usize % 2][0]),
             (self.right != n.right, RIGHT[self.right as usize % 5][0]),
+            (self.breaks != n.breaks, BREAKS[self.breaks as usize % 3][0]),
+            (self.repair != n.repair, REPAIR[self.repair as usize][0]),
+            (self.wrecks != n.wrecks, WRECKS[self.wrecks as usize][0]),
+            (self.slide != n.slide, SLIDE[self.slide as usize][0]),
         ] {
             if own {
                 put(" ");
@@ -168,6 +216,32 @@ impl Options {
         true
     }
 
+    /// Back from `number()`.
+    fn from_number(n: u64) -> Options {
+        let part = |at: u32, bits: u32, most: u8| ((n >> at) as u8 & ((1u16 << bits) - 1) as u8).min(most);
+        let mut o = Options {
+            controls: part(0, 4, 2),
+            speed: part(4, 4, 2),
+            invert: part(8, 1, 1) == 1,
+            full: part(12, 1, 1) == 1,
+            offer: part(16, 4, 2),
+            amount: part(20, 4, 2),
+            stay: part(24, 8, 255) & EVERYONE,
+            by: part(32, 2, 2),
+            swap: part(34, 1, 1) == 1,
+            order: part(35, 1, 1),
+            right: part(36, 4, 4),
+            breaks: part(40, 4, 2),
+            repair: part(44, 1, 1) == 1,
+            wrecks: part(45, 1, 1) == 1,
+            slide: part(46, 1, 1) == 1,
+        };
+        if o.stay == EVERYONE {
+            o.stay = 0;
+        }
+        o
+    }
+
     /// As one number, for the desk's Prefs.
     pub fn number(&self) -> u64 {
         self.controls as u64
@@ -181,6 +255,10 @@ impl Options {
             | (self.swap as u64) << 34
             | (self.order as u64) << 35
             | (self.right as u64) << 36
+            | (self.breaks as u64) << 40
+            | (self.repair as u64) << 44
+            | (self.wrecks as u64) << 45
+            | (self.slide as u64) << 46
     }
 
     pub fn controls_name(&self) -> Pair {
@@ -207,6 +285,10 @@ impl Options {
         g.arms.swap = self.swap;
         g.arms.order = self.order;
         g.arms.right = self.right as usize;
+        g.breaks = self.breaks;
+        g.repair = self.repair;
+        g.wrecks = self.wrecks;
+        g.slide = self.slide;
     }
 
     pub fn by_name(&self) -> Pair {
@@ -218,6 +300,13 @@ impl Options {
     }
     pub fn amount_name(&self) -> Pair {
         [("malo", "few"), ("obično", "usual"), ("mnogo", "many")][self.amount as usize % 3]
+    }
+    pub fn breaks_name(&self) -> Pair {
+        [
+            ("samo predmeti", "only the objects"),
+            ("i stubovi i prozori", "pillars and windows too"),
+            ("sve, i zidovi", "everything, walls too"),
+        ][self.breaks as usize % 3]
     }
     pub fn physics_name(&self) -> Pair {
         if self.full {
@@ -255,9 +344,16 @@ mod tests {
         assert!(!o.word("tank"));
         assert_eq!(Options::parse(&line(&o)), o);
         assert_eq!(Options::parse("nonsense keys"), Options { controls: 2, ..Options::NEW });
-        assert!(line(&o).ends_with("all many wheel keep right:beam droids:bw"), "{}", line(&o));
-        assert_eq!(o.number(), 0x41_7622_0122);
-        assert_eq!(Options::NEW.number(), 0x14_0010_1010);
+        // Too long for the words: one word, the same after it.
+        assert_eq!(Options::from_number(o.number()), o);
+        let far = Options { breaks: 1, repair: false, wrecks: false, slide: false, ..o };
+        assert_eq!(line(&far), "x014176220122");
+        assert_eq!(Options::parse(&line(&far)), far);
+        assert!(!o.word("x12") && !o.word("xzzzzzzzzzzzz"));
+        let short = Options { amount: 0, by: 1, right: 4, ..Options::NEW };
+        assert_eq!(line(&short), "both normal straight full one few wheel right:beam");
+        assert_eq!(o.number(), 0x7241_7622_0122);
+        assert_eq!(Options::NEW.number(), 0x7214_0010_1010);
         // Somebody has to come.
         assert!(o.let_come(Foe::Bumblebee, false) && !o.let_come(Foe::Wasp, false) && o.comes(Foe::Wasp));
         assert_eq!(Options::parse("droids:").stay, 0);
