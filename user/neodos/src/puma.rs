@@ -126,6 +126,7 @@ pub fn quick(arg: &str) {
         "  {:<17} {}",
         tr("Izlaz zvuka", "Sound output").as_str(),
         match var("soundout") {
+            _ if crate::soundcards::on_headphones() => tr("Bluetooth slušalice", "Bluetooth headphones"),
             w if w.eq_ignore_ascii_case("hdmi") => tr("HDMI (monitor)", "HDMI (the monitor)"),
             w if w.eq_ignore_ascii_case("line") => tr("zvučnici (pozadi)", "speakers (back)"),
             w if w.eq_ignore_ascii_case("front") => tr("slušalice (napred)", "headphones (front)"),

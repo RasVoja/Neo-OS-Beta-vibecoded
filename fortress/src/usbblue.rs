@@ -128,10 +128,16 @@ pub fn desk_starts() {
     }
 }
 
+/// Whether the program has not asked for anything for five seconds.
+pub fn silent() -> bool {
+    now().saturating_sub(READ_AT.load(Ordering::Relaxed)) > 500
+}
+
 fn start_program() {
     use crate::process::{Cap, Volume};
     let Some(file) = crate::bootfs::image().and_then(|f| f.find("bin/bluetooth")) else { return };
     crate::irq::claim(crate::irq::BLUETOOTH);
+    crate::usbaudio::headphones(0);
     READ_AT.store(now().max(1), Ordering::Relaxed);
     let disk = if crate::virtio_blk::sectors().is_some() { Volume::Disk } else { Volume::Absent };
     let caps = alloc::vec![Cap::Radio, Cap::Dir(disk), Cap::Dir(Volume::Boot)];
@@ -280,6 +286,7 @@ pub fn forget(ctl: usize, slots: &[u32]) {
         }
         drop(g);
         QUEUE.lock().clear();
+        crate::usbaudio::headphones(0);
         tell(b'g', &[]);
     }
 }
@@ -373,7 +380,8 @@ fn send(data: bool, bytes: &[u8]) -> bool {
 /// The program with the radio: `r <ticks>` the next message, `c` and `d`
 /// send a command or data, `b <0|1>` the loader's way of sending events,
 /// `s` its state as text, `k <code> <down>` a key, `m <x> <y> <buttons>
-/// <wheel>` movement. Everybody else: `l` the state, `q` words for the
+/// <wheel>` movement, `u <usage>` a player's button, `h <rate>` headphones came or went, `w` whether sound
+/// waits for them, `p <frames>` the next frames of it. Everybody else: `l` the state, `q` words for the
 /// program.
 pub fn call(b: &mut [u8], radio: bool) -> usize {
     let Some((&what, rest)) = b.split_first() else { return 0 };
@@ -416,11 +424,26 @@ pub fn call(b: &mut [u8], radio: bool) -> usize {
             crate::keys::event(code, down);
             1
         }
+        // A player's button on headphones or a keyboard: the desk's.
+        (b'u', true) => {
+            crate::input::desk_message(crate::input::MEDIA, word(0) as u64);
+            1
+        }
         (b'm', true) => {
             let (x, y, wheel) = (word(0) as i16 as i64, word(2) as i16 as i64, word(6) as i16 as i64);
             crate::pointer::moved(x, y, (word(4) & 0x1F) as u64);
             crate::pointer::wheel(wheel);
             1
+        }
+        // Step 628: headphones play at this rate; 0, they are gone.
+        (b'h', true) => {
+            crate::usbaudio::headphones(word(0) as u32);
+            1
+        }
+        (b'w', true) => crate::usbaudio::ear_waits() as usize,
+        (b'p', true) => {
+            let n = (4 * word(0) as usize).min(b.len()).min(4096);
+            crate::usbaudio::ear_pull(&mut b[..n])
         }
         (b'l', false) => {
             let here = ADAPTER.lock().is_some();
@@ -443,8 +466,7 @@ pub fn call(b: &mut [u8], radio: bool) -> usize {
             let end = rest.iter().take(64).position(|&c| c == 0).unwrap_or(rest.len().min(64));
             tell(b'a', &rest[..end]);
             // Five seconds without a question: it has stopped.
-            let read = READ_AT.load(Ordering::Relaxed);
-            if DESK.load(Ordering::Acquire) && now().saturating_sub(read) > 500 {
+            if DESK.load(Ordering::Acquire) && silent() {
                 start_program();
             }
             1

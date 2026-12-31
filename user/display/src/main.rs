@@ -7066,7 +7066,7 @@ fn menu_is_open() -> bool {
         || GOODBYE.load(Ordering::Relaxed) != 0
 }
 static QUICK_OPEN: AtomicBool = AtomicBool::new(false);
-const QUICK_ITEMS: [((&str, &str), &str); 17] = [
+const QUICK_ITEMS: [((&str, &str), &str); 18] = [
     // Step 1500: large text and strong contrast in every program.
     (("Krupno, kontrastno", "Large and clear"), "easier toggle"),
     // Step 1508.
@@ -7090,6 +7090,8 @@ const QUICK_ITEMS: [((&str, &str), &str); 17] = [
     (("Zvuk: HDMI", "Sound: HDMI"), "sound out hdmi"),
     (("Zvuk: zvučnici", "Sound: speakers"), "sound out line"),
     (("Zvuk: slušalice", "Sound: headphones"), "sound out front"),
+    // Step 628: and to the wireless ones.
+    (("Zvuk: Bluetooth", "Sound: Bluetooth"), "sound out bluetooth"),
 ];
 fn quick_box_at() -> Rect {
     (desk_w() - 362, desk_h() - 32, 30, 24)
@@ -12412,6 +12414,10 @@ fn neo_main() -> i64 {
                     if DOS_X_CLICKED.load(Ordering::Relaxed) {
                         add(union(dog_at(), bubble_at()));
                     }
+                }
+                // Step 628: pause, next and previous on headphones.
+                neo_rt::DESK_KEY if m.a0 == 0x10 => {
+                    mini::button(&desk.windows, crate::front(&desk.windows), m.a1);
                 }
                 neo_rt::DESK_KEY if m.a0 == 0x1C => {
                     let own = front_self_help(&desk);

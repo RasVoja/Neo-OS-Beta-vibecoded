@@ -1519,7 +1519,7 @@ pub fn play(tune: Tune) -> String {
         let said = crate::usbaudio::play(&pcm, CLIP_RATE as u32, SIDE.load(Ordering::Relaxed));
         PLAYING.store(false, Ordering::Release);
         return if said.starts_with("Played") {
-            alloc::format!("{} (USB sound)\n", tune.said().trim_end())
+            alloc::format!("{} ({})\n", tune.said().trim_end(), crate::usbaudio::way())
         } else {
             said
         };
@@ -1821,7 +1821,13 @@ pub fn ambient(line: &str) -> String {
         let usb = crate::usbaudio::ready();
         #[cfg(not(target_arch = "x86_64"))]
         let usb = false;
-        if usb {
+        #[cfg(target_arch = "x86_64")]
+        let blue = crate::usbaudio::on_headphones();
+        #[cfg(not(target_arch = "x86_64"))]
+        let blue = false;
+        if blue {
+            "Bluetooth headphones, under the music"
+        } else if usb {
             "USB sound, under the music"
         } else if SOUND.lock().is_some() || PLAYING.load(Ordering::Relaxed) {
             "sound chip, while nothing else plays"

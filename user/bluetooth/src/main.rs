@@ -114,13 +114,40 @@ impl Air for Radio {
                 let (x, y, b, w) = (two(x), two(y), buttons.to_le_bytes(), two(wheel));
                 call(&mut [b'm', x[0], x[1], y[0], y[1], b[0], b[1], w[0], w[1]]);
             }
-            // The volume keys and game pads: see docs/BLUETOOTH.md.
-            Input::Media { .. } | Input::Pad { .. } => {}
+            Input::Media { usage, down } => {
+                if down {
+                    let c = usage.to_le_bytes();
+                    call(&mut [b'u', c[0], c[1]]);
+                }
+            }
+            // Game pads: see docs/BLUETOOTH.md.
+            Input::Pad { .. } => {}
         }
     }
 
     fn save(&mut self) {
         self.save = true;
+    }
+
+    fn headphones(&mut self, rate: u32) {
+        let r = (rate as u16).to_le_bytes();
+        call(&mut [b'h', r[0], r[1]]);
+    }
+
+    fn waits(&mut self) -> bool {
+        call(&mut [b'w']) == 1
+    }
+
+    fn sound(&mut self, out: &mut [i16]) -> bool {
+        let mut b = [0u8; 1024];
+        let n = (out.len() / 2).min(256);
+        b[0] = b'p';
+        b[1..3].copy_from_slice(&(n as u16).to_le_bytes());
+        let got = call(&mut b[..(4 * n).max(3)]);
+        for (o, v) in out.iter_mut().zip(b[..got.min(4 * n)].chunks_exact(2)) {
+            *o = i16::from_le_bytes([v[0], v[1]]);
+        }
+        got > 0
     }
 }
 
@@ -202,8 +229,9 @@ fn neo_main() -> i64 {
     let (mut told, mut told_loader) = (u32::MAX, (State::Failed, usize::MAX));
     let mut b = [0u8; 4200];
     loop {
-        // The next packet, or a fifth of a second.
-        b[..3].copy_from_slice(&[b'r', 20, 0]);
+        // The next packet, or a fifth of a second; while headphones play,
+        // their next frames are due every tick.
+        b[..3].copy_from_slice(&[b'r', if host.playing() { 1 } else { 20 }, 0]);
         let n = call(&mut b);
         let now = neo_rt::stats().map_or(0, |s| s.ticks * 1000 / s.hz.max(1));
         let was = loader.state;

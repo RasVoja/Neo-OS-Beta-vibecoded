@@ -101,6 +101,11 @@ impl ProducerRing {
         Some(Self::at(frame::alloc()?))
     }
 
+    /// No ring: headphones play without a controller (step 628).
+    pub fn none() -> Self {
+        ProducerRing { base: 0, index: 0, cycle: 1 }
+    }
+
     /// A ring in a page of the caller's.
     pub fn at(base: u64) -> Self {
         unsafe { (base as *mut u8).write_bytes(0, PAGE_SIZE as usize) };
