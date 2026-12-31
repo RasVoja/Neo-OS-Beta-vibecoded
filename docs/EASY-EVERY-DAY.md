@@ -102,3 +102,26 @@ The owner asked (31 December 2026) whether there is more synergy between the fea
 | 1493 | The ease test with real people: ten everyday jobs and a click budget in CI | new | 1.0 |
 
 Point 11 of the checklist (from now on): **one concept, one place**. A new feature that does something an existing control already does (be quiet, go back, search, settings) joins that control instead of adding a second switch. **1.0 grows by 6.5 pm, 1.1 by 1.5 pm.**
+
+## 6. Fewer distractions, more work and learning (steps 1580 to 1593, 31 December 2026)
+
+Second synergy pass (the owner: *"Upiši u roadmap i features"*, write it into the roadmap and features). Models: the educational expectations of film and TV before Hollywood (BBC Reith, 1927: *inform, educate, entertain*) and of home computers in the 1970s and 1980s (`READY.`, a book with exercises, listings from magazines). The steps are in [ROADMAP-1.0.md](ROADMAP-1.0.md).
+
+| Step | What | Builds on | Version |
+| --- | --- | --- | --- |
+| 1580 | A page has an end, nothing starts by itself, offline *Read later* | 894, 1512 | 1.0 |
+| 1581 | Notifications in batches, no red counters | 1484, 1486 | 1.0 |
+| 1582 | *"What are you doing today?"*: work in one click | 1488, 1185, 1233 | 1.0 |
+| 1583 | Work and break clock | 1484 | 1.0 |
+| 1584 | *My day on the computer*, local only | 1489, 1583 | 1.1 |
+| 1585 | *Offline* and the *Works without internet* label | 1193, 748 | 1.0 |
+| 1586 | The `READY.` screen | 1488, 1200 | 1.0 |
+| 1587 | *The book that comes with the computer*, with exercises | 734, 747 | 1.0 |
+| 1588 | Monthly *Neo Magazine* | 754, 747 | 1.1 |
+| 1589 | *Watch and learn* in Cinema | 1241, 749 | 1.1 |
+| 1590 | *Fun with taste*: labels and a gentle reminder | 1484, 879 | 1.0 |
+| 1591 | *Small office*: templates in Quill | 1232, 766 | 1.0 |
+| 1592 | Exam mode / one program | 745, 911 | 1.1 |
+| 1593 | Rule 12 *"No bait"* and a CI check | 1493 | 1.0 |
+
+Point 12 of the checklist (from now on): **no bait**. No program has an endless feed, content that starts by itself, red counters or rewards for coming back every day; fun is allowed and welcome, but it has an end. **1.0 grows by 10.75 pm, 1.1 by 4.5 pm.**

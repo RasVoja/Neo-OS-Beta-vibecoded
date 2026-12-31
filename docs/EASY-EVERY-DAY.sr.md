@@ -102,3 +102,26 @@ Vlasnik je pitao (31. decembar 2026) da li postoji još sinergije među funkcija
 | 1493 | Test lakoće sa pravim ljudima: deset svakodnevnih poslova i budžet klikova u CI-ju | novo | 1.0 |
 
 Tačka 11 liste (od sada): **jedan pojam, jedno mesto**. Nova funkcija koja radi ono što postojeća kontrola već radi (tišina, povratak, pretraga, podešavanja) pridružuje se toj kontroli, umesto da doda drugi prekidač. **1.0 raste za 6,5 č-m, 1.1 za 1,5 č-m.**
+
+## 6. Manje distrakcija, više rada i učenja (koraci 1580 do 1593, 31. decembar 2026)
+
+Drugi prolaz sinergije (vlasnik: *„Upiši u roadmap i features”*). Uzori: obrazovna očekivanja od filma i TV-a pre Holivuda (BBC Reith, 1927: *informiši, obrazuj, zabavi*) i od kućnih računara 70-ih i 80-ih (`READY.`, knjiga sa vežbama, listinzi iz časopisa). Koraci su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).
+
+| Korak | Šta | Nadograđuje | Verzija |
+| --- | --- | --- | --- |
+| 1580 | Strana ima kraj, ništa ne kreće samo, *Pročitaj kasnije* van mreže | 894, 1512 | 1.0 |
+| 1581 | Obaveštenja u paketima, bez crvenih brojača | 1484, 1486 | 1.0 |
+| 1582 | *„Šta danas radiš?”*: posao jednim klikom | 1488, 1185, 1233 | 1.0 |
+| 1583 | Sat za rad i pauzu | 1484 | 1.0 |
+| 1584 | *Moj dan na računaru*, samo lokalno | 1489, 1583 | 1.1 |
+| 1585 | *Van mreže* i oznaka *Radi bez interneta* | 1193, 748 | 1.0 |
+| 1586 | Ekran `SPREMAN.` | 1488, 1200 | 1.0 |
+| 1587 | *Knjiga uz računar* sa vežbama | 734, 747 | 1.0 |
+| 1588 | *Neo časopis* svakog meseca | 754, 747 | 1.1 |
+| 1589 | *Gledaj i nauči* u Bioskopu | 1241, 749 | 1.1 |
+| 1590 | *Zabava sa ukusom*: oznake i blag podsetnik | 1484, 879 | 1.0 |
+| 1591 | *Mala kancelarija*: šabloni u Peru | 1232, 766 | 1.0 |
+| 1592 | Režim ispita / jedan program | 745, 911 | 1.1 |
+| 1593 | Pravilo 12 *„Bez mamaca”* i provera u CI-ju | 1493 | 1.0 |
+
+Tačka 12 liste (od sada): **bez mamaca**. Nijedan program nema beskonačan niz, sadržaj koji kreće sam, crvene brojače ni nagrade za svakodnevni dolazak; zabava je dozvoljena i dobrodošla, ali ima kraj. **1.0 raste za 10,75 č-m, 1.1 za 4,5 č-m.**

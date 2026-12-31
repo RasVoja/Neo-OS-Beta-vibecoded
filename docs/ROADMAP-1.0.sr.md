@@ -1922,6 +1922,8 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 31. decembra 2026 (koraci 1484 do 1493, lakše korišćenje spajanjem onoga što Neo već ima, vlasnik: *„Saglasan, primeni”*):** 1.0 raste za **6,5 č-m** (1484: 0,75, 1485: 1, 1486: 1, 1488: 0,5, 1489: 0,5, 1490: 1, 1491: 0,25, 1492: 0,5, 1493: 1), a 1.1 za **1,5 č-m** (1487, uz 786); 1.2 i 1.3 se ne menjaju. Tabela iznad ih još ne uključuje; procenti se jedva pomeraju. Sledeći slobodan korak: 1494.
 
+**Dodato 31. decembra 2026 (koraci 1580 do 1593, manje distrakcija, više rada i učenja, vlasnik: *„Upiši u roadmap i features”*):** 1.0 raste za **10,75 č-m** (1580: 2, 1581: 1, 1582: 1,5, 1583: 0,5, 1585: 1, 1586: 1, 1587: 1,5, 1590: 0,75, 1591: 1, 1593: 0,5), a 1.1 za **4,5 č-m** (1584: 1, 1588: 1, 1589: 1,5, 1592: 1); 1.2 i 1.3 se ne menjaju. Tabela iznad ih još ne uključuje. Sledeći slobodan korak: 1594.
+
 **Dodato 31. decembra 2026 (koraci 1560 do 1578, uvoz sa drugih platformi, Neo Kofer, [SUITCASE.sr.md](SUITCASE.sr.md), vlasnik: *„Upiši sve, kako je predloženo”*):** 1.0 raste za **17 č-m** (1560: 1,5, 1563: 2, 1564: 1, 1565: 1,5, 1566: 1,5, 1567: 1, 1568: 1,5, 1570: 1,5, 1571: 2, 1572: 1, 1577: 1,5, 1578: 1), a 1.1 za **10,5 č-m** (1561: 1,5, 1562: 1, 1569: 1, 1573: 1,5, 1574: 2,5, 1575: 2, 1576: 1); 1.2 i 1.3 se ne menjaju. Sledeći slobodan korak posle ovog bloka: 1579.
 
 ### Pomoć i uputstva na kraju verzije (pravilo od 23. decembra 2026)
@@ -2180,6 +2182,51 @@ Vlasnik je pitao (31. decembar 2026): *„Da li postoji još sinergija features 
 | 1493 | OS proveravaju ljudi kao ti | Svoji poslovi u testu, granice klikova u `scripts/click-budget.txt` |
 
 Redosled: 1493 prvi (on meri sve ostalo), zatim 1484 i 1485 (delovi oba su već kodirani), pa 1488 i 1489 sa prvim pokretanjem u grupi 2, 1486 sa serverom obaveštenja, 1490 sa *Pošalji…*, 1491 i 1492 sa snimkom stanja i Obnovom, 1487 u 1.1 uz 786. Srpski ugao: *Pozovi pomoć* je pravljen za porodicu u kojoj unuk pomaže baki; *Za koga je ovaj računar?* i reči za posao pišu se prvo na srpskom, latinicom i ćirilicom; deset poslova u testu su naši (PDF sa eUprave, pismo opštini, slike sa telefona). **1.0 raste za 6,5 č-m, 1.1 za 1,5 č-m.** Sledeći slobodan korak: **1494**.
+
+## Manje distrakcija, više rada i učenja (koraci 1580 do 1593, 31. decembar 2026)
+
+Vlasnik je tražio (31. decembar 2026) drugi prolaz sinergije: *„maksimalno uprostiti korišćenje za početnike, a ostaviti dosta prilagođavanja i naprednih podešavanja”*, OS koji *„prednjači u fokusu na lak rad”*, sa što manje distrakcija, bez zavisnosti od interneta i beskonačnog skrolovanja, da računar i internet skrenu sa same zabave na obrazovanje, posao i jednostavnost, a da zabava ostane *„ukusna, dostupna i nezatupljujuća”*. Kao uzor je naveo **obrazovna očekivanja od filma i TV-a pre Holivuda** i **očekivanja od računara 70-ih i 80-ih**. Usvojeno: *„Upiši u roadmap i features”*. Samo dokumentacija, ništa nije kodirano. Nadograđuje prvi prolaz (1484 do 1493), ne ponavlja ga.
+
+Glavni nalaz: Neo već ima delove za miran rad (Fokus 1185, lestvica Mirno 1484, čitač vesti bez algoritma 1511 do 1518, Biblioteka znanja 748 i 749, Neo škola 747), ali mu nedostaje zajednički stav da **ništa ne mami pažnju** (bez beskonačnog niza, sadržaja koji kreće sam, crvenih brojača i nagrada za dolazak) i da se računar **upali spreman za posao**, kao kućni računari 80-ih (`READY.`, debela knjiga sa vežbama, listinzi iz časopisa). Pravilo BBC-ja (John Reith, 1927) *informiši, obrazuj, zabavi*, tim redom, postaje red prioriteta za Neo programe. Bez novog programa: sve ide u Putnik, Bioskop, Pero, Traku, Brzi panel, Riznicu, Arkadu, Pomoć i Testerski sto. Svaki korak je dostupan iz **Neo DOS-a, GUI-ja i Neo BASIC-a** i ima grafički izlaz.
+
+| Korak | Šta | DOS / GUI / BASIC | Inspirisano (izvor, platforma, godina) | Verzija | Oko | Stanje |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1580 | **Strana ima kraj**: Putnik, čitač vesti i ostali programi seku beskonačan niz na strane i na kraju kažu *„Stigao si do kraja”*; video i zvuk nikad ne kreću sami (ni sledeći video); lista *Pročitaj kasnije* čuva čist tekst članka i radi van mreže (deli red sa 1512) | `KRAJ STRANE uklj/isklj` (EN `PAGEEND`), `KASNIJE <url>` (EN `LATER`) / Putnik › *Strana ima kraj*, dugme *Pročitaj kasnije* / `LATER$()` | Firefox Reader View (Mozilla, 2010); Pocket (Read It Later, 2007) | 1.0 | 2 č-m | planirano |
+| 1581 | **Obaveštenja u paketima, bez crvenih brojača**: obaveštenja koja nisu hitna stižu u paketima 2-3 puta dnevno (podrazumevano 9, 13 i 17 h, po želji drugačije), ljudi sa liste dozvoljenih (1484) uvek prolaze; crveni brojači na ikonama su podrazumevano isključeni | `PAKETI 9 13 17` (EN `BATCH`) / klik na sat › *Paketi obaveštenja* / `BATCH$()` | Scheduled Summary (Apple, iOS 15, 2021) | 1.0 | 1 č-m | planirano |
+| 1582 | **„Šta danas radiš?”**: pri prijavi (ili Win+D) kartica sa pet poslova: *Pišem, Učim, Računam, Crtam, Sviram* (i *Po meri*); izbor otvori pravi program sa poslednjim fajlom (1233), uključi Fokus (1484) i ponudi sat za rad (1583); *Samo sto* je uvek tu | `POSAO pisem/ucim/racunam/crtam/sviram` (EN `JOB write/learn/count/draw/play`) / kartica pri prijavi, Neo meni › *Šta danas radiš?* / `JOB "write"` | Sugar Activities (OLPC, 2007); Psion Series 3 tasteri programa (1991) | 1.0 | 1,5 č-m | planirano |
+| 1583 | **Sat za rad i pauzu**: na Traci, 25 + 5 minuta ili po meri; na pauzi ekran blago potamni i Dijana se protegne; nikakvi poeni ni nizovi dana | `RAD 25 5` (EN `WORK 25 5`) / klik na sat › *Rad i pauza* / `WORK 25,5` | Pomodoro tehnika (Francesco Cirillo, 1987) | 1.0 | 0,5 č-m | planirano |
+| 1584 | **Moj dan na računaru**: koliko vremena ide na Rad, Učenje i Zabavu (vrste iz 1489), sopstveni cilj, nedeljni pregled bez prekora; podaci samo na ovom računaru, nikad na internet; u Dečjoj sobi pregled vidi roditelj | `MOJDAN` (EN `MYDAY`) / Merač › *Moj dan*, pločica / `MYDAY$()` | Screen Time (Apple, iOS 12, 2018); Digital Wellbeing (Google, Android 9, 2018) | 1.1 | 1 č-m | planirano |
+| 1585 | **Van mreže**: jedan prekidač u Brzom panelu gasi svu mrežu, a OS i programi rade dalje (pomoć, Biblioteka znanja 748, Neo škola, Pero); u Riznici svaki program ima oznaku *Radi bez interneta* / *Treba internet za…* | `VANMREZE` (EN `OFFLINE`) / Brzi panel › *Van mreže*, oznaka u Riznici / `OFFLINE` | Local-first software (Ink & Switch, 2019); Airplane mode (iPhone OS 2, 2008) | 1.0 | 1 č-m | planirano |
+| 1586 | **Ekran `SPREMAN.`**: izbor u *Za koga je ovaj računar?* (1488) i u Podešavanjima da se računar upali pravo na praznu stranu u Peru, na Neo BASIC ili na Neo DOS, sa natpisom `SPREMAN.` (EN `READY.`); sto je jedan taster dalje | `START pero/basic/dos/sto` (EN `BOOTTO`) / Podešavanja › *Kad upalim računar* / `BOOTTO "basic"` | Commodore 64 `READY.` (1982); Galaksija (Voja Antonić, 1983) | 1.0 | 1 č-m | planirano |
+| 1587 | **Knjiga uz računar**: priručnik (734) i Neo škola (747) dobijaju poglavlja sa vežbama na kraju (*Probaj sam*), na ekranu i za štampu (PDF A4/A5), SR i EN, kao debele knjige uz kućne računare | `KNJIGA` (EN `BOOK`) / Pomoć › *Knjiga uz računar* / `BOOK 3` | BBC Micro User Guide (Acorn, 1981); Commodore 64 User's Guide (1982); BBC Computer Literacy Project (1982) | 1.0 | 1,5 č-m | planirano |
+| 1588 | **Neo časopis**: svakog meseca jedan broj van mreže (uz mesečno osvežavanje 754): članak, listing u Neo BASIC-u za prekucavanje ili učitavanje, lekcija i *pitanje čitalaca* | `CASOPIS` (EN `MAGAZINE`) / Pomoć › *Neo časopis*, pločica / `MAGAZINE$()` | Računari u vašoj kući (1983); Svet kompjutera (1984); Byte (1975) | 1.1 | 1 č-m | planirano |
+| 1589 | **Gledaj i nauči** u Bioskopu: poglavlja, tekst uz sliku, beleške sa strane (DreamCatcher), pitanje na kraju poglavlja; sledeći video nikad ne kreće sam; paketi lekcija van mreže (Kolibri, 749) | `GLEDAJ UCI <fajl>` (EN `WATCHLEARN`) / Bioskop › *Gledaj i nauči* / `WATCHLEARN` | BBC Reith „informiši, obrazuj, zabavi” (1927); Školski program TV Beograd; Kolibri (Learning Equality, 2017) | 1.1 | 1,5 č-m | planirano |
+| 1590 | **Zabava sa ukusom**: oznake u Riznici i Arkadi *Bez mikrotransakcija*, *Partija ima kraj*, *Uči nečemu*, *Igra u dvoje*; blag podsetnik posle sat igre samo ako ga uključiš (u Dečjoj sobi uključuje roditelj) | `IGRA PODSETI 60` (EN `PLAYREMIND`) / Riznica › oznake, Igra (1484) › *Podseti me* / `PLAYREMIND 60` | PEGI (2003); Steam oznake (Valve, 2014) | 1.0 | 0,75 č-m | planirano |
+| 1591 | **Mala kancelarija**: šabloni u Peru za fakturu, predračun, ponudu, zahtev, CV i kućni budžet, na latinici i ćirilici, sa poljima PIB, matični broj i tekući račun, izvoz u PDF i DOCX/ODT (766) | `SABLON faktura` (EN `TEMPLATE invoice`) / Pero › *Novo iz šablona* / `TEMPLATE "invoice"` | Microsoft Works (1987); LibreOffice šabloni (2011) | 1.0 | 1 č-m | planirano |
+| 1592 | **Režim ispita / jedan program**: nastavnik ili roditelj zaključa računar na jedan program (ili jednu stranu u Putniku); izlazak traži lozinku; učenik vidi da je režim uključen | `ISPIT <program>` (EN `EXAM`) / Podešavanja › Profili › *Jedan program* / `EXAM "pero"` | Safe Exam Browser (ETH Zürich, 2008); Guided Access (Apple, iOS 6, 2012) | 1.1 | 1 č-m | planirano |
+| 1593 | **Pravilo 12 „Bez mamaca”**: nijedan Neo program nema beskonačan niz, sadržaj koji kreće sam, crvene brojače ni nagrade za svakodnevni dolazak; tačka 12 liste *Lako svaki dan* i provera u CI-ju (spisak zabranjenih obrazaca u `scripts/no-bait.txt`) | `BEZMAMACA` provera (EN `NOBAIT`) / Testerski sto › *Bez mamaca* / - | Center for Humane Technology (2018); Light Phone (2017) | 1.0 | 0,5 č-m | planirano |
+| | **Koraci 1580 do 1593** | | | | **15,25 č-m**: 1.0 = 10,75; 1.1 = 4,5 (1584, 1588, 1589, 1592) | |
+
+**Šta korisnik primeti, a šta može da promeni:**
+
+| Korak | Krajnji korisnik (na vrhu) | Prilagođavanje (ispod) |
+| --- | --- | --- |
+| 1580 | Čitanje se završi, ništa ne kreće samo | Broj stavki po strani, izuzeci po sajtu |
+| 1581 | Manje prekida, bez crvenih tačaka | Svoja vremena paketa, brojači po programu |
+| 1582 | Jedan klik do posla | Svoji poslovi i programi na kartici, isključiva kartica |
+| 1583 | Rad i odmor bez razmišljanja | Dužine, zvuk, bez potamnjenja |
+| 1584 | Vidiš kuda ide dan | Svoje vrste i ciljevi, isključivo |
+| 1585 | Računar radi i bez interneta | Izuzeci (npr. samo LAN), raspored |
+| 1586 | Upali i piši ili programiraj | Svoj program na startu |
+| 1587 | Naučiš sam, iz knjige | Štampa, veličina slova, poglavlja po izboru |
+| 1588 | Nešto novo svakog meseca, bez skrolovanja | Teme koje pratiš |
+| 1589 | Video koji uči | Brzina, titlovi, pitanja uključena ili ne |
+| 1590 | Znaš šta igraš | Svoj podsetnik ili ništa |
+| 1591 | Faktura za minut | Svoji šabloni, logo, polja |
+| 1592 | Mir na času i ispitu | Lista dozvoljenih programa i strana |
+| 1593 | Nijedan program ne mami pažnju | Pravila za programe trećih strana u Riznici |
+
+Redosled: 1593 prvi (pravilo i provera važe za sve što sledi), zatim 1580 i 1581 uz 1484 i 1486, 1582, 1583 i 1586 sa prvim pokretanjem (1488) u grupi 2, 1585 uz Riznicu, 1587 uz pisano uputstvo 734, 1590 i 1591 kad Riznica i šabloni Pera budu gotovi; u 1.1: 1584, 1588 (uz 754), 1589 (uz 749), 1592 (uz profile i 745). Srpski ugao: `SPREMAN.` i Galaksija Voje Antonića (1983), listinzi kao u *Računarima u vašoj kući* i *Svetu kompjutera*, Školski program TV Beograd kao uzor za *Gledaj i nauči*, šabloni sa PIB-om i matičnim brojem na oba pisma. **1.0 raste za 10,75 č-m, 1.1 za 4,5 č-m.** Sledeći slobodan korak: **1594** (1494 do 1499 i 1520 do 1529 ostaju slobodni).
 
 ## Uvoz sa drugih platformi: Neo Kofer (koraci 1560 do 1578, 31. decembar 2026)
 
