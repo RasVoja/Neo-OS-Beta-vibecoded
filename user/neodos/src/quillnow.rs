@@ -18,12 +18,12 @@ use crate::looks::{keep, now_text};
 use crate::{tr, Shell, Txt};
 use neo_rt::println;
 
-const MAX: usize = 64 * 1024;
-static mut DOC: [u8; MAX] = [0; MAX];
+const MAX: usize = crate::quillbig::MAX;
 
-fn doc() -> &'static mut [u8; MAX] {
-    // Safe: only the one thread of Neo DOS uses the buffer.
-    unsafe { &mut *core::ptr::addr_of_mut!(DOC) }
+/// Room for the document at `path` and what is added to it.
+fn doc(shell: &Shell, path: &str) -> Option<crate::quillpics::Moment> {
+    let long = shell.open(path).map_or(0, |h| crate::close_after(h, neo_rt::file_size(h).unwrap_or(0)));
+    crate::quillpics::Moment::new((long as usize).min(MAX) + 8192)
 }
 
 /// A file name from a line: lower case letters and digits, the rest a
@@ -87,7 +87,8 @@ pub fn write(shell: &mut Shell, arg: &str) {
         println!("QUILL WRITE [NEW] <{}>", tr("tekst", "text"));
         return;
     }
-    let buf = doc();
+    let Some(mut m) = doc(shell, last()) else { return };
+    let buf = &mut m[..];
     let mut path = Txt::new();
     let mut n = if fresh {
         path.push(name_from(text).as_str());
@@ -99,10 +100,7 @@ pub fn write(shell: &mut Shell, arg: &str) {
     };
     let add = text.as_bytes();
     if n + add.len() + 1 > MAX {
-        println!(
-            "{}",
-            tr("Dokument je pun (64 KB): QUILL WRITE NEW.", "The document is full (64 KB): QUILL WRITE NEW.")
-        );
+        println!("{}", tr("Dokument je pun (4 MB): QUILL WRITE NEW.", "The document is full (4 MB): QUILL WRITE NEW."));
         return;
     }
     buf[n..n + add.len()].copy_from_slice(add);
@@ -135,7 +133,8 @@ pub fn title(shell: &mut Shell, arg: &str) {
         println!("QUILL TITLE <{}> ({})", tr("naslov", "title"), tr("posle QUILL WRITE", "after QUILL WRITE"));
         return;
     }
-    let buf = doc();
+    let Some(mut m) = doc(shell, old.as_str()) else { return };
+    let buf = &mut m[..];
     let n = shell.read_all(old.as_str(), buf).unwrap_or(0);
     let body_at = buf[..n].iter().position(|&b| b == b'\n').map_or(n, |i| i + 1);
     let mut out = [0u8; 256];
@@ -174,7 +173,8 @@ pub fn show_last(shell: &mut Shell) {
         );
         return;
     }
-    let buf = doc();
+    let Some(mut m) = doc(shell, path.as_str()) else { return };
+    let buf = &mut m[..];
     let Some(n) = shell.read_all(path.as_str(), buf) else {
         println!("{} {}", tr("Nema više:", "Gone:"), path.as_str());
         return;

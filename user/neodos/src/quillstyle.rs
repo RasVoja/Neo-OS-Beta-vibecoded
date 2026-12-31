@@ -158,13 +158,21 @@ pub fn title(t: &str) -> &str {
         return v;
     }
     let mut found = None;
-    neo_page::blocks(t, Kind::Md, &mut |b| {
-        if found.is_none() && matches!(b.what, What::Head(1))
-            || found.is_none() && neo_page::attrs(t, Kind::Md, b).style == Some(Style::Title)
-        {
-            found = Some(b.inner);
+    // Most have it on the first page: more is read only when not.
+    let mut far = 4096;
+    while found.is_none() {
+        neo_page::blocks_in(t, Kind::Md, (0, far), &mut |b| {
+            if found.is_none()
+                && (matches!(b.what, What::Head(1)) || neo_page::attrs(t, Kind::Md, b).style == Some(Style::Title))
+            {
+                found = Some(b.inner);
+            }
+        });
+        if far >= t.len() {
+            break;
         }
-    });
+        far *= 8;
+    }
     found.map_or("", |(a, e)| t[a..e].trim_matches(['*', '_', ' ']))
 }
 
@@ -195,7 +203,7 @@ pub fn inches() -> bool {
 
 /// The paragraph's own places: first, left, right (as set over its style).
 pub fn indents<'a>(s: &Set<'a>, at: usize) -> (Attrs<'a>, i32, i32, i32) {
-    let b = neo_page::block_at(s.t, s.kind, at);
+    let b = s.block(at);
     let own = neo_page::attrs(s.t, s.kind, &b);
     let st = neo_page::style_of(s.t, s.kind, &b);
     let a = s.sheet.get(st).over(&own);

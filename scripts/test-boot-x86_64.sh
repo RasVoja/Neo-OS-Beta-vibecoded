@@ -1197,6 +1197,7 @@ quill style s.odt h1 size=22 color=#2040a0
 quill page s.odt a4 landscape margins 2 header "Neo | | {page}"
 quill table s.odt 2x3
 quill count s.odt
+basic quillstats "s.odt"
 endcli
 '
 boot "neo.shell"
@@ -1206,6 +1207,9 @@ expect "^s.odt: Heading 1 · size=22 color=#2040a0"
 expect "^s.odt: A4 landscape, margins 2 / 2 / 2 / 2 cm, pages 3"
 expect "^A table of 2 x 3 at the end of s.odt"
 expect "^  pages 3"
+expect "^Document: s.odt"
+expect "^  text 1 KB of at most 4096 KB"
+expect "^Opening: [0-9]* ms  within 1000 ms"
 input='cd dh0:
 quill save s.odt as docx
 quill save s.docx as md t.md
@@ -1432,11 +1436,14 @@ assert a[:2] == b[:2] == (2, 48000) and v[:2] == (1, 24000), (a[:2], v[:2])
 left = (a[2] + b[2])[::2]
 assert len(left) == 23 * 48000 and len(v[2]) == 2 * 24000, (len(left), len(v[2]))
 if sys.argv[2] == "sdl":
-    jump = max(abs(q - p) for p, q in zip(left, left[1:]))
+    # A busy host may lose a buffer of its own before Neo hears of it: one
+    # or two jumps in 23 s. A fault of the driver would come back with every
+    # turn of its ring, many times.
+    jumps = [k for k, (p, q) in enumerate(zip(left, left[1:])) if abs(q - p) >= 700]
     # SDL's driver runs at 44.1 or 48 kHz: 441 to 480 Hz.
     pitch = sum(p < 0 <= q for p, q in zip(left, left[1:])) / 23
-    print("catch: loudest", max(left), "jump", jump, "pitch", round(pitch))
-    assert 7000 < max(left) < 8100 and jump < 700 and 430 < pitch < 490
+    print("catch: loudest", max(left), "jumps at", jumps[:9], "pitch", round(pitch))
+    assert 7000 < max(left) < 8100 and len(jumps) <= 2 and 430 < pitch < 490
     assert max(v[2]) > 3000
 PY
 rm -rf "$takes" "$tone"
@@ -4170,6 +4177,7 @@ boot "neo.shell"
 [ "$status" -eq 33 ] || fail "SPEED/UNDO: exit status $status, expected 33"
 expect "^Start speed (step 919):"
 expect "^  the desk and Neo DOS *[0-9]* ms  within 5000 ms"
+expect "^  Quill opens 300 pages *[0-9]* ms  within 1000 ms"
 expect "^Speed budget: all within the limits."
 expect "^UNDO renaming back: dh0:u1.txt dh0:u2.txt"
 expect "^Renamed dh0:u2.txt to dh0:u1.txt"

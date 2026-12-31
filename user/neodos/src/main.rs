@@ -167,6 +167,7 @@ mod progdata;
 mod progdocs;
 mod puma;
 mod quill;
+mod quillbig;
 mod quillcmd;
 mod quilldo;
 mod quilldress;
@@ -723,6 +724,21 @@ impl Editor<'_> {
 
 /// What `put` sends the system: the name and then the contents.
 const PUT_BUF_LEN: usize = 48 * 1024;
+
+/// A file too big for that buffer goes through memory of its own (step
+/// 1660).
+fn put_large(v: usize, path: &str, parts: &[&[u8]]) -> Result<(), Error> {
+    let total: usize = parts.iter().map(|p| p.len()).sum();
+    let Some(mut all) = quillpics::Moment::new(path.len() + total) else { return Err(Error::Other(neo_rt::ERR_FULL)) };
+    all[..path.len()].copy_from_slice(path.as_bytes());
+    let mut at = path.len();
+    for p in parts {
+        all[at..at + p.len()].copy_from_slice(p);
+        at += p.len();
+    }
+    neo_rt::put(VOLUMES[v].1, &all[..at], path.len()).map(|_| ())
+}
+
 static mut PUT_BUF: [u8; PUT_BUF_LEN] = [0; PUT_BUF_LEN];
 /// The startup sequence on the disk, run when Neo DOS starts.
 const STARTUP: &str = "s/startup-sequence";
@@ -1023,8 +1039,11 @@ impl Shell {
     /// the volume can be written (steps 1243, 1205: kept on the side).
     fn put_quiet(&self, name: &str, data: &[u8]) -> bool {
         let Some((v, path)) = self.resolve(name) else { return false };
-        if !writable(VOLUMES[v].1) || path.len() + data.len() > PUT_BUF_LEN {
+        if !writable(VOLUMES[v].1) {
             return false;
+        }
+        if path.len() + data.len() > PUT_BUF_LEN {
+            return put_large(v, path, &[data]).is_ok();
         }
         // Safe: the one static buffer of this program; `data` never lies in it.
         let all = unsafe { &mut (&mut *core::ptr::addr_of_mut!(PUT_BUF))[..path.len() + data.len()] };
@@ -1050,8 +1069,13 @@ impl Shell {
         }
         let total: usize = parts.iter().map(|p| p.len()).sum();
         if path.len() + total > PUT_BUF_LEN {
-            println!("{}: too large for Neo DOS ({} bytes at most)", name, PUT_BUF_LEN - path.len());
-            return false;
+            return match put_large(v, path, parts) {
+                Ok(()) => true,
+                Err(e) => {
+                    Shell::say_write_error(name, e);
+                    false
+                }
+            };
         }
         // The name and then the contents, in one buffer for the system.
         // Safe: the one static buffer of this program. The parts never lie in it.
@@ -7293,7 +7317,7 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         usable::speed_history(shell);
     } else if is("speed") || is("brzina") {
         // Step 919: the start against the speed budget.
-        usable::speed(arg);
+        usable::speed(shell, arg);
     } else if is("undo") || is("ponisti") || is("poništi") {
         // Step 920: the system undo list (Win+U).
         usable::undo(shell, hist, arg);

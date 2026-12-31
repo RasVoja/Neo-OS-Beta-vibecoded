@@ -22,7 +22,8 @@ use neo_page::{What, COLOR};
 
 /// Room in front of the file for its path (as the system wants a file).
 const PATH: usize = 256;
-const MOST_OBJECTS: usize = 1400;
+/// Three to a page, and the fonts and pictures: some 1 900 pages.
+const MOST_OBJECTS: usize = 6000;
 const MOST_PICTURES: usize = 40;
 
 struct Out<'b> {
@@ -417,7 +418,7 @@ pub fn pdf(s: &Set, file: &str) -> Option<(i32, usize)> {
     let mut book = Book { used, signs, signs_n: 0, pics: [Txt::new(); MOST_PICTURES], pics_n: 0 };
     let mut o = Out { b: &mut all[PATH..], n: 0, full: false };
     let p = &s.paper;
-    let pages = s.lay(&mut |_| {}).pages.min(400);
+    let pages = s.pages().min(MOST_OBJECTS as i32 / 3 - 100);
     let title = crate::quillstyle::title(s.t);
     // 1 the catalogue, 2 the pages, 3 what they use, 4 about it.
     obj.n = 4 + pages as usize;
@@ -661,7 +662,7 @@ pub fn print(s: &Set, file: &str, from: i32, to: i32, dpi: usize) -> Option<(i32
     let mut out = neo_print::Out::new(&mut all[PATH..]);
     // Safe: page aligned, `cw * band` dots long, used only here.
     let c = unsafe { Canvas::new(colour.as_mut_ptr() as *mut u32, cw as i32, band as i32) };
-    let pages = s.lay(&mut |_| {}).pages;
+    let pages = s.pages();
     let place = Place::at_dpi(dpi as i32);
     // On paper there is no other contrast.
     let mode = contrast::mode();

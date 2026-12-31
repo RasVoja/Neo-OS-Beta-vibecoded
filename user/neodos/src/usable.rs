@@ -90,7 +90,7 @@ fn boot_times() -> (Option<u64>, Option<u64>, Option<u64>) {
 }
 
 /// The limits: `name ms` a line, # starts a remark.
-fn budget(name: &str) -> Option<u64> {
+pub fn budget(name: &str) -> Option<u64> {
     let mut buf = [0u8; 1024];
     let n = crate::envver::read_small(VOLUMES[0].1, "s/speed-budget", &mut buf);
     let text = core::str::from_utf8(&buf[..n]).ok()?;
@@ -192,7 +192,7 @@ pub fn speed_history(shell: &Shell) {
     }
 }
 
-pub fn speed(arg: &str) {
+pub fn speed(shell: &Shell, arg: &str) {
     let a = arg.trim();
     let check =
         a.eq_ignore_ascii_case("budget") || a.eq_ignore_ascii_case("budzet") || a.eq_ignore_ascii_case("budžet");
@@ -203,14 +203,20 @@ pub fn speed(arg: &str) {
     let (kernel, desk, before) = boot_times();
     let prompt = PROMPT_TICKS.load(Ordering::Relaxed).checked_sub(1);
     println!("{}", tr("Brzina starta (korak 919):", "Start speed (step 919):"));
-    let rows: [(&str, (&str, &str), Option<u64>); 4] = [
+    // Step 1660: a book of 300 pages opens in Quill, measured now.
+    let quill = if check { crate::quillbig::stats(shell, None).map(|s| s.open() as u64) } else { None };
+    let rows: [(&str, (&str, &str), Option<u64>); 5] = [
         ("firmware_ms", ("firmver i učitavač", "firmware and loader"), before),
         ("kernel_ms", ("jezgro spremno", "kernel up"), kernel),
         ("desk_ms", ("radna površina i Neo DOS", "the desk and Neo DOS"), desk),
         ("prompt_ms", ("Neo DOS čeka naredbu", "Neo DOS prompt"), prompt),
+        ("quill_ms", ("Pero otvara 300 strana", "Quill opens 300 pages"), quill),
     ];
     let mut over = 0;
     for (key, (sr, en), ms) in rows {
+        if key == "quill_ms" && ms.is_none() {
+            continue;
+        }
         print!("  {:<28}", tr(sr, en).as_str());
         match ms {
             Some(ms) => print!(" {:>6} ms", ms),

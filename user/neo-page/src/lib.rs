@@ -20,6 +20,9 @@
 //! 1993), Dreamweaver's design view (1997), Typora (2016).
 #![cfg_attr(not(test), no_std)]
 
+pub mod big;
+#[cfg(test)]
+mod big_tests;
 mod dress;
 #[cfg(test)]
 mod dress_tests;
@@ -37,7 +40,10 @@ mod tests;
 
 pub use dress::{style_of, NONE};
 pub use html_out::{escape, to_html};
-pub use lay::{caret, caret_and_height, height, hit, lay, left, right, up_down, Caret, Placed, Row};
+pub use lay::{
+    caret, caret_and_height, caret_on, height, hit, hit_on, lay, lay_in, left, right, snap, up_down, up_down_on, Caret,
+    Layout, Placed, Row, State,
+};
 
 pub const VERSION: &str = "0.1";
 
@@ -307,10 +313,23 @@ pub fn letters(text: &str, kind: Kind, b: &Block, f: &mut dyn FnMut(&Letter)) {
     });
 }
 
+/// The blocks of one part of a document (`big::Parts`): from `a` to `e`.
+pub fn blocks_in(text: &str, kind: Kind, (a, e): (usize, usize), f: &mut dyn FnMut(&Block)) {
+    if a == 0 && e >= text.len() || kind == Kind::Html {
+        return blocks(text, kind, f);
+    }
+    md::blocks_from(text, a, &mut |x| x >= e, f);
+}
+
 /// The block the place `at` is in: the last one that begins before it.
 pub fn block_at(text: &str, kind: Kind, at: usize) -> Block {
+    block_in(text, kind, (0, text.len()), at)
+}
+
+/// The same, looked for only in the part `r` of the text.
+pub fn block_in(text: &str, kind: Kind, r: (usize, usize), at: usize) -> Block {
     let mut found: Option<Block> = None;
-    blocks(text, kind, &mut |b| {
+    blocks_in(text, kind, r, &mut |b| {
         let begins = if b.what.is_object() { b.outer.0 } else { b.inner.0 };
         if found.is_none() || begins <= at {
             found = Some(*b);
@@ -321,10 +340,14 @@ pub fn block_at(text: &str, kind: Kind, at: usize) -> Block {
 
 /// The look of what is typed at `at`: that of the letter before it.
 pub fn look_at(text: &str, kind: Kind, at: usize) -> Look {
-    let b = block_at(text, kind, at);
+    look_in(text, kind, &block_at(text, kind, at), at)
+}
+
+/// The same when the block around it is known.
+pub fn look_in(text: &str, kind: Kind, b: &Block, at: usize) -> Look {
     let mut look = b.what.look();
     let mut open = look;
-    tokens(text, kind, &b, &mut |t| match t {
+    tokens(text, kind, b, &mut |t| match t {
         Token::Open(m, a, n) if a + n <= at => open.set(m, true),
         Token::Close(m, a, n) if a + n <= at => open.set(m, false),
         Token::Letter(l) if l.at < at => look = l.look,
@@ -340,7 +363,7 @@ pub fn look_at(text: &str, kind: Kind, at: usize) -> Look {
         let mut deep = [Look::default(); 5];
         let mut n = 0;
         let mut starts = None;
-        tokens(text, kind, &b, &mut |t| match t {
+        tokens(text, kind, b, &mut |t| match t {
             Token::Open(Mark::Span, a, k) if a + k <= at && n < 4 => {
                 n += 1;
                 starts = Some(n);
@@ -367,9 +390,13 @@ pub fn look_at(text: &str, kind: Kind, at: usize) -> Look {
 
 /// The address of the link around `at`.
 pub fn address(text: &str, kind: Kind, at: usize) -> Option<&str> {
-    let b = block_at(text, kind, at);
+    address_in(text, kind, &block_at(text, kind, at), at)
+}
+
+/// The same when the block around it is known.
+pub fn address_in<'a>(text: &'a str, kind: Kind, b: &Block, at: usize) -> Option<&'a str> {
     let (mut open, mut found) = (None, None);
-    tokens(text, kind, &b, &mut |t| match t {
+    tokens(text, kind, b, &mut |t| match t {
         Token::Open(Mark::Link, a, n) => open = Some((a, n)),
         Token::Close(Mark::Link, a, n) => {
             if let Some((o, on)) = open.take() {

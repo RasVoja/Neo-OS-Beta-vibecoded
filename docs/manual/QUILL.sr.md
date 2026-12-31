@@ -22,7 +22,7 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 | Strana | Dugme sa listom: A4, A5 ili Letter, uspravno ili položeno, margine, zaglavlje i podnožje (otvara ga i dupli klik na zaglavlje). `{page}`, `{pages}` i `{title}` se popune same; crta `\|` deli levo, sredinu i desno |
 | Uvećanje i brojanje | Dole desno je uvećanje, isto rade Ctrl i točkić. Dole levo su strana i broj reči; klik otvara brojanje znakova i pasusa |
 | Linkovi | Obeleži reči, Ctrl+K, upiši adresu, Enter. Na linku statusni red pokazuje adresu, a Ctrl+K je menja (prazna adresa skida link) |
-| Kretanje | Strelice, Home, End; točkić miša pomera tekst |
+| Kretanje | Strelice, Home, End; Ctrl+Home i Ctrl+End na početak i kraj; točkić miša pomera tekst |
 | Vidi oznake | F5 do *Oznaka*: sam tekst fajla. Tamo su oznake skrivene u svakom redu osim onog sa kursorom |
 | Čuvanje | Ctrl+S, ili Esc, koji čuva izmene i zatvara prozor. Obična beleška ostaje `.md`. Čim dobije font, boju ili svoju stranu, čuva se kao `.odt` pored nje, a beleška ostaje kakva je bila; Pero to kaže. Fajl `.docx` ostaje `.docx` |
 | Otvori Word ili LibreOffice dokument | Dupli klik na njega, `OTVORI pismo.docx` ili `PERO OTVORI pismo.docx` (i `.odt`): fontovi, boje, tabele i slike dolaze sa njim. Slike stoje u fascikli `pismo.files/` pored njega dok ga menjaš; pri čuvanju se vraćaju |
@@ -44,6 +44,8 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 | `PERO STRANA <fajl> A4 POLOZENO MARGINE 2.5 ZAGLAVLJE "a \| b \| c"` | papir, margine u cm, zaglavlje; PODNOZJE isto tako |
 | `PERO TABELA <fajl> 3x4` | tabela na kraju |
 | `PERO BROJI <fajl>` | strane, reči, znakovi, pasusi |
+| `QUILL STATS [<fajl>]` (`PERO STANJE`), Neo BASIC `QUILLSTATS "<fajl>"` | koliki je dokument i koliko Peru treba da ga otvori; bez fajla, knjiga od 300 strana napravljena za merenje |
+| Desni klik › *Svojstva…*, ili klik na broj reči | strane, reči, znakovi, pasusi, vreme čitanja, veličina i koliko je trajalo otvaranje |
 | `PERO STAMPAJ <fajl> [STRANE 1-3] [600] [U <f.pcl>]` | posao za PCL štampač |
 | `PERO SABLONI`, `QUILL NEW TEMPLATE dopis [<fajl>]` | šabloni, i dokument iz šablona |
 | `PERO SACUVAJ <fajl> AS ODT\|DOCX\|MD\|TEMPLATE [<ime>]` | dokument u drugoj vrsti, ili kao tvoj šablon |
@@ -56,6 +58,7 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 | `PRETVORI <fajl.md> U DOCX\|ODT` | beleška kao Word ili LibreOffice dokument |
 | `PERO DOPIS`, `MAIL`, `MAP`, `PIŠI` | dopis, `.eml`, link za mapu, brzo pisanje |
 | Strelice, Home, End | kursor |
+| Ctrl+Home, Ctrl+End | početak i kraj dokumenta |
 | Backspace, Delete | brišu slovo pre i posle kursora; na početku stavke ili naslova Backspace prvo pravi običan tekst, pa ga spaja sa onim iznad |
 | Page Up, Page Down | strana gore, strana dole |
 | F5 | stranica, nacrt, oznake |
@@ -90,7 +93,7 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 
 **Word i LibreOffice dokumenti.** Pero ih sam čita i piše, u Rust-u (`neo-office.library`), bez LibreOffice-a unutra. Šta čuva: naslove i stilove (i sa srpskim imenima, kao *Naslov 1*), fontove, veličine, boje, marker, poravnanje, razmake, uvlake, tabulatore, liste po nivoima, kućice za obaveze, linkove, citate, tabele sa spojenim poljima, slike sa veličinom i mestom, papir, margine, zaglavlje i podnožje. Šta ne čuva: komentare, okvire sa tekstom, kolone, praćene izmene (brisanja se izostavljaju, umetanja ostaju) i prave fusnote: tekst fusnote ide na kraj dokumenta, sa podignutim brojem. Kad dokument ima takve stvari, Pero pri otvaranju kaže koliko ih je i jednom sačuva original pored njega kao `<ime>.orig.docx` (ili `.orig.odt`). Ugledano na: PageBasics (BasicWorks, MorphOS 3.21, 2026), Pandoc-ovi čitači DOCX-a i ODT-a (Džon Makfarlan, 2006), Amiga datatipovi (1992). Za pun office: LibreOffice u Linux kutiji (koraci 1026, 1090, 1338).
 
-Granice za sada: jedan dokument do 46 KiB teksta u prozoru, Word ili LibreOffice fajl do 12 MB; RTF dolazi sledeći; tekst ide pored slike samo kad ona stoji levo ili desno; prozor čeka kao dijalog (Neo DOS nastavlja kad se zatvori).
+Granice za sada: jedan dokument do 4 MB teksta (oko 1.300 strana), Word ili LibreOffice fajl do 64 MB; duži se ne otvara, da se ništa iz njega ne izgubi; RTF dolazi sledeći; tekst ide pored slike samo kad ona stoji levo ili desno; prozor čeka kao dijalog (Neo DOS nastavlja kad se zatvori).
 
 ## Lekcija
 

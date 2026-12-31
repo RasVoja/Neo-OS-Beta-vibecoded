@@ -1,5 +1,6 @@
 # What is new in this release (step 765): one line each, Serbian|English, newest first.
 # Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Pero: knjiga od 300 strana otvara se za tren, tekst do 4 MB (desni klik › Svojstva, QUILL STATS); Ctrl+Home i Ctrl+End|Quill: a book of 300 pages opens at once, text up to 4 MB (right click › Properties, QUILL STATS); Ctrl+Home and Ctrl+End
 Arena 22: ruše se zidovi, kolonada pored Save i prozori kula; burad gori u lancu, olupine su zaklon (ARENA22 RUSENJE)|Arena 22: walls, the colonnade by the Sava and the towers' windows break; barrels burn in a chain, wrecks are cover (ARENA22 BREAKS)
 Arena 22: Osa, Kornjača, Krtica i Pauk; Sačmara, Navođene rakete i Zrak, sa probom od 5 s; točkić ili 1 do 5 menja oružje|Arena 22: the Wasp, Tortoise, Mole and Spider; the Scatter, Homing rockets and the Beam, with a 5 s try-out; the wheel or 1 to 5 changes the weapon
 Arena 22: ekran nadogradnje čeka tebe, 12 kartica; svaki droid i oružje imaju svoj zvuk; C ih pokazuje i na ekranu|Arena 22: the upgrade screen waits for you, 12 cards; every droid and weapon has its own sound; C shows them on the screen too

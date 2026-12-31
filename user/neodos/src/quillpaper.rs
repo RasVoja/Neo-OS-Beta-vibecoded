@@ -9,12 +9,14 @@
 //! Inspired by: MacWrite (1984), Word for Windows' page layout (1989),
 //! Final Writer (Amiga, 1993).
 
+use crate::quillbig::{Big, Near};
 use crate::quillfont::{self, Fonts};
 use crate::quillwin::{h, w, Doc, ACCENT, INK, LH, MUTED, SELECT, TB};
 use crate::Shell;
 use neo_gfx::{contrast, Canvas};
+use neo_page::big::Laid;
 use neo_page::rich::{self, Align, Border, Paper, Sheet, Style};
-use neo_page::sheet::{self, Caret, Face, Line, Total, GAP};
+use neo_page::sheet::{self, Caret, Dressed, Face, Line, Total, GAP};
 use neo_page::{Kind, What, COLOR};
 
 /// The height of the ruler under the strip (step 1604).
@@ -71,20 +73,130 @@ pub struct Set<'a> {
     pub paper: Paper<'a>,
     pub sheet: Sheet<'a>,
     pub ty: Fonts<'a>,
+    /// The window's document: only the parts that are asked for are laid
+    /// out (step 1660).
+    pub big: Option<&'a Big>,
 }
 
 impl<'a> Set<'a> {
     pub fn new(t: &'a str, kind: Kind, shell: &'a Shell, folder: &'a str) -> Set<'a> {
-        Set { t, kind, paper: rich::paper(t), sheet: crate::quillstyle::sheet(t), ty: Fonts { shell, folder } }
+        Set {
+            t,
+            kind,
+            paper: rich::paper(t),
+            sheet: crate::quillstyle::sheet(t),
+            ty: Fonts { shell, folder },
+            big: None,
+        }
     }
+
+    /// The document in Quill's window.
+    pub fn of(doc: &'a Doc, kind: Kind, shell: &'a Shell, folder: &'a str) -> Set<'a> {
+        Set::over(doc.text(), doc.big, kind, shell, folder)
+    }
+
+    /// A text with its parts.
+    pub fn over(t: &'a str, big: &'a Big, kind: Kind, shell: &'a Shell, folder: &'a str) -> Set<'a> {
+        let mut s = Set::new(t, kind, shell, folder);
+        // Another paper, margin or style: all of it again.
+        let front = rich::front(s.t).0;
+        let sum = front.bytes().fold(0xCBF2_9CE4_8422_2325u64, |h, c| (h ^ c as u64).wrapping_mul(0x100_0000_01B3));
+        let sum = (sum ^ crate::quillstyle::usual() as u64).wrapping_mul(0x100_0000_01B3) | 1;
+        if big.paged_for.replace(sum) != sum {
+            big.paged.borrow_mut().reset(sheet::State::new(&s.paper), big.parts.borrow().count());
+        }
+        s.big = Some(big);
+        s
+    }
+
+    fn with(&self) -> Dressed<'_, 'a> {
+        Dressed { paper: &self.paper, sheet: &self.sheet, ty: &self.ty }
+    }
+
+    /// All of it, every row.
     pub fn lay(&self, f: &mut dyn FnMut(&Line)) -> Total {
         sheet::lay(self.t, self.kind, &self.paper, &self.sheet, &self.ty, f)
     }
+
+    /// The rows around a place in the text or between two heights, with a
+    /// part more on each side, and how many pages there are.
+    pub fn near(&self, near: Near, f: &mut dyn FnMut(&Line)) -> Total {
+        let Some(big) = self.big else { return self.lay(f) };
+        let parts = big.parts.borrow();
+        let mut laid = big.paged.borrow_mut();
+        let mut one = |k: usize, st: &mut sheet::State| {
+            sheet::lay_in(self.t, self.kind, parts.get(k), st, &self.with(), &mut |_| {});
+            [0; 4]
+        };
+        let (from, to) = match near {
+            Near::At(at) => {
+                let k = parts.of(at);
+                laid.go(k + 2, usize::MAX, &mut one);
+                (k.saturating_sub(1), k + 2)
+            }
+            Near::Y(y0, y1) => {
+                while !laid.all() && laid.at(laid.done()).place(&self.paper).0 <= y1 {
+                    let k = laid.done() + 1;
+                    laid.go(k, usize::MAX, &mut one);
+                }
+                let from = laid.last(&|s| s.place(&self.paper).1 <= y0);
+                (from.saturating_sub(1), laid.last(&|s| s.place(&self.paper).0 <= y1) + 2)
+            }
+        };
+        let total = Total { pages: self.known(&laid, big), rows: 0 };
+        let mut st = laid.at(from);
+        drop(laid);
+        for k in from..to.min(parts.count()) {
+            sheet::lay_in(self.t, self.kind, parts.get(k), &mut st, &self.with(), f);
+        }
+        total
+    }
+
+    /// Pages: counted, or as many as there were or must be by the part
+    /// that is laid out.
+    fn known(&self, laid: &Laid<sheet::State>, big: &Big) -> i32 {
+        let sofar = laid.at(laid.done()).page + 1;
+        if laid.all() {
+            big.pages.set(sofar);
+            return sofar;
+        }
+        let guess = sofar as i64 * laid.count() as i64 / laid.done().max(1) as i64;
+        if big.pages.get() > 1 {
+            big.pages.get().max(sofar)
+        } else {
+            guess as i32
+        }
+    }
+
+    /// Goes on with the pages below while nobody types; true while there
+    /// is more.
+    pub fn go(&self, most: usize) -> bool {
+        let Some(big) = self.big else { return false };
+        let parts = big.parts.borrow();
+        !big.paged.borrow_mut().go(usize::MAX, most, &mut |k, st| {
+            sheet::lay_in(self.t, self.kind, parts.get(k), st, &self.with(), &mut |_| {});
+            [0; 4]
+        })
+    }
+
+    /// How many pages, counted to the end.
+    pub fn pages(&self) -> i32 {
+        self.go(usize::MAX);
+        match self.big {
+            Some(big) => self.known(&big.paged.borrow(), big),
+            None => self.lay(&mut |_| {}).pages,
+        }
+    }
+
+    pub fn block(&self, at: usize) -> neo_page::Block {
+        self.big.map_or_else(|| neo_page::block_at(self.t, self.kind, at), |b| b.block(self.t, at))
+    }
+
     pub fn caret(&self, at: usize) -> (Caret, Total) {
-        sheet::caret(&|f| self.lay(f), at)
+        sheet::caret(&|f| self.near(Near::At(at), f), at)
     }
     pub fn hit(&self, x: i32, y: i32) -> usize {
-        sheet::hit(&|f| self.lay(f), x, y)
+        sheet::hit(&|f| self.near(Near::Y(y, y), f), x, y)
     }
 }
 
@@ -194,11 +306,11 @@ impl Place {
 
     /// One page with its corner at `at`, with nothing of the screen on it.
     pub fn sheet(&self, c: &Canvas, s: &Set, page: i32, pages: i32, at: (i32, i32)) {
-        self.head(c, s, page, pages, crate::quillstyle::title(s.t), at);
+        self.head(c, s, page, pages, titled(s), at);
         let y0 = at.1 - self.px(page * (s.paper.h + GAP));
         let (_, top, _, bottom) = c.clip();
         let (from, to) = (self.tw(top - y0) - 400, self.tw(bottom - y0) + 400);
-        s.lay(&mut |r| {
+        s.near(Near::Y(from, to), &mut |r| {
             let (_, ay, _, ah) = r.around;
             if r.page == page && (r.y + r.h >= from || ay + ah >= from) && r.y <= to {
                 self.row(c, s, r, None, usize::MAX, (at.0, y0));
@@ -241,7 +353,7 @@ impl Place {
         c.set_clip((0, self.y0(), w(), seen));
         c.rect(0, self.y0(), w(), seen, DESK);
         let (pw, ph) = (self.px(p.w), self.px(p.h));
-        let title = crate::quillstyle::title(s.t);
+        let title = titled(s);
         for k in 0..total.pages {
             let y = y0 + self.px(k * (p.h + GAP));
             if y + ph < self.y0() || y > self.y0() + seen {
@@ -253,7 +365,7 @@ impl Place {
             self.head(c, s, k, total.pages, title, (x0, y));
         }
         let (from, to) = (self.tw(self.y0() - y0) - 400, self.tw(self.y0() + seen - y0) + 400);
-        s.lay(&mut |r| {
+        s.near(Near::Y(from, to), &mut |r| {
             let (_, ay, _, ah) = r.around;
             if r.y + r.h < from && ay + ah < from || r.y > to {
                 return;
@@ -461,6 +573,15 @@ impl Place {
     }
 }
 
+/// The document's title, when its header or footer asks for it.
+fn titled<'a>(s: &Set<'a>) -> &'a str {
+    if [s.paper.header, s.paper.footer].iter().any(|h| h.contains("{title}")) {
+        crate::quillstyle::title(s.t)
+    } else {
+        ""
+    }
+}
+
 /// The face of the words under a picture.
 pub fn caption(s: &Set) -> Face {
     let a = s.sheet.get(Style::Normal);
@@ -500,7 +621,7 @@ pub fn headers(s: &Set, k: i32, pages: i32, title: &str, f: &mut dyn FnMut(&Face
 /// The picture under a place on the paper, with its box.
 pub fn picture_at(s: &Set, x: i32, y: i32) -> Option<(usize, (i32, i32, i32, i32))> {
     let mut found = None;
-    s.lay(&mut |r| {
+    s.near(Near::Y(y - 120, y + 120), &mut |r| {
         let (ax, ay, aw, ah) = r.around;
         let near = 120;
         if r.block.what == What::Picture

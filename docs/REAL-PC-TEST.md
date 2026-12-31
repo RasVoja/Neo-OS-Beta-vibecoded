@@ -630,6 +630,26 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gl. Quill: big documents (31 December 2026, round 112)
+
+About 10 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `QUILL STATS` | a book of some 300 pages; the last line: *Opening: … ms within 1000 ms* |
+| 2 | Open your longest Word file (50 pages or more) by a double click | it opens at once, the page count at the bottom is right |
+| 3 | Ctrl+End, write a line, Ctrl+Home, write a word | letters appear as fast as in a short note |
+| 4 | Ctrl+A, Ctrl+B, then Ctrl+U | all of it bold, then as it was; the cursor back in its place |
+| 5 | Ctrl+A, Delete, then Ctrl+U | an empty page, then the whole text back |
+| 6 | Right click › *Properties…* | pages, words, letters, size and how long opening took |
+| 7 | Ctrl+S, close, open the same file on Windows in Word or LibreOffice | everything is there, the headings too |
+| 8 | Export › PDF, open it on Windows | as many pages as in Quill |
+| 9 | F1, the row about Home and End | Ctrl+Home and Ctrl+End stand there |
+
+The same as a list: 1) the book for the test; 2) your longest Word file; 3) writing at the end and at the beginning; 4) bold on all of it and back; 5) delete all and back; 6) Properties; 7) back in Word; 8) PDF; 9) help.
+
+Please write the numbers from row 1 and how many pages your file has.
+
 ## 4gk. Arena 22: walls, the colonnade, barrels and wrecks (31 December 2026, round 111)
 
 About 15 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**

@@ -22,7 +22,7 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 | Page | The sheet button: A4, A5 or Letter, portrait or landscape, margins, header and footer (a double click on the header opens it too). `{page}`, `{pages}` and `{title}` fill themselves in; a bar `\|` parts left, middle and right |
 | Zoom and count | Bottom right is the zoom, Ctrl and the wheel do the same. Bottom left are the page and the words; a click opens the count of characters and paragraphs |
 | Links | Mark the words, Ctrl+K, type the address, Enter. On a link the status line shows its address, and Ctrl+K changes it (an empty address takes the link off) |
-| Move | Arrows, Home, End; the mouse wheel scrolls |
+| Move | Arrows, Home, End; Ctrl+Home and Ctrl+End to the beginning and the end; the mouse wheel scrolls |
 | See the marks | F5 until *Marks*: the file's own text. There, on every line except the cursor's the marks are hidden |
 | Save | Ctrl+S, or Esc, which saves the changes and closes the window. A plain note stays `.md`. Once it has a font, a colour or a page of its own, it is kept as `.odt` beside it, and the note stays as it was; Quill says so. A `.docx` stays a `.docx` |
 | Open a Word or LibreOffice document | Double click it, `OPEN letter.docx`, or `QUILL OPEN letter.docx` (also `.odt`): fonts, colours, tables and pictures come with it. Its pictures are in the folder `letter.files/` beside it while you change it; saving puts them back |
@@ -44,6 +44,8 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 | `QUILL PAGE <file> A4 LANDSCAPE MARGINS 2.5 HEADER "a \| b \| c"` | paper, margins in cm, header; FOOTER the same |
 | `QUILL TABLE <file> 3x4` | a table at the end |
 | `QUILL COUNT <file>` | pages, words, characters, paragraphs |
+| `QUILL STATS [<file>]` (SR `PERO STANJE`), Neo BASIC `QUILLSTATS "<file>"` | how big the document is and how long Quill needs to open it; with no file, a book of 300 pages made for the measurement |
+| Right click › *Properties…*, or a click on the word count | pages, words, letters, paragraphs, reading time, size and how long opening took |
 | `QUILL PRINT <file> [PAGES 1-3] [600] [TO <f.pcl>]` | a job for a PCL printer |
 | `QUILL TEMPLATES`, `QUILL NEW TEMPLATE cv [<file>]` | the templates, and a document from one |
 | `QUILL SAVE <file> AS ODT\|DOCX\|MD\|TEMPLATE [<name>]` | the document in another kind, or as your own template |
@@ -56,6 +58,7 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 | `CONVERT <file.md> TO DOCX\|ODT` | a note as a Word or LibreOffice document |
 | `QUILL LETTER`, `MAIL`, `MAP`, `WRITE` | letter, `.eml`, map link, quick writing |
 | Arrows, Home, End | the cursor |
+| Ctrl+Home, Ctrl+End | the beginning and the end of the document |
 | Backspace, Delete | delete the letter before and after the cursor; at the start of an item or heading Backspace first makes it plain text, then joins it with the one above |
 | Page Up, Page Down | a page up, a page down |
 | F5 | page, draft, marks |
@@ -90,7 +93,7 @@ In Neo DOS the same chapter is `MANUAL QUILL`; a lesson is `LEARN QUILL`; the sh
 
 **Word and LibreOffice documents.** Quill reads and writes them itself, in Rust (`neo-office.library`), with no LibreOffice inside. What it keeps: headings and styles (also ones named in Serbian, such as *Naslov 1*), fonts, sizes, colours, the marker, alignment, spacing, indents, tab stops, lists with levels, to-do boxes, links, quotes, tables with merged cells, pictures with their size and place, the paper, margins, header and footer. What it does not keep: comments, text boxes, columns, tracked changes (deletions are left out, insertions stay), and real footnotes: a footnote's text goes to the end of the document with a raised number. When a document has such things, Quill says how many on opening and once keeps the original beside it as `<name>.orig.docx` (or `.orig.odt`). Inspired by: PageBasics (BasicWorks, MorphOS 3.21, 2026), Pandoc's DOCX and ODT readers (John MacFarlane, 2006), Amiga datatypes (1992). For a full office: LibreOffice in the Linux box (steps 1026, 1090, 1338).
 
-Limits now: one document up to 46 KiB of text in the window, a Word or LibreOffice file up to 12 MB; RTF comes next; text goes round a picture only when it stands left or right; the window waits like a dialog (Neo DOS goes on after it closes).
+Limits now: one document up to 4 MB of text (some 1,300 pages), a Word or LibreOffice file up to 64 MB; a longer one is not opened, so nothing of it can be lost; RTF comes next; text goes round a picture only when it stands left or right; the window waits like a dialog (Neo DOS goes on after it closes).
 
 ## Lesson
 

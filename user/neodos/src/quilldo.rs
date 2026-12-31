@@ -7,6 +7,7 @@
 //!
 //! Inspired by: Word's formatting toolbar and ruler (1989 to 1993).
 
+use crate::quillbig::Near;
 use crate::quilldress::{Panel, What, PALETTE, SIZES};
 use crate::quillpage::{Ask, Dress, Env, Page};
 use crate::quillpaper::{Set, ZOOMS};
@@ -30,8 +31,8 @@ pub enum Did {
     Print(i32, i32, i32),
 }
 
-fn set<'a>(page: &Page, doc: &'a Doc, e: Env<'a>) -> Set<'a> {
-    Set::new(doc.text(), page.kind, e.shell, e.folder)
+fn set<'a>(page: &Page, doc: &'a Doc<'a>, e: Env<'a>) -> Set<'a> {
+    Set::of(doc, page.kind, e.shell, e.folder)
 }
 
 /// Keys that change the text at once, without a list.
@@ -39,35 +40,22 @@ pub fn silent(c: u8) -> bool {
     matches!(c, b'f' | b'g'..=b'j' | b'u'..=b'x')
 }
 
-/// A place as "this far into block so and so", which attribute lines put
-/// over the blocks do not move.
-fn spot(t: &str, kind: Kind, at: usize) -> (usize, usize) {
-    let (mut k, mut found) = (0, (0, 0));
-    neo_page::blocks(t, kind, &mut |b| {
-        if b.inner.0 <= at {
-            found = (k, at - b.inner.0);
-        }
-        k += 1;
-    });
-    found
-}
-
-fn there(t: &str, kind: Kind, (block, far): (usize, usize)) -> usize {
-    let (mut k, mut at) = (0, 0);
-    neo_page::blocks(t, kind, &mut |b| {
-        if k == block {
-            at = b.inner.0 + far;
-        }
-        k += 1;
-    });
-    at.min(t.len())
-}
-
 /// Attributes on the marked paragraphs, which stay marked.
 fn dress_blocks(page: &mut Page, doc: &mut Doc, sel: Marked, f: &dyn Fn(&mut rich::Attrs)) -> Marked {
-    let kept = sel.map(|(s, e)| (spot(doc.text(), page.kind, s), spot(doc.text(), page.kind, e)));
+    // Of what changes only the first paragraph's own line stands before
+    // the marked words' start, and nothing after their end.
+    let line = |doc: &Doc, at: usize| {
+        doc.text()[at..].split_inclusive('\n').next().map_or(0, |l| if rich::is_attrs(l) { l.len() } else { 0 })
+    };
+    let kept = sel.map(|(s, e)| {
+        let b = neo_page::big::begins(doc.text(), page.kind, &doc.big.block(doc.text(), s));
+        (b, line(doc, b), doc.n - e)
+    });
     page.block_attrs(doc, sel, f);
-    let sel = kept.map(|(s, e)| (there(doc.text(), page.kind, s), there(doc.text(), page.kind, e)));
+    let sel = kept.zip(sel).map(|((b, was, tail), (s, _))| {
+        let e = doc.n - tail;
+        ((s + line(doc, b)).saturating_sub(was).min(e), e)
+    });
     if let Some((_, e)) = sel {
         doc.at = e;
     }
@@ -76,7 +64,8 @@ fn dress_blocks(page: &mut Page, doc: &mut Doc, sel: Marked, f: &dyn Fn(&mut ric
 
 pub fn key(page: &mut Page, doc: &mut Doc, c: u8, sel: Marked) -> Marked {
     let align = |a: Align| move |x: &mut rich::Attrs| x.align = Some(a);
-    let look = neo_page::look_at(doc.text(), page.kind, sel.map_or(doc.at, |s| s.1));
+    let at = sel.map_or(doc.at, |s| s.1);
+    let look = neo_page::look_in(doc.text(), page.kind, &doc.big.block(doc.text(), at), at);
     let wait = page.wait.unwrap_or_default();
     let raise = |r: i8| Some(if wait.raise.unwrap_or(look.raise) == r { 0 } else { r });
     match c {
@@ -167,14 +156,15 @@ pub fn open(page: &Page, doc: &Doc, e: Env, c: u8, sel: Marked) -> Option<Panel>
         }
         b'q' => {
             let mut p = Panel::new(What::Print, 0);
-            let pages = s.lay(&mut |_| {}).pages;
+            let pages = s.pages();
             (p.field[0].v, p.field[1].v) = (1, pages);
             Some(p)
         }
         b'o' => {
             let mut p = Panel::new(What::Count, 0);
+            p.size = (s.t.len(), doc.big.opened.get());
             p.counted[0] = count(s.t, true, None);
-            p.counted[0][0] = if page.fonts { s.lay(&mut |_| {}).pages as u32 } else { 0 };
+            p.counted[0][0] = if page.fonts { s.pages() as u32 } else { 0 };
             if sel.is_some() {
                 p.counted[1] = count(s.t, true, sel);
             }
@@ -189,7 +179,10 @@ pub fn open(page: &Page, doc: &Doc, e: Env, c: u8, sel: Marked) -> Option<Panel>
 pub fn count(t: &str, styled: bool, sel: Marked) -> [u32; 5] {
     let mut n = [0u32; 5];
     let within = |at: usize| sel.is_none_or(|(s, e)| at >= s && at < e);
-    if !styled {
+    if styled {
+        return count_in(t, Kind::Md, (0, t.len()), sel);
+    }
+    {
         let mut word = false;
         for (at, ch) in t.char_indices().filter(|c| within(c.0)) {
             let gap = ch.is_whitespace();
@@ -199,14 +192,20 @@ pub fn count(t: &str, styled: bool, sel: Marked) -> [u32; 5] {
             n[3] += !gap as u32;
             n[4] += (ch == '\n' && at > 0 && !t[..at].ends_with('\n')) as u32;
         }
-        return n;
     }
-    neo_page::blocks(t, Kind::Md, &mut |b| {
+    n
+}
+
+/// The same in one part of a document with styles (step 1660).
+pub fn count_in(t: &str, kind: Kind, part: (usize, usize), sel: Marked) -> [u32; 5] {
+    let mut n = [0u32; 5];
+    let within = |at: usize| sel.is_none_or(|(s, e)| at >= s && at < e);
+    neo_page::blocks_in(t, kind, part, &mut |b| {
         if b.what.is_object() {
             return;
         }
         let (mut word, mut some) = (false, false);
-        neo_page::letters(t, Kind::Md, b, &mut |l| {
+        neo_page::letters(t, kind, b, &mut |l| {
             if !within(l.at) {
                 word = false;
                 return;
@@ -246,11 +245,11 @@ pub fn panel(page: &mut Page, doc: &mut Doc, e: Env, p: &Panel, pick: Option<u32
         }
         What::Styles if k < NAMES.len() => {
             let (s, e) = sel.unwrap_or((doc.at, doc.at));
-            page.change(doc, |t| t.set_style(s, e, STYLES[k]));
+            page.set_style(doc, (s, e), STYLES[k]);
             return Did::Text(None);
         }
         What::Styles => {
-            page.change(doc, |t| quillstyle::write_set(t, k - NAMES.len()));
+            page.settings(doc, |t| quillstyle::write_set(t, k - NAMES.len()));
         }
         What::Zoom => match ZOOMS.get(k) {
             Some(z) => page.place.zoom = *z,
@@ -268,7 +267,7 @@ pub fn panel(page: &mut Page, doc: &mut Doc, e: Env, p: &Panel, pick: Option<u32
                 let s = set(page, doc, e);
                 let mut now = 0;
                 let at = page.block(doc).outer.0;
-                s.lay(&mut |r| {
+                s.near(Near::At(at), &mut |r| {
                     if r.block.outer.0 == at {
                         now = r.around.2;
                     }
@@ -311,7 +310,7 @@ pub fn panel(page: &mut Page, doc: &mut Doc, e: Env, p: &Panel, pick: Option<u32
         }
         What::Paper => {
             let v = |k: usize| p.field[k].v;
-            page.change(doc, |t| {
+            page.settings(doc, |t| {
                 let size = rich::SIZES[(v(0) as usize).min(2)].0;
                 set_page(t, Some(size), Some(v(1) == 1));
                 quillstyle::margins(t, [v(2), v(3), v(4), v(5)]);
@@ -378,7 +377,8 @@ fn table(page: &mut Page, doc: &mut Doc, e: Env, k: usize) {
 fn widen(page: &mut Page, doc: &mut Doc, e: Env, at: usize, col: usize, by: i32) -> bool {
     let found = {
         let s = set(page, doc, e);
-        sheet::columns(s.t, at, &s.paper, &s.sheet, &s.ty).map(|c| (c, s.paper.wide()))
+        let (a, z) = doc.big.parts.borrow().near(at);
+        sheet::columns(&s.t[a..z], at - a, &s.paper, &s.sheet, &s.ty).map(|c| (c, s.paper.wide()))
     };
     let Some(((mut cols, n), wide)) = found else { return false };
     if col >= n {
@@ -433,7 +433,7 @@ pub fn hold(page: &Page, doc: &Doc, e: Env, x: i32, y: i32) -> Option<Drag> {
         return None;
     }
     let mut found = None;
-    s.lay(&mut |r| {
+    s.near(Near::Y(ty, ty), &mut |r| {
         let (ax, ay, aw, ah) = r.around;
         if let Is::Cell { col, .. } = r.block.what {
             if (tx - ax - aw).abs() < near && (ay..ay + ah).contains(&ty) {
@@ -480,7 +480,11 @@ pub fn release(
             } else {
                 Stop::Left
             };
-            page.change(doc, |t| quillstyle::drop(t, h, tw, kind, paper, ind));
+            if matches!(h, quillstyle::Hold::Left | quillstyle::Hold::Right) {
+                page.settings(doc, |t| quillstyle::drop(t, h, tw, kind, paper, ind));
+            } else {
+                page.change(doc, |t| quillstyle::drop(t, h, tw, kind, paper, ind));
+            }
             None
         }
         Drag::Picture(at, side, wide, from) => {

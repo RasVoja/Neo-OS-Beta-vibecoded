@@ -50,7 +50,11 @@ pub(crate) fn get() -> &'static str {
 /// not live in BUF.
 pub(crate) fn set(text: &[u8]) -> usize {
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(BUF) };
-    let n = text.len().min(buf.len() - 5);
+    let mut n = text.len().min(buf.len() - 5);
+    // Never half a letter.
+    while n < text.len() && n > 0 && text[n] & 0xC0 == 0x80 {
+        n -= 1;
+    }
     buf[..4].copy_from_slice(b"set\n");
     buf[4..4 + n].copy_from_slice(&text[..n]);
     buf[4 + n] = 0;

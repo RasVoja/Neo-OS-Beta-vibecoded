@@ -630,6 +630,26 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gl. Pero: veliki dokumenti (31. decembar 2026, runda 112)
+
+Oko 10 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `QUILL STATS` | knjiga od oko 300 strana; poslednji red: *Otvaranje: … ms u granici 1000 ms* |
+| 2 | Otvori dvoklikom svoj najduži Word fajl (50 strana ili više) | otvara se odmah, broj strana dole je tačan |
+| 3 | Ctrl+End, napiši red, Ctrl+Home, napiši reč | slova se pojavljuju brzo kao u kratkoj belešci |
+| 4 | Ctrl+A, Ctrl+B, pa Ctrl+U | sve podebljano, pa kako je bilo; kursor je opet na svom mestu |
+| 5 | Ctrl+A, Delete, pa Ctrl+U | prazna strana, pa ceo tekst nazad |
+| 6 | Desni klik › *Svojstva…* | strane, reči, znakovi, veličina i koliko je trajalo otvaranje |
+| 7 | Ctrl+S, zatvori, otvori isti fajl na Windows-u u Word-u ili LibreOffice-u | sve je tu, i naslovi |
+| 8 | Izvoz › PDF, otvori ga na Windows-u | strana koliko i u Peru |
+| 9 | F1, red o tasterima Home i End | tu su Ctrl+Home i Ctrl+End |
+
+Isto kao lista: 1) probna knjiga; 2) tvoj najduži Word fajl; 3) pisanje na kraju i na početku; 4) sve podebljano i nazad; 5) obriši sve i vrati; 6) Svojstva; 7) nazad u Word; 8) PDF; 9) pomoć.
+
+Napiši brojeve iz reda 1 i koliko strana ima tvoj fajl.
+
 ## 4gk. Arena 22: zidovi, kolonada, burad i olupine (31. decembar 2026, runda 111)
 
 Oko 15 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**

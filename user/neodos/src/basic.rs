@@ -322,6 +322,10 @@ pub fn help_after_error() -> bool {
 static mut MACHINE: core::mem::MaybeUninit<neo_basic::Basic<'static>> = core::mem::MaybeUninit::uninit();
 static mut MACHINE_MADE: bool = false;
 
+/// Never inlined: the 57 KB it makes the machine in would otherwise stay on
+/// the stack for as long as the program runs, and a deep command (a PDF, a
+/// long document) had no room left.
+#[inline(never)]
 fn machine() -> &'static mut neo_basic::Basic<'static> {
     // Safe: Neo DOS runs one command at a time; the value is written once
     // before the first reference to it is made.
