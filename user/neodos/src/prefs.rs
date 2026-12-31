@@ -73,7 +73,7 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 62] = [
+const PREFS: [Pref; 63] = [
     // Step 1379: the awards' one switch (Prefs › User and profiles › Awards).
     p(
         PROFILE,
@@ -143,6 +143,15 @@ const PREFS: [Pref; 62] = [
         "barmini",
         "SOUNDBOX MINI ON|OFF",
         "mini plejer player bar traka muzika music soundbox gramofon winamp jacina volume",
+        false,
+    ),
+    // Step 1530.
+    p(
+        SOUND,
+        ("Kvalitet muzike", "Music quality"),
+        "soundquality",
+        "SOUNDBOX QUALITY FULL|SAVE|EXACT",
+        "kvalitet quality muzika music khz hz stereo bit perfect tačan tacan štednja stednja hifi soundbox rate",
         false,
     ),
     // Step 1346.

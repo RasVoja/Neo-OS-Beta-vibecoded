@@ -508,6 +508,14 @@ pub fn play_mix(any: Handle, frames: &mut [i16]) -> Result<usize, Error> {
         .map(|n| n as usize)
 }
 
+/// `which` for `hardware`: the music queue (step 1530). Four words of 32
+/// bits: what (0 frames follow, 1 stop and forget, 2 only ask), the rate,
+/// the bits (bit 8: exact, nothing mixed in), how many frames; then the
+/// frames, left and right, 32 bits each. The answer in the same place:
+/// 0 no card or 1 with the card's bits from bit 8, the card's rate, the
+/// milliseconds that wait, the frames taken.
+pub const HW_MUSIC: u64 = 60;
+
 /// `which` for `hardware`: a moment (step 1468, `neo-sound.library`): 16-bit
 /// mono samples at 24 kHz, one second at most, mixed into whatever plays
 /// and never louder than it; the call returns at once. Any handle of the

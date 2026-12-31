@@ -125,6 +125,7 @@ mod guide;
 mod hands;
 mod health;
 mod helpfb;
+mod hifi;
 mod hw;
 mod iconedit;
 mod iconsets;
@@ -5001,6 +5002,7 @@ fn set_var(arg: &str) {
     // Step 1471: the quiet bed of sound, and what keeps it quiet.
     ambient::apply_env(name, text);
     gramwin::apply_env(name, text);
+    hifi::apply_env(name, text);
     // Steps 1468 and 1473: the desk's moments and clicks.
     soundfont::apply_env(name, text);
     // Round 44: the night light, the zoom lens and the CRT come back.

@@ -48,6 +48,11 @@ pub trait Host {
     fn ui(&mut self, _op: u8, _n: [i64; 4], _words: &str) -> i64 {
         UI_NONE
     }
+    /// `SOUND$("rate")` (step 1530): what the sound card plays: `rate`,
+    /// `bits`, `quality`, `card`; written into `out`, its length back.
+    fn sound(&mut self, _word: &str, _out: &mut [u8]) -> usize {
+        0
+    }
     /// `BEEP ms[, hz]` (step 264): a tone; nothing where there is no sound.
     fn beep(&mut self, _ms: i64, _hz: i64) {}
     /// Step 260: reads `path` (a Neo DOS path) from byte `offset` into
@@ -3143,6 +3148,19 @@ impl<'p> Basic<'p> {
                 break;
             }
             return Ok(Some((func(f, &args[..n], self.marks)?, q)));
+        }
+        if let Some(q) = self.kw(p, end, "SOUND$(").or_else(|| self.kw(p, end, "ZVUK$(")) {
+            let (v, q) = self.expr(host, q, end)?;
+            let q = self.ws(q, end);
+            if q >= end || self.src[q] != b')' {
+                return Err("syntax error");
+            }
+            let Val::Str(word) = v else { return Err("type mismatch") };
+            let mut b = [0u8; 24];
+            let n = host.sound(word.as_str(), &mut b).min(b.len());
+            let mut t = Text::new();
+            t.push(&b[..n]);
+            return Ok(Some((Val::Str(t), q + 1)));
         }
         for (name, f) in [("LEN(", 0), ("ABS(", 1), ("STR$(", 2), ("CHR$(", 3)] {
             if let Some(q) = self.kw(p, end, name) {

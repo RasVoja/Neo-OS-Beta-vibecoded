@@ -29,6 +29,13 @@ impl neo_basic::Host for DosHost<'_> {
         command(self.shell, self.hist, cmd, self.depth + 1).unwrap_or(0)
     }
 
+    fn sound(&mut self, word: &str, out: &mut [u8]) -> usize {
+        let mut t = neo_rt::lang::Txt::new();
+        crate::hifi::basic(word, &mut t);
+        let n = t.as_str().len().min(out.len());
+        out[..n].copy_from_slice(&t.as_str().as_bytes()[..n]);
+        n
+    }
     fn lux(&mut self, words: &str) -> i64 {
         crate::libapis::lux(self.shell, self.hist, words);
         0

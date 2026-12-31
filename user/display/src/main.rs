@@ -2426,6 +2426,8 @@ const MIN_H: i32 = 40;
 const DOUBLE_CLICK_TICKS: u32 = 50;
 /// Neo DOS's HANDS (steps 1505 and 1506), packed: the double click in
 /// milliseconds, the pointer's speed << 16, left hand << 24, mouse keys
+/// Step 1530: 0 full, 1 saving, 2 exact.
+static MUSIC_QUALITY: AtomicU64 = AtomicU64::new(0);
 /// << 25.
 static HANDS: AtomicU64 = AtomicU64::new(500 | 5 << 16);
 /// How far apart the two clicks may be, in ticks.
@@ -5705,6 +5707,13 @@ const HUB_CTLS: [&[Ctl]; 9] = [
     ],
     &[
         Ctl::Choice(("Zvuk sistema", "System sound"), ON_OFF, 0, &["setenv save zvuk on", "setenv save zvuk off"]),
+        // Step 1530.
+        Ctl::Choice(
+            ("Kvalitet muzike", "Music quality"),
+            &[("Pun", "Full"), ("Štednja", "Saving"), ("Tačan", "Exact")],
+            55,
+            &["soundbox quality full", "soundbox quality save", "soundbox quality exact"],
+        ),
         Ctl::Choice(
             ("Profil zvuka", "Sound profile"),
             &[("Svaki dan", "Everyday"), ("Studio", "Studio")],
@@ -6053,6 +6062,7 @@ fn prefs_now(id: u8) -> Option<u64> {
         35 => Some(BUTTON_SET.load(Ordering::Relaxed)),
         34 => Some(QUILL.load(Ordering::Relaxed) & 15),
         44 | 45 => Some(QUILL.load(Ordering::Relaxed) >> ((id - 43) * 4) & 15),
+        55 => Some(MUSIC_QUALITY.load(Ordering::Relaxed)),
         // Steps 1505 and 1506.
         46 => Some(HANDS.load(Ordering::Relaxed) >> 16 & 0xFF),
         47 | 48 => Some(HANDS.load(Ordering::Relaxed) >> (id - 23) & 1),
@@ -6078,6 +6088,7 @@ fn menu_setting(key: u64, v: u64) {
         20 => ARENA22.store(v, Ordering::Relaxed),
         21 => QUILL.store(v, Ordering::Relaxed),
         22 => HANDS.store(v, Ordering::Relaxed),
+        23 => MUSIC_QUALITY.store(v.min(2), Ordering::Relaxed),
         1 => MENU_FLAT.store(v != 0, Ordering::Relaxed),
         2 => MENU_EXPERT.store(v != 0, Ordering::Relaxed),
         3 => MENU_NAMES.store(v != 0, Ordering::Relaxed),

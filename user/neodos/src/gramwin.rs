@@ -27,7 +27,8 @@
 //! CDTV player (Commodore, 1991), the CD32 player (Commodore, 1993),
 //! Winamp (Nullsoft, 1997).
 
-use crate::{tr, Shell, KEYBOARD};
+use crate::hifi::{self, Out};
+use crate::{tr, Shell};
 use neo_gfx::ctxmenu::{Colors, Entry};
 use neo_gfx::{Canvas, Event, Window};
 use neo_rt::lang::Txt;
@@ -297,9 +298,8 @@ pub fn now_ms() -> u64 {
 struct Player {
     file: Option<neo_rt::Handle>,
     format: Option<neo_wave::Format>,
-    reader: Option<neo_wave::Reader>,
     /// An MP3 track: its start, the file's end (its frames go through
-    /// the MP3 stream instead of `reader`).
+    /// the MP3 stream).
     mp3: Option<neo_wave::mp3::Head>,
     /// A radio station (step 1346), and why the last one did not play.
     radio: Option<crate::radio::Tuned>,
@@ -314,12 +314,8 @@ struct Player {
     playing: bool,
     /// The card took the sound (false: no card, the clock still runs).
     heard: bool,
-    /// The loudest sample of the last quarter second, 0 to 100, for the
-    /// VU meter (step 996).
-    level: u32,
-    /// The card answers only once the piece has played (HDA): the window
-    /// then sleeps less between pieces.
-    waits: bool,
+    /// The way to the card (step 1530), with the levels of both sides.
+    out: Out,
 }
 
 /// The music's own volume (step 1347, `+` and `-`, the wheel over the mini
@@ -327,9 +323,6 @@ struct Player {
 static VOLUME: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(100);
 fn volume() -> u32 {
     VOLUME.load(core::sync::atomic::Ordering::Relaxed)
-}
-fn loud(v: i16) -> i16 {
-    (v as i32 * volume() as i32 / 100) as i16
 }
 
 /// Tells the desk's mini player the track's name.
@@ -348,7 +341,7 @@ fn tell_name(name: &str) {
 fn tell_state(player: &Player) {
     let mut bars = [0u8; 8];
     if player.playing {
-        let b = bands(heard_window(player.at()));
+        let b = bands(hifi::heard(player.at()));
         for (k, v) in bars.iter_mut().enumerate() {
             *v = (b[2 * k].max(b[2 * k + 1]) * 15 / 100) as u8;
         }
@@ -393,7 +386,6 @@ impl Player {
         Player {
             file: None,
             format: None,
-            reader: None,
             mp3: None,
             radio: None,
             why: None,
@@ -403,8 +395,7 @@ impl Player {
             base: 0,
             playing: false,
             heard: true,
-            level: 0,
-            waits: false,
+            out: Out::new(),
         }
     }
 
@@ -413,10 +404,10 @@ impl Player {
             let _ = neo_rt::close(f);
         }
         self.format = None;
-        self.reader = None;
         self.mp3 = None;
         self.radio = None;
         self.playing = false;
+        self.out.clear();
     }
 
     /// Where the track is, in milliseconds.
@@ -468,7 +459,6 @@ impl Player {
         self.off = fm.data + (frames * fb).min(fm.data_len - fm.data_len % fb);
         self.file = Some(f);
         self.format = Some(fm);
-        self.reader = Some(neo_wave::Reader::new(fm));
         self.base = ms;
         self.fed = ms;
         self.start = now_ms();
@@ -480,6 +470,7 @@ impl Player {
         if self.playing {
             self.base = self.at();
             self.playing = false;
+            self.out.clear();
         }
     }
 
@@ -497,201 +488,103 @@ impl Player {
         }
     }
 
-    /// Sends the next quarter seconds while the card is less than 0.6 s
-    /// ahead of the clock. Returns false at the end of the file.
+    /// Keeps up to 0.6 s with the card. Returns false at the end of the
+    /// file (or of a station).
     fn feed(&mut self) -> bool {
-        if self.radio.is_some() {
-            return self.feed_radio();
-        }
-        if self.mp3.is_some() {
-            return self.feed_mp3();
-        }
-        let (Some(f), Some(fm)) = (self.file, self.format) else { return false };
-        let end = fm.data + fm.data_len;
-        // Safe: one command at a time; the buffers are the window's.
-        let (raw, pcm, bytes) = unsafe {
-            (
-                &mut *core::ptr::addr_of_mut!(RAW),
-                &mut *core::ptr::addr_of_mut!(PCM),
-                &mut *core::ptr::addr_of_mut!(BYTES),
-            )
-        };
-        while self.playing && self.fed < self.at() + 600 {
-            if self.off >= end {
-                return self.fed > self.at();
-            }
-            let fb = fm.frame_bytes().max(1);
-            let want = (end - self.off).min(raw.len() - raw.len() % fb);
-            let got = neo_rt::read(f, &mut raw[..want], self.off as u64).unwrap_or(0);
-            if got == 0 {
-                self.off = end;
-                continue;
-            }
-            let Some(r) = self.reader.as_mut() else { return false };
-            let (used, n) = r.push(&raw[..got], &mut pcm[..]);
-            self.off += used.max(fb);
-            for (k, v) in pcm[..n].iter().enumerate() {
-                bytes[2 * k..2 * k + 2].copy_from_slice(&loud(*v).to_le_bytes());
-            }
-            let asked = now_ms();
-            let got = neo_rt::hardware(KEYBOARD, 40, &mut bytes[..2 * n]).unwrap_or(0);
-            self.heard = bytes[..got.min(6)].starts_with(b"Played");
-            let peak = pcm[..n].iter().map(|v| v.unsigned_abs() as u32).max().unwrap_or(0);
-            self.level = peak * 100 / 32768;
-            keep_last(&pcm[..n], self.fed);
-            self.fed += neo_wave::ms(n);
-            // The sound chip (HDA) plays a clip to its end before it
-            // answers, so the card is never ahead of the clock: one piece
-            // per round, then the window reads its keys and draws again
-            // (the fix for a Gramophone that stood at 0:00 with a card).
-            self.waits = now_ms().saturating_sub(asked) >= neo_wave::ms(n) / 2;
-            if self.waits {
-                break;
-            }
-        }
-        true
-    }
-}
-
-impl Player {
-    /// The MP3 side of `feed`: up to 16 KiB of the file at a time through
-    /// the decoder, the same quarter seconds to the card.
-    fn feed_mp3(&mut self) -> bool {
-        let (Some(f), Some(m)) = (self.file, self.mp3) else { return false };
-        let end = m.start + m.len;
-        // Safe: one command at a time; the buffers are the window's.
-        let (raw, pcm, bytes, st) = unsafe {
-            (
-                &mut *core::ptr::addr_of_mut!(MP3RAW),
-                &mut *core::ptr::addr_of_mut!(PCM),
-                &mut *core::ptr::addr_of_mut!(BYTES),
-                &mut *core::ptr::addr_of_mut!(MP3),
-            )
-        };
-        while self.playing && self.fed < self.at() + 600 {
-            if self.off >= end {
-                return self.fed > self.at();
-            }
-            let want = (end - self.off).min(raw.len());
-            let got = neo_rt::read(f, &mut raw[..want], self.off as u64).unwrap_or(0);
-            if got == 0 {
-                self.off = end;
-                continue;
-            }
-            let last = self.off + got >= end;
-            let (used, n) = st.push(&raw[..got], &mut pcm[..], last);
-            self.off += if used == 0 && n == 0 { got } else { used };
-            if n == 0 {
-                continue;
-            }
-            for (k, v) in pcm[..n].iter().enumerate() {
-                bytes[2 * k..2 * k + 2].copy_from_slice(&loud(*v).to_le_bytes());
-            }
-            let asked = now_ms();
-            let got = neo_rt::hardware(KEYBOARD, 40, &mut bytes[..2 * n]).unwrap_or(0);
-            self.heard = bytes[..got.min(6)].starts_with(b"Played");
-            let peak = pcm[..n].iter().map(|v| v.unsigned_abs() as u32).max().unwrap_or(0);
-            self.level = peak * 100 / 32768;
-            keep_last(&pcm[..n], self.fed);
-            self.fed += neo_wave::ms(n);
-            self.waits = now_ms().saturating_sub(asked) >= neo_wave::ms(n) / 2;
-            if self.waits {
-                break;
-            }
-        }
-        true
-    }
-
-    /// A station's side of `feed`: what came goes through the decoder. The
-    /// clock stands still while the network is behind.
-    fn feed_radio(&mut self) -> bool {
-        let Some(r) = self.radio.as_mut() else { return false };
-        r.fill();
-        // Safe: one command at a time; the buffers are the window's.
-        let (pcm, bytes, st) = unsafe {
-            (
-                &mut *core::ptr::addr_of_mut!(PCM),
-                &mut *core::ptr::addr_of_mut!(BYTES),
-                &mut *core::ptr::addr_of_mut!(MP3),
-            )
-        };
-        let at = self.base + now_ms().saturating_sub(self.start);
-        // About a second is gathered before the first sound and after a
-        // pause of the network.
-        let behind = self.fed <= at;
-        if behind && r.waiting().len() < 16_000 && !r.ended() {
-            self.base = self.fed;
-            self.start = now_ms();
-            self.level = 0;
-            return true;
-        }
-        if behind {
-            self.base = self.fed;
-            self.start = now_ms();
-        }
-        while self.fed < self.base + now_ms().saturating_sub(self.start) + 600 {
-            let (used, n) = st.push(&r.waiting()[..r.waiting().len().min(16384)], &mut pcm[..], r.ended());
-            r.used(used);
-            if n == 0 {
-                if used > 0 && !r.waiting().is_empty() {
-                    continue;
+        if let Some(r) = self.radio.as_mut() {
+            r.fill();
+            // About a second is gathered before the first sound and after
+            // a pause of the network: the clock stands still meanwhile.
+            let (few, over) = (r.waiting().len() < 16_000, r.ended());
+            if self.fed <= self.at() && self.out.empty() {
+                self.base = self.fed;
+                self.start = now_ms();
+                if few && !over {
+                    self.out.levels = [0; 2];
+                    return true;
                 }
-                return !r.ended() || self.fed > self.base + now_ms().saturating_sub(self.start);
             }
-            for (k, v) in pcm[..n].iter().enumerate() {
-                bytes[2 * k..2 * k + 2].copy_from_slice(&loud(*v).to_le_bytes());
+        }
+        while self.playing && self.fed < self.at() + 600 {
+            if self.out.empty() {
+                match self.piece() {
+                    Some(0) => return true,
+                    Some(_) => {}
+                    None => return self.fed > self.at(),
+                }
             }
-            let asked = now_ms();
-            let got = neo_rt::hardware(KEYBOARD, 40, &mut bytes[..2 * n]).unwrap_or(0);
-            self.heard = bytes[..got.min(6)].starts_with(b"Played");
-            let peak = pcm[..n].iter().map(|v| v.unsigned_abs() as u32).max().unwrap_or(0);
-            self.level = peak * 100 / 32768;
-            keep_last(&pcm[..n], self.fed);
-            self.fed += neo_wave::ms(n);
-            self.waits = now_ms().saturating_sub(asked) >= neo_wave::ms(n) / 2;
-            if self.waits {
-                break;
+            self.fed += self.out.send();
+            self.heard = self.out.card.there;
+            if self.heard {
+                // The clock follows the card: what went, less what waits.
+                let at = self.fed.saturating_sub(self.out.card.waits as u64);
+                if at.abs_diff(self.at()) > 40 {
+                    self.base = at;
+                    self.start = now_ms();
+                }
+                if !self.out.empty() {
+                    break;
+                }
             }
         }
         true
+    }
+
+    /// Decodes the next piece into `out`: its frames, 0 when the network
+    /// is behind, None at the end.
+    fn piece(&mut self) -> Option<usize> {
+        // Safe: one command at a time; the buffers are the window's.
+        let (raw, st) = unsafe { (&mut *core::ptr::addr_of_mut!(RAW), &mut *core::ptr::addr_of_mut!(MP3)) };
+        let room = hifi::room();
+        if let Some(r) = self.radio.as_mut() {
+            loop {
+                let (used, n) = st.frames(&r.waiting()[..r.waiting().len().min(16384)], room, r.ended());
+                r.used(used);
+                if n > 0 {
+                    self.out.load(n, st.rate(), 16, volume(), self.fed);
+                    return Some(n);
+                }
+                if used == 0 || r.waiting().is_empty() {
+                    return if r.ended() { None } else { Some(0) };
+                }
+            }
+        }
+        let f = self.file?;
+        if let Some(m) = self.mp3 {
+            let end = m.start + m.len;
+            while self.off < end {
+                let want = (end - self.off).min(raw.len());
+                let got = neo_rt::read(f, &mut raw[..want], self.off as u64).unwrap_or(0);
+                if got == 0 {
+                    break;
+                }
+                let (used, n) = st.frames(&raw[..got], room, self.off + got >= end);
+                self.off += if used == 0 && n == 0 { got } else { used };
+                if n > 0 {
+                    self.out.load(n, st.rate(), 16, volume(), self.fed);
+                    return Some(n);
+                }
+            }
+            return None;
+        }
+        let fm = self.format?;
+        let fb = fm.frame_bytes().max(1);
+        let want = (fm.data + fm.data_len).saturating_sub(self.off).min(raw.len() / fb * fb);
+        let got = neo_rt::read(f, &mut raw[..want], self.off as u64).unwrap_or(0);
+        let (used, n) = neo_wave::full::wav(&fm, &raw[..got], room);
+        if n == 0 {
+            return None;
+        }
+        self.off += used;
+        self.out.load(n, fm.rate, fm.bits as u32, volume(), self.fed);
+        Some(n)
     }
 }
 
 /// The MP3 decoder and 16 KiB of the file (a frame is trusted once the
 /// next one is seen).
 static mut MP3: neo_wave::mp3::Stream = neo_wave::mp3::Stream::new();
-static mut MP3RAW: [u8; 16384] = [0; 16384];
-
-/// The last piece sent to the card and the track's millisecond where it
-/// starts: what the visualisers look at.
-static mut LAST: [i16; 6000] = [0; 6000];
-static mut LAST_N: usize = 0;
-static mut LAST_FROM: u64 = 0;
-
-fn keep_last(pcm: &[i16], from: u64) {
-    // Safe: one command at a time; the buffers are the window's.
-    unsafe {
-        let last = &mut *core::ptr::addr_of_mut!(LAST);
-        let n = pcm.len().min(last.len());
-        last[..n].copy_from_slice(&pcm[..n]);
-        LAST_N = n;
-        LAST_FROM = from;
-    }
-}
-
-/// The 512 samples heard at `at` (track ms), from the last piece.
-fn heard_window(at: u64) -> &'static [i16] {
-    // Safe: as in `keep_last`.
-    unsafe {
-        let last = &*core::ptr::addr_of!(LAST);
-        let n = LAST_N;
-        if n < 512 {
-            return &last[..n];
-        }
-        let k = (at.saturating_sub(LAST_FROM) as usize * neo_wave::RATE as usize / 1000).min(n - 512);
-        &last[k..k + 512]
-    }
-}
+static mut RAW: [u8; 16384] = [0; 16384];
 
 /// Sixteen bands from 60 Hz to 9.6 kHz (Goertzel, 2 cos(2 pi f / 24 kHz)
 /// in 1/16384), each 0 to 100.
@@ -714,12 +607,6 @@ fn bands(w: &[i16]) -> [u32; 16] {
     }
     out
 }
-
-/// A quarter second: 6 000 samples at 24 kHz; the raw bytes for up to
-/// 48 kHz stereo 32-bit.
-static mut PCM: [i16; 6000] = [0; 6000];
-static mut BYTES: [u8; 12000] = [0; 12000];
-static mut RAW: [u8; 8192] = [0; 8192];
 
 // --------------------------------------------------------------- drawing
 
@@ -770,7 +657,9 @@ struct View<'a> {
     at: u64,
     playing: bool,
     heard: bool,
-    level: u32,
+    levels: [u32; 2],
+    /// The file's rate and what the card plays (step 1530).
+    sound: &'a str,
     turn: usize,
     folder: &'a str,
     note: &'a str,
@@ -936,7 +825,7 @@ fn buttons(playing: bool) -> [(i32, i32, Pair, u8); 5] {
 
 /// Step 1412: Gramophone's right-click menu, for the place clicked: on
 /// a track of the list it plays that track; the keys each entry types.
-fn menu(playing: bool, tracks: bool) -> ([Entry<'static>; 12], [&'static [u8]; 12]) {
+fn menu(playing: bool, tracks: bool) -> ([Entry<'static>; 13], [&'static [u8]; 13]) {
     let t = |sr: &'static str, en: &'static str| -> &'static str {
         if crate::dos_lang() >= 2 {
             sr
@@ -953,6 +842,7 @@ fn menu(playing: bool, tracks: bool) -> ([Entry<'static>; 12], [&'static [u8]; 1
             Entry::new(t("Stop", "Stop"), "S").then_line(),
             Entry::new(t("5 sekundi napred", "5 seconds forward"), t("Desno", "Right")).when(playing),
             Entry::new(t("Sledeća koža", "The next skin"), "K"),
+            Entry::new(t("Kvalitet: pun, štednja, tačan", "Quality: full, saving, exact"), "Q"),
             Entry::new(t("Mini plejer na Traci (uklj/isklj)", "Mini player on the Bar (on/off)"), "M"),
             Entry::new(t("Radio stanice (opet R: novi spisak)", "Radio stations (R again: a new list)"), "R")
                 .then_line(),
@@ -961,7 +851,7 @@ fn menu(playing: bool, tracks: bool) -> ([Entry<'static>; 12], [&'static [u8]; 1
             // Step 762: Prefs › Sound.
             Entry::new(t("Podešavanja ovog programa", "Settings of this program"), "Win+,"),
         ],
-        [b"\r", b" ", b"n", b"p", b"s", b"\x1b[C", b"k", b"m", b"r", b"\x1bOP", b"\x1bOQ", b"\0\x01"],
+        [b"\r", b" ", b"n", b"p", b"s", b"\x1b[C", b"k", b"q", b"m", b"r", b"\x1bOP", b"\x1bOQ", b"\0\x01"],
     )
 }
 
@@ -1066,14 +956,18 @@ fn hifi_front(c: &Canvas, v: &View, s: &Skin) {
         line.push("  ");
         line.push(k);
     }
-    line.push("  24 kHz");
+    // The file's own rate stands first on the line under the bar.
+    if let Some(k) = v.sound.find(',').filter(|_| crate::dos_lang() < 2).or_else(|| v.sound.find(" kHz").map(|k| k + 4))
+    {
+        line.push("  ");
+        line.push(&v.sound[..k]);
+    }
     c.text(30, 88, line.as_str(), 1, mix(s.accent, 0x0C0D0F));
-    // Two level bars (left, right: the card gets one channel, so both
-    // follow it), as on a cassette deck.
+    // Two level bars, left and right, as on a cassette deck.
     for (k, name) in ["L", "R"].iter().enumerate() {
         let y = 114 + k as i32 * 12;
         c.text(20, y, name, 1, s.muted);
-        let lit = if v.playing { v.level.min(100) as i32 * 24 / 100 } else { 0 };
+        let lit = if v.playing { v.levels[k].min(100) as i32 * 24 / 100 } else { 0 };
         for b in 0..24 {
             let ink = if b >= lit {
                 0x30343A
@@ -1105,7 +999,7 @@ fn mix(a: u32, b: u32) -> u32 {
 /// Inspired by: Winamp's spectrum and oscilloscope (1997), the analyser
 /// of 1980s hi-fi stacks.
 fn visualiser(c: &Canvas, s: &Skin, v: &View, (x, y, w, h): (i32, i32, i32, i32)) {
-    let win = if v.playing { heard_window(v.at) } else { &[] };
+    let win = if v.playing { hifi::heard(v.at) } else { &[] };
     let scope = v.vis == 2;
     if scope {
         c.rect(x, y + h / 2, w, 1, s.muted);
@@ -1209,6 +1103,7 @@ fn list_side(c: &Canvas, v: &View, s: &Skin) {
         clock(total, &mut t);
     }
     c.text(16, BAR_Y + 14, t.as_str(), 1, s.ink);
+    c.text(150, BAR_Y + 14, v.sound, 1, s.muted);
     if !v.heard && v.playing {
         c.text(
             200,
@@ -1220,7 +1115,7 @@ fn list_side(c: &Canvas, v: &View, s: &Skin) {
     }
     // Step 996: the time on flip cards and a VU meter with a needle.
     flip_cards(c, s, v.at);
-    vu(c, s, (VU_X, VU_Y), 30, if v.playing { v.level } else { 0 });
+    vu(c, s, (VU_X, VU_Y), 30, if v.playing { v.levels[0].max(v.levels[1]) } else { 0 });
     // The buttons.
     for (x, w, label, _) in buttons(v.playing).iter() {
         c.rect(*x, BTN_Y, *w, BTN_H, s.panel);
@@ -1286,7 +1181,7 @@ fn draw_pick(c: &Canvas, s: &Skin, p: &Picker) {
 const PICK_ROWS: usize = 18;
 
 fn draw_help(c: &Canvas, s: &Skin) {
-    let lines: [Pair; 12] = [
+    let lines: [Pair; 13] = [
         ("Hi Fi Sound Box: pomoć (F1)", "Hi Fi Sound Box: help (F1)"),
         ("Gore, dole biraju pesmu; Enter je pušta.", "Up, down choose a track; Enter plays it."),
         ("Razmak: pauza i dalje.", "Space: pause and go on."),
@@ -1304,6 +1199,10 @@ fn draw_help(c: &Canvas, s: &Skin) {
         (
             "+ i -: jačina. K: druga koža. M: mini plejer na Traci.",
             "+ and -: volume. K: another skin. M: mini player on the Bar.",
+        ),
+        (
+            "Q: kvalitet zvuka (pun, štednja, tačan bit po bit).",
+            "Q: the sound's quality (full, saving, exact bit for bit).",
         ),
         (
             "R: radio, prvo srpske stanice; opet R: novi spisak.",
@@ -1351,6 +1250,10 @@ fn once(shell: &mut Shell, arg: &str, start: Option<(Option<&str>, usize)>) -> O
         crate::looks::gramophone(arg);
         return None;
     }
+    if first.eq_ignore_ascii_case("quality") || first.eq_ignore_ascii_case("kvalitet") {
+        hifi::command(arg.split_whitespace().nth(1).unwrap_or(""));
+        return None;
+    }
     if first.eq_ignore_ascii_case("mini") {
         mini(arg.split_whitespace().nth(1).unwrap_or(""));
         return None;
@@ -1359,8 +1262,8 @@ fn once(shell: &mut Shell, arg: &str, start: Option<(Option<&str>, usize)>) -> O
         println!(
             "{}",
             tr(
-                "SOUNDBOX [<fascikla>]: Hi Fi Sound Box u prozoru, režim Disk (DH0:Music/ kad nema fascikle). SOUNDBOX SKIN <ime>. SOUNDBOX MINI ON|OFF: mini plejer na Traci. F1 i F2 u prozoru.",
-                "SOUNDBOX [<folder>]: Hi Fi Sound Box in a window, Disc mode (DH0:Music/ when no folder is given). SOUNDBOX SKIN <name>. SOUNDBOX MINI ON|OFF: the mini player on the Bar. F1 and F2 in the window."
+                "SOUNDBOX [<fascikla>]: Hi Fi Sound Box u prozoru, režim Disk (DH0:Music/ kad nema fascikle). SOUNDBOX SKIN <ime>. SOUNDBOX MINI ON|OFF: mini plejer na Traci. SOUNDBOX QUALITY FULL|SAVE|EXACT: kvalitet zvuka. F1 i F2 u prozoru.",
+                "SOUNDBOX [<folder>]: Hi Fi Sound Box in a window, Disc mode (DH0:Music/ when no folder is given). SOUNDBOX SKIN <name>. SOUNDBOX MINI ON|OFF: the mini player on the Bar. SOUNDBOX QUALITY FULL|SAVE|EXACT: the sound's quality. F1 and F2 in the window."
             )
         );
         return None;
@@ -1450,7 +1353,7 @@ fn once(shell: &mut Shell, arg: &str, start: Option<(Option<&str>, usize)>) -> O
     let mut turn = 0usize;
     let mut last_turn = now_ms();
     let show = |chosen,
-                playing_index,
+                playing_index: Option<usize>,
                 player: &Player,
                 turn,
                 note: &str,
@@ -1458,6 +1361,7 @@ fn once(shell: &mut Shell, arg: &str, start: Option<(Option<&str>, usize)>) -> O
                 manual: Option<usize>,
                 ui: (u8, Option<&Picker>)|
      -> Option<usize> {
+        let sound = if playing_index.is_some() && player.heard { player.out.line() } else { Txt::new() };
         let v = View {
             tracks,
             chosen,
@@ -1465,7 +1369,8 @@ fn once(shell: &mut Shell, arg: &str, start: Option<(Option<&str>, usize)>) -> O
             at: player.at(),
             playing: player.playing,
             heard: player.heard,
-            level: player.level,
+            levels: player.out.levels,
+            sound: sound.as_str(),
             turn,
             folder: folder.as_str(),
             note,
@@ -1737,6 +1642,15 @@ fn once(shell: &mut Shell, arg: &str, start: Option<(Option<&str>, usize)>) -> O
                     note.push(" ");
                     note.push(tr(name.0, name.1).as_str());
                 }
+                // Step 1530: the quality, from the place where it plays.
+                (_, b'q' | b'Q') => {
+                    let q = (hifi::quality() + 1) % 3;
+                    hifi::choose(q);
+                    note = Txt::new();
+                    note.push(tr("Kvalitet:", "Quality:").as_str());
+                    note.push(" ");
+                    note.push(hifi::name(q).as_str());
+                }
                 (_, b'm' | b'M') => {
                     let off = crate::var_text("barmini").is_some_and(|t| t.trim().eq_ignore_ascii_case("off"));
                     crate::looks::keep("barmini", if off { "on" } else { "off" });
@@ -1894,13 +1808,7 @@ fn once(shell: &mut Shell, arg: &str, start: Option<(Option<&str>, usize)>) -> O
                 let _ = win.drawn();
             }
         }
-        neo_rt::sleep(if player.playing && !player.waits {
-            5
-        } else if player.playing {
-            0
-        } else {
-            2
-        });
+        neo_rt::sleep(if player.playing { 5 } else { 2 });
     }
     // Keep the place: folder, track, second.
     let at = player.at();
@@ -1950,7 +1858,7 @@ fn parent(at: &str) -> Txt {
 
 // --------------------------------------------------------------- manual, lesson
 
-const MANUAL: [Pair; 14] = [
+const MANUAL: [Pair; 15] = [
     ("Hi Fi Sound Box pušta muziku; režim Disk je CD plejer na stolu: disk koji se vrti, spisak pesama, dugmad.", "Hi Fi Sound Box plays music; Disc mode is the CD player on the desk: a spinning disc, the list of tracks, buttons."),
     ("Otvaranje: Neo meni › Programi › Hi Fi Sound Box, ili SOUNDBOX [<fascikla>]. Bez fascikle uzima DH0:Music/ ili fasciklu gde si stao.", "Opening: Neo menu › Programs › Hi Fi Sound Box, or SOUNDBOX [<folder>]. Without a folder it takes DH0:Music/ or the folder where you stopped."),
     ("Pesme su WAV i MP3 fajlovi fascikle, po imenu; levo je displej Hi-Fi linije (u izgledu Korenje gramofon sa pločom), desno spisak sa dužinama.", "The tracks are the folder's WAV and MP3 files, by name; on the left the Hi-Fi line's display (in the Roots look the turntable), on the right the list with lengths."),
@@ -1964,7 +1872,8 @@ const MANUAL: [Pair; 14] = [
     ("Mini plejer na Traci: dok je Hi Fi Sound Box otvoren, i kad je prozor na Traci. Prethodna, pauza, sledeća, stubići zvuka i ime pesme; točkić menja jačinu muzike, klik na ime otvara prozor, desni klik menja kožu. SOUNDBOX MINI ON|OFF, M u prozoru, Podešavanja › Meniji.", "The mini player on the Bar: while Hi Fi Sound Box is open, also with its window on the Bar. Previous, pause, next, the sound as bars and the track's name; the wheel sets the music's volume, a click on the name opens the window, a right click changes the skin. SOUNDBOX MINI ON|OFF, M in the window, Prefs › Menus."),
     ("Radio: taster R, Programi › Hi Fi Sound Box › Radio, ili RADIO. Prvi put Neo pita otvoreni katalog radio-browser.info za srpske stanice (šalje samo zemlju ili reč koju tražiš) i spisak čuva u DH0:radio/. Enter pušta; ime pesme je dole i na Traci. Opet R: novi spisak.", "The radio: the R key, Programs › Hi Fi Sound Box › Radio, or RADIO. The first time Neo asks the open directory radio-browser.info for Serbian stations (it sends only the country or the word you look for) and keeps the list in DH0:radio/. Enter plays; the song's name is below and on the Bar. R again: a new list."),
     ("Još stanica: RADIO LIST bih, RADIO GENRE narodna, RADIO FIND <reč>; svoja stanica: RADIO ADD http://… <ime> (DH0:radio/mine.m3u). Sviraju MP3 stanice preko http; https i AAC Neo još ne ume i kaže to. Radio se ne snima.", "More stations: RADIO LIST bih, RADIO GENRE jazz, RADIO FIND <word>; your own: RADIO ADD http://… <name> (DH0:radio/mine.m3u). MP3 stations over http play; https and AAC Neo cannot do yet, and says so. The radio is not recorded."),
-    ("Ispod: WAV bilo koje brzine i 8 do 32 bita i MP3 (MPEG-1 i 2, Layer III, CBR i VBR) mešaju se u 24 kHz za zvučnu kartu (neo-wave.library, MP3 dekoder nanomp3, port minimp3-a); FLAC, Ogg i CD kasnije.", "Underneath: WAV of any rate and 8 to 32 bits and MP3 (MPEG-1 and 2, Layer III, CBR and VBR) are mixed to 24 kHz for the sound card (neo-wave.library, the MP3 decoder nanomp3, a port of minimp3); FLAC, Ogg and the CD later."),
+    ("Kvalitet (Q, ili Podešavanja › Zvuk): Pun svira stereo kao u fajlu, 44,1 do 96 kHz i do 24 bita; kad kartica nema tu brzinu, Neo je menja i to piše ispod trake (44,1 kHz; kartica svira 48 kHz). Štednja: 24 kHz mono, za stare računare. Tačan: bit po bit, bez jačine u programu i bez zvukova stola. SOUNDBOX QUALITY FULL|SAVE|EXACT.", "Quality (Q, or Prefs › Sound): Full plays in stereo as in the file, 44.1 to 96 kHz and up to 24 bits; when the card does not have that rate, Neo changes it and says so under the bar (44.1 kHz; the card plays 48 kHz). Saving: 24 kHz mono, for old PCs. Exact: bit for bit, no volume in software and no desk sounds. SOUNDBOX QUALITY FULL|SAVE|EXACT."),
+    ("Ispod: WAV bilo koje brzine i 8 do 32 bita i MP3 (MPEG-1 i 2, Layer III, CBR i VBR) idu u red za muziku u jezgru (poziv 60), a kartica ih uzima bez prekida; brzinu menja filter od 32 tačke (neo-sound.library); MP3 dekoder je nanomp3, port minimp3-a. U Neo BASIC-u SOUND$(\"rate\") kaže brzinu kartice.", "Underneath: WAV of any rate and 8 to 32 bits and MP3 (MPEG-1 and 2, Layer III, CBR and VBR) go to the kernel's music queue (call 60) and the card takes them without a gap; a 32-point filter changes the rate (neo-sound.library); the MP3 decoder is nanomp3, a port of minimp3. In Neo BASIC SOUND$(\"rate\") tells the card's rate."),
 ];
 
 pub(crate) const LESSON: [Pair; 4] = [

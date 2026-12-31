@@ -32,7 +32,7 @@ use crate::xhci::{Controller, ProducerRing, Trb};
 use alloc::collections::VecDeque;
 use alloc::string::String;
 use alloc::vec::Vec;
-use core::sync::atomic::{AtomicBool, AtomicU8, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicU32, AtomicU8, Ordering};
 
 const TRB_ISOCH: u32 = 5;
 const TRB_CONFIGURE_ENDPOINT: u32 = 12;
@@ -47,6 +47,19 @@ const SLOTS: u64 = 256;
 const IN_FLIGHT: usize = 200;
 /// The rate Neo asks for.
 const RATE: u32 = 48_000;
+/// The rates music comes in (step 1530), the bits of `Alt::rates`.
+const RATES: [u32; 4] = [44_100, 48_000, 88_200, 96_000];
+
+/// What the music that plays asks for: its rate and bits (0: nothing).
+static WANT_RATE: AtomicU32 = AtomicU32::new(0);
+static WANT_BITS: AtomicU32 = AtomicU32::new(0);
+/// A rate the card refused: it is not asked again.
+static REFUSED: AtomicU8 = AtomicU8::new(0);
+
+fn rate_bit(rate: u32) -> u8 {
+    RATES.iter().position(|&r| r == rate).map_or(0, |k| 1 << k)
+}
+
 /// The most that waits to be played (30 s).
 const MAX_QUEUED: usize = 30 * RATE as usize;
 
@@ -66,6 +79,9 @@ pub struct Alt {
     /// UAC 1: 48 kHz is in the list (or the range); UAC 2 asks the clock.
     pub has_48k: bool,
     pub has_44k: bool,
+    /// Every rate it plays, a bit for each of `RATES` (step 1530); UAC 2
+    /// tells it once its clock was asked.
+    pub rates: u8,
     pub pcm: bool,
     /// The input terminal this setting feeds (AS General's bTerminalLink).
     pub link: u8,
@@ -211,10 +227,14 @@ impl Found {
                                 let (lo, hi) = (f(0), f(1));
                                 a.has_48k = lo <= RATE && RATE <= hi;
                                 a.has_44k = lo <= 44_100 && 44_100 <= hi;
+                                for r in RATES.into_iter().filter(|&r| lo <= r && r <= hi) {
+                                    a.rates |= rate_bit(r);
+                                }
                             } else {
                                 for k in 0..freqs {
                                     a.has_48k |= f(k) == RATE;
                                     a.has_44k |= f(k) == 44_100;
+                                    a.rates |= rate_bit(f(k));
                                 }
                             }
                         }
@@ -222,6 +242,7 @@ impl Found {
                             a.subslot = d[4];
                             a.bits = d[5];
                             a.has_48k = true;
+                            a.rates = rate_bit(RATE);
                         }
                         _ => {}
                     }
@@ -344,10 +365,12 @@ impl Found {
     pub fn best(&self) -> Option<Alt> {
         let ok = |a: &&Alt| a.pcm && a.ep != 0 && matches!(a.subslot, 2..=4) && (a.has_48k || a.has_44k);
         let pref = PREF.load(Ordering::Relaxed) & (OUT_LINE | OUT_FRONT | OUT_DIGITAL);
+        let deep = WANT_BITS.load(Ordering::Relaxed) > 16;
         let score = |a: &Alt| {
             let miss = pref != 0 && self.outputs(a) & pref == 0;
             (if miss { 100 } else { 0 })
                 + (if a.channels == 2 { 0 } else { 10 })
+                + (if deep && a.bits < 24 { 4 } else { 0 })
                 + a.subslot as u32
                 + if a.has_48k { 0 } else { 5 }
         };
@@ -519,12 +542,21 @@ pub fn set_output(word: &str) -> String {
 /// the old interface back to its quiet setting, drops the endpoint, and
 /// starts again on the setting that reaches the chosen output.
 pub fn switch_if_asked(c: &mut Controller) {
-    if !SWITCH.load(Ordering::Relaxed) {
+    if !SWITCH.load(Ordering::Relaxed) && !ASKS.load(Ordering::Relaxed) {
         return;
     }
     let mut kept = KEPT.lock();
     let Some(k) = kept.as_mut().filter(|k| k.ctl == c.id) else { return };
-    SWITCH.store(false, Ordering::Relaxed);
+    if ASKS.swap(false, Ordering::Relaxed) {
+        // Step 1530: the rates of a UAC 2 card's clock, asked once.
+        clock_rates(c, k);
+        if should_move(k) {
+            SWITCH.store(true, Ordering::Relaxed);
+        }
+        if !SWITCH.load(Ordering::Relaxed) {
+            return;
+        }
+    }
     let old = PLAYER.lock().take();
     if let Some(p) = old {
         // Stop Endpoint, so the controller lets go of the sample pages.
@@ -548,7 +580,17 @@ pub fn switch_if_asked(c: &mut Controller) {
         free(p);
     }
     let path = k.path.clone();
-    match start(c, &mut k.ring0, k.slot, k.slot_ctx, k.speed, &k.found, &path, k.vendor, k.buf) {
+    let mut got = start(c, &mut k.ring0, k.slot, k.slot_ctx, k.speed, &k.found, &path, k.vendor, k.buf);
+    if let Err(e) = got {
+        // The music's rate was refused: back to the usual one, for good.
+        let asked = WANT_RATE.load(Ordering::Relaxed);
+        if rate_bit(asked) != 0 && REFUSED.fetch_or(rate_bit(asked), Ordering::Relaxed) & rate_bit(asked) == 0 {
+            crate::kprintln!("  USB port {}: {} Hz refused: {}", path, asked, e);
+            got = start(c, &mut k.ring0, k.slot, k.slot_ctx, k.speed, &k.found, &path, k.vendor, k.buf);
+        }
+    }
+    SWITCH.store(false, Ordering::Relaxed);
+    match got {
         Ok(said) => crate::kprintln!("  USB port {}: output moved: {}", path, said),
         Err(e) => {
             crate::kprintln!("  USB port {}: output not moved: {}", path, e);
@@ -556,7 +598,44 @@ pub fn switch_if_asked(c: &mut Controller) {
         }
     }
 }
-/// What the last attempt to start a card said, for SOUND.
+
+/// UAC 2: the ranges of the clock sources (GET RANGE), into the settings'
+/// `rates`. A card that does not answer keeps 48 kHz.
+fn clock_rates(c: &mut Controller, k: &mut Kept) {
+    if !k.found.alts.iter().any(|a| a.uac2) || ASKED_CLOCK.swap(k.slot + 1, Ordering::Relaxed) == k.slot + 1 {
+        return;
+    }
+    let mut rates = 0;
+    for &clock in &k.found.clocks {
+        unsafe { (k.buf as *mut u8).write_bytes(0, 256) };
+        let setup = (0xA1, 2, 0x0100, (clock as u16) << 8 | k.found.ac_iface as u16, 2 + 12 * 16);
+        let Ok(n) = crate::usb::control(c, &mut k.ring0, k.slot, setup, k.buf) else { continue };
+        let b = unsafe { core::slice::from_raw_parts(k.buf as *const u8, n.min(2 + 12 * 16)) };
+        rates |= range_rates(b);
+    }
+    for a in k.found.alts.iter_mut().filter(|a| a.uac2) {
+        a.rates |= rates;
+    }
+}
+
+/// The rates of `RATES` in a GET RANGE answer: a count, then for each
+/// range the lowest, the highest and the step.
+fn range_rates(b: &[u8]) -> u8 {
+    let mut bits = 0;
+    for r in b.get(2..).unwrap_or(&[]).chunks_exact(12) {
+        let v = |k: usize| u32::from_le_bytes([r[k], r[k + 1], r[k + 2], r[k + 3]]);
+        for rate in RATES.into_iter().filter(|&x| v(0) != 0 && v(0) <= x && x <= v(4)) {
+            if v(8) <= 1 || (rate - v(0)) % v(8) == 0 {
+                bits |= rate_bit(rate);
+            }
+        }
+    }
+    bits
+}
+
+/// The slot whose clock was asked, and one.
+static ASKED_CLOCK: AtomicU32 = AtomicU32::new(0);
+
 static NOTE: SpinLock<Option<String>> = SpinLock::new(None);
 
 fn zeroed_page() -> Option<u64> {
@@ -584,16 +663,43 @@ pub fn start(
         return Err("SuperSpeed audio comes later");
     }
     let control = |c: &mut Controller, r: &mut ProducerRing, setup| crate::usb::control(c, r, slot, setup, buf);
+    let put = |v: u32| unsafe { (buf as *mut u32).write_volatile(v) };
+    // Step 1530: music at its own rate, when the card has it.
+    let asked = WANT_RATE.load(Ordering::Relaxed);
+    let own = asked != 0 && a.rates & rate_bit(asked) & !REFUSED.load(Ordering::Relaxed) != 0;
+    let rate = if own {
+        asked
+    } else if a.has_48k {
+        RATE
+    } else {
+        44_100
+    };
+    if own && a.uac2 {
+        // The clock turns while the streaming interface rests.
+        for &clock in &found.clocks {
+            put(rate);
+            let _ = control(c, ring0, (0x21, 1, 0x0100, (clock as u16) << 8 | found.ac_iface as u16, 4));
+        }
+    }
     // SET_INTERFACE: the streaming setting.
     control(c, ring0, (0x01, 11, a.alt as u16, a.iface as u16, 0))?;
-    let rate = if a.has_48k { RATE } else { 44_100 };
-    let put = |v: u32| unsafe { (buf as *mut u32).write_volatile(v) };
     // The rate: UAC 2 asks every clock source (SET_CUR, sampling frequency
     // control 1); UAC 1 sets it on the endpoint (3 bytes).
     if a.uac2 {
         for &clock in &found.clocks {
             put(rate);
             let _ = control(c, ring0, (0x21, 1, 0x0100, (clock as u16) << 8 | found.ac_iface as u16, 4));
+        }
+        // Does a clock really run at it? (Asked only for music.)
+        if own {
+            let runs = found.clocks.iter().any(|&clock| {
+                put(0);
+                control(c, ring0, (0xA1, 1, 0x0100, (clock as u16) << 8 | found.ac_iface as u16, 4)).is_ok()
+                    && unsafe { (buf as *const u32).read_volatile() } == rate
+            });
+            if !runs {
+                return Err("the card's clock did not take the music's rate");
+            }
         }
     } else {
         put(rate);
@@ -623,7 +729,7 @@ pub fn start(
     let frame_bytes = a.channels as u32 * a.subslot as u32;
     let per_trb = (rate as u64 * interval_us as u64).div_ceil(1_000_000) as u32 * frame_bytes;
     if per_trb > maxp * (burst + 1) || per_trb as u64 > SLOT {
-        return Err("the endpoint's packets are too small for 48 kHz stereo");
+        return Err("the endpoint's packets are too small for this rate in stereo");
     }
     let ring = ProducerRing::new().ok_or("no memory")?;
     let mut pages = Vec::new();
@@ -705,7 +811,7 @@ fn free(p: Player) {
 
 /// A card is ready to play.
 pub fn ready() -> bool {
-    PLAYER.lock().is_some()
+    PLAYER.lock().is_some() || SWITCH.load(Ordering::Relaxed)
 }
 
 /// The card was pulled out: its memory goes back.
@@ -760,6 +866,11 @@ pub fn feed(c: &mut Controller) {
     // Step 1471: the quiet bed plays under everything, and keeps the
     // stream going when nothing else waits.
     let mut bed = crate::hda::BED.lock();
+    // Not while the card is still to move to the music's rate.
+    let here = crate::music::on(true) && !ASKS.load(Ordering::Relaxed);
+    let mut music = crate::music::MUSIC.lock();
+    let mut music = music.as_mut().filter(|_| here);
+    let exact = music.as_ref().is_some_and(|m| m.exact && m.waits());
     let Some(p) = g.as_mut().filter(|p| p.ctl == c.id) else { return };
     // Lost interrupts must not stop the sound: what is older than the
     // ring's length is done for sure.
@@ -768,31 +879,45 @@ pub fn feed(c: &mut Controller) {
     }
     let frame_bytes = p.alt.channels as usize * p.alt.subslot as usize;
     let mut rang = false;
-    while ((p.pushed - p.done) as usize) < IN_FLIGHT && (bed.is_some() || !p.queue.is_empty()) {
+    while ((p.pushed - p.done) as usize) < IN_FLIGHT
+        && (bed.is_some() || !p.queue.is_empty() || music.as_ref().is_some_and(|m| m.waits()))
+    {
+        let frames = ((p.acc + p.rate as u64 * p.interval_us as u64) / 1_000_000) as usize;
+        // The next piece of music is on its way: nothing goes out half
+        // empty while the card still has something to play.
+        if let Some(m) = music.as_ref().filter(|m| !m.ready(frames, p.rate)) {
+            let holds = (p.pushed - p.done) * p.interval_us as u64 / 1000;
+            if holds > 30 || m.waits() && bed.is_none() && p.queue.is_empty() {
+                break;
+            }
+        }
         p.acc += p.rate as u64 * p.interval_us as u64;
-        let frames = (p.acc / 1_000_000) as usize;
         p.acc %= 1_000_000;
         let k = p.pushed % SLOTS;
         let at = p.pages[(k * SLOT / PAGE_SIZE) as usize] + k * SLOT % PAGE_SIZE;
         let out = unsafe { core::slice::from_raw_parts_mut(at as *mut u8, SLOT as usize) };
         for f in 0..frames {
-            let (mut l, mut r) = p.queue.pop_front().unwrap_or((0, 0));
-            if let Some(b) = bed.as_mut() {
-                let v = b.frame(p.rate);
-                (l, r) = (l.saturating_add(v), r.saturating_add(v));
+            let (l, r) = p.queue.pop_front().unwrap_or((0, 0));
+            let mut both = [(l as i32) << 16, (r as i32) << 16];
+            if let Some(b) = bed.as_mut().filter(|_| !exact) {
+                let v = (b.frame(p.rate) as i32) << 16;
+                both = both.map(|s| s.saturating_add(v));
+            }
+            // Step 1530: the music under the desk's sounds; exact: alone.
+            if let Some([l, r]) = music.as_mut().and_then(|m| m.frame(p.rate)) {
+                both = if exact { [l, r] } else { [both[0].saturating_add(l), both[1].saturating_add(r)] };
             }
             for ch in 0..p.alt.channels as usize {
-                let v = if ch % 2 == 0 { l as i32 } else { r as i32 };
+                let v = both[ch % 2];
                 let o = f * frame_bytes + ch * p.alt.subslot as usize;
-                let wide = (v << 16).to_le_bytes();
                 match p.alt.subslot {
-                    2 => out[o..o + 2].copy_from_slice(&(v as i16).to_le_bytes()),
-                    3 => out[o..o + 3].copy_from_slice(&wide[1..4]),
-                    _ => out[o..o + 4].copy_from_slice(&wide),
+                    2 => out[o..o + 2].copy_from_slice(&neo_sound::stream::to16(v).to_le_bytes()),
+                    3 => out[o..o + 3].copy_from_slice(&neo_sound::stream::to24(v).to_le_bytes()[1..4]),
+                    _ => out[o..o + 4].copy_from_slice(&v.to_le_bytes()),
                 }
             }
         }
-        let last = p.queue.is_empty() && bed.is_none();
+        let last = p.queue.is_empty() && bed.is_none() && !music.as_ref().is_some_and(|m| m.waits());
         let ioc = p.pushed % 8 == 7 || last;
         let bytes = (frames * frame_bytes) as u32;
         let trb =
@@ -804,9 +929,39 @@ pub fn feed(c: &mut Controller) {
         }
         rang = true;
     }
+    if music.is_some() {
+        let ms = (p.pushed - p.done) * p.interval_us as u64 / 1000;
+        crate::music::card(p.rate, p.alt.bits as u32, ms as u32);
+    }
     if rang {
         c.doorbell(p.slot, p.dci);
     }
+}
+
+/// Step 1530: music at `rate` with `bits` begins: the USB thread moves
+/// the card to it, if it plays that and does not already (not while
+/// something records: the two may share one clock).
+pub fn want(rate: u32, bits: u32) {
+    WANT_BITS.store(bits, Ordering::Relaxed);
+    if WANT_RATE.swap(rate, Ordering::Relaxed) == rate {
+        return;
+    }
+    ASKS.store(true, Ordering::Relaxed);
+}
+
+/// Music asked for a rate: the USB thread looks.
+static ASKS: AtomicBool = AtomicBool::new(false);
+
+/// Whether the card should move for the music: it plays the rate (or has
+/// a setting with more bits) and does not play so already.
+fn should_move(k: &Kept) -> bool {
+    let Some((playing, alt)) = PLAYER.lock().as_ref().map(|p| (p.rate, p.alt)) else { return false };
+    let bit = rate_bit(WANT_RATE.load(Ordering::Relaxed)) & !REFUSED.load(Ordering::Relaxed);
+    k.found.best().is_some_and(|b| {
+        let own = b.rates & bit != 0;
+        let then = if own { WANT_RATE.load(Ordering::Relaxed) } else { RATE };
+        (b.iface, b.alt) != (alt.iface, alt.alt) || then != playing && (own || b.has_48k)
+    }) && RECORDER.lock().is_none()
 }
 
 /// Plays `clip` (mono, `rate` Hz) on `side` (0 both, 1 left, 2 right):
@@ -1261,6 +1416,14 @@ pub fn frame16(a: &Alt, f: &[u8]) -> [i16; 2] {
 /// unit, one to the front's headphones), as descriptors; each setting must
 /// lead to its own jack, and the choice must pick it.
 pub fn self_test() -> bool {
+    // Step 1530: 44.1 to 48 as two ranges of one rate, 96 as a third.
+    let mut range = [0u8; 38];
+    range[0] = 3;
+    for (k, r) in [44_100u32, 48_000, 96_000].iter().enumerate() {
+        range[2 + 12 * k..6 + 12 * k].copy_from_slice(&r.to_le_bytes());
+        range[6 + 12 * k..10 + 12 * k].copy_from_slice(&r.to_le_bytes());
+    }
+    let ranges = range_rates(&range) == 0b1011;
     let mut f = Found::default();
     let descs: [&[u8]; 14] = [
         &[9, 4, 0, 0, 0, 1, 1, 0x20, 0],
@@ -1288,7 +1451,7 @@ pub fn self_test() -> bool {
         a.has_48k = true;
     }
     let (back, front) = (f.alts.first().copied().unwrap_or_default(), f.alts.get(1).copied().unwrap_or_default());
-    let mut ok = f.outputs(&back) == OUT_LINE && f.outputs(&front) == OUT_FRONT;
+    let mut ok = ranges && f.outputs(&back) == OUT_LINE && f.outputs(&front) == OUT_FRONT;
     let before = PREF.load(Ordering::Relaxed);
     PREF.store(OUT_FRONT, Ordering::Relaxed);
     ok &= f.best().is_some_and(|a| a.iface == 2);

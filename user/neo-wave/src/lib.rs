@@ -19,6 +19,7 @@
 //! The library needs no allocator.
 #![cfg_attr(not(test), no_std)]
 
+pub mod full;
 pub mod marks;
 pub mod mp3;
 

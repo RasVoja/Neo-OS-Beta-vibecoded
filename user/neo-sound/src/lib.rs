@@ -27,6 +27,8 @@
 extern crate std;
 
 pub mod bed;
+mod sinc;
+pub mod stream;
 
 pub const VERSION: &str = "0.1";
 /// Samples a second.

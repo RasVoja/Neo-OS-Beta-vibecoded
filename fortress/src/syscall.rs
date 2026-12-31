@@ -755,6 +755,19 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         let b = unsafe { core::slice::from_raw_parts_mut(buf as *mut u8, len as usize) };
         return Ok(crate::net::tcp::call(b) as u64);
     }
+    // The music queue (step 1530): four words, then the frames.
+    if which == 60 {
+        // Checked above: mapped, writable and the program's own.
+        let b = unsafe { core::slice::from_raw_parts_mut(buf as *mut u8, len as usize) };
+        #[cfg(target_arch = "x86_64")]
+        return Ok(crate::music::call(b) as u64);
+        #[cfg(not(target_arch = "x86_64"))]
+        {
+            // Sound on ARM comes later: "no card".
+            b.iter_mut().take(16).for_each(|x| *x = 0);
+            return Ok(16);
+        }
+    }
     // Sound coming in (step 889): text, or the samples themselves.
     #[cfg(target_arch = "x86_64")]
     if which == 56 {
