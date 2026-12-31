@@ -76,6 +76,7 @@ expect "Release 0.1-dev, test build "
 # Four processors and the power registers, from the ACPI tables; all four
 # are started and share the jobs of the self-test (step 124).
 expect "SMP: 4 processors listed, 4 running (local APIC IDs 0,1,2,3)."
+expect "Self-test: webcam ok"
 expect "Self-test: HDR from the EDID ok (PQ true, HLG true, 603 nits, BT.2020 true)"
 # Steps 497 to 501: NX, global kernel pages, SMEP and UMIP where the
 # processor has them; the entries carry the right bits.
@@ -3774,6 +3775,63 @@ ok = all(found.get(k, 0) >= n for k, n in (((440, 440), 3), ((660, 660), 2), ((4
 sys.exit(not ok)
 PY
 rm -f "$wav"
+
+# Steps 738, 740 and 742 (round 104): a pretend webcam (webcam-sim.py over
+# usb-redir), looked at by CAMERA TEST and by Snaps without its window; then
+# a sheet of paper that lies askew. QEMU without usb-redir skips it.
+if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-redir"'; then
+    look() { # $@ = the pictures the camera sees
+        cam=$(mktemp -u).cam
+        python3 scripts/webcam-sim.py "$cam" "$@" >/dev/null 2>&1 &
+        simpid=$!
+        for i in 1 2 3 4 5 6 7 8 9; do [ -S "$cam" ] && break; sleep 0.3; done
+        extra="-device qemu-xhci,id=xhci -chardev socket,id=cam,path=$cam -device usb-redir,chardev=cam,bus=xhci.0"
+        boot "neo.shell"
+        extra=""
+        input=""
+        kill "$simpid" 2>/dev/null || true
+        rm -f "$cam"
+    }
+    fresh_disk
+    input='camera\rcamera test\rsnaps take\rcamera allow snaps\rsnaps take proba\rsnaps film 2\rsnaps lapse 1 3\rsnaps list\rjpeg dh0:Documents/Snaps/proba.jpg\rprivacy on\rsnaps take\rendcli\r'
+    longest=60
+    look scripts/webcam/view-1.jpg scripts/webcam/view-2.jpg
+    [ "$status" -eq 33 ] || fail "Snaps: exit status $status, expected 33"
+    expect "^   320 x 240   MJPEG  30 pictures a second"
+    expect "^The camera works and is off again."
+    expect "^Snaps may not use the camera yet: CAMERA ALLOW SNAPS."
+    expect "^SNAPS: Kept: DH0:Documents/Snaps/proba.jpg"
+    expect "^SNAPS: Kept: DH0:Documents/Snaps/film-01.avi ([0-9]* pictures, [12].[0-9] s)"
+    expect "^SNAPS: Kept: DH0:Documents/Snaps/lapse-01.avi (3 pictures, 0.2 s)"
+    expect "^JPEG dh0:Documents/Snaps/proba.jpg: 320 x 240, "
+    expect "^  The whole picture reads"
+    expect "^SNAPS .*PRIVACY OFF"
+    snaps=$(mktemp -d)
+    tar -xf "$rwdisk" -C "$snaps" Documents/Snaps
+    python3 - "$snaps/Documents/Snaps" <<'PY' || fail "Snaps: the films are not as they should be"
+import struct, sys
+for name, least in (("film-01.avi", 10), ("lapse-01.avi", 3)):
+    d = open(sys.argv[1] + "/" + name, "rb").read()
+    size, frames = struct.unpack("<I", d[4:8])[0], struct.unpack("<I", d[48:52])[0]
+    idx = d.index(b"idx1", len(d) - 8 - 16 * frames - 8)
+    first = struct.unpack("<II", d[idx + 16:idx + 24])
+    print(name, len(d), frames)
+    assert d[:4] == b"RIFF" and size == len(d) - 8 and frames >= least
+    assert len(d) - idx - 8 == 16 * frames and d[220 + first[0] + 8:][:2] == b"\xff\xd8"
+PY
+    rm -r "$snaps"
+    fresh_disk
+    input='camera allow snaps\rsnaps scan list\rjpeg dh0:Documents/Snaps/list.jpg\rmanual snaps\rlearn snaps\rhelp program snaps\rendcli\r'
+    look scripts/webcam/sheet.jpg
+    longest=30
+    [ "$status" -eq 33 ] || fail "Snaps, a sheet: exit status $status, expected 33"
+    expect "^The sheet is found. Enter makes it straight and keeps it."
+    expect "^SNAPS: Kept: DH0:Documents/Snaps/list.jpg"
+    expect "^JPEG dh0:Documents/Snaps/list.jpg: 2[34][0-9] x 1[45][0-9], "
+    expect "^Snaps: the camera"
+    expect "^Lesson: my first cartoon."
+    expect "^Snaps · short help (F1)"
+fi
 
 # Round 6 (steps 274, 218, 215, 689, 691, 898, 899, 900, 578, 579, 263,
 # 260, 264, 265, 759, 761, 577).

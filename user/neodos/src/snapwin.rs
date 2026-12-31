@@ -112,7 +112,7 @@ fn words(e: &Snaps, key: u8) -> (Txt, bool) {
         b's' => (tr("S Sačuvaj film", "S Keep the film"), false),
         b'n' => (tr("N Novi", "N New"), false),
         b'a' => (tr("A Nastavi izabrani", "A Go on with chosen"), false),
-        b'\r' => (tr("Enter Ispravi i sačuvaj", "Enter Straighten, keep"), true),
+        b'\r' => (tr("Enter Ispravi, sačuvaj", "Enter Straighten, keep"), true),
         b'f' => (tr("F Nađi ivice ponovo", "F Find edges again"), false),
         b'\t' => (tr("Tab Sledeći ugao", "Tab Next corner"), false),
         b'x' => (tr("X Obriši", "X Delete"), false),
