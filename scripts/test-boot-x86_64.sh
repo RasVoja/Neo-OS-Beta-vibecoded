@@ -2443,7 +2443,7 @@ expect "^Goodbye screen on the desk for two seconds: Dijana is sad to see you go
 expect "^Saved goodbye=off to ENVARC:"
 expect "^Goodbye screens: off."
 expect "^Libraries (LIBS:, Settings › Libraries):"
-expect "^  neo-rt.library *0.0.1 *11 "
+expect "^  neo-rt.library *0.0.1 *12 "
 expect "^  neo-gfx.library *0.0.1 *5 "
 expect "^  neo-guide.library *0.1.0 *1 "
 expect "^  neo-dos.library *0.1.0 *1 "
@@ -3890,7 +3890,7 @@ J
     truncate -s 40M "$stick"
     mkfs.fat -F 32 -n WINPROBA "$stick" >/dev/null
     mcopy -s -i "$stick" "$old/win/Users" ::/
-    input='suitcase unpack pretend\rsuitcase unpack all\rsetenv\rsuitcase undo\rsuitcase unpack only double,picture,letters from usb0\rsuitcase packer\rsetenv kbd\rdeskpic\r\xd0\xb4\xd0\xb8\xd1\x80 dh0:deskpic/\rendcli\r'
+    input='suitcase unpack pretend\rsuitcase unpack all\rsetenv\rsuitcase undo\rsuitcase unpack only double,picture,letters from usb0\rsuitcase packer\rsetenv kbd\rdeskpic\r\320\264\320\270\321\200 dh0:deskpic/\rendcli\r'
     extra="-drive file=$stick,format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0"
     boot "neo.shell"
     extra=""
