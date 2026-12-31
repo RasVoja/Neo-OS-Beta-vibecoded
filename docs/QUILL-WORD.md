@@ -1,6 +1,6 @@
-# Quill as a small Word (proposal, steps 1600 to 1613)
+# Quill as a small Word (steps 1600 to 1613)
 
-*Serbian: [QUILL-WORD.sr.md](QUILL-WORD.sr.md). Status: **proposal, waiting for the owner's answer** (31 December 2026). Nothing here is coded yet.*
+*Serbian: [QUILL-WORD.sr.md](QUILL-WORD.sr.md). Status: **adopted by the owner on 31 December 2026** (option A for saving), written into [ROADMAP-1.0.md](ROADMAP-1.0.md). Nothing here is coded yet.*
 
 The owner, after testing S-184 (31 December 2026): *"Quill is at the level of Notepad. Will it get a more advanced view? It was planned as a mini Word until LibreOffice arrives."*
 
@@ -55,16 +55,16 @@ Step 1433 makes Quill draw what Markdown already knows (bold, headings, lists, t
 | 1.1 | 1612, 1613 | **4 pm** |
 | Together | 14 steps | **25 pm** |
 
-Order inside block 2 (*Quill to the maximum*) of the coding order, after 1433: 1600 (the model), 1601 and 1602 (page and fonts), 1603 to 1605, then 1606 to 1611. Block 2 grows from 15 pm to 36 pm.
+Order inside block 2 (*Quill to the maximum*) of the coding order, after 1433: 1600 (the model), 1601 and 1602 (page and fonts), 1603 to 1605, then 1606 to 1611. Block 2 grows from 15 pm to 36 pm. **Priority** (owner, 31 December 2026): 1600 to 1611 are coded right after the Arena 22 rewrite.
 
 1602 needs the fonts of step 631 (DejaVu and Liberation); if 631 is not coded yet, it is coded with 1602.
 
-## 4. One choice for the owner
+## 4. The owner's choice (31 December 2026: A)
 
 How Quill saves a formatted document (step 1600):
 
 | Option | What happens |
 | --- | --- |
-| **A (proposed)** | Plain notes stay Markdown; when you use fonts, colours, alignment or pictures Quill saves as ODT (or DOCX if the file came as DOCX) and says so once |
+| **A (chosen)** | Plain notes stay Markdown; when you use fonts, colours, alignment or pictures Quill saves as ODT (or DOCX if the file came as DOCX) and says so once |
 | B | Always Markdown, extra formatting as `{…}` attributes; simple, but Word users see marks in other programs |
 | C | Always ODT; most like Word, but plain notes stop being readable in Neo DOS `TYPE` |

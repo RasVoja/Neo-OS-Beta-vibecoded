@@ -1,6 +1,6 @@
-# Pero kao mali Word (predlog, koraci 1600 do 1613)
+# Pero kao mali Word (koraci 1600 do 1613)
 
-*English: [QUILL-WORD.md](QUILL-WORD.md). Stanje: **predlog, čeka odgovor vlasnika** (31. decembar 2026). Ništa od ovoga još nije kodirano.*
+*English: [QUILL-WORD.md](QUILL-WORD.md). Stanje: **vlasnik usvojio 31. decembra 2026** (opcija A za snimanje), upisano u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Ništa od ovoga još nije kodirano.*
 
 Vlasnik, posle testa S-184 (31. decembar 2026): *„Quill je u nivou Notepada, da li će dobiti napredniji prikaz? Ipak je planiran kao mini Word dok ne stigne Libre.“*
 
@@ -55,16 +55,16 @@ Korak 1433 učiće Pero da nacrta ono što Markdown već zna (podebljano, naslov
 | 1.1 | 1612, 1613 | **4 č-m** |
 | Ukupno | 14 koraka | **25 č-m** |
 
-Redosled u bloku 2 (*Pero do maksimuma*) redosleda kodiranja, posle 1433: 1600 (model), 1601 i 1602 (strana i fontovi), 1603 do 1605, pa 1606 do 1611. Blok 2 raste sa 15 na 36 č-m.
+Redosled u bloku 2 (*Pero do maksimuma*) redosleda kodiranja, posle 1433: 1600 (model), 1601 i 1602 (strana i fontovi), 1603 do 1605, pa 1606 do 1611. Blok 2 raste sa 15 na 36 č-m. **Prioritet** (vlasnik, 31. decembar 2026): 1600 do 1611 kodiraju se odmah posle prepravke Arene 22.
 
 1602 traži fontove iz koraka 631 (DejaVu i Liberation); ako 631 još nije kodiran, kodira se zajedno sa 1602.
 
-## 4. Jedan izbor za vlasnika
+## 4. Izbor vlasnika (31. decembar 2026: A)
 
 Kako Pero snima formatiran dokument (korak 1600):
 
 | Opcija | Šta se dešava |
 | --- | --- |
-| **A (predlog)** | Obične beleške ostaju Markdown; kad koristiš fontove, boje, poravnanje ili slike, Pero snima kao ODT (ili DOCX ako je fajl stigao kao DOCX) i kaže to jednom |
+| **A (izabrano)** | Obične beleške ostaju Markdown; kad koristiš fontove, boje, poravnanje ili slike, Pero snima kao ODT (ili DOCX ako je fajl stigao kao DOCX) i kaže to jednom |
 | B | Uvek Markdown, dodatno formatiranje kao `{…}` atributi; jednostavno, ali korisnici Word-a vide oznake u drugim programima |
 | C | Uvek ODT; najsličnije Word-u, ali obične beleške više nisu čitljive u Neo DOS `TYPE` |
