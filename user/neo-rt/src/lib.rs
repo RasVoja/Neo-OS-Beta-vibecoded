@@ -43,6 +43,8 @@ pub const ERR_BAD_HANDLE: u64 = ERR_BASE + 3;
 pub const ERR_DENIED: u64 = ERR_BASE + 4;
 /// The disk has no room for the file, or the file is too large.
 pub const ERR_FULL: u64 = ERR_BASE + 5;
+/// The disk or stick itself failed.
+pub const ERR_DISK: u64 = ERR_BASE + 6;
 pub const NO_HANDLE: Handle = u64::MAX;
 
 /// Why a system call failed.

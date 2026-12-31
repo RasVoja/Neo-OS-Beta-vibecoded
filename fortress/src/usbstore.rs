@@ -808,7 +808,14 @@ impl Stick {
             cb[7..9].copy_from_slice(&(count as u16).to_be_bytes());
             10
         };
-        let moved = self.command(c, &cb[..n], !write, len)?;
+        let moved = match self.command(c, &cb[..n], !write, len) {
+            // The same blocks once more: a lost answer is not a lost file.
+            Err(e) if e != "the stick said the command failed" => {
+                crate::kprintln!("USB: {} at block {}, tried again", e, lba);
+                self.command(c, &cb[..n], !write, len)?
+            }
+            r => r?,
+        };
         if moved != len {
             return Err("the stick moved fewer bytes");
         }
