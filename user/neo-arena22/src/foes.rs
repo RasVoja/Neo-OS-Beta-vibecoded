@@ -151,6 +151,10 @@ impl Drone {
     pub fn here(&self) -> bool {
         self.alive && self.deep < 60
     }
+    /// It cannot hold itself: thrown over the river's edge, it falls in.
+    pub(crate) fn wet(&self) -> bool {
+        self.stun > 0 || self.b.y() < self.b.r - 1
+    }
     /// The floor cracks over it: it is about to come up.
     pub fn cracks(&self) -> bool {
         self.kind == Foe::Mole && self.deep == UNDER && self.reload > 0
@@ -224,6 +228,10 @@ impl Game {
             if !self.drones[k].alive {
                 continue;
             }
+            if self.drones[k].kind != Foe::Mole {
+                let (x, y) = (self.drones[k].b.x(), self.drones[k].b.y());
+                self.drones[k].b.ground = self.floor_at(x, y);
+            }
             match self.drones[k].kind {
                 Foe::Mole => self.move_mole(k),
                 Foe::Spider => self.move_spider(k),
@@ -286,7 +294,7 @@ impl Game {
             // It holds its height on its wings.
             d.hold(hover + sin((self.ticks as i32 * 30 + k as i32 * 900) & 4095) * 30 / ONE);
         }
-        if d.b.go(FIELD, 8) > 40 {
+        if d.b.go(self.ruins.room(&d.b, d.wet()), 8) > 40 {
             // Off the wall: it looks for another way.
             d.heading = (d.heading + 1500) & (neo_3dgui::TURN - 1);
         }
@@ -326,7 +334,7 @@ impl Game {
             // Up: it shakes off the earth, and can be hit.
             d.deep = (d.deep - 17).max(0);
             d.plan -= 1;
-            d.b.go(FIELD, 4);
+            d.b.go(self.ruins.room(&d.b, d.wet()), 4);
             d.b.rub(12);
             if d.plan == 0 && !d.b.on_floor() {
                 d.plan = 1;
@@ -355,7 +363,7 @@ impl Game {
         } else {
             d.plan -= 1;
             d.steer(if self.hard { 17 } else { 14 });
-            d.b.go(FIELD, 0);
+            d.b.go(self.ruins.room(&d.b, d.wet()), 0);
             if far < T || d.plan < -300 {
                 d.reload = CRACKS;
                 d.b.v = [0; 3];
@@ -371,13 +379,14 @@ impl Game {
         let me = self.me.at();
         if d.stun > 0 {
             d.stun -= 1;
-            d.b.go(FIELD, 6);
+            d.b.go(self.ruins.room(&d.b, d.wet()), 6);
             d.b.rub(13);
             self.drones[k] = d;
             return;
         }
         let (wall, gap) = d.wall();
         let up = gap < 30;
+        let mut holds = true;
         if up {
             // Along the wall, and back before the corner and away from you.
             let (x, y) = (d.b.x(), d.b.y());
@@ -389,25 +398,35 @@ impl Game {
             } else if (along - you).abs() > 9 * T {
                 d.plan = (you - along).signum();
             }
+            // Where the wall is gone it has to walk on the floor.
+            let to =
+                |by: i32| if wall[0] != 0 { [x - wall[0] * 200, y + by, 0] } else { [x + by, y - wall[1] * 200, 0] };
+            let gone = |g: &Game, by: i32| ruin::behind(to(by)).is_some_and(|w| g.ruins.wall(w.0) == ruin::Wall::Gone);
+            holds = !gone(self, 0);
+            if holds && gone(self, d.plan * 90) {
+                d.plan = -d.plan;
+            }
             let way = if wall[0] != 0 { [0, d.plan] } else { [d.plan, 0] };
             d.heading = heading(way[0] * 64, way[1] * 64);
             // On eight legs: quick, a stop, quick.
             d.steer(if (self.ticks as i32 + k as i32 * 31) % 90 < 60 { 12 } else { 0 });
             // It holds on to the wall.
             d.b.v[usize::from(wall[0] == 0)] -= (wall[0] + wall[1]) * 20;
-            d.hold(CLIMB);
+            if holds {
+                d.hold(CLIMB);
+            }
         } else {
             let to = heading(-wall[0] * 64, -wall[1] * 64);
             d.heading += turn_to(d.heading, to).clamp(-60, 60);
             d.heading &= neo_3dgui::TURN - 1;
             d.steer(14);
         }
-        d.b.go(FIELD, 0);
+        d.b.go(self.ruins.room(&d.b, d.wet()), 0);
         d.reload -= 1;
         let (dx, dy) = (me[0] - d.b.x(), me[1] - d.b.y());
         let far = isqrt(dist2(dx, dy) as u32) as i32;
         let traps = self.bolts.iter().filter(|b| b.life > 0 && b.kind == Shot::Trap).count();
-        if up && d.reload <= 0 && far < 16 * T && traps < 6 {
+        if up && holds && d.reload <= 0 && far < 16 * T && traps < 6 {
             d.reload = if self.hard { 130 } else { 200 };
             // Short of where you are, forty ticks in the air.
             let part = (far - T * 5 / 4).clamp(T, 6 * T);

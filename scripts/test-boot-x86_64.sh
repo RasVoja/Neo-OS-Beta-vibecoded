@@ -4744,7 +4744,7 @@ wait $keys || true
 extra=""
 [ "$status" -eq 33 ] || fail "Arena 22 in its window: exit status $status, expected 33"
 expect "^Arena 22: Day One. W A S D drives, the mouse or the arrows turn"
-expect "arena22 0.4 (31.12.2026)"
+expect "arena22 0.5 (31.12.2026)"
 
 # Steps 1630 to 1633: Arena 22 from the cockpit. The options are kept, and
 # in a round the window holds the mouse and the keys: W held drives, the
@@ -4798,6 +4798,18 @@ expect "^  4 Homing rockets   Hold, then let go: up to three marks."
 expect "^Changed by: wheel only, order by number. Right button: Beam. An empty one gives way by itself: yes"
 expect "DROIDS .FEW|USUAL|MANY|name ON|OFF"
 expect "one few wheel right:beam droids:bhiwts"
+
+# Steps 1641 and 1642: what breaks, and what the full physics does.
+fresh_disk
+input='arena22 breaks some\rarena22 rusenje popravka ne\rarena22 physics wrecks off\rarena22 fizika klizanje ne\rarena22 breaks nothing\rgetenv arena22\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Arena 22 walls and wrecks: exit status $status, expected 33"
+expect "^What breaks in Arena 22: pillars and windows too. Mended between the rounds: no"
+expect "^Physics: full, wrecks stay: no, fast turns slide: no"
+expect "BREAKS .OBJECTS|SOME|ALL|REPAIR ON|OFF"
+expect "^x011400101010"
+expect "^Physics: full, wrecks stay: no, fast turns slide: no"
 
 # Steps 796 and 797: the 2.5D library under Arena 22 and its sound.
 # GAMESOUND keeps where the games' sound goes and how loud; its TEST

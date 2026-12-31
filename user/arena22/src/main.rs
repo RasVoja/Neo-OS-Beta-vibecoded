@@ -692,7 +692,7 @@ fn run() -> Result<i64, Error> {
     Ok(g.awards as i64 | if g.stats.day_done { 1 << 16 } else { 0 })
 }
 
-neo_rt::version!("arena22 0.4 (31.12.2026)");
+neo_rt::version!("arena22 0.5 (31.12.2026)");
 
 #[no_mangle]
 fn neo_main() -> i64 {

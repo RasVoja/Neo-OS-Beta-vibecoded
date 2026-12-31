@@ -393,7 +393,13 @@ impl Game {
                 at[i] += v[i];
             }
             let [x, y, z] = at;
-            if z < 0 || x < 0 || x > COLS * T || y > ROWS * T || y < -5 * T || (y < 0 && y > -60 && z < LOW_WALL) {
+            if z < 0 {
+                break;
+            }
+            if let Some(stop) = self.wall_stops(at) {
+                if let Some(wall) = stop.filter(|_| self.ticks % 18 == 0) {
+                    self.hit_wall(wall, 1, at);
+                }
                 break;
             }
             let into = |c: &Body, more: i32| {
@@ -445,6 +451,7 @@ impl Game {
         let tried = self.arms.tried + 1;
         self.kept = Kept {
             props: self.props,
+            ruins: self.ruins,
             stats: self.stats,
             score: self.score,
             awards: self.awards,
@@ -486,6 +493,7 @@ impl Game {
         let k = self.kept;
         self.trial = 0;
         self.props = k.props;
+        self.ruins = k.ruins;
         self.stats = k.stats;
         self.score = k.score;
         self.awards = k.awards;
@@ -508,7 +516,8 @@ const NOBODY: u8 = 255;
 /// What a try-out gives back.
 #[derive(Clone, Copy)]
 pub(crate) struct Kept {
-    pub props: [Prop; 24],
+    pub props: [Prop; PROPS],
+    pub ruins: Ruins,
     pub stats: Stats,
     pub score: u32,
     pub awards: u32,
@@ -519,7 +528,8 @@ pub(crate) struct Kept {
 
 impl Kept {
     pub(crate) const NONE: Kept = Kept {
-        props: [NO_PROP; 24],
+        props: [NO_PROP; PROPS],
+        ruins: Ruins::NONE,
         stats: Stats {
             hints: 0,
             hit_this_round: false,

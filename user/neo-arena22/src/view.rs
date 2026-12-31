@@ -34,6 +34,9 @@ pub(crate) fn prop_colour(k: PropKind) -> u32 {
         PropKind::Container => 0xA84430,
         PropKind::Glass => 0x9FD0E0,
         PropKind::Boat => 0xE8E0D0,
+        PropKind::Pillar | PropKind::Rubble => 0xC8C0B0,
+        PropKind::Fuel => 0xD89020,
+        PropKind::Wreck => 0x5A5650,
     }
 }
 
@@ -48,6 +51,7 @@ enum Thing {
     Drone(usize),
     Bolt(usize),
     Debris(usize),
+    Roof(usize),
 }
 
 /// Draws the whole frame. Returns how many objects it sorted and drew
@@ -129,7 +133,9 @@ fn behind(e: &Eye, p: &mut dyn Paint, g: &Game) {
         }
     }
     // (heading, half as wide, how high, colour, what it is)
+    let mut towers = 0;
     for &(h, w, up, c, kind) in &TOWN {
+        towers += usize::from(kind == Town::Glass);
         let (Some((a, _)), Some((b, _)), Some((x, k))) = (across(e, h - w), across(e, h + w), across(e, h)) else {
             continue;
         };
@@ -148,6 +154,19 @@ fn behind(e: &Eye, p: &mut dyn Paint, g: &Game) {
                     bar(p, a + (b - a) / 3, y, b - 2, y + 1, mix(c, 0xF8D890, 110));
                     y += 7;
                 }
+                // The broken windows: dark, a last splinter in a corner.
+                let broken = g.ruins.panes[(towers - 1) % ruin::TOWERS];
+                for n in 0..if broken == 0 { 0 } else { 32 } {
+                    if broken >> n & 1 != 0 {
+                        let (col, row) = (n % ruin::PANES, n / ruin::PANES);
+                        let x0 = a + (b - a) * col / ruin::PANES;
+                        let x1 = a + (b - a) * (col + 1) / ruin::PANES;
+                        let y1 = hz - row * ruin::FLOOR * k / 256;
+                        let y0 = hz - (row + 1) * ruin::FLOOR * k / 256;
+                        bar(p, x0 + 1, y0 + 1, x1 - 1, y1 - 1, 0x141020);
+                        bar(p, x0 + 1, y1 - 4, x0 + (x1 - x0) / 3, y1 - 1, 0xA8D0DC);
+                    }
+                }
             }
             Town::Church => {
                 bar(p, x - 1, top - 12, x + 1, top, c);
@@ -165,7 +184,18 @@ fn behind(e: &Eye, p: &mut dyn Paint, g: &Game) {
             }
         }
     }
-    let _ = g;
+}
+
+/// The window of a tower a shot flies to, along `h` and `up` pixels over
+/// the horizon: which tower, which window.
+pub(crate) fn pane_at(h: i32, up: i32) -> Option<(usize, usize)> {
+    let glass = TOWN.iter().filter(|t| t.4 == Town::Glass).enumerate();
+    let (tower, off, t) = glass
+        .map(|(n, t)| (n, turn_to(t.0, h), t))
+        .filter(|&(_, off, t)| off.abs() < t.1 && (0..t.2).contains(&up))
+        .last()?;
+    let col = (off + t.1) * ruin::PANES / (2 * t.1);
+    Some((tower, (up / ruin::FLOOR * ruin::PANES + col) as usize))
 }
 
 /// A rectangle from corner to corner, cut at the window's sides.
@@ -176,7 +206,7 @@ fn bar(p: &mut dyn Paint, x0: i32, y0: i32, x1: i32, y1: i32, c: u32) {
     }
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq)]
 enum Town {
     Block,
     Glass,
@@ -243,6 +273,14 @@ fn ground(e: &Eye, p: &mut dyn Paint, g: &Game) {
         let x = e.at[0] + (e.at[1] - y) / 3 + drift;
         e.poly(p, &quad(x - 200, y, x + 200, y + 50, -40), 0xC88858);
     }
+    // Behind the walls, where one is broken: a dusty street.
+    if g.ruins.any {
+        let c = 0x5E564E;
+        let out = ruin::OUT + 40;
+        e.poly(p, &quad(-out, 0, 0, deep, 0), c);
+        e.poly(p, &quad(wide, 0, wide + out, deep, 0), c);
+        e.poly(p, &quad(-out, deep, wide + out, deep + out, 0), c);
+    }
     // The square: big slabs.
     e.poly(p, &quad(0, 0, wide, deep, 0), STONE);
     for y in 0..ROWS / 4 {
@@ -274,45 +312,114 @@ fn ground(e: &Eye, p: &mut dyn Paint, g: &Game) {
             e.poly(p, &quad(x - 16, y - 60, x + 16, y + 60, 0), WHITE);
         }
     }
+    // How far a barrel's fire reaches, when you are near it.
+    for q in g.props.iter().filter(|q| q.kind == PropKind::Fuel && (q.hp > 0 || q.tipping > 0)) {
+        let [x, y, _] = q.b.at();
+        let lit = q.tipping > 0;
+        if lit || dist2(x - g.me.x(), y - g.me.y()) < (7 * T).pow(2) {
+            let on = |k: i32| [x + cos(k * 256) * ruin::FIRE / ONE, y + sin(k * 256) * ruin::FIRE / ONE, 0];
+            for k in (0..16).filter(|k| lit || k % 2 == 0) {
+                e.line(p, on(k), on(k + 1), 8, if lit { 0xFFD040 } else { 0xD89020 });
+            }
+        }
+    }
     // The boats lie behind the river's wall.
     for b in g.props.iter().filter(|b| b.kind == PropKind::Boat) {
         draw_prop(e, p, b, g);
     }
     // The walls, far ones first by being inside only.
-    const PART: i32 = 4 * T;
-    let wall = |p: &mut dyn Paint, a: [i32; 2], b: [i32; 2], high: i32, light: i32| {
+    const PART: i32 = ruin::PART;
+    let wall = |p: &mut dyn Paint, a: [i32; 2], b: [i32; 2], n: usize, light: i32| {
+        let (high, look) = (ruin::high(n), g.ruins.wall(n));
         let mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0];
         let c = e.hazed(lit(0x9A9490, light), e.ahead(mid));
         let up = |q: [i32; 2], z: i32| [q[0], q[1], z];
-        e.poly(p, &[up(a, 0), up(b, 0), up(b, high), up(a, high)], c);
+        // A point `at` along the part, from its lower end.
+        let low = [a[0].min(b[0]), a[1].min(b[1])];
+        let on = |at: i32, z: i32| if a[1] == b[1] { [low[0] + at, low[1], z] } else { [low[0], low[1] + at, z] };
+        let part = |p: &mut dyn Paint, from: i32, to: i32, z0: i32, z1: i32, c: u32| {
+            e.poly(p, &[on(from, z0), on(to, z0), on(to, z1), on(from, z1)], c);
+        };
+        let (h0, h1, z0, z1) = ruin::hole(n);
+        if look == ruin::Wall::Gone {
+            // Stumps at both ends, stones between.
+            for (from, to, z) in [
+                (0, 70, high * 3 / 4),
+                (70, 130, high / 3),
+                (PART - 60, PART, high / 2),
+                (PART - 150, PART - 60, high / 5),
+            ] {
+                part(p, from, to, 0, z, c);
+            }
+            for k in 0..6 {
+                part(p, 170 + k * 118, 230 + k * 118, 0, 10 + (k * 7) % 13, lit(c, 200));
+            }
+            return;
+        }
+        if look == ruin::Wall::Hole {
+            part(p, 0, h0, 0, high, c);
+            part(p, h1, PART, 0, high, c);
+            part(p, h0, h1, 0, z0, c);
+            part(p, h0, h1, z1, high, c);
+            // Its edge is rough, and thick.
+            let edge = lit(c, 150);
+            let mid = (h0 + h1) / 2;
+            e.poly(p, &[on(h0, z0), on(h0 + 60, z0), on(h0, z0 + (z1 - z0) / 2)], edge);
+            e.poly(p, &[on(h1, z1), on(h1 - 80, z1), on(h1, z1 - (z1 - z0) / 2)], edge);
+            e.poly(p, &[on(mid - 60, z1), on(mid + 40, z1), on(mid, z1 - (z1 - z0) / 4)], edge);
+        } else {
+            e.poly(p, &[up(a, 0), up(b, 0), up(b, high), up(a, high)], c);
+        }
+        if look != ruin::Wall::Whole {
+            for (x0, z0, x1, z1) in [
+                (150, 9, 260, 5),
+                (260, 5, 230, 1),
+                (260, 5, 420, 8),
+                (620, 10, 560, 6),
+                (560, 6, 700, 3),
+                (560, 6, 470, 4),
+            ] {
+                e.line(p, on(x0, z0 * high / 10), on(x1, z1 * high / 10), 7, lit(c, 110));
+            }
+        }
         let strip = e.hazed(lit(0xC8C2B8, light), e.ahead(mid));
         e.poly(p, &[up(a, high - 24), up(b, high - 24), up(b, high), up(a, high)], strip);
         e.line(p, up(a, 0), up(a, high), 6, lit(c, 190));
     };
     for k in 0..COLS * T / PART {
         let (a, b) = (k * PART, (k + 1) * PART);
-        wall(p, [a, 0], [b, 0], LOW_WALL, 170);
-        wall(p, [b, deep], [a, deep], 230, 256);
+        wall(p, [a, 0], [b, 0], k as usize, 170);
+        wall(p, [b, deep], [a, deep], (COLS * T / PART + k) as usize, 256);
     }
     for k in 0..ROWS * T / PART {
         let (a, b) = (k * PART, (k + 1) * PART);
-        wall(p, [0, b], [0, a], 230, 235);
-        wall(p, [wide, a], [wide, b], 230, 150);
+        wall(p, [0, b], [0, a], (2 * COLS * T / PART + k) as usize, 235);
+        wall(p, [wide, a], [wide, b], ((2 * COLS + ROWS) * T / PART + k) as usize, 150);
     }
 }
 
 fn things(e: &Eye, p: &mut dyn Paint, g: &Game) -> usize {
-    let mut list: Depth3<Thing, { 24 + DRONES + BOLTS + DEBRIS }> = Depth3::new(Thing::Prop(0));
+    let mut list: Depth3<Thing, { PROPS + 4 + DRONES + BOLTS + DEBRIS }> = Depth3::new(Thing::Prop(0));
     let mut all = 0;
     let mut add = |at: [i32; 3], t: Thing| {
         all += 1;
         let z = e.ahead(at);
-        if z > -200 {
+        if z > -200 && !hidden(g, e.at, at) {
             list.add(z, t);
         }
     };
-    for (k, q) in g.props.iter().enumerate().filter(|(_, q)| q.kind != PropKind::Boat) {
+    let there = |q: &Prop| match q.kind {
+        PropKind::Boat => false,
+        // Empty places.
+        PropKind::Rubble | PropKind::Wreck => q.hp > 0,
+        PropKind::Fuel => q.hp > 0 || q.tipping > 0,
+        _ => q.b.z() > -100,
+    };
+    for (k, q) in g.props.iter().enumerate().filter(|(_, q)| q.b.r > 0 && there(q)) {
         add(q.b.at(), Thing::Prop(k));
+    }
+    for k in (0..ruin::BEAMS.len()).filter(|&k| g.ruins.roof[k].0 > 0) {
+        add(g.beam_at(k), Thing::Roof(k));
     }
     for (k, d) in g.drones.iter().enumerate().filter(|(_, d)| d.alive) {
         add(d.b.at(), Thing::Drone(k));
@@ -327,7 +434,29 @@ fn things(e: &Eye, p: &mut dyn Paint, g: &Game) -> usize {
     list.sort();
     for t in list.items() {
         match t {
-            Thing::Prop(k) => draw_prop(e, p, &g.props[k], g),
+            Thing::Prop(k) => {
+                let q = &g.props[k];
+                let shakes =
+                    (k.wrapping_sub(ruin::PILLARS) < 6).then(|| g.ruins.shakes[k - ruin::PILLARS]).unwrap_or(0);
+                if q.kind == PropKind::Pillar {
+                    pillar(e, p, q, shakes, g);
+                } else {
+                    draw_prop(e, p, q, g);
+                }
+            }
+            Thing::Roof(k) => {
+                let at = g.beam_at(k);
+                let (falls, c) = (g.ruins.roof[k].1 > 0, 0xB8B0A2);
+                let s = Solid {
+                    at: [at[0], at[1], at[2] + 14],
+                    half: [384, 62, 14],
+                    heading: 0,
+                    tip: if falls { 40 } else { 0 },
+                    colour: c,
+                };
+                e.solid(p, &s);
+                e.solid(p, &Solid { at: [at[0], at[1], at[2] + 34], half: [370, 44, 7], colour: 0xB04A34, ..s });
+            }
             Thing::Drone(k) => droids::draw(e, p, &g.drones[k], g.ticks),
             Thing::Bolt(k) => {
                 let b = &g.bolts[k];
@@ -374,13 +503,74 @@ fn things(e: &Eye, p: &mut dyn Paint, g: &Game) -> usize {
     all
 }
 
+/// Whether a wall that stands hides `at` from you: one of the two is
+/// behind it, the other in the square.
+fn hidden(g: &Game, eye: [i32; 3], at: [i32; 3]) -> bool {
+    let (a, b) = (ruin::behind(eye), ruin::behind(at));
+    let (out, side) = match (a, b) {
+        (None, Some((k, ..))) => ((at, eye), k),
+        (Some((k, ..)), None) => ((eye, at), k),
+        _ => return false,
+    };
+    // Where the line between them crosses the wall.
+    let (o, i) = out;
+    let cross = |k: usize, line: i32| {
+        let (d, n) = ((o[k] - i[k]) as i64, (line - i[k]) as i64);
+        if d == 0 {
+            return o;
+        }
+        let on = |j: usize| i[j] + ((o[j] - i[j]) as i64 * n / d) as i32;
+        let mut q = [on(0), on(1), on(2)];
+        q[k] = line;
+        q
+    };
+    let q = if o[0] < 0 {
+        cross(0, -1)
+    } else if o[0] > COLS * T {
+        cross(0, COLS * T + 1)
+    } else if o[1] < 0 {
+        cross(1, -1)
+    } else {
+        cross(1, ROWS * T + 1)
+    };
+    q[2] < ruin::high(side) && g.wall_stops(q).is_some()
+}
+
+/// A pillar of the colonnade: whole, cracked, shaking, falling, lying.
+fn pillar(e: &Eye, p: &mut dyn Paint, q: &Prop, shakes: i32, g: &Game) {
+    let c = prop_colour(q.kind);
+    let [x, y, z] = q.b.at();
+    let x = x + if shakes > 0 { (g.ticks % 3) as i32 * 5 - 5 } else { 0 };
+    e.solid(p, &Solid { at: [x, y, z + 12], half: [44, 44, 12], heading: 0, tip: 0, colour: lit(c, 190) });
+    if q.hp <= 0 && q.tip >= 1000 {
+        // It broke in three where it fell.
+        let (cs, sn) = (cos(q.heading), sin(q.heading));
+        for (far, long, turn) in [(90, 52, 40), (200, 46, -90), (296, 34, 60)] {
+            let at = [x + cs * far / ONE, y + sn * far / ONE, 26];
+            e.solid(p, &Solid { at, half: [long, 26, 26], heading: q.heading + turn, tip: 0, colour: lit(c, 215) });
+        }
+        return;
+    }
+    let [_, _, up] = neo_3dgui::axes(q.heading, q.tip);
+    let on = |far: i32| [x + up[0] * far / ONE, y + up[1] * far / ONE, z + up[2] * far / ONE + 20];
+    let body = Solid { at: on(145), half: [26, 26, 145], heading: q.heading, tip: q.tip, colour: c };
+    e.solid(p, &body);
+    if q.look() != Look::Whole {
+        for side in [(0, 1), (0, -1), (1, 1), (1, -1)] {
+            e.decal(p, &body, side, (-12, -3, 2, -1), lit(c, 80));
+            e.decal(p, &body, side, (0, -1, 13, 1), lit(c, 90));
+        }
+    }
+    e.solid(p, &Solid { at: on(298), half: [40, 40, 10], heading: q.heading, tip: q.tip, colour: lit(c, 240) });
+}
+
 fn draw_prop(e: &Eye, p: &mut dyn Paint, q: &Prop, g: &Game) {
     let [x, y, z] = q.b.at();
     let c = prop_colour(q.kind);
     let look = q.look();
     let h = q.heading;
     let solid = |half: [i32; 3], up: i32, colour: u32| Solid { at: [x, y, z + up], half, heading: h, tip: 0, colour };
-    if look == Look::Broken && !(q.kind == PropKind::Lamp && q.tip > 0) {
+    if look == Look::Broken && q.kind != PropKind::Fuel && !(q.kind == PropKind::Lamp && q.tip > 0) {
         // What is left of it.
         for (dx, dy, a, half) in
             [(-40, 10, 300, [46, 26, 9]), (36, -22, 1100, [34, 24, 13]), (8, 34, 2000, [28, 18, 7])]
@@ -441,6 +631,53 @@ fn draw_prop(e: &Eye, p: &mut dyn Paint, q: &Prop, g: &Game) {
                 e.decal(p, &s, side, (-1, -15, 1, 15), lit(c, 110));
             }
             cracks(p, &s);
+        }
+        PropKind::Pillar => {}
+        PropKind::Fuel => {
+            let lit_up = q.tipping > 0;
+            let s = solid([40, 40, 58], 58, if lit_up && g.ticks % 4 < 2 { 0xFFF0A0 } else { c });
+            e.solid(p, &s);
+            for side in [(0, 1), (0, -1), (1, 1), (1, -1)] {
+                e.decal(p, &s, side, (-16, -3, 16, 3), 0x1A1A20);
+                e.decal(p, &s, side, (-5, 6, 5, 12), RED);
+            }
+            e.solid(p, &solid([30, 30, 5], 121, 0x4A4A54));
+            if lit_up {
+                e.ball(p, [x, y, z + 135], 34, 0xFF9020);
+            }
+        }
+        PropKind::Rubble => {
+            let k = q.hp * 256 / q.kind.hp();
+            for (n, (dx, dy, up, half)) in [
+                (-150, 20, 12, [62, 44, 18]),
+                (140, -30, 14, [66, 40, 20]),
+                (0, 90, 16, [70, 46, 22]),
+                (30, -100, 14, [60, 50, 18]),
+                (-60, -10, 40, [80, 60, 30]),
+                (70, 20, 46, [72, 56, 28]),
+                (0, 0, 92, [56, 48, 24]),
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                let colour = if n % 3 == 1 { 0xB04A34 } else { lit(c, 170 + n as i32 * 12) };
+                let turn = h + n as i32 * 370;
+                e.solid(p, &Solid { at: [x + dx, y + dy, z + up * k / 256], half, heading: turn, tip: 90, colour });
+            }
+        }
+        PropKind::Wreck => {
+            let own = lit(mix(foe_colour(Foe::ALL[q.tip.clamp(0, 6) as usize]), 0x302C2C, 130), 210);
+            let s = solid([84, 58, 30], 30, own);
+            e.solid(p, &s);
+            cracks(p, &s);
+            e.solid(
+                p,
+                &Solid { at: [x, y, z + 72], half: [44, 34, 16], heading: h + 300, tip: 130, colour: lit(own, 200) },
+            );
+            if g.ticks % 40 < 22 {
+                let up = (g.ticks % 40) as i32 * 3;
+                e.ball(p, [x + 10, y, z + 95 + up], 12 + up / 5, 0x57525A);
+            }
         }
         PropKind::Glass => {
             let s = solid([125, 6, 100], 120, c);

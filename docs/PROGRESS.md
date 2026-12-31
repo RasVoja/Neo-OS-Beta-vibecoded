@@ -4440,6 +4440,22 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 111 of 31 December 2026: Arena 22 falls apart (1641, 1642)
+
+The owner after S-188: *more things that can be destroyed*.
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1641 | the arena's walls stand in 24 parts, each whole, cracked, with a hole you see and shoot through, or gone, and then you can drive through; a colonnade by the Sava with six pillars: a pillar creaks and shakes for half a second, falls, and the roof comes down as a heap you can hide behind or drive over; the windows of the Waterfront's towers break one by one; the crew mends it between the rounds | `ARENA22 BREAKS OBJECTS\|SOME\|ALL`, `BREAKS REPAIR ON\|OFF` (`RUSENJE PREDMETI\|DELIMICNO\|SVE\|POPRAVKA DA\|NE`), Prefs › Devices |
+| 1642 | the robot slides in a fast turn; four barrels of fuel, a ring on the floor shows how far one reaches, less harm farther off, and they light each other; heavy droids leave a wreck that covers you and can be pushed; what is thrown over the broken river wall falls into the Sava; a droid thrown against a thing is hurt | `ARENA22 PHYSICS WRECKS\|SLIDE ON\|OFF` (`FIZIKA OLUPINE\|KLIZANJE DA\|NE`), Prefs › Devices |
+
+- The town never hurts you: what falls pushes you aside. Only a barrel does, inside its ring's inner part. The wall of Kalemegdan over the river cannot be broken.
+- Differences from the plan: the Spider walks on the walls and goes round a gap, it does not climb the pillars; the broken glass falls on the square as pieces and does not stay there; the towers are a picture behind the walls, so their windows break, not the towers.
+- Four new sounds (54 now): a pillar cracks, something comes down, a splash, skidding; the first two are also shown on the screen.
+- Fixed on the way: the settings of Arena 22 are kept in a variable of 64 letters, and when many were changed the new one was quietly lost; now a long line is kept as one short word.
+- Checked: 39 tests of the rules (7 new), the demo's driver on both levels (359 of 360 rounds won), and by hand in QEMU: 150 frames a second there, 166 to 178 before. How it feels on the WRX80, only a person can say (REAL-PC-TEST 4gk).
+- About 560 h (3.5 person-months). Running total about 347.6 person-months, 6.50 % of 5 350.
+
 ## Round 110 of 31 December 2026: Arena 22, new droids and weapons (1639, 1640)
 
 The owner after S-188: *more opponents and weapons*.

@@ -245,7 +245,8 @@ fn objects_have_three_looks() {
     assert!(g.debris.iter().any(|d| d.life > 0));
     // A new day: whole again.
     g.key(Key::Enter);
-    assert!(g.props.iter().all(|p| p.look() == Look::Whole));
+    let whole = |p: &&Prop| p.b.r > 0;
+    assert!(g.props.iter().filter(whole).all(|p| p.look() == Look::Whole));
 }
 
 #[test]
@@ -924,4 +925,218 @@ fn a_try_out_changes_nothing() {
     }
     seen.sort();
     assert_eq!(seen, [arms::ROCKETS, arms::BEAM]);
+}
+
+/// Round 1 without droids that matter, everything standing.
+fn quiet() -> Game {
+    let mut g = Game::new(3, false);
+    g.key(Key::Enter);
+    g.drones = [Drone::default(); DRONES];
+    // One far off and asleep, so that the round goes on.
+    let b = Body::new(27 * T, 19 * T, 40, 60, FIXED);
+    g.drones[0] = Drone { b, hp: 99, alive: true, stun: i32::MAX, ..Drone::default() };
+    g
+}
+
+#[test]
+fn a_wall_cracks_opens_and_lets_you_through() {
+    use ruin::{Wall, OUT, TOUGH};
+    let mut g = quiet();
+    // The left wall's third part, seen from the square.
+    let k = ruin::behind([-1, 10 * T, 100]).unwrap().0;
+    g.me = Body::new(3 * T, 10 * T, 80, 170, 40);
+    g.heading = 2048;
+    let mut looks = vec![g.ruins.wall(k)];
+    for t in 0..TOUGH * 3 {
+        g.heat = 0;
+        g.step(Input { fire: t % 3 == 0, ..Input::default() });
+        for _ in 0..12 {
+            g.step(Input::default());
+        }
+        if *looks.last().unwrap() != g.ruins.wall(k) {
+            looks.push(g.ruins.wall(k));
+        }
+        if g.ruins.wall(k) == Wall::Hole {
+            // Through the hole nothing more is hit: beside it.
+            g.me = Body::new(3 * T, 8 * T + 100, 80, 170, 40);
+            g.pitch = 0;
+        }
+    }
+    assert_eq!(looks, [Wall::Whole, Wall::Cracked, Wall::Hole, Wall::Gone]);
+    // Before it stood in the way, now you are out, and no farther.
+    for _ in 0..200 {
+        g.step(Input { ahead: 1, ..Input::default() });
+    }
+    assert!(g.me.x() < 0 && g.me.x() >= 80 - OUT, "{}", g.me.x());
+    // Sideways its neighbours stop you.
+    for _ in 0..300 {
+        g.step(Input { side: 1, ..Input::default() });
+    }
+    assert!(g.me.x() < 60 && g.me.y() >= 8 * T + 80, "{:?}", g.me.at());
+    // The next round has it whole again; without the crew it stays.
+    g.start_round(1);
+    assert_eq!(g.ruins, Ruins::NONE);
+    g.repair = false;
+    g.ruins.walls[k] = 0;
+    g.start_round(1);
+    assert_eq!(g.ruins.wall(k), Wall::Gone);
+}
+
+#[test]
+fn only_what_is_set_breaks() {
+    for breaks in 0..3 {
+        let mut g = quiet();
+        g.breaks = breaks;
+        g.hit_wall(9, 50, [0; 3]);
+        let p = ruin::PILLARS;
+        g.hit_prop(p, 9);
+        let b = Bolt { v: [0, 92, 25], heading: 980, ..Bolt::default() };
+        g.hit_tower(&b);
+        assert_eq!(g.ruins.wall(9) == ruin::Wall::Gone, breaks == 2);
+        assert_eq!((g.props[p].hp == 0, g.ruins.panes != [0; ruin::TOWERS]), (breaks > 0, breaks > 0));
+        // The barrels and the kiosks always do.
+        let k = g.props.iter().position(|p| p.kind == PropKind::Kiosk).unwrap();
+        g.hit_prop(k, 9);
+        assert_eq!(g.props[k].hp, 0);
+    }
+}
+
+#[test]
+fn a_shot_over_the_wall_breaks_one_window() {
+    let mut g = quiet();
+    g.me = Body::new(14 * T, 17 * T, 80, 170, 40);
+    // At the highest tower, over the back wall.
+    (g.heading, g.pitch) = (1260, 85);
+    g.step(Input { fire: true, ..Input::default() });
+    for _ in 0..120 {
+        g.step(Input::default());
+    }
+    let broken: u32 = g.ruins.panes.iter().map(|p| p.count_ones()).sum();
+    assert_eq!(broken, 1, "{:?}", g.ruins.panes);
+    // Low over the ground it is only the wall that takes it.
+    assert_eq!(view::pane_at(1260, -4), None);
+    assert_eq!(view::pane_at(2700, 10), None);
+}
+
+#[test]
+fn a_pillar_warns_then_brings_the_roof_down() {
+    let mut g = quiet();
+    let hp = g.hp;
+    let at = g.beam_at(0);
+    // You and a droid stand under it.
+    g.me = Body::new(at[0] + 100, at[1], 80, 170, 40);
+    let mut b = Body::new(at[0] - 120, at[1], 60, 150, FIXED);
+    b.v = [0; 3];
+    g.drones[1] = Drone { b, hp: 2, alive: true, stun: 500, ..Drone::default() };
+    g.hit_prop(ruin::PILLARS, 9);
+    let sounds = |g: &mut Game| g.take_sounds().iter().map(|s| s.0).collect::<Vec<_>>();
+    assert!(sounds(&mut g).contains(&Sfx::Creak));
+    // Half a second of shaking first.
+    for _ in 0..28 {
+        g.step(Input::default());
+    }
+    assert_eq!((g.ruins.roof[0].0, g.drones[1].alive), (ruin::ROOF, true));
+    for _ in 0..60 {
+        g.step(Input::default());
+    }
+    assert!(g.ruins.roof[0].0 == 0 && g.ruins.roof[1].0 == ruin::ROOF && !g.drones[1].alive);
+    assert_eq!(g.hp, hp, "the town never hurts you");
+    let heap = g.props.iter().position(|p| p.kind == PropKind::Rubble && p.hp > 0).unwrap();
+    // The heap is a ramp: over it you stand higher, and shots stop at it.
+    let (x, y) = (g.props[heap].b.x(), g.props[heap].b.y());
+    g.me = Body::new(x, y + 3 * T / 2, 80, 170, 40);
+    g.heading = 3072;
+    let mut top = 0;
+    for _ in 0..60 {
+        g.step(Input { ahead: 1, ..Input::default() });
+        top = top.max(g.me.z());
+    }
+    assert!(top > 80, "{top}");
+    let low = Bolt { at: [x + 20, y, 60], v: [10, 0, 0], life: 9, kind: Shot::Droid, ..Bolt::default() };
+    assert!(g.lands(0, &low) && !g.lands(0, &Bolt { at: [x + 20, y, 200], ..low }));
+}
+
+#[test]
+fn barrels_burn_in_a_chain_and_less_far_off() {
+    let mut g = quiet();
+    let fuel: Vec<usize> = (0..PROPS).filter(|&k| g.props[k].kind == PropKind::Fuel).collect();
+    // Two next to each other, one far; droids near and at the edge.
+    g.props[fuel[0]].b = Body::new(10 * T, 13 * T, 55, 125, 26);
+    g.props[fuel[1]].b = Body::new(11 * T, 13 * T, 55, 125, 26);
+    let stand = |x: i32, y: i32| Drone {
+        kind: Foe::Ironclad,
+        b: Body::new(x, y, 60, 150, FIXED),
+        hp: 9,
+        alive: true,
+        stun: 9999,
+        ..Drone::default()
+    };
+    g.drones[1] = stand(10 * T, 13 * T + 150);
+    g.drones[2] = stand(10 * T - 440, 13 * T);
+    g.hit_prop(fuel[0], 1);
+    for _ in 0..60 {
+        g.step(Input::default());
+    }
+    assert_eq!((g.props[fuel[1]].hp, g.props[fuel[2]].hp), (0, 1));
+    let left = (g.drones[1].hp, g.drones[2].hp);
+    assert!(left.0 < left.1 && left.1 < 9, "{left:?}");
+}
+
+#[test]
+fn heavy_droids_leave_a_cover_and_the_sava_takes_what_falls_in() {
+    let mut g = quiet();
+    let wrecks = |g: &Game| g.props.iter().filter(|p| p.kind == PropKind::Wreck && p.hp > 0).count();
+    let b = Body::new(9 * T, 9 * T, 90, 150, 200);
+    let iron = Drone { kind: Foe::Ironclad, b, hp: 1, alive: true, ..Drone::default() };
+    g.drones[1] = iron;
+    g.hit_drone(1, 1);
+    assert_eq!(wrecks(&g), 1);
+    g.wrecks = false;
+    g.drones[1] = iron;
+    g.hit_drone(1, 1);
+    assert_eq!(wrecks(&g), 1);
+    // Thrown at the river: the wall holds it, then it does not.
+    for gone in [false, true] {
+        let b = Body::new(14 * T, T / 2 + 60, 70, 90, 30);
+        g.drones[1] = Drone { kind: Foe::Wasp, b, hp: 3, alive: true, stun: 80, ..Drone::default() };
+        if gone {
+            g.ruins.walls[3] = 0;
+        }
+        g.take_sounds();
+        let mut splash = false;
+        for _ in 0..70 {
+            g.drones[1].b.v[1] = g.drones[1].b.v[1].min(-160);
+            g.step(Input::default());
+            splash |= g.take_sounds().iter().any(|s| s.0 == Sfx::Splash);
+        }
+        assert_eq!((g.drones[1].alive, splash), (!gone, gone));
+    }
+    // You cannot fall in.
+    g.me = Body::new(14 * T, T, 80, 170, 40);
+    g.heading = 3072;
+    for _ in 0..80 {
+        g.step(Input { ahead: 1, ..Input::default() });
+    }
+    assert!(g.me.y() >= 80);
+}
+
+#[test]
+fn a_fast_turn_slides_when_set() {
+    let path = |slide: bool| {
+        let mut g = quiet();
+        g.slide = slide;
+        g.me = Body::new(14 * T, 14 * T, 80, 170, 40);
+        g.heading = 0;
+        for _ in 0..60 {
+            g.step(Input { ahead: 1, ..Input::default() });
+        }
+        g.heading = 1024;
+        let x = g.me.x();
+        for _ in 0..40 {
+            g.step(Input { ahead: 1, ..Input::default() });
+        }
+        g.me.x() - x
+    };
+    let (slides, grips) = (path(true), path(false));
+    assert!(slides > grips * 3 / 2 && slides < 3 * T, "{slides} {grips}");
 }

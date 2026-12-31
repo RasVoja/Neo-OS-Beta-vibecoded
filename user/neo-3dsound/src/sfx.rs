@@ -155,6 +155,14 @@ sounds! {
     Spring "spring" 260 World "odskok" "jump pad";
     /// The green pad mends.
     Mend "mend" 420 Signs "štit je popravljen" "shield mended";
+    /// A pillar cracks and shakes: it will fall (step 1641).
+    Creak "creak" 620 World "stub puca" "a pillar cracks";
+    /// A pillar, a roof or a wall comes down.
+    Collapse "collapse" 900 World "ruši se" "it comes down";
+    /// Something falls into the river.
+    Splash "splash" 560 World "pljusak" "splash";
+    /// Your tracks slide in a fast turn.
+    Skid "skid" 300 World "proklizavanje" "skidding";
 }
 
 impl Sfx {
@@ -185,6 +193,8 @@ impl Sfx {
                 | Sfx::Skitter
                 | Sfx::Drop
                 | Sfx::Beep
+                | Sfx::Creak
+                | Sfx::Collapse
         )
     }
 }
@@ -248,6 +258,25 @@ pub(crate) fn sample(s: Sfx, i: usize, o: &mut Osc) -> i32 {
             (tri(p) + n) * fall / 1024 * 7
         }
         // Noise, a little dulled, falling fast.
+        // Dry wood and stone: clicks that come faster, over a groan.
+        Sfx::Creak => {
+            let every = 1500 - t * 5 / 4;
+            let tick = i as i32 % every.max(180);
+            let snap = if tick < 90 { o.noise() * (90 - tick) / 90 } else { 0 };
+            (snap * 2 + square(o.go(62 + t / 40)) / 3) * swell(t) / 1024 * 4
+        }
+        // A deep rush with stones in it, long to fade.
+        Sfx::Collapse => {
+            let stones = if (i / 1100) % 3 != 1 { o.soft(26) } else { o.soft(12) };
+            (stones * 2 + tri(o.go(48 - 14 * t / 1024))) * fall / 1024 * 4
+        }
+        // A slap, then water that falls back.
+        Sfx::Splash => {
+            let slap = if t < 90 { 1024 } else { swell((t - 90) * 1024 / 934) * fall / 1024 };
+            (o.soft(if t < 90 { 20 } else { 52 }) * 2) * slap / 1024 * 5
+        }
+        // Tracks over stone: a rough squeal that sinks.
+        Sfx::Skid => (o.soft(40) + square(o.go(620 - 260 * t / 1024)) / 5) * swell(t) / 1024 * 3,
         Sfx::Crash => o.soft(48) * fall2 / 1024 * 7,
         Sfx::Boom => (o.soft(11) * 3 + tri(o.go(55))) * fall2 / 1024 * 3,
         Sfx::Hurt => square(o.go(if (i / 600) % 2 == 0 { 180 } else { 150 })) * fall / 1024 * 4,
