@@ -82,11 +82,39 @@ impl Canvas {
     pub fn rect(&self, x: i32, y: i32, w: i32, h: i32, c: u32) {
         let (x0, y0, x1, y1) = self.clip.get();
         let (xa, xb) = (x.max(x0), (x + w).min(x1));
+        if xb <= xa {
+            return;
+        }
         for yy in y.max(y0)..(y + h).min(y1) {
-            for xx in xa..xb {
-                // Inside the clip, which is inside the canvas.
-                unsafe { self.px.add((yy * self.w + xx) as usize).write_volatile(c) };
+            if xb - xa < 16 {
+                for xx in xa..xb {
+                    // Inside the clip, which is inside the canvas.
+                    unsafe { self.px.add((yy * self.w + xx) as usize).write_volatile(c) };
+                }
+                continue;
             }
+            // The same for a longer row: by the widest path (step 1478).
+            let row = unsafe {
+                core::slice::from_raw_parts_mut(self.px.add((yy * self.w + xa) as usize), (xb - xa) as usize)
+            };
+            neo_fast::fill(row, c);
+        }
+    }
+
+    /// Multiplies each channel of the pixels in a rectangle (inside the
+    /// clip) by its 256ths: shadows and dimmed windows (step 1478).
+    pub fn tint(&self, (x, y, w, h): Rect, rgb: (u32, u32, u32)) {
+        let (x0, y0, x1, y1) = self.clip.get();
+        let (xa, xb) = (x.max(x0), (x + w).min(x1));
+        if xb <= xa {
+            return;
+        }
+        for yy in y.max(y0)..(y + h).min(y1) {
+            // Inside the clip, which is inside the canvas.
+            let row = unsafe {
+                core::slice::from_raw_parts_mut(self.px.add((yy * self.w + xa) as usize), (xb - xa) as usize)
+            };
+            neo_fast::tint(row, rgb);
         }
     }
 

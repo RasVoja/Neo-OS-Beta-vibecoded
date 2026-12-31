@@ -30,10 +30,7 @@ impl Bits<'_> {
     }
     /// A Huffman code of `k` bits, most significant first.
     fn code(&mut self, c: u32, k: u32) {
-        let mut r = 0;
-        for i in 0..k {
-            r |= ((c >> i) & 1) << (k - 1 - i);
-        }
+        let r = c.reverse_bits() >> (32 - k);
         self.put(r, k);
     }
     fn flush(&mut self) {

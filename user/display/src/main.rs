@@ -1637,29 +1637,46 @@ struct Compositor {
     scale: i32,
 }
 
-/// Step 1396: the desk pixels a screen pixel `o` covers at `sc` percent
-/// (more than 100): the first, the second (the same when it covers only
-/// one) and the second's share in 256ths.
-fn cover(o: i32, sc: i32, len: i32) -> (i32, i32, u32) {
-    let s0 = o * 25_600 / sc;
-    let s1 = (o + 1) * 25_600 / sc;
-    let a = (s0 >> 8).min(len - 1);
-    let edge = (a + 1) << 8;
-    if s1 <= edge || a + 1 >= len {
-        return (a, a, 0);
-    }
-    (a, a + 1, ((s1 - edge) * 256 / (s1 - s0).max(1)) as u32)
+/// The longest row the screen can take at any scale.
+const LINE: usize = 3 * MAX_DESK_W as usize;
+
+/// What drawing a row at another scale needs (step 1478): which desk pixels
+/// each screen pixel covers, worked out once for a scale, and the desk rows
+/// already made as wide as the screen (two screen rows out of three use the
+/// same ones again).
+struct Lines {
+    /// The scale and the desk's width `cover` was made for.
+    made: (i32, i32),
+    cover: [neo_fast::Cover; LINE],
+    share: [u32; LINE],
+    /// The row being put together.
+    out: [u32; LINE],
+    /// Two desk rows made wide.
+    wide: [[u32; LINE]; 2],
 }
 
-/// Two colours mixed, `w` 256ths of the second.
-fn mix256(c0: u32, c1: u32, w: u32) -> u32 {
-    if w == 0 || c0 == c1 {
-        return c0;
+static mut LINES: Lines = Lines {
+    made: (0, 0),
+    cover: [neo_fast::Cover { a: 0, b: 0 }; LINE],
+    share: [0; LINE],
+    out: [0; LINE],
+    wide: [[0; LINE]; 2],
+};
+
+/// Sends one finished row to the screen.
+///
+/// # Safety
+/// `to` must point to `row.len()` pixels of the mapped framebuffer.
+unsafe fn send_row(to: *mut u32, row: &[u32]) {
+    if FAST_ROWS {
+        // Write-combining memory (step 125) takes the row in bursts.
+        core::ptr::copy_nonoverlapping(row.as_ptr(), to, row.len());
+        return;
     }
-    let v = 256 - w;
-    let rb = ((c0 & 0x00FF_00FF) * v + (c1 & 0x00FF_00FF) * w) >> 8 & 0x00FF_00FF;
-    let g = ((c0 & 0x0000_FF00) * v + (c1 & 0x0000_FF00) * w) >> 8 & 0x0000_FF00;
-    rb | g | c0 & 0xFF00_0000
+    for (k, &c) in row.iter().enumerate() {
+        // Device memory (AArch64) wants one aligned write per pixel.
+        to.add(k).write_volatile(c);
+    }
 }
 
 /// Rows are copied whole where the framebuffer takes wide writes
@@ -1703,6 +1720,24 @@ impl Compositor {
                 };
                 continue;
             }
+            if !lens_rows.contains(&yy) {
+                // The row put together in memory (the night light by the
+                // widest path, the arrow over it), then sent whole.
+                // Safe: only the compositor uses LINES, one row at a time.
+                let l = unsafe { &mut *core::ptr::addr_of_mut!(LINES) };
+                let line = &mut l.out[..(x1 - x0) as usize];
+                // The back buffer holds the row; the range is clipped above.
+                line.copy_from_slice(unsafe {
+                    core::slice::from_raw_parts(self.back.add(row + x0 as usize), (x1 - x0) as usize)
+                });
+                if night > 0 {
+                    neo_fast::tint(line, effects::night_rgb(night));
+                }
+                self.arrow_row(line, x0, yy, k);
+                // The framebuffer holds the row (clipped above).
+                unsafe { send_row(self.front.offset(out + x0 as isize), line) };
+                continue;
+            }
             for xx in x0..x1 {
                 // Both buffers hold desk_w() x desk_h() pixels; the point is inside.
                 let mut c = unsafe { self.back.add(row + xx as usize).read() };
@@ -1744,6 +1779,28 @@ impl Compositor {
         self.copied += ((x1 - x0) * (y1 - y0)) as u64;
     }
 
+    /// The arrow's pixels over one finished row that starts at `x0`, row
+    /// `y` of the screen; `k` screen pixels to one of the arrow's.
+    fn arrow_row(&self, line: &mut [u32], x0: i32, y: i32, k: i32) {
+        let Some((ax, ay)) = self.arrow else { return };
+        let dy = y - ay;
+        if !(0..ARROW_H * k).contains(&dy) {
+            return;
+        }
+        let (body, edge) = pointer_colours();
+        for dx in 0..ARROW_W * k {
+            let at = ax + dx - x0;
+            if at < 0 || at as usize >= line.len() {
+                continue;
+            }
+            match arrow_cell(self.size_shape, (dy / k) as usize, (dx / k) as usize) {
+                b'#' => line[at as usize] = edge,
+                b'o' => line[at as usize] = body,
+                _ => {}
+            }
+        }
+    }
+
     /// `present` at a scale other than 100 % (step 155): at 200 and 300 %
     /// every screen pixel takes the desk pixel under it (nearest, no
     /// blur). At 125, 150 and 175 % (step 1396) nearest would make some
@@ -1751,49 +1808,72 @@ impl Compositor {
     /// the desk pixels it covers by how much of each it covers: every
     /// stroke keeps the same width and text stays even. The arrow is
     /// always drawn by nearest, so it stays crisp.
+    ///
+    /// Since step 1478 it goes a row at a time: a desk row is made wide
+    /// once and kept for the next screen row, two such rows are mixed, and
+    /// the finished row is sent whole. The pixels are the same as before.
     fn present_scaled(&mut self, (x0, y0, x1, y1): (i32, i32, i32, i32)) {
         let k = arrow_scale();
         let sc = self.scale;
-        let smooth = sc % 100 != 0;
-        let (sw, sh) = (desk_w() * sc / 100, desk_h() * sc / 100);
+        let (dw, dh) = (desk_w(), desk_h());
+        let (sw, sh) = ((dw * sc / 100).min(LINE as i32), dh * sc / 100);
         let (sx0, sy0) = (x0 * sc / 100, y0 * sc / 100);
         let (sx1, sy1) = (((x1 * sc + 99) / 100).min(sw), ((y1 * sc + 99) / 100).min(sh));
-        let (body, edge) = pointer_colours();
+        if sx1 <= sx0 {
+            return;
+        }
         let night = effects::night();
+        // Safe: only the compositor uses LINES, and it is one thread.
+        let l = unsafe { &mut *core::ptr::addr_of_mut!(LINES) };
+        if l.made != (sc, dw) {
+            for ox in 0..sw {
+                let (a, b, w) = neo_fast::cover(ox, sc, dw);
+                l.cover[ox as usize] = neo_fast::Cover { a: a as u32, b: b as u32 };
+                l.share[ox as usize] = neo_fast::share_of(w);
+            }
+            l.made = (sc, dw);
+        }
+        let part = sx0 as usize..sx1 as usize;
+        let n = part.len();
+        let mut held = neo_fast::NO_ROWS;
+        let [w0, w1] = &mut l.wide;
+        let back = self.back;
         for oy in sy0..sy1 {
-            let yy = (oy * 100 / sc).min(desk_h() - 1);
-            let row = (yy * desk_w()) as usize;
-            let out = (oy * self.pitch) as isize;
-            let (ya, yb, wy) = cover(oy, sc, desk_h());
-            for ox in sx0..sx1 {
-                let xx = (ox * 100 / sc).min(desk_w() - 1);
-                let px = |x: i32, y: i32| {
-                    // x and y come from cover(), inside the desk_w() x desk_h() back buffer.
-                    unsafe { self.back.add((y * desk_w() + x) as usize).read() }
-                };
-                let c = if smooth {
-                    let (xa, xb, wx) = cover(ox, sc, desk_w());
-                    let top = mix256(px(xa, ya), px(xb, ya), wx);
-                    let bottom = if yb == ya { top } else { mix256(px(xa, yb), px(xb, yb), wx) };
-                    mix256(top, bottom, wy)
-                } else {
-                    // The back buffer holds desk_w() x desk_h() pixels; xx, yy are inside.
-                    unsafe { self.back.add(row + xx as usize).read() }
-                };
-                let mut c = effects::night_px(c, night);
-                if let Some((ax, ay)) = self.arrow {
-                    let (dx, dy) = (xx - ax, yy - ay);
-                    if (0..ARROW_W * k).contains(&dx) && (0..ARROW_H * k).contains(&dy) {
-                        match arrow_cell(self.size_shape, (dy / k) as usize, (dx / k) as usize) {
-                            b'#' => c = edge,
-                            b'o' => c = body,
-                            _ => {}
+            let line = &mut l.out[..n];
+            // scaled_row asks only for rows 0 to dh - 1 of the back buffer.
+            let row = |y: i32| unsafe { core::slice::from_raw_parts(back.add((y * dw) as usize), dw as usize) };
+            neo_fast::scaled_row(
+                line,
+                (&mut w0[..n], &mut w1[..n]),
+                &mut held,
+                (oy, sc, dh),
+                &row,
+                (&l.cover[part.clone()], &l.share[part.clone()]),
+            );
+            if night > 0 {
+                neo_fast::tint(line, effects::night_rgb(night));
+            }
+            // The arrow by nearest: the desk pixel under each screen pixel.
+            if let Some((ax, ay)) = self.arrow {
+                let dy = oy * 100 / sc - ay;
+                if (0..ARROW_H * k).contains(&dy) {
+                    let (body, edge) = pointer_colours();
+                    let from = (ax * sc / 100 - 1).max(sx0);
+                    let to = ((ax + ARROW_W * k) * sc / 100 + 2).min(sx1);
+                    for ox in from..to {
+                        let dx = ox * 100 / sc - ax;
+                        if (0..ARROW_W * k).contains(&dx) {
+                            match arrow_cell(self.size_shape, (dy / k) as usize, (dx / k) as usize) {
+                                b'#' => line[(ox - sx0) as usize] = edge,
+                                b'o' => line[(ox - sx0) as usize] = body,
+                                _ => {}
+                            }
                         }
                     }
                 }
-                // The scaled desk fits the screen (set_scale); one aligned write.
-                unsafe { self.front.offset(out + ox as isize).write_volatile(c) };
             }
+            // The scaled desk fits the screen (set_scale).
+            unsafe { send_row(self.front.offset((oy * self.pitch + sx0) as isize), line) };
         }
         #[cfg(target_arch = "x86_64")]
         unsafe {

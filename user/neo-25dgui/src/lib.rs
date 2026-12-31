@@ -550,28 +550,18 @@ impl Simd {
     }
 }
 
-/// The SIMD level, from CPUID (and XGETBV for AVX2's registers).
+/// The SIMD level (neo-fast looks at CPUID and at which registers Fortress
+/// keeps).
 #[cfg(target_arch = "x86_64")]
 pub fn simd() -> Simd {
-    // CPUID exists on every x86_64 processor and has no effects.
-    let leaf1 = core::arch::x86_64::__cpuid(1);
-    let max = core::arch::x86_64::__cpuid(0).eax;
-    let avx2 = max >= 7 && core::arch::x86_64::__cpuid_count(7, 0).ebx & (1 << 5) != 0;
-    let osxsave = leaf1.ecx & (1 << 27) != 0;
-    if !avx2 {
-        return Simd::Sse2;
+    if neo_fast::widest() == neo_fast::Path::Avx2 {
+        return Simd::Avx2;
     }
-    if !osxsave {
+    let max = core::arch::x86_64::__cpuid(0).eax;
+    if max >= 7 && core::arch::x86_64::__cpuid_count(7, 0).ebx & (1 << 5) != 0 {
         return Simd::Sse2Avx2Off;
     }
-    // SAFETY: OSXSAVE says XGETBV may be used; XCR0 bits 1 and 2 are the
-    // SSE and AVX register states the system saves.
-    let xcr0 = unsafe { core::arch::x86_64::_xgetbv(0) };
-    if xcr0 & 0b110 == 0b110 {
-        Simd::Avx2
-    } else {
-        Simd::Sse2Avx2Off
-    }
+    Simd::Sse2
 }
 
 #[cfg(target_arch = "aarch64")]
@@ -585,52 +575,9 @@ pub fn simd() -> Simd {
 }
 
 /// Copies `src` over `dst`, leaving `dst` where `src` is `CLEAR`: the
-/// sprite copy. Four pixels at a time with SSE2.
+/// sprite copy, by the path chosen for it (steps 1255 and 1478).
 pub fn blit_keyed(dst: &mut [u32], src: &[u32]) {
-    let n = dst.len().min(src.len());
-    #[cfg(target_arch = "x86_64")]
-    let mut k = {
-        let chunks = n / 4;
-        if chunks > 0 {
-            // SAFETY: SSE2 is part of every x86_64 processor and Fortress
-            // keeps each program's SSE registers (step 1255). The loop reads
-            // and writes `chunks * 4` pixels, inside both slices. The code is
-            // built without SSE, so nothing else lives in xmm0 to xmm3.
-            unsafe {
-                core::arch::asm!(
-                    "movd xmm3, {key:e}",
-                    "pshufd xmm3, xmm3, 0",
-                    "2:",
-                    "movdqu xmm0, [{s}]",
-                    "movdqu xmm1, [{d}]",
-                    "movdqa xmm2, xmm0",
-                    "pcmpeqd xmm2, xmm3",
-                    "pand xmm1, xmm2",
-                    "pandn xmm2, xmm0",
-                    "por xmm1, xmm2",
-                    "movdqu [{d}], xmm1",
-                    "add {s}, 16",
-                    "add {d}, 16",
-                    "dec {c}",
-                    "jnz 2b",
-                    key = in(reg) CLEAR,
-                    s = inout(reg) src.as_ptr() => _,
-                    d = inout(reg) dst.as_mut_ptr() => _,
-                    c = inout(reg) chunks => _,
-                    options(nostack),
-                );
-            }
-        }
-        chunks * 4
-    };
-    #[cfg(not(target_arch = "x86_64"))]
-    let mut k = 0;
-    while k < n {
-        if src[k] != CLEAR {
-            dst[k] = src[k];
-        }
-        k += 1;
-    }
+    neo_fast::keyed(dst, src, CLEAR);
 }
 
 /// The same copy a pixel at a time (to compare and to test against).

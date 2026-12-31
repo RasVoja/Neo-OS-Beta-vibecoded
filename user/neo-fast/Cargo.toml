@@ -1,0 +1,9 @@
+[package]
+name = "neo-fast"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-fast.library: fills, blends, sprite copies, image rows and colour conversion with a plain, an SSE2 and an AVX2 path each, chosen per job (steps 1477 and 1478)"
+
+[lib]
+bench = false

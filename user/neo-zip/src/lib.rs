@@ -15,6 +15,8 @@
 
 pub mod deflate;
 pub mod inflate;
+#[cfg(test)]
+mod slow;
 
 pub const NAME: &str = "neo-zip.library";
 pub const ALIAS: &str = "xadmaster.library";
@@ -25,14 +27,51 @@ pub fn crc32(data: &[u8]) -> u32 {
     crc32_update(0, data)
 }
 
+/// Eight tables for eight bytes at a time (step 1479): the first one is the
+/// usual byte table, each next one moves a byte further.
+static CRC: [[u32; 256]; 8] = {
+    let mut t = [[0u32; 256]; 8];
+    let mut i = 0;
+    while i < 256 {
+        let mut c = i as u32;
+        let mut k = 0;
+        while k < 8 {
+            c = if c & 1 != 0 { 0xEDB8_8320 ^ (c >> 1) } else { c >> 1 };
+            k += 1;
+        }
+        t[0][i] = c;
+        i += 1;
+    }
+    let mut n = 1;
+    while n < 8 {
+        let mut i = 0;
+        while i < 256 {
+            let c = t[n - 1][i];
+            t[n][i] = t[0][(c & 0xFF) as usize] ^ (c >> 8);
+            i += 1;
+        }
+        n += 1;
+    }
+    t
+};
+
 /// Goes on with a CRC-32 over more data.
 pub fn crc32_update(crc: u32, data: &[u8]) -> u32 {
     let mut c = !crc;
-    for &b in data {
-        c ^= b as u32;
-        for _ in 0..8 {
-            c = if c & 1 != 0 { 0xEDB8_8320 ^ (c >> 1) } else { c >> 1 };
-        }
+    let mut eights = data.chunks_exact(8);
+    for b in &mut eights {
+        let lo = c ^ u32::from_le_bytes([b[0], b[1], b[2], b[3]]);
+        c = CRC[7][(lo & 0xFF) as usize]
+            ^ CRC[6][(lo >> 8 & 0xFF) as usize]
+            ^ CRC[5][(lo >> 16 & 0xFF) as usize]
+            ^ CRC[4][(lo >> 24) as usize]
+            ^ CRC[3][b[4] as usize]
+            ^ CRC[2][b[5] as usize]
+            ^ CRC[1][b[6] as usize]
+            ^ CRC[0][b[7] as usize];
+    }
+    for &b in eights.remainder() {
+        c = CRC[0][((c ^ b as u32) & 0xFF) as usize] ^ (c >> 8);
     }
     !c
 }
@@ -341,6 +380,66 @@ pub fn dos_time(unix: u64) -> (u16, u16) {
 mod tests {
     use super::*;
 
+    /// The way it was before step 1479, a bit at a time.
+    fn crc_slow(data: &[u8]) -> u32 {
+        !data.iter().fold(!0u32, |c, &b| {
+            (0..8).fold(c ^ b as u32, |c, _| if c & 1 != 0 { 0xEDB8_8320 ^ (c >> 1) } else { c >> 1 })
+        })
+    }
+
+    #[test]
+    fn crc_same_as_the_slow_one() {
+        let d: std::vec::Vec<u8> = (0..300u32).map(|i| (i * i * 31 >> 3) as u8).collect();
+        for n in 0..300 {
+            assert_eq!(crc32(&d[..n]), crc_slow(&d[..n]));
+            assert_eq!(crc32_update(crc32(&d[..n / 3]), &d[n / 3..n]), crc_slow(&d[..n]));
+        }
+    }
+
+    fn sample_text() -> std::vec::Vec<u8> {
+        let mut t = std::string::String::new();
+        for i in 0..20_000u32 {
+            t.push_str(["Neo ", "kutija ", "Dijana ", "stalak\n", "Чачак "][(i * i % 1237 % 5) as usize]);
+            t.push_str(&std::format!("{} ", i * 7919 % 10_007));
+        }
+        t.into_bytes()
+    }
+
+    /// `cargo test --release -p neo-zip -- --ignored --nocapture speed`
+    #[test]
+    #[ignore]
+    fn speed() {
+        let text = sample_text();
+        let mut packed = std::vec![0u8; text.len()];
+        let mut out = std::vec![0u8; text.len()];
+        let run = |name: &str, f: &mut dyn FnMut()| {
+            let t = std::time::Instant::now();
+            let mut n = 0;
+            while t.elapsed().as_millis() < 300 {
+                f();
+                n += 1;
+            }
+            std::println!("{name}: {:.0} MB/s", (n * text.len()) as f64 / t.elapsed().as_secs_f64() / 1e6);
+        };
+        let n = deflate::compress(&text, &mut packed).unwrap();
+        run("pack", &mut || {
+            deflate::compress(std::hint::black_box(&text), &mut packed);
+        });
+        let packed = packed[..n].to_vec();
+        run("unpack", &mut || {
+            inflate::inflate(std::hint::black_box(&packed), &mut out).unwrap();
+        });
+        run("unpack before 1479", &mut || {
+            slow::inflate(std::hint::black_box(&packed), &mut out).unwrap();
+        });
+        run("crc", &mut || {
+            std::hint::black_box(crc32(std::hint::black_box(&text)));
+        });
+        run("crc before 1479", &mut || {
+            std::hint::black_box(crc_slow(std::hint::black_box(&text)));
+        });
+    }
+
     #[test]
     fn crc_known() {
         assert_eq!(crc32(b"123456789"), 0xCBF4_3926);
@@ -439,7 +538,13 @@ mod tests {
             }
             let mut raw = std::vec![0u8; (next() % 600) as usize];
             raw.iter_mut().for_each(|b| *b = next() as u8);
-            let _ = inflate::inflate(&raw, &mut out);
+            let mut out2 = std::vec![0u8; out.len()];
+            out.fill(0);
+            let (a, b) = (inflate::inflate(&raw, &mut out), slow::inflate(&raw, &mut out2));
+            assert_eq!((a.is_ok(), a.ok()), (b.is_ok(), b.ok()));
+            if a.is_ok() {
+                assert_eq!(out, out2);
+            }
         }
     }
 }

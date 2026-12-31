@@ -7,6 +7,7 @@ description = "Drawing for Neo programs: rectangles, discs, lines and text in th
 
 [dependencies]
 neo-rt = { path = "../neo-rt" }
+neo-fast = { path = "../neo-fast" }
 
 [lib]
 test = false

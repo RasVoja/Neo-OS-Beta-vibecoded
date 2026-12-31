@@ -704,8 +704,13 @@ pub fn night_px(c: u32, level: u32) -> u32 {
         return c;
     }
     let (r, g, b) = ((c >> 16) & 0xFF, (c >> 8) & 0xFF, c & 0xFF);
-    let (gk, bk) = [(256, 256), (240, 200), (224, 150), (208, 104)][level.min(3) as usize];
+    let (_, gk, bk) = night_rgb(level);
     (r << 16) | ((g * gk >> 8) << 8) | (b * bk >> 8)
+}
+
+/// What the night light keeps of red, green and blue, in 256ths.
+pub fn night_rgb(level: u32) -> (u32, u32, u32) {
+    [(256, 256, 256), (256, 240, 200), (256, 224, 150), (256, 208, 104)][level.min(3) as usize]
 }
 
 /// Darkens a pixel: `keep` of 256 stays.
@@ -715,13 +720,8 @@ pub fn darker(c: u32, keep: u32) -> u32 {
 }
 
 /// Darkens every pixel of `rect` that is inside the clip.
-pub fn shade_area(s: &Screen, (x, y, w, h): Rect, keep: u32) {
-    let (x0, y0, x1, y1) = s.clip();
-    for yy in y.max(y0)..(y + h).min(y1) {
-        for xx in x.max(x0)..(x + w).min(x1) {
-            s.put(xx, yy, darker(s.get(xx, yy), keep));
-        }
-    }
+pub fn shade_area(s: &Screen, area: Rect, keep: u32) {
+    s.tint(area, (keep, keep, keep));
 }
 
 /// Whether the shadows darken what is under them (E13): any profile but
@@ -752,12 +752,9 @@ pub fn soft_shadow(s: &Screen, (x, y, w, h): Rect) -> (i32, i32) {
             s.put(xx, yy, darker(s.get(xx, yy), 256 - a));
         }
     }
-    for yy in (y + h).max(y0)..(y + h + reach).min(y1) {
-        let d = yy - (y + h);
-        for xx in (x + 2).max(x0)..(x + w).min(x1) {
-            let a = depth * (reach - d).max(0) as u32 / reach as u32;
-            s.put(xx, yy, darker(s.get(xx, yy), 256 - a));
-        }
+    for d in 0..reach {
+        let a = depth * (reach - d) as u32 / reach as u32;
+        shade_area(s, (x + 2, y + h + d, w - 2, 1), 256 - a);
     }
     (reach, reach)
 }

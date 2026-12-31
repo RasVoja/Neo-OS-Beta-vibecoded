@@ -256,33 +256,58 @@ fn idct(coef: &[i32; 64], out: &mut [u8; 64]) {
         }
         t
     };
+    // One line of eight: rows u and 7 - x differ only in the sign of the
+    // odd part, so half the products do for both ends (step 1479).
+    let line = |c: [i64; 8]| -> [i64; 8] {
+        let mut o = [0i64; 8];
+        for x in 0..4 {
+            let (mut even, mut odd) = (0i64, 0i64);
+            for u in 0..4 {
+                even += c[2 * u] * C[2 * u][x] as i64;
+                odd += c[2 * u + 1] * C[2 * u + 1][x] as i64;
+            }
+            o[x] = even + odd;
+            o[7 - x] = even - odd;
+        }
+        o
+    };
     let mut tmp = [0i32; 64];
+    // Rows below this one are all zero.
+    let mut rows = 0;
     for y in 0..8 {
         let row = &coef[y * 8..y * 8 + 8];
         if row[1..].iter().all(|&c| c == 0) {
-            let dc = (row[0] * C[0][0]) >> 11;
-            for x in 0..8 {
-                tmp[y * 8 + x] = dc;
+            if row[0] != 0 {
+                tmp[y * 8..y * 8 + 8].fill((row[0] * C[0][0]) >> 11);
+                rows = y + 1;
             }
             continue;
         }
+        rows = y + 1;
+        let o = line(core::array::from_fn(|u| row[u] as i64));
         for x in 0..8 {
-            let mut s = 0i64;
-            for u in 0..8 {
-                s += row[u] as i64 * C[u][x] as i64;
-            }
-            tmp[y * 8 + x] = (s >> 11) as i32;
+            tmp[y * 8 + x] = (o[x] >> 11) as i32;
         }
     }
-    for x in 0..8 {
-        for y in 0..8 {
-            let mut s = 0i64;
-            for v in 0..8 {
-                s += tmp[v * 8 + x] as i64 * C[v][y] as i64;
+    let end = |s: i64| {
+        // 2^17 times the sample: 13 fraction bits, 4 from the halves.
+        let p = ((s >> 14) + 4) >> 3;
+        (p + 128).clamp(0, 255) as u8
+    };
+    if rows <= 1 {
+        // Only the first row: every column is flat.
+        for x in 0..8 {
+            let v = end(tmp[x] as i64 * C[0][0] as i64);
+            for y in 0..8 {
+                out[y * 8 + x] = v;
             }
-            // 2^17 times the sample: 13 fraction bits, 4 from the halves.
-            let p = ((s >> 14) + 4) >> 3;
-            out[y * 8 + x] = (p + 128).clamp(0, 255) as u8;
+        }
+        return;
+    }
+    for x in 0..8 {
+        let o = line(core::array::from_fn(|v| tmp[v * 8 + x] as i64));
+        for y in 0..8 {
+            out[y * 8 + x] = end(o[y]);
         }
     }
 }
@@ -495,6 +520,16 @@ fn scan(
         }
     }
     let (mcux, mcuy) = (w.div_ceil(mw), h.div_ceil(mh));
+    // For each component: the two samples and the second one's share under
+    // each pixel of an MCU row.
+    let mut spread = [[(0u8, 0u8, 0i32); 32]; 3];
+    for (s, c) in spread.iter_mut().zip(&comps[..n]) {
+        let last = 8 * c.h as i32 - 1;
+        for (x, o) in s.iter_mut().take(mw).enumerate() {
+            let px = ((2 * x as i32 + 1) * c.h as i32 * 256) / (2 * hm as i32) - 128;
+            *o = ((px >> 8).clamp(0, last) as u8, ((px >> 8) + 1).clamp(0, last) as u8, px & 255);
+        }
+    }
     let mut bits = Bits { data, at: 0, acc: 0, n: 0, marker: false, past: 0 };
     // One MCU's samples per component: up to 4x4 blocks of 64.
     let mut samples = [[0u8; 64 * 16]; 3];
@@ -548,46 +583,41 @@ fn scan(
                     }
                 }
             }
-            // Colours into the band (chroma repeated where it was sampled less).
+            // Colours into the band: a row of the MCU at a time, luma as it
+            // is, chroma sampled less spread between its samples (bilinear,
+            // inside the MCU), close to libjpeg's "fancy upsampling".
             let x0 = mx * mw;
+            let across = mw.min(w - x0);
             for y in 0..mh {
-                for x in 0..mw {
-                    let (gx, gy) = (x0 + x, y);
-                    if gx >= w {
-                        break;
-                    }
-                    // Luma as is; chroma sampled less is spread between
-                    // its samples (bilinear, inside the MCU), close to
-                    // libjpeg's "fancy upsampling".
-                    let at = |ci: usize| {
-                        let c = &comps[ci];
-                        if c.h == hm && c.v == vm {
-                            return samples[ci][y * 8 * c.h + x] as i32;
+                let mut line = [[0i16; 32]; 3];
+                for ci in 0..n {
+                    let c = &comps[ci];
+                    let less = if ci == 0 { 0 } else { 128 };
+                    if c.h == hm && c.v == vm {
+                        let from = &samples[ci][y * 8 * c.h..][..across];
+                        for (o, &s) in line[ci].iter_mut().zip(from) {
+                            *o = s as i16 - less;
                         }
-                        let (cw, ch) = (8 * c.h as i32, 8 * c.v as i32);
-                        let px = ((2 * x as i32 + 1) * c.h as i32 * 256) / (2 * hm as i32) - 128;
-                        let py = ((2 * y as i32 + 1) * c.v as i32 * 256) / (2 * vm as i32) - 128;
-                        let (x0, fx) = (px >> 8, px & 255);
-                        let (y0, fy) = (py >> 8, py & 255);
-                        let s = |xx: i32, yy: i32| {
-                            let (xx, yy) = (xx.clamp(0, cw - 1), yy.clamp(0, ch - 1));
-                            samples[ci][(yy * cw + xx) as usize] as i32
-                        };
-                        let top = s(x0, y0) * (256 - fx) + s(x0 + 1, y0) * fx;
-                        let bot = s(x0, y0 + 1) * (256 - fx) + s(x0 + 1, y0 + 1) * fx;
-                        (top * (256 - fy) + bot * fy + (1 << 15)) >> 16
-                    };
-                    let rgb = if n == 1 {
-                        let l = at(0) as u32;
-                        (l << 16) | (l << 8) | l
-                    } else {
-                        let (yy, cb, cr) = (at(0), at(1) - 128, at(2) - 128);
-                        let r = (yy + ((91881 * cr) >> 16)).clamp(0, 255) as u32;
-                        let g = (yy - ((22554 * cb + 46802 * cr) >> 16)).clamp(0, 255) as u32;
-                        let b = (yy + ((116130 * cb) >> 16)).clamp(0, 255) as u32;
-                        (r << 16) | (g << 8) | b
-                    };
-                    band[gy * w + gx] = rgb;
+                        continue;
+                    }
+                    let (cw, ch) = (8 * c.h, 8 * c.v);
+                    let py = ((2 * y as i32 + 1) * c.v as i32 * 256) / (2 * vm as i32) - 128;
+                    let row = |yy: i32| &samples[ci][yy.clamp(0, ch as i32 - 1) as usize * cw..][..cw];
+                    let (top, bottom, fy) = (row(py >> 8), row((py >> 8) + 1), py & 255);
+                    for (o, &(a, b, fx)) in line[ci][..across].iter_mut().zip(&spread[ci]) {
+                        let (a, b) = (a as usize, b as usize);
+                        let t = top[a] as i32 * (256 - fx) + top[b] as i32 * fx;
+                        let u = bottom[a] as i32 * (256 - fx) + bottom[b] as i32 * fx;
+                        *o = ((t * (256 - fy) + u * fy + (1 << 15)) >> 16) as i16 - less;
+                    }
+                }
+                let out = &mut band[y * w + x0..][..across];
+                if n == 1 {
+                    for (o, &l) in out.iter_mut().zip(&line[0]) {
+                        *o = l as u32 * 0x01_0101;
+                    }
+                } else {
+                    neo_fast::colour(out, &line[0], &line[1], &line[2]);
                 }
             }
         }

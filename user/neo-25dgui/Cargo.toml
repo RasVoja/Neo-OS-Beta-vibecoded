@@ -7,3 +7,6 @@ description = "neo-25dgui.library (alias 25dgui.library): the 2.5D drawing path 
 
 [lib]
 bench = false
+
+[dependencies]
+neo-fast = { path = "../neo-fast" }

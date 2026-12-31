@@ -10,3 +10,7 @@ panic = "abort"
 panic = "abort"
 opt-level = "s"
 debug = true
+
+# Step 1479: what unpacks the programs at start is built for speed.
+[profile.release.package.neo-zip]
+opt-level = 3
