@@ -1,5 +1,9 @@
 # What is new in this release (step 765): one line each, Serbian|English, newest first.
 # Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Kofer sa starog računara: miš, tasteri, sat, slika na stolu i prikačeni programi sa Windows-a, sa tabelom pre promene i vraćanjem: Neo meni › Dolazim sa… (KOFER)|A suitcase from the old computer: the mouse, keys, clock, desk picture and pinned programs from Windows, with a table before the change and a way back: Neo menu › I'm coming from… (SUITCASE)
+Tvoja slika na radnom stolu i sat od 12 ili 24 sata: Podešavanja › Izgled, desni klik u Fioci (SLIKASTOLA)|Your own picture on the desk and a clock of 12 or 24 hours: Prefs › Look, right click in the Drawer (DESKPIC)
+Snaps: slike, filmovi, stop-motion, ubrzani snimak i sveska sa USB kamere, okvir Đački album; Win+Shift+C (SNIMKE)|Snaps: photos, films, stop motion, time-lapse and a notebook page from a USB camera, the School album frame; Win+Shift+C (SNAPS)
+Stari tekstovi sa pokvarenim č, ć, š, ž i đ opet su čitljivi, i u Peru i u ZIP-u (STARAPISMA)|Old texts with broken č, ć, š, ž and đ are readable again, in Quill and in ZIP files too (CHARSET)
 Hi Fi Sound Box svira pun stereo, 44,1 do 96 kHz i do 24 bita, i bez prekida; taster Q bira Pun, Štednja ili Tačan|Hi Fi Sound Box plays full stereo, 44.1 to 96 kHz and up to 24 bits, without gaps; the Q key chooses Full, Saving or Exact
 FLAC, OGG i Opus sviraju u Hi Fi Sound Box, i ceo disk u jednom FLAC fajlu kao pesme; dupli klik na pesmu je pušta|FLAC, OGG and Opus play in the Hi Fi Sound Box, also a whole disc in one FLAC file as its tracks; a double click on a song plays it
 Tastatura na ekranu za kucanje samo mišem ili zadržavanjem, sa srpskim rečima: OSK ON ili Brzi panel|An on-screen keyboard to type with only the mouse, or by resting on a key, with word suggestions: OSK ON or the Quick panel

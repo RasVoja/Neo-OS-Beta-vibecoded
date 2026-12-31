@@ -498,7 +498,7 @@ pub fn window(shell: &mut Shell, kind: Kind) {
     let mut redraw = true;
     let mut drawn = 0;
     'run: loop {
-        while let Some(ev) = ctx.next(&win) {
+        while let Some(ev) = ctx.next_key(&win) {
             redraw = true;
             if !ask.open && !help && manual.is_none() && ctx.table(&ev, (W, H), |_, _| menu(&e)) {
                 continue;

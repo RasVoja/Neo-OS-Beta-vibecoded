@@ -1214,6 +1214,11 @@ pub const SNAP: u64 = 54;
 /// A click on it types `lights` into Neo DOS, which says why.
 pub const STATUS_LIGHT: u64 = 55;
 
+/// A picture for the desk (step 1563, `DESKPIC`): the handle shares its
+/// pixels, 0xRRGGBB, a0 `w << 16 | h`, plus 1 << 32 to show it whole.
+/// Without a handle the look's own background comes back.
+pub const DESK_PICTURE: u64 = 58;
+
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.
 pub fn tell_desk(tag: u64, a0: u64, a1: u64) -> bool {

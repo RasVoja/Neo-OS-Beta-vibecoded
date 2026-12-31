@@ -452,7 +452,7 @@ fn window(shell: &mut Shell) {
     let mut ctx = Ctx::with_help("charset", (W, H));
     let (mut esc, mut redraw) = (0u8, true);
     'run: loop {
-        while let Some(ev) = ctx.next(&win) {
+        while let Some(ev) = ctx.next_key(&win) {
             redraw = true;
             let on = if e.files > 0 { 0b11111 } else { 0b11000 };
             if ctx.table(&ev, (W, H), |_, _| (&MENU, on)) {
@@ -537,3 +537,19 @@ fn window(shell: &mut Shell) {
     }
     let _ = win.close();
 }
+
+/// The lesson (LEARN CHARSET), beside the window.
+pub(crate) const LESSON: [(&str, &str); 3] = [
+    (
+        "1. Prekopiraj na DH0: jedan stari tekst u kom umesto č, ć, š i ž stoji nešto drugo, pa pritisni F.",
+        "1. Copy to DH0: one old text where č, ć, š and ž show as something else, then press F.",
+    ),
+    (
+        "2. Pročitaj uzorak ispod spiska. Ako slova nisu dobra, K pokazuje sledeće pismo.",
+        "2. Read the sample under the list. If the letters are not right, K shows the next set.",
+    ),
+    (
+        "3. Kad su dobra, Enter. Fajl je sada UTF-8, a stari ostaje pored njega kao .old.",
+        "3. When they are right, Enter. The file is UTF-8 now, and the old one stays beside it as .old.",
+    ),
+];

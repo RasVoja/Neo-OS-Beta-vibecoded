@@ -4440,6 +4440,25 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 104 of 31 December 2026: the suitcase, the camera and old letters (738, 740, 742, 1560, 1563, 1578)
+
+The owner: *"All right, go on coding"*.
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 738 (more) | a USB webcam gives a live picture | `fortress/src/usbvideo.rs` (UVC, YUY2 and MJPEG), hardware call 61; it turns off by itself 3 s after nobody asks |
+| 740 | *Snaps*: photos and films with a self-timer, a mirror and the *School album* frame; Win+Shift+C; a red dot by the clock while the camera works | `SNAPS PHOTO\|FILM\|TAKE\|LIST`; `neo-snaps.library`; JPEG and AVI in `DH0:Documents/Snaps/` |
+| 742 | stop motion with the last picture seen through, time-lapse, a page of a notebook made straight and white | `SNAPS STOPMOTION\|LAPSE\|NOTEBOOK\|SCAN` |
+| 1578 | old texts in YUSCII, DOS and Windows letters are found, shown and mended, the old file stays; Quill and ZIP read them by themselves | `CHARSET GUESS\|FIX\|LIST`; 11 sets and twice-read UTF-8 in `neo-locale.library` |
+| 1563 | *I'm coming from…*: a table how it was and how it is in Neo, a tick for each line, *Undo*; a picture of one's own on the desk; a clock of 12 or 24 hours | `SUITCASE UNPACK [PRETEND\|ALL\|ONLY …] [FROM …]`, `UNDO`; `DESKPIC`, `CLOCK 12\|24`; `neo-suitcase.library` reads `suitcase.json` or a registry file, piece by piece |
+| 1560 | a script on a stick that packs a Windows computer: it only reads; Wi-Fi passwords only after a yes | `NEO-SUITCASE\Pack.cmd`, `pack.ps1` (plain text, GPL), `SUITCASE PACKER` |
+
+- Commands and window letters typed with the Cyrillic layout on work now: the same keys count as Latin ones.
+- Programs on BOOT: are packed better (LZMA): about 440 KiB free. A file on DH0: may be 16 MiB now, not 4.
+- Checked: host tests of `neo-snaps`, `neo-suitcase` (a registry file made by hivex, 400 damaged ones), `neo-locale`, `neo-keys`; films read by ffmpeg; the packing script in PowerShell 7 on Linux with made-up registry values; three boot blocks; pictures of every window in Serbian and English.
+- Not yet: the camera with a real webcam, sound in films, the script on a real Windows (it is not signed, so Windows may warn), the wheel's direction straight from a Windows disk, Wi-Fi networks (they wait for the driver), Mac, Linux and phones (1.1), a Takeout ZIP, mail, old `.doc` files with YU fonts.
+- Not tried on a real PC yet. About 800 h (5.0 person-months). Running total about 332.5 person-months, 6.21 % of 5 350.
+
 ## Round 103 of 31 December 2026: full sound, FLAC, OGG and Opus (1530, 1531)
 
 The owner: *"All right, go on coding"*.

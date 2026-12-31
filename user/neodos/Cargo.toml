@@ -23,6 +23,7 @@ neo-office = { path = "../neo-office" }
 neo-ui = { path = "../neo-ui" }
 neo-jpeg = { path = "../neo-jpeg" }
 neo-snaps = { path = "../neo-snaps" }
+neo-suitcase = { path = "../neo-suitcase" }
 neo-png = { path = "../neo-png" }
 neo-print = { path = "../neo-print" }
 neo-zim = { path = "../neo-zim" }

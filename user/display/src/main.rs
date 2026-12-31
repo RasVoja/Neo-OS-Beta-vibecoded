@@ -3003,9 +3003,74 @@ fn move_tile(i: usize, off: (i32, i32)) -> Option<Rect> {
 /// copied: the Roots backdrops are drawn pixel by pixel (step 382).
 static WALL: AtomicPtr<u32> = AtomicPtr::new(core::ptr::null_mut());
 
+/// A picture of the person's own on the desk (step 1563, `DESKPIC`), as
+/// large as the desk; null until there is one.
+static OWN: AtomicPtr<u32> = AtomicPtr::new(core::ptr::null_mut());
+/// 0 none, 1 it fills the desk (its edges may be cut), 2 whole.
+static OWN_ON: AtomicU64 = AtomicU64::new(0);
+/// The time on the Bar in twelve hours (`CLOCK 12`).
+static HOURS12: AtomicBool = AtomicBool::new(false);
+
+/// Takes the `w` x `h` pixels in `handle` as the desk's picture. The
+/// desk keeps its own copy, already as large as it is.
+fn own_picture(handle: neo_rt::Handle, (w, h): (i32, i32), whole: bool) {
+    // How much there is: what a first mapping gives back.
+    let pages = neo_rt::map_device(handle).and_then(|p| neo_rt::unmap(p)).unwrap_or(0);
+    let from = neo_rt::map_device(handle);
+    let _ = neo_rt::close(handle);
+    let Ok(from) = from else { return };
+    if OWN.load(Ordering::Relaxed).is_null() {
+        OWN.store(picture_memory(desk_w(), desk_h()), Ordering::Relaxed);
+    }
+    let to = OWN.load(Ordering::Relaxed);
+    let sized = (1..=8192).contains(&w) && (1..=8192).contains(&h);
+    if !to.is_null() && sized && pages * 4096 >= w as u64 * h as u64 * 4 {
+        let (dw, dh) = (desk_w() as i64, desk_h() as i64);
+        let (sw, sh) = (w as i64, h as i64);
+        // The picture's step a desk pixel, in 65536ths, one for both ways.
+        let (sx, sy) = ((sw << 16) / dw, (sh << 16) / dh);
+        let step = if whole { sx.max(sy) } else { sx.min(sy) };
+        let (x0, y0) = (((sw << 16) - dw * step) / 2, ((sh << 16) - dh * step) / 2);
+        let edge = 0x0010_1010;
+        for y in 0..dh {
+            let fy = y0 + y * step;
+            for x in 0..dw {
+                let fx = x0 + x * step;
+                let c = if fx < 0 || fy < 0 || fx >= sw << 16 || fy >= sh << 16 {
+                    edge
+                } else {
+                    // Between four pixels, so that a small one is smooth.
+                    let (ix, iy) = (fx >> 16, fy >> 16);
+                    let (jx, jy) = ((ix + 1).min(sw - 1), (iy + 1).min(sh - 1));
+                    let (px, py) = ((fx >> 8 & 255) as u32, (fy >> 8 & 255) as u32);
+                    // Safe: 0 <= ix, jx < w and 0 <= iy, jy < h.
+                    let at = |x: i64, y: i64| unsafe { (from as *const u32).add((y * sw + x) as usize).read() };
+                    let two = |a: u32, b: u32, t: u32| {
+                        let odd = ((a & 0xFF00FF) * (256 - t) + (b & 0xFF00FF) * t) >> 8 & 0xFF00FF;
+                        let even = ((a >> 8 & 0xFF) * (256 - t) + (b >> 8 & 0xFF) * t) & 0xFF00;
+                        odd | even
+                    };
+                    two(two(at(ix, iy), at(jx, iy), px), two(at(ix, jy), at(jx, jy), px), py)
+                };
+                // Safe: OWN holds dw x dh pixels.
+                unsafe { to.add((y * dw + x) as usize).write(c) };
+            }
+        }
+        OWN_ON.store(1 + whole as u64, Ordering::Relaxed);
+    }
+    let _ = neo_rt::unmap(from);
+}
+
 /// The wallpaper of the look now on the desk: a vertical gradient, or in
 /// the Roots look the backdrop chosen (Roots, Vinyl, Sound system).
 fn wallpaper(s: &Screen) {
+    let own = OWN.load(Ordering::Relaxed);
+    if OWN_ON.load(Ordering::Relaxed) != 0 && !own.is_null() && contrast_mode() == 0 {
+        // Safe: OWN holds desk_w() x desk_h() pixels. The contrast looks
+        // stay plain, so that what stands on the desk is read easily.
+        unsafe { s.blit(0, 0, own, desk_w(), desk_h(), desk_w()) };
+        return;
+    }
     if roots::on() {
         roots::backdrop(s);
     } else if srbija::on() {
@@ -4649,6 +4714,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("startup list", ("Šta se pokreće na startu", "What runs at start")),
             MAct::Dos("speed budget", ("Brzina starta (SPEED)", "Start speed (SPEED)")),
             MAct::Dos("dualboot", ("Windows i Linux pored Nea", "Windows and Linux beside Neo")),
+            // Step 1563.
+            MAct::Dos("suitcase", ("Dolazim sa… (SUITCASE)", "I'm coming from… (SUITCASE)")),
             // Step 806: the start menu in the Neo look or the classic one.
             MAct::Dos(
                 "dualboot menu switch",
@@ -5454,9 +5521,9 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 22] = [
-    "Charset", "Snaps", "Catcher", "NeoMusic", "Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci", "Icons",
-    "Ikone", "Lessons", "Lekcije", "Room", "Soba", "Colour", "Boja", "Tuning", "Merenje", "Hands", "Ruke",
+const SELF_HELP: [&str; 23] = [
+    "Suitcase", "Charset", "Snaps", "Catcher", "NeoMusic", "Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci",
+    "Icons", "Ikone", "Lessons", "Lekcije", "Room", "Soba", "Colour", "Boja", "Tuning", "Merenje", "Hands", "Ruke",
 ];
 
 /// Where a dragged window `ww` wide may go: its title bar stays on the
@@ -5676,6 +5743,14 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             &[("Kazaljke", "Dial"), ("Brojevi", "Flip")],
             3,
             &["clock analog", "clock digital"],
+        ),
+        // Step 1563: the time in 24 or 12 hours, a picture on the desk.
+        Ctl::Choice(("Sati", "Hours"), &[("24", "24"), ("12", "12")], 56, &["clock 24", "clock 12"]),
+        Ctl::Choice(
+            ("Slika na stolu", "Picture on the desk"),
+            &[("Puni sto", "Fills it"), ("Cela", "Whole"), ("Bez", "None")],
+            57,
+            &["deskpic fill", "deskpic whole", "deskpic off"],
         ),
         Ctl::Choice(
             ("Strane stola", "Desk pages"),
@@ -6068,6 +6143,8 @@ fn prefs_now(id: u8) -> Option<u64> {
         34 => Some(QUILL.load(Ordering::Relaxed) & 15),
         44 | 45 => Some(QUILL.load(Ordering::Relaxed) >> ((id - 43) * 4) & 15),
         55 => Some(MUSIC_QUALITY.load(Ordering::Relaxed)),
+        56 => b(&HOURS12),
+        57 => Some([2, 0, 1][OWN_ON.load(Ordering::Relaxed).min(2) as usize]),
         // Steps 1505 and 1506.
         46 => Some(HANDS.load(Ordering::Relaxed) >> 16 & 0xFF),
         47 | 48 => Some(HANDS.load(Ordering::Relaxed) >> (id - 23) & 1),
@@ -6094,6 +6171,7 @@ fn menu_setting(key: u64, v: u64) {
         21 => QUILL.store(v, Ordering::Relaxed),
         22 => HANDS.store(v, Ordering::Relaxed),
         23 => MUSIC_QUALITY.store(v.min(2), Ordering::Relaxed),
+        24 => HOURS12.store(v != 0, Ordering::Relaxed),
         1 => MENU_FLAT.store(v != 0, Ordering::Relaxed),
         2 => MENU_EXPERT.store(v != 0, Ordering::Relaxed),
         3 => MENU_NAMES.store(v != 0, Ordering::Relaxed),
@@ -7377,14 +7455,24 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
             s.text(x + 8, task_y_at() + 4, name.as_str(), 1, ink);
         }
     }
-    let hm = [two(h), two(m)];
-    let digits = [hm[0][0], hm[0][1], b':', hm[1][0], hm[1][1]];
-    // The camera looks (step 741): a red dot with a light middle.
+    let twelve = HOURS12.load(Ordering::Relaxed);
+    let hm = [two(if twelve { (h + 11) % 12 + 1 } else { h }), two(m)];
+    let digits = [hm[0][0], hm[0][1], b':', hm[1][0], hm[1][1], if h < 12 { b'a' } else { b'p' }, b'm'];
+    // The camera looks (step 741): a red dot with a light middle; over the
+    // time when that is longer.
     if CAMERA_ON.load(Ordering::Relaxed) {
-        s.disc(desk_w() - 8, desk_h() - 20, 5, 0x00C0_3028);
-        s.disc(desk_w() - 8, desk_h() - 20, 2, 0x00FF_FFFF);
+        let y = desk_h() - if twelve { 34 } else { 20 };
+        s.disc(desk_w() - 8, y, 5, 0x00C0_3028);
+        s.disc(desk_w() - 8, y, 2, 0x00FF_FFFF);
     }
-    s.text(desk_w() - 56, desk_h() - 28, core::str::from_utf8(&digits).unwrap_or(""), 1, pal().ink);
+    // 3:42pm, not 03:42pm.
+    let shown = match (twelve, digits[0]) {
+        (false, _) => &digits[..5],
+        (true, b'0') => &digits[1..],
+        _ => &digits[..],
+    };
+    let x = desk_w() - if twelve { 2 + shown.len() as i32 * 8 } else { 56 };
+    s.text(x, desk_h() - 28, core::str::from_utf8(shown).unwrap_or(""), 1, pal().ink);
     let (x, y, w, bh) = look_box_at();
     soft_box(s, (x, y, w, bh), pal().page, pal().line, BAR_R);
     for (k, c) in look_swatch(next_look()).iter().enumerate() {
@@ -13766,6 +13854,17 @@ fn neo_main() -> i64 {
                     if let Some(r) = dog.pointer(p, clicked).filter(|_| closing.is_none()) {
                         add(r);
                     }
+                }
+                neo_rt::DESK_PICTURE => {
+                    // Step 1563: a picture on the desk, or none.
+                    match m.handle {
+                        Some(h) => {
+                            own_picture(h, ((m.a0 >> 16 & 0xFFFF) as i32, (m.a0 & 0xFFFF) as i32), m.a0 >> 32 & 1 != 0)
+                        }
+                        None => OWN_ON.store(0, Ordering::Relaxed),
+                    }
+                    paint_wall();
+                    add(full_at());
                 }
                 neo_rt::SRBIJA_OPTION => {
                     // Ја волим Србију's settings from Neo DOS (steps 592

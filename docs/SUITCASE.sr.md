@@ -1,6 +1,6 @@
 # Uvoz sa drugih platformi: Neo Kofer (usvojeno 31. decembra 2026)
 
-**Status: usvojeno** (vlasnik, 31. decembar 2026: *„Upiši sve, kako je predloženo”*), samo dokumentacija. Koraci 1560 do 1578 su upisani u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). English: [SUITCASE.md](SUITCASE.md).
+**Status: usvojeno** (vlasnik, 31. decembar 2026: *„Upiši sve, kako je predloženo”*), kodirani su prvi delovi 1560, 1563 i 1578 (runda 104, 31. decembar 2026). Koraci 1560 do 1578 su upisani u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). English: [SUITCASE.md](SUITCASE.md).
 
 Pitanje vlasnika: kako poluautomatizovati uvoz podataka i podešavanja sa Windows-a, Linux-a, macOS-a, Androida i iOS-a, da osoba nastavi rad kako je navikla, i kako da Neo bude dobar komšija starom okruženju i olakša razmenu.
 

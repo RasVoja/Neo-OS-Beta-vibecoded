@@ -106,6 +106,16 @@ pub fn ps2_extended(code: u8) -> Option<u16> {
     })
 }
 
+/// The Latin letter on the key that types the Cyrillic `c`: for a command
+/// or a window's letter key pressed with the Cyrillic layout on. Љ, Њ and
+/// Џ stand on Q, W and X; Ш, Ђ, Ч, Ћ and Ж give š, đ, č, ć and ž.
+pub fn latin_key(c: char) -> Option<char> {
+    const CYR: &str = "љњертзуиопшђасдфгхјклчћжѕџцвбнмЉЊЕРТЗУИОПШЂАСДФГХЈКЛЧЋЖЅЏЦВБНМ";
+    const LAT: &str = "qwertzuiopšđasdfghjklčćžyxcvbnmQWERTZUIOPŠĐASDFGHJKLČĆŽYXCVBNM";
+    let k = CYR.chars().position(|x| x == c)?;
+    LAT.chars().nth(k)
+}
+
 /// Serbian Latin: the keys that differ from US, as (key, plain, shifted).
 const SERBIAN: [(u16, char, char); 7] = [
     (21, 'z', 'Z'), // where US has Y
@@ -504,12 +514,20 @@ impl Keys {
 
 #[cfg(test)]
 mod tests {
+    extern crate std;
     use super::*;
 
     fn press(k: &mut Keys, codes: &[(u16, bool)]) {
         for &(c, d) in codes {
             k.key(c, d);
         }
+    }
+
+    #[test]
+    fn cyrillic_keys_back_to_latin() {
+        let word: std::string::String = "суитцасе дир љ".chars().map(|c| latin_key(c).unwrap_or(c)).collect();
+        assert_eq!(word, "suitcase dir q");
+        assert_eq!((latin_key('Ш'), latin_key('ћ'), latin_key('a')), (Some('Š'), Some('ć'), None));
     }
 
     #[test]

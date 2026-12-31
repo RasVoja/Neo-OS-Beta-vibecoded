@@ -1,6 +1,6 @@
 # Import from other platforms: Neo Suitcase (adopted 31 December 2026)
 
-**Status: adopted** (the owner, 31 December 2026: *"Upiši sve, kako je predloženo"*, write all as proposed), documentation only. Steps 1560 to 1578 are in [ROADMAP-1.0.md](ROADMAP-1.0.md). Srpski: [SUITCASE.sr.md](SUITCASE.sr.md).
+**Status: adopted** (the owner, 31 December 2026: *"Upiši sve, kako je predloženo"*, write all as proposed), the first parts of 1560, 1563 and 1578 are coded (round 104, 31 December 2026). Steps 1560 to 1578 are in [ROADMAP-1.0.md](ROADMAP-1.0.md). Srpski: [SUITCASE.sr.md](SUITCASE.sr.md).
 
 The owner's question: how to semi-automate importing data and settings from Windows, Linux, macOS, Android and iOS, so that people carry on working the way they learned, and how Neo can be a good neighbour to their existing setup and make exchange easy.
 

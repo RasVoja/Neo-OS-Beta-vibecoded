@@ -73,7 +73,24 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 63] = [
+const PREFS: [Pref; 65] = [
+    // Step 1563.
+    p(
+        LOOK,
+        ("Slika na stolu", "Picture on the desk"),
+        "deskpic",
+        "DESKPIC <file>|FILL|WHOLE|OFF",
+        "slika pozadina tapeta wallpaper background picture desk sto fotografija photo",
+        false,
+    ),
+    p(
+        LOOK,
+        ("Sati na Traci: 24 ili 12", "Hours on the Bar: 24 or 12"),
+        "clockhours",
+        "CLOCK 24|12",
+        "sat vreme 12 24 pm am time clock hours",
+        false,
+    ),
     // Step 1379: the awards' one switch (Prefs › User and profiles › Awards).
     p(
         PROFILE,
@@ -550,9 +567,9 @@ const PREFS: [Pref; 63] = [
 /// (word, Neo word, where it comes from).
 const OTHER: [(&str, &str, &str); 30] = [
     ("control panel", "prefs", "Windows"),
-    ("wallpaper", "look", "Windows"),
-    ("background", "look", "Windows, Mac"),
-    ("pozadina", "look", "Windows SR"),
+    ("wallpaper", "deskpic", "Windows"),
+    ("background", "deskpic", "Windows, Mac"),
+    ("pozadina", "deskpic", "Windows SR"),
     ("personalization", "look", "Windows 10/11"),
     ("personalizacija", "look", "Windows SR"),
     ("appearance", "look", "Mac, GNOME"),

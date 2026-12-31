@@ -61,6 +61,20 @@ const SNAPS: Chapter = Chapter {
         (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI SNAPS.", "LEARN SNAPS.")]),
     ],
 };
+const CASE: Chapter = Chapter {
+    title: ("Lekcija: kofer sa starog računara", "Lesson: a suitcase from the old computer"),
+    sections: &[
+        (("Koraci", "Steps"), &crate::suitcase::LESSON),
+        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI KOFER.", "LEARN SUITCASE.")]),
+    ],
+};
+const OLD: Chapter = Chapter {
+    title: ("Lekcija: stari tekst opet čitljiv", "Lesson: an old text readable again"),
+    sections: &[
+        (("Koraci", "Steps"), &crate::oldtext::LESSON),
+        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI STARAPISMA.", "LEARN CHARSET.")]),
+    ],
+};
 const FILM: Chapter = Chapter {
     title: ("Lekcija: prvi film za tri minuta", "Lesson: a first film in three minutes"),
     sections: &[
@@ -144,7 +158,7 @@ pub struct Lesson {
 use Check::{New, Quill, See, There};
 
 /// The lessons, in the order of the list.
-pub static LESSONS: [Lesson; 10] = [
+pub static LESSONS: [Lesson; 12] = [
     Lesson {
         key: ("PRVI", "FIRST"),
         chapter: &FIRST,
@@ -207,6 +221,20 @@ pub static LESSONS: [Lesson; 10] = [
             New("DH0:Documents/Snaps/", ".avi"),
             New("DH0:Documents/Snaps/", ".jpg"),
         ],
+    },
+    Lesson {
+        key: ("KOFER", "SUITCASE"),
+        chapter: &CASE,
+        line: ("Kofer: navike sa starog računara", "Suitcase: habits from the old computer"),
+        cmd: "suitcase",
+        checks: &[See, See, See, See],
+    },
+    Lesson {
+        key: ("STARAPISMA", "CHARSET"),
+        chapter: &OLD,
+        line: ("Stara pisma: tekst opet čitljiv", "Old letters: a text readable again"),
+        cmd: "charset",
+        checks: &[See, See, See],
     },
     Lesson {
         key: ("SOBA", "ROOM"),

@@ -105,6 +105,7 @@ mod comeover;
 mod ctxrun;
 mod deck;
 mod deskmsg;
+mod deskpic;
 mod disc;
 mod disks;
 mod drawer;
@@ -196,6 +197,7 @@ mod spell;
 mod srdos;
 mod state;
 mod steady;
+mod suitcase;
 mod sums;
 mod sysmore;
 mod talas;
@@ -2476,6 +2478,8 @@ const COMMANDS: &[&str] = &[
     "radio",
     "production",
     "charset",
+    "deskpic",
+    "suitcase",
     "starapisma",
     "snaps",
     "snimke",
@@ -4980,7 +4984,10 @@ fn set_var(arg: &str) {
     if name.eq_ignore_ascii_case("deskpages") || name.eq_ignore_ascii_case("deskpage") {
         puma::tell_pages();
     }
-    if name.eq_ignore_ascii_case("clockface") || name.eq_ignore_ascii_case("metergauge") {
+    if name.eq_ignore_ascii_case("clockface")
+        || name.eq_ignore_ascii_case("clockhours")
+        || name.eq_ignore_ascii_case("metergauge")
+    {
         puma::tell_faces();
     }
     // Where screen pictures go (GRAB TO, Win+Shift+P), back at start.
@@ -5006,6 +5013,7 @@ fn set_var(arg: &str) {
     soundcards::apply_env(name, text);
     gamesound::apply_env(name, text);
     hands::apply_env(name, text);
+    deskpic::apply_env(name);
     // Steps 1632 and 1633: how Arena 22 is played.
     arena22::apply_env(name, text);
     quillstyle::apply_env(name);
@@ -6011,6 +6019,25 @@ fn guide_words(text: &str) -> Option<&str> {
 fn command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Option<i64> {
     // The Drawer's window (step 226): its close box is seen here.
     drawer::poll();
+    // Typed with the Cyrillic layout on: no command or program is called
+    // so, and the same keys in Latin are what was meant.
+    let mut latin = [0u8; LINE_MAX];
+    let typed = text.trim_start().split(' ').next().unwrap_or("");
+    let text = match typed.chars().next().and_then(neo_keys::latin_key) {
+        Some(_) if depth == 0 && shell.find_program(typed).is_none() => {
+            let mut n = 0;
+            for c in text.chars() {
+                let c = neo_keys::latin_key(c).unwrap_or(c);
+                if n + c.len_utf8() <= latin.len() {
+                    n += c.encode_utf8(&mut latin[n..]).len();
+                }
+            }
+            let l = core::str::from_utf8(&latin[..n]).unwrap_or(text);
+            println!("= {}", l);
+            l
+        }
+        _ => text,
+    };
     // Every command starts with a good return code; IF and RC look at the
     // one before (step 247).
     let first = text.trim_start().split(' ').next().unwrap_or("");
@@ -6215,6 +6242,12 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         disks::command(arg);
     } else if is("filenote") || is("beleska") {
         notes::filenote(shell, arg);
+    } else if is("suitcase") || is("kofer") {
+        // SUITCASE [UNPACK|PACKER|UNDO] (step 1563).
+        suitcase::command(shell, arg);
+    } else if is("deskpic") || is("slikastola") {
+        // DESKPIC <file>|FILL|WHOLE|OFF (step 1563).
+        deskpic::command(shell, arg);
     } else if is("charset") || is("starapisma") {
         // CHARSET [GUESS|FIX|LIST] (step 1578).
         oldtext::command(shell, arg);
@@ -8298,6 +8331,8 @@ fn neo_main() -> i64 {
         events::pending(&mut shell, &hist);
         // The desk's Meter shows how full DH0: is (step 443).
         disk_use();
+        // Step 1563: the person's own picture on the desk.
+        deskpic::pending(&shell);
         state::CURRENT.store(shell.current, core::sync::atomic::Ordering::Relaxed);
         show_prompt(shell.current);
         let Some(text) = read_line(&mut *keys, &mut line, &mut hist) else {

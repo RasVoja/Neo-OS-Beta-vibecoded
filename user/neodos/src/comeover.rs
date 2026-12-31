@@ -34,7 +34,7 @@ const FOLDERS: [(&str, &str); 5] = [
 ];
 
 /// Not people: the folders every Windows has under `Users/`.
-const NOT_PEOPLE: [&str; 5] = ["Public", "Default", "Default User", "All Users", "defaultuser0"];
+pub(crate) const NOT_PEOPLE: [&str; 5] = ["Public", "Default", "Default User", "All Users", "defaultuser0"];
 
 /// Windows' own small files that mean nothing here.
 const SKIP_FILES: [&str; 3] = ["desktop.ini", "Thumbs.db", "ntuser.ini"];
@@ -56,7 +56,7 @@ static mut LIST: [u8; LIST_LEN] = [0; LIST_LEN];
 static mut QUEUE: [u8; QUEUE_LEN] = [0; QUEUE_LEN];
 
 /// HW 47: the names in one directory of a mounted volume, in LIST.
-fn list_under(vol: &str, dir: &str) -> Option<&'static str> {
+pub(crate) fn list_under(vol: &str, dir: &str) -> Option<&'static str> {
     // Safe: LIST is only used here, and a listing is read before the next.
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(LIST) };
     let ask = vol.len() + 1 + dir.len();
@@ -438,7 +438,7 @@ fn to_utf8(shell: &Shell, file: &str) -> bool {
 /// Windows keyboard layout numbers (KLID) as they stand in the person's
 /// registry file (NTUSER.DAT, `Keyboard Layout\Preload`), with the Neo
 /// layout for each (ENVARC:kbd) and the names.
-const LAYOUTS: [(&str, &str, &str, &str); 9] = [
+pub(crate) const LAYOUTS: [(&str, &str, &str, &str); 9] = [
     ("0000081a", "sr", "srpska latinica", "Serbian Latin"),
     ("0000241a", "sr", "srpska latinica", "Serbian Latin"),
     ("00000c1a", "cyr", "srpska ćirilica", "Serbian Cyrillic"),

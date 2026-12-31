@@ -245,6 +245,8 @@ pub fn deskpage(arg: &str) {
 /// the dial in Meter.
 pub fn tell_faces() {
     let digital = var("clockface").eq_ignore_ascii_case("digital");
+    // Step 1563: the time on the Bar in twelve hours.
+    let _ = neo_rt::tell_desk(neo_rt::MENU_PREFS, 24, (var("clockhours") == "12") as u64);
     let _ = neo_rt::tell_desk(neo_rt::CLOCK_FACE, digital as u64 | (on(b"metergauge") as u64) << 1, 0);
 }
 
@@ -255,8 +257,12 @@ pub fn clock(arg: &str) {
         save("clockface", "analog");
     } else if ["digital", "digitalni", "flip", "brojevi"].iter().any(|w| a.eq_ignore_ascii_case(w)) {
         save("clockface", "digital");
+    } else if a == "12" || a == "24" {
+        save("clockhours", a);
+        println!("{} {}", tr("Sat na Traci, sati:", "The Bar's clock, hours:"), a);
+        return;
     } else if !a.is_empty() {
-        println!("CLOCK ANALOG|DIGITAL  (SAT)");
+        println!("CLOCK ANALOG|DIGITAL|12|24  (SAT)");
         return;
     }
     let digital = var("clockface").eq_ignore_ascii_case("digital");

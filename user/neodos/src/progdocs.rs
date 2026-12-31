@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 32] = [
+pub const PAGES: [Page; 33] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -330,6 +330,27 @@ pub const PAGES: [Page; 32] = [
         keys_help: (
             "1 2 3, Razmak, Tab, strelice, Enter, , . + -, N B D X, I T M K L G, V, Q W, U, O S E, miš; F1 pomoć, F2 priručnik; PRODUKCIJA NEW, SET, EXPORT, IMPORT; UCI PRODUKCIJA.",
             "1 2 3, Space, Tab, arrows, Enter, , . + -, N B D X, I T M K L G, V, Q W, U, O S E, the mouse; F1 help, F2 manual; PRODUCTION NEW, SET, EXPORT, IMPORT; LEARN PRODUCTION.",
+        ),
+    },
+    Page {
+        keys: &["suitcase", "kofer", "deskpic", "slikastola"],
+        name: ("Kofer (SUITCASE)", "Suitcase (SUITCASE)"),
+        what: (
+            "Navike sa starog računara u Neo-u: miš, tasteri, sat, slika na stolu, prikačeni programi, obeleživači.",
+            "The old computer's habits in Neo: mouse, keys, clock, desk picture, pinned programs, bookmarks.",
+        ),
+        based: (
+            "Neo kod, neo-suitcase.library; ugledano na Windows Easy Transfer (Microsoft, 2007) i Migration Assistant (Apple, 2003).",
+            "Neo's own code, neo-suitcase.library; modelled on Windows Easy Transfer (Microsoft, 2007) and Migration Assistant (Apple, 2003).",
+        ),
+        first: [
+            ("S stavlja skript na stik; na starom Windows-u dupli klik na Pack.cmd.", "S puts the script on a stick; on the old Windows double-click Pack.cmd."),
+            ("F nađe kofer; Razmak bira šta hoćeš.", "F finds the suitcase; Space chooses what you want."),
+            ("Enter počinje, U vraća kako je bilo.", "Enter starts, U puts it back."),
+        ],
+        keys_help: (
+            "Strelice, Razmak, Enter, A, U, O, F, S, miš, desni klik; F1 pomoć; SUITCASE UNPACK PRETEND, ALL, ONLY; DESKPIC <fajl>.",
+            "Arrows, Space, Enter, A, U, O, F, S, the mouse, right click; F1 help; SUITCASE UNPACK PRETEND, ALL, ONLY; DESKPIC <file>.",
         ),
     },
     Page {

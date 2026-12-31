@@ -2967,7 +2967,7 @@ expect "^Converted dh0:u.txt UTF-8 -> CP1250 (Windows Latin 2): 12 bytes, 0 sign
 expect "^dh0:w.txt: looks like CP1250"
 expect "^Čačak Šabac$"
 expect "^    : moj tekst"
-expect '^  "wallpaper" (Windows) = look'
+expect '^  "wallpaper" (Windows) = deskpic'
 expect "^  Desk look: "
 expect '^  "ease of access" (Windows 10) = accessibility'
 
@@ -3869,6 +3869,50 @@ expect "^Љубав и његова кућа; Ђорђе и жаба."
 expect "^šta će žaba"
 expect "^CHARSET: dh0:old/dobar.txt: it is right already"
 rm -r "$old"
+
+# Steps 1560 and 1563 (round 104): the suitcase. A stick with a small
+# Windows of a pretend person gets the packing script; the habits come from
+# the suitcase on DH0: and from the registry file on the stick.
+if command -v mkfs.fat >/dev/null && command -v mcopy >/dev/null; then
+    fresh_disk
+    old=$(mktemp -d)
+    mkdir -p "$old/NEO-SUITCASE" "$old/win/Users/Jovan/AppData/Roaming/Microsoft/Windows/Themes" "$old/win/Users/Public"
+    cat > "$old/NEO-SUITCASE/suitcase.json" <<'J'
+{ "suitcase": "1", "computer": "PROBA", "wheel_flip": "1", "wheel_lines": "4", "double_click": "420",
+  "time_format": "h:mm tt", "date_format": "d.M.yyyy.", "keyboards": ["0000081a", "00000409"],
+  "accent": "B22222", "pinned": ["Word", "VLC media player", "\u010cita\u010d"], "programs": ["7-Zip"] }
+J
+    tar --format=ustar --owner=0 --group=0 --numeric-owner -rf "$rwdisk" -C "$old" NEO-SUITCASE
+    truncate -s 32M "$rwdisk"
+    cp user/neo-suitcase/test/ntuser.dat "$old/win/Users/Jovan/NTUSER.DAT"
+    cp scripts/webcam/view-1.jpg "$old/win/Users/Jovan/AppData/Roaming/Microsoft/Windows/Themes/TranscodedWallpaper"
+    stick="$old/stick.img"
+    truncate -s 40M "$stick"
+    mkfs.fat -F 32 -n WINPROBA "$stick" >/dev/null
+    mcopy -s -i "$stick" "$old/win/Users" ::/
+    input='suitcase unpack pretend\rsuitcase unpack all\rsetenv\rsuitcase undo\rsuitcase unpack only double,picture,letters from usb0\rsuitcase packer\rsetenv kbd\rdeskpic\r\xd0\xb4\xd0\xb8\xd1\x80 dh0:deskpic/\rendcli\r'
+    extra="-drive file=$stick,format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0"
+    boot "neo.shell"
+    extra=""
+    input=""
+    [ "$status" -eq 33 ] || fail "SUITCASE: exit status $status, expected 33"
+    expect "^\[x\] The wheel's way  *the page follows -> the page follows"
+    expect "^\[x\] Pinned programs  *Word, VLC media player, Čitač -> Quill, SoundBox"
+    expect "^\[ \] Colour  *#B22222 -> the look "
+    expect "^Only a try: nothing was changed."
+    expect "^Unpacked: 6. SUITCASE UNDO"
+    expect "^Back as it was."
+    expect "^\[x\] Double click  *380 ms -> 380 ms"
+    expect "^\[x\] Desk picture  *Đerdap.jpg -> the same picture"
+    expect "^\[x\] Keyboard  *SR ћир, US -> Serbian Cyrillic"
+    expect "^On the stick: USB0:NEO-SUITCASE/"
+    expect "^The picture on the desk: fills the desk"
+    expect "^= dir dh0:deskpic/"
+    expect "^  deskpic/picture.jpg "
+    mcopy -i "$stick" ::/NEO-SUITCASE/pack.ps1 "$old/pack.ps1"
+    cmp "$old/pack.ps1" system/tools/suitcase/pack.ps1 || fail "the packing script on the stick differs"
+    rm -r "$old"
+fi
 
 # Round 6 (steps 274, 218, 215, 689, 691, 898, 899, 900, 578, 579, 263,
 # 260, 264, 265, 759, 761, 577).

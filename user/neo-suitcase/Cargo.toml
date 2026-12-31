@@ -1,0 +1,9 @@
+[package]
+name = "neo-suitcase"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-suitcase.library: what the old computer was set to, from suitcase.json or a Windows registry file (steps 1560 and 1563)"
+
+[lib]
+bench = false

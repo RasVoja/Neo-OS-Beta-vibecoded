@@ -222,6 +222,10 @@ name = "neo-studio"
 version = "0.1.0"
 
 [[package]]
+name = "neo-suitcase"
+version = "0.1.0"
+
+[[package]]
 name = "neo-trophy"
 version = "0.1.0"
 
@@ -275,6 +279,7 @@ dependencies = [
  "neo-snaps",
  "neo-sound",
  "neo-studio",
+ "neo-suitcase",
  "neo-trophy",
  "neo-ui",
  "neo-wave",
