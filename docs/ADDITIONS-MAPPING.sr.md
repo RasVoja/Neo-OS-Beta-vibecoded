@@ -59,7 +59,7 @@ Dve stare reference u ADDITIONS-REVIEW su zastarele: "Centrala tema 382 do 385" 
 | Pro izdanja na ArtCraft-u (FilmCraft i PhotoCraft by ArtCraft) | ROADMAP-1.0, ROADMAP-1.3 | 1.1, Neo GUI u 1.3 | 1027, 1324 do 1326 (imena odlučena 24. decembra 2026) |
 | Otvoreni prevodilac desnim klikom | FEATURES 3 | 1.0 | **1018 (1.1)** (bilo: NEMA (samo NPU deo u 642)) |
 | Pasijans i Minolovac, osnovna igra Kristal | GAMES | 1.0 (Lite) | **1019** (bilo: NEMA) |
-| Warblade Neo | GAMES | kad bude licence | **1038** (bilo: NEMA) |
+| Warblade Neo | GAMES | otpalo 31. dec 2026 | ~~1038~~, zamenio ga Sputnik 89 (931) |
 | Promena jezika uživo, Neo Studio, Neo Oživi, ReactOS kutija, Lite na telefonima, izvoz za Android i iOS, Gecko i Chromium, stavka za Steam | ROADMAP-1.0 grupa 6, ROADMAP-1.3 | 1.2 | **1029 do 1036** (bilo: NEMA (64 do 131 č-m)) |
 | Neo Retro i686 | ROADMAP-1.0 grupa 6, INSTALLER | ideja | **1039** (bilo: NEMA) |
 | BeOS: žive pretrage (H5), vektorske ikone HVIF (H8), Media Kit graf (H9), MIME sa omiljenim programima (H10), pošta kao pretrage (H11) | BEOS-HAIKU | 1.0 | **1059 do 1063** (bilo: NEMA) |
