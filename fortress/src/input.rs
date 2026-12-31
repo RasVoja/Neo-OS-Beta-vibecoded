@@ -350,6 +350,10 @@ pub const STATE_BEAT: u8 = 0x1F;
 /// input instead of Ctrl+D, which Shut down still uses (a clean end).
 pub const STATE_RESTART: u8 = 0x1E;
 
+/// "The desk was started again" (round 101, display.rs): Neo DOS tells it
+/// the look and the other settings anew. 0, which no key types.
+pub const DESK_BACK: u8 = 0;
+
 /// Bytes typed on any keyboard (not the serial line), for `USB` and tests.
 pub static KEYS_TYPED: AtomicU64 = AtomicU64::new(0);
 

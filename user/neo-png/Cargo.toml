@@ -1,0 +1,12 @@
+[package]
+name = "neo-png"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-png.library (alias png.datatype): PNG pictures read row by row, for Quill's pages (step 1607)"
+
+[lib]
+bench = false
+
+[dependencies]
+neo-zip = { path = "../neo-zip" }

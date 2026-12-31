@@ -106,7 +106,8 @@ pub fn absolute(x: Option<u64>, y: Option<u64>, buttons: u64, range: u64) {
 /// Wheel steps so far (positive: away from the user).
 pub static WHEEL: core::sync::atomic::AtomicI64 = core::sync::atomic::AtomicI64::new(0);
 /// The tag of a wheel message to the display service (`POINTER_WHEEL` in
-/// neo-rt); a0 is the steps.
+/// neo-rt); a0 is the steps, a1 the modifier keys held (step 1601: Ctrl
+/// with the wheel is the zoom).
 pub const WHEELED: u64 = 13;
 
 /// The wheel turned by `steps`: the display service passes it on to the
@@ -117,7 +118,13 @@ pub fn wheel(steps: i64) {
     }
     WHEEL.fetch_add(steps, Ordering::Relaxed);
     if let Some(port) = &STATE.lock().sink {
-        port.try_send(Message::new(WHEELED, [steps as u64, 0, 0]));
+        // Ctrl with the wheel is the zoom (step 1601); the keys held are
+        // known only where the PS/2 and USB keyboards are.
+        #[cfg(target_arch = "x86_64")]
+        let held = crate::reset::modifiers();
+        #[cfg(not(target_arch = "x86_64"))]
+        let held = 0;
+        port.try_send(Message::new(WHEELED, [steps as u64, held, 0]));
     }
 }
 

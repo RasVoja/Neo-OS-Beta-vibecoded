@@ -6,8 +6,9 @@
 //! every letter of Serbian Latin and Cyrillic (č ć đ š ž, ђ ћ џ љ њ ј and
 //! the rest), so Neo never shows a box instead of a letter.
 //!
-//! Drawing the outlines (the rasteriser) is the next part; until then the
-//! desk keeps its bitmap font.
+//! `draw` makes the letters: widths, outlines and grey pictures (step
+//! 1602), for Quill's page and its PDF. The desk itself still
+//! uses its bitmap font.
 //!
 //! No allocation: the font file is a byte slice the caller gives.
 //!
@@ -19,8 +20,10 @@
 #[cfg(test)]
 mod tests;
 
+pub mod draw;
+
 pub const ALIAS: &str = "diskfont.library";
-pub const VERSION: &str = "0.1";
+pub const VERSION: &str = "0.2";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Error {

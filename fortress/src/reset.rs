@@ -70,6 +70,12 @@ fn bit(code: u16) -> u32 {
     }
 }
 
+/// Shift, Ctrl, Alt and Win held now, as neo-keys' bits (1, 2, 4, 8).
+pub fn modifiers() -> u64 {
+    let h = HELD.load(Ordering::Relaxed);
+    [(48, 1), (3, 2), (12, 4), (192, 8)].iter().map(|(m, b)| if h & m != 0 { *b } else { 0 }).sum()
+}
+
 /// What the keys held and the one just pressed ask for: `Some(hard)`.
 pub fn wanted(held: u32, code: u16) -> Option<bool> {
     let ctrl = held & 3 != 0;

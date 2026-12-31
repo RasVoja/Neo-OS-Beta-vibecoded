@@ -350,7 +350,8 @@ pub fn system_font() -> bool {
 /// (`neo_keys::SHIFT`, `CTRL`, `ALT`, `NEO` bits).
 static MODIFIERS: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
 
-/// Shift, Ctrl, Alt and Neo as they were for the last `Event::Key`.
+/// Shift, Ctrl, Alt and Neo as they were for the last `Event::Key` or
+/// turn of the wheel.
 pub fn modifiers() -> u64 {
     MODIFIERS.load(core::sync::atomic::Ordering::Relaxed)
 }
@@ -411,8 +412,14 @@ pub fn windows_opened() -> usize {
 /// A window of this program's own, opened through the display service.
 pub struct Window {
     pub canvas: Canvas,
-    display: Handle,
+    display: core::cell::Cell<Handle>,
     events: Handle,
+    /// To open it again when the desk was started again (round 101): the
+    /// pixels' handle, the title, the size shown and the largest one.
+    shared: Handle,
+    title: u64,
+    size: core::cell::Cell<(i32, i32)>,
+    max: (i32, i32),
     /// `WINDOW_SECOND` for a card beside the program's window, else 0.
     second: u64,
     releases: core::cell::Cell<bool>,
@@ -426,6 +433,15 @@ static IDLE: core::sync::atomic::AtomicPtr<()> = core::sync::atomic::AtomicPtr::
 pub fn set_idle(f: Option<fn()>) {
     let p = f.map_or(core::ptr::null_mut(), |f| f as *mut ());
     IDLE.store(p, core::sync::atomic::Ordering::Relaxed);
+}
+
+/// What runs when the desk was started again (Neo DOS: its settings).
+static DESK_BACK: core::sync::atomic::AtomicPtr<()> = core::sync::atomic::AtomicPtr::new(core::ptr::null_mut());
+
+/// Sets a function that runs after a window of this program went back on a
+/// desk that was started again (round 101).
+pub fn on_desk_back(f: fn()) {
+    DESK_BACK.store(f as *mut (), core::sync::atomic::Ordering::Relaxed);
 }
 
 impl Window {
@@ -461,11 +477,18 @@ impl Window {
         let n = title.len().min(8);
         t[..n].copy_from_slice(&title.as_bytes()[..n]);
         let events = neo_rt::new_port(16)?;
-        neo_rt::send(display, neo_rt::WINDOW_TITLE | second, u64::from_le_bytes(t), 0)?;
-        neo_rt::send_handle(display, neo_rt::WINDOW_EVENTS | second, 0, events)?;
-        let block = if (max_w, max_h) == (w, h) { 0 } else { (max_w as u64) << 48 | (max_h as u64) << 32 };
-        neo_rt::send_handle(display, neo_rt::WINDOW_OPEN | second, block | (w as u64) << 16 | h as u64, shared)?;
-        let win = Window { canvas, display, events, second, releases: core::cell::Cell::new(false) };
+        let win = Window {
+            canvas,
+            display: core::cell::Cell::new(display),
+            events,
+            shared,
+            title: u64::from_le_bytes(t),
+            size: core::cell::Cell::new((w, h)),
+            max: (max_w, max_h),
+            second,
+            releases: core::cell::Cell::new(false),
+        };
+        win.show_at_desk()?;
         // The desk answers with its contrast first, so the first picture is
         // already in it (step 1500); a desk that says nothing is not waited
         // for long.
@@ -482,14 +505,51 @@ impl Window {
         Ok(win)
     }
 
+    /// Tells the desk about the window: its title, where its events go, its
+    /// pixels.
+    fn show_at_desk(&self) -> Result<(), Error> {
+        let (display, (w, h), (max_w, max_h)) = (self.display.get(), self.size.get(), self.max);
+        neo_rt::send(display, neo_rt::WINDOW_TITLE | self.second, self.title, 0)?;
+        neo_rt::send_handle(display, neo_rt::WINDOW_EVENTS | self.second, 0, self.events)?;
+        let block = if (max_w, max_h) == (w, h) { 0 } else { (max_w as u64) << 48 | (max_h as u64) << 32 };
+        neo_rt::send_handle(
+            display,
+            neo_rt::WINDOW_OPEN | self.second,
+            block | (w as u64) << 16 | h as u64,
+            self.shared,
+        )?;
+        Ok(())
+    }
+
+    /// The desk ended and was started again (round 101): the window goes
+    /// back on it, the program notices only that it should draw.
+    fn back_on_desk(&self) -> Result<(), Error> {
+        let old = self.display.replace(neo_rt::find_port("display")?);
+        let _ = neo_rt::close(old);
+        self.show_at_desk()?;
+        self.drawn()?;
+        let f = DESK_BACK.load(core::sync::atomic::Ordering::Relaxed);
+        if self.second == 0 && !f.is_null() {
+            // Safe: only `on_desk_back` stores here, and it takes a `fn()`.
+            unsafe { core::mem::transmute::<*mut (), fn()>(f)() };
+        }
+        Ok(())
+    }
+
     /// Asks the display service to show what was drawn.
     pub fn drawn(&self) -> Result<(), Error> {
-        neo_rt::send(self.display, neo_rt::WINDOW_DRAWN | self.second, 0, 0)
+        neo_rt::send(self.display.get(), neo_rt::WINDOW_DRAWN | self.second, 0, 0)
     }
 
     /// Shows what was drawn, now `w` x `h` (after `Event::Resize`).
     pub fn drawn_at(&self, w: i32, h: i32) -> Result<(), Error> {
-        neo_rt::send(self.display, neo_rt::WINDOW_DRAWN | self.second, (w.max(1) as u64) << 16 | h.max(1) as u64, 0)
+        self.size.set((w.max(1), h.max(1)));
+        neo_rt::send(
+            self.display.get(),
+            neo_rt::WINDOW_DRAWN | self.second,
+            (w.max(1) as u64) << 16 | h.max(1) as u64,
+            0,
+        )
     }
 
     /// The next event, if one is waiting.
@@ -512,6 +572,10 @@ impl Window {
                     Event::Key(m.a0 as u8)
                 }
                 neo_rt::EVENT_QUIT => Event::Quit,
+                neo_rt::EVENT_DESK => {
+                    self.back_on_desk()?;
+                    Event::Look
+                }
                 neo_rt::EVENT_RELEASE if self.releases.get() => {
                     Event::Release { x: (m.a0 >> 16) as i32 - 0x4000, y: (m.a0 & 0xFFFF) as i32 - 0x4000 }
                 }
@@ -528,8 +592,14 @@ impl Window {
                     contrast::set(m.a0 as u8);
                     Event::Look
                 }
-                neo_rt::EVENT_WHEEL if m.a1 == neo_rt::WHEEL_IN_LINES => Event::WheelLines(m.a0 as i64),
-                neo_rt::EVENT_WHEEL => Event::Wheel(m.a0 as i64),
+                neo_rt::EVENT_WHEEL => {
+                    MODIFIERS.store(m.a1 >> 8, core::sync::atomic::Ordering::Relaxed);
+                    if m.a1 & 0xFF == neo_rt::WHEEL_IN_LINES {
+                        Event::WheelLines(m.a0 as i64)
+                    } else {
+                        Event::Wheel(m.a0 as i64)
+                    }
+                }
                 neo_rt::EVENT_RESIZE => Event::Resize((m.a0 >> 16) as i32 & 0xFFFF, m.a0 as i32 & 0xFFFF),
                 _ => continue,
             }));
@@ -544,17 +614,17 @@ impl Window {
     /// The window holds the mouse and hears keys go down and up (`true`,
     /// while it is in focus), or gives the pointer back (step 1632).
     pub fn hold(&self, on: bool) -> Result<(), Error> {
-        neo_rt::send(self.display, neo_rt::WINDOW_HOLD | self.second, on as u64, 0)
+        neo_rt::send(self.display.get(), neo_rt::WINDOW_HOLD | self.second, on as u64, 0)
     }
 
     /// The next click anywhere on the desk gives its colour
     /// (`Event::Colour`) and does nothing else.
     pub fn pick_colour(&self) -> Result<(), Error> {
-        neo_rt::send(self.display, neo_rt::WINDOW_PICK | self.second, 0, 0)
+        neo_rt::send(self.display.get(), neo_rt::WINDOW_PICK | self.second, 0, 0)
     }
 
     /// Takes the window off the screen.
     pub fn close(&self) -> Result<(), Error> {
-        neo_rt::send(self.display, neo_rt::WINDOW_CLOSE | self.second, 0, 0)
+        neo_rt::send(self.display.get(), neo_rt::WINDOW_CLOSE | self.second, 0, 0)
     }
 }

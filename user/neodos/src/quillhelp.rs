@@ -6,7 +6,7 @@
 //!   key and mark). The same text is `docs/manual/QUILL.md` and
 //!   `QUILL.sr.md`, for HTML and PDF.
 //! - Step 737, Quill part: `LEARN QUILL` (SR `UCI PERO`) is a lesson in
-//!   four steps on a practice copy (`RAM:vezba.md`, nothing real is
+//!   five steps on a practice copy (`RAM:vezba.md`, nothing real is
 //!   touched). Each step says what to do; `LEARN QUILL CHECK` looks at the
 //!   file and says if it is done, then gives the next step. The last card,
 //!   *Under the hood*, shows the same from Neo DOS.
@@ -23,34 +23,62 @@ use neo_rt::println;
 
 type Pair = (&'static str, &'static str);
 
-const GUIDE: [Pair; 8] = [
+const GUIDE: [Pair; 15] = [
     (
-        "Pero je program za pisanje: običan tekst (.txt), Markdown (.md) i HTML (.html). Režim dolazi od imena fajla.",
-        "Quill is the writing program: plain text (.txt), Markdown (.md) and HTML (.html). The mode comes from the file's name.",
+        "Pero je program za pisanje, mali Word: običan tekst (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) i Word (.docx). Vrsta dolazi od imena fajla.",
+        "Quill is the writing program, a small word processor: plain text (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) and Word (.docx). The kind comes from the file's name.",
     ),
     (
-        "Nov dokument: Neo meni › Programi › Pero, ili PERO OTVORI DH0:Documents/pismo.md. Fajl koji ne postoji nastaje pri čuvanju.",
-        "A new document: Neo menu › Programs › Quill, or QUILL OPEN DH0:Documents/letter.md. A file that does not exist is made when it is saved.",
+        "Nov dokument: Neo meni › Programi › Pero, ili PERO OTVORI DH0:Documents/pismo.md. Dugme + na traci daje šablone: pismo, dopis, biografija, seminarski rad, faktura, pozivnica, recept. Poslednji red čuva ovaj dokument kao tvoj šablon (DH0:Templates/).",
+        "A new document: Neo menu › Programs › Quill, or QUILL OPEN DH0:Documents/letter.md. The + button on the strip has templates: letter, official letter, CV, school paper, invoice, invitation, recipe. The last row saves this document as your own template (DH0:Templates/).",
     ),
     (
-        "Pisanje: Markdown i HTML se vide kao odštampani: jako je jako, naslovi su veći, tabele i slike su kao na papiru. Kucaj tu; Enter je nov pasus. Srpska slova rade sa srpskim rasporedom.",
-        "Writing: Markdown and HTML look as printed: bold is bold, headings are bigger, tables and pictures are as on paper. Type there; Enter starts a paragraph. Serbian letters work with the Serbian layout.",
+        "Tri prikaza, F5 ih menja: Stranica (papir, pravi fontovi, zaglavlje), Nacrt (brzo pisanje, sve isti font) i Oznake (šta je u fajlu). Enter je nov pasus.",
+        "Three views, F5 goes through them: Page (paper, real fonts, header), Draft (quick writing, one font) and Marks (what is in the file). Enter is a new paragraph.",
     ),
     (
-        "Stil: obeleži reči pa klikni B, I, S ili <> na traci; Tekst, H1 do H3, lista, citat i kod menjaju ceo pasus. Tabela, Slika i crta se stavljaju ispod. U tabeli Tab ide u sledeće polje.",
-        "Style: mark words, then click B, I, S or <> on the strip; Text, H1 to H3, a list, a quote and code change the whole paragraph. Table, Picture and the line go below. In a table Tab goes to the next cell.",
+        "Slova: obeleži reči pa izaberi font, veličinu, B, I, U, boju ili marker na traci. Bez obeleženog važi za ono što sledeće kucaš. Svoje .ttf fontove stavi u DH0:Fonts/. Jako i kurziv Pero pravi od običnih slova fonta.",
+        "Letters: mark words, then pick a font, a size, B, I, U, a colour or the marker on the strip. With nothing marked it is for what you type next. Put your own .ttf fonts in DH0:Fonts/. Quill makes bold and italics from the font's regular letters.",
     ),
     (
-        "F5 pokazuje oznake (Markdown ili HTML) i nazad: u svakom redu osim onog sa kursorom oznake se ne vide; naslovi su u boji, stavke imaju tačku, **jako** i [linkovi] su istaknuti.",
-        "F5 shows the marks (Markdown or HTML) and back: on every line but the cursor's the marks are hidden; headings are in colour, items have a bullet, **bold** and [links] stand out.",
+        "Stilovi: prva lista na traci (Tekst, Naslov, Naslov 1 do 3, Citat, Napomena, Kod) menja ceo pasus. Skup na dnu liste (Klasično, Knjiga, Savremeno, Pisaća mašina, Srbija) menja ceo dokument odjednom.",
+        "Styles: the first list on the strip (Text, Title, Heading 1 to 3, Quote, Note, Code) changes the whole paragraph. A set at the bottom of the list (Classic, Book, Modern, Typewriter, Serbia) changes the whole document at once.",
     ),
     (
-        "Čuvanje: Ctrl+S, ili Esc, koji čuva izmene i zatvara prozor. Ništa se ne gubi.",
-        "Saving: Ctrl+S, or Esc, which saves the changes and closes the window. Nothing is lost.",
+        "Pasus: četiri dugmeta poravnanja, a dugme za pasus (pored slike) otvara prored, razmak, uvlake i novu stranu. Na lenjiru vuci trouglove; klik stavlja tabulator, povuci ga dole da ga skineš. Kod obostranog poravnanja reči se dele po srpskim pravilima.",
+        "Paragraph: four alignment buttons, and the paragraph button (next to the picture) opens line spacing, space, indents and a new page. Pull the triangles on the ruler; a click sets a tab stop, pull it down to take it off. Justified text is hyphenated by Serbian rules.",
     ),
     (
-        "Izvoz: PERO IZVEZI pismo.md PDF (ili HTML, EPUB). PDF je A4, spreman za štampu; EPUB čita svaki čitač knjiga.",
-        "Export: QUILL EXPORT letter.md PDF (or HTML, EPUB). The PDF is A4, ready to print; any e-book reader reads the EPUB.",
+        "Tabela: dugme otvara mrežu, klikni koliko polja. U tabeli isto dugme ima redove, kolone, spajanje polja i ivice; crtu između kolona vuci mišem.",
+        "Table: the button opens a grid, click how many cells. Inside a table the same button has rows, columns, merging and borders; pull the line between columns with the mouse.",
+    ),
+    (
+        "Slika (PNG, JPEG, QOI): dugme traži fajl. Klikni je pa vuci ugao; isto dugme ima levo, desno, u redu i potpis.",
+        "Picture (PNG, JPEG, QOI): the button asks for the file. Click it and pull a corner; the same button has left, right, in line and the caption.",
+    ),
+    (
+        "Strana: dugme lista otvara A4, A5 ili Letter, uspravno ili položeno, margine, zaglavlje i podnožje. {page}, {pages} i {title} se popune same; crta | deli levo, sredinu i desno.",
+        "Page: the sheet button opens A4, A5 or Letter, portrait or landscape, margins, header and footer. {page}, {pages} and {title} fill themselves in; a bar | parts left, middle and right.",
+    ),
+    (
+        "Dole levo piše strana i broj reči; klik otvara brojanje znakova i pasusa. Dole desno je uvećanje; isto radi Ctrl i točkić.",
+        "Bottom left are the page and the words; a click opens the count of characters and paragraphs. Bottom right is the zoom; Ctrl and the wheel do the same.",
+    ),
+    (
+        "Čuvanje: Ctrl+S, ili Esc, koji čuva izmene i zatvara prozor. Obična beleška ostaje .md. Čim dobije font, boju ili stranu, čuva se kao .odt pored nje, a beleška ostaje kakva je bila. Fajl .docx ostaje .docx.",
+        "Saving: Ctrl+S, or Esc, which saves the changes and closes the window. A plain note stays .md. Once it has a font, a colour or a page of its own, it is kept as .odt beside it and the note stays as it was. A .docx stays a .docx.",
+    ),
+    (
+        "Izvoz: dugme Izvoz (Ctrl+E): PDF sa svojim fontovima, Word, LibreOffice, EPUB, HTML.",
+        "Export: the Export button (Ctrl+E): PDF with its own fonts, Word, LibreOffice, EPUB, HTML.",
+    ),
+    (
+        "Štampa: Izvoz › Štampa sa pregledom. Izaberi strane i PDF ili posao za LaserJet (.pcl, 300 ili 600 tačaka). Neo još ne šalje posao štampaču sam.",
+        "Print: Export › Print, with a preview. Pick the pages and a PDF or a LaserJet job (.pcl, 300 or 600 dots). Neo does not send the job to the printer by itself yet.",
+    ),
+    (
+        "Slike iz Word ili LibreOffice dokumenta stoje u fascikli ime.files pored njega dok ga menjaš; pri čuvanju se vraćaju u dokument.",
+        "The pictures of a Word or LibreOffice document are in the folder name.files beside it while you change it; saving puts them back in the document.",
     ),
     (
         "Brzo pisanje bez imena: PERO PIŠI <tekst> čuva u DH0:Documents/ sa imenom iz prvog reda.",
@@ -58,20 +86,53 @@ const GUIDE: [Pair; 8] = [
     ),
 ];
 
-const REFERENCE: [Pair; 31] = [
-    ("QUILL OPEN <fajl> [WYSIWYG|MARKS]  prozor za pisanje", "QUILL OPEN <file> [WYSIWYG|MARKS]  the writing window"),
+const REFERENCE: [Pair; 40] = [
+    (
+        "QUILL OPEN <fajl> [PAGE|DRAFT|MARKS]  prozor za pisanje",
+        "QUILL OPEN <file> [PAGE|DRAFT|MARKS]  the writing window",
+    ),
+    (
+        "QUILL NEW TEMPLATE dopis [<fajl>]   iz šablona; QUILL TEMPLATES",
+        "QUILL NEW TEMPLATE official [<file>]  from a template; QUILL TEMPLATES",
+    ),
+    (
+        "QUILL FONT <fajl> \"PT Serif\" 12    font teksta; QUILL FONTS",
+        "QUILL FONT <file> \"PT Serif\" 12    the text's font; QUILL FONTS",
+    ),
+    (
+        "QUILL STYLE <fajl> H1 size=20 color=#2040a0 .b   stil",
+        "QUILL STYLE <file> H1 size=20 color=#2040a0 .b   a style",
+    ),
+    (
+        "QUILL STYLE <fajl> SET BOOK, QUILL STYLE DEFAULT BOOK   skup",
+        "QUILL STYLE <file> SET BOOK, QUILL STYLE DEFAULT BOOK   a set",
+    ),
+    (
+        "QUILL PAGE <fajl> A4 LANDSCAPE MARGINS 2.5 HEADER \"a | b | c\"",
+        "QUILL PAGE <file> A4 LANDSCAPE MARGINS 2.5 HEADER \"a | b | c\"",
+    ),
+    ("QUILL SAVE <fajl> AS ODT|DOCX|MD|TEMPLATE [<ime>]", "QUILL SAVE <file> AS ODT|DOCX|MD|TEMPLATE [<name>]"),
+    ("QUILL TABLE <fajl> 3x4   tabela na kraju", "QUILL TABLE <file> 3x4   a table at the end"),
+    ("QUILL COUNT <fajl>       strane, reči, znakovi, pasusi", "QUILL COUNT <file>       pages, words, characters"),
+    (
+        "QUILL PRINT <fajl> [PAGES 1-3] [600] [TO <f.pcl>]   posao za štampač",
+        "QUILL PRINT <file> [PAGES 1-3] [600] [TO <f.pcl>]   a printer job",
+    ),
     (
         "QUILL PRINTED <fajl>    šta je na strani, i sivi okviri",
         "QUILL PRINTED <file>    what is on the page, and grey boxes",
     ),
-    ("MENU SET QUILLVIEW OFF  Pero otvara sa oznakama", "MENU SET QUILLVIEW OFF  Quill opens with the marks"),
+    ("MENU SET QUILLVIEW PAGE|DRAFT|OFF  kako se otvara", "MENU SET QUILLVIEW PAGE|DRAFT|OFF  how it opens"),
     ("QUILL NEW <fajl>        nov prazan dokument", "QUILL NEW <file>        a new empty document"),
     ("QUILL VIEW <fajl>       Markdown prikazan u Neo DOS-u", "QUILL VIEW <file>       Markdown shown in Neo DOS"),
     (
         "QUILL MODE <fajl> TEXT|MARKDOWN|HTML   u drugi režim",
         "QUILL MODE <file> TEXT|MARKDOWN|HTML   into another mode",
     ),
-    ("QUILL EXPORT <fajl> HTML|EPUB|PDF [TO <izlaz>]", "QUILL EXPORT <file> HTML|EPUB|PDF [TO <out>]"),
+    (
+        "QUILL EXPORT <fajl> HTML|EPUB|PDF|DOCX|ODT [TO <izlaz>]",
+        "QUILL EXPORT <file> HTML|EPUB|PDF|DOCX|ODT [TO <out>]",
+    ),
     (
         "QUILL LETTER, MAIL, MAP, WRITE   dopis, .eml, mapa, brzo pisanje",
         "QUILL LETTER, MAIL, MAP, WRITE   letter, .eml, map, quick writing",
@@ -82,10 +143,7 @@ const REFERENCE: [Pair; 31] = [
         "Tab                     sledeće polje, dublja stavka, 4 razmaka",
         "Tab                     next cell, deeper item, 4 spaces",
     ),
-    (
-        "F5, F6                  kao odštampano ili oznake; traka stilova",
-        "F5, F6                  as printed or marks; the style strip",
-    ),
+    ("F5, F6                  stranica, nacrt, oznake; traka", "F5, F6                  page, draft, marks; the strip"),
     (
         "Delete, Page Up, Page Down  briše napred, strana gore, dole",
         "Delete, Page Up, Page Down  deletes ahead, a page up, down",
@@ -105,7 +163,7 @@ const REFERENCE: [Pair; 31] = [
         "Ctrl+strelice, klik, Shift+klik  po rečima, kursor, oznaka",
         "Ctrl+arrows, click, Shift+click  by words, cursor, mark",
     ),
-    ("Ctrl+E, Ctrl+O          izvoz (P, E, H), naslovi", "Ctrl+E, Ctrl+O          export (P, E, H), headings"),
+    ("Ctrl+E, Ctrl+O          izvoz i štampa, naslovi", "Ctrl+E, Ctrl+O          export and print, headings"),
     ("Ctrl+B, Ctrl+I, Ctrl+K  jako, kurziv, link", "Ctrl+B, Ctrl+I, Ctrl+K  bold, italics, link"),
     (
         "Ctrl+T, Ctrl+N, Ctrl+P  sadržaj, fusnota, znakovi („ ” – …)",
@@ -196,30 +254,35 @@ const PRACTICE: &str = "RAM:vezba.md";
 /// Which step of the lesson is next (0 = not started).
 static STEP: AtomicU8 = AtomicU8::new(0);
 
-pub(crate) const STEPS: [Pair; 4] = [
+pub(crate) const STEPS: [Pair; 5] = [
     (
-        "1/4: Otvori vežbu: PERO OTVORI RAM:vezba.md. Klikni H1 na traci (ili kucaj # i razmak) i napiši naslov. Esc čuva i zatvara.",
-        "1/4: Open the practice copy: QUILL OPEN RAM:vezba.md. Click H1 on the strip (or type # and a space) and write a heading. Esc saves and closes.",
+        "1/5: Otvori vežbu: PERO OTVORI RAM:vezba.md. Klikni H1 na traci (ili kucaj # i razmak) i napiši naslov. Esc čuva i zatvara.",
+        "1/5: Open the practice copy: QUILL OPEN RAM:vezba.md. Click H1 on the strip (or type # and a space) and write a heading. Esc saves and closes.",
     ),
     (
-        "2/4: Otvori je opet i dodaj dve stavke: Enter posle naslova, dugme · na traci, pa Enter između stavki. F5 pokazuje oznake u fajlu.",
-        "2/4: Open it again and add two items: Enter after the heading, the · button on the strip, then Enter between them. F5 shows the marks in the file.",
+        "2/5: Otvori je opet i dodaj dve stavke: Enter posle naslova, dugme · na traci, pa Enter između stavki. F5 pokazuje oznake u fajlu.",
+        "2/5: Open it again and add two items: Enter after the heading, the · button on the strip, then Enter between them. F5 shows the marks in the file.",
     ),
     (
-        "3/4: Istakni jednu reč: obeleži je (Shift i strelice) pa klikni B. Sačuvaj sa Ctrl+S pa Esc.",
-        "3/4: Make one word stand out: mark it (Shift and the arrows), then click B. Save with Ctrl+S, then Esc.",
+        "3/5: Istakni jednu reč: obeleži je (Shift i strelice) pa klikni B. Sačuvaj sa Ctrl+S pa Esc.",
+        "3/5: Make one word stand out: mark it (Shift and the arrows), then click B. Save with Ctrl+S, then Esc.",
     ),
     (
-        "4/4: Izvezi u PDF: PERO IZVEZI RAM:vezba.md PDF.",
-        "4/4: Export it to PDF: QUILL EXPORT RAM:vezba.md PDF.",
+        "4/5: Otvori je opet, obeleži naslov, pa na traci izaberi font, veličinu i dugme za sredinu. Esc: Pero pravi RAM:vezba.odt, jer fontovi ne staju u .md.",
+        "4/5: Open it again, mark the heading, then pick a font, a size and the centre button on the strip. Esc: Quill makes RAM:vezba.odt, because fonts do not fit in .md.",
+    ),
+    (
+        "5/5: Napravi PDF: otvori RAM:vezba.odt, klikni Izvoz pa PDF. Ili PERO IZVEZI RAM:vezba.odt PDF.",
+        "5/5: Make a PDF: open RAM:vezba.odt, click Export, then PDF. Or QUILL EXPORT RAM:vezba.odt PDF.",
     ),
 ];
 
 /// Is step `k` (0-based) done, looking at the practice file?
 pub(crate) fn done(shell: &Shell, k: usize) -> bool {
     let mut buf = [0u8; 4096];
-    if k == 3 {
-        return shell.read_all("RAM:vezba.pdf", &mut buf).is_some_and(|n| n > 0);
+    if k >= 3 {
+        let made = if k == 3 { "RAM:vezba.odt" } else { "RAM:vezba.pdf" };
+        return shell.read_all(made, &mut buf).is_some_and(|n| n > 0);
     }
     let Some(n) = shell.read_all(PRACTICE, &mut buf) else {
         return false;

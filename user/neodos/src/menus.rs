@@ -83,11 +83,19 @@ const GROUPS: [(&str, &str, &str); 23] = [
 ];
 
 /// The words that turn a switch on; the last two are Quill's view.
-const ON: [&str; 7] = ["on", "da", "yes", "1", "uklj", "printed", "wysiwyg"];
+const ON: [&str; 11] = ["on", "da", "yes", "1", "uklj", "printed", "wysiwyg", "page", "stranica", "draft", "nacrt"];
 
-/// Step 1433: whether Quill opens documents as printed.
-pub fn quill_printed() -> bool {
-    value(13) != 0
+/// Steps 1433 and 1601: the view Quill opens documents in.
+pub fn quill_view() -> crate::quillwin::Show {
+    use crate::quillwin::Show;
+    let t = text_of("quillview").trim();
+    if value(13) == 0 {
+        Show::Marks
+    } else if ["draft", "nacrt"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
+        Show::Draft
+    } else {
+        Show::Page
+    }
 }
 
 fn text_of(env: &str) -> &'static str {
@@ -149,7 +157,7 @@ pub fn command(arg: &str) {
     if is("set", "postavi") {
         let (Some(k), Some(v)) = (w.next().and_then(key), w.next()) else {
             println!(
-                "MENU SET FLAT|EXPERT|NAMES|KEYS|HOVER|PREVIEW|HOLD|PLACES|DESKICONS|ROUND|QUILLVIEW ON|OFF, MENU SET FAVS 0..5, MENU SET TRANSLUCENT 0..80, MENU SET HIDE <mask>"
+                "MENU SET FLAT|EXPERT|NAMES|KEYS|HOVER|PREVIEW|HOLD|PLACES|DESKICONS|ROUND ON|OFF, MENU SET QUILLVIEW PAGE|DRAFT|OFF, MENU SET FAVS 0..5, MENU SET TRANSLUCENT 0..80, MENU SET HIDE <mask>"
             );
             return;
         };
@@ -170,7 +178,18 @@ pub fn command(arg: &str) {
             save(env, fmt(n, &mut b));
         } else {
             let on = ON.iter().any(|x| v.eq_ignore_ascii_case(x));
-            save(env, if on { "on" } else { "off" });
+            // Step 1601: Quill's three views have names of their own.
+            let draft = env == "quillview" && ["draft", "nacrt"].iter().any(|x| v.eq_ignore_ascii_case(x));
+            save(
+                env,
+                if draft {
+                    "draft"
+                } else if on {
+                    "on"
+                } else {
+                    "off"
+                },
+            );
         }
         show();
         return;
@@ -220,7 +239,14 @@ fn show() {
     println!("  {} {}", tr("Dugo držanje = desni klik (HOLD):", "Long press = right click (HOLD):"), on(8));
     println!("  {} {}", tr("Prozor se otvara gde je bio (PLACES):", "A window opens where it was (PLACES):"), on(9));
     println!("  {} {}", tr("Zaobljeni meniji (ROUND):", "Rounded menus (ROUND):"), on(12));
-    println!("  {} {}", tr("Pero kao odštampano (QUILLVIEW):", "Quill as printed (QUILLVIEW):"), on(13));
+    println!("  {} {}", tr("Pero kao odštampano (QUILLVIEW):", "Quill as printed (QUILLVIEW):"), {
+        use crate::quillwin::Show;
+        match quill_view() {
+            Show::Page => tr("uključeno, stranica (PAGE)", "on, the page (PAGE)"),
+            Show::Draft => tr("uključeno, nacrt (DRAFT)", "on, the draft (DRAFT)"),
+            Show::Marks => tr("isključeno", "off"),
+        }
+    });
     let mask = value(6);
     println!("{}", tr("Grupe (MENU HIDE|SHOW <broj>):", "Groups (MENU HIDE|SHOW <number>):"));
     for (i, (menu, sr, en)) in GROUPS.iter().enumerate() {

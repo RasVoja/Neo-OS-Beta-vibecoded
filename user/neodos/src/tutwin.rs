@@ -150,7 +150,7 @@ pub static LESSONS: [Lesson; 9] = [
         chapter: &QUILL,
         line: ("Pero: naslov, lista, istaknuta reč, link", "Quill: a heading, a list, a strong word, a link"),
         cmd: "quill open ram:vezba.md",
-        checks: &[Quill(0), Quill(1), Quill(2), Quill(3)],
+        checks: &[Quill(0), Quill(1), Quill(2), Quill(3), Quill(4)],
     },
     Lesson {
         key: ("FILM", "FILM"),

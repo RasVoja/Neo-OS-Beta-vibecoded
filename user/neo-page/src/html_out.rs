@@ -51,6 +51,40 @@ fn closes(open: &mut [bool; 7], k: usize, out: Out) {
     }
 }
 
+/// How the `|:-:|` line sets a column: 0 left, 1 centre, 2 right.
+fn column_align(md: &str, b: &crate::Block, col: usize) -> u8 {
+    let from = crate::md::table_start(md, b.outer.0);
+    let rule = md[from..].lines().nth(1).unwrap_or("").trim().trim_start_matches('|');
+    let c = rule.split('|').nth(col).unwrap_or("").trim();
+    match (c.starts_with(':'), c.ends_with(':')) {
+        (true, true) => 1,
+        (false, true) => 2,
+        _ => 0,
+    }
+}
+
+/// An opening tag with what the document says about this block or span.
+fn dressed(tag: &str, a: &crate::rich::Attrs, out: Out) {
+    let class = a.style.filter(|s| matches!(s, crate::rich::Style::Title | crate::rich::Style::Note));
+    let mut any = false;
+    a.css(&mut |_| any = true);
+    if class.is_none() && !any {
+        return out(tag);
+    }
+    out(tag.trim_end_matches('>'));
+    if let Some(c) = class {
+        out(" class=\"");
+        out(c.key());
+        out("\"");
+    }
+    if any {
+        out(" style=\"");
+        a.css(out);
+        out("\"");
+    }
+    out(">");
+}
+
 /// The body of an XHTML page from Markdown.
 pub fn to_html(md: &str, pictures: bool, out: Out) {
     // The open lists (true: numbered), which have an item open, and what
@@ -59,6 +93,7 @@ pub fn to_html(md: &str, pictures: bool, out: Out) {
     let mut items = [false; 7];
     let mut deep = 0usize;
     let (mut table, mut quote) = (false, false);
+    let mut row_now = 0;
     blocks(md, Kind::Md, &mut |b| {
         let item = match b.what {
             What::Item { depth, number, .. } => Some((depth as usize, number)),
@@ -89,7 +124,7 @@ pub fn to_html(md: &str, pictures: bool, out: Out) {
             What::Box => return,
             What::Picture => {
                 let (file, words) = picture(md, Kind::Md, b);
-                out("<p>");
+                dressed("<p>", &crate::attrs(md, Kind::Md, b), out);
                 image(file, words, pictures, out);
                 return out("</p>\n");
             }
@@ -106,12 +141,38 @@ pub fn to_html(md: &str, pictures: bool, out: Out) {
                 }
                 ("<p>", "</p>\n")
             }
-            What::Cell { col, head, .. } => {
-                if col == 0 {
-                    out(if table { "</tr>\n<tr>" } else { "<table>\n<tr>" });
+            What::Cell { row, col, head } => {
+                // The first cell of a row may be covered from above.
+                if !table || row != row_now {
+                    row_now = row;
+                    let none = crate::attrs(md, Kind::Md, b).border == Some(crate::rich::Border::None);
+                    out(if table {
+                        "</tr>\n<tr>"
+                    } else if none {
+                        "<table class=\"plain\">\n<tr>"
+                    } else {
+                        "<table>\n<tr>"
+                    });
                     table = true;
                 }
-                if head {
+                let (over, down) = crate::cell_span(md, b);
+                let align = column_align(md, b, col as usize);
+                if over > 1 || down > 1 || align > 0 {
+                    out(if head { "<th" } else { "<td" });
+                    for (n, name) in [(over as u16, " colspan=\""), (down, " rowspan=\"")] {
+                        if n > 1 {
+                            out(name);
+                            number(n, out);
+                            out("\"");
+                        }
+                    }
+                    out(match align {
+                        1 => " style=\"text-align:center\"",
+                        2 => " style=\"text-align:right\"",
+                        _ => "",
+                    });
+                    (">", if head { "</th>" } else { "</td>" })
+                } else if head {
                     ("<th>", "</th>")
                 } else {
                     ("<td>", "</td>")
@@ -146,7 +207,11 @@ pub fn to_html(md: &str, pictures: bool, out: Out) {
                 }
             }
         };
-        out(open);
+        if cell || b.what == What::Code {
+            out(open);
+        } else {
+            dressed(open, &crate::attrs(md, Kind::Md, b), out);
+        }
         letters(md, b, pictures, out);
         out(close);
     });
@@ -178,6 +243,15 @@ fn letters(md: &str, b: &crate::Block, pictures: bool, out: Out) {
             escape(crate::address(md, Kind::Md, at + 1).unwrap_or(""), out);
             out("\">");
         }
+        Mark::Span => {
+            let mut look = crate::rich::Attrs::default();
+            crate::letters(md, Kind::Md, b, &mut |l| {
+                if l.at > at && look.is_empty() {
+                    look = l.look.rich(md);
+                }
+            });
+            dressed("<span>", &look, out);
+        }
         Mark::Other => {}
     };
     let end = |m: Mark, out: Out| {
@@ -187,6 +261,7 @@ fn letters(md: &str, b: &crate::Block, pictures: bool, out: Out) {
             Mark::Code => "</code>",
             Mark::Strike => "</del>",
             Mark::Link => "</a>",
+            Mark::Span => "</span>",
             Mark::Other => "",
         })
     };

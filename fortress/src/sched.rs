@@ -504,6 +504,21 @@ pub fn end_if_broken() {
     }
 }
 
+/// Ends program `name` for the freeze finder, called from the timer: at
+/// its next kernel call, or at the next timer tick if it makes none.
+pub fn end_stuck(name: &str) {
+    let Some(mut guard) = SCHED.try_lock() else { return };
+    let Some(s) = guard.as_mut() else { return };
+    for t in s.threads.iter_mut().filter(|t| t.name == name && t.process.is_some() && t.state != State::Dead) {
+        t.break_pending = true;
+        t.paused = false;
+        if matches!(t.state, State::Blocked | State::BlockedUntil(_) | State::Sleeping(_)) {
+            t.state = State::Ready;
+        }
+        t.unpark_pending = true;
+    }
+}
+
 /// The threads now, without waiting for the scheduler's lock (the freeze
 /// finder calls it from the timer): number, name, ticks used, state, at
 /// most `out.len()`. None when the lock is taken.

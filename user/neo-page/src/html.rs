@@ -256,7 +256,7 @@ pub(crate) fn tokens(t: &str, bl: &Block, base: Look, f: &mut dyn FnMut(Token)) 
         Mark::Code => 2,
         Mark::Strike => 3,
         Mark::Link => 4,
-        Mark::Other => 5,
+        Mark::Span | Mark::Other => 5,
     };
     let pre = bl.what == What::Code;
     while i < end {

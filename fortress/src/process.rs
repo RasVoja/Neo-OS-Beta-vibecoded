@@ -218,6 +218,20 @@ impl Process {
         }
     }
 
+    /// The ports of others this program may only send to (for the display
+    /// service: the windows' event ports).
+    pub fn send_ports(&self) -> Vec<Arc<Port>> {
+        let mut out: Vec<Arc<Port>> = Vec::new();
+        for c in self.handles.iter().flatten() {
+            if let Cap::Port { port, rights } = c {
+                if *rights == RIGHT_SEND && !out.iter().any(|p| Arc::ptr_eq(p, port)) {
+                    out.push(port.clone());
+                }
+            }
+        }
+        out
+    }
+
     /// What `handle` is, if it exists.
     pub fn kind(&self, handle: u64) -> Option<Kind> {
         match self.handles.get(handle as usize)? {
@@ -547,11 +561,19 @@ pub const STOPPED_CODE: i64 = -255;
 static EXITS: SpinLock<VecDeque<(u64, i64)>> = SpinLock::new(VecDeque::new());
 
 fn record_exit(code: i64) {
+    if sched::current_name() == crate::display::NAME {
+        crate::display::note_windows();
+    }
     let mut exits = EXITS.lock();
     if exits.len() == 64 {
         exits.pop_front();
     }
     exits.push_back((sched::current_id(), code));
+}
+
+/// The exit code of program `id`, if it has ended (lately).
+pub fn ended(id: u64) -> Option<i64> {
+    EXITS.lock().iter().find(|e| e.0 == id).map(|e| e.1)
 }
 
 /// Waits until program `id` has ended; returns its exit code.

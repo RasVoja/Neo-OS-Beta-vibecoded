@@ -1,5 +1,6 @@
 //! Markdown: its blocks and the letters inside them.
 
+use crate::rich::{self, Attrs};
 use crate::{entity, Block, Letter, Look, Mark, Token, What, OBJECT};
 
 /// The line that starts at `a`: its end, without the line break.
@@ -23,6 +24,19 @@ fn is_rule(l: &str) -> bool {
     matches!(c, b'-' | b'*' | b'_')
         && l.bytes().filter(|&b| b == c).count() >= 3
         && l.bytes().all(|b| b == c || b == b' ')
+}
+
+/// A line of attributes for the block under it: `{.center line=1.5}`.
+pub(crate) fn attr_line(l: &str) -> Option<Attrs<'_>> {
+    Attrs::parse(l.trim_end().strip_prefix('{')?.strip_suffix('}')?)
+}
+
+/// The line over the one at `at`, when it holds attributes: where it
+/// begins.
+pub(crate) fn attrs_over(t: &str, at: usize) -> Option<usize> {
+    let up = t.get(..at)?.strip_suffix('\n')?;
+    let from = up.rfind('\n').map_or(0, |k| k + 1);
+    attr_line(&up[from..]).map(|_| from)
 }
 
 /// The marks at the start of a line: what it begins and where its words are
@@ -74,11 +88,12 @@ fn begins(t: &str, a: usize, e: usize) -> bool {
         || s.starts_with("```")
         || is_picture(l)
         || s.starts_with("<!--")
+        || e < t.len() && attr_line(l).is_some()
         || s.starts_with('|') && e < t.len() && is_table_rule(&t[e + 1..line_end(t, e + 1)])
 }
 
 pub(crate) fn blocks(t: &str, f: &mut dyn FnMut(&Block)) {
-    let mut a = 0;
+    let mut a = rich::front(t).1;
     let mut first = true;
     loop {
         // The empty lines before the next block: one divides, the ones
@@ -122,8 +137,17 @@ pub(crate) fn blocks(t: &str, f: &mut dyn FnMut(&Block)) {
 fn block(t: &str, a: usize, f: &mut dyn FnMut(&Block)) -> usize {
     let e = line_end(t, a);
     let l = &t[a..e];
-    let s = l.trim_start();
+    let s = l.trim_start_matches(' ');
     let mut end = e;
+    if e < t.len() && attr_line(l).is_some() {
+        let ne = line_end(t, e + 1);
+        if blank(t, e + 1, ne) {
+            // Set, and nothing written yet.
+            f(&Block { what: What::Para, outer: (e + 1, ne), inner: (e + 1, e + 1) });
+            return ne + 1;
+        }
+        return block(t, e + 1, f);
+    }
     let next = |end: &mut usize, go: &dyn Fn(usize, usize) -> bool| {
         while *end < t.len() {
             let (na, ne) = (*end + 1, line_end(t, *end + 1));
@@ -211,6 +235,12 @@ fn cells(t: &str, a: usize, e: usize, row: u16, f: &mut dyn FnMut(&Block)) {
             break;
         }
         let inside = &t[p..q];
+        // `||` goes on from the cell at its left, `^^` from the one above.
+        if inside.is_empty() && col > 0 || inside.trim() == "^^" && row > 0 {
+            col += 1;
+            p = q + 1;
+            continue;
+        }
         let lead = inside.starts_with(' ') as usize;
         // One space on each side belongs to the bar.
         let to = if inside.len() > lead && inside.ends_with(' ') { q - 1 } else { q };
@@ -247,6 +277,41 @@ fn closing(b: &[u8], mut i: usize, m: &[u8]) -> Option<usize> {
     None
 }
 
+/// The `]` that closes the `[` at `i`.
+fn bracket(b: &[u8], mut i: usize) -> Option<usize> {
+    let mut deep = 0;
+    while i < b.len() {
+        match b[i] {
+            b'\\' => i += 1,
+            b'`' => i = b[i + 1..].iter().position(|&x| x == b'`').map_or(i, |k| i + k + 1),
+            b'[' => deep += 1,
+            b']' => {
+                deep -= 1;
+                if deep == 0 {
+                    return Some(i);
+                }
+            }
+            _ => {}
+        }
+        i += 1;
+    }
+    None
+}
+
+/// `[words]{font="PT Serif"}` at `i`: where its `]` is, its end and what
+/// it says.
+fn span(t: &str, i: usize, end: usize) -> Option<(usize, usize, Attrs<'_>)> {
+    let k = bracket(&t.as_bytes()[..end], i)?;
+    let r = t.get(k + 1..end)?.strip_prefix('{')?;
+    // A brace inside a font's name does not end it.
+    let mut quoted = false;
+    let n = r.bytes().position(|c| {
+        quoted ^= c == b'"';
+        c == b'}' && !quoted
+    })?;
+    Some((k, k + 1 + 1 + n + 1, Attrs::parse(&r[..n])?))
+}
+
 /// The letters of a block and its marks.
 pub(crate) fn tokens(t: &str, bl: &Block, base: Look, f: &mut dyn FnMut(Token)) {
     let (mut i, end) = bl.inner;
@@ -255,6 +320,9 @@ pub(crate) fn tokens(t: &str, bl: &Block, base: Look, f: &mut dyn FnMut(Token)) 
     // Bold and italics can close only with what opened them.
     let (mut bold, mut italic) = (0u8, 0u8);
     let mut link_ends = usize::MAX;
+    // The spans open now: where each ends and the look outside it.
+    let mut spans = [(0usize, 0usize, base); 4];
+    let mut deep = 0usize;
     while i < end {
         let c = b[i];
         let one = |at: usize, len: usize, ch: char, look: Look| Token::Letter(Letter { at, len, ch, look });
@@ -262,6 +330,15 @@ pub(crate) fn tokens(t: &str, bl: &Block, base: Look, f: &mut dyn FnMut(Token)) 
             let ch = t[i..].chars().next().unwrap_or(' ');
             f(one(i, ch.len_utf8(), ch, look));
             i += ch.len_utf8();
+            continue;
+        }
+        if deep > 0 && i == spans[deep - 1].0 {
+            deep -= 1;
+            let (_, to, was) = spans[deep];
+            f(Token::Close(Mark::Span, i, to - i));
+            look =
+                Look { bold: look.bold, italic: look.italic, strike: look.strike, link: look.link, code: false, ..was };
+            i = to;
             continue;
         }
         if look.code && !base.code {
@@ -324,6 +401,15 @@ pub(crate) fn tokens(t: &str, bl: &Block, base: Look, f: &mut dyn FnMut(Token)) 
                     f(Token::Open(Mark::Strike, i, 2));
                     look.strike = true;
                     i += 2;
+                    continue;
+                }
+                b'[' if deep < 4 && span(t, i, end).is_some() => {
+                    let Some((k, to, a)) = span(t, i, end) else { continue };
+                    f(Token::Open(Mark::Span, i, 1));
+                    spans[deep] = (k, to, look);
+                    deep += 1;
+                    look.wear(&a, t);
+                    i += 1;
                     continue;
                 }
                 b'!' | b'[' if link_ends == usize::MAX => {
@@ -402,7 +488,20 @@ pub(crate) fn tokens(t: &str, bl: &Block, base: Look, f: &mut dyn FnMut(Token)) 
             continue;
         }
         let ch = t[i..].chars().next().unwrap_or(' ');
-        f(one(i, ch.len_utf8(), if ch == '\t' { ' ' } else { ch }, look));
+        f(one(i, ch.len_utf8(), ch, look));
         i += ch.len_utf8();
     }
+}
+
+/// Where the table around `at` begins (its first `|` line).
+pub(crate) fn table_start(t: &str, at: usize) -> usize {
+    let mut a = t[..at].rfind('\n').map_or(0, |k| k + 1);
+    while a > 0 {
+        let up = t[..a - 1].rfind('\n').map_or(0, |k| k + 1);
+        if !t[up..a].trim_start_matches(' ').starts_with('|') {
+            break;
+        }
+        a = up;
+    }
+    a
 }

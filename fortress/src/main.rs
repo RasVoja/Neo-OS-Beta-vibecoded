@@ -434,6 +434,7 @@ fn run_shell() {
     // The display service draws the desk and keeps running beside Neo DOS;
     // the kernel holds its control port and stops it when Neo DOS ends.
     let screen = display::start();
+    display::keep(screen.clone());
     // Neo DOS also shows in a window on the desk.
     let terminal = screen.as_ref().and_then(|_| display::start_terminal());
     // On a PC the keyboard service lets Neo DOS read the PS/2 keyboard too,
@@ -491,7 +492,7 @@ fn run_shell() {
                     usb::INTERRUPTS.load(core::sync::atomic::Ordering::Relaxed)
                 );
             }
-            if let Some(service) = screen {
+            if let Some(service) = display::kept() {
                 let s = display::stop(service, true);
                 kprintln!(
                     "Display service stopped after {} clock redraws; Dijana gave {} tip{} and said good night.",

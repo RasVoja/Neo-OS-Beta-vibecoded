@@ -24,10 +24,18 @@ use crate::{tr, Shell, VOLUMES};
 use neo_print::{models, DeviceId, Duplex, Options, Out, Page, Paper};
 use neo_rt::println;
 
+static mut AT: [(usize, usize); 4] = [(0, 0); 4];
+/// Gives a slot's memory back, after something large.
+pub(crate) fn let_go(slot: usize) {
+    let at = unsafe { &mut (*core::ptr::addr_of_mut!(AT))[slot] };
+    if at.0 != 0 {
+        let _ = neo_rt::unmap(at.0 as *const u8);
+        *at = (0, 0);
+    }
+}
 /// Memory mapped on demand (slots 0 to 3), kept for the next call; FONTS and
 /// TREASURY PACK borrow slot 1 (one command runs at a time).
 pub(crate) fn block(slot: usize, bytes: usize) -> Option<&'static mut [u8]> {
-    static mut AT: [(usize, usize); 4] = [(0, 0); 4];
     let at = unsafe { &mut (*core::ptr::addr_of_mut!(AT))[slot] };
     if at.1 < bytes {
         if at.0 != 0 {

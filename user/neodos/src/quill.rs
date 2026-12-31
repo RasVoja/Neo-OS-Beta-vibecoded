@@ -181,12 +181,16 @@ fn kind(line: &str, in_code: bool) -> (Kind, &str) {
 
 /// The first heading, for the title.
 fn title(md: &str) -> &str {
-    md.lines().find_map(|l| l.trim_start().strip_prefix("# ")).map_or("Quill", str::trim)
+    match crate::quillstyle::title(md) {
+        "" => "Quill",
+        t => t,
+    }
 }
 
 const STYLE: &str = "body{font-family:sans-serif;max-width:42em;margin:2em auto;line-height:1.5;padding:0 1em}\
 code,pre{font-family:monospace;background:#f2f2f2}pre{padding:.6em}blockquote{border-left:3px solid #0d6f78;margin-left:0;padding-left:1em;color:#444}\
-table{border-collapse:collapse}td,th{border:1px solid #aaa;padding:.2em .6em;text-align:left}img{max-width:100%}";
+table{border-collapse:collapse}td,th{border:1px solid #aaa;padding:.2em .6em;text-align:left}img{max-width:100%}\
+.plain td,.plain th{border:0}.title{font-size:200%;font-weight:bold;text-align:center}.note{background:#fff6d8;border-left:3px solid #e0b84c;padding:.4em 1em}";
 
 /// `pictures`: they stay beside the page (not in an e-book, which has no
 /// place for them yet).
@@ -199,6 +203,20 @@ fn html_page(md: &str, lang: &str, pictures: bool, out: &mut Buf) {
     escape(out, title(md));
     out.push("</title>\n<style>");
     out.push(STYLE);
+    // The document's own styles (step 1605).
+    for (st, css) in
+        neo_page::rich::STYLES.iter().zip(["body", ".title", "h1", "h2", "h3", "blockquote", ".note", "pre"])
+    {
+        let mut key = crate::Txt::new();
+        key.push("style.");
+        key.push(st.key());
+        if let Some(a) = neo_page::rich::setting(md, key.as_str()).and_then(neo_page::rich::Attrs::parse) {
+            out.push(css);
+            out.push("{");
+            a.css(&mut |s| out.push(s));
+            out.push("}");
+        }
+    }
     out.push("</style>\n</head>\n<body>\n");
     // Step 1433: by the same page the window shows.
     neo_page::to_html(md, pictures, &mut |s| out.push(s));
@@ -210,11 +228,26 @@ fn html_page(md: &str, lang: &str, pictures: bool, out: &mut Buf) {
 fn text_lines(md: &str, width: usize, mut f: impl FnMut(u8, &str)) {
     let mut code = false;
     let mut n = 0;
-    for line in md.lines() {
+    for line in md[neo_page::rich::front(md).1..].lines() {
         if line.trim_start().starts_with("```") {
             code = !code;
             continue;
         }
+        let mut own = [0u8; 2048];
+        let mut words = Buf::new(&mut own);
+        let line = if code {
+            line
+        } else if neo_page::rich::is_attrs(line) {
+            continue;
+        } else {
+            neo_page::rich::words_only(line, &mut |s| words.push(s));
+            if words.full {
+                line
+            } else {
+                let n = words.n;
+                core::str::from_utf8(&own[..n]).unwrap_or(line)
+            }
+        };
         let (k, text) = kind(line, code);
         let mut tmp = [0u8; 1024];
         let mut b = Buf::new(&mut tmp);
@@ -562,6 +595,11 @@ pub fn command(shell: &mut Shell, arg: &str) {
             tr("izlaz", "out").as_str()
         );
         println!(
+            "  QUILL FONT|STYLE|PAGE|TABLE|COUNT|PRINT <{}> …, QUILL FONTS, TEMPLATES   {}",
+            tr("fajl", "file").as_str(),
+            tr("stranica kao u Word-u", "the page, as in a word processor").as_str()
+        );
+        println!(
             "  QUILL LETTER <{}>        {}",
             tr("fajl.md", "file.md").as_str(),
             tr("službeni dopis sa današnjim datumom", "an official letter with today's date").as_str()
@@ -596,6 +634,10 @@ pub fn command(shell: &mut Shell, arg: &str) {
         crate::quillnow::write(shell, rest);
         return;
     }
+    // Steps 1602 to 1611: fonts, styles, the page, tables, print.
+    if crate::quillcmd::command(shell, first, rest) {
+        return;
+    }
     if is("title", "naslov") {
         crate::quillnow::title(shell, rest);
         return;
@@ -627,19 +669,23 @@ pub fn command(shell: &mut Shell, arg: &str) {
     if is("open", "otvori") || is("edit", "uredi") {
         match w.next() {
             Some(f) => {
-                // Step 1433: which view, else as MENU SET QUILLVIEW says.
+                // Steps 1433 and 1601: which view, else as MENU SET
+                // QUILLVIEW says.
                 let v = w.next().unwrap_or("");
                 let is = |l: &[&str]| l.iter().any(|x| v.eq_ignore_ascii_case(x));
-                let printed = if is(&["wysiwyg", "printed", "stampano"]) {
-                    Some(true)
+                use crate::quillwin::Show;
+                let show = if is(&["page", "stranica", "wysiwyg", "printed", "stampano"]) {
+                    Some(Show::Page)
+                } else if is(&["draft", "nacrt"]) {
+                    Some(Show::Draft)
                 } else if is(&["marks", "oznake"]) {
-                    Some(false)
+                    Some(Show::Marks)
                 } else {
                     None
                 };
-                crate::quillwin::open(shell, f, printed)
+                crate::quillwin::open(shell, f, show)
             }
-            None => println!("QUILL OPEN <{}> [WYSIWYG|MARKS]", tr("fajl", "file").as_str()),
+            None => println!("QUILL OPEN <{}> [PAGE|DRAFT|MARKS]", tr("fajl", "file").as_str()),
         }
         return;
     }
@@ -851,8 +897,8 @@ pub fn command(shell: &mut Shell, arg: &str) {
         b.push("\r\nMIME-Version: 1.0\r\nX-Mailer: Neo Quill\r\n");
         b.push("Content-Type: multipart/alternative; boundary=\"neo-quill\"\r\n\r\n");
         b.push("--neo-quill\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n");
-        for l in md.lines() {
-            b.push(l);
+        for l in md[neo_page::rich::front(md).1..].lines().filter(|l| !neo_page::rich::is_attrs(l)) {
+            neo_page::rich::words_only(l, &mut |s| b.push(s));
             b.push("\r\n");
         }
         b.push("\r\n--neo-quill\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n");
@@ -896,6 +942,33 @@ pub fn command(shell: &mut Shell, arg: &str) {
                 (".html", b.n, "HTML")
             }
             b'p' => {
+                // Step 1602: as the page view, with the fonts in it.
+                let name = target.map_or_else(
+                    || crate::quillcmd::renamed(file, ".pdf"),
+                    |t| {
+                        let mut n = crate::Txt::new();
+                        n.push(t);
+                        n
+                    },
+                );
+                if let Some((pages, bytes)) = crate::quillcmd::pdf(shell, file, name.as_str()) {
+                    println!(
+                        "{} {} → {} (PDF, {} {}, {} {})",
+                        tr("Pero, izvoz:", "Quill, export:"),
+                        file,
+                        name.as_str(),
+                        pages,
+                        tr("strana", "pages").as_str(),
+                        bytes,
+                        tr("bajtova", "bytes").as_str()
+                    );
+                    let mut note = neo_rt::lang::Txt::new();
+                    note.push(tr("Pero: izvezeno ", "Quill: exported ").as_str());
+                    note.push(name.as_str());
+                    let _ = neo_rt::notify(note.as_str(), 0);
+                    return;
+                }
+                // Without the fonts: the plain one of step 197.
                 let mut b = Buf::new(out);
                 let pages = pdf(md, &mut b);
                 let _ = pages;
@@ -922,7 +995,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
                 } else {
                     name
                 };
-                if crate::office::write_md(shell, name, md.as_bytes()) {
+                if crate::office::write_from(shell, name, md.as_bytes(), crate::quillcmd::folder(file)) {
                     println!("{} {} → {} ({})", tr("Pero, izvoz:", "Quill, export:"), file, name, &ext[1..]);
                     let mut note = neo_rt::lang::Txt::new();
                     note.push(tr("Pero: izvezeno ", "Quill: exported ").as_str());
@@ -971,7 +1044,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
         }
         return;
     }
-    println!("QUILL [NEW|LETTER|VIEW|PRINTED|MODE|EXPORT|MAIL] <file> …");
+    println!("QUILL [NEW|LETTER|FONT|STYLE|PAGE|TABLE|COUNT|PRINT|VIEW|PRINTED|MODE|EXPORT|MAIL] <file> …");
 }
 
 /// The words of an HTML page, without its tags (for VIEW and MODE).
@@ -1067,4 +1140,28 @@ impl FirstLower for str {
     fn to_ascii_lowercase_first(&self) -> u8 {
         self.bytes().next().unwrap_or(b' ').to_ascii_lowercase()
     }
+}
+
+/// A new document from template `k` in `folder`, named after it; its name
+/// (step 1611).
+pub fn from_template(shell: &mut Shell, k: usize, folder: &str) -> Option<crate::Txt> {
+    let out = unsafe { &mut *core::ptr::addr_of_mut!(OUT) };
+    let n = crate::quilltemplates::write(k, out);
+    let t = &crate::quilltemplates::ALL[k];
+    let word = t.word[(crate::dos_lang() < 2) as usize];
+    for i in 1..100 {
+        let mut name = crate::Txt::new();
+        name.push(if folder.is_empty() { "DH0:" } else { folder });
+        name.push(word);
+        if i > 1 {
+            let _ = core::fmt::Write::write_fmt(&mut name, format_args!("-{}", i));
+        }
+        name.push(".odt");
+        if let Some(h) = shell.open(name.as_str()) {
+            crate::close_after(h, ());
+            continue;
+        }
+        return crate::office::write_md(shell, name.as_str(), &out[..n]).then_some(name);
+    }
+    None
 }

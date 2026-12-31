@@ -2,7 +2,9 @@
 
 [English](QUILL.md)
 
-Pero je program za pisanje: običan tekst (`.txt`), Markdown (`.md`) i HTML (`.html`), a sam otvara i čuva Word (`.docx`) i LibreOffice (`.odt`) dokumente (korak 766). Režim dolazi od imena fajla. Lako na vrhu: prozor za pisanje. Snaga ispod: isti fajl iz Neo DOS-a, njegov režim i izvozi.
+Pero je program za pisanje, mali Word: običan tekst (`.txt`), Markdown (`.md`), HTML (`.html`), LibreOffice (`.odt`) i Word (`.docx`). Vrsta dolazi od imena fajla. Lako na vrhu: papir na kome pišeš. Moć ispod: isti fajl iz Neo DOS-a, njegovi stilovi, njegovi izvozi.
+
+![Pero na stranici](../img/quill/quill-strana-sr.png)
 
 U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka pomoć je F1 u prozoru ili `HELP PERO`.
 
@@ -10,18 +12,23 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 
 | Zadatak | Kako |
 | --- | --- |
-| Nov dokument | `PERO OTVORI DH0:Documents/pismo.md`; fajl koji ne postoji nastaje pri čuvanju |
-| Pisanje | Markdown i HTML se otvaraju *kao odštampani*: jako je jako, kurziv je nakošen, naslovi su veći, liste, tabele i slike su kao na papiru. Kucaj tu; Enter je nov pasus (ili sledeća stavka). Srpska slova rade sa srpskim rasporedom tastature |
-| Stil | Obeleži reči i klikni *B*, *I*, *S* (precrtano) ili *<>* (kod) na traci stilova; bez oznake stil važi za ono što sledeće kucaš. *Tekst*, *H1* do *H3*, *·*, *1.*, *[x]*, *„”* i *{}* menjaju ceo pasus, ili sve obeležene; drugi klik ga vraća u običan tekst |
-| Tabele | *Tabela* stavlja tri puta tri polja; Tab ide u sledeće, a iz poslednjeg pravi nov red |
-| Slike | *Slika* pita za fajl (JPEG ili QOI, imenom pored dokumenta ili punim, `DH0:Pictures/macka.jpg`); vidi se umanjena, sa rečima ispod |
+| Nov dokument | Neo meni › Programi › Pero, ili `PERO OTVORI DH0:Documents/pismo.md`; dugme **+** na traci daje šablone: pismo, dopis, biografija, seminarski rad, faktura, pozivnica, recept. Poslednji red čuva ovaj dokument kao tvoj šablon (`DH0:Templates/`) |
+| Pisanje | Kucaj na stranici kao na papiru; Enter je nov pasus (ili sledeća stavka). Srpska slova rade uz srpski raspored tastature. F5 menja tri prikaza: *Stranica* (papir, pravi fontovi, zaglavlje), *Nacrt* (brzo pisanje, sve isti font) i *Oznake* (šta je u fajlu) |
+| Slova | Obeleži reči pa izaberi font, veličinu, **B**, *I*, U, boju ili marker na traci; bez obeleženog važi za ono što sledeće kucaš. Fontovi uz sistem imaju srpsku latinicu i ćirilicu (Caladea samo latinicu); svoje `.ttf` fajlove stavi u `DH0:Fonts/`. Jako i kurziv se prave od običnih slova fonta |
+| Stilovi | Prva lista na traci (*Tekst, Naslov, Naslov 1 do 3, Citat, Napomena, Kod*) menja ceo pasus, ili svaki obeležen. Skup na dnu liste (*Klasično, Knjiga, Savremeno, Pisaća mašina, Srbija*) menja ceo dokument odjednom |
+| Pasusi | Četiri dugmeta poravnanja; dugme za pasus (pored slike) ima prored, razmak pre i posle, uvlake i novu stranu. Na lenjiru vuci trouglove za uvlake; klik na lenjir stavlja tabulator, povuci ga dole da ga skineš. Kod obostranog poravnanja reči se dele po srpskim pravilima |
+| Tabele | Dugme za tabelu otvara mrežu: klikni koliko polja. Tab ide u sledeće polje, a iz poslednjeg pravi nov red. U tabeli isto dugme ima redove, kolone, spajanje polja i ivice; crtu između dve kolone vuci mišem |
+| Slike | Dugme za sliku traži fajl (PNG, JPEG ili QOI, `DH0:Pictures/macka.jpg`). Klikni sliku pa vuci ugao; isto dugme ima levo, desno, u redu i potpis |
+| Strana | Dugme sa listom: A4, A5 ili Letter, uspravno ili položeno, margine, zaglavlje i podnožje (otvara ga i dupli klik na zaglavlje). `{page}`, `{pages}` i `{title}` se popune same; crta `\|` deli levo, sredinu i desno |
+| Uvećanje i brojanje | Dole desno je uvećanje, isto rade Ctrl i točkić. Dole levo su strana i broj reči; klik otvara brojanje znakova i pasusa |
 | Linkovi | Obeleži reči, Ctrl+K, upiši adresu, Enter. Na linku statusni red pokazuje adresu, a Ctrl+K je menja (prazna adresa skida link) |
 | Kretanje | Strelice, Home, End; točkić miša pomera tekst |
-| Vidi oznake | F5 (ili *Oznake* na traci) pokazuje sam tekst fajla; opet F5 vraća. Tamo se u svakom redu osim onog sa kursorom oznake ne vide: naslovi u boji i podvučeni, stavke sa tačkom, citati sa crtom, **jako** i linkovi u boji isticanja |
-| Čuvanje | Ctrl+S, ili Esc, koji čuva izmene i zatvara prozor |
-| Otvori Word ili LibreOffice dokument | Dupli klik na njega, `OTVORI pismo.docx` ili `PERO OTVORI pismo.docx` (i `.odt`). Otvara se kao Markdown; Ctrl+S ga vraća u istu vrstu fajla, koju Word i LibreOffice otvaraju |
-| Napravi Word ili LibreOffice fajl od beleške | `PERO IZVEZI beleska.md DOCX` (ili `ODT`), ili `PRETVORI beleska.md U DOCX`; u prozoru F4 (*Kao…*) sa imenom koje se završava na `.docx` ili `.odt` |
-| PDF, e-knjiga ili veb strana | `PERO IZVEZI pismo.md PDF` (ili `EPUB`, `HTML`); PDF je A4, spreman za štampu |
+| Vidi oznake | F5 do *Oznaka*: sam tekst fajla. Tamo su oznake skrivene u svakom redu osim onog sa kursorom |
+| Čuvanje | Ctrl+S, ili Esc, koji čuva izmene i zatvara prozor. Obična beleška ostaje `.md`. Čim dobije font, boju ili svoju stranu, čuva se kao `.odt` pored nje, a beleška ostaje kakva je bila; Pero to kaže. Fajl `.docx` ostaje `.docx` |
+| Otvori Word ili LibreOffice dokument | Dupli klik na njega, `OTVORI pismo.docx` ili `PERO OTVORI pismo.docx` (i `.odt`): fontovi, boje, tabele i slike dolaze sa njim. Slike stoje u fascikli `pismo.files/` pored njega dok ga menjaš; pri čuvanju se vraćaju |
+| Napravi Word ili LibreOffice fajl od beleške | Dugme Izvoz (Ctrl+E), F4 (*Kao…*) sa imenom na `.docx` ili `.odt`, ili `PERO SACUVAJ beleska.md AS DOCX` |
+| PDF, e-knjiga ili veb strana | Dugme Izvoz, ili `PERO IZVEZI pismo.odt PDF` (ili `EPUB`, `HTML`). PDF izgleda kao stranica, nosi svoje fontove, a reči u njemu mogu da se traže |
+| Štampa | Izvoz › *Štampa*, sa pregledom: izaberi strane, pa PDF ili posao za LaserJet (`.pcl`, 300 ili 600 tačaka). Neo još ne šalje posao štampaču sam |
 | Brzo pisanje bez imena | `PERO PIŠI <tekst>`: čuva se u `DH0:Documents/`, ime iz prvog reda |
 | Službeni dopis, pošta, link za mapu | `PERO DOPIS`, `PERO MAIL … TO …`, `PERO MAP <fajl> "<mesto>"` |
 
@@ -29,8 +36,17 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 
 | Naredba ili taster | Šta radi |
 | --- | --- |
-| `PERO OTVORI <fajl> [WYSIWYG\|OZNAKE]` (EN `QUILL OPEN`) | prozor za pisanje, kao odštampano ili sa oznakama |
-| `MENU SET QUILLVIEW ON\|OFF` | kako Pero otvara dokumente: kao odštampane (ON) ili sa oznakama; i Podešavanja › Jezik i tastatura › *Pero prikazuje* |
+| `PERO OTVORI <fajl> [PAGE\|DRAFT\|MARKS]` (EN `QUILL OPEN`) | prozor za pisanje, u jednom od tri prikaza |
+| `MENU SET QUILLVIEW PAGE\|DRAFT\|OFF` | kako Pero otvara dokumente (OFF: oznake); i Podešavanja › Jezik i tastatura › *Pero prikazuje*, a ispod su skup stilova i lenjir (cm ili inči) |
+| `PERO FONTOVI`, `PERO FONT <fajl> "PT Serif" 12` | koji fontovi postoje; font teksta u dokumentu |
+| `PERO STIL <fajl> H1 size=20 color=#2040a0 .b` | jedan stil u dokumentu; `PERO STIL <fajl>` ih ispisuje |
+| `PERO STIL <fajl> SET BOOK`, `PERO STIL DEFAULT BOOK` | skup za ovaj dokument, i za nove |
+| `PERO STRANA <fajl> A4 POLOZENO MARGINE 2.5 ZAGLAVLJE "a \| b \| c"` | papir, margine u cm, zaglavlje; PODNOZJE isto tako |
+| `PERO TABELA <fajl> 3x4` | tabela na kraju |
+| `PERO BROJI <fajl>` | strane, reči, znakovi, pasusi |
+| `PERO STAMPAJ <fajl> [STRANE 1-3] [600] [U <f.pcl>]` | posao za PCL štampač |
+| `PERO SABLONI`, `QUILL NEW TEMPLATE dopis [<fajl>]` | šabloni, i dokument iz šablona |
+| `PERO SACUVAJ <fajl> AS ODT\|DOCX\|MD\|TEMPLATE [<ime>]` | dokument u drugoj vrsti, ili kao tvoj šablon |
 | `PERO ODSTAMPANO <fajl>` (EN `QUILL PRINTED`) | šta je na strani: naslovi, pasusi, stavke, tabele, slike, visina, i koliko delova Pero ne poznaje |
 | `PERO NEW <fajl>` | nov prazan dokument |
 | `PERO VIEW <fajl>` | Markdown prikazan u Neo DOS-u |
@@ -42,7 +58,7 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 | Strelice, Home, End | kursor |
 | Backspace, Delete | brišu slovo pre i posle kursora; na početku stavke ili naslova Backspace prvo pravi običan tekst, pa ga spaja sa onim iznad |
 | Page Up, Page Down | strana gore, strana dole |
-| F5 | kao odštampano ili oznake |
+| F5 | stranica, nacrt, oznake |
 | F6, pa levo i desno, Enter | hoda po traci stilova bez miša; Esc izlazi |
 | Tab, Shift+Tab | sledeće i prethodno polje tabele; stavka dublje i nazad; drugde četiri razmaka |
 | HTML koji Pero ne poznaje | skripte, video, obrasci i komentari ostaju u fajlu kakvi jesu i vide se kao siv okvir |
@@ -65,19 +81,19 @@ U Neo DOS-u isto poglavlje daje `PRIRUCNIK PERO`; lekcija je `UCI PERO`; kratka 
 | Ctrl+Levo, Ctrl+Desno | reč nazad, reč napred |
 | Klik, Shift+klik | kursor gde klikneš; sa Shift-om označava do tog mesta |
 | Neo meni › Programi › *Pero (piši)* | otvara `DH0:Documents/Beleska.md` u prozoru |
-| Ctrl+E, pa P, E ili H | čuva, pa izvozi u PDF, EPUB ili HTML pored fajla |
+| Ctrl+E | okvir Izvoz: PDF, Word, LibreOffice, EPUB, HTML, Štampa |
 | Ctrl+O | naslovi u okviru; strelice biraju, Enter ide tamo |
 | Ctrl+B, Ctrl+I, Ctrl+K | jako, kurziv, link (u prikazu oznaka Ctrl+K stavlja `[` `]()` sa kursorom gde ide adresa) |
 | `#`, `##`, `###` | naslov, podnaslov |
 | `-` ili `*`, `>` | stavka, citat |
 | `**jako**`, `[tekst](adresa)` | jako, link |
 
-**Word i LibreOffice dokumenti.** Pero ih sam čita i piše, u Rust-u (`neo-office.library`), bez LibreOffice-a unutra. Šta čuva: naslove (i iz stilova sa srpskim imenima, kao *Naslov 1*), pasuse, prelome reda, tabove, **jako**, *iskošeno*, tekst jednake širine, linkove, liste sa tačkama i brojevima po nivoima, citate i tabele. Šta ne čuva u tekstu: slike, fusnote, komentare, okvire sa tekstom, prelom strane, fontove i boje. Kad dokument ima takve stvari, Pero pri otvaranju kaže koliko ih je i jednom sačuva original pored njega kao `<ime>.orig.docx` (ili `.orig.odt`), pa čuvanje nikad zauvek ne izgubi sliku. Praćena brisanja se izostavljaju, umetanja ostaju. Pero piše A4 strane sa marginama od 2,5 cm, jezik srpski (latinica). Inspirisano: PageBasics (BasicWorks, MorphOS 3.21, 2026), Pandoc-ovi čitači DOCX-a i ODT-a (John MacFarlane, 2006), Amiga datatipovi (1992). Za pun office sa slikama i prelomom: LibreOffice u Linux kutiji (koraci 1026, 1090, 1338).
+**Word i LibreOffice dokumenti.** Pero ih sam čita i piše, u Rust-u (`neo-office.library`), bez LibreOffice-a unutra. Šta čuva: naslove i stilove (i sa srpskim imenima, kao *Naslov 1*), fontove, veličine, boje, marker, poravnanje, razmake, uvlake, tabulatore, liste po nivoima, kućice za obaveze, linkove, citate, tabele sa spojenim poljima, slike sa veličinom i mestom, papir, margine, zaglavlje i podnožje. Šta ne čuva: komentare, okvire sa tekstom, kolone, praćene izmene (brisanja se izostavljaju, umetanja ostaju) i prave fusnote: tekst fusnote ide na kraj dokumenta, sa podignutim brojem. Kad dokument ima takve stvari, Pero pri otvaranju kaže koliko ih je i jednom sačuva original pored njega kao `<ime>.orig.docx` (ili `.orig.odt`). Ugledano na: PageBasics (BasicWorks, MorphOS 3.21, 2026), Pandoc-ovi čitači DOCX-a i ODT-a (Džon Makfarlan, 2006), Amiga datatipovi (1992). Za pun office: LibreOffice u Linux kutiji (koraci 1026, 1090, 1338).
 
-Granice za sada: jedan dokument do 46 KiB teksta u prozoru, Word ili LibreOffice fajl do 2 MB; RTF dolazi sledeći; prozor čeka kao dijalog (Neo DOS nastavlja kad se zatvori).
+Granice za sada: jedan dokument do 46 KiB teksta u prozoru, Word ili LibreOffice fajl do 12 MB; RTF dolazi sledeći; tekst ide pored slike samo kad ona stoji levo ili desno; prozor čeka kao dijalog (Neo DOS nastavlja kad se zatvori).
 
 ## Lekcija
 
-`UCI PERO` (EN `LEARN QUILL`) ima četiri koraka na vežbi `RAM:vezba.md`: naslov, dve stavke, jedna jaka reč, PDF. `UCI PERO PROVERI` gleda fajl i daje sledeći korak; poslednja kartica, *Ispod haube*, pokazuje isto iz Neo DOS-a. `UCI PERO PONOVO` kreće iz početka.
+`UCI PERO` (EN `LEARN QUILL`) ima pet koraka na vežbi `RAM:vezba.md`: naslov, dve stavke, jedna jaka reč, font i veličina (Pero napravi `.odt`), PDF. `UCI PERO PROVERI` gleda fajl i daje sledeći korak; poslednja kartica, *Ispod haube*, pokazuje isto iz Neo DOS-a. `UCI PERO PONOVO` kreće iz početka.
 
-Ugledano na: Markdown (Džon Gruber, 2004), Typora i Markdown uživo (2016), CygnusEd (Amiga, 1987), Apple Guide (1994).
+Ugledano na: Markdown (Džon Gruber, 2004), Word za Windows (Microsoft, 1991), Final Writer (Amiga, SoftWood, 1993), Wordworth (Amiga, Digita, 1991), Typora i Markdown uživo (2016), CygnusEd (Amiga, 1987), Apple Guide (1994).

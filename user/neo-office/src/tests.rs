@@ -5,7 +5,7 @@ use std::vec;
 
 const MD: &str = "# Pismo iz Nea\n\nDraga Dijana, ovo je **debelo**, ovo *kurziv* i `kod`.\nNovi red u istom pasusu.\n\n## Spisak\n\n- jabuke\n- kruške\n  - viljamovke\n1. prvo\n2. drugo\n\n> Citat iz knjige\n\nLink: [Neo](https://example.org/neo?a=1&b=2)\n\n| Ime | Grad |\n|---|---|\n| Vojin | Beograd |\n| Ана | Ниш |\n\n```\nDIR DH0:\n```\n\nĆirilica: Ђурђевдан, čćžšđ.\n";
 
-const EXPECT: &str = "# Pismo iz Nea\n\nDraga Dijana, ovo je **debelo**, ovo *kurziv* i `kod`.\nNovi red u istom pasusu.\n\n## Spisak\n\n- jabuke\n- kruške\n  - viljamovke\n\n1. prvo\n2. drugo\n\n> Citat iz knjige\n\nLink: [Neo](https://example.org/neo?a=1&b=2)\n\n| **Ime** | **Grad** |\n|---|---|\n| Vojin | Beograd |\n| Ана | Ниш |\n\n`DIR DH0:`\n\nĆirilica: Ђурђевдан, čćžšđ.\n";
+const EXPECT: &str = "# Pismo iz Nea\n\nDraga Dijana, ovo je **debelo**, ovo *kurziv* i `kod`. Novi red u istom pasusu.\n\n## Spisak\n\n- jabuke\n- kruške\n  - viljamovke\n\n1. prvo\n2. drugo\n\n> Citat iz knjige\n\nLink: [Neo](https://example.org/neo?a=1&b=2)\n\n| Ime | Grad |\n|---|---|\n| Vojin | Beograd |\n| Ана | Ниш |\n\n```\nDIR DH0:\n```\n\nĆirilica: Ђурђевдан, čćžšđ.\n";
 
 fn round(kind: Kind, md: &str) -> (String, usize) {
     let mut scratch = vec![0u8; 1 << 20];
@@ -21,10 +21,7 @@ fn round(kind: Kind, md: &str) -> (String, usize) {
 #[test]
 fn docx_round_trip() {
     let (md, _) = round(Kind::Docx, MD);
-    // The table's first row is written bold (a header), the second row
-    // stays plain: only the very first row is a header.
-    let want = EXPECT.replace("| Vojin | Beograd |", "| Vojin | Beograd |");
-    assert_eq!(md, want);
+    assert_eq!(md, EXPECT);
     // Twice is the same as once.
     let (again, _) = round(Kind::Docx, &md);
     assert_eq!(again, md);
@@ -33,8 +30,7 @@ fn docx_round_trip() {
 #[test]
 fn odt_round_trip() {
     let (md, _) = round(Kind::Odt, MD);
-    let want = EXPECT.replace("| Vojin | Beograd |", "| Vojin | Beograd |");
-    assert_eq!(md, want);
+    assert_eq!(md, EXPECT);
     let (again, _) = round(Kind::Odt, &md);
     assert_eq!(again, md);
 }
@@ -101,7 +97,7 @@ fn docx_from_word() {
     assert_eq!(lost, 1);
     assert_eq!(
         md,
-        "# Godišnji izveštaj\n\nPrihod je **porastao** za 5 & 6 % *(procena)*.\n\n## Koraci\n\n1. Prvi\n  - ispod\n2. Drugi\n\n- tačka\n\n### Moj naslov\n\nVidi [RTS](https://www.rts.rs/?a=1&b=2)`x=1`\n\n| A | B\\|C D |\n|---|---|\n|  | 2 |\n\nKraj\ndrugi red\n"
+        "# Godišnji izveštaj\n\n\n\nPrihod je **porastao** za 5 & 6 % *(procena)*.\n\n## Koraci\n\n1. Prvi\n  - ispod\n2. Drugi\n\n- tačka\n\n### Moj naslov\n\nVidi [RTS](https://www.rts.rs/?a=1&b=2)`x=1`\n\n| A | B\\|C D |\n|---|---|\n|  | 2 |\n\nKraj  \ndrugi red\n"
     );
 }
 
@@ -125,7 +121,7 @@ fn odt_from_libreoffice() {
     assert_eq!(lost, 2);
     assert_eq!(
         md,
-        "# Zapisnik\n\n## Pod naslov\n\nOvo je **važno *i***  dalje\ttab `DIR`.\n\n1. jedan\n  - pod\n2. dva\n\n> Citat\n> drugi\n\nLink [B92](https://www.b92.net/)\n\n| X | Y |\n|---|---|\n|  | 2 |\n"
+        "# Zapisnik\n\n## [Pod naslov]{size=20}\n\nOvo je **važno** *i*  dalje\ttab `DIR`.\n\n\n\n1. jedan\n  - pod\n2. dva\n\n> Citat  \n> drugi\n\nLink [B92](https://www.b92.net/)\n\n| X | Y |\n|---|---|\n|  | 2 |\n"
     );
 }
 
@@ -148,6 +144,48 @@ fn too_small_buffer() {
     assert_eq!(from_markdown(Kind::Docx, MD, &mut s, &mut o, 0, 0), Err(Error::Zip(neo_zip::Error::TooBig)));
 }
 
+/// Everything step 1600 adds, there and back.
+const RICH: &str = "---\npage: A5 landscape\nmargins: 2cm 1.5cm 2cm 3cm\nheader: Izveštaj |  | strogo\nfooter: | strana {page} od {pages} |\nfirst-page: clean\nstyle.h1: size=30 color=#2040a0\n---\n\n{.title}\nGodišnji izveštaj\n\n# Uvod\n\n{.justify line=1.5 before=6pt first=1cm}\nPrihod je [porastao]{font=\"Open Sans\" size=14 color=#c00000} za **5** i [~~pao~~]{.u} za H[2]{.sub}O, [*žuto*]{mark=#fff200} polje.\n\n{.center .newpage}\nNa sredini\n\n{tabs=5cm,14cm:r}\nPotpis\t[ime]{.u}\tdatum\n\n{.note}\nNapomena uz tekst.\n\n{.light cols=3cm,5cm,4cm}\n| Stavka | Opis | Cena |\n|---|:-:|--:|\n| Sto || 100 |\n| Stolica | drvena | 40 |\n| ^^ | plastična | 20 |\n\n{width=5cm}\n![Naš sto](slike/image1.png)\n\nKraj.\n";
+
+struct Two;
+impl common::Files for Two {
+    fn size(&self, _: &str) -> Option<(u32, u32)> {
+        Some((200, 100))
+    }
+    fn load(&self, _: &str, out: &mut [u8]) -> Option<usize> {
+        out[..4].copy_from_slice(b"\x89PNG");
+        Some(4)
+    }
+}
+
+fn round_rich(kind: Kind, md: &str) -> String {
+    let mut scratch = vec![0u8; 1 << 20];
+    let mut file = vec![0u8; 1 << 20];
+    let n = from_markdown_with(kind, md, &Two, &mut scratch, &mut file, 0, 0).unwrap();
+    let mut out = vec![0u8; 1 << 16];
+    let r = to_markdown_with(&file[..n], "slike", &mut scratch, &mut out).unwrap();
+    assert_eq!(r.lost, 0);
+    let mut name = [0u8; 64];
+    let mut bytes = [0u8; 16];
+    if md.contains("![") {
+        let (k, len) = picture_file(&file[..n], 0, &mut name, &mut bytes).unwrap().unwrap();
+        assert_eq!((&name[..k], &bytes[..len]), (&b"image1.png"[..], &b"\x89PNG"[..]));
+    }
+    String::from_utf8(out[..r.n].to_vec()).unwrap()
+}
+
+#[test]
+fn docx_keeps_the_dress() {
+    let md = round_rich(Kind::Docx, RICH);
+    assert_eq!(md, RICH);
+}
+
+#[test]
+fn odt_keeps_the_dress() {
+    let md = round_rich(Kind::Odt, RICH);
+    assert_eq!(md, RICH);
+}
+
 /// `cargo test -p neo-office -- --ignored dump`: writes the sample as DOCX
 /// and ODT into NEO_OFFICE_DUMP (a folder) to open in Word or LibreOffice,
 /// and reads back any .docx/.odt found there into .md beside it.
@@ -155,11 +193,26 @@ fn too_small_buffer() {
 #[ignore]
 fn dump() {
     let Ok(dir) = std::env::var("NEO_OFFICE_DUMP") else { return };
+    // Pictures come from the same folder: `slike/image1.png` is `image1.png`.
+    struct In(String);
+    impl common::Files for In {
+        fn size(&self, _: &str) -> Option<(u32, u32)> {
+            Some((400, 300))
+        }
+        fn load(&self, f: &str, out: &mut [u8]) -> Option<usize> {
+            let d = std::fs::read(std::format!("{}/{}", self.0, f.rsplit('/').next()?)).ok()?;
+            out.get_mut(..d.len())?.copy_from_slice(&d);
+            Some(d.len())
+        }
+    }
+    let files = In(dir.clone());
     for kind in [Kind::Docx, Kind::Odt] {
         let mut scratch = vec![0u8; 1 << 20];
         let mut file = vec![0u8; 1 << 20];
-        let n = from_markdown(kind, MD, &mut scratch, &mut file, 0x5B9E, 0x6000).unwrap();
-        std::fs::write(std::format!("{}/neo-sample.{}", dir, kind.ext()), &file[..n]).unwrap();
+        for (name, md) in [("neo-sample", MD), ("neo-sample-rich", RICH)] {
+            let n = from_markdown_with(kind, md, &files, &mut scratch, &mut file, 0x5B9E, 0x6000).unwrap();
+            std::fs::write(std::format!("{}/{}.{}", dir, name, kind.ext()), &file[..n]).unwrap();
+        }
     }
     for e in std::fs::read_dir(&dir).unwrap() {
         let p = e.unwrap().path();
@@ -174,5 +227,30 @@ fn dump() {
             Ok(r) => std::fs::write(std::format!("{}.md", name), &out[..r.n]).unwrap(),
             Err(e) => std::eprintln!("{}: {:?}", name, e),
         }
+    }
+}
+
+/// A line that ends in bold, with the next line in the same paragraph.
+#[test]
+fn bold_before_a_line_break() {
+    for k in [Kind::Odt, Kind::Docx] {
+        let r = round_rich(k, "**Your name**  \nStreet, town\n\n*One*  \n**two**  \nthree\n");
+        assert_eq!(r, "**Your name**  \nStreet, town\n\n*One*  \n**two**  \nthree\n", "{k:?}");
+    }
+}
+
+#[test]
+fn a_note_is_a_raised_number() {
+    for k in [Kind::Odt, Kind::Docx] {
+        let r = round_rich(k, "Tekst.[^1] Dalje.\n");
+        assert_eq!(r, "Tekst.[1]{.sup} Dalje.\n", "{k:?}");
+    }
+}
+
+#[test]
+fn boxes_come_back() {
+    for k in [Kind::Odt, Kind::Docx] {
+        let md = "- [ ] kupiti sir\n- [x] **umutiti** jaja\n- obično\n";
+        assert_eq!(round_rich(k, md), md, "{k:?}");
     }
 }

@@ -12,10 +12,14 @@
 //! Inspired by: WordPerfect's Reveal Codes (1980s), Final Writer (Amiga,
 //! 1993), Dreamweaver's design view (1997), Typora (2016).
 
-use crate::quillwin::{Doc, ACCENT, BAR, H, INK, LH, MUTED, SELECT, TB, W};
+use crate::quillpaper::{Place, Set};
+use crate::quillwin::{h, w, Doc, ACCENT, BAR, INK, LH, MUTED, SELECT, TB};
 use crate::tr;
+use crate::Shell;
 use neo_gfx::{Canvas, Pen};
 use neo_page::edit::Text;
+use neo_page::rich::Attrs;
+use neo_page::sheet;
 use neo_page::{Block, Caret, Kind, Letter, Look, Mark, What};
 use neo_rt::lang::Txt;
 use neo_rt::println;
@@ -24,11 +28,17 @@ use neo_rt::println;
 pub const SB: i32 = 24;
 /// The part of the window the sheet is seen in.
 const TOP: i32 = TB + SB;
-const SEEN: i32 = H - LH - 6 - TOP;
+fn seen() -> i32 {
+    h() - LH - 6 - TOP
+}
 /// The sheet and the text on it.
-const SHEET: (i32, i32) = (28, W - 56);
+fn sheet_at() -> (i32, i32) {
+    (28, w() - 56)
+}
 const X0: i32 = 52;
-const WIDE: i32 = W - 104;
+fn wide() -> i32 {
+    w() - 104
+}
 /// White above the first row and below the last.
 const MARGIN: i32 = 22;
 
@@ -42,11 +52,64 @@ const LINE: u32 = 0xB8B4AA;
 pub enum Ask {
     Link,
     Picture,
+    /// The words under a picture.
+    Words,
+}
+
+/// What Quill's window knows besides the text: the shell for files and
+/// the document's folder, for its pictures.
+#[derive(Clone, Copy)]
+pub struct Env<'a> {
+    pub shell: &'a Shell,
+    pub folder: &'a str,
+}
+
+/// Font, size, colour and the rest, for the marked words or the next
+/// letter (step 1602).
+#[derive(Clone, Copy, Default)]
+pub struct Dress {
+    pub font: Option<Txt>,
+    pub size: Option<u16>,
+    pub color: Option<u32>,
+    pub mark: Option<u32>,
+    pub under: Option<bool>,
+    pub raise: Option<i8>,
+}
+
+impl Dress {
+    fn attrs(&self) -> Attrs<'_> {
+        Attrs {
+            font: self.font.as_ref().map(|f| f.as_str()),
+            size: self.size,
+            color: self.color,
+            mark: self.mark,
+            under: self.under,
+            raise: self.raise,
+            ..Attrs::default()
+        }
+    }
+    fn over(self, top: Dress) -> Dress {
+        Dress {
+            font: top.font.or(self.font),
+            size: top.size.or(self.size),
+            color: top.color.or(self.color),
+            mark: top.mark.or(self.mark),
+            under: top.under.or(self.under),
+            raise: top.raise.or(self.raise),
+        }
+    }
 }
 
 pub struct Page {
     /// Shown as printed; false: the marks.
     pub on: bool,
+    /// On sheets of paper with real fonts (step 1601), else the draft.
+    pub sheets: bool,
+    /// The fonts are there.
+    pub fonts: bool,
+    pub place: Place,
+    /// Font, size and colour for the next letter.
+    pub wait: Option<Dress>,
     pub kind: Kind,
     /// How many pixels of the sheet are above the window's top.
     top: i32,
@@ -68,6 +131,9 @@ const MARKS: [Mark; 4] = [Mark::Bold, Mark::Italic, Mark::Code, Mark::Strike];
 fn width(l: &Letter) -> i32 {
     if l.ch == neo_page::OBJECT {
         48
+    } else if l.ch == '\t' {
+        // The tab stops are the page view's; here a step.
+        32
     } else {
         l.look.size.max(16) as i32 / 2
     }
@@ -79,10 +145,13 @@ fn view<'a>(doc: &'a Doc) -> &'a str {
 
 /// Runs an edit of the library on Quill's document.
 fn edit<R>(doc: &mut Doc, kind: Kind, f: impl FnOnce(&mut Text) -> R) -> R {
+    // A form closed with nothing new in it is no change (FNV-1a).
+    let sum = |b: &[u8]| b.iter().fold(0xCBF2_9CE4_8422_2325u64, |h, c| (h ^ *c as u64).wrapping_mul(0x100_0000_01B3));
+    let was = sum(&doc.b[..doc.n]);
     let mut t = Text { b: &mut *doc.b, n: doc.n, at: doc.at.min(doc.n), kind };
     let r = f(&mut t);
     (doc.n, doc.at) = (t.n, t.at);
-    doc.changed = true;
+    doc.changed |= sum(&doc.b[..doc.n]) != was;
     r
 }
 
@@ -119,7 +188,10 @@ fn style_at(k: usize) -> (i32, i32) {
     (x, 0)
 }
 
-pub fn style_hit(x: i32) -> Option<&'static [u8]> {
+pub fn style_hit(x: i32, paged: bool) -> Option<&'static [u8]> {
+    if paged {
+        return crate::quillstrip::hit(x).map(|k| crate::quillstrip::ALL[k].keys);
+    }
     (0..STYLES.len())
         .find(|&k| {
             let (bx, bw) = style_at(k);
@@ -129,9 +201,13 @@ pub fn style_hit(x: i32) -> Option<&'static [u8]> {
 }
 
 impl Page {
-    pub fn new(kind: Kind, on: bool) -> Page {
+    pub fn new(kind: Kind, on: bool, sheets: bool, fonts: bool) -> Page {
         Page {
             on,
+            sheets,
+            fonts,
+            place: Place::new(),
+            wait: None,
             kind,
             top: 0,
             follow: true,
@@ -145,12 +221,21 @@ impl Page {
     }
 
     fn caret(&self, doc: &Doc) -> Caret {
-        neo_page::caret(view(doc), self.kind, WIDE, &width, doc.at)
+        neo_page::caret(view(doc), self.kind, wide(), &width, doc.at)
     }
 
-    /// F5: the other view; the cursor keeps its place.
+    /// The page view with real fonts is on the screen.
+    pub fn paged(&self) -> bool {
+        self.on && self.sheets && self.fonts
+    }
+
+    /// F5: the next view (page, draft, marks); the cursor keeps its place.
     pub fn switch(&mut self) {
-        self.on = !self.on;
+        (self.on, self.sheets) = match (self.on, self.sheets && self.fonts) {
+            (true, true) => (true, false),
+            (true, false) => (false, false),
+            _ => (true, self.fonts),
+        };
         self.moved();
     }
 
@@ -158,20 +243,33 @@ impl Page {
     pub fn moved(&mut self) {
         self.want = None;
         self.pending = 0;
+        self.wait = None;
         self.follow = true;
     }
 
     /// The place under a click.
-    pub fn hit(&self, doc: &Doc, x: i32, y: i32) -> usize {
-        neo_page::hit(view(doc), self.kind, WIDE, &width, x - X0, y - TOP - MARGIN + self.top)
+    pub fn hit(&self, doc: &Doc, e: Env, x: i32, y: i32) -> usize {
+        if self.paged() {
+            let s = Set::new(view(doc), self.kind, e.shell, e.folder);
+            let (x, y) = self.place.there(&s.paper, x, y);
+            return s.hit(x, y);
+        }
+        neo_page::hit(view(doc), self.kind, wide(), &width, x - X0, y - TOP - MARGIN + self.top)
     }
 
     /// A click on a box of a to-do list ticks it. True when it was one.
-    pub fn tick(&self, doc: &mut Doc, at: usize, x: i32) -> bool {
+    pub fn tick(&self, doc: &mut Doc, e: Env, at: usize, x: i32) -> bool {
         let b = neo_page::block_at(view(doc), self.kind, at);
         let What::Item { depth, tick, .. } = b.what else { return false };
-        let left = X0 + 24 + 24 * depth as i32;
-        if tick == 0 || !(left - 22..left - 2).contains(&x) || b.inner.0 < 4 {
+        let on = if self.paged() {
+            let s = Set::new(view(doc), self.kind, e.shell, e.folder);
+            let far = s.caret(b.inner.0).0.x - self.place.there(&s.paper, x, 0).0;
+            (40..420).contains(&far)
+        } else {
+            let left = X0 + 24 + 24 * depth as i32;
+            (left - 22..left - 2).contains(&x)
+        };
+        if tick == 0 || !on || b.inner.0 < 4 {
             return false;
         }
         doc.b[b.inner.0 - 3] = if tick == 1 { b'x' } else { b' ' };
@@ -182,25 +280,29 @@ impl Page {
     /// The wheel: `rows` up (positive) or down.
     pub fn wheel(&mut self, rows: i32) {
         self.top -= rows * 20;
+        self.place.wheel(rows);
         self.follow = false;
     }
 
-    /// The arrows, Home and End (`A` to `F`, `H`), and Page Up and Down
+    /// The arrows, Home and End (`A` to `F`, `h()`), and Page Up and Down
     /// (`5`, `6`).
-    pub fn arrow(&mut self, doc: &mut Doc, key: u8, ctrl: bool) {
+    pub fn arrow(&mut self, doc: &mut Doc, e: Env, key: u8, ctrl: bool) {
+        if self.paged() && !matches!(key, b'C' | b'D') {
+            return self.arrow_page(doc, e, key);
+        }
         let (t, k) = (view(doc), self.kind);
         let c = self.caret(doc);
         let x = self.want.unwrap_or(c.x);
         let step = |at: usize, on: bool| if on { neo_page::right(t, k, at) } else { neo_page::left(t, k, at) };
         let at = match key {
-            b'A' | b'B' => neo_page::up_down(t, k, WIDE, &width, doc.at, x, key == b'A'),
+            b'A' | b'B' => neo_page::up_down(t, k, wide(), &width, doc.at, x, key == b'A'),
             b'5' | b'6' => {
-                let far = if key == b'5' { 40 - SEEN } else { SEEN - 40 };
+                let far = if key == b'5' { 40 - seen() } else { seen() - 40 };
                 self.top += far;
-                neo_page::hit(t, k, WIDE, &width, x, c.y + far)
+                neo_page::hit(t, k, wide(), &width, x, c.y + far)
             }
-            b'H' => neo_page::hit(t, k, WIDE, &width, -4000, c.y + 1),
-            b'F' => neo_page::hit(t, k, WIDE, &width, 4000, c.y + 1),
+            b'H' => neo_page::hit(t, k, wide(), &width, -4000, c.y + 1),
+            b'F' => neo_page::hit(t, k, wide(), &width, 4000, c.y + 1),
             _ => {
                 let on = key == b'C';
                 let mut at = step(doc.at, on);
@@ -225,6 +327,25 @@ impl Page {
         }
     }
 
+    fn arrow_page(&mut self, doc: &mut Doc, e: Env, key: u8) {
+        let s = Set::new(view(doc), self.kind, e.shell, e.folder);
+        let lay = |f: &mut dyn FnMut(&sheet::Line)| s.lay(f);
+        let c = s.caret(doc.at).0;
+        let x = self.want.unwrap_or(c.x);
+        let far = self.place.seen_twips();
+        let at = match key {
+            b'A' | b'B' => sheet::up_down(&lay, doc.at, x, key == b'A'),
+            b'5' => s.hit(x, c.y - far),
+            b'6' => s.hit(x, c.y + far),
+            _ => sheet::home_end(&lay, doc.at, key == b'F'),
+        };
+        doc.at = at;
+        self.moved();
+        if !matches!(key, b'H' | b'F') {
+            self.want = Some(x);
+        }
+    }
+
     /// Types a letter, with the styles that wait for it.
     pub fn letter(&mut self, doc: &mut Doc, s: &[u8]) {
         let mut on = [Mark::Other; 4];
@@ -235,7 +356,16 @@ impl Page {
                 n += 1;
             }
         }
-        edit(doc, self.kind, |t| t.letter(s, &on[..n]));
+        let wait = self.wait;
+        edit(doc, self.kind, |t| {
+            t.letter(s, &on[..n]);
+            if let Some(d) = wait {
+                let at = t.at;
+                if let Some((_, e)) = t.restyle(at.saturating_sub(s.len()), at, &d.attrs(), false) {
+                    t.at = e;
+                }
+            }
+        });
         self.moved();
     }
 
@@ -295,7 +425,7 @@ impl Page {
     /// The first and last place of the text, for *Select all*.
     pub fn all(&self, doc: &Doc) -> (usize, usize) {
         let (t, k) = (view(doc), self.kind);
-        (neo_page::hit(t, k, WIDE, &width, -4000, -4000), neo_page::hit(t, k, WIDE, &width, 4000, 1 << 28))
+        (neo_page::hit(t, k, wide(), &width, -4000, -4000), neo_page::hit(t, k, wide(), &width, 4000, 1 << 28))
     }
 
     /// Bold, italics, code or strike: on the marked letters, on the word
@@ -315,6 +445,71 @@ impl Page {
                 self.pending ^= 1 << i;
             }
         }
+    }
+
+    /// Font, size, colour and so on: on the marked words, else on the
+    /// next letter typed. The new ends of the marked part.
+    pub fn dress(
+        &mut self,
+        doc: &mut Doc,
+        d: Dress,
+        clear: bool,
+        sel: Option<(usize, usize)>,
+    ) -> Option<(usize, usize)> {
+        let Some((s, e)) = sel else {
+            self.wait = if clear { None } else { Some(self.wait.unwrap_or_default().over(d)) };
+            return None;
+        };
+        let r = edit(doc, self.kind, |t| t.restyle(s, e, &d.attrs(), clear));
+        if let Some((_, e)) = r {
+            doc.at = e;
+        }
+        self.moved();
+        r
+    }
+
+    /// Changes the attributes of the paragraphs marked, or of this one.
+    pub fn block_attrs(&mut self, doc: &mut Doc, sel: Option<(usize, usize)>, f: &dyn Fn(&mut Attrs)) -> bool {
+        let (s, e) = sel.unwrap_or((doc.at, doc.at));
+        let r = edit(doc, self.kind, |t| t.set_attrs(s, e, f));
+        self.moved();
+        r
+    }
+
+    /// Anything else of the library's edits.
+    pub fn change<R>(&mut self, doc: &mut Doc, f: impl FnOnce(&mut Text) -> R) -> R {
+        let r = edit(doc, self.kind, f);
+        self.moved();
+        r
+    }
+
+    /// The letter's font, size and look at the cursor, with what waits.
+    pub fn face_at(&self, doc: &Doc, s: &Set) -> (Txt, u16, Look) {
+        let t = view(doc);
+        let b = neo_page::block_at(t, self.kind, doc.at);
+        let look = neo_page::look_at(t, self.kind, doc.at);
+        let own = neo_page::attrs(t, self.kind, &b);
+        let a = s.sheet.get(neo_page::style_of(t, self.kind, &b)).over(&own);
+        let normal = s.sheet.get(neo_page::rich::Style::Normal);
+        let mut font = Txt::new();
+        let named = look.font_name(t);
+        font.push(if named.is_empty() { a.font.or(normal.font).unwrap_or("") } else { named });
+        let mut half = if look.half > 0 { look.half } else { a.size.or(normal.size).unwrap_or(24) };
+        let mut look = look;
+        if let Some(w) = self.wait {
+            font = w.font.unwrap_or(font);
+            half = w.size.unwrap_or(half);
+            look.under = w.under.unwrap_or(look.under);
+            look.raise = w.raise.unwrap_or(look.raise);
+            look.color = w.color.map_or(look.color, |c| c | neo_page::COLOR);
+            look.mark = w.mark.map_or(look.mark, |c| c | neo_page::COLOR);
+        }
+        (font, half, look)
+    }
+
+    /// What of `MARKS` is on at the cursor or waits for the next letter.
+    pub fn lit(&self, look: &Look, i: usize) -> bool {
+        look.has(MARKS[i]) != (self.pending >> i & 1 != 0)
     }
 
     /// A style button: what `ESC O a` to `ESC O o` do. True when the text
@@ -353,7 +548,14 @@ impl Page {
     /// picture's file.
     pub fn ask(&mut self, doc: &Doc, what: Ask) {
         self.ask = Some(what);
-        let now = if what == Ask::Link { neo_page::address(view(doc), self.kind, doc.at) } else { None };
+        let now = match what {
+            Ask::Link => neo_page::address(view(doc), self.kind, doc.at),
+            Ask::Words => {
+                let b = self.block(doc);
+                (b.what == What::Picture).then(|| neo_page::picture(view(doc), self.kind, &b).1)
+            }
+            Ask::Picture => None,
+        };
         let now = now.unwrap_or("").as_bytes();
         self.field_n = now.len().min(self.field.len());
         self.field[..self.field_n].copy_from_slice(&now[..self.field_n]);
@@ -411,14 +613,28 @@ impl Page {
                 edit(doc, self.kind, |t| t.picture(text, words));
             }
             Ask::Picture => {}
+            Ask::Words => {
+                let b = self.block(doc);
+                if b.what == What::Picture && self.kind == Kind::Md {
+                    // `![words](file)`: the words are written again.
+                    let (_, old) = neo_page::picture(view(doc), self.kind, &b);
+                    let n = old.len();
+                    let at = b.outer.0 + 2;
+                    edit(doc, self.kind, |t| t.replace(at, at + n, text.as_bytes()));
+                    doc.at = b.outer.0;
+                }
+            }
         }
         self.moved();
     }
 
     /// The strip under the buttons; what is on at the cursor is lit.
-    pub fn draw_strip(&self, c: &Canvas, doc: &Doc) {
-        c.rect(0, TB, W, SB, BAR);
-        c.rect(0, TOP - 1, W, 1, 0xC8C4BA);
+    pub fn draw_strip(&self, c: &Canvas, doc: &Doc, e: Env) {
+        if self.paged() {
+            return crate::quillstrip::draw(self, c, doc, &Set::new(view(doc), self.kind, e.shell, e.folder));
+        }
+        c.rect(0, TB, w(), SB, BAR);
+        c.rect(0, TOP - 1, w(), 1, 0xC8C4BA);
         let what = self.block(doc).what;
         let look = neo_page::look_at(view(doc), self.kind, doc.at);
         let has = |i: usize| look.has(MARKS[i]) != (self.pending >> i & 1 != 0);
@@ -462,41 +678,48 @@ impl Page {
     /// F6 and the arrows on the strip; the keys to type when one is
     /// pressed.
     pub fn strip_key(&mut self, on: bool) {
-        let n = STYLES.len();
+        let n = if self.paged() { crate::quillstrip::ALL.len() } else { STYLES.len() };
         if let Some(k) = self.strip {
             self.strip = Some(if on { (k + 1) % n } else { (k + n - 1) % n });
         }
     }
 
     pub fn strip_press(&self) -> &'static [u8] {
-        self.strip.map_or(b"", |k| STYLES[k].2)
+        let paged = self.paged();
+        self.strip.map_or(b"", |k| if paged { crate::quillstrip::ALL[k].keys } else { STYLES[k].2 })
     }
 
     /// The sheet with the text. `folder` is the document's, for pictures.
-    pub fn draw(&mut self, c: &Canvas, doc: &Doc, sel: Option<(usize, usize)>, shell: &crate::Shell, folder: &str) {
+    pub fn draw(&mut self, c: &Canvas, doc: &Doc, sel: Option<(usize, usize)>, e: Env) {
+        if self.paged() {
+            let s = Set::new(view(doc), self.kind, e.shell, e.folder);
+            let follow = self.follow;
+            return self.place.draw(c, &s, doc, sel, follow);
+        }
+        let (shell, folder) = (e.shell, e.folder);
         let (text, kind) = (view(doc), self.kind);
-        let (cur, tall) = neo_page::caret_and_height(text, kind, WIDE, &width, doc.at);
+        let (cur, tall) = neo_page::caret_and_height(text, kind, wide(), &width, doc.at);
         if self.follow {
             // The cursor's row stays on the screen, a row from its edge.
             if cur.y + MARGIN - 8 < self.top {
                 self.top = cur.y + MARGIN - 8;
             }
-            if cur.y + cur.h + MARGIN + 8 > self.top + SEEN {
-                self.top = cur.y + cur.h + MARGIN + 8 - SEEN;
+            if cur.y + cur.h + MARGIN + 8 > self.top + seen() {
+                self.top = cur.y + cur.h + MARGIN + 8 - seen();
             }
         }
-        self.top = self.top.clamp(0, (tall + 2 * MARGIN - SEEN).max(0));
-        c.set_clip((0, TOP, W, SEEN));
-        c.rect(0, TOP, W, SEEN, DESK);
-        let bottom = (TOP + tall + 2 * MARGIN - self.top).max(TOP + SEEN);
-        c.rect(SHEET.0 + SHEET.1, TOP, 3, bottom - TOP, 0xB4B0A6);
-        c.rect(SHEET.0, TOP, SHEET.1, bottom - TOP, PAPER);
-        c.frame(SHEET.0, TOP - 1 - self.top, SHEET.1, bottom - TOP + self.top + 2, LINE);
+        self.top = self.top.clamp(0, (tall + 2 * MARGIN - seen()).max(0));
+        c.set_clip((0, TOP, w(), seen()));
+        c.rect(0, TOP, w(), seen(), DESK);
+        let bottom = (TOP + tall + 2 * MARGIN - self.top).max(TOP + seen());
+        c.rect(sheet_at().0 + sheet_at().1, TOP, 3, bottom - TOP, 0xB4B0A6);
+        c.rect(sheet_at().0, TOP, sheet_at().1, bottom - TOP, PAPER);
+        c.frame(sheet_at().0, TOP - 1 - self.top, sheet_at().1, bottom - TOP + self.top + 2, LINE);
         let y0 = TOP + MARGIN - self.top;
-        neo_page::lay(text, kind, WIDE, &width, &mut |r| {
+        neo_page::lay(text, kind, wide(), &width, &mut |r| {
             let y = r.y + y0;
             let (ax, ay, aw, ah) = r.around;
-            if ay + y0 + ah < TOP - 8 || ay + y0 > TOP + SEEN + 8 {
+            if ay + y0 + ah < TOP - 8 || ay + y0 > TOP + seen() + 8 {
                 return;
             }
             let x = r.x + X0;
@@ -520,7 +743,7 @@ impl Page {
                 What::Quote => c.rect(X0 + 4, y - 1, 3, r.h + 2, LINE),
                 What::Code => {
                     let (up, down) = (if r.first { 6 } else { 0 }, if r.last { 6 } else { 0 });
-                    c.rect(X0, y - up, WIDE, r.h + up + down, GREY);
+                    c.rect(X0, y - up, wide(), r.h + up + down, GREY);
                 }
                 What::Cell { head, .. } if r.first => {
                     c.rect(ax + X0, ay + y0, aw + 1, ah + 1, if head { GREY } else { PAPER });
@@ -559,6 +782,9 @@ impl Page {
     fn one(&self, c: &Canvas, x: i32, y: i32, h: i32, l: &Letter, what: What) {
         let Look { bold, italic, link, strike, note, .. } = l.look;
         let size = l.look.size.max(16) as i32;
+        if l.ch == '\t' {
+            return;
+        }
         if l.ch == neo_page::OBJECT {
             // A picture inside a line of text.
             c.rect(x + 2, y + 2, 44, h - 4, GREY);
@@ -644,11 +870,12 @@ impl Page {
     /// The box over the status line.
     pub fn draw_ask(&self, c: &Canvas) {
         let Some(what) = self.ask else { return };
-        let y = H - LH - 6;
-        c.rect(0, y, W, LH + 6, 0xFFF4C8);
+        let y = h() - LH - 6;
+        c.rect(0, y, w(), LH + 6, 0xFFF4C8);
         let head = match what {
             Ask::Link => tr("Adresa linka: ", "Link address: "),
             Ask::Picture => tr("Fajl slike: ", "Picture file: "),
+            Ask::Words => tr("Potpis slike: ", "Words under it: "),
         };
         let x = c.text(8, y + 3, head.as_str(), 1, INK);
         // The end of a long address is what is being typed.
@@ -658,7 +885,7 @@ impl Page {
         let x = c.text(x, y + 3, &t[from..], 1, INK);
         c.rect(x, y + 3, 2, LH, ACCENT);
         let hint = tr("Enter stavlja · Esc odustaje", "Enter puts in · Esc cancels");
-        c.text(W - 40 - hint.as_str().chars().count() as i32 * 8, y + 3, hint.as_str(), 1, MUTED);
+        c.text(w() - 40 - hint.as_str().chars().count() as i32 * 8, y + 3, hint.as_str(), 1, MUTED);
     }
 }
 
@@ -676,7 +903,7 @@ pub fn describe(file: &str, text: &str, kind: Kind) {
         _ => {}
     });
     let mut rows = 0;
-    let tall = neo_page::lay(text, kind, WIDE, &width, &mut |_| rows += 1);
+    let tall = neo_page::lay(text, kind, wide(), &width, &mut |_| rows += 1);
     println!("{} {}", tr("Kao odštampano:", "As printed:"), file);
     println!(
         "  {} {}, {} {}, {} {}, {} {}, {} {}",

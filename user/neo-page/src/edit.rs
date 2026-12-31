@@ -37,23 +37,23 @@ impl Stack {
 }
 
 /// A piece of new text, 512 bytes at most.
-struct Bit {
+pub(crate) struct Bit {
     b: [u8; 512],
     n: usize,
 }
 
 impl Bit {
-    fn new() -> Bit {
+    pub(crate) fn new() -> Bit {
         Bit { b: [0; 512], n: 0 }
     }
-    fn s(&mut self, s: &[u8]) -> &mut Bit {
+    pub(crate) fn s(&mut self, s: &[u8]) -> &mut Bit {
         if self.n + s.len() <= self.b.len() {
             self.b[self.n..self.n + s.len()].copy_from_slice(s);
             self.n += s.len();
         }
         self
     }
-    fn done(&self) -> &[u8] {
+    pub(crate) fn done(&self) -> &[u8] {
         &self.b[..self.n]
     }
 }
@@ -140,16 +140,20 @@ impl Text<'_> {
                 // The end tag has the start tag's name: </b> for <b>.
                 let name = self.b[a + 1..self.n].iter().take_while(|c| c.is_ascii_alphanumeric()).count();
                 out.s(b"</").s(&self.b[a + 1..a + 1 + name]).s(b">");
-            } else if m == Mark::Link {
-                // `](address)`
+            } else if matches!(m, Mark::Link | Mark::Span) {
+                // `](address)` or `]{size=14}`
                 let mut end = (0, 0);
+                let mut inside = 0;
                 let b = block_at(self.text(), self.kind, a);
-                tokens(self.text(), self.kind, &b, &mut |t| {
-                    if let Token::Close(Mark::Link, c, n) = t {
-                        if end == (0, 0) && c > a {
+                tokens(self.text(), self.kind, &b, &mut |t| match t {
+                    Token::Open(k, c, _) if k == m && c > a => inside += 1,
+                    Token::Close(k, c, n) if k == m && c > a && end == (0, 0) => {
+                        if inside == 0 {
                             end = (c, n);
                         }
+                        inside -= 1;
                     }
+                    _ => {}
                 });
                 out.s(&self.b[end.0..end.0 + end.1]);
             } else {
@@ -192,7 +196,7 @@ impl Text<'_> {
         if b.what.is_object() {
             // Beside a picture or a box: a new paragraph.
             let after = self.at > b.outer.0;
-            self.at = if after { b.outer.1 } else { b.outer.0 };
+            self.at = if after { b.outer.1 } else { self.begin(&b) };
             let (one, two): (&[u8], &[u8]) = match (self.kind, after) {
                 (Kind::Md, true) => (b"\n\n", b""),
                 (Kind::Md, false) => (b"", b"\n\n"),
@@ -288,7 +292,7 @@ impl Text<'_> {
             What::Empty => return self.insert(b"\n"),
             w if w.is_object() => {
                 let after = self.at > b.outer.0;
-                self.at = if after { b.outer.1 } else { b.outer.0 };
+                self.at = if after { b.outer.1 } else { self.begin(&b) };
                 if html {
                     let ok = self.insert(if after { b"\n<p></p>" } else { b"<p></p>\n" });
                     self.at -= if after { 4 } else { 5 };
@@ -339,9 +343,21 @@ impl Text<'_> {
             self.opens(&s, None, &mut bit);
             return self.insert(bit.done());
         }
+        // The new paragraph looks as this one, but does not begin a page.
+        let mut same = Bit::new();
+        let mut a = crate::attrs(self.text(), self.kind, &b);
+        a.page = false;
+        let next = matches!(b.what, What::Head(_)) || a.style == Some(crate::rich::Style::Title);
+        if !a.is_empty() && !(next && end) {
+            same.s(b"{");
+            a.write(&mut |s| {
+                same.s(s.as_bytes());
+            });
+            same.s(b"}\n");
+        }
         match b.what {
             What::Item { depth, number, tick } => {
-                bit.s(b"\n");
+                bit.s(b"\n").s(same.done());
                 for _ in 0..depth {
                     bit.s(b"  ");
                 }
@@ -356,10 +372,10 @@ impl Text<'_> {
                 }
             }
             What::Quote => {
-                bit.s(b"\n>\n> ");
+                bit.s(if same.n > 0 { b"\n\n" } else { b"\n>\n" }).s(same.done()).s(b"> ");
             }
             _ => {
-                bit.s(b"\n\n");
+                bit.s(b"\n\n").s(same.done());
                 if end && b.what != What::Empty {
                     // What stands right below needs its own empty line.
                     inside = 1;
@@ -395,7 +411,7 @@ impl Text<'_> {
     }
 
     /// After a new empty paragraph at `at`: an empty line must follow it.
-    fn room(&mut self, at: usize) {
+    pub(crate) fn room(&mut self, at: usize) {
         let r = &self.b[at..self.n];
         if !r.is_empty() && r != b"\n" && !r.starts_with(b"\n\n") {
             let more: &[u8] = if r.starts_with(b"\n") { b"\n" } else { b"\n\n" };
@@ -475,7 +491,7 @@ impl Text<'_> {
             // paragraph goes away.
             let to = last_place(self, &a);
             if b.inner.0 >= b.inner.1 && b.what == What::Para {
-                self.replace(b.outer.0, b.outer.1, b"");
+                self.replace(self.begin(&b), b.outer.1, b"");
             }
             return self.go(to);
         }
@@ -499,8 +515,9 @@ impl Text<'_> {
     }
 
     fn remove_object(&mut self, b: &Block) -> bool {
-        let ok = self.replace(b.outer.0, b.outer.1, b"");
-        self.at = snap(self.text(), self.kind, b.outer.0);
+        let from = self.begin(b);
+        let ok = self.replace(from, b.outer.1, b"");
+        self.at = snap(self.text(), self.kind, from);
         ok
     }
 
@@ -524,7 +541,7 @@ impl Text<'_> {
 
     /// Takes out what is marked from `s` to `e`: letters, and the ends of
     /// the blocks between; marks stay in pairs.
-    pub fn delete_range(&mut self, s: usize, mut e: usize) -> bool {
+    pub fn delete_range(&mut self, mut s: usize, mut e: usize) -> bool {
         let first = block_at(self.text(), self.kind, s);
         let last = block_at(self.text(), self.kind, e);
         // From the end, so the places before stay true: `here` is where the
@@ -556,6 +573,13 @@ impl Text<'_> {
             if let Some((x, y)) = run {
                 e = e - (y - x);
                 self.replace(x, y, b"");
+                let from = self.begin(&b);
+                if b.what.is_object() && from < b.outer.0 {
+                    // A picture's width goes with it.
+                    self.replace(from, b.outer.0, b"");
+                    let k = b.outer.0 - from;
+                    (s, e, here) = (s.min(from.max(s.saturating_sub(k))), e - k, from);
+                }
                 continue;
             }
             match up {
@@ -862,9 +886,19 @@ impl Text<'_> {
         let mut bit = Bit::new();
         let listed = |w: What| matches!(w, What::Item { .. });
         // An item among items needs empty lines to be something else.
-        let start = b.outer.0;
+        let start = self.begin(&b);
         let above = start >= 2 && self.b[start - 1] == b'\n' && self.b[start - 2] != b'\n';
         if above && !(listed(what) && listed(b.what)) {
+            if start < b.outer.0 {
+                // Over its attributes, not between.
+                self.replace(start, start, b"\n");
+                let mut b = b;
+                for p in [&mut b.outer.0, &mut b.outer.1, &mut b.inner.0, &mut b.inner.1] {
+                    *p += 1;
+                }
+                self.at = b.inner.0 + off;
+                return self.set_block(what);
+            }
             bit.s(b"\n");
         }
         match what {
@@ -1204,7 +1238,7 @@ impl Text<'_> {
             return end + 1;
         }
         if used {
-            let at = b.outer.0;
+            let at = self.begin(&b);
             self.replace(at, b.outer.1, md);
             self.room(at + md.len());
             return at;

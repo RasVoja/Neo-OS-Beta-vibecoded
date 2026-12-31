@@ -4326,9 +4326,6 @@ const MENU_ORDER: [usize; 13] = [EFFECTS_ITEM, 0, 1, 2, 3, 4, 5, 6, 7, 8, RESTAR
 fn menu_row(i: usize) -> usize {
     MENU_ORDER.iter().position(|&k| k == i).unwrap_or(i)
 }
-fn row_item(r: usize) -> usize {
-    MENU_ORDER[r]
-}
 fn menu_at() -> Rect {
     (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), menu_w(), ITEM_H * MENU_ITEMS.len() as i32 + 8)
 }
@@ -4356,8 +4353,12 @@ static MENU_OPEN: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBoo
 /// The menu item at a point, if the point is on one.
 fn menu_item((px, py): (i32, i32)) -> Option<usize> {
     let (x, y, w, _) = menu_at();
-    let i = (py - y - 4).div_euclid(ITEM_H);
-    ((x..x + w).contains(&px) && py >= y + 4 && (i as usize) < MENU_ITEMS.len()).then_some(row_item(i as usize))
+    // Beside the menu there is no row: the row is looked up only inside it
+    // (a click above the menu used to end the desk, found in round 100).
+    if !(x..x + w).contains(&px) || py < y + 4 {
+        return None;
+    }
+    MENU_ORDER.get(((py - y - 4) / ITEM_H) as usize).copied()
 }
 
 /// Rounded menus (step 696, the rest): the Neo menu, the menu bar's
@@ -4373,9 +4374,10 @@ fn menu_item((px, py): (i32, i32)) -> Option<usize> {
 static EVENTS_ON: AtomicBool = AtomicBool::new(true);
 static BLANK_EVENT: AtomicBool = AtomicBool::new(false);
 static MENU_ROUND: AtomicBool = AtomicBool::new(true);
-/// Step 1433: Quill opens documents with the marks (Prefs › Language and
-/// keyboard, `MENU SET QUILLVIEW OFF`), not as printed.
-static QUILL_MARKS: AtomicBool = AtomicBool::new(false);
+/// Steps 1433 and 1601: how Quill opens documents (Prefs › Language and
+/// keyboard, `MENU SET QUILLVIEW`): 0 the page, 1 the draft, 2 the marks;
+/// four bits up its style set, four more the ruler's unit.
+static QUILL: AtomicU64 = AtomicU64::new(0);
 /// Step 617: the button set of Neo Kit programs (Prefs › Look shows it).
 static BUTTON_SET: AtomicU64 = AtomicU64::new(0);
 struct Rounded<'a> {
@@ -4760,6 +4762,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
         ("Pisanje i brojevi", "Writing and numbers"),
         &[
             MAct::Dos("quill open DH0:Documents/Beleska.md", ("Pero (piši)", "Quill (write)")),
+            MAct::Dos("quill new template dopis", ("Pero: dopis iz šablona", "Quill: official letter from a template")),
             MAct::Dos("quill", ("Pero (tekst, Markdown, izvoz)", "Quill (text, Markdown, export)")),
             MAct::Dos("sheet", ("Tablica (CSV sa formulama)", "Sheet (CSV with formulas)")),
             MAct::Dos("calendar", ("Kalendar i praznici", "Calendar and holidays")),
@@ -5729,9 +5732,34 @@ const HUB_CTLS: [&[Ctl]; 9] = [
         // Step 1433.
         Ctl::Choice(
             ("Pero prikazuje", "Quill shows"),
-            &[("Kao odštampano", "As printed"), ("Oznake", "The marks")],
+            &[("Stranicu", "The page"), ("Nacrt", "The draft"), ("Oznake", "The marks")],
             34,
-            &["menu set quillview on", "menu set quillview off"],
+            &["menu set quillview page", "menu set quillview draft", "menu set quillview off"],
+        ),
+        // Steps 1604 and 1605.
+        Ctl::Drop(
+            ("Pero: stilovi", "Quill: styles"),
+            &[
+                ("Klasično", "Classic"),
+                ("Knjiga", "Book"),
+                ("Savremeno", "Modern"),
+                ("Pisaća mašina", "Typewriter"),
+                ("Srbija", "Serbia"),
+            ],
+            44,
+            &[
+                "quill style default 1",
+                "quill style default 2",
+                "quill style default 3",
+                "quill style default 4",
+                "quill style default 5",
+            ],
+        ),
+        Ctl::Choice(
+            ("Pero: lenjir", "Quill: ruler"),
+            &[("cm", "cm"), ("inč", "inch")],
+            45,
+            &["setenv save quillunit cm", "setenv save quillunit inch"],
         ),
     ],
     &[
@@ -5936,7 +5964,8 @@ fn prefs_now(id: u8) -> Option<u64> {
             _ => 2,
         }),
         35 => Some(BUTTON_SET.load(Ordering::Relaxed)),
-        34 => Some(QUILL_MARKS.load(Ordering::Relaxed) as u64),
+        34 => Some(QUILL.load(Ordering::Relaxed) & 15),
+        44 | 45 => Some(QUILL.load(Ordering::Relaxed) >> ((id - 43) * 4) & 15),
         26 => b(&EVENTS_ON),
         // Steps 1466 to 1474: the sound font, the clicks, the moments' volume.
         27 => Some(sound::font_on()),
@@ -5957,6 +5986,7 @@ fn menu_setting(key: u64, v: u64) {
     match key {
         19 => EASIER.store(v, Ordering::Relaxed),
         20 => ARENA22.store(v, Ordering::Relaxed),
+        21 => QUILL.store(v, Ordering::Relaxed),
         1 => MENU_FLAT.store(v != 0, Ordering::Relaxed),
         2 => MENU_EXPERT.store(v != 0, Ordering::Relaxed),
         3 => MENU_NAMES.store(v != 0, Ordering::Relaxed),
@@ -5988,7 +6018,6 @@ fn menu_setting(key: u64, v: u64) {
         // Step 1477: the paths chosen for the desk's own drawing.
         18 => neo_fast::unpack(v),
         17 => BUTTON_SET.store(v.min(3), Ordering::Relaxed),
-        16 => QUILL_MARKS.store(v == 0, Ordering::Relaxed),
         // Round 74 (step 770): Neo DOS says whether event scripts are on
         // (bit 0) and whether DH0:s/on-blank waits for the saver (bit 1).
         15 => {
@@ -9840,6 +9869,9 @@ impl Dijana {
             neo_rt::TIP_PROGRAM_STOPPED => {
                 ("Program je pao, ali sve ostalo radi.", "A program crashed; the rest is fine.")
             }
+            neo_rt::TIP_DESK_BACK => {
+                ("Radna površina je bila stala. Vratila sam je.", "The desk had stopped. I brought it back.")
+            }
             neo_rt::TIP_PROGRAM_FAILED => ("Taj program je završio sa greškom.", "That program ended with an error."),
             _ => return None,
         })
@@ -11967,6 +11999,12 @@ fn neo_main() -> i64 {
                         6 => savers::CONCERT.store(m.a1 == 1, Ordering::Relaxed),
                         // Owner, 2026-12-27: Neo DOS starts put away, in the
                         // Neo menu (the boot menu's `neo.dos=menu`).
+                        // HANGS TEST (round 101): the desk ends, or stops
+                        // drawing, on purpose, to see it come back.
+                        97 => panic!("HANGS TEST: the desk ended on purpose"),
+                        98 => loop {
+                            core::hint::spin_loop();
+                        },
                         11 => {
                             if let Some(i) = desk.neodos() {
                                 if let Some(w) = desk.windows[i].as_mut() {
@@ -12235,7 +12273,11 @@ fn neo_main() -> i64 {
                             let _ = neo_rt::try_send(was, neo_rt::EVENT_WHEEL, left as u64, neo_rt::WHEEL_IN_LINES);
                             wheel = None;
                         }
-                        if effects::motion() {
+                        if m.a1 & 2 != 0 {
+                            // Ctrl held (step 1601): the program's zoom, step
+                            // by step.
+                            let _ = neo_rt::try_send(port, neo_rt::EVENT_WHEEL, m.a0, m.a1 << 8);
+                        } else if effects::motion() {
                             let left = wheel.map_or(0, |w| w.1) + m.a0 as i64 * effects::WHEEL_LINES;
                             wheel = (left != 0).then_some((port, left));
                         } else {

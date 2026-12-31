@@ -4413,6 +4413,49 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 100 of 31 December 2026: Quill as a small Word (1600 to 1611)
+
+![Quill on the page](img/quill/quill-page-en.png)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1600 | fonts, colours and pictures stay when you save; a plain note stays a plain note, a formatted one goes into an `.odt` beside it, a `.docx` stays a `.docx` | attributes in Markdown (`{.center}`, `[words]{size=16}`), the same text both ways through `neo-office` 0.2; `QUILL SAVE … AS ODT\|DOCX\|MD\|TEMPLATE` |
+| 1601 | white paper on a grey desk, header and page number, zoom with Ctrl and the wheel | F5 goes Page, Draft, Marks; `QUILL OPEN … PAGE`, `MENU SET QUILLVIEW` |
+| 1602 | twelve fonts and your own from `DH0:Fonts/`, sizes, bold, italics, underline, colour, marker, raised and lowered | outlines drawn in whole numbers, a glyph store of 2 MB; `QUILL FONTS`, `QUILL FONT` |
+| 1603 | alignment, spacing, indents, even edges with words divided by Serbian rules, both scripts | `{.justify line=1.5 before=6pt first=1cm}` |
+| 1604 | a ruler with indents, margins and tab stops to pull | cm or inches, Prefs |
+| 1605 | eight styles, five sets that change the whole document | `QUILL STYLE … H1 size=20`, `SET BOOK`, `DEFAULT` |
+| 1606 | tables from a grid, merged cells, columns pulled by the mouse | `QUILL TABLE … 3x4`; merged cells also in DOCX, ODT and HTML |
+| 1607 | PNG, JPEG and QOI pictures on the page, pulled by a corner, beside the text, with a caption | `<name>.files/` beside the document while you change it |
+| 1608 | paper, margins, header and footer in one form | `QUILL PAGE … A4 LANDSCAPE MARGINS 2.5 HEADER "a \| b \| c"` |
+| 1609 | a print preview, a PDF with its own fonts, a LaserJet file | `QUILL PRINT … PAGES 1-3 600 TO x.pcl` |
+| 1610 | page, words and zoom at the bottom, a count of everything | `QUILL COUNT` |
+| 1611 | seven templates in Serbian and English, and your own | `QUILL TEMPLATES`, `QUILL NEW TEMPLATE cv` |
+
+- **Found and fixed in the desk, since 4 December:** with the Neo menu open, a click above it, or once more on *Neo*, ended the whole desk ("index out of bounds"), which looks like a freeze. A boot block clicks both places now.
+- Checked: PDFs opened with their fonts and searchable words, DOCX and ODT opened in LibreOffice and read back, the PCL job decoded to a picture; 35 host tests of `neo-page`, 15 of `neo-office`; four boot blocks.
+- Neo Zen: Arena 22, the terminal and one sample are packed on BOOT:, the licence text of the fonts is there once instead of seven times: 4580 of 4608 KiB.
+- Not yet: sending the job to the printer by itself, real footnotes in Word files, a picture dragged from Cabinet, real bold and italic faces, documents over 46 KiB of text.
+- Rapier physics is planned for later at the owner's word: 1636 (1.1) and 1637 (1.2).
+- Not tried on a real PC yet.
+- About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
+
+## Round 101 of 31 December 2026: anti freeze (step 1638)
+
+The owner: *"Start coding 187, because the anti freeze matters to me"*.
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1638 | when the desk ends or stands still, it comes back by itself; Quill and the other programs keep their windows and texts | `HANGS` says why, with the file and the line; `HANGS TEST [STUCK]` shows it; the keeper gives up after four times in a minute |
+
+- How: a keeper thread in the kernel (`fortress/src/display.rs`) starts the display service again, closes the old port so that nobody waits for it for ever, and tells every window's event port (`EVENT_DESK`); `neo-gfx` opens the window again with the same shared pixels; Neo DOS (byte 0 on its console) sends the look and the settings anew. A program that loops without calling the kernel can now be ended by BREAK too (at the timer).
+- Checked in QEMU: the desk ended by a panic and by a loop, with Neo DOS and Quill open; a boot block does both.
+- `scripts/monkey.py` clicks and types at random on the desk in QEMU: three runs of 150 seconds with three looks, no crash.
+- Fixed: the boot test expected the plan's old share (4.2 %); it reads it from the source now.
+- Fixed: `COPY` refused files over 4 MiB, so a long song or a big photo could not go to a USB stick; now up to 16 MiB in one go. Larger ones come with copying in parts.
+- Not yet: windows come back in their usual place, not where you dragged them; the desk's own windows start anew. A freeze of the kernel itself still needs Reset.
+- Not tried on a real PC yet. About 60 h.
+
 ## Round 99 of 31 December 2026: Arena 22 from the cockpit (1630 to 1633)
 
 | Step | End user | Power user |

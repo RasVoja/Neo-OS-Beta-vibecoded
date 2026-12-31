@@ -9,6 +9,18 @@ Test S-184 na Threadripper računaru: "još uvek postoji zamrzavanje sistema pos
 | Ceo računar, i miš | Crvena kutija gore na ekranu: "FREEZE: a kernel lock is never let go" | Procesor koji nekoliko sekundi čeka bravu kernela (prava čekanja traju mikrosekunde) | Gde čeka i gde je brava uzeta: fajl i red u kernelu (`Waits at:` i `Taken at:`), vreme od starta, procesor |
 | Radni sto prestane da crta, miš se možda još pomera | Crvena kutija: "FREEZE: the desk has not drawn for 10 seconds" | Tajmer kernela: sto kuca jednom u sekundi, deset sekundi bez kucanja | Da li je sto čekao ili bio zauzet, tri najzauzetija zadatka u tim sekundama sa udelom procesora, slobodna memorija, vreme od starta |
 
+## Radna površina se sama vraća (korak 1638)
+
+| Šta se desi | Šta Neo uradi | Šta ti vidiš |
+| --- | --- | --- |
+| Radna površina padne (greška u njoj) | Čuvar je pokreće ponovo za manje od sekunde | Ekran trepne, prozori su opet tu, a Dijana i Neo DOS kažu da se to desilo |
+| Radna površina stoji (petlja, čekanje) | Posle 10 sekundi zapisuje šta je radila, gasi je i pokreće ponovo | Crvena kutija, pa opet radna površina |
+| Pada opet i opet (četiri puta u minutu) | Odustaje, da ekran ne bi treptao; Neo DOS radi dalje | Crvena kutija kaže da je Shift+Alt+Alt novi start |
+
+Ostaje: svaki program koji radi, njegov prozor i tekst u njemu, ono što si kucao u Neo DOS-u, izgled, jezik, ikone i zvuci. **Ne ostaje:** mesto na koje si prevukao prozor (otvara se kao nov), prozori same radne površine (Kalkulator broji od nule, Podešavanja se zatvore) i do 10 sekundi dok čuvar ne bude siguran. Ako stane samo jezgro (prvi red gornje tabele), ovo ne pomaže: tu ostaje Reset.
+
+Probaj: `ZASTOJ PROBA` (radna površina padne) i `ZASTOJ PROBA STOJI` (stane, pa se vrati za oko 10 sekundi). Za napredne: `ZASTOJ` posle toga pokazuje razlog sa fajlom i redom, `BOOTLOG hangs` ga čuva u dnevniku.
+
 ## Šta da radiš kad se zamrzne
 
 1. **Slikaj crvenu kutiju** (telefon je dovoljan) i pošalji je uz test listu. Dva reda `Waits at:` i `Taken at:` vode pravo do reda koji treba popraviti.
@@ -20,6 +32,7 @@ Test S-184 na Threadripper računaru: "još uvek postoji zamrzavanje sistema pos
 | Naredba | Šta radi |
 | --- | --- |
 | `ZASTOJ` (EN `HANGS`) | Poslednji zapis čuvara, ili "od starta nije bilo zastoja" |
+| `ZASTOJ PROBA`, `ZASTOJ PROBA STOJI` (EN `HANGS TEST`, `HANGS TEST STUCK`) | Radna površina padne ili stane namerno, da vidiš kako se vraća |
 | `BOOTLOG hangs` | Isti redovi u dnevniku pokretanja (slučaj radnog stola) |
 
 ## Kako radi

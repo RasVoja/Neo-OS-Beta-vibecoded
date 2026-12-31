@@ -1,6 +1,10 @@
 # Pero kao mali Word (koraci 1600 do 1613)
 
-*English: [QUILL-WORD.md](QUILL-WORD.md). Stanje: **vlasnik usvojio 31. decembra 2026** (opcija A za snimanje), upisano u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Ništa od ovoga još nije kodirano.*
+*English: [QUILL-WORD.md](QUILL-WORD.md). Stanje: **vlasnik usvojio 31. decembra 2026** (opcija A za čuvanje). **Koraci 1600 do 1611 su kodirani** (runda 100, probano u virtuelnoj mašini, REAL-PC-TEST 4fz); 1612 i 1613 čekaju 1.1.*
+
+![Pero na stranici](img/quill/quill-strana-sr.png)
+
+**Šta je ispalo drugačije od plana:** fontovi su slobodni fontovi koji su već u sistemu (PT Serif, PT Sans, Noto, Open Sans, Roboto, IBM Plex, Inter, Carlito, Caladea i dva za kod) umesto DejaVu i Liberation, jer su svi već na disku; jako i kurziv se prave od običnih slova; beleška sa formatiranjem ide u ODT pored nje, bez pitanja; `PERO STAMPAJ` pravi PDF ili LaserJet fajl, a sam štampač čeka korake za štampu; fusnote idu u Word kao tekst na kraju sa podignutim brojem; slika se stavlja dugmetom, još ne prevlačenjem iz Fioke.
 
 Vlasnik, posle testa S-184 (31. decembar 2026): *„Quill je u nivou Notepada, da li će dobiti napredniji prikaz? Ipak je planiran kao mini Word dok ne stigne Libre.“*
 

@@ -13,7 +13,7 @@ pub struct Txt {
 }
 
 impl Txt {
-    pub fn new() -> Self {
+    pub const fn new() -> Self {
         Txt { buf: [0; 240], len: 0 }
     }
     pub fn push(&mut self, s: &str) {

@@ -181,12 +181,20 @@ version = "0.1.0"
 name = "neo-office"
 version = "0.1.0"
 dependencies = [
+ "neo-page",
  "neo-zip",
 ]
 
 [[package]]
 name = "neo-page"
 version = "0.1.0"
+
+[[package]]
+name = "neo-png"
+version = "0.1.0"
+dependencies = [
+ "neo-zip",
+]
 
 [[package]]
 name = "neo-print"
@@ -255,6 +263,7 @@ dependencies = [
  "neo-net",
  "neo-office",
  "neo-page",
+ "neo-png",
  "neo-print",
  "neo-rt",
  "neo-sound",

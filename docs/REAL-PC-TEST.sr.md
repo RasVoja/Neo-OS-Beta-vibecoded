@@ -605,6 +605,43 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fz. Pero kao mali Word (31. decembar 2026, runda 100)
+
+Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otvori Neo meni, pa klikni na radnu površinu iznad njega; otvori ga opet i klikni još jednom na *Neo* | meni se zatvori, radna površina radi dalje (**ranije je ovde cela stala**); je li to zamrzavanje koje si viđao? |
+| 2 | Programi › Pero, napiši dve rečenice, obeleži reč, izaberi font, veličinu, boju, marker, B, I, U | bela strana sa pravim slovima; reč se menja, oznaka ostaje |
+| 3 | Dugme za sredinu, pa stil *Naslov*; na dnu liste stilova skup *Srbija*, pa *Klasično* | pasus se pomeri; ceo dokument se promeni odjednom |
+| 4 | Napiši dugačak pasus, poravnaj obe ivice, vuci trouglove na lenjiru, klikni lenjir, pritisni Tab | ravne ivice, reči podeljene po srpskim pravilima; uvlaka i tabulator prate |
+| 5 | Dugme za tabelu, 3 puta 3, kucaj uz Tab, vuci crtu između kolona, spoji dva polja | tabela je kakvu si napravio |
+| 6 | Dugme za sliku, neka tvoja fotografija (`.jpg`), vuci ugao, stavi je desno | tekst ide pored nje; je li dovoljno brzo? |
+| 7 | Dupli klik na vrh strane: zaglavlje `Škola \| \| {page}`, položeno, margine 2 | zaglavlje na svakoj strani, strana okrenuta |
+| 8 | Ctrl i točkić; pa prozor preko celog ekrana (dupli klik na naslov prozora) | veće i manje kod pokazivača; oko strane se vidi siva podloga |
+| 9 | Esc na belešci `.md` koja ima fontove | *Sačuvano kao … .odt*, a beleška je kakva je bila |
+| 10 | Dugme **+**: *Dopis*, pa *Biografija*; jedan sačuvaj kao svoj šablon | pisma spremna za popunjavanje; tvoj je sledeći put na dnu liste |
+| 11 | Izvoz › PDF, otvori PDF u Windows-u | ista strana, srpska slova, reč može da se traži |
+| 12 | Izvoz › Word; otvori ga u Word-u ili LibreOffice-u, promeni tamo, vrati i otvori u Peru | fontovi, boje, tabela i slika su tu u oba smera; slika svega što se pomerilo |
+| 13 | Otvori neki svoj stari Word dokument sa slikama (kopiju) | otvara se kao u Word-u, ili skoro; javi šta fali |
+| 14 | Izvoz › Štampa: pogledaj pregled, napravi `.pcl` fajl | strane kao na ekranu; ako imaš LaserJet, kopiraj fajl na njega i javi šta je izašlo |
+| 15 | Podešavanja › Jezik i tastatura: *Pero prikazuje*, *Pero: stilovi*, *Pero: lenjir* | sledeći dokument se tako otvara |
+| 16 | `PERO BROJI`, `PERO FONTOVI`, F1 i F2 u prozoru, `UCI PERO` | brojevi, fontovi, pomoć, lekcija u pet koraka |
+
+Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
+
+## 4ga. Anti freeze: radna površina se sama vraća (31. decembar 2026, runda 101)
+
+Oko 5 minuta. Do sada probano samo u virtuelnoj mašini.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Neo DOS-u `ZASTOJ PROBA` | ekran trepne, radna površina se vrati istog izgleda, Neo DOS kaže da je pokrenuta ponovo |
+| 2 | `ZASTOJ PROBA STOJI`, pa odmah otvori belešku: `PERO OTVORI RAM:proba.md` (napravi je pre toga sa `PERO NOVO RAM:proba.md`) | sve stoji oko 10 sekundi, crvena kutija, pa se radna površina vrati, a Pero je otvoreno i možeš da kucaš dalje |
+| 3 | `ZASTOJ` | razlog, vreme i koji je to put od starta |
+| 4 | Radi normalno pola sata: meniji, Pero, Arena 22 | ako radna površina nekad stane, sama se vrati za oko 10 sekundi; otkucaj `ZASTOJ` i pošalji sliku |
+| 5 | Ako se ekran zamrzne i **ne** vrati se za 30 sekundi | zapiši šta si radio, da li se miš pomerao i da li je bila crvena kutija |
+
 ## 4fy. Arena 22 iz kokpita (31. decembar 2026, runda 99)
 
 Oko 12 minuta. Do sada probano samo u virtuelnoj mašini.
