@@ -674,7 +674,7 @@ pub fn backup_status(shell: &Shell) {
 // ---------------------------------------------------------------- KEYS
 
 pub fn keys_here() {
-    const KEYS: [(&str, &str, &str); 14] = [
+    const KEYS: [(&str, &str, &str); 15] = [
         ("Win", "Neo meni", "the Neo menu"),
         ("Win+Space", "jedna pretraga", "one search"),
         ("Win+U, Win+R", "poništi, ponovi", "undo, redo"),
@@ -682,6 +682,7 @@ pub fn keys_here() {
         ("Win+L", "sledeći izgled", "the next look"),
         ("Win+Shift+L", "zaključaj", "lock"),
         ("Win+Shift+P / R", "slika / snimak ekrana", "screen picture / recording"),
+        ("Win+Shift+C", "kamera (Snaps)", "the camera (Snaps)"),
         ("Win+E", "efekti", "effects"),
         ("Win+D", "beleška u Hvataču snova", "a note for DreamCatcher"),
         ("Alt+Shift", "raspored tastature", "keyboard layout"),

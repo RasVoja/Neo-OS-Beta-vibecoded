@@ -62,7 +62,7 @@ pub struct Entry {
 }
 
 /// Most bytes in one file written to the disk.
-pub const MAX_FILE: usize = 4 * 1024 * 1024;
+pub const MAX_FILE: usize = 16 * 1024 * 1024 - 4096;
 /// Longest file name (the ustar name field).
 pub const MAX_NAME: usize = 100;
 

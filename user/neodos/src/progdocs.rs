@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 30] = [
+pub const PAGES: [Page; 31] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -330,6 +330,27 @@ pub const PAGES: [Page; 30] = [
         keys_help: (
             "1 2 3, Razmak, Tab, strelice, Enter, , . + -, N B D X, I T M K L G, V, Q W, U, O S E, miš; F1 pomoć, F2 priručnik; PRODUKCIJA NEW, SET, EXPORT, IMPORT; UCI PRODUKCIJA.",
             "1 2 3, Space, Tab, arrows, Enter, , . + -, N B D X, I T M K L G, V, Q W, U, O S E, the mouse; F1 help, F2 manual; PRODUCTION NEW, SET, EXPORT, IMPORT; LEARN PRODUCTION.",
+        ),
+    },
+    Page {
+        keys: &["snaps", "snimke", "snimci"],
+        name: ("Snaps", "Snaps"),
+        what: (
+            "USB kamera: fotografija, kratak film, stop-motion, ubrzani snimak i list sveske ispravljen u JPEG.",
+            "The USB camera: a photo, a short film, stop motion, time-lapse and a notebook sheet made straight as a JPEG.",
+        ),
+        based: (
+            "Neo kod, neo-snaps.library; ugledano na Photo Booth (Apple, 2005) i Cheese (GNOME, 2007).",
+            "Neo's own code, neo-snaps.library; modelled on Photo Booth (Apple, 2005) and Cheese (GNOME, 2007).",
+        ),
+        first: [
+            ("SNIMKE (Win+Shift+C) otvara prozor; dozvoli kameru sa D.", "SNAPS (Win+Shift+C) opens the window; allow the camera with Y."),
+            ("1 do 5 biraju šta radiš, Razmak je okidač.", "1 to 5 choose what you do, Space is the shutter."),
+            ("Sve je u DH0:Documents/Snaps/ i ne ide nigde drugde.", "All is in DH0:Documents/Snaps/ and goes nowhere else."),
+        ],
+        keys_help: (
+            "1-5, Razmak, T M O Q, G U P S N R A, E, W F Tab Enter, strelice, V X C, miš; F1 pomoć, F2 priručnik; SNIMKE SLIKAJ, FILM, UBRZANO, LIST, SPISAK; UCI SNAPS.",
+            "1-5, Space, T M O Q, G U P S N R A, E, W F Tab Enter, arrows, V X C, the mouse; F1 help, F2 manual; SNAPS TAKE, FILM, LAPSE, SCAN, LIST; LEARN SNAPS.",
         ),
     },
     Page {

@@ -54,6 +54,13 @@ const CATCH: Chapter = Chapter {
         (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI CATCHER.", "LEARN CATCHER.")]),
     ],
 };
+const SNAPS: Chapter = Chapter {
+    title: ("Lekcija: moj prvi crtani", "Lesson: my first cartoon"),
+    sections: &[
+        (("Koraci", "Steps"), &crate::snapwin::LESSON),
+        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI SNAPS.", "LEARN SNAPS.")]),
+    ],
+};
 const FILM: Chapter = Chapter {
     title: ("Lekcija: prvi film za tri minuta", "Lesson: a first film in three minutes"),
     sections: &[
@@ -137,7 +144,7 @@ pub struct Lesson {
 use Check::{New, Quill, See, There};
 
 /// The lessons, in the order of the list.
-pub static LESSONS: [Lesson; 9] = [
+pub static LESSONS: [Lesson; 10] = [
     Lesson {
         key: ("PRVI", "FIRST"),
         chapter: &FIRST,
@@ -188,6 +195,20 @@ pub static LESSONS: [Lesson; 9] = [
         checks: &[See, See, New("DH0:Music/", ".wav"), New("DH0:Music/", ".wav"), See],
     },
     Lesson {
+        key: ("SNAPS", "SNAPS"),
+        chapter: &SNAPS,
+        line: ("Snaps: moj prvi crtani", "Snaps: my first cartoon"),
+        cmd: "snaps",
+        checks: &[
+            See,
+            New("DH0:Documents/Snaps/", ".jpg"),
+            See,
+            See,
+            New("DH0:Documents/Snaps/", ".avi"),
+            New("DH0:Documents/Snaps/", ".jpg"),
+        ],
+    },
+    Lesson {
         key: ("SOBA", "ROOM"),
         chapter: &ROOM,
         line: ("Soba 2.5D: predmeti, sveska, nazad na sto", "The 2.5D Room: objects, a notebook, back to the desk"),
@@ -211,6 +232,8 @@ pub fn find(word: &str) -> Option<usize> {
         ("gramofon", "SOUNDBOX"),
         ("catch", "CATCHER"),
         ("uhvati", "CATCHER"),
+        ("snimke", "SNAPS"),
+        ("snimci", "SNAPS"),
         ("tour", "FIRST"),
     ];
     let w = other.iter().find(|(a, _)| word.eq_ignore_ascii_case(a)).map_or(word, |(_, b)| b);

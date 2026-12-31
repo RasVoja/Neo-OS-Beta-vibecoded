@@ -4150,6 +4150,8 @@ static LANG_CLICKED: AtomicBool = AtomicBool::new(false);
 fn temp_box_at() -> Rect {
     (desk_w() - 324, desk_h() - 32, 42, 24)
 }
+/// A camera runs now (step 741), from the kernel's answer to the beat.
+static CAMERA_ON: AtomicBool = AtomicBool::new(false);
 static TEMP_CLICKED: AtomicBool = AtomicBool::new(false);
 static CLOCK_CLICKED: AtomicBool = AtomicBool::new(false);
 /// Seconds to add to the clock chip's UTC for the Bar's time (Neo DOS's
@@ -4823,6 +4825,12 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
         ("Slike i znanje", "Pictures and knowledge"),
         &[
             // Step 739: JPEG photos (neo-jpeg.library, jpeg.datatype).
+            // Steps 740 and 742: Snaps, the camera's program.
+            MAct::Dos("snaps", ("Snaps · kamera (Win+Shift+C)", "Snaps · camera (Win+Shift+C)")),
+            MAct::Dos("snaps film", ("Kamera › Film", "Camera › Film")),
+            MAct::Dos("snaps stopmotion", ("Kamera › Stop-motion", "Camera › Stop motion")),
+            MAct::Dos("snaps lapse", ("Kamera › Ubrzano", "Camera › Time-lapse")),
+            MAct::Dos("snaps notebook", ("Kamera › Sveska", "Camera › Notebook")),
             MAct::Dos("jpeg test", ("Fotografije › Proba JPEG-a", "Photos › JPEG test")),
             // Steps 1092, 1093: NeoFilm's own window.
             MAct::Dos("film", ("NeoFilm (montaža)", "NeoFilm (cutting)")),
@@ -5449,9 +5457,9 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 20] = [
-    "Catcher", "NeoMusic", "Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci", "Icons", "Ikone", "Lessons",
-    "Lekcije", "Room", "Soba", "Colour", "Boja", "Tuning", "Merenje", "Hands", "Ruke",
+const SELF_HELP: [&str; 21] = [
+    "Snaps", "Catcher", "NeoMusic", "Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci", "Icons", "Ikone",
+    "Lessons", "Lekcije", "Room", "Soba", "Colour", "Boja", "Tuning", "Merenje", "Hands", "Ruke",
 ];
 
 /// Where a dragged window `ww` wide may go: its title bar stays on the
@@ -6147,6 +6155,8 @@ fn hub_of(name: &str) -> Option<u64> {
     };
     if has("gramof") || has("soundbox") || has("talas") || has("ritam") || has("produkc") || has("catcher") {
         Some(1)
+    } else if has("snaps") {
+        Some(5)
     } else if has("neofilm") {
         Some(4)
     } else if has("quill") || has("pero") {
@@ -7372,6 +7382,11 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     }
     let hm = [two(h), two(m)];
     let digits = [hm[0][0], hm[0][1], b':', hm[1][0], hm[1][1]];
+    // The camera looks (step 741): a red dot with a light middle.
+    if CAMERA_ON.load(Ordering::Relaxed) {
+        s.disc(desk_w() - 8, desk_h() - 20, 5, 0x00C0_3028);
+        s.disc(desk_w() - 8, desk_h() - 20, 2, 0x00FF_FFFF);
+    }
     s.text(desk_w() - 56, desk_h() - 28, core::str::from_utf8(&digits).unwrap_or(""), 1, pal().ink);
     let (x, y, w, bh) = look_box_at();
     soft_box(s, (x, y, w, bh), pal().page, pal().line, BAR_R);
@@ -12334,6 +12349,12 @@ fn neo_main() -> i64 {
                     dog.say("Napiši belešku i Enter.", "Type the note and press Enter.");
                     add(union(dog_at(), bubble_at()));
                 }
+                // Win+Shift+C (step 740): Snaps, the camera.
+                neo_rt::DESK_KEY if m.a0 == b'c' as u64 => {
+                    if let Some(r) = run_dos(&mut desk, &["snaps"]) {
+                        add(r);
+                    }
+                }
                 // Win+Shift+P and Win+Shift+R: where the picture or take went.
                 neo_rt::DESK_KEY if m.a0 == 0x1B => {
                     let (to, what) = (m.a1 & 3, m.a1 >> 2 & 3);
@@ -14343,8 +14364,19 @@ fn neo_main() -> i64 {
         // The freeze finder's beat (S-184), once a second: the kernel
         // writes down a desk that stops drawing for ten seconds.
         if desk.turns % 50 == 7 {
-            let mut beat = *b"beat\0";
-            let _ = neo_rt::hardware(FOCUS, neo_rt::HW_HANGS, &mut beat);
+            let mut beat = *b"beat\0   ";
+            let n = neo_rt::hardware(FOCUS, neo_rt::HW_HANGS, &mut beat).unwrap_or(0).min(beat.len());
+            // Its answer: whether a camera looks (step 741).
+            let on = beat[..n].starts_with(b"camera");
+            if CAMERA_ON.swap(on, Ordering::Relaxed) != on {
+                add(bar_area_at());
+                // Said once a start; the dot is there each time.
+                static SAID: AtomicBool = AtomicBool::new(false);
+                if on && !SAID.swap(true, Ordering::Relaxed) {
+                    dog.say("Kamera je uključena.", "The camera is on.");
+                    add(union(dog_at(), bubble_at()));
+                }
+            }
         }
         // The sticks and disks on the desk (S-184), every two seconds.
         if desk.turns % 100 == 3 && poll_volumes() {

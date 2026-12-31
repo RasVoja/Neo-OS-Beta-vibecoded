@@ -185,6 +185,8 @@ mod session;
 mod sheet;
 mod side;
 mod simpler;
+mod snaps;
+mod snapwin;
 mod soundcards;
 mod soundedit;
 mod soundfont;
@@ -2472,6 +2474,9 @@ const COMMANDS: &[&str] = &[
     "ambient",
     "radio",
     "production",
+    "snaps",
+    "snimke",
+    "snimci",
     "catch",
     "catcher",
     "uhvati",
@@ -7499,6 +7504,10 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("production") || is("produkcija") {
         // PRODUCTION [<file>|NEW|DEMO|SET|EXPORT|IMPORT] (steps 885, 886, 888).
         production::command(shell, arg);
+    } else if is("snaps") || is("snimke") || is("snimci") {
+        // SNAPS [PHOTO|FILM|STOPMOTION|LAPSE|NOTEBOOK|TAKE|SCAN|LIST]
+        // (steps 740 and 742).
+        snaps::command(shell, arg);
     } else if is("catch") || is("catcher") || is("uhvati") {
         // CATCH [LIST|FROM|TEST|TO|QUALITY|GAIN|WAIT] (step 889).
         catcher::command(shell, arg);
@@ -9623,6 +9632,14 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
         }
         return;
     }
+    if ["snaps", "snimke", "snimci"].iter().any(|w| prog.eq_ignore_ascii_case(w)) {
+        if learn {
+            snapwin::learn();
+        } else {
+            snapwin::manual();
+        }
+        return;
+    }
     if ["catch", "catcher", "uhvati"].iter().any(|w| prog.eq_ignore_ascii_case(w)) {
         if learn {
             catcher::learn();
@@ -9655,8 +9672,8 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
         println!(
             "{}",
                 tr(
-                    "PRIRUCNIK <program>: poglavlje. Imaju ga: PERO, SOBA, FILM, SOUNDBOX, PRODUKCIJA, CATCHER, ZVUCNIFONT.",
-                    "MANUAL <program>: the chapter. Have one: QUILL, ROOM, FILM, SOUNDBOX, PRODUCTION, CATCHER, SOUNDFONT.",
+                    "PRIRUCNIK <program>: poglavlje. Imaju ga: PERO, SOBA, FILM, SOUNDBOX, PRODUKCIJA, CATCHER, SNAPS, ZVUCNIFONT.",
+                    "MANUAL <program>: the chapter. Have one: QUILL, ROOM, FILM, SOUNDBOX, PRODUCTION, CATCHER, SNAPS, SOUNDFONT.",
                 )
         );
         return;

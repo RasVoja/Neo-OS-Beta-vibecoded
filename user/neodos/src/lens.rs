@@ -19,7 +19,6 @@ pub struct Mode {
 /// The newest picture: what it is and how many bytes of the room it took.
 #[derive(Clone, Copy)]
 pub struct Shot {
-    pub seq: u32,
     pub w: usize,
     pub h: usize,
     pub mjpeg: bool,
@@ -97,8 +96,8 @@ pub fn take(room: &mut [u8]) -> Result<Option<Shot>, ()> {
     let mut w = said.split_whitespace();
     let shot = (|| {
         Some(Shot {
-            seq: w.next()?.parse().ok()?,
-            w: w.next()?.parse().ok()?,
+            // The first word is the picture's number.
+            w: w.nth(1)?.parse().ok()?,
             h: w.next()?.parse().ok()?,
             mjpeg: w.next()? == "mjpeg",
             len: w.next()?.parse().ok()?,
