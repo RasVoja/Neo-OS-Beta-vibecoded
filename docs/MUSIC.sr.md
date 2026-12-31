@@ -193,6 +193,29 @@ Vlasnik (27. decembar 2026): *"Gde je selektor fajlova? Sada pušta WAV; kada se
 
 Još ne: FLAC i Ogg, CD uređaj, liste pesama preko više fascikli. Inspirisano: Winamp (1997), AmigaAMP (1999), ASL birač (1990), hi-fi linije 1980-ih (i Gorenjeva hi-fi linija).
 
+## M13: tvoja muzika sa svih strana, i rupe u lokalnom puštanju (predloženo 31. decembra 2026, koraci 1530 do 1551)
+
+Vlasnik (31. decembar 2026) je pitao kako Hi Fi Sound Box može bolje da radi sa izvorima na mreži koje ljudi već koriste, i da se zatvori svaka rupa u lokalnom puštanju. Cela tabela od 22 koraka, procene i pravne napomene su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (*Tvoja muzika sa svih strana*). Ukratko:
+
+| Rupa ili izvor | Danas u main-u | Korak | Verzija | Oko |
+| --- | --- | --- | --- | --- |
+| Kvalitet zvuka | WAV i MP3 pomešani u 16 bita mono, 24 kHz | 1530 pun stereo na frekvenciji fajla | 1.0 | 1,5 č-m |
+| FLAC, Ogg, Opus | još ne | 1531 | 1.0 | 2 č-m |
+| AAC, ALAC, AIFF, WavPack, DSD | još ne (patente za AAC proveriti) | 1532 | 1.1 | 1 č-m |
+| Oznake i omoti | ID3 se preskače | 1533 (sa popravkom starih srpskih kodnih strana), 1535 uređivač i traženje po zvuku | 1.0, 1.1 | 3 č-m |
+| Biblioteka | jedna fascikla, do 40 pesama | 1534 | 1.0 | 2 č-m |
+| Liste i red za puštanje | nema preko više fascikli | 1536 | 1.0 | 1 č-m |
+| Pauza i nastavak posle restarta | jedno mesto u `ENVARC:gramplace` | 1537 ceo red, mesto po knjizi i epizodi | 1.0 | 0,5 č-m |
+| Uvoz sa USB-a, plejera, telefona | samo fascikla na `USB0:` | 1538 uvoz i *stik za kola*, 1539 usklađivanje | 1.0, 1.1 | 2 č-m |
+| Ekvilajzer, slušalice, audio knjige | nema | 1540, 1541 | 1.0 | 1,5 č-m |
+| Svoj server, NAS, kućna mreža | nema | 1542 OpenSubsonic i Jellyfin, 1543 SMB/NFS/WebDAV, UPnP, MPD daljinski | 1.1 | 3,5 č-m |
+| Radio i podkasti | planirano u 315 i 1346 | 1544 radio na Mapi, 1545 OPML i Podcast Index, 1546 usklađivanje sa telefonom | 1.0, 1.1 | 2,5 č-m |
+| Besplatna i legalna muzika | nema | 1547 Jamendo, FMA, Internet Archive, Musopen, kupovine sa Bandcamp-a | 1.1 | 1,5 č-m |
+| Striming servisi | nema | 1548 istorija, 1549 liste iz izvoza podataka servisa, 1550 zvanični programi sa Neo mini plejerom i tasterima (MPRIS) | 1.1 | 4 č-m |
+| Telefon svira kroz Neo | nema | 1551 AirPlay prijemnik i Bluetooth zvučnik | 1.2 | 1,5 č-m |
+
+**Nije moguće, i zašto:** Spotify, Apple Music, Tidal, Deezer, Amazon i YouTube Music ne mogu da sviraju unutar Hi Fi Sound Box-a. Spotify Web API u razvojnom režimu služi najviše 5 korisnika sa Premium-om (od februara 2026), a širi pristup traži firmu sa 250 000 korisnika mesečno; svaki servis štiti cele pesme DRM-om (Widevine, FairPlay), a probijanje je zaobilaženje zaštite (ZASP čl. 208, EU 2001/29 čl. 6). Nezvanični klijenti (librespot) i programi za preuzimanje sa YouTube-a krše uslove servisa i ne isporučuju se. Neo umesto toga radi sa korisnikovim izvozom podataka, zvaničnim programima u Linux kutiji i otvorenim servisima. **Ukupno: 1.0 +12 č-m, 1.1 +14 č-m, 1.2 +1,5 č-m, svega 27,5 č-m (procena).**
+
 ## Redosled
 
 1. Zvučni drajver i zvučni server: Sonic Weapon, M8, koraci 331 i 332 (sve ispod traži zvuk).

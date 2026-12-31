@@ -193,6 +193,29 @@ The owner (27 December 2026): *"Where is the file selector? It plays WAV now; wh
 
 Not yet: FLAC and Ogg, the CD drive, playlists across folders. Inspired by: Winamp (1997), AmigaAMP (1999), the ASL requester (1990), 1980s hi-fi stacks (and Gorenje's own hi-fi line).
 
+## M13: your music from everywhere, and the holes in local playback (proposed 31 December 2026, steps 1530 to 1551)
+
+The owner (31 December 2026) asked how Hi Fi Sound Box can work better with the online sources people already use, and to close every hole in local playback. The full table of 22 steps, the estimates and the legal notes are in [ROADMAP-1.0.md](ROADMAP-1.0.md) (*Your music from everywhere*). In short:
+
+| Hole or source | Today on main | Step | Version | About |
+| --- | --- | --- | --- | --- |
+| Sound quality | WAV and MP3 mixed to 16-bit mono, 24 kHz | 1530 full stereo at the file's rate | 1.0 | 1.5 pm |
+| FLAC, Ogg, Opus | not yet | 1531 | 1.0 | 2 pm |
+| AAC, ALAC, AIFF, WavPack, DSD | not yet (AAC patents to check) | 1532 | 1.1 | 1 pm |
+| Tags and covers | ID3 skipped | 1533 (with old Serbian encodings fixed), 1535 editor and lookup by sound | 1.0, 1.1 | 3 pm |
+| Library | one folder, up to 40 tracks | 1534 | 1.0 | 2 pm |
+| Playlists and queue | none across folders | 1536 | 1.0 | 1 pm |
+| Pause and go on after a restart | one place in `ENVARC:gramplace` | 1537 whole queue, place per book and episode | 1.0 | 0.5 pm |
+| Import from USB, players, phones | folder on `USB0:` only | 1538 import and *stick for the car*, 1539 sync | 1.0, 1.1 | 2 pm |
+| Equaliser, headphones, audiobooks | none | 1540, 1541 | 1.0 | 1.5 pm |
+| Own server, NAS, home network | none | 1542 OpenSubsonic and Jellyfin, 1543 SMB/NFS/WebDAV, UPnP, MPD remote | 1.1 | 3.5 pm |
+| Radio and podcasts | planned in 315 and 1346 | 1544 radio on the Map, 1545 OPML and Podcast Index, 1546 sync with the phone | 1.0, 1.1 | 2.5 pm |
+| Free and legal music | none | 1547 Jamendo, FMA, Internet Archive, Musopen, Bandcamp purchases | 1.1 | 1.5 pm |
+| Streaming services | none | 1548 history, 1549 lists from the service's data export, 1550 official programs with Neo's mini player and keys (MPRIS) | 1.1 | 4 pm |
+| The phone plays through Neo | none | 1551 AirPlay receiver and Bluetooth speaker | 1.2 | 1.5 pm |
+
+**Not possible, and why:** Spotify, Apple Music, Tidal, Deezer, Amazon and YouTube Music cannot play inside Hi Fi Sound Box. Spotify's Web API in Development Mode serves at most 5 users with Premium (since February 2026) and wider access needs a business with 250 000 monthly users; every service protects full tracks with DRM (Widevine, FairPlay), and breaking it is circumvention (ZASP art. 208, EU 2001/29 art. 6). Unofficial clients (librespot) and YouTube downloaders break the services' terms and are not shipped. Neo works with the user's own data exports, the official programs in the Linux box and open services instead. **Together: 1.0 +12 pm, 1.1 +14 pm, 1.2 +1.5 pm, 27.5 pm in all (estimate).**
+
 ## Order
 
 1. Audio driver and audio server: Sonic Weapon, M8, steps 331 and 332 (everything below needs sound).
