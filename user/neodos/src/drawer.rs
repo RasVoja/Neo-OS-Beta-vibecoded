@@ -212,7 +212,10 @@ fn icon(c: &Canvas, (x, y): (i32, i32), dir: neo_rt::Handle, name: &str) -> Kind
         return kind;
     }
     let px = unsafe { &mut *core::ptr::addr_of_mut!(ICON) };
-    icons::render_set(&icons::SET[kind.icon()], 48, crate::iconsets::current(), px);
+    // Round 86: the icon's own set (ICONS TAKE, ICONS MIX) and the look's
+    // own drawing of it.
+    let set = crate::iconsets::for_icon(kind.icon());
+    icons::render_set(icons::icon_in(set, kind.icon()), 48, set, px);
     icons::draw(c, x, y, 48, px, None);
     if kind.icon() == 2 {
         // The kind's colour on the document's corner.

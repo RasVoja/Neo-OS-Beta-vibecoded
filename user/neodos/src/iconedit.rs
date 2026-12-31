@@ -91,7 +91,7 @@ fn draw(win: &Window, e: &Ed) {
     // The icon big, on a light and a dark field, so both show.
     c.rect(16, 16, BIG + 24, BIG + 24, PANEL);
     c.frame(16, 16, BIG + 24, BIG + 24, ACCENT);
-    icons::render_set(&icons::SET[e.icon], BIG, &set, buf);
+    icons::render_set(icons::icon_in(&icons::LOOK_SETS[e.base], e.icon), BIG, &set, buf);
     icons::draw(c, 28, 28, BIG, buf, None);
     let icon = &icons::SET[e.icon];
     let mut t = Txt::new();
@@ -112,7 +112,7 @@ fn draw(win: &Window, e: &Ed) {
         if i == e.icon {
             c.rect(x - 2, 256, 36, 36, 0xC8DAEE);
         }
-        icons::render_set(&icons::SET[i], 32, &set, small);
+        icons::render_set(icons::icon_in(&icons::LOOK_SETS[e.base], i), 32, &set, small);
         icons::draw(c, x, 258, 32, small, None);
     }
     // The 16 colours of the set.
@@ -146,10 +146,23 @@ fn draw(win: &Window, e: &Ed) {
     t.push(if crate::dos_lang() >= 2 { base.sr } else { base.en });
     t.push(if e.saved { tr("  · sačuvano", "  · saved") } else { tr("  · nije sačuvano", "  · not saved") }.as_str());
     c.text(16, 310, t.as_str(), 1, MUTED);
+    // Round 86 (1438): the icon as it is drawn now, in its own set (T
+    // takes it from the next set, O gives it back to its own).
+    let now = iconsets::for_icon(e.icon);
+    icons::render_set(icons::icon_in(now, e.icon), 32, now, small);
+    icons::draw(c, 16, 326, 32, small, None);
+    let mut t = Txt::new();
+    t.push(tr("Na stolu i u Fioci iz seta: ", "On the desk and in the Drawer from the set: ").as_str());
+    t.push(if crate::dos_lang() >= 2 { now.sr } else { now.en });
+    c.text(56, 336, t.as_str(), 1, MUTED);
     c.text(
         16,
         H - 58,
-        tr("Strelice levo/desno: ikona · Tab: sledeća boja", "Left/right arrows: icon · Tab: next colour").as_str(),
+        tr(
+            "Strelice levo/desno: ikona · Tab: sledeća boja · T: ikona iz drugog seta · O: iz svog",
+            "Left/right arrows: icon · Tab: next colour · T: icon from another set · O: from its own",
+        )
+        .as_str(),
         1,
         INK,
     );
@@ -219,6 +232,15 @@ pub fn open(arg: &str) {
                 Event::Key(b's' | b'S') => {
                     iconsets::save_mine(e.base, &e.palette);
                     e.saved = true;
+                }
+                Event::Key(b't' | b'T') => {
+                    // The next of the 33 sets after the one it is in now.
+                    let now = iconsets::for_icon(e.icon) as *const icons::LookSet;
+                    let at = icons::LOOK_SETS.iter().position(|s| core::ptr::eq(s, now)).map_or(0, |k| k + 1);
+                    let _ = iconsets::take(e.icon, (at % icons::LOOK_SETS.len()) as u64 + 1);
+                }
+                Event::Key(b'o' | b'O') => {
+                    let _ = iconsets::take(e.icon, 0);
                 }
                 Event::Key(b'f' | b'F') => {
                     e.palette = icons::LOOK_SETS[e.base].palette;

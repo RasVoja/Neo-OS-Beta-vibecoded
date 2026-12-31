@@ -4413,6 +4413,25 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 86 of 30 December 2026: 60 icons, a look's own icons, mixing sets, back to factory (1436 to 1438, second parts)
+
+Coded beside round 85 in a thread of its own, on top of rounds 82 to 84 (PR 385).
+
+| Part | End user | Power user |
+| --- | --- | --- |
+| 60 icons (1436) | 26 more: NVMe/SSD, network drive, the drawers Videos, Downloads, Received, Games and System, Quill document, Markdown, HTML page, e-book, icon pack, Caretaker, Treasury, Time Traveller, Tester's desk, Mail, Voyager, Calendar, Notes, Gramophone, keyboard, mouse, screen, headphones, Library (LIBS:) | `ICONS LIST` (SR `IKONE SPISAK`): the 60 by group with their numbers; `ICONS SETS` lists the sets (LIST no longer does); a shape can cut a hole (`CLEAR`) |
+| A look's own icons (1437) | nine icons drawn the look's own way: Roots' record and speaker box, the woven basket and kilim drawer of Ja volim Srbiju, Spectrum's cassette, the QL Microdrive in both ICE looks, Gold Cabinet's cartridge, a smiling Help for Kids Soft | `icons::OWN`, `icons::icon_in(set, k)`; desk, Drawer, Neo Kit and the editor all draw through it; `ICONS` checks them (*9 icons of a look's own*) |
+| Mixing sets by group (1437) | drives from one set, files from another | `ICONS MIX [<drives|drawers|files|system> <set>|OFF]` (SR `IKONE MEŠAJ`), ENVARC:iconmix; the desk hears LOOK_FX 16 |
+| Desk icon size (1437) | View › Look › *Icons › Bigger on the desk*: 48, 64, 96, 16, 24, 32 px and round | `ICONS SIZE <16..96>|NEXT` (SR `IKONE VELIČINA`), ENVARC:iconsize, LOOK_FX 17; the column widens with the icons |
+| An icon from another set (1438) | in the icon editor T takes the shown icon from the next set, O gives it back; the line under it says which set it is drawn in | `ICONS TAKE <icon> <set>|OFF` (SR `IKONE UZMI`), ENVARC:iconpick (about six icons, as a variable holds 64 letters), LOOK_FX 18 |
+| Back to factory (1438) | View › Look › *Icons › Back to factory* (expert item) | `THEME RESET [ICONS|LOOK|ALL]` (SR `TEMA VRATI`): icons follow the look, 48 px, no mixing, no icon taken; my set stays kept; `THEME EDIT` opens Theme Central and says how to change icons |
+
+- Where: `user/neo-gfx/src/icons.rs` (26 icons, `CLEAR`, `OWN`, `icon_in`, `GROUPS`, `group_of`, `icon_by_word`), `user/neodos/src/iconsets.rs` (LIST, MIX, TAKE, SIZE, THEME RESET, `for_icon`), `iconedit.rs` (T and O), `drawer.rs`, `kitmore.rs` (THEME EDIT, RESET), `whatsnew.txt`, `user/display/src/main.rs` (`icon_set_for`, the size, LOOK_FX 16 to 18, View menu); REAL-PC-TEST 4fj.
+- Tested in QEMU (serial): `ICONS` (*9 icons of a look's own*, *33 look sets, each draws all 60 icons: 3960*), `ICONS LIST`, `ICONS MIX files neon` and the list, `ICONS TAKE 20 geos`, `ICONS TAKE 99 geos` refused, `ICONS SIZE 64` and `NEXT`, `THEME RESET`; the boot test checks it. Not tested: the desk at 96 px and the editor's T and O by mouse (for the real PC, 4fj).
+- Decided on the way: the grid stays 48 (every shape already on it; the size slider draws 16 to 96 from it), not the 64 of the proposal; the size is a menu item that steps through six sizes, because the Prefs › Look page has no room for another row.
+- Not done: the status lamp that changes (1439), pixel tuning at 16 and 24 px, changing an icon's shapes, importing a picture, parts of the look beyond icons in one editor, device icons that come and go on the desk (USB, CD, phone), the Drawer at other sizes, a slider in Prefs.
+- About 80 h (code 55, docs and test 25; 0.50 person-months), counted toward 1.0. Running total about 280.69 person-months, 5.25 % of 5 350.
+
 ## Round 85 of 30 December 2026: sound fonts and the clicks you feel (1466 to 1469, 1473, first parts)
 
 Owner's order (30 December): icon sets, then sound fonts and haptics, then update S-182.

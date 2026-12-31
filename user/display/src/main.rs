@@ -4377,6 +4377,20 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("icons set look", ("Ikone › Prate izgled", "Icons › Follow the look")),
             MAct::Dos("icons sets", ("Ikone › Svi setovi (ICONS SETS)", "Icons › All sets (ICONS SETS)")),
             MAct::Dos("icons edit", ("Ikone › Uredi boje… (ICONS EDIT)", "Icons › Edit colours… (ICONS EDIT)")),
+            // Round 86 (1436 to 1438): the 60 icons, mixing, back to factory.
+            MAct::Dos("icons list", ("Ikone › Spisak svih 60 (ICONS LIST)", "Icons › All 60 (ICONS LIST)")),
+            MAct::Dos(
+                "icons size next",
+                ("Ikone › Veće na stolu (ICONS SIZE)", "Icons › Bigger on the desk (ICONS SIZE)"),
+            ),
+            MAct::X(&MAct::Dos(
+                "icons mix",
+                ("Ikone › Mešanje po grupama (ICONS MIX)", "Icons › Mix by group (ICONS MIX)"),
+            )),
+            MAct::X(&MAct::Dos(
+                "theme reset",
+                ("Ikone › Fabrički (THEME RESET)", "Icons › Back to factory (THEME RESET)"),
+            )),
             MAct::X(&MAct::Dos("look", ("Izgledi i njihove boje (LOOK)", "Looks and their colours (LOOK)"))),
             MAct::X(&MAct::Dos("theme show", ("Tema iz fajla", "Theme file"))),
             MAct::X(&MAct::Dos("pointer edit", ("Uređivač pokazivača", "Pointer editor"))),
@@ -6769,7 +6783,7 @@ fn icon_at(k: usize) -> Rect {
 }
 /// The column all icons can take.
 fn icons_area() -> Rect {
-    (0, desk_top(), 92, desk_h() - desk_top() - 40)
+    (0, desk_top(), 92.max(desk_icon_size() + 28), desk_h() - desk_top() - 40)
 }
 
 /// The disks and the Bin on the desk (step 1411, first part): DH0:, RAM:
@@ -6786,19 +6800,23 @@ const DESK_THINGS: [(Pair, &str); 3] =
 /// Thing `k`'s place: the top of the desk's left column, as the disks on
 /// the Workbench; iconified windows (step 228) come under them.
 fn thing_at(k: usize) -> Rect {
-    (10, desk_top() + 12 + THING_CELL * k as i32, 72, THING_CELL - 8)
+    let w = 72.max(desk_icon_size() + 8);
+    (10, desk_top() + 12 + thing_cell() * k as i32, w, thing_cell() - 8)
 }
-const THING_CELL: i32 = 76;
+/// A thing's cell: 76 for 48 px icons, more for bigger (ICONS SIZE).
+fn thing_cell() -> i32 {
+    76.max(desk_icon_size() + 28)
+}
 /// How far down the iconified windows start (the things above them).
 fn things_h() -> i32 {
     if DESK_ICONS_ON.load(Ordering::Relaxed) {
-        THING_CELL * DESK_THINGS.len() as i32
+        thing_cell() * DESK_THINGS.len() as i32
     } else {
         0
     }
 }
 fn things_area() -> Rect {
-    (0, desk_top(), 92, 12 + THING_CELL * DESK_THINGS.len() as i32)
+    (0, desk_top(), 92.max(desk_icon_size() + 28), 12 + thing_cell() * DESK_THINGS.len() as i32)
 }
 /// The thing under the point, if the things are on the desk.
 fn thing_hit((px, py): (i32, i32)) -> Option<usize> {
@@ -6823,12 +6841,34 @@ static mut MINE_SET: neo_gfx::icons::LookSet = neo_gfx::icons::LookSet {
     palette: neo_gfx::icons::PALETTE,
 };
 fn icon_set() -> &'static neo_gfx::icons::LookSet {
-    match ICON_SET.load(Ordering::Relaxed) {
+    set_by_code(ICON_SET.load(Ordering::Relaxed))
+}
+fn set_by_code(code: u64) -> &'static neo_gfx::icons::LookSet {
+    match code {
         0 => neo_gfx::icons::set_for_look(LOOK.load(Ordering::Relaxed)),
         // Only the display service's one thread writes it.
         100 => unsafe { &*core::ptr::addr_of!(MINE_SET) },
         k => neo_gfx::icons::LOOK_SETS.get(k as usize - 1).unwrap_or(&neo_gfx::icons::LOOK_SETS[0]),
     }
+}
+/// Round 86: a group's set (`ICONS MIX`, LOOK_FX 16) and an icon's own
+/// set (`ICONS TAKE`, LOOK_FX 18), as set codes (0 none); the size of the
+/// desk's icons (`ICONS SIZE`, LOOK_FX 17).
+static ICON_MIX: [AtomicU64; 4] = [const { AtomicU64::new(0) }; 4];
+static ICON_PICK: [AtomicU64; neo_gfx::icons::SET.len()] = [const { AtomicU64::new(0) }; neo_gfx::icons::SET.len()];
+static DESK_ICON_SIZE: AtomicU64 = AtomicU64::new(48);
+/// The set icon `k` is drawn in: taken, else its group's, else the set.
+fn icon_set_for(k: usize) -> &'static neo_gfx::icons::LookSet {
+    let pick = ICON_PICK.get(k).map_or(0, |p| p.load(Ordering::Relaxed));
+    let mix = ICON_MIX[neo_gfx::icons::group_of(k)].load(Ordering::Relaxed);
+    match (pick, mix) {
+        (0, 0) => icon_set(),
+        (0, m) => set_by_code(m),
+        (p, _) => set_by_code(p),
+    }
+}
+fn desk_icon_size() -> i32 {
+    (DESK_ICON_SIZE.load(Ordering::Relaxed) as i32).clamp(16, neo_gfx::icons::MAX_SIZE)
 }
 fn draw_desk_things(s: &Screen, lit: Option<usize>) {
     if !DESK_ICONS_ON.load(Ordering::Relaxed) {
@@ -6836,22 +6876,27 @@ fn draw_desk_things(s: &Screen, lit: Option<usize>) {
     }
     for (k, ((sr, en), _)) in DESK_THINGS.iter().enumerate() {
         let (x, y, w, _) = thing_at(k);
-        let (bx, by) = (x + (w - 48) / 2, y + 4);
+        let size = desk_icon_size();
+        let (bx, by) = (x + (w - size) / 2, y + 4);
         let on = lit == Some(k);
         // Step 1436: the base set's Disk, RAM: and Bin, in the look's own
-        // set (step 1437).
-        static mut BUF: [u32; 48 * 48] = [0; 48 * 48];
+        // set (step 1437); round 86: the look's own drawing of it, the
+        // set taken or mixed for it, and the size from ICONS SIZE.
+        const MAX: usize = neo_gfx::icons::MAX_SIZE as usize;
+        static mut BUF: [u32; MAX * MAX] = [0; MAX * MAX];
         // Only the display service's one thread draws.
         let buf = unsafe { &mut *core::ptr::addr_of_mut!(BUF) };
-        neo_gfx::icons::render_set(&neo_gfx::icons::SET[[0, 10, 6][k]], 48, icon_set(), buf);
-        neo_gfx::icons::draw(s, bx, by, 48, buf, on.then_some(pal().accent));
+        let n = [0, 10, 6][k];
+        let set = icon_set_for(n);
+        neo_gfx::icons::render_set(neo_gfx::icons::icon_in(set, n), size, set, buf);
+        neo_gfx::icons::draw(s, bx, by, size, buf, on.then_some(pal().accent));
         let t = lang::pick_one(sr, en);
         let n = t.as_str().chars().count() as i32;
         let tx = x + (w - n * 8) / 2;
         if on {
-            s.rect(tx - 2, by + 48, n * 8 + 4, 14, pal().accent);
+            s.rect(tx - 2, by + size, n * 8 + 4, 14, pal().accent);
         }
-        s.text(tx, by + 49, t.as_str(), 1, if on { pal().page } else { pal().ink });
+        s.text(tx, by + size + 1, t.as_str(), 1, if on { pal().page } else { pal().ink });
     }
 }
 
@@ -7625,8 +7670,9 @@ fn kit_icons_tab(s: &Screen, (x, y, w, h): Rect) {
     let mut ix = x + 10;
     for (k, icon) in icons::SET.iter().enumerate() {
         let mut iy = y + 8;
+        let set = icon_set_for(k);
         for &size in icons::SIZES.iter().rev() {
-            icons::render_set(icon, size, icon_set(), buf);
+            icons::render_set(icons::icon_in(set, k), size, set, buf);
             let glow = (k == 0 && size == 48).then_some(pal().accent);
             icons::draw(s, ix + (48 - size) / 2, iy, size, buf, glow);
             iy += size + 6;
@@ -11289,6 +11335,35 @@ fn neo_main() -> i64 {
                         mine.style = b.style;
                     }
                     if ICON_SET.load(Ordering::Relaxed) == 100 && (m.a0 == 15 || m.a1 >> 24 & 7 == 7) {
+                        paint_wall();
+                        add(full_at());
+                    }
+                }
+                neo_rt::LOOK_FX if (16..=18).contains(&m.a0) => {
+                    // Round 86: ICONS MIX (16, group << 8 | set code), ICONS
+                    // SIZE (17, px) and ICONS TAKE (18, icon << 8 | set
+                    // code); 0xFFFF forgets all, 0xFFFE redraws.
+                    let table: &[AtomicU64] = if m.a0 == 16 { &ICON_MIX } else { &ICON_PICK };
+                    let redraw = match (m.a0, m.a1) {
+                        (17, px) => {
+                            // The old column is cleared with the new one.
+                            add(icons_area());
+                            DESK_ICON_SIZE.store(px.clamp(16, neo_gfx::icons::MAX_SIZE as u64), Ordering::Relaxed);
+                            true
+                        }
+                        (_, 0xFFFF) => {
+                            table.iter().for_each(|t| t.store(0, Ordering::Relaxed));
+                            false
+                        }
+                        (_, 0xFFFE) => true,
+                        (_, v) => {
+                            if let Some(t) = table.get((v >> 8) as usize) {
+                                t.store(v & 0xFF, Ordering::Relaxed);
+                            }
+                            false
+                        }
+                    };
+                    if redraw {
                         paint_wall();
                         add(full_at());
                     }
