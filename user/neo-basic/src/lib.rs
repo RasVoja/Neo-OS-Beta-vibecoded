@@ -857,6 +857,10 @@ impl<'p> Basic<'p> {
             "PRODUKCIJA",
             "CATCH",
             "UHVATI",
+            "ACCESS",
+            "KEYREPEAT",
+            "MOUSE",
+            "OSK",
         ] {
             if let Some(q) = self.kw(p, end, word) {
                 let q = self.ws(q, end);
@@ -3629,7 +3633,7 @@ const SHORT: [(&str, usize); 7] =
 
 /// Step 258 (B10): the other words Neo BASIC knows, shown in capitals by
 /// `show_keywords`.
-const WORDS: [&str; 77] = [
+const WORDS: [&str; 81] = [
     "NEWOBJECT",
     "SETATTR",
     "GETATTR",
@@ -3702,6 +3706,10 @@ const WORDS: [&str; 77] = [
     "RADIO",
     "PRODUCTION",
     "CATCH",
+    "ACCESS",
+    "KEYREPEAT",
+    "MOUSE",
+    "OSK",
     "ZVUKIGRE",
     "CHANNELS",
     "BGET",

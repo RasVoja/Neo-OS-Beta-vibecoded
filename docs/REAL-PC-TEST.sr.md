@@ -630,6 +630,20 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gb. Tasteri, miš, boje i slova za svakoga (31. decembar 2026, runda 102)
+
+Oko 10 minuta. Do sada probano samo u virtuelnoj mašini.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Drži jedno slovo u Peru ili Neo DOS-u na svojoj USB tastaturi | ponavlja se posle oko pola sekunde |
+| 2 | Alati › *Tastatura i miš…* (ili `RUKE`): promeni *Brzina pokazivača* i brzinu duplog klika, probaj u dva polja dole, F1, pa Esc | promena se oseti odmah i ostaje posle restarta; F8 vraća sve |
+| 3 | U istom prozoru uključi miš sa brojčane tastature, pa 4, 6, 8, 2 i 5 na brojčanom delu | pokazivač se pomera, 5 je klik; isključi ponovo |
+| 4 | Podešavanja › Pristupačnost › *Boje za tvoje oko* › *Zelena slabija*, pa *Boje menjaju i slike i filmove* | prvo se menjaju samo dugmad i grafikoni, pa ceo ekran; *Kakve jesu* vraća stare boje |
+| 5 | Podešavanja › Pristupačnost › *Čitljiviji font* | slova se odmah menjaju u svakom otvorenom programu; reci koji ti se više sviđa |
+| 6 | Brzi panel (Win+A) › *Tastatura na ekranu*; otkucaj *hvala* u Peru samo mišem, iskoristi predloženu reč | slova idu u Pero; taster SR prebacuje na ćirilicu i nazad |
+| 7 | `OSK DWELL 900`, zadrži pokazivač na tasteru bez klika | taster se otkuca sam posle oko sekunde; `OSK DWELL OFF`, `OSK OFF` |
+
 ## 4ga. Anti freeze: radna površina se sama vraća (31. decembar 2026, runda 101)
 
 Oko 5 minuta. Do sada probano samo u virtuelnoj mašini.

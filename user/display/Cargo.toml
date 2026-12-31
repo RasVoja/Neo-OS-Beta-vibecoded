@@ -9,6 +9,7 @@ description = "Display service: sets the screen mode and draws the first window"
 neo-rt = { path = "../neo-rt" }
 neo-gfx = { path = "../neo-gfx" }
 neo-fast = { path = "../neo-fast" }
+neo-keys = { path = "../neo-keys" }
 neo-look = { path = "../neo-look" }
 neo-trophy = { path = "../neo-trophy" }
 neo-sound = { path = "../neo-sound" }

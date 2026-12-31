@@ -26,14 +26,16 @@ The written manual of Neo's desk and basic programs (step 734). Every page here 
 | 18 | The icon editor | Changes an icon set's colours and takes single icons from other sets; the desk and the Drawer change at once. |
 | 19 | Lessons | Short lessons for the programs, with a card that stands beside the program and checks the step. |
 | 20 | Colour picker | One colour picker for all of Neo: sliders, the Pirot kilim, the icons' colours, recent colours and a pipette. |
-| 21 | Tuned for this PC | Measures nine jobs on your PC and keeps the fastest way for each; only what is at least 10 % faster stays. |
-| 22 | DreamCatcher notes | A quick note from anywhere; the notes are plain text on your disk. |
-| 23 | Today | Today's tasks and the files you worked on, in one place. |
-| 24 | Neo BASIC | The programming language built into Neo: words in Serbian and English, with Neo DOS and the programs within reach. |
-| 25 | Prefs | Every setting in one place, in groups; the search knows the words of Windows, the Mac and the Amiga too. |
-| 26 | Sheet | Small tables with formulas from .csv and .xlsx files. |
-| 27 | Arena 22 | Robots fighting, seen from the cockpit: Belgrade Waterfront 2126, three rounds, mouse and keys. |
-| 28 | Voyager | Neo's web browser. Today it shows About Voyager and keeps links; web pages come with the Linux box. |
+| 21 | On-screen keyboard | Typing with only a mouse, a switch or a head pointer, in any program: US, Serbian Latin and Cyrillic, with word suggestions. |
+| 22 | Keyboard and mouse | Keys and the mouse for your hand: slow and bounce keys, the repeat, the mouse from the keypad, speed, the left hand, the double click, the wheel. |
+| 23 | Tuned for this PC | Measures nine jobs on your PC and keeps the fastest way for each; only what is at least 10 % faster stays. |
+| 24 | DreamCatcher notes | A quick note from anywhere; the notes are plain text on your disk. |
+| 25 | Today | Today's tasks and the files you worked on, in one place. |
+| 26 | Neo BASIC | The programming language built into Neo: words in Serbian and English, with Neo DOS and the programs within reach. |
+| 27 | Prefs | Every setting in one place, in groups; the search knows the words of Windows, the Mac and the Amiga too. |
+| 28 | Sheet | Small tables with formulas from .csv and .xlsx files. |
+| 29 | Arena 22 | Robots fighting, seen from the cockpit: Belgrade Waterfront 2126, three rounds, mouse and keys. |
+| 30 | Voyager | Neo's web browser. Today it shows About Voyager and keeps links; web pages come with the Linux box. |
 
 ## 1. Neo DOS
 
@@ -315,7 +317,35 @@ The first three things:
 2. P, then a click anywhere on the desk: takes that colour.
 3. Enter takes the colour; its code is in the clipboard, Ctrl+V types it.
 
-## 21. Tuned for this PC
+## 21. On-screen keyboard
+
+Typing with only a mouse, a switch or a head pointer, in any program: US, Serbian Latin and Cyrillic, with word suggestions.
+
+- **Based on:** Neo's own code; modelled on GOK (GNOME, 2003) and the On-Screen Keyboard (Windows 2000).
+- **Keys:** OSK ON, OFF, TOP, BOTTOM, DWELL 900; Shift, Ctrl, Alt and Win hold for the next key; the US/SR/СР key changes the layout.
+- **Found by:** F1, `HELP OSK`
+
+The first three things:
+
+1. Open the Quick panel (Win+A) and click On-screen keyboard.
+2. Click a few letters, then a suggested word above them.
+3. Without clicking: Prefs › Access › Resting on a key types it.
+
+## 22. Keyboard and mouse
+
+Keys and the mouse for your hand: slow and bounce keys, the repeat, the mouse from the keypad, speed, the left hand, the double click, the wheel.
+
+- **Based on:** Neo's own code; modelled on Easy Access (Mac System 6, 1988), AccessDOS (IBM and the Trace Center, 1990s) and Input Preferences (Amiga, 1985).
+- **Keys:** Arrows: choose and change; ACCESS SLOW 300, ACCESS BOUNCE 200, ACCESS MOUSEKEYS ON, KEYREPEAT 400 30, MOUSE SPEED 5; Esc closes.
+- **Found by:** F1, `HELP HANDS`
+
+The first three things:
+
+1. Click + or - beside what bothers you.
+2. Try it at once below: type, then double click.
+3. F8 puts everything back as it came.
+
+## 23. Tuned for this PC
 
 Measures nine jobs on your PC and keeps the fastest way for each; only what is at least 10 % faster stays.
 
@@ -329,7 +359,7 @@ The first three things:
 2. Use: keeps the fastest ways for this PC.
 3. Go back: the plain way everywhere.
 
-## 22. DreamCatcher notes
+## 24. DreamCatcher notes
 
 A quick note from anywhere; the notes are plain text on your disk.
 
@@ -343,7 +373,7 @@ The first three things:
 2. NOTE without words shows the notes.
 3. ASSIST NOTES ADD puts the ones with a date into Today.
 
-## 23. Today
+## 25. Today
 
 Today's tasks and the files you worked on, in one place.
 
@@ -357,7 +387,7 @@ The first three things:
 2. TODAY ADD hand in the report by Friday
 3. TODAY DONE 1 takes the first task off.
 
-## 24. Neo BASIC
+## 26. Neo BASIC
 
 The programming language built into Neo: words in Serbian and English, with Neo DOS and the programs within reach.
 
@@ -371,7 +401,7 @@ The first three things:
 2. BASIC <file.bas> runs a program.
 3. After an error type HELP: it explains it.
 
-## 25. Prefs
+## 27. Prefs
 
 Every setting in one place, in groups; the search knows the words of Windows, the Mac and the Amiga too.
 
@@ -385,7 +415,7 @@ The first three things:
 2. Click a group, then a switch: it works at once.
 3. PREFS FIND <word> finds a setting.
 
-## 26. Sheet
+## 28. Sheet
 
 Small tables with formulas from .csv and .xlsx files.
 
@@ -399,7 +429,7 @@ The first three things:
 2. SHEET <file> CELL B2 shows a cell and its formula.
 3. SHEET <file> SAVE <new.xlsx> keeps it in the other form.
 
-## 27. Arena 22
+## 29. Arena 22
 
 Robots fighting, seen from the cockpit: Belgrade Waterfront 2126, three rounds, mouse and keys.
 
@@ -413,7 +443,7 @@ The first three things:
 2. W A S D drives, the mouse turns, the left button fires.
 3. Esc pauses and gives the pointer back; Esc again leaves.
 
-## 28. Voyager
+## 30. Voyager
 
 Neo's web browser. Today it shows About Voyager and keeps links; web pages come with the Linux box.
 

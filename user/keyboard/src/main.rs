@@ -176,7 +176,9 @@ fn neo_main() -> i64 {
             let Some(key) = key else { continue };
             // The reset keys are the kernel's (they did nothing on a PS/2
             // keyboard before 2 December 2026).
-            let _ = neo_rt::key_event(TYPING, key, code & 0x80 == 0);
+            if neo_rt::key_event(TYPING, key, code & 0x80 == 0) == Ok(true) {
+                continue;
+            }
             // One key can type more than one byte (č is two, an arrow three).
             // The layout is the kernel's (the Bar can switch it); tell it
             // when Alt+Shift switched it here.

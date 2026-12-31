@@ -573,6 +573,12 @@ License: Apache-2.0
  can be found in "/usr/share/common-licenses/Apache-2.0".
 
 ========================================================================
+The readable font of the desk (step 1507, user/neo-gfx/src/font_readable.rs)
+is drawn from Atkinson Hyperlegible Mono (github.com/googlefonts/atkinson-hyperlegible-next-mono).
+Licence: SIL OFL 1.1, whole in the OFL text of this file.
+Copyright 2020-2024 The Atkinson Hyperlegible Mono Project Authors
+
+========================================================================
 SIL OPEN FONT LICENSE Version 1.1 (full text):
 
 -----------------------------------------------------------

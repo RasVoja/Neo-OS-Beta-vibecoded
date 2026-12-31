@@ -1,5 +1,8 @@
 # What is new in this release (step 765): one line each, Serbian|English, newest first.
 # Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Tastatura na ekranu za kucanje samo mišem ili zadržavanjem, sa srpskim rečima: OSK ON ili Brzi panel|An on-screen keyboard to type with only the mouse, or by resting on a key, with word suggestions: OSK ON or the Quick panel
+Boje za daltoniste, za programe ili ceo ekran, i čitljiviji font u svakom programu: Podešavanja › Pristupačnost|Colours for colour-blind eyes, in programs or on the whole screen, and a clearer font in every program: Prefs › Access
+Tastatura i miš po tvojoj ruci: spori tasteri, ponavljanje, miš sa brojčane tastature, brzina, leva ruka, dupli klik: RUKE|Keyboard and mouse for your hand: slow keys, the repeat, the mouse from the keypad, speed, left hand, double click: HANDS
 Anti freeze: radna površina koja padne ili stane vraća se sama, sa otvorenim programima; HANGS kaže zašto, HANGS TEST to pokazuje|Anti freeze: a desk that ends or stands still comes back by itself, with the programs open; HANGS says why, HANGS TEST shows it
 Pero kao mali Word: bela strana, dvanaest slova, boje, tabele, slike, stilovi, zaglavlje, šabloni, izvoz u PDF, Word i ODT|Quill as a small Word: a white page, twelve fonts, colours, tables, pictures, styles, a header, templates, export to PDF, Word and ODT
 Arena 22 je nova igra iz kokpita: miš i tasteri zajedno, droidi, rakete, jastučići za skok, prava fizika (Programi › Igre i odličja)|Arena 22 is a new game from the cockpit: mouse and keys together, droids, rockets, jump pads, real physics (Programs › Games and awards)

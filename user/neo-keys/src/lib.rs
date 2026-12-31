@@ -186,6 +186,9 @@ impl Layout {
     }
 }
 
+/// The on-screen keyboard (step 1508).
+pub mod board;
+
 /// The number pad (Num Lock on): key code and what it types.
 const KEYPAD: [(u16, u8); 15] = [
     (71, b'7'),
@@ -241,6 +244,12 @@ pub struct Keys {
 }
 
 impl Keys {
+    /// The modifiers a tap holds for the next key (sticky keys), and Caps
+    /// Lock, for an on-screen keyboard to show.
+    pub fn held_for_next(&self) -> (u64, bool) {
+        (self.latched, self.caps)
+    }
+
     /// Shift, Ctrl, Alt and Neo held down now (`SHIFT | CTRL | ...`).
     pub fn modifiers(&self) -> u64 {
         self.latched_now

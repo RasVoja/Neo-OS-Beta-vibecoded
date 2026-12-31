@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 28] = [
+pub const PAGES: [Page; 30] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -397,6 +397,22 @@ pub const PAGES: [Page; 28] = [
         based: ("Neo kod; ugledano na birač boja iz MUI 4 (MorphOS, 2005) i pipetu Deluxe Paint-a (1985).", "Neo's own code; modelled on MUI 4's colour requester (MorphOS, 2005) and Deluxe Paint's pipette (1985)."),
         first: [("Klikni boju ili pomeri klizač.", "Click a colour or move a slider."), ("P, pa klik bilo gde na stolu: uzima tu boju.", "P, then a click anywhere on the desk: takes that colour."), ("Enter uzima boju; kod je u ostavi, Ctrl+V ga kuca.", "Enter takes the colour; its code is in the clipboard, Ctrl+V types it.")],
         keys_help: ("Gore i dole: klizač; levo i desno: vrednost; K: upiši kod; U: prethodna; O: suprotna; Esc zatvara.", "Up and Down: the slider; Left and Right: the value; K: type a code; U: the one before; O: the opposite; Esc closes."),
+    },
+    Page {
+        keys: &["osk", "ekrantastatura"],
+        name: ("Tastatura na ekranu", "On-screen keyboard"),
+        what: ("Kucanje samo mišem, prekidačem ili pokazivačem glavom, u bilo koji program: US, srpska latinica i ćirilica, sa predlozima reči.", "Typing with only a mouse, a switch or a head pointer, in any program: US, Serbian Latin and Cyrillic, with word suggestions."),
+        based: ("Neo kod; ugledano na GOK (GNOME, 2003) i On-Screen Keyboard (Windows 2000).", "Neo's own code; modelled on GOK (GNOME, 2003) and the On-Screen Keyboard (Windows 2000)."),
+        first: [("Otvori Brzi panel (Win+A) i klikni Tastatura na ekranu.", "Open the Quick panel (Win+A) and click On-screen keyboard."), ("Klikni nekoliko slova, pa predloženu reč iznad njih.", "Click a few letters, then a suggested word above them."), ("Bez klika: Podešavanja › Pristupačnost › Taster se kuca zadržavanjem.", "Without clicking: Prefs › Access › Resting on a key types it.")],
+        keys_help: ("OSK ON, OFF, TOP, BOTTOM, DWELL 900; Shift, Ctrl, Alt i Win važe za sledeći taster; taster US/SR/СР menja raspored.", "OSK ON, OFF, TOP, BOTTOM, DWELL 900; Shift, Ctrl, Alt and Win hold for the next key; the US/SR/СР key changes the layout."),
+    },
+    Page {
+        keys: &["hands", "ruke", "mouse", "mis", "miš", "keyrepeat"],
+        name: ("Tastatura i miš", "Keyboard and mouse"),
+        what: ("Tasteri i miš po tvojoj ruci: spori i odbojni tasteri, ponavljanje, miš sa brojčane tastature, brzina, leva ruka, dupli klik, točkić.", "Keys and the mouse for your hand: slow and bounce keys, the repeat, the mouse from the keypad, speed, the left hand, the double click, the wheel."),
+        based: ("Neo kod; ugledano na Easy Access (Mac System 6, 1988), AccessDOS (IBM i Trace Center, 1990-ih) i Input Preferences (Amiga, 1985).", "Neo's own code; modelled on Easy Access (Mac System 6, 1988), AccessDOS (IBM and the Trace Center, 1990s) and Input Preferences (Amiga, 1985)."),
+        first: [("Klikni + ili - pored onoga što ti smeta.", "Click + or - beside what bothers you."), ("Probaj odmah dole: kucaj, pa dupli klik.", "Try it at once below: type, then double click."), ("F8 vraća sve kako je bilo na početku.", "F8 puts everything back as it came.")],
+        keys_help: ("Strelice: izbor i vrednost; ACCESS SLOW 300, ACCESS BOUNCE 200, ACCESS MOUSEKEYS ON, KEYREPEAT 400 30, MOUSE SPEED 5; Esc zatvara.", "Arrows: choose and change; ACCESS SLOW 300, ACCESS BOUNCE 200, ACCESS MOUSEKEYS ON, KEYREPEAT 400 30, MOUSE SPEED 5; Esc closes."),
     },
     Page {
         keys: &["tune", "ugodi", "tuned"],

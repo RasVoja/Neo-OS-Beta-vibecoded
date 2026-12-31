@@ -36,7 +36,7 @@ Od toga još ostaje: meni za start i ekrani pri dizanju belo na crnom, programi 
 | 1502 | **Crn pokazivač sa jasnom belom ivicom** u svakom izgledu | 0,25 č-m |
 | 1503 | Lupa, Win+plus, prati pokazivač, kursor teksta i fokus | 1 č-m |
 
-Zatim u 1.0: čitač ekrana Orca preko AT-SPI2 (1504), spori, odbojni tasteri i miš sa tastature (1505), podešavanja miša (1506), palete za daltoniste i čitljiv font (1507), tastatura na ekranu (1508), test sa stvarnim korisnicima (1510); u 1.1 Brajevi redovi (1509) i pamćenje pristupačnosti na svakom Neo-u na koji pređeš (904).
+Posle toga kodirano (runda 102, prvi delovi, probano samo u QEMU-u): spori, odbojni tasteri i miš sa tastature (1505), podešavanja miša (1506), boje za daltoniste i čitljiviji font (1507), tastatura na ekranu (1508). Zatim u 1.0: čitač ekrana Orca preko AT-SPI2 (1504), test sa stvarnim korisnicima (1510); u 1.1 Brajevi redovi (1509) i pamćenje pristupačnosti na svakom Neo-u na koji pređeš (904).
 
 ## 3. Gde je Neo bolji od konkurencije
 

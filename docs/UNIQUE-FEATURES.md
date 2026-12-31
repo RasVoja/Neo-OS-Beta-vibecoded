@@ -100,7 +100,7 @@ Not new, and that is the point: each of these made life easier on a system peopl
 
 ## Accessibility (a promise, not a unique claim)
 
-Other systems have most of these too; they are here because the owner asked for them as a firm part of the plan, not as an extra. Coding steps 150 to 159 in [PROGRESS.md](PROGRESS.md). All **[1.0]**. State on 31 December 2026: high contrast (light), focus ring, sticky keys, pointer 1x to 3x, desk scale, large mode and captions are coded; text size in every program, *High contrast dark* (white on black), the black pointer with a white edge and the magnifier come first (steps 1500 to 1503); the full screen reader, slow, bounce and mouse keys, colour-blind palettes and the readable font are steps 1504 to 1507, Braille 1509 (1.1). Details in [ROADMAP-1.0.md](ROADMAP-1.0.md).
+Other systems have most of these too; they are here because the owner asked for them as a firm part of the plan, not as an extra. Coding steps 150 to 159 in [PROGRESS.md](PROGRESS.md). All **[1.0]**. State on 31 December 2026: high contrast (light), focus ring, sticky keys, pointer 1x to 3x, desk scale, large mode and captions are coded; text size in every program, *High contrast dark* (white on black), the black pointer with a white edge and the magnifier come first (steps 1500 to 1503); slow, bounce and mouse keys, mouse settings, colours for colour-blind eyes, a readable font and an on-screen keyboard are coded as first parts (steps 1505 to 1508); the full screen reader is step 1504, Braille 1509 (1.1). Details in [ROADMAP-1.0.md](ROADMAP-1.0.md).
 
 | Feature | What NBPOS does | Status |
 | --- | --- | --- |

@@ -630,6 +630,20 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gb. Keys, mouse, colours and letters for everyone (31 December 2026, round 102)
+
+About 10 minutes. So far tried only in the virtual machine.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Hold a letter in Quill or Neo DOS on your USB keyboard | it repeats after about half a second |
+| 2 | Tools › *Keyboard and mouse…* (or `HANDS`): change *Pointer speed* and *Double click within*, try them in the two boxes, F1, then Esc | the change is felt at once and stays after a restart; F8 puts everything back |
+| 3 | In the same window *Mouse from the keypad* on, then 4, 6, 8, 2 and 5 on the keypad | the pointer moves, 5 clicks; turn it off again |
+| 4 | Prefs › Access › *Colours for your eye* › *Green is weaker*, then *Colours change pictures and films too* | first only buttons and charts change, then the whole screen; *As they are* brings the old colours back |
+| 5 | Prefs › Access › *Readable font* | text in every open program changes at once; say which one you like more |
+| 6 | Quick panel (Win+A) › *On-screen keyboard*; type *hvala* in Quill with the mouse only, use a suggested word | letters go into Quill; the SR key changes the layout to Cyrillic and back |
+| 7 | `OSK DWELL 900`, rest the pointer on a key without a click | the key types itself after about a second; `OSK DWELL OFF`, `OSK OFF` |
+
 ## 4ga. Anti freeze: the desk comes back by itself (31 December 2026, round 101)
 
 About 5 minutes. So far tried only in the virtual machine.

@@ -92,12 +92,11 @@ if [ "$kind" = disk ]; then
 else
     # shellcheck disable=SC2086
     (cd "$stage" && find README bin $layout -type f | sort | xargs sha256sum >SYSTEM.sha256)
-    # Neo Zen (step 401): the large programs go into BOOT: packed
+    # Neo Zen (step 401): the programs go into BOOT: packed
     # (bin/<name>.z: a 4-byte length, then raw deflate). Fortress shows
     # them under their own names and unpacks them on first use; the sums
     # above are of the unpacked files, so SYSCHECK sees no change.
-    for big in neodos display arena22 terminal hello-window; do
-        [ -f "$stage/bin/$big" ] || continue
+    for big in $(ls "$stage/bin"); do
         python3 -I - "$stage/bin/$big" <<'PY'
 import struct, sys, zlib
 p = sys.argv[1]

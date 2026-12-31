@@ -4440,6 +4440,24 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 102 of 31 December 2026: keys, mouse, colours and letters for everyone (1505 to 1508)
+
+The owner: *"All right, go on coding"* (the table of the next twenty steps).
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1505 | a window *Keyboard and mouse* (Tools menu, Prefs › Devices) with a place to try: a key counts only after you hold it, a double press is left out, the keypad moves the pointer, how fast a held key repeats | `HANDS` (SR `RUKE`), `ACCESS SLOW 300`, `ACCESS BOUNCE 200`, `ACCESS MOUSEKEYS ON`, `KEYREPEAT 400 30`; in the kernel (`fortress/src/keys.rs`), so it holds in every program |
+| 1506 | pointer speed, a quick move that goes farther, left hand, double click with a test, lines of the wheel, the wheel turned over, a slower pointer while a key is held | `MOUSE SPEED 5`, `ACCEL`, `LEFT`, `DOUBLE 500`, `WHEEL 3`, `NATURAL`, `SLOW CTRL`, `RESET`; `ENVARC:hands` |
+| 1507 | colours that a colour-blind eye can tell apart, in programs only or on the whole screen with pictures and films; shades of grey; a clearer font in every program | `ACCESS COLOURS PROTAN\|DEUTAN\|TRITAN\|GREY [SCREEN\|PROGRAMS]`, `ACCESS FONT READABLE`; library `neo-look`, module `colours`; the font is drawn from Atkinson Hyperlegible Mono (SIL OFL 1.1) |
+| 1508 | a keyboard on the screen: a click, or just resting on a key; US, Serbian Latin and Cyrillic; up to three words that finish the one begun; works on the lock screen too | `OSK ON\|OFF\|TOP\|BOTTOM\|DWELL 900` (SR `EKRANTASTATURA`), the Quick panel; module `neo_keys::board`, 3 host tests |
+
+- Nothing typed on the on-screen keyboard is kept; its words are a fixed list of common Serbian and English ones. On the lock screen it suggests nothing.
+- The keys of a USB keyboard repeat now when held; before, only a PS/2 keyboard did.
+- Fixed: a window that the desk could not open made its program wait for ever; it says so now. The Neo menu's shadow stayed when the menu was opened with the Win key and closed by a click. With many accessibility settings on, `ENVARC:access` was too long and was not saved.
+- Every program in the boot image is packed now.
+- Not yet: Cyrillic letters in the clearer font (the font has none; the usual ones are used), F keys on the on-screen keyboard, dwelling anywhere but on it (1388), the Linux box (with the box).
+- Tried in QEMU only, not on a real PC yet, and not yet with people who need these settings (1510). About 560 h (3.5 person-months). Running total about 324.0 person-months, 6.06 % of 5 350.
+
 ## Round 101 of 31 December 2026: anti freeze (step 1638)
 
 The owner: *"Start coding 187, because the anti freeze matters to me"*.

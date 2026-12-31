@@ -9,12 +9,13 @@
 
 #![no_std]
 
-pub use neo_look::contrast;
+pub use neo_look::{colours, contrast};
 pub mod ctxmenu;
 pub mod datatypes;
 pub mod dijana;
 pub mod dijana_roots;
 pub mod font;
+pub mod font_readable;
 pub mod font_system;
 pub mod gadgets;
 pub mod icons;
@@ -245,10 +246,9 @@ impl Canvas {
     /// With `set_system_font(true)` the heavy "Neo System" font is used.
     pub fn text(&self, mut x: i32, y: i32, s: &str, scale: i32, c: u32) -> i32 {
         let c = contrast::ink(c);
-        let glyphs = if system_font() { &font_system::GLYPHS } else { &font::GLYPHS };
         for ch in s.chars() {
             if let Some(i) = font::CHARS.chars().position(|f| f == ch) {
-                for (row, bits) in glyphs[i].iter().enumerate() {
+                for (row, bits) in letter(i).iter().enumerate() {
                     for col in 0..8 {
                         if bits >> (7 - col) & 1 != 0 {
                             self.paint(x + col * scale, y + row as i32 * scale, scale, scale, c);
@@ -283,10 +283,9 @@ impl Canvas {
         if next + 8 < clip_x || x > clip_x + clip_w || y + pen.size < clip_y || y > clip_y + clip_h {
             return next;
         }
-        let glyphs = if system_font() { &font_system::GLYPHS } else { &font::GLYPHS };
         let Some(i) = font::CHARS.chars().position(|f| f == ch) else { return next };
         let c = contrast::ink(c);
-        let bits = &glyphs[i];
+        let bits = letter(i);
         let on = |col: i32, row: i32| {
             (0..8).contains(&col) && (0..16).contains(&row) && bits[row as usize] >> (7 - col) & 1 != 0
         };
@@ -329,6 +328,41 @@ impl Canvas {
         }
         next
     }
+}
+
+/// The rows of letter `i` of `font::CHARS` in the font chosen now. The
+/// readable font (step 1507) has no Cyrillic; those stay as they are.
+fn letter(i: usize) -> &'static [u8; 16] {
+    if readable_font() && i < font_readable::GLYPHS.len() {
+        &font_readable::GLYPHS[i]
+    } else if system_font() {
+        &font_system::GLYPHS[i]
+    } else {
+        &font::GLYPHS[i]
+    }
+}
+
+/// `ACCESS FONT READABLE` (step 1507): Atkinson Hyperlegible Mono.
+static READABLE_FONT: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+pub fn set_readable_font(on: bool) {
+    READABLE_FONT.store(on, core::sync::atomic::Ordering::Relaxed);
+}
+pub fn readable_font() -> bool {
+    READABLE_FONT.load(core::sync::atomic::Ordering::Relaxed)
+}
+
+/// What the desk says about the look (`EVENT_LOOK`): the contrast, and
+/// from step 1507 `a1`: the kind of colours in the low byte, then a bit
+/// for the readable font. Returns true when something changed.
+fn take_look(a0: u64, a1: u64) -> bool {
+    let (font, kind) = (a1 >> 8 & 1 != 0, a1 as u8);
+    if contrast::mode() == a0 as u8 && colours::kind() == kind && readable_font() == font {
+        return false;
+    }
+    contrast::set(a0 as u8);
+    colours::set(kind);
+    set_readable_font(font);
+    true
 }
 
 /// Whether `Screen::text` draws in "Neo System", the heavy 8x16 font of
@@ -495,9 +529,11 @@ impl Window {
         for _ in 0..12 {
             match neo_rt::try_recv(win.events)? {
                 Some(m) if m.tag == neo_rt::EVENT_LOOK => {
-                    contrast::set(m.a0 as u8);
+                    take_look(m.a0, m.a1);
                     break;
                 }
+                // The desk has no room for it, or it is too large.
+                Some(m) if m.tag == neo_rt::EVENT_QUIT => return Err(Error::Denied),
                 Some(_) => {}
                 None => neo_rt::sleep(1),
             }
@@ -586,10 +622,9 @@ impl Window {
                 }
                 neo_rt::EVENT_HELD => Event::Held { code: m.a0 as u16, down: m.a1 != 0 },
                 neo_rt::EVENT_LOOK => {
-                    if contrast::mode() == m.a0 as u8 {
+                    if !take_look(m.a0, m.a1) {
                         continue;
                     }
-                    contrast::set(m.a0 as u8);
                     Event::Look
                 }
                 neo_rt::EVENT_WHEEL => {
