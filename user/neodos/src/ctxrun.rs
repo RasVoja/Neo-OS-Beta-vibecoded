@@ -8,6 +8,9 @@
 use neo_gfx::ctxmenu::{self, Colors, Entry};
 use neo_gfx::{Event, Window};
 
+/// Where the release that only asks for a new picture is.
+const AWAY: i32 = -9999;
+
 pub struct Ctx {
     /// Where the open menu is; None when closed.
     pub at: Option<(i32, i32)>,
@@ -18,11 +21,30 @@ pub struct Ctx {
     esc: u8,
     /// The table it was opened with (`table`).
     rows: Option<(&'static [Row], u32)>,
+    /// The program's page for F1 (`with_help`) and its window's size.
+    page: Option<(&'static str, (i32, i32))>,
+    /// The page is on the window now.
+    shown: bool,
 }
 
 impl Ctx {
     pub const fn new() -> Self {
-        Ctx { at: None, hover: None, typed: [0; 8], typed_n: 0, esc: 0, rows: None }
+        Ctx { at: None, hover: None, typed: [0; 8], typed_n: 0, esc: 0, rows: None, page: None, shown: false }
+    }
+
+    /// A window whose F1 shows the short help of `word` (733) over it.
+    pub const fn with_help(word: &'static str, size: (i32, i32)) -> Self {
+        let mut c = Ctx::new();
+        c.page = Some((word, size));
+        c
+    }
+
+    /// Shows the page; the next key or click takes it away.
+    pub fn help(&mut self, win: &Window) {
+        if let Some((word, size)) = self.page {
+            crate::progdocs::draw_over(win, size, word);
+            self.shown = true;
+        }
     }
 
     /// The next event: the picked entry's keys first, then the window's.
@@ -33,7 +55,48 @@ impl Ctx {
             self.typed_n -= 1;
             return Some(Event::Key(b));
         }
-        win.poll().ok().flatten()
+        loop {
+            let e = win.poll().ok().flatten()?;
+            if self.shown {
+                match e {
+                    Event::Quit => return Some(e),
+                    Event::Key(_) | Event::Click { .. } => {
+                        // The rest of a long key goes with it.
+                        while let Some(more) = win.poll().ok().flatten() {
+                            if matches!(more, Event::Quit) {
+                                return Some(more);
+                            }
+                        }
+                        self.shown = false;
+                        // The window draws itself again.
+                        return Some(Event::Release { x: AWAY, y: AWAY });
+                    }
+                    _ => continue,
+                }
+            }
+            if self.page.is_none() || self.at.is_some() || !matches!(e, Event::Key(0x1B)) {
+                return Some(e);
+            }
+            // F1 comes as ESC O P, sent in one go.
+            let mut back = [0u8; 2];
+            for (k, want) in b"OP".iter().enumerate() {
+                match win.poll().ok().flatten() {
+                    Some(Event::Key(b)) => {
+                        back[k] = b;
+                        if b != *want {
+                            self.feed(&back[..=k]);
+                            return Some(e);
+                        }
+                    }
+                    Some(Event::Quit) => return Some(Event::Quit),
+                    _ => {
+                        self.feed(&back[..k]);
+                        return Some(e);
+                    }
+                }
+            }
+            self.help(win);
+        }
     }
 
     /// Types `keys` into the window, as a picked entry does: the window's
@@ -72,6 +135,7 @@ impl Ctx {
                 self.at = None;
                 return false;
             }
+            Event::Release { .. } | Event::Colour(_) => {}
             _ => {
                 // Any other key or a click outside closes it.
                 self.at = None;

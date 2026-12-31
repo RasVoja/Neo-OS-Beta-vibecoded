@@ -412,7 +412,7 @@ pub fn room(shell: &mut Shell, arg: &str) {
                 );
                 let _ = win.drawn();
             };
-        let mut ctx = Ctx::new();
+        let mut ctx = Ctx::with_help("room", (W, H));
         draw(chosen, None, &mut picks, things, here.as_str(), &ctx);
         let mut shown = chosen;
         // What to do once the window is closed.
@@ -436,6 +436,8 @@ pub fn room(shell: &mut Shell, arg: &str) {
                     continue;
                 }
                 match e {
+                    // The help page went away.
+                    Event::Release { .. } => whole = true,
                     Event::Quit => break 'run,
                     Event::Click { x, y, .. } => {
                         if let Some(i) = picks.at(x, y) {

@@ -836,7 +836,7 @@ const MENU: [Row; 11] = [
     row("Poništi", "Undo", ("U", "U"), b"u"),
     row("Vrati polazni zvuk", "Bring the base sound back", ("R", "R"), b"r"),
     row("Sačuvaj i uključi", "Save and use", ("S", "S"), b"s").under(),
-    row("Podešavanja zvuka", "Sound settings", ("Win+,", "Win+,"), &[0, 2]),
+    row("Podešavanja zvuka", "Sound settings", ("Win+,", "Win+,"), &[0, 1]),
 ];
 
 /// SOUNDFONT EDIT [<moment>]: the window.

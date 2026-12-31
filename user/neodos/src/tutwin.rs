@@ -352,7 +352,7 @@ pub fn open() -> Option<Txt> {
     );
     let (mut sel, mut open, mut top) = (0usize, None::<usize>, 0usize);
     let mut esc = 0u8;
-    let mut ctx = Ctx::new();
+    let mut ctx = Ctx::with_help("lessons", (W, H));
     draw_list(&win, sel);
     loop {
         let mut redraw = false;

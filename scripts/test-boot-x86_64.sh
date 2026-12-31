@@ -1187,10 +1187,27 @@ expect "^The card is closed."
 expect "^The card ROOM: step 3/3, the lesson is done"
 expect "^  \[x\] ROOM "
 expect "^  \[ \] QUILL "
+# NEO KIT 617 to 619 (round 96): columns sorted by a title and moved by a
+# drag, a cell edited, a tab closed by its mark, the button sets, colours.
+input='setenv lang en\rui new list\rui text 0 Ime;Str|Zeka;9|Caki;100\rui set 0 columns 2\rui set 0 edit 1\rui show 30\rui drag 9 1 9 1\rui drag 3 1 9 1\rui set 0 value 1\rui edit 0 2 Maja\rui buttons iskra\rcolour #C0302A\rcolour last\rclip\rhelp colour\rhelp programs\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Neo Kit lists: exit status $status, expected 33"
+expect "^#0: Ime;Str|Zeka;9|Caki;100"
+expect "^#0: Str;Ime|9;Zeka|100;Caki"
+expect "^#0: Str;Ime|9;Maja|100;Caki"
+expect "^> ISKRA "
+expect "^#C0302A  RGB 192 48 42  HSV 2 78 75"
+expect "^Colour picker · short help (F1)"
+expect "^  notes        DreamCatcher notes"
+[ "$(grep -c "^#C0302A" "$log")" -ge 2 ] || fail "COLOUR LAST or the clipboard lost the colour"
 # MENU 1412 (round 96): the right-click menu in the windows that had none.
 # Lessons: a right click on a lesson, down twice, Enter starts it in its
 # program; the Room: down twice (a greyed row is stepped over) goes back
 # to the flat desk; Esc closes only the menu.
+kept=$(mktemp)
+cp "$rwdisk" "$kept"
+keptdisk="$diskfile $diskopt"
 fresh_disk
 extra="-monitor unix:$sock,server,nowait"
 right='{sleep 0.3}{mouse_button 2}{sleep 0.2}{mouse_button 0}{sleep 0.6}'
@@ -1213,6 +1230,9 @@ read_only_disk
 extra=""
 expect "^The card is closed."
 expect "^Lessons in a window"
+mv "$kept" "$rwdisk"
+diskfile=${keptdisk%% *}
+diskopt=${keptdisk#* }
 # ASSIST 1428 (round 95): key sentences, dates, related texts and the
 # next step, by rules; a date goes into Today once.
 texts=$(mktemp -d)

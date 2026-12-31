@@ -160,8 +160,8 @@ fn draw(win: &Window, e: &Ed) {
         16,
         350,
         tr(
-            "Desni klik: sve radnje · Strelice: ikona · Tab: boja · S čuva · Esc zatvara",
-            "Right click: every action · Arrows: icon · Tab: colour · S keeps · Esc closes",
+            "Desni klik: sve radnje · Strelice: ikona · Tab, C: boja · S čuva · Esc zatvara",
+            "Right click: every action · Arrows: icon · Tab, C: colour · S keeps · Esc closes",
         )
         .as_str(),
         1,
@@ -170,22 +170,23 @@ fn draw(win: &Window, e: &Ed) {
     let _ = win.drawn();
 }
 
-const MENU: [Row; 8] = [
+const MENU: [Row; 9] = [
     row("Prethodna ikona", "Previous icon", ("Levo", "Left"), b"\x1b[D"),
     row("Sledeća ikona", "Next icon", ("Desno", "Right"), b"\x1b[C"),
-    row("Sledeća boja seta", "Next colour of the set", ("Tab", "Tab"), b"\t").under(),
+    row("Sledeća boja seta", "Next colour of the set", ("Tab", "Tab"), b"\t"),
+    row("Bilo koja boja…", "Any colour…", ("C", "C"), b"c").under(),
     row("Ova ikona iz drugog seta", "This icon from another set", ("T", "T"), b"t"),
     row("Ova ikona iz svog seta", "This icon from its own set", ("O", "O"), b"o").under(),
     row("Sačuvaj kao moj set", "Keep as my set", ("S", "S"), b"s"),
     row("Fabričke boje", "Factory colours", ("F", "F"), b"f").under(),
-    row("Podešavanja izgleda", "Look settings", ("Win+,", "Win+,"), &[0, 1]),
+    row("Podešavanja izgleda", "Look settings", ("Win+,", "Win+,"), &[0, 0]),
 ];
 
 /// ICONS EDIT [<icon number>]: the window.
 pub fn open(arg: &str) {
     crate::drawer::close_window();
     let name = if crate::dos_lang() >= 2 { "Ikone" } else { "Icons" };
-    let Ok(win) = Window::open(name, W, H) else {
+    let Ok(mut win) = Window::open(name, W, H) else {
         println!(
             "{}",
             tr(
@@ -206,7 +207,7 @@ pub fn open(arg: &str) {
         )
     );
     let mut esc = 0u8;
-    let mut ctx = Ctx::new();
+    let mut ctx = Ctx::with_help("icons", (W, H));
     draw(&win, &e);
     loop {
         let mut redraw = false;
@@ -221,7 +222,7 @@ pub fn open(arg: &str) {
                     e.icon = (e.icon + ((x - 16) / 36) as usize + n - 2) % n;
                 }
                 // Keeping and going back need a change.
-                (&MENU, if e.saved { !(1 << 5) } else { !0 })
+                (&MENU, if e.saved { !(1 << 6) } else { !0 })
             });
             if took {
                 continue;
@@ -245,6 +246,16 @@ pub fn open(arg: &str) {
                     }
                 }
                 Event::Key(b'\t') => e.place = (e.place + 1) % 16,
+                Event::Key(b'c' | b'C') => {
+                    // K39: the one colour picker, then this window again.
+                    let _ = win.close();
+                    if let Some(c) = crate::colours::pick(e.palette[e.place]) {
+                        e.palette[e.place] = c;
+                        e.saved = false;
+                    }
+                    let Ok(again) = Window::open(name, W, H) else { return };
+                    win = again;
+                }
                 Event::Key(b's' | b'S') => {
                     iconsets::save_mine(e.base, &e.palette);
                     e.saved = true;

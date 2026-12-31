@@ -4178,6 +4178,8 @@ static MENU_ROUND: AtomicBool = AtomicBool::new(true);
 /// Step 1433: Quill opens documents with the marks (Prefs › Language and
 /// keyboard, `MENU SET QUILLVIEW OFF`), not as printed.
 static QUILL_MARKS: AtomicBool = AtomicBool::new(false);
+/// Step 617: the button set of Neo Kit programs (Prefs › Look shows it).
+static BUTTON_SET: AtomicU64 = AtomicU64::new(0);
 struct Rounded<'a> {
     s: &'a Screen,
     r: Rect,
@@ -4567,6 +4569,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             // Steps 1423-1426: the day, sums and the status strip.
             MAct::Dos("today", ("Danas (zadaci i rad)", "Today (tasks and work)")),
             MAct::Dos("assist", ("Šta čeka (POMOZI, bez modela)", "What waits (ASSIST, no model)")),
+            MAct::Dos("colour", ("Birač boja i pipeta (BOJA)", "Colour picker and pipette (COLOUR)")),
             MAct::Dos("rate", ("Kursevi (KURS, upisani rukom)", "Rates (RATE, typed by hand)")),
             MAct::Dos("lights", ("Traka stanja (SVETLA)", "Status strip (LIGHTS)")),
         ],
@@ -5201,7 +5204,10 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 8] = ["Catcher", "NeoMusic", "Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci"];
+const SELF_HELP: [&str; 16] = [
+    "Catcher", "NeoMusic", "Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci", "Icons", "Ikone", "Lessons",
+    "Lekcije", "Room", "Soba", "Colour", "Boja",
+];
 
 /// Where a dragged window `ww` wide may go: its title bar stays on the
 /// desk, above the Bar.
@@ -5435,6 +5441,13 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             "menu set deskicons off",
         ),
         // Step 430a: the see-through Bar and menu bar.
+        // Step 617 (K40): the button sets of programs built with Neo Kit.
+        Ctl::Drop(
+            ("Dugmad u programima", "Buttons in programs"),
+            &[("Prate izgled", "Follow the look"), ("Ravna", "Flat"), ("Zaobljena", "Rounded"), ("Iskra", "Iskra")],
+            35,
+            &["ui buttons look", "ui buttons flat", "ui buttons soft", "ui buttons iskra"],
+        ),
         Ctl::Slider(
             ("Providna Traka i meni", "See-through Bar and menu"),
             24,
@@ -5656,6 +5669,7 @@ fn prefs_now(id: u8) -> Option<u64> {
         24 => Some(BAR_SEE.load(Ordering::Relaxed)),
         25 => b(&MENU_ROUND),
         33 => b(&mini::ON),
+        35 => Some(BUTTON_SET.load(Ordering::Relaxed)),
         34 => Some(QUILL_MARKS.load(Ordering::Relaxed) as u64),
         26 => b(&EVENTS_ON),
         // Steps 1466 to 1474: the sound font, the clicks, the moments' volume.
@@ -5703,6 +5717,7 @@ fn menu_setting(key: u64, v: u64) {
         // Step 696 (the rest): rounded menus, on or square.
         14 => MENU_ROUND.store(v != 0, Ordering::Relaxed),
         // Step 1433: Quill opens as printed (1) or with the marks (0).
+        17 => BUTTON_SET.store(v.min(3), Ordering::Relaxed),
         16 => QUILL_MARKS.store(v == 0, Ordering::Relaxed),
         // Round 74 (step 770): Neo DOS says whether event scripts are on
         // (bit 0) and whether DH0:s/on-blank waits for the saver (bit 1).
@@ -9641,6 +9656,11 @@ struct Desk {
     /// The window being dragged, where it is going, and where the pointer
     /// grabbed it.
     grab: Option<(usize, (i32, i32), (i32, i32))>,
+    /// The program whose window the left button went down in, and where
+    /// its inside begins (step 617).
+    inside: Option<(Handle, (i32, i32))>,
+    /// The window that asked for the colour of the next click (K39).
+    pick: Option<u64>,
     buttons: u64,
     /// A title and an event port waiting for their window, and who sent
     /// them.
@@ -10788,11 +10808,22 @@ impl Desk {
                     if (0..cw).contains(&cx) && (0..ch).contains(&cy) {
                         // Never wait for a slow program.
                         let _ = neo_rt::try_send(port, neo_rt::EVENT_CLICK, (cx as u64) << 16 | cy as u64, pressed);
+                        if pressed & 1 != 0 {
+                            self.inside = Some((port, (x + 1, y + TITLE_H + 1)));
+                        }
                     }
                 }
             }
         }
         if buttons & 1 == 0 {
+            // Step 617: the program hears where its press ended (a drag);
+            // only a window still on the desk.
+            if let Some((port, (x, y))) = self.inside.take() {
+                if self.windows.iter().flatten().any(|w| w.content.and_then(|c| c.events) == Some(port)) {
+                    let at = |v: i32| (v + 0x4000).clamp(0, 0x7FFF) as u64;
+                    let _ = neo_rt::try_send(port, neo_rt::EVENT_RELEASE, at(px - x) << 16 | at(py - y), 0);
+                }
+            }
             // Let go at an edge: the window takes the half or the whole
             // desk the preview showed (E10, step 428).
             let side = effects::take_snap();
@@ -11431,6 +11462,8 @@ fn neo_main() -> i64 {
     let mut desk = Desk {
         windows: [Some(welcome), None, None, None],
         grab: None,
+        inside: None,
+        pick: None,
         buttons: 0,
         title: None,
         events: None,
@@ -11994,6 +12027,24 @@ fn neo_main() -> i64 {
                             sound::click(0);
                             add(r);
                         }
+                    }
+                    // K39: a window waits for a colour from anywhere; the
+                    // back buffer has no pointer drawn on it.
+                    if let Some(owner) = desk.pick.filter(|_| clicked) {
+                        desk.pick = None;
+                        let c = screen.get(p.0, p.1) & 0xFF_FFFF;
+                        let port = desk
+                            .windows
+                            .iter()
+                            .flatten()
+                            .filter_map(|w| w.content)
+                            .find(|c| c.owner == owner)
+                            .and_then(|c| c.events);
+                        if let Some(port) = port {
+                            let _ = neo_rt::try_send(port, neo_rt::EVENT_COLOUR, c as u64, 0);
+                        }
+                        desk.buttons = buttons;
+                        continue;
                     }
                     // The RESET question (step 149, Q12) takes the click
                     // first while it is open; the RESET square opens it.
@@ -13629,7 +13680,11 @@ fn neo_main() -> i64 {
                         }
                     }
                 }
+                neo_rt::WINDOW_PICK => desk.pick = Some(m.sender),
                 neo_rt::WINDOW_CLOSE => {
+                    if desk.pick == Some(m.sender) {
+                        desk.pick = None;
+                    }
                     if let Some(r) = desk.close(m.sender) {
                         add(r);
                     }

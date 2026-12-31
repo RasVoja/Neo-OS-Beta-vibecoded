@@ -9,7 +9,7 @@ use neo_rt::lang::Txt;
 use neo_rt::println;
 
 /// The look number now (ENVARC:look), 0 Neo Silver when unset.
-fn look_now() -> u64 {
+pub(crate) fn look_now() -> u64 {
     var_value(b"look").and_then(|t| core::str::from_utf8(t).ok()).map_or(0, neo_look::number)
 }
 

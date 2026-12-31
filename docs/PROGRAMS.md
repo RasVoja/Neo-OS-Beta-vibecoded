@@ -12,14 +12,27 @@ The written manual of Neo's desk and basic programs (step 734). Every page here 
 | 4 | Caretaker | Who works and how much: tasks, processor, temperature; hold or let go a program. |
 | 5 | Drawer | One volume's files as icons made from the files themselves. |
 | 6 | Neo SysInfo and Meter | This computer's speed against a Pi 5, Zen 2 and Intel PCs; the Meter shows VRAM, RAM and disk. |
-| 7 | Gramophone › Wave | The sound editor: cut, fade, normalise, echo, markers and regions. |
+| 7 | Hi Fi Sound Box › Wave | The sound editor: cut, fade, normalise, echo, markers and regions. |
 | 8 | Tester's desk | This ISO's test tasks, with Passed / Failed / Skipped and an export. |
 | 9 | Renewal | Updates the installed Neo from a flash stick: shows what is new, one button, and a way back. |
 | 10 | Lock screen | Covers the desk while you are away; the PIN opens it, and no program sees what you type. |
 | 11 | Quill | The writing program: text, Markdown and HTML, export to PDF, EPUB and HTML. |
 | 12 | The Room (2.5D) | A folder as a room: the files are objects on the floor (notebook, frame, record, film reel, box). |
 | 13 | NeoFilm | A small cutting room: clips in a row, a cut, a title and music, an export for Shotcut. |
-| 14 | Gramophone · Disc | The CD player on the desk: a spinning disc, the list of tracks, big buttons; it keeps where you stopped. |
+| 14 | Hi Fi Sound Box · Disc | The CD player on the desk: a spinning disc, the list of tracks, big buttons; it keeps where you stopped. |
+| 15 | Production | Makes music: four tracks of patterns, a song of up to 64 bars and a mixer; exports WAV, tracks and MIDI. |
+| 16 | Sonic Catcher | Records sound: a microphone, line in or a USB microphone, to WAV; meters, the wave and the takes. |
+| 17 | Sound fonts | A sound for each of the system's 40 moments: a font per look, or your own from the editor. |
+| 18 | The icon editor | Changes an icon set's colours and takes single icons from other sets; the desk and the Drawer change at once. |
+| 19 | Lessons | Short lessons for the programs, with a card that stands beside the program and checks the step. |
+| 20 | Colour picker | One colour picker for all of Neo: sliders, the Pirot kilim, the icons' colours, recent colours and a pipette. |
+| 21 | DreamCatcher notes | A quick note from anywhere; the notes are plain text on your disk. |
+| 22 | Today | Today's tasks and the files you worked on, in one place. |
+| 23 | Neo BASIC | The programming language built into Neo: words in Serbian and English, with Neo DOS and the programs within reach. |
+| 24 | Prefs | Every setting in one place, in groups; the search knows the words of Windows, the Mac and the Amiga too. |
+| 25 | Sheet | Small tables with formulas from .csv and .xlsx files. |
+| 26 | Arena 22 | A 2.5D game: get through the arena, with sound from the right place. |
+| 27 | Voyager | Neo's web browser. Today it shows About Voyager and keeps links; web pages come with the Linux box. |
 
 ## 1. Neo DOS
 
@@ -82,13 +95,13 @@ The first three things:
 One volume's files as icons made from the files themselves.
 
 - **Based on:** Neo's own code; modelled on Workbench drawers (Amiga, 1985).
-- **Keys:** The mouse; X closes.
+- **Keys:** Arrows choose; H (F3) hidden; N (F4) notes; L link; right click menu; Esc back to Neo DOS.
 - **Found by:** F1, `HELP DRAWER`
 
 The first three things:
 
-1. DRAWER DH0: opens a drawer.
-2. A double click opens a file.
+1. DRAWER DH0: GO opens a drawer with keys and mouse.
+2. A click chooses an icon, a second click or Enter opens it.
 3. DATATYPE <file> says what a file is.
 
 ## 6. Neo SysInfo and Meter
@@ -105,12 +118,12 @@ The first three things:
 2. BENCH measures, BENCH SAVE keeps the result.
 3. AVAIL shows the memory the Amiga way.
 
-## 7. Gramophone › Wave
+## 7. Hi Fi Sound Box › Wave
 
 The sound editor: cut, fade, normalise, echo, markers and regions.
 
 - **Based on:** neo-wave.library; modelled on Audacity (2000) and Sound Forge (1993).
-- **Keys:** Commands in Neo DOS; the Gramophone window (GRAMOPHONE) plays music.
+- **Keys:** Commands in Neo DOS; the Hi Fi Sound Box window (SOUNDBOX) plays music.
 - **Found by:** F1, `HELP TALAS`
 
 The first three things:
@@ -203,18 +216,200 @@ The first three things:
 2. Enter puts a clip on the track; Tab goes to the timeline, S cuts.
 3. Ctrl+E writes an .mlt for Shotcut; Esc keeps and closes.
 
-## 14. Gramophone · Disc
+## 14. Hi Fi Sound Box · Disc
 
 The CD player on the desk: a spinning disc, the list of tracks, big buttons; it keeps where you stopped.
 
 - **Based on:** Neo's own code (Rust), neo-wave.library; modelled on the 3DO CD Player (1993), CDTV (1991) and CD32 (1993).
-- **Keys:** Up, down, Enter, Space, N, P, S, left, right (5 s), the mouse; F1 help, F2 manual; GRAMOPHONE SKIN; MANUAL GRAMOPHONE, LEARN GRAMOPHONE.
-- **Found by:** F1, `HELP GRAMOPHONE`
+- **Keys:** Up, down, Enter, Space, N, P, S, left, right (5 s), the mouse; F1 help, F2 manual, O folder, V visualiser, R radio; SOUNDBOX SKIN; MANUAL SOUNDBOX, LEARN SOUNDBOX.
+- **Found by:** F1, `HELP SOUNDBOX`
 
 The first three things:
 
-1. GRAMOPHONE opens the window with the WAV files of DH0:Music/.
+1. SOUNDBOX (or GRAMOPHONE) opens the window with the WAV and MP3 files of DH0:Music/.
 2. The arrows choose, Enter plays, Space pauses.
 3. Esc keeps the place; next time Enter goes on.
+
+## 15. Production
+
+Makes music: four tracks of patterns, a song of up to 64 bars and a mixer; exports WAV, tracks and MIDI.
+
+- **Based on:** Neo's own code (Rust), neo-studio.library; modelled on FL Studio (1997), LMMS (2004) and Amiga trackers (1987).
+- **Keys:** 1 2 3, Space, Tab, arrows, Enter, , . + -, N B D X, I T M K L G, V, Q W, U, O S E, the mouse; F1 help, F2 manual; PRODUCTION NEW, SET, EXPORT, IMPORT; LEARN PRODUCTION.
+- **Found by:** F1, `HELP PRODUCTION`
+
+The first three things:
+
+1. PRODUCTION DEMO opens a ready čoček in 9/8.
+2. Space plays, a click puts or takes a note, Tab changes the track.
+3. 1 the notes, 2 the song, 3 the mixer; S saves, E exports.
+
+## 16. Sonic Catcher
+
+Records sound: a microphone, line in or a USB microphone, to WAV; meters, the wave and the takes.
+
+- **Based on:** Neo's own code (Rust); modelled on AudioMaster (Amiga, 1987), Sound Recorder (Windows, 1990) and tape decks.
+- **Keys:** R, Space, I, K, + -, W, L, E, B, X, arrows, the mouse; F1 help, F2 manual; CATCH LIST, FROM, TEST, TO, QUALITY, GAIN, WAIT; LEARN CATCHER.
+- **Found by:** F1, `HELP CATCH`
+
+The first three things:
+
+1. CATCH opens the window; I chooses the input, + and - the gain.
+2. R starts and ends a take, Space plays it.
+3. L makes a louder copy, E opens the take in Wave.
+
+## 17. Sound fonts
+
+A sound for each of the system's 40 moments: a font per look, or your own from the editor.
+
+- **Based on:** Neo's own code, neo-sound.library; modelled on earcons (1989) and SonicFinder (Apple Macintosh, 1989).
+- **Keys:** Arrows, P, N, X, V, W, R, U, S, E, the mouse; F1 help, F2 manual; MANUAL SOUNDFONT, LEARN SOUNDFONT.
+- **Found by:** F1, `HELP SOUNDFONT`
+
+The first three things:
+
+1. SOUNDFONT USE AUTO, or Prefs › Sound › Follows the look.
+2. SOUNDFONT EDIT opens the window with all the moments.
+3. S keeps your font in SOUNDS: and turns it on.
+
+## 18. The icon editor
+
+Changes an icon set's colours and takes single icons from other sets; the desk and the Drawer change at once.
+
+- **Based on:** Neo's own code; modelled on IconEdit (AmigaOS 2.0, 1990) and MagicWB (1992).
+- **Keys:** Left and Right: the icon; Tab: the colour; T: from another set; O: from its own; Esc closes.
+- **Found by:** F1, `HELP ICONS`
+
+The first three things:
+
+1. Click a colour of the set, then a new colour.
+2. C opens the colour picker with a pipette.
+3. S keeps it as your set; F brings the factory colours back.
+
+## 19. Lessons
+
+Short lessons for the programs, with a card that stands beside the program and checks the step.
+
+- **Based on:** Neo's own code; modelled on AmigaTutor (Commodore, 1985) and HyperCard stacks (Apple, 1987).
+- **Keys:** Arrows and Enter: choose; 1 to 9: a lesson; Esc: back.
+- **Found by:** F1, `HELP LESSONS`
+
+The first three things:
+
+1. Enter opens a lesson.
+2. P tries it in the program itself.
+3. On the card: Check, then Next.
+
+## 20. Colour picker
+
+One colour picker for all of Neo: sliders, the Pirot kilim, the icons' colours, recent colours and a pipette.
+
+- **Based on:** Neo's own code; modelled on MUI 4's colour requester (MorphOS, 2005) and Deluxe Paint's pipette (1985).
+- **Keys:** Up and Down: the slider; Left and Right: the value; K: type a code; U: the one before; O: the opposite; Esc closes.
+- **Found by:** F1, `HELP COLOUR`
+
+The first three things:
+
+1. Click a colour or move a slider.
+2. P, then a click anywhere on the desk: takes that colour.
+3. Enter takes the colour; its code is in the clipboard, Ctrl+V types it.
+
+## 21. DreamCatcher notes
+
+A quick note from anywhere; the notes are plain text on your disk.
+
+- **Based on:** Neo's own code; modelled on Sidekick (Borland, 1984) and ToDo tools (Amiga, 1990s).
+- **Keys:** Win+D: a new note; NOTE DONE <n>: done; NOTE FIND <word>: looks for one.
+- **Found by:** F1, `HELP NOTES`
+
+The first three things:
+
+1. Win+D, type the thought, Enter.
+2. NOTE without words shows the notes.
+3. ASSIST NOTES ADD puts the ones with a date into Today.
+
+## 22. Today
+
+Today's tasks and the files you worked on, in one place.
+
+- **Based on:** Neo's own code; modelled on Things (Cultured Code, 2009) and Lotus Agenda (1988).
+- **Keys:** Help with a text (F8 in Quill) sends deadlines here.
+- **Found by:** F1, `HELP TODAY`
+
+The first three things:
+
+1. TODAY shows the list.
+2. TODAY ADD hand in the report by Friday
+3. TODAY DONE 1 takes the first task off.
+
+## 23. Neo BASIC
+
+The programming language built into Neo: words in Serbian and English, with Neo DOS and the programs within reach.
+
+- **Based on:** Neo's own code; modelled on AMOS (1990), SuperBASIC (Sinclair QL, 1984) and Galaksija BASIC (1983).
+- **Keys:** Ctrl+C stops a program; BASIC SHOW <file> SR|EN changes the words' language.
+- **Found by:** F1, `HELP BASIC`
+
+The first three things:
+
+1. BASIC PRINT 2+2 does one line.
+2. BASIC <file.bas> runs a program.
+3. After an error type HELP: it explains it.
+
+## 24. Prefs
+
+Every setting in one place, in groups; the search knows the words of Windows, the Mac and the Amiga too.
+
+- **Based on:** Neo's own code; modelled on Prefs (AmigaOS 2.0, 1990) and System Preferences (Mac OS X, 2001).
+- **Keys:** Arrows and Enter: a group; Esc: back. ENVARC RESTORE brings an old value back.
+- **Found by:** F1, `HELP PREFS`
+
+The first three things:
+
+1. Win+comma opens the settings of the program in front.
+2. Click a group, then a switch: it works at once.
+3. PREFS FIND <word> finds a setting.
+
+## 25. Sheet
+
+Small tables with formulas from .csv and .xlsx files.
+
+- **Based on:** Neo's own code; modelled on VisiCalc (1979) and TurboCalc (Amiga, 1993).
+- **Keys:** SHEET ? gives the template; QUILL opens a .csv as text.
+- **Found by:** F1, `HELP SHEET`
+
+The first three things:
+
+1. SHEET <file> shows the table.
+2. SHEET <file> CELL B2 shows a cell and its formula.
+3. SHEET <file> SAVE <new.xlsx> keeps it in the other form.
+
+## 26. Arena 22
+
+A 2.5D game: get through the arena, with sound from the right place.
+
+- **Based on:** Neo's own code on neo-25dgui.library; modelled on the isometric games of the ZX Spectrum (1984).
+- **Keys:** GAMESOUND VOLUME changes the game's volume.
+- **Found by:** F1, `HELP ARENA`
+
+The first three things:
+
+1. Start it: ARENA22.
+2. The arrows move you.
+3. Esc leaves the game.
+
+## 27. Voyager
+
+Neo's web browser. Today it shows About Voyager and keeps links; web pages come with the Linux box.
+
+- **Based on:** A Neo shell around WebKit (later); named after the Voyager probes (NASA, 1977).
+- **Keys:** A link in Quill shows its address before it opens.
+- **Found by:** F1, `HELP VOYAGER`
+
+The first three things:
+
+1. VOYAGER shows the platinum ball.
+2. BOOKMARKS IMPORT <file> brings bookmarks in.
+3. BOOKMARKS FIND <word> looks through them.
 
 Inspired by: the Amiga Workbench manual (Commodore, 1985), the Macintosh owner's guide (Apple, 1984); Serbian angle: *Računari u vašoj kući* (Galaksija, 1984).

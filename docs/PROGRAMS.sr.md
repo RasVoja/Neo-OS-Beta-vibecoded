@@ -12,14 +12,27 @@ Pisano uputstvo za Neo radni sto i osnovne programe (korak 734). Svaka strana ov
 | 4 | Domar | Ko radi i koliko: zadaci, procesor, temperatura; drži ili pusti program. |
 | 5 | Fioka | Fajlovi jednog diska kao ikone, napravljene od samih fajlova. |
 | 6 | Neo SysInfo i Merač | Brzina ovog računara prema Pi 5, Zen 2 i Intel računarima; Merač pokazuje VRAM, RAM i disk. |
-| 7 | Gramofon › Talas | Uređivač zvuka: seci, utišaj, pojačaj, odjek, markeri i regioni. |
+| 7 | Hi Fi Sound Box › Talas | Uređivač zvuka: seci, utišaj, pojačaj, odjek, markeri i regioni. |
 | 8 | Testerski sto | Spisak test zadataka ovog ISO-a, sa Prošlo / Palo / Preskočeno i izvozom. |
 | 9 | Obnova | Osvežava instalirani Neo sa fleša: pokaže šta je novo, jedno dugme, i povratak na raniju verziju. |
 | 10 | Zaključan ekran | Prekriva sto dok nisi tu; PIN otključava, a nijedan program ne vidi šta kucaš. |
 | 11 | Pero | Program za pisanje: tekst, Markdown i HTML, izvoz u PDF, EPUB i HTML. |
 | 12 | Soba 2.5D | Fascikla kao soba: fajlovi su predmeti na podu (sveska, ram, ploča, rolna filma, kutija). |
 | 13 | NeoFilm | Mala montažna soba: klipovi u nizu, rez, naslov i muzika, izvoz za Shotcut. |
-| 14 | Gramofon · Disk | CD plejer na stolu: disk koji se vrti, spisak pesama, velika dugmad; pamti gde si stao. |
+| 14 | Hi Fi Sound Box · Disk | CD plejer na stolu: disk koji se vrti, spisak pesama, velika dugmad; pamti gde si stao. |
+| 15 | Produkcija | Pravi muziku: četiri trake sa paternima, pesma do 64 takta i mikser; izvozi WAV, trake i MIDI. |
+| 16 | Sonic Catcher | Snima zvuk: mikrofon, linijski ulaz ili USB mikrofon, u WAV; merači, talas i spisak snimaka. |
+| 17 | Zvučni fontovi | Zvuk za svaki od 40 trenutaka sistema: font po izgledu, ili tvoj iz uređivača. |
+| 18 | Uređivač ikona | Menja boje seta ikona i uzima pojedine ikone iz drugih setova; sto i Fioka se menjaju odmah. |
+| 19 | Lekcije | Kratke lekcije za programe, sa karticom koja stoji pored programa i proverava korak. |
+| 20 | Birač boja | Jedan birač boja za ceo Neo: klizači, pirotski ćilim, boje ikona, skorašnje boje i pipeta. |
+| 21 | DreamCatcher beleške | Brza beleška sa bilo kog mesta; beleške su običan tekst na tvom disku. |
+| 22 | Danas | Zadaci za danas i fajlovi na kojima si radio, na jednom mestu. |
+| 23 | Neo BASIC | Programski jezik ugrađen u Neo: naredbe na srpskom i engleskom, a Neo DOS i programi su mu na dohvat ruke. |
+| 24 | Podešavanja | Sva podešavanja na jednom mestu, po grupama; pretraga razume i reči iz Windowsa, Mac-a i Amige. |
+| 25 | Tablica | Male tabele sa formulama iz fajlova .csv i .xlsx. |
+| 26 | Arena 22 | Igra u 2.5D: prođi arenu, sa zvukom sa pravog mesta. |
+| 27 | Putnik | Neov pregledač. Danas otvara prozor O Putniku i pamti linkove; veb strane dolaze uz Linux kutiju. |
 
 ## 1. Neo DOS
 
@@ -82,13 +95,13 @@ Prve tri stvari:
 Fajlovi jednog diska kao ikone, napravljene od samih fajlova.
 
 - **Zasnovano na:** Neo kod; ugledano na Workbench fioke (Amiga, 1985).
-- **Tasteri:** Miš; X zatvara.
+- **Tasteri:** Strelice biraju; H (F3) skriveni; N (F4) beleške; L veza; desni klik meni; Esc nazad u Neo DOS.
 - **Nalazi se sa:** F1, `HELP DRAWER`
 
 Prve tri stvari:
 
-1. DRAWER DH0: otvara fioku.
-2. Dupli klik otvara fajl.
+1. DRAWER DH0: GO otvara fioku sa tasterima i mišem.
+2. Klik bira ikonu, drugi klik ili Enter je otvara.
 3. DATATYPE <fajl> kaže šta je fajl.
 
 ## 6. Neo SysInfo i Merač
@@ -105,12 +118,12 @@ Prve tri stvari:
 2. BENCH meri, BENCH SAVE čuva rezultat.
 3. AVAIL pokazuje memoriju na Amiga način.
 
-## 7. Gramofon › Talas
+## 7. Hi Fi Sound Box › Talas
 
 Uređivač zvuka: seci, utišaj, pojačaj, odjek, markeri i regioni.
 
 - **Zasnovano na:** neo-wave.library; ugledano na Audacity (2000) i Sound Forge (1993).
-- **Tasteri:** Naredbe u Neo DOS-u; muziku pušta prozor Gramofona (GRAMOFON).
+- **Tasteri:** Naredbe u Neo DOS-u; muziku pušta prozor Hi Fi Sound Box (SOUNDBOX).
 - **Nalazi se sa:** F1, `HELP TALAS`
 
 Prve tri stvari:
@@ -203,18 +216,200 @@ Prve tri stvari:
 2. Enter stavlja klip na traku; Tab vodi na traku, S seče.
 3. Ctrl+E piše .mlt za Shotcut; Esc čuva i zatvara.
 
-## 14. Gramofon · Disk
+## 14. Hi Fi Sound Box · Disk
 
 CD plejer na stolu: disk koji se vrti, spisak pesama, velika dugmad; pamti gde si stao.
 
 - **Zasnovano na:** Neo kod (Rust), neo-wave.library; ugledano na 3DO CD Player (1993), CDTV (1991) i CD32 (1993).
-- **Tasteri:** Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik; GRAMOFON SKIN; PRIRUCNIK GRAMOFON, UCI GRAMOFON.
-- **Nalazi se sa:** F1, `HELP GRAMOPHONE`
+- **Tasteri:** Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik, O fascikla, V vizuelizator, R radio; SOUNDBOX SKIN; PRIRUCNIK SOUNDBOX, UCI SOUNDBOX.
+- **Nalazi se sa:** F1, `HELP SOUNDBOX`
 
 Prve tri stvari:
 
-1. GRAMOFON otvara prozor sa WAV fajlovima iz DH0:Music/.
+1. SOUNDBOX (i GRAMOFON) otvara prozor sa WAV i MP3 fajlovima iz DH0:Music/.
 2. Strelice biraju, Enter pušta, Razmak pauzira.
 3. Esc pamti mesto; sledeći put Enter nastavlja.
+
+## 15. Produkcija
+
+Pravi muziku: četiri trake sa paternima, pesma do 64 takta i mikser; izvozi WAV, trake i MIDI.
+
+- **Zasnovano na:** Neo kod (Rust), neo-studio.library; ugledano na FL Studio (1997), LMMS (2004) i Amiga trekere (1987).
+- **Tasteri:** 1 2 3, Razmak, Tab, strelice, Enter, , . + -, N B D X, I T M K L G, V, Q W, U, O S E, miš; F1 pomoć, F2 priručnik; PRODUKCIJA NEW, SET, EXPORT, IMPORT; UCI PRODUKCIJA.
+- **Nalazi se sa:** F1, `HELP PRODUCTION`
+
+Prve tri stvari:
+
+1. PRODUKCIJA DEMO otvara gotov čoček u 9/8.
+2. Razmak pušta, klik stavlja ili skida notu, Tab menja traku.
+3. 1 note, 2 pesma, 3 mikser; S čuva, E izvozi.
+
+## 16. Sonic Catcher
+
+Snima zvuk: mikrofon, linijski ulaz ili USB mikrofon, u WAV; merači, talas i spisak snimaka.
+
+- **Zasnovano na:** Neo kod (Rust); ugledano na AudioMaster (Amiga, 1987), Sound Recorder (Windows, 1990) i kasetofone.
+- **Tasteri:** R, Razmak, I, K, + -, W, L, E, B, X, strelice, miš; F1 pomoć, F2 priručnik; UHVATI SPISAK, SA, PROBA, U, KVALITET, POJACANJE, CEKAJ; UCI CATCHER.
+- **Nalazi se sa:** F1, `HELP CATCH`
+
+Prve tri stvari:
+
+1. UHVATI otvara prozor; I bira ulaz, + i - pojačanje.
+2. R počinje i završava snimak, Razmak ga pušta.
+3. L pravi glasniju kopiju, E otvara snimak u Talasu.
+
+## 17. Zvučni fontovi
+
+Zvuk za svaki od 40 trenutaka sistema: font po izgledu, ili tvoj iz uređivača.
+
+- **Zasnovano na:** Neo kod, neo-sound.library; ugledano na earcons (1989) i SonicFinder (Apple Macintosh, 1989).
+- **Tasteri:** Strelice, P, N, X, V, W, R, U, S, E, miš; F1 pomoć, F2 priručnik; PRIRUCNIK ZVUCNIFONT, UCI ZVUCNIFONT.
+- **Nalazi se sa:** F1, `HELP SOUNDFONT`
+
+Prve tri stvari:
+
+1. SOUNDFONT USE AUTO, ili Podešavanja › Zvuk › Prati izgled.
+2. ZVUCNIFONT UREDI otvara prozor sa svim trenucima.
+3. S čuva tvoj font u SOUNDS: i pali ga.
+
+## 18. Uređivač ikona
+
+Menja boje seta ikona i uzima pojedine ikone iz drugih setova; sto i Fioka se menjaju odmah.
+
+- **Zasnovano na:** Neo kod; ugledano na IconEdit (AmigaOS 2.0, 1990) i MagicWB (1992).
+- **Tasteri:** Levo i desno: ikona; Tab: boja; T: iz drugog seta; O: iz svog; Esc zatvara.
+- **Nalazi se sa:** F1, `HELP ICONS`
+
+Prve tri stvari:
+
+1. Klikni boju seta, pa novu boju.
+2. C otvara birač boja sa pipetom.
+3. S čuva kao tvoj set; F vraća fabričke boje.
+
+## 19. Lekcije
+
+Kratke lekcije za programe, sa karticom koja stoji pored programa i proverava korak.
+
+- **Zasnovano na:** Neo kod; ugledano na AmigaTutor (Commodore, 1985) i HyperCard stekove (Apple, 1987).
+- **Tasteri:** Strelice i Enter: izbor; 1 do 9: lekcija; Esc: nazad.
+- **Nalazi se sa:** F1, `HELP LESSONS`
+
+Prve tri stvari:
+
+1. Enter otvara lekciju.
+2. P je probaš u samom programu.
+3. Na kartici: Proveri, pa Dalje.
+
+## 20. Birač boja
+
+Jedan birač boja za ceo Neo: klizači, pirotski ćilim, boje ikona, skorašnje boje i pipeta.
+
+- **Zasnovano na:** Neo kod; ugledano na birač boja iz MUI 4 (MorphOS, 2005) i pipetu Deluxe Paint-a (1985).
+- **Tasteri:** Gore i dole: klizač; levo i desno: vrednost; K: upiši kod; U: prethodna; O: suprotna; Esc zatvara.
+- **Nalazi se sa:** F1, `HELP COLOUR`
+
+Prve tri stvari:
+
+1. Klikni boju ili pomeri klizač.
+2. P, pa klik bilo gde na stolu: uzima tu boju.
+3. Enter uzima boju; kod je u ostavi, Ctrl+V ga kuca.
+
+## 21. DreamCatcher beleške
+
+Brza beleška sa bilo kog mesta; beleške su običan tekst na tvom disku.
+
+- **Zasnovano na:** Neo kod; ugledano na Sidekick (Borland, 1984) i ToDo (AmigaOS, 1990-ih).
+- **Tasteri:** Win+D: nova beleška; NOTE DONE <n>: gotova; NOTE FIND <reč>: traži.
+- **Nalazi se sa:** F1, `HELP NOTES`
+
+Prve tri stvari:
+
+1. Win+D, otkucaj misao, Enter.
+2. ZABELEZI bez reči pokazuje beleške.
+3. POMOZI BELESKE DODAJ stavlja one sa datumom u Danas.
+
+## 22. Danas
+
+Zadaci za danas i fajlovi na kojima si radio, na jednom mestu.
+
+- **Zasnovano na:** Neo kod; ugledano na Things (Cultured Code, 2009) i Lotus Agenda (1988).
+- **Tasteri:** Pomoć uz tekst (F8 u Peru) šalje rokove ovde.
+- **Nalazi se sa:** F1, `HELP TODAY`
+
+Prve tri stvari:
+
+1. DANAS pokazuje listu.
+2. DANAS DODAJ predaj izveštaj do petka
+3. DANAS GOTOVO 1 skida prvi zadatak.
+
+## 23. Neo BASIC
+
+Programski jezik ugrađen u Neo: naredbe na srpskom i engleskom, a Neo DOS i programi su mu na dohvat ruke.
+
+- **Zasnovano na:** Neo kod; ugledano na AMOS (1990), SuperBASIC (Sinclair QL, 1984) i Galaksija BASIC (1983).
+- **Tasteri:** Ctrl+C prekida program; BASIC SHOW <fajl> SR|EN menja jezik reči.
+- **Nalazi se sa:** F1, `HELP BASIC`
+
+Prve tri stvari:
+
+1. BASIC PRINT 2+2 radi jedan red.
+2. BASIC <fajl.bas> pokreće program.
+3. Posle greške otkucaj HELP: objasni je.
+
+## 24. Podešavanja
+
+Sva podešavanja na jednom mestu, po grupama; pretraga razume i reči iz Windowsa, Mac-a i Amige.
+
+- **Zasnovano na:** Neo kod; ugledano na Prefs (AmigaOS 2.0, 1990) i System Preferences (Mac OS X, 2001).
+- **Tasteri:** Strelice i Enter: grupa; Esc: nazad. ENVARC RESTORE vraća staru vrednost.
+- **Nalazi se sa:** F1, `HELP PREFS`
+
+Prve tri stvari:
+
+1. Win+zarez otvara podešavanja programa ispred.
+2. Klikni grupu, pa prekidač: važi odmah.
+3. PREFS FIND <reč> nalazi podešavanje.
+
+## 25. Tablica
+
+Male tabele sa formulama iz fajlova .csv i .xlsx.
+
+- **Zasnovano na:** Neo kod; ugledano na VisiCalc (1979) i TurboCalc (Amiga, 1993).
+- **Tasteri:** SHEET ? daje šablon; PERO otvara .csv kao tekst.
+- **Nalazi se sa:** F1, `HELP SHEET`
+
+Prve tri stvari:
+
+1. SHEET <fajl> pokazuje tabelu.
+2. SHEET <fajl> CELL B2 pokazuje ćeliju i njenu formulu.
+3. SHEET <fajl> SAVE <novi.xlsx> čuva u drugom obliku.
+
+## 26. Arena 22
+
+Igra u 2.5D: prođi arenu, sa zvukom sa pravog mesta.
+
+- **Zasnovano na:** Neo kod na neo-25dgui.library; ugledano na izometrijske igre sa ZX Spectrum-a (1984).
+- **Tasteri:** GAMESOUND VOLUME menja jačinu igre.
+- **Nalazi se sa:** F1, `HELP ARENA`
+
+Prve tri stvari:
+
+1. Pokreni: ARENA22.
+2. Strelice te pomeraju.
+3. Esc izlazi iz igre.
+
+## 27. Putnik
+
+Neov pregledač. Danas otvara prozor O Putniku i pamti linkove; veb strane dolaze uz Linux kutiju.
+
+- **Zasnovano na:** Neo ljuska oko WebKit-a (kasnije); ime po sondama Voyager (NASA, 1977).
+- **Tasteri:** Link sa Peru vidiš celim pre otvaranja.
+- **Nalazi se sa:** F1, `HELP VOYAGER`
+
+Prve tri stvari:
+
+1. PUTNIK pokazuje platinastu kuglu.
+2. BOOKMARKS IMPORT <fajl> uvozi obeleživače.
+3. BOOKMARKS FIND <reč> ih pretražuje.
 
 Inspirisano: priručnik za Amiga Workbench (Commodore, 1985), Macintosh owner's guide (Apple, 1984); srpski ugao: *Računari u vašoj kući* (Galaksija, 1984).

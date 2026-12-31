@@ -479,6 +479,7 @@ fn run() -> Result<i64, Error> {
                 continue;
             }
             match event {
+                Event::Release { .. } | Event::Colour(_) => {}
                 Event::Quit => {
                     // The window goes with the program.
                     let _ = t.win.close();

@@ -4413,6 +4413,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Tested in QEMU: PICTO (kafa, kuća), FAVS ADD and the tiles, PLUMB of a link and of an address, MACRO RECORD, STOP and BASIC, BASIC in Serbian keywords (1 to 3) and BASIC SHOW in Cyrillic, Tab on `plu`, WHATNOW after an unknown command, TEMPLATE USE, MEETPOINT, LANG KEYWORDS, ADDRESS typed and refused from a script, ASSIGN LAYERS, TABLE with WHERE and SORT, OUTBOX ADD, list and UNDO, QUILL MAP, DIR and TYPE inside a disc image, STARTER (its answers ran SETENV and PAPER), TTP with the last parameters offered again, FAVS RUN, MACRO PLAY, PLUMB ADD and RULES, Tab listing the names that fit. Not tried yet: OUTBOX SEND and the tidy-up (no program here sets `.tmp` values yet).
 - About 950 h (815 60, 980 40, 239 60, 240 50, 983 30, 345 40, 165 40, 166 40, 994 50, 997 50, 244 40, 256 60, 198 40, 199 40, 214 30, 242 40, 923b 40, 351 30, 213 20, 215b 30, menus, help and docs 60, fixes 20; about 5.9 person-months).
 
+## Round 96 of 31 December 2026: the rest of the menus, Neo Kit's lists and colours, F1 everywhere (1412, 617 to 619, 733)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1412 | a right click opens a menu in Lessons, the icon editor, the sound font editor, the 2.5D Room, the test tasks and Neo Kit windows too; it chooses what is under the pointer first, greyed rows say what cannot be done now | one table per window (`ctxrun::row`, `Ctx::table`); each row is a key of the window |
+| 617 | lists with columns: a click on a title sorts, a drag moves the column; a second click or F2 edits in place; tabs with + and x, moved by drag; button sets Follow the look, Flat, Rounded, *Iskra* (Prefs › Look) | `columns`, `edit`, `sortcolumn`; `UI DRAG`, `UI EDIT`, `UI BUTTONS`; `Ui::part`, `Ui::release`, `EVENT_RELEASE` for windows that ask |
+| 618 | round lamps, each state with its own mark | `Paint::lamp`, `Paint::button` |
+| 619 | `COLOUR` (SR `BOJA`): six sliders, the Pirot kilim, the icons' colours, the last eight, a pipette for any place on the desk; Enter copies the code; the icon editor uses it (C) | `COLOUR #C0302A`, `COLOUR LAST`, `ENVARC:colours`, `WINDOW_PICK`, `EVENT_COLOUR` |
+| 733 | F1 works in Icons, Lessons, Colour and the Room while they are open; ten more short help pages | `HELP PROGRAMS` (27), `Ctx::with_help`; PROGRAMS.md from the same source |
+
+- Fixed: *Sound settings* in the menus of Sonic Catcher, Production and the sound font editor opened Network; a right click counted as a left one in five windows; two lines of the icon editor lay over each other; the boot test's assistance block gave back an empty disk.
+- Host tests: neo-ui 19 (columns, drags, editing in place, tabs). In QEMU by picture and by boot blocks. **Not tested on a real PC.**
+- Not yet: a list that remembers its columns' order, background work of K38 as its own list (the Caretaker shows it), menus in Sheet, Photos and Voyager's windows, which are not coded yet.
+- About 240 h (1412 60, 617 to 619 130, 733 50; 1.5 person-months). Running total about 291.0 person-months, 5.44 % of 5 350.
+
 ## Round 95 of 31 December 2026: assistance without a model (1428)
 
 | Part | End user | Power user |

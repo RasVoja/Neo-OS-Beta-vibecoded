@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 17] = [
+pub const PAGES: [Page; 27] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -374,6 +374,86 @@ pub const PAGES: [Page; 17] = [
             "Arrows, P, N, X, V, W, R, U, S, E, the mouse; F1 help, F2 manual; MANUAL SOUNDFONT, LEARN SOUNDFONT.",
         ),
     },
+    Page {
+        keys: &["icons", "ikone", "icon editor"],
+        name: ("Uređivač ikona", "The icon editor"),
+        what: ("Menja boje seta ikona i uzima pojedine ikone iz drugih setova; sto i Fioka se menjaju odmah.", "Changes an icon set's colours and takes single icons from other sets; the desk and the Drawer change at once."),
+        based: ("Neo kod; ugledano na IconEdit (AmigaOS 2.0, 1990) i MagicWB (1992).", "Neo's own code; modelled on IconEdit (AmigaOS 2.0, 1990) and MagicWB (1992)."),
+        first: [("Klikni boju seta, pa novu boju.", "Click a colour of the set, then a new colour."), ("C otvara birač boja sa pipetom.", "C opens the colour picker with a pipette."), ("S čuva kao tvoj set; F vraća fabričke boje.", "S keeps it as your set; F brings the factory colours back.")],
+        keys_help: ("Levo i desno: ikona; Tab: boja; T: iz drugog seta; O: iz svog; Esc zatvara.", "Left and Right: the icon; Tab: the colour; T: from another set; O: from its own; Esc closes."),
+    },
+    Page {
+        keys: &["lessons", "lekcije", "tutorials", "learn", "uci", "uči"],
+        name: ("Lekcije", "Lessons"),
+        what: ("Kratke lekcije za programe, sa karticom koja stoji pored programa i proverava korak.", "Short lessons for the programs, with a card that stands beside the program and checks the step."),
+        based: ("Neo kod; ugledano na AmigaTutor (Commodore, 1985) i HyperCard stekove (Apple, 1987).", "Neo's own code; modelled on AmigaTutor (Commodore, 1985) and HyperCard stacks (Apple, 1987)."),
+        first: [("Enter otvara lekciju.", "Enter opens a lesson."), ("P je probaš u samom programu.", "P tries it in the program itself."), ("Na kartici: Proveri, pa Dalje.", "On the card: Check, then Next.")],
+        keys_help: ("Strelice i Enter: izbor; 1 do 9: lekcija; Esc: nazad.", "Arrows and Enter: choose; 1 to 9: a lesson; Esc: back."),
+    },
+    Page {
+        keys: &["colour", "color", "boja"],
+        name: ("Birač boja", "Colour picker"),
+        what: ("Jedan birač boja za ceo Neo: klizači, pirotski ćilim, boje ikona, skorašnje boje i pipeta.", "One colour picker for all of Neo: sliders, the Pirot kilim, the icons' colours, recent colours and a pipette."),
+        based: ("Neo kod; ugledano na birač boja iz MUI 4 (MorphOS, 2005) i pipetu Deluxe Paint-a (1985).", "Neo's own code; modelled on MUI 4's colour requester (MorphOS, 2005) and Deluxe Paint's pipette (1985)."),
+        first: [("Klikni boju ili pomeri klizač.", "Click a colour or move a slider."), ("P, pa klik bilo gde na stolu: uzima tu boju.", "P, then a click anywhere on the desk: takes that colour."), ("Enter uzima boju; kod je u ostavi, Ctrl+V ga kuca.", "Enter takes the colour; its code is in the clipboard, Ctrl+V types it.")],
+        keys_help: ("Gore i dole: klizač; levo i desno: vrednost; K: upiši kod; U: prethodna; O: suprotna; Esc zatvara.", "Up and Down: the slider; Left and Right: the value; K: type a code; U: the one before; O: the opposite; Esc closes."),
+    },
+    Page {
+        keys: &["notes", "note", "beleske", "beleške", "zabelezi", "dreamcatcher", "dream catcher"],
+        name: ("DreamCatcher beleške", "DreamCatcher notes"),
+        what: ("Brza beleška sa bilo kog mesta; beleške su običan tekst na tvom disku.", "A quick note from anywhere; the notes are plain text on your disk."),
+        based: ("Neo kod; ugledano na Sidekick (Borland, 1984) i ToDo (AmigaOS, 1990-ih).", "Neo's own code; modelled on Sidekick (Borland, 1984) and ToDo tools (Amiga, 1990s)."),
+        first: [("Win+D, otkucaj misao, Enter.", "Win+D, type the thought, Enter."), ("ZABELEZI bez reči pokazuje beleške.", "NOTE without words shows the notes."), ("POMOZI BELESKE DODAJ stavlja one sa datumom u Danas.", "ASSIST NOTES ADD puts the ones with a date into Today.")],
+        keys_help: ("Win+D: nova beleška; NOTE DONE <n>: gotova; NOTE FIND <reč>: traži.", "Win+D: a new note; NOTE DONE <n>: done; NOTE FIND <word>: looks for one."),
+    },
+    Page {
+        keys: &["today", "danas"],
+        name: ("Danas", "Today"),
+        what: ("Zadaci za danas i fajlovi na kojima si radio, na jednom mestu.", "Today's tasks and the files you worked on, in one place."),
+        based: ("Neo kod; ugledano na Things (Cultured Code, 2009) i Lotus Agenda (1988).", "Neo's own code; modelled on Things (Cultured Code, 2009) and Lotus Agenda (1988)."),
+        first: [("DANAS pokazuje listu.", "TODAY shows the list."), ("DANAS DODAJ predaj izveštaj do petka", "TODAY ADD hand in the report by Friday"), ("DANAS GOTOVO 1 skida prvi zadatak.", "TODAY DONE 1 takes the first task off.")],
+        keys_help: ("Pomoć uz tekst (F8 u Peru) šalje rokove ovde.", "Help with a text (F8 in Quill) sends deadlines here."),
+    },
+    Page {
+        keys: &["basic", "neo basic"],
+        name: ("Neo BASIC", "Neo BASIC"),
+        what: ("Programski jezik ugrađen u Neo: naredbe na srpskom i engleskom, a Neo DOS i programi su mu na dohvat ruke.", "The programming language built into Neo: words in Serbian and English, with Neo DOS and the programs within reach."),
+        based: ("Neo kod; ugledano na AMOS (1990), SuperBASIC (Sinclair QL, 1984) i Galaksija BASIC (1983).", "Neo's own code; modelled on AMOS (1990), SuperBASIC (Sinclair QL, 1984) and Galaksija BASIC (1983)."),
+        first: [("BASIC PRINT 2+2 radi jedan red.", "BASIC PRINT 2+2 does one line."), ("BASIC <fajl.bas> pokreće program.", "BASIC <file.bas> runs a program."), ("Posle greške otkucaj HELP: objasni je.", "After an error type HELP: it explains it.")],
+        keys_help: ("Ctrl+C prekida program; BASIC SHOW <fajl> SR|EN menja jezik reči.", "Ctrl+C stops a program; BASIC SHOW <file> SR|EN changes the words' language."),
+    },
+    Page {
+        keys: &["prefs", "podesavanja", "podešavanja", "settings"],
+        name: ("Podešavanja", "Prefs"),
+        what: ("Sva podešavanja na jednom mestu, po grupama; pretraga razume i reči iz Windowsa, Mac-a i Amige.", "Every setting in one place, in groups; the search knows the words of Windows, the Mac and the Amiga too."),
+        based: ("Neo kod; ugledano na Prefs (AmigaOS 2.0, 1990) i System Preferences (Mac OS X, 2001).", "Neo's own code; modelled on Prefs (AmigaOS 2.0, 1990) and System Preferences (Mac OS X, 2001)."),
+        first: [("Win+zarez otvara podešavanja programa ispred.", "Win+comma opens the settings of the program in front."), ("Klikni grupu, pa prekidač: važi odmah.", "Click a group, then a switch: it works at once."), ("PREFS FIND <reč> nalazi podešavanje.", "PREFS FIND <word> finds a setting.")],
+        keys_help: ("Strelice i Enter: grupa; Esc: nazad. ENVARC RESTORE vraća staru vrednost.", "Arrows and Enter: a group; Esc: back. ENVARC RESTORE brings an old value back."),
+    },
+    Page {
+        keys: &["sheet", "tablica"],
+        name: ("Tablica", "Sheet"),
+        what: ("Male tabele sa formulama iz fajlova .csv i .xlsx.", "Small tables with formulas from .csv and .xlsx files."),
+        based: ("Neo kod; ugledano na VisiCalc (1979) i TurboCalc (Amiga, 1993).", "Neo's own code; modelled on VisiCalc (1979) and TurboCalc (Amiga, 1993)."),
+        first: [("SHEET <fajl> pokazuje tabelu.", "SHEET <file> shows the table."), ("SHEET <fajl> CELL B2 pokazuje ćeliju i njenu formulu.", "SHEET <file> CELL B2 shows a cell and its formula."), ("SHEET <fajl> SAVE <novi.xlsx> čuva u drugom obliku.", "SHEET <file> SAVE <new.xlsx> keeps it in the other form.")],
+        keys_help: ("SHEET ? daje šablon; PERO otvara .csv kao tekst.", "SHEET ? gives the template; QUILL opens a .csv as text."),
+    },
+    Page {
+        keys: &["arena", "arena22", "arena 22"],
+        name: ("Arena 22", "Arena 22"),
+        what: ("Igra u 2.5D: prođi arenu, sa zvukom sa pravog mesta.", "A 2.5D game: get through the arena, with sound from the right place."),
+        based: ("Neo kod na neo-25dgui.library; ugledano na izometrijske igre sa ZX Spectrum-a (1984).", "Neo's own code on neo-25dgui.library; modelled on the isometric games of the ZX Spectrum (1984)."),
+        first: [("Pokreni: ARENA22.", "Start it: ARENA22."), ("Strelice te pomeraju.", "The arrows move you."), ("Esc izlazi iz igre.", "Esc leaves the game.")],
+        keys_help: ("GAMESOUND VOLUME menja jačinu igre.", "GAMESOUND VOLUME changes the game's volume."),
+    },
+    Page {
+        keys: &["voyager", "putnik", "browser", "pregledac", "pregledač"],
+        name: ("Putnik", "Voyager"),
+        what: ("Neov pregledač. Danas otvara prozor O Putniku i pamti linkove; veb strane dolaze uz Linux kutiju.", "Neo's web browser. Today it shows About Voyager and keeps links; web pages come with the Linux box."),
+        based: ("Neo ljuska oko WebKit-a (kasnije); ime po sondama Voyager (NASA, 1977).", "A Neo shell around WebKit (later); named after the Voyager probes (NASA, 1977)."),
+        first: [("PUTNIK pokazuje platinastu kuglu.", "VOYAGER shows the platinum ball."), ("BOOKMARKS IMPORT <fajl> uvozi obeleživače.", "BOOKMARKS IMPORT <file> brings bookmarks in."), ("BOOKMARKS FIND <reč> ih pretražuje.", "BOOKMARKS FIND <word> looks through them.")],
+        keys_help: ("Link sa Peru vidiš celim pre otvaranja.", "A link in Quill shows its address before it opens."),
+    },
 ];
 
 pub fn find(word: &str) -> Option<&'static Page> {
@@ -426,4 +506,49 @@ pub fn help(arg: &str) -> bool {
     }
     println!("{} {}", tr("Tasteri:", "Keys:"), tr(p.keys_help.0, p.keys_help.1));
     true
+}
+
+/// The page of `word` over a program's window (733, the rest): F1 works
+/// while Neo DOS is busy with that very window. Drawn as a panel in the
+/// middle; the window draws itself again after the next key or click.
+pub fn draw_over(win: &neo_gfx::Window, (w, h): (i32, i32), word: &str) {
+    const PAGE: u32 = 0xFBFAF6;
+    const INK: u32 = 0x1E1E1E;
+    const MUTED: u32 = 0x6A6A6A;
+    const ACCENT: u32 = 0x2F6FD0;
+    let Some(p) = find(word) else { return };
+    let c = &win.canvas;
+    let (x, wide) = (16, w - 32);
+    let cols = ((wide - 32) / 8) as usize;
+    let sr = crate::dos_lang() >= 2;
+    let pick = |t: &Pair| if sr { t.0 } else { t.1 };
+    // Once to count the lines, once to draw them.
+    let mut top = 0;
+    for pass in 0..2 {
+        let mut y = top + 12;
+        let mut line = |s: &'static str, indent: i32, col: u32| {
+            crate::manview::wrapped(s, cols - indent as usize, |l| {
+                if pass == 1 {
+                    c.text(x + 16 + indent * 8, y, tr(l, l).as_str(), 1, col);
+                }
+                y += 18;
+            });
+        };
+        line(pick(&p.name), 0, ACCENT);
+        line(pick(&p.what), 0, INK);
+        for f in &p.first {
+            line(pick(f), 2, INK);
+        }
+        line(pick(&p.keys_help), 0, INK);
+        line(pick(&p.based), 0, MUTED);
+        line(if sr { "Bilo koji taster ili klik zatvara." } else { "Any key or click closes this." }, 0, MUTED);
+        let tall = y - top + 8;
+        if pass == 0 {
+            top = ((h - tall) / 2).max(4);
+            c.rect(x, top, wide, tall, PAGE);
+            c.frame(x, top, wide, tall, ACCENT);
+            c.frame(x + 1, top + 1, wide - 2, tall - 2, ACCENT);
+        }
+    }
+    let _ = win.drawn();
 }
