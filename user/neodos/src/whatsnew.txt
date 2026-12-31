@@ -1,5 +1,6 @@
 # What is new in this release (step 765): one line each, Serbian|English, newest first.
 # Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Arena 22 je nova igra iz kokpita: miš i tasteri zajedno, droidi, rakete, jastučići za skok, prava fizika (Programi › Igre i odličja)|Arena 22 is a new game from the cockpit: mouse and keys together, droids, rockets, jump pads, real physics (Programs › Games and awards)
 Krupno slovo i jak kontrast u svakom programu: belo na crnom, jedan klizač (Podešavanja › Korisnik i profili) ili Win+A; crn pokazivač sa belom ivicom; lupa na Win i plus|Large letters and strong contrast in every program: white on black, one slider (Prefs › User and profiles) or Win+A; a black pointer with a white edge; a magnifier on Win+plus
 Podešeno za ovaj PC (UGODI, Podešavanja › Ekran i napajanje): Neo meri devet poslova i čuva najbrži način za tvoj procesor, disk i memoriju; Vrati jednim klikom|Tuned for this PC (TUNE, Prefs › Screen and power): Neo measures nine jobs and keeps the fastest way for your processor, disk and memory; Go back with one click
 Popravke: ikone diskova i stikova na stolu i HANGS opet rade; arhive i fotografije se otvaraju brže|Fixes: icons of disks and sticks on the desk and HANGS work again; archives and photos open sooner

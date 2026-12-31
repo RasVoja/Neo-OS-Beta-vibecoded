@@ -449,10 +449,23 @@ pub const PAGES: [Page; 28] = [
     Page {
         keys: &["arena", "arena22", "arena 22"],
         name: ("Arena 22", "Arena 22"),
-        what: ("Igra u 2.5D: prođi arenu, sa zvukom sa pravog mesta.", "A 2.5D game: get through the arena, with sound from the right place."),
-        based: ("Neo kod na neo-25dgui.library; ugledano na izometrijske igre sa ZX Spectrum-a (1984).", "Neo's own code on neo-25dgui.library; modelled on the isometric games of the ZX Spectrum (1984)."),
-        first: [("Pokreni: ARENA22.", "Start it: ARENA22."), ("Strelice te pomeraju.", "The arrows move you."), ("Esc izlazi iz igre.", "Esc leaves the game.")],
-        keys_help: ("GAMESOUND VOLUME menja jačinu igre.", "GAMESOUND VOLUME changes the game's volume."),
+        what: (
+            "Borba robota iz kokpita: Beograd na vodi 2126, tri runde, miš i tasteri.",
+            "Robots fighting, seen from the cockpit: Belgrade Waterfront 2126, three rounds, mouse and keys.",
+        ),
+        based: (
+            "Neo kod na neo-3dgui.library, sopstvena fizika; ugledano na Trex Warrior (Amiga, 1991).",
+            "Neo's own code on neo-3dgui.library, its own physics; modelled on Trex Warrior (Amiga, 1991).",
+        ),
+        first: [
+            ("Pokreni: ARENA22, pa Enter.", "Start it: ARENA22, then Enter."),
+            ("W A S D vozi, miš okreće, levi taster puca.", "W A S D drives, the mouse turns, the left button fires."),
+            ("Esc pauzira i vraća pokazivač; Esc još jednom izlazi.", "Esc pauses and gives the pointer back; Esc again leaves."),
+        ],
+        keys_help: (
+            "K upravljanje, F fizika, H savet, M zvuk. ARENA22 OPTIONS pokazuje kako je podešeno.",
+            "K controls, F physics, H a hint, M sound. ARENA22 OPTIONS says how it is set.",
+        ),
     },
     Page {
         keys: &["voyager", "putnik", "browser", "pregledac", "pregledač"],

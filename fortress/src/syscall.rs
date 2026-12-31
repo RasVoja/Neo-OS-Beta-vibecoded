@@ -216,7 +216,7 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
             }
             _ => Err(ERR_DENIED),
         },
-        25 => focus_keys(a0, a1),
+        25 => focus_keys(a0, a1, a2),
         26 => keyboard_layout(a0, a1),
         24 => port(a0, RIGHT_SEND).map(|p| !p.try_send(ipc::Message::new(a1, [a2, a3, sched::current_id()])) as u64),
         20 => match sched::with_current_process(|p| p.kind(a0)).flatten() {
@@ -1039,14 +1039,20 @@ fn irq_wait(handle: u64, also: u64) -> Result<u64, u64> {
 
 /// Keyboard bytes go to the port behind `target` (a send right is enough),
 /// or back to the console with `NO_HANDLE`. Needs the key focus capability.
-fn focus_keys(handle: u64, target: u64) -> Result<u64, u64> {
+/// With `hold` 1 the window in focus also holds the mouse and hears keys go
+/// down and up (step 1632); 2 lets them go.
+fn focus_keys(handle: u64, target: u64, hold: u64) -> Result<u64, u64> {
     match sched::with_current_process(|p| p.kind(handle)).flatten() {
         Some(Kind::KeyFocus) => {}
         Some(_) => return Err(ERR_DENIED),
         None => return Err(ERR_BAD_HANDLE),
     }
     let port = if target == NO_HANDLE { None } else { Some(port(target, RIGHT_SEND)?) };
-    crate::input::set_focus(port);
+    match (hold, port) {
+        (1, Some(p)) => crate::input::hold(p),
+        (2, _) => crate::input::let_go(),
+        (_, port) => crate::input::set_focus(port),
+    }
     Ok(0)
 }
 

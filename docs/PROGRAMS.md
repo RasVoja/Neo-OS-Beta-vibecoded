@@ -32,7 +32,7 @@ The written manual of Neo's desk and basic programs (step 734). Every page here 
 | 24 | Neo BASIC | The programming language built into Neo: words in Serbian and English, with Neo DOS and the programs within reach. |
 | 25 | Prefs | Every setting in one place, in groups; the search knows the words of Windows, the Mac and the Amiga too. |
 | 26 | Sheet | Small tables with formulas from .csv and .xlsx files. |
-| 27 | Arena 22 | A 2.5D game: get through the arena, with sound from the right place. |
+| 27 | Arena 22 | Robots fighting, seen from the cockpit: Belgrade Waterfront 2126, three rounds, mouse and keys. |
 | 28 | Voyager | Neo's web browser. Today it shows About Voyager and keeps links; web pages come with the Linux box. |
 
 ## 1. Neo DOS
@@ -401,17 +401,17 @@ The first three things:
 
 ## 27. Arena 22
 
-A 2.5D game: get through the arena, with sound from the right place.
+Robots fighting, seen from the cockpit: Belgrade Waterfront 2126, three rounds, mouse and keys.
 
-- **Based on:** Neo's own code on neo-25dgui.library; modelled on the isometric games of the ZX Spectrum (1984).
-- **Keys:** GAMESOUND VOLUME changes the game's volume.
+- **Based on:** Neo's own code on neo-3dgui.library, its own physics; modelled on Trex Warrior (Amiga, 1991).
+- **Keys:** K controls, F physics, H a hint, M sound. ARENA22 OPTIONS says how it is set.
 - **Found by:** F1, `HELP ARENA`
 
 The first three things:
 
-1. Start it: ARENA22.
-2. The arrows move you.
-3. Esc leaves the game.
+1. Start it: ARENA22, then Enter.
+2. W A S D drives, the mouse turns, the left button fires.
+3. Esc pauses and gives the pointer back; Esc again leaves.
 
 ## 28. Voyager
 

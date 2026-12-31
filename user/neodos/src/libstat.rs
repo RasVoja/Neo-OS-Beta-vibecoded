@@ -46,6 +46,10 @@ fn alias(name: &str) -> &'static str {
         "neo-zim" => "zim.datatype",
         "neo-font" => "diskfont.library",
         "neo-ui" => "intuition.library",
+        "neo-trophy" => "trophy.library",
+        "neo-25dgui" => "25dgui.library",
+        "neo-3dgui" => "3dgui.library",
+        "neo-3dsound" => "3dsound.library",
         _ => "-",
     }
 }

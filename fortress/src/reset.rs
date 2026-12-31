@@ -100,6 +100,7 @@ pub fn wanted(held: u32, code: u16) -> Option<bool> {
 /// A key went down or up (key codes as in neo-keys). Restarts the PC when
 /// a reset combination is complete.
 pub fn key(code: u16, down: bool) {
+    crate::input::raw_key(code, down);
     let b = bit(code);
     if b != 0 {
         if down {

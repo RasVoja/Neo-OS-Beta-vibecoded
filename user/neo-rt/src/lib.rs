@@ -669,6 +669,17 @@ pub const EVENT_COLOUR: u64 = 22;
 /// when it changes (step 1500): a0 the contrast, 0 as drawn, 1 black on
 /// white, 2 white on black.
 pub const EVENT_LOOK: u64 = 23;
+/// Events for a window that holds the mouse and the keys (`WINDOW_HOLD`,
+/// step 1632): `a0` = dx | dy << 32 (as i32), `a1` the buttons held (bit 0
+/// left, 1 right, 2 middle), or `HOLD_ENDED` when the hold is over.
+pub const EVENT_MOUSE: u64 = 24;
+/// The same: a key's code (neo-keys) in `a0`, `a1` 1 down, 0 up.
+pub const EVENT_HELD: u64 = 25;
+pub const HOLD_ENDED: u64 = 1 << 32;
+/// To the display: the sender's window, if it is in focus, holds the mouse
+/// and the keys (`a0` 1) or lets them go (0). The desk's own keys (Win and
+/// its shortcuts) and a new focus end it too.
+pub const WINDOW_HOLD: u64 = 57;
 /// To the display: the next click anywhere gives its colour to the
 /// window of the sender instead of clicking.
 pub const WINDOW_PICK: u64 = 56;
@@ -678,6 +689,12 @@ pub const WINDOW_PICK: u64 = 56;
 /// service gets.
 pub fn focus_keys(focus: Handle, port: Option<Handle>) -> Result<(), Error> {
     check(unsafe { syscall(25, focus, port.unwrap_or(NO_HANDLE), 0, 0) }).map(|_| ())
+}
+
+/// The window in focus holds the mouse and the keys, or lets them go
+/// (step 1632; the display service's call).
+pub fn hold_keys(focus: Handle, port: Handle, on: bool) -> Result<(), Error> {
+    check(unsafe { syscall(25, focus, port, if on { 1 } else { 2 }, 0) }).map(|_| ())
 }
 
 /// The keyboard layout (0 US, 1 Serbian Latin, 2 Serbian Cyrillic), shared

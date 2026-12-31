@@ -53,7 +53,79 @@ pub const EVENT_KEY: u64 = 18;
 /// Sends keyboard bytes to `port` from now on, or back to the console.
 /// (The serial console always types into the console.)
 pub fn set_focus(port: Option<alloc::sync::Arc<crate::ipc::Port>>) {
+    let_go();
     *FOCUS.lock() = port;
+}
+
+/// A game that holds the mouse and the keys (step 1632): the window in
+/// focus, when it asked the display service for it (`WINDOW_HOLD`). It
+/// hears every key going down and up, not only what is typed, and how the
+/// mouse moves; the desk's pointer stands still meanwhile. Only the window
+/// in focus can have it, so no program listens to keys typed elsewhere,
+/// and any key of the desk (the Win key and its shortcuts) or a new focus
+/// ends it.
+/// Inspired by: pointer lock (W3C, 2012), Quake's mouse look (1996).
+struct Hold {
+    port: alloc::sync::Arc<crate::ipc::Port>,
+    /// Movement not delivered yet (a full port loses none of it).
+    left: (i64, i64),
+    buttons: u64,
+}
+static HOLD: crate::sync::SpinLock<Option<Hold>> = crate::sync::SpinLock::new(None);
+/// A cheap look at whether there is a hold.
+static HELD: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+/// `EVENT_MOUSE` in neo-rt: a0 = dx | dy << 32 (as i32), a1 the buttons,
+/// or `LET_GO` when the hold ended.
+pub const EVENT_MOUSE: u64 = 24;
+/// `EVENT_HELD` in neo-rt: a0 the key's code (neo-keys), a1 1 down, 0 up.
+pub const EVENT_HELD: u64 = 25;
+const LET_GO: u64 = 1 << 32;
+
+/// The window in focus holds the mouse and the keys from now on.
+pub fn hold(port: alloc::sync::Arc<crate::ipc::Port>) {
+    *HOLD.lock() = Some(Hold { port, left: (0, 0), buttons: 0 });
+    HELD.store(true, Ordering::Relaxed);
+}
+
+/// Ends the hold, tells the window, and shows the pointer again.
+pub fn let_go() {
+    if !HELD.swap(false, Ordering::Relaxed) {
+        return;
+    }
+    let was = HOLD.lock().take();
+    if let Some(h) = was {
+        h.port.try_send(crate::ipc::Message::new(EVENT_MOUSE, [0, LET_GO, 0]));
+    }
+    crate::pointer::again();
+}
+
+/// The mouse moved: true when a window holds it.
+pub fn held_mouse(dx: i64, dy: i64, buttons: u64) -> bool {
+    if !HELD.load(Ordering::Relaxed) {
+        return false;
+    }
+    let mut hold = HOLD.lock();
+    let Some(h) = hold.as_mut() else { return false };
+    h.left = (h.left.0 + dx, h.left.1 + dy);
+    if h.left == (0, 0) && h.buttons == buttons {
+        return true;
+    }
+    let (x, y) = (h.left.0 as i32 as u32 as u64, h.left.1 as i32 as u32 as u64);
+    if h.port.try_send(crate::ipc::Message::new(EVENT_MOUSE, [x | y << 32, buttons & 7, 0])) {
+        h.left = (0, 0);
+        h.buttons = buttons;
+    }
+    true
+}
+
+/// A key went down or up (every keyboard driver says so).
+pub fn raw_key(code: u16, down: bool) {
+    if HELD.load(Ordering::Relaxed) {
+        if let Some(h) = HOLD.lock().as_ref() {
+            h.port.try_send(crate::ipc::Message::new(EVENT_HELD, [code as u64, down as u64, 0]));
+        }
+    }
 }
 
 /// Whether a window has the keyboard now (the terminal test waits for its
@@ -150,6 +222,7 @@ pub fn push_key(b: u8, modifiers: u64) {
         return;
     }
     if desk_key(b, modifiers) {
+        let_go();
         return;
     }
     if let Some(port) = FOCUS.lock().as_ref() {

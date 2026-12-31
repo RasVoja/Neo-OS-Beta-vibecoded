@@ -32,7 +32,7 @@ Pisano uputstvo za Neo radni sto i osnovne programe (korak 734). Svaka strana ov
 | 24 | Neo BASIC | Programski jezik ugrađen u Neo: naredbe na srpskom i engleskom, a Neo DOS i programi su mu na dohvat ruke. |
 | 25 | Podešavanja | Sva podešavanja na jednom mestu, po grupama; pretraga razume i reči iz Windowsa, Mac-a i Amige. |
 | 26 | Tablica | Male tabele sa formulama iz fajlova .csv i .xlsx. |
-| 27 | Arena 22 | Igra u 2.5D: prođi arenu, sa zvukom sa pravog mesta. |
+| 27 | Arena 22 | Borba robota iz kokpita: Beograd na vodi 2126, tri runde, miš i tasteri. |
 | 28 | Putnik | Neov pregledač. Danas otvara prozor O Putniku i pamti linkove; veb strane dolaze uz Linux kutiju. |
 
 ## 1. Neo DOS
@@ -401,17 +401,17 @@ Prve tri stvari:
 
 ## 27. Arena 22
 
-Igra u 2.5D: prođi arenu, sa zvukom sa pravog mesta.
+Borba robota iz kokpita: Beograd na vodi 2126, tri runde, miš i tasteri.
 
-- **Zasnovano na:** Neo kod na neo-25dgui.library; ugledano na izometrijske igre sa ZX Spectrum-a (1984).
-- **Tasteri:** GAMESOUND VOLUME menja jačinu igre.
+- **Zasnovano na:** Neo kod na neo-3dgui.library, sopstvena fizika; ugledano na Trex Warrior (Amiga, 1991).
+- **Tasteri:** K upravljanje, F fizika, H savet, M zvuk. ARENA22 OPTIONS pokazuje kako je podešeno.
 - **Nalazi se sa:** F1, `HELP ARENA`
 
 Prve tri stvari:
 
-1. Pokreni: ARENA22.
-2. Strelice te pomeraju.
-3. Esc izlazi iz igre.
+1. Pokreni: ARENA22, pa Enter.
+2. W A S D vozi, miš okreće, levi taster puca.
+3. Esc pauzira i vraća pokazivač; Esc još jednom izlazi.
 
 ## 28. Putnik
 

@@ -4919,6 +4919,8 @@ fn set_var(arg: &str) {
     // Step 1389: the sound output switch stays where it was left.
     soundcards::apply_env(name, text);
     gamesound::apply_env(name, text);
+    // Steps 1632 and 1633: how Arena 22 is played.
+    arena22::apply_env(name, text);
     // Step 1471: the quiet bed of sound, and what keeps it quiet.
     ambient::apply_env(name, text);
     gramwin::apply_env(name, text);

@@ -358,7 +358,11 @@ pub fn modifiers() -> u64 {
 /// What a window's program hears about.
 pub enum Event {
     /// A click at x, y inside the window, with the buttons just pressed.
-    Click { x: i32, y: i32, buttons: u64 },
+    Click {
+        x: i32,
+        y: i32,
+        buttons: u64,
+    },
     /// A key typed while the window has the focus.
     Key(u8),
     /// The display service is stopping.
@@ -372,9 +376,25 @@ pub enum Event {
     Resize(i32, i32),
     /// The left button let go after a press in the window; only for a
     /// window that asked with `want_release` (617).
-    Release { x: i32, y: i32 },
+    Release {
+        x: i32,
+        y: i32,
+    },
     /// The colour picked with `pick_colour`.
     Colour(u32),
+    /// While the window holds the mouse (`hold`, step 1632): how it moved
+    /// and the buttons held; a key's code (neo-keys) and whether it is
+    /// down; the hold is over (Win, another window, `hold(false)`).
+    Mouse {
+        dx: i32,
+        dy: i32,
+        buttons: u64,
+    },
+    Held {
+        code: u16,
+        down: bool,
+    },
+    HoldEnded,
     /// The desk's contrast changed (step 1500): draw again.
     Look,
 }
@@ -496,6 +516,11 @@ impl Window {
                     Event::Release { x: (m.a0 >> 16) as i32 - 0x4000, y: (m.a0 & 0xFFFF) as i32 - 0x4000 }
                 }
                 neo_rt::EVENT_COLOUR => Event::Colour(m.a0 as u32),
+                neo_rt::EVENT_MOUSE if m.a1 & neo_rt::HOLD_ENDED != 0 => Event::HoldEnded,
+                neo_rt::EVENT_MOUSE => {
+                    Event::Mouse { dx: m.a0 as u32 as i32, dy: (m.a0 >> 32) as u32 as i32, buttons: m.a1 & 7 }
+                }
+                neo_rt::EVENT_HELD => Event::Held { code: m.a0 as u16, down: m.a1 != 0 },
                 neo_rt::EVENT_LOOK => {
                     if contrast::mode() == m.a0 as u8 {
                         continue;
@@ -514,6 +539,12 @@ impl Window {
     /// From now on the window also hears when the left button is let go.
     pub fn want_release(&self) {
         self.releases.set(true);
+    }
+
+    /// The window holds the mouse and hears keys go down and up (`true`,
+    /// while it is in focus), or gives the pointer back (step 1632).
+    pub fn hold(&self, on: bool) -> Result<(), Error> {
+        neo_rt::send(self.display, neo_rt::WINDOW_HOLD | self.second, on as u64, 0)
     }
 
     /// The next click anywhere on the desk gives its colour

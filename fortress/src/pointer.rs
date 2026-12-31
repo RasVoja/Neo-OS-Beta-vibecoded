@@ -49,8 +49,21 @@ fn update(f: impl FnOnce(&mut State)) {
     }
 }
 
+/// Where the pointer is, said again (a game let the mouse go, step 1632):
+/// the 1 at the end tells the desk so.
+pub fn again() {
+    let mut s = STATE.lock();
+    s.buttons = 0;
+    if let Some(port) = &s.sink {
+        port.try_send(Message::new(MOVED, [s.x as u64, s.y as u64, 1]));
+    }
+}
+
 /// A relative move (screen pixels; y grows downwards).
 pub fn moved(dx: i64, dy: i64, buttons: u64) {
+    if crate::input::held_mouse(dx, dy, buttons) {
+        return;
+    }
     update(|s| {
         s.x += dx;
         s.y += dy;
@@ -61,6 +74,24 @@ pub fn moved(dx: i64, dy: i64, buttons: u64) {
 /// An absolute position, given in `0..range` on both axes.
 #[cfg_attr(not(target_arch = "aarch64"), allow(dead_code))]
 pub fn absolute(x: Option<u64>, y: Option<u64>, buttons: u64, range: u64) {
+    // For a game that holds it, a tablet moves by how far it went.
+    static LAST: SpinLock<Option<(i64, i64)>> = SpinLock::new(None);
+    let now = {
+        let mut last = LAST.lock();
+        let was = last.unwrap_or((
+            (x.unwrap_or(0) * desk().0 / range.max(1)) as i64,
+            (y.unwrap_or(0) * desk().1 / range.max(1)) as i64,
+        ));
+        let to = (
+            x.map_or(was.0, |x| (x * desk().0 / range.max(1)) as i64),
+            y.map_or(was.1, |y| (y * desk().1 / range.max(1)) as i64),
+        );
+        *last = Some(to);
+        (to.0 - was.0, to.1 - was.1)
+    };
+    if crate::input::held_mouse(now.0, now.1, buttons) {
+        return;
+    }
     update(|s| {
         if let Some(x) = x {
             s.x = (x * desk().0 / range.max(1)) as i64;
