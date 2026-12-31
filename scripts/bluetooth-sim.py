@@ -46,6 +46,8 @@ from bumble.sdp import DataElement, ServiceAttribute
 
 how, path, number_file = sys.argv[1:4]
 wanted = sys.argv[4:] or ["mouse", "keyboard", "old", "classic"]
+# On real USB data may overtake an event.
+late = bool(os.environ.get("LATE"))
 drop = bool(os.environ.get("DROP"))
 words = os.environ.get("TYPE", "ver\n")
 
@@ -549,7 +551,12 @@ async def usb(reader, writer):
     def from_adapter(p):
         kind, p = p[0], bytes(p[1:])
         to, size = (events, 16) if kind == 4 else (datas, PACKET)
-        to.extend(p[i : i + size] for i in range(0, len(p), size))
+        pieces = [p[i : i + size] for i in range(0, len(p), size)]
+        if kind == 4 and late:
+            # Events a little after the data they belong before.
+            asyncio.get_running_loop().call_later(0.03, lambda: (to.extend(pieces), flow()))
+            return
+        to.extend(pieces)
         flow()
 
     adapter = await room(Sink(from_adapter))

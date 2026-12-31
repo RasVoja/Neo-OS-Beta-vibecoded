@@ -287,6 +287,8 @@ const CHANNELS: usize = 6;
 /// Pairing over Low Energy.
 #[derive(Clone, Copy)]
 struct Smp {
+    /// The encryption was asked for; it is not said to be on yet.
+    starting: bool,
     request: [u8; 7],
     response: [u8; 7],
     /// Both know Secure Connections.
@@ -314,6 +316,7 @@ struct Smp {
 }
 
 const SMP: Smp = Smp {
+    starting: false,
     request: [0; 7],
     response: [0; 7],
     secure: false,
@@ -2279,6 +2282,7 @@ impl Host {
         if !matches!(l.step, Step::Pair | Step::Keys) {
             return None;
         }
+        let late = l.step == Step::Keys || s.starting;
         match (*m.first()?, l.step) {
             (2, Step::Pair) if s.response[0] == 0 => {
                 s.response = take(m, 0)?;
@@ -2369,17 +2373,19 @@ impl Host {
                 self.smp_finish(i, check, air);
             }
             (5, _) => self.fail(addr, "refused", air),
-            // The keys, sent once the link is encrypted.
-            (6, Step::Keys) if !s.secure => s.ltk = take(m, 1)?,
-            (7, Step::Keys) if !s.secure => {
+            // The keys, sent once the link is encrypted. Data and events
+            // come by two USB pipes, so these may overtake the event that
+            // says so; they are kept, and used when it comes.
+            (6, _) if late && !s.secure => s.ltk = take(m, 1)?,
+            (7, _) if late && !s.secure => {
                 s.number = u16_at(m, 1)? as u32;
                 s.nb = [0; 16];
                 s.nb[..8].copy_from_slice(m.get(3..11)?);
                 s.wait &= !1;
                 self.keys_come(i, air);
             }
-            (8, Step::Keys) => s.confirm = take(m, 1)?,
-            (9, Step::Keys) => {
+            (8, _) if late => s.confirm = take(m, 1)?,
+            (9, _) if late => {
                 s.secret = [0; 32];
                 s.secret[..7].copy_from_slice(m.get(1..8)?);
                 s.secret[7] = 1;
@@ -2439,12 +2445,13 @@ impl Host {
         if !l.smp.secure {
             (l.smp.confirm, l.smp.secret, l.smp.nb, l.smp.number) = ([0; 16], [0; 32], [0; 16], 0);
         }
+        l.smp.starting = true;
         let p = Out::new().u16(l.handle).put(&[0; 10]).put(&turned(key));
         self.command(air, LE_ENCRYPT, p.all());
     }
 
     fn keys_come(&mut self, i: usize, air: &mut dyn Air) {
-        if self.links[i].as_ref().is_some_and(|l| l.smp.wait == 0) {
+        if self.links[i].as_ref().is_some_and(|l| l.step == Step::Keys && l.smp.wait == 0) {
             self.paired(i, air);
         }
     }

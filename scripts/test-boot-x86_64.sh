@@ -1584,7 +1584,7 @@ expect "^Processor: 52.5 Â°C (made up for the test (neo.temptest)), limit 95.0 Â
 expect "^The Caretaker is on the desk"
 expect "^BOOT:s/startup-sequence: script (446"
 expect "^DRAWER BOOT: 15 icons (more not shown)"
-expect "^   11 Neo program"
+expect "^   12 Neo program"
 expect "^Ctrl+Amiga+Amiga *Shift+Alt+Alt or Ctrl+Alt+Del"
 expect "^  CALC 2+2 is like PRINT 2+2."
 # UNIQ, repeated lines in a row.
@@ -4878,7 +4878,7 @@ if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-redir"' && ${BUMB
     fresh_disk
     blue=$(mktemp -u).bt
     TYPE='echo typed by radio
-' DROP=1 CLICK=0 ${BUMBLE:-python3} scripts/bluetooth-sim.py --usb "$blue" "$blue.n" mouse keyboard >"$blue.log" 2>&1 &
+' LATE=1 DROP=1 CLICK=0 ${BUMBLE:-python3} scripts/bluetooth-sim.py --usb "$blue" "$blue.n" mouse keyboard >"$blue.log" 2>&1 &
     simpid=$!
     for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do [ -S "$blue" ] && break; sleep 0.3; done
     # The person who reads the number on the screen.
@@ -4920,7 +4920,7 @@ if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-redir"' && ${BUMB
     mkdir -p "$blue.d/got"
     SR=$(printf 'spisak \304\215.bin')
     head -c 60000 /dev/urandom >"$blue.d/$SR"
-    GOT="$blue.d/got" GIFT="$blue.d/$SR" HEARD="$blue.d/heard" ${BUMBLE:-python3} scripts/bluetooth-sim.py --usb "$blue" "$blue.n" phone headphones >"$blue.log" 2>&1 &
+    LATE=1 GOT="$blue.d/got" GIFT="$blue.d/$SR" HEARD="$blue.d/heard" ${BUMBLE:-python3} scripts/bluetooth-sim.py --usb "$blue" "$blue.n" phone headphones >"$blue.log" 2>&1 &
     simpid=$!
     for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do [ -S "$blue" ] && break; sleep 0.3; done
     extra="-device qemu-xhci,id=xhci -chardev socket,id=bt,path=$blue -device usb-redir,chardev=bt,bus=xhci.0"
