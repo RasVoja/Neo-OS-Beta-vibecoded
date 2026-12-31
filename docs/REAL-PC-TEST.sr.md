@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fs. Popravke iz S-184: čuvar zamrzavanja, diskovi na stolu, meke kontrole (31. decembar 2026, update S-185)
+
+Oko 10 minuta, sa jednim USB stikom. Do sada je probano samo u virtuelnoj mašini.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otkucaj `ZASTOJ` odmah posle pokretanja | kaže da od starta nije bilo zastoja |
+| 2 | Radi normalno; ako se Neo zamrzne, sačekaj do 30 sekundi | crvena kutija gore na ekranu sa razlogom; **slikaj je telefonom** (redovi *Waits at:* i *Taken at:* su najvažniji), pa Reset. Ako kutija ne dođe, javi i to |
+| 3 | Pogledaj radni sto, pa utakni USB stik | ikone `DH1:` (Windows) i `DH2:` (DATA) sa imenima particija; ikona stika dođe za oko dve sekunde i ode kad ga izvučeš |
+| 4 | Dupli klik na ikonu DATA, pa u Neo DOS-u `DIR DATA:` | otvara se fioka sa tvojim fajlovima; isti spisak u Neo DOS-u (disk se samo čita, ništa se ne upisuje) |
+| 5 | Imena ispod ikona na svetloj i na tamnoj pozadini | čitaju se i pre nego što ih izabereš |
+| 6 | Dugmad na Traci (Brzi panel, izgled, jezik), prekidači u Podešavanjima | zaobljena u mekim izgledima, četvrtasta u Classic, AROS i GEM izgledu; slika, molim |
+
 ## 4fr. Pero kao na papiru (31. decembar 2026, runda 93)
 
 Oko 10 minuta, sa tvojim `.md` i `.html` fajlovima. Zasad provereno samo u virtuelnoj mašini.

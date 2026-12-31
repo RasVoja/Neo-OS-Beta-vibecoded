@@ -605,6 +605,19 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fs. Fixes from S-184: the freeze finder, disks on the desk, soft controls (31 December 2026, update S-185)
+
+About 10 minutes, with one USB stick. So far tried only in a virtual machine.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Type `HANGS` right after the start | it says there was none since the start |
+| 2 | Work as usual; if Neo freezes, wait up to 30 seconds | a red box at the top of the screen with the reason; **take a photo of it** (the lines *Waits at:* and *Taken at:* matter most), then Reset. If no box comes, say that too |
+| 3 | Look at the desk, then plug in a USB stick | icons `DH1:` (Windows) and `DH2:` (DATA) with the partitions' names; the stick's icon comes in about two seconds and goes when you pull it out |
+| 4 | Double click the DATA icon, then `DIR DATA:` in Neo DOS | a drawer with your files opens; the same list in Neo DOS (the disk is only read, nothing is written) |
+| 5 | The names under the icons on a light and on a dark wallpaper | readable before you select them |
+| 6 | The Bar's buttons (Quick panel, look, language), switches in Prefs | rounded in the soft looks, square in Classic, AROS and GEM; a picture, please |
+
 ## 4fr. Quill as printed (31 December 2026, round 93)
 
 About 10 minutes, with your own `.md` and `.html` files. Tested so far in a virtual machine only.
