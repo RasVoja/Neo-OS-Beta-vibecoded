@@ -762,8 +762,20 @@ pub fn command(shell: &mut Shell, arg: &str) {
     }
     if is("open", "otvori") || is("edit", "uredi") {
         match w.next() {
-            Some(f) => crate::quillwin::open(shell, f),
-            None => println!("QUILL OPEN <{}>", tr("fajl", "file").as_str()),
+            Some(f) => {
+                // Step 1433: which view, else as MENU SET QUILLVIEW says.
+                let v = w.next().unwrap_or("");
+                let is = |l: &[&str]| l.iter().any(|x| v.eq_ignore_ascii_case(x));
+                let printed = if is(&["wysiwyg", "printed", "stampano"]) {
+                    Some(true)
+                } else if is(&["marks", "oznake"]) {
+                    Some(false)
+                } else {
+                    None
+                };
+                crate::quillwin::open(shell, f, printed)
+            }
+            None => println!("QUILL OPEN <{}> [WYSIWYG|MARKS]", tr("fajl", "file").as_str()),
         }
         return;
     }
@@ -847,6 +859,12 @@ pub fn command(shell: &mut Shell, arg: &str) {
     };
     let text = core::str::from_utf8(&inbuf[..n]).unwrap_or("");
     let out = unsafe { &mut *core::ptr::addr_of_mut!(OUT) };
+    if is("page", "strana") {
+        // Step 1433: what the printed page has.
+        let kind = if mode_of(file) == Mode::Html { neo_page::Kind::Html } else { neo_page::Kind::Md };
+        crate::quillpage::describe(file, text, kind);
+        return;
+    }
     if is("view", "prikazi") || is("show", "pokazi") {
         println!("{} {} ({})", tr("Pero:", "Quill:"), file, mode_word(mode_of(file)).as_str());
         let md;
@@ -1089,7 +1107,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
         }
         return;
     }
-    println!("QUILL [NEW|LETTER|VIEW|MODE|EXPORT|MAIL] <file> …");
+    println!("QUILL [NEW|LETTER|VIEW|PAGE|MODE|EXPORT|MAIL] <file> …");
 }
 
 /// The words of an HTML page, without its tags (for VIEW and MODE).

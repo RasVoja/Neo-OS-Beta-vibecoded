@@ -140,6 +140,50 @@ fn cache() -> Option<thumb::Cache<'static>> {
     thumb::Cache::new(mem)
 }
 
+/// The thumbnail of a QOI or JPEG file into `t`: from the cache, or made
+/// and kept there.
+fn thumb_of(dir: neo_rt::Handle, name: &str, size: u64, time: u64, jpeg: bool, t: &mut thumb::Thumb) -> bool {
+    let key = thumb::key(name, size, time);
+    if cache().is_some_and(|mut ch| ch.get(key, t)) {
+        return true;
+    }
+    let pic = unsafe { &mut *core::ptr::addr_of_mut!(PIC) };
+    let Ok(f) = neo_rt::open(dir, name) else { return false };
+    let mut got = 0;
+    while got < size as usize {
+        match neo_rt::read(f, &mut pic[got..], got as u64) {
+            Ok(0) | Err(_) => break,
+            Ok(k) => got += k,
+        }
+    }
+    let _ = neo_rt::close(f);
+    let made =
+        if jpeg { crate::jpeg::thumb_from(&pic[..got], t).is_ok() } else { thumb::from_qoi(&pic[..got], t).is_ok() };
+    if made {
+        if let Some(mut ch) = cache() {
+            ch.put(key, t);
+        }
+    }
+    made
+}
+
+/// The thumbnail of a picture anywhere (step 1433: Quill's page); None when
+/// it is not there or is not QOI or JPEG.
+pub fn picture(dir: neo_rt::Handle, name: &str) -> Option<&'static thumb::Thumb> {
+    let f = neo_rt::open(dir, name).ok()?;
+    let mut head = [0u8; 4];
+    let n = neo_rt::read(f, &mut head, 0).unwrap_or(0);
+    let size = neo_rt::file_size(f).unwrap_or(0);
+    let _ = neo_rt::close(f);
+    let jpeg = head[..n].starts_with(b"\xFF\xD8\xFF");
+    if !jpeg && !head[..n].starts_with(b"qoif") || size > (2 << 20) - 1 {
+        return None;
+    }
+    let t = unsafe { &mut *core::ptr::addr_of_mut!(T) };
+    let time = neo_rt::file_time(dir, name).unwrap_or(0);
+    (thumb_of(dir, name, size, time, jpeg, t) && t.w > 0 && t.h > 0).then_some(&*t)
+}
+
 /// One file's icon at (x, y), 48 x 48; returns its kind.
 fn icon(c: &Canvas, (x, y): (i32, i32), dir: neo_rt::Handle, name: &str) -> Kind {
     let mut head = [0u8; 512];
@@ -156,32 +200,7 @@ fn icon(c: &Canvas, (x, y): (i32, i32), dir: neo_rt::Handle, name: &str) -> Kind
     let t = unsafe { &mut *core::ptr::addr_of_mut!(T) };
     let jpeg = kind == Kind::Picture && head[..n].starts_with(b"\xFF\xD8\xFF");
     if (kind == Kind::PictureQoi || jpeg) && size <= (2 << 20) - 1 {
-        let key = thumb::key(name, size, time);
-        let mut have = cache().is_some_and(|mut ch| ch.get(key, t));
-        if !have {
-            let pic = unsafe { &mut *core::ptr::addr_of_mut!(PIC) };
-            if let Ok(f) = neo_rt::open(dir, name) {
-                let mut got = 0;
-                while got < size as usize {
-                    match neo_rt::read(f, &mut pic[got..], got as u64) {
-                        Ok(0) | Err(_) => break,
-                        Ok(k) => got += k,
-                    }
-                }
-                let _ = neo_rt::close(f);
-                let made = if jpeg {
-                    crate::jpeg::thumb_from(&pic[..got], t).is_ok()
-                } else {
-                    thumb::from_qoi(&pic[..got], t).is_ok()
-                };
-                if made {
-                    if let Some(mut ch) = cache() {
-                        ch.put(key, t);
-                    }
-                    have = true;
-                }
-            }
-        }
+        let have = thumb_of(dir, name, size, time, jpeg, t);
         if have && t.w > 0 && t.h > 0 {
             // The thumbnail, 48 pixels on its longer side, framed.
             let s = t.w.max(t.h);

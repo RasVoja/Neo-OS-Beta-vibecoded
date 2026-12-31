@@ -23,7 +23,7 @@ use neo_rt::println;
 
 type Pair = (&'static str, &'static str);
 
-const GUIDE: [Pair; 7] = [
+const GUIDE: [Pair; 8] = [
     (
         "Pero je program za pisanje: običan tekst (.txt), Markdown (.md) i HTML (.html). Režim dolazi od imena fajla.",
         "Quill is the writing program: plain text (.txt), Markdown (.md) and HTML (.html). The mode comes from the file's name.",
@@ -33,12 +33,16 @@ const GUIDE: [Pair; 7] = [
         "A new document: Neo menu › Programs › Quill, or QUILL OPEN DH0:Documents/letter.md. A file that does not exist is made when it is saved.",
     ),
     (
-        "Pisanje: kucaj; Enter je nov red. Srpska slova rade sa srpskim rasporedom tastature.",
-        "Writing: type; Enter starts a new line. Serbian letters work with the Serbian keyboard layout.",
+        "Pisanje: Markdown i HTML se vide kao odštampani: jako je jako, naslovi su veći, tabele i slike su kao na papiru. Kucaj tu; Enter je nov pasus. Srpska slova rade sa srpskim rasporedom.",
+        "Writing: Markdown and HTML look as printed: bold is bold, headings are bigger, tables and pictures are as on paper. Type there; Enter starts a paragraph. Serbian letters work with the Serbian layout.",
     ),
     (
-        "Markdown bez oznaka: u svakom redu osim onog sa kursorom oznake se ne vide; naslovi su u boji, stavke imaju tačku, **jako** i [linkovi] su istaknuti.",
-        "Markdown without marks: on every line but the cursor's the marks are hidden; headings are in colour, items have a bullet, **bold** and [links] stand out.",
+        "Stil: obeleži reči pa klikni B, I, S ili <> na traci; Tekst, H1 do H3, lista, citat i kod menjaju ceo pasus. Tabela, Slika i crta se stavljaju ispod. U tabeli Tab ide u sledeće polje.",
+        "Style: mark words, then click B, I, S or <> on the strip; Text, H1 to H3, a list, a quote and code change the whole paragraph. Table, Picture and the line go below. In a table Tab goes to the next cell.",
+    ),
+    (
+        "F5 pokazuje oznake (Markdown ili HTML) i nazad: u svakom redu osim onog sa kursorom oznake se ne vide; naslovi su u boji, stavke imaju tačku, **jako** i [linkovi] su istaknuti.",
+        "F5 shows the marks (Markdown or HTML) and back: on every line but the cursor's the marks are hidden; headings are in colour, items have a bullet, **bold** and [links] stand out.",
     ),
     (
         "Čuvanje: Ctrl+S, ili Esc, koji čuva izmene i zatvara prozor. Ništa se ne gubi.",
@@ -54,8 +58,13 @@ const GUIDE: [Pair; 7] = [
     ),
 ];
 
-const REFERENCE: [Pair; 26] = [
-    ("QUILL OPEN <fajl>       prozor za pisanje", "QUILL OPEN <file>       the writing window"),
+const REFERENCE: [Pair; 30] = [
+    ("QUILL OPEN <fajl> [WYSIWYG|MARKS]  prozor za pisanje", "QUILL OPEN <file> [WYSIWYG|MARKS]  the writing window"),
+    (
+        "QUILL PAGE <fajl>       šta je na strani, i sivi okviri",
+        "QUILL PAGE <file>       what is on the page, and grey boxes",
+    ),
+    ("MENU SET QUILLVIEW OFF  Pero otvara sa oznakama", "MENU SET QUILLVIEW OFF  Quill opens with the marks"),
     ("QUILL NEW <fajl>        nov prazan dokument", "QUILL NEW <file>        a new empty document"),
     ("QUILL VIEW <fajl>       Markdown prikazan u Neo DOS-u", "QUILL VIEW <file>       Markdown shown in Neo DOS"),
     (
@@ -69,7 +78,18 @@ const REFERENCE: [Pair; 26] = [
     ),
     ("Strelice, Home, End     kursor", "Arrows, Home, End       the cursor"),
     ("Backspace               briše slovo pre kursora", "Backspace               deletes the letter before the cursor"),
-    ("Tab                     četiri razmaka", "Tab                     four spaces"),
+    (
+        "Tab                     sledeće polje, dublja stavka, 4 razmaka",
+        "Tab                     next cell, deeper item, 4 spaces",
+    ),
+    (
+        "F5, F6                  kao odštampano ili oznake; traka stilova",
+        "F5, F6                  as printed or marks; the style strip",
+    ),
+    (
+        "Delete, Page Up, Page Down  briše napred, strana gore, dole",
+        "Delete, Page Up, Page Down  deletes ahead, a page up, down",
+    ),
     ("Ctrl+S / Esc            čuva / čuva i zatvara", "Ctrl+S / Esc            saves / saves and closes"),
     ("F3, F4                  otvori, sačuvaj kao", "F3, F4                  open, save as"),
     ("Dugmad gore             isto što i tasteri", "Buttons on top          the same as the keys"),
@@ -86,7 +106,7 @@ const REFERENCE: [Pair; 26] = [
         "Ctrl+arrows, click, Shift+click  by words, cursor, mark",
     ),
     ("Ctrl+E, Ctrl+O          izvoz (P, E, H), naslovi", "Ctrl+E, Ctrl+O          export (P, E, H), headings"),
-    ("Ctrl+B, Ctrl+K          **jako**, [link]()", "Ctrl+B, Ctrl+K          **bold**, [link]()"),
+    ("Ctrl+B, Ctrl+I, Ctrl+K  jako, kurziv, link", "Ctrl+B, Ctrl+I, Ctrl+K  bold, italics, link"),
     (
         "Ctrl+T, Ctrl+N, Ctrl+P  sadržaj, fusnota, znakovi („ ” – …)",
         "Ctrl+T, Ctrl+N, Ctrl+P  contents, footnote, symbols („ ” – …)",
@@ -174,16 +194,16 @@ static STEP: AtomicU8 = AtomicU8::new(0);
 
 pub(crate) const STEPS: [Pair; 4] = [
     (
-        "1/4: Otvori vežbu: PERO OTVORI RAM:vezba.md. Napiši naslov u prvom redu, sa # ispred (# Moj dan). Esc čuva i zatvara.",
-        "1/4: Open the practice copy: QUILL OPEN RAM:vezba.md. Write a heading on the first line, with # in front (# My day). Esc saves and closes.",
+        "1/4: Otvori vežbu: PERO OTVORI RAM:vezba.md. Klikni H1 na traci (ili kucaj # i razmak) i napiši naslov. Esc čuva i zatvara.",
+        "1/4: Open the practice copy: QUILL OPEN RAM:vezba.md. Click H1 on the strip (or type # and a space) and write a heading. Esc saves and closes.",
     ),
     (
-        "2/4: Otvori je opet i dodaj dve stavke, svaku u svom redu sa - ispred. Primeti: oznake nestanu kad kursor ode iz reda.",
-        "2/4: Open it again and add two items, each on its own line with - in front. Notice: the marks go when the cursor leaves the line.",
+        "2/4: Otvori je opet i dodaj dve stavke: Enter posle naslova, dugme · na traci, pa Enter između stavki. F5 pokazuje oznake u fajlu.",
+        "2/4: Open it again and add two items: Enter after the heading, the · button on the strip, then Enter between them. F5 shows the marks in the file.",
     ),
     (
-        "3/4: Istakni jednu reč: stavi je između ** i ** (**važno**). Sačuvaj sa Ctrl+S pa Esc.",
-        "3/4: Make one word stand out: put it between ** and ** (**important**). Save with Ctrl+S, then Esc.",
+        "3/4: Istakni jednu reč: obeleži je (Shift i strelice) pa klikni B. Sačuvaj sa Ctrl+S pa Esc.",
+        "3/4: Make one word stand out: mark it (Shift and the arrows), then click B. Save with Ctrl+S, then Esc.",
     ),
     (
         "4/4: Izvezi u PDF: PERO IZVEZI RAM:vezba.md PDF.",

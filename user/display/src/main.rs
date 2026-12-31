@@ -4103,6 +4103,9 @@ fn menu_item((px, py): (i32, i32)) -> Option<usize> {
 static EVENTS_ON: AtomicBool = AtomicBool::new(true);
 static BLANK_EVENT: AtomicBool = AtomicBool::new(false);
 static MENU_ROUND: AtomicBool = AtomicBool::new(true);
+/// Step 1433: Quill opens documents with the marks (Prefs › Language and
+/// keyboard, `MENU SET QUILLVIEW OFF`), not as printed.
+static QUILL_MARKS: AtomicBool = AtomicBool::new(false);
 struct Rounded<'a> {
     s: &'a Screen,
     r: Rect,
@@ -5439,6 +5442,13 @@ const HUB_CTLS: [&[Ctl]; 9] = [
         ),
         Ctl::Open(("Jezik i datumi", "Language and dates"), "locale"),
         Ctl::Open(("Fontovi", "Fonts"), "fonts"),
+        // Step 1433.
+        Ctl::Choice(
+            ("Pero prikazuje", "Quill shows"),
+            &[("Kao odštampano", "As printed"), ("Oznake", "The marks")],
+            34,
+            &["menu set quillview on", "menu set quillview off"],
+        ),
     ],
     &[
         Ctl::Open(("Ekran i grafička kartica", "Screen and card"), "gfx"),
@@ -5573,6 +5583,7 @@ fn prefs_now(id: u8) -> Option<u64> {
         24 => Some(BAR_SEE.load(Ordering::Relaxed)),
         25 => b(&MENU_ROUND),
         33 => b(&mini::ON),
+        34 => Some(QUILL_MARKS.load(Ordering::Relaxed) as u64),
         26 => b(&EVENTS_ON),
         // Steps 1466 to 1474: the sound font, the clicks, the moments' volume.
         27 => Some(sound::font_on()),
@@ -5618,6 +5629,8 @@ fn menu_setting(key: u64, v: u64) {
         13 => BAR_SEE.store(v.min(80), Ordering::Relaxed),
         // Step 696 (the rest): rounded menus, on or square.
         14 => MENU_ROUND.store(v != 0, Ordering::Relaxed),
+        // Step 1433: Quill opens as printed (1) or with the marks (0).
+        16 => QUILL_MARKS.store(v == 0, Ordering::Relaxed),
         // Round 74 (step 770): Neo DOS says whether event scripts are on
         // (bit 0) and whether DH0:s/on-blank waits for the saver (bit 1).
         15 => {

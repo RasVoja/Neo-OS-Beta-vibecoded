@@ -9,6 +9,8 @@
 //!   other lines are shown formatted, headings in the accent and underlined,
 //!   list items with a bullet, `**bold**` and `[links](...)` without their
 //!   marks. Text and HTML documents are shown as they are.
+//! - Step 1433: Markdown and HTML open *as printed* (`quillpage`); F5
+//!   switches to the marks and back, the style strip works in both.
 //! - The bottom line says the mode, the line and the words; Ctrl+S saves;
 //!   Esc (or the close box) saves what changed and closes, so nothing is
 //!   lost (as QUILL WRITE, step 1232).
@@ -21,32 +23,40 @@
 //! Inspired by: Typora's live Markdown (2016), Bear's hidden marks (2016),
 //! the Amiga's Ed and CygnusEd (1987), Mac Write (1984).
 
+use crate::quillpage::{Ask, Page};
 use crate::{tr, Shell};
+use core::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use neo_gfx::ctxmenu::{Colors, Entry};
 use neo_gfx::{Canvas, Event, Window};
 use neo_rt::println;
 
-const W: i32 = 640;
-const H: i32 = 400;
+pub const W: i32 = 640;
+pub const H: i32 = 400;
 const CW: i32 = 8;
-const LH: i32 = 16;
+pub const LH: i32 = 16;
 /// Letters on a line (a longer line wraps).
 const COLS: usize = ((W - 16) / CW) as usize;
 /// Lines of text in the window, above the status line.
-const SHOWN: usize = ((H - Y0 - 4 - LH - 6) / LH) as usize;
+fn shown() -> usize {
+    ((H - y0() - 4 - LH - 6) / LH) as usize
+}
 /// The button strip on top (round 56, the owner: Quill usable without
 /// shortcuts): its height, and where the text starts below it.
-const TB: i32 = 24;
-const Y0: i32 = TB + 4;
+pub const TB: i32 = 24;
+fn y0() -> i32 {
+    TB + 4 + if STRIP.load(Relaxed) { crate::quillpage::SB } else { 0 }
+}
+/// Whether the document has the style strip (Markdown and HTML do).
+static STRIP: AtomicBool = AtomicBool::new(false);
 
 const PAGE: u32 = 0xFBFAF6;
-const INK: u32 = 0x1E1E1E;
-const MUTED: u32 = 0x7A7A7A;
-const ACCENT: u32 = 0x2F6FD0;
-const BAR: u32 = 0xE4E2DC;
-const SELECT: u32 = 0xBFD4F2;
+pub const INK: u32 = 0x1E1E1E;
+pub const MUTED: u32 = 0x7A7A7A;
+pub const ACCENT: u32 = 0x2F6FD0;
+pub const BAR: u32 = 0xE4E2DC;
+pub const SELECT: u32 = 0xBFD4F2;
 /// The red of a spelling mistake (step 759).
-const MISTAKE: u32 = 0xD03030;
+pub const MISTAKE: u32 = 0xD03030;
 
 /// Fits the buffer Neo DOS writes a file from in one go.
 const MAX: usize = 46 * 1024;
@@ -403,8 +413,9 @@ fn mistake_at_cursor(doc: &Doc) -> bool {
 /// and Copy only with a selection, *Fix this word* only on a word with red
 /// dots. Each entry does what its key does, so the menu also teaches the
 /// keys; the second list is the keys each entry types.
-fn menu(sel: bool, mistake: bool) -> ([Entry<'static>; 14], [&'static [u8]; 14]) {
+fn menu(sel: bool, mistake: bool, page: &Page) -> ([Entry<'static>; 17], [&'static [u8]; 17]) {
     let t = tr_static;
+    let styled = STRIP.load(Relaxed);
     (
         [
             Entry::new(t("Ispravi ovu reč", "Fix this word"), "F7").when(mistake).then_line(),
@@ -413,19 +424,26 @@ fn menu(sel: bool, mistake: bool) -> ([Entry<'static>; 14], [&'static [u8]; 14])
             Entry::new(t("Nalepi", "Paste"), "Ctrl+V"),
             Entry::new(t("Izaberi sve", "Select all"), "Ctrl+A").then_line(),
             Entry::new(t("Podebljano", "Bold"), "Ctrl+B"),
+            Entry::new(t("Kurziv", "Italics"), "Ctrl+I").when(styled),
             Entry::new(t("Link", "Link"), "Ctrl+K"),
+            Entry::new(t("Tabela", "Table"), "").when(styled),
             Entry::new(t("Znak…", "Symbol…"), "Ctrl+P"),
             Entry::new(t("Fusnota", "Footnote"), "Ctrl+N"),
             Entry::new(t("Sadržaj", "Contents"), "Ctrl+T").then_line(),
             Entry::new(t("Nađi…", "Find…"), "Ctrl+F"),
             Entry::new(t("Vrati", "Undo"), "Ctrl+U").then_line(),
+            Entry::new(
+                if page.on { t("Pokaži oznake", "Show the marks") } else { t("Kao odštampano", "As printed") },
+                "F5",
+            )
+            .when(styled),
             Entry::new(t("Pomoć", "Help"), "F1"),
             // Step 762: Prefs › Language and keyboard (spelling, keys).
             Entry::new(t("Podešavanja ovog programa", "Settings of this program"), "Win+,"),
         ],
         [
-            b"\x1bOV", b"\x18", b"\x03", b"\x16", b"\x01", b"\x02", b"\x0b", b"\x10", b"\x0e", b"\x14", b"\x06",
-            b"\x15", b"\x1bOP", b"\0\x03",
+            b"\x1bOV", b"\x18", b"\x03", b"\x16", b"\x01", b"\x02", b"\x1bOe", b"\x0b", b"\x1bOm", b"\x10", b"\x0e",
+            b"\x14", b"\x06", b"\x15", b"\x1bOT", b"\x1bOP", b"\0\x03",
         ],
     )
 }
@@ -551,7 +569,7 @@ fn draw_symbols(c: &Canvas) {
     }
 }
 
-fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, view: &View) {
+fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, view: &View) {
     c.rect(0, 0, W, H, PAGE);
     // With a selection every line is shown as it is, so the marked letters
     // stay where they are typed.
@@ -561,58 +579,58 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, vie
     let cursor_line = doc.line_no() - 1;
     let cursor_col = doc.column();
     let mut row = 0usize;
-    let mut cursor_xy = (8, Y0);
+    let mut cursor_xy = (8, y0());
     for (k, line) in text.split('\n').enumerate() {
         // Each line takes one row or more (it wraps at COLS letters).
         let letters = line.chars().count();
         let rows = letters.div_ceil(COLS).max(1);
         if k == cursor_line {
             let r = row + cursor_col / COLS;
-            if r >= top && r < top + SHOWN {
-                cursor_xy = (8 + (cursor_col % COLS) as i32 * CW, Y0 + (r - top) as i32 * LH);
+            if r >= top && r < top + shown() {
+                cursor_xy = (8 + (cursor_col % COLS) as i32 * CW, y0() + (r - top) as i32 * LH);
             }
         }
-        if row + rows > top && row < top + SHOWN {
-            let y0 = Y0 + row as i32 * LH - top as i32 * LH;
+        if row + rows > top && row < top + shown() {
+            let row_y = y0() + row as i32 * LH - top as i32 * LH;
             if md && k != cursor_line {
                 let (style, body) = md_line(line);
                 let (colour, x0, scale) = match style {
                     1 => (ACCENT, 8, 2),
                     2 => (ACCENT, 8, 1),
                     3 => {
-                        c.disc(12, y0 + 8, 2, INK);
+                        c.disc(12, row_y + 8, 2, INK);
                         (INK, 24, 1)
                     }
                     4 => {
-                        c.rect(8, y0, 2, LH, MUTED);
+                        c.rect(8, row_y, 2, LH, MUTED);
                         (MUTED, 16, 1)
                     }
                     _ => (INK, 8, 1),
                 };
                 if style == 0 && !body.contains('*') {
-                    underline_mistakes(c, 8, y0, body);
+                    underline_mistakes(c, 8, row_y, body);
                 }
                 if scale == 2 {
                     // A heading: in the accent and underlined, so it stands out.
                     let cut = body.char_indices().nth(COLS / 2).map_or(body.len(), |x| x.0);
-                    c.text(x0, y0 - 4, &body[..cut], 1, colour);
-                    c.rect(x0, y0 + LH - 2, (body[..cut].chars().count() as i32 * CW).min(W - 16), 1, colour);
+                    c.text(x0, row_y - 4, &body[..cut], 1, colour);
+                    c.rect(x0, row_y + LH - 2, (body[..cut].chars().count() as i32 * CW).min(W - 16), 1, colour);
                 } else {
                     let mut x = x0;
                     md_inline(body, |part, strong| {
                         if x < W - 8 {
-                            x = c.text(x, y0, part, 1, if strong { ACCENT } else { colour });
+                            x = c.text(x, row_y, part, 1, if strong { ACCENT } else { colour });
                         }
                     });
                 }
             } else {
                 // As it is: wrapped at COLS letters.
-                let mut y = y0;
+                let mut y = row_y;
                 let mut rest = line;
                 let mut off = line_off;
                 loop {
                     let cut = rest.char_indices().nth(COLS).map_or(rest.len(), |x| x.0);
-                    if y >= Y0 && y < Y0 + SHOWN as i32 * LH {
+                    if y >= y0() && y < y0() + shown() as i32 * LH {
                         if let Some((s0, e0)) = view.sel {
                             for (k, (bi, _)) in rest[..cut].char_indices().enumerate() {
                                 if off + bi >= s0 && off + bi < e0 {
@@ -637,26 +655,49 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, vie
     }
     // The cursor: a thin bar before the letter.
     c.rect(cursor_xy.0, cursor_xy.1, 2, LH, ACCENT);
+}
+
+/// What is around the text in both views: the buttons, the status line,
+/// the find line and the note.
+fn draw_frame(c: &Canvas, doc: &Doc, name: &str, mode: &str, printed: Option<&str>, view: &View) {
     draw_buttons(c, doc.changed);
-    // The status line.
+    // The status line; in the printed view the link's address in it.
     let y = H - LH - 6;
     c.rect(0, y, W, LH + 6, BAR);
     let changed = if doc.changed { tr("  (izmenjeno)", "  (changed)") } else { neo_rt::lang::Txt::new() };
     let mut s = neo_rt::lang::Txt::new();
-    let _ = core::fmt::Write::write_fmt(
-        &mut s,
-        format_args!(
-            "{}  {}  {} {}  {} {}{}   Ctrl+S  Esc",
-            name,
-            mode,
-            tr("red", "line").as_str(),
-            doc.line_no(),
-            tr("reči", "words").as_str(),
-            doc.words(),
-            changed.as_str()
-        ),
-    );
-    c.text(8, y + 3, s.as_str(), 1, MUTED);
+    let _ = if let Some(to) = printed {
+        core::fmt::Write::write_fmt(
+            &mut s,
+            format_args!(
+                "{}  {}  {}  {} {}{}   {}",
+                name,
+                mode,
+                tr("kao odštampano", "as printed").as_str(),
+                tr("reči", "words").as_str(),
+                doc.words(),
+                changed.as_str(),
+                if to.is_empty() { "F5  Ctrl+S  Esc" } else { to }
+            ),
+        )
+    } else {
+        core::fmt::Write::write_fmt(
+            &mut s,
+            format_args!(
+                "{}  {}  {} {}  {} {}{}   Ctrl+S  Esc",
+                name,
+                mode,
+                tr("red", "line").as_str(),
+                doc.line_no(),
+                tr("reči", "words").as_str(),
+                doc.words(),
+                changed.as_str()
+            ),
+        )
+    };
+    let line = s.as_str();
+    let cut = line.char_indices().nth(COLS).map_or(line.len(), |x| x.0);
+    c.text(8, y + 3, &line[..cut], 1, MUTED);
     if let Some(f) = view.find {
         // The find line over the status line.
         c.rect(0, y, W, LH + 6, 0xFFF4C8);
@@ -696,8 +737,14 @@ fn draw(c: &Canvas, doc: &Doc, md: bool, top: usize, name: &str, mode: &str, vie
 fn draw_help(c: &Canvas) {
     let lines: [(&str, &str); 17] = [
         ("Pero: pomoć (F1)", "Quill: help (F1)"),
-        ("Piši; Enter je nov red, Tab četiri razmaka.", "Type; Enter starts a line, Tab is four spaces."),
-        ("Strelice, Home, End: kursor.", "Arrows, Home, End: the cursor."),
+        (
+            "Piši kao na papiru; Enter je nov pasus. F5: oznake i nazad.",
+            "Write as on paper; Enter starts a paragraph. F5: the marks and back.",
+        ),
+        (
+            "Traka stilova: Tekst, H1-H3, B, I, S, liste, tabela; F6 i strelice.",
+            "The style strip: Text, H1-H3, B, I, S, lists, table; F6 and the arrows.",
+        ),
         (
             "Ctrl+S čuva; Esc čuva i zatvara; F3 otvori, F4 kao.",
             "Ctrl+S saves; Esc saves and closes; F3 open, F4 save as.",
@@ -710,7 +757,7 @@ fn draw_help(c: &Canvas) {
             "Ctrl+arrows: by words; a click: the cursor; a right click: the menu.",
         ),
         ("Ctrl+E izvoz (PDF, EPUB, HTML); Ctrl+O naslovi.", "Ctrl+E export (PDF, EPUB, HTML); Ctrl+O headings."),
-        ("Ctrl+B **jako**, Ctrl+K [link]().", "Ctrl+B **bold**, Ctrl+K [link]()."),
+        ("Ctrl+B jako, Ctrl+I kurziv, Ctrl+K link.", "Ctrl+B bold, Ctrl+I italics, Ctrl+K link."),
         ("Crveno tačkasto: greška; F7 je ispravlja.", "Red dots: a mistake; F7 fixes it."),
         (
             "Ctrl+T sadržaj, Ctrl+N fusnota, Ctrl+P znakovi („ ” – …).",
@@ -720,7 +767,10 @@ fn draw_help(c: &Canvas) {
             "Markdown: # naslov, - stavka, **jako**, [tekst](adresa).",
             "Markdown: # heading, - item, **bold**, [text](address).",
         ),
-        ("Oznake se vide samo u redu sa kursorom.", "The marks show only on the cursor's line."),
+        (
+            "U tabeli Tab ide u sledeće polje, a iz poslednjeg pravi red.",
+            "In a table Tab goes to the next cell, and from the last makes a row.",
+        ),
         ("Ispod: QUILL EXPORT … HTML|EPUB|PDF u Neo DOS-u.", "Underneath: QUILL EXPORT … HTML|EPUB|PDF in Neo DOS."),
         (
             "Priručnik: F2 ili PRIRUCNIK PERO; lekcija: UCI PERO.",
@@ -1024,7 +1074,7 @@ fn replace_all(doc: &mut Doc, what: &[u8], with: &[u8]) -> usize {
 }
 
 /// `QUILL OPEN <file>` (SR `PERO OTVORI`): the document in Quill's window.
-pub fn open(shell: &mut Shell, file: &str) {
+pub fn open(shell: &mut Shell, file: &str, printed: Option<bool>) {
     crate::drawer::close_window();
     let Ok(win) = Window::open("Quill", W, H) else {
         println!("{}", tr("PERO OTVORI treba radni sto.", "QUILL OPEN needs the desk."));
@@ -1035,7 +1085,7 @@ pub fn open(shell: &mut Shell, file: &str) {
     now.push(file);
     loop {
         let this = now;
-        match open_in(shell, &win, this.as_str()) {
+        match open_in(shell, &win, this.as_str(), printed) {
             Some(next) => now = next,
             None => break,
         }
@@ -1045,7 +1095,7 @@ pub fn open(shell: &mut Shell, file: &str) {
 
 /// Quill's window on `file`; Some(other file) when Open or Save as moved
 /// to another one (this one is saved first).
-fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::Txt> {
+fn open_in(shell: &mut Shell, win: &Window, file: &str, printed: Option<bool>) -> Option<neo_rt::lang::Txt> {
     // Safe: Neo DOS runs one command at a time; only Quill's window uses it.
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(TEXT) };
     // Step 766: a Word or LibreOffice document opens as Markdown.
@@ -1088,7 +1138,22 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
     };
     let name = file.rsplit([':', '/']).next().unwrap_or(file);
     let mut top = 0usize;
-    draw(&win.canvas, &doc, lower_md, top, name, mode, &View { sel: None, find: None, repl: None, note: "" });
+    // Step 1433: as printed, unless the command or the setting says marks.
+    let folder = folder_of(file);
+    let styled = lower_md || is_html;
+    STRIP.store(styled, Relaxed);
+    let kind = if is_html { neo_page::Kind::Html } else { neo_page::Kind::Md };
+    let mut page = Page::new(kind, styled && printed.unwrap_or_else(crate::menus::quill_printed));
+    if page.on {
+        page.draw(&win.canvas, &doc, None, shell, folder);
+    } else {
+        draw(&win.canvas, &doc, lower_md, top, &View { sel: None, find: None, repl: None, note: "" });
+    }
+    if styled {
+        page.draw_strip(&win.canvas, &doc);
+    }
+    let first = View { sel: None, find: None, repl: None, note: "" };
+    draw_frame(&win.canvas, &doc, name, mode, page.on.then_some(""), &first);
     let _ = win.drawn();
     println!(
         "{} {} ({}): {}",
@@ -1145,7 +1210,6 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
     // Round 56: Open (F3) and Save as (F4), with the mouse or the keys.
     let mut pick: Option<FilePick> = None;
     let mut next: Option<neo_rt::lang::Txt> = None;
-    let folder = folder_of(file);
     'run: loop {
         let mut redraw = false;
         while let Some(e) = ctx.next(win) {
@@ -1230,7 +1294,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                 continue;
             }
             if ctx.at.is_some() {
-                let (entries, keys) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc));
+                let (entries, keys) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page);
                 if ctx.take(&e, &entries, &keys) {
                     redraw = true;
                     continue;
@@ -1241,6 +1305,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                 Event::Key(b) => {
                     redraw = true;
                     typed_since = true;
+                    page.follow = true;
                     if esc == 0 {
                         note = "";
                         count_note = neo_rt::lang::Txt::new();
@@ -1307,7 +1372,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                         if let Some(k) = (b as char).to_digit(10) {
                             let i = (k as usize + 9) % 10;
                             undo.push(&doc);
-                            doc.insert(SYMBOLS[i].0.as_bytes());
+                            if page.on {
+                                page.letter(&mut doc, SYMBOLS[i].0.as_bytes());
+                            } else {
+                                doc.insert(SYMBOLS[i].0.as_bytes());
+                            }
                             last_kind = 0;
                         }
                         continue;
@@ -1319,6 +1388,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                                 b'\r' | b'\n' => {
                                     if let Some(&(off, _)) = heads.get(sel) {
                                         doc.at = off;
+                                        if page.on {
+                                            // After its # signs.
+                                            doc.at += doc.text()[off..].find(' ').map_or(0, |k| k + 1);
+                                            page.moved();
+                                        }
                                         anchor = None;
                                     }
                                     outline = None;
@@ -1379,6 +1453,25 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                         }
                         continue;
                     }
+                    if page.ask.is_some() && esc == 0 && b != 0x1B {
+                        // The address or file box takes the keys.
+                        if page.ask_key(b) {
+                            undo.push(&doc);
+                            let sel = range(anchor, doc.at);
+                            page.answer(&mut doc, sel);
+                            anchor = None;
+                            last_kind = 0;
+                        }
+                        continue;
+                    }
+                    if page.strip.is_some() && esc == 0 && b != 0x1B {
+                        // F6: Enter or Space presses the strip's button.
+                        if matches!(b, b'\r' | b'\n' | b' ') {
+                            ctx.feed(page.strip_press());
+                        }
+                        page.strip = None;
+                        continue;
+                    }
                     match (esc, b) {
                         (1, b'[') => {
                             esc = 2;
@@ -1415,7 +1508,63 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                             pick = Some(p);
                             help = false;
                         }
+                        (3, b'T') if styled => {
+                            // F5: as printed, or the marks.
+                            page.switch();
+                            anchor = None;
+                            last_kind = 0;
+                            note = if page.on {
+                                tr_static("Kao odštampano (F5: oznake).", "As printed (F5: marks).")
+                            } else {
+                                tr_static("Oznake (F5: kao odštampano).", "Marks (F5: as printed).")
+                            };
+                        }
+                        (3, b'U') if styled => page.strip = if page.strip.is_some() { None } else { Some(0) },
+                        (3, b'n') if styled => page.ask(&doc, Ask::Picture),
+                        (3, k @ b'a'..=b'o') if styled => {
+                            // The style strip (step 1433), in both views.
+                            undo.push(&doc);
+                            let sel = range(anchor, doc.at);
+                            page.style(&mut doc, k, sel);
+                            anchor = None;
+                            last_kind = 0;
+                        }
                         (3, _) => {}
+                        // ESC [ 3 ~, 5 ~, 6 ~: Delete, Page Up, Page Down.
+                        (2, k @ (b'2' | b'3' | b'5' | b'6')) => {
+                            esc = 10 + k - b'0';
+                            continue;
+                        }
+                        (13, b'~') => {
+                            if last_kind != 2 || anchor.is_some() {
+                                undo.push(&doc);
+                            }
+                            last_kind = 2;
+                            match range(anchor, doc.at) {
+                                Some((s0, e0)) if page.on => page.delete_range(&mut doc, s0, e0),
+                                Some((s0, e0)) => doc.delete(s0, e0),
+                                None if page.on => page.delete(&mut doc),
+                                None => {
+                                    let to = doc.next();
+                                    doc.delete(doc.at, to);
+                                }
+                            }
+                            anchor = None;
+                        }
+                        (15 | 16, b'~') => {
+                            if shift {
+                                anchor.get_or_insert(doc.at);
+                            } else {
+                                anchor = None;
+                            }
+                            if page.on {
+                                page.arrow(&mut doc, b'0' + esc - 10, false);
+                            } else {
+                                (0..shown() - 1).for_each(|_| doc.vertical(esc == 15));
+                            }
+                            last_kind = 0;
+                        }
+                        (10..=19, _) => {}
                         (2, b'1') => {
                             // ESC [ 1 1 ~ is F1 on some terminals.
                             esc = 4;
@@ -1433,6 +1582,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                         }
                         (4 | 5 | 6, _) => {}
                         _ if help => help = false,
+                        (2, k @ (b'C' | b'D')) if page.strip.is_some() => page.strip_key(k == b'C'),
                         (2, k @ (b'A' | b'B' | b'C' | b'D' | b'H' | b'F')) => {
                             if shift {
                                 anchor.get_or_insert(doc.at);
@@ -1441,6 +1591,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                             }
                             let ctrl = neo_gfx::modifiers() & neo_keys::CTRL != 0;
                             match k {
+                                _ if page.on => page.arrow(&mut doc, k, ctrl),
                                 b'A' => doc.vertical(true),
                                 b'B' => doc.vertical(false),
                                 b'C' if ctrl => doc.word_right(),
@@ -1465,16 +1616,33 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                             }
                         }
                         (_, 0x01) => {
-                            anchor = Some(0);
-                            doc.at = doc.n;
+                            (anchor, doc.at) = (Some(0), doc.n);
+                            if page.on {
+                                let (s0, e0) = page.all(&doc);
+                                (anchor, doc.at) = (Some(s0), e0);
+                            }
                         }
                         (_, 0x03 | 0x18) => {
-                            let (s0, e0) =
-                                range(anchor, doc.at).unwrap_or_else(|| (doc.line_start(doc.at), doc.line_end(doc.at)));
+                            let (s0, e0) = range(anchor, doc.at).unwrap_or_else(|| {
+                                if page.on {
+                                    let b = page.block(&doc);
+                                    if b.what.is_object() {
+                                        b.outer
+                                    } else {
+                                        b.inner
+                                    }
+                                } else {
+                                    (doc.line_start(doc.at), doc.line_end(doc.at))
+                                }
+                            });
                             crate::clip::set(&doc.b[s0..e0]);
                             if b == 0x18 && e0 > s0 {
                                 undo.push(&doc);
-                                doc.delete(s0, e0);
+                                if page.on {
+                                    page.delete_range(&mut doc, s0, e0);
+                                } else {
+                                    doc.delete(s0, e0);
+                                }
                                 anchor = None;
                                 last_kind = 3;
                             }
@@ -1486,12 +1654,18 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                         }
                         (_, 0x16) => {
                             undo.push(&doc);
-                            if let Some((s0, e0)) = range(anchor, doc.at) {
-                                doc.delete(s0, e0);
+                            let text = crate::clip::get();
+                            match range(anchor, doc.at) {
+                                Some((s0, e0)) if page.on => page.delete_range(&mut doc, s0, e0),
+                                Some((s0, e0)) => doc.delete(s0, e0),
+                                None => {}
                             }
                             anchor = None;
-                            let text = crate::clip::get();
-                            doc.insert(text.as_bytes());
+                            if page.on {
+                                page.paste(&mut doc, text);
+                            } else {
+                                doc.insert(text.as_bytes());
+                            }
                             last_kind = 3;
                         }
                         (_, 0x15) => {
@@ -1527,6 +1701,22 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                                 );
                             }
                         }
+                        (_, 0x0B) if page.on => page.ask(&doc, Ask::Link),
+                        (_, 0x02) if page.on || is_html => {
+                            undo.push(&doc);
+                            let sel = range(anchor, doc.at);
+                            page.mark(&mut doc, neo_page::Mark::Bold, sel);
+                            anchor = None;
+                            last_kind = 0;
+                        }
+                        (_, b'\t') if styled && neo_gfx::modifiers() & neo_keys::CTRL != 0 => {
+                            // Ctrl+I comes as Tab with Ctrl held.
+                            undo.push(&doc);
+                            let sel = range(anchor, doc.at);
+                            page.mark(&mut doc, neo_page::Mark::Italic, sel);
+                            anchor = None;
+                            last_kind = 0;
+                        }
                         (_, 0x02 | 0x0B) => {
                             // Ctrl+B: **bold**; Ctrl+K: [link](address).
                             undo.push(&doc);
@@ -1554,6 +1744,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                                 undo.push(&doc);
                                 let mut toc = [0u8; 2048];
                                 let k = contents(&doc, &mut toc);
+                                if page.on {
+                                    // A list of its own after this paragraph.
+                                    doc.at = page.block(&doc).outer.1;
+                                    doc.insert(b"\n\n");
+                                }
                                 doc.insert(&toc[..k]);
                                 note = tr_static("Sadržaj je ubačen (Ctrl+T).", "Contents put in (Ctrl+T).");
                             }
@@ -1569,6 +1764,9 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                             doc.insert(mark.as_str().as_bytes());
                             doc.at = doc.n;
                             if !doc.text().ends_with('\n') {
+                                doc.insert(b"\n");
+                            }
+                            if page.on && !doc.text().ends_with("\n\n") {
                                 doc.insert(b"\n");
                             }
                             mark.push(": ");
@@ -1587,15 +1785,22 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                             }
                             last_kind = kind;
                             let had_sel = if let Some((s0, e0)) = range(anchor, doc.at) {
-                                doc.delete(s0, e0);
+                                if page.on {
+                                    page.delete_range(&mut doc, s0, e0);
+                                } else {
+                                    doc.delete(s0, e0);
+                                }
                                 true
                             } else {
                                 false
                             };
                             anchor = None;
                             match c {
+                                0x08 | 0x7F if !had_sel && page.on => page.backspace(&mut doc),
                                 0x08 | 0x7F if !had_sel => doc.backspace(),
                                 0x08 | 0x7F => {}
+                                b'\r' | b'\n' if page.on => page.enter(&mut doc),
+                                b'\t' if page.on => page.tab(&mut doc, shift),
                                 b'\r' | b'\n' => doc.insert(b"\n"),
                                 b'\t' => doc.insert(b"    "),
                                 c if c >= 0x80 => {
@@ -1614,10 +1819,15 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                                         _ => 1,
                                     };
                                     if have == need {
-                                        doc.insert(&utf[..have]);
+                                        if page.on {
+                                            page.letter(&mut doc, &utf[..have]);
+                                        } else {
+                                            doc.insert(&utf[..have]);
+                                        }
                                         have = 0;
                                     }
                                 }
+                                c if page.on => page.letter(&mut doc, &[c]),
                                 c => doc.insert(&[c]),
                             }
                         }
@@ -1633,20 +1843,29 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                     help = false;
                     redraw = true;
                 }
+                Event::Click { x, y, .. } if styled && y < y0() - 4 => {
+                    // The style strip (step 1433).
+                    if let Some(keys) = crate::quillpage::style_hit(x) {
+                        ctx.feed(keys);
+                    }
+                    page.ask = None;
+                    help = false;
+                    redraw = true;
+                }
                 Event::Click { x, y, buttons } if buttons & 2 != 0 => {
                     // Step 1412: a right click opens the menu there; the
                     // cursor goes to the word clicked, unless it is inside
                     // the selection (then Cut and Copy work on it).
                     if y < H - LH - 6 {
-                        let row = top + ((y - Y0).max(0) / LH) as usize;
+                        let row = top + ((y - y0()).max(0) / LH) as usize;
                         let col = ((x - 8).max(0) / CW) as usize;
-                        let at = offset_at(&doc, row, col);
+                        let at = if page.on { page.hit(&doc, x, y) } else { offset_at(&doc, row, col) };
                         if !range(anchor, doc.at).is_some_and(|(s0, e0)| (s0..e0).contains(&at)) {
                             anchor = None;
                             doc.at = at;
                         }
                     }
-                    let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc));
+                    let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page);
                     ctx.open((x, y), &entries, (W, H));
                     help = false;
                     picking = false;
@@ -1654,7 +1873,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                 }
                 Event::Click { x, y, .. } if y < H - LH - 6 => {
                     // A click puts the cursor there; with Shift it marks up to it.
-                    let row = top + ((y - Y0).max(0) / LH) as usize;
+                    let row = top + ((y - y0()).max(0) / LH) as usize;
                     let col = ((x - 8).max(0) / CW) as usize;
                     let shift = neo_gfx::modifiers() & neo_keys::SHIFT != 0;
                     if shift {
@@ -1662,9 +1881,20 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                     } else {
                         anchor = None;
                     }
-                    doc.at = offset_at(&doc, row, col);
+                    doc.at = if page.on { page.hit(&doc, x, y) } else { offset_at(&doc, row, col) };
+                    if page.on {
+                        page.moved();
+                        let at = doc.at;
+                        if !shift && page.tick(&mut doc, at, x) {
+                            typed_since = true;
+                        }
+                    }
                     last_kind = 0;
                     note = "";
+                    redraw = true;
+                }
+                Event::Wheel(s) | Event::WheelLines(s) if page.on => {
+                    page.wheel(s as i32);
                     redraw = true;
                 }
                 Event::Wheel(s) | Event::WheelLines(s) => {
@@ -1690,6 +1920,12 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
             esc = 0;
             redraw = true;
         }
+        if esc == 1 && (page.ask.is_some() || page.strip.is_some()) {
+            page.ask = None;
+            page.strip = None;
+            esc = 0;
+            redraw = true;
+        }
         if esc == 1 {
             if finding {
                 // Esc leaves the find line, not the window.
@@ -1704,8 +1940,8 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
             let r = cursor_row(&doc);
             if r < top {
                 top = r;
-            } else if r >= top + SHOWN {
-                top = r + 1 - SHOWN;
+            } else if r >= top + shown() {
+                top = r + 1 - shown();
             }
             let f = core::str::from_utf8(&find[..find_n]).unwrap_or("");
             let r = core::str::from_utf8(&repl[..repl_n]).unwrap_or("");
@@ -1716,7 +1952,17 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                 repl: if finding && (in_repl || repl_n > 0) { Some((r, in_repl)) } else { None },
                 note: shown_note,
             };
-            draw(&win.canvas, &doc, lower_md, top, name, mode, &view);
+            if page.on {
+                page.draw(&win.canvas, &doc, view.sel, shell, folder);
+            } else {
+                draw(&win.canvas, &doc, lower_md, top, &view);
+            }
+            if styled {
+                page.draw_strip(&win.canvas, &doc);
+            }
+            let to = page.address(&doc).unwrap_or("");
+            draw_frame(&win.canvas, &doc, name, mode, page.on.then_some(to), &view);
+            page.draw_ask(&win.canvas);
             if help {
                 draw_help(&win.canvas);
             }
@@ -1733,7 +1979,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str) -> Option<neo_rt::lang::
                 p.draw(&win.canvas, folder);
             }
             if ctx.at.is_some() {
-                let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc));
+                let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page);
                 ctx.draw(win, &entries, &MENU_COLORS);
             }
             if let Some(top) = manual {

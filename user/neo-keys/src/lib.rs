@@ -40,6 +40,8 @@ const F1: u16 = 59;
 const F2: u16 = 60;
 const F4: u16 = 62;
 /// F7, the spelling key (step 759).
+const F5: u16 = 63;
+const F6: u16 = 64;
 const F7: u16 = 65;
 const F10: u16 = 68;
 const TAB: u16 = 15;
@@ -459,6 +461,10 @@ impl Keys {
             F2..=F4 => &[b"\x1bOQ", b"\x1bOR", b"\x1bOS"][(code - F1 - 1) as usize][..],
             // F7 fixes the word at the cursor in Quill (step 759); three
             // bytes like F2 to F4, so it fits the same short sequence.
+            // F5 changes a program's view and F6 goes to its button strip
+            // (step 1433, Quill).
+            F5 => b"\x1bOT",
+            F6 => b"\x1bOU",
             F7 => b"\x1bOV",
             _ => b"",
         };

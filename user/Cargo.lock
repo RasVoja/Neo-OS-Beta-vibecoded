@@ -159,6 +159,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "neo-page"
+version = "0.1.0"
+
+[[package]]
 name = "neo-print"
 version = "0.1.0"
 
@@ -222,6 +226,7 @@ dependencies = [
  "neo-lux",
  "neo-net",
  "neo-office",
+ "neo-page",
  "neo-print",
  "neo-rt",
  "neo-sound",

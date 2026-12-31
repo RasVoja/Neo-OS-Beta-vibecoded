@@ -28,7 +28,7 @@ use neo_rt::println;
 
 /// The settings: the words (English, Serbian), the ENV: name, the desk's
 /// key (MENU_PREFS a0), whether it is a number, its default.
-const KEYS: [(&str, &str, &str, u64, bool, u64); 13] = [
+const KEYS: [(&str, &str, &str, u64, bool, u64); 14] = [
     ("flat", "ravno", "menuflat", 1, false, 0),
     ("expert", "strucno", "menuexpert", 2, false, 0),
     ("names", "imena", "menunames", 3, false, 0),
@@ -49,6 +49,8 @@ const KEYS: [(&str, &str, &str, u64, bool, u64); 13] = [
     ("translucent", "providno", "bartranslucent", 13, true, 0),
     // Step 696 (the rest): rounded menus in the looks that round.
     ("round", "oblo", "menuround", 14, false, 1),
+    // Step 1433: Quill opens as printed (on) or with the marks (off).
+    ("quillview", "peroprikaz", "quillview", 16, false, 1),
 ];
 
 /// The groups, in the desk's order (`MGROUPS`), with their menu.
@@ -80,6 +82,14 @@ const GROUPS: [(&str, &str, &str); 23] = [
     ("Pomoć|Help", "Testiranje", "Testing"),
 ];
 
+/// The words that turn a switch on; the last two are Quill's view.
+const ON: [&str; 7] = ["on", "da", "yes", "1", "uklj", "printed", "wysiwyg"];
+
+/// Step 1433: whether Quill opens documents as printed.
+pub fn quill_printed() -> bool {
+    value(13) != 0
+}
+
 fn text_of(env: &str) -> &'static str {
     var_value(env.as_bytes()).and_then(|v| core::str::from_utf8(v).ok()).unwrap_or("")
 }
@@ -94,7 +104,7 @@ fn value(k: usize) -> u64 {
     if number {
         t.parse().unwrap_or(default)
     } else {
-        ["on", "da", "yes", "1", "uklj"].iter().any(|w| t.eq_ignore_ascii_case(w)) as u64
+        ON.iter().any(|w| t.eq_ignore_ascii_case(w)) as u64
     }
 }
 
@@ -132,7 +142,7 @@ pub fn command(arg: &str) {
     if is("set", "postavi") {
         let (Some(k), Some(v)) = (w.next().and_then(key), w.next()) else {
             println!(
-                "MENU SET FLAT|EXPERT|NAMES|KEYS|HOVER|PREVIEW|HOLD|PLACES|DESKICONS|ROUND ON|OFF, MENU SET FAVS 0..5, MENU SET TRANSLUCENT 0..80, MENU SET HIDE <mask>"
+                "MENU SET FLAT|EXPERT|NAMES|KEYS|HOVER|PREVIEW|HOLD|PLACES|DESKICONS|ROUND|QUILLVIEW ON|OFF, MENU SET FAVS 0..5, MENU SET TRANSLUCENT 0..80, MENU SET HIDE <mask>"
             );
             return;
         };
@@ -152,7 +162,7 @@ pub fn command(arg: &str) {
             let mut b = [0u8; 20];
             save(env, fmt(n, &mut b));
         } else {
-            let on = ["on", "da", "yes", "1", "uklj"].iter().any(|x| v.eq_ignore_ascii_case(x));
+            let on = ON.iter().any(|x| v.eq_ignore_ascii_case(x));
             save(env, if on { "on" } else { "off" });
         }
         show();
@@ -203,6 +213,7 @@ fn show() {
     println!("  {} {}", tr("Dugo držanje = desni klik (HOLD):", "Long press = right click (HOLD):"), on(8));
     println!("  {} {}", tr("Prozor se otvara gde je bio (PLACES):", "A window opens where it was (PLACES):"), on(9));
     println!("  {} {}", tr("Zaobljeni meniji (ROUND):", "Rounded menus (ROUND):"), on(12));
+    println!("  {} {}", tr("Pero kao odštampano (QUILLVIEW):", "Quill as printed (QUILLVIEW):"), on(13));
     let mask = value(6);
     println!("{}", tr("Grupe (MENU HIDE|SHOW <broj>):", "Groups (MENU HIDE|SHOW <number>):"));
     for (i, (menu, sr, en)) in GROUPS.iter().enumerate() {

@@ -157,6 +157,7 @@ mod puma;
 mod quill;
 mod quillhelp;
 mod quillnow;
+mod quillpage;
 mod quillwin;
 mod radio;
 mod redirect;
@@ -891,6 +892,12 @@ impl Shell {
     /// Writes `data` as file `name` (may start with a volume).
     fn put(&self, name: &str, data: &[u8]) -> bool {
         self.put_parts(name, &[data])
+    }
+
+    /// The thumbnail of a picture by its full name (step 1433).
+    fn picture(&self, name: &str) -> Option<&'static neo_gfx::thumb::Thumb> {
+        let (v, path) = self.resolve(name)?;
+        drawer::picture(VOLUMES[v].1, path)
     }
 
     /// Writes a small file without a word on the screen, and only where

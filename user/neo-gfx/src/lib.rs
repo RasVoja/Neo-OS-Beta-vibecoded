@@ -218,6 +218,70 @@ impl Canvas {
     }
 }
 
+/// How `Canvas::glyph` draws a letter: its height in pixels (its width is
+/// half of it), heavier, leaning.
+#[derive(Clone, Copy)]
+pub struct Pen {
+    pub size: i32,
+    pub bold: bool,
+    pub italic: bool,
+}
+
+impl Canvas {
+    /// One letter of the 8x16 font at any height (step 1433, Quill's
+    /// printed page): bold is a second stroke beside the first, italics
+    /// lean by a fifth, and edges are smoothed with what is under them.
+    /// Returns where the next letter would go.
+    pub fn glyph(&self, x: i32, y: i32, ch: char, pen: Pen, c: u32) -> i32 {
+        let next = x + pen.size / 2;
+        let (clip_x, clip_y, clip_w, clip_h) = self.clip();
+        if next + 8 < clip_x || x > clip_x + clip_w || y + pen.size < clip_y || y > clip_y + clip_h {
+            return next;
+        }
+        let glyphs = if system_font() { &font_system::GLYPHS } else { &font::GLYPHS };
+        let Some(i) = font::CHARS.chars().position(|f| f == ch) else { return next };
+        let bits = &glyphs[i];
+        let on = |col: i32, row: i32| {
+            (0..8).contains(&col) && (0..16).contains(&row) && bits[row as usize] >> (7 - col) & 1 != 0
+        };
+        if pen.size == 16 && !pen.italic {
+            for row in 0..16 {
+                for col in 0..9 {
+                    if on(col, row) || pen.bold && on(col - 1, row) {
+                        self.rect(x + col, y + row, 1, 1, c);
+                    }
+                }
+            }
+            return next;
+        }
+        // Four by four samples a pixel, in 1/64ths of the font's pixels.
+        let step = 64 * 16 / pen.size;
+        let lean = if pen.italic { pen.size / 5 + 1 } else { 0 };
+        for dy in 0..pen.size {
+            for dx in -1..pen.size / 2 + lean + 2 {
+                let mut hits = 0;
+                for sub in 0..16 {
+                    let v = dy * step + (sub / 4 * 2 + 1) * step / 8;
+                    let shift = if pen.italic { (16 * 64 - v) / 5 - 64 } else { 0 };
+                    let u = dx * step + (sub % 4 * 2 + 1) * step / 8 - shift;
+                    let (col, row) = (u.div_euclid(64), v / 64);
+                    if on(col, row) || pen.bold && on((u - 64).div_euclid(64), row) {
+                        hits += 1;
+                    }
+                }
+                if hits == 16 {
+                    self.rect(x + dx, y + dy, 1, 1, c);
+                } else if hits > 0 {
+                    let under = self.get(x + dx, y + dy);
+                    let part = |s: u32| ((c >> s & 0xFF) * hits + (under >> s & 0xFF) * (16 - hits)) / 16 << s;
+                    self.rect(x + dx, y + dy, 1, 1, part(16) | part(8) | part(0));
+                }
+            }
+        }
+        next
+    }
+}
+
 /// Whether `Screen::text` draws in "Neo System", the heavy 8x16 font of
 /// the First Desk look (step 1012), instead of the everyday one.
 static SYSTEM_FONT: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
