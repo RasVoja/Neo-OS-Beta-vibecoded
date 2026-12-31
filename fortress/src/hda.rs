@@ -73,6 +73,7 @@ const P_WIDGET_CAPS: u32 = 0x09;
 const P_PIN_CAPS: u32 = 0x0C;
 const P_CONNECTIONS: u32 = 0x0E;
 const P_OUT_AMP: u32 = 0x12;
+const P_IN_AMP: u32 = 0x0D;
 /// The rates and sample sizes a converter takes (section 7.3.4.7).
 const P_PCM: u32 = 0x0A;
 const GET_PIN_SENSE: u32 = 0xF09;
@@ -92,6 +93,7 @@ const KIND_HDMI: u32 = 5;
 
 // Widget types (bits 20 to 23 of the widget capabilities).
 const W_OUTPUT: u32 = 0;
+const W_INPUT: u32 = 1;
 const W_MIXER: u32 = 2;
 const W_SELECTOR: u32 = 3;
 const W_PIN: u32 = 4;
@@ -162,6 +164,24 @@ fn best_mode(pcm: u32, max_rate: usize) -> Mode {
 }
 /// The stream number the output stream and the converter share.
 const STREAM: u32 = 1;
+/// The stream number of a recording (step 889).
+const IN_STREAM: u32 = 2;
+/// The recording's ring: 1.36 seconds of 48 kHz, 16-bit stereo.
+const IN_PAGES: usize = 64;
+pub const IN_BYTES: usize = IN_PAGES * PAGE_SIZE as usize;
+
+/// A way in (step 889): the converter first, the pin last.
+#[derive(Clone, Copy)]
+struct WayIn {
+    codec: u32,
+    nodes: [u8; 6],
+    select: [u8; 6],
+    len: usize,
+    /// The pin's kind: 0x8 line in, 0xA microphone; and where it sits
+    /// (the low bits of its location: 1 the back, 2 the front).
+    kind: u32,
+    place: u32,
+}
 
 /// The way out found in one codec: the converter and the nodes from it to
 /// the pin, pin first.
@@ -200,6 +220,12 @@ pub struct Hda {
     /// headphones (front). All of them play at once, so the sound comes
     /// out wherever the speakers or headphones are plugged in.
     paths: [Option<Path>; 4],
+    /// The ways in, the input streams the controller has, and the ring a
+    /// recording fills (kept once it was needed).
+    ins: [Option<WayIn>; 4],
+    in_streams: usize,
+    in_bdl: u64,
+    in_ring: u64,
     /// What every converter on a way out can play (the PCM capabilities
     /// they share), step 331.
     pcm: u32,
@@ -322,6 +348,10 @@ impl Hda {
             codec_count: 0,
             present,
             paths: [None; 4],
+            ins: [None; 4],
+            in_streams: inputs,
+            in_bdl: 0,
+            in_ring: 0,
             pcm: u32::MAX,
             profile: Profile::Everyday,
         };
@@ -343,6 +373,9 @@ impl Hda {
                 hda.intel_all_pins(cad, vendor);
             }
             hda.find_paths(cad);
+            if inputs != 0 {
+                hda.find_ins(cad);
+            }
         }
         if hda.codec_count == 0 {
             return Err(if present == 0 {
@@ -543,6 +576,159 @@ impl Hda {
                 }
             }
         }
+    }
+
+    /// Finds the microphone and line-in pins of codec `cad` that a
+    /// converter can listen to (step 889).
+    fn find_ins(&mut self, cad: u32) {
+        let nodes = self.param(cad, 0, P_NODES);
+        let (first, count) = (nodes >> 16 & 0xFF, nodes & 0xFF);
+        for g in first..first + count {
+            if self.param(cad, g, P_GROUP_TYPE) & 0xFF != 1 {
+                continue;
+            }
+            let widgets = self.param(cad, g, P_NODES);
+            let (wfirst, wcount) = (widgets >> 16 & 0xFF, widgets & 0xFF);
+            for pin in wfirst..wfirst + wcount {
+                // A pin that can take sound in (caps bit 5).
+                if self.widget_type(cad, pin) != W_PIN || self.param(cad, pin, P_PIN_CAPS) & 0x20 == 0 {
+                    continue;
+                }
+                let config = self.verb(cad, pin, GET_CONFIG_DEFAULT, 0).unwrap_or(0);
+                let (kind, place) = (config >> 20 & 0xF, config >> 24 & 0xF);
+                if config >> 30 == 1 || !matches!(kind, 0x8 | 0xA) {
+                    continue;
+                }
+                for adc in wfirst..wfirst + wcount {
+                    // An analog input converter (caps bit 9 is digital).
+                    let caps = self.param(cad, adc, P_WIDGET_CAPS);
+                    if caps >> 20 & 0xF != W_INPUT || caps & 1 << 9 != 0 {
+                        continue;
+                    }
+                    let mut way = WayIn { codec: cad, nodes: [0; 6], select: [0; 6], len: 1, kind, place };
+                    way.nodes[0] = adc as u8;
+                    if self.walk_in(&mut way, pin as u8) {
+                        if let Some(free) = self.ins.iter_mut().find(|w| w.is_none()) {
+                            *free = Some(way);
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    /// Follows connections from the way's last node to `pin`.
+    fn walk_in(&mut self, way: &mut WayIn, pin: u8) -> bool {
+        if way.len == way.nodes.len() {
+            return false;
+        }
+        let mut list = [0u8; 16];
+        let n = self.connections(way.codec, way.nodes[way.len - 1] as u32, &mut list);
+        for (k, &next) in list[..n].iter().enumerate() {
+            if next != pin
+                && (!matches!(self.widget_type(way.codec, next as u32), W_MIXER | W_SELECTOR)
+                    || way.nodes[..way.len].contains(&next))
+            {
+                continue;
+            }
+            way.select[way.len - 1] = k as u8;
+            way.nodes[way.len] = next;
+            way.len += 1;
+            if next == pin || self.walk_in(way, pin) {
+                return true;
+            }
+            way.len -= 1;
+        }
+        false
+    }
+
+    /// Opens a way in: power, connections, amplifiers at 0 dB (20 dB more
+    /// for a microphone, where the pin has it), the other inputs of a
+    /// mixer quiet, the microphone's supply on.
+    fn open_in(&mut self, w: WayIn) {
+        let cad = w.codec;
+        for i in 0..w.len {
+            let nid = w.nodes[i] as u32;
+            let _ = self.verb(cad, nid, SET_POWER_STATE, 0);
+            let caps = self.param(cad, nid, P_IN_AMP);
+            let (zero, steps) = (caps & 0x7F, caps >> 8 & 0x7F);
+            if i + 1 == w.len {
+                let boost = if w.kind == 0xA { (zero + 2).min(steps) } else { zero };
+                let _ = self.verb(cad, nid, SET_AMP, 0x7000 | boost);
+                continue;
+            }
+            let _ = self.verb(cad, nid, SET_CONNECTION_SELECT, w.select[i] as u32);
+            if self.widget_type(cad, nid) == W_MIXER {
+                let mut list = [0u8; 16];
+                for k in 0..self.connections(cad, nid, &mut list) as u32 {
+                    let _ = self.verb(cad, nid, SET_AMP, 0x7000 | k << 8 | 0x80);
+                }
+            }
+            let _ = self.verb(cad, nid, SET_AMP, 0x7000 | (w.select[i] as u32) << 8 | zero);
+            // One amplifier for all inputs answers to index 0.
+            if self.widget_type(cad, nid) == W_INPUT {
+                let _ = self.verb(cad, nid, SET_AMP, 0x7000 | zero);
+            }
+            // An output amplifier on the way (caps bit 2), if there is one.
+            if self.param(cad, nid, P_WIDGET_CAPS) & 1 << 2 != 0 {
+                let out = self.param(cad, nid, P_OUT_AMP) & 0x7F;
+                let _ = self.verb(cad, nid, SET_AMP, 0xB000 | out);
+            }
+        }
+        let pin = w.nodes[w.len - 1] as u32;
+        // The supply a microphone needs: 80 %, or 50 %, as the pin can.
+        let vref = self.param(cad, pin, P_PIN_CAPS) >> 8 & 0xFF;
+        let supply = match w.kind {
+            0xA if vref & 1 << 4 != 0 => 4,
+            0xA if vref & 1 << 1 != 0 => 1,
+            _ => 0,
+        };
+        let _ = self.verb(cad, pin, SET_PIN_CONTROL, 0x20 | supply);
+        let adc = w.nodes[0] as u32;
+        let _ = self.verb(cad, adc, SET_FORMAT, Mode::EVERYDAY.word() as u32);
+        let _ = self.verb(cad, adc, SET_STREAM_CHANNEL, IN_STREAM << 4);
+    }
+
+    /// Starts the first input stream into the ring; its registers and the
+    /// ring's address.
+    fn start_in(&mut self, k: usize) -> Result<(usize, u64), &'static str> {
+        let way = self.ins.get(k).copied().flatten().ok_or("no such input")?;
+        if self.in_streams == 0 {
+            return Err("the controller has no input stream");
+        }
+        if self.in_ring == 0 {
+            self.in_bdl = zeroed_pages(1)?;
+            self.in_ring = zeroed_pages(IN_PAGES)?;
+        }
+        self.open_in(way);
+        let sd = self.regs + SD_BASE;
+        stop_stream(sd, 0);
+        set8(sd, SD_CTL, 1);
+        wait(10_000, || reg8(sd, SD_CTL) & 1 == 1);
+        set8(sd, SD_CTL, 0);
+        wait(10_000, || reg8(sd, SD_CTL) & 1 == 0);
+        let half = (IN_BYTES / 2) as u32;
+        unsafe {
+            let bdl = self.in_bdl as *mut u32;
+            for k in 0..2u32 {
+                let at = self.in_ring + (k * half) as u64;
+                bdl.add(4 * k as usize).write_volatile(at as u32);
+                bdl.add(4 * k as usize + 1).write_volatile((at >> 32) as u32);
+                bdl.add(4 * k as usize + 2).write_volatile(half);
+                bdl.add(4 * k as usize + 3).write_volatile(0);
+            }
+        }
+        fence(Ordering::SeqCst);
+        set32(sd, SD_BDPL, self.in_bdl as u32);
+        set32(sd, SD_BDPU, (self.in_bdl >> 32) as u32);
+        set32(sd, SD_CBL, IN_BYTES as u32);
+        set16(sd, SD_LVI, 1);
+        set16(sd, SD_FMT, Mode::EVERYDAY.word());
+        set8(sd, SD_STS, 0x1C);
+        set8(sd, SD_CTL + 2, (IN_STREAM << 4) as u8);
+        set8(sd, SD_CTL, 2);
+        Ok((sd, self.in_ring))
     }
 
     /// Keeps `p` among the ways out, sorted by kind; the last is dropped
@@ -1080,6 +1266,7 @@ pub fn listing() -> String {
     {
         text += &crate::hdmiaudio::state();
         text += &crate::usbaudio::listing();
+        text += &crate::soundin::listing();
         let usb = crate::usb::AUDIO_SEEN.load(Ordering::Relaxed);
         if usb != 0 && SOUND.lock().as_ref().is_none_or(|h| !h.has_out()) && !crate::usbaudio::ready() {
             let _ = writeln!(
@@ -1320,6 +1507,58 @@ fn usb_first(taken: &Option<Hda>) -> bool {
     crate::usbaudio::ready() && (taken.as_ref().is_none_or(|h| !h.has_out()) || crate::usbaudio::wants_usb())
 }
 
+/// Runs `f` on the card; waits while a clip plays (it holds the card).
+fn with_card<T>(f: impl FnOnce(&mut Hda) -> T) -> Option<T> {
+    for _ in 0..150 {
+        let mut g = SOUND.lock();
+        if let Some(h) = g.as_mut() {
+            return Some(f(h));
+        }
+        drop(g);
+        if !PLAYING.load(Ordering::Relaxed) {
+            return None;
+        }
+        crate::sched::sleep(1);
+    }
+    None
+}
+
+/// The inputs of the card (step 889): microphone or line, where the jack
+/// is (1 the back, 2 the front), whether something is plugged in.
+pub fn inputs() -> alloc::vec::Vec<(bool, u32, Option<bool>)> {
+    with_card(|h| {
+        let ins = h.ins;
+        ins.into_iter()
+            .flatten()
+            .map(|w| {
+                let pin = w.nodes[w.len - 1] as u32;
+                let seen = if h.param(w.codec, pin, P_PIN_CAPS) & 1 << 2 == 0 {
+                    None
+                } else {
+                    h.verb(w.codec, pin, GET_PIN_SENSE, 0).map(|v| v & 1 << 31 != 0)
+                };
+                (w.kind == 0xA, w.place, seen)
+            })
+            .collect()
+    })
+    .unwrap_or_default()
+}
+
+/// Starts recording from input `k`: the stream's registers and the ring.
+pub fn start_input(k: usize) -> Result<(usize, u64), &'static str> {
+    with_card(|h| h.start_in(k)).unwrap_or(Err("the sound card is busy playing"))
+}
+
+/// Where in the ring the card writes now, in bytes.
+pub fn input_at(sd: usize) -> usize {
+    reg32(sd, SD_LPIB) as usize % IN_BYTES
+}
+
+/// Stops the recording's stream (also from the timer, so without waiting).
+pub fn stop_input(sd: usize) {
+    set8(sd, SD_CTL, 0);
+}
+
 /// Stops an output stream (from a program's call or the timer).
 fn stop_stream(r: usize, sd: usize) {
     set8(r, sd + SD_CTL, 0);
@@ -1334,6 +1573,7 @@ static STOP_AT: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::n
 
 /// Called by the timer: stops the game's sound once it has played.
 pub fn tick(now: u64) {
+    crate::soundin::tick(now);
     let at = STOP_AT.load(Ordering::Relaxed);
     if at != 0 && now >= at && STOP_AT.compare_exchange(at, 0, Ordering::AcqRel, Ordering::Relaxed).is_ok() {
         let r = RUN_REGS.load(Ordering::Relaxed);

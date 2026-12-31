@@ -73,10 +73,10 @@ fn render() -> &'static mut Render {
 }
 
 /// Memory for a whole file, given back when it is dropped.
-struct Big(&'static mut [u8]);
+pub(crate) struct Big(pub(crate) &'static mut [u8]);
 
 impl Big {
-    fn new(bytes: usize) -> Option<Big> {
+    pub(crate) fn new(bytes: usize) -> Option<Big> {
         let pages = bytes.div_ceil(4096);
         let h = neo_rt::share(pages as u64).ok()?;
         let p = neo_rt::map_device(h);
@@ -118,8 +118,8 @@ fn is_midi(path: &str) -> bool {
 }
 
 /// Writes a file; the data stands in `b` from `NAME` on, `n` bytes.
-const NAME: usize = 240;
-fn write(shell: &Shell, path: &str, b: &mut Big, n: usize) -> bool {
+pub(crate) const NAME: usize = 240;
+pub(crate) fn write(shell: &Shell, path: &str, b: &mut Big, n: usize) -> bool {
     let Some((v, p)) = shell.resolve(path) else { return false };
     let from = NAME - p.len().min(NAME);
     b.0[from..NAME].copy_from_slice(&p.as_bytes()[..NAME - from]);
@@ -310,7 +310,7 @@ fn export(shell: &Shell, path: &str, s: &Song, what: &str, say: &mut dyn FnMut(&
 
 // ---------------------------------------------------------------- commands
 
-fn no_disk() -> Txt {
+pub(crate) fn no_disk() -> Txt {
     tr(
         "Nije sve upisano: disk je pun ili ga nema (INFO pokazuje mesto).",
         "Not everything was written: the disk is full or missing (INFO shows the room).",
@@ -480,7 +480,7 @@ fn opened(shell: &Shell, path: &str) -> Txt {
     t
 }
 
-fn exists(shell: &Shell, path: &str) -> bool {
+pub(crate) fn exists(shell: &Shell, path: &str) -> bool {
     let h = shell.resolve(path).and_then(|(v, p)| neo_rt::open(VOLUMES[v].1, p).ok());
     h.inspect(|&h| {
         let _ = neo_rt::close(h);

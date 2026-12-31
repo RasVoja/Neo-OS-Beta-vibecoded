@@ -180,6 +180,8 @@ Next to FL Studio, Production was strong in retro and smart parts (tracker, Amig
 
 **Coded, first part (round 91, 31 December 2026):** Production is Neo's own program with its own sound (`neo-studio.library`), not LMMS; four tracks, patterns, a song of up to 64 bars, automation of loudness, a mixer, WAV, tracks and MIDI out, MIDI in. Plug-ins and audio clips wait for the Linux box. The manual: [manual/PRODUCTION.md](manual/PRODUCTION.md).
 
+**Sonic Catcher, first part (round 92, 31 December 2026):** `CATCH` records from the sound card's microphone and line inputs and from USB microphones, 48 kHz stereo or 24 kHz mono, 16 bits. Neo listens only while the window is open or a command records. The manual: [manual/CATCHER.md](manual/CATCHER.md).
+
 ## M12: Hi-Fi line, MP3, visualisers and the folder chooser (added 30 December 2026)
 
 **The new name** (the owner on the card, 30 December 2026: *"Hi Fi Sound Box + Sonic Catcher"*): the music program is now **Hi Fi Sound Box** (`SOUNDBOX`; `GRAMOPHONE` stays as an old name), and its recording part, multitrack recording and the microphone (889, 1475), will be **Sonic Catcher**. Wave (Talas) stays the editing mode. Older parts of this file still say Gramophone.

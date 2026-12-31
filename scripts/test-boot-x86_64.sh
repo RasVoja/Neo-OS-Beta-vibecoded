@@ -51,7 +51,7 @@ read_only_disk() { diskfile="$disk"; diskopt="readonly=on"; }
 boot() { # $1 = kernel command line; sets $status, output in $log
     set +e
     # Typed input (for neo.shell) comes from $input, after a second.
-    (sleep 1; printf "$input") | timeout 30 qemu-system-x86_64 -machine q35 -m 512M -display none -serial stdio -no-reboot \
+    (sleep 1; printf "$input") | timeout "${longest:-30}" qemu-system-x86_64 -machine q35 -m 512M -display none -serial stdio -no-reboot \
         $exitdev \
         -drive file="$diskfile",format=raw,if=none,id=d0,$diskopt \
         $diskdev \
@@ -1151,6 +1151,64 @@ rm -f "$wav" "$radiolog"
 mv "$kept" "$rwdisk"
 diskfile=$olddiskfile
 diskopt=$olddiskopt
+# CATCH 889 (round 92): a tone into the line input comes back out of the
+# WAV with its pitch, without a jump, over two files. SDL's disk driver
+# feeds the tone; where QEMU has no SDL the input is silence and only the
+# lengths are checked.
+kept=$(mktemp)
+cp "$rwdisk" "$kept"
+olddiskfile=$diskfile
+olddiskopt=$diskopt
+fresh_disk
+truncate -s 32M "$rwdisk"
+tone=$(mktemp)
+python3 -c '
+import math, struct, sys
+one = b"".join(struct.pack("<hh", int(8000 * math.sin(math.tau * k / 100)), int(4000 * math.sin(math.tau * k / 50))) for k in range(100))
+sys.stdout.buffer.write(one * 24000)
+' >"$tone"
+if qemu-system-x86_64 -audiodev help 2>/dev/null | grep -qx sdl; then in=sdl; else in=none; fi
+export SDL_AUDIODRIVER=disk SDL_DISKAUDIOFILEIN="$tone" SDL_DISKAUDIOFILE=/dev/null
+extra="-audiodev $in,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0"
+input='catch list\rcatch test 1\rcatch to proba 23\rcatch quality voice\rcatch to glas 2\rcatch from 9\rprivacy on\rcatch test 1\rendcli\r'
+longest=60
+boot "neo.shell"
+input=""
+extra=""
+longest=30
+unset SDL_AUDIODRIVER SDL_DISKAUDIOFILEIN SDL_DISKAUDIOFILE
+[ "$status" -eq 33 ] || fail "CATCH: exit status $status, expected 33"
+expect "^> 1  Line in"
+expect "^CATCH: DH0:Music/proba.wav (23000 ms, parts 2, lost 0)"
+expect "^CATCH: DH0:Music/glas.wav (2000 ms, parts 1, lost 0)"
+expect "^CATCH | LIST | FROM"
+expect "^CATCH .*PRIVACY OFF"
+takes=$(mktemp -d)
+tar -xf "$rwdisk" -C "$takes" Music
+python3 - "$takes/Music" "$in" <<'PY' || fail "CATCH: the recording is not the tone"
+import struct, sys
+def wav(name):
+    d = open(sys.argv[1] + "/" + name, "rb").read()
+    assert d[:4] == b"RIFF", name
+    ch, rate = struct.unpack("<HI", d[22:28])
+    return ch, rate, struct.unpack("<%dh" % ((len(d) - 44) // 2), d[44:])
+a, b, v = wav("proba.wav"), wav("proba_2.wav"), wav("glas.wav")
+assert a[:2] == b[:2] == (2, 48000) and v[:2] == (1, 24000), (a[:2], v[:2])
+left = (a[2] + b[2])[::2]
+assert len(left) == 23 * 48000 and len(v[2]) == 2 * 24000, (len(left), len(v[2]))
+if sys.argv[2] == "sdl":
+    jump = max(abs(q - p) for p, q in zip(left, left[1:]))
+    # SDL's driver runs at 44.1 or 48 kHz: 441 to 480 Hz.
+    pitch = sum(p < 0 <= q for p, q in zip(left, left[1:])) / 23
+    print("catch: loudest", max(left), "jump", jump, "pitch", round(pitch))
+    assert 7000 < max(left) < 8100 and jump < 700 and 430 < pitch < 490
+    assert max(v[2]) > 3000
+PY
+rm -rf "$takes" "$tone"
+mv "$kept" "$rwdisk"
+diskfile=$olddiskfile
+diskopt=$olddiskopt
+
 # PRODUCTION 885, 886, 888 (round 91): a song made, changed, written out as
 # MIDI and WAV and read back, without the window; then the demo plays.
 kept=$(mktemp)

@@ -77,6 +77,8 @@ mod sched;
 mod sensors;
 mod smp;
 #[cfg(target_arch = "x86_64")]
+mod soundin;
+#[cfg(target_arch = "x86_64")]
 mod start_x86_64;
 mod syscall;
 mod thread_tests;

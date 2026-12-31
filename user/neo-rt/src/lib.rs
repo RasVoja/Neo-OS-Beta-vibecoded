@@ -526,6 +526,12 @@ pub const HW_AMBIENT: u64 = 54;
 /// length, the data), `R` read (the answer: a byte, 1 more may come, 2 the
 /// end, 3 no connection, then the data), `C` close.
 pub const HW_TCP: u64 = 55;
+/// Sound coming in (step 889). The word in the buffer, ended by 0: `list`
+/// (a line for each input), `start <n>` (`ok <rate>` or `error …`), `read`
+/// (the samples that came, 16-bit stereo, as bytes; 0 when none), `lost`
+/// (how many frames nobody read in time), `stop`. A recording that is not
+/// read for three seconds stops by itself.
+pub const HW_SOUND_IN: u64 = 56;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`

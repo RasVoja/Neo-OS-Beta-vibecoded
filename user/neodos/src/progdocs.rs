@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 16] = [
+pub const PAGES: [Page; 17] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -330,6 +330,27 @@ pub const PAGES: [Page; 16] = [
         keys_help: (
             "1 2 3, Razmak, Tab, strelice, Enter, , . + -, N B D X, I T M K L G, V, Q W, U, O S E, miš; F1 pomoć, F2 priručnik; PRODUKCIJA NEW, SET, EXPORT, IMPORT; UCI PRODUKCIJA.",
             "1 2 3, Space, Tab, arrows, Enter, , . + -, N B D X, I T M K L G, V, Q W, U, O S E, the mouse; F1 help, F2 manual; PRODUCTION NEW, SET, EXPORT, IMPORT; LEARN PRODUCTION.",
+        ),
+    },
+    Page {
+        keys: &["catch", "catcher", "uhvati"],
+        name: ("Sonic Catcher", "Sonic Catcher"),
+        what: (
+            "Snima zvuk: mikrofon, linijski ulaz ili USB mikrofon, u WAV; merači, talas i spisak snimaka.",
+            "Records sound: a microphone, line in or a USB microphone, to WAV; meters, the wave and the takes.",
+        ),
+        based: (
+            "Neo kod (Rust); ugledano na AudioMaster (Amiga, 1987), Sound Recorder (Windows, 1990) i kasetofone.",
+            "Neo's own code (Rust); modelled on AudioMaster (Amiga, 1987), Sound Recorder (Windows, 1990) and tape decks.",
+        ),
+        first: [
+            ("UHVATI otvara prozor; I bira ulaz, + i - pojačanje.", "CATCH opens the window; I chooses the input, + and - the gain."),
+            ("R počinje i završava snimak, Razmak ga pušta.", "R starts and ends a take, Space plays it."),
+            ("L pravi glasniju kopiju, E otvara snimak u Talasu.", "L makes a louder copy, E opens the take in Wave."),
+        ],
+        keys_help: (
+            "R, Razmak, I, K, + -, W, L, E, B, X, strelice, miš; F1 pomoć, F2 priručnik; UHVATI SPISAK, SA, PROBA, U, KVALITET, POJACANJE, CEKAJ; UCI CATCHER.",
+            "R, Space, I, K, + -, W, L, E, B, X, arrows, the mouse; F1 help, F2 manual; CATCH LIST, FROM, TEST, TO, QUALITY, GAIN, WAIT; LEARN CATCHER.",
         ),
     },
     Page {
