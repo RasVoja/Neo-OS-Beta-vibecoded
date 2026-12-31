@@ -4440,6 +4440,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 101 of 31 December 2026: anti freeze (step 1638)
+
+The owner: *"Start coding 187, because the anti freeze matters to me"*.
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1638 | when the desk ends or stands still, it comes back by itself; Quill and the other programs keep their windows and texts | `HANGS` says why, with the file and the line; `HANGS TEST [STUCK]` shows it; the keeper gives up after four times in a minute |
+
+- How: a keeper thread in the kernel (`fortress/src/display.rs`) starts the display service again, closes the old port so that nobody waits for it for ever, and tells every window's event port (`EVENT_DESK`); `neo-gfx` opens the window again with the same shared pixels; Neo DOS (byte 0 on its console) sends the look and the settings anew. A program that loops without calling the kernel can now be ended by BREAK too (at the timer).
+- Checked in QEMU: the desk ended by a panic and by a loop, with Neo DOS and Quill open; a boot block does both.
+- `scripts/monkey.py` clicks and types at random on the desk in QEMU: three runs of 150 seconds with three looks, no crash.
+- Fixed: the boot test expected the plan's old share (4.2 %); it reads it from the source now.
+- Not yet: windows come back in their usual place, not where you dragged them; the desk's own windows start anew. A freeze of the kernel itself still needs Reset.
+- Not tried on a real PC yet. About 60 h.
+
 ## Round 99 of 31 December 2026: Arena 22 from the cockpit (1630 to 1633)
 
 | Step | End user | Power user |

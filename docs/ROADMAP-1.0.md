@@ -2351,6 +2351,14 @@ The owner tested S-184 (31 December 2026): *"Arena 22 is far from its model, Tre
 
 Order: the 1.0 steps come first among the game steps, 1630 and then 1631 with 1632 and 1633 in one round; the *Modern* look (1634, 1635, owner: physics in 1.0, the rest in 1.2) waits for the Vulkan path, with a REAL-PC-TEST item. Rapier comes later (owner, 31 December 2026: *"plan the use of Rapier physics for later"*): 1636 in 1.1, then 829, then 1637 in 1.2; 1.0 keeps our own solver. 803 (1.2) and 971 (1.3) grow from the 3D game. The isometric drawing stays in `neo-25dgui.library` for the Room (798).
 
+## Anti freeze: the desk comes back by itself (step 1638, 31 December 2026)
+
+The owner: *"Start coding 187, because the anti freeze matters to me"*. It continues the freeze finder (S-184), [FREEZE-FINDER.md](FREEZE-FINDER.md).
+
+| Step | What | Inspired by | Version | Size | State |
+| --- | --- | --- | --- | --- | --- |
+| 1638 | (coded, round 101, REAL-PC-TEST 4ga) **A desk that ends or stands still is started again by itself**: the programs, their windows and what is in them stay, the look and the settings come back; `HANGS` says why, with the file and the line; `HANGS TEST` and `HANGS TEST STUCK` show it; after four times in a minute the keeper gives up and says so | MINIX 3's reincarnation server (Tanenbaum, 2006); Windows Explorer coming back by itself (Microsoft, 1995) | 1.0, **priority** | 1 pm | coded (round 101) |
+
 ## Your music from everywhere, and the holes in local playback closed (steps 1530 to 1551, 31 December 2026)
 
 The owner (31 December 2026): *"Think about how to enable better integration of the user's online sound sources and write it down. The same goes for all the 'holes' in local playback."* Everything grows **Hi Fi Sound Box** (Gramophone, [MUSIC.md](MUSIC.md) M13); no new program. Documentation only, nothing coded; **adopted** by the owner the same day (*"Adopt all, as proposed"*). **Every number is an estimate.**

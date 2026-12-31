@@ -9869,6 +9869,9 @@ impl Dijana {
             neo_rt::TIP_PROGRAM_STOPPED => {
                 ("Program je pao, ali sve ostalo radi.", "A program crashed; the rest is fine.")
             }
+            neo_rt::TIP_DESK_BACK => {
+                ("Radna površina je bila stala. Vratila sam je.", "The desk had stopped. I brought it back.")
+            }
             neo_rt::TIP_PROGRAM_FAILED => ("Taj program je završio sa greškom.", "That program ended with an error."),
             _ => return None,
         })
@@ -11996,6 +11999,12 @@ fn neo_main() -> i64 {
                         6 => savers::CONCERT.store(m.a1 == 1, Ordering::Relaxed),
                         // Owner, 2026-12-27: Neo DOS starts put away, in the
                         // Neo menu (the boot menu's `neo.dos=menu`).
+                        // HANGS TEST (round 101): the desk ends, or stops
+                        // drawing, on purpose, to see it come back.
+                        97 => panic!("HANGS TEST: the desk ended on purpose"),
+                        98 => loop {
+                            core::hint::spin_loop();
+                        },
                         11 => {
                             if let Some(i) = desk.neodos() {
                                 if let Some(w) = desk.windows[i].as_mut() {

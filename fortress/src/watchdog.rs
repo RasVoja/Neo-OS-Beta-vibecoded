@@ -18,6 +18,10 @@
 //!    free memory, and shows the same box. When the desk beats again the
 //!    record stays, marked "came back after n s".
 //!
+//! 3. **A desk that ends** (round 101): the display service is started
+//!    again by its keeper (display.rs); one that stopped drawing is ended
+//!    first. The programs and what is written in them stay.
+//!
 //! `HANGS` (*ZASTOJ*) in Neo DOS shows the last record; the boot log
 //! (`BOOTLOG`) has it too. A photo of the red box is enough to find the
 //! line of code. Inspired by: the Linux kernel's lockdep and soft-lockup
@@ -176,6 +180,55 @@ pub fn desk_beat() {
     }
 }
 
+/// What the display service printed last ("panic: ..."): its last words,
+/// for the record.
+static LAST_WORDS: crate::sync::SpinLock<Line<200>> = crate::sync::SpinLock::new(Line::new());
+
+/// The display service prints `text` (syscall.rs).
+pub fn desk_says(text: &[u8]) {
+    let mut w = LAST_WORDS.lock();
+    if text.starts_with(b"panic: ") {
+        *w = Line::new();
+    }
+    if text.starts_with(b"panic: ") || !w.as_str().is_empty() {
+        let _ = w.write_str(core::str::from_utf8(text).unwrap_or("?").trim_end_matches('\n'));
+    }
+}
+
+/// The desk ended and starts again, for the `n`th time (display.rs).
+pub fn desk_back(n: usize) {
+    let hz = crate::arch::HZ as u64;
+    let now = crate::sched::TICKS.load(Ordering::Relaxed);
+    let stuck = DESK_QUIET_FROM.swap(0, Ordering::Relaxed) != 0;
+    DESK_BEAT.store(0, Ordering::Relaxed);
+    let words = core::mem::replace(&mut *LAST_WORDS.lock(), Line::new());
+    let mut a: Line<260> = Line::new();
+    let _ = match (stuck, words.as_str()) {
+        (true, _) => write!(a, "Why: it did not draw for {} seconds, so it was ended.", DESK_QUIET_SECS),
+        (_, "") => write!(a, "Why: not known; GURU in Neo DOS may say more."),
+        (_, w) => write!(a, "Why: {}", w),
+    };
+    let mut b: Line<120> = Line::new();
+    let _ = write!(b, "Up {} s, comeback {} since the start.", now / hz, n);
+    let lines = ["The desk stopped and was started again; the programs went on.", a.as_str(), b.as_str()];
+    for l in lines {
+        crate::kprintln!("hangs: {}", l);
+    }
+    keep(&lines);
+}
+
+/// The desk cannot be kept running: say so on the screen.
+pub fn desk_lost() {
+    DESK_BEAT.store(0, Ordering::Relaxed);
+    shout(
+        &[
+            "The desk stopped again and again; it is not started any more.",
+            "Neo DOS goes on: HANGS says why, Shift+Alt+Alt starts Neo again.",
+        ],
+        false,
+    );
+}
+
 /// The desk ends on purpose (shut down, restart): no beats are awaited
 /// until it beats again.
 pub fn desk_stopped() {
@@ -233,6 +286,8 @@ pub fn each_second(now: u64) {
     ];
     shout(&lines, false);
     keep(&lines);
+    // The keeper (display.rs) starts it again once it has ended.
+    crate::sched::end_stuck(crate::display::NAME);
 }
 
 /// HANGS (HW 56): the last record, or that there was none.

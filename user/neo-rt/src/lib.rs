@@ -676,6 +676,9 @@ pub const EVENT_LOOK: u64 = 23;
 pub const EVENT_MOUSE: u64 = 24;
 /// The same: a key's code (neo-keys) in `a0`, `a1` 1 down, 0 up.
 pub const EVENT_HELD: u64 = 25;
+/// From the kernel (round 101): the desk ended and was started again; the
+/// window library opens the window anew, with the same picture.
+pub const EVENT_DESK: u64 = 26;
 pub const HOLD_ENDED: u64 = 1 << 32;
 /// To the display: the sender's window, if it is in focus, holds the mouse
 /// and the keys (`a0` 1) or lets them go (0). The desk's own keys (Win and
@@ -875,6 +878,8 @@ pub const TIP_UNKNOWN_COMMAND: u64 = 1;
 pub const TIP_NO_FILE: u64 = 2;
 pub const TIP_PROGRAM_STOPPED: u64 = 3;
 pub const TIP_PROGRAM_FAILED: u64 = 4;
+/// The desk was started again (step 1638).
+pub const TIP_DESK_BACK: u64 = 5;
 /// `a0` of the display service's QUIT when the system is shutting down:
 /// Dijana says good night and curls up before the desk goes.
 pub const QUIT_GOOD_NIGHT: u64 = 1;
@@ -1499,7 +1504,10 @@ pub extern "C" fn neo_genode_main() -> i64 {
 
 #[panic_handler]
 fn panic(info: &core::panic::PanicInfo) -> ! {
-    println!("panic: {}", info.message());
+    match info.location() {
+        Some(l) => println!("panic: {} ({}:{})", info.message(), l.file(), l.line()),
+        None => println!("panic: {}", info.message()),
+    }
     exit(-1)
 }
 

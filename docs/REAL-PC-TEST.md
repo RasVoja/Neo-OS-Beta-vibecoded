@@ -630,6 +630,18 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4ga. Anti freeze: the desk comes back by itself (31 December 2026, round 101)
+
+About 5 minutes. So far tried only in the virtual machine.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Neo DOS `HANGS TEST` | the screen blinks, the desk comes back with the same look, Neo DOS says that it was started again |
+| 2 | `HANGS TEST STUCK`, then at once open a note: `QUILL OPEN RAM:try.md` (make it first with `QUILL NEW RAM:try.md`) | everything stands still for about 10 seconds, the red box, then the desk comes back, Quill is open and you can type on |
+| 3 | `HANGS` | the reason, the time and which comeback it was since the start |
+| 4 | Work as usual for half an hour: menus, Quill, Arena 22 | if the desk ever stops, it comes back by itself in about 10 seconds; type `HANGS` and send a photo |
+| 5 | If the screen freezes and does **not** come back in 30 seconds | write down what you were doing, whether the mouse moved and whether there was a red box |
+
 ## 4fy. Arena 22 from the cockpit (31 December 2026, round 99)
 
 About 12 minutes. So far tried only in the virtual machine.

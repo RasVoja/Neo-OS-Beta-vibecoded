@@ -178,6 +178,21 @@ expect "FREEZE: a kernel lock is never let go (deadlock)."
 expect "^Waits at:  fortress/src/start_x86_64.rs:[0-9]*"
 expect "^Taken at:  fortress/src/start_x86_64.rs:[0-9]* (never let go)"
 
+# 2d. Anti freeze (step 1638): the desk ends (a panic), then stands still
+# (a loop that never calls the kernel); its keeper starts it again both
+# times, Neo DOS goes on and sets the look anew, and HANGS says why.
+input='setenv look workbench\rhangs test\rwait 2\rhangs\rhangs test stuck\rwait 13\recho still here\rhangs\rwait 1\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "exit status $status, expected 33"
+expect "panic: HANGS TEST: the desk ended on purpose (display/src/main.rs:[0-9]*)"
+expect "Up [0-9]* s, comeback 1 since the start"
+expect "FREEZE: the desk has not drawn for 10 seconds"
+expect "Why: it did not draw for 10 seconds, so it was ended"
+expect "Up [0-9]* s, comeback 2 since the start"
+expect "^still here"
+expect "^Display service stopped after"
+
 # Neo DOS: a short session typed on the serial console, on both volumes.
 input='help\rinfo\rdir\rtype README\rtype DH0:README\rcd dh0:\rcrash\rnope\rboot:\recho Zdravo, Neo!\rcho Strelice rade\033[He\recho Brisanje Xradi\033[D\033[D\033[D\033[D\010\033[F!\recho DeleteX\033[D\033[3~ radi\r\033[A\033[A\rhistory\recho Nazad na nacrt\033[A\033[A\033[B\033[B\rendcli\r'
 boot "neo.shell"
@@ -3193,7 +3208,9 @@ input=""
 expect "^The Minimum profile for this start (boot menu): effects off, every part at Minimum."
 expect "^Cleaning (nothing is removed before CLEAN DO):"
 expect "^READY"
-expect "^Plan: 4.2% fulfilled"
+# The share as eggs.rs has it, so a new round does not need this line.
+plan=$(sed -n 's/^const PLAN_PERMILLE: u32 = \([0-9]*\);.*/\1/p' user/neodos/src/eggs.rs)
+expect "^Plan: $((plan / 10))\.$((plan % 10))% fulfilled"
 expect "^Motion \"echo odobreno\": for 7, against 0. Approved!"
 expect "^odobreno"
 expect "^54365"

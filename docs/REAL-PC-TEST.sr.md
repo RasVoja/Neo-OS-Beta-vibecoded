@@ -630,6 +630,18 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4ga. Anti freeze: radna površina se sama vraća (31. decembar 2026, runda 101)
+
+Oko 5 minuta. Do sada probano samo u virtuelnoj mašini.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Neo DOS-u `ZASTOJ PROBA` | ekran trepne, radna površina se vrati istog izgleda, Neo DOS kaže da je pokrenuta ponovo |
+| 2 | `ZASTOJ PROBA STOJI`, pa odmah otvori belešku: `PERO OTVORI RAM:proba.md` (napravi je pre toga sa `PERO NOVO RAM:proba.md`) | sve stoji oko 10 sekundi, crvena kutija, pa se radna površina vrati, a Pero je otvoreno i možeš da kucaš dalje |
+| 3 | `ZASTOJ` | razlog, vreme i koji je to put od starta |
+| 4 | Radi normalno pola sata: meniji, Pero, Arena 22 | ako radna površina nekad stane, sama se vrati za oko 10 sekundi; otkucaj `ZASTOJ` i pošalji sliku |
+| 5 | Ako se ekran zamrzne i **ne** vrati se za 30 sekundi | zapiši šta si radio, da li se miš pomerao i da li je bila crvena kutija |
+
 ## 4fy. Arena 22 iz kokpita (31. decembar 2026, runda 99)
 
 Oko 12 minuta. Do sada probano samo u virtuelnoj mašini.

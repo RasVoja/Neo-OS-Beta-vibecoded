@@ -1135,6 +1135,9 @@ fn print(ptr: u64, len: u64) -> Result<u64, u64> {
         crate::arch::putc(if c == b'\n' || c == 0x08 || (0x20..0x7F).contains(&c) || c >= 0x80 { c } else { b'?' });
     }
     crate::console::tee(b);
+    if sched::current_name() == crate::display::NAME {
+        crate::watchdog::desk_says(b);
+    }
     Ok(len)
 }
 

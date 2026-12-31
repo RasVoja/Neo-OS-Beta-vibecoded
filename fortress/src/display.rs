@@ -366,6 +366,99 @@ pub struct Stopped {
     pub moves: i64,
 }
 
+/// The desk that runs now, looked after by the keeper (`keep`).
+static KEPT: crate::sync::SpinLock<Option<(u64, Arc<ipc::Port>)>> = crate::sync::SpinLock::new(None);
+/// The windows' event ports of a desk that has just ended.
+static WINDOWS: crate::sync::SpinLock<Vec<Arc<ipc::Port>>> = crate::sync::SpinLock::new(Vec::new());
+/// `EVENT_DESK` in neo-rt: the desk was started again, open your window
+/// again.
+const EVENT_DESK: u64 = 26;
+
+/// The display service is ending: which windows were open.
+pub fn note_windows() {
+    let ports = sched::with_current_process(|p| p.send_ports()).unwrap_or_default();
+    *WINDOWS.lock() = ports;
+}
+
+/// Looks after the desk from now on (round 101, the owner's "anti freeze"):
+/// if the display service ends by itself, or the freeze finder ends it
+/// because it stopped drawing, it is started again. The programs go on
+/// meanwhile; each is told to open its window again, with the same picture,
+/// and Neo DOS sets the look and the other settings anew.
+/// Inspired by: MINIX 3's reincarnation server (Tanenbaum, 2006), Windows
+/// restarting Explorer (Microsoft, 1995).
+pub fn keep(service: Option<(u64, Arc<ipc::Port>)>) {
+    if service.is_none() {
+        return;
+    }
+    *KEPT.lock() = service;
+    sched::spawn("desk keeper", keeper);
+}
+
+/// The desk goes back to the caller (to be stopped); the keeper lets go.
+pub fn kept() -> Option<(u64, Arc<ipc::Port>)> {
+    KEPT.lock().take()
+}
+
+fn keeper() {
+    /// So many times within `WITHIN` seconds, then it gives up: a desk that
+    /// cannot start would only blink.
+    const TIMES: usize = 4;
+    const WITHIN: u64 = 60;
+    let hz = crate::arch::HZ as u64;
+    let mut at = [0u64; TIMES];
+    let mut n = 0usize;
+    let mut told: Vec<Arc<ipc::Port>> = Vec::new();
+    loop {
+        sched::sleep(hz / 10);
+        // A program whose event port was full hears it a little later.
+        told.retain(|w: &Arc<ipc::Port>| !w.try_send(ipc::Message::new(EVENT_DESK, [0, 0, 0])));
+        let Some((id, control)) = KEPT.lock().as_ref().map(|k| (k.0, k.1.clone())) else { return };
+        if process::ended(id).is_none() {
+            continue;
+        }
+        let now = sched::TICKS.load(core::sync::atomic::Ordering::Relaxed);
+        crate::pointer::set_sink(None);
+        crate::input::set_layout_sink(None);
+        crate::input::set_focus(None);
+        ipc::withdraw(NAME);
+        let first = at[n % TIMES];
+        if n >= TIMES && now - first < WITHIN * hz {
+            crate::watchdog::desk_lost();
+            return;
+        }
+        at[n % TIMES] = now;
+        n += 1;
+        // Its windows, and those it was just being told about. Closing its
+        // port lets every program go on that was waiting for it.
+        told = core::mem::take(&mut *WINDOWS.lock());
+        for m in control.close() {
+            if let Some(process::Cap::Port { port, .. }) = m.cap {
+                if !told.iter().any(|p| Arc::ptr_eq(p, &port)) {
+                    told.push(port);
+                }
+            }
+        }
+        crate::watchdog::desk_back(n);
+        let Some(new) = start() else {
+            crate::watchdog::desk_lost();
+            return;
+        };
+        {
+            let mut kept = KEPT.lock();
+            if kept.is_none() {
+                // Shut down came in between: this desk has nobody to stop it.
+                drop(kept);
+                stop(new, false);
+                return;
+            }
+            *kept = Some(new);
+        }
+        // Neo DOS hears it here, the windows on the next turn.
+        crate::input::push_console(crate::input::DESK_BACK);
+    }
+}
+
 /// Stops the display service, after Dijana's good night when the system
 /// is shutting down (`good_night`).
 pub fn stop((id, control): (u64, Arc<ipc::Port>), good_night: bool) -> Stopped {

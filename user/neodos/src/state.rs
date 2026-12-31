@@ -35,6 +35,8 @@ use neo_rt::println;
 pub const BEAT: u8 = 0x1F;
 /// The kernel's "restart asked: save the state first" (fortress input.rs).
 pub const RESTART_ASKED: u8 = 0x1E;
+/// The desk was started again (fortress input.rs, round 101).
+pub const DESK_BACK: u8 = 0;
 /// Where the snapshots live on DH0:.
 pub const DIR: &str = "state/";
 const SLOTS: [&str; 2] = ["state/snap-a", "state/snap-b"];
@@ -80,6 +82,19 @@ pub fn special(b: u8) -> Option<Option<u8>> {
         BEAT => {
             beat();
             Some(None)
+        }
+        DESK_BACK => {
+            if crate::AT_LINE.load(Ordering::Relaxed) {
+                neo_rt::println!();
+            }
+            // A window of Neo DOS may have heard it first.
+            if !crate::BACK_HEARD.swap(false, Ordering::Relaxed) {
+                crate::desk_back();
+                crate::BACK_HEARD.store(false, Ordering::Relaxed);
+            }
+            // The line being typed shows itself again; other readers of
+            // keys do not see it.
+            Some(crate::AT_LINE.load(Ordering::Relaxed).then_some(DESK_BACK))
         }
         RESTART_ASKED => {
             ASKED.store(true, Ordering::Relaxed);

@@ -2351,6 +2351,14 @@ Vlasnik je testirao S-184 (31. decembar 2026): *„Arena 22 je daleko od uzora, 
 
 Redosled: koraci za 1.0 idu prvi među koracima za igre, 1630 pa 1631 sa 1632 i 1633 u jednoj rundi; *Moderan* izgled (1634, 1635, vlasnik: fizika u 1.0, ostalo u 1.2) čeka Vulkan put, uz stavku u REAL-PC-TEST. Rapier dolazi kasnije (vlasnik, 31. decembar 2026: *„planiraj primenu rapier fizike za kasnije“*): 1636 u 1.1, pa 829, pa 1637 u 1.2; u 1.0 ostaje naš proračun. 803 (1.2) i 971 (1.3) rastu iz 3D igre. Izometrijsko crtanje ostaje u `neo-25dgui.library` za Sobu (798).
 
+## Anti freeze: radna površina se sama vraća (korak 1638, 31. decembar 2026)
+
+Vlasnik: *„Pocni da kodiras 187 jer mi je bitan "anti freeze"“*. Nastavak čuvara zamrzavanja (S-184), [FREEZE-FINDER.sr.md](FREEZE-FINDER.sr.md).
+
+| Korak | Šta | Inspirisano | Verzija | Veličina | Stanje |
+| --- | --- | --- | --- | --- | --- |
+| 1638 | (kodirano, runda 101, REAL-PC-TEST 4ga) **Radna površina koja padne ili stane pokreće se ponovo sama**: programi, njihovi prozori i ono što je u njima ostaju, izgled i podešavanja se vraćaju; `ZASTOJ` kaže zašto, sa fajlom i redom; `ZASTOJ PROBA` i `ZASTOJ PROBA STOJI` to pokazuju; posle četiri pada u minutu čuvar odustaje i to kaže | MINIX 3 reincarnation server (Tanenbaum, 2006); Windows Explorer koji se sam vraća (Microsoft, 1995) | 1.0, **prioritet** | 1 č-m | kodirano (runda 101) |
+
 ## Tvoja muzika sa svih strana, i zatvorene rupe u lokalnom puštanju (koraci 1530 do 1551, 31. decembar 2026)
 
 Vlasnik (31. decembar 2026): *„Razmisli kako da omogućimo bolju integraciju online izvora zvuka korisnika i upiši. Isto važi i za sve 'rupe' u lokalnom playbacku.”* Sve raste u **Hi Fi Sound Box-u** (Gramofon, [MUSIC.sr.md](MUSIC.sr.md) M13); nema novog programa. Samo dokumentacija, ništa nije kodirano; vlasnik je korake **usvojio** istog dana (*„Usvoji sve, kako je predloženo”*). **Svaki broj je procena.**

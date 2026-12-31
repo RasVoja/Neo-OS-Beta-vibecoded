@@ -150,6 +150,12 @@ extern "C" fn exception_dispatch(f: &mut Frame) {
     let v = f.vector as usize;
     if v >= 32 {
         super::interrupt(v);
+        // A program sent BREAK while it computes without calling the
+        // kernel ends here, at the timer (round 101). From user mode only:
+        // it holds no kernel lock then.
+        if f.cs & 3 == 3 && v == super::apic::TIMER_VECTOR {
+            crate::sched::end_if_broken();
+        }
         return;
     }
     if v == 3 {

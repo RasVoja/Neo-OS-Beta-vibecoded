@@ -9,6 +9,18 @@ The S-184 test on the Threadripper PC: "the system still freezes after a while, 
 | The whole PC, the mouse too | A red box at the top of the screen: "FREEZE: a kernel lock is never let go" | The processor that waits for a kernel lock for a few seconds (real waits are microseconds) | Where it waits and where the lock was taken: file and line of the kernel (`Waits at:` and `Taken at:`), uptime, processor |
 | The desk stops drawing, the mouse may still move | A red box: "FREEZE: the desk has not drawn for 10 seconds" | The kernel's timer: the desk beats once a second, ten seconds without a beat | Whether the desk was waiting or busy, the three busiest tasks in those seconds with their share of the processor, free memory, uptime |
 
+## The desk comes back by itself (step 1638)
+
+| What happens | What Neo does | What you see |
+| --- | --- | --- |
+| The desk ends (an error in it) | Its keeper starts it again in less than a second | The screen blinks, the windows are there again, Dijana and Neo DOS say that it happened |
+| The desk stands still (a loop, a wait) | After 10 seconds it records what the desk was doing, ends it and starts it again | The red box, then the desk again |
+| It ends again and again (four times in a minute) | It gives up, so that the screen does not blink for ever; Neo DOS goes on | The red box says that Shift+Alt+Alt starts Neo again |
+
+What stays: every running program, its window and the text in it, what you were typing in Neo DOS, the look, the language, the icons and the sounds. **What does not:** the place you dragged a window to (it opens as new), the desk's own windows (the Calculator starts from zero, Prefs closes), and up to 10 seconds until the finder is sure. If the kernel itself stops (the first row of the table above), this does not help: Reset remains.
+
+Try it: `HANGS TEST` (the desk ends) and `HANGS TEST STUCK` (it stands still and comes back in about 10 seconds). For power users: `HANGS` shows the reason afterwards, with the file and the line, and `BOOTLOG hangs` keeps it in the log.
+
 ## What to do when it freezes
 
 1. **Take a photo of the red box** (a phone is enough) and send it with the test list. The two lines `Waits at:` and `Taken at:` lead straight to the line to fix.
@@ -20,6 +32,7 @@ The S-184 test on the Threadripper PC: "the system still freezes after a while, 
 | Command | What it does |
 | --- | --- |
 | `HANGS` (SR `ZASTOJ`) | The freeze finder's last record, or "none since the start" |
+| `HANGS TEST`, `HANGS TEST STUCK` (SR `ZASTOJ PROBA`, `ZASTOJ PROBA STOJI`) | The desk ends or stands still on purpose, to see it come back |
 | `BOOTLOG hangs` | The same lines in the boot log (the desk case) |
 
 ## How it works

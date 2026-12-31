@@ -37,6 +37,8 @@ struct Inner {
     /// Threads waiting for room (senders) or for a message (receivers).
     senders: Vec<u64>,
     receivers: Vec<u64>,
+    /// Nobody will ever take messages here again (`close`).
+    closed: bool,
 }
 
 pub struct Port {
@@ -55,6 +57,13 @@ fn enlist(waiters: &mut Vec<u64>, me: u64) {
     }
 }
 
+/// A message for a closed port: a request gets zeros at once.
+fn refuse(m: Message) {
+    if let Some(r) = m.reply {
+        r.try_send(Message::new(0, [0; 3]));
+    }
+}
+
 impl Port {
     pub fn new(capacity: usize) -> Arc<Port> {
         assert!(capacity > 0);
@@ -64,8 +73,31 @@ impl Port {
                 capacity,
                 senders: Vec::new(),
                 receivers: Vec::new(),
+                closed: false,
             }),
         })
+    }
+
+    /// The receiver has ended: whoever waits to send goes on (what is sent
+    /// from now on is dropped, a request gets zeros), and the messages still
+    /// on the port come back, their requests answered with zeros.
+    pub fn close(&self) -> Vec<Message> {
+        let (left, waiting) = {
+            let mut p = self.inner.lock();
+            p.closed = true;
+            (core::mem::take(&mut p.queue), core::mem::take(&mut p.senders))
+        };
+        for t in waiting {
+            sched::unpark(t);
+        }
+        let mut out = Vec::new();
+        for mut m in left {
+            if let Some(r) = m.reply.take() {
+                r.try_send(Message::new(0, [0; 3]));
+            }
+            out.push(m);
+        }
+        out
     }
 
     /// Puts a message on the port, waiting while it is full.
@@ -75,6 +107,11 @@ impl Port {
         loop {
             {
                 let mut p = self.inner.lock();
+                if p.closed {
+                    drop(p);
+                    refuse(msg.take().unwrap());
+                    return;
+                }
                 if p.queue.len() < p.capacity {
                     p.queue.push_back(msg.take().unwrap());
                     p.senders.retain(|&t| t != me);
@@ -109,7 +146,7 @@ impl Port {
     /// port is full. Safe from an interrupt handler.
     pub fn try_send(&self, msg: Message) -> bool {
         let mut p = self.inner.lock();
-        if p.queue.len() >= p.capacity {
+        if p.closed || p.queue.len() >= p.capacity {
             return false;
         }
         p.queue.push_back(msg);
