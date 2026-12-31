@@ -315,9 +315,9 @@ fn draw_list(win: &Window, sel: usize) {
     c.frame(24, 20, W - 48, H - 40, ACCENT);
     c.text(36, 30, tr("Lekcije: izaberi jednu", "Lessons: choose one").as_str(), 1, ACCENT);
     for (k, l) in LESSONS.iter().enumerate() {
-        let y = 60 + k as i32 * 28;
+        let y = 60 + k as i32 * ROW;
         if k == sel {
-            c.rect(32, y - 4, W - 64, 24, 0xC8DAEE);
+            c.rect(32, y - 4, W - 64, ROW - 1, 0xC8DAEE);
         }
         let mut t = Txt::new();
         let _ = core::fmt::Write::write_fmt(&mut t, format_args!("{}. ", k + 1));
@@ -378,6 +378,18 @@ const LESSON_MENU: [Row; 3] = [
     row("Nazad na listu", "Back to the list", ("Esc", "Esc"), b"\x1b"),
 ];
 
+/// One lesson's line in the list: as many as there are must fit above the
+/// last line of the window.
+const ROW: i32 = {
+    let r = (H - 100) / LESSONS.len() as i32;
+    if r < 28 {
+        r
+    } else {
+        28
+    }
+};
+const _: () = assert!(ROW >= 18);
+
 /// LESSONS (LEKCIJE): the window. Returns the program to start when P
 /// was pressed, for Neo DOS to run.
 pub fn open() -> Option<Txt> {
@@ -414,7 +426,7 @@ pub fn open() -> Option<Txt> {
                 if open.is_some() {
                     return (&LESSON_MENU, !0);
                 }
-                let k = (y - 56).div_euclid(28);
+                let k = (y - 56).div_euclid(ROW);
                 if (0..LESSONS.len() as i32).contains(&k) {
                     sel = k as usize;
                 }
@@ -462,7 +474,7 @@ pub fn open() -> Option<Txt> {
                 Event::Key(b' ') if open.is_some() => top += crate::manview::page(H),
                 Event::Key(b'p' | b'P') if open.is_some() => start = open,
                 Event::Click { x, y, .. } if open.is_none() => {
-                    let k = (y - 56).div_euclid(28);
+                    let k = (y - 56).div_euclid(ROW);
                     if (0..LESSONS.len() as i32).contains(&k) && (32..W - 32).contains(&x) {
                         if k as usize == sel {
                             open = Some(sel);
