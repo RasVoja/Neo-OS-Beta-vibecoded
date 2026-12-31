@@ -16,6 +16,7 @@ Vlasnik je tražio (23. decembar 2026): *„Pripremi plan za 1.3 (rezerviši kor
 | Meniji | Svaka igra dobija ikonu u Arkadi i stavku u Neo meni › Igre › Neo igre i u padajućem meniju Arkada › Neo igre. |
 | Tasteri | Win se u tekstu piše *Win*. **Nijedna prečica i nijedan podrazumevani taster u igri na Z ili Y** (menjaju mesta između srpskog i engleskog rasporeda). Podrazumevani tasteri: strelice ili W A S D za kretanje, Space za glavnu radnju, Ctrl za drugu, Esc ili P za pauzu. |
 | Igra u mreži | Svaka Neo igra dobija **igru preko LAN-a i interneta** gde odgovara, bez servera kompanije i bez naloga (vlasnik, 24. decembar 2026; koraci 1370, 1371, 1373) |
+| Verno uzoru | Kad igra pod *Inspirisano* navodi uzor, igra se kao taj uzor: isti pogled (prvo lice, izometrija, sa strane), ista vrsta upravljanja (miš ako ga je uzor koristio, i uvek tastatura uz njega), ista građa (runde, dani, prodavnica, mapa) i isti tempo. **Naš** kod, izgled, imena, muzika i tekst; ništa se ne uzima iz originala (vlasnik, 31. decembar 2026, posle Arene 22: *„Kada uzimamo neku igru kao uzor, treba se držati uzora“*). Pre kodiranja igre nit pogleda snimke uzora i zapiše šta se zadržava. |
 | SR i EN | Svaka igra, meni i strana pomoći na srpskom (ćirilica i latinica) i engleskom od prvog builda. |
 
 ## Koliko je 1.2 puna danas
