@@ -2079,7 +2079,30 @@ Vlasnik (27. decembar 2026) je tražio zvučne pakete po temama koji se menjaju 
 | 1474 | Zvuk za pristupačnost: trenuci na ekranu, izgovoreni trenuci, posebne jačine | 1.0, kraj | 1 č-m |
 | 1475 | Zvuk kao ulaz: pljesak pauzira Hi Fi Sound Box, merač mikrofona (uz Sonic Catcher) | 1.1 | 1,5 č-m |
 
-**1.0 raste za 13,5 č-m, 1.1 za 1,5 č-m.** Sledeći slobodan korak: **1476**.
+**1.0 raste za 13,5 č-m, 1.1 za 1,5 č-m.** Sledeći slobodan korak posle ovih bio je 1476.
+
+## Podešeno za računar koji imaš (koraci 1476 do 1483, 31. decembar 2026)
+
+Vlasnik (31. decembar 2026): *„Idealna optimizacija bi bila za CPU/GPU/ i I/O koji korisnik ima… Uvedi neophodne optimizacije i korake za 1.1. Uvedi optimizacije za moj hardver pre kraja 1.0… kao i kod crunchovanja, optimizacije idu samo tamo gde daju stvarne efekte.”*
+
+**Pravilo (kao kod Inteligentnog crunch-a):** optimizacija ostaje samo kad ceo posao na stvarnom računaru bude bar 10 % brži (ili troši 10 % manje memorije), a nijedan drugi izmereni posao ne uspori; inače se vadi. Svaki brzi put ima običnu rezervu, bira se po onome što procesor kaže da ima, daje isti rezultat do poslednjeg bita i može da se isključi. Ništa se ne tvrdi za računar na kome nije izmereno.
+
+| Korak | Šta | GUI / Neo DOS | Inspirisano (izvor, platforma, godina) | Verzija | Oko |
+| --- | --- | --- | --- | --- | --- |
+| 1477 | **Podešeno za ovaj PC**: Neo izmeri nekoliko celih poslova (crtanje, providnost, pakovanje, memorija, disk), za svaki izabere najbrži gotov put i pamti izbor za ovaj hardver; novi procesor, kartica ili disk ga pokreće ponovo. Prvi gotov profil je test računar: Threadripper PRO 3945WX (Zen 2), 64 GB, WRX80, Arc B580, NVMe | Prefs › Napredno › *Podešeno za ovaj PC*: stubići pre i posle, *Vrati*; `PODESI [PROBA\|KORISTI\|ISKLJUCI\|POKAZI]` (EN `TUNE`) | SetPatch (AmigaOS, 1980-te i 1990-te); ATLAS (Univerzitet Tenesi, 1990-te) | **1.0** | 1,5 č-m |
+| 1478 | **AVX2 u Neo programima**: Fortress čuva široke registre svake niti (XSAVE), zatim AVX2 putevi za providnost, popunjavanje, promenu veličine slike i boje, uz današnje SSE2 kopiranje sprajtova | ništa se ne podešava; `BENCH 25D` pokazuje svaki put | MMX (Intel, 1997); Pixman (2007) | **1.0** | 1,5 č-m |
+| 1479 | **Prevedeno na brzinu gde vredi**: nekoliko vrućih biblioteka (ZIP, Crunch, slike, crtanje) prevodi se na brzinu, sve ostalo ostaje malo | ništa se ne podešava; `BENCH` | MorphOS i Amiga kruncheri (1990-te), obrnuto | **1.0** | 0,5 č-m |
+| 1480 | **Ulaz i izlaz za disk i mrežnu karticu koje imaš**: veličina zahteva i dubina reda iz merenja, čitanje unapred, prekid na jezgru koje ga čeka; prvo za NVMe disk i LAN test računara | Merač › Diskovi; `PODESI PROBA DISK`, `IOSTAT` | BeOS (1995); io_uring (Linux, 2019) | **1.0** | 1 č-m |
+| 1481 | **Jezgra i memorija test računara** (prvi deo 658): niti koje razgovaraju ostaju na jednom L3 ostrvu Zen 2 čipa, velike strane za velike bafere | Merač › Procesori; `PODESI POKAZI` | domeni Linux raspoređivača (2000-te) | **1.0** | 1 č-m |
+| 1476 | **Prevedi za ovaj PC** (stručno): izabrani vrući delovi prevode se ponovo baš za ovaj procesor, proveravaju prema gotovoj verziji i potpisuju ključem ovog računara; original ostaje, a *Vrati* je jedan klik. Posle 785 (Neo pravi Neo) | Prefs › Napredno › *Prevedi za ovaj PC*; `PODESI PREVEDI` (EN `TUNE BUILD`) | Gentoo Linux (2002); Android ART (Google, 2014) | 1.1 | 3 č-m |
+| 1482 | **Bez koraka unazad**: svaki build radi iste cele poslove; posao sporiji više od 10 % nego u prošlom buildu zaustavlja izdanje dok se ne objasni | Pomoć › Testiranje › *Brzina od prošle verzije*; `BENCH UPOREDI` (EN `BENCH COMPARE`) | Phoronix Test Suite (2008) | 1.1 | 1 č-m |
+| 1483 | **Podešeno za svaki PC**: 1477 i 1480 za sve podržane procesore, diskove i kartice; profil se deli kao fajl, ručno i bez ličnih podataka | Prefs › Napredno › *Podešeno za ovaj PC › Izvezi, Uvezi*; `PODESI IZVEZI\|UVEZI` | profili podešavanja igara (PC igre, 2000-te) | 1.1 | 1,5 č-m |
+
+**Grafička kartica** ne traži novi broj: Arc drajver su 1260 i 1267, izbor između procesora i kartice je 833, jake kartice su 661. 1477 meri i bira karticu tek kad taj drajver radi. **Već u 1.1 i koristi se ovde:** 658 (mnogo jezgara), 659 (AVX-512, Neon), 661, 662 (kartica Brzina), 832, 833 i 836.
+
+Krajnji korisnik: jedno dugme, stubići pre i posle, *Vrati*. Napredni: svaki put po imenu, uključen ili isključen na silu. Srpski ugao: rezultati se prvo pišu jednostavnim srpskim (*pakovanje je brže 40 %*).
+
+**1.0 raste za 5,5 č-m, 1.1 za 5,5 č-m.** Sledeći slobodan korak: **1484**.
 
 ### Verzija 1.0: Dijana kaže zašto je opcija nedostupna (korak 1452)
 
