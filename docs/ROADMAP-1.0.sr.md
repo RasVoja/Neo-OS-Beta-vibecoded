@@ -1924,6 +1924,8 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 31. decembra 2026 (koraci 1560 do 1578, uvoz sa drugih platformi, Neo Kofer, [SUITCASE.sr.md](SUITCASE.sr.md), vlasnik: *„Upiši sve, kako je predloženo”*):** 1.0 raste za **17 č-m** (1560: 1,5, 1563: 2, 1564: 1, 1565: 1,5, 1566: 1,5, 1567: 1, 1568: 1,5, 1570: 1,5, 1571: 2, 1572: 1, 1577: 1,5, 1578: 1), a 1.1 za **10,5 č-m** (1561: 1,5, 1562: 1, 1569: 1, 1573: 1,5, 1574: 2,5, 1575: 2, 1576: 1); 1.2 i 1.3 se ne menjaju. Sledeći slobodan korak posle ovog bloka: 1579.
 
+**Dodato 31. decembra 2026 (koraci 1630 do 1632, Arena 22 kao puna 3D vektorska igra sa mišem i tastaturom, [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md) 11.2, vlasnik: *„Dodaj ove korake kao prioritet”*):** 1.0 raste za **4,5 č-m** (1630: 1,5, 1631: 2, 1632: 1); 1.1, 1.2 i 1.3 se ne menjaju. Sledeći slobodan korak posle ovog bloka: 1633.
+
 ### Pomoć i uputstva na kraju verzije (pravilo od 23. decembra 2026)
 
 Zaključna runda pomoći za svaku verziju (pravilo na vrhu strane). Brojevi su **procena**, dodatak na korake koji već grade pomoć; od 24. decembra 2026 to su koraci **1330** (1.0), **1331** (1.1), **1332** (1.2) i **1333** (1.3). 1 č-m = 160 sati.
@@ -2233,6 +2235,21 @@ Vlasnik je pitao (31. decembar 2026): *„Kako poluautomatizovati uvoz podataka 
 | 1578 | Ništa ne izađe kao „è¹æ” ni kao kvadratići | Ručni izbor kodiranja kad pogađanje nije sigurno, `CHARSET` tabele |
 
 Redosled: 1563 (raspakivanje) i 1578 (kodiranja) prvi, jer ih koriste svi ostali; zatim 1560 (Kofer za Windows) uz 1353, pa 1566 do 1568 i 1570 do 1572 sa programima Kontakti, Kalendar, Pismo, Ključar, Album i Gramofon; 1564 i 1565 uz rasporede 1357 i Riznicu; 1577 uz *Pošalji…* (1234) i *Uskladi* (1306); 1.1 deo posle 823 i 824. Liste sa striming servisa (Spotify, Apple Music, YouTube Music) i Last.fm istorija su u Gramofonovim koracima 1530 do 1559, a ne ovde. Srpski ugao: *„Spakuj kofer”*, kao kad se seli ili ide u svet i vraća; svaki uvoz zna YUSCII, CP852 i Windows-1250/1251, a +381 brojevi se sređuju sami.
+
+## Prioritet: Arena 22 kao puna 3D vektorska igra, sa mišem i tastaturom (koraci 1630 do 1632, 31. decembar 2026)
+
+Vlasnik je testirao S-184 (31. decembar 2026): *„Arena 22 je daleko od uzora, Trexx Warriora, igra treba da bude droid full 3D vektorska igra a ne izometrijska pucačina“*, pa onda: *„Originalna igra se igrala mišem, ja bih zadržao i miš i tastaturu. Dodaj ove korake kao prioritet u roadmap.“* Za sada samo dokumentacija; plan, slika i puna tabela sa kolonom DOS / GUI / BASIC su u [ACHIEVEMENTS.sr.md](ACHIEVEMENTS.sr.md), odeljak 11.2. Brojeve 1579 do 1629 drže druge niti istog dana, pa ovi počinju od 1630.
+
+![Arena 22 u 3D, prikaz plana](img/arena22/arena22-3d-prikaz-sr.png)
+
+| Korak | Šta | Inspirisano | Verzija | Veličina | Stanje |
+| --- | --- | --- | --- | --- | --- |
+| 1630 | **`neo-3dgui.library`, prvi softverski deo** (početak 799, pomeren u 1.0): kamera, puni ravni poligoni osvetljeni suncem, sečenje kod kamere, sortiranje po dubini, okrenute strane se ne crtaju, lopte kao diskovi, nebo i mreža poda; kroz `Paint`, GPU klasa 0 | Trex Warrior (Thalion, Amiga, 1991); Elite (BBC Micro, 1984); Starglider 2 (Argonaut, Amiga, 1988) | 1.0, **prioritet** | 1,5 č-m | planirano |
+| 1631 | **Arena 22 u prvom licu**: pogled iz kabine na Beogradu na vodi 2126, spisak Neprijatelji, radar, TEMP / ŠTIT / BRZINA, droidi *Bumbar*, *Stršljen* (rakete), *Oklopnik*, jastučići Skok / Štit / Šiljci, rušivi 3D predmeti; runde, nadogradnje, odličja, zvuk, SIM i BENCH ostaju | Trex Warrior (Thalion, Amiga i Atari ST, 1991); Battlezone (Atari, arkada, 1980) | 1.0, **prioritet** | 2 č-m | planirano |
+| 1632 | **I miš i tastatura**: pomeranje miša u prozoru (novi događaj, pokazivač ostaje u igri, Esc ga pušta), miš okreće, levo dugme puca, desno drugo oružje; puna tastatura (strelice ili W / S, A / D, Q / E, Space, X; ništa na Z ni Y); Podešavanja › Igre: brzina miša, obrnut, *Samo miš / Samo tastatura / Oba*; `ARENA22 MIS` | Trex Warrior (upravljanje mišem, 1991); Marathon (Bungie, Macintosh, 1994) | 1.0, **prioritet** | 1 č-m | planirano |
+| | **Koraci 1630 do 1632** | | | **4,5 č-m**, sve 1.0 | |
+
+Redosled: ova tri idu prva među koracima za igre, 1630 pa 1631 sa 1632 u jednoj rundi, uz stavku u REAL-PC-TEST. 803 (1.2) i 971 (1.3) rastu iz 3D igre. Izometrijsko crtanje ostaje u `neo-25dgui.library` za Sobu (798).
 
 ## Inspiracije → koraci
 
