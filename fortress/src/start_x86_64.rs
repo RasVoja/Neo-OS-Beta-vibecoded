@@ -236,6 +236,15 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
             "neo.test=stackoverflow" => {
                 overflow_stack(0);
             }
+            // The freeze finder (S-184): a lock taken twice must be found
+            // and both places named (boot test 2c).
+            "neo.test=deadlock" => {
+                static L: crate::sync::SpinLock<u32> = crate::sync::SpinLock::new(0);
+                crate::watchdog::test_spins();
+                let a = L.lock();
+                let b = L.lock();
+                kprintln!("not reached {} {}", *a, *b);
+            }
             _ => {}
         }
     }

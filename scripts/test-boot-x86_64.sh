@@ -4,6 +4,7 @@
 #      heap, timer and scheduler), exit status 33 (pass).
 #   2. Page fault: reading unmapped memory must be reported, then exit 35 (kernel panic).
 #   3. Stack overflow: must hit the guard page and be reported as a double fault.
+#   2c. Deadlock: a kernel lock taken twice is found by the freeze finder (S-184).
 #   4. Neo DOS: a short session typed on the serial console (with BOOTLOG);
 #      Dijana gives a tip after each error and says good night at the end.
 #   5. Neo DOS typed on the PS/2 keyboard (QEMU's sendkey), through the
@@ -168,6 +169,14 @@ boot "neo.test=stackoverflow"
 expect "CPU EXCEPTION 8: double fault"
 expect "kernel stack overflow"
 expect "Guru Meditation #80000008\."
+
+# 2c. The freeze finder (S-184): a kernel lock taken twice is a deadlock;
+# the waiter names both places (file and line) on the serial port and in
+# the red box, then the PC stays stopped (QEMU ends by the timeout).
+boot "neo.test=deadlock"
+expect "FREEZE: a kernel lock is never let go (deadlock)."
+expect "^Waits at:  fortress/src/start_x86_64.rs:[0-9]*"
+expect "^Taken at:  fortress/src/start_x86_64.rs:[0-9]* (never let go)"
 
 # Neo DOS: a short session typed on the serial console, on both volumes.
 input='help\rinfo\rdir\rtype README\rtype DH0:README\rcd dh0:\rcrash\rnope\rboot:\recho Zdravo, Neo!\rcho Strelice rade\033[He\recho Brisanje Xradi\033[D\033[D\033[D\033[D\010\033[F!\recho DeleteX\033[D\033[3~ radi\r\033[A\033[A\rhistory\recho Nazad na nacrt\033[A\033[A\033[B\033[B\rendcli\r'

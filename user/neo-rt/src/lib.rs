@@ -1467,3 +1467,10 @@ pub const HW_USB_SPEED: u64 = 51;
 /// by the kernel), or `f <stick>` at the end; the answer `ok ...` or
 /// `error ...`; `error mounted` means DISMOUNT first.
 pub const HW_IMAGE_WRITE: u64 = 52;
+/// `which` for `hardware`: the volumes mounted now (S-184, the desk's
+/// disk icons), one a line: `USB0 FAT32 "LABEL"`, `DH1 NTFS "Windows" ro`.
+pub const HW_VOLUMES: u64 = 55;
+/// `which` for `hardware`: HANGS (S-184 freeze finder), the last record of
+/// a stuck lock or a desk that stopped drawing, or `none`. The desk sends
+/// `beat` in the buffer once a second.
+pub const HW_HANGS: u64 = 56;

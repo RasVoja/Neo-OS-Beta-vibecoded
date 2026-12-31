@@ -570,6 +570,29 @@ mod real {
         ON.store(false, Ordering::Relaxed);
     }
 
+    /// The freeze finder's box (S-184): `lines` in a dark box with a red
+    /// edge across the top of the screen, written straight into the
+    /// framebuffer with no lock and no heap (the lock or the heap may be
+    /// what is stuck). It stays until the desk draws over it.
+    pub fn banner(lines: &[&str]) {
+        let Some(s) = screen() else { return };
+        let scale = if s.width >= 1600 { 2 } else { 1 };
+        let longest = lines.iter().map(|l| l.chars().count() as u64).max().unwrap_or(0);
+        let w = (longest * CELL_W * scale + 32).min(s.width);
+        let h = (lines.len() as u64 * CELL_H * scale + 24).min(s.height);
+        let (x0, y0) = ((s.width - w) / 2, 8u64.min(s.height - h));
+        for y in y0..y0 + h {
+            for x in x0..x0 + w {
+                let edge = y < y0 + 3 || y >= y0 + h - 3 || x < x0 + 3 || x >= x0 + w - 3;
+                put_pixel(s, x, y, if edge { 0xD03030 } else { 0x141414 });
+            }
+        }
+        for (k, l) in lines.iter().enumerate() {
+            let color = if k == 0 { 0xFFD060 } else { 0xF0F0F0 };
+            text(s, x0 + 16, y0 + 12 + k as u64 * CELL_H * scale, l, scale, color);
+        }
+    }
+
     /// A panic or exception: take the screen back, clear it and show the end of the log.
     pub fn resume() {
         if screen().is_none() {
@@ -587,7 +610,7 @@ mod real {
 }
 
 #[cfg(target_arch = "x86_64")]
-pub use real::{init, put, restyle, resume, reveal, stop};
+pub use real::{banner, init, put, restyle, resume, reveal, stop};
 
 #[cfg(not(target_arch = "x86_64"))]
 #[allow(dead_code)]
@@ -599,6 +622,8 @@ pub fn restyle(_look: u8, _line: &'static str, _hello: &'static str) {}
 pub fn put(_b: u8) {}
 #[cfg(not(target_arch = "x86_64"))]
 pub fn resume() {}
+#[cfg(not(target_arch = "x86_64"))]
+pub fn banner(_lines: &[&str]) {}
 #[cfg(not(target_arch = "x86_64"))]
 pub fn stop() {}
 #[cfg(not(target_arch = "x86_64"))]
