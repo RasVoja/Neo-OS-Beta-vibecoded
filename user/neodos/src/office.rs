@@ -27,9 +27,12 @@ use neo_office::{Error, Kind};
 use neo_rt::println;
 
 /// The most a document may have, packed and with its pictures.
-const WHOLE: usize = 12 << 20;
-/// Its XML, unpacked.
-const XML: usize = 8 << 20;
+const WHOLE: usize = 64 << 20;
+/// Tried first when one is written: most fit in it.
+const USUAL: usize = 12 << 20;
+/// Its XML, unpacked; what is tried first, and the most.
+const USUAL_XML: usize = 8 << 20;
+const XML: usize = 32 << 20;
 
 pub fn kind(name: &str) -> Option<Kind> {
     neo_office::kind_of(name)
@@ -41,6 +44,22 @@ static mut WHY: crate::Txt = crate::Txt::new();
 pub fn why_not() -> crate::Txt {
     // Safe: Neo DOS runs one command at a time.
     unsafe { *core::ptr::addr_of!(WHY) }
+}
+
+/// Memory for a moment; says so when there is none.
+fn room(bytes: usize) -> Option<Moment> {
+    let m = Moment::new(bytes);
+    if m.is_none() {
+        let t = tr("nema dovoljno slobodne memorije", "not enough free memory");
+        unsafe { *core::ptr::addr_of_mut!(WHY) = t };
+        println!("{} ({} MB)", t.as_str(), bytes >> 20);
+    }
+    m
+}
+
+/// The same for a text file.
+pub fn too_big() {
+    why(Error::TooBig);
 }
 
 fn why(e: Error) -> crate::Txt {
@@ -57,8 +76,8 @@ fn reason(e: Error) -> crate::Txt {
             "password protected or ZIP64, Quill cannot open it yet",
         ),
         Error::Zip(neo_zip::Error::TooBig) | Error::TooBig => tr(
-            "prevelik za Pero (tekst do 46 KB, fajl do 12 MB)",
-            "too big for Quill (text up to 46 KB, the file up to 12 MB)",
+            "prevelik za Pero (tekst do 4 MB, fajl do 64 MB)",
+            "too big for Quill (text up to 4 MB, the file up to 64 MB)",
         ),
         Error::Zip(_) => tr("fajl je oštećen", "the file is damaged"),
         Error::NotDocx | Error::NotOdt => tr("ZIP, ali nije dokument", "a ZIP, but not a document"),
@@ -78,7 +97,7 @@ fn orig_name(file: &str, k: Kind) -> crate::Txt {
 /// Reads a DOCX or ODT as Markdown into `out`; says on the screen what
 /// was left out. None (with a word why) when it cannot.
 pub fn read_md(shell: &Shell, file: &str, out: &mut [u8]) -> Option<usize> {
-    let Some((top, n)) = quillpics::file(shell, file) else {
+    let Some((top, n)) = quillpics::file_to(shell, file, WHOLE as u64) else {
         match shell.open(file).map(|h| crate::close_after(h, neo_rt::file_size(h).unwrap_or(0))) {
             Some(1..) => println!("{}: {}", file, why(Error::TooBig).as_str()),
             Some(0) => println!("{}: {}", file, why(Error::Zip(neo_zip::Error::NotZip)).as_str()),
@@ -86,9 +105,16 @@ pub fn read_md(shell: &Shell, file: &str, out: &mut [u8]) -> Option<usize> {
         }
         return None;
     };
-    let mut scratch = Moment::new(XML)?;
+    let mut scratch = room(USUAL_XML)?;
     let dir = pictures_dir(shell, file);
-    match neo_office::to_markdown_with(&top[..n], dir.as_str(), &mut scratch, out) {
+    let mut r = neo_office::to_markdown_with(&top[..n], dir.as_str(), &mut scratch, out);
+    if matches!(r, Err(Error::TooBig | Error::Zip(neo_zip::Error::TooBig))) {
+        // A whole book: once more with all the room there is.
+        drop(scratch);
+        scratch = room(XML)?;
+        r = neo_office::to_markdown_with(&top[..n], dir.as_str(), &mut scratch, out);
+    }
+    match r {
         Ok(r) => {
             let own = crate::quillfont::beside(crate::quillcmd::folder(file), dir.as_str());
             put_pictures(shell, &top[..n], own.as_str(), &mut scratch);
@@ -222,7 +248,7 @@ pub fn write_from(shell: &Shell, file: &str, md: &[u8], folder: &str) -> bool {
     let done = || -> Option<bool> {
         // The styles set in Prefs go with a document that has none of its
         // own, so Word shows it as Quill does.
-        let mut own = Moment::new(64 << 10)?;
+        let mut own = Moment::new(md.len() + (16 << 10))?;
         own.get_mut(..md.len())?.copy_from_slice(md);
         let mut n = md.len();
         let set = crate::quillstyle::usual();
@@ -232,11 +258,17 @@ pub fn write_from(shell: &Shell, file: &str, md: &[u8], folder: &str) -> bool {
             n = t.n;
         }
         let text = core::str::from_utf8(&own[..n]).ok()?;
-        let mut scratch = Moment::new(XML)?;
-        let mut out = Moment::new(WHOLE)?;
+        let mut scratch = room((8 << 20).max(n * 12))?;
+        let mut out = room(USUAL)?;
         let (date, time) = neo_zip::dos_time(neo_rt::clock());
         let files = Beside { shell, folder };
-        let r = neo_office::from_markdown_with(k, text, &files, &mut scratch, &mut out[NAME_ROOM..], date, time);
+        let mut r = neo_office::from_markdown_with(k, text, &files, &mut scratch, &mut out[NAME_ROOM..], date, time);
+        if r.is_err() {
+            // Many pictures: once more with all the room there is.
+            drop(out);
+            out = room(WHOLE)?;
+            r = neo_office::from_markdown_with(k, text, &files, &mut scratch, &mut out[NAME_ROOM..], date, time);
+        }
         Some(match r {
             Ok(n) => put_after_name(shell, file, &mut out, n),
             Err(e) => {

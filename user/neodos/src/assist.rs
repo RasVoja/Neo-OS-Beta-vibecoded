@@ -447,7 +447,12 @@ pub fn beside(shell: &Shell, file: &str, now: &[u8]) -> bool {
     let n = now.len().min(MAX);
     tables().text[..n].copy_from_slice(&now[..n]);
     let n = take(file, n);
-    show(shell, file, n, true)
+    let open = show(shell, file, n, true);
+    if let Some(c) = card().as_mut().filter(|_| open && now.len() > MAX) {
+        c.note = ("Dug tekst: gledam prvih 48 KB.", "A long text: its first 48 KB.");
+        draw(shell, c);
+    }
+    open
 }
 
 /// Quill closed: the card stays, its sentences are only read.

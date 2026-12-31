@@ -1,6 +1,6 @@
 //! The page: blocks broken into rows, and the cursor on them.
 
-use crate::{blocks, letters, Block, Kind, Letter, What, OBJECT};
+use crate::{blocks, blocks_in, letters, Block, Kind, Letter, What, OBJECT};
 
 /// A letter with its place: from the row's own left edge is not needed,
 /// `x` counts from the page's.
@@ -155,15 +155,37 @@ fn above(before: Option<What>, what: What) -> i32 {
 /// Lays `text` on a page `page` pixels wide; each row goes to `f` in the
 /// order of the text. The whole height.
 pub fn lay(text: &str, kind: Kind, page: i32, width: Width, f: &mut dyn FnMut(&Row)) -> i32 {
-    let mut y = 0;
+    let mut st = State::default();
+    lay_in(text, kind, (0, text.len()), &mut st, page, width, f);
+    st.y
+}
+
+/// How far down the draft is where a part of the document begins.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub struct State {
+    pub y: i32,
+    pub before: Option<What>,
+}
+
+/// Lays one part of the document out, from `st` on; `Row::index` counts
+/// from the part's start.
+pub fn lay_in(
+    text: &str,
+    kind: Kind,
+    r: (usize, usize),
+    st: &mut State,
+    page: i32,
+    width: Width,
+    f: &mut dyn FnMut(&Row),
+) {
+    let State { mut y, mut before } = *st;
     let mut index = 0;
-    let mut before = None;
     // A table's columns, and the row of cells being laid.
     let mut cols = [0i32; COLS];
     let mut count = 0usize;
     let (mut row_y, mut row_h) = (0, 0);
     let mut table = (0, text.len());
-    blocks(text, kind, &mut |b| {
+    blocks_in(text, kind, r, &mut |b| {
         if let What::Cell { row, col, .. } = b.what {
             if col == 0 {
                 if row == 0 {
@@ -202,7 +224,7 @@ pub fn lay(text: &str, kind: Kind, page: i32, width: Width, f: &mut dyn FnMut(&R
         before = Some(b.what);
         index += 1;
     });
-    y
+    *st = State { y, before };
 }
 
 /// The part of the text that holds the table whose first cell begins at
@@ -307,6 +329,10 @@ fn stops(r: &Row, f: &mut dyn FnMut(Caret)) {
     }
 }
 
+/// Rows of the part of the document a question is about; back comes the
+/// height.
+pub type Layout<'l> = &'l dyn Fn(&mut dyn FnMut(&Row)) -> i32;
+
 /// Where the cursor at `at` is drawn: the last place not after it.
 pub fn caret(text: &str, kind: Kind, page: i32, width: Width, at: usize) -> Caret {
     caret_and_height(text, kind, page, width, at).0
@@ -314,8 +340,12 @@ pub fn caret(text: &str, kind: Kind, page: i32, width: Width, at: usize) -> Care
 
 /// The same, and the whole height.
 pub fn caret_and_height(text: &str, kind: Kind, page: i32, width: Width, at: usize) -> (Caret, i32) {
+    caret_on(&|f| lay(text, kind, page, width, f), at)
+}
+
+pub fn caret_on(lay: Layout, at: usize) -> (Caret, i32) {
     let mut found: Option<Caret> = None;
-    let tall = lay(text, kind, page, width, &mut |r| {
+    let tall = lay(&mut |r| {
         stops(r, &mut |c| {
             if found.is_none() || c.at <= at {
                 found = Some(c);
@@ -327,8 +357,12 @@ pub fn caret_and_height(text: &str, kind: Kind, page: i32, width: Width, at: usi
 
 /// The place in the text nearest to a click at `x`, `y`.
 pub fn hit(text: &str, kind: Kind, page: i32, width: Width, x: i32, y: i32) -> usize {
+    hit_on(&|f| lay(text, kind, page, width, f), x, y)
+}
+
+pub fn hit_on(lay: Layout, x: i32, y: i32) -> usize {
     let mut best = (i32::MAX, i32::MAX, 0usize);
-    lay(text, kind, page, width, &mut |r| {
+    lay(&mut |r| {
         let (ax, ay, aw, ah) = r.around;
         let far = |v: i32, a: i32, n: i32| if v < a { a - v } else { (v - a - n + 1).max(0) };
         // The row itself first, then its cell.
@@ -349,16 +383,20 @@ pub fn hit(text: &str, kind: Kind, page: i32, width: Width, x: i32, y: i32) -> u
 
 /// One row up or down from the cursor at `at`, as near `x` as it goes.
 pub fn up_down(text: &str, kind: Kind, page: i32, width: Width, at: usize, x: i32, up: bool) -> usize {
-    let c = caret(text, kind, page, width, at);
+    up_down_on(&|f| lay(text, kind, page, width, f), at, x, up)
+}
+
+pub fn up_down_on(lay: Layout, at: usize, x: i32, up: bool) -> usize {
+    let c = caret_on(lay, at).0;
     // The nearest row over or under this one, then the nearest in it.
     let mut line: Option<i32> = None;
-    lay(text, kind, page, width, &mut |r| {
+    lay(&mut |r| {
         let good = if up { r.y + r.h <= c.y } else { r.y >= c.y + c.h };
         if good && line.is_none_or(|l| if up { r.y > l } else { r.y < l }) {
             line = Some(r.y);
         }
     });
-    line.map_or(at, |y| hit(text, kind, page, width, x, y + 1))
+    line.map_or(at, |y| hit_on(lay, x, y + 1))
 }
 
 /// The place before the one at `at`.

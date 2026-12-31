@@ -1197,6 +1197,7 @@ quill style s.odt h1 size=22 color=#2040a0
 quill page s.odt a4 landscape margins 2 header "Neo | | {page}"
 quill table s.odt 2x3
 quill count s.odt
+basic quillstats "s.odt"
 endcli
 '
 boot "neo.shell"
@@ -1206,6 +1207,9 @@ expect "^s.odt: Heading 1 · size=22 color=#2040a0"
 expect "^s.odt: A4 landscape, margins 2 / 2 / 2 / 2 cm, pages 3"
 expect "^A table of 2 x 3 at the end of s.odt"
 expect "^  pages 3"
+expect "^Document: s.odt"
+expect "^  text 1 KB of at most 4096 KB"
+expect "^Opening: [0-9]* ms  within 1000 ms"
 input='cd dh0:
 quill save s.odt as docx
 quill save s.docx as md t.md
@@ -4170,6 +4174,7 @@ boot "neo.shell"
 [ "$status" -eq 33 ] || fail "SPEED/UNDO: exit status $status, expected 33"
 expect "^Start speed (step 919):"
 expect "^  the desk and Neo DOS *[0-9]* ms  within 5000 ms"
+expect "^  Quill opens 300 pages *[0-9]* ms  within 1000 ms"
 expect "^Speed budget: all within the limits."
 expect "^UNDO renaming back: dh0:u1.txt dh0:u2.txt"
 expect "^Renamed dh0:u2.txt to dh0:u1.txt"

@@ -26,7 +26,7 @@ use neo_page::Kind;
 use neo_rt::println;
 
 /// Room for a document and what is added to it.
-const ROOM: usize = 60 << 10;
+const ROOM: usize = crate::quillbig::WORK;
 
 /// Words of a line; "..." is one word.
 pub struct Words<'a>(pub &'a str);
@@ -209,7 +209,7 @@ pub fn command(shell: &mut Shell, first: &str, rest: &str) -> bool {
         };
         laid(shell, file, |s| {
             let n = crate::quilldo::count(s.t, true, None);
-            let pages = s.lay(&mut |_| {}).pages;
+            let pages = s.pages();
             println!("{} {}", tr("Brojanje:", "Counting:"), file);
             println!("  {} {}", tr("strana", "pages"), pages);
             println!("  {} {}", tr("reči", "words"), n[1]);
@@ -217,6 +217,8 @@ pub fn command(shell: &mut Shell, first: &str, rest: &str) -> bool {
             println!("  {} {}", tr("znakova bez razmaka", "characters without spaces"), n[3]);
             println!("  {} {}", tr("pasusa", "paragraphs"), n[4]);
         });
+    } else if is("stats", "stanje") {
+        stats(shell, w.next());
     } else if is("print", "stampaj") {
         print(shell, rest);
     } else if is("templates", "sabloni") {
@@ -241,6 +243,53 @@ pub fn command(shell: &mut Shell, first: &str, rest: &str) -> bool {
         return false;
     }
     true
+}
+
+/// Step 1660: how big a document is and how long Quill works on it; with
+/// no file, a book of 300 pages made for the measurement.
+fn stats(shell: &Shell, file: Option<&str>) {
+    use crate::quillbig::MAX;
+    let Some(s) = crate::quillbig::stats(shell, file) else {
+        println!("{}", tr("QUILL STATS: nije izmereno.", "QUILL STATS: not measured."));
+        return;
+    };
+    println!(
+        "{} {}",
+        tr("Dokument:", "Document:"),
+        file.unwrap_or(tr("probna knjiga", "a book for the test").as_str())
+    );
+    let row = |sr, en, n: u32| println!("  {} {}", tr(sr, en), n);
+    row("strana", "pages", s.pages as u32);
+    row("reči", "words", s.n[0]);
+    row("znakova sa razmacima", "characters with spaces", s.n[1]);
+    row("pasusa", "paragraphs", s.n[3]);
+    println!(
+        "  {} {} KB {} {} KB ({}: {})",
+        tr("tekst", "text"),
+        s.text.div_ceil(1024),
+        tr("od najviše", "of at most"),
+        MAX >> 10,
+        tr("delova", "parts"),
+        s.parts
+    );
+    let names = [
+        ("čitanje", "reading"),
+        ("sečenje na delove", "cutting into parts"),
+        ("prva strana", "the first page"),
+        ("brojanje reči", "counting words"),
+        ("ostale strane, kad ne kucaš", "the other pages, while you do not type"),
+    ];
+    for ((sr, en), ms) in names.iter().zip(s.ms) {
+        println!("  {} {} ms", tr(sr, en), ms);
+    }
+    let lim = crate::usable::budget("quill_ms").unwrap_or(1000);
+    println!(
+        "{} {} ms  {} {} ms",
+        tr("Otvaranje:", "Opening:"),
+        s.open(),
+        if s.open() as u64 > lim { tr("PREKO granice", "OVER the limit") } else { tr("u granici", "within") },
+        lim
+    );
 }
 
 /// The owner's own templates, and the most shown.
@@ -527,7 +576,7 @@ fn page(shell: &mut Shell, rest: &str) {
                 cm(p.bottom),
                 cm(p.left),
                 tr("strana", "pages"),
-                s.lay(&mut |_| {}).pages
+                s.pages()
             );
             for (n, v) in [(tr("zaglavlje", "header"), p.header), (tr("podnožje", "footer"), p.footer)] {
                 if !v.is_empty() {

@@ -171,6 +171,8 @@ pub struct Panel {
     /// The counting window's numbers: pages, words, letters, without
     /// spaces, paragraphs, minutes; twice, all and marked.
     pub counted: [[u32; 5]; 2],
+    /// Bytes of text, and the milliseconds opening took (step 1660).
+    pub size: (usize, u32),
     /// The owner's own templates.
     pub mine: [Txt; crate::quillcmd::OWN],
     pub mine_n: usize,
@@ -198,6 +200,7 @@ impl Panel {
             typed: Txt::new(),
             x,
             counted: [[0; 5]; 2],
+            size: (0, 0),
             mine: [Txt::new(); crate::quillcmd::OWN],
             mine_n: 0,
         }
@@ -256,7 +259,7 @@ impl Panel {
                 let tall = 34 + rows * ROW + 34;
                 return ((w() - wide) / 2, (y + 6).min(h() - LH - 10 - tall), wide, tall);
             }
-            What::Count => return ((w() - 460) / 2, 90, 460, 190),
+            What::Count => return ((w() - 460) / 2, 90, 460, 212),
             _ => self.fit() as i32 * self.row_tall() + 8,
         };
         (x, y, wide, tall)
@@ -668,7 +671,7 @@ impl Panel {
             tr("Znakova bez razmaka", "Characters without spaces"),
             tr("Pasusa", "Paragraphs"),
         ];
-        c.text(x + 14, y + 10, tr("Brojanje", "Counting").as_str(), 1, ACCENT);
+        c.text(x + 14, y + 10, tr("Svojstva dokumenta", "Properties").as_str(), 1, ACCENT);
         c.text(x + 262, y + 10, tr("ceo tekst", "all of it").as_str(), 1, MUTED);
         let some = self.counted[1][1] + self.counted[1][2] > 0;
         if some {
@@ -686,6 +689,18 @@ impl Panel {
                 c.text(x + at, yy, t.as_str(), 1, INK);
             }
         }
+        let mut t = Txt::new();
+        let _ = write!(
+            t,
+            "{} {} KB {} {} KB · {} {} ms",
+            tr("Tekst", "Text"),
+            self.size.0.div_ceil(1024),
+            tr("od najviše", "of at most"),
+            crate::quillbig::MAX >> 10,
+            tr("otvoren za", "opened in"),
+            self.size.1
+        );
+        c.text(x + 14, y + 34 + 6 * 22 + 8, t.as_str(), 1, MUTED);
         let mut t = Txt::new();
         let min = self.counted[0][1].div_ceil(200);
         let _ = write!(t, "{} {} min", tr("Čitanje: oko", "Reading: about").as_str(), min);
@@ -771,7 +786,7 @@ impl Panel {
                 c.rect(px, py, pw, ph, 0xFFFFFF);
                 c.frame(px - 1, py - 1, pw + 2, ph + 2, 0x9A968C);
                 c.set_clip((px, py, pw, ph));
-                let pages = s.lay(&mut |_| {}).pages;
+                let pages = s.pages();
                 place.sheet(c, s, (self.field[0].v - 1).clamp(0, pages - 1), pages, (px, py));
                 c.clear_clip();
             }

@@ -8,7 +8,8 @@
 //!   open, and `SESSION BACK` (SR `SESIJA NAZAD`) opens it again with the
 //!   cursor where it was. `SESSION` shows the list, `SESSION FORGET`
 //!   (`SESIJA ZABORAVI`) clears it.
-//! - Text not yet saved is kept every 5 seconds beside the file as
+//! - Text not yet saved is kept every 5 seconds (a book of 300 pages:
+//!   every 20) beside the file as
 //!   `<file>.neo-keep`, never over the file. Saving removes the copy;
 //!   opening a file that has one brings the kept text back, marked as
 //!   changed, and the file itself stays as it was until you save.

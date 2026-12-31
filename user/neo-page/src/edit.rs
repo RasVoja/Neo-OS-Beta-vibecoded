@@ -11,6 +11,16 @@ pub struct Text<'a> {
     pub kind: Kind,
 }
 
+/// Whether a block is of the kind `like`, whatever its number.
+pub fn alike(what: What, like: What) -> bool {
+    match (what, like) {
+        (What::Item { number: x, tick: t, .. }, What::Item { number: y, tick: u, .. }) => {
+            (x > 0) == (y > 0) && (t > 0) == (u > 0)
+        }
+        (x, y) => x == y,
+    }
+}
+
 /// The marks open at a place, the outermost first: (mark, tag, its length).
 #[derive(Clone, Copy)]
 struct Stack {
@@ -678,6 +688,12 @@ impl Text<'_> {
     /// when all have it. The new ends of the marked part.
     pub fn toggle(&mut self, m: Mark, s: usize, e: usize) -> (usize, usize) {
         let off = self.all(m, s, e);
+        self.toggle_to(m, s, e, off)
+    }
+
+    /// The same when it is known whether the mark goes off: a long marked
+    /// part is changed piece by piece.
+    pub fn toggle_to(&mut self, m: Mark, s: usize, e: usize, off: bool) -> (usize, usize) {
         // How far from the text's end: what is changed is before it.
         let tail = self.n - e;
         let mut s = s;
@@ -956,12 +972,7 @@ impl Text<'_> {
         let (a, z) = (block_at(self.text(), self.kind, s).outer.0, block_at(self.text(), self.kind, e).outer.0);
         // Their numbers in the text, and whether they are `what` now.
         let (mut first, mut last, mut k, mut all) = (0usize, 0usize, 0usize, true);
-        let like = |x: What| match (x, what) {
-            (What::Item { number: x, tick: t, .. }, What::Item { number: y, tick: u, .. }) => {
-                (x > 0) == (y > 0) && (t > 0) == (u > 0)
-            }
-            (x, w) => x == w,
-        };
+        let like = |x: What| alike(x, what);
         blocks(self.text(), self.kind, &mut |b| {
             if b.outer.0 == a {
                 first = k;
@@ -972,7 +983,28 @@ impl Text<'_> {
             }
             k += 1;
         });
-        let what = if all { What::Para } else { what };
+        self.make(first, last, a, if all { What::Para } else { what });
+    }
+
+    /// The same, but `what` stays `what` also where it is that already.
+    pub fn set_blocks_to(&mut self, s: usize, e: usize, what: What) {
+        let (s, e) = (snap(self.text(), self.kind, s), snap(self.text(), self.kind, e));
+        let (a, z) = (block_at(self.text(), self.kind, s).outer.0, block_at(self.text(), self.kind, e).outer.0);
+        let (mut first, mut last, mut k) = (0, 0, 0);
+        blocks(self.text(), self.kind, &mut |b| {
+            if b.outer.0 == a {
+                first = k;
+            }
+            if b.outer.0 >= a && b.outer.0 <= z {
+                last = k;
+            }
+            k += 1;
+        });
+        self.make(first, last, a, what);
+    }
+
+    /// Blocks number `first` to `last`, of which the first begins at `a`.
+    fn make(&mut self, first: usize, last: usize, a: usize, what: What) {
         let mut count = 0;
         let at = self.at;
         let one = first == last;

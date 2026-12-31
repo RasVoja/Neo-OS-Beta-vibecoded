@@ -23,14 +23,23 @@
 //! (1997), YAM's editor (Amiga, 1995), Pandoc (John MacFarlane, 2006),
 //! EPUB 3 (IDPF, 2011).
 
+use crate::quillpics::Moment;
 use crate::{tr, Shell};
 use neo_rt::println;
 
-const IN_MAX: usize = 64 * 1024;
-const OUT_MAX: usize = 256 * 1024;
-static mut IN: [u8; IN_MAX] = [0; IN_MAX];
-static mut OUT: [u8; OUT_MAX] = [0; OUT_MAX];
-static mut ZIP: [u8; OUT_MAX] = [0; OUT_MAX];
+/// A document has up to 4 MB of text (step 1660); a web page or a mail of
+/// it is longer.
+const IN_MAX: usize = crate::quillbig::MAX + 4096;
+const OUT_MAX: usize = 3 * crate::quillbig::MAX;
+
+/// Memory for one command, given back when it is done.
+fn room(bytes: usize) -> Option<Moment> {
+    let m = Moment::new(bytes);
+    if m.is_none() {
+        println!("QUILL: {}", tr("nema dovoljno memorije.", "not enough memory."));
+    }
+    m
+}
 
 /// A growing piece of output in a fixed buffer.
 struct Buf<'a> {
@@ -380,7 +389,7 @@ fn win_ansi(c: char, out: &mut Buf) {
 fn pdf(md: &str, out: &mut Buf) -> usize {
     // Objects 1 catalog, 2 pages, 3 to 5 fonts, then per page a page and
     // its contents. Offsets for the cross-reference table.
-    let mut offs = [0usize; 512];
+    let mut offs = [0u32; 2816];
     let mut pages = 0usize;
     out.push("%PDF-1.4\n%\u{e2}\u{e3}\n");
     let mut page = [0u8; 24 * 1024];
@@ -388,14 +397,8 @@ fn pdf(md: &str, out: &mut Buf) -> usize {
     let mut y = 0i32;
     let mut started = false;
     let mut obj = 6usize;
-    let mut kids = [0usize; 200];
-    let finish_page = |out: &mut Buf,
-                       pb: &mut Buf,
-                       pages: &mut usize,
-                       obj: &mut usize,
-                       offs: &mut [usize; 512],
-                       kids: &mut [usize; 200]| {
-        if *pages >= kids.len() || *obj + 2 >= offs.len() {
+    let finish_page = |out: &mut Buf, pb: &mut Buf, pages: &mut usize, obj: &mut usize, offs: &mut [u32; 2816]| {
+        if *obj + 2 >= offs.len() {
             return;
         }
         // Page number.
@@ -403,19 +406,18 @@ fn pdf(md: &str, out: &mut Buf) -> usize {
         pb.num(*pages + 1);
         pb.push(") Tj ET\n");
         let (pobj, cobj) = (*obj, *obj + 1);
-        offs[pobj] = out.n;
+        offs[pobj] = out.n as u32;
         out.num(pobj);
         out.push(" 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents ");
         out.num(cobj);
         out.push(" 0 R >>\nendobj\n");
-        offs[cobj] = out.n;
+        offs[cobj] = out.n as u32;
         out.num(cobj);
         out.push(" 0 obj\n<< /Length ");
         out.num(pb.n);
         out.push(" >>\nstream\n");
         out.bytes(pb.done());
         out.push("\nendstream\nendobj\n");
-        kids[*pages] = pobj;
         *pages += 1;
         *obj += 2;
         pb.n = 0;
@@ -429,7 +431,7 @@ fn pdf(md: &str, out: &mut Buf) -> usize {
         };
         if !started || y - lead < 56 {
             if started {
-                finish_page(out, &mut pb, &mut pages, &mut obj, &mut offs, &mut kids);
+                finish_page(out, &mut pb, &mut pages, &mut obj, &mut offs);
             }
             started = true;
             y = 842 - 56;
@@ -448,21 +450,21 @@ fn pdf(md: &str, out: &mut Buf) -> usize {
         pb.push(") Tj ET\n");
     });
     if !started || pb.n > 0 {
-        finish_page(out, &mut pb, &mut pages, &mut obj, &mut offs, &mut kids);
+        finish_page(out, &mut pb, &mut pages, &mut obj, &mut offs);
     }
-    offs[1] = out.n;
+    offs[1] = out.n as u32;
     out.push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-    offs[2] = out.n;
+    offs[2] = out.n as u32;
     out.push("2 0 obj\n<< /Type /Pages /Count ");
     out.num(pages);
     out.push(" /Kids [");
-    for k in &kids[..pages] {
-        out.num(*k);
+    for k in 0..pages {
+        out.num(6 + 2 * k);
         out.push(" 0 R ");
     }
     out.push("] >>\nendobj\n");
     for (i, f) in ["Helvetica", "Helvetica-Bold", "Courier"].iter().enumerate() {
-        offs[3 + i] = out.n;
+        offs[3 + i] = out.n as u32;
         out.num(3 + i);
         out.push(" 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /");
         out.push(f);
@@ -716,8 +718,8 @@ pub fn command(shell: &mut Shell, arg: &str) {
         b.push(".");
         let dn = b.n;
         let date = core::str::from_utf8(&date[..dn]).unwrap_or("");
-        let out = unsafe { &mut *core::ptr::addr_of_mut!(OUT) };
-        let mut t = Buf::new(out);
+        let Some(mut out) = room(16 << 10) else { return };
+        let mut t = Buf::new(&mut out);
         if doc_lang() == "sr" {
             for l in [
                 "**Ime i prezime**  \nUlica i broj  \nPoštanski broj i mesto  \nTelefon, mejl\n\n",
@@ -764,7 +766,19 @@ pub fn command(shell: &mut Shell, arg: &str) {
         println!("QUILL {} <file>", first);
         return;
     };
-    let inbuf = unsafe { &mut *core::ptr::addr_of_mut!(IN) };
+    let long = if crate::office::kind(file).is_some() {
+        IN_MAX
+    } else {
+        let n = shell.open(file).map_or(0, |h| crate::close_after(h, neo_rt::file_size(h).unwrap_or(0)));
+        if n > crate::quillbig::MAX as u64 {
+            crate::office::too_big();
+            println!("{}: {}", file, crate::office::why_not().as_str());
+            return;
+        }
+        n as usize + 4096
+    };
+    let Some(mut inbuf) = room(long) else { return };
+    let inbuf = &mut inbuf[..];
     // Step 766: DOCX and ODT are read as Markdown first.
     let n = if crate::office::kind(file).is_some() {
         let Some(n) = crate::office::read_md(shell, file, inbuf) else { return };
@@ -777,7 +791,11 @@ pub fn command(shell: &mut Shell, arg: &str) {
         n
     };
     let text = core::str::from_utf8(&inbuf[..n]).unwrap_or("");
-    let out = unsafe { &mut *core::ptr::addr_of_mut!(OUT) };
+    // What is made of the text, and a second piece for the ways that need
+    // two.
+    let most = (3 * n + (256 << 10)).min(OUT_MAX);
+    let (Some(mut out), Some(mut zip)) = (room(most), room(most)) else { return };
+    let (out, zip) = (&mut out[..], &mut zip[..]);
     if is("printed", "odstampano") {
         // Step 1433: what the printed page has.
         let kind = if mode_of(file) == Mode::Html { neo_page::Kind::Html } else { neo_page::Kind::Md };
@@ -829,8 +847,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
             (Mode::Html, _) => {
                 let mut tmp = [0u8; 8];
                 let _ = &mut tmp;
-                let inbuf2 = unsafe { &mut *core::ptr::addr_of_mut!(ZIP) };
-                let t = html_to_text(text, inbuf2);
+                let t = html_to_text(text, zip);
                 if mode == Mode::Markdown {
                     b.push("# ");
                 }
@@ -838,13 +855,13 @@ pub fn command(shell: &mut Shell, arg: &str) {
             }
             (Mode::Text, Mode::Html) => {
                 // Plain text: each paragraph a <p>, nothing else.
-                let mut md = Buf::new(unsafe { &mut *core::ptr::addr_of_mut!(ZIP) });
+                let mut md = Buf::new(zip);
                 for l in text.lines() {
                     escape(&mut md, l);
                     md.push("\n");
                 }
                 let m = md.n;
-                let esc = core::str::from_utf8(&unsafe { &*core::ptr::addr_of!(ZIP) }[..m]).unwrap_or("");
+                let esc = core::str::from_utf8(&zip[..m]).unwrap_or("");
                 html_page(esc, doc_lang(), true, &mut b);
             }
             _ => b.push(text),
@@ -889,7 +906,6 @@ pub fn command(shell: &mut Shell, arg: &str) {
         }
         // An HTML document is its own HTML part and its words the plain
         // part; any other is the plain part and its page the HTML part.
-        let zip = unsafe { &mut *core::ptr::addr_of_mut!(ZIP) };
         let (md, html): (&str, &[u8]) = if mode_of(file) == Mode::Html {
             (html_to_text(text, zip), text.as_bytes())
         } else {
@@ -939,8 +955,11 @@ pub fn command(shell: &mut Shell, arg: &str) {
             (Some(t), Some(o)) if t.eq_ignore_ascii_case("to") || t.eq_ignore_ascii_case("u") => Some(o),
             _ => None,
         };
+        let mut words;
         let md = if mode_of(file) == Mode::Html {
-            html_to_text(text, unsafe { &mut *core::ptr::addr_of_mut!(ZIP) })
+            let Some(m) = room(most) else { return };
+            words = m;
+            html_to_text(text, &mut words)
         } else {
             text
         };
@@ -1014,7 +1033,6 @@ pub fn command(shell: &mut Shell, arg: &str) {
                 return;
             }
             b'e' => {
-                let zip = unsafe { &mut *core::ptr::addr_of_mut!(ZIP) };
                 // The pages are made in OUT, the book in ZIP; copy back.
                 let Some(z) = epub(md, doc_lang(), zip, out) else {
                     println!("QUILL: {}", tr("knjiga je prevelika.", "the book is too large."));
@@ -1053,7 +1071,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
         }
         return;
     }
-    println!("QUILL [NEW|LETTER|FONT|STYLE|PAGE|TABLE|COUNT|PRINT|VIEW|PRINTED|MODE|EXPORT|MAIL] <file> …");
+    println!("QUILL [NEW|LETTER|FONT|STYLE|PAGE|TABLE|COUNT|STATS|PRINT|VIEW|PRINTED|MODE|EXPORT|MAIL] <file> …");
 }
 
 /// The words of an HTML page, without its tags (for VIEW and MODE).
@@ -1154,8 +1172,8 @@ impl FirstLower for str {
 /// A new document from template `k` in `folder`, named after it; its name
 /// (step 1611).
 pub fn from_template(shell: &mut Shell, k: usize, folder: &str) -> Option<crate::Txt> {
-    let out = unsafe { &mut *core::ptr::addr_of_mut!(OUT) };
-    let n = crate::quilltemplates::write(k, out);
+    let mut out = room(64 << 10)?;
+    let n = crate::quilltemplates::write(k, &mut out);
     let t = &crate::quilltemplates::ALL[k];
     let word = t.word[(crate::dos_lang() < 2) as usize];
     for i in 1..100 {

@@ -72,9 +72,14 @@ impl Drop for Moment {
 
 /// The whole file, and how long it is.
 pub fn file(shell: &Shell, path: &str) -> Option<(Moment, usize)> {
+    file_to(shell, path, MAX_FILE)
+}
+
+/// The same, up to `most` bytes.
+pub fn file_to(shell: &Shell, path: &str, most: u64) -> Option<(Moment, usize)> {
     let h = shell.open(path)?;
     let n = crate::close_after(h, neo_rt::file_size(h).unwrap_or(0));
-    if n == 0 || n > MAX_FILE {
+    if n == 0 || n > most {
         return None;
     }
     let mut m = Moment::new(n as usize + 1)?;

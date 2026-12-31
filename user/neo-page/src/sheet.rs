@@ -11,7 +11,9 @@
 //! (Amiga, 1993), TeX's hyphenation (1983).
 
 use crate::rich::{Align, Attrs, Border, Paper, Sheet, Side, Stop, Style, Tabs, COLS};
-use crate::{attrs, blocks, cell_span, letters, md, style_of, Block, Kind, Letter, Look, What, COLOR, OBJECT};
+use crate::{
+    attrs, blocks, blocks_in, cell_span, letters, md, style_of, Block, Kind, Letter, Look, What, COLOR, OBJECT,
+};
 
 /// Between two pages.
 pub const GAP: i32 = 360;
@@ -123,12 +125,36 @@ struct Set {
     split: bool,
 }
 
+/// How far the pages are laid out where a part of the document begins
+/// (`big`): with it the next part is laid out without the ones before it.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct State {
+    pub page: i32,
+    y: i32,
+    /// A picture with text beside it: side, width, and where it ends.
+    beside: Option<(Side, i32, i32)>,
+    /// The space under the block before, and what it was.
+    below: i32,
+    before: Option<What>,
+}
+
+impl State {
+    pub fn new(paper: &Paper) -> State {
+        State { page: 0, y: paper.top, beside: None, below: 0, before: None }
+    }
+    /// Where the next row goes at the earliest, in the document's twips,
+    /// and where nothing before it reaches any more.
+    pub fn place(&self, paper: &Paper) -> (i32, i32) {
+        let top = self.page * (paper.h + GAP);
+        (top + self.y, top + self.beside.map_or(self.y, |b| b.2.max(self.y)))
+    }
+}
+
 struct Flow<'p, 'a> {
     paper: &'p Paper<'a>,
     page: i32,
     /// On the page, from its top edge.
     y: i32,
-    /// A picture with text beside it: side, width, and where it ends.
     beside: Option<(Side, i32, i32)>,
 }
 
@@ -458,17 +484,32 @@ struct Table {
 
 /// Lays `t` out on paper; every row goes to `f` in the text's order.
 pub fn lay(t: &str, kind: Kind, paper: &Paper, sheet: &Sheet, ty: &dyn Types, f: &mut dyn FnMut(&Line)) -> Total {
-    let mut flow = Flow { paper, page: 0, y: paper.top, beside: None };
+    let mut st = State::new(paper);
+    let rows = lay_in(t, kind, (0, t.len()), &mut st, &Dressed { paper, sheet, ty }, f);
+    Total { pages: st.page + 1, rows }
+}
+
+/// What a document is laid out with.
+#[derive(Clone, Copy)]
+pub struct Dressed<'d, 'a> {
+    pub paper: &'d Paper<'a>,
+    pub sheet: &'d Sheet<'a>,
+    pub ty: &'d dyn Types,
+}
+
+/// Lays one part of the document out, from `st` on, which then says where
+/// the next part goes; the rows it has.
+pub fn lay_in(t: &str, kind: Kind, r: (usize, usize), st: &mut State, with: &Dressed, f: &mut dyn FnMut(&Line)) -> u32 {
+    let Dressed { paper, sheet, ty } = *with;
+    let mut flow = Flow { paper, page: st.page, y: st.y, beside: st.beside };
     let mut total = Total { pages: 1, rows: 0 };
     let code = ty.font(sheet.get(Style::Code).font.unwrap_or(""));
     let (x0, x1) = (paper.left, paper.left + paper.wide());
     let mut table: Option<Table> = None;
     let mut row_y = 0;
     let mut row_now = u16::MAX;
-    // The space under the block before, and what it was.
-    let mut below = 0;
-    let mut before: Option<What> = None;
-    blocks(t, kind, &mut |b| {
+    let (mut below, mut before) = (st.below, st.before);
+    blocks_in(t, kind, r, &mut |b| {
         let own = attrs(t, kind, b);
         let style = style_of(t, kind, b);
         let normal = *sheet.get(Style::Normal);
@@ -656,8 +697,9 @@ pub fn lay(t: &str, kind: Kind, paper: &Paper, sheet: &Sheet, ty: &dyn Types, f:
         below = under;
         before = Some(b.what);
     });
-    total.pages = flow.page + 1;
-    total
+    let beside = flow.beside.filter(|b| b.2 > flow.y);
+    *st = State { page: flow.page, y: flow.y, beside, below, before };
+    total.rows
 }
 
 /// A picture's words under it.

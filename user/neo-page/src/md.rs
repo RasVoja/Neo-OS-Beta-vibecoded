@@ -93,7 +93,13 @@ fn begins(t: &str, a: usize, e: usize) -> bool {
 }
 
 pub(crate) fn blocks(t: &str, f: &mut dyn FnMut(&Block)) {
-    let mut a = rich::front(t).1;
+    blocks_from(t, 0, &mut |_| false, f);
+}
+
+/// The blocks from the part that begins at `from` on. `stop` is asked
+/// before each block that a part may begin with, and true ends it there.
+pub(crate) fn blocks_from(t: &str, from: usize, stop: &mut dyn FnMut(usize) -> bool, f: &mut dyn FnMut(&Block)) {
+    let mut a = if from == 0 { rich::front(t).1 } else { from };
     let mut first = true;
     loop {
         // The empty lines before the next block: one divides, the ones
@@ -122,6 +128,10 @@ pub(crate) fn blocks(t: &str, f: &mut dyn FnMut(&Block)) {
             }
         }
         if over {
+            return;
+        }
+        // `---` at a part's start would read as the document's settings.
+        if !first && !t[a..].starts_with("---") && stop(a) {
             return;
         }
         first = false;

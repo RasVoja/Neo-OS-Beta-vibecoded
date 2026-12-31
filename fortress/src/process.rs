@@ -85,8 +85,9 @@ pub struct Shared {
 /// Pages programs have unmapped (call 30), for the boot log and tests.
 pub static UNMAPPED_PAGES: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
 
-/// The largest shared block a program may make (16 MiB).
-pub const MAX_SHARED_PAGES: u64 = 4096;
+/// The largest shared block a program may make: 80 MiB, so a Word file of
+/// 64 MB with its pictures fits in one (step 1660; 16 MiB before).
+pub const MAX_SHARED_PAGES: u64 = 20480;
 
 impl Shared {
     /// Makes a block of `pages` zeroed, physically contiguous pages.

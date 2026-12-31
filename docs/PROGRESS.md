@@ -4440,6 +4440,23 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 112 of 31 December 2026: Quill and big documents (1660)
+
+The owner asked for Quill in the tradition of word processors, first in the coding order.
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1660 | a book of 300 pages opens in well under a second, a letter appears at once anywhere in it, undo takes back even a change to the whole book; text up to 4 MB (some 1 300 pages, 46 KiB before), Word and LibreOffice files up to 64 MB; right click › *Properties*; Ctrl+Home and Ctrl+End | `QUILL STATS [<file>]`, Neo BASIC `QUILLSTATS`; the row *Quill opens 300 pages* in `SPEED BUDGET` (limit 1 000 ms) |
+
+- Instead of a piece table: the text stays in one place, but it is cut in parts of 1 KB or more at the edges of paragraphs, and what is known at the start of each part (page, height, list number, words) is kept. A change lays out only its own part; the others are moved. The pages far behind the cursor are laid out while nobody types.
+- Undo keeps what changed, not copies of the whole text, and puts the cursor back where it was.
+- Before, a file longer than the window's room was cut without a word, and saving would have lost the rest. Now it is not opened, and Quill says why.
+- One block of shared memory may have 80 MiB (16 before), for a Word file with many pictures.
+- Measured in QEMU: 900 KB of Markdown 170 ms, the same as DOCX 650 ms and as ODT 680 ms; bold on all 316 pages about 2 seconds; the PDF has all 316 pages (400 was the limit, now about 1 900).
+- Checked: 38 tests of `neo-page` (3 new: random changes against a whole new layout, changes in a window, undo), the words that go from Neo BASIC, the boot test's Quill parts. Not tried on a real PC yet (REAL-PC-TEST 4gl).
+- *Help with this text* (F8) looks at the first 48 KB of a longer text and says so. The unsaved copy of a very long text is kept less often, every 20 seconds for 300 pages.
+- About 320 h (2 person-months). Running total about 349.6 person-months, 6.53 % of 5 350.
+
 ## Round 111 of 31 December 2026: Arena 22 falls apart (1641, 1642)
 
 The owner after S-188: *more things that can be destroyed*.

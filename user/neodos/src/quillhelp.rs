@@ -86,7 +86,7 @@ const GUIDE: [Pair; 15] = [
     ),
 ];
 
-const REFERENCE: [Pair; 40] = [
+const REFERENCE: [Pair; 41] = [
     (
         "QUILL OPEN <fajl> [PAGE|DRAFT|MARKS]  prozor za pisanje",
         "QUILL OPEN <file> [PAGE|DRAFT|MARKS]  the writing window",
@@ -113,6 +113,10 @@ const REFERENCE: [Pair; 40] = [
     ),
     ("QUILL SAVE <fajl> AS ODT|DOCX|MD|TEMPLATE [<ime>]", "QUILL SAVE <file> AS ODT|DOCX|MD|TEMPLATE [<name>]"),
     ("QUILL TABLE <fajl> 3x4   tabela na kraju", "QUILL TABLE <file> 3x4   a table at the end"),
+    (
+        "QUILL STATS [<fajl>]     veličina i brzina (do 4 MB teksta)",
+        "QUILL STATS [<file>]     size and speed (up to 4 MB of text)",
+    ),
     ("QUILL COUNT <fajl>       strane, reči, znakovi, pasusi", "QUILL COUNT <file>       pages, words, characters"),
     (
         "QUILL PRINT <fajl> [PAGES 1-3] [600] [TO <f.pcl>]   posao za štampač",
@@ -137,7 +141,7 @@ const REFERENCE: [Pair; 40] = [
         "QUILL LETTER, MAIL, MAP, WRITE   dopis, .eml, mapa, brzo pisanje",
         "QUILL LETTER, MAIL, MAP, WRITE   letter, .eml, map, quick writing",
     ),
-    ("Strelice, Home, End     kursor", "Arrows, Home, End       the cursor"),
+    ("Strelice, Home, End     kursor (uz Ctrl: početak, kraj)", "Arrows, Home, End       the cursor (Ctrl: start, end)"),
     ("Backspace               briše slovo pre kursora", "Backspace               deletes the letter before the cursor"),
     (
         "Tab                     sledeće polje, dublja stavka, 4 razmaka",
