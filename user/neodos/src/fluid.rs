@@ -25,7 +25,7 @@ struct Verb {
     command: &'static str,
 }
 
-const VERBS: [Verb; 22] = [
+const VERBS: [Verb; 23] = [
     Verb {
         words: &["pismo", "letter", "dopis", "napisi pismo", "write a letter", "write letter"],
         what: ("Pero, novo pismo", "Quill, a new letter"),
@@ -58,6 +58,7 @@ const VERBS: [Verb; 22] = [
         what: ("Slike: uvoz sa kamere ili stika", "Photos: import from a camera or stick"),
         command: "PHOTOS IMPORT",
     },
+    Verb { words: &["bluetooth", "plavi", "upari", "pair"], what: ("Bluetooth", "Bluetooth"), command: "BLUETOOTH" },
     Verb { words: &["kamer", "camera", "webcam"], what: ("Kamera", "Camera"), command: "CAMERA" },
     Verb {
         words: &["tabel", "sheet", "racun", "sum", "budzet", "budget"],

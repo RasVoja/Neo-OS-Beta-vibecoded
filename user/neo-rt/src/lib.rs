@@ -43,6 +43,8 @@ pub const ERR_BAD_HANDLE: u64 = ERR_BASE + 3;
 pub const ERR_DENIED: u64 = ERR_BASE + 4;
 /// The disk has no room for the file, or the file is too large.
 pub const ERR_FULL: u64 = ERR_BASE + 5;
+/// The disk or stick itself failed.
+pub const ERR_DISK: u64 = ERR_BASE + 6;
 pub const NO_HANDLE: Handle = u64::MAX;
 
 /// Why a system call failed.
@@ -518,6 +520,9 @@ pub const HW_MUSIC: u64 = 60;
 /// A webcam's pictures (step 738): `list`, `start <n>`, `take`, `read <byte>`,
 /// `stop`, as words in the buffer.
 pub const HW_CAMERA: u64 = 61;
+/// Bluetooth (step 627): `l` the service's state, `q <words>` words for it;
+/// the service itself sends and reads packets (see `usbblue.rs`).
+pub const HW_BLUETOOTH: u64 = 62;
 
 /// `which` for `hardware`: a moment (step 1468, `neo-sound.library`): 16-bit
 /// mono samples at 24 kHz, one second at most, mixed into whatever plays

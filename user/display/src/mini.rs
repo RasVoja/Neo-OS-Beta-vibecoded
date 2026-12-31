@@ -53,7 +53,11 @@ pub fn at() -> Option<Rect> {
         return None;
     }
     let w = 3 * BTN + BARS * 4 + 8 + if wide() { LETTERS as i32 * 8 + 8 } else { 0 };
-    let (qx, qy, ..) = quick_box_at();
+    let (mut qx, qy, ..) = quick_box_at();
+    // Bluetooth stands between (step 628).
+    if let Some(b) = bluebar::at() {
+        qx = b.0;
+    }
     Some((qx - 8 - w, qy, w, 24))
 }
 
@@ -74,6 +78,34 @@ pub fn hit((px, py): (i32, i32)) -> Option<u8> {
         2 => b'n',
         _ => 0,
     })
+}
+
+/// A player's button on headphones or a keyboard (step 628), by its usage
+/// on HID's consumer page: for the Sound Box, or NeoFilm when that is in
+/// front or alone.
+pub fn button(windows: &[Option<Window>], front: Option<usize>, usage: u64) {
+    let film = |w: &Window| w.content.is_some() && w.title.starts_with(b"NeoFilm");
+    let is_film = |i: usize| windows[i].is_some_and(|w| film(&w));
+    let at = match (front.filter(|&i| is_film(i)), window(windows)) {
+        (Some(i), _) => Some(i),
+        (None, Some(i)) => Some(i),
+        _ => (0..windows.len()).find(|&i| is_film(i)),
+    };
+    let Some(i) = at else { return };
+    let playing = STATE.load(Ordering::Relaxed) & 2 != 0;
+    let b = match usage {
+        0xCD => b' ',
+        // Play and pause apart: only the one that changes something. A
+        // film does not say whether it plays.
+        0xB0 if is_film(i) || !playing => b' ',
+        0xB1 | 0xB7 if is_film(i) || playing => b' ',
+        0xB5 if !is_film(i) => b'n',
+        0xB6 if !is_film(i) => b'p',
+        _ => return,
+    };
+    if let Some(port) = windows[i].and_then(|w| w.content).and_then(|c| c.events) {
+        let _ = neo_rt::try_send(port, neo_rt::EVENT_KEY, b as u64, 0);
+    }
 }
 
 /// Tells the Sound Box a key.

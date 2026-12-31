@@ -553,7 +553,8 @@ fn doc_lang() -> &'static str {
 }
 
 pub fn command(shell: &mut Shell, arg: &str) {
-    let mut w = arg.split_whitespace();
+    // A name with spaces stands in quotes: "USB0:My letter.docx".
+    let mut w = crate::quillcmd::Words(arg);
     let first = w.next().unwrap_or("");
     let is = |a: &str, b: &str| first.eq_ignore_ascii_case(a) || first.eq_ignore_ascii_case(b);
     if first.is_empty() {
@@ -667,6 +668,13 @@ pub fn command(shell: &mut Shell, arg: &str) {
         return;
     }
     if is("open", "otvori") || is("edit", "uredi") {
+        // Without quotes: when the whole line is a file, it is that one
+        // (a stick is full of names with spaces, S-188).
+        let whole = w.0.trim();
+        if whole.contains(' ') && !whole.starts_with('"') && shell.open(whole).map(neo_rt::close).is_some() {
+            crate::quillwin::open(shell, whole, None);
+            return;
+        }
         match w.next() {
             Some(f) => {
                 // Steps 1433 and 1601: which view, else as MENU SET
@@ -685,7 +693,8 @@ pub fn command(shell: &mut Shell, arg: &str) {
                 };
                 crate::quillwin::open(shell, f, show)
             }
-            None => println!("QUILL OPEN <{}> [PAGE|DRAFT|MARKS]", tr("fajl", "file").as_str()),
+            // Alone: the file requester.
+            None => crate::quillwin::open(shell, "", None),
         }
         return;
     }

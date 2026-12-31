@@ -118,15 +118,15 @@ expect "fib(50) = 12586269025"
 expect "Self-test: Rust programs ok"
 expect "Program crash stopped: general protection fault\|Program crash stopped: page fault"
 expect "Grim Reaper: Guru Meditation #0000000[DE]\.[0-9A-F]\{8\}; the system carries on."
-expect "Boot image at 0x[0-9a-f]*: 44 files"
+expect "Boot image at 0x[0-9a-f]*: 45 files"
 expect "bin/hello-rust ("
-expect "Self-test: boot image ok (44 files"
+expect "Self-test: boot image ok (45 files"
 # Step 342: the system volume checked against its SHA-256 list.
-expect "^System volume: 43 files whole (SHA-256), read only."
+expect "^System volume: 44 files whole (SHA-256), read only."
 expect "runner: README says: Neo Boing Platinum OS boot image"
 expect "runner: bin/crash was stopped, as it should be"
 expect "Disk: virtio, [0-9]* sectors"
-expect "Self-test: disk ok (12 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, disk is read-only, writes refused, 0 frames leaked)"
+expect "Self-test: disk ok (13 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, disk is read-only, writes refused, 0 frames leaked)"
 expect "Self-test: faulty program stopped ok"
 expect "Hello through the console service!"
 expect "6 x 7 = 42 (a longer line, sent in pieces of 16 bytes)"
@@ -150,7 +150,7 @@ expect "Self-test: keyboard service ok (38 keys typed .Hi 42.n.*z.*n.*. through 
 fresh_disk
 boot "neo.test"
 [ "$status" -eq 33 ] || fail "writable disk: exit status $status, expected 33"
-expect "Self-test: disk ok (12 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, written, rewritten and deleted files, 0 frames leaked)"
+expect "Self-test: disk ok (13 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, written, rewritten and deleted files, 0 frames leaked)"
 tar -tf "$rwdisk" >/dev/null 2>&1 || fail "tar cannot read the disk after writing"
 [ "$(tar -tf "$rwdisk" | grep -c '^selftest/note.txt$')" -eq 3 ] || fail "the disk does not hold the three entries of note.txt (first, second, deleted)"
 [ "$(tar -xOf "$rwdisk" selftest/note.txt | head -c 5)" = "first" ] || fail "tar does not read the first copy"
@@ -201,10 +201,10 @@ input=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo DOS 0.7. Type HELP for the commands."
 expect "Files: DIR .vol:. .pattern., TYPE <file>, MORE <file>"
-expect "  BOOT:  *44 files"
-expect "  DH0:  *12 files"
+expect "  BOOT:  *45 files"
+expect "  DH0:  *13 files"
 expect "  bin/neodos "
-expect "44 files on BOOT:"
+expect "45 files on BOOT:"
 expect "Neo Boing Platinum OS boot image"
 expect "Neo Boing Platinum OS disk DH0:"
 expect "DH0:> crash"
@@ -402,7 +402,7 @@ diskdev="-device nvme,drive=d0,serial=neo0001"
 boot "neo.test"
 [ "$status" -eq 33 ] || fail "NVMe disk: exit status $status, expected 33"
 expect "^Disk: NVMe, [0-9]* sectors (8 MiB)"
-expect "Self-test: disk ok (12 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, written, rewritten and deleted files, 0 frames leaked)"
+expect "Self-test: disk ok (13 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, written, rewritten and deleted files, 0 frames leaked)"
 tar -tf "$rwdisk" >/dev/null 2>&1 || fail "tar cannot read the NVMe disk after writing"
 head -c 4194304 /dev/zero > "$rwdisk"
 input='info\rwrite dh0:x no\rdiskhealth\rendcli\r'
@@ -1584,7 +1584,7 @@ expect "^Processor: 52.5 °C (made up for the test (neo.temptest)), limit 95.0 �
 expect "^The Caretaker is on the desk"
 expect "^BOOT:s/startup-sequence: script (446"
 expect "^DRAWER BOOT: 15 icons (more not shown)"
-expect "^   11 Neo program"
+expect "^   12 Neo program"
 expect "^Ctrl+Amiga+Amiga *Shift+Alt+Alt or Ctrl+Alt+Del"
 expect "^  CALC 2+2 is like PRINT 2+2."
 # UNIQ, repeated lines in a row.
@@ -1990,7 +1990,7 @@ input=""
 expect "^Изглед: Ja volim Srbiju (I love Serbia) (Win+L"
 expect "^BOOT: Бре> recnik komsibut"
 expect "^комшибут: Покретање толико гласно да комшија зна да си будан."
-expect "^Фајлова на BOOT: 44"
+expect "^Фајлова на BOOT: 45"
 expect "^Look: Neo Silver"
 expect "^Bye."
 # Steps 592 and 593: the feast, the backdrop and Čika Bre, set from Neo DOS
@@ -2443,7 +2443,7 @@ expect "^Goodbye screen on the desk for two seconds: Dijana is sad to see you go
 expect "^Saved goodbye=off to ENVARC:"
 expect "^Goodbye screens: off."
 expect "^Libraries (LIBS:, Settings › Libraries):"
-expect "^  neo-rt.library *0.0.1 *11 "
+expect "^  neo-rt.library *0.0.1 *12 "
 expect "^  neo-gfx.library *0.0.1 *5 "
 expect "^  neo-guide.library *0.1.0 *1 "
 expect "^  neo-dos.library *0.1.0 *1 "
@@ -3557,7 +3557,7 @@ PY
     expect "^NVMe namespace 2: 128 MiB, 512-byte sectors, a disk of its own, read only."
     expect "^IOSTAT BATCH: [0-9]* files of BOOT: ([0-9]* KiB), sizes in 1 call, first 512 bytes of each ([0-9]* bytes) in 1 call: 2 calls instead of [0-9]*."
     expect "^I/O batches (step 299): 2 calls carried [0-9]* requests"
-    expect "^SYSCHECK: the system is whole: 43 files on BOOT: match their SHA-256 sums."
+    expect "^SYSCHECK: the system is whole: 44 files on BOOT: match their SHA-256 sums."
     expect "^2 NUMA nodes (ACPI SRAT):"
     expect "^  Node 0: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 0 1)"
     expect "^  Node 1: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 2 3)"
@@ -4869,5 +4869,104 @@ expect "^00:[0-9a-f.]*  1af4:1001  010000  SCSI storage"
 expect "^[0-9]* PCI devices."
 expect "Neo DOS ended (code 0)"
 expect "Switching off."
+
+# Step 627 (round 105): a pretend Bluetooth adapter with a mouse and a
+# keyboard near it (bluetooth-sim.py: the radio and both devices are Google's
+# Bumble). Neo looks for them, pairs both, the number is typed on the
+# keyboard; it types a line, goes away, comes back by itself and types again.
+if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-redir"' && ${BUMBLE:-python3} -c 'import bumble' 2>/dev/null; then
+    fresh_disk
+    blue=$(mktemp -u).bt
+    TYPE='echo typed by radio
+' LATE=1 DROP=1 CLICK=0 ${BUMBLE:-python3} scripts/bluetooth-sim.py --usb "$blue" "$blue.n" mouse keyboard >"$blue.log" 2>&1 &
+    simpid=$!
+    for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do [ -S "$blue" ] && break; sleep 0.3; done
+    # The person who reads the number on the screen: all six digits, for
+    # the log can be read while the line is still being written.
+    (for i in $(seq 1 120); do
+        n=$(sed -n 's/^Type the number on the device, then Enter: \([0-9][0-9][0-9][0-9][0-9][0-9]\).*/\1/p' "$log" 2>/dev/null | tail -1)
+        [ -n "$n" ] && { echo "$n" >"$blue.n"; break; }
+        sleep 0.5
+    done) &
+    extra="-device qemu-xhci,id=xhci -chardev socket,id=bt,path=$blue -device usb-redir,chardev=bt,bus=xhci.0"
+    extra="$extra -monitor unix:$sock,server,nowait"
+    python3 scripts/sendkeys.py "$sock" 4 "bluetooth scan\\r{sleep 9}bluetooth pair F0:00:00:00:00:02\\r{sleep 6}bluetooth pair F0:00:00:00:00:03\\r{sleep 22}bluetooth list\\rquick bluetooth off\\r{sleep 1}bluetooth list\\rendcli\\r" &
+    longest=90
+    boot "neo.shell"
+    extra=""
+    input=""
+    kill "$simpid" 2>/dev/null || true
+    [ "$status" -eq 33 ] || { cat "$blue.log"; fail "Bluetooth: exit status $status, expected 33"; }
+    expect "Bluetooth adapter (BLUETOOTH shows what is near"
+    expect "^  *[12]  Neo test mouse  *mouse  *near "
+    expect "^Connected. From now on it comes back by itself."
+    expect "^  *[12]  Neo test mouse  *mouse  *connected, 87 %"
+    expect "^  *[12]  Neo test keyboard  *keyboard  *connected, 87 %"
+    [ "$(grep -c '^typed by radio' "$log")" -eq 2 ] || { cat "$blue.log"; fail "Bluetooth: the keyboard did not type before and after it came back"; }
+    expect "^Pointer: [0-9]* moves, at (640, 444)."
+    expect "^Bluetooth is off."
+    # The keys are kept on DH0:, the keyboard's as checked by a number.
+    paired=$(tar -xOf "$rwdisk" bluetooth/paired.txt)
+    echo "$paired" | grep -q "^# off" || fail "Bluetooth: OFF is not kept"
+    echo "$paired" | grep -q "^F0:00:00:00:00:03 le keyboard checked " || fail "Bluetooth: the keyboard's key is not kept"
+    rm -f "$blue" "$blue.n" "$blue.log"
+fi
+
+# Step 628 (round 106): a telephone and headphones, pretend ones. The
+# telephone is paired, sends a file with a Serbian name, Neo asks first and
+# keeps it, and sends one back; then the sound goes to the headphones.
+if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-redir"' && ${BUMBLE:-python3} -c 'import bumble' 2>/dev/null; then
+    fresh_disk
+    blue=$(mktemp -u).bt
+    mkdir -p "$blue.d/got"
+    SR=$(printf 'spisak \304\215.bin')
+    head -c 60000 /dev/urandom >"$blue.d/$SR"
+    LATE=1 GOT="$blue.d/got" GIFT="$blue.d/$SR" HEARD="$blue.d/heard" ${BUMBLE:-python3} scripts/bluetooth-sim.py --usb "$blue" "$blue.n" phone headphones >"$blue.log" 2>&1 &
+    simpid=$!
+    for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do [ -S "$blue" ] && break; sleep 0.3; done
+    extra="-device qemu-xhci,id=xhci -chardev socket,id=bt,path=$blue -device usb-redir,chardev=bt,bus=xhci.0"
+    extra="$extra -monitor unix:$sock,server,nowait"
+    python3 scripts/sendkeys.py "$sock" 4 "bluetooth scan\\r{sleep 12}bluetooth pair 00:11:22:33:44:77\\r{sleep 5}bluetooth yes\\r{sleep 10}bluetooth yes\\r{sleep 10}bluetooth send BOOT:README\\r{sleep 8}bluetooth pair 00:11:22:33:44:66\\r{sleep 8}sound out bluetooth\\rsound test\\r{sleep 4}endcli\\r" &
+    longest=110
+    boot "neo.shell"
+    extra=""
+    input=""
+    kill "$simpid" 2>/dev/null || true
+    [ "$status" -eq 33 ] || { cat "$blue.log"; fail "Bluetooth phone: exit status $status, expected 33"; }
+    expect "^The file is here: DH0:Documents/Received/"
+    tar -xOf "$rwdisk" "Documents/Received/$SR" | cmp - "$blue.d/$SR" || fail "Bluetooth: the file from the phone is not the same"
+    tar xf "$bootfs" -O README | cmp - "$blue.d/got/README" || { cat "$blue.log"; fail "Bluetooth: the file to the phone is not the same"; }
+    [ "$(wc -c <"$blue.d/heard")" -gt 5000 ] || { cat "$blue.log"; fail "Bluetooth: the headphones heard nothing"; }
+    rm -rf "$blue" "$blue.n" "$blue.log" "$blue.d"
+fi
+
+# Round 107: a Word document with spaces in its name on a stick opens from
+# OPEN and in the file requester (F3, Tab to the stick); one that cannot be
+# read says why and the window waits.
+if command -v mkfs.fat >/dev/null && command -v mcopy >/dev/null; then
+    fresh_disk
+    wd=$(mktemp -d)
+    python3 - "$wd/Moj rad.docx" <<'PY'
+import sys, zipfile
+z = zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED)
+z.writestr("word/document.xml", '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>Jedan dva tri</w:t></w:r></w:p></w:body></w:document>')
+z.close()
+PY
+    head -c 900 /dev/zero >"$wd/Los rad.docx"
+    truncate -s 40M "$wd/s.img"
+    mkfs.fat -F 32 -n FLES "$wd/s.img" >/dev/null
+    mcopy -i "$wd/s.img" "$wd/Moj rad.docx" "$wd/Los rad.docx" ::/
+    extra="-drive file=$wd/s.img,format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0 -monitor unix:$sock,server,nowait"
+    python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\r{sleep 1}open usb0:Moj rad.docx\\r{sleep 3}{sendkey esc}{sleep 2}open usb0:Los rad.docx\\r{sleep 2}{sendkey esc}{sleep 1}quill open\\r{sleep 2}{sendkey tab}{sendkey tab}{sendkey tab}{sleep 1}{sendkey down}{sleep 1}{sendkey ret}{sleep 3}{sendkey esc}{sleep 2}endcli\\r" &
+    longest=70
+    boot "neo.shell"
+    extra=""
+    [ "$status" -eq 33 ] || fail "Quill from a stick: exit status $status, expected 33"
+    expect '^> quill open "usb0:Moj rad.docx"'
+    expect "^Quill: usb0:Moj rad.docx (Markdown"
+    expect "^usb0:Los rad.docx: neither DOCX nor ODT"
+    expect "^Quill: USB0:Moj rad.docx (Markdown"
+    rm -rf "$wd"
+fi
 
 echo "BOOT TEST PASSED"

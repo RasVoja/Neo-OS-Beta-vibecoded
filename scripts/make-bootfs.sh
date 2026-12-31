@@ -19,7 +19,7 @@ for prog in hello-rust crash runner neodos display hello-window terminal arena22
     cp "$root/target/user/$triple/release/$prog" "$stage/bin/"
 done
 if [ "$arch" = x86_64 ]; then
-    for prog in console hello-console keyboard; do
+    for prog in console hello-console keyboard bluetooth; do
         cp "$root/target/user/$triple/release/$prog" "$stage/bin/"
     done
 fi

@@ -1025,19 +1025,6 @@ fn draw_buttons(c: &Canvas, changed: bool) {
     }
 }
 
-/// Open and Save as (F3 and F4): the files of the document's folder to
-/// pick from, or a name to type.
-struct FilePick {
-    names: [[u8; 48]; 16],
-    lens: [usize; 16],
-    n: usize,
-    sel: usize,
-    /// Save as: the name typed so far.
-    saving: bool,
-    field: [u8; 48],
-    field_n: usize,
-}
-
 /// The folder part of `file`: up to and with its last `/` or `:`.
 fn folder_of(file: &str) -> &str {
     match file.rfind(['/', ':']) {
@@ -1046,83 +1033,99 @@ fn folder_of(file: &str) -> &str {
     }
 }
 
-impl FilePick {
-    fn new(saving: bool) -> Self {
-        FilePick { names: [[0; 48]; 16], lens: [0; 16], n: 0, sel: 0, saving, field: [0; 48], field_n: 0 }
-    }
+/// The kinds Quill opens; an old .doc or an .rtf is shown too, so Quill
+/// can say what to do with it.
+pub fn opens(name: &str) -> bool {
+    let end = name.rsplit_once('.').map_or("", |x| x.1);
+    ["md", "txt", "html", "htm", "docx", "odt", "doc", "rtf"].iter().any(|e| end.eq_ignore_ascii_case(e))
+}
 
-    /// The documents Quill writes: .md, .txt and .html, in the folder.
-    fn fill(&mut self, shell: &Shell, folder: &str) {
-        let folder = if folder.is_empty() { "DH0:" } else { folder };
-        let mut found = |name: &str| {
-            let low = |e: &str| name.len() > e.len() && name[name.len() - e.len()..].eq_ignore_ascii_case(e);
-            if self.n < 16
-                && name.len() <= 48
-                && (low(".md") || low(".txt") || low(".html") || low(".docx") || low(".odt"))
-            {
-                self.names[self.n][..name.len()].copy_from_slice(name.as_bytes());
-                self.lens[self.n] = name.len();
-                self.n += 1;
-            }
-        };
-        crate::bridges::each_file(shell, folder, &mut found);
-    }
+/// Open (F3): the file requester, on any disk; it starts in the
+/// document's folder.
+fn ask_open(shell: &Shell, win: &Window, folder: &str) -> Option<neo_rt::lang::Txt> {
+    let ask = crate::pickfile::Ask {
+        title: ("Otvori dokument", "Open a document"),
+        button: ("Otvori", "Open"),
+        kinds: opens,
+        name: None,
+    };
+    crate::pickfile::choose(shell, win, folder, &ask, (mid(), 0))
+}
 
-    fn name(&self, k: usize) -> &str {
-        core::str::from_utf8(&self.names[k][..self.lens[k]]).unwrap_or("?")
+/// Save as (F4): the same requester with a name to type.
+fn ask_save(shell: &Shell, win: &Window, folder: &str, name: &str, rich: bool) -> Option<neo_rt::lang::Txt> {
+    let ask = crate::pickfile::Ask {
+        title: ("Sačuvaj kao", "Save as"),
+        button: ("Sačuvaj", "Save"),
+        kinds: opens,
+        name: Some(name),
+    };
+    let mut t = crate::pickfile::choose(shell, win, folder, &ask, (mid(), 0))?;
+    if !t.as_str()[folder_of(t.as_str()).len()..].contains('.') {
+        t.push(if rich { ".odt" } else { ".md" });
     }
+    Some(t)
+}
 
-    fn draw(&self, c: &Canvas, folder: &str) {
-        let rows = if self.saving { 2 } else { self.n.max(1) as i32 };
-        let (x, y, w, h) = (100 + mid(), 50, 640 - 200, (rows + 2) * LH + 24);
-        c.rect(x + 4, y + 4, w, h, 0xC8C6C0);
-        c.rect(x, y, w, h, 0xFFFFFF);
-        c.frame(x, y, w, h, ACCENT);
-        let mut head = neo_rt::lang::Txt::new();
-        head.push(if self.saving {
-            tr_static("Sačuvaj kao, u ", "Save as, in ")
-        } else {
-            tr_static("Otvori iz ", "Open from ")
-        });
-        head.push(if folder.is_empty() { "DH0:" } else { folder });
-        c.text(x + 12, y + 8, head.as_str(), 1, ACCENT);
-        if self.saving {
-            let typed = core::str::from_utf8(&self.field[..self.field_n]).unwrap_or("");
-            c.rect(x + 12, y + 8 + LH + 4, w - 24, LH + 4, 0xF4F2EC);
-            let end = c.text(x + 16, y + 8 + LH + 6, typed, 1, INK);
-            c.rect(end, y + 8 + LH + 6, 2, LH, ACCENT);
-        } else if self.n == 0 {
+/// A document that cannot be opened says so in the window (it closed
+/// without a word before, S-188), with a way to another one.
+fn cannot(shell: &Shell, win: &Window, file: &str) -> Option<neo_rt::lang::Txt> {
+    let why = crate::office::why_not();
+    let end = file.rsplit_once('.').map_or("", |x| x.1);
+    let old = end.eq_ignore_ascii_case("doc") || end.eq_ignore_ascii_case("rtf");
+    let (first, second) = if old {
+        (
+            tr(
+                "Ovo je stari oblik (.doc ili .rtf), Pero ga još ne čita.",
+                "This is an old format (.doc or .rtf); Quill cannot read it yet.",
+            ),
+            tr(
+                "U Word-u ili LibreOffice-u: Sačuvaj kao .docx, pa ga otvori ovde.",
+                "In Word or LibreOffice: Save as .docx, then open it here.",
+            ),
+        )
+    } else {
+        (why, tr("Fajl nije menjan.", "The file was not changed."))
+    };
+    let mut wait = true;
+    loop {
+        if core::mem::take(&mut wait) {
+            let c = &win.canvas;
+            c.rect(0, 0, w(), h(), 0xF4F2EC);
+            let (x, y) = (24 + mid(), 90);
+            c.rect(x, y, 592, 190, 0xFFFFFF);
+            c.frame(x, y, 592, 190, ACCENT);
             c.text(
-                x + 12,
-                y + 8 + LH + 4,
-                tr("Ovde nema dokumenata (.md, .txt, .html).", "No documents here (.md, .txt, .html).").as_str(),
+                x + 16,
+                y + 16,
+                tr("Pero ne može da otvori ovaj dokument", "Quill cannot open this document").as_str(),
                 1,
-                MUTED,
+                ACCENT,
             );
-        } else {
-            for k in 0..self.n {
-                let ry = y + 8 + LH + 4 + k as i32 * LH;
-                if k == self.sel {
-                    c.rect(x + 8, ry, w - 16, LH, SELECT);
+            let short = |s: &str| s.char_indices().nth(69).map_or(s.len(), |x| x.0);
+            c.text(x + 16, y + 48, &file[..short(file)], 1, INK);
+            c.text(x + 16, y + 80, &first.as_str()[..short(first.as_str())], 1, INK);
+            c.text(x + 16, y + 104, &second.as_str()[..short(second.as_str())], 1, INK);
+            let t = tr("Enter ili klik: izaberi drugi · Esc: zatvori", "Enter or a click: choose another · Esc: close");
+            c.text(x + 16, y + 152, t.as_str(), 1, MUTED);
+            let _ = win.drawn_at(w(), h());
+        }
+        while let Ok(Some(e)) = win.poll() {
+            match e {
+                Event::Quit | Event::Key(0x1B) => return None,
+                Event::Key(b'\r' | b'\n') | Event::Click { .. } => match ask_open(shell, win, folder_of(file)) {
+                    Some(t) => return Some(t),
+                    None => wait = true,
+                },
+                Event::Resize(a, b) => {
+                    resized(a, b);
+                    wait = true;
                 }
-                c.text(x + 12, ry, self.name(k), 1, INK);
+                Event::Look => wait = true,
+                _ => {}
             }
         }
-        let hint = if self.saving {
-            tr("Enter sačuvaj (bez tačke dobija .md) · Esc odustani", "Enter save (no dot gets .md) · Esc cancel")
-        } else {
-            tr(
-                "Klik ili Enter otvara · strelice biraju · Esc odustani",
-                "Click or Enter opens · arrows choose · Esc cancel",
-            )
-        };
-        c.text(x + 12, y + h - LH - 6, hint.as_str(), 1, MUTED);
-    }
-
-    /// The row clicked at `y`, if it is one of the files.
-    fn row_at(&self, y: i32) -> Option<usize> {
-        let k = (y - (50 + 8 + LH + 4)).div_euclid(LH);
-        (!self.saving && k >= 0 && (k as usize) < self.n).then_some(k as usize)
+        neo_rt::sleep(3);
     }
 }
 
@@ -1229,6 +1232,17 @@ pub fn open(shell: &mut Shell, file: &str, show: Option<Show>) {
     // Open and Save as (round 56) go on in the same window with another file.
     let mut now = neo_rt::lang::Txt::new();
     now.push(file);
+    if file.is_empty() {
+        // QUILL OPEN alone, the menu's Open: which one?
+        match ask_open(shell, &win, "DH0:Documents/") {
+            Some(t) => now = t,
+            None => {
+                crate::quillfont::closed();
+                let _ = win.close();
+                return;
+            }
+        }
+    }
     loop {
         let this = now;
         match open_in(shell, &win, this.as_str(), show, fonts) {
@@ -1280,12 +1294,16 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(TEXT) };
     // Step 766: a Word or LibreOffice document opens as Markdown.
     let office = crate::office::kind(file);
+    let end = file.rsplit_once('.').map_or("", |x| x.1);
+    if ["doc", "rtf"].iter().any(|e| end.eq_ignore_ascii_case(e)) && shell.open(file).map(neo_rt::close).is_some() {
+        return cannot(shell, win, file);
+    }
     let n = if office.is_some() {
         match crate::office::read_md(shell, file, &mut buf[..]) {
             Some(n) => n,
             // A new name, or a file Quill cannot read: start empty, but never
             // write over a file that is there and could not be read.
-            None if shell.open(file).is_some() => return None,
+            None if shell.open(file).map(neo_rt::close).is_some() => return cannot(shell, win, file),
             None => 0,
         }
     } else {
@@ -1382,8 +1400,6 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     // Step 1412: the right-click menu, shared with the other windows.
     let mut ctx = crate::ctxrun::Ctx::new();
     let mut note: &str = "";
-    // Round 56: Open (F3) and Save as (F4), with the mouse or the keys.
-    let mut pick: Option<FilePick> = None;
     let mut next: Option<neo_rt::lang::Txt> = None;
     // Steps 1602 to 1611: the lists and forms of the page view, what the
     // mouse pulls, the click before (for a double one), what Counting says.
@@ -1414,87 +1430,6 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
         }
         while let Some(e) = ctx.next(win) {
             if matches!(e, Event::Look) {
-                redraw = true;
-                continue;
-            }
-            if let Some(p) = pick.as_mut() {
-                // The file box takes every key and click while it is open.
-                let mut chosen: Option<neo_rt::lang::Txt> = None;
-                match e {
-                    Event::Quit => break 'run,
-                    Event::Key(0x1B) if esc == 0 => esc = 1,
-                    Event::Key(b'[') if esc == 1 => esc = 2,
-                    Event::Key(k @ (b'A' | b'B')) if esc == 2 => {
-                        if p.n > 0 {
-                            p.sel = if k == b'A' { (p.sel + p.n - 1) % p.n } else { (p.sel + 1) % p.n };
-                        }
-                        esc = 0;
-                    }
-                    Event::Key(b'\r' | b'\n') => {
-                        esc = 0;
-                        let mut t = neo_rt::lang::Txt::new();
-                        t.push(if folder.is_empty() { "DH0:" } else { folder });
-                        if p.saving {
-                            let typed = core::str::from_utf8(&p.field[..p.field_n]).unwrap_or("").trim();
-                            if !typed.is_empty() {
-                                t.push(typed);
-                                if !typed.contains('.') {
-                                    let rich = crate::quillcmd::formatted(doc.text());
-                                    t.push(if rich { ".odt" } else { ".md" });
-                                }
-                                chosen = Some(t);
-                            }
-                        } else if p.n > 0 {
-                            t.push(p.name(p.sel));
-                            chosen = Some(t);
-                        }
-                    }
-                    Event::Key(8 | 0x7F) if p.saving => {
-                        while p.field_n > 0 {
-                            p.field_n -= 1;
-                            // A whole UTF-8 letter goes.
-                            if p.field[p.field_n] & 0xC0 != 0x80 {
-                                break;
-                            }
-                        }
-                    }
-                    Event::Key(b) if p.saving && esc == 0 && b >= 0x20 && b != b'/' && b != b':' => {
-                        if p.field_n < p.field.len() {
-                            p.field[p.field_n] = b;
-                            p.field_n += 1;
-                        }
-                    }
-                    Event::Click { y, .. } => {
-                        if let Some(k) = p.row_at(y) {
-                            let mut t = neo_rt::lang::Txt::new();
-                            t.push(if folder.is_empty() { "DH0:" } else { folder });
-                            t.push(p.name(k));
-                            chosen = Some(t);
-                        }
-                    }
-                    _ => esc = 0,
-                }
-                if let Some(t) = chosen {
-                    let saving = p.saving;
-                    pick = None;
-                    if saving {
-                        // Save as: the text goes to the new name, the old file stays as it was.
-                        if write_doc(shell, t.as_str(), &doc.b[..doc.n]) {
-                            crate::session::kept_done(shell, file);
-                            doc.changed = false;
-                            println!("{} {}", tr("Sačuvano kao:", "Saved as:"), t.as_str());
-                            next = Some(t);
-                            break 'run;
-                        }
-                        note = tr_static(
-                            "Nije sačuvano (to mesto se ne može pisati).",
-                            "Not saved (that place cannot be written).",
-                        );
-                    } else if t.as_str() != file {
-                        next = Some(t);
-                        break 'run;
-                    }
-                }
                 redraw = true;
                 continue;
             }
@@ -1617,9 +1552,9 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                                 save(shell, file, &mut doc);
                             }
                             let mut cmd = neo_rt::lang::Txt::new();
-                            cmd.push("export ");
+                            cmd.push("export \"");
                             cmd.push(odt.as_ref().map_or(file, |t| t.as_str()));
-                            cmd.push(" ");
+                            cmd.push("\" ");
                             cmd.push(k);
                             crate::quill::command(shell, cmd.as_str());
                             if odt.is_some() {
@@ -1814,20 +1749,37 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                         (3, b'P') => help = !help,
                         (3, b'Q') => manual = Some(0),
                         (3, b'R') | (3, b'S') => {
-                            // F3 Open, F4 Save as (round 56).
-                            let mut p = FilePick::new(b == b'S');
+                            // F3 Open, F4 Save as (rounds 56 and 107).
+                            redraw = true;
                             if b == b'R' {
-                                p.fill(shell, folder);
+                                match ask_open(shell, win, folder) {
+                                    Some(t) if t.as_str() != file => {
+                                        next = Some(t);
+                                        break 'run;
+                                    }
+                                    _ => {}
+                                }
                             } else {
                                 let base = name.rsplit_once('.').map_or(name, |x| x.0);
                                 let mut t = neo_rt::lang::Txt::new();
                                 t.push(base);
                                 t.push(tr_static("-kopija", "-copy"));
-                                let n = t.as_str().len().min(48);
-                                p.field[..n].copy_from_slice(&t.as_str().as_bytes()[..n]);
-                                p.field_n = n;
+                                let rich = crate::quillcmd::formatted(doc.text());
+                                if let Some(t) = ask_save(shell, win, folder, t.as_str(), rich) {
+                                    // The text goes to the new name, the old file stays as it was.
+                                    if write_doc(shell, t.as_str(), &doc.b[..doc.n]) {
+                                        crate::session::kept_done(shell, file);
+                                        doc.changed = false;
+                                        println!("{} {}", tr("Sačuvano kao:", "Saved as:"), t.as_str());
+                                        next = Some(t);
+                                        break 'run;
+                                    }
+                                    note = tr_static(
+                                        "Nije sačuvano (to mesto se ne može pisati).",
+                                        "Not saved (that place cannot be written).",
+                                    );
+                                }
                             }
-                            pick = Some(p);
                             help = false;
                         }
                         (3, b'T') if styled => {
@@ -2349,11 +2301,6 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
         if ctx.settle() {
             redraw = true;
         }
-        if esc == 1 && pick.is_some() {
-            pick = None;
-            esc = 0;
-            redraw = true;
-        }
         if esc == 1 && panel.is_some() {
             panel = None;
             esc = 0;
@@ -2428,9 +2375,6 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             }
             if picking {
                 draw_symbols(&win.canvas);
-            }
-            if let Some(p) = pick.as_ref() {
-                p.draw(&win.canvas, folder);
             }
             if let Some(p) = panel.as_ref() {
                 p.draw(&win.canvas, &Set::new(doc.text(), kind, shell, folder));

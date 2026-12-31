@@ -200,10 +200,7 @@ pub fn cards() {
         println!("  {}", tr("Nijedna zvučna karta nije nađena.", "No sound card was found."));
     }
     if f.usb.contains("Bluetooth adapter") {
-        println!(
-            "  {}",
-            tr("Bluetooth zvuk: koraci 627 i 628 (još ne).", "Bluetooth sound: steps 627 and 628 (not yet).")
-        );
+        println!("  {}", tr("Bluetooth slušalice: korak 628 (još ne).", "Bluetooth headphones: step 628 (not yet)."));
     }
     if f.pci.lines().filter_map(pci_fields).any(|(_, _, c)| c.starts_with("0c00")) {
         println!(
@@ -505,6 +502,25 @@ fn sound_out_hw<'b>(word: &str, buf: &'b mut [u8; 1024]) -> &'b str {
     core::str::from_utf8(&buf[..n]).unwrap_or("")
 }
 
+/// Whether the sound goes to Bluetooth headphones now (step 628).
+pub fn on_headphones() -> bool {
+    let mut buf = [0u8; 1024];
+    sound_out_hw("", &mut buf).lines().any(|l| l == "chosen bluetooth")
+}
+
+/// The Bluetooth window's switch: from the headphones to the card, or to
+/// them (step 628).
+pub fn other_way() -> crate::Txt {
+    let mut buf = [0u8; 1024];
+    let to = if on_headphones() { "auto" } else { "bluetooth" };
+    let text = sound_out_hw(to, &mut buf);
+    if text.lines().any(|l| l == "chosen bluetooth") {
+        tr("Zvuk ide na Bluetooth slušalice.", "The sound goes to the Bluetooth headphones.")
+    } else {
+        tr("Zvuk ide na karticu računara.", "The sound goes to the PC's own card.")
+    }
+}
+
 /// The word for each of the switch's places, the owner's three (step 1389).
 fn out_word(arg: &str) -> Option<&'static str> {
     let a = arg.trim();
@@ -515,6 +531,8 @@ fn out_word(arg: &str) -> Option<&'static str> {
         Some("line")
     } else if any(&["front", "headphones", "phones", "slusalice", "slušalice", "napred", "prednji"]) {
         Some("front")
+    } else if any(&["bluetooth", "bt", "wireless", "bezicne", "bežične"]) {
+        Some("bluetooth")
     } else if any(&["auto", "samo", "sam"]) {
         Some("auto")
     } else {
@@ -528,7 +546,10 @@ pub fn apply_env(name: &str, text: &str) {
     if name.eq_ignore_ascii_case("soundout") {
         if let Some(w) = out_word(text) {
             let mut buf = [0u8; 1024];
-            let _ = sound_out_hw(w, &mut buf);
+            // As kept: headphones that are here already keep the sound.
+            let mut t = [b'='; 16];
+            t[1..=w.len()].copy_from_slice(w.as_bytes());
+            let _ = sound_out_hw(core::str::from_utf8(&t[..=w.len()]).unwrap_or(""), &mut buf);
         }
     }
 }
@@ -545,8 +566,8 @@ pub fn output(arg: &str) {
     let word = if a.is_empty() { Some("") } else { out_word(a) };
     let Some(word) = word else {
         println!(
-            "SOUND OUT HDMI|LINE|FRONT|AUTO   ({})",
-            tr("ZVUK IZLAZ HDMI|ZVUČNICI|SLUŠALICE|SAMO", "ZVUK IZLAZ in Serbian")
+            "SOUND OUT HDMI|LINE|FRONT|BLUETOOTH|AUTO   ({})",
+            tr("ZVUK IZLAZ HDMI|ZVUČNICI|SLUŠALICE|BLUETOOTH|SAMO", "ZVUK IZLAZ in Serbian")
         );
         return;
     };
@@ -564,17 +585,49 @@ pub fn output(arg: &str) {
         );
         return;
     }
-    if !word.is_empty() {
+    // Step 628: headphones take the sound when they come and give it back
+    // when they go, so they are never the kept choice.
+    if text.starts_with("error no bluetooth") {
+        println!(
+            "{}",
+            tr(
+                "Nijedne Bluetooth slušalice nisu povezane; BLUETOOTH ih traži i povezuje, i zvuk onda sam pređe na njih.",
+                "No Bluetooth headphones are connected; BLUETOOTH looks for them and connects them, and then the sound moves to them by itself."
+            )
+        );
+        return;
+    }
+    if !word.is_empty() && word != "bluetooth" {
         crate::looks::keep("soundout", word);
     }
     let name = |w: &str| match w {
         "hdmi" => tr("HDMI (monitor)", "HDMI (the monitor)"),
         "line" => tr("Zvučnici (line out, pozadi)", "Speakers (line out, at the back)"),
         "front" => tr("Slušalice (prednji jack)", "Headphones (the front jack)"),
+        "bluetooth" => tr("Bluetooth slušalice", "Bluetooth headphones"),
         _ => tr("Sam bira (automatski)", "Chooses by itself (automatic)"),
     };
     let chosen = text.lines().find_map(|l| l.strip_prefix("chosen ")).unwrap_or("auto");
     println!("{} {}", tr("Izlaz zvuka:", "Sound output:"), name(chosen).as_str());
+    if chosen == "bluetooth" {
+        println!(
+            "{}",
+            tr(
+                "Kad se slušalice ugase, zvuk se sam vraća na kartu; ZVUK IZLAZ SAMO ga vraća odmah.",
+                "When the headphones are switched off the sound goes back to the card by itself; SOUND OUT AUTO does it now."
+            )
+        );
+        return;
+    }
+    if text.lines().any(|l| l == "bluetooth ready") {
+        println!(
+            "{}",
+            tr(
+                "Bluetooth slušalice su povezane: ZVUK IZLAZ BLUETOOTH.",
+                "Bluetooth headphones are connected: SOUND OUT BLUETOOTH."
+            )
+        );
+    }
     let mut any = false;
     for l in text.lines().filter_map(|l| l.strip_prefix("setting ")) {
         any = true;

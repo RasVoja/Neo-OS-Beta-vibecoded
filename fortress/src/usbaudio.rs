@@ -408,6 +408,160 @@ unsafe impl Send for Player {}
 
 static PLAYER: SpinLock<Option<Player>> = SpinLock::new(None);
 
+/// Step 628: Bluetooth headphones play. They take the card's place in
+/// `PLAYER` as a card without a controller (`EAR`), so every sound finds
+/// them the way it finds the card; the card waits here meanwhile.
+static PARKED: SpinLock<Option<Player>> = SpinLock::new(None);
+const EAR: usize = usize::MAX;
+/// The rate of the headphones that are connected; 0: none.
+static EAR_RATE: AtomicU32 = AtomicU32::new(0);
+/// They play. Changes only while `PLAYER` and `PARKED` are both locked.
+static EAR_ON: AtomicBool = AtomicBool::new(false);
+/// What is in the air and in the headphones, for the picture of a film:
+/// 40 ms are sent ahead, headphones with SBC keep about 150 (a guess that
+/// fits most of them; not measured on a real pair).
+const EAR_MS: u32 = 190;
+
+/// The USB card's player, wherever it is now.
+fn real<T>(f: impl FnOnce(&mut Option<Player>) -> T) -> T {
+    loop {
+        let on = EAR_ON.load(Ordering::Acquire);
+        let mut g = if on { PARKED.lock() } else { PLAYER.lock() };
+        if on == EAR_ON.load(Ordering::Acquire) {
+            return f(&mut g);
+        }
+    }
+}
+
+/// Whether sound goes to Bluetooth headphones.
+pub fn on_headphones() -> bool {
+    EAR_ON.load(Ordering::Acquire)
+}
+
+/// Step 628: headphones came (their rate) or went (0). Sound moves to
+/// them by itself, and back to where it was.
+pub fn headphones(rate: u32) {
+    EAR_RATE.store(rate, Ordering::Release);
+    to_headphones(rate != 0);
+}
+
+fn to_headphones(on: bool) {
+    let rate = EAR_RATE.load(Ordering::Acquire);
+    let on = on && rate != 0;
+    let mut p = PLAYER.lock();
+    let mut parked = PARKED.lock();
+    if on == EAR_ON.load(Ordering::Acquire) {
+        return;
+    }
+    if on {
+        *parked = p.take();
+        if let Some(c) = parked.as_mut() {
+            c.queue.clear();
+        }
+        *p = Some(Player {
+            ctl: EAR,
+            slot: 0,
+            dci: 0,
+            ring: ProducerRing::none(),
+            pages: Vec::new(),
+            alt: Alt { channels: 2, bits: 16, subslot: 2, pcm: true, ..Alt::default() },
+            rate,
+            interval_us: 0,
+            acc: 0,
+            queue: VecDeque::new(),
+            pushed: 0,
+            done: 0,
+            marks: VecDeque::new(),
+            path: String::from("Bluetooth"),
+            vendor: 0,
+            played_ms: 0,
+        });
+    } else {
+        *p = parked.take();
+    }
+    EAR_ON.store(on, Ordering::Release);
+    drop(parked);
+    drop(p);
+    crate::kprintln!("Sound: plays on {}.", if on { "the Bluetooth headphones" } else { "the sound card again" });
+}
+
+/// Whether something waits to be heard in the headphones.
+pub fn ear_waits() -> bool {
+    // One lock at a time: `feed` takes them the other way round.
+    let bed = crate::hda::BED.lock().is_some();
+    let music = crate::music::on(true) && crate::music::MUSIC.lock().as_ref().is_some_and(|m| m.waits());
+    let queue = PLAYER.lock().as_ref().is_some_and(|p| !p.queue.is_empty());
+    on_headphones() && (bed || music || queue)
+}
+
+/// The next frames for the headphones, 16 bits, left and right; the bytes
+/// written, 0 when nothing plays.
+pub fn ear_pull(out: &mut [u8]) -> usize {
+    if !ear_waits() {
+        return 0;
+    }
+    let mut g = PLAYER.lock();
+    let mut bed = crate::hda::BED.lock();
+    let here = crate::music::on(true);
+    let mut music = crate::music::MUSIC.lock();
+    let mut music = music.as_mut().filter(|_| here);
+    let exact = music.as_ref().is_some_and(|m| m.exact && m.waits());
+    let Some(p) = g.as_mut().filter(|p| p.ctl == EAR) else { return 0 };
+    let n = out.len() / 4;
+    for f in out.chunks_exact_mut(4) {
+        for (o, v) in f.chunks_exact_mut(2).zip(next_frame(p, &mut bed, &mut music, exact)) {
+            o.copy_from_slice(&neo_sound::stream::to16(v).to_le_bytes());
+        }
+    }
+    p.played_ms += n as u64 * 1_000_000 / p.rate.max(1) as u64;
+    if music.is_some() {
+        crate::music::card(p.rate, 16, EAR_MS);
+    }
+    4 * n
+}
+
+/// One frame of everything that plays, for the card or the headphones.
+fn next_frame(
+    p: &mut Player,
+    bed: &mut Option<crate::hda::BedAt>,
+    music: &mut Option<&mut crate::music::Music>,
+    exact: bool,
+) -> [i32; 2] {
+    let (l, r) = p.queue.pop_front().unwrap_or((0, 0));
+    let mut both = [(l as i32) << 16, (r as i32) << 16];
+    if let Some(b) = bed.as_mut().filter(|_| !exact) {
+        let v = (b.frame(p.rate) as i32) << 16;
+        both = both.map(|s| s.saturating_add(v));
+    }
+    // Step 1530: the music under the desk's sounds; exact: alone.
+    if let Some([l, r]) = music.as_mut().and_then(|m| m.frame(p.rate)) {
+        both = if exact { [l, r] } else { [both[0].saturating_add(l), both[1].saturating_add(r)] };
+    }
+    both
+}
+
+/// Something was queued for the card `ctl`: it goes out at once.
+fn go(ctl: usize) {
+    if ctl == EAR {
+        if crate::usbblue::silent() {
+            // The program that feeds them has stopped.
+            headphones(0);
+        }
+        crate::irq::fire(crate::irq::BLUETOOTH);
+    } else {
+        crate::xhci::with_id(ctl, feed);
+    }
+}
+
+/// What plays now, for the messages.
+pub fn way() -> &'static str {
+    if on_headphones() {
+        "Bluetooth headphones"
+    } else {
+        "USB sound"
+    }
+}
+
 /// USB microphones that play nothing (a webcam's), step 889.
 static MICS: SpinLock<Vec<Kept>> = SpinLock::new(Vec::new());
 
@@ -467,15 +621,28 @@ pub fn keep(
 /// front jack, its digital out): sound then goes to USB even when the
 /// graphics card's HDMI could play it (step 1389).
 pub fn wants_usb() -> bool {
-    matches!(PREF.load(Ordering::Relaxed), OUT_LINE | OUT_FRONT | OUT_DIGITAL)
+    on_headphones() || matches!(PREF.load(Ordering::Relaxed), OUT_LINE | OUT_FRONT | OUT_DIGITAL)
 }
 
 /// The output chosen (step 1389): `auto`, `line`, `front`, `hdmi`; the
 /// card moves to the setting that reaches it, if it has one. Returns
 /// what happened, as text, for SOUND OUT.
 pub fn set_output(word: &str) -> String {
+    // `=line`: the choice kept from last time; it does not take the sound
+    // from headphones that came before it was read.
+    let (word, kept) = word.trim().strip_prefix('=').map_or((word, false), |w| (w, true));
     let w = word.trim();
+    // Step 628: headphones, or away from them.
+    if w == "bluetooth" {
+        if EAR_RATE.load(Ordering::Acquire) == 0 {
+            return String::from("error no bluetooth headphones are connected\n");
+        }
+        to_headphones(true);
+    } else if !w.is_empty() && !kept {
+        to_headphones(false);
+    }
     let pref = match w {
+        "bluetooth" => PREF.load(Ordering::Relaxed),
         "line" => OUT_LINE,
         "front" => OUT_FRONT,
         "digital" => OUT_DIGITAL,
@@ -484,7 +651,7 @@ pub fn set_output(word: &str) -> String {
         }
         "hdmi" => PREF_HDMI,
         "auto" | "" => 0,
-        _ => return String::from("error words: auto, line, front, hdmi\n"),
+        _ => return String::from("error words: auto, line, front, hdmi, bluetooth\n"),
     };
     if !w.is_empty() {
         PREF.store(pref, Ordering::Relaxed);
@@ -498,7 +665,10 @@ pub fn set_output(word: &str) -> String {
         out += "hdmi ready\n";
     }
     let kept = KEPT.lock();
-    let now = PLAYER.lock().as_ref().map(|p| (p.alt.iface, p.alt.alt));
+    if EAR_RATE.load(Ordering::Acquire) != 0 {
+        out += "bluetooth ready\n";
+    }
+    let now = real(|g| g.as_ref().map(|p| (p.alt.iface, p.alt.alt)));
     match kept.as_ref() {
         Some(k) => {
             for a in k.found.alts.iter().filter(|a| a.ep != 0 && a.pcm) {
@@ -528,6 +698,7 @@ pub fn set_output(word: &str) -> String {
     out += &alloc::format!(
         "chosen {}\n",
         match pref {
+            _ if on_headphones() => "bluetooth",
             OUT_LINE => "line",
             OUT_FRONT => "front",
             OUT_DIGITAL => "digital",
@@ -557,7 +728,7 @@ pub fn switch_if_asked(c: &mut Controller) {
             return;
         }
     }
-    let old = PLAYER.lock().take();
+    let old = real(|g| g.take());
     if let Some(p) = old {
         // Stop Endpoint, so the controller lets go of the sample pages.
         let _ = c.command(Trb { param: 0, status: 0, control: TRB_STOP_ENDPOINT << 10 | p.dci << 16 | p.slot << 24 });
@@ -798,7 +969,7 @@ pub fn start(
         vendor,
         played_ms: 0,
     };
-    if let Some(old) = PLAYER.lock().replace(p) {
+    if let Some(old) = real(|g| g.replace(p)) {
         free(old);
     }
     *NOTE.lock() = Some(said.clone());
@@ -831,11 +1002,12 @@ pub fn forget(ctl: usize, slots: &[u32]) {
         }
     }
     drop(r);
-    let mut p = PLAYER.lock();
-    if p.as_ref().is_some_and(|p| p.ctl == ctl && slots.contains(&p.slot)) {
-        if let Some(old) = p.take() {
-            free(old);
-        }
+    let old = real(|g| match g {
+        Some(p) if p.ctl == ctl && slots.contains(&p.slot) => g.take(),
+        _ => None,
+    });
+    if let Some(old) = old {
+        free(old);
     }
 }
 
@@ -844,19 +1016,20 @@ pub fn event(ctl: usize, slot: u32, dci: u32, ev: &Trb) -> bool {
     if recorded(ctl, slot, dci, ev) {
         return true;
     }
-    let mut g = PLAYER.lock();
-    let Some(p) = g.as_mut().filter(|p| p.ctl == ctl && p.slot == slot && p.dci == dci) else { return false };
-    while let Some(&(at, count)) = p.marks.front() {
-        if count > p.pushed {
-            break;
+    real(|g| {
+        let Some(p) = g.as_mut().filter(|p| p.ctl == ctl && p.slot == slot && p.dci == dci) else { return false };
+        while let Some(&(at, count)) = p.marks.front() {
+            if count > p.pushed {
+                break;
+            }
+            p.marks.pop_front();
+            if at == ev.param {
+                p.done = count;
+                break;
+            }
         }
-        p.marks.pop_front();
-        if at == ev.param {
-            p.done = count;
-            break;
-        }
-    }
-    true
+        true
+    })
 }
 
 /// Queues TRBs while there are samples and room (the USB thread calls it
@@ -897,16 +1070,7 @@ pub fn feed(c: &mut Controller) {
         let at = p.pages[(k * SLOT / PAGE_SIZE) as usize] + k * SLOT % PAGE_SIZE;
         let out = unsafe { core::slice::from_raw_parts_mut(at as *mut u8, SLOT as usize) };
         for f in 0..frames {
-            let (l, r) = p.queue.pop_front().unwrap_or((0, 0));
-            let mut both = [(l as i32) << 16, (r as i32) << 16];
-            if let Some(b) = bed.as_mut().filter(|_| !exact) {
-                let v = (b.frame(p.rate) as i32) << 16;
-                both = both.map(|s| s.saturating_add(v));
-            }
-            // Step 1530: the music under the desk's sounds; exact: alone.
-            if let Some([l, r]) = music.as_mut().and_then(|m| m.frame(p.rate)) {
-                both = if exact { [l, r] } else { [both[0].saturating_add(l), both[1].saturating_add(r)] };
-            }
+            let both = next_frame(p, &mut bed, &mut music, exact);
             for ch in 0..p.alt.channels as usize {
                 let v = both[ch % 2];
                 let o = f * frame_bytes + ch * p.alt.subslot as usize;
@@ -942,6 +1106,9 @@ pub fn feed(c: &mut Controller) {
 /// the card to it, if it plays that and does not already (not while
 /// something records: the two may share one clock).
 pub fn want(rate: u32, bits: u32) {
+    if on_headphones() {
+        return;
+    }
     WANT_BITS.store(bits, Ordering::Relaxed);
     if WANT_RATE.swap(rate, Ordering::Relaxed) == rate {
         return;
@@ -955,7 +1122,7 @@ static ASKS: AtomicBool = AtomicBool::new(false);
 /// Whether the card should move for the music: it plays the rate (or has
 /// a setting with more bits) and does not play so already.
 fn should_move(k: &Kept) -> bool {
-    let Some((playing, alt)) = PLAYER.lock().as_ref().map(|p| (p.rate, p.alt)) else { return false };
+    let Some((playing, alt)) = real(|g| g.as_ref().map(|p| (p.rate, p.alt))) else { return false };
     let bit = rate_bit(WANT_RATE.load(Ordering::Relaxed)) & !REFUSED.load(Ordering::Relaxed);
     k.found.best().is_some_and(|b| {
         let own = b.rates & bit != 0;
@@ -991,7 +1158,7 @@ pub fn play(clip: &[i16], rate: u32, side: u8) -> String {
             });
         }
     }
-    crate::xhci::with_id(ctl, feed);
+    go(ctl);
     // Wait while more than half a second is queued (as long as the clip at most).
     let limit = clip.len() as u64 * 100 / rate.max(1) as u64 + 50;
     for _ in 0..limit {
@@ -1001,6 +1168,10 @@ pub fn play(clip: &[i16], rate: u32, side: u8) -> String {
         }
         crate::sched::sleep(1);
     }
+    let ms = clip.len() as u64 * 1000 / rate.max(1) as u64;
+    if ctl == EAR {
+        return alloc::format!("Played a clip on Bluetooth headphones: {} samples, {} ms.\n", clip.len(), ms);
+    }
     let card = PLAYER.lock().as_ref().map(|p| (p.path.clone(), p.vendor)).unwrap_or_default();
     alloc::format!(
         "Played a clip on USB sound (port {}, {:04x}:{:04x}): {} samples, {} ms.\n",
@@ -1008,7 +1179,7 @@ pub fn play(clip: &[i16], rate: u32, side: u8) -> String {
         card.1 >> 16,
         card.1 & 0xFFFF,
         clip.len(),
-        clip.len() as u64 * 1000 / rate.max(1) as u64
+        ms
     )
 }
 
@@ -1036,9 +1207,10 @@ pub fn play_stereo(frames: &[i16], rate: u32) -> String {
             p.queue.push_back((l as i16, r as i16));
         }
     }
-    crate::xhci::with_id(ctl, feed);
+    go(ctl);
     alloc::format!(
-        "Playing a stereo mix on USB sound: {} frames, {} ms.\n",
+        "Playing a stereo mix on {}: {} frames, {} ms.\n",
+        way(),
         n_in,
         n_in as u64 * 1000 / rate.max(1) as u64
     )
@@ -1071,19 +1243,28 @@ pub fn mix(clip: &[i16], rate: u32) -> String {
             }
         }
     }
-    crate::xhci::with_id(ctl, feed);
-    alloc::format!("Played a moment on USB sound: {} samples, {} frames over the music.\n", clip.len(), over)
+    go(ctl);
+    alloc::format!("Played a moment on {}: {} samples, {} frames over the music.\n", way(), clip.len(), over)
 }
 
 /// Starts the stream for the quiet bed (step 1471), when a card is there.
 pub fn wake() -> bool {
     let Some(ctl) = PLAYER.lock().as_ref().map(|p| p.ctl) else { return false };
-    crate::xhci::with_id(ctl, feed);
+    go(ctl);
     true
 }
 
 /// SOUND's lines about the USB card.
 pub fn listing() -> String {
+    if on_headphones() {
+        let g = PLAYER.lock();
+        let (rate, ms) = g.as_ref().map_or((0, 0), |p| (p.rate, p.played_ms / 1000));
+        return alloc::format!(
+            "Sound: Bluetooth headphones, SBC, 2 channels, {} Hz; {} ms played so far (step 628).\n",
+            rate,
+            ms
+        );
+    }
     // KEPT before PLAYER, as SOUND OUT takes them.
     let alt = PLAYER.lock().as_ref().map(|p| p.alt);
     let outs = alt.and_then(|a| KEPT.lock().as_ref().map(|k| k.found.outputs(&a))).unwrap_or(0);

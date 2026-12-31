@@ -382,13 +382,22 @@ const MAX_PUT: u64 = 16 * 1024 * 1024;
 /// The disk has no room for it, or the file is too large.
 pub const ERR_FULL: u64 = ERR_BASE + 5;
 
+/// The disk or stick itself failed: no answer, an error of its own, a
+/// damaged file system.
+pub const ERR_DISK: u64 = ERR_BASE + 6;
+
 fn disk_error(e: &str) -> u64 {
     match e {
         "no such file" => ERR_NOT_FOUND,
         "bin/ is kept as it is" | "the disk is read-only" => ERR_DENIED,
         "the disk is full" | "file too large" | "the root directory is full" | "the directory is full" => ERR_FULL,
         "the stick is write-protected" => ERR_DENIED,
-        _ => ERR_BAD_POINTER,
+        // "bad file name", "this name cannot be used on a FAT disk", ...
+        e if e.contains("name") => ERR_BAD_POINTER,
+        e => {
+            crate::kprintln!("Disk: a file was not written: {}", e);
+            ERR_DISK
+        }
     }
 }
 
@@ -712,6 +721,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         // and the temperature (33) are the Caretaker's (steps 207 to 209).
         // The clipboard (step 771): the terminal copies and pastes.
         Some(Kind::Typing) if which == 44 => {}
+        // The Bluetooth program (step 627) has this call and no other.
+        Some(Kind::Radio) if which == 62 => {}
         // A program's own sound (step 797, a game's stereo mix): any
         // program may play, as any program may open a window.
         Some(_) if which == 49 || which == 53 => {}
@@ -728,7 +739,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
                 return Err(ERR_DENIED);
             }
         }
-        Some(Kind::KeyFocus) if matches!(which, 3 | 4 | 5 | 7 | 29 | 33 | 58 | 59) => {
+        Some(Kind::KeyFocus) if matches!(which, 3 | 4 | 5 | 7 | 29 | 33 | 58 | 59 | 62) => {
             if which == 29 {
                 crate::kprintln!("Grim Reaper window: the desk shows the report.");
             }
@@ -775,6 +786,14 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         let b = unsafe { core::slice::from_raw_parts_mut(buf as *mut u8, len as usize) };
         return Ok(crate::usbvideo::call(b) as u64);
     }
+    // Bluetooth (step 627): packets for its program, words for the others.
+    #[cfg(target_arch = "x86_64")]
+    if which == 62 {
+        let radio = sched::with_current_process(|p| p.kind(handle)).flatten() == Some(Kind::Radio);
+        // Checked above: mapped, writable and the program's own.
+        let b = unsafe { core::slice::from_raw_parts_mut(buf as *mut u8, len as usize) };
+        return Ok(crate::usbblue::call(b, radio) as u64);
+    }
     // Sound coming in (step 889): text, or the samples themselves.
     #[cfg(target_arch = "x86_64")]
     if which == 56 {
@@ -794,7 +813,12 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
             let on = crate::usbvideo::on();
             #[cfg(not(target_arch = "x86_64"))]
             let on = false;
-            Some(alloc::string::String::from(if on { "camera" } else { "" }))
+            // And the Bar shows Bluetooth (step 628).
+            #[cfg(target_arch = "x86_64")]
+            let blue = crate::usbblue::for_the_bar();
+            #[cfg(not(target_arch = "x86_64"))]
+            let blue = 0;
+            Some(alloc::format!("{}{}", if on { 'c' } else { '-' }, blue))
         }
         59 => Some(crate::watchdog::text()),
         // TUNE (steps 1477, 1480, 1481).
@@ -848,6 +872,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         #[cfg(not(target_arch = "x86_64"))]
         61 => Some(alloc::string::String::from("error cameras on ARM come later (AMD64 first)")),
         #[cfg(not(target_arch = "x86_64"))]
+        62 => Some(alloc::string::String::from("adapter absent")),
+        #[cfg(not(target_arch = "x86_64"))]
         55 => Some(alloc::string::String::from("error the network on ARM comes later (AMD64 first)")),
         #[cfg(not(target_arch = "x86_64"))]
         54 => Some(alloc::string::String::from("Ambient: off.\n")),
@@ -895,6 +921,12 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         #[cfg(target_arch = "x86_64")]
         37 if args().starts_with("menu") => Some(match crate::efi::start_menu(args()[4..].trim()) {
             Ok(look) => alloc::format!("menu {}\n", look),
+            Err(e) => alloc::format!("error {}\n", e),
+        }),
+        // The BIOS setup at the next start (round 107).
+        #[cfg(target_arch = "x86_64")]
+        37 if args().starts_with("setup") => Some(match crate::efi::ask_setup() {
+            Ok(()) => alloc::string::String::from("setup\n"),
             Err(e) => alloc::format!("error {}\n", e),
         }),
         #[cfg(target_arch = "x86_64")]

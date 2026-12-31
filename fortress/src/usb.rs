@@ -38,9 +38,9 @@ const TRB_PORT_CHANGE: u32 = 34;
 const PORT_CHANGES: u32 = 0x7F << 17;
 const TRB_ADDRESS_DEVICE: u32 = 11;
 const TRB_EVALUATE_CONTEXT: u32 = 13;
-const TRB_RESET_ENDPOINT: u32 = 14;
-const TRB_SET_DEQUEUE: u32 = 16;
-const TRB_TRANSFER_DONE: u32 = 32;
+pub(crate) const TRB_RESET_ENDPOINT: u32 = 14;
+pub(crate) const TRB_SET_DEQUEUE: u32 = 16;
+pub(crate) const TRB_TRANSFER_DONE: u32 = 32;
 const COMPLETION_SHORT: u32 = 13;
 const IDT: u32 = 1 << 6;
 const IOC: u32 = 1 << 5;
@@ -90,6 +90,8 @@ pub struct Device {
     pub storage_how: &'static str,
     /// Step 689: its sound is played by usbaudio.
     pub audio: bool,
+    /// Step 627: a Bluetooth adapter that usbblue drives.
+    bluetooth: bool,
     /// It has a USB Audio setting that plays out (not only a microphone,
     /// as a webcam has).
     sound_out: bool,
@@ -211,10 +213,12 @@ impl Device {
                     (Some(e), _) if e.uas.is_some() => "USB stick or disk (mass storage, Bulk-Only and UAS)".into(),
                     _ => "USB stick or disk (mass storage, Bulk-Only)".into(),
                 },
-                // Class e0, subclass 01, protocol 01: a Bluetooth adapter. Found and
-                // named so far; the stack to talk to it (HCI) comes next.
+                // Class e0, subclass 01, protocol 01 (step 627).
+                Kind::Other if self.bluetooth => {
+                    alloc::format!("Bluetooth adapter (BLUETOOTH shows what is near; interfaces{})", self.interfaces)
+                }
                 Kind::Other if self.interfaces.contains(" e0.01.01") => {
-                    alloc::format!("Bluetooth adapter (not driven yet; interfaces{})", self.interfaces)
+                    alloc::format!("Bluetooth adapter (not started; interfaces{})", self.interfaces)
                 }
                 // Class 01: USB Audio. Boards like ASRock's TRX40 and WRX80
                 // Creator wire their back jacks to a Realtek ALC1220-VB on
@@ -394,6 +398,7 @@ impl Device {
             storage: None,
             storage_how: "",
             audio: false,
+            bluetooth: false,
             sound_out: false,
         }
     }
@@ -521,6 +526,7 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
     // Step 689: USB Audio interfaces, settings and units.
     let mut audio = crate::usbaudio::Found::default();
     let mut video = crate::usbvideo::Found::default();
+    let mut blue = crate::usbblue::Found::default();
     while i + 2 <= cfg.len() && cfg[i] >= 2 {
         let (len, kind) = (cfg[i] as usize, cfg[i + 1]);
         if i + len > cfg.len() {
@@ -528,6 +534,7 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
         }
         audio.descriptor(&cfg[i..i + len]);
         video.descriptor(&cfg[i..i + len]);
+        blue.descriptor(&cfg[i..i + len]);
         if kind == 4 && len >= 9 {
             use core::fmt::Write;
             let _ = write!(d.interfaces, " {:02x}.{:02x}.{:02x}", cfg[i + 5], cfg[i + 6], cfg[i + 7]);
@@ -622,6 +629,15 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
         if let Kind::Hub(ports) = out[at].kind {
             out[at].endpoint = any_interrupt_in;
             out[at].hub = Some(HubState { ring, buf, place: place.clone(), ports });
+        }
+        return Ok(());
+    }
+    if interface.is_none() && blue.is_adapter() {
+        let vendor = (d.vendor as u32) << 16 | d.product as u32;
+        let (slot_ctx, speed, path) = (d.slot_ctx, d.speed, d.path.clone());
+        match crate::usbblue::keep(c, slot, slot_ctx, speed, &blue, ring, &path, vendor, buf) {
+            Ok(()) => out[at].bluetooth = true,
+            Err(e) => crate::kprintln!("  USB port {}: Bluetooth not started: {}", path, e),
         }
         return Ok(());
     }
@@ -933,7 +949,7 @@ use crate::sync::SpinLock;
 use core::sync::atomic::{AtomicU64, Ordering};
 
 const TRB_NORMAL: u32 = 1;
-const TRB_CONFIGURE_ENDPOINT: u32 = 12;
+pub(crate) const TRB_CONFIGURE_ENDPOINT: u32 = 12;
 /// Interrupt on a short packet: a report shorter than the buffer.
 const ISP: u32 = 1 << 2;
 /// Transfers kept queued on each endpoint.
@@ -966,7 +982,7 @@ unsafe impl Send for Reader {}
 static READERS: SpinLock<alloc::vec::Vec<Reader>> = SpinLock::new(alloc::vec::Vec::new());
 
 /// The xHCI interval for an interrupt endpoint (2^n x 125 us).
-fn interval(speed: u32, b_interval: u8) -> u32 {
+pub(crate) fn interval(speed: u32, b_interval: u8) -> u32 {
     let b = b_interval.max(1) as u32;
     match speed {
         3..=5 => (b - 1).min(15),
@@ -1197,7 +1213,10 @@ fn poll_one(id: usize) -> usize {
                 continue;
             }
             let (slot, dci) = (ev.control >> 24, (ev.control >> 16) & 0x1F);
-            if crate::usbvideo::event(id, slot, dci, &ev) || crate::usbaudio::event(id, slot, dci, &ev) {
+            if crate::usbblue::event(id, slot, dci, &ev)
+                || crate::usbvideo::event(id, slot, dci, &ev)
+                || crate::usbaudio::event(id, slot, dci, &ev)
+            {
                 continue;
             }
             let Some(r) = readers.iter_mut().find(|r| r.ctl == id && r.slot == slot && r.dci == dci) else { continue };
@@ -1238,6 +1257,7 @@ fn poll_one(id: usize) -> usize {
         crate::usbaudio::feed(c);
         crate::usbaudio::record_if_asked(c);
         crate::usbvideo::work(c);
+        crate::usbblue::work(c);
         c.interrupt_done();
     });
     if changed.is_empty() && hubs.is_empty() {
@@ -1423,6 +1443,7 @@ fn forget(c: &mut Controller, path: &str) {
     let slots = gone.iter().map(|d| d.slot).collect::<alloc::vec::Vec<_>>();
     crate::usbaudio::forget(c.id, &slots);
     crate::usbvideo::forget(c.id, &slots);
+    crate::usbblue::forget(c.id, &slots);
     let sticks = crate::usbstore::forget(c.id, &gone.iter().map(|d| d.slot).collect::<alloc::vec::Vec<_>>());
     for d in gone.iter().filter(|d| d.slot != 0) {
         let _ = c.command(Trb { param: 0, status: 0, control: TRB_DISABLE_SLOT << 10 | d.slot << 24 });

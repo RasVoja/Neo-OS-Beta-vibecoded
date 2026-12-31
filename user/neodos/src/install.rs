@@ -164,7 +164,7 @@ fn verdict(d: &Dev) -> (Mark, &'static str, &'static str) {
             (Mark::Works, "deo ploče: ne treba drajver", "part of the board: needs no driver")
         }
         0x0806 => (Mark::Works, "IOMMU: Fortress ga zna", "IOMMU: Fortress knows it"),
-        0x0C80 | 0x0D11 => (Mark::Needs, "Bluetooth ili serijski: kasnije", "Bluetooth or serial: later"),
+        0x0C80 | 0x0D11 => (Mark::Needs, "Bluetooth na PCIe ili serijski: kasnije (na USB-u radi)", "Bluetooth on PCIe or serial: later (on USB it works)"),
         0x1080 | 0x1000 => (Mark::Needs, "šifrovanje (PSP/ME): ne treba za start", "encryption (PSP/ME): not needed to start"),
         0x0700 => (Mark::Works, "serijski port", "serial port"),
         0x0C08 | 0x0C04 => (Mark::Needs, "brzi interfejs: kasnije", "fast interface: later"),
@@ -1576,6 +1576,31 @@ pub fn keep_neo_first(say: bool) {
 
 /// The firmware entry's name (the kernel's `ENTRY_NAME`).
 const NEO_ENTRY: &str = "Neo Boing Platinum OS";
+
+/// RESTART BIOS: asks the firmware to open its settings at the next start.
+/// Where it cannot, the key to hold is said; the restart comes either way.
+pub fn ask_bios_setup() {
+    let mut buf = [0u8; 256];
+    buf[..5].copy_from_slice(b"setup");
+    let text = hw_text(neo_rt::HW_BOOT_WINDOWS, &mut buf);
+    if text.trim() == "setup" {
+        println!("{}", tr("Sledeći start otvara BIOS podešavanja.", "The next start opens the BIOS settings."));
+    } else {
+        println!(
+            "{} {}",
+            tr("BIOS se ne otvara sam:", "The BIOS does not open by itself:"),
+            text.trim().strip_prefix("error ").unwrap_or(text.trim())
+        );
+        println!(
+            "{}",
+            tr(
+                "Pritiskaj F2 ili Del čim se ekran zacrni.",
+                "Press F2 or Del again and again as soon as the screen goes black."
+            )
+        );
+        neo_rt::sleep(400);
+    }
+}
 
 /// DUALBOOT WINDOWS (step 683): restart into Windows once (BootNext), the
 /// way Windows' "Restart into Neo" works the other way round.

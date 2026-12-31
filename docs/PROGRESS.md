@@ -4440,6 +4440,48 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 107 of 31 December 2026: what the owner found in S-188
+
+| What he saw | Why | Now |
+| --- | --- | --- |
+| A Word document on a stick does not open on a double click | Quill cut a file's name at its first space; when a document could not be read its window closed without a word | names with spaces and up to 200 letters open from the Drawer, `OPEN` and `QUILL OPEN`; when Quill cannot, its window says why and offers another file; an old `.doc` or `.rtf` says to save it as `.docx` |
+| Quill takes documents only from Documents | Open listed 16 files of the document's folder | a file requester (`pickfile.rs`): all disks with their names, folders, a name to type, *All files*, a question before a file is replaced; Quill's Open and Save as, `QUILL OPEN` alone, Programs › *Quill: open a document…*, and Bluetooth's *Send* use it |
+| *Restart to the BIOS* in the menu did not | the menu's restart went through the BIOS, but never asked it to open its settings | *Open the BIOS settings (restart)* and `RESTART BIOS`: UEFI's OsIndications, read back; where the firmware cannot, Neo says which key to press |
+
+- The Drawer draws `.docx`, `.odt` and `.doc` as pages, and shows the chosen file's whole name at the bottom.
+- Tried in QEMU: a FAT32 stick with Serbian names, a long name, a damaged and an old document; OVMF opens its setup after `RESTART BIOS`. Not tried on a real PC (REAL-PC-TEST 4gg).
+- Arena 22 wishes from the same test are steps 1639 to 1641 (3 pm).
+- USB: an event from the controller could be read half old and half new when it was written at that very moment, and the transfer was then waited for 20 seconds (*the stick did not answer*); seen once in an automatic test, found in the machine code. The driver now looks at the mark first and reads the rest after it. The link between two laps of a ring also carries the chain bit, as xHCI asks. A block that got no proper answer is asked for once more, and COPY no longer says *bad file name* when it was the disk that failed.
+- About 40 hours; **337.0 pm of 5 350, 6.30 %**.
+
+## Round 106 of 31 December 2026: Bluetooth headphones and files from a telephone (628, first part)
+
+The owner: *"All right, go on coding"*.
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 628, sound | pair headphones and all of Neo's sound goes to them; their button pauses the music; U in the Bluetooth window goes between them and the card | `SOUND OUT BLUETOOTH\|AUTO` (`ZVUK IZLAZ`); SBC and A2DP in `neo-bluetooth`, a player for them in the kernel's mixer (`usbaudio.rs`) |
+| 628, files | a telephone sends a file, the BT button on the Bar turns amber, Y keeps it in `DH0:Documents/Received/`; T sends one | `BLUETOOTH SEND <file> [<n>]`, `SENDTO <file> PHONE`; RFCOMM and OBEX Object Push |
+
+- A question comes before every file, and silence is a no. One file at a time, up to 16 MB.
+- Checked: 440 and 1000 Hz tones on pretend headphones (Bumble) come out clean; files of 200 KB and 150 KB go both ways the same to the last byte, also through an adapter with 27-byte packets; the whole of it in QEMU.
+- Fixed on the way: a file stopped half way when the adapter's queue was full at the moment Neo had to answer.
+- Not tried on a real PC yet: no real adapter, headphones or telephone. Left of 628: the microphone and calls (HFP), AAC and LDAC, volume keys, the Beehive exchange ([BLUETOOTH.md](BLUETOOTH.md)).
+- About 280 h (1.75 person-months). Running total about 336.8 person-months, 6.29 % of 5 350.
+
+## Round 105 of 31 December 2026: Bluetooth mice and keyboards (627)
+
+The owner: *"All right, go on coding"*.
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 627 | wireless mice and keyboards: search, Enter, type the number shown; afterwards they come back by themselves; Neo menu › Network, Prefs › Devices, the Quick panel | `BLUETOOTH LIST\|SCAN\|PAIR\|FORGET\|ON\|OFF\|FIRMWARE`; `neo-bluetooth.library`, the program `bluetooth`, the kernel's pipe `usbblue.rs`, hardware call 62 |
+
+- The radio's program has only the adapter and the disk. The kernel hands packets over and reads none of them.
+- Checked: host tests with the specification's own sample numbers and 300 seeds of noise; the library against Google's Bumble with four pretend devices (Low Energy new and old pairing, classic); in QEMU a mouse and a keyboard pair with a number, type, go away and come back (a new boot block); Intel's two real firmware files read to the last byte.
+- Not tried on a real PC yet: no real adapter, no real device. Intel adapters need a file ([BLUETOOTH.md](BLUETOOTH.md)).
+- About 400 h (2.5 person-months). Running total about 335.0 person-months, 6.26 % of 5 350.
+
 ## Round 104 of 31 December 2026: the suitcase, the camera and old letters (738, 740, 742, 1560, 1563, 1578)
 
 The owner: *"All right, go on coding"*.

@@ -1,0 +1,15 @@
+[package]
+name = "bluetooth"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Bluetooth in user mode (step 627): runs the adapter through the kernel's pipe, pairs and reads wireless keyboards, mice and game pads"
+
+[dependencies]
+neo-rt = { path = "../neo-rt" }
+neo-bluetooth = { path = "../neo-bluetooth" }
+
+[[bin]]
+name = "bluetooth"
+test = false
+bench = false

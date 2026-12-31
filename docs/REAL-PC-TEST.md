@@ -630,6 +630,56 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gg. The BIOS from the menu, and Word documents from a stick (31 December 2026, round 107)
+
+About 5 minutes. What you reported about S-188. Tried only in a virtual machine so far. **Write down your BitLocker recovery key before testing.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | A stick with Word documents; double-click the stick on the desk, then a `.docx` with spaces in its name | Quill opens it, with its text |
+| 2 | Quill › *Open* (F3) | a window with all the disks on the left; click the stick, a folder, a document: it opens |
+| 3 | Quill › *As…* (F4), click the stick, type a name, Enter | the document is on the stick; Windows opens it |
+| 4 | F4 again with the same name | a red line says it is there; Enter once more replaces it |
+| 5 | An old `.doc`, double-click | Quill says it cannot read it yet and what to do |
+| 6 | Programs menu › *Quill: open a document…* | the same window as in 2 |
+| 7 | Neo › Starting the PC › *Open the BIOS settings (restart)* | the PC restarts straight into the ASRock settings; if not, send a photo of what Neo said before the restart |
+| 8 | In Neo's start menu, *UEFI firmware settings (BIOS)* | the same; say whether 7 or 8 works, or both |
+
+## 4gf. Bluetooth headphones and files from a telephone (31 December 2026, round 106)
+
+About 10 minutes, after 4ge works (the adapter must be on). Tried only in a virtual machine so far. **Write down your BitLocker recovery key before testing.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Hold the headphones' pairing button; S in the *Bluetooth* window, Enter on them | *connected*; Neo's sounds are heard in them |
+| 2 | Play a song in Hi Fi Sound Box for a few minutes, move windows meanwhile | even sound without gaps or crackling |
+| 3 | The headphones' button for pause, twice | the music stops and goes on |
+| 4 | U in the window, twice | the sound goes to your speakers and back |
+| 5 | Watch a film or play Arena 22 with them | say how late the sound is |
+| 6 | Switch the headphones off while music plays | the sound goes to the card, nothing freezes |
+| 7 | Pair an Android telephone; the same number on both, Y | *phone*, *connected* |
+| 8 | On it: Share › Bluetooth › Neo, a photo | BT on the Bar turns amber; click, Y, a percentage runs; R opens the folder with the photo; it opens |
+| 9 | Once more, N | the telephone says it was refused |
+| 10 | T, choose a picture, Enter; accept on the telephone | the picture is on the telephone |
+
+## 4ge. Bluetooth mice and keyboards (31 December 2026, round 105)
+
+About 10 minutes, with one Bluetooth mouse or keyboard. Tried only in a virtual machine so far. **Write down your BitLocker recovery key before testing.** Keep a wired keyboard at hand.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `USB` | a line with *Bluetooth adapter* and its number (yours should be 8087:0032 or 8087:0029); send a photo |
+| 2 | Copy `ibt-0041-0041.sfi` (or the file the window names) to a USB stick; `BLUETOOTH`, press W | the file goes to `DH0:devs/firmware/`, a percentage runs, then *Bluetooth is on*; if not, a photo of the line |
+| 3 | Hold the pairing button of the mouse, press S in the window | its name, *mouse* and the bars appear within some ten seconds |
+| 4 | Enter on it | *Connected*; the pointer moves, the buttons and the wheel work |
+| 5 | The same with a keyboard; type the number shown on it, then Enter on it | *Connected*; it types in Neo DOS, with č, ć, š, ž and đ on the Serbian layout |
+| 6 | Switch the mouse off, wait ten seconds, switch it on | it comes back by itself within a few seconds |
+| 7 | Restart Neo | both come back by themselves, no number |
+| 8 | O in the window, then restart; O again | Bluetooth stays off after the restart, and works again after O |
+| 9 | F on the mouse | it is gone from the list and does not come back until paired again |
+
+A device paired with Neo must be paired again in Windows if it remembers only one computer.
+
 ## 4gd. The suitcase, a picture on the desk, the camera and old letters (31 December 2026, round 104)
 
 About 15 minutes. Tried only in a virtual machine so far, with a pretend camera and made-up Windows data; not yet on a real Windows or with a real camera. **Write down your BitLocker recovery key before testing.**

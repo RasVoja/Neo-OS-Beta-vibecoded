@@ -20,7 +20,7 @@
 //!   BASIC and OPEN; `CONTINUE 2` opens the second again.
 //!   Inspired by: the Recent Items menu (Mac OS 7.5, 1994), Jump Lists
 //!   (Windows 7, 2009).
-//! - `SENDTO <file> [SHELF|USB|DH0|LETTER|MAIL <address>|PRINTER]` (SR
+//! - `SENDTO <file> [SHELF|USB|DH0|LETTER|MAIL <address>|PHONE|PRINTER]` (SR
 //!   `POSALJIU`, step 1234, first part): one *Send to…* for a file.
 //!   Inspired by: Send To (Windows 95, 1995), the Share sheet (iOS 8, 2014).
 //! - `ACTIONS <pattern> [n]` (SR `RADNJE`, step 1235, first part): quick
@@ -315,7 +315,11 @@ pub fn sendto(shell: &Shell, arg: &str) -> Option<Txt> {
     let (file, rest) = first(arg);
     let (place, more) = first(rest);
     if file.is_empty() || shell.open(file).map(neo_rt::close).is_none() {
-        println!("SENDTO <{}> SHELF|USB|DH0|LETTER|MAIL <{}>|PRINTER", tr("fajl", "file"), tr("adresa", "address"));
+        println!(
+            "SENDTO <{}> SHELF|USB|DH0|LETTER|MAIL <{}>|PHONE|PRINTER",
+            tr("fajl", "file"),
+            tr("adresa", "address")
+        );
         return None;
     }
     let base = file.rsplit(['/', ':']).next().unwrap_or(file);
@@ -329,6 +333,9 @@ pub fn sendto(shell: &Shell, arg: &str) -> Option<Txt> {
         line_of(&["quill letter ", file])
     } else if word_is(place, &["mail", "posta", "pošta"]) && !more.is_empty() {
         line_of(&["quill mail ", file, " to ", more])
+    } else if word_is(place, &["phone", "bluetooth", "telefon"]) {
+        // Step 628: over Bluetooth, to the paired telephone.
+        line_of(&["bluetooth send ", file])
     } else if word_is(place, &["printer", "stampac", "štampač"]) {
         line_of(&["print ", file])
     } else {
@@ -340,6 +347,7 @@ pub fn sendto(shell: &Shell, arg: &str) -> Option<Txt> {
             println!("  LETTER   {}", tr("kao službeni dopis", "as an official letter"));
         }
         println!("  MAIL <{}>  {}", tr("adresa", "address"), tr(".eml za poštu", "an .eml for mail"));
+        println!("  PHONE    {}", tr("na telefon, preko Bluetooth-a", "to the telephone, over Bluetooth"));
         println!("  PRINTER  {}", tr("na štampač", "to the printer"));
         return None;
     };
@@ -694,12 +702,15 @@ pub fn query(shell: &Shell, arg: &str) {
 // ---------------------------------------------------- OPEN, OPENWITH
 
 /// Each type's program: extension, the command (the file goes after).
-const OPEN_WITH: [(&str, &str); 27] = [
+const OPEN_WITH: [(&str, &str); 29] = [
     ("txt", "type"),
     ("md", "type"),
     // Step 766: Word and LibreOffice documents open in Quill's window.
     ("docx", "quill open"),
     ("odt", "quill open"),
+    // Old formats: Quill says what to do with them.
+    ("doc", "quill open"),
+    ("rtf", "quill open"),
     ("csv", "table"),
     ("tsv", "table"),
     ("xlsx", "sheet"),
@@ -747,6 +758,8 @@ pub fn open_file(shell: &Shell, file: &str) -> Option<Txt> {
     let ext = ext_of(file);
     let cmd = own_choice(ext).or_else(|| OPEN_WITH.iter().find(|o| o.0.eq_ignore_ascii_case(ext)).map(|o| o.1));
     match cmd {
+        // Quill takes a name with spaces in quotes.
+        Some(c) if c.starts_with("quill") && file.contains(' ') => Some(line_of(&[c, " \"", file, "\""])),
         Some(c) => Some(line_of(&[c, " ", file])),
         None => {
             println!(

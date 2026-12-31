@@ -75,13 +75,14 @@ pub fn quick(arg: &str) {
     if is(&["wifi", "wi-fi"]) {
         flip("wifi", how);
     } else if is(&["bluetooth", "bt"]) {
-        println!(
-            "{}",
-            tr(
-                "Bluetooth: drajver stiže u koraku 627; dugme je već tu.",
-                "Bluetooth: the driver comes with step 627; the switch is here already."
-            )
-        );
+        let now = crate::bluetooth::is_on();
+        if now.is_none() {
+            println!("{}", tr("Nema Bluetooth adaptera na USB-u.", "No Bluetooth adapter on USB."));
+            return;
+        }
+        let on = if how.is_empty() { now == Some(false) } else { how.eq_ignore_ascii_case("on") };
+        crate::bluetooth::switch(on);
+        println!("Bluetooth: {}", yes(on));
         return;
     } else if is(&["mute", "tiho", "zvuk", "sound"]) {
         flip("mute", how);
@@ -112,7 +113,8 @@ pub fn quick(arg: &str) {
     println!("{}", tr("Brzi panel (Win+A):", "Quick panel (Win+A):"));
     let wifi = if var("wifi").is_empty() { true } else { on(b"wifi") };
     println!("  Wi-Fi             {}", yes(wifi));
-    println!("  Bluetooth         {}", tr("još nema drajvera (627)", "no driver yet (627)"));
+    let blue = crate::bluetooth::is_on();
+    println!("  Bluetooth         {}", blue.map_or(tr("nema adaptera", "no adapter"), yes));
     println!(
         "  {:<17} {}",
         tr("Zvuk", "Sound").as_str(),
@@ -124,6 +126,7 @@ pub fn quick(arg: &str) {
         "  {:<17} {}",
         tr("Izlaz zvuka", "Sound output").as_str(),
         match var("soundout") {
+            _ if crate::soundcards::on_headphones() => tr("Bluetooth slušalice", "Bluetooth headphones"),
             w if w.eq_ignore_ascii_case("hdmi") => tr("HDMI (monitor)", "HDMI (the monitor)"),
             w if w.eq_ignore_ascii_case("line") => tr("zvučnici (pozadi)", "speakers (back)"),
             w if w.eq_ignore_ascii_case("front") => tr("slušalice (napred)", "headphones (front)"),

@@ -68,6 +68,20 @@ const CASE: Chapter = Chapter {
         (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI KOFER.", "LEARN SUITCASE.")]),
     ],
 };
+const BLUE: Chapter = Chapter {
+    title: ("Lekcija: miš i tastatura bez kabla", "Lesson: a mouse and keyboard without a cable"),
+    sections: &[
+        (("Koraci", "Steps"), &crate::bluetooth::LESSON),
+        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI BLUETOOTH.", "LEARN BLUETOOTH.")]),
+    ],
+};
+const PHONE: Chapter = Chapter {
+    title: ("Lekcija: slika sa telefona", "Lesson: a picture from the phone"),
+    sections: &[
+        (("Koraci", "Steps"), &crate::bluetooth::PHONE_LESSON),
+        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI TELEFON.", "LEARN PHONE.")]),
+    ],
+};
 const OLD: Chapter = Chapter {
     title: ("Lekcija: stari tekst opet čitljiv", "Lesson: an old text readable again"),
     sections: &[
@@ -158,7 +172,7 @@ pub struct Lesson {
 use Check::{New, Quill, See, There};
 
 /// The lessons, in the order of the list.
-pub static LESSONS: [Lesson; 12] = [
+pub static LESSONS: [Lesson; 14] = [
     Lesson {
         key: ("PRVI", "FIRST"),
         chapter: &FIRST,
@@ -230,6 +244,20 @@ pub static LESSONS: [Lesson; 12] = [
         checks: &[See, See, See, See],
     },
     Lesson {
+        key: ("BLUETOOTH", "BLUETOOTH"),
+        chapter: &BLUE,
+        line: ("Bluetooth: miš i tastatura bez kabla", "Bluetooth: a mouse and keyboard without a cable"),
+        cmd: "bluetooth",
+        checks: &[See, See, See, See],
+    },
+    Lesson {
+        key: ("TELEFON", "PHONE"),
+        chapter: &PHONE,
+        line: ("Telefon: slika preko Bluetooth-a", "Phone: a picture over Bluetooth"),
+        cmd: "bluetooth",
+        checks: &[See, See, See, See],
+    },
+    Lesson {
         key: ("STARAPISMA", "CHARSET"),
         chapter: &OLD,
         line: ("Stara pisma: tekst opet čitljiv", "Old letters: a text readable again"),
@@ -260,6 +288,7 @@ pub fn find(word: &str) -> Option<usize> {
         ("gramofon", "SOUNDBOX"),
         ("catch", "CATCHER"),
         ("uhvati", "CATCHER"),
+        ("plavizub", "BLUETOOTH"),
         ("snimke", "SNAPS"),
         ("snimci", "SNAPS"),
         ("tour", "FIRST"),

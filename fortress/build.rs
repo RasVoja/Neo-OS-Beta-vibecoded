@@ -9,6 +9,9 @@ fn main() {
     let arch = std::env::var("CARGO_CFG_TARGET_ARCH").unwrap();
     let script = dir.join(format!("src/arch/{arch}/linker.ld"));
     println!("cargo:rustc-link-arg-bins=-T{}", script.display());
+    // The line tables (for addresses in reports) packed: they were four
+    // fifths of the file. Nothing in Neo reads them.
+    println!("cargo:rustc-link-arg-bins=--compress-debug-sections=zlib");
     println!("cargo:rerun-if-changed={}", script.display());
 
     let user = dir.parent().unwrap().join("user");

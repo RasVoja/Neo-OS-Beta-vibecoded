@@ -630,6 +630,56 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gg. BIOS iz menija i Word dokumenti sa fleša (31. decembar 2026, runda 107)
+
+Oko 5 minuta. Ono što si javio za S-188. Do sada probano samo u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Fleš sa Word dokumentima; dvoklik na fleš na stolu, pa na `.docx` sa razmacima u imenu | Pero ga otvara, sa tekstom |
+| 2 | Pero › *Otvori* (F3) | prozor sa svim diskovima levo; klikni fleš, fasciklu, dokument: otvara se |
+| 3 | Pero › *Kao…* (F4), klikni fleš, upiši ime, Enter | dokument je na flešu; Windows ga otvara |
+| 4 | Opet F4 sa istim imenom | crveni red kaže da već postoji; još jedan Enter ga zamenjuje |
+| 5 | Stari `.doc`, dvoklik | Pero kaže da ga još ne čita i šta da uradiš |
+| 6 | Meni Programi › *Pero: otvori dokument…* | isti prozor kao u 2 |
+| 7 | Neo › Pokretanje računara › *Otvori BIOS podešavanja (restart)* | računar se pokreće pravo u ASRock podešavanja; ako ne, pošalji sliku onoga što je Neo rekao pre restarta |
+| 8 | U Neo meniju za start, *UEFI podešavanja firmvera (BIOS)* | isto; javi da li radi 7 ili 8, ili oba |
+
+## 4gf. Bluetooth slušalice i fajlovi sa telefona (31. decembar 2026, runda 106)
+
+Oko 10 minuta, kad 4ge radi (adapter mora da bude uključen). Do sada probano samo u virtuelnoj mašini. **Pre testa zapiši svoj BitLocker ključ za oporavak.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Drži taster za uparivanje na slušalicama; S u prozoru *Bluetooth*, Enter na njima | *povezan*; zvuci Neo-a se čuju u njima |
+| 2 | Pusti pesmu u Hi Fi Sound Box-u na nekoliko minuta, pomeraj prozore za to vreme | ravan zvuk, bez prekida i krčanja |
+| 3 | Taster za pauzu na slušalicama, dvaput | muzika stane i nastavi |
+| 4 | U u prozoru, dvaput | zvuk ode na tvoje zvučnike i vrati se |
+| 5 | Pusti film ili Arenu 22 sa njima | reci koliko zvuk kasni |
+| 6 | Ugasi slušalice dok muzika svira | zvuk prelazi na karticu, ništa se ne zamrzava |
+| 7 | Upari Android telefon; isti broj na oba, Y | *telefon*, *povezan* |
+| 8 | Na njemu: Podeli › Bluetooth › Neo, jedna fotografija | BT na Traci postaje narandžast; klik, Y, teku procenti; R otvara fasciklu sa fotografijom; ona se otvara |
+| 9 | Još jednom, N | telefon kaže da je odbijeno |
+| 10 | T, izaberi sliku, Enter; prihvati na telefonu | slika je na telefonu |
+
+## 4ge. Bluetooth miševi i tastature (31. decembar 2026, runda 105)
+
+Oko 10 minuta, sa jednim Bluetooth mišem ili tastaturom. Do sada probano samo u virtuelnoj mašini. **Pre testa zapiši svoj BitLocker ključ za oporavak.** Neka ti je žična tastatura pri ruci.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `USB` | red sa *Bluetooth adapter* i njegovim brojem (tvoj bi trebalo da bude 8087:0032 ili 8087:0029); pošalji sliku |
+| 2 | Kopiraj `ibt-0041-0041.sfi` (ili fajl koji prozor navede) na USB stik; `BLUETOOTH`, pritisni W | fajl ide u `DH0:devs/firmware/`, teku procenti, pa *Bluetooth radi*; ako ne, slika tog reda |
+| 3 | Drži taster za uparivanje na mišu, u prozoru pritisni S | za desetak sekundi pojavi se ime, *miš* i crtice |
+| 4 | Enter na njemu | *Povezano*; pokazivač se pomera, tasteri i točkić rade |
+| 5 | Isto sa tastaturom; na njoj otkucaj prikazan broj, pa Enter na njoj | *Povezano*; kuca u Neo DOS-u, sa č, ć, š, ž i đ na srpskom rasporedu |
+| 6 | Ugasi miš, sačekaj deset sekundi, upali ga | javi se sam za nekoliko sekundi |
+| 7 | Restartuj Neo | oba se jave sama, bez broja |
+| 8 | O u prozoru, pa restart; opet O | Bluetooth ostaje isključen posle restarta, a posle O opet radi |
+| 9 | F na mišu | nema ga na spisku i ne vraća se dok ga opet ne upariš |
+
+Uređaj uparen sa Neo-om treba ponovo upariti u Windows-u ako pamti samo jedan računar.
+
 ## 4gd. Kofer, slika na stolu, kamera i stara pisma (31. decembar 2026, runda 104)
 
 Oko 15 minuta. Do sada probano samo u virtuelnoj mašini, sa zamišljenom kamerom i probnim Windows podacima; na pravom Windows-u i pravoj kameri još ne. **Zapiši BitLocker ključ za oporavak pre testa.**

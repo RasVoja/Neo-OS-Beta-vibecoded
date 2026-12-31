@@ -57,7 +57,7 @@ fn hidden(name: &str) -> bool {
 /// whether a redraw should print nothing in Neo DOS.
 static mut SKIP: usize = 0;
 static mut SEL: usize = usize::MAX;
-static mut NAMES: [[u8; 100]; (COLS * ROWS) as usize] = [[0; 100]; (COLS * ROWS) as usize];
+static mut NAMES: [[u8; 200]; (COLS * ROWS) as usize] = [[0; 200]; (COLS * ROWS) as usize];
 static mut NLEN: [usize; (COLS * ROWS) as usize] = [0; (COLS * ROWS) as usize];
 static mut SHOWN: usize = 0;
 static mut MORE: bool = false;
@@ -227,6 +227,16 @@ fn icon(c: &Canvas, (x, y): (i32, i32), dir: neo_rt::Handle, name: &str) -> Kind
             if len > 0 {
                 c.rect(x + 12, y + 9 + 4 * i as i32, len, 2, 0x808080);
             }
+        }
+        return kind;
+    }
+    if crate::office::kind(name).is_some() || name.len() > 4 && name[name.len() - 4..].eq_ignore_ascii_case(".doc") {
+        // Round 107: a written page, not a packet, though it is a ZIP inside.
+        c.rect(x + 8, y + 2, 32, 44, 0xFFFFFF);
+        c.frame(x + 8, y + 2, 32, 44, 0x404040);
+        c.rect(x + 9, y + 3, 30, 6, 0x2F6FD0);
+        for (i, len) in [16, 24, 24, 20, 0, 24, 22, 12].iter().enumerate() {
+            c.rect(x + 12, y + 13 + 4 * i as i32, *len, 2, 0x707070);
         }
         return kind;
     }
@@ -628,7 +638,7 @@ fn draw(shell: &Shell, arg: &str) {
     let Some(w) = win().as_ref() else { return };
     let c = &w.canvas;
     c.rect(0, 0, W, H, PAGE);
-    let mut name = [0u8; 100];
+    let mut name = [0u8; 200];
     let (mut index, mut shown, mut more) = (0, 0, 0);
     let mut counts = [0u32; 12];
     // Files passed over by scrolling (round 72).
@@ -657,7 +667,7 @@ fn draw(shell: &Shell, arg: &str) {
             // Kept, so a click or Enter can open it.
             let names = unsafe { &mut *core::ptr::addr_of_mut!(NAMES) };
             let k = shown as usize;
-            let m = file.len().min(100);
+            let m = file.len().min(200);
             names[k][..m].copy_from_slice(&file.as_bytes()[..m]);
             unsafe { NLEN[k] = m };
         }
@@ -702,6 +712,17 @@ fn draw(shell: &Shell, arg: &str) {
     );
     if more > 0 {
         let _ = core::fmt::Write::write_fmt(&mut status, format_args!("{} {}", more, tr("još (DIR)", "more (DIR)")));
+    }
+    // Round 107: the whole name of the chosen icon (ten letters fit under it).
+    if let Some(k) = unsafe { (SEL < SHOWN).then_some(SEL) } {
+        let name = unsafe { &(&*core::ptr::addr_of!(NAMES))[k][..NLEN[k]] };
+        let name = core::str::from_utf8(name).unwrap_or("");
+        let cut = name.char_indices().nth(48).map_or(name.len(), |x| x.0);
+        status = Txt::new();
+        let _ = core::fmt::Write::write_fmt(&mut status, format_args!("{}:{}", VOLUMES[v].0, &name[..cut]));
+        if more > 0 {
+            let _ = core::fmt::Write::write_fmt(&mut status, format_args!("  +{}", more));
+        }
     }
     if kept_back > 0 {
         let _ = core::fmt::Write::write_fmt(

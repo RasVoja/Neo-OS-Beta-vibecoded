@@ -237,6 +237,10 @@ pub fn push_key(b: u8, modifiers: u64) {
 /// (`DESK_KEY` in neo-rt); a0 is the key.
 pub const DESK_KEY: u64 = 11;
 
+/// The code of a player's button (step 628): a1 is its usage on HID's
+/// consumer page.
+pub const MEDIA: u64 = 0x10;
+
 /// The neo-keys bit for the Win key (the one with the logo).
 const NEO: u64 = 8;
 /// The neo-keys bit for Shift.

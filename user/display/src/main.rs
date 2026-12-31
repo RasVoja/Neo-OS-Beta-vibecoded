@@ -51,6 +51,7 @@ use neo_rt::{Error, Handle};
 
 mod anim;
 mod awards;
+mod bluebar;
 mod caretaker;
 mod effects;
 mod lang;
@@ -2490,7 +2491,7 @@ impl Window {
         s.rect(x + 4, y + 5, tw, th, mix(pal().wall_bottom, 0, 1, 2));
         s.rect(x, y, tw, th, pal().page);
         s.rect(x + 1, y + 1, tw - 2, WIDGET_BAR, pal().title);
-        let name = core::str::from_utf8(&self.title).unwrap_or("?").trim_end_matches('\0');
+        let name = title_words(&self.title);
         s.text(x + 6, y + 2, lang::pick_joined(name).as_str(), 1, pal().ink);
         s.frame(x, y, tw, th, pal().line);
         let (ww, wh) = self.size();
@@ -2571,7 +2572,7 @@ impl Window {
         };
         let (w, wh) = self.size();
         FRAME_TRUST.store(1, Ordering::Relaxed);
-        frame(s, (x, y), (w, wh), core::str::from_utf8(&self.title).unwrap_or("?").trim_end_matches('\0'));
+        frame(s, (x, y), (w, wh), title_words(&self.title));
         // Only rows and columns inside the clip are copied.
         let (cx0, cy0, cx1, cy1) = s.clip();
         let (ox, oy) = (x + 1, y + TITLE_H + 1);
@@ -4678,6 +4679,7 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
         &[
             MAct::Dos("net", ("Mreža", "Network")),
             MAct::Dos("wifi", ("Wi-Fi (WIFI)", "Wi-Fi (WIFI)")),
+            MAct::Dos("bluetooth", ("Bluetooth (BLUETOOTH)", "Bluetooth (BLUETOOTH)")),
             MAct::Dos("offline", ("Dan bez mreže", "Offline day")),
             MAct::X(&MAct::Dos("ntp", ("Sat sa mreže (NTP)", "Clock from the network (NTP)"))),
         ],
@@ -4723,7 +4725,12 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             ),
             // Step 757: a full restart through the BIOS, so the PC comes
             // to the start menu, where Windows is one entry.
-            MAct::Dos("restart full", ("Restartuj računar (kroz BIOS)", "Restart the PC (through the BIOS)")),
+            MAct::Dos(
+                "restart full",
+                ("Restartuj računar (ceo, pa start meni)", "Restart the PC (all of it, to the start menu)"),
+            ),
+            // Round 107: into the firmware's own settings.
+            MAct::Dos("restart bios", ("Otvori BIOS podešavanja (restart)", "Open the BIOS settings (restart)")),
             MAct::X(&MAct::Dos("startup", ("Start skripte (STARTUP)", "Start scripts (STARTUP)"))),
             MAct::X(&MAct::Dos("dualboot list", ("UEFI spisak za pokretanje", "UEFI boot list"))),
         ],
@@ -4873,6 +4880,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
         &[
             MAct::Dos("quill open DH0:Documents/Beleska.md", ("Pero (piši)", "Quill (write)")),
             MAct::Dos("quill new template dopis", ("Pero: dopis iz šablona", "Quill: official letter from a template")),
+            // Round 107: the file requester, on any disk.
+            MAct::Dos("quill open", ("Pero: otvori dokument…", "Quill: open a document…")),
             MAct::Dos("quill", ("Pero (tekst, Markdown, izvoz)", "Quill (text, Markdown, export)")),
             MAct::Dos("sheet", ("Tablica (CSV sa formulama)", "Sheet (CSV with formulas)")),
             MAct::Dos("calendar", ("Kalendar i praznici", "Calendar and holidays")),
@@ -5521,9 +5530,31 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
 }
 
 /// Windows that show their own F1 help inside the window.
-const SELF_HELP: [&str; 23] = [
-    "Suitcase", "Charset", "Snaps", "Catcher", "NeoMusic", "Quill", "NeoFilm", "SoundBox", "Tester", "Sounds", "Zvuci",
-    "Icons", "Ikone", "Lessons", "Lekcije", "Room", "Soba", "Colour", "Boja", "Tuning", "Merenje", "Hands", "Ruke",
+const SELF_HELP: [&str; 24] = [
+    "Bluetooth",
+    "Suitcase",
+    "Charset",
+    "Snaps",
+    "Catcher",
+    "NeoMusic",
+    "Quill",
+    "NeoFilm",
+    "SoundBox",
+    "Tester",
+    "Sounds",
+    "Zvuci",
+    "Icons",
+    "Ikone",
+    "Lessons",
+    "Lekcije",
+    "Room",
+    "Soba",
+    "Colour",
+    "Boja",
+    "Tuning",
+    "Merenje",
+    "Hands",
+    "Ruke",
 ];
 
 /// Where a dragged window `ww` wide may go: its title bar stays on the
@@ -5927,6 +5958,7 @@ const HUB_CTLS: [&[Ctl]; 9] = [
         Ctl::Open(("Diskovi i stikovi", "Disks and sticks"), "mount"),
         Ctl::Open(("Štampači", "Printers"), "printers"),
         Ctl::Open(("Skener", "Scanner"), "scan"),
+        Ctl::Open(("Bluetooth", "Bluetooth"), "bluetooth"),
         Ctl::Open(("Kamera", "Camera"), "camera"),
         // Steps 1632 and 1633: how Arena 22 is played.
         Ctl::Drop(
@@ -7042,7 +7074,7 @@ fn menu_is_open() -> bool {
         || GOODBYE.load(Ordering::Relaxed) != 0
 }
 static QUICK_OPEN: AtomicBool = AtomicBool::new(false);
-const QUICK_ITEMS: [((&str, &str), &str); 17] = [
+const QUICK_ITEMS: [((&str, &str), &str); 18] = [
     // Step 1500: large text and strong contrast in every program.
     (("Krupno, kontrastno", "Large and clear"), "easier toggle"),
     // Step 1508.
@@ -7066,6 +7098,8 @@ const QUICK_ITEMS: [((&str, &str), &str); 17] = [
     (("Zvuk: HDMI", "Sound: HDMI"), "sound out hdmi"),
     (("Zvuk: zvučnici", "Sound: speakers"), "sound out line"),
     (("Zvuk: slušalice", "Sound: headphones"), "sound out front"),
+    // Step 628: and to the wireless ones.
+    (("Zvuk: Bluetooth", "Sound: Bluetooth"), "sound out bluetooth"),
 ];
 fn quick_box_at() -> Rect {
     (desk_w() - 362, desk_h() - 32, 30, 24)
@@ -7371,7 +7405,15 @@ fn front(windows: &[Option<Window>]) -> Option<usize> {
 fn task_name(w: &Window) -> &str {
     match w.content {
         None => "Dobrodošli",
-        Some(_) => core::str::from_utf8(&w.title).unwrap_or("?").trim_end_matches('\0'),
+        Some(_) => title_words(&w.title),
+    }
+}
+
+/// A window's title: a program sends eight letters, one name needs nine.
+fn title_words(t: &[u8; 8]) -> &str {
+    match t {
+        b"Bluetoot" => "Bluetooth",
+        _ => core::str::from_utf8(t).unwrap_or("?").trim_end_matches('\0'),
     }
 }
 
@@ -7504,6 +7546,7 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     }
     // The mini player (step 1347), then the Quick panel's button (991).
     mini::draw(s, windows);
+    bluebar::draw(s);
     quick_button(s);
     // The language button (step 615): the desk's language in three letters
     // (in the menu bar when it is on).
@@ -12381,6 +12424,10 @@ fn neo_main() -> i64 {
                         add(union(dog_at(), bubble_at()));
                     }
                 }
+                // Step 628: pause, next and previous on headphones.
+                neo_rt::DESK_KEY if m.a0 == 0x10 => {
+                    mini::button(&desk.windows, crate::front(&desk.windows), m.a1);
+                }
                 neo_rt::DESK_KEY if m.a0 == 0x1C => {
                     let own = front_self_help(&desk);
                     if let Some(r) = help_this(&mut desk) {
@@ -12693,6 +12740,24 @@ fn neo_main() -> i64 {
                         QUICK_OPEN.store(true, Ordering::Relaxed);
                         add(quick_at());
                         add(quick_box_at());
+                        desk.buttons = buttons;
+                        continue;
+                    }
+                    // Step 628: Bluetooth's button, its window.
+                    let blue = bluebar::at()
+                        .is_some_and(|(x, y, w, h)| (x..x + w).contains(&p.0) && (y..y + h).contains(&p.1));
+                    if clicked && blue {
+                        let open = desk
+                            .windows
+                            .iter()
+                            .position(|w| w.is_some_and(|w| w.content.is_some() && w.title.starts_with(b"Bluetoot")));
+                        let r = match open {
+                            Some(i) => desk.bring_back(i),
+                            None => run_dos(&mut desk, &["bluetooth"]),
+                        };
+                        if let Some(r) = r {
+                            add(r);
+                        }
                         desk.buttons = buttons;
                         continue;
                     }
@@ -14463,7 +14528,16 @@ fn neo_main() -> i64 {
             let mut beat = *b"beat\0   ";
             let n = neo_rt::hardware(FOCUS, neo_rt::HW_HANGS, &mut beat).unwrap_or(0).min(beat.len());
             // Its answer: whether a camera looks (step 741).
-            let on = beat[..n].starts_with(b"camera");
+            let on = beat[..n].starts_with(b"c");
+            // Step 628: Bluetooth on the Bar, and a file that waits for a yes.
+            let was = bluebar::asked();
+            if bluebar::heard(beat[..n].get(1).map_or(0, |c| c.saturating_sub(b'0') as u64)) {
+                add(bar_area_at());
+                if bluebar::asked() && !was {
+                    dog.say("Stiže fajl: klikni BT na Traci.", "A file is coming: click BT on the Bar.");
+                    add(union(dog_at(), bubble_at()));
+                }
+            }
             if CAMERA_ON.swap(on, Ordering::Relaxed) != on {
                 add(bar_area_at());
                 // Said once a start; the dot is there each time.

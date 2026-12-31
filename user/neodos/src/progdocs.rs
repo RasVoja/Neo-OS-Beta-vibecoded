@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 33] = [
+pub const PAGES: [Page; 34] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -351,6 +351,27 @@ pub const PAGES: [Page; 33] = [
         keys_help: (
             "Strelice, Razmak, Enter, A, U, O, F, S, miš, desni klik; F1 pomoć; SUITCASE UNPACK PRETEND, ALL, ONLY; DESKPIC <fajl>.",
             "Arrows, Space, Enter, A, U, O, F, S, the mouse, right click; F1 help; SUITCASE UNPACK PRETEND, ALL, ONLY; DESKPIC <file>.",
+        ),
+    },
+    Page {
+        keys: &["bluetooth", "plavizub"],
+        name: ("Bluetooth (BLUETOOTH)", "Bluetooth (BLUETOOTH)"),
+        what: (
+            "Bežični miševi, tastature, slušalice i telefoni: uparivanje sa brojem, zvuk, fajlovi u oba smera uz pitanje.",
+            "Wireless mice, keyboards, headphones and telephones: pairing with a number, sound, files both ways with a question.",
+        ),
+        based: (
+            "Neo kod, neo-bluetooth.library, po javnoj Bluetooth Core specifikaciji (Bluetooth SIG).",
+            "Neo's own code, neo-bluetooth.library, from the public Bluetooth Core Specification (Bluetooth SIG).",
+        ),
+        first: [
+            ("Drži taster za uparivanje na uređaju, u prozoru pritisni S.", "Hold the device's pairing button, press S in the window."),
+            ("Izaberi uređaj, Enter; na tastaturi otkucaj prikazan broj.", "Choose the device, Enter; on a keyboard type the number shown."),
+            ("Intel adapteru treba fajl: ime piše u prozoru, stavi ga na stik, W.", "An Intel adapter needs a file: the window says its name, put it on a stick, W."),
+        ],
+        keys_help: (
+            "Strelice, Enter, S, D, F, O, T, R, U, W, Y, N, desni klik; BLUETOOTH LIST, SCAN, PAIR 1, SEND <fajl>; SOUND OUT BLUETOOTH; UCI TELEFON.",
+            "Arrows, Enter, S, D, F, O, T, R, U, W, Y, N, right click; BLUETOOTH LIST, SCAN, PAIR 1, SEND <file>; SOUND OUT BLUETOOTH; LEARN PHONE.",
         ),
     },
     Page {

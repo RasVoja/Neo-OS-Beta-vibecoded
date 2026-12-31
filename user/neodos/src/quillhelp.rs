@@ -149,7 +149,10 @@ const REFERENCE: [Pair; 40] = [
         "Delete, Page Up, Page Down  deletes ahead, a page up, down",
     ),
     ("Ctrl+S / Esc            čuva / čuva i zatvara", "Ctrl+S / Esc            saves / saves and closes"),
-    ("F3, F4                  otvori, sačuvaj kao", "F3, F4                  open, save as"),
+    (
+        "F3, F4                  otvori, sačuvaj kao, sa svakog diska",
+        "F3, F4                  open, save as, on any disk",
+    ),
     ("Dugmad gore             isto što i tasteri", "Buttons on top          the same as the keys"),
     ("F1                      tasteri u prozoru", "F1                      the keys, in the window"),
     ("Shift+strelice, Ctrl+A  označi, označi sve", "Shift+arrows, Ctrl+A    select, select all"),

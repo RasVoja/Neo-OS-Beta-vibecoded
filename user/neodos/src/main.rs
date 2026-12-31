@@ -94,6 +94,7 @@ mod archives;
 mod arena22;
 mod assist;
 mod basic;
+mod bluetooth;
 mod bridges;
 mod bugreport;
 mod calendar;
@@ -156,6 +157,7 @@ mod notes;
 mod office;
 mod offline;
 mod oldtext;
+mod pickfile;
 mod pointer;
 mod prefs;
 mod printing;
@@ -993,6 +995,14 @@ impl Shell {
                 usable::happened("full");
                 println!("{}: no room on the disk, or too large", what)
             }
+            Error::Other(neo_rt::ERR_DISK) => println!(
+                "{}: {}",
+                what,
+                tr(
+                    "disk nije odgovorio kako treba; fajl nije sačuvan. Probaj još jednom (BOOTLOG disk kaže zašto).",
+                    "the disk did not answer as it should; the file is not saved. Try once more (BOOTLOG disk says why)."
+                )
+            ),
             e => println!("{}: cannot write ({:?})", what, e),
         }
     }
@@ -2445,6 +2455,7 @@ const COMMANDS: &[&str] = &[
     "megabit",
     "sputnik",
     "printstatus",
+    "bluetooth",
     "camera",
     "kamera",
     "know",
@@ -3888,7 +3899,7 @@ fn help() {
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
         "Ctrl+A and Ctrl+E: start and end of the line; Ctrl+X clears it; Ctrl+C drops it (***Break).",
-        "Restart: Shift+Alt+Alt (warm restart of Neo, without the BIOS, the Amiga way: either Shift, both Alt keys, any order) or Ctrl+Alt+Del. Hard reset (the whole PC, devices too): left Shift + right Shift + Esc. No numeric keypad needed: the digits above the letters do the same.",
+        "Restart: Shift+Alt+Alt (warm restart of Neo, without the BIOS, the Amiga way: either Shift, both Alt keys, any order) or Ctrl+Alt+Del. Hard reset (the whole PC, devices too): left Shift + right Shift + Esc. RESTART BIOS opens the BIOS settings. No numeric keypad needed: the digits above the letters do the same.",
         "Volumes: BOOT: (the boot image, read only), DH0: (the disk, if there is one), RAM: (your scratch disk in memory) and RAD: (in memory, kept for the system and documents); RAM: and RAD: grow with their files. USB0: and USB1: are USB sticks (FAT32 and exFAT, read and write); DH1: is a Windows or Linux partition of the disk and DH2: the next disk with files (a DATA disk), both read only.",
         "Neo DOS starts on BOOT:; a plain file name written there goes to DH0:.",
     ];
@@ -3912,7 +3923,7 @@ fn help() {
         "Pogrešno otkucana naredba dobija \"Da li ste mislili\" (BOOT.LOG nalazi BOOTLOG).",
         "Strelice, Home, End i Delete uređuju red; gore i dole vraćaju ranije redove.",
         "Ctrl+A i Ctrl+E: početak i kraj reda; Ctrl+X ga briše; Ctrl+C ga odbacuje (***Break).",
-        "Restart: Shift+Alt+Alt (topli restart Nea, bez BIOS-a, na Amiga način: bilo koji Shift, oba Alt tastera, bilo kojim redom) ili Ctrl+Alt+Del. Tvrdi reset (ceo PC, i uređaji): levi Shift + desni Shift + Esc. Numerička tastatura nije potrebna: cifre iznad slova rade isto.",
+        "Restart: Shift+Alt+Alt (topli restart Nea, bez BIOS-a, na Amiga način: bilo koji Shift, oba Alt tastera, bilo kojim redom) ili Ctrl+Alt+Del. Tvrdi reset (ceo PC, i uređaji): levi Shift + desni Shift + Esc. RESTART BIOS otvara BIOS podešavanja. Numerička tastatura nije potrebna: cifre iznad slova rade isto.",
         "Volumeni: BOOT: (slika za pokretanje, samo za čitanje), DH0: (disk, ako postoji), RAM: (tvoj radni disk u memoriji) i RAD: (u memoriji, za sistem i dokumente, preživi restart); RAM: i RAD: rastu sa svojim fajlovima. USB0: i USB1: su USB stikovi (FAT32 i exFAT, čitanje i pisanje); DH1: je Windows ili Linux particija diska, a DH2: sledeći disk sa fajlovima (DATA disk), oba samo za čitanje.",
         "Neo DOS počinje na BOOT:; obično ime fajla upisano tamo ide na DH0:.",
     ];
@@ -7374,6 +7385,10 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("clips") || is("isecci") || is("isečci") {
         // CLIPS [n | PIN | UNPIN | CLEAR] (step 218): the clipboard's history.
         clip::clips(arg);
+    } else if is("bluetooth") || is("plavizub") {
+        // BLUETOOTH [LIST | SCAN | PAIR | SEND …] (steps 627, 628).
+        bluetooth::command(shell, arg);
+        run_queued(shell, hist, depth);
     } else if is("wifi") || is("wi-fi") {
         // WIFI [LIST | AIRPLANE ON|OFF] (step 626): the Wi-Fi box in words.
         wifi::command(arg);
@@ -7589,9 +7604,15 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("restart") || is("reboot") {
         // As the Neo menu's Restart: Neo DOS ends and the PC starts again.
         // A plain RESTART is warm on x86_64 (Neo jumps back into itself, no
-        // BIOS, so RAD: stays); RESTART FULL (or BIOS) goes through the
+        // BIOS, so RAD: stays); RESTART FULL goes through the
         // firmware, as a cold restart (docs/RAD.md, warm restart).
-        let full = ["full", "bios", "puni", "pun"].iter().any(|w| arg.trim().eq_ignore_ascii_case(w));
+        // RESTART BIOS (or SETUP) opens the firmware's own settings (the
+        // owner's S-188 test: "restart to BIOS" must end in the BIOS).
+        let setup = ["bios", "setup", "uefi"].iter().any(|w| arg.trim().eq_ignore_ascii_case(w));
+        if setup {
+            install::ask_bios_setup();
+        }
+        let full = setup || ["full", "puni", "pun"].iter().any(|w| arg.trim().eq_ignore_ascii_case(w));
         let asked = if full { neo_rt::restart_full(KEYBOARD) } else { neo_rt::restart(KEYBOARD) };
         if asked.is_ok() {
             // The state is saved first (step 697), when Neo DOS ends.

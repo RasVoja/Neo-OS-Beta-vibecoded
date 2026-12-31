@@ -15,6 +15,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "bluetooth"
+version = "0.1.0"
+dependencies = [
+ "neo-bluetooth",
+ "neo-rt",
+]
+
+[[package]]
 name = "console"
 version = "0.0.1"
 dependencies = [
@@ -114,6 +122,10 @@ dependencies = [
  "neo-locale",
  "neo-ui",
 ]
+
+[[package]]
+name = "neo-bluetooth"
+version = "0.1.0"
 
 [[package]]
 name = "neo-disc"
