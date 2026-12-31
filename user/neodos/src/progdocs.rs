@@ -302,13 +302,13 @@ pub const PAGES: [Page; 30] = [
             "Neo's own code (Rust), neo-wave.library; modelled on the 3DO CD Player (1993), CDTV (1991) and CD32 (1993).",
         ),
         first: [
-            ("SOUNDBOX (i GRAMOFON) otvara prozor sa WAV i MP3 fajlovima iz DH0:Music/.", "SOUNDBOX (or GRAMOPHONE) opens the window with the WAV and MP3 files of DH0:Music/."),
+            ("SOUNDBOX (i GRAMOFON) otvara prozor sa muzikom iz DH0:Music/: WAV, FLAC, MP3, OGG i Opus; SOUNDBOX <pesma> odmah pušta.", "SOUNDBOX (or GRAMOPHONE) opens the window with the music of DH0:Music/: WAV, FLAC, MP3, OGG and Opus; SOUNDBOX <song> plays it at once."),
             ("Strelice biraju, Enter pušta, Razmak pauzira.", "The arrows choose, Enter plays, Space pauses."),
             ("Esc pamti mesto; sledeći put Enter nastavlja.", "Esc keeps the place; next time Enter goes on."),
         ],
         keys_help: (
-            "Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik, O fascikla, V vizuelizator, R radio; SOUNDBOX SKIN; PRIRUCNIK SOUNDBOX, UCI SOUNDBOX.",
-            "Up, down, Enter, Space, N, P, S, left, right (5 s), the mouse; F1 help, F2 manual, O folder, V visualiser, R radio; SOUNDBOX SKIN; MANUAL SOUNDBOX, LEARN SOUNDBOX.",
+            "Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik, O fascikla, V vizuelizator, Q kvalitet, R radio; SOUNDBOX SKIN; PRIRUCNIK SOUNDBOX, UCI SOUNDBOX.",
+            "Up, down, Enter, Space, N, P, S, left, right (5 s), the mouse; F1 help, F2 manual, O folder, V visualiser, Q quality, R radio; SOUNDBOX SKIN; MANUAL SOUNDBOX, LEARN SOUNDBOX.",
         ),
     },
     Page {

@@ -4440,6 +4440,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 103 of 31 December 2026: full sound, FLAC, OGG and Opus (1530, 1531)
+
+The owner: *"All right, go on coding"*.
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1530 | music in stereo as it was recorded, 44.1 to 96 kHz and up to 24 bits, without gaps; the window says what the file is and what the card plays; clicks and chimes play over it | `SOUNDBOX QUALITY FULL\|SAVE\|EXACT`, Q in the window, Prefs › Sound; `SOUND$("rate"\|"bits"\|"quality"\|"card")` in Neo BASIC; hardware call 60, `fortress/src/music.rs`; the rate changer is a 32-point filter in `neo-sound.library` |
+| 1531 | FLAC, OGG and Opus just play, forward and back 5 seconds too; a whole disc in one FLAC file shows its tracks; a double click on a song plays it | `SOUNDBOX <song>`, `PLAY <song>`, `OPEN <song>`; `neo-wave.library` `flac`, `vorbis`, `opus`, `ogg`; FLAC and Vorbis are our own code, Opus is the vendored `opuscule` (MPL-2.0) |
+
+- Host tests next to ffmpeg: FLAC bit for bit (16 and 24 bits, mono, 5.1, a damaged file); Vorbis within half of a 16-bit step; Opus within a few 16-bit steps, because this decoder counts in whole numbers. A jump lands on the exact sample in all three.
+- In QEMU, on built-in and on USB sound: tones of 440 and 1000 Hz in both sides clean, no gaps inside a track. QEMU's USB card has only 48 kHz, so a USB card that changes its rate is not tried yet.
+- Fixed: `PLAY` on a folder with MP3 said that there was no music.
+- Not yet: about 0.2 s of silence between two tracks, surround Opus and Vorbis, tags and covers from the file (1533).
+- Not tried on a real PC yet. About 560 h (3.5 person-months). Running total about 327.5 person-months, 6.12 % of 5 350.
+
 ## Round 102 of 31 December 2026: keys, mouse, colours and letters for everyone (1505 to 1508)
 
 The owner: *"All right, go on coding"* (the table of the next twenty steps).

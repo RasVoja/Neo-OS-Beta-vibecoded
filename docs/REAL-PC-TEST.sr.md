@@ -630,6 +630,21 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gc. Pun zvuk, FLAC, OGG i Opus (31. decembar 2026, runda 103)
+
+Oko 10 minuta. Do sada probano samo u virtuelnoj mašini. Kopiraj nekoliko svojih pesama u `DH0:Music/`: jedan FLAC, jedan MP3, i OGG ili Opus ako imaš.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SOUNDBOX`, pusti MP3 koji dobro poznaješ, na svojim 2.0 zvučnicima | stereo, jasni visoki tonovi, bas na vuferu; bez krčanja i prekida |
+| 2 | Pročitaj sivi red ispod trake | brzina fajla i šta kartica svira, na primer *44,1 kHz, 16 bita; kartica svira 44,1 kHz*; pošalji sliku |
+| 3 | Pusti FLAC, najbolje od 24 bita i 96 kHz | svira; red kaže 24 bita i 96 kHz, ili da kartica svira 48 |
+| 4 | Strelica levo i desno nekoliko puta, pa Razmak dvaput | 5 sekundi nazad i napred, pauza i dalje, bez pucketanja |
+| 5 | Q tri puta | Štednja (tuplji zvuk, mono), Tačan, Pun; muzika ide dalje |
+| 6 | Dok muzika svira otvaraj i zatvaraj prozore i prevlači jedan | muzika ne staje i ne krči; zvuci sistema se čuju preko nje |
+| 7 | Dupli klik na pesmu u Fioci | Sound Box se otvara i pušta je |
+| 8 | Ako imaš ceo album u jednom FLAC fajlu sa cue spiskom unutra | njegove pesme su u spisku, sa brojem |
+
 ## 4gb. Tasteri, miš, boje i slova za svakoga (31. decembar 2026, runda 102)
 
 Oko 10 minuta. Do sada probano samo u virtuelnoj mašini.

@@ -9,6 +9,7 @@
 //!   pauses and goes on, N and P the next and previous track, the left
 //!   and right arrows go back and forward 5 seconds, S stops. F1 the
 //!   keys, F2 the manual, Esc keeps the place and closes.
+//! - WAV, FLAC, MP3, Ogg Vorbis and Opus (`deck.rs`, step 1531).
 //! - The music streams from the file a quarter of a second at a time, a
 //!   little ahead of the clock, so a pause stops it at once; after the
 //!   last track it stops. The place (folder, track, second) is kept in
@@ -1348,8 +1349,8 @@ fn once(shell: &mut Shell, arg: &str, start: Option<(Option<&str>, usize)>) -> O
         println!(
             "{}",
             tr(
-                "SOUNDBOX [<fascikla>]: Hi Fi Sound Box u prozoru, režim Disk (DH0:Music/ kad nema fascikle). SOUNDBOX SKIN <ime>. SOUNDBOX MINI ON|OFF: mini plejer na Traci. SOUNDBOX QUALITY FULL|SAVE|EXACT: kvalitet zvuka. F1 i F2 u prozoru.",
-                "SOUNDBOX [<folder>]: Hi Fi Sound Box in a window, Disc mode (DH0:Music/ when no folder is given). SOUNDBOX SKIN <name>. SOUNDBOX MINI ON|OFF: the mini player on the Bar. SOUNDBOX QUALITY FULL|SAVE|EXACT: the sound's quality. F1 and F2 in the window."
+                "SOUNDBOX [<fascikla> | <pesma>]: Hi Fi Sound Box u prozoru, režim Disk (DH0:Music/ kad nema fascikle): WAV, FLAC, MP3, OGG, Opus. SOUNDBOX SKIN <ime>. SOUNDBOX MINI ON|OFF: mini plejer na Traci. SOUNDBOX QUALITY FULL|SAVE|EXACT: kvalitet zvuka. F1 i F2 u prozoru.",
+                "SOUNDBOX [<folder> | <song>]: Hi Fi Sound Box in a window, Disc mode (DH0:Music/ when no folder is given): WAV, FLAC, MP3, OGG, Opus. SOUNDBOX SKIN <name>. SOUNDBOX MINI ON|OFF: the mini player on the Bar. SOUNDBOX QUALITY FULL|SAVE|EXACT: the sound's quality. F1 and F2 in the window."
             )
         );
         return None;
@@ -1967,8 +1968,8 @@ fn parent(at: &str) -> Txt {
 
 const MANUAL: [Pair; 15] = [
     ("Hi Fi Sound Box pušta muziku; režim Disk je CD plejer na stolu: disk koji se vrti, spisak pesama, dugmad.", "Hi Fi Sound Box plays music; Disc mode is the CD player on the desk: a spinning disc, the list of tracks, buttons."),
-    ("Otvaranje: Neo meni › Programi › Hi Fi Sound Box, ili SOUNDBOX [<fascikla>]. Bez fascikle uzima DH0:Music/ ili fasciklu gde si stao.", "Opening: Neo menu › Programs › Hi Fi Sound Box, or SOUNDBOX [<folder>]. Without a folder it takes DH0:Music/ or the folder where you stopped."),
-    ("Pesme su WAV i MP3 fajlovi fascikle, po imenu; levo je displej Hi-Fi linije (u izgledu Korenje gramofon sa pločom), desno spisak sa dužinama.", "The tracks are the folder's WAV and MP3 files, by name; on the left the Hi-Fi line's display (in the Roots look the turntable), on the right the list with lengths."),
+    ("Otvaranje: Neo meni › Programi › Hi Fi Sound Box, ili SOUNDBOX [<fascikla> ili <pesma>], ili dupli klik na pesmu. Bez fascikle uzima DH0:Music/ ili fasciklu gde si stao.", "Opening: Neo menu › Programs › Hi Fi Sound Box, or SOUNDBOX [<folder> or <song>], or a double click on a song. Without a folder it takes DH0:Music/ or the folder where you stopped."),
+    ("Pesme su muzika iz fascikle, po imenu: WAV, FLAC, MP3, OGG (Vorbis) i Opus; ceo disk u jednom FLAC fajlu sa cue spiskom unutra pokazuje svoje pesme; levo je displej Hi-Fi linije (u izgledu Korenje gramofon sa pločom), desno spisak sa dužinama.", "The tracks are the folder's music, by name: WAV, FLAC, MP3, OGG (Vorbis) and Opus; a whole disc in one FLAC file with its cue sheet inside shows its tracks; on the left the Hi-Fi line's display (in the Roots look the turntable), on the right the list with lengths."),
     ("Druga fascikla: O ili dugme O fascikla… otvara birač: diskovi (DH0:, USB0:…), fascikle sa brojem pesama, Enter otvara, prvi red pušta.", "Another folder: O or the O folder… button opens the chooser: the disks (DH0:, USB0:…), folders with their number of tracks, Enter opens, the first row plays."),
     ("V menja levu stranu: disk ili displej, spektar (16 traka) ili talas (osciloskop); pamti se.", "V changes the left side: disc or display, spectrum (16 bands) or wave (oscilloscope); it is kept."),
     ("Gore i dole biraju, Enter pušta; Razmak pauzira i nastavlja; N i P sledeća i prethodna; S stop.", "Up and down choose, Enter plays; Space pauses and goes on; N and P the next and previous; S stops."),
@@ -1980,7 +1981,7 @@ const MANUAL: [Pair; 15] = [
     ("Radio: taster R, Programi › Hi Fi Sound Box › Radio, ili RADIO. Prvi put Neo pita otvoreni katalog radio-browser.info za srpske stanice (šalje samo zemlju ili reč koju tražiš) i spisak čuva u DH0:radio/. Enter pušta; ime pesme je dole i na Traci. Opet R: novi spisak.", "The radio: the R key, Programs › Hi Fi Sound Box › Radio, or RADIO. The first time Neo asks the open directory radio-browser.info for Serbian stations (it sends only the country or the word you look for) and keeps the list in DH0:radio/. Enter plays; the song's name is below and on the Bar. R again: a new list."),
     ("Još stanica: RADIO LIST bih, RADIO GENRE narodna, RADIO FIND <reč>; svoja stanica: RADIO ADD http://… <ime> (DH0:radio/mine.m3u). Sviraju MP3 stanice preko http; https i AAC Neo još ne ume i kaže to. Radio se ne snima.", "More stations: RADIO LIST bih, RADIO GENRE jazz, RADIO FIND <word>; your own: RADIO ADD http://… <name> (DH0:radio/mine.m3u). MP3 stations over http play; https and AAC Neo cannot do yet, and says so. The radio is not recorded."),
     ("Kvalitet (Q, ili Podešavanja › Zvuk): Pun svira stereo kao u fajlu, 44,1 do 96 kHz i do 24 bita; kad kartica nema tu brzinu, Neo je menja i to piše ispod trake (44,1 kHz; kartica svira 48 kHz). Štednja: 24 kHz mono, za stare računare. Tačan: bit po bit, bez jačine u programu i bez zvukova stola. SOUNDBOX QUALITY FULL|SAVE|EXACT.", "Quality (Q, or Prefs › Sound): Full plays in stereo as in the file, 44.1 to 96 kHz and up to 24 bits; when the card does not have that rate, Neo changes it and says so under the bar (44.1 kHz; the card plays 48 kHz). Saving: 24 kHz mono, for old PCs. Exact: bit for bit, no volume in software and no desk sounds. SOUNDBOX QUALITY FULL|SAVE|EXACT."),
-    ("Ispod: WAV bilo koje brzine i 8 do 32 bita i MP3 (MPEG-1 i 2, Layer III, CBR i VBR) idu u red za muziku u jezgru (poziv 60), a kartica ih uzima bez prekida; brzinu menja filter od 32 tačke (neo-sound.library); MP3 dekoder je nanomp3, port minimp3-a. U Neo BASIC-u SOUND$(\"rate\") kaže brzinu kartice.", "Underneath: WAV of any rate and 8 to 32 bits and MP3 (MPEG-1 and 2, Layer III, CBR and VBR) go to the kernel's music queue (call 60) and the card takes them without a gap; a 32-point filter changes the rate (neo-sound.library); the MP3 decoder is nanomp3, a port of minimp3. In Neo BASIC SOUND$(\"rate\") tells the card's rate."),
+    ("Ispod: WAV bilo koje brzine i 8 do 32 bita, FLAC do 32 bita, MP3 (MPEG-1 i 2, Layer III, CBR i VBR), Vorbis i Opus idu u red za muziku u jezgru (poziv 60), a kartica ih uzima bez prekida; brzinu menja filter od 32 tačke (neo-sound.library); FLAC i Vorbis dekoderi su Neo kod, MP3 je nanomp3 (port minimp3-a), Opus je opuscule (port libopus-a). U Neo BASIC-u SOUND$(\"rate\") kaže brzinu kartice.", "Underneath: WAV of any rate and 8 to 32 bits, FLAC up to 32 bits, MP3 (MPEG-1 and 2, Layer III, CBR and VBR), Vorbis and Opus go to the kernel's music queue (call 60) and the card takes them without a gap; a 32-point filter changes the rate (neo-sound.library); the FLAC and Vorbis decoders are Neo's own code, MP3 is nanomp3 (a port of minimp3), Opus is opuscule (a port of libopus). In Neo BASIC SOUND$(\"rate\") tells the card's rate."),
 ];
 
 pub(crate) const LESSON: [Pair; 4] = [

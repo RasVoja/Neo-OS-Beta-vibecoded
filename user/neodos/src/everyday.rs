@@ -737,7 +737,11 @@ fn own_choice(ext: &str) -> Option<&'static str> {
 /// OPEN <file>: the command that opens it, by its type.
 pub fn open_file(shell: &Shell, file: &str) -> Option<Txt> {
     let file = file.trim();
-    if file.is_empty() || shell.open(file).map(neo_rt::close).is_none() {
+    if file.is_empty() {
+        return None;
+    }
+    if shell.open(file).map(neo_rt::close).is_none() {
+        println!("{} {}", tr("Nema fajla", "There is no file"), file);
         return None;
     }
     let ext = ext_of(file);

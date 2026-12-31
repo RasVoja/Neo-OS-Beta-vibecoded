@@ -224,12 +224,12 @@ Prve tri stvari:
 CD plejer na stolu: disk koji se vrti, spisak pesama, velika dugmad; pamti gde si stao.
 
 - **Zasnovano na:** Neo kod (Rust), neo-wave.library; ugledano na 3DO CD Player (1993), CDTV (1991) i CD32 (1993).
-- **Tasteri:** Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik, O fascikla, V vizuelizator, R radio; SOUNDBOX SKIN; PRIRUCNIK SOUNDBOX, UCI SOUNDBOX.
+- **Tasteri:** Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik, O fascikla, V vizuelizator, Q kvalitet, R radio; SOUNDBOX SKIN; PRIRUCNIK SOUNDBOX, UCI SOUNDBOX.
 - **Nalazi se sa:** F1, `HELP SOUNDBOX`
 
 Prve tri stvari:
 
-1. SOUNDBOX (i GRAMOFON) otvara prozor sa WAV i MP3 fajlovima iz DH0:Music/.
+1. SOUNDBOX (i GRAMOFON) otvara prozor sa muzikom iz DH0:Music/: WAV, FLAC, MP3, OGG i Opus; SOUNDBOX <pesma> odmah pušta.
 2. Strelice biraju, Enter pušta, Razmak pauzira.
 3. Esc pamti mesto; sledeći put Enter nastavlja.
 

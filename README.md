@@ -371,4 +371,4 @@ These documents were written before the system and the concept were separated, s
 
 Neo Boing Platinum OS is free software under the GNU General Public License, version 3 or (at your option) any later version. See [LICENSE](LICENSE).
 
-Third-party code kept in the tree under its own licence: `user/vendor/nanomp3-core` (the MP3 decoder in Gramophone, a Rust port of minimp3 by Robert B. Langer, MIT or Apache-2.0); the fonts in `system/fonts/` (see `LICENCES.txt` there).
+Third-party code kept in the tree under its own licence: `user/vendor/nanomp3-core` (the MP3 decoder in Gramophone, a Rust port of minimp3 by Robert B. Langer, MIT or Apache-2.0); `user/vendor/opuscule` (the Opus decoder in Hi Fi Sound Box, a Rust port of libopus, MPL-2.0, with the BSD licence of Xiph.Org for the original); the fonts in `system/fonts/` (see `LICENCES.txt` there).

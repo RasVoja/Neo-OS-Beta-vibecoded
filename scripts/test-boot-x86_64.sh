@@ -3731,6 +3731,50 @@ extra=""
 [ "$status" -eq 33 ] || fail "on-screen keyboard: exit status $status, expected 33"
 expect "^he$"
 
+# Steps 1530 and 1531 (round 103): FLAC with a cue sheet, OGG and Opus in the
+# Sound Box, in stereo at their own rates, on HD Audio; what the card got is
+# looked at.
+fresh_disk
+wav=$(mktemp -u).wav
+music=$(mktemp -d)
+mkdir "$music/Music"
+cp user/neo-wave/tests/disc.flac user/neo-wave/tests/tone.ogg user/neo-wave/tests/tone.opus "$music/Music"
+tar --format=ustar --owner=0 --group=0 --numeric-owner -rf "$rwdisk" -C "$music" Music
+rm -r "$music"
+extra="-monitor unix:$sock,server,nowait -audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0"
+python3 scripts/sendkeys.py "$sock" 4 "soundbox quality save\\r{sleep 1}soundbox quality full\\r{sleep 1}open dh0:Music/disc.flac\\r{sleep 8}{sendkey esc}{sleep 1}soundbox dh0:music/none.opus\\r{sleep 1}endcli\\r" &
+boot "neo.shell"
+extra=""
+[ "$status" -eq 33 ] || fail "FLAC, OGG and Opus: exit status $status, expected 33"
+expect "^Hi Fi Sound Box: [Dd][Hh]0:Music/ (4 tracks)."
+expect "^There is no file dh0:music/none.opus"
+python3 - "$wav" <<'PY' || fail "FLAC, OGG and Opus did not sound as they should"
+import math, struct, sys, wave
+w = wave.open(sys.argv[1])
+rate, ch = w.getframerate(), w.getnchannels()
+b = w.readframes(w.getnframes())
+s = struct.unpack("<%dh" % (len(b) // 2), b)
+step = rate // 10
+def tone(at, side, hz):
+    x = y = 0.0
+    for i in range(0, step, 2):
+        v, a = s[(at + i) * ch + side], 2 * math.pi * hz * i / rate
+        x += v * math.cos(a); y += v * math.sin(a)
+    return 4 * math.hypot(x, y) / step
+found = {}
+for at in range(0, len(s) // ch - step, step):
+    if max(map(abs, s[at * ch:(at + step) * ch:7])) < 2000:
+        continue
+    left = max((440, 660, 880, 1320), key=lambda h: tone(at, 0, h))
+    right = max((440, 660, 880, 1320), key=lambda h: tone(at, 1, h))
+    found[left, right] = found.get((left, right), 0) + 1
+print(rate, found)
+# Mono FLAC: 440 then 660 on both sides; the other two in stereo, twice.
+ok = all(found.get(k, 0) >= n for k, n in (((440, 440), 3), ((660, 660), 2), ((440, 880), 6), ((660, 1320), 10)))
+sys.exit(not ok)
+PY
+rm -f "$wav"
+
 # Round 6 (steps 274, 218, 215, 689, 691, 898, 899, 900, 578, 579, 263,
 # 260, 264, 265, 759, 761, 577).
 

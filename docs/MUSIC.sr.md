@@ -195,7 +195,7 @@ Vlasnik (27. decembar 2026): *"Gde je selektor fajlova? Sada pušta WAV; kada se
 | **Vizualizeri** | **V** menja: disk (Hi-Fi: displej), spektar (16 traka, 60 Hz do 9,6 kHz, LED boje), talas (osciloskop) onoga što se sada čuje; pamti se u `ENVARC:gramvis` | — |
 | **Birač fascikli** | **O** ili dugme *O fascikla…*: *Pusti ovu*, gore, diskovi, fascikle sa brojem pesama | `GRAMOFON <fascikla>` kao ranije |
 
-Još ne: FLAC i Ogg, CD uređaj, liste pesama preko više fascikli. Inspirisano: Winamp (1997), AmigaAMP (1999), ASL birač (1990), hi-fi linije 1980-ih (i Gorenjeva hi-fi linija).
+FLAC, OGG i Opus su stigli sa korakom 1531 (runda 103). Još ne: CD uređaj, liste pesama preko više fascikli. Inspirisano: Winamp (1997), AmigaAMP (1999), ASL birač (1990), hi-fi linije 1980-ih (i Gorenjeva hi-fi linija).
 
 ## M13: tvoja muzika sa svih strana, i rupe u lokalnom puštanju (usvojeno 31. decembra 2026, koraci 1530 do 1551)
 
@@ -203,8 +203,8 @@ Vlasnik (31. decembar 2026) je pitao kako Hi Fi Sound Box može bolje da radi sa
 
 | Rupa ili izvor | Danas u main-u | Korak | Verzija | Oko |
 | --- | --- | --- | --- | --- |
-| Kvalitet zvuka | WAV i MP3 pomešani u 16 bita mono, 24 kHz | 1530 pun stereo na frekvenciji fajla | 1.0 | 1,5 č-m |
-| FLAC, Ogg, Opus | još ne | 1531 | 1.0 | 2 č-m |
+| Kvalitet zvuka | **kodirano, prvi deo (runda 103)**; ranije: 16 bita mono, 24 kHz | 1530 pun stereo na frekvenciji fajla | 1.0 | 1,5 č-m |
+| FLAC, Ogg, Opus | **kodirano, prvi deo (runda 103)** | 1531 | 1.0 | 2 č-m |
 | AAC, ALAC, AIFF, WavPack, DSD | još ne (patente za AAC proveriti) | 1532 | 1.1 | 1 č-m |
 | Oznake i omoti | ID3 se preskače | 1533 (sa popravkom starih srpskih kodnih strana), 1535 uređivač i traženje po zvuku | 1.0, 1.1 | 3 č-m |
 | Biblioteka | jedna fascikla, do 40 pesama | 1534 | 1.0 | 2 č-m |
