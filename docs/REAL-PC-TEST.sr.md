@@ -605,6 +605,19 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4fk. Popravljen pad sa NVMe diskom: izveštaj o zdravlju diska (31. decembar 2026, update S-183)
+
+Oko 10 minuta, na instaliranom Neo-u (NVMe disk), posle osvežavanja na S-183. Do sada je Neo tražio od NVMe diska izveštaj o zdravlju u memoriju koju je već vratio sistemu, pa je disk pisao preko memorije drugog programa: Neo je mogao da stane sa Guru Meditation ubrzo posle starta, ili da prozor skoči.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pokreni Neo sa NVMe diska i ostavi ga na radnom stolu 10 minuta | **nema Guru Meditation**, nijedan prozor ne skače sam; slika ako se desi (zapiši broj) |
+| 2 | `DISKHEALTH` (ili `ZDRAVLJEDISKA`) | model tvog diska, temperatura, potrošen vek i ocena; pitaj tri puta zaredom, i dalje bez pada |
+| 3 | Pogledaj tanku traku stanja ispod trake menija | nema žutog reda o disku ako je disk zdrav; klik kaže zašto |
+| 4 | Nekoliko puta otvori i zatvori Pero, Hi Fi Sound Box i Fioku | sve se otvara i zatvara kao ranije |
+
+Isto kao lista: 1) 10 minuta na stolu, bez pada; 2) DISKHEALTH tri puta; 3) traka stanja; 4) programi se otvaraju i zatvaraju.
+
 ## 4fi. Pero otvara i čuva Word i LibreOffice dokumente (30. decembar 2026, korak 766, Perova polovina)
 
 Oko 10 minuta. Ponesi na stiku (ili stavi u `DH0:Documents/`) jedan pravi `.docx` iz Word-a i jedan `.odt` iz LibreOffice-a, najbolje sa naslovima, jakim slovima, listom, tabelom i slikom.

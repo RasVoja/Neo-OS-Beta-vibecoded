@@ -605,6 +605,19 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4fk. A crash with an NVMe disk fixed: the disk's health report (31 December 2026, update S-183)
+
+About 10 minutes, on the installed Neo (NVMe disk) after the update to S-183. Until now Neo asked the NVMe disk for its health report into memory it had already given back, so the disk wrote over another program's memory: Neo could stop with a Guru Meditation soon after the start, or a window could jump.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Start Neo from the NVMe disk and leave it at the desk for 10 minutes | **no Guru Meditation**, no window jumping by itself; photo if it happens (write down the number) |
+| 2 | `DISKHEALTH` (SR `ZDRAVLJEDISKA`) | your disk's model, temperature, life used and a verdict; ask it three times in a row, still no crash |
+| 3 | Look at the thin status strip under the menu bar | no amber line about the disk if the disk is healthy; a click says why |
+| 4 | Open and close Quill, Hi Fi Sound Box and the Drawer a few times | all open and close as before |
+
+Same as a list: 1) 10 minutes on the desk, no crash; 2) DISKHEALTH three times; 3) the status strip; 4) programs open and close.
+
 ## 4fi. Quill opens and saves Word and LibreOffice documents (30 December 2026, step 766, Quill's half)
 
 About 10 minutes. Bring on the stick (or put in `DH0:Documents/`) one real `.docx` from Word and one `.odt` from LibreOffice, best with headings, bold, a list, a table and a picture.
