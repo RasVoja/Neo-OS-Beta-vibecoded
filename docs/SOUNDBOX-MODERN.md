@@ -1,6 +1,6 @@
 # Hi Fi Sound Box with a modern face, and the same for every native program (draft, steps 1739 to 1760 proposed)
 
-*Serbian: [SOUNDBOX-MODERN.sr.md](SOUNDBOX-MODERN.sr.md). Status: **draft for the owner's decision, 31 December 2026**. Nothing here is in ROADMAP-1.0 yet. Numbers 1739 to 1760 were free on main and in the open pull requests (#415 to #420 hold 1700 to 1738) on 31 December 2026; check again before writing them in.*
+*Serbian: [SOUNDBOX-MODERN.sr.md](SOUNDBOX-MODERN.sr.md). Status: **adopted on 31 December 2026** (the owner: *"Usvoji sve, kako je predloženo"*), written into ROADMAP-1.0 (steps, priority with Quill's 1675 to 1690, the principle in the introduction) and CONTRIBUTING rule 12. Numbers 1739 to 1760 were free on main and in the open pull requests (#415 to #420 hold 1700 to 1738) on 31 December 2026; check again before writing them in.*
 
 The owner (31 December 2026): *"Generally I am happy with the ideas and planned functions of our native programs. We modernised Quill nicely; I would like to modernise the GUI and the functions of all our native programs the same way. As the example I take the music box, aka Gramophone, as a multi-purpose sound editor. It looks like an 8/16-bit program in its GUI, although it has good abilities."*
 
