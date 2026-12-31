@@ -39,8 +39,9 @@ jobs:
       - run: (sudo apt-get update || echo "apt-get update failed for a third-party source, using the Ubuntu lists") && sudo apt-get install -y qemu-system-x86 dosfstools mtools exfatprogs ntfs-3g
       - run: rustup show
       # A pretend Bluetooth adapter (step 627), from Google's Bumble (Apache 2.0).
-      - run: sudo pip install --break-system-packages bumble==0.0.236
-      - run: ./scripts/test-boot-x86_64.sh
+      # In a folder of its own: the runner's Python packages belong to Debian.
+      - run: python3 -m venv "$HOME/bumble" && "$HOME/bumble/bin/pip" install bumble==0.0.236
+      - run: BUMBLE="$HOME/bumble/bin/python" ./scripts/test-boot-x86_64.sh
       # Step 391: Neo Zen size limits (scripts/zen-limits.txt).
       - run: ./scripts/zen-check.sh
   aarch64:
