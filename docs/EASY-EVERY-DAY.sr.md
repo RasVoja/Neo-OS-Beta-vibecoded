@@ -83,3 +83,22 @@ Nije nađeno kao rupa, jer to već pokriva neki korak: istorija Isečaka, brze b
 | 1247 | Dan na jednoj pločici | Koji izvori, šta se računa kao danas, veličina pločice |
 
 Srpski ugao: datumi u mejlovima se razumeju na srpskom (*u petak u 10*, *23. decembra*), titlovi prate izabrano pismo, imena fajlova zadržavaju *č, ć, š, ž, đ*, a *Pošalji…* se prvo piše na srpskom.
+
+## 5. Spajanje onoga što Neo već ima (koraci 1484 do 1493, 31. decembar 2026)
+
+Vlasnik je pitao (31. decembar 2026) da li postoji još sinergije među funkcijama radi lakše upotrebe i usvojio svih deset odgovora (*„Saglasan, primeni”*). Nalaz: najveći dobitak sada dolazi od **spajanja** funkcija, ne od dodavanja. Koraci su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).
+
+| Korak | Šta spaja | Novo ili spoj | Verzija |
+| --- | --- | --- | --- |
+| 1484 | Jedna lestvica Mirno: Obično, Mirno, Fokus, Igra (991, 1225, 1185 do 1187, 922) | spoj | 1.0 |
+| 1485 | Jedna vremenska linija *Povratak* (920, 1202, Vremeplov, 1194, 880, 1212, 1356) | spoj | 1.0 |
+| 1486 | Obaveštenja sa istorijom *Šta sam propustio* i dugmadima | novo | 1.0 |
+| 1487 | *Pozovi pomoć*: pomoć porodice sa daljine, prvo samo gledanje (786) | novo | 1.1 |
+| 1488 | *Za koga je ovaj računar?* Dete, Odrasli, Stariji, Stručnjak (1222) | novo | 1.0 |
+| 1489 | Ime i posao: *Gramofon · muzika*, pretraga po poslu | novo | 1.0 |
+| 1490 | Jedna osoba svuda: mali spisak *Ljudi* za *Pošalji…*, Pismo, Razgovor | delimično novo | 1.0 |
+| 1491 | Nastavi posle restarta na jednoj kartici (697, 698, 1233) | mali spoj | 1.0 |
+| 1492 | Ažuriranje bez razmišljanja: dnevna provera, primena pri gašenju, *Šta je novo* (279, 280, 1194, 765) | mali spoj | 1.0 |
+| 1493 | Test lakoće sa pravim ljudima: deset svakodnevnih poslova i budžet klikova u CI-ju | novo | 1.0 |
+
+Tačka 11 liste (od sada): **jedan pojam, jedno mesto**. Nova funkcija koja radi ono što postojeća kontrola već radi (tišina, povratak, pretraga, podešavanja) pridružuje se toj kontroli, umesto da doda drugi prekidač. **1.0 raste za 6,5 č-m, 1.1 za 1,5 č-m.**

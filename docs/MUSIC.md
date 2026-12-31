@@ -193,7 +193,7 @@ The owner (27 December 2026): *"Where is the file selector? It plays WAV now; wh
 
 Not yet: FLAC and Ogg, the CD drive, playlists across folders. Inspired by: Winamp (1997), AmigaAMP (1999), the ASL requester (1990), 1980s hi-fi stacks (and Gorenje's own hi-fi line).
 
-## M13: your music from everywhere, and the holes in local playback (proposed 31 December 2026, steps 1530 to 1551)
+## M13: your music from everywhere, and the holes in local playback (adopted 31 December 2026, steps 1530 to 1551)
 
 The owner (31 December 2026) asked how Hi Fi Sound Box can work better with the online sources people already use, and to close every hole in local playback. The full table of 22 steps, the estimates and the legal notes are in [ROADMAP-1.0.md](ROADMAP-1.0.md) (*Your music from everywhere*). In short:
 

@@ -193,7 +193,7 @@ Vlasnik (27. decembar 2026): *"Gde je selektor fajlova? Sada pušta WAV; kada se
 
 Još ne: FLAC i Ogg, CD uređaj, liste pesama preko više fascikli. Inspirisano: Winamp (1997), AmigaAMP (1999), ASL birač (1990), hi-fi linije 1980-ih (i Gorenjeva hi-fi linija).
 
-## M13: tvoja muzika sa svih strana, i rupe u lokalnom puštanju (predloženo 31. decembra 2026, koraci 1530 do 1551)
+## M13: tvoja muzika sa svih strana, i rupe u lokalnom puštanju (usvojeno 31. decembra 2026, koraci 1530 do 1551)
 
 Vlasnik (31. decembar 2026) je pitao kako Hi Fi Sound Box može bolje da radi sa izvorima na mreži koje ljudi već koriste, i da se zatvori svaka rupa u lokalnom puštanju. Cela tabela od 22 koraka, procene i pravne napomene su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (*Tvoja muzika sa svih strana*). Ukratko:
 
