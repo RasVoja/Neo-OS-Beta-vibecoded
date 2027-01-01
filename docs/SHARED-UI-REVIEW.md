@@ -2,7 +2,7 @@
 
 **English** · [Srpski](SHARED-UI-REVIEW.sr.md) · 1 January 2027
 
-**Status: draft for the owner's decision.** Nothing here is coded and nothing is written into [ROADMAP-1.0.md](ROADMAP-1.0.md) yet. The proposals carry labels Z1 to Z18; step numbers are given only when the owner adopts them (the next free step on main today is 1784). Every person-month figure (pm, 1 pm = 160 hours) is an **estimate**.
+**Status: adopted** (the owner, 1 January 2027: *"Integriši"*, decisions D1 to D4 as recommended). Z1 to Z18 are steps **1784 to 1801** (Z1 = 1784 … Z18 = 1801) in [ROADMAP-1.0.md](ROADMAP-1.0.md) and [FEATURES.md](FEATURES.md); nothing is coded yet. Every person-month figure (pm, 1 pm = 160 hours) is an **estimate**.
 
 The owner asked (1 January 2027): *"Go through the OS shared features, menus and options once more and propose optimisations for easier use, choosing options, rationalising space, to be turned into a lighter and better shared UI, optimising how the OS works, and clarity of the interaction with the user and of their input. Give modern suggestions while keeping our Zen."*
 

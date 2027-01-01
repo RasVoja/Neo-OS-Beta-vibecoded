@@ -2,7 +2,7 @@
 
 [English](SHARED-UI-REVIEW.md) · **Srpski** · 1. januar 2027.
 
-**Stanje: nacrt za odluku vlasnika.** Ništa ovde nije kodirano i ništa još nije upisano u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Predlozi nose oznake Z1 do Z18; brojevi koraka dodeljuju se tek kad ih vlasnik usvoji (sledeći slobodan korak na main-u danas je 1784). Svaki broj čovek-meseci (č-m, 1 č-m = 160 sati) je **procena**.
+**Stanje: usvojeno** (vlasnik, 1. januar 2027: *„Integriši“*, odluke D1 do D4 po preporuci). Z1 do Z18 su koraci **1784 do 1801** (Z1 = 1784 … Z18 = 1801) u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) i [FEATURES.sr.md](FEATURES.sr.md); ništa još nije kodirano. Svaki broj čovek-meseci (č-m, 1 č-m = 160 sati) je **procena**.
 
 Vlasnik je tražio (1. januar 2027): *„Prođi još jednom OS shared features, menije, opcije i predloži optimizacije za lakše korišćenje, odabir opcija, racionalizaciju prostora, koju treba pretvoriti u olakšani a poboljšani zajednički UI, optimizaciju načina na koji OS radi, jasnoću interakcija sa korisnikom i njegovog inputa. Daj savremene sugestije a da se zadrži naš zen.“*
 
