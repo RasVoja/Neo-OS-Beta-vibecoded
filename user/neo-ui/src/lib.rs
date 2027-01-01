@@ -30,6 +30,8 @@
 
 #![cfg_attr(not(test), no_std)]
 
+pub mod shell;
+
 pub const NAME: &str = "neo-ui.library";
 pub const ALIAS: &str = "intuition.library";
 pub const VERSION: &str = "0.1";

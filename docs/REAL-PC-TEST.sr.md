@@ -630,6 +630,22 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gu. Kartice u Peru (1. januar 2027, runda 121)
+
+Oko 5 minuta. Za sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otvori Pero; klikni *Umetanje*, *Strana*, *Pregled*, *Prikaz*, *Početak* | dugmad ispod kartica se menjaju, strana ne skače |
+| 2 | Na *Početku*: obeleži reč, izaberi font, veličinu, B, boju | isto kao na staroj traci; liste se otvaraju ispod svog dugmeta |
+| 3 | Klikni strelicu desno, pa neku karticu | dugmad se sklone i vrate |
+| 4 | Dva puta desni klik na dugme | prvo kaže šta je, zatim je dugme i na kartici *Moje* |
+| 5 | F6, strelica dole, strelice, Enter | svako dugme radi i bez miša |
+| 6 | Podešavanja › Korisnik i profili › *Pero: dugmad*: Traka, Bez, Kartice | vraća se stara traka, zatim nema dugmadi, zatim kartice |
+| 7 | Win+L na drugi izgled dok je Pero otvoreno | kartice uzimaju boje izgleda |
+
+Isto kao lista: 1) prođi kroz kartice; 2) uredi reč; 3) skloni i vrati dugmad; 4) stavi dugme na Moje; 5) probaj F6; 6) probaj staru traku; 7) promeni izgled.
+
 ## 4gt. Glatka slova i prava masna (1. januar 2027, runda 120)
 
 Oko 5 minuta. Za sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**

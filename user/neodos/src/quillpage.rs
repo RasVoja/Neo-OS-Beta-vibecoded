@@ -809,6 +809,11 @@ impl Page {
     /// The strip under the buttons; what is on at the cursor is lit.
     pub fn draw_strip(&self, c: &Canvas, doc: &Doc, e: Env) {
         if self.paged() {
+            match crate::quilltabs::mode() {
+                0 => return crate::quilltabs::draw(self, c, doc, &Set::of(doc, self.kind, e.shell, e.folder)),
+                1 => {}
+                _ => return,
+            }
             return crate::quillstrip::draw(self, c, doc, &Set::of(doc, self.kind, e.shell, e.folder));
         }
         c.rect(0, TB, w(), SB, BAR);
@@ -856,7 +861,11 @@ impl Page {
     /// F6 and the arrows on the strip; the keys to type when one is
     /// pressed.
     pub fn strip_key(&mut self, on: bool) {
-        let n = if self.paged() { crate::quillstrip::ALL.len() } else { STYLES.len() };
+        let n = match (self.paged(), crate::quilltabs::on()) {
+            (true, true) => crate::quilltabs::count(),
+            (true, false) => crate::quillstrip::ALL.len(),
+            _ => STYLES.len(),
+        };
         if let Some(k) = self.strip {
             self.strip = Some(if on { (k + 1) % n } else { (k + n - 1) % n });
         }

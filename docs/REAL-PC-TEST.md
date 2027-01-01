@@ -630,6 +630,22 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gu. Quill's tabs (1 January 2027, round 121)
+
+About 5 minutes. So far tried only in tests and in a virtual machine. **Write down your BitLocker key before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Open Quill; click *Insert*, *Page*, *Review*, *View*, *Home* | the buttons under the tabs change, the page does not jump |
+| 2 | On *Home*: mark a word, pick a font, a size, B, a colour | the same as the old strip did; lists open under their button |
+| 3 | Click the arrow at the right, then a tab | the buttons fold away and come back |
+| 4 | Right click a button twice | first it says what it is, then the button is on the tab *Mine* too |
+| 5 | F6, arrow down, arrows, Enter | every button works without the mouse |
+| 6 | Prefs › User and profiles › *Quill: buttons*: Strip, None, Tabs | the old strip comes back, then no buttons, then the tabs |
+| 7 | Win+L to another look with Quill open | the tabs take the colours of the look |
+
+The same as a list: 1) click through the tabs; 2) format a word; 3) fold and unfold; 4) put a button on Mine; 5) try F6; 6) try the old strip; 7) change the look.
+
 ## 4gt. Smooth letters and real bold (1 January 2027, round 120)
 
 About 5 minutes. Tried only in the tests and in a virtual machine so far. **Write down the BitLocker key before the test.**

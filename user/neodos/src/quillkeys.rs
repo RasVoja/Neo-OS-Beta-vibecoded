@@ -123,6 +123,16 @@ pub fn action(name: &str) -> &'static [u8] {
     ACTS.iter().find(|a| a.0.eq_ignore_ascii_case(name)).map_or(b"", |a| a.3)
 }
 
+/// The words of an action, SR and EN, and its own name kept for good.
+pub fn known(name: &str) -> Option<(&'static str, &'static str, &'static str)> {
+    ACTS.iter().find(|a| a.0.eq_ignore_ascii_case(name)).map(|a| (a.0, a.1, a.2))
+}
+
+/// Its place in the list; the last number when there is none.
+pub fn place(name: &str) -> u8 {
+    ACTS.iter().position(|a| a.0 == name).map_or(u8::MAX, |k| k as u8)
+}
+
 /// The action of these bytes, or nothing.
 pub fn action_of(keys: &[u8]) -> &'static str {
     ACTS.iter().find(|a| a.3 == keys).map_or("", |a| a.0)

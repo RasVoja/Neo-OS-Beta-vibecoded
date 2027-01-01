@@ -73,7 +73,7 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 69] = [
+const PREFS: [Pref; 70] = [
     // Step 1563.
     p(
         LOOK,
@@ -511,6 +511,14 @@ const PREFS: [Pref; 69] = [
         "shelf",
         "TREASURY ADD|REMOVE <group>",
         "riznica treasury programi apps paketi packages",
+        false,
+    ),
+    p(
+        LOOK,
+        ("Kartice u Peru", "Quill's tabs"),
+        "quillbar",
+        "QUILL BAR TABS|STRIP|OFF, WORDS ON|OFF, ADD|REMOVE <action>",
+        "quill pero kartice traka dugmad tabs ribbon strip buttons",
         false,
     ),
     p(

@@ -11,7 +11,7 @@
 
 use crate::quillbig::{Big, Near};
 use crate::quillfont::{self, Fonts};
-use crate::quillwin::{h, w, Doc, ACCENT, INK, LH, MUTED, SELECT, TB};
+use crate::quillwin::{h, w, Doc, ACCENT, INK, LH, MUTED, SELECT};
 use crate::{quillwrite, Shell};
 use neo_gfx::{contrast, Canvas};
 use neo_page::big::Laid;
@@ -204,7 +204,7 @@ pub fn top(ruler: bool) -> i32 {
     if quillwrite::on() {
         return 0;
     }
-    TB + crate::quillpage::SB + if ruler { RULER } else { 0 }
+    crate::quilltabs::high() + if ruler { RULER } else { 0 }
 }
 
 impl Place {

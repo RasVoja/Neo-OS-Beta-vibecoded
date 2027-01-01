@@ -14,7 +14,7 @@ Quill (SR *Pero*) je Neov sopstveni program za pisanje: mali tekst procesor koji
 | --- | --- |
 | Počnete da pišete | Neo meni › Programi › *Quill*, ili dugme **+** za šablon: pismo, dopis, biografija, seminarski rad, faktura, pozivnica, recept |
 | Otvorite Word ili LibreOffice fajl | dupli klik na njega (i na USB stiku), ili F3: prozor sa svim diskovima levo |
-| Uredite izgled | označite reči, izaberite font, veličinu, **B**, *I*, boju na traci; prva lista na traci je stil (*Naslov, Naslov 1 do 3*); set stilova (*Klasično, Knjiga, Savremeno, Pisaća mašina, Srbija*) menja ceo dokument |
+| Uredite izgled | označite reči, izaberite font, veličinu, **B**, *I*, boju na kartici *Početak*; prva lista tamo je stil (*Naslov, Naslov 1 do 3*); set stilova (*Klasično, Knjiga, Savremeno, Pisaća mašina, Srbija*) menja ceo dokument |
 | Vidite stranu kako će se odštampati | F5: *Stranica* (papir), *Nacrt* (brzo pisanje), *Oznake* (šta je stvarno u fajlu) |
 | Pošaljete nekome | Ctrl+E: PDF, Word, LibreOffice, EPUB, HTML, Štampa |
 | Snimite | Ctrl+S, ili Esc (snima i zatvara) |
@@ -33,7 +33,7 @@ Quill (SR *Pero*) je Neov sopstveni program za pisanje: mali tekst procesor koji
 | 5 | **Srpski na strani** | poravnat tekst se deli na slogove po srpskim pravilima; fontovi sa latinicom i ćirilicom; „srpski navodnici” u biraču simbola (Ctrl+P); `CONVERT <fajl> TO CYR` ili `TO LAT` menja pismo | šabloni za dopis i seminarski rad, set stilova *Srbija*, datum kao *31. decembar 2026.* | Koristite obostrano poravnanje bez straha od ružnih rupa; za zvaničnu poštu krenite od šablona *Zvaničan dopis* |
 | 6 | **Pomoć bez modela (F8)** | kartica pored teksta sa ključnim rečenicama, datumima iz teksta (klik ga stavlja u *Danas*), srodnim fajlovima i sledećim korakom; nema oblaka, nema AI, ništa ne napušta računar | nalazi srpske datume, kao *5. januara* | Pritisnite F8 na dugom pismu ili ugovoru da vidite rokove u njemu, i jednim klikom ih stavite u *Danas* |
 | 7 | **Poništi na Ctrl+U, ponovi na Ctrl+R** | ne Z i Y, jer ta dva tastera menjaju mesto između srpske i engleske tastature | napravljeno za ljude koji svaki dan menjaju raspored | Naučite Ctrl+U jednom; na istom je mestu na svakom rasporedu |
-| 8 | **Samo miš ili samo tastatura** | svako dugme ima taster; F6 prolazi kroz traku stilova bez miša; desni klik daje meni za mesto na koje ste kliknuli | — | Prvo koristite dugmad, čitajte taster u meniju, i tasteri dođu sami |
+| 8 | **Samo miš ili samo tastatura** | svako dugme ima taster; F6 i strelice prolaze kroz kartice i dugmad; desni klik daje meni za mesto na koje ste kliknuli | — | Prvo koristite dugmad, čitajte taster u meniju, i tasteri dođu sami |
 | 9 | **Isti Quill u Neo DOS-u** | svaka funkcija je i komanda: `QUILL EXPORT pismo.odt PDF`, `QUILL COUNT`, `QUILL STYLE`, `QUILL PAGE A4 MARGINS 2.5`, `QUILL TABLE 3x4`; skripta može da napravi sto pisama | i srpska imena komandi (`PERO OTVORI`) | Ostavite ovo za kasnije; kad isto radite deseti put, tražite skriptu |
 | 10 | **PDF koji izgleda kao strana** | PDF nosi svoje fontove i reči u njemu mogu da se traže; tu su i EPUB, HTML i posao za LaserJet štampač (`.pcl`) | — | Šaljite PDF ustanovama koje traže "fajl koji ne može da se menja"; `.docx` šaljite onima koji će ga menjati |
 | 11 | **Brzo pisanje bez imena** | `QUILL WRITE <tekst>` čuva belešku u `DH0:Documents/`, sa imenom iz prvog reda; tu su i `QUILL LETTER`, `QUILL MAIL`, `QUILL MAP` | — | Koristite `QUILL WRITE` za misao koju hoćete da sačuvate za dve sekunde |

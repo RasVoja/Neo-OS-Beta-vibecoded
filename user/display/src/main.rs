@@ -6032,6 +6032,19 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             85,
             &["quill write mode sound off", "quill write mode sound on"],
         ),
+        // Step 1675: Quill's tabs.
+        Ctl::Choice(
+            ("Pero: dugmad", "Quill: buttons"),
+            &[("Kartice", "Tabs"), ("Traka", "Strip"), ("Bez", "None")],
+            91,
+            &["quill bar tabs", "quill bar strip", "quill bar off"],
+        ),
+        Ctl::Switch(
+            ("Pero: reči ispod sličica", "Quill: words under the pictures"),
+            92,
+            "quill bar words on",
+            "quill bar words off",
+        ),
         Ctl::Drop(
             ("Režim pisanja: papir", "Writing mode: paper"),
             &[("Bela", "White"), ("Krem", "Cream"), ("Noć", "Night")],
@@ -6468,6 +6481,8 @@ fn prefs_now(id: u8) -> Option<u64> {
         84 | 85 => Some(QUILL.load(Ordering::Relaxed) >> (id - 60) & 1),
         86 | 87 => Some(QUILL.load(Ordering::Relaxed) >> ((id - 86) * 2 + 26) & 3),
         88 => Some(QUILL.load(Ordering::Relaxed) >> 30 & 7),
+        91 => Some(QUILL.load(Ordering::Relaxed) >> 40 & 3),
+        92 => Some(QUILL.load(Ordering::Relaxed) >> 42 & 1),
         89 => Some((LETTERS.0.load(Ordering::Relaxed) + 3) % 4),
         90 => Some(LETTERS.1.load(Ordering::Relaxed) - 9),
         83 => Some(QUILL.load(Ordering::Relaxed) >> 20 & 1),

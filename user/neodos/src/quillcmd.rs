@@ -222,6 +222,9 @@ pub fn command(shell: &mut Shell, first: &str, rest: &str) -> bool {
     } else if is("keys", "tasteri") {
         // Step 1662.
         crate::quillkeys::dos(shell, rest);
+    } else if is("bar", "traka") {
+        // Step 1675.
+        crate::quilltabs::dos(rest);
     } else if is("fix", "ispravljac") {
         // Step 1663.
         crate::quillfix::dos(shell, rest);

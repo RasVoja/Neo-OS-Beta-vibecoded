@@ -34,6 +34,7 @@ use crate::quillpaper::Set;
 use crate::quillphrase::{self, Got, Picker};
 use crate::quillpics::Moment;
 use crate::quillstyle::{self, Hold};
+use crate::quilltabs;
 use crate::quillwrite;
 use crate::{tr, Shell};
 use core::sync::atomic::{AtomicBool, AtomicU32, Ordering::Relaxed};
@@ -851,7 +852,9 @@ fn draw_frame(
     page: &Page,
     (words, marked): (usize, usize),
 ) {
-    draw_buttons(c, doc.changed);
+    if !page.paged() || crate::quilltabs::mode() == 1 {
+        draw_buttons(c, doc.changed);
+    }
     // The status line; in the printed view the link's address in it.
     let y = h() - LH - 6;
     c.rect(0, y, w(), LH + 6, BAR);
@@ -962,12 +965,12 @@ fn draw_help(c: &Canvas) {
             "Write as on paper; Enter is a new paragraph. F5: page, draft, marks.",
         ),
         (
-            "Traka: stil, font, veličina, B I U, boja, marker, poravnanje, liste,",
-            "The strip: style, font, size, B I U, colour, marker, alignment, lists,",
+            "Početak: stil, font, veličina, B I U, boja, marker, poravnanje, liste,",
+            "Home: style, font, size, B I U, colour, marker, alignment, lists,",
         ),
         (
-            "tabela, slika, pasus, strana, + šabloni; F6 i strelice bez miša.",
-            "table, picture, paragraph, page, + templates; F6 and arrows: no mouse.",
+            "kartice Umetanje, Strana, Pregled, Prikaz; F6 i strelice bez miša.",
+            "the tabs Insert, Page, Review, View; F6 and arrows: no mouse.",
         ),
         (
             "Lenjir: vuci uvlake i margine, klik stavlja tabulator.",
@@ -2048,7 +2051,14 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     }
                     if page.strip.is_some() && esc == 0 && b != 0x1B {
                         // F6: Enter or Space presses the strip's button.
-                        if matches!(b, b'\r' | b'\n' | b' ') {
+                        let press = matches!(b, b'\r' | b'\n' | b' ');
+                        if press && page.paged() && quilltabs::on() {
+                            // A tab opens and the keys stay on the bar.
+                            match quilltabs::enter(page.strip.unwrap_or(0)) {
+                                quilltabs::Done::Type(keys) => ctx.feed(keys),
+                                _ => continue,
+                            }
+                        } else if press {
                             ctx.feed(page.strip_press());
                         }
                         page.strip = None;
@@ -2241,7 +2251,10 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                                 note = tr_static("Kartica nije otvorena.", "The card did not open.");
                             }
                         }
-                        (3, b'U') if styled => page.strip = if page.strip.is_some() { None } else { Some(0) },
+                        (3, b'U') if styled && (!page.paged() || quilltabs::mode() < 2) => {
+                            let first = if page.paged() && quilltabs::on() { quilltabs::first() } else { 0 };
+                            page.strip = if page.strip.is_some() { None } else { Some(first) };
+                        }
                         (3, b'n') if styled => page.ask(&doc, Ask::Picture),
                         (3, k @ b'a'..=b'o') if styled => {
                             // The style strip (step 1433), in both views.
@@ -2312,6 +2325,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                         }
                         _ if help => help = false,
                         (2, k @ (b'C' | b'D')) if page.strip.is_some() => page.strip_key(k == b'C'),
+                        (2, k @ (b'A' | b'B')) if page.strip.is_some() => {
+                            if page.paged() && quilltabs::on() {
+                                page.strip = page.strip.map(|s| quilltabs::row(s, k == b'B'));
+                            }
+                        }
                         (2, k @ (b'A' | b'B' | b'C' | b'D' | b'H' | b'F')) => {
                             if shift {
                                 anchor.get_or_insert(doc.at);
@@ -2610,7 +2628,23 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     }
                     redraw = true;
                 }
-                Event::Click { x, y, .. } if y < TB && !quillwrite::on() => {
+                Event::Click { x, y, buttons }
+                    if page.paged() && quilltabs::on() && y < quilltabs::high() && !quillwrite::on() =>
+                {
+                    // Step 1675: the tabs and their buttons.
+                    match quilltabs::click(x, y, buttons) {
+                        quilltabs::Done::Type(keys) => ctx.feed(keys),
+                        quilltabs::Done::Say(words) => count_note = words,
+                        quilltabs::Done::Nothing => {}
+                    }
+                    page.ask = None;
+                    page.strip = None;
+                    help = false;
+                    redraw = true;
+                }
+                Event::Click { x, y, .. }
+                    if y < TB && !quillwrite::on() && (!page.paged() || quilltabs::mode() == 1) =>
+                {
                     // A button on the strip types its keys (round 56).
                     if let Some(k) = button_hit(x) {
                         ctx.feed(BUTTONS[k].2);
@@ -2618,7 +2652,9 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     help = false;
                     redraw = true;
                 }
-                Event::Click { x, y, buttons } if styled && y < y0() - 4 && !quillwrite::on() => {
+                Event::Click { x, y, buttons }
+                    if styled && y < y0() - 4 && !quillwrite::on() && (!page.paged() || quilltabs::mode() == 1) =>
+                {
                     // The style strip (step 1433). The right button says
                     // what a button of the page view is.
                     if buttons & 2 != 0 && page.paged() {
