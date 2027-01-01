@@ -4,13 +4,19 @@ Sysfont and ChiKareGo2 ship unchanged (ChiKareGo2 as TTF; see README and
 OFL-Sysfont.txt). The others are cut smaller by scripts/make-fonts.py: fewer
 letters, no instructions. Where a licence keeps a name for the original, the
 cut font has another name. Anyone may use and change the cut fonts under the
-same licences. On BOOT: the files are packed and seen unpacked.
+same licences. Kerning, ligatures and the Serbian italic forms stay where the
+original has them (step 1687). On BOOT: the files are packed and seen unpacked.
 
 ========================================================================
 Noto Sans  (NotoSans-Regular, -Bold, -Italic; cut from Google Fonts)
 Licence: SIL OFL 1.1
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 Licence (from the font): This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.
+
+========================================================================
+Noto Emoji  (NotoEmoji-Regular.ttf; a small set, cut from Google Fonts)
+Licence: SIL OFL 1.1
+Copyright 2013, 2022 Google Inc. All Rights Reserved.
 
 ========================================================================
 Noto Serif  (NotoSerif-Regular, -Bold, -Italic; cut from Google Fonts)

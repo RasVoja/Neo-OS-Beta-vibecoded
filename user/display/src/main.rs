@@ -4786,6 +4786,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::Dos("wizard", ("Vodiči…", "Guides…")),
             MAct::Dos("note list", ("DreamCatcher › Beleške (Win+D)", "DreamCatcher › Notes (Win+D)")),
             MAct::Dos("basic", ("Neo BASIC", "Neo BASIC")),
+            // Step 1689.
+            MAct::Dos("chart", ("Grafikon (CHART)", "Chart (CHART)")),
             MAct::X(&MAct::Dos("lux", ("Radnje programa (LUX)", "Program actions (LUX)"))),
             MAct::X(&MAct::Dos("link", ("Napravi link (LINK)", "Make a link (LINK)"))),
             // Steps 245 to 247: assigns (the menu had ASSIGN twice).

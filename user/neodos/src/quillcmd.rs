@@ -132,14 +132,64 @@ pub fn renamed(file: &str, ext: &str) -> Txt {
     t
 }
 
+/// `QUILL FONTS <file>` (step 1688): the fonts it names, and what stands
+/// in for those that are not here.
+fn fonts_of(shell: &Shell, file: &str) -> bool {
+    let done = laid(shell, file, |s| {
+        for n in quillfont::named(s.t, &s.sheet) {
+            let why = n.why.text();
+            let as_ = quillfont::names()[n.family as usize].as_str();
+            if n.why == quillfont::Why::Here {
+                println!("  {}: {}", n.name.as_str(), tr(why.0, why.1));
+            } else {
+                println!("  {} -> {}: {}", n.name.as_str(), as_, tr(why.0, why.1));
+            }
+        }
+    });
+    done.is_some()
+}
+
+/// `QUILL FONTS INSTEAD "Calibri" "Roboto"|OFF`.
+fn instead(shell: &Shell, name: Option<&str>, to: Option<&str>) -> bool {
+    let (Some(name), Some(to)) = (name, to) else {
+        println!("QUILL FONTS INSTEAD \"Calibri\" \"Roboto\"|OFF");
+        return true;
+    };
+    if quillfont::ready(shell) {
+        let family = quillfont::names().iter().position(|n| n.as_str().eq_ignore_ascii_case(to));
+        if family.is_none() && !one_of(to, &["off", "ne"]) {
+            println!("{}: {}", to, tr("tog fonta nema ovde.", "that font is not here."));
+            crate::scripts::set_rc(10);
+        } else {
+            quillfont::instead(name, family);
+            match family {
+                Some(_) => println!("{} {}: {}", tr("Umesto", "In place of"), name, to),
+                None => println!("{}: {}", name, tr("Neo opet bira sam.", "Neo picks by itself again.")),
+            }
+        }
+        quillfont::closed();
+    }
+    true
+}
+
 /// One of the words above; false: not one of them.
 pub fn command(shell: &mut Shell, first: &str, rest: &str) -> bool {
     let is = |a: &str, b: &str| first.eq_ignore_ascii_case(a) || first.eq_ignore_ascii_case(b);
     let mut w = Words(rest);
     if is("fonts", "fontovi") {
+        match w.next() {
+            Some(x) if one_of(x, &["instead", "umesto"]) => return instead(shell, w.next(), w.next()),
+            Some(file) => return fonts_of(shell, file),
+            None => {}
+        }
         if quillfont::ready(shell) {
-            for k in 0..quillfont::names().len() {
-                println!("  {}", quillfont::names()[k].as_str());
+            for r in quillfont::rows() {
+                let g = quillfont::GROUPS[(r & 7) as usize % quillfont::GROUPS.len()];
+                if r & quillfont::GROUP != 0 {
+                    println!("{}:", tr(g.0, g.1));
+                } else {
+                    println!("  {}", quillfont::names()[*r as usize].as_str());
+                }
             }
             println!(
                 "  {}",

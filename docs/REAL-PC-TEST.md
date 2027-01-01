@@ -630,6 +630,23 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gw. Quill: finer type, fonts, a chart (1 January 2027, round 123)
+
+About 7 minutes. So far tried only in tests and in a virtual machine. **Write down your BitLocker key before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Quill type *град, потпис, Ђорђе* in Cyrillic, then italics, font PT Serif | г д п т in italics look as in a Serbian book, not a Russian one |
+| 2 | Paste an emoji from a Windows file | a black and white emoji, not a box |
+| 3 | Open the list of fonts; click a star | the fonts are in groups, the favourite on top |
+| 4 | Open a Word file; *File › Fonts* | it says what stands in for which font, and why |
+| 5 | In the Drawer double-click a .ttf, then *Install* | the font is in Quill's list, in the group Mine |
+| 6 | Make a table of names and numbers, stand in it, *Insert › Chart*, choose *Pie*, *Done* | the pie is under the table, in the look's colours |
+| 7 | Double-click the pie, change a number, choose *Bars*, *Done* | the chart changes where it stands |
+| 8 | Save as .docx and open it in Word; export a PDF | the chart is there too |
+
+The same as a list: 1) Serbian italics; 2) an emoji; 3) a star; 4) replaced fonts; 5) install a font; 6) a pie from a table; 7) change it; 8) Word and PDF.
+
 ## 4gv. Quill: side panel, small bar, paper (1 January 2027, round 122)
 
 About 7 minutes. So far tried only in tests and in a virtual machine. **Write down your BitLocker key before the test.**

@@ -277,7 +277,10 @@ pub fn set(p: &mut Panel, word: &Word, s: &Say) -> bool {
         |names: &[(&str, &str)]| names.iter().position(|n| t.eq_ignore_ascii_case(n.0) || t.eq_ignore_ascii_case(n.1));
     let mut numbers = t.split(' ').filter_map(|x| x.parse::<i32>().ok());
     let at = match p.what {
-        What::Fonts => crate::quillfont::names().iter().position(|n| n.as_str().eq_ignore_ascii_case(t)),
+        What::Fonts => crate::quillfont::names()
+            .iter()
+            .position(|n| n.as_str().eq_ignore_ascii_case(t))
+            .map(crate::quillfont::row_of),
         What::Sizes => {
             p.write(t);
             return true;
@@ -486,7 +489,7 @@ pub fn picked(p: &Panel, pick: Option<u32>) {
             t.push("print");
             numbers(&mut t, &[0, 1, 2]);
         }
-        What::Zoom | What::Templates | What::Count => return,
+        What::Zoom | What::Templates | What::Count | What::Used => return,
     }
     add(t.as_str());
 }

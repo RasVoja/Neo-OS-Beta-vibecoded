@@ -630,6 +630,23 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gw. Pero: lep slog, fontovi, grafikon (1. januar 2027, runda 123)
+
+Oko 7 minuta. Za sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Peru ukucaj ćirilicom *град, потпис, Ђорђе*, pa kurziv, font PT Serif | г д п т u kurzivu izgledaju kao u srpskoj knjizi, ne kao u ruskoj |
+| 2 | Nalepi emotikon iz Windows fajla | vidi se crno-beo emotikon, ne kvadratić |
+| 3 | Otvori spisak fontova; klik na zvezdicu | fontovi su po grupama, omiljeni je na vrhu |
+| 4 | Otvori Word fajl; *Fajl › Fontovi* | piše koji je font čime zamenjen i zašto |
+| 5 | U Fioci dva puta klikni na neki .ttf, pa *Instaliraj* | font je na spisku u Peru, u grupi Moji |
+| 6 | Napravi tabelu sa imenima i brojevima, stani u nju, *Umetanje › Grafikon*, izaberi *Pita*, *Gotovo* | pita je ispod tabele, u bojama izgleda |
+| 7 | Dva puta klikni na pitu, promeni broj, izaberi *Trake*, *Gotovo* | grafikon se menja na istom mestu |
+| 8 | Sačuvaj kao .docx i otvori u Word-u; izvezi PDF | grafikon se vidi i tamo |
+
+Isto kao lista: 1) srpski kurziv; 2) emotikon; 3) zvezdica; 4) zamene fontova; 5) instaliraj font; 6) pita iz tabele; 7) promeni je; 8) Word i PDF.
+
 ## 4gv. Pero: bočni panel, mala traka, papir (1. januar 2027, runda 122)
 
 Oko 7 minuta. Za sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**

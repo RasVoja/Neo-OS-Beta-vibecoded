@@ -1,5 +1,8 @@
 # What is new in this release (step 765): one line each, Serbian|English, newest first.
 # Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Grafikon u Peru: stani u tabelu, Umetanje › Grafikon, i pita, trake, stubovi ili linija su u tekstu; dva klika ga menjaju (CHART)|A chart in Quill: stand in a table, Insert › Chart, and a pie, bars, columns or a line is in the text; two clicks change it (CHART)
+Fontovi u Peru po grupama i sa zvezdicom; piše čime je koji zamenjen i zašto; dupli klik na .ttf pa Instaliraj (QUILL FONTS)|Fonts in Quill in groups and with a star; it says what stands in for which and why; double click a .ttf, then Install (QUILL FONTS)
+Lepši slog: srpska kurzivna ćirilica, parovi slova, fi, i emotikoni umesto kvadratića, isto u PDF-u (FONTS SHAPE)|Finer typesetting: Serbian italic Cyrillic, letter pairs, fi, and emoji in place of boxes, the same in a PDF (FONTS SHAPE)
 Panel u Peru: font, pasus, strana i stilovi pored strane, sve se vidi odmah (Prikaz › Panel)|Quill's panel: font, paragraph, page and styles beside the page, shown at once (View › Panel)
 Obeležiš reči mišem i mala traka stane iznad njih: font, veličina, B, boja, link|Mark words with the mouse and a small bar stands over them: font, size, B, colour, link
 Strana u Peru: klizač za zum, strane jedna pored druge, krem i noćni papir, taman sto|The page in Quill: a zoom slider, pages side by side, cream and night paper, a dark desk

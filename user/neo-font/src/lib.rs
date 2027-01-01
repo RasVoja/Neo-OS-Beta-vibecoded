@@ -22,9 +22,10 @@ mod tests;
 
 pub mod draw;
 pub mod screen;
+pub mod shape;
 
 pub const ALIAS: &str = "diskfont.library";
-pub const VERSION: &str = "0.2";
+pub const VERSION: &str = "0.3";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Error {

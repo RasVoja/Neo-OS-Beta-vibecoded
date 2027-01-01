@@ -23,7 +23,7 @@ use neo_rt::println;
 
 type Pair = (&'static str, &'static str);
 
-const GUIDE: [Pair; 26] = [
+const GUIDE: [Pair; 28] = [
     (
         "Pero je program za pisanje, mali Word: običan tekst (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) i Word (.docx). Vrsta dolazi od imena fajla.",
         "Quill is the writing program, a small word processor: plain text (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) and Word (.docx). The kind comes from the file's name.",
@@ -128,9 +128,17 @@ const GUIDE: [Pair; 26] = [
         "Brzo pisanje bez imena: PERO PIŠI <tekst> čuva u DH0:Documents/ sa imenom iz prvog reda.",
         "Quick writing without a name: QUILL WRITE <text> keeps it in DH0:Documents/, named from the first line.",
     ),
+    (
+        "Grafikon za minut: stani u tabelu (ili obeleži redove), Umetanje › Grafikon. Izaberi pitu, trake, stubove ili liniju, dopiši naslov, Gotovo. Dva klika na grafikon opet otvaraju tabelu. Enter ide na sledeće polje, Ctrl+V lepi tabelu iz Excela ili Calca.",
+        "A chart in a minute: stand in a table (or mark its rows), Insert › Chart. Choose a pie, bars, columns or a line, write a title, Done. Two clicks on the chart open its table again. Enter goes to the next cell, Ctrl+V pastes a table from Excel or Calc.",
+    ),
+    (
+        "Spisak fontova je po grupama, a zvezda (klik ili *) stavlja font na vrh. Fajl › Fontovi kaže čime je koji zamenjen i zašto. Svoj font dodaješ duplim klikom na .ttf u Fioci, pa Instaliraj.",
+        "The list of fonts is in groups, and a star (a click or *) puts a font on top. File › Fonts says what stands in for which one, and why. Your own font: two clicks on a .ttf in the Drawer, then Install.",
+    ),
 ];
 
-const REFERENCE: [Pair; 56] = [
+const REFERENCE: [Pair; 59] = [
     (
         "QUILL OPEN <fajl> [PAGE|DRAFT|MARKS]  prozor za pisanje",
         "QUILL OPEN <file> [PAGE|DRAFT|MARKS]  the writing window",
@@ -159,6 +167,15 @@ const REFERENCE: [Pair; 56] = [
     (
         "QUILL PAPER NIGHT DESK DARK   papir i sto na ekranu",
         "QUILL PAPER NIGHT DESK DARK   paper and desk on the screen",
+    ),
+    ("CHART tabela.csv PIE TO slika.svg   grafikon; SR GRAFIKON", "CHART table.csv PIE TO picture.svg   a chart"),
+    (
+        "QUILL FONTS <fajl>   fontovi dokumenta i čime su zamenjeni",
+        "QUILL FONTS <file>   a document's fonts and what shows them",
+    ),
+    (
+        "QUILL FONTS INSTEAD \"Calibri\" \"Roboto\"|OFF   svoja zamena",
+        "QUILL FONTS INSTEAD \"Calibri\" \"Roboto\"|OFF   your own choice",
     ),
     (
         "QUILL STYLE <fajl> H1 size=20 color=#2040a0 .b   stil",

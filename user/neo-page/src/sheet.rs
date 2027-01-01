@@ -39,6 +39,8 @@ pub struct Face {
     pub color: u32,
     /// `COLOR | rgb`, 0: none.
     pub mark: u32,
+    /// Cyrillic of another language than Serbian: its own italic letters.
+    pub other: bool,
 }
 
 /// The fonts and pictures the page needs to know about.
@@ -46,6 +48,11 @@ pub trait Types {
     fn font(&self, name: &str) -> u8;
     /// How far the next letter is.
     fn wide(&self, face: &Face, ch: char) -> i32;
+    /// How much further the second of two letters stands for being next to
+    /// the first; mostly less than nothing (step 1687).
+    fn near(&self, _face: &Face, _a: char, _z: char) -> i32 {
+        0
+    }
     /// Over and under the line.
     fn tall(&self, face: &Face) -> (i32, i32);
     /// A picture's width and height in pixels.
@@ -76,6 +83,7 @@ const NOTHING: Put = Put {
         raise: 0,
         color: 0,
         mark: 0,
+        other: false,
     },
 };
 
@@ -203,6 +211,7 @@ fn face_of(a: &Attrs, ty: &dyn Types) -> Face {
         raise: a.raise.unwrap_or(0),
         color: a.color.unwrap_or(0),
         mark: 0,
+        other: false,
     }
 }
 
@@ -441,6 +450,11 @@ impl Rows<'_, '_> {
             if l.ch == '\n' {
                 w = 0;
             }
+            if n > 0 && tab.is_none() && row[n - 1].face == face && joins(row[n - 1].l.ch) && joins(l.ch) {
+                let k = self.ty.near(&face, row[n - 1].l.ch, l.ch);
+                row[n - 1].w += k;
+                at_x += k;
+            }
             row[n] = Put { l: *l, x: 0, w, face };
             n += 1;
             at_x += w;
@@ -461,6 +475,18 @@ impl Rows<'_, '_> {
     fn dash(&self, ps: &[Put]) -> i32 {
         self.ty.wide(ps.last().map_or(&self.face, |p| &p.face), '-')
     }
+}
+
+/// Letters that are set by pairs: no spaces, tabs or pictures.
+fn joins(ch: char) -> bool {
+    !matches!(ch, ' ' | '\t' | '\n' | '\u{A0}' | OBJECT)
+}
+
+/// Whether a paragraph's Cyrillic is another language's: it has a letter
+/// Serbian and Macedonian do not write.
+pub fn other_cyrillic(t: &str) -> bool {
+    t.as_bytes().iter().any(|b| matches!(b, 0xD0..=0xD2))
+        && t.chars().any(|c| matches!(c, 'й' | 'щ'..='я' | 'Й' | 'Щ'..='Я' | 'ё' | 'Ё' | 'є' | 'і' | 'ї' | 'ґ' | 'ў'))
 }
 
 /// How far a raised letter goes up (down when negative).
@@ -517,7 +543,8 @@ pub fn lay_in(t: &str, kind: Kind, r: (usize, usize), st: &mut State, with: &Dre
         // A style's space over it is its own, the text's is not added.
         let a = Attrs { before: sheet.get(style).before.or(normal.before), page: false, ..a };
         let a = if matches!(b.what, What::Cell { .. }) { a } else { a.over(&own) };
-        let face = face_of(&a, ty);
+        let mut face = face_of(&a, ty);
+        face.other = other_cyrillic(t.get(b.inner.0..b.inner.1).unwrap_or(""));
         let line = a.line.unwrap_or(115) as i32;
         let set = Set {
             left: x0,

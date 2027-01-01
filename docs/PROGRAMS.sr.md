@@ -25,23 +25,24 @@ Pisano uputstvo za Neo radni sto i osnovne programe (korak 734). Svaka strana ov
 | 17 | Bluetooth (BLUETOOTH) | Bežični miševi, tastature, slušalice i telefoni: uparivanje sa brojem, zvuk, fajlovi u oba smera uz pitanje. |
 | 18 | Formati dokumenata (FILTERS) | Šta Pero čita i piše: Word, ODT, RTF i stari dokumenti (QL Quill, WordStar, Amiga); svaki se može isključiti. |
 | 19 | Fontovi (FONTS) | Svi fontovi za Pero, svaki napisan sobom: obično, masno, koso i oboje. |
-| 20 | Stara pisma (CHARSET) | Nalazi tekstove u starim kodnim stranama (YUSCII, DOS, Windows, Mac) i pravi od njih UTF-8. |
-| 21 | Snaps | USB kamera: fotografija, kratak film, stop-motion, ubrzani snimak i list sveske ispravljen u JPEG. |
-| 22 | Sonic Catcher | Snima zvuk: mikrofon, linijski ulaz ili USB mikrofon, u WAV; merači, talas i spisak snimaka. |
-| 23 | Zvučni fontovi | Zvuk za svaki od 40 trenutaka sistema: font po izgledu, ili tvoj iz uređivača. |
-| 24 | Uređivač ikona | Menja boje seta ikona i uzima pojedine ikone iz drugih setova; sto i Fioka se menjaju odmah. |
-| 25 | Lekcije | Kratke lekcije za programe, sa karticom koja stoji pored programa i proverava korak. |
-| 26 | Birač boja | Jedan birač boja za ceo Neo: klizači, pirotski ćilim, boje ikona, skorašnje boje i pipeta. |
-| 27 | Tastatura na ekranu | Kucanje samo mišem, prekidačem ili pokazivačem glavom, u bilo koji program: US, srpska latinica i ćirilica, sa predlozima reči. |
-| 28 | Tastatura i miš | Tasteri i miš po tvojoj ruci: spori i odbojni tasteri, ponavljanje, miš sa brojčane tastature, brzina, leva ruka, dupli klik, točkić. |
-| 29 | Podešeno za ovaj PC | Meri devet poslova na tvom računaru i čuva najbrži način za svaki; ostaje samo ono što je bar 10 % brže. |
-| 30 | DreamCatcher beleške | Brza beleška sa bilo kog mesta; beleške su običan tekst na tvom disku. |
-| 31 | Danas | Zadaci za danas i fajlovi na kojima si radio, na jednom mestu. |
-| 32 | Neo BASIC | Programski jezik ugrađen u Neo: naredbe na srpskom i engleskom, a Neo DOS i programi su mu na dohvat ruke. |
-| 33 | Podešavanja | Sva podešavanja na jednom mestu, po grupama; pretraga razume i reči iz Windowsa, Mac-a i Amige. |
-| 34 | Tablica | Male tabele sa formulama iz fajlova .csv i .xlsx. |
-| 35 | Arena 22 | Borba robota iz kokpita: Beograd na vodi 2126, tri runde, miš i tasteri. |
-| 36 | Putnik | Neov pregledač. Danas otvara prozor O Putniku i pamti linkove; veb strane dolaze uz Linux kutiju. |
+| 20 | Grafikon (CHART) | Od male tabele pravi pitu, trake, stubove ili liniju, za Pero ili kao sliku PNG i SVG. |
+| 21 | Stara pisma (CHARSET) | Nalazi tekstove u starim kodnim stranama (YUSCII, DOS, Windows, Mac) i pravi od njih UTF-8. |
+| 22 | Snaps | USB kamera: fotografija, kratak film, stop-motion, ubrzani snimak i list sveske ispravljen u JPEG. |
+| 23 | Sonic Catcher | Snima zvuk: mikrofon, linijski ulaz ili USB mikrofon, u WAV; merači, talas i spisak snimaka. |
+| 24 | Zvučni fontovi | Zvuk za svaki od 40 trenutaka sistema: font po izgledu, ili tvoj iz uređivača. |
+| 25 | Uređivač ikona | Menja boje seta ikona i uzima pojedine ikone iz drugih setova; sto i Fioka se menjaju odmah. |
+| 26 | Lekcije | Kratke lekcije za programe, sa karticom koja stoji pored programa i proverava korak. |
+| 27 | Birač boja | Jedan birač boja za ceo Neo: klizači, pirotski ćilim, boje ikona, skorašnje boje i pipeta. |
+| 28 | Tastatura na ekranu | Kucanje samo mišem, prekidačem ili pokazivačem glavom, u bilo koji program: US, srpska latinica i ćirilica, sa predlozima reči. |
+| 29 | Tastatura i miš | Tasteri i miš po tvojoj ruci: spori i odbojni tasteri, ponavljanje, miš sa brojčane tastature, brzina, leva ruka, dupli klik, točkić. |
+| 30 | Podešeno za ovaj PC | Meri devet poslova na tvom računaru i čuva najbrži način za svaki; ostaje samo ono što je bar 10 % brže. |
+| 31 | DreamCatcher beleške | Brza beleška sa bilo kog mesta; beleške su običan tekst na tvom disku. |
+| 32 | Danas | Zadaci za danas i fajlovi na kojima si radio, na jednom mestu. |
+| 33 | Neo BASIC | Programski jezik ugrađen u Neo: naredbe na srpskom i engleskom, a Neo DOS i programi su mu na dohvat ruke. |
+| 34 | Podešavanja | Sva podešavanja na jednom mestu, po grupama; pretraga razume i reči iz Windowsa, Mac-a i Amige. |
+| 35 | Tablica | Male tabele sa formulama iz fajlova .csv i .xlsx. |
+| 36 | Arena 22 | Borba robota iz kokpita: Beograd na vodi 2126, tri runde, miš i tasteri. |
+| 37 | Putnik | Neov pregledač. Danas otvara prozor O Putniku i pamti linkove; veb strane dolaze uz Linux kutiju. |
 
 ## 1. Neo DOS
 
@@ -300,16 +301,30 @@ Prve tri stvari:
 Svi fontovi za Pero, svaki napisan sobom: obično, masno, koso i oboje.
 
 - **Zasnovano na:** Neo kod, neo-font.library; fontovi su slobodni: Noto, PT, Liberation, DejaVu i drugi (FONTS:LICENCES.txt).
-- **Tasteri:** Strelice, + i - veličina, S: tim fontom piše sistem (Noto Sans, PT Sans, Inter), desni klik, Esc; FONTS LIST, CHECK, SYSTEM "PT Sans" 11, SYSTEM OFF.
+- **Tasteri:** Strelice, + i - veličina, S: tim fontom piše sistem (Noto Sans, PT Sans, Inter), desni klik, Esc; FONTS LIST, CHECK, SYSTEM "PT Sans" 11, SYSTEM OFF, VIEW, INSTALL, STAR, SHAPE. Zvezdica (*): omiljeni.
 - **Nalazi se sa:** F1, `HELP FONTS`
 
 Prve tri stvari:
 
 1. Strelice ili klik biraju font; desno je kako izgleda.
 2. Dole piše koji font zamenjuje, na primer Arial.
-3. Svoj .ttf kopiraj u DH0:Fonts/ i biće na spisku.
+3. Dva klika na svoj .ttf u Fioci, pa Instaliraj.
 
-## 20. Stara pisma (CHARSET)
+## 20. Grafikon (CHART)
+
+Od male tabele pravi pitu, trake, stubove ili liniju, za Pero ili kao sliku PNG i SVG.
+
+- **Zasnovano na:** Neo kod, neo-chart.library; brojevi ostaju u samoj slici (PNG), pa se grafikon opet otvara.
+- **Tasteri:** Strelice, Enter, Tab; Ctrl+V tabela, Ctrl+N nov red, Ctrl+D briše red, Ctrl+G pa P T S L vrsta, Ctrl+S gotovo; CHART troskovi.csv PIE TITLE "Maj" TO maj.svg.
+- **Nalazi se sa:** F1, `HELP CHART`
+
+Prve tri stvari:
+
+1. Ukucaj ime, Enter, broj, Enter; slika se menja uz kucanje.
+2. Gore izaberi pitu, trake, stubove ili liniju i upiši naslov.
+3. Gotovo ga stavlja u dokument ili pita gde da ga sačuva.
+
+## 21. Stara pisma (CHARSET)
 
 Nalazi tekstove u starim kodnim stranama (YUSCII, DOS, Windows, Mac) i pravi od njih UTF-8.
 
@@ -323,7 +338,7 @@ Prve tri stvari:
 2. Čitaj uzorak: ako su č, ć, š i ž dobri, Enter.
 3. Stari fajl ostaje pored novog, kao .old.
 
-## 21. Snaps
+## 22. Snaps
 
 USB kamera: fotografija, kratak film, stop-motion, ubrzani snimak i list sveske ispravljen u JPEG.
 
@@ -337,7 +352,7 @@ Prve tri stvari:
 2. 1 do 5 biraju šta radiš, Razmak je okidač.
 3. Sve je u DH0:Documents/Snaps/ i ne ide nigde drugde.
 
-## 22. Sonic Catcher
+## 23. Sonic Catcher
 
 Snima zvuk: mikrofon, linijski ulaz ili USB mikrofon, u WAV; merači, talas i spisak snimaka.
 
@@ -351,7 +366,7 @@ Prve tri stvari:
 2. R počinje i završava snimak, Razmak ga pušta.
 3. L pravi glasniju kopiju, E otvara snimak u Talasu.
 
-## 23. Zvučni fontovi
+## 24. Zvučni fontovi
 
 Zvuk za svaki od 40 trenutaka sistema: font po izgledu, ili tvoj iz uređivača.
 
@@ -365,7 +380,7 @@ Prve tri stvari:
 2. ZVUCNIFONT UREDI otvara prozor sa svim trenucima.
 3. S čuva tvoj font u SOUNDS: i pali ga.
 
-## 24. Uređivač ikona
+## 25. Uređivač ikona
 
 Menja boje seta ikona i uzima pojedine ikone iz drugih setova; sto i Fioka se menjaju odmah.
 
@@ -379,7 +394,7 @@ Prve tri stvari:
 2. C otvara birač boja sa pipetom.
 3. S čuva kao tvoj set; F vraća fabričke boje.
 
-## 25. Lekcije
+## 26. Lekcije
 
 Kratke lekcije za programe, sa karticom koja stoji pored programa i proverava korak.
 
@@ -393,7 +408,7 @@ Prve tri stvari:
 2. P je probaš u samom programu.
 3. Na kartici: Proveri, pa Dalje.
 
-## 26. Birač boja
+## 27. Birač boja
 
 Jedan birač boja za ceo Neo: klizači, pirotski ćilim, boje ikona, skorašnje boje i pipeta.
 
@@ -407,7 +422,7 @@ Prve tri stvari:
 2. P, pa klik bilo gde na stolu: uzima tu boju.
 3. Enter uzima boju; kod je u ostavi, Ctrl+V ga kuca.
 
-## 27. Tastatura na ekranu
+## 28. Tastatura na ekranu
 
 Kucanje samo mišem, prekidačem ili pokazivačem glavom, u bilo koji program: US, srpska latinica i ćirilica, sa predlozima reči.
 
@@ -421,7 +436,7 @@ Prve tri stvari:
 2. Klikni nekoliko slova, pa predloženu reč iznad njih.
 3. Bez klika: Podešavanja › Pristupačnost › Taster se kuca zadržavanjem.
 
-## 28. Tastatura i miš
+## 29. Tastatura i miš
 
 Tasteri i miš po tvojoj ruci: spori i odbojni tasteri, ponavljanje, miš sa brojčane tastature, brzina, leva ruka, dupli klik, točkić.
 
@@ -435,7 +450,7 @@ Prve tri stvari:
 2. Probaj odmah dole: kucaj, pa dupli klik.
 3. F8 vraća sve kako je bilo na početku.
 
-## 29. Podešeno za ovaj PC
+## 30. Podešeno za ovaj PC
 
 Meri devet poslova na tvom računaru i čuva najbrži način za svaki; ostaje samo ono što je bar 10 % brže.
 
@@ -449,7 +464,7 @@ Prve tri stvari:
 2. Koristi: čuva najbrže načine za ovaj računar.
 3. Vrati: svuda običan način.
 
-## 30. DreamCatcher beleške
+## 31. DreamCatcher beleške
 
 Brza beleška sa bilo kog mesta; beleške su običan tekst na tvom disku.
 
@@ -463,7 +478,7 @@ Prve tri stvari:
 2. ZABELEZI bez reči pokazuje beleške.
 3. POMOZI BELESKE DODAJ stavlja one sa datumom u Danas.
 
-## 31. Danas
+## 32. Danas
 
 Zadaci za danas i fajlovi na kojima si radio, na jednom mestu.
 
@@ -477,7 +492,7 @@ Prve tri stvari:
 2. DANAS DODAJ predaj izveštaj do petka
 3. DANAS GOTOVO 1 skida prvi zadatak.
 
-## 32. Neo BASIC
+## 33. Neo BASIC
 
 Programski jezik ugrađen u Neo: naredbe na srpskom i engleskom, a Neo DOS i programi su mu na dohvat ruke.
 
@@ -491,7 +506,7 @@ Prve tri stvari:
 2. BASIC <fajl.bas> pokreće program.
 3. Posle greške otkucaj HELP: objasni je.
 
-## 33. Podešavanja
+## 34. Podešavanja
 
 Sva podešavanja na jednom mestu, po grupama; pretraga razume i reči iz Windowsa, Mac-a i Amige.
 
@@ -505,7 +520,7 @@ Prve tri stvari:
 2. Klikni grupu, pa prekidač: važi odmah.
 3. PREFS FIND <reč> nalazi podešavanje.
 
-## 34. Tablica
+## 35. Tablica
 
 Male tabele sa formulama iz fajlova .csv i .xlsx.
 
@@ -519,7 +534,7 @@ Prve tri stvari:
 2. SHEET <fajl> CELL B2 pokazuje ćeliju i njenu formulu.
 3. SHEET <fajl> SAVE <novi.xlsx> čuva u drugom obliku.
 
-## 35. Arena 22
+## 36. Arena 22
 
 Borba robota iz kokpita: Beograd na vodi 2126, tri runde, miš i tasteri.
 
@@ -533,7 +548,7 @@ Prve tri stvari:
 2. W A S D vozi, miš okreće, levi taster puca.
 3. Esc pauzira i vraća pokazivač; Esc još jednom izlazi.
 
-## 36. Putnik
+## 37. Putnik
 
 Neov pregledač. Danas otvara prozor O Putniku i pamti linkove; veb strane dolaze uz Linux kutiju.
 

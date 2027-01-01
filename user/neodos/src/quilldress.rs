@@ -22,6 +22,8 @@ use neo_page::sheet::{Face, Types};
 pub enum What {
     Styles,
     Fonts,
+    /// The fonts of the document and what shows them.
+    Used,
     Sizes,
     Colour,
     Marker,
@@ -230,7 +232,8 @@ impl Panel {
     fn rows(&self) -> usize {
         match self.what {
             What::Styles => NAMES.len() + SETS.len(),
-            What::Fonts => quillfont::names().len(),
+            What::Fonts => quillfont::rows().len(),
+            What::Used => quillfont::last_named().len(),
             What::Sizes => SIZES.len(),
             What::Zoom => ZOOMS.len() + 2,
             What::Table => TABLE.len(),
@@ -243,6 +246,7 @@ impl Panel {
     fn row_tall(&self) -> i32 {
         match self.what {
             What::Styles | What::Fonts => 24,
+            What::Used => 42,
             _ => 18,
         }
     }
@@ -257,7 +261,8 @@ impl Panel {
         let y = (crate::quillpaper::top(false) + 2).max(self.y.min(h() - LH - 230));
         let wide = match self.what {
             What::Styles => 250,
-            What::Fonts => 260,
+            What::Fonts => 290,
+            What::Used => 430,
             What::Sizes => 70,
             What::Zoom => 190,
             What::Table | What::Picture => 290,
@@ -380,7 +385,10 @@ impl Panel {
                 _ => self.change(on),
             },
             _ if self.rows() > 0 => {
-                self.sel = step(self.sel, self.rows());
+                self.sel = match self.what {
+                    What::Fonts => quillfont::next_row(self.sel, on),
+                    _ => step(self.sel, self.rows()),
+                };
                 self.show();
             }
             _ => {}
@@ -428,7 +436,7 @@ impl Panel {
                         return neo_page::rich::decimal(t).map_or(Answer::Stay, |v| Answer::Pick(1000 + v / 50));
                     }
                     What::Grid => return Answer::Pick((((self.sel >> 4) + 1) << 4 | ((self.sel & 15) + 1)) as u32),
-                    _ => return Answer::Pick(self.sel as u32),
+                    _ => return self.pick(self.sel),
                 }
             }
             0x08 | 0x7F => cut(&mut self.typed),
@@ -449,13 +457,39 @@ impl Panel {
 
     /// The next font whose name begins with the letter.
     fn jump(&mut self, b: u8) {
-        let n = quillfont::names();
-        for k in 1..=n.len() {
-            let k = (self.sel + k) % n.len();
-            if n[k].as_str().as_bytes().first().is_some_and(|c| c.eq_ignore_ascii_case(&b)) {
+        let (r, n) = (quillfont::rows(), quillfont::names());
+        if b == b'*' {
+            return self.star(self.sel);
+        }
+        for k in 1..=r.len() {
+            let k = (self.sel + k) % r.len();
+            if r[k] & quillfont::GROUP == 0
+                && n[r[k] as usize].as_str().as_bytes().first().is_some_and(|c| c.eq_ignore_ascii_case(&b))
+            {
                 self.sel = k;
                 return self.show();
             }
+        }
+    }
+
+    /// The font of a row among the favourites, or no more.
+    fn star(&mut self, row: usize) {
+        if let Some(k) = quillfont::rows().get(row).filter(|r| **r & quillfont::GROUP == 0) {
+            let k = *k as usize;
+            quillfont::star(k);
+            self.sel = quillfont::row_of(k);
+            self.show();
+        }
+    }
+
+    /// The row as the document's side takes it: a font's own number.
+    fn pick(&self, k: usize) -> Answer {
+        match self.what {
+            What::Fonts => match quillfont::rows().get(k) {
+                Some(r) if r & quillfont::GROUP == 0 => Answer::Pick(*r as u32),
+                _ => Answer::Stay,
+            },
+            _ => Answer::Pick(k as u32),
         }
     }
 
@@ -535,8 +569,11 @@ impl Panel {
             }
             _ => {
                 let k = self.top + ((y - by - 4).max(0) / self.row_tall()) as usize;
-                if k < self.rows() {
-                    Answer::Pick(k as u32)
+                if self.what == What::Fonts && x > bx + bw - 36 && x < bx + bw - 10 {
+                    self.star(k);
+                    Answer::Stay
+                } else if k < self.rows() {
+                    self.pick(k)
                 } else {
                     Answer::Stay
                 }
@@ -569,7 +606,13 @@ impl Panel {
                 None => ("Sačuvaj ovaj dokument kao šablon", "Save this document as a template"),
             },
             What::Fonts => {
-                t.push(quillfont::names()[k].as_str());
+                let r = quillfont::rows()[k];
+                let g = quillfont::GROUPS[(r & 7) as usize % 6];
+                if r & quillfont::GROUP != 0 {
+                    t.push(tr(g.0, g.1).as_str());
+                } else {
+                    t.push(quillfont::names()[r as usize].as_str());
+                }
                 return t;
             }
             What::Sizes => {
@@ -634,8 +677,29 @@ impl Panel {
         match self.what {
             What::Fonts => {
                 // Its own letters; a font of signs says its name plainly.
-                let f = Face { font: k as u8, half: 26, ..Face::default() };
-                quillfont::text(c, &f, x + 10, yy + 17, t.as_str(), 17, INK);
+                let r = quillfont::rows()[k];
+                if r & quillfont::GROUP != 0 {
+                    c.text(x + 8, yy + 5, t.as_str(), 1, ACCENT);
+                    return;
+                }
+                let f = Face { font: r, half: 26, ..Face::default() };
+                quillfont::text(c, &f, x + 20, yy + 17, t.as_str(), 17, INK);
+                let star = if quillfont::favourite(r as usize) { ("★", ACCENT) } else { ("☆", 0x9A968C) };
+                quillfont::text(c, &Face { font: 15, ..f }, x + bw - 32, yy + 18, star.0, 17, star.1);
+            }
+            What::Used => {
+                let n = &quillfont::last_named()[k];
+                let (own, mut px) = (quillfont::names()[n.family as usize], x + 10);
+                let f = Face { font: n.family, half: 26, ..Face::default() };
+                if n.why != quillfont::Why::Here {
+                    c.text(px, yy + 4, n.name.as_str(), 1, INK);
+                    px += neo_gfx::text_width(n.name.as_str(), 1) + 8;
+                    c.text(px, yy + 4, "→", 1, ACCENT);
+                    px += 18;
+                }
+                quillfont::text(c, &f, px, yy + 17, own.as_str(), 17, INK);
+                let why = n.why.text();
+                c.text(x + 10, yy + 22, tr(why.0, why.1).as_str(), 1, crate::quillwin::MUTED);
             }
             What::Styles if k < NAMES.len() => {
                 let a = s.sheet.s[k];

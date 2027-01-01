@@ -124,7 +124,8 @@ impl Objects {
 struct Sign {
     font: u8,
     glyph: u16,
-    ch: char,
+    /// What it says: more than one letter when they grew together.
+    ch: [char; 3],
 }
 
 struct Book<'a> {
@@ -136,7 +137,7 @@ struct Book<'a> {
 }
 
 impl Book<'_> {
-    fn sign(&mut self, font: usize, glyph: u16, ch: char) {
+    fn sign(&mut self, font: usize, glyph: u16, ch: [char; 3]) {
         if !self.used[font].has(glyph) {
             self.used[font].add(glyph);
             if let Some(s) = self.signs.get_mut(self.signs_n) {
@@ -191,11 +192,28 @@ impl Sheet<'_> {
         let mut now: Option<usize> = None;
         // Where the pen is after the last letter, in 1/64 twips.
         let mut pen = 0i64;
-        for (ch, x) in letters {
-            if matches!(ch, '\t' | '\n' | neo_page::OBJECT) {
+        let mut ahead = [letters.next(), letters.next(), letters.next()];
+        let mut step = || {
+            let now = ahead[0];
+            ahead = [ahead[1], ahead[2], letters.next()];
+            (now, ahead)
+        };
+        while let (Some((ch, x)), then) = step() {
+            if quillfont::unseen(ch) || matches!(ch, '\t' | '\n' | neo_page::OBJECT) {
                 continue;
             }
-            let (k, g) = quillfont::find(f, ch);
+            let next = then[..2].iter().map_while(|l| l.map(|l| l.0));
+            let mut says = [ch, '\0', '\0'];
+            let (k, g) = match quillfont::grown(f, core::iter::once(ch).chain(next.clone())) {
+                Some((k, g, n)) => {
+                    for (s, c) in says[1..n].iter_mut().zip(next) {
+                        *s = c;
+                        step();
+                    }
+                    (k, g)
+                }
+                None => quillfont::find(f, ch),
+            };
             let Some(o) = quillfont::outline(k) else { continue };
             if now != Some(k) {
                 if now.is_some() {
@@ -227,7 +245,7 @@ impl Sheet<'_> {
             }
             pen = pen - back * size as i64 * 64 / 1000 + o.advance(g) as i64 * size as i64 * 64 / o.em as i64;
             let _ = write!(self.c, "<{:04X}>", g);
-            book.sign(k, g, ch);
+            book.sign(k, g, says);
         }
         if now.is_some() {
             self.c.raw(b"] TJ ET\n");
@@ -520,8 +538,10 @@ pub fn pdf(s: &Set, file: &str) -> Option<(i32, usize)> {
             let _ = write!(u, "{} beginbfchar\n", n);
             for x in it.by_ref().take(n) {
                 let _ = write!(u, "<{:04X}> <", x.glyph);
-                for c in x.ch.encode_utf16(&mut [0; 2]) {
-                    let _ = write!(u, "{:04X}", c);
+                for ch in x.ch.into_iter().filter(|c| *c != '\0') {
+                    for c in ch.encode_utf16(&mut [0; 2]) {
+                        let _ = write!(u, "{:04X}", c);
+                    }
                 }
                 u.raw(b">\n");
             }

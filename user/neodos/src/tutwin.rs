@@ -96,6 +96,13 @@ const FORMATS: Chapter = Chapter {
         (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI FORMATI.", "LEARN FILTERS.")]),
     ],
 };
+const CHARTS: Chapter = Chapter {
+    title: ("Lekcija: prvi grafikon", "Lesson: a first chart"),
+    sections: &[
+        (("Koraci", "Steps"), &crate::quillchart::LESSON),
+        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI GRAFIKON.", "LEARN CHART.")]),
+    ],
+};
 const FILM: Chapter = Chapter {
     title: ("Lekcija: prvi film za tri minuta", "Lesson: a first film in three minutes"),
     sections: &[
@@ -179,7 +186,7 @@ pub struct Lesson {
 use Check::{New, Quill, See, There};
 
 /// The lessons, in the order of the list.
-pub static LESSONS: [Lesson; 15] = [
+pub static LESSONS: [Lesson; 16] = [
     Lesson {
         key: ("PRVI", "FIRST"),
         chapter: &FIRST,
@@ -276,6 +283,13 @@ pub static LESSONS: [Lesson; 15] = [
         chapter: &FORMATS,
         line: ("Formati: stari dokument u Peru", "Formats: an old document in Quill"),
         cmd: "filters",
+        checks: &[See, See, See],
+    },
+    Lesson {
+        key: ("GRAFIKON", "CHART"),
+        chapter: &CHARTS,
+        line: ("Grafikon: pita od tri broja", "Chart: a pie from three numbers"),
+        cmd: "chart",
         checks: &[See, See, See],
     },
     Lesson {

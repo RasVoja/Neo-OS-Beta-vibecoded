@@ -665,6 +665,34 @@ pub fn sheet<'a>(set: &[&'a str; 8]) -> Sheet<'a> {
     s
 }
 
+/// The fonts a document names: in its first lines and in the braces.
+pub fn fonts_used<'a>(t: &'a str, f: &mut dyn FnMut(&'a str)) {
+    let front = front(t).0;
+    let end = front.len();
+    let mut from = 0;
+    while let Some(k) = t[from..].find("font") {
+        let at = from + k;
+        from = at + 4;
+        let rest = &t[from..];
+        let line = t[..at].rfind('\n').map_or(0, |n| n + 1);
+        let before = &t[line..at];
+        let value = if at < end && before.is_empty() {
+            rest.strip_prefix(':').map(|v| v.split('\n').next().unwrap_or("").trim().trim_matches('"'))
+        } else if at < end || before.rfind('{') > before.rfind('}') {
+            let Some(v) = rest.strip_prefix('=') else { continue };
+            Some(match v.strip_prefix('"') {
+                Some(q) => q.split('"').next().unwrap_or(""),
+                None => v.split([' ', '}', '\n']).next().unwrap_or(""),
+            })
+        } else {
+            None
+        };
+        if let Some(v) = value.filter(|v| !v.is_empty() && v.len() <= 64) {
+            f(v);
+        }
+    }
+}
+
 /// A line of attributes, not of words.
 pub fn is_attrs(line: &str) -> bool {
     crate::md::attr_line(line).is_some()

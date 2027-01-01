@@ -108,7 +108,8 @@ impl<'a> Set<'a> {
         // Another paper, margin or style: all of it again.
         let front = rich::front(s.t).0;
         let sum = front.bytes().fold(0xCBF2_9CE4_8422_2325u64, |h, c| (h ^ c as u64).wrapping_mul(0x100_0000_01B3));
-        let sum = (sum ^ crate::quillstyle::usual() as u64).wrapping_mul(0x100_0000_01B3) | 1;
+        let sum = (sum ^ crate::quillstyle::usual() as u64).wrapping_mul(0x100_0000_01B3);
+        let sum = (sum ^ quillfont::era() as u64).wrapping_mul(0x100_0000_01B3) | 1;
         if big.paged_for.replace(sum) != sum {
             big.paged.borrow_mut().reset(sheet::State::new(&s.paper), big.parts.borrow().count());
         }
@@ -579,6 +580,7 @@ impl Place {
             }
         }
         let base = py(r.y + r.base);
+        let mut skip = 0;
         for (k, p) in r.letters.iter().enumerate() {
             let f = &p.face;
             let y = base - self.px(sheet::lift(f));
@@ -592,7 +594,15 @@ impl Place {
             }
             // A word on a marker keeps its colour there in every contrast.
             let color = if f.mark & COLOR != 0 && contrast::mode() != 0 { 0 } else { f.color };
-            quillfont::letter(c, f, p.l.ch, x4, y, self.size(f), color);
+            if skip > 0 {
+                // Drawn already, grown together with the one before it.
+                skip -= 1;
+            } else if let Some((face, g, n)) = quillfont::grown(f, same(&r.letters[k..])) {
+                quillfont::drawn(c, f, (face, g), x4, y, self.size(f), color);
+                skip = n - 1;
+            } else {
+                quillfont::letter(c, f, p.l.ch, x4, y, self.size(f), color);
+            }
             let ink = contrast::ink(f.color);
             let thick = (self.size(f) as i32 / 64 / 14).max(1);
             if f.under {
@@ -680,6 +690,11 @@ impl Place {
 }
 
 /// The document's title, when its header or footer asks for it.
+/// The letters of the first one's face, as they follow.
+fn same(l: &[sheet::Put]) -> impl Iterator<Item = char> + '_ {
+    l.iter().take_while(|p| p.face == l[0].face).map(|p| p.l.ch)
+}
+
 fn titled<'a>(s: &Set<'a>) -> &'a str {
     if [s.paper.header, s.paper.footer].iter().any(|h| h.contains("{title}")) {
         crate::quillstyle::title(s.t)

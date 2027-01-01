@@ -1851,8 +1851,17 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     Answer::Form => Some(None),
                 };
                 let Some(p) = panel.take() else { continue };
+                if done.is_none() {
+                    crate::quillfont::ask("");
+                }
                 if let Some(k) = done {
-                    if !matches!(p.what, quilldress::What::Zoom | quilldress::What::Print | quilldress::What::Templates)
+                    if !matches!(
+                        p.what,
+                        quilldress::What::Zoom
+                            | quilldress::What::Print
+                            | quilldress::What::Templates
+                            | quilldress::What::Used
+                    ) && crate::quillfont::asked().as_str().is_empty()
                     {
                         doc.step();
                         typed_since = true;
@@ -1867,6 +1876,10 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             if let Some((_, e)) = sel {
                                 doc.at = e;
                             }
+                        }
+                        crate::quilldo::Did::Open(c) => {
+                            panel = crate::quilldo::open(&page, &doc, env, c, sel);
+                            continue;
                         }
                         crate::quilldo::Did::Ask(a) => page.ask(&doc, a),
                         crate::quilldo::Did::New(k) => {
@@ -2180,6 +2193,15 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             }
                         }
                         (7, b'X') => fixer.window = Some(0),
+                        (7, b'C') if styled => {
+                            // Step 1689: a chart, new or the one picked.
+                            let sel = range(anchor, doc.at);
+                            let env = Env { shell: &*shell, folder };
+                            note = crate::quilldo::chart(&mut page, &mut doc, env, win, file, sel);
+                            anchor = None;
+                            last_kind = 0;
+                            typed_since = true;
+                        }
                         (7, b'Y') => picker = Some(Picker::phrases(shell, range(anchor, doc.at).is_some())),
                         (7, b'S') => {
                             let part = word_at_cursor(&doc);
@@ -2864,6 +2886,14 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             // Two clicks over or under the words: the header
                             // or the footer (step 1608).
                             panel = crate::quilldo::open(&page, &doc, env, b'l', None).map(|p| p.at(6 + k));
+                            redraw = true;
+                            continue;
+                        }
+                        if let Some(at) = twice.then(|| crate::quilldo::chart_under(&page, &doc, env, x, y)).flatten() {
+                            // Two clicks on a chart: its numbers.
+                            doc.at = at;
+                            anchor = None;
+                            ctx.feed(b"\x1b{C");
                             redraw = true;
                             continue;
                         }
