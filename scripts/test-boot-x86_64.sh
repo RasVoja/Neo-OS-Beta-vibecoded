@@ -5096,7 +5096,7 @@ if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-redir"' && ${BUMB
     for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do [ -S "$blue" ] && break; sleep 0.3; done
     extra="-device qemu-xhci,id=xhci -chardev socket,id=bt,path=$blue -device usb-redir,chardev=bt,bus=xhci.0"
     extra="$extra -monitor unix:$sock,server,nowait"
-    python3 scripts/sendkeys.py "$sock" 4 "bluetooth scan\\r{sleep 12}bluetooth pair 00:11:22:33:44:77\\r{sleep 5}bluetooth yes\\r{sleep 10}bluetooth yes\\r{sleep 10}bluetooth send BOOT:README\\r{sleep 8}bluetooth pair 00:11:22:33:44:66\\r{sleep 8}sound out bluetooth\\rsound test\\r{sleep 4}endcli\\r" &
+    python3 scripts/sendkeys.py "$sock" 4 "bluetooth scan\\r{sleep 12}bluetooth pair 00:11:22:33:44:77\\r{sleep 5}bluetooth yes\\r{sleep 10}bluetooth yes\\r{sleep 10}bluetooth send BOOT:README\\r{sleep 8}bluetooth pair 00:11:22:33:44:66\\r{sleep 8}sound out bluetooth\\r{sleep 4}sound test\\r{sleep 5}\\rendcli\\r" &
     longest=110
     boot "neo.shell"
     extra=""
