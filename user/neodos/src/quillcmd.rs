@@ -26,7 +26,7 @@ use neo_page::Kind;
 use neo_rt::println;
 
 /// Room for a document and what is added to it.
-const ROOM: usize = crate::quillbig::WORK;
+pub const ROOM: usize = crate::quillbig::WORK;
 
 /// Words of a line; "..." is one word.
 pub struct Words<'a>(pub &'a str);
@@ -86,7 +86,7 @@ fn write_file(shell: &Shell, file: &str, text: &[u8], from: &str) -> bool {
 }
 
 /// Reads, changes and writes a document; says when it could not.
-fn change(shell: &Shell, file: &str, f: impl FnOnce(&mut Text) -> bool) -> bool {
+pub fn change(shell: &Shell, file: &str, f: impl FnOnce(&mut Text) -> bool) -> bool {
     if kind_of(file) == Kind::Html {
         println!(
             "{}",
@@ -179,6 +179,9 @@ pub fn command(shell: &mut Shell, first: &str, rest: &str) -> bool {
     if is("show", "slajdovi") || is("slides", "prezentacija") {
         // Step 1690.
         crate::quillshow::command(shell, rest);
+    } else if is("nav", "navigacija") {
+        // Step 1679.
+        crate::quillnav::dos(shell, rest);
     } else if is("fonts", "fontovi") {
         match w.next() {
             Some(x) if one_of(x, &["instead", "umesto"]) => return instead(shell, w.next(), w.next()),

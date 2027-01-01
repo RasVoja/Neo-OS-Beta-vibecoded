@@ -447,7 +447,8 @@ pub fn apply_env(name: &str) {
                 | crate::quilltabs::bits() << 40
                 | crate::quillside::bits() << 43
                 | (crate::quillmini::on() as u64) << 46
-                | crate::quillsheet::bits() << 47,
+                | crate::quillsheet::bits() << 47
+                | crate::quillnav::bits() << 52,
         );
     }
 }

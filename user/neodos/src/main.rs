@@ -180,6 +180,7 @@ mod quillhelp;
 mod quillkeys;
 mod quillmacro;
 mod quillmini;
+mod quillnav;
 mod quillnow;
 mod quillout;
 mod quillpage;

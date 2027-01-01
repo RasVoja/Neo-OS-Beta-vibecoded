@@ -66,13 +66,20 @@ pub fn toggle() {
 
 /// The page's part of the window: where it begins and how wide it is.
 pub fn room() -> (i32, i32) {
-    if !on() || has("slide") {
+    let (x, wide) = if !on() || has("slide") {
         (0, w())
     } else if has("left") {
         (WIDE, w() - WIDE)
     } else {
         (0, w() - WIDE)
-    }
+    };
+    // The navigation (step 1679) stands at the other side.
+    let (nav, right) = crate::quillnav::takes();
+    (if right { x } else { x + nav }, wide - nav)
+}
+
+pub fn at_left() -> bool {
+    on() && has("left")
 }
 
 type Rect = (i32, i32, i32, i32);

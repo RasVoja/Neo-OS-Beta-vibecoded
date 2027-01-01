@@ -30,6 +30,7 @@ use crate::quillfix::Fixer;
 use crate::quillkeys::{Did, Keys};
 use crate::quillmacro::{self, Ear, Macros};
 use crate::quillmini::Mini;
+use crate::quillnav::{self, Nav};
 use crate::quillpage::{Ask, Env, Page};
 use crate::quillpaper::Set;
 use crate::quillphrase::{self, Got, Picker};
@@ -1574,6 +1575,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     let mut exporting = false;
     let mut outline: Option<usize> = None;
     let mut side = Side::NEW;
+    let mut nav = Nav::NEW;
     let mut mini = Mini::NEW;
     let mut sliding = false;
     crate::quillsheet::fresh();
@@ -1798,6 +1800,38 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 _ => {}
             }
             let plain = panel.is_none() && ctx.at.is_none() && !keys.open() && !help && !exporting && !picking;
+            if plain && page.paged() && quillnav::on() && (!finding || !matches!(e, Event::Key(_))) && manual.is_none()
+            {
+                // Step 1679: the headings, pages and hits beside the page.
+                let env = Env { shell: &*shell, folder };
+                let set = |d: &Doc, f: &mut dyn FnMut(&Set)| f(&Set::of(d, kind, env.shell, env.folder));
+                match nav.event(&e, &mut doc, &page, &set, &find[..find_n]) {
+                    quillnav::Out::No => {}
+                    quillnav::Out::Stay => {
+                        redraw = true;
+                        continue;
+                    }
+                    quillnav::Out::Keys(k) => {
+                        ctx.feed(k);
+                        redraw = true;
+                        continue;
+                    }
+                    quillnav::Out::Go(at, from) => {
+                        doc.at = at.min(doc.n);
+                        anchor = from;
+                        page.moved();
+                        (last_kind, redraw) = (0, true);
+                        continue;
+                    }
+                    quillnav::Out::Moved(at) => {
+                        doc.at = at;
+                        anchor = None;
+                        page.moved();
+                        (last_kind, typed_since, redraw) = (0, true, true);
+                        continue;
+                    }
+                }
+            }
             if plain && page.paged() && quillside::on() && !finding && outline.is_none() && manual.is_none() {
                 // Step 1676: the panel beside the page.
                 let env = Env { shell: &*shell, folder };
@@ -2552,6 +2586,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             note = "";
                         }
                         (_, 0x05) => exporting = true,
+                        (_, 0x0F) if page.paged() && kind == neo_page::Kind::Md => {
+                            let open = quillnav::toggle();
+                            nav.focus(open, &doc);
+                            page.moved();
+                        }
                         (_, 0x0F) => {
                             outline = Some(0);
                             if headings(&doc).is_empty() {
@@ -2969,6 +3008,10 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             mini.show(&page, &doc, env, range(anchor, doc.at));
             redraw = true;
         }
+        if nav.escape() {
+            (redraw, esc) = (true, 0);
+        }
+        redraw |= nav.waits(&doc);
         if side.escape() || macros.escape() {
             redraw = true;
         }
@@ -3086,6 +3129,10 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 &view,
                 (big.tally(doc.text())[0] as usize, marked(&doc, view.sel)),
             );
+            if page.paged() && quillnav::on() {
+                let s = Set::of(&doc, kind, shell, folder);
+                nav.draw(&win.canvas, &doc, &s, page.place.pages, page.place.page, &find[..find_n]);
+            }
             if page.paged() && quillside::on() {
                 let env = Env { shell: &*shell, folder };
                 side.draw(&win.canvas, &page, &doc, &Set::of(&doc, kind, shell, folder), env);

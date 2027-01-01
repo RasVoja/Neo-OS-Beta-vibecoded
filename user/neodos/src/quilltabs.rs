@@ -94,7 +94,7 @@ const VIEW: [Item; 9] = [
     tall("writing", "Samo strana", "Just the page"),
     tall("slides", "Slajdovi", "Slides").group(),
     tall("zoom", "Veličina", "Zoom"),
-    tall("headings", "Naslovi", "Headings").group(),
+    tall("headings", "Navigacija", "Navigation").group(),
     tall("macro", "Makroi", "Macros").group(),
     tall("keys", "Tasteri", "Keys"),
 ];
@@ -331,6 +331,7 @@ pub fn draw(p: &Page, c: &Canvas, doc: &Doc, s: &Set) {
         "picture" => block.what == What::Picture,
         "codes" => crate::quillcodes::tall() > 0,
         "panel" => crate::quillside::on(),
+        "headings" => crate::quillnav::on(),
         _ => false,
     };
     let special = |act: &str, (x, y, w, h): (i32, i32, i32, i32)| {
