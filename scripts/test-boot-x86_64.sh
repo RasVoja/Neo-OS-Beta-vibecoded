@@ -1312,7 +1312,7 @@ expect "<svg xmlns=.*viewBox=.0 0 960 600."
 # closed from the command line (F9 and Q, step 1662).
 sock=$(mktemp -u)
 extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\recho Prvi red > ram:w.md\\rquill open ram:w.md page\\r{sleep 2}{sendkey ctrl-a}{sendkey f6}{sleep 0.3}{sendkey down}{sendkey right}{sendkey right}{sendkey right}{sendkey right}{sendkey right}{sendkey ret}{sleep 0.3}{sendkey down}{sendkey ret}{sleep 0.3}{sendkey ctrl-i}{sleep 0.3}{sendkey alt-f3}{sleep 0.5}{sendkey left}{sleep 0.2}{sendkey delete}{sleep 0.3}{sendkey esc}{sleep 0.3}{sendkey ctrl-a}{sendkey ctrl-b}{sleep 0.3}{sendkey f11}{sleep 0.8}{sendkey f11}{sleep 0.5}{sendkey ctrl-s}{sleep 2}{sendkey f9}{sleep 0.4}q{sleep 1}quill save ram:w.odt as md ram:x.md\\rtype ram:x.md\\rtype ram:w.md\\rquill write mode goal 300\\rendcli\\r" &
+python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\recho Prvi red > ram:w.md\\rquill open ram:w.md page\\r{sleep 2}{sendkey ctrl-a}{sendkey f6}{sleep 0.3}{sendkey down}{sendkey right}{sendkey right}{sendkey right}{sendkey right}{sendkey right}{sendkey right}{sendkey ret}{sleep 0.3}{sendkey down}{sendkey ret}{sleep 0.3}{sendkey ctrl-i}{sleep 0.3}{sendkey alt-f3}{sleep 0.5}{sendkey left}{sleep 0.2}{sendkey delete}{sleep 0.3}{sendkey esc}{sleep 0.3}{sendkey ctrl-a}{sendkey ctrl-b}{sleep 0.3}{sendkey f11}{sleep 0.8}{sendkey f11}{sleep 0.5}{sendkey ctrl-s}{sleep 2}{sendkey f9}{sleep 0.4}q{sleep 1}quill save ram:w.odt as md ram:x.md\\rtype ram:x.md\\rtype ram:w.md\\rquill write mode goal 300\\rendcli\\r" &
 boot "neo.shell"
 extra=""
 [ "$status" -eq 33 ] || fail "Quill's page: exit status $status, expected 33"
@@ -5231,7 +5231,7 @@ PY
     mkfs.fat -F 32 -n FLES "$wd/s.img" >/dev/null
     mcopy -i "$wd/s.img" "$wd/Moj rad.docx" "$wd/Los rad.docx" ::/
     extra="-drive file=$wd/s.img,format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0 -monitor unix:$sock,server,nowait"
-    python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\r{sleep 1}open usb0:Moj rad.docx\\r{sleep 3}{sendkey esc}{sleep 2}open usb0:Los rad.docx\\r{sleep 2}{sendkey esc}{sleep 1}quill open\\r{sleep 2}{sendkey tab}{sendkey tab}{sendkey tab}{sleep 1}{sendkey down}{sleep 1}{sendkey ret}{sleep 3}{sendkey esc}{sleep 2}endcli\\r" &
+    python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\rsetenv quillstart off\\r{sleep 1}open usb0:Moj rad.docx\\r{sleep 3}{sendkey esc}{sleep 2}open usb0:Los rad.docx\\r{sleep 2}{sendkey esc}{sleep 1}quill open\\r{sleep 2}{sendkey tab}{sendkey tab}{sendkey tab}{sleep 1}{sendkey down}{sleep 1}{sendkey ret}{sleep 3}{sendkey esc}{sleep 2}endcli\\r" &
     longest=70
     boot "neo.shell"
     extra=""
