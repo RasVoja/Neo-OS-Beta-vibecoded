@@ -4450,7 +4450,7 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - 17 families. *Neo Press* Sans, Serif and Mono (Liberation under another name, as its licence asks) have all four faces; Noto has bold and italics, others what `FONTS LIST` shows. Where a face is missing, Quill thickens or leans the plain one and the window says so.
 - The letters are drawn once, kept as pictures of greys and laid a quarter of a pixel apart. Stems across are fitted to the rows of the screen. No colour fringes.
 - The desk, its menus and right-click menus use each letter's own width. Text in program windows keeps columns of 8 pixels (JetBrains Mono), so nothing moved in them. Neo DOS keeps its pixel font.
-- The looks with pixel letters of their own keep them: Workbench, GEOS, Spectrum, SymbOS, Retro Window, GEM, MiNT and First Desk. The easy reading font goes before the smooth one.
+- The looks with pixel letters of their own keep them: Workbench, GEOS, Spectrum, SymbOS, Retro Window, GEM, MiNT and First Desk. High contrast writes in them too, because the grey edge of a smooth letter is under 7 to 1 with the page (the boot test for step 1500 found it). The easy reading font goes before the smooth one.
 - Checked: host tests, the boot test, by hand in QEMU on several looks and in both languages. PDFs looked at with other programs. The desk came up no slower in QEMU (1.16 s).
 - **Said plainly:** at SCALE the finished picture is enlarged, so letters get larger but not sharper. That part of 1683 waits for a desk that draws at its real size (1740, 1753).
 - Not tried on a real PC yet (REAL-PC-TEST 4gt).

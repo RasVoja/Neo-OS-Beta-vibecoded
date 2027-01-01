@@ -642,7 +642,7 @@ About 5 minutes. Tried only in the tests and in a virtual machine so far. **Writ
 | 4 | Programs › *Fonts*; arrows, + and - | each font in itself, plain, bold, italic and both |
 | 5 | In Quill open a Word file written in Arial or Times with bold and italics | the lines break where they do in Word; the bold is real bold |
 | 6 | Export it as PDF and open that in Windows | it looks the same |
-| 7 | Win+L to Workbench or Spectrum, and back | there the pixel letters stay, then the smooth ones return |
+| 7 | Win+L to Workbench, Spectrum or High contrast, and back | there the pixel letters stay, then the smooth ones return |
 
 The same as a list: 1) look around; 2) choose letters; 3) choose a size; 4) look at the fonts; 5) open a Word file; 6) make a PDF; 7) try an old look.
 

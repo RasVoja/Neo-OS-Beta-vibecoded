@@ -74,8 +74,9 @@ const BOOT: [Handle; 2] = [5, 4];
 /// The font of the desk (`neo_gfx::smooth::FONTS`) and its size in points.
 static LETTERS: (AtomicU64, AtomicU64) = (AtomicU64::new(1), AtomicU64::new(10));
 /// Looks that keep their own pixel letters: Workbench, GEOS, Spectrum,
-/// SymbOS, Retro Window, GEM, MiNT and First Desk.
-const PIXEL_LOOKS: [u64; 8] = [10, 13, SPECTRUM_LOOK, 15, 18, 21, 22, FIRST_DESK_LOOK];
+/// SymbOS, Retro Window, GEM, MiNT and First Desk. High contrast too: the
+/// grey edge of a smooth letter is under 7 to 1 (step 1500).
+const PIXEL_LOOKS: [u64; 9] = [10, 13, SPECTRUM_LOOK, 15, 18, 21, 22, FIRST_DESK_LOOK, CONTRAST_LOOK];
 /// What the programs are told of it.
 fn letters_word() -> u64 {
     if smooth_wanted() {
