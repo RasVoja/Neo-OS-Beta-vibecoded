@@ -1277,6 +1277,14 @@ expect "^  words today: 0 of 300"
 expect "^Saved as ram:w.odt (fonts and colours do not fit in .md"
 expect "^\[\*\*Prvi red\*\*\]{size=13}"
 expect "^Prvi red"
+# A macro's commands (step 1666): typed, and a style from the list.
+sock=$(mktemp -u)
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "basic address quill \"type ab\": address quill \"style quote\"\\rquill open ram:m.md page\\r{sleep 2}{sendkey esc}{sleep 1}type ram:m.md\\rendcli\\r" &
+boot "neo.shell"
+extra=""
+[ "$status" -eq 33 ] || fail "Quill's macro: exit status $status, expected 33"
+expect "^> ab"
 # The Neo menu open and a click above it and below it (round 100): the desk
 # used to end there ("index out of bounds"), which looked like a freeze.
 sock=$(mktemp -u)
@@ -1477,14 +1485,6 @@ rm -rf "$takes" "$tone"
 mv "$kept" "$rwdisk"
 diskfile=$olddiskfile
 diskopt=$olddiskopt
-# A macro's commands (step 1666): typed, and a style from the list.
-sock=$(mktemp -u)
-extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 4 "basic address quill \"type ab\": address quill \"style quote\"\\rquill open ram:m.md page\\r{sleep 2}{sendkey esc}{sleep 1}type ram:m.md\\rendcli\\r" &
-boot "neo.shell"
-extra=""
-[ "$status" -eq 33 ] || fail "Quill's macro: exit status $status, expected 33"
-expect "^> ab"
 
 # PRODUCTION 885, 886, 888 (round 91): a song made, changed, written out as
 # MIDI and WAV and read back, without the window; then the demo plays.
