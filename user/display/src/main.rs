@@ -1469,6 +1469,10 @@ fn halo(s: &Screen, font: Option<&neo_gfx::Smooth>, (x, y): (i32, i32), n: i32, 
     const W: i32 = 168;
     const H: i32 = 24;
     const R: i32 = 3;
+    let (cx, cy, cw, ch) = s.clip();
+    if x + n + R < cx || x - R > cx + cw || y + H < cy || y - R > cy + ch {
+        return;
+    }
     static mut INK: [u32; (W * H) as usize] = [0; (W * H) as usize];
     // Safe: only the display service's one thread draws.
     let ink = unsafe { &mut *core::ptr::addr_of_mut!(INK) };

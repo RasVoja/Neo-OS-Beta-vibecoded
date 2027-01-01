@@ -18,7 +18,9 @@ Quill (SR *Pero*) is Neo's own writing program: a small word processor that open
 | See the page as it will print | F5: *Page* (paper), *Draft* (quick writing), *Marks* (what is in the file) |
 | Send it to someone | Ctrl+E: PDF, Word, LibreOffice, EPUB, HTML, Print |
 | Save | Ctrl+S, or Esc (saves and closes) |
-| Learn it | `LEARN QUILL`: five steps on a practice copy, the last card shows the same from Neo DOS |
+| Find a command | **Today** (round 124): Alt+Q, then *margins*, *font 14* or *zoom 150*, Enter |
+| Show it to a class | **Today** (round 124): *View › Slides*: every Heading 1 is a slide; a PDF for the teacher with `QUILL SHOW <file> PDF` |
+| Learn it | `LEARN QUILL`: five steps on a practice copy, the last card shows the same from Neo DOS; `LEARN SLIDES` |
 
 **Recommendation for the end user:** start from a template and the *Serbia* or *Classic* style set; switch to *Draft* (F5) when you only want to get the words down, and back to *Page* before you send it.
 
@@ -76,7 +78,8 @@ Quill is **not** built on LibreOffice and does not need it. LibreOffice comes la
 
 | Limit | When it goes | Recommendation for the end user |
 | --- | --- | --- |
-| one document up to 46 KiB of text in the window (about 20 pages) | **Plan**, 1660 big documents (adopted, first in Quill's next block) | split a long book into chapters, one file each |
+| the size of a document | **Today** (round 112): up to 4 MB of text in the window | — |
+| slides with the speaker's notes on a second screen | Neo has no second screen yet | the notes stand in a strip on the same screen (N) |
 | bold and italics | **Today** (round 120), 1686 the font's real faces | Programs › *Fonts* shows which font has which face; where one is missing, Quill thickens or leans the plain one |
 | Neo does not send a job to the printer by itself | **Plan**, 708 to 711 (HP LaserJet) | export to PDF and print from a phone or another PC, or copy the `.pcl` |
 | comments, columns, track changes | **Plan, 1.1**, 1612 and 1613 | keep the `.orig.docx` Quill saved and send it back |
@@ -89,7 +92,7 @@ Quill is **not** built on LibreOffice and does not need it. LibreOffice comes la
 | Block | Steps | What you will get | Version |
 | --- | --- | --- | --- |
 | Word-processor tradition | 1660 to 1668 | big documents, *Show codes* (Alt+F3), F9 command line and key sets (Neo, Word, WordPerfect), quick correct, phrases and synonyms, writing mode (F11), macros as Neo BASIC, formats as LIBS: filters | 1.0 |
-| Modern look and fonts | 1675 to 1690 | tabs and side panel, the page as paper, live preview, *Tell me* (Alt+Q); smooth fonts, OpenType kerning; pie and bar charts; slides from Quill | 1.0 |
+| Modern look and fonts | 1675 to 1690 | **Today** (rounds 120 to 124): tabs and side panel, the page as paper, a look before choosing, *Tell Quill* (Alt+Q), smooth fonts, fine typesetting, charts, slides | 1.0 |
 | Bigger office | 1612, 1613, 1669 to 1673, 1691 | track changes, comments, columns, form letters, live tables, grammar, formulas, citations, PPTX/ODP | 1.1 |
 | Writing together | 1674 | two people in one document on the local network | 1.2 |
 

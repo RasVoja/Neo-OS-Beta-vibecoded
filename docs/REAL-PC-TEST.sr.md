@@ -630,6 +630,25 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gx. Pero pomaže da nađeš, probaš i pokažeš; fontovi za svaki izgled (1. januar 2027, runda 124)
+
+Oko 10 minuta. Za sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Neo meni › Pero | slike šablona i tvojih poslednjih dokumenata; N daje praznu stranu |
+| 2 | U dokumentu sa naslovima: *Prikaz › Navigacija* (Ctrl+O), prevuci jedan naslov preko drugog | seli se celo poglavlje; Ctrl+U ga vraća |
+| 3 | Obeleži nekoliko reči, otvori spisak fontova, idi pokazivačem naniže | reči se odmah menjaju; Esc ih ostavlja kakve su bile |
+| 4 | Četkica na kartici *Početak*, pa obeleži druge reči | dobijaju isti izgled |
+| 5 | Alt+Q, *margine*, Enter; opet Alt+Q, *font 14* | otvaraju se margine; tekst je 14 |
+| 6 | *Prikaz › Slajdovi*, strelice, N, desni klik, Esc | svaki Naslov 1 je slajd; beleške; Dijana pokazuje |
+| 7 | Win+L kroz nekoliko izgleda, pa *Programi › Fontovi* | slova se menjaju sa izgledom, i u Neo DOS-u; četiri mesta dole kažu koji je font |
+| 8 | U *Fontovima* izaberi PT Sans i pritisni dugme u redu *Natpisi ikona* | menjaju se samo imena ispod ikona |
+| 9 | Svoja slika na stolu, jedna svetla i jedna tamna | imena ispod ikona čitaju se na obe |
+| 10 | Podešavanja › Izgled, druga strana: *Veličina teksta* na 4, pa na 5 | slova rastu; na 5 raste ceo sto |
+
+Isto kao lista: 1) početni ekran; 2) preseli poglavlje; 3) vidi pre izbora; 4) četkica; 5) Alt+Q; 6) slajdovi; 7) fontovi izgleda; 8) font za ikone; 9) imena na slici; 10) veličina teksta.
+
 ## 4gw. Pero: lep slog, fontovi, grafikon (1. januar 2027, runda 123)
 
 Oko 7 minuta. Za sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**

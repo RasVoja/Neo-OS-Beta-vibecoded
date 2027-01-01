@@ -9837,6 +9837,10 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
         );
         return;
     }
+    // Every lesson of the window can be read here too.
+    if learn && tutwin::say(prog) {
+        return;
+    }
     println!(
         "{} {} {}",
         tr("Za", "No"),

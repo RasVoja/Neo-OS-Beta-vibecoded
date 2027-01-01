@@ -18,7 +18,9 @@ Quill (SR *Pero*) je Neov sopstveni program za pisanje: mali tekst procesor koji
 | Vidite stranu kako će se odštampati | F5: *Stranica* (papir), *Nacrt* (brzo pisanje), *Oznake* (šta je stvarno u fajlu) |
 | Pošaljete nekome | Ctrl+E: PDF, Word, LibreOffice, EPUB, HTML, Štampa |
 | Snimite | Ctrl+S, ili Esc (snima i zatvara) |
-| Naučite ga | `UCI PERO`: pet koraka na kopiji za vežbu, poslednja kartica pokazuje isto iz Neo DOS-a |
+| Nađete komandu | **Danas** (runda 124): Alt+Q, pa *margine*, *font 14* ili *zum 150*, Enter |
+| Pokažete ga razredu | **Danas** (runda 124): *Prikaz › Slajdovi*: svaki Naslov 1 je slajd; PDF za nastavnika sa `QUILL SHOW <fajl> PDF` |
+| Naučite ga | `UCI PERO`: pet koraka na kopiji za vežbu, poslednja kartica pokazuje isto iz Neo DOS-a; `UCI SLAJDOVI` |
 
 **Preporuka za krajnjeg korisnika:** krenite od šablona i seta stilova *Srbija* ili *Klasično*; prebacite na *Nacrt* (F5) kad samo hoćete da zapišete reči, i vratite na *Stranicu* pre slanja.
 
@@ -76,7 +78,8 @@ Quill **nije** napravljen na LibreOffice-u i ne treba mu. LibreOffice dolazi kas
 
 | Granica | Kad nestaje | Preporuka za krajnjeg korisnika |
 | --- | --- | --- |
-| jedan dokument do 46 KiB teksta u prozoru (oko 20 strana) | **Plan**, 1660 veliki dokumenti (usvojeno, prvi u sledećem Quill bloku) | dugu knjigu podelite na poglavlja, svako u svom fajlu |
+| veličina dokumenta | **Danas** (runda 112): do 4 MB teksta u prozoru | — |
+| slajdovi sa beleškama na drugom ekranu | Neo još nema drugi ekran | beleške stoje u traci na istom ekranu (N) |
 | podebljano i kurziv | **Danas** (runda 120), 1686 prava slova fonta | Programi › *Fontovi* pokazuju koji font ima koji rez; gde ga nema, Pero samo podeblja ili nagne obična |
 | Neo još sam ne šalje posao štampaču | **Plan**, 708 do 711 (HP LaserJet) | izvezite u PDF i štampajte sa telefona ili drugog računara, ili kopirajte `.pcl` |
 | komentari, kolone, praćene izmene | **Plan, 1.1**, 1612 i 1613 | sačuvajte `.orig.docx` koji je Quill napravio i njega vratite |
@@ -89,7 +92,7 @@ Quill **nije** napravljen na LibreOffice-u i ne treba mu. LibreOffice dolazi kas
 | Blok | Koraci | Šta ćete dobiti | Verzija |
 | --- | --- | --- | --- |
 | Tradicija tekst procesora | 1660 do 1668 | veliki dokumenti, *Prikaži kodove* (Alt+F3), F9 komandna linija i setovi tastera (Neo, Word, WordPerfect), brza ispravka, fraze i sinonimi, režim pisanja (F11), makroi kao Neo BASIC, formati kao LIBS: filteri | 1.0 |
-| Moderan izgled i fontovi | 1675 do 1690 | kartice i bočni panel, strana kao papir, živi pregled, *Reci mi* (Alt+Q); glatki fontovi, OpenType kerning; tortni i stubičasti grafikoni; slajdovi iz Quill-a | 1.0 |
+| Moderan izgled i fontovi | 1675 do 1690 | **Danas** (runde 120 do 124): kartice i bočni panel, strana kao papir, pregled pre izbora, *Reci Peru* (Alt+Q), glatki fontovi, lep slog, grafikoni, slajdovi | 1.0 |
 | Veći office | 1612, 1613, 1669 do 1673, 1691 | praćene izmene, komentari, kolone, cirkularna pisma, žive tabele, gramatika, formule, citati, PPTX/ODP | 1.1 |
 | Pisanje udvoje | 1674 | dvoje ljudi u istom dokumentu na lokalnoj mreži | 1.2 |
 

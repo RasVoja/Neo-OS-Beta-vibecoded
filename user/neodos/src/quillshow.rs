@@ -27,6 +27,22 @@ use neo_page::rich::{self, Align, Attrs, Paper, Style};
 use neo_page::{sheet, Block, Kind, What};
 use neo_rt::println;
 
+/// The lesson (`LEARN SLIDES`).
+pub const LESSON: [(&str, &str); 3] = [
+    (
+        "U Peru napiši Moj grad i daj mu stil Naslov 1, pa ispod tri kratka reda. Još jedan Naslov 1 počinje drugi slajd.",
+        "In Quill write My town and give it the style Heading 1, then three short lines. Another Heading 1 begins a second slide.",
+    ),
+    (
+        "Prikaz, pa Slajdovi. Strelica ili klik idu dalje, N pokazuje beleške, desni klik zove Dijanu da pokaže.",
+        "View, then Slides. An arrow or a click goes on, N shows the notes, a right click calls Dijana to point.",
+    ),
+    (
+        "Esc se vraća u dokument, koji se nije promenio. Za nastavnika: QUILL SHOW <fajl> PDF.",
+        "Esc goes back to the document, which has not changed. For the teacher: QUILL SHOW <file> PDF.",
+    ),
+];
+
 const MOST: usize = 400;
 /// How large letters and pictures may be, in percent: the first that fits.
 const FITS: [(i32, i32); 9] =

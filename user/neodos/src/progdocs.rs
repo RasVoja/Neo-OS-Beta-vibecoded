@@ -408,12 +408,15 @@ pub const PAGES: [Page; 37] = [
         ),
         first: [
             ("Strelice ili klik biraju font; desno je kako izgleda.", "Arrows or a click pick a font; its look is at the right."),
-            ("Dole piše koji font zamenjuje, na primer Arial.", "The last line says what it stands in for, such as Arial."),
+            (
+                "Dole su Sistem, Natpisi ikona, Dokumenti i Neo DOS: dugme stavlja izabrani font.",
+                "Below are System, Icons' names, Documents and Neo DOS: the button puts the chosen font there.",
+            ),
             ("Dva klika na svoj .ttf u Fioci, pa Instaliraj.", "Two clicks on a .ttf of yours in the Drawer, then Install."),
         ],
         keys_help: (
-            "Strelice, + i - veličina, S: tim fontom piše sistem (Noto Sans, PT Sans, Inter), desni klik, Esc; FONTS LIST, CHECK, SYSTEM \"PT Sans\" 11, SYSTEM OFF, VIEW, INSTALL, STAR, SHAPE. Zvezdica (*): omiljeni.",
-            "Arrows, + and - the size, S: the system writes in it (Noto Sans, PT Sans, Inter), right click, Esc; FONTS LIST, CHECK, SYSTEM \"PT Sans\" 11, SYSTEM OFF, VIEW, INSTALL, STAR, SHAPE. A star (*): favourite.",
+            "Strelice, + i - veličina, S sistem, N ikone, D dokumenti, O Neo DOS, L sve kao izgled; FONTS SET ICONS \"PT Sans\" 9, TEXT 1..8, LIST, CHECK, VIEW, INSTALL, STAR, SHAPE. Zvezdica (*): omiljeni.",
+            "Arrows, + and - the size, S system, N icons, D documents, O Neo DOS, L all as the look; FONTS SET ICONS \"PT Sans\" 9, TEXT 1..8, LIST, CHECK, VIEW, INSTALL, STAR, SHAPE. A star (*): favourite.",
         ),
     },
     Page {

@@ -1083,7 +1083,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
         }
         return;
     }
-    println!("QUILL [NEW|LETTER|FONT|STYLE|PAGE|TABLE|COUNT|STATS|PRINT|VIEW|PRINTED|MODE|EXPORT|MAIL] <file> …");
+    println!("QUILL [NEW|LETTER|FONT|STYLE|PAGE|TABLE|COUNT|STATS|PRINT|VIEW|PRINTED|MODE|EXPORT|MAIL|SHOW|NAV|BRUSH|DO] <file> …");
 }
 
 /// The words of an HTML page, without its tags (for VIEW and MODE).

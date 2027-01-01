@@ -4440,6 +4440,24 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 124 of 1 January 2027: Quill helps you find, try and show; fonts for each look (1679 to 1682, 1684, 1685, 1690)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1690 | *View › Slides*: every Heading 1 is a slide, the text its points, a picture beside them; arrows go on, N shows the notes, a right click calls Dijana to point | `QUILL SHOW <file> PLAIN 4:3 STILL LIST\|PDF`, `QUILLSHOW`, `---` begins a slide, `Note:` is for the speaker |
+| 1679 | *View › Navigation* (Ctrl+O): headings, pages as small pictures, and every place a word was found; pull a heading and its chapter moves | `QUILL NAV HEADINGS\|PAGES\|FOUND\|OFF WIDE 220`, `QUILL NAV <file> MOVE 3 BEFORE 1` |
+| 1680 | Quill opens with pictures of the templates and of recent documents; N is a blank page | `QUILL START ON\|OFF`, `DH0:Templates/` stand first |
+| 1681 | A font, size, colour or style shows on the marked text before it is chosen; a brush carries a look to other text | `QUILL PREVIEW ON\|OFF`, `QUILL BRUSH <file> 2 5-7` |
+| 1682 | Alt+Q, *margins* or *font 14*, Enter | `QUILL DO "<words>" [<file>]`; the rule is in `neo-ui.library` for other programs |
+| 1684 | Each look brings its fonts; *Programs › Fonts* has four places to change: the system, the icons' names, documents, Neo DOS; one slider for the size of the text | `FONTS SET ICONS "PT Sans" 9`, `FONTS TEXT 1..8`, `LOOK FONTS`, `font.system`, `font.icons` and `font.dos` in a theme file |
+| 1685 | Names under icons are readable on any picture, in up to three lines, and a long one is cut in the middle so its end stays | `ICONS LABEL HALO\|BOX\|PLAIN STRENGTH 1..3 LINES 1..3` |
+
+- *Neo Bench* is new: our 8x16 font with strokes two pixels wide, for the Workbench looks.
+- **Chosen here:** documents keep one font in every look, so a letter does not get longer because the desk changed. High contrast stays in pixel letters, because the grey edge of a smooth letter is under 7 to 1.
+- **Said plainly:** Neo has no second screen yet, so the speaker's notes stand in a strip on the same one; a pulled chapter shows where it will land, not a moving picture; two columns, form letters, tracked changes and comments are in the list of Alt+Q but grey, they come in 1.1; the Classic Mac look keeps its own heavy pixel font rather than ChiKareGo.
+- Checked: host tests, the boot test, by hand in QEMU with the mouse and the keys. Not tried on a real PC yet (REAL-PC-TEST 4gx).
+- About 1 080 h (6.75 person-months). Running total about 380.2 person-months, 7.11 % of 5 350.
+
 ## Round 123 of 1 January 2027: finer type, friendly fonts, a quick chart (1687, 1688, 1689)
 
 | Step | End user | Power user |

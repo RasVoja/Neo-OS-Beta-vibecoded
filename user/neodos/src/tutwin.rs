@@ -96,6 +96,13 @@ const FORMATS: Chapter = Chapter {
         (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI FORMATI.", "LEARN FILTERS.")]),
     ],
 };
+const SLIDES: Chapter = Chapter {
+    title: ("Lekcija: prvi slajdovi", "Lesson: first slides"),
+    sections: &[
+        (("Koraci", "Steps"), &crate::quillshow::LESSON),
+        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI SLAJDOVI.", "LEARN SLIDES.")]),
+    ],
+};
 const CHARTS: Chapter = Chapter {
     title: ("Lekcija: prvi grafikon", "Lesson: a first chart"),
     sections: &[
@@ -186,7 +193,7 @@ pub struct Lesson {
 use Check::{New, Quill, See, There};
 
 /// The lessons, in the order of the list.
-pub static LESSONS: [Lesson; 16] = [
+pub static LESSONS: [Lesson; 17] = [
     Lesson {
         key: ("PRVI", "FIRST"),
         chapter: &FIRST,
@@ -286,6 +293,13 @@ pub static LESSONS: [Lesson; 16] = [
         checks: &[See, See, See],
     },
     Lesson {
+        key: ("SLAJDOVI", "SLIDES"),
+        chapter: &SLIDES,
+        line: ("Slajdovi: dokument pred razredom", "Slides: a document before the class"),
+        cmd: "quill",
+        checks: &[See, See, See],
+    },
+    Lesson {
         key: ("GRAFIKON", "CHART"),
         chapter: &CHARTS,
         line: ("Grafikon: pita od tri broja", "Chart: a pie from three numbers"),
@@ -372,7 +386,7 @@ fn draw_list(win: &Window, sel: usize) {
     c.frame(24, 20, W - 48, H - 40, ACCENT);
     c.text(36, 30, tr("Lekcije: izaberi jednu", "Lessons: choose one").as_str(), 1, ACCENT);
     for (k, l) in LESSONS.iter().enumerate() {
-        let y = 60 + k as i32 * ROW;
+        let y = 52 + k as i32 * ROW;
         if k == sel {
             c.rect(32, y - 4, W - 64, ROW - 1, 0xC8DAEE);
         }
@@ -438,7 +452,7 @@ const LESSON_MENU: [Row; 3] = [
 /// One lesson's line in the list: as many as there are must fit above the
 /// last line of the window.
 const ROW: i32 = {
-    let r = (H - 100) / LESSONS.len() as i32;
+    let r = (H - 94) / LESSONS.len() as i32;
     if r < 28 {
         r
     } else {
@@ -446,6 +460,22 @@ const ROW: i32 = {
     }
 };
 const _: () = assert!(ROW >= 18);
+
+/// `LEARN <program>` for the lessons that are only in the window's list:
+/// the steps as text. Whether there is such a lesson.
+pub fn say(name: &str) -> bool {
+    let Some(l) = LESSONS.iter().find(|l| l.key.0.eq_ignore_ascii_case(name) || l.key.1.eq_ignore_ascii_case(name))
+    else {
+        return false;
+    };
+    println!("{}", tr(l.chapter.title.0, l.chapter.title.1));
+    if let Some((_, steps)) = l.chapter.sections.first() {
+        for (k, s) in steps.iter().enumerate() {
+            println!("  {}. {}", k + 1, tr(s.0, s.1));
+        }
+    }
+    true
+}
 
 /// LESSONS (LEKCIJE): the window. Returns the program to start when P
 /// was pressed, for Neo DOS to run.
@@ -483,7 +513,7 @@ pub fn open() -> Option<Txt> {
                 if open.is_some() {
                     return (&LESSON_MENU, !0);
                 }
-                let k = (y - 56).div_euclid(ROW);
+                let k = (y - 48).div_euclid(ROW);
                 if (0..LESSONS.len() as i32).contains(&k) {
                     sel = k as usize;
                 }
@@ -531,7 +561,7 @@ pub fn open() -> Option<Txt> {
                 Event::Key(b' ') if open.is_some() => top += crate::manview::page(H),
                 Event::Key(b'p' | b'P') if open.is_some() => start = open,
                 Event::Click { x, y, .. } if open.is_none() => {
-                    let k = (y - 56).div_euclid(ROW);
+                    let k = (y - 48).div_euclid(ROW);
                     if (0..LESSONS.len() as i32).contains(&k) && (32..W - 32).contains(&x) {
                         if k as usize == sel {
                             open = Some(sel);
