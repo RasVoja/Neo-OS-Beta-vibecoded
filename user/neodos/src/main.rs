@@ -6676,6 +6676,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         } else {
             println!("{}", tr("Sto je ravan (SOBA otvara sobu 2.5D).", "The desk is flat (ROOM opens the 2.5D room)."));
         }
+    } else if is("look") && first_word_is(arg, &["fonts", "fontovi"]) {
+        // LOOK FONTS (step 1684).
+        fonts::of_look();
     } else if is("look") && first_word_is(arg, &["inside", "unutra"]) {
         // LOOK INSIDE <file.neoapp> (step 976).
         steady::inside(shell, arg.split_once(' ').map_or("", |(_, r)| r));

@@ -845,7 +845,9 @@ pub fn start_terminal() -> Option<u64> {
     let file = crate::bootfs::image()?.find("bin/terminal")?;
     let text = ipc::Port::new(256);
     crate::console::set_tee(Some(text.clone()));
-    let id = process::spawn_elf("terminal", file, alloc::vec![Cap::new(text, RIGHT_RECV), Cap::Typing], true).ok();
+    // The boot volume is for its font (step 1684).
+    let caps = alloc::vec![Cap::new(text, RIGHT_RECV), Cap::Typing, Cap::Dir(process::Volume::Boot)];
+    let id = process::spawn_elf("terminal", file, caps, true).ok();
     if id.is_none() {
         crate::console::set_tee(None);
     }

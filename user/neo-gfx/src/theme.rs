@@ -43,11 +43,23 @@ pub struct Theme {
     pub colours: [u32; 13],
     pub border: i32,
     pub bevel: bool,
+    /// The look's fonts (step 1684), as MENU_PREFS 27 tells them: each the
+    /// desk's own (15) until the file names one.
+    pub fonts: u64,
 }
+
+/// The fonts' keys, where each stands in `fonts` and its list.
+type FontKey = (&'static str, u32, &'static [(&'static str, &'static str)]);
+const FONT_KEYS: [FontKey; 3] = [
+    ("font.system", 0, &crate::smooth::FONTS),
+    ("font.icons", 8, &crate::smooth::FONTS),
+    ("font.dos", 16, &crate::smooth::CELLS),
+];
+pub const NO_FONTS: u64 = 0xF_0F0F;
 
 impl Theme {
     pub const fn new(colours: [u32; 13], border: i32, bevel: bool) -> Theme {
-        Theme { name: [0; 32], name_len: 0, colours, border, bevel }
+        Theme { name: [0; 32], name_len: 0, colours, border, bevel, fonts: NO_FONTS }
     }
 
     pub fn name(&self) -> &str {
@@ -200,6 +212,12 @@ pub fn read(text: &[u8], theme: &mut Theme) -> Result<Read, Bad> {
                 theme.bevel = b;
                 true
             }
+            (k, Value::Text(t)) if FONT_KEYS.iter().any(|f| f.0 == k) => {
+                let (_, at_bit, list) = FONT_KEYS[FONT_KEYS.iter().position(|f| f.0 == k).unwrap_or(0)];
+                let (font, size) = crate::smooth::parse_in(list, t).ok_or(Bad(at))?;
+                theme.fonts = theme.fonts & !(0xFF << at_bit) | (font | (size as u64) << 4) << at_bit;
+                true
+            }
             (k, Value::Text(t)) if COLOUR_KEYS.contains(&k) => {
                 let i = COLOUR_KEYS.iter().position(|c| *c == k).unwrap_or(0);
                 theme.colours[i] = parse_colour(t).ok_or(Bad(at))?;
@@ -226,7 +244,7 @@ pub fn read(text: &[u8], theme: &mut Theme) -> Result<Read, Bad> {
 }
 
 /// Writes `theme` as a theme file into `out`; returns the length (the
-/// text is cut if `out` is too small; 600 bytes always do).
+/// text is cut if `out` is too small; 700 bytes always do).
 pub fn write(theme: &Theme, out: &mut [u8]) -> usize {
     struct W<'a> {
         out: &'a mut [u8],
@@ -268,6 +286,21 @@ pub fn write(theme: &Theme, out: &mut [u8]) -> usize {
     w.s(core::str::from_utf8(&d[..n]).unwrap_or("1"));
     w.s(",\n  \"bevel\": ");
     w.s(if theme.bevel { "true" } else { "false" });
+    for (key, at, list) in FONT_KEYS {
+        let v = theme.fonts >> at & 0xFF;
+        if let Some(f) = list.get((v & 15) as usize) {
+            w.s(",\n  \"");
+            w.s(key);
+            w.s("\": \"");
+            w.s(f.0);
+            if v >> 4 > 0 {
+                w.s(" ");
+                let n = crate::kit::decimal(v >> 4, &mut d);
+                w.s(core::str::from_utf8(&d[..n]).unwrap_or("10"));
+            }
+            w.s("\"");
+        }
+    }
     w.s("\n}\n");
     w.n
 }

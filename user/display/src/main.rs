@@ -71,31 +71,75 @@ const FOCUS: Handle = 3;
 /// The boot volume, for the letters: after the card's registers, when the
 /// service has those (step 1683).
 const BOOT: [Handle; 2] = [5, 4];
-/// The font of the desk (`neo_gfx::smooth::FONTS`) and its size in points.
-static LETTERS: (AtomicU64, AtomicU64) = (AtomicU64::new(1), AtomicU64::new(10));
-/// Looks that keep their own pixel letters: Workbench, GEOS, Spectrum,
-/// SymbOS, Retro Window, GEM, MiNT and First Desk. High contrast too: the
-/// grey edge of a smooth letter is under 7 to 1 (step 1500).
-const PIXEL_LOOKS: [u64; 9] = [10, 13, SPECTRUM_LOOK, 15, 18, 21, 22, FIRST_DESK_LOOK, CONTRAST_LOOK];
-/// What the programs are told of it.
-fn letters_word() -> u64 {
-    if smooth_wanted() {
-        neo_gfx::smooth_word(LETTERS.0.load(Ordering::Relaxed), LETTERS.1.load(Ordering::Relaxed))
+/// The fonts the person chose (step 1684), as Neo DOS tells them: the
+/// system's in bits 0 to 3 and its size in 4 to 7, the icons' names' in 8
+/// to 11 and 12 to 15, the columns' in 16 to 19, the documents' (only for
+/// Prefs) in 20 to 23. `smooth::LOOK` is the look's own, size 0 too.
+static FONTS: AtomicU64 = AtomicU64::new(0xF_0F0F);
+/// A theme file's own set (`fonts =`), the same way.
+static CUSTOM_FONTS: AtomicU64 = AtomicU64::new(0xF_0F0F);
+fn looks_fonts() -> neo_look::fonts::Fonts {
+    let look = LOOK.load(Ordering::Relaxed);
+    let f = neo_look::fonts::of(look);
+    if look == CUSTOM_LOOK {
+        chosen(CUSTOM_FONTS.load(Ordering::Relaxed), f)
     } else {
-        0
+        f
     }
 }
-fn smooth_wanted() -> bool {
-    LETTERS.0.load(Ordering::Relaxed) != 0 && !PIXEL_LOOKS.contains(&LOOK.load(Ordering::Relaxed))
+fn chosen(v: u64, mut f: neo_look::fonts::Fonts) -> neo_look::fonts::Fonts {
+    let take = |at: u64, none: u64, to: &mut u8| {
+        if v >> at & 15 != none {
+            *to = (v >> at & 15) as u8;
+        }
+    };
+    // The names under the icons go with the system unless chosen alone.
+    take(0, neo_gfx::smooth::LOOK, &mut f.system);
+    take(0, neo_gfx::smooth::LOOK, &mut f.icons);
+    take(4, 0, &mut f.size);
+    take(4, 0, &mut f.icon_size);
+    take(8, neo_gfx::smooth::LOOK, &mut f.icons);
+    take(12, 0, &mut f.icon_size);
+    take(16, neo_gfx::smooth::LOOK, &mut f.columns);
+    f
 }
-/// Reads the chosen font; without it the desk writes in the 8x16 one.
+/// What is written in now. High contrast keeps the pixel letters: the grey
+/// edge of a smooth letter is under 7 to 1 (step 1500).
+fn fonts_now() -> neo_look::fonts::Fonts {
+    if LOOK.load(Ordering::Relaxed) == CONTRAST_LOOK {
+        return neo_look::fonts::PIXEL;
+    }
+    chosen(FONTS.load(Ordering::Relaxed), looks_fonts())
+}
+/// What the programs are told of it.
+fn letters_word() -> u64 {
+    let f = fonts_now();
+    neo_gfx::smooth_word(f.system as u64, f.size as u64) | (f.columns as u64) << 8
+}
+/// Reads the chosen fonts; without one the desk writes in the 8x16 one.
 fn take_letters() {
-    let k = if smooth_wanted() { LETTERS.0.load(Ordering::Relaxed) as usize } else { 0 };
-    let size = neo_gfx::smooth::quarters(LETTERS.1.load(Ordering::Relaxed) as u32);
-    let file = neo_gfx::smooth::FONTS.get(k).map_or("", |f| f.1);
+    let f = fonts_now();
+    let file = |k: u8| neo_gfx::smooth::FONTS.get(k as usize).map_or("", |f| f.1);
     neo_gfx::set_smooth(None);
-    if !file.is_empty() {
-        let _ = BOOT.iter().any(|dir| neo_gfx::smooth::start(*dir, file, size, false));
+    neo_gfx::set_label(None);
+    neo_gfx::set_bench(f.system == 4);
+    for dir in BOOT {
+        let size = neo_gfx::smooth::quarters(f.size as u32);
+        if file(f.system).is_empty() || neo_gfx::smooth::start(dir, file(f.system), size, false) {
+            if (f.icons, f.icon_size) != (f.system, f.size) {
+                neo_gfx::smooth::second(dir, file(f.icons), f.icon_size as u32);
+            }
+            break;
+        }
+    }
+}
+/// The font of the names under the icons.
+fn icon_font() -> Option<&'static neo_gfx::Smooth> {
+    let f = fonts_now();
+    if (f.icons, f.icon_size) == (f.system, f.size) {
+        neo_gfx::smooth()
+    } else {
+        neo_gfx::label_only()
     }
 }
 #[cfg(target_arch = "x86_64")]
@@ -1354,34 +1398,114 @@ fn soft_box(s: &Screen, (x, y, w, h): Rect, fill: u32, edge: u32, r: i32) {
         s.rect(x + di, y + i, w - 2 * di, 1, fill);
     }
 }
-/// The colour that stands out around `ink`: light around dark letters,
-/// dark around light ones.
-fn halo_of(ink: u32) -> u32 {
-    let l = ((ink >> 16 & 0xFF) * 3 + (ink >> 8 & 0xFF) * 6 + (ink & 0xFF)) / 10;
-    if l < 128 {
-        mix(pal().page, 0xFFFFFF, 1, 2)
-    } else {
-        0x101010
+/// How the names under the icons are written (step 1685): 0 halo, 1 box,
+/// 2 letters alone; the halo's strength from bit 4, the lines from bit 8.
+static LABELS: AtomicU64 = AtomicU64::new(0x220);
+/// From one line of a name to the next.
+const LABEL_LINE: i32 = 15;
+fn label_lines() -> usize {
+    (LABELS.load(Ordering::Relaxed) >> 8 & 15).clamp(1, 3) as usize
+}
+/// How many lines a name takes in `room`.
+fn lines_of(t: &str, room: i32) -> i32 {
+    let font = icon_font();
+    neo_gfx::names::lay(t, room, label_lines(), &|t| neo_gfx::width_in(font, t, 1), &mut |_, _| {}) as i32
+}
+/// How light the desk is there, 0 to 255.
+fn wall_light((x, y, w, h): Rect) -> u32 {
+    let wall = WALL.load(Ordering::Relaxed);
+    let (mut sum, mut n) = (0, 0);
+    for py in (y.max(0)..(y + h).min(desk_h())).step_by(3) {
+        for px in (x.max(0)..(x + w).min(desk_w())).step_by(3) {
+            // Safe: WALL holds desk_w() x desk_h() pixels.
+            let c = if wall.is_null() { wall_at(py) } else { unsafe { *wall.add((py * desk_w() + px) as usize) } };
+            sum += light(c);
+            n += 1;
+        }
     }
+    sum / n.max(1)
+}
+fn light(c: u32) -> u32 {
+    ((c >> 16 & 0xFF) * 3 + (c >> 8 & 0xFF) * 6 + (c & 0xFF)) / 10
 }
 /// A name under an icon on the desk (S-184: "the text under the icons is
-/// not readable until selected"): lit, on a rounded accent plate; else in
-/// the look's ink with a one-pixel outline in the colour that stands out
-/// from it, so it reads on any wallpaper.
+/// not readable until selected"), around the middle `mid`, from `y` down:
+/// lit, on a rounded accent plate; else with a soft halo, in a box or as
+/// letters alone, dark on a light desk and light on a dark one (step 1685).
 /// Inspired by: the outlined icon labels of the Amiga Workbench 3.5
-/// (1999) and of Windows' desktop (Windows XP, 2001).
-fn icon_label(s: &Screen, (x, y): (i32, i32), t: &str, lit: bool) {
-    let n = neo_gfx::text_width(t, 1);
-    if lit {
-        soft_box(s, (x - 4, y - 1, n + 8, 16), pal().accent, pal().accent, 7);
-        s.text(x, y, t, 1, pal().page);
-        return;
+/// (1999), of Windows XP's desktop (2001) and the Mac OS X Finder's.
+fn icon_label(s: &Screen, (mid, y): (i32, i32), room: i32, t: &str, lit: bool) {
+    let font = icon_font();
+    let wide = |t: &str| neo_gfx::width_in(font, t, 1);
+    neo_gfx::names::lay(t, room, label_lines(), &wide, &mut |k, t| {
+        let n = wide(t);
+        let (x, y) = (mid - n / 2, y + k as i32 * LABEL_LINE);
+        if lit {
+            soft_box(s, (x - 4, y - 1, n + 8, 16), pal().accent, pal().accent, 7);
+            s.letters(font, x, y, t, 1, pal().page);
+            return;
+        }
+        let style = LABELS.load(Ordering::Relaxed);
+        if style & 15 == 1 {
+            s.rect(x - 3, y, n + 6, LABEL_LINE, pal().page);
+            s.letters(font, x, y, t, 1, pal().ink);
+            return;
+        }
+        // The look's ink where it stands out, else its opposite.
+        let desk = wall_light((x, y, n, 16));
+        let ink = match pal().ink {
+            c if light(c).abs_diff(desk) >= 130 => c,
+            _ if desk < 128 => 0xFFFFFF,
+            _ => 0x101418,
+        };
+        if style & 15 == 0 {
+            halo(s, font, (x, y), n, t, if light(ink) < 128 { 0xFFFFFF } else { 0x0A0E12 }, style >> 4 & 15);
+        }
+        s.letters(font, x, y, t, 1, ink);
+    });
+}
+/// The soft edge around a line of letters.
+fn halo(s: &Screen, font: Option<&neo_gfx::Smooth>, (x, y): (i32, i32), n: i32, t: &str, c: u32, strength: u64) {
+    const W: i32 = 168;
+    const H: i32 = 24;
+    const R: i32 = 3;
+    static mut INK: [u32; (W * H) as usize] = [0; (W * H) as usize];
+    // Safe: only the display service's one thread draws.
+    let ink = unsafe { &mut *core::ptr::addr_of_mut!(INK) };
+    ink.fill(0);
+    let pen = unsafe { Screen::new(ink.as_mut_ptr(), W, H) };
+    pen.letters(font, R, R, t, 1, 0xFFFFFF);
+    let w = (n + 2 * R).min(W);
+    // How much of a letter's ink reaches a pixel this far away (squared).
+    let part = |d: i32| match (d, strength) {
+        (0..=1, _) => 256,
+        (2, _) => 210,
+        (4, 2..) => 130,
+        (5, 2..) => 90,
+        (4 | 5, _) => 40,
+        (8, 3..) => 110,
+        (9, 3..) => 70,
+        _ => 0,
+    };
+    let mut row = [0u8; W as usize];
+    for yy in 0..H {
+        for xx in 0..w {
+            let mut most = 0;
+            for dy in -R..=R {
+                for dx in -R..=R {
+                    let (px, py) = (xx + dx, yy + dy);
+                    if (0..W).contains(&px) && (0..H).contains(&py) {
+                        let i = (ink[(py * W + px) as usize] & 255) as i32;
+                        if i > 0 {
+                            most = most.max(i * part(dx * dx + dy * dy) >> 8);
+                        }
+                    }
+                }
+            }
+            row[xx as usize] = most.min(255) as u8;
+        }
+        s.ink(x - R, y - R + yy, w, &row[..w as usize], c);
     }
-    let halo = halo_of(pal().ink);
-    for (dx, dy) in [(-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (1, -1), (-1, 1), (1, 1)] {
-        s.text(x + dx, y + dy, t, 1, halo);
-    }
-    s.text(x, y, t, 1, pal().ink);
 }
 /// Whether First Desk is the look now (its title bar, its close box on the
 /// left, its font).
@@ -5868,16 +5992,100 @@ const HUB_CTLS: [&[Ctl]; 9] = [
         // Step 430a: the see-through Bar and menu bar.
         // Step 1683: the letters of the whole system.
         Ctl::Drop(
-            ("Slova", "Letters"),
-            &[("Noto Sans", "Noto Sans"), ("PT Sans", "PT Sans"), ("Inter", "Inter"), ("Neo 8x16", "Neo 8x16")],
+            ("Fontovi: sistem", "Fonts: the system"),
+            &[
+                ("Kao izgled", "As the look"),
+                ("Neo 8x16", "Neo 8x16"),
+                ("Noto Sans", "Noto Sans"),
+                ("PT Sans", "PT Sans"),
+                ("Inter", "Inter"),
+                ("Neo Bench", "Neo Bench"),
+            ],
             89,
-            &["fonts system \"Noto Sans\"", "fonts system \"PT Sans\"", "fonts system Inter", "fonts system off"],
+            &[
+                "fonts set system look",
+                "fonts set system \"Neo 8x16\"",
+                "fonts set system \"Noto Sans\"",
+                "fonts set system \"PT Sans\"",
+                "fonts set system Inter",
+                "fonts set system \"Neo Bench\"",
+            ],
+        ),
+        // Step 1684: the other three places.
+        Ctl::Drop(
+            ("Fontovi: natpisi ikona", "Fonts: icons' names"),
+            &[
+                ("Kao sistem", "As the system"),
+                ("Neo 8x16", "Neo 8x16"),
+                ("Noto Sans", "Noto Sans"),
+                ("PT Sans", "PT Sans"),
+                ("Inter", "Inter"),
+                ("Neo Bench", "Neo Bench"),
+            ],
+            99,
+            &[
+                "fonts set icons look",
+                "fonts set icons \"Neo 8x16\"",
+                "fonts set icons \"Noto Sans\"",
+                "fonts set icons \"PT Sans\"",
+                "fonts set icons Inter",
+                "fonts set icons \"Neo Bench\"",
+            ],
         ),
         Ctl::Drop(
-            ("Veličina slova", "Size of the letters"),
-            &[("9", "9"), ("10", "10"), ("11", "11"), ("12", "12")],
-            90,
-            &["fonts system 9", "fonts system 10", "fonts system 11", "fonts system 12"],
+            ("Fontovi: dokumenti", "Fonts: documents"),
+            &[
+                ("PT Serif", "PT Serif"),
+                ("PT Sans", "PT Sans"),
+                ("Noto Serif", "Noto Serif"),
+                ("Open Sans", "Open Sans"),
+                ("Caladea", "Caladea"),
+                ("Carlito", "Carlito"),
+            ],
+            101,
+            &[
+                "fonts set documents \"PT Serif\"",
+                "fonts set documents \"PT Sans\"",
+                "fonts set documents \"Noto Serif\"",
+                "fonts set documents \"Open Sans\"",
+                "fonts set documents Caladea",
+                "fonts set documents Carlito",
+            ],
+        ),
+        Ctl::Drop(
+            ("Fontovi: Neo DOS", "Fonts: Neo DOS"),
+            &[
+                ("Kao izgled", "As the look"),
+                ("Neo 8x16", "Neo 8x16"),
+                ("JetBrains Mono", "JetBrains Mono"),
+                ("Fira Code", "Fira Code"),
+                ("DejaVu Sans Mono", "DejaVu Sans Mono"),
+                ("Neo Bench", "Neo Bench"),
+            ],
+            100,
+            &[
+                "fonts set dos look",
+                "fonts set dos \"Neo 8x16\"",
+                "fonts set dos \"JetBrains Mono\"",
+                "fonts set dos \"Fira Code\"",
+                "fonts set dos \"DejaVu Sans Mono\"",
+                "fonts set dos \"Neo Bench\"",
+            ],
+        ),
+        Ctl::Slider(("Veličina teksta", "Size of the text"), 90, 1, 8, "fonts text ", ("", "")),
+        // Step 1685: the names under the icons.
+        Ctl::Choice(
+            ("Natpisi ikona", "Icons' names"),
+            &[("Oreol", "Halo"), ("Kutija", "Box"), ("Samo slova", "Plain")],
+            102,
+            &["icons label halo", "icons label box", "icons label plain"],
+        ),
+        Ctl::Slider(("Jačina oreola", "Strength of the halo"), 103, 1, 3, "icons label strength ", ("", "")),
+        Ctl::Choice(
+            ("Redova u natpisu", "Lines in a name"),
+            &[("1", "1"), ("2", "2"), ("3", "3")],
+            104,
+            &["icons label lines 1", "icons label lines 2", "icons label lines 3"],
         ),
         // Step 617 (K40): the button sets of programs built with Neo Kit.
         Ctl::Drop(
@@ -6092,6 +6300,20 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             98,
             "quill paper shadow on",
             "quill paper shadow off",
+        ),
+        // Steps 1679, 1690 and 1681.
+        Ctl::Drop(
+            ("Pero: navigacija", "Quill: navigation"),
+            &[("Ne", "Off"), ("Naslovi", "Headings"), ("Strane", "Pages"), ("Nađeno", "Found")],
+            105,
+            &["quill nav off", "quill nav headings", "quill nav pages", "quill nav found"],
+        ),
+        Ctl::Switch(("Pero: početni ekran", "Quill: start screen"), 106, "quill start on", "quill start off"),
+        Ctl::Switch(
+            ("Pero: pregled pre izbora", "Quill: preview before choosing"),
+            107,
+            "quill preview on",
+            "quill preview off",
         ),
         Ctl::Drop(
             ("Režim pisanja: papir", "Writing mode: paper"),
@@ -6534,9 +6756,23 @@ fn prefs_now(id: u8) -> Option<u64> {
         93 => Some(QUILL.load(Ordering::Relaxed) >> 43 & 3),
         94 => Some(QUILL.load(Ordering::Relaxed) >> 46 & 1),
         95 => Some(QUILL.load(Ordering::Relaxed) >> 47 & 3),
+        105 => Some(QUILL.load(Ordering::Relaxed) >> 52 & 3),
+        106 | 107 => Some(QUILL.load(Ordering::Relaxed) >> (id - 52) & 1),
         k @ 96..=98 => Some(QUILL.load(Ordering::Relaxed) >> (k - 47) & 1),
-        89 => Some((LETTERS.0.load(Ordering::Relaxed) + 3) % 4),
-        90 => Some(LETTERS.1.load(Ordering::Relaxed) - 9),
+        // Step 1684: 0 as the look says, then the list.
+        89 => Some(slot(FONTS.load(Ordering::Relaxed))),
+        99 => Some(slot(FONTS.load(Ordering::Relaxed) >> 8)),
+        100 => Some(slot(FONTS.load(Ordering::Relaxed) >> 16)),
+        101 => Some(FONTS.load(Ordering::Relaxed) >> 20 & 15),
+        // The size of the text: 9 to 12 points, then the whole screen.
+        90 => Some(match SCALE.load(Ordering::Relaxed).max(100) as u64 {
+            100 => fonts_now().size as u64 - 8,
+            s => 4 + ((s - 100) / 25).clamp(1, 4),
+        }),
+        // Step 1685.
+        102 => Some(LABELS.load(Ordering::Relaxed) & 15),
+        103 => Some(LABELS.load(Ordering::Relaxed) >> 4 & 15),
+        104 => Some((LABELS.load(Ordering::Relaxed) >> 8 & 15) - 1),
         83 => Some(QUILL.load(Ordering::Relaxed) >> 20 & 1),
         82 => Some(QUILL.load(Ordering::Relaxed) >> 16 & 3),
         81 => Some(QUILL.load(Ordering::Relaxed) >> 12 & 1),
@@ -6560,6 +6796,14 @@ fn prefs_now(id: u8) -> Option<u64> {
     }
 }
 
+/// A font's place in its Prefs list: the look's own first.
+fn slot(v: u64) -> u64 {
+    match v & 15 {
+        neo_gfx::smooth::LOOK => 0,
+        k => k + 1,
+    }
+}
+
 /// The menus' settings from More options… or `MENU SET` (desk tag
 /// MENU_PREFS): 1 flat, 2 expert, 3 command names, 4 shortcuts, 5 hover,
 /// 6 favourites, 7 the hidden groups.
@@ -6570,9 +6814,9 @@ fn menu_setting(key: u64, v: u64) {
         25 => GAME_MIX.store(v, Ordering::Relaxed),
         21 => QUILL.store(v, Ordering::Relaxed),
         26 => {
-            LETTERS.0.store(v & 0xFF, Ordering::Relaxed);
-            LETTERS.1.store((v >> 8).clamp(9, 12), Ordering::Relaxed);
+            FONTS.store(v, Ordering::Relaxed);
         }
+        27 => CUSTOM_FONTS.store(v, Ordering::Relaxed),
         22 => HANDS.store(v, Ordering::Relaxed),
         23 => MUSIC_QUALITY.store(v.min(2), Ordering::Relaxed),
         24 => HOURS12.store(v != 0, Ordering::Relaxed),
@@ -8038,6 +8282,10 @@ static ICONIFIED: AtomicU64 = AtomicU64::new(0);
 /// An icon went away: the icons' column is drawn again.
 static DIRTY_ICONS: AtomicBool = AtomicBool::new(false);
 const ICON_CELL: i32 = 84;
+/// With room for a name in as many lines as are allowed (step 1685).
+fn icon_cell() -> i32 {
+    ICON_CELL + (label_lines() as i32 - 1) * LABEL_LINE
+}
 /// The iconified windows in the order of their icons (by when they opened).
 fn icon_order(windows: &[Option<Window>]) -> [Option<usize>; MAX_WINDOWS] {
     let mut out = [None; MAX_WINDOWS];
@@ -8057,7 +8305,7 @@ fn icon_order(windows: &[Option<Window>]) -> [Option<usize>; MAX_WINDOWS] {
 }
 /// Icon `k`'s place: a column on the desk's left, under the menu bar.
 fn icon_at(k: usize) -> Rect {
-    (10, desk_top() + 12 + things_h() + ICON_CELL * k as i32, 72, ICON_CELL - 6)
+    (10, desk_top() + 12 + things_h() + icon_cell() * k as i32, 72, icon_cell() - 6)
 }
 /// The column all icons can take.
 fn icons_area() -> Rect {
@@ -8146,9 +8394,31 @@ fn thing_at(k: usize) -> Rect {
     let w = 72.max(desk_icon_size() + 8);
     (10, desk_top() + 12 + thing_cell() * k as i32, w, thing_cell() - 8)
 }
-/// A thing's cell: 76 for 48 px icons, more for bigger (ICONS SIZE).
+/// A thing's cell: 76 for 48 px icons, more for bigger (ICONS SIZE) and
+/// for a name in more lines (step 1685).
 fn thing_cell() -> i32 {
-    76.max(desk_icon_size() + 28)
+    let w = 72.max(desk_icon_size() + 8) + 4;
+    let lines = (0..things_n()).map(|k| lines_of(thing_name(k).as_str(), w)).max().unwrap_or(1);
+    76.max(desk_icon_size() + 28) + (lines - 1) * LABEL_LINE
+}
+/// What is written under thing `k`.
+fn thing_name(k: usize) -> lang::Txt {
+    match thing_vol(k) {
+        Some(v) => {
+            // The partition's own name, else the system name.
+            let (b, len) = unsafe { (*core::ptr::addr_of!(VOL_LABEL))[v] };
+            let mut t = lang::Txt::new();
+            t.push(match core::str::from_utf8(&b[..len]) {
+                Ok(l) if !l.is_empty() => l,
+                _ => VOL_THINGS[v].0,
+            });
+            t
+        }
+        None => {
+            let ((sr, en), _) = DESK_THINGS[k.min(DESK_THINGS.len() - 1)];
+            lang::pick_one(sr, en)
+        }
+    }
 }
 /// How far down the iconified windows start (the things above them).
 fn things_h() -> i32 {
@@ -8236,25 +8506,7 @@ fn draw_desk_things(s: &Screen, lit: Option<usize>) {
         let set = icon_set_for(n);
         neo_gfx::icons::render_set(neo_gfx::icons::icon_in(set, n), size, set, buf);
         neo_gfx::icons::draw(s, bx, by, size, buf, on.then_some(pal().accent));
-        let t = match thing_vol(k) {
-            Some(v) => {
-                // The partition's own name, else the system name.
-                let (b, len) = unsafe { (*core::ptr::addr_of!(VOL_LABEL))[v] };
-                let mut t = lang::Txt::new();
-                t.push(match core::str::from_utf8(&b[..len]) {
-                    Ok(l) if !l.is_empty() => l,
-                    _ => VOL_THINGS[v].0,
-                });
-                t
-            }
-            None => {
-                let ((sr, en), _) = DESK_THINGS[k];
-                lang::pick_one(sr, en)
-            }
-        };
-        let n = neo_gfx::text_width(t.as_str(), 1);
-        let tx = x + (w - n) / 2;
-        icon_label(s, (tx, by + size + 2), t.as_str(), on);
+        icon_label(s, (x + w / 2, by + size + 2), w + 4, thing_name(k).as_str(), on);
     }
 }
 
@@ -8285,10 +8537,7 @@ fn draw_icons(s: &Screen, windows: &[Option<Window>], lit: Option<u32>) {
                 }
             }
         }
-        let name = task_name(&w);
-        let cut = name.char_indices().nth(9).map_or(name.len(), |(k, _)| k);
-        let tx = x + (iw - neo_gfx::text_width(&name[..cut], 1)) / 2;
-        icon_label(s, (tx, by + side + 4), &name[..cut], on);
+        icon_label(s, (x + iw / 2, by + side + 4), iw + 8, task_name(&w), on);
     }
 }
 
@@ -11293,11 +11542,11 @@ impl Desk {
 
     /// `set_look`; `quiet` (a preview) leaves out greetings and firsts.
     fn set_look_as(&mut self, look: u64, quiet: bool) -> bool {
-        let smooth = smooth_wanted();
+        let was = fonts_now();
         if LOOK.swap(look, Ordering::Relaxed) == look {
             return false;
         }
-        if smooth_wanted() != smooth {
+        if fonts_now() != was {
             take_letters();
         }
         // Ја волим Србију: everything in Cyrillic, and back when it goes.
@@ -12888,6 +13137,12 @@ fn neo_main() -> i64 {
                     }
                 }
                 neo_rt::LOOK_FX if m.a0 == 21 => sound::AMBIENT.store(m.a1, Ordering::Relaxed),
+                neo_rt::LOOK_FX if m.a0 == 25 => {
+                    // ICONS LABEL (step 1685).
+                    add(icons_area());
+                    LABELS.store(m.a1, Ordering::Relaxed);
+                    add(icons_area());
+                }
                 neo_rt::LOOK_FX if (16..=18).contains(&m.a0) => {
                     // Round 86: ICONS MIX (16, group << 8 | set code), ICONS
                     // SIZE (17, px) and ICONS TAKE (18, icon << 8 | set
@@ -14527,7 +14782,7 @@ fn neo_main() -> i64 {
                         add(mbar_area());
                         menu_setting(m.a0, m.a1);
                         add(mbar_area());
-                        if m.a0 == 26 {
+                        if m.a0 == 26 || m.a0 == 27 {
                             // Everything is drawn again in the new letters.
                             take_letters();
                             paint_wall();

@@ -15,6 +15,7 @@
 
 pub mod colours;
 pub mod contrast;
+pub mod fonts;
 
 pub const NAME: &str = "neo-look.library";
 pub const ALIAS: &str = "theme.library";

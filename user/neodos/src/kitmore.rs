@@ -225,7 +225,7 @@ pub fn theme(shell: &Shell, arg: &str) {
         let mut t = silver();
         match theme::read(&text[..n], &mut t) {
             Ok(r) => {
-                let mut live = true;
+                let mut live = neo_rt::tell_desk(neo_rt::MENU_PREFS, 27, t.fonts);
                 for (k, v) in t.colours.iter().enumerate() {
                     live &= neo_rt::tell_desk(neo_rt::THEME_COLOUR, k as u64, *v as u64);
                 }

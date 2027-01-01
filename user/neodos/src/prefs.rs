@@ -73,7 +73,7 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 74] = [
+const PREFS: [Pref; 81] = [
     // Step 1563.
     p(
         LOOK,
@@ -555,10 +555,66 @@ const PREFS: [Pref; 74] = [
     ),
     p(
         LOOK,
+        ("Navigacija u Peru", "Quill's navigation"),
+        "quillnav",
+        "QUILL NAV OFF|HEADINGS|PAGES|FOUND",
+        "quill pero navigacija naslovi strane navigation outline pages",
+        false,
+    ),
+    p(
+        LOOK,
+        ("Početni ekran Pera", "Quill's start screen"),
+        "quillstart",
+        "QUILL START ON|OFF",
+        "quill pero pocetak sabloni start templates recent",
+        false,
+    ),
+    p(
+        LOOK,
+        ("Pregled pre izbora u Peru", "Quill's preview before choosing"),
+        "quillpreview",
+        "QUILL PREVIEW ON|OFF",
+        "quill pero pregled uzivo live preview font boja",
+        false,
+    ),
+    p(
+        LOOK,
         ("Slova sistema", "The system's letters"),
         "sysfont",
-        "FONTS SYSTEM \"Noto Sans\"|\"PT Sans\"|Inter|OFF 9..12",
+        "FONTS SET SYSTEM LOOK|<font> 9..12, FONTS TEXT 1..8",
         "font fontovi slova letters menus meniji smooth glatka veličina size",
+        false,
+    ),
+    p(
+        LOOK,
+        ("Font natpisa ikona", "The font of the icons' names"),
+        "iconfont",
+        "FONTS SET ICONS LOOK|<font> 9..12",
+        "font slova letters ikone icons natpisi labels",
+        false,
+    ),
+    p(
+        LOOK,
+        ("Font dokumenata", "The font of documents"),
+        "docfont",
+        "FONTS SET DOCUMENTS LOOK|<font>",
+        "font slova letters dokument document quill pero",
+        false,
+    ),
+    p(
+        LOOK,
+        ("Font Neo DOS-a", "The font of Neo DOS"),
+        "dosfont",
+        "FONTS SET DOS LOOK|<font>",
+        "font slova letters terminal konzola shell dos",
+        false,
+    ),
+    p(
+        LOOK,
+        ("Natpisi ikona", "Icons' names"),
+        "iconlabel",
+        "ICONS LABEL HALO|BOX|PLAIN, STRENGTH 1..3, LINES 1..3",
+        "ikone icons natpisi labels oreol halo citljivost",
         false,
     ),
     p(LOOK, ("Fontovi", "Fonts"), "", "FONTS <file.ttf>", "font fontovi slova letters dejavu liberation", false),

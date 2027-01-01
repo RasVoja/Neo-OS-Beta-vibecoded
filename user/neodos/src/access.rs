@@ -639,6 +639,11 @@ pub fn access(arg: &str) {
     save(&a);
 }
 
+/// The size of the desk now, in percent.
+pub fn scale_now() -> u64 {
+    now().scale as u64
+}
+
 /// `SCALE [100|125|150|175|200]` / `VELICINA` (step 1396): the size of
 /// the whole desk, the Bar, menus, windows and text, in one word. The
 /// same setting as `ACCESS SCALE` (kept in ENVARC:access as scale=), so
