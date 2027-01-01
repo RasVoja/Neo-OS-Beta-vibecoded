@@ -23,7 +23,7 @@ use neo_rt::println;
 
 type Pair = (&'static str, &'static str);
 
-const GUIDE: [Pair; 23] = [
+const GUIDE: [Pair; 26] = [
     (
         "Pero je program za pisanje, mali Word: običan tekst (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) i Word (.docx). Vrsta dolazi od imena fajla.",
         "Quill is the writing program, a small word processor: plain text (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) and Word (.docx). The kind comes from the file's name.",
@@ -55,6 +55,18 @@ const GUIDE: [Pair; 23] = [
     (
         "Gore su kartice: Fajl, Početak, Umetanje, Strana, Pregled i Prikaz, a ispod dugmad za taj posao. Strelica desno, ili opet klik na otvorenu karticu, sklanja dugmad. Desni klik na dugme kaže šta je, a drugi ga stavlja i na karticu Moje (ili skida); QUILL BAR STRIP vraća staru traku.",
         "On top are the tabs: File, Home, Insert, Page, Review and View, and under them the buttons of that job. The arrow at the right, or the open tab again, folds the buttons away. A right click says what a button is, a second one puts it on the tab Mine too (or takes it off); QUILL BAR STRIP brings the old strip back.",
+    ),
+    (
+        "Panel: Prikaz › Panel (ili F9 pa 9) otvara pored strane Tekst, Pasus, Stranu i Stilove. Svaki klik se odmah vidi na strani. Bez miša: F6 dva puta, pa strelice, Enter i Tab.",
+        "The panel: View › Panel (or F9 then 9) opens Text, Paragraph, Page and Styles beside the page. Every click shows on the page at once. Without a mouse: F6 twice, then the arrows, Enter and Tab.",
+    ),
+    (
+        "Mala traka: obeleži reči mišem i iznad njih stoje font, veličina, B, I, U, boja, marker i link. Nestaje čim kucaš. QUILL MINIBAR OFF je gasi.",
+        "The small bar: mark words with the mouse and font, size, B, I, U, colour, marker and link stand over them. It goes as soon as you type. QUILL MINIBAR OFF turns it off.",
+    ),
+    (
+        "Strana na ekranu: klizač dole desno menja zum; kad ima mesta, strane stoje jedna pored druge. Papir može biti krem ili noćni, a sto taman (Podešavanja › Korisnik i profili). To važi samo za ekran, ne za štampu.",
+        "The page on the screen: the slider at the bottom right changes the zoom; where there is room, pages stand side by side. The paper can be cream or night, and the desk dark (Prefs › User and profiles). That is for the screen only, not for print.",
     ),
     (
         "Slova: obeleži reči pa izaberi font, veličinu, B, I, U, boju ili marker na kartici Početak. Bez obeleženog važi za ono što sledeće kucaš. Svoje .ttf fontove stavi u DH0:Fonts/. Gde font nema masna ili kosa slova, Pero podeblja ili nagne obična.",
@@ -118,7 +130,7 @@ const GUIDE: [Pair; 23] = [
     ),
 ];
 
-const REFERENCE: [Pair; 52] = [
+const REFERENCE: [Pair; 56] = [
     (
         "QUILL OPEN <fajl> [PAGE|DRAFT|MARKS]  prozor za pisanje",
         "QUILL OPEN <file> [PAGE|DRAFT|MARKS]  the writing window",
@@ -134,6 +146,19 @@ const REFERENCE: [Pair; 52] = [
     (
         "QUILL BAR TABS|STRIP|OFF|WORDS ON|ADD link   dugmad gore",
         "QUILL BAR TABS|STRIP|OFF|WORDS ON|ADD link   the buttons on top",
+    ),
+    (
+        "QUILL PANEL ON|OFF|LEFT|RIGHT|PIN|SLIDE   panel sa strane",
+        "QUILL PANEL ON|OFF|LEFT|RIGHT|PIN|SLIDE   the side panel",
+    ),
+    (
+        "QUILL MINIBAR ON|OFF|bold,link   traka nad obeleženim",
+        "QUILL MINIBAR ON|OFF|bold,link   the bar over marked words",
+    ),
+    ("QUILL ZOOM 120|WIDTH|WHOLE|PAIR   veličina strane", "QUILL ZOOM 120|WIDTH|WHOLE|PAIR   the zoom of the page"),
+    (
+        "QUILL PAPER NIGHT DESK DARK   papir i sto na ekranu",
+        "QUILL PAPER NIGHT DESK DARK   paper and desk on the screen",
     ),
     (
         "QUILL STYLE <fajl> H1 size=20 color=#2040a0 .b   stil",

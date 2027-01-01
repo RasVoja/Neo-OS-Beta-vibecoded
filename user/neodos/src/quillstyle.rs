@@ -421,6 +421,10 @@ pub fn apply_env(name: &str) {
         "quillfade",
         "quillgoal",
         "quillbar",
+        "quillside",
+        "quillmini",
+        "quillpaper",
+        "quillzoom",
     ]
     .iter()
     .any(|n| name.eq_ignore_ascii_case(n))
@@ -440,7 +444,10 @@ pub fn apply_env(name: &str) {
                 | (crate::quillkeys::chosen() as u64) << 16
                 | (crate::quillfix::on() as u64) << 20
                 | crate::quillwrite::bits() << 24
-                | crate::quilltabs::bits() << 40,
+                | crate::quilltabs::bits() << 40
+                | crate::quillside::bits() << 43
+                | (crate::quillmini::on() as u64) << 46
+                | crate::quillsheet::bits() << 47,
         );
     }
 }

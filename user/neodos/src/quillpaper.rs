@@ -11,6 +11,7 @@
 
 use crate::quillbig::{Big, Near};
 use crate::quillfont::{self, Fonts};
+use crate::quillside::room;
 use crate::quillwin::{h, w, Doc, ACCENT, INK, LH, MUTED, SELECT};
 use crate::{quillwrite, Shell};
 use neo_gfx::{contrast, Canvas};
@@ -21,12 +22,13 @@ use neo_page::{Kind, What, COLOR};
 
 /// The height of the ruler under the strip (step 1604).
 pub const RULER: i32 = 15;
-const DESK: u32 = 0xCFCCC4;
 const PAPER: u32 = 0xFFFFFF;
 const GREY: u32 = 0xEFEDE8;
 const LINE: u32 = 0xB8B4AA;
 /// Around the paper.
 const ROOM: i32 = 14;
+/// Between pages side by side.
+const APART: i32 = 18;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Zoom {
@@ -34,11 +36,14 @@ pub enum Zoom {
     /// The page as wide as the window.
     Width,
     Whole,
+    /// Two pages beside each other.
+    Pair,
 }
 
-pub const ZOOMS: [Zoom; 9] = [
+pub const ZOOMS: [Zoom; 10] = [
     Zoom::Width,
     Zoom::Whole,
+    Zoom::Pair,
     Zoom::Percent(50),
     Zoom::Percent(75),
     Zoom::Percent(100),
@@ -64,6 +69,8 @@ pub struct Place {
     ink: bool,
     pub page: i32,
     pub pages: i32,
+    /// How many pages stand beside each other (step 1678).
+    cols: i32,
 }
 
 /// Everything about the document the page needs.
@@ -219,6 +226,7 @@ impl Place {
             ink: false,
             page: 0,
             pages: 1,
+            cols: 1,
         }
     }
 
@@ -240,25 +248,50 @@ impl Place {
     }
 
     fn scale(&mut self, p: &Paper) {
-        let wide = (w() - 2 * ROOM) as i64 * 1500 / p.w as i64;
+        let wide = (room().1 - 2 * ROOM) as i64 * 1500 / p.w as i64;
         self.z = match self.zoom {
             Zoom::Percent(z) => z,
             Zoom::Width => wide as i32,
+            Zoom::Pair => ((room().1 - 2 * ROOM - APART) as i64 * 1500 / (2 * p.w) as i64) as i32,
             Zoom::Whole => wide.min((self.seen() - 2 * ROOM) as i64 * 1500 / p.h as i64) as i32,
         }
         .clamp(20, 400);
         self.k = self.z as i64 * 100;
+        let fit = (room().1 - 2 * ROOM + APART) / (self.px(p.w) + APART);
+        self.cols = match self.zoom {
+            _ if quillwrite::on() => 1,
+            Zoom::Pair => 2,
+            _ if crate::quillsheet::side() => fit,
+            _ => 1,
+        }
+        .min(self.pages)
+        .clamp(1, 4);
+    }
+
+    /// How far page `k` stands from where it would in one long row down.
+    fn aside(&self, p: &Paper, k: i32) -> (i32, i32) {
+        if self.cols == 1 {
+            return (0, 0);
+        }
+        let row = self.px(p.h + GAP);
+        (k % self.cols * (self.px(p.w) + APART), k / self.cols * row - self.px(k * (p.h + GAP)))
+    }
+
+    /// The left edge of the page the cursor is on.
+    pub fn x0(&self, p: &Paper) -> i32 {
+        self.edge(p) + self.aside(p, self.page).0
     }
 
     /// The paper's left edge in the window.
-    pub fn x0(&self, p: &Paper) -> i32 {
-        let wide = self.px(p.w);
-        if wide + 2 * ROOM <= w() {
-            return (w() - wide) / 2;
+    fn edge(&self, p: &Paper) -> i32 {
+        let wide = self.cols * (self.px(p.w) + APART) - APART;
+        let (from, seen) = room();
+        if wide + 2 * ROOM <= seen {
+            return from + (seen - wide) / 2;
         }
         // Wider than the window: the words in the middle.
-        let text = self.px(p.left) + (self.px(p.wide()) - w()) / 2;
-        -self.left.unwrap_or(text).clamp(-ROOM, wide + ROOM - w())
+        let text = self.px(p.left) + (self.px(p.wide()) - seen) / 2;
+        from - self.left.unwrap_or(text).clamp(-ROOM, wide + ROOM - seen)
     }
 
     /// The document's top in the window.
@@ -266,9 +299,36 @@ impl Place {
         self.y0() + ROOM - self.top
     }
 
+    /// Where a place of the text is in the window, and how high there.
+    pub fn on_screen(&self, s: &Set, at: usize) -> (i32, i32, i32) {
+        let c = s.caret(at).0;
+        let (dx, dy) = self.aside(&s.paper, c.page);
+        (self.edge(&s.paper) + dx + self.px(c.x), self.yy() + dy + self.px(c.y), self.px(c.h).max(8))
+    }
+
     /// A place in the window as one in the document.
     pub fn there(&self, p: &Paper, x: i32, y: i32) -> (i32, i32) {
-        (self.tw(x - self.x0(p)), self.tw(y - self.yy()))
+        let (x, y) = (x - self.edge(p), y - self.yy());
+        if self.cols == 1 {
+            return (self.tw(x), self.tw(y));
+        }
+        let (wide, row) = (self.px(p.w) + APART, self.px(p.h + GAP).max(1));
+        let (col, down) = ((x + APART / 2).div_euclid(wide).clamp(0, self.cols - 1), y.div_euclid(row).max(0));
+        let k = down * self.cols + col;
+        let last = self.pages - 1;
+        if k > last {
+            // Right of or under the last page: its end.
+            return (self.tw(x - last % self.cols * wide), last * (p.h + GAP) + p.h);
+        }
+        (self.tw(x - col * wide), k * (p.h + GAP) + self.tw(y - down * row))
+    }
+
+    /// The slider's zoom; what is in the middle stays there.
+    pub fn to(&mut self, next: i32) {
+        let (now, mid) = (self.z, self.seen() / 2);
+        self.top = ((self.top + mid) as i64 * next as i64 / now.max(1) as i64) as i32 - mid;
+        self.left = None;
+        self.zoom = Zoom::Percent(next);
     }
 
     pub fn wheel(&mut self, rows: i32) {
@@ -284,11 +344,7 @@ impl Place {
         } else {
             AT.into_iter().rev().find(|z| *z < now).unwrap_or(25)
         };
-        // What is in the middle stays there.
-        let mid = self.seen() / 2;
-        self.top = ((self.top + mid) as i64 * next as i64 / now.max(1) as i64) as i32 - mid;
-        self.left = None;
-        self.zoom = Zoom::Percent(next);
+        self.to(next);
     }
 
     /// Pages drawn elsewhere: `dpi` dots to the inch, as on paper.
@@ -328,58 +384,73 @@ impl Place {
 
     /// Draws the pages; the cursor's place in the window comes back.
     pub fn draw(&mut self, c: &Canvas, s: &Set, doc: &Doc, sel: Option<(usize, usize)>, follow: bool) {
-        self.scale(&s.paper);
+        if let Some(z) = crate::quillsheet::asked() {
+            self.zoom = z;
+        }
         let (cur, total) = s.caret(doc.at);
         (self.page, self.pages) = (cur.page, total.pages);
+        self.scale(&s.paper);
         let p = &s.paper;
-        let all = self.px(total.pages * (p.h + GAP) - GAP) + 2 * ROOM;
-        let (cy, ch) = (self.px(cur.y) + ROOM, self.px(cur.h).max(8));
+        let (aside, lift) = self.aside(p, cur.page);
+        let all = self.px((total.pages + self.cols - 1) / self.cols * (p.h + GAP) - GAP) + 2 * ROOM;
+        let (cy, ch) = (self.px(cur.y) + lift + ROOM, self.px(cur.h).max(8));
         if follow {
             if quillwrite::on() {
                 // Step 1665: the line being written stays in the middle.
                 self.top = cy + ch / 2 - self.seen() / 2;
             } else if cy - 12 < self.top {
                 // A page's first row shows the paper's edge too.
-                let edge = self.px(cur.page * (p.h + GAP));
+                let edge = self.px(cur.page * (p.h + GAP)) + lift;
                 self.top =
                     if cy - edge < self.seen() - 40 && cy - self.px(p.top) - ROOM - edge < 24 { edge } else { cy - 12 };
             }
             if !quillwrite::on() && cy + ch + 12 > self.top + self.seen() {
                 self.top = cy + ch + 12 - self.seen();
             }
-            let (cx, x0) = (self.px(cur.x), self.x0(p));
-            if x0 + cx < 8 {
+            let (cx, x0) = (self.px(cur.x) + aside, self.edge(p));
+            let (from, seen) = room();
+            if x0 + cx < from + 8 {
                 self.left = Some(cx - 40);
-            } else if x0 + cx > w() - 12 {
-                self.left = Some(cx + 60 - w());
+            } else if x0 + cx > from + seen - 12 {
+                self.left = Some(cx + 60 - seen);
             }
         }
         // In the writing mode the first and last line reach the middle too.
         let room = if quillwrite::on() { self.seen() / 2 } else { 0 };
         self.top = self.top.clamp(-room, (all - self.seen()).max(0) + room);
-        let (x0, y0, seen) = (self.x0(p), self.yy(), self.seen());
+        let (x0, y0, seen) = (self.edge(p), self.yy(), self.seen());
         c.set_clip((0, self.y0(), w(), seen));
-        c.rect(0, self.y0(), w(), seen, if quillwrite::on() { PAPER } else { DESK });
+        c.rect(0, self.y0(), w(), seen, if quillwrite::on() { PAPER } else { crate::quillsheet::desk() });
         let (pw, ph) = (self.px(p.w), self.px(p.h));
         let title = titled(s);
         for k in 0..total.pages {
-            let y = y0 + self.px(k * (p.h + GAP));
+            let (dx, dy) = self.aside(p, k);
+            let (x0, y) = (x0 + dx, y0 + dy + self.px(k * (p.h + GAP)));
             if quillwrite::on() || y + ph < self.y0() || y > self.y0() + seen {
                 continue;
             }
-            c.paint(x0 + 3, y + 3, pw, ph, 0x8E8A80);
+            crate::quillsheet::edge(c, (x0, y, pw, ph));
             c.rect(x0, y, pw, ph, PAPER);
-            c.frame(x0 - 1, y - 1, pw + 2, ph + 2, LINE);
             self.head(c, s, k, total.pages, title, (x0, y));
         }
         let (here, mut lit) = (s.block(doc.at).inner, (i32::MAX, i32::MIN));
-        let (from, to) = (self.tw(self.y0() - y0) - 400, self.tw(self.y0() + seen - y0) + 400);
+        let (mut from, mut to) = (self.tw(self.y0() - y0) - 400, self.tw(self.y0() + seen - y0) + 400);
+        if self.cols > 1 {
+            // Whole rows of pages.
+            let row = p.h + GAP;
+            from = (from / row).max(0) * self.cols * row - 400;
+            to = (to / row + 1) * self.cols * row + 400;
+        }
+        let put = |k: i32| {
+            let (dx, dy) = self.aside(p, k);
+            (x0 + dx, y0 + dy)
+        };
         s.near(Near::Y(from, to), &mut |r| {
             let (_, ay, _, ah) = r.around;
             if r.y + r.h < from && ay + ah < from || r.y > to {
                 return;
             }
-            self.row(c, s, r, sel, doc.at, (x0, y0));
+            self.row(c, s, r, sel, doc.at, put(r.page));
             if r.block.inner == here {
                 lit = (lit.0.min(y0 + self.px(r.y) - 4), lit.1.max(y0 + self.px(r.y + r.h) + 4));
             }
@@ -387,9 +458,18 @@ impl Place {
         if quillwrite::on() {
             quillwrite::dress(c, (0, self.y0(), w(), seen), lit);
         }
-        if quillwrite::night() {
+        let sheet = if quillwrite::on() { 0 } else { crate::quillsheet::paper() };
+        for k in (0..total.pages).filter(|_| sheet > 0) {
+            let (x, y) = (put(k).0, put(k).1 + self.px(k * (p.h + GAP)));
+            let (top, low) = (y.max(self.y0()), (y + ph).min(self.y0() + seen));
+            if low > top {
+                quillwrite::colour(c, (x, top, pw, low - top), sheet);
+            }
+        }
+        if quillwrite::night() || sheet == 2 {
             s.near(Near::Y(from, to), &mut |r| {
                 if r.block.what == neo_page::What::Picture {
+                    let (x0, y0) = put(r.page);
                     self.row(c, s, r, sel, doc.at, (x0, y0));
                     let (x, y, wide, high) = r.around;
                     let part = (x0 + self.px(x), y0 + self.px(y), self.px(wide), self.px(high));
@@ -398,8 +478,9 @@ impl Place {
             });
         }
         // The cursor: a thin bar as high as its letters.
-        let y = y0 + self.px(cur.y);
-        c.paint(x0 + self.px(cur.x) - 1, y, 2, ch, contrast::ink(ACCENT));
+        let y = y0 + lift + self.px(cur.y);
+        let bar = if sheet == 2 { 0xF0F0F0 } else { ACCENT };
+        c.paint(x0 + aside + self.px(cur.x) - 1, y, 2, ch, contrast::ink(bar));
         c.clear_clip();
         if self.ruler && !quillwrite::on() {
             crate::quillstyle::draw_ruler(c, self, s, doc);

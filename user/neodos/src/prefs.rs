@@ -73,7 +73,7 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 70] = [
+const PREFS: [Pref; 74] = [
     // Step 1563.
     p(
         LOOK,
@@ -519,6 +519,38 @@ const PREFS: [Pref; 70] = [
         "quillbar",
         "QUILL BAR TABS|STRIP|OFF, WORDS ON|OFF, ADD|REMOVE <action>",
         "quill pero kartice traka dugmad tabs ribbon strip buttons",
+        false,
+    ),
+    p(
+        LOOK,
+        ("Panel pored strane u Peru", "Quill's side panel"),
+        "quillside",
+        "QUILL PANEL ON|OFF|LEFT|RIGHT|PIN|SLIDE",
+        "quill pero panel pasus stilovi sidebar inspector",
+        false,
+    ),
+    p(
+        LOOK,
+        ("Mala traka nad obeleženim u Peru", "Quill's small bar over marked words"),
+        "quillmini",
+        "QUILL MINIBAR ON|OFF|<action,action>",
+        "quill pero traka obelezeno minibar toolbar selection",
+        false,
+    ),
+    p(
+        LOOK,
+        ("Papir i sto u Peru", "Quill's paper and desk"),
+        "quillpaper",
+        "QUILL PAPER WHITE|CREAM|NIGHT, DESK LIGHT|DARK, SHADOW ON|OFF, SIDE ON|OFF",
+        "quill pero papir nocni senka strane paper night dark pages",
+        false,
+    ),
+    p(
+        LOOK,
+        ("Veličina strane u Peru", "Quill's zoom"),
+        "quillzoom",
+        "QUILL ZOOM 20..400|WIDTH|WHOLE|PAIR",
+        "quill pero zum velicina zoom",
         false,
     ),
     p(

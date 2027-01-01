@@ -630,6 +630,22 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gv. Pero: bočni panel, mala traka, papir (1. januar 2027, runda 122)
+
+Oko 7 minuta. Za sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Peru: *Prikaz › Panel* | panel se otvara desno, a strana se pomera |
+| 2 | Obeleži pasus; u panelu menjaj boju, veličinu, prored, poravnanje | strana se menja na svaki klik, a reči ostaju obeležene |
+| 3 | U panelu: *Strana* i *Stilovi* | papir, margine i stilovi se menjaju odmah; Ctrl+U vraća svaku izmenu |
+| 4 | Obeleži reči mišem | mala traka stoji iznad njih; B i A+ rade; nestaje kad kucaš |
+| 5 | Vuci klizač dole desno | strana raste i smanjuje se; zapiši ako je sporo |
+| 6 | Raširi prozor na ceo ekran, sa tekstom od 3 strane ili više | strane stoje jedna pored druge; klik pogađa mesto na svakoj |
+| 7 | Podešavanja › Korisnik i profili › *Pero: papir*: Krem, Noćni | papir se menja; slike zadržavaju boje; PDF ostaje beo |
+
+Isto kao lista: 1) otvori panel; 2) menjaj pasus; 3) menjaj stranu; 4) probaj malu traku; 5) vuci klizač; 6) pogledaj strane jednu pored druge; 7) probaj krem i noćni.
+
 ## 4gu. Kartice u Peru (1. januar 2027, runda 121)
 
 Oko 5 minuta. Za sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**

@@ -29,10 +29,13 @@ use crate::quilldress::{self, Answer, Panel};
 use crate::quillfix::Fixer;
 use crate::quillkeys::{Did, Keys};
 use crate::quillmacro::{self, Ear, Macros};
+use crate::quillmini::Mini;
 use crate::quillpage::{Ask, Env, Page};
 use crate::quillpaper::Set;
 use crate::quillphrase::{self, Got, Picker};
 use crate::quillpics::Moment;
+use crate::quillsheet::Pull;
+use crate::quillside::{self, Out, Side};
 use crate::quillstyle::{self, Hold};
 use crate::quilltabs;
 use crate::quillwrite;
@@ -874,7 +877,8 @@ fn draw_frame(
         let _ = core::fmt::Write::write_fmt(&mut z, format_args!("{} %", page.place.z));
         let x = c.label(w() - 104, y + 3, z.as_str(), INK);
         (0..4).for_each(|r| c.rect(x + 6 + r, y + 9 + r, 7 - 2 * r, 1, INK));
-        c.rect(w() - 114, y + 4, 1, LH - 2, 0xB8B4AA);
+        crate::quillsheet::draw_slider(c, page.place.z);
+        c.set_clip((0, y, crate::quillsheet::words_end(), LH + 6));
         core::fmt::Write::write_fmt(
             &mut s,
             format_args!(
@@ -918,9 +922,9 @@ fn draw_frame(
         )
     };
     let line = s.as_str();
-    let room = if page.paged() { cols() - 14 } else { cols() };
-    let cut = line.char_indices().nth(room).map_or(line.len(), |x| x.0);
+    let cut = line.char_indices().nth(cols()).map_or(line.len(), |x| x.0);
     c.label(8, y + 3, &line[..cut], MUTED);
+    c.clear_clip();
     if let Some(f) = view.find {
         // The find line over the status line.
         c.rect(0, y, w(), LH + 6, 0xFFF4C8);
@@ -1569,6 +1573,10 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     // (Ctrl+O), bold and link marks (Ctrl+B, Ctrl+K).
     let mut exporting = false;
     let mut outline: Option<usize> = None;
+    let mut side = Side::NEW;
+    let mut mini = Mini::NEW;
+    let mut sliding = false;
+    crate::quillsheet::fresh();
     // Round 46 (step 760): the symbol picker (Ctrl+P).
     let mut picking = false;
     // Step 1412: the right-click menu, shared with the other windows.
@@ -1774,11 +1782,54 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 redraw = true;
                 continue;
             }
+            let mut ready = None;
+            // Step 1677: the small bar over what is marked.
+            match e {
+                Event::Click { x, y, buttons } if panel.is_none() => {
+                    let keys = if buttons & 2 == 0 { mini.click(x, y) } else { None };
+                    redraw |= mini.hide();
+                    if let Some(k) = keys {
+                        ctx.feed(k);
+                        redraw = true;
+                        continue;
+                    }
+                }
+                Event::Key(_) | Event::Wheel(_) | Event::WheelLines(_) | Event::Resize(..) => redraw |= mini.hide(),
+                _ => {}
+            }
+            let plain = panel.is_none() && ctx.at.is_none() && !keys.open() && !help && !exporting && !picking;
+            if plain && page.paged() && quillside::on() && !finding && outline.is_none() && manual.is_none() {
+                // Step 1676: the panel beside the page.
+                let env = Env { shell: &*shell, folder };
+                match side.event(&e, &page, &doc, env, range(anchor, doc.at)) {
+                    Out::No => {}
+                    _ if kind != neo_page::Kind::Md => {
+                        note = tr_static("U HTML-u toga nema: sačuvaj kao .odt.", "Not in HTML: save as .odt.");
+                        redraw = true;
+                        continue;
+                    }
+                    Out::Stay => {
+                        redraw = true;
+                        continue;
+                    }
+                    Out::Keys(k) => {
+                        ctx.feed(k);
+                        redraw = true;
+                        continue;
+                    }
+                    Out::Do(p, pick) => {
+                        panel = Some(p);
+                        ready = Some(pick.map_or(Answer::Form, Answer::Pick));
+                    }
+                }
+            }
             if let Some(p) = panel.as_mut() {
                 // A list or a form takes the keys and the clicks.
                 redraw = true;
-                let mut ans = Answer::Stay;
+                let chosen = ready.is_some();
+                let mut ans = ready.unwrap_or(Answer::Stay);
                 match e {
+                    _ if chosen => {}
                     Event::Quit => break 'run,
                     Event::Key(0x1B) if esc == 0 => esc = 1,
                     Event::Key(b'[') if esc == 1 => esc = 2,
@@ -2150,6 +2201,16 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             keys.switch_prompts();
                             keys.menu = Some(0);
                         }
+                        (7, b'I') if styled => {
+                            // Step 1676: the panel, open or closed.
+                            if !page.paged() {
+                                note =
+                                    tr_static("Panel je u prikazu strane (F5).", "The panel is in the page view (F5).");
+                            } else {
+                                quillside::toggle();
+                                side.focus(false);
+                            }
+                        }
                         (7, b'K') if styled => {
                             // The menu's entry: open, or closed.
                             if page.on && page.codes.open {
@@ -2173,7 +2234,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             } else if crate::quilldo::silent(c) {
                                 doc.step();
                                 last_kind = 0;
-                                if let Some((s, e)) = crate::quilldo::key(&mut page, &mut doc, c, sel) {
+                                if let Some((s, e)) = crate::quilldo::key(&mut page, &mut doc, env, c, sel) {
                                     (anchor, doc.at) = (Some(s), e);
                                 }
                             } else if matches!(c, b'r' | b's') {
@@ -2253,7 +2314,13 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                         }
                         (3, b'U') if styled && (!page.paged() || quilltabs::mode() < 2) => {
                             let first = if page.paged() && quilltabs::on() { quilltabs::first() } else { 0 };
-                            page.strip = if page.strip.is_some() { None } else { Some(first) };
+                            let was = page.strip.take();
+                            if was.is_none() {
+                                page.strip = Some(first);
+                            } else if page.paged() && quillside::on() {
+                                // F6 again: on to the panel.
+                                side.focus(true);
+                            }
                         }
                         (3, b'n') if styled => page.ask(&doc, Ask::Picture),
                         (3, k @ b'a'..=b'o') if styled => {
@@ -2684,11 +2751,27 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 Event::Click { x, y, .. } if keys.answer(x, y) => redraw = true,
                 Event::Click { x, y, .. } if styled && y >= h() - LH - 6 => {
                     // The status bar (step 1610): the zoom, or counting.
-                    if page.paged() && x > w() - 114 {
+                    if let Some(p) = crate::quillsheet::pull(x, y, false).filter(|_| page.paged()) {
+                        // Step 1678: the slider; it follows when let go.
+                        match p {
+                            Pull::Step(more) => page.place.step(more),
+                            Pull::To(z) => {
+                                page.place.to(z);
+                                sliding = true;
+                            }
+                        }
+                        redraw = true;
+                    } else if page.paged() && x > w() - 114 {
                         ctx.feed(b"\x1b{n");
                     } else {
                         ctx.feed(b"\x1b{o");
                     }
+                }
+                Event::Release { x, y } if core::mem::take(&mut sliding) => {
+                    if let Some(Pull::To(z)) = crate::quillsheet::pull(x, y, true) {
+                        page.place.to(z);
+                    }
+                    redraw = true;
                 }
                 Event::Release { x, y } => {
                     if let Some(d) = drag.take() {
@@ -2700,8 +2783,12 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                                 last_kind = 0;
                                 typed_since = true;
                             }
+                            let words = matches!(d, Drag::Words(..));
                             if let Some(to) = d.done(&mut page, &mut doc, env, (x, y), sel) {
                                 anchor = to;
+                            }
+                            if words {
+                                mini.show(&page, &doc, env, range(anchor, doc.at));
                             }
                             redraw = true;
                         } else if matches!(d, Drag::Ruler(Hold::New, _)) {
@@ -2809,6 +2896,8 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             if let Some((s, e)) = page.change(&mut doc, |t| t.word()) {
                                 (anchor, doc.at) = (Some(s), e);
                             }
+                            let env = Env { shell: &*shell, folder };
+                            mini.show(&page, &doc, env, range(anchor, doc.at));
                             drag = None;
                         } else if !shift && drag.is_none() {
                             drag = Some(Drag::Words(at));
@@ -2837,7 +2926,12 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
         if keys.open() && keys.escape() || fixer.window.is_some() && fixer.escape() {
             redraw = true;
         }
-        if macros.escape() {
+        if mini.again && panel.is_none() && page.ask.is_none() && ctx.at.is_none() {
+            let env = Env { shell: &*shell, folder };
+            mini.show(&page, &doc, env, range(anchor, doc.at));
+            redraw = true;
+        }
+        if side.escape() || macros.escape() {
             redraw = true;
         }
         if picker.as_mut().is_some_and(Picker::escape) {
@@ -2954,6 +3048,13 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 &view,
                 (big.tally(doc.text())[0] as usize, marked(&doc, view.sel)),
             );
+            if page.paged() && quillside::on() {
+                let env = Env { shell: &*shell, folder };
+                side.draw(&win.canvas, &page, &doc, &Set::of(&doc, kind, shell, folder), env);
+            }
+            if panel.is_none() {
+                mini.draw(&win.canvas, &page, &doc, &Set::of(&doc, kind, shell, folder));
+            }
             if quillwrite::on() {
                 let mut t = neo_rt::lang::Txt::new();
                 if let Some(f) = view.find {

@@ -7,7 +7,7 @@
 
 use crate::quillwin::tr_static;
 use crate::{tr, Txt};
-use neo_gfx::{label_width, Canvas};
+use neo_gfx::{label_width, Canvas, Pen};
 use neo_ui::shell::{lay, tab_at, within, Rect, Slot};
 pub use neo_ui::shell::{Row, State, ROOM, TABS};
 
@@ -68,7 +68,7 @@ pub struct Tint {
     pub muted: u32,
 }
 
-fn mix(a: u32, b: u32, part: u32) -> u32 {
+pub fn mix(a: u32, b: u32, part: u32) -> u32 {
     let one = |s: u32| ((a >> s & 255) * part + (b >> s & 255) * (16 - part)) / 16 << s;
     one(16) | one(8) | one(0)
 }
@@ -270,7 +270,11 @@ impl Bar<'_> {
 /// a dot, `o` a ring; `a` `i` `g` `w` change the colour to the accent, ink,
 /// grey and white. So they follow every look and need no files.
 #[rustfmt::skip]
-const PICTURES: [(&str, &str); 45] = [
+const PICTURES: [(&str, &str); 49] = [
+    ("smaller", "i L 4 16 8 6 L 8 6 12 16 l 6 12 10 12 a r 13 5 6 2"),
+    ("larger", "i L 3 17 8 4 L 8 4 13 17 l 5 12 11 12 a r 13 5 6 2 r 15 3 2 6"),
+    ("marker", "a L 8 13 15 5 l 6 15 9 12"),
+    ("panel", "i f 2 3 16 14 a r 12 3 6 14 w l 14 7 16 7 l 14 10 16 10 l 14 13 16 13"),
     ("save", "a f 3 3 14 14 r 6 3 8 5 i r 11 4 2 3 a f 6 11 8 6"),
     ("open", "a l 2 5 8 5 l 8 5 10 7 l 10 7 17 7 f 2 5 1 12 r 2 9 16 8 w r 4 11 12 1"),
     ("saveas", "a f 2 2 12 12 r 5 2 6 4 i L 10 17 17 10 l 9 18 11 17"),
@@ -319,6 +323,22 @@ const PICTURES: [(&str, &str); 45] = [
 ];
 
 /// The picture of `act` at (x, y); a dot when there is none.
+/// A button's picture, or its letter for bold, italics, underlined, colour.
+pub fn face(c: &Canvas, act: &str, (x, y): (i32, i32), t: &Tint) {
+    let pen = Pen { size: 16, bold: act == "bold", italic: act == "italics" };
+    let ch = match act {
+        "bold" => 'B',
+        "italics" => 'I',
+        "underline" => 'U',
+        "colour" => 'A',
+        _ => return icon(c, act, (x, y), t),
+    };
+    c.glyph(x + 6, y + 2 - (act == "colour") as i32 * 2, ch, pen, t.ink);
+    if ch == 'U' {
+        c.rect(x + 5, y + 17, 9, 1, t.ink);
+    }
+}
+
 pub fn icon(c: &Canvas, act: &str, (x, y): (i32, i32), t: &Tint) {
     let Some((_, p)) = PICTURES.iter().find(|p| p.0 == act) else {
         return c.disc(x + 10, y + 10, 3, t.accent);

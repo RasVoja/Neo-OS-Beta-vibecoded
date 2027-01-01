@@ -86,9 +86,10 @@ const REVIEW: [Item; 6] = [
     tall("codes", "Oznake", "Codes"),
     tall("replace", "Zameni", "Replace").group(),
 ];
-const VIEW: [Item; 7] = [
+const VIEW: [Item; 8] = [
     tall("view", "Nacrt", "Draft"),
     tall("codes", "Oznake", "Codes"),
+    tall("panel", "Panel", "Panel"),
     tall("writing", "Samo strana", "Just the page").group(),
     tall("zoom", "Veličina", "Zoom"),
     tall("headings", "Naslovi", "Headings").group(),
@@ -327,6 +328,7 @@ pub fn draw(p: &Page, c: &Canvas, doc: &Doc, s: &Set) {
         "table" => matches!(block.what, What::Cell { .. }),
         "picture" => block.what == What::Picture,
         "codes" => crate::quillcodes::tall() > 0,
+        "panel" => crate::quillside::on(),
         _ => false,
     };
     let special = |act: &str, (x, y, w, h): (i32, i32, i32, i32)| {

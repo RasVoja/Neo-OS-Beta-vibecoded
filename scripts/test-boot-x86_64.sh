@@ -1271,6 +1271,19 @@ expect "^QUILL BAR ADD .*QUILL KEYS LIST"
 expect "^Quill.s bar: the strip"
 expect "^Quill.s bar: tabs with buttons"
 expect "^  Mine: link"
+# Steps 1676 to 1678: the panel, the small bar, the zoom and the paper.
+input='quill panel left slide\rquill panel off\rquill minibar bold,link\rquill minibar nothing\rquill zoom 120\rquill zoom 9\rquill paper night desk dark side off\rquill paper white\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "QUILL PANEL: exit status $status, expected 33"
+expect "^Quill.s panel: at the left, over the page"
+expect "^Quill.s panel: closed"
+expect "^The small bar over marked words: bold, link"
+expect "^QUILL MINIBAR ON|OFF|<action,action>"
+expect "^Saved quillzoom=120 to ENVARC:"
+expect "^QUILL ZOOM 20[.][.]400|WIDTH|WHOLE|PAIR"
+expect "^Paper: night, dark desk: yes, shadow: yes, pages side by side: no"
+expect "^Paper: white, dark desk: yes"
 # The window on the page: words marked, a size picked on the tab Home, a
 # note with fonts is kept as an ODT beside it; Ctrl and the wheel, undo.
 # Italics on, and off again by deleting their code (Alt+F3, step 1661);

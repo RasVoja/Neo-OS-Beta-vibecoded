@@ -38,7 +38,7 @@ pub struct Stroke(u8, u8);
 /// What a key can do: its name in `QUILL KEYS`, SR, EN, the bytes.
 struct Act(&'static str, &'static str, &'static str, &'static [u8]);
 
-const ACTS: [Act; 59] = [
+const ACTS: [Act; 62] = [
     Act("save", "Sačuvaj", "Save", b"\x13"),
     Act("open", "Otvori", "Open", b"\x1bOR"),
     Act("saveas", "Sačuvaj pod imenom", "Save as", b"\x1bOS"),
@@ -64,6 +64,8 @@ const ACTS: [Act; 59] = [
     Act("plain", "Skini fontove i boje", "Take fonts and colours off", b"\x1b{v"),
     Act("font", "Font", "Font", b"\x1b{b"),
     Act("size", "Veličina slova", "Size of the letters", b"\x1b{c"),
+    Act("smaller", "Manja slova", "Smaller letters", b"\x1b{-"),
+    Act("larger", "Veća slova", "Larger letters", b"\x1b{+"),
     Act("colour", "Boja slova", "Colour of the letters", b"\x1b{d"),
     Act("marker", "Marker", "Marker", b"\x1b{e"),
     Act("style", "Stil pasusa", "Style of the paragraph", b"\x1b{a"),
@@ -88,6 +90,7 @@ const ACTS: [Act; 59] = [
     Act("contents", "Sadržaj", "Contents", b"\x14"),
     Act("view", "Sledeći prikaz", "The next view", b"\x1bOT"),
     Act("codes", "Oznake ispod strane", "Codes under the page", b"\x1b{K"),
+    Act("panel", "Panel pored strane", "Panel beside the page", b"\x1b{I"),
     Act("words", "Brojanje i svojstva", "Counting and properties", b"\x1b{o"),
     Act("fix", "Ispravi reč", "Fix the word", b"\x1bOV"),
     Act("quickfix", "Brzi ispravljač", "Quick correct", b"\x1b{X"),
@@ -240,7 +243,7 @@ const QL: [(u8, u8, &str); 5] = [
 /// The commands of F9: the letter, the word and the prompt in Serbian and
 /// in English, and what it does.
 type Command = ((char, &'static str, &'static str), (char, &'static str, &'static str), &'static str);
-const COMMANDS: [Command; 29] = [
+const COMMANDS: [Command; 30] = [
     (('s', "Sačuvaj", "čuva fajl"), ('s', "Save", "keeps the file"), "save"),
     (('o', "Otvori", "bira drugi dokument"), ('o', "Open", "picks another document"), "open"),
     (('d', "poD imenom", "traži novo ime i mesto"), ('a', "save As", "asks for a new name and place"), "saveas"),
@@ -320,6 +323,11 @@ const COMMANDS: [Command; 29] = [
         ('8', "8 makro", "snimi šta radiš, pa pusti opet jednim tasterom"),
         ('8', "8 macro", "record what you do, play it again with one key"),
         "macro",
+    ),
+    (
+        ('9', "9 panel", "font, pasus, strana i stilovi pored strane"),
+        ('9', "9 panel", "font, paragraph, page and styles beside the page"),
+        "panel",
     ),
     (('?', "? pomoć", "tasteri u prozoru"), ('?', "? help", "the keys, in the window"), "help"),
 ];
