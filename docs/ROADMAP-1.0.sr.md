@@ -1932,6 +1932,8 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 31. decembra 2026 (koraci 1580 do 1593, manje distrakcija, više rada i učenja, vlasnik: *„Upiši u roadmap i features”*):** 1.0 raste za **10,75 č-m** (1580: 2, 1581: 1, 1582: 1,5, 1583: 0,5, 1585: 1, 1586: 1, 1587: 1,5, 1590: 0,75, 1591: 1, 1593: 0,5), a 1.1 za **4,5 č-m** (1584: 1, 1588: 1, 1589: 1,5, 1592: 1); 1.2 i 1.3 se ne menjaju. Tabela iznad ih još ne uključuje. Sledeći slobodan korak: 1594.
 
+**Dodato 31. decembra 2026 (koraci 1761 do 1783, šta ne radi i fer ograničenja, [WHAT-DOES-NOT-WORK.sr.md](WHAT-DOES-NOT-WORK.sr.md), [FAIR-LIMITS.sr.md](FAIR-LIMITS.sr.md), vlasnik: *„Ubaciti sve što možemo u OS, pošteno navesti ograničenja“*):** 1.0 raste za **8,5 č-m** (1761: 1, 1762: 0,5, 1763: 1, 1764: 1, 1765: 0,75, 1766: 0,5, 1768: 1, 1770: 0,5, 1771: 0,25, 1772: 0,5, 1776: 0,25, 1779: 0,25, 1781: 1), 1.1 za **8,5 č-m** (1767: 0,5, 1769: 2, 1775: 1, 1777: 2, 1778: 1, 1780: 1,5, 1782: 0,5) i 1.2 za **0,75 č-m** (1773: 0,5, 1774: 0,25); 1.3 se ne menja. Sledeći slobodan korak: 1784.
+
 **Dodato 31. decembra 2026 (koraci 1560 do 1578, uvoz sa drugih platformi, Neo Kofer, [SUITCASE.sr.md](SUITCASE.sr.md), vlasnik: *„Upiši sve, kako je predloženo”*):** 1.0 raste za **17 č-m** (1560: 1,5, 1563: 2, 1564: 1, 1565: 1,5, 1566: 1,5, 1567: 1, 1568: 1,5, 1570: 1,5, 1571: 2, 1572: 1, 1577: 1,5, 1578: 1), a 1.1 za **10,5 č-m** (1561: 1,5, 1562: 1, 1569: 1, 1573: 1,5, 1574: 2,5, 1575: 2, 1576: 1); 1.2 i 1.3 se ne menjaju. Sledeći slobodan korak posle ovog bloka: 1579.
 
 **Dodato 31. decembra 2026 (koraci 1714 do 1725, Neo u pozadini, [BACKGROUND-ASSIST.sr.md](BACKGROUND-ASSIST.sr.md), vlasnik: *"Usvoji sve, kako je predloženo"*):** 1.0 raste za **9 č-m** (1714: 1,5, 1715: 1, 1716: 1,25, 1717: 1,5, 1719: 0,75, 1720: 1, 1721: 0,5, 1722: 1, 1725: 0,5), a 1.1 za **4,75 č-m** (1716: 0,75, 1718: 1, 1721: 0,5, 1723: 1,5, 1724: 1); 1.2 i 1.3 se ne menjaju. Koraci od 1726 zauzeti su u kasnijim odeljcima.
@@ -2674,6 +2676,59 @@ Vlasnik je tražio predloge za poboljšanje izgleda i funkcionalnosti današnjeg
 | 1713 | podvučena slova po jeziku (SR *D*atoteka, EN *F*ile), tačna i na srpskoj ćiriličnoj tastaturi |
 
 **1.0 raste za 15,75 č-m** (1700-1713 = 15,25, dopuna 1200 = 0,5). Tabela pod *Koliko su veliki 1.1 i 1.2* ih još ne uključuje. Sledeći slobodan korak: **1714** (1692-1699 slobodni).
+
+## Šta ne radi, rečeno prvo: prijave iz sistema i od korisnika, jedan spisak, prioritet popravki i fer ograničenja (koraci 1761 do 1783, 31. decembar 2026)
+
+Vlasnik (31. decembar 2026): *„Ubaciti sve što možemo u OS, pošteno navesti ograničenja. Odmah navesti ono što je poznato da ne radi, istaći to i u promo, docs i u zasebnom fajlu šta ne može da radi. Omogućiti da sistem i korisnici prijave šta ne radi i da se vodi lista šta ne može nikako raditi, šta dobija prioritet u fixovanju i sl.“* Analiza i slobodni putevi: [FAIR-LIMITS.sr.md](FAIR-LIMITS.sr.md); sam spisak: [WHAT-DOES-NOT-WORK.sr.md](WHAT-DOES-NOT-WORK.sr.md). Koraci 1768 do 1783 su predlozi FL-1 do FL-16 iz FAIR-LIMITS, usvojeni rečima *„sve što možemo“*. (1739 do 1760 drži nit o Hi Fi Sound Box-u.)
+
+**Deo A: spisak, prijave i prioritet (1761 do 1767)**
+
+| Korak | Šta | DOS / GUI / BASIC | Inspirisano (izvor, platforma, godina) | Verzija | Oko | Stanje |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1761 | **Šta ne radi**: jedan fajl sa podacima `SYS:Known/known.list` ide uz svaki ISO i ažuriranje, isti tekst kao [WHAT-DOES-NOT-WORK.sr.md](WHAT-DOES-NOT-WORK.sr.md); svaka stavka ima šta, od kog builda, zaobilazni put i vezu; pet oznaka (Izvorno, Radi, Radi uz napomenu, Ne radi, Neprovereno) čita se iz njega | Pomoć › **Šta ne radi**; Neo meni › O sistemu › *Poznata ograničenja*; `NERADI` / `KNOWN`; BASIC `KNOWN$()` | poznati problemi u napomenama izdanja (Debian, 1990-te); Haiku *Known issues* (Haiku, 2009, proveriti) | 1.0 | 1 č-m | planirano |
+| 1762 | **Četiri vrste na spisku**: *Nikad* (ne može da radi, sa razlogom: proizvođač blokira, zatvorena licenca, nema slobodnog drajvera), *Čeka upstream* (sa projektom i vezom), *Radimo na tome* (sa prioritetom iz 1765) i *Popravljeno u S-xxx*; stavke *Nikad* dodaje i briše samo vlasnik | četiri kartice u istom prozoru; `NERADI NIKAD`, `NERADI POPRAVLJENO`; BASIC `KNOWN$("never")` | ocene WineHQ AppDB (Wine, 2002); nivoi ProtonDB (zajednica, 2018) | 1.0 | 0,5 č-m | planirano |
+| 1763 | **Prijavi: ovo ne radi**, jednim klikom iz svakog programa (Pomoć › *Ovo ne radi…*), iz Riznice (program), Arkade (igra), Putnika (strana), Podešavanja › Ovaj računar (uređaj) i Testerskog stola (691); nadograđuje 813: pokaže sve što bi otišlo, ukloni privatne podatke i **nikad ne šalje sam**; *Snimi na USB* i *Otvori na GitHub-u* kao u 813, i red čekanja kad nema mreže | meni Pomoć u svakom programu, desni klik na ikonu › *Ne radi*; `PRIJAVI` / `REPORT`; BASIC `REPORT` | Ubuntu Apport (Linux, 2007); Firefox *Report broken site* (Mozilla, 2019); 813 | 1.0 | 1 č-m | planirano |
+| 1764 | **Sistem sam primeti** i napiše nacrt prijave: pad u Grim Reaper-u (490), zastoj koji je uhvatio čuvar zamrzavanja (1638, `ZASTOJ`), uređaj bez drajvera (1779), strana kojoj je trebao drugi motor (251), program iz Linux kutije ili Wine-a koji se nije pokrenuo; nacrt čeka u *Prijave na čekanju*, tiha tačka na Traci, i ne ide nikud bez „da“ | tačka na Traci › *Prijave na čekanju*; `PRIJAVI ČEKA`; Podešavanja › Prijave › *Primeti sam* (uključeno) | Windows Error Reporting (Microsoft, 2001); macOS Crash Reporter (Apple, 2002); Grim Reaper (AmigaOS 4, 2006) | 1.0 | 1 č-m | planirano |
+| 1765 | **Prioritet popravki, javno**: svaka stavka *Radimo na tome* dobija ocenu iz broja prijava, težine (gubi podatke 5, ne pokreće se 4, pogrešan rezultat 3, sporo 2, ružno izgleda 1) i vlasnikove oznake TOP ili HIGH; Pomoć pokazuje *Šta popravljamo sledeće* (prvih deset), a isti redosled postaje GitHub oznake `priority:top`, `priority:high`; pravilo BUGFIX (popravi u istom PR-u kad možeš) ostaje iznad | Pomoć › Šta ne radi › *Šta popravljamo sledeće*; `NERADI SLEDEĆE`; `scripts/known-priority.sh` | Bugzilla težina i prioritet (Mozilla, 1998); Launchpad *affects me too* (Ubuntu, 2007) | 1.0 | 0,75 č-m | planirano |
+| 1766 | **Spisak u docs i promou, proverava ga CI**: `docs/WHAT-DOES-NOT-WORK(.sr).md` pravi se iz `known.list`; CI pada ako README, brošura ili demo strana nemaju tekst o fer ograničenjima, ili ako se stavka *Nikad* pojavi kao funkcija; napomene uz svaki ISO kažu šta je prešlo iz jedne vrste u drugu | `scripts/check-fair-limits.sh` u format poslu; `NERADI RAZLIKA S-189 S-190` | napomene izdanja sa poznatim problemima (Fedora, 2003); naš check-name.sh (2026) | 1.0 | 0,5 č-m | planirano |
+| 1767 | **Javi kad je popravljeno**: ko je prijavio stavku dobije jednu poruku posle ažuriranja koje je popravi, *Popravljeno u S-xxx, da probaš ponovo?*, sa dugmetom za Testerski sto; bez naloga, poruka se uparuje na uređaju po broju prijave | napomene ažuriranja; `PRIJAVI MOJE` | Launchpad pošta o greškama (Ubuntu, 2004); Steam *This game was updated* (Valve, 2010-te) | 1.1 | 0,5 č-m | planirano |
+| | **Koraci 1761 do 1767** | | | | **5,25 č-m**: 1.0 = 4,75; 1.1 = 0,5 | |
+
+**Deo B: fer ograničenja smanjena slobodnim softverom (1768 do 1783, FL-1 do FL-16 u [FAIR-LIMITS.sr.md](FAIR-LIMITS.sr.md))**
+
+| Korak | FL | Šta | DOS / GUI / BASIC | Verzija | Oko | Stanje |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1768 | FL-1 | Pet oznaka na svakom programu u Riznici, iz prijava 1763 i Testerskog stola | značke u Riznici; `RIZNICA OZNAKA` | 1.0 | 1 č-m | planirano |
+| 1769 | FL-2 | Profil *Windows program* u Linux kutiji: Wine, jedan prefiks po programu, Neo prozor i naslovna traka, poštena oznaka | Riznica › *Windows programi*; `WINE START` | 1.1 | 2 č-m | planirano |
+| 1770 | FL-3 | *Zadrži kao program*: sajt dobija svoju ikonu i prozor u Putniku, uz privatnost Putnika | Putnik › Strana › *Zadrži kao program*; `WEBAPP ADD` | kraj 1.0 | 0,5 č-m | planirano |
+| 1771 | FL-4 | *Umesto* (1195) dobija srpski spisak (eUprava, ePorezi, banke, lična karta sa čipom) | Riznica › *Umesto*; `UMESTO` | 1.0 | 0,25 č-m | planirano |
+| 1772 | FL-5 | Javni spisak *Radi u Srbiji* koji vode testeri, u Riznici i na sajtu, osvežava se mesečno | polica u Riznici; `NERADI SRBIJA` | 1.0 | 0,5 č-m | planirano |
+| 1773 | FL-6 | Oznaka za anti-cheat na polici igara pre kupovine, iz spiskova zajednice | značka na polici; `IGRA PROVERI` | 1.2 (uz Steam) | 0,5 č-m | planirano |
+| 1774 | FL-7 | Heroic (GOG, Epic) kao Flatpak na polici igara | polica igara; `IGRE DODAJ HEROIC` | 1.2 | 0,25 č-m | planirano |
+| 1775 | FL-8 | *Igraonica* (EN *LAN evening*): jedan prekidač pokreće lokalni server za otvorenu igru | Arkada › *Igraonica*; `LAN IGRA` | 1.1 | 1 č-m | planirano |
+| 1776 | FL-9 | *Pokreni Windows za ovu igru* kad je igra crvena (na 673) | polica › crvena igra; `DUALBOOT IGRA` | 1.0 | 0,25 č-m | planirano |
+| 1777 | FL-10 | Kanali drajvera *Stabilno* (podrazumevano) i *Najnovije* (noviji kernel i Mesa), nazad jednim prekidačem | Podešavanja › Ovaj računar › Drajveri; `DRAJVERI KANAL` | 1.1 | 2 č-m | planirano |
+| 1778 | FL-11 | Ažuriranje firmvera preko fwupd-a i LVFS-a, samo čitanje dok korisnik ne uključi | Podešavanja › Ovaj računar › Firmver; `FIRMVER` | 1.1 | 1 č-m | planirano |
+| 1779 | FL-12 | Mirna poruka za karticu koja još nema drajver: *radi u osnovnom režimu, puna podrška stiže sa ažuriranjem*, sa vezom na spisak hardvera | poruka pri startu; `SYSINFO GPU` | 1.0 | 0,25 č-m | planirano |
+| 1780 | FL-13 | *Neo spisak hardvera*: anoniman izveštaj jednim klikom (uz pristanak), pretraga pre kupovine | Podešavanja › Ovaj računar › *Prijavi ovaj PC*; `HWLISTA` | 1.1 | 1,5 č-m | planirano |
+| 1781 | FL-14 | Firefox (Gecko) i ungoogled Chromium iz Linux kutije kao drugi motor Putnika u 1.0, Chromium nikad podrazumevan | Putnik › *Otvori u drugom motoru*; `PUTNIK MOTOR` | 1.0 | 1 č-m | planirano |
+| 1782 | FL-15 | Widevine tek posle jednog pitanja, nikad na ISO-u, isključen dok ne kažeš da | Putnik pita jednom; Podešavanja › Putnik › Zatvoreni moduli | 1.1 | 0,5 č-m | planirano |
+| 1783 | FL-16 | Svaka pokvarena strana prijavljuje se WebKit-u (webcompat) sa test primerom, u okviru pravila upstream | kroz 1763 i 787 | 1.0 | unutar 787 | planirano |
+| | | **Koraci 1768 do 1783** | | | **12,5 č-m**: 1.0 = 3,75; 1.1 = 8; 1.2 = 0,75 | |
+
+**Šta korisnik primeti i šta može da promeni:**
+
+| Korak | Krajnji korisnik (na vrhu) | Prilagođavanje (ispod) |
+| --- | --- | --- |
+| 1761, 1762 | Jedan prozor koji otvoreno kaže šta ne radi i zašto | Filter po vrsti, programu, verziji |
+| 1763 | *Ovo ne radi* u svakom meniju Pomoć | Šta ide, USB ili GitHub, red čekanja |
+| 1764 | Neo primeti pad ili zastoj i ponudi prijavu | Isključeno, ili samo za padove |
+| 1765 | Vidi šta se popravlja sledeće | Težine i redosled, kroz skript |
+| 1766 | Promo i docs nikad ne kriju ograničenje | Pravila provere u repou |
+| 1767 | Dobije odgovor kad je popravljeno | Isključeno |
+| 1768 do 1783 | Oznake, gotovi zaobilazni putevi za svako ograničenje | Prekidači navedeni u FAIR-LIMITS |
+
+Srpski ugao: spisak *Radi u Srbiji* (1772) i srpski sajtovi prvi u 1771 i 1781; prijave i spisak na srpskoj latinici, ćirilici i engleskom; večeri *Igraonica* (1775). Redosled: 1761 i 1762 prvi (spisak mora da postoji pre nego što ga bilo šta čita), pa 1766 (provera), 1763, 1764 na 813 i 1638, 1765; FL koraci idu uz delove na kojima stoje (Riznica, Putnik 894, Linux kutija, 673, Steam u 1.2). Sledeći slobodan korak: **1784**.
 
 ## Inspiracije → koraci
 

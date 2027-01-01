@@ -107,6 +107,8 @@ Rečeno jasno, da se gornja tabela ne čita kao obećanje:
 - Još nema instalera, Linux kutije, pregledača ni kancelarijskih programa.
 - Sve brojke za 1.0 su inženjerske procene prema sličnim sistemima (Haiku, lagani Linux desktopi, Raspberry Pi OS), ne merenja.
 
+**Četiri ograničenja koja Neo ne može da ukloni u 1.0** (broj programa, igre sa anti-cheat-om, najnoviji hardver od prvog dana, pregledač ravan Chrome-u) i kako ih slobodan softver smanjuje: [FAIR-LIMITS.sr.md](FAIR-LIMITS.sr.md).
+
 Izvori za brojke za Windows i Linux (treba ponovo proveriti pre štampe): Microsoft, *Windows 11 specifications and system requirements*; Ubuntu, *Ubuntu Desktop system requirements*; Fedora, *Fedora Workstation hardware overview*.
 
 **Šta dolazi u kutiji, alat po alat** (Neo 1.0, 1.1 i 1.2 naspram osnovne instalacije Windows 11, macOS 27 i Ubuntu 26.04, svaka tvrdnja sa izvorom): [IN-THE-BOX.sr.md](IN-THE-BOX.sr.md).
