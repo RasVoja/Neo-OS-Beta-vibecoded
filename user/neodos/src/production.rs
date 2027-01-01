@@ -1485,6 +1485,11 @@ fn menu(e: &Ed) -> ([Entry<'static>; 12], [&'static [u8]; 12]) {
 const SETTINGS: &[u8] = &[0, 1];
 
 fn window(shell: &mut Shell, path: Txt, dirty: bool, said: Txt, play: bool) {
+    let room = crate::boxwin::Room::Make;
+    crate::boxwin::around(shell, room, |s| window_in(s, path, dirty, said, play));
+}
+
+fn window_in(shell: &mut Shell, path: Txt, dirty: bool, said: Txt, play: bool) {
     let s = song();
     crate::drawer::close_window();
     let Ok(win) = Window::open("NeoMusic", W, H) else {

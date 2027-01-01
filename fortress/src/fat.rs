@@ -563,6 +563,16 @@ impl Fat {
         Ok(out)
     }
 
+    /// A file longer than `least` to read piece by piece (step 1749).
+    pub fn far(&self, path: &str, least: u64) -> Option<crate::blockdev::Far> {
+        let e = self.find(path).ok()?.1.filter(|e| !e.dir && e.size as u64 > least)?;
+        let mut f = crate::blockdev::Far::new(self.p, e.size as u64);
+        for c in self.chain(e.cluster).ok()? {
+            f.add(Some(self.p.start + self.cluster_at(c)), self.cluster_bytes as u64);
+        }
+        f.whole().ok()
+    }
+
     pub fn mtime(&self, path: &str) -> Option<u64> {
         self.find(path).ok()?.1.map(|e| e.mtime)
     }

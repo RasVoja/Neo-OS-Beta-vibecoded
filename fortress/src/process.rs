@@ -160,6 +160,8 @@ pub enum FileData {
     /// Packed in BOOT: its whole name and the bytes; unpacked when it is
     /// first read, so a list of files with their sizes unpacks nothing.
     Packed(&'static str, &'static [u8]),
+    /// A long file, read as it is asked for (step 1749).
+    Far(Arc<crate::blockdev::Far>),
 }
 
 impl FileData {
@@ -168,12 +170,16 @@ impl FileData {
             FileData::Static(b) => b,
             FileData::Owned(b) => b,
             FileData::Packed(name, b) => crate::bootfs::later(name, b),
+            // Only a part at a time: nothing that needs all of it at once
+            // (a program, a picture of the desk) is that long.
+            FileData::Far(_) => &[],
         }
     }
 
     pub fn long(&self) -> usize {
         match self {
             FileData::Packed(_, b) => crate::bootfs::long(b),
+            FileData::Far(f) => f.size as usize,
             _ => self.bytes().len(),
         }
     }

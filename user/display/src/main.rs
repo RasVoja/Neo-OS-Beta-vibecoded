@@ -2361,7 +2361,7 @@ const TITLE_H: i32 = 28;
 /// At most this many windows: the first one and three from programs.
 const MAX_WINDOWS: usize = 4;
 /// The largest window a program may open.
-const MAX_CONTENT: (i32, i32) = (640, 400);
+const MAX_CONTENT: (i32, i32) = (720, 480);
 /// The largest inside `WINDOW_FULL` gives; on a larger screen it is shown
 /// twice as large when it fits, else in the middle.
 const FULL: (i32, i32) = (1920, 1056);

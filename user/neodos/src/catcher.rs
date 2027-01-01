@@ -1197,6 +1197,10 @@ enum Then {
 }
 
 fn window(shell: &mut Shell) {
+    crate::boxwin::around(shell, crate::boxwin::Room::Record, window_in);
+}
+
+fn window_in(shell: &mut Shell) {
     crate::drawer::close_window();
     let Ok(win) = Window::open("Catcher", W, H) else {
         println!(
@@ -1412,6 +1416,7 @@ fn window(shell: &mut Shell) {
     let _ = win.close();
     match then {
         Then::Nothing => {}
+        Then::Edit(t) if crate::boxwin::inside() => crate::boxwin::go(crate::boxwin::Room::Edit, t.as_str()),
         Then::Edit(t) => crate::talas::talas(shell, t.as_str()),
         Then::Box => crate::gramwin::gramophone(shell, FOLDER),
     }

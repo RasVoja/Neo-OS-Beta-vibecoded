@@ -367,16 +367,22 @@ fn open(handle: u64, ptr: u64, len: u64) -> Result<u64, u64> {
             }
         }
         Volume::Disk => {
-            let data = diskfs::read_file(name).map_err(|_| ERR_NOT_FOUND)?;
-            Cap::File { name: intern(base_name(name)), data: FileData::Owned(data.into()) }
+            let data = match diskfs::far(name) {
+                Some(f) => FileData::Far(f.into()),
+                None => FileData::Owned(diskfs::read_file(name).map_err(|_| ERR_NOT_FOUND)?.into()),
+            };
+            Cap::File { name: intern(base_name(name)), data }
         }
         Volume::Ram | Volume::Rad => {
             let data = memvol::read_file(mem_index(volume), name).map_err(|_| ERR_NOT_FOUND)?;
             Cap::File { name: intern(base_name(name)), data: FileData::Owned(data) }
         }
         Volume::Mounted(k) => {
-            let data = crate::mounts::read_file(k as usize, name).map_err(|_| ERR_NOT_FOUND)?;
-            Cap::File { name: intern(base_name(name)), data: FileData::Owned(data.into()) }
+            let data = match crate::mounts::far(k as usize, name) {
+                Some(f) => FileData::Far(f.into()),
+                None => FileData::Owned(crate::mounts::read_file(k as usize, name).map_err(|_| ERR_NOT_FOUND)?.into()),
+            };
+            Cap::File { name: intern(base_name(name)), data }
         }
         Volume::Absent => return Err(ERR_BAD_HANDLE),
     };
@@ -384,7 +390,7 @@ fn open(handle: u64, ptr: u64, len: u64) -> Result<u64, u64> {
 }
 
 /// Most a single `put` takes: the name and the contents together.
-const MAX_PUT: u64 = 16 * 1024 * 1024;
+const MAX_PUT: u64 = 64 * 1024 * 1024;
 
 /// The disk has no room for it, or the file is too large.
 pub const ERR_FULL: u64 = ERR_BASE + 5;
@@ -513,11 +519,18 @@ fn screen_mode(handle: u64, buf: u64) -> Result<u64, u64> {
 
 fn read(handle: u64, buf: u64, len: u64, offset: u64) -> Result<u64, u64> {
     let (_, data) = file(handle)?;
-    let data = data.bytes();
     let len = len.min(MAX_READ);
     if !range_ok(buf, len, true) {
         return Err(ERR_BAD_POINTER);
     }
+    if let FileData::Far(f) = &data {
+        let mut part = alloc::vec![0u8; len.min(f.size.saturating_sub(offset)) as usize];
+        let n = f.read(offset, &mut part).map_err(disk_error)?;
+        // Checked above: mapped, writable and the program's own.
+        unsafe { core::ptr::copy_nonoverlapping(part.as_ptr(), buf as *mut u8, n) };
+        return Ok(n as u64);
+    }
+    let data = data.bytes();
     let from = (offset.min(data.len() as u64)) as usize;
     let n = (data.len() - from).min(len as usize);
     // Checked above: mapped, writable and the program's own.
@@ -559,7 +572,7 @@ fn io_batch(entries: u64, count: u64) -> Result<u64, u64> {
                 Err(_) => -1,
             },
             2 => match file(handle) {
-                Ok((_, data)) => data.bytes().len() as i64,
+                Ok((_, data)) => data.long() as i64,
                 Err(_) => -1,
             },
             _ => -3,

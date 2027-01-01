@@ -313,6 +313,17 @@ impl Exfat {
         self.stream_bytes(&e.stream, max)
     }
 
+    /// A file longer than `least` to read piece by piece (step 1749).
+    pub fn far(&self, path: &str, least: u64) -> Option<crate::blockdev::Far> {
+        let s = self.find(path).ok()?.1.filter(|e| !e.dir && e.stream.len > least)?.stream;
+        // Only what was written: the rest is not the file's yet.
+        let mut f = crate::blockdev::Far::new(self.p, s.valid.min(s.len));
+        for c in self.clusters_of(&s).ok()? {
+            f.add(Some(self.p.start + self.cluster_at(c)), self.cluster_bytes);
+        }
+        f.whole().ok()
+    }
+
     pub fn mtime(&self, path: &str) -> Option<u64> {
         self.find(path).ok()?.1.map(|e| e.mtime)
     }

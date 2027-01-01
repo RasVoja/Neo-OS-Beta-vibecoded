@@ -34,11 +34,17 @@ pub type Rect = (i32, i32, i32, i32);
 
 /// Pixels to draw on: `w` x `h`, row after row.
 pub struct Canvas {
-    px: *mut u32,
+    px: Cell<*mut u32>,
+    /// Pixels from one row to the next: `w`, or more for a part of a
+    /// larger picture (a room in a window, step 1739).
+    stride: i32,
     pub w: i32,
     pub h: i32,
     /// Drawing only touches this rectangle: x0, y0, x1, y1 (exclusive).
     clip: Cell<(i32, i32, i32, i32)>,
+    /// What `clear_clip` gives back: all of it, or as much as a room has
+    /// now.
+    whole: Cell<(i32, i32)>,
 }
 
 impl Canvas {
@@ -48,7 +54,17 @@ impl Canvas {
     /// `px` must point to at least `w * h` writable pixels that stay valid
     /// as long as the canvas.
     pub unsafe fn new(px: *mut u32, w: i32, h: i32) -> Canvas {
-        Canvas { px, w, h, clip: Cell::new((0, 0, w, h)) }
+        Canvas { px: Cell::new(px), stride: w, w, h, clip: Cell::new((0, 0, w, h)), whole: Cell::new((w, h)) }
+    }
+
+    /// A part of this canvas, `w` x `h` from (x, y), as one of its own.
+    /// It must not outlive the picture (programs keep theirs for life).
+    pub fn part(&self, (x, y, w, h): Rect) -> Canvas {
+        let (x, y) = (x.clamp(0, self.w), y.clamp(0, self.h));
+        let (w, h) = (w.clamp(0, self.w - x), h.clamp(0, self.h - y));
+        // Safe: inside this canvas' own block.
+        let px = unsafe { self.px.get().add((y * self.stride + x) as usize) };
+        Canvas { px: Cell::new(px), stride: self.stride, w, h, clip: Cell::new((0, 0, w, h)), whole: Cell::new((w, h)) }
     }
 
     /// The clip rectangle as x0, y0, x1, y1.
@@ -58,18 +74,20 @@ impl Canvas {
 
     /// Limits drawing to a rectangle (inside the canvas).
     pub fn set_clip(&self, (x, y, w, h): Rect) {
-        self.clip.set((x.max(0), y.max(0), (x + w).min(self.w), (y + h).min(self.h)));
+        let (mw, mh) = self.whole.get();
+        self.clip.set((x.max(0), y.max(0), (x + w).min(mw), (y + h).min(mh)));
     }
 
     /// Lets drawing reach the whole canvas again.
     pub fn clear_clip(&self) {
-        self.clip.set((0, 0, self.w, self.h));
+        let (w, h) = self.whole.get();
+        self.clip.set((0, 0, w, h));
     }
 
     pub fn get(&self, x: i32, y: i32) -> u32 {
         if (0..self.w).contains(&x) && (0..self.h).contains(&y) {
             // Inside the canvas, checked above.
-            unsafe { self.px.add((y * self.w + x) as usize).read_volatile() }
+            unsafe { self.px.get().add((y * self.stride + x) as usize).read_volatile() }
         } else {
             0
         }
@@ -79,7 +97,7 @@ impl Canvas {
         let (x0, y0, x1, y1) = self.clip.get();
         if (x0..x1).contains(&x) && (y0..y1).contains(&y) {
             // Inside the clip, which is inside the canvas.
-            unsafe { self.px.add((y * self.w + x) as usize).write_volatile(c) };
+            unsafe { self.px.get().add((y * self.stride + x) as usize).write_volatile(c) };
         }
     }
 
@@ -103,13 +121,13 @@ impl Canvas {
             if xb - xa < 16 {
                 for xx in xa..xb {
                     // Inside the clip, which is inside the canvas.
-                    unsafe { self.px.add((yy * self.w + xx) as usize).write_volatile(c) };
+                    unsafe { self.px.get().add((yy * self.stride + xx) as usize).write_volatile(c) };
                 }
                 continue;
             }
             // The same for a longer row: by the widest path (step 1478).
             let row = unsafe {
-                core::slice::from_raw_parts_mut(self.px.add((yy * self.w + xa) as usize), (xb - xa) as usize)
+                core::slice::from_raw_parts_mut(self.px.get().add((yy * self.stride + xa) as usize), (xb - xa) as usize)
             };
             neo_fast::fill(row, c);
         }
@@ -126,7 +144,7 @@ impl Canvas {
         for yy in y.max(y0)..(y + h).min(y1) {
             // Inside the clip, which is inside the canvas.
             let row = unsafe {
-                core::slice::from_raw_parts_mut(self.px.add((yy * self.w + xa) as usize), (xb - xa) as usize)
+                core::slice::from_raw_parts_mut(self.px.get().add((yy * self.stride + xa) as usize), (xb - xa) as usize)
             };
             neo_fast::tint(row, rgb);
         }
@@ -144,7 +162,7 @@ impl Canvas {
         for yy in y.max(y0)..(y + h).min(y1) {
             // Inside the clip, which is inside the canvas.
             let row = unsafe {
-                core::slice::from_raw_parts_mut(self.px.add((yy * self.w + xa) as usize), (xb - xa) as usize)
+                core::slice::from_raw_parts_mut(self.px.get().add((yy * self.stride + xa) as usize), (xb - xa) as usize)
             };
             for p in row {
                 if *p != last.0 {
@@ -169,7 +187,7 @@ impl Canvas {
         }
         for yy in y.max(y0)..(y + sh).min(y1) {
             let from = src.add(((yy - y) * stride + (xa - x)) as usize);
-            let to = self.px.add((yy * self.w + xa) as usize);
+            let to = self.px.get().add((yy * self.stride + xa) as usize);
             core::ptr::copy_nonoverlapping(from, to, (xb - xa) as usize);
         }
     }
@@ -192,7 +210,7 @@ impl Canvas {
             let row = src.add((sy * stride) as usize);
             for xx in x.max(x0)..(x + dw).min(x1) {
                 let sx = ((xx - x) as i64 * sw as i64 / dw as i64) as i32;
-                self.px.add((yy * self.w + xx) as usize).write(row.add(sx as usize).read());
+                self.px.get().add((yy * self.stride + xx) as usize).write(row.add(sx as usize).read());
             }
         }
     }
@@ -668,6 +686,33 @@ pub struct Window {
     /// `WINDOW_SECOND` for a card beside the program's window, else 0.
     second: u64,
     releases: core::cell::Cell<bool>,
+    /// A room in a frame (step 1739): where it stands in the frame's
+    /// window, and whether it still has to hear how large it is.
+    room: Option<&'static Around>,
+    place: core::cell::Cell<(i32, i32)>,
+    size_due: core::cell::Cell<bool>,
+    /// It follows its size; a fixed room stands in the middle.
+    follows: bool,
+}
+
+/// A frame around every window the program opens (step 1739, a part of
+/// 1753): rooms of one window instead of windows of their own. The room's
+/// window draws in `inside`; what happens around it goes to `event`, which
+/// gives back what the room should get (places still the frame's).
+pub struct Around {
+    pub win: Window,
+    pub inside: Cell<Rect>,
+    pub event: fn(Event) -> Option<Event>,
+    /// Gets a turn when nothing waits.
+    pub idle: fn(),
+}
+
+static AROUND: core::sync::atomic::AtomicPtr<Around> = core::sync::atomic::AtomicPtr::new(core::ptr::null_mut());
+
+/// From now on the program's windows are rooms of `a`, or windows again.
+pub fn set_around(a: Option<&'static Around>) {
+    let p = a.map_or(core::ptr::null_mut(), |a| a as *const Around as *mut Around);
+    AROUND.store(p, core::sync::atomic::Ordering::Relaxed);
 }
 
 /// What runs when a window has no event waiting (a lesson's card).
@@ -710,6 +755,11 @@ impl Window {
     }
 
     fn open_as(title: &str, (w, h): (i32, i32), (max_w, max_h): (i32, i32), second: u64) -> Result<Window, Error> {
+        // Safe: only `set_around` stores here, and it takes a `&'static`.
+        let around = unsafe { AROUND.load(core::sync::atomic::Ordering::Relaxed).as_ref() };
+        if let Some(a) = around.filter(|_| second == 0) {
+            return Ok(Window::room(a, (w, h), (max_w, max_h)));
+        }
         OPENED.fetch_add(1, core::sync::atomic::Ordering::Relaxed);
         let display = neo_rt::find_port("display")?;
         let (max_w, max_h) = (max_w.max(w), max_h.max(h));
@@ -732,6 +782,10 @@ impl Window {
             max: (max_w, max_h),
             second,
             releases: core::cell::Cell::new(false),
+            room: None,
+            place: core::cell::Cell::new((0, 0)),
+            size_due: core::cell::Cell::new(false),
+            follows: (max_w, max_h) != (w, h),
         };
         win.show_at_desk()?;
         // The desk answers with its contrast first, so the first picture is
@@ -750,6 +804,89 @@ impl Window {
             }
         }
         Ok(win)
+    }
+
+    /// A room: as large as it asks for and in the middle of what is free,
+    /// or all of it when it can follow its size.
+    fn room(a: &'static Around, (w, h): (i32, i32), (max_w, max_h): (i32, i32)) -> Window {
+        let sized = (max_w, max_h) != (w, h);
+        let (x, y, iw, ih) = a.inside.get();
+        let most = if sized { (a.win.canvas.w - x, a.win.canvas.h - y) } else { (w, h) };
+        let win = Window {
+            canvas: a.win.canvas.part((x, y, most.0, most.1)),
+            display: core::cell::Cell::new(a.win.display.get()),
+            events: a.win.events,
+            shared: a.win.shared,
+            title: a.win.title,
+            size: core::cell::Cell::new(if sized { (iw, ih) } else { (w, h) }),
+            max: most,
+            second: 0,
+            releases: core::cell::Cell::new(false),
+            room: Some(a),
+            place: core::cell::Cell::new((x, y)),
+            size_due: core::cell::Cell::new(sized),
+            follows: sized,
+        };
+        win.settle_in(a);
+        win
+    }
+
+    /// Puts a room where its frame has it now.
+    fn settle_in(&self, a: &Around) {
+        let (x, y, iw, ih) = a.inside.get();
+        let at =
+            if !self.follows { (x + (iw - self.max.0).max(0) / 2, y + (ih - self.max.1).max(0) / 2) } else { (x, y) };
+        self.place.set(at);
+        self.canvas.px.set(a.win.canvas.part((at.0, at.1, 1, 1)).px.get());
+        if self.follows {
+            self.size.set((iw, ih));
+        }
+        self.canvas.whole.set((iw.min(self.canvas.w), ih.min(self.canvas.h)));
+        self.canvas.clear_clip();
+    }
+
+    /// An event of the frame's window, as the room has it.
+    fn for_room(&self, a: &Around, e: Event) -> Option<Event> {
+        let e = (a.event)(e)?;
+        let (x0, y0) = self.place.get();
+        Some(match e {
+            Event::Click { x, y, buttons } => {
+                let (x, y) = (x - x0, y - y0);
+                if x < 0 || y < 0 || x >= self.canvas.w || y >= self.canvas.h {
+                    return None;
+                }
+                Event::Click { x, y, buttons }
+            }
+            Event::Release { x, y } if self.releases.get() => Event::Release { x: x - x0, y: y - y0 },
+            Event::Release { .. } => return None,
+            Event::Move { x, y } => Event::Move { x: x - x0, y: y - y0 },
+            Event::Resize(..) => {
+                self.settle_in(a);
+                if !self.follows {
+                    Event::Look
+                } else {
+                    let (_, _, w, h) = a.inside.get();
+                    Event::Resize(w, h)
+                }
+            }
+            // The frame may have moved its room (a narrower rail).
+            Event::Look => {
+                let was = (self.place.get(), self.size.get());
+                self.settle_in(a);
+                if self.follows && was != (self.place.get(), self.size.get()) {
+                    let (w, h) = self.size.get();
+                    Event::Resize(w, h)
+                } else {
+                    Event::Look
+                }
+            }
+            e => e,
+        })
+    }
+
+    /// How large the window is now.
+    pub fn size(&self) -> (i32, i32) {
+        self.size.get()
     }
 
     /// Tells the desk about the window: its title, where its events go, its
@@ -785,12 +922,18 @@ impl Window {
 
     /// Asks the display service to show what was drawn.
     pub fn drawn(&self) -> Result<(), Error> {
+        if let Some(a) = self.room {
+            return a.win.drawn();
+        }
         neo_rt::send(self.display.get(), neo_rt::WINDOW_DRAWN | self.second, 0, 0)
     }
 
     /// Shows what was drawn, now `w` x `h` (after `Event::Resize`).
     pub fn drawn_at(&self, w: i32, h: i32) -> Result<(), Error> {
         self.size.set((w.max(1), h.max(1)));
+        if let Some(a) = self.room {
+            return a.win.drawn();
+        }
         neo_rt::send(
             self.display.get(),
             neo_rt::WINDOW_DRAWN | self.second,
@@ -801,6 +944,19 @@ impl Window {
 
     /// The next event, if one is waiting.
     pub fn poll(&self) -> Result<Option<Event>, Error> {
+        if let Some(a) = self.room {
+            if self.size_due.replace(false) {
+                let (_, _, w, h) = a.inside.get();
+                return Ok(Some(Event::Resize(w, h)));
+            }
+            while let Some(e) = a.win.poll()? {
+                if let Some(e) = self.for_room(a, e) {
+                    return Ok(Some(e));
+                }
+            }
+            (a.idle)();
+            return Ok(None);
+        }
         loop {
             let Some(m) = neo_rt::try_recv(self.events)? else {
                 let idle = IDLE.load(core::sync::atomic::Ordering::Relaxed);
@@ -886,6 +1042,9 @@ impl Window {
 
     /// Takes the window off the screen.
     pub fn close(&self) -> Result<(), Error> {
+        if self.room.is_some() {
+            return Ok(());
+        }
         neo_rt::send(self.display.get(), neo_rt::WINDOW_CLOSE | self.second, 0, 0)
     }
 }

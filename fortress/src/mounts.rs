@@ -310,6 +310,21 @@ pub fn read_file(i: usize, name: &str) -> Result<Vec<u8>, &'static str> {
     })
 }
 
+/// A file of more than 2 MB to read piece by piece (step 1749), so a song
+/// plays at once from a slow stick and a film needs no memory.
+pub fn far(i: usize, name: &str) -> Option<crate::blockdev::Far> {
+    const LEAST: u64 = 2 << 20;
+    with_mount(i, |mt| {
+        match &mt.fs {
+            Handler::Fat(f) => f.far(name, LEAST),
+            Handler::Exfat(x) => x.far(name, LEAST),
+            Handler::Ntfs(n) => n.far(name, LEAST),
+        }
+        .ok_or("short")
+    })
+    .ok()
+}
+
 pub fn mtime(i: usize, name: &str) -> Result<u64, &'static str> {
     with_mount(i, |mt| {
         match &mt.fs {
