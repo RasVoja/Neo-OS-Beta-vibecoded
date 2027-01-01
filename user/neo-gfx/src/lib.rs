@@ -269,8 +269,18 @@ impl Canvas {
     /// next character would go. Characters the font lacks leave a gap.
     /// With `set_system_font(true)` the heavy "Neo System" font is used.
     pub fn text(&self, x: i32, y: i32, s: &str, scale: i32, c: u32) -> i32 {
+        self.letters(smooth(), x, y, s, scale, c)
+    }
+
+    /// Words that stand alone (a button, a menu row, a title): in the
+    /// system's font with its own widths (step 1683), where `text` keeps
+    /// columns of 8 pixels. `label_width` says how long it is.
+    pub fn label(&self, x: i32, y: i32, s: &str, c: u32) -> i32 {
+        self.letters(label_font(), x, y, s, 1, c)
+    }
+
+    fn letters(&self, smooth: Option<&Smooth>, x: i32, y: i32, s: &str, scale: i32, c: u32) -> i32 {
         let c = contrast::ink(c);
-        let smooth = smooth();
         let mut x4 = x * 4;
         for ch in s.chars() {
             if let Some(l) = smooth.and_then(|f| (f.letter)(ch, scale, (x4 & 3) as u8)) {
@@ -349,12 +359,40 @@ pub fn set_smooth(font: Option<&'static Smooth>) {
     SMOOTH.store(p, core::sync::atomic::Ordering::Relaxed);
 }
 
-static TOLD_SMOOTH: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+static TOLD_SMOOTH: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+static LABEL: core::sync::atomic::AtomicPtr<Smooth> = core::sync::atomic::AtomicPtr::new(core::ptr::null_mut());
 static ON_SMOOTH: core::sync::atomic::AtomicPtr<()> = core::sync::atomic::AtomicPtr::new(core::ptr::null_mut());
 
-/// Sets a function that runs when the desk turns smooth letters on or off
-/// (step 1683), the first time as the program's first window opens.
-pub fn on_smooth(f: fn(bool)) {
+/// `Canvas::label` draws with this font from now on, or as `text` does.
+pub fn set_label(font: Option<&'static Smooth>) {
+    let p = font.map_or(core::ptr::null_mut(), |f| f as *const Smooth as *mut Smooth);
+    LABEL.store(p, core::sync::atomic::Ordering::Relaxed);
+}
+
+fn label_font() -> Option<&'static Smooth> {
+    let text = smooth()?;
+    // Safe: only `set_label` stores here, and it takes a `'static`.
+    Some(unsafe { LABEL.load(core::sync::atomic::Ordering::Relaxed).as_ref() }.unwrap_or(text))
+}
+
+/// How wide `Canvas::label` draws words.
+pub fn label_width(s: &str) -> i32 {
+    width_in(label_font(), s, 1)
+}
+
+/// What `smooth::parse` found, as the desk tells it: 0 off, else the font
+/// and the points.
+pub const fn smooth_word(font: u64, size: u64) -> u64 {
+    if font == 0 {
+        0
+    } else {
+        font | size << 4
+    }
+}
+
+/// Sets a function that runs when the desk says which smooth letters to
+/// use (step 1683; `smooth_word`), the first time as the program's first window opens.
+pub fn on_smooth(f: fn(u64)) {
     ON_SMOOTH.store(f as *mut (), core::sync::atomic::Ordering::Relaxed);
 }
 
@@ -370,7 +408,11 @@ pub fn smooth() -> Option<&'static Smooth> {
 
 /// How wide `Canvas::text` draws a line.
 pub fn text_width(s: &str, scale: i32) -> i32 {
-    let Some(f) = smooth() else { return s.chars().count() as i32 * 8 * scale };
+    width_in(smooth(), s, scale)
+}
+
+fn width_in(font: Option<&Smooth>, s: &str, scale: i32) -> i32 {
+    let Some(f) = font else { return s.chars().count() as i32 * 8 * scale };
     let wide = s.chars().fold(0, |x, ch| match (f.wide)(ch, scale) {
         Some(w) => x + w,
         None => (((x + 3) >> 2) + 8 * scale) * 4,
@@ -488,13 +530,13 @@ pub fn readable_font() -> bool {
 /// for the readable font, and a bit for smooth letters (step 1683).
 /// Returns true when something changed.
 fn take_look(a0: u64, a1: u64) -> bool {
-    let smooth = a1 >> 9 & 1 != 0;
+    let smooth = a1 >> 9 & 0xFF;
     let turned = TOLD_SMOOTH.swap(smooth, core::sync::atomic::Ordering::Relaxed) != smooth;
     if turned {
         let f = ON_SMOOTH.load(core::sync::atomic::Ordering::Relaxed);
         if !f.is_null() {
-            // Safe: only `on_smooth` stores here, and it takes a `fn(bool)`.
-            let f = unsafe { core::mem::transmute::<*mut (), fn(bool)>(f) };
+            // Safe: only `on_smooth` stores here, and it takes a `fn(u64)`.
+            let f = unsafe { core::mem::transmute::<*mut (), fn(u64)>(f) };
             f(smooth);
         }
     }

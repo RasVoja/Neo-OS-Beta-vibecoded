@@ -231,7 +231,7 @@ fn in_system(sel: usize) -> Option<usize> {
 fn draw(c: &Canvas, sel: usize, px: i32) {
     let names = quillfont::names();
     c.rect(0, 0, W, H, BACK);
-    c.text(8, 7, tr("Fontovi", "Fonts").as_str(), 1, ACCENT);
+    c.label(8, 7, tr("Fontovi", "Fonts").as_str(), ACCENT);
     c.rect(8, LY, LW, ROWS as i32 * RH + 2, PANEL);
     c.frame(8, LY, LW, ROWS as i32 * RH + 2, LINE);
     let first = (sel + 1).saturating_sub(ROWS);
@@ -254,7 +254,7 @@ fn draw(c: &Canvas, sel: usize, px: i32) {
         if !has[style] {
             t.push(tr(" (crta je Pero)", " (drawn by Quill)").as_str());
         }
-        c.text(SX + 10, y, t.as_str(), 1, MUTED);
+        c.label(SX + 10, y, t.as_str(), MUTED);
         // As much as fits in the window.
         let f = face(sel, style);
         let wide = W - SX - 28;
@@ -285,7 +285,7 @@ fn draw(c: &Canvas, sel: usize, px: i32) {
         );
     }
     let t = t.as_str();
-    c.text(8, H - 24, t.get(..77).unwrap_or(t), 1, MUTED);
+    c.label(8, H - 24, t.get(..77).unwrap_or(t), MUTED);
 }
 
 fn window(shell: &Shell) {

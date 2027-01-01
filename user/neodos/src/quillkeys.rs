@@ -752,12 +752,13 @@ impl Keys {
         let y = h() - LH - 6 - ASK;
         c.rect(0, y, w(), ASK, 0xFFF4C8);
         c.rect(0, y, w(), 1, 0xB8B4AA);
-        c.text(8, y + 4, say("Koje tastere znaš?", "Which keys do you know?"), 1, INK);
+        c.label(8, y + 4, say("Koje tastere znaš?", "Which keys do you know?"), INK);
         for (k, s) in SETS.iter().enumerate() {
             let x = ask_x(k);
             c.rect(x, y + 3, ask_x(k + 1) - x - 6, ASK - 6, 0xF4F2EC);
             c.frame(x, y + 3, ask_x(k + 1) - x - 6, ASK - 6, 0xB8B4AA);
-            c.text(x + 8, y + 4, s.1, 1, INK);
+            let wide = ask_x(k + 1) - x - 6;
+            c.label(x + (wide - neo_gfx::label_width(s.1)) / 2, y + 4, s.1, INK);
         }
         c.text(w() - 18, y + 4, "×", 1, INK);
     }

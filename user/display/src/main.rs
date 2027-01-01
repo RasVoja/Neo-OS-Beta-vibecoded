@@ -76,14 +76,21 @@ static LETTERS: (AtomicU64, AtomicU64) = (AtomicU64::new(1), AtomicU64::new(10))
 /// Looks that keep their own pixel letters: Workbench, GEOS, Spectrum,
 /// SymbOS, Retro Window, GEM, MiNT and First Desk.
 const PIXEL_LOOKS: [u64; 8] = [10, 13, SPECTRUM_LOOK, 15, 18, 21, 22, FIRST_DESK_LOOK];
+/// What the programs are told of it.
+fn letters_word() -> u64 {
+    if smooth_wanted() {
+        neo_gfx::smooth_word(LETTERS.0.load(Ordering::Relaxed), LETTERS.1.load(Ordering::Relaxed))
+    } else {
+        0
+    }
+}
 fn smooth_wanted() -> bool {
     LETTERS.0.load(Ordering::Relaxed) != 0 && !PIXEL_LOOKS.contains(&LOOK.load(Ordering::Relaxed))
 }
 /// Reads the chosen font; without it the desk writes in the 8x16 one.
 fn take_letters() {
     let k = if smooth_wanted() { LETTERS.0.load(Ordering::Relaxed) as usize } else { 0 };
-    // 96 dots an inch, in quarters of a pixel.
-    let size = (LETTERS.1.load(Ordering::Relaxed) as u32 * 16).div_ceil(3);
+    let size = neo_gfx::smooth::quarters(LETTERS.1.load(Ordering::Relaxed) as u32);
     let file = neo_gfx::smooth::FONTS.get(k).map_or("", |f| f.1);
     neo_gfx::set_smooth(None);
     if !file.is_empty() {
@@ -413,7 +420,7 @@ static EYE: AtomicU64 = AtomicU64::new(0);
 fn eye_now() -> u64 {
     let e = EYE.load(Ordering::Relaxed);
     let kind = if e & 0x100 == 0 { e } else { 0 };
-    kind | (neo_gfx::readable_font() as u64) << 8 | (smooth_wanted() as u64) << 9
+    kind | (neo_gfx::readable_font() as u64) << 8 | letters_word() << 9
 }
 /// The filter of the whole screen, 0 none.
 fn screen_eye() -> u8 {

@@ -111,7 +111,7 @@ pub fn draw(p: &Page, c: &Canvas, doc: &Doc, s: &Set) {
                     _ => neo_page::rich::hundredths(half as i32 * 50, &mut |s| t.push(s)),
                 }
                 c.set_clip((x + 2, y, bw - 14, bh));
-                c.text(x + 4, y + 1, t.as_str(), 1, ink);
+                c.label(x + 4, y + 1, t.as_str(), ink);
                 c.clear_clip();
                 // The small arrow of a list.
                 (0..4).for_each(|r| c.rect(x + bw - 11 + r, y + 7 + r, 7 - 2 * r, 1, ink));

@@ -19,22 +19,26 @@ pub const FONTS: [(&str, &str); 4] = [
 /// Text in columns: every letter in a cell of 8 pixels.
 pub const CELL: &str = "fonts/JetBrainsMono-Regular.ttf";
 
-static mut BOOK: Option<Book> = None;
+/// The text's font, and the labels' where a program has both.
+static mut BOOKS: [Option<Book>; 2] = [None, None];
 
-fn book() -> Option<&'static mut Book> {
+fn book(k: usize) -> Option<&'static mut Book> {
     // Safe: a program draws from one thread, and nobody keeps what a call
     // got from here across another call.
-    unsafe { (*core::ptr::addr_of_mut!(BOOK)).as_mut() }
+    unsafe { (*core::ptr::addr_of_mut!(BOOKS))[k].as_mut() }
 }
 
-static LETTERS: Smooth = Smooth {
-    wide: |ch, k| book()?.wide(ch, k),
-    letter: |ch, k, part| {
-        let wide = book()?.wide(ch, k)?;
-        let (s, ink) = book()?.letter(ch, k, part)?;
-        Some(Letter { wide, x: s.x, y: s.y, w: s.w, ink })
-    },
-};
+const fn letters<const K: usize>() -> Smooth {
+    Smooth {
+        wide: |ch, k| book(K)?.wide(ch, k),
+        letter: |ch, k, part| {
+            let wide = book(K)?.wide(ch, k)?;
+            let (s, ink) = book(K)?.letter(ch, k, part)?;
+            Some(Letter { wide, x: s.x, y: s.y, w: s.w, ink })
+        },
+    }
+}
+static LETTERS: [Smooth; 2] = [letters::<0>(), letters::<1>()];
 
 /// Zeroed memory of the program's own, kept for good.
 fn memory(bytes: usize) -> Option<&'static mut [u8]> {
@@ -66,15 +70,28 @@ pub fn parse(text: &str) -> Option<(usize, u32)> {
     (9..=12).contains(&size).then_some((k, size))
 }
 
-/// Text in cells of 8 pixels for a program whose windows are laid out in
-/// columns; the font is read the first time only.
-pub fn cells(dir: Handle, on: bool) {
-    if on && book().is_some() {
-        crate::set_smooth(Some(&LETTERS));
-    } else if on {
-        start(dir, CELL, 0, true);
-    } else {
+/// Quarters of a pixel for a size in points, 96 dots an inch.
+pub fn quarters(points: u32) -> u32 {
+    (points * 16).div_ceil(3)
+}
+
+/// The letters of a program whose windows are laid out in columns: text
+/// in cells of 8 pixels, labels in the system's font. `word` is the
+/// desk's (`smooth_word`). The text's font is read the first time only.
+pub fn program(dir: Handle, word: u64) {
+    if word == 0 {
         crate::set_smooth(None);
+        return;
+    }
+    if book(0).is_some() {
+        crate::set_smooth(Some(&LETTERS[0]));
+    } else {
+        start(dir, CELL, 0, true);
+    }
+    crate::set_label(None);
+    let file = FONTS.get(word as usize & 15).map_or("", |f| f.1);
+    if !file.is_empty() && load(1, dir, file, quarters((word >> 4) as u32), false) {
+        crate::set_label(Some(&LETTERS[1]));
     }
 }
 
@@ -83,26 +100,43 @@ pub fn cells(dir: Handle, on: bool) {
 /// 8x16 font stays.
 pub fn start(dir: Handle, file: &str, quarter: u32, cell: bool) -> bool {
     crate::set_smooth(None);
-    let Ok(f) = neo_rt::open(dir, file) else { return false };
-    let data = neo_rt::file_size(f).ok().and_then(|n| {
-        let room = memory((n as usize).clamp(1, 1 << 20))?;
-        let mut at = 0;
-        while at < n as usize {
-            match neo_rt::read(f, room.get_mut(at..)?, at as u64) {
-                Ok(0) | Err(_) => break,
-                Ok(k) => at += k,
+    let there = load(0, dir, file, quarter, cell);
+    crate::set_smooth(there.then_some(&LETTERS[0]));
+    there
+}
+
+/// The files read so far: a program reads each of them once.
+static mut READ: [&[u8]; FONTS.len() + 1] = [&[]; FONTS.len() + 1];
+
+fn data(dir: Handle, file: &str) -> Option<&'static [u8]> {
+    let at = FONTS.iter().position(|f| f.1 == file).unwrap_or(FONTS.len());
+    // Safe: as in `book`.
+    let kept = unsafe { &mut (*core::ptr::addr_of_mut!(READ))[at] };
+    if kept.is_empty() {
+        let f = neo_rt::open(dir, file).ok()?;
+        let all = neo_rt::file_size(f).ok().and_then(|n| {
+            let room = memory((n as usize).clamp(1, 1 << 20))?;
+            let mut at = 0;
+            while at < n as usize {
+                match neo_rt::read(f, room.get_mut(at..)?, at as u64) {
+                    Ok(0) | Err(_) => break,
+                    Ok(k) => at += k,
+                }
             }
-        }
-        (at == n as usize).then_some(&room[..at])
-    });
-    let _ = neo_rt::close(f);
-    let Some(data) = data else { return false };
-    if book().is_none() {
+            (at == n as usize).then_some(&room[..at])
+        });
+        let _ = neo_rt::close(f);
+        *kept = all?;
+    }
+    Some(kept)
+}
+
+fn load(k: usize, dir: Handle, file: &str, quarter: u32, cell: bool) -> bool {
+    let Some(data) = data(dir, file) else { return false };
+    if book(k).is_none() {
         let b = memory(640 << 10).and_then(Book::new);
         // Safe: as in `book`.
-        unsafe { *core::ptr::addr_of_mut!(BOOK) = b };
+        unsafe { (*core::ptr::addr_of_mut!(BOOKS))[k] = b };
     }
-    let there = book().is_some_and(|b| b.set(data, quarter * 16, cell));
-    crate::set_smooth(there.then_some(&LETTERS));
-    there
+    book(k).is_some_and(|b| b.set(data, quarter * 16, cell))
 }

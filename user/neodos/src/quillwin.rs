@@ -869,7 +869,7 @@ fn draw_frame(
         // The page view (steps 1601 and 1610): the page, words and zoom.
         let mut z = neo_rt::lang::Txt::new();
         let _ = core::fmt::Write::write_fmt(&mut z, format_args!("{} %", page.place.z));
-        let x = c.text(w() - 104, y + 3, z.as_str(), 1, INK);
+        let x = c.label(w() - 104, y + 3, z.as_str(), INK);
         (0..4).for_each(|r| c.rect(x + 6 + r, y + 9 + r, 7 - 2 * r, 1, INK));
         c.rect(w() - 114, y + 4, 1, LH - 2, 0xB8B4AA);
         core::fmt::Write::write_fmt(
@@ -917,14 +917,14 @@ fn draw_frame(
     let line = s.as_str();
     let room = if page.paged() { cols() - 14 } else { cols() };
     let cut = line.char_indices().nth(room).map_or(line.len(), |x| x.0);
-    c.text(8, y + 3, &line[..cut], 1, MUTED);
+    c.label(8, y + 3, &line[..cut], MUTED);
     if let Some(f) = view.find {
         // The find line over the status line.
         c.rect(0, y, w(), LH + 6, 0xFFF4C8);
         let mut t = neo_rt::lang::Txt::new();
         t.push(tr("Traži: ", "Find: ").as_str());
         t.push(f);
-        let mut x = c.text(8, y + 3, t.as_str(), 1, INK);
+        let mut x = c.label(8, y + 3, t.as_str(), INK);
         let in_repl = view.repl.is_some_and(|r| r.1);
         if !in_repl {
             c.rect(x, y + 3, 2, LH, ACCENT);
@@ -933,7 +933,7 @@ fn draw_frame(
             let mut t = neo_rt::lang::Txt::new();
             t.push(tr("  Zameni sa: ", "  Replace with: ").as_str());
             t.push(r);
-            x = c.text(x, y + 3, t.as_str(), 1, INK);
+            x = c.label(x, y + 3, t.as_str(), INK);
             if in_repl {
                 c.rect(x, y + 3, 2, LH, ACCENT);
             }
@@ -943,12 +943,12 @@ fn draw_frame(
         } else {
             tr("Enter sledeće · Tab zameni", "Enter next · Tab replace")
         };
-        c.text(w() - 40 - hint.as_str().chars().count() as i32 * CW, y + 3, hint.as_str(), 1, MUTED);
+        c.label(w() - 40 - neo_gfx::label_width(hint.as_str()), y + 3, hint.as_str(), MUTED);
     }
     if !view.note.is_empty() {
-        let long = view.note.chars().count() as i32 * CW + 12;
+        let long = neo_gfx::label_width(view.note) + 12;
         c.rect(w() - long - 8, y - LH - 6, long, LH + 4, 0xFFF4C8);
-        c.text(w() - long - 2, y - LH - 4, view.note, 1, INK);
+        c.label(w() - long - 2, y - LH - 4, view.note, INK);
     }
 }
 
@@ -1146,7 +1146,8 @@ fn draw_buttons(c: &Canvas, changed: bool) {
         c.rect(x, 3, w, TB - 7, if lit { ACCENT } else { 0xF4F2EC });
         c.frame(x, 3, w, TB - 7, 0xB8B4AA);
         let word = tr(b.0, b.1);
-        c.text(x + 6, 4, word.as_str(), 1, if lit { 0xFFFFFF } else { INK });
+        let wide = neo_gfx::label_width(word.as_str());
+        c.label(x + (w - wide) / 2, 4, word.as_str(), if lit { 0xFFFFFF } else { INK });
     }
 }
 

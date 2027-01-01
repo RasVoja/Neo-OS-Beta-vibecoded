@@ -8244,7 +8244,7 @@ fn startup(arg: &str) {
 #[no_mangle]
 fn neo_main() -> i64 {
     // Step 1683: the letters in this program's windows.
-    neo_gfx::on_smooth(|on| neo_gfx::smooth::cells(0, on));
+    neo_gfx::on_smooth(|word| neo_gfx::smooth::program(0, word));
     neo_rt::keep_version!();
     println!("Neo DOS 0.7. Type HELP for the commands.");
     let mut shell = Shell { current: 0, stopped: [0; 32], stopped_len: 0, reaper_quiet: false };
