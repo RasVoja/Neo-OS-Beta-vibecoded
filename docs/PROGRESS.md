@@ -4440,6 +4440,30 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 125 of 1 January 2027: Hi Fi Sound Box with a modern face (1739 to 1752)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1739 | One window, five rooms: Listen, Edit, Make, Record, Sounds (Alt+1 to Alt+5); music goes on while you change rooms | `SOUNDBOX ROOM EDIT`, `SOUNDBOX ROOMS OFF` |
+| 1740 | Any size up to the whole screen, smooth letters, icons drawn for the look | `SOUNDBOX SIZE 1280 800`, `SOUNDBOX DENSITY COMPACT` |
+| 1741 | One bar at the bottom in every room: play, before, next, place, volume | the media keys and the Bar's mini player use the same player |
+| 1742 | Songs, albums with covers, artists, genres, folders; search while you type, without care for š, č, ć, đ and the script | `SOUNDBOX FIND "<words>"`, `SOUNDBOX SCAN` |
+| 1743 | The wave you can touch: choose, cut, paste, fades as handles, marks, spectrum | `SOUNDBOX EDIT <file>`, `TALAS EDIT` |
+| 1744 | Effects by job at the side, heard at once, with and without | chains kept by name |
+| 1745 | Workspaces: Simple, Everything, Podcast, Music, Recording, Classic, School radio | `SOUNDBOX WORKSPACE PODCAST` |
+| 1746 | Alt+Q says what to do; History goes back to any step | `SOUNDBOX DO "<words>"` |
+| 1747 | Start with recipes: clean a voice, cut a cassette into songs, a ringtone, a podcast, a beat | `DH0:Recipes/*.txt`, `SOUNDBOX START ON\|OFF` |
+| 1748 | Pull a song onto *Edit* | |
+| 1749 | A whole song or two hours, stereo at the file's own rate; undo without an end, the original stays | `.talas`, a plain list of cuts beside the file |
+| 1750 | Music under a voice that goes quieter when the voice speaks | `TALAS BED <file>` |
+| 1751 | Takes as lanes, hear the input, punch in over a mistake, up to 16 tracks | `tracks 16` in a `.neosong` |
+| 1752 | Retro face with one button; the looks with machine letters start with it | `SOUNDBOX FACE MODERN\|RETRO\|LOOK` |
+
+- **Left for later:** a room pulled out with the mouse and a workspace from your own layout (1739, 1745), small waves of recent files (1747), dragging onto *Make* and out to the desk, pinch and two fingers (1748), the side browser of samples in *Make* (1751).
+- Neo DOS is now built for size: 105 KB smaller, so the start package fits again (4530 of 4608 KiB).
+- Checked: host tests, the boot test, by hand in QEMU with the mouse and the keys; punch in only with a silent input. Not tried on a real PC yet (REAL-PC-TEST 4gy).
+- About 3 540 h (22.1 person-months of the 24.5 planned). Running total about 402.3 person-months, 7.52 % of 5 350.
+
 ## Round 124 of 1 January 2027: Quill helps you find, try and show; fonts for each look (1679 to 1682, 1684, 1685, 1690)
 
 | Step | End user | Power user |

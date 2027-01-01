@@ -62,7 +62,11 @@ pub struct Entry {
 }
 
 /// Most bytes in one file written to the disk.
-pub const MAX_FILE: usize = 16 * 1024 * 1024 - 4096;
+/// (64 MB since step 1749: six minutes of music as a WAV; 16 MB before).
+pub const MAX_FILE: usize = 64 * 1024 * 1024 - 4096;
+/// A longer one is read as it is asked for, and its checksum only by
+/// `FSCHECK`.
+const WHOLE: u64 = 16 * 1024 * 1024;
 /// Longest file name (the ustar name field).
 pub const MAX_NAME: usize = 100;
 
@@ -197,6 +201,19 @@ pub fn read_file(name: &str) -> Result<Vec<u8>, &'static str> {
         with_index(|ix| ix.latest.get(name).filter(|r| !r.deleted).map(|r| (r.sector, r.size, r.crc)))?
             .ok_or("no such file")?;
     read_raw(sector, size, crc)
+}
+
+/// A long file to read piece by piece (step 1749); None for a short one.
+pub fn far(name: &str) -> Option<crate::blockdev::Far> {
+    let found = with_index(|ix| ix.latest.get(name).filter(|r| !r.deleted).map(|r| (r.sector, r.size)));
+    let (sector, size) = found.ok()??;
+    if size <= WHOLE {
+        return None;
+    }
+    let p = crate::blockdev::Part { dev: crate::blockdev::Dev::Dh0, start: 0, len: u64::MAX };
+    let mut f = crate::blockdev::Far::new(p, size);
+    f.add(Some(sector * SECTOR as u64), size);
+    Some(f)
 }
 
 /// FSCHECK (step 339): every file's bytes read and checked against its

@@ -255,13 +255,38 @@ impl Ntfs {
         Ok(out)
     }
 
-    /// The unnamed $DATA of record `n`, at most `max` bytes. Looks in the
-    /// records an $ATTRIBUTE_LIST names when the base record has none.
+    /// The unnamed $DATA of record `n`, at most `max` bytes.
     fn file_data(&self, n: u64, max: usize) -> Result<Vec<u8>, &'static str> {
         let r = self.record(n)?;
         if let Some(v) = self.resident(&r, 0x80, &[]) {
             return Ok(v);
         }
+        let (all, size) = self.file_runs(n)?;
+        if size as usize > max {
+            return Err("file too large");
+        }
+        self.read_runs(&all, size)
+    }
+
+    /// A file longer than `least` to read piece by piece (step 1749).
+    pub fn far(&self, path: &str, least: u64) -> Option<crate::blockdev::Far> {
+        let n = self.lookup(path).ok().filter(|l| !l.1)?.0;
+        if self.resident(&self.record(n).ok()?, 0x80, &[]).is_some() {
+            return None;
+        }
+        let (all, size) = self.file_runs(n).ok().filter(|f| f.1 > least)?;
+        let mut f = crate::blockdev::Far::new(self.p, size);
+        for (lcn, len) in all {
+            f.add(lcn.map(|l| self.p.start + l * self.cluster), len * self.cluster);
+        }
+        f.whole().ok()
+    }
+
+    /// Where the unnamed $DATA of record `n` lies and how long it is. Looks
+    /// in the records an $ATTRIBUTE_LIST names when the base record has
+    /// none.
+    fn file_runs(&self, n: u64) -> Result<(Vec<Run>, u64), &'static str> {
+        let r = self.record(n)?;
         let mut all: Vec<Run> = Vec::new();
         let mut size = None;
         if let Some((rs, s)) = self.data_runs(&r, 0x80, &[])? {
@@ -302,11 +327,7 @@ impl Ntfs {
             size = parts.iter().find(|p| p.0 == 0).map(|p| p.2);
             all = parts.into_iter().flat_map(|p| p.1).collect();
         }
-        let size = size.ok_or("the file has no data")?;
-        if size as usize > max {
-            return Err("file too large");
-        }
-        self.read_runs(&all, size)
+        Ok((all, size.ok_or("the file has no data")?))
     }
 
     /// The children of directory record `n`: (name, record, is a directory).

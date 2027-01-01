@@ -54,7 +54,7 @@ impl Out<'_> {
 pub fn write(song: &Song, out: &mut [u8]) -> Option<usize> {
     let mut o = Out { b: out, n: 0, tick: 0 };
     o.put(b"MThd\0\0\0\x06\0\x01")?;
-    o.put(&(1 + TRACKS as u16).to_be_bytes())?;
+    o.put(&(1 + song.count() as u16).to_be_bytes())?;
     o.put(&(QUARTER as u16).to_be_bytes())?;
     let steps = song.steps() as usize;
     o.chunk(|o| {
@@ -64,13 +64,22 @@ pub fn write(song: &Song, out: &mut [u8]) -> Option<usize> {
         let below = if b == "8" { 3 } else { 2 };
         o.event(0, &[0xFF, 0x58, 4, a.parse().ok()?, below, 24, 8])
     })?;
-    for (t, track) in song.tracks.iter().enumerate() {
-        let ch = if t == DRUMS { 9 } else { t as u8 };
+    for (t, track) in song.tracks.iter().enumerate().take(song.count()) {
+        // Channel 10 is the drums'.
+        let drums = track.sound == 0;
+        let ch = if drums || t == DRUMS {
+            9
+        } else if t == 9 {
+            0
+        } else {
+            t as u8
+        };
         o.chunk(|o| {
-            let name = TRACK_NAMES[t].1;
+            let more = [b'T', b'r', b'a', b'c', b'k', b' ', b'0' + (t as u8 + 1) / 10, b'0' + (t as u8 + 1) % 10];
+            let name = TRACK_NAMES.get(t).map_or(&more[..], |n| n.1.as_bytes());
             o.event(0, &[0xFF, 3, name.len() as u8])?;
-            o.put(name.as_bytes())?;
-            if t != DRUMS {
+            o.put(name)?;
+            if !drums {
                 o.event(0, &[0xC0 | ch, GM_PROGRAMS[track.sound as usize % 8]])?;
             }
             o.event(0, &[0xB0 | ch, 7, (track.volume.min(100) as u16 * 127 / 100) as u8])?;
@@ -94,7 +103,7 @@ pub fn write(song: &Song, out: &mut [u8]) -> Option<usize> {
                 let p = track.order.get(step / steps).copied().unwrap_or(NONE);
                 let Some(p) = track.patterns.get(p as usize) else { continue };
                 for note in p.notes().iter().filter(|x| x.at as usize == step % steps) {
-                    let key = if t == DRUMS { GM_DRUMS[note.key as usize % 8] } else { note.key };
+                    let key = if drums { GM_DRUMS[note.key as usize % 8] } else { note.key };
                     if n < held.len() {
                         // The same key again (from the bar before): it ends first.
                         if let Some(k) = held[..n].iter().position(|h| h.0 == key) {
@@ -275,6 +284,14 @@ pub fn read(b: &[u8], song: &mut Song, sheet: &mut Sheet) -> Option<Took> {
         .min_by_key(|&s| sum[s] / count[s]);
     role[CHORDS] = (0..255).filter(|s| free(&role, s) && most[*s] >= 3).max_by_key(|&s| (most[s], count[s]));
     role[MELODY] = (0..255).filter(|s| free(&role, s)).max_by_key(|&s| count[s]);
+    // The others have tracks of their own, the busiest first.
+    song.count = MAIN as u8;
+    for t in MAIN..TRACKS {
+        role[t] = (0..255).filter(|s| free(&role, s)).max_by_key(|&s| count[s]);
+        if role[t].is_some() {
+            song.count = t as u8 + 1;
+        }
+    }
 
     song.tempo = tempo.unwrap_or(120).clamp(40, 300) as u16;
     song.meter = METERS
@@ -371,11 +388,11 @@ mod tests {
 
     #[test]
     fn out_and_in_again() {
-        let mut s = Song::NEW;
+        let mut s = Song::fresh();
         s.demo();
         let mut b = vec![0; 60_000];
         let n = write(&s, &mut b).unwrap();
-        let mut back = Song::NEW;
+        let mut back = Song::fresh();
         let mut sheet = Box::new(Sheet::NEW);
         let took = read(&b[..n], &mut back, &mut sheet).unwrap();
         assert_eq!((took.left, back.tempo, back.meter), (0, 140, 4));
@@ -397,7 +414,7 @@ mod tests {
         // 96 ticks a quarter: a sixteenth is 24. C4 a quarter, then E4 (a
         // little late) an eighth, loudness 0 as the end.
         f.extend([0, 0x90, 60, 100, 96, 60, 0, 2, 64, 90, 48, 64, 0, 0, 0xFF, 0x2F, 0]);
-        let mut s = Song::NEW;
+        let mut s = Song::fresh();
         let took = read(&f, &mut s, &mut Box::new(Sheet::NEW)).unwrap();
         assert_eq!(took.notes, 0, "the length says there is nothing");
         let len = (f.len() - 22) as u8;
@@ -413,7 +430,7 @@ mod tests {
 
     #[test]
     fn broken_files_do_no_harm() {
-        let mut s = Song::NEW;
+        let mut s = Song::fresh();
         s.demo();
         let mut b = vec![0; 60_000];
         let n = write(&s, &mut b).unwrap();

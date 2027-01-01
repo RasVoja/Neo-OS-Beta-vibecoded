@@ -73,7 +73,7 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 81] = [
+const PREFS: [Pref; 83] = [
     // Step 1563.
     p(
         LOOK,
@@ -178,6 +178,23 @@ const PREFS: [Pref; 81] = [
         "soundquality",
         "SOUNDBOX QUALITY FULL|SAVE|EXACT",
         "kvalitet quality muzika music khz hz stereo bit perfect tačan tacan štednja stednja hifi soundbox rate",
+        false,
+    ),
+    // Steps 1739 to 1752.
+    p(
+        SOUND,
+        ("Hi Fi Sound Box: lice i radni prostor", "Hi Fi Sound Box: face and workspace"),
+        "soundboxface",
+        "SOUNDBOX FACE MODERN|RETRO|LOOK, WORKSPACE ALL|PODCAST|MUSIC, SIZE <w> <h>, DENSITY COMPACT",
+        "soundbox hifi gramofon lice retro moderno modern face workspace radni prostor podkast podcast velicina",
+        false,
+    ),
+    p(
+        SOUND,
+        ("Sound Box: početni ekran i sobe", "Sound Box: start screen and rooms"),
+        "soundboxstart",
+        "SOUNDBOX START ON|OFF, ROOMS ON|OFF",
+        "soundbox pocetak start recepti recipes sobe rooms",
         false,
     ),
     // Step 1346.

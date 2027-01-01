@@ -19,14 +19,17 @@
 //! The library needs no allocator.
 #![cfg_attr(not(test), no_std)]
 
+pub mod cuts;
 pub mod flac;
 pub mod full;
 pub mod input;
+pub mod live;
 pub mod marks;
 pub mod maths;
 pub mod mp3;
 pub mod ogg;
 pub mod opus;
+pub mod tags;
 pub mod vorbis;
 
 /// The rate of the working form: 24 kHz, the same as the kernel's clips

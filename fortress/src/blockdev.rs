@@ -371,6 +371,58 @@ impl Part {
     }
 }
 
+/// A long file that is read piece by piece, as a program asks for it
+/// (step 1749): where its bytes lie on the device. `None` is a hole of
+/// zeros. Opening a two-hour tape costs no memory this way.
+pub struct Far {
+    dev: Dev,
+    /// Where in the file a run starts, where on the device, how long.
+    runs: Vec<(u64, Option<u64>, u64)>,
+    pub size: u64,
+}
+
+impl Far {
+    pub fn new(p: Part, size: u64) -> Far {
+        Far { dev: p.dev, runs: Vec::new(), size }
+    }
+    /// The next run, `at` counted from the start of the device.
+    pub fn add(&mut self, at: Option<u64>, len: u64) {
+        let from = self.runs.last().map_or(0, |r| r.0 + r.2);
+        if let (Some(r), Some(a)) = (self.runs.last_mut(), at) {
+            if r.1.is_some_and(|b| b + r.2 == a) {
+                r.2 += len;
+                return;
+            }
+        }
+        self.runs.push((from, at, len));
+    }
+    /// Whether the runs hold the whole file.
+    pub fn whole(self) -> Result<Far, &'static str> {
+        if self.runs.last().map_or(0, |r| r.0 + r.2) < self.size {
+            return Err("the file's runs are shorter than its size");
+        }
+        Ok(self)
+    }
+    /// Fills `buf` from byte `at`; how many bytes there were.
+    pub fn read(&self, at: u64, buf: &mut [u8]) -> Result<usize, &'static str> {
+        let n = (buf.len() as u64).min(self.size.saturating_sub(at)) as usize;
+        let mut k = self.runs.partition_point(|r| r.0 + r.2 <= at);
+        let mut done = 0;
+        while done < n {
+            let &(from, on, len) = self.runs.get(k).ok_or("past the end of the file")?;
+            let off = at + done as u64 - from;
+            let part = ((len - off) as usize).min(n - done);
+            match on {
+                Some(b) => read_bytes(self.dev, b + off, &mut buf[done..done + part])?,
+                None => buf[done..done + part].fill(0),
+            }
+            done += part;
+            k += 1;
+        }
+        Ok(n)
+    }
+}
+
 /// What a partition holds.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Fs {

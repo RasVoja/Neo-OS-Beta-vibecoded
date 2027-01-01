@@ -23,6 +23,11 @@ codegen-units = 1
 [profile.release.package.display]
 codegen-units = 16
 
+# Round 125: Neo DOS is the largest file of BOOT:, and what must be fast in
+# it stands in the libraries: 105 KiB less.
+[profile.release.package.neodos]
+opt-level = "z"
+
 # Step 1479: the few hot libraries are built for speed, everything else
 # stays small. Measured (host tests `speed`): photos 1.7 to 2.2 times faster,
 # packing 1.3 times.

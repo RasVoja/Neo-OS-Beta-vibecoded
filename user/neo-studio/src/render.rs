@@ -189,7 +189,7 @@ impl Render {
     }
 
     fn note(&mut self, song: &Song, track: usize, n: &Note) {
-        let sound = if track == crate::DRUMS { 0 } else { song.tracks[track].sound.max(1) };
+        let sound = song.tracks[track].sound;
         // A free voice, else the oldest one.
         let at = self
             .voices
@@ -369,7 +369,7 @@ impl Render {
             }
             while self.pos >= next && self.step < end {
                 let (bar, at) = self.place(song, self.step);
-                for t in 0..TRACKS {
+                for t in 0..song.count() {
                     let p = match self.play {
                         Play::Loop { track, pattern, .. } if track == t => pattern,
                         _ => song.tracks[t].order.get(bar).copied().unwrap_or(NONE),
@@ -396,12 +396,15 @@ impl Render {
             }
             let mut bus = [0.0f32; TRACKS];
             for v in self.voices.iter_mut().filter(|v| v.on) {
-                bus[v.track as usize & 3] += Render::voice(self.rate, v);
+                bus[v.track as usize % TRACKS] += Render::voice(self.rate, v);
             }
             let (mut l, mut r, mut send) = (0.0, 0.0, 0.0);
-            for t in 0..TRACKS {
+            for t in 0..song.count() {
                 let tr = &song.tracks[t];
                 let mut x = bus[t];
+                if x == 0.0 && tr.tone >= 100 {
+                    continue;
+                }
                 if tr.tone < 100 {
                     // From 150 Hz up, twice.
                     let c = tr.tone as f32 / 100.0;
@@ -456,7 +459,7 @@ mod tests {
 
     #[test]
     fn the_demo_plays_to_its_end() {
-        let mut s = Song::NEW;
+        let mut s = Song::fresh();
         s.demo();
         let v = all(&s, Play::Song(0), 24_000, usize::MAX);
         let want = s.ms() * 24 + 36_000;
@@ -474,7 +477,7 @@ mod tests {
     fn notes_are_in_tune_and_on_time() {
         assert!((hz(69) - 440.0).abs() < 0.01 && (hz(60) - 261.63).abs() < 0.01);
         for sound in 1..8 {
-            let mut s = Song::NEW;
+            let mut s = Song::fresh();
             s.tracks[MELODY].sound = sound;
             s.tracks[MELODY].patterns[0].put(Note { at: 4, len: 12, key: 69, vel: 100 });
             s.tracks[MELODY].order[0] = 0;
@@ -493,7 +496,7 @@ mod tests {
 
     #[test]
     fn the_mixer_mixes() {
-        let mut s = Song::NEW;
+        let mut s = Song::fresh();
         s.tracks[BASS].patterns[0].put(Note { at: 0, len: 16, key: 45, vel: 100 });
         s.tracks[BASS].order[..4].fill(0);
         s.tracks[BASS].sound = 2;
@@ -515,7 +518,7 @@ mod tests {
         let (a, b, c) = (peak(&v[..12_000], 0), peak(&v[60_000..90_000], 0), peak(&v[150_000..180_000], 0));
         assert!(a < b / 2 && b < c && (c - half).abs() < half / 10, "{a} {b} {c} {half}");
         // The tone takes the highs away.
-        let mut s = Song::NEW;
+        let mut s = Song::fresh();
         s.tracks[DRUMS].patterns[0].put(Note { at: 0, len: 1, key: 3, vel: 127 });
         s.tracks[DRUMS].order[0] = 0;
         let open = peak(&all(&s, Play::Song(0), 24_000, 24_000), 0);
@@ -532,7 +535,7 @@ mod tests {
 
     #[test]
     fn a_loop_goes_on_and_a_loud_song_does_not_break() {
-        let mut s = Song::NEW;
+        let mut s = Song::fresh();
         s.demo();
         let v = all(&s, Play::Loop { bar: 0, track: MELODY, pattern: 1 }, 24_000, 400_000);
         assert!(v.len() >= 400_000 && peak(&v[380_000..], 0) > 3_000);

@@ -95,6 +95,11 @@ mod arena22;
 mod assist;
 mod basic;
 mod bluetooth;
+mod boxedit;
+mod boxlib;
+mod boxlisten;
+mod boxsrc;
+mod boxwin;
 mod bridges;
 mod bugreport;
 mod calendar;
@@ -256,7 +261,7 @@ const VOLUMES: [(&str, Handle); 8] =
 /// DATA:` is `DIR DH2:` when DH2:'s partition is called DATA): its place in
 /// VOLUMES. The system names come first; a name two volumes share finds the
 /// first. Inspired by: AmigaDOS volume names (1985).
-fn by_label(name: &str) -> Option<usize> {
+pub(crate) fn by_label(name: &str) -> Option<usize> {
     if name.is_empty() {
         return None;
     }
@@ -801,7 +806,7 @@ struct Shell {
 }
 
 /// A volume is there when it can be listed (DH0: needs a disk).
-fn present(dir: Handle) -> bool {
+pub(crate) fn present(dir: Handle) -> bool {
     let mut name = [0u8; 1];
     !matches!(neo_rt::list(dir, 0, &mut name), Err(Error::BadHandle))
 }
@@ -5111,6 +5116,7 @@ fn set_var(arg: &str) {
     ambient::apply_env(name, text);
     gramwin::apply_env(name, text);
     hifi::apply_env(name, text);
+    boxwin::apply_env(name, text);
     fonts::apply_env(name, text);
     // Steps 1468 and 1473: the desk's moments and clicks.
     soundfont::apply_env(name, text);

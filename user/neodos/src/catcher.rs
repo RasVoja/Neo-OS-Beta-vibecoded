@@ -64,15 +64,15 @@ fn ask_text(word: &str) -> &'static str {
 
 /// ENVARC:catcher: the input, `voice` or `music`, the gain, waiting.
 #[derive(Clone, Copy, PartialEq)]
-struct Choice {
+pub(crate) struct Choice {
     input: usize,
-    music: bool,
+    pub(crate) music: bool,
     gain: i32,
     wait: bool,
 }
 
 impl Choice {
-    fn read() -> Choice {
+    pub(crate) fn read() -> Choice {
         let mut w = crate::var_text("catcher").unwrap_or("").split_whitespace();
         let mut next = || w.next().unwrap_or("");
         Choice {
@@ -178,9 +178,9 @@ fn trouble(e: &str) -> Txt {
 }
 
 /// A recording on its way: what came is turned into the file's form.
-struct Tape {
+pub(crate) struct Tape {
     /// The card's rate, and whether anything listens.
-    rate: u32,
+    pub(crate) rate: u32,
     on: bool,
     music: bool,
     gain: i32,
@@ -188,12 +188,12 @@ struct Tape {
     half: Option<i32>,
     /// The loudest left and right since the last look, and samples cut off
     /// at the top.
-    peak: [i32; 2],
+    pub(crate) peak: [i32; 2],
     cut: u32,
 }
 
 impl Tape {
-    fn start(c: &Choice) -> Result<Tape, Txt> {
+    pub(crate) fn start(c: &Choice) -> Result<Tape, Txt> {
         let mut w = Txt::new();
         let _ = write!(w, "start {}", c.input);
         let said = ask_text(w.as_str());
@@ -205,7 +205,7 @@ impl Tape {
 
     /// Takes what came; each sample of the file goes to `out`. Returns how
     /// many frames came.
-    fn pull(&mut self, mut out: impl FnMut(i16)) -> usize {
+    pub(crate) fn pull(&mut self, mut out: impl FnMut(i16)) -> usize {
         if !self.on {
             return 0;
         }
@@ -235,7 +235,7 @@ impl Tape {
         b.len() / 4
     }
 
-    fn stop(&mut self) {
+    pub(crate) fn stop(&mut self) {
         if core::mem::take(&mut self.on) {
             ask("stop");
         }
@@ -250,7 +250,7 @@ impl Tape {
         }
     }
 
-    fn head(&self, bytes: usize) -> [u8; 44] {
+    pub(crate) fn head(&self, bytes: usize) -> [u8; 44] {
         let mut h = neo_wave::header(bytes / 2);
         let (channels, rate) = if self.music { (2u32, self.rate) } else { (1, self.rate / 2) };
         h[22] = channels as u8;
@@ -346,7 +346,7 @@ fn full_disk(r: &Reel) -> Txt {
 }
 
 /// Loudness on the meters, 0 to 100: 60 dB, 6 dB for each doubling.
-fn meter(peak: i32) -> i32 {
+pub(crate) fn meter(peak: i32) -> i32 {
     if peak < 33 {
         return 0;
     }
@@ -373,7 +373,7 @@ fn fresh(shell: &Shell) -> Txt {
     t
 }
 
-fn privacy() -> bool {
+pub(crate) fn privacy() -> bool {
     crate::steady::privacy_blocks("CATCH")
 }
 
@@ -621,6 +621,50 @@ const COLS: usize = 304;
 const LIST: usize = 6;
 const TAKES: usize = 60;
 
+/// A take's small wave: its columns, seconds, and whether it was looked at
+/// (0 not yet, 1 yes, 2 not a WAV we read).
+#[derive(Clone, Copy)]
+struct Lane {
+    wave: [u8; LANE],
+    seconds: u16,
+    seen: u8,
+}
+const LANE: usize = 128;
+static mut LANES: [Lane; TAKES] = [Lane { wave: [0; LANE], seconds: 0, seen: 0 }; TAKES];
+
+fn lanes() -> &'static mut [Lane; TAKES] {
+    unsafe { &mut *core::ptr::addr_of_mut!(LANES) }
+}
+
+/// Looks at take `k`: a little of each place is enough for the picture, so
+/// the whole file is not read.
+fn look(shell: &Shell, k: usize) {
+    let l = &mut lanes()[k];
+    l.seen = 2;
+    let mut path = Txt::new();
+    path.push(FOLDER);
+    path.push(take(k));
+    let Some(h) = shell.resolve(path.as_str()).and_then(|(v, p)| neo_rt::open(VOLUMES[v].1, p).ok()) else { return };
+    let size = neo_rt::file_size(h).unwrap_or(0) as usize;
+    let mut b = [0u8; 1024];
+    let n = neo_rt::read(h, &mut b, 0).unwrap_or(0);
+    if let Ok(f) = neo_wave::parse(&b[..n], size) {
+        let step = f.frame_bytes().max(1);
+        let frames = f.data_len.min(size.saturating_sub(f.data)) / step;
+        l.seconds = (frames / (f.rate as usize).max(1)).min(u16::MAX as usize) as u16;
+        if f.bits == 16 && frames > 0 {
+            for (x, w) in l.wave.iter_mut().enumerate() {
+                let at = f.data + frames * x / LANE * step;
+                let n = neo_rt::read(h, &mut b, at as u64).unwrap_or(0);
+                let top = b[..n].chunks_exact(2).map(|v| (i16::from_le_bytes([v[0], v[1]]) as i32).abs()).max();
+                *w = meter(top.unwrap_or(0)) as u8;
+            }
+            l.seen = 1;
+        }
+    }
+    let _ = neo_rt::close(h);
+}
+
 /// The takes: every WAV in DH0:Music/, the last name first.
 static mut NAMES: [([u8; 48], u8); TAKES] = [([0; 48], 0); TAKES];
 
@@ -635,6 +679,7 @@ fn take(k: usize) -> &'static str {
 
 fn find_takes(shell: &Shell) -> usize {
     let Some((v, _)) = shell.resolve(FOLDER) else { return 0 };
+    lanes().iter_mut().for_each(|l| l.seen = 0);
     let (mut i, mut n) = (0, 0);
     let mut name = [0u8; 100];
     while let Ok(k) = neo_rt::list(VOLUMES[v].1, i, &mut name) {
@@ -680,6 +725,17 @@ struct Win {
     input: Txt,
     help: bool,
     manual: Option<usize>,
+    /// The input goes to the speakers too: what waits for it.
+    hears: bool,
+    out: crate::hifi::Out,
+    wait_n: usize,
+}
+
+/// What the input sends to the headphones next.
+static mut WAITS: [neo_wave::full::Frame; 4096] = [[0; 2]; 4096];
+
+fn waits_len() -> usize {
+    4096
 }
 
 struct Playing {
@@ -780,11 +836,25 @@ impl Win {
         let keep = matches!(self.does, Does::Records | Does::Waits);
         let mut none = None;
         let r = if keep { &mut self.reel } else { &mut none };
+        let (hears, sides) = (self.hears, 1 + t.music as usize);
+        let waits = unsafe { &mut *core::ptr::addr_of_mut!(WAITS) };
+        let (mut n, mut side) = (self.wait_n, 0);
         let frames = t.pull(|v| {
             if let Some(r) = r.as_mut() {
                 r.push(v);
             }
+            if hears && n < waits.len() {
+                // One side goes to both.
+                waits[n][side] = (v as i32) << 16;
+                if sides == 1 {
+                    waits[n][1] = (v as i32) << 16;
+                }
+                side = (side + 1) % sides;
+                n += (side == 0) as usize;
+            }
         });
+        self.wait_n = n;
+        let rate = if t.music { t.rate } else { t.rate / 2 };
         if frames == 0 {
             return false;
         }
@@ -823,7 +893,39 @@ impl Win {
             self.said = said;
             self.takes = find_takes(shell);
         }
+        self.monitor(rate);
         true
+    }
+
+    /// Sends the input on to the headphones, a few hundredths of a second
+    /// late; when the card falls behind, what is old is left out.
+    fn monitor(&mut self, rate: u32) {
+        if !self.hears {
+            return;
+        }
+        if !self.out.empty() {
+            self.out.send();
+        }
+        if self.out.empty() && self.wait_n >= rate as usize / 100 {
+            let waits = unsafe { &*core::ptr::addr_of!(WAITS) };
+            let room = crate::hifi::room();
+            let n = self.wait_n.min(room.len());
+            if self.out.card.waits < 80 {
+                room[..n].copy_from_slice(&waits[self.wait_n - n..self.wait_n]);
+                self.out.load(n, rate, 16, crate::gramwin::volume(), 0);
+                self.out.send();
+            } else {
+                self.out.card = crate::hifi::ask();
+            }
+            self.wait_n = 0;
+        } else if self.wait_n == waits_len() {
+            self.wait_n = 0;
+        }
+    }
+
+    fn hears(&mut self, on: bool) {
+        (self.hears, self.wait_n) = (on, 0);
+        self.out.clear();
     }
 
     fn quiet(&mut self) {
@@ -835,6 +937,9 @@ impl Win {
 
     /// Plays the chosen take; the microphone rests meanwhile.
     fn hear(&mut self, shell: &Shell) {
+        if self.hears {
+            self.hears(false);
+        }
         if self.does == Does::Plays {
             return self.quiet();
         }
@@ -1008,7 +1113,10 @@ fn load(shell: &Shell, name: &str) -> Option<(Big, neo_wave::Format)> {
 }
 
 const IX: i32 = 8;
-const IW: i32 = 392;
+const IW: i32 = 284;
+/// *H: hear the input*.
+const HX: i32 = 295;
+const HW: i32 = 106;
 const QX: i32 = 404;
 const QW: i32 = 132;
 const GX: i32 = 540;
@@ -1030,7 +1138,12 @@ fn draw(c: &Canvas, e: &Win) {
     };
     let mut t = tr("I Ulaz: ", "I Input: ");
     t.push(e.input.as_str());
+    let t = crate::boxwin::short(t.as_str(), IW - 10);
     chip(IX, IW, t.as_str());
+    if e.hears {
+        c.rect(HX - 2, 22, HW + 4, 24, GREEN);
+    }
+    chip(HX, HW, tr("H Slušalice", "H Headphones").as_str());
     chip(QX, QW, if e.c.music { "K 48 kHz stereo" } else { "K 24 kHz mono" });
     let mut t = Txt::new();
     let _ = write!(t, "+ - x{}", e.c.gain);
@@ -1104,6 +1217,20 @@ fn draw(c: &Canvas, e: &Win) {
             c.rect(10, y - 1, 620, 16, PICK);
         }
         c.text(16, y, take(k), 1, INK);
+        // Each take is a lane: how long it is, and its small wave.
+        let l = &lanes()[k];
+        if l.seen > 0 {
+            let mut t = Txt::new();
+            let _ = write!(t, "{}:{:02}", l.seconds / 60, l.seconds % 60);
+            c.text(352 - 8 * t.as_str().len() as i32, y, t.as_str(), 1, MUTED);
+        }
+        if l.seen == 1 {
+            c.rect(366, y - 1, 2 * LANE as i32 + 4, 15, if k == e.sel { PANEL } else { LINE });
+            for (x, v) in l.wave.iter().enumerate() {
+                let h = *v as i32 * *v as i32 / 100 * 7 / 100;
+                c.rect(368 + 2 * x as i32, y + 6 - h, 2, 2 * h + 1, if k == e.sel { ACCENT } else { MUTED });
+            }
+        }
     }
     let busy = matches!(e.does, Does::Records | Does::Waits);
     for (k, ((sr, en), key, w)) in BUTTONS.iter().enumerate() {
@@ -1132,7 +1259,7 @@ fn draw(c: &Canvas, e: &Win) {
 
 type Pair = (&'static str, &'static str);
 
-const HELP: [Pair; 12] = [
+const HELP: [Pair; 13] = [
     ("Sonic Catcher: snimi glas, gitaru, ploču", "Sonic Catcher: record a voice, a guitar, a record"),
     (
         "Prozor sluša da bi video jačinu. Čuva se tek kad pritisneš R.",
@@ -1149,8 +1276,12 @@ const HELP: [Pair; 12] = [
         "+ and - the gain. The loudest should be amber, not red.",
     ),
     ("PREK svetli kad je zvuk presečen: smanji pojačanje.", "CLIP lights when the sound was cut: lower the gain."),
+    ("H: čuješ ulaz dok snimaš. Samo sa slušalicama.", "H: you hear the input while recording. Headphones only."),
     ("W: snimak počinje sam, od prvog zvuka.", "W: the take begins by itself, with the first sound."),
-    ("L pravi glasniju kopiju, E otvara snimak u Talasu.", "L makes a louder copy, E opens the take in Wave."),
+    (
+        "L pravi glasniju kopiju, E otvara ceo snimak za sečenje.",
+        "L makes a louder copy, E opens the whole take to cut.",
+    ),
     (
         "X briše snimak; ide u Kantu, RESTORE ga vraća.",
         "X deletes the take; it goes to the Bin, RESTORE brings it back.",
@@ -1162,7 +1293,7 @@ const HELP: [Pair; 12] = [
     ("F2: priručnik. Bilo koji taster zatvara pomoć.", "F2: the manual. Any key closes the help."),
 ];
 
-fn menu(e: &Win) -> ([Entry<'static>; 10], [&'static [u8]; 10]) {
+fn menu(e: &Win) -> ([Entry<'static>; 11], [&'static [u8]; 11]) {
     let serbian = crate::dos_lang() >= 2;
     let w = |a: &'static str, b: &'static str| if serbian { a } else { b };
     let busy = matches!(e.does, Does::Records | Does::Waits);
@@ -1178,14 +1309,15 @@ fn menu(e: &Win) -> ([Entry<'static>; 10], [&'static [u8]; 10]) {
             .then_line(),
             Entry::new(w("Sledeći ulaz", "Next input"), "I").when(!busy),
             Entry::new(w("Kvalitet: glas ili muzika", "Quality: voice or music"), "K").when(!busy),
+            Entry::new(w("Čuj ulaz (slušalice)", "Hear the input (headphones)"), "H").when(e.does != Does::Plays),
             Entry::new(w("Počni od prvog zvuka", "Begin with the first sound"), "W").when(!busy).then_line(),
             Entry::new(w("Glasnija kopija", "A louder copy"), "L").when(some),
-            Entry::new(w("Uredi u Talasu", "Edit in Wave"), "E").when(some),
+            Entry::new(w("Uredi", "Edit"), "E").when(some),
             Entry::new(w("Pusti u Sound Box-u", "Play in the Sound Box"), "B").when(!busy),
             Entry::new(w("Obriši", "Delete"), "X").when(some).then_line(),
             Entry::new(w("Podešavanja zvuka", "Sound settings"), "Win+,"),
         ],
-        [b"r", b" ", b"i", b"k", b"w", b"l", b"e", b"b", b"x", &[0, 1]],
+        [b"r", b" ", b"i", b"k", b"h", b"w", b"l", b"e", b"b", b"x", &[0, 1]],
     )
 }
 
@@ -1197,6 +1329,10 @@ enum Then {
 }
 
 fn window(shell: &mut Shell) {
+    crate::boxwin::around(shell, crate::boxwin::Room::Record, window_in);
+}
+
+fn window_in(shell: &mut Shell) {
     crate::drawer::close_window();
     let Ok(win) = Window::open("Catcher", W, H) else {
         println!(
@@ -1229,6 +1365,9 @@ fn window(shell: &mut Shell) {
         input: Txt::new(),
         help: false,
         manual: None,
+        hears: false,
+        out: crate::hifi::Out::new(),
+        wait_n: 0,
     };
     if inputs() == 0 {
         e.input = input_name(0);
@@ -1305,6 +1444,8 @@ fn window(shell: &mut Shell) {
                     } else if (24..44).contains(&y) {
                         do_key = if (IX..IX + IW).contains(&x) {
                             Some(b'i')
+                        } else if (HX..HX + HW).contains(&x) {
+                            Some(b'h')
                         } else if (QX..QX + QW).contains(&x) {
                             Some(b'k')
                         } else if x >= GX {
@@ -1335,6 +1476,18 @@ fn window(shell: &mut Shell) {
                 }
                 b'k' => e.change(|c| c.music = !c.music),
                 b'w' => e.change(|c| c.wait = !c.wait),
+                b'h' if e.does != Does::Plays => {
+                    let on = !e.hears;
+                    e.hears(on);
+                    if on {
+                        e.say(
+                            "Čuješ ulaz: samo sa slušalicama, zvučnici bi zapištali.",
+                            "You hear the input: headphones only, speakers would howl.",
+                        );
+                    } else {
+                        e.said = Txt::new();
+                    }
+                }
                 b'+' | b'=' => e.change(|c| c.gain = (c.gain + 1).min(8)),
                 b'-' => e.change(|c| c.gain = (c.gain - 1).max(1)),
                 b'l' => e.louder(shell),
@@ -1377,6 +1530,14 @@ fn window(shell: &mut Shell) {
         if e.does == Does::Plays {
             e.feed();
         }
+        // A take that is seen and not looked at yet: one at a time.
+        if !matches!(e.does, Does::Records | Does::Waits) {
+            let first = e.sel.saturating_sub(LIST - 1);
+            if let Some(k) = (first..e.takes.min(first + LIST)).find(|&k| lanes()[k].seen == 0) {
+                look(shell, k);
+                redraw = true;
+            }
+        }
         // The meters move 20 times a second, not more.
         let now = crate::gramwin::now_ms();
         redraw |= (lively || e.does == Does::Plays) && now >= drawn + 50;
@@ -1388,7 +1549,7 @@ fn window(shell: &mut Shell) {
                 c.rect(40, 40, W - 80, H - 100, PANEL);
                 c.frame(40, 40, W - 80, H - 100, ACCENT);
                 for (k, (sr, en)) in HELP.iter().enumerate() {
-                    c.text(52, 50 + k as i32 * 23, tr(sr, en).as_str(), 1, if k == 0 { ACCENT } else { INK });
+                    c.text(52, 48 + k as i32 * 22, tr(sr, en).as_str(), 1, if k == 0 { ACCENT } else { INK });
                 }
             }
             if let Some(top) = e.manual {
@@ -1408,25 +1569,30 @@ fn window(shell: &mut Shell) {
         e.end(shell);
         println!("{}", e.said);
     }
+    if e.hears {
+        e.hears(false);
+    }
     drop(e);
     let _ = win.close();
     match then {
         Then::Nothing => {}
-        Then::Edit(t) => crate::talas::talas(shell, t.as_str()),
+        Then::Edit(t) if crate::boxwin::inside() => crate::boxwin::go(crate::boxwin::Room::Edit, t.as_str()),
+        Then::Edit(t) => crate::boxwin::open(shell, crate::boxwin::Room::Edit, t.as_str()),
         Then::Box => crate::gramwin::gramophone(shell, FOLDER),
     }
 }
 
 // --------------------------------------------------------------- manual, lesson
 
-const MANUAL: [Pair; 9] = [
+const MANUAL: [Pair; 10] = [
+    ("Slušalice: H pušta ulaz u kartu dok slušaš i snimaš, sa malim kašnjenjem. Samo sa slušalicama: zvučnici bi se čuli u mikrofonu i zapištali. Svaki snimak u spisku ima svoj mali talas i dužinu.", "Headphones: H sends the input to the sound card while you listen and record, a little late. With headphones only: the microphone would hear the speakers and howl. Each take in the list has its own small wave and length."),
     ("Sonic Catcher je deo Hi Fi Sound Box-a za snimanje: glas, instrument, gramofon ili kasetofon. Otvaranje: Neo meni › Programi › Hi Fi Sound Box › Snimi zvuk, ili UHVATI.", "Sonic Catcher is the recording part of Hi Fi Sound Box: a voice, an instrument, a turntable or a tape deck. Opening: Neo menu › Programs › Hi Fi Sound Box › Record sound, or CATCH."),
     ("Privatnost: Neo sluša samo dok je ovaj prozor otvoren ili dok komanda snima, a čuva tek posle R. PRIVACY ON to sasvim zabranjuje. Snimanje koje niko ne čita samo se gasi posle tri sekunde.", "Privacy: Neo listens only while this window is open or a command records, and keeps only after R. PRIVACY ON forbids it altogether. A recording nobody reads stops by itself after three seconds."),
     ("Ulazi: I ide redom kroz mikrofone i linijske ulaze zvučne karte i USB mikrofone (i mikrofon veb kamere). Linijski (plavi) je za kasetofon, sintisajzer i pojačalo; mikrofon (roze) za mikrofon.", "Inputs: I goes through the microphones and line inputs of the sound card and USB microphones (a webcam's too). Line in (blue) is for a tape deck, a synthesiser and an amplifier; the microphone jack (pink) for a microphone."),
     ("Jačina: govori kao što ćeš snimati i gledaj merače. Najglasnije mesto neka dođe do žutog; ako PREK zasvetli, smanji pojačanje (-). Pojačanje ide od 1 do 8 puta.", "Level: speak as you will in the recording and watch the meters. The loudest place should reach amber; if CLIP lights, lower the gain (-). The gain goes from 1 to 8 times."),
     ("Kvalitet: K menja 48 kHz stereo (muzika, 11 MB u minutu) i 24 kHz mono (govor, 3 MB u minutu), sve u 16 bita.", "Quality: K changes between 48 kHz stereo (music, 11 MB a minute) and 24 kHz mono (speech, 3 MB a minute), both in 16 bits."),
-    ("Dugi snimci: fajl na DH0: ima najviše 4 MB, pa se posle 21 sekunde muzike ili 87 sekundi govora nastavlja u ime_2, ime_3, bez rupe. Hi Fi Sound Box ih pušta redom.", "Long takes: a file on DH0: holds 4 MB, so after 21 seconds of music or 87 of speech the take goes on in name_2, name_3, without a gap. Hi Fi Sound Box plays them in order."),
-    ("Posle snimanja: Razmak pušta, L pravi glasniju kopiju (original ostaje), E otvara prvih 20 sekundi u Talasu za sečenje i efekte, B otvara Hi Fi Sound Box, X briše (u Kantu; RESTORE vraća).", "After recording: Space plays, L makes a louder copy (the first stays), E opens the first 20 seconds in Wave for cutting and effects, B the Hi Fi Sound Box, X deletes (to the Bin; RESTORE brings it back)."),
+    ("Dugi snimci: snimak se piše u delovima od 4 MB, pa se posle 21 sekunde muzike ili 87 sekundi govora nastavlja u ime_2, ime_3, bez rupe. Hi Fi Sound Box ih pušta redom, a soba Uredi ih otvara kao jedan zvuk.", "Long takes: a take is written in parts of 4 MB, so after 21 seconds of music or 87 of speech the take goes on in name_2, name_3, without a gap. Hi Fi Sound Box plays them in order, and the room Edit opens them as one sound."),
+    ("Posle snimanja: Razmak pušta, L pravi glasniju kopiju (original ostaje), E otvara ceo snimak u sobi Uredi (i ako ima više delova) za sečenje i efekte, B otvara Hi Fi Sound Box, X briše (u Kantu; RESTORE vraća).", "After recording: Space plays, L makes a louder copy (the first stays), E opens the whole take in the Edit room (all its parts) for cutting and effects, B the Hi Fi Sound Box, X deletes (to the Bin; RESTORE brings it back)."),
     ("Bez prozora: UHVATI SPISAK, UHVATI SA 2, UHVATI PROBA 5, UHVATI U intervju 60, UHVATI CEKAJ DA (snimak počinje od prvog zvuka). Isto iz Neo BASIC-a: CATCH \"TO intervju 60\".", "Without the window: CATCH LIST, CATCH FROM 2, CATCH TEST 5, CATCH TO interview 60, CATCH WAIT ON (a take begins with the first sound). The same from Neo BASIC: CATCH \"TO interview 60\"."),
     ("Još nema: više traka odjednom, snimanja uz pesmu, biranja najboljih delova i traka u Produkciji.", "Not yet: several tracks at once, recording along with a song, choosing the best parts, and takes as tracks in Production."),
 ];

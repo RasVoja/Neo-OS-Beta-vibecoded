@@ -630,6 +630,28 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gy. Hi Fi Sound Box with a modern face (1 January 2027, round 125)
+
+About 15 minutes. So far tried only in tests and in a virtual machine. **Write down your BitLocker key before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Neo menu › Hi Fi Sound Box | one window, five rooms at the left, recipes on Start; play, time and volume at the bottom |
+| 2 | Maximise it, then pull a corner | everything follows the size, letters stay sharp |
+| 3 | *Songs*: type a part of a name without š, č, ž | your music from all the disks, found while you type |
+| 4 | Play a song, then press Alt+2 to Alt+5 | the music goes on while you change rooms |
+| 5 | A right click on a song › *Edit*, or pull it onto *Edit* | the whole song as a wave, in under a second for a WAV |
+| 6 | Press on the wave and pull, Del, then Ctrl+U | the piece is gone, then it is back |
+| 7 | Press an effect at the side, move its knob, *Without it* | you hear the change at once, and the sound without it |
+| 8 | Alt+Q, *podcast*, Enter; then Ctrl+S | the loudness is set; a new WAV, the old file stays |
+| 9 | With a microphone: *Record*, a few sentences; then *Edit*, choose a bad word, *Punch in* | three seconds of the old sound, then you speak over the bad word |
+| 10 | *View › Music bed*, choose a song, play | the music goes quieter while the voice speaks |
+| 11 | *Make*: press A twice and play the example | two more tracks, up to 16 |
+| 12 | The button for the retro face at the top, twice | the hi-fi front, then the modern face again |
+| 13 | Settings › Sound | face, workspace, density and start screen |
+
+The same as a list: 1) one window; 2) any size; 3) search; 4) music in every room; 5) a whole song in Edit; 6) cut and undo; 7) effects; 8) Alt+Q and save; 9) record and punch in; 10) music bed; 11) 16 tracks; 12) retro face; 13) Settings.
+
 ## 4gx. Quill helps you find, try and show; fonts for each look (1 January 2027, round 124)
 
 About 10 minutes. So far tried only in tests and in a virtual machine. **Write down your BitLocker key before the test.**

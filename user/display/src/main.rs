@@ -2361,7 +2361,7 @@ const TITLE_H: i32 = 28;
 /// At most this many windows: the first one and three from programs.
 const MAX_WINDOWS: usize = 4;
 /// The largest window a program may open.
-const MAX_CONTENT: (i32, i32) = (640, 400);
+const MAX_CONTENT: (i32, i32) = (720, 480);
 /// The largest inside `WINDOW_FULL` gives; on a larger screen it is shown
 /// twice as large when it fits, else in the middle.
 const FULL: (i32, i32) = (1920, 1056);
@@ -2596,6 +2596,8 @@ const DOUBLE_CLICK_TICKS: u32 = 50;
 /// milliseconds, the pointer's speed << 16, left hand << 24, mouse keys
 /// Step 1530: 0 full, 1 saving, 2 exact.
 static MUSIC_QUALITY: AtomicU64 = AtomicU64::new(0);
+/// Step 1752: the face, density, start and workspace of the Sound Box.
+static SOUND_BOX: AtomicU64 = AtomicU64::new(2 | 1 << 4);
 /// << 25.
 static HANDS: AtomicU64 = AtomicU64::new(500 | 5 << 16);
 /// How far apart the two clicks may be, in ticks.
@@ -6119,6 +6121,47 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             55,
             &["soundbox quality full", "soundbox quality save", "soundbox quality exact"],
         ),
+        // Steps 1740 to 1752.
+        Ctl::Choice(
+            ("Hi Fi Sound Box: lice", "Hi Fi Sound Box: face"),
+            &[("Moderno", "Modern"), ("Retro", "Retro"), ("Po izgledu", "The look's")],
+            108,
+            &["soundbox face modern", "soundbox face retro", "soundbox face look"],
+        ),
+        Ctl::Choice(
+            ("Sound Box: radni prostor", "Sound Box: workspace"),
+            &[
+                ("Lako", "Simple"),
+                ("Sve", "All"),
+                ("Podkast", "Podcast"),
+                ("Muzika", "Music"),
+                ("Snimanje", "Record"),
+                ("Klasično", "Classic"),
+                ("Škola", "School"),
+            ],
+            109,
+            &[
+                "soundbox workspace simple",
+                "soundbox workspace all",
+                "soundbox workspace podcast",
+                "soundbox workspace music",
+                "soundbox workspace record",
+                "soundbox workspace classic",
+                "soundbox workspace school",
+            ],
+        ),
+        Ctl::Choice(
+            ("Sound Box: redovi", "Sound Box: rows"),
+            &[("Udobno", "Comfortable"), ("Zbijeno", "Compact")],
+            110,
+            &["soundbox density comfortable", "soundbox density compact"],
+        ),
+        Ctl::Choice(
+            ("Sound Box: početni ekran", "Sound Box: start screen"),
+            ON_OFF,
+            111,
+            &["soundbox start on", "soundbox start off"],
+        ),
         Ctl::Choice(
             ("Profil zvuka", "Sound profile"),
             &[("Svaki dan", "Everyday"), ("Studio", "Studio")],
@@ -6782,6 +6825,9 @@ fn prefs_now(id: u8) -> Option<u64> {
         81 => Some(QUILL.load(Ordering::Relaxed) >> 12 & 1),
         44 | 45 => Some(QUILL.load(Ordering::Relaxed) >> ((id - 43) * 4) & 15),
         55 => Some(MUSIC_QUALITY.load(Ordering::Relaxed)),
+        108 => Some(SOUND_BOX.load(Ordering::Relaxed) & 3),
+        109 => Some(SOUND_BOX.load(Ordering::Relaxed) >> 4 & 7),
+        110 | 111 => Some(SOUND_BOX.load(Ordering::Relaxed) >> (id - 108) & 1),
         56 => b(&HOURS12),
         57 => Some([2, 0, 1][OWN_ON.load(Ordering::Relaxed).min(2) as usize]),
         // Steps 1505 and 1506.
@@ -6823,6 +6869,7 @@ fn menu_setting(key: u64, v: u64) {
         27 => CUSTOM_FONTS.store(v, Ordering::Relaxed),
         22 => HANDS.store(v, Ordering::Relaxed),
         23 => MUSIC_QUALITY.store(v.min(2), Ordering::Relaxed),
+        28 => SOUND_BOX.store(v, Ordering::Relaxed),
         24 => HOURS12.store(v != 0, Ordering::Relaxed),
         1 => MENU_FLAT.store(v != 0, Ordering::Relaxed),
         2 => MENU_EXPERT.store(v != 0, Ordering::Relaxed),

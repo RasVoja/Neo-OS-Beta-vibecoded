@@ -1,6 +1,6 @@
 # Hi Fi Sound Box sa modernim licem, i isto za svaki native program (nacrt, predloženi koraci 1739 do 1760)
 
-*English: [SOUNDBOX-MODERN.md](SOUNDBOX-MODERN.md). Stanje: **usvojeno 31. decembra 2026** (vlasnik: *„Usvoji sve, kako je predloženo”*), upisano u ROADMAP-1.0 (koraci, prioritet uz Perove 1675 do 1690, princip u uvodu) i CONTRIBUTING pravilo 12. Brojevi 1739 do 1760 bili su slobodni u main-u i u otvorenim PR-ovima (#415 do #420 drže 1700 do 1738) 31. decembra 2026; proveriti ponovo pre upisa.*
+*English: [SOUNDBOX-MODERN.md](SOUNDBOX-MODERN.md). Stanje: **usvojeno 31. decembra 2026** (vlasnik: *„Usvoji sve, kako je predloženo”*), upisano u ROADMAP-1.0 (koraci, prioritet uz Perove 1675 do 1690, princip u uvodu) i CONTRIBUTING pravilo 12. **Kodirano 1. januara 2027 (runda 125): 1739 do 1752**; šta je ostalo od 1739, 1745, 1747, 1748 i 1751 piše u ROADMAP-1.0. Odeljak 1 ispod opisuje program pre toga. Brojevi 1739 do 1760 bili su slobodni u main-u i u otvorenim PR-ovima (#415 do #420 drže 1700 do 1738) 31. decembra 2026; proveriti ponovo pre upisa.*
 
 Vlasnik (31. decembar 2026): *„Generalno sam zadovoljan idejama, planiranim funkcijama naših native aplikacija. Quill smo lepo modernizovali, voleo bih da na sličan način modernizujem i GUI i funkcije svih naših native aplikacija. Za primer uzimam sada music box aka Gramofon kao multipraktik sound editor. Izgleda kao 8/16 bitna aplikacija po GUI-ju, iako ima dobre mogućnosti."*
 

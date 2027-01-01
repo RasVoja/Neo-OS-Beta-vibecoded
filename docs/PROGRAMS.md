@@ -19,8 +19,8 @@ The written manual of Neo's desk and basic programs (step 734). Every page here 
 | 11 | Quill | The writing program: text, Markdown and HTML, export to PDF, EPUB and HTML. |
 | 12 | The Room (2.5D) | A folder as a room: the files are objects on the floor (notebook, frame, record, film reel, box). |
 | 13 | NeoFilm | A small cutting room: clips in a row, a cut, a title and music, an export for Shotcut. |
-| 14 | Hi Fi Sound Box · Disc | The CD player on the desk: a spinning disc, the list of tracks, big buttons; it keeps where you stopped. |
-| 15 | Production | Makes music: four tracks of patterns, a song of up to 64 bars and a mixer; exports WAV, tracks and MIDI. |
+| 14 | Hi Fi Sound Box | Music in one window with five rooms: listen, edit, make, record, the system's sounds. It keeps where you stopped. |
+| 15 | Production | Makes music: 4 to 16 tracks of patterns, a song of up to 64 bars and a mixer; exports WAV, tracks and MIDI. |
 | 16 | Suitcase (SUITCASE) | The old computer's habits in Neo: mouse, keys, clock, desk picture, pinned programs, bookmarks. |
 | 17 | Bluetooth (BLUETOOTH) | Wireless mice, keyboards, headphones and telephones: pairing with a number, sound, files both ways with a question. |
 | 18 | Document formats (FILTERS) | What Quill reads and writes: Word, ODT, RTF and old documents (QL Quill, WordStar, Amiga); each can be off. |
@@ -226,23 +226,23 @@ The first three things:
 2. Enter puts a clip on the track; Tab goes to the timeline, S cuts.
 3. Ctrl+E writes an .mlt for Shotcut; Esc keeps and closes.
 
-## 14. Hi Fi Sound Box · Disc
+## 14. Hi Fi Sound Box
 
-The CD player on the desk: a spinning disc, the list of tracks, big buttons; it keeps where you stopped.
+Music in one window with five rooms: listen, edit, make, record, the system's sounds. It keeps where you stopped.
 
 - **Based on:** Neo's own code (Rust), neo-wave.library; modelled on the 3DO CD Player (1993), CDTV (1991) and CD32 (1993).
-- **Keys:** Up, down, Enter, Space, N, P, S, left, right (5 s), the mouse; F1 help, F2 manual, O folder, V visualiser, Q quality, R radio; SOUNDBOX SKIN; MANUAL SOUNDBOX, LEARN SOUNDBOX.
+- **Keys:** Alt+1 to 5 rooms, Alt+Q tell it, Alt+W workspace; arrows, Enter, Space, N, P, S, / search, E edit, the mouse; F1, F2 manual, V cover or spectrum, Q quality, R radio; SOUNDBOX SKIN; MANUAL SOUNDBOX, LEARN SOUNDBOX.
 - **Found by:** F1, `HELP SOUNDBOX`
 
 The first three things:
 
 1. SOUNDBOX (or GRAMOPHONE) opens the window with the music of DH0:Music/: WAV, FLAC, MP3, OGG and Opus; SOUNDBOX <song> plays it at once.
-2. The arrows choose, Enter plays, Space pauses.
+2. The arrows choose, Enter plays, Space pauses, / searches, E opens the song to be cut.
 3. Esc keeps the place; next time Enter goes on.
 
 ## 15. Production
 
-Makes music: four tracks of patterns, a song of up to 64 bars and a mixer; exports WAV, tracks and MIDI.
+Makes music: 4 to 16 tracks of patterns, a song of up to 64 bars and a mixer; exports WAV, tracks and MIDI.
 
 - **Based on:** Neo's own code (Rust), neo-studio.library; modelled on FL Studio (1997), LMMS (2004) and Amiga trackers (1987).
 - **Keys:** 1 2 3, Space, Tab, arrows, Enter, , . + -, N B D X, I T M K L G, V, Q W, U, O S E, the mouse; F1 help, F2 manual; PRODUCTION NEW, SET, EXPORT, IMPORT; LEARN PRODUCTION.
