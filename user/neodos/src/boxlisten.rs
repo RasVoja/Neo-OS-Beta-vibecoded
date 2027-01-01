@@ -5,7 +5,8 @@
 //!
 //! End user: click a song twice, or an album; `/` starts a search.
 //! Power user: `SOUNDBOX FIND`, `SOUNDBOX START ON|OFF`; your own recipes
-//! are Neo BASIC programs in `DH0:Recipes/`.
+//! are text files in `DH0:Recipes/`, a command a line, as `SOUNDBOX DO`
+//! names them (`open DH0:Music/voice.wav`, `fx hiss 40`, `podcast`).
 //!
 //! Inspired by: Rhythmbox (FLOSS, 2001), Strawberry (FLOSS, 2018),
 //! LibreOffice's Start Center (FLOSS, 2011).
@@ -125,6 +126,24 @@ fn recent(shell: &Shell) -> ([Txt; LAST], usize) {
     (l, n)
 }
 
+const OWN: usize = 5;
+/// The files of `DH0:Recipes/`.
+fn recipes() -> ([Txt; OWN], usize) {
+    let (mut l, mut n, mut i) = ([Txt::new(); OWN], 0, 0);
+    let mut name = [0u8; 100];
+    let Some(vol) = crate::VOLUMES.iter().find(|v| v.0 == "DH0") else { return (l, 0) };
+    while let Ok(k) = neo_rt::list(vol.1, i, &mut name) {
+        i += 1;
+        let f = core::str::from_utf8(&name[..k.min(name.len())]).unwrap_or("");
+        if k <= 60 && n < OWN && f.get(..8).is_some_and(|d| d.eq_ignore_ascii_case("recipes/")) && f.ends_with(".txt") {
+            l[n].push("DH0:");
+            l[n].push(f);
+            n += 1;
+        }
+    }
+    (l, n)
+}
+
 /// `file` was opened for editing: it goes on top.
 pub fn opened(shell: &Shell, file: &str) {
     let (l, n) = recent(shell);
@@ -161,6 +180,11 @@ struct Ui {
     note: Txt,
     last: [Txt; LAST],
     last_n: usize,
+    /// Your own recipes: their files.
+    own: [Txt; OWN],
+    own_n: usize,
+    /// The row the button went down on, for a drag to the rail.
+    held: Option<usize>,
     vis: bool,
 }
 
@@ -221,7 +245,7 @@ impl Ui {
         let l = lib();
         self.stamp = l.stamp;
         if matches!(self.view, View::Radio | View::Start) {
-            self.n = if self.view == View::Radio { deck_radio() } else { RECIPES.len() + self.last_n };
+            self.n = if self.view == View::Radio { deck_radio() } else { RECIPES.len() + self.own_n + self.last_n };
             self.sel = self.sel.min(self.n.saturating_sub(1));
             return;
         }
@@ -600,7 +624,7 @@ fn place(u: &Ui, k: usize) -> (i32, i32, i32, i32) {
     let cols = if w >= 700 { 3 } else { 2 };
     let wide = (w - 16) / cols;
     let k = k as i32;
-    let n = RECIPES.len() as i32;
+    let n = (RECIPES.len() + u.own_n) as i32;
     if k < n {
         return (x + 8 + k % cols * wide, y + 4 + k / cols * 50, wide - 6, 45);
     }
@@ -617,12 +641,22 @@ fn start(c: &Canvas, u: &Ui, t: &Tint) {
         c.label(b.0 + 36, b.1 + 5, short(say(r.1 .0, r.1 .1), b.2 - 42).as_str(), t.ink);
         c.label(b.0 + 36, b.1 + 23, short(say(r.2 .0, r.2 .1), b.2 - 42).as_str(), t.muted);
     }
+    let n = RECIPES.len() + u.own_n;
+    for (j, f) in u.own[..u.own_n].iter().enumerate() {
+        let k = RECIPES.len() + j;
+        let b = place(u, k);
+        soft(c, b, if k == u.sel { mix(t.accent, 0xFFFFFF, 3) } else { 0xFFFFFF });
+        icon(c, "chains", (b.0 + 8, b.1 + 12), t);
+        let name = f.as_str().rsplit('/').next().unwrap_or("").trim_end_matches(".txt");
+        c.label(b.0 + 36, b.1 + 5, short(name, b.2 - 42).as_str(), t.ink);
+        c.label(b.0 + 36, b.1 + 23, say("tvoj recept", "your own recipe"), t.muted);
+    }
     if u.last_n > 0 {
-        let b = place(u, RECIPES.len());
+        let b = place(u, n);
         c.label(b.0, b.1 - 18, say("Skorašnje", "Recent"), t.accent);
     }
     for (j, f) in u.last[..u.last_n].iter().enumerate() {
-        let k = RECIPES.len() + j;
+        let k = n + j;
         let b = place(u, k);
         if k == u.sel {
             soft(c, b, mix(t.accent, 0xFFFFFF, 3));
@@ -642,7 +676,12 @@ fn enter(u: &mut Ui) -> bool {
             if let Some(r) = RECIPES.get(u.sel) {
                 crate::looks::keep("soundboxspace", r.3);
                 boxwin::go(r.4, r.5);
-            } else if let Some(f) = u.last[..u.last_n].get(u.sel - RECIPES.len()) {
+            } else if let Some(f) = u.own[..u.own_n].get(u.sel - RECIPES.len()) {
+                let mut t = Txt::new();
+                t.push("recipe file ");
+                t.push(f.as_str());
+                boxwin::go(Room::Edit, t.as_str());
+            } else if let Some(f) = u.last[..u.last_n].get(u.sel - RECIPES.len() - u.own_n) {
                 let mut t = Txt::new();
                 t.push("open ");
                 t.push(f.as_str());
@@ -724,9 +763,11 @@ pub fn run(shell: &mut Shell, arg: &str, first: Option<(Option<&str>, usize)>) {
     }
     let size = boxwin::inner();
     let Ok(win) = Window::open_sized("SoundBox", size.0, size.1, 1920, 1056) else { return };
+    win.want_release();
     gramwin::opened_line();
     lib().open(shell);
     let (last, last_n) = recent(shell);
+    let (mine, mine_n) = recipes();
     let radio = deck().folder.as_str() == crate::radio::PLACE;
     let wants = crate::var_text("soundboxstart").is_none_or(|t| !t.trim().eq_ignore_ascii_case("off"));
     let view = match () {
@@ -751,6 +792,9 @@ pub fn run(shell: &mut Shell, arg: &str, first: Option<(Option<&str>, usize)>) {
         note: tr("Enter pušta, E uređuje, / traži, F1 pomoć.", "Enter plays, E edits, / searches, F1 help."),
         last,
         last_n,
+        own: mine,
+        own_n: mine_n,
+        held: None,
         vis: false,
     };
     // A folder that was asked for is shown alone.
@@ -791,7 +835,14 @@ pub fn run(shell: &mut Shell, arg: &str, first: Option<(Option<&str>, usize)>) {
                     let most = u.n.saturating_sub(u.page()) as i64;
                     u.top = (u.top as i64 - by.signum() * c).clamp(0, most) as usize;
                 }
+                // A song dragged over the rail opens in Edit.
+                Event::Release { x, .. } => {
+                    if u.held.take().is_some_and(|k| k == u.sel) && x < 0 && to_edit(&u) {
+                        break 'run;
+                    }
+                }
                 Event::Click { x, y, buttons } => {
+                    u.held = None;
                     let right = buttons & 2 != 0;
                     u.typing = false;
                     if (FIND.0..FIND.0 + FIND.2).contains(&x) && (FIND.1..FIND.1 + FIND.3).contains(&y) {
@@ -835,6 +886,7 @@ pub fn run(shell: &mut Shell, arg: &str, first: Option<(Option<&str>, usize)>) {
                     };
                     let again = k == u.sel;
                     u.sel = k;
+                    u.held = (!right).then_some(k);
                     if right && !matches!(u.view, View::Start | View::Radio) {
                         let mut r = [Txt::new(); MENU.len()];
                         for (r, m) in r.iter_mut().zip(&MENU) {
@@ -872,7 +924,7 @@ pub fn run(shell: &mut Shell, arg: &str, first: Option<(Option<&str>, usize)>) {
                 Event::Key(b'0'..=b'9' | b';') if esc == 2 => {}
                 Event::Key(b) if esc == 2 => {
                     esc = 0;
-                    let c = if u.wall() || u.view == View::Start && u.sel < RECIPES.len() {
+                    let c = if u.wall() || u.view == View::Start && u.sel < RECIPES.len() + u.own_n {
                         if u.wall() {
                             u.columns() as i32
                         } else {

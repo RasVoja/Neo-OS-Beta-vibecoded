@@ -528,8 +528,9 @@ fn event(e: Event) -> Option<Event> {
             }
             match b {
                 b'1'..=b'5' => to_room(ROOMS[(b - b'1') as usize]),
-                b'q' | b'Q' => ask(f),
-                b'w' | b'W' => spaces(f),
+                // Alt with a letter may come as its control code.
+                b'q' | b'Q' | 0x11 => ask(f),
+                b'w' | b'W' | 0x17 => spaces(f),
                 _ => Some(e),
             }
         }
@@ -731,7 +732,7 @@ pub fn play() {
 struct Ask(&'static str, &'static str, &'static str, &'static str);
 
 /// `edit …` goes to the open sound, the rest is a command of its own.
-const ASKS: [Ask; 46] = [
+const ASKS: [Ask; 47] = [
     Ask("Pusti ili pauziraj", "Play or pause", "sviraj stani start stop", "play"),
     Ask("Sledeća pesma", "The next song", "dalje preskoci skip", "next"),
     Ask("Prethodna pesma", "The song before", "nazad previous", "prev"),
@@ -757,6 +758,12 @@ const ASKS: [Ask; 46] = [
     Ask("Tišina umesto izabranog", "Silence instead", "utisaj obrisi mute", "edit silence"),
     Ask("Naopačke", "Backwards", "okreni unazad reverse", "edit reverse"),
     Ask("Spoji sa drugim fajlom", "Join another file", "spoji dodaj nalepi merge join append", "edit join"),
+    Ask(
+        "Snimi ponovo izabrani deo",
+        "Record the chosen piece again",
+        "punch in ispravi presnimi preko greska",
+        "edit punch",
+    ),
     Ask("Obeleži ovo mesto", "Mark this place", "marker oznaka mark", "edit mark"),
     Ask(
         "Podeli na pesme po tišini",

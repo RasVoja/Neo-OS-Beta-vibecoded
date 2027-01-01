@@ -190,6 +190,27 @@ pub fn talas(shell: &mut Shell, arg: &str) {
         }
         return;
     }
+    // The work on a whole sound happens in the room Edit of the Sound Box
+    // (step 1743); these words open it there.
+    if ["edit", "uredi", "window", "prozor", "bed", "podloga", "history", "istorija", "punch", "chains", "zbirke"]
+        .iter()
+        .any(|w| is(w))
+    {
+        let rest = arg[first.len()..].trim();
+        let mut t = crate::Txt::new();
+        t.push(match () {
+            _ if is("bed") || is("podloga") => "bed ",
+            _ if is("history") || is("istorija") => "history",
+            _ if is("punch") => "punch",
+            _ if is("chains") || is("zbirke") => "chains",
+            _ if rest.is_empty() => "",
+            _ => "open ",
+        });
+        if t.as_str().ends_with(' ') {
+            t.push(rest);
+        }
+        return crate::boxwin::open(shell, crate::boxwin::Room::Edit, t.as_str().trim());
+    }
     if is("open") || is("otvori") {
         open(shell, words.next().unwrap_or(""));
         return;
@@ -580,8 +601,8 @@ fn open(shell: &Shell, file: &str) {
         println!(
             "{}",
             tr(
-                "Talas za sada drži 20 sekundi; ostatak nije učitan.",
-                "Wave holds 20 seconds for now; the rest was not read."
+                "Ovde staje 20 sekundi; ceo zvuk: TALAS UREDI <fajl>.",
+                "Here 20 seconds fit; the whole sound: TALAS EDIT <file>."
             )
         );
     }

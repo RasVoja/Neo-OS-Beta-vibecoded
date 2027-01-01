@@ -15,7 +15,7 @@ use crate::boxsrc::{Part, Src, PARTS, STEP};
 use crate::boxwin::{self, choose, short, soft, typed, Now};
 use crate::gramwin::{deck, now_ms, volume};
 use crate::hifi::{self, Out};
-use crate::production::Big;
+use crate::production::{self, Big};
 use crate::quillwin::tr_static as say;
 use crate::shellbar::{icon, mix, small, tall, tint, Bar, Hit, Item, Row, State, Tab, Tint};
 use crate::{tr, Shell};
@@ -477,7 +477,7 @@ fn progress(win: &Window, what: &str, part: u32) -> bool {
 }
 
 /// What was done, for the history.
-const DONE: [(&str, &str); 24] = [
+const DONE: [(&str, &str); 25] = [
     ("Otvoreno", "Opened"),
     ("Isečeno", "Cut"),
     ("Obrisano", "Deleted"),
@@ -502,6 +502,7 @@ const DONE: [(&str, &str); 24] = [
     ("Deo efekata", "Chain"),
     ("Obeležje skinuto", "Mark taken off"),
     ("Jačina", "Loudness"),
+    ("Snimljeno opet", "Punched in"),
 ];
 
 // ------------------------------------------------------- for the frame
@@ -573,17 +574,18 @@ const T_HOME: [Item; 13] = [
     tall("normalise", "Najglasnije", "As loud"),
     tall("all", "Sve", "All").group(),
 ];
-const T_EDIT: [Item; 10] = [
-    tall("louder", "Glasnije", "Louder"),
-    tall("quieter", "Tiše", "Quieter"),
+const T_EDIT: [Item; 11] = [
+    small("louder", "Glasnije", "Louder", Row::Top, 26),
+    small("quieter", "Tiše", "Quieter", Row::Low, 26),
     tall("silence", "Tišina", "Silence").group(),
-    tall("reverse", "Naopačke", "Backwards"),
-    tall("join", "Dodaj fajl", "Join a file"),
+    tall("reverse", "Naopačke", "Reverse"),
+    tall("join", "Spoji", "Join"),
+    tall("punch", "Snimi opet", "Punch in"),
     tall("mark", "Obeleži", "Mark").group(),
     tall("split", "Podeli", "Split"),
-    tall("songs", "Svaku posebno", "Each alone"),
-    tall("keep", "Zapamti rezove", "Keep the cuts").group(),
-    tall("savesel", "Izabrano", "The chosen"),
+    tall("songs", "Posebno", "Each alone"),
+    tall("keep", "Rezovi", "Keep cuts").group(),
+    tall("savesel", "Izabrano", "Chosen"),
 ];
 const T_FX: [Item; 8] = [
     tall("hiss", "Šum", "Hiss"),
@@ -1327,6 +1329,17 @@ fn open(shell: &Shell, path: &str) -> Txt {
             return tr("Ovaj zvuk ne mogu da otvorim.", "This sound cannot be opened.");
         };
         e.src.add(p);
+        // A long take of the Catcher is name.wav, name_2.wav...: one sound.
+        let base = stem(path);
+        for k in 2..=PARTS {
+            let mut next = text(base);
+            let _ = write!(next, "_{}.wav", k);
+            if !there(shell, next.as_str()) {
+                break;
+            }
+            let Some(p) = Part::open(next.as_str()) else { break };
+            e.src.add(p);
+        }
         e.cuts.whole(e.src.len());
     }
     closed();
@@ -1384,7 +1397,7 @@ fn lay_bed(e: &mut Ed, p: Part) {
     e.bed.src.clear();
     e.bed.src.add(p);
     // It plays at the voice's own rate.
-    if let Some(p) = e.bed.src.parts[0].as_mut() {
+    if let Some(p) = e.bed.src.first() {
         p.len = p.own * e.src.rate as u64 / p.rate.max(1) as u64;
     }
     e.bed.src.rate = e.src.rate;
@@ -1628,6 +1641,118 @@ fn split(win: &Window, e: &mut Ed) -> usize {
     n
 }
 
+/// Records the chosen piece again (step 1751): three seconds before it are
+/// played, so the one who speaks or plays comes in on time, and the
+/// microphone's sound takes its place. The old one stays in its file.
+fn punch(shell: &Shell, win: &Window, u: &mut Ui, e: &mut Ed) {
+    use crate::catcher::{Choice, Tape};
+    let (a, b) = e.span();
+    let ms = e.ms(b - a);
+    if e.src.iter().count() == PARTS || ms > 300_000 {
+        u.note = tr("Najviše 5 minuta odjednom i 24 fajla.", "At most 5 minutes at once, and 24 files.");
+        return;
+    }
+    if crate::catcher::privacy() {
+        u.note = tr("Mikrofon je isključen (PRIVACY).", "The microphone is off (PRIVACY).");
+        return;
+    }
+    let c = Choice::read();
+    let mut tape = match Tape::start(&c) {
+        Ok(t) => t,
+        Err(why) => {
+            u.note = why;
+            return;
+        }
+    };
+    let side = 1 + c.music as usize;
+    let rate = if c.music { tape.rate } else { tape.rate / 2 } as u64;
+    let want = (ms * rate / 1000) as usize * 2 * side;
+    let Some(mut big) = Big::new(production::NAME + 44 + want + 8) else {
+        u.note = tr("Nema dovoljno memorije.", "There is not enough memory.");
+        return;
+    };
+    let head = production::NAME + 44;
+    // The lead-in; what the microphone brings meanwhile is let go.
+    e.looped = false;
+    let sel = core::mem::take(&mut e.sel);
+    e.play(a.saturating_sub(e.rate() * 3));
+    let mut shown = 0;
+    let mut go = true;
+    while go && e.playing && e.heard() < a {
+        e.feed();
+        tape.pull(|_| {});
+        let left = (a - e.heard()) * 10 / e.rate().max(1);
+        if left != shown {
+            shown = left;
+            let mut t = tr("Počinje za ", "Begins in ");
+            let _ = write!(t, "{}", left / 10 + 1);
+            go = progress(win, t.as_str(), 100 - (left * 100 / 30).min(100) as u32);
+        }
+        neo_rt::sleep(2);
+    }
+    e.stop();
+    (e.sel, e.cur) = (sel, a);
+    if !go {
+        u.note = tr("Ništa nije promenjeno.", "Nothing was changed.");
+        return;
+    }
+    let (mut n, mut last, from) = (0, u64::MAX, now_ms());
+    while n < want && now_ms() < from + ms + 3000 {
+        tape.pull(|v| {
+            if n < want {
+                big.0[head + n..head + n + 2].copy_from_slice(&v.to_le_bytes());
+                n += 2;
+            }
+        });
+        let now = now_ms() / 50;
+        if now != last {
+            last = now;
+            let mut t = tr("SNIMA; Esc završava ranije · ", "RECORDING; Esc ends it early · ");
+            let _ = write!(t, "{} dB", crate::catcher::meter(tape.peak[0].max(tape.peak[1])) * 6 / 10 - 60);
+            tape.peak = [0; 2];
+            if !progress(win, t.as_str(), (n * 100 / want.max(1)) as u32) {
+                break;
+            }
+        }
+        neo_rt::sleep(2);
+    }
+    tape.stop();
+    n -= n % (2 * side);
+    if n < 200 {
+        u.note = tr("Sa ulaza ništa nije stiglo.", "Nothing came from the input.");
+        return;
+    }
+    big.0[production::NAME..head].copy_from_slice(&tape.head(n));
+    let mut file = Txt::new();
+    for k in 1..1000 {
+        file = text(stem(e.path.as_str()));
+        let _ = write!(file, "-{}-{}.wav", say("opet", "punch"), k);
+        if !there(shell, file.as_str()) {
+            break;
+        }
+    }
+    if !production::write(shell, file.as_str(), &mut big, 44 + n) {
+        u.note = production::no_disk();
+        return;
+    }
+    drop(big);
+    let Some((from, len)) = Part::open(file.as_str()).and_then(|p| e.src.add(p)) else {
+        u.note = tr("Ovaj zvuk ne mogu da otvorim.", "This sound cannot be opened.");
+        return;
+    };
+    // Ended early: what was not said again stays as it was.
+    let len = len.min(b - a);
+    let r = e.cuts.cut(a, a + len).and_then(|_| e.cuts.paste(a, &[Piece { from, len, ..Piece::NONE }]));
+    if r.is_err() {
+        u.note = tr("Previše rezova; sačuvaj pa otvori ponovo.", "Too many cuts; save it and open it again.");
+        return;
+    }
+    e.sel = (a, a + len);
+    e.did(24);
+    u.note = tr("Snimljeno preko; novi zvuk je u ", "Recorded over; the new sound is in ");
+    u.note.push(file.as_str());
+}
+
 /// Brings the loudness to `lufs` as the ear hears it.
 fn loudness(win: &Window, e: &mut Ed, lufs: f64) -> Option<u32> {
     if !e.whole(win) {
@@ -1799,6 +1924,24 @@ fn act(shell: &mut Shell, win: &Window, u: &mut Ui, cmd: &str) -> bool {
             println!("{}", u.note.as_str());
             return true;
         }
+        "recipe" if rest.starts_with("file ") => {
+            // A recipe of your own: a command a line, as SOUNDBOX DO
+            // names them.
+            let mut b = [0u8; 2048];
+            let n = shell.read_all(&rest[5..], &mut b).unwrap_or(0);
+            let t = core::str::from_utf8(&b[..n]).unwrap_or("");
+            let opens = t.lines().any(|l| l.trim().trim_start_matches("edit ").starts_with("open"));
+            if ed().is_none() && !opens {
+                act(shell, win, u, "open");
+            }
+            for l in t.lines().map(str::trim) {
+                let l = l.strip_prefix("edit ").unwrap_or(l);
+                if !l.is_empty() && !l.starts_with(['#', ';']) && !l.starts_with("recipe") {
+                    act(shell, win, u, l);
+                }
+            }
+            return true;
+        }
         "recipe" => {
             if ed().is_none() {
                 act(shell, win, u, "open");
@@ -1835,7 +1978,7 @@ fn act(shell: &mut Shell, win: &Window, u: &mut Ui, cmd: &str) -> bool {
         return true;
     };
     let (a, b) = e.span();
-    let need = matches!(word, "cut" | "copy" | "delete" | "trim" | "savesel");
+    let need = matches!(word, "cut" | "copy" | "delete" | "trim" | "savesel" | "punch");
     if need && !e.chosen() {
         u.note = tr(
             "Prvo izaberi deo: pritisni na talas i pusti dalje.",
@@ -1962,7 +2105,7 @@ fn act(shell: &mut Shell, win: &Window, u: &mut Ui, cmd: &str) -> bool {
         }
         "join" => {
             if e.src.iter().count() == PARTS {
-                u.note = tr("Najviše šest fajlova; sačuvaj pa nastavi.", "At most six files; save it and go on.");
+                u.note = tr("Najviše 24 fajla; sačuvaj pa nastavi.", "At most 24 files; save it and go on.");
                 return true;
             }
             let file = if rest.is_empty() {
@@ -2018,10 +2161,14 @@ fn act(shell: &mut Shell, win: &Window, u: &mut Ui, cmd: &str) -> bool {
                 "{}: {}. {}",
                 tr("Nađeno pesama", "Songs found").as_str(),
                 n,
-                tr("Svaku posebno snima ih.", "Each alone saves them.").as_str()
+                tr("Posebno: svaka u svoj fajl.", "Each alone saves them.").as_str()
             );
         }
         "songs" => songs(shell, win, u, e),
+        "punch" => {
+            draw(win, u);
+            punch(shell, win, u, e);
+        }
         "bed" => music(shell, win, u, e, rest),
         "chains" => chains(shell, win, u, e),
         "plain" => {
@@ -2030,7 +2177,16 @@ fn act(shell: &mut Shell, win: &Window, u: &mut Ui, cmd: &str) -> bool {
             done(e, r, 19);
         }
         "hiss" | "hum" | "voice" | "even" | "fx" => {
-            let Some(f) = Fx::parse(if word == "fx" { rest } else { word }) else { return true };
+            let (name, v) = rest.split_once(' ').unwrap_or((rest, ""));
+            let Some(f) = Fx::parse(if word == "fx" { name } else { word }) else { return true };
+            if let Ok(v) = v.trim().parse::<u8>() {
+                // With a number it is put there at once.
+                match e.effect(f, v) {
+                    Some(true) => e.did(14),
+                    _ => u.note = tr("Najviše četiri efekta u nizu.", "At most four effects in a row."),
+                }
+                return true;
+            }
             try_it(u, e, f);
         }
         _ => {}

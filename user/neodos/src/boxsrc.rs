@@ -14,11 +14,12 @@ use neo_wave::full::{self, Frame};
 /// Frames in one step of the picture of the wave, and steps in a large one.
 pub const STEP: u64 = 256;
 pub const MANY: u64 = 64;
-const BLOCK: usize = 32 << 20;
+const BLOCK: usize = 64 << 20;
 /// At most 1.5 GB unpacked: two and a half hours of a disc's sound.
-const BLOCKS: usize = 48;
-/// Files at most, the joined ones too.
-pub const PARTS: usize = 6;
+const BLOCKS: usize = 24;
+/// Files at most, the joined ones too: a long take of the Catcher is a row
+/// of files.
+pub const PARTS: usize = 24;
 
 /// The lowest and highest of both sides.
 pub type Peak = (i16, i16);
@@ -354,36 +355,68 @@ impl Part {
     }
 }
 
-/// The files of a sound, one after another, at one rate.
+/// The files of a sound, one after another, at one rate. They stand in a
+/// block of their own: a row of 24 is too large for the program's stack.
 pub struct Src {
-    pub parts: [Option<Part>; PARTS],
+    room: Option<Big>,
+    n: usize,
     pub rate: u32,
+}
+
+impl Drop for Src {
+    fn drop(&mut self) {
+        self.clear();
+    }
 }
 
 impl Src {
     pub const fn new() -> Src {
-        Src { parts: [const { None }; PARTS], rate: 0 }
+        Src { room: None, n: 0, rate: 0 }
     }
     pub fn clear(&mut self) {
-        self.parts = [const { None }; PARTS];
-        self.rate = 0;
+        let (p, n) = (self.at(), core::mem::take(&mut self.n));
+        // Safe: the first `n` were written by `add`, each is dropped once.
+        (0..n).for_each(|k| unsafe { p.add(k).drop_in_place() });
+        (self.room, self.rate) = (None, 0);
+    }
+    fn at(&self) -> *mut Part {
+        self.room.as_ref().map_or(core::ptr::null_mut(), |b| b.0.as_ptr() as *mut Part)
+    }
+    fn all(&self) -> &[Part] {
+        match self.n {
+            0 => &[],
+            // Safe: a block begins at a page, and `n` parts are in it.
+            n => unsafe { core::slice::from_raw_parts(self.at(), n) },
+        }
+    }
+    pub fn first(&mut self) -> Option<&mut Part> {
+        let p = self.at();
+        // Safe: as in `all`.
+        (self.n > 0).then(|| unsafe { &mut *p })
     }
     pub fn iter(&self) -> impl Iterator<Item = &Part> {
-        self.parts.iter().flatten()
+        self.all().iter()
     }
     pub fn len(&self) -> u64 {
         self.iter().map(|p| p.len).sum()
     }
     /// Adds a file at the end: where it starts and how long it is.
     pub fn add(&mut self, mut p: Part) -> Option<(u64, u64)> {
-        let free = self.parts.iter().position(|p| p.is_none())?;
-        if free == 0 {
+        if self.n == PARTS {
+            return None;
+        }
+        if self.room.is_none() {
+            self.room = Some(Big::new(PARTS * core::mem::size_of::<Part>())?);
+        }
+        if self.n == 0 {
             self.rate = p.rate;
         }
         p.from = self.len();
         p.len = p.own * self.rate as u64 / p.rate as u64;
         let at = (p.from, p.len);
-        self.parts[free] = Some(p);
+        // Safe: there is room for `PARTS`, and this place is empty.
+        unsafe { self.at().add(self.n).write(p) };
+        self.n += 1;
         Some(at)
     }
     pub fn read(&self, at: u64, out: &mut [Frame]) -> usize {
@@ -411,7 +444,9 @@ impl Src {
     }
     /// One more piece of work; false when everything is ready.
     pub fn work(&mut self) -> bool {
-        self.parts.iter_mut().flatten().any(|p| p.work())
+        let p = self.at();
+        // Safe: as in `all`, and nobody else looks now.
+        (0..self.n).any(|k| unsafe { &mut *p.add(k) }.work())
     }
     /// How much is ready, of 100.
     pub fn ready(&self) -> u32 {

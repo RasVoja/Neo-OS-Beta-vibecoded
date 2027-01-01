@@ -45,7 +45,22 @@ const LINE: u32 = 0xD4D8DC;
 const BEAT: u32 = 0x98A4B0;
 const PLAYS: u32 = 0xE08020;
 /// The colours of the tracks; the names stand beside them everywhere.
-const COLOURS: [u32; TRACKS] = [0xB85C38, 0x2F6FB0, 0x2E8B57, 0x7A5AA8];
+const COLOURS: [u32; 8] = [0xB85C38, 0x2F6FB0, 0x2E8B57, 0x7A5AA8, 0xA8842A, 0x2A8C96, 0xA84A78, 0x6A7A3A];
+fn colour(t: usize) -> u32 {
+    COLOURS[t % COLOURS.len()]
+}
+
+/// *Bass*, or *Track 7*.
+fn track_name(t: usize) -> Txt {
+    match TRACK_NAMES.get(t) {
+        Some(n) => tr(n.0, n.1),
+        None => {
+            let mut l = tr("Traka ", "Track ");
+            let _ = write!(l, "{}", t + 1);
+            l
+        }
+    }
+}
 const RATE: u32 = 24_000;
 const FOLDER: &str = "DH0:Music/";
 /// The work that was not saved, kept when the window closes.
@@ -54,13 +69,44 @@ const KEPT: &str = "DH0:Music/unsaved.neosong";
 const PART: usize = 40 * RATE as usize;
 
 // One command at a time, on Neo DOS's one thread: the statics are its own.
-static mut SONG: Song = Song::NEW;
+static mut SONG: Song = Song::BLANK;
 /// A second song: stems, a note to hear, a new pattern to compare.
-static mut OTHER: Song = Song::NEW;
+static mut OTHER: Song = Song::BLANK;
 static mut RENDER: Render = Render::NEW;
 static mut SHEET: midi::Sheet = midi::Sheet::NEW;
-static mut BACKS: [Song; UNDO] = [Song::NEW; UNDO];
-const UNDO: usize = 12;
+static mut BACKS: [Back; UNDO] = [Back::NEW; UNDO];
+const UNDO: usize = 30;
+
+/// A step back: the song's head and the one track a change touches.
+#[derive(Clone, Copy)]
+struct Back {
+    head: [u8; 6],
+    tempo: u16,
+    track: u8,
+    old: Track,
+}
+
+impl Back {
+    const NEW: Back = Back {
+        head: [0; 6],
+        tempo: 0,
+        track: 0,
+        old: Track { volume: 0, tone: 0, order: [0; BARS], points: [0; BARS], ..Track::NEW },
+    };
+
+    fn take(&mut self, s: &Song, track: usize) {
+        self.head = [s.meter, s.root, s.scale, s.swing, s.master, s.count];
+        (self.tempo, self.track) = (s.tempo, track as u8);
+        self.old.clone_from(&s.tracks[track]);
+    }
+    fn give(&self, s: &mut Song) -> usize {
+        [s.meter, s.root, s.scale, s.swing, s.master, s.count] = self.head;
+        s.tempo = self.tempo;
+        let t = self.track as usize % TRACKS;
+        s.tracks[t].clone_from(&self.old);
+        t
+    }
+}
 
 fn song() -> &'static mut Song {
     unsafe { &mut *core::ptr::addr_of_mut!(SONG) }
@@ -267,7 +313,7 @@ fn wav(shell: &Shell, base: &str, s: &Song, say: &mut dyn FnMut(&str)) -> Option
     }
 }
 
-const STEMS: [Pair; TRACKS] = [("bubnjevi", "drums"), ("bas", "bass"), ("melodija", "melody"), ("akordi", "chords")];
+const STEMS: [Pair; MAIN] = [("bubnjevi", "drums"), ("bas", "bass"), ("melodija", "melody"), ("akordi", "chords")];
 
 /// What `EXPORT` writes; false when something could not be written.
 fn export(shell: &Shell, path: &str, s: &Song, what: &str, say: &mut dyn FnMut(&str)) -> bool {
@@ -279,7 +325,7 @@ fn export(shell: &Shell, path: &str, s: &Song, what: &str, say: &mut dyn FnMut(&
         let mut name = Txt::new();
         name.push(base);
         name.push(".mid");
-        let done = Big::new(256 * 1024).is_some_and(|mut b| {
+        let done = Big::new(1 << 20).is_some_and(|mut b| {
             midi::write(s, &mut b.0[NAME..]).is_some_and(|n| write(shell, name.as_str(), &mut b, n))
         });
         if done {
@@ -291,17 +337,20 @@ fn export(shell: &Shell, path: &str, s: &Song, what: &str, say: &mut dyn FnMut(&
         ok &= wav(shell, base, s, say).is_some();
     }
     if ok && (all || what == "stems") {
-        for t in 0..TRACKS {
+        for t in 0..s.count() {
             if s.tracks[t].order.iter().all(|&p| p == NONE) || !ok {
                 continue;
             }
             let o = other();
-            *o = *s;
+            o.clone_from(s);
             for (k, tr) in o.tracks.iter_mut().enumerate() {
                 (tr.solo, tr.mute) = (false, k != t);
             }
             let mut name = Txt::new();
-            let _ = write!(name, "{}-{}", base, tr(STEMS[t].0, STEMS[t].1).as_str());
+            let _ = match STEMS.get(t) {
+                Some(n) => write!(name, "{}-{}", base, tr(n.0, n.1).as_str()),
+                None => write!(name, "{}-{}{}", base, tr("traka", "track").as_str(), t + 1),
+            };
             ok &= wav(shell, name.as_str(), o, say).is_some();
         }
     }
@@ -323,7 +372,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
     let is = |list: &[&str]| list.iter().any(|w| w.eq_ignore_ascii_case(word));
     let s = song();
     if is(&["new", "nova", "novo"]) {
-        *s = Song::NEW;
+        s.reset();
         let mut words = rest.split_whitespace();
         let name = words.next().map_or_else(|| fresh_name(shell), |w| full(w, ".neosong"));
         let mut key = Txt::new();
@@ -428,7 +477,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
         }
     } else if is(&["import", "uvezi"]) && !rest.is_empty() {
         let from = full(rest, ".mid");
-        *s = Song::NEW;
+        s.reset();
         match load(shell, from.as_str(), s) {
             Ok(said) => {
                 println!("{}", said);
@@ -502,7 +551,7 @@ fn again(shell: &mut Shell, play: bool) {
         };
         return window(shell, kept.path, kept.dirty, said, play);
     }
-    *s = Song::NEW;
+    s.reset();
     let said = tr(
         "Prazna pesma: klikni kvadratiće, Razmak pušta. PRODUKCIJA DEMO ima gotovu.",
         "An empty song: click the squares, Space plays. PRODUCTION DEMO has a ready one.",
@@ -539,14 +588,14 @@ fn show(s: &Song) {
         s.ms() / 60_000,
         s.ms() / 1000 % 60
     );
-    for (t, k) in s.tracks.iter().zip(0..) {
+    for (t, k) in s.tracks.iter().zip(0..s.count()) {
         let mut order = Txt::new();
         for &p in &t.order[..s.bars().min(BARS)] {
             let _ = order.write_char(if p == NONE { '-' } else { (b'A' + p) as char });
         }
         println!(
             "  {:9} {:12} {:3} % {} {}",
-            tr(TRACK_NAMES[k].0, TRACK_NAMES[k].1).as_str(),
+            track_name(k).as_str(),
             short(tr(SOUNDS[t.sound as usize].1 .0, SOUNDS[t.sound as usize].1 .1).as_str()),
             t.volume,
             order,
@@ -566,6 +615,8 @@ enum View {
 
 struct Ed {
     view: View,
+    /// The song's tracks, for the menu.
+    count: usize,
     track: usize,
     /// The pattern being worked on, for each track.
     pattern: [u8; TRACKS],
@@ -624,7 +675,21 @@ const TOPS: [(i32, i32, u8); 7] = [
 ];
 const KNOBS: [Pair; 4] = [("Jačina", "Volume"), ("Mesto", "Place"), ("Odjek", "Echo"), ("Ton", "Tone")];
 /// A mixer strip's width, and where its knobs start.
-const SW: i32 = 156;
+fn strip_w(s: &Song) -> i32 {
+    624 / s.count() as i32
+}
+/// Where a strip's sliders start and how long they are; with many tracks
+/// the strips are narrow and the words short.
+fn bar_x(sw: i32) -> i32 {
+    if sw > 100 {
+        10
+    } else {
+        4
+    }
+}
+fn bar_w(sw: i32) -> i32 {
+    sw - 6 - 2 * bar_x(sw)
+}
 const KY: i32 = 112;
 const KH: i32 = 44;
 
@@ -635,7 +700,7 @@ fn button_x(k: usize) -> i32 {
 fn top_key(e: &Ed) -> i32 {
     // The cursor's key stays inside; the middle is kept in steps of a row.
     let k = e.key[e.track] as i32;
-    let low = [0, 28, 55, 48][e.track];
+    let low = [0, 28, 55, 48].get(e.track).copied().unwrap_or(48);
     let top = low + ROWS - 1;
     if k > top {
         k
@@ -684,7 +749,7 @@ impl Ed {
     /// Before a change: the song as it was, for U.
     fn keep(&mut self, s: &Song) {
         let (n, at) = self.undo;
-        unsafe { (*core::ptr::addr_of_mut!(BACKS))[at] = *s };
+        unsafe { (&mut (*core::ptr::addr_of_mut!(BACKS)))[at].take(s, self.track) };
         self.undo = ((n + 1).min(UNDO), (at + 1) % UNDO);
         self.dirty = true;
         self.said = Txt::new();
@@ -759,7 +824,8 @@ impl Ed {
             return;
         }
         let o = other();
-        *o = Song::NEW;
+        o.reset();
+        o.count = TRACKS as u8;
         o.master = s.master;
         o.tracks[self.track].sound = s.tracks[self.track].sound;
         o.tracks[self.track].order[0] = 0;
@@ -786,8 +852,8 @@ impl Ed {
         let (at, key) = (self.step as u8, self.key[self.track]);
         let p = self.p() as usize;
         self.keep(s);
+        let len = if s.drums(self.track) { 1 } else { self.len };
         let pat = &mut s.tracks[self.track].patterns[p];
-        let len = if self.track == DRUMS { 1 } else { self.len };
         if let Some(k) = pat.find(at, key) {
             pat.remove(k);
         } else if pat.put(Note { at, len, key, vel: self.vel }) {
@@ -816,11 +882,12 @@ impl Ed {
         self.len = (self.len as i32 + longer).clamp(1, s.steps() as i32) as u8;
         self.vel = (self.vel as i32 + louder).clamp(10, 127) as u8;
         let (len, vel) = (self.len, self.vel);
+        let one = s.drums(self.track);
         let pat = &mut s.tracks[self.track].patterns[p];
         if let Some(k) = pat.find(self.step as u8, self.key[self.track]) {
             let n = pat.notes()[k];
             pat.remove(k);
-            pat.put(Note { len: if self.track == DRUMS { 1 } else { len }, vel, ..n });
+            pat.put(Note { len: if one { 1 } else { len }, vel, ..n });
             if louder != 0 {
                 self.hear(s);
             }
@@ -842,7 +909,7 @@ impl Ed {
             View::Notes => {
                 self.step = (self.step + dx).rem_euclid(s.steps() as i32);
                 let k = self.key[self.track] as i32;
-                self.key[self.track] = if self.track == DRUMS {
+                self.key[self.track] = if s.drums(self.track) {
                     (k + dy).rem_euclid(DRUM_NAMES.len() as i32) as u8
                 } else {
                     // The next key of the scale.
@@ -855,10 +922,10 @@ impl Ed {
             }
             View::Song => {
                 self.bar = (self.bar as i32 + dx).clamp(0, BARS as i32 - 1) as usize;
-                self.track = (self.track as i32 + dy).rem_euclid(TRACKS as i32) as usize;
+                self.track = (self.track as i32 + dy).rem_euclid(s.count() as i32) as usize;
             }
             View::Mixer => {
-                self.track = (self.track as i32 + dx).rem_euclid(TRACKS as i32) as usize;
+                self.track = (self.track as i32 + dx).rem_euclid(s.count() as i32) as usize;
                 self.knob = (self.knob as i32 + dy).rem_euclid(KNOBS.len() as i32) as usize;
             }
         }
@@ -889,7 +956,7 @@ impl Ed {
             b'2' => self.view = View::Song,
             b'3' => self.view = View::Mixer,
             b' ' => self.play(s),
-            b'\t' => self.track = (self.track + 1) % TRACKS,
+            b'\t' => self.track = (self.track + 1) % s.count(),
             b'?' => self.help = true,
             b'\r' | b'\n' => match self.view {
                 View::Notes => self.toggle(s),
@@ -937,9 +1004,20 @@ impl Ed {
             ),
             b'i' => {
                 self.keep(s);
+                // A track past the fourth may be a second drum machine, as
+                // long as it has no notes that would change their meaning.
                 let t = &mut s.tracks[self.track];
-                t.sound = t.sound % (SOUNDS.len() as u8 - 1) + 1;
-                let (sr, en) = SOUNDS[t.sound as usize].1;
+                let empty = self.track >= MAIN && t.patterns.iter().all(|p| p.notes().is_empty());
+                let (was, n) = (t.sound, SOUNDS.len() as u8);
+                t.sound = match (empty, was) {
+                    (true, _) => (was + 1) % n,
+                    (false, 0) => 0,
+                    _ => was % (n - 1) + 1,
+                };
+                if (was == 0) != (t.sound == 0) {
+                    self.key[self.track] = if t.sound == 0 { 0 } else { s.snap(62) };
+                }
+                let (sr, en) = SOUNDS[s.tracks[self.track].sound as usize].1;
                 self.say(sr, en);
                 self.hear(s);
             }
@@ -976,6 +1054,28 @@ impl Ed {
                     _ => NONE,
                 };
             }
+            b'a' if s.count() < TRACKS => {
+                self.keep(s);
+                self.track = s.count();
+                s.count = self.track as u8 + 1;
+                let drums = s.drums(self.track);
+                self.key[self.track] = if drums { 0 } else { s.snap(62) };
+                self.say("Nova traka; I bira njen zvuk.", "A new track; I chooses its sound.");
+            }
+            b'a' => self.say("Pesma ima svih 16 traka.", "The song has all 16 tracks."),
+            b'j' if s.count() > MAIN => {
+                // The last one, emptied: U brings it back with its notes.
+                let last = s.count() - 1;
+                let was = core::mem::replace(&mut self.track, last);
+                self.keep(s);
+                let sound = s.tracks[last].sound;
+                s.tracks[last].clone_from(&Track::NEW);
+                s.tracks[last].sound = sound;
+                s.count = last as u8;
+                self.track = was.min(last - 1);
+                self.say("Poslednja traka je sklonjena; U je vraća.", "The last track is gone; U brings it back.");
+            }
+            b'j' => self.say("Prve četiri trake ostaju.", "The first four tracks stay."),
             b'q' => {
                 self.keep(s);
                 s.tracks[self.track].mute ^= true;
@@ -986,7 +1086,7 @@ impl Ed {
             }
             b'u' if self.undo.0 > 0 => {
                 let at = (self.undo.1 + UNDO - 1) % UNDO;
-                *s = unsafe { (*core::ptr::addr_of!(BACKS))[at] };
+                self.track = unsafe { (&(*core::ptr::addr_of!(BACKS)))[at].give(s) }.min(s.count() - 1);
                 self.undo = (self.undo.0 - 1, at);
                 self.dirty = true;
                 self.step = self.step.min(steps.min(s.steps() as i32) - 1);
@@ -1067,12 +1167,12 @@ impl Ed {
         }
         match self.view {
             View::Notes => {
-                let row = (y - RY) / if self.track == DRUMS { RH / 8 } else { RH / ROWS };
-                let rows = if self.track == DRUMS { 8 } else { ROWS };
+                let row = (y - RY) / if s.drums(self.track) { RH / 8 } else { RH / ROWS };
+                let rows = if s.drums(self.track) { 8 } else { ROWS };
                 if y < RY || row >= rows {
                     return None;
                 }
-                let key = if self.track == DRUMS { row } else { top_key(self) - row };
+                let key = if s.drums(self.track) { row } else { top_key(self) - row };
                 self.key[self.track] = key.clamp(0, 108) as u8;
                 let step = (x - RX).div_euclid(steps_w(s));
                 if !(0..s.steps() as i32).contains(&step) {
@@ -1092,37 +1192,44 @@ impl Ed {
                 }
             }
             View::Song => {
-                let (bar, row) = ((x - SX).div_euclid(CELL), (y - SY).div_euclid(ROW));
-                if !(0..TRACKS as i32).contains(&row) {
-                    return None;
+                let (bar, row) = ((x - SX).div_euclid(CELL), (y - SY).div_euclid(row_h(s)));
+                if !(0..s.count() as i32).contains(&row) {
+                    let more = (322..344).contains(&y) && !right;
+                    return [b'a', b'j']
+                        .into_iter()
+                        .zip(MORE)
+                        .find(|(_, x0)| more && (*x0..x0 + 92).contains(&x))
+                        .map(|b| b.0);
                 }
                 self.track = row as usize;
                 if (0..SHOWN as i32).contains(&bar) {
                     self.bar = first_bar(self) + bar as usize;
                     if !right {
                         // The lower part of a square is its loudness.
-                        let low = (y - SY) - row * ROW >= ROW - 24;
+                        let (h, two) = (row_h(s), s.count() <= 8);
+                        let low = two && (y - SY) - row * h >= h * 3 / 5;
                         self.act(shell, s, if low { b'v' } else { b'\r' });
                     }
                 }
             }
             View::Mixer => {
-                let t = (x - 8).div_euclid(SW);
-                if !(0..TRACKS as i32).contains(&t) {
+                let sw = strip_w(s);
+                let t = (x - 8).div_euclid(sw);
+                if !(0..s.count() as i32).contains(&t) {
                     return None;
                 }
                 self.track = t as usize;
-                let (x, k) = (x - 8 - t * SW, (y - KY).div_euclid(KH));
+                let (x, k) = (x - 8 - t * sw, (y - KY).div_euclid(KH));
                 if right {
                     return None;
                 }
                 if (0..KNOBS.len() as i32).contains(&k) {
-                    let part = ((x - 10) * 100 / (SW - 30)).clamp(0, 100);
+                    let part = ((x - bar_x(sw)) * 100 / bar_w(sw)).clamp(0, 100);
                     // The middle holds the pan, so it is easy to find again.
                     let v = if k == 1 { part - 50 } else { part };
                     self.set_knob(s, k as usize, if k == 1 && v.abs() < 5 { 0 } else { v });
                 } else if (290..316).contains(&y) {
-                    return Some(if x < SW / 2 { b'q' } else { b'w' });
+                    return Some(if x < sw / 2 { b'q' } else { b'w' });
                 } else if (70..KY).contains(&y) {
                     return Some(b'i');
                 }
@@ -1147,6 +1254,12 @@ const SX: i32 = 86;
 const CELL: i32 = 33;
 const SY: i32 = 76;
 const ROW: i32 = 62;
+/// *+ Track* and *- Track* under the arrangement.
+const MORE: [i32; 2] = [440, 538];
+
+fn row_h(s: &Song) -> i32 {
+    4 * ROW / s.count() as i32
+}
 
 fn first_bar(e: &Ed) -> usize {
     e.bar / 8 * 8 - if e.bar >= BARS - 8 { 8 } else { 0 }
@@ -1218,7 +1331,7 @@ fn draw(c: &Canvas, s: &Song, e: &Ed) {
 
 fn track_line(s: &Song, e: &Ed, t: usize) -> Txt {
     let tk = &s.tracks[t];
-    let mut l = tr(TRACK_NAMES[t].0, TRACK_NAMES[t].1);
+    let mut l = track_name(t);
     let _ = write!(l, " {} · ", (b'A' + e.pattern[t]) as char);
     let sound = SOUNDS[tk.sound as usize].1;
     l.push(tr(sound.0, sound.1).as_str());
@@ -1227,10 +1340,10 @@ fn track_line(s: &Song, e: &Ed, t: usize) -> Txt {
 
 fn draw_notes(c: &Canvas, s: &Song, e: &Ed) {
     let (steps, sw) = (s.steps() as i32, steps_w(s));
-    let drums = e.track == DRUMS;
+    let drums = s.drums(e.track);
     let (rows, rh) = if drums { (8, RH / 8) } else { (ROWS, RH / ROWS) };
     let top = top_key(e);
-    let colour = COLOURS[e.track];
+    let colour = colour(e.track);
     for r in 0..rows {
         let y = RY + r * rh;
         let key = (top - r).max(0) as u8;
@@ -1265,7 +1378,7 @@ fn draw_notes(c: &Canvas, s: &Song, e: &Ed) {
         c.rect(x + 2, y + 1, len * sw - 3, rh - 2, mix(PANEL, colour, 30 + n.vel as u32 * 70 / 127));
         c.frame(x + 2, y + 1, len * sw - 3, rh - 2, colour);
     }
-    let r = if drums { e.key[DRUMS] as i32 } else { top - e.key[e.track] as i32 };
+    let r = if drums { e.key[e.track] as i32 } else { top - e.key[e.track] as i32 };
     let (x, y) = (RX + e.step * sw, RY + r * rh);
     c.frame(x, y - 1, sw + 1, rh + 2, INK);
     c.frame(x + 1, y, sw - 1, rh, INK);
@@ -1284,41 +1397,50 @@ fn draw_song(c: &Canvas, s: &Song, e: &Ed) {
         let now = e.now.is_some_and(|n| n.0 == first + b);
         c.text(SX + b as i32 * CELL + 6, SY - 18, t.as_str(), 1, if now { PLAYS } else { MUTED });
     }
-    for (t, tk) in s.tracks.iter().enumerate() {
-        let y = SY + t as i32 * ROW;
+    let row = row_h(s);
+    // Of each row: the letter above, the loudness below; in low ones
+    // together. The gap is thinner too.
+    let gap = if row > 30 { 6 } else { 2 };
+    let (h, rise) = (row - gap, if row > 40 { 18 } else { (row - gap) / 2 });
+    for (t, tk) in s.tracks.iter().enumerate().take(s.count()) {
+        let y = SY + t as i32 * row;
         let on = t == e.track;
-        c.rect(8, y, SX - 12, ROW - 6, if on { PICK } else { PANEL });
-        c.rect(8, y, 4, ROW - 6, COLOURS[t]);
-        c.text(16, y + 4, tr(TRACK_NAMES[t].0, TRACK_NAMES[t].1).as_str(), 1, INK);
-        let mut p = Txt::new();
-        let _ = write!(p, "{} {}", tr("pat.", "pat.").as_str(), (b'A' + e.pattern[t]) as char);
-        c.text(16, y + 20, p.as_str(), 1, MUTED);
-        if !s.heard(t) {
+        c.rect(8, y, SX - 12, h, if on { PICK } else { PANEL });
+        c.rect(8, y, 4, h, colour(t));
+        let top = if row > 30 { 4 } else { (h - 16) / 2 };
+        let quiet = !s.heard(t);
+        let name = track_name(t);
+        c.text(16, y + top, name.as_str(), 1, if quiet && row <= 56 { MUTED } else { INK });
+        if row > 40 {
+            let mut p = Txt::new();
+            let _ = write!(p, "{} {}", tr("pat.", "pat.").as_str(), (b'A' + e.pattern[t]) as char);
+            c.text(16, y + 20, p.as_str(), 1, MUTED);
+        }
+        if quiet && row > 56 {
             c.text(16, y + 36, tr("tiho", "quiet").as_str(), 1, MUTED);
         }
         for b in 0..SHOWN {
             let bar = first + b;
             let x = SX + b as i32 * CELL;
             let p = tk.order[bar];
-            let fill = if p == NONE { PANEL } else { mix(PANEL, COLOURS[t], 35) };
-            c.rect(x, y, CELL - 3, ROW - 6, fill);
-            if p != NONE {
-                let mut b = [0u8; 1];
-                b[0] = b'A' + p;
-                c.text(x + 11, y + 6, core::str::from_utf8(&b).unwrap_or(""), 1, INK);
-            }
+            let fill = if p == NONE { PANEL } else { mix(PANEL, colour(t), 35) };
+            c.rect(x, y, CELL - 3, h, fill);
             // The loudness line, dots where the points are.
             for k in 0..CELL - 3 {
                 let v = tk.drive(bar, k as f32 / CELL as f32);
-                let ly = y + ROW - 9 - (v * 18.0) as i32;
-                c.rect(x + k, ly, 1, 2, COLOURS[t]);
+                let ly = y + h - 3 - (v * rise as f32) as i32;
+                c.rect(x + k, ly, 1, 2, colour(t));
+            }
+            if p != NONE {
+                let b = [b'A' + p];
+                c.text(x + 11, y + top, core::str::from_utf8(&b).unwrap_or(""), 1, INK);
             }
             if tk.points[bar] != NONE {
-                c.disc(x + 3, y + ROW - 8 - tk.points[bar] as i32 * 18 / 100, 3, INK);
+                c.disc(x + 3, y + h - 2 - tk.points[bar] as i32 * rise / 100, 3, INK);
             }
             if on && bar == e.bar {
-                c.frame(x - 1, y - 1, CELL - 1, ROW - 4, INK);
-                c.frame(x, y, CELL - 3, ROW - 6, INK);
+                c.frame(x - 1, y - 1, CELL - 1, h + 2, INK);
+                c.frame(x, y, CELL - 3, h, INK);
             }
         }
     }
@@ -1338,51 +1460,79 @@ fn draw_song(c: &Canvas, s: &Song, e: &Ed) {
         e.bar + 1
     );
     c.text(SX, 326, t.as_str(), 1, INK);
+    let can = [s.count() < TRACKS, s.count() > MAIN];
+    for ((x, word), can) in MORE.iter().zip([tr("A + Traka", "A + Track"), tr("J - Traka", "J - Track")]).zip(can) {
+        c.rect(*x, 322, 92, 20, PANEL);
+        c.frame(*x, 322, 92, 20, LINE);
+        c.text(x + 8, 324, word.as_str(), 1, if can { INK } else { MUTED });
+    }
 }
 
 fn draw_mixer(c: &Canvas, s: &Song, e: &Ed) {
-    for (t, tk) in s.tracks.iter().enumerate() {
-        let x = 8 + t as i32 * SW;
-        c.rect(x, 52, SW - 6, 286, PANEL);
-        c.frame(x, 52, SW - 6, 286, if t == e.track { ACCENT } else { LINE });
-        c.rect(x, 52, SW - 6, 4, COLOURS[t]);
-        c.text(x + 10, 60, tr(TRACK_NAMES[t].0, TRACK_NAMES[t].1).as_str(), 1, INK);
+    let sw = strip_w(s);
+    let (wide, bx) = (sw > 100, bar_x(sw));
+    let w = bar_w(sw);
+    // What fits in a narrow strip, with an edge.
+    let letters = ((sw - 10) / 8).max(1) as usize;
+    for (t, tk) in s.tracks.iter().enumerate().take(s.count()) {
+        let x = 8 + t as i32 * sw;
+        c.rect(x, 52, sw - 6, 286, PANEL);
+        c.frame(x, 52, sw - 6, 286, if t == e.track { ACCENT } else { LINE });
+        c.rect(x, 52, sw - 6, 4, colour(t));
+        let name = track_name(t);
+        let mut slim = Txt::new();
+        match TRACK_NAMES.get(t) {
+            Some(_) => slim.push(name.as_str()),
+            None => drop(write!(slim, "{}", t + 1)),
+        }
+        c.text(x + bx, 60, cut(if wide { name.as_str() } else { slim.as_str() }, letters), 1, INK);
         let sound = SOUNDS[tk.sound as usize].1;
-        c.text(x + 10, 80, tr(sound.0, sound.1).as_str(), 1, MUTED);
+        c.text(x + bx, 80, cut(tr(sound.0, sound.1).as_str(), letters), 1, MUTED);
         for (k, (sr, en)) in KNOBS.iter().enumerate() {
             let y = KY + k as i32 * KH;
             let v = knob(tk, k);
             let on = t == e.track && k == e.knob;
             let mut l = tr(sr, en);
-            if k == 1 && v != 0 {
+            if !wide {
+                // J80 M-20 O30 T100: the foot has the whole word.
+                let first = cut(tr(sr, en).as_str(), 1).as_bytes().first().copied().unwrap_or(b' ');
+                l = Txt::new();
+                let _ = write!(l, "{}{}", first as char, if k == 1 { v * 2 } else { v });
+            } else if k == 1 && v != 0 {
                 let _ = write!(l, " {} {}", if v < 0 { tr("L", "L") } else { tr("D", "R") }.as_str(), v.abs() * 2);
             } else if k == 1 {
                 l.push(tr(" sredina", " middle").as_str());
             } else {
                 let _ = write!(l, " {}", v);
             }
-            c.text(x + 10, y, l.as_str(), 1, if on { ACCENT } else { INK });
-            let wide = SW - 30;
+            c.text(x + bx, y, l.as_str(), 1, if on { ACCENT } else { INK });
             let part = if k == 1 { v + 50 } else { v };
-            c.rect(x + 10, y + 22, wide, 4, LINE);
+            c.rect(x + bx, y + 22, w, 4, LINE);
             if k == 1 {
-                c.rect(x + 10 + wide / 2, y + 18, 1, 12, BEAT);
+                c.rect(x + bx + w / 2, y + 18, 1, 12, BEAT);
             } else {
-                c.rect(x + 10, y + 22, wide * part / 100, 4, COLOURS[t]);
+                c.rect(x + bx, y + 22, w * part / 100, 4, colour(t));
             }
-            c.rect(x + 6 + wide * part / 100, y + 17, 8, 14, if on { ACCENT } else { MUTED });
+            c.rect(x + bx - 4 + w * part / 100, y + 17, 8, 14, if on { ACCENT } else { MUTED });
         }
+        let each = (sw - 10) / 2;
         for (k, (word, on)) in [(tr("Q tiho", "Q mute"), tk.mute), (tr("W solo", "W solo"), tk.solo)].iter().enumerate()
         {
-            let bx = x + 8 + k as i32 * 70;
-            c.rect(bx, 290, 64, 22, if *on { PLAYS } else { BACK });
-            c.frame(bx, 290, 64, 22, MUTED);
-            c.text(bx + 6, 294, word.as_str(), 1, INK);
+            let bx = x + 2 + k as i32 * each;
+            c.rect(bx, 290, each - 2, 22, if *on { PLAYS } else { BACK });
+            c.frame(bx, 290, each - 2, 22, MUTED);
+            let n = ((each - 6) / 8).max(1) as usize;
+            c.text(bx + 4, 294, cut(word.as_str(), if n >= 6 { 6 } else { 1 }), 1, INK);
         }
         let v = if e.playing { e.levels[t] as i32 } else { 0 };
-        c.rect(x + 10, 322, SW - 30, 6, LINE);
-        c.rect(x + 10, 322, (SW - 30) * v.min(100) / 100, 6, if v > 90 { PLAYS } else { COLOURS[t] });
+        c.rect(x + bx, 322, w, 6, LINE);
+        c.rect(x + bx, 322, (w) * v.min(100) / 100, 6, if v > 90 { PLAYS } else { colour(t) });
     }
+}
+
+/// The first `n` letters.
+fn cut(t: &str, n: usize) -> &str {
+    t.char_indices().nth(n).map_or(t, |(at, _)| &t[..at])
 }
 
 fn draw_files(c: &Canvas, sel: usize, n: usize) {
@@ -1434,14 +1584,14 @@ const HELP: [Pair; 16] = [
         "Mixer: volume, left-right, echo, tone; Q mute, W solo.",
     ),
     (
-        "I zvuk trake. T i Shift+T tempo, M takt, G sving.",
-        "I the track's sound. T and Shift+T tempo, M meter, G swing.",
+        "I zvuk, A nova traka (do 16), J skida. T tempo, M takt, G sving.",
+        "I sound, A new track (to 16), J off. T tempo, M meter, G swing.",
     ),
     (
         "K osnovni ton, L lestvica (hidžaz i druge); siva polja su van nje.",
         "K the root, L the scale (hijaz and more); grey is outside it.",
     ),
-    ("U poništava (12 koraka). S čuva, O otvara i MIDI.", "U undoes (12 steps). S saves, O opens, MIDI too."),
+    ("U poništava (30 koraka). S čuva, O otvara i MIDI.", "U undoes (30 steps). S saves, O opens, MIDI too."),
     (
         "E izvozi: WAV, svaku traku posebno i MIDI, pored pesme.",
         "E exports: WAV, every track on its own and MIDI, by the song.",
@@ -1455,7 +1605,7 @@ const HELP: [Pair; 16] = [
     ("F2: priručnik. Bilo koji taster zatvara pomoć.", "F2: the manual. Any key closes the help."),
 ];
 
-fn menu(e: &Ed) -> ([Entry<'static>; 12], [&'static [u8]; 12]) {
+fn menu(e: &Ed) -> ([Entry<'static>; 14], [&'static [u8]; 14]) {
     let serbian = crate::dos_lang() >= 2;
     let w = |a: &'static str, b: &'static str| if serbian { a } else { b };
     let put = match e.view {
@@ -1471,6 +1621,8 @@ fn menu(e: &Ed) -> ([Entry<'static>; 12], [&'static [u8]; 12]) {
             Entry::new(w("Kopija paterna", "Copy of the pattern"), "D"),
             Entry::new(w("Isprazni patern", "Empty the pattern"), "X"),
             Entry::new(w("Zvuk trake", "The track's sound"), "I").when(e.track != DRUMS),
+            Entry::new(w("Nova traka", "New track"), "A").when(e.count < TRACKS),
+            Entry::new(w("Skloni poslednju traku", "Take the last track off"), "J").when(e.count > MAIN),
             Entry::new(w("Jačina takta", "The bar's loudness"), "V").when(e.view == View::Song).then_line(),
             Entry::new(w("Poništi", "Undo"), "U").when(e.undo.0 > 0),
             Entry::new(w("Otvori pesmu ili MIDI", "Open a song or MIDI"), "O"),
@@ -1478,7 +1630,7 @@ fn menu(e: &Ed) -> ([Entry<'static>; 12], [&'static [u8]; 12]) {
             Entry::new(w("Izvezi WAV, trake, MIDI", "Export WAV, tracks, MIDI"), "E").then_line(),
             Entry::new(w("Podešavanja zvuka", "Sound settings"), "Win+,"),
         ],
-        [b" ", b"\r", b"n", b"d", b"x", b"i", b"v", b"u", b"o", b"s", b"e", SETTINGS],
+        [b" ", b"\r", b"n", b"d", b"x", b"i", b"a", b"j", b"v", b"u", b"o", b"s", b"e", SETTINGS],
     )
 }
 /// Prefs › Sound.
@@ -1501,10 +1653,11 @@ fn window_in(shell: &mut Shell, path: Txt, dirty: bool, said: Txt, play: bool) {
     println!("{} {}", tr("Produkcija:", "Production:"), path);
     let mut e = Ed {
         view: if play { View::Song } else { View::Notes },
+        count: s.count(),
         track: DRUMS,
         pattern: [0; TRACKS],
         step: 0,
-        key: [0, s.snap(38), s.snap(62), s.snap(62)],
+        key: core::array::from_fn(|t| if s.drums(t) { 0 } else { s.snap(if t == BASS { 38 } else { 62 }) }),
         len: 2,
         vel: 100,
         bar: 0,
@@ -1531,6 +1684,7 @@ fn window_in(shell: &mut Shell, path: Txt, dirty: bool, said: Txt, play: bool) {
     let mut esc = 0u8;
     let mut redraw = true;
     'run: loop {
+        e.count = s.count();
         while let Some(ev) = ctx.next(&win) {
             let (entries, keys) = menu(&e);
             redraw = true;
@@ -1623,7 +1777,8 @@ fn window_in(shell: &mut Shell, path: Txt, dirty: bool, said: Txt, play: bool) {
                     }
                     n += 1;
                 });
-                let was = *s;
+                // The song on the table waits in the second one.
+                other().clone_from(s);
                 e.playing = false;
                 e.now = None;
                 match load(shell, name.as_str(), s) {
@@ -1632,10 +1787,14 @@ fn window_in(shell: &mut Shell, path: Txt, dirty: bool, said: Txt, play: bool) {
                         e.path = opened(shell, name.as_str());
                         e.dirty = is_midi(name.as_str());
                         (e.undo, e.bar, e.step) = ((0, 0), 0, 0);
-                        e.pattern = [0; TRACKS];
+                        (e.pattern, e.track) = ([0; TRACKS], DRUMS);
+                        e.key =
+                            core::array::from_fn(
+                                |t| if s.drums(t) { 0 } else { s.snap(if t == BASS { 38 } else { 62 }) },
+                            );
                     }
                     Err(t) => {
-                        *s = was;
+                        s.clone_from(other());
                         e.said = t;
                     }
                 }

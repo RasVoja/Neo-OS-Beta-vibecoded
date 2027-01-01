@@ -17,7 +17,9 @@
 use crate::*;
 use core::fmt::Write;
 
-const TRACK_WORDS: [&str; TRACKS] = ["drums", "bass", "melody", "chords"];
+const TRACK_WORDS: [&str; TRACKS] = [
+    "drums", "bass", "melody", "chords", "t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16",
+];
 
 /// Text into a buffer; what does not fit is an error.
 pub(crate) struct Out<'a> {
@@ -45,7 +47,10 @@ fn lines(song: &Song, o: &mut Out) -> core::fmt::Result {
     writeln!(o, "neosong 1\ntempo {}\nmeter {}", song.tempo, METERS[song.meter as usize % METERS.len()].name)?;
     let scale = SCALES[song.scale as usize % SCALES.len()].0;
     writeln!(o, "key {} {}\nswing {}\nmaster {}", KEYS[song.root as usize % 12], scale, song.swing, song.master)?;
-    for (t, word) in song.tracks.iter().zip(TRACK_WORDS) {
+    if song.count() > MAIN {
+        writeln!(o, "tracks {}", song.count())?;
+    }
+    for (t, word) in song.tracks.iter().zip(TRACK_WORDS).take(song.count()) {
         let sound = SOUNDS[t.sound as usize % SOUNDS.len()].0;
         write!(o, "\ntrack {} {} volume={} pan={} echo={} tone={}", word, sound, t.volume, t.pan, t.echo, t.tone)?;
         writeln!(o, "{}{}", if t.mute { " mute" } else { "" }, if t.solo { " solo" } else { "" })?;
@@ -81,7 +86,7 @@ pub fn read(text: &str, song: &mut Song) -> Result<(), usize> {
     if lines.next().map(str::trim) != Some("neosong 1") {
         return Err(0);
     }
-    *song = Song::NEW;
+    song.reset();
     let mut track = 0;
     for (k, l) in lines.enumerate() {
         let l = l.trim();
@@ -119,12 +124,17 @@ fn options<'a>(t: &mut Track, words: impl Iterator<Item = &'a str>) -> Option<()
 /// `bass volume=50 mute`). A pattern, order or points given anew takes the
 /// old one's place. False (and nothing changed) when it is not understood.
 pub fn set(l: &str, song: &mut Song) -> bool {
-    let old = *song;
     let (word, rest) = l.split_once(' ').unwrap_or((l, ""));
     let mut n = TRACK_WORDS.iter().position(|t| *t == word).unwrap_or(TRACKS);
+    // What may change, kept: a whole song is too large for the stack.
+    let head = (song.tempo, song.meter, song.root, song.scale, song.swing, song.master, song.count);
+    let k = n % TRACKS;
+    let old = song.tracks[k];
     let ok = if n == TRACKS {
         word != "track" && !["pattern", "order", "points"].contains(&word) && line(l, song, &mut 0).is_some()
     } else {
+        // A change to a track that was not there makes it.
+        song.count = song.count.max(n as u8 + 1);
         let t = &mut song.tracks[n];
         let mut words = rest.split_whitespace();
         match words.next() {
@@ -143,7 +153,7 @@ pub fn set(l: &str, song: &mut Song) -> bool {
                 words.next().is_none() || line(rest, song, &mut n).is_some()
             }
             Some(w) => match SOUNDS.iter().position(|s| s.0 == w) {
-                Some(k) if (k == 0) == (n == DRUMS) => {
+                Some(k) if sounds_on(k, n) => {
                     t.sound = k as u8;
                     options(t, words).is_some()
                 }
@@ -154,9 +164,16 @@ pub fn set(l: &str, song: &mut Song) -> bool {
         }
     };
     if !ok {
-        *song = old;
+        (song.tempo, song.meter, song.root, song.scale, song.swing, song.master, song.count) = head;
+        song.tracks[k] = old;
     }
     ok
+}
+
+/// The first track is the drums, the next three have keys, the others
+/// either.
+fn sounds_on(sound: usize, track: usize) -> bool {
+    track >= MAIN || (sound == 0) == (track == DRUMS)
 }
 
 fn line(l: &str, song: &mut Song, track: &mut usize) -> Option<()> {
@@ -173,25 +190,28 @@ fn line(l: &str, song: &mut Song, track: &mut usize) -> Option<()> {
         }
         "swing" => song.swing = up_to(rest, 0, 60)?,
         "master" => song.master = up_to(rest, 0, 100)?,
+        "tracks" => song.count = up_to(rest, MAIN as u8, TRACKS as u8)?,
         "track" => {
             let w = words.next()?;
             *track = TRACK_WORDS.iter().position(|t| *t == w)?;
+            song.count = song.count.max(*track as u8 + 1);
             let t = &mut song.tracks[*track];
             let w = words.next()?;
             t.sound = SOUNDS.iter().position(|s| s.0 == w)? as u8;
-            if (t.sound == 0) != (*track == DRUMS) {
+            if !sounds_on(t.sound as usize, *track) {
                 return None;
             }
             options(t, words)?;
         }
         "pattern" => {
+            let drums = t.sound == 0;
             let w = words.next()?;
             let p = t.patterns.get_mut(letter(w)? as usize)?;
             for w in words {
                 let mut n = w.split(':');
                 let mut next = |most: u8| up_to::<u8>(n.next()?, 0, most);
                 let note = Note { at: next(21)?, len: next(22)?, key: next(127)?, vel: next(127)? };
-                if *track == DRUMS && note.key as usize >= DRUM_NAMES.len() || !p.put(note) {
+                if drums && note.key as usize >= DRUM_NAMES.len() || !p.put(note) {
                     return None;
                 }
             }
@@ -247,16 +267,23 @@ mod tests {
 
     #[test]
     fn a_song_comes_back_the_same() {
-        let mut s = Song::NEW;
+        let mut s = Song::fresh();
         s.demo();
         s.swing = 30;
         s.tracks[BASS].mute = true;
         s.tracks[CHORDS].order[3] = NONE;
+        s.count = 9;
+        s.tracks[8].sound = 0;
+        s.tracks[8].patterns[2].put(Note { at: 1, len: 1, key: 7, vel: 80 });
+        s.tracks[8].order[1] = 2;
         let mut b = vec![0; 20_000];
         let n = write(&s, &mut b).unwrap();
         let text = core::str::from_utf8(&b[..n]).unwrap();
-        assert!(text.contains("meter 9/8\nkey D hijaz") && text.contains("order ----ABAB"), "{text}");
-        let mut back = Song::NEW;
+        assert!(
+            text.contains("tracks 9\n") && text.contains("meter 9/8\nkey D hijaz") && text.contains("order ----ABAB"),
+            "{text}"
+        );
+        let mut back = Song::fresh();
         assert_eq!(read(text, &mut back), Ok(()));
         assert!(back == s);
         assert_eq!(write(&s, &mut [0; 100]), None);
@@ -267,7 +294,7 @@ mod tests {
 
     #[test]
     fn one_change() {
-        let mut s = Song::NEW;
+        let mut s = Song::fresh();
         for ok in [
             "tempo 150",
             "bass pattern B 0:4:40:100",
@@ -281,6 +308,7 @@ mod tests {
             assert!(set(&ok, &mut s), "{ok}");
         }
         assert_eq!((s.tempo, s.bars(), s.tracks[BASS].volume, s.tracks[BASS].pan), (150, 2, 50, -9));
+        assert!(set("t6 pattern A 0:4:60:90", &mut s) && s.count() == 6 && !set("tracks 17", &mut s));
         assert!(!s.tracks[BASS].mute && s.tracks[MELODY].points[0] == NONE);
         let before = s.clone();
         for bad in ["", "bass", "order AA", "drums sub", "bass pattern B 0:4:40", "bass ritam8", "tempo 9", "x y"] {
@@ -290,7 +318,7 @@ mod tests {
 
     #[test]
     fn mistakes_have_a_line() {
-        let mut s = Song::NEW;
+        let mut s = Song::fresh();
         assert_eq!(read("hello", &mut s), Err(0));
         for (t, l) in [
             ("tempo 20", 2),

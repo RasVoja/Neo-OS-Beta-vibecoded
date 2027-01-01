@@ -15,7 +15,9 @@ pub mod midi;
 pub mod render;
 pub mod text;
 
-pub const TRACKS: usize = 4;
+/// Tracks at most (step 1751); a song begins with the first `MAIN`.
+pub const TRACKS: usize = 16;
+pub const MAIN: usize = 4;
 pub const PATTERNS: usize = 16;
 pub const BARS: usize = 64;
 /// Notes in one pattern.
@@ -31,7 +33,8 @@ pub const CHORDS: usize = 3;
 /// Serbian and English.
 pub type Pair = (&'static str, &'static str);
 
-pub const TRACK_NAMES: [Pair; TRACKS] =
+/// The first four; the others are *Track 5* and on.
+pub const TRACK_NAMES: [Pair; MAIN] =
     [("Bubnjevi", "Drums"), ("Bas", "Bass"), ("Melodija", "Melody"), ("Akordi", "Chords")];
 
 /// The word in a file and the name of each sound; 0 is the drum machine.
@@ -233,19 +236,43 @@ pub struct Song {
     pub swing: u8,
     /// 0 to 100.
     pub master: u8,
+    /// How many tracks the song has, 4 to 16.
+    pub count: u8,
     pub tracks: [Track; TRACKS],
 }
 
 impl Song {
-    pub const NEW: Song = {
-        let mut s =
-            Song { tempo: 120, meter: 0, root: 2, scale: 0, swing: 0, master: 80, tracks: [Track::NEW; TRACKS] };
-        s.tracks[BASS].sound = 1;
-        s.tracks[MELODY].sound = 4;
-        s.tracks[CHORDS].sound = 5;
-        s.tracks[CHORDS].volume = 60;
-        s
+    /// All zeros, for a static that `reset` fills: nothing in the program's
+    /// file.
+    pub const BLANK: Song = Song {
+        tempo: 0,
+        meter: 0,
+        root: 0,
+        scale: 0,
+        swing: 0,
+        master: 0,
+        count: 0,
+        tracks: [Track { volume: 0, tone: 0, order: [0; BARS], points: [0; BARS], ..Track::NEW }; TRACKS],
     };
+
+    /// A new song, made in place: a whole one is too large for the stack.
+    pub fn reset(&mut self) {
+        (self.tempo, self.meter, self.root, self.scale) = (120, 0, 2, 0);
+        (self.swing, self.master, self.count) = (0, 80, MAIN as u8);
+        for (k, t) in self.tracks.iter_mut().enumerate() {
+            t.clone_from(&Track::NEW);
+            t.sound = [0, 1, 4, 5].get(k).copied().unwrap_or(2 + (k % 6) as u8);
+        }
+        self.tracks[CHORDS].volume = 60;
+    }
+
+    /// Whether the track has drum voices instead of keys.
+    pub fn drums(&self, t: usize) -> bool {
+        self.tracks[t].sound == 0
+    }
+    pub fn count(&self) -> usize {
+        (self.count as usize).clamp(MAIN, TRACKS)
+    }
 
     pub fn steps(&self) -> u8 {
         METERS[self.meter as usize % METERS.len()].steps
@@ -284,7 +311,7 @@ impl Song {
 
     /// A song to begin with: a čoček in 9/8, D hijaz.
     pub fn demo(&mut self) {
-        *self = Song::NEW;
+        self.reset();
         (self.tempo, self.meter, self.root, self.scale) = (140, 4, 2, 4);
         let mut put = |t: usize, p: usize, notes: &[(u8, u8, u8, u8)]| {
             for &(at, len, key, vel) in notes {
@@ -350,6 +377,15 @@ pub fn key_name(key: u8, out: &mut [u8; 5]) -> &str {
 }
 
 #[cfg(test)]
+impl Song {
+    pub(crate) fn fresh() -> Song {
+        let mut s = Song::BLANK;
+        s.reset();
+        s
+    }
+}
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
@@ -378,7 +414,7 @@ mod tests {
 
     #[test]
     fn scales_help() {
-        let mut s = Song::NEW;
+        let mut s = Song::fresh();
         (s.root, s.scale) = (2, 4); // D hijaz: D Eb F# G A Bb C
         let keys: Vec<u8> = (60..72).filter(|&k| s.fits(k)).collect();
         assert_eq!(keys, [60, 62, 63, 66, 67, 69, 70]);
@@ -410,10 +446,10 @@ mod tests {
             let (a, b) = m.name.split_once('/').unwrap();
             assert_eq!(a.parse::<u32>().unwrap() * 16 / b.parse::<u32>().unwrap(), m.steps as u32);
         }
-        let mut s = Song::NEW;
+        let mut s = Song::fresh();
         s.demo();
         assert_eq!((s.bars(), s.steps()), (8, 18));
-        for t in &s.tracks[BASS..] {
+        for t in &s.tracks[BASS..MAIN] {
             for p in &t.patterns {
                 assert!(p.notes().iter().all(|n| s.fits(n.key) && n.at + n.len <= 18), "{:?}", p.notes());
             }
